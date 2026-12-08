@@ -155,7 +155,7 @@ export default function Invitation() {
       show({ kind: 'ready', invite });
     })().catch(() => show({ kind: 'verification-error' }));
     return () => { cancelled = true; };
-  }, [token, user?.id, user?.email, authLoading, navigate, t, verificationAttempt]);
+  }, [token, user?.id, user?.email, authLoading, navigate, verificationAttempt]);
 
   const handleAccept = async () => {
     if (ui.kind !== 'ready') return;

@@ -15,10 +15,11 @@ import type { Client, Assignment } from '../types';
 import { CredentialReverificationBanner } from '../CredentialReverificationBanner';
 import { ClientTriageList } from '../ClientTriageList';
 import { therapistFullName } from '@/lib/therapistName';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Inbox } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { NextVideoCallCard } from '@/components/communication/NextVideoCallCard';
+import { SetupChecklist } from './SetupChecklist';
 
 interface HomeViewProps {
   activeClients: Client[];
@@ -56,6 +57,7 @@ export function HomeView({
   onChat,
 }: HomeViewProps) {
   const { t } = useTranslation('therapist');
+  const navigate = useNavigate();
   const { user, profile } = useAuth();
   const { toast } = useToast();
   const [removingDemo, setRemovingDemo] = useState(false);
@@ -298,6 +300,8 @@ export function HomeView({
     <div className="px-5 md:px-8 lg:px-10 py-6 max-w-[1400px] mx-auto space-y-6">
       <CredentialReverificationBanner />
 
+      <SetupChecklist activeClientCount={activeClients.filter((c) => !c.is_demo).length} onInviteClick={onInviteClick} />
+
       {hasDemoClients && onRemoveDemoClients && (
         <div className="flex items-center justify-between gap-3 rounded-[18px] border border-border bg-muted/40 px-4 py-3">
           <span className="text-sm text-muted-foreground">
@@ -408,7 +412,8 @@ export function HomeView({
             </p>
           </div>
           <button
-            onClick={() => onSelectClient(imminent.client)}
+            type="button"
+            onClick={() => navigate(`/therapist/client/${encodeURIComponent(imminent.client.client_user_id)}?tab=before-session`)}
             className="px-4 h-9 rounded-full bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors shrink-0 inline-flex items-center gap-1.5"
           >
             <FileText className="h-3.5 w-3.5" />
@@ -483,21 +488,25 @@ export function HomeView({
                     )}
                   </div>
 
+                  {/* Read the client's week first, then join: makes the
+                      between-session brief part of every appointment. */}
                   <div className="flex items-center gap-2">
                     <button
-                      onClick={() => c && onSelectClient(c)}
+                      type="button"
+                      onClick={() => c && navigate(`/therapist/client/${encodeURIComponent(c.client_user_id)}?tab=before-session`)}
                       disabled={!c}
-                      className="flex-1 h-8 rounded-full bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors disabled:opacity-50"
+                      className="flex-1 min-h-10 rounded-full bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors disabled:opacity-50 inline-flex items-center justify-center gap-1.5"
                     >
-                      {t('homeView.open')}
+                      <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                      {t('homeView.readBrief', 'Read the brief')}
                     </button>
                     <button
-                      onClick={() => c && onSelectClient(c)}
-                      disabled={!c}
-                      className="flex-1 h-8 rounded-full bg-card border border-card-border text-foreground text-xs font-medium hover:border-primary/40 transition-colors disabled:opacity-50 inline-flex items-center justify-center gap-1"
+                      type="button"
+                      onClick={() => navigate(`/session/${s.id}`)}
+                      className="flex-1 min-h-10 rounded-full bg-card border border-card-border text-foreground text-xs font-medium hover:border-primary/40 transition-colors inline-flex items-center justify-center gap-1.5"
                     >
-                      <FileText className="h-3 w-3" />
-                      {t('homeView.notes')}
+                      <Video className="h-3.5 w-3.5" aria-hidden="true" />
+                      {t('homeView.joinVideo', 'Join video')}
                     </button>
                   </div>
                 </div>

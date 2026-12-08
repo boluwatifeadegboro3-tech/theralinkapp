@@ -79,6 +79,7 @@ export default function SessionRoom() {
   useEffect(() => {
     if (!needsRoom || !sessionId) return;
     let cancelled = false;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- clears the previous link while a fresh one is requested from the server (an external system)
     setCallLink(null);
     fetchCallLink(sessionId).then((found) => { if (!cancelled) setCallLink(found); });
     return () => { cancelled = true; };

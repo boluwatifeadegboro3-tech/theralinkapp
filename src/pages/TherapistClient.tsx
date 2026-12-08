@@ -3,7 +3,7 @@ import { SessionAgenda } from '@/components/session/SessionAgenda';
 import { BrandLoader } from '@/components/BrandLoader';
 import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState, useMemo } from 'react';
-import { useNavigate, Link, useParams } from 'react-router-dom';
+import { useNavigate, Link, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, TrendingUp, TrendingDown, Minus, Calendar, CheckCircle2, AlertTriangle, BookOpen, Target, Brain, FileText, Clock, BarChart3, StickyNote, MessageCircle, Video, Heart, ClipboardEdit } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
@@ -312,6 +312,9 @@ function ClientAssessmentsSection({ clientId }: { clientId: string }) {
 export default function TherapistClient() {
   const { t } = useTranslation('therapist');
   const { clientId } = useParams<{ clientId: string }>();
+  // Opened from "Read the brief" on the console: land on the pre-session view.
+  const [searchParams] = useSearchParams();
+  const requestedTab = searchParams.get('tab');
   const { user, userRole, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -821,7 +824,7 @@ export default function TherapistClient() {
         )}
 
         {/* Main Content Tabs */}
-        <Tabs defaultValue={client.is_external ? 'notes' : 'overview'} className="space-y-6">
+        <Tabs defaultValue={client.is_external ? 'notes' : requestedTab === 'before-session' ? 'before-session' : 'overview'} className="space-y-6">
           <div className="overflow-x-auto pb-2"><TabsList className="w-max min-w-full justify-start">
             {!client.is_external && <TabsTrigger value="overview">{t('clientDetail.tabs.overview')}</TabsTrigger>}
             {!client.is_external && <TabsTrigger value="before-session">{t('clientDetail.tabs.beforeSession', 'Before next session')}</TabsTrigger>}
