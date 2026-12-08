@@ -17,6 +17,9 @@ beforeEach(() => {
     if (name === 'lookup_invite_token') return { data: [{ therapist_user_id: 'therapist', used_by: null, expires_at: '2030-01-01' }], error: null };
     return { data: { ok: true }, error: null };
   });
+});
+
+describe('invitation identity checks', () => {
   it('rechecks identity after sign-in without connecting automatically', async () => {
     state.user = null;
     const view = render(<Invitation />, { initialEntries: ['/invite/test-invite'] });

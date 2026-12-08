@@ -31,7 +31,8 @@ describe('full-width 8D playback', () => {
     const loop = new SeamlessLoop('/sound.mp3');
     loop.spatial = true;
     await loop.play();
-    vi.advanceTimersByTime(2100);
+    // The audio clock moves with real time; the fake context's must too.
+    for (let ms = 0; ms < 2100; ms += 100) { ctx.currentTime += 0.1; vi.advanceTimersByTime(100); }
     expect(pan.pan.linearRampToValueAtTime.mock.calls.some(([value]) => value > 0.999)).toBe(true);
     loop.dispose();
     expect(ctx.close).toHaveBeenCalledOnce();

@@ -1855,7 +1855,9 @@
     "openWorkspaceDesc": "Session notes, agendas, homework and clinical tools in one place.",
     "defaultClientName": "Client",
     "moodLabel": "Mood",
-    "stressLabel": "Stress"
+    "stressLabel": "Stress",
+    "readBrief": "Read the brief",
+    "joinVideo": "Join video"
   },
   "sessionSavingsCard": {
     "footer": "Reading this digest = <1>~{{minutes}} minutes saved</1> at the start of your session.",

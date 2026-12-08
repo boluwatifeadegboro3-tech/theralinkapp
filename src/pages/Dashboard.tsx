@@ -49,6 +49,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { PendingInvitationsCard } from '@/components/client/PendingInvitationsCard';
 import { ConnectionsCard } from '@/components/dashboard/ConnectionsCard';
 import { MyTherapistCard, NextSessionPill } from '@/components/client';
+import { FromYourTherapistCard } from '@/components/client/FromYourTherapistCard';
 import { AppFooter } from '@/components/layout/AppFooter';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { PageContainer } from '@/components/layout/PageContainer';
@@ -302,8 +303,14 @@ export default function Dashboard() {
               </div>
 
               <div className="mt-6 space-y-6 xl:space-y-8">
-                {/* YOUR DAY: one check-in prompt until it's done, then today's steps. */}
+                {/* YOUR DAY: the therapist's work first (when connected), then one
+                    check-in prompt until it's done, then today's steps. */}
                 <div className="min-w-0 grid gap-5">
+                  {hasTherapist && (
+                    <PageErrorBoundary>
+                      <FromYourTherapistCard />
+                    </PageErrorBoundary>
+                  )}
                   {justJoined && (
                     <WelcomeFirstStepCard
                       nickname={profile?.nickname}
