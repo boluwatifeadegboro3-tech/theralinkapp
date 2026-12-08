@@ -123,7 +123,7 @@ export function AppTour() {
         { showLogo: true, title: tt('welcome.title'), body: tt('welcome.body'), cta: tt('welcome.cta') },
         { title: tt('dashboard.title'), body: tt('dashboard.body'), cta: tt('next'), spotlight: 'therapist-dashboard', route: '/therapist?view=dashboard' },
         { title: tt('clients.title'), body: t('appTour.therapist.clientContinuity', { defaultValue: 'Open a client to review their shared intake, check-ins and writing. Prepare for sessions, keep private notes and send relevant homework from their workspace. Only consented information is available.' }), cta: tt('next'), spotlight: 'therapist-clients', route: '/therapist?view=clients' },
-        { title: tt('requests.title'), body: tt('requests.body'), cta: tt('next'), spotlight: 'therapist-requests', route: '/therapist?view=requests' },
+        { title: tt('requests.title'), body: tt('requests.body'), cta: tt('next'), spotlight: 'therapist-clients', route: '/therapist?view=requests' },
         { title: tt('sessions.title'), body: tt('sessions.body'), cta: tt('next'), spotlight: 'therapist-sessions', route: '/therapist?view=sessions' },
         { title: tt('workspace.title'), body: tt('workspace.body'), cta: tt('next'), spotlight: 'therapist-clients', route: '/therapist?view=clients' },
         { title: tt('publicProfile.title'), body: tt('publicProfile.body'), cta: tt('next'), spotlight: 'therapist-profile', route: '/therapist?view=profile', action: { label: tt('publicProfile.actionLabel'), onClick: () => navigate('/therapist?view=profile') }, pausesTourFor: THERAPIST_SETUP_SAVED_EVENT },
