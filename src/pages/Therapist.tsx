@@ -47,7 +47,6 @@ import { RequiredProfileQuestions } from '@/components/therapist/RequiredProfile
 import { TherapistSavedView } from '@/components/therapist/TherapistSavedView';
 import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
 import { shareWithClients, type ShareWithClientInput } from '@/lib/shareWithClient';
-import { useTherapistRequestCount } from '@/hooks/useTherapistRequestCount';
 
 const CONSOLE_VIEWS: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'sessions', 'messages', 'workspace', 'saved', 'insights', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
 
@@ -87,7 +86,6 @@ export default function Therapist() {
   const [searchParams] = useSearchParams();
   const { toast } = useToast();
   const { t } = useTranslation('therapist');
-  const requestCount = useTherapistRequestCount();
   const reduceMotion = useReducedMotion();
 
   const {
@@ -926,15 +924,6 @@ export default function Therapist() {
               onInviteClick={() => setInviteOpen(true)}
               onJumpToInsights={() => goToView('clients')}
               onOpenWorkspace={() => goToView('workspace')}
-              onOpenClient={(clientId, tab) => {
-                setWorkspaceClientId(clientId);
-                setWorkspaceInitialTab(tab ?? 'prep');
-                if ((tab ?? 'prep') === 'prep') handleSessionPrepClientSelect(clientId);
-                goToView('workspace');
-              }}
-              onOpenRequests={() => goToView('requests')}
-              onOpenSessions={() => goToView('sessions')}
-              onOpenTasks={() => goToView('tasks')}
               onChat={(info) => handleOpenChat(info)}
               onRemoveDemoClients={async () => {
                 if (!user) return;
@@ -948,22 +937,7 @@ export default function Therapist() {
 
       case 'clients':
         return (
-          <div className="px-5 pt-2 pb-6 md:px-8 lg:px-10 max-w-[1400px] mx-auto space-y-4">
-            {requestCount > 0 && (
-              <button
-                type="button"
-                onClick={() => goToView('requests')}
-                className="flex w-full items-center justify-between gap-3 rounded-2xl border border-secondary/30 bg-card px-4 py-3.5 text-left transition-colors hover:bg-muted"
-              >
-                <span className="flex items-center gap-3">
-                  <span className="h-2.5 w-2.5 rounded-full bg-secondary" aria-hidden="true" />
-                  <span className="text-[15px] font-semibold text-foreground">
-                    {t('console.requestsWaiting', { count: requestCount, defaultValue: requestCount === 1 ? '1 new request is waiting' : '{{count}} new requests are waiting' })}
-                  </span>
-                </span>
-                <span className="text-[14px] font-semibold text-primary">{t('console.reviewRequests', 'Review')}</span>
-              </button>
-            )}
+          <div className="p-4 sm:p-6">
             <ClientsTab
               activeClients={activeClients}
               pendingClients={clients.filter(c => c.status === 'pending')}
@@ -1016,7 +990,7 @@ export default function Therapist() {
 
       case 'workspace':
         return (
-          <div className="px-5 pt-2 pb-6 md:px-8 lg:px-10 max-w-[1400px] mx-auto">
+          <div className="p-4 sm:p-6">
             <TherapistWorkspace
               activeClients={activeClients}
               onNavigate={goToView}
