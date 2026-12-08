@@ -26,7 +26,12 @@ export function parseSessionFeeInput(input: string): number | null | 'invalid' {
 }
 
 export function formatSessionFee(fee: SavedSessionFee): string {
-  return new Intl.NumberFormat(undefined, { style: 'currency', currency: fee.currency.toUpperCase() }).format(fee.amount);
+  try {
+    return new Intl.NumberFormat(undefined, { style: 'currency', currency: fee.currency.toUpperCase() }).format(fee.amount);
+  } catch {
+    // An unexpected currency must never crash the billing page.
+    return `${fee.amount.toFixed(2)} ${fee.currency.toUpperCase()}`;
+  }
 }
 
 /** Reads a therapist's saved fee. Throws when the read fails, so callers never mistake an error for "free". */
