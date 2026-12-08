@@ -130,7 +130,9 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
         proposal_not_pending: 'scheduling.acceptErrorAlreadyHandled',
         proposal_expired: 'scheduling.acceptErrorExpired',
       };
-      toast({ title: t(code && key[code] ? key[code] : 'scheduling.acceptError'), variant: 'destructive' });
+      toast(code === 'payment_required'
+        ? { title: 'This time now needs payment', description: 'Your therapist has set a session fee. Ask them to send the time again so you can pay and book.', variant: 'destructive' }
+        : { title: t(code && key[code] ? key[code] : 'scheduling.acceptError'), variant: 'destructive' });
       await fetchProposals();
     } finally {
       setActioning(null);

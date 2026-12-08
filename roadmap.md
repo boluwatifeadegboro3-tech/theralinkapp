@@ -394,7 +394,8 @@
 - [ ] Move video sessions to Whereby Embedded (owner chose it Dec 7): server-made rooms, host link for the therapist only; needs the owner's Whereby key and signed data agreement
 
 ## Dec 8: tidy care screens and pay-before-booking
-- [ ] My Therapist in three sections (Sessions, Between sessions, Care plan & records)
-- [ ] Workspace in fewer sections (Before the session, Notes, Plan & payments, Messages)
-- [ ] "Share my earlier entries" only when earlier unshared entries exist
-- [ ] One saved session fee per therapist charged upfront on every booking route (user confirmed free sessions are allowed when no fee is saved)
+- [x] My Therapist in three sections (Sessions, Between sessions, Care plan & records)
+- [x] Workspace in four sections (Before the session, Notes, Plan & payments, Messages)
+- [x] "Share my earlier entries" only when earlier unshared entries exist
+- [x] One saved session fee per therapist charged upfront on every booking route; free only when no fee is saved (rules dry-run on the database)
+- [ ] Real paid booking end to end with a therapist's live Stripe account (needs a therapist who has finished Stripe setup; no real charge made)

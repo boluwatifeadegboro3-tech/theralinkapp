@@ -519,6 +519,13 @@
       "when": 1796671220052,
       "tag": "0073_video_session_rooms",
       "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1796757437008,
+      "tag": "0074_one_saved_session_fee_pay_before_booking",
+      "breakpoints": true
     }
   ]
 }

@@ -55,7 +55,7 @@
 - Library reads (incl. Wellbeing Map topics) are public at /library/<id>; the build bakes their HTML/schema via src/lib/publicGuides.ts and the sitemap, since crawlers skip JS. Personal tools stay signed-in.
 - Search-phrase reads live in src/config/searchPhraseGuides.ts and /mental-health + /get-help bake readable HTML and JSON-LD via src/lib/publicLandings.ts, because crawlers don't run JavaScript.
 - Session payment verification lives in `_shared/session-payment.ts`: only the client pays and Stripe amount/currency/charge must match before recording payment.
-- Fee-carrying session proposals book only via `book-paid-session` + service-only `confirm_paid_session_booking` after Stripe verification, so paid times can't be booked unpaid.
+- One fee per therapist (`therapist_session_fees`); DB triggers stamp it on offered times and block app-made sessions while it exists, so paid times book only via `book-paid-session` + service-only `confirm_paid_session_booking` after Stripe verification.
 - `therapist_treatment_plans` is therapist-written, client-readable only when shared; no-client Workspace shows an empty state, never sample data.
 - Paid-session refunds use `_shared/cancellation-policy.ts` (mirrored in src/lib); only the charge's therapist may refund manually.
 - Pickers open practices with a validated `returnTo` (src/lib/returnRoute.ts) so back returns to the picker.
