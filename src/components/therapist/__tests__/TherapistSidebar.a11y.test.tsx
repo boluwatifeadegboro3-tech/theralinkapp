@@ -23,12 +23,13 @@ describe("TherapistSidebar accessibility", () => {
     expect(results).toHaveNoViolations();
   });
 
-  it("collapses to icon rail without axe violations", async () => {
+  it("renders the tablet rail, with a client page lighting Clients, without axe violations", async () => {
     const { container } = render(
       <SidebarProvider defaultOpen={false}>
-        <TherapistSidebar activeView="dashboard" onViewChange={vi.fn()} />
+        <TherapistSidebar activeView="workspace" onViewChange={vi.fn()} variant="rail" />
       </SidebarProvider>,
     );
+    expect(screen.getByRole("button", { name: /clients/i })).toHaveAttribute("aria-current", "page");
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();

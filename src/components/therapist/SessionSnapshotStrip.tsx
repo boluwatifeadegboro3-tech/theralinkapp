@@ -109,7 +109,6 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
       value: snapshot.avgMood !== null ? `${snapshot.avgMood}/10` : t('sessionSnapshotStrip.noData'),
       sub: t('sessionSnapshotStrip.last7Days'),
       color: moodColor,
-      bg: 'bg-primary/5',
     },
     {
       icon: Brain,
@@ -117,7 +116,6 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
       value: snapshot.avgStress !== null ? `${snapshot.avgStress}/10` : t('sessionSnapshotStrip.noData'),
       sub: t('sessionSnapshotStrip.last7Days'),
       color: stressColor,
-      bg: 'bg-orange-500/5',
     },
     {
       icon: TrendingDown,
@@ -125,7 +123,6 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
       value: snapshot.checkInsThisWeek,
       sub: t('sessionSnapshotStrip.thisWeek'),
       color: snapshot.checkInsThisWeek >= 3 ? 'text-green-600' : 'text-amber-500',
-      bg: 'bg-blue-500/5',
     },
     {
       icon: Zap,
@@ -133,7 +130,6 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
       value: snapshot.spikeCount,
       sub: t('sessionSnapshotStrip.spikesSub'),
       color: snapshot.spikeCount > 0 ? 'text-red-500' : 'text-green-600',
-      bg: snapshot.spikeCount > 0 ? 'bg-red-500/5' : 'bg-green-500/5',
     },
     {
       icon: Moon,
@@ -144,7 +140,6 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
         : snapshot.avgSleep >= 4 ? 'text-green-600'
         : snapshot.avgSleep >= 2.5 ? 'text-amber-500'
         : 'text-red-500',
-      bg: 'bg-indigo-500/5',
     },
     {
       icon: Battery,
@@ -155,7 +150,6 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
         : snapshot.avgEnergy >= 4 ? 'text-green-600'
         : snapshot.avgEnergy >= 2.5 ? 'text-amber-500'
         : 'text-red-500',
-      bg: 'bg-emerald-500/5',
     },
   ];
 
@@ -163,13 +157,13 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
     <div className="space-y-3">
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {cards.map((card) => (
-          <div key={card.label} className={`rounded-xl border border-border/60 ${card.bg} p-3`}>
+          <div key={card.label} className="rounded-xl border border-border/60 bg-card p-3">
             <div className="flex items-center gap-1.5 mb-1">
               <card.icon className={`h-3.5 w-3.5 ${card.color}`} />
-              <span className="text-[11px] text-muted-foreground font-medium">{card.label}</span>
+              <span className="text-[13px] text-muted-foreground font-medium">{card.label}</span>
             </div>
-            <p className={`${card.value === t('sessionSnapshotStrip.noData') ? 'text-sm font-medium' : 'text-xl font-bold'} ${card.color}`}>{card.value}</p>
-            <p className="text-[10px] text-muted-foreground mt-0.5">{card.sub}</p>
+            <p className={card.value === t('sessionSnapshotStrip.noData') ? 'text-sm font-medium text-muted-foreground' : 'font-display text-2xl tabular-nums text-foreground'}>{card.value}</p>
+            <p className="text-[12px] text-muted-foreground mt-0.5">{card.sub}</p>
           </div>
         ))}
       </div>

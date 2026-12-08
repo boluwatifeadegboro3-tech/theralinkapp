@@ -28,12 +28,13 @@ import type { TherapistView } from './TherapistSidebar';
 import {
   ClipboardList, Plus, CheckCircle2, Circle, Trash2,
   Target, BookOpen, Notebook, Video, CalendarPlus,
-   MessageCircle, ChevronRight, Brain, Flag, Download, MoreHorizontal, ClipboardPlus, Lightbulb
+   MessageCircle, ChevronRight, ChevronLeft, Brain, Flag, Download, MoreHorizontal, ClipboardPlus, Lightbulb, Search
 } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useToast } from '@/hooks/use-toast';
 import { exportWorkspacePDF } from '@/lib/exportPDF';
 import type { Client, Assignment } from './types';
+import { format as formatDate } from '@/lib/dateFormat';
 
 interface Goal {
   id: string;
@@ -117,6 +118,7 @@ export function TherapistWorkspace({
   const saveDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const railRef = useRef<HTMLDivElement | null>(null);
   const [canScrollRight, setCanScrollRight] = useState(false);
+  const [listQuery, setListQuery] = useState('');
 
   // 60s ticker so the join-link window (computed from "now") stays live.
   const [now, setNow] = useState<Date>(() => new Date());
@@ -313,64 +315,130 @@ export function TherapistWorkspace({
 
 
   const tabs = [
-    { id: 'prep', label: t('workspace.tabs.beforeSession', 'Before the session'), icon: Brain },
+    { id: 'prep', label: t('workspace.tabs.beforeSessionShort', 'Before session'), icon: Brain },
     { id: 'clinical', label: t('workspace.tabs.notesShort', 'Notes'), icon: Notebook },
-    { id: 'plan', label: t('workspace.tabs.planPayments', 'Plan & payments'), icon: Target },
+    { id: 'plan', label: t('workspace.tabs.planAndPayments', 'Plan and payments'), icon: Target },
     { id: 'messages', label: t('workspace.tabs.messages', 'Messages'), icon: MessageCircle },
   ];
   const sectionHeading = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
 
 
+  const clientName = selectedClient?.profile.nickname || t('workspace.clientFallback', 'Client');
+  const upcoming = sessions
+    .filter((s) => s.status === 'scheduled' && !videoJoinState(s.scheduled_for, s.duration_minutes, now, s.status).ended)
+    .sort((x, y) => x.scheduled_for.localeCompare(y.scheduled_for))[0];
+  const subline = [
+    selectedClient?.connected_at
+      ? t('workspace.clientSince', { date: formatDate(new Date(selectedClient.connected_at), 'MMMM yyyy'), defaultValue: 'Client since {{date}}' })
+      : null,
+    upcoming
+      ? t('workspace.nextSessionOn', { when: formatDate(new Date(upcoming.scheduled_for), 'EEE d MMM, h:mm a'), defaultValue: 'next session {{when}}' })
+      : t('workspace.noSessionBooked', 'no session booked'),
+  ].filter(Boolean).join(' · ');
+  const q = listQuery.trim().toLowerCase();
+  const listed = activeClients.filter((c) => !q || (c.profile.nickname || '').toLowerCase().includes(q));
+  const statusLine = (c: Client) => {
+    if (c.hasRiskFlag) return { text: t('workspace.list.flag', 'Safety flag'), tone: 'bg-secondary' };
+    if (c.moodTrend === 'down') return { text: t('workspace.list.moodDown', 'Mood dipped'), tone: 'bg-secondary' };
+    if ((c.unreadMessages ?? 0) > 0) return { text: t('workspace.list.message', 'New message'), tone: 'bg-primary' };
+    if (c.lastCheckIn) return { text: t('workspace.list.lastMood', { mood: c.lastCheckIn.mood_int, defaultValue: 'Mood {{mood}} out of 10' }), tone: 'bg-primary' };
+    return { text: c.is_external ? t('workspace.list.external', 'Not on Theralink') : t('workspace.list.noCheckIns', 'No check-ins yet'), tone: 'bg-muted-foreground/50' };
+  };
+
   return (
+    <div className="min-w-0 xl:grid xl:grid-cols-[280px_minmax(0,1fr)] xl:gap-8">
+      {/* Client list beside the open client, on computers. Smaller screens go back to Clients instead. */}
+      <aside aria-label={t('workspace.list.aria', 'Your clients')} className="hidden xl:block">
+        <div className="sticky top-4 space-y-3">
+          <label className="flex h-11 items-center gap-2 rounded-xl border border-border bg-card px-3 text-[14px] text-muted-foreground focus-within:border-primary">
+            <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="sr-only">{t('workspace.list.search', 'Search clients')}</span>
+            <input
+              value={listQuery}
+              onChange={(e) => setListQuery(e.target.value)}
+              placeholder={t('workspace.list.searchPlaceholder', 'Search')}
+              className="min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted-foreground"
+            />
+          </label>
+          <ul className="space-y-1">
+            {listed.map((c) => {
+              const st = statusLine(c);
+              const active = c.client_user_id === selectedClientId;
+              const name = c.profile.nickname || t('workspace.clientFallback', 'Client');
+              return (
+                <li key={c.client_user_id}>
+                  <button
+                    type="button"
+                    onClick={() => handleClientChange(c.client_user_id)}
+                    aria-current={active ? 'true' : undefined}
+                    className={`flex w-full items-center gap-3 rounded-2xl border px-3 py-2.5 text-left transition-colors ${active ? 'border-border bg-card shadow-sm' : 'border-transparent hover:bg-card/70'}`}
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sage-pale text-[15px] font-semibold text-forest" aria-hidden="true">{(name[0] || 'C').toUpperCase()}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[15px] font-semibold text-foreground">{name}</span>
+                      <span className="block truncate text-[13px] text-muted-foreground">{st.text}</span>
+                    </span>
+                    <span className={`h-2 w-2 shrink-0 rounded-full ${st.tone}`} aria-hidden="true" />
+                  </button>
+                </li>
+              );
+            })}
+            {listed.length === 0 && (
+              <li className="px-3 py-2 text-[14px] text-muted-foreground">{t('workspace.list.none', 'No clients match.')}</li>
+            )}
+          </ul>
+          {onNavigate && (
+            <button type="button" onClick={() => onNavigate('clients')} className="px-3 text-[14px] font-semibold text-primary hover:underline">
+              {t('workspace.list.manage', 'Invite or manage clients')}
+            </button>
+          )}
+        </div>
+      </aside>
+
     <div className="space-y-6 min-w-0">
-      {/* Header card: who you're working with, then every action for them in one tidy row */}
-      <div className="rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/10 via-card to-card p-5 shadow-sm sm:p-6">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground"><ClipboardList className="h-5 w-5" aria-hidden="true" /></span>
-            <h3 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{t('workspace.title')}</h3>
-            {saving && <span className="text-xs text-muted-foreground">{t('workspace.saving')}</span>}
+      {onNavigate && (
+        <button type="button" onClick={() => onNavigate('clients')} className="-ml-1 inline-flex h-10 items-center gap-1 rounded-lg px-1 text-[15px] font-medium text-muted-foreground hover:text-foreground xl:hidden">
+          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+          {t('workspace.allClients', 'All clients')}
+        </button>
+      )}
+      {/* Who this is, then everything you can do for them. */}
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
+        <div className="flex min-w-0 flex-1 items-center gap-4">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-[22px] font-semibold text-primary-foreground" aria-hidden="true">{(clientName[0] || 'C').toUpperCase()}</span>
+          <div className="min-w-0">
+            <h2 className="font-display text-[30px] leading-tight text-foreground sm:text-[34px]">{clientName}</h2>
+            <p className="text-[14px] text-muted-foreground">
+              {subline}
+              {saving && <span className="ml-2">· {t('workspace.saving')}</span>}
+            </p>
           </div>
-          <Select value={selectedClientId} onValueChange={handleClientChange}>
-            <SelectTrigger className="w-full sm:w-64 h-10 rounded-xl border-primary/25 bg-background font-medium shadow-sm" aria-label={t('clients.selectClient')}>
-              <SelectValue placeholder={t('clients.selectClient')} />
-            </SelectTrigger>
-            <SelectContent>
-              {activeClients.map((c) => (
-                <SelectItem key={c.client_user_id} value={c.client_user_id}>
-                  {c.profile.nickname || 'Client'}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
         </div>
-        <div className="mt-4 flex items-center gap-3">
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground text-lg font-bold shadow-sm" aria-hidden="true">{(selectedClient?.profile.nickname || 'Client').slice(0, 2).toUpperCase()}</span>
-          <div><p className="text-xl font-bold tracking-tight text-foreground">{selectedClient?.profile.nickname || 'Client'}</p><p className="mt-0.5 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary"><span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />Connected client</p></div>
-        </div>
-        <div className="mt-5 border-t border-primary/15 pt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
-          <Button type="button" size="sm" className="h-9 gap-1.5 rounded-md px-4 text-sm" onClick={() => selectedClientId && onAssign?.(selectedClientId)} disabled={!selectedClientId || !onAssign}>
-            <ClipboardPlus className="h-3.5 w-3.5" /> {t('workspace.assign', 'Assign')}
+        <div className="grid grid-cols-[repeat(3,minmax(0,1fr))_44px] gap-2 sm:flex sm:flex-wrap sm:items-center">
+          {joinableSession && (
+            <Button type="button" className="col-span-4 h-11 gap-2 rounded-xl px-4 text-[14px] font-semibold sm:col-span-1" onClick={() => navigate(`/session/${joinableSession.id}`)}>
+              <Video className="h-4 w-4" aria-hidden="true" /> {t('workspace.joinVideo', 'Join video')}
+            </Button>
+          )}
+          <Button type="button" variant="outline" className="h-11 gap-2 rounded-xl px-2 text-[14px] font-semibold sm:px-4" onClick={() => setActiveTab('messages')} disabled={!selectedTCId}>
+            <MessageCircle className="h-4 w-4 hidden sm:block" aria-hidden="true" /> {t('workspace.message', 'Message')}
           </Button>
-          <Button type="button" size="sm" variant="outline" className="h-9 gap-1.5 rounded-md px-4 text-sm" onClick={() => setSuggestOpen(true)} disabled={!selectedClientId}>
-            <Lightbulb className="h-3.5 w-3.5" /> {t('workspace.suggest', 'Suggest')}
+          <Button type="button" variant="outline" className="h-11 gap-2 rounded-xl px-2 text-[14px] font-semibold sm:px-4" onClick={() => setScheduleOpen(true)} disabled={!selectedTCId}>
+            <CalendarPlus className="h-4 w-4 hidden sm:block" aria-hidden="true" /> {t('workspace.book', 'Book')}
           </Button>
-          <Button type="button" size="sm" variant="outline" className="h-9 gap-1.5 rounded-md px-4 text-sm" onClick={() => setScheduleOpen(true)} disabled={!selectedTCId}>
-            <CalendarPlus className="h-3.5 w-3.5" /> {t('workspace.schedule', 'Schedule')}
-          </Button>
-          <Button type="button" size="sm" variant="outline" className="h-9 gap-1.5 rounded-md px-4 text-sm" onClick={() => {
-            if (!joinableSession) return;
-            navigate(`/session/${joinableSession.id}`);
-          }} disabled={!joinableSession} title={joinableSession ? t('workspace.joinVideoRoom') : t('workspace.availableTenMinBefore')}>
-            <Video className="h-3.5 w-3.5" /> {t('workspace.videoCall')}
+          <Button type="button" className="h-11 gap-2 rounded-xl px-2 text-[14px] font-semibold sm:px-4" onClick={() => selectedClientId && onAssign?.(selectedClientId)} disabled={!selectedClientId || !onAssign}>
+            <ClipboardPlus className="h-4 w-4 hidden sm:block" aria-hidden="true" /> {t('workspace.setPractice', 'Set a practice')}
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button type="button" size="sm" variant="ghost" className="col-span-2 h-9 gap-1.5 rounded-md px-3 text-sm text-muted-foreground sm:col-span-1 sm:ml-auto" aria-label={t('workspace.showMoreOptionsAriaLabel')}>
-                <MoreHorizontal className="h-4 w-4" /> <span className="sm:hidden">{t('workspace.more', 'More')}</span>
+              <Button type="button" variant="ghost" size="icon" className="h-11 w-11 rounded-xl text-muted-foreground" aria-label={t('workspace.showMoreOptionsAriaLabel')}>
+                <MoreHorizontal className="h-5 w-5" aria-hidden="true" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
+              <DropdownMenuItem onSelect={() => setSuggestOpen(true)} disabled={!selectedClientId}>
+                <Lightbulb className="mr-2 h-3.5 w-3.5" /> {t('workspace.suggest', 'Suggest a resource')}
+              </DropdownMenuItem>
               <DropdownMenuItem onSelect={handleExportSummary} disabled={!selectedClientId || exportingSummary}>
                 <Download className="mr-2 h-3.5 w-3.5" /> {exportingSummary ? t('workspace.exporting') : t('workspace.exportSummary')}
               </DropdownMenuItem>
@@ -380,9 +448,6 @@ export function TherapistWorkspace({
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        {!joinableSession && (
-          <p className="mt-2 text-[11px] text-muted-foreground">{t('workspace.availableTenMinBefore')}</p>
-        )}
       </div>
 
       {selectedClientId && (
@@ -394,33 +459,32 @@ export function TherapistWorkspace({
         />
       )}
 
-      <div className="relative">
-        <div ref={railRef} onScroll={updateRailOverflow} className="flex gap-1 rounded-2xl border border-border bg-muted/60 p-1 overflow-x-auto scrollbar-hide pr-10 scroll-smooth">
-          {tabs.map((tab) => (
-            <Button
-              key={tab.id}
-              type="button"
-              variant="ghost"
-              onClick={() => setActiveTab(tab.id as typeof activeTab)}
-              className={`h-10 min-w-[100px] flex-1 justify-center rounded-xl flex items-center gap-1.5 px-3 text-sm font-semibold tactile whitespace-nowrap shrink-0 ${
-                activeTab === tab.id
-                  ? 'bg-card text-primary shadow-sm hover:bg-card'
-                  : 'text-muted-foreground hover:bg-card/60 hover:text-foreground'
-              }`}
-            >
-              <tab.icon className="h-3.5 w-3.5 shrink-0" />
-              {tab.label}
-            </Button>
-          ))}
-
+      <div className="relative -mx-1">
+        <div ref={railRef} onScroll={updateRailOverflow} role="tablist" aria-label={clientName} className="flex gap-1 overflow-x-auto scrollbar-hide border-b border-border px-1 pr-10 scroll-smooth">
+          {tabs.map((tab) => {
+            const selected = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setActiveTab(tab.id as typeof activeTab)}
+                className={`-mb-px h-12 shrink-0 whitespace-nowrap border-b-2 px-4 text-[15px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 ${
+                  selected ? 'border-forest font-semibold text-forest' : 'border-transparent font-medium text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
         {canScrollRight && (
-          <Button type="button" variant="outline" size="icon" aria-label={t('workspace.showMoreOptionsAriaLabel')} onClick={() => railRef.current?.scrollBy({ left: 180, behavior: 'smooth' })} className="absolute right-1 top-1 h-8 w-8 rounded-full border-primary/30 bg-background shadow-sm">
+          <Button type="button" variant="outline" size="icon" aria-label={t('workspace.moreSectionsAriaLabel', 'More sections')} onClick={() => railRef.current?.scrollBy({ left: 180, behavior: 'smooth' })} className="absolute right-1 top-2 h-8 w-8 rounded-full bg-background shadow-sm">
             <ChevronRight className="h-4 w-4" />
           </Button>
         )}
       </div>
-
 
       {/* Tab content swap. Kept as the same conditional blocks each tab already
           used (not switched to a mount-preserving pattern — see TherapistWorkspace
@@ -686,6 +750,7 @@ export function TherapistWorkspace({
           initialNote={flagConcernDraft}
         />
       )}
+    </div>
     </div>
   );
 }

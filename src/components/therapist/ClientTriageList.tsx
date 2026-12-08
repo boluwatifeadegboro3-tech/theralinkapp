@@ -6,7 +6,7 @@ import { formatDistanceToNow } from '@/lib/dateFormat';
 import { Button } from '@/components/ui/button';
 import type { Client } from './types';
 
-interface TriageItem {
+export interface TriageItem {
   client: Client;
   reason: string;
   lastActivity: string;
@@ -21,10 +21,14 @@ interface ClientTriageListProps {
   onChat?: (client: Client) => void;
 }
 
-export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTriageListProps) {
+/**
+ * Clients who need a look, most serious first: safety flags, falling mood,
+ * a week without a check-in, never checked in, or low engagement. Shared by
+ * this list and the console's Today "Needs you" list.
+ */
+export function useTriageItems(clients: Client[]): TriageItem[] {
   const { t } = useTranslation('therapist');
-  const [expanded, setExpanded] = useState(false);
-  const triageItems = useMemo(() => {
+  return useMemo(() => {
     const items: TriageItem[] = [];
 
     const getLastActivity = (client: Client) =>
@@ -72,6 +76,12 @@ export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTria
 
     return items.sort((a, b) => (a.severity === 'critical' ? -1 : 1) - (b.severity === 'critical' ? -1 : 1));
   }, [clients, t]);
+}
+
+export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTriageListProps) {
+  const { t } = useTranslation('therapist');
+  const [expanded, setExpanded] = useState(false);
+  const triageItems = useTriageItems(clients);
 
   if (triageItems.length === 0) return null;
 

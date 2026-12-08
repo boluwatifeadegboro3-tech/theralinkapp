@@ -70,12 +70,13 @@ describe("HomeView accessibility", () => {
         onRemoveDemoClients={vi.fn()}
       />,
     );
-    await waitFor(() => expect(screen.getByText(/open prep/i)).toBeInTheDocument());
-    // "Needs attention" is now rendered by ClientTriageList (see HomeView.tsx),
-    // which surfaces this risk-flagged client under its own reason/status text
-    // rather than the old alerts section's "Risk flag active" copy.
+    // The next session leads the page, with its brief one tap away.
+    await waitFor(() => expect(screen.getByRole("button", { name: /read the full brief/i })).toBeInTheDocument());
+    // "Needs you" lists the request, the risk-flagged client (with the shared
+    // triage reason) and the unread messages in one place.
+    expect(screen.getByRole("heading", { name: /needs you/i })).toBeInTheDocument();
     expect(screen.getAllByText(/high distress check in/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/at risk/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/2 new requests/i)).toBeInTheDocument();
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();

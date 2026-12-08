@@ -584,7 +584,8 @@
       "areasOfConcern": "Areas of Concern",
       "notes": "Notes",
       "generalSummary": "General Summary"
-    }
+    },
+    "notGeneratedYet": "Generate a short summary of their recent check-ins and practices before you meet."
   },
   "insights": {
     "title": "Client Insights",
@@ -658,7 +659,11 @@
       "sessions": "Video Sessions",
       "availability": "Availability",
       "prep": "Session Prep",
-      "activity": "Activity"
+      "activity": "Activity",
+      "beforeSessionShort": "Before session",
+      "notesShort": "Notes",
+      "planAndPayments": "Plan and payments",
+      "messages": "Messages"
     },
     "goals": {
       "title": "Treatment Goals",
@@ -696,7 +701,34 @@
     "assign": "Assign",
     "suggest": "Suggest",
     "schedule": "Schedule",
-    "more": "More"
+    "more": "More",
+    "clientFallback": "Client",
+    "noSessionBooked": "no session booked",
+    "list": {
+      "flag": "Safety flag",
+      "moodDown": "Mood dipped",
+      "message": "New message",
+      "external": "Not on Theralink",
+      "noCheckIns": "No check-ins yet",
+      "aria": "Your clients",
+      "search": "Search clients",
+      "searchPlaceholder": "Search",
+      "none": "No clients match.",
+      "manage": "Invite or manage clients",
+      "lastMood": "Mood {{mood}} out of 10"
+    },
+    "allClients": "All clients",
+    "joinVideo": "Join video",
+    "message": "Message",
+    "book": "Book",
+    "setPractice": "Set a practice",
+    "moreSectionsAriaLabel": "More sections",
+    "sections": {
+      "sinceLastSession": "Since the last session",
+      "sessionPayments": "Session payments"
+    },
+    "clientSince": "Client since {{date}}",
+    "nextSessionOn": "next session {{when}}"
   },
   "availability": {
     "title": "Weekly Availability",
@@ -1857,7 +1889,50 @@
     "moodLabel": "Mood",
     "stressLabel": "Stress",
     "readBrief": "Read the brief",
-    "joinVideo": "Join video"
+    "joinVideo": "Join video",
+    "needs": {
+      "requestsDetail": "Read their intake before you accept.",
+      "review": "Review",
+      "open": "Open",
+      "message": "{{name}} sent a message",
+      "finished": "{{name}} finished a practice"
+    },
+    "laterToday": "Later today",
+    "facts": {
+      "safety": "Safety flag",
+      "moodDipped": "Mood dipped",
+      "moodLifting": "Mood lifting",
+      "mood": "Latest mood",
+      "checkIns": "Check-ins",
+      "noCheckIns": "None shared since you connected.",
+      "practiceDone": "Practice done",
+      "practiceOpen": "Practice set",
+      "topics": "To talk about",
+      "moodText": "{{mood}} out of 10 on {{when}}."
+    },
+    "nextSession": "Next session",
+    "readFullBrief": "Read the full brief",
+    "joinOpens": "The join button opens 10 minutes before the start.",
+    "noSessionsTitle": "No sessions booked",
+    "noSessionsBody": "Offer times on your profile and clients can book them, or book one from a client page.",
+    "openSessions": "Open Sessions",
+    "finished": "Video · finished",
+    "nextUp": "Video · next up",
+    "video": "Video",
+    "writeNotes": "Write notes",
+    "tomorrow": "Tomorrow",
+    "needsYou": "Needs you",
+    "needsNothing": "Nothing is waiting on you. Clients who need a look will show here.",
+    "thisWeek": "This week",
+    "week": {
+      "sessions": "sessions booked",
+      "practices": "practices done",
+      "checkIns": "check-ins shared",
+      "ofCount": "{{done}} of {{total}}",
+      "moodSteady": "Average mood {{avg}} out of 10, about the same as last week.",
+      "moodUp": "Average mood {{avg}} out of 10, up {{delta}} on last week.",
+      "moodDown": "Average mood {{avg}} out of 10, down {{delta}} on last week."
+    }
   },
   "sessionSavingsCard": {
     "footer": "Reading this digest = <1>~{{minutes}} minutes saved</1> at the start of your session.",
@@ -2015,7 +2090,8 @@
       "errorDesc": "Failed to generate session prep."
     },
     "loadErrorTitle": "Couldn't load your dashboard",
-    "loadErrorDesc": "Something went wrong loading your clients. Please try again."
+    "loadErrorDesc": "Something went wrong loading your clients. Please try again.",
+    "reviewRequests": "Review"
   },
   "welcome": {
     "meta": {
@@ -2962,5 +3038,27 @@
       "session": "Session notes",
       "homework": "Homework"
     }
+  },
+  "consoleNav": {
+    "today": "Today",
+    "clients": "Clients",
+    "sessions": "Sessions",
+    "messages": "Messages",
+    "insights": "Insights",
+    "profile": "Profile and availability",
+    "billing": "Fees and billing",
+    "saved": "Saved resources",
+    "settings": "Settings",
+    "notifications": "Notifications",
+    "practicesSet": "Practices you have set",
+    "railAriaLabel": "Console places",
+    "yourAccount": "Your profile and practice",
+    "ariaLabel": "Therapist console",
+    "yourPractice": "Your practice",
+    "you": "You",
+    "switchToOwnApp": "Switch to my own app",
+    "moreDescription": "Insights, notifications and your practice settings",
+    "yourWork": "Your work",
+    "notificationsWithCount": "Notifications, {{count}} new"
   }
 }
