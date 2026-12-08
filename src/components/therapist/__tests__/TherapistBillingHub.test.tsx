@@ -10,7 +10,7 @@ vi.mock('@/integrations/supabase/client', () => ({ supabase: {
   functions: { invoke },
   from: (table: string) => {
     const billing = { practice_name: 'Example Practice', npi: null, license_number: 'REG-100', license_state: 'UK', taxonomy_code: null, practice_address: 'Practice address', practice_phone: null };
-    const data = table === 'session_charges' ? [{ id: 'charge-1', client_id: 'client-1', session_date: '2026-11-27', amount: 60, currency: 'gbp', paid_status: payment.unpaid ? 'unpaid' : 'paid', cpt_code: null, diagnosis_code: null, stripe_checkout_session_id: 'cs_test' }] : table === 'profiles' ? { nickname: 'Client display name' } : billing;
+    const data = table === 'therapist_session_fees' ? null : table === 'session_charges' ? [{ id: 'charge-1', client_id: 'client-1', session_date: '2026-11-27', amount: 60, currency: 'gbp', paid_status: payment.unpaid ? 'unpaid' : 'paid', cpt_code: null, diagnosis_code: null, stripe_checkout_session_id: 'cs_test' }] : table === 'profiles' ? { nickname: 'Client display name' } : billing;
     const builder = { select: () => builder, eq: () => builder, order: () => builder, limit: async () => ({ data, error: null }), maybeSingle: async () => ({ data, error: null }), upsert };
     return builder;
   },
