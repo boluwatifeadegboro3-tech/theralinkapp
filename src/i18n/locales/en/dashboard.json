@@ -3026,7 +3026,8 @@
       "momentAshamedWrite": "Ashamed: kind words",
       "momentTearfulWrite": "Tearful: what it is about",
       "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release"
+      "momentGuiltyWrite": "Guilt: repair or release",
+      "momentWorstBestLikelyWrite": "Worst, best, most likely"
     },
     "preview": {
       "moodBetter": "Felt a bit better afterwards",

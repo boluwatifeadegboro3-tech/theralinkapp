@@ -72,6 +72,9 @@ const MomentTearful = lazyWithRetry(() => import("./pages/moments/extraMoments")
 const MomentDreading = lazyWithRetry(() => import("./pages/moments/extraMoments").then((m) => ({ default: m.DreadingMoment })));
 const MomentPressure = lazyWithRetry(() => import("./pages/moments/pressureMoments").then((m) => ({ default: m.PressureMoment })));
 const MomentGuilty = lazyWithRetry(() => import("./pages/moments/extraMoments").then((m) => ({ default: m.GuiltyMoment })));
+const MomentHandOnHeart = lazyWithRetry(() => import("./pages/moments/resetMoments").then((m) => ({ default: m.HandOnHeartMoment })));
+const MomentLookAround = lazyWithRetry(() => import("./pages/moments/resetMoments").then((m) => ({ default: m.LookAroundMoment })));
+const MomentWorstBestLikely = lazyWithRetry(() => import("./pages/moments/resetMoments").then((m) => ({ default: m.WorstBestLikelyMoment })));
 const MomentSelfDoubt = lazyWithRetry(() => import("./pages/moments/SelfDoubt"));
 const MomentSensoryOverload = lazyWithRetry(() => import("./pages/moments/SensoryOverload"));
 const QuickMomentCapture = lazyWithRetry(() => import("./pages/QuickMomentCapture"));
@@ -360,6 +363,9 @@ const router = createBrowserRouter(
         { path: "/moments/restless", element: <MomentRestless /> },
         { path: "/moments/ashamed", element: <MomentAshamed /> },
         { path: "/moments/tearful", element: <MomentTearful /> },
+        { path: "/moments/hand-on-heart", element: <MomentHandOnHeart /> },
+        { path: "/moments/look-around", element: <MomentLookAround /> },
+        { path: "/moments/worst-best-likely", element: <MomentWorstBestLikely /> },
         { path: "/moments/heartbreak", element: <MomentHeartbreak /> },
         { path: "/moments/jealous", element: <MomentJealous /> },
         { path: "/moments/homesick", element: <MomentHomesick /> },
