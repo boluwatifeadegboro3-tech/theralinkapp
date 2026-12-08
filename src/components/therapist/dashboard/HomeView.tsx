@@ -18,7 +18,7 @@ import { therapistFullName } from '@/lib/therapistName';
 import { Link, useNavigate } from 'react-router-dom';
 import { Inbox } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { NextVideoCallCard } from '@/components/communication/NextVideoCallCard';
+import { videoJoinState } from '@/lib/videoJoinWindow';
 import { SetupChecklist } from './SetupChecklist';
 
 interface HomeViewProps {
@@ -64,7 +64,6 @@ export function HomeView({
   const hasDemoClients = activeClients.some((c) => c.is_demo);
   const defaultClientName = t('homeView.defaultClientName');
 
-  const navigate = useNavigate();
   const [todaySessions, setTodaySessions] = useState<SessionRow[]>([]);
   // Next booked sessions after today, listed when today itself is empty.
   const [upcomingSessions, setUpcomingSessions] = useState<SessionRow[]>([]);
