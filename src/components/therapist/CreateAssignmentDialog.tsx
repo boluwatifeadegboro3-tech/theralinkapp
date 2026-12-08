@@ -23,30 +23,28 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import type { Client, Track, Skill } from './types';
+import type { Track, Skill } from './types';
+import type { ShareWithClientInput } from '@/lib/shareWithClient';
+import { SelectGroup, SelectLabel } from '@/components/ui/select';
 import { assignableOptions } from '@/config/assignableItems';
 import { normaliseResourceUrl } from './SuggestResourceDialog';
 import { ArrowLeft } from 'lucide-react';
 
+/** The little this dialog needs to know about a client. */
+export interface AssignableClient { client_user_id: string; profile: { nickname?: string | null } }
+
 interface CreateAssignmentDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  activeClients: Client[];
+  activeClients: AssignableClient[];
   tracks: Track[];
   skills: Skill[];
-  onCreateAssignment: (data: {
-    clientIds: string[];
-    type: string;
-    itemId: string;
-    title: string;
-    instructions: string;
-    dueDate: string;
-    target?: string;
-    resourceUrl?: string | null;
-  }) => Promise<void>;
+  onCreateAssignment: (data: ShareWithClientInput) => Promise<void>;
   isCreating: boolean;
   hideTrigger?: boolean;
   defaultClientIds?: string[];
+  /** Opened for one client: the client picker is hidden. */
+  singleClient?: boolean;
 }
 
 export function CreateAssignmentDialog({
@@ -59,8 +57,15 @@ export function CreateAssignmentDialog({
   isCreating,
   hideTrigger,
   defaultClientIds,
+  singleClient,
 }: CreateAssignmentDialogProps) {
   const { t } = useTranslation('therapist');
+  const { t: tTools } = useTranslation('tools');
+  // Every Toolkit exercise a client can open directly.
+  const hubSections = tTools('allToolsHub.sections', { returnObjects: true }) as Record<string, { label?: string; tools?: Record<string, { title?: string }> }>;
+  const TOOL_GROUPS = Object.entries(hubSections && typeof hubSections === 'object' ? hubSections : {})
+    .filter(([id, sec]) => id !== 'assessments' && sec?.tools)
+    .map(([id, sec]) => ({ id, label: sec.label ?? id, tools: Object.entries(sec.tools ?? {}).map(([toolId, tool]) => ({ id: toolId, label: tool?.title ?? toolId })) }));
   const [selectedClientIds, setSelectedClientIds] = useState<Set<string>>(new Set());
   const [type, setType] = useState('');
   const [itemId, setItemId] = useState('');
@@ -117,7 +122,8 @@ export function CreateAssignmentDialog({
   const handleSubmit = async () => {
     await onCreateAssignment({
       clientIds: Array.from(selectedClientIds),
-      type: type || 'custom',
+      type: type === 'tool' ? 'skill' : type || 'custom',
+      suggestionType: type === 'tool' ? 'skill' : null,
       itemId,
       title,
       instructions,
@@ -144,9 +150,9 @@ export function CreateAssignmentDialog({
 
       <SheetContent side="right" className="w-full sm:max-w-lg flex flex-col gap-0 p-0 bg-background">
         <DialogHeader className="px-6 pt-6 pb-4 border-b border-border/60 text-left">
-          <DialogTitle className="text-xl font-semibold tracking-tight">{t('assignments.create')}</DialogTitle>
+          <DialogTitle className="text-xl font-semibold tracking-tight">{t('assignments.shareTitle', 'Share with your client')}</DialogTitle>
           <DialogDescription>
-            {t('assignments.createDescription')}
+            {t('assignments.shareDescription', 'An exercise, a read, a link or anything in your own words. They are notified straight away and reminded before the due date.')}
           </DialogDescription>
         </DialogHeader>
         {reviewing ? (
@@ -168,7 +174,7 @@ export function CreateAssignmentDialog({
         <div className="flex-1 overflow-y-auto space-y-5 px-6 py-5">
 
           {/* Multi-client selector */}
-          <div className="space-y-2">
+          <div className={singleClient ? 'hidden' : 'space-y-2'}>
             <div className="flex items-center justify-between">
               <Label>{t('assignments.selectClients')}</Label>
               <div className="flex items-center gap-3">
@@ -233,10 +239,11 @@ export function CreateAssignmentDialog({
           <div className="space-y-2">
             <Label>{t('assignments.assignmentType')}</Label>
             <Select value={type} onValueChange={(v) => { setType(v); setItemId(''); setTarget(''); }}>
-              <SelectTrigger>
+              <SelectTrigger aria-label={t('assignments.assignmentType')}>
                 <SelectValue placeholder={t('assignments.selectTypePlaceholder')} />
               </SelectTrigger>
               <SelectContent>
+                <SelectItem value="tool">{t('assignments.typeTool', 'Toolkit exercise')}</SelectItem>
                 <SelectItem value="track">{t('assignments.typeTrack')}</SelectItem>
                 <SelectItem value="module">{t('assignments.typeModule')}</SelectItem>
                 <SelectItem value="skill">{t('assignments.typeSkillPractice')}</SelectItem>
@@ -250,6 +257,23 @@ export function CreateAssignmentDialog({
             </Select>
           </div>
 
+          {type === 'tool' && (
+            <div className="space-y-2">
+              <Label>{t('assignments.chooseTool', 'Choose an exercise')}</Label>
+              <Select value={target} onValueChange={(val) => { setTarget(val); const tool = TOOL_GROUPS.flatMap((g) => g.tools).find((x) => x.id === val); if (tool) setTitle(tool.label); }}>
+                <SelectTrigger aria-label={t('assignments.chooseTool', 'Choose an exercise')}><SelectValue placeholder={t('assignments.chooseItemPlaceholder', 'Pick one')} /></SelectTrigger>
+                <SelectContent>
+                  {TOOL_GROUPS.map((group) => (
+                    <SelectGroup key={group.id}>
+                      <SelectLabel className="text-xs text-muted-foreground">{group.label}</SelectLabel>
+                      {group.tools.map((tool) => <SelectItem key={`${group.id}-${tool.id}`} value={tool.id}>{tool.label}</SelectItem>)}
+                    </SelectGroup>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
+
           {type === 'track' && (
             <div className="space-y-2">
               <Label>{t('assignments.selectTrack')}</Label>
@@ -261,7 +285,7 @@ export function CreateAssignmentDialog({
                   if (track) setTitle(t('assignments.completeTrackPrefix', { name: track.name }));
                 }}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label={t('assignments.selectTrack')}>
                   <SelectValue placeholder={t('assignments.chooseTrackPlaceholder')} />
                 </SelectTrigger>
                 <SelectContent>
@@ -286,7 +310,7 @@ export function CreateAssignmentDialog({
                   if (opt) setTitle(opt.label);
                 }}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label={t('assignments.chooseItem', 'Choose what to assign')}>
                   <SelectValue placeholder={t('assignments.chooseItemPlaceholder', 'Pick one')} />
                 </SelectTrigger>
                 <SelectContent>
@@ -309,7 +333,7 @@ export function CreateAssignmentDialog({
                   if (skill) setTitle(t('assignments.practiceSkillPrefix', { name: skill.name }));
                 }}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label={t('assignments.selectSkill')}>
                   <SelectValue placeholder={t('assignments.chooseSkillPlaceholder')} />
                 </SelectTrigger>
                 <SelectContent>
@@ -324,8 +348,9 @@ export function CreateAssignmentDialog({
           )}
 
           <div className="space-y-2">
-            <Label>{t('assignments.titleLabel')}</Label>
+            <Label htmlFor="assign-title">{t('assignments.titleLabel')}</Label>
             <Input
+              id="assign-title"
               placeholder={t('assignments.titlePlaceholder')}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -341,8 +366,9 @@ export function CreateAssignmentDialog({
           </div>
 
           <div className="space-y-2">
-            <Label>{t('assignments.instructionsLabel')}</Label>
+            <Label htmlFor="assign-instructions">{t('assignments.instructionsLabel')}</Label>
             <Textarea
+              id="assign-instructions"
               placeholder={t('assignments.instructionsPlaceholder')}
               value={instructions}
               onChange={(e) => setInstructions(e.target.value)}
@@ -351,12 +377,15 @@ export function CreateAssignmentDialog({
           </div>
 
           <div className="space-y-2">
-            <Label>{t('assignments.dueDateOptional')}</Label>
+            <Label htmlFor="assign-due">{t('assignments.dueDateOptional')}</Label>
             <Input
+              id="assign-due"
+              min={new Date().toISOString().slice(0, 10)}
               type="date"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
             />
+            <p className="text-xs text-muted-foreground">{t('assignments.dueReminderHint', 'With a due date, your client gets one reminder the day before.')}</p>
           </div>
         </div>
         )}
@@ -377,11 +406,11 @@ export function CreateAssignmentDialog({
           )}
           <Button
             onClick={reviewing ? handleSubmit : () => setReviewing(true)}
-            disabled={isCreating || count === 0 || !title.trim() || linkInvalid || (type === 'external_link' && !resourceUrl)}
+            disabled={isCreating || count === 0 || !title.trim() || linkInvalid || (type === 'external_link' && !resourceUrl) || (type === 'tool' && !target)}
           >
             {!reviewing ? t('assignments.review', 'Review before sending') : isCreating ? t('assignments.creating') : count > 1
               ? t('assignments.assignToCount', { count })
-              : t('assignments.create')}
+              : t('assignments.send', 'Send')}
           </Button>
         </DialogFooter>
       </SheetContent>

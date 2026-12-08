@@ -64,7 +64,10 @@ export function HomeView({
   const hasDemoClients = activeClients.some((c) => c.is_demo);
   const defaultClientName = t('homeView.defaultClientName');
 
+  const navigate = useNavigate();
   const [todaySessions, setTodaySessions] = useState<SessionRow[]>([]);
+  // Next booked sessions after today, listed when today itself is empty.
+  const [upcomingSessions, setUpcomingSessions] = useState<SessionRow[]>([]);
   const [loadingSessions, setLoadingSessions] = useState(true);
   const [checkInsToday, setCheckInsToday] = useState(0);
   const [pendingRequests, setPendingRequests] = useState(0);
@@ -98,9 +101,12 @@ export function HomeView({
           .select('id, scheduled_for, duration_minutes, therapist_client_id')
           .eq('status', 'scheduled')
           .gte('scheduled_for', dayStart.toISOString())
-          .lte('scheduled_for', dayEnd.toISOString())
-          .order('scheduled_for');
-        if (!cancelled) setTodaySessions((data as SessionRow[]) || []);
+          .order('scheduled_for')
+          .limit(40);
+        if (cancelled) return;
+        const rows = ((data as SessionRow[]) || []);
+        setTodaySessions(rows.filter((r) => new Date(r.scheduled_for) <= dayEnd));
+        setUpcomingSessions(rows.filter((r) => new Date(r.scheduled_for) > dayEnd));
       } catch (err) {
         console.error('HomeView today sessions fetch failed', err);
       } finally {
@@ -205,6 +211,8 @@ export function HomeView({
     () => internalClients.find((c) => c.client_user_id === noteClientId) || null,
     [internalClients, noteClientId]
   );
+
+  const listedSessions = todaySessions.length > 0 ? todaySessions : upcomingSessions.slice(0, 3);
 
   const nextSessionTime = todaySessions[0]
     ? format(parseISO(todaySessions[0].scheduled_for), 'h:mm a')
@@ -422,20 +430,20 @@ export function HomeView({
         </section>
       )}
 
-      <NextVideoCallCard />
-
       {/* Today's sessions */}
       <section>
-        <p className="eyebrow mb-3">{t('homeView.todaysSessions')}</p>
+        <p className="eyebrow mb-3">{todaySessions.length > 0 || listedSessions.length === 0 ? t('homeView.todaysSessions') : t('homeView.upcomingSessions', 'Upcoming sessions')}</p>
         {loadingSessions ? (
           <Skeleton className="rounded-[18px] h-20" />
-        ) : todaySessions.length === 0 ? (
+        ) : listedSessions.length === 0 ? (
           <div className="rounded-[18px] bg-card border border-card-border p-5 text-center">
-            <p className="text-sm text-muted-foreground">{t('homeView.noSessionsToday')}</p>
+            <p className="text-sm text-muted-foreground">{t('homeView.noSessionsBooked', 'No sessions booked yet.')}</p>
           </div>
         ) : (
           <div className="space-y-2.5">
-            {todaySessions.map((s) => {
+            {listedSessions.map((s) => {
+              const isToday = todaySessions.includes(s);
+              const join = videoJoinState(s.scheduled_for, s.duration_minutes, now, 'scheduled');
               const c = activeClients.find((cl) => cl.therapistClientId === s.therapist_client_id);
               const name = c?.profile.nickname || defaultClientName;
               const mood = c?.lastCheckIn?.mood_int;
@@ -459,7 +467,7 @@ export function HomeView({
                       <p className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1.5">
                         <Video className="h-3 w-3 shrink-0" />
                         <span className="truncate">
-                          {t('homeView.sessionLine', { time: format(parseISO(s.scheduled_for), 'h:mm a'), count: checkInsCount })}
+                          {t('homeView.sessionLine', { time: format(parseISO(s.scheduled_for), isToday ? 'h:mm a' : 'EEE d MMM · h:mm a'), count: checkInsCount })}
                         </span>
                       </p>
                     </div>
@@ -509,6 +517,9 @@ export function HomeView({
                       {t('homeView.joinVideo', 'Join video')}
                     </button>
                   </div>
+                  {!join.canJoin && !join.ended && (
+                    <p className="text-[11px] text-muted-foreground">{t('homeView.joinOpens', 'The join button opens 10 minutes before the start.')}</p>
+                  )}
                 </div>
               );
             })}

@@ -1,5 +1,26 @@
 # Roadmap
 
+## Current request (Dec 8, 19:49): frictionless therapist–client connection
+- [ ] Check-in: person feels heard and sees it reaches their next session
+- [ ] Billing & superbills: simpler, fewer things on one screen
+- [ ] Therapist's personal plan per client with trackable goals
+- [ ] Smooth return after Google sign-in / sign-up (no glitch)
+- [ ] Therapist onboarding questions before create account
+- [ ] Image 1: one forward button on optional onboarding steps
+- [ ] Welcome message sent as a normal message when a client connects
+- [ ] Review & submit shows everything the therapist wrote, cleanly
+- [ ] Image 2: profile questions pop-up only when not already answered
+- [ ] Image 3: import accepts more than CSV; ask about emailing invitations; respects plan
+- [ ] Workspace in the footer in place of Clients; stands alone, not under Session Prep (image 5)
+- [ ] Email invite for people without an account: one simple path for everyone
+- [ ] Therapist console always opens on its dashboard
+- [ ] Assign exercise and personal suggestion become one; share anything
+- [ ] Clients notified of new exercises and reminded before the due date
+- [ ] Image 4: sign-in "not recognised" error
+- [ ] Image 6: intake review shows everything properly
+- [ ] No double booking: taken times show unavailable with "message therapist"
+- [ ] Image 7: upcoming video call listed under Today's sessions
+
 ## Current request (Nov 29): Calm Now, Toolkit, Thera upgrade and polish
 - [x] Sharing agreement only when inviting own therapist
 - [x] Breathe with me opens the breathing circle (browser-verified)

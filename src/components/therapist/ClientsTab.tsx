@@ -22,6 +22,9 @@ export type MoodFilter = 'all' | 'risk' | 'up' | 'down' | 'stable' | 'low-engage
 export type ClientSortOption = 'last-active' | 'risk' | 'name';
 
 interface ClientsTabProps {
+  /** Places left on the plan for the import dialog; null when unlimited. */
+  clientsRemaining?: number | null;
+  onUpgrade?: () => void;
   activeClients: Client[];
   pendingClients: Client[];
   pendingInvitations?: PendingInvitationRow[];
@@ -58,6 +61,8 @@ export function ClientsTab({
   onNameChange,
   onAssignExercise,
   onRefresh,
+  clientsRemaining,
+  onUpgrade,
 
   onOpenPrepInWorkspace,
   initialMoodFilter,
@@ -384,7 +389,7 @@ export function ClientsTab({
 
   return (
     <>
-    <ImportClientsDialog open={importOpen} onOpenChange={setImportOpen} onImported={() => onRefresh?.()} />
+    <ImportClientsDialog open={importOpen} onOpenChange={setImportOpen} onImported={() => onRefresh?.()} clientsRemaining={clientsRemaining} onUpgrade={onUpgrade} />
     <AnimatePresence mode="wait">
       <motion.div
         key={detailClient ? 'detail' : 'list'}

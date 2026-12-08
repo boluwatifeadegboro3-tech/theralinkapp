@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { TherapistSubscriptionCard } from './TherapistSubscriptionCard';
 import { Download, Receipt, RefreshCw } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -17,7 +20,20 @@ import { readFunctionError } from '@/lib/functionError';
 type Charge = Pick<Database['public']['Tables']['session_charges']['Row'], 'id' | 'client_id' | 'session_date' | 'amount' | 'currency' | 'paid_status' | 'cpt_code' | 'diagnosis_code' | 'paid_via' | 'paid_at' | 'stripe_checkout_session_id'>;
 
 export function TherapistBillingHub() {
-  const { user, profile } = useAuth();
+  const { user } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const billingTabs = ['getting-paid', 'payments', 'superbills', 'your-plan'];
+  const aliases: Record<string, string> = { subscription: 'your-plan', plan: 'your-plan', receipts: 'superbills', 'card-payments': 'getting-paid', 'session-payments': 'payments', 'billing-details': 'superbills' };
+  const requested = searchParams.get('billingTab') || searchParams.get('section') || searchParams.get('tab') || '';
+  const resolved = aliases[requested] || requested;
+  const tab = billingTabs.includes(resolved) ? resolved : 'getting-paid';
+  const selectTab = (value: string) => {
+    setSearchParams(previous => {
+      const next = new URLSearchParams(previous);
+      next.set('billingTab', value);
+      return next;
+    });
+  };
   const { toast } = useToast();
   const [charges, setCharges] = useState<Charge[]>([]);
   const [billing, setBilling] = useState<BillingProfile | null>(null);
@@ -108,29 +124,47 @@ export function TherapistBillingHub() {
 
   if (!user) return null;
   return (
-    <div className="space-y-8" data-tour="therapist-billing-hub">
-      <section aria-labelledby="card-payments-title" className="space-y-3 border-b border-border pb-6">
+    <Tabs value={tab} onValueChange={selectTab} className="min-w-0 space-y-6" data-tour="therapist-billing-hub">
+      <div className="max-w-full overflow-x-auto pb-1">
+        <TabsList aria-label="Billing sections" className="w-max justify-start">
+          <TabsTrigger value="getting-paid">Getting paid</TabsTrigger>
+          <TabsTrigger value="payments">Payments</TabsTrigger>
+          <TabsTrigger value="superbills">Superbills</TabsTrigger>
+          <TabsTrigger value="your-plan">Your plan</TabsTrigger>
+        </TabsList>
+      </div>
+      <TabsContent value="getting-paid" forceMount hidden={tab !== 'getting-paid'} className="space-y-6">
+        <p className="text-sm text-muted-foreground">Save your session fee, then set up card payments so clients can pay you.</p>
+      <section aria-labelledby="card-payments-title" className="space-y-5">
         <h3 id="card-payments-title" className="text-base font-semibold">Session card payments</h3>
-        <SessionFeeCard />
-        <CardPaymentsCard />
+        <ol className="space-y-6">
+          <li className="space-y-3"><p className="text-sm font-medium">1 Save your fee</p><SessionFeeCard /></li>
+          <li className="space-y-3"><p className="text-sm font-medium">2 Set up card payments</p><CardPaymentsCard /></li>
+        </ol>
       </section>
+      </TabsContent>
+      <TabsContent value="payments" forceMount hidden={tab !== 'payments'} className="space-y-6">
+        <p className="text-sm text-muted-foreground">Review received and outstanding session payments and check their status.</p>
       <section aria-labelledby="session-payments-title" className="space-y-4 border-b border-border pb-6">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 id="session-payments-title" className="text-base font-semibold">Session payments</h3>
           <Button variant="outline" size="sm" className="gap-2" onClick={() => setRevision(value => value + 1)} disabled={loading}><RefreshCw className="h-4 w-4" aria-hidden="true" />Refresh payments</Button>
         </div>
-        {loading ? <BrandLoader /> : failed ? <p role="alert">We couldn't load your session payments. Please refresh.</p> : charges.length === 0 ? <p className="text-sm text-muted-foreground">No charges yet. Open a client's Workspace → Plan & payments to log a session fee. Clients pay under My therapist → Session receipts.</p> : (
+        {loading ? <BrandLoader /> : failed ? <p role="alert">We couldn't load your session payments. Please refresh.</p> : charges.length === 0 ? <p className="text-sm text-muted-foreground">No session payments yet. They appear here after a client pays for a booking.</p> : (
           <ul className="divide-y divide-border" aria-label="Session payment records">
             {charges.map(item => <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
               <div className="space-y-1"><p className="text-sm font-medium">{item.session_date} · {item.amount.toFixed(2)} {item.currency.toUpperCase()}</p><p className="text-xs text-muted-foreground capitalize">{item.paid_status}{item.paid_via ? ` · ${item.paid_via === 'card' ? 'Stripe card' : 'Recorded manually'}` : ''}{item.paid_at ? ` · ${new Date(item.paid_at).toLocaleDateString()}` : ''}</p></div>
               <div className="flex flex-wrap gap-2">
                 {item.paid_status === 'unpaid' && item.stripe_checkout_session_id && <Button variant="outline" size="sm" disabled={checkingCharge !== null} onClick={() => verifyCharge(item.id)}>{checkingCharge === item.id ? 'Checking…' : 'Check card payment'}</Button>}
-                <Button variant="ghost" size="sm" onClick={() => setSelected(item.id)}>View receipt</Button>
+                <Button variant="ghost" size="sm" onClick={() => { setSelected(item.id); selectTab('superbills'); }}>View receipt</Button>
               </div>
             </li>)}
           </ul>
         )}
       </section>
+      </TabsContent>
+      <TabsContent value="superbills" forceMount hidden={tab !== 'superbills'} className="space-y-6">
+        <p className="text-sm text-muted-foreground">Pick a session, review its superbill, then download it to share with your client.</p>
       <section aria-labelledby="superbill-title" className="space-y-5 border-b border-border pb-6">
         <div>
           <h3 id="superbill-title" className="flex items-center gap-2 text-base font-semibold"><Receipt className="h-5 w-5 text-primary" aria-hidden="true" /> Superbills &amp; session receipts</h3>
@@ -169,6 +203,11 @@ export function TherapistBillingHub() {
         )}
       </section>
       <BillingDetailsCard therapistId={user.id} onSaved={() => setRevision(value => value + 1)} />
-    </div>
+      </TabsContent>
+      <TabsContent value="your-plan" forceMount hidden={tab !== 'your-plan'} className="space-y-6">
+        <p className="text-sm text-muted-foreground">Review your Theralink subscription, client allowance and plan options.</p>
+        <TherapistSubscriptionCard />
+      </TabsContent>
+    </Tabs>
   );
 }

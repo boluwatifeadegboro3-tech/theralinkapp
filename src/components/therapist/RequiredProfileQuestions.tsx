@@ -26,14 +26,24 @@ export function RequiredProfileQuestions({ userId }: { userId: string }) {
 
   useEffect(() => {
     let cancelled = false;
+    setOpen(false);
     (async () => {
       const { data } = await supabase
         .from('profiles')
-        .select('therapist_how_i_work, sliding_scale, public_sliding_scale, sliding_scale_note')
+        .select('therapist_how_i_work, therapist_how_i_work_pending, sliding_scale, public_sliding_scale, sliding_scale_note')
         .eq('id', userId)
         .maybeSingle();
       if (cancelled || !data) return;
-      if (!data.therapist_how_i_work?.trim()) {
+      const answered = (value: unknown) => typeof value === 'string' && value.trim().length > 0;
+      if (answered(data.therapist_how_i_work) || answered(data.therapist_how_i_work_pending)) return;
+      // Select existing application columns without requiring a new schema column.
+      // Some deployments also retain this answer on the application itself.
+      const { data: applications, error: applicationError } = await supabase
+        .from('therapist_applications').select('*').eq('user_id', userId);
+      if (cancelled || applicationError) return;
+      if ((applications ?? []).some(row => answered((row as unknown as Record<string, unknown>).therapist_how_i_work) ||
+        answered((row as unknown as Record<string, unknown>).therapist_how_i_work_pending))) return;
+      {
         setSliding(!!(data.sliding_scale ?? data.public_sliding_scale));
         setSlidingNote(data.sliding_scale_note ?? '');
         setOpen(true);

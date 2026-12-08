@@ -5563,6 +5563,7 @@ export type Database = {
           completed_at: string | null
           created_at: string | null
           due_date: string | null
+          due_reminder_sent_at: string | null
           id: string
           instructions: string | null
           personal_note: string | null
@@ -5582,6 +5583,7 @@ export type Database = {
           completed_at?: string | null
           created_at?: string | null
           due_date?: string | null
+          due_reminder_sent_at?: string | null
           id?: string
           instructions?: string | null
           personal_note?: string | null
@@ -5600,6 +5602,7 @@ export type Database = {
           completed_at?: string | null
           created_at?: string | null
           due_date?: string | null
+          due_reminder_sent_at?: string | null
           id?: string
           instructions?: string | null
           personal_note?: string | null
@@ -5875,6 +5878,7 @@ export type Database = {
           sharing_default_by_therapist: boolean
           status: string
           therapist_user_id: string
+          welcome_sent_at: string | null
         }
         ComputedFields: never
         Insert: {
@@ -5895,6 +5899,7 @@ export type Database = {
           sharing_default_by_therapist?: boolean
           status?: string
           therapist_user_id: string
+          welcome_sent_at?: string | null
         }
         Update: {
           client_user_id?: string | null
@@ -5914,6 +5919,7 @@ export type Database = {
           sharing_default_by_therapist?: boolean
           status?: string
           therapist_user_id?: string
+          welcome_sent_at?: string | null
         }
         Relationships: [
           {
@@ -6197,6 +6203,89 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      therapist_plan_goals: {
+        Row: {
+          achieved_at: string | null
+          client_user_id: string
+          created_at: string
+          id: string
+          progress_note: string | null
+          status: string
+          target_date: string | null
+          therapist_user_id: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          achieved_at?: string | null
+          client_user_id: string
+          created_at?: string
+          id?: string
+          progress_note?: string | null
+          status?: string
+          target_date?: string | null
+          therapist_user_id: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          achieved_at?: string | null
+          client_user_id?: string
+          created_at?: string
+          id?: string
+          progress_note?: string | null
+          status?: string
+          target_date?: string | null
+          therapist_user_id?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "therapist_plan_goals_client_user_id_fkey"
+            columns: ["client_user_id"]
+            isOneToOne: false
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_plan_goals_client_user_id_fkey"
+            columns: ["client_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_plan_goals_client_user_id_fkey"
+            columns: ["client_user_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_profiles_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_plan_goals_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
+            isOneToOne: false
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_plan_goals_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_plan_goals_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_profiles_public"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       therapist_quick_notes: {
         Row: {
@@ -8676,6 +8765,13 @@ export type Database = {
           reviewer_nickname: string
         }[]
       }
+      get_therapist_taken_times: {
+        Args: { _therapist_client_id: string }
+        Returns: {
+          ends_at: string
+          starts_at: string
+        }[]
+      }
       get_users_with_strikes: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -8776,6 +8872,10 @@ export type Database = {
           p_title: string
         }
         Returns: undefined
+      }
+      notify_assignments_due_soon: {
+        Args: Record<PropertyKey, never>
+        Returns: number
       }
       notify_sessions_tomorrow: {
         Args: Record<PropertyKey, never>

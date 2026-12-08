@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
+import { SESSION_LINE } from '@/lib/checkInAcknowledgement';
+import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { setActiveCheckInPlan, clearActiveCheckInPlan } from '@/components/checkin/ResumeCheckInBanner';
@@ -48,6 +50,7 @@ const FALLBACK_QUESTIONS = [
 ];
 
 export default function CheckInFlow() {
+  const { hasTherapist } = useLinkedTherapist();
   usePageMeta(PAGE_META.checkIn);
   const { t, i18n } = useTranslation('dashboard');
   const { user, profile, refreshProfile } = useAuth();
@@ -894,6 +897,9 @@ export default function CheckInFlow() {
                   >
                     {aiSummary || t('checkInFlow.closing.defaultSummary')}
                   </p>
+                  {hasTherapist && (
+                    <p className="text-[14px]" style={{ color: INK_SOFT }}>{SESSION_LINE}</p>
+                  )}
                   <p className="text-[14px]" style={{ color: INK_SOFT }}>
                     {t('checkInFlow.closing.twoQuickOnesLeft')}
                   </p>

@@ -1,10 +1,11 @@
+import { readGuestTherapistDraft, writeGuestTherapistDraft, clearGuestTherapistDraft, missingTherapistItems } from '@/lib/guestTherapistOnboarding';
 import { BrandLoader } from '@/components/BrandLoader';
-import { useState, useEffect, useMemo, ReactNode } from 'react';
+import { useState, useEffect, useMemo, useRef, ReactNode } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ArrowLeft, Check, Stethoscope, ShieldCheck, Globe, Info, BookOpen, Video, Briefcase, Users, Heart, SkipForward, IdCard } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Check, Stethoscope, ShieldCheck, Globe, Info, BookOpen, Video, Briefcase, Users, Heart, IdCard } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,7 +21,6 @@ import { useToast } from '@/hooks/use-toast';
 import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { THERAPIST_AGREEMENT_VERSION } from '@/lib/legalVersion';
-import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
 import { cn } from '@/lib/utils';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import stepCredentialsPhoto from '@/assets/therapist-step-credentials.jpg';
@@ -214,16 +214,96 @@ export default function TherapistOnboarding() {
   const [faithBased, setFaithBased] = useState(false);
   const [culturalExpertise, setCulturalExpertise] = useState('');
 
-  // Strict auth gate. the TherapistRouteGate should have routed us here,
-  // but we still guard against direct URL access.
-  // Strict auth gate. The TherapistRouteGate should have routed us here,
-  // but we still guard against direct URL access. We intentionally do NOT
-  // redirect based on intent_role — reaching this page is itself an explicit
-  // therapist intent (via /become-therapist or the route gate).
+  const answers = { title, name, modality, modalityOther, clientCount, challenges, challengeOther, referral, accreditationBody, customBody, accreditationNumber, showAccreditation, yearsExperience, qualifications, qualificationInput, agreementAccepted, displayName, pronouns, publicModality, publicRegion, publicBio, howIWork, languages, languageInput, focusAreas, focusAreaInput, sessionFormat, feeAmount, feeCurrency, slidingScale, availability, acceptingClients, educationDetails, additionalCertifications, professionalMemberships, introVideoUrl, profileBannerUrl, practiceWebsite, socialLinks, officeAddress, insuranceAccepted, sessionLengthMinutes, cancellationPolicy, eveningWeekendAvailability, accessibilityInfo, avgResponseTime, freeConsultation, welcomeMessage, firstSessionExpectations, treatmentPhilosophy, betweenSessionModel, reviewCadence, lgbtqAffirming, faithBased, culturalExpertise };
+  const guest = !user;
+  const draftOwner = useRef<string | null>(null);
+  const adoptedDraft = useRef(false);
+  const [draftReady, setDraftReady] = useState(false);
+  const [adopted, setAdopted] = useState(false);
   useEffect(() => {
-    if (authLoading) return;
-    if (!user) { navigate('/auth'); return; }
-  }, [user, authLoading, navigate]);
+    if (authLoading || (user && !profile)) return;
+    const owner = user?.id ?? 'guest';
+    if (draftOwner.current === owner) return;
+    draftOwner.current = owner;
+    const draft = readGuestTherapistDraft(answers);
+    if (draft) {
+      if (draft.answers.title !== undefined) setTitle(draft.answers.title);
+      if (draft.answers.name !== undefined) setName(draft.answers.name);
+      if (draft.answers.modality !== undefined) setModality(draft.answers.modality);
+      if (draft.answers.modalityOther !== undefined) setModalityOther(draft.answers.modalityOther);
+      if (draft.answers.clientCount !== undefined) setClientCount(draft.answers.clientCount);
+      if (draft.answers.challenges !== undefined) setChallenges(draft.answers.challenges);
+      if (draft.answers.challengeOther !== undefined) setChallengeOther(draft.answers.challengeOther);
+      if (draft.answers.referral !== undefined) setReferral(draft.answers.referral);
+      if (draft.answers.accreditationBody !== undefined) setAccreditationBody(draft.answers.accreditationBody);
+      if (draft.answers.customBody !== undefined) setCustomBody(draft.answers.customBody);
+      if (draft.answers.accreditationNumber !== undefined) setAccreditationNumber(draft.answers.accreditationNumber);
+      if (draft.answers.showAccreditation !== undefined) setShowAccreditation(draft.answers.showAccreditation);
+      if (draft.answers.yearsExperience !== undefined) setYearsExperience(draft.answers.yearsExperience);
+      if (draft.answers.qualifications !== undefined) setQualifications(draft.answers.qualifications);
+      if (draft.answers.qualificationInput !== undefined) setQualificationInput(draft.answers.qualificationInput);
+      if (draft.answers.agreementAccepted !== undefined) setAgreementAccepted(draft.answers.agreementAccepted);
+      if (draft.answers.displayName !== undefined) setDisplayName(draft.answers.displayName);
+      if (draft.answers.pronouns !== undefined) setPronouns(draft.answers.pronouns);
+      if (draft.answers.publicModality !== undefined) setPublicModality(draft.answers.publicModality);
+      if (draft.answers.publicRegion !== undefined) setPublicRegion(draft.answers.publicRegion);
+      if (draft.answers.publicBio !== undefined) setPublicBio(draft.answers.publicBio);
+      if (draft.answers.howIWork !== undefined) setHowIWork(draft.answers.howIWork);
+      if (draft.answers.languages !== undefined) setLanguages(draft.answers.languages);
+      if (draft.answers.languageInput !== undefined) setLanguageInput(draft.answers.languageInput);
+      if (draft.answers.focusAreas !== undefined) setFocusAreas(draft.answers.focusAreas);
+      if (draft.answers.focusAreaInput !== undefined) setFocusAreaInput(draft.answers.focusAreaInput);
+      if (draft.answers.sessionFormat !== undefined) setSessionFormat(draft.answers.sessionFormat);
+      if (draft.answers.feeAmount !== undefined) setFeeAmount(draft.answers.feeAmount);
+      if (draft.answers.feeCurrency !== undefined) setFeeCurrency(draft.answers.feeCurrency);
+      if (draft.answers.slidingScale !== undefined) setSlidingScale(draft.answers.slidingScale);
+      if (draft.answers.availability !== undefined) setAvailability(draft.answers.availability);
+      if (draft.answers.acceptingClients !== undefined) setAcceptingClients(draft.answers.acceptingClients);
+      if (draft.answers.educationDetails !== undefined) setEducationDetails(draft.answers.educationDetails);
+      if (draft.answers.additionalCertifications !== undefined) setAdditionalCertifications(draft.answers.additionalCertifications);
+      if (draft.answers.professionalMemberships !== undefined) setProfessionalMemberships(draft.answers.professionalMemberships);
+      if (draft.answers.introVideoUrl !== undefined) setIntroVideoUrl(draft.answers.introVideoUrl);
+      if (draft.answers.profileBannerUrl !== undefined) setProfileBannerUrl(draft.answers.profileBannerUrl);
+      if (draft.answers.practiceWebsite !== undefined) setPracticeWebsite(draft.answers.practiceWebsite);
+      if (draft.answers.socialLinks !== undefined) setSocialLinks(draft.answers.socialLinks);
+      if (draft.answers.officeAddress !== undefined) setOfficeAddress(draft.answers.officeAddress);
+      if (draft.answers.insuranceAccepted !== undefined) setInsuranceAccepted(draft.answers.insuranceAccepted);
+      if (draft.answers.sessionLengthMinutes !== undefined) setSessionLengthMinutes(draft.answers.sessionLengthMinutes);
+      if (draft.answers.cancellationPolicy !== undefined) setCancellationPolicy(draft.answers.cancellationPolicy);
+      if (draft.answers.eveningWeekendAvailability !== undefined) setEveningWeekendAvailability(draft.answers.eveningWeekendAvailability);
+      if (draft.answers.accessibilityInfo !== undefined) setAccessibilityInfo(draft.answers.accessibilityInfo);
+      if (draft.answers.avgResponseTime !== undefined) setAvgResponseTime(draft.answers.avgResponseTime);
+      if (draft.answers.freeConsultation !== undefined) setFreeConsultation(draft.answers.freeConsultation);
+      if (draft.answers.welcomeMessage !== undefined) setWelcomeMessage(draft.answers.welcomeMessage);
+      if (draft.answers.firstSessionExpectations !== undefined) setFirstSessionExpectations(draft.answers.firstSessionExpectations);
+      if (draft.answers.treatmentPhilosophy !== undefined) setTreatmentPhilosophy(draft.answers.treatmentPhilosophy);
+      if (draft.answers.betweenSessionModel !== undefined) setBetweenSessionModel(draft.answers.betweenSessionModel);
+      if (draft.answers.reviewCadence !== undefined) setReviewCadence(draft.answers.reviewCadence);
+      if (draft.answers.lgbtqAffirming !== undefined) setLgbtqAffirming(draft.answers.lgbtqAffirming);
+      if (draft.answers.faithBased !== undefined) setFaithBased(draft.answers.faithBased);
+      if (draft.answers.culturalExpertise !== undefined) setCulturalExpertise(draft.answers.culturalExpertise);
+      if (user) {
+        adoptedDraft.current = true;
+        // Uploads and agreement are completed/reconfirmed under the new account.
+        setAgreementAccepted(false);
+        const missing = missingTherapistItems({ ...answers, ...draft.answers, agreementAccepted: false, govIdPath: '', photoUrl: '' }, false, CHALLENGE_OTHER);
+        setStep(missing[0]?.step ?? 9);
+        clearGuestTherapistDraft();
+        setAdopted(true);
+      } else setStep(draft.step);
+    }
+    setDraftReady(true);
+    // One-time adoption per identity; editable answers must not retrigger hydration.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authLoading, user?.id, profile]);
+  useEffect(() => {
+    if (draftReady && !authLoading && guest) writeGuestTherapistDraft(answers, step);
+  }, [draftReady, authLoading, guest, step, ...Object.values(answers)]);
+  const createAccount = () => {
+    writeGuestTherapistDraft(answers, 9);
+    try { localStorage.setItem(ROLE_KEY, 'therapist'); } catch { /* blocked storage */ }
+    navigate('/auth?mode=signup&redirect=%2Ftherapist%2Fonboarding');
+  };
 
   // An approved or already-pending applicant has no business re-submitting
   // this wizard: an approved therapist's upsert would be silently dropped by
@@ -232,7 +312,7 @@ export default function TherapistOnboarding() {
   // to the screen that already represents their real state instead. Only a
   // rejected or first-time (no row yet) applicant may render the wizard.
   useEffect(() => {
-    if (authLoading || !user || therapistAppStatusLoading) return;
+    if (authLoading || !draftReady || (user && therapistAppStatusLoading)) return;
     if (therapistAppStatus === 'approved') { navigate('/therapist', { replace: true }); return; }
     if (therapistAppStatus === 'pending') { navigate('/therapist-pending', { replace: true }); return; }
   }, [user, authLoading, therapistAppStatus, therapistAppStatusLoading, navigate]);
@@ -241,6 +321,7 @@ export default function TherapistOnboarding() {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => {
     if (hydrated || !profile) return;
+    if (adoptedDraft.current || readGuestTherapistDraft(answers)) { setHydrated(true); return; }
     const p: any = profile;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration of editable local form state from async-loaded profile data; the fields must stay independently editable afterward, so this can't be derived purely during render
     if (p.professional_title) setTitle(p.professional_title);
@@ -277,7 +358,7 @@ export default function TherapistOnboarding() {
     if (p.public_session_format) setSessionFormat(p.public_session_format);
     if (p.public_fee_amount != null) setFeeAmount(String(p.public_fee_amount));
     if (p.public_fee_currency) setFeeCurrency(p.public_fee_currency);
-    if (p.therapist_how_i_work) setHowIWork(p.therapist_how_i_work);
+    if (p.therapist_how_i_work_pending || p.therapist_how_i_work) setHowIWork(p.therapist_how_i_work_pending || p.therapist_how_i_work);
     if (p.public_sliding_scale != null) setSlidingScale(p.public_sliding_scale);
     if (Array.isArray(p.public_availability)) setAvailability(p.public_availability);
     if (p.public_accepting_clients != null) setAcceptingClients(p.public_accepting_clients);
@@ -349,78 +430,9 @@ export default function TherapistOnboarding() {
     }
   };
 
-  // ─── validation ───
-  const step1Valid =
-    !!title && name.trim().length > 0 &&
-    !!modality && (modality !== 'Other' || modalityOther.trim().length > 0) &&
-    clientCount !== '' && Number(clientCount) >= 0 && Number(clientCount) <= 200 &&
-    (!challenges.includes(CHALLENGE_OTHER) || challengeOther.trim().length > 0) &&
-    !!referral;
-
-  // Mirrors the admin approval checklist (src/lib/applicationReview.ts):
-  // every item admins need to approve must be filled before Continue.
-  const step2Valid =
-    accreditationBody.trim().length > 0 &&
-    accreditationNumber.trim().length > 0 &&
-    yearsExperience.trim() !== '' &&
-    !!govIdPath &&
-    agreementAccepted;
-
-  const step3Valid =
-    displayName.trim().length > 0 &&
-    !!photoUrl &&
-    publicModality.trim().length > 0 &&
-    publicRegion.trim().length > 0 &&
-    publicBio.trim().length >= 50 && publicBio.length <= 280 &&
-    languages.length > 0 &&
-    focusAreas.length > 0 &&
-    availability.length > 0;
-
-  // Only what approval needs (src/lib/applicationReview.ts): clients see
-  // "your therapist has not set how they use Theralink" until these two are
-  // answered. The welcome message, first-session and philosophy texts fill
-  // the public profile and can be written later, so they don't block sign-up.
-  const step7Valid = !!betweenSessionModel && !!reviewCadence;
-
-  const canNext = useMemo(() => {
-    if (step === 1) return step1Valid;
-    if (step === 2) return step2Valid;
-    if (step === 3) return step3Valid;
-    if (step === 4) return educationDetails.trim().length >= 10 && additionalCertifications.trim().length >= 3;
-    if (step === 7) return step7Valid;
-    return true;
-  }, [step, step1Valid, step2Valid, step3Valid, step7Valid, educationDetails, additionalCertifications]);
-
-  const missingNow: string[] = (() => {
-    const m: string[] = [];
-    const need = (ok: boolean, label: string) => { if (!ok) m.push(label); };
-    if (step === 1) {
-      need(!!title, 'Title'); need(name.trim().length > 0, 'Name');
-      need(!!modality && (modality !== 'Other' || modalityOther.trim().length > 0), 'How you practise');
-      need(clientCount !== '', 'Current number of clients');
-      need(!challenges.includes(CHALLENGE_OTHER) || challengeOther.trim().length > 0, 'Describe "Other" challenge');
-      need(!!referral, 'How you heard about Theralink');
-    } else if (step === 2) {
-      need(accreditationBody.trim().length > 0, 'Registering body');
-      need(accreditationNumber.trim().length > 0, 'Registration number');
-      need(yearsExperience.trim() !== '', 'Years of experience');
-      need(!!govIdPath, 'Government ID');
-      need(agreementAccepted, 'Accept the therapist agreement');
-    } else if (step === 3) {
-      need(!!photoUrl, 'Profile photo'); need(displayName.trim().length > 0, 'Display name');
-      need(publicModality.trim().length > 0, 'Title or approach');
-      need(publicBio.trim().length >= 50, 'Bio (at least 50 characters)');
-      need(publicRegion.trim().length > 0, 'Location'); need(languages.length > 0, 'Languages');
-      need(focusAreas.length > 0, 'At least one area you help with');
-      need(availability.length > 0, 'Typical availability');
-    } else if (step === 4) {
-      need(educationDetails.trim().length >= 10, 'Education (degree, institution, year)');
-      need(additionalCertifications.trim().length >= 3, 'Clinical training and certifications');
-    } else if (step === 7) {
-      need(!!betweenSessionModel, 'Between-session approach'); need(!!reviewCadence, 'Review cadence');
-    }
-    return m;
-  })();
+  const requiredItems = missingTherapistItems({ ...answers, govIdPath, photoUrl }, guest, CHALLENGE_OTHER);
+  const canNext = MILESTONE_OPTIONAL[step - 1] || !requiredItems.some(item => item.step === step);
+  const missingNow = requiredItems.filter(item => item.step === step).map(item => item.label);
 
   // Coerce potentially non-string hydrated values before calling string methods,
   // so a stray null/number from `profiles` can't crash Submit or autosave.
@@ -465,11 +477,11 @@ export default function TherapistOnboarding() {
   };
 
   // Autosave when leaving a step (best-effort, silent).
-  const autosave = async () => {
+  const autosave = async (all = false) => {
     if (!user) return;
     const finalModality = modality === 'Other' ? t(modalityOther) : modality;
     const payload: Record<string, any> = {};
-    if (step >= 1) Object.assign(payload, {
+    if (all || step >= 1) Object.assign(payload, {
       intent_role: 'therapist',
       nickname: t(name) || undefined,
       professional_title: title || undefined,
@@ -480,7 +492,7 @@ export default function TherapistOnboarding() {
         : undefined,
       referral_source: referral || undefined,
     });
-    if (step >= 2) Object.assign(payload, {
+    if (all || step >= 2) Object.assign(payload, {
       accreditation_body: t(accreditationBody) || undefined,
       accreditation_number: t(accreditationNumber) || undefined,
       discoverable_show_accreditation: showAccreditation,
@@ -488,7 +500,7 @@ export default function TherapistOnboarding() {
       public_qualifications: toTextArray(qualifications) ?? [],
       government_id_url: govIdPath || undefined,
     });
-    if (step >= 3) Object.assign(payload, {
+    if (all || step >= 3) Object.assign(payload, {
       public_display_name: t(displayName) || undefined,
       public_pronouns: t(pronouns) || undefined,
       public_modality: t(publicModality) || undefined,
@@ -506,18 +518,18 @@ export default function TherapistOnboarding() {
       availability_windows: availability.length ? expandAvailabilityWindows(availability, AVAILABILITY_SLOTS) : undefined,
       public_accepting_clients: acceptingClients,
     });
-    if (step >= 4) Object.assign(payload, {
+    if (all || step >= 4) Object.assign(payload, {
       education_details: t(educationDetails) || undefined,
       additional_certifications: t(additionalCertifications) || undefined,
       professional_memberships: toTextArray(professionalMemberships) ?? undefined,
     });
-    if (step >= 5) Object.assign(payload, {
+    if (all || step >= 5) Object.assign(payload, {
       intro_video_url: t(introVideoUrl) || undefined,
       profile_banner_url: t(profileBannerUrl) || undefined,
       practice_website: t(practiceWebsite) || undefined,
       social_links: (socialLinks.linkedin || socialLinks.instagram || socialLinks.twitter) ? socialLinks : undefined,
     });
-    if (step >= 6) Object.assign(payload, {
+    if (all || step >= 6) Object.assign(payload, {
       office_address: t(officeAddress) || undefined,
       insurance_accepted: toTextArray(insuranceAccepted) ?? undefined,
       session_length_minutes: sessionLengthMinutes ? Number(sessionLengthMinutes) : undefined,
@@ -527,7 +539,7 @@ export default function TherapistOnboarding() {
       avg_response_time: t(avgResponseTime) || undefined,
       free_consultation: freeConsultation,
     });
-    if (step >= 7) Object.assign(payload, {
+    if (all || step >= 7) Object.assign(payload, {
       between_session_model: betweenSessionModel || undefined,
       review_cadence: reviewCadence || undefined,
       boundaries_configured_at: betweenSessionModel && reviewCadence ? new Date().toISOString() : undefined,
@@ -535,7 +547,7 @@ export default function TherapistOnboarding() {
       first_session_expectations: t(firstSessionExpectations) || undefined,
       treatment_philosophy: t(treatmentPhilosophy) || undefined,
     });
-    if (step >= 8) Object.assign(payload, {
+    if (all || step >= 8) Object.assign(payload, {
       lgbtq_affirming: lgbtqAffirming,
       faith_based: faithBased,
       cultural_expertise: toTextArray(culturalExpertise) ?? undefined,
@@ -546,20 +558,22 @@ export default function TherapistOnboarding() {
     try { await supabase.from('profiles').update(payload as any).eq('id', user.id); } catch { /* silent */ }
   };
 
+  useEffect(() => {
+    if (!adopted || !user) return;
+    setAdopted(false);
+    void autosave(true);
+    // Save every adopted stage, including answers beyond the missing uploads.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [adopted, user?.id]);
+
   const handleContinue = async () => {
     try { await autosave(); } catch (e) { console.error('autosave failed', e); }
     setStep((s) => Math.min(TOTAL_STEPS, s + 1));
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSkip = () => {
-    setStep((s) => Math.min(TOTAL_STEPS, s + 1));
-    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-
   const handleSubmit = async () => {
-    if (!user) return;
+    if (!user || requiredItems.length > 0) return;
     setSubmitting(true);
     try {
       const finalModality = modality === 'Other' ? t(modalityOther) : modality;
@@ -727,7 +741,7 @@ export default function TherapistOnboarding() {
   };
 
 
-  if (authLoading || !user || therapistAppStatusLoading) return <SplashScreen />;
+  if (authLoading || !draftReady || (user && therapistAppStatusLoading)) return <SplashScreen />;
   // The effect above is already navigating away — never flash the wizard
   // underneath it.
   if (therapistAppStatus === 'approved' || therapistAppStatus === 'pending') return <SplashScreen />;
@@ -986,6 +1000,7 @@ export default function TherapistOnboarding() {
                       placeholder={tr('onboarding.step2.yearsExperiencePlaceholder')} />
                   </Field>
                   <Field label={tr('onboarding.step2.govIdLabel')} hint={tr('onboarding.step2.govIdHint')}>
+                    {guest ? <p className="text-sm text-muted-foreground">You'll add this right after creating your account</p> : <>
                     <label className="flex items-center justify-center gap-2 h-11 border border-dashed border-card-border rounded-lg cursor-pointer hover:bg-muted/40 text-sm">
                       <IdCard className="h-4 w-4" />
                       {isUploadingGovId
@@ -1001,6 +1016,7 @@ export default function TherapistOnboarding() {
                         onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadGovId(f); e.target.value = ''; }}
                       />
                     </label>
+                    </>}
                   </Field>
                   <div className="flex items-start gap-3 p-3 rounded-lg border border-card-border">
                     <Checkbox
@@ -1022,12 +1038,14 @@ export default function TherapistOnboarding() {
               {step === 3 && (
                 <>
                   <Field label={tr('onboarding.step3.photoLabel')}>
+                    {guest ? <p className="text-sm text-muted-foreground">You'll add this right after creating your account</p> : <>
                     {photoUrl && <img src={photoUrl} alt="" className="w-20 h-20 rounded-full object-cover mb-2" />}
                     <div className="flex items-center gap-2">
                       <Input type="file" accept="image/*" disabled={photoUploading}
                         onChange={(e) => { const f = e.target.files?.[0]; if (f) handlePhoto(f); }} />
                       {photoUploading && <BrandLoader className="h-4 w-4 animate-spin text-muted-foreground" />}
                     </div>
+                    </>}
                   </Field>
                   <Field label={tr('onboarding.step3.displayNameLabel')}>
                     <Input value={displayName} onChange={(e) => setDisplayName(e.target.value)} maxLength={120} />
@@ -1328,101 +1346,119 @@ export default function TherapistOnboarding() {
               )}
 
               {step === 9 && (
-                <div className="space-y-4">
-                  <p className="text-sm text-muted-foreground">
-                    {tr('onboarding.step9.intro')}
-                  </p>
-                  <div className="rounded-2xl border border-card-border bg-background p-5 space-y-5">
-                    {/* Hero */}
-                    <div className="flex items-start gap-4">
-                      {photoUrl
-                        ? <img src={photoUrl} alt="" className="w-16 h-16 rounded-2xl object-cover" />
-                        : <div className="w-16 h-16 rounded-2xl bg-muted" />}
-                      <div className="min-w-0 flex-1 space-y-1">
-                        <p className="font-semibold text-foreground truncate">{displayName || tr('onboarding.step9.yourNameFallback')}</p>
-                        {pronouns && <p className="text-[11px] text-muted-foreground">{pronouns}</p>}
-                        <p className="text-xs text-muted-foreground truncate">{publicModality}</p>
-                        <p className="text-xs text-muted-foreground truncate">{publicRegion}</p>
-                        <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                          <span className={cn(
-                            'text-[11px] px-2 py-0.5 rounded-full',
-                            acceptingClients ? 'bg-success/15 text-success' : 'bg-muted text-muted-foreground',
-                          )}>
-                            {acceptingClients ? tr('onboarding.step9.accepting') : tr('onboarding.step9.notAccepting')}
-                          </span>
-                          <span className="text-[11px] px-2 py-0.5 rounded-full border border-card-border text-muted-foreground">
-                            {SESSION_FORMATS.find((f) => f.v === sessionFormat)?.l}
-                          </span>
-                          {lgbtqAffirming && <LgbtqAffirmingBadge compact />}
-                        </div>
-                      </div>
-                      <button type="button" onClick={() => setStep(3)} className="text-xs text-primary hover:underline">{tr('onboarding.step9.edit')}</button>
+                <div className="space-y-6">
+                  {requiredItems.length > 0 && <section aria-label="Required items still missing" className="rounded-2xl bg-muted/40 p-4">
+                    <h2 className="font-medium text-foreground">Still needed</h2>
+                    <ul className="mt-3 space-y-2">
+                      {requiredItems.map(item => <li key={`${item.step}-${item.label}`}><button type="button" className="text-sm text-primary text-left underline underline-offset-4" onClick={() => setStep(item.step)}>{item.label}</button></li>)}
+                    </ul>
+                  </section>}
+                  <section aria-label="About you" className="rounded-2xl bg-muted/30 p-4 sm:p-6 space-y-6">
+                    <h2 className="font-medium text-foreground">About you</h2>
+                    <div className="space-y-4">
+                      <div className="flex items-start justify-between gap-4"><h3 className="text-sm font-medium">{MILESTONES[0]?.label}</h3><button type="button" aria-label="Edit about you, step 1" className="text-sm text-primary underline underline-offset-4" onClick={() => setStep(1)}>Edit</button></div>
+                      <dl className="space-y-4">
+                        <ReviewValue label="Title" value={title} />
+                        <ReviewValue label="Name" value={name} />
+                        <ReviewValue label="How you practise" value={modality === 'Other' ? modalityOther : modality} />
+                        <ReviewValue label="Current number of clients" value={clientCount} />
+                        <ReviewValue label="Between-session challenges" value={challenges.map(c => c === CHALLENGE_OTHER ? challengeOther : c)} />
+                        <ReviewValue label="How you heard about Theralink" value={referral} />
+                      </dl>
                     </div>
-
-                    <ReviewRow title={tr('onboarding.step9.about')} onEdit={() => setStep(3)}>
-                      <p className="text-sm text-foreground whitespace-pre-line">{publicBio || tr('onboarding.step9.aboutFallback')}</p>
-                    </ReviewRow>
-
-                    <ReviewRow title={tr('onboarding.step9.areasICanHelpWith')} onEdit={() => setStep(3)}>
-                      {focusAreas.length > 0 ? (
-                        <div className="flex flex-wrap gap-1.5">
-                          {focusAreas.map((fa) => (
-                            <span key={fa} className="text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-primary">{fa}</span>
-                          ))}
-                        </div>
-                      ) : (
-                        <p className="text-sm text-muted-foreground">{tr('onboarding.step9.noAreasAdded')}</p>
-                      )}
-                    </ReviewRow>
-
-                    <ReviewRow title={tr('onboarding.step9.howIWork')} onEdit={() => setStep(7)}>
-                      <p className="text-sm text-foreground whitespace-pre-line">
-                        {treatmentPhilosophy || firstSessionExpectations || tr('onboarding.step9.howIWorkFallback')}
-                      </p>
-                    </ReviewRow>
-
-                    <ReviewRow title={tr('onboarding.step9.credentials')} onEdit={() => setStep(2)}>
-                      <p className="text-sm text-foreground">
-                        {accreditationBody} {accreditationNumber && `· ${accreditationNumber}`}
-                        {yearsExperience && ` · ${tr('onboarding.step9.yearsShort', { years: yearsExperience })}`}
-                      </p>
-                      {qualifications.length > 0 && (
-                        <p className="text-xs text-muted-foreground mt-1">{qualifications.join(' · ')}</p>
-                      )}
-                    </ReviewRow>
-
-                    <ReviewRow title={tr('onboarding.step9.practicalInformation')} onEdit={() => setStep(3)}>
-                      <p className="text-sm text-foreground">
-                        {[
-                          feeAmount ? tr('onboarding.step9.perSession', { currency: feeCurrency, amount: feeAmount }) : null,
-                          slidingScale ? tr('onboarding.step9.slidingScaleAvailable') : null,
-                          sessionLengthMinutes ? tr('onboarding.step9.minutesValue', { minutes: sessionLengthMinutes }) : null,
-                          languages.length > 0 ? languages.join(', ') : null,
-                        ].filter(Boolean).join(' · ') || tr('onboarding.step9.addFeeSessionLanguages')}
-                      </p>
-                    </ReviewRow>
-
-                    <ReviewRow title={tr('onboarding.step9.inclusivitySpecialisms')} onEdit={() => setStep(8)}>
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {lgbtqAffirming && <LgbtqAffirmingBadge compact />}
-                        {faithBased && (
-                          <span className="text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-primary">{tr('onboarding.step9.faithInformed')}</span>
-                        )}
-                        {culturalExpertise && (
-                          <span className="text-[11px] text-muted-foreground">{culturalExpertise}</span>
-                        )}
-                        {!lgbtqAffirming && !faithBased && !culturalExpertise && (
-                          <span className="text-sm text-muted-foreground">{tr('onboarding.step9.nothingAddedYet')}</span>
-                        )}
-                      </div>
-                    </ReviewRow>
-                  </div>
-                  <div className="flex items-start gap-2 p-3 rounded-lg bg-primary/5 border border-primary/20">
-                    <TheralinkMark className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-                    <p className="text-xs text-foreground">
-                      {tr('onboarding.step9.reviewNotice')}
-                    </p>
-                  </div>
+                  </section>
+                  <section aria-label="Credentials" className="rounded-2xl bg-muted/30 p-4 sm:p-6 space-y-6">
+                    <h2 className="font-medium text-foreground">Credentials</h2>
+                    <div className="space-y-4">
+                      <div className="flex items-start justify-between gap-4"><h3 className="text-sm font-medium">{MILESTONES[1]?.label}</h3><button type="button" aria-label="Edit credentials, step 2" className="text-sm text-primary underline underline-offset-4" onClick={() => setStep(2)}>Edit</button></div>
+                      <dl className="space-y-4">
+                        <ReviewValue label="Registering body" value={accreditationBody} />
+                        <ReviewValue label="Registration number" value={accreditationNumber} />
+                        <ReviewValue label="Show registration on profile" value={showAccreditation} />
+                        <ReviewValue label="Years of experience" value={yearsExperience} />
+                        <ReviewValue label="Qualifications" value={qualifications} />
+                        <ReviewValue label="Government ID" value={govIdPath ? 'Added' : ''} />
+                        <ReviewValue label="Therapist agreement accepted" value={agreementAccepted} />
+                      </dl>
+                    </div>
+                  </section>
+                  <section aria-label="Your practice" className="rounded-2xl bg-muted/30 p-4 sm:p-6 space-y-6">
+                    <h2 className="font-medium text-foreground">Your practice</h2>
+                    <div className="space-y-4">
+                      <div className="flex items-start justify-between gap-4"><h3 className="text-sm font-medium">{MILESTONES[2]?.label}</h3><button type="button" aria-label="Edit your practice, step 3" className="text-sm text-primary underline underline-offset-4" onClick={() => setStep(3)}>Edit</button></div>
+                      <dl className="space-y-4">
+                        <ReviewValue label="Profile photo" value={photoUrl ? 'Added' : ''} />
+                        <ReviewValue label="Display name" value={displayName} />
+                        <ReviewValue label="Pronouns" value={pronouns} />
+                        <ReviewValue label="Title or approach" value={publicModality} />
+                        <ReviewValue label="Bio" value={publicBio} />
+                        <ReviewValue label="What therapy with you feels like" value={howIWork} />
+                        <ReviewValue label="Location" value={publicRegion} />
+                        <ReviewValue label="Session format" value={SESSION_FORMATS.find(f => f.v === sessionFormat)?.l} />
+                        <ReviewValue label="Languages" value={languages} />
+                        <ReviewValue label="Areas you help with" value={focusAreas} />
+                        <ReviewValue label="Session fee" value={feeAmount ? `${feeAmount} ${feeCurrency}` : ''} />
+                        <ReviewValue label="Fee currency" value={feeCurrency} />
+                        <ReviewValue label="Sliding scale" value={slidingScale} />
+                        <ReviewValue label="Availability" value={availability} />
+                        <ReviewValue label="Accepting clients" value={acceptingClients} />
+                      </dl>
+                    </div>
+                    <div className="space-y-4">
+                      <div className="flex items-start justify-between gap-4"><h3 className="text-sm font-medium">{MILESTONES[3]?.label}</h3><button type="button" aria-label="Edit your practice, step 4" className="text-sm text-primary underline underline-offset-4" onClick={() => setStep(4)}>Edit</button></div>
+                      <dl className="space-y-4">
+                        <ReviewValue label="Education" value={educationDetails} />
+                        <ReviewValue label="Clinical training and certifications" value={additionalCertifications} />
+                        <ReviewValue label="Professional memberships" value={professionalMemberships} />
+                      </dl>
+                    </div>
+                    <div className="space-y-4">
+                      <div className="flex items-start justify-between gap-4"><h3 className="text-sm font-medium">{MILESTONES[4]?.label}</h3><button type="button" aria-label="Edit your practice, step 5" className="text-sm text-primary underline underline-offset-4" onClick={() => setStep(5)}>Edit</button></div>
+                      <dl className="space-y-4">
+                        <ReviewValue label="Introduction video URL" value={introVideoUrl} />
+                        <ReviewValue label="Banner URL" value={profileBannerUrl} />
+                        <ReviewValue label="Practice website" value={practiceWebsite} />
+                        <ReviewValue label="LinkedIn" value={socialLinks.linkedin} />
+                        <ReviewValue label="Instagram" value={socialLinks.instagram} />
+                        <ReviewValue label="Twitter" value={socialLinks.twitter} />
+                      </dl>
+                    </div>
+                  </section>
+                  <section aria-label="How you work" className="rounded-2xl bg-muted/30 p-4 sm:p-6 space-y-6">
+                    <h2 className="font-medium text-foreground">How you work</h2>
+                    <div className="space-y-4">
+                      <div className="flex items-start justify-between gap-4"><h3 className="text-sm font-medium">{MILESTONES[5]?.label}</h3><button type="button" aria-label="Edit how you work, step 6" className="text-sm text-primary underline underline-offset-4" onClick={() => setStep(6)}>Edit</button></div>
+                      <dl className="space-y-4">
+                        <ReviewValue label="Office address" value={officeAddress} />
+                        <ReviewValue label="Insurance accepted" value={insuranceAccepted} />
+                        <ReviewValue label="Session length (minutes)" value={sessionLengthMinutes} />
+                        <ReviewValue label="Cancellation policy" value={cancellationPolicy} />
+                        <ReviewValue label="Accessibility" value={accessibilityInfo} />
+                        <ReviewValue label="Response time" value={avgResponseTime} />
+                        <ReviewValue label="Evening or weekend availability" value={eveningWeekendAvailability} />
+                        <ReviewValue label="Free consultation" value={freeConsultation} />
+                      </dl>
+                    </div>
+                    <div className="space-y-4">
+                      <div className="flex items-start justify-between gap-4"><h3 className="text-sm font-medium">{MILESTONES[6]?.label}</h3><button type="button" aria-label="Edit how you work, step 7" className="text-sm text-primary underline underline-offset-4" onClick={() => setStep(7)}>Edit</button></div>
+                      <dl className="space-y-4">
+                        <ReviewValue label="Between-session approach" value={BETWEEN_SESSION_OPTIONS.find(o => o.value === betweenSessionModel)?.label} />
+                        <ReviewValue label="Review cadence" value={REVIEW_CADENCE_OPTIONS.find(o => o.value === reviewCadence)?.label} />
+                        <ReviewValue label="Welcome message" value={welcomeMessage} />
+                        <ReviewValue label="First-session expectations" value={firstSessionExpectations} />
+                        <ReviewValue label="Treatment philosophy" value={treatmentPhilosophy} />
+                      </dl>
+                    </div>
+                    <div className="space-y-4">
+                      <div className="flex items-start justify-between gap-4"><h3 className="text-sm font-medium">{MILESTONES[7]?.label}</h3><button type="button" aria-label="Edit how you work, step 8" className="text-sm text-primary underline underline-offset-4" onClick={() => setStep(8)}>Edit</button></div>
+                      <dl className="space-y-4">
+                        <ReviewValue label="LGBTQ+ affirming" value={lgbtqAffirming} />
+                        <ReviewValue label="Faith-informed practice" value={faithBased} />
+                        <ReviewValue label="Cultural expertise" value={culturalExpertise} />
+                      </dl>
+                    </div>
+                  </section>
+                  <p className="text-sm text-muted-foreground">{tr('onboarding.step9.reviewNotice')}</p>
                 </div>
               )}
 
@@ -1443,17 +1479,16 @@ export default function TherapistOnboarding() {
                 <ArrowLeft className="h-4 w-4" /> {tr('onboarding.nav.back')}
               </Button>
             )}
-            {activeMilestone.optional && step < TOTAL_STEPS && (
-              <Button variant="ghost" onClick={handleSkip} className="flex-1 min-w-[100px]">
-                <SkipForward className="h-4 w-4" /> {tr('onboarding.nav.skipForNow')}
-              </Button>
-            )}
             {step < TOTAL_STEPS ? (
               <Button variant="hero" onClick={handleContinue} disabled={!canNext} className="flex-1 min-w-[140px]">
                 {tr('onboarding.nav.continue')} <ArrowRight className="h-4 w-4" />
               </Button>
+            ) : guest ? (
+              <Button variant="hero" onClick={createAccount} disabled={requiredItems.length > 0} className="flex-1 min-w-[160px]">
+                Create account to submit
+              </Button>
             ) : (
-              <Button variant="hero" onClick={handleSubmit} disabled={submitting} className="flex-1 min-w-[160px]">
+              <Button variant="hero" onClick={handleSubmit} disabled={submitting || requiredItems.length > 0} className="flex-1 min-w-[160px]">
                 {submitting ? (<><BrandLoader className="h-4 w-4 mr-2 animate-spin" /> {tr('onboarding.nav.submitting')}</>) : (<>{tr('onboarding.nav.submitForReview')} <ArrowRight className="h-4 w-4" /></>)}
               </Button>
             )}
@@ -1506,15 +1541,14 @@ function ChoiceButton({ active, onClick, children }: { active: boolean; onClick:
   );
 }
 
-function ReviewRow({ title, onEdit, children }: { title: string; onEdit: () => void; children: ReactNode }) {
-  const { t: tr } = useTranslation('therapist');
-  return (
-    <div>
-      <div className="flex items-center justify-between mb-1">
-        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{title}</p>
-        <button type="button" onClick={onEdit} className="text-xs text-primary hover:underline">{tr('onboarding.step9.edit')}</button>
-      </div>
-      {children}
-    </div>
-  );
+export function ReviewValue({ label, value }: { label: string; value: string | string[] | boolean | null | undefined }) {
+  const empty = value == null || value === '' || (typeof value === 'string' && !value.trim()) || (Array.isArray(value) && value.length === 0);
+  return <div className="min-w-0 space-y-1">
+    <dt className="text-xs text-muted-foreground">{label}</dt>
+    <dd className="text-sm text-foreground whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
+      {empty ? <span className="text-muted-foreground">Not added</span> : Array.isArray(value) ?
+        <ul className="flex flex-wrap gap-2">{value.map((item, index) => <li key={`${index}-${item}`} className="rounded-full bg-primary/10 px-3 py-1 text-primary">{item}</li>)}</ul> :
+        typeof value === 'boolean' ? (value ? 'Yes' : 'No') : value}
+    </dd>
+  </div>;
 }

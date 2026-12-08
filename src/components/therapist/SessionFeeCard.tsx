@@ -51,7 +51,7 @@ export function SessionFeeCard() {
   };
 
   return (
-    <section aria-labelledby="session-fee-heading" className="rounded-2xl border border-card-border bg-card p-5">
+    <section aria-labelledby="session-fee-heading" className="min-w-0 border-b border-border pb-6">
       <div className="flex items-start gap-3">
         <Banknote className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
         <div className="min-w-0 flex-1">

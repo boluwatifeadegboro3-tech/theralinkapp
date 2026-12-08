@@ -526,6 +526,13 @@
       "when": 1796757437008,
       "tag": "0074_one_saved_session_fee_pay_before_booking",
       "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1796759971602,
+      "tag": "0075_connection_welcome_reminders_goals_booking",
+      "breakpoints": true
     }
   ]
 }

@@ -98,7 +98,7 @@ export function CardPaymentsCard() {
   const started = state === 'action-needed' || state === 'reviewing';
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 rounded-lg bg-muted/30">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div className="flex items-start gap-3 min-w-0">
         <CreditCard className="h-4 w-4 text-primary mt-0.5 shrink-0" aria-hidden="true" />
         <div className="min-w-0">

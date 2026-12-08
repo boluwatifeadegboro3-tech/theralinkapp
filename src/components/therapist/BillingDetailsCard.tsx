@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Building2 } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -68,6 +67,9 @@ export function BillingDetailsCard({ therapistId, onSaved }: { therapistId: stri
         <p className="text-xs text-muted-foreground">
           Insurers usually need these on a receipt before they repay your client. Shared only with clients you have logged a charge for.
         </p>
+        <dl className="mt-3 space-y-2 text-sm">
+          {FIELDS.map(field => <div key={field.key} className="grid gap-1 sm:grid-cols-2"><dt className="text-muted-foreground">{field.label}</dt><dd className="whitespace-pre-wrap break-words">{form[field.key] || 'Not provided'}</dd></div>)}
+        </dl>
         {open && (
           <div className="mt-3 space-y-3">
             {FIELDS.map((f) => (

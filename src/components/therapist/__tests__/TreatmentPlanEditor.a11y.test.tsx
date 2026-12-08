@@ -8,6 +8,7 @@ vi.mock("@/integrations/supabase/client", () => ({
     review_date: "2026-12-20", shared_with_client: true }, error: null }) }) }) }) }) },
 }));
 
+vi.mock("../PlanGoals", () => ({ PlanGoals: () => <div data-testid="plan-goals" /> }));
 import { TreatmentPlanEditor } from "../TreatmentPlanEditor";
 
 describe("TreatmentPlanEditor accessibility", () => {

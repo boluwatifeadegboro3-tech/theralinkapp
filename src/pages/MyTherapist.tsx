@@ -105,11 +105,17 @@ export default function MyTherapist() {
   const [loadingAvailability, setLoadingAvailability] = useState(false);
   const [requestDialogOpen, setRequestDialogOpen] = useState(false);
   const [selectedSlotTime, setSelectedSlotTime] = useState<string | null>(null);
+  // Times this therapist already has booked with anyone (times only, never who).
+  const [takenTimes, setTakenTimes] = useState<Array<{ starts_at: string; ends_at: string }>>([]);
   const [requestNote, setRequestNote] = useState('');
   const [submittingRequest, setSubmittingRequest] = useState(false);
   const [pendingRequests, setPendingRequests] = useState<Array<{ id: string; proposed_time: string; client_note: string | null; status: string }>>([]);
   const [cancellingRequestId, setCancellingRequestId] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState('sessions');
+  // Notifications and emails about exercises open straight on that section.
+  const [activeTab, setActiveTab] = useState(() => {
+    const wanted = searchParams.get('tab');
+    return wanted === 'exercises' || wanted === 'between' ? 'between' : wanted === 'care' || wanted === 'plan' ? 'care' : 'sessions';
+  });
   const bookRef = useRef<HTMLElement | null>(null);
   const [rescheduleOriginalSession, setRescheduleOriginalSession] = useState<VideoSession | null>(null);
 
@@ -300,6 +306,8 @@ export default function MyTherapist() {
     ]);
 
     if (assignmentsData) setAssignments(assignmentsData);
+    supabase.rpc('get_therapist_taken_times', { _therapist_client_id: connData.id })
+      .then(({ data }) => setTakenTimes(data ?? []));
     setAvailabilitySlots((slotsData as AvailabilitySlot[]) || []);
     setLoadingAvailability(false);
     setPendingRequests((pendingReqs as any[]) || []);
@@ -420,7 +428,7 @@ export default function MyTherapist() {
     return results.sort((a, b) => a.date.getTime() - b.date.getTime()).slice(0, 8);
   };
 
-  const handleRequestSession = (slotDate: Date, slot: AvailabilitySlot) => {
+  const slotStart = (slotDate: Date, slot: AvailabilitySlot): Date => {
     // The slot's HH:mm is the THERAPIST's local wall-clock time, not the
     // viewer's — interpreting it in the browser's own timezone silently
     // shifted the booked instant whenever client and therapist differ.
@@ -434,7 +442,18 @@ export default function MyTherapist() {
           d.setHours(hours, minutes, 0, 0);
           return d;
         })();
-    setSelectedSlotTime(proposed.toISOString());
+    return proposed;
+  };
+
+  /** A time is unavailable once the therapist has a confirmed session overlapping it. */
+  const isSlotTaken = (start: Date): boolean => {
+    const from = start.getTime();
+    const to = from + 50 * 60_000;
+    return takenTimes.some((tt) => new Date(tt.starts_at).getTime() < to && new Date(tt.ends_at).getTime() > from);
+  };
+
+  const handleRequestSession = (slotDate: Date, slot: AvailabilitySlot) => {
+    setSelectedSlotTime(slotStart(slotDate, slot).toISOString());
     setRequestDialogOpen(true);
   };
 
@@ -491,8 +510,13 @@ export default function MyTherapist() {
         setRescheduleOriginalSession(null);
         refetchSessions();
       }
-    } catch {
-      toast({ title: t('myTherapist.genericError'), description: t('myTherapist.couldNotSubmitRequest'), variant: 'destructive' });
+    } catch (err) {
+      const taken = String((err as { message?: string } | null)?.message ?? '').includes('time_taken');
+      if (taken) {
+        setRequestDialogOpen(false);
+        if (connection) supabase.rpc('get_therapist_taken_times', { _therapist_client_id: connection.connectionId }).then(({ data }) => setTakenTimes(data ?? []));
+      }
+      toast({ title: taken ? 'That time has just been booked' : t('myTherapist.genericError'), description: taken ? 'Pick another time, or message your therapist about their availability.' : t('myTherapist.couldNotSubmitRequest'), variant: 'destructive' });
     } finally {
       setSubmittingRequest(false);
     }
@@ -833,7 +857,23 @@ export default function MyTherapist() {
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {nextOccurrences.map(({ slot, date }, idx) => (
+                    {nextOccurrences.map(({ slot, date }, idx) => {
+                      const taken = isSlotTaken(slotStart(date, slot));
+                      if (taken) {
+                        return (
+                          <div key={`${slot.id}-${idx}`} className="flex items-center justify-between gap-3 p-3 rounded-lg border border-border bg-muted/40">
+                            <div>
+                              <p className="text-sm font-medium text-muted-foreground line-through">{format(date, 'EEE, MMM d')}</p>
+                              <p className="text-xs text-muted-foreground">{slot.start_time.slice(0,5)}, {slot.end_time.slice(0,5)} · Unavailable</p>
+                            </div>
+                            <Button variant="outline" size="sm" className="shrink-0" onClick={() => setChatOpen(true)}>
+                              <MessageCircle className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
+                              Message therapist
+                            </Button>
+                          </div>
+                        );
+                      }
+                      return (
                       <button
                         key={`${slot.id}-${idx}`}
                         onClick={() => handleRequestSession(date, slot)}
@@ -848,7 +888,8 @@ export default function MyTherapist() {
                           {t('myTherapist.request')}
                         </div>
                       </button>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
               </CardContent>

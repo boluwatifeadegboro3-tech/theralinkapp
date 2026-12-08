@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/hooks/use-toast';
 import { BrandLoader } from '@/components/BrandLoader';
+import { PlanGoals } from './PlanGoals';
 
 const FIELDS = [
   { key: 'presenting_concerns', label: 'What we are working on', placeholder: 'e.g. Worry that builds in the evenings and broken sleep' },
@@ -59,7 +60,7 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
         <span className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><FileText className="h-4 w-4 text-primary" aria-hidden="true" /></span>
         <div className="pt-0.5">
           <h4 id="treatment-plan-heading" className="text-sm font-semibold text-foreground">Personal treatment plan</h4>
-          <p className="text-xs text-muted-foreground">Write it together in session. {clientName} only sees it when you share it.</p>
+          <p className="text-xs text-muted-foreground">Write it together in session and track the goals as you go. {clientName} only sees it when you share it.</p>
         </div>
       </div>
       {loading ? <BrandLoader /> : (
@@ -71,6 +72,9 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
                 onChange={(e) => setPlan({ ...plan, [f.key]: e.target.value })} className="text-sm resize-none" />
             </div>
           ))}
+          <div className="border-t border-border pt-4">
+            <PlanGoals therapistId={therapistId} clientId={clientId} />
+          </div>
           <div className="space-y-1.5">
             <Label htmlFor="tp-review">Next review</Label>
             <Input id="tp-review" type="date" value={plan.review_date} onChange={(e) => setPlan({ ...plan, review_date: e.target.value })} className="h-9 w-44" />

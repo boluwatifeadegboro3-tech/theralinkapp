@@ -129,7 +129,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
             )}
           </div>
 
-          <div className="flex gap-2">
+          <div className="flex flex-col sm:flex-row gap-2">
             <Button variant="outline" className="flex-1" onClick={openCustomerPortal}>
               {t('therapistSubscriptionCard.manageSubscription')}
             </Button>
@@ -169,7 +169,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
         </CardContent>
       </Card>
 
-      <div className="flex gap-2 mb-4 justify-center">
+      <div className="flex flex-wrap gap-2 mb-4 justify-center">
         <Button
           variant={billingInterval === 'monthly' ? 'default' : 'outline'}
           size="sm"

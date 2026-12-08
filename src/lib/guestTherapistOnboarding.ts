@@ -1,0 +1,61 @@
+/** Local-only answers. The shared theralink_draft_ prefix is swept on sign-out. */
+export const GUEST_THERAPIST_DRAFT_KEY = 'theralink_draft_therapist_onboarding_v1';
+export const GUEST_THERAPIST_DRAFT_TTL_MS = 24 * 60 * 60 * 1000;
+export interface GuestTherapistDraft<T> { version: 1; savedAt: number; step: number; answers: Partial<T> }
+export function clearGuestTherapistDraft() {
+  try { localStorage.removeItem(GUEST_THERAPIST_DRAFT_KEY); } catch { /* blocked storage */ }
+}
+export function writeGuestTherapistDraft<T>(answers: T, step: number, now = Date.now()) {
+  try {
+    localStorage.setItem(GUEST_THERAPIST_DRAFT_KEY, JSON.stringify({ version: 1, savedAt: now, step, answers }));
+  } catch { /* blocked or full storage */ }
+}
+/** Whitelist keys and validate their shape against the form's defaults. */
+export function readGuestTherapistDraft<T extends Record<string, unknown>>(defaults: T, now = Date.now()): GuestTherapistDraft<T> | null {
+  try {
+    const raw = localStorage.getItem(GUEST_THERAPIST_DRAFT_KEY);
+    if (!raw) return null;
+    const d = JSON.parse(raw);
+    if (!d || d.version !== 1 || !Number.isFinite(d.savedAt) || d.savedAt > now || now - d.savedAt >= GUEST_THERAPIST_DRAFT_TTL_MS ||
+      !Number.isInteger(d.step) || d.step < 1 || d.step > 9 || !d.answers || typeof d.answers !== 'object' || Array.isArray(d.answers)) {
+      clearGuestTherapistDraft(); return null;
+    }
+    const valid = (value: unknown, sample: unknown): boolean => {
+      if (Array.isArray(sample)) return Array.isArray(value) && value.every(v => typeof v === 'string');
+      if (sample && typeof sample === 'object') return !!value && typeof value === 'object' && !Array.isArray(value) &&
+        Object.entries(sample).every(([key, child]) => valid((value as Record<string, unknown>)[key], child));
+      return typeof value === typeof sample;
+    };
+    const answers: Partial<T> = {};
+    for (const key of Object.keys(defaults) as (keyof T)[]) {
+      if (Object.prototype.hasOwnProperty.call(d.answers, key) && valid(d.answers[key], defaults[key])) answers[key] = d.answers[key];
+    }
+    return { version: 1, savedAt: d.savedAt, step: d.step, answers };
+  } catch { clearGuestTherapistDraft(); return null; }
+}
+export interface MissingTherapistItem { step: number; label: string }
+export function missingTherapistItems(a: Record<string, unknown>, guest: boolean, challengeOther: string): MissingTherapistItem[] {
+  const missing: MissingTherapistItem[] = [];
+  const text = (key: string) => typeof a[key] === 'string' ? (a[key] as string).trim() : '';
+  const list = (key: string): string[] => Array.isArray(a[key]) ? a[key] as string[] : [];
+  const need = (step: number, valid: boolean, label: string) => { if (!valid) missing.push({ step, label }); };
+  need(1, !!text('title'), 'Title'); need(1, !!text('name'), 'Name');
+  need(1, !!text('modality') && (a.modality !== 'Other' || !!text('modalityOther')), 'How you practise');
+  need(1, !!text('clientCount') && Number.isFinite(Number(a.clientCount)) && Number(a.clientCount) >= 0 && Number(a.clientCount) <= 200, 'Current number of clients (0–200)');
+  need(1, !list('challenges').includes(challengeOther) || !!text('challengeOther'), 'Describe the other challenge');
+  need(1, !!text('referral'), 'How you heard about Theralink');
+  need(2, !!text('accreditationBody'), 'Registering body'); need(2, !!text('accreditationNumber'), 'Registration number');
+  need(2, !!text('yearsExperience'), 'Years of experience');
+  if (!guest) need(2, !!text('govIdPath'), 'Government ID');
+  need(2, a.agreementAccepted === true, 'Accept the therapist agreement');
+  need(3, !!text('displayName'), 'Display name'); if (!guest) need(3, !!text('photoUrl'), 'Profile photo');
+  need(3, !!text('publicModality'), 'Title or approach'); need(3, !!text('publicRegion'), 'Location');
+  need(3, text('publicBio').length >= 50 && text('publicBio').length <= 280, 'Bio (50–280 characters)');
+  need(3, text('howIWork').length >= 30, 'What therapy with you feels like (at least 30 characters)');
+  need(3, list('languages').length > 0, 'Languages'); need(3, list('focusAreas').length > 0, 'At least one area you help with');
+  need(3, list('availability').length > 0, 'Typical availability');
+  need(4, text('educationDetails').length >= 10, 'Education (degree, institution, year)');
+  need(4, text('additionalCertifications').length >= 3, 'Clinical training and certifications');
+  need(7, !!text('betweenSessionModel'), 'Between-session approach'); need(7, !!text('reviewCadence'), 'Review cadence');
+  return missing;
+}

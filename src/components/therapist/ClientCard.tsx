@@ -2,7 +2,7 @@ import { BrandLoader } from '@/components/BrandLoader';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { TrendingUp, TrendingDown, Minus, Brain, MessageCircle, Video, ChevronRight, MoreVertical, UserX, Pencil, Check, X, StickyNote, ClipboardList } from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, PanelsTopLeft, MessageCircle, Video, ChevronRight, MoreVertical, UserX, Pencil, Check, X, StickyNote, ClipboardList } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -241,6 +241,12 @@ export const ClientCard = memo(function ClientCard({
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
+                  {onGeneratePrep && !isExternal && (
+                    <DropdownMenuItem onClick={() => onGeneratePrep(client.client_user_id)}>
+                      <PanelsTopLeft className="h-4 w-4 mr-2" />
+                      {t('clients.openWorkspace', 'Open workspace')}
+                    </DropdownMenuItem>
+                  )}
                   {/* Mobile-only items */}
                   <DropdownMenuItem className="sm:hidden" onClick={startEditing}>
                     <Pencil className="h-4 w-4 mr-2" />
@@ -250,12 +256,6 @@ export const ClientCard = memo(function ClientCard({
                     <DropdownMenuItem onClick={() => onAssignExercise(client.client_user_id)}>
                       <ClipboardList className="h-4 w-4 mr-2" />
                       {t('clients.assignExercise')}
-                    </DropdownMenuItem>
-                  )}
-                  {onGeneratePrep && !isExternal && (
-                    <DropdownMenuItem onClick={() => onGeneratePrep(client.client_user_id)}>
-                      <Brain className="h-4 w-4 mr-2" />
-                      {t('workspace.tabs.prep')}
                     </DropdownMenuItem>
                   )}
                   {onRemoveClient && (

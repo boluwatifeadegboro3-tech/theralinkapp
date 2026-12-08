@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { FileText } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { format } from '@/lib/dateFormat';
+import { PlanGoals } from '@/components/therapist/PlanGoals';
 
 interface SharedPlan { presenting_concerns: string; goals: string; approach: string; between_sessions: string; review_date: string | null; updated_at: string }
 const ROWS: { key: keyof SharedPlan; label: string }[] = [
@@ -38,6 +39,7 @@ export function SharedTreatmentPlanCard({ therapistUserId, clientUserId }: { the
           <div><dt className="text-xs font-medium text-muted-foreground">Next review</dt><dd className="mt-0.5 text-sm text-foreground">{format(new Date(plan.review_date), 'MMM d, yyyy')}</dd></div>
         )}
       </dl>
+      <div className="mt-4"><PlanGoals therapistId={therapistUserId} clientId={clientUserId} readOnly /></div>
     </section>
   );
 }

@@ -325,7 +325,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
                 onClick={() => setSuggestOpen(true)}
               >
                 <TheralinkMark className="h-4 w-4 stroke-[2.25]" />
-                Suggest…
+                Assign exercise
               </Button>
               <Button
                 variant="outline"

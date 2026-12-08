@@ -62,6 +62,8 @@ type AuthMode = 'login' | 'signup' | 'reset' | 'update-password';
 const QUESTIONNAIRE_KEY = 'theralink_presignup_responses';
 const REFERRAL_CODE_KEY = 'theralink_referral_code';
 
+const OAUTH_PENDING_KEY = 'theralink_oauth_pending';
+
 export default function Auth() {
   usePageMeta(PAGE_META.auth);
   const { t } = useTranslation('auth');
@@ -301,6 +303,25 @@ export default function Auth() {
   };
 
   const [formError, setFormError] = useState<string | null>(null);
+  // A wrong-password error offers the two ways back in, since an account made
+  // with Google or Apple has no password to type.
+  const [credentialsFailed, setCredentialsFailed] = useState(false);
+  // Coming back from Google/Apple, the session lands a moment after the page
+  // does. Hold the branded loading screen for that moment so the sign-in
+  // form never flashes in between.
+  const [oauthReturning, setOauthReturning] = useState(() => {
+    try {
+      const started = Number(sessionStorage.getItem(OAUTH_PENDING_KEY) || 0);
+      return started > 0 && Date.now() - started < 3 * 60_000;
+    } catch { return false; }
+  });
+  useEffect(() => {
+    if (!oauthReturning) return;
+    const clear = () => { try { sessionStorage.removeItem(OAUTH_PENDING_KEY); } catch { /* ignore */ } };
+    if (user) { clear(); return; }
+    const timer = window.setTimeout(() => { clear(); setOauthReturning(false); }, 5000);
+    return () => window.clearTimeout(timer);
+  }, [oauthReturning, user]);
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
@@ -390,6 +411,7 @@ export default function Auth() {
                   ? t('errors.signInConnection', { defaultValue: 'Sign-in could not connect. Check your connection and try again shortly.' })
                   : t('errors.generic');
           setFormError(message);
+          setCredentialsFailed(failure === 'credentials');
           toast({ title: t('login.title'), description: message, variant: 'destructive' });
         } else if (mfaRequired && factorId) {
           setMfaFactorId(factorId);
@@ -414,7 +436,11 @@ export default function Auth() {
   // comes back into view with no session — re-enable the buttons.
   useEffect(() => {
     if (!oauthLoading) return;
-    const reset = () => { if (document.visibilityState === 'visible') setOauthLoading(null); };
+    const reset = () => {
+      if (document.visibilityState !== 'visible') return;
+      try { sessionStorage.removeItem(OAUTH_PENDING_KEY); } catch { /* ignore */ }
+      setOauthLoading(null);
+    };
     const t = window.setTimeout(() => {
       window.addEventListener('focus', reset);
       window.addEventListener('pageshow', reset);
@@ -446,12 +472,14 @@ export default function Auth() {
     // both modes before the provider window opens.
     if (!requireTermsForSignup()) return;
     setOauthLoading(provider);
+    try { sessionStorage.setItem(OAUTH_PENDING_KEY, String(Date.now())); } catch { /* ignore */ }
     const dest = safeAuthDestination(searchParams.get('redirect'));
     if (dest) sessionStorage.setItem('theralink_oauth_redirect', dest);
     else sessionStorage.removeItem('theralink_oauth_redirect');
     localStorage.removeItem('theralink_session_only');
     const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: `${window.location.origin}/auth` });
     if (result.error) {
+      try { sessionStorage.removeItem(OAUTH_PENDING_KEY); } catch { /* ignore */ }
       setOauthLoading(null);
       toast({
         title: t('authPage.oauthErrorTitle', { defaultValue: 'Could not sign you in' }),
@@ -508,7 +536,7 @@ export default function Auth() {
     return <SplashScreen branded />;
   }
 
-  if (authLoading && !user) {
+  if ((authLoading || oauthReturning) && !user) {
     return <SplashScreen branded />;
   }
 
@@ -940,7 +968,19 @@ export default function Auth() {
             )}
 
             {formError && (
-              <p role="alert" className="rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">{formError}</p>
+              <div role="alert" className="rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+                <p>{formError}</p>
+                {credentialsFailed && mode === 'login' && (
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <Button type="button" size="sm" variant="outline" className="rounded-full bg-background text-foreground" disabled={!!oauthLoading} onClick={() => handleOAuth('google')}>
+                      {t('authPage.continueWithGoogle', { defaultValue: 'Continue with Google' })}
+                    </Button>
+                    <Button type="button" size="sm" variant="outline" className="rounded-full bg-background text-foreground" onClick={() => { setCredentialsFailed(false); setFormError(null); setMode('reset'); }}>
+                      {t('authPage.setNewPassword', { defaultValue: 'Email me a link to set a password' })}
+                    </Button>
+                  </div>
+                )}
+              </div>
             )}
             <Button type="submit" className="w-full h-12 rounded-full bg-forest text-forest-foreground hover:bg-forest/90" disabled={loading}>
               {loading

@@ -46,3 +46,30 @@ export function buildPreview(grid: string[][], map: Record<ClientField, number>)
     return row;
   });
 }
+
+export const IMPORT_TEMPLATE_CSV = "name,email,phone,notes\nAlex Example,alex@example.com,,\n";
+export const MAX_IMPORT_BYTES = 2_000_000;
+
+/**
+ * Reads a spreadsheet file into rows of text: CSV, tab- or semicolon-separated
+ * text, or Excel (.xlsx). The older .xls format is not supported.
+ */
+export async function parseSpreadsheetFile(file: File): Promise<string[][]> {
+  const name = file.name.toLowerCase();
+  if (file.size > MAX_IMPORT_BYTES) throw new Error("That file is too large. Please keep it under 2 MB.");
+  if (name.endsWith(".xls")) throw new Error("Old Excel files (.xls) can't be read. Save it as .xlsx or CSV first.");
+  if (name.endsWith(".xlsx")) {
+    const { readSheet } = await import("read-excel-file/browser");
+    const sheet = await readSheet(file);
+    return (sheet as unknown[][])
+      .map((r) => r.map((c) => (c == null ? "" : c instanceof Date ? c.toISOString().slice(0, 10) : String(c))))
+      .filter((r) => r.some((c) => c.trim() !== ""));
+  }
+  return parseCsv(await file.text());
+}
+
+/** Rows copied from Excel, Google Sheets or Numbers arrive tab-separated. */
+export function parsePastedRows(text: string): string[][] {
+  if (new Blob([text]).size > MAX_IMPORT_BYTES) throw new Error("That is too much to paste at once. Please keep it under 2 MB.");
+  return parseCsv(text);
+}

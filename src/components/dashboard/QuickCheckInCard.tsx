@@ -13,6 +13,8 @@ import { duration as motionDuration, easeCalm } from '@/lib/motion';
 import { Skeleton } from '@/components/ui/skeleton';
 import { BringToSessionButton } from '@/components/session/BringToSessionButton';
 import { isLowMoodForTopic } from '@/lib/sessionTopics';
+import { acknowledgeCheckIn, SESSION_LINE } from '@/lib/checkInAcknowledgement';
+import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { nextStepsAfterCheckIn, readNextSteps, writeNextSteps, markNextStepStarted, type NextStep } from '@/lib/checkInNextSteps';
 
 const FOREST = 'hsl(var(--sage))';
@@ -126,6 +128,7 @@ export function QuickCheckInCard() {
   const [draft, setDraft] = useState('');
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(cached?.saved ?? false);
+  const { hasTherapist } = useLinkedTherapist();
   const [todayId, setTodayId] = useState<string | null>(cached?.id ?? null);
   const [todayMood, setTodayMood] = useState<number | null>(cached?.mood ?? null);
   const [todayTags, setTodayTags] = useState<string[]>(cached?.tags ?? []);
@@ -364,7 +367,13 @@ export function QuickCheckInCard() {
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="eyebrow" style={{ color: FOREST }}>{t('quickCheckInCard.nextEyebrow', 'Logged. Now a moment for you')}</p>
-              <h2 className="mt-1 font-display text-[22px] leading-tight" style={{ color: INK }}>
+              {acknowledgeCheckIn(todayMood, todayTags) && (
+                <p className="mt-2 text-[15px] leading-relaxed" style={{ color: INK }}>{acknowledgeCheckIn(todayMood, todayTags)}</p>
+              )}
+              {hasTherapist && (
+                <p className="mt-1.5 text-[13px]" style={{ color: INK_SOFT }}>{SESSION_LINE}</p>
+              )}
+              <h2 className="mt-4 font-display text-[20px] leading-tight" style={{ color: INK }}>
                 {t('quickCheckInCard.nextTitle', 'Feel a little steadier in about two minutes')}
               </h2>
             </div>

@@ -22,6 +22,7 @@ const KIND_ICONS: Record<string, React.ElementType> = {
   self_reminder: AlarmClock,
   system_update: Megaphone,
   therapist_shared: Share2,
+  therapist_shared_due: Share2,
   video_session_booked: Video,
 };
 
@@ -71,6 +72,7 @@ export default function Notifications() {
     discoverability_decision: '/therapist?tab=settings',
     self_reminder: '/dashboard',
     therapist_shared: '/my-therapist?tab=exercises',
+    therapist_shared_due: '/my-therapist?tab=exercises',
     video_session_booked: '/dashboard',
     therapist_invitation: '/invitations',
     system_update: settingsHref,

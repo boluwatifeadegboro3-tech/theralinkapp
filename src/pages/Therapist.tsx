@@ -46,6 +46,7 @@ import { PageContainer } from '@/components/layout/PageContainer';
 import { RequiredProfileQuestions } from '@/components/therapist/RequiredProfileQuestions';
 import { TherapistSavedView } from '@/components/therapist/TherapistSavedView';
 import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
+import { shareWithClients, type ShareWithClientInput } from '@/lib/shareWithClient';
 
 const CONSOLE_VIEWS: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'sessions', 'messages', 'workspace', 'saved', 'insights', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
 
@@ -235,22 +236,22 @@ export default function Therapist() {
     navigate(`/therapist?view=profile&section=${section}`);
   }, [navigate]);
 
-  // Newly approved therapists set weekly availability first: on the first
-  // console visit with no availability saved, open that section once.
+  // Entering the console always opens its dashboard. A fresh page load or
+  // app reopen that still carries a plain `view=` from the last visit is
+  // not a deep link, so it is dropped once; links that name a client,
+  // section, tab or chat keep their destination.
+  const entryChecked = useRef(false);
   useEffect(() => {
-    if (!user?.id || searchParams.get('view') || searchParams.get('tab')) return;
-    const key = `tl-availability-prompted:${user.id}`;
-    if (localStorage.getItem(key)) return;
-    let cancelled = false;
-    supabase.from('therapist_availability_slots').select('id', { count: 'exact', head: true }).eq('therapist_id', user.id)
-      .then(({ count, error }) => {
-        if (cancelled || error) return;
-        localStorage.setItem(key, '1');
-        if ((count ?? 0) === 0) goToProfileSection('availability');
-      });
-    return () => { cancelled = true; };
+    if (entryChecked.current) return;
+    entryChecked.current = true;
+    if (navigationType !== 'POP') return;
+    const keep = ['client', 'section', 'tab', 'chat', 'subscription'].some((k) => searchParams.has(k));
+    if (searchParams.get('view') && !keep) {
+      setActiveView('dashboard');
+      navigate(`/therapist${window.location.hash}`, { replace: true });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- one-shot on console entry
-  }, [user?.id]);
+  }, []);
 
   const handleOpenChat = useCallback((info: { therapistClientId: string; name: string }) => {
     setChatClient(info);
@@ -727,32 +728,10 @@ export default function Therapist() {
     }
   }, [user, toast, fetchData, t]);
 
-  const handleCreateAssignment = async (data: { clientIds: string[]; type: string; itemId: string; title: string; instructions: string; dueDate: string; target?: string; resourceUrl?: string | null }) => {
+  const handleCreateAssignment = async (data: ShareWithClientInput) => {
     setAssigning(true);
     try {
-      const results = await Promise.all(
-        data.clientIds.map(clientId =>
-          supabase.from('therapist_assignments').insert({
-            therapist_id: user!.id,
-            client_id: clientId,
-            assignment_type: data.type || 'custom',
-            assignment_id: data.itemId || null,
-            suggestion_target: data.target || null,
-            resource_url: data.resourceUrl || null,
-            title: data.title.trim(),
-            instructions: data.instructions.trim() || null,
-            due_date: data.dueDate || null,
-          }).select('id').single()
-        )
-      );
-      // Email each client straight away so new work does not sit unseen.
-      const newIds = results.map(r => (r.data as any)?.id).filter(Boolean);
-      if (newIds.length > 0) {
-        supabase.functions
-          .invoke('notify-client-assignment', { body: { assignmentIds: newIds } })
-          .catch(err => console.error('assignment notification failed', err));
-      }
-      const failed = results.filter(r => r.error).length;
+      const { failed } = await shareWithClients(user!.id, data);
       if (failed > 0) {
         toast({ title: t('assignments.bulkAssignError'), variant: "destructive" });
       } else {
@@ -974,6 +953,8 @@ export default function Therapist() {
                 setAssignOpen(true);
               }}
               onRefresh={fetchData}
+              clientsRemaining={!subscriptionStatus ? undefined : subscriptionStatus.effectiveClientLimit >= 999999 ? null : Math.max(0, subscriptionStatus.effectiveClientLimit - subscriptionStatus.currentClientCount)}
+              onUpgrade={() => { setUpgradeReason('limit_reached'); setUpgradeModalOpen(true); }}
 
               onOpenPrepInWorkspace={(clientId) => {
                 setWorkspaceClientId(clientId);

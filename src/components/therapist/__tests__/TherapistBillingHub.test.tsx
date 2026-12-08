@@ -5,6 +5,8 @@ import { fireEvent, render, screen, waitFor } from '@/test/test-utils';
 const { download, upsert, invoke, payment } = vi.hoisted(() => ({ download: vi.fn(async (_input: unknown) => undefined), upsert: vi.fn(async () => ({ error: null })), invoke: vi.fn(async () => ({ data: { paid: true }, error: null })), payment: { unpaid: false } }));
 vi.mock('@/lib/auth', () => ({ useAuth: () => ({ user: { id: 'therapist-1' }, profile: { nickname: 'Therapist' } }) }));
 vi.mock('@/lib/generateSuperbillPdf', () => ({ generateSuperbillPdf: download }));
+vi.mock('../TherapistSubscriptionCard', () => ({ TherapistSubscriptionCard: () => <div>Subscription options</div> }));
+vi.mock('@/hooks/useSavedSessionFee', () => ({ useSavedSessionFee: () => ({ fee: null, loading: false, failed: false, reload: vi.fn() }) }));
 vi.mock('../settings/CardPaymentsCard', () => ({ CardPaymentsCard: () => <div>Card payments</div> }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: {
   functions: { invoke },
@@ -18,11 +20,34 @@ vi.mock('@/integrations/supabase/client', () => ({ supabase: {
 
 import { TherapistBillingHub } from '../TherapistBillingHub';
 
+const openTab = (name: string) => fireEvent.mouseDown(screen.getByRole('tab', { name }), { button: 0, ctrlKey: false });
+
 describe('visible superbills', () => {
+  it('starts with the two setup steps and keeps draft receipt details mounted between tabs', async () => {
+    const { container } = render(<TherapistBillingHub />);
+    expect(screen.getByRole('tab', { name: 'Getting paid' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByText('1 Save your fee')).toBeVisible();
+    expect(screen.getByText('2 Set up card payments')).toBeVisible();
+    openTab('Superbills');
+    fireEvent.click(await screen.findByRole('button', { name: 'Edit' }));
+    fireEvent.change(await screen.findByLabelText('Registration number'), { target: { value: 'UNSAVED' } });
+    openTab('Your plan');
+    expect(screen.getByText('Subscription options')).toBeVisible();
+    openTab('Superbills');
+    expect(screen.getByLabelText('Registration number')).toHaveValue('UNSAVED');
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('honours existing section deep links without overwriting the console view parameter', async () => {
+    render(<TherapistBillingHub />, { initialEntries: ['/therapist?view=admin&section=superbills'] });
+    expect(screen.getByRole('tab', { name: 'Superbills' })).toHaveAttribute('aria-selected', 'true');
+    expect(await screen.findByRole('button', { name: 'Download sample PDF' })).toBeVisible();
+  });
   it('checks an owned pending charge through server verification instead of self-marking it paid', async () => {
     payment.unpaid = true;
     try {
       const { container } = render(<TherapistBillingHub />);
+      openTab('Payments');
       fireEvent.click(await screen.findByRole('button', { name: 'Check card payment' }));
       await waitFor(() => expect(invoke).toHaveBeenCalledWith('pay-session-charge', { body: { action: 'verify', charge_id: 'charge-1' } }));
       await waitFor(() => expect(screen.getByRole('button', { name: 'Check card payment' })).not.toBeDisabled());
@@ -31,6 +56,7 @@ describe('visible superbills', () => {
   });
   it('shows an accessible sample and credential form without inventing a payment or diagnosis', async () => {
     const { container } = render(<TherapistBillingHub />);
+    openTab('Superbills');
     await screen.findByRole('button', { name: 'Download sample PDF' });
     fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
     await screen.findByLabelText('Registration number');
@@ -43,6 +69,7 @@ describe('visible superbills', () => {
 
   it('saves receipt credentials only against the signed-in therapist', async () => {
     render(<TherapistBillingHub />);
+    openTab('Superbills');
     await screen.findByRole('button', { name: 'Download sample PDF' });
     fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
     fireEvent.change(await screen.findByLabelText('Registration number'), { target: { value: 'REG-200' } });
@@ -52,6 +79,7 @@ describe('visible superbills', () => {
 
   it('downloads the selected actual session using only stored clinical and payment fields', async () => {
     render(<TherapistBillingHub />);
+    openTab('Superbills');
     await screen.findByRole('button', { name: 'Download sample PDF' });
     fireEvent.keyDown(screen.getByRole('combobox', { name: 'Session to preview' }), { key: 'ArrowDown' });
     fireEvent.click(await screen.findByRole('option', { name: '2026-11-27 · 60.00 GBP · paid' }));

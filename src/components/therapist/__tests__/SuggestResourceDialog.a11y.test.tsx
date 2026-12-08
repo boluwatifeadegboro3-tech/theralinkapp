@@ -1,29 +1,41 @@
 import { describe, it, expect, vi } from "vitest";
 import { axe } from "jest-axe";
-import { render, screen, fireEvent } from "@/test/test-utils";
+import { render, screen, fireEvent, waitFor } from "@/test/test-utils";
 
+const insert = vi.hoisted(() => vi.fn());
+const invoke = vi.hoisted(() => vi.fn(() => Promise.resolve({ data: null, error: null })));
 const mockUser = vi.hoisted(() => ({ id: "therapist-1" }));
 vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser }) }));
 vi.mock("@/integrations/supabase/client", () => ({
-  supabase: { from: () => ({ insert: () => Promise.resolve({ data: null, error: null }) }) },
+  supabase: {
+    functions: { invoke },
+    from: (table: string) => table === "therapist_assignments"
+      ? { insert: (row: unknown) => { insert(row); return { select: () => ({ single: () => Promise.resolve({ data: { id: "a1" }, error: null }) }) }; } }
+      : { select: () => ({ order: () => Promise.resolve({ data: [] }), eq: () => ({ order: () => Promise.resolve({ data: [] }) }) }) },
+  },
 }));
 
 import { SuggestResourceDialog } from "../SuggestResourceDialog";
 
-// jsdom doesn't implement scrollIntoView; Radix's Select calls it on its
-// items when a listbox opens.
 Element.prototype.scrollIntoView = vi.fn();
 
-describe("SuggestResourceDialog accessibility", () => {
-  it("has no axe violations on the journal-prompt branch (custom prompt + note filled)", async () => {
+describe("Sharing with one client", () => {
+  it("is the same record as an assigned exercise, with a due date, and notifies the client", async () => {
     const { container } = render(
       <SuggestResourceDialog open onOpenChange={vi.fn()} clientId="client-1" clientName="Jordan" />,
     );
-    fireEvent.click(screen.getAllByRole("combobox")[0]);
-    fireEvent.click(await screen.findByText(/journal prompt/i));
-    expect(await screen.findByPlaceholderText(/write your own/i)).toBeInTheDocument();
+    fireEvent.change(screen.getByPlaceholderText(/title/i), { target: { value: "A 15-minute walk after work" } });
+    fireEvent.change(container.ownerDocument.querySelector('input[type="date"]')!, { target: { value: "2030-01-10" } });
+    expect(await axe(container.ownerDocument.body)).toHaveNoViolations();
 
-    const results = await axe(container);
-    expect(results).toHaveNoViolations();
+    fireEvent.click(screen.getByRole("button", { name: /review before sending/i }));
+    fireEvent.click(await screen.findByRole("button", { name: /^send$/i }));
+
+    await waitFor(() => expect(insert).toHaveBeenCalledTimes(1));
+    expect(insert.mock.calls[0][0]).toMatchObject({
+      therapist_id: "therapist-1", client_id: "client-1", assignment_type: "custom",
+      title: "A 15-minute walk after work", due_date: "2030-01-10",
+    });
+    expect(invoke).toHaveBeenCalledWith("notify-client-assignment", { body: { assignmentIds: ["a1"] } });
   });
 });
