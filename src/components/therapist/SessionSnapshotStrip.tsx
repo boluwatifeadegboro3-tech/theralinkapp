@@ -91,6 +91,9 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
   }
 
   if (!snapshot) return null;
+  if (snapshot.checkInsThisWeek === 0 && snapshot.avgMood === null && snapshot.avgStress === null) {
+    return <p className="text-sm text-muted-foreground">{t('sessionSnapshotStrip.noCheckInsWeek', 'No check-ins in the last 7 days.')}</p>;
+  }
 
   const moodColor = snapshot.avgMood === null ? 'text-muted-foreground'
     : snapshot.avgMood >= 7 ? 'text-green-600'

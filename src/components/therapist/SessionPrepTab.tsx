@@ -208,12 +208,12 @@ export function SessionPrepTab({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+        <CardTitle className="flex items-center gap-2 text-lg">
           <Brain className="h-5 w-5 text-primary" />
-          {t('sessionPrep.title')}
+          {t('sessionPrep.titleShort', 'AI brief')}
         </CardTitle>
         <CardDescription>
-          {t('sessionPrep.description')}
+          {t('sessionPrep.descriptionShort', 'Their last week in a short summary. Check it before relying on it.')}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -221,12 +221,13 @@ export function SessionPrepTab({
             {/* Session Snapshot Strip */}
             {selectedClientId && !isExternalClient && (
               <div className="space-y-1.5">
-                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">{t('sessionPrep.snapshotLabel')}</p>
+                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">{t('sessionPrep.snapshotLabelShort', 'Last 7 days')}</p>
                 <SessionSnapshotStrip clientId={selectedClientId} />
               </div>
             )}
 
             <div className="flex flex-col sm:flex-row gap-3">
+            {activeClients.length > 1 && (
             <Select value={selectedClientId || ''} onValueChange={onClientSelect}>
               <SelectTrigger className="w-full sm:w-64" aria-label={t('sessionPrep.selectClient')}>
                 <SelectValue placeholder={t('sessionPrep.selectClient')} />
@@ -243,6 +244,7 @@ export function SessionPrepTab({
                 })}
               </SelectContent>
             </Select>
+            )}
             <Button
               onClick={onGenerate}
               disabled={!selectedClientId || isLoading}
@@ -259,7 +261,7 @@ export function SessionPrepTab({
                 ? t('sessionPrep.generating')
                 : sessionPrep
                 ? t('sessionPrep.refreshBtn')
-                : t('sessionPrep.generateBtn')}
+                : t('sessionPrep.generateBtnShort', 'Write the brief')}
             </Button>
           </div>
 
@@ -347,13 +349,6 @@ export function SessionPrepTab({
                   <p className="text-sm text-muted-foreground whitespace-pre-wrap">{sessionPrep}</p>
                 </div>
               )}
-            </div>
-          )}
-
-          {!isLoading && !sessionPrep && selectedClientId && (
-            <div className="p-6 text-center text-muted-foreground text-sm border border-dashed rounded-lg">
-              <Brain className="h-8 w-8 mx-auto mb-2 opacity-40" />
-              {t('sessionPrep.noClientSelected')}
             </div>
           )}
 
