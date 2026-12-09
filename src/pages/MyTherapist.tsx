@@ -39,6 +39,8 @@ import { assignmentRoute, externalAssignmentUrl, opensExternally } from '@/lib/a
 
 import { addDays, startOfWeek } from 'date-fns';
 import { format } from '@/lib/dateFormat';
+import { PendingInvitationsCard } from '@/components/client/PendingInvitationsCard';
+import { ConnectionsCard } from '@/components/dashboard/ConnectionsCard';
 interface TherapistConnection {
   connectionId: string;
   therapistUserId: string;
@@ -552,6 +554,11 @@ export default function MyTherapist() {
         <UserCheck className="h-12 w-12 text-muted-foreground" />
         <h1 className="text-xl font-semibold">{t('myTherapist.noConnection')}</h1>
         <p className="text-muted-foreground max-w-sm">{t('myTherapist.noConnectionDesc')}</p>
+        {/* Invitations and connection requests (formerly "Your support") live here too. */}
+        <div className="w-full max-w-lg space-y-3 text-left empty:hidden">
+          <PendingInvitationsCard />
+          <ConnectionsCard />
+        </div>
         <div className="w-full max-w-lg text-left"><InviteMyTherapistCard /></div>
         <Button onClick={() => goBack()} variant="outline">
           <ArrowLeft className="h-4 w-4 mr-2" />
@@ -584,6 +591,11 @@ export default function MyTherapist() {
 
       <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
         <div className="w-full space-y-6">
+        {/* Invitations and connection requests (formerly "Your support"); each hides when empty. */}
+        <div className="space-y-3 empty:hidden">
+          <PendingInvitationsCard />
+          <ConnectionsCard />
+        </div>
         {/* My therapists — only when there is more than one active connection */}
         {connections.length > 1 && (
           <div>
