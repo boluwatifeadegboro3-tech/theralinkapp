@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useTranslation, Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { Trash2, Bookmark, Unlink2, X, Pencil, Check } from 'lucide-react';
 import {
   AlertDialog,
@@ -14,7 +14,8 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { TheralinkMark } from '@/components/TheralinkMark';
-import { SmartBackButton } from '@/components/navigation/SmartBackButton';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import HERO from '@/assets/moments/not-enough.webp';
 import { subDays } from 'date-fns';
 import { format, formatDistanceToNow } from '@/lib/dateFormat';
 import { Button } from '@/components/ui/button';
@@ -170,27 +171,20 @@ export default function Memory() {
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <DesktopShell>
-      <header className="sticky top-0 z-20 bg-background/80 backdrop-blur border-b border-border/50">
-        <div className="container mx-auto px-4 h-14 flex items-center gap-3">
-          <SmartBackButton label="" size="icon" ariaLabel={t('memoryPage.backAriaLabel')} />
-
-          <h1 className="font-display font-light text-xl tracking-tight text-foreground">
-            <Trans i18nKey="memoryPage.heading" t={t} components={{ 1: <em className="text-gold not-italic italic font-light" /> }} />
-          </h1>
-        </div>
-      </header>
-
-      <main className="flex-1 container mx-auto px-4 py-5 max-w-2xl space-y-6">
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          {t('memoryPage.intro')}
-        </p>
+      <main className="flex-1 container mx-auto px-4 py-5 max-w-2xl space-y-7">
+        <PhotoHeader
+          image={HERO}
+          title={t('memoryPage.titlePlain', 'Your memory')}
+          subtitle={t('memoryPage.subtitlePlain', 'What Theralink remembers about you.')}
+          back={{ label: t('memoryPage.backAriaLabel') }}
+        />
 
         {/* Narrative */}
         {narrative && (
           <section className="rounded-2xl p-5 border border-primary/20 bg-gradient-to-br from-primary/[0.04] to-primary/[0.02]">
             <div className="flex items-center gap-2 mb-2">
               <TheralinkMark className="h-4 w-4 text-primary" />
-              <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>{t('memoryPage.whereYouAre')}</p>
+              <h2 className="font-display text-lg text-foreground">{t('memoryPage.whereYouAre')}</h2>
             </div>
             <p className="text-sm text-foreground/90 leading-relaxed whitespace-pre-line">{narrative}</p>
           </section>
@@ -198,14 +192,11 @@ export default function Memory() {
 
         {/* Things you captured. anchor target for CaptureFab toast */}
         <section id="captured" className="scroll-mt-20">
-          <div className="flex items-center gap-2 mb-3">
-            <Bookmark className="h-3.5 w-3.5 text-primary" />
-            <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>{t('memoryPage.thingsCaptured')}</p>
-          </div>
+          <SectionTitle>{t('memoryPage.thingsCaptured')}</SectionTitle>
           {loading ? (
             <Skeleton className="h-24 w-full" />
           ) : captured.length === 0 ? (
-            <p className="text-sm text-muted-foreground italic">
+            <p className="text-sm text-muted-foreground">
               {t('memoryPage.captureEmpty')}
             </p>
           ) : (
@@ -227,7 +218,7 @@ export default function Memory() {
                     type="button"
                     onClick={() => deleteCaptured(c.id)}
                     aria-label={t('memoryPage.deleteAriaLabel')}
-                    className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-destructive p-1 -mr-1"
+                    className="md:opacity-0 md:group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-destructive p-1 -mr-1"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -240,7 +231,7 @@ export default function Memory() {
 
         {situations.length > 0 && (
           <section>
-            <p className="eyebrow mb-3">{t('memoryPage.situations.heading')}</p>
+            <SectionTitle>{t('memoryPage.situations.heading')}</SectionTitle>
             <div className="space-y-3">
               {situations.map((group) => (
                 <div key={group[0].id} className="rounded-xl border border-card-border bg-card p-4 space-y-2">
@@ -257,7 +248,7 @@ export default function Memory() {
                           type="button"
                           onClick={() => unlink(f.id)}
                           aria-label={t('memoryPage.situations.notRelated')}
-                          className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-destructive p-1 -mr-1 shrink-0"
+                          className="md:opacity-0 md:group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-destructive p-1 -mr-1 shrink-0"
                         >
                           <Unlink2 className="h-3.5 w-3.5" />
                         </button>
@@ -271,11 +262,11 @@ export default function Memory() {
         )}
 
         <section>
-          <p className="eyebrow mb-3">{t('memoryPage.facts.heading')}</p>
+          <SectionTitle>{t('memoryPage.facts.heading')}</SectionTitle>
           {factsLoading ? (
             <Skeleton className="h-24 w-full" />
           ) : standaloneFacts.length === 0 ? (
-            <p className="text-sm text-muted-foreground italic">{t('memoryPage.facts.empty')}</p>
+            <p className="text-sm text-muted-foreground">{t('memoryPage.facts.empty')}</p>
           ) : (
             <div className="space-y-2">
               {standaloneFacts.map((f) => (
@@ -313,7 +304,7 @@ export default function Memory() {
                         onClick={() => pin(f.id, !f.user_pinned)}
                         aria-label={f.user_pinned ? t('memoryPage.facts.unpinAriaLabel') : t('memoryPage.facts.pinAriaLabel')}
                         className={`p-1 transition-opacity ${
-                          f.user_pinned ? 'text-primary' : 'text-muted-foreground opacity-0 hover:text-primary group-hover:opacity-100'
+                          f.user_pinned ? 'text-primary' : 'text-muted-foreground hover:text-primary md:opacity-0 md:group-hover:opacity-100'
                         }`}
                       >
                         <Bookmark className={`h-3.5 w-3.5 ${f.user_pinned ? 'fill-current' : ''}`} aria-hidden="true" />
@@ -322,7 +313,7 @@ export default function Memory() {
                         type="button"
                         onClick={() => startEdit(f)}
                         aria-label={t('memoryPage.facts.editAriaLabel')}
-                        className="p-1 text-muted-foreground opacity-0 transition-opacity hover:text-foreground group-hover:opacity-100"
+                        className="p-1 text-muted-foreground transition-opacity hover:text-foreground md:opacity-0 md:group-hover:opacity-100"
                       >
                         <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -330,7 +321,7 @@ export default function Memory() {
                         type="button"
                         onClick={() => setForgetTarget(f)}
                         aria-label={t('memoryPage.facts.forgetAriaLabel')}
-                        className="p-1 text-muted-foreground opacity-0 transition-opacity hover:text-destructive group-hover:opacity-100"
+                        className="p-1 text-muted-foreground transition-opacity hover:text-destructive md:opacity-0 md:group-hover:opacity-100"
                       >
                         <X className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -344,23 +335,23 @@ export default function Memory() {
 
         {experienceLabels.length > 0 && (
           <section>
-            <p className="eyebrow mb-3">{t('memoryPage.whatYoureHereFor')}</p>
+            <SectionTitle>{t('memoryPage.whatYoureHereFor')}</SectionTitle>
             <div className="flex flex-wrap gap-2">
               {experienceLabels.map((l) => (
                 <Badge key={l} variant="secondary" className="text-xs px-3 py-1">{l}</Badge>
               ))}
             </div>
             <button onClick={() => navigate('/profile')} className="text-xs text-muted-foreground underline mt-3">
-              {t('memoryPage.update')}
+              {t('memoryPage.editPlain', 'Edit')}
             </button>
           </section>
         )}
 
         {/* Recurring themes */}
         <section>
-          <p className="eyebrow mb-3">{t('memoryPage.recurringThemes')}</p>
+          <SectionTitle>{t('memoryPage.recurringThemes')}</SectionTitle>
           {loading ? <Skeleton className="h-20 w-full" /> : topThemes.length === 0 ? (
-            <p className="text-sm text-muted-foreground italic">{t('memoryPage.themesEmpty')}</p>
+            <p className="text-sm text-muted-foreground">{t('memoryPage.themesEmpty')}</p>
           ) : (
             <div className="flex flex-wrap gap-2">
               {topThemes.map(([theme, n]) => (
@@ -374,9 +365,9 @@ export default function Memory() {
 
         {/* Things you've written */}
         <section>
-          <p className="eyebrow mb-3">{t('memoryPage.thingsWritten')}</p>
+          <SectionTitle>{t('memoryPage.thingsWritten')}</SectionTitle>
           {loading ? <Skeleton className="h-32 w-full" /> : longReflections.length === 0 ? (
-            <p className="text-sm text-muted-foreground italic">{t('memoryPage.writtenEmpty')}</p>
+            <p className="text-sm text-muted-foreground">{t('memoryPage.writtenEmpty')}</p>
           ) : (
             <div className="space-y-3">
               {longReflections.map((r) => (
@@ -409,4 +400,8 @@ export default function Memory() {
       <MobileBottomNav />
     </div>
   );
+}
+
+function SectionTitle({ children }: { children: ReactNode }) {
+  return <h2 className="mb-3 font-display text-lg text-foreground">{children}</h2>;
 }
