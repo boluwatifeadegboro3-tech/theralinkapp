@@ -688,17 +688,20 @@
     "howItWorks": "A slow paced breath first, in time with the circle growing and shrinking. No thinking required. Then you'll offload what's weighing on you and we'll help you pick just one thing to start with."
   },
   "spiralling": {
-    "heading": "Let's slow this down together",
+    "heading": "Let's slow your thoughts.",
     "breatheIn": "breathe in",
     "hold": "hold",
     "breatheOut": "breathe out",
     "extendAria": "Extend by four rounds",
-    "roundLabel": "round {{round}} of {{target}} · tap the circle for another",
+    "roundLabel": "Round {{round}} of {{target}}",
     "tryGrounding": "Try grounding instead",
     "talkToThera": "Talk to Thera",
     "done": "Pause and notice how you feel.",
     "doneBody": "Notice your shoulders. Notice your jaw.",
-    "howItWorks": "Try a comfortable rhythm: breathe in for four and out for six, without holding. Do not force a deep breath. Return to natural breathing if dizzy or uncomfortable; grounding is another option."
+    "howItWorks": "Try a comfortable rhythm: breathe in for four and out for six, without holding. Do not force a deep breath. Return to natural breathing if dizzy or uncomfortable; grounding is another option.",
+    "kicker": "I'm spiralling · 1 minute",
+    "line": "Follow the circle. Stop if you feel dizzy.",
+    "finish": "Finish"
   },
   "grief": {
     "heading": "Grief comes in waves, not stages",

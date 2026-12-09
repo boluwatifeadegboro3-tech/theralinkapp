@@ -1,5 +1,4 @@
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
-import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -110,18 +109,7 @@ export default function Spiralling() {
   const liveScale = animateIn ? phase.scale : 1;
 
   return (
-    <MomentChrome
-      background="linear-gradient(180deg, hsl(var(--cream)) 0%, #2d5142 50%, hsl(var(--cream)) 100%)"
-    >
-      <div className="text-center pt-6 pb-4">
-        <h1
-          className="text-[26px] italic font-medium leading-tight"
-          style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest))' }}
-        >
-          {t('spiralling.heading')}
-        </h1>
-        <MomentHowTo>{t('spiralling.howItWorks')}</MomentHowTo>
-      </div>
+    <MomentChrome hero={{ title: t('spiralling.heading'), kicker: t('spiralling.kicker', "I'm spiralling · 1 minute") }}>
 
       <AnimatePresence mode="wait">
       {!done ? (
@@ -174,15 +162,18 @@ export default function Spiralling() {
             </button>
           </div>
 
-          <p
-            className="text-center text-[12px] mt-2 mb-6"
-            style={{ color: 'hsl(var(--forest) / 0.55)', letterSpacing: '1px' }}
-          >
-            {t('spiralling.roundLabel', { round, target })}
-          </p>
-          <div className="flex flex-col items-center gap-2 pb-6">
-            <Button variant="outline" onClick={() => setDone(true)}>{t('cant_sleep.thatsEnough')}</Button>
-            <Button variant="ghost" onClick={() => navigate('/moments/ground')}>{t('spiralling.tryGrounding')}</Button>
+          <p className="mt-2 text-center text-[15px] text-muted-foreground">{t('spiralling.line', 'Follow the circle. Stop if you feel dizzy.')}</p>
+          <div className="mt-3 flex justify-center gap-1.5" aria-hidden="true">
+            {Array.from({ length: target }, (_, i) => (
+              <span key={i} className={`h-1 w-6 rounded-full ${i < round ? 'bg-forest' : 'bg-muted'}`} />
+            ))}
+          </div>
+          <p className="mt-2 text-center text-[13px] text-muted-foreground">{t('spiralling.roundLabel', { round, target })}</p>
+          <div className="mt-4 text-center">
+            <Button variant="ghost" onClick={() => navigate('/moments/ground')} className="font-semibold text-forest">{t('spiralling.tryGrounding')} ›</Button>
+          </div>
+          <div className="mt-6 pb-2">
+            <Button size="lg" onClick={() => setDone(true)} className="h-14 w-full rounded-full text-[16px]">{t('spiralling.finish', 'Finish')}</Button>
           </div>
 
         </SoftTransition>
