@@ -1,15 +1,32 @@
-/** Decoded ambient audio with gapless crossfades and full-width stereo movement. */
+/** Decoded ambient audio with gapless crossfades and gentle 8D movement. */
 const OVERLAP = 4;
-export const SPATIAL_CYCLE_SECONDS = 8;
-export function spatialPanAt(seconds: number): number {
-  return Math.sin(seconds / SPATIAL_CYCLE_SECONDS * 2 * Math.PI);
+
+/**
+ * 8D settings, chosen for calm listening rather than a showy effect:
+ * - one slow lap around the head every 24 seconds (fast laps feel dizzying);
+ * - the moving sound is placed with head-related (HRTF) panning on a circle
+ *   1.5 m away, so it moves in front of and behind you, not just left/right;
+ * - a quieter copy stays centred, so neither ear ever goes silent and the
+ *   sound never fully leaves one side.
+ */
+export const SPATIAL_CYCLE_SECONDS = 24;
+export const SPATIAL_RADIUS = 1.5;
+export const SPATIAL_MOVING_GAIN = 0.75;
+export const SPATIAL_CENTRED_GAIN = 0.4;
+
+/** Where the moving sound is after `seconds`: x is right (+) / left (-), z is behind (+) / in front (-). */
+export function spatialPositionAt(seconds: number): { x: number; z: number } {
+  const a = (seconds / SPATIAL_CYCLE_SECONDS) * 2 * Math.PI;
+  return { x: Math.sin(a) * SPATIAL_RADIUS, z: -Math.cos(a) * SPATIAL_RADIUS };
 }
 
 export class SeamlessLoop {
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
   private output: DynamicsCompressorNode | null = null;
-  private panner: StereoPannerNode | null = null;
+  private panner: PannerNode | null = null;
+  private movingGain: GainNode | null = null;
+  private centredGain: GainNode | null = null;
   private buffer: AudioBuffer | null = null;
   private loading: Promise<AudioBuffer> | null = null;
   private timers: number[] = [];
@@ -40,23 +57,45 @@ export class SeamlessLoop {
     this.orbitTimer = null;
     if (!this._spatial || this.paused) { master.connect(output); return; }
     if (!this.panner) {
-      this.panner = ctx.createStereoPanner();
-      this.panner.connect(output);
+      const panner = ctx.createPanner();
+      panner.panningModel = 'HRTF';
+      panner.distanceModel = 'inverse';
+      panner.refDistance = SPATIAL_RADIUS;
+      panner.rolloffFactor = 0;
+      this.movingGain = ctx.createGain();
+      this.movingGain.gain.value = SPATIAL_MOVING_GAIN;
+      this.centredGain = ctx.createGain();
+      this.centredGain.gain.value = SPATIAL_CENTRED_GAIN;
+      this.movingGain.connect(panner);
+      panner.connect(output);
+      this.centredGain.connect(output);
+      this.panner = panner;
     }
     const panner = this.panner;
-    master.connect(panner);
-    // No centred duplicate or reverb: at each extreme the entire sound reaches
-    // one ear, rather than being masked by a static signal in the other ear.
+    master.connect(this.movingGain!);
+    master.connect(this.centredGain!);
     this.orbitStart = ctx.currentTime;
-    panner.pan.cancelScheduledValues(ctx.currentTime);
-    panner.pan.setValueAtTime(0, ctx.currentTime);
+    const place = (t: number) => {
+      const { x, z } = spatialPositionAt(t - this.orbitStart);
+      if (panner.positionX) {
+        panner.positionX.linearRampToValueAtTime(x, t);
+        panner.positionZ.linearRampToValueAtTime(z, t);
+      } else {
+        // Older Safari: no automatable position, so set it as we go.
+        (panner as unknown as { setPosition: (x: number, y: number, z: number) => void }).setPosition(x, 0, z);
+      }
+    };
+    if (panner.positionX) {
+      panner.positionX.cancelScheduledValues(ctx.currentTime);
+      panner.positionZ.cancelScheduledValues(ctx.currentTime);
+      panner.positionX.setValueAtTime(0, ctx.currentTime);
+      panner.positionZ.setValueAtTime(-SPATIAL_RADIUS, ctx.currentTime);
+    }
     let scheduledUntil = ctx.currentTime;
     const ahead = () => {
       const until = ctx.currentTime + 0.5;
       scheduledUntil = Math.max(scheduledUntil, ctx.currentTime);
-      for (let t = scheduledUntil + 0.025; t <= until; t += 0.025) {
-        panner.pan.linearRampToValueAtTime(spatialPanAt(t - this.orbitStart), t);
-      }
+      for (let t = scheduledUntil + 0.05; t <= until; t += 0.05) place(t);
       scheduledUntil = until;
     };
     ahead();
@@ -139,7 +178,7 @@ export class SeamlessLoop {
     this.pause();
     this.onChange = null;
     const ctx = this.ctx;
-    this.ctx = null; this.master = null; this.output = null; this.panner = null;
+    this.ctx = null; this.master = null; this.output = null; this.panner = null; this.movingGain = null; this.centredGain = null;
     if (ctx) void ctx.close();
   }
 }

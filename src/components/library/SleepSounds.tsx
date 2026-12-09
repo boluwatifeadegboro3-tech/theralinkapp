@@ -141,6 +141,15 @@ export function SleepSounds() {
     <section aria-labelledby="sleep-sounds-heading" className="space-y-7">
       <h2 id="sleep-sounds-heading" className="sr-only">Sounds</h2>
 
+      <div className="flex items-center gap-3 rounded-2xl border border-card-border bg-card px-4 py-3">
+        <Orbit className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+        <span className="min-w-0 flex-1">
+          <label htmlFor="sounds-8d" className="block text-[15px] font-medium text-foreground">8D sound</label>
+          <span id="sounds-8d-hint" className="block text-[13px] text-muted-foreground">Wear headphones. The sound slowly circles around you.</span>
+        </span>
+        <Switch id="sounds-8d" checked={spatial} onCheckedChange={toggleSpatial} aria-describedby="sounds-8d-hint" />
+      </div>
+
       {current && (
         <div className="sticky top-2 z-10 space-y-3 rounded-2xl border border-card-border bg-card/95 p-4 shadow-soft backdrop-blur">
           <div className="flex items-center gap-3">
@@ -179,14 +188,6 @@ export function SleepSounds() {
         </section>
       ))}
 
-      <div className="flex items-center gap-3 rounded-2xl border border-card-border bg-card px-4 py-3">
-        <Orbit className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-        <span className="min-w-0 flex-1">
-          <label htmlFor="sounds-8d" className="block text-[15px] font-medium text-foreground">8D sound</label>
-          <span id="sounds-8d-hint" className="block text-[13px] text-muted-foreground">With headphones, sound moves around you</span>
-        </span>
-        <Switch id="sounds-8d" checked={spatial} onCheckedChange={toggleSpatial} aria-describedby="sounds-8d-hint" />
-      </div>
     </section>
   );
 }
