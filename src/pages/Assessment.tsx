@@ -77,6 +77,25 @@ const getAssessmentTiles = (t: TFunction) => [
   },
 ];
 
+import { momentImageForPath } from '@/lib/momentImages';
+
+/** Plain names for each check-up, with a calm photo and how long it takes. */
+const PLAIN: Record<AssessmentType, { name: string; minutes: string; photo: string }> = {
+  phq9: { name: 'Mood check', minutes: '2 to 3 min', photo: 'low' },
+  gad7: { name: 'Anxiety check', minutes: '2 min', photo: 'anxious' },
+  who5: { name: 'Wellbeing check', minutes: '1 min', photo: 'starting-again' },
+  dass21: { name: 'Mood, anxiety and stress', minutes: '5 min', photo: 'overwhelmed' },
+  core10: { name: 'How you are coping', minutes: '3 min', photo: 'faraway' },
+  ors: { name: 'Before a session', minutes: '1 min', photo: 'rest-guilt' },
+  srs: { name: 'After a session', minutes: '1 min', photo: 'ground' },
+};
+
+const CHECKUP_GROUPS: { title: string; ids: AssessmentType[] }[] = [
+  { title: 'Quick check-ups', ids: ['phq9', 'gad7', 'who5'] },
+  { title: 'Longer check-ups', ids: ['dass21', 'core10'] },
+  { title: 'For your therapy sessions', ids: ['ors', 'srs'] },
+];
+
 export default function Assessment() {
   const { t } = useTranslation('assessments');
   const { type } = useParams<{ type: string }>();
@@ -150,70 +169,52 @@ export default function Assessment() {
     return (
       <div className="min-h-screen bg-background pb-28 md:pb-8">
         <DesktopShell>
-        <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
-          <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <Link to="/dashboard">
-                <Button variant="ghost" size="icon">
-                  <ArrowLeft className="h-5 w-5" />
-                </Button>
-              </Link>
-              <TheralinkLogo size="sm" />
-            </div>
-            <h1 className="text-base font-bold text-primary">{t('title')}</h1>
+        <main className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-3">
+            <Link to="/dashboard" className="-ml-1 inline-flex h-10 items-center gap-1 rounded-lg px-1 text-sm text-muted-foreground hover:text-foreground" aria-label={t('assessmentsPage.back', 'Back')}>
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link to="/assessment/history" className="inline-flex h-10 items-center gap-1.5 rounded-full border border-card-border bg-card px-4 text-[14px] font-semibold text-foreground hover:bg-muted">
+              <History className="h-4 w-4" aria-hidden="true" />
+              {t('assessmentsPage.pastResults', 'Past results')}
+            </Link>
           </div>
-        </header>
+          <h1 className="mt-3 font-display text-3xl text-foreground sm:text-4xl">{t('assessmentsPage.titlePlain', 'Check-ups')}</h1>
+          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
+            {t('assessmentsPage.introPlain', 'A few questions to see how you are doing. Private to you.')}
+          </p>
 
-        <main className="container mx-auto px-4 py-6">
-          <div className="max-w-2xl mx-auto space-y-5">
-            <p className="text-sm text-muted-foreground">
-              {t('assessmentsPage.intro')}
-            </p>
-
-            <div className="grid gap-3">
-              {ASSESSMENT_TILES.map(({ type: assessmentT, icon: Icon, iconColor, badge, description }) => {
-                const info = getAssessmentInfo(t, assessmentT);
-                const latest = getLatestAssessment(assessmentT);
-                return (
-                  <Link to={`/assessment/${assessmentT}`} key={assessmentT}>
-                    <Card className="cursor-pointer hover:border-primary/40 hover:bg-primary/[0.02] transition-all">
-                      <CardHeader className="pb-2 pt-4 px-4">
-                        <CardTitle className="flex items-center gap-2 text-sm font-bold">
-                          <Icon className={`h-4 w-4 ${iconColor}`} />
-                          {info.name}
-                          <span className="ml-auto text-[10px] font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
-                            {badge}
-                          </span>
-                        </CardTitle>
-                        <CardDescription className="text-xs">{description}</CardDescription>
-                      </CardHeader>
+          {CHECKUP_GROUPS.map((group) => (
+            <section key={group.title} aria-labelledby={`checkups-${group.ids[0]}`} className="mt-8">
+              <h2 id={`checkups-${group.ids[0]}`} className="font-display text-[22px] leading-tight text-foreground">{t(`assessmentsPage.groups.${group.ids[0]}`, group.title)}</h2>
+              <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+                {group.ids.map((id) => {
+                  const plain = PLAIN[id];
+                  const latest = getLatestAssessment(id);
+                  const img = momentImageForPath(`/moments/${plain.photo}`);
+                  return (
+                    <Link
+                      key={id}
+                      to={`/assessment/${id}`}
+                      className="tap group relative flex h-[150px] min-w-0 flex-col justify-end overflow-hidden rounded-2xl border border-card-border bg-card text-left shadow-soft transition-shadow hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {img && <img src={img} alt="" width={400} height={300} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />}
+                      <span className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/25 to-transparent" aria-hidden="true" />
                       {latest && (
-                        <CardContent className="pb-3 px-4 pt-0">
-                          <p className="text-xs text-muted-foreground">
-                            {t('assessmentsPage.lastScore')} <strong>{latest.total_score}</strong> · {getSeverityLabel(t, latest.severity, assessmentT === 'who5')}
-                          </p>
-                        </CardContent>
+                        <span className="absolute left-3 top-3 max-w-[85%] truncate rounded-lg bg-card px-2 py-0.5 text-[11px] font-semibold text-forest">
+                          {t('assessmentsPage.lastResult', { result: getSeverityLabel(t, latest.severity, id === 'who5'), defaultValue: 'Last: {{result}}' })}
+                        </span>
                       )}
-                    </Card>
-                  </Link>
-                );
-              })}
-
-              <Link to="/assessment/history">
-                <Card className="cursor-pointer hover:border-primary/40 hover:bg-primary/[0.02] transition-all">
-                  <CardHeader className="pb-3 pt-4 px-4">
-                    <CardTitle className="flex items-center gap-2 text-sm font-bold text-muted-foreground">
-                      <History className="h-4 w-4" />
-                      {t('assessmentsPage.viewAllHistory')}
-                    </CardTitle>
-                    <CardDescription className="text-xs">
-                      {t('assessmentsPage.viewAllHistoryDesc')}
-                    </CardDescription>
-                  </CardHeader>
-                </Card>
-              </Link>
-            </div>
-          </div>
+                      <span className="relative p-3">
+                        <span className="block font-display text-[17px] leading-tight text-background">{t(`assessmentsPage.plain.${id}`, plain.name)}</span>
+                        <span className="mt-0.5 block text-[12px] text-background/85">{plain.minutes}</span>
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
         </main>
         </DesktopShell>
 
