@@ -1,5 +1,5 @@
 import { momentImageForPath } from '@/lib/momentImages';
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Bookmark, BookmarkCheck, BookOpen, Clock, History, MessageCircle, Zap } from 'lucide-react';
@@ -53,6 +53,7 @@ const FEATURED_PROGRAMMES: { match: RegExp; photo: string }[] = [
  * Quiet scenery chosen to suit each topic; a guide missing here simply
  * shows no photo rather than a placeholder.
  */
+const GUIDE_FALLBACK_PHOTO = MOMENT_IMAGES['starting-again'];
 const GUIDE_PHOTOS: Record<string, string> = {
   'anxiety-body': anxietyPhoto,
   'thinking-traps': overthinkingPhoto,
@@ -255,12 +256,24 @@ export default function Library() {
       ? [...subtopics.map((h) => ({ heading: h, guides: visibleGuides.filter((g) => subtopicFor(g, selectedCategory) === h) })), { heading: 'More in this area', guides: visibleGuides.filter(g => !subtopics.includes(subtopicFor(g, selectedCategory) ?? '')) }].filter((grp) => grp.guides.length > 0)
       : [{ guides: visibleGuides }]
     : [];
+  const areaLabel = guide && 'category' in guide && guide.category ? t(`libraryPage.categories.${guide.category}`, { defaultValue: '' }) : '';
+  const [readProgress, setReadProgress] = useState(0);
+  useEffect(() => {
+    if (!guide) return;
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setReadProgress(max > 0 ? Math.min(100, Math.round((window.scrollY / max) * 100)) : 0);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [guide]);
   const searchResults = readSearch.trim() ? LIBRARY_GUIDES.filter(item => `${item.title} ${item.summary} ${item.sections.map(section => section.body).join(' ')}`.toLowerCase().includes(readSearch.trim().toLowerCase())) : [];
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <DesktopShell className="flex flex-col flex-1">
-      <header className="bg-background">
+      {!guide && <header className="bg-background">
         <PageContainer as="div" size={guide ? 'article' : 'narrow'} insetFromShell className="h-14 flex items-center gap-3">
           {guide ? (
             <SmartBackButton label="Back" ariaLabel={t('libraryPage.backAriaLabel')} className="h-9 px-2 text-muted-foreground" />
@@ -269,45 +282,47 @@ export default function Library() {
           )}
           {guide && <span className="font-display text-lg">{t('libraryPage.heading')}</span>}
         </PageContainer>
-      </header>
+      </header>}
 
       {guide ? (
-      <PageContainer as="main" size="article" insetFromShell className="flex-1 py-8">
-        <div className="flex items-start justify-between gap-3">
-          <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5" /> {guide.minutes} min read
-          </p>
+      <>
+      <div className="fixed inset-x-0 top-0 z-40 h-[3px] bg-muted/60" aria-hidden="true"><div className="h-full bg-forest transition-[width] duration-150" style={{ width: `${readProgress}%` }} /></div>
+      <div className="relative h-[330px] w-full overflow-hidden sm:h-[380px]">
+        <img src={GUIDE_PHOTOS[guide.id] ?? GUIDE_FALLBACK_PHOTO} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/30 to-foreground/10" aria-hidden="true" />
+        <div className="absolute left-3 top-3 rounded-full bg-card/90">
+          <SmartBackButton label="" size="icon" ariaLabel={t('libraryPage.backAriaLabel')} className="h-10 w-10 text-foreground" />
+        </div>
+        <div className="absolute right-3 top-3 flex items-start gap-2">
+          <div className="[&>div]:mt-0 [&_button]:h-10 [&_button]:border-0 [&_button]:bg-card/95 [&_button]:text-foreground [&_[role=status]]:rounded-xl [&_[role=status]]:bg-card/95 [&_[role=status]]:p-2"><ListenToGuide compact guideId={guide.id} text={[guide.title, guide.summary, ...guide.sections.flatMap((s) => [s.heading, s.body])].join('. ')} /></div>
           {user && (
             <Button
               variant="ghost"
               size="sm"
-              className="gap-1.5 h-7 px-2 -mt-1"
+              className="h-10 gap-1.5 rounded-full bg-card/95 px-3.5 text-foreground hover:bg-card"
               onClick={() => toggleBookmark(guide.id)}
               aria-pressed={guideState.get(guide.id)?.bookmarked ?? false}
             >
-              {guideState.get(guide.id)?.bookmarked ? (
-                <>
-                  <BookmarkCheck className="h-4 w-4 text-primary" /> {t('libraryPage.bookmarkRemove')}
-                </>
-              ) : (
-                <>
-                  <Bookmark className="h-4 w-4" /> {t('libraryPage.bookmarkAdd')}
-                </>
-              )}
+              {guideState.get(guide.id)?.bookmarked
+                ? <><BookmarkCheck className="h-4 w-4 text-primary" aria-hidden="true" /> {t('libraryPage.saved', 'Saved')}</>
+                : <><Bookmark className="h-4 w-4" aria-hidden="true" /> {t('libraryPage.save', 'Save')}</>}
             </Button>
           )}
         </div>
-        {GUIDE_PHOTOS[guide.id] && (
-          <div className="mt-4 aspect-[16/7] overflow-hidden rounded-2xl animate-in fade-in-0 duration-500 motion-reduce:animate-none">
-            <img src={GUIDE_PHOTOS[guide.id]} alt="" className="h-full w-full object-cover" />
-          </div>
-        )}
-        <h2 className="font-display text-[40px] md:text-[48px] text-foreground mt-3 leading-[1.05] tracking-tight">{guide.title}</h2>
-        <p className="text-base text-muted-foreground mt-3 leading-relaxed">{guide.summary}</p>
-        <ListenToGuide guideId={guide.id} text={[guide.title, guide.summary, ...guide.sections.flatMap((s) => [s.heading, s.body])].join('. ')} />
+        <div className="absolute inset-x-0 bottom-0 mx-auto max-w-2xl px-5 pb-5 text-background">
+          <p className="flex items-center gap-1.5 text-[13px] opacity-90"><Clock className="h-3.5 w-3.5" aria-hidden="true" /> {t('libraryPage.minRead', { count: guide.minutes, defaultValue: '{{count}} min read' })}{areaLabel && <> · {areaLabel}</>}</p>
+          <h1 className="mt-1.5 font-display text-[32px] leading-[1.1] tracking-tight md:text-[40px]">{guide.title}</h1>
+        </div>
+      </div>
+      <PageContainer as="main" size="article" insetFromShell className="flex-1 py-6">
+        <section aria-labelledby="in-short" className="rounded-3xl border border-card-border bg-card p-4">
+          <h2 id="in-short" className="text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">{t('libraryPage.inShort', 'In short')}</h2>
+          <p className="mt-1.5 text-[16px] leading-7 text-foreground">{guide.summary}</p>
+        </section>
         <div className="mt-8 space-y-7">
-          {guide.sections.map((sec) => (
-            <section key={sec.heading} id={`topic-${guide.sections.indexOf(sec)}`}>
+          {guide.sections.map((sec, secIndex) => (
+            <Fragment key={sec.heading}>
+            <section id={`topic-${secIndex}`}>
               <h3 className="font-display text-[22px] text-foreground mb-2">{sec.heading}</h3>
               <div className="space-y-4">
                 {toLessonBlocks(sec.body).map((block, i) => block.kind === 'paragraph'
@@ -317,13 +332,20 @@ export default function Library() {
                     : <ul key={i} className="list-disc space-y-2 pl-6 font-display text-[18px] leading-8 text-foreground/85">{block.items.map((item, j) => <li key={j}>{item}</li>)}</ul>)}
               </div>
             </section>
+            {secIndex === 0 && guide.tryIt && (
+              <Link to={guide.tryIt.to} className="relative block h-40 overflow-hidden rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
+                <img src={momentImageForPath(guide.tryIt.to) ?? GUIDE_FALLBACK_PHOTO} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/35 to-transparent" aria-hidden="true" />
+                <span className="absolute inset-x-4 bottom-4 text-background">
+                  <span className="block text-[12px] font-semibold uppercase tracking-wide opacity-90">{t('libraryPage.tryThisNow', 'Try this now')}</span>
+                  <span className="block font-display text-[19px] leading-tight">{guide.tryIt.label}</span>
+                  <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-card px-4 py-1.5 text-[14px] font-semibold text-foreground">{t('libraryPage.start', 'Start')} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></span>
+                </span>
+              </Link>
+            )}
+            </Fragment>
           ))}
         </div>
-        {guide.tryIt && (
-          <Link to={guide.tryIt.to} className="mt-8 flex items-center justify-between rounded-full bg-forest px-6 py-4 text-forest-foreground font-medium transition-colors hover:bg-forest/90">
-            {guide.tryIt.label} <ArrowRight className="h-4 w-4" />
-          </Link>
-        )}
         <Link
           to={guide.id === 'wellbeing-professional-help' ? '/therapists' : `/thera?from=focus_step&ref=${encodeURIComponent(guide.talkPrompt ?? `I just read "${guide.title}". Can we talk about it?`)}`}
           className="mt-4 flex items-center justify-between rounded-full border border-border px-6 py-4 text-foreground font-medium transition-colors hover:border-primary/40"
@@ -343,6 +365,7 @@ export default function Library() {
           <p className="text-xs text-muted-foreground mt-4 italic">For learning only. It does not replace advice from your therapist or doctor.</p>
         </section>
       </PageContainer>
+      </>
       ) : (
       <PageContainer as="main" size="narrow" insetFromShell className="flex-1 pt-2 pb-8 space-y-7">
         <PhotoHeader

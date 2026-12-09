@@ -78,7 +78,13 @@ describe("Library accessibility", () => {
   it("has no axe violations on a guide's detail view, bookmarked and not", async () => {
     const { container } = render(<Library />, { initialEntries: ["/library?guide=anxiety-body"] });
     await screen.findByText("Why anxiety lives in the body");
+    expect(screen.getByRole("heading", { level: 1, name: "Why anxiety lives in the body" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "In short" })).toBeInTheDocument();
+    expect(screen.getByText("Try this now")).toBeInTheDocument();
     expect(await axe(mainOf(container))).toHaveNoViolations();
+    // The photo header (outside <main>) carries back, Listen and Save.
+    const hero = screen.getByRole("heading", { level: 1 }).closest("div.relative") as HTMLElement;
+    expect(await axe(hero)).toHaveNoViolations();
 
     fireEvent.click(screen.getByRole("button", { name: /save/i }));
     await waitFor(() => expect(upsertMock).toHaveBeenCalled());
