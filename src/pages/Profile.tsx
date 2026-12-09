@@ -1,10 +1,13 @@
 import { InviteMyTherapistCard } from '@/components/invite/InviteMyTherapistCard';
 import { PersonalisedSuggestionsSetting } from '@/components/settings/PersonalisedSuggestionsSetting';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, type ReactNode } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'next-themes';
-import { ArrowLeft, Save, Shield, Users, Stethoscope, Heart, Building2, LogOut, ChevronDown, Compass, Bug, MessageSquarePlus, LifeBuoy, MapPin, Bell, MessageCircle, Palette, Globe } from 'lucide-react';
+import { Shield, Users, Stethoscope, Heart, Building2, ChevronRight, Compass, Bug, MessageSquarePlus, LifeBuoy, MapPin, Bell, MessageCircle, Palette, Globe, Lock, Type, type LucideIcon } from 'lucide-react';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import SETTINGS_HERO from '@/assets/moments/feeling-stuck.webp';
 import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 
@@ -79,52 +82,9 @@ const defaultPreferences: UserPreferences = {
 };
 
 // Reusable collapsible section wrapper
-function CollapsibleSection({
-  title,
-  icon,
-  children,
-  defaultOpen = false,
-}: {
-  title: string;
-  icon: React.ReactNode;
-  children: React.ReactNode;
-  defaultOpen?: boolean;
-}) {
-  const [open, setOpen] = useState(defaultOpen);
-  return (
-    <Collapsible open={open} onOpenChange={setOpen}>
-      <Card>
-        <CollapsibleTrigger asChild>
-          <Button variant="ghost" className="h-auto w-full block whitespace-normal p-0 text-left">
-            <CardHeader className="pb-3">
-              <div className="flex items-center justify-between">
-                <h2 className="font-display font-light leading-tight tracking-tight text-foreground text-lg flex items-center gap-2">
-                  {icon}
-                  {title}
-                </h2>
-                <ChevronDown
-                  className={cn(
-                    'h-4 w-4 text-muted-foreground transition-transform duration-200',
-                    open && 'rotate-180'
-                  )}
-                />
-              </div>
-            </CardHeader>
-          </Button>
-        </CollapsibleTrigger>
-        <CollapsibleContent>
-          <CardContent className="pt-0 pb-4">
-            {children}
-          </CardContent>
-        </CollapsibleContent>
-      </Card>
-    </Collapsible>
-  );
-}
-
 export default function Profile() {
   usePageMeta(PAGE_META.profile);
-  const { t } = useTranslation(['settings', 'common']);
+  const { t, i18n } = useTranslation(['settings', 'common']);
   const [nickname, setNickname] = useState('');
   const [country, setCountry] = useState('');
   const [timezone, setTimezone] = useState('');
@@ -163,24 +123,15 @@ export default function Profile() {
     }
   }, [user, authLoading, navigate]);
 
-  // Scroll to hash target (e.g. /settings#tone). Sections render after the
-  // profile loads, so retry briefly until the anchor actually exists.
-  useEffect(() => {
-    if (!location.hash) return;
-    const id = location.hash.replace('#', '');
-    let attempts = 0;
-    let timer: number | undefined;
-    const tryScroll = () => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
-      if (attempts++ < 40) timer = window.setTimeout(tryScroll, 100);
-    };
-    tryScroll();
-    return () => { if (timer) window.clearTimeout(timer); };
-  }, [location.hash]);
+  // Old links such as /settings#tone or #notifications open that section directly.
+  const [chosenPanel, setChosenPanel] = useState<SettingsPanel | null>(null);
+  const [dismissedKey, setDismissedKey] = useState<string | null>(null);
+  const hashPanel = location.hash.replace('#', '') as SettingsPanel;
+  const panel: SettingsPanel | null = chosenPanel ?? (HASH_PANELS.includes(hashPanel) && dismissedKey !== location.key ? hashPanel : null);
+  const setPanel = (next: SettingsPanel | null) => {
+    if (next === null) setDismissedKey(location.key);
+    setChosenPanel(next);
+  };
 
   useEffect(() => {
     if (profile) {
@@ -389,363 +340,167 @@ export default function Profile() {
     );
   }
 
+  const isPro = userRole === 'therapist' || userRole === 'moderator' || userRole === 'admin';
+  const themeLabel = preferences.theme === 'dark' ? t('settings:list.dark', 'Dark') : preferences.theme === 'system' ? t('settings:list.system', 'Automatic') : t('settings:list.light', 'Light');
+  const sizeLabel = preferences.text_size === 'large' ? t('settings:list.large', 'Large') : preferences.text_size === 'small' ? t('settings:list.small', 'Small') : t('settings:list.normal', 'Normal');
+  const languageLabel = (() => { try { return new Intl.DisplayNames([i18n.language], { type: 'language' }).of(i18n.language.split('-')[0]) ?? i18n.language; } catch { return i18n.language; } })();
+
+  const panels: Record<SettingsPanel, { title: string; body: ReactNode }> = {
+    notifications: { title: t('settings:notifications.title', 'Notifications'), body: (
+      <>
+        <NotificationSettings
+          preferences={preferences}
+          onPreferenceChange={(key, value) => handlePreferenceChange(key, value)}
+          showCheckInReminder={userRole !== 'therapist' && userRole !== 'admin'}
+        />
+        <div className="mt-4"><NudgeTimeCard /></div>
+      </>
+    ) },
+    appearance: { title: t('settings:list.appearance', 'Appearance and text size'), body: (
+      <AppearanceSettings
+        theme={preferences.theme}
+        onThemeChange={(value) => handlePreferenceChange('theme', value)}
+        textSize={preferences.text_size}
+        onTextSizeChange={(value) => { setTextSize(value); handlePreferenceChange('text_size', value); }}
+      />
+    ) },
+    language: { title: t('settings:language.title', 'Language'), body: <LanguageSettings /> },
+    tone: { title: t('settings:list.tone', 'How Thera speaks'), body: <ToneSettings /> },
+    suggestions: { title: t('settings:list.suggestions', 'Personalised suggestions'), body: <PersonalisedSuggestionsSetting /> },
+    therapist: { title: t('settings:list.therapist', 'Therapist'), body: (
+      <div className="space-y-6"><ConnectTherapistCard /><InviteMyTherapistCard compact /></div>
+    ) },
+    organisation: { title: t('settings:list.organisation', 'Organisation'), body: <JoinOrganisationSection /> },
+    privacy: { title: t('settings:list.privacy', 'Privacy and data'), body: (
+      <div className="space-y-6">
+        <AiConsentSettings />
+        <Link to="/memory" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/50 transition-colors">
+          <div className="text-[15px] font-medium text-foreground">{t('settings:profilePage.memoryLinkTitle', 'What Thera remembers')}</div>
+          <div className="text-sm text-muted-foreground mt-1">{t('settings:profilePage.memoryLinkDescription', 'See and manage the things Thera has remembered about you.')}</div>
+        </Link>
+        <ClientDataExportCard />
+        <PrivacySettings userId={user.id} userEmail={profile.email} />
+      </div>
+    ) },
+    security: { title: t('settings:security.title', 'Security'), body: <SecuritySettings /> },
+    location: { title: t('settings:list.location', 'Location and time zone'), body: (
+      <LocationSection
+        country={country}
+        timezone={timezone}
+        onCountryChange={(value) => { setCountry(value); setHasChanges(true); }}
+        onTimezoneChange={(value) => { setTimezone(value); setHasChanges(true); }}
+      />
+    ) },
+    help: { title: t('settings:clientHelpSupportCard.title'), body: <ClientHelpSupportCard /> },
+    feedback: { title: t('dashboard:feedback.sendFeedback', 'Send feedback'), body: <FeedbackCard /> },
+    bug: { title: t('settings:list.bug', 'Report a problem'), body: <BugReportCard /> },
+    delete: { title: t('settings:list.delete', 'Delete account'), body: <DangerZone userId={user.id} /> },
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <DesktopShell className="flex flex-col flex-1">
-      <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40 md:hidden">
-        <div className="w-full max-w-screen-2xl mx-auto px-3 sm:px-4 lg:px-8 py-3 flex items-center justify-between gap-2">
-          <Link to="/dashboard" className="flex items-center gap-2 shrink-0">
-            <TheralinkLogo size="lg" />
-            <span className="text-base font-bold text-foreground hidden sm:inline">Theralink</span>
-          </Link>
-          <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-8 px-2 sm:px-3 shrink-0"
-              onClick={() => goBack()}
-            >
-              <ArrowLeft className="h-4 w-4" />
-              <span className="hidden sm:inline ml-2">{t('common:nav.back')}</span>
-            </Button>
-            <Button 
-              variant="ghost" 
-              size="sm" 
-              className="h-8 px-2 sm:px-3 text-destructive hover:text-destructive hover:bg-destructive/10"
-              onClick={async () => {
-                await signOut();
-                navigate('/auth');
-              }}
-            >
-              <LogOut className="h-4 w-4" />
-              <span className="hidden sm:inline ml-2">{t('common:nav.logout')}</span>
-            </Button>
-          </div>
+      <main className="mx-auto w-full max-w-2xl px-4 pb-10 pt-4">
+        <PhotoHeader
+          image={SETTINGS_HERO}
+          title={t('settings:title')}
+          subtitle={t('settings:list.subtitle', 'Make Theralink work your way.')}
+          back={{ label: t('common:nav.back') }}
+        />
+
+        <SettingsGroup title={t('settings:list.yourApp', 'Your app')}>
+          <SettingsRow icon={Bell} title={t('settings:notifications.title', 'Notifications')} onClick={() => setPanel('notifications')} />
+          <SettingsRow icon={Palette} title={t('settings:list.appearanceShort', 'Appearance')} value={themeLabel} onClick={() => setPanel('appearance')} />
+          <SettingsRow icon={Type} title={t('settings:list.textSize', 'Text size')} value={sizeLabel} onClick={() => setPanel('appearance')} />
+          <SettingsRow icon={Globe} title={t('settings:language.title', 'Language')} value={languageLabel} onClick={() => setPanel('language')} />
+          <SettingsRow icon={MessageCircle} title={t('settings:list.tone', 'How Thera speaks')} onClick={() => setPanel('tone')} />
+          <SettingsRow icon={Compass} title={t('settings:list.suggestions', 'Personalised suggestions')} onClick={() => setPanel('suggestions')} />
+        </SettingsGroup>
+
+        <SettingsGroup title={t('settings:list.yourCare', 'Your care')}>
+          <SettingsRow icon={Heart} title={t('settings:list.therapist', 'Therapist')} value={t('settings:list.therapistValue', 'Connect or invite')} onClick={() => setPanel('therapist')} />
+          <SettingsRow icon={Building2} title={t('settings:list.organisation', 'Organisation')} value={t('settings:list.organisationValue', 'Join with a code')} onClick={() => setPanel('organisation')} />
+        </SettingsGroup>
+
+        <SettingsGroup title={t('settings:list.privacySafety', 'Privacy and safety')}>
+          <SettingsRow icon={Shield} title={t('settings:list.privacy', 'Privacy and data')} onClick={() => setPanel('privacy')} />
+          <SettingsRow icon={Lock} title={t('settings:security.title', 'Security')} onClick={() => setPanel('security')} />
+          <SettingsRow icon={MapPin} title={t('settings:list.location', 'Location and time zone')} value={country || undefined} onClick={() => setPanel('location')} />
+        </SettingsGroup>
+
+        <SettingsGroup title={t('settings:list.helpGroup', 'Help')}>
+          <SettingsRow icon={LifeBuoy} title={t('settings:list.help', 'Help and support')} onClick={() => setPanel('help')} />
+          <SettingsRow icon={MessageSquarePlus} title={t('settings:list.feedback', 'Send feedback')} onClick={() => setPanel('feedback')} />
+          <SettingsRow icon={Bug} title={t('settings:list.bug', 'Report a problem')} onClick={() => setPanel('bug')} />
+        </SettingsGroup>
+
+        {isPro && (
+          <SettingsGroup title={t('settings:consoleAccess.title', 'Console access')}>
+            {(userRole === 'therapist' || userRole === 'admin') && <SettingsRow icon={Stethoscope} title={t('common:nav.therapistPortal')} to="/therapist" />}
+            {(userRole === 'moderator' || userRole === 'admin') && <SettingsRow icon={Users} title={t('settings:consoleAccess.moderatorConsole', 'Moderator Console')} to="/moderator" />}
+            {userRole === 'admin' && <SettingsRow icon={Shield} title={t('settings:consoleAccess.adminConsole', 'Admin Console')} to="/admin" />}
+          </SettingsGroup>
+        )}
+
+        <div className="mt-6 text-center">
+          <Button variant="ghost" onClick={() => setPanel('delete')} className="text-[14px] font-semibold text-destructive hover:bg-destructive/10 hover:text-destructive">
+            {t('settings:list.delete', 'Delete account')}
+          </Button>
         </div>
-      </header>
 
-      <main className="flex-1 w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-8">
-        <div className="w-full max-w-3xl mx-auto space-y-6">
-          <div>
-            <h1 className="font-display font-light text-3xl md:text-4xl text-foreground leading-tight tracking-tight mb-1">
-              {isSettingsPage ? t('settings:title') : t('settings:profilePage.title')}
-            </h1>
-            <p className="font-sans text-muted-foreground">
-              {isSettingsPage ? t('settings:profile.description', 'Manage your account and preferences.') : t('settings:profilePage.description')}
-            </p>
+        {user.email?.toLowerCase() === FOUNDER_EMAIL && (
+          <div className="pt-2 text-center">
+            <Link to="/founder" className="text-xs text-muted-foreground/50 hover:text-muted-foreground transition-colors">
+              {t('settings:profilePage.founderView')}
+            </Link>
           </div>
-
-
-          <div className="space-y-4">
-            {isSettingsPage && <JoinOrganisationSection />}
-            {/* Focus Areas. Profile only — this is identity, not a preference. */}
-            {!isSettingsPage && (
-              <button
-                type="button"
-                onClick={() => window.location.assign('/profile/focus-areas')}
-                className="w-full text-left rounded-xl border border-border bg-card p-4 hover:border-primary/50 transition-colors"
-              >
-                <div className="font-display italic text-lg text-foreground">{t('settings:profilePage.focusAreas')}</div>
-                <div className="text-sm text-muted-foreground mt-1">
-                  {focusAreaCount > 0
-                    ? t('settings:profilePage.focusAreasSelected', { count: focusAreaCount })
-                    : t('settings:profilePage.focusAreasEmpty')}
-                </div>
-              </button>
-            )}
-
-            {/* Profile. only shown on the /profile page — Settings has its own scope. */}
-            {!isSettingsPage && (
-              <ProfileSection
-                profile={{ email: profile.email, nickname: profile.nickname, created_at: profile.created_at }}
-                nickname={nickname}
-                onNicknameChange={(value) => { setNickname(value); setHasChanges(true); }}
-                userId={user.id}
-              />
-            )}
-
-
-            {/* Settings entry. only on the Profile page (settings lives on its own route). */}
-            {!isSettingsPage && (
-              <Link
-                to="/settings"
-                className="w-full text-left rounded-xl border border-border bg-card p-4 hover:border-primary/50 transition-colors flex items-center justify-between"
-              >
-                <div>
-                  <div className="font-display italic text-lg text-foreground">{t('settings:profilePage.settingsLinkTitle')}</div>
-                  <div className="text-sm text-muted-foreground mt-1">
-                    {t('settings:profilePage.settingsLinkDescription')}
-                  </div>
-                </div>
-                <span className="text-muted-foreground">→</span>
-              </Link>
-            )}
-
-            {isSettingsPage && (
-              <>
-                {/* Location & Timezone. collapsible */}
-                <CollapsibleSection
-                  title={t('settings:location.title', 'Location & Timezone')}
-                  icon={<MapPin className="h-5 w-5 text-primary" strokeWidth={1.6} />}
-                >
-                  <LocationSection
-                    country={country}
-                    timezone={timezone}
-                    onCountryChange={(value) => { setCountry(value); setHasChanges(true); }}
-                    onTimezoneChange={(value) => { setTimezone(value); setHasChanges(true); }}
-                  />
-                </CollapsibleSection>
-
-                <div id="notifications" style={{ scrollMarginTop: '80px' }}>
-                <CollapsibleSection
-                  title={t('settings:notifications.title', 'Notifications')}
-                  icon={<Bell className="h-5 w-5 text-primary" strokeWidth={1.6} />}
-                  defaultOpen={typeof window !== 'undefined' && window.location.hash === '#notifications'}
-                >
-                  <NotificationSettings
-                    preferences={preferences}
-                    onPreferenceChange={(key, value) => handlePreferenceChange(key, value)}
-                    showCheckInReminder={userRole !== 'therapist' && userRole !== 'admin'}
-                  />
-                  <div className="mt-4">
-                    <NudgeTimeCard />
-                  </div>
-                </CollapsibleSection>
-                </div>
-
-                {/* Connect to a therapist. collapsible */}
-                <CollapsibleSection
-                  title={t('settings:profilePage.connectTherapist')}
-                  icon={<Users className="h-5 w-5 text-primary" strokeWidth={1.6} />}
-                >
-                  <ConnectTherapistCard />
-                </CollapsibleSection>
-
-                <CollapsibleSection
-                  title="Invite your own therapist"
-                  icon={<Users className="h-5 w-5 text-primary" strokeWidth={1.6} />}
-                >
-                  <InviteMyTherapistCard compact />
-                </CollapsibleSection>
-
-                {/* How Thera speaks to you. collapsible */}
-                <div id="tone" style={{ scrollMarginTop: '80px' }}>
-                  <CollapsibleSection
-                    title={t('settings:profilePage.theraTone')}
-                    icon={<MessageCircle className="h-5 w-5 text-primary" strokeWidth={1.6} />}
-                    defaultOpen={typeof window !== 'undefined' && window.location.hash === '#tone'}
-                  >
-                    <ToneSettings />
-                  </CollapsibleSection>
-                </div>
-
-
-                {/* Theme & Voice. collapsible */}
-                <CollapsibleSection
-                  title={t('settings:appearance.title', 'Theme & Voice')}
-                  icon={<Palette className="h-5 w-5 text-primary" strokeWidth={1.6} />}
-                >
-                  <AppearanceSettings
-                    theme={preferences.theme}
-                    onThemeChange={(value) => handlePreferenceChange('theme', value)}
-                    textSize={preferences.text_size}
-                    onTextSizeChange={(value) => {
-                      setTextSize(value);
-                      handlePreferenceChange('text_size', value);
-                    }}
-                  />
-                </CollapsibleSection>
-
-                <CollapsibleSection
-                  title="Personalised suggestions"
-                  icon={<Compass className="h-5 w-5 text-primary" strokeWidth={1.6} />}
-                >
-                  <PersonalisedSuggestionsSetting />
-                </CollapsibleSection>
-
-                {/* Language. collapsible */}
-                <CollapsibleSection
-                  title={t('settings:language.title', 'Language')}
-                  icon={<Globe className="h-5 w-5 text-primary" strokeWidth={1.6} />}
-                >
-                  <LanguageSettings />
-                </CollapsibleSection>
-
-                {/* Privacy & Data. collapsible */}
-                <CollapsibleSection
-                  title={t('settings:privacy.title', 'Privacy & Data')}
-                  icon={<Shield className="h-5 w-5 text-primary" />}
-                >
-                  <div className="space-y-6">
-                    <AiConsentSettings />
-                    <Link
-                      to="/memory"
-                      className="block rounded-xl border border-border bg-card p-4 hover:border-primary/50 transition-colors"
-                    >
-                      <div className="font-display italic text-base text-foreground">
-                        {t('settings:profilePage.memoryLinkTitle', 'What Thera remembers')}
-                      </div>
-                      <div className="text-sm text-muted-foreground mt-1">
-                        {t('settings:profilePage.memoryLinkDescription', 'See and manage the things Thera has remembered about you.')}
-                      </div>
-                    </Link>
-                    <ClientDataExportCard />
-                    <PrivacySettings userId={user.id} userEmail={profile.email} />
-                  </div>
-                </CollapsibleSection>
-
-                {/* Security. folded like the rest */}
-                <CollapsibleSection
-                  title={t('settings:security.title', 'Security')}
-                  icon={<Shield className="h-5 w-5 text-primary" />}
-                >
-                  <SecuritySettings />
-                </CollapsibleSection>
-              </>
-            )}
-          </div>
-
-          {/* More Features. collapsible */}
-          {isSettingsPage && <Collapsible>
-            <Card>
-              <CollapsibleTrigger asChild>
-                <button className="w-full text-left">
-                  <CardHeader className="pb-3">
-                    <div className="flex items-center justify-between">
-                      <h2 className="font-display font-light leading-tight tracking-tight text-foreground text-lg flex items-center gap-2">
-                        <Heart className="h-5 w-5 text-primary" />
-                        {t('settings:moreFeatures.title', 'More Features')}
-                      </h2>
-                      <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform duration-200 [[data-state=open]_&]:rotate-180" />
-                    </div>
-                    <CardDescription>
-                      {t('settings:moreFeatures.description', 'Explore additional support options')}
-                    </CardDescription>
-                  </CardHeader>
-                </button>
-              </CollapsibleTrigger>
-              <CollapsibleContent>
-                <CardContent className="pt-0 pb-4 space-y-3">
-                  <Link to="/therapists" className="block">
-                    <Button variant="outline" className="w-full justify-start">
-                      <Stethoscope className="h-4 w-4 mr-2" />
-                      {t('common:nav.findTherapist')}
-                    </Button>
-                  </Link>
-                  <Link to="/enterprise" className="block">
-                    <Button variant="outline" className="w-full justify-start">
-                      <Building2 className="h-4 w-4 mr-2" />
-                      {t('settings:moreFeatures.enterprisePortal', 'Enterprise Portal')}
-                    </Button>
-                  </Link>
-                </CardContent>
-              </CollapsibleContent>
-            </Card>
-          </Collapsible>}
-
-          {/* Console Access. collapsible, role-gated */}
-          {isSettingsPage && (userRole === 'therapist' || userRole === 'moderator' || userRole === 'admin') && (
-            <Collapsible>
-              <Card className="border-primary/20 bg-primary/5">
-                <CollapsibleTrigger asChild>
-                  <button className="w-full text-left">
-                    <CardHeader className="pb-3">
-                      <div className="flex items-center justify-between">
-                        <h2 className="font-display font-light leading-tight tracking-tight text-foreground text-lg flex items-center gap-2">
-                          <Shield className="h-5 w-5 text-primary" />
-                          {t('settings:consoleAccess.title', 'Console Access')}
-                        </h2>
-                        <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform duration-200 [[data-state=open]_&]:rotate-180" />
-                      </div>
-                      <CardDescription>
-                        {t('settings:consoleAccess.description', 'You have professional access on this platform.')}
-                      </CardDescription>
-                    </CardHeader>
-                  </button>
-                </CollapsibleTrigger>
-                <CollapsibleContent>
-                  <CardContent className="pt-0 pb-4 space-y-3">
-                    {(userRole === 'therapist' || userRole === 'admin') && (
-                      <Link to="/therapist" className="block">
-                        <Button variant="outline" className="w-full justify-start">
-                          <Stethoscope className="h-4 w-4 mr-2" />
-                          {t('common:nav.therapistPortal')}
-                        </Button>
-                      </Link>
-                    )}
-                    {(userRole === 'moderator' || userRole === 'admin') && (
-                      <Link to="/moderator" className="block">
-                        <Button variant="outline" className="w-full justify-start">
-                          <Users className="h-4 w-4 mr-2" />
-                          {t('settings:consoleAccess.moderatorConsole', 'Moderator Console')}
-                        </Button>
-                      </Link>
-                    )}
-                    {userRole === 'admin' && (
-                      <Link to="/admin" className="block">
-                        <Button variant="outline" className="w-full justify-start">
-                          <Shield className="h-4 w-4 mr-2" />
-                          {t('settings:consoleAccess.adminConsole', 'Admin Console')}
-                        </Button>
-                      </Link>
-                    )}
-                  </CardContent>
-                </CollapsibleContent>
-              </Card>
-            </Collapsible>
-          )}
-
-          {/* Help & Support Section. folded like the rest */}
-          {isSettingsPage && (
-            <div id="help" style={{ scrollMarginTop: '80px' }}>
-            <CollapsibleSection
-              title={t('settings:clientHelpSupportCard.title')}
-              icon={<LifeBuoy className="h-5 w-5 text-primary" />}
-            >
-              <ClientHelpSupportCard />
-            </CollapsibleSection>
-            </div>
-          )}
-
-          {/* Feedback Section. folded like the rest */}
-          {isSettingsPage && (
-            <CollapsibleSection
-              title={t('dashboard:feedback.sendFeedback', 'Send Feedback')}
-              icon={<MessageSquarePlus className="h-5 w-5 text-primary" />}
-            >
-              <FeedbackCard />
-            </CollapsibleSection>
-          )}
-          {isSettingsPage && (
-            <CollapsibleSection title={t('bugReportCard.title')} icon={<Bug className="h-5 w-5 text-primary" />}>
-              <BugReportCard />
-            </CollapsibleSection>
-          )}
-
-          {/* Save button removed — client settings autosave on change. */}
-
-          {/* Achievements Section — Profile only (progress belongs with identity). */}
-          {!isSettingsPage && <AchievementsList showAll={true} />}
-
-          {/* Danger Zone */}
-          {isSettingsPage && <DangerZone userId={user.id} />}
-
-          {/* Founder-only private link */}
-          {user.email?.toLowerCase() === FOUNDER_EMAIL && (
-            <div className="pt-4 text-center">
-              <Link
-                to="/founder"
-                className="text-xs text-muted-foreground/50 hover:text-muted-foreground transition-colors"
-              >
-                {t('settings:profilePage.founderView')}
-              </Link>
-            </div>
-          )}
-        </div>
+        )}
       </main>
       </DesktopShell>
 
+      <Sheet open={panel !== null} onOpenChange={(open) => { if (!open) setPanel(null); }}>
+        <SheetContent side="bottom" className="max-h-[88vh] overflow-y-auto rounded-t-3xl">
+          {panel && (
+            <>
+              <SheetHeader className="mb-4 text-left">
+                <SheetTitle className="font-display text-2xl font-normal">{panels[panel].title}</SheetTitle>
+              </SheetHeader>
+              {panels[panel].body}
+            </>
+          )}
+        </SheetContent>
+      </Sheet>
+
       <MobileBottomNav />
     </div>
+  );
+}
+
+type SettingsPanel = 'notifications' | 'appearance' | 'language' | 'tone' | 'suggestions' | 'therapist' | 'organisation' | 'privacy' | 'security' | 'location' | 'help' | 'feedback' | 'bug' | 'delete';
+const HASH_PANELS: SettingsPanel[] = ['notifications', 'tone', 'help', 'privacy', 'security', 'language'];
+
+function SettingsGroup({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="mt-6">
+      <h2 className="mb-2 px-1 text-[13px] font-semibold text-muted-foreground">{title}</h2>
+      <ul className="overflow-hidden rounded-3xl border border-card-border bg-card">{children}</ul>
+    </section>
+  );
+}
+
+function SettingsRow({ icon: Icon, title, value, onClick, to }: { icon: LucideIcon; title: string; value?: string; onClick?: () => void; to?: string }) {
+  const inner = (
+    <>
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-forest/[0.08] text-forest"><Icon className="h-[18px] w-[18px]" aria-hidden="true" /></span>
+      <span className="min-w-0 flex-1 text-[15px] font-medium text-foreground">{title}</span>
+      {value && <span className="max-w-[45%] truncate text-[14px] text-muted-foreground">{value}</span>}
+      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+    </>
+  );
+  const cls = 'flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest';
+  return (
+    <li className="border-t border-card-border first:border-t-0">
+      {to ? <Link to={to} className={cls}>{inner}</Link> : <button type="button" onClick={onClick} className={cls}>{inner}</button>}
+    </li>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Bell, ChevronRight, CircleHelp, Mail, Pencil, Settings, Sparkles, Target, type LucideIcon } from 'lucide-react';
+import { Bell, ChevronRight, CircleHelp, Mail, Pencil, Settings, CreditCard, Target, type LucideIcon } from 'lucide-react';
 import { differenceInCalendarDays } from 'date-fns';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import { Button } from '@/components/ui/button';
@@ -99,7 +99,7 @@ export function ProfileOverview({ userId, profile, refreshProfile, onSignOut }: 
       <Group title={t('profileOverview.app', 'App')}>
         <Row icon={Settings} title={t('profileOverview.settings', 'Settings')} detail={t('profileOverview.settingsDetail', 'Privacy, security, language')} to="/settings" />
         <Row icon={Bell} title={t('profileOverview.notifications', 'Notifications')} detail={t('profileOverview.notificationsDetail', 'Reminders and emails')} to="/settings/notifications" />
-        <Row icon={Sparkles} title={t('profileOverview.subscription', 'Subscription')} detail={t('profileOverview.subscriptionDetail', 'Your plan')} to="/subscription" />
+        <Row icon={CreditCard} title={t('profileOverview.subscription', 'Subscription')} detail={t('profileOverview.subscriptionDetail', 'Your plan')} to="/subscription" />
         <Row icon={CircleHelp} title={t('profileOverview.help', 'Help and support')} to="/settings#help" />
       </Group>
 
