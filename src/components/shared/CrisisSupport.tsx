@@ -20,13 +20,15 @@ interface Props {
    */
   country?: string | null;
   onCountryChange?: (code: string | null) => void;
+  /** Leave out the "not an emergency service" line when the page already says it. */
+  hideDisclaimer?: boolean;
 }
 
 /**
  * The single crisis-support surface used across the product.
  * Country selection is manual and always changeable; nothing is inferred silently.
  */
-export function CrisisSupport({ compact = false, className = '', country: controlledCountry, onCountryChange }: Props) {
+export function CrisisSupport({ compact = false, className = '', country: controlledCountry, onCountryChange, hideDisclaimer = false }: Props) {
   const { t } = useTranslation('support');
   const internalCrisisCountry = useCrisisCountry();
   const country = controlledCountry !== undefined ? controlledCountry : internalCrisisCountry.country;
@@ -54,10 +56,12 @@ export function CrisisSupport({ compact = false, className = '', country: contro
       aria-label={t('crisisSupport.ariaLabel')}
       className={`rounded-xl border border-border bg-card p-4 space-y-4 ${className}`}
     >
-      <div className="flex items-start gap-2">
-        <AlertTriangle className="h-4 w-4 mt-0.5 text-destructive shrink-0" aria-hidden />
-        <p className="text-sm text-muted-foreground leading-relaxed">{t('crisisSupport.disclaimer')}</p>
-      </div>
+      {!hideDisclaimer && (
+        <div className="flex items-start gap-2">
+          <AlertTriangle className="h-4 w-4 mt-0.5 text-destructive shrink-0" aria-hidden />
+          <p className="text-sm text-muted-foreground leading-relaxed">{t('crisisSupport.disclaimer')}</p>
+        </div>
+      )}
 
       <div className="space-y-2">
         <label htmlFor="crisis-country" className="text-sm font-medium text-foreground">

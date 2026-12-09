@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Phone, ExternalLink, Globe, Search, Siren } from 'lucide-react';
+import { Phone, ExternalLink, Globe, Siren } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -50,12 +50,6 @@ export default function GetHelp() {
   const userCountry = selectedCountry ?? profile?.country ?? null;
   // Only one country's numbers are open at a time, each in its own full-width row.
   const [openCountry, setOpenCountry] = useState<string | null>(null);
-
-  const groundingTips = [
-    t('help:grounding.tip1', 'Breathe slowly: inhale 4 seconds, exhale 6 seconds (repeat 5 times).'),
-    t('help:grounding.tip2', 'Name 5 things you see, 4 you feel, 3 you hear.'),
-    t('help:grounding.tip3', 'Move to a safer, brighter place if possible.'),
-  ];
 
   const emergencyNumbers = [
     { region: t('help:emergency.international', 'International'), number: '112', description: t('help:emergency.worksInEU', 'Works in EU, many other countries') },
@@ -116,7 +110,7 @@ export default function GetHelp() {
               <div>
                 <h1 id="crisis-heading" className="font-display text-[40px] leading-tight tracking-tight text-forest mb-3">{t('help:header.title')}</h1>
                 <p className="text-[17px] leading-relaxed text-foreground/80">
-                  {t('help:crisis.emergencyNotice', 'If you feel unsafe, are thinking about self-harm, or might hurt someone else, contact your local emergency number immediately. Theralink cannot provide emergency services.')}
+                  {t('help:crisis.emergencyNoticeShort', 'In danger right now? Call your local emergency number.')}
                 </p>
               </div>
             </div>
@@ -129,9 +123,6 @@ export default function GetHelp() {
                 <Siren className="h-5 w-5" />
                 {t('help:emergency.title')}
               </CardTitle>
-              <CardDescription>
-                {t('help:emergency.description', 'Call your local emergency number for immediate help with life-threatening situations.')}
-              </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="grid gap-3 sm:grid-cols-2">
@@ -152,9 +143,6 @@ export default function GetHelp() {
                   </a>
                 ))}
               </div>
-              <p className="text-xs text-muted-foreground mt-3 text-center">
-                {t('help:emergency.tapToCall', "Tap a number to call. If you're unsure which to use, try 112 (works in many countries).")}
-              </p>
             </CardContent>
           </Card>
 
@@ -163,10 +151,10 @@ export default function GetHelp() {
           <section aria-labelledby="find-support-heading" className="mb-8 space-y-5">
             <h2 id="find-support-heading" className="text-lg font-semibold text-foreground flex items-center gap-2">
               <Globe className="h-5 w-5 text-primary" />
-              {t('help:resources.findSupportHeading', 'Find support where you are')}
+              {t('help:resources.helplinesNearYou', 'Helplines near you')}
             </h2>
 
-            <CrisisSupport country={userCountry} onCountryChange={setSelectedCountry} />
+            <CrisisSupport country={userCountry} onCountryChange={setSelectedCountry} hideDisclaimer />
 
           {/* Local Resources */}
           {userCountry && localResources.length > 0 && (
@@ -206,45 +194,6 @@ export default function GetHelp() {
                 ))}
               </div>
             </div>
-          )}
-
-          {/* No Local Resources Notice */}
-          {userCountry && localResources.length === 0 && (
-            <Card>
-              <CardContent className="p-5">
-                <p className="font-medium text-foreground mb-2">
-                  {t('help:resources.varyByCountry', 'Emergency services vary by country.')}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  {t('help:resources.noResourcesNotice', "If you are in immediate danger, contact your local emergency number. We don't have specific crisis resources for {{country}} listed yet.", { country: countryName(userCountry) })}
-                </p>
-
-                <div className="space-y-3 mt-4 pt-4 border-t border-border/50">
-                  <p className="text-sm font-medium text-foreground">{t('help:resources.howToFind', 'How to find local help:')}</p>
-                  <ul className="text-sm text-muted-foreground space-y-2">
-                    <li className="flex items-start gap-2">
-                      <span className="text-primary">•</span>
-                      {t('help:resources.searchTip', 'Search "[your country] crisis hotline" or "mental health helpline"')}
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-primary">•</span>
-                      {t('help:resources.hospitalTip', 'Contact local hospitals or health services for emergency mental health support')}
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-primary">•</span>
-                      {t('help:resources.generalEmergencyTip', 'In many countries, general emergency services (like 911, 999, or 112) can help')}
-                    </li>
-                  </ul>
-
-                  <Button variant="soft" size="sm" className="mt-2" asChild>
-                    <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">
-                      <Search className="h-4 w-4" />
-                      {t('help:resources.findHelpline', 'Find a Helpline (findahelpline.com)')}
-                    </a>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
           )}
 
           {/* Other Countries */}
@@ -305,7 +254,8 @@ export default function GetHelp() {
               </div>
             </div>
           )}
-          {/* Global Resources */}
+          {/* Global Resources (only when there are some) */}
+          {(resourcesLoading || globalResources.length > 0) && (
           <div>
             <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
               <Globe className="h-4 w-4 text-primary" />
@@ -345,34 +295,9 @@ export default function GetHelp() {
             </div>
             )}
           </div>
+          )}
 
           </section>
-
-          {/* Grounding Tips — a do-this-now action, so it stays with the
-              Emergency card rather than interrupting the find-support flow below. */}
-          <Card className="mb-8 rounded-3xl border-border/60 bg-sage-pale/40 shadow-none">
-            <CardHeader>
-              <CardTitle className="text-lg">{t('help:grounding.title')}</CardTitle>
-              <CardDescription>
-                {t('help:grounding.subtitle')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-3">
-                {groundingTips.map((tip, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-sm font-medium text-primary shrink-0">
-                      {i + 1}
-                    </span>
-                    <span className="text-foreground">{tip}</span>
-                  </li>
-                ))}
-              </ul>
-              <Button variant="soft" className="mt-5 rounded-full" asChild>
-                <Link to="/reset">{t('help:grounding.resetCta', 'Try a 60-second reset')}</Link>
-              </Button>
-            </CardContent>
-          </Card>
 
         </div>
       </main>
