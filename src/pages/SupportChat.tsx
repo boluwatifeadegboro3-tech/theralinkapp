@@ -13,6 +13,37 @@ import { PAGE_META } from '@/config/pageMeta';
 import { momentReturnRoute } from '@/lib/momentContinuity';
 import { ArrowLeft } from 'lucide-react';
 
+/**
+ * The part of the screen not covered by the on-screen keyboard. The chat is
+ * sized to it, so the message box always sits directly above the keyboard
+ * and the header stays in view, on iPhone and Android alike.
+ */
+function useVisibleViewport() {
+  const read = () => {
+    const vv = typeof window !== 'undefined' ? window.visualViewport : null;
+    return { height: vv ? vv.height : (typeof window !== 'undefined' ? window.innerHeight : 0), offsetTop: vv ? vv.offsetTop : 0 };
+  };
+  const [size, setSize] = useState(read);
+  useEffect(() => {
+    const vv = window.visualViewport;
+    const update = () => {
+      setSize(read());
+      // iOS scrolls the whole page when the keyboard opens; keep it pinned.
+      if (window.scrollY !== 0) window.scrollTo(0, 0);
+    };
+    update();
+    vv?.addEventListener('resize', update);
+    vv?.addEventListener('scroll', update);
+    window.addEventListener('resize', update);
+    return () => {
+      vv?.removeEventListener('resize', update);
+      vv?.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+  return size;
+}
+
 export default function SupportChat() {
   const { t } = useTranslation(['common', 'support']);
   usePageMeta(PAGE_META.supportChat);
@@ -22,6 +53,7 @@ export default function SupportChat() {
   const returnTo = momentReturnRoute(searchParams.get('returnTo'));
   const chatRef = useRef<SupportChatHandle>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const viewport = useVisibleViewport();
 
   useEffect(() => {
     if (!loading && !user) {
@@ -41,7 +73,11 @@ export default function SupportChat() {
   if (!user) return null;
 
   return (
-    <div className="h-[100dvh] min-h-screen flex flex-col overflow-hidden bg-background">
+    <div
+      data-keyboard-managed
+      className="fixed inset-x-0 top-0 flex flex-col overflow-hidden bg-background"
+      style={{ height: viewport.height, transform: viewport.offsetTop ? `translateY(${viewport.offsetTop}px)` : undefined }}
+    >
       {/* Minimal top navigation */}
       <header className="border-b border-border/50 bg-background shrink-0 safe-pt">
         <div className="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between">
@@ -86,12 +122,6 @@ export default function SupportChat() {
         <h1 className="sr-only">{t('support:chatContainer.pageTitle', 'Talk with Thera')}</h1>
         <SupportChatContainer ref={chatRef} historyOpen={historyOpen} onHistoryOpenChange={setHistoryOpen} />
       </main>
-      <p className="shrink-0 px-4 pb-2 pt-1 text-center text-[11px] text-muted-foreground safe-pb">
-        {t('support:chatContainer.notCrisisNote', "Thera isn't a crisis service, and no one monitors it.")}{' '}
-        <Link to="/get-help" className="text-primary underline underline-offset-2">
-          {t('support:chatContainer.getHelpLink', 'Get help now')}
-        </Link>
-      </p>
     </div>
   );
 }

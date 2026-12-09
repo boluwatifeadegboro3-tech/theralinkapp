@@ -73,6 +73,9 @@ export function installKeyboardAwareness(): () => void {
   const revealActive = () => {
     const el = document.activeElement;
     if (!isTextEntry(el)) return;
+    // Full-screen chats keep their composer above the keyboard themselves;
+    // scrolling the page there would push the header off screen.
+    if (el.closest('[data-keyboard-managed]')) return;
     window.clearTimeout(scrollTimer);
     scrollTimer = window.setTimeout(() => {
       const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;

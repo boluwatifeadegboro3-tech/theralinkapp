@@ -61,6 +61,22 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
   const { toast } = useToast();
   const scrollRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
+
+  // When the keyboard opens the message area gets shorter; if the person was
+  // reading the latest messages, keep those in view instead of hiding them.
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    let lastHeight = el.clientHeight;
+    const ro = new ResizeObserver(() => {
+      const shrank = el.clientHeight < lastHeight;
+      const nearBottom = el.scrollHeight - el.scrollTop - lastHeight < 80;
+      if (shrank && nearBottom) el.scrollTop = el.scrollHeight;
+      lastHeight = el.clientHeight;
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const [crisisDialogOpen, setCrisisDialogOpen] = useState(false);
   const { hasTherapist } = useLinkedTherapist();
   const [pendingMessage, setPendingMessage] = useState<string | null>(null);

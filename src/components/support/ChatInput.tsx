@@ -131,7 +131,7 @@ export function ChatInput({ onSend, isLoading, placeholder, initialInput }: Chat
     const textarea = textareaRef.current;
     if (textarea) {
       textarea.style.height = 'auto';
-      textarea.style.height = `${Math.min(textarea.scrollHeight, 200)}px`;
+      textarea.style.height = `${Math.min(textarea.scrollHeight, 140)}px`;
     }
   }, [input]);
 
@@ -144,8 +144,8 @@ export function ChatInput({ onSend, isLoading, placeholder, initialInput }: Chat
 
   return (
     <div
-      className="bg-background px-4 pt-3"
-      style={{ paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))' }}
+      // Below the box: room for the iPhone home bar, but not while the keyboard covers it.
+      className="bg-background px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] [[data-keyboard=open]_&]:pb-2"
     >
       <div className="max-w-3xl mx-auto">
         {/* Input container - ChatGPT style pill */}
@@ -197,7 +197,7 @@ export function ChatInput({ onSend, isLoading, placeholder, initialInput }: Chat
             aria-label={placeholder || t('chatInput.messageLabel', 'Message')}
             enterKeyHint="send"
             className={cn(
-              "flex-1 min-h-[24px] max-h-[200px] resize-none border-0 bg-transparent p-0 text-sm",
+              "flex-1 min-h-[24px] max-h-[140px] resize-none border-0 bg-transparent p-0 text-base",
               "focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground/70",
               isTranscribing && "text-muted-foreground italic"
             )}
