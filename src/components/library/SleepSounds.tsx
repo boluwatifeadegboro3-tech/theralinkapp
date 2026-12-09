@@ -5,6 +5,7 @@ import { Switch } from '@/components/ui/switch';
 import { Slider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { momentImageForPath } from '@/lib/momentImages';
 
 type Track = { id: string; label: string; hint: string; icon: typeof Moon; loop: boolean };
 
@@ -24,6 +25,22 @@ export const SLEEP_TRACKS: Track[] = [
 ];
 
 const TIMERS = [0, 15, 30, 60] as const;
+
+/** Sounds grouped by what they are, shown as photo tiles. */
+const SOUND_GROUPS: { title: string; ids: string[] }[] = [
+  { title: 'Nature', ids: ['rain', 'ocean', 'forest', 'fireplace'] },
+  { title: 'Steady sound', ids: ['brown', 'pink-noise', 'calm-focus', 'breathing-pace'] },
+  { title: 'Music', ids: ['soft-piano', 'singing-bowls'] },
+  { title: 'Spoken wind-downs', ids: ['let-the-day-go', 'body-scan-for-sleep'] },
+];
+
+/** A calm photo for each sound, from the same set the Moments use. */
+const TRACK_PHOTO: Record<string, string> = {
+  rain: 'tearful', ocean: 'anger', forest: 'ground', fireplace: 'low',
+  brown: 'faraway', 'pink-noise': 'sensory-overload', 'calm-focus': 'overthinking-exhaustion', 'breathing-pace': 'racing-heart',
+  'soft-piano': 'rest-guilt', 'singing-bowls': 'spiralling',
+  'let-the-day-go': 'cant-sleep', 'body-scan-for-sleep': 'lonely',
+};
 
 // One player for the whole app: leaving the Library keeps the sound going
 // until the person presses it again to stop.
@@ -93,51 +110,82 @@ export function SleepSounds() {
     armTimer(minutes);
   };
 
+  const current = SLEEP_TRACKS.find((t) => t.id === active) ?? null;
+
+  const tile = (t: Track) => {
+    const on = active === t.id && playing;
+    const img = momentImageForPath(`/moments/${TRACK_PHOTO[t.id] ?? 'ground'}`);
+    return (
+      <button
+        key={t.id}
+        type="button"
+        onClick={() => choose(t)}
+        aria-pressed={on}
+        aria-label={`${on ? 'Pause' : 'Play'} ${t.label}`}
+        className={cn(
+          'tap group relative flex h-[140px] min-w-0 flex-col justify-end overflow-hidden rounded-2xl border text-left shadow-soft transition-shadow hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+          on ? 'border-forest ring-2 ring-forest' : 'border-card-border',
+        )}
+      >
+        {img && <img src={img} alt="" width={400} height={300} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />}
+        <span className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent" aria-hidden="true" />
+        <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-card/90 text-forest" aria-hidden="true">
+          {on ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}
+        </span>
+        <span className="relative p-3 font-display text-[17px] leading-tight text-background">{t.label}</span>
+      </button>
+    );
+  };
+
   return (
-    <section aria-labelledby="sleep-sounds-heading" className="mt-8 rounded-3xl border border-card-border bg-card p-5">
-      <h2 id="sleep-sounds-heading" className="font-display text-[24px] text-foreground">Calm sounds</h2>
-      <p className="mt-1 text-sm text-muted-foreground">Sounds and spoken wind-downs to rest, focus or sleep. They keep playing while you read or rest.</p>
-      <div className="mt-4 flex items-center gap-3 rounded-2xl bg-muted/50 px-4 py-3">
+    <section aria-labelledby="sleep-sounds-heading" className="space-y-7">
+      <h2 id="sleep-sounds-heading" className="sr-only">Sounds</h2>
+
+      {current && (
+        <div className="sticky top-2 z-10 space-y-3 rounded-2xl border border-card-border bg-card/95 p-4 shadow-soft backdrop-blur">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => choose(current)}
+              aria-label={playing ? `Pause ${current.label}` : `Play ${current.label}`}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-forest text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {playing ? <Pause className="h-5 w-5" aria-hidden="true" /> : <Play className="ml-0.5 h-5 w-5" aria-hidden="true" />}
+            </button>
+            <div className="min-w-0 flex-1">
+              <p className="text-[13px] text-muted-foreground">{playing ? 'Now playing' : 'Paused'}</p>
+              <p className="truncate text-[15px] font-semibold text-foreground">{current.label}</p>
+            </div>
+          </div>
+          <Slider aria-label="Volume" value={[volume]} max={1} step={0.05} onValueChange={([v]) => setVolume(v)} />
+          <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Stop after">
+            <span className="mr-1 text-[13px] text-muted-foreground">Stop after</span>
+            {TIMERS.map((m) => (
+              <Button key={m} size="sm" variant={minutes === m ? 'default' : 'ghost'} className="h-8 rounded-full px-3 text-xs"
+                aria-pressed={minutes === m} onClick={() => { setMinutes(m); if (playing) armTimer(m); }}>
+                {m === 0 ? 'Never' : `${m} min`}
+              </Button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {SOUND_GROUPS.map((g) => (
+        <section key={g.title} aria-labelledby={`sounds-${g.ids[0]}`}>
+          <h3 id={`sounds-${g.ids[0]}`} className="font-display text-[22px] leading-tight text-foreground">{g.title}</h3>
+          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+            {g.ids.map((id) => SLEEP_TRACKS.find((t) => t.id === id)).filter((t): t is Track => Boolean(t)).map(tile)}
+          </div>
+        </section>
+      ))}
+
+      <div className="flex items-center gap-3 rounded-2xl border border-card-border bg-card px-4 py-3">
         <Orbit className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
         <span className="min-w-0 flex-1">
-          <label htmlFor="sounds-8d" className="block text-sm font-medium text-foreground">8D sound</label>
-          <span id="sounds-8d-hint" className="block text-xs text-muted-foreground">The sound sweeps clearly from one ear to the other. Use stereo headphones. Turn it off if it makes you dizzy. Spoken wind-downs stay still.</span>
+          <label htmlFor="sounds-8d" className="block text-[15px] font-medium text-foreground">8D sound</label>
+          <span id="sounds-8d-hint" className="block text-[13px] text-muted-foreground">With headphones, sound moves around you</span>
         </span>
         <Switch id="sounds-8d" checked={spatial} onCheckedChange={toggleSpatial} aria-describedby="sounds-8d-hint" />
-      </div>
-      <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-        {SLEEP_TRACKS.map((t) => {
-          const on = active === t.id && playing;
-          return (
-            <button key={t.id} type="button" onClick={() => choose(t)} aria-pressed={on}
-              className={cn('flex items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-colors',
-                on ? 'border-primary bg-primary/10' : 'border-card-border hover:bg-muted/50')}>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <t.icon className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-medium text-foreground">{t.label}</span>
-                <span className="block text-xs text-muted-foreground">{t.hint}</span>
-              </span>
-              {on ? <Pause className="h-4 w-4 text-primary" aria-hidden="true" /> : <Play className="h-4 w-4 text-muted-foreground" aria-hidden="true" />}
-            </button>
-          );
-        })}
-      </div>
-      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <div className="flex min-w-[180px] flex-1 items-center gap-3">
-          <span className="text-xs text-muted-foreground">Volume</span>
-          <Slider aria-label="Volume" value={[volume]} max={1} step={0.05} onValueChange={([v]) => setVolume(v)} className="flex-1" />
-        </div>
-        <div className="flex items-center gap-1" role="group" aria-label="Stop after">
-          <span className="mr-1 text-xs text-muted-foreground">Stop after</span>
-          {TIMERS.map((m) => (
-            <Button key={m} size="sm" variant={minutes === m ? 'default' : 'ghost'} className="h-8 rounded-full px-3 text-xs"
-              aria-pressed={minutes === m} onClick={() => { setMinutes(m); if (playing) armTimer(m); }}>
-              {m === 0 ? 'Never' : `${m} min`}
-            </Button>
-          ))}
-        </div>
       </div>
     </section>
   );
