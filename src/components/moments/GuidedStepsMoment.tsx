@@ -4,9 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
-import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { ListenToGuide } from '@/components/library/ListenToGuide';
-import { MomentStepCounter } from '@/components/moments/MomentStepCounter';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { BreathingVisual } from '@/components/BreathingVisual';
 import { Button } from '@/components/ui/button';
@@ -42,7 +40,9 @@ export interface GuidedStepsMomentProps {
   toolType?: string;
   headingPlain: string;
   headingEmphasis: string;
+  /** Kept for existing Moments; the photo header now carries the heading only. */
   subtitle: string;
+  /** Kept for existing Moments; no longer shown, to keep each screen short. */
   howItWorks: string;
   /** Shown above the steps, e.g. when a symptom needs urgent medical help. */
   safetyNote?: ReactNode;
@@ -67,8 +67,6 @@ export function GuidedStepsMoment({
   toolType,
   headingPlain,
   headingEmphasis,
-  subtitle,
-  howItWorks,
   safetyNote,
   steps,
   doneText,
@@ -202,47 +200,30 @@ export function GuidedStepsMoment({
   const theraRef = Object.values(answers).map((v) => v.trim()).filter(Boolean).join(' · ');
 
   return (
-    <MomentChrome>
+    <MomentChrome
+      hero={{ title: <>{headingPlain} <em>{headingEmphasis}</em></>, kicker: t('newMoments.kicker', { title: resumeTitle, count: steps.length, defaultValue: '{{title}} · {{count}} short steps' }), step: done ? steps.length : Math.min(stage + 1, steps.length), total: steps.length }}
+      hideCrisisLink={!!safetyNote}
+    >
       <AnimatePresence mode="wait">
         {!done ? (
-          <SoftTransition key="active" intent="crisis" className="pt-4">
-            <h1 className="font-display">
-              {headingPlain} <em>{headingEmphasis}</em>
-            </h1>
-            <p className="mt-3 text-[14px] text-muted-foreground">{subtitle}</p>
-
+          <SoftTransition key="active" intent="crisis">
             {safetyNote && (
               <div
                 role="note"
-                className="mt-5 flex items-start gap-2.5 rounded-2xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-left text-[13px] text-foreground"
+                className="mb-4 flex items-start gap-2.5 rounded-2xl border border-destructive/25 bg-destructive/[0.06] px-4 py-2.5 text-left text-[13px] leading-5 text-foreground"
               >
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
                 <div>{safetyNote}</div>
               </div>
             )}
 
-            <MomentHowTo>{howItWorks}</MomentHowTo>
-            <MomentStepCounter
-              step={Math.min(stage + 1, steps.length)}
-              total={steps.length}
-              color="hsl(var(--muted-foreground))"
-              trackColor="hsl(var(--forest) / 0.12)"
-              fillColor="hsl(var(--forest) / 0.7)"
-            />
-
             <AnimatePresence mode="wait">
               <SoftTransition key={`step-${stage}`} intent="crisis">
-                <div className="rounded-3xl border border-card-border bg-card px-5 py-6 text-left shadow-soft">
-                  <div ref={practiceRef} className="flex items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                      <current.icon className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <h2 className="font-display text-[19px] leading-snug text-foreground">{current.label}</h2>
-                    </div>
+                <div className="rounded-3xl border border-card-border bg-card px-5 py-6 text-center shadow-soft">
+                  <div ref={practiceRef}>
+                    <h2 className="font-display text-[23px] leading-tight text-foreground">{current.label}</h2>
                   </div>
-                  <p className="mt-4 text-[14px] leading-relaxed text-muted-foreground">{current.body}</p>
-                  <ListenToGuide compact key={`listen-${stage}`} autoPlay={listening && !paused} onStart={() => setListening(true)} onEnded={() => { if (!pausedRef.current && canAdvanceAfterNarration(current.kind, current.durationSeconds)) advance(stage, false); }} guideId={`moment-${momentId}-${stage}`.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 80)} text={`${current.label}. ${current.body}`} />
+                  <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{current.body}</p>
 
                   {current.kind === 'breath' && (
                     <div className="mt-6 flex flex-col items-center">
@@ -288,23 +269,53 @@ export function GuidedStepsMoment({
                       ))}
                     </div>
                   )}
-                  {duration > 0 && <div className="mt-5 flex items-center justify-center gap-3">
-                    <p role="timer" className="text-sm tabular-nums text-muted-foreground">{t('newMoments.secondsRemaining', { count: remaining, defaultValue: '{{count}} seconds' })}</p>
-                    <Button variant="ghost" size="icon" aria-label={paused ? 'Resume step' : 'Pause step'} title={paused ? 'Resume step' : 'Pause step'} onClick={() => setPaused(value => !value)}>{paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}</Button>
-                  </div>}
+                  {duration > 0 && current.kind !== 'breath' && (
+                    <button
+                      type="button"
+                      onClick={() => setPaused((value) => !value)}
+                      aria-label={paused ? 'Resume step' : 'Pause step'}
+                      title={paused ? 'Resume step' : 'Pause step'}
+                      className="relative mx-auto mt-5 flex h-[120px] w-[120px] items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+                    >
+                      <svg viewBox="0 0 120 120" className="absolute inset-0 -rotate-90" aria-hidden="true">
+                        <circle cx="60" cy="60" r="54" fill="none" strokeWidth="7" className="stroke-muted" />
+                        <circle cx="60" cy="60" r="54" fill="none" strokeWidth="7" strokeLinecap="round" className="stroke-forest transition-[stroke-dashoffset] duration-1000 ease-linear" strokeDasharray={2 * Math.PI * 54} strokeDashoffset={2 * Math.PI * 54 * (1 - remaining / duration)} />
+                      </svg>
+                      <span role="timer" className="flex flex-col items-center">
+                        <span className="font-display text-[32px] leading-none tabular-nums text-foreground">{paused ? <Play className="h-7 w-7" aria-hidden="true" /> : remaining}</span>
+                        <span className="mt-1 text-[12px] text-muted-foreground">{paused ? t('newMoments.paused2', 'Paused') : t('newMoments.seconds', 'seconds')}</span>
+                      </span>
+                    </button>
+                  )}
+                  {duration > 0 && current.kind === 'breath' && (
+                    <div className="mt-4 flex items-center justify-center gap-3">
+                      <p role="timer" className="text-sm tabular-nums text-muted-foreground">{t('newMoments.secondsRemaining', { count: remaining, defaultValue: '{{count}} seconds' })}</p>
+                      <Button variant="ghost" size="icon" aria-label={paused ? 'Resume step' : 'Pause step'} title={paused ? 'Resume step' : 'Pause step'} onClick={() => setPaused(value => !value)}>{paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}</Button>
+                    </div>
+                  )}
+                  <div className="flex justify-center [&>div]:mt-3">
+                    <ListenToGuide compact key={`listen-${stage}`} autoPlay={listening && !paused} onStart={() => setListening(true)} onEnded={() => { if (!pausedRef.current && canAdvanceAfterNarration(current.kind, current.durationSeconds)) advance(stage, false); }} guideId={`moment-${momentId}-${stage}`.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 80)} text={`${current.label}. ${current.body}`} />
+                  </div>
                 </div>
 
-                <div className="mt-6 flex flex-col items-center gap-2">
-                  {saveError && <p role="alert" className="text-sm text-destructive">{t('newMoments.saveFailed', 'Your words are still here. Saving failed; please try again.')}</p>}
+                {saveError && <p role="alert" className="mt-4 text-center text-sm text-destructive">{t('newMoments.saveFailed', 'Your words are still here. Saving failed; please try again.')}</p>}
+                <div className="mt-6 flex items-center gap-3">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    className="shrink-0 rounded-full px-5 font-semibold text-muted-foreground"
+                    aria-label={t('newMoments.skipStep')}
+                    disabled={saving}
+                    onClick={() => advance(stage, false)}
+                  >
+                    {t('newMoments.skip', 'Skip')}
+                  </Button>
                   {current.kind !== 'choice' && (
                   <Button
                     type="button"
                     size="lg"
-                    className="w-full max-w-xs rounded-full"
+                    className="h-14 flex-1 rounded-full text-[16px]"
                     disabled={saving}
-                    // Writing counts once something is written; a timed or breathing
-                    // practice counts when the person says they did it; a reading
-                    // step only moves on.
                     onClick={() => advance(stage, current.kind === 'write' ? fieldValue.trim().length > 0 : practiceDuration > 0)}
                   >
                     {saving
@@ -316,15 +327,6 @@ export function GuidedStepsMoment({
                           : <>{t('newMoments.next', 'Next')}<ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" /></>}
                   </Button>
                   )}
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    className="rounded-full text-muted-foreground"
-                    disabled={saving}
-                    onClick={() => advance(stage, false)}
-                  >
-                    {t('newMoments.skipStep')}
-                  </Button>
                 </div>
               </SoftTransition>
             </AnimatePresence>
