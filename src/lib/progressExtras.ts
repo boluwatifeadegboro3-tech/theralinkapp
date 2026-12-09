@@ -1,3 +1,4 @@
+import { activityName } from '@/lib/activityName';
 /**
  * Pure, evidence-only calculations for the Progress page's extra sections.
  * Every function returns null when there isn't enough real data to say
@@ -77,15 +78,15 @@ export function bounceBack(rows: CheckInRow[]): BounceBack | null {
   return { earlierDays: avg(recoveries.slice(0, half)), recentDays: avg(recoveries.slice(half)), episodes: recoveries.length };
 }
 
-export interface CompletionRow { action_title: string; found_helpful: boolean | null; wellbeing_before: number | null; wellbeing_after: number | null }
+export interface CompletionRow { action_title: string; action_source?: string | null; found_helpful: boolean | null; wellbeing_before: number | null; wellbeing_after: number | null }
 export interface ActionEfficacy { title: string; uses: number; helpful: number; rated: number; avgLift: number | null }
 
 /** Actions done 2+ times, ranked by how often the person said they helped. */
 export function actionEfficacy(rows: CompletionRow[]): ActionEfficacy[] {
   const map = new Map<string, { uses: number; helpful: number; rated: number; lifts: number[] }>();
   for (const r of rows) {
-    const title = r.action_title?.trim();
-    if (!title) continue;
+    if (!r.action_title?.trim()) continue;
+    const title = activityName(r.action_title, r.action_source);
     const e = map.get(title) ?? { uses: 0, helpful: 0, rated: 0, lifts: [] };
     e.uses++;
     if (r.found_helpful !== null) { e.rated++; if (r.found_helpful) e.helpful++; }

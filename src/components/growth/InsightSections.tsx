@@ -271,7 +271,7 @@ export function InsightTabs({
   return (
     <section className="space-y-4">
       <p className="rounded-xl border-l-2 border-primary/50 bg-primary/[0.04] px-4 py-3 text-sm leading-6 text-muted-foreground">
-        These are possible patterns from what you've logged, not conclusions. You know your life best, so remove anything that doesn't fit.
+        Possible patterns, not conclusions. Remove anything that doesn't fit.
       </p>
       {cards.filter((card) => rowsByTab[card.key].length > 0).map((card) => (
         <div key={card.key} className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6" aria-labelledby={`life-${card.key}`}>

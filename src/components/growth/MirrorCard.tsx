@@ -15,7 +15,7 @@ export function MirrorCard() {
       const since = new Date(Date.now() - 60 * 86_400_000).toISOString();
       const [c, a] = await Promise.all([
         supabase.from('check_ins').select('created_at, stress_int, mood_int').eq('user_id', user!.id).gte('created_at', since).limit(600),
-        supabase.from('action_completions').select('action_title, found_helpful').eq('user_id', user!.id).gte('completed_at', since).limit(600),
+        supabase.from('action_completions').select('action_title, action_source, found_helpful').eq('user_id', user!.id).gte('completed_at', since).limit(600),
       ]);
       return mirrorInsights(c.data ?? [], a.data ?? []);
     },

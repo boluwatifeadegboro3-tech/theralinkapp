@@ -10,14 +10,23 @@ import {
   type AssessmentTrend,
 } from '@/lib/progressExtras';
 
-const NAMES: Record<string, { name: string; what: string }> = {
-  phq9: { name: 'PHQ-9', what: 'Low mood' },
-  gad7: { name: 'GAD-7', what: 'Anxiety' },
-  who5: { name: 'WHO-5', what: 'Wellbeing' },
-  dass21: { name: 'DASS-21', what: 'Stress, anxiety & mood' },
-  core10: { name: 'CORE-10', what: 'Overall distress' },
+const NAMES: Record<string, { name: string; what: string; max: number; higherIsBetter?: boolean }> = {
+  phq9: { name: 'PHQ-9', what: 'Mood check', max: 27 },
+  gad7: { name: 'GAD-7', what: 'Anxiety check', max: 21 },
+  who5: { name: 'WHO-5', what: 'Wellbeing check', max: 25, higherIsBetter: true },
+  dass21: { name: 'DASS-21', what: 'Mood, anxiety and stress', max: 63 },
+  core10: { name: 'CORE-10', what: 'How you are coping', max: 40 },
 };
-const sev = (s: string) => s.replace(/_/g, ' ');
+/** What a result level means for each check-up, in plain words. WHO-5 runs the
+ * other way (a "moderate" result there means low wellbeing). */
+const RESULT: Record<string, Record<string, string>> = {
+  phq9: { minimal: 'Few or no signs of low mood', mild: 'Mild low mood', moderate: 'Moderate low mood', moderately_severe: 'Fairly high low mood', severe: 'High low mood' },
+  gad7: { minimal: 'Few or no signs of anxiety', mild: 'Mild anxiety', moderate: 'Moderate anxiety', severe: 'High anxiety' },
+  who5: { minimal: 'Good wellbeing', mild: 'Wellbeing a little low', moderate: 'Low wellbeing', moderately_severe: 'Low wellbeing', severe: 'Very low wellbeing' },
+  dass21: { minimal: 'Few or no signs', mild: 'Mild', moderate: 'Moderate', moderately_severe: 'Fairly high', severe: 'High', normal: 'Few or no signs' },
+  core10: { minimal: 'Low distress', mild: 'Mild distress', moderate: 'Moderate distress', moderately_severe: 'Fairly high distress', severe: 'High distress', healthy: 'Low distress', low: 'Low distress' },
+};
+const sev = (type: string, s: string) => RESULT[type]?.[s] ?? s.replace(/_/g, ' ');
 
 function useExtras() {
   const { user } = useAuth();
@@ -30,7 +39,7 @@ function useExtras() {
       const [a, c, ac, hw] = await Promise.all([
         supabase.from('clinical_assessments').select('assessment_type, total_score, severity, created_at').eq('user_id', user!.id).order('created_at', { ascending: true }).limit(200),
         supabase.from('check_ins').select('created_at, mood_int, sleep_quality_int').eq('user_id', user!.id).gte('created_at', since).order('created_at', { ascending: true }).limit(1000),
-        supabase.from('action_completions').select('action_title, found_helpful, wellbeing_before, wellbeing_after').eq('user_id', user!.id).gte('completed_at', since).limit(500),
+        supabase.from('action_completions').select('action_title, action_source, found_helpful, wellbeing_before, wellbeing_after').eq('user_id', user!.id).gte('completed_at', since).limit(500),
         supabase.from('therapist_assignments').select('status, completed_at').eq('client_id', user!.id).limit(200),
       ]);
       const checkIns = (c.data ?? []) as { created_at: string; mood_int: number | null; sleep_quality_int: number | null }[];
@@ -51,17 +60,21 @@ function AssessmentRowView({ t }: { t: AssessmentTrend }) {
     <li className="py-4 first:pt-2 last:pb-2">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-sm font-medium text-foreground">{label.what}</p>
-          <p className="mt-0.5 text-xs text-muted-foreground">{label.name} · last taken {format(new Date(t.latestDate), 'd MMM')}{t.count > 1 ? ` · ${t.count} times` : ''}</p>
+          <p className="text-[15px] font-medium text-foreground">{label.what}</p>
+          <p className="mt-0.5 text-xs text-muted-foreground">Last taken {format(new Date(t.latestDate), 'd MMM')}{t.count > 1 ? ` · taken ${t.count} times` : ''}</p>
         </div>
-        <p className="shrink-0 font-display text-2xl leading-none tabular-nums text-foreground">
-          {t.count > 1 && <span className="text-base text-muted-foreground">{t.first} → </span>}{t.latest}
-        </p>
+        <div className="shrink-0 text-right">
+          <p className="font-display text-2xl leading-none tabular-nums text-foreground">
+            {t.count > 1 && <span className="text-base text-muted-foreground">{t.first} → </span>}{t.latest}
+            <span className="text-xs text-muted-foreground"> /{label.max}</span>
+          </p>
+          <p className="mt-1 text-[11px] text-muted-foreground">{label.higherIsBetter ? 'Higher is better' : 'Lower is better'}</p>
+        </div>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
-        <span className="rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-medium capitalize text-foreground">{sev(t.latestSeverity)}</span>
+        <span className="rounded-full bg-muted px-2.5 py-0.5 text-[12px] font-medium text-foreground">{sev(t.type, t.latestSeverity)}</span>
         {t.count > 1 && t.firstSeverity !== t.latestSeverity && (
-          <span className="text-[11px] capitalize text-muted-foreground">was {sev(t.firstSeverity)}</span>
+          <span className="text-[12px] text-muted-foreground">was {sev(t.type, t.firstSeverity).toLowerCase()}</span>
         )}
         {t.improved !== null && (
           <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${t.improved ? 'bg-primary/10 text-primary' : 'bg-destructive/10 text-destructive'}`}>{t.improved ? 'Improved since your first' : 'Harder than your first'}</span>
@@ -168,8 +181,8 @@ export function PrintSummaryButton({ summary, score }: { summary: string; score:
     document.body.appendChild(frame);
     const w = frame.contentWindow;
     if (!w) return;
-    const rows = (data?.assessments ?? []).map((t) => `<tr><td>${NAMES[t.type].what} (${NAMES[t.type].name})</td><td>${t.count > 1 ? `${t.first} → ${t.latest}` : t.latest}</td><td>${esc(sev(t.latestSeverity))}</td><td>${format(new Date(t.latestDate), 'd MMM yyyy')}</td></tr>`).join('');
-    const helps = (data?.actions ?? []).map((a) => `<li>${esc(a.title)} — helped ${a.helpful} of ${a.rated} times</li>`).join('');
+    const rows = (data?.assessments ?? []).map((t) => `<tr><td>${NAMES[t.type].what} (${NAMES[t.type].name})</td><td>${t.count > 1 ? `${t.first} → ${t.latest}` : t.latest}</td><td>${esc(sev(t.type, t.latestSeverity))}</td><td>${format(new Date(t.latestDate), 'd MMM yyyy')}</td></tr>`).join('');
+    const helps = (data?.actions ?? []).map((a) => `<li>${esc(a.title)}: helped ${a.helpful} of the ${a.rated} times it was rated</li>`).join('');
     w.document.open();
     w.document.write(`<!doctype html><html><head><title>Theralink summary</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:32px auto;color:#1a1a1a;line-height:1.5}h1{font-size:20px}h2{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:#555;margin-top:24px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left}small{color:#666}</style></head><body>
 <h1>Theralink wellbeing summary</h1><small>Created ${format(new Date(), 'd MMM yyyy')}. Self-reported by the client. Not a diagnosis.</small>

@@ -1,3 +1,4 @@
+import { activityName } from '@/lib/activityName';
 /**
  * Daily rhythm: how many of the last 7 days had a finished step, and whether
  * someone is returning after a gap. Built only from real completion dates.
@@ -39,7 +40,7 @@ export function isReturningAfterGap(dates: string[], now = new Date()): boolean 
 export type MirrorInsight = { id: string; text: string; basis: string };
 
 type CheckIn = { created_at: string; stress_int?: number | null; mood_int?: number | null };
-type Completion = { action_title: string | null; found_helpful: boolean | null };
+type Completion = { action_title: string | null; found_helpful: boolean | null; action_source?: string | null };
 
 const WEEKDAYS = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
 
@@ -70,9 +71,12 @@ export function mirrorInsights(checkIns: CheckIn[], completions: Completion[]): 
   }
   const helped = new Map<string, number>();
   for (const c of completions) {
-    if (c.found_helpful === true && c.action_title) helped.set(c.action_title, (helped.get(c.action_title) ?? 0) + 1);
+    if (c.found_helpful === true && c.action_title) {
+      const name = activityName(c.action_title, c.action_source);
+      helped.set(name, (helped.get(name) ?? 0) + 1);
+    }
   }
   const top = [...helped.entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1])[0];
-  if (top) out.push({ id: 'helps', text: `"${top[0]}" is something you've said helped you.`, basis: `You said so ${top[1]} times` });
+  if (top) out.push({ id: 'helps', text: `${top[0]} helped you.`, basis: `You said it helped ${top[1]} times` });
   return out;
 }

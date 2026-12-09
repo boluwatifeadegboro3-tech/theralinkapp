@@ -7,6 +7,7 @@ import { verifyJwt } from "../_shared/auth.ts";
 import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 import { checkRateLimit } from "../_shared/rate-limit.ts";
 import { recentMomentWriting } from "../_shared/moment-writing.ts";
+import { activityName } from "../_shared/activity-name.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -54,7 +55,7 @@ const schema = {
     month,
   },
 };
-const PROMPT_VERSION = "v10";
+const PROMPT_VERSION = "v11";
 
 const clip = (s: unknown, n = 300) => (typeof s === "string" ? s.replace(/\s+/g, " ").trim().slice(0, n) : "");
 
@@ -97,7 +98,7 @@ async function handle(authHeader: string, userId: string): Promise<Response> {
     db.from("check_ins").select("id, created_at, mood_int, reflection_text, free_text, prompt_response, helped_response, one_sentence, reflection, opening_answer, carrying_tag, feeling_tags, additional_notes")
       .eq("user_id", userId).gte("created_at", since).order("created_at", { ascending: false }).limit(80),
     db.from("reflections").select("id, created_at, a1, a2").eq("user_id", userId).gte("created_at", since).order("created_at", { ascending: false }).limit(30),
-    db.from("action_completions").select("id, completed_at, action_title, focus_area, response_text, found_helpful")
+    db.from("action_completions").select("id, completed_at, action_title, action_source, focus_area, response_text, found_helpful")
       .eq("user_id", userId).gte("completed_at", since).order("completed_at", { ascending: false }).limit(40),
     recentMomentWriting(db, userId, 60, 30),
     db.from("user_memory_facts").select("id, kind, subject, detail, last_seen_at, first_seen_at, situation_id")
@@ -186,7 +187,7 @@ async function handle(authHeader: string, userId: string): Promise<Response> {
     addSource(r.created_at, { type: "reflection", id: r.id });
   }
   for (const a of actions.data ?? []) {
-    lines.push(`- ${String(a.completed_at).slice(0, 10)} Theralink action "${a.action_title}"${a.found_helpful === true ? " (marked helpful)" : a.found_helpful === false ? " (not helpful)" : ""}${a.response_text ? `: "${clip(a.response_text)}"` : ""}`);
+    lines.push(`- ${String(a.completed_at).slice(0, 10)} Theralink activity: ${activityName(a.action_title, a.action_source)}${a.found_helpful === true ? " (marked helpful)" : a.found_helpful === false ? " (not helpful)" : ""}${a.response_text ? `: "${clip(a.response_text)}"` : ""}`);
     addSource(a.completed_at, { type: "action", id: a.id });
   }
   for (const m of moments) {
@@ -250,7 +251,9 @@ Rules:
 - label: ONE complete, plain sentence (8-22 words) addressed to them as "you" that says what actually happened in their life, so it reads clearly on its own. Never a headline fragment like "School coming up again" — instead e.g. "School has come up again and again, especially the night before classes start." sentence: one more sentence under 35 words adding detail from their notes (when, who, what came alongside it). quote: a short verbatim phrase they wrote ("" if none). noticed: one sentence under 35 words on a link they may not have spotted, only if the notes show it ("" otherwise).
 - month: a review of the last 30 days. story: 2-4 sentences on how the month went in their real life. themes: up to 5 real-life things that defined it. steadierDays: what was present on lighter days. harderDays: what was present on heavier days. helpedMost: up to 4 things that helped most (life or Theralink). toCarryForward: one gentle, evidence-based thing worth keeping. Use "" or [] when the notes don't support it.
 - If the notes are gibberish or too thin for a section, return an empty array for it.
-- kind is "theralink" only for Theralink actions/tools; everything else is "life".`;
+- kind is "theralink" only for Theralink actions/tools; everything else is "life".
+- Name a Theralink activity exactly as the notes name it (e.g. "The Overthinking Moment", "Box breathing practice"). Never shorten it to a bare feeling word such as "Overthinking", never call it "an action", and never mention the date it was marked helpful. Say how often it helped instead (e.g. "The Overthinking Moment helped you twice.").
+- Write every sentence so it makes sense to someone reading it cold. If a line would not make sense on its own, leave it out.`;
 
   const res = await fetch("https://ai.gateway.lovable.dev/v1/responses", {
     method: "POST",
