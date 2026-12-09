@@ -134,7 +134,7 @@ const getEmailTemplate = (
               </ul>
               
               <div style="text-align: center; margin: 30px 0;">
-                <a href="https://theralinkapp.lovable.app/therapist" style="${buttonStyles}">
+                <a href="https://theralinkapp.me/therapist" style="${buttonStyles}">
                   View in Therapist Portal
                 </a>
               </div>
@@ -182,7 +182,7 @@ const getEmailTemplate = (
               </div>
               
               <div style="text-align: center; margin: 30px 0;">
-                <a href="https://theralinkapp.lovable.app/therapist" style="${buttonStyles}">
+                <a href="https://theralinkapp.me/therapist" style="${buttonStyles}">
                   View Earnings
                 </a>
               </div>
@@ -228,7 +228,7 @@ const getEmailTemplate = (
               <p>If you believe this was in error or have questions, please reach out to the admin team for clarification.</p>
               
               <div style="text-align: center; margin: 30px 0;">
-                <a href="https://theralinkapp.lovable.app/therapist" style="${buttonStyles}">
+                <a href="https://theralinkapp.me/therapist" style="${buttonStyles}">
                   View Session History
                 </a>
               </div>

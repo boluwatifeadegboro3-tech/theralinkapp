@@ -13,6 +13,7 @@ import { isPreviewingAsClient } from '@/lib/therapistPreview';
 import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
 import { RightNowDeck } from '@/components/dashboard/premium/RightNowDeck';
 import { LetItOutCard } from '@/components/dashboard/LetItOutCard';
+import { InvitationWaitingLink } from '@/components/dashboard/InvitationWaitingLink';
 import { YesterdayStepCheck } from '@/components/dashboard/YesterdayStepCheck';
 import { WelcomeFirstStepCard } from '@/components/dashboard/WelcomeFirstStepCard';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -267,6 +268,10 @@ export default function Dashboard() {
               {/* Greeting, then the two things anyone carrying something can do right away. */}
               <PageErrorBoundary>
                 <HeroGreeting nickname={profile?.nickname || null} />
+              </PageErrorBoundary>
+              {/* Shows only while a therapist's invitation is waiting for an answer. */}
+              <PageErrorBoundary>
+                <div className="mt-4 empty:hidden"><InvitationWaitingLink /></div>
               </PageErrorBoundary>
               <FadeInSection index={0}>
                 <div className="mt-5">

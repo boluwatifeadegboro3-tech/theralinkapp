@@ -189,7 +189,7 @@ serve(async (req) => {
                 <!-- CTA button -->
                 <tr>
                   <td align="center" style="padding-bottom:28px;">
-                    <a href="https://theralinkapp.lovable.app"
+                    <a href="https://theralinkapp.me/check-in"
                        style="display:inline-block;background-color:#7c5cbf;color:#ffffff;padding:14px 36px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:0.2px;">
                       Come back to Theralink →
                     </a>

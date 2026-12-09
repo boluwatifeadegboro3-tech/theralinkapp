@@ -232,9 +232,9 @@ export function ConnectionsPanel() {
     <div>
       <div>
         <Tabs value={tab} onValueChange={setTab}>
-          <TabsList className="grid grid-cols-2 sm:grid-cols-4 w-full h-auto">
+          <TabsList className="grid w-full grid-cols-4 h-11 rounded-xl p-1 [&>button]:min-w-0 [&>button]:px-1 [&>button]:text-[13px] [&>button]:rounded-lg">
             <TabsTrigger value="pending">
-              {t('connectionsPage.pending')} {pendingCount > 0 && <Badge className="ml-2" variant="secondary">{pendingCount}</Badge>}
+              {t('connectionsPage.pending')} {pendingCount > 0 && <Badge className="ml-1 h-5 px-1.5 text-[11px]" variant="secondary">{pendingCount}</Badge>}
             </TabsTrigger>
             <TabsTrigger value="connected">{t('connectionsPage.connected')}</TabsTrigger>
             <TabsTrigger value="declined">{t('connectionsPage.declined')}</TabsTrigger>
