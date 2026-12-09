@@ -9,7 +9,7 @@ interface BetweenSessionActivityProps {
   assignments: Assignment[];
 }
 
-export function BetweenSessionActivity({ assignments }: BetweenSessionActivityProps) {
+export function BetweenSessionActivity({ assignments, compact = false }: BetweenSessionActivityProps & { compact?: boolean }) {
   const { t } = useTranslation('therapist');
   const pending = assignments.filter(a => a.status === 'pending' || a.status === 'assigned');
   const completed = assignments.filter(a => a.status === 'completed');
@@ -26,12 +26,15 @@ export function BetweenSessionActivity({ assignments }: BetweenSessionActivityPr
   ];
 
   return (
-    <div className="p-6 space-y-6">
+    <div className={compact ? 'space-y-4' : 'p-6 space-y-6'}>
+      {!compact && (
       <div>
         <h2 className="text-lg font-semibold text-foreground">{t('betweenSessionActivity.heading')}</h2>
         <p className="text-sm text-muted-foreground mt-1">{t('betweenSessionActivity.subheading')}</p>
       </div>
+      )}
 
+      {!compact && (
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {stats.map(s => (
           <div key={s.label} className="rounded-2xl border border-border bg-card p-4">
@@ -41,10 +44,11 @@ export function BetweenSessionActivity({ assignments }: BetweenSessionActivityPr
           </div>
         ))}
       </div>
+      )}
 
       {/* Recent assignments list */}
       <div className="rounded-2xl border border-border bg-card overflow-hidden">
-        <div className="px-4 py-3 border-b border-border bg-muted/30">
+        <div className={compact ? 'sr-only' : 'px-4 py-3 border-b border-border bg-muted/30'}>
           <h3 className="text-sm font-semibold text-foreground">{t('betweenSessionActivity.historyTitle', 'History of everything you have sent')}</h3>
         </div>
         {assignments.length === 0 ? (

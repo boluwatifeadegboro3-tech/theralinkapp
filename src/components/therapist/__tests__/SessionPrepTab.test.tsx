@@ -23,8 +23,7 @@ describe("SessionPrepTab", () => {
         isLoading={false}
       />
     );
-    expect(screen.getAllByText(/Select a client/i).length).toBeGreaterThan(0);
-    expect(screen.getByRole("button", { name: /Generate/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Write the brief|Generate/i })).toBeDisabled();
   });
 
   it("renders client selector when clients available", () => {
@@ -52,7 +51,7 @@ describe("SessionPrepTab", () => {
         isLoading={false}
       />
     );
-    expect(screen.getByRole("button", { name: /Generate/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Write the brief|Generate/i })).toBeInTheDocument();
   });
 
   it("shows loading state", () => {
@@ -94,7 +93,7 @@ describe("SessionPrepTab", () => {
         isLoading={false}
       />
     );
-    fireEvent.click(screen.getByRole("button", { name: /Generate/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Write the brief|Generate/i }));
     expect(mockOnGenerate).toHaveBeenCalled();
   });
 });

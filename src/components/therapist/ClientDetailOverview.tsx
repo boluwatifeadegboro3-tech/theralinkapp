@@ -279,7 +279,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
       )}
 
       <ClientNudgeCard client={client} checkIns={checkIns} />
-      {!isExternal && client.therapistClientId && <SessionAgenda key={client.therapistClientId} connectionId={client.therapistClientId} />}
+      {!isExternal && client.therapistClientId && <SessionAgenda key={client.therapistClientId} connectionId={client.therapistClientId} viewer="therapist" otherName={client.profile.nickname || undefined} />}
 
       {/* Exercise sharing must be reachable for every connected client, not
           only the ones that surface on the console home. */}
