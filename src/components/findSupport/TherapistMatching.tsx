@@ -1,20 +1,92 @@
 import { useId, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ArrowLeft, ArrowRight, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import { matchTherapists, type MatchingPreferences } from '@/lib/therapistMatching';
 import type { DiscoverableTherapist } from './TherapistDiscoveryPanel';
-import { ArrowRight, ArrowLeft, RefreshCw } from 'lucide-react';
+
+const FALLBACK: Record<keyof MatchingPreferences, string[]> = {
+  concern: ['Anxiety', 'Low mood', 'Relationships', 'Trauma', 'Stress', 'Grief'],
+  style: ['CBT', 'Person-centred', 'Psychodynamic', 'Mindfulness-based'],
+  language: ['English'],
+};
+
+/** "Help me choose": three optional questions answered with tap tiles, then up to three possible fits. */
 export function TherapistMatching({ therapists, onOpen }: { therapists: DiscoverableTherapist[]; onOpen: (id: string) => void }) {
+  const { t } = useTranslation('therapist');
   const [step, setStep] = useState(0);
   const [prefs, setPrefs] = useState<MatchingPreferences>({ concern: '', style: '', language: '' });
   const id = useId();
+  const uniq = (xs: (string | null | undefined)[]) => [...new Set(xs.filter((x): x is string => !!x))].sort().slice(0, 8);
   const questions = [
-    { key: 'concern' as const, label: 'What would you like support with?', options: [...new Set(therapists.flatMap(t => [...(t.public_focus_areas ?? []), ...(t.therapist_specialties ?? [])]))].filter(Boolean).sort() },
-    { key: 'style' as const, label: 'What approach would you prefer?', options: [...new Set(therapists.flatMap(t => [...(t.public_style_descriptors ?? []), ...(t.therapist_modalities ?? []), ...(t.public_modality ? [t.public_modality] : [])]))].filter(Boolean).sort() },
-    { key: 'language' as const, label: 'Which language would you prefer?', options: [...new Set(therapists.flatMap(t => t.public_languages ?? []))].filter(Boolean).sort() },
-  ];
+    { key: 'concern' as const, label: t('matching.concern', 'What would you like support with?'), options: uniq(therapists.flatMap((x) => [...(x.public_focus_areas ?? []), ...(x.therapist_specialties ?? [])])) },
+    { key: 'style' as const, label: t('matching.style', 'What approach would you prefer?'), options: uniq(therapists.flatMap((x) => [...(x.public_style_descriptors ?? []), ...(x.therapist_modalities ?? []), x.public_modality])) },
+    { key: 'language' as const, label: t('matching.language', 'Which language would you prefer?'), options: uniq(therapists.flatMap((x) => x.public_languages ?? [])) },
+  ].map((q) => ({ ...q, options: q.options.length ? q.options : FALLBACK[q.key] }));
   const question = questions[step];
   const matches = matchTherapists(therapists, prefs).slice(0, 3);
-  return <section className="mb-8 space-y-4 border-y border-border py-6" aria-labelledby={`${id}-title`}><h2 id={`${id}-title`} className="font-display text-2xl">Find support that fits you</h2>
-    {question ? <><p className="text-xs text-muted-foreground">Question {step + 1} of 3 · Optional</p><label className="block font-medium" htmlFor={`${id}-question`}>{question.label}</label><select id={`${id}-question`} className="w-full max-w-lg rounded-md border border-border bg-card px-3 py-3 text-foreground" value={prefs[question.key]} onChange={e => setPrefs({ ...prefs, [question.key]: e.target.value })}><option value="">No preference</option>{question.options.map(o => <option key={o}>{o}</option>)}</select><div className="flex gap-2">{step > 0 && <Button variant="ghost" onClick={() => setStep(step - 1)}><ArrowLeft className="mr-2 h-4 w-4" />Back</Button>}<Button onClick={() => setStep(step + 1)}>{step === 2 ? 'See possible fits' : 'Next'}<ArrowRight className="ml-2 h-4 w-4" /></Button></div></> : <><p className="text-sm leading-6 text-muted-foreground">Possible fits based only on their published profile and your preferences, not a clinical recommendation. Confirm suitability, location and fees with the therapist.</p>{matches.length ? <ul className="divide-y divide-border">{matches.map(({ therapist, reasons }) => <li key={therapist.id} className="space-y-2 py-4"><p className="font-medium">{therapist.public_display_name || therapist.nickname || 'Therapist'}</p><ul className="space-y-1 text-sm text-muted-foreground">{reasons.map(reason => <li key={reason}>{reason}</li>)}</ul><Button variant="outline" onClick={() => onOpen(therapist.id)}>View profile<ArrowRight className="ml-2 h-4 w-4" /></Button></li>)}</ul> : <p className="text-sm">No specific matches for these preferences. You can still browse all therapists below.</p>}<Button variant="ghost" onClick={() => { setPrefs({ concern: '', style: '', language: '' }); setStep(0); }}><RefreshCw className="mr-2 h-4 w-4" />Change preferences</Button></>}
-  </section>;
+  const reset = () => { setPrefs({ concern: '', style: '', language: '' }); setStep(0); };
+
+  return (
+    <section aria-labelledby={`${id}-title`} className="mt-4 rounded-3xl border border-card-border bg-card p-4">
+      <h2 id={`${id}-title`} className="font-display text-xl text-foreground">{t('matching.title', 'Help me choose')}</h2>
+      {question ? (
+        <>
+          <div className="mb-4 mt-3 flex gap-1.5" aria-hidden="true">
+            {questions.map((_, i) => <span key={i} className={cn('h-1 flex-1 rounded-full', i <= step ? 'bg-forest' : 'bg-muted')} />)}
+          </div>
+          <p className="sr-only">{t('matching.stepOf', { current: step + 1, total: 3, defaultValue: 'Question {{current}} of {{total}}' })}</p>
+          <fieldset>
+            <legend className="mb-3 text-[15px] font-medium text-foreground">{question.label}</legend>
+            <div className="grid grid-cols-2 gap-2">
+              {question.options.map((o) => {
+                const on = prefs[question.key] === o;
+                return (
+                  <button
+                    key={o}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setPrefs({ ...prefs, [question.key]: on ? '' : o })}
+                    className={cn(
+                      'min-h-[48px] rounded-2xl border px-3 py-3 text-left text-[14px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest',
+                      on ? 'border-forest bg-forest text-background' : 'border-card-border bg-background text-foreground hover:border-forest/40',
+                    )}
+                  >{o}</button>
+                );
+              })}
+            </div>
+          </fieldset>
+          <div className="mt-4 flex items-center justify-between">
+            {step > 0
+              ? <Button variant="ghost" onClick={() => setStep(step - 1)} className="gap-1.5 px-2 text-muted-foreground"><ArrowLeft className="h-4 w-4" aria-hidden="true" />{t('matching.back', 'Back')}</Button>
+              : <Button variant="ghost" onClick={() => setStep(step + 1)} className="px-2 font-semibold text-muted-foreground">{t('matching.skip', 'Skip')}</Button>}
+            <Button onClick={() => setStep(step + 1)} className="gap-1.5 rounded-full px-5">
+              {step === 2 ? t('matching.see', 'See possible fits') : t('matching.next', 'Next')}<ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          </div>
+        </>
+      ) : (
+        <>
+          <p className="mt-2 text-[13px] leading-5 text-muted-foreground">{t('matching.note', 'Based only on their public profile. Not a clinical recommendation.')}</p>
+          {matches.length ? (
+            <ul className="mt-3 divide-y divide-card-border">
+              {matches.map(({ therapist, reasons }) => (
+                <li key={therapist.id} className="flex items-center justify-between gap-3 py-3">
+                  <span className="min-w-0">
+                    <span className="block text-[15px] font-medium text-foreground">{therapist.public_display_name || therapist.nickname || t('matching.therapist', 'Therapist')}</span>
+                    {reasons[0] && <span className="block truncate text-[13px] text-muted-foreground">{reasons[0]}</span>}
+                  </span>
+                  <Button variant="outline" size="sm" className="shrink-0 rounded-full" onClick={() => onOpen(therapist.id)}>{t('matching.view', 'View')}</Button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-3 text-[14px] text-foreground">{t('matching.none', 'No close fits yet. Browse everyone below.')}</p>
+          )}
+          <Button variant="ghost" onClick={reset} className="mt-2 gap-1.5 px-2 text-forest"><RefreshCw className="h-4 w-4" aria-hidden="true" />{t('matching.again', 'Start again')}</Button>
+        </>
+      )}
+    </section>
+  );
 }
