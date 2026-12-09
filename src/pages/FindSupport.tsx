@@ -3,10 +3,8 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { ExternalLink, Phone, MessageSquare, AlertTriangle, X } from 'lucide-react';
 import { z } from 'zod';
 import { supabase } from '@/integrations/supabase/client';
-import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -15,39 +13,14 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useSmartBack } from '@/hooks/useSmartBack';
 
 import { TherapistDiscoveryPanel, type DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
-import { UKDirectoriesSection } from '@/components/findSupport/UKDirectoriesSection';
+import { CompactDirectories } from '@/components/findSupport/DirectoriesSection';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import HERO from '@/assets/moments/asking-for-help.webp';
 import { TherapistCardShell } from '@/components/findSupport/TherapistCard';
 
 
-const DIRECTORIES = [
-  {
-    name: 'BACP',
-    full: 'British Association for Counselling and Psychotherapy',
-    desc: "The UK's largest professional body for counsellors and psychotherapists.",
-    href: 'https://www.bacp.co.uk/search/Therapists',
-  },
-  {
-    name: 'UKCP',
-    full: 'UK Council for Psychotherapy',
-    desc: 'Find a registered psychotherapist or psychotherapeutic counsellor.',
-    href: 'https://www.psychotherapy.org.uk/find-a-therapist/',
-  },
-  {
-    name: 'BABCP',
-    full: 'British Association for Behavioural and Cognitive Psychotherapies',
-    desc: 'The professional body for CBT therapists in the UK.',
-    href: 'https://cbtregisteruk.com/',
-  },
-  {
-    name: 'HCPC',
-    full: 'Health and Care Professions Council',
-    desc: 'The statutory regulator for clinical and counselling psychologists.',
-    href: 'https://www.hcpc-uk.org/check-the-register/',
-  },
-];
 
 const buildRequestSchema = (t: TFunction) => z.object({
   requester_name: z.string().trim().min(1, t('findSupportPage.requiredField')).max(120),
@@ -60,7 +33,6 @@ const FOREST = 'hsl(var(--forest-soft))';
 const FOREST_DEEP = 'hsl(var(--forest))';
 const SAGE = 'hsl(var(--sage-soft))';
 const CREAM = 'hsl(var(--cream))';
-const SAGE_PALE = 'hsl(var(--sage-pale))';
 const INK = 'hsl(var(--ink))';
 const INK_SOFT = 'hsl(var(--ink-soft))';
 
@@ -247,7 +219,7 @@ export default function FindSupport() {
   const [therapists, setTherapists] = useState<DiscoverableTherapist[]>([]);
   const [loading, setLoading] = useState(true);
   const [requestOpen, setRequestOpen] = useState(false);
-  const [active, setActive] = useState<DiscoverableTherapist | null>(null);
+  const [active] = useState<DiscoverableTherapist | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -268,7 +240,6 @@ export default function FindSupport() {
   }, [t, toast]);
 
   const { user } = useAuth();
-  const { goBack } = useSmartBack('/');
   const navigateTo = useNavigate();
   // One request form everywhere: the therapist's profile request (with intake).
   const openRequest = (t: DiscoverableTherapist) => {
@@ -276,73 +247,24 @@ export default function FindSupport() {
   };
 
   return (
-    <div
-      className="min-h-screen"
-      style={{
-        background: 'hsl(var(--background))',
-        color: INK,
-        fontFamily: "var(--font-sans)",
-      }}
-    >
-      {/* Header */}
-      <header style={{ background: 'hsl(var(--background))' }}>
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2">
-            <TheralinkLogo size="lg" />
-            <span
-              className="font-display text-2xl tracking-tight"
-              style={{ color: FOREST_DEEP }}
-            >
-              Theralink
-            </span>
-          </Link>
-          <button type="button" onClick={() => goBack(user ? '/dashboard' : '/')} className="text-[13px]" style={{ color: FOREST }}>
-            ← {t('findSupportPage.back', 'Back')}
-          </button>
-        </div>
-      </header>
+    <div className="min-h-screen bg-background pb-24 text-foreground">
+      <main className="mx-auto w-full max-w-2xl px-4 pt-4">
+        <PhotoHeader
+          image={HERO}
+          title={t('findSupportPage.titlePlain', 'Find a therapist')}
+          subtitle={t('findSupportPage.subtitlePlain', "You don't have to do this alone.")}
+          back={{ fallback: user ? '/dashboard' : '/', label: t('findSupportPage.back', 'Back') }}
+        />
 
-      <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-12">
-        {/* 1. Hero */}
-        <section className="mb-12 max-w-3xl">
-          <h1
-            className="leading-[1.05] mb-4 tracking-tight"
-            style={{
-              fontFamily: "var(--font-display)",
-              color: FOREST_DEEP,
-              fontSize: 'clamp(40px, 6vw, 60px)',
-            }}
-          >
-            {t('findSupportPage.heroTitlePrefix')} {t('findSupportPage.heroTitleEmphasis')}
-          </h1>
-          <p
-            className="mb-5"
-            style={{
-              color: INK_SOFT,
-              fontSize: 'clamp(17px, 2.2vw, 20px)',
-            }}
-          >
-            {t('findSupportPage.heroSubtitle')}
-          </p>
-          <p className="text-[15px] leading-relaxed max-w-2xl" style={{ color: INK_SOFT }}>
-            {t('findSupportPage.heroBody')}
-          </p>
-          {user && <div className="mt-6 max-w-xl"><ConnectWithCodeCard /></div>}
-        </section>
+        {user && (
+          <section aria-labelledby="code-heading" className="mt-4 rounded-3xl border border-card-border bg-card p-4">
+            <h2 id="code-heading" className="mb-3 font-display text-lg text-foreground">{t('findSupportPage.haveCode', 'Have a code from your therapist?')}</h2>
+            <ConnectWithCodeCard compact />
+          </section>
+        )}
 
-        {/* 2. Therapists on Theralink */}
-        <section className="mb-20">
-          <h2
-            className="mb-6"
-            style={{
-              fontFamily: "var(--font-display)",
-              color: FOREST_DEEP,
-              fontSize: 'clamp(26px, 3.5vw, 32px)',
-            }}
-          >
-            {t('findSupportPage.therapistsOnTheralink')}
-          </h2>
-
+        <section aria-labelledby="on-theralink-heading" className="mt-4">
+          <h2 id="on-theralink-heading" className="mb-3 px-1 font-display text-xl text-foreground">{t('findSupportPage.therapistsOnTheralink')}</h2>
           <TherapistDiscoveryPanel
             therapists={therapists}
             loading={loading}
@@ -350,107 +272,23 @@ export default function FindSupport() {
             inkSoft={INK_SOFT}
             forestDeep={FOREST_DEEP}
             sage={SAGE}
-            cream={CREAM}
+            cream="hsl(var(--card))"
             renderCard={(t) => (
               <TherapistCard key={t.id} t={t} onRequest={openRequest} />
             )}
           />
-
         </section>
 
-        {/* 3. UK directories */}
-        <UKDirectoriesSection
-          forestDeep={FOREST_DEEP}
-          forest={FOREST}
-          sage={SAGE}
-          cream={CREAM}
-          ink={INK}
-          inkSoft={INK_SOFT}
-        />
+        <CompactDirectories />
 
+        <Link to="/get-help" className="mt-6 flex items-center justify-between rounded-2xl border border-destructive/20 bg-destructive/[0.06] px-4 py-3.5 text-[15px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive">
+          {t('findSupportPage.inCrisisShort', 'In crisis right now?')}
+          <span className="font-semibold text-destructive">{t('findSupportPage.getHelpNow', 'Get help now')} ›</span>
+        </Link>
 
-        {/* 4. Crisis */}
-        <section
-          className="rounded-2xl p-6 md:p-8 mb-12"
-          style={{
-            background: SAGE_PALE,
-            border: `1px solid ${SAGE}aa`,
-          }}
-        >
-          <div className="flex items-center gap-2 mb-4">
-            <AlertTriangle className="w-5 h-5" style={{ color: FOREST_DEEP }} />
-            <h2
-              style={{
-                fontFamily: "var(--font-display)",
-                color: FOREST_DEEP,
-                fontSize: 'clamp(22px, 3vw, 26px)',
-              }}
-            >
-              {t('findSupportPage.ifInCrisisNow')}
-            </h2>
-          </div>
-          <ul className="space-y-3">
-            <li className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
-              <div>
-                <p className="font-medium text-[15px]" style={{ color: INK }}>
-                  Samaritans
-                </p>
-                <p className="text-[13px]" style={{ color: INK_SOFT }}>
-                  {t('findSupportPage.free24_7')}
-                </p>
-              </div>
-              <a
-                href="tel:116123"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-[13px] font-medium"
-                style={{ background: FOREST, color: CREAM }}
-              >
-                <Phone className="w-4 h-4" /> {t('findSupportPage.call116123')}
-              </a>
-            </li>
-            <li className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
-              <div>
-                <p className="font-medium text-[15px]" style={{ color: INK }}>
-                  Shout
-                </p>
-                <p className="text-[13px]" style={{ color: INK_SOFT }}>
-                  {t('findSupportPage.free24_7TextSupport')}
-                </p>
-              </div>
-              <a
-                href="sms:85258&body=SHOUT"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-[13px] font-medium"
-                style={{ background: FOREST, color: CREAM }}
-              >
-                <MessageSquare className="w-4 h-4" /> {t('findSupportPage.textShoutTo85258')}
-              </a>
-            </li>
-            <li className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
-              <div>
-                <p className="font-medium text-[15px]" style={{ color: INK }}>
-                  {t('findSupportPage.ifInImmediateDanger')}
-                </p>
-                <p className="text-[13px]" style={{ color: INK_SOFT }}>
-                  {t('findSupportPage.emergencyServices')}
-                </p>
-              </div>
-              <a
-                href="tel:999"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-[13px] font-medium"
-                style={{ background: '#a04040', color: CREAM }}
-              >
-                <Phone className="w-4 h-4" /> {t('findSupportPage.call999')}
-              </a>
-            </li>
-          </ul>
-        </section>
-
-        {/* 5. Footer note */}
-        <footer
-          className="text-center text-[12px] leading-relaxed pb-12 max-w-2xl mx-auto"
-          style={{ color: INK_SOFT }}
-        >
-          {t('findSupportPage.footerDisclaimer')}
-        </footer>
+        <p className="mt-6 text-center text-[12px] text-muted-foreground">
+          {t('findSupportPage.footerShort', 'Directories check their own members. Theralink is not a crisis service.')}
+        </p>
       </main>
 
       <RequestDialog therapist={active} open={requestOpen} onOpenChange={setRequestOpen} />
