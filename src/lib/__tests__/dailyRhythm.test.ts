@@ -24,3 +24,11 @@ describe('mirror insights', () => {
     expect(r.map((i) => i.id)).toEqual(['helps']);
   });
 });
+
+describe('mirror insight wording', () => {
+  it('names a Moment as a Moment, never as the feeling itself', () => {
+    const row = { action_title: 'Overthinking', action_source: 'moment', found_helpful: true };
+    const [insight] = mirrorInsights([], [row, row]);
+    expect(insight.text).toBe('The Overthinking Moment helped you.');
+  });
+});

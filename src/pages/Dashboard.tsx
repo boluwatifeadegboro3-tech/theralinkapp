@@ -1,8 +1,8 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Heart, LifeBuoy, ChevronRight, UserRound } from 'lucide-react';
+import { Heart, ChevronRight } from 'lucide-react';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 
 import { PageErrorBoundary } from '@/components/PageErrorBoundary';
@@ -12,7 +12,8 @@ import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationSt
 import { isPreviewingAsClient } from '@/lib/therapistPreview';
 import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
 import { RightNowDeck } from '@/components/dashboard/premium/RightNowDeck';
-import { LetItOutCard, CheckInPromptCard } from '@/components/dashboard/LetItOutCard';
+import { LetItOutCard } from '@/components/dashboard/LetItOutCard';
+import { InvitationWaitingLink } from '@/components/dashboard/InvitationWaitingLink';
 import { YesterdayStepCheck } from '@/components/dashboard/YesterdayStepCheck';
 import { WelcomeFirstStepCard } from '@/components/dashboard/WelcomeFirstStepCard';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -26,30 +27,20 @@ import { DashboardHeader, DesktopTopBar } from '@/components/dashboard';
 import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
-import { PrivacyNote } from '@/components/common/PrivacyNote';
-import { ResumeActivityCard } from '@/components/dashboard/ResumeActivityCard';
-import { PushPermissionPrompt } from '@/components/dashboard/PushPermissionPrompt';
 import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 
 
 
-import { SectionHeader } from '@/components/dashboard/SectionHeader';
-import { NextVideoCallCard } from '@/components/communication/NextVideoCallCard';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
-import { TherapistNudgeCard } from '@/components/client/TherapistNudgeCard';
+import { FirstWeekCard } from '@/components/dashboard/FirstWeekCard';
 
 import TheraPulseCard from '@/components/dashboard/TheraPulseCard';
 
 
 // WeeklyRecapCard removed — Progress page is the single source.
-import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggestionCard';
 import { useTherapistSuggestions } from '@/hooks/useTherapistSuggestions';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { PendingInvitationsCard } from '@/components/client/PendingInvitationsCard';
-import { ConnectionsCard } from '@/components/dashboard/ConnectionsCard';
-import { MyTherapistCard, NextSessionPill } from '@/components/client';
-import { FromYourTherapistCard } from '@/components/client/FromYourTherapistCard';
 import { AppFooter } from '@/components/layout/AppFooter';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { PageContainer } from '@/components/layout/PageContainer';
@@ -101,7 +92,6 @@ export default function Dashboard() {
   // shell mount an empty, fixed-width `<aside>` whenever the client has no
   // pending therapist suggestions (the common case).
   const { suggestions: therapistSuggestions, loading: therapistSuggestionsLoading } = useTherapistSuggestions(user?.id);
-  const hasSuggestionRail = therapistSuggestionsLoading || therapistSuggestions.length > 0;
   const { hasTherapist, loading: therapistLinkLoading } = useLinkedTherapist();
   const checkIns = dashboardData?.checkIns || [];
   const hasRiskFlag = dashboardData?.hasRiskFlag || false;
@@ -278,8 +268,11 @@ export default function Dashboard() {
 
               {/* Greeting, then the two things anyone carrying something can do right away. */}
               <PageErrorBoundary>
-                <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} loading={dashboardLoading} />
-                <PrivacyNote className="mt-3 px-1" />
+                <HeroGreeting nickname={profile?.nickname || null} />
+              </PageErrorBoundary>
+              {/* Shows only while a therapist's invitation is waiting for an answer. */}
+              <PageErrorBoundary>
+                <div className="mt-4 empty:hidden"><InvitationWaitingLink /></div>
               </PageErrorBoundary>
               <FadeInSection index={0}>
                 <div className="mt-5">
@@ -291,14 +284,6 @@ export default function Dashboard() {
 
               <div className="mt-4 space-y-3 empty:hidden">
                 {/* Push matters for therapist messages and homework, so it's only asked for then. */}
-                {!isTherapistRole && hasTherapist && (
-                  <PageErrorBoundary>
-                    <PushPermissionPrompt />
-                  </PageErrorBoundary>
-                )}
-                <PageErrorBoundary>
-                  <ResumeActivityCard />
-                </PageErrorBoundary>
                 <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
               </div>
 
@@ -306,11 +291,6 @@ export default function Dashboard() {
                 {/* YOUR DAY: the therapist's work first (when connected), then one
                     check-in prompt until it's done, then today's steps. */}
                 <div className="min-w-0 grid gap-5">
-                  {hasTherapist && (
-                    <PageErrorBoundary>
-                      <FromYourTherapistCard />
-                    </PageErrorBoundary>
-                  )}
                   {justJoined && (
                     <WelcomeFirstStepCard
                       nickname={profile?.nickname}
@@ -321,11 +301,6 @@ export default function Dashboard() {
                   <PageErrorBoundary>
                     <YesterdayStepCheck />
                   </PageErrorBoundary>
-                  {!dashboardLoading && !todayCheckedIn && (
-                    <FadeInSection index={1}>
-                      <CheckInPromptCard />
-                    </FadeInSection>
-                  )}
                   <FadeInSection index={2}>
                     <div id="todays-steps" data-tour="focus-today" className="scroll-mt-24">
                       <PageErrorBoundary>
@@ -333,37 +308,32 @@ export default function Dashboard() {
                       </PageErrorBoundary>
                     </div>
                   </FadeInSection>
+                  <PageErrorBoundary>
+                    <FirstWeekCard />
+                  </PageErrorBoundary>
                 </div>
 
                 {/* YOUR CARE, then the feelings grid for later moments. */}
                 <FadeInSection index={3}>
                 <div className="min-w-0 flex flex-col gap-4">
-                  {hasTherapist ? (
-                    <section className="space-y-4" aria-label={tCommon('dashboardPage.yourCare', { ns: 'dashboard', defaultValue: 'Your care' })}>
-                      <NextVideoCallCard />
-                      {hasSuggestionRail && (
-                        <PageErrorBoundary>
-                          <TherapistSuggestionCard />
-                        </PageErrorBoundary>
-                      )}
-                    </section>
-                  ) : null}
-                  <YourSupportSection user={user} />
                   <div className="min-w-0 w-full">
                     <PageErrorBoundary>
                       <RightNowDeck />
                     </PageErrorBoundary>
                   </div>
-                  {!hasTherapist && !therapistLinkLoading && (
+                  {/* The only therapist item on Home: one link. Everything else lives in My therapist. */}
+                  {!therapistLinkLoading && (
                     <Link
-                      to="/find-support"
-                      className="flex items-center gap-3 rounded-2xl border border-card-border bg-card px-4 py-3 text-[14px] text-foreground tactile hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      to={hasTherapist ? '/my-therapist' : '/find-support'}
+                      className="flex min-h-14 items-center gap-3 rounded-2xl border border-card-border bg-card px-4 text-[15px] font-medium text-foreground tactile hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <Heart className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
                       <span className="min-w-0 flex-1">
-                        <span className="block font-medium">{tCommon('dashboardPage.findTherapistTitle', { ns: 'dashboard', defaultValue: 'Want support from a therapist?' })}</span>
-                        <span className="block text-xs text-muted-foreground">{tCommon('dashboardPage.findTherapistHint', { ns: 'dashboard', defaultValue: 'Find a therapist, or connect with yours using their code.' })}</span>
+                        {hasTherapist
+                          ? tCommon('dashboardPage.myTherapistLink', { ns: 'dashboard', defaultValue: 'My therapist' })
+                          : tCommon('dashboardPage.findTherapistLink', { ns: 'dashboard', defaultValue: 'Find a therapist' })}
                       </span>
+                      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                     </Link>
                   )}
                 </div>
@@ -389,91 +359,3 @@ export default function Dashboard() {
   );
 }
 
-const SUPPORT_KEYS = ['session', 'invites', 'connections', 'nudge', 'therapist'] as const;
-type SupportKey = (typeof SUPPORT_KEYS)[number];
-
-/**
- * "Your support" is five independently-fetched cards that each decide for
- * themselves whether they have anything to show. Previously the section
- * header rendered unconditionally, so a user with no therapist relationship
- * at all saw a bare "YOUR SUPPORT" label followed immediately by "EXPLORE"
- * — a labelled section with nothing in it. This waits to hear from every
- * card before deciding, then hides the whole section (header included) if
- * none of them have anything to say.
- */
-function YourSupportSection({ user }: { user: { id: string } | null | undefined }) {
-  const { t: tCommon } = useTranslation('common');
-  const [visible, setVisible] = useState<Partial<Record<SupportKey, boolean>>>({});
-  const reporters = useRef<Partial<Record<SupportKey, (v: boolean) => void>>>({});
-  const reporterFor = useCallback((key: SupportKey) => {
-    if (!reporters.current[key]) {
-      reporters.current[key] = (v: boolean) =>
-        setVisible((prev) => (prev[key] === v ? prev : { ...prev, [key]: v }));
-    }
-    return reporters.current[key]!;
-  }, []);
-
-  // Without an account there's never anything to show here (every card
-  // needs `user`), so skip waiting on reports that will never arrive.
-  const relevantKeys: SupportKey[] = user
-    ? [...SUPPORT_KEYS]
-    : ['session', 'nudge', 'therapist'];
-  const allReported = relevantKeys.every((k) => k in visible);
-  const anyVisible = relevantKeys.some((k) => visible[k]);
-
-  if (!user || (allReported && !anyVisible)) return null;
-
-  // Hoisted out of JSX so the lazy-ref-cache read/write in reporterFor (a
-  // React-documented pattern: https://react.dev/reference/react/useRef#avoiding-recreating-the-ref-contents)
-  // has a single-line call site the lint rule's suppression can target,
-  // instead of being buried inside 5 JSX attribute expressions.
-  // eslint-disable-next-line react-hooks/refs -- lazy ref-cache initialization; the created closure is referentially pure (always closes over the same stable setVisible), matching React's documented exception for this pattern
-  const sessionReporter = reporterFor('session');
-  // eslint-disable-next-line react-hooks/refs -- lazy ref-cache initialization; the created closure is referentially pure (always closes over the same stable setVisible), matching React's documented exception for this pattern
-  const invitesReporter = reporterFor('invites');
-  // eslint-disable-next-line react-hooks/refs -- lazy ref-cache initialization; the created closure is referentially pure (always closes over the same stable setVisible), matching React's documented exception for this pattern
-  const connectionsReporter = reporterFor('connections');
-  // eslint-disable-next-line react-hooks/refs -- lazy ref-cache initialization; the created closure is referentially pure (always closes over the same stable setVisible), matching React's documented exception for this pattern
-  const nudgeReporter = reporterFor('nudge');
-  // eslint-disable-next-line react-hooks/refs -- lazy ref-cache initialization; the created closure is referentially pure (always closes over the same stable setVisible), matching React's documented exception for this pattern
-  const therapistReporter = reporterFor('therapist');
-
-  return (
-    <div>
-      <SectionHeader label={tCommon('dashboardPage.yourSupport', { ns: 'dashboard' })} />
-      {visible.therapist && (
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Link to="/your-support" className="group flex items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm transition-colors hover:border-primary/40">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><LifeBuoy className="h-5 w-5" aria-hidden="true" /></span>
-            <span className="flex-1"><span className="block text-sm font-semibold text-foreground">Your support</span><span className="block text-xs text-muted-foreground">Sessions, invitations and connections</span></span>
-            <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
-          </Link>
-          <Link to="/my-therapist" className="group flex items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm transition-colors hover:border-primary/40">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><UserRound className="h-5 w-5" aria-hidden="true" /></span>
-            <span className="flex-1"><span className="block text-sm font-semibold text-foreground">My therapist</span><span className="block text-xs text-muted-foreground">Messages, work from your therapist, session prep</span></span>
-            <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
-          </Link>
-        </div>
-      )}
-      <div className={visible.therapist ? 'hidden' : 'space-y-3'}>
-        <PageErrorBoundary>
-          <NextSessionPill className="w-full" onVisibilityChange={sessionReporter} />
-        </PageErrorBoundary>
-        {user && (
-          <PageErrorBoundary>
-            <PendingInvitationsCard onVisibilityChange={invitesReporter} />
-            <ConnectionsCard onVisibilityChange={connectionsReporter} />
-          </PageErrorBoundary>
-        )}
-        <PageErrorBoundary>
-          <TherapistNudgeCard onVisibilityChange={nudgeReporter} />
-        </PageErrorBoundary>
-        <PageErrorBoundary>
-          <div data-tour="my-therapist">
-            <MyTherapistCard onVisibilityChange={therapistReporter} />
-          </div>
-        </PageErrorBoundary>
-      </div>
-    </div>
-  );
-}

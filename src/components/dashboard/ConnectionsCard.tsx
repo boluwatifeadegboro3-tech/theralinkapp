@@ -49,7 +49,7 @@ export function ConnectionsCard({
 
   return (
     <motion.div initial={reduceMotion ? false : riseIn.initial} animate={riseIn.animate} transition={riseIn.transition}>
-      <Link to="/connections" className="block">
+      <a href="#requests" onClick={() => { const d = document.getElementById('requests') as HTMLDetailsElement | null; if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }} className="block">
         <Card className="hover:border-primary transition-colors">
           <CardContent className="p-4 flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
@@ -64,7 +64,7 @@ export function ConnectionsCard({
             <ChevronRight className="w-4 h-4 text-muted-foreground" />
           </CardContent>
         </Card>
-      </Link>
+      </a>
     </motion.div>
   );
 }

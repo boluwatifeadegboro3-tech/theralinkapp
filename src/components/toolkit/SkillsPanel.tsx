@@ -1,32 +1,41 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Search } from 'lucide-react';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { SkillCard, SkillPracticeModal } from '@/components/skills';
+import { SkillPracticeModal } from '@/components/skills';
+import { momentImageForPath } from '@/lib/momentImages';
 import { useSkillPractice, type Skill } from '@/hooks/useSkillPractice';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
-import type { TFunction } from 'i18next';
-import { SKILL_CATEGORY_HINT } from '@/lib/toolkitGuidance';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { finishFocusStep } from '@/lib/focusActionPlan';
 
-const CATEGORIES = ['all', 'breathing', 'grounding', 'cognitive', 'behavioral', 'emotional', 'social'] as const;
+/** Practising a skill this many times counts it as learned. */
+const LEARNED_AT = 5;
 
-function categoryLabel(t: TFunction): Record<string, string> {
-  return {
-    all: t('skillsPanel.categories.all'),
-    breathing: t('skillsPanel.categories.breathing'),
-    grounding: t('skillsPanel.categories.grounding'),
-    cognitive: t('skillsPanel.categories.cognitive'),
-    behavioral: t('skillsPanel.categories.behavioral'),
-    emotional: t('skillsPanel.categories.emotional'),
-    social: t('skillsPanel.categories.social'),
-  };
-}
+/** Skills grouped by what they help with, in plain words. */
+const PRACTICE_GROUPS: { id: string; label: string; categories: Skill['category'][] }[] = [
+  { id: 'breathing', label: 'Breathing', categories: ['breathing'] },
+  { id: 'body', label: 'Calming the body', categories: ['grounding'] },
+  { id: 'thoughts', label: 'Thoughts', categories: ['cognitive'] },
+  { id: 'feelings', label: 'Feelings and everyday habits', categories: ['emotional', 'behavioral'] },
+  { id: 'people', label: 'People', categories: ['social'] },
+];
+
+/** Calm photos (the same set the Moments use), picked per group so tiles vary. */
+const GROUP_IMAGES: Record<string, string[]> = {
+  breathing: ['/moments/racing-heart', '/moments/panicky', '/moments/spiralling'],
+  grounding: ['/moments/ground', '/moments/sensory-overload'],
+  cognitive: ['/moments/overthinking', '/moments/self-doubt', '/moments/dreading'],
+  emotional: ['/moments/low', '/moments/tearful', '/moments/lonely'],
+  behavioral: ['/moments/restless', '/moments/feeling-stuck'],
+  social: ['/moments/saying-no', '/moments/asking-for-help'],
+};
+const imageFor = (category: string, index: number) => {
+  const list = GROUP_IMAGES[category] ?? GROUP_IMAGES.breathing;
+  return momentImageForPath(list[index % list.length]);
+};
+
 
 /**
  * The "practise again" half of the Toolkit: repeatable skills you build up
@@ -35,19 +44,12 @@ function categoryLabel(t: TFunction): Record<string, string> {
 export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }: { initialSearch?: string; openSkillId?: string | null; onOpened?: () => void } = {}) {
   const { t, i18n } = useTranslation('skills');
   const { user } = useAuth();
-  const { skills, isLoading, logPractice, getSkillPracticeCount, getSkillConfidence } = useSkillPractice();
+  const { skills, isLoading, logPractice, getSkillPracticeCount } = useSkillPractice();
   const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
-  const [search, setSearch] = useState(initialSearch);
   const navigate = useNavigate();
   const [params] = useSearchParams();
   // Opened from Today's Focus: finishing the practice counts the step done.
   const focusStepId = params.get('from') === 'right_now' ? params.get('step') : null;
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- seeds editable search state from a prop whenever it changes; search is otherwise freely user-edited, not purely derivable
-    if (initialSearch) setSearch(initialSearch);
-  }, [initialSearch]);
-  const [category, setCategory] = useState<string>('all');
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -63,12 +65,6 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
     onOpened?.();
   }, [openSkillId, skills, onOpened]);
 
-  const filtered = skills.filter((skill) => {
-    const query = search.trim().toLowerCase();
-    const matchesSearch =
-      !query || skill.name.toLowerCase().includes(query) || skill.description.toLowerCase().includes(query);
-    return matchesSearch && (category === 'all' || skill.category === category);
-  });
 
   const handleComplete = async (data: { skillId: string; durationSeconds: number; notes?: string; confidenceRating?: number }) => {
     await logPractice(data);
@@ -84,79 +80,79 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
     });
   };
 
+  const open = (skill: Skill) => {
+    setSelectedSkill(skill);
+    setIsModalOpen(true);
+  };
+  const progress = (id: string) => {
+    const n = getSkillPracticeCount(id);
+    if (n >= LEARNED_AT) return t('skillsPanel.learned', 'Learned');
+    if (n > 0) return t('skillsPanel.progressOf', { count: n, total: LEARNED_AT, defaultValue: '{{count}} of {{total}}' });
+    return null;
+  };
+  // One skill to start with: something already begun, otherwise the first not yet tried.
+  const suggestion = skills.find((s) => { const n = getSkillPracticeCount(s.id); return n > 0 && n < LEARNED_AT; })
+    ?? skills.find((s) => getSkillPracticeCount(s.id) === 0) ?? null;
+
+  const tile = (skill: Skill, index: number) => {
+    const img = imageFor(skill.category, index);
+    const p = progress(skill.id);
+    return (
+      <button
+        key={skill.id}
+        type="button"
+        onClick={() => open(skill)}
+        className="tap group relative flex h-[150px] min-w-0 flex-col justify-end overflow-hidden rounded-2xl border border-card-border bg-card text-left shadow-soft transition-shadow hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        {img && <img src={img} alt="" width={400} height={300} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />}
+        <span className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/25 to-transparent" aria-hidden="true" />
+        {p && <span className="absolute left-3 top-3 rounded-lg bg-card px-2 py-0.5 text-[11px] font-semibold text-forest">{p}</span>}
+        <span className="relative p-3">
+          <span className="block font-display text-[17px] leading-tight text-background">{skill.name}</span>
+          <span className="mt-0.5 block text-[12px] text-background/85">{t('skillsPanel.minutes', { count: skill.duration_minutes, defaultValue: '{{count}} min' })}</span>
+        </span>
+      </button>
+    );
+  };
+
   return (
-    <div>
-      <div className="mb-4 flex justify-end empty:hidden">
-      </div>
-
-      <div className="relative mb-3">
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
-          placeholder={t('skillsPanel.searchPlaceholder')}
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          className="pl-9"
-          aria-label={t('skillsPanel.searchAriaLabel')}
-        />
-      </div>
-
-      <div className="mb-5 flex flex-wrap gap-2">
-        {CATEGORIES.map((item) => (
-          <Button
-            key={item}
-            size="sm"
-            variant={category === item ? 'default' : 'outline'}
-            onClick={() => setCategory(item)}
-          >
-            {categoryLabel(t)[item]}
-          </Button>
-        ))}
-      </div>
+    <div className="space-y-8">
+      {suggestion && (
+        <button
+          type="button"
+          onClick={() => open(suggestion)}
+          className="tap relative flex h-[190px] w-full flex-col justify-end overflow-hidden rounded-3xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {imageFor(suggestion.category, 0) && <img src={imageFor(suggestion.category, 0)} alt="" width={800} height={400} className="absolute inset-0 h-full w-full object-cover" />}
+          <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/30 to-transparent" aria-hidden="true" />
+          <span className="relative flex items-end justify-between gap-3 p-5">
+            <span className="min-w-0">
+              <span className="block text-[13px] font-semibold text-background/85">{t('skillsPanel.practiseToday', 'Practise today')}</span>
+              <span className="block font-display text-[24px] leading-tight text-background">{suggestion.name}</span>
+              <span className="block text-[13px] text-background/85">{t('skillsPanel.minutes', { count: suggestion.duration_minutes, defaultValue: '{{count}} min' })}</span>
+            </span>
+            <span className="shrink-0 rounded-2xl bg-card px-4 py-2.5 text-[14px] font-semibold text-forest">{t('skillsPanel.start', 'Start')}</span>
+          </span>
+        </button>
+      )}
 
       {isLoading ? (
-        <div className="grid gap-4 md:grid-cols-2">
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="h-40 animate-pulse rounded-xl bg-muted" />
-          ))}
-        </div>
-      ) : filtered.length === 0 ? (
-        <div className="py-12 text-center">
-          <p className="text-muted-foreground">{t('skillsPanel.noMatch')}</p>
-          {search && (
-            <Button variant="ghost" size="sm" className="mt-2" onClick={() => setSearch('')}>
-              {t('skillsPanel.clearSearch')}
-            </Button>
-          )}
+        <div className="grid grid-cols-2 gap-2.5">
+          {[0, 1, 2, 3].map((i) => <div key={i} className="h-[150px] animate-pulse rounded-2xl bg-muted" />)}
         </div>
       ) : (
-        <div className="space-y-8">
-          {CATEGORIES.filter((c) => c !== 'all').map((cat) => {
-            const group = filtered.filter((skill) => skill.category === cat);
-            if (group.length === 0) return null;
-            return (
-              <section key={cat} aria-labelledby={`skills-${cat}`}>
-                <div className="mb-3 border-b border-border/60 pb-2">
-                  <h3 id={`skills-${cat}`} className="text-base font-semibold text-foreground">{categoryLabel(t)[cat]} <span className="ml-1 text-xs font-normal tabular-nums text-muted-foreground">{group.length}</span></h3>
-                  {(i18n.language ?? 'en').startsWith('en') && SKILL_CATEGORY_HINT[cat] && <p className="mt-0.5 text-sm text-muted-foreground">{SKILL_CATEGORY_HINT[cat]}.</p>}
-                </div>
-                <div className="grid gap-4">
-                  {group.map((skill) => (
-                  <SkillCard
-                    key={skill.id}
-                    skill={skill}
-                    practiceCount={getSkillPracticeCount(skill.id)}
-                    confidence={getSkillConfidence(skill.id)}
-                    onPractice={(item) => {
-                      setSelectedSkill(item);
-                      setIsModalOpen(true);
-                    }}
-                  />
-                  ))}
-                </div>
-              </section>
-            );
-          })}
-        </div>
+        PRACTICE_GROUPS.map((group) => {
+          const list = skills.filter((s) => group.categories.includes(s.category));
+          if (list.length === 0) return null;
+          return (
+            <section key={group.id} aria-labelledby={`skills-${group.id}`}>
+              <h3 id={`skills-${group.id}`} className="font-display text-[22px] leading-tight text-foreground">{t(`skillsPanel.groups.${group.id}`, group.label)}</h3>
+              <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+                {list.map((skill, i) => tile(skill, i))}
+              </div>
+            </section>
+          );
+        })
       )}
 
       <SkillPracticeModal

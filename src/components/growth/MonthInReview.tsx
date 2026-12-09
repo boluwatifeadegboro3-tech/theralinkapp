@@ -310,6 +310,7 @@ function MonthCard({ stats, delta, t, showTags, showCta, rounded = 'all' }: Mont
 
       <h3 className="font-display mt-4 max-w-[23em] text-[22px] leading-snug">{stats.direction}</h3>
 
+      {stats.wellbeingScore != null && (<>
       <div className="mt-6">
         {/* The number sits on its own line, in a line box tall enough for the
             serif digits' full descent — stacking the delta/label below (not
@@ -330,13 +331,14 @@ function MonthCard({ stats, delta, t, showTags, showCta, rounded = 'all' }: Mont
           )}
         </div>
       </div>
-      <p className="mt-3 max-w-[22em] text-[10.5px] leading-relaxed" style={{ color: '#8ba598' }}>ⓘ {t('progress.monthInReview.scoreInfo')} {t('wellbeingBand.legend100')}</p>
+      <p className="mt-3 max-w-[22em] text-[11px] leading-relaxed" style={{ color: '#8ba598' }}>{t('progress.monthInReview.scoreInfoShort', 'Out of 100, from your mood, sleep, energy and stress ratings.')}</p>
+      </>)}
 
       <div className="mt-4 border-t" style={{ borderColor: 'rgba(255,255,255,0.14)' }}>
         <StatRow label={t('progress.monthInReview.checkIns')} value={String(stats.checkIns)} />
         <StatRow label={t('progress.monthInReview.daysWithEntry', 'Days you checked in')} value={t('progress.monthInReview.ofDays', '{{count}} of {{total}}', { count: stats.activeDays, total: stats.daysInMonth })} />
-        <StatRow label={t('progress.monthInReview.steadierDays')} value={String(stats.steadierDays)} />
-        <StatRow label={t('progress.monthInReview.harderDays')} value={String(stats.harderDays)} />
+        <StatRow label={t('progress.monthInReview.goodDays', 'Good days (mood 7 or more)')} value={String(stats.steadierDays)} />
+        <StatRow label={t('progress.monthInReview.hardDays', 'Hard days (mood 4 or less)')} value={String(stats.harderDays)} />
       </div>
 
       {showTags && stats.topTags.length > 0 && (

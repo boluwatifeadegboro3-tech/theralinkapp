@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Ear, ListChecks, Wind } from 'lucide-react';
+import { Check, Ear, ListChecks, Wind } from 'lucide-react';
 import type { TheraMode } from '@/hooks/useSupportChat';
 
 const MODES: { id: TheraMode; icon: typeof Ear; labelKey: string; label: string; hintKey: string; hint: string }[] = [
@@ -9,9 +9,9 @@ const MODES: { id: TheraMode; icon: typeof Ear; labelKey: string; label: string;
 ];
 
 const CHOSEN: Record<TheraMode, string> = {
-  listen: "Got it. I'll just listen. Type whatever's on your mind below. Tap again to undo.",
-  sort: "Got it. We'll sort it out together. Tell me what's going on below. Tap again to undo.",
-  calm: "Got it. We'll calm things down first. Tell me how you're feeling below. Tap again to undo.",
+  listen: "I'll just listen. Type below when you're ready.",
+  sort: "We'll sort it out together. Type below when you're ready.",
+  calm: "We'll calm things down first. Type below when you're ready.",
 };
 
 /**
@@ -26,8 +26,8 @@ export function TheraModePicker({ value, onChange, disabled }: { value: TheraMod
       <legend className="mb-3 font-display text-lg text-foreground">
         {t('support:modes.question', 'How would you like me to help?')}
       </legend>
-      <div className="grid gap-2.5 sm:grid-cols-3">
-        {MODES.map(({ id, icon: Icon, labelKey, label, hintKey, hint }) => {
+      <div className="overflow-hidden rounded-2xl border border-border bg-card">
+        {MODES.map(({ id, icon: Icon, labelKey, label, hintKey, hint }, i) => {
           const selected = value === id;
           return (
             <button
@@ -36,21 +36,26 @@ export function TheraModePicker({ value, onChange, disabled }: { value: TheraMod
               aria-pressed={selected}
               disabled={disabled}
               onClick={() => onChange(selected ? null : id)}
-              className={`flex min-h-16 flex-col items-start gap-1 rounded-2xl border px-4 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 ${selected ? 'border-forest bg-sage-pale' : 'border-border bg-card hover:border-forest/40'}`}
+              className={`flex min-h-[68px] w-full items-center gap-3 px-4 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:opacity-50 ${i > 0 ? 'border-t border-border/70' : ''} ${selected ? 'bg-sage-pale' : 'hover:bg-muted/60'}`}
             >
-              <span className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                <Icon className="h-4 w-4 text-forest" aria-hidden="true" />
-                {t(labelKey, label)}
+              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${selected ? 'bg-forest text-cream' : 'bg-sage-pale text-forest'}`}>
+                <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
-              <span className="text-xs leading-5 text-muted-foreground">{t(hintKey, hint)}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15px] font-semibold text-foreground">{t(labelKey, label)}</span>
+                <span className="block text-[13px] leading-snug text-muted-foreground">{t(hintKey, hint)}</span>
+              </span>
+              <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${selected ? 'border-forest bg-forest' : 'border-border'}`} aria-hidden="true">
+                {selected && <Check className="h-3 w-3 text-cream" strokeWidth={3} />}
+              </span>
             </button>
           );
         })}
       </div>
-      <p className="mt-3 text-[13px] text-muted-foreground" aria-live="polite">
+      <p className="mt-2.5 px-1 text-[13px] text-muted-foreground" aria-live="polite">
         {value
-          ? t(`support:modes.chosen.${value}`, CHOSEN[value])
-          : t('support:modes.howItWorks', 'Pick one, then type below. It changes how I reply. Or just start typing, and I will follow your lead.')}
+          ? t(`support:modes.chosenShort.${value}`, CHOSEN[value])
+          : t('support:modes.optional', 'Optional. You can also just start typing.')}
       </p>
     </fieldset>
   );

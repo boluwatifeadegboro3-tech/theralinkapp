@@ -25,7 +25,7 @@ const TherapistDiscoverabilityNudgeEmail = ({ therapistFirstName }: Props) => (
           takes a moment, and you stay in full control of what's shown.
         </Text>
         <Section style={{ margin: '24px 0' }}>
-          <Button href="https://theralinkapp.me/settings?section=discoverability" style={button}>
+          <Button href="https://theralinkapp.me/therapist?view=profile" style={button}>
             Turn on discoverability
           </Button>
         </Section>

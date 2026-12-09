@@ -562,15 +562,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       {/* Header: theme + compassionate opener */}
       <div data-tour="focus-today-head" className="flex items-start justify-between gap-3 mb-4">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-sage">
-            {t('todaysFocus.path.eyebrow')}
-          </p>
-          <h3 className="mt-2 font-display text-[26px] md:text-[30px] leading-tight tracking-tight text-foreground">
-            {t('todaysFocus.path.conceptTitle', 'Small steps for today')}
+          <h3 className="font-display text-[24px] md:text-[28px] leading-tight tracking-tight text-foreground">
+            {t('todaysFocus.path.titleShort', "Today's focus")}
           </h3>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {t('todaysFocus.path.conceptSubtitle', 'Chosen around what you told us you are carrying.')}
-          </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap justify-end">
           {generating && <BrandLoader className="h-3.5 w-3.5 text-muted-foreground" />}
@@ -579,7 +573,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
             onClick={() => navigate('/focus/steps')}
             className="whitespace-nowrap text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
-            {t('todaysFocus.path.manageTodaysFocus')}
+            {t('todaysFocus.path.edit', 'Edit')}
           </button>
         </div>
       </div>

@@ -102,9 +102,10 @@ Deno.serve(async (req) => {
 
     // Determine recipient role to pick the correct landing route
     const isRecipientTherapist = recipientId === tc.therapist_user_id
+    // Open the exact conversation, not just the app.
     const url = isRecipientTherapist
-      ? 'https://theralinkapp.me/therapist'
-      : 'https://theralinkapp.me/my-therapist'
+      ? `https://theralinkapp.me/therapist?chat=${encodeURIComponent(msg.therapist_client_id)}`
+      : `https://theralinkapp.me/my-therapist?connection=${encodeURIComponent(msg.therapist_client_id)}&chat=1`
 
     try {
       const { error: invokeError } = await invokeAppEmail({

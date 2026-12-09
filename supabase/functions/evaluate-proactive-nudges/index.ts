@@ -57,7 +57,7 @@ function evaluate(p: Profile): NudgePayload | null {
       rule: "anxiety_spike",
       title: "Anxiety's been louder this week",
       body: "A 2-minute grounding skill can take some edge off.",
-      route: "/skills",
+      route: "/toolkit?view=skills",
       reason: `Anxiety tags: ${recent} this week vs ${older} last week.`,
     };
   }
@@ -73,7 +73,7 @@ function evaluate(p: Profile): NudgePayload | null {
       rule: "unused_strategy",
       title: "That skill helped before — try it again?",
       body: `You haven't used ${s.key.replace(/_/g, " ")} in a while. Worth revisiting.`,
-      route: s.kind === "skill" ? `/skills/${s.key}` : "/skills",
+      route: "/toolkit?view=skills",
       reason: `Mood avg ${p.avg_mood_30d.toFixed(1)}, last used ${s.last_used.slice(0, 10)}.`,
     };
   }

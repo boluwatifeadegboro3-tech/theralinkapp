@@ -15,7 +15,7 @@ export function MirrorCard() {
       const since = new Date(Date.now() - 60 * 86_400_000).toISOString();
       const [c, a] = await Promise.all([
         supabase.from('check_ins').select('created_at, stress_int, mood_int').eq('user_id', user!.id).gte('created_at', since).limit(600),
-        supabase.from('action_completions').select('action_title, found_helpful').eq('user_id', user!.id).gte('completed_at', since).limit(600),
+        supabase.from('action_completions').select('action_title, action_source, found_helpful').eq('user_id', user!.id).gte('completed_at', since).limit(600),
       ]);
       return mirrorInsights(c.data ?? [], a.data ?? []);
     },
@@ -25,7 +25,7 @@ export function MirrorCard() {
     <section className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
       <CardHeader icon={Eye} title="What we've noticed" />
       {data.length === 0 ? (
-        <p className="mt-3 text-sm leading-6 text-muted-foreground">Patterns show here once there are enough check-ins and "did this help?" answers. Nothing is guessed.</p>
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">Shows once you have more check-ins and "did this help?" answers.</p>
       ) : (
         <ul className="mt-4 space-y-3">
           {data.map((i) => (

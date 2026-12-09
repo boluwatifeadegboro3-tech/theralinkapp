@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ComposedChart, Area, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, ReferenceDot } from 'recharts';
+import { ComposedChart, Area, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, ReferenceDot, ReferenceLine } from 'recharts';
 import { format } from '@/lib/dateFormat';
 import type { DayPoint } from '@/hooks/useProgressStory';
 
@@ -22,9 +22,16 @@ const GAP_BREAK_DAYS = 3;
 export function MoodTrendChart({ daily, sessionDates = [] }: { daily: DayPoint[]; sessionDates?: string[] }) {
   const { t } = useTranslation('dashboard');
 
+  // Start the chart at the first day with a rating (keeping at least a week
+  // visible), so a few recent check-ins aren't squashed into one corner.
+  const shown = useMemo(() => {
+    const first = daily.findIndex((d) => d.value != null);
+    if (first < 0) return daily;
+    return daily.slice(Math.max(0, Math.min(first, daily.length - 7)));
+  }, [daily]);
   const points = useMemo(
-    () => daily.map((d) => ({ date: d.date, label: format(new Date(`${d.date}T00:00:00`), 'MMM d'), mood: d.value == null ? null : Math.round(d.value * 10) / 10 })),
-    [daily],
+    () => shown.map((d) => ({ date: d.date, label: format(new Date(`${d.date}T00:00:00`), 'MMM d'), mood: d.value == null ? null : Math.round(d.value * 10) / 10 })),
+    [shown],
   );
   const sessionDateSet = useMemo(() => new Set(sessionDates), [sessionDates]);
   const sessionMarkers = useMemo(
@@ -61,7 +68,7 @@ export function MoodTrendChart({ daily, sessionDates = [] }: { daily: DayPoint[]
     return { pointsWithSegments: withSegments, segmentKeys: keys };
   }, [points]);
 
-  const tickInterval = Math.max(0, Math.ceil(points.length / 6) - 1);
+  const tickInterval = Math.max(0, Math.ceil(points.length / 5) - 1);
 
   if (logged.length < 2) {
     return (
@@ -72,25 +79,12 @@ export function MoodTrendChart({ daily, sessionDates = [] }: { daily: DayPoint[]
   }
 
   const avg = Math.round((logged.reduce((a, b) => a + b, 0) / logged.length) * 10) / 10;
-  const stats = [
-    { label: 'Average', value: avg },
-    { label: 'Highest', value: Math.max(...logged) },
-    { label: 'Lowest', value: Math.min(...logged) },
-  ];
 
   return (
     <div>
-      <div className="mb-4 grid grid-cols-3 gap-2">
-        {stats.map((s) => (
-          <div key={s.label} className="rounded-xl bg-muted/50 px-3 py-2.5">
-            <p className="text-[11px] text-muted-foreground">{s.label}</p>
-            <p className="font-display text-lg leading-tight text-foreground">{s.value}<span className="text-xs text-muted-foreground"> /10</span></p>
-          </div>
-        ))}
-      </div>
       <div className="h-48">
         <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={pointsWithSegments} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
+          <ComposedChart data={pointsWithSegments} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
             <defs>
               <linearGradient id="moodFill" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={0.25} />
@@ -98,8 +92,9 @@ export function MoodTrendChart({ daily, sessionDates = [] }: { daily: DayPoint[]
               </linearGradient>
             </defs>
             <CartesianGrid vertical={false} stroke="hsl(var(--border))" strokeDasharray="3 3" />
-            <XAxis dataKey="date" tickFormatter={(d: string) => format(new Date(`${d}T00:00:00`), 'MMM d')} tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} interval={tickInterval} minTickGap={24} />
-            <YAxis domain={[1, 10]} ticks={[1, 5, 10]} tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} width={24} />
+            <XAxis dataKey="date" tickFormatter={(d: string) => format(new Date(`${d}T00:00:00`), 'MMM d')} tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} interval={tickInterval} minTickGap={16} padding={{ left: 8, right: 8 }} />
+            <YAxis domain={[0, 10]} ticks={[0, 5, 10]} tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} width={24} />
+            <ReferenceLine y={avg} stroke="hsl(var(--muted-foreground))" strokeDasharray="4 4" strokeOpacity={0.6} />
             <Tooltip
               cursor={{ stroke: 'hsl(var(--border))' }}
               content={({ active, payload }) => {
@@ -146,12 +141,16 @@ export function MoodTrendChart({ daily, sessionDates = [] }: { daily: DayPoint[]
           </ComposedChart>
         </ResponsiveContainer>
       </div>
-      {sessionMarkers.length > 0 && (
-        <p className="mt-2 flex items-center gap-1.5 text-[11px] text-muted-foreground">
-          <span className="inline-block h-2.5 w-2.5 rounded-full border-2 border-primary" aria-hidden="true" />
-          {t('growthPage.moodTrend.sessionDay')}
-        </p>
-      )}
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-muted-foreground">
+        <span className="flex items-center gap-1.5"><span className="inline-block h-2 w-2 rounded-full bg-primary" aria-hidden="true" />{t('growthPage.moodTrend.dotLegend', 'A day you checked in')}</span>
+        <span className="flex items-center gap-1.5"><span className="inline-block w-4 border-t-2 border-dashed border-muted-foreground/60" aria-hidden="true" />{t('growthPage.moodTrend.avgLegend', { avg, defaultValue: 'Your average ({{avg}})' })}</span>
+        {sessionMarkers.length > 0 && (
+          <span className="flex items-center gap-1.5">
+            <span className="inline-block h-2.5 w-2.5 rounded-full border-2 border-primary" aria-hidden="true" />
+            {t('growthPage.moodTrend.sessionDay')}
+          </span>
+        )}
+      </div>
     </div>
   );
 }

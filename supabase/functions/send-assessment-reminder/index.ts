@@ -211,7 +211,7 @@ serve(async (req) => {
               body: "Time for your bi-weekly check-in. Track your progress.",
               icon: "/favicon.ico",
               tag: "assessment-reminder",
-              url: "/assessments",
+              url: "/assessment",
             },
             vapidSubject,
             publicKeyRaw,

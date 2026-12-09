@@ -35,7 +35,7 @@ const WeeklyRecapEmail = ({
   insight = null,
   wellbeingScore = null,
   previousWellbeingScore = null,
-  appUrl = 'https://theralinkapp.me/dashboard',
+  appUrl = 'https://theralinkapp.me/progress',
 }: WeeklyRecapProps) => {
   const delta =
     wellbeingScore != null && previousWellbeingScore != null

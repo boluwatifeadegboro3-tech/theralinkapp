@@ -1,17 +1,15 @@
 import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState, useCallback } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Clock, Check, X, UserRound, History as HistoryIcon, MessageCircle, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { usePageMeta } from '@/hooks/usePageMeta';
 import { ChatDrawer } from '@/components/communication/ChatDrawer';
 import { EmptyState } from '@/components/common/EmptyState';
 
@@ -57,14 +55,24 @@ interface HistoryRow {
 
 const nameOf = (therapist?: Therapist, fallback = 'Therapist') => therapist?.public_display_name || therapist?.nickname || fallback;
 
+/** Connections now live inside My therapist; old links land on its Requests section. */
 export default function Connections() {
+  const [params] = useSearchParams();
+  const tab = params.get('tab');
+  return <Navigate to={`/my-therapist${tab ? `?requests=${encodeURIComponent(tab)}` : ''}#requests`} replace />;
+}
+
+/**
+ * Requests you've sent, invitations from therapists, past connections and
+ * history, shown inside My therapist.
+ */
+export function ConnectionsPanel() {
   const { t } = useTranslation('therapist');
-  usePageMeta({ title: t('connectionsPage.metaTitle'), description: t('connectionsPage.metaDescription') });
   const navigate = useNavigate();
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
   const { user, loading: authLoading } = useAuth();
   const { toast } = useToast();
-  const [tab, setTab] = useState(params.get('tab') || 'pending');
+  const [tab, setTab] = useState(params.get('requests') || 'pending');
   const [loading, setLoading] = useState(true);
   const [outgoing, setOutgoing] = useState<OutgoingReq[]>([]);
   const [incoming, setIncoming] = useState<IncomingInvite[]>([]);
@@ -221,19 +229,12 @@ export default function Connections() {
   const pendingCount = outgoing.length + incoming.length;
 
   return (
-    <div className="min-h-screen bg-background pb-24">
-      <header className="sticky top-0 z-30 bg-background/95 backdrop-blur border-b border-border">
-        <div className="max-w-3xl mx-auto px-4 h-14 flex items-center gap-3">
-          <SmartBackButton label="" size="icon" ariaLabel="Back" iconClassName="h-5 w-5" />
-          <h1 className="text-lg font-semibold">{t('connectionsPage.title')}</h1>
-        </div>
-      </header>
-
-      <main className="max-w-3xl mx-auto px-4 pt-3 pb-6">
-        <Tabs value={tab} onValueChange={(v) => { setTab(v); setParams({ tab: v }); }}>
-          <TabsList className="grid grid-cols-2 sm:grid-cols-4 w-full h-auto">
+    <div>
+      <div>
+        <Tabs value={tab} onValueChange={setTab}>
+          <TabsList className="grid w-full grid-cols-4 h-11 rounded-xl p-1 [&>button]:min-w-0 [&>button]:px-1 [&>button]:text-[13px] [&>button]:rounded-lg">
             <TabsTrigger value="pending">
-              {t('connectionsPage.pending')} {pendingCount > 0 && <Badge className="ml-2" variant="secondary">{pendingCount}</Badge>}
+              {t('connectionsPage.pending')} {pendingCount > 0 && <Badge className="ml-1 h-5 px-1.5 text-[11px]" variant="secondary">{pendingCount}</Badge>}
             </TabsTrigger>
             <TabsTrigger value="connected">{t('connectionsPage.connected')}</TabsTrigger>
             <TabsTrigger value="declined">{t('connectionsPage.declined')}</TabsTrigger>
@@ -378,7 +379,7 @@ export default function Connections() {
             )}
           </TabsContent>
         </Tabs>
-      </main>
+      </div>
 
       <ChatDrawer
         open={!!chatTarget}

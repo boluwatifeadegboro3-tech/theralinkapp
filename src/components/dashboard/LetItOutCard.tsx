@@ -19,9 +19,6 @@ export function LetItOutCard() {
       <h2 id="let-it-out-heading" className="font-display text-[22px] leading-tight text-foreground">
         {t('dashboardPage.letItOut.title', 'Carrying something?')}
       </h2>
-      <p className="mt-1 text-[14px] text-muted-foreground">
-        {t('dashboardPage.letItOut.bodyShort', 'Let it out, or settle your body first.')}
-      </p>
       <div className="mt-4 grid grid-cols-3 gap-2">
         <Link
           to="/thera"

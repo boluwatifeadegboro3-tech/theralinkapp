@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -8,14 +8,13 @@ import { CardHeader } from '@/components/growth/CardHeader';
 import { BrandLoader } from '@/components/BrandLoader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
-import { NextSessionPill } from '@/components/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useProgressStory, type StoryRange, type DayPoint, type ChangeItem } from '@/hooks/useProgressStory';
+import { useProgressStory, type StoryRange, type DayPoint, type ChangeItem, type JourneyItem } from '@/hooks/useProgressStory';
 import { EmptyProgressState } from '@/components/growth/EmptyProgressState';
 import { MoodTrendChart } from '@/components/growth/MoodTrendChart';
 import { MonthInReview } from '@/components/growth/MonthInReview';
 import { LookBackLinks } from '@/components/growth/LookBackLinks';
-import { summaryReady, lifeReady, fromOwnWords } from '@/lib/lifeEvidence';
+import { lifeReady, fromOwnWords } from '@/lib/lifeEvidence';
 import { InsightTabs } from '@/components/growth/InsightSections';
 import { ShareWithTherapistCard } from '@/components/growth/ShareWithTherapistCard';
 import { AssessmentProgressCard, HowYouCopeCard, PrintSummaryButton } from '@/components/growth/ProgressExtras';
@@ -26,7 +25,6 @@ import { bandFor100, bandLabel, bandLegend100, bandStyle, type WellbeingBand } f
 import { Button } from '@/components/ui/button';
 import { TabsContent } from '@/components/ui/tabs';
 import { ProgressTabs, PROGRESS_TABS, type ProgressTab } from '@/components/growth/ProgressTabs';
-import { WellbeingStory } from '@/components/growth/WellbeingStory';
 import { MirrorCard } from '@/components/growth/MirrorCard';
 
 const getRanges = (t: TFunction): { value: StoryRange; label: string }[] => [
@@ -84,27 +82,6 @@ function ScoreRing({ score, band }: { score: number | null; band: WellbeingBand 
   );
 }
 
-
-function FocusChip() {
-  const { t } = useTranslation('dashboard');
-  const { data: goal, isLoading } = useActiveGoal();
-  if (isLoading) return null;
-
-  // No pill when there's no active goal — the goal card below already
-  // covers this state on its own, once; a second "set a focus" button up
-  // here just repeats it.
-  if (!goal) return null;
-
-  const dayNumber = Math.max(1, daysBetween(goal.started_on, new Date().toISOString().slice(0, 10)) + 1);
-  return (
-    <span
-      title={goal.statement}
-      className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/[0.03] px-3 py-1.5 text-xs font-semibold text-primary"
-    >
-      <Target className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />{t('focusGoal.active.dayOf', { day: dayNumber, total: goal.timeframe_days })}
-    </span>
-  );
-}
 
 /**
  * The page's one goal-tied block. With an active goal, it's a condensed
@@ -187,138 +164,172 @@ function GoalProgressSection() {
  * card so the page opens on one strong "how am I doing" read rather than a
  * stack of small facts.
  */
-const fmtDay = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+const fmtShort = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 
-/** Plain-sentence detail for the chosen period, built only from days that
- * actually have a mood value. Each line is hidden when the data can't back it. */
-function PeriodDetail({ daily, rangeLabel }: { daily: DayPoint[]; rangeLabel: string }) {
-  const rated = daily.filter((d) => d.value != null) as (DayPoint & { value: number })[];
-  if (rated.length < 2) {
-    return <p className="mt-4 text-sm text-muted-foreground">A fuller summary appears after a few more days with a mood rating. Nothing is guessed.</p>;
-  }
-  const avg = rated.reduce((a, d) => a + d.value, 0) / rated.length;
-  const best = rated.reduce((a, d) => (d.value > a.value ? d : a));
-  const hardest = rated.reduce((a, d) => (d.value < a.value ? d : a));
-  const lines: string[] = [
-    `Across ${rangeLabel.toLowerCase()}, you rated your mood on ${rated.length} ${rated.length === 1 ? 'day' : 'days'}, averaging ${avg.toFixed(1)} out of 10.`,
-  ];
-  if (best.value !== hardest.value) {
-    lines.push(`Your brightest day was ${fmtDay(best.date)} (${best.value}/10) and your hardest was ${fmtDay(hardest.date)} (${hardest.value}/10).`);
-  } else {
-    lines.push(`Your mood held at ${best.value}/10 on every day you rated it.`);
-  }
-  if (rated.length >= 6) {
-    const half = Math.floor(rated.length / 2);
-    const a = rated.slice(0, half).reduce((x, d) => x + d.value, 0) / half;
-    const b = rated.slice(half).reduce((x, d) => x + d.value, 0) / (rated.length - half);
-    const diff = b - a;
-    lines.push(Math.abs(diff) < 0.5
-      ? 'Your mood was about the same in the second half of this period as the first.'
-      : `In the second half of this period your mood was ${Math.abs(diff).toFixed(1)} points ${diff > 0 ? 'higher' : 'lower'} on average than in the first half.`);
-  }
+/** One section card: a title, one plain line saying what it shows, then the content. */
+function Section({ id, title, explain, action, children }: { id: string; title: string; explain: string; action?: ReactNode; children: ReactNode }) {
   return (
-    <div className="mt-5 rounded-xl border-l-2 border-primary/60 bg-primary/[0.03] px-4 py-3.5">
-      <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">This period in detail</p>
-      <ul className="mt-2 space-y-1.5 text-sm leading-6 text-foreground">
-        {lines.map((l) => <li key={l}>{l}</li>)}
-      </ul>
+    <section aria-labelledby={id} className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6">
+      <div className="flex items-start justify-between gap-3">
+        <h2 id={id} className="font-display text-xl leading-tight text-foreground">{title}</h2>
+        {action}
+      </div>
+      <p className="mt-1 text-[14px] leading-6 text-muted-foreground">{explain}</p>
+      <div className="mt-4">{children}</div>
+    </section>
+  );
+}
+
+function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) {
+  return (
+    <div className="rounded-xl bg-muted/50 px-3 py-2.5">
+      <p className="text-[12px] text-muted-foreground">{label}</p>
+      <p className="mt-0.5 font-display text-xl leading-tight tabular-nums text-foreground">{value}</p>
+      {hint && <p className="mt-0.5 text-[11px] text-muted-foreground">{hint}</p>}
     </div>
   );
 }
 
-function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, sessionDates, summary, checkInCount, previousCheckInCount, measures = [] }: { score: number | null; previousScore: number | null; rangeLabel: string; daily: DayPoint[]; sessionDates: string[]; summary: string; checkInCount: number; previousCheckInCount: number; measures?: ChangeItem[] }) {
+/** Mood: the change, three plain numbers, and a chart with labelled axes. */
+function MoodSection({ daily, sessionDates, rangeLabel }: { daily: DayPoint[]; sessionDates: string[]; rangeLabel: string }) {
+  const rated = daily.filter((d) => d.value != null) as (DayPoint & { value: number })[];
+  let change: { text: string; tone: 'up' | 'down' | 'flat' } | null = null;
+  if (rated.length >= 4) {
+    const half = Math.floor(rated.length / 2);
+    const first = rated.slice(0, half).reduce((x, d) => x + d.value, 0) / half;
+    const last = rated.slice(half).reduce((x, d) => x + d.value, 0) / (rated.length - half);
+    const diff = Math.round((last - first) * 10) / 10;
+    change = Math.abs(diff) < 0.5
+      ? { text: 'About the same as earlier', tone: 'flat' }
+      : { text: `${diff > 0 ? 'Up' : 'Down'} ${Math.abs(diff)} points since earlier`, tone: diff > 0 ? 'up' : 'down' };
+  }
+  const best = rated.length ? rated.reduce((a, d) => (d.value > a.value ? d : a)) : null;
+  const hardest = rated.length ? rated.reduce((a, d) => (d.value < a.value ? d : a)) : null;
+  const avg = rated.length ? Math.round((rated.reduce((x, d) => x + d.value, 0) / rated.length) * 10) / 10 : null;
+  return (
+    <Section id="mood-heading" title="Your mood" explain={`How you rated your mood in the last ${rangeLabel === '1 year' ? 'year' : rangeLabel}. 0 is very low, 10 is very good.`}>
+      {change && (
+        <p className={`mb-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-semibold ${change.tone === 'up' ? 'bg-primary/10 text-primary' : change.tone === 'down' ? 'bg-destructive/10 text-destructive' : 'bg-muted text-muted-foreground'}`}>
+          <span aria-hidden="true">{change.tone === 'up' ? '▲' : change.tone === 'down' ? '▼' : '●'}</span>{change.text}
+        </p>
+      )}
+      {avg != null && best && hardest && (
+        <div className="mb-4 grid grid-cols-3 gap-2">
+          <Stat label="Average" value={<>{avg}<span className="text-xs text-muted-foreground"> /10</span></>} />
+          <Stat label="Best day" value={<>{best.value}<span className="text-xs text-muted-foreground"> /10</span></>} hint={fmtShort(best.date)} />
+          <Stat label="Hardest day" value={<>{hardest.value}<span className="text-xs text-muted-foreground"> /10</span></>} hint={fmtShort(hardest.date)} />
+        </div>
+      )}
+      <MoodTrendChart daily={daily} sessionDates={sessionDates} />
+    </Section>
+  );
+}
+
+/** Your days: counts that show how often you checked in and how the days felt. */
+function DaysSection({ daily, sessionCount }: { daily: DayPoint[]; sessionCount: number }) {
+  const counted = daily.filter((d) => d.entries > 0);
+  const good = counted.filter((d) => d.state === 'steady').length;
+  const okay = counted.filter((d) => d.state === 'mixed').length;
+  const hard = counted.filter((d) => d.state === 'hard').length;
+  return (
+    <Section id="days-heading" title="Your days" explain="How many days you checked in, and how those days felt.">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <Stat label="Checked in" value={`${counted.length} of ${daily.length}`} hint="days" />
+        <Stat label="Good days" value={good} hint="mood 7 or more" />
+        <Stat label="Okay days" value={okay} hint="mood 5 or 6" />
+        <Stat label="Hard days" value={hard} hint="mood 4 or less" />
+      </div>
+      {sessionCount > 0 && <p className="mt-3 text-[13px] text-muted-foreground">{sessionCount === 1 ? '1 therapy session' : `${sessionCount} therapy sessions`} in this time.</p>}
+    </Section>
+  );
+}
+
+/** Wellbeing score: one 0 to 100 number with its band and what it is made from. */
+function ScoreSection({ score, previousScore, checkInCount, previousCheckInCount }: { score: number | null; previousScore: number | null; checkInCount: number; previousCheckInCount: number }) {
   const { t } = useTranslation('dashboard');
   const band = score != null ? bandFor100(score) : null;
-  // Same 3-check-in floor as everywhere else on this page that compares a
-  // before/after — fewer than that on either side and a "▲48" badge reads
-  // far more confident than the data actually backs up.
-  const hasEnoughForDelta = checkInCount >= 3 && previousCheckInCount >= 3;
-  const delta = score != null && previousScore != null && hasEnoughForDelta ? score - previousScore : null;
-  const ringLabel = score != null && band
-    ? `${t('growthPage.scoreCard.title')}: ${score}/100 — ${bandLabel(t, band)}`
-    : t('growthPage.scoreCard.title');
-
+  const delta = score != null && previousScore != null && checkInCount >= 3 && previousCheckInCount >= 3 ? score - previousScore : null;
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-        <div role="img" aria-label={ringLabel}>
+    <Section id="score-heading" title="Wellbeing score" explain="One number from 0 to 100, made from your mood, stress, sleep and energy ratings.">
+      <div className="flex items-center gap-5">
+        <div role="img" aria-label={score != null && band ? `${score} out of 100, ${bandLabel(t, band)}` : 'No score yet'}>
           <ScoreRing score={score} band={band} />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('growthPage.scoreCard.title')}</p>
-          {score == null ? (
-            <p className="mt-2 text-sm text-muted-foreground">{t('growthPage.scoreCard.notEnoughData')}</p>
+          {score == null || !band ? (
+            <p className="text-[14px] text-muted-foreground">Shows after 3 check-ins that include all the ratings.</p>
           ) : (
             <>
-              <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                <span className="rounded-full px-2.5 py-1 text-xs font-semibold" style={bandStyle(band!)}>{bandLabel(t, band!)}</span>
-                {delta !== null && delta !== 0 && (
-                  <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${delta > 0 ? 'bg-emerald-600/15 text-emerald-700' : 'bg-destructive/10 text-destructive'}`}>
-                    {delta > 0 ? '▲' : '▼'} {Math.abs(delta)} {t('growthPage.scoreCard.vsPrevious', { range: rangeLabel })}
-                  </span>
-                )}
-              </div>
-              <div className="mt-3 max-w-xs" aria-label={bandLegend100(t)}>
-                <div className="relative grid grid-cols-[39fr_30fr_31fr] gap-1">
-                  <span className={`h-1.5 rounded-full ${band === 'struggling' ? 'bg-destructive' : 'bg-muted'}`} />
-                  <span className={`h-1.5 rounded-full ${band === 'gettingBy' ? 'bg-sage' : 'bg-muted'}`} />
-                  <span className={`h-1.5 rounded-full ${band === 'doingWell' ? 'bg-primary' : 'bg-muted'}`} />
-                </div>
-                <div className="mt-1.5 grid grid-cols-[39fr_30fr_31fr] gap-1 text-[10px] leading-tight text-muted-foreground">
-                  <span>{bandLabel(t, 'struggling')}<br /><span className="tabular-nums">0 to 39</span></span>
-                  <span>{bandLabel(t, 'gettingBy')}<br /><span className="tabular-nums">40 to 69</span></span>
-                  <span>{bandLabel(t, 'doingWell')}<br /><span className="tabular-nums">70 to 100</span></span>
-                </div>
-              </div>
+              <span className="inline-block rounded-full px-2.5 py-1 text-xs font-semibold" style={bandStyle(band)}>{bandLabel(t, band)}</span>
+              {delta !== null && delta !== 0 && (
+                <p className={`mt-2 text-[13px] font-semibold ${delta > 0 ? 'text-primary' : 'text-destructive'}`}>{delta > 0 ? '▲' : '▼'} {Math.abs(delta)} from the time before</p>
+              )}
+              <ul className="mt-3 space-y-0.5 text-[12px] text-muted-foreground" aria-label={bandLegend100(t)}>
+                <li>0 to 39 · {bandLabel(t, 'struggling')}</li>
+                <li>40 to 69 · {bandLabel(t, 'gettingBy')}</li>
+                <li>70 to 100 · {bandLabel(t, 'doingWell')}</li>
+              </ul>
             </>
           )}
-          <div className="mt-3 flex flex-wrap gap-2">
-            <FocusChip />
-          </div>
         </div>
       </div>
+    </Section>
+  );
+}
 
-      <div className="mt-6 border-t border-border pt-5">
-        <h2 className="mb-3 font-display text-lg text-foreground">{t("growthPage.moodTrend.title")}</h2>
-        <MoodTrendChart daily={daily} sessionDates={sessionDates} />
-      </div>
+const KIND_LABEL: Record<string, string> = { check_in: 'Check-in', journal: 'Journal', reflection: 'Reflection', evening_ritual: 'Evening', moment: 'Moment' };
 
-      {summary && <p className="mt-5 border-t border-border pt-5 text-sm leading-6">{summary}</p>}
-      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {(() => {
-          const counted = daily.filter((d) => d.entries > 0);
-          const steady = counted.filter((d) => d.state === 'steady').length;
-          const hard = counted.filter((d) => d.state === 'hard').length;
-          return [
-            ['Days with an entry', `${counted.length} of ${daily.length}`],
-            ['Steadier days', String(steady)],
-            ['Harder days', String(hard)],
-            ['Sessions', String(sessionDates.length)],
-          ].map(([label, value]) => (
-            <div key={label} className="rounded-xl bg-muted/40 px-3 py-3">
-              <div className="text-[11px] text-muted-foreground">{label}</div>
-              <div className="mt-0.5 font-display text-xl tabular-nums text-foreground">{value}</div>
-            </div>
-          ));
-        })()}
-      </div>
-      <PeriodDetail daily={daily} rangeLabel={rangeLabel} />
-      {measures.length > 0 && (
-        <ul className="mt-4 space-y-1.5 text-sm">
-          {measures.map((m) => (
-            <li key={m.key} className="flex items-start gap-2">
-              <span aria-hidden className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${m.direction === 'flat' ? 'bg-muted-foreground/50' : m.good ? 'bg-primary' : 'bg-destructive'}`} />
-              <span className="text-muted-foreground">{m.sentence}</span>
-            </li>
-          ))}
+/** Your words: the three most recent things you wrote, with where they came from. */
+function WordsSection({ journey }: { journey: JourneyItem[] }) {
+  const items = journey.filter((e) => e.kind !== 'action' && e.detail.trim()).slice(0, 3);
+  return (
+    <Section
+      id="words-heading"
+      title="Your words"
+      explain="The last things you wrote."
+      action={<Link to="/history" className="shrink-0 rounded text-sm font-medium text-forest underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest">See all</Link>}
+    >
+      {items.length === 0 ? (
+        <p className="text-[14px] text-muted-foreground">Nothing written yet. What you write in check-ins, Moments and your journal shows here.</p>
+      ) : (
+        <ul className="space-y-2.5">
+          {items.map((e) => {
+            const body = (
+              <>
+                <p className="line-clamp-3 break-words text-[15px] leading-6 text-foreground">{e.detail}</p>
+                <p className="mt-1.5 text-[12px] text-muted-foreground">{KIND_LABEL[e.kind] ?? 'Entry'} · <time dateTime={e.date}>{fmtShort(e.date.slice(0, 10))}</time></p>
+              </>
+            );
+            return (
+              <li key={e.id}>
+                {e.href ? (
+                  <Link to={e.href} className="block rounded-xl border-l-[3px] border-forest/70 bg-muted/40 px-4 py-3 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{body}</Link>
+                ) : (
+                  <div className="rounded-xl border-l-[3px] border-forest/70 bg-muted/40 px-4 py-3">{body}</div>
+                )}
+              </li>
+            );
+          })}
         </ul>
       )}
-      {checkInCount > 0 && (
-        <p className="mt-3 text-xs text-muted-foreground">
-          {checkInCount === 1 ? t('growthPage.savedEntry', { count: checkInCount }) : t('growthPage.savedEntries', { count: checkInCount })}
-        </p>
-      )}
-    </div>
+    </Section>
+  );
+}
+
+/** What changed: short sentences comparing this period with the one before. */
+function ChangesSection({ changes }: { changes: ChangeItem[] }) {
+  if (changes.length === 0) return null;
+  return (
+    <Section id="changes-heading" title="What changed" explain="Compared with the time before this one.">
+      <ul className="space-y-2">
+        {changes.map((m) => (
+          <li key={m.key} className="flex items-start gap-2.5 text-[14px] text-foreground">
+            <span aria-hidden className={`mt-0.5 ${m.direction === 'flat' ? 'text-muted-foreground' : m.good ? 'text-primary' : 'text-destructive'}`}>{m.direction === 'up' ? '▲' : m.direction === 'down' ? '▼' : '●'}</span>
+            <span>{m.sentence}</span>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
 
@@ -364,74 +375,41 @@ export default function Growth() {
     <DesktopShell><main className="w-full px-4 py-8 sm:px-6 lg:px-8"><div className="mx-auto max-w-7xl space-y-6">
       <div className="flex flex-col gap-5">
       <header>
-        <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">{t('growthPage.redesign.eyebrow', 'YOUR JOURNEY')}</p>
-        <h1 className="mt-3 font-display text-4xl tracking-tight sm:text-5xl">{t('growthPage.redesign.title', 'Progress')}</h1>
-        <p className="mt-3 text-base leading-7 text-muted-foreground">{t('growthPage.redesign.subtitle', 'Small steps make a meaningful difference.')}</p>
+        <h1 className="font-display text-4xl tracking-tight sm:text-5xl">{t('growthPage.redesign.title', 'Progress')}</h1>
+        <p className="mt-2 text-base leading-7 text-muted-foreground">{t('growthPage.redesign.subtitlePlain', 'How you have been, from your check-ins.')}</p>
       </header>
       <div className="grid w-full max-w-md shrink-0 grid-cols-4 gap-1 rounded-full border border-border/70 bg-card p-1" role="group" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <Button key={item.value} type="button" variant="ghost" aria-pressed={range === item.value} onClick={() => setRange(item.value)} className={`min-h-10 rounded-full px-2 py-1.5 text-xs font-medium ${range === item.value ? 'bg-forest text-forest-foreground shadow-sm hover:bg-forest hover:text-forest-foreground' : 'text-muted-foreground'}`}>{item.label}</Button>)}</div>
       </div>
       {isLoading || !data ? <BrandLoader /> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
-        <div className="grid gap-5">
-          <section className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6" aria-labelledby="steadiness-heading">
-            <h2 id="steadiness-heading" className="font-display text-xl">{t('growthPage.redesign.steadiness', 'Overall steadiness')}</h2>
-            <p className="mb-6 mt-1 text-sm text-muted-foreground">{t('growthPage.redesign.chartSubtitle', 'Your recorded mood over time.')}</p>
-            <MoodTrendChart daily={data.daily} sessionDates={data.sessionDates} />
-          </section>
-          <section className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6" aria-labelledby="notes-heading">
-            <div className="flex items-center justify-between gap-4">
-              <h2 id="notes-heading" className="font-display text-xl">{t('growthPage.redesign.notes', 'Your notes')}</h2>
-              <Link to="/history" className="rounded text-sm text-forest underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest">{t('growthPage.redesign.viewAll', 'View all')}</Link>
-            </div>
-            <p className="mt-1 text-sm text-muted-foreground">{t('growthPage.redesign.notesSubtitle', 'Moments of insight, strength and growth.')}</p>
-            {data.journey.some((entry) => entry.kind !== 'action' && entry.detail.trim()) ? (
-              <ul className="mt-6 space-y-5">
-                {data.journey.filter((entry) => entry.kind !== 'action' && entry.detail.trim()).slice(0, 3).map((entry) => (
-                  <li key={entry.id} className="flex items-start gap-3">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sage-pale text-forest"><Leaf className="h-5 w-5" aria-hidden="true" /></span>
-                    <div className="min-w-0">
-                      {entry.href ? <Link to={entry.href} className="block rounded text-sm leading-6 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"><span className="line-clamp-3 break-words font-display text-[15px] italic">“{entry.detail}”</span></Link> : <p className="line-clamp-3 break-words font-display text-[15px] italic leading-6">“{entry.detail}”</p>}
-                      <time dateTime={entry.date} className="mt-1 block text-xs text-muted-foreground">{new Date(entry.date).toLocaleDateString()}</time>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            ) : <p className="mt-8 text-sm leading-6 text-muted-foreground">{t('growthPage.redesign.noNotes', 'Your written reflections will appear here when you have notes to look back on.')}</p>}
-          </section>
-        </div>
-        <aside className="flex flex-wrap items-center gap-4 rounded-2xl border border-border/50 bg-sage-pale px-5 py-5 text-forest sm:px-6">
-          <Leaf className="h-6 w-6 shrink-0" aria-hidden="true" />
-          <p className="min-w-0 flex-1 text-sm leading-6">{t('growthPage.redesign.encouragement', "Progress isn't a straight line, but you're still moving forward.")}</p>
-          <span className="text-xs">{t('growthPage.redesign.reassurance', "You've got this.")}</span>
-        </aside>
-        <NextSessionPill className="w-full" />
         <ProgressTabs value={tab} onValueChange={selectTab}>
 
         <TabsContent value="summary" forceMount hidden={tab !== 'summary'} className="scroll-mt-20 space-y-4 motion-reduce:animate-none">
-          {!summaryReady(data.daily) ? <NotEnoughYet text="Your summary appears once you've checked in on at least five different days, so it reflects real patterns rather than a guess." /> : <>
-          <WellbeingStory data={data} />
-          <WellbeingHeroCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} sessionDates={data.sessionDates} summary={data.summary} checkInCount={data.checkInCount} previousCheckInCount={data.previousCheckInCount} measures={data.changes.filter((c) => !c.specific)} />
-          </>}
+          <MoodSection daily={data.daily} sessionDates={data.sessionDates} rangeLabel={rangeLabel} />
+          <DaysSection daily={data.daily} sessionCount={data.sessionDates.length} />
+          <ScoreSection score={data.wellbeingScore} previousScore={data.previousWellbeingScore} checkInCount={data.checkInCount} previousCheckInCount={data.previousCheckInCount} />
+          <ChangesSection changes={data.changes.filter((c) => !c.specific)} />
+          <WordsSection journey={data.journey} />
         </TabsContent>
 
         <TabsContent value="life" forceMount hidden={tab !== 'life'} className="scroll-mt-20 space-y-3 motion-reduce:animate-none">
-          <SectionLabel title="Your life" hint="Drawn from what you've written and said." />
+          <SectionLabel title="Your life" hint="Things you mention again and again in what you write." />
           <ProgressInsights data={data} />
         </TabsContent>
 
         <TabsContent value="checks" forceMount hidden={tab !== 'checks'} className="scroll-mt-20 space-y-4 motion-reduce:animate-none">
-          <SectionLabel title="Check-ups & focus" hint="Your questionnaire results and what you're working on." />
+          <SectionLabel title="Check-ups and focus" hint="Your check-up results and the goal you are working on." />
           <AssessmentProgressCard />
           <GoalProgressSection />
         </TabsContent>
 
         <TabsContent value="steady" forceMount hidden={tab !== 'steady'} className="scroll-mt-20 space-y-3 motion-reduce:animate-none">
-          <SectionLabel title="Steadiness" hint="How sleep and hard days affect how you feel." />
+          <SectionLabel title="Sleep and hard days" hint="How sleep affects your mood, and how you bounce back." />
           <MirrorCard />
           <HowYouCopeCard daily={data.daily} />
         </TabsContent>
 
         <TabsContent value="more" forceMount hidden={tab !== 'more'} className="scroll-mt-20 space-y-4 motion-reduce:animate-none">
-          <SectionLabel title="Review & share" hint="Look back over your month, or pass a summary to someone who supports you." />
+          <SectionLabel title="Share and look back" hint="Send a summary to your therapist or doctor, or look back over your month." />
           <details id="month-in-review" open={monthOpen} onToggle={(e) => setMonthOpen((e.currentTarget as HTMLDetailsElement).open)} className="group scroll-mt-20 rounded-2xl border border-border/70 bg-card p-5 shadow-sm">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-display text-lg text-foreground">
               {t('progress.monthInReview.seeSection')}
@@ -442,15 +420,13 @@ export default function Growth() {
             </div>
           </details>
           <ShareWithTherapistCard therapistLinkId={therapistClientId} summary={data.summary} />
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/70 bg-card p-5 shadow-sm">
-            <p className="text-sm text-muted-foreground">A one-page summary for your GP or another professional.</p>
-            <PrintSummaryButton summary={data.summary} score={data.wellbeingScore} />
-          </div>
+          <PrintSummaryButton summary={data.summary} score={data.wellbeingScore} />
+          <LookBackLinks />
           <PrivacyNote />
         </TabsContent>
         </ProgressTabs>
       </>}
-      {!isLoading && data && <LookBackLinks onMonthInReview={data.hasAnyCheckIn ? openMonthInReview : undefined} />}
+      {!isLoading && data && !data.hasAnyCheckIn && <LookBackLinks />}
     </div></main></DesktopShell><MobileBottomNav />
   </div>;
 }
@@ -465,7 +441,7 @@ function ProgressInsights(_props: { data: unknown }) {
       </p>
     )}
     {real.isLoading ? <BrandLoader /> : !lifeReady([real.data?.patterns, real.data?.goingWell, real.data?.changing, real.data?.helps]) ? (
-      <NotEnoughYet text="This fills in once you've written about your life on a few different days, in check-ins, Moments or your journal. It only shows things you've actually mentioned more than once." />
+      <NotEnoughYet text="Shows once you have written about the same things on a few different days." />
     ) : (
       <InsightTabs
         real={{ patterns: fromOwnWords(real.data?.patterns), goingWell: fromOwnWords(real.data?.goingWell), changing: fromOwnWords(real.data?.changing) }}

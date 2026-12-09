@@ -38,7 +38,7 @@ const Email = ({ clientName, therapistName, title, instructions, dueDate, openUr
           {instructions ? <><br />{instructions}</> : null}
           {dueDate ? <><br />Due {dueDate}</> : null}
         </Text>
-        <Button style={button} href={openUrl || 'https://theralinkapp.me/dashboard'}>
+        <Button style={button} href={openUrl || 'https://theralinkapp.me/my-therapist?tab=between'}>
           Open in Theralink
         </Button>
         <Text style={muted}>
