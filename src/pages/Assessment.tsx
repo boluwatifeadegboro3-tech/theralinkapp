@@ -77,6 +77,8 @@ const getAssessmentTiles = (t: TFunction) => [
   },
 ];
 
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import CHECKUPS_HERO from '@/assets/moments/saying-no.webp';
 import { momentImageForPath } from '@/lib/momentImages';
 
 /** Plain names for each check-up, with a calm photo and how long it takes. */
@@ -170,19 +172,17 @@ export default function Assessment() {
       <div className="min-h-screen bg-background pb-28 md:pb-8">
         <DesktopShell>
         <main className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-3">
-            <Link to="/dashboard" className="-ml-1 inline-flex h-10 items-center gap-1 rounded-lg px-1 text-sm text-muted-foreground hover:text-foreground" aria-label={t('assessmentsPage.back', 'Back')}>
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link to="/assessment/history" className="inline-flex h-10 items-center gap-1.5 rounded-full border border-card-border bg-card px-4 text-[14px] font-semibold text-foreground hover:bg-muted">
+          <PhotoHeader
+            image={CHECKUPS_HERO}
+            title={t('assessmentsPage.titlePlain', 'Check-ups')}
+            subtitle={t('assessmentsPage.introPlain2', 'A few questions to see how you are doing.')}
+            back={{ fallback: '/dashboard', label: t('assessmentsPage.back', 'Back') }}
+          >
+            <Link to="/assessment/history" className="inline-flex h-10 items-center gap-1.5 rounded-full bg-card px-4 text-[14px] font-semibold text-foreground hover:bg-muted">
               <History className="h-4 w-4" aria-hidden="true" />
               {t('assessmentsPage.pastResults', 'Past results')}
             </Link>
-          </div>
-          <h1 className="mt-3 font-display text-3xl text-foreground sm:text-4xl">{t('assessmentsPage.titlePlain', 'Check-ups')}</h1>
-          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-            {t('assessmentsPage.introPlain', 'A few questions to see how you are doing. Private to you.')}
-          </p>
+          </PhotoHeader>
 
           {CHECKUP_GROUPS.map((group) => (
             <section key={group.title} aria-labelledby={`checkups-${group.ids[0]}`} className="mt-8">

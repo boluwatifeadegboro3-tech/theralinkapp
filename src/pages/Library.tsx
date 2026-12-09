@@ -35,6 +35,8 @@ import mistyForestPhoto from '@/assets/landing-forest.webp';
 import sunlitForestPhoto from '@/assets/landing-hero-forest.webp';
 import stonesPhoto from '@/assets/focus-stones.webp';
 import hillsPhoto from '@/assets/circle-hills.webp';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import LIBRARY_HERO from '@/assets/moments/too-hard-on-yourself.webp';
 import cosyPhoto from '@/assets/circle-everyday.webp';
 
 /** Core programmes shown as photo cards, matched to real programme names. */
@@ -342,12 +344,11 @@ export default function Library() {
       </PageContainer>
       ) : (
       <PageContainer as="main" size="narrow" insetFromShell className="flex-1 pt-2 pb-8 space-y-7">
-        <div>
-          <h1 className="font-display text-3xl leading-tight tracking-tight text-foreground md:text-4xl">{t('libraryPage.heading')}</h1>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            {t('libraryPage.description')}
-          </p>
-        </div>
+        <PhotoHeader
+          image={LIBRARY_HERO}
+          title={t('libraryPage.heading')}
+          subtitle={t('libraryPage.subtitlePlain', 'Short reads and courses.')}
+        />
         <div className="grid grid-cols-2 gap-1 rounded-full border border-border/60 bg-muted/50 p-1" role="tablist" aria-label="Library sections">
           {([['reads','Short reads','Explore life and feelings'],['programmes','Programmes','Courses and learning']] as const).map(([id,label,hint]) => (
             <button key={id} type="button" role="tab" aria-selected={section===id} onClick={() => setSection(id)}

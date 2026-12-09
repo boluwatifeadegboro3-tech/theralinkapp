@@ -25,6 +25,8 @@ import { bandFor100, bandLabel, bandLegend100, bandStyle, type WellbeingBand } f
 import { Button } from '@/components/ui/button';
 import { TabsContent } from '@/components/ui/tabs';
 import { ProgressTabs, PROGRESS_TABS, type ProgressTab } from '@/components/growth/ProgressTabs';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import PROGRESS_HERO from '@/assets/moments/life-figured-out.webp';
 import { MirrorCard } from '@/components/growth/MirrorCard';
 
 const getRanges = (t: TFunction): { value: StoryRange; label: string }[] => [
@@ -373,13 +375,13 @@ export default function Growth() {
 
   return <div className="min-h-screen bg-background pb-28 text-foreground md:pb-0">
     <DesktopShell><main className="w-full px-4 py-8 sm:px-6 lg:px-8"><div className="mx-auto max-w-7xl space-y-6">
-      <div className="flex flex-col gap-5">
-      <header>
-        <h1 className="font-display text-4xl tracking-tight sm:text-5xl">{t('growthPage.redesign.title', 'Progress')}</h1>
-        <p className="mt-2 text-base leading-7 text-muted-foreground">{t('growthPage.redesign.subtitlePlain', 'How you have been, from your check-ins.')}</p>
-      </header>
-      <div className="grid w-full max-w-md shrink-0 grid-cols-4 gap-1 rounded-full border border-border/70 bg-card p-1" role="group" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <Button key={item.value} type="button" variant="ghost" aria-pressed={range === item.value} onClick={() => setRange(item.value)} className={`min-h-10 rounded-full px-2 py-1.5 text-xs font-medium ${range === item.value ? 'bg-forest text-forest-foreground shadow-sm hover:bg-forest hover:text-forest-foreground' : 'text-muted-foreground'}`}>{item.label}</Button>)}</div>
-      </div>
+      <PhotoHeader
+        image={PROGRESS_HERO}
+        title={t('growthPage.redesign.title', 'Progress')}
+        subtitle={t('growthPage.redesign.subtitlePlain', 'How you have been, from your check-ins.')}
+      >
+        <div className="grid w-full max-w-md shrink-0 grid-cols-4 gap-1 rounded-full border border-border/70 bg-card p-1" role="group" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <Button key={item.value} type="button" variant="ghost" aria-pressed={range === item.value} onClick={() => setRange(item.value)} className={`min-h-10 rounded-full px-2 py-1.5 text-xs font-medium ${range === item.value ? 'bg-forest text-forest-foreground shadow-sm hover:bg-forest hover:text-forest-foreground' : 'text-muted-foreground'}`}>{item.label}</Button>)}</div>
+      </PhotoHeader>
       {isLoading || !data ? <BrandLoader /> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
         <ProgressTabs value={tab} onValueChange={selectTab}>
 

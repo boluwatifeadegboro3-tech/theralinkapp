@@ -175,24 +175,24 @@
     "backAriaLabel": "Back",
     "intro": "A quiet record of what you've been carrying: the themes you keep coming back to, the things you've written down, the shape of the last few weeks.",
     "whereYouAre": "Where you are",
-    "thingsCaptured": "Things you captured",
-    "captureEmpty": "Anything you tap \"capture\" on from the dashboard will land here. No pressure to write a lot.",
+    "thingsCaptured": "Captured",
+    "captureEmpty": "Tap Capture on Home to save a thought here.",
     "empty": "(empty)",
     "deleteAriaLabel": "Delete",
     "couldNotDelete": "Could not delete",
-    "whatYoureHereFor": "What you're here for",
+    "whatYoureHereFor": "Your focus",
     "update": "Update",
-    "recurringThemes": "Recurring themes",
-    "themesEmpty": "A few more check ins and patterns will start to appear here.",
-    "thingsWritten": "Things you've written",
-    "writtenEmpty": "Nothing here yet. Your written reflections will gather here as you check in.",
+    "recurringThemes": "Themes",
+    "themesEmpty": "Shows after a few check-ins.",
+    "thingsWritten": "Your words",
+    "writtenEmpty": "Your check-in notes will show here.",
     "situations": {
       "heading": "How things played out",
       "notRelated": "Not the same situation"
     },
     "facts": {
-      "heading": "What Theralink remembers",
-      "empty": "Nothing remembered yet. It gathers as you write and talk.",
+      "heading": "Remembered",
+      "empty": "Nothing yet. It builds as you write and talk.",
       "pinAriaLabel": "Pin as important",
       "unpinAriaLabel": "Unpin",
       "forgetAriaLabel": "Forget this",
@@ -201,7 +201,10 @@
       "cancelEdit": "Cancel",
       "forgetConfirmTitle": "Forget this?",
       "forgetConfirmBody": "Theralink won't bring this up again unless you mention it yourself."
-    }
+    },
+    "titlePlain": "Your memory",
+    "subtitlePlain": "What Theralink remembers about you.",
+    "editPlain": "Edit"
   },
   "insightsPage": {
     "pageTitle": "Your Insights | Theralink",

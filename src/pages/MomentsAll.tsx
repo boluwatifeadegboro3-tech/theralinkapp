@@ -9,6 +9,8 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { useAdaptiveOrder } from '@/hooks/useAdaptiveOrder';
 import { fireMilestone } from '@/lib/milestones';
 import { momentImageForPath } from '@/lib/momentImages';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import MOMENTS_HERO from '@/assets/moments/fear-of-failure.webp';
 import { cn } from '@/lib/utils';
 
 interface MomentItem { id: string; label: string; to: string; isNew?: boolean }
@@ -139,15 +141,12 @@ export default function MomentsAll() {
     <div className="min-h-screen bg-background pb-28 text-foreground md:pb-0">
       <DesktopShell>
         <main id="main-content" className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
-          <SmartBackButton
-            label={t('momentsAll.back', 'Home')}
-            className="mb-4 h-auto gap-1.5 px-0 text-sm text-muted-foreground hover:bg-transparent hover:text-foreground"
-            iconClassName="mr-0"
+          <PhotoHeader
+            image={MOMENTS_HERO}
+            title={t('momentsAll.titleNew', 'For moments like this')}
+            subtitle={t('momentsAll.subtitlePlain', 'Help for right now. Pick what fits.')}
+            back={{ label: t('momentsAll.back', 'Home') }}
           />
-          <h1 className="font-display text-3xl text-foreground sm:text-4xl">{t('momentsAll.titleNew', 'For moments like this')}</h1>
-          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-            {t('momentsAll.subtitleNew', 'Help for right now. Pick what fits how you feel. Each one takes a few minutes, and you can stop whenever you like.')}
-          </p>
 
 
           <Link
