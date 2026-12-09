@@ -19,7 +19,6 @@ export function RightNowDeck() {
           {t('premiumHome.seeAllMoments', 'See all')}
         </Link>
       </div>
-      <p className="mt-1 text-[14px] text-muted-foreground">{t('premiumHome.momentsSub', 'Picked from what you told us is on your mind.')}</p>
       <div className="mt-3"><MomentsGrid hideHeader compact limit={4} /></div>
     </section>
   );
