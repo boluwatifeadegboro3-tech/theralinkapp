@@ -14,7 +14,6 @@ describe('evening ritual selected-area flow', () => {
     fireEvent.change(screen.getByRole('textbox'), { target: { value: 'I am putting the inbox aside.' } });
     expect(await axe(container)).toHaveNoViolations();
     fireEvent.click(screen.getByRole('button', { name: /^next$/i }));
-    fireEvent.click(screen.getByRole('button', { name: /^next$/i }));
     fireEvent.click(screen.getByRole('button', { name: /^close the day$/i }));
     await waitFor(() => expect(insert).toHaveBeenCalledWith(expect.objectContaining({ user_id: 'client', mode: 'evening_ritual', free_text: 'Closing work and money tasks: I am putting the inbox aside.' })));
     expect(insert.mock.calls[0][0]).not.toHaveProperty('wellbeing_inputs');
