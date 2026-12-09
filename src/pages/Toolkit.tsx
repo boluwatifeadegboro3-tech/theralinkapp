@@ -15,6 +15,8 @@ import { NeedFinder, type FinderItem } from '@/components/toolkit/NeedFinder';
 import { useSkillPractice } from '@/hooks/useSkillPractice';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import TOOLKIT_HERO from '@/assets/moments/rest-guilt.webp';
 import { cn } from '@/lib/utils';
 
 type View = 'exercises' | 'skills' | 'sounds';
@@ -112,8 +114,11 @@ export default function Toolkit() {
         {!toolOpen && (
           <>
             <div className="mb-5">
-              <h1 className="font-display text-3xl leading-tight tracking-tight text-foreground sm:text-4xl">{t('toolkitPage.redesign.title', 'Your mental health toolkit')}</h1>
-              <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">{t('toolkitPage.redesign.subtitle', "Evidence-based tools and guided resources for life's ups and downs.")}</p>
+              <PhotoHeader
+                image={TOOLKIT_HERO}
+                title={t('toolkitPage.titlePlain', 'Toolkit')}
+                subtitle={t('toolkitPage.subtitlePlain', 'Skills and tools for calmer times.')}
+              />
             </div>
 
             <div

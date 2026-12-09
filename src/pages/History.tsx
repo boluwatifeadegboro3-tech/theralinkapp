@@ -20,6 +20,8 @@ import { RitualCard } from '@/components/history/RitualCard';
 import { ReflectionCard } from '@/components/history/ReflectionCard';
 import { MomentCard } from '@/components/history/MomentCard';
 import { GuideReflectionsSection } from '@/components/history/GuideReflectionsSection';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import HISTORY_HERO from '@/assets/moments/all-or-nothing.webp';
 import { historyEntryKind } from '@/lib/historyEntry';
 
 interface Row extends JournalEntryRow {
@@ -233,14 +235,8 @@ export default function History() {
         </header>
 
         <main className="w-full max-w-3xl mx-auto px-5">
-          {/* Quiet title */}
           <div className="mt-2 mb-7">
-            <h1 className="font-display text-[44px] md:text-[56px] leading-none tracking-tight text-foreground">
-              {t('historyPage.eyebrow')}
-            </h1>
-            <p className="mt-3 text-[17px] text-muted-foreground">
-              {t('historyPage.title')}
-            </p>
+            <PhotoHeader image={HISTORY_HERO} title={t('historyPage.eyebrow')} subtitle={t('historyPage.title')} />
           </div>
 
           {/* One compact filter control */}
