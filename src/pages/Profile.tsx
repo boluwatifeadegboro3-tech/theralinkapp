@@ -31,6 +31,7 @@ import { ConnectTherapistCard } from '@/components/settings/ConnectTherapistCard
 import { JoinOrganisationSection } from '@/components/settings/JoinOrganisationSection';
 
 import { AchievementsList } from '@/components/achievements/AchievementsList';
+import { ProfileOverview } from '@/components/profile/ProfileOverview';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card';
@@ -372,6 +373,22 @@ export default function Profile() {
     );
   }
 
+  if (!isSettingsPage) {
+    return (
+      <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
+        <DesktopShell className="flex flex-col flex-1">
+          <ProfileOverview
+            userId={user.id}
+            profile={profile as never}
+            refreshProfile={refreshProfile}
+            onSignOut={async () => { await signOut(); navigate('/auth'); }}
+          />
+        </DesktopShell>
+        <MobileBottomNav />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <DesktopShell className="flex flex-col flex-1">
@@ -680,12 +697,14 @@ export default function Profile() {
 
           {/* Help & Support Section. folded like the rest */}
           {isSettingsPage && (
+            <div id="help" style={{ scrollMarginTop: '80px' }}>
             <CollapsibleSection
               title={t('settings:clientHelpSupportCard.title')}
               icon={<LifeBuoy className="h-5 w-5 text-primary" />}
             >
               <ClientHelpSupportCard />
             </CollapsibleSection>
+            </div>
           )}
 
           {/* Feedback Section. folded like the rest */}
