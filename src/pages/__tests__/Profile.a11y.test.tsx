@@ -60,24 +60,23 @@ import Profile from "../Profile";
 const mainOf = (container: HTMLElement) => container.querySelector("main")!;
 
 describe("Profile (Settings) accessibility", () => {
-  it("has no axe violations on /settings with several collapsible sections expanded and Console Access showing (admin role)", async () => {
+  it("has no axe violations on /settings with the grouped list, Console access rows (admin) and an open section sheet", async () => {
     const { container } = render(<Profile />, { initialEntries: ["/settings"] });
 
     await screen.findByRole("heading", { name: /settings/i, level: 1 });
-
-    // Expand a handful of the real collapsible disclosures (each
-    // CollapsibleContent unmounts its children until opened).
-    fireEvent.click(screen.getByText(/location & timezone/i));
-    fireEvent.click(screen.getByText(/^notifications$/i));
-    fireEvent.click(screen.getByText(/privacy & data/i));
-    fireEvent.click(screen.getByText(/^security$/i));
-    await waitFor(() => expect(screen.getByText("SecuritySettings stub")).toBeVisible());
-    await waitFor(() => expect(screen.getByText("LocationSection stub")).toBeVisible());
-
-    // Role-gated Console Access section (admin) and its admin console link.
-    fireEvent.click(screen.getByText(/console access/i));
-    await waitFor(() => expect(screen.getByRole("link", { name: /admin console/i })).toBeVisible());
-
+    expect(screen.getByRole("heading", { level: 2, name: /your app/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /admin console/i })).toHaveAttribute("href", "/admin");
     expect(await axe(mainOf(container))).toHaveNoViolations();
+
+    // Each row opens its section in a sheet with the real controls inside.
+    fireEvent.click(screen.getByRole("button", { name: /^security$/i }));
+    const sheet = await screen.findByRole("dialog");
+    await waitFor(() => expect(screen.getByText("SecuritySettings stub")).toBeVisible());
+    expect(await axe(sheet)).toHaveNoViolations();
+  });
+
+  it("opens a section straight away from an old #notifications link", async () => {
+    render(<Profile />, { initialEntries: ["/settings#notifications"] });
+    expect(await screen.findByRole("dialog", { name: /notifications/i })).toBeInTheDocument();
   });
 });
