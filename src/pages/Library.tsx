@@ -6,6 +6,7 @@ import { ArrowRight, Bookmark, BookmarkCheck, BookOpen, Clock, History, MessageC
 import { LIBRARY_GUIDE_CATEGORIES, LIBRARY_GUIDES, LIBRARY_SUBTOPICS, guidesInCategory, subtopicFor, type LibraryGuide, type LibraryGuideCategory } from '@/config/libraryGuides';
 import { ListenToGuide } from '@/components/library/ListenToGuide';
 import { HUMAN_WELLBEING_MAP, WELLBEING_TOPIC_GUIDES } from '@/config/humanWellbeingMap';
+import { AREA_SHORT, LIBRARY_THEMES, START_HERE_GUIDES, areaPhoto } from '@/config/libraryThemes';
 import { SEARCH_PHRASE_GUIDES } from '@/config/searchPhraseGuides';
 import { Input } from '@/components/ui/input';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
@@ -350,10 +351,10 @@ export default function Library() {
           subtitle={t('libraryPage.subtitlePlain', 'Short reads and courses.')}
         />
         <div className="grid grid-cols-2 gap-1 rounded-full border border-border/60 bg-muted/50 p-1" role="tablist" aria-label="Library sections">
-          {([['reads','Short reads','Explore life and feelings'],['programmes','Programmes','Courses and learning']] as const).map(([id,label,hint]) => (
+          {([['reads','Short reads'],['programmes','Courses']] as const).map(([id,label]) => (
             <button key={id} type="button" role="tab" aria-selected={section===id} onClick={() => setSection(id)}
               className={cn('rounded-full px-3 py-2 text-sm font-medium transition-all duration-200', section===id ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}>
-              {label}<span className="block text-[11px] font-normal text-muted-foreground">{hint}</span>
+              {label}
             </button>
           ))}
         </div>
@@ -433,14 +434,50 @@ export default function Library() {
           {readSearch.trim() ? <div className="space-y-3"><h2 className="font-display text-xl">{searchResults.length} matching reads</h2>{searchResults.map(item => <Button key={item.id} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => navigate(`/library/${item.id}`)}><span>{item.title}<span className="mt-1 block text-xs text-muted-foreground">{item.minutes} min</span></span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}</div> : <>
 
           {!selectedCategory ? (
-            <div className="divide-y divide-border" aria-label="Human wellbeing areas">
-              {HUMAN_WELLBEING_MAP.map((area, index) => (
-                <Button key={area.id} variant="ghost" onClick={() => setParams({ area: area.id })} className="h-auto w-full justify-start gap-4 whitespace-normal rounded-none px-1 py-5 text-left">
-                  <span className="w-7 shrink-0 text-xs tabular-nums text-muted-foreground">{String(index + 1).padStart(2, '0')}</span>
-                  <span className="min-w-0 flex-1"><span className="block font-display text-xl">{area.title}</span><span className="mt-2 block text-sm font-normal leading-6 text-muted-foreground">{area.topics.map(topic => topic.title).join(' · ')}</span></span>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-primary" />
-                </Button>
-              ))}
+            <div className="space-y-7">
+              <section aria-labelledby="start-here-heading">
+                <h2 id="start-here-heading" className="mb-3 font-display text-xl text-foreground">{t('libraryPage.startHere', 'Start here')}</h2>
+                <HorizontalScroll label={t('libraryPage.startHereReads', 'Start here reads')}>
+                  {START_HERE_GUIDES.map((id) => LIBRARY_GUIDES.find((g) => g.id === id)).filter((g): g is LibraryGuide => !!g).map((g, i) => (
+                    <Link key={g.id} to={`/library/${g.id}`} className="relative block h-40 w-[250px] shrink-0 overflow-hidden rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
+                      <img src={areaPhoto(['emotional-regulation', 'sleep-rest', 'thought-patterns', 'low-mood'][i] ?? 'hope-rebuilding')} alt="" width={500} height={320} className="absolute inset-0 h-full w-full object-cover" />
+                      <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/30 to-transparent" aria-hidden="true" />
+                      <span className="absolute inset-x-4 bottom-3 text-background">
+                        <span className="block text-[12px] opacity-90">{t('libraryPage.minRead', { count: g.minutes, defaultValue: '{{count}} min read' })}</span>
+                        <span className="block font-display text-lg leading-tight">{g.title}</span>
+                      </span>
+                    </Link>
+                  ))}
+                </HorizontalScroll>
+              </section>
+              {LIBRARY_THEMES.map((theme) => {
+                const areas = theme.areas.map((id) => HUMAN_WELLBEING_MAP.find((a) => a.id === id)).filter((a): a is (typeof HUMAN_WELLBEING_MAP)[number] => !!a);
+                if (!areas.length) return null;
+                return (
+                  <section key={theme.title} aria-labelledby={`theme-${theme.title}`}>
+                    <h2 id={`theme-${theme.title}`} className="mb-3 font-display text-xl text-foreground">{t(`libraryPage.themes.${theme.title}`, theme.title)}</h2>
+                    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                      {areas.map((area) => (
+                        <button key={area.id} type="button" onClick={() => setParams({ area: area.id })} aria-label={area.title} className="relative h-28 overflow-hidden rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
+                          <img src={areaPhoto(area.id)} alt="" width={400} height={280} className="absolute inset-0 h-full w-full object-cover" />
+                          <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/25 to-transparent" aria-hidden="true" />
+                          <span aria-hidden="true" className="absolute inset-x-3 bottom-2.5 font-display text-[16px] leading-tight text-background">{AREA_SHORT[area.id] ?? area.title}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </section>
+                );
+              })}
+              {HUMAN_WELLBEING_MAP.some((a) => !LIBRARY_THEMES.some((th) => th.areas.includes(a.id))) && (
+                <section aria-labelledby="theme-more">
+                  <h2 id="theme-more" className="mb-3 font-display text-xl text-foreground">{t('libraryPage.themes.more', 'More')}</h2>
+                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                    {HUMAN_WELLBEING_MAP.filter((a) => !LIBRARY_THEMES.some((th) => th.areas.includes(a.id))).map((area) => (
+                      <button key={area.id} type="button" onClick={() => setParams({ area: area.id })} className="rounded-2xl border border-card-border bg-card px-3 py-4 text-left font-display text-[16px] text-foreground">{area.title}</button>
+                    ))}
+                  </div>
+                </section>
+              )}
             </div>
           ) : (
             <div>
