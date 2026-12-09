@@ -11,7 +11,6 @@ import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import {
   LIFE_EXPERIENCE_GROUPS,
@@ -24,6 +23,30 @@ import { cn } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
 import { markFocusPlanDirty, clearFocusPlanDirty, setFocusRegenInFlight } from '@/lib/focusPlanDirty';
 import { invokeFn } from '@/lib/invokeFn';
+import { MOMENT_IMAGES } from '@/lib/momentImages';
+
+const GROUP_IMAGE: Partial<Record<LifeExperienceGroup, string>> = {
+  daily_life_and_self: MOMENT_IMAGES['overthinking-exhaustion'],
+  relationships: MOMENT_IMAGES['disappointing-people'],
+  loss_and_change: MOMENT_IMAGES['lonely'],
+  identity_and_meaning: MOMENT_IMAGES['self-doubt'],
+  work_and_money: MOMENT_IMAGES['control-everything'],
+  trauma_and_past: MOMENT_IMAGES['ashamed'],
+  parenthood: MOMENT_IMAGES['asking-for-help'],
+  big_life_moments: MOMENT_IMAGES['life-figured-out'],
+  hidden_struggles: MOMENT_IMAGES['numb'],
+};
+const GROUP_SHORT: Partial<Record<LifeExperienceGroup, string>> = {
+  daily_life_and_self: 'Daily life',
+  relationships: 'Relationships',
+  loss_and_change: 'Loss',
+  identity_and_meaning: 'Self-worth',
+  work_and_money: 'Work & money',
+  trauma_and_past: 'The past',
+  parenthood: 'Parenting',
+  big_life_moments: 'Big changes',
+  hidden_struggles: 'Unspoken',
+};
 
 // One background regenerate shortly after the last change, so the dashboard
 // already has the fresh plan when the person gets there.
@@ -236,7 +259,7 @@ export default function FocusAreas() {
     window.scrollTo({ top: 0 });
   };
 
-  const defaultOpen = useMemo(() => LIFE_EXPERIENCE_GROUPS.map((g) => g.id), []);
+  const [activeGroup, setActiveGroup] = useState<LifeExperienceGroup>(LIFE_EXPERIENCE_GROUPS[0].id);
   const contextRefs = useRef<Record<string, HTMLTextAreaElement | null>>({});
   const scrollToContext = (key: string) => {
     const el = contextRefs.current[key];
@@ -253,21 +276,19 @@ export default function FocusAreas() {
         <button
           type="button"
           onClick={() => goBack()}
-          className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-4"
+          aria-label={t('focusAreasPage.back')}
+          className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-card shadow-sm hover:bg-muted"
         >
-          <ArrowLeft className="h-4 w-4" /> {t('focusAreasPage.back')}
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         </button>
 
-        <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground mb-2">
-          {isDetails ? t('focusAreasPage.stepTwo', 'Step 2 of 2 · Details') : t('focusAreasPage.stepOne', 'Step 1 of 2 · Choose')}
-        </p>
-        <h1 className="font-display text-2xl md:text-3xl text-foreground mb-2">
-          {isDetails ? t('focusAreasPage.detailsTitle', 'Tell us a little more') : t('focusAreasPage.title')}
+        <h1 className="font-display text-3xl leading-tight text-foreground md:text-4xl">
+          {isDetails ? t('focusAreasPage.detailsTitle', 'Tell us a little more') : t('focusAreasPage.titlePlain', 'What would you like help with?')}
         </h1>
-        <p className="font-display italic text-foreground/75 text-base leading-relaxed mb-6 max-w-2xl">
+        <p className="mt-2 mb-6 text-[15px] text-muted-foreground">
           {isDetails
-            ? t('focusAreasPage.detailsSubtitle', 'A line for each area and a sketch of your usual day. Your steps are built around this.')
-            : t('focusAreasPage.subtitle')}
+            ? t('focusAreasPage.detailsSubtitlePlain', 'Optional. It helps your daily steps fit your life.')
+            : t('focusAreasPage.subtitlePlain', 'Pick as many as fit. You can change this anytime.')}
         </p>
 
         {loading ? (
@@ -277,51 +298,73 @@ export default function FocusAreas() {
         ) : (
           <>
             {!isDetails && (<>
-            <Accordion type="single" collapsible defaultValue={Array.isArray(defaultOpen) ? defaultOpen[0] : (defaultOpen as any)} className="space-y-2">
-              {LIFE_EXPERIENCE_GROUPS.map((group) => (
-                <AccordionItem key={group.id} value={group.id} className="border-b border-border/60">
-                  <AccordionTrigger className="hover:no-underline py-4">
-                    <span className="font-display italic text-lg text-foreground text-left">
-                      {getGroupTitle(t, group.id)}
+            <div className="-mx-5 flex gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:px-0" role="group" aria-label={t('focusAreasPage.areasLabel', 'Areas')}>
+              {LIFE_EXPERIENCE_GROUPS.map((group) => {
+                const active = group.id === activeGroup;
+                const count = group.items.filter((i) => selected.has(i.id)).length;
+                return (
+                  <button
+                    key={group.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setActiveGroup(group.id)}
+                    className="w-[76px] shrink-0 text-center focus-visible:outline-none"
+                  >
+                    <span className={cn(
+                      'relative mx-auto block h-[72px] w-[72px] overflow-hidden rounded-full border-[3px] transition-colors',
+                      active ? 'border-forest' : 'border-transparent',
+                    )}>
+                      {GROUP_IMAGE[group.id] && <img src={GROUP_IMAGE[group.id]} alt="" width={144} height={144} className="h-full w-full object-cover" />}
+                      {count > 0 && (
+                        <span className="absolute bottom-0.5 right-0.5 flex h-6 min-w-6 items-center justify-center rounded-full bg-forest px-1.5 text-[11px] font-semibold text-background">{count}</span>
+                      )}
                     </span>
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-6">
-                    <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                      {group.items.map((item) => {
-                        const isSelected = selected.has(item.id);
-                        return (
-                          <div
-                            key={item.id}
-                            role="button"
-                            tabIndex={0}
+                    <span className={cn('mt-1.5 block text-[12px] leading-tight', active ? 'font-semibold text-foreground' : 'text-muted-foreground')}>
+                      {t(`focusAreasPage.short.${group.id}`, GROUP_SHORT[group.id] ?? getGroupTitle(t, group.id))}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {(() => {
+              const group = LIFE_EXPERIENCE_GROUPS.find((g) => g.id === activeGroup) ?? LIFE_EXPERIENCE_GROUPS[0];
+              const count = group.items.filter((i) => selected.has(i.id)).length;
+              return (
+                <section aria-labelledby="focus-group-title" className="mt-4 max-w-2xl overflow-hidden rounded-3xl border border-card-border bg-card">
+                  <div className="flex items-center justify-between px-4 pb-2 pt-4">
+                    <h2 id="focus-group-title" className="font-display text-xl text-foreground">{getGroupTitle(t, group.id)}</h2>
+                    {count > 0 && <span className="text-[12px] font-semibold text-forest">{t('focusAreasPage.chosenCount', { count, defaultValue: '{{count}} chosen' })}</span>}
+                  </div>
+                  <ul>
+                    {group.items.map((item) => {
+                      const isSelected = selected.has(item.id);
+                      return (
+                        <li key={item.id} className="border-t border-card-border">
+                          <button
+                            type="button"
+                            aria-pressed={isSelected}
                             onClick={() => toggle(item.id)}
-                            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(item.id); } }}
                             className={cn(
-                              'relative text-left p-3 rounded-xl border min-h-[52px] transition-all active:scale-[0.98] cursor-pointer',
-                              isSelected
-                                ? 'border-primary bg-primary/8'
-                                : 'border-border bg-card hover:border-primary/40',
+                              'flex min-h-[52px] w-full items-center justify-between gap-3 px-4 py-3 text-left text-[15px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest',
+                              isSelected ? 'bg-forest/[0.07] font-medium text-foreground' : 'text-foreground hover:bg-muted/50',
                             )}
                           >
-                            {isSelected && (
-                              <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-primary text-primary-foreground flex items-center justify-center">
-                                <Check className="h-3 w-3" />
-                              </span>
-                            )}
+                            <span>{getItemLabel(t, group.id, item.id)}</span>
                             <span className={cn(
-                              'block text-sm leading-snug pr-5',
-                              isSelected ? 'text-primary font-medium' : 'text-foreground',
-                            )}>
-                              {getItemLabel(t, group.id, item.id)}
+                              'flex h-6 w-6 shrink-0 items-center justify-center rounded-full',
+                              isSelected ? 'bg-forest text-background' : 'border-[1.5px] border-muted-foreground/40',
+                            )} aria-hidden="true">
+                              {isSelected && <Check className="h-3.5 w-3.5" />}
                             </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              );
+            })()}
             </>)}
 
             {isDetails && (() => {
@@ -333,7 +376,7 @@ export default function FocusAreas() {
               if (items.length === 0) return null;
               return (
                 <section className="mt-8 pt-6 border-t border-border/60">
-                  <h2 className="font-display italic text-lg text-foreground mb-1">{t('focusAreasPage.contextTitle', 'A little more, if you like')}</h2>
+                  <h2 className="font-display text-lg text-foreground mb-1">{t('focusAreasPage.contextTitle', 'A little more, if you like')}</h2>
                   <p className="text-sm text-muted-foreground mb-4">{t('focusAreasPage.contextSubtitle', "Optional. A line about what's happening helps Today's Focus give steps that fit you.")}</p>
                   <div className="grid gap-4 lg:grid-cols-2">
                     {items.map(({ key, label }) => (
@@ -357,7 +400,7 @@ export default function FocusAreas() {
             })()}
 
             {isDetails && <section className="mt-8 pt-6 border-t border-border/60">
-              <h2 className="font-display italic text-lg text-foreground mb-1">{t('focusAreasPage.myDayTitle', 'Your usual day')}</h2>
+              <h2 className="font-display text-lg text-foreground mb-1">{t('focusAreasPage.myDayTitle', 'Your usual day')}</h2>
               <p className="text-sm text-muted-foreground mb-3">{t('focusAreasPage.myDayHint', 'When you wake, work or study, who you are with, your evenings and when you sleep. Today\'s steps are fitted around this.')}</p>
               <Textarea
                 value={areaContext['__my_day'] ?? ''}
@@ -370,7 +413,7 @@ export default function FocusAreas() {
 
             {/* Something else */}
             {!isDetails && <section className="mt-8 pt-6 border-t border-border/60">
-              <h2 className="font-display italic text-lg text-foreground mb-3">{t('focusAreasPage.somethingElse')}</h2>
+              <h2 className="font-display text-lg text-foreground mb-3">{t('focusAreasPage.somethingElse')}</h2>
               <div className="flex gap-2 mb-3">
                 <Input
                   value={customDraft}
@@ -416,22 +459,19 @@ export default function FocusAreas() {
       {/* Sticky footer */}
       {!loading && (
         <div className="fixed bottom-0 inset-x-0 bg-background/95 backdrop-blur border-t border-border/60 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-          <div className="max-w-2xl mx-auto">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs text-primary font-medium inline-flex items-center gap-1">
-                {t('focusAreasPage.selectedCount', { count: totalCount })} ·
-                <span className="text-muted-foreground font-normal inline-block min-w-[9.5rem] transition-opacity duration-300">
-                  {saveVisible ? t('focusAreasPage.saving') : t('focusAreasPage.savedAutomatically')}
-                </span>
-              </span>
-            </div>
+          <div className="mx-auto flex max-w-2xl items-center gap-3">
+            <span className="min-w-0 flex-1 text-[13px] text-muted-foreground">
+              {totalCount === 0 && !isDetails
+                ? t('focusAreasPage.chooseOne', 'Choose at least one')
+                : <><span className="font-semibold text-forest">{t('focusAreasPage.chosenCount', { count: totalCount, defaultValue: '{{count}} chosen' })}</span> · {saveVisible ? t('focusAreasPage.saving') : t('focusAreasPage.savedShort', 'Saved')}</>}
+            </span>
             {isDetails ? (
-              <Button onClick={handleDone} className="w-full" size="lg">
+              <Button onClick={handleDone} className="rounded-full px-6" size="lg">
                 {t('focusAreasPage.showMySteps', 'Save and show my steps')}
               </Button>
             ) : (
-              <Button onClick={goToDetails} className="w-full" size="lg" disabled={totalCount === 0}>
-                {t('focusAreasPage.continueToDetails', 'Continue to details')}
+              <Button onClick={goToDetails} className="rounded-full px-6" size="lg" disabled={totalCount === 0}>
+                {t('focusAreasPage.continue', 'Continue')}
               </Button>
             )}
           </div>
