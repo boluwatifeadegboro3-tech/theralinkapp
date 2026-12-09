@@ -671,7 +671,7 @@
       "done": "Done"
     },
     "milestones": {
-      "title": "Therapy Milestones",
+      "title": "Milestones",
       "placeholder": "Record a milestone achieved...",
       "addAria": "Add milestone",
       "noMilestones": "No milestones recorded yet.",

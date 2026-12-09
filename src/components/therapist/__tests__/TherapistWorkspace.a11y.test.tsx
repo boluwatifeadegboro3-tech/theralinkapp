@@ -16,6 +16,8 @@ vi.mock("../SessionNotesEditor", () => ({ SessionNotesEditor: () => <div data-te
 vi.mock("../SessionNotesHistory", () => ({ SessionNotesHistory: () => <div data-testid="notes-history" /> }));
 vi.mock("../SessionPrepTab", () => ({ SessionPrepTab: () => <div data-testid="prep-tab" /> }));
 vi.mock("../BetweenSessionActivity", () => ({ BetweenSessionActivity: () => <div data-testid="between-session" /> }));
+vi.mock("@/components/session/SessionAgenda", () => ({ SessionAgenda: () => <div data-testid="agenda" /> }));
+vi.mock("@/components/coping/CopingPlanEditor", () => ({ CopingPlanEditor: () => <div data-testid="coping-plan" /> }));
 vi.mock("../SessionChargesCard", () => ({ SessionChargesCard: () => <div data-testid="session-charges" /> }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
@@ -43,7 +45,7 @@ const clients: Client[] = [
 const assignments: Assignment[] = [];
 
 describe("TherapistWorkspace accessibility", () => {
-  it("has no axe violations on the Treatment Plan tab with a goal and milestone added", async () => {
+  it("has no axe violations on the Plan tab with a milestone added", async () => {
     const { container } = render(
       <TherapistWorkspace
         activeClients={clients}
@@ -58,17 +60,31 @@ describe("TherapistWorkspace accessibility", () => {
         onGenerateSessionPrep={vi.fn()}
       />,
     );
-    const goalInput = await screen.findByPlaceholderText(/add a treatment goal/i);
-    fireEvent.change(goalInput, { target: { value: "Reduce anxiety" } });
-    fireEvent.click(screen.getByRole("button", { name: /add goal/i }));
-    expect(await screen.findByText("Reduce anxiety")).toBeInTheDocument();
-
-    const milestoneInput = screen.getByPlaceholderText(/record a milestone/i);
+    const milestoneInput = await screen.findByPlaceholderText(/record a milestone/i);
     fireEvent.change(milestoneInput, { target: { value: "Completed first module" } });
     fireEvent.click(screen.getByRole("button", { name: /add milestone/i }));
     expect(await screen.findByText("Completed first module")).toBeInTheDocument();
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+
+  it("shows the at-a-glance facts and five sections, with no axe violations", async () => {
+    const { container } = render(
+      <TherapistWorkspace
+        activeClients={clients}
+        onNavigate={vi.fn()}
+        allAssignments={assignments}
+        prepClientId={null}
+        sessionPrep={null}
+        prepLoading={false}
+        prepGeneratedAt={null}
+        onPrepClientSelect={vi.fn()}
+        onGenerateSessionPrep={vi.fn()}
+      />,
+    );
+    expect(await screen.findByText("Next session")).toBeInTheDocument();
+    expect(screen.getAllByRole("tab")).toHaveLength(5);
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

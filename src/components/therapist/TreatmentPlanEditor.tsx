@@ -59,13 +59,14 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
       <div className="mb-4 flex items-start gap-3">
         <span className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><FileText className="h-4 w-4 text-primary" aria-hidden="true" /></span>
         <div className="pt-0.5">
-          <h4 id="treatment-plan-heading" className="text-sm font-semibold text-foreground">Personal treatment plan</h4>
-          <p className="text-xs text-muted-foreground">Write it together in session and track the goals as you go. {clientName} only sees it when you share it.</p>
+          <h4 id="treatment-plan-heading" className="text-sm font-semibold text-foreground">Treatment plan</h4>
+          <p className="text-xs text-muted-foreground">{clientName} only sees it when you share it.</p>
         </div>
       </div>
       {loading ? <BrandLoader /> : (
         <div className="space-y-4">
-          {FIELDS.map((f) => (
+          {/* Goals are tracked in the list below; the old free-text goals box only shows if it already holds text. */}
+          {FIELDS.filter((f) => f.key !== 'goals' || plan.goals.trim()).map((f) => (
             <div key={f.key} className="space-y-1.5">
               <Label htmlFor={`tp-${f.key}`}>{f.label}</Label>
               <Textarea id={`tp-${f.key}`} rows={3} maxLength={4000} value={plan[f.key]} placeholder={f.placeholder}

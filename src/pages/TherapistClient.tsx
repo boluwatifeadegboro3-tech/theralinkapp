@@ -852,7 +852,7 @@ export default function TherapistClient() {
             // flags, what they want to bring up, homework, recent check-ins and
             // practice, intake, and a quick note for the record.
             <TabsContent value="before-session" className="space-y-6">
-              {therapistClientId && <SessionAgenda key={therapistClientId} connectionId={therapistClientId} />}
+              {therapistClientId && <SessionAgenda key={therapistClientId} connectionId={therapistClientId} viewer="therapist" />}
               <SessionClientBrief clientUserId={clientId!} clientName={client?.nickname || t('clientDetail.clientFallback')} />
             </TabsContent>
           )}
