@@ -97,7 +97,6 @@ const SessionRoom = lazyWithRetry(() => import("./pages/SessionRoom"));
 const Enterprise = lazyWithRetry(() => import("./pages/Enterprise"));
 const EnterpriseSetup = lazyWithRetry(() => import("./pages/EnterpriseSetup"));
 const OrganisationsLanding = lazyWithRetry(() => import("./pages/OrganisationsLanding"));
-const TherapistMarketplace = lazyWithRetry(() => import("./pages/TherapistMarketplace"));
 const TherapistProfilePage = lazyWithRetry(() => import("./pages/TherapistProfilePage"));
 const BecomeTherapist = lazyWithRetry(() => import("./pages/BecomeTherapist"));
 const TherapistPending = lazyWithRetry(() => import("./pages/TherapistPending"));
@@ -397,7 +396,7 @@ const router = createBrowserRouter(
         { path: "/therapist/demo-client-experience", element: <RequireTherapist><TherapistDemoClientExperience /></RequireTherapist> },
         { path: "/therapist/client/:clientId", element: <RequireTherapist><TherapistClient /></RequireTherapist> },
         { path: "/session/:sessionId", element: <RequireAuth><SessionRoom /></RequireAuth> },
-        { path: "/therapists", element: <TherapistMarketplace /> },
+        { path: "/therapists", element: <FindSupport /> },
         { path: "/therapists/:id", element: <TherapistProfilePage /> },
         { path: "/become-therapist", element: <BecomeTherapist /> },
         { path: "/therapist-signup", element: <Navigate to="/therapist/onboarding" replace /> },

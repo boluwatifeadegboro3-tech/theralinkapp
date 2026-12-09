@@ -15,6 +15,7 @@ import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 import { TherapistDiscoveryPanel, type DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
+import { TherapistMatching } from '@/components/findSupport/TherapistMatching';
 import { CompactDirectories } from '@/components/findSupport/DirectoriesSection';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import HERO from '@/assets/moments/asking-for-help.webp';
@@ -263,7 +264,9 @@ export default function FindSupport() {
           </section>
         )}
 
-        <section aria-labelledby="on-theralink-heading" className="mt-4">
+        {!loading && <TherapistMatching therapists={therapists} onOpen={(id) => navigateTo(`/therapists/${id}`)} />}
+
+        <section aria-labelledby="on-theralink-heading" className="mt-6">
           <h2 id="on-theralink-heading" className="mb-3 px-1 font-display text-xl text-foreground">{t('findSupportPage.therapistsOnTheralink')}</h2>
           <TherapistDiscoveryPanel
             therapists={therapists}

@@ -19,7 +19,7 @@ import { formatRate } from '@/lib/currencyUtils';
 import type { DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
 import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
 
-// Same palette/hash as the marketplace card's avatar (TherapistMarketplace.tsx)
+// Same palette/hash as the directory card avatar
 // so a therapist's initials circle is the same color on both surfaces.
 const AVATAR_COLORS = ['#7ec8a4', '#a4b8c4', '#c4a4b8', '#c4b8a4', '#a4c4b0', '#b8a4c4'];
 function avatarColorFor(id: string) {
