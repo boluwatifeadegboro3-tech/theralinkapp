@@ -3,12 +3,15 @@ import { eveningClosureSteps } from '../eveningClosure';
 import { eveningOptions } from '../eveningWindDown';
 
 describe('focus-aware evening closure', () => {
-  it('includes the selected work and relationship areas between arrival and closure', () => {
+  it('keeps three steps, with the first chosen focus area in the middle', () => {
     const steps = eveningClosureSteps([{ group: 'work_and_money', items: ['work_stressing_me'] }, { group: 'relationships', items: ['conflict_with_family'] }]);
-    expect(steps.map(item => item.id)).toEqual(['arrived', 'work_and_money', 'relationships', 'close']);
+    expect(steps.map(item => item.id)).toEqual(['arrived', 'work_and_money', 'close']);
   });
-  it('gives separate resting steps for explicitly selected racing thoughts and sleep', () => {
-    expect(eveningClosureSteps([{ group: 'daily_life_and_self', items: ['mind_wont_switch_off', 'sleep_stopped_working'] }]).map(item => item.id)).toEqual(['arrived', 'mind', 'sleep', 'close']);
+  it('uses racing thoughts first when selected', () => {
+    expect(eveningClosureSteps([{ group: 'daily_life_and_self', items: ['mind_wont_switch_off', 'sleep_stopped_working'] }]).map(item => item.id)).toEqual(['arrived', 'mind', 'close']);
+  });
+  it('lets the choice made on Home decide the middle step', () => {
+    expect(eveningClosureSteps([{ group: 'work_and_money', items: ['work_stressing_me'] }], [], 'body').map(item => item.id)).toEqual(['arrived', 'body', 'close']);
   });
   it('does not invent a focus from unrecognised data', () => {
     expect(eveningClosureSteps([{ group: 'work_and_money', items: ['made_up'] }]).map(item => item.id)).toEqual(['arrived', 'sleep', 'close']);

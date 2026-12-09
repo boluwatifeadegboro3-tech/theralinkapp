@@ -15,6 +15,7 @@ import { eveningClosureSteps } from '@/lib/eveningClosure';
 import { markEveningDone } from '@/lib/eveningWindDown';
 import { useEveningFocusAreas } from '@/hooks/useEveningFocusAreas';
 import { BrandLoader } from '@/components/BrandLoader';
+import NIGHT from '@/assets/moments/tearful.webp';
 
 export default function EveningRitual() {
   const { t } = useTranslation('dashboard');
@@ -117,8 +118,12 @@ export default function EveningRitual() {
 
   if (done) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background px-6">
-        <div className="text-center max-w-sm">
+      <div className="min-h-screen flex flex-col bg-background">
+        <div className="relative h-44 shrink-0 overflow-hidden sm:h-52">
+          <img src={NIGHT} alt="" width={1200} height={600} className="absolute inset-0 h-full w-full object-cover" />
+          <span className="absolute inset-0 bg-gradient-to-t from-foreground/70 to-transparent" aria-hidden="true" />
+        </div>
+        <div className="mx-auto mt-8 w-full max-w-sm px-6 text-center">
           <div className="w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-5">
             <Check className="h-6 w-6" />
           </div>
@@ -149,20 +154,23 @@ export default function EveningRitual() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <UnsavedChangesDialog guard={guard} whatIsLost={t('eveningRitualPage.unsavedWhat', "your answers to tonight's questions")} />
-      <header className="px-4 h-14 flex items-center">
-        <Button variant="ghost" size="sm" onClick={back} className="gap-1.5 text-muted-foreground">
+      <div className="relative h-44 shrink-0 overflow-hidden sm:h-52">
+        <img src={NIGHT} alt="" width={1200} height={600} className="absolute inset-0 h-full w-full object-cover" />
+        <span className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-foreground/10" aria-hidden="true" />
+        <Button variant="ghost" size="sm" onClick={back} className="absolute left-3 top-3 gap-1.5 rounded-full bg-card/90 text-foreground hover:bg-card">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           {t('eveningRitualPage.back')}
         </Button>
-      </header>
-      <main className="flex-1 flex items-center justify-center px-5 py-8 md:px-10">
-        <div className="w-full max-w-md md:max-w-none space-y-6">
-          <p className="text-sm text-muted-foreground">{t('eveningRitualPage.stepProgress', { current: step + 1, total: STEPS.length, defaultValue: 'Step {{current}} of {{total}}' })}</p>
-          <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>{s.eyebrow}</p>
-          <h1 className="font-display font-light text-2xl md:text-3xl text-foreground leading-tight tracking-tight">
-            {s.title}
-          </h1>
-          <p className="text-sm text-muted-foreground leading-relaxed">{s.helper}</p>
+        <div className="absolute inset-x-0 bottom-0 mx-auto max-w-md px-5 pb-4">
+          <p className="text-[13px] font-medium text-background/90">
+            {t('eveningRitualPage.stepProgress', { current: step + 1, total: STEPS.length, defaultValue: 'Step {{current}} of {{total}}' })} · {s.eyebrow}
+          </p>
+          <h1 className="mt-1 font-display text-2xl leading-tight text-background sm:text-3xl">{s.title}</h1>
+        </div>
+      </div>
+      <main className="flex-1 px-5 py-6">
+        <div className="mx-auto w-full max-w-md space-y-5">
+          <p className="text-[15px] leading-relaxed text-muted-foreground">{s.helper}</p>
 
           <Textarea
             key={`ritual-step-${step}`}
