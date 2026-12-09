@@ -29,9 +29,9 @@ describe('Progress section navigation', () => {
     const summary = screen.getByRole('tab', { name: 'Summary' });
     act(() => summary.focus());
     fireEvent.keyDown(summary, { key: 'ArrowRight' });
-    await waitFor(() => expect(screen.getByRole('tab', { name: 'Your life' })).toHaveFocus());
+    await waitFor(() => expect(screen.getByRole('tab', { name: 'Life' })).toHaveFocus());
     fireEvent.keyDown(document.activeElement as HTMLElement, { key: 'End' });
-    await waitFor(() => expect(screen.getByRole('tab', { name: 'Review & share' })).toHaveFocus());
+    await waitFor(() => expect(screen.getByRole('tab', { name: 'Share' })).toHaveFocus());
     expect(screen.getAllByRole('tab').filter((el) => el.tabIndex === 0)).toHaveLength(1);
   });
 });

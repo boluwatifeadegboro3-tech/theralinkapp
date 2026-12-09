@@ -80,7 +80,7 @@ export function AssessmentProgressCard() {
       {data.assessments.length ? (
         <ul className="mt-2 divide-y divide-border">{data.assessments.map((t) => <AssessmentRowView key={t.type} t={t} />)}</ul>
       ) : (
-        <p className="mt-3 text-sm text-muted-foreground">You haven't taken one yet. Taking one now gives you a starting point to compare against later.</p>
+        <p className="mt-3 text-sm text-muted-foreground">None taken yet. Your first one becomes the starting point.</p>
       )}
       <Link to="/assessment" className="mt-3 inline-flex rounded-full border border-border px-3 py-1.5 text-xs font-medium text-primary hover:border-primary/40">{data.assessments.length ? 'Take one again' : 'Take a questionnaire'}</Link>
     </section>
@@ -88,37 +88,22 @@ export function AssessmentProgressCard() {
 }
 
 /** Mind-body link, bounce-back speed, steady/hard day split and homework — each only when the data backs it. */
-export function HowYouCopeCard({ daily = [] }: { daily?: { entries: number; state?: string | null }[] }) {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- daily kept for callers
+export function HowYouCopeCard(_props: { daily?: { entries: number; state?: string | null }[] }) {
   const { data } = useExtras();
   if (!data) return null;
   const { sleep, bounce, homework } = data;
-  const counted = daily.filter((d) => d.entries > 0);
-  const steady = counted.filter((d) => d.state === 'steady').length;
-  const hard = counted.filter((d) => d.state === 'hard').length;
-  const hasDays = counted.length >= 3;
-  if (!sleep && !bounce && !homework && !hasDays) {
+  if (!sleep && !bounce && !homework) {
     return (
       <section className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
-        <p className="text-sm leading-6 text-muted-foreground">This fills in after a few more check-ins that include your sleep and mood. Nothing is guessed.</p>
+        <CardHeader icon={Activity} title="Sleep and bouncing back" />
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">Shows after a few more check-ins with a sleep rating.</p>
       </section>
     );
   }
   return (
     <section className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
-      <CardHeader icon={Activity} title="Recovery and steadiness" />
-      {hasDays && (
-        <div className="mt-4">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Your days</p>
-          <div className="mt-2 grid grid-cols-3 gap-2">
-            {[['With an entry', counted.length], ['Steadier', steady], ['Harder', hard]].map(([l, v]) => (
-              <div key={l} className="rounded-xl bg-muted/40 px-3 py-2.5">
-                <div className="text-[11px] text-muted-foreground">{l}</div>
-                <div className="mt-0.5 font-display text-xl tabular-nums text-foreground">{v}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+      <CardHeader icon={Activity} title="Sleep and bouncing back" />
       <div className="mt-5 divide-y divide-border">
         {sleep && (
           <div className="py-4 first:pt-0">
