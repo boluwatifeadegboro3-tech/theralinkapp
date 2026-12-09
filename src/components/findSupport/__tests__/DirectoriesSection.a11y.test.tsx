@@ -22,3 +22,19 @@ describe("DirectoriesSection accessibility", () => {
     expect(results).toHaveNoViolations();
   });
 });
+
+import { fireEvent } from "@/test/test-utils";
+import { CompactDirectories } from "../DirectoriesSection";
+
+describe("CompactDirectories", () => {
+  it("lists one region as rows and switches region from Other countries, with no axe violations", async () => {
+    const { container } = render(<main><CompactDirectories /></main>);
+    expect(screen.getByRole("heading", { level: 2 })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /other countries/i }));
+    const buttons = screen.getAllByRole("button").filter((b) => !/other countries/i.test(b.textContent ?? ""));
+    expect(buttons.length).toBeGreaterThan(0);
+    expect(await axe(container)).toHaveNoViolations();
+    fireEvent.click(buttons[0]);
+    expect(screen.getAllByRole("link").length).toBeGreaterThan(0);
+  });
+});

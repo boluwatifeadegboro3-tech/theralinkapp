@@ -196,7 +196,7 @@ export function TherapistDiscoveryPanel({
 
   const chipBase = 'text-xs px-2.5 py-1 rounded-full border transition-colors';
   const chipOn = { background: forestDeep, color: cream, borderColor: forestDeep };
-  const chipOff = { background: cream, color: ink, borderColor: `${sage}88` };
+  const chipOff = { background: cream, color: ink, borderColor: 'hsl(var(--card-border))' };
 
   // Quick-pick labels are translated for display, but therapists' stored
   // public_focus_areas always use the canonical English FOCUS_AREAS strings
@@ -230,13 +230,12 @@ export function TherapistDiscoveryPanel({
     <div>
       <div
         className="rounded-2xl p-4 sm:p-5 mb-6 space-y-4"
-        style={{ background: cream, border: `1px solid ${sage}55` }}
+        style={{ background: cream, border: '1px solid hsl(var(--card-border))' }}
       >
         {/* Search + location */}
-        <div className="grid sm:grid-cols-[1fr_220px] gap-3">
-          <div
-            className="flex items-center gap-2 rounded-xl px-3 py-2.5"
-            style={{ background: 'hsl(var(--card))', border: `1px solid ${sage}66` }}
+        <div
+            className="flex items-center gap-2 rounded-full px-4 py-2.5"
+            style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--card-border))' }}
           >
             <Search className="h-4 w-4 shrink-0" style={{ color: forestDeep }} />
             <input
@@ -248,19 +247,6 @@ export function TherapistDiscoveryPanel({
               aria-label={t('therapistDiscoveryPanel.searchAriaLabel')}
             />
           </div>
-          <select
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
-            className="rounded-xl px-3 py-2.5 text-[14px] outline-none"
-            style={{ background: 'hsl(var(--card))', border: `1px solid ${sage}66`, color: ink }}
-            aria-label={t('therapistDiscoveryPanel.locationAriaLabel')}
-          >
-            <option value="">{t('therapistDiscoveryPanel.anywhereWorldwide')}</option>
-            <option value="__online">{t('therapistDiscoveryPanel.onlineRemote')}</option>
-            {countryOptions.map((c) => <option key={c} value={c}>{c}</option>)}
-            {UK_REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
-          </select>
-        </div>
 
         {/* Quick picks: one tidy row that scrolls sideways on phones */}
         <div>
@@ -286,10 +272,17 @@ export function TherapistDiscoveryPanel({
               className={`${chipBase} whitespace-nowrap shrink-0`}
               style={acceptingOnly ? chipOn : chipOff}
             >{t('therapistDiscoveryPanel.acceptingClients')}</button>
+            <button
+              type="button"
+              aria-pressed={location === '__online'}
+              onClick={() => setLocation(l => (l === '__online' ? '' : '__online'))}
+              className={`${chipBase} whitespace-nowrap shrink-0`}
+              style={location === '__online' ? chipOn : chipOff}
+            >{t('therapistDiscoveryPanel.onlineChip', 'Online')}</button>
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-3 pt-1 border-t" style={{ borderColor: `${sage}44` }}>
+        <div className="flex items-center justify-between gap-3 pt-1 border-t" style={{ borderColor: 'hsl(var(--card-border))' }}>
           <button
             type="button"
             onClick={() => setShowMore(s => !s)}
@@ -314,8 +307,19 @@ export function TherapistDiscoveryPanel({
       {showMore && (
         <div
           className="rounded-2xl p-4 mb-4 space-y-4"
-          style={{ background: cream, border: `1px solid ${sage}55` }}
+          style={{ background: cream, border: '1px solid hsl(var(--card-border))' }}
         >
+          <div>
+            <div className="text-[12px] mb-2" style={{ color: inkSoft }}>{t('therapistDiscoveryPanel.where', 'Where')}</div>
+            <div className="flex flex-wrap gap-1.5">
+              {[...countryOptions, ...UK_REGIONS].map((c) => {
+                const on = location === c;
+                return (
+                  <button key={c} type="button" aria-pressed={on} onClick={() => setLocation(on ? '' : c)} className={chipBase} style={on ? chipOn : chipOff}>{c}</button>
+                );
+              })}
+            </div>
+          </div>
           <div>
             <div className="text-[12px] mb-2" style={{ color: inkSoft }}>{t('therapistDiscoveryPanel.whatTheyHelpWith')}</div>
             <div className="flex flex-wrap gap-1.5">
@@ -415,19 +419,19 @@ export function TherapistDiscoveryPanel({
         </p>
       )}
       {loading ? (
-        <div className="text-center py-12 text-[14px]" style={{ color: inkSoft, fontStyle: 'italic' }}>
+        <div className="text-center py-12 text-[14px]" style={{ color: inkSoft }}>
           {t('therapistDiscoveryPanel.loading')}
         </div>
       ) : filtered.length === 0 ? (
         <div
           className="rounded-2xl p-6 text-center max-w-2xl mx-auto"
-          style={{ background: cream, border: `1px solid ${sage}55` }}
+          style={{ background: cream, border: '1px solid hsl(var(--card-border))' }}
         >
           <p
-            className="text-[15px] italic leading-relaxed"
-            style={{ fontFamily: "var(--font-display)", color: inkSoft }}
+            className="text-[15px] leading-relaxed"
+            style={{ color: inkSoft }}
           >
-            {t('therapistDiscoveryPanel.noMatches')}
+            {t('therapistDiscoveryPanel.noMatchesShort', 'None open to new clients yet. Try the directories below.')}
           </p>
         </div>
       ) : (
