@@ -1332,7 +1332,7 @@
     "anonymous": "Anonymous"
   },
   "therapistDiscoveryPanel": {
-    "searchPlaceholder": "Search by name, issue, therapy type, or language…",
+    "searchPlaceholder": "Search by name or what you need",
     "searchAriaLabel": "Search therapists",
     "locationAriaLabel": "Location",
     "anywhereWorldwide": "Anywhere worldwide",

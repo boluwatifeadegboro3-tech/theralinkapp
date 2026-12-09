@@ -9,7 +9,7 @@ import { RequestConnectionDialog } from '@/components/client/RequestConnectionDi
 type RedeemResult = { ok?: boolean; error?: string; therapist_user_id?: string; therapist_name?: string | null };
 
 /** Connect with a therapist's code. Shared codes open the intake form first; the therapist reviews it before connecting. */
-export function ConnectWithCodeCard() {
+export function ConnectWithCodeCard({ compact = false }: { compact?: boolean } = {}) {
   const { toast } = useToast();
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
@@ -38,12 +38,12 @@ export function ConnectWithCodeCard() {
 
   return (
     <>
-      <form onSubmit={submit} className="rounded-2xl border border-border bg-card p-4 sm:p-5 space-y-3">
-        <div className="flex items-center gap-2">
+      <form onSubmit={submit} className={compact ? 'space-y-3' : 'rounded-2xl border border-border bg-card p-4 sm:p-5 space-y-3'}>
+        {!compact && <><div className="flex items-center gap-2">
           <KeyRound className="h-4 w-4 text-primary" aria-hidden="true" />
           <h2 className="text-sm font-semibold text-foreground">Already have a therapist on Theralink?</h2>
         </div>
-        <p className="text-xs text-muted-foreground">Enter the code they gave you. You'll fill in a short intake form so they can review it before connecting.</p>
+        <p className="text-xs text-muted-foreground">Enter the code they gave you. You'll fill in a short intake form so they can review it before connecting.</p></>}
         <div className="flex gap-2">
           <Input value={code} onChange={(e) => setCode(e.target.value)} placeholder="Therapist code" aria-label="Therapist code" className="rounded-full" maxLength={40} />
           <Button type="submit" disabled={busy || !code.trim()} className="rounded-full shrink-0">Continue</Button>

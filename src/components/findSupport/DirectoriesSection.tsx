@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ExternalLink, ChevronDown } from 'lucide-react';
+import { ExternalLink, ChevronDown, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 interface Directory {
@@ -212,3 +212,58 @@ export function DirectoriesSection({
 
 // Back-compat re-export so existing imports keep working.
 export { DirectoriesSection as UKDirectoriesSection };
+
+/** Region the visitor is most likely in, from the browser language. */
+export function guessDirectoryRegion(): string {
+  if (typeof navigator === 'undefined') return 'global';
+  const loc = (navigator.language || 'en').toLowerCase();
+  if (loc.includes('gb')) return 'uk';
+  if (loc.includes('us')) return 'us';
+  if (loc.includes('ca')) return 'ca';
+  if (loc.includes('au') || loc.includes('nz')) return 'au';
+  if (loc.includes('ie')) return 'ie';
+  if (loc.startsWith('de') || loc.startsWith('fr') || loc.startsWith('es') || loc.startsWith('it') || loc.startsWith('nl')) return 'eu';
+  return 'global';
+}
+
+/** One region's directories as a short list of rows; other regions sit behind "Other countries". */
+export function CompactDirectories() {
+  const { t } = useTranslation('findSupport');
+  const [region, setRegion] = useState(guessDirectoryRegion);
+  const [showOthers, setShowOthers] = useState(false);
+  const current = WORLD_DIRECTORIES.find((r) => r.id === region) ?? WORLD_DIRECTORIES[0];
+  return (
+    <section aria-labelledby="directories-heading" className="mt-7">
+      <h2 id="directories-heading" className="mb-2 px-1 text-[13px] font-semibold text-muted-foreground">
+        {t('directoriesSection.compactHeading', { place: t(`directoriesSection.regions.${current.regionKey}.label`), defaultValue: 'Directories: {{place}}' })}
+      </h2>
+      <ul className="overflow-hidden rounded-3xl border border-card-border bg-card">
+        {current.directories.map((d) => (
+          <li key={d.name + d.href} className="border-t border-card-border first:border-t-0">
+            <a href={d.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 px-4 py-3.5 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest">
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15px] font-medium text-foreground">{d.name}</span>
+                <span className="block truncate text-[13px] text-muted-foreground">{t(`directoriesSection.regions.${current.regionKey}.${d.descKey}`)}</span>
+              </span>
+              <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <span className="sr-only">{t('directoriesSection.opensNewTab', '(opens in a new tab)')}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <button type="button" aria-expanded={showOthers} onClick={() => setShowOthers((v) => !v)} className="mt-3 inline-flex items-center gap-1 px-1 text-[14px] font-semibold text-forest">
+        {t('directoriesSection.otherCountries', 'Other countries')}
+        <ChevronRight className={`h-4 w-4 transition-transform ${showOthers ? 'rotate-90' : ''}`} aria-hidden="true" />
+      </button>
+      {showOthers && (
+        <div className="mt-2 flex flex-wrap gap-2">
+          {WORLD_DIRECTORIES.filter((r) => r.id !== current.id).map((r) => (
+            <button key={r.id} type="button" onClick={() => { setRegion(r.id); setShowOthers(false); }} className="rounded-full border border-card-border bg-card px-3.5 py-2 text-[13px] text-foreground hover:bg-muted">
+              {t(`directoriesSection.regions.${r.regionKey}.label`)}
+            </button>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
