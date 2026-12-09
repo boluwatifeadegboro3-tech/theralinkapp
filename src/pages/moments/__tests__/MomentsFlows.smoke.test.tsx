@@ -91,9 +91,9 @@ describe("Moments flows smoke test (mocked backend)", () => {
     vi.stubGlobal('IntersectionObserver', undefined);
     render(<Panicky />, { initialEntries: ["/moments/panicky"] });
     await act(async () => { vi.advanceTimersByTime(20000); });
-    expect(screen.getByRole('heading', { name: 'Notice your feet and the chair' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Feel your feet on the floor' })).toBeInTheDocument();
     await act(async () => { vi.advanceTimersByTime(20000); });
-    expect(screen.getByRole('heading', { name: 'Breathe out longer than you breathe in' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Breathe out longer than in' })).toBeInTheDocument();
     await act(async () => { vi.advanceTimersByTime(40000); });
     vi.useRealTimers();
     vi.unstubAllGlobals();
