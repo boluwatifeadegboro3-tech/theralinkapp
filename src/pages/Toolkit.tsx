@@ -172,17 +172,6 @@ export default function Toolkit() {
         ) : (
           <section className="mt-5" aria-labelledby="toolkit-skills">
             <h2 id="toolkit-skills" className="sr-only">{t('toolkitPage.skillsHeading')}</h2>
-            <p className="mb-4 max-w-xl text-sm leading-6 text-muted-foreground">
-              {t('toolkitPage.skillsIntro')}
-            </p>
-            <details className="mb-5 max-w-xl rounded-xl border border-border/60 bg-card p-4 text-sm leading-6">
-              <summary className="cursor-pointer font-medium text-foreground">{t('toolkitPage.skillsGuideTitle', { defaultValue: 'How skills work' })}</summary>
-              <ol className="mt-2 list-decimal pl-5 text-muted-foreground">
-                <li>{t('toolkitPage.skillsGuide1', { defaultValue: 'Skills are techniques you practise on calm days so they work when things get hard.' })}</li>
-                <li>{t('toolkitPage.skillsGuide2', { defaultValue: 'Open one, read what it is for, then follow the guided steps and timer.' })}</li>
-                <li>{t('toolkitPage.skillsGuide3', { defaultValue: 'Afterwards rate how confident you felt. Practising a few times a week builds the habit.' })}</li>
-              </ol>
-            </details>
             <SkillsPanel initialSearch={skillSearch} openSkillId={openSkillId} onOpened={clearOpenSkill} />
           </section>
         )}
