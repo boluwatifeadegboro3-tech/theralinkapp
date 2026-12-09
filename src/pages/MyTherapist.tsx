@@ -41,6 +41,7 @@ import { addDays, startOfWeek } from 'date-fns';
 import { format } from '@/lib/dateFormat';
 import { PendingInvitationsCard } from '@/components/client/PendingInvitationsCard';
 import { ConnectionsCard } from '@/components/dashboard/ConnectionsCard';
+import { ConnectionsPanel } from '@/pages/Connections';
 interface TherapistConnection {
   connectionId: string;
   therapistUserId: string;
@@ -560,6 +561,14 @@ export default function MyTherapist() {
           <ConnectionsCard />
         </div>
         <div className="w-full max-w-lg text-left"><InviteMyTherapistCard /></div>
+        {/* Requests and history (formerly the Connections page). */}
+        <details id="requests" open={typeof window !== 'undefined' && window.location.hash === '#requests'} className="group w-full max-w-lg rounded-2xl border border-border bg-card text-left">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 text-[15px] font-semibold text-foreground">
+            {t('myTherapist.requestsAndHistory', 'Requests and history')}
+            <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <div className="border-t border-border px-4 pb-4 pt-2"><ConnectionsPanel /></div>
+        </details>
         <Button onClick={() => goBack()} variant="outline">
           <ArrowLeft className="h-4 w-4 mr-2" />
           {t('actions.back')}
@@ -596,6 +605,14 @@ export default function MyTherapist() {
           <PendingInvitationsCard />
           <ConnectionsCard />
         </div>
+        {/* Requests and history (formerly the Connections page). */}
+        <details id="requests" open={typeof window !== 'undefined' && window.location.hash === '#requests'} className="group w-full rounded-2xl border border-border bg-card text-left">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 text-[15px] font-semibold text-foreground">
+            {t('myTherapist.requestsAndHistory', 'Requests and history')}
+            <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <div className="border-t border-border px-4 pb-4 pt-2"><ConnectionsPanel /></div>
+        </details>
         {/* My therapists — only when there is more than one active connection */}
         {connections.length > 1 && (
           <div>
