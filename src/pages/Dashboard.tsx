@@ -33,6 +33,7 @@ import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
+import { FirstWeekCard } from '@/components/dashboard/FirstWeekCard';
 
 import TheraPulseCard from '@/components/dashboard/TheraPulseCard';
 
@@ -307,6 +308,9 @@ export default function Dashboard() {
                       </PageErrorBoundary>
                     </div>
                   </FadeInSection>
+                  <PageErrorBoundary>
+                    <FirstWeekCard />
+                  </PageErrorBoundary>
                 </div>
 
                 {/* YOUR CARE, then the feelings grid for later moments. */}

@@ -1,3 +1,4 @@
+import { momentImageForPath } from '@/lib/momentImages';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -387,26 +388,20 @@ export default function Library() {
         )}
 
 
-        <button
-          type="button"
-          onClick={() => navigate('/sprint')}
-          className="w-full text-left rounded-3xl bg-card border border-card-border/70 p-6 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift"
+        <Link
+          to="/sprint"
+          className="group block overflow-hidden rounded-3xl border border-card-border/70 bg-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transform-none"
         >
-          <div className="flex items-start gap-4">
-            <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-              <Zap className="h-5 w-5" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="font-display text-lg text-foreground">
-                {t('libraryPage.stabilitySprintTitle', { defaultValue: 'Stability Sprint' })}
-              </p>
-              <p className="text-sm text-muted-foreground mt-1 leading-snug">
-                {t('libraryPage.stabilitySprintDescription', { defaultValue: 'A focused 7-day programme to rebuild stability and daily healthy habits.' })}
-              </p>
-            </div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 mt-1" />
+          <div className="aspect-[16/10] overflow-hidden">
+            <img src={momentImageForPath('/moments/starting-again')} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transform-none" />
           </div>
-        </button>
+          <div className="p-5">
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">7 days · Start here</p>
+            <p className="font-display text-[22px] leading-tight text-foreground">{t('libraryPage.firstWeekTitle', { defaultValue: 'Your first week' })}</p>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">{t('libraryPage.firstWeekDescription', { defaultValue: 'One short step a day for seven days.' })}</p>
+            <p className="mt-3 text-sm font-medium text-primary">See the course</p>
+          </div>
+        </Link>
         </>)}
 
         {section === 'reads' && (<div id="library-reads" className="space-y-7 scroll-mt-20">
