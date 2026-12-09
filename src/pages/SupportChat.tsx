@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Shield, PenSquare, History } from 'lucide-react';
+import { PenSquare, History, SlidersHorizontal } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SupportChatContainer } from '@/components/support';
 import type { SupportChatHandle } from '@/components/support/SupportChatContainer';
@@ -51,31 +51,32 @@ export default function SupportChat() {
             </Button>
           ) : <SmartBackButton label={t('nav.back')} className="h-8" />}
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            <Button
-              variant="ghost"
-              size="sm"
+          {/* Three clear actions, each with a label: start over, past chats, how Thera talks to you. */}
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
               onClick={() => chatRef.current?.newChat()}
-              className="h-10 w-10 sm:w-auto px-0 sm:px-3 gap-1.5 rounded-full text-muted-foreground"
+              className="flex min-h-11 min-w-[60px] flex-col items-center justify-center gap-0.5 rounded-xl px-2 text-[11px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <PenSquare className="w-4 h-4" />
-              <span className="sr-only sm:not-sr-only text-xs font-medium">{t('support:chatContainer.newChatLabel', 'New chat')}</span>
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
+              <PenSquare className="h-[18px] w-[18px]" aria-hidden="true" />
+              {t('support:chatContainer.newChatShort', 'New chat')}
+            </button>
+            <button
+              type="button"
               onClick={() => setHistoryOpen(true)}
-              className="h-10 w-10 sm:w-auto px-0 sm:px-3 gap-1.5 rounded-full text-muted-foreground"
+              className="flex min-h-11 min-w-[60px] flex-col items-center justify-center gap-0.5 rounded-xl px-2 text-[11px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <History className="w-4 h-4" />
-              <span className="sr-only sm:not-sr-only text-xs font-medium">{t('support:chatContainer.historyLabel', 'History')}</span>
-            </Button>
-            <Button variant="ghost" size="sm" asChild className="h-8 text-muted-foreground">
-              <Link to="/get-help">
-                <Shield className="w-4 h-4 mr-1" />
-                {t('nav.crisis')}
-              </Link>
-            </Button>
+              <History className="h-[18px] w-[18px]" aria-hidden="true" />
+              {t('support:chatContainer.historyLabel', 'History')}
+            </button>
+            <Link
+              to="/settings#tone"
+              aria-label={t('support:chatContainer.emptyState.adjustTone', 'Adjust tone and pronouns')}
+              className="flex min-h-11 min-w-[60px] flex-col items-center justify-center gap-0.5 rounded-xl px-2 text-[11px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <SlidersHorizontal className="h-[18px] w-[18px]" aria-hidden="true" />
+              {t('support:chatContainer.toneShort', 'Tone')}
+            </Link>
           </div>
         </div>
       </header>

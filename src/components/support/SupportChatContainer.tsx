@@ -265,19 +265,17 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
                 transition={{ duration: 0.35, ease: [0.22, 0.61, 0.36, 1] }}
                 className="mx-auto w-full max-w-2xl px-5 sm:px-8 pt-4 pb-10"
               >
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-                  <div className="flex h-16 w-16 sm:h-20 sm:w-20 shrink-0 items-center justify-center rounded-full bg-sage-pale text-forest">
-                    <TheralinkLogo size="md" className="sm:h-12" />
+                {/* A short hello: who Thera is, in one small card. */}
+                <div className="flex items-start gap-3 rounded-2xl border border-border/60 bg-card p-4">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage-pale text-forest">
+                    <TheralinkLogo size="sm" />
                   </div>
-                  <div className="flex-1 rounded-3xl rounded-tl-lg border border-border/60 bg-card p-5 sm:p-6 shadow-[0_1px_2px_hsl(var(--foreground)/0.04)]">
-                    <h2 className="font-display text-2xl text-foreground">
+                  <div className="min-w-0">
+                    <h2 className="font-display text-xl leading-tight text-foreground">
                       {t('support:chatConcept.welcome', "Hi, I'm Thera.")}
                     </h2>
-                    <p className="mt-2 leading-relaxed text-muted-foreground">
-                      {t('support:chatConcept.introduction', "I'm here to listen, support, and help you explore whatever's on your mind.")}
-                    </p>
-                    <p className="mt-3 font-medium text-foreground">
-                      {displayGreeting}
+                    <p className="mt-1 text-[14px] leading-snug text-muted-foreground">
+                      {t('support:chatConcept.introductionShort', "I'm here to listen and help with whatever's on your mind.")}
                     </p>
                   </div>
                 </div>
@@ -288,14 +286,9 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
                   </div>
                 ) : (
                   <>
-                    <div className="mt-8">
+                    <div className="mt-6">
                       <TheraModePicker value={mode} onChange={setMode} disabled={isLoading} />
                     </div>
-                    <p className="mt-5 text-xs text-muted-foreground">
-                      <Link to="/settings#tone" className="text-primary underline underline-offset-4">
-                        {t('support:chatContainer.emptyState.adjustTone', 'Adjust tone and pronouns')}
-                      </Link>
-                    </p>
                   </>
                 )}
 
