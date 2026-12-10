@@ -27,7 +27,7 @@ describe("RejectionReframe accessibility", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
 
-    await screen.findByPlaceholderText(/doesn't predict every future one/i);
+    await screen.findByPlaceholderText(/doesn't predict the next one/i);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });

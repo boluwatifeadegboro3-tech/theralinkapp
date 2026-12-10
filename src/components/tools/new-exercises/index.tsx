@@ -16,7 +16,7 @@ export function OppositeActionPlanner() {
       config={{
         toolType: 'opposite_action',
         title: 'Opposite action',
-        summary: 'When a feeling pushes you toward something that keeps it going, plan one small action in the other direction.',
+        summary: 'Plan one small step against an urge that keeps a feeling going.',
         howTo: [
           'Name the feeling that is strongest right now.',
           'Notice what it is urging you to do.',
