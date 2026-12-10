@@ -45,7 +45,7 @@ const STATUS_STYLE: Record<Status, string> = {
 const FILTER_KEYS = ['all', 'connection', 'session', 'received', 'sent', 'pending', 'accepted', 'declined', 'cancelled'] as const;
 type FilterKey = typeof FILTER_KEYS[number];
 
-export function SessionRequestsCard() {
+export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?: (count: number) => void } = {}) {
   const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const { toast } = useToast();
@@ -311,6 +311,7 @@ export function SessionRequestsCard() {
   }, [rows, filter]);
 
   const openCount = rows.filter(r => r.status === 'pending' && r.direction === 'received').length;
+  useEffect(() => { onOpenCountChange?.(openCount); }, [openCount, onOpenCountChange]);
 
   const respondConnection = async (row: Row, action: 'accepted' | 'declined') => {
     setBusy(row.id);
@@ -551,11 +552,10 @@ export function SessionRequestsCard() {
 
   return (
     <div className="space-y-6">
-      {openCount > 0 && <Badge variant="secondary">{t('sessionRequestsCard.waiting', { count: openCount })}</Badge>}
         {/* Connection vs session requests — a two-option switch instead of
             always showing both stacked sections at once. */}
         <div
-          className="grid grid-cols-2 gap-1 rounded-full border border-border bg-muted/40 p-1"
+          className="grid grid-cols-2 gap-1 rounded-2xl bg-muted/70 p-1"
           role="tablist"
           aria-label={t('sessionRequestsCard.requestTypeAriaLabel')}
         >
@@ -564,41 +564,49 @@ export function SessionRequestsCard() {
             role="tab"
             aria-selected={requestTab === 'connection'}
             onClick={() => setRequestTab('connection')}
-            className={`flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-xs font-medium transition-colors ${
-              requestTab === 'connection' ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+            className={`flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
+              requestTab === 'connection' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
             }`}
           >
-            <UserPlus className="h-3.5 w-3.5" />
-            {t('sessionRequestsCard.connectionRequestsTitle')}
-            <span className={requestTab === 'connection' ? 'opacity-90' : 'text-muted-foreground'}>({openConnections.length})</span>
+            {t('sessionRequestsCard.peopleTab', 'People')} · {openConnections.length}
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={requestTab === 'session'}
             onClick={() => setRequestTab('session')}
-            className={`flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-xs font-medium transition-colors ${
-              requestTab === 'session' ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+            className={`flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
+              requestTab === 'session' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
             }`}
           >
-            <CalendarClock className="h-3.5 w-3.5" />
-            {t('sessionRequestsCard.sessionRequestsTitle')}
-            <span className={requestTab === 'session' ? 'opacity-90' : 'text-muted-foreground'}>({openSessions.length})</span>
+            {t('sessionRequestsCard.sessionsTab', 'Sessions')} · {openSessions.length}
           </button>
         </div>
 
-        <section className="space-y-3">
-          <p className="text-xs text-muted-foreground">
-            {requestTab === 'connection' ? t('sessionRequestsCard.connectionRequestsDesc') : t('sessionRequestsCard.sessionRequestsDesc')}
+        {activeOpen.length === 0 ? (
+          <p className="rounded-3xl border border-card-border bg-card px-5 py-6 text-center text-sm text-muted-foreground">
+            {requestTab === 'connection' ? t('sessionRequestsCard.noConnectionRequests') : t('sessionRequestsCard.noSessionRequests')}
           </p>
-          {activeOpen.length === 0 ? (
-            <p className="text-sm text-muted-foreground py-1">
-              {requestTab === 'connection' ? t('sessionRequestsCard.noConnectionRequests') : t('sessionRequestsCard.noSessionRequests')}
-            </p>
-          ) : (
-            <div className="space-y-3">{activeOpen.map(renderRow)}</div>
-          )}
-        </section>
+        ) : (
+          <>
+            {activeOpen.some((r) => r.direction === 'received') && (
+              <section className="space-y-3" aria-labelledby="requests-waiting">
+                <h3 id="requests-waiting" className="px-1 text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                  {t('sessionRequestsCard.waitingForYou', 'Waiting for you')}
+                </h3>
+                <div className="space-y-3">{activeOpen.filter((r) => r.direction === 'received').map(renderRow)}</div>
+              </section>
+            )}
+            {activeOpen.some((r) => r.direction === 'sent') && (
+              <section className="space-y-3" aria-labelledby="requests-sent">
+                <h3 id="requests-sent" className="px-1 text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                  {requestTab === 'connection' ? t('sessionRequestsCard.youInvited', 'You invited') : t('sessionRequestsCard.youOffered', 'Times you offered')}
+                </h3>
+                <div className="space-y-3">{activeOpen.filter((r) => r.direction === 'sent').map(renderRow)}</div>
+              </section>
+            )}
+          </>
+        )}
 
         {/* Everything already dealt with, folded away */}
         {pastRows.length > 0 && (
@@ -698,46 +706,68 @@ function RequestRow(p: RowProps) {
   const KindIcon = row.kind === 'connection' ? UserPlus : CalendarClock;
   const isPending = row.status === 'pending';
 
+  const isNew = isPending && row.direction === 'received';
+  const subline = row.direction === 'sent'
+    ? (row.source === 'client_invitations'
+        ? t('sessionRequestsCard.sentAgo', 'Sent {{when}}', { when: formatDistanceToNow(new Date(row.createdAt), { addSuffix: true }) })
+        : [row.meta, formatDistanceToNow(new Date(row.createdAt), { addSuffix: true })].filter(Boolean).join(' · '))
+    : [row.kind === 'connection' ? t('sessionRequestsCard.wantsToWork', 'Wants to work with you') : row.meta, formatDistanceToNow(new Date(row.createdAt), { addSuffix: true })].filter(Boolean).join(' · ');
+  const statusLabel = row.status === 'pending' && row.direction === 'sent'
+    ? t('sessionRequestsCard.statusWaiting', 'Waiting')
+    : t(`sessionRequestsCard.status.${row.status}`, row.status.charAt(0).toUpperCase() + row.status.slice(1));
+
   return (
-    <div className="p-3 rounded-lg border space-y-2">
-      <div className="flex items-baseline justify-between gap-2 flex-wrap">
-        <div className="min-w-0">
-          <p className="font-medium flex items-center gap-1.5 truncate">
-            <KindIcon className="h-4 w-4 text-primary shrink-0" />
-            <span className="truncate">{row.displayName}</span>
-          </p>
-          <p className="text-xs text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-0.5">
-            <span className="inline-flex items-center gap-1">
-              {row.direction === 'sent'
-                ? <><Send className="h-3 w-3" /> {t('sessionRequestsCard.sent')}</>
-                : <><Mail className="h-3 w-3" /> {t('sessionRequestsCard.received')}</>}
-            </span>
-            <span>·</span>
-            <span>{row.kind === 'connection' ? t('sessionRequestsCard.connectionLabel') : t('sessionRequestsCard.sessionLabel')} {t('sessionRequestsCard.requestSuffix')}</span>
-            {row.meta && <><span>·</span><span className="truncate">{row.meta}</span></>}
-            {row.ageRange && <><span>·</span><span>{row.ageRange}</span></>}
-            {row.topGoal && <><span>·</span><span className="truncate">{row.topGoal}</span></>}
-            <span>·</span>
-            <span>{formatDistanceToNow(new Date(row.createdAt), { addSuffix: true })}</span>
-          </p>
+    <div className="space-y-3 rounded-3xl border border-card-border bg-card p-4 sm:p-5">
+      <div className="flex items-center gap-3">
+        <span aria-hidden="true" className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-lg font-semibold text-white ${row.direction === 'sent' ? 'bg-[#8a6fc7]' : 'bg-[#c4623a]'}`}>
+          {row.kind === 'connection' ? (row.displayName || '?').charAt(0).toUpperCase() : <KindIcon className="h-5 w-5" />}
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-base font-semibold text-foreground">{row.displayName}</p>
+          <p className="truncate text-[13px] text-muted-foreground">{subline}</p>
         </div>
-        <Badge
-          variant="outline"
-          className={`capitalize text-[10px] ${STATUS_STYLE[row.status] ?? ''}`}
-        >
-          {row.status}
-        </Badge>
+        {isNew ? (
+          <span className="shrink-0 rounded-full bg-[#fbe9e1] px-2.5 py-1 text-xs font-bold text-[#a24b2a]">{t('sessionRequestsCard.new', 'New')}</span>
+        ) : (
+          <Badge variant="outline" className={`shrink-0 rounded-full text-[11px] ${STATUS_STYLE[row.status] ?? ''}`}>{statusLabel}</Badge>
+        )}
       </div>
-      {row.note && <p className="text-sm italic text-foreground/80">"{row.note}"</p>}
+      {(row.topGoal || row.ageRange) && (
+        <dl className="space-y-2 rounded-2xl bg-muted/50 px-4 py-3">
+          {row.topGoal && (
+            <div>
+              <dt className="text-xs text-muted-foreground">{t('sessionRequestsCard.lookingFor', 'Looking for help with')}</dt>
+              <dd className="text-sm text-foreground">{row.topGoal}</dd>
+            </div>
+          )}
+          {row.ageRange && (
+            <div className={row.topGoal ? 'border-t border-border/60 pt-2' : ''}>
+              <dt className="text-xs text-muted-foreground">{t('sessionRequestsCard.age', 'Age')}</dt>
+              <dd className="text-sm text-foreground">{row.ageRange}</dd>
+            </div>
+          )}
+        </dl>
+      )}
+      {row.note && <p className="text-sm text-foreground/80">“{row.note}”</p>}
 
       {isPending && row.direction === 'received' && (
         <div className="flex gap-2 pt-1 flex-wrap">
           {row.source === 'client_requests' && (
-            // Accept / decline live inside the review dialog so the
+            // Accept and decline both open the intake review first, so the
             // therapist always reads the intake form before deciding.
-            <Button size="sm" onClick={p.onPreview} disabled={p.busy}>
-              <Eye className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.reviewIntake', 'Review intake to respond')}
-            </Button>
+            <div className="w-full">
+              <div className="grid grid-cols-2 gap-2">
+                <Button variant="outline" className="h-11 rounded-full" onClick={p.onPreview} disabled={p.busy}>
+                  <Eye className="h-4 w-4 mr-1" aria-hidden="true" /> {t('sessionRequestsCard.readIntake', 'Read intake')}
+                </Button>
+                <Button className="h-11 rounded-full" onClick={p.onPreview} disabled={p.busy}>
+                  {t('sessionRequestsCard.accept')}
+                </Button>
+              </div>
+              <button type="button" onClick={p.onPreview} disabled={p.busy} className="mt-2 w-full py-1 text-center text-sm text-muted-foreground hover:text-foreground">
+                {t('sessionRequestsCard.decline')}
+              </button>
+            </div>
           )}
           {row.source === 'session_requests' && (
             <>
