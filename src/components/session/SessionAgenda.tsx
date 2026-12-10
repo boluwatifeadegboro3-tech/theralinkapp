@@ -34,7 +34,7 @@ export function SessionAgenda({ connectionId, viewer = 'client', otherName }: { 
   const toggle = async (topicId: string, discussed: boolean) => { const result = await supabase.from('session_agenda_items').update({ discussed }).eq('id', topicId).eq('therapist_client_id', connectionId); notify(!!result.error); };
   const remove = async (topicId: string) => { if (!user) return; const result = await supabase.from('session_agenda_items').delete().eq('id', topicId).eq('author_user_id', user.id); notify(!!result.error); };
   const shown = (data ?? []).filter(t => t.discussed === history);
-  return <section className="space-y-2" aria-labelledby={`${id}-title`}>
+  return <section id="session-agenda" className="scroll-mt-4 space-y-2" aria-labelledby={`${id}-title`}>
     <header className="flex items-center justify-between gap-3 px-1">
       <h2 id={`${id}-title`} className="font-sans text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">{forTherapist ? 'Topics to talk about' : 'Topics for next session'}</h2>
       <div className="flex items-center gap-1">

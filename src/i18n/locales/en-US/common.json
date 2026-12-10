@@ -117,7 +117,13 @@
     "betweenShort": "Between",
     "carePlanShort": "Care plan",
     "bookAnotherTime": "Book another time",
-    "noTimesShort": "No open times yet. Message {{name}} to find one."
+    "noTimesShort": "No open times yet. Message {{name}} to find one.",
+    "toDo": "To do",
+    "nothingToDo": "Nothing to do right now.",
+    "dueOn": "Due {{date}}",
+    "fromName": "From {{name}}",
+    "markDone": "Mark done",
+    "doneHeading": "Done"
   },
   "actions": {
     "save": "Save",

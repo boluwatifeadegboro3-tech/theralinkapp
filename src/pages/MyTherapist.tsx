@@ -34,7 +34,8 @@ import { IntakeFormCard } from '@/components/client/IntakeFormCard';
 import { CopingPlanCard } from '@/components/coping/CopingPlanCard';
 import { ShareEarlierEntriesCard } from '@/components/client/ShareEarlierEntriesCard';
 import { SessionAgenda } from '@/components/session/SessionAgenda';
-import { FromTherapistCard } from '@/components/dashboard/premium/FromTherapistCard';
+import { momentImageForPath } from '@/lib/momentImages';
+import betweenPhoto from '@/assets/topic-grounding.webp';
 import { WeekSnapshotCard } from '@/components/session/WeekSnapshotCard';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { useSavedSessionFee } from '@/hooks/useSavedSessionFee';
@@ -69,6 +70,7 @@ interface Assignment {
   status: string;
   due_date: string | null;
   created_at: string;
+  completed_at?: string | null;
 }
 
 interface AvailabilitySlot {
@@ -296,7 +298,7 @@ export default function MyTherapist() {
     const [{ data: assignmentsData }, { data: slotsData }, { data: pendingReqs }] = await Promise.all([
       supabase
         .from('therapist_assignments')
-        .select('id, title, instructions, assignment_type, assignment_id, suggestion_type, suggestion_target, resource_url, status, due_date, created_at')
+        .select('id, title, instructions, assignment_type, assignment_id, suggestion_type, suggestion_target, resource_url, status, due_date, created_at, completed_at')
         .eq('client_id', user.id)
         .order('created_at', { ascending: false }),
       (supabase as any)
@@ -901,84 +903,90 @@ export default function MyTherapist() {
 
           {/* Between sessions: what the therapist sent and the week so far */}
           <TabsContent value="between" className="mt-4 space-y-6">
-        <div className="grid min-w-0 gap-6 lg:grid-cols-2">
-          <FromTherapistCard therapistUserId={connection.therapistUserId} />
-          <WeekSnapshotCard connectionId={connection.connectionId} />
-        </div>
-            <div className="space-y-3">
-              <h3 className="text-sm font-semibold text-foreground">{t('myTherapist.exercises')}</h3>
-            {assignments.length === 0 ? (
-              <Card className="border-dashed">
-                <CardContent className="p-8 text-center">
-                  <BookOpen className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
-                  <p className="text-muted-foreground">{t('myTherapist.noExercises')}</p>
-                </CardContent>
-              </Card>
-            ) : (
-              [...assignments].sort((x, y) => Number(x.status === 'completed') - Number(y.status === 'completed')).map((a, i, arr) => {
-                const showPastHeading = a.status === 'completed' && (i === 0 || arr[i - 1].status !== 'completed');
-                const startPath = getStartPath(a);
-                const isPending = a.status !== 'completed';
-                return (
-                  <div key={a.id} className="space-y-3">
-                  {showPastHeading && <h3 className="pt-2 text-sm font-semibold text-muted-foreground">{t('myTherapist.pastHistory', 'History: done before')}</h3>}
-                  <Card className={`border-border/50 ${isPending ? 'border-primary/20' : ''}`}>
-                    <CardContent className="p-4">
-                      <div className="flex items-start gap-3">
-                        <div className="p-2 rounded-full bg-primary/10 text-primary mt-0.5 shrink-0">
-                          {getTypeIcon(a.assignment_type)}
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-start justify-between gap-2">
-                            <p className="font-medium text-foreground">{a.title}</p>
-                            <div className="shrink-0">{getStatusBadge(a.status)}</div>
-                          </div>
-                          {a.instructions && (
-                            <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{a.instructions}</p>
-                          )}
-                          {externalAssignmentUrl(a) && (
-                            <a href={externalAssignmentUrl(a)!} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex max-w-full items-center gap-1 truncate text-sm text-primary underline underline-offset-4">
-                              <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" /> <span className="truncate">{externalAssignmentUrl(a)}</span>
-                            </a>
-                          )}
-                          {a.due_date && (
-                            <p className="text-xs text-muted-foreground mt-2">
-                              {t('myTherapist.dueDate', { date: new Date(a.due_date).toLocaleDateString() })}
-                            </p>
-                          )}
-                          {isPending && (
-                            <div className="flex items-center gap-2 mt-3 flex-wrap">
-                              {startPath && (
-                                <Button
-                                  size="sm"
-                                  variant="soft"
-                                  className="h-7 px-3 text-xs gap-1.5"
-                                  onClick={() => (opensExternally(a) ? window.open(externalAssignmentUrl(a)!, '_blank', 'noopener,noreferrer') : navigate(startPath))}
-                                >
-                                  <ExternalLink className="h-3 w-3" />
-                                  {t('myTherapist.start')}
-                                </Button>
-                              )}
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                className="h-7 px-3 text-xs gap-1.5"
-                                onClick={() => openCompletionDialog(a)}
-                              >
-                                <CheckCircle2 className="h-3 w-3" />
-                                {t('myTherapist.markComplete')}
-                              </Button>
-                            </div>
-                          )}
-                        </div>
+            {(() => {
+              const pending = assignments.filter((a) => a.status !== 'completed');
+              const done = assignments.filter((a) => a.status === 'completed');
+              const label = 'mb-2 font-sans text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground';
+              return (
+                <>
+                  <section aria-labelledby="between-todo">
+                    <h2 id="between-todo" className={label}>{t('myTherapist.toDo', 'To do')}</h2>
+                    {pending.length === 0 ? (
+                      <div className="rounded-2xl border border-dashed border-border bg-card p-6 text-center">
+                        <BookOpen className="mx-auto mb-2 h-6 w-6 text-muted-foreground" aria-hidden="true" />
+                        <p className="text-sm text-muted-foreground">{t('myTherapist.nothingToDo', 'Nothing to do right now.')}</p>
                       </div>
-                    </CardContent>
-                  </Card>
-                  </div>
-                );
-              })
-            )}
-            </div>
+                    ) : (
+                      <ul className="space-y-4">
+                        {pending.map((a) => {
+                          const startPath = getStartPath(a);
+                          const photo = (startPath && momentImageForPath(startPath)) || betweenPhoto;
+                          const ext = externalAssignmentUrl(a);
+                          return (
+                            <li key={a.id} className="overflow-hidden rounded-2xl border border-border bg-card">
+                              <div className="relative h-28">
+                                <img src={photo} alt="" className="h-full w-full object-cover" loading="lazy" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" aria-hidden="true" />
+                                {a.due_date && (
+                                  <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-foreground">
+                                    {t('myTherapist.dueOn', { date: format(new Date(a.due_date), 'EEEE'), defaultValue: 'Due {{date}}' })}
+                                  </span>
+                                )}
+                                <h3 className="absolute bottom-3 left-4 right-4 font-sans text-lg font-semibold leading-tight text-white">{a.title}</h3>
+                              </div>
+                              <div className="space-y-3 p-4">
+                                {a.instructions && (
+                                  <div className="rounded-xl bg-muted/70 px-3 py-2.5">
+                                    <p className="text-xs font-semibold text-muted-foreground">{t('myTherapist.fromName', { name: connection.therapistName, defaultValue: 'From {{name}}' })}</p>
+                                    <p className="mt-0.5 text-sm text-foreground">{a.instructions}</p>
+                                  </div>
+                                )}
+                                {ext && (
+                                  <a href={ext} target="_blank" rel="noopener noreferrer" className="inline-flex max-w-full items-center gap-1 truncate text-sm text-primary underline underline-offset-4">
+                                    <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" /> <span className="truncate">{ext}</span>
+                                  </a>
+                                )}
+                                <div className="flex gap-2">
+                                  {startPath && (
+                                    <Button className="h-11 flex-1 rounded-full" onClick={() => (opensExternally(a) ? window.open(ext!, '_blank', 'noopener,noreferrer') : navigate(startPath))}>
+                                      {t('myTherapist.start')}
+                                    </Button>
+                                  )}
+                                  <Button variant="outline" className="h-11 flex-1 rounded-full gap-1.5" onClick={() => openCompletionDialog(a)}>
+                                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                                    {t('myTherapist.markDone', 'Mark done')}
+                                  </Button>
+                                </div>
+                              </div>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                  </section>
+
+                  <WeekSnapshotCard
+                    connectionId={connection.connectionId}
+                    onOpenTopics={() => { setActiveTab('sessions'); requestAnimationFrame(() => document.getElementById('session-agenda')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); }}
+                  />
+
+                  {done.length > 0 && (
+                    <section aria-labelledby="between-done">
+                      <h2 id="between-done" className={label}>{t('myTherapist.doneHeading', 'Done')}</h2>
+                      <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
+                        {done.map((a) => (
+                          <li key={a.id} className="flex items-center gap-3 px-4 py-3">
+                            <CheckCircle2 className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                            <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground line-through">{a.title}</span>
+                            {a.completed_at && <span className="shrink-0 text-xs text-muted-foreground">{format(new Date(a.completed_at), 'd MMM')}</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
+                </>
+              );
+            })()}
           </TabsContent>
 
           {/* Care plan & records: plans, forms, sharing and receipts */}
