@@ -986,7 +986,7 @@ export default function Therapist() {
           />
         );
       case 'messages':
-        return <TherapistMessagesView activeClients={activeClients} />;
+        return <TherapistMessagesView activeClients={activeClients} onOpenWorkspace={(clientUserId) => { setWorkspaceClientId(clientUserId); goToView('workspace'); }} />;
 
       case 'workspace':
         return (
