@@ -930,23 +930,23 @@
     "done": "Notice whether movement helped, or whether rest or support would suit you better."
   },
   "self_doubt": {
-    "headingPlain": "You're doubting yourself.",
-    "headingEmphasis": "Let's look at the thought more closely.",
+    "headingPlain": "Doubting yourself?",
+    "headingEmphasis": "Let's check the thought.",
     "subtitle": "Write it down, check it, then answer it kindly.",
     "howItWorks": "Self-doubt sounds certain, but it is a thought, not a fact. Writing it down puts a little distance between you and it, so you can check it the way you would for someone you care about.",
     "step1Label": "What is the doubt saying?",
-    "step1Body": "Write it exactly as it sounds in your head.",
+    "step1Body": "Write it as it sounds in your head.",
     "step1Placeholder": "I'm not good enough to…",
     "step2Label": "Is this a fact or a feeling?",
-    "step2Body": "Feeling not good enough is real and it hurts. It is not proof that you aren't. Read your words back as a feeling.",
+    "step2Body": "The feeling is real. It is not proof.",
     "step3Label": "What would you say to a friend?",
-    "step3Body": "If a friend told you this about themselves, how would you answer them?",
+    "step3Body": "How would you answer a friend who said this?",
     "step3Placeholder": "I'd tell them…",
     "step4Label": "One thing you've done that counts",
-    "step4Body": "Something you've managed, learned or got through, however small.",
+    "step4Body": "Something you managed or got through, however small.",
     "step4Placeholder": "I have…",
     "finish": "That's enough for now",
-    "done": "You do not have to agree with the doubt or force a positive answer."
+    "done": "You don't have to agree with the doubt."
   },
   "sensory_overload": {
     "headingPlain": "Everything is too loud and too bright.",
