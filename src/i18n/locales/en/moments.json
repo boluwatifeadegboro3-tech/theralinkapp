@@ -952,20 +952,20 @@
     "done": "You do not have to agree with the doubt or force a positive answer."
   },
   "sensory_overload": {
-    "headingPlain": "Everything is too loud and too bright.",
-    "headingEmphasis": "Let's turn things down.",
+    "headingPlain": "Too loud, too bright?",
+    "headingEmphasis": "Let's turn it down.",
     "subtitle": "Lower what's coming in, then let your body settle.",
     "howItWorks": "When there's more sound, light or movement than your brain can sort, it treats it as a threat. Reducing what comes in, then breathing slowly, lets your nervous system calm down.",
     "step1Label": "Turn things down",
-    "step1Body": "Lower the sound, dim the screen or the lights, or put on headphones if you have them.",
-    "step2Label": "Find somewhere quieter",
-    "step2Body": "Another room, a bathroom or outside. If you can't move, face a wall or a plain surface.",
+    "step1Body": "Lower the sound or dim the lights. Headphones help.",
+    "step2Label": "Find a quieter spot",
+    "step2Body": "Another room or outside. If you can't move, face a plain wall.",
     "step3Label": "Rest your eyes",
-    "step3Body": "Close them, or look at one still thing. Let everything else blur.",
+    "step3Body": "Close them, or look at one still thing.",
     "step4Label": "Slow, quiet breaths",
-    "step4Body": "Try gentle breaths, in for four and out for six if comfortable. Natural breathing is fine. Keep sound and light at a level that suits you.",
+    "step4Body": "In for four, out for six. Stop if you feel dizzy.",
     "finish": "It feels quieter",
-    "done": "You can keep the environment quieter for as long as you need."
+    "done": "Keep things quiet for as long as you need."
   },
   "settle": {
     "after": "Notice how you feel now. No particular change is required.",
