@@ -2,8 +2,7 @@ import { BrandLoader } from '@/components/BrandLoader';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { TrendingUp, TrendingDown, Minus, PanelsTopLeft, MessageCircle, Video, ChevronRight, MoreVertical, UserX, Pencil, Check, X, StickyNote, ClipboardList } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
+import { TrendingUp, TrendingDown, Minus, PanelsTopLeft, MessageCircle, Video, ChevronRight, MoreHorizontal, UserX, Pencil, Check, X, StickyNote, ClipboardList } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
@@ -120,14 +119,21 @@ export const ClientCard = memo(function ClientCard({
 
   return (
     <>
-      <Card className={`hover:border-primary/30 transition-colors ${hasHighRisk ? 'border-destructive/40 bg-destructive/5' : ''}`}>
-        <CardContent className="p-4">
-          <div className="flex items-center justify-between gap-2 flex-wrap">
+      <div>
+        <div
+          className="cursor-pointer py-3.5"
+          onClick={(e) => {
+            // The whole row opens the client; buttons and the name editor inside keep their own clicks.
+            if ((e.target as HTMLElement).closest('button, a, input, [role="menuitem"]')) return;
+            onViewDetail?.(client);
+          }}
+        >
+          <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-3 min-w-0">
               {/* Mood dot */}
               <div className="relative shrink-0">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                  <span className="text-lg font-semibold text-primary">
+                <div className={`w-12 h-12 rounded-full flex items-center justify-center ${['bg-forest', 'bg-[#8a6fc7]', 'bg-[#c4623a]', 'bg-[#3a7bd5]', 'bg-[#b08a2e]'][(clientName.charCodeAt(0) || 0) % 5]}`}>
+                  <span className="text-lg font-semibold text-white">
                     {clientName[0].toUpperCase()}
                   </span>
                 </div>
@@ -171,7 +177,7 @@ export const ClientCard = memo(function ClientCard({
                     </div>
                   ) : (
                     <>
-                      <p className="font-medium truncate">{clientName}</p>
+                      <p className="truncate text-base font-semibold">{clientName}</p>
                       {(() => {
                         const c = client as unknown as { settings?: { invited_by_client?: boolean }; connected_at?: string | null };
                         const recent = c.connected_at && Date.now() - new Date(c.connected_at).getTime() < 14 * 864e5;
@@ -197,47 +203,36 @@ export const ClientCard = memo(function ClientCard({
                     <Badge variant="secondary" className="text-[10px] px-1.5 py-0 shrink-0">{t('clients.external')}</Badge>
                   )}
                 </div>
-                <div className="flex items-center flex-wrap gap-x-3 gap-y-0.5 text-xs text-muted-foreground mt-0.5">
-                  {client.lastCheckIn && (
-                    <span className="flex items-center gap-1">
-                      {client.moodTrend === 'up' && <TrendingUp className="h-3 w-3 text-[hsl(var(--success,142_70%_45%))]" />}
-                      {client.moodTrend === 'down' && <TrendingDown className="h-3 w-3 text-destructive" />}
-                      {client.moodTrend === 'stable' && <Minus className="h-3 w-3" />}
-                      {t('insights.mood')} {client.lastCheckIn.mood_int}/10
+                <div>
+                <p className="mt-0.5 text-[13px] text-muted-foreground">
+                  {client.lastCheckIn ? (
+                    <span className={`font-semibold ${hasHighRisk || client.moodTrend === 'down' ? 'text-[#a24b2a]' : client.moodTrend === 'up' ? 'text-[hsl(var(--success,142_70%_35%))]' : 'text-foreground/80'}`}>
+                      {t('insights.mood')} {client.lastCheckIn.mood_int} · {hasHighRisk ? t('clients.needsAttention', 'needs attention') : client.moodTrend === 'down' ? t('clients.trendDropped', 'dropped') : client.moodTrend === 'up' ? t('clients.trendUp', 'improving') : t('clients.trendSteady', 'steady')}
                     </span>
+                  ) : (
+                    <span>{t('clients.noCheckInsYet', 'No check-ins yet')}</span>
                   )}
-                  {lastCheckInRelative && (
-                    <span className="hidden sm:inline">{t('clients.checkedIn', { time: lastCheckInRelative })}</span>
-                  )}
+                  {lastCheckInRelative && <span> · {t('clients.activeAgo', 'active {{time}}', { time: lastCheckInRelative })}</span>}
+                </p>
                 </div>
               </div>
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0 group">
 
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-8"
-                onClick={() => onViewDetail ? onViewDetail(client) : undefined}
-                asChild={!onViewDetail}
-              >
-                {onViewDetail ? (
-                  <>
-                    {t('clients.view')}
-                    <ChevronRight className="h-3.5 w-3.5 ml-1" />
-                  </>
-                ) : (
-                  <Link to={`/therapist/client/${client.client_user_id || client.external_client_id || ''}`}>
-                    {t('clients.view')}
-                    <ChevronRight className="h-3.5 w-3.5 ml-1" />
-                  </Link>
-                )}
-              </Button>
+              {onViewDetail ? (
+                <button type="button" onClick={() => onViewDetail(client)} aria-label={t('clients.openClientAria', 'Open {{name}}', { name: clientName })} className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted">
+                  <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                </button>
+              ) : (
+                <Link to={`/therapist/client/${client.client_user_id || client.external_client_id || ''}`} aria-label={t('clients.openClientAria', 'Open {{name}}', { name: clientName })} className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted">
+                  <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                </Link>
+              )}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={t('clients.moreActionsAria')}>
-                    <MoreVertical className="h-4 w-4" />
+                  <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground" aria-label={t('clients.moreActionsAria')}>
+                    <MoreHorizontal className="h-4 w-4" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
@@ -272,8 +267,8 @@ export const ClientCard = memo(function ClientCard({
               </DropdownMenu>
             </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       <AlertDialog open={removeDialogOpen} onOpenChange={setRemoveDialogOpen}>
         <AlertDialogContent>

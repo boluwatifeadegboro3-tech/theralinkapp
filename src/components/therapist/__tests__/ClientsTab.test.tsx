@@ -46,7 +46,7 @@ describe("ClientsTab", () => {
     renderWithRouter(
       <ClientsTab {...defaultProps} activeClients={activeClients} pendingClients={[]} />
     );
-    expect(screen.getByText("Active Clients (1)")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Active Clients/i })).toBeInTheDocument();
   });
 
   it("shows a quiet strip for pending invitations", () => {
@@ -91,7 +91,7 @@ describe("ClientsTab", () => {
     renderWithRouter(
       <ClientsTab {...defaultProps} activeClients={mixedClients} pendingClients={[]} />
     );
-    fireEvent.click(screen.getByRole("button", { name: /Low engagement/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^Quiet/i, pressed: false }));
     expect(screen.getByText("Quiet Client")).toBeInTheDocument();
     expect(screen.queryByText("John Doe")).not.toBeInTheDocument();
   });
