@@ -2,14 +2,16 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { channelId } from '@/lib/realtime';
-import { Inbox, Clock3, CheckCircle2, Pencil, UserX } from 'lucide-react';
-import { addMinutes, isSameDay, parseISO } from 'date-fns';
-import { format } from '@/lib/dateFormat';
+import { Clock3, CheckCircle2, Pencil, UserX } from 'lucide-react';
+import { addMinutes, isSameDay, isToday, isTomorrow, isYesterday, parseISO } from 'date-fns';
+import { format, formatDistanceToNow } from '@/lib/dateFormat';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import sessionsPhoto from '@/assets/landing-forest.webp';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
-import { VideoSessionCard } from '@/components/communication';
+import { TherapistSessionCard } from './TherapistSessionCard';
 import type { VideoSession } from '@/hooks/useVideoSessions';
 import type { Client } from './types';
 import type { TherapistView } from './TherapistSidebar';
@@ -171,45 +173,55 @@ export function TherapistSessionsView({ activeClients, onNavigate, onManageAvail
   const list = buckets[tab];
 
 
+  const nextUp = [...buckets.today, ...buckets.upcoming][0];
+  const headerLine = buckets.today.length > 0
+    ? t('therapistSessionsView.headerToday', '{{count}} today · next {{when}}', { count: buckets.today.length, when: nextUp ? formatDistanceToNow(parseISO(nextUp.scheduled_for), { addSuffix: true }) : '' })
+    : nextUp
+      ? t('therapistSessionsView.headerNext', 'Next {{when}}', { when: format(parseISO(nextUp.scheduled_for), 'EEE d MMM, HH:mm') })
+      : t('therapistSessionsView.headerNone', 'Nothing booked yet');
+
+  // Group the chosen tab's sessions under a day heading.
+  const groups: { key: string; label: string; items: VideoSession[] }[] = [];
+  for (const s of list) {
+    const d = parseISO(s.scheduled_for);
+    const key = format(d, 'yyyy-MM-dd');
+    let g = groups.find((x) => x.key === key);
+    if (!g) {
+      const prefix = isToday(d) ? t('therapistSessionsView.today', 'Today') : isTomorrow(d) ? t('therapistSessionsView.tomorrow', 'Tomorrow') : isYesterday(d) ? t('therapistSessionsView.yesterday', 'Yesterday') : null;
+      g = { key, label: prefix ? `${prefix} · ${format(d, 'EEEE d MMMM')}` : format(d, 'EEEE d MMMM'), items: [] };
+      groups.push(g);
+    }
+    g.items.push(s);
+  }
+
   return (
     <div className="p-4 sm:p-6 max-w-3xl mx-auto w-full space-y-4">
-      <header>
-        <h2 className="sr-only">{t('therapistSessionsView.title')}</h2>
-        <p className="text-sm text-muted-foreground">
-          {t('therapistSessionsView.subtitle')}
-        </p>
-        {onNavigate && (
-          <div className="flex flex-wrap gap-2 mt-3">
-            <button
-              type="button"
-              onClick={() => onNavigate('requests')}
-              className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full border border-border text-muted-foreground hover:border-primary/40 hover:text-foreground transition-colors"
-            >
-              <Inbox className="h-3.5 w-3.5" /> {t('therapistSessionsView.viewRequests')}
-            </button>
-            <button
-              type="button"
-              onClick={() => (onManageAvailability ? onManageAvailability() : onNavigate('profile'))}
-              className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full border border-border text-muted-foreground hover:border-primary/40 hover:text-foreground transition-colors"
-            >
-              <Clock3 className="h-3.5 w-3.5" /> {t('therapistSessionsView.manageAvailability')}
-            </button>
-          </div>
+      <PhotoHeader
+        image={sessionsPhoto}
+        title={t('therapistSessionsView.title')}
+        subtitle={loading ? undefined : headerLine}
+        corner={(onManageAvailability || onNavigate) && (
+          <button
+            type="button"
+            onClick={() => (onManageAvailability ? onManageAvailability() : onNavigate?.('profile'))}
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-card/90 px-4 text-sm font-semibold text-foreground"
+          >
+            <Clock3 className="h-4 w-4" aria-hidden="true" /> {t('therapistSessionsView.availability', 'Availability')}
+          </button>
         )}
-      </header>
+      />
 
-      <div className="flex gap-1.5">
+      <div className="grid grid-cols-3 gap-1 rounded-2xl bg-muted/70 p-1" role="tablist" aria-label={t('therapistSessionsView.tabsLabel', 'Which sessions')}>
         {TABS.map((tItem) => (
           <button
             key={tItem}
-            onClick={() => setTab(tItem)}
-            className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
-              tab === tItem
-                ? 'bg-primary text-primary-foreground border-primary'
-                : 'bg-background text-muted-foreground border-border hover:border-primary/40'
-            }`}
+            type="button"
+            role="tab"
+            aria-selected={tab === tItem}
+            onClick={() => { setTouched(true); setTab(tItem); }}
+            className={`rounded-xl px-2 py-2.5 text-sm font-semibold transition-colors ${tab === tItem ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
           >
-            {t(`therapistSessionsView.tabs.${tItem}`)} ({buckets[tItem].length})
+            {t(`therapistSessionsView.tabs.${tItem}`)}{tItem !== 'past' && buckets[tItem].length > 0 ? ` · ${buckets[tItem].length}` : ''}
           </button>
         ))}
       </div>
@@ -225,47 +237,38 @@ export function TherapistSessionsView({ activeClients, onNavigate, onManageAvail
           {tab === 'past' ? t('therapistSessionsView.noPastSessions') : t('therapistSessionsView.nothingBooked')}
         </p>
       ) : (
-        <div className="space-y-3">
-          {list.map((s) => (
-            <div key={s.id} className="space-y-1">
-              <p className="text-xs font-medium text-muted-foreground px-1">
-                {nameFor(s.therapist_client_id)} · {format(parseISO(s.scheduled_for), 'EEE d MMM')}
-              </p>
-              <VideoSessionCard
-                session={s}
-                onJoin={(session) => navigate(`/session/${session.id}`)}
-                onCancel={cancelSession}
-                showCancelButton={tab !== 'past'}
-              />
-              {tab === 'past' && s.status === 'scheduled' && (
-                <div className="flex gap-2 px-1">
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="gap-1.5 text-xs"
-                    onClick={() => markComplete(s, false)}
+        <div className="space-y-6">
+          {groups.map((g) => (
+            <section key={g.key} className="space-y-3" aria-label={g.label}>
+              <h2 className="px-1 text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">{g.label}</h2>
+              {g.items.map((s) => {
+                const clientId = clientIdFor(s.therapist_client_id);
+                return (
+                  <TherapistSessionCard
+                    key={s.id}
+                    session={s}
+                    clientName={nameFor(s.therapist_client_id)}
+                    onJoin={(session) => navigate(`/session/${session.id}`)}
+                    onCancel={tab !== 'past' ? cancelSession : undefined}
+                    onOpenBrief={onOpenSessionNotes && clientId ? () => onOpenSessionNotes(clientId) : undefined}
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5" /> {t('therapistSessionsView.markComplete')}
-                  </Button>
-                  <Button
-                    size="sm"
-                    className="gap-1.5 text-xs"
-                    onClick={() => markComplete(s, true)}
-                    disabled={!onOpenSessionNotes || !clientIdFor(s.therapist_client_id)}
-                  >
-                    <Pencil className="h-3.5 w-3.5" /> {t('therapistSessionsView.completeAndAddNotes')}
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    className="gap-1.5 text-xs text-muted-foreground"
-                    onClick={() => markNoShow(s)}
-                  >
-                    <UserX className="h-3.5 w-3.5" /> {t('therapistSessionsView.markNoShow')}
-                  </Button>
-                </div>
-              )}
-            </div>
+                    {tab === 'past' && s.status === 'scheduled' && (
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        <Button size="sm" variant="outline" className="gap-1.5 rounded-full text-xs" onClick={() => markComplete(s, false)}>
+                          <CheckCircle2 className="h-3.5 w-3.5" /> {t('therapistSessionsView.markComplete')}
+                        </Button>
+                        <Button size="sm" className="gap-1.5 rounded-full text-xs" onClick={() => markComplete(s, true)} disabled={!onOpenSessionNotes || !clientId}>
+                          <Pencil className="h-3.5 w-3.5" /> {t('therapistSessionsView.completeAndAddNotes')}
+                        </Button>
+                        <Button size="sm" variant="ghost" className="gap-1.5 rounded-full text-xs text-muted-foreground" onClick={() => markNoShow(s)}>
+                          <UserX className="h-3.5 w-3.5" /> {t('therapistSessionsView.markNoShow')}
+                        </Button>
+                      </div>
+                    )}
+                  </TherapistSessionCard>
+                );
+              })}
+            </section>
           ))}
         </div>
       )}
