@@ -1,34 +1,38 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { UserPlus } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import requestsPhoto from '@/assets/auth-forest-lake.webp';
 import { SessionRequestsCard } from './SessionRequestsCard';
 
 /**
- * Dedicated Requests view for the therapist workspace.
- * Wraps the unified SessionRequestsCard inbox (connection + session,
- * received + sent, with status filters) as its own full-page destination.
+ * Dedicated Requests view for the therapist workspace: a photo header with
+ * the waiting count and Add client, then the unified request inbox
+ * (people and sessions, received and sent).
  */
 export function TherapistRequestsView({ onAddClient }: { onAddClient?: () => void }) {
   const { t } = useTranslation('therapist');
+  const [waiting, setWaiting] = useState(0);
   return (
-    <div className="p-4 sm:p-6 max-w-3xl mx-auto w-full">
-      <div className="mb-6 flex items-start justify-between gap-3">
-        <div className="min-w-0">
-        <h2 className="text-xl font-semibold text-foreground">{t('therapistRequestsView.title')}</h2>
-        <p className="text-sm text-muted-foreground mt-1">
-          {t('therapistRequestsView.subtitle')}
-        </p>
-        </div>
-        {onAddClient && (
-          <Button size="sm" variant="outline" className="shrink-0 rounded-full h-8 px-3 text-xs" onClick={onAddClient}>
-            <UserPlus className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
+    <div className="mx-auto w-full max-w-3xl space-y-4 p-4 sm:p-6">
+      <PhotoHeader
+        image={requestsPhoto}
+        title={t('therapistRequestsView.title')}
+        subtitle={waiting > 0
+          ? t('therapistRequestsView.waitingCount', '{{count}} waiting for you', { count: waiting })
+          : t('therapistRequestsView.nothingWaiting', 'Nothing waiting right now')}
+        corner={onAddClient && (
+          <button
+            type="button"
+            onClick={onAddClient}
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-card/90 px-4 text-sm font-semibold text-foreground"
+          >
+            <UserPlus className="h-4 w-4" aria-hidden="true" />
             {t('therapistRequestsView.addClient', 'Add client')}
-          </Button>
+          </button>
         )}
-      </div>
-      <div className="rounded-2xl border border-border bg-card p-4 sm:p-6">
-        <SessionRequestsCard />
-      </div>
+      />
+      <SessionRequestsCard onOpenCountChange={setWaiting} />
     </div>
   );
 }

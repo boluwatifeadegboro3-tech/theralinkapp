@@ -53,7 +53,7 @@ import { SessionRequestsCard } from "../SessionRequestsCard";
 describe("SessionRequestsCard accessibility", () => {
   it("has no axe violations with a pending session request's Confirm/Decline actions showing", async () => {
     const { container } = render(<SessionRequestsCard />);
-    fireEvent.click(await screen.findByRole("tab", { name: /session requests/i }));
+    fireEvent.click(await screen.findByRole("tab", { name: /sessions/i }));
     expect(await screen.findByText("Jordan")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /confirm/i })).toBeInTheDocument();
 
