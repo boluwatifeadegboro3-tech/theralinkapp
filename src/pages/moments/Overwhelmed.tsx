@@ -1,7 +1,5 @@
 import { BrandLoader } from '@/components/BrandLoader';
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
-import { MomentHowTo } from '@/components/moments/MomentHowTo';
-import { MomentStepCounter } from '@/components/moments/MomentStepCounter';
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -146,8 +144,18 @@ export default function Overwhelmed() {
   }, []);
 
   return (
-    <MomentChrome background="linear-gradient(180deg, hsl(var(--cream)) 0%, hsl(var(--cream-deep)) 100%)">
-      <div className="pt-4 pb-2">
+    <MomentChrome
+      hero={{
+        title: step === 'settle' ? t('overwhelmed.settleHeading')
+          : step === 'plan' ? t('overwhelmed.planHeading')
+          : step === 'parked' ? t('overwhelmed.parkedHeading')
+          : <>{t('overwhelmed.offloadHeadingPlain')} <em>{t('overwhelmed.offloadHeadingEmphasis')}</em>{t('overwhelmed.offloadHeadingTail')}</>,
+        kicker: t('overwhelmed.kicker', "I'm overwhelmed · 3 short steps"),
+        step: step === 'settle' ? 1 : step === 'plan' || step === 'parked' ? 3 : 2,
+        total: 3,
+      }}
+    >
+      <div className="pb-2">
         {step === 'plan' && (
           <button
             type="button"
@@ -159,40 +167,10 @@ export default function Overwhelmed() {
             {t('overwhelmed.backToList')}
           </button>
         )}
-        <h1
-          className="text-[30px] font-medium leading-[1.1] tracking-tight"
-          style={{ fontFamily: "var(--font-display)", color: INK }}
-        >
-          {step === 'settle' && <>{t('overwhelmed.settleHeading')}</>}
-          {(step === 'offload' || step === 'thinking') && (
-            <>
-              {t('overwhelmed.offloadHeadingPlain')} <em style={{ color: SAGE }}>{t('overwhelmed.offloadHeadingEmphasis')}</em> {t('overwhelmed.offloadHeadingTail')}
-            </>
-          )}
-          {step === 'plan' && <>{t('overwhelmed.planHeading')}</>}
-          {step === 'parked' && <>{t('overwhelmed.parkedHeading')}</>}
-        </h1>
-        {step === 'settle' && (
-          <>
-            <p className="text-[14px] mt-2" style={{ color: 'hsl(var(--ink-soft))' }}>
-              {t('overwhelmed.settleSubtitle')}
-            </p>
-            <MomentHowTo>{t('overwhelmed.howItWorks')}</MomentHowTo>
-          </>
-        )}
         {step === 'offload' && (
-          <p className="text-[14px] mt-2" style={{ color: 'hsl(var(--ink-soft))' }}>
+          <p className="text-center text-[15px] text-muted-foreground">
             {t('overwhelmed.offloadSubtitle')}
           </p>
-        )}
-        {step !== 'parked' && (
-          <MomentStepCounter
-            step={step === 'settle' ? 1 : step === 'plan' ? 3 : 2}
-            total={3}
-            color="hsl(var(--ink-soft))"
-            trackColor="hsl(var(--sage) / 0.15)"
-            fillColor="hsl(var(--sage))"
-          />
         )}
       </div>
 
@@ -212,11 +190,11 @@ export default function Overwhelmed() {
           <p className="mt-1 text-[12px]" style={{ color: 'hsl(var(--ink-soft))' }}>
             {secondsLeft}s
           </p>
+          <p className="mt-4 text-center text-[15px] text-muted-foreground">{t('overwhelmed.settleSubtitle')}</p>
           <button
             type="button"
             onClick={() => setStep('offload')}
-            className="mt-8 text-[13px] underline-offset-4 hover:underline"
-            style={{ color: 'hsl(var(--ink-soft))' }}
+            className="mt-6 text-[14px] font-semibold text-forest underline-offset-4 hover:underline"
           >
             {t('overwhelmed.skipAhead')}
           </button>
@@ -298,7 +276,7 @@ export default function Overwhelmed() {
               className="mt-4 px-4 py-3 rounded-2xl bg-card"
               style={{ border: '1px solid hsl(var(--sage) / 0.22)' }}
             >
-              <p className="text-[11px] uppercase tracking-wider mb-1" style={{ color: SAGE }}>
+              <p className="text-[12px] font-semibold mb-1 text-muted-foreground">
                 {t('overwhelmed.theOneToHold')}
               </p>
               <p className="text-[15px]" style={{ color: 'hsl(var(--ink))' }}>{plan.pick}</p>
@@ -309,7 +287,7 @@ export default function Overwhelmed() {
             className="mt-3 px-4 py-4 rounded-2xl"
             style={{ background: 'hsl(var(--sage) / 0.10)', border: '1px solid hsl(var(--sage) / 0.22)' }}
           >
-            <p className="text-[11px] uppercase tracking-wider mb-1.5" style={{ color: SAGE }}>
+            <p className="text-[12px] font-semibold mb-1.5 text-muted-foreground">
               {t('overwhelmed.yourNextStep')}
             </p>
             <p className="text-[15px] leading-snug" style={{ color: INK }}>{plan.step}</p>
@@ -317,6 +295,7 @@ export default function Overwhelmed() {
               <p className="text-[13px] mt-2" style={{ color: 'hsl(var(--ink-soft))' }}>{plan.why}</p>
             )}
           </div>
+          <p className="mt-3 text-center text-[13px] text-muted-foreground">{t('overwhelmed.restLine', 'Everything else can wait. Rest counts too.')}</p>
 
           <div className="mt-7 flex flex-col items-center gap-3">
             <button
