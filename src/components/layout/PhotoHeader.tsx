@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 
 interface PhotoHeaderProps {
@@ -6,13 +7,17 @@ interface PhotoHeaderProps {
   title: ReactNode;
   subtitle?: ReactNode;
   /** Show a back button in the top-left corner. */
-  back?: { fallback?: string; label: string };
+  back?: { fallback?: string; label: string; onClick?: () => void };
+  /** Small line above the title, for example "3 min · Worry and thinking". */
+  kicker?: ReactNode;
+  /** Content pinned to the top-right corner of the photo (for example a save button). */
+  corner?: ReactNode;
   /** Optional content placed under the title (for example a range picker). */
   children?: ReactNode;
 }
 
 /** Photo banner used at the top of a screen so pages open with a calm image instead of a plain title. */
-export function PhotoHeader({ image, title, subtitle, back, children }: PhotoHeaderProps) {
+export function PhotoHeader({ image, title, subtitle, back, kicker, corner, children }: PhotoHeaderProps) {
   return (
     <div className="relative isolate overflow-hidden rounded-3xl">
       <img src={image} alt="" width={1200} height={600} className="absolute inset-0 -z-10 h-full w-full object-cover" />
@@ -20,9 +25,17 @@ export function PhotoHeader({ image, title, subtitle, back, children }: PhotoHea
       <div className={`flex min-h-[11rem] flex-col justify-end gap-1 px-5 pb-5 sm:min-h-[13rem] ${back ? 'pt-[4.5rem]' : 'pt-14'}`}>
         {back && (
           <div className="absolute left-3 top-3 rounded-full bg-card/90">
-            <SmartBackButton fallback={back.fallback} label="" size="icon" ariaLabel={back.label} />
+            {back.onClick ? (
+              <button type="button" onClick={back.onClick} aria-label={back.label} className="inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground">
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+            ) : (
+              <SmartBackButton fallback={back.fallback} label="" size="icon" ariaLabel={back.label} />
+            )}
           </div>
         )}
+        {corner && <div className="absolute right-3 top-3">{corner}</div>}
+        {kicker && <p className="text-[13px] text-background/85">{kicker}</p>}
         <h1 className="font-display text-3xl leading-tight tracking-tight text-background sm:text-4xl">{title}</h1>
         {subtitle && <p className="text-[14px] leading-6 text-background/90">{subtitle}</p>}
         {children && <div className="mt-3">{children}</div>}

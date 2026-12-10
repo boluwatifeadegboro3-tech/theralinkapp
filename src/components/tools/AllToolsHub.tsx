@@ -1,6 +1,8 @@
 import { safeReturnRoute, withReturnRoute } from '@/lib/returnRoute';
 import { sectionPhoto } from './sectionPhotos';
-import { useState, useEffect, useCallback } from 'react';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { useHideRepeatedToolTitle } from '@/hooks/useHideRepeatedToolTitle';
 import { Badge } from '@/components/ui/badge';
 import { Clock, ChevronRight, ArrowLeft, Star, Bookmark, BookOpen } from 'lucide-react';
 import { FeatureInfo } from '@/components/ui/feature-info';
@@ -167,7 +169,7 @@ function ToolCard({ tool, onClick, photo }: { tool: ToolDef; onClick: () => void
 }
 
 // ─── Main hub ────────────────────────────────────────────────────────────────
-export interface HubNav { title: string; back: () => void }
+export interface HubNav { title: string; back: () => void; /** The open exercise shows its own photo header with a back button. */ hero?: boolean }
 
 export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: (active: boolean) => void; onNavChange?: (nav: HubNav | null) => void } = {}) {
   const { t, i18n } = useTranslation('tools');
@@ -296,13 +298,15 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
 
   const activeSection = SECTIONS.find((s) => s.id === activeSectionId);
   const activeTool = activeSection?.tools.find((t) => t.id === activeToolId);
+  const toolFrameRef = useRef<HTMLDivElement>(null);
+  useHideRepeatedToolTitle(toolFrameRef, activeTool?.id);
 
   // The page header shows one back button that steps up a single level:
   // tool -> its section -> all exercises.
   useEffect(() => {
     if (!onNavChange) return;
     if (therapistAssignment) onNavChange({ title: therapistAssignment.title, back: () => setTherapistAssignment(null) });
-    else if (activeTool && activeSection) onNavChange({ title: activeTool.title, back: backFromTool });
+    else if (activeTool && activeSection) onNavChange({ title: activeTool.title, back: backFromTool, hero: true });
     else if (activeSection) onNavChange({ title: activeSection.label, back: () => setActiveSectionId(null) });
     else onNavChange(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -347,53 +351,36 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
     }
     const libraryGuide = findGuideForTool(activeTool.id);
     return (
-      <div className="space-y-4">
-        {!onNavChange && (
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={backFromTool}
-          className="text-muted-foreground -ml-1"
-        >
-          <ArrowLeft className="h-3.5 w-3.5 mr-1" /> {activeSection.label}
-        </Button>
-        )}
-        <div className="flex justify-end">
-          <BookmarkButton
-            toolType={activeTool.id}
-            isBookmarked={bookmarkedTools.has(activeTool.id)}
-            onToggle={(isBookmarked) => setToolBookmarked(activeTool.id, isBookmarked)}
-            variant="button"
-          />
-        </div>
-        <div key={activeTool.id} className="rounded-xl border border-border/60 bg-muted/20 px-4 py-3">
+      <div className="space-y-5">
+        <PhotoHeader
+          image={sectionPhoto(activeSection.id)}
+          kicker={`${activeTool.time} · ${activeSection.label}`}
+          title={activeTool.title}
+          subtitle={activeTool.description}
+          back={{ label: t('allToolsHub.backTo', { defaultValue: 'Back to {{section}}', section: activeSection.label }), onClick: backFromTool }}
+          corner={
+            <div className="rounded-full bg-card/90 [&_button]:h-10 [&_button]:rounded-full">
+              <BookmarkButton
+                toolType={activeTool.id}
+                isBookmarked={bookmarkedTools.has(activeTool.id)}
+                onToggle={(isBookmarked) => setToolBookmarked(activeTool.id, isBookmarked)}
+                variant="button"
+              />
+            </div>
+          }
+        />
+        <div onInputCapture={onInputCapture} ref={toolFrameRef}>{activeTool.component}</div>
+        <div key={activeTool.id} className="rounded-2xl border border-border/60 bg-muted/20 px-4 py-3">
           <ExerciseFeedback onSubmit={(response) => submitToolFeedback(activeTool.id, response)} onComment={(response, comment) => submitToolComment(activeTool.id, response, comment)} />
         </div>
-        <section aria-label={t('guide.aria', { defaultValue: 'How to use this exercise' })} className="rounded-xl border border-border bg-muted/40 p-4 text-sm leading-6">
-          <p className="font-medium text-foreground">{t('guide.what', { defaultValue: 'What this is' })}</p>
-          <p className="text-muted-foreground">{activeTool.description}</p>
-          {i18n.language?.startsWith('en') && toolWhenToUse(activeTool.id) && (
-            <>
-              <p className="mt-3 font-medium text-foreground">When to use it</p>
-              <p className="text-muted-foreground">{toolWhenToUse(activeTool.id)}</p>
-            </>
-          )}
-          <p className="mt-3 font-medium text-foreground">{t('guide.how', { defaultValue: 'How to use it' })}</p>
-          <ol className="list-decimal pl-5 text-muted-foreground">
-            <li>{t('guide.step1', { defaultValue: 'Find somewhere you can pause for about {{time}}.', time: activeTool.time })}</li>
-            <li>{t('guide.step2', { defaultValue: 'Follow the prompts below one at a time — there are no wrong answers.' })}</li>
-            <li>{t('guide.step3', { defaultValue: 'When you finish, notice how you feel compared with before. Your entry is saved to Saved Work.' })}</li>
-          </ol>
-          {libraryGuide && (
-            <Link
-              to={withReturnRoute(`/library?guide=${libraryGuide.id}`, `/toolkit?tool=${activeTool.id}`)}
-              className="mt-3 flex items-center gap-1.5 text-primary font-medium hover:underline"
-            >
-              <BookOpen className="h-3.5 w-3.5" /> {t('guide.readMore', { defaultValue: 'Read the Library guide: {{title}}', title: libraryGuide.title })}
-            </Link>
-          )}
-        </section>
-        <div onInputCapture={onInputCapture}>{activeTool.component}</div>
+        {libraryGuide && (
+          <Link
+            to={withReturnRoute(`/library?guide=${libraryGuide.id}`, `/toolkit?tool=${activeTool.id}`)}
+            className="flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+          >
+            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" /> {t('guide.readMore', { defaultValue: 'Read the Library guide: {{title}}', title: libraryGuide.title })}
+          </Link>
+        )}
         <UnsavedChangesDialog guard={toolGuard} whatIsLost={t('allToolsHub.unsavedWhat', "what you've written in this exercise")} />
         <DiscardChangesDialog
           open={pendingLeave !== null}

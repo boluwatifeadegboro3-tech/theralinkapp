@@ -20,22 +20,22 @@
         "tools": {
           "thought-challenge": {
             "title": "Thought challenge",
-            "description": "Identify and reframe negative thinking patterns",
+            "description": "Catch an unhelpful thought and find a fairer one",
             "time": "3–5 min"
           },
           "belief-examination": {
             "title": "Belief examination",
-            "description": "Challenge harsh inner criticism and core beliefs",
+            "description": "Answer a harsh inner voice more kindly",
             "time": "5 min"
           },
           "worry-tree": {
             "title": "Worry tree",
-            "description": "Decide if a worry is actionable or needs letting go",
+            "description": "Decide whether to act on a worry or let it go",
             "time": "3 min"
           },
           "exposure-ladder": {
             "title": "Exposure ladder",
-            "description": "Gradually face fears step by step with tracking",
+            "description": "Face a fear in small, safe steps",
             "time": "10 min"
           },
           "leaves-stream": {
@@ -62,32 +62,32 @@
         "tools": {
           "breathing": {
             "title": "Breathing regulation",
-            "description": "Guided breathing to calm the nervous system",
+            "description": "Slow breathing to calm your body",
             "time": "2–5 min"
           },
           "grounding": {
             "title": "Grounding exercise",
-            "description": "5-4-3-2-1 sensory grounding method",
+            "description": "Use your five senses to come back to the room",
             "time": "3 min"
           },
           "tipp": {
             "title": "TIPP skill",
-            "description": "DBT physiological technique. Reduce intense emotions fast",
+            "description": "Four quick ways to bring a strong feeling down fast",
             "time": "5 min"
           },
           "urge-surfing": {
             "title": "Urge surfing",
-            "description": "Ride out cravings without acting on them",
+            "description": "Ride out an urge without acting on it",
             "time": "15 min"
           },
           "safe-place": {
-            "title": "Safe place visualization",
-            "description": "Build a mental safe place for moments of overwhelm",
+            "title": "Safe place",
+            "description": "Picture a calm place you can return to",
             "time": "5 min"
           },
           "self-soothing": {
             "title": "Self-soothing kit",
-            "description": "Personalized 5-senses coping menu for distress",
+            "description": "Your own list of comforts for each sense",
             "time": "5 min"
           },
           "opposite-action": {
@@ -97,7 +97,7 @@
           },
           "vagus-reset": {
             "title": "Body reset",
-            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
+            "description": "Slow breaths, humming and looking around to calm your body",
             "time": "3 min"
           },
           "butterfly-tap": {
@@ -114,27 +114,27 @@
         "tools": {
           "behaviour-log": {
             "title": "Behavior log",
-            "description": "Schedule activities that bring pleasure and mastery",
+            "description": "Plan small activities that lift your mood",
             "time": "5 min"
           },
           "rumination-timer": {
-            "title": "Rumination timer",
-            "description": "Contain overthinking to a focused window, then redirect",
+            "title": "Overthinking timer",
+            "description": "Give overthinking a short time limit, then move on",
             "time": "10 min"
           },
           "trigger-tracker": {
             "title": "Trigger tracker",
-            "description": "Log triggers, emotions and responses. Spot patterns over time",
+            "description": "Note what set you off and spot patterns",
             "time": "3 min"
           },
           "energy-audit": {
             "title": "Energy audit",
-            "description": "Map what drains and restores your energy each day",
+            "description": "See what drains you and what fills you back up",
             "time": "5 min"
           },
           "boundary-builder": {
             "title": "Boundary builder",
-            "description": "Define, practice, and track your personal boundaries",
+            "description": "Decide on a boundary and practice saying it",
             "time": "8 min"
           },
           "joy-menu": {
@@ -166,27 +166,27 @@
         "tools": {
           "anxiety-cycle": {
             "title": "The anxiety cycle",
-            "description": "Understand the trigger → avoidance → reinforcement loop",
+            "description": "How avoiding a fear keeps anxiety going",
             "time": "3 min"
           },
           "cognitive-distortions": {
             "title": "Cognitive distortions",
-            "description": "10 common thinking traps with examples and fixes",
+            "description": "10 common thinking traps and how to spot them",
             "time": "5 min"
           },
           "stress-response": {
             "title": "The stress response",
-            "description": "Fight, flight, freeze, and fawn explained",
+            "description": "Fight, flight, freeze and fawn, explained simply",
             "time": "3 min"
           },
           "attachment-styles": {
             "title": "Attachment styles",
-            "description": "Secure, anxious, avoidant, and disorganised patterns",
+            "description": "How early bonds shape how you connect now",
             "time": "4 min"
           },
           "window-of-tolerance": {
             "title": "Window of tolerance",
-            "description": "Hyper/hypoarousal zones and how to stay regulated",
+            "description": "Notice when you are too wound up or shut down",
             "time": "3 min"
           }
         }
@@ -198,12 +198,12 @@
         "tools": {
           "habit-tracker": {
             "title": "Habit tracker",
-            "description": "Track daily habits with a weekly completion grid",
+            "description": "Tick off small daily habits for the week",
             "time": "2 min"
           },
           "micro-goals": {
-            "title": "Micro-task goals",
-            "description": "Break goals into small steps. Track your progress",
+            "title": "Small steps",
+            "description": "Break a goal into small steps",
             "time": "5 min"
           },
           "values-compass": {
@@ -224,13 +224,13 @@
         "info": "Structured safety plans for crisis moments and relapse prevention. Ideally completed with your therapist.",
         "tools": {
           "crisis-plan": {
-            "title": "Crisis coping plan",
-            "description": "Stanley-Brown safety plan. Structured crisis support",
+            "title": "Safety plan",
+            "description": "Your steps and people for when things get very hard",
             "time": "15 min"
           },
           "relapse-prevention": {
             "title": "Relapse prevention plan",
-            "description": "Identify triggers, warning signs, and coping strategies",
+            "description": "Know your warning signs and what helps",
             "time": "10 min"
           }
         }
@@ -242,32 +242,32 @@
         "tools": {
           "session-prep": {
             "title": "Session preparation",
-            "description": "Prepare notes for your next therapy session. Therapist can see these",
+            "description": "Notes for your next session. Your therapist can see them",
             "time": "5 min"
           },
           "weekly-reflection": {
             "title": "Weekly reflection",
-            "description": "Three prompts to close the week with intention",
+            "description": "Three questions to close your week",
             "time": "5 min"
           },
           "worry-time": {
-            "title": "Worry time scheduler",
-            "description": "Contain worry to a set window so it doesn't take over",
+            "title": "Worry time",
+            "description": "Set a short daily time for worrying",
             "time": "5 min"
           },
           "change-readiness": {
             "title": "Change readiness",
-            "description": "Identify your stage of change and what moves you forward",
+            "description": "See where you are with a change and what helps next",
             "time": "10 min"
           },
           "communication-templates": {
             "title": "Communication scripts",
-            "description": "Ready-made scripts for difficult conversations",
+            "description": "Words for hard conversations",
             "time": "5 min"
           },
           "social-confidence": {
-            "title": "Social confidence tracker",
-            "description": "Set and track small social exposure challenges",
+            "title": "Social confidence",
+            "description": "Small social challenges to build confidence",
             "time": "5 min"
           }
         }
@@ -279,17 +279,17 @@
         "tools": {
           "reset": {
             "title": "2-minute reset",
-            "description": "Quick calm. Breathing and grounding combined",
+            "description": "Breathing and grounding in two minutes",
             "time": "2 min"
           },
           "focus-block": {
             "title": "Focus block",
-            "description": "Pomodoro-style deep work with a distraction log",
-            "time": "Pomodoro"
+            "description": "A timed work block with short breaks",
+            "time": "25 min"
           },
           "burnout-check": {
-            "title": "Burnout diagnostic",
-            "description": "Measure burnout across 3 clinical dimensions",
+            "title": "Burnout check",
+            "description": "Check how worn out you are in three areas",
             "time": "5 min"
           },
           "overwhelm-reset": {
