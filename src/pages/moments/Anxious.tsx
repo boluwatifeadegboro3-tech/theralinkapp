@@ -1,7 +1,6 @@
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
-import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
@@ -80,35 +79,23 @@ export default function Anxious() {
 
   return (
     <MomentChrome
-      background="linear-gradient(180deg, #21384d 0%, #2c4a63 55%, #223b51 100%)"
+      hero={done ? undefined : {
+        title: t('anxious.heading', "Let's slow it down."),
+        kicker: t('anxious.kicker', "I'm anxious · 3 short steps"),
+        step: step + 1,
+        total: 3,
+      }}
     >
       <AnimatePresence mode="wait">
       {!done ? (
-        <SoftTransition key="active" intent="crisis" className="pt-4">
-          <h1 className="text-[26px] leading-tight" style={{ fontFamily: "var(--font-display)", color: CREAM }}>
-            {t('anxious.headingPlain')} <em>{t('anxious.headingEmphasis')}</em>
-          </h1>
-          <p className="text-[13.5px] mt-2" style={{ color: SOFT }}>
-            {t('anxious.subtitle')}
-          </p>
-          <p
-            className="text-[14px] italic mt-5 mb-7"
-            style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest) / 0.82)' }}
-          >
-            “{t('anxious.quote')}”
-          </p>
-          <MomentHowTo>{t('anxious.howItWorks')}</MomentHowTo>
-
-          <p className="text-[11px] uppercase mb-3" style={{ color: SOFT, letterSpacing: '2px' }}>
-            {t('anxious.stepLabel', { step: step + 1 })}
-          </p>
-
+        <SoftTransition key="active" intent="crisis" className="pt-2">
           <AnimatePresence mode="wait">
           {step === 0 && (
             <SoftTransition key="step-0" intent="crisis">
               <p className="text-[15px]" style={{ color: CREAM }}>
                 {t('anxious.step0Prompt')}
               </p>
+              <p className="mt-1 text-[13.5px]" style={{ color: SOFT }}>{t('anxious.step0Hint', 'One sentence is enough.')}</p>
               <textarea
                 autoFocus
                 value={what}
@@ -118,6 +105,7 @@ export default function Anxious() {
                 className="mt-3 w-full rounded-2xl p-3.5 text-[14px] bg-transparent outline-none resize-none"
                 style={{ border: '1px solid hsl(var(--forest) / 0.2)', color: CREAM }}
               />
+              <p className="mt-1.5 text-[12px]" style={{ color: SOFT }}>{t('anxious.privateLine', 'Private to you.')}</p>
               <button
                 type="button"
                 onClick={async () => { if (await persistWhat(what)) setStep(1); }}
@@ -134,7 +122,7 @@ export default function Anxious() {
 
           {step >= 1 && what.trim() && (
             <div className="mb-4 rounded-2xl px-4 py-3" style={{ border: '1px solid hsl(var(--forest) / 0.18)' }}>
-              <p className="text-[11px] uppercase mb-1" style={{ color: SOFT, letterSpacing: '1.5px' }}>
+              <p className="text-[12px] mb-1" style={{ color: SOFT }}>
                 {t('anxious.youWrote', 'What you wrote')}
               </p>
               <p className="text-[14px] italic" style={{ color: CREAM, fontFamily: "var(--font-display)" }}>
@@ -172,6 +160,11 @@ export default function Anxious() {
               <p className="text-[15px] mb-6" style={{ color: CREAM }}>
                 {timing === 'later' ? t('anxious.step2PromptLater') : t('anxious.step2PromptNow')}
               </p>
+              {timing !== 'later' && (
+                <Link to="/get-help" className="-mt-3 mb-6 inline-block text-[13.5px] font-semibold text-destructive underline underline-offset-4">
+                  {t('anxious.urgentHelp', 'Get urgent help')}
+                </Link>
+              )}
               <BreathingVisual
                 className="mx-auto"
                 phase={breathPhase === 'inhale' ? 'inhale' : 'exhale'}
@@ -187,12 +180,15 @@ export default function Anxious() {
                   {breathPhase === 'inhale' ? t('anxious.breatheIn') : t('anxious.breatheOut')}
                 </span>
               </BreathingVisual>
-              <p className="text-[12px] mt-6" style={{ color: SOFT, letterSpacing: '1px' }}>
-                {t('anxious.breathCount', { current: Math.min(completedBreaths + 1, 4), total: 4 })}
+              <p className="text-[13px] mt-6" style={{ color: SOFT }}>
+                {t('anxious.breathCount', { current: Math.min(completedBreaths + 1, 4), total: 4 })} · {t('anxious.dizzyLine', 'Stop if you feel dizzy.')}
               </p>
-              <button type="button" onClick={() => setDone(true)} className="mt-4 text-[12.5px] underline" style={{ color: SOFT }}>
+              <Button variant="ghost" onClick={() => navigate('/moments/ground')} className="mt-4 font-semibold text-forest">
+                {t('anxious.tryGroundingInstead', 'Try grounding instead')} ›
+              </Button>
+              <Button size="lg" onClick={() => setDone(true)} className="mt-3 h-14 w-full rounded-full text-[16px]">
                 {t('anxious.thatsEnough')}
-              </button>
+              </Button>
             </SoftTransition>
           )}
           </AnimatePresence>
