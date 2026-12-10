@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
-import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
@@ -8,7 +7,6 @@ import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useMomentWritingSave } from '@/hooks/useMomentWritingSave';
-import { Progress } from '@/components/ui/progress';
 
 const STEPS = ['anchor0', 'anchor1', 'anchor2'];
 
@@ -53,50 +51,15 @@ export default function FarAway() {
 
   return (
     <MomentChrome
-      background="linear-gradient(180deg, #6b5f7a 0%, #c9c0d4 100%)"
-      labelColor="hsl(var(--forest) / 0.55)"
-      crisisColor="hsl(var(--forest) / 0.6)"
+      hero={done ? undefined : {
+        title: t('faraway.heading'),
+        kicker: t('faraway.kicker', 'Feeling far away · {{count}} short steps', { count: STEPS.length }),
+        step: nextStep ? STEPS.indexOf(nextStep) + 1 : STEPS.length,
+        total: STEPS.length,
+      }}
     >
-      <div
-        className="absolute top-0 left-0 right-0 h-[260px] pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse at top, hsl(var(--forest) / 0.25) 0%, hsl(var(--forest) / 0) 70%)',
-        }}
-      />
       {!done ? (
         <>
-          <div className="pt-4 pb-4 relative z-10">
-            <h1
-              className="text-[28px] italic font-medium leading-tight"
-              style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest))' }}
-            >
-              {t('faraway.heading')}
-            </h1>
-            <p className="text-[13px] mt-2" style={{ color: 'hsl(var(--forest) / 0.75)' }}>
-              {t('faraway.subtitle')}
-            </p>
-            <MomentHowTo>{t('faraway.howItWorks')}</MomentHowTo>
-            {nextStep && (
-              <div className="mt-3">
-                <p className="text-[12.5px] mb-1.5" style={{ color: 'hsl(var(--forest) / 0.65)' }}>
-                  {t('faraway.stepProgress', 'Step {{current}} of {{total}}', {
-                    current: STEPS.indexOf(nextStep) + 1,
-                    total: STEPS.length,
-                  })}
-                </p>
-                <Progress
-                  value={((STEPS.indexOf(nextStep) + 1) / STEPS.length) * 100}
-                  className="h-1 bg-[hsl(var(--forest) / 0.2)]"
-                  aria-label={t('faraway.stepProgress', 'Step {{current}} of {{total}}', {
-                    current: STEPS.indexOf(nextStep) + 1,
-                    total: STEPS.length,
-                  })}
-                />
-              </div>
-            )}
-          </div>
-
           <div className="space-y-3 mt-2 relative z-10">
             <AnimatePresence mode="wait">
             {nextStep === 'anchor0' && (

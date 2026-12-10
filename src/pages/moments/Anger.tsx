@@ -1,5 +1,4 @@
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
-import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence } from 'framer-motion';
@@ -9,7 +8,6 @@ import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useMomentWritingSave } from '@/hooks/useMomentWritingSave';
 import { Button } from '@/components/ui/button';
-import { Progress } from '@/components/ui/progress';
 
 const STEPS = ['move', 'write', 'underneath'];
 
@@ -88,51 +86,22 @@ export default function Anger() {
 
   return (
     <MomentChrome
-      background="linear-gradient(180deg, #c4623a 0%, #a85a3e 100%)"
-      labelColor="hsl(var(--forest) / 0.6)"
-      crisisColor="hsl(var(--forest) / 0.7)"
+      hero={done ? undefined : {
+        title: t('anger.heroTitle', "Let's cool it down first."),
+        kicker: t('anger.kicker', "I'm angry · {{count}} short steps", { count: STEPS.length }),
+        step: nextStep ? STEPS.indexOf(nextStep) + 1 : STEPS.length,
+        total: STEPS.length,
+      }}
     >
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage: `url("${noiseSvg}")`,
-          backgroundSize: '200px 200px',
-          opacity: 0.4,
-          mixBlendMode: 'overlay',
-        }}
-      />
-
-      {!done && nextStep && (
-        <div className="relative z-10 pt-4">
-          <p className="text-[12.5px] text-center mb-1.5" style={{ color: 'hsl(var(--forest) / 0.65)' }}>
-            {t('anger.stepProgress', 'Step {{current}} of {{total}}', {
-              current: STEPS.indexOf(nextStep) + 1,
-              total: STEPS.length,
-            })}
-          </p>
-          <Progress
-            value={((STEPS.indexOf(nextStep) + 1) / STEPS.length) * 100}
-            className="h-1 bg-[hsl(var(--forest) / 0.15)]"
-            aria-label={t('anger.stepProgress', 'Step {{current}} of {{total}}', {
-              current: STEPS.indexOf(nextStep) + 1,
-              total: STEPS.length,
-            })}
-          />
-        </div>
-      )}
-
       <AnimatePresence mode="wait">
       {nextStep === 'move' && (
         <SoftTransition key="move" intent="crisis" className="relative z-10 flex-1 flex flex-col items-center justify-center text-center pt-2">
-          <h1 className="leading-tight font-light mb-2" style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest))' }}>
+          <h2 className="leading-tight font-light mb-2" style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest))' }}>
             {t('anger.moveHeading', 'Let the anger move through your body')}
-          </h1>
+          </h2>
           <p className="text-[14px] mb-6" style={{ color: 'hsl(var(--forest) / 0.8)' }}>
-            {t('anger.moveIntro', 'For 90 seconds, follow each prompt below. The anger has somewhere to go, so it does not have to come out at anyone.')}
+            {t('anger.moveIntro', 'Follow each prompt for 90 seconds. If someone could get hurt, step away and get support.')}
           </p>
-          {!moveDone && !moveStopped && (
-            <MomentHowTo>{t('anger.howItWorks')}</MomentHowTo>
-          )}
           <p
             className="text-[18px] italic mb-6"
             style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest))' }}
@@ -171,7 +140,7 @@ export default function Anger() {
 
       {nextStep === 'write' && (
         <SoftTransition key="write" intent="crisis" className="relative z-10 mt-3">
-          <h1 className="font-display mb-4 text-forest">{t('anger.writeDisclaimer')}</h1>
+          <h2 className="font-display mb-4 text-forest">{t('anger.writeDisclaimer')}</h2>
           <textarea
             autoFocus
             value={vent}
@@ -208,12 +177,12 @@ export default function Anger() {
 
       {nextStep === 'underneath' && (
         <SoftTransition key="underneath" intent="crisis" className="relative z-10 mt-3">
-          <h1
+          <h2
             className="text-[20px] italic mb-3"
             style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest))' }}
           >
             {t('anger.underneathHeading')}
-          </h1>
+          </h2>
           <div className="space-y-2">
             {UNDERNEATH_WORDS.map((w) => (
               <Button

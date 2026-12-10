@@ -1,12 +1,10 @@
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
-import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
-import { MomentStepCounter } from '@/components/moments/MomentStepCounter';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { saveToolEntry } from '@/lib/toolEntry';
@@ -56,29 +54,16 @@ export default function Ground() {
 
   return (
     <MomentChrome
-      background="linear-gradient(180deg, #e8d8c4 0%, #d4b87a 100%)"
-      labelColor="rgba(168,90,62,0.55)"
+      hero={done ? undefined : {
+        title: <>{t('ground.headingPlain')} <em>{t('ground.headingEmphasis')}</em></>,
+        kicker: t('ground.kicker', 'Grounding · 5 senses'),
+        step: Math.min(active + 1, SENSES.length),
+        total: SENSES.length,
+      }}
     >
-      <div className="pt-4 pb-3 relative z-10">
-        <h1
-          className="text-[30px] font-medium leading-[1.1] tracking-tight"
-          style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest))' }}
-        >
-          {t('ground.headingPlain')} <em style={{ color: 'hsl(var(--forest))' }}>{t('ground.headingEmphasis')}</em>
-        </h1>
-        <p
-          className="text-[14px] mt-2"
-          style={{ color: 'hsl(var(--muted-foreground))', fontFamily: "'DM Mono', monospace", letterSpacing: '1px' }}
-        >
-          {t('ground.countdown')}
-        </p>
-        <MomentHowTo>{t('ground.howItWorks')}</MomentHowTo>
-      </div>
-
       <AnimatePresence mode="wait">
       {!done ? (
-        <SoftTransition key="active" intent="crisis" className="space-y-2.5 mt-3">
-          <MomentStepCounter step={Math.min(active + 1, SENSES.length)} total={SENSES.length} color="hsl(var(--muted-foreground))" trackColor="hsl(var(--muted))" fillColor="hsl(var(--forest))" />
+        <SoftTransition key="active" intent="crisis" className="space-y-2.5 mt-1">
           <ol className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground" aria-label={t('ground.countdown')}>
             {SENSES.map((sense, index) => <li key={sense.n} aria-current={index === active ? 'step' : undefined} className={index === active ? 'font-semibold text-primary' : index < active ? 'line-through' : ''}>{sense.n} · {sense.name}</li>)}
           </ol>

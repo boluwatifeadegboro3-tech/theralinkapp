@@ -1,11 +1,9 @@
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
-import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
-import { Progress } from '@/components/ui/progress';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -87,30 +85,19 @@ export default function Overthinking() {
 
   return (
     <MomentChrome
-      background="linear-gradient(180deg, #3a2413 0%, #4d3118 55%, #35210f 100%)"
+      hero={phase === 'done' ? undefined : {
+        title: <>{t('overthinking.headingPlain')} <em>{t('overthinking.headingEmphasis')}</em></>,
+        kicker: t('overthinking.kicker', 'Overthinking · 3 short steps'),
+        step: phase === 'capture' ? 1 : phase === 'break' ? 2 : 3,
+        total: 3,
+      }}
     >
-      {phase !== 'done' && <header className="pt-4 pb-2">
-          <h1 className="text-[26px] leading-tight" style={{ fontFamily: "var(--font-display)", color: CREAM }}>
-            {t('overthinking.headingPlain')} <em>{t('overthinking.headingEmphasis')}</em>
-          </h1>
-      </header>}
       <AnimatePresence mode="wait">
       {phase === 'capture' && (
         <SoftTransition key="capture" intent="crisis" className="pt-4 pb-10">
-          <p className="text-[11px] uppercase mb-1.5" style={{ color: SOFT, letterSpacing: '2px' }}>
-            {t('overthinking.stepOf', { n: 1, total: 3, defaultValue: 'Step {{n}} of {{total}}' })}
-          </p>
-          <Progress value={(1 / 3) * 100} className="h-1 mb-3 bg-[hsl(var(--forest) / 0.12)]" aria-label={t('overthinking.stepOf', { n: 1, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} />
           <p className="text-[13.5px] mt-2" style={{ color: SOFT }}>
             {t('overthinking.subtitle')}
           </p>
-          <p
-            className="text-[14px] italic mt-5 mb-4"
-            style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest) / 0.82)' }}
-          >
-            “{t('overthinking.quote')}”
-          </p>
-          <MomentHowTo>{t('overthinking.howItWorks')}</MomentHowTo>
           <textarea
             autoFocus
             value={thought}
@@ -144,10 +131,6 @@ export default function Overthinking() {
 
       {phase === 'underneath' && (
         <SoftTransition key="underneath" intent="crisis" className="pt-6 pb-10">
-          <p className="text-[11px] uppercase mb-1.5" style={{ color: SOFT, letterSpacing: '2px' }}>
-            {t('overthinking.stepOf', { n: 3, total: 3, defaultValue: 'Step {{n}} of {{total}}' })}
-          </p>
-          <Progress value={100} className="h-1 mb-3 bg-[hsl(var(--forest) / 0.12)]" aria-label={t('overthinking.stepOf', { n: 3, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} />
           {written && (
             <div className="mb-4 px-4 py-3 rounded-xl" style={{ background: 'hsl(var(--forest) / 0.06)', border: '1px solid hsl(var(--forest) / 0.16)' }}>
               <p className="text-[10px] uppercase mb-1" style={{ color: SOFT, letterSpacing: '1.5px' }}>{t('overthinking.writtenLabel')}</p>
@@ -194,8 +177,7 @@ export default function Overthinking() {
               <p className="text-[13px] italic" style={{ fontFamily: "var(--font-display)", color: CREAM }}>“{written}”</p>
             </div>
           )}
-          <p className="text-[11px] uppercase mb-1.5" style={{ color: SOFT, letterSpacing: '2px' }}>{t('overthinking.stepOf', { n: 2, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} · {t('overthinking.circuitBreakLabel')}</p>
-          <Progress value={(2 / 3) * 100} className="h-1 mb-4 w-full bg-[hsl(var(--forest) / 0.12)]" aria-label={t('overthinking.stepOf', { n: 2, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} />
+          <p className="text-[13px] mb-3" style={{ color: SOFT }}>{t('overthinking.circuitBreakLabel')}</p>
           <p className="text-[26px] italic" style={{ fontFamily: "var(--font-display)", color: CREAM }}>
             {BREAK_STEPS[stepIdx]}
           </p>

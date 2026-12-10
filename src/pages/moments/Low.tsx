@@ -1,12 +1,10 @@
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
-import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Flame, Sprout, Pencil } from 'lucide-react';
 import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
-import { Progress } from '@/components/ui/progress';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -99,33 +97,16 @@ export default function Low() {
 
   return (
     <MomentChrome
-      background="linear-gradient(180deg, #1b1f3d 0%, #2a2f57 65%, #3d4272 100%)"
+      hero={done ? undefined : {
+        title: <>{t('low.headingPlain')} <em>{t('low.headingEmphasis')}</em></>,
+        kicker: t('low.kicker', 'Feeling low · 3 short steps'),
+        step: lowStep + 1,
+        total: 3,
+      }}
     >
       <AnimatePresence mode="wait">
       {!done ? (
-        <SoftTransition key="active" intent="crisis" className="pt-4">
-          <h1 className="text-[26px] leading-tight" style={{ fontFamily: "var(--font-display)", color: CREAM }}>
-            {t('low.headingPlain')} <em>{t('low.headingEmphasis')}</em>
-          </h1>
-          <p className="text-[13.5px] mt-2" style={{ color: SOFT }}>
-            {t('low.subtitle')}
-          </p>
-          <p
-            className="text-[14px] italic mt-5 mb-3"
-            style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest) / 0.82)' }}
-          >
-            “{t('low.quote')}”
-          </p>
-          <MomentHowTo>{t('low.howItWorks')}</MomentHowTo>
-
-          <p className="text-[11px] uppercase mb-1.5" style={{ color: SOFT, letterSpacing: '2px' }}>
-            {t('low.stepOf', { n: lowStep + 1, total: 3, defaultValue: 'Step {{n}} of {{total}}' })}
-          </p>
-          <Progress
-            value={((lowStep + 1) / 3) * 100}
-            className="h-1 mb-3 bg-[hsl(var(--forest) / 0.12)]"
-            aria-label={t('low.stepOf', { n: lowStep + 1, total: 3, defaultValue: 'Step {{n}} of {{total}}' })}
-          />
+        <SoftTransition key="active" intent="crisis" className="pt-2">
           <AnimatePresence mode="wait">
           {lowStep === 0 && <SoftTransition key="step-0" intent="crisis"><div className="rounded-2xl p-4" style={pill}>
             <div className="flex items-center gap-2.5 mb-2">

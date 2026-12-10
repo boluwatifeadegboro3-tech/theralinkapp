@@ -1,12 +1,10 @@
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
-import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
-import { MomentStepCounter } from '@/components/moments/MomentStepCounter';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useMomentWritingSave } from '@/hooks/useMomentWritingSave';
 import { Button } from '@/components/ui/button';
@@ -74,82 +72,18 @@ export default function CantSleep() {
     setTool(upcoming ? upcoming.id : null);
   };
 
-  const stars = useMemo(
-    () => Array.from({ length: 26 }, (_, i) => ({
-      left: (i * 37) % 100,
-      top: (i * 61) % 88,
-      delay: (i % 7) * 0.9,
-      size: i % 3 === 0 ? 2.5 : 1.6,
-    })),
-    [],
-  );
-
   return (
     <MomentChrome
-      background="linear-gradient(180deg, #0b1224 0%, #131c33 55%, #0d1526 100%)"
+      hero={done ? undefined : {
+        title: <>{t('cant_sleep.headingPlain')} <em>{t('cant_sleep.headingEmphasis')}</em></>,
+        kicker: t('cant_sleep.kicker', "Can't sleep · 3 short steps"),
+        step: Math.min(completed.length + 1, 3),
+        total: 3,
+      }}
     >
-      {/* Stars — the only animation, very soft */}
-      <div className="pointer-events-none fixed inset-0 z-0" aria-hidden>
-        {stars.map((s, i) => (
-          <span
-            key={i}
-            className="absolute rounded-full"
-            style={{
-              left: `${s.left}%`,
-              top: `${s.top}%`,
-              width: s.size,
-              height: s.size,
-              background: 'hsl(var(--forest))',
-              opacity: 0.35,
-              animation: `theralink-star 6s ease-in-out ${s.delay}s infinite`,
-            }}
-          />
-        ))}
-        <style>{`@keyframes theralink-star{0%,100%{opacity:0}50%{opacity:0}}`}</style>
-      </div>
-
-      {!done && tool && (
-        <div className="relative z-10 pt-2">
-          <MomentStepCounter step={completed.length + 1} total={3} color={SOFT} trackColor="hsl(var(--forest) / 0.12)" fillColor="hsl(var(--forest) / 0.6)" />
-        </div>
-      )}
       <AnimatePresence mode="wait">
       {tool === 'breath' && !done && (
         <SoftTransition key="breath" intent="crisis">
-          {completed.length === 0 && (
-            <div className="pt-4">
-              {/* Moon */}
-              <div className="flex justify-center mb-6">
-                <div
-                  className="rounded-full"
-                  style={{
-                    width: 84,
-                    height: 84,
-                    background: 'radial-gradient(circle at 35% 35%, hsl(var(--cream)) 0%, hsl(var(--sage-pale)) 55%, hsl(var(--forest) / 0.35) 100%)',
-                    boxShadow: '0 0 44px hsl(var(--forest) / 0.35)',
-                  }}
-                />
-              </div>
-
-              <h1
-                className="text-[27px] leading-tight text-center"
-                style={{ fontFamily: "var(--font-display)", color: CREAM }}
-              >
-                {t('cant_sleep.headingPlain')} <em>{t('cant_sleep.headingEmphasis')}</em>
-              </h1>
-              <p className="text-center text-[13.5px] mt-2" style={{ color: SOFT }}>
-                {t('cant_sleep.subtitle')}
-              </p>
-
-              <p
-                className="text-[14px] italic text-center mt-6 mb-3 px-2"
-                style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest) / 0.8)' }}
-              >
-                “{t('cant_sleep.quote')}”
-              </p>
-              <MomentHowTo>{t('cant_sleep.howItWorks')}</MomentHowTo>
-            </div>
-          )}
           <SleepBreath onDone={(engaged) => finishTool('breath', undefined, engaged)} />
         </SoftTransition>
       )}

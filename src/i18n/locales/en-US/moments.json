@@ -575,26 +575,27 @@
     "tryGroundingInstead": "Try grounding instead"
   },
   "numb": {
-    "headingPlain": "You are feeling numb.",
+    "headingPlain": "Feeling numb?",
     "headingEmphasis": "Let's stay with it gently.",
     "subtitle": "You don't have to feel more. Just notice what's here.",
     "quote": "You do not need to force an emotion or explain the numbness.",
     "promptSee": "Notice one thing you can see",
-    "promptSeeBody": "Just name it out loud. Anything.",
+    "promptSeeBody": "Name it out loud. Anything.",
     "promptTouch": "Feel something with your hands",
     "promptTouchBody": "Texture, temperature, weight.",
     "promptHear": "One sound you can hear right now",
-    "promptHearBody": "Let it be enough.",
+    "promptHearBody": "Let that be enough.",
     "skippable": "Each one is skippable.",
-    "noteLabel": "What does numb feel like in your body today?",
-    "notePlaceholder": "No pressure. A word is fine.",
+    "noteLabel": "How does numb feel in your body today?",
+    "notePlaceholder": "A word is fine.",
     "talkToThera": "Talk to Thera",
     "thatsEnough": "That's enough",
-    "done": "There is no need to force a feeling.",
-    "howItWorks": "Numbness can have different causes. Gentle contact with familiar sights, sounds and textures may help you reconnect. Skip anything uncomfortable, and seek professional support if numbness persists or concerns you."
+    "done": "No need to force a feeling. If numbness keeps going, talk to your therapist or doctor.",
+    "howItWorks": "Numbness can have different causes. Gentle contact with familiar sights, sounds and textures may help you reconnect. Skip anything uncomfortable, and seek professional support if numbness persists or concerns you.",
+    "kicker": "Feeling numb · 4 short steps"
   },
   "low": {
-    "headingPlain": "Low is allowed.",
+    "headingPlain": "Feeling low?",
     "headingEmphasis": "Let's just be here for a moment.",
     "subtitle": "You don't have to feel better right now. Just a little less alone.",
     "quote": "A low day does not need a perfect explanation. Your needs still matter.",
@@ -619,12 +620,13 @@
     "savedNote": "Saved to your history. Your words remain available to revisit.",
     "twoMinuteReset": "A two minute reset",
     "seeJournal": "See your journal",
-    "howItWorks": "Naming the weight, choosing one small act of care, and noting what's helped before. Not to lift your mood right away, just to be witnessed by yourself today."
+    "howItWorks": "Naming the weight, choosing one small act of care, and noting what's helped before. Not to lift your mood right away, just to be witnessed by yourself today.",
+    "kicker": "Feeling low · 3 short steps"
   },
   "overthinking": {
-    "headingPlain": "Your brain is looping.",
-    "headingEmphasis": "Let's interrupt the cycle.",
-    "subtitle": "Put the thought into words, then try a gentle change of attention.",
+    "headingPlain": "Mind looping?",
+    "headingEmphasis": "Let's break the cycle.",
+    "subtitle": "Write the thought down. Then give your body something to do.",
     "quote": "What's the thought that keeps coming back? Write it here. Get it out of your head and onto the page.",
     "placeholder": "I keep thinking about…",
     "circuitBreak": "Circuit break. 60 seconds",
@@ -639,7 +641,7 @@
     "circuitBreakLabel": "circuit break",
     "thatsEnough": "That's enough",
     "done": "Notice whether the thought feels any different.",
-    "doneBody": "It is okay if the loop is still there. You can pause, ask for support, or try a different approach.",
+    "doneBody": "It is okay if the loop is still there. You can pause, ask for support or try something else.",
     "writtenLabel": "What you wrote",
     "saveForLater": "Just save this",
     "savedToast": "Saved. You can find it in your Saved Work.",
@@ -647,8 +649,9 @@
     "savedHeading": "That's written down.",
     "savedBody": "It doesn't have to stay in your head right now. Come back to it whenever you're ready.",
     "underneathHeading": "Thank you for going deeper.",
-    "underneathBody": "Notice what you want to keep from this reflection. You do not need to reach a conclusion.",
-    "howItWorks": "Write it down to get it out of your head. Then, if you want, the 60-second circuit break gives your body something physical to do instead of looping. Writing and the exercise both stay available; neither rules out the other."
+    "underneathBody": "Notice what you want to keep. No need to reach a conclusion.",
+    "howItWorks": "Write it down to get it out of your head. Then, if you want, the 60-second circuit break gives your body something physical to do instead of looping. Writing and the exercise both stay available; neither rules out the other.",
+    "kicker": "Overthinking · 3 short steps"
   },
   "overwhelmed": {
     "settleHeading": "Slow your breath first.",
@@ -703,23 +706,24 @@
     "finish": "Finish"
   },
   "grief": {
-    "heading": "Grief comes in waves, not stages",
+    "heading": "Grief comes in waves.",
     "subtitle": "today might be heavier, or lighter, or strange. all of it is allowed.",
     "quote": "You don't have to do anything here. But if you want, there are three small things waiting.",
     "memoryTitle": "Be with a memory",
-    "memoryBody": "A photo, a smell, a moment they'd have laughed at.",
+    "memoryBody": "A photo, a smell, a moment they would have laughed at.",
     "letterTitle": "Write something to them",
-    "letterBody": "An unsent letter, with saving and sharing under your control.",
+    "letterBody": "An unsent letter. You decide if it is saved or shared.",
     "breatheTitle": "Breathe through this wave",
-    "breatheBody": "A short comfortable breathing practice. You can stop whenever you need.",
+    "breatheBody": "A short, gentle breathing practice. Stop whenever you need.",
     "talkToThera": "Talk to Thera",
-    "footer": "or sit here. the candle is enough.",
+    "footer": "Or just sit here for a while.",
     "howItWorks": "There's no fixing grief, only moving through it. Pick whichever feels possible right now. Sitting with a memory, writing what you didn't get to say, or just breathing for a minute.",
-    "checkInCta": "How am I feeling now?"
+    "checkInCta": "How am I feeling now?",
+    "kicker": "Grief · 3 small things"
   },
   "cant_sleep": {
-    "headingPlain": "The night is being long.",
-    "headingEmphasis": "Let's make it softer.",
+    "headingPlain": "Can't sleep?",
+    "headingEmphasis": "Let's make the night softer.",
     "subtitle": "You don't have to force sleep. Let's ease toward it.",
     "quote": "Put the thoughts down here. The night doesn't need you to solve anything.",
     "progressNote": "That's {{count}} of {{total}}. Next: {{next}}.",
@@ -738,7 +742,7 @@
     "roundOf6": "round {{round}} of 6",
     "thatsEnough": "That's enough",
     "brainDumpHeading": "Put the thoughts down here.",
-    "brainDumpBody": "Put the thoughts into words without needing to solve them tonight. Continuing saves your writing to your history.",
+    "brainDumpBody": "Write the thoughts down. No need to solve them tonight. Continuing saves them to your history.",
     "brainDumpPlaceholder": "Whatever is still awake in your head…",
     "leaveItHere": "Leave it here for the night",
     "bodyScanLabel": "body scan",
@@ -755,7 +759,8 @@
     "scanPart9": "your feet",
     "done": "That's enough for tonight.",
     "doneBody": "Let your eyes close whenever they want to.",
-    "howItWorks": "Try gentle breathing, optional writing, then a slow body scan. None of these has to make you sleep. Stop or skip anything uncomfortable."
+    "howItWorks": "Try gentle breathing, optional writing, then a slow body scan. None of these has to make you sleep. Stop or skip anything uncomfortable.",
+    "kicker": "Can't sleep · 3 short steps"
   },
   "ground": {
     "sense5Name": "things you can see",
@@ -767,7 +772,7 @@
     "sense2Name": "things you can smell",
     "sense2Hint": "or remember a smell",
     "sense1Name": "thing you can taste",
-    "sense1Hint": "notice a taste, take a sip of water, or skip this sense",
+    "sense1Hint": "a sip of water, or skip this one",
     "headingPlain": "Come back to your",
     "headingEmphasis": "body",
     "countdown": "5. 4. 3. 2. 1. slow as you need.",
@@ -776,17 +781,18 @@
     "done": "You're here.",
     "coldWater": "Cold water",
     "talkToThera": "Talk to Thera",
-    "howItWorks": "The 5-4-3-2-1 technique: name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, 1 you can taste. In that order. Working through the senses pulls your attention out of your head and back into the room."
+    "howItWorks": "The 5-4-3-2-1 technique: name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, 1 you can taste. In that order. Working through the senses pulls your attention out of your head and back into the room.",
+    "kicker": "Grounding · 5 senses"
   },
   "faraway": {
-    "heading": "Let's find your way back, slowly",
+    "heading": "Let's find your way back, slowly.",
     "subtitle": "no rush. you're here. one anchor at a time.",
     "anchor01Label": "Anchor 01",
     "anchor01Prompt": "Name where you are.",
     "anchor01Placeholder": "I am in…",
     "anchor02Label": "Anchor 02",
     "anchor02Prompt": "Find a comfortable sensation.",
-    "anchor02Body": "Feel a familiar fabric, the chair supporting you, or your feet on the floor. Avoid painful or startling sensations.",
+    "anchor02Body": "Feel a soft fabric, the chair or your feet on the floor. Nothing painful.",
     "anchor02Placeholder": "What did you notice?",
     "anchor03Label": "Anchor 03",
     "anchor03Prompt": "One sentence that's true right now.",
@@ -796,7 +802,8 @@
     "stepProgress": "Step {{current}} of {{total}}",
     "skipStep": "Skip this step",
     "continueStep": "Continue",
-    "howItWorks": "Orient to your surroundings with familiar facts and comfortable sensations. You do not need to describe a difficult memory. Seek professional support if feeling disconnected persists or worries you."
+    "howItWorks": "Orient to your surroundings with familiar facts and comfortable sensations. You do not need to describe a difficult memory. Seek professional support if feeling disconnected persists or worries you.",
+    "kicker": "Feeling far away · {{count}} short steps"
   },
   "anger": {
     "menuHeadingPlain": "Anger is",
@@ -807,9 +814,9 @@
     "moveTitle": "Move it through your body",
     "moveBody": "90 seconds of gentle movement, easy breathing and space.",
     "writeTitle": "Write what you can't say",
-    "writeBody": "Optional writing, saved only when you choose to continue.",
+    "writeBody": "Optional. Saved only if you continue.",
     "underneathTitle": "What's underneath?",
-    "underneathBody": "after the heat: hurt, fear, helplessness.",
+    "underneathBody": "After the heat: hurt, fear, helplessness.",
     "talkToThera": "Talk to Thera",
     "needSpace": "I just need space",
     "movePrompt1": "soften your hands and let your shoulders drop",
@@ -819,7 +826,7 @@
     "movePrompt5": "one comfortable breath",
     "restBreathe": "rest. breathe.",
     "stop": "Stop",
-    "writeDisclaimer": "Continuing saves your writing to your history. If you're connected to a therapist, they can see it too, and you can make it private later.",
+    "writeDisclaimer": "Continuing saves this to your history. If you have a therapist, they can see it. You can make it private later.",
     "writePlaceholder": "What happened, and what did you need?",
     "clearAndClose": "Clear and close",
     "whatsUnderneathArrow": "What's underneath? →",
@@ -832,13 +839,17 @@
     "underneathWord4": "grief",
     "underneathWord5": "shame",
     "underneathWord6": "unmet need",
-    "namingEnough": "Select a feeling if one fits. You do not need to explain it.",
+    "namingEnough": "Pick a feeling if one fits. No need to explain.",
     "howItWorks": "Create space before responding: gentle movement, optional writing, then name what may be underneath. Avoid forceful movement or confrontation. If someone could be harmed, step away and seek immediate support.",
-    "imDone": "I'm done"
+    "imDone": "I'm done",
+    "heroTitle": "Let's cool it down first.",
+    "kicker": "I'm angry · {{count}} short steps",
+    "moveHeading": "Let the anger move through your body",
+    "moveIntro": "Follow each prompt for 90 seconds. If someone could get hurt, step away and get support."
   },
   "lonely": {
-    "headingPlain": "Lonely is a real ache.",
-    "headingEmphasis": "Let's not pretend it away.",
+    "headingPlain": "Feeling lonely?",
+    "headingEmphasis": "It's a real ache.",
     "subtitle": "Loneliness can happen even around other people. You can choose a manageable kind of connection.",
     "quote": "You don't need a room full of people. Just one honest thing said out loud.",
     "writeLetterTitle": "Write the unsent letter",
@@ -856,7 +867,8 @@
     "howItWorks": "Three steps, taken one at a time: write what you'd say to someone, even if you never send it; then reach for one small connection in real life; then talk it through with Thera, always here after. Skip ahead whenever you need to.",
     "stepProgress": "Step {{current}} of {{total}}",
     "skipStep": "Skip this step",
-    "saveHint": "It stays unsent. Only you can see it, plus your therapist if you're connected to one. You can make it private later."
+    "saveHint": "It stays unsent. Only you can see it, plus your therapist if you're connected to one. You can make it private later.",
+    "kicker": "Feeling lonely · {{count}} short steps"
   },
   "panicky": {
     "headingPlain": "Your body is alarming.",
