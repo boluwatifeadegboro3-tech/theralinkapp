@@ -1703,7 +1703,8 @@
       "tour": "Product tour",
       "support": "Help and support",
       "bug": "Report a bug",
-      "danger": "Danger zone"
+      "danger": "Danger zone",
+      "integrationsLong": "Calendar, integrations and card payments"
     },
     "availabilityDesc": "Set the times you're available for new sessions from your profile.",
     "manageAvailabilityInProfile": "Manage availability in Profile",
@@ -1720,7 +1721,17 @@
     "saveFailedTitle": "Error",
     "saveFailedDesc": "Failed to save profile.",
     "savedTitle": "Saved",
-    "savedDesc": "Profile updated successfully."
+    "savedDesc": "Profile updated successfully.",
+    "subtitleShort": "Make the console work your way.",
+    "deleteAccount": "Delete account",
+    "valueOn": "On",
+    "valueOff": "Off",
+    "groups": {
+      "practice": "Your practice",
+      "app": "App",
+      "privacy": "Privacy and safety",
+      "help": "Help"
+    }
   },
   "therapistSidebar": {
     "groups": {

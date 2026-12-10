@@ -25,6 +25,7 @@ vi.mock("../settings/TherapistNotificationPreferencesCard", () => ({
 }));
 vi.mock("../settings/TherapistDataExportCard", () => ({ TherapistDataExportCard: () => <div data-testid="data-export" /> }));
 vi.mock("../settings/TherapistIntegrationsCard", () => ({ TherapistIntegrationsCard: () => <div data-testid="integrations" /> }));
+vi.mock("../settings/CalendarFeedCard", () => ({ CalendarFeedCard: () => <div data-testid="calendar-feed" /> }));
 vi.mock("../settings/CardPaymentsCard", () => ({ CardPaymentsCard: () => <div data-testid="card-payments" /> }));
 vi.mock("../settings/TherapistHelpSupportCard", () => ({ TherapistHelpSupportCard: () => <div data-testid="help-support" /> }));
 vi.mock("../settings/TherapistDeleteAccountCard", () => ({ TherapistDeleteAccountCard: () => <div data-testid="delete-account" /> }));
@@ -32,12 +33,32 @@ vi.mock("../settings/TherapistDeleteAccountCard", () => ({ TherapistDeleteAccoun
 import { TherapistSettingsView } from "../TherapistSettingsView";
 
 describe("TherapistSettingsView accessibility", () => {
-  it("has no axe violations with the messaging section expanded (its real toggle showing)", async () => {
+  it("has no axe violations on the grouped list", async () => {
     const { container } = render(<TherapistSettingsView />);
+    expect(screen.getByRole("heading", { name: /your practice/i })).toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("opens messaging in a sheet with its real toggle, boundaries and quiet mode, with no axe violations", async () => {
+    const { baseElement } = render(<TherapistSettingsView />);
     fireEvent.click(screen.getByRole("button", { name: /messaging/i }));
     expect(await screen.findByTestId("boundaries")).toBeInTheDocument();
+    expect(screen.getByTestId("quiet-mode")).toBeInTheDocument();
+    expect(screen.getByRole("switch")).toBeInTheDocument();
+    expect(await axe(baseElement)).toHaveNoViolations();
+  });
 
-    const results = await axe(container);
-    expect(results).toHaveNoViolations();
+  it("keeps every existing section reachable", async () => {
+    render(<TherapistSettingsView />);
+    const sections: [RegExp, string][] = [
+      [/public profile/i, "discoverability"], [/^notifications/i, "notif-prefs"], [/integrations/i, "card-payments"],
+      [/security/i, "security"], [/data and privacy/i, "data-export"], [/help and support/i, "help-support"],
+      [/report a bug/i, "bug-report"], [/delete account/i, "delete-account"],
+    ];
+    for (const [name, testId] of sections) {
+      fireEvent.click(screen.getByRole("button", { name }));
+      expect(await screen.findByTestId(testId)).toBeInTheDocument();
+      fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
+    }
   });
 });
