@@ -10,6 +10,8 @@ import { TherapistSidebar, type TherapistView } from './TherapistSidebar';
 import { TherapistBottomNav } from './TherapistBottomNav';
 import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 
+const OWN_HEADER_VIEWS: TherapistView[] = ['messages'];
+
 interface TherapistLayoutProps {
   activeView: TherapistView;
   onViewChange: (view: TherapistView) => void;
@@ -50,7 +52,8 @@ export function TherapistLayout({ activeView, onViewChange, children }: Therapis
         </div>
 
         <div className="flex-1 flex flex-col min-w-0">
-          <header className="flex items-end justify-between gap-4 px-5 pt-6 pb-3 sm:px-8 lg:pt-8 shrink-0">
+          {/* Views with their own photo header skip the plain title bar. */}
+          {!OWN_HEADER_VIEWS.includes(activeView) && <header className="flex items-end justify-between gap-4 px-5 pt-6 pb-3 sm:px-8 lg:pt-8 shrink-0">
             <div className="min-w-0">
               <h1 className="font-display text-[30px] leading-tight tracking-tight text-foreground sm:text-[38px]">
                 {activeView === 'dashboard'
@@ -68,7 +71,7 @@ export function TherapistLayout({ activeView, onViewChange, children }: Therapis
               <span>{t('therapistLayout.clientDashboard')}</span>
             </Link>
 
-          </header>
+          </header>}
           <AddToHomeBanner />
           <main ref={mainRef} className="flex-1 overflow-y-auto pb-24 lg:pb-6">
             <motion.div

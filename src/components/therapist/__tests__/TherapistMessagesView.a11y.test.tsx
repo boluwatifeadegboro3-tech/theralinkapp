@@ -20,6 +20,14 @@ vi.mock("@/integrations/supabase/client", () => ({
               }),
           }),
         }),
+        // Next session lookup for the open conversation.
+        eq: () => ({
+          gte: () => ({
+            order: () => ({
+              limit: () => Promise.resolve({ data: [{ scheduled_for: new Date(Date.now() + 86400000).toISOString() }], error: null }),
+            }),
+          }),
+        }),
       }),
     }),
     channel: () => ({ on: () => ({ subscribe: () => ({}) }) }),
