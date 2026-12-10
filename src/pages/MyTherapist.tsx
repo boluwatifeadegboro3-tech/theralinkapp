@@ -1,3 +1,4 @@
+import { CarePlanTab } from '@/components/client/CarePlanTab';
 import { InviteMyTherapistCard } from '@/components/invite/InviteMyTherapistCard';
 import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect, useRef } from 'react';
@@ -27,12 +28,6 @@ import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
 import { useClientUnreadMessageCount } from '@/hooks/useClientUnreadMessageCount';
 import { useToast } from '@/hooks/use-toast';
 import { SessionSlotPicker } from '@/components/therapist/SessionSlotPicker';
-import { SharedTreatmentPlanCard } from '@/components/client/SharedTreatmentPlanCard';
-import { RateTherapistCard } from '@/components/client/RateTherapistCard';
-import { BillingReceiptsCard } from '@/components/client/BillingReceiptsCard';
-import { IntakeFormCard } from '@/components/client/IntakeFormCard';
-import { CopingPlanCard } from '@/components/coping/CopingPlanCard';
-import { ShareEarlierEntriesCard } from '@/components/client/ShareEarlierEntriesCard';
 import { SessionAgenda } from '@/components/session/SessionAgenda';
 import { momentImageForPath } from '@/lib/momentImages';
 import betweenPhoto from '@/assets/topic-grounding.webp';
@@ -990,21 +985,13 @@ export default function MyTherapist() {
           </TabsContent>
 
           {/* Care plan & records: plans, forms, sharing and receipts */}
-          <TabsContent value="care" className="mt-4 space-y-6">
-        {user && <SharedTreatmentPlanCard therapistUserId={connection.therapistUserId} clientUserId={user.id} />}
-        <CopingPlanCard therapistUserId={connection.therapistUserId} />
-        {/* Structured intake form — once per connection */}
-        <IntakeFormCard
-          connectionId={connection.connectionId}
-          therapistName={connection.therapistName}
-        />
-            <ShareEarlierEntriesCard therapistName={connection.therapistName} connectedAt={connection.connectedAt} />
-            <BillingReceiptsCard therapistUserId={connection.therapistUserId} therapistName={connection.therapistName} />
-        {/* Rate your therapist — available any time while connected */}
-        <RateTherapistCard
-          therapistUserId={connection.therapistUserId}
-          therapistName={connection.therapistName}
-        />
+          <TabsContent value="care" className="mt-4">
+            <CarePlanTab
+              connectionId={connection.connectionId}
+              therapistUserId={connection.therapistUserId}
+              therapistName={connection.therapistName}
+              connectedAt={connection.connectedAt}
+            />
           </TabsContent>
         </Tabs>
 
