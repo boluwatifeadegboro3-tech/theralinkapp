@@ -17,13 +17,13 @@ export function WorstBestLikelyMoment() {
       howItWorks="Anxious minds tend to treat the worst case as the only case. Writing the best case and the most likely case next to it can make the picture fairer, and a small plan helps you feel able to cope."
       steps={[
         { icon: CloudRain, label: 'The worst case', body: 'What is the worst thing your mind says could happen? Write it plainly.', kind: 'write', field: 'worst', placeholder: 'The worst that could happen is…' },
-        { icon: Sun, label: 'The best case', body: 'Now the best possible outcome. It can feel silly; write it anyway.', kind: 'write', field: 'best', placeholder: 'The best that could happen is…' },
-        { icon: Scale, label: 'The most likely', body: 'Somewhere between the two, what will most likely happen? Think about what usually happens in situations like this.', kind: 'write', field: 'likely', placeholder: 'Most likely…' },
-        { icon: ListChecks, label: 'How I would cope', body: 'If the most likely thing happens, what is one thing you could do, or one person you could turn to?', kind: 'write', field: 'cope', placeholder: 'I could…' },
-        { icon: PenLine, label: 'Notice the difference', body: 'Read your three outcomes. Notice how much space there is between the worst case and the most likely one.' },
+        { icon: Sun, label: 'The best case', body: 'Now the best outcome. Write it even if it feels silly.', kind: 'write', field: 'best', placeholder: 'The best that could happen is…' },
+        { icon: Scale, label: 'The most likely', body: 'What will most likely happen? Think about what usually does.', kind: 'write', field: 'likely', placeholder: 'Most likely…' },
+        { icon: ListChecks, label: 'How I would cope', body: 'If that happens, what could you do, or who could you turn to?', kind: 'write', field: 'cope', placeholder: 'I could…' },
+        { icon: PenLine, label: 'Notice the difference', body: 'Look at all three. Notice the gap between the worst and the most likely.' },
       ]}
       finishLabel="I can see it more clearly"
-      doneText="Your worry was heard, and you have a plan for what is most likely. You can come back to this when the worry returns."
+      doneText="Your worry was heard, and you have a plan for what is most likely."
     />
   );
 }
