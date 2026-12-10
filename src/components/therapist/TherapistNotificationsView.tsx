@@ -8,6 +8,8 @@ import {
   AlarmClock, Settings, X, ClipboardEdit, ClipboardCheck, ShieldAlert, BarChart3,
 } from 'lucide-react';
 import { useNotifications, type NotificationRow } from '@/hooks/useNotifications';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import notificationsPhoto from '@/assets/circle-hills.webp';
 
 /**
  * Therapist Notifications view — deliberately the same layout as the client
@@ -34,6 +36,25 @@ const KIND_ICONS: Record<string, React.ElementType> = {
   discoverability_decision: CheckCircle2,
   self_reminder: AlarmClock,
   system_update: Megaphone,
+};
+
+/** Each kind gets one colour so the list reads at a glance. */
+const KIND_TONE: Record<string, string> = {
+  therapist_message: 'bg-[#3a7bd5]',
+  client_message: 'bg-[#3a7bd5]',
+  session_request: 'bg-[#c4623a]',
+  client_connected: 'bg-[#c4623a]',
+  client_accepted_invite: 'bg-[#c4623a]',
+  connection_accepted: 'bg-[#c4623a]',
+  session_request_accepted: 'bg-forest',
+  session_request_declined: 'bg-forest',
+  session_request_cancelled: 'bg-forest',
+  self_reminder: 'bg-forest',
+  risk_flag: 'bg-destructive',
+  weekly_progress_summary: 'bg-[#e0a028]',
+  shared_entry: 'bg-[#e0a028]',
+  intake_updated: 'bg-[#e0a028]',
+  assignment_completed: 'bg-[#8a6fc7]',
 };
 
 const FALLBACK_ROUTE: Record<string, string> = {
@@ -91,55 +112,51 @@ export function TherapistNotificationsView() {
     navigate(routeFor(n));
   };
 
+  const buckets = (['today', 'week', 'earlier'] as const).filter((b) => grouped[b].length > 0);
+
   return (
-    <div className="w-full max-w-2xl mx-auto px-5 pt-6 pb-28">
-      <div className="flex items-start justify-between gap-3 mb-6">
-        <div>
-          {/* The console header already shows the "Notifications" title. */}
-          <h2 className="sr-only">{t('notificationsPage.heading')}</h2>
-          <p className="text-sm text-muted-foreground pt-1.5">{unreadCount > 0
-              ? tt('therapistNotificationsView.subtitleUnread', { count: unreadCount })
-              : tt('therapistNotificationsView.subtitleCaughtUp')}</p>
-        </div>
-        <div className="flex items-center gap-3.5 pt-2 shrink-0">
-          {anyUnread && (
-            <button
-              type="button"
-              onClick={() => markAllRead()}
-              className="rounded-full border border-primary/30 px-3 py-1 text-xs font-medium text-primary hover:bg-primary/10 transition-colors"
-            >
-              {t('notificationsPage.markAllRead')}
-            </button>
-          )}
+    <div className="w-full max-w-2xl mx-auto px-4 pt-4 pb-28 sm:px-6 sm:pt-6">
+      <PhotoHeader
+        image={notificationsPhoto}
+        title={t('notificationsPage.heading')}
+        subtitle={unreadCount > 0
+          ? tt('therapistNotificationsView.newCount', '{{count}} new', { count: unreadCount })
+          : tt('therapistNotificationsView.caughtUpShort', 'All caught up')}
+        corner={
           <button
             type="button"
             onClick={() => navigate('/therapist?tab=settings#notifications')}
-            aria-label={t('notificationsPage.notificationSettings')}
-            className="inline-flex p-0.5 text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-card/90 px-4 text-sm font-semibold text-foreground"
           >
-            <Settings className="h-4 w-4" />
+            <Settings className="h-4 w-4" aria-hidden="true" /> {tt('therapistNotificationsView.settings', 'Settings')}
           </button>
-        </div>
-      </div>
+        }
+      />
 
-      {isLoading && <p className="text-sm text-muted-foreground">{t('notificationsPage.catchingUp')}</p>}
+      {isLoading && <p className="mt-6 text-sm text-muted-foreground">{t('notificationsPage.catchingUp')}</p>}
 
       {!isLoading && !hasAny && (
-        <div className="text-center py-20">
-          <Bell className="h-8 w-8 text-muted-foreground/40 mx-auto mb-4" />
-          <p className="font-display italic text-xl text-muted-foreground">{t('notificationsPage.allCaughtUp')}</p>
-          <p className="text-sm text-muted-foreground/80 mt-2">{t('notificationsPage.willLetYouKnow')}</p>
+        <div className="py-16 text-center">
+          <Bell className="mx-auto mb-4 h-8 w-8 text-muted-foreground/40" aria-hidden="true" />
+          <p className="font-display text-xl italic text-muted-foreground">{t('notificationsPage.allCaughtUp')}</p>
+          <p className="mt-2 text-sm text-muted-foreground/80">{t('notificationsPage.willLetYouKnow')}</p>
         </div>
       )}
 
-      {(['today', 'week', 'earlier'] as const).map((bucket) => {
+      {buckets.map((bucket, index) => {
         const list = grouped[bucket];
-        if (list.length === 0) return null;
         const label = bucket === 'today' ? t('notificationsPage.today') : bucket === 'week' ? t('notificationsPage.thisWeek') : t('notificationsPage.earlier');
         return (
-          <section key={bucket} className="mb-6">
-            <p className="eyebrow mb-2.5">{label}</p>
-            <ul className="space-y-2">
+          <section key={bucket} className="mt-6" aria-label={label}>
+            <div className="mb-2.5 flex items-baseline justify-between px-1">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">{label}</h2>
+              {index === 0 && anyUnread && (
+                <button type="button" onClick={() => markAllRead()} className="text-sm font-semibold text-primary hover:underline">
+                  {t('notificationsPage.markAllRead')}
+                </button>
+              )}
+            </div>
+            <ul className="overflow-hidden rounded-3xl border border-card-border bg-card px-4">
               <AnimatePresence initial={false}>
                 {list.map((n) => {
                   const Icon = KIND_ICONS[n.kind] ?? Bell;
@@ -152,37 +169,36 @@ export function TherapistNotificationsView() {
                       dragConstraints={{ left: 0, right: 0 }}
                       dragElastic={0.4}
                       onDragEnd={(_, info) => { if (info.offset.x < -120) dismiss(n.id); }}
-                      initial={{ opacity: 0, y: 4 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, x: -100 }}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
                       transition={{ duration: 0.2 }}
+                      className="group relative border-t border-border/60 first:border-t-0"
                     >
-                      <div className={`relative rounded-2xl border px-4 py-3 pr-10 ${unread ? 'border-primary/20 bg-primary/[0.04]' : 'border-card-border bg-card'}`}>
-                        <button type="button" onClick={() => handleTap(n)} className="flex items-start gap-3 w-full text-left">
-                          <div className={`shrink-0 w-9 h-9 rounded-xl flex items-center justify-center ${unread ? 'bg-primary/15 text-primary' : 'bg-foreground/5 text-muted-foreground'}`}>
-                            <Icon className="h-4 w-4" />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <p className="text-sm font-medium text-foreground leading-snug flex items-start gap-2">
-                              {unread && <span aria-hidden className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary" />}
-                              <span className="sr-only">{unread ? t('notificationsPage.unread', 'Unread') : ''}</span>
-                              {n.title}
-                            </p>
-                            {n.body && <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{n.body}</p>}
-                            <p className="text-[11px] text-muted-foreground/70 mt-1">
-                              {formatDistanceToNow(new Date(n.created_at), { addSuffix: true })}
-                            </p>
-                          </div>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => dismiss(n.id)}
-                          aria-label={t('notificationsPage.dismiss')}
-                          className="absolute top-2.5 right-2.5 p-1.5 rounded-md text-muted-foreground/60 hover:text-foreground hover:bg-foreground/5 transition-colors"
-                        >
-                          <X className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
+                      <button type="button" onClick={() => handleTap(n)} className="flex w-full items-start gap-3 py-3.5 pr-8 text-left">
+                        <span aria-hidden="true" className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white ${KIND_TONE[n.kind] ?? 'bg-muted-foreground'}`}>
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className={`block text-[15px] leading-snug text-foreground ${unread ? 'font-semibold' : 'font-medium'}`}>
+                            <span className="sr-only">{unread ? t('notificationsPage.unread', 'Unread') + ': ' : ''}</span>
+                            {n.title}
+                          </span>
+                          {n.body && <span className="mt-0.5 block text-[13px] text-muted-foreground line-clamp-2">{n.body}</span>}
+                          <span className="mt-1 block text-xs text-muted-foreground/80">
+                            {formatDistanceToNow(new Date(n.created_at), { addSuffix: true })}
+                          </span>
+                        </span>
+                        {unread && <span aria-hidden="true" className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-[#c4623a]" />}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => dismiss(n.id)}
+                        aria-label={t('notificationsPage.dismiss')}
+                        className="absolute right-0 top-3 rounded-md p-1.5 text-muted-foreground/50 hover:bg-foreground/5 hover:text-foreground"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
                     </motion.li>
                   );
                 })}
