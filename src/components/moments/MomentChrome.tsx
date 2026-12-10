@@ -77,7 +77,7 @@ export function MomentChrome({ children, hero, hideCrisisLink = false }: MomentC
           <div className="absolute inset-x-0 bottom-0 z-10 mx-auto max-w-md px-5 pb-5 text-left text-background md:max-w-2xl">
             {hero.kicker && <p className="text-[13px] opacity-90">{hero.kicker}</p>}
             <h1 className="mt-1.5 font-display text-[30px] leading-[1.12] [&_em]:italic">{hero.title}</h1>
-            {hero.step && hero.total && <p className="sr-only">{t('chrome.stepOf', { current: hero.step, total: hero.total, defaultValue: 'Step {{current}} of {{total}}' })}</p>}
+            {hero.step && hero.total && <p className="sr-only">{t('chrome.stepOf', { n: hero.step, current: hero.step, total: hero.total, defaultValue: 'Step {{n}} of {{total}}' })}</p>}
           </div>
         )}
       </div>
