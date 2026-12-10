@@ -3502,27 +3502,42 @@
     "presentingConcerns": {
       "label": "What's bringing you to therapy?",
       "hint": "The concerns, symptoms, or situations you want help with.",
-      "placeholder": "e.g. anxiety that's been building for a few months, trouble sleeping..."
+      "placeholder": "e.g. anxiety that's been building for a few months, trouble sleeping...",
+      "question": "What's bringing you to therapy?",
+      "shortHint": "The worries, feelings or situations you want help with.",
+      "short": "What’s bringing you"
     },
     "relevantHistory": {
       "label": "Relevant background",
       "hint": "Past therapy, diagnoses, major life events. Whatever feels relevant.",
-      "placeholder": "e.g. saw a therapist in 2022 for grief, no prior diagnoses..."
+      "placeholder": "e.g. saw a therapist in 2022 for grief, no prior diagnoses...",
+      "question": "Anything from your past that matters here?",
+      "shortHint": "Past therapy, diagnoses or big life events.",
+      "short": "Background"
     },
     "medications": {
       "label": "Current medications",
       "hint": "Any medications you're currently taking, if relevant.",
-      "placeholder": "e.g. none, or list medications and dosages"
+      "placeholder": "e.g. none, or list medications and dosages",
+      "question": "Are you taking any medication?",
+      "shortHint": "Leave blank if none.",
+      "short": "Medications"
     },
     "safety": {
       "label": "Safety considerations",
       "hint": "Anything your therapist should know to keep you safe. Leave blank if none.",
-      "placeholder": "e.g. none right now"
+      "placeholder": "e.g. none right now",
+      "question": "Anything {{name}} should know to keep you safe?",
+      "shortHint": "Leave blank if none.",
+      "short": "Safety"
     },
     "goals": {
       "label": "Your goals for therapy",
       "hint": "What would progress look like to you?",
-      "placeholder": "e.g. feel less overwhelmed day to day, understand my patterns better..."
+      "placeholder": "e.g. feel less overwhelmed day to day, understand my patterns better...",
+      "question": "What would you like to change?",
+      "shortHint": "What would progress look like for you?",
+      "short": "Goals"
     },
     "consentLabel": "I consent to receiving therapy from {{name}} through Theralink and understand this information will be shared with them.",
     "consentRequired": "Please confirm your consent before submitting.",
@@ -3530,7 +3545,26 @@
     "saving": "Submitting…",
     "submittedTitle": "Intake form submitted",
     "submittedDesc": "Your therapist can now see this before your next session.",
-    "saveError": "Couldn't save your intake form. Please try again."
+    "saveError": "Couldn't save your intake form. Please try again.",
+    "close": "Close",
+    "kicker": "For {{name}} · About 5 minutes",
+    "heading": "Your intake form",
+    "questionOf": "Question {{n}} of {{total}}",
+    "optional": "optional",
+    "lastStep": "Last step",
+    "skip": "Skip",
+    "reviewTitle": "Check and send",
+    "edit": "Edit",
+    "skipped": "Skipped",
+    "consentShort": "I agree to therapy with {{name}} through Theralink, and to share these answers with them.",
+    "backStep": "Back",
+    "next": "Next",
+    "send": "Send to {{name}}",
+    "age": {
+      "question": "How old are you?",
+      "shortHint": "Helps {{name}} tailor your sessions.",
+      "short": "Age"
+    }
   },
   "intakeFormCard": {
     "title": "Help your therapist get to know you",
