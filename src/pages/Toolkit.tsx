@@ -97,7 +97,7 @@ export default function Toolkit() {
   return (
     <div className="flex min-h-screen flex-col bg-background pb-28 md:pb-0">
       <DesktopShell className="flex flex-col flex-1">
-      <header className="border-b border-border/50 bg-background">
+      {!(hubNav?.hero && view === 'exercises') && <header className="border-b border-border/50 bg-background">
         <PageContainer as="div" size="wide" insetFromShell className="flex h-14 items-center gap-3">
           {hubNav && view === 'exercises' ? (
             <Button type="button" variant="ghost" size="icon" className="shrink-0" onClick={hubNav.back} aria-label={t('toolkitPage.backAriaLabel')}>
@@ -108,7 +108,7 @@ export default function Toolkit() {
           )}
           <p className="truncate text-sm text-muted-foreground">{hubNav && view === 'exercises' ? hubNav.title : t('toolkitPage.heading')}</p>
         </PageContainer>
-      </header>
+      </header>}
 
       <PageContainer as="main" id="main-content" size="wide" insetFromShell className="flex-1 py-6" role="main" aria-label={t('toolkitPage.mainAriaLabel')}>
         {!toolOpen && (

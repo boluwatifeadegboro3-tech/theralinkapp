@@ -163,7 +163,7 @@ export default function EmergencyCalm() {
                 <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.breathingResetTitle')}</h3>
                 <p className="text-sm text-muted-foreground">{t('sequencePage.breathingResetDesc')}</p>
               </button>
-              <ToolHowToCard howTo={{
+              <ToolHowToCard foldSummary={false} howTo={{
                 summary: t('sequencePage.breathingHowToSummary'),
                 steps: t('sequencePage.breathingHowToSteps', { returnObjects: true }) as string[],
               }} />
@@ -178,7 +178,7 @@ export default function EmergencyCalm() {
                 <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.groundingTitle')}</h3>
                 <p className="text-sm text-muted-foreground">{t('sequencePage.groundingDesc')}</p>
               </button>
-              <ToolHowToCard howTo={{
+              <ToolHowToCard foldSummary={false} howTo={{
                 summary: t('sequencePage.groundingHowToSummary'),
                 steps: t('sequencePage.groundingHowToSteps', { returnObjects: true }) as string[],
               }} />
@@ -193,7 +193,7 @@ export default function EmergencyCalm() {
                 <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.bodyScanTitle')}</h3>
                 <p className="text-sm text-muted-foreground">{t('sequencePage.bodyScanDesc')}</p>
               </button>
-              <ToolHowToCard howTo={{
+              <ToolHowToCard foldSummary={false} howTo={{
                 summary: t('sequencePage.bodyScanHowToSummary'),
                 steps: t('sequencePage.bodyScanHowToSteps', { returnObjects: true }) as string[],
               }} />

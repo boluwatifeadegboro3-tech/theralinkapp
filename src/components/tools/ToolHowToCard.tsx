@@ -13,7 +13,9 @@ export interface ToolHowTo {
  * own description pass `foldSummary`, so the same explanation is not shown
  * twice above the exercise; their summary moves behind the toggle too.
  */
-export function ToolHowToCard({ howTo, foldSummary = false }: { howTo: ToolHowTo; foldSummary?: boolean }) {
+export function ToolHowToCard({ howTo, foldSummary = true }: { howTo: ToolHowTo; foldSummary?: boolean }) {
+  // Toolkit exercises open under a photo header that already says what they
+  // are, so by default the explanation starts folded behind "How it works".
   const { t } = useTranslation('tools');
   const [open, setOpen] = useState(false);
   const hasSteps = howTo.steps.length > 0;
