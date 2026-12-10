@@ -1,16 +1,26 @@
 import { useState, useEffect } from 'react';
-import { Plus, Trash2 } from 'lucide-react';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { EmptyState } from '@/components/common/EmptyState';
+import { AlertTriangle, Check, MessageCircle, Plus, TrendingDown, Trash2 } from 'lucide-react';
 import type { Client } from './types';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import tasksPhoto from '@/assets/topic-grounding.webp';
+import { cn } from '@/lib/utils';
 
 interface Task {
   id: string;
   text: string;
   done: boolean;
+  /** Client the task is about, when it came from a suggestion. */
+  client?: string;
+}
+
+interface Suggestion {
+  key: string;
+  text: string;
+  reason: string;
+  client: string;
+  icon: typeof AlertTriangle;
 }
 
 interface TherapistTaskManagerProps {
@@ -29,7 +39,7 @@ function loadTasks(userId: string): Task[] {
 }
 
 function saveTasks(userId: string, tasks: Task[]) {
-  localStorage.setItem(storageKey(userId), JSON.stringify(tasks));
+  try { localStorage.setItem(storageKey(userId), JSON.stringify(tasks)); } catch { /* storage unavailable */ }
 }
 
 export function TherapistTaskManager({ clients }: TherapistTaskManagerProps) {
@@ -47,110 +57,150 @@ export function TherapistTaskManager({ clients }: TherapistTaskManagerProps) {
     if (user) saveTasks(user.id, tasks);
   }, [user, tasks]);
 
-  // Auto-generated suggestions
-  const suggestions: string[] = [];
+  // Suggestions from the caseload, hidden once the same task is on the list.
+  const taken = new Set(tasks.map(task => task.text));
+  const suggestions: Suggestion[] = [];
   clients.forEach(c => {
     const name = c.profile.nickname || t('clients.clientFallback');
-    if (c.hasRiskFlag) suggestions.push(t('taskManager.suggestionRiskFlag', { name }));
-    if (c.moodTrend === 'down') suggestions.push(t('taskManager.suggestionMoodDeclining', { name }));
-    if ((c.unreadMessages ?? 0) > 0) suggestions.push(t('taskManager.suggestionReply', { name }));
+    if (c.hasRiskFlag) suggestions.push({ key: `risk-${c.id}`, client: name, icon: AlertTriangle,
+      text: t('taskManager.suggestCheckOn', 'Check on {{name}}', { name }),
+      reason: t('taskManager.reasonRisk', 'Flagged for attention') });
+    if (c.moodTrend === 'down') suggestions.push({ key: `mood-${c.id}`, client: name, icon: TrendingDown,
+      text: t('taskManager.suggestReview', "Review {{name}}'s week", { name }),
+      reason: t('taskManager.reasonMood', 'Mood is dropping this week') });
+    if ((c.unreadMessages ?? 0) > 0) suggestions.push({ key: `reply-${c.id}`, client: name, icon: MessageCircle,
+      text: t('taskManager.suggestReply', 'Reply to {{name}}', { name }),
+      reason: t('taskManager.reasonReply', 'Sent you a message') });
   });
+  const openSuggestions = suggestions.filter(s => !taken.has(s.text)).slice(0, 5);
 
-  const addTask = (text: string) => {
+  const addTask = (text: string, client?: string) => {
     if (!text.trim()) return;
-    setTasks(prev => [...prev, { id: crypto.randomUUID(), text: text.trim(), done: false }]);
+    setTasks(prev => [...prev, { id: crypto.randomUUID(), text: text.trim(), done: false, client }]);
     setNewTask('');
   };
 
   const toggleTask = (id: string) => {
-    setTasks(prev => prev.map(t => t.id === id ? { ...t, done: !t.done } : t));
+    setTasks(prev => prev.map(task => task.id === id ? { ...task, done: !task.done } : task));
   };
 
   const removeTask = (id: string) => {
-    setTasks(prev => prev.filter(t => t.id !== id));
+    setTasks(prev => prev.filter(task => task.id !== id));
   };
 
-  const pending = tasks.filter(t => !t.done);
-  const done = tasks.filter(t => t.done);
+  const pending = tasks.filter(task => !task.done);
+  const done = tasks.filter(task => task.done);
+
+  const summary = openSuggestions.length > 0
+    ? t('taskManager.headerSummarySuggested', '{{count}} to do · {{suggested}} suggested', { count: pending.length, suggested: openSuggestions.length })
+    : t('taskManager.headerSummary', '{{count}} to do', { count: pending.length });
+
+  const row = (task: Task) => (
+    <li key={task.id} className="flex items-center gap-3 px-4 py-3.5">
+      <button
+        type="button"
+        role="checkbox"
+        aria-checked={task.done}
+        aria-label={task.text}
+        onClick={() => toggleTask(task.id)}
+        className={cn(
+          'flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
+          task.done ? 'border-forest bg-forest text-forest-foreground' : 'border-border hover:border-forest',
+        )}
+      >
+        {task.done && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
+      </button>
+      <div className="min-w-0 flex-1">
+        <p className={cn('text-[15px] leading-snug text-foreground', task.done && 'text-muted-foreground line-through')}>{task.text}</p>
+        {task.client && !task.done && <p className="mt-0.5 text-xs text-muted-foreground">{task.client}</p>}
+      </div>
+      <button
+        type="button"
+        onClick={() => removeTask(task.id)}
+        aria-label={t('taskManager.removeTaskAria', { text: task.text })}
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-destructive"
+      >
+        <Trash2 className="h-4 w-4" aria-hidden="true" />
+      </button>
+    </li>
+  );
 
   return (
-    <div className="p-6 space-y-6">
-      <div>
-        <h2 className="text-lg font-semibold text-foreground">{t('taskManager.title')}</h2>
-        <p className="text-sm text-muted-foreground mt-1">{t('taskManager.subtitle')}</p>
-      </div>
+    <div className="space-y-6 px-4 pb-10 pt-4 sm:px-8">
+      <PhotoHeader image={tasksPhoto} title={t('taskManager.title')} subtitle={summary} />
 
       {/* Add task */}
-      <div className="flex gap-2">
-        <Input
+      <form
+        onSubmit={e => { e.preventDefault(); addTask(newTask); }}
+        className="flex items-center gap-2 rounded-full border border-border bg-card py-1.5 pl-5 pr-1.5 shadow-sm focus-within:ring-2 focus-within:ring-ring"
+      >
+        <input
+          aria-label={t('taskManager.addPlaceholder')}
           value={newTask}
           onChange={e => setNewTask(e.target.value)}
-          onKeyDown={e => e.key === 'Enter' && addTask(newTask)}
           placeholder={t('taskManager.addPlaceholder')}
-          className="flex-1"
+          className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
         />
-        <Button size="sm" onClick={() => addTask(newTask)} disabled={!newTask.trim()}>
-          <Plus className="h-4 w-4 mr-1" /> {t('taskManager.add')}
-        </Button>
-      </div>
+        <button
+          type="submit"
+          disabled={!newTask.trim()}
+          aria-label={t('taskManager.add')}
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest text-forest-foreground disabled:opacity-40"
+        >
+          <Plus className="h-5 w-5" aria-hidden="true" />
+        </button>
+      </form>
 
       {/* Suggestions */}
-      {suggestions.length > 0 && (
-        <div className="space-y-1.5">
-          <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">{t('taskManager.suggested')}</p>
-          {suggestions.slice(0, 5).map((s, i) => (
-            <button
-              key={i}
-              onClick={() => addTask(s)}
-              className="w-full text-left text-sm px-3 py-2 rounded-xl border border-dashed border-border hover:bg-accent transition-colors text-muted-foreground"
-            >
-              + {s}
-            </button>
-          ))}
-        </div>
+      {openSuggestions.length > 0 && (
+        <section aria-labelledby="tasks-suggested">
+          <h2 id="tasks-suggested" className="mb-2 px-1 text-sm font-semibold text-foreground">{t('taskManager.suggested')}</h2>
+          <ul className="divide-y divide-amber-200/70 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 dark:border-amber-900/50 dark:bg-amber-950/30">
+            {openSuggestions.map(s => {
+              const Icon = s.icon;
+              return (
+                <li key={s.key} className="flex items-center gap-3 px-4 py-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[15px] font-medium leading-snug text-foreground">{s.text}</p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">{s.reason}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => addTask(s.text, s.client)}
+                    aria-label={t('taskManager.addSuggestionAria', 'Add task: {{text}}', { text: s.text })}
+                    className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full bg-card px-3 text-sm font-semibold text-forest shadow-sm"
+                  >
+                    <Plus className="h-4 w-4" aria-hidden="true" /> {t('taskManager.add')}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
       )}
 
-      {/* Task list */}
-      <div className="space-y-1.5">
-        {pending.map(task => (
-          <div key={task.id} className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-card border border-border">
-            <input type="checkbox" checked={false} onChange={() => toggleTask(task.id)} aria-label={task.text} className="accent-primary" />
-            <span className="text-sm flex-1">{task.text}</span>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => removeTask(task.id)}
-              aria-label={t('taskManager.removeTaskAria', { text: task.text })}
-              className="h-7 w-7 text-muted-foreground hover:text-destructive"
-            >
-              <Trash2 className="h-3.5 w-3.5" />
-            </Button>
-          </div>
-        ))}
-        {done.length > 0 && (
-          <>
-            <p className="text-[11px] text-muted-foreground pt-3">{t('taskManager.completedCount', { count: done.length })}</p>
-            {done.map(task => (
-              <div key={task.id} className="flex items-center gap-3 px-3 py-2 rounded-xl opacity-50">
-                <input type="checkbox" checked onChange={() => toggleTask(task.id)} aria-label={task.text} className="accent-primary" />
-                <span className="text-sm flex-1 line-through">{task.text}</span>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => removeTask(task.id)}
-                  aria-label={t('taskManager.removeTaskAria', { text: task.text })}
-                  className="h-7 w-7 text-muted-foreground hover:text-destructive"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </Button>
-              </div>
-            ))}
-          </>
+      {/* To do */}
+      <section aria-labelledby="tasks-todo">
+        <h2 id="tasks-todo" className="mb-2 px-1 text-sm font-semibold text-foreground">{t('taskManager.toDo', 'To do')}</h2>
+        {pending.length > 0 ? (
+          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">{pending.map(row)}</ul>
+        ) : (
+          <p className="rounded-2xl border border-border bg-card px-4 py-5 text-center text-sm text-muted-foreground">
+            {t('taskManager.emptyShort', 'Nothing to do. Add a task above.')}
+          </p>
         )}
-        {pending.length === 0 && done.length === 0 && (
-          <EmptyState title={t('taskManager.empty')} compact />
-        )}
-      </div>
+      </section>
+
+      {/* Done */}
+      {done.length > 0 && (
+        <section aria-labelledby="tasks-done">
+          <h2 id="tasks-done" className="mb-2 px-1 text-sm font-semibold text-foreground">{t('taskManager.doneTitle', 'Done · {{count}}', { count: done.length })}</h2>
+          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">{done.map(row)}</ul>
+        </section>
+      )}
     </div>
   );
 }
