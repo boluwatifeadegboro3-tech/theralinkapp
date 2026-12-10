@@ -54,9 +54,9 @@ export function buildClientSignals(
 
   const theirs = assignments.filter((a) => a.client_id === clientId);
   const overdue = theirs.filter((a) => a.status !== 'completed' && a.due_date && Date.parse(a.due_date) < t).length;
-  if (overdue > 0) out.push({ key: 'overdue', priority: 'medium', title: overdue === 1 ? '1 homework task overdue' : `${overdue} homework tasks overdue`, detail: 'Worth checking whether it still fits.' });
+  if (overdue > 0) out.push({ key: 'overdue', priority: 'medium', title: overdue === 1 ? '1 practice overdue' : `${overdue} practices overdue`, detail: 'Worth checking whether it still fits.' });
   const done = theirs.filter((a) => a.status === 'completed' && a.completed_at && t - Date.parse(a.completed_at) < 7 * DAY).length;
-  if (done > 0) out.push({ key: 'done', priority: 'low', title: done === 1 ? 'Completed 1 homework task this week' : `Completed ${done} homework tasks this week`, detail: 'Something to acknowledge together.' });
+  if (done > 0) out.push({ key: 'done', priority: 'low', title: done === 1 ? 'Finished 1 practice this week' : `Finished ${done} practices this week`, detail: 'Something to acknowledge together.' });
 
   const order: Record<SignalPriority, number> = { high: 0, medium: 1, low: 2 };
   return out.sort((a, b) => order[a.priority] - order[b.priority]);
