@@ -19,6 +19,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -1033,43 +1034,59 @@ export default function MyTherapist() {
         </div>
       </main>
 
-      {/* Request session dialog */}
-      <Dialog open={requestDialogOpen} onOpenChange={setRequestDialogOpen}>
-        <DialogContent className="max-w-sm">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Calendar className="h-4 w-4 text-primary" />
-              {t('myTherapist.requestSession')}
-            </DialogTitle>
-          </DialogHeader>
-          {selectedSlotTime && (
-            <p className="text-sm text-muted-foreground">
-              {t('myTherapist.proposedTime')} <span className="font-medium text-foreground">
-                {format(new Date(selectedSlotTime), 'EEEE, MMM d @ HH:mm')}
-              </span>
+      {/* Request session panel */}
+      <Sheet open={requestDialogOpen} onOpenChange={setRequestDialogOpen}>
+        <SheetContent side="bottom" className="mx-auto max-w-lg rounded-t-[28px] bg-background px-5 pt-6">
+          <SheetHeader className="text-left">
+            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              {rescheduleOriginalSession ? t('myTherapist.requestPanel.kickerMove', 'Move your session') : t('myTherapist.requestPanel.kicker', 'Request a session')}
             </p>
-          )}
-          {sessionFee && (
-            <p className="text-sm text-muted-foreground">
-              {t('myTherapist.payAfterAccept', "Once {{name}} accepts, you'll pay {{fee}} to confirm the session.", { name: connection.therapistName, fee: formatSessionFee(sessionFee) })}
-            </p>
-          )}
+            <SheetTitle className="font-display text-[26px] font-normal">{t('myTherapist.requestPanel.title', 'Is this time right?')}</SheetTitle>
+          </SheetHeader>
+          {selectedSlotTime && (() => {
+            const st = new Date(selectedSlotTime);
+            const en = new Date(st.getTime() + 50 * 60_000);
+            return (
+              <div className="mt-4 flex items-center gap-3.5 rounded-[22px] bg-forest p-4 text-forest-foreground">
+                <div className="flex h-[60px] w-14 shrink-0 flex-col items-center justify-center rounded-2xl bg-white/10">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.1em] opacity-80">{format(st, 'EEE')}</span>
+                  <span className="font-display text-2xl leading-none">{format(st, 'd')}</span>
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-lg font-semibold">{format(st, 'HH:mm')} – {format(en, 'HH:mm')}</p>
+                  <p className="text-[13.5px] opacity-80">{t('myTherapist.requestPanel.meta', '{{month}} · Video · 50 min', { month: format(st, 'MMMM') })}</p>
+                </div>
+                <button type="button" onClick={() => setRequestDialogOpen(false)} className="shrink-0 text-[13.5px] font-semibold underline underline-offset-2 opacity-90 hover:opacity-100">
+                  {t('myTherapist.requestPanel.change', 'Change')}
+                </button>
+              </div>
+            );
+          })()}
+          <label htmlFor="request-note" className="mt-5 block text-sm font-semibold text-foreground">
+            {t('myTherapist.requestPanel.noteLabel', 'Anything to mention?')} <span className="font-normal text-muted-foreground">{t('myTherapist.requestPanel.optional', 'Optional')}</span>
+          </label>
           <Textarea
+            id="request-note"
             value={requestNote}
             onChange={(e) => setRequestNote(e.target.value)}
-            placeholder={t('myTherapist.addNotePlaceholder')}
+            placeholder={t('myTherapist.requestPanel.notePlaceholder', "e.g. I'd like to talk about sleep")}
             rows={3}
-            className="text-sm resize-none"
+            className="mt-2 resize-none rounded-[18px] bg-card text-[14.5px]"
           />
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setRequestDialogOpen(false)}>{t('actions.cancel')}</Button>
-            <Button onClick={submitSessionRequest} disabled={submittingRequest} className="gap-2">
-              {submittingRequest && <BrandLoader className="h-3.5 w-3.5 animate-spin" />}
-              {t('myTherapist.sendRequest')}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+          <p className="mt-3 text-center text-[13px] text-muted-foreground">
+            {sessionFee
+              ? t('myTherapist.payAfterAccept', "Once {{name}} accepts, you'll pay {{fee}} to confirm the session.", { name: connection.therapistName, fee: formatSessionFee(sessionFee) })
+              : t('myTherapist.requestPanel.whatNext', "{{name}} will confirm, and you'll get a notification.", { name: connection.therapistName })}
+          </p>
+          <Button onClick={submitSessionRequest} disabled={submittingRequest} className="mt-3 h-[54px] w-full gap-2 rounded-full bg-forest text-base text-forest-foreground hover:bg-forest/90">
+            {submittingRequest && <BrandLoader className="h-4 w-4 animate-spin" />}
+            {t('myTherapist.requestPanel.send', 'Send request')}
+          </Button>
+          <button type="button" onClick={() => setRequestDialogOpen(false)} className="mt-3 block w-full text-center text-[14.5px] font-semibold text-muted-foreground hover:text-foreground">
+            {t('actions.cancel')}
+          </button>
+        </SheetContent>
+      </Sheet>
 
       {/* Complete assignment dialog */}
       <Dialog open={completionDialogOpen} onOpenChange={setCompletionDialogOpen}>
