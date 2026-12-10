@@ -141,7 +141,11 @@
     "invite": "Invite",
     "analytics": "Analytics",
     "billing": "Billing",
-    "settings": "Settings"
+    "settings": "Settings",
+    "overview": "Overview",
+    "people": "People",
+    "teams": "Teams",
+    "insights": "Insights"
   },
   "stats": {
     "totalMembers": "Total Members",
@@ -292,7 +296,18 @@
     "modulesCompleted": "Modules completed",
     "assessmentCompletion": "Assessment completion",
     "privacyNotice": "Privacy Notice",
-    "privacyNoticeBody": "All data shown here is aggregated and anonymized. Individual member data is never visible to organization admins. Members control their own privacy settings and can opt out of aggregate analytics at any time."
+    "privacyNoticeBody": "All data shown here is aggregated and anonymized. Individual member data is never visible to organization admins. Members control their own privacy settings and can opt out of aggregate analytics at any time.",
+    "thisWeek": "This week",
+    "activeMembersShort": "Active members",
+    "usedTheralink": "Used Theralink",
+    "checkIns": "Check-ins",
+    "lessonsFinished": "Lessons finished",
+    "avgMoodShort": "Average mood (1–10)",
+    "avgStressShort": "Average stress (1–10)",
+    "teamWellbeing": "Team wellbeing",
+    "notEnoughYet": "Not enough check-ins yet",
+    "groupRule": "Shown once {{count}} or more people check in, so no one can be singled out.",
+    "privacyLine": "Only totals are shown. No one’s own answers are ever visible."
   },
   "orgMemberList": {
     "title": "Organization Members",
@@ -323,7 +338,12 @@
     "enterpriseShort": "Enterprise",
     "accountType": "{{type}} Account",
     "licenseType": "{{type}} License",
-    "seatsUsed": "{{used}} / {{total}} seats used (admin excluded)"
+    "seatsUsed": "{{used}} / {{total}} seats used (admin excluded)",
+    "licenceShort": "{{type}} license",
+    "seatsLabel": "Seats",
+    "ofSeats": "of {{total}} seats used",
+    "free": "{{count}} free",
+    "invitePeople": "Invite people"
   },
   "setupPage": {
     "settingUpOrg": "Setting up your organization...",

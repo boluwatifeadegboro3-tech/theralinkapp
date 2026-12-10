@@ -1,16 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { useNavigate, Link, useLocation } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import {
-  Building2, Users, BarChart3, UserPlus, Settings, 
-  ArrowLeft, TrendingUp, TrendingDown, Minus, Copy, Check,
-  Mail, Download, CreditCard, FolderKanban
-} from 'lucide-react';
-import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { UserPlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -22,6 +14,8 @@ import {
   OrgWellnessDashboard, OrgSettingsTab, OrgBillingTab, OrgDepartmentsTab, OrgProgressTab 
 } from '@/components/enterprise';
 import { useEnterprise } from '@/hooks/useEnterprise';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import orgPhoto from '@/assets/auth-misty-river.webp';
 import { PageLoader } from '@/components/ui/page-loader';
 
 export default function Enterprise() {
@@ -32,6 +26,7 @@ export default function Enterprise() {
   const { toast } = useToast();
   const justCreated = (location.state as { justCreated?: boolean })?.justCreated;
   const didClearJustCreatedRef = useRef(false);
+  const [tab, setTab] = useState('dashboard');
   const { 
     organization, 
     members, 
@@ -77,126 +72,65 @@ export default function Enterprise() {
     return null; // Will redirect
   }
 
+  const freeSeats = license ? Math.max(0, license.seat_count - license.used_seats) : 0;
+  const licenceName = license ? license.license_type.charAt(0).toUpperCase() + license.license_type.slice(1) : '';
+  const openInvite = () => {
+    setTab('members');
+    requestAnimationFrame(() => document.getElementById('org-invite')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
+  const tabItems: { value: string; label: string }[] = [
+    { value: 'dashboard', label: t('tabs.overview', 'Overview') },
+    { value: 'members', label: t('tabs.people', 'People') },
+    { value: 'departments', label: t('tabs.teams', 'Teams') },
+    { value: 'analytics', label: t('tabs.insights', 'Insights') },
+    { value: 'billing', label: t('tabs.billing') },
+    { value: 'settings', label: t('tabs.settings') },
+  ];
+
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <DesktopShell className="flex flex-col flex-1">
-      {/* Header */}
-      <header className="bg-background">
-        <div className="container mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 sm:gap-4 min-w-0">
-            <Link to="/dashboard" className="flex items-center gap-2 shrink-0">
-              <TheralinkLogo size="lg" />
-              <span className="font-display text-2xl tracking-tight text-forest hidden sm:inline">Theralink</span>
-            </Link>
-            <Badge variant="secondary" className="bg-primary/10 text-primary text-xs sm:text-sm shrink-0">
-              <span className="hidden sm:inline">{t('header.title')}</span>
-              <span className="sm:hidden">{t('enterprisePage.enterpriseShort')}</span>
-            </Badge>
-          </div>
-          <Link to="/dashboard" className="shrink-0">
-            <Button variant="ghost" size="sm" className="h-8 px-2 sm:px-3">
-              <ArrowLeft className="h-4 w-4" />
-              <span className="hidden sm:inline ml-2">{t('header.backToDashboard')}</span>
-            </Button>
-          </Link>
-        </div>
-      </header>
+      <main className="mx-auto w-full max-w-5xl flex-1 px-3 pb-8 pt-3 sm:px-4">
+        <PhotoHeader
+          image={orgPhoto}
+          back={{ label: t('header.backToDashboard'), fallback: '/dashboard' }}
+          kicker={[organization.type ? organization.type.charAt(0).toUpperCase() + organization.type.slice(1) : null, license ? t('enterprisePage.licenceShort', '{{type}} licence', { type: licenceName }) : null].filter(Boolean).join(' · ')}
+          title={organization.name}
+          corner={organization.logo_url ? (
+            <img src={organization.logo_url} alt="" width={40} height={40} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-10 w-10 rounded-xl bg-card object-cover" />
+          ) : undefined}
+        />
 
-      <main className="flex-1 container mx-auto px-4 py-8">
-        {/* Organization Header */}
-        <div className="mb-8">
-          <div className="flex items-center gap-4 mb-2">
-            {organization.logo_url ? (
-              <img 
-                src={organization.logo_url} 
-                alt={organization.name} 
-                width={48}
-                height={48}
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="w-12 h-12 rounded-lg object-cover"
-              />
-            ) : (
-              <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                <Building2 className="w-6 h-6 text-primary" />
-              </div>
-            )}
-            <div>
-              <h1 className="font-display text-[40px] md:text-[52px] leading-tight tracking-tight text-forest">{organization.name}</h1>
-              <p className="text-muted-foreground capitalize">{t('enterprisePage.accountType', { type: organization.type })}</p>
-            </div>
-          </div>
-        </div>
-
-        {/* License Status */}
         {license && (
-          <Card className="mb-6 rounded-3xl border-card-border/70 shadow-none">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-full bg-success/10 flex items-center justify-center">
-                    <Check className="w-5 h-5 text-success" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-foreground">
-                      {t('enterprisePage.licenseType', { type: license.license_type.charAt(0).toUpperCase() + license.license_type.slice(1) })}
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                      {t('enterprisePage.seatsUsed', { used: license.used_seats, total: license.seat_count })}
-                    </p>
-                  </div>
-                </div>
-                <div className="w-32">
-                  <Progress 
-                    value={(license.used_seats / license.seat_count) * 100} 
-                    className="h-2.5 bg-muted [&>div]:bg-forest"
-                  />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <section aria-label={t('enterprisePage.seatsLabel', 'Seats')} className="mt-3 rounded-[22px] bg-forest p-4 text-forest-foreground sm:p-5">
+            <div className="flex items-baseline justify-between gap-3">
+              <p><span className="font-display text-[30px] leading-none">{license.used_seats}</span> <span className="text-[13.5px] opacity-80">{t('enterprisePage.ofSeats', 'of {{total}} seats used', { total: license.seat_count })}</span></p>
+              <p className="text-[13.5px] opacity-80">{t('enterprisePage.free', '{{count}} free', { count: freeSeats })}</p>
+            </div>
+            <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-white/20" aria-hidden="true">
+              <span className="block h-full rounded-full bg-white" style={{ width: `${Math.min(100, (license.used_seats / Math.max(1, license.seat_count)) * 100)}%` }} />
+            </div>
+            {isOrgAdmin && (
+              <Button onClick={openInvite} className="mt-4 h-11 w-full gap-2 rounded-full bg-white text-forest hover:bg-white/90">
+                <UserPlus className="h-4 w-4" aria-hidden="true" /> {t('enterprisePage.invitePeople', 'Invite people')}
+              </Button>
+            )}
+          </section>
         )}
 
-        <Tabs defaultValue="dashboard" className="space-y-6">
-          <div className="relative">
-            <div className="overflow-x-auto scrollbar-hide -mx-4 px-4 pb-2">
-              <TabsList className="inline-flex h-12 items-center gap-1 rounded-full bg-muted p-1 w-max">
-                <TabsTrigger value="dashboard" className="whitespace-nowrap gap-2 rounded-full px-4">
-                  <BarChart3 className="h-4 w-4" />
-                  <span className="hidden sm:inline">{t('tabs.dashboard')}</span>
+        <Tabs value={tab} onValueChange={setTab} className="mt-4 space-y-5">
+          <div className="-mx-3 overflow-x-auto px-3 scrollbar-hide sm:mx-0 sm:px-0">
+            <TabsList className="inline-flex h-auto w-max gap-2 bg-transparent p-0">
+              {tabItems.map((it) => (
+                <TabsTrigger
+                  key={it.value}
+                  value={it.value}
+                  className="h-10 rounded-full border border-border/70 bg-card px-4 text-sm font-semibold text-muted-foreground data-[state=active]:border-forest data-[state=active]:bg-forest data-[state=active]:text-forest-foreground data-[state=active]:shadow-none"
+                >
+                  {it.label}
                 </TabsTrigger>
-                <TabsTrigger value="members" className="whitespace-nowrap gap-2 rounded-full px-4">
-                  <Users className="h-4 w-4" />
-                  <span className="hidden sm:inline">{t('tabs.members')}</span>
-                </TabsTrigger>
-                <TabsTrigger value="departments" className="whitespace-nowrap gap-2 rounded-full px-4">
-                  <FolderKanban className="h-4 w-4" />
-                  <span className="hidden sm:inline">{t('tabs.departments')}</span>
-                </TabsTrigger>
-                <TabsTrigger value="invite" className="whitespace-nowrap gap-2 rounded-full px-4">
-                  <UserPlus className="h-4 w-4" />
-                  <span className="hidden sm:inline">{t('tabs.invite')}</span>
-                </TabsTrigger>
-                <TabsTrigger value="analytics" className="whitespace-nowrap gap-2 rounded-full px-4">
-                  <TrendingUp className="h-4 w-4" />
-                  <span className="hidden sm:inline">{t('tabs.analytics')}</span>
-                </TabsTrigger>
-                <TabsTrigger value="progress" className="whitespace-nowrap gap-2 rounded-full px-4">
-                  <BarChart3 className="h-4 w-4" />
-                  <span className="hidden sm:inline">Progress</span>
-                </TabsTrigger>
-                <TabsTrigger value="billing" className="whitespace-nowrap gap-2 rounded-full px-4">
-                  <CreditCard className="h-4 w-4" />
-                  <span className="hidden sm:inline">{t('tabs.billing')}</span>
-                </TabsTrigger>
-                <TabsTrigger value="settings" className="whitespace-nowrap gap-2 rounded-full px-4">
-                  <Settings className="h-4 w-4" />
-                  <span className="hidden sm:inline">{t('tabs.settings')}</span>
-                </TabsTrigger>
-              </TabsList>
-            </div>
-            <div className="absolute right-0 top-0 bottom-2 w-8 bg-gradient-to-l from-background to-transparent pointer-events-none sm:hidden" />
+              ))}
+            </TabsList>
           </div>
 
           <TabsContent value="dashboard">
@@ -208,7 +142,16 @@ export default function Enterprise() {
             />
           </TabsContent>
 
-          <TabsContent value="members">
+          <TabsContent value="members" className="space-y-5">
+            {isOrgAdmin && (
+              <div id="org-invite" className="scroll-mt-4">
+                <OrgInviteManager
+                  organizationId={organization.id}
+                  isAdmin={isOrgAdmin}
+                  availableSeats={freeSeats}
+                />
+              </div>
+            )}
             <OrgMemberList 
               members={members} 
               isAdmin={isOrgAdmin}
@@ -226,23 +169,12 @@ export default function Enterprise() {
             />
           </TabsContent>
 
-          <TabsContent value="invite">
-            <OrgInviteManager 
-              organizationId={organization.id}
-              isAdmin={isOrgAdmin}
-              availableSeats={license ? license.seat_count - license.used_seats : 0}
-            />
-          </TabsContent>
-
-          <TabsContent value="analytics">
+          <TabsContent value="analytics" className="space-y-6">
             <OrgWellnessDashboard
               analytics={analytics}
               memberCount={members.length}
               organizationName={organization.name}
             />
-          </TabsContent>
-
-          <TabsContent value="progress">
             <OrgProgressTab organizationId={organization.id} isAdmin={isOrgAdmin} />
           </TabsContent>
 

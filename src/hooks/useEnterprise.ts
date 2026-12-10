@@ -51,6 +51,9 @@ interface OrgAnalytics {
   moodTrend: 'up' | 'down' | 'stable';
   checkInsThisWeek: number;
   modulesCompletedThisWeek: number;
+  /** Distinct people behind the week's check-ins and the wellbeing scores, for small-group hiding. */
+  peopleCheckedIn?: number;
+  peopleWithWellbeing?: number;
 }
 
 export function useEnterprise() {
@@ -199,6 +202,8 @@ export function useEnterprise() {
       moodTrend,
       checkInsThisWeek: checkIns?.length || 0,
       modulesCompletedThisWeek: completions?.length || 0,
+      peopleCheckedIn: activeUsers.size,
+      peopleWithWellbeing: latestWho5ByUser.size,
     });
   };
 
