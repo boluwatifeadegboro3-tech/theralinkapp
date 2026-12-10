@@ -1,12 +1,10 @@
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
-import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Eye, Hand, Music } from 'lucide-react';
 import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
-import { Progress } from '@/components/ui/progress';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -51,38 +49,16 @@ export default function Numb() {
 
   return (
     <MomentChrome
-      background="linear-gradient(180deg, #d9d5cd 0%, #cfcac1 60%, #d4d0c8 100%)"
-      labelColor="rgba(47,43,38,0.4)"
+      hero={done ? undefined : {
+        title: <>{t('numb.headingPlain')} <em>{t('numb.headingEmphasis')}</em></>,
+        kicker: t('numb.kicker', 'Feeling numb · 4 short steps'),
+        step: Math.min(seen.length, PROMPTS.length) + 1,
+        total: PROMPTS.length + 1,
+      }}
     >
       <AnimatePresence mode="wait">
       {!done ? (
-        <SoftTransition key="active" intent="crisis" className="pt-4">
-          <h1
-            className="text-[26px] leading-tight"
-            style={{ fontFamily: "var(--font-display)", color: INK }}
-          >
-            {t('numb.headingPlain')} <em>{t('numb.headingEmphasis')}</em>
-          </h1>
-          <p className="text-[13.5px] mt-2" style={{ color: SOFT }}>
-            {t('numb.subtitle')}
-          </p>
-
-          <p
-            className="text-[14px] italic mt-6 mb-3"
-            style={{ fontFamily: "var(--font-display)", color: 'rgba(47,43,38,0.78)' }}
-          >
-            “{t('numb.quote')}”
-          </p>
-          <MomentHowTo>{t('numb.howItWorks')}</MomentHowTo>
-
-          <p className="text-[11px] uppercase mb-1.5" style={{ color: SOFT, letterSpacing: '2px' }}>
-            {t('numb.stepOf', { n: Math.min(seen.length, PROMPTS.length) + 1, total: PROMPTS.length + 1, defaultValue: 'Step {{n}} of {{total}}' })}
-          </p>
-          <Progress
-            value={((Math.min(seen.length, PROMPTS.length) + 1) / (PROMPTS.length + 1)) * 100}
-            className="h-1 mb-3 bg-[rgba(47,43,38,0.1)]"
-            aria-label={t('numb.stepOf', { n: Math.min(seen.length, PROMPTS.length) + 1, total: PROMPTS.length + 1, defaultValue: 'Step {{n}} of {{total}}' })}
-          />
+        <SoftTransition key="active" intent="crisis" className="pt-2">
           <AnimatePresence mode="wait">
           {seen.length < PROMPTS.length && (() => {
             const p = PROMPTS[seen.length];

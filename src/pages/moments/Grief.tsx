@@ -1,11 +1,9 @@
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
-import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useSearchParams } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
-import { Progress } from '@/components/ui/progress';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -47,79 +45,13 @@ export default function Grief() {
 
   return (
     <MomentChrome
-      background="linear-gradient(180deg, hsl(var(--cream)) 0%, hsl(var(--sage-pale)) 100%)"
-      labelColor="hsl(var(--sage) / 0.6)"
+      hero={{
+        title: t('grief.heading'),
+        kicker: t('grief.kicker', 'Grief · 3 small things'),
+        step: Math.min(griefStep + 1, griefSteps.length),
+        total: griefSteps.length,
+      }}
     >
-      {/* Gold radial glow upper-right */}
-      <div
-        className="absolute top-0 right-0 w-[320px] h-[280px] pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse at top right, rgba(212,184,122,0.45) 0%, rgba(212,184,122,0) 70%)',
-        }}
-      />
-
-      {/* Candle */}
-      <div className="absolute top-20 right-7 z-20 pointer-events-none">
-        <style>{`
-          @keyframes tl-flicker {
-            0%, 100% { transform: scaleY(1) translateX(0); opacity: 0.95; filter: blur(0.4px); }
-            18% { transform: scaleY(1.1) translateX(-0.4px); opacity: 1; filter: blur(0.3px); }
-            35% { transform: scaleY(0.92) translateX(0.5px); opacity: 0.85; filter: blur(0.6px); }
-            52% { transform: scaleY(1.05) translateX(0.2px); opacity: 1; filter: blur(0.4px); }
-            72% { transform: scaleY(0.96) translateX(-0.3px); opacity: 0.9; filter: blur(0.5px); }
-          }
-        `}</style>
-        <div className="flex flex-col items-center">
-          <div
-            style={{
-              width: 9,
-              height: 14,
-              borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%',
-              background: 'radial-gradient(circle at 50% 65%, #d4b87a 0%, #c4623a 80%)',
-              boxShadow: '0 0 12px 2px rgba(212,184,122,0.5)',
-              transformOrigin: '50% 100%',
-              animation: 'tl-flicker 2.8s ease-in-out infinite',
-            }}
-          />
-          <div
-            style={{
-              width: 1.5,
-              height: 2,
-              background: 'hsl(var(--ink-soft))',
-              opacity: 0.5,
-            }}
-          />
-          <div
-            style={{
-              width: 3,
-              height: 22,
-              background: 'linear-gradient(180deg, hsl(var(--cream-deep)) 0%, #d8d2c4 100%)',
-              borderRadius: 1,
-            }}
-          />
-        </div>
-      </div>
-
-      <div className="pt-4 pb-3 relative z-10">
-        <h1
-          className="text-[28px] italic font-medium leading-tight"
-          style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest))' }}
-        >
-          {t('grief.heading')}
-        </h1>
-        <p className="text-[13px] mt-2" style={{ color: 'hsl(var(--ink-soft))' }}>
-          {t('grief.subtitle')}
-        </p>
-        <p
-          className="text-[14px] mt-5 italic"
-          style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--sage))' }}
-        >
-          {t('grief.quote')}
-        </p>
-        <MomentHowTo>{t('grief.howItWorks')}</MomentHowTo>
-      </div>
-
       {/* Breathing with the wave needs no decision and no words, so it's the
           one default action — not an equal third of a menu the person has
           to choose between before anything happens, same "one guided
@@ -133,14 +65,6 @@ export default function Grief() {
       <AnimatePresence mode="wait">
       {!checkingIn && griefStep < griefSteps.length && (
         <SoftTransition key={griefStep} intent="crisis" className="mt-4">
-          <p className="text-[11px] uppercase tracking-wider mb-1.5" style={{ color: 'hsl(var(--sage))' }}>
-            {t('grief.stepOf', { n: griefStep + 1, total: griefSteps.length, defaultValue: 'Step {{n}} of {{total}}' })}
-          </p>
-          <Progress
-            value={((griefStep + 1) / griefSteps.length) * 100}
-            className="h-1 mb-2"
-            aria-label={t('grief.stepOf', { n: griefStep + 1, total: griefSteps.length, defaultValue: 'Step {{n}} of {{total}}' })}
-          />
           <button
             type="button"
             onClick={() => { const s = griefSteps[griefStep]; setGriefStep(griefStep + 1); navigate(s.to); }}

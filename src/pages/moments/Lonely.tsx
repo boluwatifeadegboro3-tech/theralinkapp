@@ -1,5 +1,4 @@
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
-import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Mail, Users, MessageCircleHeart } from 'lucide-react';
@@ -10,7 +9,6 @@ import { useAuth } from '@/lib/auth';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { Progress } from '@/components/ui/progress';
 import { toast } from '@/hooks/use-toast';
 
 const INK = '#3a2c1d';
@@ -89,45 +87,16 @@ export default function Lonely() {
 
   return (
     <MomentChrome
-      background="linear-gradient(180deg, #f6ead6 0%, #f0dfc4 55%, #f5e8d5 100%)"
-      labelColor="rgba(58,44,29,0.42)"
+      hero={done ? undefined : {
+        title: <>{t('lonely.headingPlain')} <em>{t('lonely.headingEmphasis')}</em></>,
+        kicker: t('lonely.kicker', 'Feeling lonely · {{count}} short steps', { count: STEPS.length }),
+        step: nextStep ? STEPS.indexOf(nextStep) + 1 : STEPS.length,
+        total: STEPS.length,
+      }}
     >
       <AnimatePresence mode="wait">
       {!done ? (
-        <SoftTransition key="active" intent="crisis" className="pt-4">
-          <h1 className="text-[26px] leading-tight" style={{ fontFamily: "var(--font-display)", color: INK }}>
-            {t('lonely.headingPlain')} <em>{t('lonely.headingEmphasis')}</em>
-          </h1>
-          <p className="text-[13.5px] mt-2" style={{ color: SOFT }}>
-            {t('lonely.subtitle')}
-          </p>
-          <p
-            className="text-[14px] italic mt-5 mb-3"
-            style={{ fontFamily: "var(--font-display)", color: 'rgba(58,44,29,0.8)' }}
-          >
-            “{t('lonely.quote')}”
-          </p>
-          <MomentHowTo>{t('lonely.howItWorks')}</MomentHowTo>
-
-          {nextStep && (
-            <div className="mb-3">
-              <p className="text-[12.5px] mb-1.5" style={{ color: SOFT }}>
-                {t('lonely.stepProgress', 'Step {{current}} of {{total}}', {
-                  current: STEPS.indexOf(nextStep) + 1,
-                  total: STEPS.length,
-                })}
-              </p>
-              <Progress
-                value={((STEPS.indexOf(nextStep) + 1) / STEPS.length) * 100}
-                className="h-1 bg-[rgba(58,44,29,0.1)]"
-                aria-label={t('lonely.stepProgress', 'Step {{current}} of {{total}}', {
-                  current: STEPS.indexOf(nextStep) + 1,
-                  total: STEPS.length,
-                })}
-              />
-            </div>
-          )}
-
+        <SoftTransition key="active" intent="crisis" className="pt-2">
           <AnimatePresence mode="wait">
           {nextStep === 'letter' && (
             askSave ? (
