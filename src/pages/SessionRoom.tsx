@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useEffect, useState, type ReactNode } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, ExternalLink, Video, PanelRight } from 'lucide-react';
+import { ExternalLink, PanelRight, ListChecks, CalendarPlus, MessageCircle, ChevronRight } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useSmartBack } from '@/hooks/useSmartBack';
@@ -12,6 +12,25 @@ import { BrandLoader } from '@/components/BrandLoader';
 import { SessionClientBrief } from '@/components/session/SessionClientBrief';
 import { videoJoinState } from '@/lib/videoJoinWindow';
 import { fetchCallLink, type CallLink } from '@/lib/videoRoom';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import { ChatDrawer } from '@/components/communication/ChatDrawer';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { downloadSessionIcs, googleCalendarUrl } from '@/lib/calendarInvite';
+import sessionPhoto from '@/assets/topic-grounding.webp';
+
+function RowInner({ icon, title, detail }: { icon: ReactNode; title: string; detail: string }) {
+  return (
+    <>
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">{icon}</span>
+      <span className="min-w-0 flex-1 text-left">
+        <span className="block text-[15px] font-semibold text-foreground">{title}</span>
+        <span className="block truncate text-[13px] text-muted-foreground">{detail}</span>
+      </span>
+      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+    </>
+  );
+}
+const rowClass = 'flex min-h-[60px] w-full items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/50';
 
 interface SessionRow {
   id: string;
@@ -38,6 +57,9 @@ export default function SessionRoom() {
   const [session, setSession] = useState<SessionRow | null>(null);
   const [link, setLink] = useState<{ therapist: string; client: string | null } | null>(null);
   const [clientName, setClientName] = useState('');
+  const [therapistName, setTherapistName] = useState('');
+  const [chatOpen, setChatOpen] = useState(false);
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [now, setNow] = useState(() => new Date());
   const [opened, setOpened] = useState(false);
@@ -64,6 +86,9 @@ export default function SessionRoom() {
         if (tc.therapist_user_id === user.id && tc.client_user_id) {
           const { data: prof } = await supabase.rpc('get_client_profile_for_therapist', { p_therapist_id: user.id, p_client_id: tc.client_user_id });
           if (!cancelled) setClientName(((prof as any[] | null)?.[0]?.nickname as string) || t('sessionRoom.clientFallback', 'Client'));
+        } else if (tc.client_user_id === user.id) {
+          const { data: d } = await (supabase.rpc as any)('get_connected_therapist_display', { p_therapist_user_id: tc.therapist_user_id }).maybeSingle();
+          if (!cancelled) setTherapistName((d?.display_name as string) || t('sessionRoom.therapistFallback', 'your therapist'));
         }
       }
       setLoading(false);
@@ -107,74 +132,141 @@ export default function SessionRoom() {
     setOpened(true);
   };
 
+  const otherName = isTherapist ? clientName : therapistName;
+  const start = session ? new Date(session.scheduled_for) : null;
+  const minsToStart = start ? Math.round((start.getTime() - now.getTime()) / 60000) : 0;
+  const countdown = minsToStart >= 2 * 1440 ? { big: t('sessionRoom.days', '{{count}} days', { count: Math.round(minsToStart / 1440) }), small: t('sessionRoom.toGo', 'to go') }
+    : minsToStart >= 1440 ? { big: t('sessionRoom.tomorrow', 'Tomorrow'), small: start ? format(start, 'HH:mm') : '' }
+    : minsToStart >= 60 ? { big: `${Math.floor(minsToStart / 60)} h ${minsToStart % 60} min`, small: t('sessionRoom.toGo', 'to go') }
+    : minsToStart > 0 ? { big: `${minsToStart} min`, small: t('sessionRoom.toGo', 'to go') }
+    : { big: t('sessionRoom.now', 'Now'), small: '' };
+  const calendarSession = session && start ? { id: session.id, start, durationMinutes: session.duration_minutes, joinPageUrl: `${window.location.origin}/session/${session.id}` } : null;
+
   return (
     <div className="min-h-screen bg-background pb-24">
-      <header className="sticky top-0 z-30 border-b border-card-border bg-background/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
-          <button type="button" onClick={() => goBack()} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="h-4 w-4" /> {t('sessionRoom.back', 'Back')}
-          </button>
-          {session && <span className="text-xs text-muted-foreground">{format(new Date(session.scheduled_for), 'EEE d MMM · h:mm a')}</span>}
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-6xl px-5 pt-6">
+      <main className="mx-auto max-w-6xl px-4 pt-4 sm:px-5">
         {!session ? (
           <div className="py-20 text-center">
             <p className="font-display text-2xl text-foreground">{t('sessionRoom.notFound', 'This session isn’t available')}</p>
             <p className="mt-2 text-sm text-muted-foreground">{t('sessionRoom.notFoundBody', 'It may have been cancelled or moved.')}</p>
+            <Button variant="outline" className="mt-6 rounded-full" onClick={() => goBack()}>{t('sessionRoom.back', 'Back')}</Button>
           </div>
         ) : (
-          <div className={isTherapist ? 'grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]' : ''}>
-            <section className="self-start lg:sticky lg:top-6 rounded-3xl border border-primary/20 bg-primary/[0.04] p-6 md:p-8">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                <Video className="h-6 w-6" aria-hidden="true" />
-              </span>
-              <h1 className="mt-4 font-display text-3xl text-foreground">
-                {isTherapist
-                  ? t('sessionRoom.titleTherapist', 'Session with {{name}}', { name: clientName })
-                  : t('sessionRoom.titleClient', 'Your session')}
-              </h1>
-              <p className="mt-2 max-w-prose text-sm text-muted-foreground">
-                {join?.ended
-                  ? t('sessionRoom.ended', 'This session has finished.')
-                  : join?.canJoin
-                    ? t('sessionRoom.howItWorks', 'The call opens in its own window. No app or account needed. Keep this page open beside it.')
-                    : t('sessionRoom.opensIn', 'The call opens 10 minutes before the start (in {{count}} min).', { count: join?.opensInMinutes ?? 0 })}
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <Button size="lg" className="gap-2 rounded-full" onClick={openCall} disabled={!canJoin || !linkReady}>
-                  <ExternalLink className="h-4 w-4" />
-                  {opened ? t('sessionRoom.reopen', 'Reopen the call') : t('sessionRoom.join', 'Join video call')}
-                </Button>
+          <div className={isTherapist ? 'grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]' : 'mx-auto max-w-xl'}>
+            <div className="space-y-5 self-start lg:sticky lg:top-6">
+              <PhotoHeader
+                image={sessionPhoto}
+                back={{ label: t('sessionRoom.back', 'Back'), onClick: () => goBack() }}
+                kicker={t('sessionRoom.kicker', 'Video session · {{count}} min', { count: session.duration_minutes })}
+                title={<>{otherName}<br /><em className="font-light">{start && format(start, 'EEEE d MMM, HH:mm')}</em></>}
+              />
+
+              <section aria-label={t('sessionRoom.joinLabel', 'Join')} className="rounded-3xl border border-border/70 bg-card p-5">
+                {join?.ended ? (
+                  <p className="font-display text-2xl text-foreground">{t('sessionRoom.ended', 'This session has finished.')}</p>
+                ) : (
+                  <p className="flex items-baseline gap-2">
+                    <span className="font-display text-4xl text-forest">{canJoin && minsToStart <= 0 ? t('sessionRoom.now', 'Now') : countdown.big}</span>
+                    {countdown.small && minsToStart > 0 && <span className="text-sm text-muted-foreground">{countdown.small}</span>}
+                  </p>
+                )}
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {t('sessionRoom.meta', 'Video · {{count}} minutes · Starts {{time}}', { count: session.duration_minutes, time: start ? format(start, 'HH:mm') : '' })}
+                </p>
+                {!join?.ended && (
+                  <>
+                    <Button size="lg" className="mt-4 h-[52px] w-full gap-2 rounded-full bg-forest text-forest-foreground hover:bg-forest/90" onClick={openCall} disabled={!canJoin || !linkReady}>
+                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                      {opened ? t('sessionRoom.reopen', 'Reopen the call') : t('sessionRoom.join', 'Join video call')}
+                    </Button>
+                    <p className="mt-2 text-center text-[12.5px] text-muted-foreground">
+                      {canJoin
+                        ? t('sessionRoom.opensWindow', 'Opens in its own window. Keep this page open.')
+                        : t('sessionRoom.opensBefore', 'Opens 10 minutes before the start')}
+                    </p>
+                  </>
+                )}
+                {needsRoom && callLink === null && (
+                  <p className="mt-3 text-center text-xs text-muted-foreground" role="status">{t('sessionRoom.preparing', 'Getting your call ready…')}</p>
+                )}
+                {needsRoom && callLink?.kind === 'error' && (
+                  <p className="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm text-destructive" role="alert">
+                    {t('sessionRoom.linkError', 'The call couldn’t be opened just now.')}
+                    <Button type="button" variant="outline" size="sm" onClick={() => setLinkAttempt((n) => n + 1)}>
+                      {t('sessionRoom.tryAgain', 'Try again')}
+                    </Button>
+                  </p>
+                )}
                 {isTherapist && (
-                  <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <p className="mt-3 hidden items-center justify-center gap-1.5 text-xs text-muted-foreground lg:flex">
                     <PanelRight className="h-3.5 w-3.5" aria-hidden="true" />
                     {t('sessionRoom.panelHint', 'Client details are on this page while you talk')}
-                  </span>
+                  </p>
                 )}
-              </div>
-              {needsRoom && callLink === null && (
-                <p className="mt-3 text-xs text-muted-foreground" role="status">{t('sessionRoom.preparing', 'Getting your call ready…')}</p>
+              </section>
+
+              {!join?.ended && (
+                <section aria-labelledby="before-join" className="space-y-2">
+                  <h2 id="before-join" className="px-1 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t('sessionRoom.beforeJoin', 'Before you join')}</h2>
+                  <ul className="flex flex-wrap gap-2">
+                    {[t('sessionRoom.tipSpace', 'Quiet, private space'), t('sessionRoom.tipHeadphones', 'Headphones'), t('sessionRoom.tipCamera', 'Camera and mic on')].map((tip) => (
+                      <li key={tip} className="rounded-full border border-border/70 bg-card px-3.5 py-2 text-[13.5px] text-foreground">{tip}</li>
+                    ))}
+                  </ul>
+                </section>
               )}
-              {needsRoom && callLink?.kind === 'error' && (
-                <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-destructive" role="alert">
-                  {t('sessionRoom.linkError', 'The call couldn’t be opened just now.')}
-                  <Button type="button" variant="outline" size="sm" onClick={() => setLinkAttempt((n) => n + 1)}>
-                    {t('sessionRoom.tryAgain', 'Try again')}
-                  </Button>
-                </p>
-              )}
-            </section>
+
+              <section aria-labelledby="for-session" className="space-y-2">
+                <h2 id="for-session" className="px-1 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t('sessionRoom.forSession', 'For this session')}</h2>
+                <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border/70 bg-card">
+                  {!isTherapist && (
+                    <li>
+                      <button type="button" className={rowClass} onClick={() => navigate('/my-therapist?tab=sessions#session-agenda')}>
+                        <RowInner icon={<ListChecks className="h-4 w-4" />} title={t('sessionRoom.topics', 'Topics to talk about')} detail={t('sessionRoom.topicsDetail', 'See or add a topic')} />
+                      </button>
+                    </li>
+                  )}
+                  {calendarSession && !join?.ended && (
+                    <li>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger className={rowClass}>
+                          <RowInner icon={<CalendarPlus className="h-4 w-4" />} title={t('sessionRoom.calendar', 'Add to calendar')} detail={t('sessionRoom.calendarDetail', 'Google, Apple or Outlook')} />
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem asChild>
+                            <a href={googleCalendarUrl(calendarSession)} target="_blank" rel="noopener noreferrer">Google Calendar</a>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onSelect={() => downloadSessionIcs(calendarSession)}>{t('sessionRoom.calendarOther', 'Apple, Outlook or other')}</DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </li>
+                  )}
+                  <li>
+                    <button type="button" className={rowClass} onClick={() => setChatOpen(true)}>
+                      <RowInner icon={<MessageCircle className="h-4 w-4" />} title={t('sessionRoom.message', 'Message {{name}}', { name: otherName })} detail={t('sessionRoom.messageDetail', 'If you’re running late')} />
+                    </button>
+                  </li>
+                </ul>
+              </section>
+            </div>
 
             {isTherapist && link?.client && (
-              <aside aria-label={t('sessionRoom.panelLabel', 'Client details')} className="lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
+              <aside aria-label={t('sessionRoom.panelLabel', 'Client details')} className="lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto">
                 <SessionClientBrief clientUserId={link.client} clientName={clientName} />
               </aside>
             )}
           </div>
         )}
       </main>
+      {session && (
+        <ChatDrawer
+          open={chatOpen}
+          onOpenChange={setChatOpen}
+          therapistClientId={session.therapist_client_id}
+          otherPartyName={otherName}
+          viewerRole={isTherapist ? 'therapist' : 'client'}
+        />
+      )}
     </div>
   );
 }
