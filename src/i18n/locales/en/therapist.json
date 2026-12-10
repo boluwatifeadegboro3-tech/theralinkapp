@@ -1653,7 +1653,7 @@
     }
   },
   "therapistRequestsView": {
-    "title": "Requests needing a response",
+    "title": "Requests",
     "subtitle": "One inbox for every connection and session request. Received or sent.",
     "addClient": "Add client"
   },
