@@ -1,13 +1,12 @@
 import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect } from 'react';
-import { FolderKanban, Plus, Pencil, Trash2, Users, ChevronDown, ChevronUp, BarChart3, AlertCircle } from 'lucide-react';
+import { Plus, Pencil, Trash2, ChevronDown, MoreHorizontal, X, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import {
   Dialog,
@@ -318,186 +317,116 @@ export function OrgDepartmentsTab({
   }
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-lg font-semibold">{t('orgDepartmentsTab.headerTitle')}</h2>
-          <p className="text-sm text-muted-foreground">
-            {t('orgDepartmentsTab.headerDescription')}
-          </p>
-        </div>
-        <Button onClick={() => setCreateOpen(true)}>
-          <Plus className="w-4 h-4 mr-2" />
-          {t('orgDepartmentsTab.createBtn')}
+    <div className="space-y-5">
+      <div className="flex items-center justify-between px-1">
+        <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t('orgDepartmentsTab.teamsLabel', 'Teams')}</h2>
+        <Button size="sm" onClick={() => setCreateOpen(true)} className="h-9 gap-1.5 rounded-full bg-forest px-4 text-forest-foreground hover:bg-forest/90">
+          <Plus className="h-4 w-4" aria-hidden="true" /> {t('orgDepartmentsTab.newTeam', 'New team')}
         </Button>
       </div>
 
-      {/* Privacy Notice */}
-      <Card className="border-warning/50 bg-warning/5">
-        <CardContent className="p-4 flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 text-warning shrink-0 mt-0.5" />
-          <div>
-            <p className="font-medium text-sm">{t('orgDepartmentsTab.privacyProtectionTitle')}</p>
-            <p className="text-sm text-muted-foreground">
-              {t('orgDepartmentsTab.privacyProtectionDescription', { threshold: PRIVACY_THRESHOLD })}
-            </p>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Departments List */}
       {departments.length === 0 ? (
-        <Card>
-          <CardContent className="p-8 text-center">
-            <FolderKanban className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-            <p className="font-medium">{t('orgDepartmentsTab.noDepartmentsYetTitle')}</p>
-            <p className="text-sm text-muted-foreground mb-4">
-              {t('orgDepartmentsTab.noDepartmentsYetDescription')}
-            </p>
-            <Button onClick={() => setCreateOpen(true)}>
-              <Plus className="w-4 h-4 mr-2" />
-              {t('orgDepartmentsTab.createFirstBtn')}
-            </Button>
-          </CardContent>
-        </Card>
+        <div className="rounded-[20px] border border-border/70 bg-card p-6 text-center">
+          <p className="text-[15px] font-semibold text-foreground">{t('orgDepartmentsTab.noTeams', 'No teams yet')}</p>
+          <p className="mt-1 text-[13px] text-muted-foreground">{t('orgDepartmentsTab.noTeamsBody', 'Group people into teams, like Sales or Operations.')}</p>
+        </div>
       ) : (
-        <div className="space-y-4">
-          {departments.map(dept => {
+        <ul className="divide-y divide-border overflow-hidden rounded-[20px] border border-border/70 bg-card">
+          {departments.map((dept) => {
             const analytics = departmentAnalytics[dept.id];
             const isExpanded = expandedDept === dept.id;
-            const deptMembers = members.filter(m => m.department_id === dept.id);
-
+            const deptMembers = members.filter((m) => m.department_id === dept.id);
             return (
-              <Card key={dept.id}>
+              <li key={dept.id}>
                 <Collapsible open={isExpanded} onOpenChange={(open) => setExpandedDept(open ? dept.id : null)}>
-                  <CardHeader className="pb-3">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <CollapsibleTrigger asChild>
-                          <Button variant="ghost" size="sm" className="p-0 h-auto">
-                            {isExpanded ? (
-                              <ChevronUp className="w-5 h-5" />
-                            ) : (
-                              <ChevronDown className="w-5 h-5" />
-                            )}
-                          </Button>
-                        </CollapsibleTrigger>
-                        <div>
-                          <CardTitle className="text-base">{dept.name}</CardTitle>
-                          {dept.description && (
-                            <CardDescription className="mt-1">{dept.description}</CardDescription>
-                          )}
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Badge variant="secondary">
-                          <Users className="w-3 h-3 mr-1" />
-                          {dept.memberCount}
-                        </Badge>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => openEditDialog(dept)}
-                        >
-                          <Pencil className="w-4 h-4" />
+                  <div className="flex items-center gap-3 px-4 py-3">
+                    <CollapsibleTrigger className="flex min-w-0 flex-1 items-center gap-3 text-left">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 font-semibold text-primary" aria-hidden="true">{dept.name.charAt(0).toUpperCase()}</span>
+                      <span className="min-w-0">
+                        <span className="block truncate text-[15px] font-semibold text-foreground">{dept.name}</span>
+                        <span className="block text-[12.5px] text-muted-foreground">{t('orgDepartmentsTab.peopleCount', '{{count}} people', { count: dept.memberCount })}</span>
+                      </span>
+                      <ChevronDown className={`ml-auto h-4 w-4 shrink-0 text-muted-foreground transition-transform ${isExpanded ? 'rotate-180' : ''}`} aria-hidden="true" />
+                    </CollapsibleTrigger>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="icon" aria-label={t('orgDepartmentsTab.optionsFor', 'Options for {{name}}', { name: dept.name })}>
+                          <MoreHorizontal className="h-4 w-4" />
                         </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="text-destructive hover:text-destructive"
-                          onClick={() => setDeleteDept(dept)}
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </div>
-                  </CardHeader>
-
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem onClick={() => openEditDialog(dept)}><Pencil className="mr-2 h-4 w-4" />{t('orgDepartmentsTab.rename', 'Rename')}</DropdownMenuItem>
+                        <DropdownMenuItem className="text-destructive" onClick={() => setDeleteDept(dept)}><Trash2 className="mr-2 h-4 w-4" />{t('orgDepartmentsTab.delete')}</DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </div>
                   <CollapsibleContent>
-                    <CardContent className="pt-0">
-                      {/* Analytics */}
+                    <div className="space-y-3 px-4 pb-4">
+                      {dept.description && <p className="text-[13px] text-muted-foreground">{dept.description}</p>}
                       {analytics ? (
-                        <div className="grid grid-cols-3 gap-4 mb-4 p-4 bg-muted/50 rounded-lg">
-                          <div>
-                            <p className="text-xs text-muted-foreground">{t('orgDepartmentsTab.avgMood')}</p>
-                            <p className="text-lg font-semibold">{analytics.averageMoodScore.toFixed(1)}/5</p>
-                          </div>
-                          <div>
-                            <p className="text-xs text-muted-foreground">{t('orgDepartmentsTab.avgStress')}</p>
-                            <p className="text-lg font-semibold">{analytics.averageStressScore.toFixed(1)}/5</p>
-                          </div>
-                          <div>
-                            <p className="text-xs text-muted-foreground">{t('orgDepartmentsTab.engagement')}</p>
-                            <p className="text-lg font-semibold">{analytics.engagementRate.toFixed(0)}%</p>
-                          </div>
-                        </div>
+                        <dl className="grid grid-cols-3 gap-2 rounded-2xl bg-muted/50 p-3 text-center">
+                          <div><dt className="text-[12px] text-muted-foreground">{t('orgDepartmentsTab.avgMood')}</dt><dd className="font-display text-lg">{analytics.averageMoodScore.toFixed(1)}</dd></div>
+                          <div><dt className="text-[12px] text-muted-foreground">{t('orgDepartmentsTab.avgStress')}</dt><dd className="font-display text-lg">{analytics.averageStressScore.toFixed(1)}</dd></div>
+                          <div><dt className="text-[12px] text-muted-foreground">{t('orgDepartmentsTab.engagement')}</dt><dd className="font-display text-lg">{analytics.engagementRate.toFixed(0)}%</dd></div>
+                        </dl>
                       ) : dept.memberCount > 0 && dept.memberCount < PRIVACY_THRESHOLD ? (
-                        <div className="p-4 bg-muted/50 rounded-lg mb-4 flex items-center gap-2 text-sm text-muted-foreground">
-                          <BarChart3 className="w-4 h-4" />
-                          {t('orgDepartmentsTab.analyticsAvailableWith', { count: PRIVACY_THRESHOLD - dept.memberCount })}
-                        </div>
+                        <p className="text-[13px] text-muted-foreground">{t('orgDepartmentsTab.analyticsAvailableWith', { count: PRIVACY_THRESHOLD - dept.memberCount })}</p>
                       ) : null}
-
-                      {/* Member List */}
-                      <div className="space-y-2">
-                        <p className="text-sm font-medium">{t('orgDepartmentsTab.membersLabel')}</p>
-                        {deptMembers.length === 0 ? (
-                          <p className="text-sm text-muted-foreground">{t('orgDepartmentsTab.noMembersAssigned')}</p>
-                        ) : (
-                          <div className="flex flex-wrap gap-2">
-                            {deptMembers.map(member => (
-                              <Badge key={member.id} variant="outline" className="gap-1">
-                                {member.profile?.nickname || member.profile?.email || t('orgDepartmentsTab.unknown')}
-                                <button
-                                  onClick={() => handleAssignMember(member.id, null)}
-                                  className="ml-1 hover:text-destructive"
-                                >
-                                  ×
+                      {deptMembers.length === 0 ? (
+                        <p className="text-[13px] text-muted-foreground">{t('orgDepartmentsTab.noMembersAssigned')}</p>
+                      ) : (
+                        <ul className="flex flex-wrap gap-2">
+                          {deptMembers.map((member) => {
+                            const name = member.profile?.nickname || member.profile?.email || t('orgDepartmentsTab.unknown');
+                            return (
+                              <li key={member.id} className="inline-flex items-center gap-1 rounded-full border border-border bg-background py-1 pl-3 pr-1 text-[13.5px]">
+                                {name}
+                                <button type="button" onClick={() => handleAssignMember(member.id, null)} aria-label={t('orgDepartmentsTab.removeFromTeam', 'Remove {{name}} from {{team}}', { name, team: dept.name })} className="flex h-6 w-6 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
+                                  <X className="h-3.5 w-3.5" aria-hidden="true" />
                                 </button>
-                              </Badge>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </CardContent>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      )}
+                    </div>
                   </CollapsibleContent>
                 </Collapsible>
-              </Card>
+              </li>
             );
           })}
-        </div>
+        </ul>
       )}
 
-      {/* Unassigned Members */}
-      {unassignedMembers.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">{t('orgDepartmentsTab.unassignedMembersTitle')}</CardTitle>
-            <CardDescription>
-              {t('orgDepartmentsTab.unassignedMembersDescription', { count: unassignedMembers.length })}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="flex flex-wrap gap-2">
-              {unassignedMembers.map(member => (
-                <Badge
-                  key={member.id}
-                  variant="secondary"
-                  className="cursor-pointer hover:bg-primary/20"
-                  onClick={() => {
-                    setSelectedMember(member);
-                    setAssignOpen(true);
-                  }}
-                >
-                  {member.profile?.nickname || member.profile?.email || t('orgDepartmentsTab.unknown')}
-                  <Plus className="w-3 h-3 ml-1" />
-                </Badge>
+      {unassignedMembers.length > 0 && departments.length > 0 && (
+        <section aria-labelledby="not-in-team" className="space-y-2">
+          <h2 id="not-in-team" className="px-1 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+            {t('orgDepartmentsTab.notInTeam', 'Not in a team yet · {{count}}', { count: unassignedMembers.length })}
+          </h2>
+          <div className="rounded-[20px] border border-border/70 bg-card p-4">
+            <p className="text-[15px] font-semibold text-foreground">{t('orgDepartmentsTab.addToTeam', 'Add people to a team')}</p>
+            <p className="mt-0.5 text-[13px] text-muted-foreground">{t('orgDepartmentsTab.tapName', 'Tap a name to choose their team.')}</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {unassignedMembers.map((member) => (
+                <li key={member.id}>
+                  <button
+                    type="button"
+                    onClick={() => { setSelectedMember(member); setAssignOpen(true); }}
+                    className="rounded-full border border-border bg-background px-3 py-1.5 text-[13.5px] text-foreground hover:border-primary/40 hover:bg-primary/5"
+                  >
+                    {member.profile?.nickname || member.profile?.email || t('orgDepartmentsTab.unknown')}
+                  </button>
+                </li>
               ))}
-            </div>
-          </CardContent>
-        </Card>
+            </ul>
+          </div>
+        </section>
       )}
+
+      <p className="flex items-center justify-center gap-1.5 text-center text-[12.5px] text-muted-foreground">
+        <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        {t('orgDepartmentsTab.privacyLine', 'Team insights show only for teams of {{count}} or more.', { count: PRIVACY_THRESHOLD })}
+      </p>
 
       {/* Create Department Dialog */}
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>

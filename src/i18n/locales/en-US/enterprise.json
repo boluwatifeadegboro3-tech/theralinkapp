@@ -147,7 +147,20 @@
     "toastMemberAssignedTitle": "Member assigned",
     "toastMemberAssignedDescription": "Member has been assigned to the department",
     "toastMemberUnassignedDescription": "Member has been unassigned",
-    "toastAssignFailedDescription": "Failed to assign member"
+    "toastAssignFailedDescription": "Failed to assign member",
+    "teamsLabel": "Teams",
+    "newTeam": "New team",
+    "noTeams": "No teams yet",
+    "noTeamsBody": "Group people into teams, like Sales or Operations.",
+    "peopleCount_one": "{{count}} person",
+    "peopleCount_other": "{{count}} people",
+    "optionsFor": "Options for {{name}}",
+    "rename": "Rename",
+    "removeFromTeam": "Remove {{name}} from {{team}}",
+    "notInTeam": "Not in a team yet · {{count}}",
+    "addToTeam": "Add people to a team",
+    "tapName": "Tap a name to choose their team.",
+    "privacyLine": "Team insights show only for teams of {{count}} or more."
   },
   "tabs": {
     "dashboard": "Dashboard",
