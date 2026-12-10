@@ -579,7 +579,7 @@
     "habitAdded": "Habit added",
     "habitRemoved": "Habit removed",
     "toastSaveFailedTitle": "Could not save that change",
-    "howToSummary": "Track small daily habits and watch your consistency build over the week. The grid makes your streak visible so it is easier to keep going.",
+    "howToSummary": "Tick off small daily habits. The grid shows your week at a glance.",
     "howToSteps": [
       "Add a habit you want to build. Keep it small and specific.",
       "Tap the box for today each time you do it.",
@@ -594,7 +594,7 @@
     "taskPlaceholder": "Add a micro-task...",
     "emptyState": "Create your first goal to get started",
     "goalCompleted": "🎉 Goal completed!",
-    "howToSummary": "Break a bigger goal into small tasks you can actually check off. Momentum comes from finishing small things, not from the size of the goal.",
+    "howToSummary": "Break a goal into small tasks you can tick off. Finishing small things builds momentum.",
     "howToSteps": [
       "Name a goal you are working toward.",
       "Break it into a few small, concrete tasks. Small enough to finish in one sitting.",
@@ -643,7 +643,7 @@
     "back": "Back",
     "cancel": "Go back",
     "cancelConfirmTitle": "Discard this thought challenge?",
-    "cancelConfirmDescription": "What you've written so far (the situation, the thought, any evidence) will be lost. This can't be undone.",
+    "cancelConfirmDescription": "What you've written so far will be lost. This can't be undone.",
     "cancelConfirmKeepGoing": "Keep going",
     "cancelConfirmDiscard": "Discard",
     "history": "Previous Challenges",
@@ -652,7 +652,7 @@
     "newChallenge": "New Challenge",
     "saveComplete": "Save & Complete",
     "howItWorks": "How it works",
-    "howToSummary": "When an anxious thought feels overwhelming, this tool guides you through examining it objectively (finding evidence for and against it) to develop a more balanced perspective.",
+    "howToSummary": "Look at the evidence for and against a thought, then find a more balanced one.",
     "howToSteps": [
       "Write down the situation and the automatic thought exactly as it came to you.",
       "Name the emotion and how intense it felt.",
@@ -742,7 +742,7 @@
     "revisitAt": "Revisit {{date}}",
     "notUntil": "Not until {{date}}. You can still process it early if you need to.",
     "toastSaveFailedTitle": "Could not save that",
-    "howToSummary": "Instead of pushing a worry away or getting stuck in it, park it for a specific time. This gives your mind permission to stop right now, knowing you'll come back to it.",
+    "howToSummary": "Park a worry for a set time later. Your mind can stop now, knowing you'll come back to it.",
     "howToSteps": [
       "Write down the worry and pick when you'll revisit it.",
       "Let it go until that time comes. You've already scheduled it.",
@@ -810,11 +810,11 @@
     "pleasureHint": "How enjoyable was it?",
     "masteryHint": "How accomplished do you feel?",
     "toastSaveFailedTitle": "Could not save that",
-    "howToSummary": "Behavioral activation fights low mood by scheduling activities that bring pleasure or a sense of accomplishment. Even before you feel motivated to do them.",
+    "howToSummary": "Plan small activities that bring pleasure or a sense of achievement. Do them before the motivation arrives.",
     "howToSteps": [
       "Pick an activity from the quick picks, or add your own. Something small still counts.",
       "Do the activity even without motivation. Action usually comes before motivation, not after.",
-      "Afterward, rate how much pleasure and mastery it gave you. This builds real evidence of what helps.",
+      "Afterwards, rate how much it helped. Over time you'll see what works for you.",
       "Check your completed list when you're stuck for ideas on what to try next."
     ]
   },
@@ -832,7 +832,7 @@
     "distractions": "Distractions",
     "toastSavedTitle": "Focus block saved",
     "toastSaveFailedTitle": "Could not save",
-    "howToSummary": "Pick one task and a time block, then protect that time. Distractions get logged instead of acted on, so they don't pull you out of flow.",
+    "howToSummary": "Pick one task and a time block. Write distractions down instead of acting on them.",
     "howToSteps": [
       "Name the single task you'll focus on and choose a duration.",
       "Start the block and work only on that task.",
@@ -852,10 +852,10 @@
     "sessionSavedDesc": "You're building healthier thinking patterns.",
     "insightPlaceholder": "Did you gain any insights? Is this worry actionable?",
     "thoughtPlaceholder": "Write down what's on your mind...",
-    "howToSummary": "Give yourself permission to think through a worry. But only for a set time. This contains rumination instead of letting it take over your whole day.",
+    "howToSummary": "Give a worry a set time. When the timer ends, move on with your day.",
     "howToSteps": [
       "Name the specific thought or worry you want to focus on.",
-      "Start the timer and let yourself fully think it through. No judging, no solving, just thinking.",
+      "Start the timer and think it through. No judging, no solving.",
       "When time's up, stop and jot down any insight before moving on.",
       "If the worry comes back later, remind yourself you already gave it its time."
     ],
@@ -911,7 +911,7 @@
     "workThroughAnother": "Work through another worry",
     "toastSavedTitle": "Session saved",
     "toastSavedDescription": "Your worry tree reflection has been saved.",
-    "howToSummary": "Sort a worry into something you can act on or something you need to let go of, using the classic worry-tree method.",
+    "howToSummary": "Sort a worry into something you can act on or something to let go.",
     "howToSteps": [
       "Name the worry you're stuck on.",
       "Ask yourself: is there anything I can actually do about this?",
@@ -926,11 +926,11 @@
     "whatHappenedHeading": "What happened?",
     "whatHappenedSubheading": "Just the facts, without the meaning you're giving it yet.",
     "whatHappenedPlaceholder": "e.g. They didn't reply to my message / I didn't get the job / They said no when I asked",
-    "howToSummary": "Rejection often comes with a story that goes further than the facts. \"no one wants me,\" \"I'll always be alone.\" This separates what happened from that story, then tests it.",
+    "howToSummary": "Rejection often comes with a story, like \"no one wants me\". Separate what happened from that story, then test it.",
     "howToSteps": [
       "Describe what actually happened, without interpreting it yet.",
       "Notice the story your mind is telling you about what this means.",
-      "Test that story: what would you tell a friend in this position? Is there a time it didn't turn out to be true?"
+      "Test the story: what would you tell a friend? Has it ever turned out untrue?"
     ],
     "continueBtn": "Continue",
     "back": "Back",
@@ -938,18 +938,18 @@
     "theStorySubheading": "What does this mean, in your mind, about you or your future?",
     "theStoryPlaceholder": "e.g. This means I'm not good enough / No one will ever want me / I always do this wrong",
     "whatsTrueHeading": "What's actually true?",
-    "whatsTrueSubheading": "What would you say to a friend in this exact situation? Is there a time this story didn't hold up?",
-    "whatsTruePlaceholder": "e.g. One rejection doesn't predict every future one. This hurts, and that doesn't make the story true.",
+    "whatsTrueSubheading": "What would you tell a friend in this situation?",
+    "whatsTruePlaceholder": "e.g. One rejection doesn't predict the next one.",
     "complete": "Done",
     "wellDone": "That took courage.",
-    "completeMessage": "Rejection hurts because it matters to you, not because the story is true. Be as kind to yourself right now as you'd be to someone you love.",
+    "completeMessage": "Rejection hurts because it matters, not because the story is true. Be kind to yourself right now.",
     "workThroughAnother": "Work through another",
     "toastSavedTitle": "Reframe saved"
   },
   "sleepWindDown": {
     "title": "Sleep Wind-Down",
-    "description": "A short evening checklist based on the habits behind the most effective non-medication approach to poor sleep.",
-    "howToSummary": "These steps won't fix a bad night on their own, but doing them consistently, most nights, is what actually helps your body learn when to wind down.",
+    "description": "A short evening checklist based on proven sleep habits.",
+    "howToSummary": "One night won't fix sleep. Doing these most nights teaches your body when to wind down.",
     "howToSteps": [
       "Work through tonight's checklist before you try to sleep.",
       "Check off whatever you actually managed. Partial counts.",
@@ -957,7 +957,7 @@
     ],
     "lastNightLabel": "Last night",
     "stepsFollowed": "steps followed",
-    "stillAwakeTip": "Still awake after what feels like 20 minutes? Get up, do something calm in dim light, and come back when you feel sleepy. Lying there willing sleep to come tends to backfire.",
+    "stillAwakeTip": "Awake for about 20 minutes? Get up, do something calm in dim light, and go back when sleepy.",
     "doneRatio": "{{done}}/{{total}} tonight",
     "saveBtn": "Save tonight",
     "toastSavedTitle": "Saved",
@@ -986,7 +986,7 @@
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
-    "description": "Anxiety feeds itself through a loop. Understanding this cycle is the first step to breaking it.",
+    "description": "Anxiety feeds itself through a loop. Seeing the loop helps you break it.",
     "steps": {
       "trigger": {
         "label": "Trigger",
@@ -1013,9 +1013,9 @@
     "tryTool": "Try a tool",
     "cycleRepeatsNote": "↻ The cycle repeats and intensifies over time",
     "keyTakeawayLabel": "Key takeaway",
-    "keyTakeawayText": "Avoidance provides short-term relief but long-term harm. Breaking the cycle means gradually facing fears instead of avoiding them. This is the basis of exposure therapy.",
+    "keyTakeawayText": "Avoiding a fear brings quick relief but keeps the anxiety going. Facing it gradually breaks the loop.",
     "tryThoughtChallengerBtn": "Try the Thought Challenger →",
-    "howToSummary": "Anxiety feeds itself through a loop. Tap each stage to see what's happening and why it keeps going.",
+    "howToSummary": "Tap each stage to see what happens and why the loop keeps going.",
     "howToSteps": [
       "Tap each stage of the cycle to read what happens at that point.",
       "Notice where in the loop you usually get caught.",
@@ -1072,7 +1072,7 @@
         "fix": "Consider all possible explanations, not just self-blame."
       }
     ],
-    "howToSummary": "Thinking traps make situations feel worse than they really are. Tap each one to see an example and a way to counter it.",
+    "howToSummary": "Thinking traps make things feel worse than they are. Tap one to see an example and a way out.",
     "howToSteps": [
       "Tap a distortion to see a real-world example of how it sounds in your head.",
       "Read the suggested reframe next to it.",
@@ -1131,7 +1131,7 @@
       "physical": "Physical",
       "digital": "Digital"
     },
-    "howToSummary": "A boundary only works if you have the words ready before you need them. Write the boundary and a response script now, while you're calm.",
+    "howToSummary": "Write your boundary and the words you'll use now, while you're calm.",
     "howToSteps": [
       "Pick the area of life where you need a boundary.",
       "Write the boundary itself in plain, simple terms.",
@@ -1220,7 +1220,7 @@
         ]
       }
     ],
-    "howToSummary": "Pre-written scripts for difficult conversations. Pick one, fill in the blanks for your situation, and use it as-is or as a starting point.",
+    "howToSummary": "Ready-made words for hard conversations. Pick one, fill in the blanks, and use it as is or as a start.",
     "howToSteps": [
       "Browse by category or look through all templates for the conversation you need.",
       "Tap a template to open it and fill in the bracketed parts with your own details.",
@@ -1246,7 +1246,7 @@
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
     "description": "Create a personalized safety plan for difficult moments.",
-    "introText": "A structured safety plan based on the Stanley-Brown model. Complete this with your therapist or on your own.",
+    "introText": "A step-by-step safety plan. Fill it in on your own or with your therapist.",
     "warningSigns": "Warning Signs",
     "copingStrategies": "Coping Strategies",
     "trustedContacts": "Trusted Contacts",
@@ -1338,7 +1338,7 @@
     "toastSavedDescription": "Added to your kinder vocabulary library.",
     "toastDeletedTitle": "Deleted",
     "toastDeletedDescription": "Translation removed.",
-    "howToSummary": "When your inner critic gets loud, this tool helps you catch the harsh thought and rewrite it in a kinder, more honest voice.",
+    "howToSummary": "Catch a harsh thought and rewrite it in a kinder, fairer voice.",
     "howToSteps": [
       "Write down exactly what your inner critic is saying.",
       "Use a guiding prompt if you're stuck on how to respond.",
@@ -1375,7 +1375,7 @@
     "toastSavedTitle": "Session prep saved",
     "toastSavedDescription": "Your notes are ready for your next session.",
     "toastSaveFailedTitle": "Could not save your notes",
-    "howToSummary": "Jot down what happened this week and what you want to bring up, so you walk into your next session ready instead of trying to remember it all on the spot.",
+    "howToSummary": "Note what happened this week and what you want to bring up, so you arrive ready.",
     "howToSteps": [
       "Note the week's events and how they felt while they're still fresh.",
       "Write down the one thing you most want to bring up.",
@@ -1421,7 +1421,7 @@
     "entryIntensity": "{{emotion}} · Intensity {{intensity}}/10",
     "emptyTitle": "No triggers logged yet.",
     "emptySubtitle": "Tracking patterns helps you and your therapist.",
-    "howToSummary": "Track what sets off strong emotions, how intense they were, and how you responded. Patterns become visible once you compare a few entries.",
+    "howToSummary": "Note what set off a strong feeling and how you responded. Patterns show up after a few entries.",
     "howToSteps": [
       "Log the situation as soon as you can afterward, while details are fresh.",
       "Pick the feeling it brought up and rate how intense it was.",
@@ -1451,7 +1451,7 @@
     "habitHint": "A 5-minute weekly habit that compounds fast.",
     "toastSavedTitle": "Reflection saved",
     "toastSavedDescription": "Great work reflecting on your week.",
-    "howToSummary": "A short weekly check-in with yourself (what went well, what was hard, and what you'd do differently) builds self-awareness over time.",
+    "howToSummary": "What went well, what was hard, and what you'd do differently. A short weekly look back.",
     "howToSteps": [
       "Write one or two things that went well this week.",
       "Note what felt challenging or difficult.",
@@ -1472,7 +1472,7 @@
     "toastAddedTitle": "Challenge added",
     "toastAddFailedTitle": "Could not save challenge",
     "toastRemovedTitle": "Challenge removed",
-    "howToSummary": "Set small social challenges, track your attempts, and build confidence step by step. The goal is practice, not perfection.",
+    "howToSummary": "Set small social challenges and track them. Practice, not perfection.",
     "howToSteps": [
       "Add a small social challenge. Pick an example or write your own.",
       "Rate how difficult it feels before you attempt it.",
@@ -1506,19 +1506,19 @@
   "coldReset": {
     "toastLoggedTitle": "Logged",
     "toastLogFailedTitle": "Could not log this. Your reset still counts, but we could not save it",
-    "howToSummary": "Cool water or something cold against your skin can slow your heart rate and take the edge off a strong feeling. Work through the three steps, or move on early with \"Next step\".",
+    "howToSummary": "Something cold on your skin can slow your heart and take the edge off. Three steps; tap \"Next step\" to move on early.",
     "howToSteps": [
       "Splash or hold something cold against your face or wrist for the step's full time.",
       "Use \"Next step\" to move on early, or let the timer run out. Either way advances you.",
       "After the last step, notice your breath before tapping \"I'm done\"."
     ],
-    "caution": "Skip the cold steps if you have a heart condition, low blood pressure, an eating disorder or a condition affected by cold, unless your doctor has said it is safe. Step 3 works for everyone.",
-    "intro": "Cool water can slow your heart rate and take the edge off. Three short steps, about two minutes."
+    "caution": "Skip the cold steps if you have a heart condition, low blood pressure, an eating disorder or a condition affected by cold, unless your doctor says it is safe. Step 3 works for everyone.",
+    "intro": "Cool water can slow your heart and take the edge off. Three steps, about two minutes."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Could not save this. It still counts, but we could not record it",
     "oneWordPlaceholder": "One word",
-    "howToSummary": "Putting a single word to a feeling settles the part of the brain that's driving it. Pick a word, sit with it for a short pause, then say how it feels.",
+    "howToSummary": "Naming a feeling helps it settle. Pick a word, pause, then say how it feels.",
     "howToSteps": [
       "Tap one of the suggested words, or type your own.",
       "Say the sentence to yourself and let the word be there without trying to fix it.",
@@ -1556,7 +1556,7 @@
     "save": "Save",
     "saved": "Worksheet saved!",
     "history": "History",
-    "howToSummary": "Based on the Stages of Change model, this worksheet helps you figure out exactly where you are with a transition, so you can take the next realistic step instead of pushing toward one that is too far ahead.",
+    "howToSummary": "Find where you are with a change, so you take the next step that fits rather than one too far ahead.",
     "howToSteps": [
       "Describe the specific change or transition you are navigating.",
       "Pick the stage that honestly matches where you are right now. Not where you wish you were.",
@@ -1646,7 +1646,7 @@
       "lowDesc": "Your answers suggest things are mostly manageable right now.",
       "moderateDesc": "Some real strain is showing. Worth a few small changes before it builds further.",
       "highDesc": "This is a lot to be carrying. The steps below are worth acting on, not just reading.",
-      "criticalDesc": "Your answers describe a level of strain that's hard to sustain. Please also consider talking to your therapist or another professional about this."
+      "criticalDesc": "This level of strain is hard to keep up. Please talk to your therapist or another professional about it."
     },
     "recommendations": {
       "overload": [
@@ -1669,7 +1669,7 @@
         "This is a signal to make significant changes.don't push through alone"
       ]
     },
-    "howToSummary": "This assessment measures burnout across three dimensions so you can see what is actually driving it, not just that you feel burnt out.",
+    "howToSummary": "Check burnout in three areas to see what is driving it.",
     "howToSteps": [
       "Answer honestly based on how you have felt recently, not how you think you should feel.",
       "Go through all nine questions. Each one feeds into one of the three dimensions below.",
@@ -1681,16 +1681,16 @@
   },
   "tippSkillTool": {
     "title": "TIPP skill",
-    "description": "TIPP targets your body's physiology to quickly reduce overwhelming emotions. Choose a technique.",
+    "description": "Four quick, body-based ways to bring a strong feeling down. Pick one.",
     "techniques": {
       "temperature": {
         "label": "Temperature",
         "tagline": "Cool water to slow things down",
         "steps": [
-          "First, a check: skip this technique if you have a heart condition, low blood pressure, an eating disorder, or a condition affected by cold, unless your doctor has said it is safe.",
+          "First: skip this if you have a heart condition, low blood pressure, an eating disorder or a condition affected by cold, unless your doctor says it is safe.",
           "Fill a bowl with cool water, or use a cool, damp cloth or a cold pack wrapped in a cloth.",
-          "Lean forward and hold the cool water or cloth to your face, around your eyes and cheeks, for 15 to 30 seconds. Keep breathing normally; there is no need to hold your breath.",
-          "Notice the cool sensation. For many people it slows the heart and takes the edge off strong emotion.",
+          "Lean forward and hold cool water or a cloth to your face for 15 to 30 seconds. Keep breathing normally.",
+          "Notice the cool feeling. For many people it slows the heart and eases the feeling.",
           "Rest, then repeat once or twice if it helps."
         ]
       },
@@ -1698,11 +1698,11 @@
         "label": "Intense exercise",
         "tagline": "Burn off emotional energy",
         "steps": [
-          "Choose a movement that feels safe for your body: brisk walking, climbing stairs, dancing, or running on the spot.",
+          "Pick a movement that is safe for your body: brisk walking, stairs, dancing or running on the spot.",
           "Move briskly enough that your heart rate rises, for a few minutes or up to 20 if comfortable.",
           "Focus on your breath and body, not the emotion.",
           "Afterwards, slow down gradually, stretch and drink some water.",
-          "Stop straight away if you feel chest pain, faintness or unusual breathlessness, and seek medical help if it does not settle."
+          "Stop straight away if you feel chest pain, faintness or unusual breathlessness. Get medical help if it does not settle."
         ]
       },
       "paced-breathing": {
@@ -1748,7 +1748,7 @@
     "useAnotherTechnique": "Use another technique",
     "toastSaved": "TIPP session saved",
     "toastSaveFailed": "Could not save. Try again",
-    "howToSummary": "TIPP uses your body's physiology to bring down overwhelming emotion fast. Pick one technique and follow it through.",
+    "howToSummary": "Pick one technique and follow it through.",
     "howToSteps": [
       "Choose the technique that fits what you have available right now.",
       "Rate how intense the feeling is before you start.",
@@ -1758,9 +1758,9 @@
   },
   "attachmentStylesGuide": {
     "title": "Attachment Styles",
-    "description": "How you learned to connect in early life shapes your relationship patterns today. Awareness is the first step to change.",
+    "description": "How you learned to connect early in life shapes your relationships now.",
     "keyTakeawayLabel": "Key takeaway",
-    "keyTakeaway": "Attachment styles aren't fixed. With awareness and practice. Often in therapy. You can develop \"earned secure\" attachment over time. Most people show a mix of styles depending on context.",
+    "keyTakeaway": "Styles aren't fixed. With awareness and practice, often in therapy, you can grow more secure. Most people are a mix.",
     "styles": {
       "secure": {
         "name": "Secure",
@@ -1803,19 +1803,19 @@
         ]
       }
     },
-    "howToSummary": "How you learned to connect early in life shapes your relationship patterns now. Tap each style to see its traits.",
+    "howToSummary": "Tap each style to see its traits.",
     "howToSteps": [
       "Tap each attachment style to read its core pattern and traits.",
-      "Notice which style(s) sound most like you. Most people are a mix depending on the relationship.",
+      "Notice which styles sound like you. Most people are a mix.",
       "Use this as a starting point for self-understanding, not a fixed label."
     ]
   },
   "stressResponseExplainer": {
     "title": "The Stress Response",
-    "description": "Your nervous system has four automatic responses to perceived threat. None are \"wrong\". they're survival strategies.",
+    "description": "Your body has four automatic responses to threat. None are wrong. They are ways to survive.",
     "signsOf": "Signs of {{name}} response:",
     "keyTakeawayLabel": "Key takeaway",
-    "keyTakeaway": "These responses are automatic. Your body is trying to protect you. Learning to recognise which response you default to helps you choose a more intentional reaction.",
+    "keyTakeaway": "These responses are automatic: your body is protecting you. Knowing your usual one helps you choose what to do next.",
     "tryTipp": "Try the TIPP Skill for regulation →",
     "responses": {
       "fight": {
@@ -1859,7 +1859,7 @@
         ]
       }
     },
-    "howToSummary": "Your nervous system has four automatic responses to perceived threat. Tap each one to see its signs and learn which one you default to.",
+    "howToSummary": "Tap each response to see its signs and spot your usual one.",
     "howToSteps": [
       "Tap each response to see its signs.",
       "Notice which one feels most familiar to you under stress.",
@@ -1868,9 +1868,9 @@
   },
   "windowOfToleranceExplainer": {
     "title": "The Window of Tolerance",
-    "description": "Your nervous system has a \"window\" where you can cope with stress. Outside this window, you become dysregulated.",
+    "description": "There is a zone where you can cope with stress. Outside it, you feel too wound up or shut down.",
     "keyTakeawayLabel": "Key takeaway",
-    "keyTakeaway": "Trauma, stress, and sleep deprivation all narrow your window. Therapy, regulation skills, and self care widen it. The goal isn't to never leave your window. It's to get back faster.",
+    "keyTakeaway": "Stress, trauma and poor sleep narrow the window. Rest, therapy and calming skills widen it. The goal is to get back faster, not to never leave.",
     "tryBreathing": "Try breathing & grounding exercises →",
     "zones": {
       "hyperarousal": {
@@ -1910,7 +1910,7 @@
         "regulation": "Movement, sensory stimulation, temperature change"
       }
     },
-    "howToSummary": "Your nervous system has a zone where you can cope well with stress. Read each zone to recognize when you have left it and what helps you return.",
+    "howToSummary": "Read each zone to notice when you've left the window and what helps you return.",
     "howToSteps": [
       "Read through all three zones to understand the full range.",
       "Notice which zone you're in right now.",
@@ -1920,14 +1920,14 @@
   "urgeSurfingTimer": {
     "title": "Urge Surfing Timer",
     "activeTitle": "Urge Surfing",
-    "description": "Urges peak and pass in 15–20 minutes. This tool guides you through surfing the wave rather than acting on it.",
+    "description": "Urges rise and pass in about 15 to 20 minutes. Ride the wave instead of acting on it.",
     "whatUrge": "What urge are you experiencing?",
     "urgePlaceholder": "e.g. Urge to drink, urge to scroll, urge to isolate…",
     "howIntenseNow": "How intense is it right now? ({{intensity}}/10)",
     "barelyNoticeable": "0. Barely noticeable",
     "overwhelming": "10. Overwhelming",
     "howItWorksLabel": "How urge surfing works:",
-    "howItWorksDesc": "You observe the urge like a wave. Without fighting it or giving in. Guided prompts appear every 3 minutes to help you stay present. Most urges lose their peak intensity within 15 minutes.",
+    "howItWorksDesc": "Watch the urge like a wave, without fighting or giving in. A prompt appears every 3 minutes. Most urges ease within 15 minutes.",
     "startSurf": "Start 15-min urge surf",
     "pause": "Pause",
     "resume": "Resume",
@@ -1939,7 +1939,7 @@
     "saveFinish": "Save & finish",
     "saving": "Saving…",
     "surfedTheWave": "You surfed the wave.",
-    "intensityDropped": "Urge intensity dropped {{points}} points. That's your nervous system proving it can ride it out.",
+    "intensityDropped": "The urge dropped {{points}} points. You rode it out.",
     "stayedWithDiscomfort": "You stayed with the discomfort without acting on it. That is the practice.",
     "startNewSession": "Start a new session",
     "toastSaved": "Session saved. Well done",
@@ -1950,7 +1950,7 @@
       "p2": "Urges are like waves. They build, peak, and pass. You are the shore, not the wave.",
       "p3": "Observe the urge without judging it. It is information, not a command.",
       "p4": "You're past the halfway point. Many urges peak between 5–10 minutes. Notice if it's shifting.",
-      "p5": "You are not your urge. There is space between the feeling and the action. You are in that space."
+      "p5": "You are not your urge. There is space between the feeling and the action."
     },
     "howToSteps": [
       "Notice the urge without acting on it.",
@@ -1960,7 +1960,7 @@
   },
   "relapsePreventionPlan": {
     "title": "Relapse Prevention Plan",
-    "description": "Identify your risks and build a plan to stay on track. Review this regularly with your therapist.",
+    "description": "Know your risks and have a plan to stay on track. Review it with your therapist.",
     "commitmentsLabel": "My commitments",
     "commitmentsSubtitle": "What are you committing to? Write it in your own words.",
     "commitmentsPlaceholder": "e.g., I commit to reaching out before things get worse...",
@@ -1989,7 +1989,7 @@
         "placeholder": "e.g., My therapist, my best friend Sarah..."
       }
     },
-    "howToSummary": "Identify your risks before they turn into a setback, and have a plan ready for the moment you need it.",
+    "howToSummary": "Spot your risks early and have a plan ready.",
     "howToSteps": [
       "List your triggers and early warning signs honestly, even the small ones.",
       "Write coping strategies you can actually use in the moment, not just in theory.",
@@ -2034,7 +2034,7 @@
     "dayOf": "Day {{day}} of {{total}}",
     "cooldown": {
       "dayComplete": "Day {{day}} complete ✓",
-      "comeBackTomorrow": "Come back tomorrow for Day {{day}}. Each day unlocks 24 hours after completing the previous one.",
+      "comeBackTomorrow": "Day {{day}} opens tomorrow.",
       "backToDashboard": "Back to Dashboard"
     },
     "toasts": {
@@ -2085,7 +2085,7 @@
     "finder": {
       "heading": "Tell us briefly what you're going through",
       "placeholder": "One or two sentences is enough, e.g. racing thoughts before sleep, or dreading work tomorrow",
-      "emptyText": "Nothing matched those words yet. Try describing the feeling itself, like overwhelmed, angry or can't sleep.",
+      "emptyText": "Nothing matched. Try the feeling itself, like overwhelmed, angry or can't sleep.",
       "openLabel": "Start"
     },
     "sectionsAriaLabel": "Toolkit sections",
@@ -2094,9 +2094,9 @@
       "skills": "Skills"
     },
     "exercisesHeading": "Exercises",
-    "exercisesIntro": "One-off exercises for a moment that is hard right now. You open one, do it, and feel the difference in a few minutes.",
+    "exercisesIntro": "Quick exercises for a hard moment. A few minutes each.",
     "skillsHeading": "Skills",
-    "skillsIntro": "Things you practise more than once. They take repetition rather than a single go, and they get easier each time you come back.",
+    "skillsIntro": "Skills to practise more than once. They get easier each time.",
     "mainAriaLabel": "Toolkit",
     "skillMeta": "{{duration}} min · practise again"
   },
@@ -2106,12 +2106,12 @@
   },
   "newExercises": {
     "vagusReset": {
-      "summary": "A short body-based sequence that signals safety to your nervous system: slow out-breaths, humming, looking around the room and a gentle neck stretch.",
+      "summary": "Slow out-breaths, humming, looking around and a gentle neck stretch to help your body feel safe.",
       "howTo": [
-        "Breathe in through your nose, then take a second small sip of air, then breathe out slowly through your mouth. Repeat three times.",
+        "Breathe in through your nose, take one more small sip of air, then breathe out slowly. Three times.",
         "Hum a low, steady note for one long out-breath. Feel the buzz in your chest and throat.",
-        "Slowly turn your head and let your eyes rest on five things around you. Notice that you are here, now.",
-        "Lace your fingers behind your head and look to one side with your eyes only for 30 seconds, then the other side."
+        "Slowly turn your head and rest your eyes on five things around you.",
+        "Lace your fingers behind your head. Look to one side with your eyes only for 30 seconds, then the other."
       ],
       "fields": {
         "before": {
@@ -2147,7 +2147,7 @@
       }
     },
     "taskDeescalator": {
-      "summary": "When a task feels too big to start, shrink it until the first step takes two minutes or less. Helpful for ADHD, low mood and overwhelm.",
+      "summary": "Shrink a task until the first step takes two minutes or less.",
       "howTo": [
         "Name the task you keep avoiding.",
         "Notice what makes it feel hard to start.",
