@@ -917,21 +917,21 @@
     "done": "Pause and notice how you are feeling, without needing your heart to be slower."
   },
   "restless": {
-    "headingPlain": "You can't sit still.",
-    "headingEmphasis": "Let's give that energy somewhere to go.",
+    "headingPlain": "Can't sit still?",
+    "headingEmphasis": "Let's use that energy.",
     "subtitle": "Move first, then choose one small thing to do.",
     "howItWorks": "Restlessness is energy with nowhere to go. A little deliberate movement uses some of it up, and naming one next step gives the rest a direction.",
-    "step1Label": "Shake out your hands and arms",
-    "step1Body": "Move your hands or arms gently for about twenty seconds, if comfortable. Smaller seated movements are also fine.",
+    "step1Label": "Shake out your hands",
+    "step1Body": "Shake your hands and arms for twenty seconds. Small movements are fine.",
     "step2Label": "Push against a wall",
-    "step2Body": "If comfortable, press your palms gently into a wall for ten seconds, then release. Repeat up to three times. Avoid strain or pain; a gentle seated stretch is another option.",
+    "step2Body": "Press your palms into a wall for ten seconds, then let go. Up to three times. No pain.",
     "step3Label": "Take ten slow steps",
-    "step3Body": "If walking suits you, take ten slow steps and notice the contact with the floor. Otherwise notice your feet or gently move your toes.",
-    "step4Label": "Pick one small thing to do next",
-    "step4Body": "Something you can start in the next five minutes. Keep it small.",
+    "step3Body": "Feel each foot touch the floor. Or just wiggle your toes.",
+    "step4Label": "Pick one small next step",
+    "step4Body": "Something you can start in five minutes.",
     "step4Placeholder": "Next, I'll…",
     "finish": "I'm ready",
-    "done": "Notice whether movement helped, or whether rest or support would suit you better."
+    "done": "Did moving help? If not, rest or reach out."
   },
   "self_doubt": {
     "headingPlain": "You're doubting yourself.",
