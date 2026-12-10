@@ -591,17 +591,17 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
           <>
             {activeOpen.some((r) => r.direction === 'received') && (
               <section className="space-y-3" aria-labelledby="requests-waiting">
-                <h3 id="requests-waiting" className="px-1 text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                <h2 id="requests-waiting" className="px-1 text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                   {t('sessionRequestsCard.waitingForYou', 'Waiting for you')}
-                </h3>
+                </h2>
                 <div className="space-y-3">{activeOpen.filter((r) => r.direction === 'received').map(renderRow)}</div>
               </section>
             )}
             {activeOpen.some((r) => r.direction === 'sent') && (
               <section className="space-y-3" aria-labelledby="requests-sent">
-                <h3 id="requests-sent" className="px-1 text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                <h2 id="requests-sent" className="px-1 text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                   {requestTab === 'connection' ? t('sessionRequestsCard.youInvited', 'You invited') : t('sessionRequestsCard.youOffered', 'Times you offered')}
-                </h3>
+                </h2>
                 <div className="space-y-3">{activeOpen.filter((r) => r.direction === 'sent').map(renderRow)}</div>
               </section>
             )}

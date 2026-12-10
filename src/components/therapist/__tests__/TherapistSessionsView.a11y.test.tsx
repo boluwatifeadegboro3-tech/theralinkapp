@@ -4,9 +4,6 @@ import { render, screen, fireEvent, waitFor } from "@/test/test-utils";
 
 const mockUser = vi.hoisted(() => ({ id: "therapist-1" }));
 vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser }) }));
-vi.mock("@/components/communication", () => ({
-  VideoSessionCard: ({ session }: any) => <div data-testid="video-session-card">{session.id}</div>,
-}));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     from: (table: string) => {
@@ -60,8 +57,8 @@ describe("TherapistSessionsView accessibility", () => {
     const { container } = render(
       <TherapistSessionsView activeClients={clients} onNavigate={vi.fn()} onOpenSessionNotes={vi.fn()} />,
     );
-    await waitFor(() => expect(screen.getByTestId("video-session-card")).toBeInTheDocument());
-    fireEvent.click(screen.getByRole("button", { name: /past/i }));
+    await waitFor(() => expect(screen.getByRole("tab", { name: /past/i })).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("tab", { name: /past/i }));
     expect(await screen.findByRole("button", { name: /mark complete/i })).toBeInTheDocument();
 
     const results = await axe(container);
