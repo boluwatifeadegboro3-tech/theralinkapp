@@ -1129,6 +1129,190 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
   },
   ...DEEP_GUIDES,
   ...WELLBEING_MAP_GUIDES,
+  {
+    id: 'social-anxiety',
+    category: 'anxiety',
+    title: 'When other people make you anxious',
+    summary: 'Why social situations can feel so exposing, and small steps that help confidence grow.',
+    minutes: 5,
+    sections: [
+      { heading: 'More than shyness', body: 'Social anxiety is a strong fear of being judged, embarrassed or found lacking by other people. It can make meetings, phone calls, parties or even ordering food feel like a test you might fail.' },
+      { heading: 'Turning attention inwards', body: 'When anxious, attention swings inwards to how you look and sound: "My face is red", "I sound stupid". That self-focus makes you feel more conspicuous and leaves less attention for the conversation itself.' },
+      { heading: 'The safety behaviours trap', body: 'Rehearsing sentences, avoiding eye contact or staying quiet feel protective, but they stop you finding out that people are usually less critical than you fear, and they can make you seem distant.' },
+      { heading: 'Small experiments', body: 'Pick one situation and try it with one safety behaviour dropped. Put your attention on the other person and what they are saying. Afterwards, note what actually happened, not what you feared.' },
+    ],
+    tryIt: { label: 'Try social confidence practice', to: '/tools?tool=social-confidence' },
+    references: [
+      'Clark, D. M. & Wells, A. (1995). A cognitive model of social phobia. In R. Heimberg et al. (Eds.), Social Phobia: Diagnosis, Assessment, and Treatment. Guilford Press.',
+      'National Institute for Health and Care Excellence (2013). Social anxiety disorder: recognition, assessment and treatment (CG159).',
+    ],
+  },
+  {
+    id: 'health-anxiety',
+    category: 'anxiety',
+    title: 'When worry fixes on your health',
+    summary: 'How checking and searching can keep health worries going, and gentler ways to respond.',
+    minutes: 5,
+    sections: [
+      { heading: 'Ordinary sensations, frightening meanings', body: 'Everyone has aches, twinges and odd feelings. With health anxiety, these are quickly read as signs of serious illness, and the worry can take up hours of the day.' },
+      { heading: 'Why reassurance stops working', body: 'Checking your body, searching symptoms online or asking for reassurance brings brief relief, then the doubt returns, often stronger. The relief teaches the brain to keep checking.' },
+      { heading: 'Try a different response', body: 'Notice the urge to check, and delay it, first by ten minutes, then longer. Write the worry down for a set worry time. Limit symptom searching to one trusted source.' },
+      { heading: 'Stay connected to real care', body: 'Keep regular check-ups with one doctor you trust and agree a plan together. Get new, severe or persistent symptoms checked promptly. Health anxiety responds well to CBT.' },
+    ],
+    tryIt: { label: 'Set up worry time', to: '/tools?tool=worry-time' },
+    references: [
+      'Salkovskis, P. M. & Warwick, H. M. C. (1986). Morbid preoccupations, health anxiety and reassurance. Behaviour Research and Therapy, 24(5), 597 to 602.',
+      'Tyrer, P. et al. (2014). Clinical and cost-effectiveness of cognitive behaviour therapy for health anxiety in medical patients. The Lancet, 383(9913), 219 to 225.',
+    ],
+  },
+  {
+    id: 'rumination',
+    category: 'thinking',
+    title: 'Going over and over things',
+    summary: 'Why replaying the past rarely brings answers, and how to step out of the loop.',
+    minutes: 4,
+    sections: [
+      { heading: 'Thinking that goes in circles', body: 'Rumination is going over the same thoughts again and again: why did this happen, what is wrong with me, what if I had acted differently. It feels like problem-solving, but it rarely reaches an answer.' },
+      { heading: 'Why it pulls you down', body: 'Research links rumination with low mood and anxiety lasting longer. The more time spent in the loop, the heavier things tend to feel, and the harder it is to act.' },
+      { heading: 'Ask a better question', body: 'Swap "why" questions for "how" questions: not "why do I always mess up?" but "how could I handle this next time?". "How" questions point towards something you can do.' },
+      { heading: 'Shift your attention', body: 'When you notice the loop, name it: "I am ruminating". Then move your attention to something absorbing, such as a task, a conversation or your senses. You are not ignoring the problem, just stepping off the circle.' },
+    ],
+    tryIt: { label: 'Try leaves on a stream', to: '/tools?tool=leaves-stream' },
+    references: [
+      'Nolen-Hoeksema, S., Wisco, B. E. & Lyubomirsky, S. (2008). Rethinking rumination. Perspectives on Psychological Science, 3(5), 400 to 424.',
+      'Watkins, E. R. (2016). Rumination-Focused Cognitive-Behavioral Therapy for Depression. Guilford Press.',
+    ],
+  },
+  {
+    id: 'noticing-the-good',
+    category: 'mood',
+    title: 'Noticing what goes well',
+    summary: 'How small daily habits of noticing and savouring can gently lift your mood over time.',
+    minutes: 4,
+    sections: [
+      { heading: 'The brain leans towards the negative', body: 'Bad moments tend to stick more than good ones. That bias kept our ancestors safe, but it means pleasant moments can pass by without registering.' },
+      { heading: 'Three good things', body: 'Each evening, write down three things that went well and why they happened. Studies suggest doing this for a week can lift mood for some time afterwards.' },
+      { heading: 'Savouring', body: 'When something pleasant happens, pause and stay with it for a few breaths. Notice what you can see, hear and feel. Telling someone about it later helps it last.' },
+      { heading: 'Not forced positivity', body: 'This is not about pretending things are fine. Hard feelings still count. It is about making sure the good moments also get noticed.' },
+    ],
+    tryIt: { label: 'Build your joy menu', to: '/tools?tool=joy-menu' },
+    references: [
+      'Seligman, M. E. P., Steen, T. A., Park, N. & Peterson, C. (2005). Positive psychology progress: empirical validation of interventions. American Psychologist, 60(5), 410 to 421.',
+      'Bryant, F. B. & Veroff, J. (2007). Savoring: A New Model of Positive Experience. Lawrence Erlbaum.',
+    ],
+  },
+  {
+    id: 'asking-for-what-you-need',
+    category: 'relationships',
+    subtopic: 'Conflict and communication',
+    title: 'Asking for what you need',
+    summary: 'A clear, kind way to make a request or say no without starting a fight.',
+    minutes: 4,
+    sections: [
+      { heading: 'Why it feels hard', body: 'Many people stay quiet to avoid conflict or seeming demanding. But unspoken needs often turn into resentment, and other people cannot respond to what they do not know.' },
+      { heading: 'A simple structure', body: 'Describe the situation in plain facts. Say how you feel about it. Ask clearly for what you want. Say why it helps. For example: "When plans change last minute, I feel stressed. Could you tell me a day before? Then I can still make it work."' },
+      { heading: 'Stay steady', body: 'Keep your voice calm and your request short. If the other person changes the subject, gently repeat your request. Be open to a middle ground.' },
+      { heading: 'Saying no counts too', body: 'The same structure works for saying no. A short, kind no protects your time and energy, and it makes your yes mean more.' },
+    ],
+    tryIt: { label: 'Use communication templates', to: '/tools?tool=communication-templates' },
+    references: [
+      'Linehan, M. M. (2015). DBT Skills Training Manual (2nd ed.). Guilford Press.',
+      'Alberti, R. & Emmons, M. (2017). Your Perfect Right: Assertiveness and Equality in Your Life and Relationships (10th ed.). New Harbinger.',
+    ],
+  },
+  {
+    id: 'shame',
+    category: 'self-compassion',
+    title: 'Shame, and how to loosen it',
+    summary: 'The difference between guilt and shame, and why kindness works better than punishment.',
+    minutes: 5,
+    sections: [
+      { heading: 'Guilt and shame are different', body: 'Guilt says "I did something bad". Shame says "I am bad". Guilt can help you put things right. Shame tends to make people hide, withdraw or attack themselves.' },
+      { heading: 'Why shame grows in silence', body: 'Shame feeds on secrecy and the sense that you are uniquely flawed. Hiding it can make it feel bigger and more true.' },
+      { heading: 'Common humanity', body: 'Remind yourself that mistakes and struggles are part of being human, not proof that something is wrong with you. Many people feel exactly this way, even if they do not say so.' },
+      { heading: 'Speak to yourself as you would to a friend', body: 'Notice the harsh voice and try answering it in the tone you would use with someone you care about. If it feels safe, sharing what you feel with someone you trust can take much of shame\'s power away.' },
+    ],
+    tryIt: { label: 'Open self-soothing', to: '/tools?tool=self-soothing' },
+    references: [
+      'Tangney, J. P. & Dearing, R. L. (2002). Shame and Guilt. Guilford Press.',
+      'Gilbert, P. (2010). Compassion Focused Therapy: Distinctive Features. Routledge.',
+      'Neff, K. D. (2003). Self-compassion: an alternative conceptualization of a healthy attitude toward oneself. Self and Identity, 2(2), 85 to 101.',
+    ],
+  },
+  {
+    id: 'imposter-feelings',
+    category: 'work-and-money',
+    subtopic: 'Work and study stress',
+    title: 'Feeling like a fraud',
+    summary: 'Why capable people often feel they will be found out, and how to answer that voice.',
+    minutes: 4,
+    sections: [
+      { heading: 'Very common, rarely said', body: 'Imposter feelings are the sense that you are not as capable as others think, and that your success is down to luck. They are common in new roles, study and high-pressure jobs.' },
+      { heading: 'The cycle', body: 'A new task brings anxiety, which leads to over-preparing or putting things off. When it goes well, the success is put down to effort or luck, not ability, so the next task feels just as risky.' },
+      { heading: 'Look at the evidence', body: 'Keep a short record of things you did well and the feedback you received. When the fraud feeling appears, read it back. Feelings are real, but they are not facts.' },
+      { heading: 'Talk about it', body: 'Saying it out loud to a trusted colleague or friend often reveals they feel the same. Asking for help is part of doing a job well, not proof you cannot do it.' },
+    ],
+    tryIt: { label: 'Examine the belief', to: '/tools?tool=belief-examination' },
+    references: [
+      'Clance, P. R. & Imes, S. A. (1978). The imposter phenomenon in high achieving women. Psychotherapy: Theory, Research and Practice, 15(3), 241 to 247.',
+      'Bravata, D. M. et al. (2020). Prevalence, predictors, and treatment of impostor syndrome: a systematic review. Journal of General Internal Medicine, 35(4), 1252 to 1275.',
+    ],
+  },
+  {
+    id: 'caring-for-someone',
+    category: 'burnout',
+    title: 'Looking after yourself while caring for someone',
+    summary: 'Caring for a loved one is demanding. Small ways to protect your own wellbeing.',
+    minutes: 5,
+    sections: [
+      { heading: 'Care takes a lot', body: 'Looking after a partner, parent, child or friend who is unwell can bring love and meaning, but also exhaustion, worry, guilt and isolation. Many carers do not see themselves as carers at all.' },
+      { heading: 'Mixed feelings are normal', body: 'Frustration, resentment or sadness alongside love does not make you a bad person. These feelings are a sign of strain, not of not caring.' },
+      { heading: 'Protect small pockets of rest', body: 'Look for short breaks you can rely on, even ten minutes. Accept specific offers of help and say what would help most. Keep one thing that is just for you.' },
+      { heading: 'You do not have to do it alone', body: 'Talk to your doctor about how caring is affecting you, and look into local carer support, which may include breaks and practical help. Looking after yourself helps you keep caring.' },
+    ],
+    tryIt: { label: 'Do an energy audit', to: '/tools?tool=energy-audit' },
+    references: [
+      'Pinquart, M. & Sörensen, S. (2003). Differences between caregivers and noncaregivers in psychological health and physical health: a meta-analysis. Psychology and Aging, 18(2), 250 to 267.',
+      'National Institute for Health and Care Excellence (2020). Supporting adult carers (NG150).',
+    ],
+  },
+  {
+    id: 'living-with-uncertainty',
+    category: 'acceptance',
+    title: 'Living with uncertainty',
+    summary: 'Why not knowing feels so hard, and how to make room for it instead of fighting it.',
+    minutes: 4,
+    sections: [
+      { heading: 'Not knowing is uncomfortable', body: 'Waiting for results, decisions or news can feel harder than the bad outcome itself. Some people find uncertainty especially hard to bear, which fuels worry.' },
+      { heading: 'Searching for certainty', body: 'Checking, asking for reassurance and planning for every possibility are attempts to remove uncertainty. They rarely succeed, because most of life cannot be known in advance.' },
+      { heading: 'Practise small doses', body: 'Try small experiments with not knowing: send a message without rereading it, try a new place without researching it first. Notice that you cope with the uncertainty that follows.' },
+      { heading: 'Focus on what you can do now', body: 'Ask: what is in my control today? Do that one thing, then bring your attention back to the present moment. You can care about the future without needing to know it.' },
+    ],
+    tryIt: { label: 'Use the worry tree', to: '/tools?tool=worry-tree' },
+    references: [
+      'Dugas, M. J. & Robichaud, M. (2007). Cognitive-Behavioral Treatment for Generalized Anxiety Disorder: From Science to Practice. Routledge.',
+      'Carleton, R. N. (2016). Into the unknown: a review and synthesis of contemporary models involving uncertainty. Journal of Anxiety Disorders, 39, 30 to 43.',
+    ],
+  },
+  {
+    id: 'comparison-online',
+    category: 'self-esteem',
+    alsoIn: [{ category: 'pressure-and-overload', subtopic: 'Comparison and feeling behind' }],
+    title: 'Comparing yourself online',
+    summary: 'Why scrolling can leave you feeling worse, and how to use it more on your own terms.',
+    minutes: 4,
+    sections: [
+      { heading: 'Everyone else\'s highlights', body: 'Social media mostly shows the best moments of other people\'s lives. Comparing your ordinary days with their highlights makes it easy to feel behind.' },
+      { heading: 'Notice how you feel', body: 'After scrolling, check in: do you feel connected, inspired or worse? Research suggests passive scrolling is more linked with low mood than actively chatting with people.' },
+      { heading: 'Curate your feed', body: 'Mute or unfollow accounts that reliably leave you feeling bad. Follow ones that make you laugh, learn or feel more like yourself.' },
+      { heading: 'Set gentle limits', body: 'Try phone-free times, such as the first hour of the day or meals. Replace a scroll with something that fills you up, even for a few minutes.' },
+    ],
+    tryIt: { label: 'Challenge the thought', to: '/tools?tool=thought-challenge' },
+    references: [
+      'Verduyn, P. et al. (2015). Passive Facebook usage undermines affective well-being. Journal of Experimental Psychology: General, 144(2), 480 to 488.',
+      'Hunt, M. G., Marx, R., Lipson, C. & Young, J. (2018). No more FOMO: limiting social media decreases loneliness and depression. Journal of Social and Clinical Psychology, 37(10), 751 to 768.',
+    ],
+  },
 ];
 
 /**
@@ -1196,9 +1380,16 @@ for (const guide of LIBRARY_GUIDES) {
  * the two links can never point at different things.
  */
 const TOOL_ID_TO_GUIDE = new Map<string, LibraryGuide>();
+// Short reads added later link to existing exercises; they never take over an
+// exercise's "related read", which stays with the guide written for it.
+const LATER_SHORT_READS = new Set([
+  'social-anxiety', 'health-anxiety', 'rumination', 'noticing-the-good', 'asking-for-what-you-need',
+  'shame', 'imposter-feelings', 'caring-for-someone', 'living-with-uncertainty', 'comparison-online',
+]);
 for (const guide of LIBRARY_GUIDES) {
   const match = guide.tryIt?.to.match(/[?&]tool=([a-z-]+)/);
-  if (match && (!DEEP_GUIDES.includes(guide) || !TOOL_ID_TO_GUIDE.has(match[1]))) TOOL_ID_TO_GUIDE.set(match[1], guide);
+  const yields = DEEP_GUIDES.includes(guide) || LATER_SHORT_READS.has(guide.id);
+  if (match && (!yields || !TOOL_ID_TO_GUIDE.has(match[1]))) TOOL_ID_TO_GUIDE.set(match[1], guide);
 }
 // TIPP's guide links to the standalone /tools/tipp route rather than
 // AllToolsHub's ?tool= query form, so it doesn't match the pattern above.
