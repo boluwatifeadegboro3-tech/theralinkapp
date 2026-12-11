@@ -1787,7 +1787,8 @@
     "getStarted": "Get Started",
     "pro": "Pro",
     "proDesc": "No client limits",
-    "bestValue": "Best Value"
+    "bestValue": "Best Value",
+    "pilotUntil": "Free as part of the Theralink pilot until {{date}}. You will not be charged."
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "Client Limit Reached",
