@@ -55,10 +55,6 @@ interface Props {
   onDeleted?: (id: string) => void;
 }
 
-const MOOD_EMOJIS: Record<number, string> = {
-  1: '😢', 2: '😞', 3: '😔', 4: '😐', 5: '🙂',
-  6: '😊', 7: '😄', 8: '😁', 9: '🤩', 10: '🥳',
-};
 
 function bodyZoneLabels(t: TFunction): Record<string, string> {
   return {
@@ -124,7 +120,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
               <DialogHeader className="space-y-1">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="text-3xl leading-none">{typeof entry.mood_int === 'number' ? MOOD_EMOJIS[entry.mood_int] ?? '🙂' : '◦'}</span>
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 font-display text-lg text-primary" aria-hidden="true">{typeof entry.mood_int === 'number' ? entry.mood_int : '◦'}</span>
                     <div className="min-w-0">
                       <DialogTitle
                         className="text-xl font-semibold tracking-tight"
@@ -264,7 +260,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
         <DialogContent className="max-w-lg">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-base font-medium">
-              <span className="text-2xl leading-none">{typeof entry.mood_int === 'number' ? MOOD_EMOJIS[entry.mood_int] ?? '🙂' : '◦'}</span>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 font-display text-base text-primary" aria-hidden="true">{typeof entry.mood_int === 'number' ? entry.mood_int : '◦'}</span>
               <span>{format(date, 'EEEE, MMMM d, yyyy')}</span>
             </DialogTitle>
             <DialogDescription>{format(date, 'h:mm a')}</DialogDescription>

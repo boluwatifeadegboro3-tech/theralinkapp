@@ -4,7 +4,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Plus, Sprout } from 'lucide-react';
+import { Plus, ShieldCheck, Sprout } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -493,7 +493,7 @@ export default function Circles() {
           <Card className="mb-6 border-border/50 bg-accent/30">
             <CardContent className="py-3 flex items-center gap-3">
               <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                <span className="text-base">🛡</span>
+                <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" />
               </div>
               <p className="text-xs text-muted-foreground">
                 {t('circlesPage.explainer')}

@@ -98,7 +98,7 @@ serve(async (req) => {
           body: JSON.stringify({
             from: "Theralink <info@theralinkapp.me>",
             to: [user.email],
-            subject: `Hey ${name}. we've been thinking about you 🌿`,
+            subject: `Hey ${name}. we've been thinking about you`,
             html: `
 <!DOCTYPE html>
 <html lang="en">
@@ -131,7 +131,7 @@ serve(async (req) => {
                 <tr>
                   <td style="padding-bottom:20px;">
                     <h1 style="margin:0;font-size:22px;font-weight:700;color:#1a1a2e;line-height:1.3;">
-                      Hey ${name}, we've been thinking about you 💜
+                      Hey ${name}, we've been thinking about you
                     </h1>
                   </td>
                 </tr>
@@ -164,21 +164,21 @@ serve(async (req) => {
                       <tr>
                         <td style="padding-bottom:8px;">
                           <p style="margin:0;font-size:14px;color:#4a4a6a;line-height:1.6;">
-                            🌡️ <strong>Mood check-in</strong>. track how you're feeling today
+                            <strong>Mood check-in</strong>. track how you're feeling today
                           </p>
                         </td>
                       </tr>
                       <tr>
                         <td style="padding-bottom:8px;">
                           <p style="margin:0;font-size:14px;color:#4a4a6a;line-height:1.6;">
-                            💬 <strong>Thera chat</strong>. talk through what's on your mind
+                            <strong>Thera chat</strong>. talk through what's on your mind
                           </p>
                         </td>
                       </tr>
                       <tr>
                         <td>
                           <p style="margin:0;font-size:14px;color:#4a4a6a;line-height:1.6;">
-                            📚 <strong>Guided tracks</strong>. structured support at your own pace
+                            <strong>Guided tracks</strong>. structured support at your own pace
                           </p>
                         </td>
                       </tr>
@@ -200,7 +200,7 @@ serve(async (req) => {
                 <tr>
                   <td>
                     <p style="margin:0;font-size:14px;line-height:1.7;color:#888;text-align:center;">
-                      You deserve to feel good. We'll be here whenever you need us. 🌿
+                      You deserve to feel good. We'll be here whenever you need us.
                     </p>
                   </td>
                 </tr>

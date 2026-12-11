@@ -13,7 +13,6 @@ import { useToast } from '@/hooks/use-toast';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 const SENSES = ['sight', 'sound', 'touch', 'taste', 'smell'] as const;
-const SENSE_EMOJIS: Record<string, string> = { sight: '👁️', sound: '🎵', touch: '🤚', taste: '👅', smell: '👃' };
 
 type Kit = Record<string, string[]>;
 
@@ -95,7 +94,7 @@ export function SelfSoothingKit() {
             return (
               <div key={key} className="space-y-2">
                 <p className="text-sm font-semibold text-foreground flex items-center gap-1.5">
-                  <span>{SENSE_EMOJIS[key]}</span> {label}
+                  {label}
                 </p>
                 <div className="space-y-1">
                   {(kit[key] || []).map((item, i) => (

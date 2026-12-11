@@ -214,7 +214,7 @@ serve(async (req) => {
           const result = await sendPushNotification(
             { endpoint: sub.endpoint, p256dh: sub.p256dh, auth: sub.auth },
             {
-              title: "🔵 Circle Session Today",
+              title: "Circle Session Today",
               body: `Your circle "${circle.title}" meets today${timeStr}.`,
               icon: "/favicon.ico",
               tag: `circle-session-${circle.id}`,

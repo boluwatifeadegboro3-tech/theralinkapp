@@ -22,7 +22,7 @@ function countryFlag(value: string): string {
   const code = /^[a-z]{2}$/.test(key)
     ? key.toUpperCase()
     : COUNTRY_ALIASES[key] ?? ALL_COUNTRIES.find((c) => c.name.toLowerCase() === key)?.code;
-  if (!code) return '🌍';
+  if (!code) return '';
   return String.fromCodePoint(...code.split('').map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
 }
 
@@ -223,7 +223,7 @@ export default function GetHelp() {
                     className="group rounded-2xl border border-border bg-card open:shadow-sm"
                   >
                     <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-2xl">
-                      <span className="text-2xl leading-none" aria-hidden="true">{countryFlag(country)}</span>
+                      {countryFlag(country) && <span className="text-2xl leading-none" aria-hidden="true">{countryFlag(country)}</span>}
                       <span className="flex-1 text-sm font-semibold text-foreground">{country}</span>
                       <span className="text-xs text-muted-foreground">{countryResources.length}</span>
                     </summary>

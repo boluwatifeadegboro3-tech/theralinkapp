@@ -23,10 +23,10 @@ const EarlyAccessWelcomeEmail = ({
 }: EarlyAccessWelcomeProps) => (
   <Html lang="en" dir="ltr">
     <Head />
-    <Preview>You're on the {SITE_NAME} early-access list 🌿</Preview>
+    <Preview>You're on the {SITE_NAME} early-access list</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Heading style={h1}>You're on the list 🌿</Heading>
+        <Heading style={h1}>You're on the list</Heading>
         <Text style={text}>
           Thanks for joining the {SITE_NAME} early-access list. We're building
           the operating system for modern mental healthcare. and your interest
@@ -52,7 +52,7 @@ const EarlyAccessWelcomeEmail = ({
 
 export const template = {
   component: EarlyAccessWelcomeEmail,
-  subject: "You're on the Theralink early-access list 🌿",
+  subject: "You're on the Theralink early-access list",
   displayName: 'Early access welcome',
   previewData: {
     url: 'https://theralinkapp.me/become-therapist',

@@ -207,7 +207,7 @@ serve(async (req) => {
           const result = await sendPushNotification(
             { endpoint: sub.endpoint, p256dh: sub.p256dh, auth: sub.auth },
             {
-              title: "📋 Time for Your Check-In",
+              title: "Time for Your Check-In",
               body: "Time for your bi-weekly check-in. Track your progress.",
               icon: "/favicon.ico",
               tag: "assessment-reminder",

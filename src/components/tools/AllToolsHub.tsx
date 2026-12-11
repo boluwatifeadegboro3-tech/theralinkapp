@@ -409,7 +409,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
         <div className="mb-4">
           <div className="flex items-center gap-2">
             <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
-              <span>{activeSection.emoji}</span> {activeSection.label}
+              {activeSection.label}
             </h3>
             <FeatureInfo info={activeSection.info} />
           </div>

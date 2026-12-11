@@ -200,7 +200,7 @@ Deno.serve(async (req) => {
       if (!subscriptions || subscriptions.length === 0) continue;
 
       const payload = JSON.stringify({
-        title: '🟢 Session Starting Soon',
+        title: 'Session Starting Soon',
         body: `Your circle "${circle.title}" begins in 30 minutes.`,
         url: '/circles',
       });

@@ -69,7 +69,7 @@ serve(async (req) => {
 </head>
 <body>
   <div class="card">
-    <div class="icon">${success ? "✓" : "⚠️"}</div>
+    <div class="icon">${success ? "✓" : "!"}</div>
     <h1>${title}</h1>
     <p>${message}</p>
     <a href="https://theralinkapp.lovable.app">Go to Theralink</a>

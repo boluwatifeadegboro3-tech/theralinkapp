@@ -2,27 +2,27 @@
 // Used in every therapist-facing surface so tag pills read like
 // human intent, not internal keys. Labels themselves live under
 // common:feelingTags.tags in every locale — this map only tracks which
-// ids are known and their (non-translatable) emoji.
+// ids are known.
 import type { TFunction } from 'i18next';
 
-const KNOWN: Record<string, { emoji?: string }> = {
-  calm_my_body: { emoji: '🌿' },
-  calm_body: { emoji: '🌿' },
-  make_sense: { emoji: '🧠' },
-  be_heard: { emoji: '💬' },
-  overwhelmed: { emoji: '😰' },
-  relationships: { emoji: '❤️' },
-  self_worth: { emoji: '🌱' },
-  work: { emoji: '💼' },
-  sleep: { emoji: '😴' },
-  anxious: { emoji: '🌀' },
-  anger: { emoji: '🔥' },
-  grief: { emoji: '🕊️' },
-  hopeful: { emoji: '🌅' },
-  grateful: { emoji: '🙏' },
-  lonely: { emoji: '🌙' },
-  numb: { emoji: '🌫️' },
-  evening_ritual: { emoji: '🌆' },
+const KNOWN: Record<string, Record<string, never>> = {
+  calm_my_body: {},
+  calm_body: {},
+  make_sense: {},
+  be_heard: {},
+  overwhelmed: {},
+  relationships: {},
+  self_worth: {},
+  work: {},
+  sleep: {},
+  anxious: {},
+  anger: {},
+  grief: {},
+  hopeful: {},
+  grateful: {},
+  lonely: {},
+  numb: {},
+  evening_ritual: {},
   // Body-scan zones (src/pages/check-in-flow/constants.ts) — without these,
   // the generic snake_case fallback below mangles e.g. throat_chest into
   // "Throat chest" instead of the zone's real label, "Throat / chest".
@@ -50,8 +50,7 @@ export function formatFeelingTagWithEmoji(t: TFunction, tag: string): string {
   if (!tag) return '';
   const known = KNOWN[tag];
   if (!known) return fallbackLabel(tag);
-  const label = t(`common:feelingTags.tags.${tag}`);
-  return `${known.emoji ? known.emoji + ' ' : ''}${label}`;
+  return t(`common:feelingTags.tags.${tag}`);
 }
 
 /**

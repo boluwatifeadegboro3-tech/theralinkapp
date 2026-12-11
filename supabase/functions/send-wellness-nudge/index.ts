@@ -20,21 +20,21 @@ const NUDGE_CONFIG: Record<string, {
 }> = {
   morning: {
     prefColumn: "morning_stabilization_enabled",
-    title: "🌅 Morning Stabilization",
+    title: "Morning Stabilization",
     body: "Before today gets loud. take 60 seconds to stabilize.",
     url: "/emergency-calm?start=breathing",
     tag: "wellness-morning",
   },
   midday: {
     prefColumn: "midday_reset_enabled",
-    title: "☀️ Midday Reset",
+    title: "Midday Reset",
     body: "Quick reset before the afternoon takes over.",
     url: "/emergency-calm?start=breathing",
     tag: "wellness-midday",
   },
   night: {
     prefColumn: "night_intercept_enabled",
-    title: "🌙 Night Spiral Intercept",
+    title: "Night Spiral Intercept",
     body: "Before your thoughts start looping. stabilize.",
     url: "/emergency-calm?start=grounding",
     tag: "wellness-night",

@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { haptics } from '@/utils/haptics';
-import { SITUATION_ORDER, SITUATION_EMOJI, type SituationType } from './types';
+import { SITUATION_ORDER, SITUATION_ICON, type SituationType } from './types';
 import { useTranslation } from 'react-i18next';
 
 interface SituationalPhaseProps {
@@ -17,7 +17,7 @@ export function SituationalPhase({ onSelect }: SituationalPhaseProps) {
 
   const SITUATIONS = SITUATION_ORDER.map((id) => ({
     id,
-    emoji: SITUATION_EMOJI[id],
+    Icon: SITUATION_ICON[id],
     label: t(`situations.${id}.label`),
   }));
 
@@ -99,7 +99,7 @@ export function SituationalPhase({ onSelect }: SituationalPhaseProps) {
                       : ''
                   }`}
                 >
-                  <span className="mr-3 text-lg">{situation.emoji}</span>
+                  <situation.Icon className="mr-3 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
                   <div className="flex flex-col items-start">
                     <span className="text-sm">{situation.label}</span>
                     {situation.id === 'custom' && (

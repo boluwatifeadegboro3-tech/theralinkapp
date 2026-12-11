@@ -22,11 +22,11 @@ const INK = 'hsl(var(--ink))';
 const INK_SOFT = 'hsl(var(--ink-soft))';
 
 const FACES = [
-  { emoji: '😞', key: 'rough', mood: 2, dot: 'hsl(var(--rust) / 0.55)' },
-  { emoji: '🙁', key: 'low', mood: 4, dot: 'hsl(var(--rust) / 0.28)' },
-  { emoji: '😐', key: 'okay', mood: 6, dot: 'hsl(var(--gold) / 0.45)' },
-  { emoji: '🙂', key: 'good', mood: 8, dot: 'hsl(var(--sage-soft) / 0.7)' },
-  { emoji: '😄', key: 'great', mood: 10, dot: 'hsl(var(--sage) / 0.85)' },
+  { key: 'rough', mood: 2, dot: 'hsl(var(--rust) / 0.55)' },
+  { key: 'low', mood: 4, dot: 'hsl(var(--rust) / 0.28)' },
+  { key: 'okay', mood: 6, dot: 'hsl(var(--gold) / 0.45)' },
+  { key: 'good', mood: 8, dot: 'hsl(var(--sage-soft) / 0.7)' },
+  { key: 'great', mood: 10, dot: 'hsl(var(--sage) / 0.85)' },
 ];
 
 // Canonical (English) topic values. These are stored, compared and persisted

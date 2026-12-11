@@ -1,6 +1,6 @@
 import { useEffect, useState, createContext, useContext, useCallback, useMemo, ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { X } from 'lucide-react';
+import { Leaf, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -104,7 +104,7 @@ export function TheraMomentProvider({ children }: { children: ReactNode }) {
             <div className="relative rounded-2xl bg-card border border-border shadow-lg px-5 py-4 flex items-start gap-3">
               {/* Thera avatar dot */}
               <div className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center shrink-0 mt-0.5">
-                <span className="text-base leading-none">🌿</span>
+                <Leaf className="h-4 w-4 text-primary" aria-hidden="true" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-semibold text-primary mb-0.5">Thera</p>

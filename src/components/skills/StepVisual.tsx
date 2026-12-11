@@ -1,5 +1,6 @@
 import type React from "react";
 import { motion, useReducedMotion } from 'framer-motion';
+import { CalendarDays, Cloud, Coffee, Ear, Eye, Flower2, Footprints, Grab, Hand, Heart, MessageCircle, Music, PenLine, Snowflake, Sunrise, type LucideIcon } from 'lucide-react';
 
 type Kind =
   | 'breathe-in' | 'breathe-out' | 'hold' | 'see' | 'touch' | 'hear' | 'smell' | 'taste'
@@ -37,9 +38,9 @@ export function pickVisual(text: string, category?: string): Kind {
   return CATEGORY_DEFAULT[category ?? ''] ?? 'think';
 }
 
-const ICON: Partial<Record<Kind, string>> = {
-  see: '👁️', touch: '🤲', hear: '👂', smell: '👃', taste: '👅', write: '✍️', think: '💭',
-  move: '🚶', heart: '💚', talk: '💬', calendar: '🗓️', cold: '🧊', eyes: '🌅', hum: '🎵',
+const ICON: Partial<Record<Kind, LucideIcon>> = {
+  see: Eye, touch: Hand, hear: Ear, smell: Flower2, taste: Coffee, write: PenLine, think: Cloud,
+  move: Footprints, heart: Heart, talk: MessageCircle, calendar: CalendarDays, cold: Snowflake, eyes: Sunrise, hum: Music,
 };
 
 const CAPTION: Record<Kind, string> = {
@@ -86,10 +87,10 @@ export function StepVisual({ text, category }: { text: string; category?: string
   } else if (kind === 'tense') {
     art = (
       <motion.div
-        className="text-5xl"
+        className="text-primary"
         animate={reduce ? undefined : { scale: [1, 0.8, 0.8, 1.08, 1] }}
         transition={{ duration: 5, ...loop, times: [0, 0.2, 0.5, 0.6, 1] }}
-      >✊</motion.div>
+      ><Grab className="h-12 w-12" strokeWidth={1.5} aria-hidden="true" /></motion.div>
     );
   } else if (kind === 'body') {
     art = (
@@ -99,12 +100,13 @@ export function StepVisual({ text, category }: { text: string; category?: string
       </div>
     );
   } else {
+    const Icon = ICON[kind] ?? Cloud;
     art = (
       <motion.div
-        className="text-5xl"
+        className="text-primary"
         animate={reduce ? undefined : { y: [0, -6, 0], opacity: [0.85, 1, 0.85] }}
         transition={{ duration: 3, ...loop }}
-      >{ICON[kind] ?? '💭'}</motion.div>
+      ><Icon className="h-12 w-12" strokeWidth={1.5} aria-hidden="true" /></motion.div>
     );
   }
 

@@ -32,7 +32,6 @@ export function SafePlaceVisualization() {
 
   const prompts = SENSE_KEYS.map(key => ({
     sense: key,
-    emoji: key === 'see' ? '👁️' : key === 'hear' ? '👂' : key === 'feel' ? '🤚' : '👃',
     label: t(`tools.safePlace.${key}`),
     question: t(`tools.safePlace.${key}Q`),
     placeholder: t(`tools.safePlace.${key}Placeholder`),
@@ -82,7 +81,7 @@ export function SafePlaceVisualization() {
             <div className="space-y-3">
               {prompts.map(p => (
                 <div key={p.sense} className="bg-muted/50 rounded-lg p-3">
-                  <p className="text-xs font-medium text-muted-foreground mb-0.5">{p.emoji} {p.label}</p>
+                  <p className="text-xs font-medium text-muted-foreground mb-0.5">{p.label}</p>
                   <p className="text-sm text-foreground">{savedPlace.senses[p.sense] || '.'}</p>
                 </div>
               ))}
@@ -125,7 +124,6 @@ export function SafePlaceVisualization() {
           {step >= 1 && step <= 4 && currentPrompt && (
             <SoftTransition key={step} className="space-y-4">
               <div className="text-center">
-                <span className="text-2xl">{currentPrompt.emoji}</span>
                 <p className="text-sm font-semibold mt-2">{currentPrompt.question}</p>
                 <p className="text-xs text-muted-foreground">{t('tools.safePlace.stepOf', { step })}</p>
               </div>
@@ -151,7 +149,7 @@ export function SafePlaceVisualization() {
               <div className="space-y-2">
                 {prompts.map(p => (
                   <div key={p.sense} className="bg-muted/50 rounded-lg p-3">
-                    <p className="text-xs font-medium text-muted-foreground">{p.emoji} {p.label}</p>
+                    <p className="text-xs font-medium text-muted-foreground">{p.label}</p>
                     <p className="text-sm text-foreground">{place.senses[p.sense] || '.'}</p>
                   </div>
                 ))}

@@ -203,8 +203,8 @@ export function SessionPrep() {
                   <p className="font-medium text-foreground">
                     {formatDistanceToNow(new Date(h.saved_at), { addSuffix: true })}
                   </p>
-                  {h.bring_to_session && <p>🎯 {h.bring_to_session}</p>}
-                  {h.questions_for_therapist && <p>❓ {h.questions_for_therapist}</p>}
+                  {h.bring_to_session && <p>{h.bring_to_session}</p>}
+                  {h.questions_for_therapist && <p>{h.questions_for_therapist}</p>}
                 </div>
               ))}
             </div>
