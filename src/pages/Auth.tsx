@@ -732,7 +732,7 @@ export default function Auth() {
           </div>
 
           <p className="mt-8 text-sm text-forest-foreground/85">
-            {t('authPage.mentalHealthMatters', 'Your mental health matters here.')}
+            {t('authPage.alwaysWithinReach', 'Mental wellbeing support, always within reach.')}
           </p>
         </main>
       </div>

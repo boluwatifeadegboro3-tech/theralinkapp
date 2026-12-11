@@ -114,7 +114,7 @@ describe("Auth Page", () => {
 
     fireEvent.change(screen.getByPlaceholderText("Enter your email"), { target: { value: "test@example.com" } });
     fireEvent.change(screen.getByLabelText("Password"), { target: { value: "password123" } });
-    fireEvent.click(screen.getByRole("button", { name: "Sign In" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
 
     await waitFor(() => {
       expect(mockSignIn).toHaveBeenCalledWith("test@example.com", "password123");
@@ -125,7 +125,7 @@ describe("Auth Page", () => {
     const signIn = vi.fn();
     mockUseAuth.mockReturnValue({ user: null, profile: null, loading: true, signUp: vi.fn(), signIn, signOut: vi.fn(), refreshProfile: vi.fn() });
     renderAuth({ initialEntries: ["/auth"] });
-    expect(screen.queryByRole('button', { name: 'Sign In' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Sign in' })).not.toBeInTheDocument();
     expect(signIn).not.toHaveBeenCalled();
   });
 
@@ -135,7 +135,7 @@ describe("Auth Page", () => {
     renderAuth({ initialEntries: ["/auth"] });
     fireEvent.change(screen.getByPlaceholderText("Enter your email"), { target: { value: " test@example.com " } });
     fireEvent.change(screen.getByLabelText("Password"), { target: { value: " secret " } });
-    fireEvent.click(screen.getByRole("button", { name: "Sign In" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
     await waitFor(() => expect(signIn).toHaveBeenCalledWith("test@example.com", " secret "));
   });
 
