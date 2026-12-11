@@ -143,7 +143,7 @@
     "continue": "Continue",
     "skip": "Skip",
     "stepOf": "{{total}}개 중 {{current}}번째",
-    "professionalPath": "🌿 전문가 경로를 선택하셨네요. 테라피스트로 설정해 드릴게요",
+    "professionalPath": "전문가 경로를 선택하셨네요. 테라피스트로 설정해 드릴게요",
     "alreadyHaveAccount": "이미 계정이 있으신가요? 로그인",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "이전 단계"
@@ -474,7 +474,7 @@
     "keepEyeOnInbox": "받은 편지함을 확인해 주세요. 결정이 나는 대로 바로 알려드리겠습니다.",
     "continueAsUser": "일반 사용자로 Theralink 계속 이용하기",
     "applicationApproved": "지원서가 승인되었습니다",
-    "welcomeToNetwork": "네트워크에 오신 것을 환영합니다! 🎉",
+    "welcomeToNetwork": "네트워크에 오신 것을 환영합니다!",
     "consoleReady": "치료사 콘솔이 준비되었습니다. 클라이언트를 초대하고, 세션을 준비하고, 진행 상황을 추적해 보세요.",
     "openConsole": "치료사 콘솔 열기",
     "applicationNotApproved": "지원서가 승인되지 않았습니다",

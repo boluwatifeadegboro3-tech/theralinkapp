@@ -86,11 +86,11 @@
     "trySomethingNew": "कुछ नया आज़माएं"
   },
   "welcomeBack": {
-    "titleShort": "वापसी पर स्वागत! 👋",
+    "titleShort": "वापसी पर स्वागत!",
     "bodyShort": "आपको देखकर खुशी हुई।",
-    "titleMedium": "आपको देखकर अच्छा लगा 💚",
+    "titleMedium": "आपको देखकर अच्छा लगा",
     "bodyMedium": "जीवन व्यस्त होता है. कोई निर्णय नहीं।",
-    "titleLong": "हमने आपको याद किया 🌱",
+    "titleLong": "हमने आपको याद किया",
     "bodyLong": "पहला कदम सबसे कठिन होता है. और आपने अभी उठा लिया।",
     "daysSince": "आपके आखिरी चेक-इन के <1>{{days}} दिन</1> हो गए। आज क्या सही लगता है?",
     "quickCheckIn": "त्वरित चेक-इन",
@@ -99,7 +99,7 @@
     "maybeLater": "शायद बाद में"
   },
   "tour": {
-    "welcome": "Theralink में आपका स्वागत है 👋",
+    "welcome": "Theralink में आपका स्वागत है",
     "welcomeBody": "आपका व्यक्तिगत मानसिक स्वास्थ्य साथी।",
     "letsGo": "चलिए शुरू करें",
     "dashboard": "आपका डैशबोर्ड",
@@ -120,7 +120,7 @@
     "closeTour": "टूर बंद करें"
   },
   "gettingStarted": {
-    "welcomeTitle": "Theralink में आपका स्वागत है 👋",
+    "welcomeTitle": "Theralink में आपका स्वागत है",
     "welcomeBody": "सब तैयार! Theralink में आपकी भावनात्मक भलाई के लिए सब कुछ है।",
     "exploreFeatures": "सुविधाएं अन्वेषण करें",
     "exploreLater": "बाद में अन्वेषण करूंगा",
@@ -212,7 +212,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "आपने अपना मूड लक्ष्य हासिल किया! 🎉",
+  "moodGoal.hitTitle": "आपने अपना मूड लक्ष्य हासिल किया!",
   "moodGoal.keepGoal": "मेरा लक्ष्य रखें",
   "moodGoal.progressTitle": "प्रगति हमेशा रैखिक नहीं होती",
   "moodGoal.breathe": "सांस लेने के लिए एक पल लें",
@@ -417,9 +417,9 @@
   "insights.premiumFeature": "प्रीमियम फीचर",
   "insights.upgrade": "Upgrade",
   "feedback.helpImprove": "Theralink को बेहतर बनाने में हमारी मदद करें",
-  "feedback.bugReport": "🐛 बग रिपोर्ट",
-  "feedback.featureSuggestion": "💡 फीचर सुझाव",
-  "feedback.other": "💬 अन्य",
+  "feedback.bugReport": "बग रिपोर्ट",
+  "feedback.featureSuggestion": "फीचर सुझाव",
+  "feedback.other": "अन्य",
   "feedback.yourMessage": "आपका संदेश",
   "feedback.placeholder": "हमें बताएं कि आपके मन में क्या है...",
   "feedback.submitting": "Submitting...",
@@ -1666,11 +1666,11 @@
       "spiral": "स्पाइरल",
       "thoughtChallenge": "चुनौतियां"
     },
-    "inProgress": "🔄 प्रगति में",
+    "inProgress": "प्रगति में",
     "milestone": "{{milestone}} उपलब्धि",
     "moodStress": "मूड {{mood}}/10",
     "noActivities": "इस अवधि के लिए कोई गतिविधि नहीं मिली।",
-    "stabilised": "✅ स्थिर हुआ",
+    "stabilised": "स्थिर हुआ",
     "stressLabel": "तनाव {{stress}}/10",
     "title": "गतिविधि और स्ट्रीक"
   },
@@ -3383,7 +3383,7 @@
     "optionalThoughtsLabel": "कोई विचार? (वैकल्पिक)",
     "reflectionPlaceholder": "जो भी आप याद रखना चाहें, लिखें...",
     "saving": "सहेजा जा रहा है...",
-    "completeSprint": "स्प्रिंट पूरा करें 🎉",
+    "completeSprint": "स्प्रिंट पूरा करें",
     "completeDay": "दिन पूरा करें",
     "thoughtPrefix": "विचार: {{thought}}",
     "reframedPrefix": "मूल: {{original}} → पुनर्रचित: {{reframed}}",

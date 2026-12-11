@@ -559,11 +559,11 @@
     "trySomethingNew": "Δοκιμάστε κάτι νέο"
   },
   "welcomeBack": {
-    "titleShort": "Καλώς ήρθατε ξανά! 👋",
+    "titleShort": "Καλώς ήρθατε ξανά!",
     "bodyShort": "Χαιρόμαστε που είστε εδώ. Συνεχίστε από εκεί που σταματήσατε.",
-    "titleMedium": "Χαιρόμαστε που σας βλέπουμε 💚",
+    "titleMedium": "Χαιρόμαστε που σας βλέπουμε",
     "bodyMedium": "Η ζωή έχει πολλές υποχρεώσεις. Καμία κριτική. Ένα μικρό βήμα σήμερα μπορεί να κάνει τη διαφορά.",
-    "titleLong": "Μας λείψατε 🌱",
+    "titleLong": "Μας λείψατε",
     "bodyLong": "Το πρώτο βήμα της επιστροφής είναι το πιο δύσκολο, και μόλις το κάνατε. Ας ξεκινήσουμε απαλά.",
     "daysSince": "Έχουν περάσει <1>{{days}} ημέρες</1> από το τελευταίο σας check-in. Τι σας ταιριάζει σήμερα;",
     "quickCheckIn": "Γρήγορο check-in",
@@ -572,7 +572,7 @@
     "maybeLater": "Ίσως αργότερα"
   },
   "tour": {
-    "welcome": "Καλώς ήρθατε στο Theralink 👋",
+    "welcome": "Καλώς ήρθατε στο Theralink",
     "welcomeBody": "Ο προσωπικός σας σύντροφος για την ψυχική ευεξία. Ας κάνουμε μια γρήγορη ξενάγηση για να βρείτε εύκολα τον δρόμο σας.",
     "letsGo": "Πάμε",
     "dashboard": "Ο πίνακας ελέγχου σας",
@@ -593,7 +593,7 @@
     "closeTour": "Κλείσιμο ξενάγησης"
   },
   "gettingStarted": {
-    "welcomeTitle": "Καλώς ήρθατε στο Theralink 👋",
+    "welcomeTitle": "Καλώς ήρθατε στο Theralink",
     "welcomeBody": "Είστε έτοιμοι! Το Theralink έχει ό,τι χρειάζεστε για να υποστηρίξετε τη συναισθηματική σας ευεξία. Ας σας δείξουμε τι υπάρχει.",
     "exploreFeatures": "Εξερευνήστε τις λειτουργίες",
     "exploreLater": "Θα εξερευνήσω αργότερα",
@@ -685,7 +685,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "Πετύχατε τον στόχο διάθεσής σας! 🎉",
+  "moodGoal.hitTitle": "Πετύχατε τον στόχο διάθεσής σας!",
   "moodGoal.hitDescription": "Ο μέσος όρος σας ήταν <strong>{{avgMood}}</strong> αυτή την εβδομάδα, ίσος ή υψηλότερος από τον στόχο σας {{goalTarget}}.",
   "moodGoal.keepGoal": "Διατήρηση του στόχου μου",
   "moodGoal.raiseGoal": "Αύξηση σε {{value}}",
@@ -743,9 +743,9 @@
   "insights.upgrade": "Αναβάθμιση",
   "feedback.sendFeedback": "Αποστολή σχολίων",
   "feedback.helpImprove": "Βοηθήστε μας να βελτιώσουμε το Theralink",
-  "feedback.bugReport": "🐛 Αναφορά σφάλματος",
-  "feedback.featureSuggestion": "💡 Πρόταση λειτουργίας",
-  "feedback.other": "💬 Άλλο",
+  "feedback.bugReport": "Αναφορά σφάλματος",
+  "feedback.featureSuggestion": "Πρόταση λειτουργίας",
+  "feedback.other": "Άλλο",
   "feedback.yourMessage": "Το μήνυμά σας",
   "feedback.placeholder": "Πείτε μας τι σκέφτεστε...",
   "feedback.submitting": "Υποβολή...",
@@ -2469,8 +2469,8 @@
     "noActivities": "Δεν βρέθηκαν δραστηριότητες για αυτό το διάστημα.",
     "moodStress": "Διάθεση {{mood}}/10",
     "stressLabel": "Άγχος {{stress}}/10",
-    "stabilised": "✅ Σταθεροποιήθηκε",
-    "inProgress": "🔄 Σε εξέλιξη"
+    "stabilised": "Σταθεροποιήθηκε",
+    "inProgress": "Σε εξέλιξη"
   },
   "growthPage": {
     "title": "Μια πιο καθαρή εικόνα του πώς είστε",
@@ -3391,7 +3391,7 @@
     "optionalThoughtsLabel": "Κάποιες σκέψεις; (προαιρετικό)",
     "reflectionPlaceholder": "Γράψτε ό,τι θα θέλατε να θυμάστε...",
     "saving": "Αποθήκευση...",
-    "completeSprint": "Ολοκλήρωση του sprint 🎉",
+    "completeSprint": "Ολοκλήρωση του sprint",
     "completeDay": "Ολοκλήρωση ημέρας",
     "thoughtPrefix": "Σκέψη: {{thought}}",
     "reframedPrefix": "Αρχική: {{original}} → Αναπλαισιωμένη: {{reframed}}",

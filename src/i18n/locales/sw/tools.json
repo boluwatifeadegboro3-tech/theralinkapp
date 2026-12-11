@@ -443,7 +443,7 @@
     "goalPlaceholder": "mfano, Boresha utaratibu wa usingizi",
     "taskPlaceholder": "Ongeza kazi ndogo...",
     "emptyState": "Tengeneza lengo lako la kwanza kuanza",
-    "goalCompleted": "🎉 Lengo limekamilika!",
+    "goalCompleted": "Lengo limekamilika!",
     "howToSummary": "Gawanya lengo kubwa kuwa kazi ndogo unazoweza kuziweka alama kwa kweli. Kasi inatoka kukamilisha mambo madogo, si ukubwa wa lengo.",
     "howToSteps": [
       "Taja lengo unalolifanyia kazi.",
@@ -473,7 +473,7 @@
       "Panda ngazi kadri unavyojenga kujiamini."
     ],
     "added": "Imeongezwa kwenye ngazi yako",
-    "greatProgress": "Maendeleo mazuri! 🎉",
+    "greatProgress": "Maendeleo mazuri!",
     "everyAttempt": "Kila jaribio linajenga nguvu",
     "cancel": "Ghairi",
     "toastAddFailedTitle": "Imeshindwa kuongeza kipengele",
@@ -1292,9 +1292,9 @@
     "saved": "Tafakari imehifadhiwa!",
     "subheading": "Maswali matatu kufunga wiki kwa nia",
     "lastReflection": "Tafakari ya mwisho {{time}}",
-    "wentWellLabel": "✅ Nini kilichokwenda vizuri wiki hii?",
-    "challengedLabel": "🌊 Nini kilichokuwa kigumu kwako?",
-    "doOverLabel": "🔄 Kitu kimoja ungefanya kingine",
+    "wentWellLabel": "Nini kilichokwenda vizuri wiki hii?",
+    "challengedLabel": "Nini kilichokuwa kigumu kwako?",
+    "doOverLabel": "Kitu kimoja ungefanya kingine",
     "savingBtn": "Inahifadhi…",
     "saveReflectionBtn": "Hifadhi tafakari",
     "noReflectionsYet": "Hakuna tafakari bado.",
@@ -1337,9 +1337,9 @@
       "Shiriki maoni yako kwenye mjadala"
     ],
     "difficultyLabel": "Ugumu: {{value}}/10",
-    "difficultyLow": "😌 Chini",
-    "difficultyMedium": "😐 Kati",
-    "difficultyHigh": "😰 Juu",
+    "difficultyLow": "Chini",
+    "difficultyMedium": "Kati",
+    "difficultyHigh": "Juu",
     "saving": "Inahifadhi…",
     "cancel": "Ghairi",
     "orPickExample": "Au chagua mfano:",
@@ -1886,7 +1886,7 @@
       "backToDashboard": "Rudi kwa Dashibodi"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 Mbio Zimekamilika!",
+      "sprintCompleteTitle": "Mbio Zimekamilika!",
       "sprintCompleteDesc": "Umefanikiwa! Kagua ukurasa wako wa Maendeleo kuona maendeleo yako.",
       "dayCompleteTitle": "Siku {{day}} imekamilika!",
       "dayCompleteDesc": "Rudi kesho kwa Siku {{day}}."

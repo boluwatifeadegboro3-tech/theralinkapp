@@ -169,7 +169,7 @@
     "continue": "Jatka",
     "skip": "Ohita",
     "stepOf": "{{current}}/{{total}}",
-    "professionalPath": "🌿 Olet ammattilaispolulla. otamme sinut mukaan terapeuttina",
+    "professionalPath": "Olet ammattilaispolulla. otamme sinut mukaan terapeuttina",
     "alreadyHaveAccount": "Onko sinulla jo tili? Kirjaudu sisään",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "Edellinen vaihe"
@@ -444,7 +444,7 @@
     "keepEyeOnInbox": "Pidä silmällä sähköpostiasi. ilmoitamme sinulle heti, kun päätös on tehty.",
     "continueAsUser": "Jatka Theralinkin käyttöä käyttäjänä",
     "applicationApproved": "Hakemus hyväksytty",
-    "welcomeToNetwork": "Tervetuloa verkostoon! 🎉",
+    "welcomeToNetwork": "Tervetuloa verkostoon!",
     "consoleReady": "Terapeuttikonsolisi on valmis. Aloita asiakkaiden kutsuminen, istuntojen valmistelu ja edistymisen seuranta.",
     "openConsole": "Avaa terapeuttikonsoli",
     "applicationNotApproved": "Hakemusta ei hyväksytty",

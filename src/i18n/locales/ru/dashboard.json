@@ -231,11 +231,11 @@
     "trySomethingNew": "Попробуйте новое"
   },
   "welcomeBack": {
-    "titleShort": "С возвращением! 👋",
+    "titleShort": "С возвращением!",
     "bodyShort": "Рады видеть вас. Продолжайте с того места, где остановились.",
-    "titleMedium": "Рады вас видеть 💚",
+    "titleMedium": "Рады вас видеть",
     "bodyMedium": "Жизнь бывает загруженной. без осуждения.",
-    "titleLong": "Мы скучали 🌱",
+    "titleLong": "Мы скучали",
     "bodyLong": "Первый шаг. самый трудный, и вы его только что сделали.",
     "daysSince": "Прошло <1>{{days}} дней</1> с последней отметки. Что подходит сегодня?",
     "quickCheckIn": "Быстрая отметка",
@@ -244,7 +244,7 @@
     "maybeLater": "Может позже"
   },
   "tour": {
-    "welcome": "Добро пожаловать в Theralink 👋",
+    "welcome": "Добро пожаловать в Theralink",
     "welcomeBody": "Ваш личный помощник для ментального здоровья.",
     "letsGo": "Начнём",
     "dashboard": "Ваша панель",
@@ -265,7 +265,7 @@
     "closeTour": "Закрыть тур"
   },
   "gettingStarted": {
-    "welcomeTitle": "Добро пожаловать в Theralink 👋",
+    "welcomeTitle": "Добро пожаловать в Theralink",
     "welcomeBody": "Всё готово! Theralink поддержит ваше эмоциональное здоровье.",
     "exploreFeatures": "Изучить функции",
     "exploreLater": "Изучу позже",
@@ -357,7 +357,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "Вы достигли цели настроения! 🎉",
+  "moodGoal.hitTitle": "Вы достигли цели настроения!",
   "moodGoal.keepGoal": "Сохранить цель",
   "moodGoal.progressTitle": "Прогресс не всегда линейный",
   "moodGoal.breathe": "Уделите момент дыханию",
@@ -416,9 +416,9 @@
   "insights.premiumFeature": "Премиум-функция",
   "insights.upgrade": "Улучшить",
   "feedback.helpImprove": "Помогите нам улучшить Theralink",
-  "feedback.bugReport": "🐛 Сообщить об ошибке",
-  "feedback.featureSuggestion": "💡 Предложение функции",
-  "feedback.other": "💬 Другое",
+  "feedback.bugReport": "Сообщить об ошибке",
+  "feedback.featureSuggestion": "Предложение функции",
+  "feedback.other": "Другое",
   "feedback.yourMessage": "Ваше сообщение",
   "feedback.placeholder": "Расскажите, что у вас на уме...",
   "feedback.submitting": "Отправка...",
@@ -2457,8 +2457,8 @@
     "noActivities": "За этот период активность не найдена.",
     "moodStress": "Настроение {{mood}}/10",
     "stressLabel": "Стресс {{stress}}/10",
-    "stabilised": "✅ Стабилизировано",
-    "inProgress": "🔄 В процессе"
+    "stabilised": "Стабилизировано",
+    "inProgress": "В процессе"
   },
   "growthPage": {
     "title": "Более ясный взгляд на то, как вы себя чувствовали",
@@ -3382,7 +3382,7 @@
     "optionalThoughtsLabel": "Есть какие-то мысли? (необязательно)",
     "reflectionPlaceholder": "Запишите всё, что хотели бы запомнить...",
     "saving": "Сохранение...",
-    "completeSprint": "Завершить спринт 🎉",
+    "completeSprint": "Завершить спринт",
     "completeDay": "Завершить день",
     "thoughtPrefix": "Мысль: {{thought}}",
     "reframedPrefix": "Исходно: {{original}} → Переосмыслено: {{reframed}}",

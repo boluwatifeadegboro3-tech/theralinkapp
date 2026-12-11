@@ -443,7 +443,7 @@
     "goalPlaceholder": "misali, Inganta tsarin barci",
     "taskPlaceholder": "Ƴara ƴanana aiki...",
     "emptyState": "Ƴirƴiri manufarka ta farko don farawa",
-    "goalCompleted": "🎉 An kammala manufa!",
+    "goalCompleted": "An kammala manufa!",
     "howToSummary": "Rarraba babbar manufa zuwa ƴanana ayyuka da za ka iya yiwa alama da gaske. Ƴarfi na zuwa daga kammala ƴanana abubuwa, ba daga girman manufar ba.",
     "howToSteps": [
       "Sanya suna ga manufar da kake aiki zuwa gareta.",
@@ -473,7 +473,7 @@
       "Hau matakin yayin da kake gina ƴancin kai."
     ],
     "added": "An ƴara zuwa matakinka",
-    "greatProgress": "Ci gaba mai kyau! 🎉",
+    "greatProgress": "Ci gaba mai kyau!",
     "everyAttempt": "Kowane ƴoƴari na gina ƴarfi",
     "cancel": "Soke",
     "toastAddFailedTitle": "An kasa ƴara abu",
@@ -1292,9 +1292,9 @@
     "saved": "An ajiye tunani!",
     "subheading": "Tambayoyi uku don ƴare makon da nufi",
     "lastReflection": "Tunani na ƴarshe {{time}}",
-    "wentWellLabel": "✅ Me ya tafi da kyau wannan mako?",
-    "challengedLabel": "🌊 Me ya ƴalubalance ka?",
-    "doOverLabel": "🔄 Abu guda da za ka yi dabam",
+    "wentWellLabel": "Me ya tafi da kyau wannan mako?",
+    "challengedLabel": "Me ya ƴalubalance ka?",
+    "doOverLabel": "Abu guda da za ka yi dabam",
     "savingBtn": "Ana ajiyewa…",
     "saveReflectionBtn": "Ajiye tunani",
     "noReflectionsYet": "Babu tunani tukuna.",
@@ -1337,9 +1337,9 @@
       "Raba ra'ayina a tattaunawa"
     ],
     "difficultyLabel": "Wahala: {{value}}/10",
-    "difficultyLow": "😌 Ƴasa",
-    "difficultyMedium": "😐 Matsakaici",
-    "difficultyHigh": "😰 Babba",
+    "difficultyLow": "Ƴasa",
+    "difficultyMedium": "Matsakaici",
+    "difficultyHigh": "Babba",
     "saving": "Ana ajiyewa…",
     "cancel": "Soke",
     "orPickExample": "Ko zaɴi misali:",
@@ -1886,7 +1886,7 @@
       "backToDashboard": "Koma zuwa Dashboard"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 An Kammala Gudun!",
+      "sprintCompleteTitle": "An Kammala Gudun!",
       "sprintCompleteDesc": "Ka yi shi! Duba shafin Ci Gabanka don ganin ci gabanka.",
       "dayCompleteTitle": "Rana {{day}} an kammala!",
       "dayCompleteDesc": "Koma gobe don Rana {{day}}."

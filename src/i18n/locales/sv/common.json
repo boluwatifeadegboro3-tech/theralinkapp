@@ -169,7 +169,7 @@
     "continue": "Fortsätt",
     "skip": "Hoppa över",
     "stepOf": "{{current}} av {{total}}",
-    "professionalPath": "🌿 Du är på den professionella vägen. vi ställer in dig som terapeut",
+    "professionalPath": "Du är på den professionella vägen. vi ställer in dig som terapeut",
     "alreadyHaveAccount": "Har du redan ett konto? Logga in",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "Föregående steg"
@@ -444,7 +444,7 @@
     "keepEyeOnInbox": "Håll ett öga på din inkorg. vi meddelar dig så snart ett beslut har fattats.",
     "continueAsUser": "Fortsätt använda Theralink som användare",
     "applicationApproved": "Ansökan godkänd",
-    "welcomeToNetwork": "Välkommen till nätverket! 🎉",
+    "welcomeToNetwork": "Välkommen till nätverket!",
     "consoleReady": "Din terapeutkonsol är redo. Börja bjuda in klienter, förbereda sessioner och följa framsteg.",
     "openConsole": "Öppna terapeutkonsol",
     "applicationNotApproved": "Ansökan inte godkänd",

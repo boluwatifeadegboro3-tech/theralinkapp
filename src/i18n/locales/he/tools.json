@@ -508,7 +508,7 @@
     "goalPlaceholder": "לדוגמה: שיפור שגרת השינה",
     "taskPlaceholder": "הוסיפו מיקרו-משימה...",
     "emptyState": "צרו את המטרה הראשונה שלכם כדי להתחיל",
-    "goalCompleted": "🎉 המטרה הושגה!",
+    "goalCompleted": "המטרה הושגה!",
     "howToSummary": "פרקו מטרה גדולה למשימות קטנות שאפשר באמת לסמן. התנופה מגיעה מהשלמת דברים קטנים, לא מגודל המטרה.",
     "howToSteps": [
       "תנו שם למטרה שאתם עובדים לקראתה.",
@@ -538,7 +538,7 @@
       "טפסו בסולם ככל שאתם בונים ביטחון."
     ],
     "added": "נוסף לסולם שלכם",
-    "greatProgress": "התקדמות נהדרת! 🎉",
+    "greatProgress": "התקדמות נהדרת!",
     "everyAttempt": "כל ניסיון בונה כוח",
     "cancel": "ביטול",
     "toastAddFailedTitle": "הוספת הפריט נכשלה",
@@ -1357,9 +1357,9 @@
     "saved": "ההתבוננות נשמרה!",
     "subheading": "שלוש הנחיות לסגירת השבוע בכוונה",
     "lastReflection": "התבוננות אחרונה {{time}}",
-    "wentWellLabel": "✅ מה הלך טוב השבוע?",
-    "challengedLabel": "🌊 מה אתגר אתכם?",
-    "doOverLabel": "🔄 דבר אחד שהייתם עושים אחרת",
+    "wentWellLabel": "מה הלך טוב השבוע?",
+    "challengedLabel": "מה אתגר אתכם?",
+    "doOverLabel": "דבר אחד שהייתם עושים אחרת",
     "savingBtn": "שומר…",
     "saveReflectionBtn": "שמירת ההתבוננות",
     "noReflectionsYet": "עדיין אין התבוננויות.",
@@ -1402,9 +1402,9 @@
       "לשתף את דעתי בדיון"
     ],
     "difficultyLabel": "קושי: {{value}}/10",
-    "difficultyLow": "😌 נמוך",
-    "difficultyMedium": "😐 בינוני",
-    "difficultyHigh": "😰 גבוה",
+    "difficultyLow": "נמוך",
+    "difficultyMedium": "בינוני",
+    "difficultyHigh": "גבוה",
     "saving": "שומר…",
     "cancel": "ביטול",
     "orPickExample": "או בחרו דוגמה:",
@@ -1951,7 +1951,7 @@
       "backToDashboard": "חזרה ללוח הבקרה"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 הספרינט הושלם!",
+      "sprintCompleteTitle": "הספרינט הושלם!",
       "sprintCompleteDesc": "עשיתם את זה! בדקו את דף הצמיחה כדי לראות את ההתקדמות שלכם.",
       "dayCompleteTitle": "יום {{day}} הושלם!",
       "dayCompleteDesc": "חזרו מחר ליום {{day}}."

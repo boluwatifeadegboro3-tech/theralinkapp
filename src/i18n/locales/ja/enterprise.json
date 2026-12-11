@@ -222,7 +222,7 @@
     "contactTheralinkTeam": "Theralinkチームに連絡する",
     "getBackWithin24Hours": "24時間以内にご連絡いたします",
     "needMoreSeatsSelectCustom": "シートが足りませんか？{{min}}名以上のチームには「カスタム」を選択してください。",
-    "adminPrivilegeNotice": "🎉 管理者特典：この組織は無料で作成されます",
+    "adminPrivilegeNotice": "管理者特典：この組織は無料で作成されます",
     "creating": "作成しています...",
     "processing": "処理しています...",
     "createFreeOrg": "無料で組織を作成",

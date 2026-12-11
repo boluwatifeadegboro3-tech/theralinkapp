@@ -170,7 +170,7 @@
     "continue": "המשך",
     "skip": "דילוג",
     "stepOf": "{{current}} מתוך {{total}}",
-    "professionalPath": "🌿 אתם במסלול המקצועי. נגדיר אתכם כמטפלים",
+    "professionalPath": "אתם במסלול המקצועי. נגדיר אתכם כמטפלים",
     "alreadyHaveAccount": "כבר יש לכם חשבון? התחברו",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "השלב הקודם"
@@ -457,7 +457,7 @@
     "keepEyeOnInbox": "עקבו אחר תיבת הדואר שלכם. נודיע לכם ברגע שתתקבל החלטה.",
     "continueAsUser": "המשיכו להשתמש ב-Theralink כמשתמשים",
     "applicationApproved": "הבקשה אושרה",
-    "welcomeToNetwork": "ברוכים הבאים לרשת! 🎉",
+    "welcomeToNetwork": "ברוכים הבאים לרשת!",
     "consoleReady": "מסוף המטפלים שלכם מוכן. התחילו להזמין לקוחות, להתכונן לפגישות ולעקוב אחר ההתקדמות.",
     "openConsole": "פתיחת מסוף המטפלים",
     "applicationNotApproved": "הבקשה לא אושרה",

@@ -170,7 +170,7 @@
     "continue": "ادامه",
     "skip": "رد شدن",
     "stepOf": "{{current}} از {{total}}",
-    "professionalPath": "🌿 شما در مسیر حرفه‌ای هستید. شما را به‌عنوان درمانگر راه‌اندازی می‌کنیم",
+    "professionalPath": "شما در مسیر حرفه‌ای هستید. شما را به‌عنوان درمانگر راه‌اندازی می‌کنیم",
     "alreadyHaveAccount": "از قبل حساب دارید؟ وارد شوید",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "گام قبلی"
@@ -457,7 +457,7 @@
     "keepEyeOnInbox": "صندوق ورودی خود را زیر نظر داشته باشید. به محض تصمیم‌گیری به شما اطلاع می‌دهیم.",
     "continueAsUser": "ادامهٔ استفاده از Theralink به‌عنوان کاربر",
     "applicationApproved": "درخواست تأیید شد",
-    "welcomeToNetwork": "به شبکه خوش آمدید! 🎉",
+    "welcomeToNetwork": "به شبکه خوش آمدید!",
     "consoleReady": "کنسول درمانگر شما آماده است. دعوت از مراجعان، آماده‌سازی جلسات و پیگیری پیشرفت را شروع کنید.",
     "openConsole": "باز کردن کنسول درمانگر",
     "applicationNotApproved": "درخواست تأیید نشد",

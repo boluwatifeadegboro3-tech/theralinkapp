@@ -231,11 +231,11 @@
     "trySomethingNew": "새로운 것 시도"
   },
   "welcomeBack": {
-    "titleShort": "다시 오신 것을 환영합니다! 👋",
+    "titleShort": "다시 오신 것을 환영합니다!",
     "bodyShort": "반갑습니다. 이전에 하던 것을 계속하세요.",
-    "titleMedium": "만나서 반갑습니다 💚",
+    "titleMedium": "만나서 반갑습니다",
     "bodyMedium": "바쁜 일상. 괜찮아요. 오늘의 작은 한 걸음이 변화를 만듭니다.",
-    "titleLong": "보고 싶었어요 🌱",
+    "titleLong": "보고 싶었어요",
     "bodyLong": "첫 걸음이 가장 어렵습니다. 그리고 당신은 방금 해냈어요.",
     "daysSince": "마지막 체크인 후 <1>{{days}}일</1>이 지났습니다. 오늘 무엇이 좋을까요?",
     "quickCheckIn": "빠른 체크인",
@@ -244,7 +244,7 @@
     "maybeLater": "나중에"
   },
   "tour": {
-    "welcome": "Theralink에 오신 것을 환영합니다 👋",
+    "welcome": "Theralink에 오신 것을 환영합니다",
     "welcomeBody": "당신의 개인 정신 건강 파트너.",
     "letsGo": "시작하기",
     "dashboard": "대시보드",
@@ -265,7 +265,7 @@
     "closeTour": "투어 닫기"
   },
   "gettingStarted": {
-    "welcomeTitle": "Theralink에 오신 것을 환영합니다 👋",
+    "welcomeTitle": "Theralink에 오신 것을 환영합니다",
     "welcomeBody": "준비 완료! Theralink이 감정 건강을 지원합니다.",
     "exploreFeatures": "기능 탐색",
     "exploreLater": "나중에 탐색",
@@ -357,7 +357,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "기분 목표를 달성했습니다! 🎉",
+  "moodGoal.hitTitle": "기분 목표를 달성했습니다!",
   "moodGoal.keepGoal": "목표 유지",
   "moodGoal.progressTitle": "진보는 항상 직선적이지 않습니다",
   "moodGoal.breathe": "잠시 호흡하세요",
@@ -416,9 +416,9 @@
   "insights.premiumFeature": "프리미엄 기능",
   "insights.upgrade": "Upgrade",
   "feedback.helpImprove": "Theralink 개선에 도움을 주세요",
-  "feedback.bugReport": "🐛 버그 신고",
-  "feedback.featureSuggestion": "💡 기능 제안",
-  "feedback.other": "💬 기타",
+  "feedback.bugReport": "버그 신고",
+  "feedback.featureSuggestion": "기능 제안",
+  "feedback.other": "기타",
   "feedback.yourMessage": "회원님의 메시지",
   "feedback.placeholder": "마음속에 있는 것을 알려주세요...",
   "feedback.submitting": "Submitting...",
@@ -2457,8 +2457,8 @@
     "noActivities": "이 기간에 해당하는 활동이 없습니다.",
     "moodStress": "기분 {{mood}}/10",
     "stressLabel": "스트레스 {{stress}}/10",
-    "stabilised": "✅ 안정됨",
-    "inProgress": "🔄 진행 중"
+    "stabilised": "안정됨",
+    "inProgress": "진행 중"
   },
   "growthPage": {
     "title": "당신이 어떻게 지내왔는지 더 명확하게",
@@ -3380,7 +3380,7 @@
     "optionalThoughtsLabel": "하고 싶은 말이 있나요? (선택 사항)",
     "reflectionPlaceholder": "기억하고 싶은 것을 무엇이든 적어보세요...",
     "saving": "저장 중...",
-    "completeSprint": "스프린트 완료하기 🎉",
+    "completeSprint": "스프린트 완료하기",
     "completeDay": "오늘 완료하기",
     "thoughtPrefix": "생각: {{thought}}",
     "reframedPrefix": "원래: {{original}} → 재구성: {{reframed}}",

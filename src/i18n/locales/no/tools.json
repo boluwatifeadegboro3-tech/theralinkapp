@@ -443,7 +443,7 @@
     "goalPlaceholder": "f.eks. Forbedre søvnrutinen",
     "taskPlaceholder": "Legg til en mikrooppgave...",
     "emptyState": "Opprett ditt første mål for å komme i gang",
-    "goalCompleted": "🎉 Mål fullført!",
+    "goalCompleted": "Mål fullført!",
     "howToSummary": "Bryt et større mål ned i små oppgaver du faktisk kan krysse av. Momentum kommer fra å fullføre små ting, ikke fra størrelsen på målet.",
     "howToSteps": [
       "Navngi et mål du jobber mot.",
@@ -473,7 +473,7 @@
       "Flytt opp stigen mens du bygger trygghet."
     ],
     "added": "Lagt til i stigen din",
-    "greatProgress": "Fantastisk fremgang! 🎉",
+    "greatProgress": "Fantastisk fremgang!",
     "everyAttempt": "Hvert forsøk bygger styrke",
     "cancel": "Avbryt",
     "toastAddFailedTitle": "Kunne ikke legge til element",
@@ -1292,9 +1292,9 @@
     "saved": "Reflektasjon lagret!",
     "subheading": "Tre impulser for å avslutte uken med intensjon",
     "lastReflection": "Siste reflektasjon {{time}}",
-    "wentWellLabel": "✅ Hva gikk bra denne uken?",
-    "challengedLabel": "🌊 Hva utfordret deg?",
-    "doOverLabel": "🔄 En ting du ville gjort annerledes",
+    "wentWellLabel": "Hva gikk bra denne uken?",
+    "challengedLabel": "Hva utfordret deg?",
+    "doOverLabel": "En ting du ville gjort annerledes",
     "savingBtn": "Lagrer…",
     "saveReflectionBtn": "Lagre reflektasjon",
     "noReflectionsYet": "Ingen reflektasjoner ennå.",
@@ -1337,9 +1337,9 @@
       "Del min mening i en diskusjon"
     ],
     "difficultyLabel": "Vanskelighetsgrad: {{value}}/10",
-    "difficultyLow": "😌 Lav",
-    "difficultyMedium": "😐 Middels",
-    "difficultyHigh": "😰 Høy",
+    "difficultyLow": "Lav",
+    "difficultyMedium": "Middels",
+    "difficultyHigh": "Høy",
     "saving": "Lagrer…",
     "cancel": "Avbryt",
     "orPickExample": "Eller velg et eksempel:",
@@ -1886,7 +1886,7 @@
       "backToDashboard": "Tilbake til oversikten"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 Intensiv fullført!",
+      "sprintCompleteTitle": "Intensiv fullført!",
       "sprintCompleteDesc": "Du gjorde det! Sjekk fremgangssiden din for å se fremgangen din.",
       "dayCompleteTitle": "Dag {{day}} fullført!",
       "dayCompleteDesc": "Kom tilbake i morgen for dag {{day}}."

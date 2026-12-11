@@ -270,8 +270,8 @@
       "description": "Parece que estás pasando por algo serio. Thera no está preparada para apoyo en situaciones de crisis. Por favor, busca ayuda profesional inmediata.",
       "resourcesLabel": "Recursos de crisis:",
       "samaritans": "🇬🇧 Samaritans: 116 123 (gratis, 24/7)",
-      "shout": "📱 Shout: Envía HELLO al 85258",
-      "international": "🌍 Internacional: visita /get-help",
+      "shout": "Shout: Envía HELLO al 85258",
+      "international": "Internacional: visita /get-help",
       "viewAllResources": "Ver Todos los Recursos de Crisis",
       "continueAnyway": "Seguir chateando con Thera de todas formas"
     },

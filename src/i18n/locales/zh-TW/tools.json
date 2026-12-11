@@ -443,7 +443,7 @@
     "goalPlaceholder": "例如：改善睡眠習慣",
     "taskPlaceholder": "新增一個微任務...",
     "emptyState": "建立你的第一個目標，開始行動",
-    "goalCompleted": "🎉 目標已完成！",
+    "goalCompleted": "目標已完成！",
     "howToSummary": "把一個更大的目標拆分成你真正能勾選完成的小任務——動力來自完成小事，而不是目標的大小。",
     "howToSteps": [
       "Name a goal you are working toward.",
@@ -473,7 +473,7 @@
       "Move up the ladder as you build confidence."
     ],
     "added": "已新增到你的階梯",
-    "greatProgress": "很棒的進展！🎉",
+    "greatProgress": "很棒的進展！",
     "everyAttempt": "每一次嘗試都在積累力量",
     "cancel": "Cancel",
     "toastAddFailedTitle": "新增專案失敗",
@@ -1292,9 +1292,9 @@
     "saved": "反思已儲存！",
     "subheading": "三個問題，帶著意圖結束這一週",
     "lastReflection": "上次反思於 {{time}}",
-    "wentWellLabel": "✅ 這周什麼進展順利？",
-    "challengedLabel": "🌊 什麼讓你感到挑戰？",
-    "doOverLabel": "🔄 一件你會做得不同的事",
+    "wentWellLabel": "這周什麼進展順利？",
+    "challengedLabel": "什麼讓你感到挑戰？",
+    "doOverLabel": "一件你會做得不同的事",
     "savingBtn": "儲存中…",
     "saveReflectionBtn": "儲存反思",
     "noReflectionsYet": "尚無反思記錄。",
@@ -1337,9 +1337,9 @@
       "Share my opinion in a discussion"
     ],
     "difficultyLabel": "難度：{{value}}/10",
-    "difficultyLow": "😌 低",
-    "difficultyMedium": "😐 中",
-    "difficultyHigh": "😰 高",
+    "difficultyLow": "低",
+    "difficultyMedium": "中",
+    "difficultyHigh": "高",
     "saving": "儲存中…",
     "cancel": "取消",
     "orPickExample": "或選擇一個示例：",
@@ -1886,7 +1886,7 @@
       "backToDashboard": "返回儀表板"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 衝刺完成！",
+      "sprintCompleteTitle": "衝刺完成！",
       "sprintCompleteDesc": "你做到了！前往成長頁面檢視你的進展。",
       "dayCompleteTitle": "第 {{day}} 天已完成！",
       "dayCompleteDesc": "明天回來完成第 {{day}} 天。"

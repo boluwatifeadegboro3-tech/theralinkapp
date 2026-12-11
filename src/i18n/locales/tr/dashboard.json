@@ -231,11 +231,11 @@
     "trySomethingNew": "Yeni bir şey dene"
   },
   "welcomeBack": {
-    "titleShort": "Tekrar hoş geldin! 👋",
+    "titleShort": "Tekrar hoş geldin!",
     "bodyShort": "Seni görmekten mutluyuz.",
-    "titleMedium": "Seni görmek güzel 💚",
+    "titleMedium": "Seni görmek güzel",
     "bodyMedium": "Hayat yoğun. yargılama yok.",
-    "titleLong": "Seni özledik 🌱",
+    "titleLong": "Seni özledik",
     "bodyLong": "İlk adım en zor olanıdır. ve bunu az önce yaptın.",
     "daysSince": "Son check-in'den bu yana <1>{{days}} gün</1> geçti. Bugün ne uygun?",
     "quickCheckIn": "Hızlı check-in",
@@ -244,7 +244,7 @@
     "maybeLater": "Belki sonra"
   },
   "tour": {
-    "welcome": "Theralink'e hoş geldin 👋",
+    "welcome": "Theralink'e hoş geldin",
     "welcomeBody": "Kişisel ruh sağlığı arkadaşın.",
     "letsGo": "Başlayalım",
     "dashboard": "Panelin",
@@ -265,7 +265,7 @@
     "closeTour": "Turu kapat"
   },
   "gettingStarted": {
-    "welcomeTitle": "Theralink'e hoş geldin 👋",
+    "welcomeTitle": "Theralink'e hoş geldin",
     "welcomeBody": "Her şey hazır! Theralink duygusal sağlığını destekler.",
     "exploreFeatures": "Özellikleri Keşfet",
     "exploreLater": "Sonra keşfederim",
@@ -357,7 +357,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "Ruh hali hedefinize ulaştınız! 🎉",
+  "moodGoal.hitTitle": "Ruh hali hedefinize ulaştınız!",
   "moodGoal.keepGoal": "Hedefimi koru",
   "moodGoal.progressTitle": "İlerleme her zaman doğrusal değildir",
   "moodGoal.breathe": "Nefes almak için bir an durun",
@@ -416,9 +416,9 @@
   "insights.premiumFeature": "Premium Özellik",
   "insights.upgrade": "Yükselt",
   "feedback.helpImprove": "Theralink'i geliştirmemize yardımcı ol",
-  "feedback.bugReport": "🐛 Hata Bildirimi",
-  "feedback.featureSuggestion": "💡 Özellik Önerisi",
-  "feedback.other": "💬 Diğer",
+  "feedback.bugReport": "Hata Bildirimi",
+  "feedback.featureSuggestion": "Özellik Önerisi",
+  "feedback.other": "Diğer",
   "feedback.yourMessage": "Mesajın",
   "feedback.placeholder": "Aklından geçenleri bize anlat...",
   "feedback.submitting": "Gönderiliyor...",
@@ -2457,8 +2457,8 @@
     "back": "Geri",
     "moodStress": "Ruh hali {{mood}}/10",
     "stressLabel": "Stres {{stress}}/10",
-    "stabilised": "✅ Dengelendi",
-    "inProgress": "🔄 Devam ediyor"
+    "stabilised": "Dengelendi",
+    "inProgress": "Devam ediyor"
   },
   "growthPage": {
     "title": "Nasıl olduğuna dair daha net bir bakış",
@@ -3382,7 +3382,7 @@
     "optionalThoughtsLabel": "Aklında bir şey var mı? (isteğe bağlı)",
     "reflectionPlaceholder": "Hatırlamak istediğin her şeyi yaz...",
     "saving": "Kaydediliyor...",
-    "completeSprint": "Sprinti Tamamla 🎉",
+    "completeSprint": "Sprinti Tamamla",
     "completeDay": "Günü Tamamla",
     "thoughtPrefix": "Düşünce: {{thought}}",
     "reframedPrefix": "Orijinal: {{original}} → Yeniden çerçevelenmiş: {{reframed}}",

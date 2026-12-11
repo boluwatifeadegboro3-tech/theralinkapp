@@ -175,7 +175,7 @@
     "continue": "Magpatuloy",
     "skip": "Laktawan",
     "stepOf": "{{current}} sa {{total}}",
-    "professionalPath": "🌿 Nasa propesyonal na landas ka. Ihahanda ka namin bilang therapist",
+    "professionalPath": "Nasa propesyonal na landas ka. Ihahanda ka namin bilang therapist",
     "alreadyHaveAccount": "May account ka na? Mag-log in",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "Nakaraang hakbang"
@@ -462,7 +462,7 @@
     "keepEyeOnInbox": "Bantayan ang iyong inbox. Aabisuhan ka namin sa sandaling may desisyon na.",
     "continueAsUser": "Ituloy ang paggamit ng Theralink bilang user",
     "applicationApproved": "Naaprubahan ang Aplikasyon",
-    "welcomeToNetwork": "Maligayang pagdating sa network! 🎉",
+    "welcomeToNetwork": "Maligayang pagdating sa network!",
     "consoleReady": "Handa na ang iyong therapist console. Simulang mag-imbita ng mga client, maghanda ng mga session, at subaybayan ang progreso.",
     "openConsole": "Buksan ang Therapist Console",
     "applicationNotApproved": "Hindi naaprubahan ang aplikasyon",

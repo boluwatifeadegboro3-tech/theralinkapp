@@ -508,7 +508,7 @@
     "goalPlaceholder": "مثلاً بهبود روال خواب",
     "taskPlaceholder": "افزودن یک کار خرد...",
     "emptyState": "برای شروع اولین هدف خود را بسازید",
-    "goalCompleted": "🎉 هدف تکمیل شد!",
+    "goalCompleted": "هدف تکمیل شد!",
     "howToSummary": "یک هدف بزرگ‌تر را به کارهای کوچکی تقسیم کنید که واقعاً بتوانید تیک بزنید. شتاب از تمام کردن کارهای کوچک می‌آید، نه از بزرگی هدف.",
     "howToSteps": [
       "هدفی را که برایش تلاش می‌کنید نام ببرید.",
@@ -538,7 +538,7 @@
       "با افزایش اعتمادبه‌نفس، از نردبان بالا بروید."
     ],
     "added": "به نردبان شما اضافه شد",
-    "greatProgress": "پیشرفت عالی! 🎉",
+    "greatProgress": "پیشرفت عالی!",
     "everyAttempt": "هر تلاش قدرت می‌سازد",
     "cancel": "انصراف",
     "toastAddFailedTitle": "افزودن مورد ناموفق بود",
@@ -1357,9 +1357,9 @@
     "saved": "تأمل ذخیره شد!",
     "subheading": "سه پرسش برای بستن هفته با نیت آگاهانه",
     "lastReflection": "آخرین تأمل {{time}}",
-    "wentWellLabel": "✅ این هفته چه چیزی خوب پیش رفت؟",
-    "challengedLabel": "🌊 چه چیزی برایتان چالش‌برانگیز بود؟",
-    "doOverLabel": "🔄 یک کاری که متفاوت انجام می‌دادید",
+    "wentWellLabel": "این هفته چه چیزی خوب پیش رفت؟",
+    "challengedLabel": "چه چیزی برایتان چالش‌برانگیز بود؟",
+    "doOverLabel": "یک کاری که متفاوت انجام می‌دادید",
     "savingBtn": "در حال ذخیره…",
     "saveReflectionBtn": "ذخیرهٔ تأمل",
     "noReflectionsYet": "هنوز تأملی وجود ندارد.",
@@ -1402,9 +1402,9 @@
       "در یک بحث نظرم را بگویم"
     ],
     "difficultyLabel": "دشواری: {{value}}/10",
-    "difficultyLow": "😌 کم",
-    "difficultyMedium": "😐 متوسط",
-    "difficultyHigh": "😰 زیاد",
+    "difficultyLow": "کم",
+    "difficultyMedium": "متوسط",
+    "difficultyHigh": "زیاد",
     "saving": "در حال ذخیره…",
     "cancel": "انصراف",
     "orPickExample": "یا یک مثال انتخاب کنید:",
@@ -1951,7 +1951,7 @@
       "backToDashboard": "بازگشت به داشبورد"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 دوره کامل شد!",
+      "sprintCompleteTitle": "دوره کامل شد!",
       "sprintCompleteDesc": "انجامش دادید! برای دیدن پیشرفتتان صفحهٔ رشد را ببینید.",
       "dayCompleteTitle": "روز {{day}} کامل شد!",
       "dayCompleteDesc": "فردا برای روز {{day}} برگردید."

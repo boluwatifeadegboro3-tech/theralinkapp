@@ -170,7 +170,7 @@
     "continue": "Kontynuuj",
     "skip": "Pomiń",
     "stepOf": "{{current}} z {{total}}",
-    "professionalPath": "🌿 Jesteś na ścieżce profesjonalnej. skonfigurujemy Cię jako terapeutę",
+    "professionalPath": "Jesteś na ścieżce profesjonalnej. skonfigurujemy Cię jako terapeutę",
     "alreadyHaveAccount": "Masz już konto? Zaloguj się",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "Poprzedni krok"
@@ -474,7 +474,7 @@
     "keepEyeOnInbox": "Sprawdzaj swoją skrzynkę odbiorczą. Powiadomimy Cię, jak tylko zapadnie decyzja.",
     "continueAsUser": "Kontynuuj korzystanie z Theralink jako użytkownik",
     "applicationApproved": "Wniosek zatwierdzony",
-    "welcomeToNetwork": "Witamy w sieci! 🎉",
+    "welcomeToNetwork": "Witamy w sieci!",
     "consoleReady": "Twoja konsola terapeuty jest gotowa. Zacznij zapraszać klientów, przygotowywać sesje i śledzić postępy.",
     "openConsole": "Otwórz konsolę terapeuty",
     "applicationNotApproved": "Wniosek niezatwierdzony",

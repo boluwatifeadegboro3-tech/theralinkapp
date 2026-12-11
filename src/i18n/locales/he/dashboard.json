@@ -559,11 +559,11 @@
     "trySomethingNew": "נסו משהו חדש"
   },
   "welcomeBack": {
-    "titleShort": "ברוכים השבים! 👋",
+    "titleShort": "ברוכים השבים!",
     "bodyShort": "אנחנו שמחים שאתם כאן. המשיכו בדיוק מאיפה שהפסקתם.",
-    "titleMedium": "טוב לראות אתכם 💚",
+    "titleMedium": "טוב לראות אתכם",
     "bodyMedium": "החיים עמוסים. בלי שיפוטיות. צעד קטן היום יכול לעשות הבדל.",
-    "titleLong": "התגעגענו אליכם 🌱",
+    "titleLong": "התגעגענו אליכם",
     "bodyLong": "הצעד הראשון בחזרה הוא החלק הקשה ביותר. ועשיתם אותו עכשיו. בואו נתחיל בעדינות.",
     "daysSince": "עברו <1>{{days}} ימים</1> מאז הצ'ק-אין האחרון שלכם. מה מרגיש נכון היום?",
     "quickCheckIn": "צ'ק-אין מהיר",
@@ -572,7 +572,7 @@
     "maybeLater": "אולי מאוחר יותר"
   },
   "tour": {
-    "welcome": "ברוכים הבאים ל-Theralink 👋",
+    "welcome": "ברוכים הבאים ל-Theralink",
     "welcomeBody": "בן הלוויה האישי שלכם לרווחה נפשית. בואו נעשה סיור קצר כדי שתכירו את הדרך.",
     "letsGo": "יוצאים לדרך",
     "dashboard": "לוח הבקרה שלכם",
@@ -593,7 +593,7 @@
     "closeTour": "סגירת הסיור"
   },
   "gettingStarted": {
-    "welcomeTitle": "ברוכים הבאים ל-Theralink 👋",
+    "welcomeTitle": "ברוכים הבאים ל-Theralink",
     "welcomeBody": "הכול מוכן! ב-Theralink יש כל מה שאתם צריכים כדי לתמוך ברווחה הרגשית שלכם. בואו נראה לכם את הדרך.",
     "exploreFeatures": "גלו את התכונות",
     "exploreLater": "אגלה מאוחר יותר",
@@ -685,7 +685,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "הגעתם ליעד מצב הרוח שלכם! 🎉",
+  "moodGoal.hitTitle": "הגעתם ליעד מצב הרוח שלכם!",
   "moodGoal.hitDescription": "הממוצע שלכם השבוע היה <strong>{{avgMood}}</strong>. זה ביעד שלכם של {{goalTarget}} או מעליו.",
   "moodGoal.keepGoal": "להשאיר את היעד שלי",
   "moodGoal.raiseGoal": "להעלות ל-{{value}}",
@@ -743,9 +743,9 @@
   "insights.upgrade": "שדרוג",
   "feedback.sendFeedback": "שליחת משוב",
   "feedback.helpImprove": "עזרו לנו לשפר את Theralink",
-  "feedback.bugReport": "🐛 דיווח על באג",
-  "feedback.featureSuggestion": "💡 הצעה לתכונה",
-  "feedback.other": "💬 אחר",
+  "feedback.bugReport": "דיווח על באג",
+  "feedback.featureSuggestion": "הצעה לתכונה",
+  "feedback.other": "אחר",
   "feedback.yourMessage": "ההודעה שלכם",
   "feedback.placeholder": "ספרו לנו מה עובר עליכם...",
   "feedback.submitting": "שולח...",
@@ -2514,8 +2514,8 @@
     "noActivities": "לא נמצאו פעילויות לתקופה זו.",
     "moodStress": "מצב רוח {{mood}}/10",
     "stressLabel": "לחץ {{stress}}/10",
-    "stabilised": "✅ התייצב",
-    "inProgress": "🔄 בתהליך"
+    "stabilised": "התייצב",
+    "inProgress": "בתהליך"
   },
   "growthPage": {
     "title": "מבט ברור יותר על איך הייתם",
@@ -3439,7 +3439,7 @@
     "optionalThoughtsLabel": "מחשבות? (אופציונלי)",
     "reflectionPlaceholder": "כתבו כל דבר שתרצו לזכור...",
     "saving": "שומר...",
-    "completeSprint": "סיום הספרינט 🎉",
+    "completeSprint": "סיום הספרינט",
     "completeDay": "סיום היום",
     "thoughtPrefix": "מחשבה: {{thought}}",
     "reframedPrefix": "מקור: {{original}} ← ניסוח מחדש: {{reframed}}",

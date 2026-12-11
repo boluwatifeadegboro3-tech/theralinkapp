@@ -170,7 +170,7 @@
     "continue": "Teruskan",
     "skip": "Langkau",
     "stepOf": "{{current}} daripada {{total}}",
-    "professionalPath": "🌿 Anda berada di laluan profesional. Kami akan menyediakan anda sebagai ahli terapi",
+    "professionalPath": "Anda berada di laluan profesional. Kami akan menyediakan anda sebagai ahli terapi",
     "alreadyHaveAccount": "Sudah mempunyai akaun? Log masuk",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "Langkah sebelumnya"
@@ -457,7 +457,7 @@
     "keepEyeOnInbox": "Sentiasa semak peti masuk anda. Kami akan memaklumkan anda sebaik sahaja keputusan dibuat.",
     "continueAsUser": "Teruskan menggunakan Theralink sebagai pengguna",
     "applicationApproved": "Permohonan Diluluskan",
-    "welcomeToNetwork": "Selamat datang ke rangkaian! 🎉",
+    "welcomeToNetwork": "Selamat datang ke rangkaian!",
     "consoleReady": "Konsol ahli terapi anda sudah sedia. Mula menjemput klien, menyediakan sesi dan menjejaki kemajuan.",
     "openConsole": "Buka Konsol Ahli Terapi",
     "applicationNotApproved": "Permohonan tidak diluluskan",

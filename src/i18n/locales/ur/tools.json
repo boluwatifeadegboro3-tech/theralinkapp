@@ -443,7 +443,7 @@
     "goalPlaceholder": "مثلاً، نیند کا معمول بہتر بنانا",
     "taskPlaceholder": "ایک مائیکرو ٹاسک شامل کریں...",
     "emptyState": "شروع کرنے کے لیے اپنا پہلا ہدف بنائیں",
-    "goalCompleted": "🎉 ہدف مکمل ہو گیا!",
+    "goalCompleted": "ہدف مکمل ہو گیا!",
     "howToSummary": "ایک بڑے ہدف کو چھوٹے کاموں میں تقسیم کریں جنہیں آپ واقعی چیک آف کر سکتے ہیں۔ رفتار چھوٹی چیزوں کو مکمل کرنے سے آتی ہے، ہدف کے سائز سے نہیں۔",
     "howToSteps": [
       "ایک ایسا ہدف نام دیں جس پر آپ کام کر رہے ہیں۔",
@@ -473,7 +473,7 @@
       "جیسے آپ اعتماد بناتے ہیں لیڈر پر اوپر جائیں۔"
     ],
     "added": "آپ کے لیڈر میں شامل کیا گیا",
-    "greatProgress": "بہترین پیش رفت! 🎉",
+    "greatProgress": "بہترین پیش رفت!",
     "everyAttempt": "ہر کوشش طاقت بناتی ہے",
     "cancel": "منسوخ کریں",
     "toastAddFailedTitle": "آئٹم شامل کرنے میں ناکام",
@@ -1292,9 +1292,9 @@
     "saved": "غور و فکر محفوظ ہو گیا!",
     "subheading": "ارادے کے ساتھ ہفتے کو ختم کرنے کے لیے تین سوالات",
     "lastReflection": "آخری غور و فکر {{time}}",
-    "wentWellLabel": "✅ اس ہفتے کیا اچھا رہا؟",
-    "challengedLabel": "🌊 آپ کو کس چیز نے چیلنج کیا؟",
-    "doOverLabel": "🔄 ایک چیز جو آپ مختلف طریقے سے کریں گے",
+    "wentWellLabel": "اس ہفتے کیا اچھا رہا؟",
+    "challengedLabel": "آپ کو کس چیز نے چیلنج کیا؟",
+    "doOverLabel": "ایک چیز جو آپ مختلف طریقے سے کریں گے",
     "savingBtn": "محفوظ ہو رہا ہے…",
     "saveReflectionBtn": "غور و فکر محفوظ کریں",
     "noReflectionsYet": "ابھی تک کوئی غور و فکر نہیں۔",
@@ -1337,9 +1337,9 @@
       "بحث میں اپنی رائے شیئر کریں"
     ],
     "difficultyLabel": "مشکل: {{value}}/10",
-    "difficultyLow": "😌 کم",
-    "difficultyMedium": "😐 درمیانہ",
-    "difficultyHigh": "😰 زیادہ",
+    "difficultyLow": "کم",
+    "difficultyMedium": "درمیانہ",
+    "difficultyHigh": "زیادہ",
     "saving": "محفوظ ہو رہا ہے…",
     "cancel": "منسوخ کریں",
     "orPickExample": "یا ایک مثال منتخب کریں:",
@@ -1886,7 +1886,7 @@
       "backToDashboard": "ڈیش بورڈ پر واپس"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 سپرنٹ مکمل!",
+      "sprintCompleteTitle": "سپرنٹ مکمل!",
       "sprintCompleteDesc": "آپ نے کر لیا! اپنی پیش رفت دیکھنے کے لیے اپنا گروتھ صفحہ چیک کریں۔",
       "dayCompleteTitle": "دن {{day}} مکمل!",
       "dayCompleteDesc": "دن {{day}} کے لیے کل واپس آئیں۔"

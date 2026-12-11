@@ -86,11 +86,11 @@
     "trySomethingNew": "新しいことを試す"
   },
   "welcomeBack": {
-    "titleShort": "おかえりなさい！👋",
+    "titleShort": "おかえりなさい！",
     "bodyShort": "またお会いできて嬉しいです。",
-    "titleMedium": "お会いできて嬉しいです 💚",
+    "titleMedium": "お会いできて嬉しいです",
     "bodyMedium": "忙しい日々. 判断しません。今日の小さな一歩が違いを生みます。",
-    "titleLong": "お待ちしていました 🌱",
+    "titleLong": "お待ちしていました",
     "bodyLong": "最初の一歩が一番難しい. そしてあなたはそれをやりました。",
     "daysSince": "最後のチェックインから<1>{{days}}日</1>経ちました。今日は何がいいですか？",
     "quickCheckIn": "クイックチェックイン",
@@ -99,7 +99,7 @@
     "maybeLater": "後で"
   },
   "tour": {
-    "welcome": "Theralinkへようこそ 👋",
+    "welcome": "Theralinkへようこそ",
     "welcomeBody": "あなたの心のウェルネスパートナー。",
     "letsGo": "始めましょう",
     "dashboard": "ダッシュボード",
@@ -120,7 +120,7 @@
     "closeTour": "ツアーを閉じる"
   },
   "gettingStarted": {
-    "welcomeTitle": "Theralinkへようこそ 👋",
+    "welcomeTitle": "Theralinkへようこそ",
     "welcomeBody": "準備完了！Theralinkがあなたの心の健康をサポートします。",
     "exploreFeatures": "機能を探索",
     "exploreLater": "後で探索する",
@@ -212,7 +212,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "気分の目標を達成しました！🎉",
+  "moodGoal.hitTitle": "気分の目標を達成しました！",
   "moodGoal.keepGoal": "目標を維持",
   "moodGoal.progressTitle": "進歩は常に直線的ではありません",
   "moodGoal.breathe": "呼吸する時間を取りましょう",
@@ -417,9 +417,9 @@
   "insights.premiumFeature": "プレミアム機能",
   "insights.upgrade": "Upgrade",
   "feedback.helpImprove": "Theralinkの改善にご協力ください",
-  "feedback.bugReport": "🐛 バグ報告",
-  "feedback.featureSuggestion": "💡 機能の提案",
-  "feedback.other": "💬 その他",
+  "feedback.bugReport": "バグ報告",
+  "feedback.featureSuggestion": "機能の提案",
+  "feedback.other": "その他",
   "feedback.yourMessage": "メッセージ",
   "feedback.placeholder": "お考えをお聞かせください...",
   "feedback.submitting": "Submitting...",
@@ -2458,8 +2458,8 @@
     "noActivities": "この期間のアクティビティは見つかりませんでした。",
     "moodStress": "気分 {{mood}}/10",
     "stressLabel": "ストレス {{stress}}/10",
-    "stabilised": "✅ 安定しました",
-    "inProgress": "🔄 進行中"
+    "stabilised": "安定しました",
+    "inProgress": "進行中"
   },
   "growthPage": {
     "title": "あなたの様子を、より明確に見る",
@@ -3381,7 +3381,7 @@
     "optionalThoughtsLabel": "何か思うことはありますか？（任意）",
     "reflectionPlaceholder": "覚えておきたいことを何でも書いてください...",
     "saving": "保存しています...",
-    "completeSprint": "スプリントを完了する 🎉",
+    "completeSprint": "スプリントを完了する",
     "completeDay": "この日を完了する",
     "thoughtPrefix": "考え：{{thought}}",
     "reframedPrefix": "元の考え：{{original}} → 書き直した考え：{{reframed}}",

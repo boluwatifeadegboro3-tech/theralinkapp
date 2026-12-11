@@ -443,7 +443,7 @@
     "goalPlaceholder": "f.à., Mú ìlànà oorun dára sí i",
     "taskPlaceholder": "Fi ìṣẹ́-kéékèèké kún...",
     "emptyState": "Dá góńgó àkọ́kọ́ rẹ láti bẹ̀rẹ̀",
-    "goalCompleted": "🎉 Góńgó ti parí!",
+    "goalCompleted": "Góńgó ti parí!",
     "howToSummary": "Pín góńgó tí ó tóbi sí i sí àwọn ìṣẹ́ kékeré tí o lè ṣàmì sí ní tòótọ́. Agbára ń wá láti parí àwọn nǹkan kékeré, kì í ṣe láti ìwọ̀n góńgó náà.",
     "howToSteps": [
       "Pe orúkọ góńgó kan tí o ń ṣiṣẹ́ lé e lórí.",
@@ -473,7 +473,7 @@
       "Gòkè lọ sórí àkàsọ náà bí o ti ń kọ́ ìgbẹ́kẹ̀lé."
     ],
     "added": "Ti fi kún àkàsọ rẹ",
-    "greatProgress": "Ìtẹ̀síwájú tí ó dára! 🎉",
+    "greatProgress": "Ìtẹ̀síwájú tí ó dára!",
     "everyAttempt": "Ìgbìyànjú kọ̀ọ̀kan ń kọ́ agbára",
     "cancel": "Fagilé",
     "toastAddFailedTitle": "Kò lè fi ohun kún",
@@ -1292,9 +1292,9 @@
     "saved": "Ìrònú ti fi pamọ́!",
     "subheading": "Ìtọ́ni mẹ́ta láti parí ọ̀sẹ̀ náà pẹ̀lú ìpinnu",
     "lastReflection": "Ìrònú tí ó kẹ́yìn {{time}}",
-    "wentWellLabel": "✅ Kí ló lọ dáradára ní ọ̀sẹ̀ yìí?",
-    "challengedLabel": "🌊 Kí ló le fún ọ?",
-    "doOverLabel": "🔄 Ohun kan tí o óò ṣe yàtọ̀",
+    "wentWellLabel": "Kí ló lọ dáradára ní ọ̀sẹ̀ yìí?",
+    "challengedLabel": "Kí ló le fún ọ?",
+    "doOverLabel": "Ohun kan tí o óò ṣe yàtọ̀",
     "savingBtn": "Ń Fi Pamọ́…",
     "saveReflectionBtn": "Fi ìrònú pamọ́",
     "noReflectionsYet": "Kò sí ìrònú síbẹ̀.",
@@ -1337,9 +1337,9 @@
       "Pín ìwòye mi nínú ìjíròrò kan"
     ],
     "difficultyLabel": "Ìlera-nira: {{value}}/10",
-    "difficultyLow": "😌 Kékeré",
-    "difficultyMedium": "😐 Agbedemeji",
-    "difficultyHigh": "😰 Gíga",
+    "difficultyLow": "Kékeré",
+    "difficultyMedium": "Agbedemeji",
+    "difficultyHigh": "Gíga",
     "saving": "Ń Fi Pamọ́…",
     "cancel": "Fagilé",
     "orPickExample": "Tàbí yan àpẹẹrẹ kan:",
@@ -1886,7 +1886,7 @@
       "backToDashboard": "Padà Sí Dáṣíbodù"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 Ìrìn Ti Parí!",
+      "sprintCompleteTitle": "Ìrìn Ti Parí!",
       "sprintCompleteDesc": "O ṣe é! Ṣàyẹ̀wò ojú-ìwé Ìdàgbàsókè rẹ láti rí ìtẹ̀síwájú rẹ.",
       "dayCompleteTitle": "Ọjọ́ {{day}} ti parí!",
       "dayCompleteDesc": "Padà bọ̀ wá ní ọ̀la fún Ọjọ́ {{day}}."

@@ -263,8 +263,8 @@
       "description": "聽起來您可能正在經歷一些嚴重的事情。Thera 並不具備危機干預的能力，請立即尋求專業幫助。",
       "resourcesLabel": "危機資源：",
       "samaritans": "🇬🇧 Samaritans: 116 123（免費，24/7）",
-      "shout": "📱 Shout：傳送 HELLO 至 85258",
-      "international": "🌍 國際：訪問 /get-help",
+      "shout": "Shout：傳送 HELLO 至 85258",
+      "international": "國際：訪問 /get-help",
       "viewAllResources": "檢視所有危機資源",
       "continueAnyway": "仍然繼續與 Thera 聊天"
     }

@@ -478,7 +478,7 @@
     "goalPlaceholder": "örn. Uyku düzenini iyileştirmek",
     "taskPlaceholder": "Bir mikro görev ekleyin...",
     "emptyState": "Başlamak için ilk hedefinizi oluşturun",
-    "goalCompleted": "🎉 Hedef tamamlandı!",
+    "goalCompleted": "Hedef tamamlandı!",
     "howToSummary": "Daha büyük bir hedefi gerçekten işaretleyebileceğiniz küçük görevlere bölün — ivme, küçük şeyleri bitirmekten gelir, hedefin büyüklüğünden değil.",
     "howToSteps": [
       "Üzerinde çalıştığınız bir hedefi adlandırın.",
@@ -508,7 +508,7 @@
       "Güven kazandıkça merdiveni tırmanın."
     ],
     "added": "Merdiveninize eklendi",
-    "greatProgress": "Harika ilerleme! 🎉",
+    "greatProgress": "Harika ilerleme!",
     "everyAttempt": "Her deneme güç katar",
     "cancel": "Cancel",
     "toastAddFailedTitle": "Öğe eklenemedi",
@@ -1263,9 +1263,9 @@
     "saved": "Yansıma kaydedildi!",
     "subheading": "Haftayı niyetle kapatmak için üç soru",
     "lastReflection": "Son yansıma {{time}}",
-    "wentWellLabel": "✅ Bu hafta ne iyi gitti?",
-    "challengedLabel": "🌊 Seni ne zorladı?",
-    "doOverLabel": "🔄 Farklı yapacağın bir şey",
+    "wentWellLabel": "Bu hafta ne iyi gitti?",
+    "challengedLabel": "Seni ne zorladı?",
+    "doOverLabel": "Farklı yapacağın bir şey",
     "savingBtn": "Kaydediliyor…",
     "saveReflectionBtn": "Yansımayı kaydet",
     "noReflectionsYet": "Henüz yansıma yok.",
@@ -1308,9 +1308,9 @@
       "Bir tartışmada fikrimi paylaşmak"
     ],
     "difficultyLabel": "Zorluk: {{value}}/10",
-    "difficultyLow": "😌 Düşük",
-    "difficultyMedium": "😐 Orta",
-    "difficultyHigh": "😰 Yüksek",
+    "difficultyLow": "Düşük",
+    "difficultyMedium": "Orta",
+    "difficultyHigh": "Yüksek",
     "saving": "Kaydediliyor…",
     "cancel": "İptal",
     "orPickExample": "Veya bir örnek seçin:",
@@ -1834,7 +1834,7 @@
       "backToDashboard": "Kontrol Paneline Dön"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 Sprint Tamamlandı!",
+      "sprintCompleteTitle": "Sprint Tamamlandı!",
       "sprintCompleteDesc": "Başardınız! İlerlemenizi görmek için İlerleme sayfanızı kontrol edin.",
       "dayCompleteTitle": "{{day}}. Gün tamamlandı!",
       "dayCompleteDesc": "{{day}}. Gün için yarın tekrar gelin."

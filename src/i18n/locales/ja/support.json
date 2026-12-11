@@ -270,8 +270,8 @@
       "description": "深刻な状況にあるようです。Thera は危機的状況への対応には対応していません。すぐに専門家の支援を受けてください。",
       "resourcesLabel": "緊急連絡先：",
       "samaritans": "🇬🇧 Samaritans: 116 123（無料・24時間対応）",
-      "shout": "📱 Shout: 85258 に「HELLO」とテキスト送信",
-      "international": "🌍 海外の方は /get-help をご覧ください",
+      "shout": "Shout: 85258 に「HELLO」とテキスト送信",
+      "international": "海外の方は /get-help をご覧ください",
       "viewAllResources": "すべての緊急支援情報を見る",
       "continueAnyway": "それでも Thera との会話を続ける"
     },

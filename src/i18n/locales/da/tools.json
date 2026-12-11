@@ -443,7 +443,7 @@
     "goalPlaceholder": "fx forbedre søvnrutine",
     "taskPlaceholder": "Tilføj en mikroopgave...",
     "emptyState": "Opret dit første mål for at komme i gang",
-    "goalCompleted": "🎉 Mål gennemført!",
+    "goalCompleted": "Mål gennemført!",
     "howToSummary": "Del et større mål op i små opgaver, du rent faktisk kan tjekke af. Momentum kommer fra at afslutte små ting, ikke fra målets størrelse.",
     "howToSteps": [
       "Navngiv et mål, du arbejder mod.",
@@ -473,7 +473,7 @@
       "Bevæg dig op på stigen, mens du opbygger selvtillid."
     ],
     "added": "Tilføjet til din stige",
-    "greatProgress": "Flotte fremskridt! 🎉",
+    "greatProgress": "Flotte fremskridt!",
     "everyAttempt": "Hvert forsøg opbygger styrke",
     "cancel": "Annullér",
     "toastAddFailedTitle": "Kunne ikke tilføje elementet",
@@ -1292,9 +1292,9 @@
     "saved": "Reflektion gemt!",
     "subheading": "Tre spørgsmål til at afslutte ugen med intention",
     "lastReflection": "Sidste reflektion {{time}}",
-    "wentWellLabel": "✅ Hvad gik godt denne uge?",
-    "challengedLabel": "🌊 Hvad udfordrede dig?",
-    "doOverLabel": "🔄 En ting, du ville gøre anderledes",
+    "wentWellLabel": "Hvad gik godt denne uge?",
+    "challengedLabel": "Hvad udfordrede dig?",
+    "doOverLabel": "En ting, du ville gøre anderledes",
     "savingBtn": "Gemmer…",
     "saveReflectionBtn": "Gem reflektion",
     "noReflectionsYet": "Ingen reflektioner endnu.",
@@ -1337,9 +1337,9 @@
       "Del min mening i en diskussion"
     ],
     "difficultyLabel": "Sværhedsgrad: {{value}}/10",
-    "difficultyLow": "😌 Lav",
-    "difficultyMedium": "😐 Mellem",
-    "difficultyHigh": "😰 Høj",
+    "difficultyLow": "Lav",
+    "difficultyMedium": "Mellem",
+    "difficultyHigh": "Høj",
     "saving": "Gemmer…",
     "cancel": "Annullér",
     "orPickExample": "Eller vælg et eksempel:",
@@ -1886,7 +1886,7 @@
       "backToDashboard": "Tilbage til dashboard"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 Sprint gennemført!",
+      "sprintCompleteTitle": "Sprint gennemført!",
       "sprintCompleteDesc": "Du gjorde det! Tjek din Fremskridt-side for at se dine fremskridt.",
       "dayCompleteTitle": "Dag {{day}} gennemført!",
       "dayCompleteDesc": "Kom tilbage i morgen til dag {{day}}."

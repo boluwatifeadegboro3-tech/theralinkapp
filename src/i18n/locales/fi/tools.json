@@ -443,7 +443,7 @@
     "goalPlaceholder": "esim. Paranna unirutiinia",
     "taskPlaceholder": "Lisää mikrotehtävä...",
     "emptyState": "Luo ensimmäinen tavoitteesi aloittaaksesi",
-    "goalCompleted": "🎉 Tavoite saavutettu!",
+    "goalCompleted": "Tavoite saavutettu!",
     "howToSummary": "Pilko suurempi tavoite pieniin tehtäviin, jotka voit todella merkitä valmiiksi. Vauhti syntyy pienten asioiden valmiiksi saamisesta, ei tavoitteen koosta.",
     "howToSteps": [
       "Nimeä tavoite, jota kohti työskentelet.",
@@ -473,7 +473,7 @@
       "Etene tikapuilla ylös luottamuksesi kasvaessa."
     ],
     "added": "Lisätty tikapuihisi",
-    "greatProgress": "Hienoa edistymistä! 🎉",
+    "greatProgress": "Hienoa edistymistä!",
     "everyAttempt": "Joka yritys rakentaa voimaa",
     "cancel": "Peruuta",
     "toastAddFailedTitle": "Kohteen lisääminen epäonnistui",
@@ -1292,9 +1292,9 @@
     "saved": "Pohdinta tallennettu!",
     "subheading": "Kolme kehotetta viikon päättämiseksi tarkoituksella",
     "lastReflection": "Viimeisin pohdinta {{time}}",
-    "wentWellLabel": "✅ Mikä sujui hyvin tällä viikolla?",
-    "challengedLabel": "🌊 Mikä haastoi sinua?",
-    "doOverLabel": "🔄 Yksi asia, jonka tekisit toisin",
+    "wentWellLabel": "Mikä sujui hyvin tällä viikolla?",
+    "challengedLabel": "Mikä haastoi sinua?",
+    "doOverLabel": "Yksi asia, jonka tekisit toisin",
     "savingBtn": "Tallennetaan…",
     "saveReflectionBtn": "Tallenna pohdinta",
     "noReflectionsYet": "Ei pohdintoja vielä.",
@@ -1337,9 +1337,9 @@
       "Jaa mielipiteeni keskustelussa"
     ],
     "difficultyLabel": "Vaikeus: {{value}}/10",
-    "difficultyLow": "😌 Matala",
-    "difficultyMedium": "😐 Keskitaso",
-    "difficultyHigh": "😰 Korkea",
+    "difficultyLow": "Matala",
+    "difficultyMedium": "Keskitaso",
+    "difficultyHigh": "Korkea",
     "saving": "Tallennetaan…",
     "cancel": "Peruuta",
     "orPickExample": "Tai valitse esimerkki:",
@@ -1886,7 +1886,7 @@
       "backToDashboard": "Takaisin kojelautaan"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 Jakso suoritettu!",
+      "sprintCompleteTitle": "Jakso suoritettu!",
       "sprintCompleteDesc": "Teit sen! Katso Kasvu-sivulta edistymisesi.",
       "dayCompleteTitle": "Päivä {{day}} suoritettu!",
       "dayCompleteDesc": "Palaa huomenna päivää {{day}} varten."

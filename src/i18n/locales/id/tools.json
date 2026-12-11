@@ -478,7 +478,7 @@
     "goalPlaceholder": "misalnya, Memperbaiki rutinitas tidur",
     "taskPlaceholder": "Tambahkan tugas kecil...",
     "emptyState": "Buat tujuan pertama Anda untuk memulai",
-    "goalCompleted": "🎉 Tujuan tercapai!",
+    "goalCompleted": "Tujuan tercapai!",
     "howToSummary": "Pecah tujuan yang lebih besar menjadi tugas-tugas kecil yang bisa benar-benar kamu centang — momentum datang dari menyelesaikan hal-hal kecil, bukan dari besarnya tujuan.",
     "howToSteps": [
       "Beri nama tujuan yang sedang kamu kerjakan.",
@@ -508,7 +508,7 @@
       "Naik tangga saat Anda membangun kepercayaan diri."
     ],
     "added": "Ditambahkan ke tangga Anda",
-    "greatProgress": "Kemajuan luar biasa! 🎉",
+    "greatProgress": "Kemajuan luar biasa!",
     "everyAttempt": "Setiap percobaan membangun kekuatan",
     "cancel": "Cancel",
     "toastAddFailedTitle": "Gagal menambahkan item",
@@ -1263,9 +1263,9 @@
     "saved": "Refleksi disimpan!",
     "subheading": "Tiga pertanyaan untuk mengakhiri minggu dengan niat",
     "lastReflection": "Refleksi terakhir {{time}}",
-    "wentWellLabel": "✅ Apa yang berjalan baik minggu ini?",
-    "challengedLabel": "🌊 Apa yang menantang Anda?",
-    "doOverLabel": "🔄 Satu hal yang akan Anda lakukan berbeda",
+    "wentWellLabel": "Apa yang berjalan baik minggu ini?",
+    "challengedLabel": "Apa yang menantang Anda?",
+    "doOverLabel": "Satu hal yang akan Anda lakukan berbeda",
     "savingBtn": "Menyimpan…",
     "saveReflectionBtn": "Simpan refleksi",
     "noReflectionsYet": "Belum ada refleksi.",
@@ -1308,9 +1308,9 @@
       "Membagikan pendapat saya dalam diskusi"
     ],
     "difficultyLabel": "Kesulitan: {{value}}/10",
-    "difficultyLow": "😌 Rendah",
-    "difficultyMedium": "😐 Sedang",
-    "difficultyHigh": "😰 Tinggi",
+    "difficultyLow": "Rendah",
+    "difficultyMedium": "Sedang",
+    "difficultyHigh": "Tinggi",
     "saving": "Menyimpan…",
     "cancel": "Batal",
     "orPickExample": "Atau pilih contoh:",
@@ -1836,7 +1836,7 @@
       "backToDashboard": "Kembali ke Dasbor"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 Sprint Selesai!",
+      "sprintCompleteTitle": "Sprint Selesai!",
       "sprintCompleteDesc": "Anda berhasil! Periksa halaman Pertumbuhan Anda untuk melihat kemajuan Anda.",
       "dayCompleteTitle": "Hari {{day}} selesai!",
       "dayCompleteDesc": "Kembali besok untuk Hari {{day}}."

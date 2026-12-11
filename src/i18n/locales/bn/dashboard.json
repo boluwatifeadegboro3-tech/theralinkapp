@@ -559,11 +559,11 @@
     "trySomethingNew": "কিছু নতুন চেষ্টা করুন"
   },
   "welcomeBack": {
-    "titleShort": "ফিরে আসার জন্য স্বাগতম! 👋",
+    "titleShort": "ফিরে আসার জন্য স্বাগতম!",
     "bodyShort": "আমরা খুশি আপনি এখানে আছেন। আপনি যেখানে ছেড়েছিলেন সেখান থেকে তুলে নিন।",
-    "titleMedium": "আপনাকে দেখে ভালো লাগলো 💚",
+    "titleMedium": "আপনাকে দেখে ভালো লাগলো",
     "bodyMedium": "জীবন ব্যস্ত হয়ে যায়। বিচার নেই। আজ একটি ছোট পদক্ষেপ পার্থক্য আনতে পারে।",
-    "titleLong": "আমরা আপনাকে মিস করেছি 🌱",
+    "titleLong": "আমরা আপনাকে মিস করেছি",
     "bodyLong": "ফিরে আসার প্রথম পদক্ষেপই সবচেয়ে কঠিন অংশ। এবং আপনি সেটা করেছেন। আসুন ধীরে ধীরে শুরু করি।",
     "daysSince": "আপনার শেষ চেক ইনের পর <1>{{days}} দিন</1> হয়ে গেছে। আজ কী ঠিক মনে হয়?",
     "quickCheckIn": "দ্রুত চেক ইন",
@@ -572,7 +572,7 @@
     "maybeLater": "পরে হয়তো"
   },
   "tour": {
-    "welcome": "Theralink-এ স্বাগতম 👋",
+    "welcome": "Theralink-এ স্বাগতম",
     "welcomeBody": "আপনার ব্যক্তিগত মানসিক সুস্থতা সহচর। আসুন একটি দ্রুত ট্যুর করি যাতে আপনি জানেন কোথায় কী আছে।",
     "letsGo": "চলুন যাই",
     "dashboard": "আপনার ড্যাশবোর্ড",
@@ -593,7 +593,7 @@
     "closeTour": "ট্যুর বন্ধ করুন"
   },
   "gettingStarted": {
-    "welcomeTitle": "Theralink-এ স্বাগতম 👋",
+    "welcomeTitle": "Theralink-এ স্বাগতম",
     "welcomeBody": "আপনি সব প্রস্তুত! আপনার মানসিক সুস্থতা সমর্থন করতে Theralink-এর প্রয়োজনীয় সবকিছু আছে। আসুন আপনাকে দেখিয়ে দিই।",
     "exploreFeatures": "ফিচার অন্বেষণ করুন",
     "exploreLater": "আমি পরে অন্বেষণ করব",
@@ -685,7 +685,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "আপনি আপনার মুড লক্ষ্য অর্জন করেছেন! 🎉",
+  "moodGoal.hitTitle": "আপনি আপনার মুড লক্ষ্য অর্জন করেছেন!",
   "moodGoal.hitDescription": "এই সপ্তাহে আপনার গড় ছিল <strong>{{avgMood}}</strong>। যা আপনার {{goalTarget}} লক্ষ্যের সমান বা তার বেশি।",
   "moodGoal.keepGoal": "আমার লক্ষ্য রাখুন",
   "moodGoal.raiseGoal": "এটা {{value}}-এ বাড়ান",
@@ -743,9 +743,9 @@
   "insights.upgrade": "আপগ্রেড করুন",
   "feedback.sendFeedback": "ফিডব্যাক পাঠান",
   "feedback.helpImprove": "Theralink উন্নত করতে সাহায্য করুন",
-  "feedback.bugReport": "🐛 বাগ রিপোর্ট",
-  "feedback.featureSuggestion": "💡 ফিচার পরামর্শ",
-  "feedback.other": "💬 অন্য কিছু",
+  "feedback.bugReport": "বাগ রিপোর্ট",
+  "feedback.featureSuggestion": "ফিচার পরামর্শ",
+  "feedback.other": "অন্য কিছু",
   "feedback.yourMessage": "আপনার বার্তা",
   "feedback.placeholder": "আপনার মনে কী আছে বলুন...",
   "feedback.submitting": "জমা দেওয়া হচ্ছে...",
@@ -2509,8 +2509,8 @@
     "noActivities": "এই সময়কালের জন্য কোনো কার্যক্রম পাওয়া যায়নি।",
     "moodStress": "মুড {{mood}}/১০",
     "stressLabel": "স্ট্রেস {{stress}}/১০",
-    "stabilised": "✅ স্থিতিশীল হয়েছে",
-    "inProgress": "🔄 চলমান"
+    "stabilised": "স্থিতিশীল হয়েছে",
+    "inProgress": "চলমান"
   },
   "growthPage": {
     "title": "আপনি কেমন ছিলেন তার একটি পরিষ্কার দৃশ্য",
@@ -3434,7 +3434,7 @@
     "optionalThoughtsLabel": "কোনো ভাবনা? (ঐচ্ছিক)",
     "reflectionPlaceholder": "আপনি মনে রাখতে চান এমন কিছু লিখুন...",
     "saving": "সংরক্ষণ করা হচ্ছে...",
-    "completeSprint": "স্প্রিন্ট সম্পন্ন করুন 🎉",
+    "completeSprint": "স্প্রিন্ট সম্পন্ন করুন",
     "completeDay": "দিন সম্পন্ন করুন",
     "thoughtPrefix": "চিন্তা: {{thought}}",
     "reframedPrefix": "মূল: {{original}} → পুনর্গঠিত: {{reframed}}",

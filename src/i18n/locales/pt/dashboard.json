@@ -105,11 +105,11 @@
     "trySomethingNew": "Experimente algo novo"
   },
   "welcomeBack": {
-    "titleShort": "Bem-vindo de volta! 👋",
+    "titleShort": "Bem-vindo de volta!",
     "bodyShort": "Ficamos felizes em vê-lo. Continue de onde parou.",
-    "titleMedium": "É bom vê-lo 💚",
+    "titleMedium": "É bom vê-lo",
     "bodyMedium": "A vida é agitada. sem julgamento. Um pequeno passo hoje pode fazer a diferença.",
-    "titleLong": "Sentimos sua falta 🌱",
+    "titleLong": "Sentimos sua falta",
     "bodyLong": "O primeiro passo é o mais difícil. e você acabou de dá-lo.",
     "daysSince": "Já se passaram <1>{{days}} dias</1> desde o seu último check-in. O que parece certo hoje?",
     "quickCheckIn": "Check-in rápido",
@@ -118,7 +118,7 @@
     "maybeLater": "Talvez depois"
   },
   "tour": {
-    "welcome": "Bem-vindo ao Theralink 👋",
+    "welcome": "Bem-vindo ao Theralink",
     "welcomeBody": "Seu companheiro pessoal de bem-estar mental.",
     "letsGo": "Vamos lá",
     "dashboard": "Seu Painel",
@@ -139,7 +139,7 @@
     "closeTour": "Fechar tour"
   },
   "gettingStarted": {
-    "welcomeTitle": "Bem-vindo ao Theralink 👋",
+    "welcomeTitle": "Bem-vindo ao Theralink",
     "welcomeBody": "Tudo pronto! Theralink tem tudo para seu bem-estar emocional.",
     "exploreFeatures": "Explorar Recursos",
     "exploreLater": "Explorarei depois",
@@ -231,7 +231,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "Você atingiu sua meta! 🎉",
+  "moodGoal.hitTitle": "Você atingiu sua meta!",
   "moodGoal.keepGoal": "Manter minha meta",
   "moodGoal.progressTitle": "O progresso nem sempre é linear",
   "moodGoal.breathe": "Reserve um momento para respirar",
@@ -419,9 +419,9 @@
   "weekly.checkIns": "{{count}} check-in(s)",
   "weekly.highestMood": "humor mais alto",
   "feedback.helpImprove": "Ajude-nos a melhorar o Theralink",
-  "feedback.bugReport": "🐛 Relatar Bug",
-  "feedback.featureSuggestion": "💡 Sugestão de Recurso",
-  "feedback.other": "💬 Outro",
+  "feedback.bugReport": "Relatar Bug",
+  "feedback.featureSuggestion": "Sugestão de Recurso",
+  "feedback.other": "Outro",
   "feedback.yourMessage": "Sua mensagem",
   "feedback.placeholder": "Conte-nos o que está em sua mente...",
   "feedback.submitting": "Submitting...",
@@ -2458,8 +2458,8 @@
     "noActivities": "Nenhuma atividade encontrada para este período.",
     "moodStress": "Humor {{mood}}/10",
     "stressLabel": "Estresse {{stress}}/10",
-    "stabilised": "✅ Estabilizado",
-    "inProgress": "🔄 Em andamento"
+    "stabilised": "Estabilizado",
+    "inProgress": "Em andamento"
   },
   "growthPage": {
     "title": "Uma visão mais clara de como você tem estado",
@@ -3383,7 +3383,7 @@
     "optionalThoughtsLabel": "Algum pensamento? (opcional)",
     "reflectionPlaceholder": "Escreva qualquer coisa que gostaria de lembrar...",
     "saving": "Salvando...",
-    "completeSprint": "Concluir Sprint 🎉",
+    "completeSprint": "Concluir Sprint",
     "completeDay": "Concluir o Dia",
     "thoughtPrefix": "Pensamento: {{thought}}",
     "reframedPrefix": "Original: {{original}} → Reformulado: {{reframed}}",

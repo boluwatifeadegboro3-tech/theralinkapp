@@ -231,11 +231,11 @@
     "trySomethingNew": "Probeer iets nieuws"
   },
   "welcomeBack": {
-    "titleShort": "Welkom terug! 👋",
+    "titleShort": "Welkom terug!",
     "bodyShort": "Fijn je te zien. Ga verder waar je gebleven was.",
-    "titleMedium": "Leuk je te zien 💚",
+    "titleMedium": "Leuk je te zien",
     "bodyMedium": "Het leven is druk. geen oordeel.",
-    "titleLong": "We hebben je gemist 🌱",
+    "titleLong": "We hebben je gemist",
     "bodyLong": "De eerste stap is het moeilijkst. en die heb je net gezet.",
     "daysSince": "Het is <1>{{days}} dagen</1> geleden sinds je laatste check-in. Wat past vandaag?",
     "quickCheckIn": "Snelle check-in",
@@ -244,7 +244,7 @@
     "maybeLater": "Misschien later"
   },
   "tour": {
-    "welcome": "Welkom bij Theralink 👋",
+    "welcome": "Welkom bij Theralink",
     "welcomeBody": "Je persoonlijke partner voor mentaal welzijn.",
     "letsGo": "Laten we beginnen",
     "dashboard": "Je Dashboard",
@@ -265,7 +265,7 @@
     "closeTour": "Tour sluiten"
   },
   "gettingStarted": {
-    "welcomeTitle": "Welkom bij Theralink 👋",
+    "welcomeTitle": "Welkom bij Theralink",
     "welcomeBody": "Alles klaar! Theralink ondersteunt je emotioneel welzijn.",
     "exploreFeatures": "Functies Verkennen",
     "exploreLater": "Later verkennen",
@@ -357,7 +357,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "Je hebt je stemmingsdoel bereikt! 🎉",
+  "moodGoal.hitTitle": "Je hebt je stemmingsdoel bereikt!",
   "moodGoal.keepGoal": "Doel behouden",
   "moodGoal.progressTitle": "Vooruitgang is niet altijd lineair",
   "moodGoal.breathe": "Neem even de tijd om te ademen",
@@ -416,9 +416,9 @@
   "insights.premiumFeature": "Premium Functie",
   "insights.upgrade": "Upgrade",
   "feedback.helpImprove": "Help ons Theralink te verbeteren",
-  "feedback.bugReport": "🐛 Bugmelding",
-  "feedback.featureSuggestion": "💡 Functiesuggestie",
-  "feedback.other": "💬 Overig",
+  "feedback.bugReport": "Bugmelding",
+  "feedback.featureSuggestion": "Functiesuggestie",
+  "feedback.other": "Overig",
   "feedback.yourMessage": "Jouw bericht",
   "feedback.placeholder": "Vertel ons wat er in je opkomt...",
   "feedback.submitting": "Submitting...",
@@ -2457,8 +2457,8 @@
     "noActivities": "Geen activiteiten gevonden voor deze periode.",
     "moodStress": "Stemming {{mood}}/10",
     "stressLabel": "Stress {{stress}}/10",
-    "stabilised": "✅ Gestabiliseerd",
-    "inProgress": "🔄 Bezig"
+    "stabilised": "Gestabiliseerd",
+    "inProgress": "Bezig"
   },
   "growthPage": {
     "title": "Een helderder beeld van hoe het met je is gegaan",
@@ -3382,7 +3382,7 @@
     "optionalThoughtsLabel": "Nog gedachten? (optioneel)",
     "reflectionPlaceholder": "Schrijf op wat je wilt onthouden...",
     "saving": "Bezig met opslaan...",
-    "completeSprint": "Sprint Voltooien 🎉",
+    "completeSprint": "Sprint Voltooien",
     "completeDay": "Dag Voltooien",
     "thoughtPrefix": "Gedachte: {{thought}}",
     "reframedPrefix": "Origineel: {{original}} → Herkaderd: {{reframed}}",

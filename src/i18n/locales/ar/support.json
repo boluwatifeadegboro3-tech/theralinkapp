@@ -270,8 +270,8 @@
       "description": "يبدو أنك قد تمر بأمر خطير. ثيرا غير مهيأة لتقديم دعم الأزمات. يرجى طلب مساعدة مهنية فورية.",
       "resourcesLabel": "موارد الأزمات:",
       "samaritans": "🇬🇧 Samaritans: 116 123 (مجاناً، على مدار الساعة)",
-      "shout": "📱 Shout: أرسل HELLO إلى 85258",
-      "international": "🌍 دولياً: زر /get-help",
+      "shout": "Shout: أرسل HELLO إلى 85258",
+      "international": "دولياً: زر /get-help",
       "viewAllResources": "عرض جميع موارد الأزمات",
       "continueAnyway": "متابعة المحادثة مع ثيرا على أي حال"
     },

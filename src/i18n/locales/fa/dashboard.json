@@ -559,11 +559,11 @@
     "trySomethingNew": "چیز جدیدی امتحان کنید"
   },
   "welcomeBack": {
-    "titleShort": "خوش برگشتید! 👋",
+    "titleShort": "خوش برگشتید!",
     "bodyShort": "خوشحالیم که اینجا هستید. از همان جایی که رها کرده بودید ادامه دهید.",
-    "titleMedium": "خوشحالیم که می‌بینیمتان 💚",
+    "titleMedium": "خوشحالیم که می‌بینیمتان",
     "bodyMedium": "زندگی شلوغ می‌شود؛ هیچ قضاوتی نیست. یک گام کوچک امروز می‌تواند تفاوت ایجاد کند.",
-    "titleLong": "دلمان برایتان تنگ شده بود 🌱",
+    "titleLong": "دلمان برایتان تنگ شده بود",
     "bodyLong": "برداشتن اولین گام برای برگشتن سخت‌ترین بخش است و شما همین الان برداشتیدش. بیایید آرام شروع کنیم.",
     "daysSince": "<1>{{days}} روز</1> از آخرین ثبت حال شما گذشته است. امروز چه چیزی مناسب به نظر می‌رسد؟",
     "quickCheckIn": "ثبت حال سریع",
@@ -572,7 +572,7 @@
     "maybeLater": "شاید بعداً"
   },
   "tour": {
-    "welcome": "به Theralink خوش آمدید 👋",
+    "welcome": "به Theralink خوش آمدید",
     "welcomeBody": "همراه شخصی سلامت روان شما. بیایید یک تور کوتاه داشته باشیم تا با همه‌جا آشنا شوید.",
     "letsGo": "برویم",
     "dashboard": "داشبورد شما",
@@ -593,7 +593,7 @@
     "closeTour": "بستن تور"
   },
   "gettingStarted": {
-    "welcomeTitle": "به Theralink خوش آمدید 👋",
+    "welcomeTitle": "به Theralink خوش آمدید",
     "welcomeBody": "همه‌چیز آماده است! Theralink همهٔ آنچه برای حمایت از بهزیستی عاطفی‌تان لازم دارید دارد. بیایید شما را بگردانیم.",
     "exploreFeatures": "کاوش ویژگی‌ها",
     "exploreLater": "بعداً کاوش می‌کنم",
@@ -685,7 +685,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "به هدف خلق خود رسیدید! 🎉",
+  "moodGoal.hitTitle": "به هدف خلق خود رسیدید!",
   "moodGoal.hitDescription": "میانگین شما این هفته <strong>{{avgMood}}</strong> بود؛ برابر یا بالاتر از هدفتان یعنی {{goalTarget}}.",
   "moodGoal.keepGoal": "هدفم را نگه دار",
   "moodGoal.raiseGoal": "افزایش به {{value}}",
@@ -743,9 +743,9 @@
   "insights.upgrade": "ارتقا",
   "feedback.sendFeedback": "ارسال بازخورد",
   "feedback.helpImprove": "به ما کمک کنید Theralink را بهتر کنیم",
-  "feedback.bugReport": "🐛 گزارش اشکال",
-  "feedback.featureSuggestion": "💡 پیشنهاد ویژگی",
-  "feedback.other": "💬 سایر",
+  "feedback.bugReport": "گزارش اشکال",
+  "feedback.featureSuggestion": "پیشنهاد ویژگی",
+  "feedback.other": "سایر",
   "feedback.yourMessage": "پیام شما",
   "feedback.placeholder": "بگویید چه در ذهنتان است...",
   "feedback.submitting": "در حال ارسال...",
@@ -2514,8 +2514,8 @@
     "noActivities": "برای این دوره فعالیتی پیدا نشد.",
     "moodStress": "خلق {{mood}}/10",
     "stressLabel": "استرس {{stress}}/10",
-    "stabilised": "✅ تثبیت شد",
-    "inProgress": "🔄 در جریان"
+    "stabilised": "تثبیت شد",
+    "inProgress": "در جریان"
   },
   "growthPage": {
     "title": "نمایی روشن‌تر از حال شما",
@@ -3439,7 +3439,7 @@
     "optionalThoughtsLabel": "فکری دارید؟ (اختیاری)",
     "reflectionPlaceholder": "هر چه می‌خواهید به خاطر بسپارید بنویسید...",
     "saving": "در حال ذخیره...",
-    "completeSprint": "تکمیل دوره 🎉",
+    "completeSprint": "تکمیل دوره",
     "completeDay": "تکمیل روز",
     "thoughtPrefix": "فکر: {{thought}}",
     "reframedPrefix": "اصلی: {{original}} ← بازقاب‌بندی‌شده: {{reframed}}",

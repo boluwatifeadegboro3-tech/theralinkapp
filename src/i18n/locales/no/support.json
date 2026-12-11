@@ -263,8 +263,8 @@
       "description": "Det hører ut som du kan gå gjennom noe seriøst. Thera er ikke utstyrt for krisestøtte. vennligst søk umiddelbar profesjonell hjelp.",
       "resourcesLabel": "Kriseressurser:",
       "samaritans": "🇬🇧 Samaritans: 116 123 (gratis, 24/7)",
-      "shout": "📱 Shout: Send SMS med HELLO til 85258",
-      "international": "🌍 Internasjonalt: besøk /get-help",
+      "shout": "Shout: Send SMS med HELLO til 85258",
+      "international": "Internasjonalt: besøk /get-help",
       "viewAllResources": "Se alle kriseressurser",
       "continueAnyway": "Fortsett å chatte med Thera likevel"
     }

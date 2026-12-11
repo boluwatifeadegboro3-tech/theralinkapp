@@ -559,11 +559,11 @@
     "trySomethingNew": "Gbìyànjú Ohun Tuntun"
   },
   "welcomeBack": {
-    "titleShort": "Káàbọ̀ Padà! 👋",
+    "titleShort": "Káàbọ̀ Padà!",
     "bodyShort": "A dùn pé o wà níhìn-ín. Bẹ̀rẹ̀ láti ibi tí o fi sílẹ̀.",
-    "titleMedium": "Ó dára láti rí ọ 💚",
+    "titleMedium": "Ó dára láti rí ọ",
     "bodyMedium": "Ìgbésí ayé máa ń ṣiṣẹ́ pọ̀. kò sí ìdájọ́. Ìgbésẹ̀ kékeré lónìí lè yí nǹkan padà.",
-    "titleLong": "A Dákọ́ Ọ 🌱",
+    "titleLong": "A Dákọ́ Ọ",
     "bodyLong": "Gbígbé ìgbésẹ̀ àkọ́kọ́ padà ni apá tí ó le jùlọ. àti pé o ṣẹ̀ṣẹ̀ ṣe é. Ẹ jẹ́ ká tẹ̀síwájú pẹ̀lẹ́.",
     "daysSince": "Ó ti jẹ́ <1>ọjọ́ {{days}}</1> láti ìyẹ̀wò-ìpò rẹ tí ó kọjá. Kí ni ó tọ́ lónìí?",
     "quickCheckIn": "Ìyẹ̀wò-ìpò kíá",
@@ -572,7 +572,7 @@
     "maybeLater": "Bóyá Lẹ́yìn"
   },
   "tour": {
-    "welcome": "Káàbọ̀ Sí Theralink 👋",
+    "welcome": "Káàbọ̀ Sí Theralink",
     "welcomeBody": "Ẹnu-ẹ̀gbẹ́ ìlera ọpọlọ ara-ẹni rẹ. Ẹ jẹ́ ká ṣe ìrìnàjò kíá kí o mọ bí ohun gbogbo ṣe rí.",
     "letsGo": "Ẹ jẹ́ ká lọ",
     "dashboard": "Dáṣíbodù Rẹ",
@@ -593,7 +593,7 @@
     "closeTour": "Ti Ìrìnàjò Pa"
   },
   "gettingStarted": {
-    "welcomeTitle": "Káàbọ̀ Sí Theralink 👋",
+    "welcomeTitle": "Káàbọ̀ Sí Theralink",
     "welcomeBody": "O ti ṣetán! Theralink ní ohun gbogbo tí o nílò láti tì ìlera ìmọ̀lára rẹ lẹ́yìn. Ẹ jẹ́ ká fi ohun gbogbo hàn ọ́.",
     "exploreFeatures": "Ṣàwárí Àwọn Ẹ̀yà",
     "exploreLater": "Màá ṣàwárí lẹ́yìn",
@@ -685,7 +685,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "O ti dé góńgó ìmọ̀lára rẹ! 🎉",
+  "moodGoal.hitTitle": "O ti dé góńgó ìmọ̀lára rẹ!",
   "moodGoal.hitDescription": "Ìwọ̀n rẹ jẹ́ <strong>{{avgMood}}</strong> ní ọ̀sẹ̀ yìí. ìyẹn wà ní tàbí ju góńgó rẹ ti {{goalTarget}} lọ.",
   "moodGoal.keepGoal": "Pa Góńgó Mi Mọ́",
   "moodGoal.raiseGoal": "Gbé Sí {{value}}",
@@ -743,9 +743,9 @@
   "insights.upgrade": "Gòkè Lọ",
   "feedback.sendFeedback": "Fi Èrò Ránṣẹ́",
   "feedback.helpImprove": "Ràn Wá Lọ́wọ́ Láti Mú Theralink Dára Síi",
-  "feedback.bugReport": "🐛 Ìròyìn Àṣìṣe",
-  "feedback.featureSuggestion": "💡 Àbá Ẹ̀yà",
-  "feedback.other": "💬 Mìíràn",
+  "feedback.bugReport": "Ìròyìn Àṣìṣe",
+  "feedback.featureSuggestion": "Àbá Ẹ̀yà",
+  "feedback.other": "Mìíràn",
   "feedback.yourMessage": "Ìránṣẹ́ Rẹ",
   "feedback.placeholder": "Sọ fún wa ohun tí ó wà lọ́kàn rẹ...",
   "feedback.submitting": "Ń Fi Ránṣẹ́...",
@@ -2469,8 +2469,8 @@
     "noActivities": "Kò sí ìgbòkègbodò tí a rí fún àkókò yìí.",
     "moodStress": "Ìmọ̀lára {{mood}}/10",
     "stressLabel": "Másùnmáwo {{stress}}/10",
-    "stabilised": "✅ Ti Balẹ̀",
-    "inProgress": "🔄 Ń Lọ Lọ́wọ́"
+    "stabilised": "Ti Balẹ̀",
+    "inProgress": "Ń Lọ Lọ́wọ́"
   },
   "growthPage": {
     "title": "Ìwò Tí Ó Ṣe Kedere Síi Ti Bí O Ti Rí",
@@ -3391,7 +3391,7 @@
     "optionalThoughtsLabel": "Ṣé Èrò Kankan? (àṣàyàn)",
     "reflectionPlaceholder": "Kọ ohunkóhun tí o fẹ́ rántí sílẹ̀...",
     "saving": "Ń Fi Pamọ́...",
-    "completeSprint": "Parí Ìdánwò 🎉",
+    "completeSprint": "Parí Ìdánwò",
     "completeDay": "Parí Ọjọ́",
     "thoughtPrefix": "Èrò: {{thought}}",
     "reframedPrefix": "Ìpilẹ̀ṣẹ̀: {{original}} → Ti Yí Padà: {{reframed}}",

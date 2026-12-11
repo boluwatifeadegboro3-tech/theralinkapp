@@ -559,11 +559,11 @@
     "trySomethingNew": "Jaribu kitu kipya"
   },
   "welcomeBack": {
-    "titleShort": "Karibu tena! 👋",
+    "titleShort": "Karibu tena!",
     "bodyShort": "Tunafurahi upo hapa. Endelea pale ulipoacha.",
-    "titleMedium": "Ni vizuri kukuona 💚",
+    "titleMedium": "Ni vizuri kukuona",
     "bodyMedium": "Maisha yanajaa shughuli. hakuna hukumu. Hatua moja ndogo leo inaweza kufanya tofauti.",
-    "titleLong": "Tumekukosa 🌱",
+    "titleLong": "Tumekukosa",
     "bodyLong": "Kuchukua hatua ya kwanza ya kurudi ni sehemu ngumu zaidi. na umeifanya tu. Tuingie kwa upole.",
     "daysSince": "Zimepita <1>siku {{days}}</1> tangu kujisajili kwako kwa mwisho. Nini kinahisi sahihi leo?",
     "quickCheckIn": "Kujisajili kwa haraka",
@@ -572,7 +572,7 @@
     "maybeLater": "Labda baadaye"
   },
   "tour": {
-    "welcome": "Karibu Theralink 👋",
+    "welcome": "Karibu Theralink",
     "welcomeBody": "Msaidizi wako wa kibinafsi wa ustawi wa akili. Tufanye ziara ya haraka ili ujue mahali kila kitu kipo.",
     "letsGo": "Twende",
     "dashboard": "Dashibodi Yako",
@@ -593,7 +593,7 @@
     "closeTour": "Funga ziara"
   },
   "gettingStarted": {
-    "welcomeTitle": "Karibu Theralink 👋",
+    "welcomeTitle": "Karibu Theralink",
     "welcomeBody": "Umekamilisha! Theralink ina kila kitu unachohitaji kusaidia ustawi wako wa kihisia. Tukuonyeshe mazingira.",
     "exploreFeatures": "Chunguza Vipengele",
     "exploreLater": "Nitachunguza baadaye",
@@ -685,7 +685,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "Umefikia lengo lako la hisia! 🎉",
+  "moodGoal.hitTitle": "Umefikia lengo lako la hisia!",
   "moodGoal.hitDescription": "Wastani wako ulikuwa <strong>{{avgMood}}</strong> wiki hii. hilo ni sawa au juu ya lengo lako la {{goalTarget}}.",
   "moodGoal.keepGoal": "Dumisha lengo langu",
   "moodGoal.raiseGoal": "Lipandishe hadi {{value}}",
@@ -743,9 +743,9 @@
   "insights.upgrade": "Pandisha",
   "feedback.sendFeedback": "Tuma Maoni",
   "feedback.helpImprove": "Tusaidie kuboresha Theralink",
-  "feedback.bugReport": "🐛 Ripoti ya Hitilafu",
-  "feedback.featureSuggestion": "💡 Pendekezo la Kipengele",
-  "feedback.other": "💬 Nyingine",
+  "feedback.bugReport": "Ripoti ya Hitilafu",
+  "feedback.featureSuggestion": "Pendekezo la Kipengele",
+  "feedback.other": "Nyingine",
   "feedback.yourMessage": "Ujumbe wako",
   "feedback.placeholder": "Tuambie kilicho akilini mwako...",
   "feedback.submitting": "Inawasilisha...",
@@ -2469,8 +2469,8 @@
     "noActivities": "Hakuna shughuli zilizopatikana kwa kipindi hiki.",
     "moodStress": "Hisia {{mood}}/10",
     "stressLabel": "Msongo {{stress}}/10",
-    "stabilised": "✅ Imetulia",
-    "inProgress": "🔄 Inaendelea"
+    "stabilised": "Imetulia",
+    "inProgress": "Inaendelea"
   },
   "growthPage": {
     "title": "Mtazamo wazi zaidi wa jinsi ulivyokuwa",
@@ -3391,7 +3391,7 @@
     "optionalThoughtsLabel": "Mawazo yoyote? (si lazima)",
     "reflectionPlaceholder": "Andika chochote ungependa kukumbuka...",
     "saving": "Inahifadhi...",
-    "completeSprint": "Kamilisha Sprint 🎉",
+    "completeSprint": "Kamilisha Sprint",
     "completeDay": "Kamilisha Siku",
     "thoughtPrefix": "Wazo: {{thought}}",
     "reframedPrefix": "Asili: {{original}} → Limerekebishwa: {{reframed}}",
