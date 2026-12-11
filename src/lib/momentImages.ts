@@ -70,6 +70,9 @@ export const MOMENT_IMAGES: Record<string, string> = {
   'control-everything': ControlEverythingImg,
   'asking-for-help': AskingForHelpImg,
   'life-figured-out': LifeFiguredOutImg,
+  heartbreak: lowMood,
+  'message-my-ex': stones,
+  'thinking-about-them': overthinking,
 };
 
 /** Photo for a moment path such as "/moments/anger" (or undefined). */

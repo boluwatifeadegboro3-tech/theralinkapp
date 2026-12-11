@@ -54,6 +54,8 @@ const MAP: Record<string, ToolRouteEntry> = {
   tearful_name_it: { itemKey: 'momentTearfulWrite', route: '/moments/tearful', category: 'moments', isTool: true },
   dreading_one_step: { itemKey: 'momentDreadingWrite', route: '/moments/dreading', category: 'moments', isTool: true },
   worst_best_likely: { itemKey: 'momentWorstBestLikelyWrite', route: '/moments/worst-best-likely', category: 'moments', isTool: true },
+  ex_unsent_message: { itemKey: 'momentMessageMyExWrite', route: '/moments/message-my-ex', category: 'moments', isTool: true },
+  ex_whole_picture: { itemKey: 'momentThinkingAboutThemWrite', route: '/moments/thinking-about-them', category: 'moments', isTool: true },
   guilty_repair: { itemKey: 'momentGuiltyWrite', route: '/moments/guilty', category: 'moments', isTool: true },
   self_doubt_reframe: { itemKey: 'momentSelfDoubtWrite', route: '/moments/self-doubt', category: 'moments', isTool: true },
   behavioral_activation: { toolsKey: 'behavioralActivation', route: '/tools?tool=behaviour-log', category: 'patterns', isTool: true },

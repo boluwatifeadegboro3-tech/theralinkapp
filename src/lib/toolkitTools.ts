@@ -41,7 +41,7 @@ export const TOOLKIT_TOOL_IDS = [
   'panic-reset', 'racing-heart-reset', 'sensory-reset', 'anger-cool-down', 'restless-release', 'cant-sleep-settle',
   'overwhelm-reset', 'come-back-to-now', 'numb-reconnect', 'thought-loop-break', 'self-doubt-steady', 'low-mood-lift', 'lonely-ease',
   'shame-ease', 'tearful-settle', 'dread-step', 'guilt-check',
-  'heartbreak-ease', 'jealousy-settle', 'homesick-comfort', 'exam-nerves-steady', 'after-argument-cool',
+  'heartbreak-ease', 'message-ex-pause', 'ex-on-my-mind', 'jealousy-settle', 'homesick-comfort', 'exam-nerves-steady', 'after-argument-cool',
   'pressure-fear-of-failure', 'pressure-saying-no', 'pressure-rest-guilt', 'pressure-feeling-stuck', 'pressure-starting-again', 'pressure-not-enough',
   'pressure-disappointing-people', 'pressure-all-or-nothing', 'pressure-too-hard-on-yourself', 'pressure-overthinking-exhaustion', 'pressure-control-everything', 'pressure-asking-for-help', 'pressure-life-figured-out',
   // assessments
@@ -76,6 +76,8 @@ const TOOLKIT_TOOL_EXTERNAL_PATHS: Partial<Record<ToolkitToolId, string>> = {
   'shame-ease': '/moments/ashamed',
   'tearful-settle': '/moments/tearful',
   'heartbreak-ease': '/moments/heartbreak',
+  'message-ex-pause': '/moments/message-my-ex',
+  'ex-on-my-mind': '/moments/thinking-about-them',
   'jealousy-settle': '/moments/jealous',
   'homesick-comfort': '/moments/homesick',
   'exam-nerves-steady': '/moments/exam-nerves',

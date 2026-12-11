@@ -81,7 +81,10 @@
       "overthinking-exhaustion": "Give your busy mind somewhere to put things down",
       "control-everything": "Sort what you can control from what you can let be",
       "asking-for-help": "Choose who to ask and the words to use",
-      "life-figured-out": "Ease the timeline pressure and find your next step"
+      "life-figured-out": "Ease the timeline pressure and find your next step",
+      "heartbreak": "Steady the ache and choose one kind thing",
+      "message-my-ex": "Pause, and write it where nothing is sent",
+      "thinking-about-them": "See the whole picture, then come back to today"
     },
     "tileRacingHeart": "My heart is racing",
     "tileRestless": "I can't sit still",
@@ -99,7 +102,10 @@
     "tileOverthinkingExhaustion": "I'm worn out from overthinking",
     "tileControlEverything": "I need to control everything",
     "tileAskingForHelp": "I find it hard to ask for help",
-    "tileLifeFiguredOut": "I should have life figured out"
+    "tileLifeFiguredOut": "I should have life figured out",
+    "tileHeartbreak": "I'm heartbroken",
+    "tileMessageMyEx": "I want to message my ex",
+    "tileThinkingAboutThem": "I can't stop thinking about them"
   },
   "chrome": {
     "label": "Right now",

@@ -126,3 +126,55 @@ export function AfterArgumentMoment() {
     />
   );
 }
+
+/** The urge to message an ex — write it here instead, then meet the need another way. */
+export function MessageMyExMoment() {
+  usePageMeta({ title: 'I want to message my ex', description: 'When the pull to text or check on an ex is strong: pause, write it here where nothing is sent, and find another way to meet what you need.' });
+  return (
+    <GuidedStepsMoment
+      momentId="message-my-ex"
+      route="/moments/message-my-ex"
+      resumeTitle="I want to message my ex"
+      toolType="ex_unsent_message"
+      headingPlain="Before you"
+      headingEmphasis="send it"
+      subtitle="The pull to reach out after a breakup can be very strong. It is normal, and it passes."
+      howItWorks="Urges rise, peak and fall like a wave, usually within 20 to 30 minutes. Writing the message somewhere safe lets the feeling out without acting on it in the moment."
+      steps={[
+        { icon: Wind, label: 'Pause before you type', body: 'Put the phone down for a moment. In for four, out for six. Stop if you feel dizzy.', kind: 'breath', durationSeconds: 40 },
+        { icon: Scale, label: 'Notice the pull', body: 'How strong is the urge, from 0 to 10? It will rise and fall. You do not have to act on it now.' },
+        { icon: PenLine, label: 'Write it here instead', body: 'Say everything you want to say. This stays private. Nothing is sent.', kind: 'write', field: 'unsent', placeholder: 'What I want to say is…' },
+        { icon: Heart, label: 'What do you need most?', body: 'Pick the one that fits best right now.', kind: 'choice', field: 'need', options: ['Comfort', 'To feel less alone', 'Answers', 'To let it out'] },
+        { icon: Phone, label: 'Meet that need another way', body: 'Message a friend, write more here, or try a calming Moment. If you still want to send it tomorrow, you can decide then, calmly.' },
+      ]}
+      finishLabel="I paused before sending"
+      doneText="You let the wave pass without acting on it. That takes real strength."
+    />
+  );
+}
+
+/** When an ex keeps filling your thoughts. */
+export function ThinkingAboutThemMoment() {
+  usePageMeta({ title: "I can't stop thinking about them", description: 'When an ex keeps filling your thoughts: give the thoughts a set time, see the whole picture, and bring yourself back to today.' });
+  return (
+    <GuidedStepsMoment
+      momentId="thinking-about-them"
+      route="/moments/thinking-about-them"
+      resumeTitle="I can't stop thinking about them"
+      toolType="ex_whole_picture"
+      headingPlain="When they're"
+      headingEmphasis="on your mind"
+      subtitle="Replaying a relationship after it ends is common. You can make room for it without letting it take the whole day."
+      howItWorks="After a loss the mind keeps returning to what mattered. Seeing the full picture, not only the best moments, and coming back to the present can loosen the loop."
+      steps={[
+        { icon: Wind, label: 'Slow down first', body: 'Three slow breaths, out longer than in. Stop if you feel dizzy.', kind: 'breath', durationSeconds: 30 },
+        { icon: Footprints, label: 'Give the thoughts a time', body: 'Let yourself think about them for ten minutes now, then gently move on. You can come back to it tomorrow.' },
+        { icon: Scale, label: 'See the whole picture', body: 'Write one thing you miss, and one thing that was not right for you.', kind: 'write', field: 'whole_picture', placeholder: 'I miss… and what was not right was…' },
+        { icon: Hand, label: 'Come back to the room', body: 'Name three things you can see and two things you can hear right now.' },
+        { icon: Sprout, label: 'One thing for you today', body: 'What is one small thing you will do today just for you?', kind: 'write', field: 'today', placeholder: 'Today I will…' },
+      ]}
+      finishLabel="I'm back in today"
+      doneText="Thinking about them does not mean you are stuck. Each time you come back to today, it gets a little easier."
+    />
+  );
+}

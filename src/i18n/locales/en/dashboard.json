@@ -3039,7 +3039,9 @@
       "momentTearfulWrite": "Tearful: what it is about",
       "momentDreadingWrite": "Dreading: one small step",
       "momentGuiltyWrite": "Guilt: repair or release",
-      "momentWorstBestLikelyWrite": "Worst, best, most likely"
+      "momentWorstBestLikelyWrite": "Worst, best, most likely",
+      "momentMessageMyExWrite": "A message I did not send",
+      "momentThinkingAboutThemWrite": "The whole picture"
     },
     "preview": {
       "moodBetter": "Felt a bit better afterwards",
