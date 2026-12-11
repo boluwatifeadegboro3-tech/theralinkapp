@@ -11,10 +11,11 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { 
   OrgDashboard, OrgMemberList, OrgInviteManager, OrgAnalytics,
-  OrgWellnessDashboard, OrgSettingsTab, OrgBillingTab, OrgDepartmentsTab, OrgProgressTab 
+  OrgSettingsTab, OrgBillingTab, OrgDepartmentsTab 
 } from '@/components/enterprise';
 import { useEnterprise } from '@/hooks/useEnterprise';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import { OrgInsightsTab } from '@/components/enterprise/OrgInsightsTab';
 import orgPhoto from '@/assets/auth-misty-river.webp';
 import { PageLoader } from '@/components/ui/page-loader';
 
@@ -170,12 +171,13 @@ export default function Enterprise() {
           </TabsContent>
 
           <TabsContent value="analytics" className="space-y-6">
-            <OrgWellnessDashboard
+            <OrgInsightsTab
+              organizationId={organization.id}
+              organizationName={organization.name}
+              isAdmin={isOrgAdmin}
               analytics={analytics}
               memberCount={members.length}
-              organizationName={organization.name}
             />
-            <OrgProgressTab organizationId={organization.id} isAdmin={isOrgAdmin} />
           </TabsContent>
 
           <TabsContent value="billing">

@@ -500,5 +500,35 @@
       "body": "{{checkIns}} check ins and {{modules}} module completions this week. demonstrating active employee investment in mental wellness."
     },
     "footerDisclaimer": "All data is aggregated and anonymised. Individual records are never shared."
+  },
+  "orgInsights": {
+    "adminOnly": "Only organisation admins can see insights.",
+    "usage": {
+      "checkedIn": "Checked in this week",
+      "checkup": "Did a wellbeing check-up",
+      "lessons": "Lessons finished this week"
+    },
+    "reportTitle": "Theralink insights",
+    "weeksTitle": "People using Theralink each week",
+    "active": "active",
+    "checkIns": "check-ins",
+    "usageTitle": "How it's being used",
+    "wellbeingTitle": "Wellbeing and mood",
+    "good": "Doing well",
+    "moderate": "Getting by",
+    "low": "Struggling",
+    "notEnough": "Not shown: fewer than 5 people took part, so no one could be singled out.",
+    "privacy": "Only totals are shown. No one’s own answers are ever visible.",
+    "weeksLabel": "Last 8 weeks",
+    "loadError": "Weekly numbers couldn't load. Please try again.",
+    "noWeeks": "Numbers appear here after the first week.",
+    "thisWeek": "This week: {{n}} of {{total}}",
+    "checkInsCount": "{{n}} check-ins",
+    "usageLabel": "How it's being used",
+    "wellbeingLabel": "Wellbeing and mood",
+    "moodStress": "Mood {{m}}/10 · Stress {{s}}/10",
+    "notEnoughTitle": "Not enough people yet",
+    "notEnoughBody": "Mood, stress and wellbeing show once 5 or more people take part, so no one can be singled out.",
+    "download": "Download report (PDF)"
   }
 }
