@@ -271,7 +271,7 @@ serve(async (req) => {
           const result = await sendPushNotification(
             { endpoint: sub.endpoint, p256dh: sub.p256dh, auth: sub.auth },
             {
-              title: "🔥 Streak at Risk!",
+              title: "Streak at Risk!",
               body: `Don't lose your ${streak}-day streak! Check in before midnight.`,
               icon: "/favicon.ico",
               tag: "streak-reminder",

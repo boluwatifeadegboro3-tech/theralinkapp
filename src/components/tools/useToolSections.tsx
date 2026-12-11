@@ -35,7 +35,6 @@ export interface Section {
   id: string;
   label: string;
   subtitle: string;
-  emoji: string;
   info: string;
   tools: ToolDef[];
 }
@@ -48,14 +47,12 @@ interface ToolStructDef {
 
 interface SectionStructDef {
   id: string;
-  emoji: string;
   tools: ToolStructDef[];
 }
 
 const SECTION_STRUCT: SectionStructDef[] = [
   {
     id: 'thinking',
-    emoji: '🧠',
     tools: [
       { id: 'thought-challenge', component: <ThoughtChallenger /> },
       { id: 'belief-examination', component: <InnerCriticTranslator /> },
@@ -68,7 +65,6 @@ const SECTION_STRUCT: SectionStructDef[] = [
   },
   {
     id: 'emotions',
-    emoji: '💙',
     tools: [
       { id: 'breathing', component: null, externalPath: '/emergency-calm?start=breathing' },
       { id: 'grounding', component: null, externalPath: '/emergency-calm?start=grounding' },
@@ -83,7 +79,6 @@ const SECTION_STRUCT: SectionStructDef[] = [
   },
   {
     id: 'patterns',
-    emoji: '🔁',
     tools: [
       { id: 'behaviour-log', component: <BehavioralActivationLog /> },
       { id: 'rumination-timer', component: <RuminationTimer /> },
@@ -98,7 +93,6 @@ const SECTION_STRUCT: SectionStructDef[] = [
   },
   {
     id: 'psychoeducation',
-    emoji: '📚',
     tools: [
       { id: 'anxiety-cycle', component: <AnxietyCycleExplainer /> },
       { id: 'cognitive-distortions', component: <CognitiveDistortionsGuide /> },
@@ -109,7 +103,6 @@ const SECTION_STRUCT: SectionStructDef[] = [
   },
   {
     id: 'behaviour-change',
-    emoji: '🎯',
     tools: [
       { id: 'habit-tracker', component: <HabitTracker /> },
       { id: 'micro-goals', component: <MicroTaskGoals /> },
@@ -119,7 +112,6 @@ const SECTION_STRUCT: SectionStructDef[] = [
   },
   {
     id: 'safety',
-    emoji: '🛡️',
     tools: [
       { id: 'crisis-plan', component: <CrisisCopingPlan /> },
       { id: 'relapse-prevention', component: <RelapsePreventionPlan /> },
@@ -127,7 +119,6 @@ const SECTION_STRUCT: SectionStructDef[] = [
   },
   {
     id: 'session-prep',
-    emoji: '📋',
     tools: [
       { id: 'session-prep', component: <SessionPrep /> },
       { id: 'weekly-reflection', component: <WeeklyReflection /> },
@@ -139,7 +130,6 @@ const SECTION_STRUCT: SectionStructDef[] = [
   },
   {
     id: 'quick',
-    emoji: '⚡',
     tools: [
       { id: 'reset', component: null, externalPath: '/emergency-calm' },
       { id: 'panic-reset', component: null, externalPath: '/moments/panicky' },
@@ -186,7 +176,6 @@ const SECTION_STRUCT: SectionStructDef[] = [
   },
   {
     id: 'assessments',
-    emoji: '🩺',
     tools: [
       { id: 'phq9', component: null, externalPath: '/assessment/phq9' },
       { id: 'gad7', component: null, externalPath: '/assessment/gad7' },
@@ -205,7 +194,6 @@ export function useToolSections(t: (key: string) => string): Section[] {
     id: s.id,
     label: t(`allToolsHub.sections.${s.id}.label`),
     subtitle: t(`allToolsHub.sections.${s.id}.subtitle`),
-    emoji: s.emoji,
     info: t(`allToolsHub.sections.${s.id}.info`),
     tools: s.tools.map((tl) => ({
       id: tl.id,
@@ -229,10 +217,9 @@ export function useToolSections(t: (key: string) => string): Section[] {
  * useToolSections() rather than re-keying i18n content under new group
  * ids — only the 8 group-level label/subtitle/info strings are new.
  */
-const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
+const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   {
     id: 'anxious-now',
-    emoji: '😮‍💨',
     toolIds: [
       'breathing', 'grounding', 'reset', 'tipp', 'urge-surfing',
       'safe-place', 'self-soothing', 'opposite-action', 'vagus-reset', 'anxiety-cycle', 'window-of-tolerance',
@@ -242,7 +229,6 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
   },
   {
     id: 'thought-loop',
-    emoji: '🧠',
     toolIds: [
       'thought-challenge', 'belief-examination', 'worry-tree',
       'exposure-ladder', 'rumination-timer', 'cognitive-distortions', 'leaves-stream',
@@ -253,42 +239,34 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
   },
   {
     id: 'running-empty',
-    emoji: '🔋',
     toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win'],
   },
   {
     id: 'new-habit',
-    emoji: '🌱',
     toolIds: ['habit-tracker', 'micro-goals', 'change-readiness', 'values-compass'],
   },
   {
     id: 'relationships',
-    emoji: '🤝',
     toolIds: ['boundary-builder', 'communication-templates', 'social-confidence', 'attachment-styles', 'lonely-ease', 'reach-out', 'jealousy-settle', 'after-argument-cool', 'homesick-comfort'],
   },
   {
     id: 'therapy-prep',
-    emoji: '📋',
     toolIds: ['session-prep', 'weekly-reflection', 'trigger-tracker', 'worry-time'],
   },
   {
     id: 'safety-planning',
-    emoji: '🛡️',
     toolIds: ['crisis-plan', 'relapse-prevention'],
   },
   {
     id: 'check-in-self',
-    emoji: '🩺',
     toolIds: ['phq9', 'gad7', 'who5', 'dass21', 'core10', 'ors', 'srs', 'assessment-history'],
   },
   {
     id: 'sleep-difficulties',
-    emoji: '😴',
     toolIds: ['sleep-wind-down'],
   },
   {
     id: 'rejection',
-    emoji: '💔',
     toolIds: ['rejection-reframe', 'heartbreak-ease'],
   },
 ];
@@ -303,7 +281,6 @@ export function useNeedGroups(t: (key: string) => string): Section[] {
     id: group.id,
     label: t(`allToolsHub.needGroups.${group.id}.label`),
     subtitle: t(`allToolsHub.needGroups.${group.id}.subtitle`),
-    emoji: group.emoji,
     info: t(`allToolsHub.needGroups.${group.id}.info`),
     tools: group.toolIds.map((id) => toolById.get(id)).filter((tool): tool is ToolDef => Boolean(tool)),
   }));

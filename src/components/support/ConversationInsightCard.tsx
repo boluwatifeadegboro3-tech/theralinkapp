@@ -15,13 +15,13 @@ export interface ConversationAnalysis {
   escalationReason: string | null;
 }
 
-const SUGGESTION_ACTIONS: Record<string, { path: string; emoji: string }> = {
-  "Practice a grounding skill": { path: "/skill-library", emoji: "🌱" },
-  "Log how you're feeling": { path: "/check-in", emoji: "📊" },
-  "Try a breathing exercise": { path: "/skill-library", emoji: "🫁" },
-  "Write about it in your journal": { path: "/journal", emoji: "📔" },
-  "Explore coping strategies": { path: "/skill-library", emoji: "🧰" },
-  "Take a moment to calm down": { path: "/emergency-calm", emoji: "🌊" },
+const SUGGESTION_ACTIONS: Record<string, { path: string }> = {
+  "Practice a grounding skill": { path: "/skill-library" },
+  "Log how you're feeling": { path: "/check-in" },
+  "Try a breathing exercise": { path: "/skill-library" },
+  "Write about it in your journal": { path: "/journal" },
+  "Explore coping strategies": { path: "/skill-library" },
+  "Take a moment to calm down": { path: "/emergency-calm" },
 };
 
 const EMOTION_COLORS: Record<string, string> = {
@@ -105,7 +105,6 @@ export function ConversationInsightCard({ analysis }: Props) {
                   onClick={() => navigate(action.path)}
                   className="inline-flex items-center gap-1 text-[11px] bg-background hover:bg-accent/60 text-foreground px-2 py-1 rounded-full transition-colors border border-border/40"
                 >
-                  <span>{action.emoji}</span>
                   <span>{suggestion}</span>
                 </button>
               );

@@ -228,7 +228,7 @@ export function useProgressReport() {
       const achievementData = achievements.map(a => ({
         name: (a.achievement as any)?.name || 'Achievement',
         unlockedAt: format(new Date(a.unlocked_at!), 'MMM d, yyyy'),
-        icon: (a.achievement as any)?.icon || '🏆',
+        icon: (a.achievement as any)?.icon || '',
       }));
 
       // Count journal entries (check ins with reflection text)

@@ -1,3 +1,5 @@
+import type { LucideIcon } from 'lucide-react';
+import { Briefcase, CloudRain, Feather, Flame, Footprints, GlassWater, HeartCrack, LifeBuoy, MessageCircle, Pause, PenLine, Repeat, Stethoscope, UserRound, Wallet, Wind } from 'lucide-react';
 export type SpiralV2Phase =
   | 'interrupt'
   | 'situational'
@@ -56,26 +58,26 @@ export type TriggerTag = string;
 
 export const NEXT_ACTION_IDS = ['walk', 'water', 'pause', 'message'] as const;
 
-export const NEXT_ACTION_EMOJI: Record<typeof NEXT_ACTION_IDS[number], string> = {
-  walk: '🚶',
-  water: '💧',
-  pause: '⏸️',
-  message: '💬',
+export const NEXT_ACTION_ICON: Record<typeof NEXT_ACTION_IDS[number], LucideIcon> = {
+  walk: Footprints,
+  water: GlassWater,
+  pause: Pause,
+  message: MessageCircle,
 };
 
-export const SITUATION_EMOJI: Record<SituationType, string> = {
-  panic: '😰',
-  relationship: '💔',
-  work: '💼',
-  overthinking: '🌀',
-  shame: '😞',
-  anger: '😡',
-  loneliness: '😔',
-  grief: '🕊️',
-  health: '🏥',
-  financial: '💰',
-  suicidal: '🆘',
-  custom: '✏️',
+export const SITUATION_ICON: Record<SituationType, LucideIcon> = {
+  panic: Wind,
+  relationship: HeartCrack,
+  work: Briefcase,
+  overthinking: Repeat,
+  shame: CloudRain,
+  anger: Flame,
+  loneliness: UserRound,
+  grief: Feather,
+  health: Stethoscope,
+  financial: Wallet,
+  suicidal: LifeBuoy,
+  custom: PenLine,
 };
 
 export const SITUATION_ORDER: SituationType[] = [

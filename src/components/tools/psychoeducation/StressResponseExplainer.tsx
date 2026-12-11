@@ -10,7 +10,6 @@ const RESPONSES = [
   {
     key: 'fight',
     name: 'Fight',
-    emoji: '👊',
     description: 'Confrontation, anger, aggression, feeling the need to control',
     signs: ['Clenched jaw or fists', 'Raised voice', 'Urge to argue', 'Feeling "fired up"'],
     color: 'bg-red-50 border-red-200',
@@ -18,7 +17,6 @@ const RESPONSES = [
   {
     key: 'flight',
     name: 'Flight',
-    emoji: '🏃',
     description: 'Escape, avoidance, restlessness, urge to leave',
     signs: ['Restless legs', 'Difficulty sitting still', 'Urge to run away', 'Avoiding situations'],
     color: 'bg-orange-50 border-orange-200',
@@ -26,7 +24,6 @@ const RESPONSES = [
   {
     key: 'freeze',
     name: 'Freeze',
-    emoji: '🧊',
     description: 'Shutdown, numbness, dissociation, feeling stuck',
     signs: ['Feeling "blank"', 'Unable to move or speak', 'Zoning out', 'Feeling detached'],
     color: 'bg-blue-50 border-blue-200',
@@ -34,7 +31,6 @@ const RESPONSES = [
   {
     key: 'fawn',
     name: 'Fawn',
-    emoji: '🤝',
     description: 'People-pleasing, over-accommodating, suppressing own needs',
     signs: ['Agreeing to avoid conflict', 'Difficulty saying no', 'Prioritising others\' feelings', 'Losing sense of self'],
     color: 'bg-green-50 border-green-200',
@@ -72,7 +68,6 @@ export function StressResponseExplainer() {
                 className={`text-left rounded-xl border p-3 transition-all ${r.color} ${activeResponse === i ? 'ring-2 ring-primary/30' : 'hover:ring-1 hover:ring-primary/20'}`}
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-lg">{r.emoji}</span>
                   <p className="text-sm font-bold text-foreground">{t(`stressResponseExplainer.responses.${r.key}.name`, r.name)}</p>
                 </div>
                 <p className="text-xs text-muted-foreground leading-snug">{t(`stressResponseExplainer.responses.${r.key}.description`, r.description)}</p>

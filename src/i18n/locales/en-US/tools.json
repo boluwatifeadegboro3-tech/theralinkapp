@@ -563,7 +563,7 @@
     "goalPlaceholder": "e.g., Improve sleep routine",
     "taskPlaceholder": "Add a micro-task...",
     "emptyState": "Create your first goal to get started",
-    "goalCompleted": "🎉 Goal completed!",
+    "goalCompleted": "Goal completed!",
     "howToSummary": "Break a goal into small tasks you can tick off. Finishing small things builds momentum.",
     "howToSteps": [
       "Name a goal you are working toward.",
@@ -593,7 +593,7 @@
       "Move up the ladder as you build confidence."
     ],
     "added": "Added to your ladder",
-    "greatProgress": "Great progress! 🎉",
+    "greatProgress": "Great progress!",
     "everyAttempt": "Every attempt builds strength",
     "cancel": "Go back",
     "toastAddFailedTitle": "Failed to add item",
@@ -1412,9 +1412,9 @@
     "saved": "Reflection saved!",
     "subheading": "Three prompts to close the week with intention",
     "lastReflection": "Last reflection {{time}}",
-    "wentWellLabel": "✅ What went well this week?",
-    "challengedLabel": "🌊 What challenged you?",
-    "doOverLabel": "🔄 One thing you'd do differently",
+    "wentWellLabel": "What went well this week?",
+    "challengedLabel": "What challenged you?",
+    "doOverLabel": "One thing you'd do differently",
     "savingBtn": "Saving…",
     "saveReflectionBtn": "Save reflection",
     "noReflectionsYet": "No reflections yet.",
@@ -1457,9 +1457,9 @@
       "Share my opinion in a discussion"
     ],
     "difficultyLabel": "Difficulty: {{value}}/10",
-    "difficultyLow": "😌 Low",
-    "difficultyMedium": "😐 Medium",
-    "difficultyHigh": "😰 High",
+    "difficultyLow": "Low",
+    "difficultyMedium": "Medium",
+    "difficultyHigh": "High",
     "saving": "Saving…",
     "cancel": "Go back",
     "orPickExample": "Or pick an example:",
@@ -2008,7 +2008,7 @@
       "backToDashboard": "Back to Dashboard"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 Sprint Complete!",
+      "sprintCompleteTitle": "Sprint Complete!",
       "sprintCompleteDesc": "You did it! Check your Growth page to see your progress.",
       "dayCompleteTitle": "Day {{day}} complete!",
       "dayCompleteDesc": "Come back tomorrow for Day {{day}}."

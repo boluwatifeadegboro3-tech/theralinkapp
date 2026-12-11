@@ -161,7 +161,7 @@ serve(async (req) => {
         const result = await sendPushNotification(
           { endpoint: sub.endpoint, p256dh: sub.p256dh, auth: sub.auth },
           {
-            title: title || "💬 New Message from Your Therapist",
+            title: title || "New Message from Your Therapist",
             body: body || "Your therapist sent you a message.",
             icon: "/favicon.ico",
             tag: "therapist-message",

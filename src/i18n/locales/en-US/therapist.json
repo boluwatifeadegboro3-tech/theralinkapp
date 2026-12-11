@@ -2641,7 +2641,7 @@
       "subtitle": "Complete all steps to submit your application for review"
     },
     "success": {
-      "title": "Application Submitted! 🎉",
+      "title": "Application Submitted!",
       "body": "Our team will review your credentials, usually within minutes, up to 24 hours. Keep an eye on your inbox. We'll notify you as soon as a decision is made.",
       "body2": "While you wait, you're welcome to use Theralink the way clients do. Try a check-in, explore the tools, see the experience from their side.",
       "viewStatus": "View application status",

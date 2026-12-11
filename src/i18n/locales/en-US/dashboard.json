@@ -562,11 +562,11 @@
     "trySomethingNew": "Try something new"
   },
   "welcomeBack": {
-    "titleShort": "Welcome back! 👋",
+    "titleShort": "Welcome back!",
     "bodyShort": "We're glad you're here. Pick up right where you left off.",
-    "titleMedium": "It's good to see you 💚",
+    "titleMedium": "It's good to see you",
     "bodyMedium": "Life gets busy. No judgment. A small step today can make a difference.",
-    "titleLong": "We missed you 🌱",
+    "titleLong": "We missed you",
     "bodyLong": "Taking the first step back is the hardest part. And you just did it. Let's ease in gently.",
     "daysSince": "It's been <1>{{days}} days</1> since your last check in. What feels right today?",
     "quickCheckIn": "Quick check in",
@@ -575,7 +575,7 @@
     "maybeLater": "Maybe later"
   },
   "tour": {
-    "welcome": "Welcome to Theralink 👋",
+    "welcome": "Welcome to Theralink",
     "welcomeBody": "Your personal mental wellness companion. Let's take a quick tour so you know your way around.",
     "letsGo": "Let's go",
     "dashboard": "Your Dashboard",
@@ -596,7 +596,7 @@
     "closeTour": "Close tour"
   },
   "gettingStarted": {
-    "welcomeTitle": "Welcome to Theralink 👋",
+    "welcomeTitle": "Welcome to Theralink",
     "welcomeBody": "You're all set! Theralink has everything you need to support your emotional wellbeing. Let's show you around.",
     "exploreFeatures": "Explore Features",
     "exploreLater": "I'll explore later",
@@ -688,7 +688,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "You hit your mood goal! 🎉",
+  "moodGoal.hitTitle": "You hit your mood goal!",
   "moodGoal.hitDescription": "Your average was <strong>{{avgMood}}</strong> this week. That's at or above your target of {{goalTarget}}.",
   "moodGoal.keepGoal": "Keep my goal",
   "moodGoal.raiseGoal": "Raise it to {{value}}",
@@ -746,9 +746,9 @@
   "insights.upgrade": "Upgrade",
   "feedback.sendFeedback": "Send Feedback",
   "feedback.helpImprove": "Help us improve Theralink",
-  "feedback.bugReport": "🐛 Bug Report",
-  "feedback.featureSuggestion": "💡 Feature Suggestion",
-  "feedback.other": "💬 Other",
+  "feedback.bugReport": "Bug Report",
+  "feedback.featureSuggestion": "Feature Suggestion",
+  "feedback.other": "Other",
   "feedback.yourMessage": "Your message",
   "feedback.placeholder": "Tell us what's on your mind...",
   "feedback.submitting": "Submitting...",
@@ -2512,8 +2512,8 @@
     "noActivities": "No activities found for this period.",
     "moodStress": "Mood {{mood}}/10",
     "stressLabel": "Stress {{stress}}/10",
-    "stabilised": "✅ Stabilized",
-    "inProgress": "🔄 In progress"
+    "stabilised": "Stabilized",
+    "inProgress": "In progress"
   },
   "growthPage": {
     "title": "A clearer view of how you have been",
@@ -3438,7 +3438,7 @@
     "optionalThoughtsLabel": "Any thoughts? (optional)",
     "reflectionPlaceholder": "Write anything you'd like to remember...",
     "saving": "Saving...",
-    "completeSprint": "Complete Sprint 🎉",
+    "completeSprint": "Complete Sprint",
     "completeDay": "Complete Day",
     "thoughtPrefix": "Thought: {{thought}}",
     "reframedPrefix": "Original: {{original}} → Reframed: {{reframed}}",

@@ -1,7 +1,7 @@
 import { useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { Quote } from 'lucide-react';
+import { Heart, Leaf, Lightbulb, Quote, Sprout, Star, Sun, Waves, type LucideIcon } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Card, CardContent } from '@/components/ui/card';
 import { FeatureInfo } from '@/components/ui/feature-info';
@@ -19,14 +19,14 @@ const CATEGORY_COLORS: Record<QuoteCategory, string> = {
   general: 'from-primary/10 to-accent/10',
 };
 
-const CATEGORY_ICONS: Record<QuoteCategory, string> = {
-  anxiety: '🌊',
-  low_mood: '☀️',
-  burnout: '🌿',
-  relationships: '💝',
-  self_worth: '🌱',
-  clarity: '💡',
-  general: '🌟',
+const CATEGORY_ICONS: Record<QuoteCategory, LucideIcon> = {
+  anxiety: Waves,
+  low_mood: Sun,
+  burnout: Leaf,
+  relationships: Heart,
+  self_worth: Sprout,
+  clarity: Lightbulb,
+  general: Star,
 };
 
 export function DailyQuote() {
@@ -40,7 +40,7 @@ export function DailyQuote() {
   }, [profile?.onboarding_goals, t]);
   
   const gradientClass = CATEGORY_COLORS[category];
-  const emoji = CATEGORY_ICONS[category];
+  const CategoryIcon = CATEGORY_ICONS[category];
 
   // Mark quote as read after 3 seconds
   useEffect(() => {
@@ -60,8 +60,8 @@ export function DailyQuote() {
       <Card className={`relative overflow-hidden border-none shadow-sm bg-gradient-to-br ${gradientClass}`}>
         <CardContent className="p-5">
           <div className="flex items-start gap-3">
-            <div className="shrink-0 w-10 h-10 rounded-full bg-background/60 flex items-center justify-center text-xl">
-              {emoji}
+            <div className="shrink-0 w-10 h-10 rounded-full bg-background/60 flex items-center justify-center">
+              <CategoryIcon className="h-5 w-5 text-primary" aria-hidden="true" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-2">

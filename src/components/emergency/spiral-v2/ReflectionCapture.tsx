@@ -5,18 +5,18 @@ import { Button } from '@/components/ui/button';
 import { haptics } from '@/utils/haptics';
 
 const LEARNING_OPTIONS = [
-  { id: 'handle', label: 'I can handle it', emoji: '💪' },
-  { id: 'support', label: 'I need support', emoji: '🤝' },
-  { id: 'rest', label: 'I need rest', emoji: '😴' },
-  { id: 'pass', label: 'It will pass', emoji: '🌊' },
+  { id: 'handle', label: 'I can handle it' },
+  { id: 'support', label: 'I need support' },
+  { id: 'rest', label: 'I need rest' },
+  { id: 'pass', label: 'It will pass' },
 ];
 
 const HELPFUL_OPTIONS = [
-  { id: 'breathing', label: 'Breathing', emoji: '🌬️' },
-  { id: 'naming', label: 'Naming it', emoji: '🏷️' },
-  { id: 'reframing', label: 'Reframing', emoji: '🔄' },
-  { id: 'action', label: 'The action step', emoji: '👣' },
-  { id: 'thera', label: 'Talking to Thera', emoji: '💬' },
+  { id: 'breathing', label: 'Breathing' },
+  { id: 'naming', label: 'Naming it' },
+  { id: 'reframing', label: 'Reframing' },
+  { id: 'action', label: 'The action step' },
+  { id: 'thera', label: 'Talking to Thera' },
 ];
 
 interface ReflectionCaptureProps {
@@ -60,7 +60,7 @@ export function ReflectionCapture({ onComplete }: ReflectionCaptureProps) {
                   onClick={() => handleLearning(opt.id)}
                   className="w-full justify-start text-left h-auto py-3 px-4 active:scale-[0.98]"
                 >
-                  <span className="mr-3 text-lg">{opt.emoji}</span>
+                  
                   <span className="text-sm">{t(`reflectionCapture.learningOptions.${opt.id}`, opt.label)}</span>
                 </Button>
               ))}
@@ -84,7 +84,7 @@ export function ReflectionCapture({ onComplete }: ReflectionCaptureProps) {
                   onClick={() => handleHelpful(opt.id)}
                   className="w-full justify-start text-left h-auto py-3 px-4 active:scale-[0.98]"
                 >
-                  <span className="mr-3 text-lg">{opt.emoji}</span>
+                  
                   <span className="text-sm">{t(`reflectionCapture.helpfulOptions.${opt.id}`, opt.label)}</span>
                 </Button>
               ))}

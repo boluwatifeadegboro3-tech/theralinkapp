@@ -73,7 +73,7 @@ const getEmailTemplate = (
   switch (type) {
     case "credential_approved":
       return {
-        subject: "🎉 Your Therapist Credentials Have Been Approved!",
+        subject: "Your Therapist Credentials Have Been Approved!",
         html: `
           <div style="${baseStyles}">
             <div style="max-width: 600px; margin: 0 auto; padding: 20px;">

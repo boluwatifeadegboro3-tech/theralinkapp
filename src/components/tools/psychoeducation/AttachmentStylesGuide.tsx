@@ -8,7 +8,6 @@ const STYLES = [
   {
     key: 'secure',
     name: 'Secure',
-    emoji: '🌿',
     core: 'Comfortable with closeness and independence',
     traits: ['Trusts others and themselves', 'Communicates needs openly', 'Handles conflict constructively', 'Can be alone without anxiety'],
     color: 'bg-green-50 border-green-200',
@@ -16,7 +15,6 @@ const STYLES = [
   {
     key: 'anxious',
     name: 'Anxious',
-    emoji: '💓',
     core: 'Craves closeness but fears rejection',
     traits: ['Needs frequent reassurance', 'Hyper-aware of partner\'s mood', 'Fear of abandonment', 'May become clingy under stress'],
     color: 'bg-rose-50 border-rose-200',
@@ -24,7 +22,6 @@ const STYLES = [
   {
     key: 'avoidant',
     name: 'Avoidant',
-    emoji: '🛡️',
     core: 'Values independence, uncomfortable with vulnerability',
     traits: ['Withdraws when things get close', 'Difficulty expressing emotions', 'Values self-reliance highly', 'May seem distant or dismissive'],
     color: 'bg-blue-50 border-blue-200',
@@ -32,7 +29,6 @@ const STYLES = [
   {
     key: 'disorganised',
     name: 'Disorganised',
-    emoji: '🌀',
     core: 'Wants closeness but fears it. Push-pull dynamic',
     traits: ['Unpredictable in relationships', 'Difficulty trusting others', 'May swing between anxious and avoidant', 'Often linked to early trauma'],
     color: 'bg-purple-50 border-purple-200',
@@ -68,7 +64,6 @@ export function AttachmentStylesGuide() {
               className={`w-full text-left rounded-xl border p-3 transition-all ${s.color} ${activeStyle === i ? 'ring-2 ring-primary/30' : 'hover:ring-1 hover:ring-primary/20'}`}
             >
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-lg">{s.emoji}</span>
                 <p className="text-sm font-bold text-foreground">{t(`attachmentStylesGuide.styles.${s.key}.name`, s.name)}</p>
               </div>
               <p className="text-xs text-muted-foreground">{t(`attachmentStylesGuide.styles.${s.key}.core`, s.core)}</p>

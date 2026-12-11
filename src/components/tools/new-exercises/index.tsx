@@ -146,7 +146,7 @@ export function LeavesOnAStream() {
                   className="absolute left-0 max-w-[60%] truncate rounded-full border border-primary/30 bg-card px-3 py-1.5 text-sm text-foreground shadow-sm"
                   style={{ top: `${25 + (i % 3) * 22}%` }}
                 >
-                  🍃 {leaf.text}
+                  {leaf.text}
                 </motion.div>
               ))}
             </AnimatePresence>

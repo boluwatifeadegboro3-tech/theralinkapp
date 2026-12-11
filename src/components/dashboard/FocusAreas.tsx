@@ -479,7 +479,7 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
                       </div>
                       {aiInsight.skillConnection && (
                         <p className="text-xs text-muted-foreground italic pl-6">
-                          💡 {aiInsight.skillConnection}
+                          {aiInsight.skillConnection}
                         </p>
                       )}
                     </div>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { haptics } from '@/utils/haptics';
-import { NEXT_ACTION_IDS, NEXT_ACTION_EMOJI } from './types';
+import { NEXT_ACTION_IDS, NEXT_ACTION_ICON } from './types';
 import { useTranslation } from 'react-i18next';
 
 interface TimeHorizonPhaseProps {
@@ -14,7 +14,7 @@ export function TimeHorizonPhase({ onSelect }: TimeHorizonPhaseProps) {
 
   const NEXT_ACTIONS = NEXT_ACTION_IDS.map((id) => ({
     id,
-    emoji: NEXT_ACTION_EMOJI[id],
+    Icon: NEXT_ACTION_ICON[id],
     label: t(`nextActions.${id}.label`),
     affirmation: t(`nextActions.${id}.affirmation`),
   }));
@@ -63,7 +63,7 @@ export function TimeHorizonPhase({ onSelect }: TimeHorizonPhaseProps) {
                   onClick={() => handleSelect(action.id)}
                   className="flex flex-col items-center gap-2 p-5 rounded-xl border border-border bg-card hover:bg-accent/50 hover:border-primary/30 transition-all active:scale-[0.97]"
                 >
-                  <span className="text-2xl">{action.emoji}</span>
+                  <action.Icon className="h-6 w-6 text-primary" aria-hidden="true" />
                   <span className="text-sm font-medium text-foreground">{action.label}</span>
                 </motion.button>
               ))}
@@ -76,9 +76,6 @@ export function TimeHorizonPhase({ onSelect }: TimeHorizonPhaseProps) {
             animate={{ opacity: 1, scale: 1 }}
             className="flex flex-col items-center text-center gap-4 px-4"
           >
-            <span className="text-4xl">
-              {NEXT_ACTIONS.find(a => a.id === selected)?.emoji}
-            </span>
             <p className="text-lg text-foreground font-light leading-relaxed max-w-xs">
               {NEXT_ACTIONS.find(a => a.id === selected)?.affirmation || t('timeHorizonPhase.defaultAffirmation')}
             </p>
