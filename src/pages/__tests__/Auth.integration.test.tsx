@@ -73,7 +73,7 @@ describe("Auth Integration Tests", () => {
     it("renders login form by default", () => {
       renderAuth();
       
-      expect(screen.getByText("Sign In")).toBeInTheDocument();
+      expect(screen.getByText("Sign in")).toBeInTheDocument();
       expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
       expect(screen.getByLabelText(/password/i, { selector: "input" })).toBeInTheDocument();
     });
