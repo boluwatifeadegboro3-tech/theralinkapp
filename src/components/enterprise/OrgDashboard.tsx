@@ -1,208 +1,105 @@
 import { useTranslation } from 'react-i18next';
-import { TrendingUp, TrendingDown, Minus, Users, Heart, Brain, Activity } from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
+import { Lock } from 'lucide-react';
 
 interface OrgAnalytics {
   totalMembers: number;
   averageMoodScore: number;
   averageStressScore: number;
-  wellBeingDistribution: {
-    good: number;
-    moderate: number;
-    low: number;
-  };
+  wellBeingDistribution: { good: number; moderate: number; low: number };
   engagementRate: number;
   assessmentCompletionRate: number;
   moodTrend: 'up' | 'down' | 'stable';
   checkInsThisWeek: number;
   modulesCompletedThisWeek: number;
+  peopleCheckedIn?: number;
+  peopleWithWellbeing?: number;
 }
 
 interface OrgDashboardProps {
-  organization: {
-    id: string;
-    name: string;
-    type: string;
-  };
+  organization: { id: string; name: string; type: string };
   analytics: OrgAnalytics | null;
   memberCount: number;
-  license: {
-    seat_count: number;
-    used_seats: number;
-  } | null;
+  license: { seat_count: number; used_seats: number } | null;
 }
 
-export function OrgDashboard({ organization, analytics, memberCount, license }: OrgDashboardProps) {
-  const { t } = useTranslation('enterprise');
-  const TrendIcon = analytics?.moodTrend === 'up'
-    ? TrendingUp 
-    : analytics?.moodTrend === 'down' 
-    ? TrendingDown 
-    : Minus;
+/** Smallest group whose totals are shown, so no one person can be singled out. */
+export const MIN_GROUP = 5;
 
-  const trendColor = analytics?.moodTrend === 'up'
-    ? 'text-success'
-    : analytics?.moodTrend === 'down'
-    ? 'text-destructive'
-    : 'text-muted-foreground';
+function Tile({ value, label }: { value: string; label: string }) {
+  return (
+    <div className="rounded-[20px] border border-border/70 bg-card p-4">
+      <p className="font-display text-[28px] leading-none text-foreground">{value}</p>
+      <p className="mt-1.5 text-[13px] text-muted-foreground">{label}</p>
+    </div>
+  );
+}
+
+const sectionLabel = 'px-1 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground';
+
+export function OrgDashboard({ analytics, memberCount }: OrgDashboardProps) {
+  const { t } = useTranslation('enterprise');
+  const checkedIn = analytics?.peopleCheckedIn ?? 0;
+  const scored = analytics?.peopleWithWellbeing ?? 0;
+  const showMood = checkedIn >= MIN_GROUP && !!analytics?.averageMoodScore;
+  const dist = analytics?.wellBeingDistribution;
+  const showDist = scored >= MIN_GROUP && !!dist;
+  const bands = dist ? [
+    { key: 'good', label: t('orgDashboard.good'), value: dist.good, cls: 'bg-forest' },
+    { key: 'moderate', label: t('orgDashboard.moderate'), value: dist.moderate, cls: 'bg-sage' },
+    { key: 'low', label: t('orgDashboard.low'), value: dist.low, cls: 'bg-destructive/70' },
+  ] : [];
 
   return (
-    <div className="space-y-6">
-      {/* Key Metrics */}
-      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card>
-          <CardContent className="p-4">
-            <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                <Users className="w-5 h-5 text-primary" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold">{memberCount}</p>
-                <p className="text-sm text-muted-foreground">{t('orgDashboard.activeMembers')}</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-4">
-            <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-rose-100 dark:bg-rose-950/30 flex items-center justify-center">
-                <Heart className="w-5 h-5 text-rose-500" />
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <p className="text-2xl font-bold">
-                    {analytics?.averageMoodScore?.toFixed(1) || '-'}
-                  </p>
-                  <TrendIcon className={`w-4 h-4 ${trendColor}`} />
-                </div>
-                <p className="text-sm text-muted-foreground">{t('orgDashboard.avgMood')}</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-4">
-            <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-950/30 flex items-center justify-center">
-                <Brain className="w-5 h-5 text-blue-500" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold">
-                  {analytics?.averageStressScore?.toFixed(1) || '-'}
-                </p>
-                <p className="text-sm text-muted-foreground">{t('orgDashboard.avgStress')}</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-4">
-            <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-success/10 flex items-center justify-center">
-                <Activity className="w-5 h-5 text-success" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold">
-                  {analytics?.engagementRate ? `${Math.round(analytics.engagementRate)}%` : '-'}
-                </p>
-                <p className="text-sm text-muted-foreground">{t('orgDashboard.engagementRate')}</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Wellbeing Distribution */}
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('orgDashboard.teamWellbeingDistribution')}</CardTitle>
-          <CardDescription>
-            {t('orgDashboard.teamWellbeingDistributionDesc')}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          {analytics?.wellBeingDistribution ? (
-            <div className="space-y-4">
-              <div className="flex items-center gap-4">
-                <div className="w-20 text-sm font-medium text-success">{t('orgDashboard.good')}</div>
-                <div className="flex-1">
-                  <Progress value={analytics.wellBeingDistribution.good} className="h-3" />
-                </div>
-                <div className="w-12 text-sm text-right">
-                  {Math.round(analytics.wellBeingDistribution.good)}%
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-20 text-sm font-medium text-warning">{t('orgDashboard.moderate')}</div>
-                <div className="flex-1">
-                  <Progress value={analytics.wellBeingDistribution.moderate} className="h-3" />
-                </div>
-                <div className="w-12 text-sm text-right">
-                  {Math.round(analytics.wellBeingDistribution.moderate)}%
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-20 text-sm font-medium text-destructive">{t('orgDashboard.low')}</div>
-                <div className="flex-1">
-                  <Progress value={analytics.wellBeingDistribution.low} className="h-3" />
-                </div>
-                <div className="w-12 text-sm text-right">
-                  {Math.round(analytics.wellBeingDistribution.low)}%
-                </div>
-              </div>
-            </div>
-          ) : (
-            <p className="text-muted-foreground text-center py-8">
-              {t('orgDashboard.notEnoughData')}
-            </p>
+    <div className="space-y-5">
+      <section aria-labelledby="org-week" className="space-y-2">
+        <h2 id="org-week" className={sectionLabel}>{t('orgDashboard.thisWeek', 'This week')}</h2>
+        <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+          <Tile value={String(memberCount)} label={t('orgDashboard.activeMembersShort', 'Active members')} />
+          <Tile value={analytics ? `${Math.round(analytics.engagementRate || 0)}%` : '–'} label={t('orgDashboard.usedTheralink', 'Used Theralink')} />
+          <Tile value={String(analytics?.checkInsThisWeek ?? 0)} label={t('orgDashboard.checkIns', 'Check-ins')} />
+          <Tile value={String(analytics?.modulesCompletedThisWeek ?? 0)} label={t('orgDashboard.lessonsFinished', 'Lessons finished')} />
+          {showMood && analytics && (
+            <>
+              <Tile value={analytics.averageMoodScore.toFixed(1)} label={t('orgDashboard.avgMoodShort', 'Average mood (1–10)')} />
+              <Tile value={analytics.averageStressScore.toFixed(1)} label={t('orgDashboard.avgStressShort', 'Average stress (1–10)')} />
+            </>
           )}
-        </CardContent>
-      </Card>
+        </div>
+      </section>
 
-      {/* Weekly Activity */}
-      <div className="grid md:grid-cols-2 gap-4">
-        <Card>
-          <CardHeader>
-            <CardTitle>{t('orgDashboard.thisWeeksActivity')}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">{t('orgDashboard.checkInsCompleted')}</span>
-                <span className="font-semibold">{analytics?.checkInsThisWeek || 0}</span>
+      <section aria-labelledby="org-wellbeing" className="space-y-2">
+        <h2 id="org-wellbeing" className={sectionLabel}>{t('orgDashboard.teamWellbeing', 'Team wellbeing')}</h2>
+        <div className="rounded-[20px] border border-border/70 bg-card p-4">
+          {showDist ? (
+            <>
+              <div className="flex h-3 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+                {bands.map((b) => <span key={b.key} className={b.cls} style={{ width: `${b.value}%` }} />)}
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">{t('orgDashboard.modulesCompleted')}</span>
-                <span className="font-semibold">{analytics?.modulesCompletedThisWeek || 0}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">{t('orgDashboard.assessmentCompletion')}</span>
-                <span className="font-semibold">
-                  {analytics?.assessmentCompletionRate
-                    ? `${Math.round(analytics.assessmentCompletionRate)}%`
-                    : '-'}
-                </span>
+              <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
+                {bands.map((b) => (
+                  <div key={b.key}>
+                    <dt className="text-[13px] text-muted-foreground">{b.label}</dt>
+                    <dd className="font-display text-xl text-foreground">{Math.round(b.value)}%</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          ) : (
+            <div className="flex items-start gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground" aria-hidden="true"><Lock className="h-4 w-4" /></span>
+              <div>
+                <p className="text-[15px] font-semibold text-foreground">{t('orgDashboard.notEnoughYet', 'Not enough check-ins yet')}</p>
+                <p className="mt-0.5 text-[13px] text-muted-foreground">{t('orgDashboard.groupRule', 'Shown once {{count}} or more people check in, so no one can be singled out.', { count: MIN_GROUP })}</p>
               </div>
             </div>
-          </CardContent>
-        </Card>
+          )}
+        </div>
+      </section>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>{t('orgDashboard.privacyNotice')}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm text-muted-foreground">
-              {t('orgDashboard.privacyNoticeBody')}
-            </p>
-          </CardContent>
-        </Card>
-      </div>
+      <p className="flex items-center justify-center gap-1.5 text-center text-[12.5px] text-muted-foreground">
+        <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        {t('orgDashboard.privacyLine', 'Only totals are shown. No one’s own answers are ever visible.')}
+      </p>
     </div>
   );
 }
