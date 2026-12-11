@@ -2035,7 +2035,13 @@
       "errorDesc": "Failed to generate session prep."
     },
     "loadErrorTitle": "Couldn't load your dashboard",
-    "loadErrorDesc": "Something went wrong loading your clients. Please try again."
+    "loadErrorDesc": "Something went wrong loading your clients. Please try again.",
+    "previewAsClient": {
+      "title": "Preview as client",
+      "description": "See your profile exactly as clients see it.",
+      "cta": "Open",
+      "newTab": "(opens in a new tab)"
+    }
   },
   "welcome": {
     "meta": {
