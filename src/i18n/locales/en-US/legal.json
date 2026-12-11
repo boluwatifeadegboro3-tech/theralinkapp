@@ -1113,5 +1113,18 @@
       "title": "Need help?",
       "body": "Questions about privacy or security? Contact us at <1>info@theralinkapp.me</1>. You can also read the <2>Security FAQ</2>."
     }
+  },
+  "legalPage": {
+    "crumb": "Legal",
+    "kicker": "Legal",
+    "dangerLead": "In danger now?",
+    "dangerLink": "Get help now",
+    "onThisPage": "On this page",
+    "questions": "Questions?",
+    "alsoSee": "Also see:",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "trust": "Trust Centre",
+    "back": "Back"
   }
 }
