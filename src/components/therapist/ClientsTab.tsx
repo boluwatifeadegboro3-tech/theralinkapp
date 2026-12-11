@@ -14,6 +14,8 @@ import { PendingClientCard } from './PendingClientCard';
 import { PendingInvitationCard, type PendingInvitationRow } from './PendingInvitationCard';
 import { ClientDetailPanel } from './ClientDetailPanel';
 import { TherapistInviteLinkCard } from './TherapistInviteLinkCard';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import clientsPhoto from '@/assets/focus-stones.webp';
 import { ImportClientsDialog } from './ImportClientsDialog';
 import { riseIn } from '@/lib/motion';
 import type { Client } from './types';
@@ -148,11 +150,10 @@ export function ClientsTab({
 
   const moodFilters: { key: MoodFilter; label: string; icon?: React.ReactNode }[] = [
     { key: 'all', label: t('clients.filterAll') },
-    { key: 'risk', label: t('clients.filterRisk'), icon: <AlertTriangle className="h-3 w-3" /> },
-    { key: 'up', label: t('clients.filterUp'), icon: <TrendingUp className="h-3 w-3" /> },
-    { key: 'down', label: t('clients.filterDown'), icon: <TrendingDown className="h-3 w-3" /> },
-    { key: 'stable', label: t('clients.filterStable'), icon: <Minus className="h-3 w-3" /> },
-    { key: 'low-engagement', label: t('clients.filterLowEngagement'), icon: <UserX className="h-3 w-3" /> },
+    { key: 'risk', label: t('clients.filterNeedsAttention', 'Needs attention') },
+    { key: 'up', label: t('clients.filterImproving', 'Improving') },
+    { key: 'down', label: t('clients.filterDropping', 'Dropping') },
+    { key: 'low-engagement', label: t('clients.filterQuiet', 'Quiet') },
   ];
 
   // Pending invitations/direct-invites strip — shown regardless of whether
@@ -237,20 +238,18 @@ export function ClientsTab({
   } else {
     content = (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold text-foreground">{t('clientsTab.headerTitle')}</h2>
-        <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="outline" onClick={() => setImportOpen(true)}>
-          <Upload className="h-4 w-4 mr-2" aria-hidden="true" />
-          Import clients
-        </Button>
-        <Button size="sm" onClick={onInviteClick}>
-          <UserPlus className="h-4 w-4 mr-2" />
-          {t('clientsTab.inviteButton')}
-        </Button>
-        </div>
-      </div>
-      <TherapistInviteLinkCard />
+      <PhotoHeader
+        image={clientsPhoto}
+        title={t('clientsTab.headerTitle')}
+        subtitle={activeClients.filter(c => c.hasRiskFlag).length > 0
+          ? t('clientsTab.headerSummaryAttention', '{{count}} active · {{attention}} need attention', { count: activeClients.length, attention: activeClients.filter(c => c.hasRiskFlag).length })
+          : t('clientsTab.headerSummary', '{{count}} active', { count: activeClients.length })}
+        corner={
+          <button type="button" onClick={onInviteClick} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-forest px-4 text-sm font-semibold text-forest-foreground">
+            <UserPlus className="h-4 w-4" aria-hidden="true" /> {t('clientsTab.inviteShort', 'Invite')}
+          </button>
+        }
+      />
       {pendingStrip}
 
       {/* Search + filters */}
@@ -281,39 +280,30 @@ export function ClientsTab({
                   <button
                     key={f.key}
                     onClick={() => setMoodFilter(f.key)}
-                    className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
+                    aria-pressed={moodFilter === f.key}
+                    className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1 px-3.5 py-2 rounded-full text-sm font-semibold border transition-colors ${
                       moodFilter === f.key
-                        ? 'bg-primary text-primary-foreground border-primary'
-                        : 'bg-background text-muted-foreground border-border hover:border-primary/40 hover:text-foreground'
+                        ? 'bg-forest text-forest-foreground border-forest'
+                        : 'bg-card text-muted-foreground border-card-border hover:text-foreground'
                     }`}
                   >
-                    {f.icon}
                     {f.label}
-                    {f.key !== 'all' && (
-                      <span className="opacity-70">
-                        ({f.key === 'risk' ? activeClients.filter(c => c.hasRiskFlag).length
-                          : f.key === 'up' ? activeClients.filter(c => c.moodTrend === 'up').length
-                          : f.key === 'down' ? activeClients.filter(c => c.moodTrend === 'down').length
-                          : f.key === 'low-engagement' ? activeClients.filter(c => c.engagementLevel === 'low').length
-                          : activeClients.filter(c => c.moodTrend === 'stable').length})
-                      </span>
-                    )}
+                    {(() => {
+                      const n = f.key === 'all' ? activeClients.length
+                        : f.key === 'risk' ? activeClients.filter(c => c.hasRiskFlag).length
+                        : f.key === 'up' ? activeClients.filter(c => c.moodTrend === 'up').length
+                        : f.key === 'down' ? activeClients.filter(c => c.moodTrend === 'down').length
+                        : f.key === 'low-engagement' ? activeClients.filter(c => c.engagementLevel === 'low').length
+                        : activeClients.filter(c => c.moodTrend === 'stable').length;
+                      return n > 0 ? <span className="opacity-80"> · {n}</span> : null;
+                    })()}
                   </button>
                 ))}
               </div>
               <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-background to-transparent sm:hidden" />
             </div>
 
-            <Select value={sortBy} onValueChange={(v) => setSortBy(v as ClientSortOption)}>
-              <SelectTrigger className="h-8 w-[150px] shrink-0 text-xs" aria-label={t('clients.sortAria')}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="last-active">{t('clients.sortLastActive')}</SelectItem>
-                <SelectItem value="risk">{t('clients.sortRiskSeverity')}</SelectItem>
-                <SelectItem value="name">{t('clients.sortName')}</SelectItem>
-              </SelectContent>
-            </Select>
+
           </div>
 
         </div>
@@ -328,43 +318,27 @@ export function ClientsTab({
         </Card>
       )}
 
-      {/* Needs attention panel */}
-      {riskFlagClients.length > 0 && (
-        <div className="mb-4 rounded-xl border border-destructive/40 bg-destructive/5 overflow-hidden">
-          <div className="flex items-center gap-2.5 px-4 py-3 bg-destructive/10 border-b border-destructive/20">
-            <div className="w-7 h-7 rounded-full bg-destructive/20 flex items-center justify-center shrink-0">
-              <AlertTriangle className="h-4 w-4 text-destructive" />
-            </div>
-            <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-destructive">{t('clientsTab.needsAttentionTitle')}</p>
-              <p className="text-xs text-destructive/70">
-                {t('clientsTab.needsAttentionCount', { count: riskFlagClients.length })}
-              </p>
-            </div>
-            <Badge variant="destructive" className="text-xs shrink-0">{riskFlagClients.length}</Badge>
+      {/* One list: clients who need attention first, then everyone else */}
+      {filteredActive.length > 0 && (
+        <section aria-labelledby="clients-list-heading">
+          <div className="mb-2.5 flex items-center justify-between px-1">
+            <h2 id="clients-list-heading" className="text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+              {t('stats.activeClients')}
+              {(search || moodFilter !== 'all') ? ` · ${filteredActive.length} / ${activeClients.length}` : ''}
+            </h2>
+            <Select value={sortBy} onValueChange={(v) => setSortBy(v as ClientSortOption)}>
+              <SelectTrigger className="h-8 w-auto shrink-0 gap-1 border-0 bg-transparent px-1 text-sm font-semibold text-muted-foreground shadow-none" aria-label={t('clients.sortAria')}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="last-active">{t('clients.sortLastActive')}</SelectItem>
+                <SelectItem value="risk">{t('clients.sortRiskSeverity')}</SelectItem>
+                <SelectItem value="name">{t('clients.sortName')}</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
-          <div className="divide-y divide-destructive/10">
-            {riskFlagClients.map((client) => (
-              <div key={client.id} className="cursor-pointer hover:bg-destructive/5 transition-colors" onClick={() => handleViewDetail(client)}>
-                <RiskFlagClientCard client={client} onViewDetails={handleViewDetail} />
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Active clients */}
-      {normalClients.length > 0 && (
-        <div>
-          <h3 className="text-sm font-medium text-muted-foreground mb-2 flex items-center gap-2">
-            {t('stats.activeClients')} ({filteredActive.length}
-            {search || moodFilter !== 'all' ? ` / ${activeClients.length}` : ''})
-            {(search || moodFilter !== 'all') && (
-              <Badge variant="secondary" className="text-[10px]">{t('clients.filtered')}</Badge>
-            )}
-          </h3>
-          <div className="grid gap-3">
-            {normalClients.map((client) => (
+          <div className="divide-y divide-border/60 rounded-3xl border border-card-border bg-card px-4">
+            {[...riskFlagClients, ...normalClients].map((client) => (
               <ClientCard
                 key={client.id}
                 client={client}
@@ -376,12 +350,18 @@ export function ClientsTab({
                 onNameChange={onNameChange}
                 onAssignExercise={onAssignExercise}
                 onViewDetail={() => handleViewDetail(client)}
-
               />
             ))}
           </div>
-        </div>
+        </section>
       )}
+
+      <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1">
+        <button type="button" onClick={() => setImportOpen(true)} className="text-sm font-semibold text-primary hover:underline">
+          {t('clientsTab.importClients', 'Import clients')}
+        </button>
+      </div>
+      <TherapistInviteLinkCard />
 
     </div>
     );
