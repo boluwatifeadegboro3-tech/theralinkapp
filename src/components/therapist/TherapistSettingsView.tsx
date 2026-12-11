@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Settings, User, MessageCircle, Lock, CalendarDays, Bell, Puzzle, Download, HelpCircle, Trash2, Globe, Bug, Compass } from 'lucide-react';
+import { Settings, MessageCircle, Lock, CalendarDays, Bell, Puzzle, Download, HelpCircle, Trash2, Globe, Bug } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
@@ -21,27 +21,44 @@ import { CardPaymentsCard } from './settings/CardPaymentsCard';
 import { TherapistHelpSupportCard } from './settings/TherapistHelpSupportCard';
 import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCard';
 import { BugReportCard } from '@/components/settings/BugReportCard';
-import { useNavigate } from 'react-router-dom';
 
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import settingsPhoto from '@/assets/landing-forest.webp';
+import { ChevronRight } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
+import { cn } from '@/lib/utils';
 import type { Client } from './types';
 import type { TherapistView } from './TherapistSidebar';
 
-function SettingsSection({ value, icon: Icon, title, children }: { value: string; icon: any; title: string; children: React.ReactNode }) {
+type Panel = 'discoverability' | 'messaging' | 'notifications' | 'integrations' | 'security' | 'data' | 'support' | 'bug' | 'danger';
+const PANELS: Panel[] = ['discoverability', 'messaging', 'notifications', 'integrations', 'security', 'data', 'support', 'bug', 'danger'];
+
+function Row({ icon: Icon, tone, title, value, onClick }: { icon: typeof Settings; tone: string; title: string; value?: string; onClick: () => void }) {
   return (
-    <AccordionItem value={value} className="rounded-[18px] border border-card-border bg-card px-4">
-      <AccordionTrigger className="py-4 hover:no-underline">
-        <span className="text-sm font-medium text-foreground flex items-center gap-3">
-          <span className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-            <Icon className="h-4 w-4 text-primary" strokeWidth={1.6} />
-          </span>
-          {title}
+    <li>
+      <button
+        type="button"
+        onClick={onClick}
+        className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+      >
+        <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] text-white', tone)} aria-hidden="true">
+          <Icon className="h-4 w-4" strokeWidth={1.8} />
         </span>
-      </AccordionTrigger>
-      <AccordionContent className="pb-4">
-        {children}
-      </AccordionContent>
-    </AccordionItem>
+        <span className="min-w-0 flex-1 text-[15px] font-medium text-foreground">{title}</span>
+        {value && <span className="shrink-0 text-[13px] text-muted-foreground">{value}</span>}
+        <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground/60" aria-hidden="true" />
+      </button>
+    </li>
+  );
+}
+
+function Group({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <section aria-labelledby={id}>
+      <h2 id={id} className="mb-2 mt-2 px-1 text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">{title}</h2>
+      <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">{children}</ul>
+    </section>
   );
 }
 
@@ -58,7 +75,6 @@ export function TherapistSettingsView({
   const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const { toast } = useToast();
-  const navigate = useNavigate();
 
 
   const [allowMessaging, setAllowMessaging] = useState(false);
@@ -91,87 +107,108 @@ export function TherapistSettingsView({
   };
 
 
-  return (
-    <div className="p-4 sm:p-6 space-y-6 max-w-3xl">
-      <div className="flex items-center gap-3">
-        <span className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-          <Settings className="h-5 w-5 text-primary" strokeWidth={1.6} />
-        </span>
-        <div>
-          <h2 className="font-display font-light text-xl text-foreground">{t('therapistSettingsView.title')}</h2>
-          <p className="text-sm text-muted-foreground mt-0.5">{t('therapistSettingsView.subtitle')}</p>
+  const location = useLocation();
+  const hashPanel = location.hash.replace('#', '') as Panel;
+  const [panel, setPanel] = useState<Panel | null>(PANELS.includes(hashPanel) ? hashPanel : null);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- opening the section an incoming link names (e.g. #notifications)
+    if (PANELS.includes(hashPanel)) setPanel(hashPanel);
+  }, [hashPanel]);
+
+  const titles: Record<Panel, string> = {
+    discoverability: t('therapistSettingsView.sections.discoverability'),
+    messaging: t('therapistSettingsView.sections.messaging'),
+    notifications: t('therapistSettingsView.sections.notifications'),
+    integrations: t('therapistSettingsView.sections.integrations'),
+    security: t('therapistSettingsView.sections.security'),
+    data: t('therapistSettingsView.sections.data'),
+    support: t('therapistSettingsView.sections.support'),
+    bug: t('therapistSettingsView.sections.bug'),
+    danger: t('therapistSettingsView.deleteAccount', 'Delete account'),
+  };
+
+  const body: Record<Panel, React.ReactNode> = {
+    discoverability: <DiscoverabilitySection />,
+    messaging: (
+      <div className="space-y-4">
+        <div className="flex items-center justify-between gap-4 rounded-xl border border-card-border p-3">
+          <div>
+            <Label htmlFor="allow-client-messaging" className="text-sm">{t('therapistSettingsView.allowMessagingLabel')}</Label>
+            <p className="text-xs text-muted-foreground">{t('therapistSettingsView.allowMessagingDesc')}</p>
+          </div>
+          <Switch id="allow-client-messaging" checked={allowMessaging} onCheckedChange={handleToggleMessaging} />
         </div>
+        <BoundariesCard />
+        <QuietModeCard />
+      </div>
+    ),
+    notifications: <TherapistNotificationPreferencesCard />,
+    integrations: (
+      <div className="space-y-3">
+        <CalendarFeedCard />
+        <TherapistIntegrationsCard />
+        <CardPaymentsCard />
+      </div>
+    ),
+    security: <SecuritySettings />,
+    data: <TherapistDataExportCard />,
+    support: <TherapistHelpSupportCard />,
+    bug: <BugReportCard />,
+    danger: <TherapistDeleteAccountCard />,
+  };
+
+  const open = (p: Panel) => setPanel(p);
+
+  return (
+    <div className="mx-auto w-full max-w-3xl space-y-4 px-4 pb-10 pt-4 sm:px-8">
+      <PhotoHeader
+        image={settingsPhoto}
+        title={t('therapistSettingsView.title')}
+        subtitle={t('therapistSettingsView.subtitleShort', 'Make the console work your way.')}
+      />
+
+      <Group id="ts-practice" title={t('therapistSettingsView.groups.practice', 'Your practice')}>
+        <Row icon={CalendarDays} tone="bg-[#2F5D46]" title={t('therapistSettingsView.sections.availability')}
+          onClick={() => (onManageAvailability ? onManageAvailability() : onNavigate?.('profile'))} />
+        <Row icon={Globe} tone="bg-[#4F7A8C]" title={t('therapistSettingsView.sections.discoverability')} onClick={() => open('discoverability')} />
+        <Row icon={MessageCircle} tone="bg-[#6B7F4E]" title={t('therapistSettingsView.sections.messaging')}
+          value={allowMessaging ? t('therapistSettingsView.valueOn', 'On') : t('therapistSettingsView.valueOff', 'Off')}
+          onClick={() => open('messaging')} />
+      </Group>
+
+      <Group id="ts-app" title={t('therapistSettingsView.groups.app', 'App')}>
+        <Row icon={Bell} tone="bg-[#B8734A]" title={t('therapistSettingsView.sections.notifications')} onClick={() => open('notifications')} />
+        <Row icon={Puzzle} tone="bg-[#5E6B8C]" title={t('therapistSettingsView.sections.integrationsLong', 'Calendar, integrations and card payments')} onClick={() => open('integrations')} />
+      </Group>
+
+      <Group id="ts-privacy" title={t('therapistSettingsView.groups.privacy', 'Privacy and safety')}>
+        <Row icon={Lock} tone="bg-[#6E7671]" title={t('therapistSettingsView.sections.security')} onClick={() => open('security')} />
+        <Row icon={Download} tone="bg-[#8A5C7A]" title={t('therapistSettingsView.sections.data')} onClick={() => open('data')} />
+      </Group>
+
+      <Group id="ts-help" title={t('therapistSettingsView.groups.help', 'Help')}>
+        <Row icon={HelpCircle} tone="bg-[#4F7A8C]" title={t('therapistSettingsView.sections.support')} onClick={() => open('support')} />
+        <Row icon={Bug} tone="bg-[#B4532A]" title={t('therapistSettingsView.sections.bug')} onClick={() => open('bug')} />
+      </Group>
+
+      <div className="pt-4 text-center">
+        <button type="button" onClick={() => open('danger')} className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-destructive hover:bg-destructive/5">
+          <Trash2 className="h-4 w-4" aria-hidden="true" /> {t('therapistSettingsView.deleteAccount', 'Delete account')}
+        </button>
       </div>
 
-      <Accordion type="multiple" defaultValue={['danger']} className="space-y-3">
-
-
-        <SettingsSection value="availability" icon={CalendarDays} title={t('therapistSettingsView.sections.availability')}>
-          <p className="text-sm text-muted-foreground mb-3">
-            {t('therapistSettingsView.availabilityDesc')}
-          </p>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => (onManageAvailability ? onManageAvailability() : onNavigate?.('profile'))}
-            disabled={!onManageAvailability && !onNavigate}
-          >
-            {t('therapistSettingsView.manageAvailabilityInProfile')}
-          </Button>
-        </SettingsSection>
-
-        {/* Practice profile now lives in the dedicated Profile view — availability lives there too. */}
-
-        <SettingsSection value="discoverability" icon={Globe} title={t('therapistSettingsView.sections.discoverability')}>
-          <DiscoverabilitySection />
-        </SettingsSection>
-
-        <SettingsSection value="messaging" icon={MessageCircle} title={t('therapistSettingsView.sections.messaging')}>
-          <div className="space-y-4">
-            <div className="flex items-center justify-between gap-4 rounded-xl border border-card-border p-3">
-              <div>
-                <Label htmlFor="allow-client-messaging" className="text-sm">{t('therapistSettingsView.allowMessagingLabel')}</Label>
-                <p className="text-xs text-muted-foreground">
-                  {t('therapistSettingsView.allowMessagingDesc')}
-                </p>
-              </div>
-              <Switch id="allow-client-messaging" checked={allowMessaging} onCheckedChange={handleToggleMessaging} />
+      <Sheet open={panel !== null} onOpenChange={(o) => { if (!o) setPanel(null); }}>
+        <SheetContent side="bottom" className="max-h-[88vh] overflow-y-auto rounded-t-3xl">
+          {panel && (
+            <div className="mx-auto w-full max-w-2xl">
+              <SheetHeader className="mb-4 text-left">
+                <SheetTitle className="font-display text-2xl font-normal">{titles[panel]}</SheetTitle>
+              </SheetHeader>
+              {body[panel]}
             </div>
-            <BoundariesCard />
-            <QuietModeCard />
-          </div>
-        </SettingsSection>
-
-        <SettingsSection value="notifications" icon={Bell} title={t('therapistSettingsView.sections.notifications')}>
-          <TherapistNotificationPreferencesCard />
-        </SettingsSection>
-
-        <SettingsSection value="integrations" icon={Puzzle} title={t('therapistSettingsView.sections.integrations')}>
-          <CalendarFeedCard />
-          <div className="mt-3"><TherapistIntegrationsCard /></div>
-          <div className="mt-3"><CardPaymentsCard /></div>
-        </SettingsSection>
-
-        <SettingsSection value="security" icon={Lock} title={t('therapistSettingsView.sections.security')}>
-          <SecuritySettings />
-        </SettingsSection>
-
-        <SettingsSection value="data" icon={Download} title={t('therapistSettingsView.sections.data')}>
-          <TherapistDataExportCard />
-        </SettingsSection>
-
-        <SettingsSection value="support" icon={HelpCircle} title={t('therapistSettingsView.sections.support')}>
-          <TherapistHelpSupportCard />
-        </SettingsSection>
-
-        <SettingsSection value="bug" icon={Bug} title={t('therapistSettingsView.sections.bug')}>
-          <BugReportCard />
-        </SettingsSection>
-
-        <SettingsSection value="danger" icon={Trash2} title={t('therapistSettingsView.sections.danger')}>
-          <TherapistDeleteAccountCard />
-        </SettingsSection>
-      </Accordion>
+          )}
+        </SheetContent>
+      </Sheet>
     </div>
   );
 }
