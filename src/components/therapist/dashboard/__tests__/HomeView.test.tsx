@@ -71,6 +71,7 @@ describe("HomeView quick-note client picker (combobox)", () => {
     );
 
     await waitFor(() => expect(screen.getByText(/quick note/i)).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: /quick note/i }));
 
     // Closed combobox shows the placeholder, not a native <select>.
     const trigger = screen.getByRole("combobox", { name: /select a client/i });
@@ -117,6 +118,7 @@ describe("HomeView quick-note client picker (combobox)", () => {
     );
 
     await waitFor(() => expect(screen.getByText(/quick note/i)).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: /quick note/i }));
     fireEvent.click(screen.getByRole("combobox", { name: /select a client/i }));
     fireEvent.change(await screen.findByPlaceholderText(/search clients/i), { target: { value: "Nobody" } });
 

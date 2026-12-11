@@ -925,6 +925,7 @@ export default function Therapist() {
               onInviteClick={() => setInviteOpen(true)}
               onJumpToInsights={() => goToView('clients')}
               onOpenWorkspace={() => goToView('workspace')}
+              onOpenView={(v) => goToView(v)}
               onChat={(info) => handleOpenChat(info)}
               onRemoveDemoClients={async () => {
                 if (!user) return;
