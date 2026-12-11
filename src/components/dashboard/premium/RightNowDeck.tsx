@@ -19,7 +19,7 @@ export function RightNowDeck() {
           {t('premiumHome.seeAllMoments', 'See all')}
         </Link>
       </div>
-      <div className="mt-3"><MomentsGrid hideHeader compact limit={4} /></div>
+      <div className="mt-3"><MomentsGrid hideHeader compact rail limit={4} /></div>
     </section>
   );
 }

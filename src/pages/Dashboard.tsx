@@ -12,7 +12,6 @@ import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationSt
 import { isPreviewingAsClient } from '@/lib/therapistPreview';
 import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
 import { RightNowDeck } from '@/components/dashboard/premium/RightNowDeck';
-import { LetItOutCard } from '@/components/dashboard/LetItOutCard';
 import { InvitationWaitingLink } from '@/components/dashboard/InvitationWaitingLink';
 import { YesterdayStepCheck } from '@/components/dashboard/YesterdayStepCheck';
 import { WelcomeFirstStepCard } from '@/components/dashboard/WelcomeFirstStepCard';
@@ -26,7 +25,7 @@ import { riseIn } from '@/lib/motion';
 import { DashboardHeader, DesktopTopBar } from '@/components/dashboard';
 import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 
-import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
+import { DashboardHero } from '@/components/dashboard/DashboardHero';
 import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 
 
@@ -267,21 +266,14 @@ export default function Dashboard() {
             <div className="min-w-0">
               <DesktopTopBar nickname={profile?.nickname} userRole={userRole} />
 
-              {/* Greeting, then the two things anyone carrying something can do right away. */}
+              {/* Photo greeting with the three things anyone carrying something can do right away. */}
               <PageErrorBoundary>
-                <HeroGreeting nickname={profile?.nickname || null} />
+                <DashboardHero nickname={profile?.nickname || null} />
               </PageErrorBoundary>
               {/* Shows only while a therapist's invitation is waiting for an answer. */}
               <PageErrorBoundary>
                 <div className="mt-4 empty:hidden"><InvitationWaitingLink /></div>
               </PageErrorBoundary>
-              <FadeInSection index={0}>
-                <div className="mt-5">
-                  <PageErrorBoundary>
-                    <LetItOutCard />
-                  </PageErrorBoundary>
-                </div>
-              </FadeInSection>
 
               <div className="mt-4 space-y-3 empty:hidden">
                 {/* Push matters for therapist messages and homework, so it's only asked for then. */}
@@ -299,9 +291,6 @@ export default function Dashboard() {
                       onDismiss={() => { welcomeSeenThisLoad = false; setJustJoined(false); }}
                     />
                   )}
-                  <PageErrorBoundary>
-                    <YesterdayStepCheck />
-                  </PageErrorBoundary>
                   <FadeInSection index={2}>
                     <div id="todays-steps" data-tour="focus-today" className="scroll-mt-24">
                       <PageErrorBoundary>
@@ -309,6 +298,9 @@ export default function Dashboard() {
                       </PageErrorBoundary>
                     </div>
                   </FadeInSection>
+                  <PageErrorBoundary>
+                    <YesterdayStepCheck />
+                  </PageErrorBoundary>
                   <PageErrorBoundary>
                     <FirstWeekCard />
                   </PageErrorBoundary>
@@ -342,6 +334,10 @@ export default function Dashboard() {
                   )}
                 </div>
                 </FadeInSection>
+                <Link to="/get-help" className="mx-auto block w-fit text-center text-[13px] text-muted-foreground hover:text-foreground">
+                  {tCommon('dashboardPage.dangerLead', { ns: 'dashboard', defaultValue: 'In danger now?' })}{' '}
+                  <span className="font-semibold text-destructive">{tCommon('dashboardPage.dangerLink', { ns: 'dashboard', defaultValue: 'Get help now' })} →</span>
+                </Link>
               </div>
             </div>
           </PageContainer>

@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
@@ -60,28 +61,25 @@ export function YesterdayStepCheck() {
   };
 
   return (
-    <section aria-labelledby="step-check-heading" className="rounded-2xl border border-card-border bg-card px-5 py-4">
+    <section aria-labelledby="step-check-heading" className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[18px] border border-card-border bg-card px-4 py-3">
       {thanks ? (
-        <p role="status" className="text-sm text-foreground">
+        <p role="status" className="text-[13.5px] text-foreground">
           {t('stepCheck.thanks', "Thanks. Tomorrow's steps will take that into account.")}
         </p>
       ) : (
         <>
-          <h2 id="step-check-heading" className="text-[15px] font-semibold text-foreground">
+          <h2 id="step-check-heading" className="min-w-0 flex-1 text-[14px] font-medium text-foreground">
             {t('stepCheck.question', 'Did "{{title}}" help?', { title: step.action_title })}
           </h2>
-          <p className="mt-0.5 text-[13px] text-muted-foreground">
-            {t('stepCheck.why', 'Your answer shapes the steps you get next.')}
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" onClick={() => void answer(true)} className="min-h-11 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-              {t('stepCheck.yes', 'Yes, it helped')}
+          <div className="flex items-center gap-1.5">
+            <button type="button" onClick={() => void answer(true)} className="min-h-9 rounded-full bg-forest px-3.5 text-[13px] font-semibold text-forest-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+              {t('stepCheck.yesShort', 'Yes')}
             </button>
-            <button type="button" onClick={() => void answer(false)} className="min-h-11 rounded-full border border-card-border px-4 text-sm font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <button type="button" onClick={() => void answer(false)} className="min-h-9 rounded-full border border-card-border px-3.5 text-[13px] font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
               {t('stepCheck.no', 'Not really')}
             </button>
-            <button type="button" onClick={() => void answer(null)} className="min-h-11 rounded-full px-4 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              {t('stepCheck.notNow', 'Not now')}
+            <button type="button" onClick={() => void answer(null)} aria-label={t('stepCheck.notNow', 'Not now')} className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </>

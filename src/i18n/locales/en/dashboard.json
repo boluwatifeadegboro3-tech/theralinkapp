@@ -823,7 +823,14 @@
       "setLongerGoal": "Set a longer-term goal",
       "forMorning": "For this morning",
       "forAfternoon": "For this afternoon",
-      "forEvening": "For this evening"
+      "forEvening": "For this evening",
+      "nextStep": "Your next step",
+      "start": "Start",
+      "markDone": "Already done? Mark it done",
+      "helped": "Helped",
+      "noted": "Noted",
+      "doneOf": "{{done}} of {{total}} done",
+      "seeAllSteps": "See all {{count}}"
     }
   },
   "checkInFlow": {
@@ -2885,7 +2892,9 @@
       "title": "How are you today?",
       "body": "A two-minute check-in. You get one small step that fits your day.",
       "cta": "Check in"
-    }
+    },
+    "dangerLead": "In danger now?",
+    "dangerLink": "Get help now"
   },
   "supportPage": {
     "meta": {
@@ -3700,7 +3709,8 @@
     "yes": "Yes, it helped",
     "no": "Not really",
     "notNow": "Not now",
-    "thanks": "Thanks. Tomorrow's steps will take that into account."
+    "thanks": "Thanks. Tomorrow's steps will take that into account.",
+    "yesShort": "Yes"
   },
   "welcomeFirstStep": {
     "titleNamed": "Welcome, {{name}}. Here is where to start.",
