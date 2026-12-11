@@ -47,7 +47,7 @@ export function BetweenSessionActivity({ assignments, compact = false }: Between
       )}
 
       {/* Recent assignments list */}
-      <div className="rounded-2xl border border-border bg-card overflow-hidden">
+      <div className={compact ? 'overflow-hidden rounded-[18px] border border-card-border bg-card' : 'rounded-2xl border border-border bg-card overflow-hidden'}>
         <div className={compact ? 'sr-only' : 'px-4 py-3 border-b border-border bg-muted/30'}>
           <h3 className="text-sm font-semibold text-foreground">{t('betweenSessionActivity.historyTitle', 'History of everything you have sent')}</h3>
         </div>
@@ -56,17 +56,25 @@ export function BetweenSessionActivity({ assignments, compact = false }: Between
         ) : (
           <div className="divide-y divide-border">
             {assignments.map(a => {
+              const overdue = a.status !== 'completed' && !!a.due_date && new Date(a.due_date) < new Date();
               const statusColor = a.status === 'completed'
-                ? 'bg-green-500/10 text-green-700 dark:text-green-400'
-                : a.due_date && new Date(a.due_date) < new Date()
-                  ? 'bg-destructive/10 text-destructive'
-                  : 'bg-primary/10 text-primary';
+                ? 'bg-sage-pale text-forest'
+                : overdue
+                  ? 'bg-secondary/10 text-secondary'
+                  : 'bg-muted text-foreground/70';
+              const statusLabel = a.status === 'completed'
+                ? t('betweenSessionActivity.status.done', 'Done')
+                : overdue
+                  ? t('betweenSessionActivity.status.overdue', 'Overdue')
+                  : a.status === 'in_progress'
+                    ? t('betweenSessionActivity.status.started', 'Started')
+                    : t('betweenSessionActivity.status.notStarted', 'Not started');
 
               return (
                 <div key={a.id} className="px-4 py-3">
                 <div className="flex items-center gap-3">
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium truncate">{a.title}</p>
+                    <p className={compact ? 'truncate text-[15px] font-medium' : 'text-sm font-medium truncate'}>{a.title}</p>
                     <p className="text-[11px] text-muted-foreground">
                       {a.client?.nickname || t('betweenSessionActivity.clientFallback')} · {a.assignment_type.replace(/_/g, ' ')} · {t('betweenSessionActivity.sentOn', 'Sent {{date}}', { date: new Date(a.created_at).toLocaleDateString() })}
                     </p>
@@ -81,8 +89,8 @@ export function BetweenSessionActivity({ assignments, compact = false }: Between
                   >
                     <Eye className="h-3.5 w-3.5" aria-hidden="true" /> {t('betweenSessionActivity.review', 'Review')}
                   </a>
-                  <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full capitalize ${statusColor}`}>
-                    {a.status}
+                  <span className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[11.5px] font-semibold ${statusColor}`}>
+                    {statusLabel}
                   </span>
                 </div>
                 {a.status === 'completed' && <AssignmentOutcome assignment={a} />}

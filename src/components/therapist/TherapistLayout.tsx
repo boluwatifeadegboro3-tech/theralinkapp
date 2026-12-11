@@ -10,7 +10,7 @@ import { TherapistSidebar, type TherapistView } from './TherapistSidebar';
 import { TherapistBottomNav } from './TherapistBottomNav';
 import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 
-const OWN_HEADER_VIEWS: TherapistView[] = ['dashboard', 'messages', 'requests', 'sessions', 'notifications', 'clients', 'tasks', 'saved', 'insights', 'analytics', 'settings'];
+const OWN_HEADER_VIEWS: TherapistView[] = ['dashboard', 'messages', 'requests', 'sessions', 'notifications', 'clients', 'tasks', 'saved', 'insights', 'analytics', 'settings', 'workspace'];
 
 interface TherapistLayoutProps {
   activeView: TherapistView;
@@ -72,7 +72,7 @@ export function TherapistLayout({ activeView, onViewChange, children }: Therapis
             </Link>
 
           </header>}
-          {activeView !== 'dashboard' && <AddToHomeBanner />}
+          {activeView !== 'dashboard' && activeView !== 'workspace' && <AddToHomeBanner />}
           <main ref={mainRef} className="flex-1 overflow-y-auto pb-24 lg:pb-6">
             <motion.div
               key={activeView}

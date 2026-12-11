@@ -20,6 +20,8 @@ interface CheckIn {
 
 interface SessionSnapshotStripProps {
   clientId: string;
+  /** 'dark' draws plain glass tiles for use on the deep green brief card. */
+  tone?: 'light' | 'dark';
 }
 
 interface SnapshotData {
@@ -32,7 +34,7 @@ interface SnapshotData {
   topTags: string[];
 }
 
-export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
+export function SessionSnapshotStrip({ clientId, tone = 'light' }: SessionSnapshotStripProps) {
   const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const [snapshot, setSnapshot] = useState<SnapshotData | null>(null);
@@ -84,7 +86,7 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
     return (
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 animate-pulse">
         {[...Array(4)].map((_, i) => (
-          <div key={i} className="h-16 rounded-xl bg-muted" />
+          <div key={i} className={`h-16 rounded-xl ${tone === 'dark' ? 'bg-white/10' : 'bg-muted'}`} />
         ))}
       </div>
     );
@@ -92,7 +94,7 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
 
   if (!snapshot) return null;
   if (snapshot.checkInsThisWeek === 0 && snapshot.avgMood === null && snapshot.avgStress === null) {
-    return <p className="text-sm text-muted-foreground">{t('sessionSnapshotStrip.noCheckInsWeek', 'No check-ins in the last 7 days.')}</p>;
+    return <p className={`text-sm ${tone === 'dark' ? 'text-white/80' : 'text-muted-foreground'}`}>{t('sessionSnapshotStrip.noCheckInsWeek', 'No check-ins in the last 7 days.')}</p>;
   }
 
   const moodColor = snapshot.avgMood === null ? 'text-muted-foreground'
@@ -165,7 +167,12 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        {cards.map((card) => (
+        {tone === 'dark' ? cards.map((card) => (
+          <div key={card.label} className="rounded-[14px] bg-white/10 px-2 py-2.5 text-center text-white">
+            <p className={`font-display ${card.value === t('sessionSnapshotStrip.noData') ? 'text-sm' : 'text-xl'}`}>{card.value}</p>
+            <p className="mt-0.5 text-[11px] text-white/80">{card.label}</p>
+          </div>
+        )) : cards.map((card) => (
           <div key={card.label} className={`rounded-xl border border-border/60 ${card.bg} p-3`}>
             <div className="flex items-center gap-1.5 mb-1">
               <card.icon className={`h-3.5 w-3.5 ${card.color}`} />
@@ -179,7 +186,7 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
 
       {snapshot.topTags.length > 0 && (
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex items-center gap-1 text-xs text-muted-foreground">
+          <div className={`flex items-center gap-1 text-xs ${tone === 'dark' ? 'text-white/80' : 'text-muted-foreground'}`}>
             <Tag className="h-3 w-3" />
             <span>{t('sessionSnapshotStrip.topFeelings')}</span>
           </div>

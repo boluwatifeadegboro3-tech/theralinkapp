@@ -36,7 +36,9 @@ export function SessionAgenda({ connectionId, viewer = 'client', otherName }: { 
   const shown = (data ?? []).filter(t => t.discussed === history);
   return <section id="session-agenda" className="scroll-mt-4 space-y-2" aria-labelledby={`${id}-title`}>
     <header className="flex items-center justify-between gap-3 px-1">
-      <h2 id={`${id}-title`} className="font-sans text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">{forTherapist ? 'Topics to talk about' : 'Topics for next session'}</h2>
+      {forTherapist
+        ? <h2 id={`${id}-title`} className="font-display text-[23px] leading-tight text-foreground">Topics to <span className="italic font-light text-sage">talk about</span></h2>
+        : <h2 id={`${id}-title`} className="font-sans text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">Topics for next session</h2>}
       <div className="flex items-center gap-1">
         <button type="button" aria-pressed={history} onClick={() => setHistory(!history)} className="rounded-full px-2.5 py-1 text-xs font-semibold text-forest hover:bg-forest/10">{history ? 'Upcoming' : 'Discussed'}</button>
         <Button size="icon" variant="ghost" className="h-8 w-8" aria-label="Refresh session agenda" onClick={() => void refetch()}><RefreshCw className="h-3.5 w-3.5" /></Button>

@@ -584,7 +584,10 @@
       "areasOfConcern": "Areas of Concern",
       "notes": "Notes",
       "generalSummary": "General Summary"
-    }
+    },
+    "kicker": "AI brief · last 7 days",
+    "titleWeek": "Their week, in two minutes",
+    "descriptionShared": "A short summary from what they shared. Check it before relying on it."
   },
   "insights": {
     "title": "Client Insights",
@@ -696,7 +699,19 @@
     "assign": "Assign",
     "suggest": "Suggest",
     "schedule": "Schedule",
-    "more": "More"
+    "more": "More",
+    "message": "Message",
+    "bookAnother": "Book another session",
+    "clientSinceLine": "Client since {{month}}",
+    "facts": {
+      "noneShort": "None",
+      "practicesShort": "Practices",
+      "mood": "Latest mood"
+    },
+    "sections": {
+      "practicesLead": "Practices",
+      "practicesTail": "you sent"
+    }
   },
   "availability": {
     "title": "Weekly Availability",
@@ -886,7 +901,13 @@
     "subheading": "Track reflections, assignments, and engagement across your caseload.",
     "recentAssignments": "Recent Assignments",
     "noAssignments": "No assignments yet.",
-    "clientFallback": "Client"
+    "clientFallback": "Client",
+    "status": {
+      "done": "Done",
+      "overdue": "Overdue",
+      "started": "Started",
+      "notStarted": "Not started"
+    }
   },
   "boundariesCard": {
     "heading": "Boundaries & between-session model",

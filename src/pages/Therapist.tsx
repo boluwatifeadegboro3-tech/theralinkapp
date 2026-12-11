@@ -992,7 +992,7 @@ export default function Therapist() {
 
       case 'workspace':
         return (
-          <div className="p-4 sm:p-6">
+          <div className="px-5 pb-6 md:px-8 md:py-6 lg:px-10">
             <TherapistWorkspace
               activeClients={activeClients}
               onNavigate={goToView}
