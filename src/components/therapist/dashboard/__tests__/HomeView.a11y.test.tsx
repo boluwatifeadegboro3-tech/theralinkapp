@@ -59,7 +59,7 @@ const clients: Client[] = [
 const assignments: Assignment[] = [];
 
 describe("HomeView accessibility", () => {
-  it("has no axe violations with the imminent-session banner, pending requests, alerts and quick note all showing", async () => {
+  it("has no axe violations with the photo greeting, today's session, pending requests and needs-attention list showing", async () => {
     const { container } = render(
       <HomeView
         activeClients={clients}
@@ -70,12 +70,10 @@ describe("HomeView accessibility", () => {
         onRemoveDemoClients={vi.fn()}
       />,
     );
-    await waitFor(() => expect(screen.getByText(/open prep/i)).toBeInTheDocument());
-    // "Needs attention" is now rendered by ClientTriageList (see HomeView.tsx),
-    // which surfaces this risk-flagged client under its own reason/status text
-    // rather than the old alerts section's "Risk flag active" copy.
-    expect(screen.getAllByText(/high distress check in/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/at risk/i).length).toBeGreaterThan(0);
+    await waitFor(() => expect(screen.getAllByRole("button", { name: /read the brief/i }).length).toBeGreaterThan(0));
+    // Needs attention (ClientTriageList) puts the risk-flagged client first with a plain tag.
+    expect(screen.getAllByText(/safety flag/i).length).toBeGreaterThan(0);
+    expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -94,7 +92,7 @@ describe("HomeView accessibility", () => {
         onChat={onChat}
       />,
     );
-    await waitFor(() => expect(screen.getByText(/high distress check in/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getAllByText(/safety flag/i).length).toBeGreaterThan(0));
     fireEvent.click(screen.getByRole("button", { name: /chat with jordan/i }));
     expect(onChat).toHaveBeenCalledWith({ therapistClientId: "tc-1", name: "Jordan" });
   });
@@ -111,6 +109,7 @@ describe("HomeView accessibility", () => {
       />,
     );
     await waitFor(() => expect(screen.getByText(/quick note/i)).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: /quick note/i }));
     const trigger = screen.getByRole("combobox", { name: /select a client/i });
     fireEvent.click(trigger);
     expect(await screen.findByPlaceholderText(/search clients/i)).toBeInTheDocument();

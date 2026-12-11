@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { channelId } from '@/lib/realtime';
-import { parseISO, startOfDay, endOfDay, subDays, differenceInMinutes } from 'date-fns';
+import { parseISO, startOfDay, endOfDay, differenceInMinutes } from 'date-fns';
 import { format } from '@/lib/dateFormat';
-import { Video, FileText, Clock, ClipboardEdit, ChevronRight, MessageCircle, Check, ChevronsUpDown } from 'lucide-react';
+import { Video, FileText, ChevronRight, MessageCircle, Check, ChevronsUpDown, Users, CalendarPlus, Plus } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -16,10 +16,10 @@ import { CredentialReverificationBanner } from '../CredentialReverificationBanne
 import { ClientTriageList } from '../ClientTriageList';
 import { therapistFullName } from '@/lib/therapistName';
 import { Link, useNavigate } from 'react-router-dom';
-import { Inbox } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { videoJoinState } from '@/lib/videoJoinWindow';
 import { SetupChecklist } from './SetupChecklist';
+import workspacePhoto from '@/assets/therapist-workspace-hero.webp';
 
 interface HomeViewProps {
   activeClients: Client[];
@@ -31,6 +31,8 @@ interface HomeViewProps {
   onOpenWorkspace?: () => void;
   onRemoveDemoClients?: () => void | Promise<void>;
   onChat?: (info: { therapistClientId: string; name: string }) => void;
+  /** Opens another console section (Clients, Messages, Sessions). */
+  onOpenView?: (view: 'clients' | 'messages' | 'sessions') => void;
 }
 
 interface SessionRow {
@@ -38,12 +40,6 @@ interface SessionRow {
   scheduled_for: string;
   duration_minutes: number;
   therapist_client_id: string;
-}
-
-function moodChipColor(mood: number): string {
-  if (mood <= 4) return 'bg-secondary/15 text-secondary';
-  if (mood <= 6) return 'bg-[hsl(var(--gold))]/15 text-[hsl(var(--gold))]';
-  return 'bg-primary/15 text-primary';
 }
 
 export function HomeView({
@@ -55,6 +51,7 @@ export function HomeView({
   onOpenWorkspace,
   onRemoveDemoClients,
   onChat,
+  onOpenView,
 }: HomeViewProps) {
   const { t } = useTranslation('therapist');
   const navigate = useNavigate();
@@ -68,13 +65,7 @@ export function HomeView({
   // Next booked sessions after today, listed when today itself is empty.
   const [upcomingSessions, setUpcomingSessions] = useState<SessionRow[]>([]);
   const [loadingSessions, setLoadingSessions] = useState(true);
-  const [checkInsToday, setCheckInsToday] = useState(0);
   const [pendingRequests, setPendingRequests] = useState(0);
-  const [moodAvg, setMoodAvg] = useState<{ current: number | null; prev: number | null }>({ current: null, prev: null });
-  // Tracks the check-ins/mood aggregate fetch below, independently of
-  // loadingSessions, so the stat tiles can show a skeleton for exactly as
-  // long as the values they display are still in flight.
-  const [loadingStats, setLoadingStats] = useState(true);
 
   // Quick note state
   const [noteClientId, setNoteClientId] = useState('');
@@ -86,6 +77,7 @@ export function HomeView({
   // + Command, the same primitives shadcn's own combobox recipe pairs) built
   // from this codebase's existing, otherwise-unused Command component.
   const [noteClientPickerOpen, setNoteClientPickerOpen] = useState(false);
+  const [noteOpen, setNoteOpen] = useState(false);
 
   // Today's sessions
   useEffect(() => {
@@ -135,70 +127,11 @@ export function HomeView({
   }, [user]);
 
 
-  // Aggregate check ins today + mood-week-over-week
-  useEffect(() => {
-    if (!user || activeClients.length === 0) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- no clients to aggregate for, so there's nothing pending; clears the initial skeleton instead of leaving it on forever
-      setLoadingStats(false);
-      return;
-    }
-    let cancelled = false;
-    (async () => {
-      const internalIds = activeClients.filter(c => !c.is_external && c.client_user_id).map(c => c.client_user_id!);
-      if (internalIds.length === 0) {
-        if (!cancelled) setLoadingStats(false);
-        return;
-      }
-
-      const todayStart = startOfDay(new Date());
-      const sevenAgo = subDays(new Date(), 7);
-      const fourteenAgo = subDays(new Date(), 14);
-
-      const results = await Promise.all(
-        internalIds.slice(0, 30).map((cid) =>
-          supabase.rpc('get_client_checkins_for_therapist', {
-            p_therapist_id: user.id,
-            p_client_id: cid,
-            p_limit: 14,
-          }).then(r => ({ data: (r.data as any[]) || [] }))
-        )
-      );
-      if (cancelled) return;
-
-      let todayCount = 0;
-      const moodsCurrent: number[] = [];
-      const moodsPrev: number[] = [];
-
-      results.forEach(({ data }) => {
-        data.forEach((ci) => {
-          const created = new Date(ci.created_at);
-          if (created >= todayStart) todayCount += 1;
-          if (created >= sevenAgo) moodsCurrent.push(ci.mood_int);
-          else if (created >= fourteenAgo) moodsPrev.push(ci.mood_int);
-        });
-      });
-
-      const avg = (arr: number[]) => arr.length ? +(arr.reduce((s, n) => s + n, 0) / arr.length).toFixed(1) : null;
-      setCheckInsToday(todayCount);
-      setMoodAvg({ current: avg(moodsCurrent), prev: avg(moodsPrev) });
-      setLoadingStats(false);
-    })();
-    return () => { cancelled = true; };
-  }, [user, activeClients]);
-
   // The narrower risk-flag/mood-down "needs attention" memo that used to live
   // here is superseded by ClientTriageList below, which covers that same
   // signal plus "no check-in in 7+ days", "never checked in" and low
   // engagement — a strict superset, so it's rendered in this section's place
   // instead of keeping two overlapping widgets.
-
-  // fetchData() already computes unreadMessages per client — it just never
-  // reached the dashboard, so a therapist had no way to see they had
-  // messages waiting without opening every client individually.
-  const awaitingResponse = useMemo(
-    () => activeClients.filter((c) => (c.unreadMessages ?? 0) > 0),
-    [activeClients]
-  );
 
   const internalClients = useMemo(
     () => activeClients.filter((c) => !c.is_external && c.client_user_id),
@@ -210,37 +143,12 @@ export function HomeView({
     [internalClients, noteClientId]
   );
 
-  const listedSessions = todaySessions.length > 0 ? todaySessions : upcomingSessions.slice(0, 3);
-
-  const nextSessionTime = todaySessions[0]
-    ? format(parseISO(todaySessions[0].scheduled_for), 'h:mm a')
-    : null;
-
-  // 60s ticker so the imminent banner counts down live
+  // 60s ticker so 'in N min' on session cards counts down live
   const [now, setNow] = useState<Date>(() => new Date());
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 60_000);
     return () => clearInterval(t);
   }, []);
-
-  // Imminent session: next scheduled session within the next 15 minutes (and not already past)
-  // eslint-disable-next-line react-hooks/preserve-manual-memoization -- deps array is accurate (todaySessions, activeClients, now all used below); the compiler's static verifier just can't prove the for-loop-with-early-return is safe to compile, not a real dependency bug
-  const imminent = useMemo(() => {
-    for (const s of todaySessions) {
-      const diff = differenceInMinutes(parseISO(s.scheduled_for), now);
-      if (diff >= 0 && diff <= 15) {
-        const c = activeClients.find((cl) => cl.therapistClientId === s.therapist_client_id);
-        if (c) return { session: s, client: c, minutesUntil: diff };
-      }
-    }
-    return null;
-  }, [todaySessions, activeClients, now]);
-
-  const moodDelta = (moodAvg.current != null && moodAvg.prev != null)
-    ? +(moodAvg.current - moodAvg.prev).toFixed(1)
-    : null;
-  const moodTrendUp = moodDelta != null && moodDelta > 0.1;
-  const moodTrendDown = moodDelta != null && moodDelta < -0.1;
 
   const saveQuickNote = async () => {
     const trimmed = noteText.trim().slice(0, 500);
@@ -269,41 +177,73 @@ export function HomeView({
     }
   };
 
-  const stats = [
-    {
-      label: t('homeView.stats.activeClients'),
-      value: activeClients.length,
-      sub: t('homeView.stats.connectedToYou'),
-    },
-    {
-      label: t('homeView.stats.sessionsToday'),
-      value: todaySessions.length,
-      sub: nextSessionTime ? t('homeView.stats.nextAt', { time: nextSessionTime }) : t('homeView.stats.noneScheduled'),
-    },
-    {
-      label: t('homeView.stats.checkInsToday'),
-      value: checkInsToday,
-      sub: t('homeView.stats.acrossAllClients'),
-    },
-    {
-      label: t('homeView.stats.avgClientMood'),
-      value: moodAvg.current != null ? moodAvg.current : '—',
-      sub: moodDelta == null
-        ? t('homeView.stats.last7Days')
-        : moodTrendUp
-          ? t('homeView.stats.upFromLastWeek', { delta: Math.abs(moodDelta) })
-          : moodTrendDown
-            ? t('homeView.stats.downFromLastWeek', { delta: Math.abs(moodDelta) })
-            : t('homeView.stats.stableVsLastWeek'),
-    },
-  ];
-
   // suppress unused-warning for prop reserved for future jump action
   void onJumpToInsights;
   void sessionsThisWeek;
 
+  const unreadTotal = activeClients.reduce((n, c) => n + (c.unreadMessages ?? 0), 0);
+  const firstName = therapistFullName(profile as any, '').replace(/^Dr\.?\s+/i, '').split(' ')[0];
+  const hour = now.getHours();
+  const greeting = hour < 12 ? t('therapistLayout.goodMorning', 'Good morning') : hour < 18 ? t('therapistLayout.goodAfternoon', 'Good afternoon') : t('therapistLayout.goodEvening', 'Good evening');
+  const nextUpcoming = upcomingSessions[0] ?? null;
+  const nextUpcomingClient = nextUpcoming ? activeClients.find((cl) => cl.therapistClientId === nextUpcoming.therapist_client_id) : null;
+  const glass = 'relative flex min-h-[60px] flex-col items-center justify-center gap-1.5 rounded-2xl px-2 text-center text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white';
+
   return (
-    <div className="px-5 md:px-8 lg:px-10 py-6 max-w-[1400px] mx-auto space-y-6">
+    <div className="px-5 md:px-8 lg:px-10 pb-6 md:py-6 max-w-[1400px] mx-auto space-y-6">
+      {/* Photo greeting with the three places a therapist goes most. */}
+      <section aria-labelledby="therapist-greeting" className="relative isolate -mx-5 overflow-hidden text-white md:mx-0 md:rounded-[28px]">
+        <img src={workspacePhoto} alt="" width={1600} height={1000} className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.2)_35%,rgba(10,30,22,.9))]" />
+        <div className="flex min-h-[300px] flex-col px-5 pb-4 pt-4 md:min-h-[320px] md:px-7 md:pb-6">
+          <div className="flex justify-end">
+            <Link
+              to="/dashboard?as=client"
+              onClick={() => { try { sessionStorage.setItem('therapist_preview_client', '1'); } catch { /* optional */ } }}
+              className="rounded-full border border-white/40 bg-white/15 px-3 py-1.5 text-[12.5px] font-semibold text-white backdrop-blur-sm hover:bg-white/25"
+            >
+              {t('homeView.clientView', 'Client view')}
+            </Link>
+          </div>
+          <div className="mt-auto">
+            <p className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/85">{format(now, 'EEEE d MMMM')}</p>
+            <h1 id="therapist-greeting" className="mt-1.5 font-display text-[32px] leading-[1.08] tracking-tight md:text-[40px]">
+              {greeting}{firstName ? <>, <span className="italic font-light">{firstName}.</span></> : null}
+            </h1>
+            <p className="mt-1 text-[14px] text-white/90">
+              {todaySessions.length > 0 ? t('homeView.sessionsTodayCount', { count: todaySessions.length }) : t('homeView.noSessionsToday', 'No sessions today')} · {t('homeView.activeClientCount', { count: activeClients.length })}
+            </p>
+            <div className="mt-4 grid max-w-xl grid-cols-3 gap-2">
+              <button type="button" onClick={() => onOpenView?.('clients')} className={`${glass} bg-white text-forest hover:bg-white/90`}>
+                <Users className="h-[18px] w-[18px]" aria-hidden="true" />{t('homeView.quick.clients', 'Clients')}
+              </button>
+              <button type="button" onClick={() => onOpenView?.('messages')} className={`${glass} border border-white/40 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25`}>
+                {unreadTotal > 0 && (
+                  <span className="absolute right-2.5 top-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-secondary px-1 text-[11px] text-white">
+                    {unreadTotal}<span className="sr-only"> {t('homeView.unreadSr', 'unread')}</span>
+                  </span>
+                )}
+                <MessageCircle className="h-[18px] w-[18px]" aria-hidden="true" />{t('homeView.quick.messages', 'Messages')}
+              </button>
+              <button type="button" onClick={() => onOpenView?.('sessions')} className={`${glass} border border-white/40 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25`}>
+                <CalendarPlus className="h-[18px] w-[18px]" aria-hidden="true" />{t('homeView.quick.book', 'Book')}
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {pendingRequests > 0 && (
+        <Link
+          to="/therapist?tab=requests"
+          className="flex items-center gap-2.5 rounded-2xl border border-card-border bg-card px-4 py-3 text-[14px] text-foreground hover:bg-muted/40"
+        >
+          <span className="h-2 w-2 shrink-0 rounded-full bg-secondary" aria-hidden="true" />
+          <span className="min-w-0 flex-1">{t('homeView.newRequests', { count: pendingRequests, defaultValue_one: '{{count}} new request waiting for you', defaultValue_other: '{{count}} new requests waiting for you' })}</span>
+          <span className="shrink-0 text-[13.5px] font-semibold text-forest">{t('homeView.review', 'Review')}</span>
+        </Link>
+      )}
+
       <CredentialReverificationBanner />
 
       <SetupChecklist activeClientCount={activeClients.filter((c) => !c.is_demo).length} onInviteClick={onInviteClick} />
@@ -331,235 +271,98 @@ export function HomeView({
         </div>
       )}
 
-      {pendingRequests > 0 && (
-        <Link
-          to="/therapist?tab=requests"
-          className="flex items-center justify-between gap-3 rounded-[18px] border border-primary/35 bg-primary/5 px-4 py-3.5 hover:bg-primary/10 transition-colors"
-        >
-          <span className="flex items-center gap-3 min-w-0">
-            <span className="w-9 h-9 rounded-xl bg-primary/15 text-primary flex items-center justify-center shrink-0">
-              <Inbox className="h-4 w-4" />
-            </span>
-            <span className="text-sm font-medium text-foreground">
-              {t('homeView.requestWaiting', { count: pendingRequests })}
-            </span>
-          </span>
-          <span className="text-sm text-primary font-medium shrink-0 inline-flex items-center gap-1">
-            {t('homeView.viewRequest')}<ChevronRight className="h-4 w-4" />
-          </span>
-        </Link>
-      )}
-      {/* Quiet summary line; the greeting and title live in the console header. */}
-      <p className="-mt-2 text-sm text-muted-foreground">
-        {t('homeView.sessionsTodayCount', { count: todaySessions.length })} · {t('homeView.activeClientCount', { count: activeClients.length })}
-      </p>
-
-      {/* Stats: one compact row, number over a short label. Values depend on
-          both the today's-sessions fetch and the check-ins/mood aggregate
-          fetch below, so skeleton tiles cover the window where either is
-          still in flight rather than briefly showing 0/— before the real
-          numbers land. */}
-      {(loadingSessions || loadingStats) ? (
-        <div className="grid grid-cols-4 divide-x divide-card-border rounded-[18px] bg-card border border-card-border">
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="px-2 py-3 text-center min-w-0 space-y-2">
-              <Skeleton className="h-[22px] w-8 mx-auto" />
-              <Skeleton className="h-[10px] w-12 mx-auto" />
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="min-w-0 rounded-2xl border border-card-border/70 bg-card px-5 py-5">
-              <p className="font-display text-[40px] leading-none text-foreground tabular-nums">
-                {s.value}
-              </p>
-              <p className="mt-3 text-[14px] leading-tight text-muted-foreground">
-                {s.label}
-              </p>
-              <p className="mt-1.5 text-[11px] leading-snug text-muted-foreground truncate" title={s.sub}>
-                {s.sub}
-              </p>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Imminent session prep. auto-surfaces within 15 min of next session.
-          Whether this banner shows at all depends on todaySessions, so a
-          skeleton holds its place while that's still loading instead of the
-          banner silently popping in afterwards. */}
-      {loadingSessions ? (
-        <Skeleton className="h-[84px] rounded-[20px]" />
-      ) : imminent && (
-        <section
-          className="rounded-[20px] p-5 border flex items-center gap-4"
-          style={{ background: 'linear-gradient(135deg, #fff8e6 0%, #f0ece0 100%)', borderColor: 'hsl(var(--gold) / 0.35)' }}
-        >
-          <div className="w-11 h-11 rounded-2xl bg-[hsl(var(--gold))]/15 text-[hsl(var(--gold))] flex items-center justify-center shrink-0">
-            <Clock className="h-5 w-5" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="eyebrow mb-1">
-              {imminent.minutesUntil <= 0 ? t('homeView.startingNow') : t('homeView.inMinutes', { count: imminent.minutesUntil })}
-            </p>
-            <p className="text-sm font-medium text-foreground truncate">
-              {t('homeView.prepFor', { name: imminent.client.profile.nickname || defaultClientName, time: format(parseISO(imminent.session.scheduled_for), 'h:mm a') })}
-            </p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">
-              {imminent.client.hasRiskFlag
-                ? t('homeView.prepSafety')
-                : imminent.client.moodTrend === 'down'
-                ? t('homeView.prepMoodDown')
-                : imminent.client.moodTrend === 'up'
-                ? t('homeView.prepMoodUp')
-                : t('homeView.prepGeneral')}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => navigate(`/therapist/client/${encodeURIComponent(imminent.client.client_user_id)}?tab=before-session`)}
-            className="px-4 h-9 rounded-full bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors shrink-0 inline-flex items-center gap-1.5"
-          >
-            <FileText className="h-3.5 w-3.5" />
-            {t('homeView.openPrep')}
-          </button>
-        </section>
-      )}
-
       {/* Today's sessions */}
-      <section>
-        <p className="eyebrow mb-3">{todaySessions.length > 0 || listedSessions.length === 0 ? t('homeView.todaysSessions') : t('homeView.upcomingSessions', 'Upcoming sessions')}</p>
+      <section aria-labelledby="todays-sessions">
+        <div className="mb-3 flex items-baseline justify-between gap-3">
+          <h2 id="todays-sessions" className="font-display text-[23px] leading-tight text-foreground">
+            {t('homeView.todayWord', "Today's")} <span className="italic font-light text-[#4b7a63]">{t('homeView.sessionsWord', 'sessions')}</span>
+          </h2>
+          <button type="button" onClick={() => onOpenView?.('sessions')} className="shrink-0 text-[13.5px] font-semibold text-forest">
+            {t('homeView.allSessions', 'All sessions')}
+          </button>
+        </div>
         {loadingSessions ? (
-          <Skeleton className="rounded-[18px] h-20" />
-        ) : listedSessions.length === 0 ? (
-          <div className="rounded-[18px] bg-card border border-card-border p-5 text-center">
-            <p className="text-sm text-muted-foreground">{t('homeView.noSessionsBooked', 'No sessions booked yet.')}</p>
+          <Skeleton className="rounded-[20px] h-36" />
+        ) : todaySessions.length === 0 ? (
+          <div className="rounded-[20px] border border-card-border bg-card px-5 py-6 text-center">
+            <p className="font-display text-[21px] text-foreground">{t('homeView.noSessionsToday', 'No sessions today')}</p>
+            <p className="mt-1 text-[13.5px] text-muted-foreground">
+              {nextUpcoming
+                ? t('homeView.nextSessionLine', 'Next: {{when}} with {{name}}', { when: format(parseISO(nextUpcoming.scheduled_for), 'EEEE d MMM · h:mm a'), name: nextUpcomingClient?.profile.nickname || defaultClientName })
+                : t('homeView.noSessionsBooked', 'No sessions booked yet.')}
+            </p>
+            <button type="button" onClick={() => onOpenView?.('sessions')} className="mx-auto mt-4 flex h-11 items-center justify-center rounded-full border border-card-border px-6 text-[14px] font-semibold text-foreground hover:bg-muted/40">
+              {t('homeView.bookSession', 'Book a session')}
+            </button>
           </div>
         ) : (
-          <div className="space-y-2.5">
-            {listedSessions.map((s) => {
-              const isToday = todaySessions.includes(s);
-              const join = videoJoinState(s.scheduled_for, s.duration_minutes, now, 'scheduled');
+          <>
+          <div className="space-y-2.5 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0">
+            {todaySessions.map((s) => {
               const c = activeClients.find((cl) => cl.therapistClientId === s.therapist_client_id);
               const name = c?.profile.nickname || defaultClientName;
               const mood = c?.lastCheckIn?.mood_int;
               const stress = c?.lastCheckIn?.stress_int;
               const checkInsCount = c?.checkInCount14Days ?? 0;
+              const minsUntil = differenceInMinutes(parseISO(s.scheduled_for), now);
               return (
-                <div
-                  key={s.id}
-                  className="rounded-[18px] bg-card border border-card-border p-4 space-y-3"
-                >
+                <div key={s.id} className="rounded-[20px] border border-card-border bg-card p-4">
                   <div className="flex items-center gap-3">
-                    <div
-                      className="w-11 h-11 rounded-2xl flex items-center justify-center text-cream text-sm font-medium shrink-0"
-                      style={{ background: 'linear-gradient(135deg, hsl(var(--sage)) 0%, #6a9c8a 100%)' }}
-                    >
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-forest/80 font-display text-[19px] text-white" aria-hidden="true">
                       {(name[0] || 'C').toUpperCase()}
                     </div>
-
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-foreground truncate">{name}</p>
-                      <p className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1.5">
-                        <Video className="h-3 w-3 shrink-0" />
-                        <span className="truncate">
-                          {t('homeView.sessionLine', { time: format(parseISO(s.scheduled_for), isToday ? 'h:mm a' : 'EEE d MMM · h:mm a'), count: checkInsCount })}
-                        </span>
-                      </p>
+                      <p className="truncate text-[16px] font-semibold text-foreground">{name}</p>
+                      <p className="text-[12.5px] text-muted-foreground">{t('homeView.videoCheckIns', 'Video · {{count}} check-ins', { count: checkInsCount })}</p>
                     </div>
-
-                    {(mood !== undefined || stress !== undefined) && (
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        {mood !== undefined && (
-                          <span
-                            className={`text-[10px] px-2 py-0.5 rounded-full font-medium tabular-nums ${moodChipColor(mood)}`}
-                            title={`${t('homeView.moodLabel')}: ${mood}`}
-                          >
-                            <span aria-hidden="true">{t('homeView.moodLabel').charAt(0)} {mood}</span>
-                            <span className="sr-only">{t('homeView.moodLabel')}: {mood}</span>
-                          </span>
-                        )}
-                        {stress !== undefined && (
-                          <span
-                            className="text-[10px] px-2 py-0.5 rounded-full font-medium tabular-nums bg-muted text-muted-foreground"
-                            title={`${t('homeView.stressLabel')}: ${stress}`}
-                          >
-                            <span aria-hidden="true">{t('homeView.stressLabel').charAt(0)} {stress}</span>
-                            <span className="sr-only">{t('homeView.stressLabel')}: {stress}</span>
-                          </span>
-                        )}
-                      </div>
-                    )}
+                    <div className="shrink-0 text-right">
+                      <p className="text-[15px] font-semibold text-forest">{format(parseISO(s.scheduled_for), 'h:mm a')}</p>
+                      {minsUntil >= 0 && minsUntil <= 60 && (
+                        <p className="text-[11.5px] font-semibold text-secondary">{minsUntil === 0 ? t('homeView.startingNow') : t('homeView.inMinutes', { count: minsUntil })}</p>
+                      )}
+                    </div>
                   </div>
-
-                  {/* Read the client's week first, then join: makes the
-                      between-session brief part of every appointment. */}
-                  <div className="flex items-center gap-2">
+                  {(mood !== undefined || stress !== undefined) && (
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {mood !== undefined && (
+                        <span className={`rounded-full px-2.5 py-1 text-[12px] ${mood <= 4 ? 'bg-secondary/15 text-secondary' : 'bg-muted text-muted-foreground'}`}>
+                          {t('homeView.moodPill', 'Mood {{n}}', { n: mood })}
+                        </span>
+                      )}
+                      {stress !== undefined && (
+                        <span className="rounded-full bg-muted px-2.5 py-1 text-[12px] text-muted-foreground">{t('homeView.stressPill', 'Stress {{n}}', { n: stress })}</span>
+                      )}
+                    </div>
+                  )}
+                  <div className="mt-3 grid grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={() => c && navigate(`/therapist/client/${encodeURIComponent(c.client_user_id)}?tab=before-session`)}
                       disabled={!c}
-                      className="flex-1 min-h-10 rounded-full bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors disabled:opacity-50 inline-flex items-center justify-center gap-1.5"
+                      className="flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-forest text-[14px] font-semibold text-forest-foreground hover:bg-forest/90 disabled:opacity-50"
                     >
-                      <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                      <FileText className="h-4 w-4" aria-hidden="true" />
                       {t('homeView.readBrief', 'Read the brief')}
                     </button>
                     <button
                       type="button"
                       onClick={() => navigate(`/session/${s.id}`)}
-                      className="flex-1 min-h-10 rounded-full bg-card border border-card-border text-foreground text-xs font-medium hover:border-primary/40 transition-colors inline-flex items-center justify-center gap-1.5"
+                      className="flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-card-border text-[14px] font-semibold text-foreground hover:bg-muted/40"
                     >
-                      <Video className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Video className="h-4 w-4" aria-hidden="true" />
                       {t('homeView.joinVideo', 'Join video')}
                     </button>
                   </div>
-                  {!join.canJoin && !join.ended && (
-                    <p className="text-[11px] text-muted-foreground">{t('homeView.joinOpens', 'The join button opens 10 minutes before the start.')}</p>
-                  )}
                 </div>
               );
             })}
           </div>
+          {todaySessions.some((s) => { const j = videoJoinState(s.scheduled_for, s.duration_minutes, now, 'scheduled'); return !j.canJoin && !j.ended; }) && (
+            <p className="mt-2 text-center text-[12px] text-muted-foreground">{t('homeView.joinOpensShort', 'Join opens 10 minutes before the start.')}</p>
+          )}
+          </>
         )}
       </section>
-
-      {/* Awaiting response — unread client messages */}
-      {awaitingResponse.length > 0 && (
-        <section>
-          <p className="eyebrow mb-3 inline-flex items-center gap-1.5">
-            <MessageCircle className="h-3.5 w-3.5" />
-            {t('homeView.awaitingResponse')}
-          </p>
-          <div className="space-y-2.5">
-            {awaitingResponse.slice(0, 5).map((c) => (
-              <div
-                key={c.id}
-                className="rounded-[18px] bg-card border border-card-border p-4 flex items-center gap-3"
-              >
-                <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                  <MessageCircle className="h-4 w-4" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-foreground truncate">
-                    {c.profile.nickname || defaultClientName}
-                  </p>
-                  <p className="text-[11px] text-muted-foreground mt-0.5">
-                    {t('homeView.unreadMessages', { count: c.unreadMessages })}
-                  </p>
-                </div>
-                <button
-                  onClick={() => onSelectClient(c)}
-                  className="px-3 h-8 rounded-full bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors shrink-0"
-                >
-                  {t('homeView.reply')}
-                </button>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* Needs attention — clients gone quiet: risk flags, mood drop, no
           check-in in 7+ days, never checked in, and low engagement, sorted
@@ -573,11 +376,19 @@ export function HomeView({
         }) : undefined}
       />
 
-      {/* Quick note */}
-      <section
-        className="rounded-[20px] border border-card-border bg-card p-5"
-      >
-        <p className="eyebrow mb-3">{t('homeView.quickNote')}</p>
+      {/* Quick note: folded to one row until opened. */}
+      <section className="rounded-[18px] border border-card-border bg-card">
+        <button
+          type="button"
+          aria-expanded={noteOpen}
+          onClick={() => setNoteOpen((v) => !v)}
+          className="flex w-full items-center gap-3 px-4 py-3.5 text-left text-[15px] font-semibold text-foreground"
+        >
+          <Plus className={`h-4 w-4 text-forest transition-transform ${noteOpen ? 'rotate-45' : ''}`} aria-hidden="true" />
+          {t('homeView.quickNoteShort', 'Quick note')}
+          <ChevronRight className={`ml-auto h-4 w-4 text-muted-foreground transition-transform ${noteOpen ? 'rotate-90' : ''}`} aria-hidden="true" />
+        </button>
+        {noteOpen && <div className="px-4 pb-4">
 
         {internalClients.length === 0 ? (
           <div className="text-sm text-muted-foreground py-2">
@@ -642,15 +453,17 @@ export function HomeView({
 
             <div className="flex justify-end">
               <button
+                type="button"
                 onClick={saveQuickNote}
                 disabled={!noteText.trim() || !noteClientId || noteSaving}
-                className="px-4 h-9 rounded-full bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors disabled:opacity-50"
+                className="px-5 h-10 rounded-full bg-forest text-forest-foreground text-[13.5px] font-semibold hover:bg-forest/90 transition-colors disabled:opacity-50"
               >
                 {noteSaved ? t('homeView.saved') : noteSaving ? t('homeView.saving') : t('homeView.saveNote')}
               </button>
             </div>
           </div>
         )}
+        </div>}
       </section>
 
     </div>
