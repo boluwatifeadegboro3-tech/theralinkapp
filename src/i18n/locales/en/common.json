@@ -106,7 +106,6 @@
     "useAvailabilityTab": "Use the Availability tab to request a session.",
     "selectSlotDesc": "Select an available slot below to request a session with {{name}}.",
     "noAvailability": "No availability set yet. Ask your therapist to update their schedule.",
-    "request": "Request",
     "requestSession": "Request Session",
     "proposedTime": "Proposed time:",
     "addNotePlaceholder": "Add a note for your therapist (optional)…",
@@ -167,7 +166,20 @@
       "receiptCount_other": "{{count}} receipts",
       "noReceipts": "None yet",
       "rateDetail": "Your name is never shown"
-    }
+    },
+    "requestPanel": {
+      "kicker": "Request a session",
+      "kickerMove": "Move your session",
+      "title": "Is this time right?",
+      "meta": "{{month}} · Video · 50 min",
+      "change": "Change",
+      "noteLabel": "Anything to mention?",
+      "optional": "Optional",
+      "notePlaceholder": "e.g. I'd like to talk about sleep",
+      "whatNext": "{{name}} will confirm, and you'll get a notification.",
+      "send": "Send request"
+    },
+    "request": "Request"
   },
   "actions": {
     "save": "Save",
