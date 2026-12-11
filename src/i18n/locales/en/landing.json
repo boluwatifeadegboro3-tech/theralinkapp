@@ -479,7 +479,40 @@
       "terms": "Terms of Use"
     },
     "questionsPrefix": "Questions about privacy or security? Email",
-    "disclaimer": "This page is maintained by the Theralink team to answer common security and privacy questions about the platform. It describes our own practices and is not an independent certification or audit."
+    "disclaimer": "This page is maintained by the Theralink team to answer common security and privacy questions about the platform. It describes our own practices and is not an independent certification or audit.",
+    "promises": {
+      "encrypted": "Encrypted, in transit and at rest",
+      "noTraining": "Never used to train AI",
+      "youChoose": "You choose who sees it",
+      "delete": "Delete it any time"
+    },
+    "learn": {
+      "security": {
+        "title": "Security and privacy",
+        "body": "How your data is protected."
+      },
+      "clinical": {
+        "title": "Clinical evidence",
+        "body": "The research behind the tools."
+      },
+      "ai": {
+        "title": "How AI is used",
+        "body": "What it does, and never does."
+      },
+      "compliance": {
+        "title": "Privacy and compliance",
+        "body": "GDPR and regional detail."
+      }
+    },
+    "kicker": "Trust Centre",
+    "title1": "Your privacy,",
+    "title2": "in plain words.",
+    "subtitle": "How we keep the most personal things you share safe.",
+    "learnTitle": "Learn more",
+    "docsTitle": "Documents",
+    "askTitle": "Questions about your data?",
+    "askBody": "Email us and we'll get back to you.",
+    "emailUs": "Email us"
   },
   "organisationsPage": {
     "metaTitle": "Theralink for organisations",

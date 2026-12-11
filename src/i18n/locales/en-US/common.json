@@ -375,7 +375,23 @@
       "title": "Contact Us",
       "description": "Have a question about Theralink? Get in touch with our team. We usually reply within one business day."
     },
-    "openTicket": "Open a support ticket"
+    "openTicket": "Open a support ticket",
+    "quick": {
+      "faqTitle": "Common questions",
+      "faqBody": "How Theralink works.",
+      "trustTitle": "Privacy and security",
+      "trustBody": "Trust Centre.",
+      "orgsTitle": "For organisations",
+      "orgsBody": "Plans for teams and schools."
+    },
+    "kicker": "Contact",
+    "title1": "We're here",
+    "title2": "to help.",
+    "emailBody": "Questions, feedback or partnerships.",
+    "emailUs": "Email us",
+    "quickTitle": "Quick answers",
+    "dangerLead": "In danger now?",
+    "dangerLink": "Get help now"
   },
   "unsubscribePage": {
     "title": "Unsubscribe from Theralink emails",
