@@ -4,6 +4,10 @@ import { useState, useEffect, useRef } from 'react';
 import { channelId } from '@/lib/realtime';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import therapistPhoto from '@/assets/home-valley.webp';
+import { AddToCalendarMenu } from '@/components/communication/AddToCalendarMenu';
+import { formatDistanceToNow } from 'date-fns';
 import { MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 
@@ -128,6 +132,7 @@ export default function MyTherapist() {
   const [completionNotes, setCompletionNotes] = useState('');
   const [submittingCompletion, setSubmittingCompletion] = useState(false);
   const [disconnecting, setDisconnecting] = useState(false);
+  const [openedAt] = useState(() => Date.now());
 
   const handleDisconnect = async () => {
     if (!connection || !user) return;
@@ -586,18 +591,6 @@ export default function MyTherapist() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b border-border/30 bg-card/50 backdrop-blur-sm sticky top-0 z-40">
-        <div className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-3 flex items-center gap-3">
-          <Button variant="ghost" size="sm" onClick={() => goBack()} className="gap-2 text-muted-foreground hover:text-foreground font-sans">
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            {t('actions.back')}
-          </Button>
-
-          <h1 className="font-semibold text-foreground">{t('myTherapist.title')}</h1>
-        </div>
-      </header>
-
       <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
         <div className="w-full space-y-6">
         {/* Invitations and connection requests (formerly "Your support"); each hides when empty. */}
@@ -605,14 +598,6 @@ export default function MyTherapist() {
           <PendingInvitationsCard />
           <ConnectionsCard />
         </div>
-        {/* Requests and history (formerly the Connections page). */}
-        <details id="requests" open={typeof window !== 'undefined' && window.location.hash === '#requests'} className="group w-full rounded-2xl border border-border bg-card text-left">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 text-[15px] font-semibold text-foreground">
-            {t('myTherapist.requestsAndHistory', 'Requests and history')}
-            <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
-          </summary>
-          <div className="border-t border-border px-4 pb-4 pt-2"><ConnectionsPanel /></div>
-        </details>
         {/* My therapists — only when there is more than one active connection */}
         {connections.length > 1 && (
           <div>
@@ -641,106 +626,104 @@ export default function MyTherapist() {
           </div>
         )}
 
-        {/* Therapist profile card */}
+        <PhotoHeader
+          image={therapistPhoto}
+          back={{ label: t('actions.back'), onClick: () => goBack() }}
+          title={connection.therapistName}
+          subtitle={[
+            connection.connectedAt ? t('myTherapist.therapistSince', 'Your therapist since {{month}}', { month: format(new Date(connection.connectedAt), 'MMMM') }) : null,
+            connection.therapistSpecialties?.slice(0, 3).join(', ') || null,
+          ].filter(Boolean).join(' · ')}
+        >
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button type="button" onClick={() => setChatOpen(true)} className="relative inline-flex h-10 items-center gap-2 rounded-full bg-background px-4 text-sm font-semibold text-foreground">
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              {t('myTherapist.message', 'Message')}
+              {unreadMessageCount > 0 && (
+                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1 text-[11px] font-bold text-destructive-foreground">
+                  <span className="sr-only">{t('myTherapist.unread', 'unread')}: </span>{unreadMessageCount > 9 ? '9+' : unreadMessageCount}
+                </span>
+              )}
+            </button>
+            <button type="button" onClick={() => navigate(`/therapists/${connection.therapistUserId}`)} className="inline-flex h-10 items-center rounded-full border border-background/60 bg-background/15 px-4 text-sm font-semibold text-background">
+              {t('myTherapist.profile', 'Profile')}
+            </button>
+          </div>
+        </PhotoHeader>
 
-        <Card className="border-primary/20 bg-card">
-          <CardContent className="p-6">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-              <Avatar className="h-16 w-16 shrink-0">
-                <AvatarImage src={connection.therapistAvatar || ''} />
-                <AvatarFallback className="bg-primary/10 text-primary text-xl font-bold">{initials}</AvatarFallback>
-              </Avatar>
-              <div className="flex-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-2 mb-1">
-                  <h2 className="text-xl font-bold text-foreground">{connection.therapistName}</h2>
-                  <Badge className="bg-primary/15 text-primary border-primary/30">
-                    <CheckCircle2 className="h-3 w-3 mr-1" />
-                    {t('myTherapist.connected')}
-                  </Badge>
-                </div>
-                {connection.therapistBio && (
-                  <p className="text-sm text-muted-foreground line-clamp-2">{connection.therapistBio}</p>
-                )}
-                {connection.therapistSpecialties && connection.therapistSpecialties.length > 0 && (
-                  <div className="flex flex-wrap gap-1 mt-2">
-                    {connection.therapistSpecialties.slice(0, 3).map(s => (
-                      <Badge key={s} variant="secondary" className="text-xs">{s}</Badge>
-                    ))}
-                  </div>
-                )}
-                {connection.connectedAt && (
-                  <p className="text-xs text-muted-foreground mt-2">
-                    {t('myTherapist.connectedSince', {
-                      date: new Date(connection.connectedAt).toLocaleDateString()
-                    })}
-                  </p>
-                )}
-              </div>
-              <div className="flex flex-col gap-2 shrink-0 w-full sm:w-auto">
-                <Button
-                  onClick={() => setChatOpen(true)}
-                  className="gap-2 w-full sm:w-auto relative"
+        {upcomingSessions[0] && (() => {
+          const next = upcomingSessions[0];
+          const start = new Date(next.scheduled_for);
+          const joinable = start.getTime() - openedAt <= 10 * 60 * 1000;
+          return (
+            <section aria-labelledby="next-session-title" className="rounded-[22px] bg-[#1F3B2D] p-5 text-white">
+              <p className="text-xs font-semibold uppercase tracking-wider text-white/75">{t('myTherapist.nextSession', 'Next session')}</p>
+              <h2 id="next-session-title" className="mt-1.5 font-display text-2xl leading-tight">{format(start, 'EEEE d MMM, HH:mm')}</h2>
+              <p className="mt-1 text-sm text-white/85">{t('myTherapist.nextSessionMeta', 'Video · {{minutes}} minutes · {{when}}', { minutes: next.duration_minutes || 50, when: formatDistanceToNow(start, { addSuffix: true }) })}</p>
+              <div className="mt-4 flex gap-2">
+                <button
+                  type="button"
+                  disabled={!joinable}
+                  onClick={() => navigate(`/session/${next.id}`)}
+                  className="flex-1 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-[#1F3B2D] disabled:opacity-60"
                 >
-                  <MessageCircle className="h-4 w-4" />
-                  {t('myTherapist.messageBtn')}
-                  {unreadMessageCount > 0 && (
-                    <Badge
-                      variant="destructive"
-                      className="absolute -top-2 -right-2 h-5 min-w-5 px-1 rounded-full flex items-center justify-center text-[11px]"
-                    >
-                      {unreadMessageCount > 9 ? '9+' : unreadMessageCount}
-                    </Badge>
-                  )}
-                </Button>
+                  {joinable ? t('myTherapist.joinNow', 'Join session') : t('myTherapist.joinOpens', 'Join opens 10 min before')}
+                </button>
+                <div className="[&_button]:h-full [&_button]:rounded-full [&_button]:border-white/50 [&_button]:bg-transparent [&_button]:text-white">
+                  <AddToCalendarMenu session={{ id: next.id, start, durationMinutes: next.duration_minutes, joinPageUrl: `${window.location.origin}/session/${next.id}` }} />
+                </div>
+              </div>
+              <div className="mt-3 flex items-center justify-center gap-4 text-[13px] font-medium text-white/80">
+                <button
+                  type="button"
+                  className="hover:text-white hover:underline"
+                  onClick={() => {
+                    setRescheduleOriginalSession(next);
+                    setActiveTab('sessions');
+                    bookRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                >
+                  {t('myTherapist.requestReschedule')}
+                </button>
+                <span aria-hidden="true">·</span>
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
-                    <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-destructive">
-                      {t('myTherapist.disconnect')}
-                    </Button>
+                    <button type="button" className="hover:text-white hover:underline">{t('myTherapist.cancelSession', 'Cancel session')}</button>
                   </AlertDialogTrigger>
                   <AlertDialogContent>
                     <AlertDialogHeader>
-                      <AlertDialogTitle>{t('myTherapist.disconnectConfirmTitle', { name: connection.therapistName })}</AlertDialogTitle>
-                      <AlertDialogDescription>
-                        {t('myTherapist.disconnectConfirmDesc')}
-                      </AlertDialogDescription>
+                      <AlertDialogTitle>{t('myTherapist.cancelSessionConfirmTitle', 'Cancel this session?')}</AlertDialogTitle>
+                      <AlertDialogDescription>{t('myTherapist.cancelSessionConfirmDesc', '{{name}} will be told. Under 24 hours before the start, a paid session is not refunded.', { name: connection.therapistName })}</AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                      <AlertDialogCancel>{t('myTherapist.keepConnection')}</AlertDialogCancel>
-                      <AlertDialogAction
-                        onClick={handleDisconnect}
-                        disabled={disconnecting}
-                        className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                      >
-                        {disconnecting ? t('myTherapist.disconnecting') : t('myTherapist.disconnect')}
+                      <AlertDialogCancel>{t('myTherapist.keepSession', 'Keep it')}</AlertDialogCancel>
+                      <AlertDialogAction onClick={() => void cancelConfirmedSession(next.id)} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                        {t('myTherapist.cancelSession', 'Cancel session')}
                       </AlertDialogAction>
                     </AlertDialogFooter>
                   </AlertDialogContent>
                 </AlertDialog>
               </div>
-            </div>
-          </CardContent>
-        </Card>
+            </section>
+          );
+        })()}
 
         {/* Three sections keep sessions, between-session work and records apart */}
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="w-full overflow-x-auto flex-nowrap justify-start no-scrollbar">
-            <TabsTrigger value="sessions" className="shrink-0 gap-2 whitespace-nowrap">
-              <Video className="h-4 w-4" />
+          <TabsList className="grid h-auto w-full grid-cols-3 gap-0.5 rounded-full bg-muted p-1">
+            <TabsTrigger value="sessions" className="gap-1.5 whitespace-nowrap rounded-full py-2 text-[13px] font-semibold data-[state=active]:bg-card data-[state=active]:shadow-sm">
               {t('myTherapist.sessions')}
             </TabsTrigger>
-            <TabsTrigger value="between" className="shrink-0 gap-2 whitespace-nowrap">
-              <BookOpen className="h-4 w-4" />
-              {t('myTherapist.betweenSessions', 'Between sessions')}
+            <TabsTrigger value="between" className="gap-1.5 whitespace-nowrap rounded-full py-2 text-[13px] font-semibold data-[state=active]:bg-card data-[state=active]:shadow-sm">
+              {t('myTherapist.betweenShort', 'Between')}
               {assignments.filter(a => a.status !== 'completed').length > 0 && (
-                <Badge className="ml-0.5 h-5 px-1.5 text-[10px] bg-primary text-primary-foreground">
+                <Badge className="h-5 px-1.5 text-[10px] bg-forest text-forest-foreground">
                   {assignments.filter(a => a.status !== 'completed').length}
                 </Badge>
               )}
             </TabsTrigger>
-            <TabsTrigger value="care" className="shrink-0 gap-2 whitespace-nowrap">
-              <ClipboardList className="h-4 w-4" />
-              {t('myTherapist.carePlanRecords', 'Care plan & records')}
+            <TabsTrigger value="care" className="gap-1.5 whitespace-nowrap rounded-full py-2 text-[13px] font-semibold data-[state=active]:bg-card data-[state=active]:shadow-sm">
+              {t('myTherapist.carePlanShort', 'Care plan')}
             </TabsTrigger>
           </TabsList>
 
@@ -805,11 +788,11 @@ export default function MyTherapist() {
               </Card>
             ) : (
               <>
-                {upcomingSessions.length > 0 && (
+                {upcomingSessions.length > 1 && (
                   <div>
                     <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">{tT('workspace.sessions.upcoming')}</p>
                     <div className="space-y-2">
-                      {upcomingSessions.map(session => (
+                      {upcomingSessions.slice(1).map(session => (
                         <div key={session.id}>
                           <VideoSessionCard
                             session={session}
@@ -850,7 +833,7 @@ export default function MyTherapist() {
               </>
             )}
             </div>
-        <SessionAgenda key={connection.connectionId} connectionId={connection.connectionId} />
+        <SessionAgenda key={connection.connectionId} connectionId={connection.connectionId} otherName={connection.therapistName} />
             <section ref={bookRef} aria-label={tT('availability.title')} className="scroll-mt-24 space-y-3">
             {rescheduleOriginalSession && (
               <Card className="border-primary/30 bg-primary/5">
@@ -864,28 +847,17 @@ export default function MyTherapist() {
                 </CardContent>
               </Card>
             )}
-            <Card className="border-primary/20">
-              <CardHeader className="pb-3">
-                <CardTitle className="text-sm flex items-center gap-2">
-                  <Calendar className="h-4 w-4 text-primary" />
-                  {tT('availability.title')}
-                </CardTitle>
-                <p className="text-xs text-muted-foreground">
-                  {t('myTherapist.selectSlotDesc', { name: connection.therapistName })}
-                </p>
-              </CardHeader>
-              <CardContent>
+            <h2 className="px-1 font-sans text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">{t('myTherapist.bookAnotherTime', 'Book another time')}</h2>
+            <Card className="rounded-2xl border-border">
+              <CardContent className="p-3">
                 {loadingAvailability ? (
                   <div className="flex items-center justify-center py-6">
                     <BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" />
                   </div>
                 ) : nextOccurrences.length === 0 ? (
-                  <div className="text-center py-6 text-sm text-muted-foreground">
-                    <Clock className="h-8 w-8 mx-auto mb-2 opacity-40" />
-                    <p>{t('myTherapist.noAvailability')}</p>
-                  </div>
+                  <p className="px-1 py-2 text-sm text-muted-foreground">{t('myTherapist.noTimesShort', 'No open times yet. Message {{name}} to find one.', { name: connection.therapistName })}</p>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                     {nextOccurrences.map(({ slot, date }, idx) => {
                       const taken = isSlotTaken(slotStart(date, slot));
                       if (taken) {
@@ -906,11 +878,12 @@ export default function MyTherapist() {
                       <button
                         key={`${slot.id}-${idx}`}
                         onClick={() => handleRequestSession(date, slot)}
-                        className="flex items-center justify-between p-3 rounded-lg border border-border hover:border-primary/50 hover:bg-primary/5 transition-colors text-left group"
+                        aria-label={`${t('myTherapist.request')} ${format(date, 'EEEE d MMMM')} ${slot.start_time.slice(0,5)}`}
+                        className="flex items-center justify-between rounded-xl border border-border p-3 text-left transition-colors hover:border-forest/50 hover:bg-forest/5 group"
                       >
                         <div>
-                          <p className="text-sm font-medium text-foreground">{format(date, 'EEE, MMM d')}</p>
-                          <p className="text-xs text-muted-foreground">{slot.start_time.slice(0,5)}, {slot.end_time.slice(0,5)}</p>
+                          <p className="whitespace-nowrap text-sm font-semibold text-foreground">{format(date, 'EEE d MMM')}</p>
+                          <p className="text-xs text-muted-foreground">{slot.start_time.slice(0,5)}</p>
                         </div>
                         <div className="flex items-center gap-1.5 text-xs text-primary opacity-0 group-hover:opacity-100 transition-opacity">
                           <Plus className="h-3.5 w-3.5" />
@@ -1026,6 +999,42 @@ export default function MyTherapist() {
         />
           </TabsContent>
         </Tabs>
+
+        {/* Requests and history, then Disconnect: quiet, at the bottom. */}
+        <details id="requests" open={typeof window !== 'undefined' && window.location.hash === '#requests'} className="group w-full rounded-2xl border border-border bg-card text-left">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 text-[15px] font-semibold text-foreground">
+            {t('myTherapist.requestsAndHistory', 'Requests and history')}
+            <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <div className="border-t border-border px-4 pb-4 pt-2"><ConnectionsPanel /></div>
+        </details>
+        <div className="flex justify-center pb-4">
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-destructive">
+                      {t('myTherapist.disconnect')}
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>{t('myTherapist.disconnectConfirmTitle', { name: connection.therapistName })}</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        {t('myTherapist.disconnectConfirmDesc')}
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>{t('myTherapist.keepConnection')}</AlertDialogCancel>
+                      <AlertDialogAction
+                        onClick={handleDisconnect}
+                        disabled={disconnecting}
+                        className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                      >
+                        {disconnecting ? t('myTherapist.disconnecting') : t('myTherapist.disconnect')}
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+        </div>
         </div>
       </main>
 
