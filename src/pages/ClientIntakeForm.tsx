@@ -3,11 +3,8 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from '@/hooks/use-toast';
-import { ClipboardList } from 'lucide-react';
-import { PageHeader } from '@/components/layout/PageHeader';
-import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { DesktopShell } from '@/components/layout/DesktopShell';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import intakePhoto from '@/assets/topic-grounding.webp';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -28,6 +25,18 @@ interface IntakeFormRow {
   consent_to_treat: boolean;
   client_age?: number | null;
 }
+
+type TextField = 'presenting_concerns' | 'relevant_history' | 'current_medications' | 'safety_considerations' | 'goals_for_therapy';
+type Step = { key: 'client_age' | TextField; i18n: string; optional: boolean; rows?: number; short: string };
+const STEPS: Step[] = [
+  { key: 'client_age', i18n: 'age', optional: true, short: 'Age' },
+  { key: 'presenting_concerns', i18n: 'presentingConcerns', optional: false, short: 'What’s bringing you' },
+  { key: 'relevant_history', i18n: 'relevantHistory', optional: false, short: 'Background' },
+  { key: 'current_medications', i18n: 'medications', optional: true, short: 'Medications' },
+  { key: 'safety_considerations', i18n: 'safety', optional: true, short: 'Safety' },
+  { key: 'goals_for_therapy', i18n: 'goals', optional: false, short: 'Goals' },
+];
+const REVIEW = STEPS.length;
 
 const BLANK: IntakeFormRow = {
   presenting_concerns: '',
@@ -56,6 +65,7 @@ export default function ClientIntakeForm() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [notFound, setNotFound] = useState(false);
+  const [step, setStep] = useState(0);
   // What was last loaded or saved; leaving with different answers asks first.
   const [baseline, setBaseline] = useState(() => JSON.stringify(BLANK));
   const guard = useUnsavedChangesGuard(!loading && !saving && JSON.stringify(form) !== baseline);
@@ -93,6 +103,8 @@ export default function ClientIntakeForm() {
       if (existing) {
         setForm(existing as IntakeFormRow);
         setBaseline(JSON.stringify(existing));
+        // Already sent: open on the summary so a single answer can be changed.
+        if ((existing as IntakeFormRow).presenting_concerns) setStep(REVIEW);
       }
       setLoading(false);
     })();
@@ -171,138 +183,116 @@ export default function ClientIntakeForm() {
     );
   }
 
+  const current = step < REVIEW ? STEPS[step] : null;
+  const answered = (k: Step['key']) => k === 'client_age' ? form.client_age != null : !!String(form[k] ?? '').trim();
+  const canNext = !current || current.optional || answered(current.key);
+  const shortLabel = (st: Step) => t(`intakeForm.${st.i18n}.short`, st.short);
+  const goTo = (n: number) => { setStep(n); window.scrollTo({ top: 0 }); };
+
   return (
-    <div className="min-h-dvh flex flex-col pb-28 md:pb-0">
-      <PageHeader title={t('intakeForm.title')} fallback="/my-therapist" />
+    <div className="min-h-dvh bg-background">
       <UnsavedChangesDialog guard={guard} whatIsLost={t('intakeForm.unsavedWhat', 'the answers you changed on this form')} />
-      <DesktopShell>
-        <main className="w-full px-4 py-6 max-w-2xl mx-auto space-y-4">
-          <div>
-            <h1 className="text-xl font-semibold text-foreground flex items-center gap-2">
-              <ClipboardList className="h-5 w-5 text-primary" /> {t('intakeForm.title')}
-            </h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              {t('intakeForm.intro', { name: therapistName })}
-            </p>
+      <main className="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-3 pb-6 pt-3">
+        <PhotoHeader
+          image={intakePhoto}
+          back={{ label: t('intakeForm.close', 'Close'), fallback: '/my-therapist' }}
+          kicker={t('intakeForm.kicker', 'For {{name}} · About 5 minutes', { name: therapistName })}
+          title={t('intakeForm.heading', 'Your intake form')}
+        />
+
+        <div className="px-2">
+          <div className="mt-5 flex gap-1.5" aria-hidden="true">
+            {Array.from({ length: REVIEW + 1 }, (_, i) => (
+              <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? 'bg-forest' : 'bg-border'}`} />
+            ))}
           </div>
+          <p className="mt-2 text-[12.5px] text-muted-foreground" aria-live="polite">
+            {current
+              ? `${t('intakeForm.questionOf', 'Question {{n}} of {{total}}', { n: step + 1, total: REVIEW })}${current.optional ? ` · ${t('intakeForm.optional', 'optional')}` : ''}`
+              : t('intakeForm.lastStep', 'Last step')}
+          </p>
 
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm"><label htmlFor="intake-age-edit">{t('intakeForm.age.label', 'Your age')}</label></CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Input
-                id="intake-age-edit"
-                type="number"
-                inputMode="numeric"
-                min={0}
-                max={120}
-                className="w-28"
-                value={form.client_age ?? ''}
-                onChange={(e) => {
-                  const v = e.target.value.replace(/[^0-9]/g, '').slice(0, 3);
-                  const n = v ? Math.min(120, Number(v)) : null;
-                  update('client_age', n);
-                }}
-              />
-            </CardContent>
-          </Card>
+          {current ? (
+            <section className="mt-4">
+              <h2 id="intake-q" className="font-display text-[26px] leading-tight text-foreground">
+                <label htmlFor="intake-answer">{t(`intakeForm.${current.i18n}.question`, t(`intakeForm.${current.i18n}.label`, { name: therapistName }), { name: therapistName })}</label>
+              </h2>
+              <p className="mt-2 text-[14.5px] text-muted-foreground">{t(`intakeForm.${current.i18n}.shortHint`, t(`intakeForm.${current.i18n}.hint`, ''), { name: therapistName })}</p>
+              {current.key === 'client_age' ? (
+                <Input
+                  id="intake-answer"
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  max={120}
+                  className="mt-5 h-14 w-32 rounded-2xl bg-card text-lg"
+                  value={form.client_age ?? ''}
+                  onChange={(e) => {
+                    const v = e.target.value.replace(/[^0-9]/g, '').slice(0, 3);
+                    update('client_age', v ? Math.min(120, Number(v)) : null);
+                  }}
+                />
+              ) : (
+                <Textarea
+                  id="intake-answer"
+                  rows={7}
+                  className="mt-5 rounded-[20px] bg-card p-4 text-[15px]"
+                  value={(form[current.key] as string | null) ?? ''}
+                  onChange={(e) => update(current.key, e.target.value)}
+                  placeholder={t(`intakeForm.${current.i18n}.placeholder`)}
+                />
+              )}
+              {current.optional && !answered(current.key) && (
+                <button type="button" onClick={() => goTo(step + 1)} className={`mt-3 block text-sm font-semibold text-muted-foreground hover:text-foreground ${current.key === 'client_age' ? 'px-1 text-left' : 'w-full text-center'}`}>
+                  {t('intakeForm.skip', 'Skip')}
+                </button>
+              )}
+            </section>
+          ) : (
+            <section className="mt-4" aria-labelledby="intake-review">
+              <h2 id="intake-review" className="font-display text-[26px] leading-tight text-foreground">{t('intakeForm.reviewTitle', 'Check and send')}</h2>
+              <ul className="mt-4 divide-y divide-border overflow-hidden rounded-[20px] border border-border/70 bg-card">
+                {STEPS.map((st, i) => (
+                  <li key={st.key}>
+                    <button type="button" onClick={() => goTo(i)} className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-muted/50">
+                      <span className="text-[14.5px] font-semibold text-foreground">{shortLabel(st)}</span>
+                      <span className="text-sm font-semibold text-primary">{answered(st.key) ? t('intakeForm.edit', 'Edit') : t('intakeForm.skipped', 'Skipped')}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 flex items-start gap-3 rounded-[20px] border border-border/70 bg-card p-4">
+                <Checkbox
+                  id="consent-to-treat"
+                  checked={form.consent_to_treat}
+                  onCheckedChange={(checked) => update('consent_to_treat', checked === true)}
+                  className="mt-0.5"
+                />
+                <Label htmlFor="consent-to-treat" className="cursor-pointer text-[14.5px] leading-snug">
+                  {t('intakeForm.consentShort', 'I agree to therapy with {{name}} through Theralink, and to share these answers with them.', { name: therapistName })}
+                </Label>
+              </div>
+            </section>
+          )}
+        </div>
 
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm">{t('intakeForm.presentingConcerns.label')}</CardTitle>
-              <CardDescription>{t('intakeForm.presentingConcerns.hint')}</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Textarea
-                rows={4}
-                value={form.presenting_concerns ?? ''}
-                onChange={(e) => update('presenting_concerns', e.target.value)}
-                placeholder={t('intakeForm.presentingConcerns.placeholder')}
-              />
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm">{t('intakeForm.relevantHistory.label')}</CardTitle>
-              <CardDescription>{t('intakeForm.relevantHistory.hint')}</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Textarea
-                rows={4}
-                value={form.relevant_history ?? ''}
-                onChange={(e) => update('relevant_history', e.target.value)}
-                placeholder={t('intakeForm.relevantHistory.placeholder')}
-              />
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm">{t('intakeForm.medications.label')}</CardTitle>
-              <CardDescription>{t('intakeForm.medications.hint')}</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Textarea
-                rows={2}
-                value={form.current_medications ?? ''}
-                onChange={(e) => update('current_medications', e.target.value)}
-                placeholder={t('intakeForm.medications.placeholder')}
-              />
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm">{t('intakeForm.safety.label')}</CardTitle>
-              <CardDescription>{t('intakeForm.safety.hint')}</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Textarea
-                rows={3}
-                value={form.safety_considerations ?? ''}
-                onChange={(e) => update('safety_considerations', e.target.value)}
-                placeholder={t('intakeForm.safety.placeholder')}
-              />
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm">{t('intakeForm.goals.label')}</CardTitle>
-              <CardDescription>{t('intakeForm.goals.hint')}</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Textarea
-                rows={3}
-                value={form.goals_for_therapy ?? ''}
-                onChange={(e) => update('goals_for_therapy', e.target.value)}
-                placeholder={t('intakeForm.goals.placeholder')}
-              />
-            </CardContent>
-          </Card>
-
-          <Card className="border-primary/20">
-            <CardContent className="p-4 flex items-start gap-3">
-              <Checkbox
-                id="consent-to-treat"
-                checked={form.consent_to_treat}
-                onCheckedChange={(checked) => update('consent_to_treat', checked === true)}
-                className="mt-0.5"
-              />
-              <Label htmlFor="consent-to-treat" className="text-sm leading-snug cursor-pointer">
-                {t('intakeForm.consentLabel', { name: therapistName })}
-              </Label>
-            </CardContent>
-          </Card>
-
-          <Button className="w-full" size="lg" onClick={handleSubmit} disabled={saving}>
-            {saving ? t('intakeForm.saving') : t('intakeForm.submit')}
-          </Button>
-        </main>
-      </DesktopShell>
-      <MobileBottomNav />
+        <div className="mt-auto flex items-center gap-2.5 px-2 pt-6">
+          {step > 0 && (
+            <Button variant="outline" size="lg" className="h-[52px] rounded-full px-6" onClick={() => goTo(step - 1)}>
+              {t('intakeForm.backStep', 'Back')}
+            </Button>
+          )}
+          {current ? (
+            <Button size="lg" className="h-[52px] flex-1 rounded-full bg-forest text-forest-foreground hover:bg-forest/90" disabled={!canNext} onClick={() => goTo(step + 1)}>
+              {t('intakeForm.next', 'Next')}
+            </Button>
+          ) : (
+            <Button size="lg" className="h-[52px] flex-1 rounded-full bg-forest text-forest-foreground hover:bg-forest/90" onClick={handleSubmit} disabled={saving || !form.consent_to_treat || STEPS.some((st) => !st.optional && !answered(st.key))}>
+              {saving ? t('intakeForm.saving') : t('intakeForm.send', 'Send to {{name}}', { name: therapistName })}
+            </Button>
+          )}
+        </div>
+      </main>
     </div>
   );
 }
