@@ -1,16 +1,28 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'jest-axe';
-import { render, screen } from '@/test/test-utils';
+import { fireEvent, render, screen } from '@/test/test-utils';
 import '@/i18n';
 
-const items = vi.hoisted(() => ({ list: [] as unknown[] }));
-vi.mock('@/hooks/useSavedWork', () => ({ useSavedWork: () => ({ loading: false, items: items.list, markDone: vi.fn(), remove: vi.fn() }) }));
+const items = vi.hoisted(() => ({ list: [] as unknown[], markDone: vi.fn(), remove: vi.fn() }));
+vi.mock('@/hooks/useSavedWork', () => ({ useSavedWork: () => ({ loading: false, items: items.list, markDone: items.markDone, remove: items.remove }) }));
 vi.mock('@/hooks/usePageMeta', () => ({ usePageMeta: () => {} }));
 import Saved from '../Saved';
 
 const base = { kind: 'tool', preview: '', source: 'Toolkit', route: '/tools?tool=worry-tree' };
 
 describe('Saved work page', () => {
+  beforeEach(() => vi.clearAllMocks());
+  it.each(['Mark finished', 'Remove'])('allows %s from an open card menu', async (action) => {
+    const item = { ...base, id: 'a', label: 'Worry tree', createdAt: new Date().toISOString() };
+    items.list = [item];
+    render(<Saved />, { initialEntries: ['/saved'] });
+    fireEvent.pointerDown(screen.getByRole('button', { name: /remove.*worry tree/i }), { button: 0, ctrlKey: false });
+    const menu = await screen.findByRole('menu');
+    expect(await axe(menu)).toHaveNoViolations();
+    fireEvent.click(screen.getByRole('menuitem', { name: action }));
+    expect(action === 'Remove' ? items.remove : items.markDone).toHaveBeenCalledWith(item);
+    expect(action === 'Remove' ? items.markDone : items.remove).not.toHaveBeenCalled();
+  });
   it('shows photo tiles with Continue for unfinished work, with no a11y violations', async () => {
     const now = new Date().toISOString();
     items.list = [{ ...base, id: 'a', label: 'Worry tree', createdAt: now }, { ...base, id: 'b', label: 'Thought record', createdAt: now }];

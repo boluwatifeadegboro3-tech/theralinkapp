@@ -1,5 +1,11 @@
 # Roadmap
 
+## Dec 11: remaining fixes and safe verification
+- [x] Restore touch/mouse access to Saved work card menus and verify completion/removal on a test account (390px, 681px and 1280px; remains cleared after reload)
+- [x] Run focused invitation, calendar, video, payment, audio and subscription regressions without real charges or client emails (44 tests passed across 12 files)
+- [ ] Confirm live Whereby calls, physical-phone OAuth/headphone listening and therapist Stripe onboarding (requires participants/account holder)
+- [ ] Recruit pilot therapists and obtain clinical review/DPA confirmation (requires owner and qualified reviewers)
+
 ## Current request (Dec 8, 19:49): frictionless therapist–client connection
 - [x] Check-in: grounded acknowledgement of what was logged, plus "your therapist can see this" when connected (rules tested; not viewed on screen)
 - [x] Billing & superbills split into Getting paid / Payments / Superbills / Your plan (viewed on screen)

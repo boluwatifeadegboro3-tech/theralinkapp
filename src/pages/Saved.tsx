@@ -82,7 +82,7 @@ export default function Saved() {
       <div key={`${item.kind}-${item.id}`} className={`group relative overflow-hidden rounded-3xl ${large ? 'h-48' : 'h-36'}`}>
         {img && <img src={img} alt="" width={800} height={400} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />}
         <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/35 to-transparent" aria-hidden="true" />
-        <div className="absolute right-2 top-2 rounded-full bg-card/90"><Actions item={item} /></div>
+        <div className="absolute right-2 top-2 z-10 rounded-full bg-card/90"><Actions item={item} /></div>
         <button type="button" onClick={() => navigate(item.route)} className="absolute inset-0 flex items-end p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest">
           <span className="flex w-full items-end justify-between gap-3">
             <span className="min-w-0">
