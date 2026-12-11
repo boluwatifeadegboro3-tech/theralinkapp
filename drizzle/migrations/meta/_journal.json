@@ -533,6 +533,13 @@
       "when": 1796759971602,
       "tag": "0075_connection_welcome_reminders_goals_booking",
       "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1796982636830,
+      "tag": "0076_admin_clients_book_without_payment",
+      "breakpoints": true
     }
   ]
 }
