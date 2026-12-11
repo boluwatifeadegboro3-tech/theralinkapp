@@ -222,7 +222,7 @@
     "contactTheralinkTeam": "联系 Theralink 团队",
     "getBackWithin24Hours": "我们将在 24 小时内回复您",
     "needMoreSeatsSelectCustom": "需要更多席位？为 {{min}}+ 人团队选择“自定义”。",
-    "adminPrivilegeNotice": "🎉 管理员权限：将免费创建该组织",
+    "adminPrivilegeNotice": "管理员权限：将免费创建该组织",
     "creating": "正在创建...",
     "processing": "正在处理...",
     "createFreeOrg": "创建免费组织",

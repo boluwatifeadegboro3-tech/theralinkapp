@@ -61,4 +61,4 @@
 - Therapist applicants answer the wizard signed out in an expiring on-device draft (`src/lib/guestTherapistOnboarding.ts`), adopted once after sign-up; uploads and agreement happen under the account.
 - When adding or upgrading a package, update package-lock.json as well as bun.lock (run npm install); CI installs from package-lock.json with npm ci, so a stale npm lock fails every check.
 - No sparkle icons or sparkle emoji anywhere in the app; `noSparkleIcons.test.ts` fails if one returns.
-- No emoji in screens, English strings or app emails (line icons instead); `noEmoji.test.ts` fails if one returns. Only country flags (language and crisis-line pickers) and the text check mark are allowed.
+- No emoji in screens, translations or app emails (line icons instead); `noEmoji.test.ts` fails if one returns. Only country flags (language and crisis-line pickers) and the text check mark are allowed.

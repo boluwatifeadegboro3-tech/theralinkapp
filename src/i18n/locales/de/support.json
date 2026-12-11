@@ -270,8 +270,8 @@
       "description": "Es klingt, als würden Sie gerade etwas Ernstes durchmachen. Thera ist nicht für Krisenunterstützung ausgestattet. bitte wenden Sie sich an professionelle Soforthilfe.",
       "resourcesLabel": "Krisenressourcen:",
       "samaritans": "🇬🇧 Samaritans: 116 123 (kostenlos, rund um die Uhr)",
-      "shout": "📱 Shout: SMS mit HELLO an 85258",
-      "international": "🌍 International: besuchen Sie /get-help",
+      "shout": "Shout: SMS mit HELLO an 85258",
+      "international": "International: besuchen Sie /get-help",
       "viewAllResources": "Alle Krisenressourcen anzeigen",
       "continueAnyway": "Trotzdem mit Thera weiterchatten"
     },

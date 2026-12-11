@@ -559,11 +559,11 @@
     "trySomethingNew": "Sumubok ng bago"
   },
   "welcomeBack": {
-    "titleShort": "Maligayang pagbabalik! 👋",
+    "titleShort": "Maligayang pagbabalik!",
     "bodyShort": "Natutuwa kaming narito ka. Ituloy kung saan ka huminto.",
-    "titleMedium": "Masaya kaming makita ka 💚",
+    "titleMedium": "Masaya kaming makita ka",
     "bodyMedium": "Nagiging abala ang buhay. Walang paghuhusga. Makagagawa ng pagkakaiba ang isang maliit na hakbang ngayong araw.",
-    "titleLong": "Na-miss ka namin 🌱",
+    "titleLong": "Na-miss ka namin",
     "bodyLong": "Ang unang hakbang pabalik ang pinakamahirap na bahagi. At nagawa mo na. Dahan-dahan tayong magsimula.",
     "daysSince": "<1>{{days}} araw</1> na mula noong huli mong check-in. Ano ang pakiramdam na tama ngayong araw?",
     "quickCheckIn": "Mabilis na check-in",
@@ -572,7 +572,7 @@
     "maybeLater": "Saka na lang"
   },
   "tour": {
-    "welcome": "Maligayang pagdating sa Theralink 👋",
+    "welcome": "Maligayang pagdating sa Theralink",
     "welcomeBody": "Ang iyong personal na kasama sa mental wellness. Maglibot muna tayo para malaman mo ang pasikot-sikot.",
     "letsGo": "Tara na",
     "dashboard": "Ang Iyong Dashboard",
@@ -593,7 +593,7 @@
     "closeTour": "Isara ang tour"
   },
   "gettingStarted": {
-    "welcomeTitle": "Maligayang pagdating sa Theralink 👋",
+    "welcomeTitle": "Maligayang pagdating sa Theralink",
     "welcomeBody": "Handa ka na! Nasa Theralink ang lahat ng kailangan mo para suportahan ang iyong emosyonal na kagalingan. Ipapakita namin sa iyo ang paligid.",
     "exploreFeatures": "Tuklasin ang mga Feature",
     "exploreLater": "Mamaya na ako magtitingin",
@@ -685,7 +685,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "Naabot mo ang iyong layunin sa mood! 🎉",
+  "moodGoal.hitTitle": "Naabot mo ang iyong layunin sa mood!",
   "moodGoal.hitDescription": "Ang iyong average ay <strong>{{avgMood}}</strong> ngayong linggo. Iyan ay katumbas o mas mataas sa iyong target na {{goalTarget}}.",
   "moodGoal.keepGoal": "Panatilihin ang aking layunin",
   "moodGoal.raiseGoal": "Itaas ito sa {{value}}",
@@ -743,9 +743,9 @@
   "insights.upgrade": "Mag-upgrade",
   "feedback.sendFeedback": "Magpadala ng Feedback",
   "feedback.helpImprove": "Tulungan kaming pagbutihin ang Theralink",
-  "feedback.bugReport": "🐛 Ulat ng Bug",
-  "feedback.featureSuggestion": "💡 Mungkahi sa Feature",
-  "feedback.other": "💬 Iba pa",
+  "feedback.bugReport": "Ulat ng Bug",
+  "feedback.featureSuggestion": "Mungkahi sa Feature",
+  "feedback.other": "Iba pa",
   "feedback.yourMessage": "Ang iyong mensahe",
   "feedback.placeholder": "Sabihin sa amin kung ano ang nasa isip mo...",
   "feedback.submitting": "Isinusumite...",
@@ -2514,8 +2514,8 @@
     "noActivities": "Walang nahanap na aktibidad para sa panahong ito.",
     "moodStress": "Mood {{mood}}/10",
     "stressLabel": "Stress {{stress}}/10",
-    "stabilised": "✅ Napatatag",
-    "inProgress": "🔄 Isinasagawa"
+    "stabilised": "Napatatag",
+    "inProgress": "Isinasagawa"
   },
   "growthPage": {
     "title": "Mas malinaw na tanaw kung kumusta ka",
@@ -3440,7 +3440,7 @@
     "optionalThoughtsLabel": "May naiisip ka ba? (opsyonal)",
     "reflectionPlaceholder": "Isulat ang anumang gusto mong maalala...",
     "saving": "Sine-save...",
-    "completeSprint": "Kumpletuhin ang Sprint 🎉",
+    "completeSprint": "Kumpletuhin ang Sprint",
     "completeDay": "Kumpletuhin ang Araw",
     "thoughtPrefix": "Iniisip: {{thought}}",
     "reframedPrefix": "Orihinal: {{original}} → Bagong pananaw: {{reframed}}",

@@ -505,11 +505,11 @@
     "trySomethingNew": "Coba sesuatu yang baru"
   },
   "welcomeBack": {
-    "titleShort": "Selamat datang kembali! 👋",
+    "titleShort": "Selamat datang kembali!",
     "bodyShort": "Senang melihatmu. Lanjutkan dari terakhir.",
-    "titleMedium": "Senang melihatmu 💚",
+    "titleMedium": "Senang melihatmu",
     "bodyMedium": "Hidup memang sibuk. tanpa penilaian.",
-    "titleLong": "Kami merindukanmu 🌱",
+    "titleLong": "Kami merindukanmu",
     "bodyLong": "Langkah pertama adalah yang tersulit. dan kamu baru saja melakukannya.",
     "daysSince": "Sudah <1>{{days}} hari</1> sejak check-in terakhirmu. Apa yang cocok hari ini?",
     "quickCheckIn": "Check-in cepat",
@@ -518,7 +518,7 @@
     "maybeLater": "Mungkin nanti"
   },
   "tour": {
-    "welcome": "Selamat datang di Theralink 👋",
+    "welcome": "Selamat datang di Theralink",
     "welcomeBody": "Pendamping kesehatan mental pribadimu.",
     "letsGo": "Ayo mulai",
     "dashboard": "Dashboard-mu",
@@ -539,7 +539,7 @@
     "closeTour": "Tutup tur"
   },
   "gettingStarted": {
-    "welcomeTitle": "Selamat datang di Theralink 👋",
+    "welcomeTitle": "Selamat datang di Theralink",
     "welcomeBody": "Semua siap! Theralink mendukung kesehatan emosionalmu.",
     "exploreFeatures": "Jelajahi Fitur",
     "exploreLater": "Nanti saja",
@@ -631,7 +631,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "Anda mencapai target suasana hati! 🎉",
+  "moodGoal.hitTitle": "Anda mencapai target suasana hati!",
   "moodGoal.hitDescription": "Rata-rata Anda adalah <strong>{{avgMood}}</strong> minggu ini. itu sudah mencapai atau melampaui target Anda sebesar {{goalTarget}}.",
   "moodGoal.keepGoal": "Pertahankan target",
   "moodGoal.raiseGoal": "Naikkan ke {{value}}",
@@ -689,9 +689,9 @@
   "insights.upgrade": "Upgrade",
   "feedback.sendFeedback": "Kirim Umpan Balik",
   "feedback.helpImprove": "Bantu kami meningkatkan Theralink",
-  "feedback.bugReport": "🐛 Laporan Bug",
-  "feedback.featureSuggestion": "💡 Saran Fitur",
-  "feedback.other": "💬 Lainnya",
+  "feedback.bugReport": "Laporan Bug",
+  "feedback.featureSuggestion": "Saran Fitur",
+  "feedback.other": "Lainnya",
   "feedback.yourMessage": "Pesan Anda",
   "feedback.placeholder": "Beri tahu kami apa yang ada di pikiran Anda...",
   "feedback.submitting": "Submitting...",
@@ -2455,8 +2455,8 @@
     "noActivities": "Tidak ada aktivitas yang ditemukan untuk periode ini.",
     "moodStress": "Suasana Hati {{mood}}/10",
     "stressLabel": "Stres {{stress}}/10",
-    "stabilised": "✅ Stabil",
-    "inProgress": "🔄 Sedang berlangsung"
+    "stabilised": "Stabil",
+    "inProgress": "Sedang berlangsung"
   },
   "growthPage": {
     "title": "Pandangan yang lebih jelas tentang bagaimana keadaan Anda",
@@ -3378,7 +3378,7 @@
     "optionalThoughtsLabel": "Ada pemikiran lain? (opsional)",
     "reflectionPlaceholder": "Tuliskan apa pun yang ingin Anda ingat...",
     "saving": "Menyimpan...",
-    "completeSprint": "Selesaikan Sprint 🎉",
+    "completeSprint": "Selesaikan Sprint",
     "completeDay": "Selesaikan Hari Ini",
     "thoughtPrefix": "Pikiran: {{thought}}",
     "reframedPrefix": "Asli: {{original}} → Dibingkai ulang: {{reframed}}",

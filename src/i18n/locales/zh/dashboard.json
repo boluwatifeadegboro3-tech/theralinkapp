@@ -90,11 +90,11 @@
     "trySomethingNew": "尝试新事物"
   },
   "welcomeBack": {
-    "titleShort": "欢迎回来！👋",
+    "titleShort": "欢迎回来！",
     "bodyShort": "很高兴见到你。从上次的地方继续吧。",
-    "titleMedium": "很高兴见到你 💚",
+    "titleMedium": "很高兴见到你",
     "bodyMedium": "生活很忙碌..没有评判。今天的一小步可以产生很大的影响。",
-    "titleLong": "我们想念你 🌱",
+    "titleLong": "我们想念你",
     "bodyLong": "迈出第一步是最难的..而你刚刚做到了。",
     "daysSince": "距离你上次签到已经过了<1>{{days}}天</1>。今天想做什么？",
     "quickCheckIn": "快速签到",
@@ -103,7 +103,7 @@
     "maybeLater": "稍后再说"
   },
   "tour": {
-    "welcome": "欢迎来到 Theralink 👋",
+    "welcome": "欢迎来到 Theralink",
     "welcomeBody": "你的个人心理健康伴侣。",
     "letsGo": "开始吧",
     "dashboard": "你的仪表板",
@@ -124,7 +124,7 @@
     "closeTour": "关闭导览"
   },
   "gettingStarted": {
-    "welcomeTitle": "欢迎来到 Theralink 👋",
+    "welcomeTitle": "欢迎来到 Theralink",
     "welcomeBody": "一切就绪！Theralink为你的情感健康提供全面支持。",
     "exploreFeatures": "探索功能",
     "exploreLater": "稍后探索",
@@ -216,7 +216,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "你达到了心情目标！🎉",
+  "moodGoal.hitTitle": "你达到了心情目标！",
   "moodGoal.keepGoal": "保持目标",
   "moodGoal.progressTitle": "进步并非总是线性的",
   "moodGoal.breathe": "花一点时间呼吸",
@@ -419,9 +419,9 @@
   "weekly.checkIns": "{{count}} check-in(s)",
   "weekly.highestMood": "最高情绪值",
   "feedback.helpImprove": "帮助我们改进Theralink",
-  "feedback.bugReport": "🐛 错误报告",
-  "feedback.featureSuggestion": "💡 功能建议",
-  "feedback.other": "💬 其他",
+  "feedback.bugReport": "错误报告",
+  "feedback.featureSuggestion": "功能建议",
+  "feedback.other": "其他",
   "feedback.yourMessage": "你的消息",
   "feedback.placeholder": "告诉我们你的想法...",
   "feedback.submitting": "Submitting...",
@@ -2458,8 +2458,8 @@
     "noActivities": "这段时间没有找到任何活动记录。",
     "moodStress": "心情 {{mood}}/10",
     "stressLabel": "压力 {{stress}}/10",
-    "stabilised": "✅ 已稳定",
-    "inProgress": "🔄 进行中"
+    "stabilised": "已稳定",
+    "inProgress": "进行中"
   },
   "growthPage": {
     "title": "更清晰地了解你最近的状态",
@@ -3381,7 +3381,7 @@
     "optionalThoughtsLabel": "有什么想法吗？（可选）",
     "reflectionPlaceholder": "写下任何您想记住的内容...",
     "saving": "正在保存...",
-    "completeSprint": "完成冲刺 🎉",
+    "completeSprint": "完成冲刺",
     "completeDay": "完成当天任务",
     "thoughtPrefix": "想法：{{thought}}",
     "reframedPrefix": "原始想法：{{original}} → 重构后：{{reframed}}",

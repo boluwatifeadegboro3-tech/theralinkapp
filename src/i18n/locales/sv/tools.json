@@ -443,7 +443,7 @@
     "goalPlaceholder": "t.ex. Förbättra sömnrutin",
     "taskPlaceholder": "Lägg till en mikrouppgift...",
     "emptyState": "Skapa ditt första mål för att komma igång",
-    "goalCompleted": "🎉 Mål uppnått!",
+    "goalCompleted": "Mål uppnått!",
     "howToSummary": "Bryt ner ett större mål i små uppgifter du faktiskt kan markera som klara. Momentum kommer från att slutföra små saker, inte från målets storlek.",
     "howToSteps": [
       "Namnge ett mål du arbetar mot.",
@@ -473,7 +473,7 @@
       "Flytta dig uppåt i trappan när du bygger självförtroende."
     ],
     "added": "Tillagd i din trappa",
-    "greatProgress": "Bra framsteg! 🎉",
+    "greatProgress": "Bra framsteg!",
     "everyAttempt": "Varje försök bygger styrka",
     "cancel": "Avbryt",
     "toastAddFailedTitle": "Det gick inte att lägga till punkten",
@@ -1292,9 +1292,9 @@
     "saved": "Reflektion sparad!",
     "subheading": "Tre frågor för att avsluta veckan med avsikt",
     "lastReflection": "Senaste reflektion {{time}}",
-    "wentWellLabel": "✅ Vad gick bra denna vecka?",
-    "challengedLabel": "🌊 Vad utmanade dig?",
-    "doOverLabel": "🔄 En sak du skulle göra annorlunda",
+    "wentWellLabel": "Vad gick bra denna vecka?",
+    "challengedLabel": "Vad utmanade dig?",
+    "doOverLabel": "En sak du skulle göra annorlunda",
     "savingBtn": "Sparar…",
     "saveReflectionBtn": "Spara reflektion",
     "noReflectionsYet": "Inga reflektioner än.",
@@ -1337,9 +1337,9 @@
       "Dela min åsikt i en diskussion"
     ],
     "difficultyLabel": "Svårighetsgrad: {{value}}/10",
-    "difficultyLow": "😌 Låg",
-    "difficultyMedium": "😐 Medel",
-    "difficultyHigh": "😰 Hög",
+    "difficultyLow": "Låg",
+    "difficultyMedium": "Medel",
+    "difficultyHigh": "Hög",
     "saving": "Sparar…",
     "cancel": "Avbryt",
     "orPickExample": "Eller välj ett exempel:",
@@ -1886,7 +1886,7 @@
       "backToDashboard": "Tillbaka till instrumentpanelen"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 Sprint slutförd!",
+      "sprintCompleteTitle": "Sprint slutförd!",
       "sprintCompleteDesc": "Du klarade det! Kolla din framstegssida för att se dina resultat.",
       "dayCompleteTitle": "Dag {{day}} slutförd!",
       "dayCompleteDesc": "Kom tillbaka imorgon för dag {{day}}."

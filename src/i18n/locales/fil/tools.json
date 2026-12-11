@@ -508,7 +508,7 @@
     "goalPlaceholder": "hal., Pagbutihin ang routine sa pagtulog",
     "taskPlaceholder": "Magdagdag ng micro-task...",
     "emptyState": "Gumawa ng iyong unang layunin para makapagsimula",
-    "goalCompleted": "🎉 Natapos ang layunin!",
+    "goalCompleted": "Natapos ang layunin!",
     "howToSummary": "Hatiin ang mas malaking layunin sa maliliit na gawaing talagang matatapos mo. Nagmumula ang momentum sa pagtatapos ng maliliit na bagay, hindi sa laki ng layunin.",
     "howToSteps": [
       "Pangalanan ang isang layuning pinagsisikapan mo.",
@@ -538,7 +538,7 @@
       "Umakyat sa hagdan habang bumubuo ka ng kumpiyansa."
     ],
     "added": "Naidagdag sa iyong hagdan",
-    "greatProgress": "Magandang progreso! 🎉",
+    "greatProgress": "Magandang progreso!",
     "everyAttempt": "Bumubuo ng lakas ang bawat pagsubok",
     "cancel": "Kanselahin",
     "toastAddFailedTitle": "Hindi naidagdag ang item",
@@ -1357,9 +1357,9 @@
     "saved": "Na-save ang pagninilay!",
     "subheading": "Tatlong prompt para tapusin ang linggo nang may layunin",
     "lastReflection": "Huling pagninilay {{time}}",
-    "wentWellLabel": "✅ Ano ang naging maayos ngayong linggo?",
-    "challengedLabel": "🌊 Ano ang humamon sa iyo?",
-    "doOverLabel": "🔄 Isang bagay na gagawin mo nang iba",
+    "wentWellLabel": "Ano ang naging maayos ngayong linggo?",
+    "challengedLabel": "Ano ang humamon sa iyo?",
+    "doOverLabel": "Isang bagay na gagawin mo nang iba",
     "savingBtn": "Sine-save…",
     "saveReflectionBtn": "I-save ang pagninilay",
     "noReflectionsYet": "Wala pang pagninilay.",
@@ -1402,9 +1402,9 @@
       "Ibahagi ang opinyon ko sa isang talakayan"
     ],
     "difficultyLabel": "Hirap: {{value}}/10",
-    "difficultyLow": "😌 Mababa",
-    "difficultyMedium": "😐 Katamtaman",
-    "difficultyHigh": "😰 Mataas",
+    "difficultyLow": "Mababa",
+    "difficultyMedium": "Katamtaman",
+    "difficultyHigh": "Mataas",
     "saving": "Sine-save…",
     "cancel": "Kanselahin",
     "orPickExample": "O pumili ng halimbawa:",
@@ -1951,7 +1951,7 @@
       "backToDashboard": "Bumalik sa Dashboard"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 Tapos na ang Sprint!",
+      "sprintCompleteTitle": "Tapos na ang Sprint!",
       "sprintCompleteDesc": "Nagawa mo! Tingnan ang iyong pahina ng Paglago para makita ang iyong progreso.",
       "dayCompleteTitle": "Tapos na ang Araw {{day}}!",
       "dayCompleteDesc": "Bumalik bukas para sa Araw {{day}}."

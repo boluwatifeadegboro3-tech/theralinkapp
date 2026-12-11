@@ -478,7 +478,7 @@
     "goalPlaceholder": "예: 수면 루틴 개선하기",
     "taskPlaceholder": "마이크로 태스크 추가하기...",
     "emptyState": "시작하려면 첫 번째 목표를 만드세요",
-    "goalCompleted": "🎉 목표를 달성했어요!",
+    "goalCompleted": "목표를 달성했어요!",
     "howToSummary": "더 큰 목표를 실제로 체크할 수 있는 작은 작업으로 나누세요 — 동력은 목표의 크기가 아니라 작은 것을 끝내는 데서 나옵니다.",
     "howToSteps": [
       "작업 중인 목표에 이름을 붙이세요.",
@@ -508,7 +508,7 @@
       "자신감을 쌓으면서 단계를 올라가세요."
     ],
     "added": "사다리에 추가되었어요",
-    "greatProgress": "훌륭한 진전이에요! 🎉",
+    "greatProgress": "훌륭한 진전이에요!",
     "everyAttempt": "모든 시도가 힘을 길러줘요",
     "cancel": "Cancel",
     "toastAddFailedTitle": "항목 추가에 실패했습니다",
@@ -1263,9 +1263,9 @@
     "saved": "성찰이 저장되었어요!",
     "subheading": "의도를 가지고 한 주를 마무리하는 세 가지 질문",
     "lastReflection": "마지막 성찰 {{time}}",
-    "wentWellLabel": "✅ 이번 주에 잘된 것은?",
-    "challengedLabel": "🌊 무엇이 당신에게 도전이 되었나요?",
-    "doOverLabel": "🔄 다르게 했을 한 가지",
+    "wentWellLabel": "이번 주에 잘된 것은?",
+    "challengedLabel": "무엇이 당신에게 도전이 되었나요?",
+    "doOverLabel": "다르게 했을 한 가지",
     "savingBtn": "저장 중…",
     "saveReflectionBtn": "성찰 저장",
     "noReflectionsYet": "아직 성찰이 없습니다.",
@@ -1308,9 +1308,9 @@
       "토론에서 내 의견 말하기"
     ],
     "difficultyLabel": "난이도: {{value}}/10",
-    "difficultyLow": "😌 낮음",
-    "difficultyMedium": "😐 보통",
-    "difficultyHigh": "😰 높음",
+    "difficultyLow": "낮음",
+    "difficultyMedium": "보통",
+    "difficultyHigh": "높음",
     "saving": "저장 중…",
     "cancel": "취소",
     "orPickExample": "또는 예시를 선택하세요:",
@@ -1836,7 +1836,7 @@
       "backToDashboard": "대시보드로 돌아가기"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 스프린트 완료!",
+      "sprintCompleteTitle": "스프린트 완료!",
       "sprintCompleteDesc": "해냈어요! 성장 페이지에서 진행 상황을 확인해 보세요.",
       "dayCompleteTitle": "{{day}}일차 완료!",
       "dayCompleteDesc": "내일 {{day}}일차를 위해 다시 오세요."

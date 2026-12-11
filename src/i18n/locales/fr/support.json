@@ -270,8 +270,8 @@
       "description": "On dirait que tu traverses quelque chose de sérieux. Thera n'est pas équipé pour le soutien en cas de crise. merci de contacter une aide professionnelle immédiate.",
       "resourcesLabel": "Ressources en cas de crise :",
       "samaritans": "🇬🇧 Samaritans : 116 123 (gratuit, 24h/24 et 7j/7)",
-      "shout": "📱 Shout : envoie HELLO au 85258",
-      "international": "🌍 International : consulte /get-help",
+      "shout": "Shout : envoie HELLO au 85258",
+      "international": "International : consulte /get-help",
       "viewAllResources": "Voir toutes les ressources de crise",
       "continueAnyway": "Continuer à discuter avec Thera quand même"
     },

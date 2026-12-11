@@ -143,7 +143,7 @@
     "continue": "Continue",
     "skip": "Skip",
     "stepOf": "{{current}} من {{total}}",
-    "professionalPath": "🌿 أنت على المسار المهني. سنقوم بإعدادك كمعالج",
+    "professionalPath": "أنت على المسار المهني. سنقوم بإعدادك كمعالج",
     "alreadyHaveAccount": "لديك حساب بالفعل؟ سجّل الدخول",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "الخطوة السابقة"
@@ -474,7 +474,7 @@
     "keepEyeOnInbox": "راقب بريدك الوارد. سنُخطرك بمجرد اتخاذ قرار.",
     "continueAsUser": "تابع استخدام ثيرالينك كمستخدم",
     "applicationApproved": "تمت الموافقة على الطلب",
-    "welcomeToNetwork": "مرحباً بك في الشبكة! 🎉",
+    "welcomeToNetwork": "مرحباً بك في الشبكة!",
     "consoleReady": "لوحة تحكم المعالج الخاصة بك جاهزة. ابدأ بدعوة العملاء وتحضير الجلسات وتتبع التقدم.",
     "openConsole": "افتح لوحة تحكم المعالج",
     "applicationNotApproved": "لم تتم الموافقة على الطلب",

@@ -559,11 +559,11 @@
     "trySomethingNew": "嘗試新事物"
   },
   "welcomeBack": {
-    "titleShort": "歡迎回來！👋",
+    "titleShort": "歡迎回來！",
     "bodyShort": "很高興見到你。從上次的地方繼續吧。",
-    "titleMedium": "很高興見到你 💚",
+    "titleMedium": "很高興見到你",
     "bodyMedium": "生活很忙碌..沒有評判。今天的一小步可以產生很大的影響。",
-    "titleLong": "我們想念你 🌱",
+    "titleLong": "我們想念你",
     "bodyLong": "邁出第一步是最難的..而你剛剛做到了。",
     "daysSince": "距離你上次簽到已經過了<1>{{days}}天</1>。今天想做什麼？",
     "quickCheckIn": "快速簽到",
@@ -572,7 +572,7 @@
     "maybeLater": "稍後再說"
   },
   "tour": {
-    "welcome": "歡迎來到 Theralink 👋",
+    "welcome": "歡迎來到 Theralink",
     "welcomeBody": "你的個人心理健康伴侶。",
     "letsGo": "開始吧",
     "dashboard": "你的儀表板",
@@ -593,7 +593,7 @@
     "closeTour": "關閉導覽"
   },
   "gettingStarted": {
-    "welcomeTitle": "歡迎來到 Theralink 👋",
+    "welcomeTitle": "歡迎來到 Theralink",
     "welcomeBody": "一切就緒！Theralink為你的情感健康提供全面支援。",
     "exploreFeatures": "探索功能",
     "exploreLater": "稍後探索",
@@ -685,7 +685,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "你達到了心情目標！🎉",
+  "moodGoal.hitTitle": "你達到了心情目標！",
   "moodGoal.hitDescription": "本週你的平均值為<strong>{{avgMood}}</strong>，已達到或超過{{goalTarget}}的目標。",
   "moodGoal.keepGoal": "保持目標",
   "moodGoal.raiseGoal": "提高到{{value}}",
@@ -743,9 +743,9 @@
   "insights.upgrade": "升級",
   "feedback.sendFeedback": "傳送反饋",
   "feedback.helpImprove": "幫助我們改進Theralink",
-  "feedback.bugReport": "🐛 錯誤報告",
-  "feedback.featureSuggestion": "💡 功能建議",
-  "feedback.other": "💬 其他",
+  "feedback.bugReport": "錯誤報告",
+  "feedback.featureSuggestion": "功能建議",
+  "feedback.other": "其他",
   "feedback.yourMessage": "你的訊息",
   "feedback.placeholder": "告訴我們你的想法...",
   "feedback.submitting": "Submitting...",
@@ -2469,8 +2469,8 @@
     "noActivities": "這段時間沒有找到任何活動記錄。",
     "moodStress": "心情 {{mood}}/10",
     "stressLabel": "壓力 {{stress}}/10",
-    "stabilised": "✅ 已穩定",
-    "inProgress": "🔄 進行中"
+    "stabilised": "已穩定",
+    "inProgress": "進行中"
   },
   "growthPage": {
     "title": "更清晰地瞭解你最近的狀態",
@@ -3391,7 +3391,7 @@
     "optionalThoughtsLabel": "有什麼想法嗎？（可選）",
     "reflectionPlaceholder": "寫下任何您想記住的內容...",
     "saving": "正在儲存...",
-    "completeSprint": "完成衝刺 🎉",
+    "completeSprint": "完成衝刺",
     "completeDay": "完成當天任務",
     "thoughtPrefix": "想法：{{thought}}",
     "reframedPrefix": "原始想法：{{original}} → 重構後：{{reframed}}",

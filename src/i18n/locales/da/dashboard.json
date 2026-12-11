@@ -559,11 +559,11 @@
     "trySomethingNew": "Prøv noget nyt"
   },
   "welcomeBack": {
-    "titleShort": "Velkommen tilbage! 👋",
+    "titleShort": "Velkommen tilbage!",
     "bodyShort": "Vi er glade for, at du er her. Fortsæt lige der, hvor du slap.",
-    "titleMedium": "Godt at se dig 💚",
+    "titleMedium": "Godt at se dig",
     "bodyMedium": "Livet bliver travlt. ingen dømmen. Et lille skridt i dag kan gøre en forskel.",
-    "titleLong": "Vi har savnet dig 🌱",
+    "titleLong": "Vi har savnet dig",
     "bodyLong": "Det første skridt tilbage er det sværeste. og det har du lige taget. Lad os starte stille og roligt.",
     "daysSince": "Det er <1>{{days}} dage</1> siden dit sidste tjek-ind. Hvad føles rigtigt i dag?",
     "quickCheckIn": "Hurtigt tjek-ind",
@@ -572,7 +572,7 @@
     "maybeLater": "Måske senere"
   },
   "tour": {
-    "welcome": "Velkommen til Theralink 👋",
+    "welcome": "Velkommen til Theralink",
     "welcomeBody": "Din personlige ledsager til psykisk velvære. Lad os tage en hurtig rundvisning, så du kan finde rundt.",
     "letsGo": "Lad os gå i gang",
     "dashboard": "Dit dashboard",
@@ -593,7 +593,7 @@
     "closeTour": "Luk rundvisning"
   },
   "gettingStarted": {
-    "welcomeTitle": "Velkommen til Theralink 👋",
+    "welcomeTitle": "Velkommen til Theralink",
     "welcomeBody": "Du er klar! Theralink har alt, hvad du har brug for til at støtte din følelsesmæssige velvære. Lad os vise dig rundt.",
     "exploreFeatures": "Udforsk funktioner",
     "exploreLater": "Jeg udforsker senere",
@@ -685,7 +685,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "Du nåede dit humørmål! 🎉",
+  "moodGoal.hitTitle": "Du nåede dit humørmål!",
   "moodGoal.hitDescription": "Dit gennemsnit var <strong>{{avgMood}}</strong> denne uge. det er på eller over dit mål på {{goalTarget}}.",
   "moodGoal.keepGoal": "Behold mit mål",
   "moodGoal.raiseGoal": "Hæv det til {{value}}",
@@ -743,9 +743,9 @@
   "insights.upgrade": "Opgrader",
   "feedback.sendFeedback": "Send feedback",
   "feedback.helpImprove": "Hjælp os med at forbedre Theralink",
-  "feedback.bugReport": "🐛 Fejlrapport",
-  "feedback.featureSuggestion": "💡 Funktionsforslag",
-  "feedback.other": "💬 Andet",
+  "feedback.bugReport": "Fejlrapport",
+  "feedback.featureSuggestion": "Funktionsforslag",
+  "feedback.other": "Andet",
   "feedback.yourMessage": "Din besked",
   "feedback.placeholder": "Fortæl os, hvad du tænker på...",
   "feedback.submitting": "Indsender...",
@@ -2469,8 +2469,8 @@
     "noActivities": "Ingen aktiviteter fundet for denne periode.",
     "moodStress": "Humør {{mood}}/10",
     "stressLabel": "Stress {{stress}}/10",
-    "stabilised": "✅ Stabiliseret",
-    "inProgress": "🔄 I gang"
+    "stabilised": "Stabiliseret",
+    "inProgress": "I gang"
   },
   "growthPage": {
     "title": "Et klarere billede af, hvordan du har haft det",
@@ -3391,7 +3391,7 @@
     "optionalThoughtsLabel": "Nogen tanker? (valgfrit)",
     "reflectionPlaceholder": "Skriv alt, hvad du gerne vil huske...",
     "saving": "Gemmer...",
-    "completeSprint": "Fuldfør sprint 🎉",
+    "completeSprint": "Fuldfør sprint",
     "completeDay": "Fuldfør dag",
     "thoughtPrefix": "Tanke: {{thought}}",
     "reframedPrefix": "Oprindelig: {{original}} → Omformuleret: {{reframed}}",

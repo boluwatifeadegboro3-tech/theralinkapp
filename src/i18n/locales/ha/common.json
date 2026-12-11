@@ -169,7 +169,7 @@
     "continue": "Ci gaba",
     "skip": "Tsallake",
     "stepOf": "{{current}} na {{total}}",
-    "professionalPath": "🌿 Kana kan hanyar ƴwararru. za mu saita ka a matsayin mai ba da shawarwarin kwantar da hankali",
+    "professionalPath": "Kana kan hanyar ƴwararru. za mu saita ka a matsayin mai ba da shawarwarin kwantar da hankali",
     "alreadyHaveAccount": "Kana da asusu tuni? Shiga",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "Mataki na baya"
@@ -444,7 +444,7 @@
     "keepEyeOnInbox": "Ku lura da akwatin saƴonkanku. za mu sanar da ku da zarar an yanke shawara.",
     "continueAsUser": "Ci gaba da amfani da Theralink a matsayin mai amfani",
     "applicationApproved": "An Amince Da Buƴatarku",
-    "welcomeToNetwork": "Barka da zuwa ƴungiyar! 🎉",
+    "welcomeToNetwork": "Barka da zuwa ƴungiyar!",
     "consoleReady": "Taron mai ba da shawarwarin kwantar da hankali naku a shirye yake. Fara gayyatar abokan ciniki, shirya zamuna, da bin diddigin ci gaba.",
     "openConsole": "Buɗe Taron Mai Ba da Shawarwarin Kwantar da Hankali",
     "applicationNotApproved": "Ba a amince da buƴatarku ba",

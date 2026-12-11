@@ -508,7 +508,7 @@
     "goalPlaceholder": "cth., Memperbaiki rutin tidur",
     "taskPlaceholder": "Tambah tugas mikro...",
     "emptyState": "Cipta matlamat pertama anda untuk bermula",
-    "goalCompleted": "🎉 Matlamat tercapai!",
+    "goalCompleted": "Matlamat tercapai!",
     "howToSummary": "Pecahkan matlamat yang lebih besar kepada tugas kecil yang benar-benar boleh anda tandakan selesai. Momentum datang daripada menyiapkan perkara kecil, bukan daripada saiz matlamat.",
     "howToSteps": [
       "Namakan matlamat yang sedang anda usahakan.",
@@ -538,7 +538,7 @@
       "Naik tangga apabila keyakinan anda bertambah."
     ],
     "added": "Ditambah ke tangga anda",
-    "greatProgress": "Kemajuan yang hebat! 🎉",
+    "greatProgress": "Kemajuan yang hebat!",
     "everyAttempt": "Setiap percubaan membina kekuatan",
     "cancel": "Batal",
     "toastAddFailedTitle": "Gagal menambah item",
@@ -1357,9 +1357,9 @@
     "saved": "Renungan disimpan!",
     "subheading": "Tiga gesaan untuk menutup minggu dengan niat",
     "lastReflection": "Renungan terakhir {{time}}",
-    "wentWellLabel": "✅ Apakah yang berjalan lancar minggu ini?",
-    "challengedLabel": "🌊 Apakah yang mencabar anda?",
-    "doOverLabel": "🔄 Satu perkara yang akan anda lakukan secara berbeza",
+    "wentWellLabel": "Apakah yang berjalan lancar minggu ini?",
+    "challengedLabel": "Apakah yang mencabar anda?",
+    "doOverLabel": "Satu perkara yang akan anda lakukan secara berbeza",
     "savingBtn": "Menyimpan…",
     "saveReflectionBtn": "Simpan renungan",
     "noReflectionsYet": "Belum ada renungan.",
@@ -1402,9 +1402,9 @@
       "Berkongsi pendapat saya dalam perbincangan"
     ],
     "difficultyLabel": "Kesukaran: {{value}}/10",
-    "difficultyLow": "😌 Rendah",
-    "difficultyMedium": "😐 Sederhana",
-    "difficultyHigh": "😰 Tinggi",
+    "difficultyLow": "Rendah",
+    "difficultyMedium": "Sederhana",
+    "difficultyHigh": "Tinggi",
     "saving": "Menyimpan…",
     "cancel": "Batal",
     "orPickExample": "Atau pilih contoh:",
@@ -1951,7 +1951,7 @@
       "backToDashboard": "Kembali ke Papan Pemuka"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 Pecutan Selesai!",
+      "sprintCompleteTitle": "Pecutan Selesai!",
       "sprintCompleteDesc": "Anda berjaya! Semak halaman Pertumbuhan anda untuk melihat kemajuan anda.",
       "dayCompleteTitle": "Hari {{day}} selesai!",
       "dayCompleteDesc": "Kembali esok untuk Hari {{day}}."

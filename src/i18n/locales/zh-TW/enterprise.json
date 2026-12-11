@@ -353,7 +353,7 @@
     "contactTheralinkTeam": "聯絡 Theralink 團隊",
     "getBackWithin24Hours": "我們將在 24 小時內回覆您",
     "needMoreSeatsSelectCustom": "需要更多席位？為 {{min}}+ 人團隊選擇「自定義」。",
-    "adminPrivilegeNotice": "🎉 管理員許可權：將免費建立該組織",
+    "adminPrivilegeNotice": "管理員許可權：將免費建立該組織",
     "creating": "正在建立...",
     "processing": "正在處理...",
     "createFreeOrg": "建立免費組織",

@@ -169,7 +169,7 @@
     "continue": "Continue",
     "skip": "Skip",
     "stepOf": "{{current}} / {{total}}",
-    "professionalPath": "🌿 你選擇了專業人士的路徑，我們會為你設定治療師帳戶",
+    "professionalPath": "你選擇了專業人士的路徑，我們會為你設定治療師帳戶",
     "alreadyHaveAccount": "已經有帳戶了？登入",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "上一步"
@@ -444,7 +444,7 @@
     "keepEyeOnInbox": "請留意您的收件箱，一旦做出決定，我們會立即通知您。",
     "continueAsUser": "以普通使用者身份繼續使用 Theralink",
     "applicationApproved": "申請已透過",
-    "welcomeToNetwork": "歡迎加入我們的網路！🎉",
+    "welcomeToNetwork": "歡迎加入我們的網路！",
     "consoleReady": "您的治療師控制檯已準備就緒。開始邀請客戶、準備療程並追蹤進展吧。",
     "openConsole": "開啟治療師控制檯",
     "applicationNotApproved": "申請未透過",

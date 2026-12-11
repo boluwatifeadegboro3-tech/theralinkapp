@@ -443,7 +443,7 @@
     "goalPlaceholder": "dịka, Melite usoro ụra",
     "taskPlaceholder": "Tinye obere ọrụ...",
     "emptyState": "Mepụta ebumnuche mbụ gị iji malite",
-    "goalCompleted": "🎉 Emezuru ebumnuche!",
+    "goalCompleted": "Emezuru ebumnuche!",
     "howToSummary": "Kewaa ebumnuche buru ibu n'ime obere ọrụ ị nwere ike ikaa n'ezie. Ume na-esite n'imezu ihe nta, ọ bụghị n'ogo ebumnuche.",
     "howToSteps": [
       "Kpọọ aha ebumnuche ị na-arụ ọrụ gaa na ya.",
@@ -473,7 +473,7 @@
       "Rịgoo steepụ ahụ ka ntụkwasị obi gị na-eto."
     ],
     "added": "Agbakwunyere na steepụ gị",
-    "greatProgress": "Ezigbo ọganihu! 🎉",
+    "greatProgress": "Ezigbo ọganihu!",
     "everyAttempt": "Mgbalị ọ bụla na-ewuli ike",
     "cancel": "Kagbuo",
     "toastAddFailedTitle": "Enweghị ike ịgbakwunye ihe",
@@ -1292,9 +1292,9 @@
     "saved": "Echekwara echiche!",
     "subheading": "Ọkpụkpọ ọnụ atọ iji mechie izu nwere ebumnuche",
     "lastReflection": "Echiche ikpeazụ {{time}}",
-    "wentWellLabel": "✅ Gịnị gara nke ọma n'izu a?",
-    "challengedLabel": "🌊 Gịnị siri gị ike?",
-    "doOverLabel": "🔄 Otu ihe ị ga-eme n'ụzọ dị iche",
+    "wentWellLabel": "Gịnị gara nke ọma n'izu a?",
+    "challengedLabel": "Gịnị siri gị ike?",
+    "doOverLabel": "Otu ihe ị ga-eme n'ụzọ dị iche",
     "savingBtn": "Na-echekwa…",
     "saveReflectionBtn": "Chekwaa echiche",
     "noReflectionsYet": "Echekwabeghị echiche ọ bụla.",
@@ -1337,9 +1337,9 @@
       "Kekọrịta echiche m na mkparịta ụka"
     ],
     "difficultyLabel": "Ihe Isi Ike: {{value}}/10",
-    "difficultyLow": "😌 Ala",
-    "difficultyMedium": "😐 Etiti",
-    "difficultyHigh": "😰 Elu",
+    "difficultyLow": "Ala",
+    "difficultyMedium": "Etiti",
+    "difficultyHigh": "Elu",
     "saving": "Na-echekwa…",
     "cancel": "Kagbuo",
     "orPickExample": "Ma ọ bụ họrọ ọmụmaatụ:",
@@ -1886,7 +1886,7 @@
       "backToDashboard": "Laghachi na Dashboard"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 Emezuru Ọsọ!",
+      "sprintCompleteTitle": "Emezuru Ọsọ!",
       "sprintCompleteDesc": "I meela ya! Lelee peeji Uto Gị iji hụ ọganihu gị.",
       "dayCompleteTitle": "Emezuru Ụbọchị {{day}}!",
       "dayCompleteDesc": "Laghachị echi maka Ụbọchị {{day}}."

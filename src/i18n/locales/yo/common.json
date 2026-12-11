@@ -169,7 +169,7 @@
     "continue": "Tẹ̀síwájú",
     "skip": "Fò Kọjá",
     "stepOf": "{{current}} nínú {{total}}",
-    "professionalPath": "🌿 O wà lórí ipa ọ̀nà akọ́ṣẹ́mọṣẹ́. a óò ṣètò ọ gẹ́gẹ́ bí onímọ̀-ìtọ́jú",
+    "professionalPath": "O wà lórí ipa ọ̀nà akọ́ṣẹ́mọṣẹ́. a óò ṣètò ọ gẹ́gẹ́ bí onímọ̀-ìtọ́jú",
     "alreadyHaveAccount": "O ní àkáǹtì tẹ́lẹ̀? Wọlé",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "Ìgbésẹ̀ tẹ́lẹ̀"
@@ -444,7 +444,7 @@
     "keepEyeOnInbox": "Máa wo àpótí ìránṣẹ́ rẹ. a óò fi tí ọ létí ní kété tí a bá ṣe ìpinnu.",
     "continueAsUser": "Tẹ̀síwájú láti lo Theralink gẹ́gẹ́ bí olùlò",
     "applicationApproved": "A Ti Fọwọ́sí Ìbéèrè",
-    "welcomeToNetwork": "Káàbọ̀ sí nẹ́tíwọ̀kì! 🎉",
+    "welcomeToNetwork": "Káàbọ̀ sí nẹ́tíwọ̀kì!",
     "consoleReady": "Ilé-iṣẹ́ onímọ̀-ìtọ́jú rẹ ti ṣetán. Bẹ̀rẹ̀ pípe àwọn alábàárà, ìmúrasílẹ̀ ìpàdé, àti títọpinpin ìtẹ̀síwájú.",
     "openConsole": "Ṣí Ilé-Iṣẹ́ Onímọ̀-Ìtọ́jú",
     "applicationNotApproved": "A kò fọwọ́sí ìbéèrè",

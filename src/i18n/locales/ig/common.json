@@ -169,7 +169,7 @@
     "continue": "Gaa n'ihu",
     "skip": "Wụlie",
     "stepOf": "{{current}} nke {{total}}",
-    "professionalPath": "🌿 Ị nọ n'ụzọ ọkachamara. anyị ga-edozi gị dịka ọgụgụ isi",
+    "professionalPath": "Ị nọ n'ụzọ ọkachamara. anyị ga-edozi gị dịka ọgụgụ isi",
     "alreadyHaveAccount": "Ị nwerela akaụntụ? Banye",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "Nzọụkwụ gara aga"
@@ -444,7 +444,7 @@
     "keepEyeOnInbox": "Lelee igbe ozi gị. anyị ga-amara gị ozugbo e mere mkpebi.",
     "continueAsUser": "Gaa n'ihu na-eji Theralink dịka onye ọrụ",
     "applicationApproved": "Akwadoro Akwụkwọ Arịrịọ",
-    "welcomeToNetwork": "Nnọọ na netwọk! 🎉",
+    "welcomeToNetwork": "Nnọọ na netwọk!",
     "consoleReady": "Console ọgụgụ isi gị adịla njikere. Malite ịkpọ ndị ahịa ọnụ, ịkwado nnọkọ, na ịsoro ọganihu.",
     "openConsole": "Meghee Console Ọgụgụ Isi",
     "applicationNotApproved": "Akwadoghị akwụkwọ arịrịọ",

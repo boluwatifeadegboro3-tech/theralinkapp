@@ -478,7 +478,7 @@
     "goalPlaceholder": "ex. : Améliorer ma routine de sommeil",
     "taskPlaceholder": "Ajoute une micro-tâche...",
     "emptyState": "Crée ton premier objectif pour commencer",
-    "goalCompleted": "🎉 Objectif atteint !",
+    "goalCompleted": "Objectif atteint !",
     "howToSummary": "Divisez un objectif plus grand en petites tâches que vous pouvez réellement cocher — l'élan vient de l'achèvement de petites choses, pas de la taille de l'objectif.",
     "howToSteps": [
       "Nommez un objectif vers lequel vous travaillez.",
@@ -508,7 +508,7 @@
       "Montez l'échelle au fur et à mesure que vous gagnez en confiance."
     ],
     "added": "Ajouté à ton échelle",
-    "greatProgress": "Excellente progression ! 🎉",
+    "greatProgress": "Excellente progression !",
     "everyAttempt": "Chaque tentative renforce ta force",
     "cancel": "Cancel",
     "toastAddFailedTitle": "Échec de l'ajout de l'élément",
@@ -1263,9 +1263,9 @@
     "saved": "Bilan enregistré !",
     "subheading": "Trois questions pour clôturer la semaine avec intention",
     "lastReflection": "Dernière réflexion {{time}}",
-    "wentWellLabel": "✅ Qu'est-ce qui s'est bien passé cette semaine ?",
-    "challengedLabel": "🌊 Qu'est-ce qui t'a mis au défi ?",
-    "doOverLabel": "🔄 Une chose que tu ferais différemment",
+    "wentWellLabel": "Qu'est-ce qui s'est bien passé cette semaine ?",
+    "challengedLabel": "Qu'est-ce qui t'a mis au défi ?",
+    "doOverLabel": "Une chose que tu ferais différemment",
     "savingBtn": "Enregistrement…",
     "saveReflectionBtn": "Enregistrer la réflexion",
     "noReflectionsYet": "Pas encore de réflexions.",
@@ -1308,9 +1308,9 @@
       "Partager mon opinion dans une discussion"
     ],
     "difficultyLabel": "Difficulté : {{value}}/10",
-    "difficultyLow": "😌 Faible",
-    "difficultyMedium": "😐 Moyenne",
-    "difficultyHigh": "😰 Élevée",
+    "difficultyLow": "Faible",
+    "difficultyMedium": "Moyenne",
+    "difficultyHigh": "Élevée",
     "saving": "Enregistrement…",
     "cancel": "Annuler",
     "orPickExample": "Ou choisissez un exemple :",
@@ -1836,7 +1836,7 @@
       "backToDashboard": "Retour au Tableau de Bord"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 Sprint Terminé !",
+      "sprintCompleteTitle": "Sprint Terminé !",
       "sprintCompleteDesc": "Vous l'avez fait ! Consultez votre page Progrès pour voir votre avancement.",
       "dayCompleteTitle": "Jour {{day}} terminé !",
       "dayCompleteDesc": "Revenez demain pour le Jour {{day}}."

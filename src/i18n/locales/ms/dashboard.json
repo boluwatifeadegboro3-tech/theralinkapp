@@ -559,11 +559,11 @@
     "trySomethingNew": "Cuba sesuatu yang baharu"
   },
   "welcomeBack": {
-    "titleShort": "Selamat kembali! 👋",
+    "titleShort": "Selamat kembali!",
     "bodyShort": "Kami gembira anda berada di sini. Sambung dari tempat anda berhenti.",
-    "titleMedium": "Gembira berjumpa anda 💚",
+    "titleMedium": "Gembira berjumpa anda",
     "bodyMedium": "Kehidupan memang sibuk. Tiada penghakiman. Langkah kecil hari ini boleh membuat perbezaan.",
-    "titleLong": "Kami merindui anda 🌱",
+    "titleLong": "Kami merindui anda",
     "bodyLong": "Mengambil langkah pertama untuk kembali ialah bahagian yang paling sukar, dan anda baru sahaja melakukannya. Mari kita mulakan dengan perlahan.",
     "daysSince": "Sudah <1>{{days}} hari</1> sejak semakan terakhir anda. Apakah yang terasa sesuai hari ini?",
     "quickCheckIn": "Semakan pantas",
@@ -572,7 +572,7 @@
     "maybeLater": "Mungkin kemudian"
   },
   "tour": {
-    "welcome": "Selamat datang ke Theralink 👋",
+    "welcome": "Selamat datang ke Theralink",
     "welcomeBody": "Teman kesejahteraan mental peribadi anda. Mari kita buat lawatan ringkas supaya anda tahu selok-beloknya.",
     "letsGo": "Mari mula",
     "dashboard": "Papan Pemuka Anda",
@@ -593,7 +593,7 @@
     "closeTour": "Tutup lawatan"
   },
   "gettingStarted": {
-    "welcomeTitle": "Selamat datang ke Theralink 👋",
+    "welcomeTitle": "Selamat datang ke Theralink",
     "welcomeBody": "Anda sudah bersedia! Theralink mempunyai semua yang anda perlukan untuk menyokong kesejahteraan emosi anda. Mari kami tunjukkan.",
     "exploreFeatures": "Terokai Ciri",
     "exploreLater": "Saya akan meneroka kemudian",
@@ -685,7 +685,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "Anda mencapai matlamat mood anda! 🎉",
+  "moodGoal.hitTitle": "Anda mencapai matlamat mood anda!",
   "moodGoal.hitDescription": "Purata anda ialah <strong>{{avgMood}}</strong> minggu ini, iaitu sama atau melebihi sasaran anda {{goalTarget}}.",
   "moodGoal.keepGoal": "Kekalkan matlamat saya",
   "moodGoal.raiseGoal": "Naikkan kepada {{value}}",
@@ -743,9 +743,9 @@
   "insights.upgrade": "Naik Taraf",
   "feedback.sendFeedback": "Hantar Maklum Balas",
   "feedback.helpImprove": "Bantu kami menambah baik Theralink",
-  "feedback.bugReport": "🐛 Laporan Pepijat",
-  "feedback.featureSuggestion": "💡 Cadangan Ciri",
-  "feedback.other": "💬 Lain-lain",
+  "feedback.bugReport": "Laporan Pepijat",
+  "feedback.featureSuggestion": "Cadangan Ciri",
+  "feedback.other": "Lain-lain",
   "feedback.yourMessage": "Mesej anda",
   "feedback.placeholder": "Beritahu kami apa yang ada dalam fikiran anda...",
   "feedback.submitting": "Sedang menghantar...",
@@ -2514,8 +2514,8 @@
     "noActivities": "Tiada aktiviti ditemui untuk tempoh ini.",
     "moodStress": "Mood {{mood}}/10",
     "stressLabel": "Tekanan {{stress}}/10",
-    "stabilised": "✅ Distabilkan",
-    "inProgress": "🔄 Sedang berjalan"
+    "stabilised": "Distabilkan",
+    "inProgress": "Sedang berjalan"
   },
   "growthPage": {
     "title": "Gambaran yang lebih jelas tentang keadaan anda",
@@ -3439,7 +3439,7 @@
     "optionalThoughtsLabel": "Ada sebarang fikiran? (pilihan)",
     "reflectionPlaceholder": "Tulis apa sahaja yang anda mahu ingat...",
     "saving": "Menyimpan...",
-    "completeSprint": "Lengkapkan Pecutan 🎉",
+    "completeSprint": "Lengkapkan Pecutan",
     "completeDay": "Lengkapkan Hari",
     "thoughtPrefix": "Fikiran: {{thought}}",
     "reframedPrefix": "Asal: {{original}} → Dibingkai semula: {{reframed}}",

@@ -18,9 +18,9 @@ function walk(dir: string, out: string[] = []): string[] {
 }
 
 describe('no emoji', () => {
-  it('no screen, English string or app email uses an emoji', () => {
+  it('no screen, translation or app email uses an emoji', () => {
     const files = [
-      ...walk('src').filter((p) => !p.includes('/i18n/locales/') || /\/locales\/en(-US)?\//.test(p)),
+      ...walk('src'),
       ...walk('supabase/functions'),
     ];
     const offenders = files.filter((p) => EMOJI.test(readFileSync(p, 'utf8')));

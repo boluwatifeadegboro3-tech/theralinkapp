@@ -231,11 +231,11 @@
     "trySomethingNew": "Спробувати щось нове"
   },
   "welcomeBack": {
-    "titleShort": "З поверненням! 👋",
+    "titleShort": "З поверненням!",
     "bodyShort": "Ми раді, що ти тут. Продовж з того місця, де зупинився(-лася).",
-    "titleMedium": "Приємно тебе бачити 💚",
+    "titleMedium": "Приємно тебе бачити",
     "bodyMedium": "Життя буває насиченим. без осуду. Маленький крок сьогодні може змінити ситуацію.",
-    "titleLong": "Ми сумували за тобою 🌱",
+    "titleLong": "Ми сумували за тобою",
     "bodyLong": "Зробити перший крок назад — найважче. і ти щойно це зробив(-ла). Давай почнемо м'яко.",
     "daysSince": "Минуло <1>{{days}} днів</1> з твого останнього чек-іну. Що відчувається правильним сьогодні?",
     "quickCheckIn": "Швидкий чек-ін",
@@ -244,7 +244,7 @@
     "maybeLater": "Можливо, пізніше"
   },
   "tour": {
-    "welcome": "Ласкаво просимо до Theralink 👋",
+    "welcome": "Ласкаво просимо до Theralink",
     "welcomeBody": "Твій особистий помічник з психічного благополуччя. Давай пройдемо швидкий тур, щоб ти зорієнтувався(-лася).",
     "letsGo": "Почнімо",
     "dashboard": "Твоя панель",
@@ -265,7 +265,7 @@
     "closeTour": "Закрити тур"
   },
   "gettingStarted": {
-    "welcomeTitle": "Ласкаво просимо до Theralink 👋",
+    "welcomeTitle": "Ласкаво просимо до Theralink",
     "welcomeBody": "Все готово! У Theralink є все необхідне для підтримки твого емоційного благополуччя. Давай покажемо тобі все.",
     "exploreFeatures": "Дослідити функції",
     "exploreLater": "Я подивлюся пізніше",
@@ -357,7 +357,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "Ти досяг(-ла) своєї цілі щодо настрою! 🎉",
+  "moodGoal.hitTitle": "Ти досяг(-ла) своєї цілі щодо настрою!",
   "moodGoal.hitDescription": "Твій середній показник цього тижня — <strong>{{avgMood}}</strong>. це на рівні або вище твоєї цілі {{goalTarget}}.",
   "moodGoal.keepGoal": "Залишити мою ціль",
   "moodGoal.raiseGoal": "Підвищити до {{value}}",
@@ -415,9 +415,9 @@
   "insights.upgrade": "Оновити",
   "feedback.sendFeedback": "Надіслати відгук",
   "feedback.helpImprove": "Допоможи нам покращити Theralink",
-  "feedback.bugReport": "🐛 Повідомлення про помилку",
-  "feedback.featureSuggestion": "💡 Пропозиція функції",
-  "feedback.other": "💬 Інше",
+  "feedback.bugReport": "Повідомлення про помилку",
+  "feedback.featureSuggestion": "Пропозиція функції",
+  "feedback.other": "Інше",
   "feedback.yourMessage": "Твоє повідомлення",
   "feedback.placeholder": "Розкажи, що в тебе на думці...",
   "feedback.submitting": "Надсилання...",
@@ -2467,8 +2467,8 @@
     "noActivities": "Активностей за цей період не знайдено.",
     "moodStress": "Настрій {{mood}}/10",
     "stressLabel": "Стрес {{stress}}/10",
-    "stabilised": "✅ Стабілізовано",
-    "inProgress": "🔄 В процесі"
+    "stabilised": "Стабілізовано",
+    "inProgress": "В процесі"
   },
   "growthPage": {
     "title": "Чіткіше бачення того, як ви себе почували",
@@ -3394,7 +3394,7 @@
     "optionalThoughtsLabel": "Є якісь думки? (необов'язково)",
     "reflectionPlaceholder": "Запиши все, що хочеш запам'ятати...",
     "saving": "Збереження...",
-    "completeSprint": "Завершити спринт 🎉",
+    "completeSprint": "Завершити спринт",
     "completeDay": "Завершити день",
     "thoughtPrefix": "Думка: {{thought}}",
     "reframedPrefix": "Початково: {{original}} → Переформульовано: {{reframed}}",

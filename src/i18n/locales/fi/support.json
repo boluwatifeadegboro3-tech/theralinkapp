@@ -263,8 +263,8 @@
       "description": "Vaikuttaa siltä, että saatat käydä läpi jotain vakavaa. Thera ei ole varustettu kriisitukeen. ota yhteyttä välittömään ammattilaisapuun.",
       "resourcesLabel": "Kriisiresurssit:",
       "samaritans": "🇬🇧 Samaritans: 116 123 (maksuton, 24/7)",
-      "shout": "📱 Shout: Tekstiviesti HELLO numeroon 85258",
-      "international": "🌍 Kansainvälinen: käy osoitteessa /get-help",
+      "shout": "Shout: Tekstiviesti HELLO numeroon 85258",
+      "international": "Kansainvälinen: käy osoitteessa /get-help",
       "viewAllResources": "Näytä kaikki kriisiresurssit",
       "continueAnyway": "Jatka siitä huolimatta keskustelua Theran kanssa"
     }

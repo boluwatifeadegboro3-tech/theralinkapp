@@ -559,11 +559,11 @@
     "trySomethingNew": "Gwada wani abu sabo"
   },
   "welcomeBack": {
-    "titleShort": "Barka da dawowa! 👋",
+    "titleShort": "Barka da dawowa!",
     "bodyShort": "Muna farin ciki kana nan. Ci gaba daidai daga inda ka tsaya.",
-    "titleMedium": "Yana da kyau ganinka 💚",
+    "titleMedium": "Yana da kyau ganinka",
     "bodyMedium": "Rayuwa na yin wahala. babu hukunci. Ƴanana mataki yau na iya canza abu.",
-    "titleLong": "Mun rasa ka 🌱",
+    "titleLong": "Mun rasa ka",
     "bodyLong": "Ɗaukar mataki na farko na dawowa shine mafi wahala. kuma ka yi shi kawai. Bari mu shiga a hankali.",
     "daysSince": "Kwanaki <1>{{days}}</1> sun shude tun rajistarka na ƴarshe. Me yake jin daidai yau?",
     "quickCheckIn": "Rajista mai sauri",
@@ -572,7 +572,7 @@
     "maybeLater": "Watakila daga baya"
   },
   "tour": {
-    "welcome": "Barka da zuwa Theralink 👋",
+    "welcome": "Barka da zuwa Theralink",
     "welcomeBody": "Abokin tafiyar lafiyar hankalinka na musamman. Bari mu yi gajeren yawon shakatawa don ka san inda abubuwa suke.",
     "letsGo": "Bari mu tafi",
     "dashboard": "Dashboard Naka",
@@ -593,7 +593,7 @@
     "closeTour": "Rufe yawon shakatawa"
   },
   "gettingStarted": {
-    "welcomeTitle": "Barka da zuwa Theralink 👋",
+    "welcomeTitle": "Barka da zuwa Theralink",
     "welcomeBody": "Ka shirya! Theralink na da duk abin da kake buƴata don tallafawa lafiyar motsin raininka. Bari mu nuna maka inda abubuwa suke.",
     "exploreFeatures": "Bincika Fasaloli",
     "exploreLater": "Zan bincika daga baya",
@@ -685,7 +685,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "Ka kai manufar yanayin rainka! 🎉",
+  "moodGoal.hitTitle": "Ka kai manufar yanayin rainka!",
   "moodGoal.hitDescription": "Matsakaicinka ya kasance <strong>{{avgMood}}</strong> wannan mako. wannan daidai ko sama da buƴatarka na {{goalTarget}}.",
   "moodGoal.keepGoal": "Riƴe manufata",
   "moodGoal.raiseGoal": "Ƴara shi zuwa {{value}}",
@@ -743,9 +743,9 @@
   "insights.upgrade": "Haɴaka",
   "feedback.sendFeedback": "Aika Ra'ayi",
   "feedback.helpImprove": "Taimaka mana inganta Theralink",
-  "feedback.bugReport": "🐛 Rahoton Kwaro",
-  "feedback.featureSuggestion": "💡 Shawarar Fasali",
-  "feedback.other": "💬 Wani",
+  "feedback.bugReport": "Rahoton Kwaro",
+  "feedback.featureSuggestion": "Shawarar Fasali",
+  "feedback.other": "Wani",
   "feedback.yourMessage": "Saƴonka",
   "feedback.placeholder": "Gaya mana abin da ke zuga hankalinka...",
   "feedback.submitting": "Ana miƴawa...",
@@ -2469,8 +2469,8 @@
     "noActivities": "Babu ayyukan da aka samu don wannan zangon.",
     "moodStress": "Yanayin Rai {{mood}}/10",
     "stressLabel": "Matsin Lamba {{stress}}/10",
-    "stabilised": "✅ An Tsayar",
-    "inProgress": "🔄 Ana Ci Gaba"
+    "stabilised": "An Tsayar",
+    "inProgress": "Ana Ci Gaba"
   },
   "growthPage": {
     "title": "Hoto mai tsabta na yadda kake",
@@ -3391,7 +3391,7 @@
     "optionalThoughtsLabel": "Wani tunani? (na zaɴi)",
     "reflectionPlaceholder": "Rubuta duk abin da kake son tunawa…",
     "saving": "Ana ajiyewa...",
-    "completeSprint": "Kammala Sprint 🎉",
+    "completeSprint": "Kammala Sprint",
     "completeDay": "Kammala Rana",
     "thoughtPrefix": "Tunani: {{thought}}",
     "reframedPrefix": "Asali: {{original}} → An Sake Tsara: {{reframed}}",

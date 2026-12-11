@@ -270,8 +270,8 @@
       "description": "Wygląda na to, że przechodzisz przez coś poważnego. Thera nie jest przystosowana do wsparcia w kryzysie. Poszukaj natychmiastowej pomocy profesjonalnej.",
       "resourcesLabel": "Zasoby kryzysowe:",
       "samaritans": "🇬🇧 Samaritans: 116 123 (bezpłatnie, 24/7)",
-      "shout": "📱 Shout: Wyślij SMS HELLO na numer 85258",
-      "international": "🌍 Międzynarodowo: odwiedź /get-help",
+      "shout": "Shout: Wyślij SMS HELLO na numer 85258",
+      "international": "Międzynarodowo: odwiedź /get-help",
       "viewAllResources": "Zobacz wszystkie zasoby kryzysowe",
       "continueAnyway": "Mimo to kontynuuj rozmowę z Thera"
     },

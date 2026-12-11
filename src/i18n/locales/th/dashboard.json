@@ -505,11 +505,11 @@
     "trySomethingNew": "ลองสิ่งใหม่ๆ"
   },
   "welcomeBack": {
-    "titleShort": "ยินดีต้อนรับกลับมา! 👋",
+    "titleShort": "ยินดีต้อนรับกลับมา!",
     "bodyShort": "เรายินดีที่คุณกลับมา เริ่มต่อจากจุดที่คุณหยุดไว้เลย",
-    "titleMedium": "ดีใจที่ได้เจอคุณ 💚",
+    "titleMedium": "ดีใจที่ได้เจอคุณ",
     "bodyMedium": "ชีวิตยุ่งวุ่นวายได้เสมอ ไม่มีใครตัดสิน ก้าวเล็กๆ วันนี้ก็สร้างความแตกต่างได้",
-    "titleLong": "เราคิดถึงคุณ 🌱",
+    "titleLong": "เราคิดถึงคุณ",
     "bodyLong": "การก้าวแรกกลับมาคือส่วนที่ยากที่สุด และคุณเพิ่งทำมันสำเร็จ มาค่อยๆ เริ่มต้นกันใหม่นะ",
     "daysSince": "ผ่านมา <1>{{days}} วัน</1> แล้วนับตั้งแต่การเช็กอินครั้งล่าสุดของคุณ วันนี้อะไรที่รู้สึกใช่สำหรับคุณ?",
     "quickCheckIn": "เช็กอินด่วน",
@@ -518,7 +518,7 @@
     "maybeLater": "ไว้ทีหลัง"
   },
   "tour": {
-    "welcome": "ยินดีต้อนรับสู่ Theralink 👋",
+    "welcome": "ยินดีต้อนรับสู่ Theralink",
     "welcomeBody": "เพื่อนคู่คิดด้านสุขภาวะทางใจส่วนตัวของคุณ มาชมทัวร์สั้นๆ เพื่อให้คุณรู้จักทางไปมากันเถอะ",
     "letsGo": "เริ่มกันเลย",
     "dashboard": "แดชบอร์ดของคุณ",
@@ -539,7 +539,7 @@
     "closeTour": "ปิดทัวร์"
   },
   "gettingStarted": {
-    "welcomeTitle": "ยินดีต้อนรับสู่ Theralink 👋",
+    "welcomeTitle": "ยินดีต้อนรับสู่ Theralink",
     "welcomeBody": "คุณพร้อมแล้ว! Theralink มีทุกสิ่งที่คุณต้องการเพื่อสนับสนุนสุขภาวะทางอารมณ์ของคุณ มาให้เราพาคุณชมรอบๆ กัน",
     "exploreFeatures": "สำรวจฟีเจอร์",
     "exploreLater": "ไว้สำรวจทีหลัง",
@@ -631,7 +631,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "คุณบรรลุเป้าหมายอารมณ์ของคุณแล้ว! 🎉",
+  "moodGoal.hitTitle": "คุณบรรลุเป้าหมายอารมณ์ของคุณแล้ว!",
   "moodGoal.hitDescription": "อารมณ์เฉลี่ยของคุณสัปดาห์นี้คือ <strong>{{avgMood}}</strong> ซึ่งอยู่ที่หรือเหนือเป้าหมายของคุณที่ {{goalTarget}}",
   "moodGoal.keepGoal": "คงเป้าหมายของฉันไว้",
   "moodGoal.raiseGoal": "เพิ่มเป็น {{value}}",
@@ -689,9 +689,9 @@
   "insights.upgrade": "อัปเกรด",
   "feedback.sendFeedback": "ส่งความคิดเห็น",
   "feedback.helpImprove": "ช่วยเราพัฒนา Theralink",
-  "feedback.bugReport": "🐛 รายงานปัญหา",
-  "feedback.featureSuggestion": "💡 ข้อเสนอแนะฟีเจอร์",
-  "feedback.other": "💬 อื่นๆ",
+  "feedback.bugReport": "รายงานปัญหา",
+  "feedback.featureSuggestion": "ข้อเสนอแนะฟีเจอร์",
+  "feedback.other": "อื่นๆ",
   "feedback.yourMessage": "ข้อความของคุณ",
   "feedback.placeholder": "บอกเราถึงสิ่งที่อยู่ในใจคุณ...",
   "feedback.submitting": "กำลังส่ง...",
@@ -2455,8 +2455,8 @@
     "noActivities": "ไม่พบกิจกรรมสำหรับช่วงเวลานี้",
     "moodStress": "อารมณ์ {{mood}}/10",
     "stressLabel": "ความเครียด {{stress}}/10",
-    "stabilised": "✅ คงที่แล้ว",
-    "inProgress": "🔄 กำลังดำเนินการ"
+    "stabilised": "คงที่แล้ว",
+    "inProgress": "กำลังดำเนินการ"
   },
   "growthPage": {
     "title": "มุมมองที่ชัดเจนขึ้นของสิ่งที่คุณเป็นมา",
@@ -3380,7 +3380,7 @@
     "optionalThoughtsLabel": "มีความคิดอะไรไหม? (ไม่บังคับ)",
     "reflectionPlaceholder": "เขียนสิ่งที่คุณอยากจดจำ...",
     "saving": "กำลังบันทึก...",
-    "completeSprint": "ทำสปรินต์เสร็จสมบูรณ์ 🎉",
+    "completeSprint": "ทำสปรินต์เสร็จสมบูรณ์",
     "completeDay": "ทำวันนี้เสร็จสมบูรณ์",
     "thoughtPrefix": "ความคิด: {{thought}}",
     "reframedPrefix": "เดิม: {{original}} → ปรับใหม่: {{reframed}}",

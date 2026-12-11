@@ -64,7 +64,7 @@
     "continue": "Continue",
     "skip": "Skip",
     "stepOf": "{{total}} में से {{current}}",
-    "professionalPath": "🌿 आप पेशेवर पथ पर हैं। हम आपको एक थेरेपिस्ट के रूप में सेट करेंगे",
+    "professionalPath": "आप पेशेवर पथ पर हैं। हम आपको एक थेरेपिस्ट के रूप में सेट करेंगे",
     "alreadyHaveAccount": "पहले से खाता है? लॉग इन करें",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "पिछला चरण"
@@ -492,7 +492,7 @@
     },
     "thankYouForApplying": "Theralink में आवेदन करने के लिए धन्यवाद।",
     "updateAndReapply": "आवेदन अपडेट करें और फिर से आवेदन करें",
-    "welcomeToNetwork": "नेटवर्क में आपका स्वागत है! 🎉",
+    "welcomeToNetwork": "नेटवर्क में आपका स्वागत है!",
     "whyJoinTitle": "Theralink क्यों जुड़ें?",
     "pricingTitle": "सरल, पारदर्शी मूल्य निर्धारण",
     "pricingSubtitle": "मुफ़्त में शुरू करें। केवल तभी अपग्रेड करें जब आप अपनी क्लाइंट सीमा से आगे बढ़ें।",

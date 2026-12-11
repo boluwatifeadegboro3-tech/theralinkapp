@@ -559,11 +559,11 @@
     "trySomethingNew": "Kokeile jotain uutta"
   },
   "welcomeBack": {
-    "titleShort": "Tervetuloa takaisin! 👋",
+    "titleShort": "Tervetuloa takaisin!",
     "bodyShort": "Olemme iloisia, että olet täällä. Jatka siitä, mihin jäit.",
-    "titleMedium": "Mukava nähdä sinua 💚",
+    "titleMedium": "Mukava nähdä sinua",
     "bodyMedium": "Elämä on kiireistä. ei tuomitsemista. Pieni askel tänään voi tehdä eron.",
-    "titleLong": "Kaipasimme sinua 🌱",
+    "titleLong": "Kaipasimme sinua",
     "bodyLong": "Ensimmäinen askel takaisin on vaikein. ja otit sen juuri. Aloitetaan lempeästi.",
     "daysSince": "Viimeisestä tilannekatsauksestasi on kulunut <1>{{days}} päivää</1>. Mikä tuntuu tänään oikealta?",
     "quickCheckIn": "Nopea tilannekatsaus",
@@ -572,7 +572,7 @@
     "maybeLater": "Ehkä myöhemmin"
   },
   "tour": {
-    "welcome": "Tervetuloa Theralinkiin 👋",
+    "welcome": "Tervetuloa Theralinkiin",
     "welcomeBody": "Henkilökohtainen mielen hyvinvoinnin kumppanisi. Tehdään nopea kierros, jotta löydät tiesi.",
     "letsGo": "Mennään",
     "dashboard": "Kojelautasi",
@@ -593,7 +593,7 @@
     "closeTour": "Sulje kierros"
   },
   "gettingStarted": {
-    "welcomeTitle": "Tervetuloa Theralinkiin 👋",
+    "welcomeTitle": "Tervetuloa Theralinkiin",
     "welcomeBody": "Kaikki on valmista! Theralinkissa on kaikki, mitä tarvitset tunnehyvinvointisi tukemiseen. Näytetään, mitä täältä löytyy.",
     "exploreFeatures": "Tutustu ominaisuuksiin",
     "exploreLater": "Tutustun myöhemmin",
@@ -685,7 +685,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "Saavutit mielialatavoitteesi! 🎉",
+  "moodGoal.hitTitle": "Saavutit mielialatavoitteesi!",
   "moodGoal.hitDescription": "Keskiarvosi oli tällä viikolla <strong>{{avgMood}}</strong>. se on vähintään tavoitteesi {{goalTarget}}.",
   "moodGoal.keepGoal": "Pidä tavoitteeni",
   "moodGoal.raiseGoal": "Nosta tavoitteeksi {{value}}",
@@ -743,9 +743,9 @@
   "insights.upgrade": "Päivitä",
   "feedback.sendFeedback": "Lähetä palautetta",
   "feedback.helpImprove": "Auta meitä parantamaan Theralinkia",
-  "feedback.bugReport": "🐛 Virheilmoitus",
-  "feedback.featureSuggestion": "💡 Ominaisuusehdotus",
-  "feedback.other": "💬 Muu",
+  "feedback.bugReport": "Virheilmoitus",
+  "feedback.featureSuggestion": "Ominaisuusehdotus",
+  "feedback.other": "Muu",
   "feedback.yourMessage": "Viestisi",
   "feedback.placeholder": "Kerro, mitä mielessäsi on...",
   "feedback.submitting": "Lähetetään...",
@@ -2469,8 +2469,8 @@
     "noActivities": "Tältä jaksolta ei löytynyt toimintaa.",
     "moodStress": "Mieliala {{mood}}/10",
     "stressLabel": "Stressi {{stress}}/10",
-    "stabilised": "✅ Vakautunut",
-    "inProgress": "🔄 Kesken"
+    "stabilised": "Vakautunut",
+    "inProgress": "Kesken"
   },
   "growthPage": {
     "title": "Selkeämpi näkymä siihen, miten olet voinut",
@@ -3391,7 +3391,7 @@
     "optionalThoughtsLabel": "Ajatuksia? (valinnainen)",
     "reflectionPlaceholder": "Kirjoita mitä tahansa, minkä haluat muistaa...",
     "saving": "Tallennetaan...",
-    "completeSprint": "Suorita sprintti 🎉",
+    "completeSprint": "Suorita sprintti",
     "completeDay": "Suorita päivä",
     "thoughtPrefix": "Ajatus: {{thought}}",
     "reframedPrefix": "Alkuperäinen: {{original}} → Uudelleenmuotoiltu: {{reframed}}",

@@ -116,11 +116,11 @@
     "trySomethingNew": "جرب شيئاً جديداً"
   },
   "welcomeBack": {
-    "titleShort": "مرحباً بعودتك! 👋",
+    "titleShort": "مرحباً بعودتك!",
     "bodyShort": "سعداء بوجودك. أكمل من حيث توقفت.",
-    "titleMedium": "سعيدون برؤيتك 💚",
+    "titleMedium": "سعيدون برؤيتك",
     "bodyMedium": "الحياة مشغولة. بدون حكم. خطوة صغيرة اليوم يمكن أن تحدث فرقاً.",
-    "titleLong": "افتقدناك 🌱",
+    "titleLong": "افتقدناك",
     "bodyLong": "الخطوة الأولى هي الأصعب. وقد قمت بها للتو.",
     "daysSince": "مرت <1>{{days}} أيام</1> منذ آخر تسجيل. ما الذي يناسبك اليوم؟",
     "quickCheckIn": "تسجيل سريع",
@@ -129,7 +129,7 @@
     "maybeLater": "ربما لاحقاً"
   },
   "tour": {
-    "welcome": "مرحباً بك في ثيرالينك 👋",
+    "welcome": "مرحباً بك في ثيرالينك",
     "welcomeBody": "رفيقك الشخصي للعافية النفسية.",
     "letsGo": "هيا بنا",
     "dashboard": "لوحة التحكم",
@@ -150,7 +150,7 @@
     "closeTour": "إغلاق الجولة"
   },
   "gettingStarted": {
-    "welcomeTitle": "مرحباً بك في ثيرالينك 👋",
+    "welcomeTitle": "مرحباً بك في ثيرالينك",
     "welcomeBody": "كل شيء جاهز! ثيرالينك لديها كل ما تحتاجه لدعم صحتك العاطفية.",
     "exploreFeatures": "استكشاف الميزات",
     "exploreLater": "سأستكشف لاحقاً",
@@ -242,7 +242,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "لقد حققت هدفك المزاجي! 🎉",
+  "moodGoal.hitTitle": "لقد حققت هدفك المزاجي!",
   "moodGoal.keepGoal": "الاحتفاظ بهدفي",
   "moodGoal.raiseGoal": "رفع إلى {{value}}",
   "moodGoal.progressTitle": "التقدم ليس دائماً خطياً",
@@ -418,9 +418,9 @@
   "therapistBanner.description": "أدر عملاءك، وحضّر الجلسات، وتابع التقدم. كل ذلك في مكان واحد.",
   "weekly.checkIns": "{{count}} check-in(s)",
   "weekly.highestMood": "أعلى مزاج",
-  "feedback.bugReport": "🐛 الإبلاغ عن خلل",
-  "feedback.featureSuggestion": "💡 اقتراح ميزة",
-  "feedback.other": "💬 أخرى",
+  "feedback.bugReport": "الإبلاغ عن خلل",
+  "feedback.featureSuggestion": "اقتراح ميزة",
+  "feedback.other": "أخرى",
   "feedback.yourMessage": "رسالتك",
   "feedback.placeholder": "أخبرنا بما يدور في ذهنك...",
   "feedback.submitting": "Submitting...",
@@ -2457,8 +2457,8 @@
     "noActivities": "لم يتم العثور على أنشطة لهذه الفترة.",
     "moodStress": "المزاج {{mood}}/10",
     "stressLabel": "التوتر {{stress}}/10",
-    "stabilised": "✅ استقر",
-    "inProgress": "🔄 قيد التقدم"
+    "stabilised": "استقر",
+    "inProgress": "قيد التقدم"
   },
   "growthPage": {
     "title": "نظرة أوضح على كيف كنت",
@@ -3382,7 +3382,7 @@
     "optionalThoughtsLabel": "هل لديك أفكار؟ (اختياري)",
     "reflectionPlaceholder": "اكتب أي شيء تودّ تذكّره...",
     "saving": "جارٍ الحفظ...",
-    "completeSprint": "إكمال السباق السريع 🎉",
+    "completeSprint": "إكمال السباق السريع",
     "completeDay": "إكمال اليوم",
     "thoughtPrefix": "الفكرة: {{thought}}",
     "reframedPrefix": "الأصلية: {{original}} ← أُعيدت صياغتها: {{reframed}}",

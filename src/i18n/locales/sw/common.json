@@ -169,7 +169,7 @@
     "continue": "Endelea",
     "skip": "Ruka",
     "stepOf": "{{current}} ya {{total}}",
-    "professionalPath": "🌿 Uko kwenye njia ya kitaalamu. tutakuandaa kama mtaalamu wa tiba",
+    "professionalPath": "Uko kwenye njia ya kitaalamu. tutakuandaa kama mtaalamu wa tiba",
     "alreadyHaveAccount": "Una akaunti tayari? Ingia",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "Hatua iliyopita"
@@ -444,7 +444,7 @@
     "keepEyeOnInbox": "Angalia sanduku lako la barua pepe. tutakujulisha mara uamuzi utakapofanywa.",
     "continueAsUser": "Endelea kutumia Theralink kama mtumiaji",
     "applicationApproved": "Ombi Limekubaliwa",
-    "welcomeToNetwork": "Karibu kwenye mtandao! 🎉",
+    "welcomeToNetwork": "Karibu kwenye mtandao!",
     "consoleReady": "Dashibodi yako ya mtaalamu iko tayari. Anza kukaribisha wateja, kuandaa vipindi, na kufuatilia maendeleo.",
     "openConsole": "Fungua Dashibodi ya Mtaalamu",
     "applicationNotApproved": "Ombi halijakubaliwa",

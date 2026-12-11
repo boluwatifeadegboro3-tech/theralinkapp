@@ -231,11 +231,11 @@
     "trySomethingNew": "Wypróbuj coś nowego"
   },
   "welcomeBack": {
-    "titleShort": "Witaj z powrotem! 👋",
+    "titleShort": "Witaj z powrotem!",
     "bodyShort": "Cieszymy się, że tu jesteś. Wróć tam, gdzie skończyłeś/aś.",
-    "titleMedium": "Dobrze Cię widzieć 💚",
+    "titleMedium": "Dobrze Cię widzieć",
     "bodyMedium": "Życie bywa zabiegane. bez oceniania. Mały krok dzisiaj może zrobić różnicę.",
-    "titleLong": "Tęskniliśmy za Tobą 🌱",
+    "titleLong": "Tęskniliśmy za Tobą",
     "bodyLong": "Zrobienie pierwszego kroku z powrotem jest najtrudniejsze. a Ty właśnie to zrobiłeś/aś. Wejdźmy w to łagodnie.",
     "daysSince": "Minęło <1>{{days}} dni</1> od Twojego ostatniego check-inu. Co dziś wydaje się właściwe?",
     "quickCheckIn": "Szybki check-in",
@@ -244,7 +244,7 @@
     "maybeLater": "Może później"
   },
   "tour": {
-    "welcome": "Witamy w Theralink 👋",
+    "welcome": "Witamy w Theralink",
     "welcomeBody": "Twój osobisty towarzysz dobrostanu psychicznego. Zróbmy krótkie oprowadzenie, byś wiedział/a, gdzie co jest.",
     "letsGo": "Zaczynamy",
     "dashboard": "Twój panel",
@@ -265,7 +265,7 @@
     "closeTour": "Zamknij oprowadzenie"
   },
   "gettingStarted": {
-    "welcomeTitle": "Witamy w Theralink 👋",
+    "welcomeTitle": "Witamy w Theralink",
     "welcomeBody": "Wszystko gotowe! Theralink ma wszystko, czego potrzebujesz, by wspierać swój dobrostan emocjonalny. Oprowadzimy Cię.",
     "exploreFeatures": "Odkryj funkcje",
     "exploreLater": "Odkryję później",
@@ -357,7 +357,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "Osiągnąłeś/aś swój cel nastroju! 🎉",
+  "moodGoal.hitTitle": "Osiągnąłeś/aś swój cel nastroju!",
   "moodGoal.hitDescription": "Twoja średnia w tym tygodniu wyniosła <strong>{{avgMood}}</strong>. to na poziomie lub powyżej Twojego celu {{goalTarget}}.",
   "moodGoal.keepGoal": "Zachowaj mój cel",
   "moodGoal.raiseGoal": "Podnieś do {{value}}",
@@ -415,9 +415,9 @@
   "insights.upgrade": "Przejdź na wyższy plan",
   "feedback.sendFeedback": "Wyślij opinię",
   "feedback.helpImprove": "Pomóż nam ulepszyć Theralink",
-  "feedback.bugReport": "🐛 Zgłoszenie błędu",
-  "feedback.featureSuggestion": "💡 Propozycja funkcji",
-  "feedback.other": "💬 Inne",
+  "feedback.bugReport": "Zgłoszenie błędu",
+  "feedback.featureSuggestion": "Propozycja funkcji",
+  "feedback.other": "Inne",
   "feedback.yourMessage": "Twoja wiadomość",
   "feedback.placeholder": "Powiedz nam, co masz na myśli...",
   "feedback.submitting": "Wysyłanie...",
@@ -2467,8 +2467,8 @@
     "noActivities": "Nie znaleziono aktywności w tym okresie.",
     "moodStress": "Nastrój {{mood}}/10",
     "stressLabel": "Stres {{stress}}/10",
-    "stabilised": "✅ Ustabilizowano",
-    "inProgress": "🔄 W trakcie"
+    "stabilised": "Ustabilizowano",
+    "inProgress": "W trakcie"
   },
   "growthPage": {
     "title": "Wyraźniejszy obraz tego, jak się miewałeś/aś",
@@ -3394,7 +3394,7 @@
     "optionalThoughtsLabel": "Jakieś przemyślenia? (opcjonalnie)",
     "reflectionPlaceholder": "Zapisz wszystko, co chciałbyś/chciałabyś zapamiętać...",
     "saving": "Zapisywanie...",
-    "completeSprint": "Zakończ sprint 🎉",
+    "completeSprint": "Zakończ sprint",
     "completeDay": "Zakończ dzień",
     "thoughtPrefix": "Myśl: {{thought}}",
     "reframedPrefix": "Pierwotnie: {{original}} → Przeformułowane: {{reframed}}",

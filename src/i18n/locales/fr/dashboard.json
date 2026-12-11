@@ -116,11 +116,11 @@
     "trySomethingNew": "Essayez quelque chose de nouveau"
   },
   "welcomeBack": {
-    "titleShort": "Bon retour ! 👋",
+    "titleShort": "Bon retour !",
     "bodyShort": "Content de vous revoir. Reprenez là où vous en étiez.",
-    "titleMedium": "C'est bon de vous revoir 💚",
+    "titleMedium": "C'est bon de vous revoir",
     "bodyMedium": "La vie est chargée. sans jugement. Un petit pas aujourd'hui peut faire la différence.",
-    "titleLong": "Vous nous avez manqué 🌱",
+    "titleLong": "Vous nous avez manqué",
     "bodyLong": "Faire le premier pas est le plus difficile. et vous venez de le faire.",
     "daysSince": "Cela fait <1>{{days}} jours</1> depuis votre dernier bilan. Que vous convient aujourd'hui ?",
     "quickCheckIn": "Bilan rapide",
@@ -129,7 +129,7 @@
     "maybeLater": "Peut-être plus tard"
   },
   "tour": {
-    "welcome": "Bienvenue sur Theralink 👋",
+    "welcome": "Bienvenue sur Theralink",
     "welcomeBody": "Votre compagnon de bien-être mental. Faisons un tour rapide.",
     "letsGo": "C'est parti",
     "dashboard": "Votre tableau de bord",
@@ -150,7 +150,7 @@
     "closeTour": "Fermer la visite"
   },
   "gettingStarted": {
-    "welcomeTitle": "Bienvenue sur Theralink 👋",
+    "welcomeTitle": "Bienvenue sur Theralink",
     "welcomeBody": "Tout est prêt ! Theralink a tout ce qu'il faut pour votre bien-être émotionnel.",
     "exploreFeatures": "Explorer les fonctionnalités",
     "exploreLater": "J'explorerai plus tard",
@@ -242,7 +242,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "Vous avez atteint votre objectif ! 🎉",
+  "moodGoal.hitTitle": "Vous avez atteint votre objectif !",
   "moodGoal.hitDescription": "Votre moyenne était de <strong>{{avgMood}}</strong> cette semaine. c'est à ou au-dessus de votre objectif de {{goalTarget}}.",
   "moodGoal.keepGoal": "Garder mon objectif",
   "moodGoal.raiseGoal": "Augmenter à {{value}}",
@@ -300,9 +300,9 @@
   "insights.upgrade": "Améliorer",
   "feedback.sendFeedback": "Envoyer un Commentaire",
   "feedback.helpImprove": "Aidez-nous à améliorer Theralink",
-  "feedback.bugReport": "🐛 Rapport de Bug",
-  "feedback.featureSuggestion": "💡 Suggestion",
-  "feedback.other": "💬 Autre",
+  "feedback.bugReport": "Rapport de Bug",
+  "feedback.featureSuggestion": "Suggestion",
+  "feedback.other": "Autre",
   "feedback.yourMessage": "Votre message",
   "feedback.placeholder": "Dites-nous ce que vous pensez...",
   "feedback.submitting": "Envoi...",
@@ -2457,8 +2457,8 @@
     "noActivities": "Aucune activité trouvée pour cette période.",
     "moodStress": "Humeur {{mood}}/10",
     "stressLabel": "Stress {{stress}}/10",
-    "stabilised": "✅ Stabilisé",
-    "inProgress": "🔄 En cours"
+    "stabilised": "Stabilisé",
+    "inProgress": "En cours"
   },
   "growthPage": {
     "title": "Une vision plus claire de votre parcours",
@@ -3382,7 +3382,7 @@
     "optionalThoughtsLabel": "Des réflexions ? (facultatif)",
     "reflectionPlaceholder": "Écris tout ce que tu aimerais retenir...",
     "saving": "Enregistrement...",
-    "completeSprint": "Terminer le Sprint 🎉",
+    "completeSprint": "Terminer le Sprint",
     "completeDay": "Terminer la journée",
     "thoughtPrefix": "Pensée : {{thought}}",
     "reframedPrefix": "Original : {{original}} → Reformulé : {{reframed}}",

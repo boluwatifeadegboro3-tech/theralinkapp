@@ -559,11 +559,11 @@
     "trySomethingNew": "Nwaa ihe ọhụrụ"
   },
   "welcomeBack": {
-    "titleShort": "Nnọọ ọzọ! 👋",
+    "titleShort": "Nnọọ ọzọ!",
     "bodyShort": "Obi dị anyị ụtọ na ị nọ ebe a. Site ebe ị hapụrụ ya.",
-    "titleMedium": "Ọ dị mma ịhụ gị 💚",
+    "titleMedium": "Ọ dị mma ịhụ gị",
     "bodyMedium": "Ndụ na-ejupụta. enweghị ikpe ziri ezi. Obere nzọụkwụ taa nwere ike ime ihe dị iche.",
-    "titleLong": "Anyị tụrụ gị uche 🌱",
+    "titleLong": "Anyị tụrụ gị uche",
     "bodyLong": "Ịmalite ịlaghachi bụ akụkụ kacha sie ike. ma ị meworo ya ugbu a. Ka anyị malite nwayọọ.",
     "daysSince": "Ọ bụrụla <1>ụbọchị {{days}}</1> kemgbe nnyocha gị ikpeazụ. Kedụ ihe na-adị gị mma taa?",
     "quickCheckIn": "Nnyocha ngwa ngwa",
@@ -572,7 +572,7 @@
     "maybeLater": "Ikekwe mgbe ọzọ"
   },
   "tour": {
-    "welcome": "Nnọọ na Theralink 👋",
+    "welcome": "Nnọọ na Theralink",
     "welcomeBody": "Onye enyemaka ọdịmma uche nke gị. Ka anyị mee njem ngwa ngwa ka ị mata ebe ihe niile dị.",
     "letsGo": "Ka anyị gaa",
     "dashboard": "Dashboard Gị",
@@ -593,7 +593,7 @@
     "closeTour": "Mechie njem"
   },
   "gettingStarted": {
-    "welcomeTitle": "Nnọọ na Theralink 👋",
+    "welcomeTitle": "Nnọọ na Theralink",
     "welcomeBody": "Ihe niile adịla njikere! Theralink nwere ihe niile ị chọrọ iji kwado ọdịmma mmetụta uche gị. Ka anyị gosi gị ebe ihe niile dị.",
     "exploreFeatures": "Nyochaa Atụmatụ",
     "exploreLater": "M ga-enyocha mgbe ọzọ",
@@ -685,7 +685,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "Imeziwo ebumnuche mmetụta gị! 🎉",
+  "moodGoal.hitTitle": "Imeziwo ebumnuche mmetụta gị!",
   "moodGoal.hitDescription": "Nkezi gị bụ <strong>{{avgMood}}</strong> izu a. nke ahụ dị n'elu ma ọ bụ ha otu ha ya ebumnuche gị nke {{goalTarget}}.",
   "moodGoal.keepGoal": "Debe ebumnuche m",
   "moodGoal.raiseGoal": "Buliri ya ruo {{value}}",
@@ -743,9 +743,9 @@
   "insights.upgrade": "Bulie ya",
   "feedback.sendFeedback": "Zipu Nzaghachi",
   "feedback.helpImprove": "Nyere anyị aka imeziwanye Theralink",
-  "feedback.bugReport": "🐛 Mkpesa Mperi",
-  "feedback.featureSuggestion": "💡 Aro Atụmatụ",
-  "feedback.other": "💬 Ihe Ọzọ",
+  "feedback.bugReport": "Mkpesa Mperi",
+  "feedback.featureSuggestion": "Aro Atụmatụ",
+  "feedback.other": "Ihe Ọzọ",
   "feedback.yourMessage": "Ozi gị",
   "feedback.placeholder": "Gwa anyị ihe dị gị n'uche...",
   "feedback.submitting": "Na-enyefe...",
@@ -2469,8 +2469,8 @@
     "noActivities": "Enweghị mmega achọtara maka oge a.",
     "moodStress": "Mmetụta {{mood}}/10",
     "stressLabel": "Nrụgide {{stress}}/10",
-    "stabilised": "✅ Edozila",
-    "inProgress": "🔄 Na-aga n'ihu"
+    "stabilised": "Edozila",
+    "inProgress": "Na-aga n'ihu"
   },
   "growthPage": {
     "title": "Onyinyo doro anya nke otú ị dịworo",
@@ -3391,7 +3391,7 @@
     "optionalThoughtsLabel": "Echiche ọ bụla? (nhọrọ)",
     "reflectionPlaceholder": "Dee ihe ọ bụla ị ga-achọ icheta...",
     "saving": "Na-echekwa...",
-    "completeSprint": "Mezuo Sprint 🎉",
+    "completeSprint": "Mezuo Sprint",
     "completeDay": "Mezuo Ụbọchị",
     "thoughtPrefix": "Echiche: {{thought}}",
     "reframedPrefix": "Izizi: {{original}} → Edeghachi: {{reframed}}",

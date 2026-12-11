@@ -478,7 +478,7 @@
     "goalPlaceholder": "es. Migliorare la routine del sonno",
     "taskPlaceholder": "Aggiungi un micro-compito...",
     "emptyState": "Crea il tuo primo obiettivo per iniziare",
-    "goalCompleted": "🎉 Obiettivo raggiunto!",
+    "goalCompleted": "Obiettivo raggiunto!",
     "howToSummary": "Scomponi un obiettivo più grande in piccoli compiti che puoi davvero spuntare — lo slancio viene dal completare piccole cose, non dalla dimensione dell'obiettivo.",
     "howToSteps": [
       "Nomina un obiettivo verso cui stai lavorando.",
@@ -508,7 +508,7 @@
       "Sali la scala man mano che costruisci sicurezza."
     ],
     "added": "Aggiunto alla tua scala",
-    "greatProgress": "Ottimo progresso! 🎉",
+    "greatProgress": "Ottimo progresso!",
     "everyAttempt": "Ogni tentativo costruisce forza",
     "cancel": "Annulla",
     "toastAddFailedTitle": "Impossibile aggiungere l'elemento",
@@ -1263,9 +1263,9 @@
     "saved": "Riflessione salvata!",
     "subheading": "Tre domande per chiudere la settimana con intenzione",
     "lastReflection": "Ultima riflessione {{time}}",
-    "wentWellLabel": "✅ Cosa è andato bene questa settimana?",
-    "challengedLabel": "🌊 Cosa ti ha messo alla prova?",
-    "doOverLabel": "🔄 Una cosa che faresti diversamente",
+    "wentWellLabel": "Cosa è andato bene questa settimana?",
+    "challengedLabel": "Cosa ti ha messo alla prova?",
+    "doOverLabel": "Una cosa che faresti diversamente",
     "savingBtn": "Salvataggio…",
     "saveReflectionBtn": "Salva riflessione",
     "noReflectionsYet": "Ancora nessuna riflessione.",
@@ -1308,9 +1308,9 @@
       "Condividere la mia opinione in una discussione"
     ],
     "difficultyLabel": "Difficoltà: {{value}}/10",
-    "difficultyLow": "😌 Bassa",
-    "difficultyMedium": "😐 Media",
-    "difficultyHigh": "😰 Alta",
+    "difficultyLow": "Bassa",
+    "difficultyMedium": "Media",
+    "difficultyHigh": "Alta",
     "saving": "Salvataggio…",
     "cancel": "Annulla",
     "orPickExample": "Oppure scegli un esempio:",
@@ -1836,7 +1836,7 @@
       "backToDashboard": "Torna alla Dashboard"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 Sprint Completato!",
+      "sprintCompleteTitle": "Sprint Completato!",
       "sprintCompleteDesc": "Ce l'hai fatta! Controlla la tua pagina Progressi per vedere il tuo percorso.",
       "dayCompleteTitle": "Giorno {{day}} completato!",
       "dayCompleteDesc": "Torna domani per il Giorno {{day}}."

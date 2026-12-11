@@ -231,11 +231,11 @@
     "trySomethingNew": "Thử điều gì đó mới"
   },
   "welcomeBack": {
-    "titleShort": "Chào mừng trở lại! 👋",
+    "titleShort": "Chào mừng trở lại!",
     "bodyShort": "Chúng tôi rất vui vì bạn ở đây. Hãy tiếp tục từ nơi bạn đã dừng lại.",
-    "titleMedium": "Thật vui khi gặp lại bạn 💚",
+    "titleMedium": "Thật vui khi gặp lại bạn",
     "bodyMedium": "Cuộc sống bận rộn — không có gì phải phán xét cả. Một bước nhỏ hôm nay có thể tạo nên sự khác biệt.",
-    "titleLong": "Chúng tôi đã nhớ bạn 🌱",
+    "titleLong": "Chúng tôi đã nhớ bạn",
     "bodyLong": "Bước đầu tiên để quay lại là phần khó nhất — và bạn vừa làm được điều đó. Hãy cùng bắt đầu nhẹ nhàng.",
     "daysSince": "Đã <1>{{days}} ngày</1> kể từ lần điểm danh gần nhất của bạn. Hôm nay bạn cảm thấy điều gì phù hợp?",
     "quickCheckIn": "Điểm danh nhanh",
@@ -244,7 +244,7 @@
     "maybeLater": "Có lẽ để sau"
   },
   "tour": {
-    "welcome": "Chào mừng đến với Theralink 👋",
+    "welcome": "Chào mừng đến với Theralink",
     "welcomeBody": "Người bạn đồng hành sức khỏe tinh thần cá nhân của bạn. Hãy cùng đi một vòng nhanh để bạn biết mọi thứ ở đâu.",
     "letsGo": "Bắt đầu thôi",
     "dashboard": "Bảng điều khiển của bạn",
@@ -265,7 +265,7 @@
     "closeTour": "Đóng hướng dẫn"
   },
   "gettingStarted": {
-    "welcomeTitle": "Chào mừng đến với Theralink 👋",
+    "welcomeTitle": "Chào mừng đến với Theralink",
     "welcomeBody": "Bạn đã sẵn sàng! Theralink có mọi thứ bạn cần để hỗ trợ sức khỏe tinh thần của mình. Hãy để chúng tôi giới thiệu cho bạn.",
     "exploreFeatures": "Khám phá tính năng",
     "exploreLater": "Tôi sẽ khám phá sau",
@@ -357,7 +357,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "Bạn đã đạt được mục tiêu tâm trạng của mình! 🎉",
+  "moodGoal.hitTitle": "Bạn đã đạt được mục tiêu tâm trạng của mình!",
   "moodGoal.hitDescription": "Mức trung bình của bạn tuần này là <strong>{{avgMood}}</strong> — bằng hoặc cao hơn mục tiêu {{goalTarget}} của bạn.",
   "moodGoal.keepGoal": "Giữ mục tiêu của tôi",
   "moodGoal.raiseGoal": "Nâng lên {{value}}",
@@ -415,9 +415,9 @@
   "insights.upgrade": "Nâng cấp",
   "feedback.sendFeedback": "Gửi phản hồi",
   "feedback.helpImprove": "Giúp chúng tôi cải thiện Theralink",
-  "feedback.bugReport": "🐛 Báo lỗi",
-  "feedback.featureSuggestion": "💡 Đề xuất tính năng",
-  "feedback.other": "💬 Khác",
+  "feedback.bugReport": "Báo lỗi",
+  "feedback.featureSuggestion": "Đề xuất tính năng",
+  "feedback.other": "Khác",
   "feedback.yourMessage": "Tin nhắn của bạn",
   "feedback.placeholder": "Cho chúng tôi biết điều gì đang ở trong tâm trí bạn...",
   "feedback.submitting": "Đang gửi...",
@@ -2455,8 +2455,8 @@
     "noActivities": "Không tìm thấy hoạt động nào cho khoảng thời gian này.",
     "moodStress": "Tâm trạng {{mood}}/10",
     "stressLabel": "Căng thẳng {{stress}}/10",
-    "stabilised": "✅ Đã ổn định",
-    "inProgress": "🔄 Đang tiến hành"
+    "stabilised": "Đã ổn định",
+    "inProgress": "Đang tiến hành"
   },
   "growthPage": {
     "title": "Cái nhìn rõ ràng hơn về hành trình của bạn",
@@ -3378,7 +3378,7 @@
     "optionalThoughtsLabel": "Bạn có suy nghĩ gì không? (không bắt buộc)",
     "reflectionPlaceholder": "Viết ra bất cứ điều gì bạn muốn ghi nhớ...",
     "saving": "Đang lưu...",
-    "completeSprint": "Hoàn thành Sprint 🎉",
+    "completeSprint": "Hoàn thành Sprint",
     "completeDay": "Hoàn thành ngày",
     "thoughtPrefix": "Suy nghĩ: {{thought}}",
     "reframedPrefix": "Ban đầu: {{original}} → Được điều chỉnh lại: {{reframed}}",

@@ -170,7 +170,7 @@
     "continue": "Tiếp tục",
     "skip": "Bỏ qua",
     "stepOf": "{{current}}/{{total}}",
-    "professionalPath": "🌿 Bạn đang đi theo lộ trình chuyên môn. Chúng tôi sẽ thiết lập tài khoản của bạn như một nhà trị liệu",
+    "professionalPath": "Bạn đang đi theo lộ trình chuyên môn. Chúng tôi sẽ thiết lập tài khoản của bạn như một nhà trị liệu",
     "alreadyHaveAccount": "Đã có tài khoản? Đăng nhập",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "Bước trước"
@@ -474,7 +474,7 @@
     "keepEyeOnInbox": "Hãy để ý hộp thư của bạn — chúng tôi sẽ thông báo ngay khi có quyết định.",
     "continueAsUser": "Tiếp tục dùng Theralink với tư cách người dùng",
     "applicationApproved": "Hồ sơ đã được duyệt",
-    "welcomeToNetwork": "Chào mừng bạn đến với mạng lưới! 🎉",
+    "welcomeToNetwork": "Chào mừng bạn đến với mạng lưới!",
     "consoleReady": "Bảng điều khiển nhà trị liệu của bạn đã sẵn sàng. Bắt đầu mời khách hàng, chuẩn bị buổi trị liệu và theo dõi tiến trình.",
     "openConsole": "Mở bảng điều khiển nhà trị liệu",
     "applicationNotApproved": "Hồ sơ chưa được duyệt",

@@ -478,7 +478,7 @@
     "goalPlaceholder": "p. ej., mejorar la rutina de sueño",
     "taskPlaceholder": "Agrega una microtarea...",
     "emptyState": "Crea tu primera meta para comenzar",
-    "goalCompleted": "🎉 ¡Meta completada!",
+    "goalCompleted": "¡Meta completada!",
     "howToSummary": "Divide una meta más grande en tareas pequeñas que realmente puedas marcar — el impulso viene de terminar cosas pequeñas, no del tamaño de la meta.",
     "howToSteps": [
       "Nombra una meta en la que estés trabajando.",
@@ -508,7 +508,7 @@
       "Sube la escalera a medida que ganas confianza."
     ],
     "added": "Agregado a tu escalera",
-    "greatProgress": "¡Gran progreso! 🎉",
+    "greatProgress": "¡Gran progreso!",
     "everyAttempt": "Cada intento fortalece",
     "cancel": "Cancel",
     "toastAddFailedTitle": "Error al añadir elemento",
@@ -1263,9 +1263,9 @@
     "saved": "¡Reflexión guardada!",
     "subheading": "Tres preguntas para cerrar la semana con intención",
     "lastReflection": "Última reflexión {{time}}",
-    "wentWellLabel": "✅ ¿Qué salió bien esta semana?",
-    "challengedLabel": "🌊 ¿Qué te desafió?",
-    "doOverLabel": "🔄 Una cosa que harías diferente",
+    "wentWellLabel": "¿Qué salió bien esta semana?",
+    "challengedLabel": "¿Qué te desafió?",
+    "doOverLabel": "Una cosa que harías diferente",
     "savingBtn": "Guardando…",
     "saveReflectionBtn": "Guardar reflexión",
     "noReflectionsYet": "Aún no hay reflexiones.",
@@ -1308,9 +1308,9 @@
       "Compartir mi opinión en una discusión"
     ],
     "difficultyLabel": "Dificultad: {{value}}/10",
-    "difficultyLow": "😌 Baja",
-    "difficultyMedium": "😐 Media",
-    "difficultyHigh": "😰 Alta",
+    "difficultyLow": "Baja",
+    "difficultyMedium": "Media",
+    "difficultyHigh": "Alta",
     "saving": "Guardando…",
     "cancel": "Cancelar",
     "orPickExample": "O elige un ejemplo:",
@@ -1836,7 +1836,7 @@
       "backToDashboard": "Volver al Panel"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 ¡Sprint Completado!",
+      "sprintCompleteTitle": "¡Sprint Completado!",
       "sprintCompleteDesc": "¡Lo lograste! Revisa tu página de Progreso para ver tus avances.",
       "dayCompleteTitle": "¡Día {{day}} completado!",
       "dayCompleteDesc": "Vuelve mañana para el Día {{day}}."

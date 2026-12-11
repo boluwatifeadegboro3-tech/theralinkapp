@@ -143,7 +143,7 @@
     "continue": "Continue",
     "skip": "Skip",
     "stepOf": "{{current}} van {{total}}",
-    "professionalPath": "🌿 Je bevindt je op het professionele pad. we zetten je op als therapeut",
+    "professionalPath": "Je bevindt je op het professionele pad. we zetten je op als therapeut",
     "alreadyHaveAccount": "Heb je al een account? Inloggen",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "Vorige stap"
@@ -474,7 +474,7 @@
     "keepEyeOnInbox": "Houd je inbox in de gaten. we laten het je weten zodra er een beslissing is genomen.",
     "continueAsUser": "Theralink blijven gebruiken als gebruiker",
     "applicationApproved": "Aanvraag goedgekeurd",
-    "welcomeToNetwork": "Welkom bij het netwerk! 🎉",
+    "welcomeToNetwork": "Welkom bij het netwerk!",
     "consoleReady": "Je therapeutconsole is klaar. Begin met het uitnodigen van cliënten, het voorbereiden van sessies en het volgen van voortgang.",
     "openConsole": "Open therapeutconsole",
     "applicationNotApproved": "Aanvraag niet goedgekeurd",

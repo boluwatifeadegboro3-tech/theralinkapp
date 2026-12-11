@@ -559,11 +559,11 @@
     "trySomethingNew": "کچھ نیا آزمائیں"
   },
   "welcomeBack": {
-    "titleShort": "واپسی پر خوش آمدید! 👋",
+    "titleShort": "واپسی پر خوش آمدید!",
     "bodyShort": "ہمیں خوشی ہے آپ یہاں ہیں۔ جہاں آپ نے چھوڑا تھا وہاں سے جاری کریں۔",
-    "titleMedium": "آپ کو دیکھ کر اچھا لگا 💚",
+    "titleMedium": "آپ کو دیکھ کر اچھا لگا",
     "bodyMedium": "زندگی مصروف ہو جاتی ہے۔ کوئی فیصلہ نہیں۔ آج کا ایک چھوٹا قدم فرق ڈال سکتا ہے۔",
-    "titleLong": "ہمیں آپ کی یاد آئی 🌱",
+    "titleLong": "ہمیں آپ کی یاد آئی",
     "bodyLong": "واپس آنے کا پہلا قدم سب سے مشکل حصہ ہے۔ اور آپ نے بس وہ کر لیا۔ آئیں نرمی سے شروع کریں۔",
     "daysSince": "آپ کے آخری چیک ان کو <1>{{days}} دن</1> ہو گئے ہیں۔ آج کیا مناسب محسوس ہوتا ہے؟",
     "quickCheckIn": "فوری چیک ان",
@@ -572,7 +572,7 @@
     "maybeLater": "شاید بعد میں"
   },
   "tour": {
-    "welcome": "Theralink میں خوش آمدید 👋",
+    "welcome": "Theralink میں خوش آمدید",
     "welcomeBody": "آپ کا ذاتی ذہنی صحت کا ساتھی۔ آئیں ایک فوری ٹور کریں تاکہ آپ جانیں کہ کیا کہاں ہے۔",
     "letsGo": "چلیں",
     "dashboard": "آپ کا ڈیش بورڈ",
@@ -593,7 +593,7 @@
     "closeTour": "ٹور بند کریں"
   },
   "gettingStarted": {
-    "welcomeTitle": "Theralink میں خوش آمدید 👋",
+    "welcomeTitle": "Theralink میں خوش آمدید",
     "welcomeBody": "آپ تیار ہیں! Theralink کے پاس آپ کی جذباتی بہبود کی مدد کے لیے ہر چیز موجود ہے۔ آئیں آپ کو گھمائیں۔",
     "exploreFeatures": "خصوصیات دیکھیں",
     "exploreLater": "میں بعد میں دیکھوں گا",
@@ -685,7 +685,7 @@
       ]
     }
   },
-  "moodGoal.hitTitle": "آپ نے اپنا موڈ کا مقصد پورا کر لیا! 🎉",
+  "moodGoal.hitTitle": "آپ نے اپنا موڈ کا مقصد پورا کر لیا!",
   "moodGoal.hitDescription": "اس ہفتے آپ کی اوسط <strong>{{avgMood}}</strong> رہی۔ یہ آپ کے {{goalTarget}} کے ہدف کے برابر یا اس سے زیادہ ہے۔",
   "moodGoal.keepGoal": "میرا مقصد برقرار رکھیں",
   "moodGoal.raiseGoal": "اسے {{value}} تک بڑھائیں",
@@ -743,9 +743,9 @@
   "insights.upgrade": "اپ گریڈ کریں",
   "feedback.sendFeedback": "رائے بھیجیں",
   "feedback.helpImprove": "Theralink کو بہتر بنانے میں ہماری مدد کریں",
-  "feedback.bugReport": "🐛 خرابی کی رپورٹ",
-  "feedback.featureSuggestion": "💡 خصوصیت کی تجویز",
-  "feedback.other": "💬 دیگر",
+  "feedback.bugReport": "خرابی کی رپورٹ",
+  "feedback.featureSuggestion": "خصوصیت کی تجویز",
+  "feedback.other": "دیگر",
   "feedback.yourMessage": "آپ کا پیغام",
   "feedback.placeholder": "ہمیں بتائیں آپ کے ذہن میں کیا ہے...",
   "feedback.submitting": "جمع ہو رہا ہے...",
@@ -2469,8 +2469,8 @@
     "noActivities": "اس دورانیے کے لیے کوئی سرگرمی نہیں ملی۔",
     "moodStress": "موڈ {{mood}}/10",
     "stressLabel": "تناؤ {{stress}}/10",
-    "stabilised": "✅ مستحکم ہو گیا",
-    "inProgress": "🔄 جاری ہے"
+    "stabilised": "مستحکم ہو گیا",
+    "inProgress": "جاری ہے"
   },
   "growthPage": {
     "title": "آپ کیسے رہے ہیں اس کا واضح نظارہ",
@@ -3391,7 +3391,7 @@
     "optionalThoughtsLabel": "کوئی خیالات؟ (اختیاری)",
     "reflectionPlaceholder": "جو بھی آپ یاد رکھنا چاہیں لکھیں...",
     "saving": "محفوظ ہو رہا ہے...",
-    "completeSprint": "اسپرنٹ مکمل کریں 🎉",
+    "completeSprint": "اسپرنٹ مکمل کریں",
     "completeDay": "دن مکمل کریں",
     "thoughtPrefix": "خیال: {{thought}}",
     "reframedPrefix": "اصل: {{original}} → دوبارہ ترتیب: {{reframed}}",

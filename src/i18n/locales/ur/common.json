@@ -169,7 +169,7 @@
     "continue": "جاری رکھیں",
     "skip": "نظرانداز کریں",
     "stepOf": "{{current}} از {{total}}",
-    "professionalPath": "🌿 آپ پیشہ ورانہ راستے پر ہیں۔ ہم آپ کو ایک معالج کے طور پر ترتیب دیں گے",
+    "professionalPath": "آپ پیشہ ورانہ راستے پر ہیں۔ ہم آپ کو ایک معالج کے طور پر ترتیب دیں گے",
     "alreadyHaveAccount": "پہلے سے اکاؤنٹ ہے؟ لاگ ان کریں",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "پچھلا مرحلہ"
@@ -444,7 +444,7 @@
     "keepEyeOnInbox": "اپنے ان باکس پر نظر رکھیں۔ فیصلہ ہونے کی صورت میں ہم آپ کو فوراً آگاہ کریں گے۔",
     "continueAsUser": "ایک صارف کے طور پر Theralink استعمال جاری رکھیں",
     "applicationApproved": "درخواست منظور",
-    "welcomeToNetwork": "نیٹ ورک میں خوش آمدید! 🎉",
+    "welcomeToNetwork": "نیٹ ورک میں خوش آمدید!",
     "consoleReady": "آپ کا معالج کنسول تیار ہے۔ کلائنٹس کو مدعو کرنا، سیشنز کی تیاری، اور پیشرفت ٹریک کرنا شروع کریں۔",
     "openConsole": "معالج کنسول کھولیں",
     "applicationNotApproved": "درخواست منظور نہیں ہوئی",

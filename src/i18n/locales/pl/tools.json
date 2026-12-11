@@ -478,7 +478,7 @@
     "goalPlaceholder": "np. Poprawić rutynę snu",
     "taskPlaceholder": "Dodaj mikro-zadanie...",
     "emptyState": "Stwórz swój pierwszy cel, by zacząć",
-    "goalCompleted": "🎉 Cel ukończony!",
+    "goalCompleted": "Cel ukończony!",
     "howToSummary": "Podziel większy cel na małe zadania, które możesz faktycznie odhaczyć — rozmach pochodzi z kończenia małych rzeczy, nie z rozmiaru celu.",
     "howToSteps": [
       "Nazwij cel, nad którym pracujesz.",
@@ -508,7 +508,7 @@
       "Wspinaj się po schodach, budując swoją pewność siebie."
     ],
     "added": "Dodano do Twojej drabiny",
-    "greatProgress": "Świetny postęp! 🎉",
+    "greatProgress": "Świetny postęp!",
     "everyAttempt": "Każda próba buduje siłę",
     "cancel": "Anuluj",
     "toastAddFailedTitle": "Nie udało się dodać elementu",
@@ -1263,9 +1263,9 @@
     "saved": "Refleksja zapisana!",
     "subheading": "Trzy pytania, by świadomie zamknąć tydzień",
     "lastReflection": "Ostatnia refleksja {{time}}",
-    "wentWellLabel": "✅ Co poszło dobrze w tym tygodniu?",
-    "challengedLabel": "🌊 Co było dla ciebie wyzwaniem?",
-    "doOverLabel": "🔄 Jedna rzecz, którą zrobiłbyś inaczej",
+    "wentWellLabel": "Co poszło dobrze w tym tygodniu?",
+    "challengedLabel": "Co było dla ciebie wyzwaniem?",
+    "doOverLabel": "Jedna rzecz, którą zrobiłbyś inaczej",
     "savingBtn": "Zapisywanie…",
     "saveReflectionBtn": "Zapisz refleksję",
     "noReflectionsYet": "Brak jeszcze refleksji.",
@@ -1308,9 +1308,9 @@
       "Wyrażenie swojej opinii w dyskusji"
     ],
     "difficultyLabel": "Trudność: {{value}}/10",
-    "difficultyLow": "😌 Niska",
-    "difficultyMedium": "😐 Średnia",
-    "difficultyHigh": "😰 Wysoka",
+    "difficultyLow": "Niska",
+    "difficultyMedium": "Średnia",
+    "difficultyHigh": "Wysoka",
     "saving": "Zapisywanie…",
     "cancel": "Anuluj",
     "orPickExample": "Albo wybierz przykład:",
@@ -1836,7 +1836,7 @@
       "backToDashboard": "Powrót do panelu"
     },
     "toasts": {
-      "sprintCompleteTitle": "🎉 Sprint ukończony!",
+      "sprintCompleteTitle": "Sprint ukończony!",
       "sprintCompleteDesc": "Udało Ci się! Sprawdź stronę Rozwój, aby zobaczyć swoje postępy.",
       "dayCompleteTitle": "Dzień {{day}} ukończony!",
       "dayCompleteDesc": "Wróć jutro na Dzień {{day}}."

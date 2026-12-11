@@ -64,7 +64,7 @@
     "continue": "Continue",
     "skip": "Skip",
     "stepOf": "{{current}} / {{total}}",
-    "professionalPath": "🌿 専門家としての道を選ばれましたね。セラピストとして設定を進めます",
+    "professionalPath": "専門家としての道を選ばれましたね。セラピストとして設定を進めます",
     "alreadyHaveAccount": "すでにアカウントをお持ちですか？ログイン",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "前のステップ"
@@ -474,7 +474,7 @@
     "keepEyeOnInbox": "受信箱をご確認ください。結果が出次第、すぐにお知らせします。",
     "continueAsUser": "ユーザーとしてTheralinkを利用する",
     "applicationApproved": "申請が承認されました",
-    "welcomeToNetwork": "ネットワークへようこそ！🎉",
+    "welcomeToNetwork": "ネットワークへようこそ！",
     "consoleReady": "セラピストコンソールの準備が整いました。クライアントの招待、セッションの準備、進捗の記録を始めましょう。",
     "openConsole": "セラピストコンソールを開く",
     "applicationNotApproved": "申請は承認されませんでした",

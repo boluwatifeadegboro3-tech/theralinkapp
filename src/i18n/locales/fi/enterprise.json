@@ -353,7 +353,7 @@
     "contactTheralinkTeam": "Ota yhteyttä Theralink-tiimiin",
     "getBackWithin24Hours": "Vastaamme sinulle 24 tunnin kuluessa",
     "needMoreSeatsSelectCustom": "Tarvitsetko lisää paikkoja? Valitse \"Mukautettu\" tiimeille, joissa on {{min}}+ jäsentä.",
-    "adminPrivilegeNotice": "🎉 Ylläpitäjän etu: Organisaatio luodaan ilmaiseksi",
+    "adminPrivilegeNotice": "Ylläpitäjän etu: Organisaatio luodaan ilmaiseksi",
     "creating": "Luodaan...",
     "processing": "Käsitellään...",
     "createFreeOrg": "Luo maksuton organisaatio",

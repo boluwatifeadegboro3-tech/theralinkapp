@@ -143,7 +143,7 @@
     "continue": "Continue",
     "skip": "Skip",
     "stepOf": "{{total}} adımdan {{current}}.",
-    "professionalPath": "🌿 Profesyonel yoldasınız. sizi terapist olarak ayarlayacağız",
+    "professionalPath": "Profesyonel yoldasınız. sizi terapist olarak ayarlayacağız",
     "alreadyHaveAccount": "Zaten bir hesabınız var mı? Giriş yapın",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "Önceki adım"
@@ -473,7 +473,7 @@
     "keepEyeOnInbox": "Gelen kutunuzu takip edin. bir karar verilir vermez sizi bilgilendireceğiz.",
     "continueAsUser": "Theralink'i kullanıcı olarak kullanmaya devam edin",
     "applicationApproved": "Başvuru Onaylandı",
-    "welcomeToNetwork": "Ağımıza hoş geldiniz! 🎉",
+    "welcomeToNetwork": "Ağımıza hoş geldiniz!",
     "consoleReady": "Terapist konsolunuz hazır. Danışanları davet etmeye, seanslar hazırlamaya ve ilerlemeyi takip etmeye başlayın.",
     "openConsole": "Terapist Konsolunu Aç",
     "applicationNotApproved": "Başvuru onaylanmadı",
