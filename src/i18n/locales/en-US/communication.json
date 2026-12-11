@@ -7,9 +7,9 @@
     "dateYesterday": "Yesterday",
     "noMessagesYet": "No messages yet.",
     "safeguardingFlag": "Safeguarding flag",
-    "crisisWarningWithCall": "Theralink isn’t for urgent support. If you’re in crisis, contact <call>{{lineName}} {{lineNumber}}</call> or <emergency>{{emergencyNumber}}</emergency>. Your therapist may not see your message until your next session.",
-    "crisisWarningNoCall": "Theralink isn’t for urgent support. If you’re in crisis, contact <emergency>{{emergencyNumber}}</emergency>. Your therapist may not see your message until your next session.",
-    "crisisWarningNoCountry": "Theralink isn’t for urgent support. If you’re in crisis, see <helpLink>crisis support for your country</helpLink>. Your therapist may not see your message until your next session.",
+    "crisisWarningWithCall": "Not for emergencies, and replies may take a day. In a crisis, call <call>{{lineName}} {{lineNumber}}</call> or <emergency>{{emergencyNumber}}</emergency>.",
+    "crisisWarningNoCall": "Not for emergencies, and replies may take a day. In a crisis, call <emergency>{{emergencyNumber}}</emergency>.",
+    "crisisWarningNoCountry": "Not for emergencies, and replies may take a day. In a crisis, <helpLink>get help now</helpLink>.",
     "messagingPaused": "Messaging paused",
     "messagingPausedBodyWithNumber": "Your therapist's account is on hold. Existing chat history is still visible. For urgent support, see <helpLink>Get help</helpLink> or call <emergency>{{emergencyNumber}}</emergency>.",
     "messagingPausedBodyNoNumber": "Your therapist's account is on hold. Existing chat history is still visible. For urgent support, see <helpLink>Get help</helpLink>.",
@@ -34,7 +34,8 @@
     "emergencyLabel": "Emergency services",
     "quietHoursTitle": "Your therapist is unavailable right now",
     "quietHoursBody": "Your therapist doesn't receive messages between {{start}} and {{end}}. Existing chat history is still visible. Bring this up at your next session if you'd like to use it.",
-    "quietHoursNotice": "Your therapist doesn't receive messages between {{start}} and {{end}}."
+    "quietHoursNotice": "Your therapist doesn't receive messages between {{start}} and {{end}}.",
+    "messageName": "Message {{name}}"
   },
   "videoSessionCard": {
     "cancelled": "Canceled",

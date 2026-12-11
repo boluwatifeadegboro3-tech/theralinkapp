@@ -1,6 +1,6 @@
 import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useRef, useEffect } from 'react';
-import { Send, AlertTriangle, ShieldAlert, Phone, MessageSquare } from 'lucide-react';
+import { Send, ShieldAlert, Phone, MessageSquare } from 'lucide-react';
 import { useTranslation, Trans } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -162,9 +162,8 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
 
       {/* Client-side crisis warning. persistent, not dismissible */}
       {isClient && !messagingBlocked && (
-        <div className="border-t border-destructive/30 bg-destructive/5 px-4 py-2.5 text-[12px] leading-snug text-destructive">
-          <div className="flex gap-2">
-            <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+        <div className="px-6 pb-1 pt-2 text-center text-[12px] leading-snug text-muted-foreground">
+          <div>
             <p>
               {crisisCountry ? (
                 crisisCountry.lines[0]?.call ? (
@@ -173,8 +172,8 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                     ns="communication"
                     values={{ lineName: crisisCountry.lines[0].name, lineNumber: crisisCountry.lines[0].call, emergencyNumber: crisisCountry.emergencyNumber }}
                     components={{
-                      call: <a className="underline font-medium" href={`tel:${crisisCountry.lines[0].call}`} />,
-                      emergency: <a className="underline font-medium" href={`tel:${crisisCountry.emergencyNumber}`} />,
+                      call: <a className="font-semibold text-foreground underline underline-offset-2" href={`tel:${crisisCountry.lines[0].call}`} />,
+                      emergency: <a className="font-semibold text-foreground underline underline-offset-2" href={`tel:${crisisCountry.emergencyNumber}`} />,
                     }}
                   />
                 ) : (
@@ -183,7 +182,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                     ns="communication"
                     values={{ emergencyNumber: crisisCountry.emergencyNumber }}
                     components={{
-                      emergency: <a className="underline font-medium" href={`tel:${crisisCountry.emergencyNumber}`} />,
+                      emergency: <a className="font-semibold text-foreground underline underline-offset-2" href={`tel:${crisisCountry.emergencyNumber}`} />,
                     }}
                   />
                 )
@@ -192,7 +191,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                   i18nKey="chatWindow.crisisWarningNoCountry"
                   ns="communication"
                   components={{
-                    helpLink: <Link to="/get-help" className="underline font-medium" />,
+                    helpLink: <Link to="/get-help" className="font-semibold text-foreground underline underline-offset-2" />,
                   }}
                 />
               )}
@@ -202,7 +201,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
       )}
 
       {/* Input area. disabled when messaging is off */}
-      <div className="border-t p-4">
+      <div className="px-4 pb-4 pt-2">
         {messagingBlocked ? (
           <div className="rounded-lg border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
             {billingBlocked ? (
@@ -269,7 +268,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value.slice(0, MAX_MESSAGE_LENGTH))}
                 onKeyDown={handleKeyDown}
-                placeholder={t('chatWindow.messagePlaceholder')}
+                placeholder={t('chatWindow.messageName', 'Message {{name}}', { name: otherPartyName })}
                 className="min-h-[48px] max-h-[120px] resize-none rounded-3xl border-card-border/70 bg-card px-5 py-3"
                 rows={1}
                 maxLength={MAX_MESSAGE_LENGTH}
@@ -288,18 +287,11 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                 )}
               </Button>
             </div>
-            <div className="mt-2 flex items-center justify-between gap-2">
-              {isClient ? (
-                <p className="text-[11px] text-muted-foreground">
-                  {t('chatWindow.willSeeThisNote')}
-                </p>
-              ) : <span />}
-              {newMessage.length > MAX_MESSAGE_LENGTH * 0.9 && (
-                <p className="text-[11px] text-muted-foreground shrink-0">
-                  {newMessage.length}/{MAX_MESSAGE_LENGTH}
-                </p>
-              )}
-            </div>
+            {newMessage.length > MAX_MESSAGE_LENGTH * 0.9 && (
+              <p className="mt-1 text-right text-[11px] text-muted-foreground">
+                {newMessage.length}/{MAX_MESSAGE_LENGTH}
+              </p>
+            )}
           </>
         )}
       </div>
