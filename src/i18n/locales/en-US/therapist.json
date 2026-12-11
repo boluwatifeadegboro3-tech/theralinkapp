@@ -1403,8 +1403,9 @@
     "subtitle": "Signals Thera has noticed across your active caseload. File any as a private note in one tap.",
     "filters": {
       "all": "All",
-      "high": "High priority",
-      "unread": "Not acted on"
+      "high": "Needs attention",
+      "unread": "Not acted on",
+      "well": "Going well"
     },
     "loading": "Loading…",
     "insightCount_one": "{{count}} insight",
@@ -1423,7 +1424,13 @@
     "dismissFailedTitle": "Could not dismiss",
     "filing": "Filing…",
     "applyAsNote": "Apply as note",
-    "dismissAria": "Dismiss insight"
+    "dismissAria": "Dismiss insight",
+    "sectionAttention": "Needs attention",
+    "sectionWell": "Going well",
+    "emptyShort": "Nothing stands out right now.",
+    "open": "Open",
+    "openClientAria": "Open client {{name}}",
+    "saveAsNote": "Save as note"
   },
   "therapistInviteLinkCard": {
     "loadFailedTitle": "Couldn't load your invite link",
@@ -2979,5 +2986,12 @@
     "practiceSent": "practice sent",
     "statusDone": "Done",
     "emptyShort": "Nothing saved yet. Notes and practices you send will show here."
+  },
+  "therapistInsightsHub": {
+    "title": "Insights",
+    "subtitle": "Last 2 weeks, from what your clients share",
+    "tabsAria": "Insights sections",
+    "patterns": "Patterns",
+    "numbers": "Numbers"
   }
 }

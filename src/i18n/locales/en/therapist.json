@@ -1406,7 +1406,8 @@
     "filters": {
       "all": "All",
       "high": "Needs attention",
-      "unread": "Not acted on"
+      "unread": "Not acted on",
+      "well": "Going well"
     },
     "loading": "Loading…",
     "insightCount_one": "{{count}} signal",
@@ -1432,7 +1433,13 @@
     "openClient": "Open client",
     "loadFailed": "Insights couldn't load. Please try again.",
     "retry": "Try again",
-    "filterAria": "Show"
+    "filterAria": "Show",
+    "sectionAttention": "Needs attention",
+    "sectionWell": "Going well",
+    "emptyShort": "Nothing stands out right now.",
+    "open": "Open",
+    "openClientAria": "Open client {{name}}",
+    "saveAsNote": "Save as note"
   },
   "therapistInviteLinkCard": {
     "loadFailedTitle": "Couldn't load your invite link",
@@ -2992,5 +2999,12 @@
     "practiceSent": "practice sent",
     "statusDone": "Done",
     "emptyShort": "Nothing saved yet. Notes and practices you send will show here."
+  },
+  "therapistInsightsHub": {
+    "title": "Insights",
+    "subtitle": "Last 2 weeks, from what your clients share",
+    "tabsAria": "Insights sections",
+    "patterns": "Patterns",
+    "numbers": "Numbers"
   }
 }

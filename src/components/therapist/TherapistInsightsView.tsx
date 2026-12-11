@@ -2,7 +2,8 @@ import { BrandLoader } from '@/components/BrandLoader';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronRight, StickyNote } from 'lucide-react';
+import { Activity, AlertTriangle, Check, ChevronRight, Clock, CloudRain, Moon, Plus, TrendingDown, TrendingUp } from 'lucide-react';
+import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -31,7 +32,7 @@ export function TherapistInsightsView({ activeClients }: TherapistInsightsViewPr
   const { user } = useAuth();
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
-  const [filter, setFilter] = useState<'all' | 'high'>('all');
+  const [filter, setFilter] = useState<Filter>('all');
   const [data, setData] = useState<{ checkIns: SignalCheckIn[]; assignments: SignalAssignment[]; flags: SignalRiskFlag[] }>({ checkIns: [], assignments: [], flags: [] });
 
   const load = useCallback(async () => {
@@ -59,86 +60,112 @@ export function TherapistInsightsView({ activeClients }: TherapistInsightsViewPr
     void load();
   }, [load]);
 
-  const groups = useMemo(() => activeClients
-    .map((client) => {
-      const all = buildClientSignals(client.client_user_id, data.checkIns, data.assignments, data.flags);
-      return { client, signals: filter === 'high' ? all.filter((s) => s.priority === 'high') : all };
-    })
-    .filter((g) => g.signals.length > 0)
-    .sort((a, b) => b.signals.filter((s) => s.priority === 'high').length - a.signals.filter((s) => s.priority === 'high').length),
-  [activeClients, data, filter]);
+  const perClient = useMemo(() => activeClients
+    .map((client) => ({ client, signals: buildClientSignals(client.client_user_id, data.checkIns, data.assignments, data.flags) }))
+    .filter((g) => g.signals.length > 0),
+  [activeClients, data]);
 
-  const total = groups.reduce((n, g) => n + g.signals.length, 0);
+  const sections = useMemo(() => {
+    const pick = (tone: Tone) => perClient
+      .map(({ client, signals }) => ({ client, signals: signals.filter((s) => toneOf(s) === tone) }))
+      .filter((g) => g.signals.length > 0)
+      .sort((a, b) => b.signals.filter((s) => s.priority === 'high').length - a.signals.filter((s) => s.priority === 'high').length);
+    return [
+      { tone: 'attention' as const, title: t('therapistInsightsView.sectionAttention', 'Needs attention'), groups: pick('attention') },
+      { tone: 'well' as const, title: t('therapistInsightsView.sectionWell', 'Going well'), groups: pick('well') },
+    ];
+  }, [perClient, t]);
+
+  const countOf = (tone: Tone) => sections.find((s) => s.tone === tone)!.groups.reduce((n, g) => n + g.signals.length, 0);
+  const attentionCount = countOf('attention');
+  const wellCount = countOf('well');
+  const total = attentionCount + wellCount;
+  const shown = sections.filter((s) => (filter === 'all' || filter === s.tone) && s.groups.length > 0);
+  const filters: { key: Filter; label: string; count: number }[] = [
+    { key: 'all', label: t('therapistInsightsView.filters.all', 'All'), count: total },
+    { key: 'attention', label: t('therapistInsightsView.filters.high', 'Needs attention'), count: attentionCount },
+    { key: 'well', label: t('therapistInsightsView.filters.well', 'Going well'), count: wellCount },
+  ];
 
   return (
-    <div className="p-4 sm:p-6 max-w-[1280px] mx-auto w-full space-y-6">
-      <header>
-        <h2 className="sr-only">{t('therapistInsightsView.title', 'Insights')}</h2>
-        <p className="text-sm text-muted-foreground">
-          {t('therapistInsightsView.subtitleShared', "What's changing with your clients over the last two weeks, from what each of them has shared with you.")}
-        </p>
-      </header>
+    <div className="mx-auto w-full max-w-[1280px] space-y-4 px-4 pb-10 pt-4 sm:px-8">
+      <h2 className="sr-only">{t('therapistInsightsView.title', 'Insights')}</h2>
 
-      <div className="flex items-center gap-2 flex-wrap" role="group" aria-label={t('therapistInsightsView.filterAria', 'Show')}>
-        {(['all', 'high'] as const).map((key) => (
-          <button
-            key={key}
-            type="button"
-            aria-pressed={filter === key}
-            onClick={() => setFilter(key)}
-            className={`min-h-9 text-xs font-medium px-3 py-1.5 rounded-full border transition-colors ${filter === key ? 'bg-primary/10 border-primary/30 text-primary' : 'bg-card border-border text-muted-foreground hover:text-foreground'}`}
-          >
-            {key === 'all' ? t('therapistInsightsView.filters.all', 'All') : t('therapistInsightsView.filters.high', 'Needs attention')}
-          </button>
-        ))}
-        {!loading && (
-          <span className="text-xs text-muted-foreground ml-auto">
-            {t('therapistInsightsView.insightCount', { count: total, defaultValue: total === 1 ? '{{count}} signal' : '{{count}} signals' })}
-          </span>
-        )}
-      </div>
-
-      {loading ? (
-        <div className="rounded-2xl border bg-card p-8 flex justify-center"><BrandLoader /></div>
-      ) : failed ? (
-        <div role="alert" className="rounded-2xl border bg-card p-8 text-center text-sm text-muted-foreground">
-          {t('therapistInsightsView.loadFailed', "Insights couldn't load. Please try again.")}
-          <div className="mt-3"><Button variant="outline" size="sm" onClick={() => void load()}>{t('therapistInsightsView.retry', 'Try again')}</Button></div>
-        </div>
-      ) : groups.length === 0 ? (
-        <div className="rounded-2xl border bg-card p-8 text-center text-sm text-muted-foreground">
-          {t('therapistInsightsView.emptyShared', 'Nothing stands out right now. Signals appear here as your clients check in and share with you.')}
-        </div>
-      ) : (
-        <div className="space-y-4">
-          {groups.map(({ client, signals }) => (
-            <ClientGroup key={client.client_user_id} client={client} signals={signals} />
+      {!loading && !failed && total > 0 && (
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t('therapistInsightsView.filterAria', 'Show')}>
+          {filters.map((f) => (
+            <button
+              key={f.key}
+              type="button"
+              aria-pressed={filter === f.key}
+              onClick={() => setFilter(f.key)}
+              className={cn(
+                'h-9 rounded-full border px-3.5 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                filter === f.key ? 'border-forest bg-forest text-forest-foreground' : 'border-border bg-card text-muted-foreground hover:text-foreground',
+              )}
+            >
+              {f.label} · {f.count}
+            </button>
           ))}
         </div>
+      )}
+
+      {loading ? (
+        <div className="flex justify-center rounded-2xl border border-border bg-card p-8"><BrandLoader /></div>
+      ) : failed ? (
+        <div role="alert" className="rounded-2xl border border-border bg-card p-8 text-center text-sm text-muted-foreground">
+          {t('therapistInsightsView.loadFailed', "Insights couldn't load. Please try again.")}
+          <div className="mt-3"><Button variant="outline" size="sm" className="rounded-full" onClick={() => void load()}>{t('therapistInsightsView.retry', 'Try again')}</Button></div>
+        </div>
+      ) : shown.length === 0 ? (
+        <p className="rounded-2xl border border-border bg-card p-8 text-center text-sm text-muted-foreground">
+          {t('therapistInsightsView.emptyShort', 'Nothing stands out right now.')}
+        </p>
+      ) : (
+        shown.map((section) => (
+          <section key={section.tone} aria-labelledby={`insights-${section.tone}`} className="space-y-3">
+            <h3 id={`insights-${section.tone}`} className="mt-2 px-1 text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">{section.title}</h3>
+            {section.groups.map(({ client, signals }) => (
+              <ClientGroup key={client.client_user_id} client={client} signals={signals} />
+            ))}
+          </section>
+        ))
       )}
     </div>
   );
 }
 
+const AVATAR_TONES = ['bg-[#B8734A]', 'bg-[#4F7A8C]', 'bg-[#6B7F4E]', 'bg-[#8A5C7A]', 'bg-[#5E6B8C]'];
+
 function ClientGroup({ client, signals }: { client: Client; signals: ClientSignal[] }) {
   const { t } = useTranslation('therapist');
   const name = client.profile.nickname || t('therapistInsightsView.defaultClientName', 'Client');
+  const tone = AVATAR_TONES[(name.charCodeAt(0) || 0) % AVATAR_TONES.length];
   return (
-    <section className="rounded-2xl border bg-card" aria-label={name}>
-      <header className="px-4 py-3 border-b flex items-center justify-between gap-3">
-        <h3 className="text-sm font-semibold text-foreground">{name}</h3>
-        <Link to={`/therapist/client/${client.client_user_id}`} className="inline-flex items-center text-xs font-medium text-primary hover:underline">
-          {t('therapistInsightsView.openClient', 'Open client')}<ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+    <article className="overflow-hidden rounded-2xl border border-border bg-card" aria-label={name}>
+      <header className="flex items-center gap-3 border-b border-border px-4 py-3">
+        <span className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white', tone)} aria-hidden="true">
+          {name.charAt(0).toUpperCase()}
+        </span>
+        <h4 className="flex-1 font-sans text-base font-semibold text-foreground">{name}</h4>
+        <Link to={`/therapist/client/${client.client_user_id}`} aria-label={t('therapistInsightsView.openClientAria', 'Open client {{name}}', { name })} className="inline-flex items-center text-[13px] font-semibold text-forest hover:underline">
+          {t('therapistInsightsView.open', 'Open')}<ChevronRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </header>
-      <ul className="divide-y">
+      <ul className="divide-y divide-border">
         {signals.map((s) => <SignalRow key={s.key} signal={s} clientUserId={client.client_user_id} />)}
       </ul>
-    </section>
+    </article>
   );
 }
 
-const PRIORITY_DOT: Record<ClientSignal['priority'], string> = { high: 'bg-destructive', medium: 'bg-amber-500', low: 'bg-primary' };
+type Tone = 'attention' | 'well';
+type Filter = 'all' | Tone;
+const toneOf = (s: ClientSignal): Tone => (s.priority === 'low' ? 'well' : 'attention');
+const SIGNAL_ICON: Record<string, typeof TrendingDown> = {
+  risk: AlertTriangle, 'mood-down': TrendingDown, 'mood-up': TrendingUp, 'hard-days': CloudRain,
+  stress: Activity, quiet: Moon, overdue: Clock, done: Check,
+};
 
 function SignalRow({ signal, clientUserId }: { signal: ClientSignal; clientUserId: string }) {
   const { t } = useTranslation('therapist');
@@ -160,20 +187,32 @@ function SignalRow({ signal, clientUserId }: { signal: ClientSignal; clientUserI
     setSaved(true);
     toast({ title: t('therapistInsightsView.filedAsNote', 'Filed as a private note') });
   });
+  const Icon = SIGNAL_ICON[signal.key] ?? (toneOf(signal) === 'well' ? Check : AlertTriangle);
+  const well = toneOf(signal) === 'well';
   return (
-    <li className="px-4 py-3 flex items-start gap-3">
-      <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${PRIORITY_DOT[signal.priority]}`} aria-hidden="true" />
+    <li className="flex items-start gap-3 px-4 py-3.5">
+      <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px]',
+        well ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200'
+          : signal.priority === 'high' ? 'bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-200'
+            : 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200')} aria-hidden="true">
+        <Icon className="h-4 w-4" />
+      </span>
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-medium text-foreground">
+        <p className="text-[15px] font-semibold leading-snug text-foreground">
           {signal.title}
           {signal.priority === 'high' && <span className="sr-only"> ({t('therapistInsightsView.filters.high', 'Needs attention')})</span>}
         </p>
-        <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{signal.detail}</p>
+        <p className="mt-0.5 text-[13px] leading-snug text-muted-foreground">{signal.detail}</p>
+        <button
+          type="button"
+          onClick={save}
+          disabled={saving || saved}
+          className="mt-2 inline-flex h-8 items-center gap-1 rounded-full bg-forest/10 px-3 text-[12.5px] font-semibold text-forest disabled:opacity-60"
+        >
+          {saved ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Plus className="h-3.5 w-3.5" aria-hidden="true" />}
+          {saved ? t('therapistInsightsView.saved', 'Saved') : t('therapistInsightsView.saveAsNote', 'Save as note')}
+        </button>
       </div>
-      <Button size="sm" variant="outline" onClick={save} disabled={saving || saved} className="h-8 text-xs shrink-0">
-        <StickyNote className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
-        {saved ? t('therapistInsightsView.saved', 'Saved') : t('therapistInsightsView.applyAsNote', 'Add to notes')}
-      </Button>
     </li>
   );
 }
