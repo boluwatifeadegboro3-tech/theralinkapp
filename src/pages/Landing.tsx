@@ -3,29 +3,15 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { LazySection } from '@/components/LazySection';
-import { ConceptHero } from '@/components/landing/concept/ConceptHero';
-import { ConceptFeatures } from '@/components/landing/concept/ConceptFeatures';
-import { PhotoShowcase } from '@/components/landing/concept/PhotoShowcase';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { ClientLanding } from '@/components/landing/client/ClientLanding';
+import { TherapistLanding } from '@/components/landing/therapist/TherapistLanding';
 
-import { FeaturesGrid } from '@/components/landing/editorial/FeaturesGrid';
-import {
-  ExistingClientsSection,
-  DiscoverabilitySection,
-  TherapistHowItWorks,
-  InternationalBand,
-} from '@/components/landing/editorial/TherapistSections';
-import { TrustGovernanceSection } from '@/components/landing/editorial/TrustGovernanceSection';
 
-import { FinalCtaDark } from '@/components/landing/editorial/FinalCtaDark';
-import { OrganisationsBand } from '@/components/landing/editorial/OrganisationsBand';
 
 import { useTranslation } from 'react-i18next';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
-import { ScrollFade } from '@/components/landing/ScrollFade';
-import { GsapReveal } from '@/components/landing/GsapReveal';
 import { tapStyle, tapScaleClass } from '@/components/landing/microInteractions';
 
 const Footer = lazyWithRetry(() => import('@/components/Footer').then(m => ({ default: m.Footer })));
@@ -144,26 +130,18 @@ export default function Landing() {
       <main className="flex-1">
         {audience === 'therapist' ? (
           <>
-            <ConceptHero audience={audience} onAudienceChange={setAudience} />
-            <ConceptFeatures audience={audience} />
-            <PhotoShowcase audience={audience} />
-            <GsapReveal staggerSelector=".grid > *"><FeaturesGrid /></GsapReveal>
-            <ScrollFade><ExistingClientsSection /></ScrollFade>
-            <ScrollFade><DiscoverabilitySection /></ScrollFade>
-            <ScrollFade><TherapistHowItWorks /></ScrollFade>
-            <ScrollFade><InternationalBand /></ScrollFade>
-            <GsapReveal staggerSelector=".grid > *"><TrustGovernanceSection /></GsapReveal>
-            <GsapReveal staggerSelector=".grid > *"><OrganisationsBand /></GsapReveal>
-
-            <section id="faq" style={{ background: 'var(--ll-cream)', scrollMarginTop: '5rem' }}>
-              <LazySection minHeight={400}>
-                <Suspense fallback={<div className="h-96" aria-hidden="true" />}>
-                  <LandingFAQ audience="therapist" />
-                </Suspense>
-              </LazySection>
-            </section>
-
-            <GsapReveal><FinalCtaDark /></GsapReveal>
+            <TherapistLanding
+              onAudienceChange={setAudience}
+              faq={
+                <section id="faq" style={{ background: 'var(--ll-cream)', scrollMarginTop: '5rem' }}>
+                  <LazySection minHeight={400}>
+                    <Suspense fallback={<div className="h-96" aria-hidden="true" />}>
+                      <LandingFAQ audience="therapist" />
+                    </Suspense>
+                  </LazySection>
+                </section>
+              }
+            />
           </>
 
         ) : (

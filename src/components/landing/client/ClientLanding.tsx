@@ -36,15 +36,15 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
     { id: 'stress', img: stress, label: t('clientLanding.tileStress', 'Stress'), to: '/onboarding' },
   ];
   const features = [
-    { icon: Wind, title: t('clientLanding.f1Title', 'Help in the moment'), body: t('clientLanding.f1Body', 'Two-minute guided steps.') },
-    { icon: BookOpen, title: t('clientLanding.f2Title', 'Build skills'), body: t('clientLanding.f2Body', 'Short courses, at your pace.') },
-    { icon: TrendingUp, title: t('clientLanding.f3Title', 'See what helps'), body: t('clientLanding.f3Body', 'Your progress, in your words.') },
-    { icon: Users, title: t('clientLanding.f4Title', 'Real people'), body: t('clientLanding.f4Body', 'A therapist, only if you want one.') },
+    { icon: Wind, title: t('clientLanding.f1Title', 'Help in two minutes'), body: t('clientLanding.f1Body', 'Guided steps for the hardest moments.') },
+    { icon: BookOpen, title: t('clientLanding.f2Title', 'Skills that last'), body: t('clientLanding.f2Body', 'CBT, ACT and DBT in small pieces.') },
+    { icon: TrendingUp, title: t('clientLanding.f3Title', 'Learn what works'), body: t('clientLanding.f3Body', 'See what actually helps you.') },
+    { icon: Users, title: t('clientLanding.f4Title', 'People, when you need them'), body: t('clientLanding.f4Body', 'A therapist, only if you want one.') },
   ];
   const steps = [
-    { title: t('clientLanding.s1Title', 'Check in'), body: t('clientLanding.s1Body', 'Say how today is.') },
-    { title: t('clientLanding.s2Title', 'Do one small step'), body: t('clientLanding.s2Body', 'Made for your day.') },
-    { title: t('clientLanding.s3Title', 'Feel steadier'), body: t('clientLanding.s3Body', 'See what helps.') },
+    { title: t('clientLanding.s1Title', 'Check in'), body: t('clientLanding.s1Body', '30 seconds. No right answers.') },
+    { title: t('clientLanding.s2Title', 'Do one small step'), body: t('clientLanding.s2Body', 'Chosen for how today feels.') },
+    { title: t('clientLanding.s3Title', 'Notice the change'), body: t('clientLanding.s3Body', 'Week by week, in your own words.') },
   ];
   const privacy = [
     t('clientLanding.p1', 'Encrypted. Never used to train AI.'),
@@ -89,7 +89,7 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
               {t('clientLanding.title1', 'Mental wellbeing support,')} <span className="italic font-light text-white">{t('clientLanding.title2', 'always within reach.')}</span>
             </h1>
             <p className="mt-3 text-[16px] leading-relaxed text-white/90 md:text-[17px]">
-              {t('clientLanding.subtitle', 'Quick help for hard moments, daily tools, and real people when you want them.')}
+              {t('clientLanding.subtitle', "For the 2am spiral, the Sunday dread, and the days you can't name. Help in two minutes, and skills that stay with you.")}
             </p>
             <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
               <Link to="/onboarding" onClick={() => setIntent('client')} className="inline-flex h-[54px] items-center justify-center rounded-full bg-white px-7 text-base font-semibold text-forest hover:bg-white/90">
@@ -105,7 +105,7 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
 
       <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
         <section aria-labelledby="landing-mind" className="pt-10 md:pt-14">
-          <Heading id="landing-mind">{t('clientLanding.mind1', "What's on your")} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.mind2', 'mind?')}</span></Heading>
+          <Heading id="landing-mind">{t('clientLanding.mind1', "Whatever you're")} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.mind2', 'carrying.')}</span></Heading>
           <ul className="mt-5 grid grid-cols-2 gap-2.5 md:grid-cols-4">
             {tiles.map((tile) => (
               <li key={tile.id}>
@@ -120,7 +120,7 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
         </section>
 
         <section aria-labelledby="landing-get" className="pt-10 md:pt-14">
-          <Heading id="landing-get">{t('clientLanding.get1', 'What you')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.get2', 'get.')}</span></Heading>
+          <Heading id="landing-get">{t('clientLanding.get1', 'Built for real life,')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.get2', 'not perfect days.')}</span></Heading>
           <ul className="mt-5 grid grid-cols-2 gap-2.5 md:grid-cols-4">
             {features.map(({ icon: Icon, title, body }) => (
               <li key={title} className="rounded-[20px] border border-border/70 bg-card p-4 md:p-5">
@@ -138,7 +138,7 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
         </section>
 
         <section id="how-it-works" aria-labelledby="landing-how" className="scroll-mt-20 pt-10 md:pt-14">
-          <Heading id="landing-how">{t('clientLanding.how1', 'How it')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.how2', 'works.')}</span></Heading>
+          <Heading id="landing-how">{t('clientLanding.how1', 'Steadier in')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.how2', 'three steps.')}</span></Heading>
           <ol className="mt-5 grid gap-2.5 md:grid-cols-3">
             {steps.map((s, i) => (
               <li key={s.title} className="flex gap-3.5 rounded-[20px] border border-border/70 bg-card p-4 md:flex-col md:gap-1.5 md:p-5">
@@ -156,7 +156,7 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
       <section aria-labelledby="landing-privacy" className="mt-10 bg-[#24221e] py-9 text-[#f3efe7] md:mt-14 md:py-12">
         <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
           <h2 id="landing-privacy" className="font-display text-[30px] leading-[1.12] tracking-tight md:text-[38px]">
-            {t('clientLanding.private1', 'What you write')} <span className="italic font-light text-[#d6b378]">{t('clientLanding.private2', 'stays yours.')}</span>
+            {t('clientLanding.private1', 'Your thoughts are yours.')} <span className="italic font-light text-[#d6b378]">{t('clientLanding.private2', 'Full stop.')}</span>
           </h2>
           <ol className="mt-4 grid gap-3 text-[15px] md:grid-cols-3">
             {privacy.map((p, i) => (
@@ -170,8 +170,8 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
       <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
         <ul className="grid grid-cols-2 gap-2.5 pt-7">
           {[
-            { title: t('clientLanding.therapistsTitle', 'For therapists'), body: t('clientLanding.therapistsBody', 'Run your practice in one place.'), to: '/become-therapist' },
-            { title: t('clientLanding.orgsTitle', 'For organisations'), body: t('clientLanding.orgsBody', 'Support for staff or students.'), to: '/organisations' },
+            { title: t('clientLanding.therapistsTitle', 'For therapists'), body: t('clientLanding.therapistsBody', 'See how clients are doing between sessions.'), to: '/become-therapist' },
+            { title: t('clientLanding.orgsTitle', 'For organisations'), body: t('clientLanding.orgsBody', 'Real support for staff and students.'), to: '/organisations' },
           ].map((c) => (
             <li key={c.to}>
               <Link to={c.to} className="block h-full rounded-[20px] border border-border/70 bg-card p-4 hover:bg-muted/30 md:p-5">
@@ -184,7 +184,7 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
         </ul>
 
         <section aria-labelledby="landing-end" className="my-7 rounded-[26px] bg-forest px-5 py-7 text-center text-forest-foreground md:my-10 md:py-10">
-          <h2 id="landing-end" className="font-display text-[28px] leading-tight md:text-[34px]">{t('clientLanding.endTitle', 'Somewhere to put it down.')}</h2>
+          <h2 id="landing-end" className="font-display text-[28px] leading-tight md:text-[34px]">{t('clientLanding.endTitle', "You don't have to")} <span className="italic font-light text-white/80">{t('clientLanding.endTitle2', 'carry it alone.')}</span></h2>
           <Link to="/onboarding" onClick={() => setIntent('client')} className="mx-auto mt-4 flex h-[54px] max-w-[340px] items-center justify-center rounded-full bg-white text-base font-semibold text-forest hover:bg-white/90">
             {t('clientLanding.startFree', 'Start free')}
           </Link>
