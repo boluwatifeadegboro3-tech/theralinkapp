@@ -17,7 +17,15 @@ jobs:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+      # Lovable updates package.json and bun.lock but not package-lock.json.
+      # If the npm lock is out of step, install from package.json instead of
+      # failing every check, and flag it so the lock gets synced (npm install).
+      - name: Install
+        run: |
+          if ! npm ci; then
+            echo "::warning title=package-lock.json is out of date::npm ci failed, so CI installed from package.json. Run npm install and commit package-lock.json."
+            npm install --no-audit --no-fund
+          fi
 
       - name: Lint
         run: npm run lint
