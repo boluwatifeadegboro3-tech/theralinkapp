@@ -466,6 +466,16 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "message-ex-pause": {
+            "title": "Before you message your ex",
+            "description": "Pause the urge and write it where nothing is sent",
+            "time": "4 min"
+          },
+          "ex-on-my-mind": {
+            "title": "When they're on your mind",
+            "description": "Give the thoughts a time, then come back to today",
+            "time": "4 min"
           }
         }
       },

@@ -148,6 +148,8 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'shame-ease', component: null, externalPath: '/moments/ashamed' },
       { id: 'tearful-settle', component: null, externalPath: '/moments/tearful' },
       { id: 'heartbreak-ease', component: null, externalPath: '/moments/heartbreak' },
+      { id: 'message-ex-pause', component: null, externalPath: '/moments/message-my-ex' },
+      { id: 'ex-on-my-mind', component: null, externalPath: '/moments/thinking-about-them' },
       { id: 'jealousy-settle', component: null, externalPath: '/moments/jealous' },
       { id: 'homesick-comfort', component: null, externalPath: '/moments/homesick' },
       { id: 'exam-nerves-steady', component: null, externalPath: '/moments/exam-nerves' },
@@ -267,7 +269,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'rejection',
-    toolIds: ['rejection-reframe', 'heartbreak-ease'],
+    toolIds: ['rejection-reframe', 'heartbreak-ease', 'message-ex-pause', 'ex-on-my-mind'],
   },
 ];
 

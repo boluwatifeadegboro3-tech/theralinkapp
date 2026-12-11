@@ -73,6 +73,8 @@ const MomentDreading = lazyWithRetry(() => import("./pages/moments/extraMoments"
 const MomentPressure = lazyWithRetry(() => import("./pages/moments/pressureMoments").then((m) => ({ default: m.PressureMoment })));
 const MomentGuilty = lazyWithRetry(() => import("./pages/moments/extraMoments").then((m) => ({ default: m.GuiltyMoment })));
 const MomentWorstBestLikely = lazyWithRetry(() => import("./pages/moments/resetMoments").then((m) => ({ default: m.WorstBestLikelyMoment })));
+const MomentMessageMyEx = lazyWithRetry(() => import("./pages/moments/reliefMoments").then((m) => ({ default: m.MessageMyExMoment })));
+const MomentThinkingAboutThem = lazyWithRetry(() => import("./pages/moments/reliefMoments").then((m) => ({ default: m.ThinkingAboutThemMoment })));
 const MomentSelfDoubt = lazyWithRetry(() => import("./pages/moments/SelfDoubt"));
 const MomentSensoryOverload = lazyWithRetry(() => import("./pages/moments/SensoryOverload"));
 const QuickMomentCapture = lazyWithRetry(() => import("./pages/QuickMomentCapture"));
@@ -362,6 +364,8 @@ const router = createBrowserRouter(
         { path: "/moments/tearful", element: <MomentTearful /> },
         { path: "/moments/worst-best-likely", element: <MomentWorstBestLikely /> },
         { path: "/moments/heartbreak", element: <MomentHeartbreak /> },
+        { path: "/moments/message-my-ex", element: <MomentMessageMyEx /> },
+        { path: "/moments/thinking-about-them", element: <MomentThinkingAboutThem /> },
         { path: "/moments/jealous", element: <MomentJealous /> },
         { path: "/moments/homesick", element: <MomentHomesick /> },
         { path: "/moments/exam-nerves", element: <MomentExamNerves /> },

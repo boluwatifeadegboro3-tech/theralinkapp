@@ -74,6 +74,8 @@ export const TOOL_WHEN_TO_USE: Record<string, string> = {
   'lonely-ease': 'You feel alone or cut off from people.',
   'shame-ease': 'You feel ashamed or embarrassed and want to hide.',
   'heartbreak-ease': 'You are hurting after a break-up or a relationship ending.',
+  'message-ex-pause': 'You feel a strong pull to message or check on an ex.',
+  'ex-on-my-mind': 'An ex keeps filling your thoughts and you want to come back to today.',
   'jealousy-settle': 'Jealousy or envy has flared up and you want to respond well.',
   'homesick-comfort': 'You miss home or someone who is far away.',
   'exam-nerves-steady': 'An exam, test or interview is coming up and nerves are building.',

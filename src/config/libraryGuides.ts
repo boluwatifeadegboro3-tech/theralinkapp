@@ -72,7 +72,7 @@ export interface LibraryGuide {
 
 /** Ordered subtopics for categories that group their guides. */
 export const LIBRARY_SUBTOPICS: Partial<Record<LibraryGuideCategory, string[]>> = {
-  relationships: ['Conflict and communication', 'Closeness and distance', 'Family'],
+  relationships: ['Breakups and endings', 'Conflict and communication', 'Closeness and distance', 'Family'],
   'work-and-money': ['Work and study stress'],
   'body-image-and-eating': ['Body image', 'Food and feelings'],
   'pressure-and-overload': [
@@ -844,6 +844,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
   {
     id: 'breakup-or-divorce',
     category: 'relationships',
+    subtopic: 'Breakups and endings',
     title: 'After a breakup or divorce',
     summary: 'Why the end of a relationship can feel like grief, relief and a loss of self all at once, and what tends to actually help.',
     minutes: 6,
@@ -1311,6 +1312,71 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
     references: [
       'Verduyn, P. et al. (2015). Passive Facebook usage undermines affective well-being. Journal of Experimental Psychology: General, 144(2), 480 to 488.',
       'Hunt, M. G., Marx, R., Lipson, C. & Young, J. (2018). No more FOMO: limiting social media decreases loneliness and depression. Journal of Social and Clinical Psychology, 37(10), 751 to 768.',
+    ],
+  },
+  {
+    id: 'why-breakups-hurt',
+    category: 'relationships',
+    subtopic: 'Breakups and endings',
+    title: 'Why a breakup hurts so much',
+    summary: 'Why the end of a relationship can feel physical, and what tends to help in the first weeks.',
+    minutes: 5,
+    sections: [
+      { heading: 'It hurts in the body too', body: 'Brain imaging studies show that being rejected by someone you love activates areas linked with physical pain, craving and reward. The ache in your chest, poor sleep and loss of appetite are real effects, not overreacting.' },
+      { heading: 'Like withdrawal', body: 'A close partner becomes part of how your body regulates stress. When they are gone, the mind keeps reaching for them: checking their profile, replaying memories, wanting to talk. That pull fades with time and distance.' },
+      { heading: 'Many feelings at once', body: 'Sadness, anger, relief, guilt and hope can all show up in the same day. Even if you chose to end it, you can still grieve what you hoped the relationship would be.' },
+      { heading: 'What helps early on', body: 'Keep the basics steady: sleep, food, movement and daylight. Let a few people know what is happening. Limit what keeps the wound open, such as checking their social media. Expect waves rather than a straight line.' },
+      { heading: 'When to get more support', body: 'If after several weeks you cannot function at work or at home, feel hopeless, or have thoughts of harming yourself, talk to a doctor or therapist. If you feel unsafe, get help now.' },
+    ],
+    tryIt: { label: "Open I'm heartbroken", to: '/moments/heartbreak' },
+    talkPrompt: 'My relationship has ended and I am finding it really hard.',
+    references: [
+      'Fisher, H. E., Brown, L. L., Aron, A., Strong, G. & Mashek, D. (2010). Reward, addiction, and emotion regulation systems associated with rejection in love. Journal of Neurophysiology, 104(1), 51 to 60.',
+      'Kross, E., Berman, M. G., Mischel, W., Smith, E. E. & Wager, T. D. (2011). Social rejection shares somatosensory representations with physical pain. Proceedings of the National Academy of Sciences, 108(15), 6270 to 6275.',
+      'Sbarra, D. A. & Hazan, C. (2008). Coregulation, dysregulation, self-regulation: an integrative analysis and empirical agenda for understanding adult attachment, separation, loss, and recovery. Personality and Social Psychology Review, 12(2), 141 to 167.',
+    ],
+  },
+  {
+    id: 'wanting-to-text-your-ex',
+    category: 'relationships',
+    subtopic: 'Breakups and endings',
+    title: 'Wanting to text your ex',
+    summary: 'Why the urge to reach out is so strong, and a gentle plan for the moments it comes back.',
+    minutes: 4,
+    sections: [
+      { heading: 'Why the pull is so strong', body: 'Reaching out promises quick relief from the ache. Sometimes there is a reply, sometimes not, and that unpredictability can make the urge even stronger, much like other habits that are hard to break.' },
+      { heading: 'Urges come in waves', body: 'An urge rises, peaks and falls, often within 20 to 30 minutes, whether you act on it or not. Each time you let it pass, the next one tends to be a little weaker.' },
+      { heading: 'A plan for the moment', body: 'Pause and breathe before you type. Write the message somewhere it cannot be sent. Ask what you need most, such as comfort, company or answers, and find another way to meet it: call a friend, go outside, or open a Moment.' },
+      { heading: 'Make it easier on yourself', body: 'Mute or archive their chat and social media for now. That is not about punishing them, it is about giving yourself space to heal. If you share children or practical matters, keep contact short, kind and about the practical thing.' },
+      { heading: 'If you do send it', body: 'Be kind to yourself. One message does not undo your progress. Notice what led up to it and what you might try next time.' },
+    ],
+    tryIt: { label: 'Open I want to message my ex', to: '/moments/message-my-ex' },
+    talkPrompt: 'I keep wanting to message my ex and I do not know what to do.',
+    references: [
+      'Bowen, S. & Marlatt, A. (2009). Surfing the urge: brief mindfulness-based intervention for college student smokers. Psychology of Addictive Behaviors, 23(4), 666 to 671.',
+      'Marshall, T. C. (2012). Facebook surveillance of former romantic partners: associations with postbreakup recovery and personal growth. Cyberpsychology, Behavior, and Social Networking, 15(10), 521 to 526.',
+    ],
+  },
+  {
+    id: 'rebuilding-after-a-breakup',
+    category: 'relationships',
+    subtopic: 'Breakups and endings',
+    title: 'Rebuilding yourself after a breakup',
+    summary: 'Small, steady ways to feel more like yourself again, at your own pace.',
+    minutes: 5,
+    sections: [
+      { heading: 'Who am I without us?', body: 'After a long relationship, routines, friends and even your sense of self can be shared. Feeling a bit lost is common, and research links a clearer sense of who you are with feeling better after a breakup.' },
+      { heading: 'Notice what is still yours', body: 'Make a short list of things you enjoyed before or during the relationship that are still yours: interests, people, places, values. Pick one to reconnect with this week.' },
+      { heading: 'Make sense of it, kindly', body: 'Writing about the relationship and what you learned, without blaming yourself or them, can help you move from going over it to understanding it. Short sessions work better than hours of replaying.' },
+      { heading: 'Build new small routines', body: 'Fill the gaps the relationship left with small, regular things: a weekly call with a friend, a walk at the same time each day, a class. Routines give the week shape while feelings settle.' },
+      { heading: 'Dating again, when you are ready', body: 'There is no right timeline. You might be ready when you can think about the past relationship without it taking over your day, and when you want to meet someone rather than needing to fill a gap.' },
+    ],
+    tryIt: { label: "Open I can't stop thinking about them", to: '/moments/thinking-about-them' },
+    talkPrompt: 'I want to start feeling like myself again after my breakup.',
+    references: [
+      'Slotter, E. B., Gardner, W. L. & Finkel, E. J. (2010). Who am I without you? The influence of romantic breakup on the self-concept. Personality and Social Psychology Bulletin, 36(2), 147 to 160.',
+      'Larson, G. M. & Sbarra, D. A. (2015). Participating in research on romantic breakups promotes emotional recovery via changes in self-concept clarity. Social Psychological and Personality Science, 6(4), 399 to 406.',
+      'Lewandowski, G. W. & Bizzoco, N. M. (2007). Addition through subtraction: growth following the dissolution of a low quality relationship. The Journal of Positive Psychology, 2(1), 40 to 54.',
     ],
   },
 ];

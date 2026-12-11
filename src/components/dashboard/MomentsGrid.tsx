@@ -66,6 +66,9 @@ const MOMENTS: Moment[] = [
   { id: 'asking-for-help', icon: MessageSquare, labelKey: 'tileAskingForHelp', to: '/moments/asking-for-help', focusAffinity: ['struggling_to_cope','lonely'] },
   { id: 'life-figured-out', icon: Sprout, labelKey: 'tileLifeFiguredOut', to: '/moments/life-figured-out', focusAffinity: ['lost_about_direction','comparing_myself'] },
   { id: 'sensory-overload', icon: VolumeX, labelKey: 'tileSensoryOverload', to: '/moments/sensory-overload', focusAffinity: ['everything_too_much', 'feel_overwhelmed'] },
+  { id: 'heartbreak', icon: HeartCrack, labelKey: 'tileHeartbreak', to: '/moments/heartbreak', focusAffinity: ['breakup_or_divorce'] },
+  { id: 'message-my-ex', icon: MessageSquare, labelKey: 'tileMessageMyEx', to: '/moments/message-my-ex', focusAffinity: ['breakup_or_divorce'] },
+  { id: 'thinking-about-them', icon: Brain, labelKey: 'tileThinkingAboutThem', to: '/moments/thinking-about-them', focusAffinity: ['breakup_or_divorce'] },
 ];
 
 function orderForFocus(ids: string[]): Moment[] {
