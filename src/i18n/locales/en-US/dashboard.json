@@ -823,7 +823,14 @@
       "setLongerGoal": "Set a longer-term goal",
       "forMorning": "For this morning",
       "forAfternoon": "For this afternoon",
-      "forEvening": "For this evening"
+      "forEvening": "For this evening",
+      "nextStep": "Your next step",
+      "start": "Start",
+      "markDone": "Already done? Mark it done",
+      "helped": "Helped",
+      "noted": "Noted",
+      "doneOf": "{{done}} of {{total}} done",
+      "seeAllSteps": "See all {{count}}"
     }
   },
   "checkInFlow": {
@@ -2837,7 +2844,9 @@
     "today": "Today",
     "yourSupport": "Your support",
     "explore": "Explore",
-    "crisisTileDesc": "Immediate support"
+    "crisisTileDesc": "Immediate support",
+    "dangerLead": "In danger now?",
+    "dangerLink": "Get help now"
   },
   "supportPage": {
     "meta": {
@@ -3627,5 +3636,6 @@
   },
   "rail": {
     "quoteSteady": "Small, steady steps count. Come back whenever you need to."
-  }
+  },
+  "stepCheck.yesShort": "Yes"
 }

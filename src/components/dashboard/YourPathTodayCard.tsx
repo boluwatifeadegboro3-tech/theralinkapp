@@ -2,11 +2,11 @@ import type React from "react";
 import { BrandLoader } from '@/components/BrandLoader';
 import { orderForNow, slotsForHour } from '@/lib/timeOfDayFit';
 import { invokeFn } from "@/lib/invokeFn";
-import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check, Sunrise, Sun, CloudSun, Moon, Pencil, X, MessageCircle, UserRound, Compass, TrendingUp, Target } from 'lucide-react';
+import { ArrowRight, Check, Sunrise, Sun, CloudSun, Moon, Pencil, X, MessageCircle, UserRound, Compass, TrendingUp } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -16,7 +16,6 @@ import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { toast } from '@/hooks/use-toast';
 import { FeatureExplainer } from '@/components/layout/FeatureExplainer';
-import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 import { CarryingManagerDialog } from '@/components/dashboard/CarryingManagerDialog';
 import { DashboardCardSkeleton } from '@/components/dashboard/DashboardCardSkeleton';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -98,7 +97,9 @@ export function YourPathTodayCard() {
     <motion.section
       layout
       aria-label={t('todaysFocus.path.eyebrow')}
-      className="relative isolate overflow-hidden rounded-[28px] border border-card-border bg-card p-6 md:p-8 text-foreground shadow-[0_1px_2px_hsl(var(--foreground)/0.04),0_24px_48px_-32px_hsl(var(--forest)/0.28)]"
+      className={stage === 'path'
+        ? 'relative text-foreground'
+        : 'relative isolate overflow-hidden rounded-[28px] border border-card-border bg-card p-6 md:p-8 text-foreground shadow-[0_1px_2px_hsl(var(--foreground)/0.04),0_24px_48px_-32px_hsl(var(--forest)/0.28)]'}
     >
       {/* Calm stones photo on wider screens, faded into the card so the
           steps stay fully readable on top of it. */}
@@ -108,13 +109,13 @@ export function YourPathTodayCard() {
         width={900}
         height={684}
         loading="lazy"
-        className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden h-full w-[46%] object-cover md:block"
+        className={`pointer-events-none absolute inset-y-0 right-0 -z-10 hidden h-full w-[46%] object-cover ${stage === 'path' ? '' : 'md:block'}`}
       />
-      <div className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[46%] bg-gradient-to-r from-card via-card/80 to-card/10 md:block" aria-hidden="true" />
+      <div className={`pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[46%] bg-gradient-to-r from-card via-card/80 to-card/10 ${stage === 'path' ? '' : 'md:block'}`} aria-hidden="true" />
       {/* `layout` on this section animates its height smoothly when the
           stage below switches between the short CarryingStage and the
           much taller PathStage, instead of snapping. */}
-      <div className="relative md:max-w-[68%]">
+      <div className={stage === 'path' ? 'relative' : 'relative md:max-w-[68%]'}>
       <AnimatePresence mode="wait">
         {stage === 'life_context' && (
           <CarryingStage
@@ -562,7 +563,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       {/* Header: theme + compassionate opener */}
       <div data-tour="focus-today-head" className="flex items-start justify-between gap-3 mb-4">
         <div>
-          <h3 className="font-display text-[24px] md:text-[28px] leading-tight tracking-tight text-foreground">
+          <h3 className="font-display text-[23px] md:text-[28px] leading-tight tracking-tight text-foreground">
             {t('todaysFocus.path.titleShort', "Today's focus")}
           </h3>
         </div>
@@ -571,7 +572,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           <button
             type="button"
             onClick={() => navigate('/focus/steps')}
-            className="whitespace-nowrap text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+            className="whitespace-nowrap text-[13.5px] font-semibold text-forest hover:text-forest/80 transition-colors"
           >
             {t('todaysFocus.path.edit', 'Edit')}
           </button>
@@ -644,26 +645,6 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
 
 
-      {/* Progress */}
-      {totalActions > 0 && !safetyMode && (
-        <div className="mb-4 flex items-center gap-3">
-          <div
-            className="h-1.5 flex-1 overflow-hidden rounded-full bg-sage/15"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={totalActions}
-            aria-valuenow={doneCount}
-            aria-label={t('todaysFocus.path.progressLabel')}
-          >
-            <div
-              className="h-full origin-left rounded-full bg-forest transition-transform duration-500 ease-out motion-reduce:transition-none"
-              style={{ transform: `scaleX(${totalActions ? doneCount / totalActions : 0})` }}
-            />
-          </div>
-          <span className="shrink-0 text-xs font-medium tabular-nums text-muted-foreground">{doneCount} / {totalActions}</span>
-        </div>
-      )}
-
       {allDone && (
         <div
           className="flex items-center gap-3 rounded-xl px-3 py-3 mb-2"
@@ -716,203 +697,146 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         );
       })()}
 
-      {/* Action slots */}
-      <ul className="divide-y divide-border/50 border-t border-border/50">
-        <AnimatePresence initial={false}>
-          {actions.map((r, idx) => {
-            const done = r.status === 'completed';
-            const groupLabel =
-              showAllActions && r.concern && r.concern !== actions[idx - 1]?.concern ? r.concern : null;
-            return (
-              <Fragment key={r.id}>
-              {groupLabel && (
-                <li className="px-4 pt-3 pb-1">
-                  {r.is_goal ? (
-                    <button
-                      type="button"
-                      onClick={() => navigate('/focus/goal')}
-                      className="flex items-center gap-1 text-overline uppercase tracking-wider font-semibold underline-offset-2 hover:underline"
-                      style={{ color: FOREST }}
-                      title={groupLabel.length > 40 ? groupLabel : undefined}
-                    >
-                      <Target className="h-3 w-3 shrink-0" aria-hidden="true" />
-                      {truncateLabel(groupLabel, 40)}
-                    </button>
-                  ) : (
-                    <p
-                      className="flex items-center gap-1 text-overline uppercase tracking-wider font-semibold"
-                      style={{ color: SAGE }}
-                      title={groupLabel.length > 40 ? groupLabel : undefined}
-                    >
-                      {truncateLabel(groupLabel, 40)}
-                    </p>
-                  )}
-                </li>
-              )}
-              <motion.li
-                key={r.id}
+      {/* Action slots: the next step is a large card with one clear button;
+          the rest sit underneath as small rows. */}
+      {(() => {
+        const next = actions.find((r) => r.status !== 'completed') ?? null;
+        const openRoute = (r: (typeof actions)[number]) =>
+          r.route && !r.route.startsWith('/focus/action/') ? r.route : null;
+        const others = actions.filter((r) => r !== next);
+        return (
+          <>
+            {next && (
+              <motion.div
+                key={next.id}
                 layout
                 initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: duration.fast, ease: easeSnap }}
-                onClick={(e) => { if (done) e.stopPropagation(); }}
-                className="py-4"
+                className="rounded-[22px] bg-forest p-5 text-forest-foreground"
               >
-                <div className="flex items-start gap-3">
-                  <span
-                    className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 border transition-colors duration-300"
-                    style={{
-                      background: done ? 'hsl(var(--forest))' : 'hsl(var(--sage-pale))',
-                      borderColor: done ? 'hsl(var(--forest))' : 'hsl(var(--sage) / 0.25)',
-                      color: done ? 'hsl(var(--forest-foreground))' : 'hsl(var(--forest))',
-                    }}
-                  >
-                    {done ? <Check className="h-4 w-4" /> : <span className="font-display text-[14px] font-medium">{idx + 1}</span>}
-                  </span>
-                  <div className="flex-1 min-w-0">
-                    {(r.concern || r.duration_min) && (() => {
-                      const full = [r.concern, r.duration_min ? `${r.duration_min} min` : null].filter(Boolean).join(' · ');
-                      const short = [r.concern ? truncateLabel(r.concern, 40) : null, r.duration_min ? `${r.duration_min} min` : null].filter(Boolean).join(' · ');
-                      return r.is_goal ? (
-                        <button
-                          type="button"
-                          onClick={(e) => { e.stopPropagation(); navigate('/focus/goal'); }}
-                          className="mb-1 flex items-center gap-1 text-overline uppercase tracking-wider font-semibold underline-offset-2 hover:underline"
-                          style={{ color: FOREST }}
-                          title={short !== full ? full : undefined}
-                        >
-                          <Target className="h-3 w-3 shrink-0" aria-hidden="true" />
-                          {short}
-                        </button>
-                      ) : (
-                        <p
-                          className="mb-1 flex items-center gap-1 text-overline uppercase tracking-wider font-semibold"
-                          style={{ color: SAGE }}
-                          title={short !== full ? full : undefined}
-                        >
-                          {short}
-                        </p>
-                      );
-                    })()}
-                    <p
-                      className={`text-sm font-medium leading-snug text-foreground ${
-                        done ? 'opacity-60 line-through' : ''
-                      }`}
+                <p className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-forest-foreground/75">
+                  {[t('todaysFocus.path.nextStep', 'Your next step'), next.duration_min ? `${next.duration_min} min` : null].filter(Boolean).join(' · ')}
+                </p>
+                <p className="mt-1.5 font-display text-[23px] leading-tight">{next.title}</p>
+                {next.body && <p className="mt-1 line-clamp-2 text-[13.5px] leading-snug text-forest-foreground/80">{next.body}</p>}
+                {openRoute(next) ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        startRightNowSequence(pendingStepsForSequence);
+                        navigate(withRightNowMarker(openRoute(next)!, next.id));
+                      }}
+                      className="mt-4 flex h-12 w-full items-center justify-center rounded-full bg-white md:max-w-xs text-[15px] font-semibold text-forest transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
                     >
-                      {r.title}
-                    </p>
-                    {r.body && !done && (
-                      <p className="text-body-xs mt-1 text-foreground/75 leading-relaxed line-clamp-2">{r.body}</p>
-                    )}
+                      {t('todaysFocus.path.start', 'Start')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleComplete(next)}
+                      className="mx-auto mt-2 flex items-center gap-1 text-[13px] font-medium text-forest-foreground/80 md:mx-0 hover:text-forest-foreground"
+                    >
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" /> {t('todaysFocus.path.markDone', 'Already done? Mark it done')}
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => handleComplete(next)}
+                    className="mt-4 flex h-12 w-full items-center justify-center gap-1.5 rounded-full bg-white md:max-w-xs text-[15px] font-semibold text-forest transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
+                  >
+                    <Check className="h-4 w-4" aria-hidden="true" /> {t('todaysFocus.path.done')}
+                  </button>
+                )}
+              </motion.div>
+            )}
 
-
-
-                  </div>
-                </div>
-
-
-                {/* Action row — Done only. Skip/Save were removed to keep the focus tight. */}
-                <div className="flex items-center gap-1.5 mt-2.5 flex-wrap pl-11">
-                  {!done && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => handleComplete(r)}
-                        className="inline-flex min-h-8 items-center gap-1 rounded-full bg-forest px-3.5 py-1.5 text-xs font-medium text-forest-foreground transition-[transform,opacity] duration-200 hover:opacity-90 active:scale-95"
+            {others.length > 0 && (
+              <ul className="mt-2.5 overflow-hidden rounded-[18px] border border-card-border bg-card">
+                <AnimatePresence initial={false}>
+                  {others.map((r, i) => {
+                    const done = r.status === 'completed';
+                    return (
+                      <motion.li
+                        key={r.id}
+                        layout
+                        initial={false}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={{ duration: duration.fast, ease: easeSnap }}
+                        className={`flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 ${i ? 'border-t border-border/60' : ''}`}
                       >
-                        <Check className="h-3 w-3" /> {t('todaysFocus.path.done')}
-                      </button>
-                      {/* resolveFocusActionRoute() always returns *some* route - a
-                          real-life step with no matching feature falls back to
-                          its own generic instruction workspace (/focus/action/:id),
-                          which just repeats the text already shown above with a
-                          Done button. "Open" only makes sense when there's an
-                          actual Theralink feature behind it to open. */}
-                      {r.route && !r.route.startsWith('/focus/action/') && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            startRightNowSequence(pendingStepsForSequence);
-                            navigate(withRightNowMarker(r.route!, r.id));
-                          }}
-                          className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium border"
-                          style={{ borderColor: 'hsl(var(--sage) / 0.35)', color: SAGE, background: 'transparent' }}
+                        <span
+                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[12px] ${done ? 'border-forest bg-forest text-forest-foreground' : 'border-sage/40 text-forest'}`}
+                          aria-hidden="true"
                         >
-                          {t('todaysFocus.path.open')} <ArrowRight className="h-3 w-3" />
-                        </button>
-                      )}
-                    </>
-                  )}
-                  {done && !actionFeedback[r.id] && (
-                    <>
-                      <span className="inline-flex items-center gap-1 text-xs mr-1" style={{ color: SAGE }}>
-                        <Check className="h-3 w-3" /> {t('todaysFocus.path.completed')}
-                      </span>
-                      <span className="text-caption text-muted-foreground mr-0.5">{t('todaysFocus.path.didThatHelp')}</span>
-                      <button
-                        type="button"
-                        onClick={() => handleActionFeedback(r, 'helpful')}
-                        className="rounded-full px-2.5 py-1 text-caption font-medium border"
-                        style={{ borderColor: 'hsl(var(--sage) / 0.3)', color: SAGE, background: 'transparent' }}
-                      >
-                        {t('todaysFocus.path.yes')}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleActionFeedback(r, 'difficult')}
-                        className="rounded-full px-2.5 py-1 text-caption font-medium border"
-                        style={{ borderColor: 'hsl(var(--sage) / 0.3)', color: 'hsl(var(--muted-foreground))', background: 'transparent' }}
-                      >
-                        {t('todaysFocus.path.notReally')}
-                      </button>
-                    </>
-                  )}
-                  {done && actionFeedback[r.id] && (
-                    <span className="inline-flex items-center gap-1 text-xs" style={{ color: SAGE }}>
-                      <Check className="h-3 w-3" /> {t('todaysFocus.path.completed')}
-                      {actionFeedback[r.id] === 'helpful' && t('todaysFocus.path.helpedSuffix')}
-                      {actionFeedback[r.id] === 'difficult' && t('todaysFocus.path.notedSuffix')}
-                    </span>
-                  )}
-                </div>
-              </motion.li>
-              </Fragment>
-            );
-          })}
-        </AnimatePresence>
+                          {done ? <Check className="h-3.5 w-3.5" /> : actions.indexOf(r) + 1}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className={`block text-[14.5px] leading-snug ${done ? 'text-muted-foreground' : 'font-medium text-foreground'}`}>{r.title}</span>
+                          {!done && r.duration_min ? <span className="block text-[12px] text-muted-foreground">{r.duration_min} min</span> : null}
+                        </span>
+                        {done && !actionFeedback[r.id] && (
+                          <span className="flex items-center gap-1.5">
+                            <span className="sr-only">{t('todaysFocus.path.didThatHelp')}</span>
+                            <button type="button" onClick={() => handleActionFeedback(r, 'helpful')} className="rounded-full border border-card-border px-3 py-1 text-[12.5px] font-medium text-foreground hover:bg-muted">
+                              {t('todaysFocus.path.helped', 'Helped')}
+                            </button>
+                            <button type="button" onClick={() => handleActionFeedback(r, 'difficult')} className="rounded-full border border-card-border px-3 py-1 text-[12.5px] font-medium text-muted-foreground hover:bg-muted">
+                              {t('todaysFocus.path.notReally')}
+                            </button>
+                          </span>
+                        )}
+                        {done && actionFeedback[r.id] && (
+                          <span className="text-[12.5px] text-muted-foreground">
+                            {actionFeedback[r.id] === 'helpful' ? t('todaysFocus.path.helped', 'Helped') : t('todaysFocus.path.noted', 'Noted')}
+                          </span>
+                        )}
+                        {!done && (
+                          <button type="button" onClick={() => handleComplete(r)} className="rounded-full border border-card-border px-3 py-1 text-[12.5px] font-medium text-forest hover:bg-muted">
+                            {t('todaysFocus.path.done')}
+                          </button>
+                        )}
+                      </motion.li>
+                    );
+                  })}
+                </AnimatePresence>
+              </ul>
+            )}
 
-        {hiddenActionCount > 0 && (
-          <li>
-            <button
-              type="button"
-              onClick={() => navigate('/focus/steps')}
-              className="w-full rounded-xl px-3 py-2.5 text-body-xs font-medium"
-              style={{ background: 'hsl(var(--sage) / 0.06)', border: '1px solid hsl(var(--sage) / 0.18)', color: SAGE }}
-            >
-              View {hiddenActionCount} more steps
-            </button>
-          </li>
-        )}
+            {totalActions > 0 && !safetyMode && (
+              <div className="mt-3 flex items-center gap-1.5">
+                <span
+                  className="flex items-center gap-1"
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={totalActions}
+                  aria-valuenow={doneCount}
+                  aria-label={t('todaysFocus.path.progressLabel')}
+                >
+                  {Array.from({ length: totalActions }).map((_, i) => (
+                    <span key={i} className={`h-[5px] w-5 rounded-full ${i < doneCount ? 'bg-forest' : 'bg-border'}`} />
+                  ))}
+                </span>
+                <span className="ml-1 text-[12.5px] text-muted-foreground">
+                  {t('todaysFocus.path.doneOf', '{{done}} of {{total}} done', { done: doneCount, total: totalActions })}
+                </span>
+                {hiddenActionCount > 0 && (
+                  <button type="button" onClick={() => navigate('/focus/steps')} className="ml-auto text-[12.5px] font-semibold text-forest">
+                    {t('todaysFocus.path.seeAllSteps', 'See all {{count}}', { count: allActions.length })}
+                  </button>
+                )}
+              </div>
+            )}
 
-        {recsLoading && actions.length === 0 && (
-          <>
-            {[0, 1, 2].map((i) => (
-              <li
-                key={`sk-${i}`}
-                className="rounded-xl px-3 py-3.5 flex items-center gap-3"
-                style={{ background: 'hsl(var(--sage) / 0.05)', border: '1px solid hsl(var(--sage) / 0.10)' }}
-              >
-                <Skeleton className="h-8 w-8 rounded-full" style={{ background: 'hsl(var(--sage) / 0.14)' }} />
-                <div className="flex-1 space-y-1.5">
-                  <Skeleton className="h-3 w-1/3" style={{ background: 'hsl(var(--sage) / 0.14)' }} />
-                  <Skeleton className="h-2.5 w-2/3" style={{ background: 'hsl(var(--sage) / 0.10)' }} />
-                </div>
-              </li>
-            ))}
+            {recsLoading && actions.length === 0 && (
+              <div className="space-y-2" aria-hidden="true">
+                <Skeleton className="h-36 w-full rounded-[22px]" style={{ background: 'hsl(var(--sage) / 0.14)' }} />
+                <Skeleton className="h-12 w-full rounded-[18px]" style={{ background: 'hsl(var(--sage) / 0.10)' }} />
+              </div>
+            )}
           </>
-        )}
-      </ul>
+        );
+      })()}
 
       {/* Completion flow: Done for today → what next. Per-action feedback
           (above, on each completed row) replaces a single end-of-day rating. */}
@@ -1004,9 +928,6 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </div>
       )}
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-        <CrisisSupportLink label={t('todaysFocus.path.needUrgentHelp')} />
-      </div>
 
     </div>
   );
