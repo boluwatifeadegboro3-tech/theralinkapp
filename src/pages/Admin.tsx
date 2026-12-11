@@ -9,6 +9,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { MarketplaceTab } from '@/components/admin/MarketplaceTab';
+import { PilotAccessTab } from '@/components/admin/PilotAccessTab';
 import { AdminSectionGuide } from '@/components/admin/AdminSectionGuide';
 import { IntakePipelineCard } from '@/components/admin/IntakePipelineCard';
 import { 
@@ -388,6 +389,7 @@ export default function Admin() {
                   <span className="hidden sm:inline">{t('adminPage.tabsShort.applications')}</span>
                   <span className="sm:hidden">{t('adminPage.tabsShort.apps')}</span>
                 </TabsTrigger>
+                <TabsTrigger value="pilot" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">Pilot access</TabsTrigger>
                 <TabsTrigger value="marketplace" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
                   Listings
                 </TabsTrigger>
@@ -431,6 +433,7 @@ export default function Admin() {
             </div>
 
             <AdminSectionGuide guideKey={activeTab} />
+            <TabsContent value="pilot"><PilotAccessTab /></TabsContent>
             <TabsContent value="analytics"><AnalyticsDashboard /></TabsContent>
             <TabsContent value="funnel"><FunnelAnalyticsDashboard /></TabsContent>
             <TabsContent value="insights"><DemographicInsightsTab /></TabsContent>

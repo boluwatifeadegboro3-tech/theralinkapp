@@ -98,7 +98,9 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
             <Badge variant="default">{t('therapistSubscriptionCard.active')}</Badge>
           </div>
           <CardDescription>
-            {status.subscriptionEnd
+            {status.pilotUntil
+              ? t('therapistSubscriptionCard.pilotUntil', 'Free as part of the Theralink pilot until {{date}}. You will not be charged.', { date: new Date(status.pilotUntil).toLocaleDateString() })
+              : status.subscriptionEnd
               ? t('therapistSubscriptionCard.renews', { date: new Date(status.subscriptionEnd).toLocaleDateString() })
               : t('therapistSubscriptionCard.activeSubscription')
             }

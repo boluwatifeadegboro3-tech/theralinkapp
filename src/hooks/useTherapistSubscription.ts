@@ -15,6 +15,8 @@ interface TherapistSubscriptionStatus {
   stripeStatus: string;
   currentClientCount: number;
   subscriptionEnd: string | null;
+  /** Set while an admin-granted pilot plan is active. */
+  pilotUntil?: string | null;
 }
 
 export function useTherapistSubscription() {
@@ -65,6 +67,7 @@ export function useTherapistSubscription() {
         stripeStatus: data.stripeStatus ?? (data.subscribed ? 'active' : 'inactive'),
         currentClientCount: data.currentClientCount,
         subscriptionEnd: data.subscriptionEnd,
+        pilotUntil: data.pilotUntil ?? null,
       };
     },
   });

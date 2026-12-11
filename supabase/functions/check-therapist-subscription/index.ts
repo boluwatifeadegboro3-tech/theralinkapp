@@ -94,6 +94,17 @@ serve(async (req) => {
     const currentClientCount = clientCountData || 0;
     logStep("Current client count", { currentClientCount });
 
+    // Pilot access granted by an admin (free paid plan until a date).
+    const { data: pilotGrant } = await supabaseClient
+      .from('therapist_pilot_grants')
+      .select('tier, ends_at')
+      .eq('therapist_id', userId)
+      .gt('ends_at', new Date().toISOString())
+      .maybeSingle();
+    const pilotTier: string | null = pilotGrant?.tier ?? null;
+    const pilotUntil: string | null = pilotGrant?.ends_at ?? null;
+    if (pilotTier) logStep("Active pilot grant", { pilotTier, pilotUntil });
+
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
 
     // Prefer the customer ID already stored from a prior check — email
@@ -126,27 +137,29 @@ serve(async (req) => {
         })();
 
     if (customers.data.length === 0) {
-      logStep("No Stripe customer found, returning free tier");
-      
-      // Upsert free tier to database
+      const freeTier = pilotTier ?? 'free';
+      logStep("No Stripe customer found", { tier: freeTier });
+
       await supabaseClient
         .from('therapist_subscriptions')
         .upsert({
           therapist_id: userId,
-          tier: 'free',
-          client_limit: TIER_LIMITS.free,
+          tier: freeTier,
+          client_limit: TIER_LIMITS[freeTier],
           status: 'active',
         }, { onConflict: 'therapist_id' });
+      if (pilotTier) await supabaseClient.rpc('enforce_therapist_billing_lock', { p_therapist_id: userId });
 
       return new Response(JSON.stringify({
-        subscribed: false,
-        tier: 'free',
-        clientLimit: TIER_LIMITS.free,
-        effectiveClientLimit: TIER_LIMITS.free,
+        subscribed: !!pilotTier,
+        tier: freeTier,
+        clientLimit: TIER_LIMITS[freeTier],
+        effectiveClientLimit: TIER_LIMITS[freeTier],
         lapsed: false,
-        stripeStatus: 'inactive',
+        stripeStatus: pilotTier ? 'pilot' : 'inactive',
         currentClientCount,
-        subscriptionEnd: null,
+        subscriptionEnd: pilotUntil,
+        pilotUntil,
       }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 200,
@@ -187,7 +200,15 @@ serve(async (req) => {
       logStep("Found therapist subscription", { subscriptionId: pickedSub.id, productId, tier, stripeStatus });
     }
 
-    const subscribed = stripeStatus === 'active' || stripeStatus === 'trialing';
+    let subscribed = stripeStatus === 'active' || stripeStatus === 'trialing';
+    // A pilot grant wins unless the therapist already pays for an equal or higher plan.
+    const TIER_RANK: Record<string, number> = { free: 0, starter: 1, pro: 2, enterprise: 3 };
+    if (pilotTier && (!subscribed || (TIER_RANK[tier] ?? 0) < (TIER_RANK[pilotTier] ?? 0))) {
+      tier = pilotTier;
+      subscribed = true;
+      stripeStatus = 'pilot';
+      subscriptionEnd = pilotUntil;
+    }
     const lapsed = tier !== 'free' && !subscribed;
     const effectiveClientLimit = lapsed ? TIER_LIMITS.free : (TIER_LIMITS[tier] || TIER_LIMITS.free);
     const clientLimit = TIER_LIMITS[tier] || TIER_LIMITS.free;
@@ -220,6 +241,7 @@ serve(async (req) => {
       stripeStatus,
       currentClientCount,
       subscriptionEnd,
+      pilotUntil,
     }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 200,
