@@ -20,7 +20,7 @@ export function Footer() {
               Thera<span className="text-primary">link</span>
             </div>
             <p className="font-sans text-sm text-muted-foreground">
-              {t('footer.brandTagline', 'Support between sessions')}
+              {t('footer.brandTagline', 'Small steps for steadier days')}
             </p>
           </div>
 

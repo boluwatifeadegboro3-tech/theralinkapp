@@ -7,8 +7,8 @@ import { ConceptHero } from '@/components/landing/concept/ConceptHero';
 import { ConceptFeatures } from '@/components/landing/concept/ConceptFeatures';
 import { PhotoShowcase } from '@/components/landing/concept/PhotoShowcase';
 import { LanguageSelector } from '@/components/LanguageSelector';
+import { ClientLanding } from '@/components/landing/client/ClientLanding';
 
-import { QuoteBand } from '@/components/landing/editorial/QuoteBand';
 import { FeaturesGrid } from '@/components/landing/editorial/FeaturesGrid';
 import {
   ExistingClientsSection,
@@ -20,11 +20,7 @@ import { TrustGovernanceSection } from '@/components/landing/editorial/TrustGove
 
 import { FinalCtaDark } from '@/components/landing/editorial/FinalCtaDark';
 import { OrganisationsBand } from '@/components/landing/editorial/OrganisationsBand';
-import { WhatItIs } from '@/components/landing/editorial/client/WhatItIs';
-import { HowItWorksClient } from '@/components/landing/editorial/client/HowItWorksClient';
-import { PrivacySection } from '@/components/landing/editorial/client/PrivacySection';
 
-import { FinalCtaClient } from '@/components/landing/editorial/client/FinalCtaClient';
 import { useTranslation } from 'react-i18next';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
@@ -38,43 +34,6 @@ const LandingFAQ = lazyWithRetry(() => import('@/components/landing/LandingFAQ')
 const REFERRAL_CODE_KEY = 'theralink_referral_code';
 
 type Audience = 'therapist' | 'client';
-
-function ClientView() {
-  const { t } = useTranslation('landing');
-  return (
-    <>
-      <GsapReveal staggerSelector=".grid > *">
-        <div id="features" style={{ scrollMarginTop: '5rem' }}>
-          <WhatItIs />
-        </div>
-      </GsapReveal>
-      <GsapReveal staggerSelector=".grid > *"><HowItWorksClient /></GsapReveal>
-      <GsapReveal staggerSelector=".grid > *"><PrivacySection /></GsapReveal>
-      <GsapReveal>
-      {/* A statement of purpose, not a testimonial: there are no client
-          quotes to show yet, so this is attributed to Theralink itself. */}
-      <QuoteBand
-        text={t(
-          'quoteBandClient.text',
-          '“Somewhere to put it down, even when no one’s there to listen yet.”',
-        )}
-      />
-      </GsapReveal>
-
-      <ScrollFade>
-        <section id="faq" style={{ background: 'var(--ll-cream)', scrollMarginTop: '5rem' }}>
-          <LazySection minHeight={400}>
-            <Suspense fallback={<div className="h-96" aria-hidden="true" />}>
-              <LandingFAQ audience="client" />
-            </Suspense>
-          </LazySection>
-        </section>
-      </ScrollFade>
-
-      <GsapReveal><FinalCtaClient /></GsapReveal>
-    </>
-  );
-}
 
 export default function Landing() {
   usePageMeta(PAGE_META.landing);
@@ -183,12 +142,11 @@ export default function Landing() {
 
 
       <main className="flex-1">
-        <ConceptHero audience={audience} onAudienceChange={setAudience} />
-        <ConceptFeatures audience={audience} />
-        <PhotoShowcase audience={audience} />
-
         {audience === 'therapist' ? (
           <>
+            <ConceptHero audience={audience} onAudienceChange={setAudience} />
+            <ConceptFeatures audience={audience} />
+            <PhotoShowcase audience={audience} />
             <GsapReveal staggerSelector=".grid > *"><FeaturesGrid /></GsapReveal>
             <ScrollFade><ExistingClientsSection /></ScrollFade>
             <ScrollFade><DiscoverabilitySection /></ScrollFade>
@@ -209,10 +167,7 @@ export default function Landing() {
           </>
 
         ) : (
-          <>
-            <ClientView />
-            <GsapReveal staggerSelector=".grid > *"><OrganisationsBand /></GsapReveal>
-          </>
+          <ClientLanding onAudienceChange={setAudience} />
         )}
       </main>
 
