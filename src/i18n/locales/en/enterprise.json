@@ -27,7 +27,22 @@
     "toastCopiedDescription": "Invite code copied to clipboard.",
     "toastDeletedTitle": "Code deleted",
     "toastDeletedDescription": "The invite code has been removed.",
-    "toastDeleteFailedDescription": "Failed to delete code."
+    "toastDeleteFailedDescription": "Failed to delete code.",
+    "noLimit": "No limit",
+    "until": "Until {{date}}",
+    "copyCode": "Copy code {{code}}",
+    "deleteCode": "Delete code {{code}}",
+    "inviteLabel": "Invite",
+    "inviteTitle": "Invite people",
+    "inviteBody": "Share a code to join. {{count}} seats left.",
+    "noSeats": "No seats left. Add seats in Billing to invite more people.",
+    "createCode": "Create invite code",
+    "defaults": "Works for {{days}} days · {{uses}}",
+    "usesCount": "{{count}} uses",
+    "noLimitUses": "no limit on uses",
+    "change": "Change",
+    "codesLabel": "Invite codes",
+    "refresh": "Refresh codes"
   },
   "orgSettingsTab": {
     "adminOnly": "Only organization administrators can manage settings.",
@@ -332,7 +347,15 @@
     "roleUpdatedDesc": "Member is now {{role}}.",
     "roleAdmin": "an admin",
     "roleMember": "a regular member",
-    "updateRoleFailedDesc": "Failed to update role."
+    "updateRoleFailedDesc": "Failed to update role.",
+    "peopleLabel": "People",
+    "peopleCount_one": "{{count}} person",
+    "peopleCount_other": "{{count}} people",
+    "search": "Search by name",
+    "unnamed": "No name yet",
+    "joinedShort": "Joined {{date}}",
+    "optionsFor": "Options for {{name}}",
+    "noMatch": "No one matches that name."
   },
   "enterprisePage": {
     "enterpriseShort": "Enterprise",

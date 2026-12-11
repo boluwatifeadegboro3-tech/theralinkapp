@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { Users, Crown, MoreVertical, UserMinus, Shield } from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { MoreHorizontal, UserMinus, Shield } from 'lucide-react';
+import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -46,6 +45,11 @@ export function OrgMemberList({ members, isAdmin, organizationId, onRefresh }: O
   const { toast } = useToast();
   const [confirmRemove, setConfirmRemove] = useState<Member | null>(null);
   const [loading, setLoading] = useState(false);
+  const [query, setQuery] = useState('');
+  const q = query.trim().toLowerCase();
+  const shown = q
+    ? members.filter((m) => `${m.profile?.nickname ?? ''} ${m.profile?.email ?? ''}`.toLowerCase().includes(q))
+    : members;
 
   const handleRemoveMember = async () => {
     if (!confirmRemove) return;
@@ -124,80 +128,69 @@ export function OrgMemberList({ members, isAdmin, organizationId, onRefresh }: O
 
   return (
     <>
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Users className="h-5 w-5" />
-            {t('orgMemberList.title')}
-          </CardTitle>
-          <CardDescription>
-            {t('orgMemberList.memberCount', { count: members.length })}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-3">
-            {members.map((member) => (
-              <div
-                key={member.id}
-                className="flex items-center justify-between p-3 rounded-lg border border-border"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                    <span className="text-sm font-medium text-primary">
-                      {(member.profile?.nickname || member.profile?.email || '?')[0].toUpperCase()}
-                    </span>
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <p className="font-medium">
-                        {member.profile?.nickname || member.profile?.email || 'Unknown'}
-                      </p>
+      <section aria-labelledby="org-people" className="space-y-2">
+        <div className="flex items-baseline justify-between px-1">
+          <h2 id="org-people" className="font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t('orgMemberList.peopleLabel', 'People')}</h2>
+          <span className="text-[13px] text-muted-foreground">{t('orgMemberList.peopleCount', '{{count}} people', { count: members.length })}</span>
+        </div>
+        {members.length > 5 && (
+          <Input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t('orgMemberList.search', 'Search by name')}
+            aria-label={t('orgMemberList.search', 'Search by name')}
+            className="h-11 rounded-full bg-card px-4"
+          />
+        )}
+        {members.length === 0 ? (
+          <p className="rounded-[20px] border border-border/70 bg-card py-8 text-center text-muted-foreground">{t('orgMemberList.noMembers')}</p>
+        ) : (
+          <ul className="divide-y divide-border overflow-hidden rounded-[20px] border border-border/70 bg-card">
+            {shown.map((member) => {
+              const name = member.profile?.nickname || member.profile?.email || t('orgMemberList.unnamed', 'No name yet');
+              return (
+                <li key={member.id} className="flex items-center gap-3 px-4 py-3">
+                  <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary" aria-hidden="true">
+                    {name[0].toUpperCase()}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="flex items-center gap-1.5 truncate text-[15px] font-semibold text-foreground">
+                      {name}
                       {member.role === 'admin' && (
-                        <Badge variant="secondary" className="text-xs">
-                          <Crown className="h-3 w-3 mr-1" />
-                          {t('orgMemberList.admin')}
-                        </Badge>
+                        <span className="rounded-full bg-forest px-2 py-0.5 text-[11px] font-semibold text-forest-foreground">{t('orgMemberList.admin')}</span>
                       )}
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      {t('orgMemberList.joined', { date: format(new Date(member.joined_at), 'MMM d, yyyy') })}
                     </p>
+                    <p className="text-[12.5px] text-muted-foreground">{t('orgMemberList.joinedShort', 'Joined {{date}}', { date: format(new Date(member.joined_at), 'd MMM') })}</p>
                   </div>
-                </div>
-
-                {isAdmin && (
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon" disabled={loading}>
-                        <MoreVertical className="h-4 w-4" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem onClick={() => handleToggleAdmin(member)}>
-                        <Shield className="h-4 w-4 mr-2" />
-                        {member.role === 'admin' ? t('orgMemberList.removeAdmin') : t('orgMemberList.makeAdmin')}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        className="text-destructive"
-                        onClick={() => setConfirmRemove(member)}
-                      >
-                        <UserMinus className="h-4 w-4 mr-2" />
-                        {t('orgMemberList.removeFromOrg')}
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                )}
-              </div>
-            ))}
-
-            {members.length === 0 && (
-              <p className="text-center text-muted-foreground py-8">
-                {t('orgMemberList.noMembers')}
-              </p>
+                  {isAdmin && (
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="icon" disabled={loading} aria-label={t('orgMemberList.optionsFor', 'Options for {{name}}', { name })}>
+                          <MoreHorizontal className="h-4 w-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem onClick={() => handleToggleAdmin(member)}>
+                          <Shield className="mr-2 h-4 w-4" />
+                          {member.role === 'admin' ? t('orgMemberList.removeAdmin') : t('orgMemberList.makeAdmin')}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="text-destructive" onClick={() => setConfirmRemove(member)}>
+                          <UserMinus className="mr-2 h-4 w-4" />
+                          {t('orgMemberList.removeFromOrg')}
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  )}
+                </li>
+              );
+            })}
+            {shown.length === 0 && (
+              <li className="px-4 py-6 text-center text-sm text-muted-foreground">{t('orgMemberList.noMatch', 'No one matches that name.')}</li>
             )}
-          </div>
-        </CardContent>
-      </Card>
+          </ul>
+        )}
+      </section>
 
       <AlertDialog open={!!confirmRemove} onOpenChange={() => setConfirmRemove(null)}>
         <AlertDialogContent>

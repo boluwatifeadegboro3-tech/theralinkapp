@@ -1,10 +1,9 @@
 import { useState, useEffect } from 'react';
-import { UserPlus, Copy, Check, RefreshCw, Calendar, Trash2 } from 'lucide-react';
+import { UserPlus, Copy, Check, RefreshCw, Trash2 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { addDays } from 'date-fns';
@@ -159,144 +158,80 @@ export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: Or
     );
   }
 
-  return (
-    <div className="space-y-6">
-      {/* Create New Code */}
-      <Card className="rounded-2xl border-border/60 shadow-none">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg font-semibold tracking-tight">
-            <UserPlus className="h-5 w-5" />
-            {t('orgInviteManager.createCardTitle')}
-          </CardTitle>
-          <CardDescription>
-            {t('orgInviteManager.createCardDescription')}
-            {availableSeats > 0 && (
-              <span className="block mt-1 text-success">
-                {t('orgInviteManager.seatsAvailable', { count: availableSeats })}
-              </span>
-            )}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label>{t('orgInviteManager.maxUsesLabel')}</Label>
-              <Input
-                type="number"
-                placeholder={t('orgInviteManager.unlimitedPlaceholder')}
-                min={1}
-                value={usesLimit}
-                onChange={(e) => setUsesLimit(e.target.value ? parseInt(e.target.value) : '')}
-              />
-            </div>
-            <div className="space-y-2">
-              <Label>{t('orgInviteManager.expiresInLabel')}</Label>
-              <Input
-                type="number"
-                min={1}
-                max={365}
-                value={expiryDays}
-                onChange={(e) => setExpiryDays(parseInt(e.target.value) || 7)}
-              />
-            </div>
-          </div>
-          <Button
-            className="rounded-full w-full sm:w-auto"
-            onClick={handleCreateCode}
-            disabled={creating || availableSeats <= 0}
-          >
-            {creating ? t('orgInviteManager.creating') : t('orgInviteManager.generateBtn')}
-            <UserPlus className="h-4 w-4" />
-          </Button>
-        </CardContent>
-      </Card>
+  const live = inviteCodes.filter((c) => !isExpired(c.expires_at) && !(c.uses_remaining !== null && c.uses_remaining <= 0));
+  const old = inviteCodes.filter((c) => !live.includes(c));
+  const sectionLabel = 'px-1 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground';
 
-      {/* Existing Codes */}
-      <Card className="rounded-2xl border-border/60 shadow-none">
-        <CardHeader>
+  const codeRow = (invite: InviteCode, inactive: boolean) => (
+    <li key={invite.id} className="flex items-center gap-3 px-4 py-3">
+      <div className="min-w-0 flex-1">
+        <code className={`font-mono text-[17px] tracking-wider ${inactive ? 'text-muted-foreground line-through' : 'text-foreground'}`}>{invite.code}</code>
+        <p className="text-[12.5px] text-muted-foreground">
+          {[
+            invite.uses_remaining !== null ? t('orgInviteManager.usesLeft', { count: invite.uses_remaining }) : t('orgInviteManager.noLimit', 'No limit'),
+            invite.expires_at ? (isExpired(invite.expires_at) ? t('orgInviteManager.expiredBadge') : t('orgInviteManager.until', 'Until {{date}}', { date: format(new Date(invite.expires_at), 'd MMM') })) : null,
+          ].filter(Boolean).join(' · ')}
+        </p>
+      </div>
+      {!inactive && (
+        <Button variant="ghost" size="icon" onClick={() => handleCopyCode(invite.code)} aria-label={t('orgInviteManager.copyCode', 'Copy code {{code}}', { code: invite.code })}>
+          {copied === invite.code ? <Check className="h-4 w-4 text-success" /> : <Copy className="h-4 w-4" />}
+        </Button>
+      )}
+      <Button variant="ghost" size="icon" onClick={() => handleDeleteCode(invite.id)} className="text-muted-foreground hover:text-destructive" aria-label={t('orgInviteManager.deleteCode', 'Delete code {{code}}', { code: invite.code })}>
+        <Trash2 className="h-4 w-4" />
+      </Button>
+    </li>
+  );
+
+  return (
+    <div className="space-y-5">
+      <section aria-labelledby="org-invite-title" className="space-y-2">
+        <h2 className={sectionLabel}>{t('orgInviteManager.inviteLabel', 'Invite')}</h2>
+        <div className="rounded-[20px] border border-border/70 bg-card p-4">
+          <h3 id="org-invite-title" className="font-display text-[21px] text-foreground">{t('orgInviteManager.inviteTitle', 'Invite people')}</h3>
+          <p className="mt-1 text-[13.5px] text-muted-foreground">
+            {availableSeats > 0
+              ? t('orgInviteManager.inviteBody', 'Share a code to join. {{count}} seats left.', { count: availableSeats })
+              : t('orgInviteManager.noSeats', 'No seats left. Add seats in Billing to invite more people.')}
+          </p>
+          <Button className="mt-4 h-12 w-full gap-2 rounded-full bg-forest text-forest-foreground hover:bg-forest/90" onClick={handleCreateCode} disabled={creating || availableSeats <= 0}>
+            <UserPlus className="h-4 w-4" aria-hidden="true" />
+            {creating ? t('orgInviteManager.creating') : t('orgInviteManager.createCode', 'Create invite code')}
+          </Button>
+          <details className="group mt-2.5 text-center">
+            <summary className="cursor-pointer list-none text-[13px] text-muted-foreground">
+              {t('orgInviteManager.defaults', 'Works for {{days}} days · {{uses}}', { days: expiryDays, uses: usesLimit ? t('orgInviteManager.usesCount', '{{count}} uses', { count: usesLimit }) : t('orgInviteManager.noLimitUses', 'no limit on uses') })}
+              {' · '}<span className="font-semibold text-primary underline underline-offset-2">{t('orgInviteManager.change', 'Change')}</span>
+            </summary>
+            <div className="mt-3 grid grid-cols-2 gap-3 text-left">
+              <div className="space-y-1.5">
+                <Label htmlFor="invite-uses">{t('orgInviteManager.maxUsesLabel')}</Label>
+                <Input id="invite-uses" type="number" placeholder={t('orgInviteManager.unlimitedPlaceholder')} min={1} value={usesLimit} onChange={(e) => setUsesLimit(e.target.value ? parseInt(e.target.value) : '')} />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="invite-days">{t('orgInviteManager.expiresInLabel')}</Label>
+                <Input id="invite-days" type="number" min={1} max={365} value={expiryDays} onChange={(e) => setExpiryDays(parseInt(e.target.value) || 7)} />
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      {inviteCodes.length > 0 && (
+        <section aria-labelledby="org-codes" className="space-y-2">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-lg font-semibold tracking-tight">{t('orgInviteManager.activeCodesTitle')}</CardTitle>
-            <Button variant="ghost" size="sm" onClick={fetchInviteCodes} disabled={loading} aria-label={t('orgInviteManager.activeCodesTitle')}>
+            <h2 id="org-codes" className={sectionLabel}>{t('orgInviteManager.codesLabel', 'Invite codes')}</h2>
+            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={fetchInviteCodes} disabled={loading} aria-label={t('orgInviteManager.refresh', 'Refresh codes')}>
               <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
             </Button>
           </div>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-3">
-            {inviteCodes.map((invite) => {
-              const expired = isExpired(invite.expires_at);
-              const exhausted = invite.uses_remaining !== null && invite.uses_remaining <= 0;
-              const inactive = expired || exhausted;
-
-              return (
-                <div
-                  key={invite.id}
-                  className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border ${
-                    inactive ? 'border-border/40 bg-muted/30' : 'border-border/60 bg-card'
-                  }`}
-                >
-                  <div className="flex flex-wrap items-center gap-3">
-                    <code className={`text-base sm:text-lg font-mono tracking-wider ${inactive ? 'text-muted-foreground' : 'text-foreground'}`}>
-                      {invite.code}
-                    </code>
-                    {expired && (
-                      <Badge variant="outline" className="text-destructive border-destructive">
-                        {t('orgInviteManager.expiredBadge')}
-                      </Badge>
-                    )}
-                    {exhausted && !expired && (
-                      <Badge variant="outline" className="text-muted-foreground">
-                        {t('orgInviteManager.noUsesLeftBadge')}
-                      </Badge>
-                    )}
-                  </div>
-                  <div className="flex items-center justify-between sm:justify-end gap-4">
-                    <div className="sm:text-right text-sm text-muted-foreground">
-                      {invite.uses_remaining !== null && (
-                        <p>{t('orgInviteManager.usesLeft', { count: invite.uses_remaining })}</p>
-                      )}
-                      {invite.expires_at && (
-                        <p className="flex items-center gap-1">
-                          <Calendar className="h-3 w-3" />
-                          {format(new Date(invite.expires_at), 'MMM d')}
-                        </p>
-                      )}
-                    </div>
-                    <div className="flex gap-1">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => handleCopyCode(invite.code)}
-                        disabled={inactive}
-                      >
-                        {copied === invite.code ? (
-                          <Check className="h-4 w-4 text-success" />
-                        ) : (
-                          <Copy className="h-4 w-4" />
-                        )}
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => handleDeleteCode(invite.id)}
-                        className="text-destructive hover:text-destructive"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-
-            {inviteCodes.length === 0 && !loading && (
-              <p className="text-center text-muted-foreground py-8">
-                {t('orgInviteManager.noCodesYet')}
-              </p>
-            )}
-          </div>
-        </CardContent>
-      </Card>
+          <ul className="divide-y divide-border overflow-hidden rounded-[20px] border border-border/70 bg-card">
+            {live.map((c) => codeRow(c, false))}
+            {old.map((c) => codeRow(c, true))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }
