@@ -144,7 +144,30 @@
     "dueOn": "Due {{date}}",
     "fromName": "From {{name}}",
     "markDone": "Mark done",
-    "doneHeading": "Done"
+    "doneHeading": "Done",
+    "care": {
+      "notShared": "Not shared yet",
+      "updated": "Updated {{date}}",
+      "treatment": "Treatment plan",
+      "coping": "Coping plan",
+      "privacy": "What {{name}} can see",
+      "receipts": "Receipts",
+      "rate": "Rate {{name}}",
+      "intakeKicker": "Not filled in yet",
+      "intakeTitle": "Your intake form",
+      "intakeBody": "Helps {{name}} get to know you. About 5 minutes.",
+      "intakeStart": "Start",
+      "intakeSent": "Sent {{date}} · Edit",
+      "planGroup": "Your plan",
+      "privacyGroup": "Privacy",
+      "privacyDetail": "Entries from {{date}} onwards",
+      "privacyDetailNew": "Entries from when you connected",
+      "payGroup": "Payments and feedback",
+      "receiptCount_one": "{{count}} receipt",
+      "receiptCount_other": "{{count}} receipts",
+      "noReceipts": "None yet",
+      "rateDetail": "Your name is never shown"
+    }
   },
   "actions": {
     "save": "Save",
