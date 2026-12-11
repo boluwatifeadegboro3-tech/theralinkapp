@@ -1,147 +1,96 @@
 import { Link } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { TFunction } from 'i18next';
-import { ArrowLeft, ArrowRight, Lock, Brain, Bot, FileCheck } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { Bot, Brain, ChevronRight, EyeOff, FileCheck, Lock, ShieldCheck, Trash2, UserCheck } from 'lucide-react';
 import { usePageMeta } from '@/hooks/usePageMeta';
-
-function buildCards(t: TFunction) {
-  return [
-    {
-      icon: Lock,
-      emoji: '🔒',
-      title: t('trustCentre.cards.security.title'),
-      body: t('trustCentre.cards.security.body'),
-      cta: t('trustCentre.cards.security.cta'),
-      to: '/security-privacy',
-    },
-    {
-      icon: Brain,
-      emoji: '🧠',
-      title: t('trustCentre.cards.clinical.title'),
-      body: t('trustCentre.cards.clinical.body'),
-      cta: t('trustCentre.cards.clinical.cta'),
-      to: '/clinical-evidence',
-    },
-    {
-      icon: Bot,
-      emoji: '🤖',
-      title: t('trustCentre.cards.ai.title'),
-      body: t('trustCentre.cards.ai.body'),
-      cta: t('trustCentre.cards.ai.cta'),
-      to: '/ai-transparency',
-    },
-    {
-      icon: FileCheck,
-      emoji: '📄',
-      title: t('trustCentre.cards.compliance.title'),
-      body: t('trustCentre.cards.compliance.body'),
-      cta: t('trustCentre.cards.compliance.cta'),
-      to: '/dpia',
-    },
-  ];
-}
-
-function buildMoreLinks(t: TFunction) {
-  return [
-    { label: t('trustCentre.links.officialTheralink'), to: '/official-theralink' },
-    { label: t('trustCentre.links.securityFaq'), to: '/security-faq' },
-    { label: t('trustCentre.links.privacyPolicy'), to: '/privacy-policy' },
-    { label: t('trustCentre.links.dpa'), to: '/dpa' },
-    { label: t('trustCentre.links.incidentResponse'), to: '/security/incident-response' },
-    { label: t('trustCentre.links.safeguarding'), to: '/safeguarding' },
-    { label: t('trustCentre.links.terms'), to: '/terms' },
-  ];
-}
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import heroPhoto from '@/assets/auth-misty-river.webp';
 
 export default function Trust() {
   const { t } = useTranslation('landing');
-  usePageMeta({
-    title: t('trustCentre.meta.title'),
-    description: t('trustCentre.meta.description'),
-  });
+  usePageMeta({ title: t('trustCentre.meta.title'), description: t('trustCentre.meta.description') });
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
-  const CARDS = buildCards(t);
-  const MORE_LINKS = buildMoreLinks(t);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  const promises = [
+    { icon: Lock, label: t('trustCentre.promises.encrypted', 'Encrypted, in transit and at rest') },
+    { icon: EyeOff, label: t('trustCentre.promises.noTraining', 'Never used to train AI') },
+    { icon: UserCheck, label: t('trustCentre.promises.youChoose', 'You choose who sees it') },
+    { icon: Trash2, label: t('trustCentre.promises.delete', 'Delete it any time') },
+  ];
+  const learn = [
+    { icon: ShieldCheck, title: t('trustCentre.learn.security.title', 'Security and privacy'), body: t('trustCentre.learn.security.body', 'How your data is protected.'), to: '/security-privacy' },
+    { icon: Brain, title: t('trustCentre.learn.clinical.title', 'Clinical evidence'), body: t('trustCentre.learn.clinical.body', 'The research behind the tools.'), to: '/clinical-evidence' },
+    { icon: Bot, title: t('trustCentre.learn.ai.title', 'How AI is used'), body: t('trustCentre.learn.ai.body', 'What it does, and never does.'), to: '/ai-transparency' },
+    { icon: FileCheck, title: t('trustCentre.learn.compliance.title', 'Privacy and compliance'), body: t('trustCentre.learn.compliance.body', 'GDPR and regional detail.'), to: '/dpia' },
+  ];
+  const docs = [
+    { label: t('trustCentre.links.privacyPolicy'), to: '/privacy-policy' },
+    { label: t('trustCentre.links.terms'), to: '/terms' },
+    { label: t('trustCentre.links.securityFaq'), to: '/security-faq' },
+    { label: t('trustCentre.links.dpa'), to: '/dpa' },
+    { label: t('trustCentre.links.incidentResponse'), to: '/security/incident-response' },
+    { label: t('trustCentre.links.safeguarding'), to: '/safeguarding' },
+    { label: t('trustCentre.links.officialTheralink'), to: '/official-theralink' },
+  ];
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 py-8 max-w-4xl">
-        <div className="mb-6">
-          <Button variant="ghost" size="sm" asChild>
-            <Link to="/">
-              <ArrowLeft className="h-4 w-4 mr-1" />
-              {t('trustCentre.backToHome')}
-            </Link>
-          </Button>
-        </div>
-
-        {/* Hero */}
-        <header className="space-y-4 mb-10">
-          <h1 className="font-display text-3xl md:text-4xl font-light text-foreground">{t('trustCentre.heading')}</h1>
-          <p className="text-lg text-foreground/80 leading-relaxed">
-            {t('trustCentre.tagline')}
-          </p>
-          <p className="text-muted-foreground leading-relaxed max-w-2xl">
-            {t('trustCentre.intro')}
-          </p>
-        </header>
-
-        <div className="w-full h-px bg-card-border mb-10" />
-
-        {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {CARDS.map((c) => (
-            <Card
-              key={c.title}
-              className="transition-shadow hover:shadow-lift focus-within:shadow-md"
-            >
-              <CardContent className="p-6 flex flex-col h-full gap-3">
-                <div className="flex items-center gap-2">
-                  <c.icon aria-hidden className="h-5 w-5 text-primary" />
-                  <h2 className="text-lg font-medium text-foreground">{c.title}</h2>
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed flex-1">{c.body}</p>
-                <Button variant="outline" size="sm" asChild className="self-start mt-1">
-                  <Link to={c.to}>
-                    {c.cta}
-                    <ArrowRight className="h-4 w-4 ml-1" />
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
+      <PhotoHeader
+        image={heroPhoto}
+        back={{ label: t('trustCentre.backToHome'), fallback: '/' }}
+        kicker={t('trustCentre.kicker', 'Trust Centre')}
+        title={<>{t('trustCentre.title1', 'Your privacy,')} <span className="italic font-light">{t('trustCentre.title2', 'in plain words.')}</span></>}
+        subtitle={t('trustCentre.subtitle', 'How we keep the most personal things you share safe.')}
+      />
+      <div className="mx-auto w-full max-w-3xl px-4 pb-10 md:px-6">
+        <ul className="mt-5 grid grid-cols-2 gap-2.5 md:grid-cols-4">
+          {promises.map(({ icon: Icon, label }) => (
+            <li key={label} className="rounded-[18px] border border-border/70 bg-card p-4">
+              <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-primary/10 text-primary" aria-hidden="true"><Icon className="h-4 w-4" /></span>
+              <p className="mt-2.5 text-[14px] font-semibold leading-snug text-foreground">{label}</p>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        {/* More documentation */}
-        <section className="mt-12">
-          <h2 className="eyebrow mb-4">{t('trustCentre.moreDocs')}</h2>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            {MORE_LINKS.map((l) => (
-              <li key={l.to}>
-                <Link to={l.to} className="text-sm text-primary hover:underline">
-                  {l.label}
+        <section aria-labelledby="trust-learn" className="mt-8">
+          <h2 id="trust-learn" className="font-display text-[22px] text-foreground">{t('trustCentre.learnTitle', 'Learn more')}</h2>
+          <ul className="mt-3 overflow-hidden rounded-[18px] border border-border/70 bg-card">
+            {learn.map(({ icon: Icon, title, body, to }, i) => (
+              <li key={to} className={i ? 'border-t border-border/60' : ''}>
+                <Link to={to} className="flex items-center gap-3 px-4 py-3.5 hover:bg-muted/30">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-primary/10 text-primary" aria-hidden="true"><Icon className="h-4 w-4" /></span>
+                  <span className="flex-1">
+                    <span className="block text-[15px] font-semibold text-foreground">{title}</span>
+                    <span className="block text-[12.5px] text-muted-foreground">{body}</span>
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="text-sm text-muted-foreground mt-6">
-            {t('trustCentre.questionsPrefix')}{' '}
-            <a className="text-primary hover:underline" href="mailto:info@theralinkapp.me">
-              info@theralinkapp.me
-            </a>
-            .
-          </p>
-          <p className="text-xs text-muted-foreground mt-4">
-            {t('trustCentre.disclaimer')}
-          </p>
         </section>
+
+        <section aria-labelledby="trust-docs" className="mt-8">
+          <h2 id="trust-docs" className="font-display text-[22px] text-foreground">{t('trustCentre.docsTitle', 'Documents')}</h2>
+          <ul className="mt-3 overflow-hidden rounded-[18px] border border-border/70 bg-card">
+            {docs.map((d, i) => (
+              <li key={d.to} className={i ? 'border-t border-border/60' : ''}>
+                <Link to={d.to} className="flex items-center justify-between px-4 py-3.5 text-[14.5px] text-foreground hover:bg-muted/30">
+                  {d.label}<ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="trust-ask" className="mt-6 rounded-[20px] border border-border/70 bg-card p-5">
+          <h2 id="trust-ask" className="font-sans text-[16px] font-semibold text-foreground">{t('trustCentre.askTitle', 'Questions about your data?')}</h2>
+          <p className="mt-0.5 text-[13.5px] text-muted-foreground">{t('trustCentre.askBody', "Email us and we'll get back to you.")}</p>
+          <a href="mailto:info@theralinkapp.me" className="mt-3.5 flex h-[50px] items-center justify-center rounded-full bg-forest text-[15px] font-semibold text-forest-foreground hover:bg-forest/90">{t('trustCentre.emailUs', 'Email us')}</a>
+          <p className="mt-2 text-center text-[13px] text-muted-foreground">info@theralinkapp.me</p>
+        </section>
+
+        <p className="mt-5 text-[12px] leading-relaxed text-muted-foreground">{t('trustCentre.disclaimer')}</p>
       </div>
     </div>
   );
