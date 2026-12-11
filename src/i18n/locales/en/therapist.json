@@ -2973,13 +2973,24 @@
     "statusOpen": "Not done yet",
     "kinds": {
       "quick": "Quick note",
-      "session": "Session note"
+      "session": "Session note",
+      "sessionNotes": "Session notes",
+      "practice": "Practice"
     },
     "tabs": {
       "all": "All",
       "quick": "Quick notes",
       "session": "Session notes",
-      "homework": "Homework"
-    }
+      "homework": "Homework",
+      "notes": "Notes",
+      "sessions": "Sessions",
+      "practices": "Practices"
+    },
+    "headerSummary": "{{notes}} notes · {{practices}} practices sent",
+    "groupWeek": "This week",
+    "groupEarlier": "Earlier",
+    "practiceSent": "practice sent",
+    "statusDone": "Done",
+    "emptyShort": "Nothing saved yet. Notes and practices you send will show here."
   }
 }

@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { format } from 'date-fns';
-import { ClipboardList, NotebookPen, Search, StickyNote } from 'lucide-react';
+import { ChevronRight, ClipboardList, NotebookPen, Search, StickyNote } from 'lucide-react';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import savedPhoto from '@/assets/auth-misty-river.webp';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { BrandLoader } from '@/components/BrandLoader';
@@ -39,6 +41,12 @@ export function filterSavedItems(items: SavedItem[], filter: SavedFilter, query:
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 }
 
+const KIND_TONE: Record<SavedKind, string> = {
+  quick: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200',
+  session: 'bg-sky-50 text-sky-800 dark:bg-sky-950/40 dark:text-sky-200',
+  homework: 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200',
+};
+
 const KIND_ICON: Record<SavedKind, typeof StickyNote> = {
   quick: StickyNote,
   session: NotebookPen,
@@ -65,6 +73,7 @@ export function TherapistSavedView({
   const [filter, setFilter] = useState<SavedFilter>('all');
   const [query, setQuery] = useState('');
   const [openItem, setOpenItem] = useState<SavedItem | null>(null);
+  const [openedAt] = useState(() => Date.now());
   const { toast } = useToast();
 
   const names = useMemo(() => {
@@ -97,7 +106,7 @@ export function TherapistSavedView({
         })),
         ...(session.data ?? []).map((r) => ({
           id: `s-${r.id}`, kind: 'session' as const, clientId: r.client_id,
-          title: t('therapistSaved.kinds.session', 'Session note'), preview: (r.note_content || r.content || '').slice(0, 400), body: r.note_content || r.content || '',
+          title: t('therapistSaved.kinds.sessionNotes', 'Session notes'), preview: (r.note_content || r.content || '').slice(0, 400), body: r.note_content || r.content || '',
           details: [
             ...(r.session_type ? [{ label: t('therapistSaved.detail.sessionType', 'Session type'), value: String(r.session_type) }] : []),
             ...(r.session_date ? [{ label: t('therapistSaved.detail.sessionDate', 'Session date'), value: format(new Date(r.session_date), 'd MMM yyyy') }] : []),
@@ -130,45 +139,60 @@ export function TherapistSavedView({
   const visible = useMemo(() => filterSavedItems(items, filter, query, nameFor), [items, filter, query, nameFor]);
   const tabs: { key: SavedFilter; label: string }[] = [
     { key: 'all', label: t('therapistSaved.tabs.all', 'All') },
-    { key: 'quick', label: t('therapistSaved.tabs.quick', 'Quick notes') },
-    { key: 'session', label: t('therapistSaved.tabs.session', 'Session notes') },
-    { key: 'homework', label: t('therapistSaved.tabs.homework', 'Homework') },
+    { key: 'quick', label: t('therapistSaved.tabs.notes', 'Notes') },
+    { key: 'session', label: t('therapistSaved.tabs.sessions', 'Sessions') },
+    { key: 'homework', label: t('therapistSaved.tabs.practices', 'Practices') },
   ];
 
-  return (
-    <div className="p-4 sm:p-6 max-w-3xl mx-auto w-full">
-      <h2 className="sr-only">{t('therapistSaved.title', 'Saved')}</h2>
-      <p className="mb-4 text-sm text-muted-foreground">
-        {t('therapistSaved.subtitle', 'Everything you have saved: quick notes, session notes and homework you have sent.')}
-      </p>
+  const noteCount = items.filter((i) => i.kind !== 'homework').length;
+  const practiceCount = items.length - noteCount;
+  const weekAgo = openedAt - 7 * 24 * 60 * 60 * 1000;
+  const groups = [
+    { key: 'week', title: t('therapistSaved.groupWeek', 'This week'), items: visible.filter((i) => Date.parse(i.date) >= weekAgo) },
+    { key: 'earlier', title: t('therapistSaved.groupEarlier', 'Earlier'), items: visible.filter((i) => !(Date.parse(i.date) >= weekAgo)) },
+  ].filter((g) => g.items.length > 0);
+  const shortDate = (iso: string) => {
+    const d = Date.parse(iso);
+    if (!Number.isFinite(d)) return '';
+    return d >= weekAgo ? format(new Date(d), 'EEE') : format(new Date(d), 'd MMM');
+  };
 
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label={t('therapistSaved.filterLabel', 'Show')}>
-          {tabs.map((tab) => (
-            <button
-              key={tab.key}
-              type="button"
-              aria-pressed={filter === tab.key}
-              onClick={() => setFilter(tab.key)}
-              className={cn(
-                'h-9 rounded-full border px-3.5 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                filter === tab.key ? 'border-forest bg-forest text-forest-foreground' : 'border-border bg-card text-muted-foreground hover:text-foreground',
-              )}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-        <div className="relative sm:w-64">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-          <Input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t('therapistSaved.searchPlaceholder', 'Search by client or text')}
-            aria-label={t('therapistSaved.searchPlaceholder', 'Search by client or text')}
-            className="h-9 rounded-full pl-9"
-          />
-        </div>
+  return (
+    <div className="mx-auto w-full max-w-3xl space-y-4 px-4 pb-10 pt-4 sm:px-8">
+      <PhotoHeader
+        image={savedPhoto}
+        title={t('therapistSaved.title', 'Saved')}
+        subtitle={loading
+          ? undefined
+          : t('therapistSaved.headerSummary', '{{notes}} notes · {{practices}} practices sent', { notes: noteCount, practices: practiceCount })}
+      />
+
+      <div className="relative">
+        <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+        <Input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={t('therapistSaved.searchPlaceholder', 'Search by client or text')}
+          aria-label={t('therapistSaved.searchPlaceholder', 'Search by client or text')}
+          className="h-11 rounded-full bg-card pl-10"
+        />
+      </div>
+
+      <div className="flex gap-0.5 rounded-full bg-muted p-1" role="group" aria-label={t('therapistSaved.filterLabel', 'Show')}>
+        {tabs.map((tab) => (
+          <button
+            key={tab.key}
+            type="button"
+            aria-pressed={filter === tab.key}
+            onClick={() => setFilter(tab.key)}
+            className={cn(
+              'h-9 flex-1 rounded-full text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              filter === tab.key ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground',
+            )}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
 
       {loading ? (
@@ -181,47 +205,55 @@ export function TherapistSavedView({
           </Button>
         </div>
       ) : visible.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border bg-card/60 p-8 text-center">
-          <p className="text-sm text-muted-foreground">
-            {items.length === 0 || !query.trim()
-              ? t('therapistSaved.empty', 'Nothing saved yet. Notes and homework you save will appear here.')
-              : t('therapistSaved.noResults', 'Nothing matches your search.')}
-          </p>
-        </div>
+        <p className="rounded-2xl border border-border bg-card px-4 py-8 text-center text-sm text-muted-foreground">
+          {items.length === 0 || !query.trim()
+            ? t('therapistSaved.emptyShort', 'Nothing saved yet. Notes and practices you send will show here.')
+            : t('therapistSaved.noResults', 'Nothing matches your search.')}
+        </p>
       ) : (
-        <ul className="space-y-2.5">
-          {visible.map((item) => {
-            const Icon = KIND_ICON[item.kind];
-            const when = Number.isFinite(Date.parse(item.date)) ? format(new Date(item.date), 'd MMM yyyy') : '';
-            return (
-              <li key={item.id} className="rounded-2xl border border-border bg-card p-4 transition-colors hover:border-forest/40">
-                <div className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-muted text-forest">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                      <p className="text-sm font-medium text-foreground">{item.title}</p>
-                      <p className="text-xs text-muted-foreground">{when}</p>
-                    </div>
-                    <p className="mt-0.5 text-xs text-muted-foreground">{nameFor(item.clientId)}</p>
-                    {item.preview && <p className="mt-2 line-clamp-3 whitespace-pre-line text-sm text-foreground/80">{item.preview}</p>}
-                    <div className="mt-3 flex items-center justify-between gap-2">
-                      {item.status ? (
-                        <span className="rounded-full bg-muted px-2.5 py-0.5 text-[11px] text-muted-foreground">
-                          {item.status === 'completed' ? t('therapistSaved.statusCompleted', 'Completed') : t('therapistSaved.statusOpen', 'Not done yet')}
+        groups.map((group) => (
+          <section key={group.key} aria-labelledby={`saved-${group.key}`}>
+            <h2 id={`saved-${group.key}`} className="mb-2 mt-2 px-1 text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">{group.title}</h2>
+            <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
+              {group.items.map((item) => {
+                const Icon = KIND_ICON[item.kind];
+                return (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenItem(item)}
+                      className="flex w-full items-start gap-3 px-4 py-3.5 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                    >
+                      <span className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-xl', KIND_TONE[item.kind])}>
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-baseline justify-between gap-3">
+                          <span className="truncate text-[15px] font-semibold text-foreground">{item.title}</span>
+                          <span className="shrink-0 text-xs text-muted-foreground">{shortDate(item.date)}</span>
                         </span>
-                      ) : <span />}
-                      <Button variant="outline" size="sm" className="h-8 rounded-full px-3 text-xs" onClick={() => setOpenItem(item)}>
-                        {t('therapistSaved.open', 'Open')}
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+                        <span className="mt-0.5 block text-[12.5px] text-muted-foreground">
+                          {nameFor(item.clientId)}{item.kind === 'homework' ? ` · ${t('therapistSaved.practiceSent', 'practice sent')}` : ''}
+                        </span>
+                        {item.kind === 'homework' ? (
+                          item.status && (
+                            <span className={cn('mt-2 inline-block rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold',
+                              item.status === 'completed' ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200' : 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200')}>
+                              {item.status === 'completed' ? t('therapistSaved.statusDone', 'Done') : t('therapistSaved.statusOpen', 'Not done yet')}
+                            </span>
+                          )
+                        ) : item.preview ? (
+                          <span className="mt-1.5 line-clamp-2 block whitespace-pre-line text-[13.5px] leading-snug text-foreground/75">{item.preview}</span>
+                        ) : null}
+                      </span>
+                      <ChevronRight className="mt-2 h-5 w-5 shrink-0 text-muted-foreground/60" aria-hidden="true" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))
       )}
 
       <Sheet open={!!openItem} onOpenChange={(o) => { if (!o) setOpenItem(null); }}>
@@ -229,7 +261,7 @@ export function TherapistSavedView({
           {openItem && (() => {
             const Icon = KIND_ICON[openItem.kind];
             const when = Number.isFinite(Date.parse(openItem.date)) ? format(new Date(openItem.date), "d MMM yyyy 'at' HH:mm") : '';
-            const kindLabel = openItem.kind === 'quick' ? t('therapistSaved.kinds.quick', 'Quick note') : openItem.kind === 'session' ? t('therapistSaved.kinds.session', 'Session note') : t('therapistSaved.kinds.homework', 'Homework');
+            const kindLabel = openItem.kind === 'quick' ? t('therapistSaved.kinds.quick', 'Quick note') : openItem.kind === 'session' ? t('therapistSaved.kinds.sessionNotes', 'Session notes') : t('therapistSaved.kinds.practice', 'Practice');
             return (
               <div className="space-y-5">
                 <SheetHeader className="text-left">
