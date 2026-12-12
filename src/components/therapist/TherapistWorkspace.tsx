@@ -38,6 +38,7 @@ import { useToast } from '@/hooks/use-toast';
 import { exportWorkspacePDF } from '@/lib/exportPDF';
 import type { Client, Assignment } from './types';
 import workspacePhoto from '@/assets/therapist-workspace-hero.webp';
+import { useClientWellbeing } from '@/hooks/useClientWellbeing';
 
 interface Goal {
   id: string;
@@ -254,6 +255,7 @@ export function TherapistWorkspace({
   };
 
   const selectedClient = activeClients.find(c => c.client_user_id === selectedClientId);
+  const { data: wellbeing } = useClientWellbeing(selectedClientId || null);
 
   if (activeClients.length === 0) {
     return <WorkspaceEmptyState onNavigate={onNavigate} />;
@@ -279,18 +281,21 @@ export function TherapistWorkspace({
   const clientAssignments = allAssignments.filter((a) => a.client_id === selectedClientId);
   const practicesDone = clientAssignments.filter((a) => a.status === 'completed' || !!(a as { completed_at?: string | null }).completed_at).length;
   const latestMood = selectedClient?.lastCheckIn?.mood_int ?? null;
+  const wellbeingScore = wellbeing?.score ?? null;
   const facts: { label: string; value: string; warm?: boolean }[] = [
     { label: t('workspace.facts.next', 'Next session'), value: nextSession ? format(new Date(nextSession.scheduled_for), 'EEE HH:mm') : t('workspace.facts.noneShort', 'None') },
     { label: t('workspace.facts.last', 'Last session'), value: lastSession ? format(new Date(lastSession.scheduled_for), 'd MMM') : t('workspace.facts.noneShort', 'None') },
     { label: t('workspace.facts.practicesShort', 'Practices'), value: clientAssignments.length ? `${practicesDone} of ${clientAssignments.length}` : '0' },
-    { label: t('workspace.facts.mood', 'Latest mood'), value: latestMood != null ? `${latestMood}/10` : '—', warm: latestMood != null && latestMood <= 4 },
+    wellbeingScore != null
+      ? { label: t('workspace.facts.wellbeing', 'Wellbeing'), value: `${wellbeingScore}/100`, warm: wellbeingScore < 40 }
+      : { label: t('workspace.facts.mood', 'Latest mood'), value: latestMood != null ? `${latestMood}/10` : '—', warm: latestMood != null && latestMood <= 4 },
   ];
   const glass = 'relative flex min-h-[60px] flex-col items-center justify-center gap-1.5 rounded-2xl px-2 text-center text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60';
   const sectionHeading = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
 
 
   return (
-    <div className="space-y-6 min-w-0">
+    <div className="min-w-0 space-y-6 md:space-y-8">
       {/* Photo header: the client, private to you, and the three things a therapist does most. */}
       <section aria-labelledby="workspace-client-name" className="relative isolate -mx-5 overflow-hidden text-white md:mx-0 md:rounded-[28px]">
         <img src={workspacePhoto} alt="" width={1600} height={1000} className="absolute inset-0 -z-10 h-full w-full object-cover" />
@@ -418,7 +423,7 @@ export function TherapistWorkspace({
           animate={riseIn.animate}
           exit={reduceMotion ? undefined : riseIn.exit}
           transition={reduceMotion ? { duration: 0 } : riseIn.transition}
-          className={activeTab === 'prep' || activeTab === 'clinical' ? 'space-y-7' : 'space-y-6 [&_.rounded-2xl]:rounded-none [&_.rounded-2xl]:border-x-0 [&_.rounded-2xl]:border-t-0 [&_.rounded-2xl]:bg-transparent [&_.rounded-2xl]:px-0'}
+          className={activeTab === 'prep' || activeTab === 'clinical' || activeTab === 'plan' ? 'space-y-10 pt-2' : 'space-y-6 [&_.rounded-2xl]:rounded-none [&_.rounded-2xl]:border-x-0 [&_.rounded-2xl]:border-t-0 [&_.rounded-2xl]:bg-transparent [&_.rounded-2xl]:px-0'}
         >
       {/* Topics to talk about: both of you can add them */}
       {activeTab === 'prep' && selectedTCId && (
@@ -435,12 +440,13 @@ export function TherapistWorkspace({
           sessionPrep={prepClientId === selectedClientId ? sessionPrep : null}
           isLoading={prepClientId === selectedClientId ? prepLoading : false}
           generatedAt={prepClientId === selectedClientId ? prepGeneratedAt : null}
+          connectionId={selectedTCId || null}
         />
       )}
 
       {/* Session Notes */}
       {activeTab === 'clinical' && selectedClientId && user && (
-        <div className="space-y-7">
+        <div className="space-y-10">
           <WorkspaceClinicalContext
             key={`context-${selectedClientId}`}
             clientUserId={selectedClientId}
@@ -483,88 +489,10 @@ export function TherapistWorkspace({
         <TreatmentPlanEditor key={selectedClientId} therapistId={user.id} clientId={selectedClientId} clientName={selectedClient?.profile.nickname || 'your client'} />
       )}
       {activeTab === 'plan' && selectedClientId && (
-        <section className="min-w-0 border-b border-border pb-6">
+        <section className="min-w-0">
           <CopingPlanEditor key={`coping-${selectedClientId}`} clientUserId={selectedClientId} />
         </section>
       )}
-      {activeTab === 'plan' && (
-        <div className="flex flex-col gap-6">
-          <section className="min-w-0 border-b border-border pb-6">
-            <div className="mb-4 flex items-start gap-3">
-              <span className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                <CheckCircle2 className="h-4 w-4 text-primary" strokeWidth={1.6} />
-              </span>
-              <div className="pt-0.5">
-                <CardTitle className="text-sm">{t('workspace.milestones.title')}</CardTitle>
-              </div>
-            </div>
-            <div className="space-y-4">
-              <div className="flex gap-2">
-                <Input
-                  value={newMilestone}
-                  onChange={(e) => setNewMilestone(e.target.value)}
-                  placeholder={t('workspace.milestones.placeholder')}
-                  onKeyDown={(e) => e.key === 'Enter' && addMilestone()}
-                  className="text-sm min-w-0"
-                />
-                <Button size="sm" onClick={addMilestone} variant="outline" className="shrink-0" aria-label={t('workspace.milestones.addAria')}>
-                  <Plus className="h-4 w-4" />
-                </Button>
-              </div>
-              {workspace.milestones.length === 0 ? (
-                <p className="text-sm text-muted-foreground py-4 text-center border border-dashed border-border rounded-xl">{t('workspace.milestones.noMilestones')}</p>
-              ) : (
-                <div className="space-y-1.5">
-                  {workspace.milestones.map((m, i) => (
-                    <div key={i} className="group flex items-start gap-2 text-sm text-foreground p-2 rounded-lg hover:bg-muted/50 tactile">
-                      <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                      <span className="flex-1">{m}</span>
-                      <Button variant="ghost" size="icon"
-                        onClick={() => deleteMilestone(i)}
-                        className="h-9 w-9 text-muted-foreground hover:text-destructive transition-all shrink-0"
-                        title={t('workspace.milestones.delete')}
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </section>
-        </div>
-      )}
-
-      {/* Observations */}
-      {activeTab === 'plan' && (
-        <section className="min-w-0 border-b border-border pb-6">
-          <div className="mb-4 flex items-start gap-3">
-            <span className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-              <BookOpen className="h-4 w-4 text-primary" strokeWidth={1.6} />
-            </span>
-            <div className="space-y-0.5 pt-0.5">
-              <CardTitle className="text-sm">{t('workspace.observations.titlePrivate', 'Private notes')}</CardTitle>
-              <CardDescription className="text-xs">
-                {t('workspace.observations.descriptionShort', 'Only you can see these.')}
-              </CardDescription>
-            </div>
-          </div>
-          <div className="space-y-4">
-            <Textarea
-              value={workspace.observations}
-              onChange={(e) => setWorkspace({ ...workspace, observations: e.target.value })}
-              placeholder={t('workspace.observations.placeholder')}
-              rows={5}
-              className="text-sm resize-none"
-            />
-            <Button onClick={saveObservations} disabled={saving} size="sm">
-              {saving ? t('workspace.saving') : t('workspace.observations.saveShort', 'Save notes')}
-            </Button>
-          </div>
-        </section>
-      )}
-
-      {/* Payments for this client */}
       {activeTab === 'payments' && user && selectedClientId && (
         <section className="space-y-3">
           <h4 className={sectionHeading}>{t('workspace.sections.sessionPayments', 'Session payments')}</h4>

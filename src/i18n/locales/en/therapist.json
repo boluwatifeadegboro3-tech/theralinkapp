@@ -1272,7 +1272,9 @@
     "last7Days": "Last 7 days",
     "thisWeek": "This week",
     "spikesSub": "Mood ≤2 or Stress ≥8",
-    "topFeelings": "Top feelings:"
+    "topFeelings": "Top feelings:",
+    "lineCheckIns_one": "{{count}} check-in",
+    "lineCheckIns_other": "{{count}} check-ins"
   },
   "subscriptionStatusBanner": {
     "tierFree": "Free (Early Access)",

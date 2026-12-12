@@ -5,6 +5,8 @@ import { format, formatDistanceToNow } from '@/lib/dateFormat';
 import { Skeleton } from '@/components/ui/skeleton';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { useClientWellbeing } from '@/hooks/useClientWellbeing';
+import { bandFor100, bandLabel, bandStyle } from '@/lib/wellbeingBands';
 
 // Reuses the exact same queries ClientDetailSheet.tsx already runs for
 // this data (get_client_checkins_for_therapist /
@@ -25,13 +27,6 @@ interface CheckInRow {
   created_at: string;
 }
 
-interface AssessmentScoreRow {
-  id: string;
-  assessment_type: string;
-  total_score: number;
-  severity: string;
-  created_at: string;
-}
 
 interface RiskFlagRow {
   id: string;
@@ -50,8 +45,8 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
   const { t } = useTranslation('therapist');
   const [loading, setLoading] = useState(true);
   const [checkIns, setCheckIns] = useState<CheckInRow[]>([]);
-  const [assessments, setAssessments] = useState<AssessmentScoreRow[]>([]);
   const [riskFlags, setRiskFlags] = useState<RiskFlagRow[]>([]);
+  const { data: wellbeing } = useClientWellbeing(clientUserId);
 
   useEffect(() => {
     if (!user || !clientUserId) return;
@@ -60,18 +55,12 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
     setLoading(true);
 
     const fetchAll = async () => {
-      const [checkInsRes, assessRes, flagsRes] = await Promise.all([
+      const [checkInsRes, flagsRes] = await Promise.all([
         supabase.rpc('get_client_checkins_for_therapist', {
           p_therapist_id: user.id,
           p_client_id: clientUserId,
           p_limit: 10,
         }),
-        supabase
-          .from('clinical_assessments')
-          .select('id, assessment_type, total_score, severity, created_at')
-          .eq('user_id', clientUserId)
-          .order('created_at', { ascending: false })
-          .limit(20),
         supabase.rpc('get_client_risk_flags_for_therapist', {
           p_therapist_id: user.id,
           p_client_id: clientUserId,
@@ -79,7 +68,6 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
       ]);
       if (cancelled) return;
       setCheckIns((checkInsRes.data as CheckInRow[]) || []);
-      setAssessments((assessRes.data as AssessmentScoreRow[]) || []);
       setRiskFlags(((flagsRes.data as RiskFlagRow[]) || []).slice(0, 10));
       setLoading(false);
     };
@@ -87,18 +75,6 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
     fetchAll();
     return () => { cancelled = true; };
   }, [user, clientUserId]);
-
-  // Latest score per assessment type, newest first, with the one before it
-  // so the change since last time can be shown.
-  const latestByType: { latest: AssessmentScoreRow; previous: AssessmentScoreRow | null }[] = (() => {
-    const out = new Map<string, { latest: AssessmentScoreRow; previous: AssessmentScoreRow | null }>();
-    for (const a of assessments) {
-      const cur = out.get(a.assessment_type);
-      if (!cur) out.set(a.assessment_type, { latest: a, previous: null });
-      else if (!cur.previous) cur.previous = a;
-    }
-    return [...out.values()];
-  })();
 
   const openFlags = riskFlags.filter((f) => !f.resolved);
   const recentResolvedFlags = riskFlags.filter((f) => f.resolved).slice(0, 3);
@@ -110,17 +86,10 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
   for (const ci of checkIns.slice(0, 7)) for (const tag of ci.feeling_tags ?? []) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
   const topFeelings = [...tagCounts.entries()].sort((x, y) => y[1] - x[1]).slice(0, 2).map(([tag]) => tag.replace(/[_-]+/g, ' '));
   const latestReflection = checkIns.find((ci) => ci.reflection_text?.trim());
-  const card = 'rounded-[18px] border border-card-border bg-card px-4 py-3.5';
+  const card = 'rounded-[20px] border border-card-border bg-card px-5 py-5';
   const cardTitle = 'flex items-center justify-between gap-2 text-[14.5px] font-semibold text-foreground';
-  const assessmentName = (type: string) => {
-    const key = type.toLowerCase().replace(/_/g, '-');
-    if (key === 'phq-9') return t('workspace.clinicalContext.phq9', 'PHQ-9 · mood');
-    if (key === 'gad-7') return t('workspace.clinicalContext.gad7', 'GAD-7 · anxiety');
-    return key.toUpperCase();
-  };
-
   return (
-    <section aria-labelledby="clinical-context-title" className="space-y-2.5">
+    <section aria-labelledby="clinical-context-title" className="space-y-4">
       <h2 id="clinical-context-title" className="px-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
         {t('workspace.clinicalContext.kicker', 'Since last session · read only')}
         <span className="sr-only"> {clientName ? `(${clientName})` : ''}</span>
@@ -131,9 +100,41 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
         </div>
       ) : (
         <>
+          {/* Wellbeing: all five ratings, the same score the client sees */}
+          <div className={card}>
+            <h3 className={cardTitle}>{t('workspace.clinicalContext.wellbeingTitle', 'Wellbeing')}<span className="text-[12.5px] font-normal text-muted-foreground">{t('workspace.clinicalContext.last14', 'Last 14 days')}</span></h3>
+            {!wellbeing || wellbeing.score === null ? (
+              <p className="mt-2 text-sm text-muted-foreground">{t('workspace.clinicalContext.wellbeingNotYet', 'Shown once they have rated all five areas on three different days.')}</p>
+            ) : (
+              <>
+                <div className="mt-2 flex flex-wrap items-end gap-x-3 gap-y-1">
+                  <p className="font-display text-[34px] leading-none text-foreground">{wellbeing.score}<span className="text-[15px] text-muted-foreground">/100</span></p>
+                  <span className="mb-1 rounded-full px-2.5 py-0.5 text-[12px] font-semibold" style={bandStyle(bandFor100(wellbeing.score))}>{bandLabel(t, bandFor100(wellbeing.score))}</span>
+                  {wellbeing.change !== null && wellbeing.change !== 0 && (
+                    <span className={`mb-1 text-[12.5px] font-semibold ${wellbeing.change > 0 ? 'text-forest' : 'text-secondary'}`}>
+                      {t('workspace.clinicalContext.wellbeingChange', '{{sign}}{{n}} on last week', { sign: wellbeing.change > 0 ? '+' : '−', n: Math.abs(wellbeing.change) })}
+                    </span>
+                  )}
+                </div>
+                <ul className="mt-4 space-y-2.5">
+                  {wellbeing.dimensions.map((d) => (
+                    <li key={d.key} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 text-[13px]">
+                      <span className="text-foreground">{t(`workspace.clinicalContext.dim.${d.key}`, d.label)}</span>
+                      <span className="font-semibold text-foreground">{d.value ?? '–'}</span>
+                      <span aria-hidden="true" className="col-span-2 h-1.5 overflow-hidden rounded-full bg-muted">
+                        <span className={`block h-full rounded-full ${d.value !== null && d.value < 40 ? 'bg-secondary/60' : 'bg-sage'}`} style={{ width: `${d.value ?? 0}%` }} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-[12px] text-muted-foreground">{t('workspace.clinicalContext.wellbeingHow', 'Mood, stress, sleep, daily life and coping, each rated by them. Higher is better for every bar.')}</p>
+              </>
+            )}
+          </div>
+
           {/* Check-ins: last seven moods as small bars */}
           <div className={card}>
-            <h3 className={cardTitle}>{t('workspace.clinicalContext.checkInsTitle', 'Check-ins')}{recent.length > 0 && <span className="text-[12.5px] font-semibold text-forest">{t('workspace.clinicalContext.lastN', { count: recent.length, defaultValue: 'Last {{count}}' })}</span>}</h3>
+            <h3 className={cardTitle}>{t('workspace.clinicalContext.moodTitle', 'Mood at each check-in')}{recent.length > 0 && <span className="text-[12.5px] font-semibold text-forest">{t('workspace.clinicalContext.lastN', { count: recent.length, defaultValue: 'Last {{count}}' })}</span>}</h3>
             {recent.length === 0 ? (
               <p className="mt-2 text-sm text-muted-foreground">{t('workspace.clinicalContext.noCheckIns')}</p>
             ) : (
@@ -163,32 +164,6 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
                   </p>
                 )}
               </>
-            )}
-          </div>
-
-          {/* Questionnaires: latest score per type with the change since last time */}
-          <div className={card}>
-            <h3 className={cardTitle}>{t('workspace.clinicalContext.questionnairesTitle', 'Questionnaires')}</h3>
-            {latestByType.length === 0 ? (
-              <p className="mt-2 text-sm text-muted-foreground">{t('workspace.clinicalContext.noAssessments')}</p>
-            ) : (
-              <div className="mt-2.5 grid grid-cols-2 gap-2">
-                {latestByType.map(({ latest, previous }) => {
-                  const delta = previous ? latest.total_score - previous.total_score : null;
-                  return (
-                    <div key={latest.assessment_type} className="rounded-[14px] bg-muted/50 px-3 py-2.5">
-                      <p className="text-[12px] text-muted-foreground">{assessmentName(latest.assessment_type)}</p>
-                      <p className="font-display text-[22px] leading-tight text-foreground">{latest.total_score}</p>
-                      <p className="text-[12px] capitalize text-muted-foreground">{latest.severity.replace(/_/g, ' ')}</p>
-                      {delta != null && delta !== 0 && previous && (
-                        <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[11.5px] font-semibold ${delta > 0 ? 'bg-secondary/10 text-secondary' : 'bg-sage-pale text-forest'}`}>
-                          {t('workspace.clinicalContext.scoreChange', '{{sign}}{{n}} since {{month}}', { sign: delta > 0 ? '+' : '−', n: Math.abs(delta), month: format(new Date(previous.created_at), 'MMM') })}
-                        </span>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
             )}
           </div>
 

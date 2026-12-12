@@ -45,7 +45,7 @@ const clients: Client[] = [
 const assignments: Assignment[] = [];
 
 describe("TherapistWorkspace accessibility", () => {
-  it("has no axe violations on the Plan tab with a milestone added", async () => {
+  it("has no axe violations on the Plan tab", async () => {
     const { container } = render(
       <TherapistWorkspace
         activeClients={clients}
@@ -60,10 +60,8 @@ describe("TherapistWorkspace accessibility", () => {
         onGenerateSessionPrep={vi.fn()}
       />,
     );
-    const milestoneInput = await screen.findByPlaceholderText(/record a milestone/i);
-    fireEvent.change(milestoneInput, { target: { value: "Completed first module" } });
-    fireEvent.click(screen.getByRole("button", { name: /add milestone/i }));
-    expect(await screen.findByText("Completed first module")).toBeInTheDocument();
+    expect(await screen.findByRole("tab", { name: /plan/i, selected: true })).toBeInTheDocument();
+    expect(screen.queryByPlaceholderText(/record a milestone/i)).not.toBeInTheDocument();
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();

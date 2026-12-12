@@ -1,5 +1,5 @@
 import { CopingPlanEditor } from '@/components/coping/CopingPlanEditor';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { format, formatDistanceToNow } from '@/lib/dateFormat';
 import { useNavigate } from 'react-router-dom';
@@ -26,16 +26,7 @@ import { BillingDetailsCard } from './BillingDetailsCard';
 import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
 import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
-import { AssessmentTrendChart } from '@/components/assessments';
-import type { AssessmentType, ClinicalAssessment, SeverityLevel } from '@/hooks/useClinicalAssessments';
 
-interface AssessmentScore {
-  id: string;
-  assessment_type: string;
-  total_score: number;
-  severity: string;
-  created_at: string;
-}
 
 interface CheckIn {
   id: string;
@@ -104,7 +95,6 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
   const [notes, setNotes] = useState<SessionNote[]>([]);
   const [nextSession, setNextSession] = useState<VideoSession | null>(null);
   const [riskFlags, setRiskFlags] = useState<RiskFlag[]>([]);
-  const [assessmentScores, setAssessmentScores] = useState<AssessmentScore[]>([]);
   const [intakeForm, setIntakeForm] = useState<IntakeForm | null>(null);
   const [loading, setLoading] = useState(true);
   const [proposeOpen, setProposeOpen] = useState(false);
@@ -121,7 +111,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
 
     const fetchAll = async () => {
       try {
-      const [checkInsRes, assignmentsRes, allAssignmentsRes, notesRes, sessionsRes, flagsRes, assessRes, intakeRes] = await Promise.all([
+      const [checkInsRes, assignmentsRes, allAssignmentsRes, notesRes, sessionsRes, flagsRes, intakeRes] = await Promise.all([
         supabase.rpc('get_client_checkins_for_therapist', {
           p_therapist_id: user.id,
           p_client_id: client.client_user_id,
@@ -159,12 +149,6 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
           p_therapist_id: user.id,
           p_client_id: client.client_user_id,
         }),
-        supabase
-          .from('clinical_assessments')
-          .select('id, assessment_type, total_score, severity, created_at')
-          .eq('user_id', client.client_user_id)
-          .order('created_at', { ascending: false })
-          .limit(20),
         (supabase as any)
           .from('client_intake_forms')
           .select('presenting_concerns, relevant_history, current_medications, safety_considerations, goals_for_therapy, submitted_at, client_age')
@@ -183,7 +167,6 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
       })));
       setNextSession(sessionsRes.data?.[0] || null);
       setRiskFlags(((flagsRes.data as any[]) || []).filter((f: any) => !f.resolved));
-      setAssessmentScores((assessRes.data as AssessmentScore[]) || []);
       setIntakeForm((intakeRes.data as IntakeForm | null) ?? null);
       } catch (err) {
         console.error('ClientDetailSheet fetchAll failed', err);
@@ -196,26 +179,6 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
     fetchAll();
   }, [open, user, client]);
 
-  // Reuse the same trend-chart component the client's own assessment pages use, so a
-  // therapist sees real score history (not just the latest result) for any assessment
-  // type the client has retaken.
-  const { chartAssessments, trendTypes } = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const s of assessmentScores) counts.set(s.assessment_type, (counts.get(s.assessment_type) || 0) + 1);
-    const types = Array.from(counts.entries())
-      .filter(([, count]) => count >= 2)
-      .map(([type]) => type as AssessmentType);
-    const assessments: ClinicalAssessment[] = assessmentScores.map((s) => ({
-      id: s.id,
-      user_id: client.client_user_id,
-      assessment_type: s.assessment_type as AssessmentType,
-      total_score: s.total_score,
-      severity: s.severity as SeverityLevel,
-      responses: [],
-      created_at: s.created_at,
-    }));
-    return { chartAssessments: assessments, trendTypes: types };
-  }, [assessmentScores, client.client_user_id]);
 
   const handleMarkReviewed = async (flagId: string) => {
     setMarkingFlagId(flagId);
@@ -617,60 +580,6 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
               {/* Pattern Detection */}
               <ClientPatternDetection checkIns={checkIns} clientName={clientName} />
 
-              {/* Assessment History */}
-              {assessmentScores.length > 0 && (
-                <Card>
-                  <CardHeader className="pb-2 pt-4 px-4">
-                    <CardTitle className="text-sm flex items-center gap-2">
-                      <BarChart3 className="h-4 w-4 text-primary" />
-                      {t('clientDetail.assessmentHistory')}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="px-4 pb-4">
-                    <div className="space-y-2">
-                      {(() => {
-                        // Show latest score per assessment type
-                        const seen = new Set<string>();
-                        const latest: AssessmentScore[] = [];
-                        for (const s of assessmentScores) {
-                          if (!seen.has(s.assessment_type)) {
-                            seen.add(s.assessment_type);
-                            latest.push(s);
-                          }
-                        }
-                        return latest.map(score => (
-                          <div key={score.assessment_type} className="flex items-center justify-between py-1.5 border-b border-border last:border-0">
-                            <div>
-                              <span className="text-sm font-medium uppercase">{score.assessment_type.replace(/_/g, '-')}</span>
-                              <p className="text-xs text-muted-foreground">
-                                {format(new Date(score.created_at), 'MMM d, yyyy')}
-                              </p>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <span className="text-lg font-bold text-foreground">{score.total_score}</span>
-                              <Badge
-                                variant={score.severity === 'severe' || score.severity === 'extremely_severe' ? 'destructive' : 'secondary'}
-                                className="text-[10px]"
-                              >
-                                {score.severity.replace(/_/g, ' ')}
-                              </Badge>
-                            </div>
-                          </div>
-                        ));
-                      })()}
-                    </div>
-                  </CardContent>
-                </Card>
-              )}
-
-              {/* Longitudinal trend charts — only for assessment types the client has retaken */}
-              {trendTypes.length > 0 && (
-                <div className="space-y-3">
-                  {trendTypes.map((type) => (
-                    <AssessmentTrendChart key={type} assessments={chartAssessments} type={type} />
-                  ))}
-                </div>
-              )}
             </div>
           </ScrollArea>
         </SheetContent>

@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { FileText } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -55,36 +54,35 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
   };
 
   return (
-    <section className="min-w-0 border-b border-border pb-6" aria-labelledby="treatment-plan-heading">
-      <div className="mb-4 flex items-start gap-3">
-        <span className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><FileText className="h-4 w-4 text-primary" aria-hidden="true" /></span>
-        <div className="pt-0.5">
-          <h4 id="treatment-plan-heading" className="text-sm font-semibold text-foreground">Treatment plan</h4>
-          <p className="text-xs text-muted-foreground">{clientName} only sees it when you share it.</p>
-        </div>
+    <section className="min-w-0 space-y-2.5" aria-labelledby="treatment-plan-heading">
+      <div className="px-1">
+        <h2 id="treatment-plan-heading" className="font-display text-[23px] leading-tight text-foreground">Treatment <span className="italic font-light text-sage">plan</span></h2>
+        <p className="mt-0.5 text-[13.5px] text-muted-foreground">{clientName} only sees it when you share it.</p>
       </div>
       {loading ? <BrandLoader /> : (
-        <div className="space-y-4">
+        <div className="space-y-5 rounded-[20px] border border-card-border bg-card p-5">
           {/* Goals are tracked in the list below; the old free-text goals box only shows if it already holds text. */}
           {FIELDS.filter((f) => f.key !== 'goals' || plan.goals.trim()).map((f) => (
             <div key={f.key} className="space-y-1.5">
-              <Label htmlFor={`tp-${f.key}`}>{f.label}</Label>
-              <Textarea id={`tp-${f.key}`} rows={3} maxLength={4000} value={plan[f.key]} placeholder={f.placeholder}
-                onChange={(e) => setPlan({ ...plan, [f.key]: e.target.value })} className="text-sm resize-none" />
+              <Label htmlFor={`tp-${f.key}`} className="text-[13.5px] font-semibold">{f.label}</Label>
+              <Textarea id={`tp-${f.key}`} rows={2} maxLength={4000} value={plan[f.key]} placeholder={f.placeholder}
+                onChange={(e) => setPlan({ ...plan, [f.key]: e.target.value })} className="min-h-[64px] resize-y rounded-[14px] text-[14px] leading-relaxed" />
             </div>
           ))}
-          <div className="border-t border-border pt-4">
+          <div className="border-t border-border pt-5">
             <PlanGoals therapistId={therapistId} clientId={clientId} />
           </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="tp-review">Next review</Label>
-            <Input id="tp-review" type="date" value={plan.review_date} onChange={(e) => setPlan({ ...plan, review_date: e.target.value })} className="h-9 w-44" />
+          <div className="grid gap-3 border-t border-border pt-5 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="tp-review" className="text-[13.5px] font-semibold">Next review</Label>
+              <Input id="tp-review" type="date" value={plan.review_date} onChange={(e) => setPlan({ ...plan, review_date: e.target.value })} className="h-11 rounded-[14px]" />
+            </div>
+            <div className="flex items-center justify-between gap-3 self-end rounded-[14px] border border-border px-4 py-2.5">
+              <Label htmlFor="tp-share" className="text-[14px]">Share with {clientName}</Label>
+              <Switch id="tp-share" checked={plan.shared_with_client} onCheckedChange={(v) => setPlan({ ...plan, shared_with_client: v })} />
+            </div>
           </div>
-          <div className="flex items-center justify-between gap-3 rounded-lg border border-border p-3">
-            <Label htmlFor="tp-share" className="text-sm">Share with {clientName}</Label>
-            <Switch id="tp-share" checked={plan.shared_with_client} onCheckedChange={(v) => setPlan({ ...plan, shared_with_client: v })} />
-          </div>
-          <Button size="sm" onClick={save} disabled={saving}>{saving ? 'Saving…' : 'Save plan'}</Button>
+          <Button onClick={save} disabled={saving} className="h-[46px] w-full rounded-full text-[14.5px] font-semibold sm:w-auto sm:px-8">{saving ? 'Saving…' : 'Save plan'}</Button>
         </div>
       )}
     </section>
