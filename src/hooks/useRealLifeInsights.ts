@@ -26,6 +26,9 @@ export function useRealLifeInsights() {
         if (status === 402 || status === 429) throw new Error('insights_paused');
         return null;
       }
+      // The function answers normally when the AI balance has run out; the
+      // reason tells Progress to show its "paused" note instead of an error.
+      if (data?.reason === 'credits') throw new Error('insights_paused');
       return (data?.insights as RealLifeInsights | null) ?? null;
     },
   });

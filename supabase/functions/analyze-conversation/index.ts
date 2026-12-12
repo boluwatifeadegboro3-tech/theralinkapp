@@ -154,7 +154,12 @@ Be conservative with shouldEscalate - only true for genuine crisis indicators.`;
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
-      throw new Error(`AI gateway error: ${response.status}`);
+      // Background analysis: the chat simply skips it when the AI service
+      // is unavailable (the browser ignores any reply carrying "error").
+      console.error("Analyze conversation gateway error:", response.status);
+      return new Response(JSON.stringify({ error: "analysis_unavailable" }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
     const data = await response.json();

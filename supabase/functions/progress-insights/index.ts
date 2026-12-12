@@ -271,7 +271,7 @@ Rules:
   if (!res.ok || !res.body) {
     const status = res.status;
     console.error("[progress-insights] gateway", status, await res.text().catch(() => ""));
-    return json({ insights: cached?.payload ?? null, reason: status === 402 ? "credits" : status === 429 ? "rate_limited" : "ai_error" }, status === 402 || status === 403 ? status : 200);
+    return json({ insights: cached?.payload ?? null, reason: status === 402 ? "credits" : status === 429 ? "rate_limited" : "ai_error" }, status === 403 ? status : 200);
   }
 
   let text = "";

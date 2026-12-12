@@ -464,9 +464,11 @@ Support style: ${supportPreference}. Reference what they've shared before natura
         );
       }
       if (response.status === 402) {
+        // Out of AI balance is an expected state: answer normally with no
+        // reply so the screen shows its own written fallback, not an error.
         return new Response(
-          JSON.stringify({ error: 'Service temporarily unavailable.' }),
-          { status: 402, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          JSON.stringify({ response: null, unavailable: 'balance' }),
+          { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
         );
       }
       

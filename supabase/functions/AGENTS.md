@@ -5,3 +5,5 @@
 
 - Checkout return addresses for browser-supplied origins use an exact allowlist (`create-thera-plus-checkout/return-origin.ts`), never a domain wildcard, so redirects cannot land on another app.
 - Moderator access checks use `is_active_moderator` (role plus not suspended/banned), never `has_role(..., 'moderator')` alone; circle waitlists advance by database trigger when a seat frees up.
+
+- An AI service that is out of balance or busy is an expected state: functions called automatically (narration, spiral opening, progress insights, memory extraction, chat analysis) answer 200 with no content and a reason, so screens use their written fallback and no error surfaces.

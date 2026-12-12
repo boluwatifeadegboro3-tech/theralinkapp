@@ -148,7 +148,9 @@ Return ONLY JSON: { "facts": [ { "kind": "...", "scope": "...", "subject": "..."
     if (!aiRes.ok) {
       const errText = await aiRes.text();
       console.error("AI gateway error", aiRes.status, errText);
-      return json({ error: "extract failed", status: aiRes.status }, 502);
+      // Background helper: an unavailable AI service just means nothing is
+      // extracted this time, never an error on the person's screen.
+      return json({ upserted: 0, skipped: "ai_unavailable" });
     }
 
     const aiJson = await aiRes.json();
