@@ -1,4 +1,3 @@
-import { Eye } from 'lucide-react';
 import { SplashScreen } from '@/components/SplashScreen';
 import { channelId } from '@/lib/realtime';
 import { useEffect, useState, useCallback, useRef, useMemo } from 'react';
@@ -1061,23 +1060,6 @@ export default function Therapist() {
         return (
           <div>
             <PageContainer size="console" className="pt-4 space-y-3">
-              {user && (
-                <a
-                  href={`/therapists/${user.id}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full flex items-center justify-between gap-3 rounded-xl border border-forest/30 bg-forest/5 hover:bg-forest/10 transition-colors px-4 py-3 text-left"
-                >
-                  <span className="flex items-center gap-3">
-                    <Eye className="h-4 w-4 text-forest shrink-0" aria-hidden="true" />
-                    <span>
-                      <span className="block text-sm font-semibold text-foreground">{t('console.previewAsClient.title', 'Preview as client')}</span>
-                      <span className="block text-xs text-muted-foreground mt-0.5">{t('console.previewAsClient.description', 'See your profile exactly as clients see it.')}</span>
-                    </span>
-                  </span>
-                  <span className="text-xs text-forest font-medium shrink-0">{t('console.previewAsClient.cta', 'Open')} ↗<span className="sr-only"> {t('console.previewAsClient.newTab', '(opens in a new tab)')}</span></span>
-                </a>
-              )}
               <button
                 type="button"
                 onClick={() => goToView('admin')}
