@@ -34,6 +34,12 @@ import AskingForHelpImg from '@/assets/moments/asking-for-help.webp';
 import LifeFiguredOutImg from '@/assets/moments/life-figured-out.webp';
 
 
+import homeCupImg from '@/assets/circle-everyday.webp';
+import calmLakeImg from '@/assets/auth-forest-lake.webp';
+import sunriseHillsImg from '@/assets/circle-hills.webp';
+import mistForestImg from '@/assets/landing-forest.webp';
+import valleyRiverImg from '@/assets/home-valley.webp';
+
 /** One calm photo per Right Now moment, keyed by its /moments/<slug> path. */
 export const MOMENT_IMAGES: Record<string, string> = {
   spiralling: stones,
@@ -73,6 +79,11 @@ export const MOMENT_IMAGES: Record<string, string> = {
   heartbreak: lowMood,
   'message-my-ex': stones,
   'thinking-about-them': overthinking,
+  homesick: homeCupImg,
+  'after-argument': calmLakeImg,
+  'worst-best-likely': sunriseHillsImg,
+  jealous: mistForestImg,
+  'exam-nerves': valleyRiverImg,
 };
 
 /** Photo for a moment path such as "/moments/anger" (or undefined). */
