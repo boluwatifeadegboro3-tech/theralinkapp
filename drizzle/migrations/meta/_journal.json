@@ -540,6 +540,13 @@
       "when": 1796982636830,
       "tag": "0076_admin_clients_book_without_payment",
       "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1797041950710,
+      "tag": "0077_selected_security_fixes_dec12",
+      "breakpoints": true
     }
   ]
 }

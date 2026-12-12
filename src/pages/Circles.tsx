@@ -283,9 +283,6 @@ export default function Circles() {
   const handleLeaveCircle = async (circleId: string) => {
     if (!user) return;
 
-    const membership = memberships.find(m => m.circle_id === circleId);
-    const wasActive = membership?.status === 'active';
-
     setLoading(true);
     try {
       const { error } = await supabase
@@ -296,9 +293,8 @@ export default function Circles() {
 
       if (error) throw error;
 
-      if (wasActive) {
-        await triggerWaitlistInvite(circleId);
-      }
+      // The next person on the waitlist is invited by the database when a
+      // seat frees up; members cannot trigger invitations themselves.
 
       await fetchData();
       
@@ -315,15 +311,6 @@ export default function Circles() {
     } finally {
       setLoading(false);
     }
-  };
-
-  const triggerWaitlistInvite = async (circleId: string) => {
-    // advance_circle_waitlist is a SECURITY DEFINER RPC: the INSERT policy
-    // on circle_waitlist_invites is admin/moderator-only, so a regular
-    // member who just left or declined can't create the next invite
-    // directly — the RPC does the capacity check and the write for them.
-    const { error } = await (supabase.rpc as any)('advance_circle_waitlist', { p_circle_id: circleId });
-    if (error) console.error('Failed to advance circle waitlist:', error);
   };
 
   const handleAcceptInvite = async () => {
@@ -389,7 +376,6 @@ export default function Circles() {
         .eq('circle_id', pendingInvite.circle_id)
         .eq('user_id', user.id);
 
-      await triggerWaitlistInvite(pendingInvite.circle_id);
 
       await fetchData();
       

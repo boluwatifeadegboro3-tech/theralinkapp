@@ -8179,6 +8179,10 @@ export type Database = {
       }
     }
     Functions: {
+      _advance_circle_waitlist: {
+        Args: { p_circle_id: string }
+        Returns: undefined
+      }
       _connect_client_invite: {
         Args: { _inv_id: string; _uid: string }
         Returns: string
@@ -8947,6 +8951,10 @@ export type Database = {
         }[]
       }
       seed_demo_client: { Args: { p_therapist_id: string }; Returns: string }
+      session_meets_two_step: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       set_own_discoverability: {
         Args: { _discoverable: boolean }
         Returns: boolean

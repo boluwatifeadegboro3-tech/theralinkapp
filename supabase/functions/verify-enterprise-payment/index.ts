@@ -1,5 +1,4 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import { verifyJwt } from "../_shared/auth.ts";
 import { checkRateLimit } from "../_shared/rate-limit.ts";
@@ -13,14 +12,6 @@ const logStep = (step: string, details?: Record<string, unknown>) => {
   const detailsStr = details ? ` - ${JSON.stringify(details)}` : '';
   console.log(`[VERIFY-ENTERPRISE-PAYMENT] ${step}${detailsStr}`);
 };
-
-// Stripe's Basil API version (2025-03-31+) removed current_period_end/start
-// from the top-level Subscription object - it now only lives per item. We
-// never mix billing intervals on one subscription, so the first item's
-// value is the subscription's period end.
-function subscriptionPeriodEnd(subscription: Stripe.Subscription): number | undefined {
-  return subscription.items.data[0]?.current_period_end;
-}
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -42,9 +33,6 @@ serve(async (req) => {
   try {
     logStep("Function started");
 
-    const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
-    if (!stripeKey) throw new Error("STRIPE_SECRET_KEY is not set");
-
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) throw new Error("No authorization header provided");
 
@@ -64,30 +52,19 @@ serve(async (req) => {
       });
     }
 
-    // Parse request body
-    const { sessionId } = await req.json();
-    if (!sessionId) throw new Error("Missing sessionId");
-    logStep("Verifying session", { sessionId });
-
-    const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
-
-    // Retrieve the checkout session
-    const session = await stripe.checkout.sessions.retrieve(sessionId, {
-      expand: ["subscription"],
-    });
-
-    if (session.payment_status !== "paid" || session.status !== "complete" || session.mode !== "subscription") {
-      throw new Error("Payment not completed");
+    // Read-only status. The licence is created only by the signed Stripe
+    // webhook, so this answers from our own records for the signed-in person
+    // and never calls Stripe with a caller-supplied session ID.
+    const { data: membership } = await supabaseAdmin.from("organization_members")
+      .select("organization_id").eq("user_id", user.id).eq("role", "admin").maybeSingle();
+    let organizationId: string | null = null;
+    if (membership?.organization_id) {
+      const { data: license } = await supabaseAdmin.from("organization_licenses")
+        .select("organization_id").eq("organization_id", membership.organization_id)
+        .not("stripe_subscription_id", "is", null).maybeSingle();
+      organizationId = license?.organization_id ?? null;
     }
-    const sub = session.subscription as Stripe.Subscription | null;
-    if (!sub || !["active", "trialing"].includes(sub.status)) {
-      throw new Error("Subscription not active");
-    }
-    // Read-only status: the licence is created only by the signed Stripe webhook.
-    if (session.metadata?.user_id !== user.id) throw new Error("User mismatch");
-    const { data: license } = await supabaseAdmin.from("organization_licenses")
-      .select("organization_id").eq("stripe_subscription_id", sub.id).maybeSingle();
-    return new Response(JSON.stringify(license ? { success: true, organizationId: license.organization_id } : { success: false, pending: true }), {
+    return new Response(JSON.stringify(organizationId ? { success: true, organizationId } : { success: false, pending: true }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200,
     });
   } catch (error) {

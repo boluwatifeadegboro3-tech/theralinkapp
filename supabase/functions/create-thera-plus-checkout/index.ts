@@ -5,6 +5,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import { verifyJwt } from "../_shared/auth.ts";
 import { checkRateLimit } from "../_shared/rate-limit.ts";
 import { findOwnedCustomerByEmail } from "../_shared/stripe-customer.ts";
+import { returnOrigin } from "./return-origin.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -14,18 +15,6 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
 export const THERA_PLUS_PRICE_ID = "price_1Uh9lQRHrxzpkxJHbAmEOsDA";
-const ALLOWED_ORIGINS = ["https://theralinkapp.me", "https://www.theralinkapp.me", "https://theralinkapp.lovable.app"];
-
-function returnOrigin(value: unknown): string {
-  if (typeof value !== "string") return ALLOWED_ORIGINS[0];
-  try {
-    const url = new URL(value);
-    if (url.protocol !== "https:") return ALLOWED_ORIGINS[0];
-    if (ALLOWED_ORIGINS.includes(url.origin) || url.hostname.endsWith(".lovable.app")) return url.origin;
-  } catch { /* fall through */ }
-  return ALLOWED_ORIGINS[0];
-}
-
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   try {
