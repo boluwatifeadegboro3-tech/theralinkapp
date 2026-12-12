@@ -74,8 +74,11 @@ Deno.serve(async (req) => {
   } catch (e) {
     if (e instanceof GatewayError) {
       console.error("guide-narration gateway error", e.code, e.httpStatus);
-      const status = e.httpStatus === 402 ? 402 : e.httpStatus === 429 ? 429 : 503;
-      return json({ error: "The narrator voice isn't available right now." }, status);
+      // The voice service being out of balance or busy is an expected state,
+      // not an app failure: answer normally with no audio so every listener
+      // quietly falls back to the device voice instead of raising an error.
+      const reason = e.httpStatus === 402 ? "balance" : e.httpStatus === 429 ? "busy" : "unavailable";
+      return json({ url: null, unavailable: reason });
     }
     console.error("guide-narration failed", e instanceof Error ? e.message : String(e));
     return json({ error: "The narrator voice isn't available right now." }, 500);
