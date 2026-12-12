@@ -4,10 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { Plus, Tag, ListTodo, Target, Save, CalendarIcon, RefreshCw, Flag } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
@@ -74,7 +72,8 @@ export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, 
   const [sessionType, setSessionType] = useState('follow-up');
   const [sessionDate, setSessionDate] = useState<Date>(new Date());
   const [datePickerOpen, setDatePickerOpen] = useState(false);
-  const [noteMode, setNoteMode] = useState<'free' | 'soap'>('free');
+  const [noteMode, setNoteMode] = useState<'free' | 'soap'>('soap');
+  const [openRow, setOpenRow] = useState<'themes' | 'actions' | 'focus' | null>(null);
   const [noteContent, setNoteContent] = useState('');
   // SOAP fields
   const [soapS, setSoapS] = useState('');
@@ -246,82 +245,65 @@ export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, 
     }
   };
 
+  const rowBtn = 'flex w-full items-center justify-between gap-3 border-b border-border py-3 text-left text-[14px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+  const rowSummary = 'min-w-0 truncate text-[13px] text-muted-foreground';
+  const SOAP_FIELDS = [
+    { key: 'S', label: t('sessionNotes.soap.s', 'What they said'), hint: t('sessionNotes.soap.sHint', 'Their words, how the week felt…'), value: soapS, setter: setSoapS },
+    { key: 'O', label: t('sessionNotes.soap.o', 'What you noticed'), hint: t('sessionNotes.soap.oHint', 'Presentation, affect, engagement…'), value: soapO, setter: setSoapO },
+    { key: 'A', label: t('sessionNotes.soap.a', 'Your assessment'), hint: t('sessionNotes.soap.aHint', 'Progress, risk, formulation…'), value: soapA, setter: setSoapA },
+    { key: 'P', label: t('sessionNotes.soap.p', 'Plan'), hint: t('sessionNotes.soap.pHint', 'Next steps, interventions…'), value: soapP, setter: setSoapP },
+  ];
+  const hasDraft = noteMode === 'free' ? !!noteContent : !!(soapS || soapO || soapA || soapP);
+
   return (
-    <Card className="rounded-3xl border-card-border/70 shadow-none">
-      <CardHeader className="pb-4">
-        <div className="flex items-center justify-between gap-3">
-          <CardTitle className="font-display text-[30px] font-normal leading-tight tracking-tight">
-            {t('sessionNotes.newTitle')}
-          </CardTitle>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleDraftWithAI}
-            disabled={drafting}
-            className="gap-2 text-primary border-primary/30 hover:bg-primary/5 hover:border-primary/50"
-          >
-            {drafting ? (
-              <BrandLoader className="h-3.5 w-3.5 animate-spin" />
-            ) : (
-              <TheralinkMark className="h-3.5 w-3.5" />
-            )}
-            {drafting ? 'Drafting…' : noteContent ? 'Re-draft with AI' : 'Draft with AI'}
-            {noteContent && !drafting && <RefreshCw className="h-3 w-3 opacity-50" />}
-          </Button>
-        </div>
-        {!noteContent && (
-          <p className="text-xs text-muted-foreground mt-1">
-            AI will draft from this client's recent check ins and treatment goals
-          </p>
-        )}
-      </CardHeader>
-      <CardContent className="space-y-6">
-        {/* Session Type + Date row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="space-y-2">
-            <label className="text-sm font-medium">{t('sessionNotes.type')}</label>
+    <section aria-labelledby="todays-note-title" className="space-y-2.5">
+      <div className="flex items-baseline justify-between gap-3 px-1">
+        <h2 id="todays-note-title" className="font-display text-[23px] leading-tight text-foreground">
+          {t('sessionNotes.todayLead', "Today's")} <span className="italic font-light text-sage">{t('sessionNotes.todayTail', 'note')}</span>
+        </h2>
+        <button
+          type="button"
+          onClick={handleDraftWithAI}
+          disabled={drafting}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-[12.5px] font-semibold text-forest hover:bg-muted/60 disabled:opacity-60"
+        >
+          {drafting ? <BrandLoader className="h-3.5 w-3.5" /> : <TheralinkMark className="h-3.5 w-3.5" />}
+          {drafting ? t('sessionNotes.drafting', 'Drafting…') : hasDraft ? t('sessionNotes.redraft', 'Re-draft with AI') : t('sessionNotes.draftWithAi', 'Draft with AI')}
+          {hasDraft && !drafting && <RefreshCw className="h-3 w-3 opacity-50" aria-hidden="true" />}
+        </button>
+      </div>
+      <p className="px-1 text-[13.5px] text-muted-foreground">{t('sessionNotes.draftHint', 'Drafted from their check-ins and goals. Edit before saving.')}</p>
+
+      <div className="rounded-[18px] border border-card-border bg-card p-4">
+        {/* Type + date side by side */}
+        <div className="grid grid-cols-2 gap-2">
+          <div>
+            <span id="note-type-label" className="mb-1 block px-1 text-[11px] text-muted-foreground">{t('sessionNotes.typeShort', 'Type')}</span>
             <Select value={sessionType} onValueChange={setSessionType}>
-              <SelectTrigger aria-label={t('sessionNotes.type')}>
+              <SelectTrigger aria-labelledby="note-type-label" className="h-11 rounded-[14px]">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 {SESSION_TYPES.map(type => (
-                  <SelectItem key={type.value} value={type.value}>
-                    {type.label}
-                  </SelectItem>
+                  <SelectItem key={type.value} value={type.value}>{type.label}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
           </div>
-
-          <div className="space-y-2">
-            <label className="text-sm font-medium flex items-center gap-2">
-              <CalendarIcon className="h-4 w-4" />
-              {t('sessionNotes.sessionDate')}
-            </label>
+          <div>
+            <span className="mb-1 block px-1 text-[11px] text-muted-foreground">{t('sessionNotes.dateShort', 'Date')}</span>
             <Popover open={datePickerOpen} onOpenChange={setDatePickerOpen}>
               <PopoverTrigger asChild>
-                <Button
-                  variant="outline"
-                  className={cn(
-                    'w-full justify-start text-left font-normal',
-                    !sessionDate && 'text-muted-foreground'
-                  )}
-                >
-                  <CalendarIcon className="mr-2 h-4 w-4 opacity-50" />
-                  {sessionDate ? format(sessionDate, 'PPP') : t('sessionNotes.pickDate')}
+                <Button variant="outline" className="h-11 w-full justify-start rounded-[14px] text-left font-normal" aria-label={t('sessionNotes.sessionDate')}>
+                  <CalendarIcon className="mr-2 h-4 w-4 opacity-50" aria-hidden="true" />
+                  {format(sessionDate, 'd MMM yyyy')}
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-auto p-0" align="start">
+              <PopoverContent className="w-auto p-0" align="end">
                 <Calendar
                   mode="single"
                   selected={sessionDate}
-                  onSelect={(date) => {
-                    if (date) {
-                      setSessionDate(date);
-                      setDatePickerOpen(false);
-                    }
-                  }}
+                  onSelect={(date) => { if (date) { setSessionDate(date); setDatePickerOpen(false); } }}
                   disabled={(date) => date > new Date()}
                   autoFocus
                   className={cn('p-3 pointer-events-auto')}
@@ -331,164 +313,138 @@ export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, 
           </div>
         </div>
 
-        {/* Notes mode toggle */}
-        <div className="space-y-3">
-          <div className="flex items-center justify-between">
-            <label className="text-sm font-medium">{t('sessionNotes.content')}</label>
-            <div className="flex gap-5 border-b border-border text-[15px]" role="group" aria-label={t('sessionNotes.content')}>
-              <button
-                type="button"
-                aria-pressed={noteMode === 'soap'}
-                onClick={() => setNoteMode('soap')}
-                className={`-mb-px border-b-2 px-1 pb-2 transition-colors ${noteMode === 'soap' ? 'border-forest text-forest' : 'border-transparent text-muted-foreground hover:text-foreground'}`}
-              >
-                SOAP
-              </button>
-              <button
-                type="button"
-                aria-pressed={noteMode === 'free'}
-                onClick={() => setNoteMode('free')}
-                className={`-mb-px border-b-2 px-1 pb-2 transition-colors ${noteMode === 'free' ? 'border-forest text-forest' : 'border-transparent text-muted-foreground hover:text-foreground'}`}
-              >
-                Free text
-              </button>
-            </div>
-          </div>
+        {/* SOAP or free text */}
+        <div className="mt-3 grid grid-cols-2 rounded-full bg-muted p-1" role="group" aria-label={t('sessionNotes.content')}>
+          {(['soap', 'free'] as const).map((mode) => (
+            <button
+              key={mode}
+              type="button"
+              aria-pressed={noteMode === mode}
+              onClick={() => setNoteMode(mode)}
+              className={`rounded-full py-2 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${noteMode === mode ? 'bg-card text-forest shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
+            >
+              {mode === 'soap' ? 'SOAP' : t('sessionNotes.freeText', 'Free text')}
+            </button>
+          ))}
+        </div>
 
-          {noteMode === 'free' ? (
-            <Textarea
-              placeholder={t('sessionNotes.notesPlaceholder')}
-              value={noteContent}
-              onChange={(e) => setNoteContent(e.target.value)}
-              rows={6}
-              className="resize-none"
-            />
-          ) : (
-            <div className="space-y-3">
-              {[
-                { key: 'S', label: 'Subjective', hint: "What the client reported: their words, feelings and concerns.", value: soapS, setter: setSoapS },
-                { key: 'O', label: 'Objective', hint: "Your clinical observations: affect, behaviour and appearance.", value: soapO, setter: setSoapO },
-                { key: 'A', label: 'Assessment', hint: "Your clinical formulation and diagnostic impressions.", value: soapA, setter: setSoapA },
-                { key: 'P', label: 'Plan', hint: "Next steps, interventions, homework assigned and referrals.", value: soapP, setter: setSoapP },
-              ].map(({ key, label, hint, value, setter }) => (
-                <div key={key} className="rounded-2xl border border-card-border/70 bg-card p-5">
-                  <label htmlFor={`soap-${key}`} className="block font-display text-[22px] leading-tight text-foreground">{label}</label>
-                  <p className="mt-1 text-sm text-muted-foreground">{hint}</p>
+        {noteMode === 'free' ? (
+          <Textarea
+            aria-label={t('sessionNotes.content')}
+            placeholder={t('sessionNotes.notesPlaceholder')}
+            value={noteContent}
+            onChange={(e) => setNoteContent(e.target.value)}
+            rows={8}
+            className="mt-3 resize-y rounded-[14px] text-[15px] leading-relaxed"
+          />
+        ) : (
+          <div className="mt-1">
+            {SOAP_FIELDS.map(({ key, label, hint, value, setter }) => (
+              <div key={key} className="mt-3 flex items-start gap-2.5">
+                <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-forest text-[13px] font-bold text-white">{key}</span>
+                <div className="min-w-0 flex-1">
+                  <label htmlFor={`soap-${key}`} className="block text-[13px] font-semibold text-foreground">{label}</label>
                   <Textarea
                     id={`soap-${key}`}
-                    placeholder={`${label}…`}
+                    placeholder={hint}
                     value={value}
                     onChange={(e) => setter(e.target.value)}
-                    rows={3}
-                    className="mt-3 resize-none border-0 bg-muted/40 text-[15px] focus-visible:ring-1"
+                    rows={2}
+                    className="mt-1 min-h-[56px] resize-y rounded-xl text-[14px] leading-relaxed"
                   />
                 </div>
-              ))}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Themes, practice and next focus fold into rows */}
+        <div className="mt-3 border-t border-border">
+          <button type="button" className={rowBtn} aria-expanded={openRow === 'themes'} onClick={() => setOpenRow(openRow === 'themes' ? null : 'themes')}>
+            <span className="flex items-center gap-2"><Tag className="h-4 w-4 text-muted-foreground" aria-hidden="true" />{t('sessionNotes.themesShort', 'Themes')}</span>
+            <span className={rowSummary}>{themes.length ? themes.join(', ') : t('sessionNotes.addShort', '+ Add')} ›</span>
+          </button>
+          {openRow === 'themes' && (
+            <div className="space-y-2 border-b border-border py-3">
+              <div className="flex flex-wrap gap-1.5">
+                {[...QUICK_THEMES, ...themes.filter(theme => !QUICK_THEMES.includes(theme))].map(theme => (
+                  <button
+                    key={theme}
+                    type="button"
+                    aria-pressed={themes.includes(theme)}
+                    onClick={() => toggleTheme(theme)}
+                    className={`rounded-full px-2.5 py-1 text-[12.5px] font-medium transition-colors ${themes.includes(theme) ? 'bg-forest text-white' : 'bg-muted text-foreground hover:bg-muted/70'}`}
+                  >
+                    {theme}
+                  </button>
+                ))}
+              </div>
+              <div className="flex gap-2">
+                <Input
+                  aria-label={t('sessionNotes.customThemePlaceholder')}
+                  placeholder={t('sessionNotes.customThemePlaceholder')}
+                  value={newTheme}
+                  onChange={(e) => setNewTheme(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addCustomTheme())}
+                  className="h-10 text-sm"
+                />
+                <Button type="button" size="icon" variant="outline" className="h-10 w-10 shrink-0" onClick={addCustomTheme} aria-label={t('sessionNotes.addCustomThemeAria')}>
+                  <Plus className="h-4 w-4" />
+                </Button>
+              </div>
             </div>
           )}
-        </div>
 
-        {/* Quick Themes */}
-        <div className="space-y-2">
-          <label className="text-sm font-medium flex items-center gap-2">
-            <Tag className="h-4 w-4" />
-            {t('sessionNotes.keyThemes')}
-          </label>
-          <div className="flex flex-wrap gap-2">
-            {QUICK_THEMES.map(theme => (
-              <Badge
-                key={theme}
-                variant={themes.includes(theme) ? 'default' : 'outline'}
-                className="cursor-pointer transition-colors"
-                onClick={() => toggleTheme(theme)}
-              >
-                {theme}
-              </Badge>
-            ))}
-            {themes.filter(theme => !QUICK_THEMES.includes(theme)).map(theme => (
-              <Badge
-                key={theme}
-                variant="default"
-                className="cursor-pointer transition-colors gap-1"
-                onClick={() => toggleTheme(theme)}
-              >
-                {theme}
-                <span className="opacity-70">&times;</span>
-              </Badge>
-            ))}
-          </div>
-          <div className="flex gap-2">
-            <Input
-              placeholder={t('sessionNotes.customThemePlaceholder')}
-              value={newTheme}
-              onChange={(e) => setNewTheme(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addCustomTheme())}
-              className="text-sm"
-            />
-            <Button type="button" size="icon" variant="outline" onClick={addCustomTheme} aria-label={t('sessionNotes.addCustomThemeAria')}>
-              <Plus className="h-4 w-4" />
-            </Button>
-          </div>
-        </div>
-
-        {/* Action Items */}
-        <div className="space-y-2">
-          <label className="text-sm font-medium flex items-center gap-2">
-            <ListTodo className="h-4 w-4" />
-            {t('sessionNotes.actionItems')}
-          </label>
-          <div className="flex gap-2">
-            <Input
-              placeholder={t('sessionNotes.actionItemPlaceholder')}
-              value={newActionItem}
-              onChange={(e) => setNewActionItem(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && addActionItem()}
-            />
-            <Button type="button" size="icon" variant="outline" onClick={addActionItem} aria-label={t('sessionNotes.addActionItemAria')}>
-              <Plus className="h-4 w-4" />
-            </Button>
-          </div>
-          {actionItems.length > 0 && (
-            <div className="space-y-1 mt-2">
+          <button type="button" className={rowBtn} aria-expanded={openRow === 'actions'} onClick={() => setOpenRow(openRow === 'actions' ? null : 'actions')}>
+            <span className="flex items-center gap-2"><ListTodo className="h-4 w-4 text-muted-foreground" aria-hidden="true" />{t('sessionNotes.practiceFor', 'Practice for {{name}}', { name: clientName || t('clientDetail.clientFallback') })}</span>
+            <span className={rowSummary}>{actionItems.length ? t('sessionNotes.itemsCount', { count: actionItems.length, defaultValue: '{{count}} added' }) : t('sessionNotes.addShort', '+ Add')} ›</span>
+          </button>
+          {openRow === 'actions' && (
+            <div className="space-y-2 border-b border-border py-3">
+              <div className="flex gap-2">
+                <Input
+                  aria-label={t('sessionNotes.actionItemPlaceholder')}
+                  placeholder={t('sessionNotes.actionItemPlaceholder')}
+                  value={newActionItem}
+                  onChange={(e) => setNewActionItem(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && addActionItem()}
+                  className="h-10 text-sm"
+                />
+                <Button type="button" size="icon" variant="outline" className="h-10 w-10 shrink-0" onClick={addActionItem} aria-label={t('sessionNotes.addActionItemAria')}>
+                  <Plus className="h-4 w-4" />
+                </Button>
+              </div>
               {actionItems.map((item, index) => (
-                <div
-                  key={index}
-                  className="flex items-center justify-between p-2 rounded bg-muted/50 text-sm"
-                >
-                  <span>{item}</span>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => removeActionItem(index)}
-                    className="h-6 w-6 p-0 text-muted-foreground hover:text-destructive"
-                  >
-                    ×
-                  </Button>
+                <div key={index} className="flex items-center justify-between gap-2 rounded-xl bg-muted/50 px-3 py-2 text-sm">
+                  <span className="min-w-0 break-words">{item}</span>
+                  <Button variant="ghost" size="sm" onClick={() => removeActionItem(index)} className="h-7 w-7 shrink-0 p-0 text-muted-foreground hover:text-destructive" aria-label={t('sessionNotes.removeItemAria', 'Remove {{item}}', { item })}>×</Button>
                 </div>
               ))}
             </div>
           )}
+
+          <button type="button" className={rowBtn} aria-expanded={openRow === 'focus'} onClick={() => setOpenRow(openRow === 'focus' ? null : 'focus')}>
+            <span className="flex items-center gap-2"><Target className="h-4 w-4 text-muted-foreground" aria-hidden="true" />{t('sessionNotes.focusNextTime', 'Focus next time')}</span>
+            <span className={rowSummary}>{nextFocus.trim() || t('sessionNotes.addShort', '+ Add')} ›</span>
+          </button>
+          {openRow === 'focus' && (
+            <div className="border-b border-border py-3">
+              <Input
+                aria-label={t('sessionNotes.nextFocus')}
+                placeholder={t('sessionNotes.nextFocusPlaceholder')}
+                value={nextFocus}
+                onChange={(e) => setNextFocus(e.target.value)}
+                className="h-10 text-sm"
+              />
+            </div>
+          )}
         </div>
 
-        {/* Next Session Focus */}
-        <div className="space-y-2">
-          <label className="text-sm font-medium flex items-center gap-2">
-            <Target className="h-4 w-4" />
-            {t('sessionNotes.nextFocus')}
-          </label>
-          <Input
-            placeholder={t('sessionNotes.nextFocusPlaceholder')}
-            value={nextFocus}
-            onChange={(e) => setNextFocus(e.target.value)}
-          />
-        </div>
-
-        {/* Save Button */}
-        <Button onClick={handleSave} disabled={saving || !hasAnyContent} className="w-full">
-          <Save className="h-4 w-4 mr-2" />
-          {saving ? t('sessionNotes.saving') : t('sessionNotes.save')}
+        <Button onClick={handleSave} disabled={saving || !hasAnyContent} className="mt-4 h-[46px] w-full rounded-full text-[14.5px] font-semibold">
+          <Save className="mr-2 h-4 w-4" aria-hidden="true" />
+          {saving ? t('sessionNotes.saving') : t('sessionNotes.saveNote', 'Save note')}
         </Button>
-      </CardContent>
+      </div>
 
       {/* Crisis Session tie-in to "Flag a concern" (Task 1). Always an
           explicit offer the therapist can decline — never fires on its
@@ -517,6 +473,6 @@ export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, 
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </Card>
+    </section>
   );
 };

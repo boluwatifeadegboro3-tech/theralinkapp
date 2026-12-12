@@ -41,8 +41,7 @@ describe("SessionNotesHistory accessibility", () => {
     const { container } = render(
       <SessionNotesHistory therapistId="t1" clientId="c1" />,
     );
-    const trigger = await screen.findByText(/discussed coping strategies|anxiety/i).catch(() => null);
-    fireEvent.click((await screen.findAllByText(/anxiety/i))[0]);
+    // The newest note starts open.
     expect(await screen.findByText("Discussed coping strategies.")).toBeInTheDocument();
 
     fireEvent.click(screen.getAllByText(/delete note/i)[0]);
