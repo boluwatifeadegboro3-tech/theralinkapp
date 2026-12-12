@@ -3,7 +3,7 @@
 // only means adding another `deliver` implementation here.
 import { encode as stdBase64UrlEncode } from "https://deno.land/std@0.168.0/encoding/base64url.ts";
 
-function base64UrlEncode(data: Uint8Array | ArrayBuffer | string): string {
+export function base64UrlEncode(data: Uint8Array | ArrayBuffer | string): string {
   if (typeof data === "string") return stdBase64UrlEncode(data);
   const bytes = data instanceof Uint8Array ? data : new Uint8Array(data);
   const copy = new Uint8Array(bytes.byteLength);

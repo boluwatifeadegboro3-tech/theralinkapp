@@ -2,8 +2,7 @@ import "../_shared/admin-only-delivery.ts";
 // @ts-nocheck -- runtime-verified; upstream type definitions drift between Deno releases
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
-import { encode as _b64u } from "https://deno.land/std@0.168.0/encoding/base64url.ts";
-const base64UrlEncode = (d: string | Uint8Array | ArrayBuffer) => _b64u(d as any);
+import { base64UrlEncode } from "../_shared/push.ts";
 import { isAllowedPushEndpoint } from "../_shared/push.ts";
 
 const corsHeaders = {
