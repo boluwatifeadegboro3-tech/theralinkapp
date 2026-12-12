@@ -206,65 +206,54 @@ export function SessionPrepTab({
 
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-lg">
-          <Brain className="h-5 w-5 text-primary" />
-          {t('sessionPrep.titleShort', 'AI brief')}
-        </CardTitle>
-        <CardDescription>
-          {t('sessionPrep.descriptionShort', 'Their last week in a short summary. Check it before relying on it.')}
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-          <div className="space-y-4">
-            {/* Session Snapshot Strip */}
-            {selectedClientId && !isExternalClient && (
-              <div className="space-y-1.5">
-                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">{t('sessionPrep.snapshotLabelShort', 'Last 7 days')}</p>
-                <SessionSnapshotStrip clientId={selectedClientId} />
-              </div>
-            )}
-
-            <div className="flex flex-col sm:flex-row gap-3">
-            {activeClients.length > 1 && (
-            <Select value={selectedClientId || ''} onValueChange={onClientSelect}>
-              <SelectTrigger className="w-full sm:w-64" aria-label={t('sessionPrep.selectClient')}>
-                <SelectValue placeholder={t('sessionPrep.selectClient')} />
-              </SelectTrigger>
-              <SelectContent>
-                {activeClients.map((client) => {
-                  const cid = client.client_user_id || client.external_client_id || client.id;
-                  return (
-                    <SelectItem key={cid} value={cid}>
-                      {client.profile.nickname || t('sessionPrep.clientFallback')}
-                      {client.is_external && t('sessionPrep.externalSuffix')}
-                    </SelectItem>
-                  );
-                })}
-              </SelectContent>
-            </Select>
-            )}
-            <Button
-              onClick={onGenerate}
-              disabled={!selectedClientId || isLoading}
-              className="sm:w-auto gap-2"
-            >
-              {isLoading ? (
-                <BrandLoader className="h-4 w-4" />
-              ) : sessionPrep ? (
-                <RefreshCw className="h-4 w-4" />
-              ) : (
-                <Brain className="h-4 w-4" />
-              )}
-              {isLoading
-                ? t('sessionPrep.generating')
-                : sessionPrep
-                ? t('sessionPrep.refreshBtn')
-                : t('sessionPrep.generateBtnShort', 'Write the brief')}
-            </Button>
+    <section aria-labelledby="ai-brief-title" className="space-y-4">
+      <div className="rounded-[22px] bg-forest p-[18px] text-white">
+        <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/75">{t('sessionPrep.kicker', 'AI brief · last 7 days')}</p>
+        <h3 id="ai-brief-title" className="mt-1.5 font-display text-[21px] leading-tight">{t('sessionPrep.titleWeek', 'Their week, in two minutes')}</h3>
+        <p className="mt-1 text-[13.5px] text-white/80">{t('sessionPrep.descriptionShared', 'A short summary from what they shared. Check it before relying on it.')}</p>
+        {selectedClientId && !isExternalClient && (
+          <div className="mt-3.5">
+            <SessionSnapshotStrip clientId={selectedClientId} tone="dark" />
           </div>
-
+        )}
+        {activeClients.length > 1 && (
+          <Select value={selectedClientId || ''} onValueChange={onClientSelect}>
+            <SelectTrigger className="mt-3.5 w-full border-white/30 bg-white/10 text-white sm:w-64" aria-label={t('sessionPrep.selectClient')}>
+              <SelectValue placeholder={t('sessionPrep.selectClient')} />
+            </SelectTrigger>
+            <SelectContent>
+              {activeClients.map((client) => {
+                const cid = client.client_user_id || client.external_client_id || client.id;
+                return (
+                  <SelectItem key={cid} value={cid}>
+                    {client.profile.nickname || t('sessionPrep.clientFallback')}
+                    {client.is_external && t('sessionPrep.externalSuffix')}
+                  </SelectItem>
+                );
+              })}
+            </SelectContent>
+          </Select>
+        )}
+        <Button
+          onClick={onGenerate}
+          disabled={!selectedClientId || isLoading}
+          className="mt-3.5 h-[46px] w-full gap-2 rounded-full bg-white sm:w-auto sm:px-8 text-[14.5px] font-semibold text-forest hover:bg-white/90"
+        >
+          {isLoading ? (
+            <BrandLoader className="h-4 w-4" />
+          ) : sessionPrep ? (
+            <RefreshCw className="h-4 w-4" />
+          ) : (
+            <Brain className="h-4 w-4" />
+          )}
+          {isLoading
+            ? t('sessionPrep.generating')
+            : sessionPrep
+            ? t('sessionPrep.refreshBtn')
+            : t('sessionPrep.generateBtnShort', 'Write the brief')}
+        </Button>
+      </div>
+        <div className="space-y-4">
           {isLoading && (
             <div className="p-8 text-center">
               <BrandLoader className="h-8 w-8   mx-auto mb-4" />
@@ -359,7 +348,6 @@ export function SessionPrepTab({
             </div>
           )}
         </div>
-      </CardContent>
-    </Card>
+    </section>
   );
 }
