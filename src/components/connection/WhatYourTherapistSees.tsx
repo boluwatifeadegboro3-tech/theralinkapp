@@ -1,7 +1,10 @@
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Eye, EyeOff, Unplug } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { hasEarlierUnsharedEntries } from '@/lib/earlierEntries';
 
 /**
  * Saves the "also share what I've written before today" choice. The database
@@ -28,11 +31,23 @@ export async function saveShareHistoryChoice(userId: string, share: boolean): Pr
  */
 export function WhatYourTherapistSees({ compact = false, shareHistory, onShareHistoryChange }: {
   compact?: boolean;
-  /** When given, shows the optional "also share what I've written before today" choice (off by default). */
+  /** When given, offers the optional "also share what I've written before today" choice (off by default), but only to people who have earlier entries. */
   shareHistory?: boolean;
   onShareHistoryChange?: (share: boolean) => void;
 }) {
   const { t } = useTranslation('dashboard');
+  const { user } = useAuth();
+  // Someone new has nothing from before today, so the choice would mean nothing to them.
+  const [hasEarlier, setHasEarlier] = useState(false);
+  const offered = !!onShareHistoryChange;
+  useEffect(() => {
+    if (!offered || !user?.id) { setHasEarlier(false); return; }
+    let cancelled = false;
+    hasEarlierUnsharedEntries(user.id, new Date().toISOString())
+      .then((has) => { if (!cancelled) setHasEarlier(has); })
+      .catch(() => { if (!cancelled) setHasEarlier(false); });
+    return () => { cancelled = true; };
+  }, [offered, user?.id]);
   const rows = [
     { icon: Eye, text: t('connectSharing.sees', 'Your check-ins, writing and practices from today onwards. Anything you mark private stays private.') },
     { icon: EyeOff, text: t('connectSharing.neverSees', 'Nothing from before today unless you choose to share it, and never your conversations with Thera.') },
@@ -51,7 +66,7 @@ export function WhatYourTherapistSees({ compact = false, shareHistory, onShareHi
           </li>
         ))}
       </ul>
-      {onShareHistoryChange && (
+      {onShareHistoryChange && hasEarlier && (
         <div className="mt-3 flex items-start gap-2.5 border-t border-border pt-3">
           <Checkbox
             id="share-history-on-connect"

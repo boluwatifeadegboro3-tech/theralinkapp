@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Users, UserPlus, Upload, AlertTriangle, Search, X, TrendingUp, TrendingDown, Minus, UserX, ChevronDown } from 'lucide-react';
@@ -80,6 +81,14 @@ export function ClientsTab({
   const [detailClient, setDetailClient] = useState<Client | null>(null);
   const [invitesOpen, setInvitesOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
+  // The setup steps link here with ?import=1 to open the import window once.
+  const [importParams, setImportParams] = useSearchParams();
+  const wantsImport = importParams.get('import') === '1';
+  useEffect(() => {
+    if (!wantsImport) return;
+    setImportOpen(true);
+    setImportParams((prev) => { const next = new URLSearchParams(prev); next.delete('import'); return next; }, { replace: true });
+  }, [wantsImport, setImportParams]);
 
   useEffect(() => {
     if (!initialClientId) return;

@@ -4,6 +4,9 @@ import { axe } from 'jest-axe';
 
 const upsert = vi.fn().mockResolvedValue({ error: null });
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: () => ({ upsert }) } }));
+const earlier = vi.hoisted(() => ({ has: true }));
+vi.mock('@/lib/auth', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }));
+vi.mock('@/lib/earlierEntries', () => ({ hasEarlierUnsharedEntries: () => Promise.resolve(earlier.has) }));
 
 import { WhatYourTherapistSees, saveShareHistoryChoice } from '../WhatYourTherapistSees';
 
@@ -12,11 +15,19 @@ describe('WhatYourTherapistSees', () => {
     const onChange = vi.fn();
     const { container } = render(<WhatYourTherapistSees shareHistory={false} onShareHistoryChange={onChange} />);
     expect(screen.getByText(/from today onwards/)).toBeInTheDocument();
-    const box = screen.getByRole('checkbox', { name: /Also share what I've written before today/ });
+    const box = await screen.findByRole('checkbox', { name: /Also share what I've written before today/ });
     expect(box).toHaveAttribute('aria-checked', 'false');
     fireEvent.click(box);
     expect(onChange).toHaveBeenCalledWith(true);
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('does not offer earlier entries to someone who has written nothing yet', async () => {
+    earlier.has = false;
+    render(<WhatYourTherapistSees shareHistory={false} onShareHistoryChange={vi.fn()} />);
+    await new Promise((r) => setTimeout(r, 20));
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    earlier.has = true;
   });
 
   it('shows no choice when none is offered', () => {

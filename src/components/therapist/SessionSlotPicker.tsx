@@ -29,7 +29,9 @@ interface SessionSlotPickerProps {
 }
 
 export function SessionSlotPicker({ therapistClientId, therapistName }: SessionSlotPickerProps) {
-  const { user } = useAuth();
+  const { user, userRole } = useAuth();
+  // Admin accounts book without paying; the booking rules enforce the same on the server.
+  const needsPayment = (p: SlotProposal) => !!p.session_fee && userRole !== 'admin';
   const { t } = useTranslation('therapist');
   const [proposals, setProposals] = useState<SlotProposal[]>([]);
   const [loading, setLoading] = useState(true);
@@ -95,7 +97,7 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
   }, [therapistClientId, user]);
 
   const handleAccept = async (proposal: SlotProposal, slotIndex: 1 | 2 | 3) => {
-    if (proposal.session_fee) return payToBook(proposal, slotIndex);
+    if (needsPayment(proposal)) return payToBook(proposal, slotIndex);
     setActioning(proposal.id);
     try {
       const { data: sessionId, error } = await supabase.rpc('accept_session_slot_proposal', {
@@ -183,7 +185,7 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
         </p>
       </CardHeader>
       <CardContent className="px-4 pb-4 space-y-4">
-        {proposals.some((p) => p.session_fee) && (
+        {proposals.some(needsPayment) && (
           <p className="text-xs text-muted-foreground">Your session is confirmed once payment goes through. If the time stops being available, you're refunded in full.</p>
         )}
         {proposals.map(proposal => {
@@ -202,7 +204,7 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
                 <Clock className="h-3 w-3" />
                 {proposal.duration_minutes} min
-                {proposal.session_fee ? (
+                {needsPayment(proposal) ? (
                   <span className="ml-2 inline-flex items-center gap-1 font-medium text-foreground">
                     <CreditCard className="h-3 w-3" aria-hidden="true" />
                     {new Intl.NumberFormat(undefined, { style: 'currency', currency: (proposal.fee_currency || 'gbp').toUpperCase() }).format(Number(proposal.session_fee))} · pay to confirm
@@ -228,14 +230,14 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
                         disabled={actioning === proposal.id}
                         onClick={() => handleAccept(proposal, index)}
                       >
-                        {proposal.session_fee ? <CreditCard className="h-3 w-3" /> : <CalendarCheck className="h-3 w-3" />}
-                        {proposal.session_fee ? 'Pay & book' : t('scheduling.acceptSlot')}
+                        {needsPayment(proposal) ? <CreditCard className="h-3 w-3" /> : <CalendarCheck className="h-3 w-3" />}
+                        {needsPayment(proposal) ? 'Pay & book' : t('scheduling.acceptSlot')}
                       </Button>
                     </div>
                   );
                 })}
               </div>
-              {proposal.session_fee ? (
+              {needsPayment(proposal) ? (
                 <p className="text-xs text-muted-foreground">
                   {t('scheduling.cancellationPolicy', { defaultValue: 'Free cancellation up to 24 hours before. Later cancellations or missed sessions are not refunded. If your therapist cancels, you get a full refund.' })}
                 </p>

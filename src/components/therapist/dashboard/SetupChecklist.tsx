@@ -7,7 +7,7 @@ import { connectState, type StripeConnectStatus } from '@/lib/stripeConnectStatu
 
 const DISMISS_KEY = 'theralink:setup-checklist-dismissed';
 
-type Step = { key: string; label: string; hint: string; done: boolean; to?: string; onClick?: () => void; action: string };
+type Step = { key: string; label: string; hint: string; done: boolean; to?: string; onClick?: () => void; action: string; alt?: { to: string; label: string } };
 
 /**
  * First-run setup for a new practice: the three things a therapist needs
@@ -48,9 +48,9 @@ export function SetupChecklist({ activeClientCount, onInviteClick }: { activeCli
   if (dismissed || !state) return null;
 
   const steps: Step[] = [
-    { key: 'hours', label: 'Set your weekly hours', hint: 'Clients can only book times you have opened.', done: state.hasHours, to: '/therapist?view=profile&section=availability', action: 'Set hours' },
-    ...(state.payments === 'unavailable' ? [] : [{ key: 'payments', label: 'Turn on card payments', hint: 'Clients pay when they book, straight to your bank.', done: state.payments === 'ready', to: '/therapist?tab=settings', action: 'Connect Stripe' }]),
-    { key: 'invite', label: 'Invite your first client', hint: 'Free for them. Or import your client list.', done: activeClientCount > 0 || state.hasInvite, onClick: onInviteClick, action: 'Invite' },
+    { key: 'hours', label: 'Set your availability', hint: 'Clients can only book times you have opened.', done: state.hasHours, to: '/therapist?view=profile&section=availability', action: 'Set hours' },
+    ...(state.payments === 'unavailable' ? [] : [{ key: 'payments', label: 'Connect Stripe', hint: 'Clients pay when they book, straight to your bank.', done: state.payments === 'ready', to: '/therapist?tab=settings', action: 'Connect' }]),
+    { key: 'invite', label: 'Invite your first client or import your list', hint: 'Free for them. Bring a whole list over from another system in one go.', done: activeClientCount > 0 || state.hasInvite, onClick: onInviteClick, action: 'Invite', alt: { to: '/therapist?view=clients&import=1', label: 'Import list' } },
   ];
   const doneCount = steps.filter((s) => s.done).length;
   if (doneCount === steps.length) return null;
@@ -76,7 +76,7 @@ export function SetupChecklist({ activeClientCount, onInviteClick }: { activeCli
       </div>
       <ol className="mt-4 divide-y divide-card-border">
         {steps.map((step, i) => (
-          <li key={step.key} className="flex items-center gap-3 py-3">
+          <li key={step.key} className="flex flex-wrap items-center gap-3 py-3">
             <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${step.done ? 'bg-primary text-primary-foreground' : 'border border-card-border text-muted-foreground'}`}>
               {step.done ? <Check className="h-4 w-4" aria-hidden="true" /> : i + 1}
               <span className="sr-only">{step.done ? 'Done' : 'Not done yet'}</span>
@@ -85,6 +85,11 @@ export function SetupChecklist({ activeClientCount, onInviteClick }: { activeCli
               <span className={`block text-sm font-medium ${step.done ? 'text-muted-foreground line-through' : 'text-foreground'}`}>{step.label}</span>
               {!step.done && <span className="block text-xs text-muted-foreground">{step.hint}</span>}
             </span>
+            {!step.done && step.alt && (
+              <Link to={step.alt.to} className="inline-flex min-h-9 shrink-0 items-center rounded-full border border-card-border px-4 text-xs font-medium text-foreground hover:bg-muted">
+                {step.alt.label}
+              </Link>
+            )}
             {!step.done && (step.to ? (
               <Link to={step.to} className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-foreground px-4 text-xs font-medium text-background hover:bg-foreground/90">
                 {step.action}<ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />

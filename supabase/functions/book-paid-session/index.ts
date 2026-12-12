@@ -65,6 +65,9 @@ Deno.serve(async (req) => {
     if (!tc || tc.client_user_id !== user.id || tc.status !== "active") return json({ error: "This time is no longer available." }, 404);
     if (prop.status !== "pending" || (prop.expires_at && new Date(prop.expires_at) < new Date())) return json({ error: "This time is no longer available." }, 409);
     if (prop.session_fee == null) return json({ error: "No payment is needed for this time." }, 400);
+    // Admin accounts never pay to book; they confirm the time directly.
+    const { data: isAdmin } = await admin.rpc("has_role", { _user_id: user.id, _role: "admin" });
+    if (isAdmin === true) return json({ error: "No payment is needed for this time." }, 400);
     const slot = [prop.slot_1, prop.slot_2, prop.slot_3][input.slot_index - 1];
     if (!slot || new Date(slot) < new Date()) return json({ error: "This time has passed." }, 409);
 

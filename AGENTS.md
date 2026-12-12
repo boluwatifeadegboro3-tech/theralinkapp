@@ -25,7 +25,6 @@
 - Guided Moment instructions auto-advance on visible reading time or narration, without marking practice complete; timed practice and inputs remain separate, choices carry answer snapshots, and failed writing saves stay on-screen for retry.
 - Moment History must fetch `free_text` and render the dedicated Moment reader; saved writing types resolve through the Moment destination registry so recorded words remain visible and never open invented Toolkit tools.
 - App emails and Web Push go to everyone; every sending function imports `_shared/admin-only-delivery.ts`, a testing switch (ADMIN_ONLY_DELIVERY=on) that limits delivery to admins. Auth emails are unaffected.
-- Therapist homework/suggestions may carry an outside `resource_url` (http/https only, DB-checked); `external_link` items open that link in a new tab via `opensExternally`, never a Theralink route.
 - Today's Focus steps for a day stay fixed once generated; only a focus-area change (force=true) regenerates them, so steps never shift by themselves.
 - Check-in plans enter Today's Focus only through explicit append-only acceptance; source markers prevent duplicate additions and preserve earlier completion states.
 - Existing-account organisation joining reuses `join_organization_via_invite` and refreshes the profile; the server remains responsible for invite and seat validation.
@@ -36,11 +35,9 @@
 - On-screen keyboard handling is global (`installKeyboardAwareness` in AppShell): touch text focus hides the phone bottom bar and scrolls the field into view, so individual forms need no keyboard code.
 - Dialog entrance/exit animations change opacity only; centring stays in translate utilities to avoid off-screen motion from compounded transforms.
 - Library guide narration comes only from the guide-narration function, cached per exact text in the private guide-audio bucket, so each guide is voiced once and reused.
-- Therapist coping plans live in `therapist_coping_plans` (one per therapist–client pair; writes need an active connection, clients read-only) so plans stay owned by the clinician and private to the pair.
 - Lesson and module text renders through `toLessonBlocks` (`src/lib/lessonText.ts`) so stored prose is always broken into short paragraphs and lists, whatever shape it was authored in.
 - Client-initiated therapist invites connect only through `_connect_client_invite` after a versioned signed agreement and confirmed recipient email. Therapists see entries from connection onwards only (new check-ins and practices are shared by an insert trigger while a connection is active); earlier entries are shared only by the client's own choice (per-entry toggle or `share_my_earlier_entries`), and `has_signed_client_history_consent` no longer opens past or private entries. Sharing ends on disconnect.
 - Wellbeing inputs are canonical self-reported ratings on each check-in, with a database-generated score and one shared browser/email calculation; incomplete entries cannot acquire a score from legacy or AI-derived fields.
-- Session topics use `session_agenda_items` owned by an active therapist–client connection; both participants can mark discussion status while identity is immutable and only authors can delete, preserving continuity without sharing across clinicians.
 - The Human Wellbeing Map supplies authored area readers and URL-backed topic selection; serious-support readers link to human help, avoiding AI-only crisis handling.
 - Programme education uses fixed module/lesson reading assignments and course-specific study notes alongside authored daily teaching, retaining lesson positions, genuine practices and citations; unknown or renamed lessons do not acquire guessed material.
 - Stability Sprint mutations refresh the auth-owned profile directly, and progress resumes the first unfinished day, preventing a successful start from appearing unchanged.
@@ -51,7 +48,7 @@
 - Library reads (incl. Wellbeing Map topics) are public at /library/<id>; the build bakes their HTML/schema via src/lib/publicGuides.ts and the sitemap, since crawlers skip JS. Personal tools stay signed-in.
 - Search-phrase reads live in src/config/searchPhraseGuides.ts and /mental-health + /get-help bake readable HTML and JSON-LD via src/lib/publicLandings.ts, because crawlers don't run JavaScript.
 - Session payment verification lives in `_shared/session-payment.ts`: only the client pays and Stripe amount/currency/charge must match before recording payment.
-- One fee per therapist (`therapist_session_fees`); DB triggers stamp it on offered times and block app-made sessions while it exists, so paid times book only via `book-paid-session` + service-only `confirm_paid_session_booking` after Stripe verification.
+- One fee per therapist (`therapist_session_fees`); DB triggers stamp it on offered times and block app-made sessions while it exists, so paid times book only via `book-paid-session` + service-only `confirm_paid_session_booking` after Stripe verification; only an admin booking as the client is exempt (`has_role`, server-side).
 - Paid-session refunds use `_shared/cancellation-policy.ts` (mirrored in src/lib); only the charge's therapist may refund manually.
 - Pickers open practices with a validated `returnTo` (src/lib/returnRoute.ts) so back returns to the picker.
 - `saveToolEntry` saves are finished unless `inProgress: true`, so Saved Work lists only stopped practices.

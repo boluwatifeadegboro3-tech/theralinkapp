@@ -197,6 +197,15 @@ export function ImportClientsDialog({ open, onOpenChange, onImported, clientsRem
                   <button type="button" className="text-primary underline underline-offset-4" onClick={() => setPasting(true)}>Paste from a spreadsheet instead</button>
                   <button type="button" className="text-primary underline underline-offset-4" onClick={downloadTemplate}>Download a template</button>
                 </div>
+                <details className="rounded-xl border border-border p-3 text-sm">
+                  <summary className="cursor-pointer font-medium text-foreground">Moving from another system?</summary>
+                  <ol className="mt-3 list-decimal space-y-2 pl-5 text-muted-foreground">
+                    <li><span className="text-foreground">Export your client list</span> from your current system as a spreadsheet (usually under Clients, Reports or Export) and upload it here. Only a name column is needed.</li>
+                    <li><span className="text-foreground">Your clients arrive privately.</span> No one is emailed until you choose to invite them, so you can check the list first.</li>
+                    <li><span className="text-foreground">Keep your calendar.</span> In Settings, copy your private calendar link into Google, Apple or Outlook so Theralink sessions sit beside your existing appointments.</li>
+                    <li><span className="text-foreground">Move over at your own pace.</span> Invite a few clients first and keep your old system running until you are comfortable.</li>
+                  </ol>
+                </details>
               </>
             )}
           </div>
