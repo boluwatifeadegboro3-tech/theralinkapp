@@ -546,7 +546,11 @@
       "description": "This note about {{name}} is tagged as a Crisis Session. You can additionally raise a risk flag so it's reviewed alongside their other risk alerts — or just save the note as labeled.",
       "notNow": "Just save the note",
       "flagConcern": "Flag a concern"
-    }
+    },
+    "noteCount_one": "{{count}} note",
+    "noteCount_other": "{{count}} notes",
+    "itemsCount_one": "{{count}} added",
+    "itemsCount_other": "{{count}} added"
   },
   "sessionPrep": {
     "title": "AI Session Prep",
@@ -652,7 +656,9 @@
       "noteOnly": "Written note",
       "stress": "Stress {{n}}",
       "sleep": "Sleep {{n}}/5",
-      "energy": "Energy {{n}}/5"
+      "energy": "Energy {{n}}/5",
+      "lastN_one": "Last {{count}}",
+      "lastN_other": "Last {{count}}"
     },
     "tabs": {
       "notes": "Session Notes",

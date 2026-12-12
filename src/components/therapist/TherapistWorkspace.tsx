@@ -418,7 +418,7 @@ export function TherapistWorkspace({
           animate={riseIn.animate}
           exit={reduceMotion ? undefined : riseIn.exit}
           transition={reduceMotion ? { duration: 0 } : riseIn.transition}
-          className={activeTab === 'prep' ? 'space-y-7' : 'space-y-6 [&_.rounded-2xl]:rounded-none [&_.rounded-2xl]:border-x-0 [&_.rounded-2xl]:border-t-0 [&_.rounded-2xl]:bg-transparent [&_.rounded-2xl]:px-0'}
+          className={activeTab === 'prep' || activeTab === 'clinical' ? 'space-y-7' : 'space-y-6 [&_.rounded-2xl]:rounded-none [&_.rounded-2xl]:border-x-0 [&_.rounded-2xl]:border-t-0 [&_.rounded-2xl]:bg-transparent [&_.rounded-2xl]:px-0'}
         >
       {/* Topics to talk about: both of you can add them */}
       {activeTab === 'prep' && selectedTCId && (
@@ -440,7 +440,7 @@ export function TherapistWorkspace({
 
       {/* Session Notes */}
       {activeTab === 'clinical' && selectedClientId && user && (
-        <div className="space-y-4">
+        <div className="space-y-7">
           <WorkspaceClinicalContext
             key={`context-${selectedClientId}`}
             clientUserId={selectedClientId}
