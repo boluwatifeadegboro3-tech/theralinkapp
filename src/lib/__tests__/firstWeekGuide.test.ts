@@ -64,6 +64,17 @@ describe('Your first week follows the chosen focus areas', () => {
     }
   });
 
+  it('ends each day with tomorrow\'s own question and something to do that follows from today', () => {
+    const picks = orderFocusPicks(['breakup_or_divorce', 'money_stress'], [], label);
+    const day1 = firstWeekGuide(1, picks);
+    // Tomorrow belongs to the next chosen area and previews the question it will ask.
+    expect(day1.tomorrowFocus?.label).toBe('label:money_stress');
+    expect(day1.tomorrowAsk).toBe(firstWeekGuide(2, picks).ask);
+    // What to carry is written for the area worked on today, not one line for everyone.
+    expect(day1.untilThen).not.toBe(firstWeekGuide(1, []).untilThen);
+    expect(firstWeekGuide(6, picks).tomorrowAsk).toBeNull();
+  });
+
   it('speaks to a breakup or divorce directly, with a plan rather than a calming exercise', () => {
     const picks = orderFocusPicks(['breakup_or_divorce'], [], label);
     expect(firstWeekGuide(1, picks).ask).toMatch(/how recent/i);

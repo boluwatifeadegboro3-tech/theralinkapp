@@ -64,7 +64,8 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
     { key: 'therapist', label: t('clientLanding.forTherapists', "I'm a therapist"), onClick: () => onAudienceChange('therapist') },
     { key: 'org', label: t('clientLanding.forOrganisations', 'For organisations'), to: '/organisations' },
   ];
-  const pill = 'inline-flex h-11 items-center rounded-full border px-4 text-[13.5px] font-semibold transition-colors';
+  // One row on every phone: the three choices sit side by side and never wrap.
+  const pill = 'inline-flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full border px-3 text-[12.5px] font-semibold transition-colors min-[400px]:px-4 min-[400px]:text-[13.5px]';
 
   return (
     // A wrapper (not a fragment) so the app-wide 'fill the width' rule for main > div skips these bounded sections.
@@ -75,7 +76,7 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.08)_35%,rgba(10,30,22,.85))]" />
         <div className="mx-auto w-full max-w-6xl px-5 pt-6 md:px-8">
           <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-white/85">{t('clientLanding.chooseOne', 'Choose one to start')}</p>
-          <div role="group" aria-label={t('clientLanding.chooseOne', 'Choose one to start')} className="mt-3 flex flex-wrap gap-2">
+          <div role="group" aria-label={t('clientLanding.chooseOne', 'Choose one to start')} className="mt-3 flex flex-nowrap gap-1.5 min-[400px]:gap-2">
             {audiences.map((a) => a.to ? (
               <Link key={a.key} to={a.to} className={`${pill} border-white/45 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25`}>{a.label}</Link>
             ) : (

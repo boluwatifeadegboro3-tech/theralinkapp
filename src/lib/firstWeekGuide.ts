@@ -33,6 +33,10 @@ export interface FirstWeekDayGuide {
   untilThen: string | null;
   /** What tomorrow's step is for. */
   tomorrow: string | null;
+  /** The question tomorrow opens with, for the area tomorrow is applied to; a reason to come back. */
+  tomorrowAsk: string | null;
+  /** The area tomorrow is applied to. */
+  tomorrowFocus: FocusPick | null;
 }
 
 const GROUP_OF_ITEM: Record<string, LifeExperienceGroup> = {};
@@ -104,6 +108,82 @@ const UNTIL_THEN: Record<number, string> = {
   4: 'Until then, read your fairer version once this evening and act on the next step it points to.',
   5: 'Until then, when one of these shows up, do what you planned for it rather than what you usually do.',
   6: 'Until then, when the harsh voice speaks, answer it once with the fairer line you wrote.',
+};
+
+/** What to carry until tomorrow, written for each kind of difficulty so it follows from that day's step. */
+const UNTIL_GROUP: Record<LifeExperienceGroup, Record<number, string>> = {
+  daily_life_and_self: {
+    1: 'Until then, deal with the one item you marked, or the first ten minutes of it. Leave the rest of the list on the page.',
+    2: 'Until then, when it tips into too much, do the first thing you chose and let the rest wait, exactly as you wrote it.',
+    3: 'Until then, when that sentence shows up, notice what you were doing just before it. You will use that tomorrow.',
+    4: 'Until then, do the first of your three things before you look at anything else.',
+    5: 'Until then, make the one change you wrote down, tonight if it is about sleep.',
+    6: 'Until then, leave undone the thing you gave yourself permission to drop, and notice that nothing falls apart.',
+  },
+  relationships: {
+    1: 'Until then, do not try to settle it. If you speak to them, say one true thing about how it left you, and nothing about who was right.',
+    2: 'Until then, keep to your rule once: write it here first, and send nothing until morning.',
+    3: 'Until then, look for one thing they do or say that does not fit that belief. Just one.',
+    4: 'Until then, read your "When you..., I felt..., I need..." sentence aloud once. Decide tomorrow whether it should be said.',
+    5: 'Until then, use your calm sentence the next time it starts, even if your voice shakes.',
+    6: 'Until then, if you owe a repair, send or say its first line. If you do not, put down the part that was never yours.',
+  },
+  loss_and_change: {
+    1: 'Until then, hand one practical thing to someone else, or leave it until next week on purpose.',
+    2: 'Until then, tell the person you named when the hard moment is, so they know to check in.',
+    3: 'Until then, when that thought comes, add "yet" or "today" to the end of it and see what changes.',
+    4: 'Until then, do the ordinary thing you chose to pick back up, even for ten minutes.',
+    5: 'Until then, tell one person about the date or place you are dreading, so you do not meet it alone.',
+    6: 'Until then, when the blame comes back, read the line about what you could have known at the time.',
+  },
+  identity_and_meaning: {
+    1: 'Until then, notice the next time the doubt speaks, and what you were about to do when it did.',
+    2: 'Until then, do the small thing you chose, at the time you set. Done badly still counts.',
+    3: 'Until then, count how many times that sentence turns up. Counting it is the start of doubting it.',
+    4: 'Until then, read the fair judge\'s version before the next thing that makes you nervous.',
+    5: 'Until then, cut the one trigger you chose: mute it, close it or step away from it.',
+    6: 'Until then, when the critic speaks, answer it out loud with the line you wrote.',
+  },
+  work_and_money: {
+    1: 'Until then, keep the facts and figures you wrote where you can see them, and add anything you find out.',
+    2: 'Until then, do your fifteen minutes on the thing you have been avoiding, then stop.',
+    3: 'Until then, when the prediction comes, write down whether it happened today. Keep the tally.',
+    4: 'Until then, take the one action in your hands, or contact the person who could help.',
+    5: 'Until then, keep the worry to the time you set. Outside it, write the thought down and return to what you were doing.',
+    6: 'Until then, ask for the one thing you wrote down. A short message is enough.',
+  },
+  trauma_and_past: {
+    1: 'Until then, be gentle with the rest of today. Do one ordinary thing that belongs to now: a meal, a walk, a call.',
+    2: 'Until then, practise your three things once while you feel all right, so they are ready when you need them.',
+    3: 'Until then, when that belief arrives, say today\'s date and where you are.',
+    4: 'Until then, keep your list of what is different now somewhere you can reach it.',
+    5: 'Until then, if one of these comes up, use your plan, then tell someone you trust that it happened.',
+    6: 'Until then, when the blame comes, read what you wrote for someone else and let it be about you too.',
+  },
+  parenthood: {
+    1: 'Until then, ask for the one thing you needed in that moment, from whoever could give it.',
+    2: 'Until then, try your plan at the next hard moment. Getting part of it right is enough.',
+    3: 'Until then, notice one thing you do for your child today without thinking about it.',
+    4: 'Until then, if there is something to repair, say your sentence to your child today.',
+    5: 'Until then, make the practical change you chose, starting tomorrow morning.',
+    6: 'Until then, ask someone for the one thing you wrote. Parents who ask for help last longer.',
+  },
+  big_life_moments: {
+    1: 'Until then, keep the question as you wrote it. When it grows back into "my whole life", shrink it again.',
+    2: 'Until then, find out the first thing on your list: one call, one message or one search.',
+    3: 'Until then, when the "what if" comes, write beside it what you would actually do if it happened.',
+    4: 'Until then, make the one small decision you can make this week, and tell someone you have made it.',
+    5: 'Until then, keep the decision to its set time. Outside it, note the thought and carry on.',
+    6: 'Until then, when you compare your life with a timetable, ask whose timetable it is.',
+  },
+  hidden_struggles: {
+    1: 'Until then, notice how it feels to have it written down. You do not have to do anything else with it today.',
+    2: 'Until then, keep that first sentence ready. If a good moment comes you may say it; you do not have to.',
+    3: 'Until then, think of one person who has responded kindly to something hard before.',
+    4: 'Until then, treat yourself for one evening the way you would treat that friend.',
+    5: 'Until then, use your plan the next time it weighs on you: the person, the place or the line.',
+    6: 'Until then, read what you wrote for someone you care about, with your own name in it.',
+  },
 };
 
 interface DayStep { ask: string; lens: string }
@@ -263,9 +343,19 @@ export function firstWeekGuide(day: number, picks: FocusPick[]): FirstWeekDayGui
     return {
       day: d, why: WHY[d], focus, ask: null,
       lens: 'For each thing you worked on, write what has changed, what you did that helped, and the one step you will keep doing next week.',
-      untilThen: null, tomorrow: null,
+      untilThen: null, tomorrow: null, tomorrowAsk: null, tomorrowFocus: null,
     };
   }
-  const step = (focus?.id && ITEM_STEPS[focus.id]?.[d]) || (focus?.group ? STEPS[focus.group][d] : GENERIC[d]);
-  return { day: d, why: WHY[d], focus, ask: step.ask, lens: step.lens, untilThen: UNTIL_THEN[d] ?? null, tomorrow: TOMORROW[d] ?? null };
+  const stepFor = (day: number, pick: FocusPick | null): DayStep =>
+    (pick?.id && ITEM_STEPS[pick.id]?.[day]) || (pick?.group ? STEPS[pick.group][day] : GENERIC[day]);
+  const step = stepFor(d, focus);
+  const next = d + 1;
+  const tomorrowFocus = next < FIRST_WEEK_DAYS ? focusForDay(next, picks) : null;
+  return {
+    day: d, why: WHY[d], focus, ask: step.ask, lens: step.lens,
+    untilThen: (focus?.group ? UNTIL_GROUP[focus.group][d] : UNTIL_THEN[d]) ?? null,
+    tomorrow: TOMORROW[d] ?? null,
+    tomorrowAsk: next < FIRST_WEEK_DAYS ? stepFor(next, tomorrowFocus).ask : null,
+    tomorrowFocus,
+  };
 }

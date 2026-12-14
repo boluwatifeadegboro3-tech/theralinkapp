@@ -211,8 +211,22 @@ export default function StabilitySprint() {
             {t('stabilitySprint.plain.comeBackFor', { day: nextDay, title: days[nextDay - 1]?.title, defaultValue: 'Tomorrow, day {{day}}: {{title}}' })}
           </h2>
           {guide.tomorrow && <p className="mt-3 text-[15px] leading-relaxed text-foreground/85">{guide.tomorrow}</p>}
-          {nextFocus && <p className="mt-2 text-[14px] text-muted-foreground">{t('stabilitySprint.plain.forArea', { area: nextFocus.label, defaultValue: 'For: {{area}}' })}</p>}
-          {guide.untilThen && <p className="mt-5 border-t border-border pt-5 text-[15px] leading-relaxed text-foreground">{guide.untilThen}</p>}
+          {guide.tomorrowAsk && (
+            <div className="mt-5 rounded-2xl bg-forest/[0.06] p-5">
+              <p className="text-[13px] font-semibold text-forest">
+                {nextFocus
+                  ? t('stabilitySprint.plain.tomorrowFor', { area: nextFocus.label, defaultValue: 'Tomorrow is for: {{area}}' })
+                  : t('stabilitySprint.plain.tomorrowQuestion', "Tomorrow's question")}
+              </p>
+              <p className="mt-2 font-display text-[19px] leading-snug text-foreground">{guide.tomorrowAsk}</p>
+            </div>
+          )}
+          {guide.untilThen && (
+            <div className="mt-6 border-t border-border pt-6">
+              <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t('stabilitySprint.plain.untilThenLabel', 'Between now and then')}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-foreground">{guide.untilThen.replace(/^Until then, (.)/, (_m, c: string) => c.toUpperCase())}</p>
+            </div>
+          )}
           <p className="mt-4 text-[13px] text-muted-foreground">{t('stabilitySprint.plain.comeBackHint', 'Each day opens 24 hours after the last one.')}</p>
         </section>
         <Button onClick={() => navigate('/dashboard')} size="lg" variant="outline" className="h-12 w-full">

@@ -1,5 +1,15 @@
 # Roadmap
 
+## Current request (Dec 14, evening): screenshots and real-life standard
+- [x] Landing selector in one row on phones
+- [x] First week: tomorrow's own question, area-specific "between now and then", separate section on Home
+- [x] Therapist home: full name in greeting, Free plan banner removed, Book opens booking
+- [x] Situation Moments rewritten without breathing steps (breakup, argument, exam, jealousy, guilt, messaging an ex, thinking about them, three pressure Moments)
+- [x] Today's focus: steps for a situation must act on the situation
+- [x] Home leads with real-life situations
+- [ ] Library guides: 93 of 144 topic reads still end on a breathing "small step"; each needs rewriting by hand for its topic
+- [ ] Remaining feeling Moments (Anger, Grief, Lonely, Low, Overwhelmed and others) not yet gone through against the standard
+
 ## Current request (Dec 14, later): invitations, landing, brief and real-life help
 - [x] "Accept and connect" page says what actually went wrong and offers switching account (tested; cause confirmed from the saved invitation)
 - [x] Onboarding step 3: invite link or invite my therapist by email, for new visitors too (viewed as a new visitor; no invitation sent)
@@ -8,8 +18,6 @@
 - [x] Session brief: light card, new "Carried from earlier sessions" section (tested; no real brief generated)
 - [x] First week: one situation question and one practical step a day, breathing day replaced, breakup or divorce written specifically (tested)
 - [x] Thera: helps with the situation itself, asks one situation-specific question, recommends Theralink exercises (deployed; not tried in a live chat)
-- [ ] Same real-life standard across each Moment, Today's Focus steps and Library guides: not yet gone through one by one
-- [ ] Organise Home around real-life situations (after an argument, before an interview...): not started; needs the owner's go-ahead since it changes Home
 
 ## Current request (Dec 14): cleaner console, stronger first week, breathing room
 - [x] Workspace Notes: questionnaires removed, more space (viewed on computer and phone sizes)
