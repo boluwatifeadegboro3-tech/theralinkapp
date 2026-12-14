@@ -47,9 +47,12 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
     { when: t('clientLanding.w3When', 'With your therapist'), title: t('clientLanding.w3Title', 'Stay connected between sessions'), body: t('clientLanding.w3Body', 'If you see a therapist, they can send you practices and see only what you choose to share, so each session starts where you are.') },
   ];
   const steps = [
-    { title: t('clientLanding.s1Title', 'Check in'), body: t('clientLanding.s1Body', '30 seconds. No right answers.') },
-    { title: t('clientLanding.s2Title', 'Do one small step'), body: t('clientLanding.s2Body', 'Chosen for how today feels.') },
-    { title: t('clientLanding.s3Title', 'Notice the change'), body: t('clientLanding.s3Body', 'Week by week, in your own words.') },
+    { title: t('clientLanding.hw1Title', 'Tell it what is going on'), body: t('clientLanding.hw1Body', 'Choose what you are dealing with, from a breakup to burnout, or write it in your own words. Everything after this is built around it.') },
+    { title: t('clientLanding.hw2Title', 'Get help the moment it hits'), body: t('clientLanding.hw2Body', 'Panic, spiralling thoughts, anger, heartbreak, a night you cannot sleep. Open a two-minute Moment and follow the steps.') },
+    { title: t('clientLanding.hw3Title', 'Do one practical thing a day'), body: t('clientLanding.hw3Body', 'Your first week asks one question about your situation each day and gives you one thing to do about it. About five minutes.') },
+    { title: t('clientLanding.hw4Title', 'Talk it through with Thera'), body: t('clientLanding.hw4Body', 'Thera is the AI companion that knows what you chose. It helps you work out what to say, what to do next and which exercise fits.') },
+    { title: t('clientLanding.hw5Title', 'See what is actually helping'), body: t('clientLanding.hw5Body', 'A 30-second check-in. Over the weeks you see what lifts you and what sets things off, in your own words.') },
+    { title: t('clientLanding.hw6Title', 'Bring your therapist in'), body: t('clientLanding.hw6Body', 'If you have one, invite them. They see what you choose to share, send you practices and start each session where you really are.') },
   ];
   const privacy = [
     t('clientLanding.p1', 'Encrypted. Never used to train AI.'),
@@ -162,18 +165,27 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
         </section>
 
         <section id="how-it-works" aria-labelledby="landing-how" className="scroll-mt-20 pt-16 md:pt-28">
-          <Heading id="landing-how">{t('clientLanding.how1', 'Steadier in')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.how2', 'three steps.')}</span></Heading>
-          <ol className="mt-8 grid gap-3.5 md:mt-10 md:grid-cols-3 md:gap-5">
+          <Heading id="landing-how">{t('clientLanding.hwTitle1', 'From a hard moment')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.hwTitle2', 'to a better week.')}</span></Heading>
+          <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-muted-foreground md:text-[18px]">{t('clientLanding.hwLead', 'Here is what happens when you use Theralink, step by step.')}</p>
+          <ol className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
             {steps.map((s, i) => (
-              <li key={s.title} className="flex gap-4 rounded-[22px] border border-border/70 bg-card p-5 md:flex-col md:gap-3 md:p-7">
-                <span className="w-7 font-display text-[26px] leading-none text-primary" aria-hidden="true">{i + 1}</span>
-                <span>
-                  <span className="block text-[16px] font-semibold text-foreground">{s.title}</span>
-                  <span className="mt-1 block text-[14.5px] leading-relaxed text-muted-foreground">{s.body}</span>
-                </span>
+              <li key={s.title} className="rounded-[22px] border border-border/70 bg-card p-6 md:p-8">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-forest font-display text-[18px] text-forest-foreground" aria-hidden="true">{i + 1}</span>
+                <h3 className="mt-5 font-display text-[21px] leading-snug text-foreground">{s.title}</h3>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{s.body}</p>
               </li>
             ))}
           </ol>
+        </section>
+
+        <section id="pricing" aria-labelledby="landing-price" className="scroll-mt-20 pt-16 md:pt-28">
+          <div className="rounded-[28px] border border-forest/20 bg-forest/[0.06] p-7 md:p-12">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-forest">{t('clientLanding.priceEyebrow', 'Pricing')}</p>
+            <Heading id="landing-price">{t('clientLanding.priceTitle1', 'Free for you.')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.priceTitle2', 'Not a trial.')}</span></Heading>
+            <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-foreground/85 md:text-[18px]">{t('clientLanding.priceBody', 'Moments, the Toolkit, the Library, programmes, check-ins, your progress and working with your therapist are all free. No card, no adverts, no subscription. Therapists pay for Theralink, so the people they support do not have to.')}</p>
+            <p className="mt-4 max-w-2xl text-[14px] leading-relaxed text-muted-foreground">{t('clientLanding.priceNote', 'One optional extra: Thera, the AI companion, includes 100 replies a day for free. Thera Plus (£4.99 a month) is there only if you want more.')}</p>
+            <Link to="/onboarding" onClick={() => setIntent('client')} className="mt-7 inline-flex h-[52px] items-center justify-center rounded-full bg-forest px-7 text-base font-semibold text-forest-foreground hover:opacity-90">{t('clientLanding.startFree', 'Start free')}</Link>
+          </div>
         </section>
       </div>
 

@@ -55,6 +55,7 @@ function parseSessionPrep(rawInput: string, t: TFunction): PrepSection[] {
   // Icons follow the brief's own headings; sections stay in the order the brief gives them.
   const patterns = [
     { keywords: ['safety', 'risk', 'flag', 'concern'], title: t('sessionPrep.sections.areasOfConcern'), icon: AlertTriangle, color: 'text-destructive' },
+    { keywords: ['carried', 'earlier session'], title: t('sessionPrep.sections.keyPatterns'), icon: Clock, color: 'text-forest' },
     { keywords: ['since you last met', 'overview', 'mood', 'timeline'], title: t('sessionPrep.sections.quickOverview'), icon: TrendingDown, color: 'text-forest' },
     { keywords: ['between-session', 'between session', 'practice', 'homework'], title: t('sessionPrep.sections.keyPatterns'), icon: Check, color: 'text-forest' },
     { keywords: ['want to bring', 'topic', 'agenda'], title: t('sessionPrep.sections.suggestedSessionTopics'), icon: MessageSquare, color: 'text-forest' },
@@ -192,18 +193,28 @@ export function SessionPrepTab({
 
   return (
     <section aria-labelledby="ai-brief-title" className="space-y-5">
-      <div className="rounded-[22px] bg-forest p-6 text-white sm:p-7">
-        <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/75">{t('sessionPrep.kickerSinceLast', 'AI brief · since you last met')}</p>
-        <h3 id="ai-brief-title" className="mt-1.5 font-display text-[21px] leading-tight">{t('sessionPrep.titleBefore', 'What to know before you start')}</h3>
-        <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-white/85">{t('sessionPrep.descriptionBrief', 'Safety, what changed, the work they did, what they want to bring, and where the plan stands. Written only from what they shared and what you recorded; check it before relying on it.')}</p>
-        {selectedClientId && !isExternalClient && (
-          <div className="mt-3.5">
-            <SessionSnapshotStrip clientId={selectedClientId} tone="dark" />
+      <div className="rounded-[22px] border border-card-border bg-card p-6 sm:p-8">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+          <div className="min-w-0">
+            <h3 id="ai-brief-title" className="font-display text-[22px] leading-tight text-foreground">{t('sessionPrep.titleBeforeSession', 'Before the session')}</h3>
+            <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-muted-foreground">{t('sessionPrep.descriptionCarried', 'A short read for the minutes before you meet: safety, what to carry over from earlier sessions, how the time since went, the work they did, what they want to bring and where the plan stands.')}</p>
           </div>
-        )}
+          <Button
+            onClick={onGenerate}
+            disabled={!selectedClientId || isLoading}
+            className="h-12 w-full shrink-0 gap-2 rounded-full px-7 text-[14.5px] font-semibold sm:w-auto"
+          >
+            {isLoading ? <BrandLoader className="h-4 w-4" /> : sessionPrep ? <RefreshCw className="h-4 w-4" /> : null}
+            {isLoading
+              ? t('sessionPrep.generating')
+              : sessionPrep
+              ? t('sessionPrep.refreshBtn')
+              : t('sessionPrep.generateBtnPrepare', 'Prepare the brief')}
+          </Button>
+        </div>
         {activeClients.length > 1 && (
           <Select value={selectedClientId || ''} onValueChange={onClientSelect}>
-            <SelectTrigger className="mt-3.5 w-full border-white/30 bg-white/10 text-white sm:w-64" aria-label={t('sessionPrep.selectClient')}>
+            <SelectTrigger className="mt-6 h-11 w-full sm:w-64" aria-label={t('sessionPrep.selectClient')}>
               <SelectValue placeholder={t('sessionPrep.selectClient')} />
             </SelectTrigger>
             <SelectContent>
@@ -219,24 +230,12 @@ export function SessionPrepTab({
             </SelectContent>
           </Select>
         )}
-        <Button
-          onClick={onGenerate}
-          disabled={!selectedClientId || isLoading}
-          className="mt-5 h-12 w-full gap-2 rounded-full bg-white sm:w-auto sm:px-8 text-[14.5px] font-semibold text-forest hover:bg-white/90"
-        >
-          {isLoading ? (
-            <BrandLoader className="h-4 w-4" />
-          ) : sessionPrep ? (
-            <RefreshCw className="h-4 w-4" />
-          ) : (
-            <Brain className="h-4 w-4" />
-          )}
-          {isLoading
-            ? t('sessionPrep.generating')
-            : sessionPrep
-            ? t('sessionPrep.refreshBtn')
-            : t('sessionPrep.generateBtnShort', 'Write the brief')}
-        </Button>
+        {selectedClientId && !isExternalClient && (
+          <div className="mt-6 border-t border-border pt-6">
+            <SessionSnapshotStrip clientId={selectedClientId} />
+          </div>
+        )}
+        <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">{t('sessionPrep.sourceNote', 'Written with AI from what your client shared and what you recorded. It never diagnoses; check it against your own notes.')}</p>
       </div>
         <div className="space-y-4">
           {isLoading && (

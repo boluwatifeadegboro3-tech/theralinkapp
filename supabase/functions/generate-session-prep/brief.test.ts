@@ -15,7 +15,7 @@ const empty: BriefDataset = {
   lowestDays: [], clinicalTimeline: [],
 };
 
-Deno.test("the brief always has the six sections a therapist reads, in order", () => {
+Deno.test("the brief always has the seven sections a therapist reads, in order", () => {
   const brief = buildFallbackBrief(empty);
   let last = -1;
   BRIEF_HEADINGS.forEach((h, i) => {
@@ -29,6 +29,7 @@ Deno.test("the brief always has the six sections a therapist reads, in order", (
 Deno.test("with nothing recorded it says so and invents nothing", () => {
   const brief = buildFallbackBrief(empty);
   assert(brief.includes("No open safety flags."));
+  assert(brief.includes("No earlier session notes saved."));
   assert(brief.includes("No check-ins recorded yet."));
   assert(brief.includes("No practices sent yet."));
   assert(brief.includes("They have not added any topics."));
@@ -52,4 +53,18 @@ Deno.test("open flags lead, and the client's own topics and goals are carried th
   assert(brief.includes("- Overdue: Worry Tree (due Wed 5 Mar)"));
   assert(brief.includes('- Goal "Sleep through the night": working on it'));
   assert(brief.includes("Based on: 3 check-ins, 2 practices and 1 topic since Mon 3 Mar."));
+});
+
+Deno.test("earlier session notes are carried forward with their dates, before this week's figures", () => {
+  const brief = buildFallbackBrief({
+    ...empty,
+    carriedFromLastNote: ["Ask how the conversation with her manager went"],
+    earlierSessions: ["Mon 17 Feb: scan results due 6 Mar; agreed to tell her sister"],
+  });
+  const carried = brief.indexOf("2. Carried from earlier sessions");
+  const since = brief.indexOf("3. Since you last met");
+  const section = brief.slice(carried, since);
+  assert(section.includes("- To pick up from your last note: Ask how the conversation with her manager went"));
+  assert(section.includes("- Mon 17 Feb: scan results due 6 Mar; agreed to tell her sister"));
+  assert(!brief.includes("No earlier session notes saved."));
 });

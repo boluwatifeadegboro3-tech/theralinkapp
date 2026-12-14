@@ -10,3 +10,4 @@
 - Session topics use `session_agenda_items` owned by an active therapist–client connection; both participants can mark discussion status while identity is immutable and only authors can delete, preserving continuity without sharing across clinicians.
 - Workspace Plan holds only the treatment plan, tracked goals and coping plan; legacy milestones/private notes render only where already saved, so no client's earlier notes disappear.
 - Workspace Notes context shows check-ins and safety flags only (no questionnaire scores); SessionPrepTab keeps the brief's sections in the order the server returns them.
+- The brief's second section carries dated lines from earlier session notes (`earlierSessions` in generate-session-prep), so long-running threads are not lost between sessions.

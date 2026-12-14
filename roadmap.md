@@ -1,5 +1,16 @@
 # Roadmap
 
+## Current request (Dec 14, later): invitations, landing, brief and real-life help
+- [x] "Accept and connect" page says what actually went wrong and offers switching account (tested; cause confirmed from the saved invitation)
+- [x] Onboarding step 3: invite link or invite my therapist by email, for new visitors too (viewed as a new visitor; no invitation sent)
+- [x] Landing pages: six-step How it works for clients and therapists; pricing says free for clients (viewed on phone and computer sizes)
+- [x] Top bar on tablet and computer: Menu and Back, logo, Get support; Log out removed from the bar (not viewed signed in)
+- [x] Session brief: light card, new "Carried from earlier sessions" section (tested; no real brief generated)
+- [x] First week: one situation question and one practical step a day, breathing day replaced, breakup or divorce written specifically (tested)
+- [x] Thera: helps with the situation itself, asks one situation-specific question, recommends Theralink exercises (deployed; not tried in a live chat)
+- [ ] Same real-life standard across each Moment, Today's Focus steps and Library guides: not yet gone through one by one
+- [ ] Organise Home around real-life situations (after an argument, before an interview...): not started; needs the owner's go-ahead since it changes Home
+
 ## Current request (Dec 14): cleaner console, stronger first week, breathing room
 - [x] Workspace Notes: questionnaires removed, more space (viewed on computer and phone sizes)
 - [x] Workspace Plan: treatment plan, goals and coping plan only, more space (viewed on computer and phone sizes)

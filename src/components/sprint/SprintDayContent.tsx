@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -7,15 +7,17 @@ import { Check } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
-import { BreathingVisual } from '@/components/BreathingVisual';
+import { Link } from 'react-router-dom';
 
 interface SprintDayContentProps {
   dayNumber: number;
   onComplete: (reflection?: string) => void;
   isCompleting: boolean;
+  /** Today's question about the person's own situation; labels the writing box. */
+  question?: string | null;
 }
 
-export function SprintDayContent({ dayNumber, onComplete, isCompleting }: SprintDayContentProps) {
+export function SprintDayContent({ dayNumber, onComplete, isCompleting, question }: SprintDayContentProps) {
   const { t } = useTranslation('dashboard');
   const intensityLabels = [
     t('sprintDayContent.intensityLow'),
@@ -25,33 +27,20 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
   const [reflection, setReflection] = useState('');
   const [stressors, setStressors] = useState<{ text: string; intensity: number }[]>([]);
   const [newStressor, setNewStressor] = useState('');
-  const [breathingActive, setBreathingActive] = useState(false);
-  const [breathCount, setBreathCount] = useState(0);
-  const [breathElapsed, setBreathElapsed] = useState(0);
+  const [hardMoment, setHardMoment] = useState({ when: '', plan: '' });
   const [thoughts, setThoughts] = useState({ automatic: '', balanced: '' });
   const [triggers, setTriggers] = useState<string[]>([]);
   const [newTrigger, setNewTrigger] = useState('');
   const [selfTalk, setSelfTalk] = useState({ critic: '', compassion: '' });
-
-  useEffect(() => {
-    if (!breathingActive) return;
-    const interval = window.setInterval(() => {
-      if (document.visibilityState === 'hidden') return;
-      setBreathElapsed(previous => {
-        const next = previous + 1;
-        setBreathCount(Math.floor(next / 10));
-        if (next >= 40) setBreathingActive(false);
-        return next;
-      });
-    }, 1000);
-    return () => window.clearInterval(interval);
-  }, [breathingActive]);
 
   const handleComplete = () => {
     let reflectionText = reflection;
     const allStressors = [...stressors, ...(newStressor.trim() ? [{ text: newStressor.trim(), intensity: 1 }] : [])];
     if (dayNumber === 1 && allStressors.length > 0) {
       reflectionText = allStressors.map(s => `${s.text} (${intensityLabels[s.intensity]})`).join('; ') + (reflection ? ` | ${reflection}` : '');
+    }
+    if (dayNumber === 2 && (hardMoment.when.trim() || hardMoment.plan.trim())) {
+      reflectionText = `Hardest moment: ${hardMoment.when.trim()} | My plan: ${hardMoment.plan.trim()}` + (reflection ? ` | ${reflection}` : '');
     }
     if (dayNumber === 3 && thoughts.automatic) {
       reflectionText = t('sprintDayContent.thoughtPrefix', { thought: thoughts.automatic }) + (reflection ? ` | ${reflection}` : '');
@@ -67,10 +56,6 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
       reflectionText = t('sprintDayContent.criticCompassionPrefix', { critic: selfTalk.critic, compassion: selfTalk.compassion }) + (reflection ? ` | ${reflection}` : '');
     }
     onComplete(reflectionText);
-  };
-
-  const startBreathing = () => {
-    setBreathingActive(true);
   };
 
   return (
@@ -137,25 +122,33 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
             </div>
           )}
 
-          {/* Day 2: Breathing */}
+          {/* Day 2: a written plan for the hardest moment. Breathing is only an optional extra. */}
           {dayNumber === 2 && (
-            <div className="space-y-4 text-center">
-              <p className="text-[15px] leading-relaxed text-foreground/85">
-                Breathe in gently for four seconds, then out for six, without holding your breath. Follow four cycles if comfortable; stop if you feel dizzy or strained.
-              </p>
-              <div className="py-8">
-                <BreathingVisual phase={breathingActive && breathElapsed % 10 < 4 ? 'inhale' : 'exhale'} inhaleSeconds={4} exhaleSeconds={6}><span>{breathCount}/4</span></BreathingVisual>
-                {breathingActive && <p role="timer" className="mt-3 text-sm text-muted-foreground">{breathElapsed % 10 < 4 ? 'Breathe in' : 'Breathe out'} · {40 - breathElapsed} seconds</p>}
+            <div className="space-y-5">
+              <div>
+                <label htmlFor="hard-moment-when" className="mb-2 block text-[13px] font-medium text-muted-foreground">The moment that is hardest</label>
+                <Textarea
+                  id="hard-moment-when"
+                  placeholder="When and where it usually happens"
+                  value={hardMoment.when}
+                  onChange={e => setHardMoment(prev => ({ ...prev, when: e.target.value }))}
+                  rows={2}
+                />
               </div>
-              {!breathingActive && breathCount < 4 && (
-                <Button onClick={startBreathing} variant="outline">
-                  {breathCount === 0 ? t('sprintDayContent.day2.startBreathing') : t('sprintDayContent.day2.continue')}
-                </Button>
-              )}
-              {breathCount >= 4 && (
-                <p className="text-sm text-success font-medium">{t('sprintDayContent.day2.completedCycles')}</p>
-              )}
-              {breathingActive && <Button variant="ghost" onClick={() => setBreathingActive(false)}>Pause</Button>}
+              <div>
+                <label htmlFor="hard-moment-plan" className="mb-2 block text-[13px] font-medium text-muted-foreground">What I will do when it comes</label>
+                <Textarea
+                  id="hard-moment-plan"
+                  placeholder="The first thing I will do, who I will contact, what I will not do"
+                  value={hardMoment.plan}
+                  onChange={e => setHardMoment(prev => ({ ...prev, plan: e.target.value }))}
+                  rows={3}
+                />
+              </div>
+              <p className="text-[13px] leading-relaxed text-muted-foreground">
+                If your body is tense right now and you want to settle it first, you can{' '}
+                <Link to="/emergency-calm?start=breathing" className="font-semibold text-forest underline underline-offset-2">open a two-minute breathing exercise</Link>. It is optional.
+              </p>
             </div>
           )}
 
@@ -287,7 +280,7 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
           {/* Optional reflection for all days */}
           <div>
             <label className="mb-2 block text-[13px] font-medium text-muted-foreground">
-              {dayNumber === 7 ? t('sprintDayContent.finalReflectionLabel') : t('sprintDayContent.optionalThoughtsLabel')}
+              {dayNumber === 7 ? t('sprintDayContent.finalReflectionLabel') : question || t('sprintDayContent.optionalThoughtsLabel')}
             </label>
             <Textarea
               placeholder={t('sprintDayContent.reflectionPlaceholder')}

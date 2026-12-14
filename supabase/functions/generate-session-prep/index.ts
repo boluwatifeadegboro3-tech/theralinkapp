@@ -319,6 +319,16 @@ Deno.serve(async (req) => {
       clientTopics: agenda.filter((a) => a.author_user_id !== therapistId).map((a) => compactText(a.text, 200)),
       therapistTopics: agenda.filter((a) => a.author_user_id === therapistId).map((a) => compactText(a.text, 200)),
       carriedFromLastNote: notes.filter((n: any) => n.note_type !== 'session_prep').slice(0, 2).flatMap((n: any) => [compactText(n.next_session_focus, 240), ...(Array.isArray(n.action_items) ? n.action_items.map((i: unknown) => compactText(i, 160)) : [])]).filter(Boolean).slice(0, 6),
+      // Earlier notes, dated, so things said weeks ago are not lost: themes, what was agreed, what to pick up.
+      earlierSessions: notes.filter((n: any) => n.note_type !== 'session_prep').slice(0, 6).map((n: any) => {
+        const parts = [
+          Array.isArray(n.key_themes) && n.key_themes.length ? `themes: ${n.key_themes.map((k: unknown) => compactText(k, 60)).filter(Boolean).join(', ')}` : '',
+          Array.isArray(n.action_items) && n.action_items.length ? `agreed: ${n.action_items.map((i: unknown) => compactText(i, 120)).filter(Boolean).join('; ')}` : '',
+          n.next_session_focus ? `to pick up: ${compactText(n.next_session_focus, 200)}` : '',
+          !n.next_session_focus && !(Array.isArray(n.key_themes) && n.key_themes.length) ? compactText(n.content || n.note_content, 260) : '',
+        ].filter(Boolean);
+        return parts.length ? `${dateOnly(n.session_date || n.created_at)}: ${parts.join('. ')}` : '';
+      }).filter(Boolean),
       plan: planRow || planGoals.length ? {
         workingOn: compactText(planRow?.presenting_concerns, 300),
         approach: compactText(planRow?.approach, 240),

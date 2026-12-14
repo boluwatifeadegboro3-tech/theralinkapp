@@ -5,6 +5,7 @@
 
 export const BRIEF_HEADINGS = [
   'Safety first',
+  'Carried from earlier sessions',
   'Since you last met',
   'Between-session work',
   'What they want to bring',
@@ -35,6 +36,8 @@ export interface BriefDataset {
   clientTopics: string[];
   therapistTopics: string[];
   carriedFromLastNote: string[];
+  /** Dated lines from earlier session notes: themes, what was agreed, what to pick up. */
+  earlierSessions?: string[];
   plan: { workingOn: string; approach: string; betweenSessions: string; reviewDate: string; goals: string[] } | null;
   risk: { activeRiskFlags: string[]; recentResolvedRiskFlags: string[]; safeguardingAlerts: string[] };
   lowestDays: string[];
@@ -55,24 +58,27 @@ Rules:
 - Bullets only, at most four per section, at most 25 words each.
 - No introduction and no closing remarks.
 
-Output exactly these six numbered headings, in this order:
+Output exactly these seven numbered headings, in this order:
 
 1. Safety first
 Open risk flags and safeguarding alerts that are not reviewed, with dates. Then the lowest mood or highest stress days since the last session. If there is nothing, say "No open safety flags."
 
-2. Since you last met
+2. Carried from earlier sessions
+What the therapist's own earlier session notes say that is easy to forget and still matters today, each with the date of the note it comes from: dates or events the client said were coming (say if the date has now passed or is this week), what they agreed to try, people or situations named in more than one note, and anything the therapist wrote to pick up. Use only what the notes say. If there are no earlier notes, say "No earlier session notes saved."
+
+3. Since you last met
 How many check-ins since the last session, and how mood, stress, sleep and energy moved, with figures. The feelings they chose most. One or two short quotes that show what the time was like.
 
-3. Between-session work
+4. Between-session work
 Practices you sent: how many were done, which are outstanding or overdue, and anything they wrote about them. Tools or Moments they chose to use themselves.
 
-4. What they want to bring
-Topics the client added for this session, in their words, first. Then topics the therapist added, and anything the last session note said to pick up.
+5. What they want to bring
+Topics the client added for this session, in their words, first. Then topics the therapist added.
 
-5. Plan and goals
+6. Plan and goals
 Where each tracked goal stands and whether anything since the last session bears on it. If the review date is near or past, say so. If there is no plan, say "No treatment plan saved yet."
 
-6. Suggested focus and questions
+7. Suggested focus and questions
 Up to three things worth the time in this session, most important first, each tied to something above. Then up to three open questions the therapist could ask, phrased as they would be said aloud.
 
 End with one final line starting "Based on:" stating how much this rests on (for example "Based on: 5 check-ins, 2 practices and 1 topic since 3 Mar. Limited evidence, treat as a starting point.").`;
@@ -107,23 +113,25 @@ export function buildFallbackBrief(d: BriefDataset): string {
     ...list(safety, 'No open safety flags.', 6),
     ...d.lowestDays.slice(0, 2).map((l) => `- ${l}`),
     '',
-    '2. Since you last met',
+    '2. Carried from earlier sessions',
+    ...list([...d.carriedFromLastNote.map((t) => `To pick up from your last note: ${t}`), ...(d.earlierSessions ?? [])], 'No earlier session notes saved.', 6),
+    '',
+    '3. Since you last met',
     ...list(figures, 'No check-ins recorded yet.', 5),
     ...d.inTheirWords.slice(-2).map((q) => `- In their words: ${q}`),
     '',
-    '3. Between-session work',
+    '4. Between-session work',
     ...list(practiceLines, 'No practices sent yet.', 5),
     ...d.toolsUsed.slice(-3).map((u) => `- Chose themselves: ${u}`),
     '',
-    '4. What they want to bring',
+    '5. What they want to bring',
     ...list(d.clientTopics.map((t) => `From them: ${t}`), 'They have not added any topics.', 5),
     ...d.therapistTopics.slice(0, 3).map((t) => `- From you: ${t}`),
-    ...d.carriedFromLastNote.slice(0, 2).map((t) => `- From your last note: ${t}`),
     '',
-    '5. Plan and goals',
+    '6. Plan and goals',
     ...list(planLines, 'No treatment plan saved yet.', 8),
     '',
-    '6. Suggested focus and questions',
+    '7. Suggested focus and questions',
     '- The written suggestions are unavailable right now, so this brief lists the records only. Clinical judgement remains with you.',
     '',
     `Based on: ${m.checkInsSinceLastSession} check-in${m.checkInsSinceLastSession === 1 ? '' : 's'}, ${d.practices.sent} practice${d.practices.sent === 1 ? '' : 's'} and ${d.clientTopics.length} topic${d.clientTopics.length === 1 ? '' : 's'} since ${d.sinceLastSessionLabel}.`,

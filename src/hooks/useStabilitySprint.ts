@@ -1,4 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { FIRST_WEEK_TITLES } from '@/lib/firstWeekGuide';
 import type { TFunction } from 'i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -17,7 +18,8 @@ const SPRINT_DAY_NUMBERS = [1, 2, 3, 4, 5, 6, 7] as const;
 export function sprintDays(t: TFunction): { day: number; title: string; subtitle: string }[] {
   return SPRINT_DAY_NUMBERS.map((day) => ({
     day,
-    title: t(`tools:stabilitySprint.days.${day}.title`),
+    // New keys with the authored English as default, so no language shows the old breathing-day title.
+    title: t(`tools:stabilitySprint.guided.days.${day}`, FIRST_WEEK_TITLES[day]),
     subtitle: t(`tools:stabilitySprint.days.${day}.subtitle`),
   }));
 }

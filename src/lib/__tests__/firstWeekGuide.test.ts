@@ -18,9 +18,9 @@ describe('Your first week follows the chosen focus areas', () => {
     const day1 = firstWeekGuide(1, picks);
     const day2 = firstWeekGuide(2, picks);
     expect(day1.focus?.label).toBe('label:grieving_someone');
-    expect(day1.lens).toMatch(/who is missing/i);
+    expect(day1.ask).toMatch(/who is missing/i);
     expect(day2.focus?.label).toBe('label:money_stress');
-    expect(day2.lens).toMatch(/meeting|balance/i);
+    expect(day2.lens).toMatch(/owed|debt advice/i);
   });
 
   it('gives a reason to come back on every day but the last', () => {
@@ -50,4 +50,27 @@ describe('Your first week follows the chosen focus areas', () => {
       }
     }
   });
+
+  it('asks about the situation every working day, and never answers a real problem with breathing', () => {
+    for (const group of LIFE_EXPERIENCE_GROUPS) {
+      for (const item of group.items) {
+        const picks = orderFocusPicks([item.id], [], label);
+        for (let day = 1; day < FIRST_WEEK_DAYS; day += 1) {
+          const guide = firstWeekGuide(day, picks);
+          expect(guide.ask, `${item.id} day ${day}`).toMatch(/\?$/);
+          expect(`${guide.ask} ${guide.lens} ${guide.why} ${guide.untilThen}`, `${item.id} day ${day}`).not.toMatch(/breath/i);
+        }
+      }
+    }
+  });
+
+  it('speaks to a breakup or divorce directly, with a plan rather than a calming exercise', () => {
+    const picks = orderFocusPicks(['breakup_or_divorce'], [], label);
+    expect(firstWeekGuide(1, picks).ask).toMatch(/how recent/i);
+    const day2 = firstWeekGuide(2, picks);
+    expect(day2.ask).toMatch(/contact them/i);
+    expect(day2.lens).toMatch(/draft it here and decide in the morning/i);
+    expect(firstWeekGuide(5, picks).lens).toMatch(/mute/i);
+  });
 });
+

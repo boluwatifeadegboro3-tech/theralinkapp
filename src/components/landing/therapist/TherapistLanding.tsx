@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { BellRing, Layers, Search, ShieldCheck } from 'lucide-react';
 import workspaceHero from '@/assets/therapist-workspace-hero.webp';
 import consolePreview from '@/assets/landing-therapist-preview.webp';
+import { THERAPIST_PRICING } from '@/lib/therapistSubscription';
 
 type Audience = 'therapist' | 'client';
 
@@ -42,9 +43,17 @@ export function TherapistLanding({ onAudienceChange, faq }: { onAudienceChange: 
     { when: t('therapistLanding.w3When', 'Your clients'), title: t('therapistLanding.w3Title', 'Free for them, simple to join'), body: t('therapistLanding.w3Body', 'Import your list or send one link. They join on any phone and never pay for Theralink.') },
   ];
   const steps = [
-    { title: t('therapistLanding.s1Title', 'Create your profile'), body: t('therapistLanding.s1Body', 'About 5 minutes.') },
-    { title: t('therapistLanding.s2Title', 'Invite your clients'), body: t('therapistLanding.s2Body', 'Send one link. Free for them.') },
-    { title: t('therapistLanding.s3Title', 'Walk in prepared'), body: t('therapistLanding.s3Body', 'They check in. You read the summary.') },
+    { title: t('therapistLanding.hw1Title', 'Set up in about five minutes'), body: t('therapistLanding.hw1Body', 'Your profile, your session fee and your hours. Nothing to install.') },
+    { title: t('therapistLanding.hw2Title', 'Bring your clients with you'), body: t('therapistLanding.hw2Body', 'Import your list from a spreadsheet or send one link. Clients join on any phone and it costs them nothing.') },
+    { title: t('therapistLanding.hw3Title', 'See the week, not just the hour'), body: t('therapistLanding.hw3Body', 'Clients check in and do the practices you send. Theralink reminds them, so you do not have to chase.') },
+    { title: t('therapistLanding.hw4Title', 'Read one brief before each session'), body: t('therapistLanding.hw4Body', 'Safety first, what to carry over from earlier sessions, what changed, what they want to bring and where the plan stands.') },
+    { title: t('therapistLanding.hw5Title', 'Run the session in one place'), body: t('therapistLanding.hw5Body', 'Video, notes beside the call, the treatment plan and goals. No switching between five tools.') },
+    { title: t('therapistLanding.hw6Title', 'Get paid before you meet'), body: t('therapistLanding.hw6Body', 'Clients pay when they book and the money goes to your own account. Fewer no-shows, no invoices to chase.') },
+  ];
+  const plans = [
+    { name: t('therapistLanding.planFree', 'Free'), price: '£0', per: '', body: t('therapistLanding.planFreeBody', 'Up to 3 clients, with every feature. No card needed.') },
+    { name: t('therapistLanding.planStarter', 'Starter'), price: `£${THERAPIST_PRICING.starter_monthly.amount}`, per: t('therapistLanding.perMonth', 'a month'), body: t('therapistLanding.planStarterBody', 'Up to 10 clients.') },
+    { name: t('therapistLanding.planPro', 'Pro'), price: `£${THERAPIST_PRICING.pro_monthly.amount}`, per: t('therapistLanding.perMonth', 'a month'), body: t('therapistLanding.planProBody', 'Unlimited clients.') },
   ];
   const trust = [
     t('therapistLanding.p1', 'Encrypted. Never used to train AI.'),
@@ -153,18 +162,35 @@ export function TherapistLanding({ onAudienceChange, faq }: { onAudienceChange: 
         </section>
 
         <section id="th-how-it-works" aria-labelledby="th-landing-how" className="scroll-mt-20 pt-16 md:pt-28">
-          <Heading id="th-landing-how">{t('therapistLanding.how1', 'Ready in')} <span className="italic font-light text-[#4b7a63]">{t('therapistLanding.how2', 'minutes.')}</span></Heading>
-          <ol className="mt-8 grid gap-3.5 md:mt-10 md:grid-cols-3 md:gap-5">
+          <Heading id="th-landing-how">{t('therapistLanding.hwTitle1', 'From sign-up')} <span className="italic font-light text-[#4b7a63]">{t('therapistLanding.hwTitle2', 'to a prepared session.')}</span></Heading>
+          <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-muted-foreground md:text-[18px]">{t('therapistLanding.hwLead', 'What using Theralink looks like, from your first day to the minutes before a client arrives.')}</p>
+          <ol className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
             {steps.map((s, i) => (
-              <li key={s.title} className="flex gap-4 rounded-[22px] border border-border/70 bg-card p-5 md:flex-col md:gap-3 md:p-7">
-                <span className="w-7 font-display text-[26px] leading-none text-primary" aria-hidden="true">{i + 1}</span>
-                <span>
-                  <span className="block text-[16px] font-semibold text-foreground">{s.title}</span>
-                  <span className="mt-1 block text-[14.5px] leading-relaxed text-muted-foreground">{s.body}</span>
-                </span>
+              <li key={s.title} className="rounded-[22px] border border-border/70 bg-card p-6 md:p-8">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-forest font-display text-[18px] text-forest-foreground" aria-hidden="true">{i + 1}</span>
+                <h3 className="mt-5 font-display text-[21px] leading-snug text-foreground">{s.title}</h3>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{s.body}</p>
               </li>
             ))}
           </ol>
+        </section>
+
+        <section id="pricing" aria-labelledby="th-landing-price" className="scroll-mt-20 pt-16 md:pt-28">
+          <Heading id="th-landing-price">{t('therapistLanding.priceTitle1', 'Simple pricing.')} <span className="italic font-light text-[#4b7a63]">{t('therapistLanding.priceTitle2', 'Free for your clients.')}</span></Heading>
+          <div className="mt-8 rounded-[22px] border border-forest/20 bg-forest/[0.06] p-6 md:mt-10 md:p-8">
+            <h3 className="font-display text-[22px] leading-snug text-foreground">{t('therapistLanding.priceClientsTitle', 'Theralink is free for clients')}</h3>
+            <p className="mt-2.5 max-w-3xl text-[15px] leading-relaxed text-foreground/85">{t('therapistLanding.priceClientsBody', 'Your clients never pay to join you, check in, do the practices you send or message you, and you are never charged for what they use. Your plan is the only cost.')}</p>
+          </div>
+          <ul className="mt-5 grid gap-5 md:grid-cols-3 md:gap-6">
+            {plans.map((plan) => (
+              <li key={plan.name} className="rounded-[22px] border border-border/70 bg-card p-6 md:p-8">
+                <h3 className="font-sans text-[16px] font-semibold text-foreground">{plan.name}</h3>
+                <p className="mt-3 font-display text-[34px] leading-none text-foreground">{plan.price}<span className="ml-1.5 font-sans text-[14px] text-muted-foreground">{plan.per}</span></p>
+                <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">{plan.body}</p>
+              </li>
+            ))}
+          </ul>
+          <Link to="/become-therapist#pricing" className="mt-6 inline-flex min-h-11 items-center text-[15px] font-semibold text-forest hover:underline">{t('therapistLanding.priceLink', 'See everything in each plan')} →</Link>
         </section>
       </div>
 

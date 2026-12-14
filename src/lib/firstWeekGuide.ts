@@ -1,5 +1,8 @@
 // "Your first week": seven short steps, each one applied to something the
 // person chose as a focus area, so the week works on what they came for.
+// Each day asks one question about their actual situation and gives one
+// practical thing to do about it. Breathing is never the answer to a problem
+// that needs solving; it is offered only as an optional extra.
 // Everything here is authored text. Nothing is inferred about the person:
 // the only personal input is the list of areas they selected themselves.
 
@@ -12,6 +15,8 @@ export interface FocusPick {
   group: LifeExperienceGroup | null;
   /** The area in the person's own or chosen words. */
   label: string;
+  /** The chosen item, when it came from the list; lets a day speak to that exact situation. */
+  id?: string;
 }
 
 export interface FirstWeekDayGuide {
@@ -20,7 +25,9 @@ export interface FirstWeekDayGuide {
   why: string;
   /** The chosen area this day is applied to; null when none was chosen. */
   focus: FocusPick | null;
-  /** How to apply today's step to that area. */
+  /** One question about their situation, answered in their own words. Null on the last day. */
+  ask: string | null;
+  /** The practical thing to do today about that area. */
   lens: string;
   /** Something small to carry into the rest of the day. */
   untilThen: string | null;
@@ -47,7 +54,7 @@ export function orderFocusPicks(ids: string[], customEntries: string[], labelFor
   const longest = Math.max(0, ...[...byGroup.values()].map((v) => v.length));
   for (let round = 0; round < Math.max(longest, 1); round += 1) {
     for (const [group, items] of byGroup) {
-      if (items[round]) picks.push({ group, label: labelFor(items[round]) });
+      if (items[round]) picks.push({ group, label: labelFor(items[round]), id: items[round] });
     }
     if (round === 0) customs.forEach((label) => picks.push({ group: null, label }));
   }
@@ -60,116 +67,191 @@ export function focusForDay(day: number, picks: FocusPick[]): FocusPick | null {
   return picks[(day - 1) % picks.length];
 }
 
+/** What each day is for. Shown as the day's title. */
+export const FIRST_WEEK_TITLES: Record<number, string> = {
+  1: 'Say what is actually going on',
+  2: 'A plan for the hardest moment',
+  3: 'The thought that keeps it going',
+  4: 'A fairer way to see it',
+  5: 'What sets it off, and what you will do',
+  6: 'How you speak to yourself about it',
+  7: 'Look back and choose what to keep',
+};
+
 const WHY: Record<number, string> = {
-  1: 'Before anything can change, it helps to see clearly what you are carrying. Most people find the list is shorter, and more specific, than the feeling.',
-  2: 'Stress is in the body before it is a thought. A longer out-breath slows the heart and tells the body it is safe enough to settle.',
-  3: 'A feeling usually follows a thought that arrives too fast to notice. Catching it in words is the skill the rest of the week builds on.',
-  4: 'A balanced thought is not positive thinking. It is the fuller picture, including the parts a stressed mind leaves out.',
-  5: 'Hard moments rarely come from nowhere. Knowing what sets them off gives you a few seconds of warning, and a choice.',
-  6: 'How you speak to yourself after a hard moment decides how long it lasts. This is practice, not a change of personality.',
-  7: 'Looking back turns a week of exercises into something you know about yourself.',
+  1: 'Nothing gets easier while it stays a blur. Putting the situation into plain words shows you which part hurts most and which part you can do something about.',
+  2: 'The worst moments are usually predictable: a time of day, a place, a message. Deciding now what you will do in that moment is what gets you through it when it comes.',
+  3: 'Under most stuck situations there is one sentence your mind keeps repeating. Once you can see it written down, you can work with it instead of obeying it.',
+  4: 'A fairer view is not positive thinking. It is the whole picture, including the parts a hurting mind leaves out, and it usually points to a next step.',
+  5: 'Hard moments rarely come from nowhere. Knowing what sets them off, and having a plan for each one, turns a surprise into something you were ready for.',
+  6: 'How you speak to yourself after a hard moment decides how long it lasts. A fairer voice is not letting yourself off; it is what lets you keep going.',
+  7: 'Looking back turns a week of small steps into something you know about yourself and can use again.',
 };
 
 const TOMORROW: Record<number, string> = {
-  1: 'Tomorrow you learn the quickest way to settle your body when one of these flares up.',
-  2: 'Tomorrow you look at what your mind says when the pressure rises.',
-  3: 'Tomorrow you take this same thought and test it.',
-  4: 'Tomorrow you map what sets things off, so hard moments stop arriving as a surprise.',
-  5: 'Tomorrow is about the voice you use with yourself when things go wrong.',
+  1: 'Tomorrow you make a plan for the hardest moment of your day, so it stops catching you out.',
+  2: 'Tomorrow you find the thought that keeps this going.',
+  3: 'Tomorrow you take that same thought and test it against what you actually know.',
+  4: 'Tomorrow you map what sets things off, and decide what you will do each time.',
+  5: 'Tomorrow is about the way you speak to yourself when it goes wrong.',
   6: 'Tomorrow you look back over the week in your own words and choose what to keep.',
 };
 
 const UNTIL_THEN: Record<number, string> = {
-  1: 'Until then, when one of these comes up, notice it and name it to yourself. That is all.',
-  2: 'Until then, try three slow out-breaths the next time you feel your shoulders rise.',
-  3: 'Until then, if the thought returns, say "there is that thought again" and carry on.',
-  4: 'Until then, read your balanced thought once more this evening.',
-  5: 'Until then, if one of these shows up, take one slow breath before you respond.',
-  6: 'Until then, when the critic speaks, answer once with the kinder line you wrote.',
+  1: 'Until then, do the one small thing you wrote down. If you did not write one, choose it now.',
+  2: 'Until then, use your plan once, even if the moment is a small one. Notice what helped and what you would change.',
+  3: 'Until then, when the thought returns, say "there is that thought again" and carry on with what you were doing.',
+  4: 'Until then, read your fairer version once this evening and act on the next step it points to.',
+  5: 'Until then, when one of these shows up, do what you planned for it rather than what you usually do.',
+  6: 'Until then, when the harsh voice speaks, answer it once with the fairer line you wrote.',
 };
 
-const GENERIC_LENS: Record<number, string> = {
-  1: 'Start with what brought you here, in your own words, then anything else that is weighing on you.',
-  2: 'Use this the next time it starts to build, before you do anything else.',
-  3: 'Catch the thought that comes with it, the sentence your mind repeats most.',
-  4: 'Write what you know for certain, and what your mind has been filling in.',
-  5: 'Notice what comes just before it: a time of day, a place, a person, being tired.',
-  6: 'Write what you tell yourself about it, then what you would say to a friend in the same place.',
-  7: 'For each thing you worked on, note one thing you understand better than you did a week ago.',
+interface DayStep { ask: string; lens: string }
+
+const GENERIC: Record<number, DayStep> = {
+  1: { ask: 'What is happening, and which part of it is hardest right now?', lens: 'Write what brought you here in plain words, then anything else weighing on you. Finish with one thing about it that is in your hands this week.' },
+  2: { ask: 'When in your day does this hit hardest?', lens: 'Name that moment, then write exactly what you will do when it comes: who you will contact, where you will go, what you will do with your hands.' },
+  3: { ask: 'What sentence does your mind repeat about this?', lens: 'Write it word for word, as harsh or as frightened as it really sounds.' },
+  4: { ask: 'What do you know for certain, and what is your mind filling in?', lens: 'Write both, then the next step the certain part points to.' },
+  5: { ask: 'What tends to happen just before it gets bad?', lens: 'List what sets it off: a time, a place, a person, being tired. For the one that happens most, decide what you will do next time.' },
+  6: { ask: 'What do you say to yourself about this that you would never say to a friend?', lens: 'Write it, then write what you would say to a friend in exactly your position.' },
 };
 
-const LENS: Record<LifeExperienceGroup, Record<number, string>> = {
+const STEPS: Record<LifeExperienceGroup, Record<number, DayStep>> = {
   daily_life_and_self: {
-    1: 'List what is taking up the most room in your head and body right now. Naming it is the first way to make it smaller.',
-    2: 'When your mind will not slow down, the out-breath is the one lever you can pull directly. Use it again tonight before bed.',
-    3: 'Notice the thought that arrives when everything feels too much, often something like "I can\'t cope with this".',
-    4: 'Yesterday\'s thought probably leaves out the days you did cope. Write the version that includes them.',
-    5: 'Look for what comes just before the overwhelm: a time of day, too little sleep, too many open tasks.',
-    6: 'Tiredness makes the inner voice harsher. Write what you would say to a friend who was this worn out.',
+    1: { ask: 'What is taking up the most room in your head: one big thing, or lots of small ones piling up?', lens: 'Empty it onto the page, everything, in any order. Then mark the one item that would bring the most relief if it were dealt with.' },
+    2: { ask: 'When does it tip from busy into too much: mornings, late at night, a certain task?', lens: 'For that moment, write the one thing you will do first and the things you will let wait until tomorrow. Decide it now, so you do not have to decide it then.' },
+    3: { ask: 'What does your mind say when it all piles up?', lens: 'Catch the exact sentence, often something like "I can\'t cope" or "I am behind on everything".' },
+    4: { ask: 'What have you actually got through in the last week, even badly?', lens: 'Write the version of yesterday\'s thought that includes those. Then cut today down to three things, and choose which comes first.' },
+    5: { ask: 'What comes just before the overwhelm: too little sleep, too many open tasks, no break, saying yes too often?', lens: 'Pick the one you can change this week and write the change: an earlier night, one task dropped, one "no".' },
+    6: { ask: 'What do you call yourself when you are worn out and behind?', lens: 'Write it, then what you would say to a friend who was this tired. Add one thing you will give yourself permission not to do this week.' },
   },
   relationships: {
-    1: 'Include the people in it: who you are worried about, missing or in conflict with.',
-    2: 'Slow breathing before a hard conversation, or after one, brings your body down so you can choose your words.',
-    3: 'Catch the thought you have about what the other person thinks or feels about you.',
-    4: 'You cannot read their mind. Write what you actually know, and what you are filling in.',
-    5: 'Notice what sets it off: a tone of voice, silence after a message, being left out.',
-    6: 'Write what you tell yourself about why this is hard, then what a kind friend would say.',
+    1: { ask: 'Who is this about, and what happened most recently between you?', lens: 'Write what was said or done, as a camera would have recorded it. Then write what you wish had happened instead.' },
+    2: { ask: 'When are you most tempted to say or send something you will regret: late at night, straight after a message, when you are alone?', lens: 'Write what you will do in that moment instead. A rule helps: draft it here, wait until morning, then decide whether to send it.' },
+    3: { ask: 'What do you believe the other person thinks or feels about you right now?', lens: 'Write that belief as one sentence.' },
+    4: { ask: 'What have they actually said or done, and what are you guessing?', lens: 'Separate the two. If something still needs saying, write it as "When you..., I felt..., and I need...". You do not have to send it.' },
+    5: { ask: 'What sets it off: a tone of voice, silence after a message, being left out, a certain subject?', lens: 'Choose the one that happens most and decide what you will say or do next time. One calm sentence, written here, is enough.' },
+    6: { ask: 'What are you telling yourself about your part in this?', lens: 'Write what is fairly yours to own, and what is not yours to carry. If you owe someone a repair, write the first line of it.' },
   },
   loss_and_change: {
-    1: 'Name what has changed or who is missing. Grief and change count as weight even on days when nothing new has gone wrong.',
-    2: 'Grief moves through the body in waves. A long out-breath will not remove the wave; it helps you stay steady while it passes.',
-    3: 'Catch the thought that comes with the ache, such as "I should be over this by now".',
-    4: 'Loss has no timetable. Write a version that makes room for missing them and for carrying on.',
-    5: 'Notice what brings it back: dates, places, songs, quiet evenings. Knowing them lets you plan for them.',
-    6: 'Write what you tell yourself about how you are handling this, then what you would say to someone else in your place.',
+    1: { ask: 'What has changed, or who is missing, and what part of daily life does it touch most?', lens: 'Name it plainly. Then name the practical thing that is hardest now: evenings, meals, paperwork, telling people.' },
+    2: { ask: 'When does it hit hardest: a time of day, a place, a date coming up?', lens: 'Plan that moment. Write who you could be with or call, what you will do, and one thing that lets you remember without being flattened by it.' },
+    3: { ask: 'What does your mind say about how you are coping?', lens: 'Catch it, often "I should be over this by now" or "I will never feel normal again".' },
+    4: { ask: 'What would you say to someone else this far into the same loss?', lens: 'Write a version that leaves room for missing what was and for carrying on. Then name one ordinary thing you will pick back up this week.' },
+    5: { ask: 'What brings it back: dates, places, songs, quiet evenings, other people\'s good news?', lens: 'For the next one you can see coming, write a plan: where you will be, who knows, and what you will do afterwards.' },
+    6: { ask: 'What are you blaming yourself for?', lens: 'Write it, then separate what you could have known at the time from what you only know now.' },
   },
   identity_and_meaning: {
-    1: 'Include the doubts about yourself: where you feel not good enough, lost or unsure who you are.',
-    2: 'Self-doubt tightens the chest and shortens the breath. Slowing it gives you a steadier place to think from.',
-    3: 'Catch the sentence you say about yourself most often.',
-    4: 'Treat yesterday\'s sentence as a claim, not a fact. Write what the evidence on both sides shows.',
-    5: 'Notice when the doubt is loudest: comparing yourself, being watched, making a mistake.',
-    6: 'This step matters most for what you chose. Write the critic\'s line, then answer it as you would for someone you respect.',
+    1: { ask: 'Where does the doubt show up most: at work, with people, in the mirror, about your direction?', lens: 'Describe the last time it showed up: where you were, what happened, what you did next.' },
+    2: { ask: 'What do you avoid or put off because of it?', lens: 'Choose one small version of that thing to do this week, small enough that you would bet on yourself doing it. Write when and where.' },
+    3: { ask: 'What is the sentence you say about yourself most often?', lens: 'Write it exactly as it sounds in your head.' },
+    4: { ask: 'What evidence is there for that sentence, and what evidence is there against it?', lens: 'List both, honestly. Then write a version a fair judge would sign.' },
+    5: { ask: 'When is the doubt loudest: comparing yourself, being watched, making a mistake, scrolling?', lens: 'Choose the trigger you can reduce this week and say how. For the ones you cannot avoid, write what you will tell yourself as they happen.' },
+    6: { ask: 'Whose voice does your inner critic sound like?', lens: 'Write its usual line, then answer it the way you would defend someone you respect.' },
   },
   work_and_money: {
-    1: 'Put the work and money pressures on the page: a deadline, a person, a bill, a decision.',
-    2: 'Use this before a meeting, after a difficult email or before you look at your balance.',
-    3: 'Catch the thought that arrives with the pressure, such as "If I get this wrong, everything falls apart".',
-    4: 'Write what is most likely to happen, not the worst case, and the one step that is in your hands.',
-    5: 'Notice what sets it off: Sunday evenings, a name in your inbox, checking your balance.',
-    6: 'Write what you tell yourself about your work or money, then a fairer version that includes what you are managing.',
+    1: { ask: 'What exactly is the pressure: a deadline, a person, a bill, a decision, the fear of losing something?', lens: 'Write the facts and the figures. Vague dread is heavier than a number or a date on a page.' },
+    2: { ask: 'What are you avoiding looking at or dealing with?', lens: 'Choose the smallest first step on it: open the letter, write down the balance, draft the email without sending it. Set a time and stop after fifteen minutes.' },
+    3: { ask: 'What does your mind predict will happen?', lens: 'Write the prediction, such as "If I get this wrong, everything falls apart".' },
+    4: { ask: 'What is most likely to happen, and what would you do if the worst did?', lens: 'Write both. Then write the one action in your hands and who could help: a manager, a colleague, a free debt or advice service.' },
+    5: { ask: 'What sets off the dread: Sunday evenings, a name in your inbox, checking your balance?', lens: 'For the one that happens most, decide what you will do instead of worrying, such as a set time each week to deal with it, and nothing outside that time.' },
+    6: { ask: 'What are you telling yourself this says about you?', lens: 'Write a fairer account that includes what you are managing. Then write one thing you will ask for: help, more time, a clear answer.' },
   },
   trauma_and_past: {
-    1: 'Name what from the past is showing up in the present. A few words is enough; you do not need to go into detail.',
-    2: 'When the past comes back, a slow out-breath and feeling your feet on the floor remind your body that it is now, not then.',
-    3: 'Catch the present-day thought the past brings with it, such as "It is happening again". Stay with today only.',
-    4: 'Write what is different now: where you are, how old you are, what you can do today that you could not then.',
-    5: 'Notice what brings it back: sounds, places, a tone of voice. Go gently. If it becomes too much, stop and open Calm now.',
-    6: 'Many people blame themselves for what happened to them. Write what you would say to anyone else who had lived it.',
+    1: { ask: 'How does the past show up in your days now: in sleep, in your body, with certain people?', lens: 'A few words is enough. You do not need to describe what happened, only how it affects today.' },
+    2: { ask: 'When it comes back, what helps you know you are here and it is now?', lens: 'Write three things you will do: look round and name what you can see, press your feet into the floor, say today\'s date and where you are. Keep the list where you can reach it.' },
+    3: { ask: 'What does the past make you believe about today?', lens: 'Catch the present-day thought, such as "It is happening again" or "I am not safe". Stay with today only.' },
+    4: { ask: 'What is different now from then?', lens: 'Write where you are, how old you are, who is on your side and what you can do today that you could not do then.' },
+    5: { ask: 'What tends to bring it back: sounds, places, a tone of voice, certain dates?', lens: 'List them gently. For one, write what you will do when it happens. If this becomes too much, stop here; this is work best done with a therapist.' },
+    6: { ask: 'What do you blame yourself for?', lens: 'Write what you would say to anyone else who had lived the same thing, at the age you were.' },
   },
   parenthood: {
-    1: 'Include what parenting is asking of you right now, and what you are worried about for your child.',
-    2: 'Use this in the moment before you respond to your child, or in the minute after bedtime.',
-    3: 'Catch the thought you have about yourself as a parent, such as "I am getting this wrong".',
-    4: 'Write the version that includes what you did today that was good enough.',
-    5: 'Notice what tips you over: tiredness, mornings, noise, having no time alone.',
-    6: 'Write what the critic says about your parenting, then what you would say to another parent on the same day.',
+    1: { ask: 'What is parenting asking of you right now, and which part is hardest?', lens: 'Describe one recent moment that went badly, and what you needed in it that you did not have.' },
+    2: { ask: 'When in the day do you most often lose your footing: mornings, bedtime, the hour after work?', lens: 'Plan that moment. Write what you will say to your child, what you will let go of, and who could take over for ten minutes.' },
+    3: { ask: 'What do you tell yourself about the kind of parent you are?', lens: 'Write the sentence, such as "I am getting this wrong".' },
+    4: { ask: 'What did you do this week that was good enough?', lens: 'Write the version that includes it. If something needs repairing with your child, write the sentence you will say: "I was sharp earlier. That was not your fault."' },
+    5: { ask: 'What tips you over: tiredness, noise, rushing, no time alone, conflict with a co-parent?', lens: 'Choose one to change this week and write the practical change: an earlier start, a swap, ten minutes that are yours.' },
+    6: { ask: 'What does the critic say about your parenting?', lens: 'Write what you would say to another parent on the same day, then one thing you will ask someone for.' },
   },
   big_life_moments: {
-    1: 'Name the change or decision in front of you and what about it feels heaviest.',
-    2: 'Uncertainty keeps the body braced. Slow breathing lets it stand down while the question stays open.',
-    3: 'Catch the "what if" that repeats most.',
-    4: 'Write what you know, what you do not know yet, and what you can decide this week.',
-    5: 'Notice what sets off the worry: other people\'s opinions, deadlines, thinking late at night.',
-    6: 'Write what you tell yourself about where your life should be by now, then a fairer version.',
+    1: { ask: 'What is the change or decision, and what about it feels heaviest?', lens: 'Write it as a question you could actually answer, such as "Do I take the job?" rather than "What am I doing with my life?"' },
+    2: { ask: 'What do you need to know before you can move forward?', lens: 'Write the two or three things you still need to find out, and who or what could tell you. Do the first one this week.' },
+    3: { ask: 'Which "what if" comes back most?', lens: 'Write that one sentence.' },
+    4: { ask: 'What do you know, what do you not know yet, and what can you decide this week?', lens: 'Write all three. A big decision is usually several small ones, and one of them can be made now.' },
+    5: { ask: 'What sets off the worry: other people\'s opinions, a deadline, thinking about it late at night?', lens: 'Give the decision a set time and place, such as twenty minutes on paper in daylight, and write what you will do when it turns up outside that time.' },
+    6: { ask: 'What are you telling yourself about where your life should be by now?', lens: 'Write whose timetable that is. Then write a fairer version based on your own circumstances.' },
   },
   hidden_struggles: {
-    1: 'Write down what you have been carrying on your own. This page is private to you.',
-    2: 'Holding something in takes effort the body feels. A few slow breaths give it a rest.',
-    3: 'Catch the thought that keeps you quiet, such as "They would think less of me".',
-    4: 'Write what you would think of a friend who told you the same thing.',
-    5: 'Notice when it weighs most: being asked how you are, being alone at night, seeing certain people.',
-    6: 'Write what shame says about you, then what you would say to someone you care about.',
+    1: { ask: 'What have you been carrying on your own, and for how long?', lens: 'Write it here. This page is private to you, and writing it is the first time it has been outside your head.' },
+    2: { ask: 'Who is the safest person you could tell even a small part of this to?', lens: 'Write their name and the first sentence you would say, such as "There is something I have been finding hard". You do not have to say it yet.' },
+    3: { ask: 'What do you expect would happen if someone knew?', lens: 'Write the thought that keeps you quiet, such as "They would think less of me".' },
+    4: { ask: 'What would you think of a friend who told you the same thing?', lens: 'Write that honestly. Then write what it costs you to keep carrying this alone.' },
+    5: { ask: 'When does it weigh most: being asked how you are, being alone at night, around certain people?', lens: 'For that moment, write what you will do: a person to message, a place to go, a line that is true without telling everything.' },
+    6: { ask: 'What does shame say about you?', lens: 'Write it, then what you would say to someone you care about. If part of this is not safe to carry alone, Get help lists people you can talk to today.' },
+  },
+};
+
+/** Steps written for one exact situation; they replace the wider area's step for that day. */
+const ITEM_STEPS: Record<string, Partial<Record<number, DayStep>>> = {
+  breakup_or_divorce: {
+    1: { ask: 'How recent is it, and what is hardest right now: missing them, the anger, being alone, or what happens next?', lens: 'Write what has ended and what you are left dealing with: the home, money, children, friends, the empty evenings. Mark the one that needs attention first.' },
+    2: { ask: 'When is the pull to contact them, or to check what they are doing, strongest?', lens: 'Make a plan for that hour. Write what you will do instead, who you will message, and where your phone will be. If you still want to send something, draft it here and decide in the morning.' },
+    3: { ask: 'What does your mind keep saying about why it ended, or about what comes next?', lens: 'Write the sentence, such as "I will never find this again" or "It was all my fault".' },
+    4: { ask: 'What was good, what was not, and what are you leaving out when you look back?', lens: 'Write the whole relationship, not only the best or the worst of it. Then write one thing that is still yours: a friend, a skill, a place, a plan.' },
+    5: { ask: 'What sends you back into it: their photos, a song, mutual friends, a place, weekends?', lens: 'Decide what to do about each: mute, put away, avoid for now, or face with someone beside you. Then put one thing in this weekend that has nothing to do with them.' },
+    6: { ask: 'What are you blaming yourself for?', lens: 'Write what was yours, what was theirs and what was nobody\'s fault. Then write what you would tell a close friend who was a few weeks out of the same thing.' },
+  },
+  friendship_ending: {
+    2: { ask: 'When do you most notice the gap they have left?', lens: 'Decide whether you want to try once more or let it rest. If you want to try, write one honest message here. If not, write who you will give that time to this week.' },
+  },
+  conflict_with_family: {
+    2: { ask: 'Which conversation or occasion are you dreading most?', lens: 'Write the one thing you need them to understand, in a single calm sentence, and what you will do if it turns into an argument: say "I will come back to this later" and leave the room.' },
+  },
+  feel_lonely: {
+    2: { ask: 'When is the loneliness loudest: evenings, weekends, in a room full of people?', lens: 'Write one person you could contact and the message you would send, even "It has been a while, how are you?". Then one place you could be around people this week without having to perform.' },
+  },
+  miss_someone: {
+    2: { ask: 'When do you miss them most?', lens: 'Decide whether contact is possible and wanted. If it is, write what you would say. If it is not, write what you will do with that moment: a walk, a call to someone else, something made with your hands.' },
+  },
+  grieving_someone: {
+    2: { ask: 'Which part of the day or week is hardest without them?', lens: 'Plan it: who you could be with, something of theirs or about them you could keep near, and one practical thing you can hand to someone else this week.' },
+  },
+  sleep_stopped_working: {
+    2: { ask: 'What happens in the hour before bed, and what does your mind do once the light is off?', lens: 'Choose a fixed time to get up, whatever the night was like, and one thing to stop in the last hour: news, work or your phone. If you are awake after twenty minutes, get up and read somewhere dim until you feel sleepy.' },
+  },
+  burnt_out: {
+    2: { ask: 'What is taking more than it gives back right now?', lens: 'Write one thing you will stop, hand over or do less well this week, and the sentence you will use to say so. Rest that is not planned does not happen.' },
+  },
+  feel_stuck: {
+    2: { ask: 'What have you been meaning to start and not started?', lens: 'Shrink it until it takes ten minutes. Write the first physical action, such as "open the document and write the title", and the time today you will do it.' },
+  },
+  money_stress: {
+    2: { ask: 'Which bill, debt or figure are you avoiding?', lens: 'Write down what comes in, what goes out and what is owed, in one place. Then one call or message to make this week: the lender, the provider or a free debt advice service.' },
+  },
+  worried_about_money: {
+    2: { ask: 'Which bill, debt or figure are you avoiding?', lens: 'Write down what comes in, what goes out and what is owed, in one place. Then one call or message to make this week: the lender, the provider or a free debt advice service.' },
+  },
+  job_loss_or_change: {
+    2: { ask: 'What is the most pressing practical question: money for the next month, what to tell people, or what to apply for?', lens: 'Write how many weeks you are covered for, one person to tell or ask for a lead, and one thing to do tomorrow morning so the day has a shape.' },
+  },
+  toxic_workplace: {
+    2: { ask: 'What happened most recently, and who was involved?', lens: 'Start a dated record of what is said and done, in facts only. Then write who you could raise it with and the first sentence you would say.' },
+  },
+  difficult_decision: {
+    2: { ask: 'What are the real options, including the one you keep dismissing?', lens: 'Write each option with what it costs and what it gives. Then write what you would choose if nobody else had an opinion.' },
+  },
+  worried_about_my_child: {
+    2: { ask: 'What have you actually seen or heard that worries you?', lens: 'Write the facts, then who should know: their teacher, a GP, the other parent. Write the question you will ask them this week.' },
+  },
+  co_parenting_hard: {
+    2: { ask: 'Which handover or subject causes the most trouble?', lens: 'Write the next message to the other parent in three lines: the fact, what you need, and by when. Leave out the history.' },
+  },
+  havent_told_anyone: {
+    2: { ask: 'If you could tell one person, who would it be?', lens: 'Write the first sentence you would say to them. You can keep it here until you are ready.' },
+  },
+  thoughts_that_scare_me: {
+    2: { ask: 'When do these thoughts come, and how strong do they get?', lens: 'Write who you can tell when they come: one person, and a helpline number saved in your phone. If any of them are about harming yourself or someone else, open Get help now; this is not something to manage alone.' },
   },
 };
 
@@ -177,8 +259,13 @@ const LENS: Record<LifeExperienceGroup, Record<number, string>> = {
 export function firstWeekGuide(day: number, picks: FocusPick[]): FirstWeekDayGuide {
   const d = Math.min(Math.max(Math.round(day), 1), FIRST_WEEK_DAYS);
   const focus = focusForDay(d, picks);
-  const lens = d === FIRST_WEEK_DAYS
-    ? GENERIC_LENS[FIRST_WEEK_DAYS]
-    : (focus?.group ? LENS[focus.group][d] : GENERIC_LENS[d]);
-  return { day: d, why: WHY[d], focus, lens, untilThen: UNTIL_THEN[d] ?? null, tomorrow: TOMORROW[d] ?? null };
+  if (d === FIRST_WEEK_DAYS) {
+    return {
+      day: d, why: WHY[d], focus, ask: null,
+      lens: 'For each thing you worked on, write what has changed, what you did that helped, and the one step you will keep doing next week.',
+      untilThen: null, tomorrow: null,
+    };
+  }
+  const step = (focus?.id && ITEM_STEPS[focus.id]?.[d]) || (focus?.group ? STEPS[focus.group][d] : GENERIC[d]);
+  return { day: d, why: WHY[d], focus, ask: step.ask, lens: step.lens, untilThen: UNTIL_THEN[d] ?? null, tomorrow: TOMORROW[d] ?? null };
 }

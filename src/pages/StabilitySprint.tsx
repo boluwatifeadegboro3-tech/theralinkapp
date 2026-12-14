@@ -88,7 +88,7 @@ export default function StabilitySprint() {
       </div>
       <div className="absolute inset-x-0 bottom-0 mx-auto max-w-xl px-5 pb-6">
         <h1 className="font-display text-3xl leading-tight text-background">{t('stabilitySprint.plain.title', 'Your first week')}</h1>
-        <p className="mt-1.5 text-[15px] text-background/90">{t('stabilitySprint.plain.subtitleGuided', 'One short step a day, each one for something you chose.')}</p>
+        <p className="mt-1.5 text-[15px] text-background/90">{t('stabilitySprint.plain.subtitlePractical', 'One practical step a day, for what you are dealing with.')}</p>
       </div>
     </header>
   );
@@ -156,7 +156,7 @@ export default function StabilitySprint() {
       <>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-2">
           <h2 className="font-display text-2xl text-foreground">{t('stabilitySprint.plain.doneTitle', 'You finished your first week')}</h2>
-          <p className="text-[15px] leading-relaxed text-muted-foreground">{t('stabilitySprint.plain.doneBodyGuided', 'You have named what you carry, settled your body, tested a thought, mapped what sets things off and practised a kinder voice. Today\u2019s Focus carries on from here, one small step each day.')}</p>
+          <p className="text-[15px] leading-relaxed text-muted-foreground">{t('stabilitySprint.plain.doneBodyPractical', 'You have named what is going on, planned for the hardest moment, tested the thought that kept it going, mapped what sets it off and practised a fairer voice. Today\u2019s Focus carries on from here, one small step each day.')}</p>
         </motion.div>
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button onClick={() => navigate('/dashboard')} size="lg" className="h-12 flex-1">
@@ -188,7 +188,7 @@ export default function StabilitySprint() {
   if (!sprintStarted) {
     return shell(
       <>
-        <p className="text-[16px] leading-relaxed text-foreground">{t('stabilitySprint.plain.intro', 'Seven days, about five minutes each. Every step is one a therapist would start with, applied to what you told us is on your mind. You do one, then come back tomorrow for the next.')}</p>
+        <p className="text-[16px] leading-relaxed text-foreground">{t('stabilitySprint.plain.introPractical', 'Seven days, about five minutes each. Each day asks one question about what you are actually dealing with and gives you one practical thing to do about it, the way a therapist would. You do one, then come back tomorrow for the next.')}</p>
         {builtAround}
         <Button onClick={handleStart} disabled={startSprint.isPending} size="lg" className="h-12 w-full">
           {t('stabilitySprint.plain.start', 'Start day 1')}
@@ -236,12 +236,14 @@ export default function StabilitySprint() {
           {currentDay === 7 && picks.length > 0 && (
             <p className="text-[13px] font-semibold text-forest">{t('stabilitySprint.plain.weekFor', { areas: picks.slice(0, 6).map((p) => p.label).join(', '), defaultValue: 'This week was for: {{areas}}' })}</p>
           )}
-          <p className={cn('text-[15px] leading-relaxed text-foreground', (guide.focus || (currentDay === 7 && picks.length > 0)) && 'mt-2')}>{guide.lens}</p>
+          {guide.ask && <p className={cn('font-display text-[19px] leading-snug text-foreground', guide.focus && 'mt-3')}>{guide.ask}</p>}
+          <p className={cn('text-[15px] leading-relaxed text-foreground', (guide.ask || guide.focus || (currentDay === 7 && picks.length > 0)) && 'mt-3')}>{guide.lens}</p>
         </div>
       </section>
       <SprintDayContent
         key={currentDay}
         dayNumber={currentDay}
+        question={guide.ask}
         onComplete={handleComplete}
         isCompleting={completeDay.isPending}
       />
