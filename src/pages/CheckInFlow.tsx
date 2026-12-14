@@ -1059,15 +1059,13 @@ export default function CheckInFlow() {
                 />
               )}
               {phase === 'result' && !resumeNotFound && isLowMoodForTopic(wellbeing) && (
-                // Moved here from the old Home quick check-in: a hard day is worth remembering for the next session.
-                <div className="mt-6 rounded-2xl border border-card-border/70 p-4">
-                  <p className="text-sm font-medium text-foreground">{t('checkInFlow.bringToSession', 'Want to remember this for your next session?')}</p>
-                  <BringToSessionButton
-                    className="mt-2"
-                    source="check_in"
-                    text={`Hard day on ${new Date().toLocaleDateString(undefined, { weekday: 'long' })}, feeling ${wellbeing}/10`}
-                  />
-                </div>
+                // A hard day is worth remembering for the next session; shown only to people connected to a therapist.
+                <BringToSessionButton
+                  className="mt-6"
+                  prompt={t('checkInFlow.bringToSession', 'Want to remember this for your next session?')}
+                  source="check_in"
+                  text={`Hard day on ${new Date().toLocaleDateString(undefined, { weekday: 'long' })}, feeling ${wellbeing}/10`}
+                />
               )}
             </motion.div>
           </AnimatePresence>

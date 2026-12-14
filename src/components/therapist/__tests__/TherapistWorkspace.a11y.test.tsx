@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { axe } from "jest-axe";
-import { render, screen, fireEvent } from "@/test/test-utils";
+import { render, screen } from "@/test/test-utils";
 
 const mockUser = vi.hoisted(() => ({ id: "therapist-1" }));
 vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser }) }));
@@ -45,7 +45,7 @@ const clients: Client[] = [
 const assignments: Assignment[] = [];
 
 describe("TherapistWorkspace accessibility", () => {
-  it("has no axe violations on the Plan tab with a milestone added", async () => {
+  it("keeps the Plan to the treatment and coping plans, with no axe violations", async () => {
     const { container } = render(
       <TherapistWorkspace
         activeClients={clients}
@@ -60,10 +60,10 @@ describe("TherapistWorkspace accessibility", () => {
         onGenerateSessionPrep={vi.fn()}
       />,
     );
-    const milestoneInput = await screen.findByPlaceholderText(/record a milestone/i);
-    fireEvent.change(milestoneInput, { target: { value: "Completed first module" } });
-    fireEvent.click(screen.getByRole("button", { name: /add milestone/i }));
-    expect(await screen.findByText("Completed first module")).toBeInTheDocument();
+    expect(await screen.findByTestId("treatment-plan")).toBeInTheDocument();
+    expect(screen.getByTestId("coping-plan")).toBeInTheDocument();
+    expect(screen.queryByPlaceholderText(/record a milestone/i)).toBeNull();
+    expect(screen.queryByText(/private notes/i)).toBeNull();
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();

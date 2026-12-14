@@ -66,7 +66,7 @@ export function PageContainer<T extends ElementType = 'div',>({
   return (
     <Component
       className={cn(
-        'w-full mx-auto px-4 sm:px-6',
+        'w-full mx-auto px-5 sm:px-6',
         insetFromShell ? 'lg:px-0' : 'lg:px-8',
         SIZE_CLASSES[size],
         'md:max-w-none',

@@ -8,3 +8,5 @@
 - Therapist homework/suggestions may carry an outside `resource_url` (http/https only, DB-checked); `external_link` items open that link in a new tab via `opensExternally`, never a Theralink route.
 - Therapist coping plans live in `therapist_coping_plans` (one per therapist–client pair; writes need an active connection, clients read-only) so plans stay owned by the clinician and private to the pair.
 - Session topics use `session_agenda_items` owned by an active therapist–client connection; both participants can mark discussion status while identity is immutable and only authors can delete, preserving continuity without sharing across clinicians.
+- Workspace Plan holds only the treatment plan, tracked goals and coping plan; legacy milestones/private notes render only where already saved, so no client's earlier notes disappear.
+- Workspace Notes context shows check-ins and safety flags only (no questionnaire scores); SessionPrepTab keeps the brief's sections in the order the server returns them.

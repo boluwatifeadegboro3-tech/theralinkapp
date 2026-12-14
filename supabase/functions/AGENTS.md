@@ -7,3 +7,5 @@
 - Moderator access checks use `is_active_moderator` (role plus not suspended/banned), never `has_role(..., 'moderator')` alone; circle waitlists advance by database trigger when a seat frees up.
 
 - An AI service that is out of balance or busy is an expected state: functions called automatically (narration, spiral opening, progress insights, memory extraction, chat analysis) answer 200 with no content and a reason, so screens use their written fallback and no error surfaces.
+
+- The pre-session brief's headings, model instructions and no-AI fallback live together in `generate-session-prep/brief.ts`; change them there so the written and fallback briefs keep the same sections.

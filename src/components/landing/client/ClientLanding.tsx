@@ -41,6 +41,11 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
     { icon: TrendingUp, title: t('clientLanding.f3Title', 'Learn what works'), body: t('clientLanding.f3Body', 'See what actually helps you.') },
     { icon: Users, title: t('clientLanding.f4Title', 'People, when you need them'), body: t('clientLanding.f4Body', 'A therapist, only if you want one.') },
   ];
+  const whatItIs = [
+    { when: t('clientLanding.w1When', 'In a hard moment'), title: t('clientLanding.w1Title', 'Help that takes two minutes'), body: t('clientLanding.w1Body', 'Guided breathing, grounding and thought exercises for panic, spiralling thoughts, anger or a night you cannot sleep.') },
+    { when: t('clientLanding.w2When', 'Day to day'), title: t('clientLanding.w2Title', 'One small step, chosen for today'), body: t('clientLanding.w2Body', 'A 30-second check-in, a short step built around what you want help with, and reads that explain what you are feeling.') },
+    { when: t('clientLanding.w3When', 'With your therapist'), title: t('clientLanding.w3Title', 'Stay connected between sessions'), body: t('clientLanding.w3Body', 'If you see a therapist, they can send you practices and see only what you choose to share, so each session starts where you are.') },
+  ];
   const steps = [
     { title: t('clientLanding.s1Title', 'Check in'), body: t('clientLanding.s1Body', '30 seconds. No right answers.') },
     { title: t('clientLanding.s2Title', 'Do one small step'), body: t('clientLanding.s2Body', 'Chosen for how today feels.') },
@@ -56,7 +61,7 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
     { key: 'therapist', label: t('clientLanding.forTherapists', "I'm a therapist"), onClick: () => onAudienceChange('therapist') },
     { key: 'org', label: t('clientLanding.forOrganisations', 'For organisations'), to: '/organisations' },
   ];
-  const pill = 'inline-flex h-10 items-center rounded-full border px-4 text-[13.5px] font-semibold transition-colors';
+  const pill = 'inline-flex h-11 items-center rounded-full border px-4 text-[13.5px] font-semibold transition-colors';
 
   return (
     // A wrapper (not a fragment) so the app-wide 'fill the width' rule for main > div skips these bounded sections.
@@ -65,9 +70,9 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
       <section aria-labelledby="landing-title" className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden text-white md:min-h-[620px] lg:min-h-[680px]">
         <img src={heroForest} alt="" width={1600} height={1000} fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover" />
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.08)_35%,rgba(10,30,22,.85))]" />
-        <div className="mx-auto w-full max-w-6xl px-4 pt-5 md:px-8">
-          <p className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/85">{t('clientLanding.chooseOne', 'Choose one to start')}</p>
-          <div role="group" aria-label={t('clientLanding.chooseOne', 'Choose one to start')} className="mt-2 flex flex-wrap gap-1.5">
+        <div className="mx-auto w-full max-w-6xl px-5 pt-6 md:px-8">
+          <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-white/85">{t('clientLanding.chooseOne', 'Choose one to start')}</p>
+          <div role="group" aria-label={t('clientLanding.chooseOne', 'Choose one to start')} className="mt-3 flex flex-wrap gap-2">
             {audiences.map((a) => a.to ? (
               <Link key={a.key} to={a.to} className={`${pill} border-white/45 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25`}>{a.label}</Link>
             ) : (
@@ -83,15 +88,16 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
             ))}
           </div>
         </div>
-        <div className="mx-auto mt-auto w-full max-w-6xl px-4 pb-8 md:px-8 md:pb-12">
+        <div className="mx-auto mt-auto w-full max-w-6xl px-5 pb-10 pt-10 md:px-8 md:pb-16">
           <div className="max-w-[580px]">
+            <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-white/90">{t('clientLanding.eyebrow', 'A free, private mental wellbeing app')}</p>
             <h1 id="landing-title" className="font-display text-[40px] leading-[1.06] tracking-tight md:text-[54px] lg:text-[64px]">
               {t('clientLanding.title1', 'Mental wellbeing support,')} <span className="italic font-light text-white">{t('clientLanding.title2', 'always within reach.')}</span>
             </h1>
-            <p className="mt-3 text-[16px] leading-relaxed text-white/90 md:text-[17px]">
-              {t('clientLanding.subtitle', "For the 2am spiral, the Sunday dread, and the days you can't name. Help in two minutes, and skills that stay with you.")}
+            <p className="mt-4 max-w-[560px] text-[16.5px] leading-relaxed text-white/95 md:text-[18px]">
+              {t('clientLanding.subtitleClear', 'Theralink helps you look after your mind: two-minute help when a moment is hard, one small step each day, and a way to stay close to your therapist between sessions if you have one.')}
             </p>
-            <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link to="/onboarding" onClick={() => setIntent('client')} className="inline-flex h-[54px] items-center justify-center rounded-full bg-white px-7 text-base font-semibold text-forest hover:bg-white/90">
                 {t('clientLanding.startFree', 'Start free')}
               </Link>
@@ -103,13 +109,31 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
-        <section aria-labelledby="landing-mind" className="pt-10 md:pt-14">
+      <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
+        {/* Straight after the first screen: what Theralink is, in plain words. */}
+        <section aria-labelledby="landing-what" className="pt-16 md:pt-28">
+          <Heading id="landing-what">{t('clientLanding.what1', 'What Theralink')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.what2', 'is for.')}</span></Heading>
+          <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-muted-foreground md:text-[18px]">
+            {t('clientLanding.whatLead', 'A place to steady yourself, understand what you are feeling and build skills that last. Use it on your own, or alongside therapy.')}
+          </p>
+          <ul className="mt-8 grid gap-3.5 md:mt-10 md:grid-cols-3 md:gap-5">
+            {whatItIs.map((w) => (
+              <li key={w.title} className="rounded-[22px] border border-border/70 bg-card p-6 md:p-8">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-forest">{w.when}</p>
+                <h3 className="mt-3 font-display text-[22px] leading-snug text-foreground">{w.title}</h3>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{w.body}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-[14.5px] text-muted-foreground">{t('clientLanding.whatNote', 'Free for you, with no adverts. You do not need a therapist to use it.')}</p>
+        </section>
+
+        <section aria-labelledby="landing-mind" className="pt-16 md:pt-28">
           <Heading id="landing-mind">{t('clientLanding.mind1', "Whatever you're")} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.mind2', 'carrying.')}</span></Heading>
-          <ul className="mt-5 grid grid-cols-2 gap-2.5 md:grid-cols-4">
+          <ul className="mt-8 grid grid-cols-2 gap-3.5 md:mt-10 md:grid-cols-4 md:gap-5">
             {tiles.map((tile) => (
               <li key={tile.id}>
-                <Link to={tile.to} onClick={() => setIntent('client')} className="group relative block h-[190px] overflow-hidden rounded-[22px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:h-[240px] lg:h-[300px]">
+                <Link to={tile.to} onClick={() => setIntent('client')} className="group relative block h-[210px] overflow-hidden rounded-[22px] md:h-[260px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:h-[240px] lg:h-[300px]">
                   <img src={tile.img} alt="" width={600} height={800} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                   <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-transparent from-40% to-[rgba(10,30,22,.8)]" />
                   <span className="absolute bottom-3.5 left-3.5 font-display text-[20px] text-white">{tile.label}</span>
@@ -119,33 +143,33 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
           </ul>
         </section>
 
-        <section aria-labelledby="landing-get" className="pt-10 md:pt-14">
+        <section aria-labelledby="landing-get" className="pt-16 md:pt-28">
           <Heading id="landing-get">{t('clientLanding.get1', 'Built for real life,')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.get2', 'not perfect days.')}</span></Heading>
-          <ul className="mt-5 grid grid-cols-2 gap-2.5 md:grid-cols-4">
+          <ul className="mt-8 grid grid-cols-2 gap-3.5 md:mt-10 md:grid-cols-4 md:gap-5">
             {features.map(({ icon: Icon, title, body }) => (
-              <li key={title} className="rounded-[20px] border border-border/70 bg-card p-4 md:p-5">
+              <li key={title} className="rounded-[22px] border border-border/70 bg-card p-5 md:p-7">
                 <span className="flex h-[34px] w-[34px] items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true"><Icon className="h-[17px] w-[17px]" /></span>
-                <h3 className="mt-2.5 font-sans text-[15px] font-semibold text-foreground">{title}</h3>
-                <p className="mt-0.5 text-[13px] leading-snug text-muted-foreground">{body}</p>
+                <h3 className="mt-4 font-sans text-[16px] font-semibold text-foreground">{title}</h3>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-muted-foreground">{body}</p>
               </li>
             ))}
           </ul>
-          <Link to="/get-help" className="mt-2.5 flex items-center gap-2.5 rounded-[18px] border border-border/70 bg-card px-4 py-3 text-[14px] text-foreground hover:bg-muted/40">
+          <Link to="/get-help" className="mt-5 flex min-h-[56px] items-center gap-3 rounded-[18px] border border-border/70 bg-card px-5 py-4 text-[15px] text-foreground hover:bg-muted/40">
             <LifeBuoy className="h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
             <span><strong className="font-semibold">{t('clientLanding.crisisLead', 'Need help now?')}</strong> {t('clientLanding.crisisLink', 'Get crisis support')}</span>
             <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           </Link>
         </section>
 
-        <section id="how-it-works" aria-labelledby="landing-how" className="scroll-mt-20 pt-10 md:pt-14">
+        <section id="how-it-works" aria-labelledby="landing-how" className="scroll-mt-20 pt-16 md:pt-28">
           <Heading id="landing-how">{t('clientLanding.how1', 'Steadier in')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.how2', 'three steps.')}</span></Heading>
-          <ol className="mt-5 grid gap-2.5 md:grid-cols-3">
+          <ol className="mt-8 grid gap-3.5 md:mt-10 md:grid-cols-3 md:gap-5">
             {steps.map((s, i) => (
-              <li key={s.title} className="flex gap-3.5 rounded-[20px] border border-border/70 bg-card p-4 md:flex-col md:gap-1.5 md:p-5">
+              <li key={s.title} className="flex gap-4 rounded-[22px] border border-border/70 bg-card p-5 md:flex-col md:gap-3 md:p-7">
                 <span className="w-7 font-display text-[26px] leading-none text-primary" aria-hidden="true">{i + 1}</span>
                 <span>
                   <span className="block text-[16px] font-semibold text-foreground">{s.title}</span>
-                  <span className="block text-[14px] text-muted-foreground">{s.body}</span>
+                  <span className="mt-1 block text-[14.5px] leading-relaxed text-muted-foreground">{s.body}</span>
                 </span>
               </li>
             ))}
@@ -153,42 +177,42 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
         </section>
       </div>
 
-      <section aria-labelledby="landing-privacy" className="mt-10 bg-[#24221e] py-9 text-[#f3efe7] md:mt-14 md:py-12">
-        <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
+      <section aria-labelledby="landing-privacy" className="mt-16 bg-[#24221e] py-14 text-[#f3efe7] md:mt-28 md:py-24">
+        <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
           <h2 id="landing-privacy" className="font-display text-[30px] leading-[1.12] tracking-tight md:text-[38px]">
             {t('clientLanding.private1', 'Your thoughts are yours.')} <span className="italic font-light text-[#d6b378]">{t('clientLanding.private2', 'Full stop.')}</span>
           </h2>
-          <ol className="mt-4 grid gap-3 text-[15px] md:grid-cols-3">
+          <ol className="mt-8 grid gap-5 text-[16px] leading-relaxed md:grid-cols-3 md:gap-8">
             {privacy.map((p, i) => (
               <li key={p} className="flex gap-2.5"><span className="shrink-0 text-[#d6b378]" aria-hidden="true">0{i + 1}</span>{p}</li>
             ))}
           </ol>
-          <Link to="/trust" className="mt-4 inline-block text-[14px] text-[#d6b378] underline underline-offset-4">{t('clientLanding.protect', 'How we protect you')} →</Link>
+          <Link to="/trust" className="mt-8 inline-flex min-h-11 items-center text-[15px] text-[#d6b378] underline underline-offset-4">{t('clientLanding.protect', 'How we protect you')} →</Link>
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
-        <ul className="grid grid-cols-2 gap-2.5 pt-7">
+      <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
+        <ul className="grid grid-cols-1 gap-3.5 pt-16 min-[420px]:grid-cols-2 md:gap-5 md:pt-24">
           {[
             { title: t('clientLanding.therapistsTitle', 'For therapists'), body: t('clientLanding.therapistsBody', 'See how clients are doing between sessions.'), to: '/become-therapist' },
             { title: t('clientLanding.orgsTitle', 'For organisations'), body: t('clientLanding.orgsBody', 'Real support for staff and students.'), to: '/organisations' },
           ].map((c) => (
             <li key={c.to}>
-              <Link to={c.to} className="block h-full rounded-[20px] border border-border/70 bg-card p-4 hover:bg-muted/30 md:p-5">
+              <Link to={c.to} className="block h-full rounded-[22px] border border-border/70 bg-card p-5 hover:bg-muted/30 md:p-7">
                 <span className="block font-display text-[19px] text-foreground">{c.title}</span>
-                <span className="mt-1 block text-[13px] text-muted-foreground">{c.body}</span>
-                <span className="mt-2.5 block text-[13.5px] font-semibold text-forest">{t('clientLanding.seeMore', 'See more')} →</span>
+                <span className="mt-1.5 block text-[14px] leading-relaxed text-muted-foreground">{c.body}</span>
+                <span className="mt-4 block text-[14px] font-semibold text-forest">{t('clientLanding.seeMore', 'See more')} →</span>
               </Link>
             </li>
           ))}
         </ul>
 
-        <section aria-labelledby="landing-end" className="my-7 rounded-[26px] bg-forest px-5 py-7 text-center text-forest-foreground md:my-10 md:py-10">
+        <section aria-labelledby="landing-end" className="my-16 rounded-[28px] bg-forest px-6 py-12 text-center text-forest-foreground md:my-24 md:py-20">
           <h2 id="landing-end" className="font-display text-[28px] leading-tight md:text-[34px]">{t('clientLanding.endTitle', "You don't have to")} <span className="italic font-light text-white/80">{t('clientLanding.endTitle2', 'carry it alone.')}</span></h2>
-          <Link to="/onboarding" onClick={() => setIntent('client')} className="mx-auto mt-4 flex h-[54px] max-w-[340px] items-center justify-center rounded-full bg-white text-base font-semibold text-forest hover:bg-white/90">
+          <Link to="/onboarding" onClick={() => setIntent('client')} className="mx-auto mt-7 flex h-[54px] max-w-[340px] items-center justify-center rounded-full bg-white text-base font-semibold text-forest hover:bg-white/90">
             {t('clientLanding.startFree', 'Start free')}
           </Link>
-          <p className="mt-2.5 text-[13px] opacity-75">{t('clientLanding.endNote', 'Free · No card')}</p>
+          <p className="mt-4 text-[13.5px] opacity-80">{t('clientLanding.endNote', 'Free · No card')}</p>
         </section>
       </div>
     </div>

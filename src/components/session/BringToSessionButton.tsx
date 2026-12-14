@@ -13,13 +13,17 @@ interface BringToSessionButtonProps {
   text: string;
   source: SessionTopicSource;
   className?: string;
+  /** A short question shown above the button, in a framed box. Hidden with the button. */
+  prompt?: string;
 }
 
 /**
  * One tap adds this to "To bring up" for the next session. Shows only for
- * people connected to a therapist, since the list is for that session.
+ * people connected to a therapist, since the list is for that session; the
+ * optional question above it is hidden with it, so nobody without a
+ * therapist is asked about a session they do not have.
  */
-export function BringToSessionButton({ text, source, className }: BringToSessionButtonProps) {
+export function BringToSessionButton({ text, source, className, prompt }: BringToSessionButtonProps) {
   const { user } = useAuth();
   const { hasTherapist, loading } = useLinkedTherapist();
   const qc = useQueryClient();
@@ -40,7 +44,7 @@ export function BringToSessionButton({ text, source, className }: BringToSession
     qc.invalidateQueries({ queryKey: ['week-snapshot', user.id] });
   };
 
-  return (
+  const button = (
     <Button
       type="button"
       variant="outline"
@@ -48,10 +52,17 @@ export function BringToSessionButton({ text, source, className }: BringToSession
       onClick={save}
       disabled={state !== 'idle'}
       aria-live="polite"
-      className={cn('gap-2', className)}
+      className={cn('min-h-11 gap-2', prompt ? 'mt-3' : className)}
     >
       {state === 'saved' ? <Check className="h-4 w-4" aria-hidden="true" /> : <Bookmark className="h-4 w-4" aria-hidden="true" />}
       {state === 'saved' ? 'Added for your next session' : state === 'saving' ? 'Saving…' : 'Bring to my next session'}
     </Button>
+  );
+  if (!prompt) return button;
+  return (
+    <div className={cn('rounded-2xl border border-card-border/70 p-5', className)}>
+      <p className="text-sm font-medium text-foreground">{prompt}</p>
+      {button}
+    </div>
   );
 }

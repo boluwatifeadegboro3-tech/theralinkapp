@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { Brain, Lightbulb, TrendingDown, MessageSquare, AlertTriangle, Copy, Save, RefreshCw, Check, Clock } from 'lucide-react';
 import { SessionSnapshotStrip } from './SessionSnapshotStrip';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -52,22 +52,14 @@ function parseSessionPrep(rawInput: string, t: TFunction): PrepSection[] {
   const raw = cleanMarkdown(rawInput);
   const sections: PrepSection[] = [];
 
-  const SECTION_ORDER = [
-    t('sessionPrep.sections.quickOverview'),
-    t('sessionPrep.sections.keyPatterns'),
-    t('sessionPrep.sections.keyTriggersStressors'),
-    t('sessionPrep.sections.suggestedSessionTopics'),
-    t('sessionPrep.sections.progressStrengths'),
-    t('sessionPrep.sections.areasOfConcern'),
-  ];
-
+  // Icons follow the brief's own headings; sections stay in the order the brief gives them.
   const patterns = [
-    { keywords: ['overview', 'mood', 'emotional state', 'feeling', 'affect', 'state'], title: t('sessionPrep.sections.quickOverview'), icon: TrendingDown, color: 'text-blue-500' },
-    { keywords: ['pattern', 'trend', 'behavior', 'behaviour', 'key pattern'], title: t('sessionPrep.sections.keyPatterns'), icon: Brain, color: 'text-purple-500' },
-    { keywords: ['trigger', 'stressor', 'stress', 'anxiety'], title: t('sessionPrep.sections.keyTriggersStressors'), icon: AlertTriangle, color: 'text-amber-500' },
-    { keywords: ['suggest', 'topic', 'discuss', 'explore', 'agenda', 'discussion point'], title: t('sessionPrep.sections.suggestedSessionTopics'), icon: MessageSquare, color: 'text-primary' },
-    { keywords: ['progress', 'strength', 'win', 'positive', 'improve', 'achieve', 'milestone', 'accomplish'], title: t('sessionPrep.sections.progressStrengths'), icon: Lightbulb, color: 'text-green-500' },
-    { keywords: ['concern', 'risk', 'flag', 'attention', 'monitor', 'area of'], title: t('sessionPrep.sections.areasOfConcern'), icon: AlertTriangle, color: 'text-red-500' },
+    { keywords: ['safety', 'risk', 'flag', 'concern'], title: t('sessionPrep.sections.areasOfConcern'), icon: AlertTriangle, color: 'text-destructive' },
+    { keywords: ['since you last met', 'overview', 'mood', 'timeline'], title: t('sessionPrep.sections.quickOverview'), icon: TrendingDown, color: 'text-forest' },
+    { keywords: ['between-session', 'between session', 'practice', 'homework'], title: t('sessionPrep.sections.keyPatterns'), icon: Check, color: 'text-forest' },
+    { keywords: ['want to bring', 'topic', 'agenda'], title: t('sessionPrep.sections.suggestedSessionTopics'), icon: MessageSquare, color: 'text-forest' },
+    { keywords: ['plan', 'goal', 'progress'], title: t('sessionPrep.sections.progressStrengths'), icon: Brain, color: 'text-forest' },
+    { keywords: ['suggest', 'focus', 'question'], title: t('sessionPrep.sections.suggestedSessionTopics'), icon: Lightbulb, color: 'text-forest' },
   ];
 
   const lines = raw.split(/\n/).map(l => l.trim()).filter(Boolean);
@@ -102,23 +94,16 @@ function parseSessionPrep(rawInput: string, t: TFunction): PrepSection[] {
       const content = sec.lines.join('\n').trim();
       // Drop trivial stub sections (e.g. just "Here's a session prep note for Ella:")
       if (!content || content.length < 12) return;
-      const combined = (sec.heading + ' ' + content).toLowerCase();
-      const matched = patterns.find(p => p.keywords.some(k => combined.includes(k)));
+      const heading = sec.heading.toLowerCase();
+      const matched = patterns.find(p => p.keywords.some(k => heading.includes(k)));
       sections.push({
-        title: sec.heading || (matched?.title ?? t('sessionPrep.sections.notes')),
+        title: sec.heading || t('sessionPrep.sections.notes'),
         icon: matched?.icon ?? Brain,
         color: matched?.color ?? 'text-muted-foreground',
         content,
       });
     });
-    // Stable clinical order: known sections first (in SECTION_ORDER), then any extras
-    const indexOf = (title: string) => {
-      const i = SECTION_ORDER.findIndex(s => title.toLowerCase().includes(s.toLowerCase()));
-      return i === -1 ? 999 : i;
-    };
-    return sections
-      .filter(s => s.content.trim())
-      .sort((a, b) => indexOf(a.title) - indexOf(b.title));
+    return sections.filter(s => s.content.trim());
   }
 
   // Fallback: semantic chunking
@@ -206,11 +191,11 @@ export function SessionPrepTab({
 
 
   return (
-    <section aria-labelledby="ai-brief-title" className="space-y-4">
-      <div className="rounded-[22px] bg-forest p-[18px] text-white">
-        <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/75">{t('sessionPrep.kicker', 'AI brief · last 7 days')}</p>
-        <h3 id="ai-brief-title" className="mt-1.5 font-display text-[21px] leading-tight">{t('sessionPrep.titleWeek', 'Their week, in two minutes')}</h3>
-        <p className="mt-1 text-[13.5px] text-white/80">{t('sessionPrep.descriptionShared', 'A short summary from what they shared. Check it before relying on it.')}</p>
+    <section aria-labelledby="ai-brief-title" className="space-y-5">
+      <div className="rounded-[22px] bg-forest p-6 text-white sm:p-7">
+        <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/75">{t('sessionPrep.kickerSinceLast', 'AI brief · since you last met')}</p>
+        <h3 id="ai-brief-title" className="mt-1.5 font-display text-[21px] leading-tight">{t('sessionPrep.titleBefore', 'What to know before you start')}</h3>
+        <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-white/85">{t('sessionPrep.descriptionBrief', 'Safety, what changed, the work they did, what they want to bring, and where the plan stands. Written only from what they shared and what you recorded; check it before relying on it.')}</p>
         {selectedClientId && !isExternalClient && (
           <div className="mt-3.5">
             <SessionSnapshotStrip clientId={selectedClientId} tone="dark" />
@@ -237,7 +222,7 @@ export function SessionPrepTab({
         <Button
           onClick={onGenerate}
           disabled={!selectedClientId || isLoading}
-          className="mt-3.5 h-[46px] w-full gap-2 rounded-full bg-white sm:w-auto sm:px-8 text-[14.5px] font-semibold text-forest hover:bg-white/90"
+          className="mt-5 h-12 w-full gap-2 rounded-full bg-white sm:w-auto sm:px-8 text-[14.5px] font-semibold text-forest hover:bg-white/90"
         >
           {isLoading ? (
             <BrandLoader className="h-4 w-4" />
@@ -262,9 +247,9 @@ export function SessionPrepTab({
           )}
 
           {!isLoading && sessionPrep && (
-            <div className="space-y-3">
+            <div className="space-y-4">
               {/* Header strip with client name + meta + action buttons */}
-              <div className="rounded-lg border border-border/60 bg-card px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+              <div className="rounded-xl border border-border/60 bg-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2 flex-wrap">
                   <h4 className="font-semibold text-sm">{t('sessionPrep.summaryTitle')}. {clientName}</h4>
                   <Badge variant="secondary" className="text-[10px]">AI</Badge>
@@ -285,7 +270,7 @@ export function SessionPrepTab({
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-7 gap-1.5 text-xs"
+                    className="h-11 gap-1.5 text-[13px]"
                     onClick={handleCopy}
                   >
                     {copied ? <Check className="h-3.5 w-3.5 text-success" /> : <Copy className="h-3.5 w-3.5" />}
@@ -294,7 +279,7 @@ export function SessionPrepTab({
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-7 gap-1.5 text-xs"
+                    className="h-11 gap-1.5 text-[13px]"
                     onClick={handleSaveToNotes}
                     disabled={savingToNotes}
                   >
@@ -311,19 +296,19 @@ export function SessionPrepTab({
                   const proseLines = lines.filter(l => !/^-\s+/.test(l));
                   const hasBullets = bulletLines.length > 0;
                   return (
-                    <Card key={i} className="bg-muted/40 border-border/60">
-                      <CardContent className="p-4">
-                        <div className="flex items-center gap-2 mb-2">
-                          <section.icon className={`h-4 w-4 ${section.color}`} />
-                          <span className="font-medium text-sm">{section.title}</span>
+                    <Card key={i} className="bg-card border-card-border">
+                      <CardContent className="p-5 sm:p-6">
+                        <div className="mb-3 flex items-center gap-2.5">
+                          <section.icon className={`h-[18px] w-[18px] ${section.color}`} aria-hidden="true" />
+                          <h4 className="text-[15px] font-semibold text-foreground">{section.title}</h4>
                         </div>
                         {proseLines.length > 0 && (
-                          <p className="text-sm text-muted-foreground leading-relaxed mb-2 whitespace-pre-wrap">
+                          <p className="mb-2 whitespace-pre-wrap text-[14.5px] leading-relaxed text-foreground/85">
                             {proseLines.join('\n')}
                           </p>
                         )}
                         {hasBullets && (
-                          <ul className="list-disc pl-5 space-y-1.5 text-sm text-muted-foreground leading-relaxed">
+                          <ul className="list-disc space-y-2.5 pl-5 text-[14.5px] leading-relaxed text-foreground/85">
                             {bulletLines.map((b, bi) => (
                               <li key={bi}>{b}</li>
                             ))}

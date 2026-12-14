@@ -6,7 +6,7 @@ const sprint = { sprintStarted: true, sprintCompleted: false, currentDay: 2, com
 let createdAt = new Date().toISOString();
 
 vi.mock('@/lib/auth', () => ({ useAuth: () => ({ user: { id: 'u1', created_at: createdAt } }) }));
-vi.mock('@/hooks/useStabilitySprint', () => ({ useStabilitySprint: () => sprint }));
+vi.mock('@/hooks/useStabilitySprint', async (original) => ({ ...(await original<typeof import('@/hooks/useStabilitySprint')>()), useStabilitySprint: () => sprint }));
 
 import { FirstWeekCard } from '../FirstWeekCard';
 
@@ -17,7 +17,8 @@ describe('FirstWeekCard', () => {
     const { container } = render(<FirstWeekCard />);
     const link = screen.getByRole('link', { name: /your first week/i });
     expect(link).toHaveAttribute('href', '/sprint');
-    expect(link).toHaveTextContent(/day 2 of 7/i);
+    // Names today's step, so the card gives a reason to open it.
+    expect(link).toHaveTextContent(/day 2 of 7 · \S+/i);
     expect(await axe(container)).toHaveNoViolations();
   });
 

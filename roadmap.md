@@ -1,5 +1,17 @@
 # Roadmap
 
+## Current request (Dec 14): cleaner console, stronger first week, breathing room
+- [x] Workspace Notes: questionnaires removed, more space (viewed on computer and phone sizes)
+- [x] Workspace Plan: treatment plan, goals and coping plan only, more space (viewed on computer and phone sizes)
+- [x] Session prep brief rewritten around safety, changes, between-session work, client topics, plan and suggested focus (tested; no real brief generated)
+- [x] "Bring to my next session" and its question only for clients connected to a therapist (tested)
+- [x] Your first week guided around the chosen focus areas, with a reason to return each day (tested; day 2 viewed)
+- [x] Landing pages for individuals and therapists say what Theralink is straight away, with more space (viewed on phone and computer sizes)
+- [x] Home: more space between sections (viewed on phone, tablet and computer sizes)
+- [x] Phone polish on the screens above: larger tap areas, no sideways scrolling at 390px
+- [ ] Breathing room and phone review on the remaining screens (Toolkit, Library, Progress, My therapist, Settings, rest of the therapist console): not yet gone through one by one
+- [ ] Check on a real iPhone and Android phone (needs the owner's devices)
+
 ## Dec 11: remaining fixes and safe verification
 - [x] Restore touch/mouse access to Saved work card menus and verify completion/removal on a test account (390px, 681px and 1280px; remains cleared after reload)
 - [x] Run focused invitation, calendar, video, payment, audio and subscription regressions without real charges or client emails (44 tests passed across 12 files)

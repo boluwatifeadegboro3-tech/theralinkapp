@@ -2,6 +2,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
 import { verifyJwt } from "../_shared/auth.ts";
 import { requireAiConsent } from "../_shared/ai-consent.ts";
+import { BRIEF_SYSTEM_PROMPT, buildFallbackBrief, type BriefDataset } from "./brief.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -160,10 +161,15 @@ Deno.serve(async (req) => {
     let riskFlags: any[] = [];
     let safeguarding: any[] = [];
 
-    const [assignmentsRes, notesRes, sessionsRes] = await Promise.all([
+    const [assignmentsRes, notesRes, sessionsRes, agendaRes, planRes, goalsRes] = await Promise.all([
       supabase.from('therapist_assignments').select('title, status, assignment_type, instructions, due_date, created_at, completed_at, client_notes').eq('therapist_id', therapistId).eq('client_id', effectiveClientId).order('created_at', { ascending: false }).limit(30),
       supabase.from('therapist_session_notes' as any).select('note_type, session_date, content, note_content, key_themes, action_items, next_session_focus, created_at').eq('therapist_id', therapistId).eq('client_id', effectiveClientId).order('session_date', { ascending: false }).limit(8),
       supabase.from('therapist_client_video_sessions' as any).select('scheduled_for, status, notes').eq('therapist_client_id', relationship.id).order('scheduled_for', { ascending: false }).limit(8),
+      // Topics either of them queued for this session, not yet marked discussed.
+      supabase.from('session_agenda_items').select('text, source, author_user_id, created_at').eq('therapist_client_id', relationship.id).eq('discussed', false).order('created_at', { ascending: true }).limit(20),
+      // The therapist's own plan for this client, when they are a Theralink user.
+      isExternal ? Promise.resolve({ data: null }) : supabase.from('therapist_treatment_plans').select('presenting_concerns, approach, between_sessions, review_date').eq('therapist_user_id', therapistId).eq('client_user_id', relationship.client_user_id).maybeSingle(),
+      isExternal ? Promise.resolve({ data: [] }) : supabase.from('therapist_plan_goals').select('title, status, progress_note, target_date').eq('therapist_user_id', therapistId).eq('client_user_id', relationship.client_user_id).order('created_at', { ascending: true }).limit(12),
     ]);
 
     if (isExternal) {
@@ -259,13 +265,31 @@ Deno.serve(async (req) => {
       ...assignments.filter((a: any) => new Date(a.created_at) >= new Date(sinceLastSession)).map((a: any) => ({ date: a.created_at, event: `Assignment ${human(a.status)}: ${a.title}` })),
     ].sort((a, b) => +new Date(a.date) - +new Date(b.date)).slice(-25);
 
-    const dataset = {
+    const agenda = ((agendaRes as any).data || []) as { text: string; source: string | null; author_user_id: string; created_at: string }[];
+    const planRow = (planRes as any).data as { presenting_concerns: string | null; approach: string | null; between_sessions: string | null; review_date: string | null } | null;
+    const planGoals = (((goalsRes as any).data || []) as { title: string; status: string; progress_note: string | null; target_date: string | null }[]);
+    const GOAL_STATUS: Record<string, string> = { working: 'working on it', achieved: 'achieved', paused: 'paused' };
+    const today = new Date().toISOString().slice(0, 10);
+    const sinceDate = new Date(sinceLastSession);
+    const assignmentsSince = assignments.filter((a: any) => new Date(a.created_at) >= sinceDate || a.status !== 'completed');
+    const lowDays = recentCheckIns
+      .filter((c) => (typeof c.mood_int === 'number' && c.mood_int <= 4) || (typeof c.stress_int === 'number' && c.stress_int >= 8))
+      .sort((a, b) => (a.mood_int ?? 10) - (b.mood_int ?? 10))
+      .slice(0, 3)
+      .map((c) => {
+        const stats = [typeof c.mood_int === 'number' ? `mood ${c.mood_int}/10` : null, typeof c.stress_int === 'number' ? `stress ${c.stress_int}/10` : null].filter(Boolean).join(', ');
+        const text = compactText(c.trigger_text || c.one_sentence || c.reflection_text || c.free_text, 120);
+        return `Hard day ${dateOnly(c.created_at)}: ${stats}${text ? `. "${text}"` : ''}`;
+      });
+
+    const dataset: BriefDataset = {
       client: {
         name: (relationship.settings as any)?.custom_label || profile?.nickname || 'Client',
         goals: [...humanList(profile?.onboarding_goals), ...humanList(profile?.support_goals)],
         copingPatterns: humanList(profile?.coping_patterns),
         profileNotes: compactText(profile?.notes, 500),
       },
+      sinceLastSessionLabel: dateOnly(sinceLastSession),
       measurementSummary: {
         checkInCount90Days: checkIns.length,
         checkInsSinceLastSession: recentCheckIns.length,
@@ -280,49 +304,41 @@ Deno.serve(async (req) => {
         dominantEmotionWords: topTags,
         assessments: assessments.map((a) => `${human(a.assessment_type)} ${a.total_score} (${human(a.severity)}) on ${dateOnly(a.created_at)}`),
       },
+      // Their own words since the last session, newest last, for short quotes.
+      inTheirWords: carryingEntries.filter((e) => new Date(e.date) >= sinceDate).slice(-8).map((e) => `${dateOnly(e.date)}: "${e.text}"`),
       carryingEntries,
       reflectionEntries,
       journalEntries,
-      therapeuticToolEntries: toolEntries,
-      assignments: assignments.map((a: any) => `${a.title} — ${human(a.status)} (${human(a.assignment_type)})${a.client_notes ? `; client note: ${compactText(a.client_notes, 160)}` : ''}`).slice(0, 25),
-      priorTherapistNotes: notes.map((n: any) => `${dateOnly(n.session_date || n.created_at)} ${human(n.note_type)}: ${compactText(n.content || n.note_content || n.next_session_focus, 320)}`).filter(Boolean),
+      practices: {
+        sent: assignmentsSince.length,
+        completed: assignmentsSince.filter((a: any) => a.status === 'completed' || a.completed_at).length,
+        overdue: assignmentsSince.filter((a: any) => a.status !== 'completed' && !a.completed_at && a.due_date && String(a.due_date).slice(0, 10) < today).map((a: any) => `${a.title} (due ${dateOnly(a.due_date)})`),
+        items: assignmentsSince.map((a: any) => `${a.title}: ${human(a.status)}${a.due_date ? `, due ${dateOnly(a.due_date)}` : ''}${a.client_notes ? `; they wrote: "${compactText(a.client_notes, 160)}"` : ''}`).slice(0, 20),
+      },
+      toolsUsed: toolEntries.filter((t) => new Date(t.date) >= sinceDate).map((t) => `${t.tool} on ${dateOnly(t.date)}${t.data ? `: ${t.data}` : ''}`).slice(-12),
+      clientTopics: agenda.filter((a) => a.author_user_id !== therapistId).map((a) => compactText(a.text, 200)),
+      therapistTopics: agenda.filter((a) => a.author_user_id === therapistId).map((a) => compactText(a.text, 200)),
+      carriedFromLastNote: notes.filter((n: any) => n.note_type !== 'session_prep').slice(0, 2).flatMap((n: any) => [compactText(n.next_session_focus, 240), ...(Array.isArray(n.action_items) ? n.action_items.map((i: unknown) => compactText(i, 160)) : [])]).filter(Boolean).slice(0, 6),
+      plan: planRow || planGoals.length ? {
+        workingOn: compactText(planRow?.presenting_concerns, 300),
+        approach: compactText(planRow?.approach, 240),
+        betweenSessions: compactText(planRow?.between_sessions, 240),
+        reviewDate: planRow?.review_date ? `${dateOnly(planRow.review_date)}${planRow.review_date <= today ? ' (due now)' : ''}` : '',
+        goals: planGoals.map((g) => `Goal "${compactText(g.title, 140)}": ${GOAL_STATUS[g.status] ?? human(g.status)}${g.progress_note ? `. Your note: ${compactText(g.progress_note, 160)}` : ''}`),
+      } : null,
+      priorTherapistNotes: notes.filter((n: any) => n.note_type !== 'session_prep').map((n: any) => `${dateOnly(n.session_date || n.created_at)} ${human(n.note_type)}: ${compactText(n.content || n.note_content || n.next_session_focus, 320)}`).filter(Boolean),
       risk: {
         activeRiskFlags: riskFlags.filter((f) => !f.resolved).map((f) => `${dateOnly(f.created_at)}: ${human(f.reason)}`),
         recentResolvedRiskFlags: riskFlags.filter((f) => f.resolved).slice(0, 6).map((f) => `${dateOnly(f.created_at)}: ${human(f.reason)}`),
         safeguardingAlerts: safeguarding.map((s) => `${dateOnly(s.created_at)} ${human(s.source)}: ${compactText(s.note, 180)}${s.reviewed_at ? ' (reviewed)' : ' (not reviewed)'}`),
       },
+      lowestDays: lowDays,
       clinicalTimeline: clinicalTimeline.map((e) => `${dateOnly(e.date)} — ${e.event}`),
     };
 
-    const systemPrompt = `You are a senior clinical assistant preparing a therapist for a session.
+    const systemPrompt = BRIEF_SYSTEM_PROMPT;
 
-You do not diagnose. You do not replace therapist judgement. You synthesise client-entered Theralink data into a practical clinical briefing.
-
-Critical formatting rules:
-- Use only human-friendly clinical language.
-- Never show raw internal identifiers, slugs, enum values, database values, snake_case, variable names, or JSON keys.
-- If an internal value appears in the data, translate it into natural language.
-- Be specific to the evidence. Do not invent events.
-- If evidence is limited, say so and lower confidence.
-- Use concise bullets under each heading.
-
-Output exactly these headings:
-1. Client Overview
-2. Emotional Timeline
-3. What They’re Carrying
-4. Reflection Summary
-5. Journaling Insights
-6. Behavioural Patterns
-7. Trigger Analysis
-8. Protective Factors
-9. Progress Since Last Session
-10. Suggested Session Agenda
-11. Clinical Timeline
-12. Flags
-13. AI Confidence
-14. Clinical Reminder`;
-
-    const userPrompt = `Prepare the session briefing from this dataset. Keep it clinically useful and avoid generic filler.
+    const userPrompt = `Write the pre-session brief from this dataset. Everything dated before the last session is background only.
 
 Dataset:
 ${JSON.stringify(dataset, null, 2)}`;
@@ -353,31 +369,8 @@ ${JSON.stringify(dataset, null, 2)}`;
     let summary = await askModel('openai/gpt-5-mini', 3000);
     if (!summary) summary = await askModel('google/gemini-2.5-flash', 3000);
 
-    if (!summary) {
-      // Deterministic fallback so the therapist always sees the evidence.
-      const m = dataset.measurementSummary;
-      const lines = [
-        '1. Client Overview',
-        `- ${dataset.client.name}. ${m.checkInCount90Days} check-ins in the last 90 days, ${m.checkInsSinceLastSession} since the last session.`,
-        dataset.client.goals.length ? `- Goals: ${dataset.client.goals.join(', ')}.` : '- Goals: not yet shared.',
-        '',
-        '2. Emotional Timeline',
-        `- Average mood ${m.averageMood ?? 'not recorded'}, average stress ${m.averageStress ?? 'not recorded'}, sleep ${m.averageSleep ?? 'not recorded'}, energy ${m.averageEnergy ?? 'not recorded'}.`,
-        `- Mood trend ${m.moodTrend}. stress trend ${m.stressTrend}.`,
-        m.dominantEmotionWords?.length ? `- Recurring themes: ${m.dominantEmotionWords.join(', ')}.` : '',
-        '',
-        '3. Clinical Timeline',
-        ...(dataset.clinicalTimeline.length ? dataset.clinicalTimeline.slice(-12).map((e: string) => `- ${e}`) : ['- No entries since the last session.']),
-        '',
-        '4. Flags',
-        ...(dataset.risk.activeRiskFlags.length ? dataset.risk.activeRiskFlags.map((f: string) => `- ${f}`) : ['- No active risk flags.']),
-        '',
-        '5. Clinical Reminder',
-        '- This is a summary of client-entered data. Clinical judgement remains with you.',
-      ].filter(Boolean);
-      summary = lines.join('\n');
-    }
-
+    // Written straight from the records when no AI reply is available, so the therapist always has the evidence.
+    if (!summary) summary = buildFallbackBrief(dataset);
 
     await supabase.from('audit_logs').insert({
       table_name: 'therapist_session_prep',

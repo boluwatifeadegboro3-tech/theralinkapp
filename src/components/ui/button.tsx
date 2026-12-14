@@ -22,7 +22,8 @@ const buttonVariants = cva(
       },
       size: {
         default: "h-11 px-6 text-sm",
-        sm: "h-9 px-4 text-sm",
+        // On touch screens a small button still gets a full-size tap area.
+        sm: "h-9 px-4 text-sm [@media(pointer:coarse)]:min-h-11",
         lg: "h-12 px-7 text-base",
         xl: "h-13 px-8 text-base",
         icon: "h-10 w-10",
