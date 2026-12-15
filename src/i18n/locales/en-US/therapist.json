@@ -334,7 +334,17 @@
       "expired": "Expired",
       "cancelled": "Canceled"
     },
-    "back": "Back"
+    "back": "Back",
+    "kicker": "Your therapist",
+    "title": "Invitations",
+    "sentTo": "Sent to {{email}}",
+    "waiting": "Waiting for you",
+    "earlier": "Earlier",
+    "sentShort": "Sent {{time}}",
+    "openFor_one": "Open for {{count}} more day",
+    "openFor_other": "Open for {{count}} more days",
+    "reviewInvitation": "Review invitation",
+    "privacyNote": "Nothing is shared until you accept. Earlier entries stay private."
   },
   "invitationPage": {
     "pageTitle": "Therapist invitation · Theralink",

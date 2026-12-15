@@ -4,14 +4,12 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { UserPlus, Clock, Inbox, CheckCircle2, XCircle, Ban } from 'lucide-react';
-import { formatDistanceToNow } from '@/lib/dateFormat';
+import { Inbox } from 'lucide-react';
+import { shortTime } from '@/lib/shortTime';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import heroPhoto from '@/assets/therapist-workspace-hero.webp';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useSmartBack } from '@/hooks/useSmartBack';
-import { ArrowLeft } from 'lucide-react';
 
 interface Row {
   id: string;
@@ -40,9 +38,9 @@ export default function Invitations() {
   usePageMeta({ title: t('invitationsPage.pageTitle'), description: t('invitationsPage.pageDescription') });
   const { user } = useAuth();
   const navigate = useNavigate();
-  const { goBack } = useSmartBack("/dashboard");
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
+  const [now] = useState(() => Date.now());
 
   const load = useCallback(async () => {
     if (!user) return;
@@ -69,108 +67,105 @@ export default function Invitations() {
   // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
   useEffect(() => { load(); }, [load]);
 
+  const effectiveStatus = (r: Row) => (r.status === 'pending' && new Date(r.expires_at).getTime() < now ? 'expired' : r.status);
+  const waiting = rows.filter((r) => effectiveStatus(r) === 'pending');
+  const earlier = rows.filter((r) => effectiveStatus(r) !== 'pending');
+  const nameOf = (r: Row) => r.therapist?.public_display_name || r.therapist?.nickname || t('invitationsPage.defaultName');
+  const initialOf = (r: Row) => nameOf(r).replace(/^(Dr|Mr|Mrs|Ms|Mx|Prof)\.?\s+/i, '').charAt(0).toUpperCase();
+  const daysLeft = (r: Row) => Math.max(1, Math.ceil((new Date(r.expires_at).getTime() - now) / 86_400_000));
+  const sectionLabel = 'mx-1 mb-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground';
+
   return (
-    <main className="container mx-auto px-4 py-8 max-w-2xl space-y-6">
-      <button type="button" onClick={() => goBack()} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="h-4 w-4" /> {t('invitationsPage.back', 'Back')}
-      </button>
-      <header className="space-y-1">
-        <h1 className="text-2xl font-semibold" style={{ fontFamily: 'var(--font-display)' }}>
-          {t('invitationsPage.heading')}
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          {t('invitationsPage.subheading', { email: user?.email })}
-        </p>
-      </header>
+    <main className="min-h-screen bg-background pb-16">
+      <PhotoHeader
+        image={heroPhoto}
+        kicker={t('invitationsPage.kicker', 'Your therapist')}
+        title={t('invitationsPage.title', 'Invitations')}
+        subtitle={t('invitationsPage.sentTo', { email: user?.email, defaultValue: 'Sent to {{email}}' })}
+        back={{ fallback: '/dashboard', label: t('invitationsPage.back', 'Back') }}
+      />
+      <div className="mx-auto max-w-2xl px-5 pt-6">
+        {loading && (
+          <div className="flex items-center justify-center py-16">
+            <BrandLoader className="h-6 w-6 text-muted-foreground" />
+          </div>
+        )}
 
-      {loading && (
-        <div className="flex items-center justify-center py-16">
-          <BrandLoader className="h-6 w-6 animate-spin text-muted-foreground" />
-        </div>
-      )}
-
-      {!loading && rows.length === 0 && (
-        <Card>
-          <CardContent className="py-12 text-center space-y-3">
-            <Inbox className="h-10 w-10 text-muted-foreground mx-auto" />
-            <p className="text-sm text-muted-foreground">{t('invitationsPage.empty')}</p>
-            <Button variant="outline" size="sm" onClick={() => navigate('/therapists')}>
+        {!loading && rows.length === 0 && (
+          <div className="rounded-3xl border border-border bg-card px-6 py-10 text-center">
+            <Inbox className="mx-auto h-9 w-9 text-muted-foreground" aria-hidden="true" />
+            <p className="mt-3 text-muted-foreground">{t('invitationsPage.empty')}</p>
+            <Button variant="outline" className="mt-4 rounded-full" onClick={() => navigate('/therapists')}>
               {t('invitationsPage.browseTherapists')}
             </Button>
-          </CardContent>
-        </Card>
-      )}
+          </div>
+        )}
 
-      {rows.map((r) => {
-        const name = r.therapist?.public_display_name || r.therapist?.nickname || t('invitationsPage.defaultName');
-        const isExpired = r.status === 'pending' && new Date(r.expires_at) < new Date();
-        const effective = isExpired ? 'expired' : r.status;
-        return (
-          <Card key={r.id}>
-            <CardHeader className="pb-3">
-              <div className="flex items-start gap-3">
-                {r.therapist?.public_photo_url
-                  ? <img src={r.therapist.public_photo_url} alt="" className="w-12 h-12 rounded-full object-cover shrink-0" />
-                  : <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                      <UserPlus className="h-6 w-6 text-primary" />
-                    </div>}
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-start justify-between gap-2">
+        {waiting.length > 0 && (
+          <section aria-labelledby="inv-waiting">
+            <h2 id="inv-waiting" className={sectionLabel}>{t('invitationsPage.waiting', 'Waiting for you')}</h2>
+            <ul className="space-y-3">
+              {waiting.map((r) => (
+                <li key={r.id} className="rounded-3xl border border-border bg-card p-5">
+                  <div className="flex items-center gap-3.5">
+                    {r.therapist?.public_photo_url ? (
+                      <img src={r.therapist.public_photo_url} alt="" className="h-[52px] w-[52px] shrink-0 rounded-full object-cover" />
+                    ) : (
+                      <span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-forest font-serif text-xl text-primary-foreground" aria-hidden="true">
+                        {initialOf(r)}
+                      </span>
+                    )}
                     <div className="min-w-0">
-                      <CardTitle className="text-base truncate">{name}</CardTitle>
-                      {r.therapist?.public_modality && (
-                        <CardDescription>{r.therapist.public_modality}</CardDescription>
-                      )}
+                      <h3 className="truncate font-sans text-lg font-semibold text-foreground">{nameOf(r)}</h3>
+                      {r.therapist?.public_modality && <p className="text-sm text-muted-foreground">{r.therapist.public_modality}</p>}
                     </div>
-                    <StatusBadge status={effective} />
                   </div>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {r.message && (
-                <div className="rounded-lg bg-muted/40 border border-border p-3">
-                  <p className="text-sm text-foreground italic">"{r.message}"</p>
-                </div>
-              )}
-              <p className="text-xs text-muted-foreground">
-                {t('invitationsPage.sent', { time: formatDistanceToNow(new Date(r.created_at), { addSuffix: true }) })}
-                {r.responded_at && ` · ${t('invitationsPage.responded', { time: formatDistanceToNow(new Date(r.responded_at), { addSuffix: true }) })}`}
-              </p>
-              {effective === 'pending' && (
-                <div className="flex items-center gap-2 pt-1">
-                  <Button className="flex-1" onClick={() => navigate(`/invite/${r.token}`)}>
-                    {t('invitationsPage.reviewAndRespond')}
-                  </Button>
-                  <p className="text-[11px] text-muted-foreground flex items-center gap-1 shrink-0">
-                    <Clock className="h-3 w-3" />
-                    {formatDistanceToNow(new Date(r.expires_at), { addSuffix: true })}
+                  {r.message && (
+                    <blockquote className="mt-4 border-l-[3px] border-forest/25 pl-3.5 text-[15px] leading-relaxed text-foreground/85">
+                      {r.message}
+                    </blockquote>
+                  )}
+                  <p className="mt-3 text-xs text-muted-foreground">
+                    {t('invitationsPage.sentShort', { time: shortTime(r.created_at), defaultValue: 'Sent {{time}}' })}
+                    {' · '}
+                    {t('invitationsPage.openFor', { count: daysLeft(r), defaultValue: 'Open for {{count}} more days' })}
                   </p>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        );
-      })}
-    </main>
-  );
-}
+                  <Button className="mt-4 h-12 w-full rounded-full text-base" onClick={() => navigate(`/invite/${r.token}`)}>
+                    {t('invitationsPage.reviewInvitation', 'Review invitation')}
+                  </Button>
+                  <p className="mt-2.5 text-center text-xs text-muted-foreground">
+                    {t('invitationsPage.privacyNote', 'Nothing is shared until you accept. Earlier entries stay private.')}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
-function StatusBadge({ status }: { status: string }) {
-  const { t } = useTranslation('therapist');
-  const map: Record<string, { label: string; className: string; icon: any }> = {
-    pending: { label: t('invitationsPage.status.pending'), className: 'bg-primary/10 text-primary border-primary/30', icon: Clock },
-    accepted: { label: t('invitationsPage.status.accepted'), className: 'bg-primary/10 text-primary border-primary/30', icon: CheckCircle2 },
-    declined: { label: t('invitationsPage.status.declined'), className: 'bg-muted text-muted-foreground border-border', icon: XCircle },
-    expired: { label: t('invitationsPage.status.expired'), className: 'bg-muted text-muted-foreground border-border', icon: Clock },
-    cancelled: { label: t('invitationsPage.status.cancelled'), className: 'bg-muted text-muted-foreground border-border', icon: Ban },
-  };
-  const s = map[status] ?? map.pending;
-  const Icon = s.icon;
-  return (
-    <Badge variant="outline" className={`${s.className} shrink-0`}>
-      <Icon className="h-3 w-3 mr-1" />
-      {s.label}
-    </Badge>
+        {earlier.length > 0 && (
+          <section aria-labelledby="inv-earlier" className={waiting.length > 0 ? 'mt-7' : ''}>
+            <h2 id="inv-earlier" className={sectionLabel}>{t('invitationsPage.earlier', 'Earlier')}</h2>
+            <ul className="overflow-hidden rounded-3xl border border-border bg-card divide-y divide-border/70">
+              {earlier.map((r) => (
+                <li key={r.id} className="flex items-center gap-3 px-4 py-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted font-serif text-base text-muted-foreground" aria-hidden="true">
+                    {initialOf(r)}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-semibold text-foreground">{nameOf(r)}</p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {[r.therapist?.public_modality, shortTime(r.responded_at ?? r.created_at)].filter(Boolean).join(' · ')}
+                    </p>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground">
+                    {t(`invitationsPage.status.${effectiveStatus(r)}`)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    </main>
   );
 }
