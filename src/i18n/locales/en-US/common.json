@@ -754,7 +754,7 @@
     "pageTitle": "Notifications · Theralink",
     "pageDescription": "Everything that needs your attention, in one place.",
     "back": "Back",
-    "markAllRead": "Mark all as read",
+    "markAllRead": "Mark all read",
     "heading": "Notifications",
     "subheading": "Only real events. We never message you about absence.",
     "catchingUp": "Catching you up…",
@@ -764,7 +764,17 @@
     "thisWeek": "This week",
     "earlier": "Earlier",
     "dismiss": "Dismiss",
-    "notificationSettings": "Notification settings"
+    "notificationSettings": "Notification settings",
+    "newCount": "{{count}} new",
+    "noneNew": "Nothing new",
+    "unread": "Unread",
+    "swipeHint": "Swipe left to clear one",
+    "actions": {
+      "reply": "Reply",
+      "review": "Review",
+      "viewSession": "View session",
+      "start": "Start"
+    }
   },
   "oauthCallback": {
     "completing": "Completing connection…",
