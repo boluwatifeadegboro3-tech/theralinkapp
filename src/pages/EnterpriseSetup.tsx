@@ -3,14 +3,11 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { Building2, ArrowRight, ArrowLeft, Check, CreditCard, Shield, Mail, KeyRound, ChevronRight } from 'lucide-react';
-import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { Check, Shield, KeyRound, ChevronRight, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Badge } from '@/components/ui/badge';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import orgPhoto from '@/assets/auth-misty-river.webp';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -34,10 +31,19 @@ const getSeatOptions = (t: TFunction): Array<{ value: number | 'custom' | 'conta
 ];
 
 const MIN_CUSTOM_SEATS = 300;
-const MAX_CUSTOM_SEATS = 10000; // Increased max for flexibility
+const MAX_CUSTOM_SEATS = 1000; // Must match create-enterprise-checkout
 const PER_SEAT_RATE = 5.5; // £5.50 per seat
 
 const calculateCustomPrice = (seats: number) => Math.ceil(seats * PER_SEAT_RATE);
+
+function StepBars({ at }: { at: 1 | 2 }) {
+  return (
+    <div className="mt-3 flex gap-1.5" aria-hidden="true">
+      <span className="h-1 flex-1 rounded-full bg-background" />
+      <span className={`h-1 flex-1 rounded-full ${at === 2 ? 'bg-background' : 'bg-background/30'}`} />
+    </div>
+  );
+}
 
 export default function EnterpriseSetup() {
   const { t } = useTranslation('enterprise');
@@ -323,299 +329,219 @@ export default function EnterpriseSetup() {
     );
   }
 
+  const STANDARD = SEAT_OPTIONS.filter((o): o is { value: number; label: string; price: number } => typeof o.value === 'number' && o.price !== null);
+  const selectedPrice = seatCount === 'custom'
+    ? calculateCustomPrice(customSeatCount)
+    : typeof seatCount === 'number' ? STANDARD.find((o) => o.value === seatCount)?.price ?? 0 : 0;
+  const money = (n: number) => `£${n.toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
+  const perPerson = (price: number, seats: number) => money(Math.round((price / seats) * 100) / 100);
+  const sectionLabel = 'mx-1 mb-2 mt-6 block text-[11px] font-semibold uppercase tracking-[0.13em] text-muted-foreground';
+  const card = 'overflow-hidden rounded-[20px] border border-border/70 bg-card';
+  const back = (to: number | null) => ({
+    label: t('setupPage.back'),
+    ...(to === null ? { fallback: '/dashboard' } : { onClick: () => setStep(to) }),
+  });
+
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center py-8 px-4">
-      <div className="max-w-lg w-full">
-        <div className="flex items-center justify-center gap-2 mb-8">
-          <TheralinkLogo size="lg" />
-          <span className="text-2xl font-semibold text-foreground">Theralink</span>
-        </div>
-
+    <div className="min-h-screen bg-background">
+      <main className="mx-auto w-full max-w-lg px-4 pb-12 pt-3">
         {step === 1 && (
-          <Card className="animate-scale-in">
-            <CardHeader>
-              <CardTitle>{t('setupPage.enterpriseSetupTitle')}</CardTitle>
-              <CardDescription>
-                {t('setupPage.setUpOrgDesc')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="space-y-3">
-                {[
-                  { icon: Building2, label: t('setupPage.createNewOrg'), to: 2 },
-                  { icon: KeyRound, label: t('setupPage.joinWithInviteCode'), to: 4 },
-                ].map(({ icon: Icon, label, to }) => (
-                  <button
-                    key={to}
-                    type="button"
-                    onClick={() => setStep(to)}
-                    className="group w-full flex items-center gap-4 rounded-xl border border-border bg-card px-4 py-4 text-left transition-all hover:border-primary/40 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <span className="h-10 w-10 shrink-0 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="flex-1 min-w-0 text-sm font-medium text-foreground">{label}</span>
-                    <ChevronRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
-                  </button>
-                ))}
-              </div>
-
-              <Link to="/dashboard">
-                <Button variant="ghost" className="w-full">
-                  <ArrowLeft className="h-4 w-4 mr-2" />
-                  {t('header.backToDashboard')}
-                </Button>
-              </Link>
-            </CardContent>
-          </Card>
+          <>
+            <PhotoHeader
+              image={orgPhoto}
+              back={back(null)}
+              kicker={t('setupPage.forOrganisations', 'For organisations')}
+              title={<>{t('setupPage.heroTitleA', 'Support for your')} <em className="font-light">{t('setupPage.heroTitleB', 'whole team.')}</em></>}
+            />
+            <h2 className={sectionLabel}>{t('setupPage.howToStart', 'How do you want to start?')}</h2>
+            <div className="space-y-2.5">
+              <button type="button" onClick={() => setStep(2)} className="flex w-full items-center gap-3.5 rounded-[22px] bg-forest p-4 text-left text-forest-foreground hover:bg-forest/95">
+                <span aria-hidden="true" className="flex h-11 w-11 flex-none items-center justify-center rounded-2xl bg-forest-foreground/15"><Plus className="h-5 w-5" /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[16px] font-semibold">{t('setupPage.setUpOrg', 'Set up an organisation')}</span>
+                  <span className="block text-[13.5px] opacity-80">{t('setupPage.aboutTwoMinutes', 'About 2 minutes')}</span>
+                </span>
+                <ChevronRight className="h-5 w-5 opacity-70" aria-hidden="true" />
+              </button>
+              <button type="button" onClick={() => setStep(4)} className="flex w-full items-center gap-3.5 rounded-[22px] border border-border/70 bg-card p-4 text-left hover:bg-muted/40">
+                <span aria-hidden="true" className="flex h-11 w-11 flex-none items-center justify-center rounded-2xl bg-forest/10 text-forest"><KeyRound className="h-5 w-5" /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[16px] font-semibold">{t('setupPage.haveCode', 'I have an invite code')}</span>
+                  <span className="block text-[13.5px] text-muted-foreground">{t('setupPage.joinTeamOrg', "Join your team's organisation")}</span>
+                </span>
+                <ChevronRight className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+              </button>
+            </div>
+            <h2 className={sectionLabel}>{t('setupPage.whatPeopleGet', 'What your people get')}</h2>
+            <ul className={`${card} divide-y divide-border/60 px-4`}>
+              {[
+                t('setupPage.get1', 'Private check-ins, Moments and daily tools'),
+                t('setupPage.get2', 'Guided programmes and the Library'),
+                t('setupPage.get3', 'Crisis support, worldwide'),
+                t('setupPage.get4', "Leaders see team totals only, never anyone's entries"),
+              ].map((line) => (
+                <li key={line} className="flex gap-2.5 py-3 text-[14.5px]">
+                  <Check className="mt-0.5 h-4 w-4 flex-none text-forest" aria-hidden="true" />{line}
+                </li>
+              ))}
+            </ul>
+          </>
         )}
 
         {step === 2 && (
-          <Card className="animate-scale-in">
-            <CardHeader>
-              <CardTitle>{t('setupPage.orgDetailsTitle')}</CardTitle>
-              <CardDescription>
-                {t('setupPage.tellUsAboutOrg')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="space-y-2">
-                <Label>{t('settings.name')}</Label>
-                <Input
-                  placeholder={t('setupPage.enterOrgName')}
-                  value={orgName}
-                  onChange={(e) => setOrgName(e.target.value)}
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label>{t('settings.type')}</Label>
-                <Select value={orgType} onValueChange={setOrgType}>
-                  <SelectTrigger>
-                    <SelectValue placeholder={t('setupPage.selectType')} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {ORGANIZATION_TYPES.map((type) => (
-                      <SelectItem key={type.value} value={type.value}>
-                        {type.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="flex gap-3">
-                <Button variant="outline" onClick={() => setStep(1)}>
-                  <ArrowLeft className="h-4 w-4" />
-                  {t('setupPage.back')}
-                </Button>
-                <Button
-                  variant="hero"
-                  className="flex-1"
-                  disabled={!orgName.trim() || !orgType}
-                  onClick={() => setStep(3)}
+          <>
+            <PhotoHeader
+              image={orgPhoto}
+              back={back(1)}
+              kicker={t('setupPage.stepOf', 'Step {{n}} of 2', { n: 1 })}
+              title={<>{t('setupPage.aboutYourA', 'About your')} <em className="font-light">{t('setupPage.aboutYourB', 'organisation')}</em></>}
+            >
+              <StepBars at={1} />
+            </PhotoHeader>
+            <label htmlFor="org-name" className={sectionLabel}>{t('settings.name')}</label>
+            <Input
+              id="org-name"
+              placeholder={t('setupPage.enterOrgName')}
+              value={orgName}
+              onChange={(e) => setOrgName(e.target.value)}
+              className="h-12 rounded-2xl bg-card text-[15.5px]"
+            />
+            <h2 id="org-type-label" className={sectionLabel}>{t('settings.type')}</h2>
+            <div role="radiogroup" aria-labelledby="org-type-label" className="flex flex-wrap gap-2">
+              {ORGANIZATION_TYPES.map((type) => (
+                <button
+                  key={type.value}
+                  type="button"
+                  role="radio"
+                  aria-checked={orgType === type.value}
+                  onClick={() => setOrgType(type.value)}
+                  className={`h-10 rounded-full border px-4 text-[14px] font-semibold transition-colors ${orgType === type.value ? 'border-forest bg-forest text-forest-foreground' : 'border-border bg-card text-muted-foreground hover:text-foreground'}`}
                 >
-                  {t('setupPage.continue')}
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+                  {type.label}
+                </button>
+              ))}
+            </div>
+            <Button
+              className="mt-6 h-12 w-full rounded-full bg-forest text-[15.5px] text-forest-foreground hover:bg-forest/90"
+              disabled={!orgName.trim() || !orgType}
+              onClick={() => setStep(3)}
+            >
+              {t('setupPage.continue')}
+            </Button>
+          </>
         )}
 
         {step === 3 && (
-          <Card className="animate-scale-in">
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <CardTitle>{t('setupPage.chooseYourPlan')}</CardTitle>
-                {isAdmin && (
-                  <Badge variant="secondary" className="gap-1">
-                    <Shield className="h-3 w-3" />
-                    {t('setupPage.adminFreeAccess')}
-                  </Badge>
-                )}
-              </div>
-              <CardDescription>
-                {isAdmin
-                  ? t('setupPage.adminCanCreateFree')
-                  : t('setupPage.selectSeatsForTeam')
-                }
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="space-y-3">
-                {SEAT_OPTIONS.map((option) => (
-                  <button
-                    key={option.value}
-                    onClick={() => setSeatCount(option.value)}
-                    className={`w-full p-4 rounded-lg border-2 transition-all text-left flex items-center justify-between ${
-                      seatCount === option.value
-                        ? 'border-primary bg-primary/5'
-                        : 'border-border hover:border-primary/50'
-                    }`}
-                  >
-                    <span className="font-medium">{option.label}</span>
-                    <span className={isAdmin ? 'text-primary font-medium' : 'text-muted-foreground'}>
-                      {option.value === 'custom'
-                        ? (isAdmin ? t('setupPage.free') : t('setupPage.dynamicPricing'))
-                        : (isAdmin ? t('setupPage.free') : t('setupPage.pricePerMonth', { price: option.price }))
-                      }
+          <>
+            <PhotoHeader
+              image={orgPhoto}
+              back={back(2)}
+              kicker={t('setupPage.stepOf', 'Step {{n}} of 2', { n: 2 })}
+              title={<>{t('setupPage.howManyA', 'How many')} <em className="font-light">{t('setupPage.howManyB', 'people?')}</em></>}
+            >
+              <StepBars at={2} />
+            </PhotoHeader>
+
+            {isAdmin && (
+              <p className="mt-4 flex items-center gap-2 rounded-2xl bg-forest/10 px-4 py-3 text-[13.5px] text-forest">
+                <Shield className="h-4 w-4 flex-none" aria-hidden="true" /> {t('setupPage.adminPrivilegeNotice')}
+              </p>
+            )}
+
+            <h2 id="seat-label" className={sectionLabel}>{t('setupPage.chooseSeatsMonthly', 'Choose seats · monthly')}</h2>
+            <div role="radiogroup" aria-labelledby="seat-label" className={`${card} divide-y divide-border/60`}>
+              {STANDARD.map((o) => {
+                const on = seatCount === o.value;
+                return (
+                  <button key={o.value} type="button" role="radio" aria-checked={on} onClick={() => setSeatCount(o.value)} className={`flex w-full items-center gap-3 px-4 py-3.5 text-left ${on ? 'bg-forest/10' : 'hover:bg-muted/40'}`}>
+                    <span aria-hidden="true" className={`h-5 w-5 flex-none rounded-full border-2 ${on ? 'border-[6px] border-forest' : 'border-border'}`} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[15.5px] font-semibold">{t('setupPage.nPeople', '{{count}} people', { count: o.value })}</span>
+                      {!isAdmin && <span className="block text-[12.5px] text-muted-foreground">{t('setupPage.perPerson', '{{price}} per person', { price: perPerson(o.price, o.value) })}</span>}
                     </span>
+                    <span className="text-[15px] font-semibold">{isAdmin ? t('setupPage.free') : money(o.price)}</span>
                   </button>
-                ))}
+                );
+              })}
+              <button type="button" role="radio" aria-checked={seatCount === 'custom'} onClick={() => setSeatCount('custom')} className={`flex w-full items-center gap-3 px-4 py-3.5 text-left ${seatCount === 'custom' ? 'bg-forest/10' : 'hover:bg-muted/40'}`}>
+                <span aria-hidden="true" className={`h-5 w-5 flex-none rounded-full border-2 ${seatCount === 'custom' ? 'border-[6px] border-forest' : 'border-border'}`} />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[15.5px] font-semibold">{t('setupPage.customRange', '{{min}} to {{max}} people', { min: MIN_CUSTOM_SEATS, max: MAX_CUSTOM_SEATS.toLocaleString('en-GB') })}</span>
+                  {!isAdmin && <span className="block text-[12.5px] text-muted-foreground">{t('setupPage.customHint', '{{rate}} per person · choose the number', { rate: money(PER_SEAT_RATE) })}</span>}
+                </span>
+              </button>
+            </div>
+
+            {seatCount === 'custom' && (
+              <div className="mt-3 rounded-[20px] border border-border/70 bg-card px-4 py-3.5">
+                <label htmlFor="customSeats" className="block text-[12.5px] text-muted-foreground">{t('setupPage.numberOfSeats')}</label>
+                <div className="mt-1 flex items-center gap-3">
+                  <Input
+                    id="customSeats"
+                    type="number"
+                    min={MIN_CUSTOM_SEATS}
+                    max={MAX_CUSTOM_SEATS}
+                    value={customSeatCount}
+                    onChange={(e) => {
+                      const value = parseInt(e.target.value, 10);
+                      if (!isNaN(value)) setCustomSeatCount(Math.min(MAX_CUSTOM_SEATS, Math.max(MIN_CUSTOM_SEATS, value)));
+                    }}
+                    className="h-11 w-32 rounded-xl text-center"
+                  />
+                  <span className="ml-auto text-[16px] font-semibold text-forest">
+                    {isAdmin ? t('setupPage.free') : t('setupPage.perMonthShort', '{{price}} a month', { price: money(calculateCustomPrice(customSeatCount)) })}
+                  </span>
+                </div>
               </div>
+            )}
 
-              {/* Custom seat input */}
-              {seatCount === 'custom' && (
-                <div className="p-4 bg-muted/50 rounded-lg border border-border space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="customSeats">{t('setupPage.numberOfSeats')}</Label>
-                    <div className="flex items-center gap-3">
-                      <Input
-                        id="customSeats"
-                        type="number"
-                        min={MIN_CUSTOM_SEATS}
-                        max={MAX_CUSTOM_SEATS}
-                        value={customSeatCount}
-                        onChange={(e) => {
-                          const value = parseInt(e.target.value, 10);
-                          if (!isNaN(value)) {
-                            setCustomSeatCount(Math.min(MAX_CUSTOM_SEATS, Math.max(MIN_CUSTOM_SEATS, value)));
-                          }
-                        }}
-                        className="w-32 text-center"
-                      />
-                      <span className="text-muted-foreground">{t('setupPage.seatsWord')}</span>
-                      <span className="ml-auto text-lg font-semibold text-primary">
-                        {isAdmin ? t('setupPage.free') : t('setupPage.customPricePerMonth', { price: calculateCustomPrice(customSeatCount).toLocaleString() })}
-                      </span>
-                    </div>
-                  </div>
-                  <p className="text-xs text-muted-foreground">
-                    {t('setupPage.enterAnyNumberOfSeats', { rate: PER_SEAT_RATE.toFixed(2) })}
-                  </p>
-                </div>
-              )}
-
-              {/* Contact option for enterprise inquiries */}
-              {seatCount === 'contact' && (
-                <Card className="border-primary/20 bg-primary/5">
-                  <CardContent className="p-6 space-y-4">
-                    <p className="text-foreground">
-                      {t('setupPage.customSolutionQuestion')}
-                    </p>
-                    <a
-                      href="mailto:info@theralinkapp.me?subject=Custom Enterprise Inquiry"
-                      className="block"
-                    >
-                      <Button variant="hero" className="w-full">
-                        <Mail className="h-4 w-4 mr-2" />
-                        {t('setupPage.contactTheralinkTeam')}
-                      </Button>
-                    </a>
-                    <p className="text-sm text-muted-foreground text-center">
-                      {t('setupPage.getBackWithin24Hours')}
-                    </p>
-                  </CardContent>
-                </Card>
-              )}
-
-              {!isAdmin && seatCount !== 'custom' && seatCount !== 'contact' && (
-                <p className="text-sm text-muted-foreground text-center">
-                  {t('setupPage.needMoreSeatsSelectCustom', { min: MIN_CUSTOM_SEATS })}
-                </p>
-              )}
-
-              {isAdmin && (
-                <div className="p-3 bg-primary/10 border border-primary/20 rounded-lg">
-                  <p className="text-sm text-primary text-center">
-                    {t('setupPage.adminPrivilegeNotice')}
-                  </p>
-                </div>
-              )}
-
-              {seatCount !== 'contact' && (
-                <div className="flex gap-3">
-                  <Button variant="outline" onClick={() => setStep(2)}>
-                    <ArrowLeft className="h-4 w-4" />
-                    {t('setupPage.back')}
-                  </Button>
-                  <Button
-                    variant="hero"
-                    className="flex-1"
-                    disabled={loading}
-                    onClick={isAdmin ? handleCreateFreeOrg : handleStartCheckout}
-                  >
-                    {loading ? (
-                      <>
-                        <BrandLoader className="h-4 w-4 animate-spin mr-2" />
-                        {isAdmin ? t('setupPage.creating') : t('setupPage.processing')}
-                      </>
-                    ) : isAdmin ? (
-                      <>
-                        <Shield className="h-4 w-4 mr-2" />
-                        {t('setupPage.createFreeOrg')}
-                      </>
-                    ) : (
-                      <>
-                        <CreditCard className="h-4 w-4 mr-2" />
-                        {t('setupPage.continueToPayment')}
-                      </>
-                    )}
-                  </Button>
-                </div>
-              )}
-
-              {seatCount === 'contact' && (
-                <Button variant="outline" onClick={() => setStep(2)} className="w-full">
-                  <ArrowLeft className="h-4 w-4 mr-2" />
-                  {t('setupPage.back')}
-                </Button>
-              )}
-            </CardContent>
-          </Card>
+            <Button
+              className="mt-6 h-12 w-full rounded-full bg-forest text-[15px] text-forest-foreground hover:bg-forest/90"
+              disabled={loading}
+              onClick={isAdmin ? handleCreateFreeOrg : handleStartCheckout}
+            >
+              {loading ? (
+                <><BrandLoader className="mr-2 h-4 w-4" />{isAdmin ? t('setupPage.creating') : t('setupPage.processing')}</>
+              ) : isAdmin ? t('setupPage.createFreeOrg') : t('setupPage.continueWithPrice', 'Continue to payment · {{price}} a month', { price: money(selectedPrice) })}
+            </Button>
+            {!isAdmin && <p className="mt-2 text-center text-[12.5px] text-muted-foreground">{t('setupPage.stripeNote', 'Secure payment by Stripe. Add seats or cancel any time.')}</p>}
+            <a href="mailto:info@theralinkapp.me?subject=Organisation%20enquiry" className="mt-4 block text-center text-[14px] font-semibold text-forest hover:underline">
+              {t('setupPage.moreThanMax', 'More than {{max}} people? Talk to us', { max: MAX_CUSTOM_SEATS.toLocaleString('en-GB') })}
+            </a>
+          </>
         )}
 
         {step === 4 && (
-          <Card className="animate-scale-in">
-            <CardHeader>
-              <CardTitle>{t('setupPage.joinOrgTitle')}</CardTitle>
-              <CardDescription>
-                {t('setupPage.enterInviteCodeDesc')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="space-y-2">
-                <Label>{t('setupPage.inviteCodeLabel')}</Label>
-                <Input
-                  placeholder={t('setupPage.enterInviteCode')}
-                  value={inviteCode}
-                  onChange={(e) => { setInviteCode(e.target.value.toUpperCase().replace(/\s+/g, '')); setJoinError(null); }}
-                  className="text-center text-lg tracking-widest"
-                  maxLength={24}
-                />
-                {joinError && <p role="alert" className="text-sm text-destructive">{joinError}</p>}
-              </div>
-
-              <div className="flex gap-3">
-                <Button variant="outline" onClick={() => setStep(1)}>
-                  <ArrowLeft className="h-4 w-4" />
-                  {t('setupPage.back')}
-                </Button>
-                <Button
-                  variant="hero"
-                  className="flex-1"
-                  disabled={!inviteCode.trim() || loading}
-                  onClick={handleJoinWithCode}
-                >
-                  {loading ? t('setupPage.joining') : t('setupPage.joinOrgButton')}
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+          <>
+            <PhotoHeader
+              image={orgPhoto}
+              back={back(1)}
+              kicker={t('setupPage.forOrganisations', 'For organisations')}
+              title={<>{t('setupPage.joinA', 'Join your')} <em className="font-light">{t('setupPage.joinB', 'team')}</em></>}
+              subtitle={t('setupPage.enterInviteCodeDesc')}
+            />
+            <label htmlFor="invite-code" className={sectionLabel}>{t('setupPage.inviteCodeLabel')}</label>
+            <Input
+              id="invite-code"
+              placeholder={t('setupPage.enterInviteCode')}
+              value={inviteCode}
+              onChange={(e) => { setInviteCode(e.target.value.toUpperCase().replace(/\s+/g, '')); setJoinError(null); }}
+              className="h-12 rounded-2xl bg-card text-center text-lg tracking-widest"
+              maxLength={24}
+              aria-invalid={!!joinError}
+              aria-describedby={joinError ? 'join-error' : undefined}
+            />
+            {joinError && <p id="join-error" role="alert" className="mt-2 text-sm text-destructive">{joinError}</p>}
+            <Button
+              className="mt-6 h-12 w-full rounded-full bg-forest text-[15.5px] text-forest-foreground hover:bg-forest/90"
+              disabled={!inviteCode.trim() || loading}
+              onClick={handleJoinWithCode}
+            >
+              {loading ? t('setupPage.joining') : t('setupPage.joinOrgButton')}
+            </Button>
+          </>
         )}
-      </div>
+      </main>
     </div>
   );
 }
