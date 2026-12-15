@@ -15,6 +15,42 @@ import { useToast } from '@/hooks/use-toast';
  * by `send-client-therapist-invite`.
  */
 
+/**
+ * Turns the server's answer into a message that says what actually went wrong
+ * and what to do next. "No longer active" is kept only for invitations that
+ * really were cancelled or declined.
+ */
+export function inviteAcceptError(
+  code: string | undefined,
+  requestFailed: boolean,
+  invitedEmail?: string | null,
+  signedInEmail?: string | null,
+): { key?: string; text: string; wrongAccount: boolean } {
+  const invited = invitedEmail || 'the address this invitation was sent to';
+  const current = signedInEmail ? ` (${signedInEmail})` : '';
+  switch (code) {
+    case 'awaiting_approval':
+    case 'not_a_verified_therapist':
+      return { key: 'joinTherapistInvitePage.errorNotVerifiedTherapist', text: '', wrongAccount: false };
+    case 'not_found':
+      return { key: 'joinTherapistInvitePage.errorNotFound', text: '', wrongAccount: false };
+    case 'own_invite':
+      return { text: `You are signed in as the client who sent this invitation${current}. It has to be accepted from the therapist's own account, using ${invited}.`, wrongAccount: true };
+    case 'invited_email_required':
+      return { text: `This invitation was sent to ${invited}, but you are signed in with a different address${current}. Sign in or create your account with ${invited}, and confirm that email, to connect.`, wrongAccount: true };
+    case 'agreement_required':
+      return { text: 'Your client needs to sign a sharing agreement and send a new invitation before you can connect.', wrongAccount: false };
+    case 'accepted':
+      return { text: 'This invitation has already been accepted from another account.', wrongAccount: false };
+    case 'cancelled':
+    case 'declined':
+    case 'expired':
+      return { key: 'joinTherapistInvitePage.errorGeneric', text: '', wrongAccount: false };
+    default:
+      return { text: requestFailed || !code ? 'We could not connect you just now. Your invitation is still open, so please try again in a moment.' : 'We could not connect you. Please ask your client to send the invitation again.', wrongAccount: false };
+  }
+}
+
 interface InviteInfo {
   found: boolean;
   status?: string;
@@ -28,7 +64,7 @@ export default function JoinTherapistInvite() {
   const { t } = useTranslation('therapist');
   const [params] = useSearchParams();
   const token = params.get('invite') || params.get('token') || '';
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -36,6 +72,8 @@ export default function JoinTherapistInvite() {
   const [loading, setLoading] = useState(true);
   const [accepting, setAccepting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Set when the signed-in account is not the one the invitation was sent to.
+  const [wrongAccount, setWrongAccount] = useState(false);
   const [done, setDone] = useState(false);
 
   useEffect(() => {
@@ -51,9 +89,18 @@ export default function JoinTherapistInvite() {
     })();
   }, [token]);
 
+  // Sign out and come back to this invitation, ready to use the invited address.
+  const switchAccount = async () => {
+    const back = encodeURIComponent(`/join-therapist?invite=${token}`);
+    const email = info?.therapist_email ? `&email=${encodeURIComponent(info.therapist_email)}` : '';
+    await signOut();
+    window.location.assign(`/auth?mode=signup&role=therapist${email}&redirect=${back}`);
+  };
+
   const accept = async () => {
     setAccepting(true);
     setError(null);
+    setWrongAccount(false);
     const { data, error: rpcError } = await supabase.rpc('accept_client_therapist_invite' as any, {
       _token: token,
     });
@@ -61,17 +108,9 @@ export default function JoinTherapistInvite() {
     setAccepting(false);
 
     if (rpcError || !res.ok) {
-      if (res.error === 'awaiting_approval' || res.error === 'not_a_verified_therapist') {
-        setError(t('joinTherapistInvitePage.errorNotVerifiedTherapist'));
-      } else if (res.error === 'not_found') {
-        setError(t('joinTherapistInvitePage.errorNotFound'));
-      } else if (res.error === 'invited_email_required') {
-        setError('Sign in with the confirmed email address this invitation was sent to.');
-      } else if (res.error === 'agreement_required') {
-        setError('Your client needs to sign a sharing agreement and send a new invitation before you can connect.');
-      } else {
-        setError(t('joinTherapistInvitePage.errorGeneric'));
-      }
+      const message = inviteAcceptError(res.error, !!rpcError, info?.therapist_email, user?.email);
+      setWrongAccount(message.wrongAccount);
+      setError(message.key ? t(message.key) : message.text);
       return;
     }
     setDone(true);
@@ -143,10 +182,14 @@ export default function JoinTherapistInvite() {
               <p className="text-sm text-muted-foreground">{t('joinTherapistInvitePage.alreadyAccepted')}</p>
             ) : (
               <div className="space-y-2">
-                {error && <p className="text-xs text-muted-foreground">{error}</p>}
-                <Button className="w-full" onClick={accept} disabled={accepting}>
-                  {accepting ? <BrandLoader /> : t('joinTherapistInvitePage.acceptAndConnect')}
-                </Button>
+                {error && <p role="alert" className="rounded-xl bg-muted/60 p-3 text-sm leading-relaxed text-foreground">{error}</p>}
+                {wrongAccount ? (
+                  <Button className="w-full" onClick={switchAccount}>Use a different account</Button>
+                ) : (
+                  <Button className="w-full" onClick={accept} disabled={accepting}>
+                    {accepting ? <BrandLoader /> : t('joinTherapistInvitePage.acceptAndConnect')}
+                  </Button>
+                )}
                 {error === t('joinTherapistInvitePage.errorNotVerifiedTherapist') && (
                   <Button variant="outline" className="w-full" onClick={() => navigate('/therapist/onboarding')}>
                     {t('joinTherapistInvitePage.applyAsTherapist')}

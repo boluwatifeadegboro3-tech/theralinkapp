@@ -339,6 +339,10 @@ export default function BecomeTherapist() {
             <section id="pricing" className="mb-16 max-w-4xl mx-auto" style={{ scrollMarginTop: '5rem' }}>
               <h2 className="font-display font-light text-2xl md:text-3xl text-center text-foreground mb-2">{t('becomeTherapistPage.pricingTitle')}</h2>
               <p className="text-center text-muted-foreground text-sm mb-8">{t('becomeTherapistPage.pricingSubtitle')}</p>
+              <div className="mb-8 rounded-2xl border border-forest/20 bg-forest/[0.06] p-6 text-center sm:p-8">
+                <h3 className="font-display text-xl text-foreground">{t('becomeTherapistPage.freeForClientsTitle', 'Theralink is free for clients')}</h3>
+                <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-foreground/85">{t('becomeTherapistPage.freeForClientsBody', 'Your clients never pay to join you, check in, do the practices you send or message you, and you are never charged for what they use. Your plan is the only cost.')}</p>
+              </div>
               <div className="grid sm:grid-cols-3 gap-4">
                 <Card className="border-border">
                   <CardContent className="pt-6 space-y-3">

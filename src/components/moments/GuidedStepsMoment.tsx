@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ElementType, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ElementType, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence } from 'framer-motion';
@@ -17,6 +17,8 @@ import { isValidAppRoute } from '@/lib/appRoutes';
 import { resumeStepFor, saveActiveActivity, clearActiveActivity } from '@/lib/activeActivity';
 import { AlertTriangle, Pause, Play, ArrowRight } from 'lucide-react';
 import { canAdvanceAfterNarration, momentPracticeDuration } from '@/lib/momentPractice';
+import { variantFor } from '@/lib/momentVariants';
+import { useMomentVersions } from '@/hooks/useMomentVersions';
 
 export interface GuidedStep {
   icon: ElementType;
@@ -68,13 +70,21 @@ export function GuidedStepsMoment({
   headingPlain,
   headingEmphasis,
   safetyNote,
-  steps,
+  steps: baseSteps,
   doneText,
 }: GuidedStepsMomentProps) {
   const { t } = useTranslation('moments');
   useMomentNavigate();
   const { user } = useAuth();
-  const [stage, setStage] = useMomentState('stage', () => Math.min(resumeStepFor(momentId), steps.length - 1));
+  // A fresh version of each step on every visit, chosen by what helped last time.
+  const [savedVersions, setSavedVersions] = useMomentState<number[] | null>('versions', null);
+  const { versions, lastHelped, isReturn } = useMomentVersions(momentId, baseSteps, savedVersions);
+  useEffect(() => { if (versions && !savedVersions) setSavedVersions(versions); }, [versions, savedVersions, setSavedVersions]);
+  const steps = useMemo(
+    () => baseSteps.map((step, i) => ({ ...step, ...(versions ? variantFor(momentId, i, versions[i] ?? 0, step.kind) : undefined) })),
+    [baseSteps, versions, momentId],
+  );
+  const [stage, setStage] = useMomentState('stage', () => Math.min(resumeStepFor(momentId), baseSteps.length - 1));
   const [answers, setAnswers] = useMomentState<Record<string, string>>('answers', {});
   const [engagedSteps, setEngagedSteps] = useMomentState<number[]>('engaged', []);
   const [done, setDone] = useMomentState('done', false);
@@ -217,6 +227,15 @@ export function GuidedStepsMoment({
               </div>
             )}
 
+            {stage === 0 && isReturn && (
+              <p role="note" className="mb-3 rounded-2xl bg-sage-pale/60 px-4 py-2.5 text-left text-[13.5px] leading-5 text-foreground">
+                {lastHelped === 'worse' || lastHelped === 'same'
+                  ? t('newMoments.returnDidNotHelp', 'Last time this did not help much, so today the steps are different, including how you settle your body.')
+                  : lastHelped === 'better'
+                    ? t('newMoments.returnHelped', 'Welcome back. Last time this helped, so the calming part stays the same and the rest is new.')
+                    : t('newMoments.returnNew', 'Welcome back. The steps are a little different today.')}
+              </p>
+            )}
             <AnimatePresence mode="wait">
               <SoftTransition key={`step-${stage}`} intent="crisis">
                 <div className="rounded-3xl border border-card-border bg-card px-5 py-6 text-center shadow-soft">

@@ -6,7 +6,9 @@ const sprint = { sprintStarted: true, sprintCompleted: false, currentDay: 2, com
 let createdAt = new Date().toISOString();
 
 vi.mock('@/lib/auth', () => ({ useAuth: () => ({ user: { id: 'u1', created_at: createdAt } }) }));
-vi.mock('@/hooks/useStabilitySprint', () => ({ useStabilitySprint: () => sprint }));
+vi.mock('@/hooks/useStabilitySprint', async (original) => ({ ...(await original<typeof import('@/hooks/useStabilitySprint')>()), useStabilitySprint: () => sprint }));
+
+vi.mock('@/hooks/useFocusAreas', () => ({ useFocusAreas: () => ({ ids: ['breakup_or_divorce'], customEntries: [], loading: false }) }));
 
 import { FirstWeekCard } from '../FirstWeekCard';
 
@@ -15,18 +17,22 @@ describe('FirstWeekCard', () => {
 
   it('invites a new user to continue their first week, with no axe violations', async () => {
     const { container } = render(<FirstWeekCard />);
-    const link = screen.getByRole('link', { name: /your first week/i });
+    // Its own headed section, so it never reads as part of Today's focus.
+    expect(screen.getByRole('heading', { level: 2, name: /your first week/i })).toBeInTheDocument();
+    const link = screen.getByRole('link', { name: /day 2 of 7/i });
     expect(link).toHaveAttribute('href', '/sprint');
-    expect(link).toHaveTextContent(/day 2 of 7/i);
+    // Names today's step and asks today's question about what they chose, so there is a reason to open it.
+    expect(link).toHaveTextContent(/day 2 of 7 · \S+/i);
+    expect(link).toHaveTextContent(/pull to contact them/i);
     expect(await axe(container)).toHaveNoViolations();
   });
 
   it('hides for good once closed', () => {
     const { rerender } = render(<FirstWeekCard />);
     fireEvent.click(screen.getByRole('button', { name: /hide your first week/i }));
-    expect(screen.queryByRole('link', { name: /your first week/i })).toBeNull();
+    expect(screen.queryByRole('link', { name: /day 2 of 7/i })).toBeNull();
     rerender(<FirstWeekCard />);
-    expect(screen.queryByRole('link', { name: /your first week/i })).toBeNull();
+    expect(screen.queryByRole('link', { name: /day 2 of 7/i })).toBeNull();
   });
 
   it('does not show for older accounts', () => {

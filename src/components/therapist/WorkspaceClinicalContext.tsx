@@ -10,8 +10,7 @@ import { bandFor100, bandLabel, bandStyle } from '@/lib/wellbeingBands';
 
 // Reuses the exact same queries ClientDetailSheet.tsx already runs for
 // this data (get_client_checkins_for_therapist /
-// get_client_risk_flags_for_therapist RPCs + a direct clinical_assessments
-// select) rather than writing new ones, so a therapist writing a note in
+// get_client_risk_flags_for_therapist RPCs) rather than writing new ones, so a therapist writing a note in
 // the Workspace's clinical tab doesn't have to leave it and reopen
 // ClientDetailSheet just to see the same context. Pure read — no write
 // path of any kind lives here.
@@ -26,7 +25,6 @@ interface CheckInRow {
   reflection_text?: string | null;
   created_at: string;
 }
-
 
 interface RiskFlagRow {
   id: string;
@@ -43,10 +41,10 @@ interface WorkspaceClinicalContextProps {
 export function WorkspaceClinicalContext({ clientUserId, clientName }: WorkspaceClinicalContextProps) {
   const { user } = useAuth();
   const { t } = useTranslation('therapist');
+  const { data: wellbeing } = useClientWellbeing(clientUserId);
   const [loading, setLoading] = useState(true);
   const [checkIns, setCheckIns] = useState<CheckInRow[]>([]);
   const [riskFlags, setRiskFlags] = useState<RiskFlagRow[]>([]);
-  const { data: wellbeing } = useClientWellbeing(clientUserId);
 
   useEffect(() => {
     if (!user || !clientUserId) return;
@@ -86,7 +84,7 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
   for (const ci of checkIns.slice(0, 7)) for (const tag of ci.feeling_tags ?? []) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
   const topFeelings = [...tagCounts.entries()].sort((x, y) => y[1] - x[1]).slice(0, 2).map(([tag]) => tag.replace(/[_-]+/g, ' '));
   const latestReflection = checkIns.find((ci) => ci.reflection_text?.trim());
-  const card = 'rounded-[20px] border border-card-border bg-card px-5 py-5';
+  const card = 'rounded-[20px] border border-card-border bg-card p-5 sm:p-6';
   const cardTitle = 'flex items-center justify-between gap-2 text-[14.5px] font-semibold text-foreground';
   return (
     <section aria-labelledby="clinical-context-title" className="space-y-4">
@@ -95,8 +93,8 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
         <span className="sr-only"> {clientName ? `(${clientName})` : ''}</span>
       </h2>
       {loading ? (
-        <div className="space-y-2" aria-label={t('workspace.clinicalContext.loading')}>
-          {[1, 2, 3].map((i) => <Skeleton key={i} className="h-20 w-full rounded-[18px]" />)}
+        <div className="space-y-4" aria-label={t('workspace.clinicalContext.loading')}>
+          {[1, 2].map((i) => <Skeleton key={i} className="h-20 w-full rounded-[18px]" />)}
         </div>
       ) : (
         <>
@@ -134,12 +132,12 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
 
           {/* Check-ins: last seven moods as small bars */}
           <div className={card}>
-            <h3 className={cardTitle}>{t('workspace.clinicalContext.moodTitle', 'Mood at each check-in')}{recent.length > 0 && <span className="text-[12.5px] font-semibold text-forest">{t('workspace.clinicalContext.lastN', { count: recent.length, defaultValue: 'Last {{count}}' })}</span>}</h3>
+            <h3 className={cardTitle}>{t('workspace.clinicalContext.checkInsTitle', 'Check-ins')}{recent.length > 0 && <span className="text-[12.5px] font-semibold text-forest">{t('workspace.clinicalContext.lastN', { count: recent.length, defaultValue: 'Last {{count}}' })}</span>}</h3>
             {recent.length === 0 ? (
               <p className="mt-2 text-sm text-muted-foreground">{t('workspace.clinicalContext.noCheckIns')}</p>
             ) : (
               <>
-                <ul className="mt-3 flex h-[110px] items-end gap-1.5" aria-label={t('workspace.clinicalContext.moodBarsAria', 'Mood at each check-in, out of 10')}>
+                <ul className="mt-5 flex h-[110px] items-end gap-2" aria-label={t('workspace.clinicalContext.moodBarsAria', 'Mood at each check-in, out of 10')}>
                   {recent.map((ci) => {
                     const mood = ci.mood_int;
                     const low = mood != null && mood <= 4;
@@ -153,13 +151,13 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
                   })}
                 </ul>
                 {topFeelings.length > 0 && (
-                  <p className="mt-2.5 border-t border-border pt-2 text-[12.5px] text-muted-foreground">
+                  <p className="mt-5 border-t border-border pt-4 text-[13px] text-muted-foreground">
                     {t('workspace.clinicalContext.topFeelings', 'Most-chosen feelings:')} <span className="font-semibold capitalize text-foreground">{topFeelings.join(', ')}</span>
                   </p>
                 )}
                 {latestReflection?.reflection_text && (
-                  <p className="mt-2 rounded-xl bg-muted/50 px-3 py-2 text-[13px] leading-relaxed text-foreground">
-                    <span className="block text-[11px] text-muted-foreground">{t('workspace.clinicalContext.theyWrote', 'They wrote, {{date}}', { date: format(new Date(latestReflection.created_at), 'd MMM') })}</span>
+                  <p className="mt-4 rounded-xl bg-muted/50 px-4 py-3 text-[14px] leading-relaxed text-foreground">
+                    <span className="mb-1 block text-[12px] text-muted-foreground">{t('workspace.clinicalContext.theyWrote', 'They wrote, {{date}}', { date: format(new Date(latestReflection.created_at), 'd MMM') })}</span>
                     {latestReflection.reflection_text}
                   </p>
                 )}
@@ -173,7 +171,7 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
             {shownFlags.length === 0 ? (
               <p className="mt-2 flex items-center gap-2 text-sm text-foreground"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-sage" />{t('workspace.clinicalContext.noRiskFlags')}</p>
             ) : (
-              <ul className="mt-2 space-y-2">
+              <ul className="mt-4 space-y-3">
                 {shownFlags.map((f) => (
                   <li key={f.id} className="flex items-start gap-2.5 text-[13.5px]">
                     {f.resolved ? <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" /> : <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />}

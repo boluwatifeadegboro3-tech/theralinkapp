@@ -74,7 +74,7 @@ export function PlanGoals({ therapistId, clientId, readOnly = false }: { therapi
   const { achieved, total } = goalProgress(goals);
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <div className="flex items-baseline justify-between gap-3">
         <h5 className="text-sm font-medium text-foreground">{readOnly ? 'Goals we are tracking' : 'Goals to track'}</h5>
         {total > 0 && <p className="text-xs text-muted-foreground tabular-nums">{achieved} of {total} achieved</p>}
@@ -83,15 +83,15 @@ export function PlanGoals({ therapistId, clientId, readOnly = false }: { therapi
       {!readOnly && total === 0 && !failed && (
         <p className="text-sm text-muted-foreground">No goals yet. Add one in words your client would use, then mark it as you go.</p>
       )}
-      <ul className="space-y-2">
+      <ul className="space-y-3">
         {goals.map((g) => {
           const status = (g.status as GoalStatus) in STATUS_LABEL ? (g.status as GoalStatus) : 'working';
           const Icon = STATUS_ICON[status];
           return (
-            <li key={g.id} className="rounded-lg border border-border p-3">
+            <li key={g.id} className="rounded-xl border border-border p-4">
               <div className="flex items-start gap-2.5">
                 <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${status === 'achieved' ? 'text-primary' : 'text-muted-foreground'}`} aria-hidden="true" />
-                <div className="min-w-0 flex-1 space-y-2">
+                <div className="min-w-0 flex-1 space-y-3">
                   <p className={`text-sm break-words ${status === 'achieved' ? 'text-muted-foreground line-through' : 'text-foreground'}`}>{g.title}</p>
                   {readOnly ? (
                     <>
@@ -101,20 +101,20 @@ export function PlanGoals({ therapistId, clientId, readOnly = false }: { therapi
                   ) : (
                     <div className="flex flex-wrap items-center gap-2">
                       <Select value={status} onValueChange={(v) => update(g.id, { status: v })}>
-                        <SelectTrigger className="h-8 w-40 text-xs" aria-label={`Progress on: ${g.title}`}><SelectValue /></SelectTrigger>
+                        <SelectTrigger className="h-11 w-44 text-sm" aria-label={`Progress on: ${g.title}`}><SelectValue /></SelectTrigger>
                         <SelectContent>
                           {(Object.keys(STATUS_LABEL) as GoalStatus[]).map((s) => <SelectItem key={s} value={s}>{STATUS_LABEL[s]}</SelectItem>)}
                         </SelectContent>
                       </Select>
                       <Input
                         aria-label={`Progress note for: ${g.title}`}
-                        className="h-8 min-w-[160px] flex-1 text-xs"
+                        className="h-11 min-w-[160px] flex-1 text-sm"
                         maxLength={500}
                         placeholder="Progress note (optional)"
                         defaultValue={g.progress_note ?? ''}
                         onBlur={(e) => { const v = e.target.value.trim() || null; if (v !== (g.progress_note ?? null)) update(g.id, { progress_note: v }); }}
                       />
-                      <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground" aria-label={`Remove goal: ${g.title}`} onClick={() => remove(g.id)}>
+                      <Button type="button" variant="ghost" size="icon" className="h-11 w-11 text-muted-foreground" aria-label={`Remove goal: ${g.title}`} onClick={() => remove(g.id)}>
                         <Trash2 className="h-4 w-4" aria-hidden="true" />
                       </Button>
                     </div>
@@ -132,9 +132,9 @@ export function PlanGoals({ therapistId, clientId, readOnly = false }: { therapi
           <form className="flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); add(); }}>
             <div className="min-w-0 flex-1 space-y-1.5">
               <Label htmlFor={`goal-new-${clientId}`}>Add a goal</Label>
-              <Input id={`goal-new-${clientId}`} value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Sleep through the night four times a week" className="h-9" />
+              <Input id={`goal-new-${clientId}`} value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Sleep through the night four times a week" className="h-11" />
             </div>
-            <Button type="submit" size="sm" variant="outline" disabled={!title.trim() || busy} className="gap-1.5"><Plus className="h-4 w-4" aria-hidden="true" />Add</Button>
+            <Button type="submit" variant="outline" disabled={!title.trim() || busy} className="h-11 gap-1.5"><Plus className="h-4 w-4" aria-hidden="true" />Add</Button>
           </form>
         )
       )}

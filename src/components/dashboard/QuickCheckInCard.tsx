@@ -420,14 +420,12 @@ export function QuickCheckInCard() {
             ))}
           </ol>
           {isLowMoodForTopic(todayMood) && (
-            <div className="mt-4 rounded-2xl border border-card-border/70 p-4">
-              <p className="text-label font-medium" style={{ color: INK }}>Want to remember this for your next session?</p>
-              <BringToSessionButton
-                className="mt-2"
-                source="check_in"
-                text={`Hard day on ${new Date().toLocaleDateString(undefined, { weekday: 'long' })}, mood ${todayMood}/10${lowDayTags ? ` (${lowDayTags})` : ''}`}
-              />
-            </div>
+            <BringToSessionButton
+              className="mt-5"
+              prompt="Want to remember this for your next session?"
+              source="check_in"
+              text={`Hard day on ${new Date().toLocaleDateString(undefined, { weekday: 'long' })}, mood ${todayMood}/10${lowDayTags ? ` (${lowDayTags})` : ''}`}
+            />
           )}
         </motion.section>
       )}

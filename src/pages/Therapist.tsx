@@ -898,23 +898,6 @@ export default function Therapist() {
                 />
               </PageContainer>
             )}
-            {subscriptionStatus && !isLapsed && !isNearLimit && subscriptionStatus.tier === 'free' && (
-              <PageContainer size="console" className="pt-4">
-                <button
-                  type="button"
-                  onClick={() => goToView('admin')}
-                  className="w-full flex items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/5 hover:bg-primary/10 transition-colors px-4 py-3 text-left"
-                >
-                  <div>
-                    <div className="text-sm font-semibold text-foreground">{t('console.freePlanBanner.title')}</div>
-                    <div className="text-xs text-muted-foreground mt-0.5">
-                      {t('console.freePlanBanner.description')}
-                    </div>
-                  </div>
-                  <span className="text-xs text-primary font-medium shrink-0">{t('console.freePlanBanner.cta')}</span>
-                </button>
-              </PageContainer>
-            )}
             <HomeView
 
               activeClients={activeClients}

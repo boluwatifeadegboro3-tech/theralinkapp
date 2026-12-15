@@ -1,5 +1,36 @@
 # Roadmap
 
+## Current request (Dec 14, evening): screenshots and real-life standard
+- [x] Landing selector in one row on phones
+- [x] First week: tomorrow's own question, area-specific "between now and then", separate section on Home
+- [x] Therapist home: full name in greeting, Free plan banner removed, Book opens booking
+- [x] Situation Moments rewritten without breathing steps (breakup, argument, exam, jealousy, guilt, messaging an ex, thinking about them, three pressure Moments)
+- [x] Today's focus: steps for a situation must act on the situation
+- [x] Home leads with real-life situations
+- [ ] Library guides: 93 of 144 topic reads still end on a breathing "small step"; each needs rewriting by hand for its topic
+- [ ] Remaining feeling Moments (Anger, Grief, Lonely, Low, Overwhelmed and others) not yet gone through against the standard
+
+## Current request (Dec 14, later): invitations, landing, brief and real-life help
+- [x] "Accept and connect" page says what actually went wrong and offers switching account (tested; cause confirmed from the saved invitation)
+- [x] Onboarding step 3: invite link or invite my therapist by email, for new visitors too (viewed as a new visitor; no invitation sent)
+- [x] Landing pages: six-step How it works for clients and therapists; pricing says free for clients (viewed on phone and computer sizes)
+- [x] Top bar on tablet and computer: Menu and Back, logo, Get support; Log out removed from the bar (not viewed signed in)
+- [x] Session brief: light card, new "Carried from earlier sessions" section (tested; no real brief generated)
+- [x] First week: one situation question and one practical step a day, breathing day replaced, breakup or divorce written specifically (tested)
+- [x] Thera: helps with the situation itself, asks one situation-specific question, recommends Theralink exercises (deployed; not tried in a live chat)
+
+## Current request (Dec 14): cleaner console, stronger first week, breathing room
+- [x] Workspace Notes: questionnaires removed, more space (viewed on computer and phone sizes)
+- [x] Workspace Plan: treatment plan, goals and coping plan only, more space (viewed on computer and phone sizes)
+- [x] Session prep brief rewritten around safety, changes, between-session work, client topics, plan and suggested focus (tested; no real brief generated)
+- [x] "Bring to my next session" and its question only for clients connected to a therapist (tested)
+- [x] Your first week guided around the chosen focus areas, with a reason to return each day (tested; day 2 viewed)
+- [x] Landing pages for individuals and therapists say what Theralink is straight away, with more space (viewed on phone and computer sizes)
+- [x] Home: more space between sections (viewed on phone, tablet and computer sizes)
+- [x] Phone polish on the screens above: larger tap areas, no sideways scrolling at 390px
+- [ ] Breathing room and phone review on the remaining screens (Toolkit, Library, Progress, My therapist, Settings, rest of the therapist console): not yet gone through one by one
+- [ ] Check on a real iPhone and Android phone (needs the owner's devices)
+
 ## Dec 11: remaining fixes and safe verification
 - [x] Restore touch/mouse access to Saved work card menus and verify completion/removal on a test account (390px, 681px and 1280px; remains cleared after reload)
 - [x] Run focused invitation, calendar, video, payment, audio and subscription regressions without real charges or client emails (44 tests passed across 12 files)

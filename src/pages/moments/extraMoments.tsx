@@ -79,7 +79,7 @@ export function DreadingMoment() {
 
 /** Feeling guilty — check whether the guilt fits, then repair or release. */
 export function GuiltyMoment() {
-  usePageMeta({ title: 'Feeling guilty', description: 'Work through guilt: calm the body, check whether the guilt fits the facts, then choose to repair or to let it go.' });
+  usePageMeta({ title: 'Feeling guilty', description: 'Work through guilt: say what happened, check whether the guilt fits the facts, then choose to repair or to let it go.' });
   return (
     <GuidedStepsMoment
       momentId="guilty"
@@ -91,7 +91,7 @@ export function GuiltyMoment() {
       subtitle="Guilt can be a useful signal or an old habit. These steps help you tell which, and what to do next."
       howItWorks="Guilt that fits the facts points to a repair. Guilt that does not fit, such as guilt for resting or saying no, eases when you name it and act against it gently."
       steps={[
-        { icon: Wind, label: 'Steady first', body: 'Three slow breaths before you think it through.', kind: 'breath', durationSeconds: 30 },
+        { icon: PenLine, label: 'What happened?', body: 'In one or two sentences: what did you do or not do, and who was affected?', kind: 'write', field: 'what', placeholder: 'I…' },
         { icon: Scale, label: 'Does it fit?', body: 'Did you hurt someone or go against your values? Or did you just meet your own needs?' },
         { icon: Sprout, label: 'Repair or release', body: 'If it fits, find one way to make amends. If not: "I am allowed to have needs."' },
         { icon: PenLine, label: 'Your choice', body: 'Write the repair you will make, or the permission you give yourself.', kind: 'write', field: 'choice', placeholder: 'I will… / I am allowed to…' },

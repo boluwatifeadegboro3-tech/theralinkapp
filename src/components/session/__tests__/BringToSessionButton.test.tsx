@@ -33,6 +33,15 @@ describe("BringToSessionButton", () => {
     expect(screen.queryByRole("button", { name: /next session/i })).toBeNull();
   });
 
+  it("hides its question too, so nobody without a therapist is asked about a next session", () => {
+    link.hasTherapist = false;
+    render(<BringToSessionButton prompt="Want to remember this for your next session?" text="Hard day" source="check_in" />);
+    expect(screen.queryByText(/next session/i)).toBeNull();
+    link.hasTherapist = true;
+    render(<BringToSessionButton prompt="Want to remember this for your next session?" text="Hard day" source="check_in" />);
+    expect(screen.getByText("Want to remember this for your next session?")).toBeInTheDocument();
+  });
+
   it("saves a shared note with its source for connected people", async () => {
     const { container } = render(<BringToSessionButton text="  Exams   next week " source="worry_tree" />);
     const button = screen.getByRole("button", { name: "Bring to my next session" });

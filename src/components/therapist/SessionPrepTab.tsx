@@ -1,9 +1,12 @@
 import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Brain, Copy, Save, RefreshCw, Check } from 'lucide-react';
+import type { TFunction } from 'i18next';
+import { Brain, Lightbulb, TrendingDown, MessageSquare, AlertTriangle, Copy, Save, RefreshCw, Check, Clock } from 'lucide-react';
 import { SessionSnapshotStrip } from './SessionSnapshotStrip';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import {
   Select,
   SelectContent,
@@ -11,8 +14,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { parseNoteSections } from '@/lib/sessionNoteSections';
-import { buildSessionTopicText, SESSION_TOPICS_CHANGED } from '@/lib/sessionTopics';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -27,10 +28,14 @@ interface SessionPrepTabProps {
   sessionPrep: string | null;
   isLoading: boolean;
   generatedAt?: Date | null;
-  /** The therapist–client connection, so suggested topics can be added to the shared list. */
-  connectionId?: string | null;
 }
 
+interface PrepSection {
+  title: string;
+  icon: React.ElementType;
+  color: string;
+  content: string;
+}
 
 function cleanMarkdown(raw: string): string {
   return raw
@@ -43,15 +48,87 @@ function cleanMarkdown(raw: string): string {
     .trim();
 }
 
-/** Older briefs used numbered headings ("1. Client Overview"); newer ones use "## ". */
-function toBriefMarkdown(raw: string): string {
-  return cleanMarkdown(raw)
-    .split('\n')
-    .map((line) => {
-      const m = /^\s*\d+[.)]\s+([A-Z][^.!?:]{2,48}):?\s*$/.exec(line);
-      return m ? `## ${m[1]}` : line;
-    })
-    .join('\n');
+function parseSessionPrep(rawInput: string, t: TFunction): PrepSection[] {
+  const raw = cleanMarkdown(rawInput);
+  const sections: PrepSection[] = [];
+
+  // Icons follow the brief's own headings; sections stay in the order the brief gives them.
+  const patterns = [
+    { keywords: ['safety', 'risk', 'flag', 'concern'], title: t('sessionPrep.sections.areasOfConcern'), icon: AlertTriangle, color: 'text-destructive' },
+    { keywords: ['carried', 'earlier session'], title: t('sessionPrep.sections.keyPatterns'), icon: Clock, color: 'text-forest' },
+    { keywords: ['since you last met', 'overview', 'mood', 'timeline'], title: t('sessionPrep.sections.quickOverview'), icon: TrendingDown, color: 'text-forest' },
+    { keywords: ['between-session', 'between session', 'practice', 'homework'], title: t('sessionPrep.sections.keyPatterns'), icon: Check, color: 'text-forest' },
+    { keywords: ['want to bring', 'topic', 'agenda'], title: t('sessionPrep.sections.suggestedSessionTopics'), icon: MessageSquare, color: 'text-forest' },
+    { keywords: ['plan', 'goal', 'progress'], title: t('sessionPrep.sections.progressStrengths'), icon: Brain, color: 'text-forest' },
+    { keywords: ['suggest', 'focus', 'question'], title: t('sessionPrep.sections.suggestedSessionTopics'), icon: Lightbulb, color: 'text-forest' },
+  ];
+
+  const lines = raw.split(/\n/).map(l => l.trim()).filter(Boolean);
+
+  const structuredSections: { heading: string; lines: string[] }[] = [];
+  let current: { heading: string; lines: string[] } | null = null;
+
+  for (const line of lines) {
+    const headingMatch =
+      line.match(/^(?:\d+[\.\)]\s*)(.+):?\s*$/) ||
+      line.match(/^#{1,3}\s*\*{0,2}(.+?)\*{0,2}:?\s*$/) ||
+      line.match(/^\*{1,2}([A-Z][^*]{3,50})\*{1,2}:?\s*$/);
+    if (headingMatch) {
+      if (current) structuredSections.push(current);
+      current = {
+        // no-dashes-allow (regex character class, not user copy)
+        heading: headingMatch[1].replace(/^[#\d\.\)\*\-–\s]+/, '').replace(/:$/, '').trim(),
+        lines: []
+      };
+    } else if (current) {
+      current.lines.push(line);
+    } else {
+      if (!current) current = { heading: '', lines: [] };
+      current.lines.push(line);
+    }
+  }
+  if (current) structuredSections.push(current);
+
+  if (structuredSections.length > 1) {
+    structuredSections.forEach((sec) => {
+      if (!sec.lines.length && !sec.heading) return;
+      const content = sec.lines.join('\n').trim();
+      // Drop trivial stub sections (e.g. just "Here's a session prep note for Ella:")
+      if (!content || content.length < 12) return;
+      const heading = sec.heading.toLowerCase();
+      const matched = patterns.find(p => p.keywords.some(k => heading.includes(k)));
+      sections.push({
+        title: sec.heading || t('sessionPrep.sections.notes'),
+        icon: matched?.icon ?? Brain,
+        color: matched?.color ?? 'text-muted-foreground',
+        content,
+      });
+    });
+    return sections.filter(s => s.content.trim());
+  }
+
+  // Fallback: semantic chunking
+  const sentences = raw.match(/[^.!?]+[.!?]+/g) || [raw];
+  const buckets: Record<string, string[]> = {};
+  sentences.forEach(s => {
+    const sl = s.toLowerCase();
+    const matched = patterns.find(p => p.keywords.some(k => sl.includes(k)));
+    const key = matched?.title ?? t('sessionPrep.sections.generalSummary');
+    if (!buckets[key]) buckets[key] = [];
+    buckets[key].push(s.trim());
+  });
+
+  Object.entries(buckets).forEach(([key, sents]) => {
+    const pat = patterns.find(p => p.title === key);
+    sections.push({
+      title: key,
+      icon: pat?.icon ?? Brain,
+      color: pat?.color ?? 'text-muted-foreground',
+      content: sents.join(' '),
+    });
+  });
+
+  return sections;
 }
 
 export function SessionPrepTab({
@@ -62,7 +139,6 @@ export function SessionPrepTab({
   sessionPrep,
   isLoading,
   generatedAt,
-  connectionId,
 }: SessionPrepTabProps) {
   const { t } = useTranslation('therapist');
   const { toast } = useToast();
@@ -70,15 +146,7 @@ export function SessionPrepTab({
   const [copied, setCopied] = useState(false);
   const [savingToNotes, setSavingToNotes] = useState(false);
 
-  const briefSections = sessionPrep ? parseNoteSections(toBriefMarkdown(sessionPrep)) : [];
-  const [addedTopics, setAddedTopics] = useState<Set<string>>(new Set());
-  const addTopic = useCallback(async (text: string) => {
-    if (!user || !connectionId || addedTopics.has(text)) return;
-    const { error } = await supabase.from('session_agenda_items').insert({ therapist_client_id: connectionId, author_user_id: user.id, text: buildSessionTopicText(text), source: 'manual' });
-    if (error) { toast({ title: t('sessionPrep.topicFailed', "Couldn't add that topic"), variant: 'destructive' }); return; }
-    setAddedTopics((prev) => new Set(prev).add(text));
-    window.dispatchEvent(new CustomEvent(SESSION_TOPICS_CHANGED));
-  }, [user, connectionId, addedTopics, t, toast]);
+  const parsedSections = sessionPrep ? parseSessionPrep(sessionPrep, t) : [];
 
   const selectedClient = activeClients.find(c => (c.client_user_id || c.external_client_id) === selectedClientId);
   const isExternalClient = selectedClient?.is_external;
@@ -125,18 +193,28 @@ export function SessionPrepTab({
 
   return (
     <section aria-labelledby="ai-brief-title" className="space-y-5">
-      <div className="rounded-[22px] bg-forest p-[18px] text-white">
-        <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/75">{t('sessionPrep.kicker', 'AI brief · last 7 days')}</p>
-        <h3 id="ai-brief-title" className="mt-1.5 font-display text-[21px] leading-tight">{t('sessionPrep.titleWeek', 'Their week, in two minutes')}</h3>
-        <p className="mt-1 text-[13.5px] text-white/80">{t('sessionPrep.descriptionShared', 'A short summary from what they shared. Check it before relying on it.')}</p>
-        {selectedClientId && !isExternalClient && (
-          <div className="mt-3.5">
-            <SessionSnapshotStrip clientId={selectedClientId} tone="dark" />
+      <div className="rounded-[22px] border border-card-border bg-card p-6 sm:p-8">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+          <div className="min-w-0">
+            <h3 id="ai-brief-title" className="font-display text-[22px] leading-tight text-foreground">{t('sessionPrep.titleBeforeSession', 'Before the session')}</h3>
+            <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-muted-foreground">{t('sessionPrep.descriptionCarried', 'A short read for the minutes before you meet: safety, what to carry over from earlier sessions, how the time since went, the work they did, what they want to bring and where the plan stands.')}</p>
           </div>
-        )}
+          <Button
+            onClick={onGenerate}
+            disabled={!selectedClientId || isLoading}
+            className="h-12 w-full shrink-0 gap-2 rounded-full px-7 text-[14.5px] font-semibold sm:w-auto"
+          >
+            {isLoading ? <BrandLoader className="h-4 w-4" /> : sessionPrep ? <RefreshCw className="h-4 w-4" /> : null}
+            {isLoading
+              ? t('sessionPrep.generating')
+              : sessionPrep
+              ? t('sessionPrep.refreshBtn')
+              : t('sessionPrep.generateBtnPrepare', 'Prepare the brief')}
+          </Button>
+        </div>
         {activeClients.length > 1 && (
           <Select value={selectedClientId || ''} onValueChange={onClientSelect}>
-            <SelectTrigger className="mt-3.5 w-full border-white/30 bg-white/10 text-white sm:w-64" aria-label={t('sessionPrep.selectClient')}>
+            <SelectTrigger className="mt-6 h-11 w-full sm:w-64" aria-label={t('sessionPrep.selectClient')}>
               <SelectValue placeholder={t('sessionPrep.selectClient')} />
             </SelectTrigger>
             <SelectContent>
@@ -152,24 +230,12 @@ export function SessionPrepTab({
             </SelectContent>
           </Select>
         )}
-        <Button
-          onClick={onGenerate}
-          disabled={!selectedClientId || isLoading}
-          className="mt-3.5 h-[46px] w-full gap-2 rounded-full bg-white sm:w-auto sm:px-8 text-[14.5px] font-semibold text-forest hover:bg-white/90"
-        >
-          {isLoading ? (
-            <BrandLoader className="h-4 w-4" />
-          ) : sessionPrep ? (
-            <RefreshCw className="h-4 w-4" />
-          ) : (
-            <Brain className="h-4 w-4" />
-          )}
-          {isLoading
-            ? t('sessionPrep.generating')
-            : sessionPrep
-            ? t('sessionPrep.refreshBtn')
-            : t('sessionPrep.generateBtnShort', 'Write the brief')}
-        </Button>
+        {selectedClientId && !isExternalClient && (
+          <div className="mt-6 border-t border-border pt-6">
+            <SessionSnapshotStrip clientId={selectedClientId} />
+          </div>
+        )}
+        <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">{t('sessionPrep.sourceNote', 'Written with AI from what your client shared and what you recorded. It never diagnoses; check it against your own notes.')}</p>
       </div>
         <div className="space-y-4">
           {isLoading && (
@@ -180,66 +246,82 @@ export function SessionPrepTab({
           )}
 
           {!isLoading && sessionPrep && (
-            <div className="rounded-[20px] border border-card-border bg-card px-5 py-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3 text-[12.5px] text-muted-foreground">
-                <span>
-                  {generatedAt
-                    ? t('sessionPrep.writtenAgo', 'Written {{when}}', { when: formatDistanceToNow(generatedAt, { addSuffix: true }) })
-                    : t('sessionPrep.summaryTitle')}
-                  <span className="sr-only"> · {clientName}</span>
-                </span>
-                <span className="flex items-center gap-1">
-                  <Button variant="ghost" size="sm" className="h-8 gap-1.5 px-2 text-[12.5px] font-semibold text-forest" onClick={handleCopy}>
-                    {copied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+            <div className="space-y-4">
+              {/* Header strip with client name + meta + action buttons */}
+              <div className="rounded-xl border border-border/60 bg-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h4 className="font-semibold text-sm">{t('sessionPrep.summaryTitle')}. {clientName}</h4>
+                  <Badge variant="secondary" className="text-[10px]">AI</Badge>
+                  {generatedAt && (
+                    <Badge variant="outline" className="text-[10px] gap-1 text-muted-foreground">
+                      <Clock className="h-2.5 w-2.5" />
+                      {t('sessionPrep.cached')}
+                    </Badge>
+                  )}
+                  {generatedAt && (
+                    <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                      <Clock className="h-3 w-3" />
+                      {formatDistanceToNow(generatedAt, { addSuffix: true })}
+                    </span>
+                  )}
+                </div>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-11 gap-1.5 text-[13px]"
+                    onClick={handleCopy}
+                  >
+                    {copied ? <Check className="h-3.5 w-3.5 text-success" /> : <Copy className="h-3.5 w-3.5" />}
                     {copied ? t('sessionPrep.copied') : t('sessionPrep.copyBtn')}
                   </Button>
-                  <Button variant="ghost" size="sm" className="h-8 gap-1.5 px-2 text-[12.5px] font-semibold text-forest" onClick={handleSaveToNotes} disabled={savingToNotes}>
-                    <Save className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-11 gap-1.5 text-[13px]"
+                    onClick={handleSaveToNotes}
+                    disabled={savingToNotes}
+                  >
+                    <Save className="h-3.5 w-3.5" />
                     {t('sessionPrep.saveToNotes')}
                   </Button>
-                </span>
+                </div>
               </div>
 
-              <div className="mt-5 space-y-6">
-                {briefSections.map((section, i) => {
-                  const heading = section.heading ?? '';
-                  const key = heading.toLowerCase();
-                  const isWatch = /watch|concern|flag/.test(key);
-                  const isTopics = /ideas|talk about|agenda/.test(key);
-                  const isLead = i === 0 && /in short|overview/.test(key);
-                  const lines = section.blocks.flatMap((b) => b.lines);
+              {parsedSections.length > 0 ? (
+                parsedSections.map((section, i) => {
+                  const lines = section.content.split('\n').map(l => l.trim()).filter(Boolean);
+                  const bulletLines = lines.filter(l => /^-\s+/.test(l)).map(l => l.replace(/^-\s+/, ''));
+                  const proseLines = lines.filter(l => !/^-\s+/.test(l));
+                  const hasBullets = bulletLines.length > 0;
                   return (
-                    <section key={i} className={isWatch ? 'rounded-2xl bg-secondary/[0.07] px-4 py-3.5' : ''}>
-                      {heading && <h4 className={`text-[11px] font-bold uppercase tracking-[0.12em] ${isWatch ? 'text-secondary' : 'text-sage'}`}>{heading}</h4>}
-                      {isTopics && connectionId ? (
-                        <ul className="mt-1.5 divide-y divide-border">
-                          {lines.map((line) => (
-                            <li key={line} className="flex items-center justify-between gap-3 py-2.5 text-[14.5px] leading-snug text-foreground">
-                              <span className="min-w-0">{line}</span>
-                              <button
-                                type="button"
-                                onClick={() => void addTopic(line)}
-                                disabled={addedTopics.has(line)}
-                                className="shrink-0 rounded-full border border-border px-3 py-1 text-[12px] font-semibold text-forest hover:bg-muted/60 disabled:border-transparent disabled:bg-sage-pale"
-                                aria-label={addedTopics.has(line) ? t('sessionPrep.topicAddedAria', 'Added to topics: {{topic}}', { topic: line }) : t('sessionPrep.addTopicAria', 'Add to topics: {{topic}}', { topic: line })}
-                              >
-                                {addedTopics.has(line) ? t('sessionPrep.topicAdded', 'Added') : t('sessionPrep.addTopic', '+ Topics')}
-                              </button>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : section.blocks.map((block, j) => block.kind === 'list' ? (
-                        <ul key={j} className="mt-1.5 list-disc space-y-1.5 pl-5 text-[14.5px] leading-relaxed text-foreground marker:text-sage">
-                          {block.lines.map((line, k) => <li key={k}>{line}</li>)}
-                        </ul>
-                      ) : (
-                        <p key={j} className={`mt-1.5 leading-relaxed text-foreground ${isLead ? 'text-[16px]' : 'text-[14.5px]'}`}>{block.lines.join(' ')}</p>
-                      ))}
-                    </section>
+                    <Card key={i} className="bg-card border-card-border">
+                      <CardContent className="p-5 sm:p-6">
+                        <div className="mb-3 flex items-center gap-2.5">
+                          <section.icon className={`h-[18px] w-[18px] ${section.color}`} aria-hidden="true" />
+                          <h4 className="text-[15px] font-semibold text-foreground">{section.title}</h4>
+                        </div>
+                        {proseLines.length > 0 && (
+                          <p className="mb-2 whitespace-pre-wrap text-[14.5px] leading-relaxed text-foreground/85">
+                            {proseLines.join('\n')}
+                          </p>
+                        )}
+                        {hasBullets && (
+                          <ul className="list-disc space-y-2.5 pl-5 text-[14.5px] leading-relaxed text-foreground/85">
+                            {bulletLines.map((b, bi) => (
+                              <li key={bi}>{b}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </CardContent>
+                    </Card>
                   );
-                })}
-              </div>
-              <p className="mt-6 border-t border-border pt-3 text-[12px] text-muted-foreground">{t('sessionPrep.disclaimer', 'An AI summary of what they chose to share. Not a diagnosis.')}</p>
+                })
+              ) : (
+                <div className="p-4 bg-muted/50 rounded-lg border">
+                  <p className="text-sm text-muted-foreground whitespace-pre-wrap">{sessionPrep}</p>
+                </div>
+              )}
             </div>
           )}
 

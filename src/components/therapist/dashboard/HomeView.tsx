@@ -19,6 +19,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Skeleton } from '@/components/ui/skeleton';
 import { videoJoinState } from '@/lib/videoJoinWindow';
 import { SetupChecklist } from './SetupChecklist';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { ScheduleVideoModal } from '@/components/communication';
 import workspacePhoto from '@/assets/therapist-workspace-hero.webp';
 
 interface HomeViewProps {
@@ -58,6 +60,8 @@ export function HomeView({
   const { user, profile } = useAuth();
   const { toast } = useToast();
   const [removingDemo, setRemovingDemo] = useState(false);
+  const [bookPickerOpen, setBookPickerOpen] = useState(false);
+  const [bookingClient, setBookingClient] = useState<Client | null>(null);
   const hasDemoClients = activeClients.some((c) => c.is_demo);
   const defaultClientName = t('homeView.defaultClientName');
 
@@ -182,11 +186,18 @@ export function HomeView({
   void sessionsThisWeek;
 
   const unreadTotal = activeClients.reduce((n, c) => n + (c.unreadMessages ?? 0), 0);
-  const firstName = therapistFullName(profile as any, '').replace(/^Dr\.?\s+/i, '').split(' ')[0];
+  // The whole name as the therapist saved it, title included, so a title is never shown on its own.
+  const greetingName = therapistFullName(profile as any, '');
   const hour = now.getHours();
   const greeting = hour < 12 ? t('therapistLayout.goodMorning', 'Good morning') : hour < 18 ? t('therapistLayout.goodAfternoon', 'Good afternoon') : t('therapistLayout.goodEvening', 'Good evening');
   const nextUpcoming = upcomingSessions[0] ?? null;
   const nextUpcomingClient = nextUpcoming ? activeClients.find((cl) => cl.therapistClientId === nextUpcoming.therapist_client_id) : null;
+  // Book goes straight to booking: choose the client, then the date and time.
+  const bookable = activeClients.filter((c) => !!c.therapistClientId);
+  const startBooking = () => {
+    if (bookable.length === 1) setBookingClient(bookable[0]);
+    else setBookPickerOpen(true);
+  };
   const glass = 'relative flex min-h-[60px] flex-col items-center justify-center gap-1.5 rounded-2xl px-2 text-center text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white';
 
   return (
@@ -208,7 +219,7 @@ export function HomeView({
           <div className="mt-auto">
             <p className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/85">{format(now, 'EEEE d MMMM')}</p>
             <h1 id="therapist-greeting" className="mt-1.5 font-display text-[32px] leading-[1.08] tracking-tight md:text-[40px]">
-              {greeting}{firstName ? <>, <span className="italic font-light">{firstName}.</span></> : null}
+              {greeting}{greetingName ? <>, <span className="italic font-light">{greetingName.replace(/\.$/, '')}.</span></> : null}
             </h1>
             <p className="mt-1 text-[14px] text-white/90">
               {todaySessions.length > 0 ? t('homeView.sessionsTodayCount', { count: todaySessions.length }) : t('homeView.noSessionsToday', 'No sessions today')} · {t('homeView.activeClientCount', { count: activeClients.length })}
@@ -225,7 +236,7 @@ export function HomeView({
                 )}
                 <MessageCircle className="h-[18px] w-[18px]" aria-hidden="true" />{t('homeView.quick.messages', 'Messages')}
               </button>
-              <button type="button" onClick={() => onOpenView?.('sessions')} className={`${glass} border border-white/40 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25`}>
+              <button type="button" onClick={startBooking} className={`${glass} border border-white/40 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25`}>
                 <CalendarPlus className="h-[18px] w-[18px]" aria-hidden="true" />{t('homeView.quick.book', 'Book')}
               </button>
             </div>
@@ -291,7 +302,7 @@ export function HomeView({
                 ? t('homeView.nextSessionLine', 'Next: {{when}} with {{name}}', { when: format(parseISO(nextUpcoming.scheduled_for), 'EEEE d MMM · h:mm a'), name: nextUpcomingClient?.profile.nickname || defaultClientName })
                 : t('homeView.noSessionsBooked', 'No sessions booked yet.')}
             </p>
-            <button type="button" onClick={() => onOpenView?.('sessions')} className="mx-auto mt-4 flex h-11 items-center justify-center rounded-full border border-card-border px-6 text-[14px] font-semibold text-foreground hover:bg-muted/40">
+            <button type="button" onClick={startBooking} className="mx-auto mt-4 flex h-11 items-center justify-center rounded-full border border-card-border px-6 text-[14px] font-semibold text-foreground hover:bg-muted/40">
               {t('homeView.bookSession', 'Book a session')}
             </button>
           </div>
@@ -466,6 +477,50 @@ export function HomeView({
         </div>}
       </section>
 
+      <Dialog open={bookPickerOpen} onOpenChange={setBookPickerOpen}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>{t('homeView.bookFor', 'Who is the session for?')}</DialogTitle>
+            <DialogDescription>
+              {bookable.length > 0
+                ? t('homeView.bookForBody', 'Choose a client, then pick the date and time.')
+                : t('homeView.bookNoClients', 'You need a client on your list before you can book a session.')}
+            </DialogDescription>
+          </DialogHeader>
+          {bookable.length > 0 ? (
+            <ul className="max-h-[50vh] space-y-2 overflow-y-auto py-1">
+              {bookable.map((c) => (
+                <li key={c.id}>
+                  <button
+                    type="button"
+                    onClick={() => { setBookPickerOpen(false); setBookingClient(c); }}
+                    className="flex min-h-[52px] w-full items-center justify-between gap-3 rounded-xl border border-card-border bg-card px-4 text-left text-[15px] font-medium text-foreground hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <span className="truncate">{c.profile.nickname || defaultClientName}</span>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <button
+              type="button"
+              onClick={() => { setBookPickerOpen(false); onInviteClick(); }}
+              className="flex h-12 w-full items-center justify-center rounded-full bg-forest px-6 text-[15px] font-semibold text-forest-foreground hover:opacity-90"
+            >
+              {t('homeView.bookAddClient', 'Add a client')}
+            </button>
+          )}
+        </DialogContent>
+      </Dialog>
+      {bookingClient?.therapistClientId && (
+        <ScheduleVideoModal
+          open
+          onOpenChange={(open) => { if (!open) setBookingClient(null); }}
+          therapistClientId={bookingClient.therapistClientId}
+          clientName={bookingClient.profile.nickname || defaultClientName}
+        />
+      )}
     </div>
   );
 }

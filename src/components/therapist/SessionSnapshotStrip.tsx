@@ -97,16 +97,6 @@ export function SessionSnapshotStrip({ clientId, tone = 'light' }: SessionSnapsh
     return <p className={`text-sm ${tone === 'dark' ? 'text-white/80' : 'text-muted-foreground'}`}>{t('sessionSnapshotStrip.noCheckInsWeek', 'No check-ins in the last 7 days.')}</p>;
   }
 
-  // On the dark brief card: one calm summary line, the detail lives in the brief.
-  if (tone === 'dark') {
-    const parts = [
-      t('sessionSnapshotStrip.lineCheckIns', { count: snapshot.checkInsThisWeek, defaultValue: '{{count}} check-ins' }),
-      snapshot.avgMood !== null ? t('sessionSnapshotStrip.lineMood', 'mood {{n}}/10', { n: snapshot.avgMood }) : null,
-      snapshot.avgSleep !== null ? t('sessionSnapshotStrip.lineSleep', 'sleep {{n}}/5', { n: snapshot.avgSleep }) : null,
-    ].filter(Boolean);
-    return <p className="text-[13.5px] text-white/85">{t('sessionSnapshotStrip.lineLead', 'This week:')} {parts.join(' · ')}</p>;
-  }
-
   const moodColor = snapshot.avgMood === null ? 'text-muted-foreground'
     : snapshot.avgMood >= 7 ? 'text-green-600'
     : snapshot.avgMood >= 4 ? 'text-amber-500'
@@ -177,7 +167,12 @@ export function SessionSnapshotStrip({ clientId, tone = 'light' }: SessionSnapsh
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        {cards.map((card) => (
+        {tone === 'dark' ? cards.map((card) => (
+          <div key={card.label} className="rounded-[14px] bg-white/10 px-2 py-2.5 text-center text-white">
+            <p className={`font-display ${card.value === t('sessionSnapshotStrip.noData') ? 'text-sm' : 'text-xl'}`}>{card.value}</p>
+            <p className="mt-0.5 text-[11px] text-white/80">{card.label}</p>
+          </div>
+        )) : cards.map((card) => (
           <div key={card.label} className={`rounded-xl border border-border/60 ${card.bg} p-3`}>
             <div className="flex items-center gap-1.5 mb-1">
               <card.icon className={`h-3.5 w-3.5 ${card.color}`} />
@@ -191,7 +186,7 @@ export function SessionSnapshotStrip({ clientId, tone = 'light' }: SessionSnapsh
 
       {snapshot.topTags.length > 0 && (
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex items-center gap-1 text-xs text-muted-foreground">
+          <div className={`flex items-center gap-1 text-xs ${tone === 'dark' ? 'text-white/80' : 'text-muted-foreground'}`}>
             <Tag className="h-3 w-3" />
             <span>{t('sessionSnapshotStrip.topFeelings')}</span>
           </div>

@@ -13,7 +13,7 @@ export const PRESSURE_MOMENTS: Record<string, Def> = {
     subtitle: 'Fear of failing is your mind trying to protect you. You can thank it and still take a small step.',
     howItWorks: 'Settling your body may make it easier to consider the fear. A small, reversible attempt lets you learn without having to get everything right.',
     steps: [
-      { icon: Wind, label: 'Calm the alarm', body: 'In for four, out for six. Stop if you feel dizzy.', kind: 'breath', durationSeconds: 50 },
+      { icon: Compass, label: 'Name what you are afraid of', body: 'Say exactly what you think will happen if it goes wrong, and who would see it.' },
       { icon: Scale, label: 'Worst, best, most likely', body: 'What is the worst, the best and the most likely outcome? How would you cope with the worst?' },
       { icon: ListChecks, label: 'Make it tiny', body: 'A first step you could do in two minutes, like opening the document.' },
       { icon: PenLine, label: 'Your brave step', body: 'What is the tiny step you will take now?', kind: 'write', field: 'step', placeholder: 'In the next ten minutes I will…' },
@@ -83,7 +83,7 @@ export const PRESSURE_MOMENTS: Record<string, Def> = {
     subtitle: 'The voice that says you are not doing enough rarely counts what you have done.',
     howItWorks: 'Noticing what you have done balances the list of what you have not. Deciding what is enough gives you a finish line.',
     steps: [
-      { icon: Wind, label: 'Slow down', body: 'Three slow breaths, longer out than in. The list can wait.', kind: 'breath', durationSeconds: 30 },
+      { icon: Hand, label: 'Stop adding to the list', body: 'Close the list for a moment. Nothing new goes on it until you have finished this.' },
       { icon: ListChecks, label: 'Count what you did', body: 'Three things you did today. Getting up counts.' },
       { icon: Scale, label: 'Set today\'s enough', body: 'One or two things are enough for today.', kind: 'choice', field: 'enough_today', options: ["Meet a basic need", "Choose one essential task", "Let a non-urgent task wait"] },
       { icon: PenLine, label: 'Your done list', body: 'Write what you did today.', kind: 'write', field: 'done', placeholder: 'Today I…' },
@@ -97,7 +97,7 @@ export const PRESSURE_MOMENTS: Record<string, Def> = {
     subtitle: "Caring what people think shows you care about them. You can keep caring and still look after yourself.",
     howItWorks: "Slowing down shows the fear more clearly. Checking what is really expected stops you carrying more than is yours.",
     steps: [
-      { icon: Wind, label: "Slow it down", body: "In for four, out for six, three times. Stop if you feel dizzy.", kind: 'breath', durationSeconds: 30 },
+      { icon: MessageSquare, label: "Who, and about what?", body: "Name the person and the exact thing you think will disappoint them." },
       { icon: Scale, label: "What do they actually expect?", body: "What did they actually ask for? If it is safe, ask rather than guess." },
       { icon: Hand, label: "What is yours to carry?", body: "Be honest and kind. Their feelings are not all yours to carry." },
       { icon: PenLine, label: "What you will do", body: "Write what you will do, based on what matters to you.", kind: 'write', field: "decision", placeholder: "I will\u2026" },

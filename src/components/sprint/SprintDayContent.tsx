@@ -1,23 +1,23 @@
-import { useState, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useState } from 'react';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
-import { Check, Wind, Brain, RefreshCw, Zap, Heart, Trophy } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
-import { BreathingVisual } from '@/components/BreathingVisual';
+import { Link } from 'react-router-dom';
 
 interface SprintDayContentProps {
   dayNumber: number;
   onComplete: (reflection?: string) => void;
   isCompleting: boolean;
+  /** Today's question about the person's own situation; labels the writing box. */
+  question?: string | null;
 }
 
-const dayIcons = [Zap, Wind, Brain, RefreshCw, Zap, Heart, Trophy];
-
-export function SprintDayContent({ dayNumber, onComplete, isCompleting }: SprintDayContentProps) {
+export function SprintDayContent({ dayNumber, onComplete, isCompleting, question }: SprintDayContentProps) {
   const { t } = useTranslation('dashboard');
   const intensityLabels = [
     t('sprintDayContent.intensityLow'),
@@ -27,34 +27,20 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
   const [reflection, setReflection] = useState('');
   const [stressors, setStressors] = useState<{ text: string; intensity: number }[]>([]);
   const [newStressor, setNewStressor] = useState('');
-  const [breathingActive, setBreathingActive] = useState(false);
-  const [breathCount, setBreathCount] = useState(0);
-  const [breathElapsed, setBreathElapsed] = useState(0);
+  const [hardMoment, setHardMoment] = useState({ when: '', plan: '' });
   const [thoughts, setThoughts] = useState({ automatic: '', balanced: '' });
   const [triggers, setTriggers] = useState<string[]>([]);
   const [newTrigger, setNewTrigger] = useState('');
   const [selfTalk, setSelfTalk] = useState({ critic: '', compassion: '' });
-
-  const Icon = dayIcons[dayNumber - 1] || Zap;
-  useEffect(() => {
-    if (!breathingActive) return;
-    const interval = window.setInterval(() => {
-      if (document.visibilityState === 'hidden') return;
-      setBreathElapsed(previous => {
-        const next = previous + 1;
-        setBreathCount(Math.floor(next / 10));
-        if (next >= 40) setBreathingActive(false);
-        return next;
-      });
-    }, 1000);
-    return () => window.clearInterval(interval);
-  }, [breathingActive]);
 
   const handleComplete = () => {
     let reflectionText = reflection;
     const allStressors = [...stressors, ...(newStressor.trim() ? [{ text: newStressor.trim(), intensity: 1 }] : [])];
     if (dayNumber === 1 && allStressors.length > 0) {
       reflectionText = allStressors.map(s => `${s.text} (${intensityLabels[s.intensity]})`).join('; ') + (reflection ? ` | ${reflection}` : '');
+    }
+    if (dayNumber === 2 && (hardMoment.when.trim() || hardMoment.plan.trim())) {
+      reflectionText = `Hardest moment: ${hardMoment.when.trim()} | My plan: ${hardMoment.plan.trim()}` + (reflection ? ` | ${reflection}` : '');
     }
     if (dayNumber === 3 && thoughts.automatic) {
       reflectionText = t('sprintDayContent.thoughtPrefix', { thought: thoughts.automatic }) + (reflection ? ` | ${reflection}` : '');
@@ -72,31 +58,19 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
     onComplete(reflectionText);
   };
 
-  const startBreathing = () => {
-    setBreathingActive(true);
-  };
-
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-3">
-            <div className="p-2 rounded-full bg-primary/10">
-              <Icon className="h-5 w-5 text-primary" />
-            </div>
-            <span>{t('sprintDayContent.dayLabel', { day: dayNumber })}</span>
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-6">
+        <CardContent className="space-y-7 p-5 pt-6 sm:p-7">
           {/* Day 1: Stressor listing */}
           {dayNumber === 1 && (
             <div className="space-y-4">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-[15px] leading-relaxed text-foreground/85">
                 {t('sprintDayContent.day1.instructions')}
               </p>
               <div className="flex gap-2">
                 <input
-                  className="flex-1 px-3 py-2 rounded-md border border-input bg-background text-sm"
+                  className="h-11 min-w-0 flex-1 rounded-md border border-input bg-background px-3 text-base sm:text-sm"
                   placeholder={t('sprintDayContent.day1.placeholder')}
                   aria-label={t('sprintDayContent.day1.placeholder')}
                   value={newStressor}
@@ -110,7 +84,7 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
                 />
                 <Button
                   variant="outline"
-                  size="sm"
+                  className="h-11"
                   disabled={!newStressor.trim() || stressors.length >= 3}
                   onClick={() => {
                     if (newStressor.trim() && stressors.length < 3) {
@@ -132,7 +106,7 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
                         variant={s.intensity === idx ? 'default' : 'outline'} size="sm"
                         aria-pressed={s.intensity === idx}
                         aria-label={`${s.text}: ${label}`}
-                        className="text-xs"
+                        className="min-h-11 text-xs"
                         onClick={() => {
                           const updated = [...stressors];
                           updated[i].intensity = idx;
@@ -148,32 +122,40 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
             </div>
           )}
 
-          {/* Day 2: Breathing */}
+          {/* Day 2: a written plan for the hardest moment. Breathing is only an optional extra. */}
           {dayNumber === 2 && (
-            <div className="space-y-4 text-center">
-              <p className="text-sm text-muted-foreground">
-                Breathe in gently for four seconds, then out for six, without holding your breath. Follow four cycles if comfortable; stop if you feel dizzy or strained.
-              </p>
-              <div className="py-8">
-                <BreathingVisual phase={breathingActive && breathElapsed % 10 < 4 ? 'inhale' : 'exhale'} inhaleSeconds={4} exhaleSeconds={6}><span>{breathCount}/4</span></BreathingVisual>
-                {breathingActive && <p role="timer" className="mt-3 text-sm text-muted-foreground">{breathElapsed % 10 < 4 ? 'Breathe in' : 'Breathe out'} · {40 - breathElapsed} seconds</p>}
+            <div className="space-y-5">
+              <div>
+                <label htmlFor="hard-moment-when" className="mb-2 block text-[13px] font-medium text-muted-foreground">The moment that is hardest</label>
+                <Textarea
+                  id="hard-moment-when"
+                  placeholder="When and where it usually happens"
+                  value={hardMoment.when}
+                  onChange={e => setHardMoment(prev => ({ ...prev, when: e.target.value }))}
+                  rows={2}
+                />
               </div>
-              {!breathingActive && breathCount < 4 && (
-                <Button onClick={startBreathing} variant="outline">
-                  {breathCount === 0 ? t('sprintDayContent.day2.startBreathing') : t('sprintDayContent.day2.continue')}
-                </Button>
-              )}
-              {breathCount >= 4 && (
-                <p className="text-sm text-success font-medium">{t('sprintDayContent.day2.completedCycles')}</p>
-              )}
-              {breathingActive && <Button variant="ghost" onClick={() => setBreathingActive(false)}>Pause</Button>}
+              <div>
+                <label htmlFor="hard-moment-plan" className="mb-2 block text-[13px] font-medium text-muted-foreground">What I will do when it comes</label>
+                <Textarea
+                  id="hard-moment-plan"
+                  placeholder="The first thing I will do, who I will contact, what I will not do"
+                  value={hardMoment.plan}
+                  onChange={e => setHardMoment(prev => ({ ...prev, plan: e.target.value }))}
+                  rows={3}
+                />
+              </div>
+              <p className="text-[13px] leading-relaxed text-muted-foreground">
+                If your body is tense right now and you want to settle it first, you can{' '}
+                <Link to="/emergency-calm?start=breathing" className="font-semibold text-forest underline underline-offset-2">open a two-minute breathing exercise</Link>. It is optional.
+              </p>
             </div>
           )}
 
           {/* Day 3: Catch the thought */}
           {dayNumber === 3 && (
             <div className="space-y-4">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-[15px] leading-relaxed text-foreground/85">
                 {t('sprintDayContent.day3.instructions')}
               </p>
               <Textarea
@@ -191,11 +173,11 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
           {/* Day 4: Reframe */}
           {dayNumber === 4 && (
             <div className="space-y-4">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-[15px] leading-relaxed text-foreground/85">
                 {t('sprintDayContent.day4.instructions')}
               </p>
               <div>
-                <label className="text-xs font-medium text-muted-foreground mb-1 block">{t('sprintDayContent.day4.originalThoughtLabel')}</label>
+                <label className="mb-2 block text-[13px] font-medium text-muted-foreground">{t('sprintDayContent.day4.originalThoughtLabel')}</label>
                 <Textarea
                   placeholder={t('sprintDayContent.day4.originalThoughtPlaceholder')}
                   value={thoughts.automatic}
@@ -204,7 +186,7 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground mb-1 block">{t('sprintDayContent.day4.balancedAlternativeLabel')}</label>
+                <label className="mb-2 block text-[13px] font-medium text-muted-foreground">{t('sprintDayContent.day4.balancedAlternativeLabel')}</label>
                 <Textarea
                   placeholder={t('sprintDayContent.day4.balancedAlternativePlaceholder')}
                   value={thoughts.balanced}
@@ -218,12 +200,12 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
           {/* Day 5: Trigger awareness */}
           {dayNumber === 5 && (
             <div className="space-y-4">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-[15px] leading-relaxed text-foreground/85">
                 {t('sprintDayContent.day5.instructions')}
               </p>
               <div className="flex gap-2">
                 <input
-                  className="flex-1 px-3 py-2 rounded-md border border-input bg-background text-sm"
+                  className="h-11 min-w-0 flex-1 rounded-md border border-input bg-background px-3 text-base sm:text-sm"
                   placeholder={t('sprintDayContent.day5.placeholder')}
                   aria-label={t('sprintDayContent.day5.placeholder')}
                   value={newTrigger}
@@ -235,7 +217,7 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
                     }
                   }}
                 />
-                <Button variant="outline" size="sm" disabled={!newTrigger.trim()} onClick={() => {
+                <Button variant="outline" className="h-11" disabled={!newTrigger.trim()} onClick={() => {
                   if (newTrigger.trim()) {
                     setTriggers([...triggers, newTrigger.trim()]);
                     setNewTrigger('');
@@ -255,7 +237,7 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
           {/* Day 6: Self-talk rewrite */}
           {dayNumber === 6 && (
             <div className="space-y-4">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-[15px] leading-relaxed text-foreground/85">
                 {t('sprintDayContent.day6.instructions')}
               </p>
               <div>
@@ -282,7 +264,7 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
           {/* Day 7: Progress reflection */}
           {dayNumber === 7 && (
             <div className="space-y-4">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-[15px] leading-relaxed text-foreground/85">
                 {t('sprintDayContent.day7.instructions')}
               </p>
               <div className="grid grid-cols-1 gap-3">
@@ -297,8 +279,8 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
 
           {/* Optional reflection for all days */}
           <div>
-            <label className="text-xs font-medium text-muted-foreground mb-1 block">
-              {dayNumber === 7 ? t('sprintDayContent.finalReflectionLabel') : t('sprintDayContent.optionalThoughtsLabel')}
+            <label className="mb-2 block text-[13px] font-medium text-muted-foreground">
+              {dayNumber === 7 ? t('sprintDayContent.finalReflectionLabel') : question || t('sprintDayContent.optionalThoughtsLabel')}
             </label>
             <Textarea
               placeholder={t('sprintDayContent.reflectionPlaceholder')}
@@ -311,7 +293,7 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
           <Button
             onClick={handleComplete}
             disabled={isCompleting}
-            className="w-full gap-2"
+            className="h-12 w-full gap-2"
             size="lg"
           >
             <Check className="h-4 w-4" />

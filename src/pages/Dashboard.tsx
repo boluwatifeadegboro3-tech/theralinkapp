@@ -262,7 +262,7 @@ export default function Dashboard() {
       <AppScrollContainer id="main-content" className="pt-16 md:pt-0">
         <AddToHomeBanner />
         <DesktopShell>
-          <PageContainer size="console" insetFromShell className="pt-2 pb-28 md:pb-12 2xl:max-w-[1520px]">
+          <PageContainer size="console" insetFromShell className="pt-3 pb-32 md:pb-16 2xl:max-w-[1520px]">
             <div className="min-w-0">
               <DesktopTopBar nickname={profile?.nickname} userRole={userRole} />
 
@@ -272,18 +272,18 @@ export default function Dashboard() {
               </PageErrorBoundary>
               {/* Shows only while a therapist's invitation is waiting for an answer. */}
               <PageErrorBoundary>
-                <div className="mt-4 empty:hidden"><InvitationWaitingLink /></div>
+                <div className="mt-6 empty:hidden"><InvitationWaitingLink /></div>
               </PageErrorBoundary>
 
-              <div className="mt-4 space-y-3 empty:hidden">
+              <div className="mt-6 space-y-4 empty:hidden">
                 {/* Push matters for therapist messages and homework, so it's only asked for then. */}
                 <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
               </div>
 
-              <div className="mt-6 space-y-6 xl:space-y-8">
+              <div className="mt-8 space-y-10 md:mt-10 md:space-y-12">
                 {/* YOUR DAY: the therapist's work first (when connected), then one
                     check-in prompt until it's done, then today's steps. */}
-                <div className="min-w-0 grid gap-5">
+                <div className="min-w-0 grid gap-7 md:gap-8">
                   {justJoined && (
                     <WelcomeFirstStepCard
                       nickname={profile?.nickname}
@@ -311,7 +311,7 @@ export default function Dashboard() {
 
                 {/* YOUR CARE, then the feelings grid for later moments. */}
                 <FadeInSection index={3}>
-                <div className="min-w-0 flex flex-col gap-4">
+                <div className="min-w-0 flex flex-col gap-6 md:gap-8">
                   <div className="min-w-0 w-full">
                     <PageErrorBoundary>
                       <RightNowDeck />
@@ -321,7 +321,7 @@ export default function Dashboard() {
                   {!therapistLinkLoading && (
                     <Link
                       to={hasTherapist ? '/my-therapist' : '/find-support'}
-                      className="flex min-h-14 items-center gap-3 rounded-2xl border border-card-border bg-card px-4 text-[15px] font-medium text-foreground tactile hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="flex min-h-[60px] items-center gap-3.5 rounded-2xl border border-card-border bg-card px-5 text-[15px] font-medium text-foreground tactile hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <Heart className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
                       <span className="min-w-0 flex-1">
@@ -334,7 +334,7 @@ export default function Dashboard() {
                   )}
                 </div>
                 </FadeInSection>
-                <Link to="/get-help" className="mx-auto block w-fit text-center text-[13px] text-muted-foreground hover:text-foreground">
+                <Link to="/get-help" className="mx-auto flex min-h-11 w-fit items-center gap-1 text-center text-[13.5px] text-muted-foreground hover:text-foreground">
                   {tCommon('dashboardPage.dangerLead', { ns: 'dashboard', defaultValue: 'In danger now?' })}{' '}
                   <span className="font-semibold text-destructive">{tCommon('dashboardPage.dangerLink', { ns: 'dashboard', defaultValue: 'Get help now' })} →</span>
                 </Link>

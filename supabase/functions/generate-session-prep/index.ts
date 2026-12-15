@@ -2,8 +2,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
 import { verifyJwt } from "../_shared/auth.ts";
 import { requireAiConsent } from "../_shared/ai-consent.ts";
-import { recentMomentWriting } from "../_shared/moment-writing.ts";
-import { WELLBEING_DIMENSIONS, dimensionScore, wellbeingScoreFor } from "../_shared/wellbeing-score.ts";
+import { BRIEF_SYSTEM_PROMPT, buildFallbackBrief, type BriefDataset } from "./brief.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -158,26 +157,32 @@ Deno.serve(async (req) => {
     let reflections: any[] = [];
     let moments: any[] = [];
     let tools: any[] = [];
+    let assessments: any[] = [];
     let riskFlags: any[] = [];
     let safeguarding: any[] = [];
 
-    const [assignmentsRes, notesRes, sessionsRes, agendaRes] = await Promise.all([
+    const [assignmentsRes, notesRes, sessionsRes, agendaRes, planRes, goalsRes] = await Promise.all([
       supabase.from('therapist_assignments').select('title, status, assignment_type, instructions, due_date, created_at, completed_at, client_notes').eq('therapist_id', therapistId).eq('client_id', effectiveClientId).order('created_at', { ascending: false }).limit(30),
       supabase.from('therapist_session_notes' as any).select('note_type, session_date, content, note_content, key_themes, action_items, next_session_focus, created_at').eq('therapist_id', therapistId).eq('client_id', effectiveClientId).order('session_date', { ascending: false }).limit(8),
       supabase.from('therapist_client_video_sessions' as any).select('scheduled_for, status, notes').eq('therapist_client_id', relationship.id).order('scheduled_for', { ascending: false }).limit(8),
-      supabase.from('session_agenda_items' as any).select('text, source, discussed, author_user_id, created_at').eq('therapist_client_id', relationship.id).eq('discussed', false).order('created_at', { ascending: false }).limit(15),
+      // Topics either of them queued for this session, not yet marked discussed.
+      supabase.from('session_agenda_items').select('text, source, author_user_id, created_at').eq('therapist_client_id', relationship.id).eq('discussed', false).order('created_at', { ascending: true }).limit(20),
+      // The therapist's own plan for this client, when they are a Theralink user.
+      isExternal ? Promise.resolve({ data: null }) : supabase.from('therapist_treatment_plans').select('presenting_concerns, approach, between_sessions, review_date').eq('therapist_user_id', therapistId).eq('client_user_id', relationship.client_user_id).maybeSingle(),
+      isExternal ? Promise.resolve({ data: [] }) : supabase.from('therapist_plan_goals').select('title, status, progress_note, target_date').eq('therapist_user_id', therapistId).eq('client_user_id', relationship.client_user_id).order('created_at', { ascending: true }).limit(12),
     ]);
 
     if (isExternal) {
       const { data } = await supabase.from('external_clients').select('display_name, notes, email').eq('id', effectiveClientId).maybeSingle();
       profile = data ? { nickname: data.display_name, notes: data.notes, email: data.email } : null;
     } else {
-      const [profileRes, checkInsRes, reflectionsRes, momentsRes, toolsRes, riskRes, safeRes] = await Promise.all([
+      const [profileRes, checkInsRes, reflectionsRes, momentsRes, toolsRes, assessmentsRes, riskRes, safeRes] = await Promise.all([
         supabase.from('profiles').select('nickname, onboarding_goals, support_goals, coping_patterns, energy_level, intensity_level, country, timezone').eq('id', effectiveClientId).maybeSingle(),
-        supabase.from('check_ins').select('entry_type, moment_type, trigger_text, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, mood_words, body_zones, opening_answer, one_sentence, reflection, reflection_text, free_text, prompt_response, helped_response, additional_notes, next_steps, wellbeing_inputs, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(90),
+        supabase.from('check_ins').select('entry_type, moment_type, trigger_text, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, mood_words, body_zones, opening_answer, one_sentence, reflection, reflection_text, free_text, prompt_response, helped_response, additional_notes, next_steps, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(90),
         supabase.from('reflections').select('title, q1, a1, q2, a2, created_at').eq('user_id', effectiveClientId).eq('shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(40),
         supabase.from('captured_moments').select('kind, text, audio_transcript, source, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(50),
-        recentMomentWriting(supabase, effectiveClientId, 90, 40, { sharedWithTherapistOnly: true, sinceIso: since }),
+        supabase.from('user_tool_entries').select('tool_type, entry_data, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(60),
+        supabase.from('clinical_assessments').select('assessment_type, total_score, severity, created_at').eq('user_id', effectiveClientId).gte('created_at', since).order('created_at', { ascending: true }).limit(30),
         supabase.from('risk_flags').select('reason, resolved, created_at').eq('user_id', effectiveClientId).order('created_at', { ascending: false }).limit(20),
         supabase.from('safeguarding_alerts').select('source, note, reviewed_at, created_at').eq('client_user_id', effectiveClientId).eq('therapist_user_id', therapistId).order('created_at', { ascending: false }).limit(20),
       ]);
@@ -185,7 +190,8 @@ Deno.serve(async (req) => {
       checkIns = checkInsRes.data || [];
       reflections = reflectionsRes.data || [];
       moments = momentsRes.data || [];
-      tools = (toolsRes || []).slice().reverse();
+      tools = toolsRes.data || [];
+      assessments = assessmentsRes.data || [];
       riskFlags = riskRes.data || [];
       safeguarding = safeRes.data || [];
     }
@@ -232,10 +238,10 @@ Deno.serve(async (req) => {
       text: compactText(m.text || m.audio_transcript, 300),
     })).filter((m) => m.text).slice(-30);
 
-    const toolEntries = tools.map((t: any) => ({
-      date: t.at,
-      tool: human(t.source),
-      data: compactText(t.text, 260),
+    const toolEntries = tools.map((t) => ({
+      date: t.created_at,
+      tool: human(t.tool_type),
+      data: compactText(JSON.stringify(t.entry_data || {}).replace(/[{}"\[\]]/g, ' '), 260),
     })).slice(-30);
 
     const clinicalTimeline = [
@@ -259,36 +265,31 @@ Deno.serve(async (req) => {
       ...assignments.filter((a: any) => new Date(a.created_at) >= new Date(sinceLastSession)).map((a: any) => ({ date: a.created_at, event: `Assignment ${human(a.status)}: ${a.title}` })),
     ].sort((a, b) => +new Date(a.date) - +new Date(b.date)).slice(-25);
 
-    // Wellbeing: the canonical five-rating score (same formula as the app and
-    // emails), not mood alone. Entries without all five ratings never get a score.
-    const wbRows = checkIns.filter((c: any) => c.wellbeing_inputs);
-    const wbSince = wbRows.filter((c: any) => new Date(c.created_at) >= new Date(sinceLastSession));
-    const wellbeing = {
-      scoreSinceLastSession: wellbeingScoreFor(wbSince),
-      scoreLast90Days: wellbeingScoreFor(wbRows),
-      areasSinceLastSession: WELLBEING_DIMENSIONS.map(({ key, label }) => {
-        const v = wbSince.map((c: any) => dimensionScore(c.wellbeing_inputs, key)).filter((x: number | null): x is number => x !== null);
-        return v.length ? `${label} ${Math.round(v.reduce((a: number, b: number) => a + b, 0) / v.length)}/100` : null;
-      }).filter(Boolean),
-      note: 'Scores are 0-100, higher is better for every area (stress is reversed).',
-    };
+    const agenda = ((agendaRes as any).data || []) as { text: string; source: string | null; author_user_id: string; created_at: string }[];
+    const planRow = (planRes as any).data as { presenting_concerns: string | null; approach: string | null; between_sessions: string | null; review_date: string | null } | null;
+    const planGoals = (((goalsRes as any).data || []) as { title: string; status: string; progress_note: string | null; target_date: string | null }[]);
+    const GOAL_STATUS: Record<string, string> = { working: 'working on it', achieved: 'achieved', paused: 'paused' };
+    const today = new Date().toISOString().slice(0, 10);
+    const sinceDate = new Date(sinceLastSession);
+    const assignmentsSince = assignments.filter((a: any) => new Date(a.created_at) >= sinceDate || a.status !== 'completed');
+    const lowDays = recentCheckIns
+      .filter((c) => (typeof c.mood_int === 'number' && c.mood_int <= 4) || (typeof c.stress_int === 'number' && c.stress_int >= 8))
+      .sort((a, b) => (a.mood_int ?? 10) - (b.mood_int ?? 10))
+      .slice(0, 3)
+      .map((c) => {
+        const stats = [typeof c.mood_int === 'number' ? `mood ${c.mood_int}/10` : null, typeof c.stress_int === 'number' ? `stress ${c.stress_int}/10` : null].filter(Boolean).join(', ');
+        const text = compactText(c.trigger_text || c.one_sentence || c.reflection_text || c.free_text, 120);
+        return `Hard day ${dateOnly(c.created_at)}: ${stats}${text ? `. "${text}"` : ''}`;
+      });
 
-    // Each Moment they did, and whether they said it helped.
-    const momentsUsed = recentCheckIns.filter((c: any) => c.entry_type === 'moment').map((c: any) => {
-      const helped = c.helped_response === 'better' ? 'felt better after' : c.helped_response === 'worse' ? 'felt worse after' : c.helped_response === 'same' ? 'felt the same after' : 'no answer on whether it helped';
-      const text = compactText(c.trigger_text || c.free_text || c.one_sentence || c.reflection_text, 200);
-      return `${dateOnly(c.created_at)} ${human(c.moment_type || 'Moment')}: ${helped}${text ? `. They wrote: "${text}"` : ''}`;
-    }).slice(-20);
-
-    const agenda = ((agendaRes as any).data || []).map((a: any) => `${a.author_user_id === therapistId ? 'You added' : a.source === 'thera' ? 'Saved from Thera by the client' : 'Client added'}: ${compactText(a.text, 160)}`);
-
-    const dataset = {
+    const dataset: BriefDataset = {
       client: {
         name: (relationship.settings as any)?.custom_label || profile?.nickname || 'Client',
         goals: [...humanList(profile?.onboarding_goals), ...humanList(profile?.support_goals)],
         copingPatterns: humanList(profile?.coping_patterns),
         profileNotes: compactText(profile?.notes, 500),
       },
+      sinceLastSessionLabel: dateOnly(sinceLastSession),
       measurementSummary: {
         checkInCount90Days: checkIns.length,
         checkInsSinceLastSession: recentCheckIns.length,
@@ -301,58 +302,53 @@ Deno.serve(async (req) => {
         sleepTrend: trend(sleepValues),
         energyTrend: trend(energyValues),
         dominantEmotionWords: topTags,
+        assessments: assessments.map((a) => `${human(a.assessment_type)} ${a.total_score} (${human(a.severity)}) on ${dateOnly(a.created_at)}`),
       },
-      wellbeing,
-      momentsUsed,
-      topicsTheyWantToDiscuss: agenda,
+      // Their own words since the last session, newest last, for short quotes.
+      inTheirWords: carryingEntries.filter((e) => new Date(e.date) >= sinceDate).slice(-8).map((e) => `${dateOnly(e.date)}: "${e.text}"`),
       carryingEntries,
       reflectionEntries,
       journalEntries,
-      therapeuticToolEntries: toolEntries,
-      assignments: assignments.map((a: any) => `${a.title} — ${human(a.status)} (${human(a.assignment_type)})${a.client_notes ? `; client note: ${compactText(a.client_notes, 160)}` : ''}`).slice(0, 25),
-      priorTherapistNotes: notes.map((n: any) => `${dateOnly(n.session_date || n.created_at)} ${human(n.note_type)}: ${compactText(n.content || n.note_content || n.next_session_focus, 320)}`).filter(Boolean),
+      practices: {
+        sent: assignmentsSince.length,
+        completed: assignmentsSince.filter((a: any) => a.status === 'completed' || a.completed_at).length,
+        overdue: assignmentsSince.filter((a: any) => a.status !== 'completed' && !a.completed_at && a.due_date && String(a.due_date).slice(0, 10) < today).map((a: any) => `${a.title} (due ${dateOnly(a.due_date)})`),
+        items: assignmentsSince.map((a: any) => `${a.title}: ${human(a.status)}${a.due_date ? `, due ${dateOnly(a.due_date)}` : ''}${a.client_notes ? `; they wrote: "${compactText(a.client_notes, 160)}"` : ''}`).slice(0, 20),
+      },
+      toolsUsed: toolEntries.filter((t) => new Date(t.date) >= sinceDate).map((t) => `${t.tool} on ${dateOnly(t.date)}${t.data ? `: ${t.data}` : ''}`).slice(-12),
+      clientTopics: agenda.filter((a) => a.author_user_id !== therapistId).map((a) => compactText(a.text, 200)),
+      therapistTopics: agenda.filter((a) => a.author_user_id === therapistId).map((a) => compactText(a.text, 200)),
+      carriedFromLastNote: notes.filter((n: any) => n.note_type !== 'session_prep').slice(0, 2).flatMap((n: any) => [compactText(n.next_session_focus, 240), ...(Array.isArray(n.action_items) ? n.action_items.map((i: unknown) => compactText(i, 160)) : [])]).filter(Boolean).slice(0, 6),
+      // Earlier notes, dated, so things said weeks ago are not lost: themes, what was agreed, what to pick up.
+      earlierSessions: notes.filter((n: any) => n.note_type !== 'session_prep').slice(0, 6).map((n: any) => {
+        const parts = [
+          Array.isArray(n.key_themes) && n.key_themes.length ? `themes: ${n.key_themes.map((k: unknown) => compactText(k, 60)).filter(Boolean).join(', ')}` : '',
+          Array.isArray(n.action_items) && n.action_items.length ? `agreed: ${n.action_items.map((i: unknown) => compactText(i, 120)).filter(Boolean).join('; ')}` : '',
+          n.next_session_focus ? `to pick up: ${compactText(n.next_session_focus, 200)}` : '',
+          !n.next_session_focus && !(Array.isArray(n.key_themes) && n.key_themes.length) ? compactText(n.content || n.note_content, 260) : '',
+        ].filter(Boolean);
+        return parts.length ? `${dateOnly(n.session_date || n.created_at)}: ${parts.join('. ')}` : '';
+      }).filter(Boolean),
+      plan: planRow || planGoals.length ? {
+        workingOn: compactText(planRow?.presenting_concerns, 300),
+        approach: compactText(planRow?.approach, 240),
+        betweenSessions: compactText(planRow?.between_sessions, 240),
+        reviewDate: planRow?.review_date ? `${dateOnly(planRow.review_date)}${planRow.review_date <= today ? ' (due now)' : ''}` : '',
+        goals: planGoals.map((g) => `Goal "${compactText(g.title, 140)}": ${GOAL_STATUS[g.status] ?? human(g.status)}${g.progress_note ? `. Your note: ${compactText(g.progress_note, 160)}` : ''}`),
+      } : null,
+      priorTherapistNotes: notes.filter((n: any) => n.note_type !== 'session_prep').map((n: any) => `${dateOnly(n.session_date || n.created_at)} ${human(n.note_type)}: ${compactText(n.content || n.note_content || n.next_session_focus, 320)}`).filter(Boolean),
       risk: {
         activeRiskFlags: riskFlags.filter((f) => !f.resolved).map((f) => `${dateOnly(f.created_at)}: ${human(f.reason)}`),
         recentResolvedRiskFlags: riskFlags.filter((f) => f.resolved).slice(0, 6).map((f) => `${dateOnly(f.created_at)}: ${human(f.reason)}`),
         safeguardingAlerts: safeguarding.map((s) => `${dateOnly(s.created_at)} ${human(s.source)}: ${compactText(s.note, 180)}${s.reviewed_at ? ' (reviewed)' : ' (not reviewed)'}`),
       },
+      lowestDays: lowDays,
       clinicalTimeline: clinicalTimeline.map((e) => `${dateOnly(e.date)} — ${e.event}`),
     };
 
-    const systemPrompt = `You are a senior clinical assistant preparing a therapist for their next session with a client.
+    const systemPrompt = BRIEF_SYSTEM_PROMPT;
 
-You do not diagnose and you do not replace the therapist's judgement. You turn what the client chose to share in Theralink into a clear, detailed briefing the therapist can read in about two minutes.
-
-Writing rules:
-- Plain, professional English. Short sentences. Third person ("they").
-- Be specific: name the Moments, tools and practices they used, quote short phrases they wrote, and give dates.
-- Wellbeing means the five-area score (mood, stress, sleep, daily life, coping), not mood alone. Use the numbers given; never invent numbers.
-- Never show internal identifiers, slugs, snake_case, JSON keys or database values. Translate them into natural words.
-- If there is little data, say so plainly in one line rather than padding.
-- Use "- " bullets under each heading. No bold, no numbering, no emoji.
-
-Output exactly these headings, each on its own line starting with "## ", in this order:
-## In short
-(2 to 3 sentences: how the time since the last session went overall.)
-## What they shared
-(The main things they wrote and talked about in check-ins, reflections, journal entries and topics they raised. Quote short phrases.)
-## Moments and tools they used
-(Each Moment or tool, when, what they wrote, and whether it helped.)
-## How they've been
-(Wellbeing score and the five areas, with change over time, plus sleep and energy patterns.)
-## Practices you set
-(Each practice and its status, with anything they noted.)
-## Going well
-## Worth watching
-(Risk flags, safeguarding alerts, worsening patterns, or practices not started. Write "Nothing of concern in what they shared." if none.)
-## Ideas to talk about
-(3 to 5 short topics for the session, each one line, phrased as something to explore.)
-## Since last session
-(A short dated timeline, oldest first, at most 8 lines.)
-## How sure this is
-(One line: how much data this is based on.)`;
-
-    const userPrompt = `Prepare the session briefing from this dataset. Keep it clinically useful and avoid generic filler.
+    const userPrompt = `Write the pre-session brief from this dataset. Everything dated before the last session is background only.
 
 Dataset:
 ${JSON.stringify(dataset, null, 2)}`;
@@ -383,32 +379,8 @@ ${JSON.stringify(dataset, null, 2)}`;
     let summary = await askModel('openai/gpt-5-mini', 3000);
     if (!summary) summary = await askModel('google/gemini-2.5-flash', 3000);
 
-    if (!summary) {
-      // Deterministic fallback so the therapist always sees the evidence.
-      const m = dataset.measurementSummary;
-      const lines = [
-        '## In short',
-        `- ${dataset.client.name}. ${m.checkInCount90Days} check-ins in the last 90 days, ${m.checkInsSinceLastSession} since the last session.`,
-        dataset.client.goals.length ? `- Goals: ${dataset.client.goals.join(', ')}.` : '- Goals: not yet shared.',
-        '',
-        '## How they\'ve been',
-        dataset.wellbeing.scoreSinceLastSession !== null ? `- Wellbeing ${dataset.wellbeing.scoreSinceLastSession}/100 since the last session.` : '- Wellbeing: not enough five-area ratings yet.',
-        `- Average mood ${m.averageMood ?? 'not recorded'}/10, average stress ${m.averageStress ?? 'not recorded'}/10, sleep ${m.averageSleep ?? 'not recorded'}/5, energy ${m.averageEnergy ?? 'not recorded'}/5.`,
-        `- Mood trend ${m.moodTrend}. stress trend ${m.stressTrend}.`,
-        m.dominantEmotionWords?.length ? `- Recurring themes: ${m.dominantEmotionWords.join(', ')}.` : '',
-        '',
-        '## Since last session',
-        ...(dataset.clinicalTimeline.length ? dataset.clinicalTimeline.slice(-12).map((e: string) => `- ${e}`) : ['- No entries since the last session.']),
-        '',
-        '## Worth watching',
-        ...(dataset.risk.activeRiskFlags.length ? dataset.risk.activeRiskFlags.map((f: string) => `- ${f}`) : ['- No active risk flags.']),
-        '',
-        '## How sure this is',
-        '- This is a summary of client-entered data, written without AI. Clinical judgement remains with you.',
-      ].filter(Boolean);
-      summary = lines.join('\n');
-    }
-
+    // Written straight from the records when no AI reply is available, so the therapist always has the evidence.
+    if (!summary) summary = buildFallbackBrief(dataset);
 
     await supabase.from('audit_logs').insert({
       table_name: 'therapist_session_prep',
