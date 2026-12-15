@@ -55,7 +55,7 @@ export default function EnterpriseSetup() {
   const ORGANIZATION_TYPES = getOrganizationTypes(t);
   const SEAT_OPTIONS = getSeatOptions(t);
 
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState(() => (searchParams.get('join') === '1' ? 4 : 1));
   const [orgName, setOrgName] = useState('');
   const [orgType, setOrgType] = useState('');
   const [seatCount, setSeatCount] = useState<number | 'custom' | 'contact'>(10);
