@@ -319,7 +319,7 @@ export default function Library() {
           <h2 id="in-short" className="text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">{t('libraryPage.inShort', 'In short')}</h2>
           <p className="mt-1.5 text-[16px] leading-7 text-foreground">{guide.summary}</p>
         </section>
-        <div className="mt-8 space-y-7">
+        <div className="mt-8 space-y-8">
           {guide.sections.map((sec, secIndex) => (
             <Fragment key={sec.heading}>
             <section id={`topic-${secIndex}`}>
@@ -367,7 +367,7 @@ export default function Library() {
       </PageContainer>
       </>
       ) : (
-      <PageContainer as="main" size="narrow" insetFromShell className="flex-1 pt-2 pb-8 space-y-7">
+      <PageContainer as="main" size="narrow" insetFromShell className="flex-1 pt-2 pb-10 space-y-9 md:space-y-10">
         <PhotoHeader
           image={LIBRARY_HERO}
           title={t('libraryPage.heading')}
@@ -429,7 +429,7 @@ export default function Library() {
         </Link>
         </>)}
 
-        {section === 'reads' && (<div id="library-reads" className="space-y-7 scroll-mt-20">
+        {section === 'reads' && (<div id="library-reads" className="space-y-9 scroll-mt-20">
         {recentlyViewed.length > 0 && (
           <section>
             <div className="flex items-center gap-2 mb-3">
@@ -457,7 +457,7 @@ export default function Library() {
           {readSearch.trim() ? <div className="space-y-3"><h2 className="font-display text-xl">{searchResults.length} matching reads</h2>{searchResults.map(item => <Button key={item.id} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => navigate(`/library/${item.id}`)}><span>{item.title}<span className="mt-1 block text-xs text-muted-foreground">{item.minutes} min</span></span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}</div> : <>
 
           {!selectedCategory ? (
-            <div className="space-y-7">
+            <div className="space-y-9">
               <section aria-labelledby="start-here-heading">
                 <h2 id="start-here-heading" className="mb-3 font-display text-xl text-foreground">{t('libraryPage.startHere', 'Start here')}</h2>
                 <HorizontalScroll label={t('libraryPage.startHereReads', 'Start here reads')}>

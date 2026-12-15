@@ -447,7 +447,7 @@ export default function Circles() {
       <DesktopShell className="flex flex-col flex-1">
       <CirclesHeader />
 
-      <main className="flex-1 w-full px-4 py-8 pb-24 md:pb-8">
+      <main className="flex-1 w-full px-5 sm:px-6 py-8 pb-24 md:pb-8">
         <div className="max-w-3xl mx-auto">
           <PagePurpose>{t('circlesPage.pagePurpose')}</PagePurpose>
           <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -476,7 +476,7 @@ export default function Circles() {
           />
 
           {/* Explainer card */}
-          <Card className="mb-6 border-border/50 bg-accent/30">
+          <Card className="mb-8 border-border/50 bg-accent/30">
             <CardContent className="py-3 flex items-center gap-3">
               <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                 <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" />

@@ -1,6 +1,6 @@
 import { BrandLoader } from '@/components/BrandLoader';
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Plus, ArrowLeft } from 'lucide-react';
@@ -11,57 +11,33 @@ import { MomentReflection } from '@/components/moments/MomentReflection';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { BreathingVisual } from '@/components/BreathingVisual';
 import { toast } from '@/hooks/use-toast';
-import { holdClockWhileHidden } from '@/lib/momentPractice';
 import { noteGuestWritingNotSaved } from '@/hooks/useMomentWritingSave';
 
-type Step = 'settle' | 'offload' | 'thinking' | 'plan' | 'parked';
+type Step = 'offload' | 'thinking' | 'plan' | 'parked';
 
 const SAGE = 'hsl(var(--sage))';
 const INK = 'hsl(var(--forest))';
-const BREATH_SECONDS = 40;
 
 export default function Overwhelmed() {
   const { t, i18n } = useTranslation('moments');
   usePageMeta({
     title: t('overwhelmed.pageMeta.title').replace(/\.\s*Theralink$/, ''),
     description:
-      'Slow your breath, write down everything that is piling up, and let Theralink help you pick one small thing to start with.',
+      'Name the loudest thing, write down everything else that is piling up, and let Theralink help you pick one small thing to start with.',
   });
   const navigate = useMomentNavigate();
   const { user } = useAuth();
   const [searchParams] = useSearchParams();
 
-  const [step, setStep] = useMomentState<Step>('step', 'settle');
+  const [step, setStep] = useMomentState<Step>('step', 'offload');
   const [items, setItems] = useMomentState<string[]>('items', ['']);
   const [plan, setPlan] = useMomentState<{ pick: string; step: string; why: string } | null>('plan', null);
-  const [secondsLeft, setSecondsLeft] = useState(BREATH_SECONDS);
-  const [phase, setPhase] = useState<'in' | 'hold' | 'out'>('in');
-  // Real value is always set by the effect below before it's read; this
-  // placeholder only satisfies the ref's type.
-  const startedAt = useRef<number>(0);
   const savingRef = useRef(false);
 
   useEffect(() => {
     if (searchParams.get('reflect') === '1') setStep('parked');
   }, [searchParams]);
-
-  // Paced breathing runs immediately. No input, no decisions.
-  useEffect(() => {
-    if (step !== 'settle') return;
-    startedAt.current = Date.now();
-    const tick = window.setInterval(() => {
-      const elapsed = Math.floor((Date.now() - startedAt.current) / 1000);
-      const remaining = Math.max(0, BREATH_SECONDS - elapsed);
-      setSecondsLeft(remaining);
-      const inCycle = elapsed % 10;
-      setPhase(inCycle < 4 ? 'in' : 'out');
-      if (remaining === 0) setStep('offload');
-    }, 250);
-    const release = holdClockWhileHidden(startedAt, () => Date.now());
-    return () => { window.clearInterval(tick); release(); };
-  }, [step]);
 
   const update = (i: number, v: string) => {
     const next = [...items];
@@ -146,13 +122,12 @@ export default function Overwhelmed() {
   return (
     <MomentChrome
       hero={{
-        title: step === 'settle' ? t('overwhelmed.settleHeading')
-          : step === 'plan' ? t('overwhelmed.planHeading')
+        title: step === 'plan' ? t('overwhelmed.planHeading')
           : step === 'parked' ? t('overwhelmed.parkedHeading')
           : <>{t('overwhelmed.offloadHeadingPlain')} <em>{t('overwhelmed.offloadHeadingEmphasis')}</em>{t('overwhelmed.offloadHeadingTail')}</>,
-        kicker: t('overwhelmed.kicker', "I'm overwhelmed · 3 short steps"),
-        step: step === 'settle' ? 1 : step === 'plan' || step === 'parked' ? 3 : 2,
-        total: 3,
+        kicker: t('overwhelmed.kickerTwo', "I'm overwhelmed · 2 short steps"),
+        step: step === 'plan' || step === 'parked' ? 2 : 1,
+        total: 2,
       }}
     >
       <div className="pb-2">
@@ -175,32 +150,6 @@ export default function Overwhelmed() {
       </div>
 
       <AnimatePresence mode="wait">
-      {step === 'settle' && (
-        <SoftTransition key="settle" intent="crisis" className="flex-1 flex flex-col items-center justify-center">
-          <BreathingVisual
-            phase={phase === 'in' ? 'inhale' : phase === 'hold' ? 'hold' : 'exhale'}
-            inhaleSeconds={4}
-            exhaleSeconds={6}
-            restSize={120}
-            activeSize={200}
-          />
-          <p className="mt-8 text-[15px]" style={{ color: INK }}>
-            {phase === 'in' ? t('overwhelmed.breatheInLabel') : phase === 'hold' ? t('overwhelmed.hold') : t('overwhelmed.breatheOutLabel')}
-          </p>
-          <p className="mt-1 text-[12px]" style={{ color: 'hsl(var(--ink-soft))' }}>
-            {secondsLeft}s
-          </p>
-          <p className="mt-4 text-center text-[15px] text-muted-foreground">{t('overwhelmed.settleSubtitle')}</p>
-          <button
-            type="button"
-            onClick={() => setStep('offload')}
-            className="mt-6 text-[14px] font-semibold text-forest underline-offset-4 hover:underline"
-          >
-            {t('overwhelmed.skipAhead')}
-          </button>
-        </SoftTransition>
-      )}
-
       {step === 'offload' && (
         <SoftTransition key="offload" intent="crisis">
           <div className="space-y-2 mt-4">
@@ -328,7 +277,7 @@ export default function Overwhelmed() {
           <p className="text-[13px]" style={{ color: 'hsl(var(--ink-soft))' }}>
             {t('overwhelmed.parkedBody')}
           </p>
-          <MomentReflection momentId="overwhelmed" engaged={secondsLeft < BREATH_SECONDS || items.some((s) => !!s.trim())} theraRef={items.map((s) => s.trim()).filter(Boolean).join('\n')} />
+          <MomentReflection momentId="overwhelmed" engaged={items.some((s) => !!s.trim())} theraRef={items.map((s) => s.trim()).filter(Boolean).join('\n')} />
         </SoftTransition>
       )}
       </AnimatePresence>

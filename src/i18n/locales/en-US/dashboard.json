@@ -2993,7 +2993,9 @@
       "momentGuiltyWrite": "Guilt: repair or release",
       "momentWorstBestLikelyWrite": "Worst, best, most likely",
       "momentMessageMyExWrite": "A message I did not send",
-      "momentThinkingAboutThemWrite": "The whole picture"
+      "momentThinkingAboutThemWrite": "The whole picture",
+      "momentGriefLetter": "Missing someone: what you wrote",
+      "momentSpirallingCheck": "Spiralling: your next move"
     },
     "preview": {
       "moodBetter": "Felt a bit better afterwards",

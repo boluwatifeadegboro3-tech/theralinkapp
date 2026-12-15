@@ -113,7 +113,7 @@ export default function Toolkit() {
       <PageContainer as="main" id="main-content" size="wide" insetFromShell className="flex-1 py-6" role="main" aria-label={t('toolkitPage.mainAriaLabel')}>
         {!toolOpen && (
           <>
-            <div className="mb-5">
+            <div className="mb-8">
               <PhotoHeader
                 image={TOOLKIT_HERO}
                 title={t('toolkitPage.titlePlain', 'Toolkit')}
@@ -152,30 +152,27 @@ export default function Toolkit() {
                 );
               })}
             </div>
-            <div className="mt-5">
-
-            </div>
 
           </>
         )}
 
         {view === 'exercises' ? (
-          <section className={toolOpen ? '' : 'mt-5'} aria-labelledby="toolkit-exercises">
+          <section className={toolOpen ? '' : 'mt-8'} aria-labelledby="toolkit-exercises">
             <h2 id="toolkit-exercises" className="sr-only">{t('toolkitPage.exercisesHeading')}</h2>
             {!toolOpen && (
-              <p className="mb-4 max-w-xl text-sm leading-6 text-muted-foreground">
+              <p className="mb-6 max-w-xl text-sm leading-6 text-muted-foreground">
                 {t('toolkitPage.exercisesIntro')}
               </p>
             )}
             <AllToolsHub onActiveChange={setToolOpen} onNavChange={setHubNav} />
           </section>
         ) : view === 'sounds' ? (
-          <section className="mt-5" aria-labelledby="toolkit-sounds">
+          <section className="mt-8" aria-labelledby="toolkit-sounds">
             <h2 id="toolkit-sounds" className="sr-only">Sounds</h2>
             <SleepSounds />
           </section>
         ) : (
-          <section className="mt-5" aria-labelledby="toolkit-skills">
+          <section className="mt-8" aria-labelledby="toolkit-skills">
             <h2 id="toolkit-skills" className="sr-only">{t('toolkitPage.skillsHeading')}</h2>
             <SkillsPanel initialSearch={skillSearch} openSkillId={openSkillId} onOpened={clearOpenSkill} />
           </section>

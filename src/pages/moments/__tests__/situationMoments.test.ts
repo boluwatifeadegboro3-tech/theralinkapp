@@ -38,3 +38,18 @@ describe('Home lists situations in the order that fits the person', () => {
     expect(orderSituations([], 14)[0].id).toBe('after-argument');
   });
 });
+
+describe('Feeling Moments give practical steps, not breathing drills', () => {
+  const files = ['Anger.tsx', 'Grief.tsx', 'Anxious.tsx', 'CantSleep.tsx', 'Spiralling.tsx', 'Overthinking.tsx', 'Panicky.tsx', 'RacingHeart.tsx', 'SensoryOverload.tsx'];
+  it('has no breathing step or breathing animation', () => {
+    for (const f of files) {
+      const src = read(f);
+      expect(src, f).not.toMatch(/kind: 'breath'|BreathingVisual/);
+    }
+    expect(read('Overwhelmed.tsx')).not.toMatch(/BreathingVisual|'settle'/);
+  });
+  it('opens each one with a question about the situation', () => {
+    const firstLabel = (src: string) => /steps=\{\[\s*\{[^}]*label: '([^']+)'/.exec(src)?.[1] ?? '';
+    for (const f of files) expect(firstLabel(read(f)), f).toMatch(/\?$/);
+  });
+});

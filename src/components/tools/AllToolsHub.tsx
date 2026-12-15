@@ -436,7 +436,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
 
   // Hub overview
   return (
-    <div className="space-y-5">
+    <div className="space-y-8">
       <div>
         <p className="text-xs text-muted-foreground">{t('allToolsHub.evidenceBasedSubtitle')}</p>
       </div>
