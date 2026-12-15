@@ -21,7 +21,7 @@ const HERO = momentImageForPath('/moments/starting-again');
 
 export default function StabilitySprint() {
   const { t } = useTranslation('tools');
-  usePageMeta({ title: t('stabilitySprint.plain.title', 'Your first week'), description: t('stabilitySprint.meta.description') });
+  usePageMeta({ title: t('stabilitySprint.plain.courseTitle', 'A week to get unstuck'), description: t('stabilitySprint.meta.description') });
   const navigate = useNavigate();
   const { toast } = useToast();
   const {
@@ -87,7 +87,7 @@ export default function StabilitySprint() {
         <SmartBackButton fallback="/dashboard" label={t('stabilitySprint.back')} />
       </div>
       <div className="absolute inset-x-0 bottom-0 mx-auto max-w-xl px-5 pb-6">
-        <h1 className="font-display text-3xl leading-tight text-background">{t('stabilitySprint.plain.title', 'Your first week')}</h1>
+        <h1 className="font-display text-3xl leading-tight text-background">{t('stabilitySprint.plain.courseTitle', 'A week to get unstuck')}</h1>
         <p className="mt-1.5 text-[15px] text-background/90">{t('stabilitySprint.plain.subtitlePractical', 'One practical step a day, for what you are dealing with.')}</p>
       </div>
     </header>
