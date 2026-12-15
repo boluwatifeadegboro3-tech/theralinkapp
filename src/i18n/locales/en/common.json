@@ -537,6 +537,71 @@
       "point3Body": "Guided programmes, journaling and reflections help you build skills. If you choose, you can connect with a therapist and share what you want them to see.",
       "safety": "Theralink is not an emergency service. If you're in danger or thinking about harming yourself, open Get help now.",
       "safetyLink": "Open Get help"
+    },
+    "v2": {
+      "kicker": "App guide",
+      "title": "How Theralink works",
+      "subtitle": "Free and private. With or without a therapist.",
+      "feelHeading": "How do you feel right now?",
+      "allHeading": "Everything in the app",
+      "crisisPrompt": "In danger right now?",
+      "crisisLink": "Get help now",
+      "feelings": {
+        "anxious": "Anxious",
+        "overwhelmed": "Overwhelmed",
+        "low": "Low",
+        "lonely": "Lonely",
+        "overthinking": "Overthinking",
+        "hardOnMyself": "Hard on myself"
+      },
+      "groups": {
+        "everyDay": "Every day",
+        "hardMoments": "Hard moments",
+        "learn": "Learn and practise",
+        "people": "People and progress"
+      },
+      "items": {
+        "checkIn": {
+          "title": "Check-in",
+          "body": "Write what's on your mind. About a minute."
+        },
+        "focus": {
+          "title": "Today's focus",
+          "body": "Two or three small steps chosen for you"
+        },
+        "thera": {
+          "title": "Talk to Thera",
+          "body": "Think it through, any time"
+        },
+        "moments": {
+          "title": "Moments",
+          "body": "Short, practical steps for what you're facing"
+        },
+        "getHelp": {
+          "title": "Get help now",
+          "body": "Crisis lines for your country"
+        },
+        "library": {
+          "title": "Library and courses",
+          "body": "Short reads and step-by-step courses"
+        },
+        "toolkit": {
+          "title": "Toolkit",
+          "body": "Exercises from CBT, ACT and DBT"
+        },
+        "findTherapist": {
+          "title": "Find a therapist",
+          "body": "Verified therapists, only if you want one"
+        },
+        "circles": {
+          "title": "Peer circles",
+          "body": "Small, moderated groups"
+        },
+        "progress": {
+          "title": "Progress",
+          "body": "What's changing, and what helps"
+        }
+      }
     }
   },
   "becomeTherapistPage": {

@@ -1,353 +1,141 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { Trans, useTranslation } from 'react-i18next';
-import type { TFunction } from 'i18next';
-import { useAuth } from '@/lib/auth';
-import { BookOpen, Users, BarChart3, Heart, Brain, MessageCircle, Target, Compass, Activity, BookMarked, Shield, Zap, Search, FileText, TrendingUp, Wind } from 'lucide-react';
-import { TheralinkMark } from '@/components/TheralinkMark';
-import { SmartBackButton } from '@/components/navigation/SmartBackButton';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { DesktopShell } from '@/components/layout/DesktopShell';
-import { FeelingPathways } from '@/components/guide/FeelingPathways';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import {
+  ArrowRight, BookOpen, CircleCheck, HeartHandshake, LifeBuoy, MessageCircle, Target, TrendingUp, UserSearch, Users, Wrench,
+  type LucideIcon,
+} from 'lucide-react';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { DesktopShell } from '@/components/layout/DesktopShell';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import { momentImageForPath } from '@/lib/momentImages';
+import heroPhoto from '@/assets/auth-misty-river.webp';
 
-const getAllFeatures = (t: TFunction) => [
+/** "How do you feel right now?" tiles: each opens the matching Moment. */
+const FEELINGS: { key: string; fallback: string; to: string }[] = [
+  { key: 'anxious', fallback: 'Anxious', to: '/moments/anxious' },
+  { key: 'overwhelmed', fallback: 'Overwhelmed', to: '/moments/overwhelmed' },
+  { key: 'low', fallback: 'Low', to: '/moments/low' },
+  { key: 'lonely', fallback: 'Lonely', to: '/moments/lonely' },
+  { key: 'overthinking', fallback: 'Overthinking', to: '/moments/overthinking' },
+  { key: 'hardOnMyself', fallback: 'Hard on myself', to: '/moments/too-hard-on-yourself' },
+];
+
+type Feature = { key: string; icon: LucideIcon; to: string; title: string; body: string };
+type Group = { key: string; title: string; items: Feature[] };
+
+const GROUPS: Group[] = [
   {
-    icon: BarChart3,
-    title: t('appGuidePage.features.dailyCheckIn.title'),
-    description: t('appGuidePage.features.dailyCheckIn.description'),
-    link: '/check-in',
-    color: 'text-blue-500',
-    bg: 'bg-blue-500/10',
-    tag: 'Core',
+    key: 'everyDay', title: 'Every day', items: [
+      { key: 'checkIn', icon: CircleCheck, to: '/check-in', title: 'Check-in', body: "Write what's on your mind. About a minute." },
+      { key: 'focus', icon: Target, to: '/focus/steps', title: "Today's focus", body: 'Two or three small steps chosen for you' },
+      { key: 'thera', icon: MessageCircle, to: '/thera', title: 'Talk to Thera', body: 'Think it through, any time' },
+    ],
   },
   {
-    icon: MessageCircle,
-    title: t('appGuidePage.features.talkToThera.title'),
-    description: t('appGuidePage.features.talkToThera.description'),
-    link: '/support-chat',
-    color: 'text-pink-500',
-    bg: 'bg-pink-500/10',
-    tag: 'AI',
+    key: 'hardMoments', title: 'Hard moments', items: [
+      { key: 'moments', icon: HeartHandshake, to: '/moments', title: 'Moments', body: "Short, practical steps for what you're facing" },
+      { key: 'getHelp', icon: LifeBuoy, to: '/get-help', title: 'Get help now', body: 'Crisis lines for your country' },
+    ],
   },
   {
-    icon: Brain,
-    title: t('appGuidePage.features.skillLibrary.title'),
-    description: t('appGuidePage.features.skillLibrary.description'),
-    link: '/skill-library',
-    color: 'text-orange-500',
-    bg: 'bg-orange-500/10',
-    tag: 'Tools',
+    key: 'learn', title: 'Learn and practise', items: [
+      { key: 'library', icon: BookOpen, to: '/library', title: 'Library and courses', body: 'Short reads and step-by-step courses' },
+      { key: 'toolkit', icon: Wrench, to: '/toolkit', title: 'Toolkit', body: 'Exercises from CBT, ACT and DBT' },
+    ],
   },
   {
-    icon: BookOpen,
-    title: t('appGuidePage.features.guidedTracks.title'),
-    description: t('appGuidePage.features.guidedTracks.description'),
-    link: '/tracks',
-    color: 'text-emerald-500',
-    bg: 'bg-emerald-500/10',
-    tag: 'Core',
-  },
-  {
-    icon: Users,
-    title: t('appGuidePage.features.peerCircles.title'),
-    description: t('appGuidePage.features.peerCircles.description'),
-    link: '/circles',
-    color: 'text-purple-500',
-    bg: 'bg-purple-500/10',
-    tag: 'Community',
-  },
-  {
-    icon: Heart,
-    title: t('appGuidePage.features.emergencyCalm.title'),
-    description: t('appGuidePage.features.emergencyCalm.description'),
-    link: '/emergency-calm',
-    color: 'text-red-500',
-    bg: 'bg-red-500/10',
-    tag: 'Crisis',
-  },
-  {
-    icon: BookMarked,
-    title: t('appGuidePage.features.journal.title'),
-    description: t('appGuidePage.features.journal.description'),
-    link: '/journal',
-    color: 'text-sky-500',
-    bg: 'bg-sky-500/10',
-    tag: 'Reflect',
-  },
-  {
-    icon: TrendingUp,
-    title: t('appGuidePage.features.myProgress.title'),
-    description: t('appGuidePage.features.myProgress.description'),
-    link: '/progress',
-    color: 'text-green-500',
-    bg: 'bg-green-500/10',
-    tag: 'Insights',
-  },
-  {
-    icon: FileText,
-    title: t('appGuidePage.features.reflections.title'),
-    description: t('appGuidePage.features.reflections.description'),
-    link: '/reflections',
-    color: 'text-indigo-500',
-    bg: 'bg-indigo-500/10',
-    tag: 'Reflect',
-  },
-  {
-    icon: Search,
-    title: t('appGuidePage.features.findTherapist.title'),
-    description: t('appGuidePage.features.findTherapist.description'),
-    link: '/therapists',
-    color: 'text-teal-500',
-    bg: 'bg-teal-500/10',
-    tag: 'Professional',
-  },
-  {
-    icon: Zap,
-    title: t('appGuidePage.features.stabilitySprint.title'),
-    description: t('appGuidePage.features.stabilitySprint.description'),
-    link: '/sprint',
-    color: 'text-yellow-500',
-    bg: 'bg-yellow-500/10',
-    tag: 'Programme',
-  },
-  {
-    icon: Shield,
-    title: t('appGuidePage.features.getHelp.title'),
-    description: t('appGuidePage.features.getHelp.description'),
-    link: '/get-help',
-    color: 'text-rose-500',
-    bg: 'bg-rose-500/10',
-    tag: 'Crisis',
-  },
-  {
-    icon: Wind,
-    title: t('appGuidePage.features.breathingExercises.title'),
-    description: t('appGuidePage.features.breathingExercises.description'),
-    link: '/skill-library',
-    color: 'text-cyan-500',
-    bg: 'bg-cyan-500/10',
-    tag: 'Tools',
-  },
-  {
-    icon: Activity,
-    title: t('appGuidePage.features.moodInsights.title'),
-    description: t('appGuidePage.features.moodInsights.description'),
-    link: '/progress',
-    color: 'text-violet-500',
-    bg: 'bg-violet-500/10',
-    tag: 'AI',
+    key: 'people', title: 'People and progress', items: [
+      { key: 'findTherapist', icon: UserSearch, to: '/find-support', title: 'Find a therapist', body: 'Verified therapists, only if you want one' },
+      { key: 'circles', icon: Users, to: '/circles', title: 'Peer circles', body: 'Small, moderated groups' },
+      { key: 'progress', icon: TrendingUp, to: '/progress', title: 'Progress', body: "What's changing, and what helps" },
+    ],
   },
 ];
 
-const getGoalMapping = (t: TFunction): Record<string, { description: string; features: string[] }> => ({
-  'manage_anxiety': {
-    description: t('appGuidePage.goals.manageAnxiety'),
-    features: [t('appGuidePage.features.guidedTracks.title'), t('appGuidePage.features.skillLibrary.title'), t('appGuidePage.features.dailyCheckIn.title')],
-  },
-  'reduce_stress': {
-    description: t('appGuidePage.goals.reduceStress'),
-    features: [t('appGuidePage.features.dailyCheckIn.title'), t('appGuidePage.features.skillLibrary.title'), t('appGuidePage.features.emergencyCalm.title')],
-  },
-  'improve_mood': {
-    description: t('appGuidePage.goals.improveMood'),
-    features: [t('appGuidePage.features.dailyCheckIn.title'), t('appGuidePage.features.guidedTracks.title'), t('appGuidePage.features.talkToThera.title')],
-  },
-  'build_resilience': {
-    description: t('appGuidePage.goals.buildResilience'),
-    features: [t('appGuidePage.features.guidedTracks.title'), t('appGuidePage.features.skillLibrary.title'), t('appGuidePage.features.peerCircles.title')],
-  },
-  'better_sleep': {
-    description: t('appGuidePage.goals.betterSleep'),
-    features: [t('appGuidePage.features.skillLibrary.title'), t('appGuidePage.features.dailyCheckIn.title'), t('appGuidePage.features.emergencyCalm.title')],
-  },
-  'handle_burnout': {
-    description: t('appGuidePage.goals.handleBurnout'),
-    features: [t('appGuidePage.features.guidedTracks.title'), t('appGuidePage.features.dailyCheckIn.title'), t('appGuidePage.features.peerCircles.title')],
-  },
-  'process_emotions': {
-    description: t('appGuidePage.goals.processEmotions'),
-    features: [t('appGuidePage.features.talkToThera.title'), t('appGuidePage.features.dailyCheckIn.title'), t('appGuidePage.features.skillLibrary.title')],
-  },
-  'connect_with_others': {
-    description: t('appGuidePage.goals.connectWithOthers'),
-    features: [t('appGuidePage.features.peerCircles.title'), t('appGuidePage.features.talkToThera.title'), t('appGuidePage.features.guidedTracks.title')],
-  },
-});
-
-const tagColors: Record<string, string> = {
-  Core: 'bg-primary/10 text-primary',
-  AI: 'bg-pink-500/10 text-pink-600',
-  Tools: 'bg-orange-500/10 text-orange-600',
-  Community: 'bg-purple-500/10 text-purple-600',
-  Crisis: 'bg-red-500/10 text-red-600',
-  Reflect: 'bg-indigo-500/10 text-indigo-600',
-  Insights: 'bg-green-500/10 text-green-600',
-  Professional: 'bg-teal-500/10 text-teal-600',
-  Programme: 'bg-yellow-500/10 text-yellow-600',
-};
+const SECTION_LABEL = 'mx-1 mb-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground';
 
 export default function AppGuide() {
   const { t } = useTranslation('common');
-  const { profile } = useAuth();
-  const navigate = useNavigate();
+  const g = (key: string, fallback: string) => t(`appGuidePage.v2.${key}`, fallback);
   usePageMeta({
     title: t('appGuidePage.meta.title'),
     description: t('appGuidePage.meta.description'),
   });
 
-  const userGoals = profile?.onboarding_goals || [];
-  const allFeatures = getAllFeatures(t);
-  const goalMapping = getGoalMapping(t);
-  const tagLabels: Record<string, string> = {
-    Core: t('appGuidePage.tags.core'),
-    AI: t('appGuidePage.tags.ai'),
-    Tools: t('appGuidePage.tags.tools'),
-    Community: t('appGuidePage.tags.community'),
-    Crisis: t('appGuidePage.tags.crisis'),
-    Reflect: t('appGuidePage.tags.reflect'),
-    Insights: t('appGuidePage.tags.insights'),
-    Professional: t('appGuidePage.tags.professional'),
-    Programme: t('appGuidePage.tags.programme'),
-  };
-
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <DesktopShell className="flex flex-col flex-1">
-      <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-10">
-        <div className="container mx-auto px-4 py-3 flex items-center gap-3">
-          <SmartBackButton label="" size="icon" ariaLabel="Back" iconClassName="h-5 w-5" />
+        <main className="flex-1 pb-10">
+          <PhotoHeader
+            image={heroPhoto}
+            kicker={g('kicker', 'App guide')}
+            title={g('title', 'How Theralink works')}
+            subtitle={g('subtitle', 'Free and private. With or without a therapist.')}
+            back={{ fallback: '/dashboard', label: t('nav.back', 'Back') }}
+          />
 
-          <div>
-            <h1 className="text-lg font-semibold text-foreground">{t('appGuidePage.title')}</h1>
-            <p className="text-xs text-muted-foreground">{t('appGuidePage.subtitle')}</p>
-          </div>
-        </div>
-      </header>
+          <div className="mx-auto max-w-3xl px-5 pt-6">
+            <section aria-labelledby="guide-feel-heading">
+              <h2 id="guide-feel-heading" className={SECTION_LABEL}>{g('feelHeading', 'How do you feel right now?')}</h2>
+              <ul className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+                {FEELINGS.map((f) => (
+                  <li key={f.key}>
+                    <Link
+                      to={f.to}
+                      className="relative block h-24 overflow-hidden rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-28"
+                    >
+                      <img src={momentImageForPath(f.to)} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                      <span className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-forest/85" aria-hidden="true" />
+                      <span className="absolute inset-x-2.5 bottom-2 text-sm font-semibold leading-tight text-primary-foreground">
+                        {g(`feelings.${f.key}`, f.fallback)}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
 
-      <main className="flex-1 container mx-auto px-4 py-6 space-y-10">
-
-        {/* Introduction */}
-        <section aria-labelledby="guide-intro-heading" className="max-w-3xl">
-          <h2 id="guide-intro-heading" className="text-xl font-semibold text-foreground mb-3">
-            {t('appGuidePage.intro.heading')}
-          </h2>
-          <p className="text-sm leading-relaxed text-muted-foreground">{t('appGuidePage.intro.body')}</p>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-3">
-            {[1, 2, 3].map((n) => (
-              <li key={n} className="rounded-xl border border-border bg-card p-4">
-                <h3 className="text-sm font-semibold text-foreground mb-1">{t(`appGuidePage.intro.point${n}Title`)}</h3>
-                <p className="text-xs leading-relaxed text-muted-foreground">{t(`appGuidePage.intro.point${n}Body`)}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-            {t('appGuidePage.intro.safety')}{' '}
-            <Link to="/get-help" className="font-medium text-primary underline underline-offset-2 hover:no-underline">
-              {t('appGuidePage.intro.safetyLink')}
-            </Link>
-          </p>
-        </section>
-
-        {/* All Features Grid */}
-        <section>
-          <div className="flex items-center gap-2 mb-5">
-            <TheralinkMark className="h-5 w-5 text-primary" />
-            <h2 className="text-xl font-semibold text-foreground">{t('appGuidePage.everythingAvailable')}</h2>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {allFeatures.map((feature) => (
-              <Card
-                key={feature.title}
-                className="cursor-pointer hover:bg-accent/50 hover:shadow-lift transition-all border border-border group"
-                onClick={() => navigate(feature.link)}
-              >
-                <CardContent className="py-4 px-4">
-                  <div className="flex items-start gap-3">
-                    <div className={`shrink-0 w-9 h-9 rounded-xl ${feature.bg} flex items-center justify-center`}>
-                      <feature.icon className={`h-4.5 w-4.5 ${feature.color}`} />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-0.5">
-                        <h3 className="font-semibold text-foreground text-sm group-hover:text-primary transition-colors">
-                          {feature.title}
-                        </h3>
-                        <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full ${tagColors[feature.tag] || 'bg-muted text-muted-foreground'}`}>
-                          {tagLabels[feature.tag] || feature.tag}
-                        </span>
-                      </div>
-                      <p className="text-xs text-muted-foreground leading-relaxed">{feature.description}</p>
-                    </div>
+            <section aria-labelledby="guide-all-heading" className="mt-8">
+              <h2 id="guide-all-heading" className={SECTION_LABEL}>{g('allHeading', 'Everything in the app')}</h2>
+              <div className="grid gap-x-4 md:grid-cols-2">
+                {GROUPS.map((group) => (
+                  <div key={group.key} className="mt-3">
+                    <h3 className="mx-1 mb-1.5 font-sans text-sm font-semibold text-forest">{g(`groups.${group.key}`, group.title)}</h3>
+                    <ul className="overflow-hidden rounded-3xl border border-border bg-card divide-y divide-border/70">
+                      {group.items.map((item) => (
+                        <li key={item.key}>
+                          <Link
+                            to={item.to}
+                            className="flex items-center gap-3.5 p-4 transition-colors hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                          >
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest/10" aria-hidden="true">
+                              <item.icon className="h-5 w-5 text-forest" />
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block font-semibold text-foreground">{g(`items.${item.key}.title`, item.title)}</span>
+                              <span className="block text-sm text-muted-foreground">{g(`items.${item.key}.body`, item.body)}</span>
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                </CardContent>
-              </Card>
-            ))}
+                ))}
+              </div>
+            </section>
+
+            <Link
+              to="/get-help"
+              className="mt-7 flex items-center gap-3 rounded-2xl border border-border bg-card p-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span className="text-foreground">{g('crisisPrompt', 'In danger right now?')}</span>
+              <span className="ml-auto inline-flex items-center gap-1 font-semibold text-forest">
+                {g('crisisLink', 'Get help now')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </Link>
           </div>
-        </section>
-
-        {/* Feeling-based Pathways */}
-        <section>
-          <div className="flex items-center gap-2 mb-2">
-            <Compass className="h-5 w-5 text-primary" />
-            <h2 className="text-xl font-semibold text-foreground">{t('appGuidePage.notSureWhereToStart')}</h2>
-          </div>
-          <p className="text-sm text-muted-foreground mb-4">{t('appGuidePage.goByHowYouFeel')}</p>
-          <FeelingPathways />
-        </section>
-
-        {/* Your Goals */}
-        {userGoals.length > 0 && (
-          <section>
-            <div className="flex items-center gap-2 mb-4">
-              <Target className="h-5 w-5 text-primary" />
-              <h2 className="text-xl font-semibold text-foreground">{t('appGuidePage.tailoredForGoals')}</h2>
-            </div>
-            <div className="space-y-3">
-              {userGoals.map((goal) => {
-                const info = goalMapping[goal];
-                if (!info) return null;
-                return (
-                  <Card key={goal}>
-                    <CardContent className="py-4">
-                      <h3 className="font-medium text-foreground capitalize mb-1">
-                        {goal.replace(/_/g, ' ')}
-                      </h3>
-                      <p className="text-sm text-muted-foreground mb-3">{info.description}</p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {info.features.map((f) => (
-                          <Badge key={f} variant="secondary" className="text-xs">
-                            {f}
-                          </Badge>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </div>
-          </section>
-        )}
-
-        {/* Tips */}
-        <section>
-          <Card className="bg-primary/5 border-primary/20">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-base flex items-center gap-2">
-                <Heart className="h-4 w-4 text-primary" />
-                {t('appGuidePage.tipsTitle')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2 text-sm text-muted-foreground">
-              <p>• <Trans t={t} i18nKey="appGuidePage.tips.consistency" components={{ strong: <strong /> }} /></p>
-              <p>• <Trans t={t} i18nKey="appGuidePage.tips.startSmall" components={{ strong: <strong /> }} /></p>
-              <p>• <Trans t={t} i18nKey="appGuidePage.tips.beHonest" components={{ strong: <strong /> }} /></p>
-              <p>• <Trans t={t} i18nKey="appGuidePage.tips.askForHelp" components={{ strong: <strong /> }} /></p>
-            </CardContent>
-          </Card>
-        </section>
-      </main>
+        </main>
       </DesktopShell>
 
       <MobileBottomNav />
