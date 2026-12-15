@@ -6,6 +6,7 @@ import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { ListenToGuide } from '@/components/library/ListenToGuide';
 import { MomentReflection } from '@/components/moments/MomentReflection';
+import { WhatYouGetBack, type GetBackResponse } from '@/components/moments/WhatYouGetBack';
 import { BreathingVisual } from '@/components/BreathingVisual';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -88,7 +89,8 @@ export function GuidedStepsMoment({
   const [answers, setAnswers] = useMomentState<Record<string, string>>('answers', {});
   const [engagedSteps, setEngagedSteps] = useMomentState<number[]>('engaged', []);
   const [done, setDone] = useMomentState('done', false);
-  const [writingResponse, setWritingResponse] = useState<{ reflection: string; next_step?: { label: string; route: string }; severity?: number } | null>(null);
+  const [writingResponse, setWritingResponse] = useState<GetBackResponse | null>(null);
+  const [awaitingResponse, setAwaitingResponse] = useState(false);
   const [breathIn, setBreathIn] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState(false);
@@ -136,9 +138,11 @@ export function GuidedStepsMoment({
         const entryId = result.data?.[0]?.id;
         // Respond to what they actually wrote; safety wording is decided on the server.
         if (entryId) {
+          setAwaitingResponse(true);
           void supabase.functions.invoke('tool-entry-next-step', { body: { entry_id: entryId } })
-            .then(({ data }) => { if (data && typeof data.reflection === 'string') setWritingResponse(data); })
-            .catch(() => { /* the Moment still finishes without a reply */ });
+            .then(({ data }) => { if (data && typeof data.reflection === 'string') setWritingResponse(data as GetBackResponse); })
+            .catch(() => { /* the Moment still finishes without a reply */ })
+            .finally(() => setAwaitingResponse(false));
         }
       } catch {
         setSaveError(true);
@@ -353,16 +357,7 @@ export function GuidedStepsMoment({
         ) : (
           <SoftTransition key="done" intent="crisis" className="flex flex-1 flex-col items-center justify-center pt-8 text-center">
             <p className="font-display text-[22px] italic text-forest">{engagedSteps.length ? doneText : t('newMoments.paused', 'You can stop here. No need to force an exercise.')}</p>
-            {writingResponse && (
-              <div role="status" className={`mt-5 w-full max-w-md rounded-2xl border p-4 text-left ${writingResponse.severity && writingResponse.severity >= 4 ? 'border-destructive/40 bg-destructive/5' : 'border-card-border bg-card'}`}>
-                <p className="text-[15px] leading-6 text-foreground">{writingResponse.reflection}</p>
-                {writingResponse.next_step && isValidAppRoute(writingResponse.next_step.route) && (
-                  <Link to={writingResponse.next_step.route} className={`mt-2 inline-block text-sm font-medium underline underline-offset-2 ${writingResponse.severity && writingResponse.severity >= 4 ? 'text-destructive' : 'text-forest'}`}>
-                    {writingResponse.next_step.label}
-                  </Link>
-                )}
-              </div>
-            )}
+            <WhatYouGetBack response={writingResponse} loading={awaitingResponse} toolType={toolType} />
             <MomentReflection
               momentId={momentId}
               theraRef={theraRef || undefined}

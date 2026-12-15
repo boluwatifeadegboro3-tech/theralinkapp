@@ -1,103 +1,25 @@
-import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
-import { useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { useTranslation } from 'react-i18next';
-import { AnimatePresence } from 'framer-motion';
-import { SoftTransition } from '@/components/transitions/SoftTransition';
-import { MomentChrome } from '@/components/moments/MomentChrome';
-import { MomentReflection } from '@/components/moments/MomentReflection';
+import { Compass, Eye, Hand, Ear, Coffee, ArrowRight } from 'lucide-react';
+import { GuidedStepsMoment } from '@/components/moments/GuidedStepsMoment';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { saveToolEntry } from '@/lib/toolEntry';
-import { useAuth } from '@/lib/auth';
-import { triggerIntelligenceUpdate } from '@/lib/intelligence';
-import { saveActiveActivity, resumeStepFor, clearActiveActivity } from '@/lib/activeActivity';
 
+/** 5-4-3-2-1 grounding, opened with what you are coming back from and closed with a next action. */
 export default function Ground() {
-  usePageMeta({
-    title: 'Come back to your body',
-    description:
-      'The 5-4-3-2-1 grounding exercise: name what you can see, touch, hear, smell and taste to bring yourself back to the present.',
-  });
-  const { t } = useTranslation('moments');
-  const navigate = useMomentNavigate();
-  const { user } = useAuth();
-  const [active, setActive] = useMomentState('active', () => resumeStepFor('ground'));
-  const done = active >= 5;
-
-  // Remember the step so leaving mid-way never means starting over.
-  useEffect(() => {
-    if (done) clearActiveActivity('ground');
-    else if (active > 0) saveActiveActivity({ id: 'ground', title: '5-4-3-2-1 Grounding', route: '/moments/ground', step: active, total: 5 });
-  }, [active, done]);
-
-  const SENSES = [
-    { n: 5, name: t('ground.sense5Name'), hint: t('ground.sense5Hint') },
-    { n: 4, name: t('ground.sense4Name'), hint: t('ground.sense4Hint') },
-    { n: 3, name: t('ground.sense3Name'), hint: t('ground.sense3Hint') },
-    { n: 2, name: t('ground.sense2Name'), hint: t('ground.sense2Hint') },
-    { n: 1, name: t('ground.sense1Name'), hint: t('ground.sense1Hint') },
-  ];
-
-  // Mark the journey "skill" step as done as soon as the user finishes the
-  // 5-4-3-2-1 sequence — independent of the optional reflection.
-  useEffect(() => {
-    if (!done) return;
-    try { localStorage.setItem('theralink_journey_skill_done', 'true'); } catch {}
-    if (user?.id) {
-      saveToolEntry({
-        userId: user.id,
-        toolType: 'moment_ground_complete',
-        entryData: { source: 'ground_sequence_complete' },
-      }).then(() => triggerIntelligenceUpdate(), () => {});
-    }
-  }, [done, user?.id]);
-
+  usePageMeta({ title: 'Grounding', description: 'Come back to the present with your five senses, then choose one thing to do next.' });
   return (
-    <MomentChrome
-      hero={done ? undefined : {
-        title: <>{t('ground.headingPlain')} <em>{t('ground.headingEmphasis')}</em></>,
-        kicker: t('ground.kicker', 'Grounding · 5 senses'),
-        step: Math.min(active + 1, SENSES.length),
-        total: SENSES.length,
-      }}
-    >
-      <AnimatePresence mode="wait">
-      {!done ? (
-        <SoftTransition key="active" intent="crisis" className="space-y-2.5 mt-1">
-          <ol className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground" aria-label={t('ground.countdown')}>
-            {SENSES.map((sense, index) => <li key={sense.n} aria-current={index === active ? 'step' : undefined} className={index === active ? 'font-semibold text-primary' : index < active ? 'line-through' : ''}>{sense.n} · {sense.name}</li>)}
-          </ol>
-          {SENSES[active] && <div className="mt-6 border-y border-border py-8 text-left">
-            <div className="grid grid-cols-[auto_1fr] items-start gap-5">
-              <span className="font-display text-5xl text-primary">{SENSES[active].n}</span>
-              <div className="min-w-0">
-                <h2 className="font-display text-xl text-foreground">{SENSES[active].name}</h2>
-                <p className="mt-3 text-base leading-relaxed text-muted-foreground">{SENSES[active].hint}</p>
-              </div>
-            </div>
-            <Button onClick={() => setActive(active + 1)} className="mt-6 w-full sm:w-auto">{t('ground.tapWhenReady')}</Button>
-          </div>}
-        </SoftTransition>
-      ) : (
-        <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col items-center justify-center text-center">
-          <p
-            className="text-[22px] italic mb-2"
-            style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest))' }}
-          >
-            {t('ground.done')}
-          </p>
-          <MomentReflection
-            momentId="ground"
-            textColor="hsl(var(--muted-foreground))"
-            pillBg="hsl(var(--card))"
-            pillBorder="hsl(var(--border))"
-            pillText="hsl(var(--forest))"
-            accentColor="hsl(var(--forest))"
-          />
-        </SoftTransition>
-      )}
-      </AnimatePresence>
-
-    </MomentChrome>
+    <GuidedStepsMoment
+      momentId="ground" route="/moments/ground" resumeTitle="Grounding" toolType="moment_ground_complete"
+      headingPlain="Come back to" headingEmphasis="now"
+      subtitle="Use your senses to get back to the present."
+      howItWorks="Name things you can see, touch, hear, smell and taste, then choose your next step."
+      steps={[
+        { icon: Compass, label: 'What are you coming back from?', body: 'Pick the closest.', kind: 'choice', field: 'from', options: ['Panic', 'A memory', 'An argument', 'Spinning thoughts'] },
+        { icon: Eye, label: 'Five things you can see', body: 'Name them out loud if you can.' },
+        { icon: Hand, label: 'Four things you can touch', body: 'Feel each one: texture, temperature, weight.' },
+        { icon: Ear, label: 'Three things you can hear', body: 'Near sounds first, then far ones.' },
+        { icon: Coffee, label: 'Two things you can smell, one you can taste', body: 'Or remember a smell. A sip of water works.' },
+        { icon: ArrowRight, label: 'What is one thing you will do next?', body: 'Something small and concrete for the next ten minutes.', kind: 'write', field: 'next_action', placeholder: 'Next, I will…' },
+      ]}
+      finishLabel="Finish" doneText="You are back in the present."
+    />
   );
 }

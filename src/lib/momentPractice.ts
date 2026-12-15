@@ -56,6 +56,7 @@ const WRITING_IDS: Record<string, string> = {
   overthinking_rest: 'overthinking-exhaustion', control_circle: 'control-everything', ask_for_help_words: 'asking-for-help',
   life_figured_out_values: 'life-figured-out', faraway_anchors: 'faraway', grief_letter: 'grief', spiralling_check: 'spiralling',
   heartbreak_kind_thing: 'heartbreak', ex_unsent_message: 'message-my-ex', ex_whole_picture: 'thinking-about-them', jealous_wish: 'jealous', homesick_connection: 'homesick', exam_nerves_focus: 'exam-nerves', after_argument_step: 'after-argument',
+  lonely_letter: 'lonely', numb_write: 'numb',
 };
 const MOMENT_IDS = ['spiralling', 'overwhelmed', 'ground', 'faraway', 'anger', 'grief', 'cant_sleep', 'numb', 'anxious', 'overthinking', 'low', 'lonely', 'panicky', 'racing_heart', 'restless', 'self_doubt', 'sensory_overload', ...Object.keys(FOLLOW_UPS)];
 
