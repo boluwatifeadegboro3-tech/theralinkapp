@@ -1,4 +1,4 @@
-import { Hand, Heart, PenLine, Sun, ListChecks, Scale, Sprout, ArrowUp, Gauge, Waves } from 'lucide-react';
+import { Hand, Heart, PenLine, Sun, ListChecks, Scale, Sprout, Waves, Camera, Wrench } from 'lucide-react';
 import { GuidedStepsMoment } from '@/components/moments/GuidedStepsMoment';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -13,12 +13,12 @@ export function AshamedMoment() {
       toolType="ashamed_kind_words"
       headingPlain="When shame"
       headingEmphasis="feels hot"
-      subtitle="Shame makes you want to hide. These steps help the rush pass so you can see the moment more fairly."
-      howItWorks="Shame is a body alarm as much as a thought. Gentle breathing or noticing the room may help make space for a fairer view. You do not have to force touch, posture, or kindness."
+      subtitle="Shame makes you want to hide. These steps help you see the moment fairly and decide what, if anything, to do."
+      howItWorks="Shame blurs what you did with who you are. Writing down only the facts, then deciding whether anything needs putting right, makes room for a fairer view."
       steps={[
-        { icon: Gauge, label: 'Slow the rush', body: 'In for four, out for six. Drop your shoulders as you breathe out. Stop if you feel dizzy.', kind: 'breath', durationSeconds: 50 },
-        { icon: ArrowUp, label: 'Lift your head', body: 'Gently lift your gaze and soften your shoulders. Or hold something familiar.' },
+        { icon: Camera, label: 'Just the facts', body: 'In one sentence, what happened? Only what a camera would have seen, without the judgement.' },
         { icon: Scale, label: 'Separate act from self', body: 'Say quietly: "I did something I feel bad about. That does not make me a bad person."' },
+        { icon: Wrench, label: 'Put it right, or let it go', body: 'If someone was hurt, choose one thing you can do: an apology, a message, a fix. If no one was, this is something you can let go of.' },
         { icon: PenLine, label: 'Kind words', body: 'What would you say to a friend who felt this way?', kind: 'write', field: 'kind_words', placeholder: 'I would tell them…' },
       ]}
       finishLabel="I feel a little softer"
