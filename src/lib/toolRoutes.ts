@@ -51,6 +51,7 @@ const MAP: Record<string, ToolRouteEntry> = {
   anxious_write: { itemKey: 'momentAnxiousWrite', route: '/moments/anxious', category: 'moments', isTool: true },
   cant_sleep_write: { itemKey: 'momentCantSleepWrite', route: '/moments/cant-sleep', category: 'moments', isTool: true },
   numb_write: { itemKey: 'momentNumbWrite', route: '/moments/numb', category: 'moments', isTool: true },
+  lonely_letter: { itemKey: 'momentLonelyLetter', route: '/moments/lonely', category: 'moments', isTool: true },
   restless_next_step: { itemKey: 'momentRestlessWrite', route: '/moments/restless', category: 'moments', isTool: true },
   ashamed_kind_words: { itemKey: 'momentAshamedWrite', route: '/moments/ashamed', category: 'moments', isTool: true },
   tearful_name_it: { itemKey: 'momentTearfulWrite', route: '/moments/tearful', category: 'moments', isTool: true },
@@ -154,7 +155,9 @@ export function toolEntryPreview(t: TFunction, toolType: string | null | undefin
           ? t('dashboard:savedWork.preview.chosenFor', { need: d.need.trim() })
           : t('dashboard:savedWork.preview.savedToTryLater');
     case 'moment_ground_complete':
-      return t('dashboard:savedWork.preview.completedGrounding');
+      return typeof d.next_action === 'string' && d.next_action.trim()
+        ? d.next_action.trim()
+        : t('dashboard:savedWork.preview.completedGrounding');
     case 'behavioral_activation':
       return d.activity ? `${d.activity}${d.completed ? ' · done' : ''}` : t('dashboard:savedWork.preview.activityLogged');
     case 'micro_goals': {

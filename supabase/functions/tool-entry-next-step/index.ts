@@ -1,6 +1,8 @@
 // tool-entry-next-step
-// Takes a just-saved therapeutic tool entry and returns a short reflection plus
-// one concrete next step. High-risk disclosures short-circuit the model and
+// Takes a just-saved therapeutic tool entry and returns what the person gets
+// back from their writing: what stands out, one helpful idea, something ready
+// to use (a message, a calm sentence, a first step), a step for this week and
+// one next step in the app. High-risk disclosures short-circuit the model and
 // return a fixed, trauma-informed safety response.
 
 import { THERA_CORE } from "../_shared/thera-persona.ts";
@@ -45,6 +47,22 @@ function flatten(entry: unknown, depth = 0): string {
   }
   return "";
 }
+
+// What the "ready to use" part should be for each kind of writing, so the
+// person gets something practical back from what they wrote.
+const READY_HINTS: Record<string, string> = {
+  lonely_letter: 'a short, warm message (1-2 sentences) they could send to the person they named. If no person is named, a message to "someone you miss". label: "A message, ready to send"',
+  anger_vent: 'one calm sentence they could say, starting with "I", built from what they vented. label: "A calm way to say it"',
+  overthinking_reset: 'one decision and its first step, from what they wrote. label: "Your decision and first step"',
+  spiralling_check: 'one grounded sentence that answers the worst-case thought with what is actually known. label: "What you actually know"',
+  grief_letter: 'one way to keep the bond, taken from what they wrote (a ritual, a habit, a place). label: "A way to keep the bond"',
+  moment_low: 'the single smallest next step for tonight, from what they wrote. label: "Your smallest next step"',
+  numb_write: 'one small action linked to what they still care about. label: "One small thing to do"',
+  faraway_anchors: 'one short sentence they can repeat that names where they are and that they are here now. label: "A sentence to come back to"',
+  moment_ground_complete: 'one short plan for the next ten minutes, from what they wrote. label: "Your next ten minutes"',
+  anxious_write: 'one action for the worry, or a set worry time, from what they wrote. label: "What to do with the worry"',
+  cant_sleep_write: 'a short list (max 3 items) of what they wrote, parked for the morning. label: "Parked for the morning"',
+};
 
 const ROUTES = [
   "/journal/new", "/tools", "/check-in", "/thera", "/progress", "/get-help",
@@ -110,7 +128,10 @@ Deno.serve(async (req) => {
     }
 
     const key = Deno.env.get("LOVABLE_API_KEY");
-    const fallback = {
+    const fallback: {
+      reflection: string; next_step: { label: string; route: string }; severity: number;
+      stands_out?: string; worth_knowing?: string; ready?: { label: string; text: string } | null; this_week?: string;
+    } = {
       reflection: "Saved. Noticing this clearly is real work, even when it feels small.",
       next_step: { label: "Write a little more in your journal", route: "/journal/new" },
       severity: 1,
@@ -140,16 +161,20 @@ Deno.serve(async (req) => {
       .maybeSingle();
     const tonePrompt = buildTonePrompt(toneProfile);
 
+    const readyHint = READY_HINTS[entry.tool_type] ??
+      'one short, practical thing they can use or keep, built from what they wrote. label: "Something to keep"';
     const system = `${THERA_CORE}
 
-Right now you are suggesting a next step after an exercise they just finished.
+Right now you are responding after an exercise they just finished, so they get something useful back from what they wrote.
 The user just saved an entry in the "${entry.tool_type}" exercise. Respond with ONLY JSON:
-{"reflection": string, "next_step": {"label": string, "route": string}}
+{"stands_out": string, "worth_knowing": string, "ready": {"label": string, "text": string}, "this_week": string, "next_step": {"label": string, "route": string}}
 Rules:
-- reflection: 1-2 short sentences responding to the specific words they wrote (for a Moment, acknowledge what they named and offer one gentle, relevant thought). Warm, specific, no jargon, no praise inflation, never diagnose.
-- next_step: one concrete thing to do next, tied to what they wrote. label is under 60 characters and starts with a verb.
-- route MUST be one of: ${ROUTES.join(", ")}.
-- Simple English. No emojis.${tonePrompt}`;
+- stands_out: 1-2 short sentences on what their writing shows, using their own words where possible. Specific, not generic. Never diagnose.
+- worth_knowing: 1-2 short sentences with one helpful, true idea about the pattern in what they wrote (for example a common thinking trap, or why a feeling makes sense). No jargon.
+- ready: ${readyHint}. text under 240 characters. label under 40 characters.
+- this_week: one practical thing to carry on with this week, under 160 characters, starting with a verb.
+- next_step: one concrete thing to do next in the app. label is under 60 characters and starts with a verb. route MUST be one of: ${ROUTES.join(", ")}.
+- Warm and plain. No praise inflation, no breathing exercises as the answer. Simple English. No emojis.${tonePrompt}`;
 
     let result = fallback;
     try {
@@ -176,12 +201,21 @@ Rules:
         const parsed = JSON.parse(data?.choices?.[0]?.message?.content ?? "{}");
         const label = String(parsed?.next_step?.label ?? "").slice(0, 80);
         const route = ROUTES.includes(parsed?.next_step?.route) ? parsed.next_step.route : "/journal/new";
-        if (typeof parsed?.reflection === "string" && label) {
+        const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+        const standsOut = str(parsed?.stands_out ?? parsed?.reflection, 400);
+        if (standsOut && label) {
+          const readyText = str(parsed?.ready?.text, 300);
+          const readyLabel = str(parsed?.ready?.label, 60);
           result = {
-            reflection: parsed.reflection.slice(0, 400),
+            // "reflection" stays for older app versions that only read it.
+            reflection: standsOut,
+            stands_out: standsOut,
+            worth_knowing: str(parsed?.worth_knowing, 400),
+            ready: readyText && readyLabel ? { label: readyLabel, text: readyText } : null,
+            this_week: str(parsed?.this_week, 200),
             next_step: { label, route },
             severity: 1,
-          };
+          } as typeof result;
         }
       }
     } catch (e) {

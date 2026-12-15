@@ -1,137 +1,23 @@
-import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
-import { useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import { Eye, Hand, Music } from 'lucide-react';
-import { AnimatePresence } from 'framer-motion';
-import { SoftTransition } from '@/components/transitions/SoftTransition';
-import { MomentChrome } from '@/components/moments/MomentChrome';
-import { MomentReflection } from '@/components/moments/MomentReflection';
+import { Clock, Snowflake, Heart, Footprints } from 'lucide-react';
+import { GuidedStepsMoment } from '@/components/moments/GuidedStepsMoment';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useMomentWritingSave } from '@/hooks/useMomentWritingSave';
 
-const INK = '#2f2b26';
-const SOFT = 'rgba(47,43,38,0.6)';
-
-/** 02 · I feel numb — muted warm grey. Staying with it, not breaking through it. */
+/** Numbness eases with strong sensation and small contact with what still matters. */
 export default function Numb() {
-  usePageMeta({
-    title: 'Feeling numb',
-    description:
-      'A gentle Moment for feeling numb: notice one thing you can see and one thing you can touch, and stay with what is here without forcing more.',
-  });
-  const { t } = useTranslation('moments');
-  useMomentNavigate();
-  const { save, saving } = useMomentWritingSave('numb_write');
-  const [searchParams] = useSearchParams();
-  const [seen, setSeen] = useMomentState<number[]>('seen', []);
-  const [note, setNote] = useMomentState('note', '');
-  const [engaged, setEngaged] = useMomentState('engaged', false);
-  const [done, setDone] = useMomentState('done', false);
-
-  // Previously discarded the instant the person left this screen — never
-  // saved, never visible again, same gap already fixed for Overthinking's
-  // own "write it down" step.
-  const persistNote = (text: string) => save({ thought: text });
-
-  useEffect(() => {
-    if (searchParams.get('reflect') === '1') setDone(true);
-  }, [searchParams]);
-
-  const PROMPTS = [
-    { icon: Eye, label: t('numb.promptSee'), body: t('numb.promptSeeBody') },
-    { icon: Hand, label: t('numb.promptTouch'), body: t('numb.promptTouchBody') },
-    { icon: Music, label: t('numb.promptHear'), body: t('numb.promptHearBody') },
-  ];
-
-  const toggle = (i: number) =>
-    setSeen((prev) => (prev.includes(i) ? prev.filter((x) => x !== i) : [...prev, i]));
-
+  usePageMeta({ title: 'Feeling numb', description: 'For numb moments: wake up your senses, name one thing you still care about, and do one small thing linked to it.' });
   return (
-    <MomentChrome
-      hero={done ? undefined : {
-        title: <>{t('numb.headingPlain')} <em>{t('numb.headingEmphasis')}</em></>,
-        kicker: t('numb.kicker', 'Feeling numb · 4 short steps'),
-        step: Math.min(seen.length, PROMPTS.length) + 1,
-        total: PROMPTS.length + 1,
-      }}
-    >
-      <AnimatePresence mode="wait">
-      {!done ? (
-        <SoftTransition key="active" intent="crisis" className="pt-2">
-          <AnimatePresence mode="wait">
-          {seen.length < PROMPTS.length && (() => {
-            const p = PROMPTS[seen.length];
-            const Icon = p.icon;
-            return (
-              <SoftTransition key={`prompt-${seen.length}`} intent="crisis">
-                <div className="flex items-start gap-3 rounded-2xl px-4 py-3.5" style={{ background: 'rgba(255,255,255,0.35)', border: '1px solid rgba(47,43,38,0.12)', color: INK }}>
-                  <Icon className="h-4 w-4 mt-0.5 shrink-0" strokeWidth={1.5} />
-                  <span>
-                    <span className="block text-[14px]">{p.label}</span>
-                    <span className="block text-[12.5px]" style={{ color: SOFT }}>{p.body}</span>
-                  </span>
-                </div>
-                <div className="flex flex-col items-center gap-3 mt-5">
-                  <button type="button" onClick={() => { setEngaged(true); toggle(seen.length); }} className="w-full max-w-xs px-5 py-3 rounded-full text-[13.5px]" style={{ background: 'rgba(47,43,38,0.08)', border: '1px solid rgba(47,43,38,0.18)', color: INK }}>
-                    {t('numb.doneNext', 'Done, next')}
-                  </button>
-                  <button type="button" onClick={() => toggle(seen.length)} className="text-[12.5px] underline-offset-4 hover:underline" style={{ color: SOFT }}>
-                    {t('numb.skipStep', 'Skip this step')}
-                  </button>
-                </div>
-              </SoftTransition>
-            );
-          })()}
-
-          {seen.length >= PROMPTS.length && (
-          <SoftTransition key="note" intent="crisis">
-          <div className="mt-7">
-            <label className="text-[13px]" style={{ color: INK }}>
-              {t('numb.noteLabel')}
-            </label>
-            <textarea
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              rows={3}
-              placeholder={t('numb.notePlaceholder')}
-              className="mt-2 w-full rounded-2xl p-3.5 text-[14px] bg-transparent outline-none resize-none"
-              style={{ border: '1px solid rgba(47,43,38,0.16)', color: INK }}
-            />
-          </div>
-
-          <div className="flex flex-col items-center gap-3 mt-6">
-            <button
-              type="button"
-              disabled={saving} onClick={async () => { if (await persistNote(note)) setDone(true); }}
-              className="w-full max-w-xs px-5 py-3 rounded-full text-[13.5px]"
-              style={{ background: 'rgba(47,43,38,0.08)', border: '1px solid rgba(47,43,38,0.18)', color: INK }}
-            >
-              {t('numb.thatsEnough')}
-            </button>
-          </div>
-          </SoftTransition>
-          )}
-          </AnimatePresence>
-        </SoftTransition>
-      ) : (
-        <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
-          <p className="text-[22px] italic" style={{ fontFamily: "var(--font-display)", color: INK }}>
-            {t('numb.done')}
-          </p>
-          <MomentReflection
-            settleFirst
-            momentId="numb"
-            engaged={engaged || !!note.trim()}
-            theraRef={note}
-            pillBg="rgba(255,255,255,0.5)"
-            pillBorder="rgba(47,43,38,0.14)"
-            pillText={INK}
-            accentColor="hsl(var(--forest))"
-          />
-        </SoftTransition>
-      )}
-      </AnimatePresence>
-    </MomentChrome>
+    <GuidedStepsMoment
+      momentId="numb" route="/moments/numb" resumeTitle="Feeling numb" toolType="numb_write"
+      headingPlain="Feeling" headingEmphasis="numb"
+      subtitle="You do not have to force a feeling."
+      howItWorks="A strong sensation and a small act linked to what you care about can help you reconnect."
+      steps={[
+        { icon: Clock, label: 'When did the numbness start?', body: 'Pick the closest.', kind: 'choice', field: 'started', options: ['After something hard', 'Slowly, over weeks', 'Today, out of nowhere', 'Not sure'] },
+        { icon: Snowflake, label: 'Wake up your senses', body: 'Pick one for thirty seconds: hold something cold, taste something strong like mint or lemon, or stamp your feet and shake out your hands.', durationSeconds: 30 },
+        { icon: Heart, label: 'One thing you still care about, even a little?', body: 'A person, a pet, a show, a place. It does not need to feel strong.', kind: 'write', field: 'care', placeholder: 'I still care about…' },
+        { icon: Footprints, label: 'One small thing linked to it, in the next ten minutes', body: 'Send a photo, step outside, put the song on. Write what you will do.', kind: 'write', field: 'small_act', placeholder: 'In the next ten minutes I will…' },
+      ]}
+      finishLabel="Finish" doneText="No need to force a feeling. If numbness lasts for weeks, talk to your doctor or therapist."
+    />
   );
 }

@@ -2995,7 +2995,8 @@
       "momentMessageMyExWrite": "A message I did not send",
       "momentThinkingAboutThemWrite": "The whole picture",
       "momentGriefLetter": "Missing someone: what you wrote",
-      "momentSpirallingCheck": "Spiralling: your next move"
+      "momentSpirallingCheck": "Spiralling: your next move",
+      "momentLonelyLetter": "Lonely: reaching out"
     },
     "preview": {
       "moodBetter": "Felt a bit better afterwards",
