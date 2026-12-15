@@ -13,6 +13,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { fireMilestone } from '@/lib/milestones';
 import { CrisisSupport } from '@/components/shared/CrisisSupport';
+import { OrgSupportCard } from '@/components/help/OrgSupportCard';
 import { useCrisisCountry } from '@/hooks/useCrisisCountry';
 import { countryName, ALL_COUNTRIES } from '@/config/countries';
 
@@ -145,6 +146,8 @@ export default function GetHelp() {
               </div>
             </CardContent>
           </Card>
+
+          <OrgSupportCard enabled={!!profile?.organization_id} />
 
           {/* Find support where you are — one section, one country selection,
               shared by the curated panel and the resource lists below it. */}
