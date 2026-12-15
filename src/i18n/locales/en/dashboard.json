@@ -1096,7 +1096,9 @@
       "change": "Change",
       "chooseOne": "Choose one",
       "noneOfThese": "None of these",
-      "twoQuickOnesLeft": "Two quick ones left, then I'll suggest what might help right now."
+      "feelingQuestion": "Overall, how are you feeling?",
+      "seeWhatMightHelp": "See what might help",
+      "addMoreDetail": "Add more detail (sleep, stress and more)"
     },
     "nextSteps": {
       "themes": {
@@ -1190,6 +1192,26 @@
       "body": "You don't have to answer more. You can stop here, and you'll get one small step for right now.",
       "stop": "Stop here",
       "keepGoing": "Keep talking"
+    },
+    "ratings": {
+      "emotionalLow": "Very difficult",
+      "emotionalHigh": "Very well",
+      "stress": "How stressed or overwhelmed do you feel?",
+      "stressLow": "Not at all",
+      "stressHigh": "Extremely",
+      "sleep": "How was your sleep and rest?",
+      "sleepLow": "Very poor",
+      "sleepHigh": "Very restorative",
+      "functioning": "How manageable does everyday life feel?",
+      "functioningLow": "Not manageable",
+      "functioningHigh": "Very manageable",
+      "coping": "How well do you feel you have coped?",
+      "copingLow": "Very difficult",
+      "copingHigh": "Very well",
+      "energy": "Your energy right now? (optional)"
+    },
+    "detail": {
+      "kicker": "More detail · {{n}} of {{total}}"
     }
   },
   "progress": {
@@ -2650,7 +2672,7 @@
     },
     "scoreCard": {
       "title": "Wellbeing score",
-      "notEnoughData": "Your score appears after 3 days with all five ratings. One hard day is not a trend.",
+      "notEnoughData": "Your score appears after your first weekly check-up with all five ratings.",
       "vsPrevious": "vs. the previous {{range}}",
       "description": "A 0–100 read of how you rated your feelings, stress, sleep, daily life and coping, averaged over this range."
     },
@@ -3760,5 +3782,64 @@
     "stop": "You can disconnect at any time, and sharing stops straight away.",
     "alsoShareHistory": "Also share what I've written before today",
     "alsoShareHistoryHint": "Helps your therapist understand you faster. Private entries and Thera chats stay private. You can change this later from My therapist."
+  },
+  "ratingSteps": {
+    "valueAria": "{{label}}: {{value}} out of 10",
+    "outOfTen": "{{value}} out of 10",
+    "tapToGoOn": "Tap an answer to go on",
+    "previous": "Previous",
+    "skip": "Skip this one"
+  },
+  "weeklyCheckUp": {
+    "metaTitle": "Weekly check-up",
+    "metaDescription": "Five quick ratings for your weekly Wellbeing Score.",
+    "back": "Back",
+    "kicker": "Weekly check-up",
+    "titleA": "How was",
+    "titleB": "your week?",
+    "subtitle": "5 quick ratings · about 30 seconds",
+    "youGet": "You get",
+    "youGetBody": "Your Wellbeing Score for the week, and how it compares with last time.",
+    "youllRate": "You'll rate",
+    "areas": "Feeling · Stress · Sleep · Everyday life · Coping",
+    "start": "Start",
+    "remindTomorrow": "Remind me tomorrow",
+    "stepKicker": "Weekly check-up · {{n}} of {{total}}",
+    "seeScore": "See my score",
+    "saveFailed": "Your check-up could not be saved. Please try again.",
+    "thisWeek": "This week",
+    "yourScore": "Your Wellbeing Score",
+    "outOf100": "out of 100",
+    "same": "The same as last time",
+    "up": "Up {{n}} since last time",
+    "down": "Down {{n}} since last time",
+    "savedTitle": "Saved",
+    "noScore": "Rate all five next time to get a score. Skipped answers are never counted as zero.",
+    "worthKnowing": "Worth knowing",
+    "seeProgress": "See your progress",
+    "backHome": "Back to Home",
+    "cardTitle": "Weekly check-up",
+    "cardBody": "5 quick ratings for your Wellbeing Score",
+    "q": {
+      "emotional": "Overall, how have you been feeling this week?",
+      "stress": "How stressed or overwhelmed have you felt?",
+      "sleep": "How has your sleep and rest been?",
+      "functioning": "How manageable has everyday life felt?",
+      "coping": "How well do you feel you have coped?"
+    },
+    "hardest": {
+      "emotional": "How you've been feeling was your lowest rating this week.",
+      "stress": "Stress was your hardest area this week.",
+      "sleep": "Sleep was your lowest rating this week.",
+      "functioning": "Everyday life felt hardest to manage this week.",
+      "coping": "Coping was your lowest rating this week."
+    },
+    "support": {
+      "emotional": "Talk with Thera",
+      "stress": "A grounding pause",
+      "sleep": "Sleep sounds",
+      "functioning": "Find one starting point",
+      "coping": "Daily practice"
+    }
   }
 }

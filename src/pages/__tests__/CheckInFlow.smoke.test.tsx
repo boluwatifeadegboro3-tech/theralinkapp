@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent, waitFor, within } from "@/test/test-utils";
+import { render, screen, fireEvent, waitFor } from "@/test/test-utils";
 import "@/i18n"; // real i18next init (eagerly-bundled English) so t() resolves real copy, not raw keys
 
 // ---- Supabase mock: a per-table query builder that captures every insert
@@ -114,20 +114,18 @@ describe("CheckInFlow smoke test (mocked backend)", () => {
     const finish = await screen.findByText("That's everything for now");
     fireEvent.click(finish);
 
-    // --- The closing recap screen, before the vitals questions ---
+    // --- "I hear you": one feeling rating, then the optional extra detail ---
     await screen.findByText("I hear you");
-    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    fireEvent.click(screen.getByRole("button", { name: "Overall, how are you feeling?: 7 out of 10" }));
+    fireEvent.click(screen.getByRole("button", { name: /Add more detail/ }));
 
-    // --- The one tap-only moment ---
-    await screen.findByText("How are you feeling today?");
-    fireEvent.click(screen.getByRole("button", { name: "How are you feeling emotionally?: 7 out of 10" }));
-    const energyRow = screen.getByText("Energy right now").closest("div")!;
-    fireEvent.click(within(energyRow).getByRole("button", { name: "High" }));
-    fireEvent.click(screen.getByRole("button", { name: "How stressed or overwhelmed do you feel?: 5 out of 10" }));
-    fireEvent.click(screen.getByRole("button", { name: "How was your sleep and rest?: 7 out of 10" }));
-    fireEvent.click(screen.getByRole("button", { name: "How manageable does everyday life feel?: 6 out of 10" }));
-    fireEvent.click(screen.getByRole("button", { name: "How well do you feel you have coped?: 6 out of 10" }));
-    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    // --- More detail, one question per screen ---
+    fireEvent.click(await screen.findByRole("button", { name: "How stressed or overwhelmed do you feel?: 5 out of 10" }));
+    fireEvent.click(await screen.findByRole("button", { name: "How was your sleep and rest?: 7 out of 10" }, { timeout: 3000 }));
+    fireEvent.click(await screen.findByRole("button", { name: "How manageable does everyday life feel?: 6 out of 10" }, { timeout: 3000 }));
+    fireEvent.click(await screen.findByRole("button", { name: "How well do you feel you have coped?: 6 out of 10" }, { timeout: 3000 }));
+    fireEvent.click(await screen.findByRole("button", { name: "High" }, { timeout: 3000 }));
+    fireEvent.click(screen.getByRole("button", { name: "See what might help" }));
 
     // --- Result screen ---
     await waitFor(() => expect(screen.getByText('What I heard')).toBeInTheDocument(), { timeout: 5000 });

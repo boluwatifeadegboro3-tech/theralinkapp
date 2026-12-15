@@ -33,6 +33,7 @@ const PreAuthQuestionnaire = lazyWithRetry(() => import("./pages/PreAuthQuestion
 // Core authenticated pages
 const Dashboard = lazyWithRetry(() => import("./pages/Dashboard"));
 const CheckIn = lazyWithRetry(() => import("./pages/CheckInFlow"));
+const WeeklyCheckUp = lazyWithRetry(() => import("./pages/WeeklyCheckUp"));
 const Progress = lazyWithRetry(() => import("./pages/Progress"));
 const GetHelp = lazyWithRetry(() => import("./pages/GetHelp"));
 const Profile = lazyWithRetry(() => import("./pages/Profile"));
@@ -336,6 +337,7 @@ const router = createBrowserRouter(
         { path: "/questionnaire", element: <AuthenticatedRedirect><PreAuthQuestionnaire /></AuthenticatedRedirect> },
         { path: "/dashboard", element: <RequireOnboarding><Dashboard /></RequireOnboarding> },
         { path: "/check-in", element: <RequireOnboarding><CheckIn /></RequireOnboarding> },
+        { path: "/check-up", element: <RequireOnboarding><WeeklyCheckUp /></RequireOnboarding> },
         { path: "/tracks", element: <RequireAuth><Tracks /></RequireAuth> },
         { path: "/circles", element: <Circles /> },
         { path: "/get-help", element: <GetHelp /> },

@@ -7,9 +7,9 @@ const full = { emotional: 6, stress: 4, sleep: 5, functioning: 7, coping: 6 };
 const at = (d: number, inputs: unknown = full) => ({ wellbeing_inputs: inputs, created_at: new Date(now - d * day).toISOString() });
 
 describe('summariseWellbeing', () => {
-  it('needs three days with all five ratings before showing a score', () => {
-    expect(summariseWellbeing([at(1), at(2)], now).score).toBeNull();
-    expect(summariseWellbeing([at(1), at(2), at(3)], now).score).toBe(60);
+  it('needs one complete set of all five ratings before showing a score', () => {
+    expect(summariseWellbeing([at(1, { emotional: 6 })], now).score).toBeNull();
+    expect(summariseWellbeing([at(1)], now).score).toBe(60);
   });
 
   it('ignores incomplete entries in the score but keeps their single ratings', () => {

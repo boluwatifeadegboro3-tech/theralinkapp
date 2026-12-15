@@ -63,8 +63,12 @@ export const WELLBEING_SUPPORT: Record<WellbeingKey, { title: string; href: stri
   functioning: { title: 'Find one starting point', href: '/moments/feeling-stuck', reason: 'Choose a manageable step rather than a long list.' },
   coping: { title: 'Daily practice', href: '/tools?view=skills', reason: 'Explore a coping skill at your own pace.' },
 };
-/** Days with all five ratings needed before a score is shown; one hard day is not a trend. */
-export const MIN_SCORE_DAYS = 3;
+/**
+ * Complete sets of five ratings needed before a score is shown. The five
+ * ratings are asked once a week (the weekly check-up rates the whole week),
+ * so a single complete set is enough.
+ */
+export const MIN_SCORE_DAYS = 1;
 /**
  * The Wellbeing score as shown to people: null until there are at least
  * MIN_SCORE_DAYS separate days with a complete set of ratings.
