@@ -64,7 +64,7 @@
     "explainer": "Circles are live, moderator-led group sessions. A trained moderator starts and guides each meeting. You'll see the join link once you're a member.",
     "riskFlagNotice": "Access to circles is temporarily limited. Please visit the <link>Get Help page</link>.",
     "couldNotLoadCircles": "We could not load the circles just now. Your connection or our end may have hiccupped.",
-    "noCirclesAvailable": "There aren't any circles open to join right now. Check back soon.",
+    "noCirclesAvailable": "No circles are open right now. New ones open regularly, so check back soon.",
     "tryAgain": "Try again",
     "allSessionsFull": "All sessions full",
     "allCirclesFullNotice": "All circles for this topic are currently full. Join the waitlist to be notified when a spot opens or a new circle is created.",
@@ -101,7 +101,31 @@
       "inviteDeclinedDesc": "You have been removed from the waitlist.",
       "reportSubmittedTitle": "Report submitted",
       "reportSubmittedDesc": "Thank you for helping keep our community safe."
-    }
+    },
+    "back": "Back",
+    "heroA": "You're",
+    "heroB": "not the only one.",
+    "heroSub": "Small groups, led by a trained moderator.",
+    "findCircle": "Find a circle",
+    "yourCircles": "Your circles",
+    "noneJoined": "You haven't joined a circle yet.",
+    "openToJoin": "Open to join",
+    "howItWorks": "How it works",
+    "keepingSafe": "Keeping it safe",
+    "how": [
+      {
+        "title": "Join a circle",
+        "body": "A small group with a similar experience."
+      },
+      {
+        "title": "Meet live",
+        "body": "A moderator starts and guides each session."
+      },
+      {
+        "title": "Share only what you want",
+        "body": "Listening is always enough."
+      }
+    ]
   },
   "days": {
     "sunday": "Sunday",
@@ -121,7 +145,8 @@
       "No solicitation, spam, or off-platform recruiting.",
       "Follow session agendas and time limits.",
       "Respect privacy. do not share personal details."
-    ]
+    ],
+    "summary": "{{n}} rules every member agrees to"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Session Agenda: {{title}}",
