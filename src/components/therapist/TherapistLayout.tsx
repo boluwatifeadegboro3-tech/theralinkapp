@@ -10,7 +10,7 @@ import { TherapistSidebar, type TherapistView } from './TherapistSidebar';
 import { TherapistBottomNav } from './TherapistBottomNav';
 import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 
-const OWN_HEADER_VIEWS: TherapistView[] = ['dashboard', 'messages', 'requests', 'sessions', 'notifications', 'clients', 'tasks', 'saved', 'insights', 'analytics', 'settings', 'workspace'];
+const OWN_HEADER_VIEWS: TherapistView[] = ['dashboard', 'messages', 'requests', 'sessions', 'notifications', 'clients', 'tasks', 'saved', 'insights', 'analytics', 'settings', 'workspace', 'profile'];
 
 interface TherapistLayoutProps {
   activeView: TherapistView;

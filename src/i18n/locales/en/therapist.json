@@ -1698,7 +1698,38 @@
       "warm": "Warm",
       "direct": "Direct",
       "playful": "Playful"
-    }
+    },
+    "groups": {
+      "clientsSee": "What clients see",
+      "sessions": "Sessions",
+      "account": "Account"
+    },
+    "summaries": {
+      "availability": "Your weekly times for sessions",
+      "delete": "Remove your profile and account"
+    },
+    "billingRow": "Billing and plan",
+    "clientView": "Client view",
+    "accepting": "Accepting new clients",
+    "notAccepting": "Not taking new clients",
+    "strength": "Profile strength",
+    "strengthHint": "Add {{items}} so clients can choose with confidence.",
+    "strengthDone": "Your profile is complete.",
+    "and": " and ",
+    "missing": "Something missing",
+    "need": {
+      "photo": "a photo",
+      "bio": "a short bio",
+      "clinical": "how you work",
+      "fit": "who you work with",
+      "fees": "your fees",
+      "formats": "your session formats",
+      "credentials": "your training"
+    },
+    "billingSummary_one": "{{count}} active client · plans, invoices and superbills",
+    "billingSummary_other": "{{count}} active clients · plans, invoices and superbills",
+    "yearsShort_one": "{{count}} year",
+    "yearsShort_other": "{{count}} years"
   },
   "therapistRequestsView": {
     "title": "Requests",

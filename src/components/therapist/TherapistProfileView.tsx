@@ -1,8 +1,9 @@
 import { BrandLoader } from '@/components/BrandLoader';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { UserCircle, Stethoscope, CalendarClock, Trash2, Globe, GraduationCap } from 'lucide-react';
-import { TheralinkMark } from '@/components/TheralinkMark';
+import { Link } from 'react-router-dom';
+import { Globe, ChevronRight } from 'lucide-react';
+import workspacePhoto from '@/assets/therapist-workspace-hero.webp';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -50,20 +51,33 @@ const SESSION_FORMATS: { value: string; labelKey: string }[] = [
 
 type ProfileRow = Record<string, any>;
 
-function Section({ value, icon: Icon, title, subtitle, children }: any) {
+function Section({ value, title, summary, missing, danger, missingLabel, children }: {
+  value: string; title: string; summary?: string; missing?: boolean; danger?: boolean; missingLabel?: string; children: ReactNode;
+}) {
   return (
-    <AccordionItem value={value} id={`profile-section-${value}`} className="rounded-xl border border-border bg-card px-4 scroll-mt-20">
+    <AccordionItem value={value} id={`profile-section-${value}`} className="border-b border-border/60 px-4 last:border-b-0 scroll-mt-20">
       <AccordionTrigger className="py-4 hover:no-underline">
-        <div className="flex items-start gap-3 text-left">
-          <Icon className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-          <div>
-            <div className="text-sm font-semibold text-foreground">{title}</div>
-            {subtitle && <div className="text-xs text-muted-foreground mt-0.5">{subtitle}</div>}
+        <div className="flex min-w-0 items-start gap-3 text-left">
+          <div className="min-w-0">
+            <div className={`flex items-center gap-2 text-[15px] font-semibold ${danger ? 'text-destructive' : 'text-foreground'}`}>
+              {title}
+              {missing && <span className="h-2 w-2 shrink-0 rounded-full bg-rust" role="img" aria-label={missingLabel} />}
+            </div>
+            {summary && <div className="mt-0.5 truncate text-[13px] text-muted-foreground">{summary}</div>}
           </div>
         </div>
       </AccordionTrigger>
-      <AccordionContent className="pb-4 space-y-4">{children}</AccordionContent>
+      <AccordionContent className="pb-5 space-y-4">{children}</AccordionContent>
     </AccordionItem>
+  );
+}
+
+function Group({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="space-y-2.5">
+      <h3 className="px-1 font-display text-[22px] leading-tight text-foreground">{title}</h3>
+      <div className="overflow-hidden rounded-2xl border border-border/70 bg-card">{children}</div>
+    </section>
   );
 }
 
@@ -244,29 +258,97 @@ export function TherapistProfileView({
 
   if (loading) return <div className="p-8 flex justify-center"><BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" /></div>;
 
+  const listText = (v: unknown, n = 3) => toArr(v).slice(0, n).join(', ');
+  const displayName = (profile.nickname || profile.full_name || '').trim() || t('therapistProfileView.title');
+  const initial = displayName.charAt(0).toUpperCase();
+  const years = profile.public_years_experience ?? profile.years_licensed;
+  const headerLine = [profile.professional_title, years ? t('therapistProfileView.yearsShort', '{{count}} years', { count: Number(years) }) : null].filter(Boolean).join(' · ');
+  const formats: string[] = Array.isArray(profile.session_formats) ? profile.session_formats : [];
+  const summaries = {
+    identity: [displayName, profile.professional_title].filter(Boolean).join(' · '),
+    clinical: [listText(profile.therapist_modalities, 2), listText(profile.therapist_specialties, 2)].filter(Boolean).join(' · '),
+    fit: listText(profile.public_client_types) || listText(profile.public_style_descriptors),
+    credentials: (profile.education_details || '').split('\n')[0] || listText(profile.professional_memberships, 2),
+    fees: [profile.therapist_hourly_rate ? `${profile.therapist_currency || ''} ${profile.therapist_hourly_rate}`.trim() : '', formats.join(', ')].filter(Boolean).join(' · '),
+  };
+  const missing = {
+    identity: !profile.short_bio && !profile.therapist_bio,
+    clinical: !summaries.clinical,
+    fit: !summaries.fit,
+    credentials: !summaries.credentials,
+    fees: !profile.therapist_hourly_rate || formats.length === 0,
+  };
+  const checks: { done: boolean; label: string }[] = [
+    { done: !!profile.avatar_url, label: t('therapistProfileView.need.photo', 'a photo') },
+    { done: !missing.identity, label: t('therapistProfileView.need.bio', 'a short bio') },
+    { done: !missing.clinical, label: t('therapistProfileView.need.clinical', 'how you work') },
+    { done: !missing.fit, label: t('therapistProfileView.need.fit', 'who you work with') },
+    { done: !!profile.therapist_hourly_rate, label: t('therapistProfileView.need.fees', 'your fees') },
+    { done: formats.length > 0, label: t('therapistProfileView.need.formats', 'your session formats') },
+    { done: !missing.credentials, label: t('therapistProfileView.need.credentials', 'your training') },
+  ];
+  const strength = Math.round((checks.filter((c) => c.done).length / checks.length) * 100);
+  const missingNames = checks.filter((c) => !c.done).map((c) => c.label);
+  const missingLabel = t('therapistProfileView.missing', 'Something missing');
+
   const saveLabel = (sectionKey: string) => (saving === sectionKey ? t('therapistProfileView.saving') : t('therapistProfileView.save'));
 
   return (
-    <div className="p-4 sm:p-6 space-y-6 max-w-3xl">
-      <header>
-        <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-          <UserCircle className="h-5 w-5 text-primary" /> {t('therapistProfileView.title')}
-        </h2>
-        <p className="text-sm text-muted-foreground mt-1">
-          {t('therapistProfileView.subtitle')}
-        </p>
-        {profile.therapist_verified && (
-          <div className="mt-3">
-            <Badge variant="default">{t('therapistProfileView.verified')}</Badge>
+    <div className="p-4 sm:p-6 space-y-8 max-w-3xl">
+      <section className="relative isolate overflow-hidden rounded-3xl text-background">
+        <img src={workspacePhoto} alt="" width={1600} height={1000} className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-foreground/85 via-foreground/40 to-foreground/10" />
+        <div className="flex min-h-[15rem] flex-col px-5 pb-5 pt-4">
+          <div className="flex justify-end">
+            <Link
+              to="/dashboard?as=client"
+              onClick={() => { try { sessionStorage.setItem('therapist_preview_client', '1'); } catch { /* optional */ } }}
+              className="rounded-full border border-background/40 bg-background/15 px-3 py-1.5 text-[12.5px] font-semibold text-background backdrop-blur-sm hover:bg-background/25"
+            >
+              {t('therapistProfileView.clientView', 'Client view')}
+            </Link>
           </div>
-        )}
-      </header>
+          <div className="mt-auto flex items-end gap-4">
+            <span aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-background/70 bg-forest font-display text-2xl">
+              {profile.avatar_url ? <img src={profile.avatar_url} alt="" className="h-full w-full object-cover" /> : initial}
+            </span>
+            <div className="min-w-0">
+              <h1 className="truncate font-display text-[28px] leading-tight tracking-tight">{displayName}</h1>
+              {headerLine && <p className="truncate text-[14px] text-background/90">{headerLine}</p>}
+            </div>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <span className="rounded-full bg-background/15 px-3 py-1 text-[12.5px] font-semibold backdrop-blur-sm">
+              {profile.therapist_available ? t('therapistProfileView.accepting', 'Accepting new clients') : t('therapistProfileView.notAccepting', 'Not taking new clients')}
+            </span>
+            {profile.therapist_verified && (
+              <span className="rounded-full bg-background/15 px-3 py-1 text-[12.5px] font-semibold backdrop-blur-sm">{t('therapistProfileView.verified')}</span>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="profile-strength" className="rounded-2xl border border-border/70 bg-card p-4">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 id="profile-strength" className="text-[15px] font-semibold text-foreground">{t('therapistProfileView.strength', 'Profile strength')}</h2>
+          <span className="text-[13px] font-semibold text-foreground">{strength}%</span>
+        </div>
+        <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={strength} aria-valuemin={0} aria-valuemax={100} aria-labelledby="profile-strength">
+          <div className="h-full rounded-full bg-forest" style={{ width: `${strength}%` }} />
+        </div>
+        <p className="mt-2 text-[13px] text-muted-foreground">
+          {missingNames.length
+            ? t('therapistProfileView.strengthHint', 'Add {{items}} so clients can choose with confidence.', { items: missingNames.slice(0, 2).join(t('therapistProfileView.and', ' and ')) })
+            : t('therapistProfileView.strengthDone', 'Your profile is complete.')}
+        </p>
+      </section>
 
       {/* Directory listing is controlled in Settings → Public profile. */}
 
 
-      <Accordion type="single" collapsible value={openSection} onValueChange={setOpenSection} className="space-y-3">
-        <Section value="identity" icon={UserCircle} title={t('therapistProfileView.sections.identity.title')} subtitle={t('therapistProfileView.sections.identity.subtitle')}>
+      <Accordion type="single" collapsible value={openSection} onValueChange={setOpenSection} className="space-y-8">
+        <Group title={t('therapistProfileView.groups.clientsSee', 'What clients see')}>
+        <Section value="identity" title={t('therapistProfileView.sections.identity.title')} missingLabel={missingLabel} summary={summaries.identity} missing={missing.identity}>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
               <Label className="text-xs">{t('therapistProfileView.fields.displayName')}</Label>
@@ -333,8 +415,7 @@ export function TherapistProfileView({
             {saveLabel('identity')}
           </Button>
         </Section>
-
-        <Section value="clinical" icon={Stethoscope} title={t('therapistProfileView.sections.clinical.title')} subtitle={t('therapistProfileView.sections.clinical.subtitle')}>
+        <Section value="clinical" title={t('therapistProfileView.sections.clinical.title')} missingLabel={missingLabel} summary={summaries.clinical} missing={missing.clinical}>
           <div className="space-y-1.5">
             <Label className="text-xs">{t('therapistProfileView.fields.howIWork')}</Label>
             <Textarea
@@ -398,109 +479,7 @@ export function TherapistProfileView({
             {saveLabel('clinical')}
           </Button>
         </Section>
-
-        <Section value="fees" icon={CalendarClock} title={t('therapistProfileView.sections.fees.title')} subtitle={t('therapistProfileView.sections.fees.subtitle')}>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.hourlyRate')}</Label>
-              <Input type="number" value={profile.therapist_hourly_rate || ''} onChange={(e) => set('therapist_hourly_rate', parseInt(e.target.value) || null)} />
-            </div>
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.currency')}</Label>
-              <Select value={profile.therapist_currency || ''} onValueChange={(v) => set('therapist_currency', v)}>
-                <SelectTrigger>
-                  <SelectValue placeholder={t('therapistProfileView.fields.currencyPlaceholder')} />
-                </SelectTrigger>
-                <SelectContent>
-                  {currencyOptions(t).map(({ code, label }) => (
-                    <SelectItem key={code} value={code}>{label}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.sessionLengthMinutes')}</Label>
-              <Input type="number" value={profile.session_length_minutes || ''} onChange={(e) => set('session_length_minutes', parseInt(e.target.value) || null)} placeholder="50" />
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.feesNote')}</Label>
-            <Textarea
-              rows={3}
-              value={profile.therapist_fees_note || ''}
-              onChange={(e) => set('therapist_fees_note', e.target.value)}
-              placeholder={t('therapistProfileView.fields.feesNotePlaceholder')}
-            />
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.feeRangeMin')}</Label>
-              <Input type="number" value={profile.session_fee_min || ''} onChange={(e) => set('session_fee_min', parseFloat(e.target.value) || null)} />
-            </div>
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.feeRangeMax')}</Label>
-              <Input type="number" value={profile.session_fee_max || ''} onChange={(e) => set('session_fee_max', parseFloat(e.target.value) || null)} />
-            </div>
-          </div>
-          <p className="text-[11px] text-muted-foreground">{t('therapistProfileView.fields.feeRangeHelp')}</p>
-
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.slidingScaleNote')}</Label>
-            <Textarea rows={2} value={profile.sliding_scale_note || ''} onChange={(e) => set('sliding_scale_note', e.target.value)} placeholder={t('therapistProfileView.fields.slidingScaleNotePlaceholder')} />
-          </div>
-
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.sessionFormats')}</Label>
-            <div className="flex flex-wrap gap-2">
-              {SESSION_FORMATS.map(({ value: fmt, labelKey }) => {
-                const active = Array.isArray(profile.session_formats) && profile.session_formats.includes(fmt);
-                return (
-                  <button
-                    key={fmt}
-                    type="button"
-                    onClick={() => toggleInArr('session_formats', fmt)}
-                    className={`px-3 py-1.5 rounded-full text-xs border transition-colors ${active ? 'bg-primary text-primary-foreground border-primary' : 'bg-background text-foreground border-border hover:bg-muted'}`}
-                  >
-                    {t(labelKey)}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.timeZone')}</Label>
-              <Input value={profile.timezone || ''} onChange={(e) => set('timezone', e.target.value)} placeholder={t('therapistProfileView.fields.timeZonePlaceholder')} />
-            </div>
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.responseTime')}</Label>
-              <select
-                className="h-9 rounded-md border border-input bg-background px-3 text-sm"
-                value={profile.response_time_hours ?? ''}
-                onChange={(e) => set('response_time_hours', e.target.value === '' ? null : parseInt(e.target.value))}
-              >
-                <option value="">{t('therapistProfileView.fields.responseTimeSelect')}</option>
-                <option value="2">{t('therapistProfileView.fields.responseTimeFewHours')}</option>
-                <option value="12">{t('therapistProfileView.fields.responseTimeSameDay')}</option>
-                <option value="24">{t('therapistProfileView.fields.responseTime24h')}</option>
-                <option value="48">{t('therapistProfileView.fields.responseTime48h')}</option>
-              </select>
-            </div>
-          </div>
-
-          <Button size="sm" onClick={saveFees} disabled={saving === 'fees'}>
-            {saveLabel('fees')}
-          </Button>
-        </Section>
-
-        <Section value="availability" icon={CalendarClock} title={t('therapistProfileView.sections.availability.title')} subtitle={t('therapistProfileView.sections.availability.subtitle')}>
-          <TherapistAvailabilityManager activeClients={activeClients} onNavigate={onNavigate} />
-        </Section>
-
-        <Section value="fit" icon={TheralinkMark} title={t('therapistProfileView.sections.fit.title')} subtitle={t('therapistProfileView.sections.fit.subtitle')}>
+        <Section value="fit" title={t('therapistProfileView.sections.fit.title')} missingLabel={missingLabel} summary={summaries.fit} missing={missing.fit}>
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="space-y-1.5">
               <Label className="text-xs">{t('therapistProfileView.fields.yearsOfExperience')}</Label>
@@ -623,8 +602,7 @@ export function TherapistProfileView({
             {saveLabel('fit')}
           </Button>
         </Section>
-
-        <Section value="credentials" icon={GraduationCap} title={t('therapistProfileView.sections.credentials.title')} subtitle={t('therapistProfileView.sections.credentials.subtitle')}>
+        <Section value="credentials" title={t('therapistProfileView.sections.credentials.title')} missingLabel={missingLabel} summary={summaries.credentials} missing={missing.credentials}>
           <div className="space-y-1.5">
             <Label className="text-xs">{t('therapistProfileView.fields.educationDetails')}</Label>
             <Textarea rows={3} value={profile.education_details || ''} onChange={(e) => set('education_details', e.target.value)} placeholder={t('therapistProfileView.fields.educationDetailsPlaceholder')} />
@@ -676,10 +654,128 @@ export function TherapistProfileView({
             {saveLabel('credentials')}
           </Button>
         </Section>
+        </Group>
+        <Group title={t('therapistProfileView.groups.sessions', 'Sessions')}>
+        <Section value="fees" title={t('therapistProfileView.sections.fees.title')} missingLabel={missingLabel} summary={summaries.fees} missing={missing.fees}>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="space-y-1.5">
+              <Label className="text-xs">{t('therapistProfileView.fields.hourlyRate')}</Label>
+              <Input type="number" value={profile.therapist_hourly_rate || ''} onChange={(e) => set('therapist_hourly_rate', parseInt(e.target.value) || null)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-xs">{t('therapistProfileView.fields.currency')}</Label>
+              <Select value={profile.therapist_currency || ''} onValueChange={(v) => set('therapist_currency', v)}>
+                <SelectTrigger>
+                  <SelectValue placeholder={t('therapistProfileView.fields.currencyPlaceholder')} />
+                </SelectTrigger>
+                <SelectContent>
+                  {currencyOptions(t).map(({ code, label }) => (
+                    <SelectItem key={code} value={code}>{label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-xs">{t('therapistProfileView.fields.sessionLengthMinutes')}</Label>
+              <Input type="number" value={profile.session_length_minutes || ''} onChange={(e) => set('session_length_minutes', parseInt(e.target.value) || null)} placeholder="50" />
+            </div>
+          </div>
 
-        <Section value="delete" icon={Trash2} title={t('therapistProfileView.sections.delete.title')} subtitle={t('therapistProfileView.sections.delete.subtitle')}>
+          <div className="space-y-1.5">
+            <Label className="text-xs">{t('therapistProfileView.fields.feesNote')}</Label>
+            <Textarea
+              rows={3}
+              value={profile.therapist_fees_note || ''}
+              onChange={(e) => set('therapist_fees_note', e.target.value)}
+              placeholder={t('therapistProfileView.fields.feesNotePlaceholder')}
+            />
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label className="text-xs">{t('therapistProfileView.fields.feeRangeMin')}</Label>
+              <Input type="number" value={profile.session_fee_min || ''} onChange={(e) => set('session_fee_min', parseFloat(e.target.value) || null)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-xs">{t('therapistProfileView.fields.feeRangeMax')}</Label>
+              <Input type="number" value={profile.session_fee_max || ''} onChange={(e) => set('session_fee_max', parseFloat(e.target.value) || null)} />
+            </div>
+          </div>
+          <p className="text-[11px] text-muted-foreground">{t('therapistProfileView.fields.feeRangeHelp')}</p>
+
+          <div className="space-y-1.5">
+            <Label className="text-xs">{t('therapistProfileView.fields.slidingScaleNote')}</Label>
+            <Textarea rows={2} value={profile.sliding_scale_note || ''} onChange={(e) => set('sliding_scale_note', e.target.value)} placeholder={t('therapistProfileView.fields.slidingScaleNotePlaceholder')} />
+          </div>
+
+          <div className="space-y-1.5">
+            <Label className="text-xs">{t('therapistProfileView.fields.sessionFormats')}</Label>
+            <div className="flex flex-wrap gap-2">
+              {SESSION_FORMATS.map(({ value: fmt, labelKey }) => {
+                const active = Array.isArray(profile.session_formats) && profile.session_formats.includes(fmt);
+                return (
+                  <button
+                    key={fmt}
+                    type="button"
+                    onClick={() => toggleInArr('session_formats', fmt)}
+                    className={`px-3 py-1.5 rounded-full text-xs border transition-colors ${active ? 'bg-primary text-primary-foreground border-primary' : 'bg-background text-foreground border-border hover:bg-muted'}`}
+                  >
+                    {t(labelKey)}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label className="text-xs">{t('therapistProfileView.fields.timeZone')}</Label>
+              <Input value={profile.timezone || ''} onChange={(e) => set('timezone', e.target.value)} placeholder={t('therapistProfileView.fields.timeZonePlaceholder')} />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-xs">{t('therapistProfileView.fields.responseTime')}</Label>
+              <select
+                className="h-9 rounded-md border border-input bg-background px-3 text-sm"
+                value={profile.response_time_hours ?? ''}
+                onChange={(e) => set('response_time_hours', e.target.value === '' ? null : parseInt(e.target.value))}
+              >
+                <option value="">{t('therapistProfileView.fields.responseTimeSelect')}</option>
+                <option value="2">{t('therapistProfileView.fields.responseTimeFewHours')}</option>
+                <option value="12">{t('therapistProfileView.fields.responseTimeSameDay')}</option>
+                <option value="24">{t('therapistProfileView.fields.responseTime24h')}</option>
+                <option value="48">{t('therapistProfileView.fields.responseTime48h')}</option>
+              </select>
+            </div>
+          </div>
+
+          <Button size="sm" onClick={saveFees} disabled={saving === 'fees'}>
+            {saveLabel('fees')}
+          </Button>
+        </Section>
+        <Section value="availability" title={t('therapistProfileView.sections.availability.title')} missingLabel={missingLabel} summary={t('therapistProfileView.summaries.availability', 'Your weekly times for sessions')}>
+          <TherapistAvailabilityManager activeClients={activeClients} onNavigate={onNavigate} />
+        </Section>
+        </Group>
+        <Group title={t('therapistProfileView.groups.account', 'Account')}>
+          {onNavigate && (
+            <button
+              type="button"
+              onClick={() => onNavigate('admin')}
+              className="flex w-full items-center justify-between gap-3 border-b border-border/60 px-4 py-4 text-left hover:bg-muted/50"
+            >
+              <span className="min-w-0">
+                <span className="block text-[15px] font-semibold text-foreground">{t('therapistProfileView.billingRow', 'Billing and plan')}</span>
+                <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">
+                  {t('therapistProfileView.billingSummary', '{{count}} active clients · plans, invoices and superbills', { count: activeClients.length })}
+                </span>
+              </span>
+              <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            </button>
+          )}
+        <Section value="delete" title={t('therapistProfileView.sections.delete.title')} missingLabel={missingLabel} danger summary={t('therapistProfileView.summaries.delete', 'Remove your profile and account')}>
           <TherapistDeleteAccountCard />
         </Section>
+        </Group>
       </Accordion>
     </div>
   );
