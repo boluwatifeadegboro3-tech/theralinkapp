@@ -45,6 +45,130 @@ const FALLBACKS: Record<string, { worth_knowing: string; this_week: string }> = 
     worth_knowing: 'Grief is love with nowhere to go. Keeping a bond in small ways is healthy, not a sign of being stuck.',
     this_week: 'Choose one small way to remember them, and do it once this week.',
   },
+  overthinking_reset: {
+    worth_knowing: "Thinking longer rarely makes a decision clearer. A small first step usually gives you more information than another hour of thinking.",
+    this_week: "Take the first step you wrote before thinking about it again.",
+  },
+  spiralling_check: {
+    worth_knowing: "A spiral feels like a prediction, but it is a feeling about the future. What you actually know is usually much smaller.",
+    this_week: "When the spiral starts, read your sentence about what you actually know.",
+  },
+  anxious_write: {
+    worth_knowing: "Writing a worry down and setting a time to deal with it takes away some of its pull right now.",
+    this_week: "Give the worry ten minutes at a set time each day, and no more.",
+  },
+  cant_sleep_write: {
+    worth_knowing: "Your mind keeps reminding you of things it fears you will forget. Writing them down lets it stop.",
+    this_week: "Write tomorrow's list before bed each night this week.",
+  },
+  after_argument_step: {
+    worth_knowing: "Most arguments are about feeling unheard. Repair works best when it starts with what you understood, not who was right.",
+    this_week: "Pick a calm moment and use your opening line.",
+  },
+  all_or_nothing_middle: {
+    worth_knowing: "\"All or nothing\" usually ends in nothing. A middle option is still real progress.",
+    this_week: "When you notice \"all or nothing\", choose the middle option instead.",
+  },
+  ashamed_kind_words: {
+    worth_knowing: "Shame says \"I am bad\". Guilt says \"I did something I regret\". Guilt can be repaired, and you are not the worst thing you did.",
+    this_week: "Read your kind words back to yourself once a day.",
+  },
+  ask_for_help_words: {
+    worth_knowing: "Most people like being asked for specific help. A clear, small ask is easier to say yes to.",
+    this_week: "Send your request, or one smaller version of it.",
+  },
+  control_circle: {
+    worth_knowing: "Worrying about what you cannot control drains the energy you need for what you can.",
+    this_week: "Each day, do one thing from inside your circle.",
+  },
+  disappointing_people_check: {
+    worth_knowing: "You cannot keep everyone happy all the time. Disappointing someone is not the same as hurting them.",
+    this_week: "Notice one time you said yes only to avoid disappointing someone.",
+  },
+  dreading_one_step: {
+    worth_knowing: "Dread is usually worse than the thing itself. Starting, even for two minutes, often shrinks it.",
+    this_week: "Do your first step before the end of the day.",
+  },
+  ex_unsent_message: {
+    worth_knowing: "Writing it without sending gives the feelings somewhere to go without restarting the hurt.",
+    this_week: "When you want to message them, read your sentence instead.",
+  },
+  ex_whole_picture: {
+    worth_knowing: "Memory tends to keep the good parts after a breakup. Seeing the whole picture helps you move on.",
+    this_week: "When you miss them, read your reminder.",
+  },
+  exam_nerves_focus: {
+    worth_knowing: "Some nerves help you focus. A small, clear plan uses that energy instead of fighting it.",
+    this_week: "Start each study session with one small, clear task.",
+  },
+  fear_of_failure_step: {
+    worth_knowing: "Fear of failing often stops people more than failing itself. Small tries build confidence faster than waiting to feel ready.",
+    this_week: "Take your brave step, then notice what actually happened.",
+  },
+  feeling_stuck_step: {
+    worth_knowing: "Feeling stuck usually lifts after action, not before. The first move only needs to be small.",
+    this_week: "Do your tiny move once a day this week.",
+  },
+  guilty_repair: {
+    worth_knowing: "Guilt is useful when it leads to repair. Once you have done what you can, you are allowed to let it go.",
+    this_week: "Do your repair, then let the guilt rest.",
+  },
+  heartbreak_kind_thing: {
+    worth_knowing: "Heartbreak hurts like physical pain because the brain treats loss in a similar way. It eases with time and small care.",
+    this_week: "Do one kind thing for yourself every day this week.",
+  },
+  homesick_connection: {
+    worth_knowing: "Homesickness shows how much people and places matter to you. Small, regular contact helps more than one long call.",
+    this_week: "Send one short message home a few times this week.",
+  },
+  jealous_wish: {
+    worth_knowing: "Jealousy often points at something you want for yourself. That makes it useful information.",
+    this_week: "Take one small step towards what you want.",
+  },
+  life_figured_out_values: {
+    worth_knowing: "Most people do not have life figured out. Living by what matters to you is a better guide than a fixed plan.",
+    this_week: "Do one thing this week that fits what you value.",
+  },
+  not_enough_done_list: {
+    worth_knowing: "Rest and small tasks count. Noticing what you did helps more than counting what you did not.",
+    this_week: "At the end of each day, write down three things you did.",
+  },
+  overthinking_rest: {
+    worth_knowing: "Overthinking is tiring. A break is not giving up; it lets your mind come back fresher.",
+    this_week: "Give your mind one proper break each day.",
+  },
+  rest_guilt_permission: {
+    worth_knowing: "Rest is part of doing well, not a reward for it.",
+    this_week: "Rest once this week without making up for it afterwards.",
+  },
+  restless_next_step: {
+    worth_knowing: "Restlessness is energy looking for somewhere to go. Moving your body usually settles it faster than sitting still.",
+    this_week: "When restlessness starts, do your move first.",
+  },
+  saying_no_words: {
+    worth_knowing: "Saying no to one thing is saying yes to something else, often your own time and health.",
+    this_week: "Use your words once this week, even for something small.",
+  },
+  self_doubt_reframe: {
+    worth_knowing: "Self-doubt pays attention to mistakes and ignores evidence. A fair view includes both.",
+    this_week: "Each day, note one thing you did well.",
+  },
+  self_kindness_reply: {
+    worth_knowing: "Being kind to yourself makes it easier to change, not harder.",
+    this_week: "When the harsh voice starts, answer it with your kind reply.",
+  },
+  starting_again_plan: {
+    worth_knowing: "A slip is part of change, not the end of it. Starting again smaller is how most people get there.",
+    this_week: "Take your next step, even if it is smaller than before.",
+  },
+  tearful_name_it: {
+    worth_knowing: "Crying is the body releasing stress. Naming what it is about often helps it pass.",
+    this_week: "Notice when tears come this week, and what they were about.",
+  },
+  worst_best_likely: {
+    worth_knowing: "The worst case feels most likely when you are anxious, but it rarely is.",
+    this_week: "When you catch yourself picturing the worst, ask what is most likely.",
+  },
 };
 const DEFAULT_FALLBACK = {
   worth_knowing: 'Putting it into words makes it easier to see which part you can act on.',
