@@ -5,7 +5,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ArrowLeft, Check, Stethoscope, ShieldCheck, Globe, Info, BookOpen, Video, Briefcase, Users, Heart, IdCard } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Check, Stethoscope, ShieldCheck, Globe, BookOpen, Video, Briefcase, Users, Heart, IdCard, Lock } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -648,7 +648,7 @@ export default function TherapistOnboarding() {
         practice_modality: finalModality,
         current_client_count: Number(clientCount),
         between_session_challenges: challenges.map((c) => (c === CHALLENGE_OTHER ? t(challengeOther) : c)),
-        referral_source: referral,
+        referral_source: referral || null,
         between_session_model: betweenSessionModel || null,
         review_cadence: reviewCadence || null,
         boundaries_configured_at:
@@ -749,7 +749,7 @@ export default function TherapistOnboarding() {
   if (therapistAppStatus === 'approved' || therapistAppStatus === 'pending') return <SplashScreen />;
 
   const activeMilestone = MILESTONES[step - 1];
-  const MilestoneIcon = activeMilestone.icon;
+  const stageIndex = Math.max(0, STAGES.findIndex((st) => st.steps.includes(step)));
 
   return (
     <div className="min-h-screen bg-background lg:flex">
@@ -777,62 +777,17 @@ export default function TherapistOnboarding() {
       </div>
       <div className="flex-1 py-8 px-5 lg:flex lg:items-center lg:justify-center">
       <div className="max-w-xl mx-auto w-full">
-        {/* Brand */}
-        <div className="flex items-center justify-center gap-2 mb-8">
-          <TheralinkLogo size="lg" />
-          <span className="font-display font-light text-2xl tracking-tight text-foreground">
-            Thera<span className="text-primary">link</span>
-          </span>
+        <div className="mb-5 flex items-center justify-between">
+          <span className="font-display text-[26px] tracking-tight text-forest">Theralink</span>
+          {guest && (
+            <Link to="/auth" className="text-[12px] text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">
+              {tr('onboarding.logIn', { defaultValue: 'Log in' })}
+            </Link>
+          )}
         </div>
 
-        {/* Persistent milestone header */}
-        <div className="mb-6">
-          {/* Five plain stages so the application feels short; the fine
-              bar underneath still shows each of the nine milestones. */}
-          <ol className="mx-auto mb-4 grid max-w-md grid-cols-5 gap-1" aria-label={tr('onboarding.stagesAria', { defaultValue: 'Application stages' })}>
-            {STAGES.map((stage, i) => {
-              const current = stage.steps.includes(step);
-              const done = step > stage.steps[stage.steps.length - 1];
-              return (
-                <li key={stage.key} className="flex flex-col items-center gap-1.5 text-center" aria-current={current ? 'step' : undefined}>
-                  <span
-                    className={cn(
-                      'flex h-8 w-8 items-center justify-center rounded-full border text-xs font-medium transition-colors duration-500',
-                      done ? 'border-primary bg-primary text-primary-foreground' : current ? 'border-primary bg-primary/10 text-primary' : 'border-border bg-card text-muted-foreground',
-                    )}
-                  >
-                    {done ? <Check className="h-4 w-4" aria-hidden /> : i + 1}
-                  </span>
-                  <span className={cn('text-[11px] leading-tight', current ? 'font-medium text-foreground' : 'text-muted-foreground')}>
-                    {tr(`onboarding.stages.${stage.key}`, { defaultValue: stage.fallback })}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
-          <div className="grid grid-cols-9 gap-1 mb-2 max-w-[260px] mx-auto" aria-hidden>
-            {MILESTONES.map((m) => (
-              <div
-                key={m.n}
-                className={cn(
-                  'h-1 rounded-full transition-all duration-500',
-                  m.n <= step ? 'bg-primary' : 'bg-muted'
-                )}
-              />
-            ))}
-          </div>
-          <p className="text-[11px] text-muted-foreground text-center mt-2">
-            {tr('onboarding.milestoneProgress', { step, total: TOTAL_STEPS })} <span className="text-foreground">{activeMilestone.label}</span>
-            {activeMilestone.optional && <span className="ml-2 text-primary/70">· {tr('onboarding.optional')}</span>}
-          </p>
-          <p className="text-[11px] text-primary/80 text-center mt-1">
-            {tr('onboarding.progressSaved', { defaultValue: 'Your progress is saved' })}
-          </p>
-        </div>
-
-        {/* Card */}
-        <div className="overflow-hidden rounded-3xl bg-card border border-card-border">
-        <div className="relative h-28 overflow-hidden lg:hidden" aria-hidden>
+        {/* One progress header: five stages, on the step photo */}
+        <div className="relative mb-6 h-44 overflow-hidden rounded-3xl">
           <AnimatePresence mode="sync">
             <motion.img
               key={`m-photo-${step}`}
@@ -845,27 +800,24 @@ export default function TherapistOnboarding() {
               className="absolute inset-0 h-full w-full object-cover"
             />
           </AnimatePresence>
-        </div>
-        <div className="p-6 md:p-7">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-              <MilestoneIcon className="h-5 w-5 text-primary" />
+          <div className="absolute inset-0 bg-gradient-to-t from-foreground/75 via-foreground/25 to-transparent" aria-hidden="true" />
+          <div className="absolute inset-x-5 bottom-4">
+            <div className="mb-2.5 flex gap-1" aria-hidden="true">
+              {STAGES.map((st, i) => (
+                <div key={st.key} className={cn('h-1.5 flex-1 rounded-full transition-all duration-500', i <= stageIndex ? 'bg-background' : 'bg-background/35')} />
+              ))}
             </div>
-            <div>
-              <p className="eyebrow flex items-center gap-2">
-                {tr('onboarding.milestoneLabel', { step })}
-                {activeMilestone.optional && (
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-medium">{tr('onboarding.optional')}</span>
-                )}
-              </p>
-              <p className="font-display font-light text-xl text-foreground leading-tight">
-                {activeMilestone.label}
-              </p>
-            </div>
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-background/90">
+              {tr('onboarding.stageOf', { defaultValue: 'Step {{n}} of {{total}}', n: stageIndex + 1, total: STAGES.length })} · {tr(`onboarding.stages.${STAGES[stageIndex].key}`, { defaultValue: STAGES[stageIndex].fallback })}
+            </p>
+            <h1 className="mt-1 font-display text-[26px] leading-tight text-background">
+              {activeMilestone.label}
+              {activeMilestone.optional && <span className="ml-2 align-middle text-[12px] font-sans font-medium text-background/80">· {tr('onboarding.optional')}</span>}
+            </h1>
           </div>
+        </div>
 
-          <WhyPanel>{activeMilestone.why}</WhyPanel>
-
+        <div>
           <AnimatePresence mode="wait">
             <motion.div
               key={`step-${step}`}
@@ -873,66 +825,60 @@ export default function TherapistOnboarding() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.99 }}
               transition={{ duration: 0.4, ease: 'easeOut' }}
-              className="space-y-6 pt-2"
+              className="space-y-6"
             >
               {step === 1 && (
                 <>
-                  <Field label={tr('onboarding.step1.titleLabel')}>
-                    <Select value={title} onValueChange={setTitle}>
-                      <SelectTrigger><SelectValue placeholder={tr('onboarding.step1.selectPlaceholder')} /></SelectTrigger>
-                      <SelectContent>
-                        {TITLES.map((ti) => <SelectItem key={ti} value={ti}>{ti}</SelectItem>)}
-                      </SelectContent>
-                    </Select>
-                  </Field>
-                  <Field label={tr('onboarding.step1.fullNameLabel')}>
-                    <Input value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('onboarding.step1.fullNamePlaceholder')} maxLength={80} />
-                  </Field>
-                  <Field label={tr('onboarding.step1.primaryModalityLabel')}>
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                      {MODALITIES.map((m) => (
-                        <ChoiceButton key={m} active={modality === m} onClick={() => setModality(m)}>{m}</ChoiceButton>
-                      ))}
+                  <SectionLabel>{tr('onboarding.sections.you', { defaultValue: 'You' })}</SectionLabel>
+                  <div className="space-y-4 rounded-3xl border border-card-border bg-card p-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="tob-name">{tr('onboarding.step1.nameRowLabel', { defaultValue: 'Name' })}</Label>
+                      <div className="flex gap-2">
+                        <div className="w-28 shrink-0">
+                          <Select value={title} onValueChange={setTitle}>
+                            <SelectTrigger aria-label={tr('onboarding.step1.titleLabel')}><SelectValue placeholder={tr('onboarding.step1.titleShort', { defaultValue: 'Title' })} /></SelectTrigger>
+                            <SelectContent>
+                              {TITLES.map((ti) => <SelectItem key={ti} value={ti}>{ti}</SelectItem>)}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <Input id="tob-name" className="flex-1" value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('onboarding.step1.fullNamePlaceholder')} maxLength={80} />
+                      </div>
                     </div>
-                    {modality === 'Other' && (
-                      <Input className="mt-2" value={modalityOther} onChange={(e) => setModalityOther(e.target.value)} placeholder={tr('onboarding.step1.modalityOtherPlaceholder')} maxLength={60} />
-                    )}
-                  </Field>
-                  <Field label={tr('onboarding.step1.clientCountLabel')} hint={tr('onboarding.step1.clientCountHint')}>
-                    <Input type="number" inputMode="numeric" min={0} max={200}
-                      value={clientCount} onChange={(e) => setClientCount(e.target.value)} placeholder={tr('onboarding.step1.clientCountPlaceholder')} />
-                  </Field>
-                  <Field label={tr('onboarding.step1.challengeLabel')} hint={tr('onboarding.step1.challengeHint')}>
-                    <div className="flex flex-wrap gap-2">
-                      {CHALLENGES.map((c) => {
-                        const active = challenges.includes(c);
-                        return (
-                          <button
-                            key={c}
-                            type="button"
-                            onClick={() => setChallenges((p) => toggleIn(p, c))}
-                            className={cn(
-                              'inline-flex items-center gap-1.5 h-10 px-4 rounded-full border text-sm font-medium transition-colors',
-                              active ? 'border-primary bg-primary/10 text-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
-                            )}
-                          >
-                            {active && <Check className="h-3.5 w-3.5 text-primary" />}
-                            {c}
-                          </button>
-                        );
-                      })}
+                  </div>
+
+                  <SectionLabel>{tr('onboarding.sections.howYouWork', { defaultValue: 'How you work' })}</SectionLabel>
+                  <div className="space-y-5 rounded-3xl border border-card-border bg-card p-4">
+                    <Field label={tr('onboarding.step1.mainApproachLabel', { defaultValue: 'Main approach' })}>
+                      <div className="flex flex-wrap gap-2" role="group" aria-label={tr('onboarding.step1.mainApproachLabel', { defaultValue: 'Main approach' })}>
+                        {MODALITIES.map((m) => (
+                          <Chip key={m} active={modality === m} onClick={() => setModality(m)}>{m}</Chip>
+                        ))}
+                      </div>
+                      {modality === 'Other' && (
+                        <Input className="mt-2" value={modalityOther} onChange={(e) => setModalityOther(e.target.value)} placeholder={tr('onboarding.step1.modalityOtherPlaceholder')} maxLength={60} aria-label={tr('onboarding.step1.modalityOtherPlaceholder')} />
+                      )}
+                    </Field>
+                    <div className="space-y-2">
+                      <Label htmlFor="tob-clients">{tr('onboarding.step1.clientsNowLabel', { defaultValue: 'Clients you see now' })}</Label>
+                      <Input id="tob-clients" className="w-36" type="number" inputMode="numeric" min={0} max={200}
+                        value={clientCount} onChange={(e) => setClientCount(e.target.value)} placeholder={tr('onboarding.step1.clientCountPlaceholder')} />
                     </div>
-                    {challenges.includes(CHALLENGE_OTHER) && (
-                      <Input className="mt-2" value={challengeOther} onChange={(e) => setChallengeOther(e.target.value)} placeholder={tr('onboarding.step1.challengeOtherPlaceholder')} maxLength={80} />
-                    )}
-                  </Field>
-                  <Field label={tr('onboarding.step1.referralLabel')}>
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                      {REFERRAL_SOURCES.map((r) => (
-                        <ChoiceButton key={r} active={referral === r} onClick={() => setReferral(r)}>{r}</ChoiceButton>
-                      ))}
-                    </div>
-                  </Field>
+                  </div>
+
+                  <SectionLabel>{tr('onboarding.optional')}</SectionLabel>
+                  <div className="rounded-3xl border border-card-border bg-card p-4">
+                    <Field label={tr('onboarding.step1.loseTimeLabel', { defaultValue: 'Where do you lose most time?' })}>
+                      <div className="flex flex-wrap gap-2">
+                        {CHALLENGES.map((c) => (
+                          <Chip key={c} active={challenges.includes(c)} onClick={() => setChallenges((p) => toggleIn(p, c))}>{c}</Chip>
+                        ))}
+                      </div>
+                      {challenges.includes(CHALLENGE_OTHER) && (
+                        <Input className="mt-2" value={challengeOther} onChange={(e) => setChallengeOther(e.target.value)} placeholder={tr('onboarding.step1.challengeOtherPlaceholder')} maxLength={80} aria-label={tr('onboarding.step1.challengeOtherPlaceholder')} />
+                      )}
+                    </Field>
+                  </div>
                 </>
               )}
 
@@ -1460,6 +1406,15 @@ export default function TherapistOnboarding() {
                       </dl>
                     </div>
                   </section>
+                  <div className="rounded-3xl border border-card-border bg-card p-4">
+                    <Field label={`${tr('onboarding.step1.referralLabel').replace(/\s*\*\s*$/, '')} (${tr('onboarding.optional').toLowerCase()})`}>
+                      <div className="flex flex-wrap gap-2">
+                        {REFERRAL_SOURCES.map((r) => (
+                          <Chip key={r} active={referral === r} onClick={() => setReferral(referral === r ? '' : r)}>{r}</Chip>
+                        ))}
+                      </div>
+                    </Field>
+                  </div>
                   <p className="text-sm text-muted-foreground">{tr('onboarding.step9.reviewNotice')}</p>
                 </div>
               )}
@@ -1467,13 +1422,13 @@ export default function TherapistOnboarding() {
             </motion.div>
           </AnimatePresence>
 
+          <div className="sticky bottom-0 z-10 -mx-5 mt-8 border-t border-border bg-background/95 px-5 pb-[max(env(safe-area-inset-bottom),16px)] pt-3 backdrop-blur lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:px-0 lg:pb-0 lg:backdrop-blur-none">
           {missingNow.length > 0 && (
-            <div className="mt-6 rounded-lg border border-card-border bg-muted/40 p-3" role="status">
-              <p className="text-xs font-medium text-foreground mb-1">Still needed before you can continue:</p>
-              <ul className="text-xs text-muted-foreground list-disc pl-4 space-y-0.5">
-                {missingNow.map((m) => <li key={m}>{m}</li>)}
-              </ul>
-            </div>
+            <p className="mb-2.5 text-center text-[12.5px] text-muted-foreground" role="status">
+              {missingNow.length > 2
+                ? tr('onboarding.leftToAddCount', { defaultValue: '{{count}} things left to add', count: missingNow.length })
+                : tr('onboarding.leftToAdd', { defaultValue: '{{count}} left: {{items}}', count: missingNow.length, items: missingNow.join(' and ').toLowerCase() })}
+            </p>
           )}
           <div className="flex items-center gap-3 mt-7 flex-wrap">
             {step > 1 && (
@@ -1495,7 +1450,11 @@ export default function TherapistOnboarding() {
               </Button>
             )}
           </div>
-        </div>
+          <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[12px] text-muted-foreground">
+            <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            {guest ? tr('onboarding.savedOnPhone', { defaultValue: 'Saved on this phone until you sign up' }) : tr('onboarding.progressSaved', { defaultValue: 'Your progress is saved' })}
+          </p>
+          </div>
         </div>
       </div>
       </div>
@@ -1504,15 +1463,23 @@ export default function TherapistOnboarding() {
 }
 
 // ────────────────────────────── helpers ──────────────────────────────
-function WhyPanel({ children }: { children: ReactNode }) {
-  const { t: tr } = useTranslation('therapist');
+function SectionLabel({ children }: { children: ReactNode }) {
+  return <h2 className="!mb-[-10px] mx-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{children}</h2>;
+}
+
+function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
   return (
-    <div className="flex items-start gap-2.5 p-3 rounded-lg bg-muted/40 border border-card-border mb-5">
-      <Info className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
-      <div className="text-xs text-muted-foreground">
-        <span className="font-medium text-foreground">{tr('onboarding.whyWeAsk')} </span>{children}
-      </div>
-    </div>
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={cn(
+        'inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-[13.5px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        active ? 'border-forest bg-forest text-forest-foreground' : 'border-card-border bg-background text-foreground hover:border-forest/40',
+      )}
+    >
+      {children}
+    </button>
   );
 }
 
@@ -1523,23 +1490,6 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
       {children}
       {hint && <p className="text-[11px] text-muted-foreground">{hint}</p>}
     </div>
-  );
-}
-
-function ChoiceButton({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={cn(
-        'flex min-h-12 items-center justify-between gap-2 rounded-2xl border px-4 py-2 text-left text-sm font-medium transition-all duration-200',
-        active ? 'border-primary bg-primary/10 text-foreground shadow-sm' : 'border-card-border bg-card text-foreground hover:border-primary/40 hover:bg-primary/5'
-      )}
-    >
-      <span className="min-w-0">{children}</span>
-      {active && <Check className="h-4 w-4 shrink-0 text-primary" aria-hidden />}
-    </button>
   );
 }
 
