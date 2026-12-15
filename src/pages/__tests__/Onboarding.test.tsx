@@ -63,11 +63,9 @@ describe("Onboarding Page", () => {
   it("starts by asking for a first name, with a tappable crisis-help note", () => {
     render(<Onboarding />, { initialEntries: ["/onboarding"] });
 
-    expect(screen.getByText("Step 1 of 5")).toBeInTheDocument();
+    expect(screen.getAllByText("Step 1 of 5").length).toBeGreaterThan(0);
     expect(screen.getByPlaceholderText("e.g. Alex")).toBeInTheDocument();
-    expect(screen.getByText(/emotional support/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "112" })).toHaveAttribute("href", "tel:112");
-    expect(screen.getByRole("link", { name: "crisis support" })).toHaveAttribute("href", "/get-help");
+    expect(screen.getByRole("link", { name: "Get help now" })).toHaveAttribute("href", "/get-help");
   });
 
   it("keeps Continue disabled until a first name is entered", () => {
@@ -84,7 +82,7 @@ describe("Onboarding Page", () => {
     render(<Onboarding />, { initialEntries: ["/onboarding"] });
     await goPastName();
 
-    expect(screen.getByText("Step 2 of 5")).toBeInTheDocument();
+    expect(screen.getAllByText("Step 2 of 5").length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: /continue/i })).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: "Not yet" }));
     expect(screen.getByRole("button", { name: /continue/i })).not.toBeDisabled();
@@ -97,7 +95,7 @@ describe("Onboarding Page", () => {
     fireEvent.click(screen.getByRole("button", { name: "Not yet" }));
     fireEvent.click(screen.getByRole("button", { name: /continue/i }));
 
-    expect(await screen.findByText("Step 4 of 5")).toBeInTheDocument();
+    expect((await screen.findAllByText("Step 4 of 5")).length).toBeGreaterThan(0);
   });
 
   it("goes back to the therapist question from step 4 when there is no therapist", async () => {
@@ -105,10 +103,10 @@ describe("Onboarding Page", () => {
     await goPastName();
     fireEvent.click(screen.getByRole("button", { name: "Not yet" }));
     fireEvent.click(screen.getByRole("button", { name: /continue/i }));
-    await screen.findByText("Step 4 of 5");
+    await screen.findAllByText("Step 4 of 5");
 
     fireEvent.click(screen.getByRole("button", { name: /back/i }));
-    expect(await screen.findByText("Step 2 of 5")).toBeInTheDocument();
+    expect((await screen.findAllByText("Step 2 of 5")).length).toBeGreaterThan(0);
   });
 
   it("shows the Theralink loading screen while sign-in is resolving", () => {
@@ -127,7 +125,7 @@ describe("Onboarding Page", () => {
     mockUseAuth.mockReturnValue({ user: null, profile: null, loading: false, refreshProfile: vi.fn() });
     render(<Onboarding />, { initialEntries: ["/onboarding?next=%2Ffind-support"] });
 
-    expect(screen.getByText("Step 1 of 5")).toBeInTheDocument();
+    expect(screen.getAllByText("Step 1 of 5").length).toBeGreaterThan(0);
     expect(screen.getByRole("link", { name: /already have an account/i })).toHaveAttribute("href", "/auth");
     fireEvent.change(screen.getByPlaceholderText("e.g. Alex"), { target: { value: "Ada" } });
     await waitFor(() => expect(localStorage.getItem(GUEST_DRAFT_KEY)).toContain("Ada"));

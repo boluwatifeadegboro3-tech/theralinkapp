@@ -11,6 +11,8 @@ import {
   type LifeExperienceGroupDef,
   type UserLifeExperience,
 } from '@/lib/lifeExperiences';
+import { SelfHarmHelpNote } from './SelfHarmHelpNote';
+import { SELF_HARM_ITEM_ID } from '@/lib/lifeExperiences';
 
 interface Props {
   value: UserLifeExperience[];
@@ -71,6 +73,7 @@ export function LifeExperienceStep({ value, onChange, details = {}, onDetailsCha
           />
         ))}
       </div>
+      {value.some((v) => v.items.includes(SELF_HARM_ITEM_ID)) && <SelfHarmHelpNote />}
     </div>
   );
 }

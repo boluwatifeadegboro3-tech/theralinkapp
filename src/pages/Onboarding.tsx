@@ -517,7 +517,7 @@ export default function Onboarding() {
           )}
         </div>
 
-        <div className="relative mb-6 h-24 overflow-hidden rounded-2xl lg:hidden" aria-hidden="true">
+        <div className="relative mb-7 h-40 overflow-hidden rounded-3xl lg:hidden">
           <AnimatePresence initial={false}>
             <motion.img
               key={step}
@@ -530,10 +530,19 @@ export default function Onboarding() {
               className="absolute inset-0 h-full w-full object-cover"
             />
           </AnimatePresence>
+          <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" aria-hidden="true" />
+          <div className="absolute inset-x-4 bottom-4 space-y-2">
+            <p className="text-[13px] font-semibold tracking-wide text-background">{t('onboarding.stepOf', { step, total: TOTAL })}</p>
+            <div className="flex gap-1" aria-hidden="true">
+              {Array.from({ length: TOTAL }).map((_, i) => (
+                <div key={i} className={cn('h-1.5 flex-1 rounded-full transition-all duration-500', i < step ? 'bg-background' : 'bg-background/35')} />
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Progress */}
-        <div className="mb-8 space-y-2.5">
+        {/* Progress (larger screens, beside the photo panel) */}
+        <div className="mb-8 hidden space-y-2.5 lg:block">
           <p className="text-[15px] text-foreground/80">{t('onboarding.stepOf', { step, total: TOTAL })}</p>
           <div className="flex gap-1">
             {Array.from({ length: TOTAL }).map((_, i) => (
@@ -568,19 +577,9 @@ export default function Onboarding() {
                     </p>
                   </div>
                 )}
-                <p className="text-xs text-muted-foreground">
-                  {t('onboarding.step1.whatTheralinkIs', 'Theralink is here for emotional support, understanding yourself better, and steady personal growth — alongside your therapist\'s care, not instead of it.')}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  <Trans
-                    i18nKey="onboarding.crisisNote"
-                    t={t}
-                    defaults="If you're ever in danger, call <1>112</1> or see <3>crisis support</3>."
-                    components={{
-                      1: <a href="tel:112" className="font-medium text-foreground underline underline-offset-2" />,
-                      3: <Link to="/get-help" className="font-medium text-foreground underline underline-offset-2" />,
-                    }}
-                  />
+                <p className="text-[13px] text-muted-foreground">
+                  {t('onboarding.step1.dangerLine', 'In danger right now?')}{' '}
+                  <Link to="/get-help" className="font-semibold text-forest underline underline-offset-2">{t('onboarding.step1.dangerLink', 'Get help now')}</Link>
                 </p>
               </motion.div>
             )}
@@ -698,20 +697,19 @@ export default function Onboarding() {
 
             {step === 5 && (
               <motion.div key="s8" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
-                <div
-                  className="rounded-2xl p-6 text-center"
-                  style={{ background: 'linear-gradient(135deg, #f0faf4 0%, #f5ede8 100%)' }}
-                >
-                  <div className="w-14 h-14 rounded-full bg-card/70 flex items-center justify-center mx-auto mb-4">
-                    <Lock className="h-6 w-6 text-primary" strokeWidth={2.25} />
-                  </div>
-                  <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
-                    <Trans i18nKey="onboarding.step7.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
-                  </h2>
-                  <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
-                    {t('onboarding.step7.body')}
-                  </p>
-                </div>
+                <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
+                  <Trans i18nKey="onboarding.step7.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
+                </h2>
+                <ul className="space-y-3 rounded-3xl border border-card-border bg-card p-5">
+                  {(['private', 'therapist', 'safe'] as const).map((k) => (
+                    <li key={k} className="flex items-start gap-3 text-[14.5px] leading-snug text-foreground">
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-forest/10 text-forest" aria-hidden="true">
+                        {k === 'safe' ? <Lock className="h-3.5 w-3.5" /> : <Check className="h-3.5 w-3.5" />}
+                      </span>
+                      <span>{t(`onboarding.step7.points.${k}`)}</span>
+                    </li>
+                  ))}
+                </ul>
 
                 <fieldset className="space-y-2">
                   <legend className="mb-2 text-sm font-medium text-foreground">{t('onboarding.step7.ageQuestion', 'How old are you?')}</legend>
@@ -776,27 +774,30 @@ export default function Onboarding() {
             )}
           </AnimatePresence>
 
-          <div className="flex items-center gap-3 mt-7">
-            {step > 1 && (
-              <Button variant="outline" onClick={goBack} className="flex-1">
-                <ArrowLeft className="h-4 w-4" /> {t('onboarding.back')}
-              </Button>
+          <div className="sticky bottom-0 z-10 -mx-5 mt-7 border-t border-border bg-background/95 px-5 pb-[max(env(safe-area-inset-bottom),16px)] pt-3 backdrop-blur lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:px-0 lg:pb-0 lg:backdrop-blur-none">
+            {isGuest && (
+              <p className="mb-3 flex items-center justify-center gap-1.5 text-[12px] text-muted-foreground">
+                <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                {t('onboarding.guest.storedNote')}
+              </p>
             )}
-            {step < TOTAL ? (
-              <Button variant="hero" onClick={goNext} disabled={!canNext} className="flex-1">
-                {(step === 3 && inviteCode.trim().length === 0 && !pendingInvite && !inviteConnected) ? t('onboarding.skip') : t('onboarding.continue')} <ArrowRight className="h-4 w-4" />
-              </Button>
-            ) : (
-              <Button variant="hero" onClick={handleComplete} disabled={!canNext || submitting} className="flex-1">
-                {submitting ? t('onboarding.settingUp') : isGuest ? t('onboarding.guest.createAccount', 'Create my account') : t('onboarding.enterTheralink')} <ArrowRight className="h-4 w-4" />
-              </Button>
-            )}
+            <div className="flex items-center gap-3">
+              {step > 1 && (
+                <Button variant="outline" onClick={goBack} className="flex-1">
+                  <ArrowLeft className="h-4 w-4" /> {t('onboarding.back')}
+                </Button>
+              )}
+              {step < TOTAL ? (
+                <Button variant="hero" onClick={goNext} disabled={!canNext} className="flex-1">
+                  {(step === 3 && inviteCode.trim().length === 0 && !pendingInvite && !inviteConnected) ? t('onboarding.skip') : t('onboarding.continue')} <ArrowRight className="h-4 w-4" />
+                </Button>
+              ) : (
+                <Button variant="hero" onClick={handleComplete} disabled={!canNext || submitting} className="flex-1">
+                  {submitting ? t('onboarding.settingUp') : isGuest ? t('onboarding.guest.createAccount', 'Create my account') : t('onboarding.enterTheralink')} <ArrowRight className="h-4 w-4" />
+                </Button>
+              )}
+            </div>
           </div>
-          {isGuest && (
-            <p className="mt-4 text-center text-[11.5px] text-muted-foreground">
-              {t('onboarding.guest.storedNote', 'Your answers stay on this device until you create your account.')}
-            </p>
-          )}
         </div>
       </div>
       </div>

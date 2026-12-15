@@ -184,6 +184,38 @@ const UNTIL_GROUP: Record<LifeExperienceGroup, Record<number, string>> = {
     5: 'Until then, use your plan the next time it weighs on you: the person, the place or the line.',
     6: 'Until then, read what you wrote for someone you care about, with your own name in it.',
   },
+  anxiety_and_fear: {
+    1: 'Until then, when the fear shows up, write down the time and what you were doing. Nothing else.',
+    2: 'Until then, use your plan once, even in a small moment. Note what you did and what happened.',
+    3: 'Until then, when the fear speaks, answer it with one word: "prediction". Then carry on.',
+    4: 'Until then, read the likely version once before the situation you are most nervous about.',
+    5: 'Until then, do the smallest step towards the thing you avoid, and stay with it until the fear drops a little.',
+    6: 'Until then, when you call yourself weak for being anxious, read the line you wrote for a friend.',
+  },
+  health_and_body: {
+    1: 'Until then, plan the rest of today around the energy you actually have, not the energy you wish you had.',
+    2: 'Until then, use your plan for the hardest part of the day once, and note whether it helped.',
+    3: 'Until then, when that sentence comes, add what your body did manage today.',
+    4: 'Until then, write down the one question you want to ask your GP or specialist, so it is ready.',
+    5: 'Until then, make the one change you chose to how you pace the day, even if it feels too small.',
+    6: 'Until then, rest once without earning it first, and notice that nothing bad comes of it.',
+  },
+  habits_and_coping: {
+    1: 'Until then, notice the next time the urge comes. Write the time and what was happening, then decide.',
+    2: 'Until then, put your one obstacle in place: the app moved, the bottle out of sight, the plan ready.',
+    3: 'Until then, when the urge comes, wait ten minutes before acting on it. Write what happened to the urge.',
+    4: 'Until then, try the replacement you chose once, at the time the habit usually happens.',
+    5: 'Until then, change one thing about the place or time where the habit happens most.',
+    6: 'Until then, if you slip, write one line about what happened and start again. A slip is not the end.',
+  },
+  belonging_and_identity: {
+    1: 'Until then, notice one moment today when you felt even slightly at ease, and where you were.',
+    2: 'Until then, send the message or go to the place you chose. A short first step is enough.',
+    3: 'Until then, when that belief comes, ask whether it is about you or about the room you are in.',
+    4: 'Until then, keep your list of the people and places where you can be yourself somewhere you can see it.',
+    5: 'Until then, use your plan the next time it happens: who you will tell and what you will do afterwards.',
+    6: 'Until then, read what you wrote about what makes you, you. Say one line of it out loud.',
+  },
 };
 
 interface DayStep { ask: string; lens: string }
@@ -270,6 +302,38 @@ const STEPS: Record<LifeExperienceGroup, Record<number, DayStep>> = {
     5: { ask: 'When does it weigh most: being asked how you are, being alone at night, around certain people?', lens: 'For that moment, write what you will do: a person to message, a place to go, a line that is true without telling everything.' },
     6: { ask: 'What does shame say about you?', lens: 'Write it, then what you would say to someone you care about. If part of this is not safe to carry alone, Get help lists people you can talk to today.' },
   },
+  anxiety_and_fear: {
+    1: { ask: 'What are you most afraid of right now, in one plain sentence?', lens: 'Write it, then where and when the fear shows up most. Finish with one thing it has stopped you doing lately.' },
+    2: { ask: 'When does the anxiety peak: a place, a time of day, a kind of situation?', lens: 'For that moment, write what you will do: put your feet flat and name five things you can see, carry on with the task slowly, or text one person. Decide it now so you do not have to decide it then.' },
+    3: { ask: 'What does the fear predict will happen?', lens: 'Write the prediction word for word, as frightening as it sounds.' },
+    4: { ask: 'How many times has that prediction come true, and what is most likely instead?', lens: 'Write the most likely version, then what you would do if the feared thing did happen. Most people find they could cope with more than the fear says.' },
+    5: { ask: 'What do you avoid because of it?', lens: 'List those things from easiest to hardest. Choose the easiest and plan when you will do a small version of it this week.' },
+    6: { ask: 'What do you call yourself for being anxious?', lens: 'Write it, then what you would say to a friend who felt this. Anxiety is a body trying to protect you, not a flaw.' },
+  },
+  health_and_body: {
+    1: { ask: 'How is your health affecting your days right now?', lens: 'Write what has changed: what you can no longer do, what takes longer, what you worry about. Then one thing your body still lets you enjoy.' },
+    2: { ask: 'Which part of the day is hardest for your body?', lens: 'Plan that part: what you will do less of, what you will ask someone to help with, and how you will rest before it rather than after.' },
+    3: { ask: 'What does your mind say about your body or your health?', lens: 'Catch the sentence, such as "I am useless now" or "It will only get worse".' },
+    4: { ask: 'What do you actually know about your health, and what are you guessing?', lens: 'Separate the two. Write the questions you could take to your GP or specialist so the guessing has somewhere to go.' },
+    5: { ask: 'What makes it worse: overdoing it on good days, poor sleep, stress, skipped meals?', lens: 'Choose the one you can change this week and write how. Pacing means doing a little less on good days so bad days come less often.' },
+    6: { ask: 'What do you tell yourself when you have to rest or cancel?', lens: 'Write it, then what you would say to a friend with the same body. Write one thing you will stop apologising for.' },
+  },
+  habits_and_coping: {
+    1: { ask: 'What is the habit, and what does it do for you in the moment?', lens: 'Be honest about what it gives you: relief, numbness, a break, a reward. Then write what it costs you afterwards.' },
+    2: { ask: 'When and where does it happen most?', lens: 'Choose one obstacle you can put in its way: delete the app from your home screen, keep it out of the house, tell someone your plan. Write exactly what you will change.' },
+    3: { ask: 'What does your mind say just before you do it?', lens: 'Catch the sentence, such as "Just this once" or "I deserve it after today".' },
+    4: { ask: 'What else could give you some of what the habit gives?', lens: 'Write two things you could do instead in that moment, such as a walk round the block, a shower, calling someone or a glass of water first. Pick one to try next time.' },
+    5: { ask: 'What tends to set it off: a feeling, a time, a person, being tired or bored?', lens: 'For the trigger that happens most, write what you will do in the ten minutes after it.' },
+    6: { ask: 'What do you say to yourself after you have done it?', lens: 'Write it, then a fairer line that admits it happened and names what you will do next. Shame tends to feed the habit; a plan weakens it.' },
+  },
+  belonging_and_identity: {
+    1: { ask: 'Where do you feel most out of place, and where do you feel most at ease?', lens: 'Write both. Then one thing the places where you feel at ease have in common.' },
+    2: { ask: 'Who or what helps you feel you belong, even a little?', lens: 'Choose one way to have more of it this week: a message, a group, a place, a call home. Write when.' },
+    3: { ask: 'What do you believe about yourself because of how others have treated you or seen you?', lens: 'Write that belief as one sentence.' },
+    4: { ask: 'What is true about that belief, and what came from other people\'s view of you?', lens: 'Separate the two. Write a version that belongs to you, not to them.' },
+    5: { ask: 'What tends to make you feel most different or unwelcome?', lens: 'For the one that happens most, write what you will do: who you will tell, how you will look after yourself afterwards, and whether it needs reporting.' },
+    6: { ask: 'What would you like people to understand about you?', lens: 'Write it as if to someone who wanted to know. Then write one thing about who you are that you are proud of.' },
+  },
 };
 
 /** Steps written for one exact situation; they replace the wider area's step for that day. */
@@ -332,6 +396,30 @@ const ITEM_STEPS: Record<string, Partial<Record<number, DayStep>>> = {
   },
   thoughts_that_scare_me: {
     2: { ask: 'When do these thoughts come, and how strong do they get?', lens: 'Write who you can tell when they come: one person, and a helpline number saved in your phone. If any of them are about harming yourself or someone else, open Get help now; this is not something to manage alone.' },
+  },
+  panic_attacks: {
+    2: { ask: 'When do the attacks tend to come, and what do you do when one starts?', lens: 'Write what you will do next time: stay where you are, put your feet flat, name what you can see, and remind yourself that a panic attack peaks and passes within minutes. If the symptoms are new, see a doctor to rule out other causes.' },
+  },
+  health_worries: {
+    2: { ask: 'How often do you check your body or search symptoms?', lens: 'Set one rule for this week: when the worry comes, wait 30 minutes and do something active before you check or search. Write any real symptom down for your GP instead of searching it.' },
+  },
+  drinking_more_than_id_like: {
+    2: { ask: 'When do you drink more than you meant to, and how much is it in a usual week?', lens: 'Write the number honestly. Then choose one drink-free day this week and what you will do that evening instead. If stopping makes you shaky or unwell, speak to your GP before cutting down.' },
+  },
+  cant_stop_scrolling: {
+    2: { ask: 'When do you scroll most, and how do you feel when you stop?', lens: 'Choose one change for this week: the phone charges outside the bedroom, or the app comes off your home screen. Write what you will do in the first ten minutes of that time instead.' },
+  },
+  hurt_myself_when_too_much: {
+    2: { ask: 'When does the urge to hurt yourself usually come?', lens: 'Write three things you will try first when it comes: hold ice, go where other people are, call or text someone. Save a helpline number in your phone now. If you are in danger or have hurt yourself badly, open Get help now.' },
+  },
+  eating_hard_to_manage: {
+    2: { ask: 'When is eating hardest: certain meals, times, places or feelings?', lens: 'Write the regular meal times you will aim for this week, even small meals. If eating feels out of control or you are restricting, speak to your GP; eating difficulties are best worked through with support.' },
+  },
+  racism_or_discrimination: {
+    2: { ask: 'What happened, and how has it stayed with you?', lens: 'Write the facts and the date. Then write who you could tell or report it to, and one person or community who understands without needing it explained.' },
+  },
+  might_be_neurodivergent: {
+    2: { ask: 'What makes you think you might be neurodivergent?', lens: 'Write the examples, from childhood to now. Then decide whether you want to ask your GP about an assessment, and write the first sentence you would say.' },
   },
 };
 

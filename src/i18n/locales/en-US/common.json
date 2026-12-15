@@ -915,5 +915,9 @@
     "again": "Do it again",
     "disclaimer": "Theralink is not an emergency service. If you might hurt yourself or someone else,",
     "disclaimerLink": "find urgent help now"
+  },
+  "selfHarmHelpNote": {
+    "body": "Thank you for telling us. You deserve support with this.",
+    "link": "Get help now"
   }
 }

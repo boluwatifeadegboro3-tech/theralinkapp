@@ -1,3 +1,5 @@
+import { SelfHarmHelpNote } from '@/components/onboarding/SelfHarmHelpNote';
+import { SELF_HARM_ITEM_ID } from '@/lib/lifeExperiences';
 import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -35,6 +37,10 @@ const GROUP_IMAGE: Partial<Record<LifeExperienceGroup, string>> = {
   parenthood: MOMENT_IMAGES['asking-for-help'],
   big_life_moments: MOMENT_IMAGES['life-figured-out'],
   hidden_struggles: MOMENT_IMAGES['numb'],
+  anxiety_and_fear: MOMENT_IMAGES['panicky'],
+  health_and_body: MOMENT_IMAGES['rest-guilt'],
+  habits_and_coping: MOMENT_IMAGES['restless'],
+  belonging_and_identity: MOMENT_IMAGES['lonely'],
 };
 const GROUP_SHORT: Partial<Record<LifeExperienceGroup, string>> = {
   daily_life_and_self: 'Daily life',
@@ -46,6 +52,10 @@ const GROUP_SHORT: Partial<Record<LifeExperienceGroup, string>> = {
   parenthood: 'Parenting',
   big_life_moments: 'Big changes',
   hidden_struggles: 'Unspoken',
+  anxiety_and_fear: 'Anxiety',
+  health_and_body: 'Health',
+  habits_and_coping: 'Habits',
+  belonging_and_identity: 'Belonging',
 };
 
 // One background regenerate shortly after the last change, so the dashboard
@@ -365,6 +375,7 @@ export default function FocusAreas() {
                 </section>
               );
             })()}
+            {selected.has(SELF_HARM_ITEM_ID) && <div className="mt-4 max-w-2xl"><SelfHarmHelpNote /></div>}
             </>)}
 
             {isDetails && (() => {
