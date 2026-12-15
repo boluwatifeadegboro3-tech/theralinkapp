@@ -25,13 +25,13 @@ const openTab = (name: string) => fireEvent.mouseDown(screen.getByRole('tab', { 
 describe('visible superbills', () => {
   it('starts with the two setup steps and keeps draft receipt details mounted between tabs', async () => {
     const { container } = render(<TherapistBillingHub />);
-    expect(screen.getByRole('tab', { name: 'Getting paid' })).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByText('1 Save your fee')).toBeVisible();
-    expect(screen.getByText('2 Set up card payments')).toBeVisible();
+    expect(screen.getByRole('tab', { name: 'Get paid' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByText('Save your fee')).toBeVisible();
+    expect(screen.getByText('Set up card payments')).toBeVisible();
     openTab('Superbills');
     fireEvent.click(await screen.findByRole('button', { name: 'Edit' }));
     fireEvent.change(await screen.findByLabelText('Registration number'), { target: { value: 'UNSAVED' } });
-    openTab('Your plan');
+    openTab('Plan');
     expect(screen.getByText('Subscription options')).toBeVisible();
     openTab('Superbills');
     expect(screen.getByLabelText('Registration number')).toHaveValue('UNSAVED');
@@ -82,7 +82,7 @@ describe('visible superbills', () => {
     openTab('Superbills');
     await screen.findByRole('button', { name: 'Download sample PDF' });
     fireEvent.keyDown(screen.getByRole('combobox', { name: 'Session to preview' }), { key: 'ArrowDown' });
-    fireEvent.click(await screen.findByRole('option', { name: '2026-11-27 · 60.00 GBP · paid' }));
+    fireEvent.click(await screen.findByRole('option', { name: /Client display name · .* · £60\.00 · paid/ }));
     fireEvent.click(await screen.findByRole('button', { name: 'Download superbill' }));
     await waitFor(() => expect(download).toHaveBeenCalledWith(expect.objectContaining({ sessionDate: '2026-11-27', amount: 60, paidStatus: 'paid', cptCode: null, diagnosisCode: null })));
   });
