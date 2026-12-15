@@ -130,16 +130,23 @@ export function TherapistSettingsView({
   const body: Record<Panel, React.ReactNode> = {
     discoverability: <DiscoverabilitySection />,
     messaging: (
-      <div className="space-y-4">
-        <div className="flex items-center justify-between gap-4 rounded-xl border border-card-border p-3">
-          <div>
-            <Label htmlFor="allow-client-messaging" className="text-sm">{t('therapistSettingsView.allowMessagingLabel')}</Label>
-            <p className="text-xs text-muted-foreground">{t('therapistSettingsView.allowMessagingDesc')}</p>
-          </div>
-          <Switch id="allow-client-messaging" checked={allowMessaging} onCheckedChange={handleToggleMessaging} />
-        </div>
-        <BoundariesCard />
-        <QuietModeCard />
+      <div className="space-y-6">
+        <p className="-mt-2 text-[13.5px] text-muted-foreground">{t('therapistSettingsView.messagingIntro', 'How clients can reach you, and what they can expect.')}</p>
+        <BoundariesCard
+          messagingToggle={
+            <div className="flex items-center justify-between gap-4 px-4 py-3.5">
+              <div>
+                <Label htmlFor="allow-client-messaging" className="text-[15px] font-semibold">{t('therapistSettingsView.allowMessagingShort', 'Allow messages between sessions')}</Label>
+                <p className="mt-0.5 text-[12.5px] text-muted-foreground">{t('therapistSettingsView.allowMessagingDescShort', 'Crisis-language alerts always reach you. This switch saves straight away.')}</p>
+              </div>
+              <Switch id="allow-client-messaging" checked={allowMessaging} onCheckedChange={handleToggleMessaging} />
+            </div>
+          }
+        />
+        <section className="space-y-2" aria-labelledby="mb-notifications">
+          <h3 id="mb-notifications" className="px-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-muted-foreground">{t('therapistSettingsView.yourNotifications', 'Your notifications')}</h3>
+          <QuietModeCard />
+        </section>
       </div>
     ),
     notifications: <TherapistNotificationPreferencesCard />,

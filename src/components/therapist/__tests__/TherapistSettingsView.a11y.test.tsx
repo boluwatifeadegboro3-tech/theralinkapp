@@ -19,7 +19,7 @@ vi.mock("@/components/settings/DiscoverabilitySection", () => ({
 vi.mock("@/components/settings/SecuritySettings", () => ({ SecuritySettings: () => <div data-testid="security" /> }));
 vi.mock("@/components/settings/BugReportCard", () => ({ BugReportCard: () => <div data-testid="bug-report" /> }));
 vi.mock("../QuietModeCard", () => ({ QuietModeCard: () => <div data-testid="quiet-mode" /> }));
-vi.mock("../BoundariesCard", () => ({ BoundariesCard: () => <div data-testid="boundaries" /> }));
+vi.mock("../BoundariesCard", () => ({ BoundariesCard: ({ messagingToggle }: { messagingToggle?: React.ReactNode }) => <div data-testid="boundaries">{messagingToggle}</div> }));
 vi.mock("../settings/TherapistNotificationPreferencesCard", () => ({
   TherapistNotificationPreferencesCard: () => <div data-testid="notif-prefs" />,
 }));

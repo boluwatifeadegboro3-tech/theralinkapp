@@ -20,7 +20,7 @@ describe("BoundariesCard accessibility", () => {
     const { container } = render(<BoundariesCard />);
     const quietHoursSwitch = await screen.findByRole("switch");
     fireEvent.click(quietHoursSwitch);
-    await waitFor(() => expect(screen.getByLabelText(/from/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByLabelText(/^from$/i)).toBeInTheDocument());
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();
