@@ -63,4 +63,15 @@ describe('therapist invitation acceptance', () => {
     await waitFor(() => expect(state.rpc).toHaveBeenCalledWith('decline_client_invitation', { _token: 'test-invite' }));
     expect(state.rpc.mock.calls.some(call => call[0] === 'accept_client_invitation' || call[0] === 'accept_invite_token')).toBe(false);
   });
+  it('shows the message and what is shared, with no accessibility violations', async () => {
+    state.rpc.mockImplementation(async (name: string) => name === 'verify_client_invitation'
+      ? { data: [{ invitation_id: 'email', therapist_user_id: 'therapist', therapist_display_name: 'Dr Reader', therapist_photo_url: null, therapist_modality: 'CBT', invited_email: 'client@example.com', message: 'Looking forward to working together.', status: 'pending', expires_at: '2030-01-01' }], error: null }
+      : { data: { ok: true }, error: null });
+    const { container } = render(<Invitation />, { initialEntries: ['/invite/test-invite'] });
+    await screen.findByRole('button', { name: /accept invitation/i });
+    expect(screen.getByText('Looking forward to working together.')).toBeInTheDocument();
+    expect(screen.getByText(/the rest stays private/i)).toBeInTheDocument();
+    expect(screen.getByText(/stop any time/i)).toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+  });
 });

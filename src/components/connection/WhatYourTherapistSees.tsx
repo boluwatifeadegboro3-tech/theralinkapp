@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Eye, EyeOff, Unplug } from 'lucide-react';
+import { Eye, EyeOff, Lock, Unplug } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Switch } from '@/components/ui/switch';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { hasEarlierUnsharedEntries } from '@/lib/earlierEntries';
@@ -29,8 +30,10 @@ export async function saveShareHistoryChoice(userId: string, share: boolean): Pr
  * code, onboarding, inviting their own therapist), so nobody connects without
  * knowing what is shared. Matches the sharing rule: from connection onwards.
  */
-export function WhatYourTherapistSees({ compact = false, shareHistory, onShareHistoryChange }: {
+export function WhatYourTherapistSees({ compact = false, variant = 'card', shareHistory, onShareHistoryChange }: {
   compact?: boolean;
+  /** 'rows': titled rows with icon tiles and an on/off switch (the accept-invitation page). */
+  variant?: 'card' | 'rows';
   /** When given, offers the optional "also share what I've written before today" choice (off by default), but only to people who have earlier entries. */
   shareHistory?: boolean;
   onShareHistoryChange?: (share: boolean) => void;
@@ -53,6 +56,50 @@ export function WhatYourTherapistSees({ compact = false, shareHistory, onShareHi
     { icon: EyeOff, text: t('connectSharing.neverSees', 'Nothing from before today unless you choose to share it, and never your conversations with Thera.') },
     { icon: Unplug, text: t('connectSharing.stop', 'You can disconnect at any time, and sharing stops straight away.') },
   ];
+  if (variant === 'rows') {
+    const label = 'mx-1 mb-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground';
+    const items = [
+      { icon: Eye, title: t('connectSharing.rows.seesTitle', 'They see new entries'), body: t('connectSharing.rows.seesBody', 'Check-ins, writing and practices from today') },
+      { icon: Lock, title: t('connectSharing.rows.privateTitle', 'The rest stays private'), body: t('connectSharing.rows.privateBody', 'Older entries, private ones and Thera chats') },
+      { icon: Unplug, title: t('connectSharing.rows.stopTitle', 'Stop any time'), body: t('connectSharing.rows.stopBody', 'Disconnect and sharing ends at once') },
+    ];
+    return (
+      <div className="text-left">
+        <section aria-labelledby="what-therapist-sees">
+          <h2 id="what-therapist-sees" className={label}>{t('connectSharing.rows.heading', 'If you accept')}</h2>
+          <ul className="overflow-hidden rounded-3xl border border-border bg-card divide-y divide-border/70">
+            {items.map(({ icon: Icon, title, body }) => (
+              <li key={title} className="flex items-center gap-3.5 p-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest/10" aria-hidden="true">
+                  <Icon className="h-5 w-5 text-forest" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-semibold text-foreground">{title}</span>
+                  <span className="block text-sm text-muted-foreground">{body}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        {onShareHistoryChange && hasEarlier && (
+          <section aria-labelledby="share-history-heading" className="mt-6">
+            <h2 id="share-history-heading" className={label}>{t('connectSharing.rows.optional', 'Optional')}</h2>
+            <div className="flex items-center gap-4 rounded-3xl border border-border bg-card p-4">
+              <label htmlFor="share-history-on-connect" className="min-w-0 flex-1 cursor-pointer">
+                <span className="block font-semibold text-foreground">{t('connectSharing.rows.historyTitle', 'Also share what I wrote before')}</span>
+                <span className="block text-sm text-muted-foreground">{t('connectSharing.rows.historyBody', 'Helps them understand you faster. Change it later in My therapist.')}</span>
+              </label>
+              <Switch
+                id="share-history-on-connect"
+                checked={!!shareHistory}
+                onCheckedChange={(v) => onShareHistoryChange(v === true)}
+              />
+            </div>
+          </section>
+        )}
+      </div>
+    );
+  }
   return (
     <section aria-labelledby="what-therapist-sees" className={`rounded-2xl border border-border bg-card text-left ${compact ? 'p-3' : 'p-4'}`}>
       <h2 id="what-therapist-sees" className="text-sm font-semibold text-foreground">

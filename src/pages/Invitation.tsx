@@ -4,9 +4,10 @@ import { useTranslation, Trans } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
-import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { UserPlus, CheckCircle2, AlertTriangle, Clock, XCircle, Ban, Mail } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, AlertTriangle, Clock, XCircle, Ban, Mail } from 'lucide-react';
+import heroPhoto from '@/assets/therapist-workspace-hero.webp';
+import { useSmartBack } from '@/hooks/useSmartBack';
 import { BrandLoader } from '@/components/BrandLoader';
 import { SupportLink } from '@/components/shared/SupportLink';
 import { WhatYourTherapistSees, saveShareHistoryChoice } from '@/components/connection/WhatYourTherapistSees';
@@ -62,6 +63,7 @@ export default function Invitation() {
   const { token = '' } = useParams<{ token: string }>();
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const { goBack } = useSmartBack('/dashboard');
   const { toast } = useToast();
   const [ui, setUi] = useState<UI>({ kind: 'loading' });
   const [shareHistory, setShareHistory] = useState(false);
@@ -230,10 +232,23 @@ export default function Invitation() {
     setUi({ kind: 'declined', invite });
   };
 
+  const usesHeader = ui.kind === 'login-required' || ui.kind === 'email-mismatch' || ui.kind === 'ready' || ui.kind === 'busy';
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background px-4 py-8 pb-28 md:pb-8">
-      <Card className="max-w-md w-full">
-        <CardContent className="p-8 space-y-5">
+    <div className="min-h-screen bg-background pb-28 md:pb-10">
+      <div className="relative h-44 overflow-hidden sm:h-52">
+        <img src={heroPhoto} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-forest/30 to-forest/60" aria-hidden="true" />
+        <button
+          type="button"
+          onClick={() => goBack()}
+          aria-label={t('invitationPage.back', 'Back')}
+          className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-background/85 text-foreground backdrop-blur focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+        </button>
+      </div>
+      <div className="relative mx-auto max-w-md px-5">
+        <div className={usesHeader ? '-mt-10 space-y-5' : 'mt-6 space-y-5 rounded-3xl border border-border bg-card p-6'}>
           {ui.kind === 'loading' && (
             <div className="text-center space-y-3">
               <BrandLoader size="lg" className="mx-auto" />
@@ -415,17 +430,17 @@ export default function Invitation() {
           {(ui.kind === 'ready' || ui.kind === 'busy') && (
             <InviteHeader invite={ui.invite}>
               {ui.invite.message && (
-                <div className="rounded-lg bg-muted/40 border border-border p-3">
-                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">{t('invitationPage.personalMessage')}</p>
-                  <p className="text-sm text-foreground italic">"{ui.invite.message}"</p>
-                </div>
+                <blockquote className="border-l-[3px] border-forest/25 pl-3.5 text-left text-[15px] leading-relaxed text-foreground/85">
+                  <span className="sr-only">{t('invitationPage.personalMessage')}: </span>
+                  {ui.invite.message}
+                </blockquote>
               )}
-              <WhatYourTherapistSees shareHistory={shareHistory} onShareHistoryChange={setShareHistory} />
-              <div className="flex flex-col sm:flex-row gap-2">
-                <Button onClick={handleAccept} disabled={ui.kind === 'busy'} className="flex-1">
-                  {ui.kind === 'busy' ? <><BrandLoader className="h-4 w-4 mr-2 animate-spin" /> {t('invitationPage.working')}</> : t('invitationPage.acceptInvitation')}
+              <WhatYourTherapistSees variant="rows" shareHistory={shareHistory} onShareHistoryChange={setShareHistory} />
+              <div className="space-y-2 pt-1">
+                <Button onClick={handleAccept} disabled={ui.kind === 'busy'} className="h-12 w-full rounded-full text-base">
+                  {ui.kind === 'busy' ? <><BrandLoader className="mr-2 h-4 w-4" /> {t('invitationPage.working')}</> : t('invitationPage.acceptInvitation')}
                 </Button>
-                <Button onClick={handleDecline} disabled={ui.kind === 'busy'} variant="outline" className="flex-1">
+                <Button onClick={handleDecline} disabled={ui.kind === 'busy'} variant="ghost" className="h-11 w-full rounded-full text-muted-foreground">
                   {t('invitationPage.decline')}
                 </Button>
               </div>
@@ -452,16 +467,15 @@ export default function Invitation() {
               <Button variant="outline" onClick={() => navigate('/')} className="w-full">{t('invitationPage.goToHome')}</Button>
             </div>
           )}
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   );
 }
 
 function InviteHeader({ invite, children }: { invite: VerifyRow; children: React.ReactNode }) {
   const [imgOk, setImgOk] = useState(!!invite.therapist_photo_url);
-  const initials = (invite.therapist_display_name || 'T')
-    .split(' ').filter(Boolean).slice(0, 2).map(s => s[0]?.toUpperCase()).join('') || 'T';
+  const initials = (invite.therapist_display_name || 'T').replace(/^(Dr|Mr|Mrs|Ms|Mx|Prof)\.?\s+/i, '').charAt(0).toUpperCase() || 'T';
   return (
     <div className="space-y-5">
       <div className="text-center space-y-3">
@@ -470,22 +484,20 @@ function InviteHeader({ invite, children }: { invite: VerifyRow; children: React
             src={invite.therapist_photo_url}
             alt={invite.therapist_display_name}
             onError={() => setImgOk(false)}
-            className="w-20 h-20 rounded-full object-cover mx-auto border border-border"
+            className="mx-auto h-20 w-20 rounded-full border-4 border-background object-cover"
           />
         ) : (
-          <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto border border-primary/20">
-            <span className="text-2xl font-semibold text-primary" style={{ fontFamily: 'var(--font-display)' }}>
-              {initials}
-            </span>
+          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border-4 border-background bg-forest" aria-hidden="true">
+            <span className="font-serif text-3xl text-primary-foreground">{initials}</span>
           </div>
         )}
         <div>
-          <p className="text-xs text-muted-foreground">Invitation from</p>
-          <h1 className="text-xl font-semibold text-foreground" style={{ fontFamily: 'var(--font-display)' }}>
+          <p className="text-sm text-muted-foreground">Invitation from</p>
+          <h1 className="mt-0.5 font-serif text-3xl font-normal text-foreground">
             {invite.therapist_display_name}
           </h1>
           {invite.therapist_modality && (
-            <p className="text-xs text-muted-foreground mt-0.5">{invite.therapist_modality}</p>
+            <p className="mt-0.5 text-sm text-muted-foreground">{invite.therapist_modality}</p>
           )}
         </div>
       </div>
