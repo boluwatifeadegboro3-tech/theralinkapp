@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { readGuestDraft } from '@/lib/guestOnboarding';
 import { Trans, useTranslation } from 'react-i18next';
-import { Mail, Lock, ArrowRight, Eye, EyeOff, ArrowLeft, CheckCircle, Gift, Heart, ShieldCheck, Users } from 'lucide-react';
+import { Mail, Lock, ArrowRight, Eye, EyeOff, ArrowLeft, CheckCircle, Users, BookOpenCheck } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { lovable } from '@/integrations/lovable/index';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -68,8 +68,8 @@ export default function Auth() {
   usePageMeta(PAGE_META.auth);
   const { t } = useTranslation('auth');
   const BRAND_FEATURES = [
-    { icon: Heart, title: t('authPage.brandFeatures.privateSafe.title'), desc: t('authPage.brandFeatures.privateSafe.desc') },
-    { icon: ShieldCheck, title: t('authPage.brandFeatures.evidenceBased.title'), desc: t('authPage.brandFeatures.evidenceBased.desc') },
+    { icon: Lock, title: t('authPage.brandFeatures.privateSafe.title'), desc: t('authPage.brandFeatures.privateSafe.desc') },
+    { icon: BookOpenCheck, title: t('authPage.brandFeatures.evidenceBased.title'), desc: t('authPage.brandFeatures.evidenceBased.desc') },
     { icon: Users, title: t('authPage.brandFeatures.communitySupport.title'), desc: t('authPage.brandFeatures.communitySupport.desc') },
   ];
   const [searchParams] = useSearchParams();

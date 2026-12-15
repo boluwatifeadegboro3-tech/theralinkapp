@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Bot, Brain, ChevronRight, EyeOff, FileCheck, Lock, ShieldCheck, Trash2, UserCheck } from 'lucide-react';
+import { Bot, ChevronRight, EyeOff, FileCheck, Lock, ShieldCheck, Trash2, UserCheck, BookOpenCheck } from 'lucide-react';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import heroPhoto from '@/assets/auth-misty-river.webp';
@@ -19,7 +19,7 @@ export default function Trust() {
   ];
   const learn = [
     { icon: ShieldCheck, title: t('trustCentre.learn.security.title', 'Security and privacy'), body: t('trustCentre.learn.security.body', 'How your data is protected.'), to: '/security-privacy' },
-    { icon: Brain, title: t('trustCentre.learn.clinical.title', 'Clinical evidence'), body: t('trustCentre.learn.clinical.body', 'The research behind the tools.'), to: '/clinical-evidence' },
+    { icon: BookOpenCheck, title: t('trustCentre.learn.clinical.title', 'Clinical evidence'), body: t('trustCentre.learn.clinical.body', 'The research behind the tools.'), to: '/clinical-evidence' },
     { icon: Bot, title: t('trustCentre.learn.ai.title', 'How AI is used'), body: t('trustCentre.learn.ai.body', 'What it does, and never does.'), to: '/ai-transparency' },
     { icon: FileCheck, title: t('trustCentre.learn.compliance.title', 'Privacy and compliance'), body: t('trustCentre.learn.compliance.body', 'GDPR and regional detail.'), to: '/dpia' },
   ];

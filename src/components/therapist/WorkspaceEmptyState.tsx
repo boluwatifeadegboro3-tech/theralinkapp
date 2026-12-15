@@ -1,9 +1,9 @@
-import { ClipboardList, UserPlus, Brain, Notebook, Target, MessageCircle, Receipt } from 'lucide-react';
+import { ClipboardList, UserPlus, Notebook, Target, MessageCircle, Receipt } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { TherapistView } from './TherapistSidebar';
 
 const SECTIONS = [
-  { icon: Brain, title: 'Session prep', text: 'A summary of check-ins and activity since your last session.' },
+  { icon: ClipboardList, title: 'Session prep', text: 'A summary of check-ins and activity since your last session.' },
   { icon: Notebook, title: 'Notes', text: 'Private session notes and history.' },
   { icon: Target, title: 'Treatment plan', text: 'Concerns, goals, approach and between-session work, shared with the client when you choose.' },
   { icon: MessageCircle, title: 'Messages', text: 'Secure messages with the client.' },

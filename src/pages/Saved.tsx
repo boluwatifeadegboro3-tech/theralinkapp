@@ -2,8 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { formatDistanceToNow } from '@/lib/dateFormat';
-import { ArrowRight, Check, Footprints, History, MoreHorizontal, PenLine, X, type LucideIcon } from 'lucide-react';
-import { TheralinkMark } from '@/components/TheralinkMark';
+import { ArrowRight, Check, Footprints, History, MoreHorizontal, PenLine, X, Wrench, type LucideIcon } from 'lucide-react';
 import { useSavedWork, type SavedWorkItem } from '@/hooks/useSavedWork';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { Button } from '@/components/ui/button';
@@ -17,7 +16,7 @@ type GroupKey = 'all' | 'writing' | 'exercises' | 'guidedTracks';
 
 const GROUP_DEFS: { key: Exclude<GroupKey, 'all'>; kinds: SavedWorkItem['kind'][]; icon: LucideIcon }[] = [
   { key: 'writing', kinds: ['journal'], icon: PenLine },
-  { key: 'exercises', kinds: ['tool', 'exposure_ladder', 'thought_challenge'], icon: TheralinkMark },
+  { key: 'exercises', kinds: ['tool', 'exposure_ladder', 'thought_challenge'], icon: Wrench },
   { key: 'guidedTracks', kinds: ['track'], icon: Footprints },
 ];
 

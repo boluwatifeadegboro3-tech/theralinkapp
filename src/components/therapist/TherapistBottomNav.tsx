@@ -1,7 +1,6 @@
 import { createPortal } from 'react-dom';
 import { Button } from '@/components/ui/button';
-import { CalendarDays, Home, Users, Inbox, MoreHorizontal, Bell, CheckSquare, UserCircle, CreditCard, Settings, MessageCircle, LogOut, BookMarked, PanelsTopLeft } from 'lucide-react';
-import { TheralinkMark } from '@/components/TheralinkMark';
+import { CalendarDays, Home, Users, Inbox, MoreHorizontal, Bell, CheckSquare, UserCircle, CreditCard, Settings, MessageCircle, LogOut, BookMarked, PanelsTopLeft, LineChart } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -38,7 +37,7 @@ const MORE_MAIN_ITEMS: NavItem[] = [
 ];
 
 const MORE_PRACTICE_ITEMS: NavItem[] = [
-  { key: 'insights', labelKey: 'therapistBottomNav.items.insights', icon: TheralinkMark },
+  { key: 'insights', labelKey: 'therapistBottomNav.items.insights', icon: LineChart },
 ];
 
 const MORE_MANAGE_ITEMS: NavItem[] = [

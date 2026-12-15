@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Moon, Repeat, Zap } from 'lucide-react';
+import { ArrowLeft, LifeBuoy, CalendarCheck, Headphones } from 'lucide-react';
 import { SleepSounds } from '@/components/library/SleepSounds';
 import { Button } from '@/components/ui/button';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
@@ -127,9 +127,9 @@ export default function Toolkit() {
               aria-label={t('toolkitPage.sectionsAriaLabel')}
             >
               {([
-                { id: 'exercises' as View, icon: Zap, label: 'Quick relief', hint: 'When you need help now' },
-                { id: 'skills' as View, icon: Repeat, label: 'Daily practice', hint: 'Build calm over time' },
-                { id: 'sounds' as View, icon: Moon, label: 'Sounds', hint: 'Rain, sea and wind-downs' },
+                { id: 'exercises' as View, icon: LifeBuoy, label: 'Quick relief', hint: 'When you need help now' },
+                { id: 'skills' as View, icon: CalendarCheck, label: 'Daily practice', hint: 'Build calm over time' },
+                { id: 'sounds' as View, icon: Headphones, label: 'Sounds', hint: 'Rain, sea and wind-downs' },
               ]).map((tab) => {
                 const Icon = tab.icon;
                 const active = view === tab.id;

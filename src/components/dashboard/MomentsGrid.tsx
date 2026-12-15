@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Wind, Anchor, Cloud, Flame, HeartCrack, Waves, HeartPulse, Brain, MoonStar, CloudRain, Snowflake, UserRound, Zap, LifeBuoy, Activity, Footprints, Sprout, VolumeX, Heart, Scale, Compass, MessageSquare } from 'lucide-react';
+import { Anchor, Flame, HeartCrack, Waves, HeartPulse, Brain, MoonStar, CloudRain, Snowflake, UserRound, Zap, LifeBuoy, Activity, Footprints, VolumeX, Scale, BatteryLow, CircleHelp, CloudFog, Construction, SlidersHorizontal, Hand, HandHelping, HeartHandshake, Layers, MessageCircleHeart, MessageSquareX, RotateCcw, ShieldAlert, Signpost, Sofa, Users } from 'lucide-react';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { fireMilestone } from '@/lib/milestones';
 import { useAdaptiveOrder } from '@/hooks/useAdaptiveOrder';
@@ -37,9 +37,9 @@ interface Moment {
 
 const MOMENTS: Moment[] = [
   { id: 'spiralling', icon: Waves, labelKey: 'tileSpiralling', to: '/moments/spiralling', focusAffinity: ['mind_wont_switch_off'] },
-  { id: 'overwhelmed', icon: Cloud, labelKey: 'tileOverwhelmed', to: '/moments/overwhelmed', focusAffinity: ['everything_heavier', 'burnt_out', 'new_baby', 'caring_for_someone'] },
+  { id: 'overwhelmed', icon: Layers, labelKey: 'tileOverwhelmed', to: '/moments/overwhelmed', focusAffinity: ['everything_heavier', 'burnt_out', 'new_baby', 'caring_for_someone'] },
   { id: 'ground', icon: Anchor, labelKey: 'tileGround', to: '/moments/ground', focusAffinity: ['specific_event_unhealed', 'childhood_still_affects'] },
-  { id: 'far-away', icon: Wind, labelKey: 'tileFaraway', to: '/moments/faraway', focusAffinity: ['not_feeling_like_myself', 'sexuality_or_gender', 'lost_about_direction'] },
+  { id: 'far-away', icon: CloudFog, labelKey: 'tileFaraway', to: '/moments/faraway', focusAffinity: ['not_feeling_like_myself', 'sexuality_or_gender', 'lost_about_direction'] },
   { id: 'angry', icon: Flame, labelKey: 'tileAngry', to: '/moments/anger', focusAffinity: ['anger_dont_know', 'conflict_with_family', 'toxic_workplace'] },
   { id: 'grieving', icon: HeartCrack, labelKey: 'tileGrieving', to: '/moments/grief', focusAffinity: ['grieving_someone', 'pregnancy_loss', 'parent_ageing_or_dying', 'breakup_or_divorce'] },
   { id: 'anxious', icon: HeartPulse, labelKey: 'tileAnxious', to: '/moments/anxious', focusAffinity: ['mind_wont_switch_off'] },
@@ -51,24 +51,24 @@ const MOMENTS: Moment[] = [
   { id: 'panicky', icon: Zap, labelKey: 'tilePanicky', to: '/moments/panicky', focusAffinity: ['mind_wont_switch_off'] },
   { id: 'racing-heart', icon: Activity, labelKey: 'tileRacingHeart', to: '/moments/racing-heart', focusAffinity: ['struggling_to_cope'] },
   { id: 'restless', icon: Footprints, labelKey: 'tileRestless', to: '/moments/restless', focusAffinity: ['feel_stuck', 'burnt_out'] },
-  { id: 'self-doubt', icon: Sprout, labelKey: 'tileSelfDoubt', to: '/moments/self-doubt', focusAffinity: ['imposter_syndrome', 'not_good_enough', 'low_confidence', 'comparing_myself', 'too_hard_on_myself'] },
-  { id: 'fear-of-failure', icon: Sprout, labelKey: 'tileFearOfFailure', to: '/moments/fear-of-failure', focusAffinity: ['not_good_enough','low_confidence','imposter_syndrome'] },
-  { id: 'saying-no', icon: Anchor, labelKey: 'tileSayingNo', to: '/moments/saying-no', focusAffinity: ['people_pleasing','conflict_with_family'] },
-  { id: 'rest-guilt', icon: MoonStar, labelKey: 'tileRestGuilt', to: '/moments/rest-guilt', focusAffinity: ['burnt_out'] },
-  { id: 'feeling-stuck', icon: Footprints, labelKey: 'tileFeelingStuck', to: '/moments/feeling-stuck', focusAffinity: ['feel_stuck','lost_about_direction'] },
-  { id: 'starting-again', icon: Sprout, labelKey: 'tileStartingAgain', to: '/moments/starting-again', focusAffinity: ['feel_stuck'] },
-  { id: 'not-enough', icon: Cloud, labelKey: 'tileNotEnough', to: '/moments/not-enough', focusAffinity: ['too_hard_on_myself','burnt_out'] },
-  { id: 'disappointing-people', icon: Heart, labelKey: 'tileDisappointingPeople', to: '/moments/disappointing-people', focusAffinity: ['people_pleasing','conflict_with_family'] },
+  { id: 'self-doubt', icon: CircleHelp, labelKey: 'tileSelfDoubt', to: '/moments/self-doubt', focusAffinity: ['imposter_syndrome', 'not_good_enough', 'low_confidence', 'comparing_myself', 'too_hard_on_myself'] },
+  { id: 'fear-of-failure', icon: ShieldAlert, labelKey: 'tileFearOfFailure', to: '/moments/fear-of-failure', focusAffinity: ['not_good_enough','low_confidence','imposter_syndrome'] },
+  { id: 'saying-no', icon: Hand, labelKey: 'tileSayingNo', to: '/moments/saying-no', focusAffinity: ['people_pleasing','conflict_with_family'] },
+  { id: 'rest-guilt', icon: Sofa, labelKey: 'tileRestGuilt', to: '/moments/rest-guilt', focusAffinity: ['burnt_out'] },
+  { id: 'feeling-stuck', icon: Construction, labelKey: 'tileFeelingStuck', to: '/moments/feeling-stuck', focusAffinity: ['feel_stuck','lost_about_direction'] },
+  { id: 'starting-again', icon: RotateCcw, labelKey: 'tileStartingAgain', to: '/moments/starting-again', focusAffinity: ['feel_stuck'] },
+  { id: 'not-enough', icon: Scale, labelKey: 'tileNotEnough', to: '/moments/not-enough', focusAffinity: ['too_hard_on_myself','burnt_out'] },
+  { id: 'disappointing-people', icon: Users, labelKey: 'tileDisappointingPeople', to: '/moments/disappointing-people', focusAffinity: ['people_pleasing','conflict_with_family'] },
   { id: 'all-or-nothing', icon: Scale, labelKey: 'tileAllOrNothing', to: '/moments/all-or-nothing', focusAffinity: ['too_hard_on_myself','perfectionism'] },
-  { id: 'too-hard-on-yourself', icon: Heart, labelKey: 'tileTooHardOnYourself', to: '/moments/too-hard-on-yourself', focusAffinity: ['too_hard_on_myself','not_good_enough'] },
-  { id: 'overthinking-exhaustion', icon: Cloud, labelKey: 'tileOverthinkingExhaustion', to: '/moments/overthinking-exhaustion', focusAffinity: ['mind_wont_switch_off','overthinking'] },
-  { id: 'control-everything', icon: Compass, labelKey: 'tileControlEverything', to: '/moments/control-everything', focusAffinity: ['feel_overwhelmed','everything_too_much'] },
-  { id: 'asking-for-help', icon: MessageSquare, labelKey: 'tileAskingForHelp', to: '/moments/asking-for-help', focusAffinity: ['struggling_to_cope','lonely'] },
-  { id: 'life-figured-out', icon: Sprout, labelKey: 'tileLifeFiguredOut', to: '/moments/life-figured-out', focusAffinity: ['lost_about_direction','comparing_myself'] },
+  { id: 'too-hard-on-yourself', icon: HeartHandshake, labelKey: 'tileTooHardOnYourself', to: '/moments/too-hard-on-yourself', focusAffinity: ['too_hard_on_myself','not_good_enough'] },
+  { id: 'overthinking-exhaustion', icon: BatteryLow, labelKey: 'tileOverthinkingExhaustion', to: '/moments/overthinking-exhaustion', focusAffinity: ['mind_wont_switch_off','overthinking'] },
+  { id: 'control-everything', icon: SlidersHorizontal, labelKey: 'tileControlEverything', to: '/moments/control-everything', focusAffinity: ['feel_overwhelmed','everything_too_much'] },
+  { id: 'asking-for-help', icon: HandHelping, labelKey: 'tileAskingForHelp', to: '/moments/asking-for-help', focusAffinity: ['struggling_to_cope','lonely'] },
+  { id: 'life-figured-out', icon: Signpost, labelKey: 'tileLifeFiguredOut', to: '/moments/life-figured-out', focusAffinity: ['lost_about_direction','comparing_myself'] },
   { id: 'sensory-overload', icon: VolumeX, labelKey: 'tileSensoryOverload', to: '/moments/sensory-overload', focusAffinity: ['everything_too_much', 'feel_overwhelmed'] },
   { id: 'heartbreak', icon: HeartCrack, labelKey: 'tileHeartbreak', to: '/moments/heartbreak', focusAffinity: ['breakup_or_divorce'] },
-  { id: 'message-my-ex', icon: MessageSquare, labelKey: 'tileMessageMyEx', to: '/moments/message-my-ex', focusAffinity: ['breakup_or_divorce'] },
-  { id: 'thinking-about-them', icon: Brain, labelKey: 'tileThinkingAboutThem', to: '/moments/thinking-about-them', focusAffinity: ['breakup_or_divorce'] },
+  { id: 'message-my-ex', icon: MessageSquareX, labelKey: 'tileMessageMyEx', to: '/moments/message-my-ex', focusAffinity: ['breakup_or_divorce'] },
+  { id: 'thinking-about-them', icon: MessageCircleHeart, labelKey: 'tileThinkingAboutThem', to: '/moments/thinking-about-them', focusAffinity: ['breakup_or_divorce'] },
 ];
 
 function orderForFocus(ids: string[]): Moment[] {

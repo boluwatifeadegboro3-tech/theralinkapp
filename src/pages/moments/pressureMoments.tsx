@@ -1,4 +1,4 @@
-import { Wind, Hand, Heart, PenLine, Footprints, ListChecks, Scale, Sprout, Sun, MessageSquare, Coffee, Compass } from 'lucide-react';
+import { Hand, Heart, PenLine, Footprints, ListChecks, Scale, Sprout, MessageSquare, Compass, AlarmClock, Backpack, CirclePause, Eye, ListX, Megaphone, MessageCircleHeart, Minimize2, ShieldAlert, Sofa, Undo2, Users } from 'lucide-react';
 import { GuidedStepsMoment } from '@/components/moments/GuidedStepsMoment';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -13,7 +13,7 @@ export const PRESSURE_MOMENTS: Record<string, Def> = {
     subtitle: 'Fear of failing is your mind trying to protect you. You can thank it and still take a small step.',
     howItWorks: 'Settling your body may make it easier to consider the fear. A small, reversible attempt lets you learn without having to get everything right.',
     steps: [
-      { icon: Compass, label: 'Name what you are afraid of', body: 'Say exactly what you think will happen if it goes wrong, and who would see it.' },
+      { icon: ShieldAlert, label: 'Name what you are afraid of', body: 'Say exactly what you think will happen if it goes wrong, and who would see it.' },
       { icon: Scale, label: 'Worst, best, most likely', body: 'What is the worst, the best and the most likely outcome? How would you cope with the worst?' },
       { icon: ListChecks, label: 'Make it tiny', body: 'A first step you could do in two minutes, like opening the document.' },
       { icon: PenLine, label: 'Your brave step', body: 'What is the tiny step you will take now?', kind: 'write', field: 'step', placeholder: 'In the next ten minutes I will…' },
@@ -27,7 +27,7 @@ export const PRESSURE_MOMENTS: Record<string, Def> = {
     subtitle: 'You are allowed to protect your time and energy. A kind no is still kind.',
     howItWorks: 'Pausing before answering breaks the automatic yes. Having the words ready makes the no much easier to say.',
     steps: [
-      { icon: Hand, label: 'Pause first', body: 'You do not have to answer straight away. Take one slow breath.' },
+      { icon: CirclePause, label: 'Pause first', body: 'You do not have to answer straight away. Take one slow breath.' },
       { icon: Compass, label: 'What do you want?', body: 'If no one would be disappointed, what would you choose?' },
       { icon: MessageSquare, label: 'Pick your words', body: 'Try: "Thanks for asking, I can\'t this time." Or a smaller yes: "I can\'t do all of it, but I can do this part."', kind: 'choice', field: 'reply_style', options: ["I cannot do this time", "I need time before deciding", "I can offer a smaller part"] },
       { icon: PenLine, label: 'Write your reply', body: 'Write the words you will actually use.', kind: 'write', field: 'reply', placeholder: 'Thanks for thinking of me…' },
@@ -42,8 +42,8 @@ export const PRESSURE_MOMENTS: Record<string, Def> = {
     howItWorks: 'Guilt about rest is a habit, not a fact. Noticing it and resting anyway teaches your mind that rest is safe.',
     steps: [
       { icon: Heart, label: 'Notice the guilt', body: 'Say: "I notice I feel guilty for resting." Just name it.' },
-      { icon: Coffee, label: 'Choose real rest', body: 'Lying down, tea, music or sitting outside. Pick one.' },
-      { icon: Sun, label: 'Set a time', body: 'Twenty minutes, say. The list will still be there.', kind: 'choice', field: 'rest_choice', options: ["Sit or lie comfortably", "Listen to something quiet", "Have a drink or step outside"] },
+      { icon: Sofa, label: 'Choose real rest', body: 'Lying down, tea, music or sitting outside. Pick one.' },
+      { icon: AlarmClock, label: 'Set a time', body: 'Twenty minutes, say. The list will still be there.', kind: 'choice', field: 'rest_choice', options: ["Sit or lie comfortably", "Listen to something quiet", "Have a drink or step outside"] },
       { icon: PenLine, label: 'Your permission', body: 'Write yourself permission to rest.', kind: 'write', field: 'permission', placeholder: 'I can pause now. What would support me is…' },
     ],
     finishLabel: 'I am going to rest', doneText: "Rest is a need, not a reward.",
@@ -83,7 +83,7 @@ export const PRESSURE_MOMENTS: Record<string, Def> = {
     subtitle: 'The voice that says you are not doing enough rarely counts what you have done.',
     howItWorks: 'Noticing what you have done balances the list of what you have not. Deciding what is enough gives you a finish line.',
     steps: [
-      { icon: Hand, label: 'Stop adding to the list', body: 'Close the list for a moment. Nothing new goes on it until you have finished this.' },
+      { icon: ListX, label: 'Stop adding to the list', body: 'Close the list for a moment. Nothing new goes on it until you have finished this.' },
       { icon: ListChecks, label: 'Count what you did', body: 'Three things you did today. Getting up counts.' },
       { icon: Scale, label: 'Set today\'s enough', body: 'One or two things are enough for today.', kind: 'choice', field: 'enough_today', options: ["Meet a basic need", "Choose one essential task", "Let a non-urgent task wait"] },
       { icon: PenLine, label: 'Your done list', body: 'Write what you did today.', kind: 'write', field: 'done', placeholder: 'Today I…' },
@@ -97,9 +97,9 @@ export const PRESSURE_MOMENTS: Record<string, Def> = {
     subtitle: "Caring what people think shows you care about them. You can keep caring and still look after yourself.",
     howItWorks: "Slowing down shows the fear more clearly. Checking what is really expected stops you carrying more than is yours.",
     steps: [
-      { icon: MessageSquare, label: "Who, and about what?", body: "Name the person and the exact thing you think will disappoint them." },
+      { icon: Users, label: "Who, and about what?", body: "Name the person and the exact thing you think will disappoint them." },
       { icon: Scale, label: "What do they actually expect?", body: "What did they actually ask for? If it is safe, ask rather than guess." },
-      { icon: Hand, label: "What is yours to carry?", body: "Be honest and kind. Their feelings are not all yours to carry." },
+      { icon: Backpack, label: "What is yours to carry?", body: "Be honest and kind. Their feelings are not all yours to carry." },
       { icon: PenLine, label: "What you will do", body: "Write what you will do, based on what matters to you.", kind: 'write', field: "decision", placeholder: "I will\u2026" },
     ],
     finishLabel: "I know what I will do", doneText: "Being honest about your limits can be part of caring.",
@@ -111,7 +111,7 @@ export const PRESSURE_MOMENTS: Record<string, Def> = {
     subtitle: "Most of life happens in the middle. Partly done still counts.",
     howItWorks: "Naming the either-or thought loosens it. Picking a middle option gives you something real to do.",
     steps: [
-      { icon: Wind, label: "Pause the spiral", body: "Take three slow breaths. Notice the words \"always\", \"never\", \"ruined\" or \"pointless\" in your head." },
+      { icon: CirclePause, label: "Pause the spiral", body: "Take three slow breaths. Notice the words \"always\", \"never\", \"ruined\" or \"pointless\" in your head." },
       { icon: Scale, label: "Name both ends", body: "What would perfect look like? What would giving up look like?" },
       { icon: ListChecks, label: "Find the middle", body: "Half, ten minutes, or just the first part. The middle still counts.", kind: 'choice', field: 'middle_choice', options: ["Do a small part imperfectly", "Ask for help with one part", "Pause and return later"] },
       { icon: PenLine, label: "Your middle option", body: "Write the middle version you will do.", kind: 'write', field: "middle", placeholder: "Instead of all or nothing, I will\u2026" },
@@ -125,9 +125,9 @@ export const PRESSURE_MOMENTS: Record<string, Def> = {
     subtitle: "You would not talk to a friend this way. You deserve the same kindness.",
     howItWorks: "Soothing touch calms the stress response. Answering the critic like a friend builds a kinder inner voice over time.",
     steps: [
-      { icon: Heart, label: "Soothing touch", body: "A hand on your chest, or feel the chair. Stay for a few breaths." },
-      { icon: MessageSquare, label: "Hear the critic", body: "What exact words is your critic using? Would you say them to someone you love?" },
-      { icon: Sprout, label: "What would a friend say?", body: "What would you tell a friend in your place? Say it to yourself." },
+      { icon: Hand, label: "Soothing touch", body: "A hand on your chest, or feel the chair. Stay for a few breaths." },
+      { icon: Megaphone, label: "Hear the critic", body: "What exact words is your critic using? Would you say them to someone you love?" },
+      { icon: MessageCircleHeart, label: "What would a friend say?", body: "What would you tell a friend in your place? Say it to yourself." },
       { icon: PenLine, label: "Your kinder words", body: "Write what you would say to a friend.", kind: 'write', field: "kindness", placeholder: "What I would say to a friend is\u2026" },
     ],
     finishLabel: "I said something kind", doneText: "Being kind to yourself is what helps you keep going.",
@@ -139,8 +139,8 @@ export const PRESSURE_MOMENTS: Record<string, Def> = {
     subtitle: "Your mind is trying to solve something. It can have a rest and come back to it later.",
     howItWorks: "Moving attention to the senses gives the thinking part of the brain a break. Writing thoughts down tells the mind they are safe to put down.",
     steps: [
-      { icon: Wind, label: "Into the body", body: "In for four, out for six. Feel your feet on the floor. Stop if you feel dizzy.", kind: 'breath', durationSeconds: 50 },
-      { icon: Footprints, label: "Five things", body: "Name five things you can see, four you can hear and three you can feel." },
+      { icon: Hand, label: "Into the body", body: "In for four, out for six. Feel your feet on the floor. Stop if you feel dizzy.", kind: 'breath', durationSeconds: 50 },
+      { icon: Eye, label: "Five things", body: "Name five things you can see, four you can hear and three you can feel." },
       { icon: ListChecks, label: "Is this solvable now?", body: "Can you do anything about it today? If yes, pick one action. If not, it can wait." },
       { icon: PenLine, label: "Park it", body: "Write them down so your mind can let go.", kind: 'write', field: "parked", placeholder: "The thoughts I am putting down for now\u2026" },
     ],
@@ -153,7 +153,7 @@ export const PRESSURE_MOMENTS: Record<string, Def> = {
     subtitle: "When uncertainty feels difficult, focus on the parts you can influence without taking responsibility for every outcome.",
     howItWorks: "Sorting what is in and out of your control puts energy where it can help. Letting go of one small thing practises trust.",
     steps: [
-      { icon: Wind, label: "Unclench", body: "Breathe out slowly and release your hands, jaw and shoulders." },
+      { icon: Hand, label: "Unclench", body: "Breathe out slowly and release your hands, jaw and shoulders." },
       { icon: Scale, label: "Sort it", body: "Which parts can you control? Which depend on other people or chance?" },
       { icon: Hand, label: "Let one thing be", body: "Choose one thing you cannot control and say: \"I will let this be for now.\"", kind: 'choice', field: 'control_choice', options: ["Choose one action I can influence", "Ask for clearer information", "Let an outcome stay uncertain"] },
       { icon: PenLine, label: "What is yours", body: "Write the one part you can control and what you will do with it.", kind: 'write', field: "control", placeholder: "The part I can control is\u2026" },
@@ -168,8 +168,8 @@ export const PRESSURE_MOMENTS: Record<string, Def> = {
     howItWorks: "Noticing the beliefs that stop you asking makes them easier to question. Having the words ready makes asking much easier.",
     steps: [
       { icon: Heart, label: "Ease the shame", body: "Say to yourself: \"Everyone needs help sometimes. Needing it does not make me weak.\"" },
-      { icon: Compass, label: "Who could you ask?", body: "One safe, kind person: a friend, family, a colleague or your therapist." },
-      { icon: MessageSquare, label: "Make it small", body: "Try: \"Could you help me with one thing?\" A small, clear ask is easier to say yes to.", kind: 'choice', field: 'help_choice', options: ["Ask someone to listen", "Ask for practical help", "Speak with my therapist"] },
+      { icon: Users, label: "Who could you ask?", body: "One safe, kind person: a friend, family, a colleague or your therapist." },
+      { icon: Minimize2, label: "Make it small", body: "Try: \"Could you help me with one thing?\" A small, clear ask is easier to say yes to.", kind: 'choice', field: 'help_choice', options: ["Ask someone to listen", "Ask for practical help", "Speak with my therapist"] },
       { icon: PenLine, label: "Your words", body: "Write the message or words you could use.", kind: 'write', field: "ask", placeholder: "Hi, could you help me with\u2026" },
     ],
     finishLabel: "I have my words", doneText: "Asking for help is connection, not weakness.",
@@ -181,7 +181,7 @@ export const PRESSURE_MOMENTS: Record<string, Def> = {
     subtitle: "There is no deadline for your life. Most people are still working it out.",
     howItWorks: "Comparison measures your inside against other people's outside. Values give you a direction without needing the whole map.",
     steps: [
-      { icon: Wind, label: "Step back", body: "Three slow breaths. Whose timeline are you measuring yourself against?" },
+      { icon: Undo2, label: "Step back", body: "Three slow breaths. Whose timeline are you measuring yourself against?" },
       { icon: Scale, label: "The full picture", body: "You only see other people's highlights, not their doubts." },
       { icon: Compass, label: "What matters to you?", body: "One thing that matters to you: learning, people, creativity or calm." },
       { icon: PenLine, label: "One next step", body: "Write one small step towards what matters to you.", kind: 'write', field: "step", placeholder: "One small step towards what matters is\u2026" },

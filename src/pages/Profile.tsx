@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo, type ReactNode } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'next-themes';
-import { Shield, Users, Stethoscope, Heart, Building2, ChevronRight, Compass, Bug, MessageSquarePlus, LifeBuoy, MapPin, Bell, MessageCircle, Palette, Globe, Lock, Type, type LucideIcon } from 'lucide-react';
+import { Shield, Stethoscope, Building2, ChevronRight, Bug, MessageSquarePlus, LifeBuoy, MapPin, Bell, Palette, Globe, Lock, Type, type LucideIcon, MessageCircleHeart, Lightbulb, HeartHandshake, UserCog, LayoutDashboard } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import SETTINGS_HERO from '@/assets/moments/feeling-stuck.webp';
@@ -413,12 +413,12 @@ export default function Profile() {
           <SettingsRow icon={Palette} title={t('settings:list.appearanceShort', 'Appearance')} value={themeLabel} onClick={() => setPanel('appearance')} />
           <SettingsRow icon={Type} title={t('settings:list.textSize', 'Text size')} value={sizeLabel} onClick={() => setPanel('appearance')} />
           <SettingsRow icon={Globe} title={t('settings:language.title', 'Language')} value={languageLabel} onClick={() => setPanel('language')} />
-          <SettingsRow icon={MessageCircle} title={t('settings:list.tone', 'How Thera speaks')} onClick={() => setPanel('tone')} />
-          <SettingsRow icon={Compass} title={t('settings:list.suggestions', 'Personalised suggestions')} onClick={() => setPanel('suggestions')} />
+          <SettingsRow icon={MessageCircleHeart} title={t('settings:list.tone', 'How Thera speaks')} onClick={() => setPanel('tone')} />
+          <SettingsRow icon={Lightbulb} title={t('settings:list.suggestions', 'Personalised suggestions')} onClick={() => setPanel('suggestions')} />
         </SettingsGroup>
 
         <SettingsGroup title={t('settings:list.yourCare', 'Your care')}>
-          <SettingsRow icon={Heart} title={t('settings:list.therapist', 'Therapist')} value={t('settings:list.therapistValue', 'Connect or invite')} onClick={() => setPanel('therapist')} />
+          <SettingsRow icon={HeartHandshake} title={t('settings:list.therapist', 'Therapist')} value={t('settings:list.therapistValue', 'Connect or invite')} onClick={() => setPanel('therapist')} />
           <SettingsRow icon={Building2} title={t('settings:list.organisation', 'Organisation')} value={t('settings:list.organisationValue', 'Join with a code')} onClick={() => setPanel('organisation')} />
         </SettingsGroup>
 
@@ -437,8 +437,8 @@ export default function Profile() {
         {isPro && (
           <SettingsGroup title={t('settings:consoleAccess.title', 'Console access')}>
             {(userRole === 'therapist' || userRole === 'admin') && <SettingsRow icon={Stethoscope} title={t('common:nav.therapistPortal')} to="/therapist" />}
-            {(userRole === 'moderator' || userRole === 'admin') && <SettingsRow icon={Users} title={t('settings:consoleAccess.moderatorConsole', 'Moderator Console')} to="/moderator" />}
-            {userRole === 'admin' && <SettingsRow icon={Shield} title={t('settings:consoleAccess.adminConsole', 'Admin Console')} to="/admin" />}
+            {(userRole === 'moderator' || userRole === 'admin') && <SettingsRow icon={UserCog} title={t('settings:consoleAccess.moderatorConsole', 'Moderator Console')} to="/moderator" />}
+            {userRole === 'admin' && <SettingsRow icon={LayoutDashboard} title={t('settings:consoleAccess.adminConsole', 'Admin Console')} to="/admin" />}
           </SettingsGroup>
         )}
 
