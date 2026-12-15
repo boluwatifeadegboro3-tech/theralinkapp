@@ -59,8 +59,8 @@ export function useTherapistSubscription() {
       if (data?.error) throw new Error(data.error);
 
       return {
-        subscribed: data.subscribed,
-        tier: data.tier as TherapistTier,
+        subscribed: !!data.subscribed,
+        tier: (data.tier in THERAPIST_TIERS ? data.tier : 'free') as TherapistTier,
         clientLimit: data.clientLimit,
         effectiveClientLimit: data.effectiveClientLimit ?? data.clientLimit,
         lapsed: data.lapsed ?? false,
@@ -187,7 +187,7 @@ export function useTherapistSubscription() {
     : 0;
   const isNearLimit = usagePercentage >= 80;
   const isLapsed = status?.lapsed ?? false;
-  const tierConfig = status ? THERAPIST_TIERS[status.tier] : THERAPIST_TIERS.free;
+  const tierConfig = (status && THERAPIST_TIERS[status.tier]) || THERAPIST_TIERS.free;
 
   return {
     status,
