@@ -29,6 +29,7 @@ describe('Organisation Billing', () => {
   it('shows the plan, billing rows and compliance documents with no violations', async () => {
     const { container } = render(<OrgBillingTab license={license} isAdmin organizationId="o" />);
     expect(screen.getByText('50 seats')).toBeInTheDocument();
+    expect(screen.getByText('£349 a month')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /billing details/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /data processing agreement/i })).toHaveAttribute('href', '/dpa');
     expect(await axe(container)).toHaveNoViolations();
