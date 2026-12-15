@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { channelId } from '@/lib/realtime';
 import { supabase } from '@/integrations/supabase/client';
@@ -62,6 +62,8 @@ export function useTherapistClientChat({ therapistClientId, viewerRole = 'client
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<MessagingStatus>({ allowed: true, reason: 'ok' });
+  const currentId = useRef(therapistClientId);
+  useEffect(() => { currentId.current = therapistClientId; }, [therapistClientId]);
 
   // Resolve messaging permission (clients only; therapists are always allowed to send)
   useEffect(() => {
@@ -145,7 +147,10 @@ export function useTherapistClientChat({ therapistClientId, viewerRole = 'client
         .order('created_at', { ascending: true });
 
       if (error) throw error;
-      setMessages((data as ChatMessage[]) || []);
+      // A slow answer for a conversation that is no longer open is dropped.
+      if (currentId.current !== therapistClientId) return;
+      // Keep any message still being sent so a catch-up fetch never hides it.
+      setMessages((prev) => [...((data as ChatMessage[]) || []), ...prev.filter((m) => m.id.startsWith('temp-'))]);
     } catch (err) {
       console.error('Error fetching messages:', err);
       toast({
@@ -154,9 +159,18 @@ export function useTherapistClientChat({ therapistClientId, viewerRole = 'client
         variant: 'destructive',
       });
     } finally {
-      setLoading(false);
+      if (currentId.current === therapistClientId) setLoading(false);
     }
   }, [therapistClientId, toast, t]);
+
+  // Switching to another conversation must never show the previous one's
+  // messages while the new ones load.
+  const [shownFor, setShownFor] = useState(therapistClientId);
+  if (shownFor !== therapistClientId) {
+    setShownFor(therapistClientId);
+    setMessages([]);
+    setLoading(true);
+  }
 
   // Realtime subscription
   useEffect(() => {
@@ -164,6 +178,12 @@ export function useTherapistClientChat({ therapistClientId, viewerRole = 'client
 
     // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
     fetchMessages();
+
+    // A phone that sleeps or a tab left in the background can miss realtime
+    // events; catch up whenever the chat becomes visible again.
+    const onVisible = () => { if (document.visibilityState === 'visible') void fetchMessages(); };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('online', onVisible);
 
     const channel = supabase
       .channel(`chat-${therapistClientId}-${channelId()}`)
@@ -201,6 +221,8 @@ export function useTherapistClientChat({ therapistClientId, viewerRole = 'client
       .subscribe();
 
     return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('online', onVisible);
       supabase.removeChannel(channel);
     };
   }, [therapistClientId, fetchMessages]);

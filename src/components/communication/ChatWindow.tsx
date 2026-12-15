@@ -71,11 +71,12 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
     ? status.quietHours
     : null;
 
+  // The ref sits on the scroll area's outer frame, which never scrolls; the
+  // inner viewport does. Scroll that to the newest message.
   useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-    }
-  }, [messages]);
+    const viewport = scrollRef.current?.querySelector<HTMLElement>('[data-radix-scroll-area-viewport]') ?? scrollRef.current;
+    if (viewport) viewport.scrollTop = viewport.scrollHeight;
+  }, [messages, loading]);
 
   useEffect(() => {
     markAsRead();
