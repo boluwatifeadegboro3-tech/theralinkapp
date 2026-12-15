@@ -1,14 +1,13 @@
 import { useTranslation } from 'react-i18next';
-import { Hand, Wind, Feather, Activity } from 'lucide-react';
+import { Scale, Hand, Droplets, Footprints, Activity } from 'lucide-react';
 import { GuidedStepsMoment, UrgentHelpLine } from '@/components/moments/GuidedStepsMoment';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
-/** My heart is racing — slow the body down with long out-breaths. */
+/** My heart is racing: work out the likely cause, sit supported, cool down and move gently, with clear medical signs. */
 export default function RacingHeart() {
   usePageMeta({
     title: 'Heart racing',
-    description:
-      'Four short steps, about two minutes, to slow a racing heart with longer out-breaths, plus clear signs of when to call emergency services.',
+    description: 'Practical steps when your heart is racing: work out what set it off, sit supported, cool down and move gently, plus clear signs of when to get urgent help.',
   });
   const { t } = useTranslation('moments');
   return (
@@ -22,9 +21,10 @@ export default function RacingHeart() {
       howItWorks={t('racing_heart.howItWorks')}
       safetyNote={<UrgentHelpLine text={t('racing_heart.safety')} linkLabel={t('racing_heart.safetyLink')} />}
       steps={[
+        { icon: Scale, label: 'What set it off?', body: 'Pick the closest. It helps you know what you are dealing with.', kind: 'choice', field: 'trigger', options: ['Caffeine, exercise or not eating', 'Something stressful just happened', 'It came out of nowhere', 'I am not sure'] },
         { icon: Hand, label: t('racing_heart.step1Label'), body: t('racing_heart.step1Body'), durationSeconds: 15 },
-        { icon: Wind, label: t('racing_heart.step2Label'), body: t('racing_heart.step2Body'), kind: 'breath' },
-        { icon: Feather, label: t('racing_heart.step3Label'), body: t('racing_heart.step3Body'), durationSeconds: 20 },
+        { icon: Droplets, label: 'Cool down', body: 'Hold something cool to your wrists or the back of your neck, or splash your face with cool water. Avoid ice or very cold water.', durationSeconds: 20 },
+        { icon: Footprints, label: 'Move gently', body: 'Shake out your arms, then walk slowly around the room for a minute. Gentle movement helps your body use up the adrenaline.', durationSeconds: 20 },
         { icon: Activity, label: t('racing_heart.step4Label'), body: t('racing_heart.step4Body') },
       ]}
       finishLabel={t('racing_heart.finish')}

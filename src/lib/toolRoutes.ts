@@ -46,6 +46,8 @@ const MAP: Record<string, ToolRouteEntry> = {
   moment_far_away: { itemKey: 'momentFaraway', route: '/moments/faraway', category: 'moments', isTool: true },
   overthinking_reset: { itemKey: 'overthinkingReset', route: '/moments/overthinking', category: 'moments', isTool: true },
   anger_vent: { itemKey: 'momentAngerVent', route: '/moments/anger', category: 'moments', isTool: true },
+  grief_letter: { itemKey: 'momentGriefLetter', route: '/moments/grief', category: 'moments', isTool: true },
+  spiralling_check: { itemKey: 'momentSpirallingCheck', route: '/moments/spiralling', category: 'moments', isTool: true },
   anxious_write: { itemKey: 'momentAnxiousWrite', route: '/moments/anxious', category: 'moments', isTool: true },
   cant_sleep_write: { itemKey: 'momentCantSleepWrite', route: '/moments/cant-sleep', category: 'moments', isTool: true },
   numb_write: { itemKey: 'momentNumbWrite', route: '/moments/numb', category: 'moments', isTool: true },

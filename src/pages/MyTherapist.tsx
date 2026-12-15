@@ -589,8 +589,8 @@ export default function MyTherapist() {
 
   return (
     <div className="min-h-screen bg-background">
-      <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
-        <div className="w-full space-y-6">
+      <main className="w-full max-w-screen-2xl mx-auto px-5 sm:px-6 lg:px-8 py-6">
+        <div className="w-full space-y-8">
         {/* Invitations and connection requests (formerly "Your support"); each hides when empty. */}
         <div className="space-y-3 empty:hidden">
           <PendingInvitationsCard />
@@ -726,7 +726,7 @@ export default function MyTherapist() {
           </TabsList>
 
           {/* Sessions: times to confirm, booked sessions, topics and asking for a time */}
-          <TabsContent value="sessions" className="mt-4 space-y-6">
+          <TabsContent value="sessions" className="mt-6 space-y-8">
             {sessionFee && (
               <p role="status" className="rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-foreground">
                 {t('myTherapist.feeNotice', 'Sessions with {{name}} cost {{fee}}. You pay by card when you book, and the payment goes straight to {{name}}.', { name: connection.therapistName, fee: formatSessionFee(sessionFee) })}
@@ -898,7 +898,7 @@ export default function MyTherapist() {
           </TabsContent>
 
           {/* Between sessions: what the therapist sent and the week so far */}
-          <TabsContent value="between" className="mt-4 space-y-6">
+          <TabsContent value="between" className="mt-6 space-y-8">
             {(() => {
               const pending = assignments.filter((a) => a.status !== 'completed');
               const done = assignments.filter((a) => a.status === 'completed');
@@ -986,7 +986,7 @@ export default function MyTherapist() {
           </TabsContent>
 
           {/* Care plan & records: plans, forms, sharing and receipts */}
-          <TabsContent value="care" className="mt-4">
+          <TabsContent value="care" className="mt-6">
             <CarePlanTab
               connectionId={connection.connectionId}
               therapistUserId={connection.therapistUserId}

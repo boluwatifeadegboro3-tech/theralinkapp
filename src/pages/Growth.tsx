@@ -374,7 +374,7 @@ export default function Growth() {
   const rangeLabel = ranges.find((item) => item.value === range)?.label.toLowerCase() ?? '';
 
   return <div className="min-h-screen bg-background pb-28 text-foreground md:pb-0">
-    <DesktopShell><main className="w-full px-4 py-8 sm:px-6 lg:px-8"><div className="mx-auto max-w-7xl space-y-6">
+    <DesktopShell><main className="w-full px-5 py-8 sm:px-6 lg:px-8"><div className="mx-auto max-w-7xl space-y-8 md:space-y-10">
       <PhotoHeader
         image={PROGRESS_HERO}
         title={t('growthPage.redesign.title', 'Progress')}
@@ -385,7 +385,7 @@ export default function Growth() {
       {isLoading || !data ? <BrandLoader /> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
         <ProgressTabs value={tab} onValueChange={selectTab}>
 
-        <TabsContent value="summary" forceMount hidden={tab !== 'summary'} className="scroll-mt-20 space-y-4 motion-reduce:animate-none">
+        <TabsContent value="summary" forceMount hidden={tab !== 'summary'} className="scroll-mt-20 space-y-8 motion-reduce:animate-none">
           <MoodSection daily={data.daily} sessionDates={data.sessionDates} rangeLabel={rangeLabel} />
           <DaysSection daily={data.daily} sessionCount={data.sessionDates.length} />
           <ScoreSection score={data.wellbeingScore} previousScore={data.previousWellbeingScore} checkInCount={data.checkInCount} previousCheckInCount={data.previousCheckInCount} />
@@ -393,24 +393,24 @@ export default function Growth() {
           <WordsSection journey={data.journey} />
         </TabsContent>
 
-        <TabsContent value="life" forceMount hidden={tab !== 'life'} className="scroll-mt-20 space-y-3 motion-reduce:animate-none">
+        <TabsContent value="life" forceMount hidden={tab !== 'life'} className="scroll-mt-20 space-y-8 motion-reduce:animate-none">
           <SectionLabel title="Your life" hint="Things you mention again and again in what you write." />
           <ProgressInsights data={data} />
         </TabsContent>
 
-        <TabsContent value="checks" forceMount hidden={tab !== 'checks'} className="scroll-mt-20 space-y-4 motion-reduce:animate-none">
+        <TabsContent value="checks" forceMount hidden={tab !== 'checks'} className="scroll-mt-20 space-y-8 motion-reduce:animate-none">
           <SectionLabel title="Check-ups and focus" hint="Your check-up results and the goal you are working on." />
           <AssessmentProgressCard />
           <GoalProgressSection />
         </TabsContent>
 
-        <TabsContent value="steady" forceMount hidden={tab !== 'steady'} className="scroll-mt-20 space-y-3 motion-reduce:animate-none">
+        <TabsContent value="steady" forceMount hidden={tab !== 'steady'} className="scroll-mt-20 space-y-8 motion-reduce:animate-none">
           <SectionLabel title="Sleep and hard days" hint="How sleep affects your mood, and how you bounce back." />
           <MirrorCard />
           <HowYouCopeCard daily={data.daily} />
         </TabsContent>
 
-        <TabsContent value="more" forceMount hidden={tab !== 'more'} className="scroll-mt-20 space-y-4 motion-reduce:animate-none">
+        <TabsContent value="more" forceMount hidden={tab !== 'more'} className="scroll-mt-20 space-y-8 motion-reduce:animate-none">
           <SectionLabel title="Share and look back" hint="Send a summary to your therapist or doctor, or look back over your month." />
           <details id="month-in-review" open={monthOpen} onToggle={(e) => setMonthOpen((e.currentTarget as HTMLDetailsElement).open)} className="group scroll-mt-20 rounded-2xl border border-border/70 bg-card p-5 shadow-sm">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-display text-lg text-foreground">

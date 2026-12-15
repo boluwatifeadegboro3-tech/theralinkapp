@@ -87,16 +87,16 @@ describe("Moments flows smoke test (mocked backend)", () => {
   });
 
   it("Panicky (previously saved nothing at all) now writes a check_ins Moment row", async () => {
-    vi.useFakeTimers();
-    vi.stubGlobal('IntersectionObserver', undefined);
     render(<Panicky />, { initialEntries: ["/moments/panicky"] });
-    await act(async () => { vi.advanceTimersByTime(20000); });
-    expect(screen.getByRole('heading', { name: 'Feel your feet on the floor' })).toBeInTheDocument();
-    await act(async () => { vi.advanceTimersByTime(20000); });
-    expect(screen.getByRole('heading', { name: 'Breathe out longer than in' })).toBeInTheDocument();
-    await act(async () => { vi.advanceTimersByTime(40000); });
-    vi.useRealTimers();
-    vi.unstubAllGlobals();
+    // Opens by asking what the body is doing, then practical steps with no breathing drill.
+    expect(await screen.findByRole("heading", { name: "What is your body doing?" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "My heart is pounding" }));
+    for (const heading of ["Cool water, if it helps", "Name what is around you", "Tell yourself the facts", "Move the energy out"]) {
+      await screen.findByRole("heading", { name: heading });
+      await waitFor(() => expect(screen.getAllByRole("button", { name: "Skip this step" })).toHaveLength(1));
+      fireEvent.click(screen.getByRole("button", { name: "Skip this step" }));
+    }
+    expect(screen.queryByText(/breathe/i)).not.toBeInTheDocument();
 
     fireEvent.click(await screen.findByRole("button", { name: "Better" }));
 
@@ -119,14 +119,15 @@ describe("Moments flows smoke test (mocked backend)", () => {
   it("Anxious keeps its own user_tool_entries write AND gets a check_ins Moment row carrying what was written", async () => {
     render(<Anxious />, { initialEntries: ["/moments/anxious"] });
 
-    const textarea = await screen.findByPlaceholderText("I'm anxious about…");
-    fireEvent.change(textarea, { target: { value: "the exam tomorrow" } });
-    fireEvent.click(screen.getByRole("button", { name: "Next" }));
-
-    fireEvent.click(await screen.findByRole("button", { name: "It's happening now" }));
-    fireEvent.click(await screen.findByRole("button", { name: "Finish" }));
-    // Writing-based Moments now settle the body with three breaths first.
-    fireEvent.click(await screen.findByRole("button", { name: "Skip breathing" }));
+    fireEvent.change(await screen.findByPlaceholderText("I am worried that…"), { target: { value: "the exam tomorrow" } });
+    await waitFor(() => expect(screen.getAllByRole("button", { name: "Done, next" })).toHaveLength(1));
+    fireEvent.click(screen.getByRole("button", { name: "Done, next" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Not today, but later" }));
+    for (const heading of ["Fact or prediction?", "One step, or a worry time", "Back to the next thing"]) {
+      await screen.findByRole("heading", { name: heading });
+      await waitFor(() => expect(screen.getAllByRole("button", { name: "Skip this step" })).toHaveLength(1));
+      fireEvent.click(screen.getByRole("button", { name: "Skip this step" }));
+    }
 
     fireEvent.click(await screen.findByRole("button", { name: "Worse" }));
 
@@ -138,7 +139,7 @@ describe("Moments flows smoke test (mocked backend)", () => {
     const ownWrite = insertedPayloads.user_tool_entries.find(
       (p: any) => p.tool_type === "anxious_write",
     );
-    expect(ownWrite).toMatchObject({ entry_data: { thought: "the exam tomorrow" } });
+    expect(ownWrite).toMatchObject({ entry_data: { worry: "the exam tomorrow" } });
 
     // The new dual-write carries the same text through as free_text.
     const row = insertedPayloads.check_ins[0] as Record<string, unknown>;
@@ -146,9 +147,9 @@ describe("Moments flows smoke test (mocked backend)", () => {
       entry_type: "moment",
       mode: "moment",
       moment_type: "anxious",
-      free_text: "the exam tomorrow",
       helped_response: "worse",
     });
+    expect(String(row.free_text)).toContain("the exam tomorrow");
   });
 
   it("Self-doubt saves what was written and records how it felt afterwards", async () => {

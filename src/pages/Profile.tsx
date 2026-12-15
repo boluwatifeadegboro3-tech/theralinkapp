@@ -400,7 +400,7 @@ export default function Profile() {
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <DesktopShell className="flex flex-col flex-1">
-      <main className="mx-auto w-full max-w-2xl px-4 pb-10 pt-4">
+      <main className="mx-auto w-full max-w-2xl px-5 sm:px-6 pb-10 pt-4">
         <PhotoHeader
           image={SETTINGS_HERO}
           title={t('settings:title')}
@@ -481,7 +481,7 @@ const HASH_PANELS: SettingsPanel[] = ['notifications', 'tone', 'help', 'privacy'
 
 function SettingsGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-6">
+    <section className="mt-8">
       <h2 className="mb-2 px-1 text-[13px] font-semibold text-muted-foreground">{title}</h2>
       <ul className="overflow-hidden rounded-3xl border border-card-border bg-card">{children}</ul>
     </section>
