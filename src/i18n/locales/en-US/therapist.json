@@ -2208,6 +2208,24 @@
     "publicListing": {
       "title": "Not listed publicly yet",
       "body": "Your profile (including whether you're accepting new clients) is saved, but won't appear in Find a Therapist until your application is approved."
+    },
+    "v2": {
+      "kicker": "Therapist application",
+      "pendingTitle": "We're checking your details",
+      "pendingSub": "Usually within 24 hours. We'll email you.",
+      "progressLabel": "Application progress",
+      "stepSent": "Application sent",
+      "stepChecking": "Checking your credentials",
+      "stepCheckingBody": "Your licence and documents",
+      "stepUnlock": "Console unlocks",
+      "stepUnlockBody": "You'll go straight in next time you sign in",
+      "whileYouWait": "While you wait",
+      "tryTitle": "Try it as a client",
+      "tryBody": "Check in and open a Moment, as your clients will",
+      "profileTitle": "Your profile is saved",
+      "profileBody": "It appears in Find a therapist once you're approved",
+      "question": "Question about your application?",
+      "clientDashboard": "Go to client dashboard"
     }
   },
   "profilePage": {

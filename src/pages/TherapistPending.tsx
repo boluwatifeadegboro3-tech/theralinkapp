@@ -1,13 +1,12 @@
-import { BrandLoader } from '@/components/BrandLoader';
 import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect } from 'react';
 import { channelId } from '@/lib/realtime';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
-import { Clock, CheckCircle2, XCircle, Mail, LogOut, ShieldCheck, EyeOff, AlertTriangle, RefreshCw } from 'lucide-react';
+import { Check, ChevronRight, LogOut, RefreshCw, Smartphone, UserCheck } from 'lucide-react';
+import heroPhoto from '@/assets/therapist-workspace-hero.webp';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useAuth } from '@/lib/auth';
 import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
@@ -64,194 +63,145 @@ export default function TherapistPending() {
     navigate('/');
   };
 
+  const k = (key: string) => t(`pending.v2.${key}`);
+  const statusTitle =
+    status === 'pending' ? k('pendingTitle')
+    : status === 'rejected' ? t('pending.rejected.title')
+    : status === 'revoked' ? t('pending.revoked.title')
+    : t('pending.error.title');
+  const statusSub =
+    status === 'pending' ? k('pendingSub')
+    : status === 'rejected' ? t('pending.rejected.description')
+    : status === 'revoked' ? t('pending.revoked.description')
+    : t('pending.error.description');
+
+  const steps = [
+    { state: 'done' as const, title: k('stepSent'), body: user?.email ?? '' },
+    { state: 'now' as const, title: k('stepChecking'), body: k('stepCheckingBody') },
+    { state: 'next' as const, title: k('stepUnlock'), body: k('stepUnlockBody') },
+  ];
+
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b border-border bg-card/50 backdrop-blur-sm">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <button onClick={() => navigate('/')} className="flex items-center gap-2">
-            <TheralinkLogo size="sm" />
-            <span className="font-semibold text-foreground">Theralink</span>
-          </button>
-          <Button variant="ghost" size="sm" onClick={handleSignOut}>
-            <LogOut className="h-4 w-4 mr-1" /> {t('pending.signOut')}
-          </Button>
+      <header className="relative h-64 overflow-hidden text-primary-foreground sm:h-72">
+        <img src={heroPhoto} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-forest/20 via-forest/50 to-forest/90" aria-hidden="true" />
+        <div className="relative mx-auto flex h-full max-w-2xl flex-col px-5">
+          <div className="flex items-center justify-between pt-4">
+            <button onClick={() => navigate('/')} className="flex items-center gap-2" aria-label="Theralink home">
+              <TheralinkLogo size="sm" />
+              <span className="font-serif text-xl">Theralink</span>
+            </button>
+            <Button variant="ghost" size="sm" onClick={handleSignOut} className="text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
+              <LogOut className="mr-1 h-4 w-4" aria-hidden="true" /> {t('pending.signOut')}
+            </Button>
+          </div>
+          <div className="mt-auto pb-6">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] opacity-85">{k('kicker')}</p>
+            <h1 className="mt-1.5 font-serif text-3xl leading-tight sm:text-4xl">{statusTitle}</h1>
+            <p className="mt-2 max-w-md text-sm opacity-90">{statusSub}</p>
+          </div>
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-12 max-w-2xl">
+      <main className="mx-auto max-w-2xl px-5 py-6 pb-12">
         {status === 'pending' && (
-          <Card className="border-primary/30 bg-primary/5">
-            <CardHeader className="text-center pb-4">
-              <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                <Clock className="h-8 w-8 text-primary" />
-              </div>
-              <CardTitle className="text-2xl">{t('pending.reviewTitle')}</CardTitle>
-              <CardDescription className="text-base mt-2">
-                {t('pending.reviewDescription')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="rounded-lg border border-border bg-card p-4 space-y-3 text-sm">
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-                  <div>
-                    <p className="font-medium text-foreground">{t('pending.received.title')}</p>
-                    <p className="text-muted-foreground text-xs mt-0.5">
-                      {t('pending.received.signedInAsPrefix')} <span className="font-mono">{user?.email}</span>
-                    </p>
+          <>
+            <ol className="rounded-3xl border border-border bg-card px-5 pt-5" aria-label={k('progressLabel')}>
+              {steps.map((s, i) => (
+                <li key={s.title} className="relative flex gap-4 pb-5" aria-current={s.state === 'now' ? 'step' : undefined}>
+                  {i < steps.length - 1 && (
+                    <span
+                      className={`absolute left-[13px] top-8 bottom-1 w-0.5 ${s.state === 'done' ? 'bg-forest' : 'bg-border'}`}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span
+                    className={`relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 ${
+                      s.state === 'done' ? 'border-forest bg-forest text-primary-foreground'
+                      : s.state === 'now' ? 'border-forest bg-card'
+                      : 'border-border bg-card'
+                    }`}
+                    aria-hidden="true"
+                  >
+                    {s.state === 'done' && <Check className="h-4 w-4" />}
+                    {s.state === 'now' && <span className="h-2.5 w-2.5 rounded-full bg-forest" />}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-semibold text-foreground">{s.title}</p>
+                    <p className="break-words text-sm text-muted-foreground">{s.body}</p>
                   </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Clock className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
-                  <div>
-                    <p className="font-medium text-foreground">{t('pending.reviewTime.title')}</p>
-                    <p className="text-muted-foreground text-xs mt-0.5">{t('pending.reviewTime.body')}</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <ShieldCheck className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
-                  <div>
-                    <p className="font-medium text-foreground">{t('pending.consoleUnlock.title')}</p>
-                    <p className="text-muted-foreground text-xs mt-0.5">
-                      {t('pending.consoleUnlock.body')}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <EyeOff className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
-                  <div>
-                    <p className="font-medium text-foreground">{t('pending.publicListing.title')}</p>
-                    <p className="text-muted-foreground text-xs mt-0.5">
-                      {t('pending.publicListing.body')}
-                    </p>
-                  </div>
-                </div>
-              </div>
+                </li>
+              ))}
+            </ol>
 
-              <div className="rounded-lg bg-muted/40 border border-border p-4">
-                <p className="text-sm text-foreground font-medium mb-1">{t('pending.exploreWhileWait.title')}</p>
-                <p className="text-xs text-muted-foreground">
-                  {t('pending.exploreWhileWait.body')}
-                </p>
+            <h2 className="mx-1 mb-2.5 mt-7 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              {k('whileYouWait')}
+            </h2>
+            <div className="space-y-2">
+              <button
+                type="button"
+                onClick={() => {
+                  try { sessionStorage.setItem('therapist_preview_client', '1'); } catch { /* storage unavailable */ }
+                  navigate('/dashboard?as=client');
+                }}
+                className="flex w-full items-center gap-4 rounded-2xl border border-border bg-card p-4 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest/10" aria-hidden="true">
+                  <Smartphone className="h-5 w-5 text-forest" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold text-foreground">{k('tryTitle')}</span>
+                  <span className="block text-sm text-muted-foreground">{k('tryBody')}</span>
+                </span>
+                <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+              </button>
+              <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest/10" aria-hidden="true">
+                  <UserCheck className="h-5 w-5 text-forest" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-semibold text-foreground">{k('profileTitle')}</span>
+                  <span className="block text-sm text-muted-foreground">{k('profileBody')}</span>
+                </span>
               </div>
-
-              <div className="flex flex-col sm:flex-row gap-2">
-                <Button
-                  className="flex-1"
-                  onClick={() => {
-                    try { sessionStorage.setItem('therapist_preview_client', '1'); } catch {}
-                    navigate('/dashboard?as=client');
-                  }}
-                >
-                  {t('pending.exploreWhileWait.cta')}
-                </Button>
-                <Button
-                  variant="outline"
-                  className="flex-1"
-                  onClick={() => navigate('/contact')}
-                >
-                  <Mail className="h-4 w-4 mr-2" /> {t('pending.contactSupport')}
-                </Button>
-              </div>
-              <p className="text-xs text-muted-foreground text-center">
-                {t('pending.emailPrompt')} <a href="mailto:info@theralinkapp.me?subject=Therapist%20application%20status" className="font-medium text-primary underline underline-offset-4">info@theralinkapp.me</a>
-              </p>
-              <Button variant="ghost" size="sm" className="w-full" onClick={handleSignOut}>
-                <LogOut className="h-4 w-4 mr-2" /> {t('pending.signOut')}
-              </Button>
-            </CardContent>
-          </Card>
+            </div>
+          </>
         )}
 
-        {status === 'rejected' && (
-          <Card className="border-destructive/30 bg-destructive/5">
-            <CardHeader className="text-center pb-4">
-              <div className="w-16 h-16 rounded-2xl bg-destructive/10 flex items-center justify-center mx-auto mb-4">
-                <XCircle className="h-8 w-8 text-destructive" />
-              </div>
-              <CardTitle className="text-2xl">{t('pending.rejected.title')}</CardTitle>
-              <CardDescription className="text-base mt-2">
-                {t('pending.rejected.description')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              {rejectionReason && (
-                <div className="rounded-lg border border-border bg-card p-4">
-                  <p className="text-xs font-medium text-muted-foreground mb-1">{t('pending.rejected.reasonLabel')}</p>
-                  <p className="text-sm text-foreground">{rejectionReason}</p>
-                </div>
-              )}
-              <div className="flex flex-col sm:flex-row gap-2">
-                <Button className="flex-1" onClick={() => navigate('/therapist/onboarding')}>
-                  {t('pending.rejected.reapply')}
-                </Button>
-                <Button variant="outline" className="flex-1" onClick={() => navigate('/contact')}>
-                  <Mail className="h-4 w-4 mr-2" /> {t('pending.contactSupport')}
-                </Button>
-              </div>
-              <p className="text-xs text-muted-foreground text-center">
-                {t('pending.emailPrompt')} <a href="mailto:info@theralinkapp.me?subject=Application%20not%20approved" className="font-medium text-primary underline underline-offset-4">info@theralinkapp.me</a>
-              </p>
-              <Button variant="ghost" className="w-full" onClick={handleSignOut}>
-                <LogOut className="h-4 w-4 mr-2" /> {t('pending.signOut')}
-              </Button>
-            </CardContent>
-          </Card>
+        {status === 'rejected' && rejectionReason && (
+          <div className="rounded-2xl border border-border bg-card p-4">
+            <p className="mb-1 text-xs font-medium text-muted-foreground">{t('pending.rejected.reasonLabel')}</p>
+            <p className="text-sm text-foreground">{rejectionReason}</p>
+          </div>
         )}
 
-        {status === 'revoked' && (
-          <Card className="border-destructive/30 bg-destructive/5">
-            <CardHeader className="text-center pb-4">
-              <div className="w-16 h-16 rounded-2xl bg-destructive/10 flex items-center justify-center mx-auto mb-4">
-                <XCircle className="h-8 w-8 text-destructive" />
-              </div>
-              <CardTitle className="text-2xl">{t('pending.revoked.title')}</CardTitle>
-              <CardDescription className="text-base mt-2">
-                {t('pending.revoked.description')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="flex flex-col sm:flex-row gap-2">
-                <Button className="flex-1" onClick={() => navigate('/therapist/onboarding')}>
-                  {t('pending.revoked.reapply')}
-                </Button>
-                <Button variant="outline" className="flex-1" onClick={() => navigate('/contact')}>
-                  <Mail className="h-4 w-4 mr-2" /> {t('pending.contactSupport')}
-                </Button>
-              </div>
-              <Button variant="outline" className="w-full" onClick={() => navigate('/dashboard')}>
-                Go to client dashboard
+        {(status === 'rejected' || status === 'revoked') && (
+          <div className="mt-4 space-y-2">
+            <Button className="h-12 w-full rounded-full" onClick={() => navigate('/therapist/onboarding')}>
+              {status === 'rejected' ? t('pending.rejected.reapply') : t('pending.revoked.reapply')}
+            </Button>
+            {status === 'revoked' && (
+              <Button variant="outline" className="h-12 w-full rounded-full" onClick={() => navigate('/dashboard')}>
+                {k('clientDashboard')}
               </Button>
-              <p className="text-xs text-muted-foreground text-center">
-                {t('pending.emailPrompt')} <a href="mailto:info@theralinkapp.me?subject=Therapist%20access%20removed" className="font-medium text-primary underline underline-offset-4">info@theralinkapp.me</a>
-              </p>
-              <Button variant="ghost" className="w-full" onClick={handleSignOut}>
-                <LogOut className="h-4 w-4 mr-2" /> {t('pending.signOut')}
-              </Button>
-            </CardContent>
-          </Card>
+            )}
+          </div>
         )}
 
         {status === 'error' && (
-          <Card className="border-destructive/30 bg-destructive/5">
-            <CardHeader className="text-center pb-4">
-              <div className="w-16 h-16 rounded-2xl bg-destructive/10 flex items-center justify-center mx-auto mb-4">
-                <AlertTriangle className="h-8 w-8 text-destructive" />
-              </div>
-              <CardTitle className="text-2xl">{t('pending.error.title')}</CardTitle>
-              <CardDescription className="text-base mt-2">
-                {t('pending.error.description')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <Button className="w-full" onClick={() => refetch()}>
-                <RefreshCw className="h-4 w-4 mr-2" /> {t('pending.error.retry')}
-              </Button>
-              <Button variant="ghost" className="w-full" onClick={handleSignOut}>
-                <LogOut className="h-4 w-4 mr-2" /> {t('pending.signOut')}
-              </Button>
-            </CardContent>
-          </Card>
+          <Button className="h-12 w-full rounded-full" onClick={() => refetch()}>
+            <RefreshCw className="mr-2 h-4 w-4" aria-hidden="true" /> {t('pending.error.retry')}
+          </Button>
+        )}
+
+        {status !== 'error' && (
+          <p className="mt-7 text-center text-sm text-muted-foreground">
+            {k('question')}{' '}
+            <button type="button" onClick={() => navigate('/contact')} className="font-semibold text-forest underline underline-offset-4">
+              {t('pending.contactSupport')}
+            </button>
+          </p>
         )}
       </main>
     </div>
