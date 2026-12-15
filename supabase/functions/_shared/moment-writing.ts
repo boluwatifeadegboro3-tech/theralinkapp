@@ -16,14 +16,23 @@ function pickText(data: unknown): string {
   return parts.join(' | ').slice(0, 400);
 }
 
-export async function recentMomentWriting(client: SupabaseLike, userId: string, days = 30, limit = 25): Promise<WrittenItem[]> {
+export interface MomentWritingOptions {
+  /** Only entries the person chose to share with their therapist (for therapist-facing AI). */
+  sharedWithTherapistOnly?: boolean;
+  /** Start of the window, overriding `days` (e.g. the date a connection began). */
+  sinceIso?: string;
+}
+
+export async function recentMomentWriting(client: SupabaseLike, userId: string, days = 30, limit = 25, opts: MomentWritingOptions = {}): Promise<WrittenItem[]> {
   try {
-    const since = new Date(Date.now() - days * 86400000).toISOString();
-    const { data } = await client
+    const since = opts.sinceIso ?? new Date(Date.now() - days * 86400000).toISOString();
+    let query = client
       .from('user_tool_entries')
       .select('id, tool_type, entry_data, created_at')
       .eq('user_id', userId)
-      .gte('created_at', since)
+      .gte('created_at', since);
+    if (opts.sharedWithTherapistOnly) query = query.eq('is_shared_with_therapist', true);
+    const { data } = await query
       .order('created_at', { ascending: false })
       .limit(120);
     const out: WrittenItem[] = [];

@@ -5,6 +5,8 @@ import { format, formatDistanceToNow } from '@/lib/dateFormat';
 import { Skeleton } from '@/components/ui/skeleton';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { useClientWellbeing } from '@/hooks/useClientWellbeing';
+import { bandFor100, bandLabel, bandStyle } from '@/lib/wellbeingBands';
 
 // Reuses the exact same queries ClientDetailSheet.tsx already runs for
 // this data (get_client_checkins_for_therapist /
@@ -39,6 +41,7 @@ interface WorkspaceClinicalContextProps {
 export function WorkspaceClinicalContext({ clientUserId, clientName }: WorkspaceClinicalContextProps) {
   const { user } = useAuth();
   const { t } = useTranslation('therapist');
+  const { data: wellbeing } = useClientWellbeing(clientUserId);
   const [loading, setLoading] = useState(true);
   const [checkIns, setCheckIns] = useState<CheckInRow[]>([]);
   const [riskFlags, setRiskFlags] = useState<RiskFlagRow[]>([]);
@@ -95,6 +98,38 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
         </div>
       ) : (
         <>
+          {/* Wellbeing: all five ratings, the same score the client sees */}
+          <div className={card}>
+            <h3 className={cardTitle}>{t('workspace.clinicalContext.wellbeingTitle', 'Wellbeing')}<span className="text-[12.5px] font-normal text-muted-foreground">{t('workspace.clinicalContext.last14', 'Last 14 days')}</span></h3>
+            {!wellbeing || wellbeing.score === null ? (
+              <p className="mt-2 text-sm text-muted-foreground">{t('workspace.clinicalContext.wellbeingNotYet', 'Shown once they have rated all five areas on three different days.')}</p>
+            ) : (
+              <>
+                <div className="mt-2 flex flex-wrap items-end gap-x-3 gap-y-1">
+                  <p className="font-display text-[34px] leading-none text-foreground">{wellbeing.score}<span className="text-[15px] text-muted-foreground">/100</span></p>
+                  <span className="mb-1 rounded-full px-2.5 py-0.5 text-[12px] font-semibold" style={bandStyle(bandFor100(wellbeing.score))}>{bandLabel(t, bandFor100(wellbeing.score))}</span>
+                  {wellbeing.change !== null && wellbeing.change !== 0 && (
+                    <span className={`mb-1 text-[12.5px] font-semibold ${wellbeing.change > 0 ? 'text-forest' : 'text-secondary'}`}>
+                      {t('workspace.clinicalContext.wellbeingChange', '{{sign}}{{n}} on last week', { sign: wellbeing.change > 0 ? '+' : '−', n: Math.abs(wellbeing.change) })}
+                    </span>
+                  )}
+                </div>
+                <ul className="mt-4 space-y-2.5">
+                  {wellbeing.dimensions.map((d) => (
+                    <li key={d.key} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 text-[13px]">
+                      <span className="text-foreground">{t(`workspace.clinicalContext.dim.${d.key}`, d.label)}</span>
+                      <span className="font-semibold text-foreground">{d.value ?? '–'}</span>
+                      <span aria-hidden="true" className="col-span-2 h-1.5 overflow-hidden rounded-full bg-muted">
+                        <span className={`block h-full rounded-full ${d.value !== null && d.value < 40 ? 'bg-secondary/60' : 'bg-sage'}`} style={{ width: `${d.value ?? 0}%` }} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-[12px] text-muted-foreground">{t('workspace.clinicalContext.wellbeingHow', 'Mood, stress, sleep, daily life and coping, each rated by them. Higher is better for every bar.')}</p>
+              </>
+            )}
+          </div>
+
           {/* Check-ins: last seven moods as small bars */}
           <div className={card}>
             <h3 className={cardTitle}>{t('workspace.clinicalContext.checkInsTitle', 'Check-ins')}{recent.length > 0 && <span className="text-[12.5px] font-semibold text-forest">{t('workspace.clinicalContext.lastN', { count: recent.length, defaultValue: 'Last {{count}}' })}</span>}</h3>

@@ -36,6 +36,7 @@ import { useToast } from '@/hooks/use-toast';
 import { exportWorkspacePDF } from '@/lib/exportPDF';
 import type { Client, Assignment } from './types';
 import workspacePhoto from '@/assets/therapist-workspace-hero.webp';
+import { useClientWellbeing } from '@/hooks/useClientWellbeing';
 
 interface Goal {
   id: string;
@@ -244,6 +245,7 @@ export function TherapistWorkspace({
   };
 
   const selectedClient = activeClients.find(c => c.client_user_id === selectedClientId);
+  const { data: wellbeing } = useClientWellbeing(selectedClientId || null);
 
   if (activeClients.length === 0) {
     return <WorkspaceEmptyState onNavigate={onNavigate} />;
@@ -273,7 +275,9 @@ export function TherapistWorkspace({
     { label: t('workspace.facts.next', 'Next session'), value: nextSession ? format(new Date(nextSession.scheduled_for), 'EEE HH:mm') : t('workspace.facts.noneShort', 'None') },
     { label: t('workspace.facts.last', 'Last session'), value: lastSession ? format(new Date(lastSession.scheduled_for), 'd MMM') : t('workspace.facts.noneShort', 'None') },
     { label: t('workspace.facts.practicesShort', 'Practices'), value: clientAssignments.length ? `${practicesDone} of ${clientAssignments.length}` : '0' },
-    { label: t('workspace.facts.mood', 'Latest mood'), value: latestMood != null ? `${latestMood}/10` : '—', warm: latestMood != null && latestMood <= 4 },
+    wellbeing?.score != null
+      ? { label: t('workspace.facts.wellbeing', 'Wellbeing'), value: `${wellbeing.score}/100`, warm: wellbeing.score < 40 }
+      : { label: t('workspace.facts.mood', 'Latest mood'), value: latestMood != null ? `${latestMood}/10` : '—', warm: latestMood != null && latestMood <= 4 },
   ];
   const glass = 'relative flex min-h-[60px] flex-col items-center justify-center gap-1.5 rounded-2xl px-2 text-center text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60';
   const sectionHeading = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';

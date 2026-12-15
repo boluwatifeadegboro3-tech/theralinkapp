@@ -201,7 +201,7 @@ export function HomeView({
   const glass = 'relative flex min-h-[60px] flex-col items-center justify-center gap-1.5 rounded-2xl px-2 text-center text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white';
 
   return (
-    <div className="px-5 md:px-8 lg:px-10 pb-6 md:py-6 max-w-[1400px] mx-auto space-y-6">
+    <div className="px-5 md:px-8 lg:px-10 pb-8 md:py-6 max-w-[1400px] mx-auto space-y-8 md:space-y-10">
       {/* Photo greeting with the three places a therapist goes most. */}
       <section aria-labelledby="therapist-greeting" className="relative isolate -mx-5 overflow-hidden text-white md:mx-0 md:rounded-[28px]">
         <img src={workspacePhoto} alt="" width={1600} height={1000} className="absolute inset-0 -z-10 h-full w-full object-cover" />
