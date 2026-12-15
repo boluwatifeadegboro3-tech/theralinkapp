@@ -19,7 +19,14 @@ export type LifeExperienceGroup =
   | 'trauma_and_past'
   | 'parenthood'
   | 'big_life_moments'
-  | 'hidden_struggles';
+  | 'hidden_struggles'
+  | 'anxiety_and_fear'
+  | 'health_and_body'
+  | 'habits_and_coping'
+  | 'belonging_and_identity';
+
+/** "I hurt myself when things get too much": shown with a route to human help, never AI advice. */
+export const SELF_HARM_ITEM_ID = 'hurt_myself_when_too_much';
 
 export interface LifeExperienceItem {
   id: string;
@@ -152,6 +159,50 @@ export const LIFE_EXPERIENCE_GROUPS: LifeExperienceGroupDef[] = [
       { id: 'starting_a_new_job' },
       { id: 'getting_married_or_engaged' },
       { id: 'becoming_a_parent' },
+    ],
+  },
+  {
+    id: 'anxiety_and_fear',
+    items: [
+      { id: 'panic_attacks' },
+      { id: 'health_worries' },
+      { id: 'social_situations_anxious' },
+      { id: 'on_edge_most_of_time' },
+      { id: 'avoid_what_scares_me' },
+      { id: 'afraid_something_bad' },
+    ],
+  },
+  {
+    id: 'health_and_body',
+    items: [
+      { id: 'long_term_illness_or_pain' },
+      { id: 'body_working_against_me' },
+      { id: 'recovering_from_illness' },
+      { id: 'eating_hard_to_manage' },
+      { id: 'tired_all_the_time' },
+      { id: 'hormones_affecting_mood' },
+    ],
+  },
+  {
+    id: 'habits_and_coping',
+    items: [
+      { id: 'drinking_more_than_id_like' },
+      { id: 'cant_stop_scrolling' },
+      { id: 'food_to_cope' },
+      { id: 'habit_to_break' },
+      { id: 'keep_putting_off' },
+      { id: 'hurt_myself_when_too_much' },
+    ],
+  },
+  {
+    id: 'belonging_and_identity',
+    items: [
+      { id: 'dont_belong_anywhere' },
+      { id: 'racism_or_discrimination' },
+      { id: 'far_from_home' },
+      { id: 'might_be_neurodivergent' },
+      { id: 'diagnosed_adhd_or_autism' },
+      { id: 'feel_different' },
     ],
   },
   {

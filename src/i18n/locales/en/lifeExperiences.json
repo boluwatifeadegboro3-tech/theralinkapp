@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "Daily life and self", "subtitle": "What's in the room with you most days" },
-    "relationships": { "title": "Relationships", "subtitle": "The people who shape your days" },
-    "loss_and_change": { "title": "Loss and change", "subtitle": "Something that left a mark" },
-    "identity_and_meaning": { "title": "Identity and self-worth", "subtitle": "Who you are, who you're becoming" },
-    "work_and_money": { "title": "Work, study and money", "subtitle": "The pressures you carry into the week" },
-    "trauma_and_past": { "title": "Trauma and difficult experiences", "subtitle": "Things that still hold weight" },
-    "parenthood": { "title": "Parenthood", "subtitle": "The weight of raising someone" },
-    "big_life_moments": { "title": "Big life moments", "subtitle": "Chapters that have shifted" },
-    "hidden_struggles": { "title": "Hidden struggles", "subtitle": "Things you've kept inside" }
+    "daily_life_and_self": {
+      "title": "Daily life and self",
+      "subtitle": "What's in the room with you most days"
+    },
+    "relationships": {
+      "title": "Relationships",
+      "subtitle": "The people who shape your days"
+    },
+    "loss_and_change": {
+      "title": "Loss and change",
+      "subtitle": "Something that left a mark"
+    },
+    "identity_and_meaning": {
+      "title": "Identity and self-worth",
+      "subtitle": "Who you are, who you're becoming"
+    },
+    "work_and_money": {
+      "title": "Work, study and money",
+      "subtitle": "The pressures you carry into the week"
+    },
+    "trauma_and_past": {
+      "title": "Trauma and difficult experiences",
+      "subtitle": "Things that still hold weight"
+    },
+    "parenthood": {
+      "title": "Parenthood",
+      "subtitle": "The weight of raising someone"
+    },
+    "big_life_moments": {
+      "title": "Big life moments",
+      "subtitle": "Chapters that have shifted"
+    },
+    "hidden_struggles": {
+      "title": "Hidden struggles",
+      "subtitle": "Things you've kept inside"
+    },
+    "anxiety_and_fear": {
+      "title": "Anxiety and fear",
+      "subtitle": "What's making you anxious"
+    },
+    "health_and_body": {
+      "title": "Health and body",
+      "subtitle": "How your body is affecting you"
+    },
+    "habits_and_coping": {
+      "title": "Habits and coping",
+      "subtitle": "Ways of coping you want to change"
+    },
+    "belonging_and_identity": {
+      "title": "Belonging and identity",
+      "subtitle": "Who you are in the world"
+    }
   },
   "items": {
     "mind_wont_switch_off": "My mind feels busy and won't switch off",
@@ -102,6 +145,30 @@
     "alone_in_this": "I feel alone in this",
     "pretending_im_fine": "I'm pretending I'm fine",
     "scared_to_be_judged": "I'm scared of being judged",
-    "thoughts_that_scare_me": "I have thoughts that scare me"
+    "thoughts_that_scare_me": "I have thoughts that scare me",
+    "panic_attacks": "I get panic attacks",
+    "health_worries": "I worry about my health a lot",
+    "social_situations_anxious": "Social situations make me anxious",
+    "on_edge_most_of_time": "I feel on edge most of the time",
+    "avoid_what_scares_me": "I avoid things that scare me",
+    "afraid_something_bad": "I'm afraid something bad will happen",
+    "long_term_illness_or_pain": "I live with a long-term illness or pain",
+    "body_working_against_me": "My body feels like it's working against me",
+    "recovering_from_illness": "I'm recovering from an illness or injury",
+    "eating_hard_to_manage": "My eating feels hard to manage",
+    "tired_all_the_time": "I'm tired all the time",
+    "hormones_affecting_mood": "Hormones or menopause are affecting my mood",
+    "drinking_more_than_id_like": "I'm drinking more than I'd like",
+    "cant_stop_scrolling": "I can't stop scrolling",
+    "food_to_cope": "I use food to cope",
+    "habit_to_break": "I've picked up a habit I want to break",
+    "keep_putting_off": "I keep putting things off",
+    "hurt_myself_when_too_much": "I hurt myself when things get too much",
+    "dont_belong_anywhere": "I don't feel like I belong anywhere",
+    "racism_or_discrimination": "I've experienced racism or discrimination",
+    "far_from_home": "I live far from home or family",
+    "might_be_neurodivergent": "I think I might be neurodivergent (ADHD, autism)",
+    "diagnosed_adhd_or_autism": "I've been diagnosed with ADHD or autism",
+    "feel_different": "I feel different from the people around me"
   }
 }

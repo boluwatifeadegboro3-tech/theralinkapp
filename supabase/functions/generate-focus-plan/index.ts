@@ -184,6 +184,38 @@ const CARRY_TO_TRIGGER: Record<string, string[]> = {
   pretending_im_fine: ["low_mood", "loneliness"],
   scared_to_be_judged: ["anxiety", "loneliness"],
   thoughts_that_scare_me: ["anxiety", "panic"],
+
+  // Anxiety and fear
+  panic_attacks: ["panic", "anxiety"],
+  health_worries: ["anxiety", "overthinking"],
+  social_situations_anxious: ["anxiety", "avoidance"],
+  on_edge_most_of_time: ["anxiety", "stress"],
+  avoid_what_scares_me: ["avoidance", "anxiety"],
+  afraid_something_bad: ["anxiety", "overthinking"],
+
+  // Health and body
+  long_term_illness_or_pain: ["low_energy", "low_mood", "stress"],
+  body_working_against_me: ["low_mood", "stress"],
+  recovering_from_illness: ["low_energy", "low_mood"],
+  eating_hard_to_manage: ["stress", "low_mood"],
+  tired_all_the_time: ["low_energy", "sleep"],
+  hormones_affecting_mood: ["low_mood", "stress"],
+
+  // Habits and coping
+  drinking_more_than_id_like: ["stress", "avoidance"],
+  cant_stop_scrolling: ["avoidance", "sleep", "overthinking"],
+  food_to_cope: ["stress", "low_mood"],
+  habit_to_break: ["avoidance", "stress"],
+  keep_putting_off: ["avoidance", "overwhelm"],
+  hurt_myself_when_too_much: ["overwhelm", "low_mood"],
+
+  // Belonging and identity
+  dont_belong_anywhere: ["loneliness", "low_mood"],
+  racism_or_discrimination: ["stress", "anger", "low_mood"],
+  far_from_home: ["loneliness", "low_mood"],
+  might_be_neurodivergent: ["overwhelm", "overthinking"],
+  diagnosed_adhd_or_autism: ["overwhelm", "stress"],
+  feel_different: ["loneliness", "low_mood"],
 };
 
 // `thoughts_that_scare_me` (intrusive thoughts) sits at the edge of
@@ -195,7 +227,10 @@ const CARRY_TO_TRIGGER: Record<string, string[]> = {
 // below -- it is filtered out of `concerns` before either runs, and gets
 // one fixed, non-generated response instead (unreviewedConcernRow()),
 // the same pattern safetyPlan() already uses for high-risk disclosures.
-const NO_AI_CONCERN_IDS = new Set(["thoughts_that_scare_me"]);
+// `hurt_myself_when_too_much` (self-harm) is never sent to the AI composer
+// either: generated coping advice is not a safe answer to self-harm, so it
+// gets one fixed row pointing to a safety plan and urgent help instead.
+const NO_AI_CONCERN_IDS = new Set(["thoughts_that_scare_me", "hurt_myself_when_too_much"]);
 
 // wellbeing_goals.area_key uses the small AREA_ORDER vocabulary from
 // src/hooks/useWellbeingAreas.ts (mood/stress/energy/sleep/emotional) —
@@ -1075,6 +1110,7 @@ function safetyPlan(userId: string, today: string, title: string) {
  * lives. The exact wording here still needs a mental-health professional's
  * review before it ships -- see docs/audit/MENTAL_HEALTH_LANDSCAPE_AND_ROADMAP.md. */
 function unreviewedConcernRow(
+  concernId: string,
   userId: string,
   today: string,
   slot: Slot,
@@ -1089,16 +1125,26 @@ function unreviewedConcernRow(
     language,
     slot,
     action_id: null,
-    title: "A note on what you shared",
-    body: "We don't yet have dedicated guidance for this kind of thought, and we'd rather tell you that honestly than guess. The International OCD Foundation specialises in this -- you can find their details on the Get Help page.",
-    category: "unreviewed_support",
-    reason: "This is here because of what you told us you're carrying -- we want to point you somewhere more specialised rather than offer something generic.",
+    ...(concernId === "hurt_myself_when_too_much"
+      ? {
+        title: "Have a plan for when the urge comes",
+        body: "Write down three things to try first, such as holding ice, going where other people are or texting someone, and save a helpline number in your phone. If you are in danger or have hurt yourself badly, call your local emergency number now.",
+        category: "safety",
+        reason: "This is here because you told us you sometimes hurt yourself. You deserve real support with this, not a generic tip.",
+        concern: "hurt myself when things get too much",
+      }
+      : {
+        title: "A note on what you shared",
+        body: "We don't yet have dedicated guidance for this kind of thought, and we'd rather tell you that honestly than guess. The International OCD Foundation specialises in this -- you can find their details on the Get Help page.",
+        category: "unreviewed_support",
+        reason: "This is here because of what you told us you're carrying -- we want to point you somewhere more specialised rather than offer something generic.",
+        concern: "thoughts that scare me",
+      }),
     route: "/get-help",
     status: "pending",
     severity,
     plan_title: planTitle,
     plan_summary: acknowledgement,
-    concern: "thoughts that scare me",
     is_goal: false,
     duration_min: null,
   };
@@ -2327,12 +2373,14 @@ Deno.serve(async (req) => {
     // See NO_AI_CONCERN_IDS above: this carrying tag never reached `concerns`,
     // so none of the AI/rule-based steps above could have written anything
     // for it. Give it its one fixed row now, in its own free slot.
-    if (carrying.includes("thoughts_that_scare_me")) {
+    for (const concernId of NO_AI_CONCERN_IDS) {
+      if (!carrying.includes(concernId)) continue;
       const usedSlots = new Set(rows.map((r) => r.slot));
       let extra = 1;
       while (usedSlots.has(`extra_${extra}`)) extra++;
       rows.push(
         unreviewedConcernRow(
+          concernId,
           user.id,
           today,
           `extra_${extra}` as Slot,

@@ -174,7 +174,7 @@ export function useFocusActionPlan() {
       const le = ((prof as any)?.life_experiences ?? []) as any[];
       const ids: string[] = le.flatMap((g) => (typeof g === "string" ? [g] : Array.isArray(g?.items) ? g.items : []));
       const wanted = [...ids, ...(((prof as any)?.custom_focus_areas ?? []) as string[])]
-        .filter((v) => typeof v === "string" && v.trim() && v !== "thoughts_that_scare_me")
+        .filter((v) => typeof v === "string" && v.trim() && v !== "thoughts_that_scare_me" && v !== "hurt_myself_when_too_much")
         .map((v) => (v.includes("_") ? v.replace(/_/g, " ") : v).trim().toLowerCase());
       const have = new Set(rows.map((r) => String(r.concern ?? "").trim().toLowerCase()));
       incomplete = !wanted.every((w) => have.has(w));

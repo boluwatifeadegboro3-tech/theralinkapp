@@ -25,6 +25,10 @@ const GROUP_STEPS: Record<LifeExperienceGroup, EveningClosureStep> = {
   parenthood: step('parenthood', 'Caring and parenting', 'Let caring include a pause for you', 'Once others are settled, take one small moment just for you.', 'One small comfort for me tonight…', 'A pause from caring'),
   big_life_moments: step('big_life_moments', 'Life changes', 'Leave the next chapter unopened tonight', 'The future does not need an answer before bed.', 'A question I can leave unanswered tonight…', 'Leaving tomorrow unopened'),
   hidden_struggles: step('hidden_struggles', 'What you carry', 'You do not have to explain tonight', 'You do not have to explain anything tonight. Let the next minute be quiet.', 'A kind word I can leave for myself…', 'Resting without explaining'),
+  anxiety_and_fear: step('anxiety_and_fear', 'Anxiety and fear', 'Leave the what-ifs on the page', 'Write tomorrow\'s worry down and when you will deal with it. It does not need you tonight.', 'A worry I am parking until tomorrow…', 'Parking the worry'),
+  health_and_body: step('health_and_body', 'Your body', 'Let your body be done for today', 'Get as comfortable as you can. What it managed today was enough.', 'Something my body did today…', 'Resting the body'),
+  habits_and_coping: step('habits_and_coping', 'Habits', 'Make tonight easier for tomorrow', 'Put one thing out of reach before bed: the phone, the drink, the snack. Tonight counts whatever happened today.', 'One thing I am putting out of reach…', 'Making it easier'),
+  belonging_and_identity: step('belonging_and_identity', 'Belonging', 'You do not have to fit in tonight', 'Spend a few minutes with something that feels like yours: a song, a photo, a message from someone who gets you.', 'Something that feels like mine…', 'Being yourself'),
 };
 
 /** Only the person's explicitly chosen areas (or their choice on Home) shape this closure, never inferred causes. */
