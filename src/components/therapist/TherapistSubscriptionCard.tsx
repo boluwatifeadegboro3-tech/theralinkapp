@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Crown, Users, Check, Zap, ArrowRight } from 'lucide-react';
+import { Crown } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
-import { THERAPIST_TIERS, THERAPIST_PRICING } from '@/lib/therapistSubscription';
+import { THERAPIST_PRICING } from '@/lib/therapistSubscription';
 
 interface TherapistSubscriptionCardProps {
   compact?: boolean;
@@ -85,218 +84,105 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
     );
   }
 
-  // Current subscription status card for paid tiers
-  if (isPaid) {
-    return (
-      <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-primary/10">
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Crown className="h-5 w-5 text-primary" />
-              <CardTitle>{tierConfig.name} {t('therapistSubscriptionCard.planSuffix')}</CardTitle>
-            </div>
-            <Badge variant="default">{t('therapistSubscriptionCard.active')}</Badge>
-          </div>
-          <CardDescription>
+  const plans = [
+    { tier: 'free' as const, name: t('therapistSubscriptionCard.free'), desc: t('therapistSubscriptionCard.freeLimit', 'Up to 3 clients'), price: 0, rank: 0 },
+    {
+      tier: 'starter' as const, name: t('therapistSubscriptionCard.starter'), desc: t('therapistSubscriptionCard.starterLimit', 'Up to 10 clients'), rank: 1,
+      price: billingInterval === 'monthly' ? THERAPIST_PRICING.starter_monthly.amount : THERAPIST_PRICING.starter_annual.amount,
+    },
+    {
+      tier: 'pro' as const, name: t('therapistSubscriptionCard.pro'), desc: t('therapistSubscriptionCard.proDesc'), rank: 2, best: true,
+      price: billingInterval === 'monthly' ? THERAPIST_PRICING.pro_monthly.amount : THERAPIST_PRICING.pro_annual.amount,
+    },
+  ];
+  const currentRank = status.tier === 'pro' || status.tier === 'enterprise' ? 2 : status.tier === 'starter' ? 1 : 0;
+  const canUpgrade = currentRank < 2;
+  const per = billingInterval === 'monthly' ? t('therapistSubscriptionCard.perMonth', '/mo') : t('therapistSubscriptionCard.perYear', '/yr');
+
+  return (
+    <div className="space-y-6">
+      <section aria-labelledby="your-plan-title" className="rounded-3xl bg-forest p-5 text-forest-foreground">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] opacity-75">{t('therapistSubscriptionCard.yourPlan', 'Your plan')}</p>
+        <h2 id="your-plan-title" className="mt-1 font-display text-[28px] leading-tight">{tierConfig.name}</h2>
+        {isPaid && (
+          <p className="mt-1 text-[13px] opacity-85">
             {status.pilotUntil
               ? t('therapistSubscriptionCard.pilotUntil', 'Free as part of the Theralink pilot until {{date}}. You will not be charged.', { date: new Date(status.pilotUntil).toLocaleDateString() })
               : status.subscriptionEnd
-              ? t('therapistSubscriptionCard.renews', { date: new Date(status.subscriptionEnd).toLocaleDateString() })
-              : t('therapistSubscriptionCard.activeSubscription')
-            }
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div>
-            <div className="flex justify-between text-sm mb-2">
-              <span className="flex items-center gap-1">
-                <Users className="h-4 w-4" />
-                {t('therapistSubscriptionCard.clientUsage')}
-              </span>
-              <span className={isNearLimit ? 'text-amber-600 font-medium' : ''}>
-                {status.currentClientCount} / {isUnlimited ? t('therapistSubscriptionCard.unlimited') : status.clientLimit}
-              </span>
-            </div>
-            {!isUnlimited && (
-              <Progress
-                value={usagePercentage}
-                className={isNearLimit ? '[&>div]:bg-amber-500' : ''}
-                aria-label={t('therapistSubscriptionCard.clientUsage')}
-              />
-            )}
-            {isNearLimit && (
-              <p className="text-sm text-amber-600 mt-2">
-                {t('therapistSubscriptionCard.nearLimitWarning')}
-              </p>
-            )}
+                ? t('therapistSubscriptionCard.renews', { date: new Date(status.subscriptionEnd).toLocaleDateString() })
+                : t('therapistSubscriptionCard.activeSubscription')}
+          </p>
+        )}
+        <p className="mt-3 text-[13px] opacity-90">
+          {isUnlimited
+            ? t('therapistSubscriptionCard.clientsUnlimited', '{{current}} clients · no limit', { current: status.currentClientCount ?? 0 })
+            : t('therapistSubscriptionCard.clientsOf', '{{current}} of {{limit}} clients', { current: status.currentClientCount ?? 0, limit: status.clientLimit ?? tierConfig.clientLimit })}
+        </p>
+        {!isUnlimited && (
+          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-forest-foreground/20" role="progressbar" aria-valuenow={Math.round(usagePercentage || 0)} aria-valuemin={0} aria-valuemax={100} aria-label={t('therapistSubscriptionCard.clientUsage')}>
+            <div className="h-full rounded-full bg-forest-foreground/80" style={{ width: `${Math.min(100, usagePercentage || 0)}%` }} />
           </div>
+        )}
+        {isNearLimit && <p className="mt-2 text-[13px]">{t('therapistSubscriptionCard.nearLimitShort', 'You are close to your client limit.')}</p>}
+        {isPaid && (
+          <Button variant="outline" size="sm" className="mt-4 border-forest-foreground/40 bg-transparent text-forest-foreground hover:bg-forest-foreground/10 hover:text-forest-foreground" onClick={openCustomerPortal}>
+            {t('therapistSubscriptionCard.manageSubscription')}
+          </Button>
+        )}
+      </section>
 
-          <div className="flex flex-col sm:flex-row gap-2">
-            <Button variant="outline" className="flex-1" onClick={openCustomerPortal}>
-              {t('therapistSubscriptionCard.manageSubscription')}
-            </Button>
-            {status.tier === 'starter' && (
-              <Button
-                className="flex-1"
-                onClick={() => createCheckout('pro', billingInterval)}
-                disabled={checkoutLoading}
+      {canUpgrade && (
+        <>
+          <div role="group" aria-label={t('therapistSubscriptionCard.billingPeriod', 'Billing period')} className="mx-auto flex w-max rounded-full bg-muted p-1">
+            {(['monthly', 'annual'] as const).map((value) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={billingInterval === value}
+                onClick={() => setBillingInterval(value)}
+                className={`rounded-full px-4 py-1.5 text-[13px] font-semibold ${billingInterval === value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}
               >
-                <Zap className="h-4 w-4 mr-1" />
-                {t('therapistSubscriptionCard.upgradeToPro')}
-              </Button>
-            )}
+                {value === 'monthly' ? t('therapistSubscriptionCard.monthly') : t('therapistSubscriptionCard.annualSave', 'Annual · save 30%')}
+              </button>
+            ))}
           </div>
-        </CardContent>
-      </Card>
-    );
-  }
 
-  // Upgrade cards for free tier. 3-column layout
-  return (
-    <div className="space-y-4">
-      <Card className="border-amber-200 bg-amber-50/50 dark:bg-amber-950/20 dark:border-amber-800">
-        <CardContent className="pt-4">
-          <div className="flex items-start gap-3">
-            <Users className="h-5 w-5 text-amber-600 mt-0.5" />
-            <div>
-              <p className="font-medium text-amber-800 dark:text-amber-200">
-                {t('therapistSubscriptionCard.freeEarlyAccess', { current: status.currentClientCount, limit: status.clientLimit })}
-              </p>
-              <p className="text-sm text-amber-700 dark:text-amber-300 mt-1">
-                {t('therapistSubscriptionCard.upgradeUnlock')}
-              </p>
-              <Progress value={usagePercentage} className="mt-2 [&>div]:bg-amber-500" aria-label={t('therapistSubscriptionCard.clientUsage')} />
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      <div className="flex flex-wrap gap-2 mb-4 justify-center">
-        <Button
-          variant={billingInterval === 'monthly' ? 'default' : 'outline'}
-          size="sm"
-          onClick={() => setBillingInterval('monthly')}
-        >
-          {t('therapistSubscriptionCard.monthly')}
-        </Button>
-        <Button
-          variant={billingInterval === 'annual' ? 'default' : 'outline'}
-          size="sm"
-          onClick={() => setBillingInterval('annual')}
-        >
-          {t('therapistSubscriptionCard.annual')}
-          <Badge variant="secondary" className="ml-1 text-xs">{t('therapistSubscriptionCard.saveUpTo')}</Badge>
-        </Button>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {/* Free Plan */}
-        <Card className="border-2 border-border">
-          <CardHeader>
-            <CardTitle>{t('therapistSubscriptionCard.free')}</CardTitle>
-            <CardDescription>{t('therapistSubscriptionCard.freeDesc')}</CardDescription>
-            <div className="pt-2">
-              <span className="text-3xl font-bold">£0</span>
-              <span className="text-muted-foreground">/mo</span>
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <ul className="space-y-2">
-              {THERAPIST_TIERS.free.features.map((feature) => (
-                <li key={feature} className="flex items-center gap-2 text-sm">
-                  <Check className="h-4 w-4 text-muted-foreground" />
-                  {feature}
+          <section aria-labelledby="compare-plans" className="space-y-2.5">
+            <h2 id="compare-plans" className="px-1 font-display text-[22px] leading-tight text-foreground">{t('therapistSubscriptionCard.comparePlans', 'Compare plans')}</h2>
+            <ul className="overflow-hidden rounded-2xl border border-border/70 bg-card">
+              {plans.map((plan) => (
+                <li key={plan.tier} className="flex items-center gap-3 border-b border-border/60 px-4 py-4 last:border-b-0">
+                  <div className="min-w-0 flex-1">
+                    <p className="flex items-center gap-2 text-[15px] font-semibold text-foreground">
+                      {plan.name}
+                      {plan.best && <span className="rounded-full bg-forest/10 px-2 py-0.5 text-[10.5px] font-semibold text-forest">{t('therapistSubscriptionCard.bestValueShort', 'Best value')}</span>}
+                    </p>
+                    <p className="mt-0.5 text-[12.5px] text-muted-foreground">{plan.desc}</p>
+                  </div>
+                  <p className="whitespace-nowrap font-display text-[20px] text-foreground">£{plan.price}<span className="font-sans text-xs text-muted-foreground">{plan.price ? per : t('therapistSubscriptionCard.perMonth', '/mo')}</span></p>
+                  {plan.rank === currentRank ? (
+                    <span className="rounded-full bg-forest/10 px-2.5 py-1 text-[11.5px] font-semibold text-forest">{t('therapistSubscriptionCard.current', 'Current')}</span>
+                  ) : plan.rank > currentRank && plan.tier !== 'free' ? (
+                    <Button
+                      size="sm"
+                      variant={plan.best ? 'default' : 'outline'}
+                      className="rounded-full"
+                      onClick={() => createCheckout(plan.tier as 'starter' | 'pro', billingInterval)}
+                      disabled={checkoutLoading}
+                      aria-label={t('therapistSubscriptionCard.chooseAria', 'Choose {{plan}}', { plan: plan.name })}
+                    >
+                      {checkoutLoading ? t('therapistSubscriptionCard.loadingEllipsis') : t('therapistSubscriptionCard.choose', 'Choose')}
+                    </Button>
+                  ) : <span className="w-[60px]" aria-hidden="true" />}
                 </li>
               ))}
             </ul>
-            <Button className="w-full" variant="outline" disabled>
-              {t('therapistSubscriptionCard.currentPlan')}
-            </Button>
-          </CardContent>
-        </Card>
-
-        {/* Starter Plan */}
-        <Card className="relative overflow-hidden border-2 hover:border-primary/50 transition-colors">
-          <CardHeader>
-            <CardTitle>{t('therapistSubscriptionCard.starter')}</CardTitle>
-            <CardDescription>{t('therapistSubscriptionCard.starterDesc')}</CardDescription>
-            <div className="pt-2">
-              <span className="text-3xl font-bold">
-                £{billingInterval === 'monthly'
-                  ? THERAPIST_PRICING.starter_monthly.amount
-                  : THERAPIST_PRICING.starter_annual.amount}
-              </span>
-              <span className="text-muted-foreground">/{billingInterval === 'monthly' ? 'mo' : 'yr'}</span>
-              {billingInterval === 'annual' && THERAPIST_PRICING.starter_annual.savings && (
-                <Badge variant="secondary" className="ml-2">{THERAPIST_PRICING.starter_annual.savings}</Badge>
-              )}
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <ul className="space-y-2">
-              {THERAPIST_TIERS.starter.features.map((feature) => (
-                <li key={feature} className="flex items-center gap-2 text-sm">
-                  <Check className="h-4 w-4 text-primary" />
-                  {feature}
-                </li>
-              ))}
-            </ul>
-            <Button
-              className="w-full"
-              onClick={() => createCheckout('starter', billingInterval)}
-              disabled={checkoutLoading}
-            >
-              {checkoutLoading ? t('therapistSubscriptionCard.loadingEllipsis') : t('therapistSubscriptionCard.getStarted')}
-              <ArrowRight className="h-4 w-4 ml-1" />
-            </Button>
-          </CardContent>
-        </Card>
-
-        {/* Pro Plan */}
-        <Card className="relative overflow-hidden border-2 border-primary bg-primary/5 sm:col-span-2 xl:col-span-1">
-          <div className="absolute top-0 right-0 bg-primary text-primary-foreground px-3 py-1 text-xs font-medium rounded-bl-lg">
-            {t('therapistSubscriptionCard.bestValue')}
-          </div>
-
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Crown className="h-5 w-5 text-primary" />
-              {t('therapistSubscriptionCard.pro')}
-            </CardTitle>
-            <CardDescription>{t('therapistSubscriptionCard.proDesc')}</CardDescription>
-            <div className="pt-2">
-              <span className="text-3xl font-bold">
-                £{billingInterval === 'monthly'
-                  ? THERAPIST_PRICING.pro_monthly.amount
-                  : THERAPIST_PRICING.pro_annual.amount}
-              </span>
-              <span className="text-muted-foreground">/{billingInterval === 'monthly' ? 'mo' : 'yr'}</span>
-              {billingInterval === 'annual' && THERAPIST_PRICING.pro_annual.savings && (
-                <Badge variant="secondary" className="ml-2">{THERAPIST_PRICING.pro_annual.savings}</Badge>
-              )}
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <ul className="space-y-2">
-              {THERAPIST_TIERS.pro.features.map((feature) => (
-                <li key={feature} className="flex items-center gap-2 text-sm">
-                  <Check className="h-4 w-4 text-primary" />
-                  {feature}
-                </li>
-              ))}
-            </ul>
-            <Button
-              className="w-full"
-              variant="default"
-              onClick={() => createCheckout('pro', billingInterval)}
-              disabled={checkoutLoading}
-            >
-              {checkoutLoading ? t('therapistSubscriptionCard.loadingEllipsis') : t('therapistSubscriptionCard.upgradeToPro')}
-              <Zap className="h-4 w-4 ml-1" />
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
+            <p className="px-1 text-[12.5px] leading-5 text-muted-foreground">
+              {t('therapistSubscriptionCard.everyPlan', 'Every plan includes the full dashboard, tools, progress tracking and AI session prep. Pro also lets you join the paid moderator programme.')}
+            </p>
+          </section>
+        </>
+      )}
     </div>
   );
 }

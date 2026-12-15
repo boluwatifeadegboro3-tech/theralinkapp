@@ -21,7 +21,7 @@ describe("TherapistSubscriptionCard accessibility", () => {
   it("has no axe violations on the free-tier 3-plan comparison with annual billing selected", async () => {
     const { container } = render(<TherapistSubscriptionCard />);
     fireEvent.click(screen.getByRole("button", { name: /annual/i }));
-    expect(screen.getByRole("button", { name: /upgrade to pro/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /choose pro/i })).toBeInTheDocument();
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();
