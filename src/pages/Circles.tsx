@@ -4,7 +4,6 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Plus, ShieldCheck, Sprout } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -12,13 +11,12 @@ import { useToast } from '@/hooks/use-toast';
 import { useSubscription } from '@/hooks/useSubscription';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
-import { PagePurpose } from '@/components/layout/PagePurpose';
-import { NextStepFooter } from '@/components/layout/NextStepFooter';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import circlesPhoto from '@/assets/home-valley.webp';
 import { markCircleVisited } from '@/hooks/useFirstDayChecklist';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import {
-  CirclesHeader,
   CommunityRulesCard,
   WaitlistInviteBanner,
   CircleCard,
@@ -33,6 +31,13 @@ import { AchievementUnlockModal } from '@/components/achievements';
 
 /** How long a crisis flag pauses joining live Circles. */
 const CIRCLE_RISK_HOLD_DAYS = 7;
+
+const sectionLabel = 'mx-1 mb-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground';
+const HOW_STEPS: [string, string][] = [
+  ['Join a circle', 'A small group with a similar experience.'],
+  ['Meet live', 'A moderator starts and guides each session.'],
+  ['Share only what you want', 'Listening is always enough.'],
+];
 
 export default function Circles() {
   const { t } = useTranslation('circles');
@@ -441,51 +446,46 @@ export default function Circles() {
   }
 
   const groupedCircles = groupCirclesByTopic();
+  const showMyCircles = memberships.some((m) => m.status === 'active');
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <DesktopShell className="flex flex-col flex-1">
-      <CirclesHeader />
-
-      <main className="flex-1 w-full px-5 sm:px-6 py-8 pb-24 md:pb-8">
+      <main className="flex-1 w-full px-4 sm:px-6 pt-3 pb-24 md:pb-8">
         <div className="max-w-3xl mx-auto">
-          <PagePurpose>{t('circlesPage.pagePurpose')}</PagePurpose>
-          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h1 className="mb-2 font-display text-[32px] sm:text-4xl tracking-tight text-foreground">{t('circlesPage.title')}</h1>
-              <p className="text-muted-foreground">
-                {t('circlesPage.conceptSubtitle', 'Real people. Shared experiences. A stronger you.')}
-              </p>
-            </div>
+          <PhotoHeader
+            image={circlesPhoto}
+            back={{ label: t('circlesPage.back', 'Back'), fallback: '/dashboard' }}
+            kicker={t('circlesPage.title')}
+            title={<>{t('circlesPage.heroA', "You're")} <em className="font-light">{t('circlesPage.heroB', 'not the only one.')}</em></>}
+            subtitle={t('circlesPage.heroSub', 'Small groups, led by a trained moderator.')}
+          >
             <Button
-              className="min-h-11 shrink-0 rounded-full bg-forest text-forest-foreground hover:bg-forest/90"
+              className="h-12 w-full rounded-full bg-background text-[15px] font-semibold text-forest hover:bg-background/90 sm:w-auto sm:px-8"
               onClick={() => document.getElementById('circle-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
             >
-              <Plus className="mr-1.5 h-4 w-4" aria-hidden="true" />
-              {t('circlesPage.findCircle', 'Find a Circle')}
+              {t('circlesPage.findCircle', 'Find a circle')}
             </Button>
+          </PhotoHeader>
+
+          <div className="mt-8">
+            {showMyCircles ? (
+              <MyCirclesSection
+                memberships={memberships}
+                circles={circles}
+                meetingLinks={meetingLinks}
+                loading={loading}
+                onLeave={handleLeaveCircle}
+              />
+            ) : (
+              <>
+                <h2 className={sectionLabel}>{t('circlesPage.yourCircles', 'Your circles')}</h2>
+                <p className="mb-2 rounded-[20px] border border-border/70 bg-card p-4 text-center text-[14px] text-muted-foreground">
+                  {t('circlesPage.noneJoined', "You haven't joined a circle yet.")}
+                </p>
+              </>
+            )}
           </div>
-
-          {/* My Circles. active membership shown prominently at top */}
-          <MyCirclesSection
-            memberships={memberships}
-            circles={circles}
-            meetingLinks={meetingLinks}
-            loading={loading}
-            onLeave={handleLeaveCircle}
-          />
-
-          {/* Explainer card */}
-          <Card className="mb-8 border-border/50 bg-accent/30">
-            <CardContent className="py-3 flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" />
-              </div>
-              <p className="text-xs text-muted-foreground">
-                {t('circlesPage.explainer')}
-              </p>
-            </CardContent>
-          </Card>
 
           {hasRiskFlag && (
             <div className="mb-6 p-4 bg-destructive/10 border border-destructive/30 rounded-lg">
@@ -509,9 +509,8 @@ export default function Circles() {
             />
           )}
 
-          <CommunityRulesCard />
-
           {/* Circles Grouped by Topic */}
+          <h2 className={sectionLabel + ' mt-8'}>{t('circlesPage.openToJoin', 'Open to join')}</h2>
           <div id="circle-list" className="scroll-mt-24 space-y-8">
             {!loading && circles.length === 0 && (
               <Card className="border-muted bg-muted/30">
@@ -590,16 +589,21 @@ export default function Circles() {
             })}
           </div>
 
-          <div className="mt-10 flex flex-col gap-4 rounded-2xl bg-sage-pale p-6 sm:flex-row sm:items-center">
-            <Sprout className="h-10 w-10 shrink-0 text-forest" strokeWidth={1.5} aria-hidden="true" />
-            <div className="flex-1">
-              <h2 className="font-display text-xl text-foreground">{t('circlesPage.togetherTitle', 'Stronger together.')}</h2>
-              <p className="mt-1 text-sm text-muted-foreground">{t('circlesPage.togetherDescription', 'Different stories, shared in a safe, moderated space.')}</p>
-            </div>
-          </div>
-        </div>
-        <div className="max-w-3xl mx-auto">
-          <NextStepFooter currentPage="circle" prefer={['check-in', 'journal', 'skill']} />
+          <h2 className={sectionLabel + ' mt-10'}>{t('circlesPage.howItWorks', 'How it works')}</h2>
+          <ol className="divide-y divide-border/60 rounded-[20px] border border-border/70 bg-card px-4">
+            {HOW_STEPS.map(([title, body], i) => (
+              <li key={title} className="flex gap-3 py-3.5">
+                <span aria-hidden="true" className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-forest text-[13px] font-bold text-forest-foreground">{i + 1}</span>
+                <span>
+                  <span className="block text-[15px] font-semibold text-foreground">{t(`circlesPage.how.${i}.title`, title)}</span>
+                  <span className="block text-[13px] text-muted-foreground">{t(`circlesPage.how.${i}.body`, body)}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+
+          <h2 className={sectionLabel + ' mt-10'}>{t('circlesPage.keepingSafe', 'Keeping it safe')}</h2>
+          <CommunityRulesCard />
         </div>
       </main>
       </DesktopShell>
