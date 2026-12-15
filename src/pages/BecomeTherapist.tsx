@@ -2,7 +2,7 @@ import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
-import { Heart, Shield, Users, CheckCircle2, ArrowRight, Briefcase, Clock, DollarSign, Award, Mail } from 'lucide-react';
+import { Heart, CheckCircle2, ArrowRight, Clock, Mail, Check, ClipboardList, UserSearch, CalendarClock, ShieldCheck, HeartHandshake } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -68,22 +68,6 @@ export default function BecomeTherapist() {
     navigate('/therapist/onboarding');
   };
 
-  const benefits = [
-    { icon: Users, title: t('becomeTherapistPage.benefits.reachClients.title'), description: t('becomeTherapistPage.benefits.reachClients.description') },
-    { icon: Briefcase, title: t('becomeTherapistPage.benefits.flexiblePractice.title'), description: t('becomeTherapistPage.benefits.flexiblePractice.description') },
-    { icon: DollarSign, title: t('becomeTherapistPage.benefits.competitiveRates.title'), description: t('becomeTherapistPage.benefits.competitiveRates.description') },
-    { icon: Shield, title: t('becomeTherapistPage.benefits.verifiedPlatform.title'), description: t('becomeTherapistPage.benefits.verifiedPlatform.description') },
-  ];
-
-  const requirements = t('becomeTherapistPage.requirements', { returnObjects: true }) as string[];
-
-  const steps = [
-    { step: 1, title: t('becomeTherapistPage.steps.apply.title'), description: t('becomeTherapistPage.steps.apply.description') },
-    { step: 2, title: t('becomeTherapistPage.steps.review.title'), description: t('becomeTherapistPage.steps.review.description') },
-    { step: 3, title: t('becomeTherapistPage.steps.verify.title'), description: t('becomeTherapistPage.steps.verify.description') },
-    { step: 4, title: t('becomeTherapistPage.steps.start.title'), description: t('becomeTherapistPage.steps.start.description') },
-  ];
-
   if (authLoading || checkingApplication) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -92,53 +76,69 @@ export default function BecomeTherapist() {
     );
   }
 
+  const k = (key: string, fallback: string) => t(`becomeTherapistPage.v2.${key}`, { defaultValue: fallback });
+  const why = [
+    { icon: ClipboardList, title: k('why.prepared.title', 'Walk in prepared'), body: k('why.prepared.body', 'Their week, summarised before each session.') },
+    { icon: UserSearch, title: k('why.found.title', 'Be found'), body: k('why.found.body', 'People looking for help can find you.') },
+    { icon: CalendarClock, title: k('why.rates.title', 'Your rates, your hours'), body: k('why.rates.body', 'Set your fee and schedule. Keep your earnings.') },
+    { icon: ShieldCheck, title: k('why.verified.title', 'Verified network'), body: k('why.verified.body', "Every therapist's credentials are checked.") },
+  ];
+  const howSteps = [
+    { title: k('how.apply.title', 'Apply'), body: k('how.apply.body', 'Your credentials and background. About 10 minutes.') },
+    { title: k('how.review.title', 'Review'), body: k('how.review.body', 'We check your application, usually within 24 hours.') },
+    { title: k('how.verify.title', 'Verify'), body: k('how.verify.body', 'A short credentials call.') },
+    { title: k('how.start.title', 'Start'), body: k('how.start.body', 'Open your console and invite clients.') },
+  ];
+  const needs = [
+    k('needs.licensed', 'Licensed therapist, counsellor or psychologist'),
+    k('needs.credentials', 'Credentials from a recognised institution'),
+    k('needs.experience', 'At least 2 years of clinical experience'),
+    k('needs.remote', 'Able to offer remote sessions'),
+  ];
+  const plans = [
+    { name: tt('therapistUpgradeModal.free'), limit: k('plans.free', 'Up to 3 clients'), price: '£0', monthly: false },
+    { name: tt('therapistUpgradeModal.starter'), limit: k('plans.starter', 'Up to 10 clients'), price: `£${THERAPIST_PRICING.starter_monthly.amount}`, monthly: true },
+    { name: tt('therapistUpgradeModal.pro'), limit: k('plans.pro', 'Unlimited clients, moderator programme'), price: `£${THERAPIST_PRICING.pro_monthly.amount}`, monthly: true },
+  ];
+  const label = 'mb-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground';
+  const h2 = 'mb-4 font-display text-[26px] leading-tight text-foreground md:text-3xl';
+
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-          <button onClick={() => navigate('/')} aria-label={t('becomeTherapistPage.back', 'Back')} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground hover:text-foreground">
-            <span aria-hidden="true">←</span>
-          </button>
-          <button onClick={() => navigate('/')} className="flex items-center gap-2">
-            <TheralinkLogo size="sm" />
-            <span className="font-display font-light text-lg tracking-tight text-foreground">
-              Thera<span className="text-primary">link</span>
-            </span>
-          </button>
-          </div>
-          <div className="flex items-center gap-2">
-            {!user && (
-              <Button variant="ghost" size="sm" onClick={() => navigate('/auth')}>{t('becomeTherapistPage.signIn')}</Button>
-            )}
-            {user && status !== 'approved' && (
-              <Button variant="ghost" size="sm" onClick={() => previewClientDashboard()}>{t('becomeTherapistPage.dashboard')}</Button>
-            )}
-          </div>
+      {/* Photo hero */}
+      <header className="relative isolate overflow-hidden text-background">
+        <img src={therapistWorkspacePhoto} alt="" width={900} height={600} className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-foreground/60 via-foreground/50 to-forest" aria-hidden="true" />
+        <nav className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
+          <button onClick={() => navigate('/')} className="font-display text-[22px] tracking-tight">Theralink</button>
+          {!user ? (
+            <button onClick={() => navigate('/auth')} className="text-sm font-medium text-background/90 hover:text-background">{t('becomeTherapistPage.signIn')}</button>
+          ) : status !== 'approved' ? (
+            <button onClick={() => previewClientDashboard()} className="text-sm font-medium text-background/90 hover:text-background">{t('becomeTherapistPage.dashboard')}</button>
+          ) : null}
+        </nav>
+        <div className="mx-auto max-w-5xl px-5 pb-8 pt-40 md:pb-14 md:pt-56">
+          <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-background/85">{k('kicker', 'For therapists')}</p>
+          <h1 className="mt-2 max-w-xl font-display text-[34px] leading-[1.1] md:text-5xl">
+            {k('heroLead', 'Know how their week went,')} <em className="text-gold">{k('heroEm', 'before they sit down.')}</em>
+          </h1>
+          <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-background/90">{k('heroSub', 'Clients check in between sessions. You get a two-minute summary. Nothing extra to fill in.')}</p>
+          {status === 'none' && (
+            <div className="mt-5 max-w-sm">
+              <Button size="lg" onClick={handleStartApplication} className="h-[52px] w-full rounded-full bg-background text-base font-semibold text-forest hover:bg-background/90">
+                {k('cta', 'Start your application')} <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
+              </Button>
+              <p className="mt-2.5 text-center text-[12.5px] text-background/80">{k('heroNote', 'Free to apply · About 10 minutes')}</p>
+            </div>
+          )}
         </div>
       </header>
 
-      <main className="container mx-auto px-4 sm:px-6 lg:px-10 py-12 lg:py-16 max-w-7xl">
-        <>
-            {/* ─── Hero: text + a real photo, so the page doesn't open on an
-                all-text block before anything visual appears ─── */}
-            <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] items-center gap-10 lg:gap-16 mb-20">
-            <div className="min-w-0 text-center lg:text-left space-y-6">
-              <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium">
-                <Award className="h-4 w-4" />
-                {t('becomeTherapistPage.heroBadge')}
-              </div>
-              <h1 className="font-display font-light text-4xl md:text-5xl lg:text-6xl text-foreground leading-[1.05] tracking-tight">
-                {t('becomeTherapistPage.heroTitle')}
-              </h1>
-              <p className="text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                {t('becomeTherapistPage.heroSubtitle')}
-              </p>
-
-              {/* Application Status or CTA */}
+      <main className="mx-auto max-w-5xl space-y-10 px-5 py-8 md:space-y-14 md:py-12">
+        {status !== 'none' && (
+          <section>
               {status === 'error' ? (
-                <div className="max-w-md mx-auto lg:mx-0">
+                <div className="mx-auto max-w-md">
                   <Card className="border-destructive/30 bg-destructive/5">
                     <CardContent className="pt-6 text-center space-y-4">
                       <p className="text-sm text-muted-foreground">{t('becomeTherapistPage.statusCheckFailed')}</p>
@@ -146,8 +146,8 @@ export default function BecomeTherapist() {
                     </CardContent>
                   </Card>
                 </div>
-              ) : status !== 'none' ? (
-                <div className="max-w-md mx-auto lg:mx-0">
+              ) : (
+                <div className="mx-auto max-w-md">
                   {status === 'pending' && (
                     <Card className="border-border bg-muted/30">
                       <CardContent className="pt-6 text-center space-y-3">
@@ -258,165 +258,86 @@ export default function BecomeTherapist() {
                     </Card>
                   )}
                 </div>
-              ) : (
-                <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                  <Button size="lg" onClick={handleStartApplication} className="text-base px-8 py-6">
-                    {t('becomeTherapistPage.startApplication')}
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                  <p className="text-sm text-muted-foreground whitespace-nowrap">Free to apply · No commitment</p>
-                </div>
               )}
-            </div>
-            <div className="min-w-0">
-              <img
-                src={therapistWorkspacePhoto}
-                alt=""
-                width={900}
-                height={600}
-                className="w-full h-[300px] lg:h-[440px] object-cover rounded-3xl shadow-lg"
-              />
-            </div>
-            </div>
+          </section>
+        )}
 
-            {/* ─── How It Works — moved here, right after the hero, so an
-                applicant sees the process before anything else: what
-                happens after they click Apply, not just why they should. ─── */}
-            <section id="how-it-works" className="mb-16 bg-primary/5 -mx-4 px-4 py-12 rounded-3xl" style={{ scrollMarginTop: '5rem' }}>
-              <h2 className="font-display font-light text-2xl md:text-3xl text-center text-foreground mb-2">{t('becomeTherapistPage.howItWorksTitle')}</h2>
-              <p className="text-center text-sm text-muted-foreground mb-8">{t('becomeTherapistPage.howItWorksSubtitle', { defaultValue: 'Four steps from application to your first client.' })}</p>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
-                {steps.map((s, i) => (
-                  <div key={s.step} className="relative text-center">
-                    <div className="w-9 h-9 mx-auto rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm mb-2">
-                      {s.step}
-                    </div>
-                    <h3 className="font-semibold text-foreground text-sm">{s.title}</h3>
-                    <p className="text-sm text-muted-foreground mt-1">{s.description}</p>
-                    {i < steps.length - 1 && (
-                      <div className="hidden lg:block absolute top-[18px] -right-2 transform -translate-y-1/2">
-                        <ArrowRight className="h-4 w-4 text-muted-foreground" />
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </section>
+        <section aria-labelledby="bt-why">
+          <p className={label}>{k('whyKicker', 'Why join')}</p>
+          <h2 id="bt-why" className={h2}>{k('whyLead', 'Less admin,')} <em className="text-gold">{k('whyEm', 'not more.')}</em></h2>
+          <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-4">
+            {why.map(({ icon: Icon, title, body }) => (
+              <li key={title} className="rounded-2xl border border-card-border bg-card p-4">
+                <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-forest/10 text-forest" aria-hidden="true"><Icon className="h-5 w-5" strokeWidth={1.8} /></span>
+                <h3 className="font-sans text-[14.5px] font-semibold text-foreground">{title}</h3>
+                <p className="mt-1 text-[12.5px] leading-snug text-muted-foreground">{body}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-            {/* ─── Why join — a plain divided list, not another grid of
-                boxed cards right after the How It Works band above ─── */}
-            <section className="mb-16 max-w-3xl mx-auto">
-              <h2 className="font-display font-light text-2xl md:text-3xl text-center text-foreground mb-8">{t('becomeTherapistPage.whyJoinTitle')}</h2>
-              <div className="grid sm:grid-cols-2 gap-x-10 gap-y-7">
-                {benefits.map((benefit) => (
-                  <div key={benefit.title} className="flex items-start gap-4">
-                    <div className="w-10 h-10 shrink-0 rounded-[10px] bg-primary/10 flex items-center justify-center">
-                      <benefit.icon className="h-5 w-5 text-primary" strokeWidth={1.6} />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-foreground mb-1">{benefit.title}</h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{benefit.description}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* ─── Requirements — a plain checklist, no outer card ─── */}
-            <section className="mb-16 max-w-2xl mx-auto">
-              <h2 className="font-display font-light text-2xl text-center text-foreground mb-6">{t('becomeTherapistPage.requirementsTitle')}</h2>
-              <ul className="space-y-3">
-                {requirements.map((req) => (
-                  <li key={req} className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span className="text-foreground text-sm">{req}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            {/* ─── Pricing ─── */}
-            <section id="pricing" className="mb-16 max-w-4xl mx-auto" style={{ scrollMarginTop: '5rem' }}>
-              <h2 className="font-display font-light text-2xl md:text-3xl text-center text-foreground mb-2">{t('becomeTherapistPage.pricingTitle')}</h2>
-              <p className="text-center text-muted-foreground text-sm mb-8">{t('becomeTherapistPage.pricingSubtitle')}</p>
-              <div className="mb-8 rounded-2xl border border-forest/20 bg-forest/[0.06] p-6 text-center sm:p-8">
-                <h3 className="font-display text-xl text-foreground">{t('becomeTherapistPage.freeForClientsTitle', 'Theralink is free for clients')}</h3>
-                <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-foreground/85">{t('becomeTherapistPage.freeForClientsBody', 'Your clients never pay to join you, check in, do the practices you send or message you, and you are never charged for what they use. Your plan is the only cost.')}</p>
-              </div>
-              <div className="grid sm:grid-cols-3 gap-4">
-                <Card className="border-border">
-                  <CardContent className="pt-6 space-y-3">
-                    <h3 className="font-semibold text-lg text-foreground">{tt('therapistUpgradeModal.free')}</h3>
-                    <p className="text-2xl font-bold text-foreground">£0</p>
-                    <ul className="space-y-1.5">
-                      {THERAPIST_TIERS.free.features.map((feature) => (
-                        <li key={feature} className="flex items-start gap-2 text-sm text-muted-foreground">
-                          <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-                <Card className="border-border">
-                  <CardContent className="pt-6 space-y-3">
-                    <h3 className="font-semibold text-lg text-foreground">{tt('therapistUpgradeModal.starter')}</h3>
-                    <p className="text-2xl font-bold text-foreground">
-                      £{THERAPIST_PRICING.starter_monthly.amount}
-                      <span className="text-sm font-normal text-muted-foreground">/{tt('therapistUpgradeModal.monthly').toLowerCase()}</span>
-                    </p>
-                    <p className="text-xs text-muted-foreground">{THERAPIST_PRICING.starter_annual.savings} {t('becomeTherapistPage.billedAnnually')}</p>
-                    <ul className="space-y-1.5">
-                      {THERAPIST_TIERS.starter.features.map((feature) => (
-                        <li key={feature} className="flex items-start gap-2 text-sm text-muted-foreground">
-                          <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-                <Card className="border-primary/30 bg-primary/5">
-                  <CardContent className="pt-6 space-y-3">
-                    <h3 className="font-semibold text-lg text-foreground">{tt('therapistUpgradeModal.pro')}</h3>
-                    <p className="text-2xl font-bold text-foreground">
-                      £{THERAPIST_PRICING.pro_monthly.amount}
-                      <span className="text-sm font-normal text-muted-foreground">/{tt('therapistUpgradeModal.monthly').toLowerCase()}</span>
-                    </p>
-                    <p className="text-xs text-muted-foreground">{THERAPIST_PRICING.pro_annual.savings} {t('becomeTherapistPage.billedAnnually')}</p>
-                    <ul className="space-y-1.5">
-                      {THERAPIST_TIERS.pro.features.map((feature) => (
-                        <li key={feature} className="flex items-start gap-2 text-sm text-muted-foreground">
-                          <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-              </div>
-              <p className="text-center text-xs text-muted-foreground mt-4">{t('becomeTherapistPage.pricingFootnote')}</p>
-            </section>
-
-            {/* ─── Bottom CTA — a solid band, not a third bordered card ─── */}
-            {status === 'none' && (
-              <section className="text-center -mx-4 px-4 py-16 bg-foreground rounded-3xl">
-                <div className="max-w-xl mx-auto space-y-4">
-                  <div className="w-14 h-14 rounded-2xl bg-background/10 flex items-center justify-center mx-auto">
-                    <TheralinkMark className="h-7 w-7 text-background" />
-                  </div>
-                  <h2 className="font-display font-light text-2xl text-background">{t('becomeTherapistPage.readyToMakeDifference')}</h2>
-                  <p className="text-background/80 text-sm">
-                    {t('becomeTherapistPage.joinNetworkDesc')}
-                  </p>
-                  <Button size="lg" variant="secondary" onClick={handleStartApplication} className="w-full sm:w-auto px-8">
-                    {t('becomeTherapistPage.applyNow')}
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
+        <section id="how-it-works" aria-labelledby="bt-how" style={{ scrollMarginTop: '5rem' }}>
+          <p className={label}>{k('howKicker', 'How it works')}</p>
+          <h2 id="bt-how" className={h2}>{k('howLead', 'From application')} <em className="text-gold">{k('howEm', 'to first client')}</em></h2>
+          <ol className="divide-y divide-card-border rounded-2xl border border-card-border bg-card px-4">
+            {howSteps.map((st, i) => (
+              <li key={st.title} className="flex items-start gap-3 py-3.5">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-forest text-[12px] font-bold text-forest-foreground" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3 className="font-sans text-[14.5px] font-semibold text-foreground">{st.title}</h3>
+                  <p className="text-[12.5px] text-muted-foreground">{st.body}</p>
                 </div>
-              </section>
-            )}
-          </>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section aria-labelledby="bt-needs">
+          <p className={label}>{k('needsKicker', 'Who can apply')}</p>
+          <h2 id="bt-needs" className={h2}>{k('needsLead', 'What')} <em className="text-gold">{k('needsEm', 'you need')}</em></h2>
+          <ul className="space-y-2.5 rounded-2xl border border-card-border bg-card p-4">
+            {needs.map((n) => (
+              <li key={n} className="flex items-start gap-2.5 text-[14px] text-foreground">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-forest" aria-hidden="true" /> {n}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="pricing" aria-labelledby="bt-pricing" style={{ scrollMarginTop: '5rem' }}>
+          <p className={label}>{k('pricingKicker', 'Pricing')}</p>
+          <h2 id="bt-pricing" className={h2}>{k('pricingLead', 'Start free.')} <em className="text-gold">{k('pricingEm', 'Upgrade as you grow.')}</em></h2>
+          <div className="rounded-2xl border border-card-border bg-card px-4 pb-4">
+            <ul className="divide-y divide-card-border">
+              {plans.map((pl) => (
+                <li key={pl.name} className="flex items-center justify-between gap-3 py-3.5">
+                  <div>
+                    <p className="font-semibold text-foreground">{pl.name}</p>
+                    <p className="text-[12.5px] text-muted-foreground">{pl.limit}</p>
+                  </div>
+                  <p className="shrink-0 font-display text-[22px] text-foreground">
+                    {pl.price}{pl.monthly && <span className="font-sans text-[12px] text-muted-foreground">{k('perMonth', '/month')}</span>}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <p className="rounded-xl bg-muted/60 px-3 py-2.5 text-[12.5px] text-muted-foreground">{k('everyPlan', 'Every plan: full console, tools, progress tracking and AI session prep.')}</p>
+          </div>
+          <p className="mt-3 flex items-center gap-2.5 rounded-2xl bg-forest/10 px-4 py-3 text-[13.5px] text-foreground">
+            <HeartHandshake className="h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
+            {k('clientsFree', "Clients always use Theralink free. They're never charged for anything.")}
+          </p>
+          <p className="mt-3 text-center text-[11.5px] text-muted-foreground">{k('gbp', 'Prices in GBP. Cancel anytime.')}</p>
+        </section>
+
+        {status === 'none' && (
+          <section className="rounded-3xl bg-forest px-5 py-8 text-center text-forest-foreground">
+            <h2 className="font-display text-[26px] leading-tight">{k('endTitle', 'Spend your time on therapy, not paperwork.')}</h2>
+            <Button size="lg" onClick={handleStartApplication} className="mt-5 h-[52px] w-full max-w-sm rounded-full bg-background text-base font-semibold text-forest hover:bg-background/90">
+              {k('cta', 'Start your application')} <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
+            </Button>
+          </section>
+        )}
       </main>
     </div>
   );

@@ -625,6 +625,76 @@
     "meta": {
       "title": "For Therapists",
       "description": "Join Theralink's therapist network. Support clients between sessions with AI-powered session prep, assignable tools, and real-time insights. Free to apply."
+    },
+    "v2": {
+      "why": {
+        "prepared": {
+          "title": "Walk in prepared",
+          "body": "Their week, summarised before each session."
+        },
+        "found": {
+          "title": "Be found",
+          "body": "People looking for help can find you."
+        },
+        "rates": {
+          "title": "Your rates, your hours",
+          "body": "Set your fee and schedule. Keep your earnings."
+        },
+        "verified": {
+          "title": "Verified network"
+        }
+      },
+      "how": {
+        "apply": {
+          "title": "Apply",
+          "body": "Your credentials and background. About 10 minutes."
+        },
+        "review": {
+          "title": "Review",
+          "body": "We check your application, usually within 24 hours."
+        },
+        "verify": {
+          "title": "Verify",
+          "body": "A short credentials call."
+        },
+        "start": {
+          "title": "Start",
+          "body": "Open your console and invite clients."
+        }
+      },
+      "needs": {
+        "licensed": "Licensed therapist, counsellor or psychologist",
+        "credentials": "Credentials from a recognised institution",
+        "experience": "At least 2 years of clinical experience",
+        "remote": "Able to offer remote sessions"
+      },
+      "plans": {
+        "free": "Up to 3 clients",
+        "starter": "Up to 10 clients",
+        "pro": "Unlimited clients, moderator programme"
+      },
+      "kicker": "For therapists",
+      "heroLead": "Know how their week went,",
+      "heroEm": "before they sit down.",
+      "heroSub": "Clients check in between sessions. You get a two-minute summary. Nothing extra to fill in.",
+      "heroNote": "Free to apply · About 10 minutes",
+      "whyKicker": "Why join",
+      "whyLead": "Less admin,",
+      "whyEm": "not more.",
+      "howKicker": "How it works",
+      "howLead": "From application",
+      "howEm": "to first client",
+      "needsKicker": "Who can apply",
+      "needsLead": "What",
+      "needsEm": "you need",
+      "pricingKicker": "Pricing",
+      "pricingLead": "Start free.",
+      "pricingEm": "Upgrade as you grow.",
+      "everyPlan": "Every plan: full console, tools, progress tracking and AI session prep.",
+      "endTitle": "Spend your time on therapy, not paperwork.",
+      "cta": "Start your application",
+      "perMonth": "/month",
+      "gbp": "Prices in GBP. Cancel anytime."
     }
   },
   "questionnaireQuestions": {
