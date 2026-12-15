@@ -11,7 +11,7 @@
 const ROUTE_PATTERNS: string[] = [
   '/', '/auth', '/reset-password', '/onboarding', '/role-select',
   '/therapist/onboarding', '/therapist-intake', '/questionnaire',
-  '/dashboard', '/check-in', '/tracks', '/circles', '/get-help', '/profile',
+  '/dashboard', '/check-in', '/check-up', '/tracks', '/circles', '/get-help', '/profile',
   '/settings', '/moderator', '/admin', '/emergency-calm',
   '/moments/spiralling', '/moments/overwhelmed', '/moments/ground',
   '/moments/faraway', '/moments/anger', '/moments/grief',

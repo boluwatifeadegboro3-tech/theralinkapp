@@ -1,3 +1,4 @@
+import { WeeklyCheckUpCard } from '@/components/dashboard/WeeklyCheckUpCard';
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
@@ -297,6 +298,9 @@ export default function Dashboard() {
                       </PageErrorBoundary>
                     </div>
                   </FadeInSection>
+                  <PageErrorBoundary>
+                    <WeeklyCheckUpCard />
+                  </PageErrorBoundary>
                   <PageErrorBoundary>
                     <YesterdayStepCheck />
                   </PageErrorBoundary>

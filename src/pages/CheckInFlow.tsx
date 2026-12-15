@@ -31,7 +31,7 @@ import {
   analyzeCheckInText, distressSignal, getTimeBand, openingQuestionFor, unique,
 } from './check-in-flow/logic';
 import { Header } from './check-in-flow/components/shared';
-import { StepVitals } from './check-in-flow/components/Steps';
+import { RatingSteps, ScaleButtons, type RatingItem } from '@/components/checkin/RatingSteps';
 import { Conversation, type Turn } from './check-in-flow/components/Conversation';
 import { Step5 } from './check-in-flow/components/Step5';
 import { ShortCheckInOffer } from './check-in-flow/components/ShortCheckInOffer';
@@ -253,6 +253,13 @@ export default function CheckInFlow() {
   const feelingOkay = !distressed && ((aiMoodInt ?? (analysis as any)?.moodInt ?? 5) >= 6);
   const [wantsStepsAnyway, setWantsStepsAnyway] = useState(false);
   const wouldHelp = wouldHelpAnswers.join(', ') || null;
+  const detailItems: RatingItem[] = useMemo(() => [
+    { key: 'stress', question: t('checkInFlow.ratings.stress', 'How stressed or overwhelmed do you feel?'), low: t('checkInFlow.ratings.stressLow', 'Not at all'), high: t('checkInFlow.ratings.stressHigh', 'Extremely') },
+    { key: 'sleep', question: t('checkInFlow.ratings.sleep', 'How was your sleep and rest?'), low: t('checkInFlow.ratings.sleepLow', 'Very poor'), high: t('checkInFlow.ratings.sleepHigh', 'Very restorative') },
+    { key: 'functioning', question: t('checkInFlow.ratings.functioning', 'How manageable does everyday life feel?'), low: t('checkInFlow.ratings.functioningLow', 'Not manageable'), high: t('checkInFlow.ratings.functioningHigh', 'Very manageable') },
+    { key: 'coping', question: t('checkInFlow.ratings.coping', 'How well do you feel you have coped?'), low: t('checkInFlow.ratings.copingLow', 'Very difficult'), high: t('checkInFlow.ratings.copingHigh', 'Very well') },
+    { key: 'energy', question: t('checkInFlow.ratings.energy', 'Your energy right now? (optional)'), options: t('checkInFlow.vitals.energyOptions', { returnObjects: true }) as string[] },
+  ], [t]);
 
   // --- Conversation -------------------------------------------------------
   // How many answers have been given, read inside async callbacks so a slow
@@ -882,55 +889,67 @@ export default function CheckInFlow() {
               )}
 
               {phase === 'closing' && (
-                <div className="space-y-6 text-center">
+                <div className="text-center">
                   <p className="eyebrow" style={{ color: FOREST }}>{t('checkInFlow.closing.eyebrow')}</p>
                   <p
-                    className="italic px-2"
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      color: FOREST_DEEP,
-                      fontSize: 22,
-                      lineHeight: 1.5,
-                      maxWidth: 520,
-                      margin: '0 auto',
-                    }}
+                    className="mx-auto mt-4 max-w-[520px] px-2 italic"
+                    style={{ fontFamily: 'var(--font-display)', color: FOREST_DEEP, fontSize: 22, lineHeight: 1.45 }}
                   >
                     {aiSummary || t('checkInFlow.closing.defaultSummary')}
                   </p>
-                  {hasTherapist && (
-                    <p className="text-[14px]" style={{ color: INK_SOFT }}>{SESSION_LINE}</p>
+                  <div className="mx-auto my-7 h-px max-w-sm bg-border" />
+                  <h2 className="font-display text-[24px] leading-tight text-foreground">
+                    {t('checkInFlow.closing.feelingQuestion', 'Overall, how are you feeling?')}
+                  </h2>
+                  <div className="mt-5 text-left">
+                    <ScaleButtons
+                      label={t('checkInFlow.closing.feelingQuestion', 'Overall, how are you feeling?')}
+                      value={wellbeing}
+                      onPick={setWellbeing}
+                      low={t('checkInFlow.ratings.emotionalLow', 'Very difficult')}
+                      high={t('checkInFlow.ratings.emotionalHigh', 'Very well')}
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void finishAndSave()}
+                    disabled={wellbeing === null || saving}
+                    className="mt-8 flex h-14 w-full items-center justify-center rounded-full bg-forest text-[16px] font-semibold text-forest-foreground disabled:opacity-50"
+                  >
+                    {t('checkInFlow.closing.seeWhatMightHelp', 'See what might help')}
+                  </button>
+                  {wellbeing === null && (
+                    <p className="mt-3 text-[12.5px]" style={{ color: INK_SOFT }}>{t('checkInFlow.vitals.needOverall', 'Pick how you are doing to carry on.')}</p>
                   )}
-                  <p className="text-[14px]" style={{ color: INK_SOFT }}>
-                    {t('checkInFlow.closing.twoQuickOnesLeft')}
-                  </p>
                   <button
                     type="button"
                     onClick={() => setPhase('scale')}
-                    className="rounded-full px-6 py-3 text-[14px] font-medium"
-                    style={{ background: FOREST, color: WHITE }}
+                    disabled={wellbeing === null}
+                    className="mt-4 text-[14px] font-semibold text-forest underline-offset-4 hover:underline disabled:opacity-50"
                   >
-                    {t('checkInFlow.continueButton')}
+                    {t('checkInFlow.closing.addMoreDetail', 'Add more detail (sleep, stress and more)')}
                   </button>
+                  {hasTherapist && (
+                    <p className="mt-5 text-[13px]" style={{ color: INK_SOFT }}>{SESSION_LINE}</p>
+                  )}
                 </div>
               )}
 
               {phase === 'scale' && (
-                <StepVitals
-                  wellbeing={wellbeing}
-                  setWellbeing={setWellbeing}
-                  energy={energy}
-                  setEnergy={setEnergy}
-                  sleep={sleep}
-                  setSleep={setSleep}
-                  stress={stress}
-                  setStress={setStress}
-                  functioning={functioning}
-                  setFunctioning={setFunctioning}
-                  coping={coping}
-                  setCoping={setCoping}
-                  askSleep={true}
-                  onContinue={() => void finishAndSave()}
-                  saving={saving}
+                <RatingSteps
+                  items={detailItems}
+                  values={{ stress, sleep, functioning, coping, energy }}
+                  onChange={(key, v) => {
+                    if (key === 'stress') setStress(v);
+                    else if (key === 'sleep') setSleep(v);
+                    else if (key === 'functioning') setFunctioning(v);
+                    else if (key === 'coping') setCoping(v);
+                    else if (key === 'energy') setEnergy(v);
+                  }}
+                  kicker={(i, n) => t('checkInFlow.detail.kicker', 'More detail · {{n}} of {{total}}', { n: i + 1, total: n })}
+                  doneLabel={t('checkInFlow.closing.seeWhatMightHelp', 'See what might help')}
+                  busy={saving}
+                  onDone={() => void finishAndSave()}
                 />
               )}
 
