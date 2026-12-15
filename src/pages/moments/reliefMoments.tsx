@@ -1,4 +1,4 @@
-import { Hand, Heart, PenLine, Droplets, Footprints, Scale, Sprout, Phone, Home, BookOpen, MessageCircle } from 'lucide-react';
+import { Heart, PenLine, Scale, Phone, Home, BookOpen, MessageCircle, Clock, Gift, ListChecks, MapPin, MessageSquare, Repeat, Signpost, Sofa, Users } from 'lucide-react';
 import { GuidedStepsMoment } from '@/components/moments/GuidedStepsMoment';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -19,7 +19,7 @@ export function HeartbreakMoment() {
         { icon: Scale, label: 'What is hardest right now?', body: 'Pick the one that is loudest today. The rest of this is about that.', kind: 'choice', field: 'hardest', options: ['Missing them', 'Anger at how it ended', 'Being alone', 'Not knowing what happens next'] },
         { icon: Heart, label: 'Let it be real', body: 'Say quietly: "This hurts because it mattered."' },
         { icon: Phone, label: 'Decide about contact now', body: 'Decide it now, not at midnight: no messages and no checking their profile today. Mute or archive the chat so it is not the first thing you see.' },
-        { icon: MessageCircle, label: 'Who is with you in this?', body: 'Name one person you can be honest with, and what you will say to them today.', kind: 'write', field: 'support', placeholder: 'I will tell… that…' },
+        { icon: Users, label: 'Who is with you in this?', body: 'Name one person you can be honest with, and what you will say to them today.', kind: 'write', field: 'support', placeholder: 'I will tell… that…' },
         { icon: PenLine, label: 'A plan for this evening', body: 'Evenings are usually the hardest part. What will you do this evening? Go hour by hour if it helps.', kind: 'write', field: 'kind_thing', placeholder: 'This evening I will…' },
       ]}
       finishLabel="I have a plan for tonight"
@@ -44,7 +44,7 @@ export function JealousMoment() {
       steps={[
         { icon: PenLine, label: 'What set it off?', body: 'What did you see, hear or imagine just before the feeling arrived?', kind: 'write', field: 'trigger', placeholder: 'It started when…' },
         { icon: Scale, label: 'Fact or fear?', body: 'What do you know happened? What is your mind guessing?' },
-        { icon: Sprout, label: 'What it points to', body: 'Jealousy often shows what we want. What might you be wishing for?', kind: 'write', field: 'wish', placeholder: 'I think I want…' },
+        { icon: Signpost, label: 'What it points to', body: 'Jealousy often shows what we want. What might you be wishing for?', kind: 'write', field: 'wish', placeholder: 'I think I want…' },
         { icon: MessageCircle, label: 'Choose your response', body: 'Pick the one you will feel okay about tomorrow. Do not reply, post or say anything until you have.', kind: 'choice', field: 'response', options: ['Wait until tomorrow', 'Ask them calmly about it', 'Say what I need', 'Step away from what set it off'] },
       ]}
       finishLabel="I know my next move"
@@ -67,10 +67,10 @@ export function HomesickMoment() {
       subtitle="Missing home or people far away is a sign of real bonds. These steps can make the feeling a little gentler."
       howItWorks="Familiar comforts and small moments of connection can help when you are away from the places and people you know."
       steps={[
-        { icon: Droplets, label: 'Something familiar', body: 'A warm drink, a song from home, or something that reminds you of it.' },
+        { icon: Sofa, label: 'Something familiar', body: 'A warm drink, a song from home, or something that reminds you of it.' },
         { icon: Home, label: 'Name what you miss', body: 'What do you miss most right now?', kind: 'write', field: 'miss', placeholder: 'I miss…' },
         { icon: Phone, label: 'One small connection', body: 'Plan one message or call to someone you miss.' },
-        { icon: Footprints, label: 'Here as well', body: 'One thing about where you are now that is okay.' },
+        { icon: MapPin, label: 'Here as well', body: 'One thing about where you are now that is okay.' },
       ]}
       finishLabel="I feel a bit closer"
       doneText="You can miss home and still find small places of comfort where you are."
@@ -93,9 +93,9 @@ export function ExamNervesMoment() {
       howItWorks="Nerves shrink when the thing you fear has an answer. A plan for the worst moment and a clear first step give your mind somewhere to go instead of worst-case thinking."
       steps={[
         { icon: Scale, label: 'What are you most afraid of?', body: 'Pick the one that worries you most.', kind: 'choice', field: 'fear', options: ['Going blank', 'Running out of time', 'A question I cannot answer', 'Being judged'] },
-        { icon: Hand, label: 'Have an answer ready', body: 'Going blank: write down the first thing you know and build from it. Out of time: move on and come back. A question you cannot answer: say what you do know. Being judged: they want to see how you think, not a perfect answer.' },
+        { icon: MessageSquare, label: 'Have an answer ready', body: 'Going blank: write down the first thing you know and build from it. Out of time: move on and come back. A question you cannot answer: say what you do know. Being judged: they want to see how you think, not a perfect answer.' },
         { icon: BookOpen, label: 'What you already know', body: 'Name three things you have prepared or already do well.', kind: 'write', field: 'prepared', placeholder: 'I have prepared…' },
-        { icon: Footprints, label: 'Sort the practical things', body: 'Check the time, the place and what you need to bring. Decide when you will leave.' },
+        { icon: ListChecks, label: 'Sort the practical things', body: 'Check the time, the place and what you need to bring. Decide when you will leave.' },
         { icon: PenLine, label: 'Your first five minutes', body: 'What exactly will you do in the first five minutes?', kind: 'write', field: 'focus', placeholder: 'I will start by…' },
       ]}
       finishLabel="I'm ready to start"
@@ -148,7 +148,7 @@ export function MessageMyExMoment() {
         { icon: Scale, label: 'Notice the pull', body: 'How strong is the urge, from 0 to 10? It will rise and fall. You do not have to act on it now.' },
         { icon: PenLine, label: 'Write it here instead', body: 'Say everything you want to say. This stays private. Nothing is sent.', kind: 'write', field: 'unsent', placeholder: 'What I want to say is…' },
         { icon: Heart, label: 'What do you need most?', body: 'Pick the one that fits best right now.', kind: 'choice', field: 'need', options: ['Comfort', 'To feel less alone', 'Answers', 'To let it out'] },
-        { icon: MessageCircle, label: 'Meet that need another way', body: 'Message a friend, write more here, or go and do one thing with your hands. If you still want to send it tomorrow, read it again in daylight and decide then.' },
+        { icon: Repeat, label: 'Meet that need another way', body: 'Message a friend, write more here, or go and do one thing with your hands. If you still want to send it tomorrow, read it again in daylight and decide then.' },
       ]}
       finishLabel="I paused before sending"
       doneText="You let the wave pass without acting on it. That takes real strength."
@@ -172,9 +172,9 @@ export function ThinkingAboutThemMoment() {
       steps={[
         { icon: Scale, label: 'What keeps pulling you back?', body: 'Pick the closest.', kind: 'choice', field: 'pull', options: ['Something I saw or heard', 'Wondering what they are doing', 'Replaying what went wrong', 'Imagining getting back together'] },
         { icon: Phone, label: 'Remove one reminder', body: 'Mute their profile, move the photos to a folder you will not open, or put one object away. One is enough for today.' },
-        { icon: Footprints, label: 'Give the thoughts a time', body: 'Let yourself think about them for ten minutes now, then move on to the next step. You can come back to it tomorrow.' },
+        { icon: Clock, label: 'Give the thoughts a time', body: 'Let yourself think about them for ten minutes now, then move on to the next step. You can come back to it tomorrow.' },
         { icon: PenLine, label: 'See the whole picture', body: 'Write one thing you miss, and one thing that was not right for you.', kind: 'write', field: 'whole_picture', placeholder: 'I miss… and what was not right was…' },
-        { icon: Sprout, label: 'One thing for you today', body: 'What is one thing you will do today that has nothing to do with them?', kind: 'write', field: 'today', placeholder: 'Today I will…' },
+        { icon: Gift, label: 'One thing for you today', body: 'What is one thing you will do today that has nothing to do with them?', kind: 'write', field: 'today', placeholder: 'Today I will…' },
       ]}
       finishLabel="I'm back in today"
       doneText="Thinking about them does not mean you are stuck. Each time you come back to today, it gets a little easier."

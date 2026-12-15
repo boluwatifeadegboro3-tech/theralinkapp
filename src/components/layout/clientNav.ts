@@ -1,4 +1,4 @@
-import { Home, BarChart2, Library, MessageCircle, Heart, NotebookPen, Compass, Settings, Users, CheckCircle2, User, Route, Wrench, UserPlus } from 'lucide-react';
+import { Home, BarChart2, Library, MessageCircle, NotebookPen, Settings, CheckCircle2, User, Route, Wrench, HeartHandshake, UserSearch, Target } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 export type ClientNavItem = {
@@ -43,11 +43,11 @@ export const MENU_GROUPS: ClientNavGroup[] = [
     { to: '/library', icon: Library, labelKey: 'nav.library', fallback: 'Library' },
   ] },
   { id: 'support', labelKey: 'nav.group.support', fallback: 'Professional support', items: [
-    { to: '/my-therapist', icon: Heart, labelKey: 'nav.myTherapist', fallback: 'My therapist' },
-    { to: '/find-support', icon: Users, labelKey: 'nav.findTherapist', fallback: 'Find a therapist', tourId: 'nav-find-support' },
+    { to: '/my-therapist', icon: HeartHandshake, labelKey: 'nav.myTherapist', fallback: 'My therapist' },
+    { to: '/find-support', icon: UserSearch, labelKey: 'nav.findTherapist', fallback: 'Find a therapist', tourId: 'nav-find-support' },
   ] },
   { id: 'personalise', labelKey: 'nav.group.personalise', fallback: 'Personalise', items: [
-    { to: '/profile/focus-areas', icon: Compass, labelKey: 'nav.focusAreas', fallback: 'Focus areas' },
+    { to: '/profile/focus-areas', icon: Target, labelKey: 'nav.focusAreas', fallback: 'Focus areas' },
     { to: '/profile', icon: User, labelKey: 'nav.profile', fallback: 'Profile', tourId: 'nav-profile' },
     { to: '/settings', icon: Settings, labelKey: 'nav.settings', fallback: 'Settings', tourId: 'nav-settings' },
   ] },

@@ -26,11 +26,7 @@ import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
 import { videoJoinState } from '@/lib/videoJoinWindow';
 import { useNavigate } from 'react-router-dom';
 import type { TherapistView } from './TherapistSidebar';
-import {
-  CheckCircle2, Trash2,
-  Target, Notebook, Video, CalendarPlus,
-  MessageCircle, Brain, Flag, Download, MoreHorizontal, ClipboardPlus, Lightbulb, Lock, CreditCard
-} from 'lucide-react';
+import { CheckCircle2, Trash2, Target, Notebook, Video, CalendarPlus, MessageCircle, Flag, Download, MoreHorizontal, ClipboardPlus, Lightbulb, Lock, CreditCard, ClipboardList } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useToast } from '@/hooks/use-toast';
 import { exportWorkspacePDF } from '@/lib/exportPDF';
@@ -256,7 +252,7 @@ export function TherapistWorkspace({
 
 
   const tabs = [
-    { id: 'prep', label: t('workspace.tabs.prepShort', 'Prep'), icon: Brain },
+    { id: 'prep', label: t('workspace.tabs.prepShort', 'Prep'), icon: ClipboardList },
     { id: 'clinical', label: t('workspace.tabs.notesShort', 'Notes'), icon: Notebook },
     { id: 'plan', label: t('workspace.tabs.planShort', 'Plan'), icon: Target },
     { id: 'messages', label: t('workspace.tabs.chatShort', 'Chat'), icon: MessageCircle },

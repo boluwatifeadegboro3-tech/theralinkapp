@@ -1,4 +1,4 @@
-import { Heart, Waves, PenLine, Sprout, Users } from 'lucide-react';
+import { Heart, Waves, PenLine, Sprout, MessageCircle } from 'lucide-react';
 import { GuidedStepsMoment } from '@/components/moments/GuidedStepsMoment';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -16,7 +16,7 @@ export default function Grief() {
         { icon: Waves, label: 'Let the wave be here', body: 'Say quietly: "This is a wave of missing them. It will ease." You do not have to push it away.', durationSeconds: 25 },
         { icon: PenLine, label: 'Write to them', body: 'Tell them one thing about today, or something you did not get to say. It stays private.', kind: 'write', field: 'letter', placeholder: 'I wanted to tell you…' },
         { icon: Sprout, label: 'A way to carry them', body: 'Choose one small thing this week that keeps the bond: their song, a recipe, a place they loved, or saying their name to someone.' },
-        { icon: Users, label: 'Who you can talk to', body: 'Name one person you can talk to about them this week, and when.', kind: 'write', field: 'person', placeholder: 'I will talk to… on…' },
+        { icon: MessageCircle, label: 'Who you can talk to', body: 'Name one person you can talk to about them this week, and when.', kind: 'write', field: 'person', placeholder: 'I will talk to… on…' },
       ]}
       finishLabel="I will carry this gently" doneText="Missing them is a sign of how much they mattered."
     />

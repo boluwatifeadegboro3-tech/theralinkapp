@@ -1,4 +1,4 @@
-import { PenLine, Scale, ListChecks, Clock, Footprints } from 'lucide-react';
+import { PenLine, Scale, ListChecks, Clock, ArrowRight } from 'lucide-react';
 import { GuidedStepsMoment } from '@/components/moments/GuidedStepsMoment';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -16,7 +16,7 @@ export default function Anxious() {
         { icon: Scale, label: 'Can you do anything about it today?', body: 'Pick the closest answer.', kind: 'choice', field: 'control', options: ['Yes, there is something I can do', 'Not today, but later', 'It is out of my hands'] },
         { icon: ListChecks, label: 'Fact or prediction?', body: 'Look at what you wrote. Which part has already happened, and which part is a guess about the future? The guess is the part to hold lightly.' },
         { icon: Clock, label: 'One step, or a worry time', body: 'If you can act, write the smallest step and when you will do it. If not, write the time today you will give this worry fifteen minutes.', kind: 'write', field: 'plan', placeholder: 'At … I will…' },
-        { icon: Footprints, label: 'Back to the next thing', body: 'Choose the next ordinary task in front of you and give it your full attention for five minutes.', durationSeconds: 20 },
+        { icon: ArrowRight, label: 'Back to the next thing', body: 'Choose the next ordinary task in front of you and give it your full attention for five minutes.', durationSeconds: 20 },
       ]}
       finishLabel="I have a plan for it" doneText="The worry has a place now, so it does not need all of your attention."
     />

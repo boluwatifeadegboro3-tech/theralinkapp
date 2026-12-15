@@ -1,4 +1,4 @@
-import { Wind, Hand, Heart, PenLine, Droplets, Sun, CalendarClock, ListChecks, Footprints, Scale, Sprout } from 'lucide-react';
+import { Hand, Heart, PenLine, Sun, ListChecks, Scale, Sprout, ArrowUp, Gauge, Waves } from 'lucide-react';
 import { GuidedStepsMoment } from '@/components/moments/GuidedStepsMoment';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -16,8 +16,8 @@ export function AshamedMoment() {
       subtitle="Shame makes you want to hide. These steps help the rush pass so you can see the moment more fairly."
       howItWorks="Shame is a body alarm as much as a thought. Gentle breathing or noticing the room may help make space for a fairer view. You do not have to force touch, posture, or kindness."
       steps={[
-        { icon: Wind, label: 'Slow the rush', body: 'In for four, out for six. Drop your shoulders as you breathe out. Stop if you feel dizzy.', kind: 'breath', durationSeconds: 50 },
-        { icon: Hand, label: 'Lift your head', body: 'Gently lift your gaze and soften your shoulders. Or hold something familiar.' },
+        { icon: Gauge, label: 'Slow the rush', body: 'In for four, out for six. Drop your shoulders as you breathe out. Stop if you feel dizzy.', kind: 'breath', durationSeconds: 50 },
+        { icon: ArrowUp, label: 'Lift your head', body: 'Gently lift your gaze and soften your shoulders. Or hold something familiar.' },
         { icon: Scale, label: 'Separate act from self', body: 'Say quietly: "I did something I feel bad about. That does not make me a bad person."' },
         { icon: PenLine, label: 'Kind words', body: 'What would you say to a friend who felt this way?', kind: 'write', field: 'kind_words', placeholder: 'I would tell them…' },
       ]}
@@ -42,8 +42,8 @@ export function TearfulMoment() {
       howItWorks="Comfort, space and natural breathing can support you while you feel upset. There is no deadline for the feeling to ease."
       steps={[
         { icon: Heart, label: 'Give permission', body: 'If you can, let the tears come. Say: "It makes sense that I feel this."' },
-        { icon: Wind, label: 'Breathe with the wave', body: 'Uneven breathing is fine. When you can, breathe out a little longer.' },
-        { icon: Droplets, label: 'Comfort your body', body: 'Something soft, a warm drink, or cool water on your face.' },
+        { icon: Waves, label: 'Breathe with the wave', body: 'Uneven breathing is fine. When you can, breathe out a little longer.' },
+        { icon: Hand, label: 'Comfort your body', body: 'Something soft, a warm drink, or cool water on your face.' },
         { icon: PenLine, label: 'Name it', body: 'In a few words, what are the tears about?', kind: 'write', field: 'about', placeholder: 'I think I am crying because…' },
       ]}
       finishLabel="The wave has eased"
@@ -66,8 +66,8 @@ export function DreadingMoment() {
       subtitle="Dread lives in the future. These steps bring you back to today and one thing you can actually do."
       howItWorks="Your mind rehearses the worst version of an event to protect you. Grounding and planning one concrete step turn that rehearsal into preparation."
       steps={[
-        { icon: Footprints, label: 'Feel today', body: 'Press your feet into the floor. Name three things you can see. It is not happening yet.' },
-        { icon: CalendarClock, label: 'Know versus fear', body: 'What do you know will happen? What are you only guessing?' },
+        { icon: Sun, label: 'Feel today', body: 'Press your feet into the floor. Name three things you can see. It is not happening yet.' },
+        { icon: Scale, label: 'Know versus fear', body: 'What do you know will happen? What are you only guessing?' },
         { icon: Sun, label: 'Picture it going okay', body: 'Not perfect, just okay. What would that look like?' },
         { icon: ListChecks, label: 'One small step', body: 'One small thing you could do today to feel more ready.', kind: 'write', field: 'one_step', placeholder: 'Today I could…' },
       ]}

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
-import { HeartHandshake, Lock, LineChart, Users, Wind, ClipboardList, Stethoscope, Building2, ArrowRight } from 'lucide-react';
+import { HeartHandshake, Lock, LineChart, Wind, ClipboardList, Stethoscope, Building2, ArrowRight } from 'lucide-react';
 
 type Audience = 'therapist' | 'client';
 
@@ -24,7 +24,7 @@ export function ConceptFeatures({ audience }: { audience: Audience }) {
         { icon: ClipboardList, title: t('concept.f.t1t', 'Client management'), body: t('concept.f.t1b', 'A unified view of your clients, sessions, notes and between-session work.') },
         { icon: Lock, title: t('concept.f.t2t', 'Secure and compliant'), body: t('concept.f.t2b', 'AES-256 encryption, strict access rules and GDPR-aligned data handling.') },
         { icon: LineChart, title: t('concept.f.t3t', 'Actionable insights'), body: t('concept.f.t3b', 'Pre-session summaries built from what clients actually logged.') },
-        { icon: Users, title: t('concept.f.t4t', 'Flexible for every setting'), body: t('concept.f.t4b', 'Designed for solo practitioners, group practices and organisations.') },
+        { icon: Building2, title: t('concept.f.t4t', 'Flexible for every setting'), body: t('concept.f.t4b', 'Designed for solo practitioners, group practices and organisations.') },
       ];
 
   return (
