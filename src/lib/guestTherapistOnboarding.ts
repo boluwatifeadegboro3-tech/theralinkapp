@@ -43,7 +43,6 @@ export function missingTherapistItems(a: Record<string, unknown>, guest: boolean
   need(1, !!text('modality') && (a.modality !== 'Other' || !!text('modalityOther')), 'How you practise');
   need(1, !!text('clientCount') && Number.isFinite(Number(a.clientCount)) && Number(a.clientCount) >= 0 && Number(a.clientCount) <= 200, 'Current number of clients (0–200)');
   need(1, !list('challenges').includes(challengeOther) || !!text('challengeOther'), 'Describe the other challenge');
-  need(1, !!text('referral'), 'How you heard about Theralink');
   need(2, !!text('accreditationBody'), 'Registering body'); need(2, !!text('accreditationNumber'), 'Registration number');
   need(2, !!text('yearsExperience'), 'Years of experience');
   if (!guest) need(2, !!text('govIdPath'), 'Government ID');
