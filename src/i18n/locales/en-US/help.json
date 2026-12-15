@@ -78,5 +78,11 @@
     "warningSigns": "Warning Signs",
     "copingStrategies": "Coping Strategies",
     "supportContacts": "Support Contacts"
+  },
+  "orgSupport": {
+    "title": "Support from your organization",
+    "titleNamed": "Support from {{org}}",
+    "line": "Employee assistance line",
+    "contact": "Wellbeing contact"
   }
 }

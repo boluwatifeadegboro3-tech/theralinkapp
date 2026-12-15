@@ -1,14 +1,12 @@
-import { BrandLoader } from '@/components/BrandLoader';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { CreditCard, Receipt, ArrowUpRight, Users, Calendar, Mail } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
-import { Badge } from '@/components/ui/badge';
+import { ChevronRight, CreditCard, FileText, Mail, Plus, Receipt, ShieldCheck, Building2, ClipboardCheck } from 'lucide-react';
+import { BrandLoader } from '@/components/BrandLoader';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { format } from '@/lib/dateFormat';
+
 interface OrganizationLicense {
   id: string;
   seat_count: number;
@@ -35,6 +33,29 @@ const SEAT_PRICING: Record<number, number> = {
   250: 1299,
 };
 
+const rowClass = 'flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-muted/40 disabled:opacity-60';
+
+function Row({ icon, title, hint, onClick, to, tone = 'sage', disabled, trailing }: {
+  icon: ReactNode; title: string; hint?: string; onClick?: () => void; to?: string; tone?: 'sage' | 'rust'; disabled?: boolean; trailing?: ReactNode;
+}) {
+  const body = (
+    <>
+      <span aria-hidden="true" className={`flex h-9 w-9 flex-none items-center justify-center rounded-xl ${tone === 'rust' ? 'bg-rust/10 text-rust' : 'bg-forest/10 text-forest'}`}>{icon}</span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[15px] text-foreground">{title}</span>
+        {hint && <span className="block text-[12.5px] text-muted-foreground">{hint}</span>}
+      </span>
+      {trailing ?? <ChevronRight className="h-4 w-4 flex-none text-muted-foreground" aria-hidden="true" />}
+    </>
+  );
+  if (to) return <Link to={to} className={rowClass}>{body}</Link>;
+  return <button type="button" onClick={onClick} disabled={disabled} className={rowClass}>{body}</button>;
+}
+
+function Label({ children }: { children: ReactNode }) {
+  return <h2 className="mx-1 mb-2 mt-6 text-[11px] font-semibold uppercase tracking-[0.13em] text-muted-foreground first:mt-1">{children}</h2>;
+}
+
 export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTabProps) {
   const { t } = useTranslation('enterprise');
   const { toast } = useToast();
@@ -46,9 +67,7 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
       const { data, error } = await supabase.functions.invoke('enterprise-billing-portal', {
         body: { organizationId },
       });
-
       if (error) throw error;
-
       if (data?.url) {
         window.location.href = data.url;
       } else {
@@ -66,269 +85,75 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
     }
   };
 
-  if (!license) {
+  if (!license || !isAdmin) {
     return (
-      <Card>
-        <CardContent className="p-6">
-          <p className="text-muted-foreground text-center">
-            {t('orgBilling.noLicense')}
-          </p>
-        </CardContent>
-      </Card>
+      <div className="rounded-[22px] border border-border/70 bg-card p-6 text-center text-muted-foreground">
+        {!license ? t('orgBilling.noLicense') : t('orgBilling.adminOnly')}
+      </div>
     );
   }
 
-  if (!isAdmin) {
-    return (
-      <Card>
-        <CardContent className="p-6">
-          <p className="text-muted-foreground text-center">
-            {t('orgBilling.adminOnly')}
-          </p>
-        </CardContent>
-      </Card>
-    );
-  }
-
-  const seatUsagePercent = (license.used_seats / license.seat_count) * 100;
   const monthlyPrice = SEAT_PRICING[license.seat_count] || 0;
-  const nextBillingDate = license.expires_at
-    ? format(new Date(license.expires_at), 'MMMM d, yyyy')
-    : t('orgBilling.notAvailable');
-  
-  // Detect admin-free or free licenses
+  const nextBillingDate = license.expires_at ? format(new Date(license.expires_at), 'd MMM yyyy') : t('orgBilling.notAvailable');
   const isFreeLicense = license.license_type === 'admin_free' || license.billing_period === 'free';
+  const yearly = /year|annual/i.test(license.billing_period || '');
+  const planName = license.license_type.charAt(0).toUpperCase() + license.license_type.slice(1);
+  const spinner = loadingPortal ? <BrandLoader className="h-4 w-4" /> : undefined;
 
   return (
-    <div className="space-y-6">
-      {/* Current Plan */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <CreditCard className="w-5 h-5" />
-            {t('orgBilling.currentPlan')}
-          </CardTitle>
-          <CardDescription>
-            {t('orgBilling.currentPlanDesc')}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-2xl font-bold">
-                {t('orgBilling.seatsCount', { count: license.seat_count })}
-              </p>
-              <p className="text-muted-foreground">
-                {t('orgBilling.licenseType', { type: license.license_type.charAt(0).toUpperCase() + license.license_type.slice(1) })}
-              </p>
+    <div>
+      <Label>{t('orgBilling.yourPlan', 'Your plan')}</Label>
+      <section aria-label={t('orgBilling.yourPlan', 'Your plan')} className="rounded-[22px] bg-forest p-5 text-forest-foreground">
+        <p className="text-[12.5px] opacity-80">{isFreeLicense ? t('orgBilling.complimentary') : planName}</p>
+        <p className="mt-1 font-display text-[28px] leading-tight">{t('orgBilling.seatsCountPlain', '{{count}} seats', { count: license.seat_count })}</p>
+        {isFreeLicense ? (
+          <p className="mt-1 text-[14.5px] opacity-90">{t('orgBilling.complimentaryPlanBody')}</p>
+        ) : (
+          <>
+            {monthlyPrice > 0 && <p className="mt-0.5 text-[15px] opacity-90">{t('orgBilling.perMonthPlain', '£{{price}} a month', { price: monthlyPrice })}</p>}
+            <div className="mt-4 flex justify-between gap-4 border-t border-forest-foreground/20 pt-3 text-[13.5px]">
+              <p>{t('orgBilling.nextPayment', 'Next payment')}<span className="mt-0.5 block text-[15px] font-semibold">{nextBillingDate}</span></p>
+              <p className="text-right">{t('orgBilling.billed', 'Billed')}<span className="mt-0.5 block text-[15px] font-semibold">{yearly ? t('orgBilling.yearly', 'Yearly') : t('orgBilling.monthly', 'Monthly')}</span></p>
             </div>
-            <div className="text-right">
-              {isFreeLicense ? (
-                <>
-                  <Badge className="bg-sage text-cream">{t('orgBilling.complimentary')}</Badge>
-                  <p className="text-sm text-muted-foreground mt-1">{t('orgBilling.adminPlan')}</p>
-                </>
-              ) : (
-                <>
-                  <p className="text-2xl font-bold">
-                    £{monthlyPrice}<span className="text-sm font-normal text-muted-foreground">{t('orgBilling.perMonth')}</span>
-                  </p>
-                  <Badge variant="secondary" className="capitalize">
-                    {license.billing_period}
-                  </Badge>
-                </>
-              )}
-            </div>
-          </div>
+          </>
+        )}
+      </section>
 
-          {/* Seat Usage */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-sm">
-              <span className="flex items-center gap-2">
-                <Users className="w-4 h-4" />
-                {t('orgBilling.seatUsage')}
-              </span>
-              <span className="font-medium">
-                {t('orgBilling.seatUsageValue', { used: license.used_seats, total: license.seat_count })}
-              </span>
-            </div>
-            <Progress value={seatUsagePercent} className="h-2" />
-            <p className="text-xs text-muted-foreground">
-              {t('orgBilling.seatsAvailable', { count: license.seat_count - license.used_seats })}
-            </p>
-          </div>
-
-          {/* Next Billing - hide for free licenses */}
-          {!isFreeLicense && (
-            <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
-              <Calendar className="w-5 h-5 text-muted-foreground" />
-              <div>
-                <p className="text-sm font-medium">{t('orgBilling.nextBillingDate')}</p>
-                <p className="text-sm text-muted-foreground">{nextBillingDate}</p>
-              </div>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-
-      {/* Billing Actions - show different UI for free vs paid licenses */}
-      {isFreeLicense ? (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Receipt className="w-5 h-5" />
-              {t('orgBilling.planInformation')}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-center py-4">
-              <Badge className="bg-sage text-cream mb-3">{t('orgBilling.complimentaryAdminPlan')}</Badge>
-              <p className="text-muted-foreground">
-                {t('orgBilling.complimentaryPlanBody')}
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-      ) : (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Receipt className="w-5 h-5" />
-              {t('orgBilling.billingManagement')}
-            </CardTitle>
-            <CardDescription>
-              {t('orgBilling.billingManagementDesc')}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Button
-                variant="outline"
-                className="justify-between"
-                onClick={openBillingPortal}
-                disabled={loadingPortal}
-              >
-                {loadingPortal ? (
-                  <>
-                    <BrandLoader className="w-4 h-4 mr-2 animate-spin" />
-                    {t('orgBilling.loading')}
-                  </>
-                ) : (
-                  <>
-                    <span>{t('orgBilling.upgradeDowngradePlan')}</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </>
-                )}
-              </Button>
-
-              <Button
-                variant="outline"
-                className="justify-between"
-                onClick={openBillingPortal}
-                disabled={loadingPortal}
-              >
-                {loadingPortal ? (
-                  <>
-                    <BrandLoader className="w-4 h-4 mr-2 animate-spin" />
-                    {t('orgBilling.loading')}
-                  </>
-                ) : (
-                  <>
-                    <span>{t('orgBilling.updatePaymentMethod')}</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </>
-                )}
-              </Button>
-
-              <Button
-                variant="outline"
-                className="justify-between"
-                onClick={openBillingPortal}
-                disabled={loadingPortal}
-              >
-                {loadingPortal ? (
-                  <>
-                    <BrandLoader className="w-4 h-4 mr-2 animate-spin" />
-                    {t('orgBilling.loading')}
-                  </>
-                ) : (
-                  <>
-                    <span>{t('orgBilling.viewInvoices')}</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </>
-                )}
-              </Button>
-
-              <Button
-                variant="outline"
-                className="justify-between text-destructive hover:text-destructive"
-                onClick={openBillingPortal}
-                disabled={loadingPortal}
-              >
-                {loadingPortal ? (
-                  <>
-                    <BrandLoader className="w-4 h-4 mr-2 animate-spin" />
-                    {t('orgBilling.loading')}
-                  </>
-                ) : (
-                  <>
-                    <span>{t('orgBilling.cancelSubscription')}</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </>
-                )}
-              </Button>
-            </div>
-
-            <p className="text-xs text-muted-foreground">
-              {t('orgBilling.stripeRedirectNotice')}
-            </p>
-          </CardContent>
-        </Card>
-      )}
-
-      {/* Upgrade Options - hide for free licenses */}
-      {!isFreeLicense && license.seat_count < 250 && (
-        <Card className="border-primary/20 bg-primary/5">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="font-medium">{t('orgBilling.needMoreSeats')}</p>
-                <p className="text-sm text-muted-foreground">
-                  {t('orgBilling.upgradeGrowingTeam')}
-                </p>
-              </div>
-              <Button onClick={openBillingPortal} disabled={loadingPortal}>
-                {loadingPortal ? (
-                  <BrandLoader className="w-4 h-4 animate-spin" />
-                ) : (
-                  t('orgBilling.upgradeNow')
-                )}
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      )}
-
-      {/* Contact option for large organizations */}
-      {!isFreeLicense && license.seat_count >= 250 && (
-        <Card className="border-primary/20 bg-primary/5">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between flex-wrap gap-4">
-              <div>
-                <p className="font-medium">{t('orgBilling.needMoreThanSeats', { count: license.seat_count })}</p>
-                <p className="text-sm text-muted-foreground">
-                  {t('orgBilling.contactEnterpriseTeam')}
-                </p>
-              </div>
-              <a href="mailto:info@theralinkapp.me?subject=Enterprise Seat Upgrade Request">
-                <Button variant="outline">
-                  <Mail className="w-4 h-4 mr-2" />
-                  {t('orgBilling.contactUs')}
-                </Button>
+      {!isFreeLicense && (
+        <>
+          <Label>{t('orgBilling.manageBilling', 'Manage billing')}</Label>
+          <div className="divide-y divide-border/60 overflow-hidden rounded-[20px] border border-border/70 bg-card">
+            {license.seat_count >= 250 ? (
+              <a href="mailto:info@theralinkapp.me?subject=Enterprise%20seat%20request" className={rowClass}>
+                <span aria-hidden="true" className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-forest/10 text-forest"><Mail className="h-4 w-4" /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[15px] text-foreground">{t('orgBilling.moreSeatsContact', 'Need more seats? Contact us')}</span>
+                  <span className="block text-[12.5px] text-muted-foreground">{t('orgBilling.contactEnterpriseTeam')}</span>
+                </span>
+                <ChevronRight className="h-4 w-4 flex-none text-muted-foreground" aria-hidden="true" />
               </a>
-            </div>
-          </CardContent>
-        </Card>
+            ) : (
+              <Row icon={<Plus className="h-4 w-4" />} title={t('orgBilling.changePlan', 'Change plan or seats')} hint={t('orgBilling.changePlanHint', 'Add seats or switch to yearly')} onClick={openBillingPortal} disabled={loadingPortal} trailing={spinner} />
+            )}
+            <Row icon={<CreditCard className="h-4 w-4" />} title={t('orgBilling.paymentMethod', 'Payment method')} onClick={openBillingPortal} disabled={loadingPortal} trailing={spinner} />
+            <Row icon={<Receipt className="h-4 w-4" />} title={t('orgBilling.invoices', 'Invoices and receipts')} onClick={openBillingPortal} disabled={loadingPortal} trailing={spinner} />
+            <Row icon={<Building2 className="h-4 w-4" />} title={t('orgBilling.billingDetails', 'Billing details')} hint={t('orgBilling.billingDetailsHint', 'Company name, address, VAT number')} onClick={openBillingPortal} disabled={loadingPortal} trailing={spinner} />
+          </div>
+          <p className="mx-1 mt-2 text-[12.5px] text-muted-foreground">{t('orgBilling.stripeNote', "Opens Stripe's secure billing page.")}</p>
+        </>
+      )}
+
+      <Label>{t('orgBilling.compliance', 'Contracts and compliance')}</Label>
+      <div className="divide-y divide-border/60 overflow-hidden rounded-[20px] border border-border/70 bg-card">
+        <Row tone="rust" icon={<FileText className="h-4 w-4" />} title={t('orgBilling.dpa', 'Data processing agreement')} hint={t('orgBilling.dpaHint', 'Read or download as PDF')} to="/dpa" />
+        <Row tone="rust" icon={<ClipboardCheck className="h-4 w-4" />} title={t('orgBilling.dpia', 'Data protection impact assessment')} to="/dpia" />
+        <Row tone="rust" icon={<ShieldCheck className="h-4 w-4" />} title={t('orgBilling.security', 'Security and privacy overview')} to="/security-privacy" />
+      </div>
+
+      {!isFreeLicense && (
+        <button type="button" onClick={openBillingPortal} disabled={loadingPortal} className="mx-auto mt-6 block text-[14px] font-semibold text-rust hover:underline">
+          {t('orgBilling.cancelSubscription')}
+        </button>
       )}
     </div>
   );

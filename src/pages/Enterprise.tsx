@@ -189,10 +189,13 @@ export default function Enterprise() {
           </TabsContent>
 
           <TabsContent value="settings">
-            <OrgSettingsTab 
+            <OrgSettingsTab
               organization={organization}
               isAdmin={isOrgAdmin}
               onUpdate={refreshData}
+              members={members}
+              currentUserId={user?.id}
+              onManagePeople={() => setTab('members')}
             />
           </TabsContent>
         </Tabs>

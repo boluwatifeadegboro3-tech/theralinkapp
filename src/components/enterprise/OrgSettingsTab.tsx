@@ -1,10 +1,8 @@
 import { BrandLoader } from '@/components/BrandLoader';
 import { useState } from 'react';
-import { Building2, Upload, Save, Trash2 } from 'lucide-react';
+import { Building2, Upload, Download, ChevronRight, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
@@ -12,6 +10,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation, Trans } from 'react-i18next';
+import type { ReactNode } from 'react';
+import { membersCsv } from '@/lib/orgMembersCsv';
 
 interface Organization {
   id: string;
@@ -22,16 +22,35 @@ interface Organization {
     allow_analytics_opt_out?: boolean;
     show_individual_engagement?: boolean;
     require_checkin_frequency?: string;
+    support_line_name?: string;
+    support_line_contact?: string;
+    wellbeing_contact_name?: string;
+    wellbeing_contact_email?: string;
+    [key: string]: unknown;
   };
+}
+
+interface Member {
+  user_id: string;
+  role: string;
+  joined_at: string;
+  profile?: { nickname: string | null; email: string };
 }
 
 interface OrgSettingsTabProps {
   organization: Organization;
   isAdmin: boolean;
   onUpdate: () => void;
+  members?: Member[];
+  currentUserId?: string;
+  onManagePeople?: () => void;
 }
 
-export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsTabProps) {
+function SectionLabel({ id, children }: { id?: string; children: ReactNode }) {
+  return <h2 id={id} className="mx-1 mb-2 mt-6 text-[11px] font-semibold uppercase tracking-[0.13em] text-muted-foreground">{children}</h2>;
+}
+
+export function OrgSettingsTab({ organization, isAdmin, onUpdate, members = [], currentUserId, onManagePeople }: OrgSettingsTabProps) {
   const { t } = useTranslation('enterprise');
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -49,7 +68,10 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
   // Privacy settings from organization.settings
   const settings = organization.settings || {};
   const [allowAnalyticsOptOut, setAllowAnalyticsOptOut] = useState(settings.allow_analytics_opt_out ?? true);
-  const [showIndividualEngagement, setShowIndividualEngagement] = useState(settings.show_individual_engagement ?? false);
+  const [supportLineName, setSupportLineName] = useState(settings.support_line_name ?? '');
+  const [supportLineContact, setSupportLineContact] = useState(settings.support_line_contact ?? '');
+  const [contactName, setContactName] = useState(settings.wellbeing_contact_name ?? '');
+  const [contactEmail, setContactEmail] = useState(settings.wellbeing_contact_email ?? '');
   const [checkinFrequency, setCheckinFrequency] = useState(settings.require_checkin_frequency ?? 'optional');
 
   const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -162,9 +184,15 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
           name,
           type,
           settings: {
+            ...settings,
             allow_analytics_opt_out: allowAnalyticsOptOut,
-            show_individual_engagement: showIndividualEngagement,
+            // Leaders see totals only: individual engagement is never offered.
+            show_individual_engagement: false,
             require_checkin_frequency: checkinFrequency,
+            support_line_name: supportLineName.trim(),
+            support_line_contact: supportLineContact.trim(),
+            wellbeing_contact_name: contactName.trim(),
+            wellbeing_contact_email: contactEmail.trim(),
           },
         })
         .eq('id', organization.id);
@@ -188,177 +216,188 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
     }
   };
 
+  const downloadMembers = () => {
+    const blob = new Blob([membersCsv(members)], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${organization.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase() || 'organisation'}-members.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   if (!isAdmin) {
     return (
-      <Card>
-        <CardContent className="p-6">
-          <p className="text-muted-foreground text-center">
-            {t('orgSettingsTab.adminOnly')}
-          </p>
-        </CardContent>
-      </Card>
+      <div className="rounded-[22px] border border-border/70 bg-card p-6 text-center text-muted-foreground">
+        {t('orgSettingsTab.adminOnly')}
+      </div>
     );
   }
 
+  const admins = members.filter((m) => m.role === 'admin');
+  const card = 'divide-y divide-border/60 overflow-hidden rounded-[20px] border border-border/70 bg-card';
+  const field = 'block px-4 py-3';
+  const fieldLabel = 'block text-[12.5px] text-muted-foreground';
+  const input = 'mt-1 h-10 rounded-xl';
+  const frequencies = [
+    { value: 'optional', label: t('orgSettingsTab.freqOptional', 'Optional') },
+    { value: 'weekly', label: t('orgSettingsTab.freqWeekly', 'Weekly') },
+    { value: 'daily', label: t('orgSettingsTab.freqDaily', 'Daily') },
+  ];
+
   return (
-    <div className="space-y-6">
-      {/* Organization Profile */}
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('orgSettingsTab.profileCardTitle')}</CardTitle>
-          <CardDescription>
-            {t('orgSettingsTab.profileCardDescription')}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          {/* Logo Upload */}
-          <div className="flex items-center gap-6">
-            <div className="relative">
-              {logoUrl ? (
-                <img 
-                  src={logoUrl} 
-                  alt={name} 
-                  width={80}
-                  height={80}
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="w-20 h-20 rounded-lg object-cover border border-border"
-                />
-              ) : (
-                <div className="w-20 h-20 rounded-lg bg-muted flex items-center justify-center border border-border">
-                  <Building2 className="w-8 h-8 text-muted-foreground" />
-                </div>
-              )}
-              {uploading && (
-                <div className="absolute inset-0 bg-background/80 rounded-lg flex items-center justify-center">
-                  <BrandLoader className="w-5 h-5 animate-spin" />
-                </div>
-              )}
-            </div>
-            <div>
-              <Label htmlFor="logo-upload" className="cursor-pointer">
-                <div className="flex items-center gap-2">
-                  <Button variant="outline" size="sm" asChild disabled={uploading}>
-                    <span>
-                      <Upload className="w-4 h-4 mr-2" />
-                      {t('orgSettingsTab.uploadLogoBtn')}
-                    </span>
-                  </Button>
-                </div>
-              </Label>
-              <input
-                id="logo-upload"
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={handleLogoUpload}
-                disabled={uploading}
-              />
-              <p className="text-xs text-muted-foreground mt-1">
-                {t('orgSettingsTab.logoSizeHint')}
-              </p>
-            </div>
+    <div>
+      <SectionLabel>{t('orgSettingsTab.organisation', 'Organisation')}</SectionLabel>
+      <div className={card}>
+        <div className="flex items-center gap-3 px-4 py-3.5">
+          <div className="relative flex-none">
+            {logoUrl ? (
+              <img src={logoUrl} alt="" width={52} height={52} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-[52px] w-[52px] rounded-2xl border border-border object-cover" />
+            ) : (
+              <div className="flex h-[52px] w-[52px] items-center justify-center rounded-2xl bg-muted" aria-hidden="true">
+                <Building2 className="h-6 w-6 text-muted-foreground" />
+              </div>
+            )}
+            {uploading && (
+              <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-background/80">
+                <BrandLoader className="h-5 w-5" />
+              </div>
+            )}
           </div>
-
-          {/* Organization Name */}
-          <div className="space-y-2">
-            <Label htmlFor="org-name">{t('orgSettingsTab.orgNameLabel')}</Label>
-            <Input
-              id="org-name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder={t('orgSettingsTab.orgNamePlaceholder')}
-            />
+          <div className="min-w-0 flex-1">
+            <p className="text-[15px]">{t('orgSettingsTab.logo', 'Logo')}</p>
+            <p className="text-[12.5px] text-muted-foreground">{t('orgSettingsTab.logoSizeHint')}</p>
           </div>
+          <label htmlFor="logo-upload" className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-border px-3.5 text-[13.5px] font-semibold hover:bg-muted/50">
+            <Upload className="h-3.5 w-3.5" aria-hidden="true" /> {t('orgSettingsTab.upload', 'Upload')}
+          </label>
+          <input id="logo-upload" type="file" accept="image/*" className="sr-only" onChange={handleLogoUpload} disabled={uploading} />
+        </div>
+        <label className={field} htmlFor="org-name">
+          <span className={fieldLabel}>{t('orgSettingsTab.name', 'Name')}</span>
+          <Input id="org-name" value={name} onChange={(e) => setName(e.target.value)} placeholder={t('orgSettingsTab.orgNamePlaceholder')} className={input} />
+        </label>
+        <div className={field}>
+          <span id="org-type-label" className={fieldLabel}>{t('orgSettingsTab.type', 'Type')}</span>
+          <Select value={type} onValueChange={setType}>
+            <SelectTrigger aria-labelledby="org-type-label" className="mt-1 h-10 rounded-xl">
+              <SelectValue placeholder={t('orgSettingsTab.selectTypePlaceholder')} />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="company">{t('orgSettingsTab.typeCompany')}</SelectItem>
+              <SelectItem value="nhs">{t('orgSettingsTab.typeNhs')}</SelectItem>
+              <SelectItem value="university">{t('orgSettingsTab.typeUniversity')}</SelectItem>
+              <SelectItem value="government">{t('orgSettingsTab.typeGovernment')}</SelectItem>
+              <SelectItem value="nonprofit">{t('orgSettingsTab.typeNonprofit')}</SelectItem>
+              <SelectItem value="other">{t('orgSettingsTab.typeOther')}</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
 
-          {/* Organization Type */}
-          <div className="space-y-2">
-            <Label htmlFor="org-type">{t('orgSettingsTab.orgTypeLabel')}</Label>
-            <Select value={type} onValueChange={setType}>
-              <SelectTrigger>
-                <SelectValue placeholder={t('orgSettingsTab.selectTypePlaceholder')} />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="company">{t('orgSettingsTab.typeCompany')}</SelectItem>
-                <SelectItem value="nhs">{t('orgSettingsTab.typeNhs')}</SelectItem>
-                <SelectItem value="university">{t('orgSettingsTab.typeUniversity')}</SelectItem>
-                <SelectItem value="government">{t('orgSettingsTab.typeGovernment')}</SelectItem>
-                <SelectItem value="nonprofit">{t('orgSettingsTab.typeNonprofit')}</SelectItem>
-                <SelectItem value="other">{t('orgSettingsTab.typeOther')}</SelectItem>
-              </SelectContent>
-            </Select>
+      <SectionLabel>{t('orgSettingsTab.supportTitle', 'Support for your people')}</SectionLabel>
+      <div className={card}>
+        <label className={field} htmlFor="support-line-name">
+          <span className={fieldLabel}>{t('orgSettingsTab.supportLineName', 'Employee assistance line: name')}</span>
+          <Input id="support-line-name" value={supportLineName} onChange={(e) => setSupportLineName(e.target.value)} placeholder={t('orgSettingsTab.supportLineNamePh', 'For example, Health Assured')} className={input} />
+        </label>
+        <label className={field} htmlFor="support-line-contact">
+          <span className={fieldLabel}>{t('orgSettingsTab.supportLineContact', 'Phone number or web link')}</span>
+          <Input id="support-line-contact" value={supportLineContact} onChange={(e) => setSupportLineContact(e.target.value)} placeholder="0800 000 0000" className={input} />
+        </label>
+        <label className={field} htmlFor="contact-name">
+          <span className={fieldLabel}>{t('orgSettingsTab.contactName', 'Wellbeing contact: name')}</span>
+          <Input id="contact-name" value={contactName} onChange={(e) => setContactName(e.target.value)} className={input} />
+        </label>
+        <label className={field} htmlFor="contact-email">
+          <span className={fieldLabel}>{t('orgSettingsTab.contactEmail', 'Wellbeing contact: email')}</span>
+          <Input id="contact-email" type="email" value={contactEmail} onChange={(e) => setContactEmail(e.target.value)} className={input} />
+        </label>
+      </div>
+      <p className="mx-1 mt-2 text-[12.5px] text-muted-foreground">{t('orgSettingsTab.supportNote', 'Shown to your people on their Get help page.')}</p>
+
+      <SectionLabel>{t('orgSettingsTab.privacy', 'Privacy')}</SectionLabel>
+      <div className={card}>
+        <div className="flex items-center gap-3 px-4 py-3.5">
+          <div className="min-w-0 flex-1">
+            <p id="opt-out-label" className="text-[15px]">{t('orgSettingsTab.optOut', 'Let people leave insights out')}</p>
+            <p className="text-[12.5px] text-muted-foreground">{t('orgSettingsTab.optOutHint', "Their check-ins won't count in totals")}</p>
           </div>
-        </CardContent>
-      </Card>
+          <Switch aria-labelledby="opt-out-label" checked={allowAnalyticsOptOut} onCheckedChange={setAllowAnalyticsOptOut} />
+        </div>
+      </div>
+      <p className="mt-2.5 flex gap-2.5 rounded-2xl bg-forest/10 px-4 py-3 text-[13.5px] leading-snug text-forest">
+        <Check className="mt-0.5 h-4 w-4 flex-none" aria-hidden="true" />
+        {t('orgSettingsTab.promise', "Leaders see totals only. No one's own check-ins or writing are ever shown.")}
+      </p>
 
-      {/* Privacy Settings */}
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('orgSettingsTab.privacyCardTitle')}</CardTitle>
-          <CardDescription>
-            {t('orgSettingsTab.privacyCardDescription')}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div className="space-y-0.5">
-              <Label>{t('orgSettingsTab.allowOptOutLabel')}</Label>
-              <p className="text-sm text-muted-foreground">
-                {t('orgSettingsTab.allowOptOutDescription')}
-              </p>
-            </div>
-            <Switch
-              checked={allowAnalyticsOptOut}
-              onCheckedChange={setAllowAnalyticsOptOut}
-            />
-          </div>
+      <SectionLabel id="freq-label">{t('orgSettingsTab.checkins', 'Check-ins')}</SectionLabel>
+      <div className="rounded-[20px] border border-border/70 bg-card px-4 py-3.5">
+        <p className="text-[15px]">{t('orgSettingsTab.freqQuestion', 'How often to suggest a check-in')}</p>
+        <div role="radiogroup" aria-labelledby="freq-label" className="mt-2.5 flex rounded-full bg-muted p-1">
+          {frequencies.map((f) => (
+            <button
+              key={f.value}
+              type="button"
+              role="radio"
+              aria-checked={checkinFrequency === f.value}
+              onClick={() => setCheckinFrequency(f.value)}
+              className={`flex-1 rounded-full py-2 text-[13.5px] font-semibold transition-colors ${checkinFrequency === f.value ? 'bg-card text-forest shadow-sm' : 'text-muted-foreground'}`}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+        <p className="mt-2 text-[12.5px] text-muted-foreground">{t('orgSettingsTab.freqHint', 'A gentle suggestion, never required.')}</p>
+      </div>
 
-          <div className="flex items-center justify-between">
-            <div className="space-y-0.5">
-              <Label>{t('orgSettingsTab.showEngagementLabel')}</Label>
-              <p className="text-sm text-muted-foreground">
-                {t('orgSettingsTab.showEngagementDescription')}
-              </p>
-            </div>
-            <Switch
-              checked={showIndividualEngagement}
-              onCheckedChange={setShowIndividualEngagement}
-            />
-          </div>
+      {admins.length > 0 && (
+        <>
+          <SectionLabel>{t('orgSettingsTab.admins', 'Admins')}</SectionLabel>
+          <ul className={card}>
+            {admins.map((m) => {
+              const label = m.profile?.nickname || m.profile?.email || t('orgSettingsTab.member', 'Member');
+              return (
+                <li key={m.user_id} className="flex items-center gap-3 px-4 py-3">
+                  <span aria-hidden="true" className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-forest/10 text-[13px] font-bold text-forest">{label.charAt(0).toUpperCase()}</span>
+                  <span className="min-w-0 flex-1 truncate text-[15px]">
+                    {label}{m.user_id === currentUserId && <span className="text-muted-foreground"> · {t('orgSettingsTab.you', 'you')}</span>}
+                  </span>
+                </li>
+              );
+            })}
+            {onManagePeople && (
+              <li>
+                <button type="button" onClick={onManagePeople} className="flex w-full items-center justify-between px-4 py-3 text-[14px] font-semibold text-forest hover:bg-muted/40">
+                  {t('orgSettingsTab.manageInPeople', 'Change admins in People')}
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </li>
+            )}
+          </ul>
+        </>
+      )}
 
-          <div className="space-y-2">
-            <Label>{t('orgSettingsTab.checkinFrequencyLabel')}</Label>
-            <Select value={checkinFrequency} onValueChange={setCheckinFrequency}>
-              <SelectTrigger>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="optional">{t('orgSettingsTab.frequencyOptional')}</SelectItem>
-                <SelectItem value="weekly">{t('orgSettingsTab.frequencyWeekly')}</SelectItem>
-                <SelectItem value="daily">{t('orgSettingsTab.frequencyDaily')}</SelectItem>
-              </SelectContent>
-            </Select>
-            <p className="text-xs text-muted-foreground">
-              {t('orgSettingsTab.frequencyHint')}
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+      <SectionLabel>{t('orgSettingsTab.yourData', 'Your data')}</SectionLabel>
+      <div className={card}>
+        <button type="button" onClick={downloadMembers} disabled={members.length === 0} className="flex w-full items-center gap-3 px-4 py-3.5 text-left hover:bg-muted/40 disabled:opacity-60">
+          <span aria-hidden="true" className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-forest/10 text-forest"><Download className="h-4 w-4" /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[15px]">{t('orgSettingsTab.downloadMembers', 'Download member list')}</span>
+            <span className="block text-[12.5px] text-muted-foreground">{t('orgSettingsTab.downloadMembersHint', 'Names, emails, roles and join dates (CSV)')}</span>
+          </span>
+          <ChevronRight className="h-4 w-4 flex-none text-muted-foreground" aria-hidden="true" />
+        </button>
+      </div>
 
-      {/* Danger Zone */}
-      <Card className="border-destructive/50">
-        <CardHeader>
-          <CardTitle className="text-destructive">{t('orgSettingsTab.dangerZoneTitle')}</CardTitle>
-          <CardDescription>{t('orgSettingsTab.dangerZoneDescription')}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Button variant="destructive" onClick={() => setDeleteDialogOpen(true)}>
-            <Trash2 className="w-4 h-4 mr-2" />
-            {t('orgSettingsTab.deleteOrgBtn')}
-          </Button>
-        </CardContent>
-      </Card>
+      <Button onClick={handleSaveSettings} disabled={saving || !name.trim()} className="mt-6 h-12 w-full rounded-full bg-forest text-[15px] text-forest-foreground hover:bg-forest/90">
+        {saving ? <BrandLoader className="h-4 w-4" /> : t('orgSettingsTab.saveChanges', 'Save changes')}
+      </Button>
+
+      <button type="button" onClick={() => setDeleteDialogOpen(true)} className="mx-auto mt-6 block text-[14px] font-semibold text-rust hover:underline">
+        {t('orgSettingsTab.deleteOrgPlain', 'Delete organisation')}
+      </button>
+      <p className="mt-1 text-center text-[12px] text-muted-foreground">{t('orgSettingsTab.deleteHint', 'Asks you to type the name to confirm.')}</p>
 
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <AlertDialogContent>
