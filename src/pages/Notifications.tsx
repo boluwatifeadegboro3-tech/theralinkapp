@@ -2,28 +2,64 @@ import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { formatDistanceToNow } from '@/lib/dateFormat';
-import { ArrowLeft, X, Bell, Calendar, MessageCircle, UserPlus, CheckCircle2, Share2, Megaphone, AlarmClock, Settings, Video } from 'lucide-react';
+import {
+  ArrowLeft, X, Bell, Calendar, CalendarCheck, CalendarClock, CalendarX, MessageCircle, UserPlus, UserX, BadgeCheck,
+  Share2, Megaphone, AlarmClock, Settings, Video, ClipboardCheck, Users, Mail, Target, Activity,
+} from 'lucide-react';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { shortTime } from '@/lib/shortTime';
 import { useNotifications, type NotificationRow } from '@/hooks/useNotifications';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { useAuth } from '@/lib/auth';
 
 const KIND_ICONS: Record<string, React.ElementType> = {
   session_request: Calendar,
-  session_request_accepted: CheckCircle2,
-  session_request_declined: Calendar,
+  session_request_accepted: CalendarCheck,
+  session_request_declined: CalendarX,
+  session_request_cancelled: CalendarX,
+  session_proposal: CalendarClock,
+  session_proposal_response: CalendarCheck,
+  session_response: CalendarCheck,
+  video_session_booked: Video,
   client_connected: UserPlus,
+  client_accepted_invite: UserPlus,
+  client_connection_request: UserPlus,
   connection_accepted: UserPlus,
+  invite_accepted: UserPlus,
+  therapist_accepted_invite: UserPlus,
+  connection_declined: UserX,
+  connection_request_expired: UserX,
+  client_declined_invite: UserX,
+  invite_declined: UserX,
   therapist_message: MessageCircle,
   client_message: MessageCircle,
   shared_entry: Share2,
-  discoverability_decision: CheckCircle2,
+  therapist_shared: ClipboardCheck,
+  new_assignment: ClipboardCheck,
+  therapist_shared_due: AlarmClock,
   self_reminder: AlarmClock,
+  discoverability_decision: BadgeCheck,
+  circle_waitlist_promoted: Users,
+  therapist_invitation: Mail,
+  focus_ready: Target,
+  weekly_checkup: Activity,
   system_update: Megaphone,
-  therapist_shared: Share2,
-  therapist_shared_due: Share2,
-  video_session_booked: Video,
+};
+
+/** A direct action shown on unread notifications people act on. */
+const KIND_ACTION: Record<string, 'reply' | 'review' | 'viewSession' | 'start'> = {
+  therapist_message: 'reply',
+  client_message: 'reply',
+  session_request: 'review',
+  client_connection_request: 'review',
+  therapist_invitation: 'review',
+  session_proposal: 'review',
+  session_request_accepted: 'viewSession',
+  session_proposal_response: 'viewSession',
+  video_session_booked: 'viewSession',
+  therapist_shared: 'start',
+  new_assignment: 'start',
+  therapist_shared_due: 'start',
 };
 
 function bucketFor(d: Date): 'today' | 'week' | 'earlier' {
@@ -87,7 +123,8 @@ export default function Notifications() {
   };
 
   const hasAny = notifications.length > 0;
-  const anyUnread = notifications.some((n) => !n.read_at);
+  const unreadCount = notifications.filter((n) => !n.read_at).length;
+  const anyUnread = unreadCount > 0;
 
   return (
     <div className="min-h-screen bg-background pb-28">
@@ -126,7 +163,9 @@ export default function Notifications() {
       <main className="max-w-2xl mx-auto md:mx-0 md:pl-12 px-5 pt-6">
         <h1 className="font-display text-3xl text-foreground mb-1">{t('notificationsPage.heading')}</h1>
         <p className="text-sm text-muted-foreground mb-6">
-          {t('notificationsPage.subheading')}
+          {unreadCount > 0
+            ? t('notificationsPage.newCount', { count: unreadCount, defaultValue: '{{count}} new' })
+            : t('notificationsPage.noneNew', 'Nothing new')}
         </p>
 
         {isLoading && (
@@ -150,13 +189,14 @@ export default function Notifications() {
           if (list.length === 0) return null;
           const label = bucket === 'today' ? t('notificationsPage.today') : bucket === 'week' ? t('notificationsPage.thisWeek') : t('notificationsPage.earlier');
           return (
-            <section key={bucket} className="mb-6">
-              <p className="eyebrow mb-2.5">{label}</p>
-              <ul className="space-y-2">
+            <section key={bucket} className="mb-7">
+              <h2 className="mx-1 mb-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{label}</h2>
+              <ul className="overflow-hidden rounded-3xl border border-border bg-card divide-y divide-border/70">
                 <AnimatePresence initial={false}>
                   {list.map((n) => {
                     const Icon = KIND_ICONS[n.kind] ?? Bell;
                     const unread = !n.read_at;
+                    const action = unread ? KIND_ACTION[n.kind] : undefined;
                     return (
                       <motion.li
                         key={n.id}
@@ -167,55 +207,58 @@ export default function Notifications() {
                         onDragEnd={(_, info) => {
                           if (info.offset.x < -120) dismiss(n.id);
                         }}
-                        initial={{ opacity: 0, y: 4 }}
-                        animate={{ opacity: 1, y: 0 }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
                         exit={{ opacity: 0, x: -100 }}
                         transition={{ duration: 0.2 }}
+                        className="group relative bg-card"
                       >
-                        <div
-                          className={`relative rounded-2xl border px-4 py-3 pr-10 ${
-                            unread
-                              ? 'border-primary/20 bg-primary/[0.04]'
-                              : 'border-card-border bg-card'
-                          }`}
+                        <button
+                          type="button"
+                          onClick={() => handleTap(n)}
+                          className="flex w-full items-start gap-3.5 p-4 pr-10 text-left transition-colors hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                         >
-                          <button
-                            type="button"
-                            onClick={() => handleTap(n)}
-                            className="flex items-start gap-3 w-full text-left"
+                          <span
+                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                              unread ? 'bg-forest/10 text-forest' : 'bg-muted text-muted-foreground'
+                            }`}
+                            aria-hidden="true"
                           >
-                            <div
-                              className={`shrink-0 w-9 h-9 rounded-xl flex items-center justify-center ${
-                                unread ? 'bg-primary/15 text-primary' : 'bg-foreground/5 text-muted-foreground'
-                              }`}
-                            >
-                              <Icon className="h-4 w-4" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <p className="text-sm font-medium text-foreground leading-snug flex items-start gap-2">
-                                {unread && <span aria-hidden className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary" />}
-                                <span className="sr-only">{unread ? t('notificationsPage.unread', 'Unread') : ''}</span>
-                                {n.title}
-                              </p>
-                              {n.body && (
-                                <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">
-                                  {n.body}
-                                </p>
+                            <Icon className="h-5 w-5" />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className={`block leading-snug text-foreground ${unread ? 'font-semibold' : 'font-medium text-foreground/85'}`}>
+                              {unread && <span className="sr-only">{t('notificationsPage.unread', 'Unread')}: </span>}
+                              {n.title}
+                            </span>
+                            {n.body && (
+                              <span className="mt-0.5 block line-clamp-2 text-sm text-muted-foreground">{n.body}</span>
+                            )}
+                            <span className="mt-2 flex items-center gap-2.5">
+                              {action && (
+                                <span
+                                  className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                                    action === 'reply' || action === 'start'
+                                      ? 'bg-forest text-primary-foreground'
+                                      : 'border border-forest/30 text-forest'
+                                  }`}
+                                >
+                                  {t(`notificationsPage.actions.${action}`)}
+                                </span>
                               )}
-                              <p className="text-[11px] text-muted-foreground/70 mt-1">
-                                {formatDistanceToNow(new Date(n.created_at), { addSuffix: true })}
-                              </p>
-                            </div>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => dismiss(n.id)}
-                            aria-label={t('notificationsPage.dismiss')}
-                            className="absolute top-2.5 right-2.5 p-1.5 rounded-md text-muted-foreground/60 hover:text-foreground hover:bg-foreground/5 transition-colors"
-                          >
-                            <X className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
+                              <span className="text-xs text-muted-foreground">{shortTime(n.created_at)}</span>
+                            </span>
+                          </span>
+                          {unread && <span className="absolute right-4 top-5 h-2 w-2 rounded-full bg-forest" aria-hidden="true" />}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => dismiss(n.id)}
+                          aria-label={t('notificationsPage.dismiss')}
+                          className="absolute bottom-3 right-2.5 hidden rounded-md p-1.5 text-muted-foreground opacity-0 transition-opacity hover:bg-foreground/5 hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100 md:block"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
                       </motion.li>
                     );
                   })}
@@ -225,6 +268,9 @@ export default function Notifications() {
           );
         })}
 
+        {hasAny && (
+          <p className="mt-2 text-center text-xs text-muted-foreground md:hidden">{t('notificationsPage.swipeHint', 'Swipe left to clear one')}</p>
+        )}
       </main>
     </div>
   );
