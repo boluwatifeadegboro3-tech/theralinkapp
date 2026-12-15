@@ -31,4 +31,14 @@ describe("TherapistProfileView accessibility", () => {
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
+
+  it("has no axe violations with the header, strength bar and grouped rows showing (with billing row)", async () => {
+    const { container } = render(<TherapistProfileView onNavigate={vi.fn()} />);
+    await waitFor(() => expect(screen.getByRole("progressbar")).toBeInTheDocument());
+    expect(screen.getByText("What clients see")).toBeInTheDocument();
+    expect(screen.getByText("Billing and plan")).toBeInTheDocument();
+
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+  });
 });

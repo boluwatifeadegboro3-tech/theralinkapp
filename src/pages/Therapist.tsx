@@ -1042,21 +1042,6 @@ export default function Therapist() {
       case 'profile':
         return (
           <div>
-            <PageContainer size="console" className="pt-4 space-y-3">
-              <button
-                type="button"
-                onClick={() => goToView('admin')}
-                className="w-full flex items-center justify-between gap-3 rounded-xl border border-border bg-card hover:bg-accent transition-colors px-4 py-3 text-left"
-              >
-                <div>
-                  <div className="text-sm font-semibold text-foreground">{t('console.billingBanner.title')}</div>
-                  <div className="text-xs text-muted-foreground mt-0.5">
-                    {t('console.billingBanner.description')}
-                  </div>
-                </div>
-                <span className="text-xs text-primary font-medium shrink-0">{t('console.billingBanner.cta')}</span>
-              </button>
-            </PageContainer>
             <TherapistProfileView activeClients={activeClients} onNavigate={goToView} initialSection={searchParams.get('section') ?? undefined} />
           </div>
         );
