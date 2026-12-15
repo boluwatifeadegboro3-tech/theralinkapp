@@ -51,7 +51,7 @@ const DAILY: Record<string, PlanStep[]> = {
   ],
   stress: [
     { when: 'Morning', title: 'Two-minute check-in', why: 'Shows your stress level against your starting point.', minutes: 2, to: '/check-in' },
-    { when: 'Midday', title: 'Breathing reset', why: 'Lowers tension before it builds up.', minutes: 3, to: '/emergency-calm' },
+    { when: 'Midday', title: 'Clear one thing', why: 'Finishing one small task lowers pressure more than pushing through everything.', minutes: 10, to: '/moments/overwhelmed' },
     { when: 'Evening', title: 'Write down what is on your mind', why: 'Gets loose ends out of your head.', minutes: 5, to: '/journal/new' },
   ],
   energy: [

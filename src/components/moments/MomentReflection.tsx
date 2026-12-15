@@ -112,7 +112,6 @@ export const ACTION_POOLS: Record<string, NextAction[]> = {
   grief: [
     { key: 'sitWithPhoto' },
     { key: 'stepOutside' },
-    { key: 'breatheWave', to: '/emergency-calm?start=breathing' },
     { key: 'writeToThem', to: '/journal/new?prompt=Unsent%20letter' },
     { key: 'callSomeone' },
     { key: 'talkToThera', to: '/thera?from=moment_grief' },
@@ -133,7 +132,6 @@ export const ACTION_POOLS: Record<string, NextAction[]> = {
   ],
   anxious: [
     { key: 'askNowOrLater', to: '/tools?tool=worry-tree' },
-    { key: 'fourBreaths' },
     { key: 'writeWorry', to: '/journal/new' },
     { key: 'stepOutside' },
     { key: 'tryGrounding', to: '/moments/ground' },
