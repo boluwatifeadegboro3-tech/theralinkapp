@@ -1,14 +1,12 @@
 import { BrandLoader } from '@/components/BrandLoader';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Shield, MoonStar } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Card, CardContent } from '@/components/ui/card';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -35,7 +33,8 @@ const DEFAULT_QUIET_HOURS: QuietHours = {
 
 // Reusable card used inside TherapistSettingsView so therapists can update
 // their boundaries after signup.
-export function BoundariesCard() {
+/** `messagingToggle` renders first, in the same card as quiet hours. */
+export function BoundariesCard({ messagingToggle }: { messagingToggle?: ReactNode } = {}) {
   const { t } = useTranslation('therapist');
   const BETWEEN_SESSION_OPTIONS = useMemo(() => resolveBetweenSessionOptions(t), [t]);
   const REVIEW_CADENCE_OPTIONS = useMemo(() => resolveReviewCadenceOptions(t), [t]);
@@ -113,136 +112,120 @@ export function BoundariesCard() {
     }
   };
 
+  const kicker = 'px-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-muted-foreground';
+  const card = 'overflow-hidden rounded-[20px] border border-card-border bg-card';
+  const SHORT_MODEL: Record<string, { label: string; description: string }> = {
+    pre_session_only: { label: t('boundariesCard.short.reflectionOnly', 'Reflection only'), description: t('boundariesCard.short.reflectionOnlyDesc', 'I review only what comes up in our sessions.') },
+    reviews_summaries: { label: t('boundariesCard.short.reviewsSummaries', 'Summaries before appointments'), description: t('boundariesCard.short.reviewsSummariesDesc', 'I read the brief before each session, not every entry.') },
+    occasional: { label: t('boundariesCard.short.occasional', 'Occasional checks'), description: t('boundariesCard.short.occasionalDesc', 'I may look at shared entries between sessions.') },
+    per_client: { label: t('boundariesCard.short.perClient', 'Decide per client'), description: t('boundariesCard.short.perClientDesc', 'I agree this with each client.') },
+  };
+  const SHORT_CADENCE: Record<string, string> = {
+    before_appointments: t('boundariesCard.short.beforeAppointments', 'Before appointments'),
+    weekly: t('boundariesCard.short.weekly', 'Weekly'),
+    on_demand: t('boundariesCard.short.onDemand', 'When I choose'),
+    never: t('boundariesCard.short.never', 'Never'),
+  };
+  const modelLine = BETWEEN_SESSION_OPTIONS.find((o) => o.value === model)?.description;
+  const cadenceLine = REVIEW_CADENCE_OPTIONS.find((o) => o.value === cadence)?.clientCopy;
+
   if (loading) {
     return (
-      <Card>
-        <CardContent className="p-5 flex items-center justify-center">
-          <BrandLoader className="h-4 w-4 animate-spin text-muted-foreground" />
-        </CardContent>
-      </Card>
+      <div className="flex items-center justify-center rounded-[20px] border border-card-border bg-card p-6">
+        <BrandLoader className="h-4 w-4" />
+      </div>
     );
   }
 
   return (
-    <Card>
-    <CardContent className="p-5 space-y-5">
-      <div>
-        <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-          <Shield className="h-4 w-4 text-primary" /> {t('boundariesCard.heading')}
-        </h3>
-        <p className="text-xs text-muted-foreground mt-1">
-          {t('boundariesCard.description')}
-        </p>
-      </div>
-
-      <div className="space-y-2">
-        <Label className="text-sm">{t('boundariesCard.modelQuestion')}</Label>
-        <RadioGroup value={model} onValueChange={(v) => setModel(v as BetweenSessionModel)}>
-          {BETWEEN_SESSION_OPTIONS.map((opt) => (
-            <label
-              key={opt.value}
-              className="flex items-start gap-3 rounded-md border border-border p-3 cursor-pointer hover:bg-muted/40"
-            >
-              <RadioGroupItem value={opt.value} className="mt-0.5" />
-              <div>
-                <p className="text-sm font-medium text-foreground">{opt.label}</p>
-                <p className="text-xs text-muted-foreground mt-0.5">{opt.description}</p>
-              </div>
-            </label>
-          ))}
-        </RadioGroup>
-      </div>
-
-      <div className="space-y-2">
-        <Label className="text-sm">{t('boundariesCard.cadenceQuestion')}</Label>
-        <RadioGroup value={cadence} onValueChange={(v) => setCadence(v as ReviewCadence)}>
-          {REVIEW_CADENCE_OPTIONS.map((opt) => (
-            <label
-              key={opt.value}
-              className="flex items-start gap-3 rounded-md border border-border p-3 cursor-pointer hover:bg-muted/40"
-            >
-              <RadioGroupItem value={opt.value} className="mt-0.5" />
-              <div>
-                <p className="text-sm font-medium text-foreground">{opt.label}</p>
-                <p className="text-xs text-muted-foreground mt-0.5">{opt.clientCopy}</p>
-              </div>
-            </label>
-          ))}
-        </RadioGroup>
-      </div>
-
-      <div className="space-y-1.5">
-        <Label htmlFor="boundaries_note" className="text-sm">
-          {t('boundariesCard.noteLabel')}
-        </Label>
-        <Textarea
-          id="boundaries_note"
-          value={note}
-          onChange={(e) => setNote(e.target.value)}
-          placeholder={t('boundariesCard.notePlaceholder')}
-          rows={3}
-          maxLength={500}
-        />
-        <p className="text-[11px] text-muted-foreground">{note.length}/500</p>
-      </div>
-
-      <div className="space-y-3 rounded-xl border border-border p-3">
-        <div className="flex items-center justify-between gap-4">
-          <div>
-            <Label htmlFor="quiet_hours_enabled" className="text-sm flex items-center gap-1.5">
-              <MoonStar className="h-3.5 w-3.5 text-primary" /> {t('boundariesCard.quietHours.heading')}
-            </Label>
-            <p className="text-xs text-muted-foreground mt-0.5">
-              {t('boundariesCard.quietHours.description')}
-            </p>
+    <div className="space-y-6">
+      {/* Messages from clients: on/off and quiet hours together */}
+      <section className="space-y-2" aria-labelledby="mb-messages">
+        <h3 id="mb-messages" className={kicker}>{t('boundariesCard.sections.messages', 'Messages from clients')}</h3>
+        <div className={card}>
+          {messagingToggle}
+          <div className={`flex items-center justify-between gap-4 px-4 py-3.5 ${messagingToggle ? 'border-t border-border' : ''}`}>
+            <div>
+              <Label htmlFor="quiet_hours_enabled" className="text-[15px] font-semibold">{t('boundariesCard.quietHours.heading')}</Label>
+              <p className="mt-0.5 text-[12.5px] text-muted-foreground">{t('boundariesCard.quietHours.description')}</p>
+            </div>
+            <Switch
+              id="quiet_hours_enabled"
+              checked={quietHours.enabled}
+              onCheckedChange={(checked) => setQuietHours((prev) => ({ ...prev, enabled: checked }))}
+            />
           </div>
-          <Switch
-            id="quiet_hours_enabled"
-            checked={quietHours.enabled}
-            onCheckedChange={(checked) => setQuietHours((prev) => ({ ...prev, enabled: checked }))}
-          />
+          {quietHours.enabled && (
+            <div className="grid grid-cols-2 gap-2 px-4 pb-4">
+              <div className="space-y-1">
+                <Label htmlFor="quiet_hours_start" className="text-[11px] text-muted-foreground">{t('boundariesCard.quietHours.from')}</Label>
+                <Input id="quiet_hours_start" type="time" className="h-11 rounded-[14px]" value={quietHours.start_time} onChange={(e) => setQuietHours((prev) => ({ ...prev, start_time: e.target.value }))} />
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor="quiet_hours_end" className="text-[11px] text-muted-foreground">{t('boundariesCard.quietHours.to')}</Label>
+                <Input id="quiet_hours_end" type="time" className="h-11 rounded-[14px]" value={quietHours.end_time} onChange={(e) => setQuietHours((prev) => ({ ...prev, end_time: e.target.value }))} />
+              </div>
+              <p className="col-span-2 text-[11.5px] text-muted-foreground">{t('boundariesCard.quietHours.timezoneNote', { timezone: quietHours.timezone })}</p>
+            </div>
+          )}
         </div>
-        {quietHours.enabled && (
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1">
-              <Label htmlFor="quiet_hours_start" className="text-xs text-muted-foreground">
-                {t('boundariesCard.quietHours.from')}
-              </Label>
-              <Input
-                id="quiet_hours_start"
-                type="time"
-                value={quietHours.start_time}
-                onChange={(e) => setQuietHours((prev) => ({ ...prev, start_time: e.target.value }))}
-              />
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="quiet_hours_end" className="text-xs text-muted-foreground">
-                {t('boundariesCard.quietHours.to')}
-              </Label>
-              <Input
-                id="quiet_hours_end"
-                type="time"
-                value={quietHours.end_time}
-                onChange={(e) => setQuietHours((prev) => ({ ...prev, end_time: e.target.value }))}
-              />
-            </div>
-            <p className="col-span-2 text-[11px] text-muted-foreground">
-              {t('boundariesCard.quietHours.timezoneNote', { timezone: quietHours.timezone })}
-            </p>
-          </div>
-        )}
-      </div>
+      </section>
 
-      <Button size="sm" onClick={handleSave} disabled={saving}>
-        {saving ? (
-          <>
-            <BrandLoader className="h-3 w-3 mr-2 animate-spin" /> {t('boundariesCard.saving')}
-          </>
-        ) : (
-          t('boundariesCard.saveBoundaries')
-        )}
+      {/* How you work between sessions */}
+      <section className="space-y-2" aria-labelledby="mb-model">
+        <h3 id="mb-model" className={kicker}>{t('boundariesCard.sections.model', 'How you work between sessions')}</h3>
+        <RadioGroup value={model} onValueChange={(v) => setModel(v as BetweenSessionModel)} aria-labelledby="mb-model" className={`${card} gap-0`}>
+          {BETWEEN_SESSION_OPTIONS.map((opt, i) => (
+            <label key={opt.value} className={`flex cursor-pointer items-start gap-3 px-4 py-3 hover:bg-muted/40 ${i > 0 ? 'border-t border-border' : ''}`}>
+              <RadioGroupItem value={opt.value} className="mt-0.5" aria-label={SHORT_MODEL[opt.value]?.label ?? opt.label} />
+              <span>
+                <span className="block text-[14.5px] font-medium text-foreground">{SHORT_MODEL[opt.value]?.label ?? opt.label}</span>
+                <span className="mt-0.5 block text-[12.5px] text-muted-foreground">{SHORT_MODEL[opt.value]?.description ?? opt.description}</span>
+              </span>
+            </label>
+          ))}
+        </RadioGroup>
+      </section>
+
+      {/* How often you review, and an optional note */}
+      <section className="space-y-2" aria-labelledby="mb-cadence">
+        <h3 id="mb-cadence" className={kicker}>{t('boundariesCard.sections.cadence', 'How often you review')}</h3>
+        <div className={`${card} p-4`}>
+          <div role="radiogroup" aria-labelledby="mb-cadence" className="flex flex-wrap gap-1.5">
+            {REVIEW_CADENCE_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                role="radio"
+                aria-checked={cadence === opt.value}
+                onClick={() => setCadence(opt.value)}
+                className={`rounded-full px-3 py-2 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${cadence === opt.value ? 'bg-forest text-forest-foreground' : 'bg-muted text-foreground/80 hover:bg-muted/70'}`}
+              >
+                {SHORT_CADENCE[opt.value] ?? opt.label}
+              </button>
+            ))}
+          </div>
+          <Label htmlFor="boundaries_note" className="mt-4 block text-[12.5px] text-muted-foreground">{t('boundariesCard.noteLabel')}</Label>
+          <Textarea id="boundaries_note" value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('boundariesCard.notePlaceholder')} rows={2} maxLength={500} className="mt-1 rounded-[14px] text-[14px]" />
+          <p className="mt-1 text-right text-[11px] text-muted-foreground">{note.length}/500</p>
+        </div>
+      </section>
+
+      {/* What clients are told, from the choices above */}
+      <section className="space-y-2" aria-labelledby="mb-preview">
+        <h3 id="mb-preview" className={kicker}>{t('boundariesCard.sections.preview', 'What your clients see')}</h3>
+        <div className="rounded-[20px] bg-forest p-4 text-forest-foreground" aria-live="polite">
+          <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] opacity-75">{t('boundariesCard.previewKicker', 'On your profile and in chat')}</p>
+          <p className="mt-2 text-[14.5px] leading-relaxed">
+            {[modelLine, cadenceLine, quietHours.enabled ? t('boundariesCard.previewQuiet', 'Messages are paused {{from}} to {{to}}.', { from: quietHours.start_time, to: quietHours.end_time }) : null, t('boundariesCard.previewHelp', 'In an emergency, use Get help now.')].filter(Boolean).join(' ')}
+          </p>
+          {note.trim() && <p className="mt-2 text-[13.5px] italic opacity-90">"{note.trim()}"</p>}
+        </div>
+      </section>
+
+      <Button onClick={handleSave} disabled={saving} className="h-[48px] w-full rounded-full text-[15px] font-semibold">
+        {saving ? <><BrandLoader className="mr-2 h-3 w-3" /> {t('boundariesCard.saving')}</> : t('boundariesCard.saveChanges', 'Save changes')}
       </Button>
-    </CardContent>
-    </Card>
+    </div>
   );
 }

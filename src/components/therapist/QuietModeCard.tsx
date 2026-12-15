@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ShieldCheck, Plus, Trash2 } from 'lucide-react';
+import { Plus, Trash2 } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
@@ -101,76 +101,32 @@ export function QuietModeCard() {
     );
   }
 
-  return (
-    <Card>
-    <CardContent className="p-5 space-y-5">
+  const row = 'flex items-center justify-between gap-4 border-t border-border px-4 py-3.5 first:border-t-0';
+  const sw = (id: string, label: string, desc: string, checked: boolean, onChange: () => void) => (
+    <div className={row}>
       <div>
-        <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 text-primary" /> {t('quietModeCard.title')}
-          {saving && <span className="text-[11px] text-muted-foreground font-normal">{t('quietModeCard.saving')}</span>}
-        </h3>
-        <p className="text-xs text-muted-foreground mt-1">
-          {t('quietModeCard.description')}
-        </p>
+        <Label htmlFor={id} className="text-[15px] font-semibold">{label}</Label>
+        <p className="mt-0.5 text-[12.5px] text-muted-foreground">{desc}</p>
       </div>
+      <Switch id={id} checked={checked} onCheckedChange={onChange} />
+    </div>
+  );
 
-      <div className="flex items-center justify-between">
-        <div className="pr-4">
-          <Label htmlFor="quiet-suppress-all" className="text-sm">{t('quietModeCard.suppressLabel')}</Label>
-          <p className="text-xs text-muted-foreground">{t('quietModeCard.suppressDesc')}</p>
-        </div>
-        <Switch
-          id="quiet-suppress-all"
-          checked={config.suppress_all_notifications}
-          onCheckedChange={() => toggle('suppress_all_notifications')}
-        />
-      </div>
+  return (
+    <div className="overflow-hidden rounded-[20px] border border-card-border bg-card">
+      {sw('quiet-suppress-all', t('quietModeCard.suppressShort', 'Pause all notifications'), t('quietModeCard.suppressDescShort', 'No push or email. Signals show when you open Theralink.'), config.suppress_all_notifications, () => toggle('suppress_all_notifications'))}
+      {sw('quiet-prep-only', t('quietModeCard.prepOnlyShort', 'Only before sessions'), t('quietModeCard.prepOnlyDescShort', 'Check-ins show only in the 15 minutes before a session.'), config.session_prep_only, () => toggle('session_prep_only'))}
+      {sw('quiet-risk-override', t('quietModeCard.safetyShort', 'Safety flags always reach me'), t('quietModeCard.safetyDescShort', 'Recommended.'), config.risk_flag_override, () => toggle('risk_flag_override'))}
 
-      <div className="flex items-center justify-between">
-        <div className="pr-4">
-          <Label htmlFor="quiet-prep-only" className="text-sm">{t('quietModeCard.prepOnlyLabel')}</Label>
-          <p className="text-xs text-muted-foreground">{t('quietModeCard.prepOnlyDesc')}</p>
-        </div>
-        <Switch
-          id="quiet-prep-only"
-          checked={config.session_prep_only}
-          onCheckedChange={() => toggle('session_prep_only')}
-        />
-      </div>
-
-      <div className="flex items-center justify-between">
-        <div className="pr-4">
-          <Label htmlFor="quiet-risk-override" className="text-sm">{t('quietModeCard.safetyLabel')}</Label>
-          <p className="text-xs text-muted-foreground">{t('quietModeCard.safetyDesc')}</p>
-        </div>
-        <Switch
-          id="quiet-risk-override"
-          checked={config.risk_flag_override}
-          onCheckedChange={() => toggle('risk_flag_override')}
-        />
-      </div>
-
-      <div className="space-y-3 pt-2 border-t border-border">
-        <div className="flex items-center justify-between">
-          <div>
-            <Label className="text-sm">{t('quietModeCard.windowsLabel')}</Label>
-            <p className="text-xs text-muted-foreground">{t('quietModeCard.windowsDesc')}</p>
-          </div>
-          <Button size="sm" variant="outline" onClick={addWindow}>
-            <Plus className="h-3.5 w-3.5 mr-1" /> {t('quietModeCard.add')}
-          </Button>
-        </div>
-
-        {config.availability_windows.length === 0 ? (
-          <p className="text-[11px] text-muted-foreground italic">
-            {t('quietModeCard.noWindows')}
-          </p>
-        ) : (
-          <div className="space-y-2">
+      <div className="border-t border-border px-4 py-3.5">
+        <p className="text-[15px] font-semibold text-foreground">{t('quietModeCard.windowsLabel')}</p>
+        <p className="mt-0.5 text-[12.5px] text-muted-foreground">{t('quietModeCard.windowsDesc')}</p>
+        {config.availability_windows.length > 0 && (
+          <div className="mt-3 space-y-2">
             {config.availability_windows.map((w, i) => (
-              <div key={i} className="flex items-center gap-2">
+              <div key={i} className="flex flex-wrap items-center gap-2">
                 <Select value={String(w.day)} onValueChange={(v) => updateWindow(i, { day: Number(v) })}>
-                  <SelectTrigger className="w-[100px] h-9" aria-label={t('quietModeCard.dayOfWeekAria')}>
+                  <SelectTrigger className="h-10 w-[92px] rounded-[12px]" aria-label={t('quietModeCard.dayOfWeekAria')}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -179,22 +135,10 @@ export function QuietModeCard() {
                     ))}
                   </SelectContent>
                 </Select>
-                <Input
-                  type="time"
-                  value={w.start}
-                  onChange={(e) => updateWindow(i, { start: e.target.value })}
-                  aria-label={t('quietModeCard.startTimeAria')}
-                  className="w-[120px] h-9"
-                />
+                <Input type="time" value={w.start} onChange={(e) => updateWindow(i, { start: e.target.value })} aria-label={t('quietModeCard.startTimeAria')} className="h-10 w-[104px] rounded-[12px]" />
                 <span className="text-xs text-muted-foreground">{t('quietModeCard.to')}</span>
-                <Input
-                  type="time"
-                  value={w.end}
-                  onChange={(e) => updateWindow(i, { end: e.target.value })}
-                  aria-label={t('quietModeCard.endTimeAria')}
-                  className="w-[120px] h-9"
-                />
-                <Button size="sm" variant="ghost" onClick={() => removeWindow(i)} aria-label={t('quietModeCard.removeWindow')}>
+                <Input type="time" value={w.end} onChange={(e) => updateWindow(i, { end: e.target.value })} aria-label={t('quietModeCard.endTimeAria')} className="h-10 w-[104px] rounded-[12px]" />
+                <Button size="sm" variant="ghost" className="h-10 w-10 p-0" onClick={() => removeWindow(i)} aria-label={t('quietModeCard.removeWindow')}>
                   <Trash2 className="h-3.5 w-3.5" />
                 </Button>
               </div>
@@ -202,7 +146,12 @@ export function QuietModeCard() {
           </div>
         )}
       </div>
-    </CardContent>
-    </Card>
+      <button type="button" onClick={addWindow} className="flex w-full items-center gap-1.5 border-t border-border px-4 py-3 text-left text-[14px] font-semibold text-forest hover:bg-muted/40">
+        <Plus className="h-4 w-4" aria-hidden="true" /> {t('quietModeCard.addWindow', 'Add availability window')}
+      </button>
+      <p className="border-t border-border px-4 py-2.5 text-[11.5px] text-muted-foreground" aria-live="polite">
+        {saving ? t('quietModeCard.saving') : t('quietModeCard.savesInstantly', 'These save straight away.')}
+      </p>
+    </div>
   );
 }
