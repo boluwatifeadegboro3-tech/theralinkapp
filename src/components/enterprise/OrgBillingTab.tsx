@@ -24,11 +24,12 @@ interface OrgBillingTabProps {
   organizationId: string;
 }
 
-// Pricing tiers for reference
+// Monthly price per standard tier. Must match the Stripe prices in
+// supabase/functions/create-enterprise-checkout and the setup page.
 const SEAT_PRICING: Record<number, number> = {
-  10: 79,
-  25: 179,
-  50: 329,
+  10: 99,
+  25: 199,
+  50: 349,
   100: 599,
   250: 1299,
 };
