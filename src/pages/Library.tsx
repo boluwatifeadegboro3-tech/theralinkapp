@@ -421,9 +421,9 @@ export default function Library() {
             <img src={momentImageForPath('/moments/starting-again')} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transform-none" />
           </div>
           <div className="p-5">
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">7 days · Start here</p>
-            <p className="font-display text-[22px] leading-tight text-foreground">{t('libraryPage.firstWeekTitle', { defaultValue: 'Your first week' })}</p>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">{t('libraryPage.firstWeekDescription', { defaultValue: 'One short step a day for seven days.' })}</p>
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">{t('libraryPage.firstWeekKicker', { defaultValue: '7 days · Optional' })}</p>
+            <p className="font-display text-[22px] leading-tight text-foreground">{t('libraryPage.weekCourseTitle', { defaultValue: 'A week to get unstuck' })}</p>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">{t('libraryPage.weekCourseDescription', { defaultValue: 'One question and one practical step a day, for seven days. Go at your own pace.' })}</p>
             <p className="mt-3 text-sm font-medium text-primary">See the course</p>
           </div>
         </Link>

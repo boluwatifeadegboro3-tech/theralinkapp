@@ -32,7 +32,6 @@ import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
-import { FirstWeekCard } from '@/components/dashboard/FirstWeekCard';
 import { SavedWorkCard } from '@/components/dashboard/SavedWorkCard';
 
 import TheraPulseCard from '@/components/dashboard/TheraPulseCard';
@@ -300,9 +299,6 @@ export default function Dashboard() {
                   </FadeInSection>
                   <PageErrorBoundary>
                     <YesterdayStepCheck />
-                  </PageErrorBoundary>
-                  <PageErrorBoundary>
-                    <FirstWeekCard />
                   </PageErrorBoundary>
                   <PageErrorBoundary>
                     <SavedWorkCard />

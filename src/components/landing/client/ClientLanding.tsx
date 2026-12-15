@@ -49,7 +49,7 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
   const steps = [
     { title: t('clientLanding.hw1Title', 'Tell it what is going on'), body: t('clientLanding.hw1Body', 'Choose what you are dealing with, from a breakup to burnout, or write it in your own words. Everything after this is built around it.') },
     { title: t('clientLanding.hw2Title', 'Get help the moment it hits'), body: t('clientLanding.hw2Body', 'Panic, spiralling thoughts, anger, heartbreak, a night you cannot sleep. Open a two-minute Moment and follow the steps.') },
-    { title: t('clientLanding.hw3Title', 'Do one practical thing a day'), body: t('clientLanding.hw3Body', 'Your first week asks one question about your situation each day and gives you one thing to do about it. About five minutes.') },
+    { title: t('clientLanding.hw3Title', 'Do one practical thing a day'), body: t('clientLanding.hw3Body', 'Today\'s focus gives you one practical step for what you are dealing with. About five minutes.') },
     { title: t('clientLanding.hw4Title', 'Talk it through with Thera'), body: t('clientLanding.hw4Body', 'Thera is the AI companion that knows what you chose. It helps you work out what to say, what to do next and which exercise fits.') },
     { title: t('clientLanding.hw5Title', 'See what is actually helping'), body: t('clientLanding.hw5Body', 'A 30-second check-in. Over the weeks you see what lifts you and what sets things off, in your own words.') },
     { title: t('clientLanding.hw6Title', 'Bring your therapist in'), body: t('clientLanding.hw6Body', 'If you have one, invite them. They see what you choose to share, send you practices and start each session where you really are.') },
