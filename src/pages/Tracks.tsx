@@ -15,7 +15,6 @@ import {
   TrackCompletionScreen,
   
   MilestoneModal,
-  TracksHeader,
   TrackDetailView,
   ModuleView,
 } from '@/components/tracks';
@@ -28,6 +27,7 @@ import { useTheraMoment } from '@/components/feedback/TheraMoment';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { createProgrammePositionSaver, programmeLessonIndex } from '@/lib/programmePosition';
+import { ProgrammeList } from '@/components/tracks/ProgrammeList';
 
 // Get the start of the current week (Monday)
 const getWeekStart = () => {
@@ -672,61 +672,16 @@ export default function Tracks() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <DesktopShell className="flex flex-col flex-1">
-      <TracksHeader />
-
-      <main className="flex-1 container mx-auto px-4 py-8 pb-36 md:pb-8">
-        <div className="max-w-3xl mx-auto">
-          <div className="mb-8">
-            <h1 className="font-display text-3xl font-light tracking-tight text-foreground">My programme</h1>
-          </div>
-
-          {started.length > 0 ? (
-            <section aria-labelledby="my-programmes-heading">
-              <h2 id="my-programmes-heading" className="sr-only">Programmes you've started</h2>
-              <ul className="space-y-3">
-                {started.map((row) => {
-                  const track = tracks.find((t) => t.id === row.track_id);
-                  if (!track) return null;
-                  const pct = getTrackProgress(track.id);
-                  const lastModule = modules.find((m) => m.id === row.last_module_id);
-                  return (
-                    <li key={row.track_id}>
-                      <button
-                        type="button"
-                        onClick={() => resumeTrack(row)}
-                        className="w-full rounded-2xl border border-card-border/70 bg-card p-5 text-left transition-colors hover:border-primary/40"
-                      >
-                        <div className="flex items-baseline justify-between gap-3">
-                          <p className="font-display text-xl text-foreground">{track.name}</p>
-                          <span className="shrink-0 text-sm text-muted-foreground">{pct === 100 ? 'Finished' : `${pct}%`}</span>
-                        </div>
-                        <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-muted" aria-hidden>
-                          <div className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} />
-                        </div>
-                        <p className="mt-3 text-sm text-muted-foreground">
-                          {lastModule ? `Continue: ${lastModule.title}, page ${row.last_lesson_index + 1}` : 'Continue where you left off'}
-                        </p>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-              <Button variant="outline" className="mt-6" onClick={() => navigate('/library?section=programmes')}>
-                Browse more programmes
-              </Button>
-            </section>
-          ) : (
-          <section className="rounded-3xl border border-card-border/70 bg-card p-6 sm:p-8">
-            <h2 className="font-display text-2xl text-foreground">You haven't started a programme yet</h2>
-            <p className="mt-2 text-muted-foreground leading-relaxed">
-              A programme is a short course you follow lesson by lesson. Choose one in the Library and it will appear here, so you can pick up where you left off.
-            </p>
-            <Button className="mt-6" onClick={() => navigate('/library?section=programmes')}>
-              Browse programmes
-            </Button>
-          </section>
-          )}
-        </div>
+      <main className="flex-1 pb-36 md:pb-10">
+        <ProgrammeList
+          tracks={tracks}
+          started={started}
+          getTrackModules={getTrackModules}
+          getTrackProgress={getTrackProgress}
+          onResume={(row) => resumeTrack(row as Started)}
+          onOpen={(id) => navigate(`/tracks?trackId=${id}`)}
+          onBrowse={() => navigate('/library?section=programmes')}
+        />
       </main>
       </DesktopShell>
 
