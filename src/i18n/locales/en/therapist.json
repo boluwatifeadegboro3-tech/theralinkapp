@@ -3229,5 +3229,26 @@
     "beforeConnecting": "Before connecting",
     "checkinNoWords": "Checked in without a note.",
     "feelingWords": "Feeling words"
+  },
+  "assignmentReview": {
+    "meta": "{{kind}} · Sent {{sent}}",
+    "due": "Due {{date}}",
+    "yourNote": "Your note to {{name}}",
+    "noNote": "You did not add a note.",
+    "readGuide": "Read the guide",
+    "openLink": "Open the link",
+    "whereTheyAre": "Where {{name}} is",
+    "notDoneYet": "You will see what {{name}} wrote here once they finish it.",
+    "types": {
+      "library_guide": "Library guide",
+      "track": "Programme",
+      "module": "Programme module",
+      "moment": "Moment",
+      "assessment": "Questionnaire",
+      "skill": "Skill",
+      "journal_prompt": "Writing prompt",
+      "external_link": "Link",
+      "custom": "Practice"
+    }
   }
 }

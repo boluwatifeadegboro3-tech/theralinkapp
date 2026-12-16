@@ -1,9 +1,10 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ClipboardList, CheckCircle2, Clock, AlertCircle, Eye } from 'lucide-react';
-import { assignmentRoute, externalAssignmentUrl, opensExternally } from '@/lib/assignmentRoutes';
 import { EmptyState } from '@/components/common/EmptyState';
 import type { Assignment } from './types';
 import { AssignmentOutcome } from './AssignmentOutcome';
+import { AssignmentReviewDialog } from './AssignmentReviewDialog';
 
 interface BetweenSessionActivityProps {
   assignments: Assignment[];
@@ -11,6 +12,7 @@ interface BetweenSessionActivityProps {
 
 export function BetweenSessionActivity({ assignments, compact = false }: BetweenSessionActivityProps & { compact?: boolean }) {
   const { t } = useTranslation('therapist');
+  const [reviewing, setReviewing] = useState<{ assignment: Assignment; statusLabel: string } | null>(null);
   const pending = assignments.filter(a => a.status === 'pending' || a.status === 'assigned');
   const completed = assignments.filter(a => a.status === 'completed');
   const overdue = assignments.filter(a => {
@@ -80,15 +82,14 @@ export function BetweenSessionActivity({ assignments, compact = false }: Between
                     </p>
                     {a.instructions && <p className="text-xs text-foreground/70 mt-1 line-clamp-3">{a.instructions}</p>}
                   </div>
-                  <a
-                    href={opensExternally(a) ? externalAssignmentUrl(a)! : `${assignmentRoute(a)}${assignmentRoute(a).includes('?') ? '&' : '?'}preview=therapist`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border px-2.5 py-1 text-[11px] font-medium text-foreground hover:border-primary/40"
+                  <button
+                    type="button"
+                    onClick={() => setReviewing({ assignment: a, statusLabel })}
+                    className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full border border-border px-3 py-1 text-[12px] font-medium text-foreground hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     aria-label={t('betweenSessionActivity.reviewAria', 'Review what you sent: {{title}}', { title: a.title })}
                   >
                     <Eye className="h-3.5 w-3.5" aria-hidden="true" /> {t('betweenSessionActivity.review', 'Review')}
-                  </a>
+                  </button>
                   <span className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[11.5px] font-semibold ${statusColor}`}>
                     {statusLabel}
                   </span>
@@ -100,6 +101,14 @@ export function BetweenSessionActivity({ assignments, compact = false }: Between
           </div>
         )}
       </div>
+      {reviewing && (
+        <AssignmentReviewDialog
+          assignment={reviewing.assignment}
+          statusLabel={reviewing.statusLabel}
+          open
+          onOpenChange={(o) => { if (!o) setReviewing(null); }}
+        />
+      )}
     </div>
   );
 }
