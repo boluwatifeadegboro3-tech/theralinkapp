@@ -1565,7 +1565,11 @@
     "defaultClientName": "Client",
     "noMessagesYet": "No messages yet",
     "backAria": "Back to conversations",
-    "selectConversation": "Select a conversation to view messages."
+    "selectConversation": "Select a conversation to view messages.",
+    "waitingOnYou": "Waiting on you · {{count}}",
+    "upToDate": "Up to date",
+    "waiting": "Waiting {{time}}",
+    "question": "Question · {{time}}"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -3192,5 +3196,15 @@
   },
   "matching": {
     "foldedHint": "Three quick questions to find a good fit."
+  },
+  "replyDraft": {
+    "title": "Suggested reply",
+    "kicker": "Suggested reply · edit before sending",
+    "loading": "Drafting a reply…",
+    "use": "Use this",
+    "shorter": "Shorter",
+    "shortening": "Shortening…",
+    "dismiss": "Dismiss",
+    "crisis": "{{name}}'s message may need your safety steps. No suggested reply for this one."
   }
 }
