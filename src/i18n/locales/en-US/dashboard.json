@@ -2682,7 +2682,10 @@
       "journal": "Journal",
       "ritual": "Evening ritual",
       "toolkit": "Saved",
-      "moments": "Moments"
+      "moments": "Moments",
+      "dailyPractice": "Daily practice",
+      "guides": "Guided reflections",
+      "saved": "Saved"
     },
     "gathering": "Gathering your check-ins…",
     "emptyState": "Your story starts with a single check-in. Take a moment when you're ready.",
@@ -2693,7 +2696,8 @@
     "savedFromToolkit": {
       "title": "Saved from Toolkit",
       "seeAll": "See all"
-    }
+    },
+    "subtitleV2": "Everything you’ve written, in one place."
   },
   "insightReflectionPage": {
     "defaultTitle": "A reflection",

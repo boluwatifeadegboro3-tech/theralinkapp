@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -21,7 +20,7 @@ import { ReflectionCard } from '@/components/history/ReflectionCard';
 import { MomentCard } from '@/components/history/MomentCard';
 import { GuideReflectionsSection } from '@/components/history/GuideReflectionsSection';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
-import HISTORY_HERO from '@/assets/moments/all-or-nothing.webp';
+import HISTORY_HERO from '@/assets/circle-hills.webp';
 import { historyEntryKind } from '@/lib/historyEntry';
 
 interface Row extends JournalEntryRow {
@@ -45,14 +44,14 @@ interface Row extends JournalEntryRow {
   free_text?: string | null;
 }
 
-type Filter = 'checkins' | 'guides' | 'journal' | 'ritual' | 'toolkit' | 'moments' | 'saved';
+type Filter = 'all' | 'checkins' | 'guides' | 'journal' | 'ritual' | 'toolkit' | 'moments' | 'saved';
 
 /** Which group of the history an entry belongs to. Reflections saved from a
  * Toolkit tool or a chosen Moment get their own "Toolkit" group instead of
  * being folded into the generic check-ins bucket; a Moment flow's own
  * check_ins row (THERALINK_MOMENTS_IMPLEMENTATION_PLAN.md) gets its own
  * "Moments" group rather than reading as an ordinary check-in. */
-function categoryFor(r: Row): Exclude<Filter, 'saved' | 'guides'> {
+function categoryFor(r: Row): Exclude<Filter, 'saved' | 'guides' | 'all'> {
   const kind = historyEntryKind(r);
   if (kind === 'moment') return 'moments';
   if (kind === 'journal') return 'journal';
@@ -113,9 +112,9 @@ export default function History() {
 
   const tabParam = searchParams.get('tab');
   const initialFilter: Filter =
-    tabParam === 'guides' || tabParam === 'journal' || tabParam === 'checkins' || tabParam === 'ritual' || tabParam === 'toolkit' || tabParam === 'moments' || tabParam === 'saved'
+    tabParam === 'all' || tabParam === 'guides' || tabParam === 'journal' || tabParam === 'checkins' || tabParam === 'ritual' || tabParam === 'toolkit' || tabParam === 'moments' || tabParam === 'saved'
       ? tabParam
-      : 'checkins';
+      : 'all';
 
   const [filter, setFilter] = useState<Filter>(initialFilter);
   const [rows, setRows] = useState<Row[]>([]);
@@ -193,7 +192,14 @@ export default function History() {
 
   // eslint-disable-next-line react-hooks/preserve-manual-memoization -- deps are complete and categoryFor is a pure, stable module-level function; no babel-plugin-react-compiler runs in this build, so there's no real compiled-output divergence
   const filtered = useMemo(
-    () => rows.filter((r) => categoryFor(r) === filter),
+    () => rows.filter((r) => {
+      if (filter === 'all') return true;
+      const c = categoryFor(r);
+      // Journal holds evening reflections too; Moments holds Toolkit reflections.
+      if (filter === 'journal') return c === 'journal' || c === 'ritual';
+      if (filter === 'moments') return c === 'moments' || c === 'toolkit';
+      return c === filter;
+    }),
     [rows, filter],
   );
 
@@ -203,14 +209,18 @@ export default function History() {
   // there may be further-back rows in the database that still match it.
   const hasMore = filtered.length > visibleCount || hasMoreInDb;
 
+  // Four main views fit on one line; the rest are quiet links underneath so
+  // nothing that used to have a tab becomes unreachable.
   const FILTERS: { id: Filter; label: string }[] = [
+    { id: 'all', label: t('historyPage.filters.all', 'All') },
     { id: 'checkins', label: t('historyPage.filters.checkins') },
     { id: 'moments', label: t('historyPage.filters.moments') },
     { id: 'journal', label: t('historyPage.filters.journal') },
-    { id: 'ritual', label: t('historyPage.filters.ritual') },
-    { id: 'toolkit', label: 'Toolkit' },
-    { id: 'guides', label: 'Guided reflections' },
-    { id: 'saved', label: 'Saved' },
+  ];
+  const MORE: { id: Filter; label: string }[] = [
+    { id: 'toolkit', label: t('historyPage.filters.dailyPractice', 'Daily practice') },
+    { id: 'guides', label: t('historyPage.filters.guides', 'Guided reflections') },
+    { id: 'saved', label: t('historyPage.filters.saved', 'Saved') },
   ];
 
   if (authLoading) {
@@ -220,30 +230,20 @@ export default function History() {
   return (
     <div className="min-h-screen bg-background text-foreground pb-28">
       <DesktopShell>
-        {/* Header */}
-        <header className="sticky top-0 z-20 bg-background px-5 pt-4 pb-3.5">
-          <div className="w-full max-w-3xl mx-auto flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => goBack()}
-              aria-label={t('historyPage.back')}
-              className="inline-flex p-0.5 text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <ArrowLeft size={18} />
-            </button>
-          </div>
-        </header>
-
-        <main className="w-full max-w-3xl mx-auto px-5">
-          <div className="mt-2 mb-7">
-            <PhotoHeader image={HISTORY_HERO} title={t('historyPage.eyebrow')} subtitle={t('historyPage.title')} />
+        <main className="w-full max-w-3xl mx-auto px-5 pt-4">
+          <div className="mb-5">
+            <PhotoHeader
+              image={HISTORY_HERO}
+              title={t('historyPage.eyebrow')}
+              subtitle={t('historyPage.subtitleV2', 'Everything you’ve written, in one place.')}
+              back={{ fallback: '/dashboard', label: t('historyPage.back'), onClick: () => goBack() }}
+            />
           </div>
 
-          {/* One compact filter control */}
           <div
             role="tablist"
             aria-label={t('historyPage.filterAria')}
-            className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="grid grid-cols-4 gap-1 rounded-full bg-muted p-1"
           >
             {FILTERS.map((f) => {
               const active = filter === f.id;
@@ -254,16 +254,29 @@ export default function History() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(f.id)}
-                  className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-[14px] transition-all duration-200 ${
-                    active
-                      ? 'border-forest bg-forest text-forest-foreground'
-                      : 'border-border bg-card text-foreground/80 hover:border-forest/40 hover:text-foreground'
+                  className={`min-w-0 truncate rounded-full px-2 py-2.5 text-[14px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    active ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   {f.label}
                 </button>
               );
             })}
+          </div>
+          <div className="mb-7 mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[13px]">
+            {MORE.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                aria-pressed={filter === f.id}
+                onClick={() => setFilter(f.id)}
+                className={`underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded ${
+                  filter === f.id ? 'font-semibold text-forest underline' : 'text-muted-foreground'
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
           </div>
 
           {filter === 'saved' && <SavedExercisesList />}
@@ -297,9 +310,9 @@ export default function History() {
               {grouped.map((group, gi) => (
                 <section key={group.key} className="mb-8">
                   <div className="flex items-center gap-3 mb-3.5">
-                    <span className="text-[10px] tracking-[0.22em] text-sage font-bold">
+                    <h2 className="m-0 font-sans text-[10px] tracking-[0.22em] text-sage font-bold">
                       {group.label}
-                    </span>
+                    </h2>
                     <span className="flex-1 h-px bg-sage/[0.18]" />
                   </div>
                   <ul className="flex flex-col gap-3 list-none p-0 m-0">
