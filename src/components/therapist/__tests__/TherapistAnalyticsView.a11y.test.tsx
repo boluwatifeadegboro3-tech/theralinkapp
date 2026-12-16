@@ -42,7 +42,7 @@ describe("TherapistAnalyticsView accessibility", () => {
         noShowRate={10}
       />,
     );
-    expect(screen.getByText(/mood trending up/i)).toBeInTheDocument();
+    expect(screen.queryByText(/mood/i)).not.toBeInTheDocument();
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();

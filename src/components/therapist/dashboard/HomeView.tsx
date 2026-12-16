@@ -312,8 +312,6 @@ export function HomeView({
             {todaySessions.map((s) => {
               const c = activeClients.find((cl) => cl.therapistClientId === s.therapist_client_id);
               const name = c?.profile.nickname || defaultClientName;
-              const mood = c?.lastCheckIn?.mood_int;
-              const stress = c?.lastCheckIn?.stress_int;
               const checkInsCount = c?.checkInCount14Days ?? 0;
               const minsUntil = differenceInMinutes(parseISO(s.scheduled_for), now);
               return (
@@ -333,18 +331,6 @@ export function HomeView({
                       )}
                     </div>
                   </div>
-                  {(mood !== undefined || stress !== undefined) && (
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
-                      {mood !== undefined && (
-                        <span className={`rounded-full px-2.5 py-1 text-[12px] ${mood <= 4 ? 'bg-secondary/15 text-secondary' : 'bg-muted text-muted-foreground'}`}>
-                          {t('homeView.moodPill', 'Mood {{n}}', { n: mood })}
-                        </span>
-                      )}
-                      {stress !== undefined && (
-                        <span className="rounded-full bg-muted px-2.5 py-1 text-[12px] text-muted-foreground">{t('homeView.stressPill', 'Stress {{n}}', { n: stress })}</span>
-                      )}
-                    </div>
-                  )}
                   <div className="mt-3 grid grid-cols-2 gap-2">
                     <button
                       type="button"

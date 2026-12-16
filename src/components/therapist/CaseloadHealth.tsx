@@ -15,16 +15,14 @@ export function CaseloadHealth({ clients, onDisengagedClick }: CaseloadHealthPro
   const { t } = useTranslation('therapist');
   const reduceMotion = useReducedMotion();
   const buckets = useMemo(() => {
-    let active = 0, improving = 0, atRisk = 0, disengaged = 0;
+    let active = 0, atRisk = 0, disengaged = 0;
     for (const c of clients) {
-      if (c.hasRiskFlag || c.moodTrend === 'down') atRisk++;
+      if (c.hasRiskFlag) atRisk++;
       else if (c.engagementLevel === 'low') disengaged++;
-      else if (c.moodTrend === 'up') improving++;
       else active++;
     }
     return [
       { key: 'active', label: t('caseloadHealth.active'), count: active, color: 'bg-primary', onClick: undefined as (() => void) | undefined },
-      { key: 'improving', label: t('caseloadHealth.improving'), count: improving, color: 'bg-green-500', onClick: undefined as (() => void) | undefined },
       { key: 'atRisk', label: t('caseloadHealth.atRisk'), count: atRisk, color: 'bg-destructive', onClick: undefined as (() => void) | undefined },
       {
         key: 'disengaged',

@@ -9,7 +9,6 @@ vi.mock("./ProposeSessionDialog", () => ({ ProposeSessionDialog: () => null }));
 vi.mock("../ProposeSessionDialog", () => ({ ProposeSessionDialog: () => null }));
 vi.mock("../SuggestResourceDialog", () => ({ SuggestResourceDialog: () => null }));
 vi.mock("../PerClientMessagingToggle", () => ({ PerClientMessagingToggle: () => <div data-testid="messaging-toggle" /> }));
-vi.mock("../ClientPatternDetection", () => ({ ClientPatternDetection: () => <div data-testid="pattern-detection" /> }));
 vi.mock("../SessionChargesCard", () => ({ SessionChargesCard: () => <div data-testid="charges-card" /> }));
 vi.mock("@/components/assessments", () => ({ AssessmentTrendChart: () => <div data-testid="assessment-chart" /> }));
 

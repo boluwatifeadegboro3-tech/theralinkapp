@@ -5,7 +5,7 @@ const now = new Date('2026-12-03T12:00:00Z');
 const day = (n: number) => new Date(now.getTime() - n * 86_400_000).toISOString();
 
 describe('therapist signals from shared data', () => {
-  it('spots a lower mood, hard days, high stress and a safety flag, most urgent first', () => {
+  it('raises a safety flag but never a mood or stress signal', () => {
     const checkIns = [
       { user_id: 'c', created_at: day(1), mood_int: 3, stress_int: 8 },
       { user_id: 'c', created_at: day(2), mood_int: 2, stress_int: 8 },
@@ -13,8 +13,7 @@ describe('therapist signals from shared data', () => {
       { user_id: 'c', created_at: day(10), mood_int: 6, stress_int: 4 },
     ];
     const s = buildClientSignals('c', checkIns, [], [{ user_id: 'c' }], now);
-    expect(s.map((x) => x.key)).toEqual(['risk', 'mood-down', 'hard-days', 'stress']);
-    expect(s[1].detail).toBe('Average 2.5 out of 10, down from 6.0 the week before.');
+    expect(s.map((x) => x.key)).toEqual(['risk']);
   });
 
   it('notices a client going quiet and homework progress', () => {

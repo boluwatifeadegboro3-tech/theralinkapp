@@ -14,7 +14,6 @@ import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
 import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
 import { ClientOverviewInsights } from './ClientOverviewInsights';
-import { ClientNudgeCard } from './ClientNudgeCard';
 import { SuggestResourceDialog } from './SuggestResourceDialog';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { SessionAgenda } from '@/components/session/SessionAgenda';
@@ -207,7 +206,6 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
           </CardHeader>
           <CardContent className="px-4 pb-4 space-y-2">
             {riskFlags.map(flag => {
-              const triggerCi = flag.checkin_id ? checkIns.find(ci => ci.id === flag.checkin_id) : null;
               return (
                 <div key={flag.id} className="rounded-lg border border-destructive/20 bg-card p-3 space-y-2">
                   <div className="flex items-start justify-between gap-2">
@@ -228,16 +226,6 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
                       Reviewed
                     </Button>
                   </div>
-                  {triggerCi && (
-                    <div className="flex gap-3 text-xs pt-1 border-t border-destructive/10">
-                      <span className={`font-medium ${triggerCi.mood_int <= 3 ? 'text-destructive' : 'text-foreground'}`}>
-                        Mood {triggerCi.mood_int}/10
-                      </span>
-                      <span className={`font-medium ${triggerCi.stress_int >= 8 ? 'text-destructive' : 'text-foreground'}`}>
-                        Stress {triggerCi.stress_int}/10
-                      </span>
-                    </div>
-                  )}
                 </div>
               );
             })}
@@ -278,7 +266,6 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
         </Card>
       )}
 
-      <ClientNudgeCard client={client} checkIns={checkIns} />
       {!isExternal && client.therapistClientId && <SessionAgenda key={client.therapistClientId} connectionId={client.therapistClientId} viewer="therapist" otherName={client.profile.nickname || undefined} />}
 
       {/* Exercise sharing must be reachable for every connected client, not

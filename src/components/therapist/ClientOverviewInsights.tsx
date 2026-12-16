@@ -167,41 +167,6 @@ export function ClientOverviewInsights({ clientId }: Props) {
           <p className="text-sm text-muted-foreground">{t('clientOverviewInsights.noData', { range })}</p>
         ) : (
           <>
-            {/* Sparklines */}
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-lg border bg-card p-3">
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-[11px] text-muted-foreground uppercase tracking-wide">{t('clientOverviewInsights.moodAvg')}</span>
-                  <div className="flex items-center gap-1 text-xs font-medium">
-                    {data.moodAvg?.toFixed(1) ?? '—'}
-                    {trendArrow(data.moodDelta)}
-                  </div>
-                </div>
-                <Sparkline values={data.moods} color="hsl(var(--primary))" />
-                <p className="text-[10px] text-muted-foreground mt-1">
-                  {data.moodDelta != null
-                    ? t('clientOverviewInsights.vsPrior', { delta: `${data.moodDelta > 0 ? '+' : ''}${data.moodDelta}` })
-                    : t('clientOverviewInsights.noPriorData')}
-                </p>
-              </div>
-              <div className="rounded-lg border bg-card p-3">
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-[11px] text-muted-foreground uppercase tracking-wide">{t('clientOverviewInsights.stressAvg')}</span>
-                  <div className="flex items-center gap-1 text-xs font-medium">
-                    {data.stressAvg?.toFixed(1) ?? '—'}
-                    {/* For stress, up = worse, so flip the arrow colour intent visually */}
-                    {trendArrow(data.stressDelta != null ? -data.stressDelta : null)}
-                  </div>
-                </div>
-                <Sparkline values={data.stress} color="hsl(var(--destructive))" />
-                <p className="text-[10px] text-muted-foreground mt-1">
-                  {data.stressDelta != null
-                    ? t('clientOverviewInsights.vsPrior', { delta: `${data.stressDelta > 0 ? '+' : ''}${data.stressDelta}` })
-                    : t('clientOverviewInsights.noPriorData')}
-                </p>
-              </div>
-            </div>
-
             {/* Themes */}
             {data.themes.length > 0 && (
               <div>

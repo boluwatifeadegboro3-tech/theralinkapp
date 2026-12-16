@@ -102,7 +102,7 @@ export function ClientsTab({
   useEffect(() => {
     if (initialMoodFilter) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing the active filter from a one-shot prop handed down from Therapist.tsx (CaseloadHealth's disengaged click), paired with the consumed-callback below; not computable during render
-      setMoodFilter(initialMoodFilter);
+      setMoodFilter(initialMoodFilter === 'up' || initialMoodFilter === 'down' || initialMoodFilter === 'stable' ? 'all' : initialMoodFilter);
       onInitialMoodFilterConsumed?.();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- one-shot consume on arrival, same pattern as workspaceInitialTab; must not re-fire on onInitialMoodFilterConsumed identity changes
@@ -160,8 +160,6 @@ export function ClientsTab({
   const moodFilters: { key: MoodFilter; label: string; icon?: React.ReactNode }[] = [
     { key: 'all', label: t('clients.filterAll') },
     { key: 'risk', label: t('clients.filterNeedsAttention', 'Needs attention') },
-    { key: 'up', label: t('clients.filterImproving', 'Improving') },
-    { key: 'down', label: t('clients.filterDropping', 'Dropping') },
     { key: 'low-engagement', label: t('clients.filterQuiet', 'Quiet') },
   ];
 

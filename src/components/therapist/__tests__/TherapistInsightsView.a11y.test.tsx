@@ -14,7 +14,7 @@ const rows: Record<string, unknown[]> = {
     { user_id: "u1", created_at: day(9), mood_int: 6, stress_int: 4 },
   ],
   therapist_assignments: [],
-  risk_flags: [],
+  risk_flags: [{ user_id: "u1" }],
 };
 // A chainable query stub: every filter returns itself, awaiting resolves the table's rows.
 function query(table: string) {
@@ -47,8 +47,8 @@ const clients: Client[] = [
 describe("TherapistInsightsView", () => {
   it("shows what's changing from shared data only, with no axe violations", async () => {
     const { container } = render(<TherapistInsightsView activeClients={clients} />);
-    await waitFor(() => expect(screen.getByText("Mood lower this week")).toBeInTheDocument());
-    expect(screen.getByText("2 hard days this week")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText("An unresolved safety flag")).toBeInTheDocument());
+    expect(screen.queryByText(/mood|stress|hard days/i)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Open client/ })).toHaveAttribute("href", "/therapist/client/u1");
     expect(tables.read).not.toContain("ai_insights");
     expect(await axe(container)).toHaveNoViolations();
