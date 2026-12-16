@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { PenLine } from 'lucide-react';
+import { ArrowRight, LifeBuoy, PenLine } from 'lucide-react';
+import { useMomentFinder } from '@/hooks/useMomentFinder';
 import { cn } from '@/lib/utils';
 
 export const CUSTOM_MOMENT_ROUTE = '/moments/custom';
@@ -37,11 +38,21 @@ export function MakeOwnMoment({ variant, className }: { variant: 'panel' | 'tile
     );
   }
 
+  return <MakeOwnPanel about={about} setAbout={setAbout} className={className} onSubmit={(text) => navigate(CUSTOM_MOMENT_ROUTE, { state: { about: text } })} />;
+}
+
+/**
+ * The panel also finds Moments that already fit while someone types, so
+ * nobody builds a new one for something Theralink already has.
+ */
+function MakeOwnPanel({ about, setAbout, className, onSubmit }: { about: string; setAbout: (v: string) => void; className?: string; onSubmit: (text: string) => void }) {
+  const { t } = useTranslation('moments');
+  const { matches, crisis } = useMomentFinder(about);
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const text = about.trim();
     if (!text) return;
-    navigate(CUSTOM_MOMENT_ROUTE, { state: { about: text } });
+    onSubmit(text);
   };
 
   return (
@@ -68,6 +79,32 @@ export function MakeOwnMoment({ variant, className }: { variant: 'panel' | 'tile
           {t('makeOwn.submit', 'Make my steps')}
         </button>
       </form>
+      {crisis ? (
+        <Link
+          to="/get-help"
+          className="mt-3 flex min-h-12 items-center gap-2 rounded-2xl bg-background px-4 text-[15px] font-semibold text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
+        >
+          <LifeBuoy className="h-4 w-4" aria-hidden="true" />
+          {t('makeOwn.finderHelp', 'If you might not be safe, get help now')}
+        </Link>
+      ) : matches.length > 0 && (
+        <div className="mt-4" aria-live="polite">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-forest-foreground/75">{t('makeOwn.finderTitle', 'Already a Moment for this')}</p>
+          <ul className="mt-2 flex flex-col gap-2">
+            {matches.map((m) => (
+              <li key={m.key}>
+                <Link
+                  to={`${m.to}?from=moment_finder`}
+                  className="flex min-h-12 items-center gap-3 rounded-2xl bg-background/95 px-4 text-[15px] font-semibold text-forest hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
+                >
+                  <span className="min-w-0 flex-1">{m.title}</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }

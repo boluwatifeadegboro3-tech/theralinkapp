@@ -22,6 +22,7 @@ import { canAdvanceAfterNarration, momentPracticeDuration } from '@/lib/momentPr
 import { variantFor } from '@/lib/momentVariants';
 import { useMomentVersions } from '@/hooks/useMomentVersions';
 import { matchOwnWords, orderStepsForChoice, OWN_SEPARATOR } from '@/lib/momentChoice';
+import { useOwnWordsMeaning } from '@/hooks/useOwnWordsMeaning';
 
 export interface GuidedStep {
   icon: ElementType;
@@ -108,12 +109,16 @@ export function GuidedStepsMoment({
   const [ownWords, setOwnWords] = useMomentState<Record<string, string>>('own', {});
   const choiceIndex = variedSteps.findIndex((s) => s.kind === 'choice' && s.field && (s.optionTags || s.optionKeywords || variedSteps.some((x) => x.forOption || x.onlyFor)));
   const choiceStep = choiceIndex >= 0 ? variedSteps[choiceIndex] : undefined;
+  const ownForChoice = choiceStep?.field ? ownWords[choiceStep.field] ?? '' : '';
+  const keywordWritten = useMemo(() => matchOwnWords(ownForChoice, choiceStep?.optionKeywords), [ownForChoice, choiceStep]);
+  // Written-in words with no keyword match are matched to the options by meaning.
+  const meaningWritten = useOwnWordsMeaning(momentId, ownForChoice, choiceStep?.options, keywordWritten.length === 0);
   const chosen = useMemo(() => {
     if (!choiceStep?.field) return [];
     const tapped = picked[choiceStep.field] ?? [];
-    const written = matchOwnWords(ownWords[choiceStep.field] ?? '', choiceStep.optionKeywords);
+    const written = keywordWritten.length ? keywordWritten : meaningWritten;
     return [...tapped, ...written.filter((i) => !tapped.includes(i))];
-  }, [choiceStep, picked, ownWords]);
+  }, [choiceStep, picked, keywordWritten, meaningWritten]);
   const steps = useMemo(
     () => orderStepsForChoice(variedSteps, choiceIndex, chosen, choiceStep?.optionTags),
     [variedSteps, choiceIndex, chosen, choiceStep],
