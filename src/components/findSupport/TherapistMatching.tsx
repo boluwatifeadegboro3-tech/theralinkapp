@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, ArrowRight, RefreshCw } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { matchTherapists, type MatchingPreferences } from '@/lib/therapistMatching';
@@ -12,9 +12,13 @@ const FALLBACK: Record<keyof MatchingPreferences, string[]> = {
   language: ['English'],
 };
 
-/** "Help me choose": three optional questions answered with tap tiles, then up to three possible fits. */
+/**
+ * "Help me choose": folded to one line until opened, then three optional
+ * questions answered with tap tiles, then up to three possible fits.
+ */
 export function TherapistMatching({ therapists, onOpen }: { therapists: DiscoverableTherapist[]; onOpen: (id: string) => void }) {
   const { t } = useTranslation('therapist');
+  const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
   const [prefs, setPrefs] = useState<MatchingPreferences>({ concern: '', style: '', language: '' });
   const id = useId();
@@ -30,7 +34,24 @@ export function TherapistMatching({ therapists, onOpen }: { therapists: Discover
 
   return (
     <section aria-labelledby={`${id}-title`} className="mt-4 rounded-3xl border border-card-border bg-card p-4">
-      <h2 id={`${id}-title`} className="font-display text-xl text-foreground">{t('matching.title', 'Help me choose')}</h2>
+      <h2 id={`${id}-title`}>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={`${id}-body`}
+          onClick={() => setOpen((v) => !v)}
+          className="flex w-full items-center gap-3 rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-xl text-foreground">{t('matching.title', 'Help me choose')}</span>
+            {!open && <span className="mt-1 block font-sans text-[14px] font-normal leading-5 text-muted-foreground">{t('matching.foldedHint', 'Three quick questions to find a good fit.')}</span>}
+          </span>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sage-pale text-forest" aria-hidden="true">
+            <ChevronDown className={cn('h-5 w-5 transition-transform motion-reduce:transition-none', open && 'rotate-180')} />
+          </span>
+        </button>
+      </h2>
+      <div id={`${id}-body`} hidden={!open}>
       {question ? (
         <>
           <div className="mb-4 mt-3 flex gap-1.5" aria-hidden="true">
@@ -87,6 +108,7 @@ export function TherapistMatching({ therapists, onOpen }: { therapists: Discover
           <Button variant="ghost" onClick={reset} className="mt-2 gap-1.5 px-2 text-forest"><RefreshCw className="h-4 w-4" aria-hidden="true" />{t('matching.again', 'Start again')}</Button>
         </>
       )}
+      </div>
     </section>
   );
 }
