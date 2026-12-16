@@ -221,7 +221,11 @@ export function TherapistMessagesView({ activeClients, onOpenWorkspace }: Therap
         />
       </div>
 
-      <div className="flex-1 min-h-[420px] flex gap-4">
+      {/* The chat fills the screen down to the bottom bar, so the message box
+          sits at the bottom like any messaging app. */}
+      <div className={`flex gap-4 ${selected
+        ? 'h-[calc(100dvh-7rem-env(safe-area-inset-bottom))] lg:h-[calc(100dvh-15rem)] lg:min-h-[520px]'
+        : 'flex-1 min-h-[420px]'}`}>
         {/* Conversation list — hidden on mobile once a conversation is open */}
         <div className={`w-full lg:w-96 lg:shrink-0 ${selected ? 'hidden lg:block' : 'block'}`}>
           <label className="relative block">
