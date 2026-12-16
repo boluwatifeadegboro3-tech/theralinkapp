@@ -265,7 +265,8 @@
     "adminConsoleAriaLabel": "Admin console",
     "openMenuAriaLabel": "Open menu",
     "settings": "Settings",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "searchOpen": "Search"
   },
   "installPrompt": {
     "inlineTitle": "Install the app on your phone",
@@ -1064,5 +1065,39 @@
   "selfHarmHelpNote": {
     "body": "Thank you for telling us. You deserve support with this.",
     "link": "Get help now"
+  },
+  "smartSearch": {
+    "metaTitle": "Search | Theralink",
+    "metaDescription": "Find the right help for what you are going through.",
+    "kindMoment": "Moment",
+    "kindRead": "Library",
+    "kindExercise": "Exercise",
+    "theraDefault": "Can we talk something through?",
+    "label": "What's going on?",
+    "placeholder": "What's going on?",
+    "clear": "Clear",
+    "emptyTitle": "Tell us what is going on",
+    "emptyBody": "Use your own words. We find the best place to start.",
+    "try1": "My ex messaged me",
+    "try2": "I can't sleep before my exam",
+    "try3": "My boss shouted at me",
+    "try4": "I feel alone",
+    "crisisKicker": "You don't have to handle this alone",
+    "crisisTitle": "Please talk to a person now",
+    "crisisBody": "If you might not be safe, real people can help right now, any time.",
+    "getHelp": "Get help now",
+    "whenSafe": "When you're safe",
+    "reachOne": "Reach one person",
+    "reachOneWhy": "Short steps to let someone in.",
+    "talkThera": "Talk it through with Thera",
+    "startHere": "Start here",
+    "start": "Start",
+    "alsoFits": "Also fits",
+    "noneTitle": "Nothing fits exactly yet",
+    "noneBody": "Make a Moment for it: write what is going on and get short, practical steps.",
+    "makeMoment": "Make my steps",
+    "thinking": "Finding the best fit…",
+    "notQuite": "Not quite it? Make your own Moment",
+    "footnote": "Matched by meaning, not exact words. Nothing you type is saved."
   }
 }
