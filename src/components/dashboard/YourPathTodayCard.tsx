@@ -15,6 +15,7 @@ import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { useFocusActionPlan, type FocusSlot, type FocusRecommendation } from '@/hooks/useFocusActionPlan';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
+import { useHelpedStepTitles } from '@/hooks/useHelpedStepTitles';
 import { toast } from '@/hooks/use-toast';
 import { FeatureExplainer } from '@/components/layout/FeatureExplainer';
 import { CarryingManagerDialog } from '@/components/dashboard/CarryingManagerDialog';
@@ -342,6 +343,7 @@ function slotRank(slot: FocusSlot): number {
 
 function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const { t } = useTranslation('dashboard');
+  const helpedTitles = useHelpedStepTitles();
   const navigate = useNavigate();
   const { data: recs, loading: recsLoading, generating, complete, regeneratePlan } = useFocusActionPlan();
   const { ids: carryingIds, customEntries: carryingCustom, refresh: refreshCarrying } = useFocusAreas();
@@ -728,6 +730,12 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                 <p className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-forest-foreground/75">
                   {[t('todaysFocus.path.nextStep', 'Your next step'), next.duration_min ? `${next.duration_min} min` : null].filter(Boolean).join(' · ')}
                 </p>
+                {helpedTitles.has(next.title.trim().toLowerCase()) && (
+                  <span className="mt-2 inline-flex items-center gap-1 rounded-lg bg-card px-2 py-0.5 text-[11px] font-semibold text-forest">
+                    <Check className="h-3 w-3" strokeWidth={2.6} aria-hidden="true" />
+                    {t('todaysFocus.path.helpedBefore', 'Helped you last time')}
+                  </span>
+                )}
                 <p className="mt-1.5 font-display text-[23px] leading-tight">{next.title}</p>
                 {next.body && <p className="mt-1 line-clamp-2 text-[13.5px] leading-snug text-forest-foreground/80">{next.body}</p>}
                 {openRoute(next) ? (

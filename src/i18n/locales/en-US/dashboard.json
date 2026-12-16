@@ -831,7 +831,8 @@
       "noted": "Noted",
       "doneOf": "{{done}} of {{total}} done",
       "seeAllSteps": "See all {{count}}",
-      "seeAllStepsLong": "See all {{count}} steps"
+      "seeAllStepsLong": "See all {{count}} steps",
+      "helpedBefore": "Helped you last time"
     },
     "checkInPrompt": {
       "title": "How are you today?",

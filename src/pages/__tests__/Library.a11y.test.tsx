@@ -9,7 +9,8 @@ import { render, screen, fireEvent, waitFor } from "@/test/test-utils";
 // view, since the bookmark toggle and its bookmarked/not states are where
 // violations hide.
 const mockUser = vi.hoisted(() => ({ id: "test-user" }));
-vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser, loading: false }) }));
+const mockProfile = vi.hoisted(() => ({ value: null as null | { onboarding_goals: string[] } }));
+vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser, profile: mockProfile.value, loading: false }) }));
 
 const upsertMock = vi.hoisted(() => vi.fn().mockResolvedValue({ error: null }));
 vi.mock("@/integrations/supabase/client", () => ({
@@ -90,5 +91,14 @@ describe("Library accessibility", () => {
     await waitFor(() => expect(upsertMock).toHaveBeenCalled());
     await screen.findByRole("button", { name: /saved/i });
     expect(await axe(mainOf(container))).toHaveNoViolations();
+  });
+
+  it("shows Picked for you with reasons once there is sign-up history", async () => {
+    mockProfile.value = { onboarding_goals: ["sleep"] };
+    const { container } = render(<Library />);
+    expect(await screen.findByRole("heading", { name: "Picked for you" })).toBeInTheDocument();
+    expect(screen.getAllByText("You chose sleep").length).toBeGreaterThan(0);
+    expect(await axe(mainOf(container))).toHaveNoViolations();
+    mockProfile.value = null;
   });
 });

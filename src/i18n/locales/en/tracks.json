@@ -38,7 +38,13 @@
       "parenting": "Parenting",
       "pressure-and-overload": "Pressure and overload",
       "body-image-and-eating": "Body image and eating"
-    }
+    },
+    "pickedTitle": "Picked for you",
+    "pickedBody": "From what you chose at sign-up and the Moments you use.",
+    "pickedChose": "You chose {{label}}",
+    "pickedSignup": "From your sign-up",
+    "pickedMoments": "From your Moments",
+    "pickedReads": "Reads picked for you"
   },
   "list": {
     "recommended": "Recommended for you",
