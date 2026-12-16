@@ -3,7 +3,8 @@ import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
 import { useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Plus, ArrowLeft } from 'lucide-react';
+import { Plus, ArrowLeft, MessageCircle } from 'lucide-react';
+import { theraFromMoment } from '@/lib/momentContinuity';
 import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
@@ -65,12 +66,14 @@ export default function Overwhelmed() {
     return true;
   };
 
-  const decideForMe = async () => {
+  const decideForMe = async (chosen?: string) => {
     if (savingRef.current) return;
     savingRef.current = true;
-    const filtered = items.map((s) => s.trim()).filter(Boolean);
+    const all = items.map((s) => s.trim()).filter(Boolean);
+    // Choosing one of their own items asks for a first step for that item only.
+    const filtered = chosen ? [chosen] : all;
     setStep('thinking');
-    if (filtered.length && !(await persist('overwhelm_list', filtered.join('\n')))) {
+    if (!chosen && filtered.length && !(await persist('overwhelm_list', filtered.join('\n')))) {
       savingRef.current = false;
       setStep('offload');
       return;
@@ -95,7 +98,7 @@ export default function Overwhelmed() {
           signal: controller.signal,
         });
         if (data && typeof (data as any).step === 'string' && (data as any).step.trim()) {
-          result = data as any;
+          result = chosen ? { ...(data as any), pick: chosen } : data as any;
         }
       } finally {
         clearTimeout(watchdog);
@@ -118,6 +121,20 @@ export default function Overwhelmed() {
     if (step === 'thinking') void decideForMe();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const talkToThera = (where: string) => {
+    const soFar = items.map((x) => x.trim()).filter(Boolean).join(' · ');
+    navigate(theraFromMoment('overwhelmed', t('overwhelmed.resumeTitle', "I'm overwhelmed"), where, plan?.pick ? `${soFar} · Start with: ${plan.pick}` : soFar));
+  };
+  const theraLink = (where: string) => (
+    <p className="mt-4 text-center text-[13px] text-muted-foreground">
+      {t('newMoments.ratherTalk', 'Rather talk it through?')}{' '}
+      <button type="button" onClick={() => talkToThera(where)} className="inline-flex items-center gap-1 rounded font-semibold text-forest underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest">
+        <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+        {t('newMoments.talkToThera', 'Talk to Thera')}
+      </button>
+    </p>
+  );
 
   return (
     <MomentChrome
@@ -154,32 +171,25 @@ export default function Overwhelmed() {
         <SoftTransition key="offload" intent="crisis">
           <div className="space-y-2 mt-4">
             {items.map((v, i) => (
-              <div
-                key={i}
-                className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-card"
-                style={{ border: '1px solid hsl(var(--sage) / 0.18)' }}
-              >
-                <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: SAGE }} />
+              <div key={i}>
+                <label htmlFor={`overwhelm-item-${i}`} className="mb-1.5 mt-2 block text-left text-[12px] font-semibold text-muted-foreground">
+                  {i === 0 ? t('overwhelmed.loudestLabel', 'The loudest thing') : t('overwhelmed.alsoLabel', 'Also on my mind')}
+                </label>
                 <input
+                  id={`overwhelm-item-${i}`}
                   value={v}
                   onChange={(e) => update(i, e.target.value)}
-                  placeholder={t('overwhelmed.placeholder')}
-                  className="min-w-0 flex-1 bg-transparent outline-none text-[14px] placeholder:opacity-40"
-                  style={{ color: 'hsl(var(--ink))' }}
+                  placeholder={i === 0 ? t('overwhelmed.loudestPlaceholder', 'What needs you most?') : t('overwhelmed.alsoPlaceholder', 'Something else…')}
+                  className="w-full rounded-2xl border-[1.5px] border-border bg-card px-4 py-3 text-left text-[15px] text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:border-forest focus-visible:ring-2 focus-visible:ring-forest/30"
                 />
               </div>
             ))}
             <button
               type="button"
               onClick={add}
-              className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-[13px]"
-              style={{
-                border: '1px dashed hsl(var(--sage) / 0.4)',
-                color: SAGE,
-                background: 'transparent',
-              }}
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border-[1.5px] border-dashed border-border px-4 py-3 text-[14px] font-semibold text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
             >
-              <Plus className="w-3.5 h-3.5" />
+              <Plus className="h-4 w-4" aria-hidden="true" />
               {t('overwhelmed.addAnother')}
             </button>
           </div>
@@ -187,7 +197,7 @@ export default function Overwhelmed() {
           <div className="mt-8 flex flex-col items-center gap-3">
             <button
               type="button"
-              onClick={decideForMe}
+              onClick={() => void decideForMe()}
               className="w-full px-5 py-3.5 rounded-full text-[14px] font-medium transition-opacity hover:opacity-90"
               style={{ background: INK, color: 'hsl(var(--cream))' }}
             >
@@ -206,6 +216,7 @@ export default function Overwhelmed() {
               {t('overwhelmed.orLeaveItDone')}
             </button>
           </div>
+          {theraLink(t('overwhelmed.offloadStepName', 'What is loudest right now?'))}
         </SoftTransition>
       )}
 
@@ -220,31 +231,20 @@ export default function Overwhelmed() {
 
       {step === 'plan' && plan && (
         <SoftTransition key="plan" intent="crisis">
-          {plan.pick && (
-            <div
-              className="mt-4 px-4 py-3 rounded-2xl bg-card"
-              style={{ border: '1px solid hsl(var(--sage) / 0.22)' }}
-            >
-              <p className="text-[12px] font-semibold mb-1 text-muted-foreground">
-                {t('overwhelmed.theOneToHold')}
-              </p>
-              <p className="text-[15px]" style={{ color: 'hsl(var(--ink))' }}>{plan.pick}</p>
-            </div>
-          )}
-
-          <div
-            className="mt-3 px-4 py-4 rounded-2xl"
-            style={{ background: 'hsl(var(--sage) / 0.10)', border: '1px solid hsl(var(--sage) / 0.22)' }}
-          >
-            <p className="text-[12px] font-semibold mb-1.5 text-muted-foreground">
-              {t('overwhelmed.yourNextStep')}
-            </p>
-            <p className="text-[15px] leading-snug" style={{ color: INK }}>{plan.step}</p>
-            {plan.why && (
-              <p className="text-[13px] mt-2" style={{ color: 'hsl(var(--ink-soft))' }}>{plan.why}</p>
+          <div className="mt-2 rounded-3xl border border-card-border bg-card px-5 py-6 text-center shadow-sm">
+            {plan.pick && (
+              <>
+                <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-muted-foreground">{t('overwhelmed.theOneToHold')}</p>
+                <h2 className="mt-1.5 font-display text-[24px] leading-tight text-foreground">{plan.pick}</h2>
+              </>
             )}
+            <div className="mt-4 rounded-2xl bg-forest/[0.07] px-4 py-3.5 text-left">
+              <p className="text-[12px] font-semibold text-muted-foreground">{t('overwhelmed.yourNextStep')}</p>
+              <p className="mt-1 text-[15px] leading-snug text-forest">{plan.step}</p>
+              {plan.why && <p className="mt-2 text-[13px] text-muted-foreground">{plan.why}</p>}
+            </div>
+            <p className="mt-3 text-left text-[13px] text-muted-foreground">{t('overwhelmed.restLine', 'Everything else can wait. Rest counts too.')}</p>
           </div>
-          <p className="mt-3 text-center text-[13px] text-muted-foreground">{t('overwhelmed.restLine', 'Everything else can wait. Rest counts too.')}</p>
 
           <div className="mt-7 flex flex-col items-center gap-3">
             <button
@@ -255,6 +255,31 @@ export default function Overwhelmed() {
             >
               {t('overwhelmed.okayStartThere')}
             </button>
+            {(() => {
+              const others = items.map((x) => x.trim()).filter(Boolean);
+              if (others.length < 2) return null;
+              return (
+                <div className="mt-2 w-full text-center">
+                  <p className="text-[13px] font-semibold text-foreground">{t('overwhelmed.ratherAnother', 'Rather start with another?')}</p>
+                  <div className="mt-2 flex flex-wrap justify-center gap-2">
+                    {others.map((item) => {
+                      const on = item === plan.pick;
+                      return (
+                        <button
+                          key={item}
+                          type="button"
+                          aria-pressed={on}
+                          onClick={() => { if (!on) void decideForMe(item); }}
+                          className={`rounded-full border-[1.5px] px-4 py-2 text-[14px] font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest ${on ? 'border-forest bg-forest/[0.06]' : 'border-border bg-card'}`}
+                        >
+                          {item}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })()}
             <button
               type="button"
               onClick={() => {
@@ -262,13 +287,13 @@ export default function Overwhelmed() {
                 const returnTo = encodeURIComponent('/moments/overwhelmed?reflect=1');
                 navigate(`/journal/new?prompt=${encodeURIComponent(plan.pick || plan.step)}&returnTo=${returnTo}`);
               }}
-              className="text-[13px] underline-offset-4 hover:underline"
-              style={{ color: 'hsl(var(--ink-soft))' }}
+              className="text-[13px] underline-offset-4 hover:underline text-muted-foreground"
             >
-              {t('overwhelmed.somethingElseWrite')}
+              {t('overwhelmed.writeItOut', 'Write it out instead')}
               {!user && <span className="block text-[12px]">{t('newMoments.journalNeedsAccount', 'Your journal is kept in your account, so you will be asked to sign in first.')}</span>}
             </button>
           </div>
+          {theraLink(t('overwhelmed.planHeading'))}
         </SoftTransition>
       )}
 
