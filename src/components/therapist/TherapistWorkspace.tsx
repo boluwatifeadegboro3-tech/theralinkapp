@@ -13,6 +13,7 @@ import { SessionNotesHistory } from './SessionNotesHistory';
 import { SessionPrepTab } from './SessionPrepTab';
 import { BetweenSessionActivity } from './BetweenSessionActivity';
 import { WorkspaceClinicalContext } from './WorkspaceClinicalContext';
+import { ClientSharedEntries } from './ClientSharedEntries';
 import { WorkspaceEmptyState } from './WorkspaceEmptyState';
 import { SessionAgenda } from '@/components/session/SessionAgenda';
 import { CopingPlanEditor } from '@/components/coping/CopingPlanEditor';
@@ -26,7 +27,7 @@ import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
 import { videoJoinState } from '@/lib/videoJoinWindow';
 import { useNavigate } from 'react-router-dom';
 import type { TherapistView } from './TherapistSidebar';
-import { CheckCircle2, Trash2, Target, Notebook, Video, CalendarPlus, MessageCircle, Flag, Download, MoreHorizontal, ClipboardPlus, Lightbulb, Lock, CreditCard, ClipboardList, ChevronDown } from 'lucide-react';
+import { CheckCircle2, Trash2, Target, Notebook, Video, CalendarPlus, MessageCircle, Flag, Download, MoreHorizontal, ClipboardPlus, Lightbulb, Lock, CreditCard, ClipboardList, ChevronDown, Inbox } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useToast } from '@/hooks/use-toast';
 import { exportWorkspacePDF } from '@/lib/exportPDF';
@@ -95,7 +96,7 @@ export function TherapistWorkspace({
   const [hadObservations, setHadObservations] = useState(false);
   const [saving, setSaving] = useState(false);
   // Four sections. Older links that ask for "activity" land on Before the session.
-  type WorkspaceTab = 'prep' | 'clinical' | 'plan' | 'messages' | 'payments';
+  type WorkspaceTab = 'prep' | 'shared' | 'clinical' | 'plan' | 'messages' | 'payments';
   const toTab = (tab: NonNullable<TherapistWorkspaceProps['initialTab']>): WorkspaceTab => (tab === 'activity' ? 'prep' : tab);
   const [activeTab, setActiveTab] = useState<WorkspaceTab>(initialTab ? toTab(initialTab) : 'prep');
   useEffect(() => {
@@ -252,6 +253,7 @@ export function TherapistWorkspace({
 
   const tabs = [
     { id: 'prep', label: t('workspace.tabs.prepShort', 'Prep'), icon: ClipboardList },
+    { id: 'shared', label: t('workspace.tabs.sharedShort', 'Shared'), icon: Inbox },
     { id: 'clinical', label: t('workspace.tabs.notesShort', 'Notes'), icon: Notebook },
     { id: 'plan', label: t('workspace.tabs.planShort', 'Plan'), icon: Target },
     { id: 'messages', label: t('workspace.tabs.chatShort', 'Chat'), icon: MessageCircle },
@@ -378,7 +380,7 @@ export function TherapistWorkspace({
         />
       )}
 
-      <div role="tablist" aria-label={t('workspace.sectionsAria', 'Workspace sections')} className="grid grid-cols-5 gap-1 rounded-full bg-muted p-1">
+      <div role="tablist" aria-label={t('workspace.sectionsAria', 'Workspace sections')} className="grid grid-cols-6 gap-1 rounded-full bg-muted p-1">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -390,7 +392,7 @@ export function TherapistWorkspace({
               activeTab === tab.id ? 'bg-card text-forest shadow-sm' : 'text-muted-foreground hover:bg-card/60 hover:text-foreground'
             }`}
           >
-            <tab.icon className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
+            <tab.icon className="hidden h-4 w-4 shrink-0 lg:block" aria-hidden="true" />
             {tab.label}
           </button>
         ))}
@@ -406,7 +408,7 @@ export function TherapistWorkspace({
           animate={riseIn.animate}
           exit={reduceMotion ? undefined : riseIn.exit}
           transition={reduceMotion ? { duration: 0 } : riseIn.transition}
-          className={activeTab === 'prep' || activeTab === 'clinical' ? 'space-y-10 pt-2' : 'space-y-10 pt-2 [&_.rounded-2xl]:rounded-none [&_.rounded-2xl]:border-x-0 [&_.rounded-2xl]:border-t-0 [&_.rounded-2xl]:bg-transparent [&_.rounded-2xl]:px-0'}
+          className={activeTab === 'prep' || activeTab === 'shared' || activeTab === 'clinical' ? 'space-y-10 pt-2' : 'space-y-10 pt-2 [&_.rounded-2xl]:rounded-none [&_.rounded-2xl]:border-x-0 [&_.rounded-2xl]:border-t-0 [&_.rounded-2xl]:bg-transparent [&_.rounded-2xl]:px-0'}
         >
       {/* Topics to talk about: both of you can add them */}
       {activeTab === 'prep' && selectedTCId && (
@@ -423,6 +425,15 @@ export function TherapistWorkspace({
           sessionPrep={prepClientId === selectedClientId ? sessionPrep : null}
           isLoading={prepClientId === selectedClientId ? prepLoading : false}
           generatedAt={prepClientId === selectedClientId ? prepGeneratedAt : null}
+        />
+      )}
+
+      {/* What the client chose to share */}
+      {activeTab === 'shared' && selectedClientId && (
+        <ClientSharedEntries
+          key={`shared-${selectedClientId}`}
+          clientId={selectedClientId}
+          clientName={selectedClient?.profile.nickname || undefined}
         />
       )}
 

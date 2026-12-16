@@ -708,7 +708,8 @@
       "sessions": "Video Sessions",
       "availability": "Availability",
       "prep": "Session Prep",
-      "activity": "Activity"
+      "activity": "Activity",
+      "sharedShort": "Shared"
     },
     "goals": {
       "title": "Treatment Goals",
@@ -3206,5 +3207,27 @@
     "shortening": "Shortening…",
     "dismiss": "Dismiss",
     "crisis": "{{name}}'s message may need your safety steps. No suggested reply for this one."
+  },
+  "sharedEntries": {
+    "title": "Shared with you",
+    "subtitle": "What {{name}} chose to share. Newest first.",
+    "theClient": "Your client",
+    "error": "We couldn't load what was shared. Please try again later.",
+    "empty": "{{name}} has not shared anything yet. New check-ins, writing and practices appear here once they are shared.",
+    "filterAria": "Show",
+    "filterAll": "All",
+    "filterAllCount": "All · {{count}}",
+    "filterCheckins": "Check-ins",
+    "filterWriting": "Writing",
+    "filterPractices": "Practices",
+    "noneOfType": "Nothing of this kind yet.",
+    "showOlder": "Show older",
+    "typeCheckin": "Check-in",
+    "typeCapture": "Writing",
+    "typeMoment": "Moment",
+    "typePractice": "Practice",
+    "beforeConnecting": "Before connecting",
+    "checkinNoWords": "Checked in without a note.",
+    "feelingWords": "Feeling words"
   }
 }

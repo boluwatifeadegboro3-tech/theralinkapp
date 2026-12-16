@@ -69,7 +69,7 @@ describe("TherapistWorkspace accessibility", () => {
     expect(results).toHaveNoViolations();
   });
 
-  it("shows the at-a-glance facts and five sections, with no axe violations", async () => {
+  it("shows the at-a-glance facts and six sections, with no axe violations", async () => {
     const { container } = render(
       <TherapistWorkspace
         activeClients={clients}
@@ -84,7 +84,7 @@ describe("TherapistWorkspace accessibility", () => {
       />,
     );
     expect(await screen.findByText("Next session")).toBeInTheDocument();
-    expect(screen.getAllByRole("tab")).toHaveLength(5);
+    expect(screen.getAllByRole("tab")).toHaveLength(6);
     expect(await axe(container)).toHaveNoViolations();
   });
 });
