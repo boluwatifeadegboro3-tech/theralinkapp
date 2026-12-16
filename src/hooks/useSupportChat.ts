@@ -108,6 +108,10 @@ export function useSupportChat() {
   // well, so a send started from an older render still carries the latest choice.
   const [mode, setModeState] = useState<TheraMode | null>(null);
   const modeRef = useRef<TheraMode | null>(null);
+  /** Set while the person has stepped out of a Moment partway; sent with every
+   * reply so Thera can offer the way back once they seem ready. */
+  const pausedMomentRef = useRef<string | null>(null);
+  const setPausedMoment = useCallback((value: string | null) => { pausedMomentRef.current = value ? value.slice(0, 200) : null; }, []);
   const setMode = useCallback((next: TheraMode | null) => { modeRef.current = next; setModeState(next); }, []);
   const abortControllerRef = useRef<AbortController | null>(null);
   // Kept separate from abortControllerRef (sendMessage's) so a priming
@@ -181,7 +185,7 @@ export function useSupportChat() {
 
   // Contextual openings for entries from anywhere in the app.
   // Keeps Thera aware of *why* the user opened this chat.
-  const primeFromContext = useCallback(async (source: string, ref?: string | null): Promise<boolean> => {
+  const primeFromContext = useCallback(async (source: string, ref?: string | null, paused?: { title: string; step: string } | null): Promise<boolean> => {
     if (!source) return true;
     if (!user) return false;
     const key = `${source}:${ref ?? ''}`;
@@ -247,6 +251,22 @@ export function useSupportChat() {
         chips: t(`contextualOpenings.${staticKeys[source]}.chips`, { returnObjects: true }) as string[],
       };
       hiddenContext = STATIC_HIDDEN_CONTEXT[source];
+    } else if (source.startsWith('moment_') && paused?.title) {
+      // Stepped out of a Moment partway: name where they were, carry what they
+      // had picked or written, and say their place is kept.
+      const title = paused.title.slice(0, 80);
+      const step = paused.step.slice(0, 120);
+      const soFar = ref?.slice(0, 300);
+      opening = {
+        content: soFar
+          ? t('contextualOpenings.pausedMomentWithRef', { title, step, ref: soFar, defaultValue: 'You stepped out of {{title}} at "{{step}}". So far you shared: "{{ref}}". What\'s going on? Your place is saved, so we can go back whenever you\'re ready.' })
+          : t('contextualOpenings.pausedMoment', { title, step, defaultValue: 'You stepped out of {{title}} at "{{step}}". What\'s going on? Your place is saved, so we can go back whenever you\'re ready.' }),
+        chips: t('contextualOpenings.pausedMomentChips', { returnObjects: true, defaultValue: ['It feels like a lot', 'I want to explain', 'Not sure how to answer'] }) as string[],
+      };
+      hiddenContext = `I paused the "${title}" exercise at the step "${step}" because I'd rather talk it through.${soFar ? ` So far I picked or wrote: "${soFar}".` : ''}`;
+      // Their own recent writing is already in `ref`; skip the generic pick-up.
+      void primeRef.current?.(hiddenContext, opening, `context-${key}`);
+      return true;
     } else if (source.startsWith('moment_')) {
       // Moment pages: moment_spiralling, moment_anger, moment_grief… Several
       // of these (overthinking, anxious, anger, numb, low, lonely, faraway)
@@ -454,6 +474,7 @@ export function useSupportChat() {
         language: i18n.language,
         country: crisisCountry,
         mode: modeRef.current,
+        pausedMoment: pausedMomentRef.current,
       }),
       signal: controllerRef.current.signal,
     });
@@ -921,6 +942,7 @@ export function useSupportChat() {
     fetchConversations,
     primeFromCheckIn,
     primeFromContext,
+    setPausedMoment,
     mode,
     setMode,
   };

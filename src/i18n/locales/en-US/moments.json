@@ -934,23 +934,23 @@
     "seconds": "seconds",
     "skip": "Skip",
     "continue": "Continue",
-    "youDid": "You did:"
+    "youDid": "You did:",
+    "ratherTalk": "Rather talk it through?",
+    "talkToThera": "Talk to Thera"
   },
   "racing_heart": {
     "headingPlain": "Your heart is racing.",
     "headingEmphasis": "Let's slow it down together.",
-    "subtitle": "Four short steps. About two minutes.",
+    "subtitle": "A few short steps. About two minutes.",
     "safety": "If you have chest pain or pressure, can't catch your breath, or feel faint, call emergency services now.",
     "safetyLink": "Get urgent help",
-    "howItWorks": "A racing heart can have several causes, including stress. Gentle breathing may help you feel steadier, but it is not a diagnosis or a substitute for medical care.",
+    "howItWorks": "A racing heart can come from stress, caffeine, exercise, not eating or illness. These steps help your body settle. They are not a diagnosis or a substitute for medical care.",
     "step1Label": "Hand on your chest",
     "step1Body": "Sit supported and feel the chair. Notice your heartbeat only if that feels okay.",
     "step2Label": "Breathe out through a straw",
     "step2Body": "In for four, out for six. No holding. Stop if you feel dizzy.",
     "step3Label": "Drop your shoulders",
     "step3Body": "Let your shoulders fall. Unclench your teeth. Open your hands.",
-    "step4Label": "How do you feel now?",
-    "step4Body": "Steadier, the same, or worse? If the racing is new or keeps going, see a doctor.",
     "finish": "It's slowing down",
     "done": "Pause and notice how you are feeling, without needing your heart to be slower."
   },

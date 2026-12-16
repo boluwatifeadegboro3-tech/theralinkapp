@@ -46,6 +46,8 @@ export function useMomentVersions(momentId: string, steps: { kind?: string }[], 
   const helped = user ? lastHelped : null;
   const previous = useMemo(() => readStored(user?.id, momentId), [user?.id, momentId]);
   const ready = saved !== null || helped !== undefined;
+  // Coming back to the same visit (e.g. after talking to Thera) is not a new visit.
+  const [resumedVisit] = useState(() => saved !== null);
 
   const versions = useMemo(() => {
     if (saved) return saved;
@@ -59,5 +61,5 @@ export function useMomentVersions(momentId: string, steps: { kind?: string }[], 
     try { localStorage.setItem(storageKey(user.id, momentId), JSON.stringify(versions)); } catch { /* optional */ }
   }, [user, momentId, versions, saved]);
 
-  return { versions, ready, lastHelped: helped ?? null, isReturn: previous !== null };
+  return { versions, ready, lastHelped: helped ?? null, isReturn: previous !== null && !resumedVisit };
 }
