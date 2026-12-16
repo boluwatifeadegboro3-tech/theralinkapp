@@ -2,17 +2,17 @@ import { type ReactNode, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { TherapistSubscriptionCard } from './TherapistSubscriptionCard';
-import { Download, RefreshCw } from 'lucide-react';
+import { ChevronDown, ChevronRight, Download, FileText, RefreshCw } from 'lucide-react';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import workspacePhoto from '@/assets/therapist-workspace-hero.webp';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { BrandLoader } from '@/components/BrandLoader';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { BillingDetailsCard } from './BillingDetailsCard';
-import { CardPaymentsCard } from './settings/CardPaymentsCard';
-import { SessionFeeCard } from './SessionFeeCard';
+import { GetPaidSection } from './GetPaidSection';
 import { billingProfileRows, type BillingProfile } from '@/lib/billingProfile';
 import { generateSuperbillPdf } from '@/lib/generateSuperbillPdf';
 import { useToast } from '@/hooks/use-toast';
@@ -39,15 +39,15 @@ export function TherapistBillingHub({ planExtras, planPill }: { planExtras?: Rea
   const { toast } = useToast();
   const [charges, setCharges] = useState<Charge[]>([]);
   const [billing, setBilling] = useState<BillingProfile | null>(null);
-  const [selected, setSelected] = useState('sample');
-  const [clientName, setClientName] = useState('');
+  const [receiptFor, setReceiptFor] = useState<string | null>(null);
+  const [paymentFilter, setPaymentFilter] = useState<'all' | 'paid' | 'unpaid'>('all');
   const [names, setNames] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
-  const [downloading, setDownloading] = useState(false);
+  const [downloading, setDownloading] = useState<string | null>(null);
   const [revision, setRevision] = useState(0);
   const [checkingCharge, setCheckingCharge] = useState<string | null>(null);
-  const charge = charges.find(item => item.id === selected);
+  const receiptCharge = charges.find(item => item.id === receiptFor) ?? null;
   const rows = billingProfileRows(billing);
 
   useEffect(() => {
@@ -98,23 +98,13 @@ export function TherapistBillingHub({ planExtras, planPill }: { planExtras?: Rea
     } finally { setCheckingCharge(null); }
   };
 
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- clears the previous charge's name before fetching this one's from the server
-    setClientName('');
-    if (!charge?.client_id) return;
-    let active = true;
-    supabase.from('profiles').select('nickname').eq('id', charge.client_id).maybeSingle().then(({ data }) => {
-      if (active && data) setClientName(data.nickname || '');
-    });
-    return () => { active = false; };
-  }, [charge?.client_id]);
-
-  const download = async () => {
-    setDownloading(true);
+  const clientNameOf = (item: Charge) => (item.client_id && names[item.client_id]) || '';
+  const download = async (charge: Charge | null) => {
+    setDownloading(charge?.id ?? 'sample');
     try {
       await generateSuperbillPdf({
         therapistName: billing?.practice_name || 'Practitioner name not provided',
-        clientName: charge ? clientName || 'Client name not provided' : 'Example client — not a real session',
+        clientName: charge ? clientNameOf(charge) || 'Client name not provided' : 'Example client — not a real session',
         sessionDate: charge?.session_date || new Date().toISOString().slice(0, 10),
         amount: charge?.amount ?? 0,
         currency: charge?.currency || 'gbp',
@@ -133,7 +123,7 @@ export function TherapistBillingHub({ planExtras, planPill }: { planExtras?: Rea
         },
       });
     } catch { toast({ title: "Couldn't download the superbill", description: 'Please try again.', variant: 'destructive' }); }
-    finally { setDownloading(false); }
+    finally { setDownloading(null); }
   };
 
   if (!user) return null;
@@ -153,20 +143,37 @@ export function TherapistBillingHub({ planExtras, planPill }: { planExtras?: Rea
   const waiting = charges.filter(item => item.paid_status === 'unpaid');
   const waitingTotal = waiting.reduce((sum, item) => sum + item.amount, 0);
   // NPI and taxonomy are US-only, so only the details every receipt needs count as missing.
-  const missingDetails = [!billing?.practice_name, !billing?.license_number, !billing?.practice_address, Boolean(charge && !charge.cpt_code)].filter(Boolean).length;
-  const receiptRows: [string, string][] = [
+  const missingLabels = [
+    !billing?.practice_name && 'practice name',
+    !billing?.license_number && 'registration number',
+    !billing?.practice_address && 'address',
+  ].filter((x): x is string => !!x);
+  const receiptRows = (charge: Charge | null): [string, string][] => [
     ['Practitioner', billing?.practice_name || 'Not provided'],
     ...rows.filter(([label]) => label !== 'Practice'),
-    ['Client', charge ? clientName || 'Client name not provided' : 'Example client'],
+    ['Client', charge ? clientNameOf(charge) || 'Client name not provided' : 'Example client'],
     ['Session', charge ? niceDate(charge.session_date) : 'Example date'],
     ['Fee', charge ? `${money(charge.amount, charge.currency)} · ${charge.paid_status}` : 'Example only'],
     ['Procedure code (CPT)', charge?.cpt_code || 'Not provided'],
     ['Diagnosis code (ICD)', charge?.diagnosis_code || 'Not provided'],
   ];
-  const tabClass = 'rounded-[10px] px-0 py-2 text-[13.5px] font-semibold text-muted-foreground data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm';
-  const heading = (id: string, first: string, rest: string) => (
-    <h2 id={id} className="px-1 font-display text-[22px] leading-tight text-foreground">{first} <span className="italic font-light">{rest}</span></h2>
+  const visibleCharges = charges.filter(item => paymentFilter === 'all' || item.paid_status === paymentFilter);
+  const statusPill = (item: Charge) => (
+    <span className={`mt-0.5 inline-block rounded-full px-2 py-0.5 text-[11.5px] font-semibold ${item.paid_status === 'paid' ? 'bg-forest/10 text-forest' : 'bg-destructive/10 text-destructive'}`}>
+      {item.paid_status === 'paid' ? 'Paid' : item.paid_status === 'unpaid' ? 'Waiting' : item.paid_status}
+    </span>
   );
+  const preview = (charge: Charge | null) => (
+    <dl className="text-[13.5px]">
+      {receiptRows(charge).map(([label, value]) => (
+        <div key={label} className="flex justify-between gap-3 border-t border-border/50 py-2 first:border-t-0">
+          <dt className="text-muted-foreground">{label}</dt><dd className="break-words text-right font-semibold">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+  const foldTrigger = 'group flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+  const tabClass = 'rounded-[10px] px-0 py-2 text-[13.5px] font-semibold text-muted-foreground data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm';
 
   return (
     <Tabs value={tab} onValueChange={selectTab} className="min-w-0 space-y-6" data-tour="therapist-billing-hub">
@@ -183,100 +190,134 @@ export function TherapistBillingHub({ planExtras, planPill }: { planExtras?: Rea
         <TabsTrigger value="your-plan" className={tabClass}>Plan</TabsTrigger>
       </TabsList>
 
-      <TabsContent value="getting-paid" forceMount hidden={tab !== 'getting-paid'} className="mt-0 space-y-8">
-        <section aria-labelledby="card-payments-title" className="space-y-3">
-          {heading('card-payments-title', 'Get paid', 'in two steps')}
-          <p className="px-1 text-[13px] text-muted-foreground">Clients pay when they book. Money goes straight to your bank through Stripe.</p>
-          <ol className="space-y-5">
-            <li className="space-y-3 rounded-2xl border border-border/70 bg-card p-4">
-              <h3 className="flex items-center gap-3 text-[15px] font-semibold"><span aria-hidden="true" className="flex h-7 w-7 items-center justify-center rounded-full border border-border text-[13px] text-forest">1</span>Save your fee</h3>
-              <SessionFeeCard />
-            </li>
-            <li className="space-y-3 rounded-2xl border border-border/70 bg-card p-4">
-              <h3 className="flex items-center gap-3 text-[15px] font-semibold"><span aria-hidden="true" className="flex h-7 w-7 items-center justify-center rounded-full border border-border text-[13px] text-forest">2</span>Set up card payments</h3>
-              <CardPaymentsCard />
-            </li>
-          </ol>
-        </section>
+      <TabsContent value="getting-paid" forceMount hidden={tab !== 'getting-paid'} className="mt-0">
+        <GetPaidSection />
       </TabsContent>
 
-      <TabsContent value="payments" forceMount hidden={tab !== 'payments'} className="mt-0 space-y-6">
+      <TabsContent value="payments" forceMount hidden={tab !== 'payments'} className="mt-0 space-y-4">
         {!loading && !failed && charges.length > 0 && sameCurrency && (
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-border/70 bg-card px-4 py-3"><p className="font-display text-[24px] text-foreground">{money(receivedThisMonth, currencyOf)}</p><p className="text-[12.5px] text-muted-foreground">Received this month</p></div>
-            <div className="rounded-2xl border border-border/70 bg-card px-4 py-3"><p className="font-display text-[24px] text-foreground">{money(waitingTotal, currencyOf)}</p><p className="text-[12.5px] text-muted-foreground">Waiting · {waiting.length} {waiting.length === 1 ? 'session' : 'sessions'}</p></div>
+            <div className="rounded-2xl border border-border/70 bg-card px-4 py-3"><p className="font-display text-[26px] text-foreground">{money(receivedThisMonth, currencyOf)}</p><p className="text-[12.5px] text-muted-foreground">Received in {new Date().toLocaleDateString(undefined, { month: 'long' })}</p></div>
+            <div className="rounded-2xl border border-border/70 bg-card px-4 py-3"><p className="font-display text-[26px] text-foreground">{money(waitingTotal, currencyOf)}</p><p className="text-[12.5px] text-muted-foreground">Waiting · {waiting.length} {waiting.length === 1 ? 'session' : 'sessions'}</p></div>
           </div>
         )}
         <section aria-labelledby="session-payments-title" className="space-y-3">
           <div className="flex items-center justify-between gap-3">
-            {heading('session-payments-title', 'Recent', 'payments')}
-            <Button variant="ghost" size="sm" className="gap-1.5" onClick={() => setRevision(value => value + 1)} disabled={loading}><RefreshCw className="h-4 w-4" aria-hidden="true" />Refresh payments</Button>
+            <h2 id="session-payments-title" className="px-1 font-display text-[22px] leading-tight text-foreground">Payments</h2>
+            <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full" aria-label="Refresh payments" onClick={() => setRevision(value => value + 1)} disabled={loading}><RefreshCw className="h-4 w-4" aria-hidden="true" /></Button>
           </div>
           {loading ? <BrandLoader /> : failed ? <p role="alert">We couldn't load your session payments. Please refresh.</p> : charges.length === 0 ? <p className="rounded-2xl border border-border/70 bg-card p-4 text-sm text-muted-foreground">No payments yet. They appear here after a client pays for a booking.</p> : (
-            <ul className="overflow-hidden rounded-2xl border border-border/70 bg-card" aria-label="Session payment records">
-              {charges.map(item => (
-                <li key={item.id} className="space-y-2 border-b border-border/60 px-4 py-3.5 last:border-b-0">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="truncate text-[15px] font-semibold">{(item.client_id && names[item.client_id]) || 'Client'}</p>
-                      <p className="text-[12.5px] text-muted-foreground">{niceDate(item.session_date)}{item.paid_via ? ` · ${item.paid_via === 'card' ? 'card' : 'recorded by you'}` : ''}</p>
-                    </div>
-                    <div className="shrink-0 text-right">
-                      <p className="text-[14.5px] font-bold">{money(item.amount, item.currency)}</p>
-                      <span className={`mt-0.5 inline-block rounded-full px-2 py-0.5 text-[11.5px] font-semibold capitalize ${item.paid_status === 'paid' ? 'bg-forest/10 text-forest' : 'bg-destructive/10 text-destructive'}`}>{item.paid_status}</span>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {item.paid_status === 'unpaid' && item.stripe_checkout_session_id && <Button variant="outline" size="sm" className="rounded-full" disabled={checkingCharge !== null} onClick={() => verifyCharge(item.id)}>{checkingCharge === item.id ? 'Checking…' : 'Check card payment'}</Button>}
-                    <Button variant="ghost" size="sm" className="rounded-full" onClick={() => { setSelected(item.id); selectTab('superbills'); }}>View receipt</Button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      </TabsContent>
-
-      <TabsContent value="superbills" forceMount hidden={tab !== 'superbills'} className="mt-0 space-y-8">
-        <section aria-labelledby="superbill-title" className="space-y-3">
-          {heading('superbill-title', 'Make a', 'superbill')}
-          {loading ? <BrandLoader /> : failed ? (
-            <div role="alert" className="space-y-2"><p>We couldn't load your receipts or billing details.</p><Button variant="outline" onClick={() => { setLoading(true); setRevision(value => value + 1); }}>Retry</Button></div>
-          ) : (
             <>
-              <Select value={selected} onValueChange={setSelected}>
-                <SelectTrigger aria-label="Session to preview" className="h-12 rounded-2xl bg-card"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="sample">Sample superbill (not for claims)</SelectItem>
-                  {charges.map(item => <SelectItem key={item.id} value={item.id}>{[(item.client_id && names[item.client_id]) || null, niceDate(item.session_date), money(item.amount, item.currency), item.paid_status].filter(Boolean).join(' · ')}</SelectItem>)}
-                </SelectContent>
-              </Select>
-              {charges.length === 0 && <p className="px-1 text-[13px] text-muted-foreground">No session charges yet. Log one in a client's workspace.</p>}
-              <div className="rounded-2xl border border-border/70 bg-card p-4" aria-label="Superbill preview">
-                <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-forest">{charge ? 'Session receipt' : 'Sample only · not for claims'}</p>
-                <h3 className="mt-1 font-display text-[20px]">Superbill</h3>
-                <dl className="mt-2 text-[13.5px]">
-                  {receiptRows.map(([label, value]) => (
-                    <div key={label} className="flex justify-between gap-3 border-t border-border/50 py-2 first:border-t-0">
-                      <dt className="text-muted-foreground">{label}</dt><dd className="break-words text-right font-semibold">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                {missingDetails > 0 && (
-                  <p className="mt-3 rounded-xl bg-destructive/5 px-3 py-2.5 text-[13px] text-foreground">
-                    {missingDetails} receipt {missingDetails === 1 ? 'detail' : 'details'} missing. Add them under Receipt details below.
-                  </p>
-                )}
+              <div role="group" aria-label="Show payments" className="flex gap-2">
+                {([['all', 'All'], ['paid', 'Paid'], ['unpaid', 'Waiting']] as const).map(([id, label]) => (
+                  <button key={id} type="button" aria-pressed={paymentFilter === id} onClick={() => setPaymentFilter(id)}
+                    className={`min-h-10 rounded-full border px-4 text-[13.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${paymentFilter === id ? 'border-forest bg-forest text-forest-foreground' : 'border-border/70 bg-card text-foreground hover:bg-muted'}`}>
+                    {label}
+                  </button>
+                ))}
               </div>
-              <Button onClick={download} disabled={downloading} className="h-12 w-full gap-2 rounded-full">{downloading ? <BrandLoader className="h-4 w-4" /> : <Download className="h-4 w-4" aria-hidden="true" />}{charge ? 'Download superbill' : 'Download sample PDF'}</Button>
-              <p className="px-1 text-[12.5px] text-muted-foreground">A superbill is a receipt clients can send to their insurer. It isn't a claim. You add the clinical codes yourself; check names and insurer rules before sending.</p>
+              {visibleCharges.length === 0 ? <p className="px-1 text-sm text-muted-foreground">Nothing here.</p> : (
+                <ul className="overflow-hidden rounded-2xl border border-border/70 bg-card" aria-label="Session payment records">
+                  {visibleCharges.map(item => (
+                    <li key={item.id} className="border-b border-border/60 last:border-b-0">
+                      <button type="button" onClick={() => setReceiptFor(item.id)} className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+                        <span className="min-w-0">
+                          <span className="block truncate text-[15px] font-semibold">{clientNameOf(item) || 'Client'}</span>
+                          <span className="block text-[12.5px] text-muted-foreground">{niceDate(item.session_date)}{item.paid_via ? ` · ${item.paid_via === 'card' ? 'card' : 'recorded by you'}` : ''}</span>
+                        </span>
+                        <span className="flex shrink-0 items-center gap-2">
+                          <span className="text-right">
+                            <span className="block text-[14.5px] font-bold">{money(item.amount, item.currency)}</span>
+                            {statusPill(item)}
+                          </span>
+                          <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <p className="px-1 text-[12.5px] text-muted-foreground">Tap a payment for its receipt.</p>
             </>
           )}
         </section>
-        <section aria-labelledby="receipt-details-title" className="space-y-3">
-          {heading('receipt-details-title', 'Receipt', 'details')}
-          <div className="rounded-2xl border border-border/70 bg-card p-4"><BillingDetailsCard therapistId={user.id} onSaved={() => setRevision(value => value + 1)} /></div>
-        </section>
+        <Dialog open={!!receiptCharge} onOpenChange={(open) => { if (!open) setReceiptFor(null); }}>
+          <DialogContent className="max-w-md rounded-3xl">
+            <DialogHeader>
+              <DialogTitle className="font-display text-[22px] font-normal">{receiptCharge ? clientNameOf(receiptCharge) || 'Client' : ''}</DialogTitle>
+              <DialogDescription>{receiptCharge ? `${niceDate(receiptCharge.session_date)} · ${money(receiptCharge.amount, receiptCharge.currency)}` : ''}</DialogDescription>
+            </DialogHeader>
+            {receiptCharge && (
+              <div className="space-y-4">
+                {preview(receiptCharge)}
+                <div className="flex flex-col gap-2">
+                  {receiptCharge.paid_status === 'unpaid' && receiptCharge.stripe_checkout_session_id && (
+                    <Button variant="outline" className="h-11 rounded-full" disabled={checkingCharge !== null} onClick={() => verifyCharge(receiptCharge.id)}>{checkingCharge === receiptCharge.id ? 'Checking…' : 'Check card payment'}</Button>
+                  )}
+                  <Button className="h-11 gap-2 rounded-full" disabled={downloading !== null} onClick={() => download(receiptCharge)}>
+                    {downloading === receiptCharge.id ? <BrandLoader className="h-4 w-4" /> : <Download className="h-4 w-4" aria-hidden="true" />}Download superbill
+                  </Button>
+                </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+      </TabsContent>
+
+      <TabsContent value="superbills" forceMount hidden={tab !== 'superbills'} className="mt-0 space-y-3">
+        <div className="px-1">
+          <h2 id="superbill-title" className="font-display text-[22px] leading-tight text-foreground">Superbills</h2>
+          <p className="mt-1 text-[13px] text-muted-foreground">A receipt clients can send to their insurer.</p>
+        </div>
+        {loading ? <BrandLoader /> : failed ? (
+          <div role="alert" className="space-y-2"><p>We couldn't load your receipts or billing details.</p><Button variant="outline" onClick={() => { setLoading(true); setRevision(value => value + 1); }}>Retry</Button></div>
+        ) : charges.length === 0 ? (
+          <p className="rounded-2xl border border-border/70 bg-card p-4 text-sm text-muted-foreground">No sessions to bill yet. Each paid or logged session appears here with its own PDF.</p>
+        ) : (
+          <ul aria-labelledby="superbill-title" className="overflow-hidden rounded-2xl border border-border/70 bg-card">
+            {charges.map(item => {
+              const who = clientNameOf(item) || 'Client';
+              return (
+                <li key={item.id} className="flex items-center gap-3 border-b border-border/60 px-4 py-3.5 last:border-b-0">
+                  <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sage-pale text-forest"><FileText className="h-4 w-4" /></span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[15px] font-semibold">{who} · {niceDate(item.session_date)}</p>
+                    <p className="text-[12.5px] text-muted-foreground">{money(item.amount, item.currency)} · {item.paid_status === 'unpaid' ? 'waiting' : item.paid_status}{item.cpt_code ? '' : ' · codes missing'}</p>
+                  </div>
+                  <Button variant="outline" size="sm" className="h-10 shrink-0 gap-1.5 rounded-full" disabled={downloading !== null} aria-label={`Download superbill for ${who}, ${niceDate(item.session_date)}`} onClick={() => download(item)}>
+                    {downloading === item.id ? <BrandLoader className="h-4 w-4" /> : <Download className="h-4 w-4" aria-hidden="true" />}PDF
+                  </Button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+
+        <Collapsible className="rounded-2xl border border-border/70 bg-card">
+          <CollapsibleTrigger className={foldTrigger}>
+            <span>
+              <span className="block text-[15px] font-semibold text-foreground">Your details on receipts</span>
+              <span className="block text-[12.5px] text-muted-foreground">{loading ? '' : missingLabels.length ? `${missingLabels.length} missing: ${missingLabels.join(', ')}` : 'All added'}</span>
+            </span>
+            <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" aria-hidden="true" />
+          </CollapsibleTrigger>
+          <CollapsibleContent forceMount className="px-4 pb-4 data-[state=closed]:hidden">
+            <BillingDetailsCard therapistId={user.id} onSaved={() => setRevision(value => value + 1)} />
+          </CollapsibleContent>
+        </Collapsible>
+
+        <Collapsible className="rounded-2xl border border-border/70 bg-card">
+          <CollapsibleTrigger className={foldTrigger}>
+            <span className="text-[15px] font-semibold text-foreground">See a sample superbill</span>
+            <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" aria-hidden="true" />
+          </CollapsibleTrigger>
+          <CollapsibleContent className="space-y-3 px-4 pb-4">
+            <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-forest">Sample only · not for claims</p>
+            {preview(null)}
+            <Button variant="outline" onClick={() => download(null)} disabled={downloading !== null} className="h-11 w-full gap-2 rounded-full">{downloading === 'sample' ? <BrandLoader className="h-4 w-4" /> : <Download className="h-4 w-4" aria-hidden="true" />}Download sample PDF</Button>
+          </CollapsibleContent>
+        </Collapsible>
+        <p className="px-1 text-[12.5px] text-muted-foreground">A superbill isn't a claim. You add the clinical codes yourself; check names and insurer rules before sending.</p>
       </TabsContent>
 
       <TabsContent value="your-plan" forceMount hidden={tab !== 'your-plan'} className="mt-0 space-y-6">
