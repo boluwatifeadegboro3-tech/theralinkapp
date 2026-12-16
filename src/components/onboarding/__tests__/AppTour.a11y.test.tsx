@@ -65,12 +65,12 @@ describe("AppTour accessibility", () => {
     __resetDashboardPaintedForTests();
   });
 
-  it("has no axe violations on the centered welcome step (no spotlight target, Back hidden)", async () => {
+  it("has no axe violations on the first step with no on-screen target (centered card, Back hidden)", async () => {
     authAs("client");
     const { container } = render(<AppTour />, { initialEntries: ["/dashboard"] });
     markDashboardPainted("/dashboard");
 
-    await waitFor(() => expect(screen.getByText("Welcome to Theralink")).toBeInTheDocument(), { timeout: 2000 });
+    await waitFor(() => expect(screen.getByText("Your plan for today")).toBeInTheDocument(), { timeout: 2000 });
     expect(await axe(container)).toHaveNoViolations();
   });
 
@@ -78,24 +78,23 @@ describe("AppTour accessibility", () => {
     authAs("client");
     const { container } = render(
       <>
-        {/* Matches the client tour's second step (spotlight: 'let-it-out'),
-            which also carries a real `action` button. */}
-        <div data-tour="let-it-out">Home</div>
+        {/* Matches the client tour's first two steps (focus-today, right-now). */}
+        <div data-tour="focus-today">Today</div>
+        <div data-tour="right-now">Moments</div>
         <AppTour />
       </>,
       { initialEntries: ["/dashboard"] },
     );
     markDashboardPainted("/dashboard");
 
-    await waitFor(() => expect(screen.getByText("Welcome to Theralink")).toBeInTheDocument(), { timeout: 2000 });
-    fireEvent.click(screen.getByRole("button", { name: "Show me" }));
-    await waitFor(() => expect(screen.getByText("When something's heavy")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Your plan for today")).toBeInTheDocument(), { timeout: 2000 });
     await waitFor(() => expect(screen.getByTestId("tour-spotlight-highlight")).toBeInTheDocument());
 
     // Advance once more so the Back button (icon-only) is also showing.
     await waitFor(() => expect(screen.getAllByRole("button", { name: "Next" })).toHaveLength(1));
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    await waitFor(() => expect(screen.getByRole("heading", { name: "Moments" })).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole("heading", { name: "When something is hard" })).toBeInTheDocument());
+    expect(await axe(container)).toHaveNoViolations();
     expect(screen.getByRole("button", { name: "Previous step" })).toBeInTheDocument();
 
     expect(await axe(container)).toHaveNoViolations();

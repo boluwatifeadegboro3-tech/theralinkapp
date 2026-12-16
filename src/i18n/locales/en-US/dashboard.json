@@ -836,7 +836,10 @@
       "showFewer": "Show fewer",
       "next": "Next",
       "markDoneShort": "Mark done",
-      "markDoneAria": "Mark done: {{title}}"
+      "markDoneAria": "Mark done: {{title}}",
+      "startHereLabel": "Start here · 30 sec",
+      "startHereTitle": "Check in: how are you today?",
+      "startHereBody": "Three quick taps. It shapes the steps below."
     },
     "checkInPrompt": {
       "title": "How are you today?",
@@ -1780,6 +1783,19 @@
       "moments": {
         "title": "Moments",
         "body": "Short guided steps for a hard moment, picked from what you told us. Not listed? Make your own."
+      },
+      "planToday": {
+        "title": "Your plan for today",
+        "body": "Start with a 30-second check-in. Your steps for today sit underneath. Tick them off as you go."
+      },
+      "whenHard": {
+        "title": "When something is hard",
+        "body": "Pick the closest Moment for short, practical steps. The ones that match what you told us come first."
+      },
+      "alwaysHere": {
+        "title": "Thera and Calm now are always here",
+        "body": "Talk it through with Thera, write it out, or use Calm now when it all feels too much.",
+        "cta": "Done"
       }
     },
     "therapist": {

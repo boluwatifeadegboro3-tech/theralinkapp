@@ -42,7 +42,7 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
     { icon: Users, title: t('clientLanding.f4Title', 'People, when you need them'), body: t('clientLanding.f4Body', 'A therapist, only if you want one.') },
   ];
   const whatItIs = [
-    { when: t('clientLanding.w1When', 'In a hard moment'), title: t('clientLanding.w1Title', 'Help that takes two minutes'), body: t('clientLanding.w1Body', 'Guided breathing, grounding and thought exercises for panic, spiralling thoughts, anger or a night you cannot sleep.') },
+    { when: t('clientLanding.w1When', 'In a hard moment'), title: t('clientLanding.w1Title', 'Help that takes two minutes'), body: t('clientLanding.w1Body', 'Practical steps for panic, spiralling thoughts, anger or a night you cannot sleep, chosen for what is going on.') },
     { when: t('clientLanding.w2When', 'Day to day'), title: t('clientLanding.w2Title', 'One small step, chosen for today'), body: t('clientLanding.w2Body', 'A 30-second check-in, a short step built around what you want help with, and reads that explain what you are feeling.') },
     { when: t('clientLanding.w3When', 'With your therapist'), title: t('clientLanding.w3Title', 'Stay connected between sessions'), body: t('clientLanding.w3Body', 'If you see a therapist, they can send you practices and see only what you choose to share, so each session starts where you are.') },
   ];
