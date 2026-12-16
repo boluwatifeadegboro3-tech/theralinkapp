@@ -18,6 +18,7 @@ import { isValidAppRoute } from '@/lib/appRoutes';
 import { resumeStepFor, saveActiveActivity, clearActiveActivity } from '@/lib/activeActivity';
 import { AlertTriangle, Pause, Play, ArrowRight, Check, PenLine, MessageCircle } from 'lucide-react';
 import { theraFromMoment } from '@/lib/momentContinuity';
+import { lastWrittenStep, saveMomentNextStep } from '@/lib/rememberedMoment';
 import { canAdvanceAfterNarration, momentPracticeDuration } from '@/lib/momentPractice';
 import { variantFor } from '@/lib/momentVariants';
 import { useMomentVersions } from '@/hooks/useMomentVersions';
@@ -164,6 +165,11 @@ export function GuidedStepsMoment({
   }, [current?.kind, done, stage]);
 
   const finish = async (nextEngaged: number[], answerSnapshot = answers) => {
+    // Thera can ask how the planned step went, next time they open a chat.
+    if (user?.id) {
+      const planned = lastWrittenStep(steps, answerSnapshot);
+      if (planned) saveMomentNextStep(user.id, { route, title: resumeTitle, ...planned });
+    }
     const written = Object.fromEntries(
       Object.entries(answerSnapshot).map(([k, v]) => [k, v.trim()]).filter(([, v]) => v),
     );

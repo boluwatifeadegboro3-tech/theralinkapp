@@ -288,5 +288,21 @@
       "I just need to vent",
       "Sit with me for a bit"
     ]
+  },
+  "remembered": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "intro": "{{day}} you did a Moment. You planned a next step:",
+    "ask": "How did it go?",
+    "did": "I did it",
+    "notYet": "Not yet",
+    "else": "Something else is on my mind",
+    "message": "About my \"{{title}}\" Moment from {{day}}: my next step was \"{{step}}\". {{reply}}",
+    "note": "Thera remembers your Moments for a week.",
+    "change": "Change in Settings",
+    "helpedBefore": "Helped you before · Open it",
+    "todayPlain": "today",
+    "yesterdayPlain": "yesterday",
+    "onDay": "On {{day}}"
   }
 }

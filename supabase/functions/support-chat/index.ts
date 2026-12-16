@@ -123,6 +123,39 @@ Add suggestion chips only when they genuinely help the person take a next step. 
   Example: [CHIPS] Try the Worry Tree::tool:worry-tree | Not now
 - Never include the [CHIPS] line anywhere except the final line.`;
 
+/** Moments they said left them feeling better, newest first, one per Moment. */
+interface HelpedMoment { slug: string; title: string; at: string }
+// deno-lint-ignore no-explicit-any
+async function recentHelpedMoments(client: any, userId: string): Promise<HelpedMoment[]> {
+  const since = new Date(Date.now() - 60 * 86400000).toISOString();
+  const { data } = await client
+    .from("action_completions")
+    .select("action_title, route, completed_at")
+    .eq("user_id", userId)
+    .eq("action_source", "moment")
+    .eq("found_helpful", true)
+    .gte("completed_at", since)
+    .order("completed_at", { ascending: false })
+    .limit(40);
+  const out: HelpedMoment[] = [];
+  for (const row of (data ?? []) as { action_title: string; route: string | null; completed_at: string }[]) {
+    const m = /^\/moments\/([a-z0-9-]{2,40})$/.exec(row.route ?? "");
+    if (!m || out.some((h) => h.slug === m[1])) continue;
+    out.push({ slug: m[1], title: String(row.action_title ?? "").slice(0, 60), at: row.completed_at.slice(0, 10) });
+    if (out.length >= 6) break;
+  }
+  return out;
+}
+
+function helpedMomentsSection(items: HelpedMoment[]): string {
+  if (!items.length) return "";
+  const list = items.map((h) => `- "${h.title}" (slug: ${h.slug}), felt better after on ${h.at}`).join("\n");
+  return `\n\n## Theralink Moments that helped them before
+${list}
+When what they describe now clearly fits one of these, you may suggest it once in the conversation: say briefly that it helped them before and when (e.g. "last week"), and what it does for this situation. Then make one chip a link to it, written as "<its title>::moment:<slug>" with the title and <slug> exactly as in the list above, e.g. [CHIPS] ${items[0].title}::moment:${items[0].slug} | Keep talking
+Never suggest one while they are venting, grieving or in distress, never after a crisis acknowledgement, and never more than once per conversation.`;
+}
+
 // Empty. adaptive guidance now lives inside the main prompt.
 const ADAPTIVE_PROMPT = ``;
 
@@ -867,10 +900,19 @@ Threads running through their recent check-ins: ${distinct.join(", ")}. Referenc
     }
 
     let systemPrompt = SYSTEM_PROMPT + ADAPTIVE_PROMPT + userContext;
-    try {
-      const mw = formatMomentWriting(await recentMomentWriting(supabase, authenticatedUserId, 14, 8));
-      if (mw) systemPrompt += `\n\n## Things they wrote recently in moments and exercises (their own words; use only when relevant to what they are doing now, never quote back verbatim at length)\n${mw}`;
-    } catch (_) { /* optional context */ }
+    // What they did in Moments is remembered only while AI memory is on.
+    let rememberMoments = true;
+    try { rememberMoments = consentAllows(await getAiConsent(supabase, authenticatedUserId), "memory"); } catch (_) { rememberMoments = false; }
+    if (rememberMoments) {
+      try {
+        const mw = formatMomentWriting(await recentMomentWriting(supabase, authenticatedUserId, 14, 8));
+        if (mw) systemPrompt += `\n\n## Things they wrote recently in moments and exercises (their own words; use only when relevant to what they are doing now, never quote back verbatim at length)\n${mw}`;
+      } catch (_) { /* optional context */ }
+      try {
+        const helped = helpedMomentsSection(await recentHelpedMoments(supabase, authenticatedUserId));
+        if (helped) systemPrompt += helped;
+      } catch (_) { /* optional context */ }
+    }
 
     if (pausedMoment) {
       systemPrompt += `\n\n## They paused an exercise to talk\nThey stepped out of the Theralink exercise "${pausedMoment}" partway through to talk to you. Their place is saved. Listen first and help with what they bring. Once they seem lighter or the conversation is winding down (they say thanks, okay, that helps, I feel better, or have nothing more to add), ask once, briefly, whether they would like to go back and finish the exercise, and end that reply with exactly: [CHIPS] Back to my Moment | Not yet\nAsk at most once. If they say not yet, do not ask again unless they bring it up. Never ask while they are distressed or after a crisis acknowledgement.`;

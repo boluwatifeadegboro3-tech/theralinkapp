@@ -30,3 +30,17 @@ describe("ChatMessage: bring to my next session", () => {
     expect(screen.queryByRole("button", { name: /next session/i })).toBeNull();
   });
 });
+
+describe("ChatMessage: a Moment that helped before", () => {
+  it("shows a Moment card for a known Moment and a plain chip for the rest", async () => {
+    const onChipClick = vi.fn();
+    const ai = { id: "m2", role: "assistant" as const, content: "Last week this helped.", timestamp: new Date(), chips: ["I'm overthinking::moment:overthinking", "Keep talking"] };
+    const { container } = render(<ChatMessage message={ai} onChipClick={onChipClick} />);
+    const card = screen.getByRole("button", { name: /I'm overthinking/ });
+    expect(screen.getByRole("button", { name: "Keep talking" })).toBeInTheDocument();
+    expect(screen.queryByText(/::moment/)).toBeNull();
+    expect(await axe(container)).toHaveNoViolations();
+    card.click();
+    expect(onChipClick).toHaveBeenCalledWith("I'm overthinking::moment:overthinking");
+  });
+});

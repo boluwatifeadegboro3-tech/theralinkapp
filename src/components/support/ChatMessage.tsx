@@ -1,7 +1,7 @@
 import { BringToSessionButton } from '@/components/session/BringToSessionButton';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Copy, Check } from 'lucide-react';
+import { Copy, Check, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import ReactMarkdown from 'react-markdown';
@@ -9,6 +9,8 @@ import type { Message } from '@/hooks/useSupportChat';
 import { ConversationInsightCard } from './ConversationInsightCard';
 import type { ConversationAnalysis } from '@/hooks/useSupportChat';
 import { parseToolChip } from '@/lib/toolkitTools';
+import { parseMomentChip } from '@/lib/momentChip';
+import { momentImageForPath } from '@/lib/momentImages';
 import theralinkLogo from '@/assets/theralink-logo.webp';
 import { useTranslation } from 'react-i18next';
 
@@ -120,19 +122,44 @@ export function ChatMessage({ message, analysis, onChipClick, offerSessionTopic 
               </div>
             )}
 
+            {/* A Moment that helped before, offered as a card Thera links to. */}
+            {!isUser && onChipClick && message.chips?.map((chip) => {
+              const { label, route } = parseMomentChip(chip);
+              if (!route) return null;
+              const photo = momentImageForPath(route);
+              return (
+                <button
+                  key={`moment-${chip}`}
+                  type="button"
+                  onClick={() => onChipClick(chip)}
+                  className="mt-2 flex w-full max-w-sm items-center gap-3 rounded-2xl border border-border/70 bg-card p-2.5 pr-3 text-left hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <span className="h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-sage-pale" aria-hidden="true">
+                    {photo && <img src={photo} alt="" className="h-full w-full object-cover" loading="lazy" />}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[15px] font-semibold text-foreground">{label}</span>
+                    <span className="block text-[12.5px] text-muted-foreground">{t('support:remembered.helpedBefore', 'Helped you before · Open it')}</span>
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                </button>
+              );
+            })}
+
             {/* Suggestion chips — grouped with the bubble they belong to. */}
-            {!isUser && message.chips && message.chips.length > 0 && (
+            {!isUser && message.chips && message.chips.some((chip) => !parseMomentChip(chip).route || !onChipClick) && (
               <div className="mt-2 flex flex-wrap gap-1.5 px-0.5">
-                {message.chips.map((chip) => (
+                {message.chips.filter((chip) => !parseMomentChip(chip).route || !onChipClick).map((chip) => (
                   <button
                     key={chip}
                     type="button"
                     onClick={() => onChipClick?.(chip)}
                     className="text-xs font-medium px-3 py-1.5 rounded-full border border-accent/60 bg-accent text-accent-foreground hover:bg-accent/80 transition-colors"
                   >
-                    {/* A tool-linked chip carries a "::tool:<id>" marker for
+                    {/* A tool-linked chip carries a "::tool:<id>" marker (and a
+                        Moment link a "::moment:<slug>" marker) for
                         onChipClick to parse — never shown to the user. */}
-                    {parseToolChip(chip).label}
+                    {parseToolChip(parseMomentChip(chip).label).label}
                   </button>
                 ))}
               </div>
