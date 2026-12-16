@@ -23,13 +23,11 @@ export { PendingClientCard } from './PendingClientCard';
 export { ClientsTab } from './ClientsTab';
 export type { MoodFilter } from './ClientsTab';
 export { SessionPrepTab } from './SessionPrepTab';
-export { SessionSnapshotStrip } from './SessionSnapshotStrip';
 export { ClientDetailSheet } from './ClientDetailSheet';
 export { TherapistWorkspace } from './TherapistWorkspace';
 export { ProposeSessionDialog } from './ProposeSessionDialog';
 export { SessionSlotPicker } from './SessionSlotPicker';
 export { ClientTriageList } from './ClientTriageList';
-export { ClientPatternDetection } from './ClientPatternDetection';
 export { CaseloadHealth } from './CaseloadHealth';
 
 // New command center components

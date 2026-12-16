@@ -5,7 +5,6 @@ import { render, waitFor } from "@/test/test-utils";
 const mockUser = vi.hoisted(() => ({ id: "therapist-1" }));
 vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser }) }));
 vi.mock("../ClientOverviewInsights", () => ({ ClientOverviewInsights: () => <div data-testid="overview-insights" /> }));
-vi.mock("../ClientNudgeCard", () => ({ ClientNudgeCard: () => <div data-testid="nudge-card" /> }));
 
 const checkIns = [{ id: "ci1", mood_int: 2, stress_int: 9, created_at: new Date().toISOString() }];
 const riskFlags = [{ id: "rf1", reason: "High distress check-in", resolved: false, created_at: new Date().toISOString(), checkin_id: "ci1" }];

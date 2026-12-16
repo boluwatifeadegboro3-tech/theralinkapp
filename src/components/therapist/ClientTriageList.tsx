@@ -13,7 +13,7 @@ interface TriageItem {
   severity: 'critical' | 'warning';
   statusTag: string;
   statusColor: string;
-  /** Lower comes first: safety, mood drop, then quiet clients (longest first). */
+  /** Lower comes first: safety, then quiet clients (longest first). */
   rank: number;
 }
 
@@ -50,12 +50,6 @@ export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTria
       }
 
       if (daysConnected < 7) continue;
-
-      if (client.moodTrend === 'down') {
-        const days = client.lastCheckIn ? differenceInDays(new Date(), new Date(client.lastCheckIn.created_at)) : null;
-        items.push({ client, reason: t('clientTriageList.reasonMoodDropped'), lastActivity: getLastActivity(client), severity: 'warning', statusTag: days != null ? t('clientTriageList.tagMoodDroppedDays', { count: Math.max(1, days), defaultValue_one: 'Mood dropped · {{count}} day', defaultValue_other: 'Mood dropped · {{count}} days' }) : t('clientTriageList.tagMoodDropped', 'Mood dropped'), statusColor: 'bg-secondary/15 text-secondary', rank: 1 });
-        continue;
-      }
 
       if (client.lastCheckIn) {
         const daysSince = differenceInDays(new Date(), new Date(client.lastCheckIn.created_at));

@@ -5,7 +5,7 @@ import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState, useMemo } from 'react';
 import { useNavigate, Link, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, TrendingUp, TrendingDown, Minus, Calendar, CheckCircle2, AlertTriangle, BookOpen, Target, Brain, FileText, Clock, BarChart3, StickyNote, MessageCircle, Video, Heart, ClipboardEdit } from 'lucide-react';
+import { ArrowLeft, Calendar, CheckCircle2, AlertTriangle, BookOpen, Target, Brain, FileText, Clock, StickyNote, MessageCircle, Video, Heart, ClipboardEdit } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -21,11 +21,9 @@ import { AssessmentHistory, AssessmentTrendChart } from '@/components/assessment
 import { useClinicalAssessments } from '@/hooks/useClinicalAssessments';
 import { subDays, differenceInDays } from 'date-fns';
 import { format } from '@/lib/dateFormat';
-import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 import { ChatWindow, ScheduleVideoModal, VideoSessionCard } from '@/components/communication';
 import { VideoSession, useVideoSessions } from '@/hooks/useVideoSessions';
 import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
-import { entriesWithNumericMood } from '@/lib/checkin/moodStats';
 import { humanizeValue } from '@/lib/humanLabels';
 import { normaliseLifeExperiences, getItemLabel } from '@/lib/lifeExperiences';
 
@@ -575,33 +573,6 @@ export default function TherapistClient() {
     }
   };
 
-  // Calculate mood trend. A shared Moment reflection routinely has no
-  // mood_int recorded, so it's excluded here rather than counted as a 0 —
-  // averaging in a null would both throw (null has no arithmetic identity
-  // issue in JS, it coerces to 0) and silently skew the trend toward "down"
-  // every time one is mixed in with ordinary check-ins.
-  const withMood = entriesWithNumericMood(checkIns);
-  const moodTrend = (() => {
-    if (withMood.length < 3) return 'stable';
-    const recent = withMood.slice(-3);
-    const older = withMood.slice(-6, -3);
-    if (older.length === 0) return 'stable';
-
-    const recentAvg = recent.reduce((a, b) => a + b.mood_int, 0) / recent.length;
-    const olderAvg = older.reduce((a, b) => a + b.mood_int, 0) / older.length;
-
-    if (recentAvg - olderAvg > 0.5) return 'up';
-    if (olderAvg - recentAvg > 0.5) return 'down';
-    return 'stable';
-  })();
-
-  // Chart data
-  const chartData = checkIns.map(c => ({
-    date: format(new Date(c.created_at), 'MMM d'),
-    mood: c.mood_int,
-    stress: c.stress_int,
-  }));
-
   // All feeling tags from check ins
   const allFeelingTags = checkIns.flatMap(c => c.feeling_tags || []);
 
@@ -752,26 +723,7 @@ export default function TherapistClient() {
 
         {/* Quick Stats. only for internal clients */}
         {!client.is_external && (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
-            <div className="rounded-[18px] bg-card border border-card-border p-4">
-              <div className="flex items-center gap-3">
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                  moodTrend === 'up' ? 'bg-success/10' :
-                  moodTrend === 'down' ? 'bg-destructive/10' : 'bg-muted'
-                }`}>
-                  {moodTrend === 'up' && <TrendingUp className="h-5 w-5 text-success" />}
-                  {moodTrend === 'down' && <TrendingDown className="h-5 w-5 text-destructive" />}
-                  {moodTrend === 'stable' && <Minus className="h-5 w-5 text-muted-foreground" />}
-                </div>
-                <div>
-                  <p className="font-display font-light text-2xl tabular-nums">
-                    {withMood.length > 0 ? withMood[withMood.length - 1].mood_int.toFixed(0) : '-'}
-                  </p>
-                  <p className="text-xs text-muted-foreground">{t('clientDetail.stats.latestMood')}</p>
-                </div>
-              </div>
-            </div>
-
+          <div className="grid grid-cols-3 gap-3 mb-8">
             <div className="rounded-[18px] bg-card border border-card-border p-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
@@ -882,56 +834,6 @@ export default function TherapistClient() {
                       </p>
                     </div>
                   ))}
-                </CardContent>
-              </Card>
-            )}
-
-            {/* Mood/Stress Chart */}
-            {chartData.length > 0 && (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <BarChart3 className="h-5 w-5" />
-                    {t('clientDetail.thirtyDayTrend')}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="h-64">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <LineChart data={chartData}>
-                        <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                        <XAxis dataKey="date" className="text-xs" />
-                        <YAxis domain={[0, 10]} className="text-xs" />
-                        <Tooltip />
-                        <Line 
-                          type="monotone" 
-                          dataKey="mood" 
-                          stroke="hsl(var(--primary))" 
-                          strokeWidth={2}
-                          dot={{ fill: 'hsl(var(--primary))' }}
-                          name="Mood"
-                        />
-                        <Line 
-                          type="monotone" 
-                          dataKey="stress" 
-                          stroke="hsl(var(--destructive))" 
-                          strokeWidth={2}
-                          dot={{ fill: 'hsl(var(--destructive))' }}
-                          name="Stress"
-                        />
-                      </LineChart>
-                    </ResponsiveContainer>
-                  </div>
-                  <div className="flex justify-center gap-6 mt-4">
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 rounded-full bg-primary" />
-                      <span className="text-sm text-muted-foreground">{t('clientDetail.mood')}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 rounded-full bg-destructive" />
-                      <span className="text-sm text-muted-foreground">{t('clientDetail.stress')}</span>
-                    </div>
-                  </div>
                 </CardContent>
               </Card>
             )}
@@ -1102,16 +1004,6 @@ export default function TherapistClient() {
                           <p className="text-sm text-muted-foreground">
                             {format(new Date(checkIn.created_at), 'h:mm a')}
                           </p>
-                        </div>
-                        <div className="flex gap-4 text-sm">
-                          <div className="text-center">
-                            <p className="font-display font-light text-2xl tabular-nums text-primary">{checkIn.mood_int ?? '—'}</p>
-                            <p className="text-xs text-muted-foreground">{t('clientDetail.mood')}</p>
-                          </div>
-                          <div className="text-center">
-                            <p className="font-display font-light text-2xl tabular-nums text-destructive">{checkIn.stress_int ?? '—'}</p>
-                            <p className="text-xs text-muted-foreground">{t('clientDetail.stress')}</p>
-                          </div>
                         </div>
                       </div>
                       {checkIn.feeling_tags && checkIn.feeling_tags.length > 0 && (

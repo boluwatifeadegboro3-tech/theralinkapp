@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { AlertTriangle, Check, MessageCircle, Plus, TrendingDown, Trash2 } from 'lucide-react';
+import { AlertTriangle, Check, MessageCircle, Plus, Trash2 } from 'lucide-react';
 import type { Client } from './types';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
@@ -65,9 +65,6 @@ export function TherapistTaskManager({ clients }: TherapistTaskManagerProps) {
     if (c.hasRiskFlag) suggestions.push({ key: `risk-${c.id}`, client: name, icon: AlertTriangle,
       text: t('taskManager.suggestCheckOn', 'Check on {{name}}', { name }),
       reason: t('taskManager.reasonRisk', 'Flagged for attention') });
-    if (c.moodTrend === 'down') suggestions.push({ key: `mood-${c.id}`, client: name, icon: TrendingDown,
-      text: t('taskManager.suggestReview', "Review {{name}}'s week", { name }),
-      reason: t('taskManager.reasonMood', 'Mood is dropping this week') });
     if ((c.unreadMessages ?? 0) > 0) suggestions.push({ key: `reply-${c.id}`, client: name, icon: MessageCircle,
       text: t('taskManager.suggestReply', 'Reply to {{name}}', { name }),
       reason: t('taskManager.reasonReply', 'Sent you a message') });

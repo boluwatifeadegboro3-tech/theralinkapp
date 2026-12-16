@@ -24,7 +24,8 @@ describe("CaseloadHealth accessibility", () => {
     ];
     const { container } = render(<CaseloadHealth clients={clients} />);
     expect(screen.getByText("Caseload Health")).toBeInTheDocument();
-    expect(screen.getAllByText("1")).toHaveLength(4);
+    expect(screen.getAllByText("1")).toHaveLength(2);
+    expect(screen.queryByText(/improving/i)).not.toBeInTheDocument();
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();
