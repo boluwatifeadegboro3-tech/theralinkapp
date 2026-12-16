@@ -18,8 +18,10 @@ import { useToast } from '@/hooks/use-toast';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { momentReturnRoute, withMomentReturn } from '@/lib/momentContinuity';
 import { parseToolChip, resolveToolkitToolRoute } from '@/lib/toolkitTools';
+import { parseMomentChip } from '@/lib/momentChip';
 import { TheraCrisisDialog } from './TheraCrisisDialog';
 import { TheraModePicker } from './TheraModePicker';
+import { RememberedMomentCard } from './RememberedMomentCard';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { scanLatestTurn } from '@/lib/riskDetection';
 
@@ -196,6 +198,16 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
     // chips" prompt). Anything without the marker — including every chip
     // already sitting in existing conversation history — falls straight
     // through to the unchanged handling below.
+    const moment = parseMomentChip(chip);
+    if (moment.route) {
+      navigate(moment.route);
+      return;
+    }
+    if (moment.label !== chip) {
+      // An unknown Moment: never follow it, just send the words.
+      void doSend(moment.label);
+      return;
+    }
     const { label, toolId } = parseToolChip(chip);
     if (toolId) {
       const route = resolveToolkitToolRoute(toolId);
@@ -328,6 +340,11 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
                   </div>
                 ) : (
                   <>
+                    {!pausedTitle && (
+                      <div className="mt-6 empty:hidden">
+                        <RememberedMomentCard onAnswer={(m) => void doSend(m)} disabled={isLoading} />
+                      </div>
+                    )}
                     <div className="mt-6">
                       <TheraModePicker value={mode} onChange={setMode} disabled={isLoading} />
                     </div>

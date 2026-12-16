@@ -87,6 +87,11 @@ export const MOMENT_IMAGES: Record<string, string> = {
   custom: startingAgainImg,
 };
 
+/** Whether a slug names a real Moment (so a link Thera wrote is never followed blindly). */
+export function isKnownMomentSlug(slug: string): boolean {
+  return slug !== 'custom' && Object.prototype.hasOwnProperty.call(MOMENT_IMAGES, slug);
+}
+
 /** Photo for a moment path such as "/moments/anger" (or undefined). */
 export function momentImageForPath(path: string): string | undefined {
   const m = /^\/moments\/([a-z-]+)/.exec(path);
