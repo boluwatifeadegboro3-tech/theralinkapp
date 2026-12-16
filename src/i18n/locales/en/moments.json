@@ -154,7 +154,16 @@
       "low": "when I felt low",
       "lonely": "when I felt lonely",
       "panicky": "when I felt panicky"
-    }
+    },
+    "movingOn": "Saved. Opening your next step…",
+    "betterSub": "Back to your day",
+    "sameCard": "About the same",
+    "sameSub": "Try something different next",
+    "worseSub": "More support, one step at a time",
+    "howAreYouNowTitle": "How are you now?",
+    "noWrongAnswer": "There's no wrong answer.",
+    "notSafe": "I'm not safe",
+    "notSafeSub": "Get help now, people who can help today"
   },
   "actions": {
     "spiralling": {
@@ -915,7 +924,21 @@
     "signInToSave": "Sign in to save your writing. Your words are still here.",
     "next": "Next",
     "notSavedGuest": "Carry on. Your words aren't saved because you're not signed in.",
-    "journalNeedsAccount": "Your journal is kept in your account, so you will be asked to sign in first."
+    "journalNeedsAccount": "Your journal is kept in your account, so you will be asked to sign in first.",
+    "kickerDone": "{{title}} · Done",
+    "kickerStep": "{{title}} · Step {{current}} of {{total}}",
+    "kicker": "{{title}} · {{count}} short steps",
+    "returnDidNotHelp": "Last time this did not help much, so today the steps are different, including how you settle your body.",
+    "returnHelped": "Welcome back. Last time this helped, so the calming part stays the same and the rest is new.",
+    "returnNew": "Welcome back. The steps are a little different today.",
+    "pickAny": "Pick any that fit.",
+    "inYourWords": "In your own words",
+    "ownPlaceholder": "What is it for you?",
+    "somethingElse": "Something else",
+    "seconds": "seconds",
+    "skip": "Skip",
+    "continue": "Continue",
+    "youDid": "You did:"
   },
   "racing_heart": {
     "headingPlain": "Your heart is racing.",

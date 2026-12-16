@@ -52,8 +52,34 @@ describe('Moment practice and saving', () => {
   it('a final choice saves the selected answer, not the previous render', async () => {
     show([{ icon: Compass, label: 'Choose support', body: '', kind: 'choice', field: 'support', options: ['Ask for help', 'Rest'] }]);
     fireEvent.click(screen.getByRole('button', { name: 'Ask for help' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Finish this Moment' }));
     await waitFor(() => expect(save).toHaveBeenCalledWith({ userId: 'moment-test', toolType: 'test_words', entryData: { support: 'Ask for help' } }));
     expect(await screen.findByTestId('engaged')).toHaveTextContent('true');
+  });
+
+  it('a choice takes several answers plus their own words, saved together', async () => {
+    show([{ icon: Compass, label: 'Choose support', body: '', kind: 'choice', field: 'support', options: ['Ask for help', 'Rest'] }]);
+    expect(screen.getByRole('button', { name: 'Finish this Moment' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Ask for help' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Rest' }));
+    expect(screen.getByRole('button', { name: 'Rest' })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'Something else' }));
+    fireEvent.change(screen.getByRole('textbox', { name: 'In your own words' }), { target: { value: 'A walk outside' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Finish this Moment' }));
+    await waitFor(() => expect(save).toHaveBeenCalledWith({ userId: 'moment-test', toolType: 'test_words', entryData: { support: 'Ask for help; Rest; A walk outside' } }));
+  });
+
+  it('their own words move the matching steps first, the same as tapping that option', async () => {
+    show([
+      { icon: Compass, label: 'What is strongest?', body: '', kind: 'choice', field: 'feel', options: ['Heart', 'Air'], optionTags: ['For a pounding heart', 'For short breath'], optionKeywords: [['heart'], ['breath', 'air']] },
+      { icon: Wind, label: 'Heart step', body: '', forOption: [0], waitForTap: true },
+      { icon: Wind, label: 'Air step', body: '', forOption: [1], waitForTap: true },
+    ]);
+    fireEvent.click(screen.getByRole('button', { name: 'Something else' }));
+    fireEvent.change(screen.getByRole('textbox', { name: 'In your own words' }), { target: { value: 'I am so short of breath' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+    expect(await screen.findByRole('heading', { name: 'Air step' })).toBeInTheDocument();
+    expect(screen.getByText('For short breath')).toBeInTheDocument();
   });
 
   it('practice does not advance while its instructions are below the screen', async () => {
@@ -97,6 +123,9 @@ describe('Moment practice and saving', () => {
     const { container } = show([{ icon: Compass, label: 'Choose support', body: '', kind: 'choice', field: 'support', options: ['Rest', 'Ask for help'] }, { icon: PenLine, label: 'My words', body: '', kind: 'write', field: 'words' }]);
     expect(await axe(container)).toHaveNoViolations();
     fireEvent.click(screen.getByRole('button', { name: 'Rest' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Something else' }));
+    expect(await axe(container)).toHaveNoViolations();
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
     fireEvent.change(screen.getByRole('textbox'), { target: { value: 'I need a pause' } });
     expect(await axe(container)).toHaveNoViolations();
   });
@@ -109,6 +138,7 @@ describe('Moment practice and saving', () => {
         if (step.kind === 'choice' && step.field && step.options?.[0]) {
           expected[step.field] = step.options[0];
           fireEvent.click(screen.getByRole('button', { name: step.options[0] }));
+          fireEvent.click(screen.getByRole('button', { name: /^(Continue|Finish this Moment)$/ }));
         } else if (step.kind === 'write' && step.field) {
           expected[step.field] = `My real answer for ${id}`;
           fireEvent.change(screen.getByRole('textbox'), { target: { value: expected[step.field] } });

@@ -16,7 +16,7 @@ interface MomentChromeProps {
   labelColor?: string;
   crisisColor?: string;
   /** Title, small line and step dots shown on the photo at the top. */
-  hero?: { title: ReactNode; kicker?: string; step?: number; total?: number };
+  hero?: { title: ReactNode; kicker?: string; step?: number; total?: number; compact?: boolean };
   /** Hide the bottom urgent-help link when the screen already shows a safety row with the same link. */
   hideCrisisLink?: boolean;
 }
@@ -38,7 +38,7 @@ export function MomentChrome({ children, hero, hideCrisisLink = false }: MomentC
       className="relative flex min-h-[100dvh] flex-col overflow-x-hidden bg-background text-foreground"
       style={{ fontFamily: 'var(--font-sans)' }}
     >
-      <div className={`relative w-full shrink-0 overflow-hidden ${hero ? 'h-[300px] sm:h-[340px]' : 'h-[200px] sm:h-[240px]'}`}>
+      <div className={`relative w-full shrink-0 overflow-hidden transition-[height] duration-500 ${hero?.compact ? 'h-[92px]' : hero ? 'h-[300px] sm:h-[340px]' : 'h-[200px] sm:h-[240px]'}`}>
         {photo && (
           <motion.img
             src={photo}
@@ -53,8 +53,8 @@ export function MomentChrome({ children, hero, hideCrisisLink = false }: MomentC
             transition={{ duration: 24, ease: 'easeInOut', repeat: Infinity }}
           />
         )}
-        <span className={`absolute inset-0 ${hero ? 'bg-gradient-to-t from-foreground/85 via-foreground/30 to-foreground/10' : 'bg-gradient-to-b from-foreground/20 via-transparent to-background'}`} aria-hidden="true" />
-        <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-3.5 pt-3.5">
+        <span className={`absolute inset-0 ${hero?.compact ? 'bg-foreground/60' : hero ? 'bg-gradient-to-t from-foreground/85 via-foreground/30 to-foreground/10' : 'bg-gradient-to-b from-foreground/20 via-transparent to-background'}`} aria-hidden="true" />
+        <div className={`absolute inset-x-0 top-0 z-10 flex items-center px-3.5 ${hero?.compact ? 'pt-6 pr-5' : 'justify-between pt-3.5'}`}>
           <Button
             type="button"
             variant="ghost"
@@ -65,7 +65,18 @@ export function MomentChrome({ children, hero, hideCrisisLink = false }: MomentC
           >
             <ChevronLeft className="h-5 w-5" strokeWidth={1.8} />
           </Button>
-          {hero?.total && hero.total > 1 && (
+          {hero?.compact ? (
+            <div className="ml-3 min-w-0 flex-1 text-left text-background">
+              {hero.kicker && <p className="truncate text-[12px] opacity-90">{hero.kicker}</p>}
+              {hero.total && hero.total > 1 && (
+                <span className="mt-2 flex gap-1" aria-hidden="true">
+                  {Array.from({ length: hero.total }, (_, i) => (
+                    <span key={i} className={`h-1 flex-1 rounded-full ${i < (hero.step ?? 0) ? 'bg-background' : 'bg-background/35'}`} />
+                  ))}
+                </span>
+              )}
+            </div>
+          ) : hero?.total && hero.total > 1 && (
             <span className="flex gap-1.5" aria-hidden="true">
               {Array.from({ length: hero.total }, (_, i) => (
                 <span key={i} className={`h-1 w-5 rounded-full ${i < (hero.step ?? 0) ? 'bg-background' : 'bg-background/40'}`} />
@@ -74,8 +85,8 @@ export function MomentChrome({ children, hero, hideCrisisLink = false }: MomentC
           )}
         </div>
         {hero && (
-          <div className="absolute inset-x-0 bottom-0 z-10 mx-auto max-w-md px-5 pb-5 text-left text-background md:max-w-2xl">
-            {hero.kicker && <p className="text-[13px] opacity-90">{hero.kicker}</p>}
+          <div className={hero.compact ? 'sr-only' : 'absolute inset-x-0 bottom-0 z-10 mx-auto max-w-md px-5 pb-5 text-left text-background md:max-w-2xl'}>
+            {hero.kicker && !hero.compact && <p className="text-[13px] opacity-90">{hero.kicker}</p>}
             <h1 className="mt-1.5 font-display text-[30px] leading-[1.12] [&_em]:italic">{hero.title}</h1>
             {hero.step && hero.total && <p className="sr-only">{t('chrome.stepOf', { n: hero.step, current: hero.step, total: hero.total, defaultValue: 'Step {{n}} of {{total}}' })}</p>}
           </div>
