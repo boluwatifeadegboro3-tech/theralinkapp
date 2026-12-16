@@ -3237,5 +3237,25 @@
       "external_link": "Link",
       "custom": "Practice"
     }
+  },
+  "sharedEntryDetail": {
+    "checkinTitle": "{{name}}'s check-in",
+    "writingTitle": "Something {{name}} wrote",
+    "beforeConnecting": "From before you connected. {{name}} chose to share it.",
+    "error": "We couldn't open this. Please try again later.",
+    "missing": "{{name}} is no longer sharing this.",
+    "conversation": "The conversation",
+    "inTheirWords": "In their words",
+    "carrying": "Carrying",
+    "body": "Where they felt it",
+    "plan": "The plan they made",
+    "helped": "Did it help?",
+    "noWriting": "Done without any writing.",
+    "afterwards": "Afterwards",
+    "helpedAnswer": {
+      "yes": "Yes, it helped",
+      "somewhat": "Somewhat",
+      "no": "Not really"
+    }
   }
 }
