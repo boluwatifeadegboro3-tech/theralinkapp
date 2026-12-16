@@ -1,6 +1,24 @@
 import { calculateWellbeing, WELLBEING_DIMENSIONS, type WellbeingKey } from '@/lib/wellbeing';
 
 export const WEEKLY_CHECKUP_MODE = 'weekly_checkup';
+/** The stored `mode` for a weekly check-up. The database only accepts known
+ *  modes, so it saves as a quick check-in and is identified by
+ *  `additional_notes.source = WEEKLY_CHECKUP_MODE`. */
+export const WEEKLY_CHECKUP_DB_MODE = 'quick';
+
+/**
+ * The older mood/stress/sleep columns only accept 1-10 (mood, stress) and 1-5
+ * (sleep), while ratings run 0-10. Clamp them so a 0 never blocks a save; the
+ * exact ratings always live in `wellbeing_inputs`.
+ */
+export function legacyRatingColumns(v: { emotional?: number | null; stress?: number | null; sleep?: number | null }) {
+  const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, Math.round(n)));
+  return {
+    mood_int: typeof v.emotional === 'number' ? clamp(v.emotional, 1, 10) : null,
+    stress_int: typeof v.stress === 'number' ? clamp(v.stress, 1, 10) : null,
+    sleep_quality_int: typeof v.sleep === 'number' ? clamp(v.sleep / 2, 1, 5) : null,
+  };
+}
 const SNOOZE_KEY = 'tl_weekly_checkup_snooze';
 const WEEK = 7 * 86_400_000;
 
