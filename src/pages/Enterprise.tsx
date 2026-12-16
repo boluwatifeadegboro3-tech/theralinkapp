@@ -177,6 +177,9 @@ export default function Enterprise() {
               isAdmin={isOrgAdmin}
               analytics={analytics}
               memberCount={members.length}
+              seatCount={license?.seat_count}
+              freeSeats={freeSeats}
+              onInvite={openInvite}
             />
           </TabsContent>
 
