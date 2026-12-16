@@ -21,6 +21,7 @@ vi.mock('@/components/library/ListenToGuide', () => ({ ListenToGuide: ({ onEnded
 
 import { GuidedStepsMoment, type GuidedStep } from '../GuidedStepsMoment';
 import { PRESSURE_MOMENTS } from '@/pages/moments/pressureMoments';
+import { orderStepsForChoice } from '@/lib/momentChoice';
 
 const show = (steps: GuidedStep[]) => render(<GuidedStepsMoment momentId="test" route="/moments/test" resumeTitle="Test" toolType="test_words" headingPlain="Test" headingEmphasis="Moment" subtitle="" howItWorks="" steps={steps} finishLabel="Finish" doneText="Pause here" />);
 
@@ -147,15 +148,19 @@ describe('Moment practice and saving', () => {
     it(`${id} carries the person's choice and exact writing into its own saved entry`, async () => {
       render(<GuidedStepsMoment {...props} />);
       const expected: Record<string, string> = {};
-      for (const step of props.steps) {
+      // Follow the steps this person would see after tapping each choice's first option.
+      const choiceIndex = props.steps.findIndex((s) => s.kind === 'choice' && s.field && (s.optionTags || s.optionKeywords || props.steps.some((x) => x.forOption || x.onlyFor)));
+      const visible = orderStepsForChoice(props.steps, choiceIndex, choiceIndex >= 0 ? [0] : [], props.steps[choiceIndex]?.optionTags);
+      const next = /^(Continue|Done, next|Finish this Moment)$/;
+      for (const step of visible) {
         if (step.kind === 'choice' && step.field && step.options?.[0]) {
           expected[step.field] = step.options[0];
           fireEvent.click(screen.getByRole('button', { name: step.options[0] }));
-          fireEvent.click(screen.getByRole('button', { name: /^(Continue|Finish this Moment)$/ }));
+          fireEvent.click(screen.getByRole('button', { name: next }));
         } else if (step.kind === 'write' && step.field) {
           expected[step.field] = `My real answer for ${id}`;
           fireEvent.change(screen.getByRole('textbox'), { target: { value: expected[step.field] } });
-          fireEvent.click(screen.getByRole('button', { name: 'Finish this Moment' }));
+          fireEvent.click(screen.getByRole('button', { name: next }));
         } else {
           fireEvent.click(screen.getByRole('button', { name: 'Skip this step' }));
         }

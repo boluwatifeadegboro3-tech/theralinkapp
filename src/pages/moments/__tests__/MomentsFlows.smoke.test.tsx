@@ -160,14 +160,15 @@ describe("Moments flows smoke test (mocked backend)", () => {
 
     fireEvent.change(await screen.findByPlaceholderText("I'm not good enough to…"), { target: { value: "I'll fail the interview" } });
     fireEvent.click(screen.getByRole("button", { name: "Done, next" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Whether I can do something" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
     await screen.findByRole("heading", { name: "Is this a fact or a feeling?" });
-    fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    fireEvent.change(await screen.findByPlaceholderText("I'd tell them…"), { target: { value: "You prepared well" } });
-    await waitFor(() => expect(screen.getAllByRole("button", { name: "Done, next" })).toHaveLength(1));
-    fireEvent.click(screen.getByRole("button", { name: "Done, next" }));
+    fireEvent.click(screen.getByRole("button", { name: "Okay" }));
     await screen.findByRole("heading", { name: "One thing you've done that counts" });
     await waitFor(() => expect(screen.getAllByRole("button", { name: "Skip this step" })).toHaveLength(1));
     fireEvent.click(screen.getByRole("button", { name: "Skip this step" }));
+    fireEvent.change(await screen.findByPlaceholderText("I'd tell them…"), { target: { value: "You prepared well" } });
+    fireEvent.click(screen.getByRole("button", { name: "Finish this Moment" }));
 
     fireEvent.click(await screen.findByRole("button", { name: /^Better/ }));
 
