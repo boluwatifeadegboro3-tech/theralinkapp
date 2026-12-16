@@ -1,0 +1,206 @@
+import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Check, ChevronDown, Feather, PenLine, Repeat } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+import { Skeleton } from '@/components/ui/skeleton';
+import { format } from '@/lib/dateFormat';
+import { toolEntryPreview, toolRouteInfo } from '@/lib/toolRoutes';
+import { sharedEntryGroup, type SharedEntryGroup, type SharedEntryRow } from '@/lib/sharedEntries';
+
+/**
+ * Shared tab: what the client chose to share, newest first. Check-ins show the
+ * client's own words and feeling words only — never mood, stress, sleep or
+ * energy numbers. Rows come from get_client_shared_entries_for_therapist, which
+ * returns only shared entries for an active connection.
+ */
+
+type Filter = 'all' | SharedEntryGroup;
+
+const PAGE = 20;
+
+export function ClientSharedEntries({ clientId, clientName }: { clientId: string; clientName?: string }) {
+  const { t } = useTranslation('therapist');
+  const [rows, setRows] = useState<SharedEntryRow[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [hasMore, setHasMore] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [filter, setFilter] = useState<Filter>('all');
+
+  const fetchPage = useCallback(
+    async (before: string | null) => {
+      const { data, error } = await supabase.rpc('get_client_shared_entries_for_therapist' as never, {
+        p_client_id: clientId,
+        p_before: before,
+        p_limit: PAGE,
+      } as never);
+      if (error) throw error;
+      return ((data as SharedEntryRow[] | null) ?? []);
+    },
+    [clientId],
+  );
+
+  useEffect(() => {
+    let active = true;
+    fetchPage(null)
+      .then((page) => {
+        if (!active) return;
+        setRows(page);
+        setHasMore(page.length === PAGE);
+      })
+      .catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, [fetchPage]);
+
+  const loadMore = async () => {
+    if (!rows?.length) return;
+    setLoadingMore(true);
+    try {
+      const page = await fetchPage(rows[rows.length - 1].created_at);
+      setRows([...rows, ...page]);
+      setHasMore(page.length === PAGE);
+    } catch {
+      setFailed(true);
+    } finally {
+      setLoadingMore(false);
+    }
+  };
+
+  const name = clientName || t('sharedEntries.theClient', 'Your client');
+  const counts = (rows ?? []).reduce<Record<SharedEntryGroup, number>>(
+    (acc, r) => { acc[sharedEntryGroup(r)] += 1; return acc; },
+    { checkins: 0, writing: 0, practices: 0 },
+  );
+  const visible = (rows ?? []).filter((r) => filter === 'all' || sharedEntryGroup(r) === filter);
+  const filters: { id: Filter; label: string }[] = [
+    { id: 'all', label: rows ? t('sharedEntries.filterAllCount', 'All · {{count}}', { count: rows.length }) : t('sharedEntries.filterAll', 'All') },
+    { id: 'checkins', label: t('sharedEntries.filterCheckins', 'Check-ins') },
+    { id: 'writing', label: t('sharedEntries.filterWriting', 'Writing') },
+    { id: 'practices', label: t('sharedEntries.filterPractices', 'Practices') },
+  ];
+
+  return (
+    <section aria-labelledby="shared-entries-title" className="space-y-3">
+      <div className="px-1">
+        <h2 id="shared-entries-title" className="font-display text-[23px] leading-tight text-foreground">
+          {t('sharedEntries.title', 'Shared with you')}
+        </h2>
+        <p className="mt-1 text-[13.5px] text-muted-foreground">
+          {t('sharedEntries.subtitle', 'What {{name}} chose to share. Newest first.', { name })}
+        </p>
+      </div>
+
+      {failed ? (
+        <p role="alert" className="rounded-[18px] border border-card-border bg-card px-4 py-4 text-sm text-muted-foreground">
+          {t('sharedEntries.error', "We couldn't load what was shared. Please try again later.")}
+        </p>
+      ) : rows === null ? (
+        <div className="space-y-2" aria-hidden="true">
+          <Skeleton className="h-20 w-full rounded-[18px]" />
+          <Skeleton className="h-20 w-full rounded-[18px]" />
+        </div>
+      ) : rows.length === 0 ? (
+        <p className="rounded-[18px] border border-card-border bg-card px-4 py-5 text-sm text-muted-foreground">
+          {t('sharedEntries.empty', '{{name}} has not shared anything yet. New check-ins, writing and practices appear here once they are shared.', { name })}
+        </p>
+      ) : (
+        <>
+          <div role="group" aria-label={t('sharedEntries.filterAria', 'Show')} className="flex gap-2 overflow-x-auto pb-1">
+            {filters.map((f) => {
+              const disabled = f.id !== 'all' && counts[f.id] === 0;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  aria-pressed={filter === f.id}
+                  disabled={disabled}
+                  onClick={() => setFilter(f.id)}
+                  className={`min-h-10 shrink-0 whitespace-nowrap rounded-full border px-4 text-[13.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40 ${
+                    filter === f.id ? 'border-forest bg-forest text-forest-foreground' : 'border-card-border bg-card text-foreground hover:bg-muted'
+                  }`}
+                >
+                  {f.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {visible.length === 0 ? (
+            <p className="px-1 text-sm text-muted-foreground">{t('sharedEntries.noneOfType', 'Nothing of this kind yet.')}</p>
+          ) : (
+            <ul className="overflow-hidden rounded-[18px] border border-card-border bg-card">
+              {visible.map((r, i) => (
+                <SharedRow key={`${r.kind}-${r.id}`} row={r} first={i === 0} />
+              ))}
+            </ul>
+          )}
+
+          {hasMore && (
+            <button
+              type="button"
+              onClick={() => void loadMore()}
+              disabled={loadingMore}
+              className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-[14px] text-[13.5px] font-semibold text-forest hover:bg-muted/60 disabled:opacity-60"
+            >
+              {t('sharedEntries.showOlder', 'Show older')}
+              <ChevronDown className="h-4 w-4" aria-hidden="true" />
+            </button>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
+function SharedRow({ row, first }: { row: SharedEntryRow; first: boolean }) {
+  // Tool names and previews come from the dashboard, tools and moments texts.
+  const { t } = useTranslation(['therapist', 'dashboard', 'tools', 'moments']);
+  const group = sharedEntryGroup(row);
+  const Icon = group === 'checkins' ? Check : row.kind === 'capture' ? Feather : group === 'writing' ? PenLine : Repeat;
+  const typeLabel =
+    group === 'checkins'
+      ? t('sharedEntries.typeCheckin', 'Check-in')
+      : row.kind === 'capture'
+        ? t('sharedEntries.typeCapture', 'Writing')
+        : group === 'writing'
+          ? t('sharedEntries.typeMoment', 'Moment')
+          : t('sharedEntries.typePractice', 'Practice');
+  const title = row.kind === 'tool' ? toolRouteInfo(t, row.tool_type).label : null;
+  const body =
+    row.kind === 'tool'
+      ? toolEntryPreview(t, row.tool_type, row.entry_data)
+      : row.reflection_text?.trim() || null;
+  const tags = (row.feeling_tags ?? []).filter(Boolean).slice(0, 5);
+
+  return (
+    <li className={`flex gap-3 px-4 py-3.5 ${first ? '' : 'border-t border-border/60'}`}>
+      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sage-pale text-forest" aria-hidden="true">
+        <Icon className="h-4 w-4" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] uppercase tracking-[0.06em] text-muted-foreground">
+          <span>{typeLabel} · {format(new Date(row.created_at), 'EEE d MMM')}</span>
+          {row.before_connection && (
+            <span className="rounded-full bg-muted px-2 py-0.5 text-[10.5px] normal-case tracking-normal text-foreground/80">
+              {t('sharedEntries.beforeConnecting', 'Before connecting')}
+            </span>
+          )}
+        </p>
+        {title && <p className="mt-0.5 text-[15px] font-semibold leading-snug text-foreground">{title}</p>}
+        {body ? (
+          <p className="mt-0.5 whitespace-pre-line break-words text-[14px] leading-relaxed text-foreground/85">
+            {row.kind === 'tool' ? body : `“${body}”`}
+          </p>
+        ) : group === 'checkins' && tags.length === 0 ? (
+          <p className="mt-0.5 text-[14px] text-muted-foreground">{t('sharedEntries.checkinNoWords', 'Checked in without a note.')}</p>
+        ) : null}
+        {tags.length > 0 && (
+          <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={t('sharedEntries.feelingWords', 'Feeling words')}>
+            {tags.map((tag) => (
+              <li key={tag} className="rounded-full bg-muted px-2.5 py-0.5 text-[12px] text-foreground/80">{tag}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </li>
+  );
+}

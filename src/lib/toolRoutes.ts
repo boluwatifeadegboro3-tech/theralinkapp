@@ -139,6 +139,12 @@ export function toolRouteInfo(t: TFunction, toolType: string | null | undefined)
   return { label, route: entry.route, section: sectionLabel(t, entry.category), isTool: entry.isTool };
 }
 
+/** True for writing done inside a Moment; everything else is a practice. */
+export function toolEntryIsMoment(toolType: string | null | undefined): boolean {
+  const entry = MAP[(toolType || '').toLowerCase()];
+  return entry ? entry.category === 'moments' : (toolType || '').toLowerCase().startsWith('moment_');
+}
+
 /** A short, human sentence about a saved entry. Never shows ids or raw keys. */
 export function toolEntryPreview(t: TFunction, toolType: string | null | undefined, data: any): string {
   const d = (data ?? {}) as Record<string, any>;
