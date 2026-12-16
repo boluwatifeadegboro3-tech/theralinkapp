@@ -209,8 +209,8 @@ export default function History() {
   // there may be further-back rows in the database that still match it.
   const hasMore = filtered.length > visibleCount || hasMoreInDb;
 
-  // Two rows of the same selector: the four main views, then the three
-  // smaller ones, so every view fits on a phone without sideways scrolling.
+  // One selector row that slides sideways on phones: the four main views
+  // first, then the three smaller ones.
   const FILTERS: { id: Filter; label: string }[] = [
     { id: 'all', label: t('historyPage.filters.all', 'All') },
     { id: 'checkins', label: t('historyPage.filters.checkins') },
@@ -240,32 +240,30 @@ export default function History() {
             />
           </div>
 
-          <div role="tablist" aria-label={t('historyPage.filterAria')} className="mb-7 space-y-2">
-            {[FILTERS, MORE].map((row, ri) => (
-              <div
-                key={ri}
-                role="presentation"
-                className={`grid gap-1 rounded-full bg-muted p-1 ${row.length === 4 ? 'grid-cols-4' : 'grid-cols-3'}`}
-              >
-                {row.map((f) => {
-                  const active = filter === f.id;
-                  return (
-                    <button
-                      key={f.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setFilter(f.id)}
-                      className={`min-w-0 truncate rounded-full px-2 py-2.5 text-[14px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                        active ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
-                      }`}
-                    >
-                      {f.label}
-                    </button>
-                  );
-                })}
-              </div>
-            ))}
+          <div className="-mx-5 mb-7 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div
+              role="tablist"
+              aria-label={t('historyPage.filterAria')}
+              className="flex w-max min-w-full gap-1 rounded-full bg-muted p-1"
+            >
+              {[...FILTERS, ...MORE].map((f) => {
+                const active = filter === f.id;
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={(e) => { setFilter(f.id); e.currentTarget.scrollIntoView?.({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); }}
+                    className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2.5 text-[14px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                      active ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {filter === 'saved' && <SavedExercisesList />}
