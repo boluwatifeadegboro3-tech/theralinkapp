@@ -188,10 +188,13 @@ export default function Therapist() {
     } else if (tabParam && CONSOLE_VIEWS.includes(tabParam as TherapistView)) {
       setActiveView(tabParam as TherapistView);
       if (tabParam === 'workspace' && clientParam) setWorkspaceClientId(clientParam);
+      const wtab = searchParams.get('wtab');
+      if (tabParam === 'workspace' && (wtab === 'prep' || wtab === 'clinical' || wtab === 'plan' || wtab === 'messages')) setWorkspaceInitialTab(wtab);
       if (tabParam === 'clients' && clientParam) setClientsInitialClientId(clientParam);
       const newParams = new URLSearchParams(searchParams);
       newParams.delete('tab');
       newParams.delete('client');
+      newParams.delete('wtab');
       navigate(`/therapist${newParams.toString() ? `?${newParams.toString()}` : ''}${window.location.hash}`, { replace: true });
     }
   }, [searchParams, navigate]);

@@ -26,13 +26,13 @@ import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
 import { videoJoinState } from '@/lib/videoJoinWindow';
 import { useNavigate } from 'react-router-dom';
 import type { TherapistView } from './TherapistSidebar';
-import { CheckCircle2, Trash2, Target, Notebook, Video, CalendarPlus, MessageCircle, Flag, Download, MoreHorizontal, ClipboardPlus, Lightbulb, Lock, CreditCard, ClipboardList } from 'lucide-react';
+import { CheckCircle2, Trash2, Target, Notebook, Video, CalendarPlus, MessageCircle, Flag, Download, MoreHorizontal, ClipboardPlus, Lightbulb, Lock, CreditCard, ClipboardList, ChevronDown } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useToast } from '@/hooks/use-toast';
 import { exportWorkspacePDF } from '@/lib/exportPDF';
 import type { Client, Assignment } from './types';
 import workspacePhoto from '@/assets/therapist-workspace-hero.webp';
-import { useClientWellbeing } from '@/hooks/useClientWellbeing';
+import { PerClientMessagingToggle } from './PerClientMessagingToggle';
 
 interface Goal {
   id: string;
@@ -241,7 +241,6 @@ export function TherapistWorkspace({
   };
 
   const selectedClient = activeClients.find(c => c.client_user_id === selectedClientId);
-  const { data: wellbeing } = useClientWellbeing(selectedClientId || null);
 
   if (activeClients.length === 0) {
     return <WorkspaceEmptyState onNavigate={onNavigate} />;
@@ -266,17 +265,16 @@ export function TherapistWorkspace({
     .sort((a, b) => b.scheduled_for.localeCompare(a.scheduled_for))[0] ?? null;
   const clientAssignments = allAssignments.filter((a) => a.client_id === selectedClientId);
   const practicesDone = clientAssignments.filter((a) => a.status === 'completed' || !!(a as { completed_at?: string | null }).completed_at).length;
-  const latestMood = selectedClient?.lastCheckIn?.mood_int ?? null;
+  const lastCheckInAt = selectedClient?.lastCheckIn?.created_at ?? null;
   const facts: { label: string; value: string; warm?: boolean }[] = [
     { label: t('workspace.facts.next', 'Next session'), value: nextSession ? format(new Date(nextSession.scheduled_for), 'EEE HH:mm') : t('workspace.facts.noneShort', 'None') },
     { label: t('workspace.facts.last', 'Last session'), value: lastSession ? format(new Date(lastSession.scheduled_for), 'd MMM') : t('workspace.facts.noneShort', 'None') },
     { label: t('workspace.facts.practicesShort', 'Practices'), value: clientAssignments.length ? `${practicesDone} of ${clientAssignments.length}` : '0' },
-    wellbeing?.score != null
-      ? { label: t('workspace.facts.wellbeing', 'Wellbeing'), value: `${wellbeing.score}/100`, warm: wellbeing.score < 40 }
-      : { label: t('workspace.facts.mood', 'Latest mood'), value: latestMood != null ? `${latestMood}/10` : '—', warm: latestMood != null && latestMood <= 4 },
+    { label: t('workspace.facts.lastCheckIn', 'Last check-in'), value: lastCheckInAt ? format(new Date(lastCheckInAt), 'd MMM') : t('workspace.facts.noneShort', 'None') },
   ];
   const glass = 'relative flex min-h-[60px] flex-col items-center justify-center gap-1.5 rounded-2xl px-2 text-center text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60';
   const sectionHeading = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
+  const foldSummary = 'flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden';
 
 
   return (
@@ -479,9 +477,12 @@ export function TherapistWorkspace({
       )}
       {/* Earlier milestones and private notes stay readable where a therapist already wrote some; new plans keep to the plan above. */}
       {activeTab === 'plan' && workspace.milestones.length > 0 && (
-        <section className="min-w-0 border-t border-border pt-8" aria-labelledby="earlier-milestones-title">
-          <h4 id="earlier-milestones-title" className="text-sm font-semibold text-foreground">{t('workspace.milestones.title')}</h4>
-          <ul className="mt-4 space-y-2">
+        <details className="group min-w-0 border-t border-border pt-6">
+          <summary className={foldSummary}>
+            <span id="earlier-milestones-title">{t('workspace.milestones.title')}</span>
+            <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <ul className="mt-2 space-y-2" aria-labelledby="earlier-milestones-title">
             {workspace.milestones.map((m, i) => (
               <li key={i} className="flex items-start gap-3 text-sm text-foreground">
                 <CheckCircle2 className="mt-2.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
@@ -492,11 +493,14 @@ export function TherapistWorkspace({
               </li>
             ))}
           </ul>
-        </section>
+        </details>
       )}
       {activeTab === 'plan' && hadObservations && (
-        <section className="min-w-0 border-t border-border pt-8" aria-labelledby="private-notes-title">
-          <h4 id="private-notes-title" className="text-sm font-semibold text-foreground">{t('workspace.observations.titlePrivate', 'Private notes')}</h4>
+        <details className="group min-w-0 border-t border-border pt-6">
+          <summary className={foldSummary}>
+            <span id="private-notes-title">{t('workspace.observations.titlePrivate', 'Private notes')}</span>
+            <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
           <p className="mt-1 text-xs text-muted-foreground">{t('workspace.observations.descriptionShort', 'Only you can see these.')}</p>
           <div className="mt-4 space-y-4">
             <Textarea
@@ -510,7 +514,7 @@ export function TherapistWorkspace({
               {saving ? t('workspace.saving') : t('workspace.observations.saveShort', 'Save notes')}
             </Button>
           </div>
-        </section>
+        </details>
       )}
 
       {/* Payments for this client */}
@@ -525,11 +529,13 @@ export function TherapistWorkspace({
       {/* Messages */}
       {activeTab === 'messages' && (
         selectedTCId && selectedClient ? (
+          <div className="space-y-4">
+          <PerClientMessagingToggle therapistClientId={selectedTCId} />
           <Card className="overflow-hidden">
             <CardHeader className="pb-3">
               <CardTitle className="text-sm flex items-center gap-2">
                 <MessageCircle className="h-4 w-4 text-primary" />
-                Chat with {selectedClient.profile.nickname || 'this client'}
+                {t('clientDetail.chatWith', { name: selectedClient.profile.nickname || t('clientDetail.clientFallback') })}
               </CardTitle>
 
             </CardHeader>
@@ -543,6 +549,7 @@ export function TherapistWorkspace({
               </div>
             </CardContent>
           </Card>
+          </div>
         ) : (
           <Card className="border-dashed">
             <CardContent className="p-8 text-center">

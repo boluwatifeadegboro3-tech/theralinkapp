@@ -63,14 +63,6 @@ export const ClientCard = memo(function ClientCard({
   const therapistClientId = client.therapistClientId || client.id;
   const isExternal = !!client.is_external;
 
-  const moodDotClass = !client.lastCheckIn
-    ? 'bg-muted'
-    : client.lastCheckIn.mood_int >= 7
-    ? 'bg-[hsl(var(--success,142_70%_45%))]'
-    : client.lastCheckIn.mood_int >= 4
-    ? 'bg-[hsl(var(--warning,38_92%_50%))]'
-    : 'bg-destructive';
-
   const lastCheckInRelative = client.lastCheckIn
     ? formatDistanceToNow(new Date(client.lastCheckIn.created_at), { addSuffix: true })
     : null;
@@ -130,14 +122,12 @@ export const ClientCard = memo(function ClientCard({
         >
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-3 min-w-0">
-              {/* Mood dot */}
               <div className="relative shrink-0">
                 <div className={`w-12 h-12 rounded-full flex items-center justify-center ${['bg-forest', 'bg-[#8a6fc7]', 'bg-[#c4623a]', 'bg-[#3a7bd5]', 'bg-[#b08a2e]'][(clientName.charCodeAt(0) || 0) % 5]}`}>
                   <span className="text-lg font-semibold text-white">
                     {clientName[0].toUpperCase()}
                   </span>
                 </div>
-                <span className={`absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full border-2 border-card ${moodDotClass}`} />
               </div>
 
               <div className="min-w-0 group">
@@ -206,13 +196,13 @@ export const ClientCard = memo(function ClientCard({
                 <div>
                 <p className="mt-0.5 text-[13px] text-muted-foreground">
                   {client.lastCheckIn ? (
-                    <span className={`font-semibold ${hasHighRisk || client.moodTrend === 'down' ? 'text-[#a24b2a]' : client.moodTrend === 'up' ? 'text-[hsl(var(--success,142_70%_35%))]' : 'text-foreground/80'}`}>
-                      {t('insights.mood')} {client.lastCheckIn.mood_int} · {hasHighRisk ? t('clients.needsAttention', 'needs attention') : client.moodTrend === 'down' ? t('clients.trendDropped', 'dropped') : client.moodTrend === 'up' ? t('clients.trendUp', 'improving') : t('clients.trendSteady', 'steady')}
-                    </span>
+                    hasHighRisk
+                      ? <span className="font-semibold text-destructive">{t('clients.needsAttention', 'needs attention')}</span>
+                      : <span>{t('clients.lastCheckInAgo', 'Checked in {{time}}', { time: lastCheckInRelative })}</span>
                   ) : (
                     <span>{t('clients.noCheckInsYet', 'No check-ins yet')}</span>
                   )}
-                  {lastCheckInRelative && <span> · {t('clients.activeAgo', 'active {{time}}', { time: lastCheckInRelative })}</span>}
+                  {hasHighRisk && lastCheckInRelative && <span> · {t('clients.activeAgo', 'active {{time}}', { time: lastCheckInRelative })}</span>}
                 </p>
                 </div>
               </div>

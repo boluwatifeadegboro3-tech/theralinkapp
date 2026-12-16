@@ -106,7 +106,7 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
       'check-in': t('sessionNotes.checkIn'),
       'review': t('sessionNotes.review'),
     };
-    return map[type] || type;
+    return map[type] || (type.charAt(0).toUpperCase() + type.slice(1)).replace(/[-_]+/g, ' ');
   };
 
   const toggleExpanded = (noteId: string) => {
