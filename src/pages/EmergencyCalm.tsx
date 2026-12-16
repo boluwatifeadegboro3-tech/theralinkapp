@@ -1,327 +1,275 @@
-import { useState, useEffect, useMemo } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useState, useEffect, useMemo, useRef } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { X, MessageCircle } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { motion, AnimatePresence } from 'framer-motion';
+import { X, Pause, Play, Check, ArrowUpRight, MessageCircle, Phone } from 'lucide-react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { useSmartBack } from '@/hooks/useSmartBack';
-import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import calmPhoto from '@/assets/moments/panicky.webp';
 
 type SequenceType = 'breathing' | 'grounding' | 'body-scan';
 
 interface SequenceStep {
   instruction: string;
-  duration: number; // seconds
+  /** Short line under the instruction. */
+  sub?: string;
+  /** Seconds; grounding steps have none and move on when the person taps Next. */
+  duration?: number;
   breatheIn?: boolean;
   breatheOut?: boolean;
-  hold?: boolean;
 }
+
+const BREATH_ROUNDS = 10;
 
 const getSequences = (t: TFunction): Record<SequenceType, SequenceStep[]> => ({
   // In for four, out for six, with no breath-hold: holding the breath can
-  // make panic and dizziness worse, so every calm flow in the app paces the
-  // out-breath instead. Ten rounds is about the two minutes Calm now promises.
-  'breathing': [
-    ...Array.from({ length: 10 }, () => [
-      { instruction: t('sequencePage.breathing.breatheIn'), duration: 4, breatheIn: true },
-      { instruction: t('sequencePage.breathing.breatheOut'), duration: 6, breatheOut: true },
-    ]).flat(),
-    { instruction: t('sequencePage.breathing.safeHere'), duration: 4 },
-  ],
+  // make panic and dizziness worse. Ten rounds is about two minutes.
+  'breathing': Array.from({ length: BREATH_ROUNDS }, () => [
+    { instruction: t('sequencePage.v2.breatheIn', 'Breathe in'), sub: t('sequencePage.v2.forFour', 'slowly, for 4'), duration: 4, breatheIn: true },
+    { instruction: t('sequencePage.v2.breatheOut', 'Breathe out'), sub: t('sequencePage.v2.forSix', 'slowly, for 6'), duration: 6, breatheOut: true },
+  ]).flat(),
+  // Untimed: naming five things takes as long as it takes, especially mid-panic.
   'grounding': [
-    { instruction: t('sequencePage.grounding.see'), duration: 10 },
-    { instruction: t('sequencePage.grounding.touch'), duration: 8 },
-    { instruction: t('sequencePage.grounding.listen'), duration: 8 },
-    { instruction: t('sequencePage.grounding.smell'), duration: 6 },
-    { instruction: t('sequencePage.grounding.taste'), duration: 5 },
-    { instruction: t('sequencePage.grounding.groundedPresent'), duration: 4 },
+    { instruction: t('sequencePage.grounding.see'), sub: t('sequencePage.v2.senseSee', 'See') },
+    { instruction: t('sequencePage.grounding.touch'), sub: t('sequencePage.v2.senseTouch', 'Touch') },
+    { instruction: t('sequencePage.grounding.listen'), sub: t('sequencePage.v2.senseHear', 'Hear') },
+    { instruction: t('sequencePage.grounding.smell'), sub: t('sequencePage.v2.senseSmell', 'Smell') },
+    { instruction: t('sequencePage.grounding.taste'), sub: t('sequencePage.v2.senseTaste', 'Taste') },
   ],
   'body-scan': [
-    { instruction: t('sequencePage.bodyScan.feet'), duration: 5 },
-    { instruction: t('sequencePage.bodyScan.legs'), duration: 5 },
-    { instruction: t('sequencePage.bodyScan.belly'), duration: 5 },
-    { instruction: t('sequencePage.bodyScan.shoulders'), duration: 5 },
-    { instruction: t('sequencePage.bodyScan.jaw'), duration: 4 },
-    { instruction: t('sequencePage.bodyScan.forehead'), duration: 4 },
-    { instruction: t('sequencePage.bodyScan.settling'), duration: 5 },
+    { instruction: t('sequencePage.bodyScan.feet'), duration: 8 },
+    { instruction: t('sequencePage.bodyScan.legs'), duration: 8 },
+    { instruction: t('sequencePage.bodyScan.belly'), duration: 8 },
+    { instruction: t('sequencePage.bodyScan.shoulders'), duration: 8 },
+    { instruction: t('sequencePage.bodyScan.jaw'), duration: 7 },
+    { instruction: t('sequencePage.bodyScan.forehead'), duration: 7 },
   ],
 });
+
+const isSequence = (v: string | null): v is SequenceType => v === 'breathing' || v === 'grounding' || v === 'body-scan';
 
 export default function EmergencyCalm() {
   const { t } = useTranslation('emergency');
   usePageMeta(PAGE_META.emergencyCalm);
   const navigate = useNavigate();
   const { goBack } = useSmartBack('/dashboard');
+  const reduceMotion = useReducedMotion();
   const [searchParams] = useSearchParams();
-  // Starts straight into breathing — the one reset that works for almost
-  // anyone — instead of a "choose what feels right" menu the person has to
-  // decide between before any guidance begins. Grounding/body-scan stay
-  // reachable via "Try another exercise" once this one finishes, or
-  // immediately if the page was opened with an explicit ?start=.
-  const [selectedSequence, setSelectedSequence] = useState<SequenceType | null>('breathing');
+  const startParam = searchParams.get('start');
+
+  // Starts straight into breathing (or the exercise named in ?start=) instead
+  // of a menu the person has to choose from before any guidance begins.
+  const [selected, setSelected] = useState<SequenceType>(isSequence(startParam) ? startParam : 'breathing');
   const [currentStep, setCurrentStep] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [completed, setCompleted] = useState(false);
-  const [timeRemaining, setTimeRemaining] = useState(0);
+  // Seconds left in the current timed step; kept across a pause.
+  const remainingRef = useRef(0);
 
-  // Re-applies when ?start=... is passed (smart-routed from Moments) and
-  // differs from the default. Keyed on the param value itself, not just
-  // mount: navigating here again with a different ?start= while the page is
-  // already mounted (React Router doesn't remount for a same-path query
-  // change) must still re-trigger the new sequence.
-  const startParam = searchParams.get('start');
-  useEffect(() => {
-    if (startParam === 'breathing' || startParam === 'grounding' || startParam === 'body-scan') {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- syncs component state to the URL query param (an external system), not render-computable
-      setSelectedSequence(startParam);
-      setCurrentStep(0);
-      setIsPlaying(true);
-      setCompleted(false);
-    }
-  }, [startParam]);
-
-  const SEQUENCES = useMemo(() => getSequences(t), [t]);
-  const sequence = selectedSequence ? SEQUENCES[selectedSequence] : null;
-  const step = sequence && currentStep < sequence.length ? sequence[currentStep] : null;
-
-  // Handle step progression. Keyed only on the step index: depending on the
-  // step/sequence objects re-ran this every tick and reset the countdown,
-  // which froze the timer on its first number.
-  const stepDuration = step?.duration ?? 0;
-  const sequenceLength = sequence?.length ?? 0;
-  useEffect(() => {
-    if (!isPlaying || !stepDuration) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- synchronizes the countdown with a new setInterval (an external timer system), not render-computable
-    setTimeRemaining(stepDuration);
-    let remaining = stepDuration;
-    const stepTimer = setInterval(() => {
-      // Time with the screen off or the app in the background does not count.
-      if (document.visibilityState === 'hidden') return;
-      remaining -= 1;
-      setTimeRemaining(Math.max(remaining, 0));
-      if (remaining <= 0) {
-        clearInterval(stepTimer);
-        if (currentStep < sequenceLength - 1) setCurrentStep((prev) => prev + 1);
-        else { setIsPlaying(false); setCompleted(true); }
-      }
-    }, 1000);
-    return () => clearInterval(stepTimer);
-  }, [isPlaying, currentStep, stepDuration, sequenceLength, selectedSequence]);
-
-  const startSequence = (type: SequenceType) => {
-    setSelectedSequence(type);
+  const start = (type: SequenceType) => {
+    setSelected(type);
     setCurrentStep(0);
     setIsPlaying(true);
     setCompleted(false);
   };
 
-  const handleExit = () => {
-    // Not a plain navigate(-1): when this page was opened from a check-in's
-    // recommended steps, goBack() returns to that step list instead of
-    // wherever browser history happens to land (often the start of the
-    // check-in, forcing it to restart from scratch).
-    goBack();
+  // Re-applies when ?start= changes while the page is already mounted
+  // (React Router doesn't remount for a same-path query change).
+  useEffect(() => {
+    if (isSequence(startParam)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- syncs component state to the URL query param (an external system), not render-computable
+      start(startParam);
+    }
+  }, [startParam]);
+
+  const SEQUENCES = useMemo(() => getSequences(t), [t]);
+  const sequence = SEQUENCES[selected];
+  const step = currentStep < sequence.length ? sequence[currentStep] : null;
+  const stepDuration = step?.duration ?? 0;
+  const sequenceLength = sequence.length;
+
+  const advance = () => {
+    if (currentStep < sequenceLength - 1) setCurrentStep((prev) => prev + 1);
+    else { setIsPlaying(false); setCompleted(true); }
   };
 
-  const resetAndChoose = () => {
-    setSelectedSequence(null);
-    setCurrentStep(0);
-    setIsPlaying(false);
-    setCompleted(false);
-  };
+  // A new step (or exercise) starts its full time again.
+  useEffect(() => {
+    remainingRef.current = stepDuration;
+  }, [currentStep, selected, stepDuration]);
 
-  // Selection screen
-  if (!selectedSequence) {
-    return (
-      <div className="min-h-dvh bg-background flex flex-col items-center justify-center p-6">
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={handleExit}
-          className="absolute top-4 right-4 h-10 w-10 text-muted-foreground hover:text-foreground"
-          aria-label={t('sequencePage.exitCalmingExercise')}
-        >
-          <X className="h-6 w-6" />
-        </Button>
+  // Timed steps count down on their own and move on; pausing keeps the time left.
+  useEffect(() => {
+    if (!isPlaying || !stepDuration || completed) return;
+    const timer = setInterval(() => {
+      // Time with the screen off or the app in the background does not count.
+      if (document.visibilityState === 'hidden') return;
+      remainingRef.current -= 1;
+      if (remainingRef.current <= 0) {
+        clearInterval(timer);
+        if (currentStep < sequenceLength - 1) setCurrentStep((prev) => prev + 1);
+        else { setIsPlaying(false); setCompleted(true); }
+      }
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [isPlaying, currentStep, stepDuration, sequenceLength, selected, completed]);
 
-        <div className="max-w-md w-full text-center space-y-8">
-          <div>
-            <h1 className="text-2xl font-bold text-foreground mb-2">{t('sequencePage.safeHereTitle')}</h1>
-            <p className="text-muted-foreground">{t('sequencePage.chooseWhatFeelsRight')}</p>
-          </div>
+  const progress = completed ? 100 : Math.round((currentStep / sequenceLength) * 100);
+  const tabs: { id: SequenceType; label: string }[] = [
+    { id: 'breathing', label: t('sequencePage.v2.tabBreathe', 'Breathe') },
+    { id: 'grounding', label: t('sequencePage.v2.tabGround', 'Ground') },
+    { id: 'body-scan', label: t('sequencePage.v2.tabBody', 'Body') },
+  ];
 
-          <div className="space-y-4">
-            <div className="space-y-2">
-              <button
-                onClick={() => startSequence('breathing')}
-                aria-label={t('sequencePage.startBreathingAria')}
-                className="w-full p-6 rounded-xl bg-primary/10 border border-primary/20 hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
-              >
-                <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.breathingResetTitle')}</h3>
-                <p className="text-sm text-muted-foreground">{t('sequencePage.breathingResetDesc')}</p>
-              </button>
-              <ToolHowToCard foldSummary={false} howTo={{
-                summary: t('sequencePage.breathingHowToSummary'),
-                steps: t('sequencePage.breathingHowToSteps', { returnObjects: true }) as string[],
-              }} />
-            </div>
+  const nextTry: SequenceType = selected === 'grounding' ? 'breathing' : 'grounding';
+  const feelOptions = [
+    { key: 'calmer', Icon: Check, title: t('sequencePage.v2.calmer', 'Calmer'), sub: t('sequencePage.v2.calmerSub', 'Back to where you were'), onClick: () => goBack() },
+    {
+      key: 'same', Icon: ArrowUpRight, title: t('sequencePage.v2.same', 'About the same'),
+      sub: nextTry === 'grounding'
+        ? t('sequencePage.v2.sameSubGround', 'Try grounding next, it works differently')
+        : t('sequencePage.v2.sameSubBreathe', 'Try slow breathing next, it works differently'),
+      onClick: () => start(nextTry),
+    },
+    { key: 'bad', Icon: MessageCircle, title: t('sequencePage.v2.stillBad', 'Still bad'), sub: t('sequencePage.v2.stillBadSub', 'Talk it through with Thera'), onClick: () => navigate('/thera?from=emergency_calm') },
+    { key: 'unsafe', Icon: Phone, title: t('sequencePage.v2.notSafe', "I'm not safe"), sub: t('sequencePage.v2.notSafeSub', 'Get help now, people who can help today'), onClick: () => navigate('/get-help') },
+  ];
 
-            <div className="space-y-2">
-              <button
-                onClick={() => startSequence('grounding')}
-                aria-label={t('sequencePage.startGroundingAria')}
-                className="w-full p-6 rounded-xl bg-secondary/10 border border-secondary/20 hover:bg-secondary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
-              >
-                <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.groundingTitle')}</h3>
-                <p className="text-sm text-muted-foreground">{t('sequencePage.groundingDesc')}</p>
-              </button>
-              <ToolHowToCard foldSummary={false} howTo={{
-                summary: t('sequencePage.groundingHowToSummary'),
-                steps: t('sequencePage.groundingHowToSteps', { returnObjects: true }) as string[],
-              }} />
-            </div>
-
-            <div className="space-y-2">
-              <button
-                onClick={() => startSequence('body-scan')}
-                aria-label={t('sequencePage.startBodyScanAria')}
-                className="w-full p-6 rounded-xl bg-accent/50 border border-border hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
-              >
-                <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.bodyScanTitle')}</h3>
-                <p className="text-sm text-muted-foreground">{t('sequencePage.bodyScanDesc')}</p>
-              </button>
-              <ToolHowToCard foldSummary={false} howTo={{
-                summary: t('sequencePage.bodyScanHowToSummary'),
-                steps: t('sequencePage.bodyScanHowToSteps', { returnObjects: true }) as string[],
-              }} />
-            </div>
-          </div>
-
-          <button
-            onClick={() => navigate('/thera?from=emergency_calm')}
-            className="w-full flex items-center justify-center gap-2 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-md py-1"
-          >
-            <MessageCircle className="h-4 w-4" />
-            {t('sequencePage.wantToTalkInstead')}
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  // Completed screen
-  if (completed) {
-    return (
-      <div className="min-h-dvh bg-background flex flex-col items-center justify-center p-6">
-        <div className="max-w-md w-full text-center space-y-8">
-          <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            className="w-20 h-20 rounded-full bg-success/20 flex items-center justify-center mx-auto"
-          >
-            <span className="text-4xl">✓</span>
-          </motion.div>
-
-          <div>
-            <h2 className="text-2xl font-bold text-foreground mb-2">{t('sequencePage.youDidIt')}</h2>
-            <p className="text-muted-foreground">
-              {t('sequencePage.takeAMoment')}
-            </p>
-          </div>
-
-          <div className="space-y-3">
-            <Button
-              variant="outline"
-              className="w-full"
-              onClick={resetAndChoose}
-            >
-              {t('sequencePage.tryAnotherExercise')}
-            </Button>
-            <Button
-              variant="ghost"
-              className="w-full"
-              onClick={handleExit}
-            >
-              {t('sequencePage.feelingBetter')}
-            </Button>
-            <button
-              onClick={() => navigate('/thera?from=emergency_calm')}
-              className="w-full flex items-center justify-center gap-2 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-md py-1"
-            >
-              <MessageCircle className="h-4 w-4" />
-              {t('sequencePage.stillStrugglingTalk')}
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // Active sequence screen
   return (
-    <div className="min-h-dvh bg-background flex flex-col items-center justify-center p-6 relative overflow-hidden">
-      {/* Exit button */}
-      <Button
-        variant="ghost"
-        size="icon"
-        onClick={handleExit}
-        className="absolute top-4 right-4 h-10 w-10 text-muted-foreground hover:text-foreground z-10"
-        aria-label={t('sequencePage.exitCalmingExercise')}
-      >
-        <X className="h-6 w-6" />
-      </Button>
+    <div className="relative min-h-dvh overflow-hidden bg-forest text-primary-foreground">
+      <img src={calmPhoto} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-b from-forest/60 to-forest/85" aria-hidden="true" />
 
-      {/* Breathing animation circle */}
-      {step?.breatheIn || step?.breatheOut || step?.hold ? (
-        <motion.div
-          className="absolute inset-0 flex items-center justify-center pointer-events-none"
-          initial={false}
-        >
-          <motion.div
-            className="rounded-full bg-primary/10 border-2 border-primary/30"
-            animate={{
-              scale: step.breatheIn ? [1, 1.5] : step.breatheOut ? [1.5, 1] : 1.5,
-              opacity: step.hold ? 0.8 : 0.4,
-            }}
-            transition={{
-              duration: step.duration,
-              ease: 'easeInOut',
-            }}
-            style={{ width: 200, height: 200 }}
-          />
-        </motion.div>
-      ) : null}
-
-      {/* Main content */}
-      <div className="max-w-md w-full text-center space-y-8 z-10">
-        {/* Progress: a simple count; one dot per step no longer fits a two-minute sequence. */}
-        <p className="text-sm text-muted-foreground" aria-live="off">
-          {selectedSequence === 'breathing'
-            ? t('sequencePage.roundOf', { current: Math.min(Math.floor(currentStep / 2) + 1, 10), total: 10, defaultValue: 'Round {{current}} of {{total}}' })
-            : t('sequencePage.stepOf', { current: Math.min(currentStep + 1, sequenceLength), total: sequenceLength, defaultValue: 'Step {{current}} of {{total}}' })}
-        </p>
-
-        {/* Instruction */}
-        <AnimatePresence mode="wait">
-          <motion.h2
-            key={currentStep}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="text-2xl md:text-3xl font-semibold text-foreground leading-relaxed"
+      <div className="relative z-10 mx-auto flex min-h-dvh max-w-md flex-col px-5 pb-7 pt-4">
+        <div className="flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => goBack()}
+            aria-label={t('sequencePage.exitCalmingExercise')}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-foreground/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground"
           >
-            {step?.instruction}
-          </motion.h2>
-        </AnimatePresence>
-
-        {/* Timer */}
-        <div className="text-4xl font-light text-muted-foreground">
-          {timeRemaining}
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+          {!completed && (
+            <div className="flex gap-1 rounded-full bg-primary-foreground/15 p-1" role="group" aria-label={t('sequencePage.v2.chooseExercise', 'Choose an exercise')}>
+              {tabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-pressed={selected === tab.id}
+                  onClick={() => start(tab.id)}
+                  className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground ${selected === tab.id ? 'bg-primary-foreground text-forest' : 'text-primary-foreground/80'}`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="w-10 shrink-0" aria-hidden="true" />
         </div>
+
+        {!completed && (
+          <div className="mt-5 h-1 overflow-hidden rounded-full bg-primary-foreground/20" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={t('sequencePage.v2.progress', 'Progress')}>
+            <div className="h-full rounded-full bg-primary-foreground transition-[width] duration-700" style={{ width: `${progress}%` }} />
+          </div>
+        )}
+
+        {completed ? (
+          <div className="flex flex-1 flex-col pt-16 text-center">
+            <h1 className="font-serif text-3xl font-normal">{t('sequencePage.v2.howNow', 'How do you feel now?')}</h1>
+            <p className="mb-6 mt-2.5 text-[15px] text-primary-foreground/85">{t('sequencePage.v2.howNowSub', "Be honest, there's no wrong answer.")}</p>
+            <div className="space-y-2.5 text-left">
+              {feelOptions.map(({ key, Icon, title, sub, onClick }) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={onClick}
+                  className="flex w-full items-center gap-3.5 rounded-2xl bg-card p-4 text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest/10" aria-hidden="true">
+                    <Icon className="h-5 w-5 text-forest" />
+                  </span>
+                  <span>
+                    <span className="block font-sans text-base font-semibold">{title}</span>
+                    <span className="block text-[13px] text-muted-foreground">{sub}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="flex flex-1 flex-col items-center justify-center text-center">
+            {selected === 'breathing' ? (
+              <>
+                <motion.div
+                  key={currentStep}
+                  className="flex h-60 w-60 flex-col items-center justify-center rounded-full border-2 border-primary-foreground/40 bg-primary-foreground/15 shadow-[0_0_0_24px_hsl(var(--primary-foreground)/0.06)]"
+                  initial={false}
+                  animate={reduceMotion || !isPlaying ? undefined : { scale: step?.breatheIn ? [0.85, 1.08] : [1.08, 0.85] }}
+                  transition={{ duration: stepDuration, ease: 'easeInOut' }}
+                  aria-live="polite"
+                >
+                  <span className="font-serif text-3xl">{step?.instruction}</span>
+                  <span className="mt-1.5 text-[15px] text-primary-foreground/85">{step?.sub}</span>
+                </motion.div>
+                <p className="mt-11 text-sm text-primary-foreground/85">
+                  {t('sequencePage.v2.roundLine', 'Round {{current}} of {{total}} · About 2 minutes', { current: Math.min(Math.floor(currentStep / 2) + 1, BREATH_ROUNDS), total: BREATH_ROUNDS })}
+                </p>
+              </>
+            ) : (
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`${selected}-${currentStep}`}
+                  initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduceMotion ? undefined : { opacity: 0, y: -16 }}
+                  transition={{ duration: 0.3 }}
+                  className="px-2"
+                  aria-live="polite"
+                >
+                  <p className="mb-3.5 text-[13px] font-semibold uppercase tracking-[0.14em] text-primary-foreground/80">
+                    {t('sequencePage.stepOf', { current: currentStep + 1, total: sequenceLength })}
+                    {step?.sub ? ` · ${step.sub}` : ''}
+                  </p>
+                  <h1 className="font-serif text-3xl font-normal leading-snug">{step?.instruction}</h1>
+                  {selected === 'grounding' && (
+                    <p className="mt-4 text-[15px] text-primary-foreground/85">{t('sequencePage.v2.groundHint', 'Say them out loud or in your head. Take your time.')}</p>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+            )}
+          </div>
+        )}
+
+        {!completed && (
+          <div className="flex flex-col items-center gap-3.5">
+            {selected === 'grounding' ? (
+              <button
+                type="button"
+                onClick={advance}
+                className="h-12 w-full rounded-full bg-primary-foreground text-base font-semibold text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
+              >
+                {currentStep < sequenceLength - 1 ? t('sequencePage.v2.next', 'Next') : t('sequencePage.v2.done', 'Done')}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setIsPlaying((p) => !p)}
+                aria-label={isPlaying ? t('sequencePage.v2.pause', 'Pause') : t('sequencePage.v2.resume', 'Resume')}
+                className="flex h-14 w-14 items-center justify-center rounded-full bg-primary-foreground text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
+              >
+                {isPlaying ? <Pause className="h-6 w-6" aria-hidden="true" /> : <Play className="h-6 w-6" aria-hidden="true" />}
+              </button>
+            )}
+          </div>
+        )}
+
+        <p className="mt-4 text-center text-[13px] text-primary-foreground/85">
+          {t('sequencePage.v2.inDanger', 'In danger right now?')}{' '}
+          <Link to="/get-help" className="font-semibold underline underline-offset-4">{t('sequencePage.v2.getHelpNow', 'Get help now')}</Link>
+        </p>
       </div>
     </div>
   );
