@@ -78,14 +78,14 @@ describe("AppTour", () => {
     markDashboardPainted("/dashboard");
 
     // The 900ms reveal delay (see AppTour's useEffect) runs on real timers.
-    await waitFor(() => expect(screen.getByText("Welcome to Theralink")).toBeInTheDocument(), { timeout: 2000 });
-
-    // Body copy is role-specific even though the title is shared wording.
-    expect(screen.getByText(/so you know where everything lives/i)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText("Your plan for today")).toBeInTheDocument(), { timeout: 2000 });
     expect(screen.queryByText(/quick tour around your console/i)).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Show me" }));
-    await waitFor(() => expect(screen.getByText("When something's heavy")).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    await waitFor(() => expect(screen.getByText("When something is hard")).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    await waitFor(() => expect(screen.getByText("Thera and Calm now are always here")).toBeInTheDocument());
+    expect(screen.getByRole("button", { name: "Done" })).toBeInTheDocument();
   });
 
   it('does not offer an updated tour to an existing account with unset flags', async () => {
@@ -93,7 +93,7 @@ describe("AppTour", () => {
     render(<AppTour />, { initialEntries: ['/dashboard'] });
     markDashboardPainted('/dashboard');
     await new Promise(resolve => setTimeout(resolve, 1100));
-    expect(screen.queryByText('Welcome to Theralink')).not.toBeInTheDocument();
+    expect(screen.queryByText('Your plan for today')).not.toBeInTheDocument();
     expect(mockSupabase.from).not.toHaveBeenCalled();
   });
 
@@ -118,7 +118,7 @@ describe("AppTour", () => {
     render(<AppTour />, { initialEntries: ['/dashboard'] });
     markDashboardPainted('/dashboard');
     await new Promise(resolve => setTimeout(resolve, 1100));
-    expect(screen.queryByText('Welcome to Theralink')).not.toBeInTheDocument();
+    expect(screen.queryByText('Your plan for today')).not.toBeInTheDocument();
   });
 
   it("waits for Dashboard's real paint signal before showing, even once the settle delay has passed", async () => {
@@ -130,12 +130,12 @@ describe("AppTour", () => {
     // Give the 900ms settle delay plenty of time to pass; without a paint
     // signal the tour must still not have shown itself over the blank page.
     await new Promise((resolve) => setTimeout(resolve, 1300));
-    expect(screen.queryByText("Welcome to Theralink")).not.toBeInTheDocument();
+    expect(screen.queryByText("Your plan for today")).not.toBeInTheDocument();
 
     // Only once the dashboard reports its own content has actually painted
     // does the tour reveal itself.
     markDashboardPainted("/dashboard");
-    await waitFor(() => expect(screen.getByText("Welcome to Theralink")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Your plan for today")).toBeInTheDocument());
   });
 
   it("shows the therapist walkthrough for a therapist, not the client one", async () => {
@@ -197,24 +197,23 @@ describe("AppTour", () => {
     authAs("client");
     render(
       <>
-        {/* Matches the client tour's second step (spotlight: 'let-it-out'). */}
-        <div data-tour="let-it-out">Home</div>
+        {/* Matches the client tour's second step (spotlight: 'right-now'). */}
+        <div data-tour="right-now">Moments</div>
         <AppTour />
       </>,
       { initialEntries: ["/dashboard"] },
     );
     markDashboardPainted("/dashboard");
 
-    // Step 0 ("welcome") has no spotlight target at all — always the
-    // plain centered card, regardless of what's on screen.
-    await waitFor(() => expect(screen.getByText("Welcome to Theralink")).toBeInTheDocument(), { timeout: 2000 });
+    // Step 0 points at today's focus, which isn't on screen here — so it
+    // falls back to the plain centered card.
+    await waitFor(() => expect(screen.getByText("Your plan for today")).toBeInTheDocument(), { timeout: 2000 });
     expect(screen.queryByTestId("tour-spotlight-highlight")).not.toBeInTheDocument();
 
-    // Step 1 ("let it out") points at the real `let-it-out` element rendered above,
-    // which the jsdom geometry stub reports as on-screen — the spotlight
-    // should now render instead of the centered card.
-    fireEvent.click(screen.getByRole("button", { name: "Show me" }));
-    await waitFor(() => expect(screen.getByText("When something's heavy")).toBeInTheDocument());
+    // Step 1 points at the real `right-now` element rendered above, which the
+    // jsdom geometry stub reports as on-screen — the spotlight renders.
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    await waitFor(() => expect(screen.getByText("When something is hard")).toBeInTheDocument());
     await waitFor(() => expect(screen.getByTestId("tour-spotlight-highlight")).toBeInTheDocument());
   });
 

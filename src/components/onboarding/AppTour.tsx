@@ -134,49 +134,29 @@ export function AppTour() {
     }
 
     const ct = (key: string) => t(`appTour.client.${key}`);
-    // Six stops: what to do when something's heavy (talk, write, calm),
-    // Moments, today's steps, where the Toolkit lives, and a first check-in.
+    // Three stops, in the order Home reads: today's plan, Moments for a hard
+    // moment, and the three always-there buttons at the top.
     return [
       {
-        showLogo: true,
-        title: ct('welcome.title'),
-        body: ct('welcome.body'),
-        cta: ct('welcome.cta'),
-      },
-      {
-        title: ct('letItOut.title'),
-        body: ct('letItOut.body'),
-        cta: ct('next'),
-        spotlight: 'let-it-out',
-        route: '/dashboard',
-        action: { label: ct('thera.actionLabel'), onClick: () => navigate('/thera') },
-      },
-      {
-        title: ct('moments.title'),
-        body: ct('moments.body'),
-        cta: ct('next'),
-        spotlight: 'right-now',
-        route: '/dashboard',
-      },
-      {
-        title: ct('todaysFocus.title'),
-        body: ct('todaysFocus.body'),
+        title: ct('planToday.title'),
+        body: ct('planToday.body'),
         cta: ct('next'),
         spotlight: 'focus-today',
         route: '/dashboard',
       },
       {
-        title: ct('menu.title'),
-        body: ct('menu.body'),
+        title: ct('whenHard.title'),
+        body: ct('whenHard.body'),
         cta: ct('next'),
-        spotlight: 'nav-more',
+        spotlight: 'right-now',
         route: '/dashboard',
       },
       {
-        title: ct('youreReady.title'),
-        body: ct('youreReady.body'),
-        cta: ct('youreReady.cta'),
-        onCta: () => navigate('/check-in'),
+        title: ct('alwaysHere.title'),
+        body: ct('alwaysHere.body'),
+        cta: ct('alwaysHere.cta'),
+        spotlight: 'let-it-out',
+        route: '/dashboard',
       },
     ];
   }, [isTherapist, navigate, t]);

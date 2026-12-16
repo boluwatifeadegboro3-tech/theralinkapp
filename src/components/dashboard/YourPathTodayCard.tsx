@@ -10,6 +10,7 @@ import { ArrowRight, Check, ChevronRight, Sunrise, Sun, CloudSun, Moon, Pencil, 
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { useHasCheckedIn } from '@/hooks/useHasCheckedIn';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { useFocusActionPlan, type FocusSlot, type FocusRecommendation } from '@/hooks/useFocusActionPlan';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
@@ -348,6 +349,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const { ids: carryingIds, customEntries: carryingCustom, refresh: refreshCarrying } = useFocusAreas();
   const { therapistClientId, hasTherapist } = useLinkedTherapist();
   const { logCompletion, logOutcome } = useActionCompletion();
+  const { user: pathUser } = useAuth();
+  // Day one: until the first check-in, one obvious first step leads the list.
+  const hasCheckedIn = useHasCheckedIn(pathUser?.id);
 
   // Maps a focus_recommendation id to its action_completions row id, so a
   // later per-action "did that help?" tap updates the right record.
@@ -706,7 +710,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       {(() => {
         // The next step comes from the whole day, so a hidden unfinished step
         // still surfaces once the visible ones are done.
-        const next = previewActions.find((r) => r.status !== 'completed') ?? null;
+        const startHere = hasCheckedIn === false && !safetyMode;
+        const next = startHere ? null : previewActions.find((r) => r.status !== 'completed') ?? null;
         const openRoute = (r: (typeof actions)[number]) =>
           r.route && !r.route.startsWith('/focus/action/') ? r.route : null;
         // Reads top to bottom like the day: finished steps, then the next one, then the rest.
@@ -717,7 +722,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           .map(({ r }) => r);
         return (
           <>
-            {rows.length > 0 && (
+            {(rows.length > 0 || startHere) && (
               <div className="overflow-hidden rounded-[22px] border border-card-border bg-card">
                 {totalActions > 0 && !safetyMode && (
                   <div className="flex items-center gap-3 px-4 pb-3 pt-4 sm:px-5">
@@ -740,6 +745,30 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                   </div>
                 )}
                 <ul>
+                  {startHere && (
+                    <li className="flex items-start gap-3 border-t border-border/60 bg-sage-pale/60 px-4 py-3.5 sm:px-5">
+                      <span className="mt-0.5 h-6 w-6 shrink-0 rounded-full border-[1.6px] border-sage/50 bg-card" aria-hidden="true" />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-forest">
+                          {t('todaysFocus.path.startHereLabel', 'Start here · 30 sec')}
+                        </p>
+                        <p className="mt-0.5 text-[16px] font-semibold leading-snug text-foreground">
+                          {t('todaysFocus.path.startHereTitle', 'Check in: how are you today?')}
+                        </p>
+                        <p className="mt-1 text-[13.5px] leading-snug text-foreground/75">
+                          {t('todaysFocus.path.startHereBody', 'Three quick taps. It shapes the steps below.')}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => navigate('/check-in')}
+                          className="mt-3 flex h-11 items-center justify-center gap-1.5 rounded-full bg-forest px-6 text-[14.5px] font-semibold text-forest-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                        >
+                          {t('todaysFocus.path.start', 'Start')}
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </li>
+                  )}
                   <AnimatePresence initial={false}>
                     {rows.map((r) => {
                       const done = r.status === 'completed';
