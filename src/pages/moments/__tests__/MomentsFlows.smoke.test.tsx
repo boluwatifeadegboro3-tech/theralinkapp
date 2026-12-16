@@ -88,17 +88,19 @@ describe("Moments flows smoke test (mocked backend)", () => {
 
   it("Panicky (previously saved nothing at all) now writes a check_ins Moment row", async () => {
     render(<Panicky />, { initialEntries: ["/moments/panicky"] });
-    // Opens by asking what the body is doing, then practical steps with no breathing drill.
-    expect(await screen.findByRole("heading", { name: "What is your body doing?" })).toBeInTheDocument();
+    // Opens by asking what is strongest, then starts with what helps that most;
+    // no breathing drill unless someone picks "can't get enough air".
+    expect(await screen.findByRole("heading", { name: "What’s strongest right now?" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "My heart is pounding" }));
-    for (const heading of ["Cool water, if it helps", "Name what is around you", "Tell yourself the facts", "Move the energy out"]) {
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    for (const heading of ["Tell yourself the facts", "Cool water, if it helps", "Name what is around you", "Move the energy out"]) {
       await screen.findByRole("heading", { name: heading });
       await waitFor(() => expect(screen.getAllByRole("button", { name: "Skip this step" })).toHaveLength(1));
       fireEvent.click(screen.getByRole("button", { name: "Skip this step" }));
     }
     expect(screen.queryByText(/breathe/i)).not.toBeInTheDocument();
 
-    fireEvent.click(await screen.findByRole("button", { name: "Better" }));
+    fireEvent.click(await screen.findByRole("button", { name: /^Better/ }));
 
     await waitFor(() => expect(insertedPayloads.check_ins).toHaveLength(1));
     const row = insertedPayloads.check_ins[0] as Record<string, unknown>;
@@ -123,13 +125,14 @@ describe("Moments flows smoke test (mocked backend)", () => {
     await waitFor(() => expect(screen.getAllByRole("button", { name: "Done, next" })).toHaveLength(1));
     fireEvent.click(screen.getByRole("button", { name: "Done, next" }));
     fireEvent.click(await screen.findByRole("button", { name: "Not today, but later" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
     for (const heading of ["Fact or prediction?", "One step, or a worry time", "Back to the next thing"]) {
       await screen.findByRole("heading", { name: heading });
       await waitFor(() => expect(screen.getAllByRole("button", { name: "Skip this step" })).toHaveLength(1));
       fireEvent.click(screen.getByRole("button", { name: "Skip this step" }));
     }
 
-    fireEvent.click(await screen.findByRole("button", { name: "Worse" }));
+    fireEvent.click(await screen.findByRole("button", { name: /^Worse/ }));
 
     await waitFor(() => expect(insertedPayloads.check_ins).toHaveLength(1));
 
@@ -166,7 +169,7 @@ describe("Moments flows smoke test (mocked backend)", () => {
     await waitFor(() => expect(screen.getAllByRole("button", { name: "Skip this step" })).toHaveLength(1));
     fireEvent.click(screen.getByRole("button", { name: "Skip this step" }));
 
-    fireEvent.click(await screen.findByRole("button", { name: "Better" }));
+    fireEvent.click(await screen.findByRole("button", { name: /^Better/ }));
 
     await waitFor(() => expect(insertedPayloads.check_ins).toHaveLength(1));
     expect(insertedPayloads.check_ins[0]).toMatchObject({ moment_type: "self_doubt", helped_response: "better" });

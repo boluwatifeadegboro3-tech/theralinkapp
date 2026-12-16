@@ -44,7 +44,12 @@ describe('Feeling Moments give practical steps, not breathing drills', () => {
   it('has no breathing step or breathing animation', () => {
     for (const f of files) {
       const src = read(f);
-      expect(src, f).not.toMatch(/kind: 'breath'|BreathingVisual/);
+      // Panicky may offer slow breathing only to someone who picks "can't get
+      // enough air" (onlyFor), where the body itself is the problem; never by default.
+      const breathLines = src.split('\n').filter((l) => /kind: 'breath'/.test(l));
+      if (f === 'Panicky.tsx') breathLines.forEach((l) => expect(l, f).toMatch(/onlyFor: \[1\]/));
+      else expect(breathLines, f).toEqual([]);
+      expect(src, f).not.toMatch(/BreathingVisual/);
     }
     expect(read('Overwhelmed.tsx')).not.toMatch(/BreathingVisual|'settle'/);
   });

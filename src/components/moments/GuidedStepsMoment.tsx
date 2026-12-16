@@ -16,10 +16,11 @@ import { saveToolEntry } from '@/lib/toolEntry';
 import { supabase } from '@/integrations/supabase/client';
 import { isValidAppRoute } from '@/lib/appRoutes';
 import { resumeStepFor, saveActiveActivity, clearActiveActivity } from '@/lib/activeActivity';
-import { AlertTriangle, Pause, Play, ArrowRight } from 'lucide-react';
+import { AlertTriangle, Pause, Play, ArrowRight, Check, PenLine } from 'lucide-react';
 import { canAdvanceAfterNarration, momentPracticeDuration } from '@/lib/momentPractice';
 import { variantFor } from '@/lib/momentVariants';
 import { useMomentVersions } from '@/hooks/useMomentVersions';
+import { matchOwnWords, orderStepsForChoice, OWN_SEPARATOR } from '@/lib/momentChoice';
 
 export interface GuidedStep {
   icon: ElementType;
@@ -31,6 +32,23 @@ export interface GuidedStep {
   field?: string;
   placeholder?: string;
   options?: string[];
+  /** Choice steps: a short "For …" tag per option (same order as options),
+   * shown on the steps that serve it. */
+  optionTags?: string[];
+  /** Choice steps: words that link what someone writes in "Something else"
+   * to an option (same order as options), so their own words shape the
+   * steps exactly like a tapped option does. */
+  optionKeywords?: string[][];
+  /** Indices of the options (on the Moment's choice step) this step helps
+   * most; those steps move to the front when the option is chosen. */
+  forOption?: number[];
+  /** Only include this step when one of these options is chosen. */
+  onlyFor?: number[];
+  /** Label for the main button instead of "Done, next". */
+  doneLabel?: string;
+  /** Don't move on by reading time; wait for the person to tap (for steps
+   * done at their own pace, like naming things around them). */
+  waitForTap?: boolean;
   durationSeconds?: number;
 }
 
@@ -72,7 +90,6 @@ export function GuidedStepsMoment({
   headingEmphasis,
   safetyNote,
   steps: baseSteps,
-  doneText,
 }: GuidedStepsMomentProps) {
   const { t } = useTranslation('moments');
   useMomentNavigate();
@@ -81,9 +98,24 @@ export function GuidedStepsMoment({
   const [savedVersions, setSavedVersions] = useMomentState<number[] | null>('versions', null);
   const { versions, lastHelped, isReturn } = useMomentVersions(momentId, baseSteps, savedVersions);
   useEffect(() => { if (versions && !savedVersions) setSavedVersions(versions); }, [versions, savedVersions, setSavedVersions]);
-  const steps = useMemo(
+  const variedSteps = useMemo(
     () => baseSteps.map((step, i) => ({ ...step, ...(versions ? variantFor(momentId, i, versions[i] ?? 0, step.kind) : undefined) })),
     [baseSteps, versions, momentId],
+  );
+  // Picked options and "Something else" words, per choice field.
+  const [picked, setPicked] = useMomentState<Record<string, number[]>>('picked', {});
+  const [ownWords, setOwnWords] = useMomentState<Record<string, string>>('own', {});
+  const choiceIndex = variedSteps.findIndex((s) => s.kind === 'choice' && s.field && (s.optionTags || s.optionKeywords || variedSteps.some((x) => x.forOption || x.onlyFor)));
+  const choiceStep = choiceIndex >= 0 ? variedSteps[choiceIndex] : undefined;
+  const chosen = useMemo(() => {
+    if (!choiceStep?.field) return [];
+    const tapped = picked[choiceStep.field] ?? [];
+    const written = matchOwnWords(ownWords[choiceStep.field] ?? '', choiceStep.optionKeywords);
+    return [...tapped, ...written.filter((i) => !tapped.includes(i))];
+  }, [choiceStep, picked, ownWords]);
+  const steps = useMemo(
+    () => orderStepsForChoice(variedSteps, choiceIndex, chosen, choiceStep?.optionTags),
+    [variedSteps, choiceIndex, chosen, choiceStep],
   );
   const [stage, setStage] = useMomentState('stage', () => Math.min(resumeStepFor(momentId), baseSteps.length - 1));
   const [answers, setAnswers] = useMomentState<Record<string, string>>('answers', {});
@@ -161,6 +193,7 @@ export function GuidedStepsMoment({
   };
 
   const [listening, setListening] = useState(false);
+  const [openOwn, setOpenOwn] = useState<string | null>(null);
   const advance = (fromStage: number, engaged: boolean, answerSnapshot = answers) => {
     if (fromStage !== stageRef.current || done || advancingRef.current) return;
     advancingRef.current = true;
@@ -175,7 +208,7 @@ export function GuidedStepsMoment({
   const advanceRef = useRef(advance);
   useLayoutEffect(() => { advanceRef.current = advance; });
   const practiceDuration = momentPracticeDuration(current?.kind, current?.durationSeconds);
-  const duration = practiceDuration || (!current?.kind ? Math.max(12, Math.ceil((current?.body.split(/\s+/).length ?? 0) / 2.5)) : 0);
+  const duration = practiceDuration || (!current?.kind && !current?.waitForTap ? Math.max(12, Math.ceil((current?.body.split(/\s+/).length ?? 0) / 2.5)) : 0);
   const pausedRef = useRef(paused);
   useLayoutEffect(() => { pausedRef.current = paused; }, [paused]);
   const listeningRef = useRef(listening);
@@ -211,17 +244,41 @@ export function GuidedStepsMoment({
   }, [stage, done, duration, practiceDuration]);
 
   const fieldValue = current?.field ? answers[current.field] ?? '' : '';
+  // Practices they actually did (not the question or writing steps), to remember what helped.
+  const didLabels = engagedSteps
+    .map((i) => steps[i])
+    .filter((x) => x && x.kind !== 'choice' && x.kind !== 'write')
+    .map((x) => x.label.charAt(0).toLowerCase() + x.label.slice(1));
+  /** What was picked plus their own words, saved and passed on the same way. */
+  const choiceText = (field?: string) => {
+    if (!field) return '';
+    const step = steps.find((x) => x.field === field);
+    const tapped = (picked[field] ?? []).map((i) => step?.options?.[i]).filter(Boolean) as string[];
+    const own = (ownWords[field] ?? '').trim();
+    return [...tapped, ...(own ? [own] : [])].join(OWN_SEPARATOR);
+  };
   const theraRef = Object.values(answers).map((v) => v.trim()).filter(Boolean).join(' · ');
 
   return (
     <MomentChrome
-      hero={{ title: <>{headingPlain} <em>{headingEmphasis}</em></>, kicker: t('newMoments.kicker', { title: resumeTitle, count: steps.length, defaultValue: '{{title}} · {{count}} short steps' }), step: done ? steps.length : Math.min(stage + 1, steps.length), total: steps.length }}
-      hideCrisisLink={!!safetyNote}
+      hero={{
+        title: <>{headingPlain} <em>{headingEmphasis}</em></>,
+        // After the first step the photo shrinks to a slim bar so the step fills the screen.
+        compact: done || stage > 0,
+        kicker: done
+          ? t('newMoments.kickerDone', { title: resumeTitle, defaultValue: '{{title}} · Done' })
+          : stage > 0
+            ? t('newMoments.kickerStep', { title: resumeTitle, current: Math.min(stage + 1, steps.length), total: steps.length, defaultValue: '{{title}} · Step {{current}} of {{total}}' })
+            : t('newMoments.kicker', { title: resumeTitle, count: steps.length, defaultValue: '{{title}} · {{count}} short steps' }),
+        step: done ? steps.length : Math.min(stage + 1, steps.length),
+        total: steps.length,
+      }}
+      hideCrisisLink={!!safetyNote && stage === 0 && !done}
     >
       <AnimatePresence mode="wait">
         {!done ? (
           <SoftTransition key="active" intent="crisis">
-            {safetyNote && (
+            {safetyNote && stage === 0 && (
               <div
                 role="note"
                 className="mb-4 flex items-start gap-2.5 rounded-2xl border border-destructive/25 bg-destructive/[0.06] px-4 py-2.5 text-left text-[13px] leading-5 text-foreground"
@@ -243,6 +300,9 @@ export function GuidedStepsMoment({
             <AnimatePresence mode="wait">
               <SoftTransition key={`step-${stage}`} intent="crisis">
                 <div className="rounded-3xl border border-card-border bg-card px-5 py-6 text-center shadow-soft">
+                  {'tag' in current && current.tag && (
+                    <p className="mb-3"><span className="inline-block rounded-full bg-forest/[0.08] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-forest">{current.tag}</span></p>
+                  )}
                   <div ref={practiceRef}>
                     <h2 className="font-display text-[23px] leading-tight text-foreground">{current.label}</h2>
                   </div>
@@ -279,19 +339,61 @@ export function GuidedStepsMoment({
                       <p className="mt-1.5 text-[12px] text-muted-foreground">{t('newMoments.privateNote')}</p>
                     </div>
                   )}
-                  {current.kind === 'choice' && current.field && (
-                    <div className="mt-5 grid gap-2" role="group" aria-label={current.label}>
-                      {current.options?.map((option) => (
-                        <Button key={option} variant="outline" className="h-auto min-h-12 justify-start whitespace-normal py-3 text-left" disabled={saving} onClick={() => {
-                          const field = current.field;
-                          if (!field || advancingRef.current) return;
-                          const nextAnswers = { ...answers, [field]: option };
-                          setAnswers(nextAnswers);
-                          advance(stage, true, nextAnswers);
-                        }}>{option}</Button>
-                      ))}
-                    </div>
-                  )}
+                  {current.kind === 'choice' && current.field && (() => {
+                    const field = current.field;
+                    const mine = picked[field] ?? [];
+                    const own = ownWords[field] ?? '';
+                    const ownOpen = own.length > 0 || openOwn === field;
+                    return (
+                      <div className="mt-5 text-left">
+                        <p className="mb-2 text-center text-[13px] text-muted-foreground">{t('newMoments.pickAny', 'Pick any that fit.')}</p>
+                        <div className="grid gap-2" role="group" aria-label={current.label}>
+                          {current.options?.map((option, oi) => {
+                            const on = mine.includes(oi);
+                            return (
+                              <button
+                                key={option}
+                                type="button"
+                                aria-pressed={on}
+                                disabled={saving}
+                                onClick={() => setPicked({ ...picked, [field]: on ? mine.filter((x) => x !== oi) : [...mine, oi] })}
+                                className={`flex min-h-12 w-full items-center gap-3 rounded-2xl border-[1.5px] px-4 py-3 text-left text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest ${on ? 'border-forest bg-forest/[0.06] text-foreground' : 'border-border bg-card text-foreground'}`}
+                              >
+                                <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-[1.5px] ${on ? 'border-forest bg-forest text-primary-foreground' : 'border-border'}`} aria-hidden="true">
+                                  {on && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
+                                </span>
+                                {option}
+                              </button>
+                            );
+                          })}
+                          {ownOpen ? (
+                            <div>
+                              <label htmlFor={`${momentId}-${field}-own`} className="mb-1.5 block text-[13px] font-semibold text-foreground">{t('newMoments.inYourWords', 'In your own words')}</label>
+                              <Textarea
+                                id={`${momentId}-${field}-own`}
+                                value={own}
+                                maxLength={MAX_WRITE}
+                                rows={2}
+                                ref={(el) => { if (el && openOwn === field && !own && document.activeElement !== el) el.focus(); }}
+                                placeholder={t('newMoments.ownPlaceholder', 'What is it for you?')}
+                                onChange={(e) => setOwnWords({ ...ownWords, [field]: e.target.value.slice(0, MAX_WRITE) })}
+                                className="min-h-[72px] resize-none rounded-2xl text-[15px]"
+                              />
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setOpenOwn(field)}
+                              className="flex min-h-12 w-full items-center gap-3 rounded-2xl border-[1.5px] border-dashed border-border px-4 py-3 text-left text-[15px] font-semibold text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+                            >
+                              <PenLine className="h-4 w-4" aria-hidden="true" />
+                              {t('newMoments.somethingElse', 'Something else')}
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })()}
                   {duration > 0 && current.kind !== 'breath' && (
                     <button
                       type="button"
@@ -333,30 +435,40 @@ export function GuidedStepsMoment({
                   >
                     {t('newMoments.skip', 'Skip')}
                   </Button>
-                  {current.kind !== 'choice' && (
                   <Button
                     type="button"
                     size="lg"
                     className="h-14 flex-1 rounded-full text-[16px]"
-                    disabled={saving}
-                    onClick={() => advance(stage, current.kind === 'write' ? fieldValue.trim().length > 0 : practiceDuration > 0)}
+                    disabled={saving || (current.kind === 'choice' && !choiceText(current.field))}
+                    onClick={() => {
+                      if (current.kind === 'choice' && current.field) {
+                        const nextAnswers = { ...answers, [current.field]: choiceText(current.field) };
+                        setAnswers(nextAnswers);
+                        advance(stage, true, nextAnswers);
+                        return;
+                      }
+                      advance(stage, current.kind === 'write' ? fieldValue.trim().length > 0 : practiceDuration > 0 || !!current.waitForTap);
+                    }}
                   >
                     {saving
                       ? t('reflection.saving')
                       : isLast
                         ? t('newMoments.finish', 'Finish this Moment')
-                        : practiceDuration > 0 || current.kind === 'write'
-                          ? t('newMoments.doneNext')
-                          : <>{t('newMoments.next', 'Next')}<ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" /></>}
+                        : current.kind === 'choice'
+                          ? t('newMoments.continue', 'Continue')
+                          : current.doneLabel
+                            ? current.doneLabel
+                            : practiceDuration > 0 || current.kind === 'write'
+                              ? t('newMoments.doneNext')
+                              : <>{t('newMoments.next', 'Next')}<ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" /></>}
                   </Button>
-                  )}
                 </div>
               </SoftTransition>
             </AnimatePresence>
           </SoftTransition>
         ) : (
           <SoftTransition key="done" intent="crisis" className="flex flex-1 flex-col items-center justify-center pt-8 text-center">
-            <p className="font-display text-[22px] italic text-forest">{engagedSteps.length ? doneText : t('newMoments.paused', 'You can stop here. No need to force an exercise.')}</p>
+            {!engagedSteps.length && <p className="font-display text-[20px] italic text-forest">{t('newMoments.paused', 'You can stop here. No need to force an exercise.')}</p>}
             <WhatYouGetBack response={writingResponse} loading={awaitingResponse} toolType={toolType} />
             <MomentReflection
               momentId={momentId}
@@ -367,6 +479,11 @@ export function GuidedStepsMoment({
               pillText="hsl(var(--forest))"
               accentColor="hsl(var(--forest))"
             />
+            {didLabels.length > 0 && (
+              <p className="mx-auto mt-5 w-full max-w-md rounded-2xl bg-forest/[0.07] px-4 py-3.5 text-left text-[14px] leading-relaxed text-foreground">
+                <span className="font-semibold">{t('newMoments.youDid', 'You did:')}</span> {didLabels.join(', ')}.
+              </p>
+            )}
           </SoftTransition>
         )}
       </AnimatePresence>
