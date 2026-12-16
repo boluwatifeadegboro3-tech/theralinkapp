@@ -56,9 +56,8 @@ export default function WellbeingAreaDetail() {
 
   return (
     <div className="min-h-screen pb-28 md:pb-0" style={{ background: BG, color: INK, fontFamily: "var(--font-sans)" }}>
-      <PageHeader title={meta?.label} />
 
-      <DesktopShell><main className="w-full max-w-2xl mx-auto lg:mx-0 px-4 py-6 space-y-5">
+      <DesktopShell><PageHeader title={meta?.label} /><main className="w-full max-w-2xl mx-auto lg:mx-0 px-4 py-6 space-y-5">
         <p className="text-[13.5px] leading-snug" style={{ color: INK_SOFT }}>{meta?.meaning}</p>
 
         <TimeframeTabs value={timeframe} onChange={setTimeframe} />

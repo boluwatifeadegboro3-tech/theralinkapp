@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from '@/hooks/use-toast';
-import { LifeBuoy, Plus, Send, ArrowLeft } from 'lucide-react';
+import { LifeBuoy, Plus, Send } from 'lucide-react';
+import { useBackOverride } from '@/lib/backOverride';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
@@ -151,17 +152,16 @@ export default function SupportTickets() {
     }
   };
 
+  // Inside one ticket, Back steps out to the list first.
+  useBackOverride(ticketId ? () => setSearchParams({}) : null);
+
   if (authLoading) return null;
 
   if (ticketId) {
     return (
       <div className="min-h-dvh flex flex-col pb-28 md:pb-0">
-        <PageHeader title={t('supportTickets.title')} />
-        <DesktopShell>
+        <DesktopShell><PageHeader title={t('supportTickets.title')} />
           <main className="w-full px-4 py-6 max-w-2xl mx-auto space-y-4">
-            <Button variant="ghost" size="sm" className="gap-1.5 -ml-2" onClick={() => setSearchParams({})}>
-              <ArrowLeft className="h-4 w-4" /> {t('supportTickets.backToList')}
-            </Button>
             {threadLoading || !ticket ? (
               <Skeleton className="h-40 w-full" />
             ) : (
@@ -210,8 +210,7 @@ export default function SupportTickets() {
 
   return (
     <div className="min-h-dvh flex flex-col pb-28 md:pb-0">
-      <PageHeader title={t('supportTickets.title')} />
-      <DesktopShell>
+      <DesktopShell><PageHeader title={t('supportTickets.title')} />
         <main className="w-full px-4 py-6 max-w-2xl mx-auto space-y-4">
           <div className="flex items-center justify-between gap-3">
             <div>
