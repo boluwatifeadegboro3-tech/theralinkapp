@@ -1,4 +1,4 @@
-import { Scale, Sun, CloudRain, ListChecks, PenLine } from 'lucide-react';
+import { CloudRain, ListChecks, PenLine, Scale, Sun } from 'lucide-react';
 import { GuidedStepsMoment } from '@/components/moments/GuidedStepsMoment';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -20,7 +20,7 @@ export function WorstBestLikelyMoment() {
         { icon: Sun, label: 'The best case', body: 'Now the best outcome. Write it even if it feels silly.', kind: 'write', field: 'best', placeholder: 'The best that could happen is…' },
         { icon: Scale, label: 'The most likely', body: 'What will most likely happen? Think about what usually does.', kind: 'write', field: 'likely', placeholder: 'Most likely…' },
         { icon: ListChecks, label: 'How I would cope', body: 'If that happens, what could you do, or who could you turn to?', kind: 'write', field: 'cope', placeholder: 'I could…' },
-        { icon: PenLine, label: 'Notice the difference', body: 'Look at all three. Notice the gap between the worst and the most likely.' },
+        { icon: PenLine, label: 'Notice the difference', body: 'Look at all three. Notice the gap between the worst and the most likely.', doneLabel: 'I see it', waitForTap: true },
       ]}
       finishLabel="I can see it more clearly"
       doneText="Your worry was heard, and you have a plan for what is most likely."

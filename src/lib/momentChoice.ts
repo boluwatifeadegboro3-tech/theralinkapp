@@ -15,9 +15,12 @@ export function matchOwnWords(text: string, keywords: string[][] | undefined): n
 }
 
 /**
- * The steps after a choice, in the order that helps most: steps serving the
- * chosen (or written-in) options first, in the order those were chosen,
- * then the rest. Steps marked onlyFor are dropped unless their option is chosen.
+ * The steps after a choice, in the order that helps most. Steps that serve
+ * options (forOption/onlyFor) are reordered among their own places: those
+ * serving the chosen (or written-in) options first, in the order those were
+ * chosen. Steps for everyone keep the place they were written in, so shared
+ * steps such as grounding or a closing plan stay where they belong.
+ * Steps marked onlyFor are dropped unless their option is chosen.
  */
 export function orderStepsForChoice<T extends ChoiceAwareStep>(steps: T[], choiceIndex: number, chosen: number[], tags?: string[]): (T & { tag?: string })[] {
   if (choiceIndex < 0) return steps.filter((s) => !s.onlyFor);
@@ -27,10 +30,12 @@ export function orderStepsForChoice<T extends ChoiceAwareStep>(steps: T[], choic
     const hits = chosen.map((o, rank) => (s.forOption?.includes(o) || s.onlyFor?.includes(o) ? rank : -1)).filter((r) => r >= 0);
     return hits.length ? Math.min(...hits) : Infinity;
   };
-  const ordered = after
+  const tailored = (s: T) => !!(s.forOption || s.onlyFor);
+  const queue = after
     .map((s, i) => ({ s, i, rank: firstFor(s) }))
-    .sort((a, b) => a.rank - b.rank || a.i - b.i)
-    .map(({ s, rank }) => (rank !== Infinity && tags?.[chosen[rank]] ? { ...s, tag: tags[chosen[rank]] } : s));
+    .filter(({ s }) => tailored(s))
+    .sort((a, b) => a.rank - b.rank || a.i - b.i);
+  const label = ({ s, rank }: { s: T; rank: number }) => (rank !== Infinity && tags?.[chosen[rank]] ? { ...s, tag: tags[chosen[rank]] } : s);
+  const ordered = after.map((s) => (tailored(s) ? label(queue.shift()!) : s));
   return [...before, ...ordered];
 }
-
