@@ -170,9 +170,8 @@ export default function WellbeingGoal() {
       className="min-h-screen pb-28 md:pb-0"
       style={{ background: BG, color: INK, fontFamily: "var(--font-sans)" }}
     >
-      <PageHeader title={t('focusGoal.active.title')} />
 
-      <DesktopShell><main className="w-full px-4 py-6">
+      <DesktopShell><PageHeader title={t('focusGoal.active.title')} /><main className="w-full px-4 py-6">
         <div className="w-full max-w-2xl mx-auto lg:mx-0 space-y-5">
           {isLoading ? (
             <div className="h-40 rounded-2xl animate-pulse" style={{ background: 'var(--neutral-skeleton)' }} />

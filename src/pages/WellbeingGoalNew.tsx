@@ -88,10 +88,9 @@ export default function WellbeingGoalNew() {
       className="min-h-screen pb-28 md:pb-0"
       style={{ background: BG, color: INK, fontFamily: "var(--font-sans)" }}
     >
-      <PageHeader title={t('focusGoal.new.title')} />
       <UnsavedChangesDialog guard={guard} whatIsLost={t('focusGoal.new.unsavedWhat', 'the goal you started')} />
 
-      <DesktopShell><main className="w-full px-4 py-6">
+      <DesktopShell><PageHeader title={t('focusGoal.new.title')} /><main className="w-full px-4 py-6">
         <div className="w-full max-w-2xl mx-auto lg:mx-0 space-y-5">
           <p className="text-[13.5px] leading-relaxed" style={{ color: INK_SOFT }}>
             {t('focusGoal.new.intro')}

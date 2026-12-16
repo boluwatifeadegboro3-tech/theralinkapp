@@ -37,14 +37,14 @@ export function ShareEarlierEntriesCard({ therapistName, connectedAt }: { therap
   const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const [status, setStatus] = useState<'idle' | 'saving' | 'done' | 'error'>('idle');
-  const [hasEarlier, setHasEarlier] = useState(false);
+  const [hasEarlier, setHasEarlier] = useState<boolean | null>(null);
 
   useEffect(() => {
     if (!user) return;
     let active = true;
     hasEarlierUnsharedEntries(user.id, connectedAt)
       .then((value) => { if (active) setHasEarlier(value); })
-      .catch(() => { if (active) setHasEarlier(false); });
+      .catch(() => { if (active) setHasEarlier(null); });
     return () => { active = false; };
   }, [user, connectedAt]);
 
@@ -95,6 +95,12 @@ export function ShareEarlierEntriesCard({ therapistName, connectedAt }: { therap
                 </AlertDialogFooter>
               </AlertDialogContent>
             </AlertDialog>
+          ) : hasEarlier === false ? (
+            <p className="mt-2 text-sm text-muted-foreground">
+              {since
+                ? t('shareEarlier.nothingEarlier', 'You have nothing from before {{date}} to share.', { date: since })
+                : t('shareEarlier.nothingEarlierNew', 'You have nothing from before you connected to share.')}
+            </p>
           ) : null}
           {status === 'error' && (
             <p role="alert" className="mt-2 text-sm text-destructive">

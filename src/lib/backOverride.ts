@@ -8,12 +8,25 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
  * means "the screen before this one", the same as in any other app.
  */
 const handlers: Array<() => void> = [];
+let running = false;
 
-/** Runs the most recent registered back step; false when none is registered. */
+/**
+ * Runs the most recent registered back step; false when none is registered.
+ * A screen's back step is often the ordinary history back itself (a photo
+ * header's Back calling goBack). While a step runs, a nested call returns
+ * false so that back goes to the previous screen instead of calling itself
+ * again forever (which crashed with "Maximum call stack size exceeded").
+ */
 export function runBackOverride(): boolean {
+  if (running) return false;
   const handler = handlers[handlers.length - 1];
   if (!handler) return false;
-  handler();
+  running = true;
+  try {
+    handler();
+  } finally {
+    running = false;
+  }
   return true;
 }
 
