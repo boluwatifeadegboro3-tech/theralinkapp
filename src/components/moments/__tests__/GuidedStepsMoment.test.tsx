@@ -5,9 +5,9 @@ import { axe } from 'jest-axe';
 import { Wind, PenLine, Compass } from 'lucide-react';
 import '@/i18n';
 
-const { save, clearActivity } = vi.hoisted(() => ({ save: vi.fn(), clearActivity: vi.fn() }));
+const { save, clearActivity, momentNav } = vi.hoisted(() => ({ save: vi.fn(), clearActivity: vi.fn(), momentNav: vi.fn() }));
 vi.mock('@/lib/auth', () => ({ useAuth: () => ({ user: { id: 'moment-test' } }) }));
-vi.mock('@/hooks/useMomentState', () => ({ useMomentNavigate: vi.fn(), useMomentState: (_key: string, initial: unknown) => useState(initial) }));
+vi.mock('@/hooks/useMomentState', () => ({ useMomentNavigate: () => momentNav, useMomentState: (_key: string, initial: unknown) => useState(initial) }));
 vi.mock('@/lib/toolEntry', () => ({ saveToolEntry: save }));
 vi.mock('@/lib/activeActivity', () => ({ resumeStepFor: () => 0, saveActiveActivity: vi.fn(), clearActiveActivity: clearActivity }));
 vi.mock('@/lib/memory', () => ({ rememberFromText: vi.fn() }));
@@ -80,6 +80,19 @@ describe('Moment practice and saving', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
     expect(await screen.findByRole('heading', { name: 'Air step' })).toBeInTheDocument();
     expect(screen.getByText('For short breath')).toBeInTheDocument();
+  });
+
+  it('a question offers Thera, carrying the Moment, the step and what they have chosen so far', async () => {
+    show([{ icon: Compass, label: 'Choose support', body: '', kind: 'choice', field: 'support', options: ['Ask for help', 'Rest'] }]);
+    fireEvent.click(screen.getByRole('button', { name: 'Rest' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Talk to Thera' }));
+    const url = new URL(momentNav.mock.calls[0][0], 'https://x.test');
+    expect(url.pathname).toBe('/thera');
+    expect(url.searchParams.get('from')).toBe('moment_test');
+    expect(url.searchParams.get('paused')).toBe('Test');
+    expect(url.searchParams.get('pausedStep')).toBe('Choose support');
+    expect(url.searchParams.get('ref')).toBe('Rest');
+    expect(await axe(document.body)).toHaveNoViolations();
   });
 
   it('practice does not advance while its instructions are below the screen', async () => {

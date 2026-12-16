@@ -16,7 +16,8 @@ import { saveToolEntry } from '@/lib/toolEntry';
 import { supabase } from '@/integrations/supabase/client';
 import { isValidAppRoute } from '@/lib/appRoutes';
 import { resumeStepFor, saveActiveActivity, clearActiveActivity } from '@/lib/activeActivity';
-import { AlertTriangle, Pause, Play, ArrowRight, Check, PenLine } from 'lucide-react';
+import { AlertTriangle, Pause, Play, ArrowRight, Check, PenLine, MessageCircle } from 'lucide-react';
+import { theraFromMoment } from '@/lib/momentContinuity';
 import { canAdvanceAfterNarration, momentPracticeDuration } from '@/lib/momentPractice';
 import { variantFor } from '@/lib/momentVariants';
 import { useMomentVersions } from '@/hooks/useMomentVersions';
@@ -92,7 +93,7 @@ export function GuidedStepsMoment({
   steps: baseSteps,
 }: GuidedStepsMomentProps) {
   const { t } = useTranslation('moments');
-  useMomentNavigate();
+  const momentNavigate = useMomentNavigate();
   const { user } = useAuth();
   // A fresh version of each step on every visit, chosen by what helped last time.
   const [savedVersions, setSavedVersions] = useMomentState<number[] | null>('versions', null);
@@ -463,6 +464,24 @@ export function GuidedStepsMoment({
                               : <>{t('newMoments.next', 'Next')}<ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" /></>}
                   </Button>
                 </div>
+                {(current.kind === 'choice' || current.kind === 'write') && (
+                  <p className="mt-4 text-center text-[13px] text-muted-foreground">
+                    {t('newMoments.ratherTalk', 'Rather talk it through?')}{' '}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const inProgress = current.kind === 'choice' ? choiceText(current.field) : fieldValue;
+                        const soFar = [...Object.entries(answers).filter(([k]) => k !== current.field).map(([, v]) => v), inProgress]
+                          .map((v) => v.trim()).filter(Boolean).join(' · ');
+                        momentNavigate(theraFromMoment(momentId, resumeTitle, current.label, soFar));
+                      }}
+                      className="inline-flex items-center gap-1 font-semibold text-forest underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest rounded"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      {t('newMoments.talkToThera', 'Talk to Thera')}
+                    </button>
+                  </p>
+                )}
               </SoftTransition>
             </AnimatePresence>
           </SoftTransition>

@@ -47,3 +47,12 @@ export function withMomentReturn(destination: string, returnRoute: string): stri
   url.searchParams.set('returnTo', returnRoute);
   return `${url.pathname}${url.search}${url.hash}`;
 }
+/** Thera link for someone who steps out of a Moment partway to talk. The
+ * Moment's title, the step they were on and what they had picked or written
+ * travel with them, so Thera starts from there and can offer the way back. */
+export function theraFromMoment(momentId: string, title: string, step: string, soFar: string): string {
+  const params = new URLSearchParams({ from: `moment_${momentId}`, paused: title.slice(0, 80), pausedStep: step.slice(0, 120) });
+  const ref = soFar.trim().slice(0, 300);
+  if (ref) params.set('ref', ref);
+  return `/thera?${params.toString()}`;
+}

@@ -52,9 +52,18 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
     deleteConversation,
     primeFromCheckIn,
     primeFromContext,
+    setPausedMoment,
     mode,
     setMode,
   } = useSupportChat();
+
+  // Stepped out of a Moment partway: keep its place and offer the way back.
+  const pausedReturn = momentReturnRoute(searchParams.get('returnTo'));
+  const pausedTitle = pausedReturn ? searchParams.get('paused') : null;
+  const pausedStep = pausedTitle ? searchParams.get('pausedStep') ?? '' : '';
+  useEffect(() => {
+    setPausedMoment(pausedTitle ? `${pausedTitle}${pausedStep ? ` (step: ${pausedStep})` : ''}` : null);
+  }, [pausedTitle, pausedStep, setPausedMoment]);
 
   const { incrementUsage } = useAIChatUsage();
   const { greeting, isLoading: greetingLoading } = usePersonalizedGreeting();
@@ -101,7 +110,8 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
         setSearchParams(next, { replace: true });
       });
     } else if (from) {
-      void primeFromContext(from, ref).then((done) => {
+      const paused = searchParams.get('paused');
+      void primeFromContext(from, ref, paused ? { title: paused, step: searchParams.get('pausedStep') ?? '' } : null).then((done) => {
         if (!done || cancelled) return;
         const next = new URLSearchParams(searchParams);
         next.delete('from');
@@ -213,6 +223,10 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
       navigate(returnTo ? withMomentReturn('/journal/new', returnTo) : '/journal/new');
       return;
     }
+    if (pausedReturn && c.includes('back to')) {
+      navigate(pausedReturn, { replace: true });
+      return;
+    }
     if (c.includes('moment') || c.includes('reset')) {
       navigate(momentReturnRoute(searchParams.get('returnTo')) ?? '/dashboard');
       return;
@@ -266,6 +280,18 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
       <div className="flex h-full min-h-0 bg-background overflow-hidden">
         <div className="flex-1 flex flex-col min-h-0">
           <UsageLimitBanner />
+          {pausedReturn && pausedTitle && (
+            <div className="shrink-0 border-b border-border/50 bg-card">
+              <div className="mx-auto flex max-w-2xl items-center gap-3 px-5 py-2.5 sm:px-8">
+                <p className="min-w-0 flex-1 truncate text-[13px] text-muted-foreground">
+                  {t('support:chatContainer.pausedMoment', { title: pausedTitle, defaultValue: 'Your place in {{title}} is saved' })}
+                </p>
+                <Button size="sm" variant="outline" className="min-h-9 shrink-0 rounded-full" onClick={() => navigate(pausedReturn, { replace: true })}>
+                  {t('support:chatContainer.backToMoment', 'Go back')}
+                </Button>
+              </div>
+            </div>
+          )}
 
           {/* Messages */}
           <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain" ref={scrollRef} style={{ WebkitOverflowScrolling: 'touch' }}>

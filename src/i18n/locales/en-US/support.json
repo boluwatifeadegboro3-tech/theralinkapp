@@ -243,7 +243,14 @@
         "Something's changed",
         "Start fresh instead"
       ]
-    }
+    },
+    "pausedMoment": "You stepped out of {{title}} at \"{{step}}\". What's going on? Your place is saved, so we can go back whenever you're ready.",
+    "pausedMomentWithRef": "You stepped out of {{title}} at \"{{step}}\". So far you shared: \"{{ref}}\". What's going on? Your place is saved, so we can go back whenever you're ready.",
+    "pausedMomentChips": [
+      "It feels like a lot",
+      "I want to explain",
+      "Not sure how to answer"
+    ]
   },
   "chatContainer": {
     "brandName": "Thera",
@@ -269,7 +276,9 @@
       "continueAnyway": "Continue chatting with Thera anyway"
     },
     "notCrisisNote": "Thera isn't a crisis service.",
-    "getHelpLink": "Get help now"
+    "getHelpLink": "Get help now",
+    "pausedMoment": "Your place in {{title}} is saved",
+    "backToMoment": "Go back"
   },
   "checkInPrime": {
     "withTopic": "Thanks for checking in. I can see your check-in, so we can pick up from there. What feels most worth talking about right now?",

@@ -15,7 +15,7 @@ describe('Moment reflection evidence and saving', () => {
   beforeEach(() => { vi.clearAllMocks(); saveMoment.mockResolvedValue({ error: null }); saveTool.mockResolvedValue({ error: null }); });
   it('a skipped activity may record a response but never creates a completion', async () => {
     render(<MomentReflection momentId="saying-no" engaged={false} />);
-    fireEvent.click(screen.getByRole('button', { name: /^About the same/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Same$/ }));
     await waitFor(() => expect(saveTool).toHaveBeenCalled());
     expect(saveMoment).toHaveBeenCalledWith({ userId: 'reflection-owner', momentType: 'saying-no', freeText: undefined, triggerText: '', helpedResponse: 'same' });
     expect(saveTool.mock.calls[0][0]).not.toHaveProperty('completedAt');

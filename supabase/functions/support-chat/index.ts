@@ -252,7 +252,9 @@ serve(async (req) => {
       });
     }
 
-    const { messages, conversationId, checkInContextId, language: rawLanguage, country, mode: rawMode } = await req.json();
+    const { messages, conversationId, checkInContextId, language: rawLanguage, country, mode: rawMode, pausedMoment: rawPausedMoment } = await req.json();
+    // A Moment the person stepped out of partway (title and step), so Thera can offer the way back.
+    const pausedMoment = typeof rawPausedMoment === 'string' ? rawPausedMoment.replace(/[\r\n"`]/g, ' ').slice(0, 200).trim() : '';
     // How the person asked Thera to help; anything unexpected is ignored.
     const mode = rawMode === 'listen' || rawMode === 'sort' || rawMode === 'calm' ? rawMode : null;
     // Browsers send regional or unusual codes (en-GB, zh-Hant-TW, cimode).
@@ -869,6 +871,10 @@ Threads running through their recent check-ins: ${distinct.join(", ")}. Referenc
       const mw = formatMomentWriting(await recentMomentWriting(supabase, authenticatedUserId, 14, 8));
       if (mw) systemPrompt += `\n\n## Things they wrote recently in moments and exercises (their own words; use only when relevant to what they are doing now, never quote back verbatim at length)\n${mw}`;
     } catch (_) { /* optional context */ }
+
+    if (pausedMoment) {
+      systemPrompt += `\n\n## They paused an exercise to talk\nThey stepped out of the Theralink exercise "${pausedMoment}" partway through to talk to you. Their place is saved. Listen first and help with what they bring. Once they seem lighter or the conversation is winding down (they say thanks, okay, that helps, I feel better, or have nothing more to add), ask once, briefly, whether they would like to go back and finish the exercise, and end that reply with exactly: [CHIPS] Back to my Moment | Not yet\nAsk at most once. If they say not yet, do not ask again unless they bring it up. Never ask while they are distressed or after a crisis acknowledgement.`;
+    }
 
     if (checkInContextId) {
       try {

@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import { useTranslation } from 'react-i18next';
 import { toast } from '@/hooks/use-toast';
 import { ToastAction } from '@/components/ui/toast';
-import { ArrowRight, LifeBuoy, Check, Activity, MessageCircle, Phone } from 'lucide-react';
+import { ArrowRight, LifeBuoy, Phone } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { CompletionCheck } from '@/components/CompletionCheck';
 import { supabase } from '@/integrations/supabase/client';
@@ -532,50 +532,46 @@ export function MomentReflection({
     );
   }
 
-  const OPTIONS: { a: Answer; Icon: typeof Check; title: string; sub: string }[] = [
-    { a: 'better', Icon: Check, title: t('reflection.better'), sub: t('reflection.betterSub', 'Back to your day') },
-    { a: 'same', Icon: Activity, title: t('reflection.sameCard', 'About the same'), sub: t('reflection.sameSub', 'Try something different next') },
-    { a: 'worse', Icon: MessageCircle, title: t('reflection.worse'), sub: t('reflection.worseSub', 'More support, one step at a time') },
-  ];
   return (
-    <div className="mx-auto mt-6 mb-2 w-full max-w-md text-left animate-in fade-in duration-700">
-      <h2 className="text-center font-display text-[24px] leading-tight text-foreground">{t('reflection.howAreYouNowTitle', 'How are you now?')}</h2>
-      <p className="mb-4 mt-1.5 text-center text-[14px] text-muted-foreground">{t('reflection.noWrongAnswer', "There's no wrong answer.")}</p>
-      <div className="space-y-2.5">
-        {OPTIONS.map(({ a, Icon, title, sub }) => (
+    <div className="mt-10 mb-2 text-center animate-in fade-in duration-700">
+      <p
+        className="text-[15px] mb-4 italic"
+        style={{ fontFamily: "var(--font-display)", color: textColor }}
+      >
+        {t('reflection.howAreYouNow')}
+      </p>
+      <div className="flex items-center justify-center gap-2 mb-3">
+        {(['better', 'same', 'worse'] as Answer[]).map((a) => (
           <button
             key={a}
             type="button"
             onClick={() => log(a)}
             disabled={submitting}
-            className="flex w-full items-center gap-3.5 rounded-2xl border border-card-border bg-card p-4 text-left transition-colors hover:bg-muted/40 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+            className="px-5 py-2 rounded-full text-[13px] transition-all disabled:opacity-50"
+            style={{ background: pillBg, border: `1px solid ${pillBorder}`, color: pillText }}
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest/10" aria-hidden="true"><Icon className="h-5 w-5 text-forest" /></span>
-            <span>
-              <span className="block text-[16px] font-semibold text-foreground">{title}</span>
-              <span className="block text-[13px] text-muted-foreground">{sub}</span>
-            </span>
+            {t(`reflection.${a}`)}
           </button>
         ))}
+      </div>
+      {reflectionError && <p role="alert" className="mb-3 text-sm text-destructive">{t('newMoments.saveFailed')}</p>}
+      <div className="flex items-center justify-center gap-4">
+        <button
+          type="button"
+          onClick={() => close()}
+          className="text-[12px] underline-offset-4 hover:underline"
+          style={{ color: textColor, opacity: 0.7 }}
+        >
+          {t('reflection.skip')}
+        </button>
         <Link
           to="/get-help"
-          className="flex w-full items-center gap-3.5 rounded-2xl border border-card-border bg-card p-4 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+          className="inline-flex items-center gap-1 text-[12px] font-medium text-destructive underline-offset-4 hover:underline"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-destructive/10" aria-hidden="true"><Phone className="h-5 w-5 text-destructive" /></span>
-          <span>
-            <span className="block text-[16px] font-semibold text-foreground">{t('reflection.notSafe', "I'm not safe")}</span>
-            <span className="block text-[13px] text-muted-foreground">{t('reflection.notSafeSub', 'Get help now, people who can help today')}</span>
-          </span>
+          <Phone className="h-3 w-3" aria-hidden="true" />
+          {t('reflection.notSafe', "I'm not safe")}
         </Link>
       </div>
-      {reflectionError && <p role="alert" className="mt-3 text-center text-sm text-destructive">{t('newMoments.saveFailed')}</p>}
-      <button
-        type="button"
-        onClick={() => close()}
-        className="mx-auto mt-3 block text-[12px] text-muted-foreground underline-offset-4 hover:underline"
-      >
-        {t('reflection.skip')}
-      </button>
     </div>
   );
 }
