@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check, ChevronDown, Feather, PenLine, Repeat } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, Feather, PenLine, Repeat } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Skeleton } from '@/components/ui/skeleton';
 import { format } from '@/lib/dateFormat';
 import { toolEntryPreview, toolRouteInfo } from '@/lib/toolRoutes';
 import { sharedEntryGroup, type SharedEntryGroup, type SharedEntryRow } from '@/lib/sharedEntries';
+import { SharedEntrySheet } from './SharedEntrySheet';
 
 /**
  * Shared tab: what the client chose to share, newest first. Check-ins show the
@@ -25,6 +26,7 @@ export function ClientSharedEntries({ clientId, clientName }: { clientId: string
   const [hasMore, setHasMore] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [filter, setFilter] = useState<Filter>('all');
+  const [open, setOpen] = useState<SharedEntryRow | null>(null);
 
   const fetchPage = useCallback(
     async (before: string | null) => {
@@ -129,7 +131,7 @@ export function ClientSharedEntries({ clientId, clientName }: { clientId: string
           ) : (
             <ul className="overflow-hidden rounded-[18px] border border-card-border bg-card">
               {visible.map((r, i) => (
-                <SharedRow key={`${r.kind}-${r.id}`} row={r} first={i === 0} />
+                <SharedRow key={`${r.kind}-${r.id}`} row={r} first={i === 0} onOpen={() => setOpen(r)} />
               ))}
             </ul>
           )}
@@ -147,11 +149,12 @@ export function ClientSharedEntries({ clientId, clientName }: { clientId: string
           )}
         </>
       )}
+      <SharedEntrySheet clientId={clientId} clientName={name} row={open} onOpenChange={(o) => { if (!o) setOpen(null); }} />
     </section>
   );
 }
 
-function SharedRow({ row, first }: { row: SharedEntryRow; first: boolean }) {
+function SharedRow({ row, first, onOpen }: { row: SharedEntryRow; first: boolean; onOpen: () => void }) {
   // Tool names and previews come from the dashboard, tools and moments texts.
   const { t } = useTranslation(['therapist', 'dashboard', 'tools', 'moments']);
   const group = sharedEntryGroup(row);
@@ -172,35 +175,42 @@ function SharedRow({ row, first }: { row: SharedEntryRow; first: boolean }) {
   const tags = (row.feeling_tags ?? []).filter(Boolean).slice(0, 5);
 
   return (
-    <li className={`flex gap-3 px-4 py-3.5 ${first ? '' : 'border-t border-border/60'}`}>
+    <li className={first ? '' : 'border-t border-border/60'}>
+      <button
+        type="button"
+        onClick={onOpen}
+        className="flex w-full gap-3 px-4 py-3.5 text-left transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+      >
       <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sage-pale text-forest" aria-hidden="true">
         <Icon className="h-4 w-4" />
       </span>
-      <div className="min-w-0 flex-1">
-        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] uppercase tracking-[0.06em] text-muted-foreground">
+      <span className="block min-w-0 flex-1">
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] uppercase tracking-[0.06em] text-muted-foreground">
           <span>{typeLabel} · {format(new Date(row.created_at), 'EEE d MMM')}</span>
           {row.before_connection && (
             <span className="rounded-full bg-muted px-2 py-0.5 text-[10.5px] normal-case tracking-normal text-foreground/80">
               {t('sharedEntries.beforeConnecting', 'Before connecting')}
             </span>
           )}
-        </p>
-        {title && <p className="mt-0.5 text-[15px] font-semibold leading-snug text-foreground">{title}</p>}
+        </span>
+        {title && <span className="block mt-0.5 text-[15px] font-semibold leading-snug text-foreground">{title}</span>}
         {body ? (
-          <p className="mt-0.5 whitespace-pre-line break-words text-[14px] leading-relaxed text-foreground/85">
+          <span className="mt-0.5 line-clamp-3 whitespace-pre-line break-words text-[14px] leading-relaxed text-foreground/85">
             {row.kind === 'tool' ? body : `“${body}”`}
-          </p>
+          </span>
         ) : group === 'checkins' && tags.length === 0 ? (
-          <p className="mt-0.5 text-[14px] text-muted-foreground">{t('sharedEntries.checkinNoWords', 'Checked in without a note.')}</p>
+          <span className="block mt-0.5 text-[14px] text-muted-foreground">{t('sharedEntries.checkinNoWords', 'Checked in without a note.')}</span>
         ) : null}
         {tags.length > 0 && (
-          <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={t('sharedEntries.feelingWords', 'Feeling words')}>
+          <span className="mt-2 flex flex-wrap gap-1.5">
             {tags.map((tag) => (
-              <li key={tag} className="rounded-full bg-muted px-2.5 py-0.5 text-[12px] text-foreground/80">{tag}</li>
+              <span key={tag} className="rounded-full bg-muted px-2.5 py-0.5 text-[12px] text-foreground/80">{tag}</span>
             ))}
-          </ul>
+          </span>
         )}
-      </div>
+      </span>
+      <ChevronRight className="mt-1 h-4 w-4 shrink-0 self-start text-muted-foreground" aria-hidden="true" />
+      </button>
     </li>
   );
 }
