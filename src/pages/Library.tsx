@@ -2,7 +2,7 @@ import { momentImageForPath } from '@/lib/momentImages';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Bookmark, BookmarkCheck, BookOpen, Clock, History, MessageCircle, Zap } from 'lucide-react';
+import { ArrowRight, Bookmark, Check, BookmarkCheck, BookOpen, Clock, History, MessageCircle, Zap } from 'lucide-react';
 import { LIBRARY_GUIDE_CATEGORIES, LIBRARY_GUIDES, LIBRARY_SUBTOPICS, guidesInCategory, subtopicFor, type LibraryGuide, type LibraryGuideCategory } from '@/config/libraryGuides';
 import { ListenToGuide } from '@/components/library/ListenToGuide';
 import { HUMAN_WELLBEING_MAP, WELLBEING_TOPIC_GUIDES } from '@/config/humanWellbeingMap';
@@ -19,6 +19,9 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { NeedFinder, type FinderItem } from '@/components/toolkit/NeedFinder';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { useAdaptiveOrder } from '@/hooks/useAdaptiveOrder';
+import { pickLibraryReads } from '@/lib/libraryPicks';
+import { flattenItemIds, focusAreaLabel } from '@/lib/lifeExperiences';
 import { cn } from '@/lib/utils';
 import { toLessonBlocks } from '@/lib/lessonText';
 import anxietyPhoto from '@/assets/topic-anxiety.webp';
@@ -123,8 +126,28 @@ const GUIDE_PHOTOS: Record<string, string> = {
  */
 export default function Library() {
   const { t } = useTranslation('tracks');
+  const { t: tLife } = useTranslation('lifeExperiences');
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
+  const { counts: momentCounts } = useAdaptiveOrder('moments');
+  // "Picked for you": reads chosen from sign-up answers and the Moments used most.
+  const picks = useMemo(() => {
+    if (!user) return [];
+    const p = profile as { life_experiences?: unknown; onboarding_goals?: string[] | null } | null;
+    const chosen: [string, string][] = [
+      ...flattenItemIds(p?.life_experiences).map((id): [string, string] => [id, focusAreaLabel(tLife, id)]),
+      ...(p?.onboarding_goals ?? []).map((g): [string, string] => [g, g.replace(/_/g, ' ')]),
+    ];
+    return pickLibraryReads({
+      chosen,
+      momentCounts,
+      reasons: {
+        chose: (label) => t('libraryPage.pickedChose', { label, defaultValue: 'You chose {{label}}' }),
+        choseGeneric: t('libraryPage.pickedSignup', 'From your sign-up'),
+        moments: t('libraryPage.pickedMoments', 'From your Moments'),
+      },
+    });
+  }, [user, profile, momentCounts, t, tLife]);
   const [params, setParams] = useSearchParams();
   const { guideId } = useParams();
   // A read opens from its own public address (/library/<id>) or the older ?guide= link.
@@ -459,12 +482,24 @@ export default function Library() {
           {!selectedCategory ? (
             <div className="space-y-9">
               <section aria-labelledby="start-here-heading">
-                <h2 id="start-here-heading" className="mb-3 font-display text-xl text-foreground">{t('libraryPage.startHere', 'Start here')}</h2>
-                <HorizontalScroll label={t('libraryPage.startHereReads', 'Start here reads')}>
-                  {START_HERE_GUIDES.map((id) => LIBRARY_GUIDES.find((g) => g.id === id)).filter((g): g is LibraryGuide => !!g).map((g, i) => (
+                <h2 id="start-here-heading" className="font-display text-xl text-foreground">{picks.length ? t('libraryPage.pickedTitle', 'Picked for you') : t('libraryPage.startHere', 'Start here')}</h2>
+                {picks.length > 0 && <p className="mt-1 text-[14px] leading-6 text-muted-foreground">{t('libraryPage.pickedBody', 'From what you chose at sign-up and the Moments you use.')}</p>}
+                <HorizontalScroll label={picks.length ? t('libraryPage.pickedReads', 'Reads picked for you') : t('libraryPage.startHereReads', 'Start here reads')} className="mt-3">
+                  {[
+                    ...picks,
+                    ...START_HERE_GUIDES.map((id) => LIBRARY_GUIDES.find((g) => g.id === id))
+                      .filter((g): g is LibraryGuide => !!g && !picks.some((p) => p.guide.id === g.id))
+                      .map((guide) => ({ guide, reason: '', momentPath: undefined as string | undefined })),
+                  ].slice(0, 4).map(({ guide: g, reason, momentPath }, i) => (
                     <Link key={g.id} to={`/library/${g.id}`} className="relative block h-40 w-[250px] shrink-0 overflow-hidden rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
-                      <img src={areaPhoto(['emotional-regulation', 'sleep-rest', 'thought-patterns', 'low-mood'][i] ?? 'hope-rebuilding')} alt="" width={500} height={320} className="absolute inset-0 h-full w-full object-cover" />
+                      <img src={(momentPath && momentImageForPath(momentPath)) || areaPhoto(reason ? g.category : (['emotional-regulation', 'sleep-rest', 'thought-patterns', 'low-mood'][i] ?? 'hope-rebuilding'))} alt="" width={500} height={320} className="absolute inset-0 h-full w-full object-cover" />
                       <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/30 to-transparent" aria-hidden="true" />
+                      {reason && (
+                        <span className="absolute left-3 top-3 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-1 rounded-lg bg-card px-2 py-0.5 text-[11px] font-semibold text-forest">
+                          <Check className="h-3 w-3 shrink-0" strokeWidth={2.6} aria-hidden="true" />
+                          <span className="truncate">{reason}</span>
+                        </span>
+                      )}
                       <span className="absolute inset-x-4 bottom-3 text-background">
                         <span className="block text-[12px] opacity-90">{t('libraryPage.minRead', { count: g.minutes, defaultValue: '{{count}} min read' })}</span>
                         <span className="block font-display text-lg leading-tight">{g.title}</span>
