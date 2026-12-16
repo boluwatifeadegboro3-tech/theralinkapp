@@ -701,148 +701,152 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         );
       })()}
 
-      {/* Action slots: the next step is a large card with one clear button;
-          the rest sit underneath as small rows. */}
+      {/* One checklist: progress on top, every step a row with a tick, and
+          the next step opened up with its Start button. */}
       {(() => {
         // The next step comes from the whole day, so a hidden unfinished step
         // still surfaces once the visible ones are done.
         const next = previewActions.find((r) => r.status !== 'completed') ?? null;
         const openRoute = (r: (typeof actions)[number]) =>
           r.route && !r.route.startsWith('/focus/action/') ? r.route : null;
-        const others = actions.filter((r) => r !== next);
+        // Reads top to bottom like the day: finished steps, then the next one, then the rest.
+        const rank = (r: (typeof actions)[number]) => (r.status === 'completed' ? 0 : r === next ? 1 : 2);
+        const rows = (next && !actions.includes(next) ? [...actions, next] : actions)
+          .map((r, i) => ({ r, i }))
+          .sort((x, y) => rank(x.r) - rank(y.r) || x.i - y.i)
+          .map(({ r }) => r);
         return (
           <>
-            {next && (
-              <motion.div
-                key={next.id}
-                layout
-                initial={false}
-                transition={{ duration: duration.fast, ease: easeSnap }}
-                className="rounded-[22px] bg-forest p-5 text-forest-foreground"
-              >
-                <p className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-forest-foreground/75">
-                  {[t('todaysFocus.path.nextStep', 'Your next step'), next.duration_min ? `${next.duration_min} min` : null].filter(Boolean).join(' · ')}
-                </p>
-                {helpedTitles.has(next.title.trim().toLowerCase()) && (
-                  <span className="mt-2 inline-flex items-center gap-1 rounded-lg bg-card px-2 py-0.5 text-[11px] font-semibold text-forest">
-                    <Check className="h-3 w-3" strokeWidth={2.6} aria-hidden="true" />
-                    {t('todaysFocus.path.helpedBefore', 'Helped you last time')}
-                  </span>
+            {rows.length > 0 && (
+              <div className="overflow-hidden rounded-[22px] border border-card-border bg-card">
+                {totalActions > 0 && !safetyMode && (
+                  <div className="flex items-center gap-3 px-4 pb-3 pt-4 sm:px-5">
+                    <span
+                      className="h-1.5 flex-1 overflow-hidden rounded-full bg-border"
+                      role="progressbar"
+                      aria-valuemin={0}
+                      aria-valuemax={totalActions}
+                      aria-valuenow={doneCount}
+                      aria-label={t('todaysFocus.path.progressLabel')}
+                    >
+                      <span
+                        className="block h-full rounded-full bg-forest transition-[width] duration-300"
+                        style={{ width: `${Math.round((doneCount / totalActions) * 100)}%` }}
+                      />
+                    </span>
+                    <span className="shrink-0 text-[12.5px] text-muted-foreground">
+                      {t('todaysFocus.path.doneOf', '{{done}} of {{total}} done', { done: doneCount, total: totalActions })}
+                    </span>
+                  </div>
                 )}
-                <p className="mt-1.5 font-display text-[23px] leading-tight">{next.title}</p>
-                {next.body && <p className="mt-1 line-clamp-2 text-[13.5px] leading-snug text-forest-foreground/80">{next.body}</p>}
-                {openRoute(next) ? (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        startRightNowSequence(pendingStepsForSequence);
-                        navigate(withRightNowMarker(openRoute(next)!, next.id));
-                      }}
-                      className="mt-4 flex h-12 w-full items-center justify-center rounded-full bg-white md:max-w-xs text-[15px] font-semibold text-forest transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
-                    >
-                      {t('todaysFocus.path.start', 'Start')}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleComplete(next)}
-                      className="mx-auto mt-2 flex items-center gap-1 text-[13px] font-medium text-forest-foreground/80 md:mx-0 hover:text-forest-foreground"
-                    >
-                      <Check className="h-3.5 w-3.5" aria-hidden="true" /> {t('todaysFocus.path.markDone', 'Already done? Mark it done')}
-                    </button>
-                  </>
-                ) : (
+                <ul>
+                  <AnimatePresence initial={false}>
+                    {rows.map((r) => {
+                      const done = r.status === 'completed';
+                      const isNext = r === next;
+                      return (
+                        <motion.li
+                          key={r.id}
+                          layout
+                          initial={false}
+                          exit={{ opacity: 0, y: -4 }}
+                          transition={{ duration: duration.fast, ease: easeSnap }}
+                          className={`flex items-start gap-3 border-t border-border/60 px-4 py-3.5 sm:px-5 ${isNext ? 'bg-sage-pale/60' : ''}`}
+                        >
+                          {done ? (
+                            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-forest text-forest-foreground" aria-hidden="true">
+                              <Check className="h-3.5 w-3.5" strokeWidth={2.6} />
+                            </span>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => handleComplete(r)}
+                              aria-label={t('todaysFocus.path.markDoneAria', 'Mark done: {{title}}', { title: r.title })}
+                              className="mt-0.5 h-6 w-6 shrink-0 rounded-full border-[1.6px] border-sage/50 bg-card transition-colors hover:border-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            />
+                          )}
+                          <div className="min-w-0 flex-1">
+                            {isNext && (
+                              <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-forest">
+                                {[t('todaysFocus.path.next', 'Next'), r.duration_min ? `${r.duration_min} min` : null].filter(Boolean).join(' · ')}
+                              </p>
+                            )}
+                            <p className={`leading-snug ${done ? 'text-[14.5px] text-muted-foreground line-through decoration-muted-foreground/50' : isNext ? 'mt-0.5 text-[16px] font-semibold text-foreground' : 'text-[14.5px] font-medium text-foreground'}`}>
+                              {r.title}
+                            </p>
+                            {!done && !isNext && r.duration_min ? <p className="text-[12px] text-muted-foreground">{r.duration_min} min</p> : null}
+                            {isNext && helpedTitles.has(r.title.trim().toLowerCase()) && (
+                              <span className="mt-1.5 inline-flex items-center gap-1 rounded-lg bg-card px-2 py-0.5 text-[11px] font-semibold text-forest">
+                                <Check className="h-3 w-3" strokeWidth={2.6} aria-hidden="true" />
+                                {t('todaysFocus.path.helpedBefore', 'Helped you last time')}
+                              </span>
+                            )}
+                            {isNext && r.body && <p className="mt-1 line-clamp-2 text-[13.5px] leading-snug text-foreground/75">{r.body}</p>}
+                            {isNext && (
+                              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                                {openRoute(r) ? (
+                                  <>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        startRightNowSequence(pendingStepsForSequence);
+                                        navigate(withRightNowMarker(openRoute(r)!, r.id));
+                                      }}
+                                      className="flex h-11 items-center justify-center rounded-full bg-forest px-6 text-[14.5px] font-semibold text-forest-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                                    >
+                                      {t('todaysFocus.path.start', 'Start')}
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleComplete(r)}
+                                      className="min-h-11 text-[13.5px] font-semibold text-forest hover:underline"
+                                    >
+                                      {t('todaysFocus.path.markDoneShort', 'Mark done')}
+                                    </button>
+                                  </>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    onClick={() => handleComplete(r)}
+                                    className="flex h-11 items-center justify-center gap-1.5 rounded-full bg-forest px-6 text-[14.5px] font-semibold text-forest-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                                  >
+                                    <Check className="h-4 w-4" aria-hidden="true" /> {t('todaysFocus.path.done')}
+                                  </button>
+                                )}
+                              </div>
+                            )}
+                            {done && !actionFeedback[r.id] && (
+                              <div className="mt-2 flex items-center gap-1.5">
+                                <span className="sr-only">{t('todaysFocus.path.didThatHelp')}</span>
+                                <button type="button" onClick={() => handleActionFeedback(r, 'helpful')} className="min-h-8 rounded-full border border-card-border px-3 py-1 text-[12.5px] font-medium text-foreground hover:bg-muted">
+                                  {t('todaysFocus.path.helped', 'Helped')}
+                                </button>
+                                <button type="button" onClick={() => handleActionFeedback(r, 'difficult')} className="min-h-8 rounded-full border border-card-border px-3 py-1 text-[12.5px] font-medium text-muted-foreground hover:bg-muted">
+                                  {t('todaysFocus.path.notReally')}
+                                </button>
+                              </div>
+                            )}
+                            {done && actionFeedback[r.id] && (
+                              <p className="text-[12px] text-muted-foreground">
+                                {actionFeedback[r.id] === 'helpful' ? t('todaysFocus.path.helped', 'Helped') : t('todaysFocus.path.noted', 'Noted')}
+                              </p>
+                            )}
+                          </div>
+                        </motion.li>
+                      );
+                    })}
+                  </AnimatePresence>
+                </ul>
+                {foldableCount > 0 && !safetyMode && (
                   <button
                     type="button"
-                    onClick={() => handleComplete(next)}
-                    className="mt-4 flex h-12 w-full items-center justify-center gap-1.5 rounded-full bg-white md:max-w-xs text-[15px] font-semibold text-forest transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
+                    onClick={() => navigate('/focus/steps')}
+                    className="flex min-h-12 w-full items-center justify-center gap-1.5 border-t border-border/60 text-[13.5px] font-semibold text-forest transition-colors hover:bg-muted/60"
                   >
-                    <Check className="h-4 w-4" aria-hidden="true" /> {t('todaysFocus.path.done')}
+                    {t('todaysFocus.path.seeAllStepsLong', 'See all {{count}} steps', { count: allActions.length })}
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                 )}
-              </motion.div>
-            )}
-
-            {others.length > 0 && (
-              <ul className="mt-2.5 overflow-hidden rounded-[18px] border border-card-border bg-card">
-                <AnimatePresence initial={false}>
-                  {others.map((r, i) => {
-                    const done = r.status === 'completed';
-                    return (
-                      <motion.li
-                        key={r.id}
-                        layout
-                        initial={false}
-                        exit={{ opacity: 0, y: -4 }}
-                        transition={{ duration: duration.fast, ease: easeSnap }}
-                        className={`flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 ${i ? 'border-t border-border/60' : ''}`}
-                      >
-                        <span
-                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[12px] ${done ? 'border-forest bg-forest text-forest-foreground' : 'border-sage/40 text-forest'}`}
-                          aria-hidden="true"
-                        >
-                          {done ? <Check className="h-3.5 w-3.5" /> : actions.indexOf(r) + 1}
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className={`block text-[14.5px] leading-snug ${done ? 'text-muted-foreground' : 'font-medium text-foreground'}`}>{r.title}</span>
-                          {!done && r.duration_min ? <span className="block text-[12px] text-muted-foreground">{r.duration_min} min</span> : null}
-                        </span>
-                        {done && !actionFeedback[r.id] && (
-                          <span className="flex items-center gap-1.5">
-                            <span className="sr-only">{t('todaysFocus.path.didThatHelp')}</span>
-                            <button type="button" onClick={() => handleActionFeedback(r, 'helpful')} className="rounded-full border border-card-border px-3 py-1 text-[12.5px] font-medium text-foreground hover:bg-muted">
-                              {t('todaysFocus.path.helped', 'Helped')}
-                            </button>
-                            <button type="button" onClick={() => handleActionFeedback(r, 'difficult')} className="rounded-full border border-card-border px-3 py-1 text-[12.5px] font-medium text-muted-foreground hover:bg-muted">
-                              {t('todaysFocus.path.notReally')}
-                            </button>
-                          </span>
-                        )}
-                        {done && actionFeedback[r.id] && (
-                          <span className="text-[12.5px] text-muted-foreground">
-                            {actionFeedback[r.id] === 'helpful' ? t('todaysFocus.path.helped', 'Helped') : t('todaysFocus.path.noted', 'Noted')}
-                          </span>
-                        )}
-                        {!done && (
-                          <button type="button" onClick={() => handleComplete(r)} className="rounded-full border border-card-border px-3 py-1 text-[12.5px] font-medium text-forest hover:bg-muted">
-                            {t('todaysFocus.path.done')}
-                          </button>
-                        )}
-                      </motion.li>
-                    );
-                  })}
-                </AnimatePresence>
-              </ul>
-            )}
-
-            {foldableCount > 0 && !safetyMode && (
-              <button
-                type="button"
-                onClick={() => navigate('/focus/steps')}
-                className="mt-2 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-[14px] text-[13.5px] font-semibold text-forest hover:bg-muted/60 transition-colors"
-              >
-                {t('todaysFocus.path.seeAllStepsLong', 'See all {{count}} steps', { count: allActions.length })}
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            )}
-
-            {totalActions > 0 && !safetyMode && (
-              <div className="mt-3 flex items-center gap-1.5">
-                <span
-                  className="flex items-center gap-1"
-                  role="progressbar"
-                  aria-valuemin={0}
-                  aria-valuemax={totalActions}
-                  aria-valuenow={doneCount}
-                  aria-label={t('todaysFocus.path.progressLabel')}
-                >
-                  {Array.from({ length: totalActions }).map((_, i) => (
-                    <span key={i} className={`h-[5px] w-5 rounded-full ${i < doneCount ? 'bg-forest' : 'bg-border'}`} />
-                  ))}
-                </span>
-                <span className="ml-1 text-[12.5px] text-muted-foreground">
-                  {t('todaysFocus.path.doneOf', '{{done}} of {{total}} done', { done: doneCount, total: totalActions })}
-                </span>
               </div>
             )}
 

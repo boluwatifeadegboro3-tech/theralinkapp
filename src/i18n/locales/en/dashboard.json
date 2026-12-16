@@ -833,7 +833,10 @@
       "seeAllSteps": "See all {{count}}",
       "seeAllStepsLong": "See all {{count}} steps",
       "helpedBefore": "Helped you last time",
-      "showFewer": "Show fewer"
+      "showFewer": "Show fewer",
+      "next": "Next",
+      "markDoneShort": "Mark done",
+      "markDoneAria": "Mark done: {{title}}"
     },
     "checkInPrompt": {
       "title": "How are you today?",
