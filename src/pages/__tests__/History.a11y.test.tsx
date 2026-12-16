@@ -21,13 +21,13 @@ vi.mock('@/integrations/supabase/client', () => {
 import History from '../History';
 
 describe('History', () => {
-  it('opens on All with four tabs and the extra links, with no violations', async () => {
+  it('opens on All with two rows of tabs, with no violations', async () => {
     const { container } = render(<History />, { initialEntries: ['/history'] });
     expect(await screen.findByText(/Sunday thoughts/)).toBeInTheDocument();
     const tabs = screen.getAllByRole('tab');
-    expect(tabs.map((t) => t.textContent)).toEqual(['All', 'Check-ins', 'Moments', 'Journal']);
+    expect(tabs.map((t) => t.textContent)).toEqual(['All', 'Check-ins', 'Moments', 'Journal', 'Daily practice', 'Reflections', 'Saved']);
     expect(screen.getByRole('tab', { name: 'All' })).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByRole('button', { name: 'Saved' })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'Saved' })).toHaveAttribute('aria-selected', 'false');
     expect(await axe(container)).toHaveNoViolations();
   });
 

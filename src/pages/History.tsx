@@ -209,8 +209,8 @@ export default function History() {
   // there may be further-back rows in the database that still match it.
   const hasMore = filtered.length > visibleCount || hasMoreInDb;
 
-  // Four main views fit on one line; the rest are quiet links underneath so
-  // nothing that used to have a tab becomes unreachable.
+  // Two rows of the same selector: the four main views, then the three
+  // smaller ones, so every view fits on a phone without sideways scrolling.
   const FILTERS: { id: Filter; label: string }[] = [
     { id: 'all', label: t('historyPage.filters.all', 'All') },
     { id: 'checkins', label: t('historyPage.filters.checkins') },
@@ -219,7 +219,7 @@ export default function History() {
   ];
   const MORE: { id: Filter; label: string }[] = [
     { id: 'toolkit', label: t('historyPage.filters.dailyPractice', 'Daily practice') },
-    { id: 'guides', label: t('historyPage.filters.guides', 'Guided reflections') },
+    { id: 'guides', label: t('historyPage.filters.reflections', 'Reflections') },
     { id: 'saved', label: t('historyPage.filters.saved', 'Saved') },
   ];
 
@@ -240,42 +240,31 @@ export default function History() {
             />
           </div>
 
-          <div
-            role="tablist"
-            aria-label={t('historyPage.filterAria')}
-            className="grid grid-cols-4 gap-1 rounded-full bg-muted p-1"
-          >
-            {FILTERS.map((f) => {
-              const active = filter === f.id;
-              return (
-                <button
-                  key={f.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setFilter(f.id)}
-                  className={`min-w-0 truncate rounded-full px-2 py-2.5 text-[14px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                    active ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  {f.label}
-                </button>
-              );
-            })}
-          </div>
-          <div className="mb-7 mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[13px]">
-            {MORE.map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                aria-pressed={filter === f.id}
-                onClick={() => setFilter(f.id)}
-                className={`underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded ${
-                  filter === f.id ? 'font-semibold text-forest underline' : 'text-muted-foreground'
-                }`}
+          <div role="tablist" aria-label={t('historyPage.filterAria')} className="mb-7 space-y-2">
+            {[FILTERS, MORE].map((row, ri) => (
+              <div
+                key={ri}
+                role="presentation"
+                className={`grid gap-1 rounded-full bg-muted p-1 ${row.length === 4 ? 'grid-cols-4' : 'grid-cols-3'}`}
               >
-                {f.label}
-              </button>
+                {row.map((f) => {
+                  const active = filter === f.id;
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setFilter(f.id)}
+                      className={`min-w-0 truncate rounded-full px-2 py-2.5 text-[14px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                        active ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  );
+                })}
+              </div>
             ))}
           </div>
 
