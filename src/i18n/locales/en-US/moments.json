@@ -676,7 +676,7 @@
     "planHeading": "Start here.",
     "parkedHeading": "It's set down.",
     "settleSubtitle": "Follow the circle. Stop if you feel dizzy.",
-    "offloadSubtitle": "Write the one thing screaming for your attention first. Then add anything else on your mind, one per line.",
+    "offloadSubtitle": "Write the loudest thing first, then anything else on your mind.",
     "breatheInLabel": "Breathe in…",
     "hold": "Hold",
     "breatheOutLabel": "Breathe out…",
@@ -703,7 +703,15 @@
     "howItWorks": "A slow paced breath first, in time with the circle growing and shrinking. No thinking required. Then you'll offload what's weighing on you and we'll help you pick just one thing to start with.",
     "kicker": "I'm overwhelmed · 3 short steps",
     "restLine": "Everything else can wait. Rest counts too.",
-    "kickerTwo": "I'm overwhelmed · 2 short steps"
+    "kickerTwo": "I'm overwhelmed · 2 short steps",
+    "loudestLabel": "The loudest thing",
+    "alsoLabel": "Also on my mind",
+    "loudestPlaceholder": "What needs you most?",
+    "alsoPlaceholder": "Something else…",
+    "ratherAnother": "Rather start with another?",
+    "writeItOut": "Write it out instead",
+    "resumeTitle": "I'm overwhelmed",
+    "offloadStepName": "What is loudest right now?"
   },
   "spiralling": {
     "heading": "Let's slow your thoughts.",
