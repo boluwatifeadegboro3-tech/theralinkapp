@@ -3167,5 +3167,17 @@
     "tabsAria": "Insights sections",
     "patterns": "Patterns",
     "numbers": "Numbers"
+  },
+  "therapistRow": {
+    "therapist": "Therapist",
+    "video": "Video",
+    "inPerson": "In person",
+    "both": "Video or in person",
+    "years_one": "{{count}} year",
+    "years_other": "{{count}} years",
+    "notTaking": "Not taking new clients"
+  },
+  "matching": {
+    "foldedHint": "Three quick questions to find a good fit."
   }
 }

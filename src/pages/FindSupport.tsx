@@ -14,12 +14,13 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
-import { TherapistDiscoveryPanel, type DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
+import type { DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
 import { TherapistMatching } from '@/components/findSupport/TherapistMatching';
 import { CompactDirectories } from '@/components/findSupport/DirectoriesSection';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import HERO from '@/assets/moments/asking-for-help.webp';
-import { TherapistCardShell } from '@/components/findSupport/TherapistCard';
+import { TherapistRow } from '@/components/findSupport/TherapistRow';
+import { BrandLoader } from '@/components/BrandLoader';
 
 
 
@@ -36,33 +37,6 @@ const SAGE = 'hsl(var(--sage-soft))';
 const CREAM = 'hsl(var(--cream))';
 const INK = 'hsl(var(--ink))';
 const INK_SOFT = 'hsl(var(--ink-soft))';
-
-function TherapistCard({
-  t: therapist,
-  onRequest,
-}: {
-  t: DiscoverableTherapist;
-  onRequest: (t: DiscoverableTherapist) => void;
-}) {
-  const { t } = useTranslation('therapist');
-  const navigate = useNavigate();
-  return (
-    <TherapistCardShell
-      t={therapist}
-      onOpen={(id) => navigate(`/therapists/${id}`)}
-      footer={
-        <button
-          type="button"
-          onClick={() => onRequest(therapist)}
-          className="w-full text-[13px] font-semibold rounded-full py-2.5 transition-all"
-          style={{ background: FOREST_DEEP, color: CREAM, border: '1px solid transparent' }}
-        >
-          {t('findSupportPage.requestASession')}
-        </button>
-      }
-    />
-  );
-}
 
 function RequestDialog({
   therapist,
@@ -242,10 +216,6 @@ export default function FindSupport() {
 
   const { user } = useAuth();
   const navigateTo = useNavigate();
-  // One request form everywhere: the therapist's profile request (with intake).
-  const openRequest = (t: DiscoverableTherapist) => {
-    navigateTo(`/therapists/${t.id}?request=1`);
-  };
 
   return (
     <div className="min-h-screen bg-background pb-24 text-foreground">
@@ -268,18 +238,19 @@ export default function FindSupport() {
 
         <section aria-labelledby="on-theralink-heading" className="mt-6">
           <h2 id="on-theralink-heading" className="mb-3 px-1 font-display text-xl text-foreground">{t('findSupportPage.therapistsOnTheralink')}</h2>
-          <TherapistDiscoveryPanel
-            therapists={therapists}
-            loading={loading}
-            ink={INK}
-            inkSoft={INK_SOFT}
-            forestDeep={FOREST_DEEP}
-            sage={SAGE}
-            cream="hsl(var(--card))"
-            renderCard={(t) => (
-              <TherapistCard key={t.id} t={t} onRequest={openRequest} />
-            )}
-          />
+          {loading ? (
+            <div role="status" className="flex justify-center py-10"><BrandLoader size="md" className="text-primary" /></div>
+          ) : therapists.length === 0 ? (
+            <p className="rounded-2xl border border-card-border bg-card p-6 text-center text-[15px] leading-relaxed text-muted-foreground">
+              {t('therapistDiscoveryPanel.noMatchesShort', 'None open to new clients yet. Try the directories below.')}
+            </p>
+          ) : (
+            <ul className="flex flex-col gap-2.5">
+              {[...therapists]
+                .sort((a, b) => Number(b.public_accepting_clients !== false) - Number(a.public_accepting_clients !== false))
+                .map((th) => <li key={th.id}><TherapistRow t={th} /></li>)}
+            </ul>
+          )}
         </section>
 
         <CompactDirectories />
