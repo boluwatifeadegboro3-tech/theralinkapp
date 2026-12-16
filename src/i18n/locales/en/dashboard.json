@@ -3693,7 +3693,9 @@
     "privateBody": "Anything from before you connected, and any entry you make private.",
     "controlTitle": "You decide",
     "controlBody": "Make any single entry private from History. Disconnecting stops all sharing.",
-    "openHistory": "Open History"
+    "openHistory": "Open History",
+    "nothingEarlier": "You have nothing from before {{date}} to share.",
+    "nothingEarlierNew": "You have nothing from before you connected to share."
   },
   "momentsAll": {
     "back": "Home",
