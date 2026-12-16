@@ -195,7 +195,7 @@ export function SessionPrepTab({
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
           <div className="min-w-0">
             <h3 id="ai-brief-title" className="font-display text-[22px] leading-tight text-foreground">{t('sessionPrep.titleBeforeSession', 'Before the session')}</h3>
-            <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-muted-foreground">{t('sessionPrep.descriptionCarried', 'A short read for the minutes before you meet: safety, what to carry over from earlier sessions, how the time since went, the work they did, what they want to bring and where the plan stands.')}</p>
+            <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-muted-foreground">{t('sessionPrep.descriptionShort', 'A short read before you meet.')}</p>
           </div>
           <Button
             onClick={onGenerate}

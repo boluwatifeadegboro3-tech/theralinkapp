@@ -471,9 +471,18 @@ export function TherapistWorkspace({
         <TreatmentPlanEditor key={selectedClientId} therapistId={user.id} clientId={selectedClientId} clientName={selectedClient?.profile.nickname || 'your client'} />
       )}
       {activeTab === 'plan' && selectedClientId && (
-        <section className="min-w-0">
-          <CopingPlanEditor key={`coping-${selectedClientId}`} clientUserId={selectedClientId} />
-        </section>
+        <details className="group min-w-0 rounded-[20px] border border-card-border bg-card">
+          <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-3 px-5 [&::-webkit-details-marker]:hidden">
+            <span className="min-w-0">
+              <span className="block text-[15px] font-semibold text-foreground">{t('workspace.sections.copingPlan', 'Coping plan')}</span>
+              <span className="block text-[12.5px] text-muted-foreground">{t('workspace.sections.copingPlanHint', 'For harder moments')}</span>
+            </span>
+            <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <div className="px-5 pb-5">
+            <CopingPlanEditor key={`coping-${selectedClientId}`} clientUserId={selectedClientId} />
+          </div>
+        </details>
       )}
       {/* Earlier milestones and private notes stay readable where a therapist already wrote some; new plans keep to the plan above. */}
       {activeTab === 'plan' && workspace.milestones.length > 0 && (
