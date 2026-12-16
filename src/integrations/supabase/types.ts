@@ -6204,6 +6204,37 @@ export type Database = {
         }
         Relationships: []
       }
+      therapist_pilot_grants: {
+        Row: {
+          created_at: string
+          ends_at: string
+          granted_by: string | null
+          note: string | null
+          therapist_id: string
+          tier: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          ends_at: string
+          granted_by?: string | null
+          note?: string | null
+          therapist_id: string
+          tier?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          ends_at?: string
+          granted_by?: string | null
+          note?: string | null
+          therapist_id?: string
+          tier?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       therapist_plan_goals: {
         Row: {
           achieved_at: string | null
@@ -8225,6 +8256,27 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      admin_list_pilot_therapists: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          email: string
+          name: string
+          pilot_ends_at: string
+          pilot_note: string
+          pilot_tier: string
+          therapist_id: string
+          tier: string
+        }[]
+      }
+      admin_set_pilot_access: {
+        Args: {
+          p_ends_at: string
+          p_note?: string
+          p_therapist_id: string
+          p_tier?: string
+        }
+        Returns: undefined
+      }
       admin_set_user_moderation: {
         Args: {
           p_action: string
@@ -8589,6 +8641,13 @@ export type Database = {
           usage_count: number
         }[]
       }
+      get_client_wellbeing_for_therapist: {
+        Args: { p_client_id: string; p_days?: number; p_therapist_id: string }
+        Returns: {
+          created_at: string
+          wellbeing_inputs: Json
+        }[]
+      }
       get_connected_therapist_display: {
         Args: { p_therapist_user_id: string }
         Returns: {
@@ -8677,6 +8736,10 @@ export type Database = {
           therapist_specialties: string[]
           therapist_verified: boolean
         }[]
+      }
+      get_my_organization_support: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
       }
       get_or_create_invite_token: {
         Args: Record<PropertyKey, never>
