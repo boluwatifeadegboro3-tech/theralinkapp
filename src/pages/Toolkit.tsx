@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useBackOverride } from '@/lib/backOverride';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, LifeBuoy, CalendarCheck, Headphones } from 'lucide-react';
+import { ArrowLeft, LayoutGrid, CalendarCheck, Headphones } from 'lucide-react';
 import { SleepSounds } from '@/components/library/SleepSounds';
 import { Button } from '@/components/ui/button';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
@@ -42,6 +43,8 @@ export default function Toolkit() {
 
   const rawView = params.get('view');
   const view: View = rawView === 'sounds' ? 'sounds' : rawView === 'skills' || rawView === 'practise' ? 'skills' : 'exercises';
+  // Inside a group or exercise, every Back steps out to the Toolkit first.
+  useBackOverride(hubNav && view === 'exercises' ? hubNav.back : null);
   const skillSearch = params.get('skill') ?? '';
   const openSkillId = params.get('openSkill');
 
@@ -97,7 +100,7 @@ export default function Toolkit() {
   return (
     <div className="flex min-h-screen flex-col bg-background pb-28 md:pb-0">
       <DesktopShell className="flex flex-col flex-1">
-      {!(hubNav?.hero && view === 'exercises') && <header className="border-b border-border/50 bg-background">
+      {!(hubNav?.hero && view === 'exercises') && <header className="border-b border-border/50 bg-background md:hidden">
         <PageContainer as="div" size="wide" insetFromShell className="flex h-14 items-center gap-3">
           {hubNav && view === 'exercises' ? (
             <Button type="button" variant="ghost" size="icon" className="shrink-0" onClick={hubNav.back} aria-label={t('toolkitPage.backAriaLabel')}>
@@ -117,7 +120,7 @@ export default function Toolkit() {
               <PhotoHeader
                 image={TOOLKIT_HERO}
                 title={t('toolkitPage.titlePlain', 'Toolkit')}
-                subtitle={t('toolkitPage.subtitlePlain', 'Skills and tools for calmer times.')}
+                subtitle={t('toolkitPage.subtitleSkills', 'Skills to build between hard moments.')}
               />
             </div>
 
@@ -127,7 +130,7 @@ export default function Toolkit() {
               aria-label={t('toolkitPage.sectionsAriaLabel')}
             >
               {([
-                { id: 'exercises' as View, icon: LifeBuoy, label: 'Quick relief', hint: 'When you need help now' },
+                { id: 'exercises' as View, icon: LayoutGrid, label: t('toolkitPage.tabExercises', 'Exercises'), hint: t('toolkitPage.tabExercisesHint', 'Skills by topic') },
                 { id: 'skills' as View, icon: CalendarCheck, label: 'Daily practice', hint: 'Build calm over time' },
                 { id: 'sounds' as View, icon: Headphones, label: 'Sounds', hint: 'Rain, sea and wind-downs' },
               ]).map((tab) => {

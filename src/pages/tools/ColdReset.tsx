@@ -93,7 +93,7 @@ export default function ColdReset() {
     });
     // Sent here from a moment's "same/worse" screen — go back to it and ask
     // "how are you now" instead of dropping onto the dashboard.
-    navigate(returnTo || (await finishFocusStep(searchParams.get('step'), user?.id)) || '/dashboard');
+    navigate(returnTo || (await finishFocusStep(searchParams.get('step'), user?.id)) || '/dashboard', { replace: true });
   };
 
   return (
@@ -103,7 +103,7 @@ export default function ColdReset() {
           type="button"
           variant="ghost"
           size="sm"
-          onClick={() => (returnTo ? navigate(returnTo) : goBack())}
+          onClick={() => goBack()}
           className="font-sans"
         >
           <ArrowLeft className="h-4 w-4 mr-2" aria-hidden="true" />

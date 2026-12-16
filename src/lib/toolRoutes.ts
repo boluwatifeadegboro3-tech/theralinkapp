@@ -53,6 +53,7 @@ const MAP: Record<string, ToolRouteEntry> = {
   numb_write: { itemKey: 'momentNumbWrite', route: '/moments/numb', category: 'moments', isTool: true },
   lonely_letter: { itemKey: 'momentLonelyLetter', route: '/moments/lonely', category: 'moments', isTool: true },
   restless_next_step: { itemKey: 'momentRestlessWrite', route: '/moments/restless', category: 'moments', isTool: true },
+  custom_moment: { itemKey: 'momentCustomWrite', route: '/moments/custom', category: 'moments', isTool: true },
   ashamed_kind_words: { itemKey: 'momentAshamedWrite', route: '/moments/ashamed', category: 'moments', isTool: true },
   tearful_name_it: { itemKey: 'momentTearfulWrite', route: '/moments/tearful', category: 'moments', isTool: true },
   dreading_one_step: { itemKey: 'momentDreadingWrite', route: '/moments/dreading', category: 'moments', isTool: true },

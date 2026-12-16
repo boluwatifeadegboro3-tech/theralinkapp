@@ -141,6 +141,10 @@ const FALLBACKS: Record<string, { worth_knowing: string; this_week: string }> = 
     worth_knowing: "Rest is part of doing well, not a reward for it.",
     this_week: "Rest once this week without making up for it afterwards.",
   },
+  custom_moment: {
+    worth_knowing: "Breaking a hard situation into the part you can act on and the part you cannot makes it lighter to carry.",
+    this_week: "Do your next step, then look at the rest again at the time you chose.",
+  },
   restless_next_step: {
     worth_knowing: "Restlessness is energy looking for somewhere to go. Moving your body usually settles it faster than sitting still.",
     this_week: "When restlessness starts, do your move first.",

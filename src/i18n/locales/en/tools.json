@@ -2093,11 +2093,14 @@
       "skills": "Skills"
     },
     "exercisesHeading": "Exercises",
-    "exercisesIntro": "Quick exercises for a hard moment. A few minutes each.",
+    "exercisesIntro": "Exercises by topic. Need help right now? Use Moments on Home.",
     "skillsHeading": "Skills",
     "skillsIntro": "Skills to practise more than once. They get easier each time.",
     "mainAriaLabel": "Toolkit",
-    "skillMeta": "{{duration}} min · practise again"
+    "skillMeta": "{{duration}} min · practise again",
+    "tabExercises": "Exercises",
+    "tabExercisesHint": "Skills by topic",
+    "subtitleSkills": "Skills to build between hard moments."
   },
   "saveAsMoment": {
     "button": "Turn into a Moment reflection",

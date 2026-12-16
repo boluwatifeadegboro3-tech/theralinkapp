@@ -830,7 +830,13 @@
       "helped": "Helped",
       "noted": "Noted",
       "doneOf": "{{done}} of {{total}} done",
-      "seeAllSteps": "See all {{count}}"
+      "seeAllSteps": "See all {{count}}",
+      "seeAllStepsLong": "See all {{count}} steps"
+    },
+    "checkInPrompt": {
+      "title": "How are you today?",
+      "body": "One quick rating. About 10 seconds.",
+      "cta": "Check in"
     }
   },
   "checkInFlow": {
@@ -1789,8 +1795,8 @@
         "body": "Calm now gives you a 60-second reset for your body or racing thoughts. For urgent help, Get help is always in the menu."
       },
       "moments": {
-        "title": "For moments like this",
-        "body": "Short guided help for common hard moments, picked from what you told us. See all shows the rest."
+        "title": "Moments",
+        "body": "Short guided steps for a hard moment, picked from what you told us. Not listed? Make your own."
       },
       "menu": {
         "title": "Toolkit and more",
@@ -2964,6 +2970,7 @@
       "momentCantSleepWrite": "Can't sleep: written down",
       "momentNumbWrite": "Numb: written down",
       "momentRestlessWrite": "Restless: next step",
+      "momentCustomWrite": "Your own Moment",
       "momentSelfDoubtWrite": "Self-doubt: written down",
       "libraryGuideReflection": "Library reflection",
       "momentAshamedWrite": "Ashamed: kind words",
@@ -3635,9 +3642,10 @@
     "noHomework": "No homework right now. When your therapist shares something, it will appear here.",
     "findTherapist": "Find a therapist",
     "homework": "Homework",
-    "momentsTitle": "For moments like this",
-    "seeAllMoments": "See all",
-    "momentsSub": "Picked from what you told us is on your mind."
+    "momentsTitle": "Moments",
+    "seeAllMoments": "See all Moments",
+    "momentsSub": "Picked from what you told us is on your mind.",
+    "momentsBody": "Short guided steps for a hard moment. Pick the closest."
   },
   "stepCheck": {
     "question": "Did \"{{title}}\" help?",
@@ -3682,7 +3690,8 @@
     "title": "Moments",
     "subtitle": "Short guided help for common hard moments. You're not alone in any of them.",
     "captureTitle": "Capture a moment",
-    "captureBody": "A feeling, something that happened, a thought, or something you're proud of."
+    "captureBody": "A feeling, something that happened, a thought, or something you're proud of.",
+    "titleMoments": "Moments"
   },
   "connectSharing": {
     "title": "What your therapist will see",
@@ -3750,5 +3759,8 @@
       "functioning": "Find one starting point",
       "coping": "Daily practice"
     }
+  },
+  "dashboardHeader": {
+    "searchSubmit": "Search"
   }
 }

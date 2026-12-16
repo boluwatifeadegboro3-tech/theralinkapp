@@ -49,8 +49,23 @@ function publicPageSharePreviews(): Plugin {
   };
 }
 
+// Each build gets its own id, baked into the app and written to /version.json.
+// Open tabs compare the two, so a new release is picked up without anyone
+// clearing their browser history, even where no service worker runs.
+const BUILD_ID = process.env.BUILD_ID || String(Date.now());
+function buildVersionFile(): Plugin {
+  return {
+    name: "theralink-build-version",
+    apply: "build",
+    generateBundle() {
+      this.emitFile({ type: "asset", fileName: "version.json", source: JSON.stringify({ id: BUILD_ID }) });
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
+  define: { __BUILD_ID__: JSON.stringify(BUILD_ID) },
   server: {
     host: "::",
     port: 8080,
@@ -60,6 +75,7 @@ export default defineConfig(({ mode }) => ({
     mode === "development" && componentTagger(),
     mcpPlugin(),
     publicPageSharePreviews(),
+    buildVersionFile(),
     VitePWA({
       // "autoUpdate" + injectRegister: null makes vite-plugin-pwa silently
       // force skipWaiting/clientsClaim to true internally (see its own

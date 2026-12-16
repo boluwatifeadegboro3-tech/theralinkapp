@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ClientSidebar } from './ClientSidebar';
 import { cn } from '@/lib/utils';
+import { ShellBackBarContext } from './shellContext';
 
 interface DesktopShellProps {
   children: ReactNode;
@@ -25,7 +26,7 @@ interface DesktopShellProps {
 export function DesktopShell({ children, rightRail, className }: DesktopShellProps) {
   const { t } = useTranslation('layout');
   return (
-    <>
+    <ShellBackBarContext.Provider value>
       <ClientSidebar />
       <div className="md:flex md:items-start lg:gap-8 lg:px-6 xl:gap-10 xl:px-8">
       <div
@@ -45,6 +46,6 @@ export function DesktopShell({ children, rightRail, className }: DesktopShellPro
         </aside>
       )}
       </div>
-    </>
+    </ShellBackBarContext.Provider>
   );
 }

@@ -133,7 +133,7 @@ export default function WeeklyCheckUp() {
             <button type="button" onClick={() => setStage('rate')} className="mt-10 flex h-14 w-full items-center justify-center rounded-full bg-forest text-[16px] font-semibold text-forest-foreground">
               {t('weeklyCheckUp.start', 'Start')}
             </button>
-            <button type="button" onClick={() => { snoozeCheckUp(); navigate('/dashboard'); }} className="mt-4 w-full text-center text-[14px] font-semibold text-forest hover:underline">
+            <button type="button" onClick={() => { snoozeCheckUp(); navigate('/dashboard', { replace: true }); }} className="mt-4 w-full text-center text-[14px] font-semibold text-forest hover:underline">
               {t('weeklyCheckUp.remindTomorrow', 'Remind me tomorrow')}
             </button>
           </>
