@@ -1801,17 +1801,6 @@
     "openAgain": "Açıldı — yeniden başla",
     "open": "Aç"
   },
-  "sit": {
-    "meta": {
-      "description": "Henüz kelimesi olmayan anlar için tutulan bir alan.",
-      "title": "Bununla otur · Theralink"
-    },
-    "mainLine1": "Hiçbir şey yapmak zorunda değilsiniz.",
-    "mainLine2": "Ben sadece buradayım.",
-    "subtitle": "İhtiyacınız olduğu kadar kalın. Zamanlayıcı yok.",
-    "returnToDashboard": "Hazır olduğunuzda kontrol paneline dönün.",
-    "back": "Geri"
-  },
   "stabilitySprint": {
     "meta": {
       "title": "7 Günlük İstikrar Sprinti",

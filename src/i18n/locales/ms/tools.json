@@ -1916,17 +1916,6 @@
     "openAgain": "Dibuka, mula semula",
     "open": "Buka"
   },
-  "sit": {
-    "meta": {
-      "title": "Duduk bersama perasaan ini · Theralink",
-      "description": "Ruang yang menenangkan untuk saat-saat yang belum ada kata-katanya."
-    },
-    "back": "Kembali",
-    "mainLine1": "Anda tidak perlu melakukan apa-apa.",
-    "mainLine2": "Saya cuma ada di sini.",
-    "subtitle": "Kekal selama yang anda perlukan. Tiada pemasa.",
-    "returnToDashboard": "Apabila anda sudah bersedia, kembali ke papan pemuka."
-  },
   "stabilitySprint": {
     "meta": {
       "title": "Pecutan Kestabilan 7 Hari",

@@ -1851,17 +1851,6 @@
     "openAgain": "Ti ṣí, bẹ̀rẹ̀ padà",
     "open": "Ṣí"
   },
-  "sit": {
-    "meta": {
-      "title": "Jókòó pẹ̀lú èyí · Theralink",
-      "description": "Ààyè tí a dì mú fún àwọn àsìkò tí kò tí ì ní ọ̀rọ̀."
-    },
-    "back": "Padà",
-    "mainLine1": "O kò nílò láti ṣe ohunkóhun.",
-    "mainLine2": "Mo kàn wà níhìn-ín.",
-    "subtitle": "Dúró níbí bí o ti nílò. Kò sí aago.",
-    "returnToDashboard": "Nígbà tí o bá ṣetán, padà sí dáṣíbodù."
-  },
   "stabilitySprint": {
     "meta": {
       "title": "Ìrìn Ìdúró Ṣinṣin Ọjọ́ 7",

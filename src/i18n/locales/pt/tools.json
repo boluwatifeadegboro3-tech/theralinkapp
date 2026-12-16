@@ -1801,17 +1801,6 @@
     "openAgain": "Aberto novamente — começar de novo",
     "open": "Abrir"
   },
-  "sit": {
-    "meta": {
-      "title": "Fique com isso · Theralink",
-      "description": "Um espaço de acolhimento para momentos que ainda não têm palavras."
-    },
-    "back": "Voltar",
-    "mainLine1": "Você não precisa fazer nada.",
-    "mainLine2": "Eu estou aqui.",
-    "subtitle": "Fique o tempo que precisar. Não há cronômetro.",
-    "returnToDashboard": "Quando estiver pronto(a), volte ao painel."
-  },
   "stabilitySprint": {
     "meta": {
       "title": "Sprint de 7 Dias para Estabilidade",

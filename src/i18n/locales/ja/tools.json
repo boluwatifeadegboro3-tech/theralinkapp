@@ -1801,17 +1801,6 @@
     "openAgain": "開きました — もう一度始める",
     "open": "開く"
   },
-  "sit": {
-    "meta": {
-      "title": "ここに座って · Theralink",
-      "description": "まだ言葉にならない瞬間のための、寄り添う場所です。"
-    },
-    "back": "戻る",
-    "mainLine1": "何もしなくて大丈夫です。",
-    "mainLine2": "私はここにいます。",
-    "subtitle": "必要なだけ、ここにいてください。タイマーはありません。",
-    "returnToDashboard": "準備ができたら、ダッシュボードに戻ってください。"
-  },
   "stabilitySprint": {
     "meta": {
       "title": "7日間スタビリティ・スプリント",

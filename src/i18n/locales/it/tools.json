@@ -1801,17 +1801,6 @@
     "openAgain": "Aperto — ricomincia",
     "open": "Apri"
   },
-  "sit": {
-    "meta": {
-      "title": "Fermati qui · Theralink",
-      "description": "Uno spazio accogliente per i momenti che non hanno ancora parole."
-    },
-    "back": "Indietro",
-    "mainLine1": "Non devi fare nulla.",
-    "mainLine2": "Sono semplicemente qui.",
-    "subtitle": "Resta quanto ti serve. Non c'è un timer.",
-    "returnToDashboard": "Quando sei pronto, torna alla dashboard."
-  },
   "stabilitySprint": {
     "meta": {
       "title": "Sprint di Stabilità di 7 Giorni",

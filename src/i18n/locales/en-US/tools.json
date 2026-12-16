@@ -1983,17 +1983,6 @@
     "openAgain": "Opened, start again",
     "open": "Open"
   },
-  "sit": {
-    "meta": {
-      "title": "Sit with this · Theralink",
-      "description": "A held space for moments that don't have words yet."
-    },
-    "back": "Back",
-    "mainLine1": "You don't have to do anything.",
-    "mainLine2": "I'm just here.",
-    "subtitle": "Stay as long as you need. There's no timer.",
-    "returnToDashboard": "When you're ready, return to the dashboard."
-  },
   "stabilitySprint": {
     "meta": {
       "title": "A week to get unstuck",

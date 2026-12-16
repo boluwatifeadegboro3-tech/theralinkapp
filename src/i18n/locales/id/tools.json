@@ -1801,17 +1801,6 @@
     "openAgain": "Terbuka — mulai lagi",
     "open": "Buka"
   },
-  "sit": {
-    "meta": {
-      "title": "Duduk bersama ini · Theralink",
-      "description": "Ruang yang menampung momen-momen yang belum punya kata-kata."
-    },
-    "back": "Kembali",
-    "mainLine1": "Anda tidak perlu melakukan apa pun.",
-    "mainLine2": "Saya di sini menemani Anda.",
-    "subtitle": "Tinggallah selama yang Anda butuhkan. Tidak ada pengatur waktu.",
-    "returnToDashboard": "Saat Anda siap, kembali ke dasbor."
-  },
   "stabilitySprint": {
     "meta": {
       "title": "Sprint Stabilitas 7 Hari",

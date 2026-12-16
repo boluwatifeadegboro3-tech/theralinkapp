@@ -1801,17 +1801,6 @@
     "openAgain": "Đã mở — bắt đầu lại",
     "open": "Mở"
   },
-  "sit": {
-    "meta": {
-      "title": "Ngồi lại với điều này · Theralink",
-      "description": "Một không gian được giữ cho những khoảnh khắc chưa có lời để diễn tả."
-    },
-    "back": "Quay lại",
-    "mainLine1": "Bạn không cần phải làm gì cả.",
-    "mainLine2": "Tôi chỉ đang ở đây thôi.",
-    "subtitle": "Hãy ở lại bao lâu tùy bạn cần. Không có đồng hồ đếm giờ.",
-    "returnToDashboard": "Khi bạn đã sẵn sàng, hãy quay lại bảng điều khiển."
-  },
   "stabilitySprint": {
     "meta": {
       "title": "Thử thách Ổn định 7 Ngày",

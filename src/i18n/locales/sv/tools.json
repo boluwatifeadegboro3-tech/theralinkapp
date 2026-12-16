@@ -1851,17 +1851,6 @@
     "openAgain": "Öppnad, börja om",
     "open": "Öppna"
   },
-  "sit": {
-    "meta": {
-      "title": "Sitt med detta · Theralink",
-      "description": "Ett hållet utrymme för stunder som ännu inte har ord."
-    },
-    "back": "Tillbaka",
-    "mainLine1": "Du behöver inte göra något.",
-    "mainLine2": "Jag är bara här.",
-    "subtitle": "Stanna så länge du behöver. Det finns ingen timer.",
-    "returnToDashboard": "När du är redo, gå tillbaka till instrumentpanelen."
-  },
   "stabilitySprint": {
     "meta": {
       "title": "7-dagars stabilitetssprint",

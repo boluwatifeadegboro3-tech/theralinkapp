@@ -1916,17 +1916,6 @@
     "openAgain": "Nabuksan, magsimulang muli",
     "open": "Buksan"
   },
-  "sit": {
-    "meta": {
-      "title": "Samahan ito · Theralink",
-      "description": "Isang espasyong kumakalinga sa mga sandaling wala pang salita."
-    },
-    "back": "Bumalik",
-    "mainLine1": "Hindi mo kailangang gumawa ng kahit ano.",
-    "mainLine2": "Narito lang ako.",
-    "subtitle": "Manatili hangga't kailangan mo. Walang timer.",
-    "returnToDashboard": "Kapag handa ka na, bumalik sa dashboard."
-  },
   "stabilitySprint": {
     "meta": {
       "title": "7-Araw na Stability Sprint",

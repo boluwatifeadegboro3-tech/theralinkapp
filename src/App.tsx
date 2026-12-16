@@ -43,7 +43,6 @@ const FocusAction = lazyWithRetry(() => import("./pages/FocusAction"));
 const Toolkit = lazyWithRetry(() => import("./pages/Toolkit"));
 const SupportChat = lazyWithRetry(() => import("./pages/SupportChat"));
 const WellbeingAreaDetail = lazyWithRetry(() => import("./pages/WellbeingAreaDetail"));
-const SupportPage = lazyWithRetry(() => import("./pages/Support"));
 const WellbeingGoal = lazyWithRetry(() => import("./pages/WellbeingGoal"));
 const WellbeingGoalNew = lazyWithRetry(() => import("./pages/WellbeingGoalNew"));
 
@@ -141,7 +140,6 @@ const Library = lazyWithRetry(() => import("./pages/Library"));
 const Saved = lazyWithRetry(() => import("./pages/Saved"));
 const MomentsAll = lazyWithRetry(() => import("./pages/MomentsAll"));
 const Subscription = lazyWithRetry(() => import("./pages/Subscription"));
-const Sit = lazyWithRetry(() => import("./pages/Sit"));
 const FindSupport = lazyWithRetry(() => import("./pages/FindSupport"));
 const ColdReset = lazyWithRetry(() => import("./pages/tools/ColdReset"));
 const TIPP = lazyWithRetry(() => import("./pages/tools/TIPP"));
@@ -466,7 +464,7 @@ const router = createBrowserRouter(
         { path: "/profile/focus-areas", element: <FocusAreas /> },
         { path: "/focus/path", element: <Navigate to="/dashboard" replace /> },
         { path: "/focus/goal", element: <WellbeingGoal /> },
-        { path: "/support", element: <SupportPage /> },
+        { path: "/support", element: <Navigate to="/dashboard" replace /> },
         { path: "/focus/new", element: <WellbeingGoalNew /> },
         { path: "/ai-transparency", element: <AITransparency /> },
         { path: "/memory", element: <RequireAuth><Memory /></RequireAuth> },
@@ -475,7 +473,7 @@ const router = createBrowserRouter(
         { path: "/library/:guideId", element: <Library /> },
         { path: "/saved", element: <RequireAuth><Saved /></RequireAuth> },
         { path: "/subscription", element: <Subscription /> },
-        { path: "/sit", element: <Sit /> },
+        { path: "/sit", element: <Navigate to="/dashboard" replace /> },
         { path: "/find-support", element: <FindSupport /> },
         { path: "/tools/cold-reset", element: <ColdReset /> },
         { path: "/tools/tipp", element: <TIPP /> },

@@ -1801,17 +1801,6 @@
     "openAgain": "열림 — 다시 시작",
     "open": "열기"
   },
-  "sit": {
-    "meta": {
-      "title": "잠시 머무르기 · Theralink",
-      "description": "아직 말로 표현되지 않은 순간을 위한 조용한 공간입니다."
-    },
-    "back": "뒤로",
-    "mainLine1": "아무것도 하지 않아도 괜찮아요.",
-    "mainLine2": "저는 그냥 여기 있을게요.",
-    "subtitle": "필요한 만큼 머물러도 돼요. 시간 제한은 없어요.",
-    "returnToDashboard": "준비가 되면, 대시보드로 돌아오세요."
-  },
   "stabilitySprint": {
     "meta": {
       "title": "7일 안정화 스프린트",

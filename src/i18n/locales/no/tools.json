@@ -1851,17 +1851,6 @@
     "openAgain": "Åpnet, start på nytt",
     "open": "Åpne"
   },
-  "sit": {
-    "meta": {
-      "title": "Sitt med dette · Theralink",
-      "description": "Et holdt rom for øyeblikk som ikke har ord ennå."
-    },
-    "back": "Tilbake",
-    "mainLine1": "Du behøver ikke gjøre noe.",
-    "mainLine2": "Jeg er bare her.",
-    "subtitle": "Forbli så lenge du trenger. Det er ingen tidtaker.",
-    "returnToDashboard": "Når du er klar, gå tilbake til oversikten."
-  },
   "stabilitySprint": {
     "meta": {
       "title": "7-dagers stabilitetsintensiv",
