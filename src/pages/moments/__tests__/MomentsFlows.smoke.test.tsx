@@ -126,7 +126,7 @@ describe("Moments flows smoke test (mocked backend)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Done, next" }));
     fireEvent.click(await screen.findByRole("button", { name: "Not today, but later" }));
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
-    for (const heading of ["Fact or prediction?", "One step, or a worry time", "Back to the next thing"]) {
+    for (const heading of ["Fact or prediction?", "Give it a time", "Back to the next thing"]) {
       await screen.findByRole("heading", { name: heading });
       await waitFor(() => expect(screen.getAllByRole("button", { name: "Skip this step" })).toHaveLength(1));
       fireEvent.click(screen.getByRole("button", { name: "Skip this step" }));
