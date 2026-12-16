@@ -145,3 +145,31 @@ export function resolveAiResults(data: unknown, items: SearchItem[], limit = 4):
   }
   return out.length ? out : null;
 }
+
+/** Every Moment, for finders that only suggest Moments. */
+export function momentCatalog(): SearchItem[] {
+  return buildCatalog({}).filter((i) => i.kind === 'moment');
+}
+
+/**
+ * Asks the smart-search function to match by meaning. Resolves to null on
+ * any failure, so callers keep their instant keyword results.
+ */
+export async function smartMatch(
+  query: string,
+  items: Pick<SearchItem, 'key' | 'kind' | 'title' | 'about'>[],
+  opts: { mode?: 'options'; language?: string; signal?: AbortSignal } = {},
+): Promise<{ crisis: true } | { crisis?: false; data: unknown } | null> {
+  try {
+    const { supabase } = await import('@/integrations/supabase/client');
+    const { data, error } = await supabase.functions.invoke('smart-search', {
+      body: { query, language: opts.language, mode: opts.mode, items: items.map(({ key, kind, title, about }) => ({ key, kind, title, about })) },
+      signal: opts.signal,
+    });
+    if (error || !data) return null;
+    if ((data as { crisis?: boolean }).crisis) return { crisis: true };
+    return { data };
+  } catch {
+    return null;
+  }
+}
