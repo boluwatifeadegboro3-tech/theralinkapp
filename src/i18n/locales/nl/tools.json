@@ -1801,17 +1801,6 @@
     "openAgain": "Geopend — opnieuw beginnen",
     "open": "Openen"
   },
-  "sit": {
-    "meta": {
-      "title": "Even hier zitten · Theralink",
-      "description": "Een veilige ruimte voor momenten waar nog geen woorden voor zijn."
-    },
-    "back": "Terug",
-    "mainLine1": "Je hoeft niets te doen.",
-    "mainLine2": "Ik ben er gewoon.",
-    "subtitle": "Blijf zolang als je nodig hebt. Er is geen timer.",
-    "returnToDashboard": "Ga terug naar het dashboard wanneer je er klaar voor bent."
-  },
   "stabilitySprint": {
     "meta": {
       "title": "7-daagse Stabiliteitssprint",

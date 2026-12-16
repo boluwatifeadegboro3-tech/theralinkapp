@@ -1851,17 +1851,6 @@
     "openAgain": "Avattu, aloita uudelleen",
     "open": "Avaa"
   },
-  "sit": {
-    "meta": {
-      "title": "Ole tämän kanssa · Theralink",
-      "description": "Kannatteleva tila hetkille, joille ei vielä ole sanoja."
-    },
-    "back": "Takaisin",
-    "mainLine1": "Sinun ei tarvitse tehdä mitään.",
-    "mainLine2": "Olen vain tässä.",
-    "subtitle": "Pysy niin kauan kuin tarvitset. Ajastinta ei ole.",
-    "returnToDashboard": "Kun olet valmis, palaa kojelautaan."
-  },
   "stabilitySprint": {
     "meta": {
       "title": "7 päivän vakausjakso",

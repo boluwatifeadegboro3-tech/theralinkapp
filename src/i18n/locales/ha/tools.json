@@ -1851,17 +1851,6 @@
     "openAgain": "An buɗe, sake fara",
     "open": "Buɗe"
   },
-  "sit": {
-    "meta": {
-      "title": "Zauna da wannan · Theralink",
-      "description": "Wuri da aka riƴe don lokutan da basu da kalmomi tukuna."
-    },
-    "back": "Baya",
-    "mainLine1": "Ba sai ka yi komai ba.",
-    "mainLine2": "Ina nan kawai.",
-    "subtitle": "Zauna muddin kake buƴata. Babu agogo.",
-    "returnToDashboard": "Lokacin da ka shirya, koma zuwa dashboard."
-  },
   "stabilitySprint": {
     "meta": {
       "title": "Gudun Natsuwa Na Kwana 7",

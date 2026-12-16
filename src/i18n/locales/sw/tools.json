@@ -1851,17 +1851,6 @@
     "openAgain": "Imefunguliwa, anza tena",
     "open": "Fungua"
   },
-  "sit": {
-    "meta": {
-      "title": "Kaa na hili · Theralink",
-      "description": "Nafasi iliyoshikiliwa kwa nyakati ambazo bado hazina maneno."
-    },
-    "back": "Rudi",
-    "mainLine1": "Hauhitaji kufanya chochote.",
-    "mainLine2": "Nipo hapa tu.",
-    "subtitle": "Kaa kwa muda unaohitaji. Hakuna kipima muda.",
-    "returnToDashboard": "Ukiwa tayari, rudi kwa dashibodi."
-  },
   "stabilitySprint": {
     "meta": {
       "title": "Mbio za Uthabiti za Siku 7",

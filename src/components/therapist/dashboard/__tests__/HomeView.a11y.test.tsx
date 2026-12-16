@@ -1,11 +1,19 @@
-import { describe, it, expect, vi } from "vitest";
+import { afterAll, describe, it, expect, vi } from "vitest";
 import { axe } from "jest-axe";
 import { render, screen, waitFor, fireEvent } from "@/test/test-utils";
 
 const mockUser = vi.hoisted(() => ({ id: "therapist-1" }));
 vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser, profile: { nickname: "Dr. Smith" } }) }));
 
-const soonIso = new Date(Date.now() + 5 * 60000).toISOString();
+// Pin the clock to midday so "5 minutes from now" is always still today.
+const soonIso = vi.hoisted(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  const noon = new Date();
+  noon.setHours(12, 0, 0, 0);
+  vi.setSystemTime(noon);
+  return new Date(noon.getTime() + 5 * 60000).toISOString();
+});
+afterAll(() => { vi.useRealTimers(); });
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {

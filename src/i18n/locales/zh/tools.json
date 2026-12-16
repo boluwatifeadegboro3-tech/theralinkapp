@@ -1801,17 +1801,6 @@
     "openAgain": "已打开 — 重新开始",
     "open": "打开"
   },
-  "sit": {
-    "meta": {
-      "title": "静静坐一会儿 · Theralink",
-      "description": "为尚无言语可以形容的时刻，提供一个被承托的空间。"
-    },
-    "back": "返回",
-    "mainLine1": "你什么都不需要做。",
-    "mainLine2": "我就在这里。",
-    "subtitle": "想待多久就待多久，这里没有计时器。",
-    "returnToDashboard": "准备好后，回到仪表板即可。"
-  },
   "stabilitySprint": {
     "meta": {
       "title": "7 天稳定冲刺计划",
