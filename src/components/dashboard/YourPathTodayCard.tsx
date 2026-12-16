@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check, Sunrise, Sun, CloudSun, Moon, Pencil, X, MessageCircle, UserRound, Compass, TrendingUp } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Sunrise, Sun, CloudSun, Moon, Pencil, X, MessageCircle, UserRound, Compass, TrendingUp } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -493,8 +493,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   // dashboard's first screen.
   // One step per focus area at least, so no chosen area is hidden.
   const areaCount = new Set(allActions.map((r) => r.concern ?? '')).size;
-  const actions = showAllActions ? allActions : previewActions.slice(0, Math.max(2, areaCount));
-  const hiddenActionCount = allActions.length - actions.length;
+  const previewCount = Math.max(2, areaCount);
+  const actions = showAllActions ? previewActions : previewActions.slice(0, previewCount);
+  const foldableCount = allActions.length - Math.min(previewCount, allActions.length);
   // Every not-yet-done step with somewhere to go — opening one of these
   // starts a sequence so finishing it there returns to the next one
   // instead of asking "how are you feeling now?" after just the first.
@@ -522,8 +523,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const safetyMode = severity >= 4;
 
 
-  const totalActions = actions.length;
-  const doneCount = actions.reduce(
+  // Progress counts every step of the day, not just the ones on screen.
+  const totalActions = allActions.length;
+  const doneCount = allActions.reduce(
     (n, r) => (r.status === 'completed' ? n + 1 : n),
     0,
   );
@@ -571,15 +573,6 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </div>
         <div className="flex items-center gap-2 flex-wrap justify-end">
           {generating && <BrandLoader className="h-3.5 w-3.5 text-muted-foreground" />}
-          {hiddenActionCount > 0 && !safetyMode && (
-            <button
-              type="button"
-              onClick={() => navigate('/focus/steps')}
-              className="min-h-11 whitespace-nowrap text-[13.5px] font-semibold text-forest hover:text-forest/80 transition-colors"
-            >
-              {t('todaysFocus.path.seeAllStepsLong', 'See all {{count}} steps', { count: allActions.length })}
-            </button>
-          )}
           <button
             type="button"
             onClick={() => navigate('/focus/steps')}
@@ -711,7 +704,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       {/* Action slots: the next step is a large card with one clear button;
           the rest sit underneath as small rows. */}
       {(() => {
-        const next = actions.find((r) => r.status !== 'completed') ?? null;
+        // The next step comes from the whole day, so a hidden unfinished step
+        // still surfaces once the visible ones are done.
+        const next = previewActions.find((r) => r.status !== 'completed') ?? null;
         const openRoute = (r: (typeof actions)[number]) =>
           r.route && !r.route.startsWith('/focus/action/') ? r.route : null;
         const others = actions.filter((r) => r !== next);
@@ -818,6 +813,20 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                   })}
                 </AnimatePresence>
               </ul>
+            )}
+
+            {foldableCount > 0 && !safetyMode && (
+              <button
+                type="button"
+                onClick={() => setShowAllActions((v) => !v)}
+                aria-expanded={showAllActions}
+                className="mt-2 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-[14px] text-[13.5px] font-semibold text-forest hover:bg-muted/60 transition-colors"
+              >
+                {showAllActions
+                  ? t('todaysFocus.path.showFewer', 'Show fewer')
+                  : t('todaysFocus.path.seeAllStepsLong', 'See all {{count}} steps', { count: allActions.length })}
+                <ChevronDown className={`h-4 w-4 transition-transform ${showAllActions ? 'rotate-180' : ''}`} aria-hidden="true" />
+              </button>
             )}
 
             {totalActions > 0 && !safetyMode && (
