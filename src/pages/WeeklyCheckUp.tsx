@@ -10,7 +10,7 @@ import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { calculateWellbeing, WELLBEING_SUPPORT, type WellbeingKey } from '@/lib/wellbeing';
-import { hardestArea, previousScore, snoozeCheckUp, WEEKLY_CHECKUP_MODE } from '@/lib/weeklyCheckUp';
+import { hardestArea, legacyRatingColumns, previousScore, snoozeCheckUp, WEEKLY_CHECKUP_DB_MODE, WEEKLY_CHECKUP_MODE } from '@/lib/weeklyCheckUp';
 import photo from '@/assets/auth-misty-river.webp';
 
 type Values = Record<WellbeingKey, number | null>;
@@ -94,11 +94,9 @@ export default function WeeklyCheckUp() {
         .not('wellbeing_inputs', 'is', null).order('created_at', { ascending: false }).limit(20);
       const { error } = await supabase.from('check_ins').insert({
         user_id: user.id,
-        mode: WEEKLY_CHECKUP_MODE,
+        mode: WEEKLY_CHECKUP_DB_MODE,
         entry_type: 'check_in',
-        mood_int: values.emotional,
-        stress_int: values.stress,
-        sleep_quality_int: values.sleep === null ? null : Math.round(values.sleep / 2),
+        ...legacyRatingColumns(values),
         wellbeing_inputs: values,
         additional_notes: { source: WEEKLY_CHECKUP_MODE },
       });

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
+import { legacyRatingColumns } from '@/lib/weeklyCheckUp';
 import { SESSION_LINE } from '@/lib/checkInAcknowledgement';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -465,9 +466,7 @@ export default function CheckInFlow() {
       user_id: user.id,
       mode: 'flow_v1',
       entry_type: 'check_in',
-      mood_int: wellbeing,
-      stress_int: stress,
-      sleep_quality_int: sleep === null ? null : Math.round(sleep / 2),
+      ...legacyRatingColumns({ emotional: wellbeing, stress, sleep }),
       wellbeing_inputs: { emotional: wellbeing, stress, sleep, functioning, coping },
       energy_level_int: energy,
       time_band: band,
