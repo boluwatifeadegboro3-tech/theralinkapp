@@ -9,8 +9,10 @@ import inboxPhoto from '@/assets/home-valley.webp';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { ChatWindow } from '@/components/communication';
+import { ReplyDraftCard } from './ReplyDraftCard';
 import { EmptyState } from '@/components/common/EmptyState';
 import type { Client } from './types';
+import { waitedFor, waitingByConversation, type InboxRow, type Waiting } from '@/lib/inboxOrder';
 
 interface TherapistMessagesViewProps {
   activeClients: Client[];
@@ -47,6 +49,7 @@ export function TherapistMessagesView({ activeClients, onOpenWorkspace }: Therap
   const [selectedTcId, setSelectedTcId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [unreadOnly, setUnreadOnly] = useState(false);
+  const [waiting, setWaiting] = useState<Record<string, Waiting>>({});
   const [nextSession, setNextSession] = useState<string | null>(null);
 
   const load = async () => {
@@ -78,6 +81,7 @@ export function TherapistMessagesView({ activeClients, onOpenWorkspace }: Therap
       }
     }
     setMeta(next);
+    setWaiting(waitingByConversation((data ?? []) as InboxRow[], user.id));
     setLoading(false);
   };
 
@@ -130,6 +134,61 @@ export function TherapistMessagesView({ activeClients, onOpenWorkspace }: Therap
     if (!needle) return true;
     return (c.profile.nickname || '').toLowerCase().includes(needle) || (m?.lastContent || '').toLowerCase().includes(needle);
   });
+
+  // Whoever is waiting for a reply comes first, longest wait at the top.
+  const waitingShown = shown
+    .filter((c) => waiting[c.therapistClientId!])
+    .sort((a, b) => new Date(waiting[a.therapistClientId!].since).getTime() - new Date(waiting[b.therapistClientId!].since).getTime());
+  const restShown = shown.filter((c) => !waiting[c.therapistClientId!]);
+
+  const renderRow = (c: Client, index: number) => {
+    const m = meta[c.therapistClientId!];
+    const isActive = c.therapistClientId === selectedTcId;
+    const name = c.profile.nickname || defaultClientName;
+    const unread = (m?.unread ?? 0) > 0;
+    const w = waiting[c.therapistClientId!];
+    return (
+      <li key={c.id} className="border-t border-border/60 first:border-t-0">
+        <button
+          type="button"
+          onClick={() => setSelectedTcId(c.therapistClientId!)}
+          aria-current={isActive ? 'true' : undefined}
+          className={`-mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-2xl px-2 py-3.5 text-left transition-colors ${isActive ? 'bg-primary/5' : 'hover:bg-muted/60'}`}
+        >
+          <span aria-hidden="true" className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-base font-semibold text-white ${AVATAR_TONES[index % AVATAR_TONES.length]}`}>
+            {name.charAt(0).toUpperCase()}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="flex items-baseline justify-between gap-2">
+              <span className="flex min-w-0 items-center gap-2">
+              <span className="truncate text-[15.5px] font-semibold text-foreground">{name}</span>
+              {w && (
+                <span className="shrink-0 rounded-full bg-safety/10 px-2 py-0.5 text-[11px] font-semibold text-safety">
+                  {w.question
+                    ? t('therapistMessagesView.question', 'Question · {{time}}', { time: waitedFor(w.since) })
+                    : t('therapistMessagesView.waiting', 'Waiting {{time}}', { time: waitedFor(w.since) })}
+                </span>
+              )}
+            </span>
+              {m?.lastAt && <span className="shrink-0 text-xs text-muted-foreground">{shortTime(m.lastAt, yesterday)}</span>}
+            </span>
+            <span className="mt-0.5 flex items-center gap-2">
+              <span className={`truncate text-sm ${unread ? 'font-medium text-foreground' : 'text-muted-foreground'}`}>
+                {m?.lastContent
+                  ? `${m.lastFromMe ? t('therapistMessagesView.you', 'You: ') : ''}${m.lastContent}`
+                  : t('therapistMessagesView.sayHello', 'No messages yet · Say hello')}
+              </span>
+              {unread && (
+                <span className="ml-auto flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#c4623a] px-1.5 text-[11px] font-bold text-white">
+                  {m.unread > 9 ? '9+' : m.unread}
+                </span>
+              )}
+            </span>
+          </span>
+        </button>
+      </li>
+    );
+  };
 
   // The open conversation shows when the next session with this client is.
   useEffect(() => {
@@ -197,46 +256,20 @@ export function TherapistMessagesView({ activeClients, onOpenWorkspace }: Therap
           ) : shown.length === 0 ? (
             <p className="py-6 text-center text-sm text-muted-foreground">{t('therapistMessagesView.noMatches', 'No conversations match.')}</p>
           ) : (
-            <ul>
-              {shown.map((c, index) => {
-                const m = meta[c.therapistClientId!];
-                const isActive = c.therapistClientId === selectedTcId;
-                const name = c.profile.nickname || defaultClientName;
-                const unread = (m?.unread ?? 0) > 0;
-                return (
-                  <li key={c.id} className="border-t border-border/60 first:border-t-0">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedTcId(c.therapistClientId!)}
-                      aria-current={isActive ? 'true' : undefined}
-                      className={`-mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-2xl px-2 py-3.5 text-left transition-colors ${isActive ? 'bg-primary/5' : 'hover:bg-muted/60'}`}
-                    >
-                      <span aria-hidden="true" className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-base font-semibold text-white ${AVATAR_TONES[index % AVATAR_TONES.length]}`}>
-                        {name.charAt(0).toUpperCase()}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="flex items-baseline justify-between gap-2">
-                          <span className="truncate text-[15.5px] font-semibold text-foreground">{name}</span>
-                          {m?.lastAt && <span className="shrink-0 text-xs text-muted-foreground">{shortTime(m.lastAt, yesterday)}</span>}
-                        </span>
-                        <span className="mt-0.5 flex items-center gap-2">
-                          <span className={`truncate text-sm ${unread ? 'font-medium text-foreground' : 'text-muted-foreground'}`}>
-                            {m?.lastContent
-                              ? `${m.lastFromMe ? t('therapistMessagesView.you', 'You: ') : ''}${m.lastContent}`
-                              : t('therapistMessagesView.sayHello', 'No messages yet · Say hello')}
-                          </span>
-                          {unread && (
-                            <span className="ml-auto flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#c4623a] px-1.5 text-[11px] font-bold text-white">
-                              {m.unread > 9 ? '9+' : m.unread}
-                            </span>
-                          )}
-                        </span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+            <>
+              {waitingShown.length > 0 && (
+                <h2 className="px-1 pb-1 pt-3 font-sans text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                  {t('therapistMessagesView.waitingOnYou', 'Waiting on you · {{count}}', { count: waitingShown.length })}
+                </h2>
+              )}
+              {waitingShown.length > 0 && <ul>{waitingShown.map((c) => renderRow(c, shown.indexOf(c)))}</ul>}
+              {waitingShown.length > 0 && restShown.length > 0 && (
+                <h2 className="px-1 pb-1 pt-4 font-sans text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                  {t('therapistMessagesView.upToDate', 'Up to date')}
+                </h2>
+              )}
+              {restShown.length > 0 && <ul>{restShown.map((c) => renderRow(c, shown.indexOf(c)))}</ul>}
+            </>
           )}
           </div>
         </div>
@@ -280,6 +313,14 @@ export function TherapistMessagesView({ activeClients, onOpenWorkspace }: Therap
                   therapistClientId={selected.therapistClientId!}
                   otherPartyName={selected.profile.nickname || defaultClientName}
                   viewerRole="therapist"
+                  renderAboveInput={waiting[selected.therapistClientId!] ? (fill) => (
+                    <ReplyDraftCard
+                      therapistClientId={selected.therapistClientId!}
+                      waitingSince={waiting[selected.therapistClientId!].since + (meta[selected.therapistClientId!]?.lastAt ?? '')}
+                      clientName={selected.profile.nickname || defaultClientName}
+                      onUse={fill}
+                    />
+                  ) : undefined}
                 />
               </div>
             </>

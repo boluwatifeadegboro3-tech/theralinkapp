@@ -1,5 +1,5 @@
 import { BrandLoader } from '@/components/BrandLoader';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback, type ReactNode } from 'react';
 import { Send, ShieldAlert, Phone, MessageSquare } from 'lucide-react';
 import { useTranslation, Trans } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -46,17 +46,25 @@ interface ChatWindowProps {
    * the therapist. Defaults to client view (the safer one).
    */
   viewerRole?: 'client' | 'therapist';
+  /** Shown just above the message box; `fill` puts text into the box to edit. */
+  renderAboveInput?: (fill: (text: string) => void) => ReactNode;
 }
 
-export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'client' }: ChatWindowProps) {
+export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'client', renderAboveInput }: ChatWindowProps) {
   const { t } = useTranslation('communication');
   const { user } = useAuth();
   const { messages, loading, sending, sendMessage, markAsRead, status } =
     useTherapistClientChat({ therapistClientId, viewerRole });
   const [newMessage, setNewMessage] = useState('');
+  const [focusAsk, setFocusAsk] = useState(0);
+  const fillMessage = useCallback((text: string) => {
+    setNewMessage(text.slice(0, MAX_MESSAGE_LENGTH));
+    setFocusAsk((n) => n + 1);
+  }, []);
   const [showCrisisModal, setShowCrisisModal] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => { if (focusAsk) inputRef.current?.focus(); }, [focusAsk]);
 
   const { country } = useCrisisCountry();
   const crisisCountry = findCrisisCountry(country);
@@ -255,6 +263,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
           </div>
         ) : (
           <>
+            {renderAboveInput?.(fillMessage)}
             {quietHoursNotice && (
               <p className="text-xs text-muted-foreground mb-2">
                 {t('chatWindow.quietHoursNotice', {

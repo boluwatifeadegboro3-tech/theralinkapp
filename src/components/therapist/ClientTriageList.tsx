@@ -51,17 +51,8 @@ export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTria
 
       if (daysConnected < 7) continue;
 
-      if (client.lastCheckIn) {
-        const daysSince = differenceInDays(new Date(), new Date(client.lastCheckIn.created_at));
-        if (daysSince >= 7) {
-          items.push({ client, reason: t('clientTriageList.reasonNoActivity', { days: daysSince }), lastActivity: getLastActivity(client), severity: 'warning', statusTag: t('clientTriageList.tagQuietDays', { count: daysSince, defaultValue_one: 'Not checked in · {{count}} day', defaultValue_other: 'Not checked in · {{count}} days' }), statusColor: 'bg-muted text-muted-foreground', rank: 2 + 1 / (daysSince + 1) });
-          continue;
-        }
-      } else {
-        items.push({ client, reason: t('clientTriageList.reasonNeverCheckedIn'), lastActivity: t('clientTriageList.lastActivityNever'), severity: 'warning', statusTag: t('clientTriageList.tagNeverCheckedIn', 'Not checked in yet'), statusColor: 'bg-muted text-muted-foreground', rank: 2 });
-        continue;
-      }
-
+      // Check-ins are the client's own; a missing or late one is never a
+      // reason to flag someone here.
       if (client.engagementLevel === 'low') {
         items.push({ client, reason: t('clientTriageList.reasonLowEngagement'), lastActivity: getLastActivity(client), severity: 'warning', statusTag: t('clientTriageList.tagLowEngagement', 'Low engagement'), statusColor: 'bg-muted text-muted-foreground', rank: 3 });
       }
@@ -117,7 +108,7 @@ export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTria
                     {item.statusTag}
                   </span>
                 </div>
-                <p className="text-[12.5px] text-muted-foreground mt-0.5">{item.client.lastCheckIn ? t('clientTriageList.lastActiveLine', 'Last active {{time}}', { time: item.lastActivity }) : t('clientTriageList.noCheckInsYet', 'No check-ins yet')}</p>
+                {item.client.lastCheckIn && <p className="text-[12.5px] text-muted-foreground mt-0.5">{t('clientTriageList.lastActiveLine', 'Last active {{time}}', { time: item.lastActivity })}</p>}
               </div>
 
               <div className="flex items-center gap-1 shrink-0" onClick={e => e.stopPropagation()}>
