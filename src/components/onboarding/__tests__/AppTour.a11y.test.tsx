@@ -95,7 +95,7 @@ describe("AppTour accessibility", () => {
     // Advance once more so the Back button (icon-only) is also showing.
     await waitFor(() => expect(screen.getAllByRole("button", { name: "Next" })).toHaveLength(1));
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    await waitFor(() => expect(screen.getByText("For moments like this")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole("heading", { name: "Moments" })).toBeInTheDocument());
     expect(screen.getByRole("button", { name: "Previous step" })).toBeInTheDocument();
 
     expect(await axe(container)).toHaveNoViolations();

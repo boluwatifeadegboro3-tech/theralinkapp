@@ -1,66 +1,58 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, ChevronDown, LifeBuoy, Plus } from 'lucide-react';
+import { ArrowRight, LifeBuoy, Plus } from 'lucide-react';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
-import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useAdaptiveOrder } from '@/hooks/useAdaptiveOrder';
 import { fireMilestone } from '@/lib/milestones';
 import { momentImageForPath } from '@/lib/momentImages';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import { MakeOwnMoment } from '@/components/moments/MakeOwnMoment';
 import MOMENTS_HERO from '@/assets/moments/fear-of-failure.webp';
-import { cn } from '@/lib/utils';
 
 interface MomentItem { id: string; label: string; to: string; isNew?: boolean }
-interface Group { id: string; title: string; shown: MomentItem[]; more: MomentItem[]; moreLabel?: string; extra?: { label: string; to: string } }
+interface Group { id: string; title: string; items: MomentItem[]; extra?: { label: string; to: string } }
 
 const m = (id: string, label: string, to: string, isNew?: boolean): MomentItem => ({ id, label, to, isNew });
 
 /**
  * Every Moment, grouped by how the person feels rather than listed as one
- * long wall. Each group shows its most common Moments; the rest open in place.
+ * long wall. Every group shows all of its Moments: nothing is folded away.
+ * Real-life situations (a breakup, an argument, an exam) live in the group
+ * they belong to, so there is one place to find everything.
  */
 export const MOMENT_GROUPS: Group[] = [
   {
     id: 'alert', title: 'My body is on alert',
-    shown: [
+    items: [
       m('panicky', 'My body feels panicky', '/moments/panicky'),
       m('racing-heart', 'My heart is racing', '/moments/racing-heart'),
       m('spiralling', "I'm spiralling", '/moments/spiralling'),
       m('overwhelmed', 'Everything is too much', '/moments/overwhelmed'),
-    ],
-    more: [
       m('anxious', 'I feel anxious', '/moments/anxious'),
       m('sensory-overload', 'Too much noise and light', '/moments/sensory-overload'),
       m('restless', "I can't sit still", '/moments/restless'),
       m('ground', 'I need to feel grounded', '/moments/ground'),
     ],
-    moreLabel: 'Anxious, too much noise, restless and more',
   },
   {
     id: 'mind', title: "My mind won't stop",
-    shown: [
+    items: [
       m('overthinking', "I'm overthinking", '/moments/overthinking'),
       m('worst-best-likely', 'Worst, best, most likely', '/moments/worst-best-likely', true),
-    ],
-    more: [
       m('overthinking-exhaustion', 'Worn out from overthinking', '/moments/overthinking-exhaustion'),
       m('dreading', "I'm dreading something", '/moments/dreading'),
       m('all-or-nothing', 'All-or-nothing thinking', '/moments/all-or-nothing'),
       m('control-everything', 'I need to control everything', '/moments/control-everything'),
     ],
-    moreLabel: 'Dreading, all-or-nothing, needing control and more',
   },
   {
     id: 'heavy', title: 'I feel heavy',
-    shown: [
+    items: [
       m('low', 'I feel low', '/moments/low'),
       m('tearful', "I can't stop crying", '/moments/tearful'),
       m('lonely', "I'm lonely", '/moments/lonely'),
-    ],
-    more: [
       m('numb', 'I feel numb', '/moments/numb'),
       m('far-away', 'I feel far away', '/moments/faraway'),
       m('ashamed', 'I feel ashamed', '/moments/ashamed'),
@@ -68,12 +60,12 @@ export const MOMENT_GROUPS: Group[] = [
       m('grieving', "I'm grieving", '/moments/grief'),
       m('homesick', "I'm homesick", '/moments/homesick'),
     ],
-    moreLabel: 'Numb, ashamed, guilty, grief and more',
   },
   {
     id: 'hurt', title: "I'm angry or hurt by someone",
-    shown: [m('angry', "I'm so angry", '/moments/anger'), m('heartbreak', "I'm heartbroken", '/moments/heartbreak')],
-    more: [
+    items: [
+      m('angry', "I'm so angry", '/moments/anger'),
+      m('heartbreak', 'After a breakup', '/moments/heartbreak'),
       m('message-my-ex', 'I want to message my ex', '/moments/message-my-ex', true),
       m('thinking-about-them', "I can't stop thinking about them", '/moments/thinking-about-them', true),
       m('after-argument', 'After an argument', '/moments/after-argument'),
@@ -81,15 +73,12 @@ export const MOMENT_GROUPS: Group[] = [
       m('saying-no', 'I need to say no', '/moments/saying-no'),
       m('disappointing-people', "I'm afraid of letting people down", '/moments/disappointing-people'),
     ],
-    moreLabel: 'Messaging an ex, an argument, jealous and more',
   },
   {
     id: 'pressure', title: "I'm under pressure",
-    shown: [
+    items: [
       m('fear-of-failure', 'Scared of failing', '/moments/fear-of-failure'),
       m('self-doubt', 'Doubting myself', '/moments/self-doubt'),
-    ],
-    more: [
       m('exam-nerves', 'Exam or test nerves', '/moments/exam-nerves'),
       m('not-enough', "I'm not doing enough", '/moments/not-enough'),
       m('too-hard-on-yourself', "I'm being too hard on myself", '/moments/too-hard-on-yourself'),
@@ -102,8 +91,7 @@ export const MOMENT_GROUPS: Group[] = [
   },
   {
     id: 'sleep', title: "I can't sleep",
-    shown: [m('cant-sleep', "I can't sleep", '/moments/cant-sleep')],
-    more: [],
+    items: [m('cant-sleep', "I can't sleep", '/moments/cant-sleep')],
     extra: { label: 'Calm sounds for sleep', to: '/toolkit?view=sounds' },
   },
 ];
@@ -130,12 +118,11 @@ function MomentTile({ item, onOpen }: { item: MomentItem; onOpen: () => void }) 
   );
 }
 
-/** Every Moment in one place: quick resets first, then Moments grouped by how you feel. */
+/** Every Moment in one place: make your own first, then every Moment grouped by how you feel. */
 export default function MomentsAll() {
   const { t } = useTranslation('dashboard');
   usePageMeta({ title: 'Moments | Theralink', description: 'Short guided help for hard moments: two-minute resets, and Moments grouped by how you feel.' });
   const { recordUse } = useAdaptiveOrder('moments');
-  const [open, setOpen] = useState<Record<string, boolean>>({});
   const opened = (id: string) => { recordUse(id); void fireMilestone('first_moment'); };
 
   return (
@@ -144,15 +131,17 @@ export default function MomentsAll() {
         <main id="main-content" className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
           <PhotoHeader
             image={MOMENTS_HERO}
-            title={t('momentsAll.titleNew', 'For moments like this')}
+            title={t('momentsAll.titleMoments', 'Moments')}
             subtitle={t('momentsAll.subtitlePlain', 'Help for right now. Pick what fits.')}
             back={{ label: t('momentsAll.back', 'Home') }}
           />
 
 
+          <MakeOwnMoment variant="panel" className="mt-6" />
+
           <Link
             to="/moments/capture"
-            className="group mt-6 flex min-h-16 items-center gap-3 rounded-2xl border border-card-border bg-card p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="group mt-3 flex min-h-16 items-center gap-3 rounded-2xl border border-card-border bg-card p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sage-pale text-forest"><Plus className="h-4 w-4" aria-hidden="true" /></span>
             <span className="min-w-0 flex-1">
@@ -162,36 +151,20 @@ export default function MomentsAll() {
             <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           </Link>
 
-          {MOMENT_GROUPS.map((g) => {
-            const expanded = !!open[g.id];
-            const items = expanded ? [...g.shown, ...g.more] : g.shown;
-            return (
-              <section key={g.id} aria-labelledby={`group-${g.id}`} className="mt-8">
-                <h2 id={`group-${g.id}`} className="font-display text-[22px] leading-tight">{g.title}</h2>
-                <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
-                  {items.map((item) => <MomentTile key={item.id} item={item} onOpen={() => opened(item.id)} />)}
-                </div>
-                {g.more.length > 0 && (
-                  <button
-                    type="button"
-                    aria-expanded={expanded}
-                    onClick={() => setOpen((o) => ({ ...o, [g.id]: !expanded }))}
-                    className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1 text-[14px] font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    {expanded ? 'Show fewer' : g.moreLabel ?? `Show ${g.more.length} more`}
-                    <ChevronDown className={cn('h-4 w-4 transition-transform', expanded && 'rotate-180')} aria-hidden="true" />
-                  </button>
-                )}
-                {g.extra && (
-                  <Link to={g.extra.to} className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1 text-[14px] font-semibold text-primary hover:underline">
-                    {g.extra.label}
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                )}
-              </section>
-            );
-          })}
-
+          {MOMENT_GROUPS.map((g) => (
+            <section key={g.id} aria-labelledby={`group-${g.id}`} className="mt-9">
+              <h2 id={`group-${g.id}`} className="font-display text-[22px] leading-tight">{g.title}</h2>
+              <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+                {g.items.map((item) => <MomentTile key={item.id} item={item} onOpen={() => opened(item.id)} />)}
+              </div>
+              {g.extra && (
+                <Link to={g.extra.to} className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1 text-[14px] font-semibold text-primary hover:underline">
+                  {g.extra.label}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              )}
+            </section>
+          ))}
 
           <Link
             to="/get-help"

@@ -1,4 +1,5 @@
 import { safeReturnRoute, withReturnRoute } from '@/lib/returnRoute';
+import { canGoBackInApp } from '@/lib/navStack';
 import { sectionPhoto } from './sectionPhotos';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import { useState, useEffect, useCallback, useRef } from 'react';
@@ -14,7 +15,6 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useNeedGroups, type ToolDef } from './useToolSections';
 import { assignmentRoute, externalAssignmentUrl, opensExternally } from '@/lib/assignmentRoutes';
-import { useSmartBack } from '@/hooks/useSmartBack';
 import { BookmarkButton } from '@/components/tracks/BookmarkButton';
 import { ExerciseFeedback, type FeedbackResponse } from './ExerciseFeedback';
 import { findGuideForTool } from '@/config/libraryGuides';
@@ -183,7 +183,6 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   const [therapistAssignment, setTherapistAssignment] = useState<Assignment | null>(null);
   // Opened straight into a tool from elsewhere: back leaves to where the person came from.
   const [openedDirectly, setOpenedDirectly] = useState(false);
-  const { goBack } = useSmartBack('/toolkit');
   // Each exercise keeps its own typed state, so the hub watches typing inside
   // the open exercise and asks before anything would throw it away.
   const { onInputCapture, hasUnsavedWork, reset: resetTypedWork } = useTypedWorkTracker();
@@ -207,10 +206,13 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   const backFromTool = useCallback(() => leaveTool(() => {
     if (openedDirectly) {
       setOpenedDirectly(false);
-      if (returnTo) navigate(returnTo);
-      else goBack();
+      // Step back to the screen that opened it rather than adding a new
+      // history entry, so the next Back does not return to this exercise.
+      if (canGoBackInApp()) navigate(-1);
+      else if (returnTo) navigate(returnTo, { replace: true });
+      else setActiveToolId(null);
     } else setActiveToolId(null);
-  }), [leaveTool, openedDirectly, returnTo, navigate, goBack]);
+  }), [leaveTool, openedDirectly, returnTo, navigate]);
   const sectionReturn = (sectionId: string) => {
     const params = new URLSearchParams(searchParams);
     params.delete('tool');
@@ -437,10 +439,6 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   // Hub overview
   return (
     <div className="space-y-8">
-      <div>
-        <p className="text-xs text-muted-foreground">{t('allToolsHub.evidenceBasedSubtitle')}</p>
-      </div>
-
       {/* Therapist-assigned tools */}
       <TherapistAssignedSection onOpen={(assignment) => { if (opensExternally(assignment)) { window.open(externalAssignmentUrl(assignment)!, '_blank', 'noopener,noreferrer'); return; } navigate(assignmentRoute(assignment)); }} />
 

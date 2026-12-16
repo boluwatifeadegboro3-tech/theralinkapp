@@ -71,6 +71,7 @@ const READY_HINTS: Record<string, string> = {
   not_enough_done_list: "a short list (max 3) of what they did manage, from what they wrote. label: \"What you did do\"",
   overthinking_rest: "one way to rest the mind tonight, from what they wrote. label: \"Rest for your mind\"",
   rest_guilt_permission: "one short sentence of permission to rest, from what they wrote. label: \"Your permission to rest\"",
+  custom_moment: "the single most practical next step for the situation they described, from what they wrote. label: \"Your next step\"",
   restless_next_step: "one physical action to use up the restless energy, from what they wrote. label: \"Your next move\"",
   saying_no_words: "a short, polite way to say no, from what they wrote. label: \"Your words for saying no\"",
   self_doubt_reframe: "one fair, evidence-based sentence about themselves, from what they wrote. label: \"A fairer view\"",

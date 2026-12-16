@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Search, Shield, Stethoscope } from 'lucide-react';
+import { Search, Shield, Stethoscope, X } from 'lucide-react';
 import { NotificationBell } from '@/components/notifications';
 import { fade } from '@/lib/motion';
 
@@ -96,7 +96,7 @@ export function DesktopTopBar({ nickname, userRole }: { nickname?: string | null
 
   return (
     <div className="hidden md:flex items-center gap-4 pt-6 pb-2">
-      <form onSubmit={onSearch} role="search" className="flex flex-1 max-w-2xl items-center">
+      <form onSubmit={onSearch} role="search" className="flex min-w-0 flex-1 max-w-2xl items-center">
           <label className="relative w-full">
             <span className="sr-only">{t('dashboardHeader.searchLabel', 'Search tools and resources')}</span>
             <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
@@ -104,19 +104,28 @@ export function DesktopTopBar({ nickname, userRole }: { nickname?: string | null
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Escape') { setQuery(''); e.currentTarget.blur(); } }}
               placeholder={t('dashboardHeader.searchPlaceholder', 'Search resources, tools, or anything...')}
-              className="h-11 w-full rounded-full border border-card-border bg-card pl-11 pr-4 text-sm [&::-webkit-search-cancel-button]:hidden text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className={`h-11 w-full rounded-full border border-card-border bg-card pl-11 text-sm [&::-webkit-search-cancel-button]:hidden text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${query.trim() ? 'pr-[8.5rem]' : 'pr-4'}`}
             />
+            {query.trim() && (
+              <span className="absolute right-1.5 top-1/2 flex -translate-y-1/2 items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  aria-label={t('dashboardHeader.searchClear', 'Clear')}
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+                <button type="submit" className="h-8 whitespace-nowrap rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  {t('dashboardHeader.searchSubmit', 'Search')}
+                </button>
+              </span>
+            )}
           </label>
-          {query.trim() && (
-            <div className="ml-2 flex items-center gap-1">
-              <button type="submit" className="h-11 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{t('dashboardHeader.searchDone', 'Done')}</button>
-              <button type="button" onClick={() => setQuery('')} className="h-11 rounded-full px-3 text-sm text-muted-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{t('dashboardHeader.searchClear', 'Clear')}</button>
-              <button type="button" onClick={() => { setQuery(''); (document.activeElement as HTMLElement | null)?.blur(); }} className="h-11 rounded-full px-3 text-sm text-muted-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{t('dashboardHeader.searchCancel', 'Cancel')}</button>
-            </div>
-          )}
         </form>
-      <div className="ml-auto flex items-center gap-2">
+      <div className="ml-auto flex shrink-0 items-center gap-2">
         {userRole === 'therapist' && (
           <Link
             to="/therapist"

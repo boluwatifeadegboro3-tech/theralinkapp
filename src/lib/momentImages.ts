@@ -84,6 +84,7 @@ export const MOMENT_IMAGES: Record<string, string> = {
   'worst-best-likely': sunriseHillsImg,
   jealous: mistForestImg,
   'exam-nerves': valleyRiverImg,
+  custom: startingAgainImg,
 };
 
 /** Photo for a moment path such as "/moments/anger" (or undefined). */

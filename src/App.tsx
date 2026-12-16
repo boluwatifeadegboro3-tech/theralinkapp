@@ -62,6 +62,7 @@ const MomentLonely = lazyWithRetry(() => import("./pages/moments/Lonely"));
 const MomentPanicky = lazyWithRetry(() => import("./pages/moments/Panicky"));
 const MomentRacingHeart = lazyWithRetry(() => import("./pages/moments/RacingHeart"));
 const MomentRestless = lazyWithRetry(() => import("./pages/moments/Restless"));
+const MomentCustom = lazyWithRetry(() => import("./pages/moments/CustomMoment"));
 const MomentAshamed = lazyWithRetry(() => import("./pages/moments/extraMoments").then((m) => ({ default: m.AshamedMoment })));
 const MomentHeartbreak = lazyWithRetry(() => import("./pages/moments/reliefMoments").then((m) => ({ default: m.HeartbreakMoment })));
 const MomentJealous = lazyWithRetry(() => import("./pages/moments/reliefMoments").then((m) => ({ default: m.JealousMoment })));
@@ -360,6 +361,7 @@ const router = createBrowserRouter(
         { path: "/moments/panicky", element: <MomentPanicky /> },
         { path: "/moments/racing-heart", element: <MomentRacingHeart /> },
         { path: "/moments/restless", element: <MomentRestless /> },
+        { path: "/moments/custom", element: <MomentCustom /> },
         { path: "/moments/ashamed", element: <MomentAshamed /> },
         { path: "/moments/tearful", element: <MomentTearful /> },
         { path: "/moments/worst-best-likely", element: <MomentWorstBestLikely /> },

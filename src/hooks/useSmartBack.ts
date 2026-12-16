@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { canGoBackInApp, isRouteGone } from '@/lib/navStack';
 import { consumeCheckInReturn } from '@/lib/checkin/planReturn';
 import { currentReturnRoute } from '@/lib/returnRoute';
+import { runBackOverride } from '@/lib/backOverride';
 
 /**
  * History-aware back navigation. If the user reached the current screen
@@ -16,14 +17,19 @@ export function useSmartBack(defaultFallback: string = '/dashboard') {
   const navigate = useNavigate();
 
   const goBack = useCallback((fallback?: string) => {
+    // An open sub-screen (a Toolkit group or exercise) steps back out first.
+    if (runBackOverride()) return;
     const checkInRoute = consumeCheckInReturn(window.location.pathname);
     if (checkInRoute) {
       navigate(checkInRoute, { replace: true });
       return;
     }
-    // Opened from a picker (Calm now, a Toolkit group): back returns to that picker.
+    // Opened from a picker (Calm now, a Toolkit group): back returns to that
+    // picker. The picker is normally the screen just behind this one, so step
+    // back through history; adding a new entry instead made Back bounce
+    // between the picker and the finished practice.
     const returnRoute = currentReturnRoute();
-    if (returnRoute) {
+    if (returnRoute && !canGoBackInApp()) {
       navigate(returnRoute, { replace: true });
       return;
     }

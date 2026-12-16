@@ -830,7 +830,13 @@
       "helped": "Helped",
       "noted": "Noted",
       "doneOf": "{{done}} of {{total}} done",
-      "seeAllSteps": "See all {{count}}"
+      "seeAllSteps": "See all {{count}}",
+      "seeAllStepsLong": "See all {{count}} steps"
+    },
+    "checkInPrompt": {
+      "title": "How are you today?",
+      "body": "One quick rating. About 10 seconds.",
+      "cta": "Check in"
     }
   },
   "checkInFlow": {
@@ -1765,6 +1771,10 @@
         "title": "Reminders are off",
         "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
         "actionLabel": "Open notification settings"
+      },
+      "moments": {
+        "title": "Moments",
+        "body": "Short guided steps for a hard moment, picked from what you told us. Not listed? Make your own."
       }
     },
     "therapist": {
@@ -2916,6 +2926,7 @@
       "momentCantSleepWrite": "Can't sleep: written down",
       "momentNumbWrite": "Numb: written down",
       "momentRestlessWrite": "Restless: next step",
+      "momentCustomWrite": "Your own Moment",
       "momentSelfDoubtWrite": "Self-doubt: written down",
       "libraryGuideReflection": "Library reflection",
       "momentAshamedWrite": "Ashamed: kind words",
@@ -3632,5 +3643,16 @@
       "functioning": "Find one starting point",
       "coping": "Daily practice"
     }
+  },
+  "momentsAll": {
+    "titleMoments": "Moments"
+  },
+  "premiumHome": {
+    "momentsTitle": "Moments",
+    "momentsBody": "Short guided steps for a hard moment. Pick the closest.",
+    "seeAllMoments": "See all Moments"
+  },
+  "dashboardHeader": {
+    "searchSubmit": "Search"
   }
 }

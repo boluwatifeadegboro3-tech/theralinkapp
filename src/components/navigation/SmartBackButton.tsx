@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { cn } from '@/lib/utils';
+import { useShellBackBar } from '@/components/layout/shellContext';
 
 interface SmartBackButtonProps {
   /** Route to use when there is no in-app history (deep link / fresh tab). */
@@ -31,6 +32,7 @@ export function SmartBackButton({
 }: SmartBackButtonProps) {
   const { t } = useTranslation('common');
   const { goBack } = useSmartBack(fallback);
+  const inShell = useShellBackBar();
   const resolvedLabel = label ?? t('actions.back');
   return (
     <Button
@@ -39,7 +41,7 @@ export function SmartBackButton({
       size={size}
       onClick={() => goBack(fallback)}
       aria-label={ariaLabel ?? resolvedLabel}
-      className={cn('font-sans', className)}
+      className={cn('font-sans', className, inShell && 'md:hidden')}
     >
       <ArrowLeft className={cn('h-4 w-4', resolvedLabel ? 'mr-2' : '', iconClassName)} aria-hidden="true" />
       {resolvedLabel}

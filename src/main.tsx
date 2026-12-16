@@ -139,6 +139,15 @@ idle(() => {
     host === "localhost" ||
     host.startsWith("127.");
 
+  // New releases reach open tabs everywhere (published site, previews,
+  // browsers without a service worker); development uses hot reload instead.
+  if (!import.meta.env.DEV) {
+    Promise.all([import("./lib/versionCheck"), import("./lib/safeUpdateReload")]).then(([{ startVersionCheck }, { restoreAfterUpdate, scheduleSafeUpdateReload }]) => {
+      if (isInIframe || isPreviewHost) restoreAfterUpdate();
+      startVersionCheck(__BUILD_ID__, scheduleSafeUpdateReload);
+    }).catch(() => {});
+  }
+
   if (isInIframe || isPreviewHost) {
     navigator.serviceWorker?.getRegistrations().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {});
     if (typeof caches !== "undefined") {

@@ -77,7 +77,7 @@ export default function NameIt() {
 
   const finish = async () => {
     if (!user || !word) {
-      navigate(returnTo || (await finishFocusStep(searchParams.get('step'), user?.id)) || '/dashboard');
+      navigate(returnTo || (await finishFocusStep(searchParams.get('step'), user?.id)) || '/dashboard', { replace: true });
       return;
     }
     try {
@@ -100,7 +100,7 @@ export default function NameIt() {
       focusArea: 'Emotional regulation',
       route: '/tools/name-it',
     });
-    navigate(returnTo || (await finishFocusStep(searchParams.get('step'), user?.id)) || '/dashboard');
+    navigate(returnTo || (await finishFocusStep(searchParams.get('step'), user?.id)) || '/dashboard', { replace: true });
   };
 
   const submitCustom = () => {
@@ -115,7 +115,7 @@ export default function NameIt() {
           type="button"
           variant="ghost"
           size="sm"
-          onClick={() => (returnTo ? navigate(returnTo) : goBack())}
+          onClick={() => goBack()}
           className="font-sans"
         >
           <ArrowLeft className="h-4 w-4 mr-2" aria-hidden="true" />

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -95,9 +95,11 @@ interface MomentsGridProps {
   compact?: boolean;
   /** Phone: one swipeable row of compact tiles (a grid from tablet up). */
   rail?: boolean;
+  /** A last tile after the Moments, e.g. "Make your own". */
+  trailing?: ReactNode;
 }
 
-export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile = false, compact = false, rail = false }: MomentsGridProps = {}) {
+export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile = false, compact = false, rail = false, trailing }: MomentsGridProps = {}) {
   const { t } = useTranslation('moments');
   const { t: tDashboard } = useTranslation('dashboard');
   const { t: tEmergency } = useTranslation('emergency');
@@ -216,6 +218,7 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
             </Link>
           );
         })}
+        {!loading && trailing}
       </div>
       {showCrisisTile && <SpiralSessionModal open={crisisOpen} onOpenChange={setCrisisOpen} />}
     </motion.section>

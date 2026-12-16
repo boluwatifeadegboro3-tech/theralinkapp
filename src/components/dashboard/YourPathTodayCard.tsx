@@ -1,4 +1,5 @@
 import type React from "react";
+import { DailyCheckInPrompt } from '@/components/dashboard/DailyCheckInPrompt';
 import { BrandLoader } from '@/components/BrandLoader';
 import { orderForNow, slotsForHour } from '@/lib/timeOfDayFit';
 import { invokeFn } from "@/lib/invokeFn";
@@ -569,15 +570,25 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </div>
         <div className="flex items-center gap-2 flex-wrap justify-end">
           {generating && <BrandLoader className="h-3.5 w-3.5 text-muted-foreground" />}
+          {hiddenActionCount > 0 && !safetyMode && (
+            <button
+              type="button"
+              onClick={() => navigate('/focus/steps')}
+              className="min-h-11 whitespace-nowrap text-[13.5px] font-semibold text-forest hover:text-forest/80 transition-colors"
+            >
+              {t('todaysFocus.path.seeAllStepsLong', 'See all {{count}} steps', { count: allActions.length })}
+            </button>
+          )}
           <button
             type="button"
             onClick={() => navigate('/focus/steps')}
-            className="whitespace-nowrap text-[13.5px] font-semibold text-forest hover:text-forest/80 transition-colors"
+            className="min-h-11 whitespace-nowrap text-[13.5px] font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
             {t('todaysFocus.path.edit', 'Edit')}
           </button>
         </div>
       </div>
+      <DailyCheckInPrompt />
       {safetyMode && (
         <p className="mb-3 text-sm leading-snug text-muted-foreground">
           {t('todaysFocus.path.safetyMessage')}
@@ -820,11 +831,6 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                 <span className="ml-1 text-[12.5px] text-muted-foreground">
                   {t('todaysFocus.path.doneOf', '{{done}} of {{total}} done', { done: doneCount, total: totalActions })}
                 </span>
-                {hiddenActionCount > 0 && (
-                  <button type="button" onClick={() => navigate('/focus/steps')} className="ml-auto text-[12.5px] font-semibold text-forest">
-                    {t('todaysFocus.path.seeAllSteps', 'See all {{count}}', { count: allActions.length })}
-                  </button>
-                )}
               </div>
             )}
 
