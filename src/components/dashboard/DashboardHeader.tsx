@@ -41,6 +41,13 @@ export function DashboardHeader({
 
 
         <div className="flex items-center gap-2" role="group" aria-label={t('aria.userActions')}>
+          <Link
+            to="/search"
+            aria-label={t('dashboardHeader.searchOpen', 'Search')}
+            className="flex h-10 w-10 items-center justify-center rounded-full text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Search className="h-5 w-5" aria-hidden="true" />
+          </Link>
           <NotificationBell />
 
           {userRole === 'therapist' && (
@@ -73,24 +80,19 @@ export function DashboardHeader({
 
 /**
  * Desktop (lg+) top bar shown inside the main column next to the sidebar:
- * search that hands words to the Toolkit finder, notifications, profile.
+ * smart search, notifications, profile.
  */
 export function DesktopTopBar({ nickname, userRole }: { nickname?: string | null; userRole: string | null }) {
   const { t } = useTranslation('common');
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
 
-  // Search hands the words straight to the Toolkit finder, which matches
-  // them against real exercises and skills.
+  // Search opens smart search, which matches the words by meaning to
+  // Moments, Library reads and exercises.
   const onSearch = (e: FormEvent) => {
     e.preventDefault();
     const q = query.trim();
-    if (q) {
-      try {
-        sessionStorage.setItem('theralink:toolkit-finder', JSON.stringify({ need: q, submitted: q, opened: [] }));
-      } catch { /* storage unavailable: the Toolkit still opens */ }
-    }
-    navigate('/toolkit');
+    navigate(q ? `/search?q=${encodeURIComponent(q)}` : '/search');
   };
   const initial = (nickname?.trim()?.[0] || 'T').toUpperCase();
 

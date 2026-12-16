@@ -140,6 +140,7 @@ const DPIA = lazyWithRetry(() => import("./pages/DPIA"));
 const Library = lazyWithRetry(() => import("./pages/Library"));
 const Saved = lazyWithRetry(() => import("./pages/Saved"));
 const MomentsAll = lazyWithRetry(() => import("./pages/MomentsAll"));
+const SmartSearch = lazyWithRetry(() => import("./pages/Search"));
 const Subscription = lazyWithRetry(() => import("./pages/Subscription"));
 const FindSupport = lazyWithRetry(() => import("./pages/FindSupport"));
 const ColdReset = lazyWithRetry(() => import("./pages/tools/ColdReset"));
@@ -346,6 +347,7 @@ const router = createBrowserRouter(
         { path: "/admin", element: <RequireAuth><Admin /></RequireAuth> },
         { path: "/emergency-calm", element: <EmergencyCalm /> },
         { path: "/moments", element: <RequireAuth><MomentsAll /></RequireAuth> },
+        { path: "/search", element: <RequireAuth><SmartSearch /></RequireAuth> },
         { path: "/moments/spiralling", element: <MomentSpiralling /> },
         { path: "/moments/overwhelmed", element: <MomentOverwhelmed /> },
         { path: "/moments/ground", element: <MomentGround /> },
