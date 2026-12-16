@@ -63,4 +63,13 @@ describe("ClientDetailSheet accessibility", () => {
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
+
+  it("shows the slim rows and workspace link, with no mood numbers", async () => {
+    render(<ClientDetailSheet client={mockClient} open onOpenChange={vi.fn()} onChat={vi.fn()} />);
+    await waitFor(() => expect(screen.getByText("Coping plan")).toBeInTheDocument());
+    expect(screen.getByText("Next session")).toBeInTheDocument();
+    expect(screen.getByText("Exercises")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Open full workspace" })).toBeInTheDocument();
+    expect(screen.queryByText(/mood/i)).not.toBeInTheDocument();
+  });
 });

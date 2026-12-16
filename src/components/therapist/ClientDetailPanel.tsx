@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { formatDistanceToNow } from '@/lib/dateFormat';
-import { TrendingUp, TrendingDown, Minus, AlertTriangle } from 'lucide-react';
+import { AlertTriangle } from 'lucide-react';
 import { ClientDetailOverview } from './ClientDetailOverview';
 import { ChatWindow } from '@/components/communication';
 import { useAuth } from '@/lib/auth';
@@ -29,12 +29,6 @@ export function ClientDetailPanel({
   const clientName = client.profile.nickname || 'Client';
   const isExternal = client.is_external;
 
-  const moodIcon = client.moodTrend === 'up'
-    ? <TrendingUp className="h-3.5 w-3.5 text-[hsl(var(--success,142_70%_45%))]" />
-    : client.moodTrend === 'down'
-    ? <TrendingDown className="h-3.5 w-3.5 text-destructive" />
-    : <Minus className="h-3.5 w-3.5 text-muted-foreground" />;
-
   return (
     <div className="space-y-4">
       {/* Header */}
@@ -56,10 +50,9 @@ export function ClientDetailPanel({
             <div className="min-w-0">
               <h2 className="text-base font-semibold text-foreground truncate">{clientName}</h2>
               <p className="text-xs text-muted-foreground flex items-center gap-1.5">
-                {moodIcon}
                 {client.lastCheckIn
-                  ? `Mood ${client.lastCheckIn.mood_int}/10 · ${formatDistanceToNow(new Date(client.lastCheckIn.created_at), { addSuffix: true })}`
-                  : 'No check in data'}
+                  ? t('clientDetail.panel.lastCheckIn', 'Last check-in {{ago}}', { ago: formatDistanceToNow(new Date(client.lastCheckIn.created_at), { addSuffix: true }) })
+                  : t('insights.noCheckInData')}
               </p>
             </div>
             {client.hasRiskFlag && (

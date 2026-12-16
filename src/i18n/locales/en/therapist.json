@@ -208,7 +208,8 @@
     "engagementLow": "Low",
     "clientFallback": "Client",
     "external": "External",
-    "assignExercise": "Assign exercise"
+    "assignExercise": "Assign exercise",
+    "lastCheckInAgo": "Checked in {{time}}"
   },
   "clientDetail": {
     "openWorkspace": "Workspace",
@@ -314,9 +315,26 @@
         "medications": "Current medications",
         "safety": "Safety considerations",
         "goals": "Goals for therapy"
-      }
+      },
+      "age": "Age"
     },
-    "notesAndPlan": "Notes and plan"
+    "notesAndPlan": "Notes and plan",
+    "panel": {
+      "lastCheckIn": "Last check-in {{ago}}",
+      "more": "More",
+      "assignExercise": "Assign exercise",
+      "nextSession": "Next session",
+      "noSession": "Nothing booked",
+      "exercises": "Exercises",
+      "noExercises": "None sent yet",
+      "exercisesDue": "{{done}} of {{total}} done · next due {{day}}",
+      "exercisesDone": "{{done}} of {{total}} done",
+      "copingPlan": "Coping plan",
+      "copingWritten": "Written",
+      "copingNotYet": "Not written yet",
+      "openWorkspace": "Open full workspace",
+      "workspaceHint": "Intake, notes, check-ins and payments are in the workspace."
+    }
   },
   "invitationsPage": {
     "pageTitle": "My invitations · Theralink",
@@ -603,7 +621,8 @@
     },
     "kicker": "AI brief · last 7 days",
     "titleWeek": "Their week, in two minutes",
-    "descriptionShared": "A short summary from what they shared. Check it before relying on it."
+    "descriptionShared": "A short summary from what they shared. Check it before relying on it.",
+    "descriptionShort": "A short read before you meet."
   },
   "insights": {
     "title": "Client Insights",
@@ -620,7 +639,7 @@
     "commonTags": "Most Common Emotional Tags",
     "recurringFeelings": "Recurring feelings logged by this client",
     "recentCheckIns": "Recent Check-ins",
-    "noCheckInData": "No check in data available yet.",
+    "noCheckInData": "No check-ins yet",
     "mood": "Mood",
     "stress": "Stress",
     "generateReport": "Monthly Report",
@@ -670,7 +689,16 @@
       "sleep": "Sleep {{n}}/5",
       "energy": "Energy {{n}}/5",
       "lastN_one": "Last {{count}}",
-      "lastN_other": "Last {{count}}"
+      "lastN_other": "Last {{count}}",
+      "checkInSummary_one": "{{count}} in the last 14 days · last {{ago}}",
+      "checkInSummary_other": "{{count}} in the last 14 days · last {{ago}}",
+      "feelingsTitle": "Feelings they chose",
+      "noOpenFlags": "No open safety flags",
+      "pastFlags": "Past safety flags",
+      "kicker": "Since last session · read only",
+      "checkInsTitle": "Check-ins",
+      "safetyTitle": "Safety flags",
+      "theyWrote": "They wrote, {{date}}"
     },
     "tabs": {
       "notes": "Session Notes",
@@ -724,11 +752,19 @@
     "facts": {
       "noneShort": "None",
       "practicesShort": "Practices",
-      "mood": "Latest mood"
+      "mood": "Latest mood",
+      "lastCheckIn": "Last check-in"
     },
     "sections": {
       "practicesLead": "Practices",
-      "practicesTail": "you sent"
+      "practicesTail": "you sent",
+      "copingPlan": "Coping plan",
+      "copingPlanHint": "For harder moments"
+    },
+    "intake": {
+      "title": "About {{name}}",
+      "none": "No intake form yet",
+      "notAnswered": "Not answered"
     }
   },
   "availability": {

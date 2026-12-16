@@ -3,7 +3,6 @@ import { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { Brain, Lightbulb, TrendingDown, MessageSquare, AlertTriangle, Copy, Save, RefreshCw, Check, Clock } from 'lucide-react';
-import { SessionSnapshotStrip } from './SessionSnapshotStrip';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -149,7 +148,6 @@ export function SessionPrepTab({
   const parsedSections = sessionPrep ? parseSessionPrep(sessionPrep, t) : [];
 
   const selectedClient = activeClients.find(c => (c.client_user_id || c.external_client_id) === selectedClientId);
-  const isExternalClient = selectedClient?.is_external;
   const clientName = selectedClient?.profile.nickname || t('sessionPrep.clientFallback');
 
   const handleCopy = useCallback(async () => {
@@ -197,7 +195,7 @@ export function SessionPrepTab({
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
           <div className="min-w-0">
             <h3 id="ai-brief-title" className="font-display text-[22px] leading-tight text-foreground">{t('sessionPrep.titleBeforeSession', 'Before the session')}</h3>
-            <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-muted-foreground">{t('sessionPrep.descriptionCarried', 'A short read for the minutes before you meet: safety, what to carry over from earlier sessions, how the time since went, the work they did, what they want to bring and where the plan stands.')}</p>
+            <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-muted-foreground">{t('sessionPrep.descriptionShort', 'A short read before you meet.')}</p>
           </div>
           <Button
             onClick={onGenerate}
@@ -230,12 +228,7 @@ export function SessionPrepTab({
             </SelectContent>
           </Select>
         )}
-        {selectedClientId && !isExternalClient && (
-          <div className="mt-6 border-t border-border pt-6">
-            <SessionSnapshotStrip clientId={selectedClientId} />
-          </div>
-        )}
-        <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">{t('sessionPrep.sourceNote', 'Written with AI from what your client shared and what you recorded. It never diagnoses; check it against your own notes.')}</p>
+        {sessionPrep && <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">{t('sessionPrep.sourceNote', 'Written with AI from what your client shared and what you recorded. It never diagnoses; check it against your own notes.')}</p>}
       </div>
         <div className="space-y-4">
           {isLoading && (
