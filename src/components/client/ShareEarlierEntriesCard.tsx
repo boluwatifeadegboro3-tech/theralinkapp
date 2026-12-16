@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { History } from 'lucide-react';
+import { ChevronRight, Eye, Lock, SlidersHorizontal } from 'lucide-react';
+import { format } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { hasEarlierUnsharedEntries } from '@/lib/earlierEntries';
@@ -9,6 +11,19 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
+
+function Item({ icon, title, body, children }: { icon: ReactNode; title: string; body: string; children?: ReactNode }) {
+  return (
+    <li className="flex items-start gap-3.5 py-4 first:pt-0 last:pb-0">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-forest/10 text-forest" aria-hidden="true">{icon}</span>
+      <div className="min-w-0 flex-1">
+        <h3 className="text-[15px] font-semibold text-foreground">{title}</h3>
+        <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">{body}</p>
+        {children}
+      </div>
+    </li>
+  );
+}
 
 /**
  * Sharing with a therapist starts the day you connect. This is the deliberate
@@ -39,27 +54,31 @@ export function ShareEarlierEntriesCard({ therapistName, connectedAt }: { therap
     setStatus(error ? 'error' : 'done');
   };
 
+  const since = connectedAt ? format(new Date(connectedAt), 'd MMM yyyy') : '';
+
   return (
-    <section aria-labelledby="share-earlier-heading" className="rounded-2xl border border-card-border bg-card p-5">
-      <div className="flex items-start gap-3">
-        <History className="mt-0.5 h-5 w-5 shrink-0 text-forest" aria-hidden="true" />
-        <div className="min-w-0 flex-1">
-          <h2 id="share-earlier-heading" className="text-[15px] font-semibold text-foreground">
-            {t('shareEarlier.title', 'What {{name}} can see', { name: therapistName })}
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {hasEarlier
-              ? t('shareEarlier.body', "Check-ins, writing and practices from the day you connected. Anything from before stays private unless you share it. You can share single entries from History, or everything at once here.")
-              : t('shareEarlier.bodyNew', 'Check-ins, writing and practices from the day you connected. You can make any single entry private from History.')}
-          </p>
+    <section aria-label={t('shareEarlier.title', 'What {{name}} can see', { name: therapistName })}>
+      <ul className="divide-y divide-border">
+        <Item
+          icon={<Eye className="h-4 w-4" />}
+          title={t('shareEarlier.sharedTitle', 'Shared with {{name}}', { name: therapistName })}
+          body={since
+            ? t('shareEarlier.sharedBody', 'Your check-ins, writing and practices from the day you connected ({{date}}).', { date: since })
+            : t('shareEarlier.sharedBodyNew', 'Your check-ins, writing and practices from the day you connected.')}
+        />
+        <Item
+          icon={<Lock className="h-4 w-4" />}
+          title={t('shareEarlier.privateTitle', 'Stays private')}
+          body={t('shareEarlier.privateBody', 'Anything from before you connected, and any entry you make private.')}
+        >
           {status === 'done' ? (
-            <p role="status" className="mt-3 text-sm font-medium text-foreground">
+            <p role="status" className="mt-2 text-sm font-medium text-foreground">
               {t('shareEarlier.done', 'Done. {{name}} can now see your earlier entries too.', { name: therapistName })}
             </p>
-          ) : !hasEarlier ? null : (
+          ) : hasEarlier ? (
             <AlertDialog>
               <AlertDialogTrigger asChild>
-                <Button variant="outline" className="mt-3 min-h-11 rounded-full" disabled={status === 'saving'}>
+                <Button variant="outline" size="sm" className="mt-3 min-h-10 rounded-full" disabled={status === 'saving'}>
                   {t('shareEarlier.cta', 'Share my earlier entries')}
                 </Button>
               </AlertDialogTrigger>
@@ -76,14 +95,23 @@ export function ShareEarlierEntriesCard({ therapistName, connectedAt }: { therap
                 </AlertDialogFooter>
               </AlertDialogContent>
             </AlertDialog>
-          )}
+          ) : null}
           {status === 'error' && (
             <p role="alert" className="mt-2 text-sm text-destructive">
               {t('shareEarlier.error', "That didn't work. Nothing was shared. Please try again.")}
             </p>
           )}
-        </div>
-      </div>
+        </Item>
+        <Item
+          icon={<SlidersHorizontal className="h-4 w-4" />}
+          title={t('shareEarlier.controlTitle', 'You decide')}
+          body={t('shareEarlier.controlBody', 'Make any single entry private from History. Disconnecting stops all sharing.')}
+        >
+          <Link to="/history" className="mt-2 inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-forest hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded">
+            {t('shareEarlier.openHistory', 'Open History')} <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </Item>
+      </ul>
     </section>
   );
 }

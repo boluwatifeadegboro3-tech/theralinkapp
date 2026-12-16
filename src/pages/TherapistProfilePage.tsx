@@ -173,7 +173,44 @@ export default function TherapistProfilePage() {
     (async () => {
       setLoading(true);
       const { data } = await supabase.rpc('get_discoverable_therapists');
-      const match = (data as DiscoverableTherapist[] | null)?.find((t) => t.id === id) || null;
+      let match = (data as DiscoverableTherapist[] | null)?.find((t) => t.id === id) || null;
+      // A therapist someone is connected to may not be listed in the public
+      // directory (not taking new clients, or not listed). Their profile
+      // still opens, from the public profile view.
+      if (!match) {
+        const [{ data: row }, { data: display }] = await Promise.all([
+          supabase.from('therapist_profiles_public')
+            .select('id, nickname, therapist_bio, therapist_avatar_url, therapist_specialties, therapist_modalities, public_session_format, therapist_how_i_work, therapist_verified, free_consultation, lgbtq_affirming, therapist_fees_note, therapist_hourly_rate, therapist_currency')
+            .eq('id', id)
+            .maybeSingle(),
+          (supabase.rpc as any)('get_connected_therapist_display', { p_therapist_user_id: id }).maybeSingle(),
+        ]);
+        if (row) {
+          const r = row as Record<string, any>;
+          const d = (display ?? {}) as { display_name?: string | null; avatar_url?: string | null };
+          match = {
+            id,
+            nickname: r.nickname ?? null,
+            public_display_name: d.display_name ?? null,
+            public_bio: r.therapist_bio ?? null,
+            public_region: null,
+            public_modality: r.therapist_modalities?.[0] ?? null,
+            public_languages: null,
+            therapist_avatar_url: d.avatar_url ?? r.therapist_avatar_url ?? null,
+            public_focus_areas: r.therapist_specialties ?? null,
+            therapist_specialties: r.therapist_specialties ?? null,
+            therapist_modalities: r.therapist_modalities ?? null,
+            public_session_format: r.public_session_format ?? null,
+            therapist_how_i_work: r.therapist_how_i_work ?? null,
+            therapist_verified: r.therapist_verified ?? null,
+            free_consultation: r.free_consultation ?? null,
+            lgbtq_affirming: r.lgbtq_affirming ?? null,
+            therapist_fees_note: r.therapist_fees_note ?? null,
+            therapist_hourly_rate: r.therapist_hourly_rate ?? null,
+            therapist_currency: r.therapist_currency ?? null,
+          };
+        }
+      }
       setTherapist(match);
       setLoading(false);
     })();

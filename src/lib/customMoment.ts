@@ -20,6 +20,8 @@ export interface CustomPlan {
   createdAt: number;
 }
 
+import { matchTopic, topicSteps } from './customMomentTopics';
+
 const MIN_STEPS = 3;
 const MAX_STEPS = 6;
 
@@ -53,8 +55,13 @@ export function normalizePlan(raw: unknown, about: string, now = Date.now()): Cu
   return { about, title: text(r.title, 48) || 'Your Moment', steps, createdAt: now };
 }
 
-/** Used when the function cannot be reached: practical problem-solving steps that fit any situation. */
+/**
+ * Used when the function cannot be reached: steps for the situation the words
+ * describe when one is recognised, otherwise practical problem-solving steps.
+ */
 export function fallbackPlan(about: string, t: (key: string, fallback: string) => string, now = Date.now()): CustomPlan {
+  const topic = matchTopic(about);
+  if (topic) return { about, createdAt: now, ...topicSteps(topic, t) };
   return {
     about,
     title: t('makeOwn.fallback.title', 'Your Moment'),
@@ -63,7 +70,7 @@ export function fallbackPlan(about: string, t: (key: string, fallback: string) =
       {
         kind: 'choice',
         label: t('makeOwn.fallback.s1Label', 'What is hardest about it right now?'),
-        body: t('makeOwn.fallback.s1Body', 'Pick any that fit.'),
+        body: t('makeOwn.fallback.s1Body', 'Naming it helps you choose the right next step.'),
         options: [
           t('makeOwn.fallback.s1o1', 'I do not know what to do'),
           t('makeOwn.fallback.s1o2', 'It is out of my control'),

@@ -31,6 +31,7 @@ export type ClientNavGroup = { id: string; labelKey: string; fallback: string; i
  */
 export const MENU_GROUPS: ClientNavGroup[] = [
   { id: 'now', labelKey: 'nav.group.rightNow', fallback: 'For right now', items: [
+    { to: '/check-in', icon: CheckCircle2, labelKey: 'nav.checkIn', fallback: 'Check-in' },
     { to: '/thera', icon: MessageCircle, labelKey: 'nav.talkToThera', fallback: 'Talk it through', tourId: 'nav-thera-menu' },
     { to: '/journal/new', icon: NotebookPen, labelKey: 'nav.writeItOut', fallback: 'Write it out', tourId: 'nav-journal' },
     { to: '/toolkit', icon: Wrench, labelKey: 'nav.exercises', fallback: 'Toolkit', tourId: 'toolkit' },

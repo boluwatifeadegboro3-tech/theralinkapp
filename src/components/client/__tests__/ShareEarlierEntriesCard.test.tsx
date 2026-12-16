@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { axe } from 'jest-axe';
+import { MemoryRouter } from 'react-router-dom';
 
 const rpc = vi.fn();
 const hasEarlier = vi.fn();
@@ -14,7 +15,7 @@ describe('ShareEarlierEntriesCard', () => {
   it('explains sharing starts at connection and shares earlier entries only after confirming', async () => {
     rpc.mockResolvedValue({ data: { check_ins: 3, practices: 1 }, error: null });
     hasEarlier.mockResolvedValue(true);
-    const { baseElement } = render(<ShareEarlierEntriesCard therapistName="Dr Lee" connectedAt="2026-12-01T00:00:00Z" />);
+    const { baseElement } = render(<MemoryRouter><ShareEarlierEntriesCard therapistName="Dr Lee" connectedAt="2026-12-01T00:00:00Z" /></MemoryRouter>);
     expect(screen.getByText(/from the day you connected/i)).toBeInTheDocument();
     fireEvent.click(await screen.findByRole('button', { name: 'Share my earlier entries' }));
     expect(await screen.findByRole('alertdialog')).toBeInTheDocument();
@@ -28,7 +29,7 @@ describe('ShareEarlierEntriesCard', () => {
   it('says nothing was shared when it fails', async () => {
     rpc.mockResolvedValue({ data: null, error: { message: 'no_active_therapist' } });
     hasEarlier.mockResolvedValue(true);
-    render(<ShareEarlierEntriesCard therapistName="Dr Lee" connectedAt="2026-12-01T00:00:00Z" />);
+    render(<MemoryRouter><ShareEarlierEntriesCard therapistName="Dr Lee" connectedAt="2026-12-01T00:00:00Z" /></MemoryRouter>);
     fireEvent.click(await screen.findByRole('button', { name: 'Share my earlier entries' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Share them' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Nothing was shared');
@@ -36,7 +37,7 @@ describe('ShareEarlierEntriesCard', () => {
 
   it('does not offer to share earlier entries to someone with nothing from before', async () => {
     hasEarlier.mockResolvedValue(false);
-    const { baseElement } = render(<ShareEarlierEntriesCard therapistName="Dr Lee" connectedAt="2026-12-01T00:00:00Z" />);
+    const { baseElement } = render(<MemoryRouter><ShareEarlierEntriesCard therapistName="Dr Lee" connectedAt="2026-12-01T00:00:00Z" /></MemoryRouter>);
     expect(await screen.findByText(/from the day you connected/i)).toBeInTheDocument();
     await Promise.resolve();
     expect(screen.queryByRole('button', { name: 'Share my earlier entries' })).not.toBeInTheDocument();
