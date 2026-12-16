@@ -32,3 +32,22 @@ describe('Make your own Moment plans', () => {
     expect(JSON.stringify(plan)).not.toMatch(/breath/i);
   });
 });
+
+describe('fallback steps fit what was written', () => {
+  it('uses situation steps for a recognised situation', () => {
+    expect(fallbackPlan('My landlord gave me two weeks notice to leave', t).title).toBe('Housing problem');
+    expect(fallbackPlan('My girlfriend broke up with me last night', t).title).toBe('After a breakup');
+    expect(fallbackPlan('My best friend died last week', t).title).toBe('Grief');
+    expect(fallbackPlan('I have three exams next week and cannot start', t).title).toBe('Study pressure');
+  });
+
+  it('keeps the general steps when nothing is recognised', () => {
+    expect(fallbackPlan('Everything feels a bit much', t).title).toBe('Your Moment');
+  });
+
+  it('never answers with breathing', () => {
+    for (const about of ['money', 'my boss', 'exam', 'breakup', 'my mum', 'friend', 'partner', 'landlord', 'doctor', 'died', 'lonely', 'decide']) {
+      expect(JSON.stringify(fallbackPlan(about, t))).not.toMatch(/breath/i);
+    }
+  });
+});

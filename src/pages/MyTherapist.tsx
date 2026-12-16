@@ -831,7 +831,6 @@ export default function MyTherapist() {
               </>
             )}
             </div>
-        <SessionAgenda key={connection.connectionId} connectionId={connection.connectionId} otherName={connection.therapistName} />
             <section ref={bookRef} aria-label={tT('availability.title')} className="scroll-mt-24 space-y-3">
             {rescheduleOriginalSession && (
               <Card className="border-primary/30 bg-primary/5">
@@ -961,10 +960,9 @@ export default function MyTherapist() {
                     )}
                   </section>
 
-                  <WeekSnapshotCard
-                    connectionId={connection.connectionId}
-                    onOpenTopics={() => { setActiveTab('sessions'); requestAnimationFrame(() => document.getElementById('session-agenda')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); }}
-                  />
+                  <SessionAgenda key={connection.connectionId} connectionId={connection.connectionId} otherName={connection.therapistName} />
+
+                  <WeekSnapshotCard connectionId={connection.connectionId} />
 
                   {done.length > 0 && (
                     <section aria-labelledby="between-done">

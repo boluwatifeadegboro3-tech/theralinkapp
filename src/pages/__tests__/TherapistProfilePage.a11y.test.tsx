@@ -3,6 +3,7 @@ import { axe } from "jest-axe";
 import { render, screen, waitFor } from "@/test/test-utils";
 
 const mockUser = vi.hoisted(() => ({ id: "client-1" }));
+const listing = vi.hoisted(() => ({ listed: true }));
 vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser, loading: false }) }));
 vi.mock("react-router-dom", async () => {
   const actual = await vi.importActual<typeof import("react-router-dom")>("react-router-dom");
@@ -34,14 +35,20 @@ const therapist = {
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     rpc: (fn: string) => {
-      if (fn === "get_discoverable_therapists") return Promise.resolve({ data: [therapist], error: null });
+      if (fn === "get_discoverable_therapists") return Promise.resolve({ data: listing.listed ? [therapist] : [], error: null });
+      if (fn === "get_connected_therapist_display") return { maybeSingle: () => Promise.resolve({ data: { display_name: "Amara Okafor", avatar_url: null }, error: null }) };
       return Promise.resolve({ data: null, error: null });
     },
-    from: () => {
+    from: (table: string) => {
       const chain: any = {
         select: () => chain,
         eq: () => chain,
-        maybeSingle: () => Promise.resolve({ data: null, error: null }),
+        maybeSingle: () => Promise.resolve({
+          data: table === "therapist_profiles_public" && !listing.listed
+            ? { id: "t1", nickname: "Amara", therapist_bio: "I work with grief and change.", therapist_specialties: ["Grief"], therapist_modalities: ["Person-centred"] }
+            : null,
+          error: null,
+        }),
         insert: () => Promise.resolve({ data: null, error: null }),
       };
       return chain;
@@ -65,5 +72,13 @@ describe("TherapistProfilePage accessibility", () => {
 
     const results = await axe(mainOf(container));
     expect(results).toHaveNoViolations();
+  });
+
+  it("still opens the profile of a connected therapist who is not in the directory", async () => {
+    listing.listed = false;
+    render(<TherapistProfilePage />, { initialEntries: ["/therapists/t1"] });
+    expect((await screen.findAllByText("Amara Okafor")).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/therapist not found/i)).not.toBeInTheDocument();
+    listing.listed = true;
   });
 });

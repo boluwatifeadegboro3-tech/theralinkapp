@@ -1,5 +1,4 @@
 import type React from "react";
-import { DailyCheckInPrompt } from '@/components/dashboard/DailyCheckInPrompt';
 import { BrandLoader } from '@/components/BrandLoader';
 import { orderForNow, slotsForHour } from '@/lib/timeOfDayFit';
 import { invokeFn } from "@/lib/invokeFn";
@@ -590,7 +589,6 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           </button>
         </div>
       </div>
-      <DailyCheckInPrompt />
       {safetyMode && (
         <p className="mb-3 text-sm leading-snug text-muted-foreground">
           {t('todaysFocus.path.safetyMessage')}

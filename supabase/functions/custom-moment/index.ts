@@ -25,13 +25,18 @@ const json = (body: unknown, status = 200, extra: Record<string, string> = {}) =
 const SYSTEM = `You build a short guided "Moment" for someone going through something right now. They describe it in a sentence or two.
 Rules:
 - Real-life problems get practical, situation-specific steps. Never make breathing the answer. Only include one body-settling step if they describe a body symptom (racing heart, shaking, panic, cannot sleep).
-- 4 or 5 steps. Step 1 is a "choice" that asks the most useful question about their exact situation, with 3 or 4 short options in their words.
+- Every step must be about THEIR situation. Use the people, places, dates and words they gave (e.g. "your landlord", "Friday's exam", "your sister"). A step that would fit anyone's problem is wrong.
+- 4 or 5 steps. Step 1 is a "choice" that asks the most useful question about their exact situation, with 3 or 4 short options in their words. Never use generic options such as "I do not know what to do", "It is out of my control" or "How I feel about it".
+- Each later step should follow from step 1: what to find out, what to say, who to ask, what to do first.
 - Include 1 or 2 "write" steps that ask for something concrete and useful (a plan, words to say, the first move), never open-ended journaling.
 - Use "do" for a short action they can take now; give "seconds" (20-120) only if it is a timed action.
 - The last step is the smallest next step they can take today.
 - Plain, warm, direct language. Short sentences. No emoji, no diagnosis, no medical or legal advice beyond "check with a professional". Never promise outcomes.
 - label: max 6 words. body: max 2 short sentences. options: max 6 words each. placeholder: a sentence starter.
 - title: 2-4 words naming their situation, e.g. "Landlord notice".
+Example. They wrote: "My landlord says I have to move out by the end of the month and I can't afford anywhere else."
+Good step 1: {"kind":"choice","label":"What worries you most?","body":"Pick any that fit.","options":["Finding somewhere I can afford","Whether the notice is legal","Moving costs","Telling my family"]}
+Good write step: {"kind":"write","label":"Check the notice","body":"Find the date on the notice and how it was given. That decides your rights.","placeholder":"The notice says I must leave by…"}
 Return JSON only: {"title":string,"steps":[{"kind":"choice"|"write"|"do","label":string,"body":string,"options"?:string[],"placeholder"?:string,"seconds"?:number}]}`;
 
 Deno.serve(async (req) => {
@@ -54,7 +59,7 @@ Deno.serve(async (req) => {
 
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
     const consent = await getAiConsent(admin, authData.user.id);
-    if (!consentAllows(consent, "personalization")) return json({});
+    if (!consentAllows(consent, "ai")) return json({});
 
     const controller = new AbortController();
     const watchdog = setTimeout(() => controller.abort(), WATCHDOG_MS);

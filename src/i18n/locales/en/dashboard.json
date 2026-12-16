@@ -3684,7 +3684,15 @@
     "confirmBody": "{{name}} will be able to see all your earlier check-ins, writing and practices. You can still make a single entry private again from History, and disconnecting stops all sharing.",
     "cancel": "Keep them private",
     "confirm": "Share them",
-    "error": "That didn't work. Nothing was shared. Please try again."
+    "error": "That didn't work. Nothing was shared. Please try again.",
+    "sharedTitle": "Shared with {{name}}",
+    "sharedBody": "Your check-ins, writing and practices from the day you connected ({{date}}).",
+    "sharedBodyNew": "Your check-ins, writing and practices from the day you connected.",
+    "privateTitle": "Stays private",
+    "privateBody": "Anything from before you connected, and any entry you make private.",
+    "controlTitle": "You decide",
+    "controlBody": "Make any single entry private from History. Disconnecting stops all sharing.",
+    "openHistory": "Open History"
   },
   "momentsAll": {
     "back": "Home",

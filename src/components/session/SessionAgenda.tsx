@@ -34,16 +34,22 @@ export function SessionAgenda({ connectionId, viewer = 'client', otherName }: { 
   const toggle = async (topicId: string, discussed: boolean) => { const result = await supabase.from('session_agenda_items').update({ discussed }).eq('id', topicId).eq('therapist_client_id', connectionId); notify(!!result.error); };
   const remove = async (topicId: string) => { if (!user) return; const result = await supabase.from('session_agenda_items').delete().eq('id', topicId).eq('author_user_id', user.id); notify(!!result.error); };
   const shown = (data ?? []).filter(t => t.discussed === history);
-  return <section id="session-agenda" className="scroll-mt-4 space-y-2" aria-labelledby={`${id}-title`}>
+
+  const all = data ?? [];
+  const counts = { upcoming: all.filter(t => !t.discussed).length, discussed: all.filter(t => t.discussed).length };
+  const seg = (active: boolean) => `flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${active ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`;
+  const count = (n: number, active: boolean) => <span className={`min-w-5 rounded-full px-1.5 text-[11px] leading-5 ${active ? 'bg-forest text-forest-foreground' : 'bg-background text-muted-foreground'}`}>{n}</span>;
+  return <section id="session-agenda" className="scroll-mt-4 space-y-3" aria-labelledby={`${id}-title`}>
     <header className="flex items-center justify-between gap-3 px-1">
       {forTherapist
         ? <h2 id={`${id}-title`} className="font-display text-[23px] leading-tight text-foreground">Topics to <span className="italic font-light text-sage">talk about</span></h2>
-        : <h2 id={`${id}-title`} className="font-sans text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">Topics for next session</h2>}
-      <div className="flex items-center gap-1">
-        <button type="button" aria-pressed={history} onClick={() => setHistory(!history)} className="rounded-full px-2.5 py-1 text-xs font-semibold text-forest hover:bg-forest/10">{history ? 'Upcoming' : 'Discussed'}</button>
-        <Button size="icon" variant="ghost" className="h-8 w-8" aria-label="Refresh session agenda" onClick={() => void refetch()}><RefreshCw className="h-3.5 w-3.5" /></Button>
-      </div>
+        : <h2 id={`${id}-title`} className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">Topics for next session</h2>}
+      {forTherapist && <Button size="icon" variant="ghost" className="h-8 w-8" aria-label="Refresh session agenda" onClick={() => void refetch()}><RefreshCw className="h-3.5 w-3.5" /></Button>}
     </header>
+    <div role="group" aria-label="Show topics" className="flex gap-1 rounded-full bg-muted p-1">
+      <button type="button" aria-pressed={!history} onClick={() => setHistory(false)} className={seg(!history)}>Upcoming {count(counts.upcoming, !history)}</button>
+      <button type="button" aria-pressed={history} onClick={() => setHistory(true)} className={seg(history)}>Discussed {count(counts.discussed, history)}</button>
+    </div>
     <div className="overflow-hidden rounded-2xl border border-border bg-card">
       {isLoading ? <div className="flex justify-center p-5"><BrandLoader /></div> : error ? <p role="alert" className="p-4 text-sm">The agenda could not be loaded. Please refresh.</p> : <>
         {shown.length > 0 ? <ul className="divide-y divide-border">{shown.map(topic => <li key={topic.id} className="flex items-center gap-3 px-4 py-3">

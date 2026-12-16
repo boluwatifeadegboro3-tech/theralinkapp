@@ -32,12 +32,12 @@ describe('Make your own Moment', () => {
     expect(screen.getByText('Your first call')).toBeInTheDocument();
   });
 
-  it('uses practical fallback steps when the function cannot help', async () => {
+  it('uses steps for their situation when the function cannot help', async () => {
     invoke.mockRejectedValue(new Error('offline'));
     render(<CustomMoment />);
     fireEvent.change(screen.getByLabelText(/what's going on/i), { target: { value: 'Too much at work' } });
     fireEvent.click(screen.getByRole('button', { name: /make my steps/i }));
-    expect(await screen.findByText('The part you can act on')).toBeInTheDocument();
+    expect(await screen.findByText('What is happening at work?')).toBeInTheDocument();
   });
 
   it('points to human help instead of steps when someone may not be safe', async () => {
