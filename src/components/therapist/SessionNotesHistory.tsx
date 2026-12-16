@@ -158,8 +158,8 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
       <section aria-labelledby="past-notes-title" className="space-y-2.5">
         {header}
         {notes.map((note, index) => {
-          // The newest note starts open; the rest stay folded.
-          const isExpanded = expandedNotes.has(note.id) !== (index === 0);
+          // Every past note starts folded; tap one to read it.
+          const isExpanded = expandedNotes.has(note.id);
           const sections = parseNoteSections(note.note_content);
           const date = new Date(note.session_date);
           return (

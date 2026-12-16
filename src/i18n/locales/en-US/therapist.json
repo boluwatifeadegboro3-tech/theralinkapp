@@ -696,7 +696,8 @@
       "kicker": "Since last session · read only",
       "checkInsTitle": "Check-ins",
       "safetyTitle": "Safety flags",
-      "theyWrote": "They wrote, {{date}}"
+      "theyWrote": "They wrote, {{date}}",
+      "aboutTitle": "About {{name}}"
     },
     "tabs": {
       "notes": "Session Notes",
