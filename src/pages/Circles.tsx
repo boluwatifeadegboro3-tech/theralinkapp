@@ -2,9 +2,6 @@ import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -19,12 +16,11 @@ import { PAGE_META } from '@/config/pageMeta';
 import {
   CommunityRulesCard,
   WaitlistInviteBanner,
-  CircleCard,
-  TopicAgendaAccordion,
   MyCirclesSection,
-  DAY_NAMES,
   TOPIC_LABELS,
 } from '@/components/circles';
+import { CircleTopicCard } from '@/components/circles/CircleTopicCard';
+import { ChevronDown } from 'lucide-react';
 import type { AgendaTemplate, Circle, CircleMember, WaitlistInvite, GroupedCircles } from '@/components/circles';
 import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
@@ -57,6 +53,7 @@ export default function Circles() {
   const [reportingCircle, setReportingCircle] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
+  const [topicFilter, setTopicFilter] = useState('all');
 
   const { user, profile, userRole, loading: authLoading } = useAuth();
   const { loading: subscriptionLoading } = useSubscription();
@@ -447,6 +444,13 @@ export default function Circles() {
 
   const groupedCircles = groupCirclesByTopic();
   const showMyCircles = memberships.some((m) => m.status === 'active');
+  const userZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const zones = Array.from(new Set(circles.map((c) => c.timezone).filter(Boolean)));
+  const zoneNote = zones.length === 1
+    ? zones[0] === userZone
+      ? t('circlesPage.zoneYours', 'Times are in your time zone.')
+      : t('circlesPage.zoneOther', 'Times are {{zone}} time.', { zone: (zones[0].split('/').pop() ?? zones[0]).replace(/_/g, ' ') })
+    : null;
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -459,36 +463,38 @@ export default function Circles() {
             kicker={t('circlesPage.title')}
             title={<>{t('circlesPage.heroA', "You're")} <em className="font-light">{t('circlesPage.heroB', 'not the only one.')}</em></>}
             subtitle={t('circlesPage.heroSub', 'Small groups, led by a trained moderator.')}
-          >
-            <Button
-              className="h-12 w-full rounded-full bg-background text-[15px] font-semibold text-forest hover:bg-background/90 sm:w-auto sm:px-8"
-              onClick={() => document.getElementById('circle-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-            >
-              {t('circlesPage.findCircle', 'Find a circle')}
-            </Button>
-          </PhotoHeader>
+          />
 
           <div className="mt-8">
+            <h2 className={sectionLabel}>{t('circlesPage.yourCircle', 'Your circle')}</h2>
             {showMyCircles ? (
               <MyCirclesSection
                 memberships={memberships}
                 circles={circles}
                 meetingLinks={meetingLinks}
+                memberCounts={memberCounts}
                 loading={loading}
                 onLeave={handleLeaveCircle}
+                report={{
+                  openFor: reportDialogOpen ? reportingCircle : null,
+                  onOpenChange: (circleId, open) => { setReportDialogOpen(open); if (open) setReportingCircle(circleId); },
+                  reportType,
+                  reportNotes,
+                  loading,
+                  onTypeChange: setReportType,
+                  onNotesChange: setReportNotes,
+                  onSubmit: handleReport,
+                }}
               />
             ) : (
-              <>
-                <h2 className={sectionLabel}>{t('circlesPage.yourCircles', 'Your circles')}</h2>
-                <p className="mb-2 rounded-[20px] border border-border/70 bg-card p-4 text-center text-[14px] text-muted-foreground">
-                  {t('circlesPage.noneJoined', "You haven't joined a circle yet.")}
-                </p>
-              </>
+              <p className="rounded-[20px] border border-border/70 bg-card p-4 text-center text-[14px] text-muted-foreground">
+                {t('circlesPage.noneJoined', "You haven't joined a circle yet.")}
+              </p>
             )}
           </div>
 
           {hasRiskFlag && (
-            <div className="mb-6 p-4 bg-destructive/10 border border-destructive/30 rounded-lg">
+            <div className="mt-6 rounded-[20px] border border-destructive/30 bg-destructive/10 p-4">
               <p className="text-sm text-destructive">
                 <Trans
                   t={t}
@@ -500,110 +506,81 @@ export default function Circles() {
           )}
 
           {pendingInvite && (
-            <WaitlistInviteBanner
-              invite={pendingInvite}
-              circles={circles}
-              loading={loading}
-              onAccept={handleAcceptInvite}
-              onDecline={handleDeclineInvite}
-            />
+            <div className="mt-6">
+              <WaitlistInviteBanner
+                invite={pendingInvite}
+                circles={circles}
+                loading={loading}
+                onAccept={handleAcceptInvite}
+                onDecline={handleDeclineInvite}
+              />
+            </div>
           )}
 
-          {/* Circles Grouped by Topic */}
-          <h2 className={sectionLabel + ' mt-8'}>{t('circlesPage.openToJoin', 'Open to join')}</h2>
-          <div id="circle-list" className="scroll-mt-24 space-y-8">
+          <h2 id="circle-list" className={sectionLabel + ' mt-8 scroll-mt-24'}>{t('circlesPage.findACircle', 'Find a circle')}</h2>
+          {groupedCircles.length > 1 && (
+            <div role="group" aria-label={t('circlesPage.topicFilter', 'Topics')} className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 [scrollbar-width:none]">
+              {[{ topic: 'all', topicLabel: t('circlesPage.allTopics', 'All') }, ...groupedCircles].map((g) => (
+                <button
+                  key={g.topic}
+                  type="button"
+                  aria-pressed={topicFilter === g.topic}
+                  onClick={() => setTopicFilter(g.topic)}
+                  className={`min-h-10 shrink-0 whitespace-nowrap rounded-full border px-4 text-[13.5px] font-semibold ${topicFilter === g.topic ? 'border-forest bg-forest text-forest-foreground' : 'border-border bg-card text-foreground/80 hover:bg-muted/40'}`}
+                >
+                  {g.topicLabel}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="space-y-4">
             {!loading && circles.length === 0 && (
-              <Card className="border-muted bg-muted/30">
-                <CardContent className="py-6 text-center space-y-3">
-                  <p className="text-sm text-muted-foreground">
-                    {loadError ? t('circlesPage.couldNotLoadCircles') : t('circlesPage.noCirclesAvailable')}
-                  </p>
-                  {loadError && (
-                    <button
-                      type="button"
-                      onClick={() => fetchData()}
-                      className="text-sm font-medium text-primary hover:underline"
-                    >
-                      {t('circlesPage.tryAgain')}
-                    </button>
-                  )}
-                </CardContent>
-              </Card>
+              <div className="rounded-[20px] border border-border/70 bg-card p-5 text-center">
+                <p className="text-sm text-muted-foreground">
+                  {loadError ? t('circlesPage.couldNotLoadCircles') : t('circlesPage.noCirclesAvailable')}
+                </p>
+                {loadError && (
+                  <button type="button" onClick={() => fetchData()} className="mt-2 min-h-10 text-sm font-semibold text-forest hover:underline">
+                    {t('circlesPage.tryAgain')}
+                  </button>
+                )}
+              </div>
             )}
-            {groupedCircles.map((group) => {
-
-              const allFull = isTopicFullyBooked(group);
-              
-              return (
-                <div key={group.topic} className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <h2 className="font-display text-xl text-foreground">{group.topicLabel}</h2>
-                    {allFull && (
-                      <Badge variant="secondary" className="text-xs">{t('circlesPage.allSessionsFull')}</Badge>
-                    )}
-                  </div>
-
-                  {allFull && (
-                    <Card className="border-muted bg-muted/30">
-                      <CardContent className="py-4">
-                        <p className="text-sm text-muted-foreground">
-                          {t('circlesPage.allCirclesFullNotice')}
-                        </p>
-                      </CardContent>
-                    </Card>
-                  )}
-
-                  {group.agenda && (
-                    <TopicAgendaAccordion agenda={group.agenda} />
-                  )}
-
-                  <div className="grid gap-3">
-                    {group.circles.map((circle) => (
-                      <CircleCard
-                        key={circle.id}
-                        circle={circle}
-                        memberStatus={getMembershipStatus(circle.id)}
-                        memberCount={memberCounts[circle.id] || 0}
-                        meetingLink={meetingLinks[circle.id] || null}
-                        hasRiskFlag={hasRiskFlag}
-                        isTopicFull={allFull}
-                        loading={loading}
-                        reportDialogOpen={reportDialogOpen}
-                        reportingCircle={reportingCircle}
-                        reportType={reportType}
-                        reportNotes={reportNotes}
-                        onJoin={() => handleJoinCircle(circle.id)}
-                        onLeave={() => handleLeaveCircle(circle.id)}
-                        onReportDialogChange={(open) => {
-                          setReportDialogOpen(open);
-                          if (open) setReportingCircle(circle.id);
-                        }}
-                        onReportTypeChange={setReportType}
-                        onReportNotesChange={setReportNotes}
-                        onSubmitReport={handleReport}
-                      />
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <h2 className={sectionLabel + ' mt-10'}>{t('circlesPage.howItWorks', 'How it works')}</h2>
-          <ol className="divide-y divide-border/60 rounded-[20px] border border-border/70 bg-card px-4">
-            {HOW_STEPS.map(([title, body], i) => (
-              <li key={title} className="flex gap-3 py-3.5">
-                <span aria-hidden="true" className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-forest text-[13px] font-bold text-forest-foreground">{i + 1}</span>
-                <span>
-                  <span className="block text-[15px] font-semibold text-foreground">{t(`circlesPage.how.${i}.title`, title)}</span>
-                  <span className="block text-[13px] text-muted-foreground">{t(`circlesPage.how.${i}.body`, body)}</span>
-                </span>
-              </li>
+            {groupedCircles.filter((g) => topicFilter === 'all' || g.topic === topicFilter).map((group) => (
+              <CircleTopicCard
+                key={group.topic}
+                group={group}
+                memberCounts={memberCounts}
+                statusFor={getMembershipStatus}
+                hasRiskFlag={hasRiskFlag}
+                loading={loading}
+                showZone={zones.length > 1}
+                onJoin={handleJoinCircle}
+              />
             ))}
-          </ol>
+          </div>
+          {zoneNote && <p className="mt-3 text-center text-[12.5px] text-muted-foreground">{zoneNote}</p>}
 
-          <h2 className={sectionLabel + ' mt-10'}>{t('circlesPage.keepingSafe', 'Keeping it safe')}</h2>
-          <CommunityRulesCard />
+          <div className="mt-8 space-y-2.5">
+            <details className="group rounded-[20px] border border-border/70 bg-card">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 text-[15px] font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+                {t('circlesPage.howItWorks', 'How circles work')}
+                <ChevronDown className="h-5 w-5 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <ol className="divide-y divide-border/60 px-4 pb-2">
+                {HOW_STEPS.map(([title, body], i) => (
+                  <li key={title} className="flex gap-3 py-3">
+                    <span aria-hidden="true" className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-forest text-[13px] font-bold text-forest-foreground">{i + 1}</span>
+                    <span>
+                      <span className="block text-[15px] font-semibold text-foreground">{t(`circlesPage.how.${i}.title`, title)}</span>
+                      <span className="block text-[13px] text-muted-foreground">{t(`circlesPage.how.${i}.body`, body)}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </details>
+            <CommunityRulesCard />
+          </div>
         </div>
       </main>
       </DesktopShell>

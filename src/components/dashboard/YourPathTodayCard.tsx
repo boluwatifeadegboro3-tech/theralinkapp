@@ -720,6 +720,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           .map((r, i) => ({ r, i }))
           .sort((x, y) => rank(x.r) - rank(y.r) || x.i - y.i)
           .map(({ r }) => r);
+        // Steps are numbered in the order they appear; the link names the next one after them.
+        const stepNo = (r: (typeof rows)[number]) => rows.indexOf(r) + 1;
+        const firstHidden = rows.length < allActions.length ? rows.length : -1;
         return (
           <>
             {(rows.length > 0 || startHere) && (
@@ -783,7 +786,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                           className={`flex items-start gap-3 border-t border-border/60 px-4 py-3.5 sm:px-5 ${isNext ? 'bg-sage-pale/60' : ''}`}
                         >
                           {done ? (
-                            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-forest text-forest-foreground" aria-hidden="true">
+                            <span className="mt-0.5 flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full bg-forest text-forest-foreground" aria-hidden="true">
                               <Check className="h-3.5 w-3.5" strokeWidth={2.6} />
                             </span>
                           ) : (
@@ -791,8 +794,10 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                               type="button"
                               onClick={() => handleComplete(r)}
                               aria-label={t('todaysFocus.path.markDoneAria', 'Mark done: {{title}}', { title: r.title })}
-                              className="mt-0.5 h-6 w-6 shrink-0 rounded-full border-[1.6px] border-sage/50 bg-card transition-colors hover:border-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                            />
+                              className="mt-0.5 flex h-[26px] w-[26px] items-center justify-center text-[13px] font-semibold text-forest shrink-0 rounded-full border-[1.6px] border-forest/70 bg-card transition-colors hover:border-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            >
+                              <span aria-hidden="true">{stepNo(r)}</span>
+                            </button>
                           )}
                           <div className="min-w-0 flex-1">
                             {isNext && (
@@ -872,7 +877,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                     onClick={() => navigate('/focus/steps')}
                     className="flex min-h-12 w-full items-center justify-center gap-1.5 border-t border-border/60 text-[13.5px] font-semibold text-forest transition-colors hover:bg-muted/60"
                   >
-                    {t('todaysFocus.path.seeAllStepsLong', 'See all {{count}} steps', { count: allActions.length })}
+                    {firstHidden >= 0
+                      ? t('todaysFocus.path.stepAndRest', 'Step {{n}} and the rest', { n: firstHidden + 1 })
+                      : t('todaysFocus.path.seeAllStepsLong', 'See all {{count}} steps', { count: allActions.length })}
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                 )}

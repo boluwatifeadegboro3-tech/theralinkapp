@@ -1,11 +1,11 @@
 import { memo } from 'react';
-import { ExternalLink, LogOut, Calendar, Clock } from 'lucide-react';
+import { CalendarDays, LogOut, Video } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { TFunction } from 'i18next';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { format } from '@/lib/dateFormat';
 import type { Circle, CircleMember } from './types';
+import { TOPIC_LABELS } from './types';
+import { formatCircleTime, nextCircleDate } from './circleTime';
+import { CircleReportDialog, type CircleReportProps } from './CircleReportDialog';
 
 const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const DAY_KEYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
@@ -14,137 +14,90 @@ interface MyCirclesSectionProps {
   memberships: CircleMember[];
   circles: Circle[];
   meetingLinks: Record<string, string | null>;
+  memberCounts?: Record<string, number>;
   loading: boolean;
   onLeave: (circleId: string) => void;
+  /** Report a problem in the member's own circle; the dialog opens for one circle at a time. */
+  report?: Omit<CircleReportProps, 'open' | 'onOpenChange'> & { openFor: string | null; onOpenChange: (circleId: string, open: boolean) => void };
 }
 
-function translatedDayPlural(t: TFunction, dayOfWeek: number): string {
-  const day = t(`days.${DAY_KEYS[dayOfWeek]}`, DAY_NAMES[dayOfWeek]);
-  return t('myCirclesSection.dayPlural', '{{day}}s', { day });
-}
-
-function formatSchedule(circle: Circle, t: TFunction, userTimezone?: string): string {
-  if (circle.schedule_text) return circle.schedule_text;
-  const parts: string[] = [];
-  if (circle.day_of_week !== null && circle.day_of_week !== undefined) {
-    parts.push(translatedDayPlural(t, circle.day_of_week));
-  }
-  if (circle.start_time) {
-    try {
-      const [h, m] = circle.start_time.split(':');
-      const d = new Date();
-      d.setHours(parseInt(h, 10), parseInt(m, 10), 0, 0);
-      parts.push(
-        d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) +
-          (circle.timezone ? ` ${circle.timezone}` : '')
-      );
-    } catch {
-      parts.push(circle.start_time);
-    }
-  }
-  return parts.join(' · ') || t('myCirclesSection.scheduleTBC', 'Schedule TBC');
-}
-
+/** "Your circle": the one green card with the next session and how to join it. */
 export const MyCirclesSection = memo(function MyCirclesSection({
   memberships,
   circles,
   meetingLinks,
+  memberCounts = {},
   loading,
   onLeave,
+  report,
 }: MyCirclesSectionProps) {
   const { t } = useTranslation('circles');
-  const activeMembers = memberships.filter(m => m.status === 'active');
+  const activeMembers = memberships.filter((m) => m.status === 'active');
   if (activeMembers.length === 0) return null;
 
   return (
-    <div className="mb-6">
-      <div className="flex items-center gap-2 mb-3">
-        <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-        <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide">{t('myCirclesSection.heading', 'My Circle')}</h2>
-      </div>
+    <div className="space-y-3">
+      {activeMembers.map((membership) => {
+        const circle = circles.find((c) => c.id === membership.circle_id);
+        if (!circle) return null;
+        const meetingLink = meetingLinks[circle.id] ?? null;
+        const topic = t(`topics.${circle.topic}`, TOPIC_LABELS[circle.topic] ?? circle.title);
+        const day = circle.day_of_week !== null && circle.day_of_week !== undefined
+          ? t('myCirclesSection.dayPlural', '{{day}}s', { day: t(`days.${DAY_KEYS[circle.day_of_week]}`, DAY_NAMES[circle.day_of_week]) })
+          : null;
+        const time = formatCircleTime(circle.start_time);
+        const people = memberCounts[circle.id];
+        const next = nextCircleDate(circle);
+        const meta = [time, typeof people === 'number' && people > 0 ? t('myCirclesSection.people', { count: people, defaultValue: '{{count}} people' }) : null].filter(Boolean).join(' · ');
 
-      <div className="space-y-3">
-        {activeMembers.map(membership => {
-          const circle = circles.find(c => c.id === membership.circle_id);
-          if (!circle) return null;
-          const meetingLink = meetingLinks[circle.id] ?? null;
-          const schedule = formatSchedule(circle, t);
-          const displayName = `${circle.title}${circle.circle_label ? ` ${circle.circle_label}` : ''}`;
-
-          return (
-            <Card
-              key={membership.id}
-              className="border-primary/30 bg-primary/5 shadow-sm"
-            >
-              <CardContent className="p-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap mb-1">
-                      <h3 className="font-semibold text-foreground text-sm truncate">{displayName}</h3>
-                      <Badge variant="secondary" className="text-xs bg-green-500/15 text-green-700 dark:text-green-400 border-green-500/20">
-                        {t('myCirclesSection.activeMember', 'Active Member')}
-                      </Badge>
-                    </div>
-                    <div className="flex items-center gap-3 text-xs text-muted-foreground flex-wrap">
-                      {circle.day_of_week !== null && circle.day_of_week !== undefined && (
-                        <span className="flex items-center gap-1">
-                          <Calendar className="w-3 h-3" />
-                          {translatedDayPlural(t, circle.day_of_week)}
-                        </span>
-                      )}
-                      {circle.start_time && (
-                        <span className="flex items-center gap-1">
-                          <Clock className="w-3 h-3" />
-                          {schedule}
-                        </span>
-                      )}
-                      {!circle.start_time && !circle.day_of_week && schedule && (
-                        <span className="flex items-center gap-1">
-                          <Calendar className="w-3 h-3" />
-                          {schedule}
-                        </span>
-                      )}
-                    </div>
-                    {circle.description && (
-                      <p className="text-xs text-muted-foreground mt-1 line-clamp-1">{circle.description}</p>
-                    )}
-                  </div>
-
-                  <div className="flex items-center gap-2 shrink-0">
-                    {meetingLink ? (
-                      <Button
-                        size="sm"
-                        variant="default"
-                        className="h-8 text-xs gap-1"
-                        asChild
-                      >
-                        <a href={meetingLink} target="_blank" rel="noopener noreferrer">
-                          <ExternalLink className="w-3 h-3" />
-                          {t('myCirclesSection.joinSession', 'Join Session')}
-                        </a>
-                      </Button>
-                    ) : (
-                      <Button size="sm" variant="outline" className="h-8 text-xs" disabled>
-                        {t('myCirclesSection.noLinkYet', 'No link yet')}
-                      </Button>
-                    )}
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="h-8 text-xs text-muted-foreground hover:text-destructive gap-1"
-                      disabled={loading}
-                      onClick={() => onLeave(circle.id)}
-                    >
-                      <LogOut className="w-3 h-3" />
-                      {t('myCirclesSection.leave', 'Leave')}
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          );
-        })}
-      </div>
+        return (
+          <section key={membership.id} aria-label={t('myCirclesSection.heading', 'Your circle')} className="rounded-[22px] bg-forest p-5 text-forest-foreground">
+            <h3 className="font-display text-[22px] leading-tight">{[topic, day].filter(Boolean).join(' · ')}</h3>
+            {(meta || circle.schedule_text) && <p className="mt-1 text-[14px] opacity-85">{meta || circle.schedule_text}</p>}
+            {next && (
+              <p className="mt-4 flex items-center gap-2.5 rounded-2xl bg-forest-foreground/10 px-3.5 py-3 text-[14px]">
+                <CalendarDays className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                {t('myCirclesSection.nextSession', 'Next session: {{when}}', { when: `${format(next, 'EEEE d MMM')}${time ? `, ${time}` : ''}` })}
+              </p>
+            )}
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+              {meetingLink ? (
+                <a
+                  href={meetingLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-background px-5 text-[14.5px] font-semibold text-forest hover:bg-background/90"
+                >
+                  <Video className="h-[18px] w-[18px]" aria-hidden="true" />
+                  {t('myCirclesSection.joinSession', 'Join session')}
+                </a>
+              ) : (
+                <span className="inline-flex h-11 items-center rounded-full border border-forest-foreground/40 px-5 text-[14px] font-semibold opacity-85">
+                  {t('myCirclesSection.noLinkYet', 'Link not ready yet')}
+                </span>
+              )}
+              <button
+                type="button"
+                disabled={loading}
+                onClick={() => onLeave(circle.id)}
+                className="ml-auto inline-flex min-h-11 items-center gap-1.5 text-[13.5px] font-semibold opacity-85 hover:opacity-100 disabled:opacity-50"
+              >
+                <LogOut className="h-4 w-4" aria-hidden="true" />
+                {t('myCirclesSection.leave', 'Leave')}
+              </button>
+            </div>
+            {report && (
+              <CircleReportDialog
+                circleId={circle.id}
+                {...report}
+                open={report.openFor === circle.id}
+                onOpenChange={(open) => report.onOpenChange(circle.id, open)}
+                triggerClassName="mt-1 inline-flex min-h-10 items-center gap-1.5 text-[13px] font-medium opacity-75 hover:opacity-100"
+              />
+            )}
+          </section>
+        );
+      })}
     </div>
   );
 });
