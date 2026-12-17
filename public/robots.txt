@@ -45,6 +45,18 @@ Disallow: /email-unsubscribe
 Disallow: /reset-password
 Disallow: /sprint
 Disallow: /enterprise/setup
+Disallow: /check-up
+Disallow: /search
+Disallow: /session/
+Disallow: /your-support
+Disallow: /client-sharing-agreement
+Disallow: /intake/
+Disallow: /founder
+Disallow: /memory
+Disallow: /ritual/
+Disallow: /saved
+Disallow: /notifications
+Disallow: /moments$
 
 # Sitemap location
 Sitemap: https://theralinkapp.me/sitemap.xml

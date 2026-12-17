@@ -64,7 +64,8 @@
     "timeoutDesc": "No response yet. Please try again.",
     "retryHint": "That message did not go through. Please try again.",
     "connectionIssue": "Connection issue",
-    "deleteError": "Error deleting conversation"
+    "deleteError": "Error deleting conversation",
+    "upgradePlus": "Your free replies start again tomorrow, or get Thera Plus for up to 1,000 a day."
   },
   "suggestions": {
     "title": "Suggested Topics",
@@ -316,5 +317,11 @@
   "crisisWatch": {
     "title": "Your words are saved",
     "body": "Some of what you wrote sounds really heavy. You do not have to carry it alone: a person can talk with you right now."
+  },
+  "theraPlus": {
+    "onTitle": "Thera Plus is on",
+    "onBody": "You can now have up to 1,000 Thera replies a day. It can take a minute to start. See your plan in Settings.",
+    "cancelledTitle": "No payment was taken",
+    "cancelledBody": "You can get Thera Plus any time from Settings."
   }
 }

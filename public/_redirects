@@ -2,4 +2,19 @@
 # Duplicate URLs for the same page: send crawlers to the one real address.
 /privacy  /privacy-policy  301
 /incident-response  /security/incident-response  301
+# Old app addresses that now live elsewhere. A real 301 lets search engines
+# drop the old address instead of reporting it as a "page with redirect".
+/skill-library  /toolkit?view=practise  301
+/therapist-intake  /therapist/onboarding  301
+/therapist-signup  /therapist/onboarding  301
+/focus/areas  /profile/focus-areas  301
+/focus/path  /dashboard  301
+/journal  /history  301
+/growth  /progress  301
+/reflections  /history?tab=checkins  301
+/activity  /history  301
+/insights  /progress  301
+/timeline  /history  301
+/support  /dashboard  301
+/sit  /dashboard  301
 /* /index.html 200
