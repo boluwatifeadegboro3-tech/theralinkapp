@@ -9,10 +9,6 @@ import { supabase } from '@/integrations/supabase/client';
 
 interface CheckIn {
   id: string;
-  mood_int: number;
-  stress_int: number;
-  sleep_quality_int?: number | null;
-  energy_level_int?: number | null;
   feeling_tags: string[] | null;
   created_at: string;
   reflection_text?: string | null;
@@ -79,7 +75,7 @@ export function ClientOverviewInsights({ clientId }: Props) {
     (async () => {
       const { data } = await supabase
         .from('check_ins')
-        .select('id, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, created_at, reflection_text')
+        .select('id, feeling_tags, created_at, reflection_text')
         .eq('user_id', clientId)
         .eq('is_shared_with_therapist', true)
         .gte('created_at', subDays(new Date(), FETCH_WINDOW_DAYS).toISOString())
@@ -94,22 +90,7 @@ export function ClientOverviewInsights({ clientId }: Props) {
 
   const data = useMemo(() => {
     const cutoff = subDays(new Date(), range);
-    const priorCutoff = subDays(cutoff, range);
     const inRange = checkIns.filter(c => new Date(c.created_at) >= cutoff);
-    const priorRange = checkIns.filter(c => {
-      const d = new Date(c.created_at);
-      return d >= priorCutoff && d < cutoff;
-    });
-
-    const ordered = [...inRange].sort((a, b) => +new Date(a.created_at) - +new Date(b.created_at));
-    const moods = ordered.map(c => c.mood_int).filter(v => v != null);
-    const stress = ordered.map(c => c.stress_int).filter(v => v != null);
-
-    const avg = (arr: number[]) => arr.length ? arr.reduce((s, n) => s + n, 0) / arr.length : null;
-    const moodAvg = avg(moods);
-    const stressAvg = avg(stress);
-    const priorMoodAvg = avg(priorRange.map(c => c.mood_int).filter(v => v != null));
-    const priorStressAvg = avg(priorRange.map(c => c.stress_int).filter(v => v != null));
 
     const tagCounts = new Map<string, number>();
     let riskCount = 0;
@@ -128,10 +109,6 @@ export function ClientOverviewInsights({ clientId }: Props) {
 
     return {
       count: inRange.length,
-      moods, stress,
-      moodAvg, stressAvg,
-      moodDelta: moodAvg != null && priorMoodAvg != null ? +(moodAvg - priorMoodAvg).toFixed(1) : null,
-      stressDelta: stressAvg != null && priorStressAvg != null ? +(stressAvg - priorStressAvg).toFixed(1) : null,
       themes, riskThemes, protectiveThemes,
       riskCount, protectiveCount,
     };

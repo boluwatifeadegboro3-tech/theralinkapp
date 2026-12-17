@@ -19,14 +19,6 @@ export interface BriefDataset {
   measurementSummary: {
     checkInCount90Days: number;
     checkInsSinceLastSession: number;
-    averageMood: string;
-    averageStress: string;
-    averageSleep: string;
-    averageEnergy: string;
-    moodTrend: string;
-    stressTrend: string;
-    sleepTrend?: string;
-    energyTrend?: string;
     dominantEmotionWords: string[];
     assessments?: string[];
   };
@@ -51,7 +43,7 @@ You do not diagnose, label or interpret beyond the evidence, and you do not repl
 
 Rules:
 - Use the client's own words in short quotation marks wherever a short quote says it better than a summary.
-- Give numbers with their dates ("mood 3/10 on Tue 4 Mar"), never vague words like "lower recently" without the figure.
+- Never give mood, stress, sleep or energy ratings or scores, and never describe them as numbers or trends. The therapist works from the client's words, not ratings. Dates are fine ("on Tue 4 Mar").
 - Report only what is in the data. Never infer a cause, a pattern or progress that the data does not show. A single entry is not a pattern.
 - When a section has nothing recorded, write one bullet saying so plainly. Do not pad.
 - Plain clinical English. No internal names, codes, snake_case or JSON keys.
@@ -61,13 +53,13 @@ Rules:
 Output exactly these seven numbered headings, in this order:
 
 1. Safety first
-Open risk flags and safeguarding alerts that are not reviewed, with dates. Then the lowest mood or highest stress days since the last session. If there is nothing, say "No open safety flags."
+Open risk flags and safeguarding alerts that are not reviewed, with dates. If there is nothing, say "No open safety flags."
 
 2. Carried from earlier sessions
 What the therapist's own earlier session notes say that is easy to forget and still matters today, each with the date of the note it comes from: dates or events the client said were coming (say if the date has now passed or is this week), what they agreed to try, people or situations named in more than one note, and anything the therapist wrote to pick up. Use only what the notes say. If there are no earlier notes, say "No earlier session notes saved."
 
 3. Since you last met
-How many check-ins since the last session, and how mood, stress, sleep and energy moved, with figures. The feelings they chose most. One or two short quotes that show what the time was like.
+How many check-ins since the last session. The feelings they chose most, in their words. One or two short quotes that show what the time was like.
 
 4. Between-session work
 Practices you sent: how many were done, which are outstanding or overdue, and anything they wrote about them. Tools or Moments they chose to use themselves.
@@ -93,8 +85,6 @@ export function buildFallbackBrief(d: BriefDataset): string {
   const figures = m.checkInsSinceLastSession > 0 || m.checkInCount90Days > 0
     ? [
         `${m.checkInsSinceLastSession} check-in${m.checkInsSinceLastSession === 1 ? '' : 's'} since ${d.sinceLastSessionLabel}.`,
-        `Averages over recorded check-ins: mood ${m.averageMood}, stress ${m.averageStress}, sleep ${m.averageSleep}, energy ${m.averageEnergy}.`,
-        `Mood: ${m.moodTrend.toLowerCase()}. Stress: ${m.stressTrend.toLowerCase()}.`,
         ...(m.dominantEmotionWords.length ? [`Feelings chosen most: ${m.dominantEmotionWords.slice(0, 5).join(', ')}.`] : []),
       ]
     : [];
@@ -111,7 +101,6 @@ export function buildFallbackBrief(d: BriefDataset): string {
   const lines = [
     '1. Safety first',
     ...list(safety, 'No open safety flags.', 6),
-    ...d.lowestDays.slice(0, 2).map((l) => `- ${l}`),
     '',
     '2. Carried from earlier sessions',
     ...list([...d.carriedFromLastNote.map((t) => `To pick up from your last note: ${t}`), ...(d.earlierSessions ?? [])], 'No earlier session notes saved.', 6),

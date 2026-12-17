@@ -7,17 +7,17 @@ const day = (n: number) => new Date(now.getTime() - n * 86_400_000).toISOString(
 describe('therapist signals from shared data', () => {
   it('raises a safety flag but never a mood or stress signal', () => {
     const checkIns = [
-      { user_id: 'c', created_at: day(1), mood_int: 3, stress_int: 8 },
-      { user_id: 'c', created_at: day(2), mood_int: 2, stress_int: 8 },
-      { user_id: 'c', created_at: day(9), mood_int: 6, stress_int: 4 },
-      { user_id: 'c', created_at: day(10), mood_int: 6, stress_int: 4 },
+      { user_id: 'c', created_at: day(1) },
+      { user_id: 'c', created_at: day(2) },
+      { user_id: 'c', created_at: day(9) },
+      { user_id: 'c', created_at: day(10) },
     ];
     const s = buildClientSignals('c', checkIns, [], [{ user_id: 'c' }], now);
     expect(s.map((x) => x.key)).toEqual(['risk']);
   });
 
   it('notices a client going quiet and homework progress', () => {
-    const s = buildClientSignals('c', [{ user_id: 'c', created_at: day(9), mood_int: 6, stress_int: 3 }], [
+    const s = buildClientSignals('c', [{ user_id: 'c', created_at: day(9) }], [
       { client_id: 'c', status: 'assigned', due_date: day(1), completed_at: null },
       { client_id: 'c', status: 'completed', due_date: null, completed_at: day(2) },
     ], [], now);
@@ -25,6 +25,6 @@ describe('therapist signals from shared data', () => {
   });
 
   it('says nothing about other clients or when nothing is shared', () => {
-    expect(buildClientSignals('c', [{ user_id: 'other', created_at: day(1), mood_int: 1, stress_int: 9 }], [], [], now)).toEqual([]);
+    expect(buildClientSignals('c', [{ user_id: 'other', created_at: day(1) }], [], [], now)).toEqual([]);
   });
 });

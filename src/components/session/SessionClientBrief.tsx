@@ -23,8 +23,8 @@ interface Intake {
   updated_at: string | null;
 }
 interface CheckIn {
-  id: string; mood_int: number | null; stress_int: number | null; sleep_quality_int: number | null;
-  energy_level_int: number | null; feeling_tags: string[] | null; reflection_text: string | null; created_at: string;
+  // Words and feeling words only; therapists never see ratings.
+  id: string; feeling_tags: string[] | null; reflection_text: string | null; created_at: string;
 }
 interface Assessment { id: string; assessment_type: string; total_score: number; severity: string; created_at: string }
 interface ToolUse { tool_type: string; usage_count: number; last_used: string }
@@ -188,10 +188,6 @@ export function SessionClientBrief({ clientUserId, clientName }: Props) {
               <li key={c.id} className="text-sm">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
                   <span className="text-xs text-muted-foreground w-14">{format(new Date(c.created_at), 'EEE d')}</span>
-                  {c.mood_int != null && <span className={c.mood_int <= 3 ? 'font-medium text-destructive' : 'text-foreground'}>{t('sessionRoom.mood', 'Mood')} {c.mood_int}</span>}
-                  {c.stress_int != null && <span className="text-muted-foreground">{t('sessionRoom.stress', 'Stress')} {c.stress_int}</span>}
-                  {c.sleep_quality_int != null && <span className="text-muted-foreground">{t('sessionRoom.sleep', 'Sleep')} {c.sleep_quality_int}/5</span>}
-                  {c.energy_level_int != null && <span className="text-muted-foreground">{t('sessionRoom.energy', 'Energy')} {c.energy_level_int}/5</span>}
                 </div>
                 {(c.feeling_tags?.length ?? 0) > 0 && <p className="ml-[4.25rem] text-xs text-muted-foreground capitalize">{c.feeling_tags!.map(pretty).join(', ')}</p>}
                 {c.reflection_text && <p className="ml-[4.25rem] mt-0.5 text-xs italic text-foreground/80 line-clamp-2">“{c.reflection_text}”</p>}

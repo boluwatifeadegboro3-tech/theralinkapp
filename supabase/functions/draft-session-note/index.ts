@@ -92,7 +92,7 @@ Deno.serve(async (req) => {
       // not per-entry consent on which specific rows the client chose to
       // share. Without this filter a client's unshared check-ins would
       // leak into an AI-drafted session note.
-      supabase.from('check_ins').select('entry_type, moment_type, mood_int, stress_int, feeling_tags, reflection_text, created_at')
+      supabase.from('check_ins').select('entry_type, moment_type, feeling_tags, reflection_text, created_at')
         .eq('user_id', clientId).eq('is_shared_with_therapist', true).gte('created_at', sevenDaysAgo).order('created_at', { ascending: false }).limit(7),
       supabase.from('therapist_clients').select('settings').eq('id', relationship.id).single(),
     ]);
@@ -104,18 +104,7 @@ Deno.serve(async (req) => {
 
     const clientName = (relationship.settings as any)?.custom_label || profile?.nickname || 'Client';
     
-    // A shared Moment reflection (entry_type === 'moment') routinely has no
-    // mood/stress recorded -- average over entries that actually have one,
-    // not over every entry with a missing value coerced to 0.
-    const moodValues = checkIns.map((c) => c.mood_int).filter((v): v is number => typeof v === 'number');
-    const stressValues = checkIns.map((c) => c.stress_int).filter((v): v is number => typeof v === 'number');
-    const avgMood = moodValues.length > 0
-      ? (moodValues.reduce((a, v) => a + v, 0) / moodValues.length).toFixed(1)
-      : null;
-    const avgStress = stressValues.length > 0
-      ? (stressValues.reduce((a, v) => a + v, 0) / stressValues.length).toFixed(1)
-      : null;
-
+    // Therapists never see mood/stress ratings, so they are not read here.
     const reflections = checkIns.filter(c => c.reflection_text).map(c => `"${c.reflection_text}"`);
     const allTags = checkIns.flatMap(c => c.feeling_tags || []);
     const tagFreq = allTags.reduce((acc: Record<string, number>, tag) => {
@@ -127,20 +116,21 @@ Deno.serve(async (req) => {
       ? `You are a clinical AI drafting a SOAP-format session note.
 Return STRICT JSON with keys: subjective, objective, assessment, plan.
 Each value is 2-4 concise clinical sentences in third-person prose. No markdown, no bullets, no preamble.
+Never mention mood, stress, sleep or energy ratings or scores.
 - subjective: what the client reported (feelings, concerns, in their words).
 - objective: your clinical observations (affect, behaviour, engagement).
 - assessment: clinical formulation and impressions grounded in the data.
 - plan: next steps, interventions, homework, referrals.`
       : `You are a clinical AI assistant helping a therapist draft a concise, professional session note.
 Write in third-person clinical language. Be factual, warm, and structured.
+Never mention mood, stress, sleep or energy ratings or scores.
 Output a ready-to-use session note the therapist can edit, NOT a prep document.
 Format: 2-3 short paragraphs. Max 250 words. No bullet points. Use flowing prose.`;
 
     const userPrompt = `Draft a ${sessionType || 'follow-up'} session note for: ${clientName}
 
 **This week's data (${checkIns.length} check-ins):**
-${avgMood ? `- Avg mood: ${avgMood}/10, Avg stress: ${avgStress}/10` : '- No check-in data this week'}
-- Dominant feelings: ${topTags.join(', ') || 'not recorded'}
+${checkIns.length ? '' : '- No check-ins shared this week\n'}- Dominant feelings: ${topTags.join(', ') || 'not recorded'}
 ${reflections.length > 0 ? `- Client reflections: ${reflections.slice(0, 2).join('; ')}` : ''}
 
 **Active treatment goals:**

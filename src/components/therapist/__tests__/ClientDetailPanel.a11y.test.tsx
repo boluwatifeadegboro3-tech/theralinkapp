@@ -23,7 +23,7 @@ const mockClient: Client = {
   profile: { nickname: "Jordan" },
   therapistClientId: "tc-1",
   hasRiskFlag: true,
-  moodTrend: "down",
+
   lastCheckIn: { mood_int: 3, stress_int: 7, created_at: new Date().toISOString() },
 };
 

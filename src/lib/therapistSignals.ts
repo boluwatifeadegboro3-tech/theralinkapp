@@ -3,7 +3,7 @@
  * has shared with this therapist (shared check-ins, homework, safety flags).
  * Plain rules, no AI, so every signal can be explained and checked.
  */
-export interface SignalCheckIn { user_id: string; created_at: string; mood_int: number | null; stress_int: number | null }
+export interface SignalCheckIn { user_id: string; created_at: string }
 export interface SignalAssignment { client_id: string; status: string; due_date: string | null; completed_at: string | null }
 export interface SignalRiskFlag { user_id: string }
 

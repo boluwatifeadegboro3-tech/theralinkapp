@@ -25,7 +25,6 @@ import {
   TherapistUpgradeModal,
   ClientDetailSheet,
 } from '@/components/therapist';
-import { PracticeInsightsGrid } from '@/components/therapist/PracticeInsightsGrid';
 import { HomeView } from '@/components/therapist/dashboard';
 import { TherapistSettingsView } from '@/components/therapist/TherapistSettingsView';
 import { TherapistProfileView } from '@/components/therapist/TherapistProfileView';
@@ -484,18 +483,8 @@ export default function Therapist() {
         const flagData = flagsByClientId.get(lookupId) ?? null;
         const assignmentData = assignmentsByClientId.get(lookupId) ?? null;
 
-        let lastCheckIn = null;
-        let moodTrend: 'up' | 'down' | 'stable' = 'stable';
-
-        if (checkInData && checkInData.length > 0) {
-          lastCheckIn = checkInData[0];
-          if (checkInData.length >= 3) {
-            const recentAvg = checkInData.slice(0, 3).reduce((a, b) => a + b.mood_int, 0) / 3;
-            const olderAvg = checkInData.slice(-3).reduce((a, b) => a + b.mood_int, 0) / Math.min(3, checkInData.length);
-            if (recentAvg - olderAvg > 0.5) moodTrend = 'up';
-            else if (olderAvg - recentAvg > 0.5) moodTrend = 'down';
-          }
-        }
+        // Only when the client last checked in is used; ratings never are.
+        const lastCheckIn = checkInData && checkInData.length > 0 ? checkInData[0] : null;
 
         const now = new Date();
         const fourteenDaysAgo = new Date(now.getTime() - 14 * 24 * 60 * 60 * 1000);
@@ -521,7 +510,6 @@ export default function Therapist() {
           is_external: isExternal,
           profile: clientProfile,
           lastCheckIn,
-          moodTrend,
           hasRiskFlag: flagData && flagData.some((f) => !f.resolved),
           assignmentCount: totalAssignments,
           pendingAssignments: assignmentData?.filter((a) => a.status !== 'completed').length || 0,

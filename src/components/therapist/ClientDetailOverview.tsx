@@ -21,10 +21,6 @@ import { SessionAgenda } from '@/components/session/SessionAgenda';
 
 interface CheckIn {
   id: string;
-  mood_int: number;
-  stress_int: number;
-  sleep_quality_int?: number | null;
-  energy_level_int?: number | null;
   feeling_tags: string[] | null;
   created_at: string;
   reflection_text?: string | null;
