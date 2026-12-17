@@ -3270,5 +3270,24 @@
       "somewhat": "Somewhat",
       "no": "Not really"
     }
+  },
+  "sessionBrief": {
+    "safetyTitle": "Safety first",
+    "noSafety": "No open safety flags or alerts.",
+    "inTheirWords": "In their words",
+    "goingOn": "What has been going on",
+    "wantToTalk": "They want to talk about",
+    "fromThem": "From them",
+    "fromYou": "From you",
+    "startWith": "Start with",
+    "youCouldAsk": "You could ask",
+    "earlierNotes": "From your earlier notes",
+    "thingsToPickUp_one": "{{count}} thing to pick up",
+    "thingsToPickUp_other": "{{count}} things to pick up",
+    "planGoals": "Plan and goals",
+    "lines_one": "{{count}} line",
+    "lines_other": "{{count}} lines",
+    "basedOn": "Based on",
+    "footer": "Written with AI only from what your client shared and what you recorded. Never ratings, never a diagnosis."
   }
 }

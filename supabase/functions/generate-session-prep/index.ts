@@ -253,8 +253,17 @@ Deno.serve(async (req) => {
         dominantEmotionWords: topTags,
         assessments: assessments.map((a) => `${human(a.assessment_type)} ${a.total_score} (${human(a.severity)}) on ${dateOnly(a.created_at)}`),
       },
-      // Their own words since the last session, newest last, for short quotes.
-      inTheirWords: carryingEntries.filter((e) => new Date(e.date) >= sinceDate).slice(-8).map((e) => `${dateOnly(e.date)}: "${e.text}"`),
+      // Their own words since the last session, newest last, each with where it was written.
+      inTheirWords: [
+        ...checkIns.filter((c) => new Date(c.created_at) >= sinceDate).map((c) => ({
+          at: c.created_at,
+          text: compactText(c.opening_answer || c.one_sentence || c.reflection || c.reflection_text || c.free_text || c.prompt_response || c.trigger_text, 220),
+          source: c.entry_type === 'moment' ? `Moment "${human(c.moment_type || 'Moment')}"` : 'Check-in',
+        })),
+        ...reflectionEntries.filter((r) => new Date(r.date) >= sinceDate).map((r) => ({ at: r.date, text: compactText(r.text.split(' | ').pop(), 220), source: 'Reflection' })),
+        ...journalEntries.filter((j) => new Date(j.date) >= sinceDate).map((j) => ({ at: j.date, text: j.text, source: j.source || 'Writing' })),
+      ].filter((e) => e.text).sort((a, b) => +new Date(a.at) - +new Date(b.at)).slice(-10).map((e) => ({ text: e.text, source: e.source, date: dateOnly(e.at) })),
+      momentsUsed: checkIns.filter((c) => c.entry_type === 'moment' && new Date(c.created_at) >= sinceDate).map((c) => `${human(c.moment_type || 'Moment')} on ${dateOnly(c.created_at)}${c.helped_response ? `; said it helped: ${compactText(human(c.helped_response), 120)}` : ''}`).slice(-8),
       carryingEntries,
       reflectionEntries,
       journalEntries,

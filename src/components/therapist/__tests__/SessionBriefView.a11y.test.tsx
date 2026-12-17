@@ -1,0 +1,28 @@
+import { describe, it, expect } from 'vitest';
+import { axe } from 'jest-axe';
+import { fireEvent, render, screen } from '@/test/test-utils';
+import { SessionBriefView } from '../SessionBriefView';
+
+const brief = {
+  safety: ['Open flag: Tue 4 Mar: Hopeless wording'],
+  quotes: [{ text: 'I froze again', source: 'Check-in · Tue 4 Mar' }],
+  goingOn: [{ tag: '4 of 6', text: 'Work pressure' }, { tag: 'New', text: 'Their sister came up' }],
+  bring: [{ from: 'them' as const, text: 'The argument with my sister' }],
+  focus: 'The freeze with the manager.',
+  questions: ['What happened just before you froze?'],
+  earlier: ['Mon 17 Feb: agreed to tell her sister'],
+  plan: ['Working on: speaking up in meetings'],
+  basedOn: '6 check-ins since Mon 3 Mar.',
+};
+
+describe('SessionBriefView', () => {
+  it('shows every section with folds open and has no axe violations', async () => {
+    const { container } = render(<SessionBriefView brief={brief} />);
+    fireEvent.click(screen.getByRole('button', { name: /from your earlier notes/i }));
+    fireEvent.click(screen.getByRole('button', { name: /plan and goals/i }));
+    expect(screen.getByText('Mon 17 Feb: agreed to tell her sister')).toBeInTheDocument();
+    expect(screen.getByText(/Open flag/)).toBeInTheDocument();
+    expect(screen.queryByText(/\/5/)).toBeNull();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});
