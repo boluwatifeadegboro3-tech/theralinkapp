@@ -21,7 +21,7 @@ import { ImportClientsDialog } from './ImportClientsDialog';
 import { riseIn } from '@/lib/motion';
 import type { Client } from './types';
 
-export type MoodFilter = 'all' | 'risk' | 'up' | 'down' | 'stable' | 'low-engagement';
+export type MoodFilter = 'all' | 'risk' | 'low-engagement';
 export type ClientSortOption = 'last-active' | 'risk' | 'name';
 
 interface ClientsTabProps {
@@ -105,7 +105,7 @@ export function ClientsTab({
   useEffect(() => {
     if (initialMoodFilter) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing the active filter from a one-shot prop handed down from Therapist.tsx (CaseloadHealth's disengaged click), paired with the consumed-callback below; not computable during render
-      setMoodFilter(initialMoodFilter === 'up' || initialMoodFilter === 'down' || initialMoodFilter === 'stable' ? 'all' : initialMoodFilter);
+      setMoodFilter(initialMoodFilter);
       onInitialMoodFilterConsumed?.();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- one-shot consume on arrival, same pattern as workspaceInitialTab; must not re-fire on onInitialMoodFilterConsumed identity changes
@@ -135,10 +135,7 @@ export function ClientsTab({
       const matchesMood =
         moodFilter === 'all' ? true :
         moodFilter === 'risk' ? !!c.hasRiskFlag :
-        moodFilter === 'up' ? c.moodTrend === 'up' :
-        moodFilter === 'down' ? c.moodTrend === 'down' :
-        moodFilter === 'low-engagement' ? c.engagementLevel === 'low' :
-        c.moodTrend === 'stable';
+        c.engagementLevel === 'low';
       return matchesSearch && matchesMood;
     });
 
@@ -301,10 +298,7 @@ export function ClientsTab({
                     {(() => {
                       const n = f.key === 'all' ? activeClients.length
                         : f.key === 'risk' ? activeClients.filter(c => c.hasRiskFlag).length
-                        : f.key === 'up' ? activeClients.filter(c => c.moodTrend === 'up').length
-                        : f.key === 'down' ? activeClients.filter(c => c.moodTrend === 'down').length
-                        : f.key === 'low-engagement' ? activeClients.filter(c => c.engagementLevel === 'low').length
-                        : activeClients.filter(c => c.moodTrend === 'stable').length;
+                        : activeClients.filter(c => c.engagementLevel === 'low').length;
                       return n > 0 ? <span className="opacity-80"> · {n}</span> : null;
                     })()}
                   </button>

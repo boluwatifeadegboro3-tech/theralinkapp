@@ -27,7 +27,6 @@ export interface Client {
     stress_int: number;
     created_at: string;
   } | null;
-  moodTrend?: 'up' | 'down' | 'stable';
   hasRiskFlag?: boolean;
   assignmentCount?: number;
   pendingAssignments?: number;

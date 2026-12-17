@@ -50,6 +50,10 @@ describe("SessionClientBrief", () => {
     const { container } = render(<SessionClientBrief clientUserId="client-1" clientName="Sam" />);
     expect(await screen.findByText("Six sessions of CBT in 2023")).toBeInTheDocument();
     expect(screen.getByText("Racing heart")).toBeInTheDocument();
+    // Therapists see the client's words, never mood/stress/sleep/energy ratings.
+    expect(await screen.findByText(/Hard morning/)).toBeInTheDocument();
+    expect(screen.queryByText(/^(Mood|Stress) \d/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/\d\/5$/)).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
 });

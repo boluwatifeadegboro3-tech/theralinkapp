@@ -58,22 +58,6 @@ function dateOnly(value: string | null | undefined): string {
   return new Date(value).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
 }
 
-function avg(values: number[]): string {
-  if (!values.length) return 'Not enough data';
-  return (values.reduce((a, b) => a + b, 0) / values.length).toFixed(1);
-}
-
-function trend(values: number[], inverted = false): string {
-  if (values.length < 4) return 'Not enough data';
-  const midpoint = Math.floor(values.length / 2);
-  const early = values.slice(0, midpoint);
-  const recent = values.slice(midpoint);
-  const delta = Number(avg(recent)) - Number(avg(early));
-  if (Math.abs(delta) < 0.4) return 'Stable';
-  if (delta > 0) return inverted ? 'Increasing concern' : 'Improving';
-  return inverted ? 'Easing' : 'Declining';
-}
-
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
 
@@ -177,8 +161,8 @@ Deno.serve(async (req) => {
       profile = data ? { nickname: data.display_name, notes: data.notes, email: data.email } : null;
     } else {
       const [profileRes, checkInsRes, reflectionsRes, momentsRes, toolsRes, assessmentsRes, riskRes, safeRes] = await Promise.all([
-        supabase.from('profiles').select('nickname, onboarding_goals, support_goals, coping_patterns, energy_level, intensity_level, country, timezone').eq('id', effectiveClientId).maybeSingle(),
-        supabase.from('check_ins').select('entry_type, moment_type, trigger_text, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, mood_words, body_zones, opening_answer, one_sentence, reflection, reflection_text, free_text, prompt_response, helped_response, additional_notes, next_steps, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(90),
+        supabase.from('profiles').select('nickname, onboarding_goals, support_goals, coping_patterns, country, timezone').eq('id', effectiveClientId).maybeSingle(),
+        supabase.from('check_ins').select('entry_type, moment_type, trigger_text, feeling_tags, mood_words, body_zones, opening_answer, one_sentence, reflection, reflection_text, free_text, prompt_response, helped_response, additional_notes, next_steps, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(90),
         supabase.from('reflections').select('title, q1, a1, q2, a2, created_at').eq('user_id', effectiveClientId).eq('shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(40),
         supabase.from('captured_moments').select('kind, text, audio_transcript, source, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(50),
         supabase.from('user_tool_entries').select('tool_type, entry_data, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(60),
@@ -203,17 +187,8 @@ Deno.serve(async (req) => {
     const sinceLastSession = lastCompletedSession?.scheduled_for || relationship.connected_at || since;
 
     const recentCheckIns = checkIns.filter((c) => new Date(c.created_at) >= new Date(sinceLastSession));
-    // A shared Moment reflection (entry_type === 'moment') routinely has no
-    // mood/stress/sleep/energy recorded, unlike an ordinary check-in. Filter
-    // out the missing value itself, not Number(null) === 0 -- that would
-    // silently count a Moment with no mood as a worst-possible mood of 0
-    // and drag every average down (THERALINK_MASTER_ROADMAP.md Phase 4:
-    // "unified data structure doesn't break therapist workflows").
-    const numeric = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
-    const moodValues = checkIns.map((c) => c.mood_int).filter(numeric);
-    const stressValues = checkIns.map((c) => c.stress_int).filter(numeric);
-    const sleepValues = checkIns.map((c) => c.sleep_quality_int).filter(numeric);
-    const energyValues = checkIns.map((c) => c.energy_level_int).filter(numeric);
+    // Therapists never see mood/stress/sleep/energy ratings: they are not
+    // read here, so they cannot reach the brief.
     const allTags = checkIns.flatMap((c) => humanList([...(c.feeling_tags || []), ...(c.mood_words || [])]));
     const tagCounts = allTags.reduce((acc: Record<string, number>, tag) => {
       acc[tag] = (acc[tag] || 0) + 1;
@@ -245,20 +220,12 @@ Deno.serve(async (req) => {
     })).slice(-30);
 
     const clinicalTimeline = [
-      // A Moment flow (entry_type === 'moment') is labelled by which one it
-      // was rather than as a generic "Check-in", and only states a mood/
-      // stress number when one was actually recorded -- most Moment rows
-      // don't set these fields at all.
+      // A Moment flow is labelled by which one it was rather than as a
+      // generic "Check-in". Only their words travel, never ratings.
       ...recentCheckIns.map((c) => {
         const label = c.entry_type === 'moment' ? `Moment (${human(c.moment_type || 'unspecified')})` : 'Check-in';
-        const stats = [
-          typeof c.mood_int === 'number' ? `mood ${c.mood_int}/10` : null,
-          typeof c.stress_int === 'number' ? `stress ${c.stress_int}/10` : null,
-          c.sleep_quality_int ? `sleep ${c.sleep_quality_int}/5` : null,
-          c.energy_level_int ? `energy ${c.energy_level_int}/5` : null,
-        ].filter(Boolean).join(', ');
         const text = compactText(c.trigger_text || c.one_sentence || c.reflection_text || c.free_text, 160);
-        return { date: c.created_at, event: `${label}${stats ? `: ${stats}` : ''}${text ? `. ${text}` : ''}` };
+        return { date: c.created_at, event: `${label}${text ? `: ${text}` : ''}` };
       }),
       ...journalEntries.filter((j) => new Date(j.date) >= new Date(sinceLastSession)).map((j) => ({ date: j.date, event: `${j.source}: ${j.text}` })),
       ...toolEntries.filter((t) => new Date(t.date) >= new Date(sinceLastSession)).map((t) => ({ date: t.date, event: `Used ${t.tool}. ${t.data}` })),
@@ -272,16 +239,6 @@ Deno.serve(async (req) => {
     const today = new Date().toISOString().slice(0, 10);
     const sinceDate = new Date(sinceLastSession);
     const assignmentsSince = assignments.filter((a: any) => new Date(a.created_at) >= sinceDate || a.status !== 'completed');
-    const lowDays = recentCheckIns
-      .filter((c) => (typeof c.mood_int === 'number' && c.mood_int <= 4) || (typeof c.stress_int === 'number' && c.stress_int >= 8))
-      .sort((a, b) => (a.mood_int ?? 10) - (b.mood_int ?? 10))
-      .slice(0, 3)
-      .map((c) => {
-        const stats = [typeof c.mood_int === 'number' ? `mood ${c.mood_int}/10` : null, typeof c.stress_int === 'number' ? `stress ${c.stress_int}/10` : null].filter(Boolean).join(', ');
-        const text = compactText(c.trigger_text || c.one_sentence || c.reflection_text || c.free_text, 120);
-        return `Hard day ${dateOnly(c.created_at)}: ${stats}${text ? `. "${text}"` : ''}`;
-      });
-
     const dataset: BriefDataset = {
       client: {
         name: (relationship.settings as any)?.custom_label || profile?.nickname || 'Client',
@@ -293,14 +250,6 @@ Deno.serve(async (req) => {
       measurementSummary: {
         checkInCount90Days: checkIns.length,
         checkInsSinceLastSession: recentCheckIns.length,
-        averageMood: avg(moodValues),
-        averageStress: avg(stressValues),
-        averageSleep: avg(sleepValues),
-        averageEnergy: avg(energyValues),
-        moodTrend: trend(moodValues),
-        stressTrend: trend(stressValues, true),
-        sleepTrend: trend(sleepValues),
-        energyTrend: trend(energyValues),
         dominantEmotionWords: topTags,
         assessments: assessments.map((a) => `${human(a.assessment_type)} ${a.total_score} (${human(a.severity)}) on ${dateOnly(a.created_at)}`),
       },
@@ -342,7 +291,7 @@ Deno.serve(async (req) => {
         recentResolvedRiskFlags: riskFlags.filter((f) => f.resolved).slice(0, 6).map((f) => `${dateOnly(f.created_at)}: ${human(f.reason)}`),
         safeguardingAlerts: safeguarding.map((s) => `${dateOnly(s.created_at)} ${human(s.source)}: ${compactText(s.note, 180)}${s.reviewed_at ? ' (reviewed)' : ' (not reviewed)'}`),
       },
-      lowestDays: lowDays,
+      lowestDays: [],
       clinicalTimeline: clinicalTimeline.map((e) => `${dateOnly(e.date)} — ${e.event}`),
     };
 

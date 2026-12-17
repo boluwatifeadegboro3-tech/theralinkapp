@@ -13,7 +13,7 @@ const clients: Client[] = [
     invited_at: new Date().toISOString(),
     profile: { nickname: "Jordan" },
     hasRiskFlag: true,
-    moodTrend: "down",
+
     engagementLevel: "high",
     lastCheckIn: { mood_int: 5, stress_int: 5, created_at: new Date().toISOString() },
   },

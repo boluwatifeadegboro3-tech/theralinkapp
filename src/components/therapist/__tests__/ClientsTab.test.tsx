@@ -28,7 +28,7 @@ describe("ClientsTab", () => {
     {
       id: "1", client_user_id: "u1", status: "active", therapistClientId: "tc1",
       connected_at: "2024-01-01", invited_at: "2024-01-01",
-      profile: { nickname: "John Doe" }, moodTrend: "up", hasRiskFlag: false,
+      profile: { nickname: "John Doe" }, hasRiskFlag: false,
       assignmentCount: 2, pendingAssignments: 1,
     },
   ];

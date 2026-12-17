@@ -81,22 +81,17 @@ Deno.serve(async (req) => {
       new Set((allActiveRels || []).map((r: any) => r.client_user_id).filter(Boolean))
     );
 
-    const moodsByClient = new Map<string, number[]>();
     const alertCountByClient = new Map<string, number>();
     const nicknameByClient = new Map<string, string | null>();
 
     if (allClientIds.length) {
-      const [{ data: allCheckins }, { data: allAlerts }, { data: allClientProfiles }] = await Promise.all([
-        supabase.from('check_ins').select('user_id, mood_int').in('user_id', allClientIds).gte('created_at', since),
+      // Check-ins are never a reason to flag a client, and therapists never
+      // see mood ratings, so only safeguarding alerts are read here.
+      const [{ data: allAlerts }, { data: allClientProfiles }] = await Promise.all([
         supabase.from('safeguarding_alerts').select('client_user_id').in('client_user_id', allClientIds).gte('created_at', since),
         supabase.from('profiles').select('id, nickname').in('id', allClientIds),
       ]);
 
-      for (const row of (allCheckins || []) as any[]) {
-        const arr = moodsByClient.get(row.user_id) || [];
-        arr.push(row.mood_int);
-        moodsByClient.set(row.user_id, arr);
-      }
       for (const row of (allAlerts || []) as any[]) {
         alertCountByClient.set(row.client_user_id, (alertCountByClient.get(row.client_user_id) || 0) + 1);
       }
@@ -149,13 +144,10 @@ Deno.serve(async (req) => {
         sessionCount = count || 0;
       }
 
-      // Heavier-than-usual clients (avg mood last 7d <=4 or any safeguarding alert in 7d)
+      // Clients with a safeguarding alert in the last 7 days.
       const heavierNicknames: string[] = [];
       for (const cid of clientIds) {
-        const moods = (moodsByClient.get(cid) || []).filter((n: any) => typeof n === 'number');
-        const avg = moods.length ? moods.reduce((s: number, n: number) => s + n, 0) / moods.length : null;
-        const alertsCount = alertCountByClient.get(cid) || 0;
-        const heavier = (avg !== null && avg <= 4) || alertsCount > 0;
+        const heavier = (alertCountByClient.get(cid) || 0) > 0;
         const nickname = nicknameByClient.get(cid);
         if (heavier && nickname) heavierNicknames.push(nickname);
       }
@@ -166,8 +158,8 @@ Deno.serve(async (req) => {
       const tName = escapeHtml(String((tProfile as any)?.nickname || 'there').slice(0, 50));
       const safeHeavier = heavierNicknames.slice(0, 6).map(n => escapeHtml(String(n).slice(0, 50)));
       const heavyLine = heavierNicknames.length === 0
-        ? "No one's flagged as having a heavier week. That's worth a small breath of relief."
-        : `${heavierNicknames.length} client${heavierNicknames.length === 1 ? '' : 's'} ${heavierNicknames.length === 1 ? 'has' : 'have'} had a heavier-than-usual week: ${safeHeavier.join(', ')}${heavierNicknames.length > 6 ? '…' : ''}.`;
+        ? "No safeguarding alerts this week."
+        : `${heavierNicknames.length} client${heavierNicknames.length === 1 ? ' has' : 's have'} a safeguarding alert from this week to review: ${safeHeavier.join(', ')}${heavierNicknames.length > 6 ? '…' : ''}.`;
 
       const unsubscribeToken = await generateUnsubscribeToken(therapistId);
       const unsubscribeUrl = `https://theralinkapp.me/email-unsubscribe?token=${encodeURIComponent(unsubscribeToken)}`;

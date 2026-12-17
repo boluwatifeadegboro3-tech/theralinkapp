@@ -19,7 +19,7 @@ describe("CaseloadHealth accessibility", () => {
     const clients = [
       baseClient({ id: "1", hasRiskFlag: true }),
       baseClient({ id: "2", engagementLevel: "low" }),
-      baseClient({ id: "3", moodTrend: "up" }),
+      baseClient({ id: "3" }),
       baseClient({ id: "4" }),
     ];
     const { container } = render(<CaseloadHealth clients={clients} />);
@@ -36,7 +36,7 @@ describe("CaseloadHealth accessibility", () => {
     const clients = [
       baseClient({ id: "1", hasRiskFlag: true }),
       baseClient({ id: "2", engagementLevel: "low" }),
-      baseClient({ id: "3", moodTrend: "up" }),
+      baseClient({ id: "3" }),
       baseClient({ id: "4" }),
     ];
     const { container } = render(

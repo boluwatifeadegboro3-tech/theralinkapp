@@ -44,12 +44,6 @@ interface ClientProfile {
 
 interface CheckIn {
   id: string;
-  // Nullable in the DB — a shared Moment reflection (check_ins.entry_type
-  // === 'moment') routinely has no mood recorded, unlike an ordinary
-  // check-in (THERALINK_MASTER_ROADMAP.md Phase 4: "unified data structure
-  // doesn't break therapist workflows").
-  mood_int: number | null;
-  stress_int: number | null;
   created_at: string;
   reflection_text: string | null;
   feeling_tags: string[] | null;
@@ -417,7 +411,8 @@ export default function TherapistClient() {
     const thirtyDaysAgo = subDays(new Date(), 30);
     const { data: checkInData } = await supabase
       .from('check_ins')
-      .select('*')
+      // Words and feeling tags only; therapists never see ratings.
+      .select('id, created_at, reflection_text, feeling_tags')
       .eq('user_id', clientId)
       .eq('is_shared_with_therapist', true)
       .gte('created_at', thirtyDaysAgo.toISOString())

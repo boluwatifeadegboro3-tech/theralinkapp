@@ -17,7 +17,7 @@ const mockClient: Client = {
   invited_at: new Date().toISOString(),
   profile: { nickname: "Jordan" },
   hasRiskFlag: true,
-  moodTrend: "up",
+
   therapistClientId: "tc-1",
   lastCheckIn: { mood_int: 8, stress_int: 2, created_at: new Date().toISOString() },
 };
