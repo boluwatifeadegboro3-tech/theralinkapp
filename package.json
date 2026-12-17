@@ -123,6 +123,15 @@
   "overrides": {
     "eslint-plugin-jsx-a11y": {
       "eslint": "$eslint"
+    },
+    "workbox-build": {
+      "glob": "^15.0.5"
+    },
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.25.12"
+    },
+    "@lovable.dev/mcp-js": {
+      "esbuild": "^0.28.2"
     }
   }
 }
