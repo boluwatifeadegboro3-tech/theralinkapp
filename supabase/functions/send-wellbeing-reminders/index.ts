@@ -14,6 +14,7 @@ import {
   type PushSender,
   type PushSubscriptionRow,
 } from "../_shared/push.ts";
+import { shouldStayQuiet, usualReminderTime } from "../_shared/reminder-timing.ts";
 
 // Push delivery is one of several things this run does (alongside the
 // check-in/weekly-progress/milestone *email* paths below, which don't touch
@@ -87,7 +88,7 @@ serve(async (req) => {
 
     const { data: profiles } = await supabase
       .from("profiles")
-      .select("id, timezone, nickname, reminder_time")
+      .select("id, timezone, nickname, reminder_time, reminder_time_chosen")
       .in("id", userIds);
     const profileById = new Map((profiles || []).map((p: any) => [p.id, p]));
 
@@ -105,6 +106,32 @@ serve(async (req) => {
         .filter((c: any) => c.created_at >= dayAgo)
         .map((c: any) => c.user_id),
     );
+    // Three weeks of check-in times (for the usual-time reminder) and the
+    // last daily reminder each person got (for going quiet when ignored).
+    const threeWeeksAgo = new Date(now.getTime() - 21 * 24 * 3600 * 1000).toISOString();
+    const { data: longerCheckIns } = await supabase
+      .from("check_ins")
+      .select("user_id, created_at")
+      .in("user_id", userIds)
+      .gte("created_at", threeWeeksAgo)
+      .order("created_at", { ascending: false })
+      .limit(5000);
+    const checkInTimes = new Map<string, string[]>();
+    for (const c of longerCheckIns || []) {
+      const list = checkInTimes.get(c.user_id) ?? [];
+      list.push(c.created_at);
+      checkInTimes.set(c.user_id, list);
+    }
+    const { data: recentReminders } = await supabase
+      .from("notifications")
+      .select("user_id, created_at")
+      .in("user_id", userIds)
+      .eq("kind", "self_reminder")
+      .gte("created_at", weekAgo)
+      .order("created_at", { ascending: false });
+    const lastReminderAt = new Map<string, string>();
+    for (const r of recentReminders || []) if (!lastReminderAt.has(r.user_id)) lastReminderAt.set(r.user_id, r.created_at);
+
     const weekCounts = new Map<string, number>();
     for (const c of recentCheckIns || []) {
       weekCounts.set(c.user_id, (weekCounts.get(c.user_id) || 0) + 1);
@@ -144,7 +171,8 @@ serve(async (req) => {
       // (NudgeTimeCard.tsx, profiles.reminder_time) — drives both the daily
       // check-in reminder and the weekly progress nudge below, so "a gentle
       // nudge at a time they choose" applies consistently to both.
-      const dueNow = inReminderWindow(profile?.reminder_time, tz, now);
+      const learnedTime = profile?.reminder_time_chosen ? null : usualReminderTime(checkInTimes.get(pref.user_id) ?? [], tz);
+      const dueNow = inReminderWindow(learnedTime ?? profile?.reminder_time, tz, now);
 
       const goal: any = goalByUser.get(pref.user_id);
       const daysLeft = goal?.ends_on
@@ -202,7 +230,8 @@ serve(async (req) => {
         (pref.push_daily_reminder || pref.checkin_reminder_enabled) &&
         !therapistIds.has(pref.user_id) &&
         dueNow &&
-        !checkedInSinceYesterday.has(pref.user_id)
+        !checkedInSinceYesterday.has(pref.user_id) &&
+        !shouldStayQuiet(checkInTimes.get(pref.user_id)?.[0] ?? null, lastReminderAt.get(pref.user_id) ?? null, now)
       ) {
         const name = profile?.nickname ? `${profile.nickname}, ` : "";
         dailyReminderUserIds.add(pref.user_id);

@@ -3285,6 +3285,7 @@ export type Database = {
           referral_source: string | null
           registration_number_verified_at: string | null
           reminder_time: string | null
+          reminder_time_chosen: boolean
           response_time_hours: number | null
           review_cadence:
             | Database["public"]["Enums"]["therapist_review_cadence"]
@@ -3493,6 +3494,7 @@ export type Database = {
           referral_source?: string | null
           registration_number_verified_at?: string | null
           reminder_time?: string | null
+          reminder_time_chosen?: boolean
           response_time_hours?: number | null
           review_cadence?:
             | Database["public"]["Enums"]["therapist_review_cadence"]
@@ -3699,6 +3701,7 @@ export type Database = {
           referral_source?: string | null
           registration_number_verified_at?: string | null
           reminder_time?: string | null
+          reminder_time_chosen?: boolean
           response_time_hours?: number | null
           review_cadence?:
             | Database["public"]["Enums"]["therapist_review_cadence"]
