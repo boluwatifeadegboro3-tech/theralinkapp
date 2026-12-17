@@ -839,7 +839,8 @@
       "markDoneAria": "Mark done: {{title}}",
       "startHereLabel": "Start here · 30 sec",
       "startHereTitle": "Check in: how are you today?",
-      "startHereBody": "Three quick taps. It shapes the steps below."
+      "startHereBody": "Three quick taps. It shapes the steps below.",
+      "stepAndRest": "Step {{n}} and the rest"
     },
     "checkInPrompt": {
       "title": "How are you today?",

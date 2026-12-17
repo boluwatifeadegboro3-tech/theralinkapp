@@ -36,6 +36,8 @@ describe("MyCirclesSection accessibility", () => {
       />,
     );
     expect(screen.getByRole("link", { name: /join session/i })).toBeInTheDocument();
+    expect(screen.getByText(/Next session:/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Anxiety · Mondays" })).toBeInTheDocument();
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();

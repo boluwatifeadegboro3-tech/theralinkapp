@@ -110,7 +110,7 @@
     "yourCircles": "Your circles",
     "noneJoined": "You haven't joined a circle yet.",
     "openToJoin": "Open to join",
-    "howItWorks": "How it works",
+    "howItWorks": "How circles work",
     "keepingSafe": "Keeping it safe",
     "how": [
       {
@@ -125,7 +125,18 @@
         "title": "Share only what you want",
         "body": "Listening is always enough."
       }
-    ]
+    ],
+    "yourCircle": "Your circle",
+    "findACircle": "Find a circle",
+    "topicFilter": "Topics",
+    "allTopics": "All",
+    "zoneYours": "Times are in your time zone.",
+    "zoneOther": "Times are {{zone}} time.",
+    "weekly": "Meets every week",
+    "whatYouCover": "What you'll cover",
+    "youreIn": "You're in",
+    "tryAnotherTime": "Try another time",
+    "reportProblem": "Report a problem"
   },
   "days": {
     "sunday": "Sunday",
@@ -186,18 +197,21 @@
     "additionalNotesLabel": "Additional Notes (Optional)",
     "additionalNotesPlaceholder": "Provide any additional context...",
     "submitReport": "Submit Report",
-    "onWaitlist": "On Waitlist",
+    "onWaitlist": "On the waitlist",
     "fullTryAnother": "Full. Try another session",
-    "joinWaitlist": "Join Waitlist",
+    "joinWaitlist": "Join waitlist",
     "join": "Join"
   },
   "myCirclesSection": {
-    "heading": "My Circle",
+    "heading": "Your circle",
     "activeMember": "Active Member",
     "scheduleTBC": "Schedule TBC",
     "dayPlural": "{{day}}s",
-    "joinSession": "Join Session",
-    "noLinkYet": "No link yet",
-    "leave": "Leave"
+    "joinSession": "Join session",
+    "noLinkYet": "Link not ready yet",
+    "leave": "Leave",
+    "nextSession": "Next session: {{when}}",
+    "people_one": "{{count}} person",
+    "people_other": "{{count}} people"
   }
 }
