@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useEffect, useCallback, ReactNode 
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { SubscriptionStatus, SubscriptionTier } from '@/lib/subscription';
+import { goToPayment } from '@/lib/goToPayment';
 
 interface ExtendedSubscriptionStatus extends SubscriptionStatus {
   bonusDaysRemaining: number;
@@ -214,7 +215,7 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
       if (data?.url && newWindow) {
         newWindow.location.href = data.url;
       } else if (data?.url) {
-        window.location.href = data.url;
+        goToPayment(data.url);
       }
 
       return data;
