@@ -1,6 +1,7 @@
 import type { Json } from "@/integrations/supabase/types";
 import { supabase } from "@/integrations/supabase/client";
 import { markToolWorkSaved } from "@/lib/toolWorkSaved";
+import { noticeWriting } from '@/lib/crisisWatch';
 
 /**
  * Single write path for user_tool_entries, used by every Toolkit exercise
@@ -69,6 +70,7 @@ export async function saveToolEntry({ userId, toolType, entryData, completedAt, 
   if (!result.error && typeof window !== "undefined") {
     window.dispatchEvent(new CustomEvent(TOOL_ENTRY_SAVED, { detail: { toolType } }));
     markToolWorkSaved();
+    noticeWriting(entryData);
   }
   return result;
 }

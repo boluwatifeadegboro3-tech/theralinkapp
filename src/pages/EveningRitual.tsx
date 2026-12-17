@@ -16,6 +16,7 @@ import { markEveningDone } from '@/lib/eveningWindDown';
 import { useEveningFocusAreas } from '@/hooks/useEveningFocusAreas';
 import { BrandLoader } from '@/components/BrandLoader';
 import NIGHT from '@/assets/moments/tearful.webp';
+import { noticeWriting } from '@/lib/crisisWatch';
 
 export default function EveningRitual() {
   const { t } = useTranslation('dashboard');
@@ -94,6 +95,7 @@ export default function EveningRitual() {
       return;
     }
     toast({ title: t('eveningRitualPage.saved') });
+    noticeWriting(composed);
     setDone(true);
     guard.allowNavigation();
     markEveningDone(user.id);

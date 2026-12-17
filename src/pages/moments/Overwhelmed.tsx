@@ -14,6 +14,7 @@ import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { toast } from '@/hooks/use-toast';
 import { noteGuestWritingNotSaved } from '@/hooks/useMomentWritingSave';
+import { noticeWriting } from '@/lib/crisisWatch';
 
 type Step = 'offload' | 'thinking' | 'plan' | 'parked';
 
@@ -58,6 +59,7 @@ export default function Overwhelmed() {
         source: 'moment_overwhelmed',
       });
       if (result.error) throw result.error;
+      noticeWriting(text);
     } catch {
       toast({ title: t('newMoments.saveFailed'), variant: 'destructive' });
       return false;

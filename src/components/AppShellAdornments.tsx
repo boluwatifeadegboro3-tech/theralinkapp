@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
 import { TheraMomentProvider } from "@/components/feedback/TheraMoment";
 import { useIdleLogout } from "@/hooks/useIdleLogout";
+import { CrisisWatchDialog } from "@/components/shared/CrisisWatchDialog";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -63,6 +64,7 @@ export default function AppShellAdornments() {
       <Toaster />
       <OfflineIndicator />
       <IdleLogoutWarning />
+      <CrisisWatchDialog />
     </TheraMomentProvider>
   );
 }

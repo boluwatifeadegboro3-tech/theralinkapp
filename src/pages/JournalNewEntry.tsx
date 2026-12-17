@@ -15,6 +15,7 @@ import { rememberFromText } from '@/lib/memory';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { MemoryJournalPrompts } from '@/components/journal/MemoryJournalPrompts';
 import { TheraWritingSuggestion } from '@/components/journal/TheraWritingSuggestion';
+import { noticeWriting } from '@/lib/crisisWatch';
 
 // No character limit on journal body — write as much as you want.
 const CREAM = 'hsl(var(--cream))';
@@ -117,6 +118,7 @@ export default function JournalNewEntry() {
       if (error) throw error;
       draft.clear();
       titleDraft.clear();
+      noticeWriting([finalTitle, trimmed]);
       try { window.dispatchEvent(new CustomEvent('theralink:journal-saved')); } catch {}
       rememberFromText({ text: `${finalTitle}\n\n${trimmed}`, source_type: 'journal' });
       triggerIntelligenceUpdate();

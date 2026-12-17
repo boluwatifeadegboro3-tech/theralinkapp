@@ -1,4 +1,5 @@
 import { useState, useEffect, memo } from 'react';
+import { noticeWriting } from '@/lib/crisisWatch';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/lib/auth';
@@ -69,6 +70,7 @@ export const ReflectionWriter = memo(function ReflectionWriter({ open, onOpenCha
       if (error) throw error;
     },
     onSuccess: () => {
+      noticeWriting(text);
       queryClient.invalidateQueries({ queryKey: ['daily-goals'] });
       queryClient.invalidateQueries({ queryKey: ['today-checkin-reflection'] });
       toast({

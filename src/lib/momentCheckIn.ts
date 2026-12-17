@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { noticeWriting } from '@/lib/crisisWatch';
 
 /**
  * Dual-write path for the 13 Moment flows onto check_ins
@@ -44,7 +45,7 @@ export async function saveMomentCheckIn({
   void import("@/lib/activationAnalytics")
     .then(({ fireActivation }) => fireActivation("first_moment_used", userId, { moment_type: momentType ?? null }))
     .catch(() => { /* non-critical */ });
-  return supabase.from("check_ins").insert({
+  const result = await supabase.from("check_ins").insert({
     user_id: userId,
     entry_type: "moment",
     mode: "moment",
@@ -53,4 +54,6 @@ export async function saveMomentCheckIn({
     trigger_text: triggerText?.trim() || null,
     helped_response: helpedResponse ?? null,
   });
+  if (!result.error) noticeWriting([freeText, triggerText]);
+  return result;
 }
