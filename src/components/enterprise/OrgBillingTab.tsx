@@ -6,6 +6,7 @@ import { BrandLoader } from '@/components/BrandLoader';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { format } from '@/lib/dateFormat';
+import { goToPayment } from '@/lib/goToPayment';
 
 interface OrganizationLicense {
   id: string;
@@ -70,7 +71,7 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
       });
       if (error) throw error;
       if (data?.url) {
-        window.location.href = data.url;
+        goToPayment(data.url);
       } else {
         throw new Error('No portal URL returned');
       }

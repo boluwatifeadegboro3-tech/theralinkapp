@@ -3,6 +3,7 @@ import { MessageCircleHeart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { goToPayment } from '@/lib/goToPayment';
 
 /** Shown after the free 100 Thera replies a day: optional £4.99/month for up to 1,000. */
 export function TheraPlusUpgradeCard() {
@@ -17,7 +18,7 @@ export function TheraPlusUpgradeCard() {
       toast({ title: 'The upgrade could not start', description: 'Please try again in a moment.', variant: 'destructive' });
       return;
     }
-    window.location.assign(data.url);
+    goToPayment(data.url);
   };
   return (
     <div role="status" className="mx-auto mb-3 w-full max-w-2xl rounded-2xl border border-card-border bg-card p-4">

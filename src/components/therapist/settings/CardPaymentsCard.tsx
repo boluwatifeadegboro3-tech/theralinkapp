@@ -8,6 +8,7 @@ import { useToast } from '@/hooks/use-toast';
 import { readFunctionError } from '@/lib/functionError';
 import { useSearchParams } from 'react-router-dom';
 import { connectState, type StripeConnectStatus } from '@/lib/stripeConnectStatus';
+import { goToPayment } from '@/lib/goToPayment';
 
 type Status = StripeConnectStatus;
 
@@ -88,7 +89,7 @@ export function CardPaymentsCard({ variant = 'default' }: { variant?: 'default' 
       tab.opener = null;
       tab.location.href = data.url as string;
     } else {
-      window.location.href = data.url as string;
+      goToPayment(data.url as string);
     }
   };
 

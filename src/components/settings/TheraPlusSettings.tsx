@@ -9,6 +9,7 @@ import {
 import { BrandLoader } from '@/components/BrandLoader';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { goToPayment } from '@/lib/goToPayment';
 
 export interface TheraPlusStatus {
   plan: 'free' | 'plus';
@@ -53,7 +54,7 @@ export function TheraPlusSettings() {
     setBusy(null);
     if (data?.already_active) { void load(); return; }
     if (error || !data?.url) { tryAgain(); return; }
-    window.location.assign(data.url);
+    goToPayment(data.url);
   };
 
   const change = async (action: 'cancel' | 'resume') => {
@@ -69,7 +70,7 @@ export function TheraPlusSettings() {
 
   const openPortal = async () => {
     setBusy('portal');
-    try { const { url } = await call('portal'); window.location.assign(url); } catch { tryAgain(); setBusy(null); }
+    try { const { url } = await call('portal'); goToPayment(url); } catch { tryAgain(); setBusy(null); }
   };
 
   if (!status && !failed) return <div className="flex justify-center py-10"><BrandLoader /></div>;

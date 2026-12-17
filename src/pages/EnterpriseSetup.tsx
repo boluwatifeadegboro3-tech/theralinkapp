@@ -11,6 +11,7 @@ import orgPhoto from '@/assets/auth-misty-river.webp';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { goToPayment } from '@/lib/goToPayment';
 
 const getOrganizationTypes = (t: TFunction) => [
   { value: 'company', label: t('setupPage.orgTypes.company') },
@@ -264,7 +265,7 @@ export default function EnterpriseSetup() {
           checkoutWindow.location.href = data.url;
         } else {
           // Fallback if popup was blocked
-          window.location.href = data.url;
+          goToPayment(data.url);
         }
       } else {
         throw new Error('No checkout URL returned');
