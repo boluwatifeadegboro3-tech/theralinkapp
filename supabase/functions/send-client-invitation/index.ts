@@ -267,7 +267,6 @@ Deno.serve(async (req) => {
       ok: true,
       invitationId: inserted.id,
       status: 'pending',
-      matchedExistingUser: !!invitedUserId,
       emailSent: !emailErr,
       inviteUrl,
       expiresAt: inserted.expires_at,

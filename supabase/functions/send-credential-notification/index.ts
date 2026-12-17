@@ -227,7 +227,19 @@ const handler = async (req: Request): Promise<Response> => {
 
     const supabaseClient = createClient(supabaseUrl, serviceKey);
 
-    const { type, therapistId, rejectionReason }: NotificationRequest = await req.json();
+    const raw = await req.json().catch(() => ({}));
+    const type = raw?.type as NotificationRequest["type"];
+    const therapistId = typeof raw?.therapistId === "string" ? raw.therapistId : "";
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(therapistId)) {
+      return new Response(JSON.stringify({ error: "bad_request" }), {
+        status: 400, headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
+    // The reason is plain text only: no markup, no links, and a fixed length,
+    // so the branded email cannot carry someone else's message.
+    const rejectionReason = typeof raw?.rejectionReason === "string"
+      ? raw.rejectionReason.replace(/<[^>]*>/g, " ").replace(/https?:\/\/\S+/gi, "").replace(/\bwww\.\S+/gi, "").replace(/\s+/g, " ").trim().slice(0, 500)
+      : undefined;
     logStep("Received request", { type, therapistId, rejectionReason: rejectionReason ? "provided" : "none" });
 
     // Fetch therapist profile

@@ -316,7 +316,43 @@ const handler = async (req: Request): Promise<Response> => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
     );
 
-    const { type, therapistId, circleId, rate, sessionId }: NotificationRequest = await req.json();
+    const raw = await req.json().catch(() => ({}));
+    const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const optId = (v: unknown) => (v === undefined || v === null || v === "" ? undefined : v);
+    const badRequest = () => new Response(JSON.stringify({ error: "bad_request" }), {
+      status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+    const type = raw?.type as NotificationRequest["type"];
+    if (!["assignment_created", "session_approved", "session_rejected"].includes(type)) return badRequest();
+    for (const v of [raw?.therapistId, raw?.circleId, raw?.sessionId]) {
+      if (optId(v) !== undefined && (typeof v !== "string" || !UUID.test(v))) return badRequest();
+    }
+    const circleId = optId(raw?.circleId) as string | undefined;
+    const sessionId = optId(raw?.sessionId) as string | undefined;
+    let therapistId = optId(raw?.therapistId) as string | undefined;
+    const rate = typeof raw?.rate === "number" && raw.rate >= 0 && raw.rate <= 10000 ? raw.rate : undefined;
+
+    // The recipient comes from the real record, never from the request alone:
+    // session emails go to the session's own moderator, assignment emails only
+    // to someone who is actually assigned to that circle.
+    if (type === "assignment_created") {
+      if (!therapistId || !circleId) return badRequest();
+      const { data: assignment } = await supabaseClient
+        .from("circle_moderator_assignments")
+        .select("id")
+        .eq("therapist_user_id", therapistId)
+        .eq("circle_id", circleId)
+        .limit(1)
+        .maybeSingle();
+      if (!assignment) {
+        return new Response(JSON.stringify({ error: "not_assigned" }), {
+          status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+    } else {
+      if (!sessionId) return badRequest();
+      therapistId = undefined;
+    }
     logStep("Received request", { type, therapistId, circleId, rate, sessionId });
 
     let therapistEmail: string | null = null;

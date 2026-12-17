@@ -38,6 +38,8 @@ Deno.serve(async (req) => {
     if (!parsed.success) return new Response(JSON.stringify({ error: 'bad_request' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
 
     const admin = createClient(supabaseUrl, serviceKey)
+    // Plain text only in the email the requester receives: no markup or links.
+    const note = String(parsed.data.note ?? '').replace(/<[^>]*>/g, ' ').replace(/https?:\/\/\S+/gi, '').replace(/\bwww\.\S+/gi, '').replace(/\s+/g, ' ').trim().slice(0, 300)
     const { data: reqRow } = await admin.from('public_session_requests').select('*').eq('id', parsed.data.requestId).single()
     if (!reqRow) return new Response(JSON.stringify({ error: 'not_found' }), { status: 404, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
     if (reqRow.therapist_user_id !== user.id) return new Response(JSON.stringify({ error: 'forbidden' }), { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
@@ -66,7 +68,7 @@ Deno.serve(async (req) => {
       })
     } else {
       await admin.from('public_session_requests').update({
-        status: 'declined', responded_at: new Date().toISOString(), decline_reason: parsed.data.note ?? null,
+        status: 'declined', responded_at: new Date().toISOString(), decline_reason: note || null,
       }).eq('id', reqRow.id)
 
       await invokeAppEmail({
@@ -75,7 +77,7 @@ Deno.serve(async (req) => {
           templateName: 'client-session-request-declined',
           recipientEmail: reqRow.requester_email,
           idempotencyKey: `psr-decline-${reqRow.id}`,
-          templateData: { requesterName: reqRow.requester_name, therapistName, note: parsed.data.note ?? '' },
+          templateData: { requesterName: reqRow.requester_name, therapistName, note },
         },
       })
     }
