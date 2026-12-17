@@ -1,4 +1,6 @@
 import { SessionClientBrief } from '@/components/session/SessionClientBrief';
+import { parseSessionBrief } from '@/lib/sessionBrief';
+import { SessionBriefView } from '@/components/therapist/SessionBriefView';
 import { SessionAgenda } from '@/components/session/SessionAgenda';
 import { BrandLoader } from '@/components/BrandLoader';
 import { SplashScreen } from '@/components/SplashScreen';
@@ -699,7 +701,12 @@ export default function TherapistClient() {
         )}
 
         {/* Session Prep Result */}
-        {sessionPrep && (
+        {sessionPrep && parseSessionBrief(sessionPrep) && (
+          <div className="mb-6">
+            <SessionBriefView brief={parseSessionBrief(sessionPrep)!} />
+          </div>
+        )}
+        {sessionPrep && !parseSessionBrief(sessionPrep) && (
           <Card className="mb-6 border-primary/30 bg-primary/5">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">

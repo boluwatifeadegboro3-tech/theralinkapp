@@ -198,6 +198,13 @@ export type Database = {
             referencedRelation: "check_ins"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "action_completions_checkin_id_fkey"
+            columns: ["checkin_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_shared_check_ins"
+            referencedColumns: ["id"]
+          },
         ]
       }
       admin_settings: {
@@ -586,6 +593,13 @@ export type Database = {
             referencedRelation: "check_ins"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "check_in_dimensions_check_in_id_fkey"
+            columns: ["check_in_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_shared_check_ins"
+            referencedColumns: ["id"]
+          },
         ]
       }
       check_in_metadata: {
@@ -625,6 +639,13 @@ export type Database = {
             referencedRelation: "check_ins"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "check_in_metadata_checkin_id_fkey"
+            columns: ["checkin_id"]
+            isOneToOne: true
+            referencedRelation: "therapist_shared_check_ins"
+            referencedColumns: ["id"]
+          },
         ]
       }
       check_in_themes: {
@@ -656,6 +677,13 @@ export type Database = {
             columns: ["check_in_id"]
             isOneToOne: false
             referencedRelation: "check_ins"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "check_in_themes_check_in_id_fkey"
+            columns: ["check_in_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_shared_check_ins"
             referencedColumns: ["id"]
           },
         ]
@@ -4366,6 +4394,13 @@ export type Database = {
             columns: ["checkin_id"]
             isOneToOne: false
             referencedRelation: "check_ins"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "risk_flags_checkin_id_fkey"
+            columns: ["checkin_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_shared_check_ins"
             referencedColumns: ["id"]
           },
         ]
@@ -9141,6 +9176,10 @@ export type Database = {
       }
       therapist_accepts_card_payments: {
         Args: { _therapist_id: string }
+        Returns: boolean
+      }
+      therapist_can_view_check_in: {
+        Args: { _check_in_id: string }
         Returns: boolean
       }
       therapist_can_view_client: {

@@ -18,6 +18,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import type { Client } from './types';
+import { parseSessionBrief } from '@/lib/sessionBrief';
+import { SessionBriefView } from './SessionBriefView';
 
 interface SessionPrepTabProps {
   activeClients: Client[];
@@ -145,7 +147,8 @@ export function SessionPrepTab({
   const [copied, setCopied] = useState(false);
   const [savingToNotes, setSavingToNotes] = useState(false);
 
-  const parsedSections = sessionPrep ? parseSessionPrep(sessionPrep, t) : [];
+  const brief = parseSessionBrief(sessionPrep);
+  const parsedSections = sessionPrep && !brief ? parseSessionPrep(sessionPrep, t) : [];
 
   const selectedClient = activeClients.find(c => (c.client_user_id || c.external_client_id) === selectedClientId);
   const clientName = selectedClient?.profile.nickname || t('sessionPrep.clientFallback');
@@ -228,7 +231,7 @@ export function SessionPrepTab({
             </SelectContent>
           </Select>
         )}
-        {sessionPrep && <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">{t('sessionPrep.sourceNote', 'Written with AI from what your client shared and what you recorded. It never diagnoses; check it against your own notes.')}</p>}
+        {sessionPrep && !brief && <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">{t('sessionPrep.sourceNote', 'Written with AI from what your client shared and what you recorded. It never diagnoses; check it against your own notes.')}</p>}
       </div>
         <div className="space-y-4">
           {isLoading && (
@@ -243,9 +246,9 @@ export function SessionPrepTab({
               {/* Header strip with client name + meta + action buttons */}
               <div className="rounded-xl border border-border/60 bg-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h4 className="font-semibold text-sm">{t('sessionPrep.summaryTitle')}. {clientName}</h4>
-                  <Badge variant="secondary" className="text-[10px]">AI</Badge>
-                  {generatedAt && (
+                  <h4 className="font-semibold text-sm">{brief ? clientName : `${t('sessionPrep.summaryTitle')}. ${clientName}`}</h4>
+                  {!brief && <Badge variant="secondary" className="text-[10px]">AI</Badge>}
+                  {generatedAt && !brief && (
                     <Badge variant="outline" className="text-[10px] gap-1 text-muted-foreground">
                       <Clock className="h-2.5 w-2.5" />
                       {t('sessionPrep.cached')}
@@ -281,7 +284,9 @@ export function SessionPrepTab({
                 </div>
               </div>
 
-              {parsedSections.length > 0 ? (
+              {brief ? (
+                <SessionBriefView brief={brief} />
+              ) : parsedSections.length > 0 ? (
                 parsedSections.map((section, i) => {
                   const lines = section.content.split('\n').map(l => l.trim()).filter(Boolean);
                   const bulletLines = lines.filter(l => /^-\s+/.test(l)).map(l => l.replace(/^-\s+/, ''));
