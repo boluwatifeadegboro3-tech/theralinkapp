@@ -1,6 +1,6 @@
 import type React from "react";
 import { BrandLoader } from '@/components/BrandLoader';
-import { orderForNow, slotsForHour } from '@/lib/timeOfDayFit';
+import { orderFocusSteps, interleaveByArea, homePreviewCount, nextFocusStep, homeRows } from '@/lib/focusStepOrder';
 import { invokeFn } from "@/lib/invokeFn";
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -323,8 +323,6 @@ const SLOT_META: Partial<Record<FocusSlot, { label: string; icon: React.JSX.Elem
   tonight: { label: 'Tonight', icon: <Moon className="h-4 w-4" /> },
 };
 
-const SLOT_ORDER: FocusSlot[] = ['right_now', 'later_today', 'this_afternoon', 'tonight'];
-
 /** A completed action's own "did that help?" rating — one per action, not one per day. */
 type FeelingKey = 'helpful' | 'difficult';
 
@@ -332,14 +330,6 @@ const FEELING_TO_HELPFUL: Record<FeelingKey, boolean> = {
   helpful: true,
   difficult: false,
 };
-
-/** Named slots first in time-of-day order, then extra_N slots numerically. */
-function slotRank(slot: FocusSlot): number {
-  const base = SLOT_ORDER.indexOf(slot);
-  if (base >= 0) return base;
-  const m = /^extra_(\d+)$/.exec(slot);
-  return m ? 100 + Number(m[1]) : 999;
-}
 
 function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const { t } = useTranslation('dashboard');
@@ -447,47 +437,10 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   // removed, and the plan is no longer capped at one action per slot.
   // Steps are grouped by the focus area they belong to, so the expanded list
   // reads as "this area → its steps" rather than one undifferentiated pile.
-  const allActions = useMemo(() => {
-    const timely = orderForNow(recs);
-    const nowSlots = slotsForHour(new Date().getHours());
-    const nowFirst = (r: FocusRecommendation) => (nowSlots.includes(r.slot) ? 0 : 1);
-    const order = new Map<string, number>();
-    [...timely]
-      .sort((a, b) => nowFirst(a) - nowFirst(b) || slotRank(a.slot) - slotRank(b.slot))
-      .forEach((r) => {
-        const key = r.concern ?? '';
-        if (!order.has(key)) order.set(key, order.size);
-      });
-    return [...timely].sort(
-      (a, b) =>
-        nowFirst(a) - nowFirst(b) ||
-        (order.get(a.concern ?? '') ?? 99) - (order.get(b.concern ?? '') ?? 99) ||
-        slotRank(a.slot) - slotRank(b.slot),
-    );
-  }, [recs]);
-  // The collapsed preview interleaves one step per focus area at a time
-  // (round-robin) instead of exhausting one area's steps before the next
-  // area shows up at all — otherwise, with several focus areas selected,
-  // only the first one would be visible until "view more" was tapped.
-  const previewActions = useMemo(() => {
-    const groups = new Map<string, FocusRecommendation[]>();
-    const groupOrder: string[] = [];
-    for (const r of allActions) {
-      const key = r.concern ?? '';
-      if (!groups.has(key)) { groups.set(key, []); groupOrder.push(key); }
-      groups.get(key)!.push(r);
-    }
-    const out: FocusRecommendation[] = [];
-    for (let i = 0; out.length < allActions.length; i++) {
-      let addedAny = false;
-      for (const key of groupOrder) {
-        const item = groups.get(key)![i];
-        if (item) { out.push(item); addedAny = true; }
-      }
-      if (!addedAny) break;
-    }
-    return out;
-  }, [allActions]);
+  const allActions = useMemo(() => orderFocusSteps(recs), [recs]);
+  // Home interleaves one step per focus area at a time, so every chosen area
+  // shows before "See all". Shared with /focus/steps so both lists agree.
+  const previewActions = useMemo(() => interleaveByArea(allActions), [allActions]);
   // Long plans (several focus areas) stay readable: first three, then the
   // rest behind "View more steps" (which opens /focus/steps) — nothing is
   // dropped, every concern's steps are still there, just one tap away.
@@ -495,10 +448,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   // rest, and the card was taking up a disproportionate share of the
   // dashboard's first screen.
   // One step per focus area at least, so no chosen area is hidden.
-  const areaCount = new Set(allActions.map((r) => r.concern ?? '')).size;
-  const previewCount = Math.max(2, areaCount);
+  const previewCount = useMemo(() => homePreviewCount(allActions), [allActions]);
   // Home shows the first few; "See all" opens the full list on /focus/steps.
-  const actions = previewActions.slice(0, previewCount);
+  const actions = useMemo(() => previewActions.slice(0, previewCount), [previewActions, previewCount]);
   const foldableCount = allActions.length - Math.min(previewCount, allActions.length);
   // Every not-yet-done step with somewhere to go — opening one of these
   // starts a sequence so finishing it there returns to the next one
@@ -711,15 +663,11 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         // The next step comes from the whole day, so a hidden unfinished step
         // still surfaces once the visible ones are done.
         const startHere = hasCheckedIn === false && !safetyMode;
-        const next = startHere ? null : previewActions.find((r) => r.status !== 'completed') ?? null;
+        const next = startHere ? null : nextFocusStep(previewActions);
         const openRoute = (r: (typeof actions)[number]) =>
           r.route && !r.route.startsWith('/focus/action/') ? r.route : null;
         // Reads top to bottom like the day: finished steps, then the next one, then the rest.
-        const rank = (r: (typeof actions)[number]) => (r.status === 'completed' ? 0 : r === next ? 1 : 2);
-        const rows = (next && !actions.includes(next) ? [...actions, next] : actions)
-          .map((r, i) => ({ r, i }))
-          .sort((x, y) => rank(x.r) - rank(y.r) || x.i - y.i)
-          .map(({ r }) => r);
+        const rows = homeRows(previewActions, previewCount, next);
         // Steps are numbered in the order they appear; the link names the next one after them.
         const stepNo = (r: (typeof rows)[number]) => rows.indexOf(r) + 1;
         const firstHidden = rows.length < allActions.length ? rows.length : -1;
