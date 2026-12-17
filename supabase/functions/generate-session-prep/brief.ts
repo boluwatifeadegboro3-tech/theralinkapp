@@ -5,13 +5,23 @@
 
 export const BRIEF_HEADINGS = [
   'Safety',
+  'Their week',
   'In their words',
-  'What has been going on',
+  'What they are going through',
+  'They may not bring up',
   'They want to talk about',
-  'Start with',
+  'Focus for this session',
   'From your earlier notes',
   'Plan and goals',
 ] as const;
+
+/** Phrases people use when something is hard to put into words. */
+const HARD_TO_SAY = /\b(don'?t know (why|how|what)|do not know (why|how|what)|can'?t (explain|describe|put (it )?into words|say why)|hard to (explain|describe|say|put into words)|not sure (why|what|how)|no idea why|for no reason|something (feels|felt) (off|wrong)|idk|weird feeling|can'?t pin (it )?down)\b/i;
+
+/** Their own lines that sound like they struggled to explain something. */
+export function findHardToSay(words: { text: string; source: string; date: string }[]): string[] {
+  return words.filter((w) => HARD_TO_SAY.test(w.text)).slice(-3).map((w) => `"${w.text}" (${w.source}, ${w.date})`);
+}
 
 export interface BriefDataset {
   client: { name: string; goals: string[]; copingPatterns?: string[]; profileNotes?: string };
@@ -26,6 +36,8 @@ export interface BriefDataset {
   inTheirWords: { text: string; source: string; date: string }[];
   /** Moments they used since the last session and what they said helped. */
   momentsUsed?: string[];
+  /** Their lines that sound hard to put into words, with where and when. */
+  hardToSay?: string[];
   practices: { sent: number; completed: number; overdue: string[]; items: string[] };
   toolsUsed: string[];
   clientTopics: string[];
@@ -48,33 +60,43 @@ Rules:
 - Never give mood, stress, sleep or energy ratings or scores, and never describe them as numbers or trends. Work from their words.
 - Report only what is in the data. A single entry is not a pattern. Never invent a cause.
 - Plain clinical English. No internal names, codes, snake_case or JSON keys. No introduction, no closing remarks, no bold or markdown other than what is shown below.
-- Keep every line under 30 words.
+- Keep every line under 28 words. Short is better than complete.
+
+The brief exists so the therapist walks in already knowing how the client's time since the last session went, what they are going through, what they may have forgotten or may not know how to explain, and what to focus on.
 
 Output exactly these numbered headings, in this order, with lines in exactly these shapes:
 
 1. Safety
 One line per open risk flag or unreviewed safeguarding alert, with its date, starting "- ". If there is none, write exactly "- No open safety flags or alerts."
 
-2. In their words
+2. Their week
+One or two plain sentences, no bullet: how the time since the last session went for them, in order, naming the main events and people and any turn it took (for example "A hard start after the Monday review at work; steadier from Thursday once they talked to their sister."). If there is nothing, write "Nothing recorded since you last met."
+
+3. In their words
 At most two lines, the most telling short quotes from inTheirWords since the last session, each shaped exactly:
 - "quote" | source · date
 Use the source and date given. If there is nothing, write "- Nothing written since you last met."
 
-3. What has been going on
-Two to four lines, most important first, each shaped exactly:
+4. What they are going through
+Two or three lines, most important first, each shaped exactly:
 - [tag] sentence
-The tag is one to three words: how often it came up ("4 of 6", "3 entries"), "New" for something first mentioned since the last session, "Helped" for what they said helped or practices done, or "Overdue" for practice not done. Name situations and people concretely (the manager, the Friday deadline, their sister). Include the Moments they used and what they said helped, and how their practices went. If there is nothing, write "- [Quiet] No entries since you last met."
+The tag is one to three words: how often it came up ("4 of 6", "3 entries"), "New" for something first mentioned since the last session, or "Helped" for what they said helped, a Moment that helped or a practice done. Name situations and people concretely (the manager, the Friday deadline, their sister). If there is nothing, write "- [Quiet] No entries since you last met."
 
-4. They want to talk about
+5. They may not bring up
+Up to three lines, each shaped exactly:
+- [tag] sentence
+Things the client may forget or find hard to say in the room. Tags: "Hard to say" for something they struggled to put into words or kept circling without naming (use hardToSay and their words); "Went quiet" for something they wrote about early in the gap and not since; "Not done" for a practice not done; "Coming up" for a date or event ahead from earlier notes; "From last time" for something agreed last session they have not mentioned. Say what it is and, for "Hard to say", a gentle way in. If there is nothing, write "- Nothing stands out."
+
+6. They want to talk about
 Topics the client added, word for word, as "- From them: topic". Then topics the therapist added as "- From you: topic". If none, write "- No topics added."
 
-5. Start with
-One line starting "Focus: " naming the single most useful place to start and why, tied to the evidence above, and anything to leave time for. Then up to two lines starting "- Ask: " with an open question phrased as the therapist would say it aloud, in quotation marks.
+7. Focus for this session
+One line starting "Focus: " naming the single most useful focus and why, tied to the evidence above, and anything to leave time for. Then up to two lines starting "- Ask: " with an open question phrased as the therapist would say it aloud, in quotation marks.
 
-6. From your earlier notes
+8. From your earlier notes
 Up to four lines from the therapist's earlier session notes that still matter today, each with the note's date: what was agreed, dates or events coming up (say if the date has passed), and anything they wrote to pick up. If there are none, write "- No earlier session notes saved."
 
-7. Plan and goals
+9. Plan and goals
 Up to four lines: what they are working on, each goal and where it stands, and the review date if near or past. If there is no plan, write "- No treatment plan saved yet."
 
 End with one final line starting "Based on:" stating what this rests on, for example "Based on: 6 check-ins, 3 Moments and 2 practices since Mon 3 Mar."`;
@@ -93,7 +115,6 @@ export function buildFallbackBrief(d: BriefDataset): string {
   if (m.checkInsSinceLastSession > 0) going.push(`[${plural(m.checkInsSinceLastSession, 'check-in')}] Since ${d.sinceLastSessionLabel}.${m.dominantEmotionWords.length ? ` Feelings chosen most: ${m.dominantEmotionWords.slice(0, 4).join(', ')}.` : ''}`);
   (d.momentsUsed ?? []).slice(-2).forEach((u) => going.push(`[Moment] ${u}`));
   if (d.practices.sent) going.push(`[Practices] ${d.practices.completed} of ${d.practices.sent} practices done.`);
-  d.practices.overdue.slice(0, 2).forEach((o) => going.push(`[Overdue] ${o}`));
   const bring = [...d.clientTopics.map((t) => `From them: ${t}`), ...d.therapistTopics.slice(0, 3).map((t) => `From you: ${t}`)];
   const planLines = d.plan
     ? [
@@ -102,26 +123,40 @@ export function buildFallbackBrief(d: BriefDataset): string {
         ...(d.plan.reviewDate ? [`Review date: ${d.plan.reviewDate}`] : []),
       ]
     : [];
+  const notMentioned = [
+    ...(d.hardToSay ?? []).slice(0, 2).map((h) => `[Hard to say] They wrote ${h}.`),
+    ...d.practices.overdue.slice(0, 2).map((o) => `[Not done] ${o}`),
+    ...d.carriedFromLastNote.slice(0, 1).map((t) => `[From last time] ${t}`),
+  ];
+  const week = m.checkInsSinceLastSession || d.inTheirWords.length
+    ? `Since ${d.sinceLastSessionLabel}: ${plural(m.checkInsSinceLastSession, 'check-in')}${d.momentsUsed?.length ? `, ${plural(d.momentsUsed.length, 'Moment')}` : ''} and ${plural(d.inTheirWords.length, 'piece')} of writing shared.`
+    : 'Nothing recorded since you last met.';
   const lines = [
     '1. Safety',
     ...list(safety, 'No open safety flags or alerts.', 6),
     '',
-    '2. In their words',
+    '2. Their week',
+    week,
+    '',
+    '3. In their words',
     ...list(quotes, 'Nothing written since you last met.', 2),
     '',
-    '3. What has been going on',
-    ...list(going, '[Quiet] No entries since you last met.', 4),
+    '4. What they are going through',
+    ...list(going, '[Quiet] No entries since you last met.', 3),
     '',
-    '4. They want to talk about',
+    '5. They may not bring up',
+    ...list(notMentioned, 'Nothing stands out.', 3),
+    '',
+    '6. They want to talk about',
     ...list(bring, 'No topics added.', 6),
     '',
-    '5. Start with',
+    '7. Focus for this session',
     d.clientTopics.length ? `Focus: Start with what they asked to talk about: ${d.clientTopics[0]}.` : 'Focus: The written suggestions are unavailable right now, so this brief lists the records only.',
     '',
-    '6. From your earlier notes',
+    '8. From your earlier notes',
     ...list([...d.carriedFromLastNote.map((t) => `To pick up from your last note: ${t}`), ...(d.earlierSessions ?? [])], 'No earlier session notes saved.', 4),
     '',
-    '7. Plan and goals',
+    '9. Plan and goals',
     ...list(planLines, 'No treatment plan saved yet.', 4),
     '',
     `Based on: ${plural(m.checkInsSinceLastSession, 'check-in')}, ${plural(d.practices.sent, 'practice')} and ${plural(d.clientTopics.length, 'topic')} since ${d.sinceLastSessionLabel}.`,

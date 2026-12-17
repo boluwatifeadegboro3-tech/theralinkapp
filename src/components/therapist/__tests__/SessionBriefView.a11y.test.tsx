@@ -5,8 +5,10 @@ import { SessionBriefView } from '../SessionBriefView';
 
 const brief = {
   safety: ['Open flag: Tue 4 Mar: Hopeless wording'],
+  week: 'A hard start at work; steadier from Thursday.',
   quotes: [{ text: 'I froze again', source: 'Check-in · Tue 4 Mar' }],
   goingOn: [{ tag: '4 of 6', text: 'Work pressure' }, { tag: 'New', text: 'Their sister came up' }],
+  mayNotSay: [{ tag: 'Hard to say', text: 'Sundays feel heavy and they do not know why.' }],
   bring: [{ from: 'them' as const, text: 'The argument with my sister' }],
   focus: 'The freeze with the manager.',
   questions: ['What happened just before you froze?'],
@@ -22,6 +24,8 @@ describe('SessionBriefView', () => {
     fireEvent.click(screen.getByRole('button', { name: /plan and goals/i }));
     expect(screen.getByText('Mon 17 Feb: agreed to tell her sister')).toBeInTheDocument();
     expect(screen.getByText(/Open flag/)).toBeInTheDocument();
+    expect(screen.getByText(/steadier from Thursday/)).toBeInTheDocument();
+    expect(screen.getByText(/Sundays feel heavy/)).toBeInTheDocument();
     expect(screen.queryByText(/\/5/)).toBeNull();
     expect(await axe(container)).toHaveNoViolations();
   });

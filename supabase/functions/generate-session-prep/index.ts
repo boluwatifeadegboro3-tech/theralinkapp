@@ -2,7 +2,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
 import { verifyJwt } from "../_shared/auth.ts";
 import { requireAiConsent } from "../_shared/ai-consent.ts";
-import { BRIEF_SYSTEM_PROMPT, buildFallbackBrief, type BriefDataset } from "./brief.ts";
+import { BRIEF_SYSTEM_PROMPT, buildFallbackBrief, findHardToSay, type BriefDataset } from "./brief.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -262,7 +262,7 @@ Deno.serve(async (req) => {
         })),
         ...reflectionEntries.filter((r) => new Date(r.date) >= sinceDate).map((r) => ({ at: r.date, text: compactText(r.text.split(' | ').pop(), 220), source: 'Reflection' })),
         ...journalEntries.filter((j) => new Date(j.date) >= sinceDate).map((j) => ({ at: j.date, text: j.text, source: j.source || 'Writing' })),
-      ].filter((e) => e.text).sort((a, b) => +new Date(a.at) - +new Date(b.at)).slice(-10).map((e) => ({ text: e.text, source: e.source, date: dateOnly(e.at) })),
+      ].filter((e) => e.text).sort((a, b) => +new Date(a.at) - +new Date(b.at)).slice(-16).map((e) => ({ text: e.text, source: e.source, date: dateOnly(e.at) })),
       momentsUsed: checkIns.filter((c) => c.entry_type === 'moment' && new Date(c.created_at) >= sinceDate).map((c) => `${human(c.moment_type || 'Moment')} on ${dateOnly(c.created_at)}${c.helped_response ? `; said it helped: ${compactText(human(c.helped_response), 120)}` : ''}`).slice(-8),
       carryingEntries,
       reflectionEntries,
@@ -304,6 +304,7 @@ Deno.serve(async (req) => {
       clinicalTimeline: clinicalTimeline.map((e) => `${dateOnly(e.date)} — ${e.event}`),
     };
 
+    dataset.hardToSay = findHardToSay(dataset.inTheirWords);
     const systemPrompt = BRIEF_SYSTEM_PROMPT;
 
     const userPrompt = `Write the pre-session brief from this dataset. Everything dated before the last session is background only.

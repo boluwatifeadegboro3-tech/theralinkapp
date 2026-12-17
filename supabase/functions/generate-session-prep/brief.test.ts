@@ -13,7 +13,7 @@ const empty: BriefDataset = {
   lowestDays: [], clinicalTimeline: [],
 };
 
-Deno.test("the brief has its seven sections in order, matching the instructions", () => {
+Deno.test("the brief has its nine sections in order, matching the instructions", () => {
   const brief = buildFallbackBrief(empty);
   let last = -1;
   BRIEF_HEADINGS.forEach((h, i) => {
@@ -29,6 +29,8 @@ Deno.test("with nothing recorded it says so and invents nothing", () => {
   assert(brief.includes("No open safety flags or alerts."));
   assert(brief.includes("Nothing written since you last met."));
   assert(brief.includes("No topics added."));
+  assert(brief.includes("Nothing stands out."));
+  assert(brief.includes("Nothing recorded since you last met."));
   assert(brief.includes("No earlier session notes saved."));
   assert(brief.includes("No treatment plan saved yet."));
   assert(!/improv|declin|pattern/i.test(brief));
