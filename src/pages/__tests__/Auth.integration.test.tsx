@@ -133,6 +133,19 @@ describe("Auth Integration Tests", () => {
       });
     });
 
+    it("emails a sign-in link for accounts without a password", async () => {
+      renderAuth();
+      fireEvent.change(screen.getByLabelText(/email/i), { target: { value: "google@example.com" } });
+      fireEvent.click(screen.getByRole("button", { name: /email me a sign-in link/i }));
+      await waitFor(() => {
+        expect(mockSupabaseClient.auth.signInWithOtp).toHaveBeenCalledWith({
+          email: "google@example.com",
+          options: { shouldCreateUser: false, emailRedirectTo: expect.stringContaining("/auth") },
+        });
+      });
+      expect(await screen.findByText(/sign-in link is on its way/i)).toBeInTheDocument();
+    });
+
     it("shows password toggle functionality", async () => {
       renderAuth();
       
