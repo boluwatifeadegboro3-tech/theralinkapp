@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { ChevronDown, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { ChevronDown, Eye, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import type { SessionBrief } from '@/lib/sessionBrief';
 
@@ -25,7 +25,7 @@ function Fold({ title, hint, items }: { title: string; hint: string; items: stri
   );
 }
 
-/** The pre-session brief: safety, their words, what has been going on, what they want, where to start. */
+/** The pre-session brief: how their week went, what they are going through, what they may not bring up, and what to focus on. */
 export function SessionBriefView({ brief }: { brief: SessionBrief }) {
   const { t } = useTranslation('therapist');
   return (
@@ -45,6 +45,13 @@ export function SessionBriefView({ brief }: { brief: SessionBrief }) {
         </p>
       )}
 
+      {brief.week && (
+        <section className={card} aria-labelledby="brief-week">
+          <h4 id="brief-week" className={eyebrow}>{t('sessionBrief.theirWeek', 'Their week')}</h4>
+          <p className="font-display text-[18px] leading-snug text-forest">{brief.week}</p>
+        </section>
+      )}
+
       {brief.quotes.length > 0 && (
         <section className={card} aria-labelledby="brief-words">
           <h4 id="brief-words" className={eyebrow}>{t('sessionBrief.inTheirWords', 'In their words')}</h4>
@@ -61,12 +68,29 @@ export function SessionBriefView({ brief }: { brief: SessionBrief }) {
 
       {brief.goingOn.length > 0 && (
         <section className={card} aria-labelledby="brief-going">
-          <h4 id="brief-going" className={eyebrow}>{t('sessionBrief.goingOn', 'What has been going on')}</h4>
+          <h4 id="brief-going" className={eyebrow}>{t('sessionBrief.goingOn', 'What they are going through')}</h4>
           <ul className="divide-y divide-border/60">
             {brief.goingOn.map((g, i) => (
               <li key={i} className="flex gap-3 py-3 text-[14.5px] leading-relaxed text-foreground first:pt-0 last:pb-0">
                 {g.tag && <span className="h-fit min-w-[76px] shrink-0 rounded-full bg-sage-pale px-2.5 py-0.5 text-center text-[12px] font-bold text-forest">{g.tag}</span>}
                 <span>{g.text}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {brief.mayNotSay.length > 0 && (
+        <section className="rounded-[22px] border border-card-border bg-sage-pale p-5 sm:p-6" aria-labelledby="brief-maynot">
+          <h4 id="brief-maynot" className={`${eyebrow} flex items-center gap-2`}>
+            <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+            {t('sessionBrief.mayNotSay', 'They may not bring up')}
+          </h4>
+          <ul className="space-y-3">
+            {brief.mayNotSay.map((m, i) => (
+              <li key={i} className="flex gap-3 text-[14.5px] leading-relaxed text-foreground">
+                {m.tag && <span className="h-fit min-w-[76px] shrink-0 rounded-full bg-card px-2.5 py-0.5 text-center text-[12px] font-bold text-forest">{m.tag}</span>}
+                <span>{m.text}</span>
               </li>
             ))}
           </ul>
@@ -91,7 +115,7 @@ export function SessionBriefView({ brief }: { brief: SessionBrief }) {
 
       {(brief.focus || brief.questions.length > 0) && (
         <section className="rounded-[22px] bg-forest p-5 text-forest-foreground sm:p-6" aria-labelledby="brief-start">
-          <h4 id="brief-start" className="mb-3 font-sans text-[11.5px] font-bold uppercase tracking-[0.14em] text-forest-foreground/75">{t('sessionBrief.startWith', 'Start with')}</h4>
+          <h4 id="brief-start" className="mb-3 font-sans text-[11.5px] font-bold uppercase tracking-[0.14em] text-forest-foreground/75">{t('sessionBrief.startWith', 'Focus for this session')}</h4>
           {brief.focus && <p className="text-[15px] leading-relaxed">{brief.focus}</p>}
           {brief.questions.length > 0 && (
             <>
