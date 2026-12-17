@@ -5,8 +5,7 @@ const empty: BriefDataset = {
   client: { name: "Jordan", goals: [] },
   sinceLastSessionLabel: "Mon 3 Mar",
   measurementSummary: {
-    checkInCount90Days: 0, checkInsSinceLastSession: 0, averageMood: "Not enough data", averageStress: "Not enough data",
-    averageSleep: "Not enough data", averageEnergy: "Not enough data", moodTrend: "Not enough data", stressTrend: "Not enough data",
+    checkInCount90Days: 0, checkInsSinceLastSession: 0,
     dominantEmotionWords: [],
   },
   inTheirWords: [], practices: { sent: 0, completed: 0, overdue: [], items: [] }, toolsUsed: [],
@@ -40,7 +39,7 @@ Deno.test("with nothing recorded it says so and invents nothing", () => {
 Deno.test("open flags lead, and the client's own topics and goals are carried through word for word", () => {
   const brief = buildFallbackBrief({
     ...empty,
-    measurementSummary: { ...empty.measurementSummary, checkInCount90Days: 6, checkInsSinceLastSession: 3, averageMood: "4.3", averageStress: "7.0", moodTrend: "Declining", stressTrend: "Increasing concern", dominantEmotionWords: ["Anxious (3)"] },
+    measurementSummary: { ...empty.measurementSummary, checkInCount90Days: 6, checkInsSinceLastSession: 3, dominantEmotionWords: ["Anxious (3)"] },
     risk: { activeRiskFlags: ["Tue 4 Mar: Low mood with hopeless wording"], recentResolvedRiskFlags: [], safeguardingAlerts: [] },
     practices: { sent: 2, completed: 1, overdue: ["Worry Tree (due Wed 5 Mar)"], items: [] },
     clientTopics: ["The argument with my sister"],
