@@ -720,7 +720,9 @@
     "freeName": "Free",
     "freeAlways": "always",
     "freeSmall": "No card. No adverts.",
-    "whatLeadShort": "Support for hard days. Use it on your own, or alongside therapy."
+    "whatLeadShort": "Support for hard days. Use it on your own, or alongside therapy.",
+    "hw4BodyCbt": "Thera is the AI companion that knows what you chose. It helps you work out what to say, what to do next and which CBT, ACT or DBT exercise fits.",
+    "endFree": "Free for you. Not a trial."
   },
   "therapistLanding": {
     "pc1Title": "Walk in already knowing",
