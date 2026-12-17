@@ -41,7 +41,7 @@ export function NudgeTimeCard() {
     setSaving(true);
     const { error } = await supabase
       .from('profiles')
-      .update({ reminder_time: next } as any)
+      .update({ reminder_time: next, reminder_time_chosen: true } as any)
       .eq('id', user.id);
     setSaving(false);
     if (error) {

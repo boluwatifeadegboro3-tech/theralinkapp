@@ -1,5 +1,6 @@
 
 import { recentMomentWriting, formatMomentWriting } from "../_shared/moment-writing.ts";
+import { habitAdjustment, habitSummary, type StepFeedback } from "./habits.ts";
 import { verifyJwt } from "../_shared/auth.ts";// generate-focus-plan
 import { requireAiConsent } from "../_shared/ai-consent.ts";
 // Reads recent client signals, scores actions in focus_action_library,
@@ -376,7 +377,6 @@ function pickSlotBands(slot: Slot): string[] {
 }
 
 /** What the person told us about steps they did: titles, lower-cased. */
-interface StepFeedback { helped: Set<string>; notHelped: Set<string> }
 const NO_FEEDBACK: StepFeedback = { helped: new Set(), notHelped: new Set() };
 
 function scoreAction(a: LibraryAction, s: Signals, slot: Slot, seenIds: Set<string>, skipCountByCat: Map<string, number>, feedback: StepFeedback = NO_FEEDBACK): number {
@@ -386,6 +386,7 @@ function scoreAction(a: LibraryAction, s: Signals, slot: Slot, seenIds: Set<stri
   const titleKey = a.title.trim().toLowerCase();
   if (feedback.notHelped.has(titleKey)) score -= 8;
   else if (feedback.helped.has(titleKey)) score += 4;
+  score += habitAdjustment(a.category, feedback);
 
   const bands = pickSlotBands(slot);
   if (a.time_bands.some((b) => bands.includes(b))) score += 2;
@@ -1284,6 +1285,7 @@ async function composePlanActions(args: {
    * same or near-same steps — this is what actually fixes that, not just
    * the candidate-pool filtering above. */
   recentTitles?: string[];
+  habits?: string;
   today?: string;
 }): Promise<ComposedAction[]> {
   const key = Deno.env.get("LOVABLE_API_KEY");
@@ -1329,7 +1331,8 @@ Concerns to cover: ${JSON.stringify(args.concerns.map((c) => ({
 Signals: mood ${args.mood ?? "?"} /10, stress ${args.stress ?? "?"} /10, sleep ${args.sleep ?? "?"} /5, energy ${args.energy ?? "?"} /5. Local hour ${args.hour}.
 ${args.myDay ? `Their usual day, in their own words (wake, work/study, commitments, people, evenings, sleep): "${args.myDay}". Today's steps must fit around this: place each step at a real moment from THEIR day that is still ahead of the local hour (never suggest something for a time already passed), name that moment in the title or body, and never schedule a step during a commitment they named.` : "They have not described their usual day yet, so anchor steps to natural moments still ahead of the local hour."}
 ${args.momentWriting ? `Things they wrote recently in moments and exercises (their own words; use only when relevant to what they are doing now, never quote back verbatim at length):\n${args.momentWriting}\n` : ""}Theralink candidates: ${JSON.stringify(args.candidates)}
-${args.recentTitles?.length ? `Recently given (do not repeat or give a close variant of any of these): ${JSON.stringify(args.recentTitles)}` : ""}`;
+${args.recentTitles?.length ? `Recently given (do not repeat or give a close variant of any of these): ${JSON.stringify(args.recentTitles)}` : ""}
+${args.habits ?? ""}`;
 
   try {
     const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
@@ -1820,6 +1823,8 @@ Deno.serve(async (req) => {
     const seenIds = new Set<string>();
     const blockedIds = new Set<string>();
     const skipCountByCat = new Map<string, number>();
+    const doneByCat = new Map<string, number>();
+    const leftByCat = new Map<string, number>();
     // Recent step titles, newest first — handed to the AI composer as an
     // explicit "don't repeat these" list, since nothing previously told it
     // what it (or the rule-based picker) had already given this person.
@@ -1839,6 +1844,9 @@ Deno.serve(async (req) => {
       if (r.status === "skipped" && r.category) {
         skipCountByCat.set(r.category, (skipCountByCat.get(r.category) ?? 0) + 1);
       }
+      if (r.category && r.status === "completed") doneByCat.set(r.category, (doneByCat.get(r.category) ?? 0) + 1);
+      // A step from an earlier day that was never opened counts as left undone.
+      if (r.category && r.status === "pending" && r.focus_date < today) leftByCat.set(r.category, (leftByCat.get(r.category) ?? 0) + 1);
     }
 
     // The user is carrying something trauma-related, but nothing in the
@@ -1862,7 +1870,7 @@ Deno.serve(async (req) => {
       .not("found_helpful", "is", null)
       .gte("completed_at", thirtyAgoIso)
       .limit(200);
-    const stepFeedback: StepFeedback = { helped: new Set(), notHelped: new Set() };
+    const stepFeedback: StepFeedback = { helped: new Set(), notHelped: new Set(), doneByCat, leftByCat };
     for (const row of (answered as { action_title: string | null; found_helpful: boolean | null }[] | null) ?? []) {
       const key = (row.action_title ?? "").trim().toLowerCase();
       if (!key) continue;
@@ -2158,6 +2166,7 @@ Deno.serve(async (req) => {
           fallbackByConcern,
           secondaryFallbackByConcern,
           recentTitles,
+          habits: habitSummary(stepFeedback),
           today,
         });
 
