@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { AlertTriangle, RotateCcw, Home } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -12,34 +11,20 @@ interface ErrorFallbackProps {
   /**
    * 'full' (default): the whole-page crash screen. 'inline': a compact
    * banner for a boundary around one section of an otherwise-working page
-   * (e.g. PageErrorBoundary) — no noindex/title hijack, no full-viewport
+   * (e.g. PageErrorBoundary) — no full-viewport
    * centering, and no "go to dashboard" button since the rest of the page
    * is still right there.
    */
   variant?: 'full' | 'inline';
 }
 
-/** Keeps error screens out of search results while they are on screen. */
-function useNoIndex(title: string, enabled: boolean) {
-  useEffect(() => {
-    if (!enabled) return;
-    const previousTitle = document.title;
-    document.title = title;
-    const meta = document.createElement('meta');
-    meta.name = 'robots';
-    meta.content = 'noindex,nofollow';
-    document.head.appendChild(meta);
-    return () => {
-      document.title = previousTitle;
-      meta.remove();
-    };
-  }, [title, enabled]);
-}
-
 export function ErrorFallback({ error, homeLabel, onRetry, onGoHome, variant = 'full' }: ErrorFallbackProps) {
   const { t } = useTranslation('common');
   const isInline = variant === 'inline';
-  useNoIndex(`${t('errorUi.fallback.title')} | Theralink`, !isInline);
+  // The crash screen deliberately leaves the page title and robots tags alone.
+  // Google renders pages with JavaScript: if a page file failed to load during
+  // a crawl (for example just after a release), a "noindex" here removed real
+  // public pages such as Library reads from search until the next crawl.
   const message = typeof error === 'string' ? error : error?.message;
 
   if (isInline) {
