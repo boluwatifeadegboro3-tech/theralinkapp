@@ -8633,6 +8633,23 @@ export type Database = {
           resolved: boolean
         }[]
       }
+      get_client_shared_entries_for_therapist: {
+        Args: { p_before?: string; p_client_id: string; p_limit?: number }
+        Returns: {
+          before_connection: boolean
+          created_at: string
+          entry_data: Json
+          feeling_tags: string[]
+          id: string
+          kind: string
+          reflection_text: string
+          tool_type: string
+        }[]
+      }
+      get_client_shared_entry_for_therapist: {
+        Args: { p_client_id: string; p_entry_id: string; p_kind: string }
+        Returns: Json
+      }
       get_client_tool_usage_for_therapist: {
         Args: { p_client_id: string; p_therapist_id: string }
         Returns: {
@@ -8956,6 +8973,15 @@ export type Database = {
           avg_stress: number
           department_id: string
           members: number
+        }[]
+      }
+      org_team_activity: {
+        Args: { p_days?: number; p_org_id: string }
+        Returns: {
+          active: number
+          department_id: string
+          members: number
+          name: string
         }[]
       }
       org_wellbeing_trend: {
