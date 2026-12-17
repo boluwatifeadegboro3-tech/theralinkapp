@@ -410,11 +410,10 @@ export default function TherapistClient() {
     // explicitly shared with their therapist. Private entries are never fetched.
     const thirtyDaysAgo = subDays(new Date(), 30);
     const { data: checkInData } = await supabase
-      .from('check_ins')
+      .from('therapist_shared_check_ins')
       // Words and feeling tags only; therapists never see ratings.
       .select('id, created_at, reflection_text, feeling_tags')
       .eq('user_id', clientId)
-      .eq('is_shared_with_therapist', true)
       .gte('created_at', thirtyDaysAgo.toISOString())
       .order('created_at', { ascending: true });
 

@@ -42,7 +42,7 @@ export function TherapistInsightsView({ activeClients }: TherapistInsightsViewPr
     setFailed(false);
     const since = new Date(Date.now() - 14 * 86_400_000).toISOString();
     const [ci, asg, rf] = await Promise.all([
-      supabase.from('check_ins').select('user_id, created_at').in('user_id', ids).eq('is_shared_with_therapist', true).gte('created_at', since).limit(1000),
+      supabase.from('therapist_shared_check_ins').select('user_id, created_at').in('user_id', ids).gte('created_at', since).limit(1000),
       supabase.from('therapist_assignments').select('client_id, status, due_date, completed_at').eq('therapist_id', user.id).in('client_id', ids).limit(1000),
       supabase.from('risk_flags').select('user_id').in('user_id', ids).eq('resolved', false).limit(500),
     ]);
