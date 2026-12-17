@@ -67,3 +67,42 @@ describe('search-phrase reads and landing pages', () => {
     }
   });
 });
+
+import { relatedGuides, LIBRARY_LAST_REVIEWED } from '@/lib/guideSeo';
+import { renderSitemap } from '@/lib/shareMeta';
+
+describe('search extras on every read', () => {
+  it('links each read to related reads on the same subject', () => {
+    const g = PUBLIC_GUIDES.find((x) => x.id === 'cant-sleep-because-of-stress')!;
+    const related = relatedGuides(g, PUBLIC_GUIDES);
+    expect(related.length).toBeGreaterThanOrEqual(3);
+    expect(related.map((r) => r.id)).not.toContain(g.id);
+    expect(related.every((r) => r.category === 'sleep' || (r.alsoIn ?? []).some((a) => a.category === 'sleep') || /sleep|stress/i.test(`${r.title} ${r.summary}`))).toBe(true);
+    const html = renderGuideHtml(indexHtml, g);
+    expect(html).toContain('<h2>Related reads</h2>');
+    expect(html).toContain(`href="/library/${related[0].id}"`);
+  });
+
+  it('shows the review date and marks up common questions', () => {
+    const g = PUBLIC_GUIDES.find((x) => x.id === 'how-to-stop-overthinking')!;
+    const html = renderGuideHtml(indexHtml, g);
+    expect(html).toContain(`datetime="${LIBRARY_LAST_REVIEWED}"`);
+    expect(html).toContain('"dateModified":"' + LIBRARY_LAST_REVIEWED + '"');
+    expect(html).toContain('"@type":"FAQPage"');
+    expect(html).toContain('<h2>Common questions</h2>');
+  });
+
+  it('every search-phrase read answers common questions and ends with human help', () => {
+    expect(SEARCH_PHRASE_GUIDES.length).toBeGreaterThanOrEqual(50);
+    for (const g of SEARCH_PHRASE_GUIDES) {
+      expect(g.faq?.length, g.id).toBeGreaterThanOrEqual(2);
+      expect(g.summary.length, g.id).toBeLessThanOrEqual(160);
+      expect(g.sections[g.sections.length - 1].body, g.id).toContain('Get help now');
+    }
+  });
+
+  it('the sitemap carries a last-modified date for reads', () => {
+    const xml = renderSitemap(['/library/how-to-stop-overthinking'], { '/library/how-to-stop-overthinking': LIBRARY_LAST_REVIEWED });
+    expect(xml).toContain(`<lastmod>${LIBRARY_LAST_REVIEWED}</lastmod>`);
+  });
+});

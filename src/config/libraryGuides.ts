@@ -68,6 +68,10 @@ export interface LibraryGuide {
   alsoIn?: { category: LibraryGuideCategory; subtopic: string }[];
   /** Opening for "Talk it through with Thera" from this guide. */
   talkPrompt?: string;
+  /** Short questions people search, answered on the page (shown and marked up for search). */
+  faq?: { q: string; a: string }[];
+  /** Date this read was last reviewed (YYYY-MM-DD). Defaults to LIBRARY_LAST_REVIEWED. */
+  updated?: string;
 }
 
 /** Ordered subtopics for categories that group their guides. */

@@ -101,4 +101,13 @@ describe("Library accessibility", () => {
     expect(await axe(mainOf(container))).toHaveNoViolations();
     mockProfile.value = null;
   });
+  it("shows the review date, open common questions and related reads without axe violations", async () => {
+    const { container } = render(<Library />, { initialEntries: ["/library?guide=how-to-stop-overthinking"] });
+    expect(await screen.findByText("Common questions")).toBeInTheDocument();
+    expect(screen.getByText("Related reads")).toBeInTheDocument();
+    expect(screen.getByText("Last reviewed")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Why do I overthink everything\?/ }));
+    expect(await screen.findByText(/trying to feel safe or in control/)).toBeInTheDocument();
+    expect(await axe(mainOf(container))).toHaveNoViolations();
+  });
 });

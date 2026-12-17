@@ -130,8 +130,8 @@ export function canonicalUrl(pathname: string): string {
 }
 
 /** sitemap.xml for the public pages, written at build time. */
-export function renderSitemap(routes: string[] = SITEMAP_ROUTES): string {
-  const urls = routes.map((r) => `  <url>\n    <loc>${SITE_ORIGIN}${r === '/' ? '/' : r}</loc>\n  </url>`).join('\n');
+export function renderSitemap(routes: string[] = SITEMAP_ROUTES, lastmod: Record<string, string> = {}): string {
+  const urls = routes.map((r) => `  <url>\n    <loc>${SITE_ORIGIN}${r === '/' ? '/' : r}</loc>${lastmod[r] ? `\n    <lastmod>${lastmod[r]}</lastmod>` : ''}\n  </url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 

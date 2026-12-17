@@ -8,6 +8,7 @@ import fs from "fs";
 import type { Plugin } from "vite";
 import { PUBLIC_SHARE_META, SITEMAP_ROUTES, renderRouteHtml, renderSitemap } from "./src/lib/shareMeta";
 import { PUBLIC_GUIDES, PUBLIC_GUIDE_ROUTES, renderGuideHtml } from "./src/lib/publicGuides";
+import { LIBRARY_LAST_REVIEWED } from "./src/lib/guideSeo";
 import { renderLandingHtml, LANDING_ROUTES } from "./src/lib/publicLandings";
 
 // Link-preview crawlers never run JavaScript, so give every public page its
@@ -44,7 +45,7 @@ function publicPageSharePreviews(): Plugin {
         fs.writeFileSync(path.join(dir, "index.html"), page);
         fs.writeFileSync(path.join(outDir, "library", `${guide.id}.html`), page);
       }
-      fs.writeFileSync(path.join(outDir, "sitemap.xml"), renderSitemap([...SITEMAP_ROUTES, ...PUBLIC_GUIDE_ROUTES]));
+      fs.writeFileSync(path.join(outDir, "sitemap.xml"), renderSitemap([...SITEMAP_ROUTES, ...PUBLIC_GUIDE_ROUTES], Object.fromEntries(PUBLIC_GUIDES.map((g) => [`/library/${g.id}`, g.updated ?? LIBRARY_LAST_REVIEWED]))));
     },
   };
 }
