@@ -21,6 +21,9 @@ export function isQuietSplash() {
 type SplashScreenProps = {
   /** Always show the Theralink mark, even between screens. */
   branded?: boolean;
+  /** Optional words under the wordmark, e.g. a welcome while the first plan loads. */
+  caption?: string;
+  subcaption?: string;
 };
 
 /**
@@ -30,9 +33,10 @@ type SplashScreenProps = {
  * cream, so the hand-off from the HTML loader is seamless. The tl-beat and
  * tl-ring keyframes live in index.css.
  */
-export const SplashScreen = forwardRef<HTMLDivElement, SplashScreenProps>(function SplashScreen({ branded = false }, ref) {
+export const SplashScreen = forwardRef<HTMLDivElement, SplashScreenProps>(function SplashScreen({ branded = false, caption, subcaption }, ref) {
   // Decided once per mount so a wait never switches style halfway through.
   const [quiet] = useState(() => !branded && hasNavigatedInApp);
+  const words = caption || subcaption;
   if (quiet) {
     return (
       <div
@@ -49,7 +53,8 @@ export const SplashScreen = forwardRef<HTMLDivElement, SplashScreenProps>(functi
       ref={ref}
       className="flex flex-col items-center justify-center"
       style={{ backgroundColor: "hsl(var(--cream))", minHeight: "100dvh" }}
-      aria-hidden="true"
+      aria-hidden={words ? undefined : true}
+      role={words ? 'status' : undefined}
       data-tl-splash="true"
     >
       <div className="tl-beat-wrap">
@@ -76,6 +81,8 @@ export const SplashScreen = forwardRef<HTMLDivElement, SplashScreenProps>(functi
       >
         Theralink
       </div>
+      {caption && <p className="mt-8 px-6 text-center font-display text-[22px] leading-tight text-foreground">{caption}</p>}
+      {subcaption && <p className="mt-2 max-w-sm px-6 text-center text-[15px] text-muted-foreground">{subcaption}</p>}
       <style>{`
         .tl-beat-wrap { position: relative; width: 128px; height: 128px; margin-bottom: 8px; }
         .tl-splash-mark {

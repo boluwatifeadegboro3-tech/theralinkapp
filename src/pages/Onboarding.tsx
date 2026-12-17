@@ -13,8 +13,8 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { getPendingInvite } from '@/lib/invitation';
 import { invokeFn } from '@/lib/invokeFn';
+import { clearFocusPlanDirty, setFocusRegenInFlight } from '@/lib/focusPlanDirty';
 import { useToast } from '@/hooks/use-toast';
-import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { CrisisSupport } from '@/components/shared/CrisisSupport';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
@@ -103,6 +103,9 @@ export default function Onboarding() {
   const [searchParams] = useSearchParams();
   const { toast } = useToast();
   const completionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Set while the last step saves: the profile then says onboarding is done,
+  // but this screen still has to wait for Today's Focus before leaving.
+  const finishingRef = useRef(false);
 
   const [step, setStep] = useState(1);
   const [firstName, setFirstName] = useState('');
@@ -146,10 +149,11 @@ export default function Onboarding() {
     const stored = (profile as any)?.intent_role || localStorage.getItem(ROLE_KEY);
     if (!stored) { navigate('/role-select', { replace: true }); return; }
     if (stored === 'therapist') { navigate('/therapist/onboarding', { replace: true }); return; }
-    if (profile?.onboarding_completed) navigate('/dashboard', { replace: true });
+    if (profile?.onboarding_completed && !finishingRef.current) navigate('/dashboard', { replace: true });
   }, [user, profile, authLoading, navigate]);
 
-  useEffect(() => () => { if (completionTimerRef.current) clearTimeout(completionTimerRef.current); }, []);
+  const mountedRef = useRef(true);
+  useEffect(() => () => { mountedRef.current = false; if (completionTimerRef.current) clearTimeout(completionTimerRef.current); }, []);
 
   // Resume right where they left off if a previous attempt was abandoned
   // (closed tab, crash, came back tomorrow) rather than restarting blank.
@@ -340,22 +344,27 @@ export default function Onboarding() {
       if (demoTherapyType) profileUpdate.support_preference = demoTherapyType;
       if (demoRegion) profileUpdate.country = demoRegion;
 
+      finishingRef.current = true;
       const { error } = await supabase
         .from('profiles')
         .update(profileUpdate as any)
         .eq('id', user.id);
       if (error) throw error;
 
-      // Build Today's Focus from these answers now, rather than an empty plan.
-      try { localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10)); } catch { /* ignore */ }
-      void invokeFn('generate-focus-plan', {
+      // Build Today's Focus from these answers now. Home waits for this same
+      // request instead of starting a second one, and this screen holds the
+      // Theralink loader until it is ready so the tour never shows over a
+      // half-loaded plan.
+      clearFocusPlanDirty();
+      const focusPlanReady: Promise<unknown> = invokeFn('generate-focus-plan', {
         force: true,
         local_hour: new Date().getHours(),
         custom_text: ownWords[0],
         life_experiences: lifeExperiences.flatMap((g) => g.items.filter((id) => !id.startsWith('custom:'))),
         custom_focus_areas: ownWords,
         language: i18n.language,
-      }).catch(() => {});
+      }).catch(() => {}).finally(() => setFocusRegenInFlight(null));
+      setFocusRegenInFlight(focusPlanReady);
       await refreshProfile();
       clearOnboardingDraft(user.id);
       setDone(true);
@@ -416,7 +425,14 @@ export default function Onboarding() {
       // Load the next screen during the confetti so there's no blank pause.
       void import('@/pages/Dashboard').catch(() => {});
       void import('@/pages/FindSupport').catch(() => {});
-      completionTimerRef.current = setTimeout(() => {
+      // Home: at least the usual pause, longer until Today's Focus is ready,
+      // never more than 12 seconds. Elsewhere: the short pause only.
+      const wait = (ms: number) => new Promise<void>((resolve) => { completionTimerRef.current = setTimeout(resolve, ms); });
+      const ready = goingHome
+        ? Promise.race([Promise.all([focusPlanReady, new Promise<void>((r) => setTimeout(r, 2200))]), new Promise<void>((r) => setTimeout(r, 12000))])
+        : wait(900);
+      void ready.then(() => {
+        if (!mountedRef.current) return;
         if (pendingInvite) {
           // They asked to invite their therapist: show what will be shared, then send once they agree.
           try { sessionStorage.removeItem('theralink_post_onboarding_redirect'); } catch { /* optional */ }
@@ -428,10 +444,13 @@ export default function Onboarding() {
           try { sessionStorage.removeItem('theralink_post_onboarding_redirect'); } catch { /* optional */ }
           navigate(postRedirect, { replace: true });
         } else {
+          // The tour's settle time counts from arrival, not from the save.
+          try { sessionStorage.setItem('theralink_confetti_fired_at', String(Date.now())); } catch { /* non-blocking */ }
           navigate('/dashboard', { replace: true });
         }
-      }, goingHome ? 2200 : 900);
+      });
     } catch (e: any) {
+      finishingRef.current = false;
       setAutoCompleting(false);
       toast({ title: t('onboarding.genericErrorTitle'), description: e.message ?? t('onboarding.genericErrorDescription'), variant: 'destructive' });
     } finally {
@@ -452,23 +471,13 @@ export default function Onboarding() {
   }
 
   if (done || (autoCompleting && !!user)) {
+    const name = firstName.trim().split(' ')[0];
     return (
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.3 }}
-        className="min-h-screen flex flex-col items-center justify-center bg-background p-6 text-center"
-      >
-        <div className="w-20 h-20 rounded-full bg-primary/15 flex items-center justify-center mb-6">
-          <TheralinkLogo size="lg" />
-        </div>
-        <h1 className="font-display font-light text-3xl text-foreground tracking-tight">
-          {t('onboarding.welcome')} {firstName.trim() && <em className="text-gold not-italic italic">{firstName.split(' ')[0]}</em>}
-        </h1>
-        <p className="text-muted-foreground mt-3 max-w-sm">
-          {t('onboarding.takingYouToYourSpace')}
-        </p>
-      </motion.div>
+      <SplashScreen
+        branded
+        caption={`${t('onboarding.welcome')}${name ? ` ${name}` : ''}`}
+        subcaption={t('onboarding.takingYouToYourSpace')}
+      />
     );
   }
 

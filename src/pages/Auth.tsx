@@ -306,6 +306,36 @@ export default function Auth() {
   // A wrong-password error offers the two ways back in, since an account made
   // with Google or Apple has no password to type.
   const [credentialsFailed, setCredentialsFailed] = useState(false);
+  // A sign-in link works for every account, including ones made with Google
+  // or Apple that have no password. The reply is the same whether or not an
+  // account exists, so this never reveals who uses Theralink.
+  const [linkSentTo, setLinkSentTo] = useState<string | null>(null);
+  const [sendingLink, setSendingLink] = useState(false);
+  const sendSignInLink = async () => {
+    const address = email.trim();
+    if (!emailSchema.shape.email.safeParse(address).success) {
+      setErrors((prev) => ({ ...prev, email: t('errors.invalidEmail', { defaultValue: 'Enter a valid email address.' }) }));
+      return;
+    }
+    setSendingLink(true);
+    setFormError(null);
+    setCredentialsFailed(false);
+    const dest = safeAuthDestination(searchParams.get('redirect'));
+    if (dest) sessionStorage.setItem('theralink_oauth_redirect', dest);
+    const { error } = await supabase.auth.signInWithOtp({
+      email: address,
+      options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/auth` },
+    });
+    setSendingLink(false);
+    const failure = error ? classifySignInFailure(error) : null;
+    if (failure === 'rate-limit' || failure === 'network') {
+      setFormError(failure === 'rate-limit'
+        ? t('errors.signInRateLimit', { defaultValue: 'Too many sign-in attempts. Please wait a few minutes before trying again.' })
+        : t('errors.signInConnection', { defaultValue: 'Sign-in could not connect. Check your connection and try again shortly.' }));
+      return;
+    }
+    setLinkSentTo(address);
+  };
   // Coming back from Google/Apple, the session lands a moment after the page
   // does. Hold the branded loading screen for that moment so the sign-in
   // form never flashes in between.
@@ -972,6 +1002,9 @@ export default function Auth() {
                 <p>{formError}</p>
                 {credentialsFailed && mode === 'login' && (
                   <div className="mt-2 flex flex-wrap gap-2">
+                    <Button type="button" size="sm" variant="outline" className="rounded-full bg-background text-foreground" disabled={sendingLink} onClick={() => void sendSignInLink()}>
+                      {t('authPage.emailSignInLink', { defaultValue: 'Email me a sign-in link' })}
+                    </Button>
                     <Button type="button" size="sm" variant="outline" className="rounded-full bg-background text-foreground" disabled={!!oauthLoading} onClick={() => handleOAuth('google')}>
                       {t('authPage.continueWithGoogle', { defaultValue: 'Continue with Google' })}
                     </Button>
@@ -992,6 +1025,23 @@ export default function Auth() {
                 : t('login.submit')}
               <ArrowRight className="h-4 w-4" />
             </Button>
+            {mode === 'login' && !mfaFactorId && (
+              linkSentTo ? (
+                <p role="status" className="flex items-start gap-2 rounded-xl bg-sage-pale px-3 py-2.5 text-sm text-foreground">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
+                  {t('authPage.signInLinkSent', { email: linkSentTo, defaultValue: 'If {{email}} has a Theralink account, a sign-in link is on its way. Open it on this device.' })}
+                </p>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => void sendSignInLink()}
+                  disabled={sendingLink}
+                  className="w-full text-center text-sm font-medium text-forest underline-offset-4 hover:underline disabled:opacity-60"
+                >
+                  {t('authPage.noPasswordLink', { defaultValue: 'No password? Email me a sign-in link' })}
+                </button>
+              )
+            )}
           </form>
 
           {mode !== 'update-password' && (
