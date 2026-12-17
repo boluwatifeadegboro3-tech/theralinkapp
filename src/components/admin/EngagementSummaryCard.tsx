@@ -21,7 +21,9 @@ export interface EngagementSummary {
 }
 
 /** "12 of 40 (30%)", or a plain dash when there's no one to measure yet. */
-export function rateLabel({ cohort, returned }: { cohort: number; returned: number }): string {
+export function rateLabel(r?: { cohort?: number; returned?: number } | null): string {
+  const cohort = r?.cohort ?? 0;
+  const returned = r?.returned ?? 0;
   if (!cohort) return 'Not enough people yet';
   return `${returned} of ${cohort} (${Math.round((returned / cohort) * 100)}%)`;
 }
@@ -60,21 +62,21 @@ export function EngagementSummaryCard() {
 }
 
 export function EngagementSummaryTable({ data }: { data: EngagementSummary }) {
-  const helpedTotal = data.steps_helped + data.steps_did_not_help;
+  const helpedTotal = (data.steps_helped ?? 0) + (data.steps_did_not_help ?? 0);
   const rows: [string, string][] = [
-    ['Active in the last 7 days', String(data.active_7_days)],
-    ['Active in the last 30 days', String(data.active_in_window)],
-    ['New people', String(data.new_people)],
+    ['Active in the last 7 days', String(data.active_7_days ?? 0)],
+    ['Active in the last 30 days', String(data.active_in_window ?? 0)],
+    ['New people', String(data.new_people ?? 0)],
     ['Came back in their second week', rateLabel(data.return_week_2)],
     ['Still using it a month in', rateLabel(data.return_month_1)],
-    ['Check-ins', String(data.check_ins)],
-    ['Moments', String(data.moments)],
-    ['Journal entries', String(data.journal_entries)],
-    ['Steps completed', String(data.steps_completed)],
+    ['Check-ins', String(data.check_ins ?? 0)],
+    ['Moments', String(data.moments ?? 0)],
+    ['Journal entries', String(data.journal_entries ?? 0)],
+    ['Steps completed', String(data.steps_completed ?? 0)],
     ['Steps that helped', helpedTotal ? `${data.steps_helped} of ${helpedTotal} answered` : 'No answers yet'],
-    ['Thera conversations of 3+ messages', String(data.thera_conversations_3_plus)],
-    ['Homework set by therapists', String(data.homework_set)],
-    ['Homework completed', String(data.homework_completed)],
+    ['Thera conversations of 3+ messages', String(data.thera_conversations_3_plus ?? 0)],
+    ['Homework set by therapists', String(data.homework_set ?? 0)],
+    ['Homework completed', String(data.homework_completed ?? 0)],
   ];
   return (
     <table className="w-full text-sm">

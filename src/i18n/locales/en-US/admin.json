@@ -329,7 +329,8 @@
     "brand": "Theralink",
     "roleLabel": "Admin",
     "dashboard": "Dashboard",
-    "refreshAriaLabel": "Refresh"
+    "refreshAriaLabel": "Refresh",
+    "back": "Back"
   },
   "statsGrid": {
     "totalUsers": "Total Users",
@@ -1094,5 +1095,49 @@
     "reasonPlaceholder": "Reason (optional)",
     "cancel": "Cancel",
     "removeConfirm": "Remove"
+  },
+  "adminConsole": {
+    "menuLabel": "Admin sections",
+    "todayTitle": "Today",
+    "needsYou": "Needs you",
+    "atAGlance": "At a glance",
+    "comingBack": "Are people coming back?",
+    "intake": "Client intake pipeline",
+    "nav": {
+      "overview": "Overview",
+      "today": "Today",
+      "growth": "Growth",
+      "funnel": "Sign-up funnel",
+      "whoUses": "Who uses it",
+      "people": "People",
+      "users": "Users",
+      "applications": "Applications",
+      "verifications": "Verifications",
+      "profileChanges": "Profile changes",
+      "pilot": "Pilot access",
+      "waitlist": "Waitlist",
+      "earlyAccess": "Early access",
+      "safety": "Safety and support",
+      "riskFlags": "Risk flags",
+      "supportTickets": "Support tickets",
+      "feedback": "Feedback",
+      "errors": "Errors",
+      "moderators": "Moderators",
+      "content": "Content",
+      "circles": "Circles",
+      "tracks": "Tracks",
+      "agendas": "Agendas",
+      "listings": "Listings",
+      "system": "System",
+      "featureSwitches": "Feature switches"
+    },
+    "needs": {
+      "applications": "Applications to review",
+      "verification": "Licenses to verify",
+      "supportTickets": "Support tickets open",
+      "flags": "Risk flags open",
+      "errors": "New errors today",
+      "feedback": "Feedback this week"
+    }
   }
 }

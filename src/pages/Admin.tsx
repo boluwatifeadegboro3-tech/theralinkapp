@@ -2,9 +2,10 @@ import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { BarChart3, UserCheck, MessageSquare, Shield, AlertTriangle, Flag, LifeBuoy } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
+import { useBackOverride } from '@/lib/backOverride';
+import { AdminSideMenu, AdminGroupedList, NeedsYouCards, useAdminGroups, useNeedsYouCounts, ADMIN_SECTIONS, type AdminSection } from '@/components/admin/AdminConsoleNav';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -75,7 +76,10 @@ export default function Admin() {
   // Support-ticket notifications deep-link to /admin?tab=supportTickets&ticket=<id>;
   // without reading these, the Tabs component always falls back to its
   // defaultValue and the notification's link goes nowhere useful.
-  const activeTab = searchParams.get('tab') || 'analytics';
+  const rawTab = searchParams.get('tab');
+  const activeTab: AdminSection = (ADMIN_SECTIONS as string[]).includes(rawTab ?? '') ? (rawTab as AdminSection) : 'today';
+  const groups = useAdminGroups();
+  const [refreshKey, setRefreshKey] = useState(0);
   const focusTicketId = searchParams.get('ticket');
 
   useEffect(() => {
@@ -154,6 +158,20 @@ export default function Admin() {
     }
   }, [user, userRole]);
 
+  const needsYou = useNeedsYouCounts(stats.unresolvedFlags, refreshKey);
+  const refreshAll = () => { setRefreshKey((k) => k + 1); void fetchData(); };
+  const selectSection = (value: AdminSection) => {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (value === 'today') next.delete('tab'); else next.set('tab', value);
+      if (value !== 'supportTickets') next.delete('ticket');
+      return next;
+    });
+    window.scrollTo({ top: 0 });
+  };
+  // Back from a section returns to Today first, then leaves the console.
+  useBackOverride(activeTab !== 'today' ? () => selectSection('today') : null);
+
   const getUserRole = (userId: string) => userRoles.find((r) => r.user_id === userId)?.role || 'user';
 
   const getUserHasGrant = (userId: string) => {
@@ -191,7 +209,7 @@ export default function Admin() {
 
   const filteredProfiles = profiles.filter(profile => {
     const matchesSearch = 
-      profile.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (profile.email ?? '').toLowerCase().includes(searchTerm.toLowerCase()) ||
       (profile.nickname?.toLowerCase().includes(searchTerm.toLowerCase()) ?? false);
     const profileRole = getUserRole(profile.id);
     const matchesRole = roleFilter === 'all' || profileRole === roleFilter;
@@ -335,180 +353,121 @@ export default function Admin() {
     );
   }
 
+  const sectionContent: Record<AdminSection, React.ReactNode> = {
+    today: null,
+    pilot: <PilotAccessTab />,
+    analytics: <AnalyticsDashboard />,
+    funnel: <FunnelAnalyticsDashboard />,
+    insights: <DemographicInsightsTab />,
+    errors: <ClientErrorsTab />,
+    featureFlags: <FeatureFlagsTab />,
+    supportTickets: <SupportTicketsTab profiles={profiles} focusTicketId={focusTicketId} />,
+    users: (
+      <UsersTab
+        profiles={profiles}
+        filteredProfiles={filteredProfiles}
+        searchTerm={searchTerm}
+        roleFilter={roleFilter}
+        roleCounts={roleCounts}
+        getUserRole={getUserRole}
+        getUserHasGrant={getUserHasGrant}
+        onSearchChange={setSearchTerm}
+        onFilterChange={setRoleFilter}
+        onRoleChange={handleRoleChange}
+        onAddStrike={handleAddStrike}
+        onDeleteAccount={handleDeleteAccount}
+        onGrantPremium={handleGrantPremium}
+        onRevokePremium={handleRevokePremium}
+        onModerationChange={fetchData}
+        loading={loading}
+      />
+    ),
+    flags: <RiskFlagsTab riskFlags={riskFlags} />,
+    moderators: <ModeratorAssignmentsTab />,
+    agendas: <AgendasTab agendaTemplates={agendaTemplates} />,
+    circles: (
+      <CirclesTab
+        circles={circles}
+        agendaTemplates={agendaTemplates}
+        moderators={moderators}
+        getModeratorName={getModeratorName}
+        onAssignAgenda={handleAssignAgenda}
+        onAssignModerator={handleAssignModerator}
+      />
+    ),
+    tracks: (
+      <TracksTab
+        tracks={tracks}
+        trackAssignments={trackAssignments}
+        moderators={moderators}
+        profiles={profiles}
+        getTrackAssignments={getTrackAssignments}
+        onAssignTrackModerator={handleAssignTrackModerator}
+        onRemoveTrackAssignment={handleRemoveTrackAssignment}
+      />
+    ),
+    applications: <TherapistApplicationsTab />,
+    marketplace: <MarketplaceTab />,
+    verification: <VerificationRequestsTab />,
+    profilechanges: <ProfileChangesTab />,
+    waitlist: <CircleWaitlistTab />,
+    earlyaccess: <EarlyAccessTab />,
+    feedback: <FeedbackTab profiles={profiles} />,
+  };
+  const sectionLabel = groups.flatMap((g) => g.items).find((i) => i.key === activeTab)?.label ?? '';
+  const fold = 'group rounded-[20px] border border-border/70 bg-card';
+  const foldSummary = 'flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 text-[15px] font-semibold text-foreground [&::-webkit-details-marker]:hidden';
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <AdminHeader loading={loading} onRefresh={fetchData} />
+      <AdminHeader loading={loading} onRefresh={refreshAll} />
 
-      <main className="flex-1 w-full px-4 py-8 pb-24 md:pb-8">
-        <div className="max-w-5xl mx-auto xl:max-w-7xl">
-          <div className="mb-8">
-            <h1 className="font-display font-light text-2xl text-foreground mb-1">{t('header.title')}</h1>
-            <p className="text-muted-foreground">{t('adminPage.subtitle')}</p>
+      <main className="flex-1 w-full px-4 py-6 pb-24 md:py-8 md:pb-8">
+        <div className="mx-auto max-w-6xl md:flex md:gap-8">
+          <aside className="hidden w-56 shrink-0 md:block">
+            <AdminSideMenu active={activeTab} counts={needsYou} onSelect={selectSection} />
+          </aside>
+
+          <div className="min-w-0 flex-1">
+            {activeTab === 'today' ? (
+              <div className="space-y-7">
+                <h1 className="font-display text-[28px] font-light text-foreground">{t('adminConsole.todayTitle', 'Today')}</h1>
+                <section aria-labelledby="admin-needs">
+                  <h2 id="admin-needs" className="mb-2 px-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t('adminConsole.needsYou', 'Needs you')}</h2>
+                  <NeedsYouCards counts={needsYou} onSelect={selectSection} />
+                </section>
+                <section aria-labelledby="admin-week">
+                  <h2 id="admin-week" className="mb-2 px-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t('adminConsole.atAGlance', 'At a glance')}</h2>
+                  <AdminStatsGrid stats={stats} loading={loading && stats.totalUsers === 0} />
+                </section>
+                <div className="space-y-2.5">
+                  <details className={fold}>
+                    <summary className={foldSummary}>
+                      {t('adminConsole.comingBack', 'Are people coming back?')}
+                      <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+                    </summary>
+                    <div className="px-2 pb-3"><EngagementSummaryCard /></div>
+                  </details>
+                  <details className={fold}>
+                    <summary className={foldSummary}>
+                      {t('adminConsole.intake', 'Client intake pipeline')}
+                      <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+                    </summary>
+                    <div className="px-2 pb-3"><IntakePipelineCard /></div>
+                  </details>
+                </div>
+                <div className="md:hidden">
+                  <AdminGroupedList counts={needsYou} onSelect={selectSection} />
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <h1 className="font-display text-[26px] font-light text-foreground">{sectionLabel}</h1>
+                <AdminSectionGuide guideKey={activeTab} />
+                {sectionContent[activeTab]}
+              </div>
+            )}
           </div>
-
-          <AdminStatsGrid stats={stats} loading={loading && stats.totalUsers === 0} />
-          <div className="mt-6"><EngagementSummaryCard /></div>
-          <IntakePipelineCard />
-
-          <Tabs
-            value={activeTab}
-            onValueChange={(value) => setSearchParams((prev) => {
-              const next = new URLSearchParams(prev);
-              next.set('tab', value);
-              if (value !== 'supportTickets') next.delete('ticket');
-              return next;
-            })}
-            className="space-y-4"
-          >
-            <div className="overflow-x-auto -mx-3 sm:-mx-4 px-3 sm:px-4 pb-2">
-              <TabsList className="inline-flex w-max min-w-full sm:w-auto gap-0.5 sm:gap-1">
-                <TabsTrigger value="analytics" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <BarChart3 className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
-                  <span className="hidden sm:inline">{t('analytics.title', 'Analytics')}</span>
-                  <span className="sm:hidden">{t('adminPage.tabsShort.stats')}</span>
-                </TabsTrigger>
-                <TabsTrigger value="funnel" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">{t('adminPage.tabsShort.funnel')}</TabsTrigger>
-                <TabsTrigger value="insights" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <Shield className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
-                  {t('adminPage.tabsShort.insights')}
-                </TabsTrigger>
-                <TabsTrigger value="users" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">{t('tabs.users')}</TabsTrigger>
-                <TabsTrigger value="flags" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <span className="hidden sm:inline">{t('tabs.riskFlags')}</span>
-                  <span className="sm:hidden">{t('adminPage.tabsShort.flags')}</span>
-                </TabsTrigger>
-                <TabsTrigger value="moderators" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <span className="hidden sm:inline">{t('tabs.moderators')}</span>
-                  <span className="sm:hidden">{t('adminPage.tabsShort.mods')}</span>
-                </TabsTrigger>
-                <TabsTrigger value="agendas" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">{t('tabs.agendas')}</TabsTrigger>
-                <TabsTrigger value="circles" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">{t('tabs.circles')}</TabsTrigger>
-                <TabsTrigger value="tracks" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">{t('tabs.tracks')}</TabsTrigger>
-                <TabsTrigger value="applications" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <UserCheck className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
-                  <span className="hidden sm:inline">{t('adminPage.tabsShort.applications')}</span>
-                  <span className="sm:hidden">{t('adminPage.tabsShort.apps')}</span>
-                </TabsTrigger>
-                <TabsTrigger value="pilot" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">Pilot access</TabsTrigger>
-                <TabsTrigger value="marketplace" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  Listings
-                </TabsTrigger>
-                <TabsTrigger value="verification" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <span className="hidden sm:inline">{t('tabs.verifications')}</span>
-                  <span className="sm:hidden">{t('adminPage.tabsShort.verify')}</span>
-                </TabsTrigger>
-                <TabsTrigger value="profilechanges" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <span className="hidden sm:inline">{t('adminPage.tabsShort.profileChanges')}</span>
-                  <span className="sm:hidden">{t('adminPage.tabsShort.profile')}</span>
-                </TabsTrigger>
-                <TabsTrigger value="waitlist" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <span className="hidden sm:inline">{t('adminPage.tabsShort.waitlist')}</span>
-                  <span className="sm:hidden">{t('adminPage.tabsShort.list')}</span>
-                </TabsTrigger>
-                <TabsTrigger value="earlyaccess" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <span className="hidden sm:inline">{t('adminPage.tabsShort.earlyAccess')}</span>
-                  <span className="sm:hidden">{t('adminPage.tabsShort.early')}</span>
-                </TabsTrigger>
-                <TabsTrigger value="feedback" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <MessageSquare className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
-                  <span className="hidden sm:inline">{t('adminPage.tabsShort.feedback')}</span>
-                  <span className="sm:hidden">{t('adminPage.tabsShort.fb')}</span>
-                </TabsTrigger>
-                <TabsTrigger value="errors" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <AlertTriangle className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
-                  <span className="hidden sm:inline">{t('adminPage.tabsShort.errors')}</span>
-                  <span className="sm:hidden">{t('adminPage.tabsShort.err')}</span>
-                </TabsTrigger>
-                <TabsTrigger value="featureFlags" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <Flag className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
-                  <span className="hidden sm:inline">{t('adminPage.tabsShort.featureFlags')}</span>
-                  <span className="sm:hidden">{t('adminPage.tabsShort.ff')}</span>
-                </TabsTrigger>
-                <TabsTrigger value="supportTickets" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <LifeBuoy className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
-                  <span className="hidden sm:inline">{t('adminPage.tabsShort.supportTickets')}</span>
-                  <span className="sm:hidden">{t('adminPage.tabsShort.tickets')}</span>
-                </TabsTrigger>
-              </TabsList>
-            </div>
-
-            <AdminSectionGuide guideKey={activeTab} />
-            <TabsContent value="pilot"><PilotAccessTab /></TabsContent>
-            <TabsContent value="analytics"><AnalyticsDashboard /></TabsContent>
-            <TabsContent value="funnel"><FunnelAnalyticsDashboard /></TabsContent>
-            <TabsContent value="insights"><DemographicInsightsTab /></TabsContent>
-            <TabsContent value="errors"><ClientErrorsTab /></TabsContent>
-            <TabsContent value="featureFlags"><FeatureFlagsTab /></TabsContent>
-            <TabsContent value="supportTickets"><SupportTicketsTab profiles={profiles} focusTicketId={focusTicketId} /></TabsContent>
-            
-            <TabsContent value="users" className="space-y-4">
-              <UsersTab
-                profiles={profiles}
-                filteredProfiles={filteredProfiles}
-                searchTerm={searchTerm}
-                roleFilter={roleFilter}
-                roleCounts={roleCounts}
-                getUserRole={getUserRole}
-                getUserHasGrant={getUserHasGrant}
-                onSearchChange={setSearchTerm}
-                onFilterChange={setRoleFilter}
-                onRoleChange={handleRoleChange}
-                onAddStrike={handleAddStrike}
-                onDeleteAccount={handleDeleteAccount}
-                onGrantPremium={handleGrantPremium}
-                onRevokePremium={handleRevokePremium}
-                onModerationChange={fetchData}
-                loading={loading}
-              />
-            </TabsContent>
-            <TabsContent value="flags" className="space-y-4">
-              <RiskFlagsTab riskFlags={riskFlags} />
-            </TabsContent>
-            <TabsContent value="moderators" className="space-y-4"><ModeratorAssignmentsTab /></TabsContent>
-            <TabsContent value="agendas" className="space-y-4"><AgendasTab agendaTemplates={agendaTemplates} /></TabsContent>
-            <TabsContent value="circles" className="space-y-4">
-              <CirclesTab
-                circles={circles}
-                agendaTemplates={agendaTemplates}
-                moderators={moderators}
-                getModeratorName={getModeratorName}
-                onAssignAgenda={handleAssignAgenda}
-                onAssignModerator={handleAssignModerator}
-              />
-            </TabsContent>
-            <TabsContent value="tracks" className="space-y-4">
-              <TracksTab
-                tracks={tracks}
-                trackAssignments={trackAssignments}
-                moderators={moderators}
-                profiles={profiles}
-                getTrackAssignments={getTrackAssignments}
-                onAssignTrackModerator={handleAssignTrackModerator}
-                onRemoveTrackAssignment={handleRemoveTrackAssignment}
-              />
-            </TabsContent>
-            <TabsContent value="applications" className="space-y-4">
-              <TherapistApplicationsTab />
-            </TabsContent>
-            <TabsContent value="marketplace" className="space-y-4">
-              <MarketplaceTab />
-            </TabsContent>
-            <TabsContent value="verification" className="space-y-4">
-              <VerificationRequestsTab />
-            </TabsContent>
-            <TabsContent value="profilechanges" className="space-y-4">
-              <ProfileChangesTab />
-            </TabsContent>
-            <TabsContent value="waitlist" className="space-y-4">
-              <CircleWaitlistTab />
-            </TabsContent>
-            <TabsContent value="earlyaccess" className="space-y-4">
-              <EarlyAccessTab />
-            </TabsContent>
-            <TabsContent value="feedback" className="space-y-4">
-              <FeedbackTab profiles={profiles} />
-            </TabsContent>
-          </Tabs>
         </div>
       </main>
 
