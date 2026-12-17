@@ -230,7 +230,9 @@ export default function Therapist() {
     if (viewParam && CONSOLE_VIEWS.includes(viewParam as TherapistView)) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing active section from the URL's `view` param / browser navigation type, not computable during render
       setActiveView(viewParam as TherapistView);
-    } else if (navigationType === 'POP') {
+    } else if (navigationType === 'POP' && !searchParams.has('tab') && !searchParams.has('chat')) {
+      // A fresh load of a `tab`/`chat` deep link (email, push, new tab) also
+      // reports POP; the effects above own those, so don't reset them here.
       // Landed back on a bare /therapist entry via back/forward - that's
       // the console's own home, not an exit, so show its dashboard rather
       // than whatever section happened to be active before the pop.
