@@ -8,7 +8,7 @@ vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser }) }));
 
 const day = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
 const rows: Record<string, unknown[]> = {
-  check_ins: [
+  therapist_shared_check_ins: [
     { user_id: "u1", created_at: day(1), mood_int: 2, stress_int: 8 },
     { user_id: "u1", created_at: day(2), mood_int: 3, stress_int: 8 },
     { user_id: "u1", created_at: day(9), mood_int: 6, stress_int: 4 },

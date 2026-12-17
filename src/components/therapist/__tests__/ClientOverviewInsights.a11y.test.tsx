@@ -19,9 +19,7 @@ vi.mock("@/integrations/supabase/client", () => ({
     from: () => ({
       select: () => ({
         eq: () => ({
-          eq: () => ({
-            gte: () => ({ order: () => Promise.resolve({ data: checkIns, error: null }) }),
-          }),
+          gte: () => ({ order: () => Promise.resolve({ data: checkIns, error: null }) }),
         }),
       }),
     }),

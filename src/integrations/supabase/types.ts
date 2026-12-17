@@ -8208,6 +8208,76 @@ export type Database = {
         }
         Relationships: []
       }
+      therapist_shared_check_ins: {
+        Row: {
+          created_at: string | null
+          entry_type: string | null
+          feeling_tags: string[] | null
+          free_text: string | null
+          helped_response: string | null
+          id: string | null
+          mode: string | null
+          moment_type: string | null
+          mood_word_custom: string | null
+          mood_words: string[] | null
+          one_sentence: string | null
+          opening_answer: string | null
+          opening_question: string | null
+          prompt_response: string | null
+          reflection: string | null
+          reflection_text: string | null
+          title: string | null
+          trigger_tags: string[] | null
+          trigger_text: string | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string | null
+          entry_type?: string | null
+          feeling_tags?: string[] | null
+          free_text?: string | null
+          helped_response?: string | null
+          id?: string | null
+          mode?: string | null
+          moment_type?: string | null
+          mood_word_custom?: string | null
+          mood_words?: string[] | null
+          one_sentence?: string | null
+          opening_answer?: string | null
+          opening_question?: string | null
+          prompt_response?: string | null
+          reflection?: string | null
+          reflection_text?: string | null
+          title?: string | null
+          trigger_tags?: string[] | null
+          trigger_text?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          entry_type?: string | null
+          feeling_tags?: string[] | null
+          free_text?: string | null
+          helped_response?: string | null
+          id?: string | null
+          mode?: string | null
+          moment_type?: string | null
+          mood_word_custom?: string | null
+          mood_words?: string[] | null
+          one_sentence?: string | null
+          opening_answer?: string | null
+          opening_question?: string | null
+          prompt_response?: string | null
+          reflection?: string | null
+          reflection_text?: string | null
+          title?: string | null
+          trigger_tags?: string[] | null
+          trigger_text?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       _advance_circle_waitlist: {

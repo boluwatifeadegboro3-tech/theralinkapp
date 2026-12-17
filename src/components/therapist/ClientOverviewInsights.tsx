@@ -74,10 +74,9 @@ export function ClientOverviewInsights({ clientId }: Props) {
     setLoading(true);
     (async () => {
       const { data } = await supabase
-        .from('check_ins')
+        .from('therapist_shared_check_ins')
         .select('id, feeling_tags, created_at, reflection_text')
         .eq('user_id', clientId)
-        .eq('is_shared_with_therapist', true)
         .gte('created_at', subDays(new Date(), FETCH_WINDOW_DAYS).toISOString())
         .order('created_at', { ascending: true });
       if (!cancelled) {
