@@ -23,6 +23,7 @@ Disallow: /moments/
 Disallow: /support-chat
 # `$` anchors the rule: a bare /thera would also block /therapists and /therapist-agreement.
 Disallow: /thera$
+Disallow: /thera?
 Disallow: /therapist-signup
 Disallow: /therapist-pending
 Disallow: /therapist-intake
