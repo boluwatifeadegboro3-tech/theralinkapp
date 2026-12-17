@@ -4,10 +4,14 @@
  * non-diagnostic; serious topics point to human help. Node-safe: plain data.
  */
 import type { LibraryGuide } from './libraryGuides';
+import { SEARCH_PHRASE_GUIDES_1 } from './searchPhraseGuidesMore1';
+import { SEARCH_PHRASE_GUIDES_2 } from './searchPhraseGuidesMore2';
+import { SEARCH_PHRASE_GUIDES_3 } from './searchPhraseGuidesMore3';
+import { SEARCH_PHRASE_GUIDES_4 } from './searchPhraseGuidesMore4';
 
 const HELP = 'If you are in danger now, or think you might act on thoughts of harming yourself, contact your local emergency number or open Get help now and choose your country.';
 
-export const SEARCH_PHRASE_GUIDES: LibraryGuide[] = [
+const FIRST_SEARCH_PHRASE_GUIDES: LibraryGuide[] = [
   {
     id: 'how-to-stop-overthinking',
     category: 'thinking',
@@ -242,4 +246,86 @@ export const SEARCH_PHRASE_GUIDES: LibraryGuide[] = [
       { heading: 'When to look for more support', body: `If the urge feels out of control, you feel unsafe, or there was abuse in the relationship, talk to someone you trust, a doctor or a support service. ${HELP}` },
     ],
   },
+];
+
+/** Common questions for the first reads, answered on the page and marked up for search. */
+const FIRST_FAQ: Record<string, { q: string; a: string }[]> = {
+  'how-to-stop-overthinking': [
+    { q: 'Why do I overthink everything?', a: 'Overthinking is the mind trying to feel safe or in control when something feels uncertain or important. Stress and tiredness make it stronger.' },
+    { q: 'How do I stop overthinking at night?', a: 'Write the thought down with a time to look at it tomorrow, then return to something calm. If you cannot settle, get up for a while.' },
+    { q: 'Is overthinking a sign of anxiety?', a: 'It is common in anxiety and low mood. If it takes up hours of your day, talk to a doctor or therapist.' },
+  ],
+  'what-to-do-during-sensory-overload': [
+    { q: 'What does sensory overload feel like?', a: 'Sounds, lights, smells or touch feel too intense, and you may feel panicky, irritable, frozen or desperate to escape.' },
+    { q: 'How do I calm sensory overload quickly?', a: 'Reduce the input first: leave, cover your ears, dim lights or close your eyes. Then let your body settle somewhere quieter.' },
+    { q: 'Is sensory overload linked to autism or ADHD?', a: 'It is common in autistic people and people with ADHD, but anyone can experience it, especially when stressed or tired.' },
+  ],
+  'how-to-calm-a-panic-attack': [
+    { q: 'How long does a panic attack last?', a: 'Most panic attacks peak within about 10 minutes and ease within 20 to 30 minutes.' },
+    { q: 'Can a panic attack hurt me?', a: 'A panic attack feels frightening but is not dangerous in itself. If you have chest pain or are unsure, get checked by a doctor.' },
+    { q: 'What should I do during a panic attack?', a: 'Stay where you are if safe, remind yourself it will pass, and focus on something outside you. Fighting the feeling tends to make it stronger.' },
+  ],
+  'why-do-i-feel-guilty-resting': [
+    { q: 'Why do I feel guilty when I rest?', a: 'Often because you learned that your worth comes from being productive. Rest can feel like breaking a rule, even when you need it.' },
+    { q: 'Is rest productive?', a: 'Rest helps focus, memory, mood and health. It is part of working well, not the opposite of it.' },
+    { q: 'How do I rest without feeling lazy?', a: 'Plan rest on purpose, as you would any task, and notice the guilt without obeying it. It eases with practice.' },
+  ],
+  'how-to-stop-feeling-overwhelmed': [
+    { q: 'What do I do when everything feels like too much?', a: 'Write everything down, circle what truly has to happen today, and do the first five minutes of one task.' },
+    { q: 'Why do I get overwhelmed so easily?', a: 'Tiredness, stress, carrying too much alone and not having clear priorities all make overwhelm more likely.' },
+    { q: 'Is constant overwhelm a sign of burnout?', a: 'It can be. If overwhelm lasts for weeks with exhaustion and detachment, talk to a doctor.' },
+  ],
+  'how-to-fall-asleep-when-anxious': [
+    { q: 'How can I fall asleep fast when anxious?', a: 'Write your worries down before bed, keep the room dark and cool, and if you cannot sleep after about 20 minutes, get up and do something dull.' },
+    { q: 'Why is my anxiety worse at night?', a: 'With fewer distractions, worries come to the surface. Tiredness also makes problems feel bigger.' },
+    { q: 'When should I see a doctor about sleep?', a: 'If you have struggled to sleep most nights for more than a month, a doctor can help, often with CBT for insomnia.' },
+  ],
+  'how-to-deal-with-loneliness': [
+    { q: 'How do I stop feeling lonely?', a: 'Small, regular contact helps most: one message, one regular activity, one conversation. Connection builds through repetition.' },
+    { q: 'Can you feel lonely around people?', a: 'Yes. Loneliness is about not feeling understood or connected, not just about being alone.' },
+    { q: 'Is loneliness bad for health?', a: 'Long-term loneliness is linked to poorer mental and physical health. Reaching out is worth the effort.' },
+  ],
+  'how-to-stop-being-so-hard-on-yourself': [
+    { q: 'Why am I so hard on myself?', a: 'Harsh self-talk often comes from high standards learned early, or a belief that criticism keeps you on track.' },
+    { q: 'Does self-compassion make you lazy?', a: 'Research suggests the opposite: people who treat themselves kindly after mistakes are more likely to try again.' },
+    { q: 'How do I talk to myself more kindly?', a: 'Ask what you would say to a friend in the same situation, and say that to yourself.' },
+  ],
+  'how-to-cope-with-grief': [
+    { q: 'How long does grief last?', a: 'There is no set time. The sharpest pain usually eases over months, but grief can come in waves for much longer.' },
+    { q: 'Is it normal to feel angry when grieving?', a: 'Yes. Anger, guilt, numbness and even relief are all common parts of grief.' },
+    { q: 'When does grief need professional help?', a: 'If grief stops you functioning for a long time, or you feel hopeless or unsafe, talk to a doctor or grief counsellor.' },
+  ],
+  'how-to-set-boundaries': [
+    { q: 'What is an example of a healthy boundary?', a: '"I do not answer work messages after 7pm" or "I can stay for an hour, then I need to go." A boundary describes what you will do.' },
+    { q: 'How do I set boundaries without feeling guilty?', a: 'Keep it short and kind, expect some discomfort, and remember the guilt is usually from breaking an old habit.' },
+    { q: 'What if someone ignores my boundaries?', a: 'Repeat it calmly and follow through on what you said you would do. Repeated disregard is worth taking seriously.' },
+  ],
+  'how-to-get-motivated-when-depressed': [
+    { q: 'Why can I not get motivated when depressed?', a: 'Depression lowers energy and the sense of reward, so motivation often comes after action rather than before it.' },
+    { q: 'What is behavioural activation?', a: 'It is a proven approach where you schedule small, meaningful activities, even without motivation, to gradually lift mood.' },
+    { q: 'When should I get help for depression?', a: 'If low mood, loss of interest and low energy last more than two weeks, talk to a doctor or therapist.' },
+  ],
+  'how-to-deal-with-burnout': [
+    { q: 'What are the signs of burnout?', a: 'Exhaustion, feeling detached or cynical about work, and feeling less effective, usually after long periods of stress.' },
+    { q: 'How long does it take to recover from burnout?', a: 'It varies from weeks to months. Reducing load, resting properly and changing what caused it all matter.' },
+    { q: 'Is burnout the same as depression?', a: 'They overlap but are not the same. Burnout is tied to work or caring stress. If low mood spreads to everything, talk to a doctor.' },
+  ],
+  'how-to-get-over-a-breakup': [
+    { q: 'How long does it take to get over a breakup?', a: 'It varies widely. Cutting contact, leaning on friends and keeping routines usually helps the pain ease over weeks to months.' },
+    { q: 'Should I stay friends with my ex?', a: 'Often not straight away. Some distance usually makes it easier to heal, whatever you decide later.' },
+    { q: 'Is it normal to feel physically sick after a breakup?', a: 'Yes. Breakups can affect sleep, appetite and energy. If it lasts weeks, talk to a doctor.' },
+  ],
+  'how-to-stop-texting-your-ex': [
+    { q: 'Why do I want to text my ex?', a: 'Missing someone, loneliness, or wanting closure can all create a strong urge. It usually peaks and then passes if you wait.' },
+    { q: 'How do I stop myself from texting my ex?', a: 'Write the message somewhere private, wait 24 hours, and contact a friend instead. Muting or archiving their chat helps.' },
+    { q: 'Is it bad to text your ex?', a: 'It often restarts the pain and delays healing, especially soon after a breakup.' },
+  ],
+};
+
+export const SEARCH_PHRASE_GUIDES: LibraryGuide[] = [
+  ...FIRST_SEARCH_PHRASE_GUIDES.map((g) => ({ ...g, faq: g.faq ?? FIRST_FAQ[g.id] })),
+  ...SEARCH_PHRASE_GUIDES_1,
+  ...SEARCH_PHRASE_GUIDES_2,
+  ...SEARCH_PHRASE_GUIDES_3,
+  ...SEARCH_PHRASE_GUIDES_4,
 ];

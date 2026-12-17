@@ -2,7 +2,7 @@ import { momentImageForPath } from '@/lib/momentImages';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Bookmark, Check, BookmarkCheck, BookOpen, Clock, History, MessageCircle, Zap } from 'lucide-react';
+import { ArrowRight, Bookmark, Check, BookmarkCheck, BookOpen, ChevronDown, Clock, History, MessageCircle, Zap } from 'lucide-react';
 import { LIBRARY_GUIDE_CATEGORIES, LIBRARY_GUIDES, LIBRARY_SUBTOPICS, guidesInCategory, subtopicFor, type LibraryGuide, type LibraryGuideCategory } from '@/config/libraryGuides';
 import { ListenToGuide } from '@/components/library/ListenToGuide';
 import { HUMAN_WELLBEING_MAP, WELLBEING_TOPIC_GUIDES } from '@/config/humanWellbeingMap';
@@ -24,6 +24,9 @@ import { pickLibraryReads } from '@/lib/libraryPicks';
 import { flattenItemIds, focusAreaLabel } from '@/lib/lifeExperiences';
 import { cn } from '@/lib/utils';
 import { toLessonBlocks } from '@/lib/lessonText';
+import { formatGuideDate, guideUpdated, relatedGuides } from '@/lib/guideSeo';
+import { PUBLIC_GUIDES } from '@/lib/publicGuides';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import anxietyPhoto from '@/assets/topic-anxiety.webp';
 import lowMoodPhoto from '@/assets/topic-low-mood.webp';
 import burnoutPhoto from '@/assets/topic-burnout.webp';
@@ -362,6 +365,7 @@ export default function Library() {
         <section aria-labelledby="in-short" className="rounded-3xl border border-card-border bg-card p-4">
           <h2 id="in-short" className="text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">{t('libraryPage.inShort', 'In short')}</h2>
           <p className="mt-1.5 text-[16px] leading-7 text-foreground">{guide.summary}</p>
+          <p className="mt-2 text-[12.5px] text-muted-foreground">{t('libraryPage.lastReviewed', 'Last reviewed')} <time dateTime={guideUpdated(guide)}>{formatGuideDate(guideUpdated(guide))}</time></p>
         </section>
         <div className="mt-8 space-y-8">
           {guide.sections.map((sec, secIndex) => (
@@ -390,6 +394,45 @@ export default function Library() {
             </Fragment>
           ))}
         </div>
+        {guide.faq && guide.faq.length > 0 && (
+          <section aria-labelledby="guide-faq" className="mt-10">
+            <h2 id="guide-faq" className="font-display text-[22px] text-foreground mb-3">{t('libraryPage.commonQuestions', 'Common questions')}</h2>
+            <div className="divide-y divide-border/70 rounded-3xl border border-card-border bg-card">
+              {guide.faq.map((f) => (
+                <Collapsible key={f.q}>
+                  <CollapsibleTrigger className="group flex w-full items-center justify-between gap-3 px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest">
+                    <h3 className="text-[15.5px] font-semibold text-foreground">{f.q}</h3>
+                    <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" aria-hidden="true" />
+                  </CollapsibleTrigger>
+                  <CollapsibleContent>
+                    <p className="px-5 pb-4 text-[15.5px] leading-7 text-foreground/85">{f.a}</p>
+                  </CollapsibleContent>
+                </Collapsible>
+              ))}
+            </div>
+          </section>
+        )}
+        {(() => {
+          const related = relatedGuides(guide, PUBLIC_GUIDES);
+          return related.length > 0 && (
+            <nav aria-labelledby="guide-related" className="mt-10">
+              <h2 id="guide-related" className="font-display text-[22px] text-foreground mb-3">{t('libraryPage.relatedReads', 'Related reads')}</h2>
+              <ul className="space-y-2.5">
+                {related.map((r) => (
+                  <li key={r.id}>
+                    <Link to={`/library/${r.id}`} className="flex items-center justify-between gap-3 rounded-2xl border border-card-border bg-card px-5 py-4 transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest">
+                      <span>
+                        <span className="block text-[15.5px] font-semibold text-foreground">{r.title}</span>
+                        <span className="mt-0.5 block text-[13px] text-muted-foreground">{t('libraryPage.minRead', { count: r.minutes, defaultValue: '{{count}} min read' })}</span>
+                      </span>
+                      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          );
+        })()}
         <Link
           to={guide.id === 'wellbeing-professional-help' ? '/therapists' : `/thera?from=focus_step&ref=${encodeURIComponent(guide.talkPrompt ?? `I just read "${guide.title}". Can we talk about it?`)}`}
           className="mt-4 flex items-center justify-between rounded-full border border-border px-6 py-4 text-foreground font-medium transition-colors hover:border-primary/40"
