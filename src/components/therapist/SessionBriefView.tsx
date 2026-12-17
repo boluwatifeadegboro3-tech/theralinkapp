@@ -1,0 +1,122 @@
+import { useTranslation } from 'react-i18next';
+import { ChevronDown, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import type { SessionBrief } from '@/lib/sessionBrief';
+
+const eyebrow = 'mb-3 font-sans text-[11.5px] font-bold uppercase tracking-[0.14em] text-sage';
+const card = 'rounded-[22px] border border-card-border bg-card p-5 sm:p-6';
+
+function Fold({ title, hint, items }: { title: string; hint: string; items: string[] }) {
+  return (
+    <Collapsible className="rounded-[18px] border border-card-border bg-card">
+      <CollapsibleTrigger className="group flex w-full items-center justify-between gap-3 rounded-[18px] px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <span className="text-[14.5px] font-semibold text-forest">{title}</span>
+        <span className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
+          {hint}
+          <ChevronDown className="h-4 w-4 transition-transform group-data-[state=open]:rotate-180" aria-hidden="true" />
+        </span>
+      </CollapsibleTrigger>
+      <CollapsibleContent>
+        <ul className="space-y-2 px-5 pb-5 text-[14px] leading-relaxed text-foreground/85">
+          {items.map((item, i) => <li key={i}>{item}</li>)}
+        </ul>
+      </CollapsibleContent>
+    </Collapsible>
+  );
+}
+
+/** The pre-session brief: safety, their words, what has been going on, what they want, where to start. */
+export function SessionBriefView({ brief }: { brief: SessionBrief }) {
+  const { t } = useTranslation('therapist');
+  return (
+    <div className="space-y-3.5">
+      {brief.safety.length > 0 ? (
+        <div role="note" className="flex items-start gap-3 rounded-[18px] bg-destructive/10 px-5 py-4 text-[14px] text-destructive">
+          <ShieldAlert className="mt-0.5 h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+          <div>
+            <p className="font-semibold">{t('sessionBrief.safetyTitle', 'Safety first')}</p>
+            <ul className="mt-1 space-y-1">{brief.safety.map((s, i) => <li key={i}>{s}</li>)}</ul>
+          </div>
+        </div>
+      ) : (
+        <p className="flex items-center gap-2.5 rounded-[18px] bg-sage-pale px-5 py-3.5 text-[14px] text-forest">
+          <ShieldCheck className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+          {t('sessionBrief.noSafety', 'No open safety flags or alerts.')}
+        </p>
+      )}
+
+      {brief.quotes.length > 0 && (
+        <section className={card} aria-labelledby="brief-words">
+          <h4 id="brief-words" className={eyebrow}>{t('sessionBrief.inTheirWords', 'In their words')}</h4>
+          <div className="space-y-4">
+            {brief.quotes.map((q, i) => (
+              <figure key={i} className="border-l-[3px] border-sage-soft pl-4">
+                <blockquote className="font-display text-[17px] italic leading-snug text-forest">"{q.text}"</blockquote>
+                {q.source && <figcaption className="mt-1.5 text-[12.5px] text-muted-foreground">{q.source}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {brief.goingOn.length > 0 && (
+        <section className={card} aria-labelledby="brief-going">
+          <h4 id="brief-going" className={eyebrow}>{t('sessionBrief.goingOn', 'What has been going on')}</h4>
+          <ul className="divide-y divide-border/60">
+            {brief.goingOn.map((g, i) => (
+              <li key={i} className="flex gap-3 py-3 text-[14.5px] leading-relaxed text-foreground first:pt-0 last:pb-0">
+                {g.tag && <span className="h-fit min-w-[76px] shrink-0 rounded-full bg-sage-pale px-2.5 py-0.5 text-center text-[12px] font-bold text-forest">{g.tag}</span>}
+                <span>{g.text}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {brief.bring.length > 0 && (
+        <section className={card} aria-labelledby="brief-bring">
+          <h4 id="brief-bring" className={eyebrow}>{t('sessionBrief.wantToTalk', 'They want to talk about')}</h4>
+          <ul className="space-y-2.5">
+            {brief.bring.map((b, i) => (
+              <li key={i} className="flex gap-3 text-[14.5px] text-foreground">
+                <span className="h-fit shrink-0 rounded-full bg-sage-pale px-2.5 py-0.5 text-[12px] font-bold text-forest">
+                  {b.from === 'them' ? t('sessionBrief.fromThem', 'From them') : t('sessionBrief.fromYou', 'From you')}
+                </span>
+                <span>"{b.text}"</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {(brief.focus || brief.questions.length > 0) && (
+        <section className="rounded-[22px] bg-forest p-5 text-forest-foreground sm:p-6" aria-labelledby="brief-start">
+          <h4 id="brief-start" className="mb-3 font-sans text-[11.5px] font-bold uppercase tracking-[0.14em] text-forest-foreground/75">{t('sessionBrief.startWith', 'Start with')}</h4>
+          {brief.focus && <p className="text-[15px] leading-relaxed">{brief.focus}</p>}
+          {brief.questions.length > 0 && (
+            <>
+              <p className="mt-4 text-[12.5px] text-forest-foreground/75">{t('sessionBrief.youCouldAsk', 'You could ask')}</p>
+              <ul className="mt-2 space-y-2">
+                {brief.questions.map((q, i) => (
+                  <li key={i} className="rounded-[14px] bg-forest-foreground/10 px-4 py-3 font-display text-[16.5px] italic leading-snug">"{q}"</li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+      )}
+
+      {brief.earlier.length > 0 && (
+        <Fold title={t('sessionBrief.earlierNotes', 'From your earlier notes')} hint={t('sessionBrief.thingsToPickUp', { count: brief.earlier.length, defaultValue: '{{count}} to pick up' })} items={brief.earlier} />
+      )}
+      {brief.plan.length > 0 && (
+        <Fold title={t('sessionBrief.planGoals', 'Plan and goals')} hint={t('sessionBrief.lines', { count: brief.plan.length, defaultValue: '{{count}} lines' })} items={brief.plan} />
+      )}
+
+      <p className="px-1 text-[12.5px] leading-relaxed text-muted-foreground">
+        {brief.basedOn ? `${t('sessionBrief.basedOn', 'Based on')}: ${brief.basedOn} ` : ''}
+        {t('sessionBrief.footer', 'Written with AI only from what your client shared and what you recorded. Never ratings, never a diagnosis.')}
+      </p>
+    </div>
+  );
+}
