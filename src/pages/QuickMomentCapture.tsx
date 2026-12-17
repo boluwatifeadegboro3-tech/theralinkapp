@@ -17,6 +17,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { rememberFromText } from '@/lib/memory';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
+import { noticeWriting } from '@/lib/crisisWatch';
 
 const CAPTURE_TYPES = [
   { id: 'feeling', title: "How I'm feeling", prompt: 'What is here for you right now?', icon: CloudRain },
@@ -66,6 +67,7 @@ export default function QuickMomentCapture() {
       return;
     }
     window.dispatchEvent(new CustomEvent('theralink:journal-saved'));
+    noticeWriting(text);
     rememberFromText({ text: `${selected.title}\n\n${text.trim()}`, source_type: 'reflection' });
     triggerIntelligenceUpdate();
     guard.allowNavigation();

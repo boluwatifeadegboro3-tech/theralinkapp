@@ -312,5 +312,9 @@
     "todayPlain": "today",
     "yesterdayPlain": "yesterday",
     "onDay": "On {{day}}"
+  },
+  "crisisWatch": {
+    "title": "Your words are saved",
+    "body": "Some of what you wrote sounds really heavy. You do not have to carry it alone: a person can talk with you right now."
   }
 }
