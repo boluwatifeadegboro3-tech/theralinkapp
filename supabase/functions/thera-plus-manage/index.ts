@@ -6,7 +6,7 @@ import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import { verifyJwt } from "../_shared/auth.ts";
 import { checkRateLimit } from "../_shared/rate-limit.ts";
-import { returnOrigin } from "../create-thera-plus-checkout/return-origin.ts";
+import { paymentReturnOrigin } from "../_shared/payment-return-origin.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -62,7 +62,7 @@ Deno.serve(async (req) => {
     }
 
     if (action === "portal") {
-      const origin = returnOrigin(body?.origin);
+      const origin = paymentReturnOrigin(typeof body?.origin === "string" ? body.origin : undefined);
       const customer = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
       const portal = await stripe.billingPortal.sessions.create({ customer, return_url: `${origin}/settings#theraPlus` });
       return json({ url: portal.url });
