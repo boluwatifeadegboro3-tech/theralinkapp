@@ -721,15 +721,11 @@
     "free2": "Toolkit, Library and programmes",
     "free3": "Check-ins and your progress",
     "free4": "Working with your therapist",
-    "free5": "Thera, 100 replies a day",
     "priceLead": "Therapists pay for Theralink, so the people they support do not have to.",
     "freeName": "Free",
     "freeAlways": "always",
     "freeSmall": "No card. No adverts.",
-    "plusName": "Thera Plus, optional",
-    "plusPer": "a month",
-    "plusBody": "Everything in Free, plus up to 1,000 Thera replies a day.",
-    "plusSmall": "Only if you want more. Cancel any time."
+    "free5b": "Thera, your support companion"
   },
   "therapistLanding": {
     "pc1Title": "Walk in already knowing",

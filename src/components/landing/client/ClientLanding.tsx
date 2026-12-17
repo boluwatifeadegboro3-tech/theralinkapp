@@ -51,7 +51,7 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
     t('clientLanding.free2', 'Toolkit, Library and programmes'),
     t('clientLanding.free3', 'Check-ins and your progress'),
     t('clientLanding.free4', 'Working with your therapist'),
-    t('clientLanding.free5', 'Thera, 100 replies a day'),
+    t('clientLanding.free5b', 'Thera, your support companion'),
   ];
   const steps = [
     { title: t('clientLanding.hw1Title', 'Tell it what is going on'), body: t('clientLanding.hw1Body', 'Choose what you are dealing with, from a breakup to burnout, or write it in your own words. Everything after this is built around it.') },
@@ -191,7 +191,7 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
         <section id="pricing" aria-labelledby="landing-price" className="scroll-mt-20 pt-16 md:pt-28">
           <Heading id="landing-price">{t('clientLanding.priceTitle1', 'Free for you.')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.priceTitle2', 'Not a trial.')}</span></Heading>
           <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-muted-foreground md:text-[18px]">{t('clientLanding.priceLead', 'Therapists pay for Theralink, so the people they support do not have to.')}</p>
-          <div className="mt-8 grid gap-3.5 md:mt-10 md:grid-cols-2 md:gap-5">
+          <div className="mt-8 max-w-xl md:mt-10">
             <div className="rounded-[22px] bg-forest p-6 text-forest-foreground md:p-8">
               <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-forest-foreground/70">{t('clientLanding.freeName', 'Free')}</p>
               <p className="mt-2 font-display text-[40px] leading-none">£0 <span className="font-sans text-[15px] text-forest-foreground/70">{t('clientLanding.freeAlways', 'always')}</span></p>
@@ -202,12 +202,6 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
               </ul>
               <Link to="/onboarding" onClick={() => setIntent('client')} className="mt-7 flex h-[52px] w-full items-center justify-center rounded-full bg-card text-base font-semibold text-forest hover:opacity-90">{t('clientLanding.startFree', 'Start free')}</Link>
               <p className="mt-3 text-center text-[13px] text-forest-foreground/70">{t('clientLanding.freeSmall', 'No card. No adverts.')}</p>
-            </div>
-            <div className="rounded-[22px] border border-border/70 bg-card p-6 md:p-8">
-              <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-sage">{t('clientLanding.plusName', 'Thera Plus, optional')}</p>
-              <p className="mt-2 font-display text-[40px] leading-none text-foreground">£4.99 <span className="font-sans text-[15px] text-muted-foreground">{t('clientLanding.plusPer', 'a month')}</span></p>
-              <p className="mt-6 text-[15px] leading-relaxed text-foreground">{t('clientLanding.plusBody', 'Everything in Free, plus up to 1,000 Thera replies a day.')}</p>
-              <p className="mt-2 text-[14px] text-muted-foreground">{t('clientLanding.plusSmall', 'Only if you want more. Cancel any time.')}</p>
             </div>
           </div>
         </section>
