@@ -26,6 +26,8 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
   const [plan, setPlan] = useState<Plan>(EMPTY);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  // A first plan can start from the client's own intake answers, word for word.
+  const [intakeDraft, setIntakeDraft] = useState<{ concerns: string; goals: string } | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -38,6 +40,17 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
         if (!alive) return;
         setPlan(data ? { ...data, review_date: data.review_date ?? '' } : EMPTY);
         setLoading(false);
+        if (data) { setIntakeDraft(null); return; }
+        supabase.from('client_intake_forms')
+          .select('presenting_concerns, goals_for_therapy')
+          .eq('client_user_id', clientId).eq('therapist_user_id', therapistId)
+          .order('submitted_at', { ascending: false }).limit(1).maybeSingle()
+          .then(({ data: intake }) => {
+            if (!alive) return;
+            const concerns = (intake?.presenting_concerns ?? '').trim();
+            const goals = (intake?.goals_for_therapy ?? '').trim();
+            setIntakeDraft(concerns || goals ? { concerns, goals } : null);
+          }, () => {});
       });
     return () => { alive = false; };
   }, [therapistId, clientId]);
@@ -65,6 +78,27 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
       </div>
       {loading ? <BrandLoader /> : (
         <div className="space-y-7">
+          {intakeDraft && (
+            <div className="rounded-[20px] border border-card-border bg-card p-5" role="region" aria-labelledby="tp-intake-title">
+              <div className="flex items-center justify-between gap-3">
+                <h5 id="tp-intake-title" className="text-[15px] font-semibold text-foreground">Start from their intake?</h5>
+                <span className="rounded-full bg-sage-pale px-2.5 py-0.5 text-[11.5px] font-bold text-forest">Draft</span>
+              </div>
+              {intakeDraft.concerns && (<>
+                <p className="mt-3 text-[12.5px] text-muted-foreground">What we are working on</p>
+                <p className="mt-1 rounded-xl bg-muted/60 px-3 py-2.5 text-[14px] leading-relaxed text-foreground">{intakeDraft.concerns}</p>
+              </>)}
+              {intakeDraft.goals && (<>
+                <p className="mt-3 text-[12.5px] text-muted-foreground">Their goals, in their words</p>
+                <p className="mt-1 rounded-xl bg-muted/60 px-3 py-2.5 text-[14px] leading-relaxed text-foreground">{intakeDraft.goals}</p>
+              </>)}
+              <p className="mt-3 text-[12.5px] text-muted-foreground">Taken only from {clientName}'s intake answers. Nothing is saved until you edit and save it.</p>
+              <div className="mt-4 flex flex-wrap justify-end gap-2">
+                <Button variant="outline" className="h-10 rounded-full" onClick={() => setIntakeDraft(null)}>Start blank</Button>
+                <Button className="h-10 rounded-full" onClick={() => { setPlan({ ...plan, presenting_concerns: intakeDraft.concerns, goals: intakeDraft.goals }); setIntakeDraft(null); }}>Use and edit</Button>
+              </div>
+            </div>
+          )}
           {/* Goals are tracked in the list below; the old free-text goals box only shows if it already holds text. */}
           {FIELDS.filter((f) => f.key !== 'goals' || plan.goals.trim()).map((f) => (
             <div key={f.key} className="space-y-2">

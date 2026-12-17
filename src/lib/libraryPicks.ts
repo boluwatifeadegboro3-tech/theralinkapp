@@ -8,8 +8,32 @@
 import { LIBRARY_GUIDES, type LibraryGuide } from '@/config/libraryGuides';
 import { MOMENT_GROUPS } from '@/pages/MomentsAll';
 import { buildCatalog, keywordSearch } from '@/lib/smartSearch';
+import { scanForCrisisLanguage } from '@/lib/riskDetection';
 
 export interface LibraryPick { guide: LibraryGuide; reason: string; momentPath?: string }
+
+/** Everyday topics found in someone's own recent writing: [pattern, search words, label used in the reason]. */
+const WRITING_TOPICS: [RegExp, string, string][] = [
+  [/\b(can'?t sleep|cannot sleep|insomnia|lying awake|lay awake|awake at|sleepless|no sleep)\b/i, 'sleep', 'sleep'],
+  [/\b(boss|manager|job|work|deadline|colleague|meeting)\b/i, 'work pressure', 'work'],
+  [/\b(exam|exams|revision|deadline at uni|essay)\b/i, 'exam nerves', 'exams'],
+  [/\b(argument|argued|row|fight|fell out)\b/i, 'argument relationship', 'an argument'],
+  [/\b(lonely|alone|no one to talk|isolated)\b/i, 'lonely', 'feeling lonely'],
+  [/\b(panic|panicking|anxious|anxiety|worried|worry)\b/i, 'anxious worry', 'worry'],
+  [/\b(overthink|overthinking|can'?t stop thinking|replaying)\b/i, 'overthinking', 'overthinking'],
+  [/\b(grief|grieving|died|passed away|funeral)\b/i, 'grief loss', 'loss'],
+  [/\b(breakup|broke up|dumped|ex\b|divorce)\b/i, 'breakup heartbreak', 'a breakup'],
+  [/\b(money|debt|bills|rent)\b/i, 'money stress', 'money'],
+  [/\b(overwhelmed|too much|drowning|swamped)\b/i, 'overwhelmed', 'feeling overwhelmed'],
+  [/\b(not good enough|failure|useless|hate myself)\b/i, 'too hard on yourself', 'being hard on yourself'],
+];
+
+/** Topics in their own words from the last week, most mentioned first. Crisis writing is never used. */
+export function writingTopics(texts: string[]): { query: string; label: string }[] {
+  const safe = texts.filter((t) => !scanForCrisisLanguage(t).flagged);
+  const counts = WRITING_TOPICS.map(([re, query, label]) => ({ query, label, n: safe.filter((t) => re.test(t)).length }));
+  return counts.filter((c) => c.n > 0).sort((a, b) => b.n - a.n).slice(0, 2).map(({ query, label }) => ({ query, label }));
+}
 
 const NEVER_USED = new Set(['hurt_myself_when_too_much', 'thoughts_that_scare_me']);
 const MAX = 4;
@@ -19,7 +43,9 @@ export function pickLibraryReads(input: {
   chosen: [string, string][];
   /** Moment id → times opened on this device. */
   momentCounts: Record<string, number>;
-  reasons: { chose: (label: string) => string; choseGeneric: string; moments: string };
+  /** Their own writing from the last week (check-ins, journals, Moments). */
+  recentWriting?: string[];
+  reasons: { chose: (label: string) => string; choseGeneric: string; moments: string; wrote?: (label: string) => string };
 }): LibraryPick[] {
   const reads = buildCatalog({}).filter((i) => i.kind === 'read');
   const byId = new Map(LIBRARY_GUIDES.map((g) => [g.id, g]));
@@ -33,6 +59,11 @@ export function pickLibraryReads(input: {
     taken.add(hit.key);
     picks.push({ guide, reason, momentPath });
   };
+
+  // What they wrote this week says most about right now.
+  if (input.reasons.wrote) {
+    for (const topic of writingTopics(input.recentWriting ?? [])) add(topic.query, input.reasons.wrote(topic.label));
+  }
 
   // The Moments someone keeps coming back to say most about right now.
   const moments = MOMENT_GROUPS.flatMap((g) => g.items);

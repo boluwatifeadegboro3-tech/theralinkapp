@@ -23,6 +23,7 @@ import { cn } from '@/lib/utils';
 import { format } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
+import { PracticeSuggestions } from './PracticeSuggestions';
 
 interface SessionNotesEditorProps {
   therapistId: string;
@@ -30,6 +31,8 @@ interface SessionNotesEditorProps {
   /** Used only to pre-fill the optional "flag a concern" confirmation offered after saving a Crisis Session note — never sent anywhere on its own. */
   clientName?: string;
   onSave?: () => void;
+  /** False for clients without a Theralink account: nothing can be sent to them. */
+  canSendPractices?: boolean;
   /**
    * Called when the therapist accepts the post-save offer to also flag a
    * concern for a note tagged 'crisis' (Task 2's tie-in to Task 1). This
@@ -41,7 +44,8 @@ interface SessionNotesEditorProps {
   onRequestFlagConcern?: (draftNote: string) => void;
 }
 
-export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, onRequestFlagConcern }: SessionNotesEditorProps) => {
+export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, onRequestFlagConcern, canSendPractices = true }: SessionNotesEditorProps) => {
+  const [savedNoteForSuggestions, setSavedNoteForSuggestions] = useState<string | null>(null);
   const { t } = useTranslation('therapist');
 
   const SESSION_TYPES = [
@@ -221,6 +225,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, 
       if (error) throw error;
 
       toast({ title: t('sessionNotes.saved') });
+      if (canSendPractices && !wasCrisis) setSavedNoteForSuggestions([content, themes.join('. '), actionItems.join('. '), nextFocus].filter(Boolean).join('\n'));
       setNoteContent('');
       setSoapS(''); setSoapO(''); setSoapA(''); setSoapP('');
       setThemes([]);
@@ -257,6 +262,15 @@ export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, 
 
   return (
     <section aria-labelledby="todays-note-title" className="space-y-2.5">
+      {savedNoteForSuggestions && (
+        <PracticeSuggestions
+          therapistId={therapistId}
+          clientId={clientId}
+          clientName={clientName}
+          note={savedNoteForSuggestions}
+          onDone={() => setSavedNoteForSuggestions(null)}
+        />
+      )}
       <div className="flex items-baseline justify-between gap-3 px-1">
         <h2 id="todays-note-title" className="font-display text-[23px] leading-tight text-foreground">
           {t('sessionNotes.todayLead', "Today's")} <span className="italic font-light text-sage">{t('sessionNotes.todayTail', 'note')}</span>

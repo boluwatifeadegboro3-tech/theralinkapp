@@ -451,6 +451,7 @@ export function TherapistWorkspace({
             clientId={selectedClientId}
             clientName={selectedClient?.profile.nickname || undefined}
             onSave={() => setNotesRefreshTrigger((n) => n + 1)}
+            canSendPractices={!selectedClient?.is_external}
             onRequestFlagConcern={(draftNote) => {
               setFlagConcernDraft(draftNote);
               setFlagConcernOpen(true);
