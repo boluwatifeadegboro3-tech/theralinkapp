@@ -1,6 +1,13 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { BrowserRouter } from "react-router-dom";
+import { BrowserRouter, MemoryRouter, useLocation } from "react-router-dom";
+
+vi.mock("../ImportClientsDialog", () => ({
+  ImportClientsDialog: ({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) =>
+    open ? <div role="dialog" aria-label="Import clients"><button onClick={() => onOpenChange(false)}>Close import</button></div> : null,
+}));
+
+function Where() { const l = useLocation(); return <span data-testid="search">{l.search}</span>; }
 import { ClientsTab } from "../ClientsTab";
 import type { Client } from "../types";
 
@@ -180,5 +187,18 @@ describe("ClientsTab", () => {
     expect(screen.getByText("Quiet Client")).toBeInTheDocument();
     expect(screen.queryByText("John Doe")).not.toBeInTheDocument();
     expect(onInitialMoodFilterConsumed).toHaveBeenCalledTimes(1);
+  });
+
+  it("opens the import window from ?import=1 once, and clears the link on close", () => {
+    render(
+      <MemoryRouter initialEntries={["/therapist?import=1"]}>
+        <ClientsTab {...defaultProps} activeClients={[]} pendingClients={[]} />
+        <Where />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("dialog", { name: "Import clients" })).toBeInTheDocument();
+    fireEvent.click(screen.getByText("Close import"));
+    expect(screen.queryByRole("dialog", { name: "Import clients" })).not.toBeInTheDocument();
+    expect(screen.getByTestId("search").textContent).toBe("");
   });
 });

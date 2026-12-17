@@ -41,10 +41,11 @@ export function WhatYourTherapistSees({ compact = false, variant = 'card', share
   const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   // Someone new has nothing from before today, so the choice would mean nothing to them.
-  const [hasEarlier, setHasEarlier] = useState(false);
+  const [earlierFound, setHasEarlier] = useState(false);
   const offered = !!onShareHistoryChange;
+  const hasEarlier = offered && !!user?.id && earlierFound;
   useEffect(() => {
-    if (!offered || !user?.id) { setHasEarlier(false); return; }
+    if (!offered || !user?.id) return;
     let cancelled = false;
     hasEarlierUnsharedEntries(user.id, new Date().toISOString())
       .then((has) => { if (!cancelled) setHasEarlier(has); })

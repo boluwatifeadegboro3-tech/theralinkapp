@@ -6,7 +6,9 @@ describe('Stripe readiness', () => {
   it('uses HTTPS for live payment returns even from the local preview', () => {
     expect(paymentReturnOrigin('http://localhost:8080')).toBe('https://theralinkapp.me');
     expect(paymentReturnOrigin('https://theralinkapp.me/anything')).toBe('https://theralinkapp.me');
-    expect(paymentReturnOrigin('https://id-preview--example.lovable.app')).toBe('https://id-preview--example.lovable.app');
+    expect(paymentReturnOrigin('https://id-preview--b78ebab1-2e1a-488f-b95f-c487bb4126ab.lovable.app')).toBe('https://id-preview--b78ebab1-2e1a-488f-b95f-c487bb4126ab.lovable.app');
+    // Someone else's Lovable preview is not this app, so it returns to the live site.
+    expect(paymentReturnOrigin('https://id-preview--example.lovable.app')).toBe('https://theralinkapp.me');
   });
   it('never sends payment returns to an unapproved site', () => {
     expect(paymentReturnOrigin('https://theralinkapp.me.evil.example')).toBe('https://theralinkapp.me');

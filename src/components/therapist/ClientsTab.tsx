@@ -80,15 +80,18 @@ export function ClientsTab({
   const [sortBy, setSortBy] = useState<ClientSortOption>('last-active');
   const [detailClient, setDetailClient] = useState<Client | null>(null);
   const [invitesOpen, setInvitesOpen] = useState(false);
-  const [importOpen, setImportOpen] = useState(false);
-  // The setup steps link here with ?import=1 to open the import window once.
+  const [importOpenState, setImportOpenState] = useState(false);
+  // The setup steps link here with ?import=1: the link itself opens the
+  // import window, and closing it removes the marker so it opens only once.
   const [importParams, setImportParams] = useSearchParams();
   const wantsImport = importParams.get('import') === '1';
-  useEffect(() => {
-    if (!wantsImport) return;
-    setImportOpen(true);
-    setImportParams((prev) => { const next = new URLSearchParams(prev); next.delete('import'); return next; }, { replace: true });
-  }, [wantsImport, setImportParams]);
+  const importOpen = importOpenState || wantsImport;
+  const setImportOpen = (open: boolean) => {
+    setImportOpenState(open);
+    if (!open && wantsImport) {
+      setImportParams((prev) => { const next = new URLSearchParams(prev); next.delete('import'); return next; }, { replace: true });
+    }
+  };
 
   useEffect(() => {
     if (!initialClientId) return;
