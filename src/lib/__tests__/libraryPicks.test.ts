@@ -22,3 +22,22 @@ describe('pickLibraryReads', () => {
     expect(pickLibraryReads({ chosen: [], momentCounts: {}, reasons })).toEqual([]);
   });
 });
+
+describe('Library picks from recent writing', () => {
+  it('puts a read about what they wrote this week first, with that reason', async () => {
+    const { pickLibraryReads, writingTopics } = await import('@/lib/libraryPicks');
+    expect(writingTopics(['Lay awake again until 3', 'could not sleep at all', 'manager was short with me']).map((t) => t.label)).toEqual(['sleep', 'work']);
+    const picks = pickLibraryReads({
+      chosen: [],
+      momentCounts: {},
+      recentWriting: ['Lay awake again, no sleep at all'],
+      reasons: { chose: (l) => l, choseGeneric: 'g', moments: 'm', wrote: (l) => `You wrote about ${l} this week` },
+    });
+    expect(picks[0]?.reason).toBe('You wrote about sleep this week');
+  });
+
+  it('never uses writing with crisis words', async () => {
+    const { writingTopics } = await import('@/lib/libraryPicks');
+    expect(writingTopics(['I want to kill myself, cannot sleep'])).toEqual([]);
+  });
+});

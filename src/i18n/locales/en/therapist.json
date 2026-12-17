@@ -3270,5 +3270,22 @@
       "somewhat": "Somewhat",
       "no": "Not really"
     }
+  },
+  "practiceSuggestions": {
+    "title": "Something for between sessions?",
+    "body": "Matched to what you just wrote. Nothing is sent until you choose.",
+    "instructions": "Try this before our next session. A few minutes is enough.",
+    "sentToast": "Sent to {{name}}",
+    "yourClient": "your client",
+    "failed": "That could not be sent. Please try again.",
+    "moment": "Moment",
+    "exercise": "Exercise",
+    "fits": "fits \"{{words}}\"",
+    "sentLabel": "{{title}} sent",
+    "sendLabel": "Send {{title}}",
+    "sent": "Sent",
+    "send": "Send",
+    "done": "Done",
+    "notNow": "Not now"
   }
 }

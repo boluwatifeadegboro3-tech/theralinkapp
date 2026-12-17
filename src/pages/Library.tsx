@@ -130,6 +130,25 @@ export default function Library() {
   const navigate = useNavigate();
   const { user, profile } = useAuth();
   const { counts: momentCounts } = useAdaptiveOrder('moments');
+  // Their own words from the last week, read on this device only to pick reads.
+  const [recentWriting, setRecentWriting] = useState<string[]>([]);
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    const since = new Date(Date.now() - 7 * 86_400_000).toISOString();
+    (async () => {
+      try {
+        const { data } = await supabase.from('check_ins')
+          .select('reflection_text, free_text, opening_answer, one_sentence, trigger_text')
+          .eq('user_id', user.id).gte('created_at', since).order('created_at', { ascending: false }).limit(15);
+        if (cancelled || !data) return;
+        setRecentWriting(data.map((r) => [r.reflection_text, r.free_text, r.opening_answer, r.one_sentence, r.trigger_text].filter(Boolean).join(' ')).filter(Boolean));
+      } catch {
+        // Picks still work from sign-up answers and Moments.
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [user]);
   // "Picked for you": reads chosen from sign-up answers and the Moments used most.
   const picks = useMemo(() => {
     if (!user) return [];
@@ -141,13 +160,15 @@ export default function Library() {
     return pickLibraryReads({
       chosen,
       momentCounts,
+      recentWriting,
       reasons: {
+        wrote: (label) => t('libraryPage.pickedWrote', { label, defaultValue: 'You wrote about {{label}} this week' }),
         chose: (label) => t('libraryPage.pickedChose', { label, defaultValue: 'You chose {{label}}' }),
         choseGeneric: t('libraryPage.pickedSignup', 'From your sign-up'),
         moments: t('libraryPage.pickedMoments', 'From your Moments'),
       },
     });
-  }, [user, profile, momentCounts, t, tLife]);
+  }, [user, profile, momentCounts, recentWriting, t, tLife]);
   const [params, setParams] = useSearchParams();
   const { guideId } = useParams();
   // A read opens from its own public address (/library/<id>) or the older ?guide= link.
@@ -483,7 +504,7 @@ export default function Library() {
             <div className="space-y-9">
               <section aria-labelledby="start-here-heading">
                 <h2 id="start-here-heading" className="font-display text-xl text-foreground">{picks.length ? t('libraryPage.pickedTitle', 'Picked for you') : t('libraryPage.startHere', 'Start here')}</h2>
-                {picks.length > 0 && <p className="mt-1 text-[14px] leading-6 text-muted-foreground">{t('libraryPage.pickedBody', 'From what you chose at sign-up and the Moments you use.')}</p>}
+                {picks.length > 0 && <p className="mt-1 text-[14px] leading-6 text-muted-foreground">{t('libraryPage.pickedBody', 'From what you chose at sign-up, what you wrote lately and the Moments you use.')}</p>}
                 <HorizontalScroll label={picks.length ? t('libraryPage.pickedReads', 'Reads picked for you') : t('libraryPage.startHereReads', 'Start here reads')} className="mt-3">
                   {[
                     ...picks,
