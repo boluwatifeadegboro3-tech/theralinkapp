@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { runBackOverride } from '@/lib/backOverride';
 import { Shield, RefreshCw, ArrowLeft } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
@@ -12,6 +13,7 @@ interface AdminHeaderProps {
 
 export function AdminHeader({ loading, onRefresh }: AdminHeaderProps) {
   const { t } = useTranslation('admin');
+  const navigate = useNavigate();
 
   return (
     <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
@@ -35,12 +37,16 @@ export function AdminHeader({ loading, onRefresh }: AdminHeaderProps) {
           >
             <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
           </Button>
-          <Link to="/dashboard">
-            <Button variant="ghost" size="sm" className="h-8 px-2 sm:px-3">
-              <ArrowLeft className="h-4 w-4" />
-              <span className="hidden sm:inline ml-2">{t('adminHeader.dashboard')}</span>
-            </Button>
-          </Link>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-8 px-2 sm:px-3"
+            aria-label={t('adminHeader.back', 'Back')}
+            onClick={() => { if (!runBackOverride()) navigate('/dashboard'); }}
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden sm:inline ml-2">{t('adminHeader.back', 'Back')}</span>
+          </Button>
         </div>
       </div>
     </header>
