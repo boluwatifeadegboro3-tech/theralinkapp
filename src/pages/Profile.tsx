@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo, type ReactNode } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'next-themes';
-import { Shield, Stethoscope, Building2, ChevronRight, Bug, MessageSquarePlus, LifeBuoy, MapPin, Bell, Palette, Globe, Lock, Type, type LucideIcon, MessageCircleHeart, Lightbulb, HeartHandshake, UserCog, LayoutDashboard } from 'lucide-react';
+import { Shield, Stethoscope, Building2, ChevronRight, Bug, MessageSquarePlus, LifeBuoy, MapPin, Bell, Palette, Globe, Lock, Type, type LucideIcon, MessageCircleHeart, Lightbulb, HeartHandshake, UserCog, LayoutDashboard, MessageCirclePlus } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import SETTINGS_HERO from '@/assets/moments/feeling-stuck.webp';
@@ -36,6 +36,7 @@ import { JoinOrganisationSection } from '@/components/settings/JoinOrganisationS
 import { AchievementsList } from '@/components/achievements/AchievementsList';
 import { ProfileOverview } from '@/components/profile/ProfileOverview';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { TheraPlusSettings } from '@/components/settings/TheraPlusSettings';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -383,6 +384,7 @@ export default function Profile() {
       </div>
     ) },
     security: { title: t('settings:security.title', 'Security'), body: <SecuritySettings /> },
+    theraPlus: { title: t('settings:theraPlus.name', 'Thera Plus'), body: <TheraPlusSettings /> },
     location: { title: t('settings:list.location', 'Location and time zone'), body: (
       <LocationSection
         country={country}
@@ -414,6 +416,7 @@ export default function Profile() {
           <SettingsRow icon={Type} title={t('settings:list.textSize', 'Text size')} value={sizeLabel} onClick={() => setPanel('appearance')} />
           <SettingsRow icon={Globe} title={t('settings:language.title', 'Language')} value={languageLabel} onClick={() => setPanel('language')} />
           <SettingsRow icon={MessageCircleHeart} title={t('settings:list.tone', 'How Thera speaks')} onClick={() => setPanel('tone')} />
+          <SettingsRow icon={MessageCirclePlus} title={t('settings:theraPlus.name', 'Thera Plus')} value={t('settings:theraPlus.rowValue', 'Plan and billing')} onClick={() => setPanel('theraPlus')} />
           <SettingsRow icon={Lightbulb} title={t('settings:list.suggestions', 'Personalised suggestions')} onClick={() => setPanel('suggestions')} />
         </SettingsGroup>
 
@@ -476,8 +479,8 @@ export default function Profile() {
   );
 }
 
-type SettingsPanel = 'notifications' | 'appearance' | 'language' | 'tone' | 'suggestions' | 'therapist' | 'organisation' | 'privacy' | 'security' | 'location' | 'help' | 'feedback' | 'bug' | 'delete';
-const HASH_PANELS: SettingsPanel[] = ['notifications', 'tone', 'help', 'privacy', 'security', 'language'];
+type SettingsPanel = 'theraPlus' | 'notifications' | 'appearance' | 'language' | 'tone' | 'suggestions' | 'therapist' | 'organisation' | 'privacy' | 'security' | 'location' | 'help' | 'feedback' | 'bug' | 'delete';
+const HASH_PANELS: SettingsPanel[] = ['theraPlus', 'notifications', 'tone', 'help', 'privacy', 'security', 'language'];
 
 function SettingsGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
