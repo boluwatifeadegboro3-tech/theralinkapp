@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { BookOpen, ChevronRight, LifeBuoy, TrendingUp, Users, Wind } from 'lucide-react';
+import { ChevronRight, Footprints, LifeBuoy, MessagesSquare, Timer } from 'lucide-react';
 import heroForest from '@/assets/landing-hero-forest.webp';
 import anxiety from '@/assets/topic-anxiety.webp';
 import sleep from '@/assets/topic-sleep.webp';
@@ -35,22 +35,14 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
     { id: 'lowMood', img: lowMood, label: t('clientLanding.tileLowMood', 'Low mood'), to: '/onboarding' },
     { id: 'stress', img: stress, label: t('clientLanding.tileStress', 'Stress'), to: '/onboarding' },
   ];
-  const features = [
-    { icon: Wind, title: t('clientLanding.f1Title', 'Help in two minutes'), body: t('clientLanding.f1Body', 'Guided steps for the hardest moments.') },
-    { icon: BookOpen, title: t('clientLanding.f2Title', 'Skills that last'), body: t('clientLanding.f2Body', 'CBT, ACT and DBT in small pieces.') },
-    { icon: TrendingUp, title: t('clientLanding.f3Title', 'Learn what works'), body: t('clientLanding.f3Body', 'See what actually helps you.') },
-    { icon: Users, title: t('clientLanding.f4Title', 'People, when you need them'), body: t('clientLanding.f4Body', 'A therapist, only if you want one.') },
-  ];
   const whatItIs = [
-    { when: t('clientLanding.w1When', 'In a hard moment'), title: t('clientLanding.w1Title', 'Help that takes two minutes'), body: t('clientLanding.w1Body', 'Practical steps for panic, spiralling thoughts, anger or a night you cannot sleep, chosen for what is going on.') },
-    { when: t('clientLanding.w2When', 'Day to day'), title: t('clientLanding.w2Title', 'One small step, chosen for today'), body: t('clientLanding.w2Body', 'A 30-second check-in, a short step built around what you want help with, and reads that explain what you are feeling.') },
-    { when: t('clientLanding.w3When', 'With your therapist'), title: t('clientLanding.w3Title', 'Stay connected between sessions'), body: t('clientLanding.w3Body', 'If you see a therapist, they can send you practices and see only what you choose to share, so each session starts where you are.') },
+    { icon: Timer, when: t('clientLanding.w1When', 'In a hard moment'), title: t('clientLanding.w1Title', 'Help that takes two minutes'), body: t('clientLanding.w1Short', 'Practical steps for panic, spiralling thoughts, anger or a sleepless night.') },
+    { icon: Footprints, when: t('clientLanding.w2When', 'Day to day'), title: t('clientLanding.w2Title', 'One small step, chosen for today'), body: t('clientLanding.w2Short', 'A 30-second check-in and one step built around what you want help with.') },
+    { icon: MessagesSquare, when: t('clientLanding.w3When', 'With your therapist'), title: t('clientLanding.w3Title', 'Stay connected between sessions'), body: t('clientLanding.w3Short', 'They send practices and see only what you choose to share.') },
   ];
   const steps = [
     { title: t('clientLanding.hw1Title', 'Tell it what is going on'), body: t('clientLanding.hw1Body', 'Choose what you are dealing with, from a breakup to burnout, or write it in your own words. Everything after this is built around it.') },
-    { title: t('clientLanding.hw2Title', 'Get help the moment it hits'), body: t('clientLanding.hw2Body', 'Panic, spiralling thoughts, anger, heartbreak, a night you cannot sleep. Open a two-minute Moment and follow the steps.') },
-    { title: t('clientLanding.hw3Title', 'Do one practical thing a day'), body: t('clientLanding.hw3Body', 'Today\'s focus gives you one practical step for what you are dealing with. About five minutes.') },
-    { title: t('clientLanding.hw4Title', 'Talk it through with Thera'), body: t('clientLanding.hw4Body', 'Thera is the AI companion that knows what you chose. It helps you work out what to say, what to do next and which exercise fits.') },
+    { title: t('clientLanding.hw4Title', 'Talk it through with Thera'), body: t('clientLanding.hw4BodyCbt', 'Thera is the AI companion that knows what you chose. It helps you work out what to say, what to do next and which CBT, ACT or DBT exercise fits.') },
     { title: t('clientLanding.hw5Title', 'See what is actually helping'), body: t('clientLanding.hw5Body', 'A 30-second check-in. Over the weeks you see what lifts you and what sets things off, in your own words.') },
     { title: t('clientLanding.hw6Title', 'Bring your therapist in'), body: t('clientLanding.hw6Body', 'If you have one, invite them. They see what you choose to share, send you practices and start each session where you really are.') },
   ];
@@ -118,18 +110,20 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
         <section aria-labelledby="landing-what" className="pt-16 md:pt-28">
           <Heading id="landing-what">{t('clientLanding.what1', 'What Theralink')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.what2', 'is for.')}</span></Heading>
           <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-muted-foreground md:text-[18px]">
-            {t('clientLanding.whatLead', 'A place to steady yourself, understand what you are feeling and build skills that last. Use it on your own, or alongside therapy.')}
+            {t('clientLanding.whatLeadSteps', 'Real-life steps that help you feel better, whether it is a breakup, anxiety, stress or whatever you are going through. Use it on your own, or alongside therapy.')}
           </p>
-          <ul className="mt-8 grid gap-3.5 md:mt-10 md:grid-cols-3 md:gap-5">
-            {whatItIs.map((w) => (
-              <li key={w.title} className="rounded-[22px] border border-border/70 bg-card p-6 md:p-8">
-                <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-forest">{w.when}</p>
-                <h3 className="mt-3 font-display text-[22px] leading-snug text-foreground">{w.title}</h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{w.body}</p>
+          <ul className="mt-8 divide-y divide-border/70 overflow-hidden rounded-[22px] border border-border/70 bg-card md:mt-10 md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
+            {whatItIs.map(({ icon: Icon, when, title, body }) => (
+              <li key={title} className="flex gap-4 p-5 md:flex-col md:gap-5 md:p-8">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sage-pale text-forest" aria-hidden="true"><Icon className="h-5 w-5" /></span>
+                <div className="min-w-0">
+                  <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-sage">{when}</p>
+                  <h3 className="mt-1 font-display text-[19px] leading-snug text-foreground md:text-[21px]">{title}</h3>
+                  <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted-foreground">{body}</p>
+                </div>
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-[14.5px] text-muted-foreground">{t('clientLanding.whatNote', 'Free for you, with no adverts. You do not need a therapist to use it.')}</p>
         </section>
 
         <section aria-labelledby="landing-mind" className="pt-16 md:pt-28">
@@ -145,25 +139,13 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
               </li>
             ))}
           </ul>
-        </section>
-
-        <section aria-labelledby="landing-get" className="pt-16 md:pt-28">
-          <Heading id="landing-get">{t('clientLanding.get1', 'Built for real life,')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.get2', 'not perfect days.')}</span></Heading>
-          <ul className="mt-8 grid grid-cols-2 gap-3.5 md:mt-10 md:grid-cols-4 md:gap-5">
-            {features.map(({ icon: Icon, title, body }) => (
-              <li key={title} className="rounded-[22px] border border-border/70 bg-card p-5 md:p-7">
-                <span className="flex h-[34px] w-[34px] items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true"><Icon className="h-[17px] w-[17px]" /></span>
-                <h3 className="mt-4 font-sans text-[16px] font-semibold text-foreground">{title}</h3>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-muted-foreground">{body}</p>
-              </li>
-            ))}
-          </ul>
           <Link to="/get-help" className="mt-5 flex min-h-[56px] items-center gap-3 rounded-[18px] border border-border/70 bg-card px-5 py-4 text-[15px] text-foreground hover:bg-muted/40">
             <LifeBuoy className="h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
             <span><strong className="font-semibold">{t('clientLanding.crisisLead', 'Need help now?')}</strong> {t('clientLanding.crisisLink', 'Get crisis support')}</span>
             <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           </Link>
         </section>
+
 
         <section id="how-it-works" aria-labelledby="landing-how" className="scroll-mt-20 pt-16 md:pt-28">
           <Heading id="landing-how">{t('clientLanding.hwTitle1', 'From a hard moment')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.hwTitle2', 'to a better week.')}</span></Heading>
@@ -179,15 +161,6 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
           </ol>
         </section>
 
-        <section id="pricing" aria-labelledby="landing-price" className="scroll-mt-20 pt-16 md:pt-28">
-          <div className="rounded-[28px] border border-forest/20 bg-forest/[0.06] p-7 md:p-12">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-forest">{t('clientLanding.priceEyebrow', 'Pricing')}</p>
-            <Heading id="landing-price">{t('clientLanding.priceTitle1', 'Free for you.')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.priceTitle2', 'Not a trial.')}</span></Heading>
-            <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-foreground/85 md:text-[18px]">{t('clientLanding.priceBody', 'Moments, the Toolkit, the Library, programmes, check-ins, your progress and working with your therapist are all free. No card, no adverts, no subscription. Therapists pay for Theralink, so the people they support do not have to.')}</p>
-            <p className="mt-4 max-w-2xl text-[14px] leading-relaxed text-muted-foreground">{t('clientLanding.priceNote', 'One optional extra: Thera, the AI companion, includes 100 replies a day for free. Thera Plus (£4.99 a month) is there only if you want more.')}</p>
-            <Link to="/onboarding" onClick={() => setIntent('client')} className="mt-7 inline-flex h-[52px] items-center justify-center rounded-full bg-forest px-7 text-base font-semibold text-forest-foreground hover:opacity-90">{t('clientLanding.startFree', 'Start free')}</Link>
-          </div>
-        </section>
       </div>
 
       <section aria-labelledby="landing-privacy" className="mt-16 bg-[#24221e] py-14 text-[#f3efe7] md:mt-28 md:py-24">
@@ -220,12 +193,13 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
           ))}
         </ul>
 
-        <section aria-labelledby="landing-end" className="my-16 rounded-[28px] bg-forest px-6 py-12 text-center text-forest-foreground md:my-24 md:py-20">
+        <section id="pricing" aria-labelledby="landing-end" className="scroll-mt-20 my-16 rounded-[28px] bg-forest px-6 py-12 text-center text-forest-foreground md:my-24 md:py-20">
           <h2 id="landing-end" className="font-display text-[28px] leading-tight md:text-[34px]">{t('clientLanding.endTitle', "You don't have to")} <span className="italic font-light text-white/80">{t('clientLanding.endTitle2', 'carry it alone.')}</span></h2>
+          <p className="mt-3 text-[16px] opacity-85">{t('clientLanding.endFree', 'Free for you. Not a trial.')}</p>
           <Link to="/onboarding" onClick={() => setIntent('client')} className="mx-auto mt-7 flex h-[54px] max-w-[340px] items-center justify-center rounded-full bg-white text-base font-semibold text-forest hover:bg-white/90">
             {t('clientLanding.startFree', 'Start free')}
           </Link>
-          <p className="mt-4 text-[13.5px] opacity-80">{t('clientLanding.endNote', 'Free · No card')}</p>
+          <p className="mt-4 text-[13.5px] opacity-80">{t('clientLanding.freeSmall', 'No card. No adverts.')}</p>
         </section>
       </div>
     </div>
