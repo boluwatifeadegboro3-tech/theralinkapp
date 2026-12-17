@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { safeHttpUrl } from '@/lib/safeUrl';
 import { FileText, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -162,7 +163,7 @@ export function CreateAssignmentDialog({
               <p className="eyebrow text-primary">{t('assignments.previewFrom', 'From your therapist')}</p>
               <p className="font-display text-lg leading-snug text-foreground">{title.trim()}</p>
               {instructions.trim() && <p className="whitespace-pre-line text-sm text-foreground/80">{instructions.trim()}</p>}
-              {resourceUrl && <a href={resourceUrl} target="_blank" rel="noopener noreferrer" className="block truncate text-sm text-primary underline underline-offset-4">{resourceUrl}</a>}
+              {safeHttpUrl(resourceUrl) && <a href={safeHttpUrl(resourceUrl)!} target="_blank" rel="noopener noreferrer" className="block truncate text-sm text-primary underline underline-offset-4">{resourceUrl}</a>}
               {dueDate && <p className="text-xs text-muted-foreground">{t('assignments.previewDue', 'Due {{date}}', { date: new Date(dueDate + 'T00:00:00').toLocaleDateString() })}</p>}
             </div>
             <div>

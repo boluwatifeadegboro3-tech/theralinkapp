@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { safeHttpUrl } from '@/lib/safeUrl';
 import { CalendarDays, LogOut, Video } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { format } from '@/lib/dateFormat';
@@ -40,7 +41,7 @@ export const MyCirclesSection = memo(function MyCirclesSection({
       {activeMembers.map((membership) => {
         const circle = circles.find((c) => c.id === membership.circle_id);
         if (!circle) return null;
-        const meetingLink = meetingLinks[circle.id] ?? null;
+        const meetingLink = safeHttpUrl(meetingLinks[circle.id]);
         const topic = t(`topics.${circle.topic}`, TOPIC_LABELS[circle.topic] ?? circle.title);
         const day = circle.day_of_week !== null && circle.day_of_week !== undefined
           ? t('myCirclesSection.dayPlural', '{{day}}s', { day: t(`days.${DAY_KEYS[circle.day_of_week]}`, DAY_NAMES[circle.day_of_week]) })

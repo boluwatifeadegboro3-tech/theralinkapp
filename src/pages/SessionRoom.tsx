@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { safeHttpUrl } from '@/lib/safeUrl';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ExternalLink, PanelRight, ListChecks, CalendarPlus, MessageCircle, ChevronRight } from 'lucide-react';
@@ -123,7 +124,7 @@ export default function SessionRoom() {
     : '';
 
   const openCall = () => {
-    if (!url) return;
+    if (!safeHttpUrl(url)) return;
     // Opens the call as its own window on the left so Theralink can sit beside it.
     const w = Math.round(window.screen.availWidth * 0.62);
     const h = window.screen.availHeight;

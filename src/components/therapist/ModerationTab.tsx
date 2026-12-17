@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { openExternal } from '@/lib/safeUrl';
 import { Trans, useTranslation } from 'react-i18next';
 import { SUPPORT_EMAIL } from '@/components/shared/SupportLink';
 import { Users, Calendar, Clock, Video, FileText, CheckCircle2, AlertCircle, Flag, Wallet, ChevronDown, ChevronUp, Send } from 'lucide-react';
@@ -309,9 +310,7 @@ export function ModerationTab() {
   };
 
   const handleJoinMeeting = (link: string | null | undefined) => {
-    if (link) {
-      window.open(link, '_blank');
-    }
+    openExternal(link);
   };
 
   const getDayName = (day: number | null) => {

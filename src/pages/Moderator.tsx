@@ -1,4 +1,5 @@
 import { SplashScreen } from '@/components/SplashScreen';
+import { openExternal } from '@/lib/safeUrl';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -240,9 +241,7 @@ export default function Moderator() {
 
   const getMeetingLink = async (circleId: string) => {
     const { data } = await supabase.rpc('get_circle_meeting_link', { _circle_id: circleId });
-    if (data) {
-      window.open(data, '_blank');
-    } else {
+    if (!openExternal(data as string | null)) {
       toast({ title: t('moderatorPage.noMeetingLink'), description: t('moderatorPage.noMeetingLinkDescription'), variant: 'destructive' });
     }
   };

@@ -1,4 +1,5 @@
 import { BrandLoader } from '@/components/BrandLoader';
+import { safeHttpUrl } from '@/lib/safeUrl';
 import { useState, useEffect } from 'react';
 import { format } from '@/lib/dateFormat';
 import { CURRENCY_SYMBOLS } from '@/lib/currencyUtils';
@@ -228,11 +229,11 @@ function ApplicationDetails({ application, t }: { application: Application; t: (
                 <span className="text-foreground">{application.phone}</span>
               </div>
             )}
-            {application.website && (
+            {safeHttpUrl(application.website) && (
               <div className="flex items-center gap-1">
                 <Globe className="h-3 w-3 text-muted-foreground" />
                 <a 
-                  href={application.website} 
+                  href={safeHttpUrl(application.website)!}
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="text-primary hover:underline truncate"
