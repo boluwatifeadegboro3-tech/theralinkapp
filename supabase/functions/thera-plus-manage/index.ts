@@ -10,7 +10,7 @@ import { returnOrigin } from "../create-thera-plus-checkout/return-origin.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
@@ -31,9 +31,10 @@ Deno.serve(async (req) => {
     const action: Action = ACTIONS.includes(body?.action) ? body.action : "status";
 
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-    const { data: row } = await admin.from("thera_plus_subscriptions")
+    const { data: row, error: rowErr } = await admin.from("thera_plus_subscriptions")
       .select("status, stripe_customer_id, stripe_subscription_id, current_period_end")
       .eq("user_id", user.id).maybeSingle();
+    if (rowErr) console.error("thera-plus-manage row read failed", rowErr.message);
 
     const periodEnd = row?.current_period_end ?? null;
     const active = row?.status === "active" && !!periodEnd && new Date(periodEnd) > new Date();
@@ -45,7 +46,16 @@ Deno.serve(async (req) => {
     }
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
-    const sub = await stripe.subscriptions.retrieve(row.stripe_subscription_id);
+    let sub: Stripe.Subscription;
+    try {
+      sub = await stripe.subscriptions.retrieve(row.stripe_subscription_id);
+    } catch (e) {
+      // Stripe unreachable or the stored id is stale: the plan itself is still
+      // known from the webhook-written row, so show it rather than an error.
+      console.error("thera-plus-manage stripe read failed", e instanceof Error ? e.message : String(e));
+      if (action === "status") return json({ plan: "plus", periodEnd, cancelling: false });
+      throw e;
+    }
     // The stored id must be this person's Thera Plus, never anything else.
     if (sub.metadata?.purpose !== "thera_plus" || sub.metadata?.user_id !== user.id) {
       return json({ error: "Thera Plus could not be found." }, 404);
