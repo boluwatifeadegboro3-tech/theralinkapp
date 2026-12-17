@@ -110,7 +110,7 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
         <section aria-labelledby="landing-what" className="pt-16 md:pt-28">
           <Heading id="landing-what">{t('clientLanding.what1', 'What Theralink')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.what2', 'is for.')}</span></Heading>
           <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-muted-foreground md:text-[18px]">
-            {t('clientLanding.whatLeadShort', 'Support for hard days. Use it on your own, or alongside therapy.')}
+            {t('clientLanding.whatLeadSteps', 'Real-life steps that help you feel better, whether it is a breakup, anxiety, stress or something else. Use it on your own, or alongside therapy.')}
           </p>
           <ul className="mt-8 divide-y divide-border/70 overflow-hidden rounded-[22px] border border-border/70 bg-card md:mt-10 md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
             {whatItIs.map(({ icon: Icon, when, title, body }) => (
