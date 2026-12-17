@@ -2548,7 +2548,14 @@
     "completed": "Completed",
     "steadySteps": "Steady steps",
     "yourFocus": "Your focus (your longer plan): {{label}}",
-    "seeGoalProgress": "See your goal's progress →"
+    "seeGoalProgress": "See your goal's progress →",
+    "inOrder": "In order",
+    "donePrefix": "Done",
+    "next": "Next",
+    "nextWithMinutes": "Next · {{count}} min",
+    "minutes": "{{count}} min",
+    "markDone": "Mark {{title}} done",
+    "completedLabel": "{{title}}: done"
   },
   "activityPage": {
     "title": "Activity & Streak",

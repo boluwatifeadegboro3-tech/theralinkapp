@@ -1,4 +1,4 @@
-import { orderForNow } from '@/lib/timeOfDayFit';
+import { fullStepList } from '@/lib/focusStepOrder';
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -16,16 +16,15 @@ import { focusAreaLabel, isKnownExperienceId } from '@/lib/lifeExperiences';
 import { startRightNowSequence, withRightNowMarker } from '@/lib/rightNowSequence';
 
 /**
- * The full list of today's steps, grouped under the focus area each one
- * belongs to. Opened from "View more steps" on Today's Focus. What the
- * person actually selected or wrote is shown first, so the steps below
- * always read as "for this" rather than floating on their own.
+ * The full list of today's steps, opened from "See all" on Today's Focus.
+ * One numbered list in the same order as home (finished, next, the rest),
+ * so step 2 here is step 2 there.
  */
 export default function FocusSteps() {
   const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const { data: rawData, loading, complete, reload } = useFocusActionPlan();
-  const data = useMemo(() => orderForNow(rawData), [rawData]);
+  const { steps: data, next } = useMemo(() => fullStepList(rawData), [rawData]);
   const { ids, customEntries } = useFocusAreas();
 
   const focusLabels = useMemo(() => {
@@ -42,18 +41,6 @@ export default function FocusSteps() {
     [data],
   );
 
-  const groups = useMemo(() => {
-    const order: { key: string; label: string; match: (slot: string) => boolean }[] = [
-      { key: 'now', label: t('focusStepsPage.when.now', 'Right now'), match: (x) => x === 'right_now' },
-      { key: 'later', label: t('focusStepsPage.when.later', 'Later today'), match: (x) => x === 'later_today' },
-      { key: 'afternoon', label: t('focusStepsPage.when.afternoon', 'This afternoon'), match: (x) => x === 'this_afternoon' },
-      { key: 'tonight', label: t('focusStepsPage.when.tonight', 'Tonight'), match: (x) => x === 'tonight' },
-      { key: 'more', label: t('focusStepsPage.when.more', 'More steps'), match: () => true },
-    ];
-    const out = order.map((o) => ({ ...o, recs: [] as FocusRecommendation[] }));
-    for (const rec of data) out.find((o) => o.match(String(rec.slot)))!.recs.push(rec);
-    return out.filter((o) => o.recs.length);
-  }, [data, t]);
 
   const doneCount = data.filter((r) => r.status === 'completed').length;
   const totalMinutes = data.reduce((sum, r) => sum + (r.duration_min ?? 0), 0);
@@ -119,48 +106,59 @@ export default function FocusSteps() {
           </div>
         )}
 
-        <div className="mt-2">
-          {groups.map((group) => (
-            <section key={group.key} aria-labelledby={`steps-${group.key}`}>
-              <h2 id={`steps-${group.key}`} className="mb-2 mt-6 px-1 text-[13px] font-semibold tracking-wide text-muted-foreground">{group.label}</h2>
-              <ul className="space-y-2.5">
-                {group.recs.map((rec) => {
-                  const done = rec.status === 'completed';
-                  const img = (rec.route && momentImageForPath(rec.route)) || savedWorkImage({ id: rec.id, kind: 'tool' });
-                  const opens = !!rec.route && !rec.route.startsWith('/focus/action/');
-                  const line = [rec.duration_min ? `${rec.duration_min} min` : null, rec.reason || rec.body].filter(Boolean).join(' · ');
-                  return (
-                    <li key={rec.id} className="flex items-center gap-3 rounded-3xl border border-card-border bg-card p-2.5">
-                      <button
-                        type="button"
-                        onClick={() => (opens ? openStep(rec) : rec.route ? navigate(rec.route) : undefined)}
-                        disabled={!rec.route}
-                        className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest disabled:cursor-default"
-                      >
-                        <span className="relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-2xl bg-muted">
-                          {img && <img src={img} alt="" width={144} height={144} className={`h-full w-full object-cover ${done ? 'opacity-60' : ''}`} />}
-                        </span>
-                        <span className="min-w-0">
-                          <span className={`block font-display text-[17px] leading-tight ${done ? 'text-muted-foreground line-through' : 'text-foreground'}`}>{rec.title}</span>
-                          {line && <span className="mt-1 line-clamp-2 block text-[13px] leading-snug text-muted-foreground">{line}</span>}
-                        </span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => { if (!done) complete(rec.id); }}
-                        aria-pressed={done}
-                        aria-label={done ? t('focusStepsPage.completedLabel', { title: rec.title, defaultValue: '{{title}}: done' }) : t('focusStepsPage.markDone', { title: rec.title, defaultValue: 'Mark {{title}} done' })}
-                        className={`mr-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest ${done ? 'bg-forest text-background' : 'border-[1.5px] border-muted-foreground/40 hover:border-forest'}`}
-                      >
-                        {done && <Check className="h-4 w-4" aria-hidden="true" />}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          ))}
-        </div>
+        {data.length > 0 && (
+          <section aria-labelledby="steps-in-order">
+            <h2 id="steps-in-order" className="mb-2 mt-6 px-1 text-[13px] font-semibold tracking-wide text-muted-foreground">{t('focusStepsPage.inOrder', 'In order')}</h2>
+            <ol className="space-y-2.5">
+              {data.map((rec, idx) => {
+                const done = rec.status === 'completed';
+                const isNext = rec === next;
+                const img = (rec.route && momentImageForPath(rec.route)) || savedWorkImage({ id: rec.id, kind: 'tool' });
+                const opens = !!rec.route && !rec.route.startsWith('/focus/action/');
+                const detail = rec.reason || rec.body;
+                const line = done
+                  ? [t('focusStepsPage.donePrefix', 'Done'), detail].filter(Boolean).join(' · ')
+                  : isNext
+                    ? detail
+                    : [rec.duration_min ? t('focusStepsPage.minutes', { count: rec.duration_min, defaultValue: '{{count}} min' }) : null, detail].filter(Boolean).join(' · ');
+                return (
+                  <li key={rec.id} className={`flex items-center gap-3 rounded-3xl border p-2.5 ${isNext ? 'border-forest/30 bg-sage-pale' : 'border-card-border bg-card'}`}>
+                    <button
+                      type="button"
+                      onClick={() => (opens ? openStep(rec) : rec.route ? navigate(rec.route) : undefined)}
+                      disabled={!rec.route}
+                      className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest disabled:cursor-default"
+                    >
+                      <span className="relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-2xl bg-muted">
+                        {img && <img src={img} alt="" width={144} height={144} className={`h-full w-full object-cover ${done ? 'opacity-60' : ''}`} />}
+                      </span>
+                      <span className="min-w-0">
+                        {isNext && (
+                          <span className="mb-0.5 block text-[11px] font-semibold uppercase tracking-[0.08em] text-forest">
+                            {rec.duration_min
+                              ? t('focusStepsPage.nextWithMinutes', { count: rec.duration_min, defaultValue: 'Next · {{count}} min' })
+                              : t('focusStepsPage.next', 'Next')}
+                          </span>
+                        )}
+                        <span className={`block font-display text-[17px] leading-tight ${done ? 'text-muted-foreground line-through' : 'text-foreground'}`}>{rec.title}</span>
+                        {line && <span className="mt-1 line-clamp-2 block text-[13px] leading-snug text-muted-foreground">{line}</span>}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { if (!done) complete(rec.id); }}
+                      aria-pressed={done}
+                      aria-label={done ? t('focusStepsPage.completedLabel', { title: rec.title, defaultValue: '{{title}}: done' }) : t('focusStepsPage.markDone', { title: rec.title, defaultValue: 'Mark {{title}} done' })}
+                      className={`mr-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[14px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest ${done ? 'bg-forest text-forest-foreground' : isNext ? 'border-[1.5px] border-forest text-forest hover:bg-forest/10' : 'border-[1.5px] border-muted-foreground/40 text-muted-foreground hover:border-forest'}`}
+                    >
+                      {done ? <Check className="h-4 w-4" aria-hidden="true" /> : <span aria-hidden="true">{idx + 1}</span>}
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        )}
       </main>
     </div>
   );
