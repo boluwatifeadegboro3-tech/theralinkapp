@@ -9,7 +9,8 @@ import { verifyJwt } from "../_shared/auth.ts";// Unified "Add a Client" endpoin
 //   - Existing users also receive an in-app notification.
 //   - No account users become real connected clients only after signup + accept.
 //
-// Callers pass { name, email, note? } and get back { mode, therapistClientId, connectUrl? }.
+// Callers pass { name, email, note? } and get back { mode: 'invited', ... }. The reply
+// never says whether the address already has a Theralink account.
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
 import { z } from 'https://esm.sh/zod@3.23.8'
@@ -97,7 +98,8 @@ Deno.serve(async (req) => {
 
       if (existing && existing.status === 'active') {
         return json({
-          mode: 'existing_user',
+          // Only their own active client: nothing new is revealed.
+          mode: 'invited',
           alreadyConnected: true,
           therapistClientId: existing.id,
           status: existing.status,
@@ -115,8 +117,10 @@ Deno.serve(async (req) => {
       .maybeSingle()
 
     if (existingInvite) {
+      // Same reply whether or not the address has an account, so the
+      // console never reveals who is on Theralink.
       return json({
-        mode: foundUserId ? 'existing_user' : 'new_user',
+        mode: 'invited',
         alreadyConnected: false,
         invitationId: existingInvite.id,
         connectUrl: `https://theralinkapp.me/invite/${existingInvite.token}`,
@@ -157,12 +161,11 @@ Deno.serve(async (req) => {
     }
 
     return json({
-      mode: foundUserId ? 'existing_user' : 'new_user',
+      mode: 'invited',
       alreadyConnected: false,
       invitationId: inviteResp?.invitationId,
       emailSent: inviteResp?.emailSent ?? true,
       connectUrl: inviteResp?.inviteUrl,
-      matchedExistingUser: !!foundUserId,
     })
   } catch (e) {
     console.error('invite-or-attach-client error', e)

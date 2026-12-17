@@ -1,4 +1,5 @@
 import { useAuth } from '@/lib/auth';
+import { safeHttpUrl } from '@/lib/safeUrl';
 import { useTranslation } from 'react-i18next';
 import { useTherapistSuggestions } from '@/hooks/useTherapistSuggestions';
 import { Card } from '@/components/ui/card';
@@ -70,8 +71,8 @@ export function TherapistSuggestionCard() {
 
           <div className="flex gap-2 mt-2">
             <Button size="sm" asChild>
-              {(s as { resource_url?: string | null }).resource_url ? (
-                <a href={(s as { resource_url?: string | null }).resource_url!} target="_blank" rel="noopener noreferrer">
+              {safeHttpUrl((s as { resource_url?: string | null }).resource_url) ? (
+                <a href={safeHttpUrl((s as { resource_url?: string | null }).resource_url)!} target="_blank" rel="noopener noreferrer">
                   {t('therapistSuggestionCard.open')} <ArrowRight className="h-3.5 w-3.5 ml-1" />
                 </a>
               ) : (

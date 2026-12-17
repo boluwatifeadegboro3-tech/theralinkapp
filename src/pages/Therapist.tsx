@@ -652,32 +652,25 @@ export default function Therapist() {
         .then(({ fireActivation }) => fireActivation('therapist_invite_sent', user?.id, { mode: (data as any)?.mode ?? 'unknown' }))
         .catch(() => {/* non-critical: never surfaces to the therapist */});
 
-      if ((data as any)?.mode === 'existing_user') {
-        if ((data as any).alreadyConnected) {
-          toast({
-            title: t('console.addClient.alreadyConnectedTitle'),
-            description: t('console.addClient.alreadyConnectedDesc', { name: payload.name }),
-          });
-        } else if ((data as any).alreadyInvited) {
-          toast({
-            title: t('console.addClient.alreadyInvitedTitle'),
-            description: t('console.addClient.alreadyInvitedDesc', { name: payload.name }),
-          });
-        } else {
-          toast({
-            title: t('console.addClient.invitationSentTitle'),
-            description: (data as any).emailSent
-              ? t('console.addClient.invitationSentDescWithEmail', { name: payload.name })
-              : t('console.addClient.invitationSentDesc', { name: payload.name }),
-          });
-        }
-      } else if ((data as any)?.mode === 'external' || (data as any)?.mode === 'new_user') {
+      // The reply is the same whether or not the address has an account.
+      const res = (data ?? {}) as { alreadyConnected?: boolean; alreadyInvited?: boolean; emailSent?: boolean };
+      if (res.alreadyConnected) {
         toast({
-          title: (data as any).emailSent ? t('console.addClient.emailSentTitle') : t('console.addClient.clientAddedTitle'),
-          description: (data as any).emailSent
-            ? t('console.addClient.emailSentDesc', { name: payload.name })
-            : t('console.addClient.clientAddedDesc', { name: payload.name }),
-          variant: (data as any).emailSent ? undefined : 'destructive',
+          title: t('console.addClient.alreadyConnectedTitle'),
+          description: t('console.addClient.alreadyConnectedDesc', { name: payload.name }),
+        });
+      } else if (res.alreadyInvited) {
+        toast({
+          title: t('console.addClient.alreadyInvitedTitle'),
+          description: t('console.addClient.alreadyInvitedDesc', { name: payload.name }),
+        });
+      } else {
+        toast({
+          title: res.emailSent === false ? t('console.addClient.clientAddedTitle') : t('console.addClient.emailSentTitle'),
+          description: res.emailSent === false
+            ? t('console.addClient.clientAddedDesc', { name: payload.name })
+            : t('console.addClient.emailSentDesc', { name: payload.name }),
+          variant: res.emailSent === false ? 'destructive' : undefined,
         });
       }
       setInviteOpen(false);

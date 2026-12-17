@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { safeHttpUrl } from '@/lib/safeUrl';
 import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Check, Clock, Send, Globe, MapPin, Award, Users, MessageSquare, CalendarDays, Languages as LanguagesIcon, PlayCircle, Heart, GraduationCap, X, BookOpen, BellRing, BellOff } from 'lucide-react';
@@ -348,7 +349,11 @@ export default function TherapistProfilePage() {
   const qualifications = t.public_qualifications || [];
   const therapyTypes = t.therapy_types || [];
   const acceptedCountries = t.accepted_client_countries || [];
-  const socialLinkEntries = Object.entries(t.social_links || {}).filter(([, url]) => !!url) as [string, string][];
+  const socialLinkEntries = Object.entries(t.social_links || {})
+    .map(([platform, url]) => [platform, safeHttpUrl(url as string)] as const)
+    .filter((e): e is readonly [string, string] => !!e[1]);
+  const websiteUrl = safeHttpUrl(t.website_url);
+  const practiceWebsite = safeHttpUrl(t.practice_website);
   const insuranceAccepted = t.insurance_accepted || [];
   const sessionFormats = t.session_formats || (t.public_session_format ? [
     t.public_session_format === 'in_person' ? tr('profilePage.sessionFormat.inPerson')
@@ -557,9 +562,9 @@ export default function TherapistProfilePage() {
                     </Badge>
                   ))}
                 </div>
-                {t.website_url && (
+                {websiteUrl && (
                   <a
-                    href={t.website_url}
+                    href={websiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-3 inline-flex items-center gap-1.5 text-sm text-primary underline-offset-4 hover:underline"
@@ -931,10 +936,10 @@ export default function TherapistProfilePage() {
                     <p className="text-sm whitespace-pre-line leading-relaxed">{t.publications}</p>
                   </div>
                 )}
-                {(t.practice_website || socialLinkEntries.length > 0) && (
+                {(practiceWebsite || socialLinkEntries.length > 0) && (
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-sm">
-                    {t.practice_website && (
-                      <a href={t.practice_website} target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-4 hover:underline">
+                    {practiceWebsite && (
+                      <a href={practiceWebsite} target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-4 hover:underline">
                         {tr('profilePage.visitPracticeWebsite')}
                       </a>
                     )}
