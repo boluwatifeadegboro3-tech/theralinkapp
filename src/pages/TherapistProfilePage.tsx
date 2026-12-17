@@ -185,16 +185,18 @@ export default function TherapistProfilePage() {
             .maybeSingle(),
           (supabase.rpc as any)('get_connected_therapist_display', { p_therapist_user_id: id }).maybeSingle(),
         ]);
-        if (row) {
-          const r = row as Record<string, any>;
-          const d = (display ?? {}) as { display_name?: string | null; avatar_url?: string | null };
+        // The public view hides therapists not taking new clients, so a
+        // connected client falls back to their therapist's connected display.
+        if (row || display) {
+          const r = (row ?? {}) as Record<string, any>;
+          const d = (display ?? {}) as { display_name?: string | null; avatar_url?: string | null; bio?: string | null; modality?: string | null };
           match = {
             id,
             nickname: r.nickname ?? null,
             public_display_name: d.display_name ?? null,
-            public_bio: r.therapist_bio ?? null,
+            public_bio: r.therapist_bio ?? d.bio ?? null,
             public_region: null,
-            public_modality: r.therapist_modalities?.[0] ?? null,
+            public_modality: r.therapist_modalities?.[0] ?? d.modality ?? null,
             public_languages: null,
             therapist_avatar_url: d.avatar_url ?? r.therapist_avatar_url ?? null,
             public_focus_areas: r.therapist_specialties ?? null,
