@@ -330,7 +330,8 @@ const handler = async (req: Request): Promise<Response> => {
     const circleId = optId(raw?.circleId) as string | undefined;
     const sessionId = optId(raw?.sessionId) as string | undefined;
     let therapistId = optId(raw?.therapistId) as string | undefined;
-    const rate = typeof raw?.rate === "number" && raw.rate >= 0 && raw.rate <= 10000 ? raw.rate : undefined;
+    // The rate shown in the email is the one saved on the assignment, never a number sent with the request.
+    let rate: number | undefined;
 
     // The recipient comes from the real record, never from the request alone:
     // session emails go to the session's own moderator, assignment emails only
@@ -339,9 +340,10 @@ const handler = async (req: Request): Promise<Response> => {
       if (!therapistId || !circleId) return badRequest();
       const { data: assignment } = await supabaseClient
         .from("circle_moderator_assignments")
-        .select("id")
+        .select("id, rate_per_session")
         .eq("therapist_user_id", therapistId)
         .eq("circle_id", circleId)
+        .order("assigned_at", { ascending: false })
         .limit(1)
         .maybeSingle();
       if (!assignment) {
@@ -349,6 +351,8 @@ const handler = async (req: Request): Promise<Response> => {
           status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
+      const savedRate = Number(assignment.rate_per_session);
+      rate = Number.isFinite(savedRate) && savedRate >= 0 ? savedRate : undefined;
     } else {
       if (!sessionId) return badRequest();
       therapistId = undefined;

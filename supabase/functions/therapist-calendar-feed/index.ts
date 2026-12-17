@@ -29,7 +29,9 @@ Deno.serve(async (req) => {
   if (!role) return notFound();
 
   const { data: links, error: linkError } = await admin.from("therapist_clients")
-    .select("id").eq("therapist_user_id", feed.therapist_user_id);
+    .select("id").eq("therapist_user_id", feed.therapist_user_id)
+    // Only current clients: once a connection ends, its appointments leave the feed.
+    .eq("status", "active");
   if (linkError) return new Response("Temporarily unavailable", { status: 503 });
 
   let sessions: FeedSession[] = [];
