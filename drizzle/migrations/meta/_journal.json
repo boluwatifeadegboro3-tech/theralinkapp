@@ -561,6 +561,34 @@
       "when": 1797496738792,
       "tag": "0079_selected_security_fixes_dec17b",
       "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1797609679867,
+      "tag": "0080_calendar_feed_live",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1797609688586,
+      "tag": "0081_payment_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "7",
+      "when": 1797609697017,
+      "tag": "0082_pay_before_session_request",
+      "breakpoints": true
+    },
+    {
+      "idx": 83,
+      "version": "7",
+      "when": 1797609705087,
+      "tag": "0083_admin_founder_week_fix",
+      "breakpoints": true
     }
   ]
 }
