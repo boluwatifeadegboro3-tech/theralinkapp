@@ -11,6 +11,7 @@ import { checkRateLimit } from "../_shared/rate-limit.ts";
 import { refundSessionCharge } from '../_shared/refund-session-charge.ts';
 import { paymentReturnOrigin } from '../_shared/payment-return-origin.ts';
 import { toMinorUnits, checkoutMatchesCharge } from '../_shared/session-payment.ts';
+import { fulfillPaidBooking } from '../_shared/paid-booking.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
@@ -159,6 +160,24 @@ Deno.serve(async (req) => {
         .select("id, therapist_id, client_id, amount, currency, paid_status, stripe_checkout_session_id, slot_proposal_id, video_session_id, request_time, session_request_id")
         .eq("id", input.charge_id).maybeSingle();
       if (!charge || (charge.client_id !== user.id && charge.therapist_id !== user.id)) return json({ error: "Booking not found." }, 404);
+      // Don't rely only on the webhook: ask Stripe directly whether this
+      // checkout was paid, and finish the booking or request if so. The same
+      // server-side checks run (account, amount, currency, charge id).
+      const notDone = charge.paid_status === "unpaid" || (charge.slot_proposal_id && !charge.video_session_id && charge.paid_status !== "waived");
+      if (notDone && charge.stripe_checkout_session_id) {
+        try {
+          const { data: acct } = await admin.from("therapist_payment_accounts").select("stripe_account_id").eq("therapist_id", charge.therapist_id).maybeSingle();
+          if (acct?.stripe_account_id) {
+            const cs = await stripe.checkout.sessions.retrieve(charge.stripe_checkout_session_id, {}, { stripeAccount: acct.stripe_account_id });
+            if (cs.payment_status === "paid") {
+              await fulfillPaidBooking(admin, stripe, cs, acct.stripe_account_id);
+              const { data: fresh } = await admin.from("session_charges")
+                .select("paid_status, video_session_id, session_request_id").eq("id", charge.id).maybeSingle();
+              if (fresh) Object.assign(charge, fresh);
+            }
+          }
+        } catch (e) { console.error("[book-paid-session] verify with Stripe failed", e instanceof Error ? e.message : e); }
+      }
       if (!charge.slot_proposal_id && charge.request_time) {
         if (charge.paid_status === "waived") return json({ requested: false, refunded: true });
         return json({ requested: !!charge.session_request_id, pending: !charge.session_request_id && !!charge.stripe_checkout_session_id });

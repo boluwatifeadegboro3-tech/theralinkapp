@@ -16,7 +16,8 @@ describe('saved session fee', () => {
     expect(parseSessionFeeInput('60')).toBe(60);
     expect(parseSessionFeeInput('60.50')).toBe(60.5);
     expect(parseSessionFeeInput('0')).toBe('invalid');
-    expect(parseSessionFeeInput('10001')).toBe('invalid');
+    expect(parseSessionFeeInput('10000001')).toBe('invalid');
+    expect(parseSessionFeeInput('25000')).toBe(25000);
     expect(parseSessionFeeInput('abc')).toBe('invalid');
   });
 });

@@ -36,7 +36,7 @@ export function GetPaidSection() {
     if (!user) return;
     const parsed = parseSessionFeeInput(input);
     if (parsed === 'invalid') {
-      toast({ title: 'Enter a fee between 1 and 10,000', variant: 'destructive' });
+      toast({ title: 'Enter a fee above 0', variant: 'destructive' });
       return;
     }
     setSaving(true);
@@ -100,7 +100,7 @@ export function GetPaidSection() {
               <Select value={currency} onValueChange={setCurrency}>
                 <SelectTrigger className="h-11 w-24" aria-label="Fee currency"><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  {SESSION_FEE_CURRENCIES.map((c) => <SelectItem key={c} value={c}>{c.toUpperCase()}</SelectItem>)}
+                  {Array.from(new Set<string>([...SESSION_FEE_CURRENCIES, currency])).map((c) => <SelectItem key={c} value={c}>{c.toUpperCase()}</SelectItem>)}
                 </SelectContent>
               </Select>
               <Button onClick={() => void save(amount.trim() || 'x')} disabled={saving} className="h-11 rounded-full">{saving ? 'Saving…' : 'Save fee'}</Button>
