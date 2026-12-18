@@ -195,7 +195,8 @@ export function ImportClientsDialog({ open, onOpenChange, onImported, clientsRem
                 </label>
                 <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
                   <button type="button" className="text-primary underline underline-offset-4" onClick={() => setPasting(true)}>Paste from a spreadsheet instead</button>
-                  <button type="button" className="text-primary underline underline-offset-4" onClick={downloadTemplate}>Download a template</button>
+                  <a href="/templates/theralink-client-list.xlsx" download className="text-primary underline underline-offset-4">Download the Excel template</a>
+                  <button type="button" className="text-primary underline underline-offset-4" onClick={downloadTemplate}>or a CSV template</button>
                 </div>
                 <details className="rounded-xl border border-border p-3 text-sm">
                   <summary className="cursor-pointer font-medium text-foreground">Moving from another system?</summary>
