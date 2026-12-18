@@ -534,8 +534,16 @@ export default function MyTherapist() {
         }
         if (pay?.url) { window.location.assign(pay.url); return; }
         if (pay?.already_paid) {
-          toast({ title: t('myTherapist.paidRequestSentTitle', 'Paid. Your request is on its way'), description: t('myTherapist.paidRequestSentDesc', "If {{name}} declines, you're refunded straight away.", { name: connection.therapistName }) });
+          // This exact time was paid for earlier; the server has now sent it.
+          if (pay.refunded) {
+            toast({ title: t('myTherapist.paidRequestRefundedTitle', 'That time was just taken'), description: t('myTherapist.paidRequestRefundedDesc', "You've been refunded in full. Please pick another time."), variant: 'destructive' });
+          } else {
+            toast({ title: t('myTherapist.alreadyPaidSentTitle', 'You already paid for this time'), description: t('myTherapist.alreadyPaidSentDesc', "Your request has been sent to {{name}}. If they decline, you're refunded straight away.", { name: connection.therapistName }) });
+          }
           setRequestDialogOpen(false);
+          setRequestNote('');
+          setSelectedSlotTime(null);
+          fetchConnection();
           return;
         }
         // no_payment (admin account): fall through and send it directly.
