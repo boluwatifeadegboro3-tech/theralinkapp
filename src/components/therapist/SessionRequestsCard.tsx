@@ -359,6 +359,54 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
   const respondClientSession = async (row: Row, action: 'confirmed' | 'declined') => {
     if (!user) return;
     setBusy(row.id);
+    // Paid requests are answered on the server: accepting books the session,
+    // declining refunds the client in full straight away.
+    const { data: paid, error: paidErr } = await supabase.functions.invoke('book-paid-session', {
+      body: { action: 'respond', request_id: row.raw.id, decision: action === 'confirmed' ? 'accept' : 'decline' },
+    });
+    if (!paidErr && paid?.paid) {
+      if (action === 'confirmed' && paid.video_session_id) {
+        supabase.functions.invoke('sync-video-session-integrations', { body: { video_session_id: paid.video_session_id, action: 'create' } })
+          .catch((e) => console.warn('session integration sync failed', e));
+        toast({ title: t('sessionRequestsCard.sessionConfirmedTitle'), description: t('sessionRequestsCard.sessionConfirmedDesc') });
+      } else {
+        toast({
+          title: t('sessionRequestsCard.requestDeclined'),
+          description: paid.refunded
+            ? t('sessionRequestsCard.declinedRefunded', 'Your client has been refunded in full.')
+            : t('sessionRequestsCard.declinedRefundFailed', 'The refund did not go through. Refund it from Billing, Payments.'),
+          ...(paid.refunded ? {} : { variant: 'destructive' as const }),
+        });
+      }
+      supabase.functions
+        .invoke('notify-client-of-session-response', { body: { requestId: row.raw.id, action } })
+        .catch((e) => console.warn('Could not notify client of session response', e));
+      setBusy(null);
+      load();
+      return;
+    }
+    const paidRaw = paidErr as { context?: Response } | null;
+    if (paidRaw?.context?.status === 409) {
+      const body = await paidRaw.context.json().catch(() => ({}));
+      setBusy(null);
+      toast({
+        title: body?.error === 'time_taken' ? t('sessionRequestsCard.timeTakenTitle', 'That time is no longer free') : t('sessionRequestsCard.alreadyHandledTitle'),
+        description: body?.error === 'time_taken' ? t('sessionRequestsCard.timeTakenDesc', 'Your client has been refunded in full.') : t('sessionRequestsCard.alreadyHandledDesc'),
+      });
+      load();
+      return;
+    }
+    if (paidErr) {
+      // With a fee, never fall back to the unpaid path: the client may already
+      // have paid for this request.
+      let hasFee: boolean;
+      try { hasFee = bookingNeedsPayment(await fetchSavedSessionFee(user.id)); } catch { hasFee = true; }
+      if (hasFee) {
+        setBusy(null);
+        toast({ title: t('sessionRequestsCard.errorTitle'), description: t('sessionRequestsCard.couldNotUpdateRequest'), variant: 'destructive' });
+        return;
+      }
+    }
     // Gate on the request still being pending and read back which rows were
     // actually changed: a double-click, retry, or a second open tab racing
     // this same call would otherwise both pass and each book their own
