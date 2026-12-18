@@ -55,6 +55,8 @@ export function missingTherapistItems(a: Record<string, unknown>, guest: boolean
   need(3, list('availability').length > 0, 'Typical availability');
   need(4, text('educationDetails').length >= 10, 'Education (degree, institution, year)');
   need(4, text('additionalCertifications').length >= 3, 'Clinical training and certifications');
+  need(7, text('welcomeMessage').length >= 20, 'Welcome message (at least 20 characters)');
+  need(7, text('firstSessionExpectations').length >= 20, 'What to expect in the first session (at least 20 characters)');
   need(7, !!text('betweenSessionModel'), 'Between-session approach'); need(7, !!text('reviewCadence'), 'Review cadence');
   return missing;
 }

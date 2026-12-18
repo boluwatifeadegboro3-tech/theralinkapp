@@ -102,14 +102,15 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
         key={skill.id}
         type="button"
         onClick={() => open(skill)}
-        className="tap group relative flex h-[150px] min-w-0 flex-col justify-end overflow-hidden rounded-2xl border border-card-border bg-card text-left shadow-soft transition-shadow hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="tap group relative flex h-[200px] min-w-0 flex-col justify-end overflow-hidden rounded-2xl border border-card-border bg-card text-left shadow-soft transition-shadow hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {img && <img src={img} alt="" width={400} height={300} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />}
         <span className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/25 to-transparent" aria-hidden="true" />
         {p && <span className="absolute left-3 top-3 rounded-lg bg-card px-2 py-0.5 text-[11px] font-semibold text-forest">{p}</span>}
         <span className="relative p-3">
           <span className="block font-display text-[17px] leading-tight text-background">{skill.name}</span>
-          <span className="mt-0.5 block text-[12px] text-background/85">{t('skillsPanel.minutes', { count: skill.duration_minutes, defaultValue: '{{count}} min' })}</span>
+          {skill.description && <span className="mt-1 line-clamp-2 text-[12px] leading-snug text-background/90">{skill.description}</span>}
+          <span className="mt-1 block text-[12px] font-semibold text-background/80">{t('skillsPanel.minutes', { count: skill.duration_minutes, defaultValue: '{{count}} min' })}</span>
         </span>
       </button>
     );
@@ -121,7 +122,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
         <button
           type="button"
           onClick={() => open(suggestion)}
-          className="tap relative flex h-[190px] w-full flex-col justify-end overflow-hidden rounded-3xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="tap relative flex h-[220px] w-full flex-col justify-end overflow-hidden rounded-3xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {imageFor(suggestion.category, 0) && <img src={imageFor(suggestion.category, 0)} alt="" width={800} height={400} className="absolute inset-0 h-full w-full object-cover" />}
           <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/30 to-transparent" aria-hidden="true" />
@@ -129,6 +130,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
             <span className="min-w-0">
               <span className="block text-[13px] font-semibold text-background/85">{t('skillsPanel.practiseToday', 'Practise today')}</span>
               <span className="block font-display text-[24px] leading-tight text-background">{suggestion.name}</span>
+              {suggestion.description && <span className="mt-1 line-clamp-2 text-[13px] leading-snug text-background/90">{suggestion.description}</span>}
               <span className="block text-[13px] text-background/85">{t('skillsPanel.minutes', { count: suggestion.duration_minutes, defaultValue: '{{count}} min' })}</span>
             </span>
             <span className="shrink-0 rounded-2xl bg-card px-4 py-2.5 text-[14px] font-semibold text-forest">{t('skillsPanel.start', 'Start')}</span>
@@ -138,7 +140,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
 
       {isLoading ? (
         <div className="grid grid-cols-2 gap-2.5">
-          {[0, 1, 2, 3].map((i) => <div key={i} className="h-[150px] animate-pulse rounded-2xl bg-muted" />)}
+          {[0, 1, 2, 3].map((i) => <div key={i} className="h-[200px] animate-pulse rounded-2xl bg-muted" />)}
         </div>
       ) : (
         PRACTICE_GROUPS.map((group) => {

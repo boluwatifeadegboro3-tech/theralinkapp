@@ -15,7 +15,7 @@ describe('Pick up where you left off on Home', () => {
     const { container } = render(<main><SavedWorkCard /></main>);
     expect(screen.getByRole('heading', { name: 'Pick up where you left off' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /paused writing/i })).toHaveTextContent('Continue');
-    expect(screen.getByRole('button', { name: '+1 more' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'See all' })).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
   it('stays hidden when nothing is unfinished', () => {

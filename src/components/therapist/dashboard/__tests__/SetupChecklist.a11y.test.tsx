@@ -27,7 +27,7 @@ describe('SetupChecklist', () => {
     expect(await screen.findByRole('heading', { name: 'Set up your practice' })).toBeInTheDocument();
     expect(screen.getByText('0 of 3 done. About five minutes in all.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Set hours/ })).toHaveAttribute('href', '/therapist?view=profile&section=availability');
-    expect(screen.getByRole('link', { name: /^Connect/ })).toHaveAttribute('href', '/therapist?tab=settings');
+    expect(screen.getByRole('link', { name: /^Connect/ })).toHaveAttribute('href', '/therapist?view=admin&billingTab=getting-paid');
     for (const label of ['Set your availability', 'Connect Stripe', 'Invite your first client or import your list']) expect(screen.getByText(label)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Import list' })).toHaveAttribute('href', '/therapist?view=clients&import=1');
     expect(await axe(container)).toHaveNoViolations();

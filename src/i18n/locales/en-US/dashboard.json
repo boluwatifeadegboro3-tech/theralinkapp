@@ -2555,7 +2555,8 @@
     "nextWithMinutes": "Next · {{count}} min",
     "minutes": "{{count}} min",
     "markDone": "Mark {{title}} done",
-    "completedLabel": "{{title}}: done"
+    "completedLabel": "{{title}}: done",
+    "forArea": "For {{area}}"
   },
   "activityPage": {
     "title": "Activity & Streak",
