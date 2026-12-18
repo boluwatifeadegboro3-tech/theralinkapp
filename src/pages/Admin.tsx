@@ -13,6 +13,7 @@ import { MarketplaceTab } from '@/components/admin/MarketplaceTab';
 import { PilotAccessTab } from '@/components/admin/PilotAccessTab';
 import { AdminSectionGuide } from '@/components/admin/AdminSectionGuide';
 import { IntakePipelineCard } from '@/components/admin/IntakePipelineCard';
+import { FounderWeek } from '@/components/admin/FounderWeek';
 import { 
   AnalyticsDashboard, 
   FunnelAnalyticsDashboard, 
@@ -436,11 +437,15 @@ export default function Admin() {
                   <h2 id="admin-needs" className="mb-2 px-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t('adminConsole.needsYou', 'Needs you')}</h2>
                   <NeedsYouCards counts={needsYou} onSelect={selectSection} />
                 </section>
-                <section aria-labelledby="admin-week">
-                  <h2 id="admin-week" className="mb-2 px-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t('adminConsole.atAGlance', 'At a glance')}</h2>
-                  <AdminStatsGrid stats={stats} loading={loading && stats.totalUsers === 0} />
-                </section>
+                <FounderWeek refreshKey={refreshKey} />
                 <div className="space-y-2.5">
+                  <details className={fold}>
+                    <summary className={foldSummary}>
+                      {t('adminConsole.allTime', 'All-time totals')}
+                      <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+                    </summary>
+                    <div className="px-3 pb-3"><AdminStatsGrid stats={stats} loading={loading && stats.totalUsers === 0} /></div>
+                  </details>
                   <details className={fold}>
                     <summary className={foldSummary}>
                       {t('adminConsole.comingBack', 'Are people coming back?')}
