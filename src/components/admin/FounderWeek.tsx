@@ -14,7 +14,7 @@ export interface FounderWeekData {
   connections: Pair;
   sessions: Pair;
   paid: { currency: string; amount: number; count: number }[];
-  refunds: { count: number; amount: number };
+  refunds: { count: number; amount: number } | number;
   failedPayments: number;
   errors24h: number;
   events: FounderEvent[];
@@ -81,8 +81,9 @@ export function FounderWeek({ refreshKey = 0 }: { refreshKey?: number }) {
   const paidText = data.paid.length
     ? data.paid.map((p) => money(p.amount, p.currency)).join(' · ')
     : money(0, 'GBP');
-  const paidSub = data.refunds.count
-    ? t('founder.refunds', '{{count}} refunded', { count: data.refunds.count })
+  const refunds = typeof data.refunds === 'number' ? { count: data.refunds, amount: 0 } : (data.refunds ?? { count: 0, amount: 0 });
+  const paidSub = refunds.count
+    ? t('founder.refunds', '{{count}} refunded', { count: refunds.count })
     : t('founder.sessionsPaid', '{{count}} paid sessions', { count: data.paid.reduce((n, p) => n + p.count, 0) });
 
   const tiles: { key: string; title: string; value: string; sub: string; up: boolean | null }[] = [
@@ -99,7 +100,7 @@ export function FounderWeek({ refreshKey = 0 }: { refreshKey?: number }) {
       {(data.failedPayments > 0) && (
         <p className="flex items-start gap-2.5 rounded-[16px] border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-foreground">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
-          {t('founder.failedPayments', '{{count}} card payments have been unpaid for over a day.', { count: data.failedPayments })}
+          {t('founder.failedPayments', '{{count}} card checkouts were started over a day ago and never paid.', { count: data.failedPayments })}
         </p>
       )}
 

@@ -23,7 +23,7 @@ describe('FounderWeek', () => {
     expect(screen.getByText('+2 vs last week')).toBeInTheDocument();
     expect(screen.getByText('-5 vs last week')).toBeInTheDocument();
     expect(screen.getByText('same as last week')).toBeInTheDocument();
-    expect(screen.getByText(/1 card payments have been unpaid/)).toBeInTheDocument();
+    expect(screen.getByText(/1 card checkouts were started/)).toBeInTheDocument();
     expect(screen.getByText('Ada B. paid GBP 60.00')).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
