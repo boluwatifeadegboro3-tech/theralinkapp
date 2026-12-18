@@ -49,7 +49,7 @@ export function SetupChecklist({ activeClientCount, onInviteClick }: { activeCli
 
   const steps: Step[] = [
     { key: 'hours', label: 'Set your availability', hint: 'Clients can only book times you have opened.', done: state.hasHours, to: '/therapist?view=profile&section=availability', action: 'Set hours' },
-    ...(state.payments === 'unavailable' ? [] : [{ key: 'payments', label: 'Connect Stripe', hint: 'Clients pay when they book, straight to your bank.', done: state.payments === 'ready', to: '/therapist?tab=settings', action: 'Connect' }]),
+    ...(state.payments === 'unavailable' ? [] : [{ key: 'payments', label: 'Connect Stripe', hint: 'Clients pay when they book, straight to your bank.', done: state.payments === 'ready', to: '/therapist?view=admin&billingTab=getting-paid', action: 'Connect' }]),
     { key: 'invite', label: 'Invite your first client or import your list', hint: 'Free for them. Bring a whole list over from another system in one go.', done: activeClientCount > 0 || state.hasInvite, onClick: onInviteClick, action: 'Invite', alt: { to: '/therapist?view=clients&import=1', label: 'Import list' } },
   ];
   const doneCount = steps.filter((s) => s.done).length;

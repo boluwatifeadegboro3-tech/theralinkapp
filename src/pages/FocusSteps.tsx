@@ -133,11 +133,16 @@ export default function FocusSteps() {
                         {img && <img src={img} alt="" width={144} height={144} className={`h-full w-full object-cover ${done ? 'opacity-60' : ''}`} />}
                       </span>
                       <span className="min-w-0">
-                        {isNext && (
-                          <span className="mb-0.5 block text-[11px] font-semibold uppercase tracking-[0.08em] text-forest">
-                            {rec.duration_min
-                              ? t('focusStepsPage.nextWithMinutes', { count: rec.duration_min, defaultValue: 'Next · {{count}} min' })
-                              : t('focusStepsPage.next', 'Next')}
+                        {(isNext || rec.concern) && (
+                          <span className={`mb-0.5 block truncate text-[11px] font-semibold uppercase tracking-[0.08em] ${isNext ? 'text-forest' : 'text-muted-foreground'}`}>
+                            {[
+                              isNext
+                                ? (rec.duration_min
+                                  ? t('focusStepsPage.nextWithMinutes', { count: rec.duration_min, defaultValue: 'Next · {{count}} min' })
+                                  : t('focusStepsPage.next', 'Next'))
+                                : null,
+                              rec.concern ? t('focusStepsPage.forArea', { area: rec.concern.trim().slice(0, 40), defaultValue: 'For {{area}}' }) : null,
+                            ].filter(Boolean).join(' · ')}
                           </span>
                         )}
                         <span className={`block font-display text-[17px] leading-tight ${done ? 'text-muted-foreground line-through' : 'text-foreground'}`}>{rec.title}</span>

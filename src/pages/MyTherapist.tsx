@@ -640,7 +640,7 @@ export default function MyTherapist() {
 
   const upcomingSessions = sessions.filter(s => s.status === 'scheduled' && new Date(s.scheduled_for) > new Date());
   const pastSessions = sessions.filter(s => s.status !== 'scheduled' || new Date(s.scheduled_for) <= new Date());
-  const nextOccurrences = getNextOccurrences();
+  const nextOccurrences = getNextOccurrences().filter(({ slot, date }) => !isSlotTaken(slotStart(date, slot)));
 
   return (
     <div className="min-h-screen bg-background">
@@ -911,21 +911,6 @@ export default function MyTherapist() {
                 ) : (
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                     {nextOccurrences.map(({ slot, date }, idx) => {
-                      const taken = isSlotTaken(slotStart(date, slot));
-                      if (taken) {
-                        return (
-                          <div key={`${slot.id}-${idx}`} className="flex items-center justify-between gap-3 p-3 rounded-lg border border-border bg-muted/40">
-                            <div>
-                              <p className="text-sm font-medium text-muted-foreground line-through">{format(date, 'EEE, MMM d')}</p>
-                              <p className="text-xs text-muted-foreground">{slot.start_time.slice(0,5)}, {slot.end_time.slice(0,5)} · Unavailable</p>
-                            </div>
-                            <Button variant="outline" size="sm" className="shrink-0" onClick={() => setChatOpen(true)}>
-                              <MessageCircle className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
-                              Message therapist
-                            </Button>
-                          </div>
-                        );
-                      }
                       return (
                       <button
                         key={`${slot.id}-${idx}`}

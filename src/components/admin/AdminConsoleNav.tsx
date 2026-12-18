@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { LucideIcon } from 'lucide-react';
 import {
-  Activity, AlertTriangle, BadgeCheck, BarChart3, Bug, ChevronRight, ClipboardList, FileSignature, Filter,
-  Home, KeyRound, LifeBuoy, ListChecks, MessageSquare, Route, ShieldAlert, Store, ToggleRight, UserCog,
+  AlertTriangle, BadgeCheck, BarChart3, Bug, ChevronRight, FileSignature, Filter,
+  Home, KeyRound, LifeBuoy, ListChecks, MessageSquare, Route, ShieldAlert, ToggleRight, UserCog,
   UserPen, Users, UsersRound, Hourglass, Sprout,
 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -29,31 +29,28 @@ export function useAdminGroups(): Group[] {
       { key: 'today', label: l('today', 'Today'), icon: Home },
       { key: 'analytics', label: l('growth', 'Growth'), icon: BarChart3 },
       { key: 'funnel', label: l('funnel', 'Sign-up funnel'), icon: Filter },
-      { key: 'insights', label: l('whoUses', 'Who uses it'), icon: Activity },
     ] },
     { label: l('people', 'People'), items: [
       { key: 'users', label: l('users', 'Users'), icon: Users },
       { key: 'applications', label: l('applications', 'Applications'), icon: FileSignature },
       { key: 'verification', label: l('verifications', 'Verifications'), icon: BadgeCheck },
       { key: 'profilechanges', label: l('profileChanges', 'Profile changes'), icon: UserPen },
-      { key: 'pilot', label: l('pilot', 'Pilot access'), icon: KeyRound },
-      { key: 'waitlist', label: l('waitlist', 'Waitlist'), icon: Hourglass },
-      { key: 'earlyaccess', label: l('earlyAccess', 'Early access'), icon: Sprout },
     ] },
     { label: l('safety', 'Safety and support'), items: [
       { key: 'flags', label: l('riskFlags', 'Risk flags'), icon: ShieldAlert },
       { key: 'supportTickets', label: l('supportTickets', 'Support tickets'), icon: LifeBuoy },
       { key: 'feedback', label: l('feedback', 'Feedback'), icon: MessageSquare },
       { key: 'errors', label: l('errors', 'Errors'), icon: Bug },
-      { key: 'moderators', label: l('moderators', 'Moderators'), icon: UserCog },
     ] },
-    { label: l('content', 'Content'), items: [
+    { label: l('access', 'Access and invites'), items: [
+      { key: 'pilot', label: l('pilot', 'Pilot access'), icon: KeyRound },
+      { key: 'waitlist', label: l('waitlist', 'Waitlist'), icon: Hourglass },
+      { key: 'earlyaccess', label: l('earlyAccess', 'Early access'), icon: Sprout },
+    ] },
+    { label: l('settings', 'Content and settings'), items: [
       { key: 'circles', label: l('circles', 'Circles'), icon: UsersRound },
       { key: 'tracks', label: l('tracks', 'Tracks'), icon: Route },
-      { key: 'agendas', label: l('agendas', 'Agendas'), icon: ClipboardList },
-      { key: 'marketplace', label: l('listings', 'Listings'), icon: Store },
-    ] },
-    { label: l('system', 'System'), items: [
+      { key: 'moderators', label: l('moderators', 'Moderators'), icon: UserCog },
       { key: 'featureFlags', label: l('featureSwitches', 'Feature switches'), icon: ToggleRight },
     ] },
   ];

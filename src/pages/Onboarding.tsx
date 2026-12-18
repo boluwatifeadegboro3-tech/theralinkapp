@@ -233,7 +233,9 @@ export default function Onboarding() {
   // Detect an invite-link arrival: a stored pending token, or an already
   // attached therapist connection created moments ago at signup.
   useEffect(() => {
-    if (!user) return;
+    // Guests can arrive from an invite link too (they answer these questions
+    // before the account exists), so the invite check runs signed out as well.
+    if (authLoading) return;
     let cancelled = false;
     (async () => {
       const token = getPendingInvite();
@@ -256,6 +258,7 @@ export default function Onboarding() {
           }
         } catch { /* fall through to connection check */ }
       }
+      if (!user) return;
       const { data: link } = await supabase
         .from('therapist_clients')
         .select('therapist_user_id')
@@ -276,7 +279,7 @@ export default function Onboarding() {
       setHasTherapist('yes');
     })();
     return () => { cancelled = true; };
-  }, [user, t]);
+  }, [user, authLoading, t]);
 
   // Derive step flow — step 3 (invite code) is skipped if hasTherapist === 'no'
   const goNext = () => {

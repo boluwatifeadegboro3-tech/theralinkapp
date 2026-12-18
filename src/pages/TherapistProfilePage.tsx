@@ -684,25 +684,27 @@ export default function TherapistProfilePage() {
               </SectionCard>
             )}
 
-            {/* 4b. GETTING STARTED — always shown so clients know what to look for */}
-            <SectionCard title={tr('profilePage.gettingStarted')} icon={BookOpen}>
-              {[
+            {/* 4b. GETTING STARTED — only the answers the therapist has given; empty ones are left out */}
+            {(() => {
+              const gettingStarted = [
                 { label: 'A welcome from me', value: t.welcome_message, quote: true },
-                { label: tr('profilePage.firstSessionExpectationsLabel'), value: t.first_session_expectations || t.public_what_to_expect },
-                { label: tr('profilePage.treatmentPhilosophyLabel'), value: t.treatment_philosophy || t.therapist_how_i_work },
-              ].map(({ label, value, quote }) => (
-                <div key={label} className="rounded-lg border border-border bg-muted/30 px-4 py-3">
-                  <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground mb-1.5">{label}</div>
-                  {value ? (
-                    <p className={`text-sm text-foreground whitespace-pre-line leading-relaxed max-w-[65ch] ${quote ? 'italic' : ''}`}>
-                      {quote ? `"${value}"` : value}
-                    </p>
-                  ) : (
-                    <p className="text-sm text-muted-foreground">Not added yet — you can ask about this when you send a request.</p>
-                  )}
-                </div>
-              ))}
-            </SectionCard>
+                { label: tr('profilePage.firstSessionExpectationsLabel'), value: t.first_session_expectations || t.public_what_to_expect, quote: false },
+                { label: tr('profilePage.treatmentPhilosophyLabel'), value: t.treatment_philosophy || t.therapist_how_i_work, quote: false },
+              ].filter((item) => !!item.value?.trim());
+              if (gettingStarted.length === 0) return null;
+              return (
+                <SectionCard title={tr('profilePage.gettingStarted')} icon={BookOpen}>
+                  {gettingStarted.map(({ label, value, quote }) => (
+                    <div key={label} className="rounded-lg border border-border bg-muted/30 px-4 py-3">
+                      <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground mb-1.5">{label}</div>
+                      <p className={`text-sm text-foreground whitespace-pre-line leading-relaxed max-w-[65ch] ${quote ? 'italic' : ''}`}>
+                        {quote ? `"${value}"` : value}
+                      </p>
+                    </div>
+                  ))}
+                </SectionCard>
+              );
+            })()}
 
             {/* 4c. MESSAGING & BOUNDARIES */}
             <SectionCard title="Messaging between sessions" icon={MessageSquare}>

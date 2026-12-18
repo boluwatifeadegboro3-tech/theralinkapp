@@ -9,15 +9,23 @@ import { useToast } from '@/hooks/use-toast';
 import { OVERLAY_PRIORITY, useOverlaySlot } from '@/lib/overlayQueue';
 
 const MIN_LENGTH = 30;
+const MIN_SHORT = 20;
+
+type Missing = { how: boolean; welcome: boolean; first: boolean };
 
 /**
- * Therapists who finished sign-up before "What therapy with you feels like"
- * existed must answer it before using the console. Cannot be dismissed.
+ * Therapists who finished sign-up before these profile answers were required
+ * ("What therapy with you feels like", the welcome message and what to
+ * expect in the first session) must add whichever are missing before using
+ * the console. Only the missing questions are shown. Cannot be dismissed.
  */
 export function RequiredProfileQuestions({ userId }: { userId: string }) {
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
+  const [missing, setMissing] = useState<Missing>({ how: false, welcome: false, first: false });
   const [howIWork, setHowIWork] = useState('');
+  const [welcome, setWelcome] = useState('');
+  const [firstSession, setFirstSession] = useState('');
   const [sliding, setSliding] = useState(false);
   const [slidingNote, setSlidingNote] = useState('');
   const [saving, setSaving] = useState(false);
@@ -31,39 +39,54 @@ export function RequiredProfileQuestions({ userId }: { userId: string }) {
     (async () => {
       const { data } = await supabase
         .from('profiles')
-        .select('therapist_how_i_work, therapist_how_i_work_pending, sliding_scale, public_sliding_scale, sliding_scale_note')
+        .select('therapist_how_i_work, therapist_how_i_work_pending, welcome_message, welcome_message_pending, first_session_expectations, sliding_scale, public_sliding_scale, sliding_scale_note')
         .eq('id', userId)
         .maybeSingle();
       if (cancelled || !data) return;
       const answered = (value: unknown) => typeof value === 'string' && value.trim().length > 0;
-      if (answered(data.therapist_how_i_work) || answered(data.therapist_how_i_work_pending)) return;
-      // Select existing application columns without requiring a new schema column.
-      // Some deployments also retain this answer on the application itself.
+      const row = data as Record<string, unknown>;
+      let how = !(answered(row.therapist_how_i_work) || answered(row.therapist_how_i_work_pending));
+      let welcomeMissing = !(answered(row.welcome_message) || answered(row.welcome_message_pending));
+      let firstMissing = !answered(row.first_session_expectations);
+      if (!how && !welcomeMissing && !firstMissing) return;
+      // Some deployments also keep these answers on the application itself.
       const { data: applications, error: applicationError } = await supabase
         .from('therapist_applications').select('*').eq('user_id', userId);
       if (cancelled || applicationError) return;
-      if ((applications ?? []).some(row => answered((row as unknown as Record<string, unknown>).therapist_how_i_work) ||
-        answered((row as unknown as Record<string, unknown>).therapist_how_i_work_pending))) return;
-      {
-        setSliding(!!(data.sliding_scale ?? data.public_sliding_scale));
-        setSlidingNote(data.sliding_scale_note ?? '');
-        setOpen(true);
+      for (const app of (applications ?? []) as unknown as Record<string, unknown>[]) {
+        if (answered(app.therapist_how_i_work) || answered(app.therapist_how_i_work_pending)) how = false;
+        if (answered(app.welcome_message)) welcomeMissing = false;
+        if (answered(app.first_session_expectations)) firstMissing = false;
       }
+      if (!how && !welcomeMissing && !firstMissing) return;
+      setMissing({ how, welcome: welcomeMissing, first: firstMissing });
+      setSliding(!!(row.sliding_scale ?? row.public_sliding_scale));
+      setSlidingNote(typeof row.sliding_scale_note === 'string' ? row.sliding_scale_note : '');
+      setOpen(true);
     })();
     return () => { cancelled = true; };
   }, [userId]);
 
-  const valid = howIWork.trim().length >= MIN_LENGTH;
+  const howValid = !missing.how || howIWork.trim().length >= MIN_LENGTH;
+  const welcomeValid = !missing.welcome || welcome.trim().length >= MIN_SHORT;
+  const firstValid = !missing.first || firstSession.trim().length >= MIN_SHORT;
+  const valid = howValid && welcomeValid && firstValid;
 
   const save = async () => {
     if (!valid) return;
     setSaving(true);
-    const { error } = await supabase.from('profiles').update({
-      therapist_how_i_work: howIWork.trim().slice(0, 2000),
-      sliding_scale: sliding,
-      public_sliding_scale: sliding,
-      sliding_scale_note: sliding ? slidingNote.trim().slice(0, 500) || null : null,
-    }).eq('id', userId);
+    const update: Record<string, unknown> = {};
+    if (missing.how) {
+      update.therapist_how_i_work = howIWork.trim().slice(0, 2000);
+      update.sliding_scale = sliding;
+      update.public_sliding_scale = sliding;
+      update.sliding_scale_note = sliding ? slidingNote.trim().slice(0, 500) || null : null;
+    }
+    // The welcome message is approval-gated: it goes to the pending twin
+    // and reaches the public profile once an admin approves it.
+    if (missing.welcome) update.welcome_message_pending = welcome.trim().slice(0, 400);
+    if (missing.first) update.first_session_expectations = firstSession.trim().slice(0, 600);
+    const { error } = await supabase.from('profiles').update(update as never).eq('id', userId);
     setSaving(false);
     if (error) {
       toast({ title: "Couldn't save", description: 'Please try again.', variant: 'destructive' });
@@ -73,51 +96,87 @@ export function RequiredProfileQuestions({ userId }: { userId: string }) {
     setOpen(false);
   };
 
+  const counter = (text: string, min: number) => (
+    <p className="text-xs text-muted-foreground">
+      {text.trim().length >= min ? 'Looks good.' : `At least ${min} characters (${text.trim().length}/${min}).`}
+    </p>
+  );
+
   return (
     <Dialog open={open && canShow} onOpenChange={() => { /* cannot be dismissed */ }}>
       <DialogContent
-        className="max-w-lg [&>button]:hidden"
+        className="max-h-[90vh] max-w-lg overflow-y-auto [&>button]:hidden"
         onEscapeKeyDown={(e) => e.preventDefault()}
         onPointerDownOutside={(e) => e.preventDefault()}
         onInteractOutside={(e) => e.preventDefault()}
       >
         <DialogHeader>
-          <DialogTitle>A couple of new profile questions</DialogTitle>
+          <DialogTitle>A few profile questions</DialogTitle>
           <DialogDescription>
-            Clients told us these help them choose a therapist. Please answer to continue to your console.
+            Clients read these when choosing a therapist. Please answer to continue to your console.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-5">
-          <div className="space-y-2">
-            <Label htmlFor="rpq-how">What therapy with you feels like</Label>
-            <Textarea
-              id="rpq-how"
-              rows={5}
-              value={howIWork}
-              maxLength={2000}
-              onChange={(e) => setHowIWork(e.target.value)}
-              placeholder="For example: your pace, how sessions are structured, how warm or direct you are, what a first session looks like."
-            />
-            <p className="text-xs text-muted-foreground">
-              {valid ? 'Looks good.' : `At least ${MIN_LENGTH} characters (${howIWork.trim().length}/${MIN_LENGTH}).`}
-            </p>
-          </div>
-          <div className="space-y-2">
-            <div className="flex items-center justify-between gap-3">
-              <Label htmlFor="rpq-sliding">Do you offer a sliding scale?</Label>
-              <Switch id="rpq-sliding" checked={sliding} onCheckedChange={setSliding} />
-            </div>
-            {sliding && (
+          {missing.welcome && (
+            <div className="space-y-2">
+              <Label htmlFor="rpq-welcome">A welcome from you</Label>
               <Textarea
-                aria-label="Sliding scale details"
-                rows={2}
-                maxLength={500}
-                value={slidingNote}
-                onChange={(e) => setSlidingNote(e.target.value)}
-                placeholder="Optional: briefly explain how your sliding scale works."
+                id="rpq-welcome"
+                rows={3}
+                value={welcome}
+                maxLength={400}
+                onChange={(e) => setWelcome(e.target.value)}
+                placeholder="For example: Hello, I'm glad you're here. You don't need the right words. We'll start where you are."
               />
-            )}
-          </div>
+              {counter(welcome, MIN_SHORT)}
+            </div>
+          )}
+          {missing.how && (
+            <div className="space-y-2">
+              <Label htmlFor="rpq-how">What therapy with you feels like</Label>
+              <Textarea
+                id="rpq-how"
+                rows={5}
+                value={howIWork}
+                maxLength={2000}
+                onChange={(e) => setHowIWork(e.target.value)}
+                placeholder="For example: your pace, how sessions are structured, how warm or direct you are."
+              />
+              {counter(howIWork, MIN_LENGTH)}
+            </div>
+          )}
+          {missing.first && (
+            <div className="space-y-2">
+              <Label htmlFor="rpq-first">What to expect in the first session</Label>
+              <Textarea
+                id="rpq-first"
+                rows={4}
+                value={firstSession}
+                maxLength={600}
+                onChange={(e) => setFirstSession(e.target.value)}
+                placeholder="For example: we'll talk about what brings you here, what you'd like to change, and whether we're a good fit."
+              />
+              {counter(firstSession, MIN_SHORT)}
+            </div>
+          )}
+          {missing.how && (
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-3">
+                <Label htmlFor="rpq-sliding">Do you offer a sliding scale?</Label>
+                <Switch id="rpq-sliding" checked={sliding} onCheckedChange={setSliding} />
+              </div>
+              {sliding && (
+                <Textarea
+                  aria-label="Sliding scale details"
+                  rows={2}
+                  maxLength={500}
+                  value={slidingNote}
+                  onChange={(e) => setSlidingNote(e.target.value)}
+                  placeholder="Optional: briefly explain how your sliding scale works."
+                />
+              )}
+            </div>
+          )}
           <Button className="w-full" disabled={!valid || saving} onClick={save}>
             {saving ? 'Saving…' : 'Save and continue'}
           </Button>

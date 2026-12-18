@@ -21,7 +21,7 @@ export function SavedWorkCard() {
         <h2 id="pick-up-heading" className="font-display text-xl text-foreground">{t('savedWorkCard.pickUp', 'Pick up where you left off')}</h2>
         {more > 0 && (
           <button type="button" onClick={() => navigate('/saved')} className="text-[13px] font-medium text-forest underline-offset-4 hover:underline">
-            {t('savedWorkCard.more', { count: more, defaultValue: '+{{count}} more' })}
+            {t('savedWorkCard.more', 'See all')}
           </button>
         )}
       </div>
