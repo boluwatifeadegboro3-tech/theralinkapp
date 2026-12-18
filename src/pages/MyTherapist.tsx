@@ -9,7 +9,7 @@ import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import therapistPhoto from '@/assets/home-valley.webp';
 import { AddToCalendarMenu } from '@/components/communication/AddToCalendarMenu';
 import { formatDistanceToNow } from 'date-fns';
-import { MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft } from 'lucide-react';
+import { MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft, CreditCard, RotateCcw } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 
 import { Button } from '@/components/ui/button';
@@ -183,6 +183,32 @@ export default function MyTherapist() {
     };
   }, [user, selectedId]);
 
+  // Back from paying for a session request: confirm it reached the therapist.
+  const paidRequestId = searchParams.get('requested');
+  useEffect(() => {
+    if (!paidRequestId || !user) return;
+    let live = true;
+    (async () => {
+      for (let i = 0; i < 8 && live; i++) {
+        const { data } = await supabase.functions.invoke('book-paid-session', { body: { action: 'verify', charge_id: paidRequestId } });
+        if (!live) return;
+        if (data?.requested) {
+          toast({ title: t('myTherapist.paidRequestSentTitle', 'Paid. Your request is on its way'), description: t('myTherapist.paidRequestSentShort', "You'll get a notification when it's answered. If it's declined, you're refunded straight away.") });
+          fetchConnection();
+          break;
+        }
+        if (data?.refunded) {
+          toast({ title: t('myTherapist.paidRequestRefundedTitle', 'That time was just taken'), description: t('myTherapist.paidRequestRefundedDesc', "You've been refunded in full. Please pick another time."), variant: 'destructive' });
+          break;
+        }
+        await new Promise((r) => setTimeout(r, 2000));
+      }
+      if (live) navigate('/my-therapist', { replace: true });
+    })();
+    return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paidRequestId, user?.id]);
+
   const fetchConnection = async () => {
     if (!user) return;
     setLoading(true);
@@ -328,12 +354,15 @@ export default function MyTherapist() {
   const cancelSessionRequest = async (id: string) => {
     setCancellingRequestId(id);
     try {
-      const { error } = await supabase.functions.invoke('cancel-session', {
+      const { data, error } = await supabase.functions.invoke('cancel-session', {
         body: { session_request_id: id, reason: 'cancel' },
       });
       if (error) throw error;
       setPendingRequests(prev => prev.filter(r => r.id !== id));
-      toast({ title: t('myTherapist.requestCancelled') });
+      toast({
+        title: t('myTherapist.requestCancelled'),
+        ...(data?.refunded ? { description: t('myTherapist.requestRefunded', "You've been refunded in full.") } : {}),
+      });
     } catch {
       toast({ title: t('myTherapist.genericError'), description: t('myTherapist.couldNotCancelRequest'), variant: 'destructive' });
     } finally {
@@ -484,6 +513,32 @@ export default function MyTherapist() {
           body: { video_session_id: rescheduleOriginalSession.id, reason: 'reschedule' },
         });
         if (cancelError) throw cancelError;
+      }
+
+      // A saved fee means the client pays first; the request reaches the
+      // therapist once the payment goes through (refunded if declined).
+      if (sessionFee) {
+        const { data: pay, error: payErr } = await supabase.functions.invoke('book-paid-session', {
+          body: {
+            action: 'request',
+            therapist_client_id: connection.connectionId,
+            proposed_time: new Date(selectedSlotTime).toISOString(),
+            note: requestNote.trim() || undefined,
+            rescheduled_from_id: rescheduledFromId,
+            origin: window.location.origin,
+          },
+        });
+        if (payErr || pay?.error) {
+          const msg = String(pay?.error ?? '');
+          throw new Error(msg === 'time_taken' ? 'time_taken' : (msg || 'payment_start_failed'));
+        }
+        if (pay?.url) { window.location.assign(pay.url); return; }
+        if (pay?.already_paid) {
+          toast({ title: t('myTherapist.paidRequestSentTitle', 'Paid. Your request is on its way'), description: t('myTherapist.paidRequestSentDesc', "If {{name}} declines, you're refunded straight away.", { name: connection.therapistName }) });
+          setRequestDialogOpen(false);
+          return;
+        }
+        // no_payment (admin account): fall through and send it directly.
       }
 
       const { data: inserted, error } = await (supabase as any)
@@ -729,7 +784,7 @@ export default function MyTherapist() {
           <TabsContent value="sessions" className="mt-6 space-y-8">
             {sessionFee && (
               <p role="status" className="rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-foreground">
-                {t('myTherapist.feeNotice', 'Sessions with {{name}} cost {{fee}}. You pay by card when you book, and the payment goes straight to {{name}}.', { name: connection.therapistName, fee: formatSessionFee(sessionFee) })}
+                {t('myTherapist.feeNotice', 'Sessions with {{name}} cost {{fee}}. You pay by card when you send a request, and the payment goes straight to {{name}}.', { name: connection.therapistName, fee: formatSessionFee(sessionFee) })}
               </p>
             )}
         {/* Pending session slot proposals from therapist */}
@@ -1071,14 +1126,27 @@ export default function MyTherapist() {
             rows={3}
             className="mt-2 resize-none rounded-[18px] bg-card text-[14.5px]"
           />
-          <p className="mt-3 text-center text-[13px] text-muted-foreground">
-            {sessionFee
-              ? t('myTherapist.payAfterAccept', "Once {{name}} accepts, you'll pay {{fee}} to confirm the session.", { name: connection.therapistName, fee: formatSessionFee(sessionFee) })
-              : t('myTherapist.requestPanel.whatNext', "{{name}} will confirm, and you'll get a notification.", { name: connection.therapistName })}
-          </p>
+          {sessionFee ? (
+            <ul className="mt-4 space-y-2.5 rounded-[18px] border border-card-border bg-card px-4 py-3.5 text-[13.5px] text-foreground">
+              <li className="flex items-start gap-2.5">
+                <CreditCard className="mt-0.5 h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
+                {t('myTherapist.payFirst', 'You pay now and {{name}} gets your request.', { name: connection.therapistName })}
+              </li>
+              <li className="flex items-start gap-2.5">
+                <RotateCcw className="mt-0.5 h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
+                {t('myTherapist.refundIfDeclined', "If {{name}} declines, you're refunded straight away. If a booked session is cancelled by {{name}}, or by you at least 24 hours before, you're refunded too.", { name: connection.therapistName })}
+              </li>
+            </ul>
+          ) : (
+            <p className="mt-3 text-center text-[13px] text-muted-foreground">
+              {t('myTherapist.requestPanel.whatNext', "{{name}} will confirm, and you'll get a notification.", { name: connection.therapistName })}
+            </p>
+          )}
           <Button onClick={submitSessionRequest} disabled={submittingRequest} className="mt-3 h-[54px] w-full gap-2 rounded-full bg-forest text-base text-forest-foreground hover:bg-forest/90">
-            {submittingRequest && <BrandLoader className="h-4 w-4 animate-spin" />}
-            {t('myTherapist.requestPanel.send', 'Send request')}
+            {submittingRequest && <BrandLoader className="h-4 w-4" />}
+            {sessionFee
+              ? t('myTherapist.payAndSend', 'Pay {{fee}} and send request', { fee: formatSessionFee(sessionFee) })
+              : t('myTherapist.requestPanel.send', 'Send request')}
           </Button>
           <button type="button" onClick={() => setRequestDialogOpen(false)} className="mt-3 block w-full text-center text-[14.5px] font-semibold text-muted-foreground hover:text-foreground">
             {t('actions.cancel')}
