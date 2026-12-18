@@ -4514,11 +4514,15 @@ export type Database = {
           paid_via: string | null
           refund_reason: string | null
           refunded_at: string | null
+          request_note: string | null
+          request_rescheduled_from: string | null
+          request_time: string | null
           session_date: string
           session_request_id: string | null
           slot_index: number | null
           slot_proposal_id: string | null
           stripe_checkout_session_id: string | null
+          therapist_client_id: string | null
           therapist_id: string
           updated_at: string
           video_session_id: string | null
@@ -4538,11 +4542,15 @@ export type Database = {
           paid_via?: string | null
           refund_reason?: string | null
           refunded_at?: string | null
+          request_note?: string | null
+          request_rescheduled_from?: string | null
+          request_time?: string | null
           session_date: string
           session_request_id?: string | null
           slot_index?: number | null
           slot_proposal_id?: string | null
           stripe_checkout_session_id?: string | null
+          therapist_client_id?: string | null
           therapist_id: string
           updated_at?: string
           video_session_id?: string | null
@@ -4561,11 +4569,15 @@ export type Database = {
           paid_via?: string | null
           refund_reason?: string | null
           refunded_at?: string | null
+          request_note?: string | null
+          request_rescheduled_from?: string | null
+          request_time?: string | null
           session_date?: string
           session_request_id?: string | null
           slot_index?: number | null
           slot_proposal_id?: string | null
           stripe_checkout_session_id?: string | null
+          therapist_client_id?: string | null
           therapist_id?: string
           updated_at?: string
           video_session_id?: string | null
@@ -4583,6 +4595,13 @@ export type Database = {
             columns: ["slot_proposal_id"]
             isOneToOne: false
             referencedRelation: "session_slot_proposals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "session_charges_therapist_client_id_fkey"
+            columns: ["therapist_client_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_clients"
             referencedColumns: ["id"]
           },
           {
@@ -8360,6 +8379,7 @@ export type Database = {
         Returns: undefined
       }
       admin_engagement_summary: { Args: { p_days?: number }; Returns: Json }
+      admin_founder_week: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_intake_pipeline_stats: {
         Args: Record<PropertyKey, never>
         Returns: Json
