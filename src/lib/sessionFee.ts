@@ -8,7 +8,7 @@ export interface SavedSessionFee {
 
 export const SESSION_FEE_CURRENCIES = ['gbp', 'usd', 'eur', 'cad', 'aud'] as const;
 export const SESSION_FEE_MIN = 1;
-export const SESSION_FEE_MAX = 10000;
+export const SESSION_FEE_MAX = 10000000;
 
 /** A saved fee means the client pays before the time is booked; no fee means free. */
 export function bookingNeedsPayment(fee: SavedSessionFee | null | undefined): boolean {

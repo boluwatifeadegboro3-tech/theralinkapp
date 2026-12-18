@@ -71,7 +71,15 @@ serve(async (req) => {
   try {
     // Async variant: Deno's runtime doesn't have Node's crypto module that
     // the sync constructEvent relies on for HMAC verification.
-    event = await stripe.webhooks.constructEventAsync(body, signature, webhookSecret);
+    try {
+      event = await stripe.webhooks.constructEventAsync(body, signature, webhookSecret);
+    } catch (first) {
+      // Events from therapists' connected accounts come from a separate
+      // Stripe endpoint with its own signing secret.
+      const connectSecret = Deno.env.get("STRIPE_CONNECT_WEBHOOK_SECRET");
+      if (!connectSecret) throw first;
+      event = await stripe.webhooks.constructEventAsync(body, signature, connectSecret);
+    }
   } catch (err) {
     logStep("Signature verification failed", { error: err instanceof Error ? err.message : String(err) });
     return new Response("Invalid signature", { status: 400 });
