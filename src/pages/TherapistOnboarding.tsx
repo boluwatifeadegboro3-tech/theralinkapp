@@ -1012,10 +1012,10 @@ export default function TherapistOnboarding() {
                       placeholder={tr('onboarding.step3.bioPlaceholder')}
                     />
                   </Field>
-                  <Field label={tr('onboarding.step3.howIWorkLabel', 'What therapy with you feels like')} hint={tr('onboarding.step3.howIWorkHint', 'Plain English for clients: how sessions run and what you will work on together. {{count}}/500', { count: howIWork.length })}>
+                  <Field label={tr('onboarding.step3.howIWorkLabel', 'What therapy with you feels like')} hint={tr('onboarding.step3.howIWorkHintRequired', 'How sessions with you feel and what you work on together.')}>
                     <Textarea
                       value={howIWork}
-                      onChange={(e) => setHowIWork(e.target.value.slice(0, 500))}
+                      onChange={(e) => setHowIWork(e.target.value.slice(0, 2000))}
                       rows={3}
                       placeholder={tr('onboarding.step3.howIWorkPlaceholder', 'For example: we will untangle repeating thoughts together and practise one small tool you can use between sessions.')}
                     />
@@ -1452,7 +1452,7 @@ export default function TherapistOnboarding() {
           </div>
           <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[12px] text-muted-foreground">
             <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            {guest ? tr('onboarding.savedOnPhone', { defaultValue: 'Saved on this phone until you sign up' }) : tr('onboarding.progressSaved', { defaultValue: 'Your progress is saved' })}
+            {guest ? tr('onboarding.savedOnPhone', { defaultValue: 'Saved on this device until you sign up' }) : tr('onboarding.progressSaved', { defaultValue: 'Your progress is saved' })}
           </p>
           </div>
         </div>
@@ -1464,7 +1464,7 @@ export default function TherapistOnboarding() {
 
 // ────────────────────────────── helpers ──────────────────────────────
 function SectionLabel({ children }: { children: ReactNode }) {
-  return <h2 className="!mb-[-10px] mx-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{children}</h2>;
+  return <h2 className="!mb-2.5 mx-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{children}</h2>;
 }
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {

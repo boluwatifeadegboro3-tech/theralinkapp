@@ -149,6 +149,8 @@ export function useSavedWork(limit = 50) {
 
     const toolRows = toolRowsRes.data;
     for (const row of (toolRows ?? []) as any[]) {
+      // Done-step records from check-ins are history, not unfinished work.
+      if (row.tool_type === 'focus_action') continue;
       const info = toolRouteInfo(t, row.tool_type);
       if (!info.isTool || !row.created_at) continue;
       const preview = toolEntryPreview(t, row.tool_type, row.entry_data).slice(0, 90);

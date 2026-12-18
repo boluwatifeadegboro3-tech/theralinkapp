@@ -1011,6 +1011,9 @@ export default function CheckInFlow() {
                           .insert({
                             user_id: user.id,
                             tool_type: 'focus_action',
+                            // A record that the step was done, not unfinished
+                            // work, so it never shows under "Pick up where you left off".
+                            completed_at: new Date().toISOString(),
                             entry_data: {
                               focus_area: focusArea,
                               step_id: step.id,
