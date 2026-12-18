@@ -135,7 +135,16 @@ Deno.serve(async (req) => {
       }
       if (charge.stripe_checkout_session_id) {
         const prev = await stripe.checkout.sessions.retrieve(charge.stripe_checkout_session_id, {}, { stripeAccount: acct.stripe_account_id });
-        if (prev.payment_status === "paid") return json({ charge_id: charge.id, already_paid: true });
+        if (prev.payment_status === "paid") {
+          // Paid earlier but never turned into a request (for example the
+          // confirmation never arrived): finish it now, with the same checks.
+          await fulfillPaidBooking(admin, stripe, prev, acct.stripe_account_id);
+          const { data: done } = await admin.from("session_charges")
+            .select("paid_status, session_request_id").eq("id", charge.id).maybeSingle();
+          if (done?.session_request_id) return json({ charge_id: charge.id, already_paid: true, requested: true });
+          if (done?.paid_status === "waived") return json({ charge_id: charge.id, already_paid: true, refunded: true });
+          return json({ error: "Your payment went through but the request could not be sent. Please message your therapist." }, 409);
+        }
         if (prev.status === "open" && prev.url && checkoutMatchesCharge(prev, charge)) return json({ url: prev.url, charge_id: charge.id });
         if (prev.status === "open") await stripe.checkout.sessions.expire(prev.id, {}, { stripeAccount: acct.stripe_account_id });
       }
@@ -232,7 +241,10 @@ Deno.serve(async (req) => {
 
     if (charge.stripe_checkout_session_id) {
       const prev = await stripe.checkout.sessions.retrieve(charge.stripe_checkout_session_id, {}, { stripeAccount: acct.stripe_account_id });
-      if (prev.payment_status === "paid") return json({ charge_id: charge.id, already_paid: true });
+      if (prev.payment_status === "paid") {
+        await fulfillPaidBooking(admin, stripe, prev, acct.stripe_account_id);
+        return json({ charge_id: charge.id, already_paid: true });
+      }
       if (prev.status === "open" && prev.url && checkoutMatchesCharge(prev, charge)) return json({ url: prev.url, charge_id: charge.id });
       if (prev.status === "open") await stripe.checkout.sessions.expire(prev.id, {}, { stripeAccount: acct.stripe_account_id });
     }
