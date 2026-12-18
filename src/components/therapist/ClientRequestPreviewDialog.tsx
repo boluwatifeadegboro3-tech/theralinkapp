@@ -110,7 +110,6 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
             <section aria-labelledby="request-about-heading" className="space-y-4">
             <h3 id="request-about-heading" className="text-base font-semibold">About them</h3>
             <Field label={t('clientRequestPreviewDialog.nameLabel', 'Name')} value={data.display_name} />
-            <Field label={t('clientRequestPreviewDialog.ageRangeLabel', 'Age range')} value={data.age_range} />
             <Field label={t('clientRequestPreviewDialog.countryLabel', 'Country')} value={data.country} />
             <Field label={t('clientRequestPreviewDialog.pronounsLabel')} value={data.pronouns} />
             {goals.length > 0 && (
@@ -123,7 +122,6 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
                 </div>
               </div>
             )}
-            <Field label={t('clientRequestPreviewDialog.sessionFormatLabel')} value={humanizeValue(data.session_format)} />
             <Field label={t('clientRequestPreviewDialog.typicalAvailabilityLabel')} value={humanizeValue(data.typical_availability)} />
             <Field label={t('clientRequestPreviewDialog.supportPreferenceLabel')} value={humanizeValue(data.support_preference)} />
             {data.message && (

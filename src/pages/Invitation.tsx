@@ -5,7 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, CheckCircle2, AlertTriangle, Clock, XCircle, Ban, Mail } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, AlertTriangle, Clock, XCircle, Ban, Mail, MessageCircle, ListChecks, LifeBuoy, Lock, Link2 } from 'lucide-react';
 import heroPhoto from '@/assets/therapist-workspace-hero.webp';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { BrandLoader } from '@/components/BrandLoader';
@@ -347,11 +347,15 @@ export default function Invitation() {
                 const existing = ui.hasAccount === true;
                 return (
                   <>
-                    <ol className="space-y-1.5 rounded-xl bg-muted/50 p-3 text-sm text-muted-foreground">
-                      <li><span className="font-medium text-foreground">1.</span> {existing ? 'Sign in to your account' : 'Create your free account'}</li>
-                      <li><span className="font-medium text-foreground">2.</span> Accept the invitation</li>
-                      <li><span className="font-medium text-foreground">3.</span> Do a one-minute check-in</li>
-                    </ol>
+                    {existing ? (
+                      <ol className="space-y-1.5 rounded-xl bg-muted/50 p-3 text-sm text-muted-foreground">
+                        <li><span className="font-medium text-foreground">1.</span> Sign in to your account</li>
+                        <li><span className="font-medium text-foreground">2.</span> Accept the invitation</li>
+                        <li><span className="font-medium text-foreground">3.</span> Do a one-minute check-in</li>
+                      </ol>
+                    ) : (
+                      <WhatTheralinkGives therapistName={ui.invite.therapist_display_name || 'your therapist'} />
+                    )}
                     <Button className="w-full" onClick={existing ? signIn : signUp}>
                       {existing ? 'Sign in to accept' : 'Create my free account'}
                     </Button>
@@ -516,6 +520,40 @@ function ErrorState({
       <h2 className="text-lg font-semibold">{title}</h2>
       <p className="text-sm text-muted-foreground">{body}</p>
       {cta}
+    </div>
+  );
+}
+
+/** For people new to Theralink: what it is and how it helps, before they sign up. */
+function WhatTheralinkGives({ therapistName }: { therapistName: string }) {
+  const items = [
+    { icon: MessageCircle, title: `Message ${therapistName}`, body: 'Ask questions and share how things are going between sessions.' },
+    { icon: ListChecks, title: 'Practices that fit real life', body: `Short steps ${therapistName} sends you, plus your own for each day.` },
+    { icon: LifeBuoy, title: 'Help in hard moments', body: 'Guided steps when things feel like too much.' },
+    { icon: Lock, title: 'You choose what is shared', body: 'Your entries are private unless you choose to share them.' },
+  ];
+  return (
+    <div className="space-y-3">
+      <p className="text-sm text-foreground">
+        Theralink is where you keep going between sessions. It's free for you.
+      </p>
+      <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
+        {items.map(({ icon: Icon, title, body }) => (
+          <li key={title} className="flex items-start gap-3 p-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sage-pale text-forest" aria-hidden="true">
+              <Icon className="h-4 w-4" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold text-foreground">{title}</span>
+              <span className="block text-[13px] text-muted-foreground">{body}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="flex items-center gap-2 rounded-xl bg-sage-pale p-3 text-[13px] text-foreground">
+        <Link2 className="h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
+        <span>You'll be connected to {therapistName} as soon as you sign up.</span>
+      </p>
     </div>
   );
 }

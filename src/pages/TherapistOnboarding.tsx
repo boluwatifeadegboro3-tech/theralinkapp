@@ -5,7 +5,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ArrowLeft, Check, Stethoscope, ShieldCheck, Globe, BookOpen, Video, Briefcase, Users, Heart, IdCard, Lock } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Check, ChevronRight, Stethoscope, ShieldCheck, Globe, BookOpen, Video, Briefcase, Users, Heart, IdCard, Lock } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -1295,117 +1295,64 @@ export default function TherapistOnboarding() {
 
               {step === 9 && (
                 <div className="space-y-6">
-                  {requiredItems.length > 0 && <section aria-label="Required items still missing" className="rounded-2xl bg-muted/40 p-4">
-                    <h2 className="font-medium text-foreground">Still needed</h2>
-                    <ul className="mt-3 space-y-2">
-                      {requiredItems.map(item => <li key={`${item.step}-${item.label}`}><button type="button" className="text-sm text-primary text-left underline underline-offset-4" onClick={() => setStep(item.step)}>{item.label}</button></li>)}
-                    </ul>
-                  </section>}
-                  <section aria-label="About you" className="rounded-2xl bg-muted/30 p-4 sm:p-6 space-y-6">
-                    <h2 className="font-medium text-foreground">About you</h2>
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-4"><h3 className="text-sm font-medium">{MILESTONES[0]?.label}</h3><button type="button" aria-label="Edit about you, step 1" className="text-sm text-primary underline underline-offset-4" onClick={() => setStep(1)}>Edit</button></div>
-                      <dl className="space-y-4">
-                        <ReviewValue label="Title" value={title} />
-                        <ReviewValue label="Name" value={name} />
-                        <ReviewValue label="How you practise" value={modality === 'Other' ? modalityOther : modality} />
-                        <ReviewValue label="Current number of clients" value={clientCount} />
-                        <ReviewValue label="Between-session challenges" value={challenges.map(c => c === CHALLENGE_OTHER ? challengeOther : c)} />
-                        <ReviewValue label="How you heard about Theralink" value={referral} />
-                      </dl>
-                    </div>
-                  </section>
-                  <section aria-label="Credentials" className="rounded-2xl bg-muted/30 p-4 sm:p-6 space-y-6">
-                    <h2 className="font-medium text-foreground">Credentials</h2>
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-4"><h3 className="text-sm font-medium">{MILESTONES[1]?.label}</h3><button type="button" aria-label="Edit credentials, step 2" className="text-sm text-primary underline underline-offset-4" onClick={() => setStep(2)}>Edit</button></div>
-                      <dl className="space-y-4">
-                        <ReviewValue label="Registering body" value={accreditationBody} />
-                        <ReviewValue label="Registration number" value={accreditationNumber} />
-                        <ReviewValue label="Show registration on profile" value={showAccreditation} />
-                        <ReviewValue label="Years of experience" value={yearsExperience} />
-                        <ReviewValue label="Qualifications" value={qualifications} />
-                        <ReviewValue label="Government ID" value={govIdPath ? 'Added' : ''} />
-                        <ReviewValue label="Therapist agreement accepted" value={agreementAccepted} />
-                      </dl>
-                    </div>
-                  </section>
-                  <section aria-label="Your practice" className="rounded-2xl bg-muted/30 p-4 sm:p-6 space-y-6">
-                    <h2 className="font-medium text-foreground">Your practice</h2>
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-4"><h3 className="text-sm font-medium">{MILESTONES[2]?.label}</h3><button type="button" aria-label="Edit your practice, step 3" className="text-sm text-primary underline underline-offset-4" onClick={() => setStep(3)}>Edit</button></div>
-                      <dl className="space-y-4">
-                        <ReviewValue label="Profile photo" value={photoUrl ? 'Added' : ''} />
-                        <ReviewValue label="Display name" value={displayName} />
-                        <ReviewValue label="Pronouns" value={pronouns} />
-                        <ReviewValue label="Title or approach" value={publicModality} />
-                        <ReviewValue label="Bio" value={publicBio} />
-                        <ReviewValue label="What therapy with you feels like" value={howIWork} />
-                        <ReviewValue label="Location" value={publicRegion} />
-                        <ReviewValue label="Session format" value={SESSION_FORMATS.find(f => f.v === sessionFormat)?.l} />
-                        <ReviewValue label="Languages" value={languages} />
-                        <ReviewValue label="Areas you help with" value={focusAreas} />
-                        <ReviewValue label="Session fee" value={feeAmount ? `${feeAmount} ${feeCurrency}` : ''} />
-                        <ReviewValue label="Fee currency" value={feeCurrency} />
-                        <ReviewValue label="Sliding scale" value={slidingScale} />
-                        <ReviewValue label="Availability" value={availability} />
-                        <ReviewValue label="Accepting clients" value={acceptingClients} />
-                      </dl>
-                    </div>
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-4"><h3 className="text-sm font-medium">{MILESTONES[3]?.label}</h3><button type="button" aria-label="Edit your practice, step 4" className="text-sm text-primary underline underline-offset-4" onClick={() => setStep(4)}>Edit</button></div>
-                      <dl className="space-y-4">
-                        <ReviewValue label="Education" value={educationDetails} />
-                        <ReviewValue label="Clinical training and certifications" value={additionalCertifications} />
-                        <ReviewValue label="Professional memberships" value={professionalMemberships} />
-                      </dl>
-                    </div>
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-4"><h3 className="text-sm font-medium">{MILESTONES[4]?.label}</h3><button type="button" aria-label="Edit your practice, step 5" className="text-sm text-primary underline underline-offset-4" onClick={() => setStep(5)}>Edit</button></div>
-                      <dl className="space-y-4">
-                        <ReviewValue label="Introduction video URL" value={introVideoUrl} />
-                        <ReviewValue label="Banner URL" value={profileBannerUrl} />
-                        <ReviewValue label="Practice website" value={practiceWebsite} />
-                        <ReviewValue label="LinkedIn" value={socialLinks.linkedin} />
-                        <ReviewValue label="Instagram" value={socialLinks.instagram} />
-                        <ReviewValue label="Twitter" value={socialLinks.twitter} />
-                      </dl>
-                    </div>
-                  </section>
-                  <section aria-label="How you work" className="rounded-2xl bg-muted/30 p-4 sm:p-6 space-y-6">
-                    <h2 className="font-medium text-foreground">How you work</h2>
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-4"><h3 className="text-sm font-medium">{MILESTONES[5]?.label}</h3><button type="button" aria-label="Edit how you work, step 6" className="text-sm text-primary underline underline-offset-4" onClick={() => setStep(6)}>Edit</button></div>
-                      <dl className="space-y-4">
-                        <ReviewValue label="Office address" value={officeAddress} />
-                        <ReviewValue label="Insurance accepted" value={insuranceAccepted} />
-                        <ReviewValue label="Session length (minutes)" value={sessionLengthMinutes} />
-                        <ReviewValue label="Cancellation policy" value={cancellationPolicy} />
-                        <ReviewValue label="Accessibility" value={accessibilityInfo} />
-                        <ReviewValue label="Response time" value={avgResponseTime} />
-                        <ReviewValue label="Evening or weekend availability" value={eveningWeekendAvailability} />
-                        <ReviewValue label="Free consultation" value={freeConsultation} />
-                      </dl>
-                    </div>
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-4"><h3 className="text-sm font-medium">{MILESTONES[6]?.label}</h3><button type="button" aria-label="Edit how you work, step 7" className="text-sm text-primary underline underline-offset-4" onClick={() => setStep(7)}>Edit</button></div>
-                      <dl className="space-y-4">
-                        <ReviewValue label="Between-session approach" value={BETWEEN_SESSION_OPTIONS.find(o => o.value === betweenSessionModel)?.label} />
-                        <ReviewValue label="Review cadence" value={REVIEW_CADENCE_OPTIONS.find(o => o.value === reviewCadence)?.label} />
-                        <ReviewValue label="Welcome message" value={welcomeMessage} />
-                        <ReviewValue label="First-session expectations" value={firstSessionExpectations} />
-                        <ReviewValue label="Treatment philosophy" value={treatmentPhilosophy} />
-                      </dl>
-                    </div>
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-4"><h3 className="text-sm font-medium">{MILESTONES[7]?.label}</h3><button type="button" aria-label="Edit how you work, step 8" className="text-sm text-primary underline underline-offset-4" onClick={() => setStep(8)}>Edit</button></div>
-                      <dl className="space-y-4">
-                        <ReviewValue label="LGBTQ+ affirming" value={lgbtqAffirming} />
-                        <ReviewValue label="Faith-informed practice" value={faithBased} />
-                        <ReviewValue label="Cultural expertise" value={culturalExpertise} />
-                      </dl>
-                    </div>
-                  </section>
+                  {(() => {
+                    const clip = (text: string, n = 60) => (text.length > n ? `${text.slice(0, n).trimEnd()}…` : text);
+                    const join = (...parts: (string | number | null | undefined | false)[]) => parts.filter((x) => x !== null && x !== undefined && x !== false && String(x).trim()).join(' · ');
+                    const rows: { step: number; title: string; summary: string; optional?: boolean }[] = [
+                      { step: 1, title: 'About you', summary: join([title, name].filter(Boolean).join(' '), modality === 'Other' ? modalityOther : modality) },
+                      { step: 2, title: 'Licence and agreement', summary: join(accreditationBody, accreditationNumber, govIdPath ? 'ID added' : '', agreementAccepted ? 'Agreement accepted' : '') },
+                      { step: 3, title: 'Your profile', summary: join(publicModality, publicRegion, feeAmount ? `${feeAmount} ${feeCurrency}` : '', languages.length ? languages.join(', ') : '') },
+                      { step: 4, title: 'Training', summary: clip(join(educationDetails, additionalCertifications)) },
+                      { step: 7, title: 'Welcome and first session', summary: clip(welcomeMessage || firstSessionExpectations) },
+                      { step: 5, title: 'Video and links', summary: join(introVideoUrl ? 'Video' : '', practiceWebsite ? 'Website' : ''), optional: true },
+                      { step: 6, title: 'Practice details', summary: join(sessionLengthMinutes ? `${sessionLengthMinutes} min sessions` : '', freeConsultation ? 'Free consultation' : ''), optional: true },
+                      { step: 8, title: 'Who you work with', summary: clip(join(lgbtqAffirming ? 'LGBTQ+ affirming' : '', faithBased ? 'Faith-informed' : '', culturalExpertise)), optional: true },
+                    ];
+                    const missingFor = (n: number) => requiredItems.filter((item) => item.step === n);
+                    return (
+                      <>
+                        <div className="flex items-center gap-3 rounded-3xl border border-card-border bg-card p-4">
+                          <span className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl bg-muted">
+                            {photoUrl && <img src={photoUrl} alt="" className="h-full w-full object-cover" />}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate font-display text-lg leading-tight text-foreground">{displayName || name || 'Your name'}</span>
+                            <span className="block truncate text-[13px] text-muted-foreground">{join(publicModality, publicRegion) || 'How clients will see you'}</span>
+                          </span>
+                          <button type="button" onClick={() => setStep(3)} className="shrink-0 text-sm font-semibold text-forest underline-offset-4 hover:underline">Edit</button>
+                        </div>
+                        <ul className="divide-y divide-border rounded-3xl border border-card-border bg-card" aria-label="Your application">
+                          {rows.map((row) => {
+                            const missing = missingFor(row.step);
+                            return (
+                              <li key={row.step}>
+                                <button
+                                  type="button"
+                                  onClick={() => setStep(row.step)}
+                                  aria-label={`${row.title}: ${missing.length ? `needed, ${missing.map((m) => m.label).join(', ')}` : 'edit'}`}
+                                  className="flex w-full items-center gap-3 px-4 py-3.5 text-left hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+                                >
+                                  <span className="min-w-0 flex-1">
+                                    <span className="block text-[15px] font-semibold text-foreground">{row.title}</span>
+                                    {missing.length > 0 ? (
+                                      <span className="block text-[13px] text-destructive">Needed: {missing.map((m) => m.label.replace(/\s*\(.*\)$/, '')).join(', ')}</span>
+                                    ) : (
+                                      <span className="block truncate text-[13px] text-muted-foreground">{row.summary || (row.optional ? 'Optional' : '')}</span>
+                                    )}
+                                  </span>
+                                  {missing.length > 0
+                                    ? <span className="shrink-0 text-sm font-semibold text-destructive">Add</span>
+                                    : row.summary
+                                      ? <Check className="h-5 w-5 shrink-0 text-forest" aria-hidden="true" />
+                                      : <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />}
+                                </button>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </>
+                    );
+                  })()}
                   <div className="rounded-3xl border border-card-border bg-card p-4">
                     <Field label={`${tr('onboarding.step1.referralLabel').replace(/\s*\*\s*$/, '')} (${tr('onboarding.optional').toLowerCase()})`}>
                       <div className="flex flex-wrap gap-2">

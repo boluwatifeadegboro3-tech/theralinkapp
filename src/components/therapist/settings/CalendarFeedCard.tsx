@@ -63,6 +63,14 @@ export function CalendarFeedCard() {
   };
 
   const link = token ? `${FEED_BASE}?token=${token}` : '';
+  // Calendar apps subscribe to webcal:// links; each "Add to" button opens
+  // that app's own subscribe screen with the link already filled in.
+  const webcal = link.replace(/^https?:\/\//, 'webcal://');
+  const addTo = [
+    { key: 'google', label: t('calendarFeedCard.addGoogle', 'Add to Google Calendar'), href: `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}` },
+    { key: 'apple', label: t('calendarFeedCard.addApple', 'Add to Apple Calendar'), href: webcal },
+    { key: 'outlook', label: t('calendarFeedCard.addOutlook', 'Add to Outlook'), href: `https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(link)}&name=${encodeURIComponent('Theralink sessions')}` },
+  ];
 
   const copy = async () => {
     try {
@@ -100,6 +108,14 @@ export function CalendarFeedCard() {
           </Button>
         ) : (
           <div className="space-y-4">
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+              {addTo.map((a) => (
+                <Button key={a.key} asChild size="sm" variant={a.key === 'google' ? 'default' : 'outline'}>
+                  <a href={a.href} target={a.key === 'apple' ? undefined : '_blank'} rel="noopener noreferrer">{a.label}</a>
+                </Button>
+              ))}
+            </div>
+
             <div className="space-y-1.5">
               <Label htmlFor="calendar-feed-link" className="text-xs">{t('calendarFeedCard.linkLabel', 'Your private calendar link')}</Label>
               <div className="flex flex-col gap-2 sm:flex-row">
@@ -114,7 +130,7 @@ export function CalendarFeedCard() {
             <div className="rounded-lg bg-muted/30 p-3 text-sm text-muted-foreground space-y-1.5">
               <p className="font-medium text-foreground">{t('calendarFeedCard.howTitle', 'How to add it')}</p>
               <ul className="list-disc pl-5 space-y-1">
-                <li>{t('calendarFeedCard.howGoogle', 'Google Calendar: Other calendars, then the plus sign, then "From URL". Paste the link.')}</li>
+                <li>{t('calendarFeedCard.howGoogle', 'Google Calendar: the button above opens it with the link filled in. To do it by hand, use a computer at calendar.google.com: Other calendars, the plus sign, then "From URL". The Google Calendar phone app cannot add links.')}</li>
                 <li>{t('calendarFeedCard.howApple', 'Apple Calendar: File, then "New Calendar Subscription". Paste the link.')}</li>
                 <li>{t('calendarFeedCard.howOutlook', 'Outlook: Add calendar, then "Subscribe from web". Paste the link.')}</li>
               </ul>

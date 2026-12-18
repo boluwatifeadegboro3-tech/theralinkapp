@@ -58,7 +58,18 @@ export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, t
   const [form, setForm] = useState<IntakeFormState>(BLANK);
   const [submitting, setSubmitting] = useState(false);
   const [shareHistory, setShareHistory] = useState(false);
-  const { user: me } = useAuth();
+  const { user: me, profile: myProfile } = useAuth();
+  const prior = (myProfile ?? {}) as Record<string, unknown>;
+  const priorText = (key: string) => (typeof prior[key] === 'string' ? (prior[key] as string) : '');
+  // Optional "about you" answers. They live on the person's own profile, which
+  // is what the therapist's request preview reads.
+  const [about, setAbout] = useState(() => ({
+    country: priorText('country'),
+    pronouns: priorText('pronouns'),
+    typical_availability: priorText('typical_availability'),
+    support_preference: priorText('support_preference'),
+  }));
+  const setAboutField = (field: keyof typeof about, value: string) => setAbout((prev) => ({ ...prev, [field]: value }));
 
   const update = (field: keyof IntakeFormState, value: string | boolean) =>
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -80,6 +91,17 @@ export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, t
     setSubmitting(true);
     try {
       if (me) await saveShareHistoryChoice(me.id, shareHistory);
+      if (me) {
+        const aboutUpdate: Record<string, string> = {};
+        for (const [key, value] of Object.entries(about)) {
+          const trimmed = value.trim().slice(0, key === 'support_preference' ? 500 : 80);
+          if (trimmed && trimmed !== priorText(key)) aboutUpdate[key] = trimmed;
+        }
+        if (Object.keys(aboutUpdate).length > 0) {
+          // Best effort: the request still goes even if this optional save fails.
+          await supabase.from('profiles').update(aboutUpdate as never).eq('id', me.id);
+        }
+      }
       const { data, error } = await supabase.rpc('submit_client_request_with_intake' as never, {
         _therapist_user_id: therapistUserId,
         _message: message.trim() || null,
@@ -143,6 +165,27 @@ export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, t
               value={form.age}
               onChange={(e) => update('age', e.target.value.replace(/[^0-9]/g, '').slice(0, 3))}
             />
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="intake-country" className="text-sm font-medium">{t('dashboard:intakeForm.country.label', 'Country (optional)')}</Label>
+              <Input id="intake-country" value={about.country} maxLength={80} autoComplete="country-name" onChange={(e) => setAboutField('country', e.target.value)} placeholder={t('dashboard:intakeForm.country.placeholder', 'For example: United Kingdom')} />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="intake-pronouns" className="text-sm font-medium">{t('dashboard:intakeForm.pronouns.label', 'Pronouns (optional)')}</Label>
+              <Input id="intake-pronouns" value={about.pronouns} maxLength={40} onChange={(e) => setAboutField('pronouns', e.target.value)} placeholder={t('dashboard:intakeForm.pronouns.placeholder', 'For example: she/her')} />
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="intake-availability" className="text-sm font-medium">{t('dashboard:intakeForm.availability.label', 'When are you usually free? (optional)')}</Label>
+            <Input id="intake-availability" value={about.typical_availability} maxLength={80} onChange={(e) => setAboutField('typical_availability', e.target.value)} placeholder={t('dashboard:intakeForm.availability.placeholder', 'For example: weekday evenings, Saturday mornings')} />
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="intake-support" className="text-sm font-medium">{t('dashboard:intakeForm.supportPreference.label', 'What kind of support would suit you? (optional)')}</Label>
+            <Textarea id="intake-support" rows={2} value={about.support_preference} maxLength={500} onChange={(e) => setAboutField('support_preference', e.target.value)} placeholder={t('dashboard:intakeForm.supportPreference.placeholder', 'For example: someone who gives me practical things to try, or someone who mostly listens.')} />
           </div>
 
           <div className="space-y-1.5">

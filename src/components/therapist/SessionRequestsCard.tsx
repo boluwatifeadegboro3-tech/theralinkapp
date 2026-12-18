@@ -87,10 +87,10 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
     // Session requests from connected clients
     const { data: tcs } = await (supabase as any)
       .from('therapist_clients')
-      .select('id, client_user_id')
+      .select('id, client_user_id, settings')
       .eq('therapist_user_id', user.id)
       .eq('status', 'active');
-    const tcRows = (tcs || []) as { id: string; client_user_id: string }[];
+    const tcRows = (tcs || []) as { id: string; client_user_id: string; settings?: { custom_label?: string | null } | null }[];
     setClientTcIds(tcRows.map(r => r.id));
     let clientSessionReqs: any[] = [];
     let slotProposals: Array<{
@@ -117,7 +117,9 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
           .in('therapist_client_id', tcIds)
           .order('created_at', { ascending: false })
           .limit(50),
-        supabase.from('profiles').select('id, nickname, public_display_name').in('id', userIds),
+        // Client profiles aren't readable directly; this scoped function
+        // returns the name for anyone connected to (or requesting) this therapist.
+        supabase.rpc('get_requester_display_names' as never, { _client_ids: userIds } as never),
         supabase.from('session_slot_proposals')
           .select('id, therapist_client_id, slot_1, slot_2, slot_3, duration_minutes, message, status, accepted_slot_index, created_at, expires_at')
           .in('therapist_client_id', tcIds)
@@ -126,8 +128,15 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
       ]);
       clientSessionReqs = reqRows || [];
       userNameMap = new Map(
-        ((profs || []) as any[]).map(p => [p.id, p.public_display_name || p.nickname || 'Client'])
+        ((profs || []) as any[])
+          .filter((p) => p.display_name && p.display_name !== 'Client')
+          .map((p) => [p.id, p.display_name as string])
       );
+      // A name the therapist gave the client wins over everything else.
+      for (const r of tcRows) {
+        const label = r.settings?.custom_label?.trim();
+        if (label) userNameMap.set(r.client_user_id, label);
+      }
       const userByTc = new Map(tcRows.map(r => [r.id, r.client_user_id]));
       clientSessionReqs = clientSessionReqs.map(r => ({
         ...r,
@@ -772,7 +781,7 @@ function RequestRow(p: RowProps) {
           {row.source === 'session_requests' && (
             <>
               <Button size="sm" onClick={p.onConfirmSession} disabled={p.busy}>
-                <Check className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.confirm')}
+                <Check className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.accept')}
               </Button>
               <Button size="sm" variant="outline" onClick={p.onDeclineSession} disabled={p.busy}>
                 <X className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.decline')}
@@ -792,7 +801,9 @@ function RequestRow(p: RowProps) {
         </div>
       )}
 
-      {row.source === 'session_requests' && (row.status === 'confirmed' || row.status === 'pending') && (
+      {/* Cancelling only applies once a session has been accepted; a waiting
+          request is answered with Accept or Decline. */}
+      {row.source === 'session_requests' && row.status === 'confirmed' && (
         <div className="pt-1">
           <Button size="sm" variant="ghost" onClick={p.onCancelSession} disabled={p.busy}>
             <X className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.cancelSession')}

@@ -8,7 +8,7 @@ vi.mock("@/components/communication/ChatDrawer", () => ({ ChatDrawer: () => <div
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
-    rpc: () => Promise.resolve({ data: [], error: null }),
+    rpc: (fn: string) => Promise.resolve({ data: fn === "get_requester_display_names" ? [{ id: "u1", display_name: "Jordan" }] : [], error: null }),
     channel: () => {
       const ch: any = { on: () => ch, subscribe: () => ch };
       return ch;
@@ -51,11 +51,12 @@ vi.mock("@/integrations/supabase/client", () => ({
 import { SessionRequestsCard } from "../SessionRequestsCard";
 
 describe("SessionRequestsCard accessibility", () => {
-  it("has no axe violations with a pending session request's Confirm/Decline actions showing", async () => {
+  it("has no axe violations with a pending session request's Accept/Decline actions showing", async () => {
     const { container } = render(<SessionRequestsCard />);
     fireEvent.click(await screen.findByRole("tab", { name: /sessions/i }));
     expect(await screen.findByText("Jordan")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /confirm/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /accept/i })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /cancel session/i })).not.toBeInTheDocument();
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();
