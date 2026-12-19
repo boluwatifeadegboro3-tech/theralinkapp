@@ -9230,6 +9230,10 @@ export type Database = {
         Args: { p_client_ids: string[] }
         Returns: undefined
       }
+      therapist_takes_cards: {
+        Args: { p_therapist_id: string }
+        Returns: boolean
+      }
       therapist_update_client_insight: {
         Args: {
           p_acted_on?: boolean
