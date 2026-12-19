@@ -11,6 +11,7 @@ const riskFlags = [{ id: "rf1", reason: "High distress check-in", resolved: fals
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
+    channel: () => { const c: any = { on: () => c, subscribe: () => c }; return c; }, removeChannel: () => {}, 
     rpc: (fn: string) => {
       if (fn === "get_client_checkins_for_therapist") return Promise.resolve({ data: checkIns, error: null });
       if (fn === "get_client_risk_flags_for_therapist") return Promise.resolve({ data: riskFlags, error: null });

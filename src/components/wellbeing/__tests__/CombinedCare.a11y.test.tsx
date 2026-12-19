@@ -8,7 +8,7 @@ vi.mock('@/hooks/useWellbeingScore', () => ({ useWellbeingScore: () => ({ data: 
 vi.mock('@/lib/invokeFn', () => ({ invokeFn: (...args: unknown[]) => state.send(...args) }));
 vi.mock('@/components/layout/DesktopShell', () => ({ DesktopShell: ({ children }: any) => children }));
 vi.mock('@/components/MobileBottomNav', () => ({ MobileBottomNav: () => null }));
-vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: (table: string) => {
+vi.mock('@/integrations/supabase/client', () => ({ supabase: { channel: () => { const c: any = { on: () => c, subscribe: () => c }; return c; }, removeChannel: () => {}, from: (table: string) => {
  const data = table === 'session_agenda_items' ? [{ id: 'topic1', text: 'My work boundaries', source: 'manual', discussed: false, author_user_id: 'client', created_at: '2026-11-27T12:00:00Z' }] : table === 'client_sharing_agreements' ? [{ id:'agreement1', therapist_email:'lee@example.com', signed_name:'Sam Tife', agreement_version:'2026-11-27.v1', signed_at:'2026-11-27T12:00:00Z', revoked_at:null }] : [];
  const q: any = { select: () => q, eq: () => q, order: () => Promise.resolve({ data, error:null }), insert: () => Promise.resolve({ error:null }), update: () => q, delete: () => q, then: (resolve: any) => resolve({ data, error:null }) }; return q;
  }, rpc: vi.fn().mockResolvedValue({error:null}) } }));

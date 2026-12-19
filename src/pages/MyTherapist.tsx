@@ -9,7 +9,7 @@ import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import therapistPhoto from '@/assets/home-valley.webp';
 import { AddToCalendarMenu } from '@/components/communication/AddToCalendarMenu';
 import { formatDistanceToNow } from 'date-fns';
-import { MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft, CreditCard, RotateCcw } from 'lucide-react';
+import { MessageCircle, BookOpen, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft, CreditCard, RotateCcw } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 
 import { Button } from '@/components/ui/button';
@@ -119,7 +119,7 @@ export default function MyTherapist() {
   // Notifications and emails about exercises open straight on that section.
   const [activeTab, setActiveTab] = useState(() => {
     const wanted = searchParams.get('tab');
-    return wanted === 'exercises' || wanted === 'between' ? 'between' : wanted === 'care' || wanted === 'plan' ? 'care' : 'sessions';
+    return wanted === 'between' ? 'between' : wanted === 'care' || wanted === 'plan' || wanted === 'exercises' ? 'care' : 'sessions';
   });
   const bookRef = useRef<HTMLElement | null>(null);
   const [rescheduleOriginalSession, setRescheduleOriginalSession] = useState<VideoSession | null>(null);
@@ -174,7 +174,7 @@ export default function MyTherapist() {
           table: 'therapist_clients',
           filter: `client_user_id=eq.${user.id}`,
         },
-        () => fetchConnection()
+        () => fetchConnection(true)
       )
       .subscribe();
 
@@ -182,6 +182,33 @@ export default function MyTherapist() {
       supabase.removeChannel(channel);
     };
   }, [user, selectedId]);
+
+  // Live updates: requests, homework and payments for this connection show
+  // as soon as they change, and everything is re-read when the person comes
+  // back to the tab, so nothing needs a refresh.
+  const liveConnectionId = connection?.connectionId;
+  useEffect(() => {
+    if (!user || !liveConnectionId) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const refresh = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { void fetchConnection(true); refetchSessions(); }, 300);
+    };
+    const channel = supabase
+      .channel(`my-therapist-live-${liveConnectionId}-${channelId()}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'session_requests', filter: `therapist_client_id=eq.${liveConnectionId}` }, refresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'therapist_assignments', filter: `client_id=eq.${user.id}` }, refresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'session_charges', filter: `client_id=eq.${user.id}` }, refresh)
+      .subscribe();
+    const onVisible = () => { if (document.visibilityState === 'visible') refresh(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+      supabase.removeChannel(channel);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fetchConnection is a plain function redeclared each render; the subscription only depends on who and which connection
+  }, [user?.id, liveConnectionId]);
 
   // Back from paying for a session request: confirm it reached the therapist.
   const paidRequestId = searchParams.get('requested');
@@ -209,9 +236,9 @@ export default function MyTherapist() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paidRequestId, user?.id]);
 
-  const fetchConnection = async () => {
+  const fetchConnection = async (quiet = false) => {
     if (!user) return;
-    setLoading(true);
+    if (!quiet) setLoading(true);
 
     try {
     // A person can be connected to more than one therapist, so fetch every
@@ -839,15 +866,7 @@ export default function MyTherapist() {
               <div className="flex items-center justify-center py-8">
                 <BrandLoader className="h-6 w-6" />
               </div>
-            ) : sessions.length === 0 ? (
-              <Card className="border-dashed">
-                <CardContent className="p-8 text-center">
-                  <Video className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
-                  <p className="text-muted-foreground">{t('myTherapist.noSessions')}</p>
-                  <p className="text-xs text-muted-foreground mt-1">{t('myTherapist.pickTimeBelow', 'Pick a time below to ask for one.')}</p>
-                </CardContent>
-              </Card>
-            ) : (
+            ) : sessions.length === 0 ? null : (
               <>
                 {upcomingSessions.length > 1 && (
                   <div>
@@ -946,6 +965,12 @@ export default function MyTherapist() {
 
           {/* Between sessions: what the therapist sent and the week so far */}
           <TabsContent value="between" className="mt-6 space-y-8">
+            <SessionAgenda key={connection.connectionId} connectionId={connection.connectionId} otherName={connection.therapistName} />
+            <WeekSnapshotCard connectionId={connection.connectionId} />
+          </TabsContent>
+
+          {/* Care plan: what the therapist shared, then plans, sharing and receipts */}
+          <TabsContent value="care" className="mt-6 space-y-8">
             {(() => {
               const pending = assignments.filter((a) => a.status !== 'completed');
               const done = assignments.filter((a) => a.status === 'completed');
@@ -953,11 +978,11 @@ export default function MyTherapist() {
               return (
                 <>
                   <section aria-labelledby="between-todo">
-                    <h2 id="between-todo" className={label}>{t('myTherapist.toDo', 'To do')}</h2>
+                    <h2 id="between-todo" className={label}>{t('myTherapist.fromNameHeading', { name: connection.therapistName, defaultValue: 'From {{name}}' })}</h2>
                     {pending.length === 0 ? (
                       <div className="rounded-2xl border border-dashed border-border bg-card p-6 text-center">
                         <BookOpen className="mx-auto mb-2 h-6 w-6 text-muted-foreground" aria-hidden="true" />
-                        <p className="text-sm text-muted-foreground">{t('myTherapist.nothingToDo', 'Nothing to do right now.')}</p>
+                        <p className="text-sm text-muted-foreground">{t('myTherapist.nothingFromName', { name: connection.therapistName, defaultValue: 'Nothing from {{name}} right now.' })}</p>
                       </div>
                     ) : (
                       <ul className="space-y-4">
@@ -1008,9 +1033,12 @@ export default function MyTherapist() {
                     )}
                   </section>
 
-                  <SessionAgenda key={connection.connectionId} connectionId={connection.connectionId} otherName={connection.therapistName} />
-
-                  <WeekSnapshotCard connectionId={connection.connectionId} />
+                  <CarePlanTab
+                    connectionId={connection.connectionId}
+                    therapistUserId={connection.therapistUserId}
+                    therapistName={connection.therapistName}
+                    connectedAt={connection.connectedAt}
+                  />
 
                   {done.length > 0 && (
                     <section aria-labelledby="between-done">
@@ -1030,26 +1058,9 @@ export default function MyTherapist() {
               );
             })()}
           </TabsContent>
-
-          {/* Care plan & records: plans, forms, sharing and receipts */}
-          <TabsContent value="care" className="mt-6">
-            <CarePlanTab
-              connectionId={connection.connectionId}
-              therapistUserId={connection.therapistUserId}
-              therapistName={connection.therapistName}
-              connectedAt={connection.connectedAt}
-            />
-          </TabsContent>
         </Tabs>
 
-        {/* Requests and history, then Disconnect: quiet, at the bottom. */}
-        <details id="requests" open={typeof window !== 'undefined' && window.location.hash === '#requests'} className="group w-full rounded-2xl border border-border bg-card text-left">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 text-[15px] font-semibold text-foreground">
-            {t('myTherapist.requestsAndHistory', 'Requests and history')}
-            <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
-          </summary>
-          <div className="border-t border-border px-4 pb-4 pt-2"><ConnectionsPanel /></div>
-        </details>
+        {/* Disconnect: quiet, at the bottom. */}
         <div className="flex justify-center pb-4">
                 <AlertDialog>
                   <AlertDialogTrigger asChild>

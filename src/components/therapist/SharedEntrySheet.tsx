@@ -160,11 +160,12 @@ function CheckInDetail({ d, name }: { d: SharedCheckInDetail; name: string }) {
   const feelings = [...(d.feeling_words ?? []), ...(clean(d.own_word) ? [d.own_word as string] : [])].filter(Boolean);
   const body = (d.body_zones ?? []).filter(Boolean).map((z) => z.replace(/[_-]+/g, ' '));
   const plan = (d.plan ?? []).filter((s) => clean(s?.title));
-  const nothing = !turns.length && !ownWords.length && !feelings.length && !body.length && !plan.length && !clean(d.carrying);
+  const reply = clean(d.reflection);
+  const nothing = !reply && !turns.length && !ownWords.length && !feelings.length && !body.length && !plan.length && !clean(d.carrying);
 
   return (
     <>
-      {turns.length > 0 && (
+      {(turns.length > 0 || reply) && (
         <Section title={t('sharedEntryDetail.conversation', 'The conversation')}>
           <ol className="space-y-3">
             {turns.map((tn, i) => (
@@ -183,6 +184,14 @@ function CheckInDetail({ d, name }: { d: SharedCheckInDetail; name: string }) {
                 )}
               </li>
             ))}
+            {reply && (
+              <li>
+                <div className="max-w-[88%] rounded-[16px] rounded-tl-[6px] bg-sage-pale px-3.5 py-2.5">
+                  <p className="text-[11px] font-semibold text-forest">Thera</p>
+                  <p className="whitespace-pre-line text-[14px] leading-relaxed text-foreground">{reply}</p>
+                </div>
+              </li>
+            )}
           </ol>
         </Section>
       )}

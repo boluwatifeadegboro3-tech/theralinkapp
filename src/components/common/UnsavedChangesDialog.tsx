@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   AlertDialog,
@@ -22,8 +23,13 @@ interface DiscardChangesDialogProps {
 /** "Leave without saving?" prompt, for leaving a task inside the same screen. */
 export function DiscardChangesDialog({ open, onKeepEditing, onDiscard, whatIsLost }: DiscardChangesDialogProps) {
   const { t } = useTranslation('common');
+  // Pressing "Discard and leave" also closes the dialog, which would report
+  // "keep editing" in the same click and cancel the leave. Remember the
+  // choice so the close that follows is ignored.
+  const discarding = useRef(false);
+  useEffect(() => { if (!open) discarding.current = false; }, [open]);
   return (
-    <AlertDialog open={open} onOpenChange={(next) => { if (!next && open) onKeepEditing(); }}>
+    <AlertDialog open={open} onOpenChange={(next) => { if (!next && open && !discarding.current) onKeepEditing(); }}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>{t('unsaved.title', 'Leave without saving?')}</AlertDialogTitle>
@@ -34,9 +40,9 @@ export function DiscardChangesDialog({ open, onKeepEditing, onDiscard, whatIsLos
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel onClick={onKeepEditing}>{t('unsaved.keepEditing', 'Keep editing')}</AlertDialogCancel>
+          <AlertDialogCancel onClick={() => { if (!discarding.current) onKeepEditing(); }}>{t('unsaved.keepEditing', 'Keep editing')}</AlertDialogCancel>
           <AlertDialogAction
-            onClick={onDiscard}
+            onClick={() => { discarding.current = true; onDiscard(); }}
             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
           >
             {t('unsaved.discard', 'Discard and leave')}
