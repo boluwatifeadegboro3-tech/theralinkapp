@@ -395,9 +395,17 @@ export default function Auth() {
         track({ eventName: 'signup_started' });
         const { error, data } = await signUp(email.trim(), password);
         if (error) {
+          const failure = classifySignInFailure(error);
+          const rateLimited = failure === 'rate-limit' || /rate limit/i.test(error.message);
           toast({
-            title: error.message.includes('already registered') ? t('errors.emailInUse') : t('errors.generic'),
-            description: error.message,
+            title: error.message.includes('already registered')
+              ? t('errors.emailInUse')
+              : rateLimited
+                ? t('errors.signUpBusyTitle', { defaultValue: 'Please try again in a minute' })
+                : t('errors.generic'),
+            description: rateLimited
+              ? t('errors.signUpBusy', { defaultValue: 'We are sending a lot of sign-up emails right now. Wait a minute and try again, or continue with Google or Apple.' })
+              : error.message,
             variant: 'destructive',
           });
         } else {

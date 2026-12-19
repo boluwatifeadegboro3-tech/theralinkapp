@@ -9,6 +9,7 @@ import { BrandLoader } from '@/components/BrandLoader';
 import { SESSION_TOPICS_CHANGED, buildSessionTopicText } from '@/lib/sessionTopics';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
 import { UnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
+import { channelId } from '@/lib/realtime';
 
 /** `viewer` sets the wording: clients read it about their therapist, therapists about their client. */
 export function SessionAgenda({ connectionId, viewer = 'client', otherName }: { connectionId: string; viewer?: 'client' | 'therapist'; otherName?: string }) {
@@ -24,6 +25,16 @@ export function SessionAgenda({ connectionId, viewer = 'client', otherName }: { 
     return result.data ?? [];
   } });
   useEffect(() => { const refresh = () => void qc.invalidateQueries({ queryKey: ['session-agenda', connectionId] }); window.addEventListener(SESSION_TOPICS_CHANGED, refresh); return () => window.removeEventListener(SESSION_TOPICS_CHANGED, refresh); }, [connectionId, qc]);
+  // Topics the other person adds or ticks off show straight away.
+  useEffect(() => {
+    if (!connectionId) return;
+    const refresh = () => void qc.invalidateQueries({ queryKey: ['session-agenda', connectionId] });
+    const channel = supabase
+      .channel(`session-agenda-${connectionId}-${channelId()}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'session_agenda_items', filter: `therapist_client_id=eq.${connectionId}` }, refresh)
+      .subscribe();
+    return () => { supabase.removeChannel(channel); };
+  }, [connectionId, qc]);
   const notify = (failed: boolean) => { if (failed) toast({ title: "Couldn't save the agenda", description: 'Please try again.', variant: 'destructive' }); else { void qc.invalidateQueries({ queryKey: key }); window.dispatchEvent(new CustomEvent(SESSION_TOPICS_CHANGED)); } };
   const add = async () => {
     if (!user || busy || !text.trim()) return;

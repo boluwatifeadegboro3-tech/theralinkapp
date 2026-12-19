@@ -11,7 +11,7 @@ describe('TherapistLanding', () => {
     expect(screen.getByRole('heading', { level: 1, name: /Know how their week went, before they sit down/ })).toBeInTheDocument();
     expect(screen.getByText(/where you run your practice and stay connected to clients between sessions/)).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: /What Theralink does for you/ })).toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: 'Create free account' })[0]).toHaveAttribute('href', '/auth?mode=signup');
+    expect(screen.getAllByRole('link', { name: 'Create free account' })[0]).toHaveAttribute('href', '/therapist/onboarding');
     expect(screen.getByRole('button', { name: "I'm a therapist" })).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(screen.getByRole('button', { name: 'For me' }));
     expect(onAudienceChange).toHaveBeenCalledWith('client');

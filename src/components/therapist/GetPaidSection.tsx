@@ -36,7 +36,7 @@ export function GetPaidSection() {
     if (!user) return;
     const parsed = parseSessionFeeInput(input);
     if (parsed === 'invalid') {
-      toast({ title: 'Enter a fee between 1 and 10,000', variant: 'destructive' });
+      toast({ title: 'Enter a fee above 0', variant: 'destructive' });
       return;
     }
     setSaving(true);
@@ -100,7 +100,7 @@ export function GetPaidSection() {
               <Select value={currency} onValueChange={setCurrency}>
                 <SelectTrigger className="h-11 w-24" aria-label="Fee currency"><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  {SESSION_FEE_CURRENCIES.map((c) => <SelectItem key={c} value={c}>{c.toUpperCase()}</SelectItem>)}
+                  {Array.from(new Set<string>([...SESSION_FEE_CURRENCIES, currency])).map((c) => <SelectItem key={c} value={c}>{c.toUpperCase()}</SelectItem>)}
                 </SelectContent>
               </Select>
               <Button onClick={() => void save(amount.trim() || 'x')} disabled={saving} className="h-11 rounded-full">{saving ? 'Saving…' : 'Save fee'}</Button>
@@ -112,7 +112,13 @@ export function GetPaidSection() {
           <CardPaymentsCard variant="row" />
         </div>
       </div>
-      {fee && <p className="px-1 text-[12.5px] text-muted-foreground">With a fee saved, clients can only book once card payments are ready.</p>}
+      {fee && (
+        <p className="px-1 text-[12.5px] text-muted-foreground">
+          {fee.chargeable === false
+            ? 'Clients book for free until card payments are set up. Then they pay this fee by card when they book.'
+            : 'Clients pay this fee by card when they book.'}
+        </p>
+      )}
 
       <Collapsible className="rounded-2xl border border-border/70 bg-card">
         <CollapsibleTrigger className="group flex min-h-14 w-full items-center justify-between gap-3 px-4 text-left text-[15px] font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-2xl">

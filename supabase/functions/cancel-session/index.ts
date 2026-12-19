@@ -150,6 +150,17 @@ Deno.serve(async (req) => {
       }
     }
 
+    // A paid request withdrawn or cancelled before the therapist accepted it is
+    // always refunded in full: no session was ever booked.
+    if (reqRow && reqRow.status === 'pending') {
+      const { data: paidReq } = await admin.from('session_charges')
+        .select('id').eq('session_request_id', reqRow.id).eq('paid_status', 'paid').eq('paid_via', 'card').is('refunded_at', null)
+      for (const c of paidReq ?? []) {
+        try { refunded = (await refundSessionCharge(admin, c.id, isTherapist ? 'Therapist cancelled the request' : 'Request withdrawn before it was accepted')) || refunded }
+        catch (e) { console.error('refund failed', e instanceof Error ? e.message : e) }
+      }
+    }
+
     // Notify whichever party did not initiate the change.
     const [{ data: client }, { data: therapist }] = await Promise.all([
       admin.from('profiles').select('email, nickname').eq('id', tc.client_user_id).single(),

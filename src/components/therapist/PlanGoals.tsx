@@ -81,7 +81,7 @@ export function PlanGoals({ therapistId, clientId, readOnly = false }: { therapi
       </div>
       {failed && <p className="text-sm text-destructive" role="alert">Goals could not be loaded. <button type="button" className="underline" onClick={load}>Try again</button></p>}
       {!readOnly && total === 0 && !failed && (
-        <p className="text-sm text-muted-foreground">No goals yet. Add one in words your client would use, then mark it as you go.</p>
+        <p className="text-sm text-muted-foreground">No goals yet. Add one in their own words, then mark it as you go.</p>
       )}
       <ul className="space-y-3">
         {goals.map((g) => {

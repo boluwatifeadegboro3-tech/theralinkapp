@@ -1,8 +1,8 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { safeHttpUrl } from '@/lib/safeUrl';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ExternalLink, PanelRight, ListChecks, CalendarPlus, MessageCircle, ChevronRight } from 'lucide-react';
+import { ExternalLink, PanelRight, ListChecks, CalendarPlus, MessageCircle, ChevronRight, PhoneOff } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useSmartBack } from '@/hooks/useSmartBack';
@@ -18,6 +18,12 @@ import { ChatDrawer } from '@/components/communication/ChatDrawer';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { downloadSessionIcs, googleCalendarUrl } from '@/lib/calendarInvite';
 import sessionPhoto from '@/assets/topic-grounding.webp';
+import { channelId } from '@/lib/realtime';
+import { useToast } from '@/hooks/use-toast';
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
+  AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 
 function RowInner({ icon, title, detail }: { icon: ReactNode; title: string; detail: string }) {
   return (
@@ -66,6 +72,26 @@ export default function SessionRoom() {
   const [opened, setOpened] = useState(false);
   const [callLink, setCallLink] = useState<CallLink | null>(null);
   const [linkAttempt, setLinkAttempt] = useState(0);
+  const callWindow = useRef<Window | null>(null);
+  const [confirmEnd, setConfirmEnd] = useState(false);
+  const [ending, setEnding] = useState(false);
+  const { toast } = useToast();
+
+  // Live status: when the therapist ends the session, both pages show it has
+  // finished and close the call window they opened.
+  useEffect(() => {
+    if (!sessionId) return;
+    const channel = supabase
+      .channel(`session-room-${sessionId}-${channelId()}`)
+      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'therapist_client_video_sessions', filter: `id=eq.${sessionId}` },
+        (payload) => setSession((prev) => (prev ? { ...prev, ...(payload.new as Partial<SessionRow>) } : prev)))
+      .subscribe();
+    return () => { supabase.removeChannel(channel); };
+  }, [sessionId]);
+  const finished = session?.status === 'completed' || session?.status === 'cancelled';
+  useEffect(() => {
+    if (finished && callWindow.current && !callWindow.current.closed) callWindow.current.close();
+  }, [finished]);
 
   useEffect(() => { const id = setInterval(() => setNow(new Date()), 30_000); return () => clearInterval(id); }, []);
 
@@ -129,8 +155,23 @@ export default function SessionRoom() {
     const w = Math.round(window.screen.availWidth * 0.62);
     const h = window.screen.availHeight;
     const win = window.open(url, 'theralink-call', `popup=yes,width=${w},height=${h},left=0,top=0`);
+    callWindow.current = win;
     if (!win) window.open(url, '_blank', 'noopener');
     setOpened(true);
+  };
+
+  const endSession = async () => {
+    if (!sessionId || ending) return;
+    setEnding(true);
+    const { data, error } = await supabase.functions.invoke('video-room', { body: { video_session_id: sessionId, action: 'end' } });
+    setEnding(false);
+    setConfirmEnd(false);
+    if (error || !data?.ended) {
+      toast({ title: t('sessionRoom.endFailed', 'The session couldn’t be ended just now'), description: t('sessionRoom.tryAgainShort', 'Please try again.'), variant: 'destructive' });
+      return;
+    }
+    if (callWindow.current && !callWindow.current.closed) callWindow.current.close();
+    setSession((prev) => (prev ? { ...prev, status: 'completed' } : prev));
   };
 
   const otherName = isTherapist ? clientName : therapistName;
@@ -185,6 +226,12 @@ export default function SessionRoom() {
                         ? t('sessionRoom.opensWindow', 'Opens in its own window. Keep this page open.')
                         : t('sessionRoom.opensBefore', 'Opens 10 minutes before the start')}
                     </p>
+                    {isTherapist && canJoin && (
+                      <Button variant="outline" className="mt-3 h-11 w-full gap-2 rounded-full border-destructive/40 text-destructive hover:bg-destructive/5 hover:text-destructive" onClick={() => setConfirmEnd(true)}>
+                        <PhoneOff className="h-4 w-4" aria-hidden="true" />
+                        {t('sessionRoom.end', 'End session')}
+                      </Button>
+                    )}
                   </>
                 )}
                 {needsRoom && callLink === null && (
@@ -259,6 +306,26 @@ export default function SessionRoom() {
           </div>
         )}
       </main>
+      <AlertDialog open={confirmEnd} onOpenChange={(o) => { if (!ending) setConfirmEnd(o); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('sessionRoom.endTitle', 'End the session for both of you?')}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t('sessionRoom.endBody', 'The call closes for you and {{name}}, and the session is marked as finished.', { name: otherName })}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={ending}>{t('sessionRoom.keepGoing', 'Keep going')}</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={(e) => { e.preventDefault(); void endSession(); }}
+              disabled={ending}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              {t('sessionRoom.endConfirm', 'End session')}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       {session && (
         <ChatDrawer
           open={chatOpen}

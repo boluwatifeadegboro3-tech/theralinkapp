@@ -27,6 +27,9 @@ const ALWAYS_EMAIL = new Set([
   'connection_declined',
   'session_request_accepted',
   'session_request_declined',
+  // Money: a therapist is always told about a payment, a client about a refund.
+  'payment_received',
+  'payment_refunded',
 ])
 
 const SITE = 'https://theralinkapp.me'

@@ -15,6 +15,8 @@ export interface SharedCheckInDetail {
   carrying: string | null;
   plan: { title?: string; detail?: string }[] | null;
   helped: string | null;
+  /** Theralink's closing reply to the check-in, when there was one. */
+  reflection?: string | null;
 }
 
 export interface SharedToolDetail {

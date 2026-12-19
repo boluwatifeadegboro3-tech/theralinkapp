@@ -9,7 +9,7 @@ import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import therapistPhoto from '@/assets/home-valley.webp';
 import { AddToCalendarMenu } from '@/components/communication/AddToCalendarMenu';
 import { formatDistanceToNow } from 'date-fns';
-import { MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft } from 'lucide-react';
+import { MessageCircle, BookOpen, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft, CreditCard, RotateCcw } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 
 import { Button } from '@/components/ui/button';
@@ -32,10 +32,9 @@ import { SessionSlotPicker } from '@/components/therapist/SessionSlotPicker';
 import { SessionAgenda } from '@/components/session/SessionAgenda';
 import { momentImageForPath } from '@/lib/momentImages';
 import betweenPhoto from '@/assets/topic-grounding.webp';
-import { WeekSnapshotCard } from '@/components/session/WeekSnapshotCard';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { useSavedSessionFee } from '@/hooks/useSavedSessionFee';
-import { formatSessionFee } from '@/lib/sessionFee';
+import { chargeableFee, formatSessionFee } from '@/lib/sessionFee';
 import { assignmentRoute, externalAssignmentUrl, opensExternally } from '@/lib/assignmentRoutes';
 
 import { addDays, startOfWeek } from 'date-fns';
@@ -119,7 +118,7 @@ export default function MyTherapist() {
   // Notifications and emails about exercises open straight on that section.
   const [activeTab, setActiveTab] = useState(() => {
     const wanted = searchParams.get('tab');
-    return wanted === 'exercises' || wanted === 'between' ? 'between' : wanted === 'care' || wanted === 'plan' ? 'care' : 'sessions';
+    return wanted === 'care' || wanted === 'plan' || wanted === 'exercises' ? 'care' : 'sessions';
   });
   const bookRef = useRef<HTMLElement | null>(null);
   const [rescheduleOriginalSession, setRescheduleOriginalSession] = useState<VideoSession | null>(null);
@@ -157,7 +156,9 @@ export default function MyTherapist() {
   const { sessions, loading: sessionsLoading, refetch: refetchSessions } = useVideoSessions({
     therapistClientId: connection?.connectionId,
   });
-  const { fee: sessionFee } = useSavedSessionFee(connection?.therapistUserId);
+  const { fee: savedTherapistFee } = useSavedSessionFee(connection?.therapistUserId);
+  // Only a fee the therapist can take by card is asked for; otherwise requests are free.
+  const sessionFee = chargeableFee(savedTherapistFee);
 
   useEffect(() => {
     if (!user) return;
@@ -174,7 +175,7 @@ export default function MyTherapist() {
           table: 'therapist_clients',
           filter: `client_user_id=eq.${user.id}`,
         },
-        () => fetchConnection()
+        () => fetchConnection(true)
       )
       .subscribe();
 
@@ -183,9 +184,62 @@ export default function MyTherapist() {
     };
   }, [user, selectedId]);
 
-  const fetchConnection = async () => {
+  // Live updates: requests, homework and payments for this connection show
+  // as soon as they change, and everything is re-read when the person comes
+  // back to the tab, so nothing needs a refresh.
+  const liveConnectionId = connection?.connectionId;
+  useEffect(() => {
+    if (!user || !liveConnectionId) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const refresh = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { void fetchConnection(true); refetchSessions(); }, 300);
+    };
+    const channel = supabase
+      .channel(`my-therapist-live-${liveConnectionId}-${channelId()}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'session_requests', filter: `therapist_client_id=eq.${liveConnectionId}` }, refresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'therapist_assignments', filter: `client_id=eq.${user.id}` }, refresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'session_charges', filter: `client_id=eq.${user.id}` }, refresh)
+      .subscribe();
+    const onVisible = () => { if (document.visibilityState === 'visible') refresh(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+      supabase.removeChannel(channel);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fetchConnection is a plain function redeclared each render; the subscription only depends on who and which connection
+  }, [user?.id, liveConnectionId]);
+
+  // Back from paying for a session request: confirm it reached the therapist.
+  const paidRequestId = searchParams.get('requested');
+  useEffect(() => {
+    if (!paidRequestId || !user) return;
+    let live = true;
+    (async () => {
+      for (let i = 0; i < 8 && live; i++) {
+        const { data } = await supabase.functions.invoke('book-paid-session', { body: { action: 'verify', charge_id: paidRequestId } });
+        if (!live) return;
+        if (data?.requested) {
+          toast({ title: t('myTherapist.paidRequestSentTitle', 'Paid. Your request is on its way'), description: t('myTherapist.paidRequestSentShort', "You'll get a notification when it's answered. If it's declined, you're refunded straight away.") });
+          fetchConnection();
+          break;
+        }
+        if (data?.refunded) {
+          toast({ title: t('myTherapist.paidRequestRefundedTitle', 'That time was just taken'), description: t('myTherapist.paidRequestRefundedDesc', "You've been refunded in full. Please pick another time."), variant: 'destructive' });
+          break;
+        }
+        await new Promise((r) => setTimeout(r, 2000));
+      }
+      if (live) navigate('/my-therapist', { replace: true });
+    })();
+    return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paidRequestId, user?.id]);
+
+  const fetchConnection = async (quiet = false) => {
     if (!user) return;
-    setLoading(true);
+    if (!quiet) setLoading(true);
 
     try {
     // A person can be connected to more than one therapist, so fetch every
@@ -328,12 +382,15 @@ export default function MyTherapist() {
   const cancelSessionRequest = async (id: string) => {
     setCancellingRequestId(id);
     try {
-      const { error } = await supabase.functions.invoke('cancel-session', {
+      const { data, error } = await supabase.functions.invoke('cancel-session', {
         body: { session_request_id: id, reason: 'cancel' },
       });
       if (error) throw error;
       setPendingRequests(prev => prev.filter(r => r.id !== id));
-      toast({ title: t('myTherapist.requestCancelled') });
+      toast({
+        title: t('myTherapist.requestCancelled'),
+        ...(data?.refunded ? { description: t('myTherapist.requestRefunded', "You've been refunded in full.") } : {}),
+      });
     } catch {
       toast({ title: t('myTherapist.genericError'), description: t('myTherapist.couldNotCancelRequest'), variant: 'destructive' });
     } finally {
@@ -486,6 +543,40 @@ export default function MyTherapist() {
         if (cancelError) throw cancelError;
       }
 
+      // A saved fee means the client pays first; the request reaches the
+      // therapist once the payment goes through (refunded if declined).
+      if (sessionFee) {
+        const { data: pay, error: payErr } = await supabase.functions.invoke('book-paid-session', {
+          body: {
+            action: 'request',
+            therapist_client_id: connection.connectionId,
+            proposed_time: new Date(selectedSlotTime).toISOString(),
+            note: requestNote.trim() || undefined,
+            rescheduled_from_id: rescheduledFromId,
+            origin: window.location.origin,
+          },
+        });
+        if (payErr || pay?.error) {
+          const msg = String(pay?.error ?? '');
+          throw new Error(msg === 'time_taken' ? 'time_taken' : (msg || 'payment_start_failed'));
+        }
+        if (pay?.url) { window.location.assign(pay.url); return; }
+        if (pay?.already_paid) {
+          // This exact time was paid for earlier; the server has now sent it.
+          if (pay.refunded) {
+            toast({ title: t('myTherapist.paidRequestRefundedTitle', 'That time was just taken'), description: t('myTherapist.paidRequestRefundedDesc', "You've been refunded in full. Please pick another time."), variant: 'destructive' });
+          } else {
+            toast({ title: t('myTherapist.alreadyPaidSentTitle', 'You already paid for this time'), description: t('myTherapist.alreadyPaidSentDesc', "Your request has been sent to {{name}}. If they decline, you're refunded straight away.", { name: connection.therapistName }) });
+          }
+          setRequestDialogOpen(false);
+          setRequestNote('');
+          setSelectedSlotTime(null);
+          fetchConnection();
+          return;
+        }
+        // no_payment (admin account): fall through and send it directly.
+      }
+
       const { data: inserted, error } = await (supabase as any)
         .from('session_requests')
         .insert({
@@ -585,7 +676,7 @@ export default function MyTherapist() {
 
   const upcomingSessions = sessions.filter(s => s.status === 'scheduled' && new Date(s.scheduled_for) > new Date());
   const pastSessions = sessions.filter(s => s.status !== 'scheduled' || new Date(s.scheduled_for) <= new Date());
-  const nextOccurrences = getNextOccurrences();
+  const nextOccurrences = getNextOccurrences().filter(({ slot, date }) => !isSlotTaken(slotStart(date, slot)));
 
   return (
     <div className="min-h-screen bg-background">
@@ -649,6 +740,24 @@ export default function MyTherapist() {
           </div>
         </PhotoHeader>
 
+        {/* Two sections: sessions (and what to talk about), then the care plan. */}
+        <Tabs value={activeTab} onValueChange={setActiveTab}>
+          <TabsList className="grid h-auto w-full grid-cols-2 gap-0.5 rounded-full bg-muted p-1">
+            <TabsTrigger value="sessions" className="gap-1.5 whitespace-nowrap rounded-full py-2 text-[13px] font-semibold data-[state=active]:bg-card data-[state=active]:shadow-sm">
+              {t('myTherapist.sessions')}
+            </TabsTrigger>
+            <TabsTrigger value="care" className="gap-1.5 whitespace-nowrap rounded-full py-2 text-[13px] font-semibold data-[state=active]:bg-card data-[state=active]:shadow-sm">
+              {t('myTherapist.carePlanShort', 'Care plan')}
+              {assignments.filter(a => a.status !== 'completed').length > 0 && (
+                <Badge className="h-5 px-1.5 text-[10px] bg-forest text-forest-foreground">
+                  {assignments.filter(a => a.status !== 'completed').length}
+                </Badge>
+              )}
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Sessions: times to confirm, booked sessions, topics and asking for a time */}
+          <TabsContent value="sessions" className="mt-6 space-y-8">
         {upcomingSessions[0] && (() => {
           const next = upcomingSessions[0];
           const start = new Date(next.scheduled_for);
@@ -677,7 +786,6 @@ export default function MyTherapist() {
                   className="hover:text-white hover:underline"
                   onClick={() => {
                     setRescheduleOriginalSession(next);
-                    setActiveTab('sessions');
                     bookRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   }}
                 >
@@ -706,30 +814,19 @@ export default function MyTherapist() {
           );
         })()}
 
-        {/* Three sections keep sessions, between-session work and records apart */}
-        <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="grid h-auto w-full grid-cols-3 gap-0.5 rounded-full bg-muted p-1">
-            <TabsTrigger value="sessions" className="gap-1.5 whitespace-nowrap rounded-full py-2 text-[13px] font-semibold data-[state=active]:bg-card data-[state=active]:shadow-sm">
-              {t('myTherapist.sessions')}
-            </TabsTrigger>
-            <TabsTrigger value="between" className="gap-1.5 whitespace-nowrap rounded-full py-2 text-[13px] font-semibold data-[state=active]:bg-card data-[state=active]:shadow-sm">
-              {t('myTherapist.betweenShort', 'Between')}
-              {assignments.filter(a => a.status !== 'completed').length > 0 && (
-                <Badge className="h-5 px-1.5 text-[10px] bg-forest text-forest-foreground">
-                  {assignments.filter(a => a.status !== 'completed').length}
-                </Badge>
-              )}
-            </TabsTrigger>
-            <TabsTrigger value="care" className="gap-1.5 whitespace-nowrap rounded-full py-2 text-[13px] font-semibold data-[state=active]:bg-card data-[state=active]:shadow-sm">
-              {t('myTherapist.carePlanShort', 'Care plan')}
-            </TabsTrigger>
-          </TabsList>
-
-          {/* Sessions: times to confirm, booked sessions, topics and asking for a time */}
-          <TabsContent value="sessions" className="mt-6 space-y-8">
+        {!sessionsLoading && !upcomingSessions[0] && (
+          <section aria-labelledby="no-session-title" className="rounded-[22px] border border-border bg-card p-5 text-center">
+            <h2 id="no-session-title" className="font-sans text-[15px] font-semibold text-foreground">{t('myTherapist.noSessionBooked', 'No session booked')}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{t('myTherapist.noSessionBookedHint', 'Ask {{name}} for a time that suits you.', { name: connection.therapistName })}</p>
+            <Button className="mt-4 h-11 rounded-full px-5" onClick={() => bookRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+              {t('myTherapist.requestASession', 'Request a session')}
+            </Button>
+          </section>
+        )}
+            <SessionAgenda key={connection.connectionId} connectionId={connection.connectionId} otherName={connection.therapistName} />
             {sessionFee && (
               <p role="status" className="rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-foreground">
-                {t('myTherapist.feeNotice', 'Sessions with {{name}} cost {{fee}}. You pay by card when you book, and the payment goes straight to {{name}}.', { name: connection.therapistName, fee: formatSessionFee(sessionFee) })}
+                {t('myTherapist.feeNotice', 'Sessions with {{name}} cost {{fee}}. You pay by card when you send a request, and the payment goes straight to {{name}}.', { name: connection.therapistName, fee: formatSessionFee(sessionFee) })}
               </p>
             )}
         {/* Pending session slot proposals from therapist */}
@@ -776,15 +873,7 @@ export default function MyTherapist() {
               <div className="flex items-center justify-center py-8">
                 <BrandLoader className="h-6 w-6" />
               </div>
-            ) : sessions.length === 0 ? (
-              <Card className="border-dashed">
-                <CardContent className="p-8 text-center">
-                  <Video className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
-                  <p className="text-muted-foreground">{t('myTherapist.noSessions')}</p>
-                  <p className="text-xs text-muted-foreground mt-1">{t('myTherapist.pickTimeBelow', 'Pick a time below to ask for one.')}</p>
-                </CardContent>
-              </Card>
-            ) : (
+            ) : sessions.length === 0 ? null : (
               <>
                 {upcomingSessions.length > 1 && (
                   <div>
@@ -814,9 +903,12 @@ export default function MyTherapist() {
                   </div>
                 )}
                 {pastSessions.length > 0 && (
-                  <div>
-                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">{tT('workspace.sessions.past')}</p>
-                    <div className="space-y-2">
+                  <details className="group rounded-2xl border border-border bg-card">
+                    <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 px-4 text-[15px] font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+                      {t('myTherapist.pastSessionsCount', 'Past sessions ({{count}})', { count: pastSessions.length })}
+                      <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+                    </summary>
+                    <div className="space-y-2 px-3 pb-3">
                       {pastSessions.map(session => (
                         <VideoSessionCard
                           key={session.id}
@@ -826,7 +918,7 @@ export default function MyTherapist() {
                         />
                       ))}
                     </div>
-                  </div>
+                  </details>
                 )}
               </>
             )}
@@ -844,7 +936,7 @@ export default function MyTherapist() {
                 </CardContent>
               </Card>
             )}
-            <h2 className="px-1 font-sans text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">{t('myTherapist.bookAnotherTime', 'Book another time')}</h2>
+            <h2 className="px-1 font-sans text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">{t('myTherapist.bookAnotherSession', 'Book another session')}</h2>
             <Card className="rounded-2xl border-border">
               <CardContent className="p-3">
                 {loadingAvailability ? (
@@ -856,21 +948,6 @@ export default function MyTherapist() {
                 ) : (
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                     {nextOccurrences.map(({ slot, date }, idx) => {
-                      const taken = isSlotTaken(slotStart(date, slot));
-                      if (taken) {
-                        return (
-                          <div key={`${slot.id}-${idx}`} className="flex items-center justify-between gap-3 p-3 rounded-lg border border-border bg-muted/40">
-                            <div>
-                              <p className="text-sm font-medium text-muted-foreground line-through">{format(date, 'EEE, MMM d')}</p>
-                              <p className="text-xs text-muted-foreground">{slot.start_time.slice(0,5)}, {slot.end_time.slice(0,5)} · Unavailable</p>
-                            </div>
-                            <Button variant="outline" size="sm" className="shrink-0" onClick={() => setChatOpen(true)}>
-                              <MessageCircle className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
-                              Message therapist
-                            </Button>
-                          </div>
-                        );
-                      }
                       return (
                       <button
                         key={`${slot.id}-${idx}`}
@@ -896,8 +973,8 @@ export default function MyTherapist() {
             </section>
           </TabsContent>
 
-          {/* Between sessions: what the therapist sent and the week so far */}
-          <TabsContent value="between" className="mt-6 space-y-8">
+          {/* Care plan: what the therapist shared, then plans, sharing and receipts */}
+          <TabsContent value="care" className="mt-6 space-y-8">
             {(() => {
               const pending = assignments.filter((a) => a.status !== 'completed');
               const done = assignments.filter((a) => a.status === 'completed');
@@ -905,11 +982,11 @@ export default function MyTherapist() {
               return (
                 <>
                   <section aria-labelledby="between-todo">
-                    <h2 id="between-todo" className={label}>{t('myTherapist.toDo', 'To do')}</h2>
+                    <h2 id="between-todo" className={label}>{t('myTherapist.fromNameHeading', { name: connection.therapistName, defaultValue: 'From {{name}}' })}</h2>
                     {pending.length === 0 ? (
                       <div className="rounded-2xl border border-dashed border-border bg-card p-6 text-center">
                         <BookOpen className="mx-auto mb-2 h-6 w-6 text-muted-foreground" aria-hidden="true" />
-                        <p className="text-sm text-muted-foreground">{t('myTherapist.nothingToDo', 'Nothing to do right now.')}</p>
+                        <p className="text-sm text-muted-foreground">{t('myTherapist.nothingFromName', { name: connection.therapistName, defaultValue: 'Nothing from {{name}} right now.' })}</p>
                       </div>
                     ) : (
                       <ul className="space-y-4">
@@ -960,14 +1037,19 @@ export default function MyTherapist() {
                     )}
                   </section>
 
-                  <SessionAgenda key={connection.connectionId} connectionId={connection.connectionId} otherName={connection.therapistName} />
-
-                  <WeekSnapshotCard connectionId={connection.connectionId} />
-
-                  {done.length > 0 && (
-                    <section aria-labelledby="between-done">
-                      <h2 id="between-done" className={label}>{t('myTherapist.doneHeading', 'Done')}</h2>
-                      <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
+                  <CarePlanTab
+                    connectionId={connection.connectionId}
+                    therapistUserId={connection.therapistUserId}
+                    therapistName={connection.therapistName}
+                    connectedAt={connection.connectedAt}
+                    afterPlan={
+                  done.length > 0 && (
+                    <details className="group rounded-2xl border border-border bg-card">
+                      <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 px-4 text-[15px] font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+                        {t('myTherapist.doneCount', 'Done ({{count}})', { count: done.length })}
+                        <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+                      </summary>
+                      <ul className="divide-y divide-border border-t border-border">
                         {done.map((a) => (
                           <li key={a.id} className="flex items-center gap-3 px-4 py-3">
                             <CheckCircle2 className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
@@ -976,36 +1058,13 @@ export default function MyTherapist() {
                           </li>
                         ))}
                       </ul>
-                    </section>
-                  )}
-                </>
-              );
-            })()}
-          </TabsContent>
-
-          {/* Care plan & records: plans, forms, sharing and receipts */}
-          <TabsContent value="care" className="mt-6">
-            <CarePlanTab
-              connectionId={connection.connectionId}
-              therapistUserId={connection.therapistUserId}
-              therapistName={connection.therapistName}
-              connectedAt={connection.connectedAt}
-            />
-          </TabsContent>
-        </Tabs>
-
-        {/* Requests and history, then Disconnect: quiet, at the bottom. */}
-        <details id="requests" open={typeof window !== 'undefined' && window.location.hash === '#requests'} className="group w-full rounded-2xl border border-border bg-card text-left">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 text-[15px] font-semibold text-foreground">
-            {t('myTherapist.requestsAndHistory', 'Requests and history')}
-            <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
-          </summary>
-          <div className="border-t border-border px-4 pb-4 pt-2"><ConnectionsPanel /></div>
-        </details>
-        <div className="flex justify-center pb-4">
+                    </details>
+                  )
+                    }
+                    moreFooter={
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
-                    <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-destructive">
+                    <Button variant="ghost" size="sm" className="w-full justify-center text-muted-foreground hover:text-destructive">
                       {t('myTherapist.disconnect')}
                     </Button>
                   </AlertDialogTrigger>
@@ -1028,7 +1087,14 @@ export default function MyTherapist() {
                     </AlertDialogFooter>
                   </AlertDialogContent>
                 </AlertDialog>
-        </div>
+                    }
+                  />
+                </>
+              );
+            })()}
+          </TabsContent>
+        </Tabs>
+
         </div>
       </main>
 
@@ -1071,14 +1137,27 @@ export default function MyTherapist() {
             rows={3}
             className="mt-2 resize-none rounded-[18px] bg-card text-[14.5px]"
           />
-          <p className="mt-3 text-center text-[13px] text-muted-foreground">
-            {sessionFee
-              ? t('myTherapist.payAfterAccept', "Once {{name}} accepts, you'll pay {{fee}} to confirm the session.", { name: connection.therapistName, fee: formatSessionFee(sessionFee) })
-              : t('myTherapist.requestPanel.whatNext', "{{name}} will confirm, and you'll get a notification.", { name: connection.therapistName })}
-          </p>
+          {sessionFee ? (
+            <ul className="mt-4 space-y-2.5 rounded-[18px] border border-card-border bg-card px-4 py-3.5 text-[13.5px] text-foreground">
+              <li className="flex items-start gap-2.5">
+                <CreditCard className="mt-0.5 h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
+                {t('myTherapist.payFirst', 'You pay now and {{name}} gets your request.', { name: connection.therapistName })}
+              </li>
+              <li className="flex items-start gap-2.5">
+                <RotateCcw className="mt-0.5 h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
+                {t('myTherapist.refundIfDeclined', "If {{name}} declines, you're refunded straight away. If a booked session is cancelled by {{name}}, or by you at least 24 hours before, you're refunded too.", { name: connection.therapistName })}
+              </li>
+            </ul>
+          ) : (
+            <p className="mt-3 text-center text-[13px] text-muted-foreground">
+              {t('myTherapist.requestPanel.whatNext', "{{name}} will confirm, and you'll get a notification.", { name: connection.therapistName })}
+            </p>
+          )}
           <Button onClick={submitSessionRequest} disabled={submittingRequest} className="mt-3 h-[54px] w-full gap-2 rounded-full bg-forest text-base text-forest-foreground hover:bg-forest/90">
-            {submittingRequest && <BrandLoader className="h-4 w-4 animate-spin" />}
-            {t('myTherapist.requestPanel.send', 'Send request')}
+            {submittingRequest && <BrandLoader className="h-4 w-4" />}
+            {sessionFee
+              ? t('myTherapist.payAndSend', 'Pay {{fee}} and send request', { fee: formatSessionFee(sessionFee) })
+              : t('myTherapist.requestPanel.send', 'Send request')}
           </Button>
           <button type="button" onClick={() => setRequestDialogOpen(false)} className="mt-3 block w-full text-center text-[14.5px] font-semibold text-muted-foreground hover:text-foreground">
             {t('actions.cancel')}
