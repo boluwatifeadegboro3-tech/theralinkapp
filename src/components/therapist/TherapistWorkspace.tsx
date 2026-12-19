@@ -4,7 +4,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { riseIn } from '@/lib/motion';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -22,8 +21,8 @@ import { TreatmentPlanEditor } from './TreatmentPlanEditor';
 import { SessionChargesCard } from './SessionChargesCard';
 import { FlagConcernDialog } from './FlagConcernDialog';
 import { SuggestResourceDialog } from './SuggestResourceDialog';
-import { ScheduleVideoModal, ChatWindow } from '@/components/communication';
-import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
+import { ScheduleVideoModal } from '@/components/communication';
+import { useVideoSessions } from '@/hooks/useVideoSessions';
 import { videoJoinState } from '@/lib/videoJoinWindow';
 import { useNavigate } from 'react-router-dom';
 import type { TherapistView } from './TherapistSidebar';
@@ -54,7 +53,7 @@ interface TherapistWorkspaceProps {
   /** Pre-select this client (e.g. arriving via a "?tab=workspace&client=" deep link) instead of defaulting to the first active client. */
   initialClientId?: string | null;
   /** Open directly on a given tab (e.g. 'prep' when arriving to generate session prep for a specific client). */
-  initialTab?: 'clinical' | 'plan' | 'messages' | 'prep' | 'activity' | null;
+  initialTab?: 'clinical' | 'plan' | 'messages' | 'prep' | 'activity' | 'shared' | 'payments' | null;
   allAssignments: Assignment[];
   prepClientId: string | null;
   sessionPrep: string | null;
@@ -66,12 +65,14 @@ interface TherapistWorkspaceProps {
   onInitialTabConsumed?: () => void;
   /** Opens the shared Assign sheet pre-filled with this client. */
   onAssign?: (clientUserId: string) => void;
+  /** Opens the conversation with this person. */
+  onMessage?: (info: { therapistClientId: string; name: string }) => void;
 }
 
 export function TherapistWorkspace({
   activeClients, onNavigate, initialClientId, initialTab,
   allAssignments, prepClientId, sessionPrep, prepLoading, prepGeneratedAt,
-  onPrepClientSelect, onGenerateSessionPrep, onInitialTabConsumed, onAssign,
+  onPrepClientSelect, onGenerateSessionPrep, onInitialTabConsumed, onAssign, onMessage,
 }: TherapistWorkspaceProps) {
   const { user } = useAuth();
   const { toast } = useToast();
@@ -95,9 +96,10 @@ export function TherapistWorkspace({
   // Private notes used to live on the Plan; the box stays only for clients where some were already written.
   const [hadObservations, setHadObservations] = useState(false);
   const [saving, setSaving] = useState(false);
-  // Four sections. Older links that ask for "activity" land on Before the session.
-  type WorkspaceTab = 'prep' | 'shared' | 'clinical' | 'plan' | 'messages' | 'payments';
-  const toTab = (tab: NonNullable<TherapistWorkspaceProps['initialTab']>): WorkspaceTab => (tab === 'activity' ? 'prep' : tab);
+  // Five sections. Older links that ask for "activity" or "messages" land on Next session
+  // (messages open from the Message button instead).
+  type WorkspaceTab = 'prep' | 'shared' | 'clinical' | 'plan' | 'payments';
+  const toTab = (tab: NonNullable<TherapistWorkspaceProps['initialTab']>): WorkspaceTab => (tab === 'activity' || tab === 'messages' ? 'prep' : tab);
   const [activeTab, setActiveTab] = useState<WorkspaceTab>(initialTab ? toTab(initialTab) : 'prep');
   useEffect(() => {
     if (initialTab) {
@@ -251,29 +253,19 @@ export function TherapistWorkspace({
   const joinableSession = sessions.find((s) => videoJoinState(s.scheduled_for, s.duration_minutes, now, s.status).canJoin) || null;
 
 
+  const personName = selectedClient?.profile.nickname || t('workspace.thisPerson', 'this person');
   const tabs = [
-    { id: 'prep', label: t('workspace.tabs.prepShort', 'Prep'), icon: ClipboardList },
-    { id: 'shared', label: t('workspace.tabs.sharedShort', 'Shared'), icon: Inbox },
+    { id: 'prep', label: t('workspace.tabs.nextSession', 'Next session'), icon: ClipboardList },
+    { id: 'shared', label: selectedClient?.profile.nickname ? t('workspace.tabs.sharedBy', { name: selectedClient.profile.nickname, defaultValue: 'Shared by {{name}}' }) : t('workspace.tabs.sharedShort', 'Shared'), icon: Inbox },
     { id: 'clinical', label: t('workspace.tabs.notesShort', 'Notes'), icon: Notebook },
     { id: 'plan', label: t('workspace.tabs.planShort', 'Plan'), icon: Target },
-    { id: 'messages', label: t('workspace.tabs.chatShort', 'Chat'), icon: MessageCircle },
-    { id: 'payments', label: t('workspace.tabs.paymentsShort', 'Pay'), icon: CreditCard },
+    { id: 'payments', label: t('workspace.tabs.payments', 'Payments'), icon: CreditCard },
   ];
   const nextSession = sessions
     .filter((s) => s.status === 'scheduled' && new Date(s.scheduled_for).getTime() > now.getTime() - 2 * 3600_000)
     .sort((a, b) => a.scheduled_for.localeCompare(b.scheduled_for))[0] ?? null;
-  const lastSession = sessions
-    .filter((s) => s.status === 'completed' || (s.status !== 'cancelled' && new Date(s.scheduled_for).getTime() < now.getTime() - 2 * 3600_000))
-    .sort((a, b) => b.scheduled_for.localeCompare(a.scheduled_for))[0] ?? null;
   const clientAssignments = allAssignments.filter((a) => a.client_id === selectedClientId);
-  const practicesDone = clientAssignments.filter((a) => a.status === 'completed' || !!(a as { completed_at?: string | null }).completed_at).length;
-  const lastCheckInAt = selectedClient?.lastCheckIn?.created_at ?? null;
-  const facts: { label: string; value: string; warm?: boolean }[] = [
-    { label: t('workspace.facts.next', 'Next session'), value: nextSession ? format(new Date(nextSession.scheduled_for), 'EEE HH:mm') : t('workspace.facts.noneShort', 'None') },
-    { label: t('workspace.facts.last', 'Last session'), value: lastSession ? format(new Date(lastSession.scheduled_for), 'd MMM') : t('workspace.facts.noneShort', 'None') },
-    { label: t('workspace.facts.practicesShort', 'Practices'), value: clientAssignments.length ? `${practicesDone} of ${clientAssignments.length}` : '0' },
-    { label: t('workspace.facts.lastCheckIn', 'Last check-in'), value: lastCheckInAt ? format(new Date(lastCheckInAt), 'd MMM') : t('workspace.facts.noneShort', 'None') },
-  ];
+  const nextSessionWhen = nextSession ? format(new Date(nextSession.scheduled_for), "EEEE d MMM, HH:mm") : null;
   const glass = 'relative flex min-h-[60px] flex-col items-center justify-center gap-1.5 rounded-2xl px-2 text-center text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60';
   const sectionHeading = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
   const foldSummary = 'flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden';
@@ -281,7 +273,13 @@ export function TherapistWorkspace({
 
   return (
     <div className="space-y-6 min-w-0">
-      {/* Photo header: the client, private to you, and the three things a therapist does most. */}
+      {/* Where you are: one person's page inside Clients. */}
+      <nav aria-label={t('workspace.breadcrumbAria', 'Breadcrumb')} className="hidden text-[13.5px] text-muted-foreground md:block">
+        <button type="button" onClick={() => onNavigate?.('clients')} className="hover:text-foreground hover:underline">{t('therapistSidebar.items.clients', 'Clients')}</button>
+        <span aria-hidden="true" className="mx-1.5 opacity-60">/</span>
+        <span aria-current="page" className="font-semibold text-foreground">{selectedClient?.profile.nickname || personName}</span>
+      </nav>
+      {/* Photo header: the person, private to you, and the three things a therapist does most. */}
       <section aria-labelledby="workspace-client-name" className="relative isolate -mx-5 overflow-hidden text-white md:mx-0 md:rounded-[28px]">
         <img src={workspacePhoto} alt="" width={1600} height={1000} className="absolute inset-0 -z-10 h-full w-full object-cover" />
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.2)_35%,rgba(10,30,22,.9))]" />
@@ -330,8 +328,13 @@ export function TherapistWorkspace({
               <span className="flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full border-2 border-white/60 bg-sage font-display text-[22px]" aria-hidden="true">{(selectedClient?.profile.nickname || 'Client').charAt(0).toUpperCase()}</span>
               <div className="min-w-0">
                 <h2 id="workspace-client-name" className="truncate font-display text-[30px] leading-[1.08] tracking-tight md:text-[38px]">{selectedClient?.profile.nickname || 'Client'}</h2>
-                {selectedClient?.connected_at && (
-                  <p className="mt-0.5 text-[14px] text-white/90">{t('workspace.clientSinceLine', { month: format(new Date(selectedClient.connected_at), 'MMMM yyyy'), defaultValue: 'Client since {{month}}' })}</p>
+                {selectedClient && (
+                  <p className="mt-0.5 text-[14px] text-white/90">
+                    {selectedClient.connected_at && <>{t('workspace.connectedSinceLine', { month: format(new Date(selectedClient.connected_at), 'MMMM yyyy'), defaultValue: 'Connected since {{month}}' })}{' · '}</>}
+                    {nextSessionWhen
+                      ? t('workspace.nextSessionLine', { when: nextSessionWhen, defaultValue: 'Next session {{when}}' })
+                      : t('workspace.noSessionLine', 'No session booked')}
+                  </p>
                 )}
               </div>
             </div>
@@ -346,9 +349,9 @@ export function TherapistWorkspace({
                 </button>
               )}
               <button type="button" onClick={() => selectedClientId && onAssign?.(selectedClientId)} disabled={!selectedClientId || !onAssign} className={`${glass} border border-white/40 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25`}>
-                <ClipboardPlus className="h-[18px] w-[18px]" aria-hidden="true" />{t('workspace.assign', 'Assign')}
+                <ClipboardPlus className="h-[18px] w-[18px]" aria-hidden="true" />{t('workspace.share', 'Share')}
               </button>
-              <button type="button" onClick={() => setActiveTab('messages')} className={`${glass} border border-white/40 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25`}>
+              <button type="button" onClick={() => selectedTCId && onMessage?.({ therapistClientId: selectedTCId, name: selectedClient?.profile.nickname || personName })} disabled={!selectedTCId || !onMessage} className={`${glass} border border-white/40 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25`}>
                 <MessageCircle className="h-[18px] w-[18px]" aria-hidden="true" />{t('workspace.message', 'Message')}
               </button>
             </div>
@@ -361,16 +364,6 @@ export function TherapistWorkspace({
         </div>
       </section>
 
-      {/* Four facts at a glance in one slim row. */}
-      <dl className="grid grid-cols-4 rounded-[18px] border border-card-border bg-card px-1 py-3">
-        {facts.map((f, i) => (
-          <div key={f.label} className={`min-w-0 px-1.5 text-center ${i > 0 ? 'border-l border-border' : ''}`}>
-            <dd className={`truncate text-[14px] font-semibold ${f.warm ? 'text-secondary' : 'text-foreground'}`}>{f.value}</dd>
-            <dt className="mt-0.5 text-[11px] leading-tight text-muted-foreground">{f.label}</dt>
-          </div>
-        ))}
-      </dl>
-
       {selectedClientId && (
         <SuggestResourceDialog
           open={suggestOpen}
@@ -380,7 +373,7 @@ export function TherapistWorkspace({
         />
       )}
 
-      <div role="tablist" aria-label={t('workspace.sectionsAria', 'Workspace sections')} className="grid grid-cols-6 gap-1 rounded-full bg-muted p-1">
+      <div role="tablist" aria-label={t('workspace.sectionsAria', 'Workspace sections')} className="flex gap-1 overflow-x-auto rounded-full bg-muted p-1 [scrollbar-width:none] md:grid md:grid-cols-5 [&::-webkit-scrollbar]:hidden">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -388,7 +381,7 @@ export function TherapistWorkspace({
             role="tab"
             aria-selected={activeTab === tab.id}
             onClick={() => setActiveTab(tab.id as typeof activeTab)}
-            className={`flex h-10 min-w-0 items-center justify-center gap-1.5 rounded-full px-1 text-[13.5px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            className={`flex h-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[13.5px] md:min-w-0 md:px-1 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               activeTab === tab.id ? 'bg-card text-forest shadow-sm' : 'text-muted-foreground hover:bg-card/60 hover:text-foreground'
             }`}
           >
@@ -410,22 +403,33 @@ export function TherapistWorkspace({
           transition={reduceMotion ? { duration: 0 } : riseIn.transition}
           className={activeTab === 'prep' || activeTab === 'shared' || activeTab === 'clinical' ? 'space-y-10 pt-2' : 'space-y-10 pt-2 [&_.rounded-2xl]:rounded-none [&_.rounded-2xl]:border-x-0 [&_.rounded-2xl]:border-t-0 [&_.rounded-2xl]:bg-transparent [&_.rounded-2xl]:px-0'}
         >
-      {/* Topics to talk about: both of you can add them */}
-      {activeTab === 'prep' && selectedTCId && (
-        <SessionAgenda key={`agenda-${selectedTCId}`} connectionId={selectedTCId} viewer="therapist" otherName={selectedClient?.profile.nickname || undefined} />
-      )}
-
-      {/* Session Prep */}
+      {/* Next session: the brief and topics on one side, what you shared on the other. */}
       {activeTab === 'prep' && selectedClientId && (
-        <SessionPrepTab
-          activeClients={selectedClient ? [selectedClient] : []}
-          selectedClientId={selectedClientId}
-          onClientSelect={onPrepClientSelect}
-          onGenerate={() => onGenerateSessionPrep(selectedClientId)}
-          sessionPrep={prepClientId === selectedClientId ? sessionPrep : null}
-          isLoading={prepClientId === selectedClientId ? prepLoading : false}
-          generatedAt={prepClientId === selectedClientId ? prepGeneratedAt : null}
-        />
+        <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-8">
+          <div className="min-w-0 space-y-10">
+            <SessionPrepTab
+              activeClients={selectedClient ? [selectedClient] : []}
+              selectedClientId={selectedClientId}
+              onClientSelect={onPrepClientSelect}
+              onGenerate={() => onGenerateSessionPrep(selectedClientId)}
+              sessionPrep={prepClientId === selectedClientId ? sessionPrep : null}
+              isLoading={prepClientId === selectedClientId ? prepLoading : false}
+              generatedAt={prepClientId === selectedClientId ? prepGeneratedAt : null}
+            />
+            {selectedTCId && (
+              <SessionAgenda key={`agenda-${selectedTCId}`} connectionId={selectedTCId} viewer="therapist" otherName={selectedClient?.profile.nickname || undefined} />
+            )}
+          </div>
+          <section className="min-w-0 space-y-2.5" aria-labelledby="practices-sent-title">
+            <div className="flex items-baseline justify-between gap-3 px-1">
+              <h2 id="practices-sent-title" className="font-display text-[23px] leading-tight text-foreground">{t('workspace.sections.youShared', 'You shared')}</h2>
+              {onAssign && (
+                <button type="button" onClick={() => onAssign(selectedClientId)} className="text-[13.5px] font-semibold text-forest hover:underline">+ {t('workspace.shareSomething', 'Share something')}</button>
+              )}
+            </div>
+            <BetweenSessionActivity assignments={clientAssignments} compact />
+          </section>
+        </div>
       )}
 
       {/* What the client chose to share */}
@@ -440,11 +444,6 @@ export function TherapistWorkspace({
       {/* Session Notes */}
       {activeTab === 'clinical' && selectedClientId && user && (
         <div className="space-y-10">
-          <WorkspaceClinicalContext
-            key={`context-${selectedClientId}`}
-            clientUserId={selectedClientId}
-            clientName={selectedClient?.profile.nickname || undefined}
-          />
           <SessionNotesEditor
             key={selectedClientId}
             therapistId={user.id}
@@ -463,19 +462,6 @@ export function TherapistWorkspace({
             refreshTrigger={notesRefreshTrigger}
           />
         </div>
-      )}
-
-      {/* Between-session activity sits with the brief: both are read before a session */}
-      {activeTab === 'prep' && selectedClientId && (
-        <section className="space-y-2.5" aria-labelledby="practices-sent-title">
-          <div className="flex items-baseline justify-between gap-3 px-1">
-            <h2 id="practices-sent-title" className="font-display text-[23px] leading-tight text-foreground">{t('workspace.sections.practicesLead', 'Practices')} <span className="italic font-light text-sage">{t('workspace.sections.practicesTail', 'you sent')}</span></h2>
-            {onAssign && (
-              <button type="button" onClick={() => onAssign(selectedClientId)} className="text-[13.5px] font-semibold text-forest hover:underline">+ {t('workspace.assign', 'Assign')}</button>
-            )}
-          </div>
-          <BetweenSessionActivity assignments={clientAssignments} compact />
-        </section>
       )}
 
       {/* Treatment Goals */}
@@ -538,50 +524,27 @@ export function TherapistWorkspace({
         </details>
       )}
 
-      {/* Payments for this client */}
+      {/* About this person: safety flags and the intake form they filled in when you connected. */}
+      {activeTab === 'plan' && selectedClientId && (
+        <WorkspaceClinicalContext
+          key={`context-${selectedClientId}`}
+          clientUserId={selectedClientId}
+          clientName={selectedClient?.profile.nickname || undefined}
+        />
+      )}
+      {activeTab === 'plan' && selectedTCId && (
+        <PerClientMessagingToggle therapistClientId={selectedTCId} />
+      )}
+
+      {/* Payments for this person */}
       {activeTab === 'payments' && user && selectedClientId && (
         <section className="space-y-3">
-          <h4 className={sectionHeading}>{t('workspace.sections.sessionPayments', 'Session payments')}</h4>
+          <h4 className={sectionHeading}>{t('workspace.sections.paymentsFrom', { name: personName, defaultValue: 'Payments from {{name}}' })}</h4>
           <SessionChargesCard key={selectedClientId} therapistId={user.id} clientId={selectedClientId} />
         </section>
       )}
 
 
-      {/* Messages */}
-      {activeTab === 'messages' && (
-        selectedTCId && selectedClient ? (
-          <div className="space-y-4">
-          <PerClientMessagingToggle therapistClientId={selectedTCId} />
-          <Card className="overflow-hidden">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm flex items-center gap-2">
-                <MessageCircle className="h-4 w-4 text-primary" />
-                {t('clientDetail.chatWith', { name: selectedClient.profile.nickname || t('clientDetail.clientFallback') })}
-              </CardTitle>
-
-            </CardHeader>
-            <CardContent className="p-0">
-              <div className="h-[480px]">
-                <ChatWindow
-                  therapistClientId={selectedTCId}
-                  otherPartyName={selectedClient.profile.nickname || 'Client'}
-                  viewerRole="therapist"
-                />
-              </div>
-            </CardContent>
-          </Card>
-          </div>
-        ) : (
-          <Card className="border-dashed">
-            <CardContent className="p-8 text-center">
-              <MessageCircle className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
-              <p className="text-sm text-muted-foreground">
-                Messaging is available for connected Theralink clients.
-              </p>
-            </CardContent>
-          </Card>
-        )
-      )}
         </motion.div>
       </AnimatePresence>
 

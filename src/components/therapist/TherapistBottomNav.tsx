@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom';
 import { Button } from '@/components/ui/button';
-import { CalendarDays, Home, Users, Inbox, MoreHorizontal, Bell, CheckSquare, UserCircle, CreditCard, Settings, MessageCircle, LogOut, BookMarked, PanelsTopLeft, LineChart } from 'lucide-react';
+import { CalendarDays, Home, Users, Inbox, MoreHorizontal, Bell, CheckSquare, UserCircle, CreditCard, Settings, MessageCircle, LogOut, BookMarked, LineChart } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -21,7 +21,7 @@ interface NavItem {
 // Primary tabs kept visible in the bottom bar (must stay ≤ 5 including More).
 const PRIMARY_ITEMS: NavItem[] = [
   { key: 'dashboard', labelKey: 'therapistBottomNav.items.home', icon: Home },
-  { key: 'workspace', labelKey: 'therapistSidebar.items.workspace', icon: PanelsTopLeft },
+  { key: 'clients', labelKey: 'therapistBottomNav.items.clients', icon: Users },
   { key: 'messages', labelKey: 'therapistBottomNav.items.messages', icon: MessageCircle },
   { key: 'requests', labelKey: 'therapistBottomNav.items.requests', icon: Inbox },
 ];
@@ -29,7 +29,6 @@ const PRIMARY_ITEMS: NavItem[] = [
 // Everything else the sidebar exposes on desktop, in a "More" sheet grouped
 // the same way as the desktop sidebar.
 const MORE_MAIN_ITEMS: NavItem[] = [
-  { key: 'clients', labelKey: 'therapistBottomNav.items.clients', icon: Users },
   { key: 'sessions', labelKey: 'therapistBottomNav.items.sessions', icon: CalendarDays },
   { key: 'notifications', labelKey: 'therapistBottomNav.items.alerts', icon: Bell },
   { key: 'tasks', labelKey: 'therapistBottomNav.items.tasks', icon: CheckSquare },
@@ -87,7 +86,7 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
 
   const renderTab = (item: NavItem) => {
     const Icon = item.icon;
-    const isActive = activeView === item.key;
+    const isActive = activeView === item.key || (item.key === 'clients' && activeView === 'workspace');
     const badge =
       item.key === 'requests' ? requestCount : item.key === 'notifications' ? unreadCount : 0;
     const label = t(item.labelKey);
@@ -185,7 +184,7 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 rounded-xl border border-border bg-card p-1.5">
                     {group.items.map((item) => {
                       const Icon = item.icon;
-                      const isActive = activeView === item.key;
+                      const isActive = activeView === item.key || (item.key === 'clients' && activeView === 'workspace');
                       const badge = moreItemBadge(item.key);
                       const label = t(item.labelKey);
                       return (

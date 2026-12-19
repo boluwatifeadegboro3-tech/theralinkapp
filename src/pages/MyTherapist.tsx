@@ -32,7 +32,6 @@ import { SessionSlotPicker } from '@/components/therapist/SessionSlotPicker';
 import { SessionAgenda } from '@/components/session/SessionAgenda';
 import { momentImageForPath } from '@/lib/momentImages';
 import betweenPhoto from '@/assets/topic-grounding.webp';
-import { WeekSnapshotCard } from '@/components/session/WeekSnapshotCard';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { useSavedSessionFee } from '@/hooks/useSavedSessionFee';
 import { chargeableFee, formatSessionFee } from '@/lib/sessionFee';
@@ -119,7 +118,7 @@ export default function MyTherapist() {
   // Notifications and emails about exercises open straight on that section.
   const [activeTab, setActiveTab] = useState(() => {
     const wanted = searchParams.get('tab');
-    return wanted === 'between' ? 'between' : wanted === 'care' || wanted === 'plan' || wanted === 'exercises' ? 'care' : 'sessions';
+    return wanted === 'care' || wanted === 'plan' || wanted === 'exercises' ? 'care' : 'sessions';
   });
   const bookRef = useRef<HTMLElement | null>(null);
   const [rescheduleOriginalSession, setRescheduleOriginalSession] = useState<VideoSession | null>(null);
@@ -741,6 +740,24 @@ export default function MyTherapist() {
           </div>
         </PhotoHeader>
 
+        {/* Two sections: sessions (and what to talk about), then the care plan. */}
+        <Tabs value={activeTab} onValueChange={setActiveTab}>
+          <TabsList className="grid h-auto w-full grid-cols-2 gap-0.5 rounded-full bg-muted p-1">
+            <TabsTrigger value="sessions" className="gap-1.5 whitespace-nowrap rounded-full py-2 text-[13px] font-semibold data-[state=active]:bg-card data-[state=active]:shadow-sm">
+              {t('myTherapist.sessions')}
+            </TabsTrigger>
+            <TabsTrigger value="care" className="gap-1.5 whitespace-nowrap rounded-full py-2 text-[13px] font-semibold data-[state=active]:bg-card data-[state=active]:shadow-sm">
+              {t('myTherapist.carePlanShort', 'Care plan')}
+              {assignments.filter(a => a.status !== 'completed').length > 0 && (
+                <Badge className="h-5 px-1.5 text-[10px] bg-forest text-forest-foreground">
+                  {assignments.filter(a => a.status !== 'completed').length}
+                </Badge>
+              )}
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Sessions: times to confirm, booked sessions, topics and asking for a time */}
+          <TabsContent value="sessions" className="mt-6 space-y-8">
         {upcomingSessions[0] && (() => {
           const next = upcomingSessions[0];
           const start = new Date(next.scheduled_for);
@@ -769,7 +786,6 @@ export default function MyTherapist() {
                   className="hover:text-white hover:underline"
                   onClick={() => {
                     setRescheduleOriginalSession(next);
-                    setActiveTab('sessions');
                     bookRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   }}
                 >
@@ -798,27 +814,16 @@ export default function MyTherapist() {
           );
         })()}
 
-        {/* Three sections keep sessions, between-session work and records apart */}
-        <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="grid h-auto w-full grid-cols-3 gap-0.5 rounded-full bg-muted p-1">
-            <TabsTrigger value="sessions" className="gap-1.5 whitespace-nowrap rounded-full py-2 text-[13px] font-semibold data-[state=active]:bg-card data-[state=active]:shadow-sm">
-              {t('myTherapist.sessions')}
-            </TabsTrigger>
-            <TabsTrigger value="between" className="gap-1.5 whitespace-nowrap rounded-full py-2 text-[13px] font-semibold data-[state=active]:bg-card data-[state=active]:shadow-sm">
-              {t('myTherapist.betweenShort', 'Between')}
-              {assignments.filter(a => a.status !== 'completed').length > 0 && (
-                <Badge className="h-5 px-1.5 text-[10px] bg-forest text-forest-foreground">
-                  {assignments.filter(a => a.status !== 'completed').length}
-                </Badge>
-              )}
-            </TabsTrigger>
-            <TabsTrigger value="care" className="gap-1.5 whitespace-nowrap rounded-full py-2 text-[13px] font-semibold data-[state=active]:bg-card data-[state=active]:shadow-sm">
-              {t('myTherapist.carePlanShort', 'Care plan')}
-            </TabsTrigger>
-          </TabsList>
-
-          {/* Sessions: times to confirm, booked sessions, topics and asking for a time */}
-          <TabsContent value="sessions" className="mt-6 space-y-8">
+        {!sessionsLoading && !upcomingSessions[0] && (
+          <section aria-labelledby="no-session-title" className="rounded-[22px] border border-border bg-card p-5 text-center">
+            <h2 id="no-session-title" className="font-sans text-[15px] font-semibold text-foreground">{t('myTherapist.noSessionBooked', 'No session booked')}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{t('myTherapist.noSessionBookedHint', 'Ask {{name}} for a time that suits you.', { name: connection.therapistName })}</p>
+            <Button className="mt-4 h-11 rounded-full px-5" onClick={() => bookRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+              {t('myTherapist.requestASession', 'Request a session')}
+            </Button>
+          </section>
+        )}
+            <SessionAgenda key={connection.connectionId} connectionId={connection.connectionId} otherName={connection.therapistName} />
             {sessionFee && (
               <p role="status" className="rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-foreground">
                 {t('myTherapist.feeNotice', 'Sessions with {{name}} cost {{fee}}. You pay by card when you send a request, and the payment goes straight to {{name}}.', { name: connection.therapistName, fee: formatSessionFee(sessionFee) })}
@@ -898,9 +903,12 @@ export default function MyTherapist() {
                   </div>
                 )}
                 {pastSessions.length > 0 && (
-                  <div>
-                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">{tT('workspace.sessions.past')}</p>
-                    <div className="space-y-2">
+                  <details className="group rounded-2xl border border-border bg-card">
+                    <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 px-4 text-[15px] font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+                      {t('myTherapist.pastSessionsCount', 'Past sessions ({{count}})', { count: pastSessions.length })}
+                      <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+                    </summary>
+                    <div className="space-y-2 px-3 pb-3">
                       {pastSessions.map(session => (
                         <VideoSessionCard
                           key={session.id}
@@ -910,7 +918,7 @@ export default function MyTherapist() {
                         />
                       ))}
                     </div>
-                  </div>
+                  </details>
                 )}
               </>
             )}
@@ -928,7 +936,7 @@ export default function MyTherapist() {
                 </CardContent>
               </Card>
             )}
-            <h2 className="px-1 font-sans text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">{t('myTherapist.bookAnotherTime', 'Book another time')}</h2>
+            <h2 className="px-1 font-sans text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">{t('myTherapist.bookAnotherSession', 'Book another session')}</h2>
             <Card className="rounded-2xl border-border">
               <CardContent className="p-3">
                 {loadingAvailability ? (
@@ -963,12 +971,6 @@ export default function MyTherapist() {
               </CardContent>
             </Card>
             </section>
-          </TabsContent>
-
-          {/* Between sessions: what the therapist sent and the week so far */}
-          <TabsContent value="between" className="mt-6 space-y-8">
-            <SessionAgenda key={connection.connectionId} connectionId={connection.connectionId} otherName={connection.therapistName} />
-            <WeekSnapshotCard connectionId={connection.connectionId} />
           </TabsContent>
 
           {/* Care plan: what the therapist shared, then plans, sharing and receipts */}
@@ -1040,12 +1042,14 @@ export default function MyTherapist() {
                     therapistUserId={connection.therapistUserId}
                     therapistName={connection.therapistName}
                     connectedAt={connection.connectedAt}
-                  />
-
-                  {done.length > 0 && (
-                    <section aria-labelledby="between-done">
-                      <h2 id="between-done" className={label}>{t('myTherapist.doneHeading', 'Done')}</h2>
-                      <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
+                    afterPlan={
+                  done.length > 0 && (
+                    <details className="group rounded-2xl border border-border bg-card">
+                      <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 px-4 text-[15px] font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+                        {t('myTherapist.doneCount', 'Done ({{count}})', { count: done.length })}
+                        <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+                      </summary>
+                      <ul className="divide-y divide-border border-t border-border">
                         {done.map((a) => (
                           <li key={a.id} className="flex items-center gap-3 px-4 py-3">
                             <CheckCircle2 className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
@@ -1054,19 +1058,13 @@ export default function MyTherapist() {
                           </li>
                         ))}
                       </ul>
-                    </section>
-                  )}
-                </>
-              );
-            })()}
-          </TabsContent>
-        </Tabs>
-
-        {/* Disconnect: quiet, at the bottom. */}
-        <div className="flex justify-center pb-4">
+                    </details>
+                  )
+                    }
+                    moreFooter={
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
-                    <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-destructive">
+                    <Button variant="ghost" size="sm" className="w-full justify-center text-muted-foreground hover:text-destructive">
                       {t('myTherapist.disconnect')}
                     </Button>
                   </AlertDialogTrigger>
@@ -1089,7 +1087,14 @@ export default function MyTherapist() {
                     </AlertDialogFooter>
                   </AlertDialogContent>
                 </AlertDialog>
-        </div>
+                    }
+                  />
+                </>
+              );
+            })()}
+          </TabsContent>
+        </Tabs>
+
         </div>
       </main>
 

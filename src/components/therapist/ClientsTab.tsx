@@ -42,6 +42,8 @@ interface ClientsTabProps {
   onRefresh?: () => void;
   // Session prep now lives in the Workspace view, not inline here.
   onOpenPrepInWorkspace: (clientId: string) => void;
+  /** Opens the person's client page. */
+  onOpenClient?: (clientUserId: string) => void;
   // One-shot: a mood/engagement filter to land on (e.g. from CaseloadHealth's
   // disengaged segment on Insights), applied once and then consumed —
   // mirrors the workspaceInitialTab/onInitialTabConsumed pattern used for
@@ -68,6 +70,7 @@ export function ClientsTab({
   onUpgrade,
 
   onOpenPrepInWorkspace,
+  onOpenClient,
   initialMoodFilter,
   initialClientId,
   onInitialClientConsumed,
@@ -97,10 +100,11 @@ export function ClientsTab({
     if (!initialClientId) return;
     const selected = activeClients.find(client => client.client_user_id === initialClientId || client.id === initialClientId);
     if (!selected) return;
+    if (onOpenClient) { onOpenClient(selected.client_user_id); onInitialClientConsumed?.(); return; }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- opens a client once from a one-shot deep link, then tells the parent it was consumed
     setDetailClient(selected);
     onInitialClientConsumed?.();
-  }, [initialClientId, activeClients, onInitialClientConsumed]);
+  }, [initialClientId, activeClients, onInitialClientConsumed, onOpenClient]);
 
   useEffect(() => {
     if (initialMoodFilter) {
@@ -116,6 +120,8 @@ export function ClientsTab({
   };
 
   const handleViewDetail = (client: Client) => {
+    // One page per person: their client page, not a second panel here.
+    if (onOpenClient) { onOpenClient(client.client_user_id); return; }
     setDetailClient(client);
   };
 
