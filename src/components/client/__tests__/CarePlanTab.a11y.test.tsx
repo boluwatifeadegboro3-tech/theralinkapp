@@ -25,12 +25,12 @@ vi.mock('@/integrations/supabase/client', () => ({
 import { CarePlanTab } from '../CarePlanTab';
 
 describe('CarePlanTab accessibility', () => {
-  it('has no axe violations with the intake hero and plan rows showing', async () => {
+  it('has no axe violations with the plan rows showing, and never asks for the intake form again', async () => {
     const { container } = render(
       <CarePlanTab connectionId="conn-1" therapistUserId="t-1" therapistName="Dr Mensah" connectedAt="2026-10-01T10:00:00Z" />,
     );
-    expect(await screen.findByRole('heading', { name: 'Your intake form' })).toBeInTheDocument();
     expect(await screen.findByText('2 receipts')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Your intake form' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Treatment plan/ })).toBeEnabled();
     expect(screen.getByRole('button', { name: /Coping plan/ })).toBeDisabled();
     expect(await axe(container)).toHaveNoViolations();

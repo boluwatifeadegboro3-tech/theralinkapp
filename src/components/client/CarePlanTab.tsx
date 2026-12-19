@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronRight, ClipboardList, FileText, Lock, Receipt, ShieldCheck, Star, Check } from 'lucide-react';
+import { ChevronDown, ChevronRight, FileText, Lock, Receipt, ShieldCheck, Star, Check } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { format } from '@/lib/dateFormat';
@@ -20,6 +20,10 @@ interface CarePlanTabProps {
   therapistUserId: string;
   therapistName: string;
   connectedAt: string | null;
+  /** Shown between the plan and the More fold (e.g. finished work). */
+  afterPlan?: ReactNode;
+  /** Shown at the end of the More fold (e.g. Disconnect). */
+  moreFooter?: ReactNode;
 }
 
 function Row({ icon, title, detail, onClick, disabled }: { icon: ReactNode; title: string; detail: string; onClick?: () => void; disabled?: boolean }) {
@@ -51,8 +55,8 @@ function Group({ id, label, children }: { id: string; label: string; children: R
   );
 }
 
-/** Care plan tab: intake first (until filled), then plan, privacy and payments as tappable rows. */
-export function CarePlanTab({ connectionId, therapistUserId, therapistName, connectedAt }: CarePlanTabProps) {
+/** Care plan tab: plan, privacy and payments as tappable rows. The intake form is filled in once, when asking to connect. */
+export function CarePlanTab({ connectionId, therapistUserId, therapistName, connectedAt, afterPlan, moreFooter }: CarePlanTabProps) {
   const { t } = useTranslation('common');
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -67,7 +71,7 @@ export function CarePlanTab({ connectionId, therapistUserId, therapistName, conn
     let active = true;
     (async () => {
       const [intake, treatment, coping, charges] = await Promise.all([
-        (supabase as any).from('client_intake_forms').select('submitted_at').eq('therapist_client_id', connectionId).maybeSingle(),
+        (supabase as any).from('client_intake_forms').select('submitted_at').eq('client_user_id', user.id).eq('therapist_user_id', therapistUserId).order('submitted_at', { ascending: false }).limit(1).maybeSingle(),
         supabase.from('therapist_treatment_plans').select('updated_at').eq('therapist_user_id', therapistUserId).eq('client_user_id', user.id).eq('shared_with_client', true).maybeSingle(),
         supabase.from('therapist_coping_plans').select('*').eq('client_user_id', user.id).eq('therapist_user_id', therapistUserId).maybeSingle(),
         (supabase as any).from('session_charges').select('id', { count: 'exact', head: true }).eq('client_id', user.id).eq('therapist_id', therapistUserId).or('slot_proposal_id.is.null,paid_status.neq.unpaid'),
@@ -95,21 +99,6 @@ export function CarePlanTab({ connectionId, therapistUserId, therapistName, conn
 
   return (
     <div className="space-y-6">
-      {intakeAt === null && (
-        <section aria-labelledby="care-intake" className="rounded-3xl bg-[hsl(158_35%_18%)] p-5 text-white shadow-sm">
-          <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-white/70">{t('myTherapist.care.intakeKicker', 'Not filled in yet')}</p>
-          <h2 id="care-intake" className="mt-1 text-xl font-semibold text-white">{t('myTherapist.care.intakeTitle', 'Your intake form')}</h2>
-          <p className="mt-1 text-sm text-white/80">{t('myTherapist.care.intakeBody', 'Helps {{name}} get to know you. About 5 minutes.', { name: therapistName })}</p>
-          <button
-            type="button"
-            onClick={() => navigate(`/intake/${connectionId}`)}
-            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-[hsl(158_35%_18%)]"
-          >
-            <ClipboardList className="h-4 w-4" aria-hidden="true" /> {t('myTherapist.care.intakeStart', 'Start')}
-          </button>
-        </section>
-      )}
-
       <Group id="care-plan" label={t('myTherapist.care.planGroup', 'Your plan')}>
         <Row icon={<FileText className="h-4 w-4" />} title={titles.treatment} detail={treatmentAt ? updated(treatmentAt) : notShared} disabled={!treatmentAt} onClick={() => setPanel('treatment')} />
         <Row icon={<ShieldCheck className="h-4 w-4" />} title={titles.coping} detail={copingAt ? updated(copingAt) : notShared} disabled={!copingAt} onClick={() => setPanel('coping')} />
@@ -118,14 +107,26 @@ export function CarePlanTab({ connectionId, therapistUserId, therapistName, conn
         )}
       </Group>
 
-      <Group id="care-privacy" label={t('myTherapist.care.privacyGroup', 'Privacy')}>
-        <Row icon={<Lock className="h-4 w-4" />} title={titles.privacy} detail={sinceDate ? t('myTherapist.care.privacyDetail', 'Entries from {{date}} onwards', { date: sinceDate }) : t('myTherapist.care.privacyDetailNew', 'Entries from when you connected')} onClick={() => setPanel('privacy')} />
-      </Group>
+      {afterPlan}
 
-      <Group id="care-pay" label={t('myTherapist.care.payGroup', 'Payments and feedback')}>
-        <Row icon={<Receipt className="h-4 w-4" />} title={titles.receipts} detail={receipts ? t('myTherapist.care.receiptCount', '{{count}} receipts', { count: receipts }) : t('myTherapist.care.noReceipts', 'None yet')} disabled={!receipts} onClick={() => setPanel('receipts')} />
-        <Row icon={<Star className="h-4 w-4" />} title={titles.rate} detail={t('myTherapist.care.rateDetail', 'Your name is never shown')} onClick={() => setPanel('rate')} />
-      </Group>
+      {/* Rarely needed: privacy, receipts, rating and ending the connection, folded together. */}
+      <details className="group rounded-2xl border border-border bg-card">
+        <summary className="flex min-h-[56px] cursor-pointer list-none items-center gap-3 px-4 [&::-webkit-details-marker]:hidden">
+          <span className="text-[15px] font-semibold text-foreground">{t('myTherapist.care.more', 'More')}</span>
+          <span className="min-w-0 flex-1 truncate text-[13px] text-muted-foreground">{t('myTherapist.care.moreHint', 'Privacy, receipts, rating, disconnect')}</span>
+          <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <div className="space-y-5 px-3 pb-4">
+          <Group id="care-privacy" label={t('myTherapist.care.privacyGroup', 'Privacy')}>
+            <Row icon={<Lock className="h-4 w-4" />} title={titles.privacy} detail={sinceDate ? t('myTherapist.care.privacyDetail', 'Entries from {{date}} onwards', { date: sinceDate }) : t('myTherapist.care.privacyDetailNew', 'Entries from when you connected')} onClick={() => setPanel('privacy')} />
+          </Group>
+          <Group id="care-pay" label={t('myTherapist.care.payGroup', 'Payments and feedback')}>
+            <Row icon={<Receipt className="h-4 w-4" />} title={titles.receipts} detail={receipts ? t('myTherapist.care.receiptCount', '{{count}} receipts', { count: receipts }) : t('myTherapist.care.noReceipts', 'None yet')} disabled={!receipts} onClick={() => setPanel('receipts')} />
+            <Row icon={<Star className="h-4 w-4" />} title={titles.rate} detail={t('myTherapist.care.rateDetail', 'Your name is never shown')} onClick={() => setPanel('rate')} />
+          </Group>
+          {moreFooter}
+        </div>
+      </details>
 
       <Sheet open={panel !== null} onOpenChange={(o) => !o && setPanel(null)}>
         <SheetContent side="bottom" className="rounded-t-3xl">

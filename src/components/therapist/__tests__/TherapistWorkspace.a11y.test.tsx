@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { axe } from "jest-axe";
-import { render, screen } from "@/test/test-utils";
+import { render, screen, fireEvent } from "@/test/test-utils";
 
 const mockUser = vi.hoisted(() => ({ id: "therapist-1" }));
 vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser }) }));
@@ -18,6 +18,8 @@ vi.mock("../SessionPrepTab", () => ({ SessionPrepTab: () => <div data-testid="pr
 vi.mock("../BetweenSessionActivity", () => ({ BetweenSessionActivity: () => <div data-testid="between-session" /> }));
 vi.mock("@/components/session/SessionAgenda", () => ({ SessionAgenda: () => <div data-testid="agenda" /> }));
 vi.mock("@/components/coping/CopingPlanEditor", () => ({ CopingPlanEditor: () => <div data-testid="coping-plan" /> }));
+vi.mock("../WorkspaceClinicalContext", () => ({ WorkspaceClinicalContext: () => <div data-testid="clinical-context" /> }));
+vi.mock("../PerClientMessagingToggle", () => ({ PerClientMessagingToggle: () => null }));
 vi.mock("../SessionChargesCard", () => ({ SessionChargesCard: () => <div data-testid="session-charges" /> }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
@@ -45,7 +47,7 @@ const clients: Client[] = [
 const assignments: Assignment[] = [];
 
 describe("TherapistWorkspace accessibility", () => {
-  it("keeps the Plan to the treatment and coping plans, with no axe violations", async () => {
+  it("keeps the Plan to the plans and the intake, with no axe violations", async () => {
     const { container } = render(
       <TherapistWorkspace
         activeClients={clients}
@@ -62,6 +64,7 @@ describe("TherapistWorkspace accessibility", () => {
     );
     expect(await screen.findByTestId("treatment-plan")).toBeInTheDocument();
     expect(screen.getByTestId("coping-plan")).toBeInTheDocument();
+    expect(screen.getByTestId("clinical-context")).toBeInTheDocument();
     expect(screen.queryByPlaceholderText(/record a milestone/i)).toBeNull();
     expect(screen.queryByText(/private notes/i)).toBeNull();
 
@@ -69,11 +72,13 @@ describe("TherapistWorkspace accessibility", () => {
     expect(results).toHaveNoViolations();
   });
 
-  it("shows the at-a-glance facts and six sections, with no axe violations", async () => {
+  it("shows five sections and opens the conversation from Message, with no axe violations", async () => {
+    const onMessage = vi.fn();
     const { container } = render(
       <TherapistWorkspace
         activeClients={clients}
         onNavigate={vi.fn()}
+        onMessage={onMessage}
         allAssignments={assignments}
         prepClientId={null}
         sessionPrep={null}
@@ -83,8 +88,13 @@ describe("TherapistWorkspace accessibility", () => {
         onGenerateSessionPrep={vi.fn()}
       />,
     );
-    expect(await screen.findByText("Next session")).toBeInTheDocument();
-    expect(screen.getAllByRole("tab")).toHaveLength(6);
+    const tabs = await screen.findAllByRole("tab");
+    expect(tabs.map((t) => t.textContent)).toEqual(["Next session", "Shared by Jordan", "Notes", "Plan", "Payments"]);
+    expect(screen.getByText(/No session booked/)).toBeInTheDocument();
+    expect(screen.getByText("You shared")).toBeInTheDocument();
+    expect(screen.queryByText(/client since/i)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /message/i }));
+    expect(onMessage).toHaveBeenCalledWith({ therapistClientId: "tc-1", name: "Jordan" });
     expect(await axe(container)).toHaveNoViolations();
   });
 });

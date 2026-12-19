@@ -127,7 +127,7 @@ export default function Therapist() {
   // Session prep state
   const [prepClientId, setPrepClientId] = useState<string | null>(null);
   const [workspaceClientId, setWorkspaceClientId] = useState<string | null>(null);
-  const [workspaceInitialTab, setWorkspaceInitialTab] = useState<'clinical' | 'plan' | 'messages' | 'prep' | 'activity' | null>(null);
+  const [workspaceInitialTab, setWorkspaceInitialTab] = useState<'clinical' | 'plan' | 'messages' | 'prep' | 'activity' | 'shared' | 'payments' | null>(null);
   // One-shot filter to land Clients on (e.g. CaseloadHealth's disengaged
   // bucket on Insights), consumed by ClientsTab the same way workspaceInitialTab is.
   const [clientsInitialMoodFilter, setClientsInitialMoodFilter] = useState<MoodFilter | null>(null);
@@ -188,7 +188,7 @@ export default function Therapist() {
       setActiveView(tabParam as TherapistView);
       if (tabParam === 'workspace' && clientParam) setWorkspaceClientId(clientParam);
       const wtab = searchParams.get('wtab');
-      if (tabParam === 'workspace' && (wtab === 'prep' || wtab === 'clinical' || wtab === 'plan' || wtab === 'messages')) setWorkspaceInitialTab(wtab);
+      if (tabParam === 'workspace' && (wtab === 'prep' || wtab === 'clinical' || wtab === 'plan' || wtab === 'messages' || wtab === 'shared' || wtab === 'payments')) setWorkspaceInitialTab(wtab);
       if (tabParam === 'clients' && clientParam) setClientsInitialClientId(clientParam);
       const newParams = new URLSearchParams(searchParams);
       newParams.delete('tab');
@@ -721,7 +721,15 @@ export default function Therapist() {
       if (failed > 0) {
         toast({ title: t('assignments.bulkAssignError'), variant: "destructive" });
       } else {
-        toast({ title: t('assignments.bulkAssignSuccess', { count: data.clientIds.length }) });
+        const names = clients
+          .filter((c) => data.clientIds.includes(c.client_user_id) && c.profile.nickname)
+          .map((c) => c.profile.nickname as string);
+        toast({
+          title: names.length === data.clientIds.length && names.length > 0 && names.length <= 3
+            ? t('assignments.sentToNames', { names: names.join(', '), defaultValue: 'Sent to {{names}}' })
+            : t('assignments.sentToCount', { count: data.clientIds.length, defaultValue: data.clientIds.length === 1 ? 'Sent' : 'Sent to {{count}} people' }),
+          description: t('assignments.sentWhere', 'It shows in their Care plan.'),
+        });
         setAssignOpen(false);
         fetchData();
       }
@@ -932,6 +940,7 @@ export default function Therapist() {
                 handleSessionPrepClientSelect(clientId);
                 goToView('workspace');
               }}
+              onOpenClient={(clientId) => { setWorkspaceClientId(clientId); goToView('workspace'); }}
               initialMoodFilter={clientsInitialMoodFilter}
               initialClientId={clientsInitialClientId}
               onInitialClientConsumed={() => setClientsInitialClientId(null)}
@@ -968,6 +977,7 @@ export default function Therapist() {
               initialTab={workspaceInitialTab}
               onInitialTabConsumed={() => setWorkspaceInitialTab(null)}
               onAssign={(clientUserId) => { setAssignDefaultClientIds([clientUserId]); setAssignOpen(true); }}
+              onMessage={handleOpenChat}
               allAssignments={assignments}
               prepClientId={prepClientId}
               sessionPrep={sessionPrep}

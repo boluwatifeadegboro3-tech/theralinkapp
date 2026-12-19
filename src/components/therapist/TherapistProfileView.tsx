@@ -109,7 +109,12 @@ export function TherapistProfileView({
     if (!initialSection) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- opening a deep-linked section, paired with the imperative scrollIntoView() below; not computable during render
     setOpenSection(initialSection);
-    document.getElementById(`profile-section-${initialSection}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Scroll once now and again after the profile has loaded and the section
+    // has opened, so the page lands on the section rather than above it.
+    const scroll = () => document.getElementById(`profile-section-${initialSection}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scroll();
+    const timer = window.setTimeout(scroll, 600);
+    return () => window.clearTimeout(timer);
   }, [initialSection]);
 
   useEffect(() => {
@@ -175,6 +180,9 @@ export function TherapistProfileView({
   const saveIdentity = () =>
     saveSection('identity', {
       nickname: profile.nickname ?? null,
+      // Every dashboard and client screen shows public_display_name first,
+      // so a name change has to land there too or it never appears.
+      ...(profile.nickname?.trim() ? { public_display_name: profile.nickname.trim() } : {}),
       professional_title: profile.professional_title?.trim() || null,
       pronouns: profile.pronouns ?? null,
       public_pronouns: profile.public_pronouns?.trim() || null,

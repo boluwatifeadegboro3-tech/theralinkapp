@@ -28,6 +28,8 @@ import type { Track, Skill } from './types';
 import type { ShareWithClientInput } from '@/lib/shareWithClient';
 import { SelectGroup, SelectLabel } from '@/components/ui/select';
 import { assignableOptions } from '@/config/assignableItems';
+import { LIBRARY_GUIDES } from '@/config/libraryGuides';
+import { assignmentRoute } from '@/lib/assignmentRoutes';
 import { normaliseResourceUrl } from './SuggestResourceDialog';
 import { ArrowLeft } from 'lucide-react';
 
@@ -136,6 +138,31 @@ export function CreateAssignmentDialog({
   };
 
   const count = selectedClientIds.size;
+  // People are always named, never called "client".
+  const selectedNames = activeClients
+    .filter((c) => selectedClientIds.has(c.client_user_id))
+    .map((c) => c.profile.nickname || '')
+    .filter(Boolean);
+  const unnamed = count - selectedNames.length;
+  if (unnamed > 0) selectedNames.push(t('assignments.unnamedPeople', { count: unnamed, defaultValue: unnamed === 1 ? '1 person' : '{{count}} people' }));
+  const namesText = selectedNames.length <= 2
+    ? selectedNames.join(' and ')
+    : `${selectedNames.slice(0, -1).join(', ')} and ${selectedNames[selectedNames.length - 1]}`;
+  const sheetTitle = count === 0
+    ? t('assignments.shareTitleNone', 'Share something')
+    : t('assignments.shareTitleNamed', { names: namesText, defaultValue: 'Share with {{names}}' });
+  const guide = type === 'library_guide' ? LIBRARY_GUIDES.find((g) => g.id === target) : undefined;
+  const tryPath = type && type !== 'custom' && type !== 'external_link' && (target || itemId)
+    ? assignmentRoute({
+        assignment_type: type === 'tool' ? 'skill' : type,
+        assignment_id: itemId || null,
+        suggestion_type: type === 'tool' ? 'skill' : type === 'journal_prompt' ? 'journal_prompt' : null,
+        suggestion_target: target || null,
+        title,
+        instructions,
+      })
+    : null;
+  const canSend = !isCreating && count > 0 && !!title.trim() && !linkInvalid && !(type === 'external_link' && !resourceUrl) && !(type === 'tool' && !target);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -151,14 +178,14 @@ export function CreateAssignmentDialog({
 
       <SheetContent side="right" className="w-full sm:max-w-lg flex flex-col gap-0 p-0 bg-background">
         <DialogHeader className="px-6 pt-6 pb-4 border-b border-border/60 text-left">
-          <DialogTitle className="text-xl font-semibold tracking-tight">{t('assignments.shareTitle', 'Share with your client')}</DialogTitle>
+          <DialogTitle className="text-xl font-semibold tracking-tight">{sheetTitle}</DialogTitle>
           <DialogDescription>
             {t('assignments.shareDescription', 'An exercise, a read, a link or anything in your own words. They are notified straight away and reminded before the due date.')}
           </DialogDescription>
         </DialogHeader>
         {reviewing ? (
           <div className="flex-1 overflow-y-auto space-y-4 px-6 py-5" aria-live="polite">
-            <p className="text-sm text-muted-foreground">{t('assignments.reviewIntro', 'This is what your client will see. Nothing is sent until you press Send.')}</p>
+            <p className="text-sm text-muted-foreground">{t('assignments.reviewIntroNamed', { names: namesText, defaultValue: 'This is what {{names}} will see. Nothing is sent until you press Send.' })}</p>
             <div className="rounded-2xl border border-primary/20 bg-primary/[0.04] p-4 space-y-2">
               <p className="eyebrow text-primary">{t('assignments.previewFrom', 'From your therapist')}</p>
               <p className="font-display text-lg leading-snug text-foreground">{title.trim()}</p>
@@ -166,9 +193,26 @@ export function CreateAssignmentDialog({
               {safeHttpUrl(resourceUrl) && <a href={safeHttpUrl(resourceUrl)!} target="_blank" rel="noopener noreferrer" className="block truncate text-sm text-primary underline underline-offset-4">{resourceUrl}</a>}
               {dueDate && <p className="text-xs text-muted-foreground">{t('assignments.previewDue', 'Due {{date}}', { date: new Date(dueDate + 'T00:00:00').toLocaleDateString() })}</p>}
             </div>
+            {guide && (
+              <article aria-label={guide.title} className="space-y-3 rounded-2xl border border-border bg-card p-4">
+                <p className="text-xs font-medium text-muted-foreground">{t('assignments.previewRead', 'The read · {{minutes}} min', { minutes: guide.minutes })}</p>
+                <p className="text-sm leading-relaxed text-foreground">{guide.summary}</p>
+                {guide.sections.map((sec) => (
+                  <section key={sec.heading} className="space-y-1">
+                    <h3 className="text-sm font-semibold text-foreground">{sec.heading}</h3>
+                    <p className="whitespace-pre-line text-sm leading-relaxed text-foreground/80">{sec.body}</p>
+                  </section>
+                ))}
+              </article>
+            )}
+            {!guide && tryPath && (
+              <a href={tryPath} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline underline-offset-4">
+                {t('assignments.openToCheck', 'Open it to see exactly what they will do')}
+              </a>
+            )}
             <div>
               <p className="text-xs font-medium text-muted-foreground">{t('assignments.previewRecipients', 'Sending to')}</p>
-              <p className="text-sm text-foreground">{activeClients.filter(c => selectedClientIds.has(c.client_user_id)).map(c => c.profile.nickname || t('assignments.clientFallback')).join(', ')}</p>
+              <p className="text-sm text-foreground">{namesText}</p>
             </div>
           </div>
         ) : (
@@ -177,11 +221,11 @@ export function CreateAssignmentDialog({
           {/* Multi-client selector */}
           <div className={singleClient ? 'hidden' : 'space-y-2'}>
             <div className="flex items-center justify-between">
-              <Label>{t('assignments.selectClients')}</Label>
+              <Label>{t('assignments.whoGetsIt', 'Who gets it')}</Label>
               <div className="flex items-center gap-3">
                 {count > 0 && (
                   <span className="text-xs text-muted-foreground font-medium">
-                    {t('assignments.clientsSelected', { count })}
+                    {namesText}
                   </span>
                 )}
                 <button
@@ -400,18 +444,17 @@ export function CreateAssignmentDialog({
           >
             {t('assignments.cancel')}
           </Button>
-          {reviewing && (
+          {reviewing ? (
             <Button variant="ghost" className="gap-1.5" onClick={() => setReviewing(false)} disabled={isCreating}>
               <ArrowLeft className="h-4 w-4" /> {t('assignments.edit', 'Edit')}
             </Button>
+          ) : (
+            <Button variant="outline" onClick={() => setReviewing(true)} disabled={!canSend}>
+              {t('assignments.preview', 'Preview')}
+            </Button>
           )}
-          <Button
-            onClick={reviewing ? handleSubmit : () => setReviewing(true)}
-            disabled={isCreating || count === 0 || !title.trim() || linkInvalid || (type === 'external_link' && !resourceUrl) || (type === 'tool' && !target)}
-          >
-            {!reviewing ? t('assignments.review', 'Review before sending') : isCreating ? t('assignments.creating') : count > 1
-              ? t('assignments.assignToCount', { count })
-              : t('assignments.send', 'Send')}
+          <Button onClick={handleSubmit} disabled={!canSend}>
+            {isCreating ? t('assignments.creating') : t('assignments.send', 'Send')}
           </Button>
         </DialogFooter>
       </SheetContent>

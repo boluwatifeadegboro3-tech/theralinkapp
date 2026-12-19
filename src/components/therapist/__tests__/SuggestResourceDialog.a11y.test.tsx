@@ -28,7 +28,10 @@ describe("Sharing with one client", () => {
     fireEvent.change(container.ownerDocument.querySelector('input[type="date"]')!, { target: { value: "2030-01-10" } });
     expect(await axe(container.ownerDocument.body)).toHaveNoViolations();
 
-    fireEvent.click(screen.getByRole("button", { name: /review before sending/i }));
+    expect(screen.getByRole("heading", { name: "Share with Jordan" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /^preview$/i }));
+    expect(await screen.findByText(/This is what Jordan will see/)).toBeInTheDocument();
+    expect(await axe(container.ownerDocument.body)).toHaveNoViolations();
     fireEvent.click(await screen.findByRole("button", { name: /^send$/i }));
 
     await waitFor(() => expect(insert).toHaveBeenCalledTimes(1));
@@ -37,5 +40,13 @@ describe("Sharing with one client", () => {
       title: "A 15-minute walk after work", due_date: "2030-01-10",
     });
     expect(invoke).toHaveBeenCalledWith("notify-client-assignment", { body: { assignmentIds: ["a1"] } });
+  });
+
+  it("can be sent straight away without the preview", async () => {
+    insert.mockClear();
+    render(<SuggestResourceDialog open onOpenChange={vi.fn()} clientId="client-1" clientName="Jordan" />);
+    fireEvent.change(screen.getByPlaceholderText(/title/i), { target: { value: "Read before Thursday" } });
+    fireEvent.click(screen.getByRole("button", { name: /^send$/i }));
+    await waitFor(() => expect(insert).toHaveBeenCalledTimes(1));
   });
 });

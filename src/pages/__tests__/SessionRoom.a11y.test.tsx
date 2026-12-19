@@ -14,6 +14,7 @@ const rows: Record<string, unknown> = {
 };
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
+    channel: () => { const c: any = { on: () => c, subscribe: () => c }; return c; }, removeChannel: () => {}, 
     from: (table: string) => {
       const chain: Record<string, unknown> = {};
       for (const k of ['select', 'eq']) chain[k] = () => chain;
