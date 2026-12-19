@@ -9194,6 +9194,10 @@ export type Database = {
         }
         Returns: string
       }
+      sync_session_fee: {
+        Args: { p_amount: number; p_currency: string; p_therapist: string }
+        Returns: undefined
+      }
       therapist_accepts_card_payments: {
         Args: { _therapist_id: string }
         Returns: boolean

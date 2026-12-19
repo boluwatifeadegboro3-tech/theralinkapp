@@ -589,6 +589,13 @@
       "when": 1797609705087,
       "tag": "0083_admin_founder_week_fix",
       "breakpoints": true
+    },
+    {
+      "idx": 84,
+      "version": "7",
+      "when": 1797638978909,
+      "tag": "0084_session_fee_from_onboarding",
+      "breakpoints": true
     }
   ]
 }
