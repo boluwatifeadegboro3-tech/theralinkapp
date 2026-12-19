@@ -8514,6 +8514,10 @@ export type Database = {
         Args: { target_user_id: string }
         Returns: undefined
       }
+      client_can_message: {
+        Args: { p_therapist_client_id: string }
+        Returns: boolean
+      }
       client_messaging_status: {
         Args: { p_therapist_client_id: string }
         Returns: Json
