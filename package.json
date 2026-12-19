@@ -80,7 +80,7 @@
     "react-hook-form": "^7.93.0",
     "react-i18next": "^18.0.3",
     "react-markdown": "^10.1.0",
-    "react-resizable-panels": "^4.27.0",
+    "react-resizable-panels": "^4.27.4",
     "react-router-dom": "^7.18.7",
     "read-excel-file": "^9.3.25",
     "recharts": "^3.11.3",
