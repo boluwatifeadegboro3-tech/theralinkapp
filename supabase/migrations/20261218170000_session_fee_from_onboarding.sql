@@ -70,18 +70,18 @@ CREATE TRIGGER session_fee_from_profile
 CREATE OR REPLACE FUNCTION public.session_fee_from_application()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 BEGIN
-  IF TG_OP = 'UPDATE' AND NEW.public_fee_amount IS NOT DISTINCT FROM OLD.public_fee_amount
-     AND NEW.public_fee_currency IS NOT DISTINCT FROM OLD.public_fee_currency THEN
+  IF TG_OP = 'UPDATE' AND NEW.hourly_rate IS NOT DISTINCT FROM OLD.hourly_rate
+     AND NEW.currency IS NOT DISTINCT FROM OLD.currency THEN
     RETURN NEW;
   END IF;
-  PERFORM public.sync_session_fee(NEW.user_id, NEW.public_fee_amount, NEW.public_fee_currency);
+  PERFORM public.sync_session_fee(NEW.user_id, NEW.hourly_rate, NEW.currency);
   RETURN NEW;
 END $$;
 REVOKE EXECUTE ON FUNCTION public.session_fee_from_application() FROM public, anon, authenticated;
 
 DROP TRIGGER IF EXISTS session_fee_from_application ON public.therapist_applications;
 CREATE TRIGGER session_fee_from_application
-  AFTER INSERT OR UPDATE OF public_fee_amount, public_fee_currency ON public.therapist_applications
+  AFTER INSERT OR UPDATE OF hourly_rate, currency ON public.therapist_applications
   FOR EACH ROW EXECUTE FUNCTION public.session_fee_from_application();
 
 -- Therapists who already set a price but have no session fee yet.
@@ -96,10 +96,10 @@ ON CONFLICT (therapist_id) DO NOTHING;
 
 -- ...and those whose price is only on their application (latest one).
 INSERT INTO public.therapist_session_fees (therapist_id, amount, currency, updated_at)
-SELECT DISTINCT ON (a.user_id) a.user_id, round(a.public_fee_amount, 2), lower(a.public_fee_currency), now()
+SELECT DISTINCT ON (a.user_id) a.user_id, round(a.hourly_rate, 2), lower(a.currency), now()
 FROM public.therapist_applications a
 JOIN public.user_roles r ON r.user_id = a.user_id AND r.role = 'therapist'::public.app_role
-WHERE a.public_fee_amount > 0 AND a.public_fee_amount <= 10000000
-  AND lower(coalesce(a.public_fee_currency, '')) ~ '^[a-z]{3}$'
+WHERE a.hourly_rate > 0 AND a.hourly_rate <= 10000000
+  AND lower(coalesce(a.currency, '')) ~ '^[a-z]{3}$'
 ORDER BY a.user_id, a.submitted_at DESC NULLS LAST
 ON CONFLICT (therapist_id) DO NOTHING;

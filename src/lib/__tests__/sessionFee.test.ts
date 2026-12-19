@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bookingNeedsPayment, parseSessionFeeInput } from '../sessionFee';
+import { bookingNeedsPayment, chargeableFee, parseSessionFeeInput } from '../sessionFee';
 
 describe('saved session fee', () => {
   it('requires payment before booking when a fee is saved', () => {
@@ -19,5 +19,17 @@ describe('saved session fee', () => {
     expect(parseSessionFeeInput('10000001')).toBe('invalid');
     expect(parseSessionFeeInput('25000')).toBe(25000);
     expect(parseSessionFeeInput('abc')).toBe('invalid');
+  });
+});
+
+describe('fees before card payments are set up', () => {
+  it('does not ask for payment while the therapist cannot take cards', () => {
+    expect(bookingNeedsPayment({ amount: 60, currency: 'gbp', chargeable: false })).toBe(false);
+    expect(chargeableFee({ amount: 60, currency: 'gbp', chargeable: false })).toBeNull();
+  });
+  it('asks for payment once cards are ready', () => {
+    const fee = { amount: 60, currency: 'gbp', chargeable: true };
+    expect(bookingNeedsPayment(fee)).toBe(true);
+    expect(chargeableFee(fee)).toBe(fee);
   });
 });

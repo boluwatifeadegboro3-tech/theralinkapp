@@ -35,7 +35,7 @@ import betweenPhoto from '@/assets/topic-grounding.webp';
 import { WeekSnapshotCard } from '@/components/session/WeekSnapshotCard';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { useSavedSessionFee } from '@/hooks/useSavedSessionFee';
-import { formatSessionFee } from '@/lib/sessionFee';
+import { chargeableFee, formatSessionFee } from '@/lib/sessionFee';
 import { assignmentRoute, externalAssignmentUrl, opensExternally } from '@/lib/assignmentRoutes';
 
 import { addDays, startOfWeek } from 'date-fns';
@@ -157,7 +157,9 @@ export default function MyTherapist() {
   const { sessions, loading: sessionsLoading, refetch: refetchSessions } = useVideoSessions({
     therapistClientId: connection?.connectionId,
   });
-  const { fee: sessionFee } = useSavedSessionFee(connection?.therapistUserId);
+  const { fee: savedTherapistFee } = useSavedSessionFee(connection?.therapistUserId);
+  // Only a fee the therapist can take by card is asked for; otherwise requests are free.
+  const sessionFee = chargeableFee(savedTherapistFee);
 
   useEffect(() => {
     if (!user) return;
