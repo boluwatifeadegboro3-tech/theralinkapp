@@ -1181,7 +1181,7 @@
   },
   "perClientMessagingToggle": {
     "title": "Allow between sessions messaging",
-    "description": "Overrides your global setting for this client only. Crisis alerts still come through.",
+    "description": "Overrides your usual setting for this person only. Crisis alerts still come through.",
     "updateError": "Could not update",
     "disabledTitle": "Messaging disabled for this client",
     "disabledDesc": "This client will see a notice that you communicate inside sessions only.",
