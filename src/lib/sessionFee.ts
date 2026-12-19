@@ -4,15 +4,26 @@ import { supabase } from '@/integrations/supabase/client';
 export interface SavedSessionFee {
   amount: number;
   currency: string;
+  /**
+   * False while the therapist's Stripe account cannot take card payments yet.
+   * The fee is kept but not charged: clients book and request for free until
+   * then (the database triggers apply the same rule).
+   */
+  chargeable?: boolean;
 }
 
 export const SESSION_FEE_CURRENCIES = ['gbp', 'usd', 'eur', 'cad', 'aud'] as const;
 export const SESSION_FEE_MIN = 1;
 export const SESSION_FEE_MAX = 10000000;
 
-/** A saved fee means the client pays before the time is booked; no fee means free. */
+/** A chargeable saved fee means the client pays before the time is booked; otherwise booking is free. */
 export function bookingNeedsPayment(fee: SavedSessionFee | null | undefined): boolean {
-  return !!fee && Number.isFinite(fee.amount) && fee.amount > 0;
+  return !!fee && fee.chargeable !== false && Number.isFinite(fee.amount) && fee.amount > 0;
+}
+
+/** The fee clients are actually asked to pay right now, or null when booking is free. */
+export function chargeableFee(fee: SavedSessionFee | null | undefined): SavedSessionFee | null {
+  return fee && bookingNeedsPayment(fee) ? fee : null;
 }
 
 /** Empty input clears the fee (free sessions). Returns 'invalid' for anything unusable. */
@@ -43,5 +54,16 @@ export async function fetchSavedSessionFee(therapistId: string): Promise<SavedSe
     .eq('therapist_id', therapistId)
     .maybeSingle();
   if (error) throw error;
-  return data ? { amount: Number(data.amount), currency: String(data.currency) } : null;
+  if (!data) return null;
+  return { amount: Number(data.amount), currency: String(data.currency), chargeable: await therapistTakesCards(therapistId) };
+}
+
+/** Whether the therapist's Stripe account can take card payments. */
+async function therapistTakesCards(therapistId: string): Promise<boolean> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- function added after the generated types
+  const { data, error } = await (supabase as any).rpc('therapist_takes_cards', { p_therapist_id: therapistId });
+  // Before the database function exists, keep the earlier behaviour (fee charged);
+  // the payment step itself still refuses when cards are not ready.
+  if (error) return true;
+  return data === true;
 }

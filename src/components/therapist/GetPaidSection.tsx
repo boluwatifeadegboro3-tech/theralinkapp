@@ -112,7 +112,13 @@ export function GetPaidSection() {
           <CardPaymentsCard variant="row" />
         </div>
       </div>
-      {fee && <p className="px-1 text-[12.5px] text-muted-foreground">With a fee saved, clients can only book once card payments are ready.</p>}
+      {fee && (
+        <p className="px-1 text-[12.5px] text-muted-foreground">
+          {fee.chargeable === false
+            ? 'Clients book for free until card payments are set up. Then they pay this fee by card when they book.'
+            : 'Clients pay this fee by card when they book.'}
+        </p>
+      )}
 
       <Collapsible className="rounded-2xl border border-border/70 bg-card">
         <CollapsibleTrigger className="group flex min-h-14 w-full items-center justify-between gap-3 px-4 text-left text-[15px] font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-2xl">
