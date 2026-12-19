@@ -165,9 +165,12 @@ export default function TherapistProfilePage() {
       .then(({ data }: any) => setBoundaries(data ?? null));
   }, [id]);
 
-  useEffect(() => {
-    if (!authLoading && !user) navigate('/auth');
-  }, [user, authLoading, navigate]);
+  // Profiles are public so therapists can share their link. Visitors who
+  // are not signed in are asked to sign in only when they want to connect,
+  // and come back to this profile with the request form open.
+  const signInToConnect = () => {
+    navigate(`/auth?redirect=${encodeURIComponent(`/therapists/${id}?request=1`)}`);
+  };
 
   useEffect(() => {
     if (!id) return;
@@ -252,12 +255,12 @@ export default function TherapistProfilePage() {
   // gated dialog inline themselves — single source of truth for the
   // atomic request-with-intake flow rather than duplicating it.
   useEffect(() => {
-    if (!loading && searchParams.get('request') === '1' && connectionStatus === null) {
+    if (!loading && user && searchParams.get('request') === '1' && connectionStatus === null) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing dialog state from the `?request=1` URL param once loading/connectionStatus are known; requestDialogOpen is also user-toggleable (closed via the dialog's own controls), so it can't be purely derived during render
       setRequestDialogOpen(true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loading, connectionStatus]);
+  }, [loading, connectionStatus, user]);
 
   const handleJoinWaitlist = async () => {
     if (!user || !id) return;
@@ -408,7 +411,7 @@ export default function TherapistProfilePage() {
             <Button
               variant="hero"
               className="w-full"
-              onClick={() => setRequestDialogOpen(true)}
+              onClick={() => (user ? setRequestDialogOpen(true) : signInToConnect())}
               disabled={!accepting}
             >
               {tr('profilePage.request.requestConnection')}
@@ -441,7 +444,7 @@ export default function TherapistProfilePage() {
                     variant="outline"
                     size="sm"
                     className="w-full"
-                    onClick={handleJoinWaitlist}
+                    onClick={() => (user ? handleJoinWaitlist() : signInToConnect())}
                     disabled={waitlistBusy}
                   >
                     <BellRing className="w-4 h-4 mr-1.5" />
@@ -459,7 +462,8 @@ export default function TherapistProfilePage() {
   return (
     <div className="min-h-dvh flex flex-col bg-background pb-28 md:pb-0">
       <DesktopShell className="flex flex-col flex-1">
-      <header className="border-b border-border bg-card/60 backdrop-blur-sm sticky top-0 z-40">
+      {/* Phones only: on tablets and computers the shell's top bar has the one Back. */}
+      <header className="border-b border-border bg-card/60 backdrop-blur-sm sticky top-0 z-40 md:hidden">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
           <Link to="/dashboard" className="flex items-center gap-2">
             <TheralinkLogo size="lg" />

@@ -77,7 +77,7 @@ Deno.serve(async (req) => {
             title: row.title || 'New assignment',
             instructions: '', // shown inside Theralink only, never emailed
             dueDate: row.due_date || '',
-            openUrl: 'https://theralinkapp.me/my-therapist?tab=between',
+            openUrl: 'https://theralinkapp.me/my-therapist?tab=care',
           },
         },
       })

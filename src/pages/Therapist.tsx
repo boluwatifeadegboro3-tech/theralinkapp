@@ -721,7 +721,15 @@ export default function Therapist() {
       if (failed > 0) {
         toast({ title: t('assignments.bulkAssignError'), variant: "destructive" });
       } else {
-        toast({ title: t('assignments.bulkAssignSuccess', { count: data.clientIds.length }) });
+        const names = clients
+          .filter((c) => data.clientIds.includes(c.client_user_id) && c.profile.nickname)
+          .map((c) => c.profile.nickname as string);
+        toast({
+          title: names.length === data.clientIds.length && names.length > 0 && names.length <= 3
+            ? t('assignments.sentToNames', { names: names.join(', '), defaultValue: 'Sent to {{names}}' })
+            : t('assignments.sentToCount', { count: data.clientIds.length, defaultValue: data.clientIds.length === 1 ? 'Sent' : 'Sent to {{count}} people' }),
+          description: t('assignments.sentWhere', 'It shows in their Care plan.'),
+        });
         setAssignOpen(false);
         fetchData();
       }

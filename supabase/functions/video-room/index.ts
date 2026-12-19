@@ -26,7 +26,12 @@ Deno.serve(async (req) => {
   if (!user) return json({ error: "unauthorized" }, 401);
 
   let sessionId = "";
-  try { sessionId = String((await req.json())?.video_session_id ?? ""); } catch { /* handled below */ }
+  let action = "join";
+  try {
+    const body = await req.json();
+    sessionId = String(body?.video_session_id ?? "");
+    if (body?.action === "end") action = "end";
+  } catch { /* handled below */ }
   if (!UUID.test(sessionId)) return json({ error: "invalid_session" }, 400);
 
   const rl = await checkRateLimit(`video-room:${user.id}`, 30, 60);
@@ -46,6 +51,27 @@ Deno.serve(async (req) => {
     return json({ error: "not_found" }, 404);
   }
   if (session.status === "cancelled") return json({ error: "cancelled" }, 409);
+
+  // The therapist ends the session for both people: it is marked finished
+  // (both pages close the call when they see that) and the room is closed.
+  if (action === "end") {
+    if (parties.therapist_user_id !== user.id) return json({ error: "forbidden" }, 403);
+    await admin.from("therapist_client_video_sessions").update({ status: "completed" }).eq("id", sessionId);
+    const { data: endedRoom } = await admin.from("video_session_rooms")
+      .select("meeting_id").eq("video_session_id", sessionId).maybeSingle();
+    const key = Deno.env.get("WHEREBY_API_KEY");
+    if (endedRoom?.meeting_id && key) {
+      const del = await fetch(`https://api.whereby.dev/v1/meetings/${encodeURIComponent(String(endedRoom.meeting_id))}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${key}` },
+      }).catch(() => null);
+      if (del && !del.ok && del.status !== 404) console.error("video provider refused to close the room", del.status);
+    }
+    await admin.from("video_session_rooms").delete().eq("video_session_id", sessionId);
+    return json({ ended: true });
+  }
+
+  if (session.status === "completed") return json({ error: "ended" }, 409);
 
   const apiKey = Deno.env.get("WHEREBY_API_KEY");
   if (!apiKey) return json({ configured: false });
