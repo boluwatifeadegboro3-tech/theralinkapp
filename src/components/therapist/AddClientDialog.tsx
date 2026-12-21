@@ -31,16 +31,18 @@ interface AddClientDialogProps {
    */
   onAdd: (payload: AddClientPayload) => Promise<void>;
   isInviting: boolean;
+  canAddClient?: boolean;
+  onUpgrade?: () => void;
 }
 
-export function AddClientDialog({ open, onOpenChange, onAdd, isInviting }: AddClientDialogProps) {
+export function AddClientDialog({ open, onOpenChange, onAdd, isInviting, canAddClient = true, onUpgrade }: AddClientDialogProps) {
   const { t } = useTranslation('therapist');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [note, setNote] = useState('');
 
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-  const canSubmit = name.trim().length > 0 && emailValid && !isInviting;
+  const canSubmit = canAddClient && name.trim().length > 0 && emailValid && !isInviting;
 
   const handleSubmit = async () => {
     if (!canSubmit) return;
@@ -71,6 +73,12 @@ export function AddClientDialog({ open, onOpenChange, onAdd, isInviting }: AddCl
         </DialogHeader>
 
         <div className="space-y-4 pt-2">
+          {!canAddClient && (
+            <div role="note" className="space-y-3 rounded-2xl border border-border bg-muted/40 p-4">
+              <p className="text-sm leading-relaxed">Your plan’s client limit has been reached. Upgrade before inviting or connecting another client.</p>
+              {onUpgrade && <Button variant="outline" onClick={onUpgrade}>View upgrade options</Button>}
+            </div>
+          )}
           <div className="space-y-2">
             <Label htmlFor="client-name">{t('addClientDialog.nameLabel')}</Label>
             <Input
@@ -112,11 +120,11 @@ export function AddClientDialog({ open, onOpenChange, onAdd, isInviting }: AddCl
 
           <p className="text-sm leading-6 text-muted-foreground">Your client gets a private invitation naming you. Connecting and using check-ins, practices and shared care are free; therapy sessions and the optional Thera Plus upgrade are separate. They only connect after accepting. Your note appears inside Theralink, not in the email.</p>
 
-          <div className="pt-2 border-t">
+          {canAddClient && <div className="pt-2 border-t">
             <p className="text-sm font-medium mb-3">{t('addClientDialog.shareLinkLabel')}</p>
             <p className="mb-3 text-xs leading-5 text-muted-foreground">A shared code asks the client to complete intake, then waits for your review. For an existing client, send the email invitation above.</p>
             <TherapistInviteLinkCard variant="plain" />
-          </div>
+          </div>}
         </div>
 
         <DialogFooter className="mt-2">

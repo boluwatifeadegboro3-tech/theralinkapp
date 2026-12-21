@@ -8,7 +8,7 @@ const card = 'rounded-[22px] border border-card-border bg-card p-5 sm:p-6';
 
 function Fold({ title, hint, items }: { title: string; hint: string; items: string[] }) {
   return (
-    <Collapsible className="rounded-[18px] border border-card-border bg-card">
+    <Collapsible defaultOpen className="rounded-[18px] border border-card-border bg-card">
       <CollapsibleTrigger className="group flex w-full items-center justify-between gap-3 rounded-[18px] px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         <span className="text-[14.5px] font-semibold text-forest">{title}</span>
         <span className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
@@ -28,8 +28,17 @@ function Fold({ title, hint, items }: { title: string; hint: string; items: stri
 /** The pre-session brief: how their week went, what they are going through, what they may not bring up, and what to focus on. */
 export function SessionBriefView({ brief }: { brief: SessionBrief }) {
   const { t } = useTranslation('therapist');
+  const hasEvidence = !!brief.week || !!brief.focus || [brief.safety, brief.quotes, brief.goingOn, brief.mayNotSay, brief.bring, brief.earlier, brief.plan].some((items) => items.length > 0);
+  if (!hasEvidence) return (
+    <section className={`${card} space-y-4`} aria-label="No shared updates yet">
+      <h4 className="font-display text-xl text-foreground">No shared updates to prepare from yet</h4>
+      <p className="text-sm leading-relaxed text-muted-foreground">There are no shared words, session topics or earlier notes in this brief. That does not tell us how your client is feeling, or whether there are safety concerns.</p>
+      <p className="text-sm leading-relaxed text-foreground">Start with their account of the week. Invite them to add a topic or share an entry if they want to, and record what you agree to pick up next time.</p>
+    </section>
+  );
   return (
-    <div className="space-y-3.5">
+    <div className="space-y-6">
+      {brief.recordOnly && <p role="note" className="text-sm leading-relaxed text-muted-foreground">From saved records, without AI synthesis. The dated words and earlier notes below are still available for your review.</p>}
       {brief.safety.length > 0 ? (
         <div role="note" className="flex items-start gap-3 rounded-[18px] bg-destructive/10 px-5 py-4 text-[14px] text-destructive">
           <ShieldAlert className="mt-0.5 h-[18px] w-[18px] shrink-0" aria-hidden="true" />
@@ -114,15 +123,15 @@ export function SessionBriefView({ brief }: { brief: SessionBrief }) {
       )}
 
       {(brief.focus || brief.questions.length > 0) && (
-        <section className="rounded-[22px] bg-forest p-5 text-forest-foreground sm:p-6" aria-labelledby="brief-start">
-          <h4 id="brief-start" className="mb-3 font-sans text-[11.5px] font-bold uppercase tracking-[0.14em] text-forest-foreground/75">{t('sessionBrief.startWith', 'Focus for this session')}</h4>
+        <section className={card} aria-labelledby="brief-start">
+          <h4 id="brief-start" className={eyebrow}>{t('sessionBrief.startWith', 'Focus for this session')}</h4>
           {brief.focus && <p className="text-[15px] leading-relaxed">{brief.focus}</p>}
           {brief.questions.length > 0 && (
             <>
-              <p className="mt-4 text-[12.5px] text-forest-foreground/75">{t('sessionBrief.youCouldAsk', 'You could ask')}</p>
+              <p className="mt-4 text-[12.5px] text-muted-foreground">{t('sessionBrief.youCouldAsk', 'You could ask')}</p>
               <ul className="mt-2 space-y-2">
                 {brief.questions.map((q, i) => (
-                  <li key={i} className="rounded-[14px] bg-forest-foreground/10 px-4 py-3 font-display text-[16.5px] italic leading-snug">"{q}"</li>
+                  <li key={i} className="rounded-[14px] bg-muted/40 px-4 py-3 font-display text-[16.5px] italic leading-snug">"{q}"</li>
                 ))}
               </ul>
             </>
@@ -139,7 +148,7 @@ export function SessionBriefView({ brief }: { brief: SessionBrief }) {
 
       <p className="px-1 text-[12.5px] leading-relaxed text-muted-foreground">
         {brief.basedOn ? `${t('sessionBrief.basedOn', 'Based on')}: ${brief.basedOn} ` : ''}
-        {t('sessionBrief.footer', 'Written with AI only from what your client shared and what you recorded. Never ratings, never a diagnosis.')}
+        {brief.recordOnly ? 'Only shared records and your notes. No inferred feelings, ratings or diagnosis.' : t('sessionBrief.footer', 'Written with AI only from what your client shared and what you recorded. Never ratings, never a diagnosis.')}
       </p>
     </div>
   );

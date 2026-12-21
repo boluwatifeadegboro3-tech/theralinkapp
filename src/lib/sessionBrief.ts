@@ -18,6 +18,7 @@ export interface SessionBrief {
   earlier: string[];
   plan: string[];
   basedOn: string;
+  recordOnly?: boolean;
 }
 
 export const SESSION_BRIEF_HEADINGS = [
@@ -77,6 +78,7 @@ export function parseSessionBrief(raw: string | null | undefined): SessionBrief 
     const key = heading ? HEADING_KEYS[heading[2].trim().toLowerCase()] : undefined;
     if (key) { current = key; sections.set(key, []); continue; }
     if (/^based on:/i.test(line)) { basedOn = line.replace(/^based on:\s*/i, ''); current = null; continue; }
+    if (/^source:/i.test(line)) { current = null; continue; }
     if (current) sections.get(current)!.push(line);
   }
   // Much older briefs used other headings; they do not have these sections.
@@ -110,10 +112,11 @@ export function parseSessionBrief(raw: string | null | undefined): SessionBrief 
     goingOn: tagged(sections.get('going') ?? []).slice(0, 4),
     mayNotSay: tagged(sections.get('mayNot') ?? []).slice(0, 3),
     bring,
-    focus,
+    focus: /written suggestions are unavailable/i.test(focus) ? '' : focus,
     questions,
     earlier: bullets('earlier'),
     plan: bullets('plan'),
     basedOn,
+    recordOnly: /Source: saved records only|written suggestions are unavailable/i.test(raw),
   };
 }

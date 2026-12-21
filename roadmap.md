@@ -1,5 +1,15 @@
 # Roadmap
 
+## Current request: therapist console continuation (Dec 21)
+- [ ] Home Workspace action and booking inside workspace
+- [ ] Country names and codes resolve to authored helplines
+- [ ] Resource preview keeps client/tab and Back is predictable
+- [ ] Disable invitations at plan limit; enforce all connection paths and periodic therapist notices (live Cloud currently paused)
+- [ ] Explicit removable example client with realistic, clearly labelled sample activity
+- [ ] Clean evidence-led session brief and useful no-AI fallback
+- [ ] Focused tests, phone/desktop checks and final review
+
+
 ## Current request (Dec 14, evening): screenshots and real-life standard
 - [x] Landing selector in one row on phones
 - [x] First week: tomorrow's own question, area-specific "between now and then", separate section on Home

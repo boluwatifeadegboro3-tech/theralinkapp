@@ -128,9 +128,17 @@ export function buildFallbackBrief(d: BriefDataset): string {
     ...d.practices.overdue.slice(0, 2).map((o) => `[Not done] ${o}`),
     ...d.carriedFromLastNote.slice(0, 1).map((t) => `[From last time] ${t}`),
   ];
-  const week = m.checkInsSinceLastSession || d.inTheirWords.length
-    ? `Since ${d.sinceLastSessionLabel}: ${plural(m.checkInsSinceLastSession, 'check-in')}${d.momentsUsed?.length ? `, ${plural(d.momentsUsed.length, 'Moment')}` : ''} and ${plural(d.inTheirWords.length, 'piece')} of writing shared.`
+  const week = d.inTheirWords.length
+    ? d.inTheirWords.slice(-3).map((q) => `${q.date} (${q.source}): "${q.text}"`).join(' ')
+    : m.checkInsSinceLastSession || d.momentsUsed?.length
+    ? `Since ${d.sinceLastSessionLabel}: ${plural(m.checkInsSinceLastSession, 'check-in')}${d.momentsUsed?.length ? ` and ${plural(d.momentsUsed.length, 'Moment')}` : ''} recorded. No written account of their week was shared.`
     : 'Nothing recorded since you last met.';
+  const focus = safety.length ? 'Review the recorded safety concern before other topics.'
+    : d.clientTopics[0] ? `Start with what they asked to talk about: ${d.clientTopics[0]}.`
+    : d.carriedFromLastNote[0] ? `Pick up what you recorded last time: ${d.carriedFromLastNote[0]}`
+    : d.inTheirWords.length ? `Ask about their latest shared words (${d.inTheirWords.at(-1)!.date}): "${d.inTheirWords.at(-1)!.text}"`
+    : d.practices.overdue[0] ? `Review the unfinished practice together: ${d.practices.overdue[0]}. Completion alone does not say what made it difficult.`
+    : d.plan?.workingOn ? `Review the agreed work: ${d.plan.workingOn}. There are no new shared words to show how it went.` : '';
   const lines = [
     '1. Safety',
     ...list(safety, 'No open safety flags or alerts.', 6),
@@ -151,7 +159,7 @@ export function buildFallbackBrief(d: BriefDataset): string {
     ...list(bring, 'No topics added.', 6),
     '',
     '7. Focus for this session',
-    d.clientTopics.length ? `Focus: Start with what they asked to talk about: ${d.clientTopics[0]}.` : 'Focus: The written suggestions are unavailable right now, so this brief lists the records only.',
+    focus ? `Focus: ${focus}` : 'No shared update to suggest a focus from yet.',
     '',
     '8. From your earlier notes',
     ...list([...d.carriedFromLastNote.map((t) => `To pick up from your last note: ${t}`), ...(d.earlierSessions ?? [])], 'No earlier session notes saved.', 4),
@@ -160,6 +168,7 @@ export function buildFallbackBrief(d: BriefDataset): string {
     ...list(planLines, 'No treatment plan saved yet.', 4),
     '',
     `Based on: ${plural(m.checkInsSinceLastSession, 'check-in')}, ${plural(d.practices.sent, 'practice')} and ${plural(d.clientTopics.length, 'topic')} since ${d.sinceLastSessionLabel}.`,
+    'Source: saved records only; no AI synthesis.',
   ];
   return lines.join('\n');
 }

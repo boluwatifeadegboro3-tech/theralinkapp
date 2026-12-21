@@ -24,7 +24,8 @@ import { SuggestResourceDialog } from './SuggestResourceDialog';
 import { ScheduleVideoModal } from '@/components/communication';
 import { useVideoSessions } from '@/hooks/useVideoSessions';
 import { videoJoinState } from '@/lib/videoJoinWindow';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import type { TherapistView } from './TherapistSidebar';
 import { CheckCircle2, Trash2, Target, Notebook, Video, CalendarPlus, MessageCircle, Flag, Download, MoreHorizontal, ClipboardPlus, Lightbulb, Lock, CreditCard, ClipboardList, ChevronDown, Inbox } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
@@ -77,6 +78,7 @@ export function TherapistWorkspace({
   const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const [, setSearchParams] = useSearchParams();
   const { t } = useTranslation('therapist');
   const reduceMotion = useReducedMotion();
   const [selectedClientId, setSelectedClientId] = useState<string>(activeClients[0]?.client_user_id || '');
@@ -143,6 +145,20 @@ export function TherapistWorkspace({
     const client = activeClients.find(c => c.client_user_id === clientUserId);
     setSelectedTCId(client?.therapistClientId || '');
   };
+
+  // A resource preview opens a separate tab. Keep this tab's client/section
+  // in its address so browser restoration cannot send it back to Home.
+  useEffect(() => {
+    if (!selectedClientId || initialTab) return;
+    setSearchParams((previous) => {
+      if (previous.get('view') === 'workspace' && previous.get('client') === selectedClientId && previous.get('wtab') === activeTab) return previous;
+      const next = new URLSearchParams(previous);
+      next.set('view', 'workspace');
+      next.set('client', selectedClientId);
+      next.set('wtab', activeTab);
+      return next;
+    }, { replace: true });
+  }, [selectedClientId, activeTab, initialTab, setSearchParams]);
 
   useEffect(() => {
     if (!selectedTCId || !user) return;
@@ -285,6 +301,7 @@ export function TherapistWorkspace({
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.2)_35%,rgba(10,30,22,.9))]" />
         <div className="flex min-h-[290px] flex-col px-5 pb-4 pt-4 md:min-h-[300px] md:px-7 md:pb-6">
           <div className="flex items-center justify-between gap-2">
+            <SmartBackButton fallback="/therapist" className="text-white hover:bg-white/15 hover:text-white" />
             <p className="inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/15 px-3 py-1.5 text-[12.5px] font-semibold backdrop-blur-sm">
               <Lock className="h-3.5 w-3.5" aria-hidden="true" />{t('workspace.privateLine', 'Private to you')}{saving && <span> · {t('workspace.saving')}</span>}
             </p>
