@@ -1,3 +1,4 @@
+import { BackToTrust } from '@/components/legal/BackToTrust';
 import { Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -55,12 +56,7 @@ export default function SecurityPrivacy() {
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8 max-w-3xl">
         <div className="mb-6">
-          <Button variant="ghost" size="sm" asChild>
-            <Link to="/trust">
-              <ArrowLeft className="h-4 w-4 mr-1" />
-              {t('securityPrivacy.backToTrust')}
-            </Link>
-          </Button>
+          <BackToTrust>{t('securityPrivacy.backToTrust')}</BackToTrust>
         </div>
 
         <Card>

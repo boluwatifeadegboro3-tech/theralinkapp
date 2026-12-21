@@ -14,3 +14,34 @@ describe("session topics", () => {
     expect(isLowMoodForTopic(null)).toBe(false);
   });
 });
+
+describe('detailed session topics', () => {
+  it('keeps what was done and written on separate labelled lines', async () => {
+    const { buildSessionTopicDetail, parseSessionTopic } = await import('../sessionTopics');
+    const text = buildSessionTopicDetail({
+      title: 'After an argument',
+      lines: [
+        { label: 'What I did', value: 'named what I needed,  wrote the first sentence' },
+        { label: 'What happened', value: 'We argued about money again.' },
+        { label: 'How I felt afterwards', value: '' },
+      ],
+    });
+    expect(text.split('\n')).toEqual([
+      'After an argument',
+      'What I did: named what I needed, wrote the first sentence',
+      'What happened: We argued about money again.',
+    ]);
+    expect(parseSessionTopic(text)).toEqual({
+      title: 'After an argument',
+      lines: [
+        { label: 'What I did', value: 'named what I needed, wrote the first sentence' },
+        { label: 'What happened', value: 'We argued about money again.' },
+      ],
+    });
+  });
+
+  it('reads an older one-line topic as a title with no details', async () => {
+    const { parseSessionTopic } = await import('../sessionTopics');
+    expect(parseSessionTopic('Exams next week')).toEqual({ title: 'Exams next week', lines: [] });
+  });
+});

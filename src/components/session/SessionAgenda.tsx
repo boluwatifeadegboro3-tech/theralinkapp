@@ -6,7 +6,8 @@ import { useAuth } from '@/lib/auth';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { BrandLoader } from '@/components/BrandLoader';
-import { SESSION_TOPICS_CHANGED, buildSessionTopicText } from '@/lib/sessionTopics';
+import { SESSION_TOPICS_CHANGED, buildSessionTopicText, parseSessionTopic } from '@/lib/sessionTopics';
+import { format } from 'date-fns';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
 import { UnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
 import { channelId } from '@/lib/realtime';
@@ -63,14 +64,26 @@ export function SessionAgenda({ connectionId, viewer = 'client', otherName }: { 
     </div>
     <div className="overflow-hidden rounded-2xl border border-border bg-card">
       {isLoading ? <div className="flex justify-center p-5"><BrandLoader /></div> : error ? <p role="alert" className="p-4 text-sm">The agenda could not be loaded. Please refresh.</p> : <>
-        {shown.length > 0 ? <ul className="divide-y divide-border">{shown.map(topic => <li key={topic.id} className="flex items-center gap-3 px-4 py-3">
-          <button type="button" aria-label={`Mark ${topic.text} ${topic.discussed ? 'not discussed' : 'discussed'}`} aria-pressed={topic.discussed} onClick={() => void toggle(topic.id, !topic.discussed)}
-            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${topic.discussed ? 'border-forest bg-forest text-forest-foreground' : 'border-border hover:border-forest'}`}>
+        {shown.length > 0 ? <ul className="divide-y divide-border">{shown.map(topic => {
+          // A detailed note (from a Moment, exercise or check-in) shows its title, then each thing done or written on its own row.
+          const { title, lines } = parseSessionTopic(topic.text);
+          return <li key={topic.id} className="flex items-start gap-3 px-4 py-4">
+          <button type="button" aria-label={`Mark ${title} ${topic.discussed ? 'not discussed' : 'discussed'}`} aria-pressed={topic.discussed} onClick={() => void toggle(topic.id, !topic.discussed)}
+            className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${topic.discussed ? 'border-forest bg-forest text-forest-foreground' : 'border-border hover:border-forest'}`}>
             {topic.discussed && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
           </button>
-          <div className="min-w-0 flex-1"><p className={`break-words text-[15px] leading-snug ${topic.discussed ? 'text-muted-foreground line-through' : 'text-foreground'}`}>{topic.text}</p><p className="mt-0.5 text-xs text-muted-foreground">{topic.author_user_id === user?.id ? 'Added by you' : `Added by ${other}`}</p></div>
-          {topic.author_user_id === user?.id && <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground" aria-label={`Remove ${topic.text}`} onClick={() => void remove(topic.id)}><Trash2 className="h-4 w-4" /></Button>}
-        </li>)}</ul> : <p className="px-4 py-4 text-sm text-muted-foreground">{history ? 'No discussed topics yet.' : 'Nothing yet. Add something you want to talk about.'}</p>}
+          <div className="min-w-0 flex-1">
+            <p className={`break-words text-[15px] font-medium leading-snug ${topic.discussed ? 'text-muted-foreground line-through' : 'text-foreground'}`}>{title}</p>
+            {lines.length > 0 && <dl className="mt-2.5 space-y-2 rounded-xl bg-muted/50 px-3.5 py-3">
+              {lines.map((line, i) => <div key={i} className="text-[13.5px] leading-relaxed">
+                {line.label && <dt className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">{line.label}</dt>}
+                <dd className="break-words text-foreground">{line.value}</dd>
+              </div>)}
+            </dl>}
+            <p className="mt-1.5 text-xs text-muted-foreground">{topic.author_user_id === user?.id ? 'Added by you' : `Added by ${other}`} · {format(new Date(topic.created_at), 'EEE d MMM')}</p>
+          </div>
+          {topic.author_user_id === user?.id && <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0 text-muted-foreground" aria-label={`Remove ${title}`} onClick={() => void remove(topic.id)}><Trash2 className="h-4 w-4" /></Button>}
+        </li>; })}</ul> : <p className="px-4 py-4 text-sm text-muted-foreground">{history ? 'No discussed topics yet.' : 'Nothing yet. Add something you want to talk about.'}</p>}
       </>}
       {!history && <form onSubmit={e => { e.preventDefault(); void add(); }} className="flex items-center gap-2 border-t border-border py-2 pl-4 pr-2">
         <input id={`${id}-text`} aria-label="Add a shared topic" value={text} onChange={e => setText(e.target.value)} maxLength={200} placeholder="Add a topic" className="min-w-0 flex-1 bg-transparent py-2 text-[15px] outline-none placeholder:text-muted-foreground" />

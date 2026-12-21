@@ -13,7 +13,7 @@ import { z } from "npm:zod@3.23.8";
 import { verifyJwt } from "../_shared/auth.ts";
 import { checkRateLimit } from "../_shared/rate-limit.ts";
 import { SESSION_PAYMENT_CAPABILITIES } from './capabilities.ts';
-import { paymentReturnOrigin } from '../_shared/payment-return-origin.ts';
+import { paymentReturnOrigin, therapistReturnPath } from '../_shared/payment-return-origin.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
@@ -21,6 +21,8 @@ const json = (body: unknown, status = 200) =>
 const Body = z.object({
   action: z.enum(["onboard", "status", "dashboard"]),
   origin: z.string().url().optional(),
+  // The console screen the therapist started from, so Stripe brings them back to it.
+  returnTo: z.string().max(300).optional(),
 });
 
 Deno.serve(async (req) => {
@@ -118,11 +120,13 @@ Deno.serve(async (req) => {
     if (!account.capabilities?.card_payments || !account.capabilities?.transfers) {
       await stripe.accounts.update(accountId, { capabilities: SESSION_PAYMENT_CAPABILITIES });
     }
+    const returnPath = therapistReturnPath(parsed.data.returnTo);
+    const joiner = returnPath.includes('?') ? '&' : '?';
     const link = await stripe.accountLinks.create({
       account: accountId,
       type: "account_onboarding",
-      refresh_url: `${origin}/therapist?view=admin&payments=refresh`,
-      return_url: `${origin}/therapist?view=admin&payments=return`,
+      refresh_url: `${origin}${returnPath}${joiner}payments=refresh`,
+      return_url: `${origin}${returnPath}${joiner}payments=return`,
     });
     return json({ url: link.url });
   } catch (e) {

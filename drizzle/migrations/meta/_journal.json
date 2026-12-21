@@ -631,6 +631,27 @@
       "when": 1797813202776,
       "tag": "0089_client_limit_notice_route",
       "breakpoints": true
+    },
+    {
+      "idx": 90,
+      "version": "7",
+      "when": 1797819411274,
+      "tag": "0090_dec21_notifications_example_client_topics",
+      "breakpoints": true
+    },
+    {
+      "idx": 91,
+      "version": "7",
+      "when": 1797820002132,
+      "tag": "0091_client_count_excludes_examples",
+      "breakpoints": true
+    },
+    {
+      "idx": 92,
+      "version": "7",
+      "when": 1797820175222,
+      "tag": "0092_fix_remove_example_client",
+      "breakpoints": true
     }
   ]
 }

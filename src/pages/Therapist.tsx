@@ -13,7 +13,7 @@ import { markDashboardPainted } from '@/lib/tourEvents';
 import { pageTransition } from '@/lib/motion';
 import { shouldResetConsoleEntry } from '@/lib/consoleEntry';
 import { getDepth } from '@/lib/navStack';
-import { ExampleClientWorkspace } from '@/components/therapist/ExampleClientWorkspace';
+import { ExampleClientDialog } from '@/components/therapist/ExampleClientDialog';
 
 import {
   TherapistLayout,
@@ -461,7 +461,9 @@ export default function Therapist() {
 
         const fallbackName = t('console.defaultClientName', { number: idx + 1 });
         const customLabel = (client.settings as any)?.custom_label as string | null;
-        const resolvedNickname = customLabel || profileById.get(lookupId)?.nickname || fallbackName;
+        const baseNickname = customLabel || profileById.get(lookupId)?.nickname || fallbackName;
+        // An example client is always labelled, so it is never mistaken for a real person.
+        const resolvedNickname = (client as { is_demo?: boolean }).is_demo && !/example|demo/i.test(baseNickname) ? `${baseNickname} (example)` : baseNickname;
         const clientProfile = { nickname: resolvedNickname };
 
         if (client.status !== 'active') {
@@ -861,6 +863,7 @@ export default function Therapist() {
             <TherapistEmptyState
               onAddFirstClient={() => setFirstClientGuideOpen(true)}
               onBrowseAnyway={() => setEmptyStateBypassed(true)}
+              onTryExample={() => setExampleClientOpen(true)}
             />
           );
         }
@@ -905,7 +908,7 @@ export default function Therapist() {
               onInviteClick={() => setInviteOpen(true)}
               onJumpToInsights={() => goToView('clients')}
               onOpenWorkspace={() => goToView('workspace')}
-              onAddExampleClient={() => { setExampleClientOpen(true); goToView('workspace'); }}
+              onAddExampleClient={() => setExampleClientOpen(true)}
               onOpenView={(v) => goToView(v)}
               onChat={(info) => handleOpenChat(info)}
               onRemoveDemoClients={async () => {
@@ -973,10 +976,6 @@ export default function Therapist() {
         return <TherapistMessagesView activeClients={activeClients} onOpenWorkspace={(clientUserId) => { setWorkspaceClientId(clientUserId); goToView('workspace'); }} />;
 
       case 'workspace':
-        if (exampleClientOpen) return <ExampleClientWorkspace
-          onRemove={() => { setExampleClientOpen(false); navigate('/therapist', { replace: true }); setActiveView('dashboard'); }}
-          onExit={() => { setExampleClientOpen(false); navigate('/therapist', { replace: true }); setActiveView('dashboard'); }}
-        />;
         return (
           <div className="px-5 pb-6 md:px-8 md:py-6 lg:px-10">
             <TherapistWorkspace
@@ -1078,6 +1077,13 @@ export default function Therapist() {
       </TherapistLayout>
 
       <TherapistUpgradeModal open={upgradeModalOpen} onOpenChange={setUpgradeModalOpen} reason={upgradeReason} />
+      <ExampleClientDialog
+        open={exampleClientOpen}
+        onOpenChange={setExampleClientOpen}
+        onAdded={() => { void fetchData(); checkSubscription(); }}
+        onOpenWorkspace={(clientId) => { setWorkspaceClientId(clientId); goToView('workspace'); }}
+        onOpenClients={() => goToView('clients')}
+      />
       <AddClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onAdd={handleAddClient} isInviting={inviting} canAddClient={!!subscriptionStatus && canAddClient} onUpgrade={() => { setUpgradeReason('limit_reached'); setUpgradeModalOpen(true); }} />
       <FirstClientGuide
         open={firstClientGuideOpen}

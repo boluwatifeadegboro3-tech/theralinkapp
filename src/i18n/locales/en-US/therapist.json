@@ -1934,8 +1934,8 @@
       "afternoon": "Good afternoon",
       "evening": "Good evening"
     },
-    "demoBanner": "You're exploring with a few sample clients.",
-    "removeDemoClients": "Remove demo clients",
+    "demoBanner": "You have an example client. It is imaginary and is never emailed.",
+    "removeDemoClients": "Remove example client",
     "removingDemoClients": "Removing…",
     "requestWaiting_one": "{{count}} client request waiting for your response",
     "requestWaiting_other": "{{count}} client requests waiting for your response",

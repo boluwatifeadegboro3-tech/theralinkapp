@@ -5,6 +5,7 @@ const ALLOWED_ORIGINS = [
   "https://theralinkapp.me",
   "https://www.theralinkapp.me",
   "https://theralinkapp.lovable.app",
+  "https://preview--theralinkapp.lovable.app",
   "https://id-preview--b78ebab1-2e1a-488f-b95f-c487bb4126ab.lovable.app",
 ];
 

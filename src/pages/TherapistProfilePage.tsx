@@ -182,13 +182,16 @@ export default function TherapistProfilePage() {
       // directory (not taking new clients, or not listed). Their profile
       // still opens, from the public profile view.
       if (!match) {
-        const [{ data: row }, { data: display }] = await Promise.all([
+        const [{ data: row }, { data: display }, { data: detailsRaw }] = await Promise.all([
           supabase.from('therapist_profiles_public')
             .select('id, nickname, therapist_bio, therapist_avatar_url, therapist_specialties, therapist_modalities, public_session_format, therapist_how_i_work, therapist_verified, free_consultation, lgbtq_affirming, therapist_fees_note, therapist_hourly_rate, therapist_currency')
             .eq('id', id)
             .maybeSingle(),
           (supabase.rpc as any)('get_connected_therapist_display', { p_therapist_user_id: id }).maybeSingle(),
+          // What the therapist filled in at sign-up, readable only by a client connected to them.
+          supabase.rpc('get_connected_therapist_details', { p_therapist_user_id: id }),
         ]);
+        const details = (detailsRaw ?? {}) as Record<string, any>;
         // The public view hides therapists not taking new clients, so a
         // connected client falls back to their therapist's connected display.
         if (row || display) {
@@ -199,15 +202,18 @@ export default function TherapistProfilePage() {
             nickname: r.nickname ?? null,
             public_display_name: d.display_name ?? null,
             public_bio: r.therapist_bio ?? d.bio ?? null,
-            public_region: null,
+            public_region: details.region ?? null,
             public_modality: r.therapist_modalities?.[0] ?? d.modality ?? null,
-            public_languages: null,
+            public_languages: details.languages?.length ? details.languages : null,
+            public_pronouns: details.pronouns ?? null,
+            public_qualifications: details.qualifications?.length ? details.qualifications : null,
+            public_years_experience: details.years_experience ?? null,
             therapist_avatar_url: d.avatar_url ?? r.therapist_avatar_url ?? null,
-            public_focus_areas: r.therapist_specialties ?? null,
+            public_focus_areas: details.focus_areas?.length ? details.focus_areas : r.therapist_specialties ?? null,
             therapist_specialties: r.therapist_specialties ?? null,
             therapist_modalities: r.therapist_modalities ?? null,
             public_session_format: r.public_session_format ?? null,
-            therapist_how_i_work: r.therapist_how_i_work ?? null,
+            therapist_how_i_work: r.therapist_how_i_work ?? details.how_i_work ?? null,
             therapist_verified: r.therapist_verified ?? null,
             free_consultation: r.free_consultation ?? null,
             lgbtq_affirming: r.lgbtq_affirming ?? null,

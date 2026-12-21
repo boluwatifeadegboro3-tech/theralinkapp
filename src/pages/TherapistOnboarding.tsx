@@ -1,3 +1,4 @@
+import { readGuestTherapistFile, saveGuestTherapistFile, clearGuestTherapistFiles } from '@/lib/guestTherapistFiles';
 import { readGuestTherapistDraft, writeGuestTherapistDraft, clearGuestTherapistDraft, missingTherapistItems } from '@/lib/guestTherapistOnboarding';
 import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect, useMemo, useRef, ReactNode } from 'react';
@@ -220,6 +221,7 @@ export default function TherapistOnboarding() {
   const adoptedDraft = useRef(false);
   const [draftReady, setDraftReady] = useState(false);
   const [adopted, setAdopted] = useState(false);
+  const [restoringFiles, setRestoringFiles] = useState(false);
   useEffect(() => {
     if (authLoading || (user && !profile)) return;
     const owner = user?.id ?? 'guest';
@@ -285,9 +287,9 @@ export default function TherapistOnboarding() {
       if (draft.answers.culturalExpertise !== undefined) setCulturalExpertise(draft.answers.culturalExpertise);
       if (user) {
         adoptedDraft.current = true;
-        // Uploads and agreement are completed/reconfirmed under the new account.
-        setAgreementAccepted(false);
-        const missing = missingTherapistItems({ ...answers, ...draft.answers, agreementAccepted: false, govIdPath: '', photoUrl: '' }, false, CHALLENGE_OTHER);
+        // They carry on where they stopped: the ID and photo picked earlier are uploaded
+        // under the new account (see the effect below), so only genuinely missing answers send them back.
+        const missing = missingTherapistItems({ ...answers, ...draft.answers, govIdPath: 'kept', photoUrl: 'kept' }, false, CHALLENGE_OTHER);
         setStep(missing[0]?.step ?? 9);
         clearGuestTherapistDraft();
         setAdopted(true);
@@ -388,6 +390,18 @@ export default function TherapistOnboarding() {
     setHydrated(true);
   }, [profile, hydrated, CHALLENGES, CHALLENGE_OTHER]);
 
+  // A guest who comes back to the questions sees the ID and photo they already picked.
+  useEffect(() => {
+    if (authLoading || user) return;
+    let cancelled = false;
+    void Promise.all([readGuestTherapistFile('govId'), readGuestTherapistFile('photo')]).then(([gov, photo]) => {
+      if (cancelled) return;
+      if (gov) setGovIdPath((current) => current || `on-device:${gov.name}`);
+      if (photo) setPhotoUrl((current) => current || URL.createObjectURL(photo));
+    });
+    return () => { cancelled = true; };
+  }, [authLoading, user]);
+
   // Prefill practice profile from step 1 answers when reaching step 3.
   useEffect(() => {
     if (step !== 3) return;
@@ -400,7 +414,13 @@ export default function TherapistOnboarding() {
     list.includes(val) ? list.filter((x) => x !== val) : [...list, val];
 
   const handlePhoto = async (file: File) => {
-    if (!user) return;
+    if (!user) {
+      // No account yet: keep the photo on this device and show it; it uploads once the account exists.
+      const kept = await saveGuestTherapistFile('photo', file);
+      if (!kept) { toast({ title: "We couldn't keep that photo", description: 'This browser is blocking storage. Try another browser, or turn off private browsing.', variant: 'destructive' }); return; }
+      setPhotoUrl(URL.createObjectURL(file));
+      return;
+    }
     setPhotoUploading(true);
     try {
       const ext = file.name.split('.').pop() || 'jpg';
@@ -415,9 +435,15 @@ export default function TherapistOnboarding() {
   };
 
   const uploadGovId = async (file: File) => {
-    if (!user) return;
     if (file.size > 10 * 1024 * 1024) {
       toast({ title: tr('onboarding.step2.govIdTooLargeTitle'), description: tr('onboarding.step2.govIdTooLargeDesc'), variant: 'destructive' });
+      return;
+    }
+    if (!user) {
+      // No account yet: the ID stays on this device until the account exists, then uploads to private storage.
+      const kept = await saveGuestTherapistFile('govId', file);
+      if (!kept) { toast({ title: "We couldn't keep that file", description: 'This browser is blocking storage. Try another browser, or turn off private browsing.', variant: 'destructive' }); return; }
+      setGovIdPath(`on-device:${file.name}`);
       return;
     }
     setIsUploadingGovId(true);
@@ -564,6 +590,20 @@ export default function TherapistOnboarding() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-shot: consume the adopted-draft marker before saving it to the server
     setAdopted(false);
     void autosave(true);
+    // The ID and photo picked before sign-up now go to the account. If they are not on
+    // this device (sign-up finished on another one), go to the step that asks for them.
+    setRestoringFiles(true);
+    void (async () => {
+      try {
+        const [gov, photo] = await Promise.all([readGuestTherapistFile('govId'), readGuestTherapistFile('photo')]);
+        if (gov) await uploadGovId(gov);
+        if (photo) await handlePhoto(photo);
+        await clearGuestTherapistFiles();
+        if (!gov) setStep(2); else if (!photo) setStep(3);
+      } finally {
+        setRestoringFiles(false);
+      }
+    })();
     // Save every adopted stage, including answers beyond the missing uploads.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [adopted, user?.id]);
@@ -948,7 +988,7 @@ export default function TherapistOnboarding() {
                       placeholder={tr('onboarding.step2.yearsExperiencePlaceholder')} />
                   </Field>
                   <Field label={tr('onboarding.step2.govIdLabel')} hint={tr('onboarding.step2.govIdHint')}>
-                    {guest ? <p className="text-sm text-muted-foreground">You'll add this right after creating your account</p> : <>
+                    <>
                     <label className="flex items-center justify-center gap-2 h-11 border border-dashed border-card-border rounded-lg cursor-pointer hover:bg-muted/40 text-sm">
                       <IdCard className="h-4 w-4" />
                       {isUploadingGovId
@@ -964,7 +1004,8 @@ export default function TherapistOnboarding() {
                         onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadGovId(f); e.target.value = ''; }}
                       />
                     </label>
-                    </>}
+                    {guest && govIdPath && <p className="mt-2 text-xs text-muted-foreground">{govIdPath.replace(/^on-device:/, '')} is kept on this device and uploads securely when your account is created.</p>}
+                    </>
                   </Field>
                   <div className="flex items-start gap-3 p-3 rounded-lg border border-card-border">
                     <Checkbox
@@ -986,14 +1027,14 @@ export default function TherapistOnboarding() {
               {step === 3 && (
                 <>
                   <Field label={tr('onboarding.step3.photoLabel')}>
-                    {guest ? <p className="text-sm text-muted-foreground">You'll add this right after creating your account</p> : <>
+                    <>
                     {photoUrl && <img src={photoUrl} alt="" className="w-20 h-20 rounded-full object-cover mb-2" />}
                     <div className="flex items-center gap-2">
                       <Input type="file" accept="image/*" disabled={photoUploading}
                         onChange={(e) => { const f = e.target.files?.[0]; if (f) handlePhoto(f); }} />
                       {photoUploading && <BrandLoader className="h-4 w-4 animate-spin text-muted-foreground" />}
                     </div>
-                    </>}
+                    </>
                   </Field>
                   <Field label={tr('onboarding.step3.displayNameLabel')}>
                     <Input value={displayName} onChange={(e) => setDisplayName(e.target.value)} maxLength={120} />
@@ -1397,6 +1438,7 @@ export default function TherapistOnboarding() {
               </Button>
             )}
           </div>
+          {restoringFiles && <p role="status" className="mt-3 text-center text-sm text-muted-foreground">Adding your ID and photo to your account…</p>}
           <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[12px] text-muted-foreground">
             <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             {guest ? tr('onboarding.savedOnPhone', { defaultValue: 'Saved on this device until you sign up' }) : tr('onboarding.progressSaved', { defaultValue: 'Your progress is saved' })}

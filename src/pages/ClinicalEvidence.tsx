@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { BackToTrust } from '@/components/legal/BackToTrust';
 
 const APPROACHES = [
   {
@@ -97,12 +98,7 @@ export default function ClinicalEvidence() {
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8 max-w-3xl">
         <div className="mb-6">
-          <Button variant="ghost" size="sm" asChild>
-            <Link to="/trust">
-              <ArrowLeft className="h-4 w-4 mr-1" />
-              Back to Trust Centre
-            </Link>
-          </Button>
+          <BackToTrust>Back to Trust Centre</BackToTrust>
         </div>
 
         <header className="space-y-3 mb-10">

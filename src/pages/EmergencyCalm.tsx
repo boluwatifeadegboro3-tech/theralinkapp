@@ -56,6 +56,7 @@ export default function EmergencyCalm() {
   const navigate = useNavigate();
   const { goBack } = useSmartBack('/dashboard');
   const reduceMotion = useReducedMotion();
+  const breathScale = reduceMotion ? { small: 0.95, large: 1.03 } : { small: 0.85, large: 1.08 };
   const [searchParams] = useSearchParams();
   const startParam = searchParams.get('start');
 
@@ -206,8 +207,10 @@ export default function EmergencyCalm() {
                 <motion.div
                   key={currentStep}
                   className="flex h-60 w-60 flex-col items-center justify-center rounded-full border-2 border-primary-foreground/40 bg-primary-foreground/15 shadow-[0_0_0_24px_hsl(var(--primary-foreground)/0.06)]"
-                  initial={false}
-                  animate={reduceMotion || !isPlaying ? undefined : { scale: step?.breatheIn ? [0.85, 1.08] : [1.08, 0.85] }}
+                  // Each breath starts from where the last one ended, so the circle visibly grows and shrinks.
+                  // The circle is the breathing guide itself, so it still moves (more gently) when the device asks for less motion.
+                  initial={{ scale: step?.breatheIn ? breathScale.small : breathScale.large }}
+                  animate={!isPlaying ? undefined : { scale: step?.breatheIn ? breathScale.large : breathScale.small }}
                   transition={{ duration: stepDuration, ease: 'easeInOut' }}
                   aria-live="polite"
                 >

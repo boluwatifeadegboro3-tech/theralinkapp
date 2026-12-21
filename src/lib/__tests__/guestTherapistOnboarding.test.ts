@@ -22,10 +22,11 @@ describe('guest therapist draft', () => {
     writeGuestTherapistDraft({ name: 7, languages: [9], slidingScale: 'yes', injected: true }, 2, 1000);
     expect(readGuestTherapistDraft(defaults, 1001)?.answers).toEqual({});
   });
-  it('defers uploads only for guests and requires the practice answer', () => {
+  it('asks for the ID and photo during the questions, before an account exists too', () => {
     const guest = missingTherapistItems({}, true, 'Other').map(x => x.label);
     const member = missingTherapistItems({}, false, 'Other').map(x => x.label);
-    expect(guest).not.toContain('Government ID'); expect(guest).not.toContain('Profile photo');
+    expect(guest).toContain('Government ID'); expect(guest).toContain('Profile photo');
+    expect(missingTherapistItems({ govIdPath: 'passport.pdf', photoUrl: 'blob:photo' }, true, 'Other').map(x => x.label)).not.toContain('Government ID');
     expect(member).toContain('Government ID'); expect(member).toContain('Profile photo');
     expect(guest).toContain('What therapy with you feels like (at least 30 characters)');
   });

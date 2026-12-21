@@ -261,11 +261,11 @@ export function HomeView({
 
       <SetupChecklist activeClientCount={activeClients.filter((c) => !c.is_demo).length} onInviteClick={onInviteClick} />
 
-      {onAddExampleClient && (
+      {onAddExampleClient && !hasDemoClients && (
         <section className="flex flex-col gap-4 rounded-[22px] border border-card-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6" aria-label="Explore with an example client">
           <div className="space-y-2">
             <h2 className="text-base font-semibold text-foreground">See how your workspace works</h2>
-            <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">Explore a fictional client’s week, session brief, notes and shared work. No invitation, payment or client place is used.</p>
+            <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">Invite an imaginary client to see the whole process: the invitation, the acceptance, your client list and the workspace. No email is sent and no client place is used.</p>
           </div>
           <button type="button" onClick={onAddExampleClient} className="min-h-11 shrink-0 rounded-full border border-border px-5 text-sm font-semibold text-primary hover:bg-muted">Add example client</button>
         </section>

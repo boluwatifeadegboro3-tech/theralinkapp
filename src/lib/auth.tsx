@@ -471,6 +471,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       sensitiveKeys.forEach(key => localStorage.removeItem(key));
 
       // Clear all daily quote-read markers (quote_read_YYYY-MM-DD)
+      // An ID or photo picked before sign-up must not stay on a shared device.
+      void import('@/lib/guestTherapistFiles').then((m) => m.clearGuestTherapistFiles()).catch(() => undefined);
       // Clear all autosaved journal/reflection drafts (theralink_draft_*)
       // Clear any prefilled inputs and continuity dismissals
       Object.keys(localStorage)

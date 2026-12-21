@@ -8360,6 +8360,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      _note_client_invite_waiting: {
+        Args: { _client: string; _therapist: string }
+        Returns: undefined
+      }
       _note_client_limit_attempt: {
         Args: { _therapist: string }
         Returns: undefined
@@ -8375,6 +8379,10 @@ export type Database = {
         Returns: string
       }
       account_exists_for_email: { Args: { _email: string }; Returns: boolean }
+      add_example_client: {
+        Args: { p_email?: string; p_name: string }
+        Returns: Json
+      }
       admin_approve_therapist_application: {
         Args: { _application_id: string }
         Returns: undefined
@@ -8804,6 +8812,10 @@ export type Database = {
           created_at: string
           wellbeing_inputs: Json
         }[]
+      }
+      get_connected_therapist_details: {
+        Args: { p_therapist_user_id: string }
+        Returns: Json
       }
       get_connected_therapist_display: {
         Args: { p_therapist_user_id: string }
