@@ -136,7 +136,7 @@ export function buildFallbackBrief(d: BriefDataset): string {
   const focus = safety.length ? 'Review the recorded safety concern before other topics.'
     : d.clientTopics[0] ? `Start with what they asked to talk about: ${d.clientTopics[0]}.`
     : d.carriedFromLastNote[0] ? `Pick up what you recorded last time: ${d.carriedFromLastNote[0]}`
-    : d.inTheirWords.length ? `Ask about their latest shared words (${d.inTheirWords.at(-1)!.date}): "${d.inTheirWords.at(-1)!.text}"`
+    : d.inTheirWords.length ? `Ask about their latest shared words (${d.inTheirWords[d.inTheirWords.length - 1].date}): "${d.inTheirWords[d.inTheirWords.length - 1].text}"`
     : d.practices.overdue[0] ? `Review the unfinished practice together: ${d.practices.overdue[0]}. Completion alone does not say what made it difficult.`
     : d.plan?.workingOn ? `Review the agreed work: ${d.plan.workingOn}. There are no new shared words to show how it went.` : '';
   const lines = [

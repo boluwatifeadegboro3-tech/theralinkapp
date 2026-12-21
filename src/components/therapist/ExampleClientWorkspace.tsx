@@ -65,9 +65,9 @@ export function ExampleClientWorkspace({ onRemove, onExit }: { onRemove: () => v
         {booking && <div role="status" className="rounded-2xl bg-muted/40 p-4 text-sm leading-relaxed">In a real workspace, Book opens the date and time form for this person. No real session can be booked for the example client. <button type="button" onClick={() => setBooking(false)} className="ml-2 min-h-11 font-semibold text-primary">Close booking example</button></div>}
       </header>
       <div role="tablist" aria-label="Example workspace sections" className="flex gap-2 overflow-x-auto pb-2">
-        {tabs.map((item) => <button type="button" role="tab" id={`example-tab-${item.replaceAll(' ', '-')}`} aria-controls="example-panel" aria-selected={tab === item} key={item} onClick={() => setTab(item)} className={`min-h-11 shrink-0 rounded-full px-5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${tab === item ? 'bg-primary text-primary-foreground' : 'bg-muted text-foreground'}`}>{item}</button>)}
+        {tabs.map((item) => <button type="button" role="tab" id={`example-tab-${item.replace(/ /g, '-')}`} aria-controls="example-panel" aria-selected={tab === item} key={item} onClick={() => setTab(item)} className={`min-h-11 shrink-0 rounded-full px-5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${tab === item ? 'bg-primary text-primary-foreground' : 'bg-muted text-foreground'}`}>{item}</button>)}
       </div>
-      <div id="example-panel" role="tabpanel" aria-labelledby={`example-tab-${tab.replaceAll(' ', '-')}`} className="space-y-6">
+      <div id="example-panel" role="tabpanel" aria-labelledby={`example-tab-${tab.replace(/ /g, '-')}`} className="space-y-6">
         {tab === 'Next session' && <><h2 className="font-display text-2xl text-foreground">Before Ella’s next session</h2><SessionBriefView brief={exampleBrief} /></>}
         {tab === 'Shared work' && <>
           <h2 className="font-display text-2xl text-foreground">Shared work</h2>
