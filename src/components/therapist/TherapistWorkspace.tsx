@@ -141,11 +141,10 @@ export function TherapistWorkspace({
   useEffect(() => {
     const validIds = activeClients.map(c => c.client_user_id);
     if (activeClients.length > 0 && !validIds.includes(selectedClientId)) {
-      const fromAddress = activeClients.find((c) => c.client_user_id === searchParams.get('client'));
-      if (fromAddress) { setSelectedClientId(fromAddress.client_user_id); setSelectedTCId(fromAddress.therapistClientId || ''); return; }
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- selectedClientId/selectedTCId are independently settable via handleClientChange, so this is a real state-correction sync (fall back to the first active client when the current selection becomes invalid), not derivable purely from props during render
-      setSelectedClientId(activeClients[0].client_user_id);
-      setSelectedTCId(activeClients[0].therapistClientId || '');
+      const target = activeClients.find((c) => c.client_user_id === new URLSearchParams(window.location.search).get('client')) ?? activeClients[0];
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- real state correction: adopt the address's client once the roster arrives, else fall back to the first active client
+      setSelectedClientId(target.client_user_id);
+      setSelectedTCId(target.therapistClientId || '');
     }
   }, [activeClients, selectedClientId]);
 
@@ -160,7 +159,7 @@ export function TherapistWorkspace({
   // Written only when the client or section changes, never when the address
   // itself changes: otherwise Back to Home was undone by this effect.
   const writeParams = useRef(setSearchParams);
-  writeParams.current = setSearchParams;
+  useEffect(() => { writeParams.current = setSearchParams; }, [setSearchParams]);
   useEffect(() => {
     if (!selectedClientId || initialTab) return;
     if (new URLSearchParams(window.location.search).get('view') !== 'workspace') return;

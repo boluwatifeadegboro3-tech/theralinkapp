@@ -186,8 +186,10 @@ export default function Therapist() {
       }
       const newParams = new URLSearchParams(searchParams);
       newParams.delete('tab');
-      newParams.delete('client');
-      navigate(`/therapist${newParams.toString() ? `?${newParams.toString()}` : ''}${window.location.hash}`, { replace: true });
+      // Keep the place in the address so a reload or a return from a preview restores it.
+      newParams.set('view', 'workspace');
+      if (clientParam) newParams.set('wtab', 'prep'); else newParams.delete('client');
+      navigate(`/therapist?${newParams.toString()}${window.location.hash}`, { replace: true });
     } else if (tabParam && CONSOLE_VIEWS.includes(tabParam as TherapistView)) {
       setActiveView(tabParam as TherapistView);
       if (tabParam === 'workspace' && clientParam) setWorkspaceClientId(clientParam);
@@ -196,8 +198,13 @@ export default function Therapist() {
       if (tabParam === 'clients' && clientParam) setClientsInitialClientId(clientParam);
       const newParams = new URLSearchParams(searchParams);
       newParams.delete('tab');
-      newParams.delete('client');
-      newParams.delete('wtab');
+      if (tabParam === 'workspace') {
+        // Keep the workspace's client and section in the address so a reload restores them.
+        newParams.set('view', 'workspace');
+      } else {
+        newParams.delete('client');
+        newParams.delete('wtab');
+      }
       navigate(`/therapist${newParams.toString() ? `?${newParams.toString()}` : ''}${window.location.hash}`, { replace: true });
     }
   }, [searchParams, navigate]);
@@ -238,6 +245,10 @@ export default function Therapist() {
       // the console's own home, not an exit, so show its dashboard rather
       // than whatever section happened to be active before the pop.
       setActiveView('dashboard');
+    } else if (!viewParam && navigationType === 'REPLACE' && !searchParams.has('tab') && !searchParams.has('chat')) {
+      // The workspace always carries `view=workspace`; a bare address while it
+      // is showing means Back left it with no earlier screen (opened by a link).
+      setActiveView((current) => (current === 'workspace' ? 'dashboard' : current));
     }
   }, [searchParams, navigationType]);
 

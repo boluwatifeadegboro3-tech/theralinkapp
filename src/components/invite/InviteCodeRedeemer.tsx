@@ -61,7 +61,9 @@ export function InviteCodeRedeemer({
   const [requestSentTo, setRequestSentTo] = useState<string | null>(null);
 
   const reasonText = (key: string) =>
-    (REASON_KEYS as readonly string[]).includes(key)
+    key === 'client_limit_reached'
+      ? "This therapist's client list is full right now, so you can't connect yet. They have been told that someone tried; please try again once they have made room."
+      : (REASON_KEYS as readonly string[]).includes(key)
       ? t(`inviteCodeRedeemer.reasons.${key}`)
       : t('inviteCodeRedeemer.fallbackError');
 
