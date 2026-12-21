@@ -178,7 +178,8 @@ export default function Invitation() {
     const { data, error } = legacy
       ? await supabase.rpc('accept_invite_token', { p_token: token })
       : await supabase.rpc('accept_client_invitation', { _token: token });
-    const result: { ok?: boolean; error?: string } = legacy ? { ok: !error } : (data ?? {}) as { ok?: boolean; error?: string };
+    // A legacy code answers with no therapist when that therapist's plan is full.
+    const result: { ok?: boolean; error?: string } = legacy ? (error ? { ok: false } : data ? { ok: true } : { ok: false, error: 'client_limit_reached' }) : (data ?? {}) as { ok?: boolean; error?: string };
     if (error || !result.ok) {
       const descByCode: Record<string, string> = {
         expired: t('invitationPage.errorExpired'),
@@ -187,6 +188,7 @@ export default function Invitation() {
         inviter_not_verified_therapist: t('invitationPage.errorNotTherapist'),
         not_found: t('invitationPage.errorNotFound'),
         unauthenticated: t('invitationPage.errorUnauthenticated'),
+        client_limit_reached: "This therapist's client list is full right now, so you can't connect yet. They have been told that someone tried; please try again once they have made room.",
       };
       const code = result.error || (error as any)?.message || '';
       toast({

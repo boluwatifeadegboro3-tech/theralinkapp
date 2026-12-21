@@ -42,6 +42,8 @@ export function inviteAcceptError(
       return { text: 'Your client needs to sign a sharing agreement and send a new invitation before you can connect.', wrongAccount: false };
     case 'accepted':
       return { text: 'This invitation has already been accepted from another account.', wrongAccount: false };
+    case 'client_limit_reached':
+      return { text: 'Your plan\'s client list is full, so this client cannot be connected yet. Upgrade your plan in the therapist console, then open this invitation again. It stays open until then.', wrongAccount: false };
     case 'cancelled':
     case 'declined':
     case 'expired':

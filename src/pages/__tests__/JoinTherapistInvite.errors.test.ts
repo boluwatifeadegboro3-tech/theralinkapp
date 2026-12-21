@@ -23,4 +23,10 @@ describe('therapist invitation: what the page says when connecting fails', () =>
     expect(failed.key).toBeUndefined();
     expect(failed.text).toMatch(/still open/);
   });
+  it('tells a therapist on a full plan to upgrade and that the invitation stays open', () => {
+    const message = inviteAcceptError('client_limit_reached', false);
+    expect(message.text).toMatch(/client list is full/i);
+    expect(message.text).toMatch(/upgrade/i);
+    expect(message.wrongAccount).toBe(false);
+  });
 });

@@ -8341,6 +8341,10 @@ export type Database = {
         Args: { p_circle_id: string }
         Returns: undefined
       }
+      _client_connection_blocked: {
+        Args: { _client: string; _therapist: string }
+        Returns: boolean
+      }
       _connect_client_invite: {
         Args: { _inv_id: string; _uid: string }
         Returns: string
@@ -8354,6 +8358,10 @@ export type Database = {
           _title: string
           _user_id: string
         }
+        Returns: undefined
+      }
+      _note_client_limit_attempt: {
+        Args: { _therapist: string }
         Returns: undefined
       }
       accept_client_invitation: { Args: { _token: string }; Returns: Json }
@@ -9150,6 +9158,10 @@ export type Database = {
         Returns: undefined
       }
       redeem_invite_code: { Args: { _code: string }; Returns: Json }
+      report_client_limit_attempt: {
+        Args: { _connection_id: string }
+        Returns: boolean
+      }
       resolve_invite_short_code: { Args: { p_code: string }; Returns: string }
       respond_to_therapist_invite: {
         Args: { _accept: boolean; _connection_id: string }

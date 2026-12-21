@@ -78,12 +78,17 @@ export function TherapistWorkspace({
   const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
-  const [, setSearchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  // The address remembers the open client and section, so a reload, a return
+  // from a preview tab or Back lands exactly where the clinician was.
+  const urlClient = searchParams.get('view') === 'workspace'
+    ? activeClients.find((c) => c.client_user_id === searchParams.get('client')) : undefined;
+  const startClient = urlClient ?? activeClients[0];
   const { t } = useTranslation('therapist');
   const reduceMotion = useReducedMotion();
-  const [selectedClientId, setSelectedClientId] = useState<string>(activeClients[0]?.client_user_id || '');
+  const [selectedClientId, setSelectedClientId] = useState<string>(startClient?.client_user_id || '');
   const [notesRefreshTrigger, setNotesRefreshTrigger] = useState(0);
-  const [selectedTCId, setSelectedTCId] = useState<string>(activeClients[0]?.therapistClientId || '');
+  const [selectedTCId, setSelectedTCId] = useState<string>(startClient?.therapistClientId || '');
 
   useEffect(() => {
     if (!initialClientId) return;
@@ -102,7 +107,9 @@ export function TherapistWorkspace({
   // (messages open from the Message button instead).
   type WorkspaceTab = 'prep' | 'shared' | 'clinical' | 'plan' | 'payments';
   const toTab = (tab: NonNullable<TherapistWorkspaceProps['initialTab']>): WorkspaceTab => (tab === 'activity' || tab === 'messages' ? 'prep' : tab);
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>(initialTab ? toTab(initialTab) : 'prep');
+  const urlTab = searchParams.get('view') === 'workspace' ? searchParams.get('wtab') : null;
+  const savedTab: WorkspaceTab | null = urlTab === 'prep' || urlTab === 'shared' || urlTab === 'clinical' || urlTab === 'plan' || urlTab === 'payments' ? urlTab : null;
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>(initialTab ? toTab(initialTab) : savedTab ?? 'prep');
   useEffect(() => {
     if (initialTab) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- activeTab is independently settable by the tab UI, so this is a real state-correction sync (apply a caller-requested initial tab once), not derivable purely from props during render
@@ -134,6 +141,8 @@ export function TherapistWorkspace({
   useEffect(() => {
     const validIds = activeClients.map(c => c.client_user_id);
     if (activeClients.length > 0 && !validIds.includes(selectedClientId)) {
+      const fromAddress = activeClients.find((c) => c.client_user_id === searchParams.get('client'));
+      if (fromAddress) { setSelectedClientId(fromAddress.client_user_id); setSelectedTCId(fromAddress.therapistClientId || ''); return; }
       // eslint-disable-next-line react-hooks/set-state-in-effect -- selectedClientId/selectedTCId are independently settable via handleClientChange, so this is a real state-correction sync (fall back to the first active client when the current selection becomes invalid), not derivable purely from props during render
       setSelectedClientId(activeClients[0].client_user_id);
       setSelectedTCId(activeClients[0].therapistClientId || '');
@@ -148,9 +157,14 @@ export function TherapistWorkspace({
 
   // A resource preview opens a separate tab. Keep this tab's client/section
   // in its address so browser restoration cannot send it back to Home.
+  // Written only when the client or section changes, never when the address
+  // itself changes: otherwise Back to Home was undone by this effect.
+  const writeParams = useRef(setSearchParams);
+  writeParams.current = setSearchParams;
   useEffect(() => {
     if (!selectedClientId || initialTab) return;
-    setSearchParams((previous) => {
+    if (new URLSearchParams(window.location.search).get('view') !== 'workspace') return;
+    writeParams.current((previous) => {
       if (previous.get('view') === 'workspace' && previous.get('client') === selectedClientId && previous.get('wtab') === activeTab) return previous;
       const next = new URLSearchParams(previous);
       next.set('view', 'workspace');
@@ -158,7 +172,7 @@ export function TherapistWorkspace({
       next.set('wtab', activeTab);
       return next;
     }, { replace: true });
-  }, [selectedClientId, activeTab, initialTab, setSearchParams]);
+  }, [selectedClientId, activeTab, initialTab]);
 
   useEffect(() => {
     if (!selectedTCId || !user) return;

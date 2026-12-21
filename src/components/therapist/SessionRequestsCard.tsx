@@ -336,7 +336,11 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
       .eq('status', 'pending')
       .select('id');
     setBusy(null);
-    if (error) { toast({ title: t('sessionRequestsCard.errorTitle'), description: t('sessionRequestsCard.couldNotUpdateRequest'), variant: 'destructive' }); return; }
+    if (error) {
+      const full = /client limit reached/i.test(error.message || '');
+      toast({ title: full ? t('console.addClient.limitReachedTitle', "You've reached your plan's client limit") : t('sessionRequestsCard.errorTitle'), description: full ? 'Upgrade your plan to accept this client. Their request stays here until you do.' : t('sessionRequestsCard.couldNotUpdateRequest'), variant: 'destructive' });
+      return;
+    }
     if (!updated || updated.length === 0) {
       toast({ title: t('sessionRequestsCard.alreadyHandledTitle'), description: t('sessionRequestsCard.alreadyHandledDesc') });
       setPreviewId(null);

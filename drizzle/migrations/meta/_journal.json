@@ -617,6 +617,20 @@
       "when": 1797642325688,
       "tag": "0087_fee_needs_card_payments",
       "breakpoints": true
+    },
+    {
+      "idx": 88,
+      "version": "7",
+      "when": 1797813158780,
+      "tag": "0088_client_limit_attempt_notices",
+      "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "7",
+      "when": 1797813202776,
+      "tag": "0089_client_limit_notice_route",
+      "breakpoints": true
     }
   ]
 }
