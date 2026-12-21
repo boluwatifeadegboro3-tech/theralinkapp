@@ -58,3 +58,8 @@ export async function readGuestTherapistFile(kind: GuestTherapistFileKind, now =
 export async function clearGuestTherapistFiles(): Promise<void> {
   await run('readwrite', (store) => store.clear());
 }
+
+/** Deletes kept files older than a day. Runs when the app starts, so an abandoned sign-up never leaves an ID behind. */
+export async function purgeExpiredGuestTherapistFiles(now = Date.now()): Promise<void> {
+  await Promise.all((['govId', 'photo'] as const).map((kind) => readGuestTherapistFile(kind, now)));
+}

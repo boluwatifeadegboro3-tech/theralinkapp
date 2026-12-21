@@ -327,4 +327,4 @@ const handler = async (req: Request): Promise<Response> => {
   }
 };
 
-if (import.meta.main) serve(handler);
+serve(handler);

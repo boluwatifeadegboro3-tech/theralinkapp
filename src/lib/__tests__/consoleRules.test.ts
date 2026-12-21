@@ -23,4 +23,8 @@ describe('therapist console entry', () => {
     expect(shouldResetConsoleEntry('POP', params('view=workspace&client=abc&wtab=clinical'), 0)).toBe(false);
     expect(shouldResetConsoleEntry('POP', params('view=workspace'), 2)).toBe(false);
   });
+  it('keeps the screen a therapist returns to from Stripe, then resets a later plain reload', () => {
+    expect(shouldResetConsoleEntry('POP', new URLSearchParams('view=admin&billingTab=getting-paid&payments=return'), 0)).toBe(false);
+    expect(shouldResetConsoleEntry('POP', new URLSearchParams('view=admin&billingTab=getting-paid'), 0)).toBe(true);
+  });
 });

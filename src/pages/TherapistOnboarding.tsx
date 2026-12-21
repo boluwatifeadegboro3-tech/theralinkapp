@@ -394,6 +394,8 @@ export default function TherapistOnboarding() {
   useEffect(() => {
     if (authLoading || user) return;
     let cancelled = false;
+    // Files belong to the answers they were picked with: no saved answers on this device, no files either.
+    if (!readGuestTherapistDraft(answers)) { void clearGuestTherapistFiles(); return; }
     void Promise.all([readGuestTherapistFile('govId'), readGuestTherapistFile('photo')]).then(([gov, photo]) => {
       if (cancelled) return;
       if (gov) setGovIdPath((current) => current || `on-device:${gov.name}`);
