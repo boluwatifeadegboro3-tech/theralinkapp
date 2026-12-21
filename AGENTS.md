@@ -69,6 +69,3 @@
 - Client message sends are checked by `client_can_message` (security definer), because clients cannot read their therapist's profile row; never join `profiles` directly inside a client-side RLS policy.
 - The intake form is filled in once, with the connection request; after connecting, Care plan only offers to edit it. Therapist shares show to clients in Care plan under "From {therapist name}", and the share form names each person, never "client".
 - Live screens rely on tables in the `supabase_realtime` publication; when a screen subscribes to a new table, add it to the publication in the same change.
-- Files a therapist applicant picks before sign-up (ID, photo) live only in the on-device store in `src/lib/guestTherapistFiles.ts` (one day, cleared on sign-out) and upload after adoption, so nothing reaches storage without an account.
-- "Bring to my next session" notes are a title line plus `Label: value` lines built by `buildSessionTopicDetail` and read by `parseSessionTopic` (`src/lib/sessionTopics.ts`); SessionAgenda renders both that and older one-line topics.
-- An invited person is connected by `acceptPendingInvitation` at the end of client onboarding (stored invite token), never by a review screen; finished invitation screens are marked gone (`markRouteGone`) so Back skips them.
