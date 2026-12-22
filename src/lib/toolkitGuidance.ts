@@ -40,6 +40,10 @@ export const TOOL_WHEN_TO_USE: Record<string, string> = {
   'energy-and-masking': 'You feel drained from masking or sensory overload and want to protect your energy.',
   'drinking-check': 'You are drinking more than you want to and would like to change it.',
   'after-betrayal': 'You have found out about a betrayal and everything feels upside down.',
+  'know-your-window': 'Feelings swing between overwhelmed and numb, and you want to know your signs and what helps.',
+  'coming-back-to-now': 'You sometimes feel far away, unreal or not in your body.',
+  'prepare-for-appointment': 'A medical appointment or procedure is coming up and it brings back fear.',
+  'carrying-what-happened': 'You did or saw something that went against your values and the guilt will not ease.',
   // Patterns
   'behaviour-log': 'Your mood is low and you have stopped doing things. Plan small activities that help.',
   'rumination-timer': 'You overthink for hours. Give worry a set time, then move on with your day.',

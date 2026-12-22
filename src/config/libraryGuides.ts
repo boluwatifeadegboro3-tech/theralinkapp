@@ -1,7 +1,9 @@
 import { DEEP_GUIDES } from './libraryGuidesDeep';
 import { GUIDE_REWRITES } from './libraryGuideRewrites';
 import { WELLBEING_MAP_GUIDES } from './humanWellbeingMap';
-import { CLINICAL_GUIDES } from './libraryGuidesClinical';
+import { CLINICAL_GUIDES as CLINICAL_1 } from './libraryGuidesClinical';
+import { CLINICAL_GUIDES_2 } from './libraryGuidesClinical2';
+const CLINICAL_GUIDES = [...CLINICAL_1, ...CLINICAL_GUIDES_2];
 /**
  * Library reading guides. Plain-English summaries of well-established
  * psychological ideas, each with the published sources they draw on and a
@@ -79,6 +81,7 @@ export interface LibraryGuide {
 
 /** Ordered subtopics for categories that group their guides. */
 export const LIBRARY_SUBTOPICS: Partial<Record<LibraryGuideCategory, string[]>> = {
+  'trauma-informed': ['Understanding trauma', 'Childhood experiences', 'Complex and long-term trauma', 'Abuse and violence'],
   relationships: ['Breakups and endings', 'Conflict and communication', 'Closeness and distance', 'Trust and betrayal', 'Family'],
   'work-and-money': ['Work and study stress'],
   'body-image-and-eating': ['Body image', 'Food and feelings'],
