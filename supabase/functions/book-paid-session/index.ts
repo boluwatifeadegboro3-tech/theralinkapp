@@ -265,6 +265,10 @@ Deno.serve(async (req) => {
     return json({ url: session.url, charge_id: charge.id });
   } catch (e) {
     console.error("[book-paid-session]", e instanceof Error ? e.message : e);
+    // Card payments have a minimum (about 0.50 US dollars in any currency).
+    const code = (e as { code?: string } | null)?.code;
+    if (code === "amount_too_small") return json({ error: "This session fee is below the smallest amount cards can pay (about 0.50 US dollars). Please ask your therapist to raise it." }, 400);
+    if (code === "amount_too_large") return json({ error: "This session fee is above the largest amount cards can pay." }, 400);
     return json({ error: "Something went wrong. Please try again." }, 500);
   }
 });

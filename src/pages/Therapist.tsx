@@ -544,6 +544,7 @@ export default function Therapist() {
     // Access is decided by RequireTherapist (role, or an approved application
     // while the role catches up). Gating on the role again here left approved
     // therapists without the role row on an endless loading screen.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads the console's data once a user is known
     if (user) fetchData();
   }, [user, fetchData]);
 

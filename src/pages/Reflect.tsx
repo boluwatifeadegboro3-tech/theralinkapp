@@ -24,12 +24,12 @@ export default function Reflect() {
   const navigate = useNavigate();
   const { goBack } = useSmartBack('/dashboard');
   const { user } = useAuth();
-  const [q1, setQ1] = useState('');
+  const [q1, setQ1] = useState(() => t('reflectPage.defaultQ1'));
   const [a1, setA1] = useState('');
   const [q2, setQ2] = useState('');
   const [a2, setA2] = useState('');
   const [step, setStep] = useState<1 | 2>(1);
-  const [loadingQ1, setLoadingQ1] = useState(true);
+  const [loadingQ1] = useState(false);
   const [loadingQ2, setLoadingQ2] = useState(false);
   const [saving, setSaving] = useState(false);
   const fetchedRef = useRef(false);
@@ -37,22 +37,24 @@ export default function Reflect() {
   // Back from the second question returns to the first, keeping both answers.
   const back = () => (step === 2 ? setStep(1) : goBack());
 
+  // The first question shows straight away (never a blank page while the
+  // personal question loads); a personal one replaces it only if it arrives
+  // quickly and nothing has been written yet.
+  const a1Ref = useRef('');
+  useEffect(() => { a1Ref.current = a1; }, [a1]);
   useEffect(() => {
     if (fetchedRef.current || !user) return;
     fetchedRef.current = true;
-    (async () => {
-      try {
-        const { data, error } = await supabase.functions.invoke('generate-reflection-prompts', {
-          body: { stage: 'question', language: i18n.language },
-        });
-        if (error) throw error;
-        setQ1(data?.question || t('reflectPage.defaultQ1'));
-      } catch {
-        setQ1(t('reflectPage.defaultQ1'));
-      } finally {
-        setLoadingQ1(false);
-      }
-    })();
+    const started = Date.now();
+    supabase.functions
+      .invoke('generate-reflection-prompts', { body: { stage: 'question', language: i18n.language } })
+      .then(({ data, error }) => {
+        if (error || !data?.question) return;
+        if (Date.now() - started > 4000 || a1Ref.current.trim()) return;
+        setQ1(data.question);
+      })
+      .catch(() => { /* the default question stays */ });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- one fetch per visit
   }, [user, t, i18n.language]);
 
   const handleDoneQ1 = async () => {
@@ -61,9 +63,12 @@ export default function Reflect() {
     if (q2) { setStep(2); return; }
     setLoadingQ2(true);
     try {
-      const { data, error } = await supabase.functions.invoke('generate-reflection-prompts', {
-        body: { stage: 'followup', q1, a1, language: i18n.language },
-      });
+      const { data, error } = await Promise.race([
+        supabase.functions.invoke('generate-reflection-prompts', {
+          body: { stage: 'followup', q1, a1, language: i18n.language },
+        }),
+        new Promise<{ data: null; error: Error }>((resolve) => setTimeout(() => resolve({ data: null, error: new Error('timeout') }), 8000)),
+      ]);
       if (error) throw error;
       setQ2(data?.question || t('reflectPage.defaultQ2'));
     } catch {
@@ -189,13 +194,15 @@ export default function Reflect() {
                     onChange={(e) => setA1(e.target.value)}
                     aria-label={q1}
                     autoFocus
-                    rows={8}
+                    rows={6}
                     placeholder={t('reflectPage.placeholder1')}
                     style={{
                       width: '100%',
-                      border: 'none',
+                      border: '1px solid hsl(var(--border))',
+                      borderRadius: 18,
+                      padding: '14px 16px',
                       outline: 'none',
-                      background: 'transparent',
+                      background: 'hsl(var(--card))',
                       fontFamily: 'var(--font-sans)',
                       fontSize: 15,
                       color: INK,
@@ -204,17 +211,17 @@ export default function Reflect() {
                     }}
                   />
                   <ReflectPromptSuggestions onPick={(text) => setA1((prev) => prev ? prev : text)} />
-                  {a1.trim() && (
+                  {(
                     <div style={{ display: 'flex', justifyContent: 'center', marginTop: 24 }}>
                       <button
                         type="button"
                         onClick={handleDoneQ1}
-                        disabled={loadingQ2}
+                        disabled={loadingQ2 || !a1.trim()}
                         style={{
                           background: SAGE, color: CREAM, border: 'none',
                           padding: '10px 28px', borderRadius: 999,
                           fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 500,
-                          cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 8,
+                          cursor: a1.trim() ? 'pointer' : 'default', display: 'inline-flex', opacity: a1.trim() ? 1 : 0.45, alignItems: 'center', gap: 8,
                         }}
                       >
                         {loadingQ2 ? <BrandLoader className="h-4 w-4 animate-spin" /> : t('reflectPage.done')}
@@ -251,13 +258,15 @@ export default function Reflect() {
                 onChange={(e) => setA2(e.target.value)}
                 aria-label={q2}
                 autoFocus
-                rows={8}
+                rows={6}
                 placeholder={t('reflectPage.placeholder2')}
                 style={{
                   width: '100%',
-                  border: 'none',
+                  border: '1px solid hsl(var(--border))',
+                  borderRadius: 18,
+                  padding: '14px 16px',
                   outline: 'none',
-                  background: 'transparent',
+                  background: 'hsl(var(--card))',
                   fontFamily: 'var(--font-sans)',
                   fontSize: 15,
                   color: INK,
@@ -265,17 +274,17 @@ export default function Reflect() {
                   resize: 'none',
                 }}
               />
-              {a2.trim() && (
+              {(
                 <div style={{ display: 'flex', justifyContent: 'center', marginTop: 24 }}>
                   <button
                     type="button"
                     onClick={handleDoneQ2}
-                    disabled={saving}
+                    disabled={saving || !a2.trim()}
                     style={{
                       background: SAGE, color: CREAM, border: 'none',
                       padding: '10px 28px', borderRadius: 999,
                       fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 500,
-                      cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 8,
+                      cursor: a2.trim() ? 'pointer' : 'default', display: 'inline-flex', opacity: a2.trim() ? 1 : 0.45, alignItems: 'center', gap: 8,
                     }}
                   >
                     {saving ? <BrandLoader className="h-4 w-4 animate-spin" /> : t('reflectPage.saveReflection')}
