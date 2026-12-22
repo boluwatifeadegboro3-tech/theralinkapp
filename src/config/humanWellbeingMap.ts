@@ -651,7 +651,7 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
   {
     "id": "attention-neurodivergence",
     "title": "Attention, focus and neurodivergent experiences",
-    "category": "healthy-habits",
+    "category": "neurodivergence",
     "topics": [
       {
         "title": "Executive dysfunction and task paralysis",
@@ -679,7 +679,7 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
   {
     "id": "habits-compulsions",
     "title": "Habits, compulsions and addictive behaviours",
-    "category": "healthy-habits",
+    "category": "addiction-and-recovery",
     "topics": [
       {
         "title": "Habits as responses to a need",

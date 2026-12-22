@@ -1,6 +1,7 @@
 import { DEEP_GUIDES } from './libraryGuidesDeep';
 import { GUIDE_REWRITES } from './libraryGuideRewrites';
 import { WELLBEING_MAP_GUIDES } from './humanWellbeingMap';
+import { CLINICAL_GUIDES } from './libraryGuidesClinical';
 /**
  * Library reading guides. Plain-English summaries of well-established
  * psychological ideas, each with the published sources they draw on and a
@@ -51,7 +52,9 @@ export type LibraryGuideCategory =
   | 'identity-and-meaning'
   | 'parenting'
   | 'pressure-and-overload'
-  | 'body-image-and-eating';
+  | 'body-image-and-eating'
+  | 'neurodivergence'
+  | 'addiction-and-recovery';
 
 export interface LibraryGuide {
   id: string;
@@ -76,7 +79,7 @@ export interface LibraryGuide {
 
 /** Ordered subtopics for categories that group their guides. */
 export const LIBRARY_SUBTOPICS: Partial<Record<LibraryGuideCategory, string[]>> = {
-  relationships: ['Breakups and endings', 'Conflict and communication', 'Closeness and distance', 'Family'],
+  relationships: ['Breakups and endings', 'Conflict and communication', 'Closeness and distance', 'Trust and betrayal', 'Family'],
   'work-and-money': ['Work and study stress'],
   'body-image-and-eating': ['Body image', 'Food and feelings'],
   'pressure-and-overload': [
@@ -106,7 +109,7 @@ export const LIBRARY_GUIDE_CATEGORIES: LibraryGuideCategory[] = [
   'relationships', 'self-esteem', 'boundaries', 'grief', 'healthy-habits',
   'trauma-informed', 'loneliness', 'life-transitions',
   'work-and-money', 'identity-and-meaning', 'parenting', 'pressure-and-overload',
-  'body-image-and-eating',
+  'body-image-and-eating', 'neurodivergence', 'addiction-and-recovery',
 ];
 
 export const LIBRARY_GUIDES: LibraryGuide[] = [
@@ -1133,6 +1136,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
     ],
   },
   ...DEEP_GUIDES,
+  ...CLINICAL_GUIDES,
   ...WELLBEING_MAP_GUIDES,
   {
     id: 'social-anxiety',
@@ -1411,6 +1415,8 @@ const THEME_DEPTH: Record<LibraryGuideCategory, { everyday: string; support: str
   'identity-and-meaning': { everyday: "Questions about who you are and what matters often surface at turning points. Noticing what you care about in small daily choices can be a gentle way to explore them.", support: "If questions about identity bring distress, rejection or unsafe situations, an affirming therapist or community service can offer support." },
   parenting: { everyday: "Parenting stress shows up in rushed mornings and bedtime battles. Pausing for one breath before you respond, and repairing afterwards when things go wrong, matters more than getting it right every time.", support: "If you feel unable to cope, low after having a baby, or worried about your child's safety or your own, speak to your health visitor, GP or a parenting service." },
   'pressure-and-overload': { everyday: "Overload often looks like jumping between tasks, forgetting things and feeling behind all day. Choosing one next step, and letting the rest wait, is a real skill, not laziness.", support: "If pressure has led to exhaustion, panic or feeling unable to stop, talk to your GP, your employer or place of study, and a therapist." },
+  neurodivergence: { everyday: "Working with your brain often looks like small adjustments: a visible timer, headphones on a busy train, written instructions, or time alone after a social day. These are ways of meeting real needs, not giving in.", support: "If you think you may be neurodivergent, or daily life feels much harder than it should, ask your GP about an assessment and look for neurodiversity-affirming support." },
+  'addiction-and-recovery': { everyday: "Changing a habit like drinking, gambling or scrolling usually starts with noticing when and why it happens. Planning for your hardest moments helps more than relying on willpower.", support: "If you cannot cut down despite trying, get withdrawal symptoms, or the habit is harming your health, money or relationships, speak to your GP or a specialist service. Support works." },
   'body-image-and-eating': { everyday: "Body worries can show up in mirror checking, comparing yourself online, or skipping meals before events. Treating your body with ordinary care, regardless of how it looks today, helps loosen their hold.", support: "If eating feels out of control, you are restricting, bingeing or purging, or your weight is changing quickly, please speak to your GP or an eating disorder service early. Help works best sooner." },
 };
 
@@ -1425,7 +1431,7 @@ for (const guide of LIBRARY_GUIDES) {
 }
 
 for (const guide of LIBRARY_GUIDES) {
-  if (guide.id.startsWith('wellbeing-') || GUIDE_REWRITES[guide.id]) continue;
+  if (guide.id.startsWith('wellbeing-') || GUIDE_REWRITES[guide.id] || CLINICAL_GUIDES.includes(guide)) continue;
   const depth = THEME_DEPTH[guide.category];
   if (!depth || guide.sections.some((sec) => sec.heading === 'In everyday life')) continue;
   guide.sections.push(

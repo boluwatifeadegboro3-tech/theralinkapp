@@ -62,6 +62,11 @@
             "title": "Comparison check",
             "description": "When someone else seems ahead of you",
             "time": "4 min"
+          },
+          "ride-out-a-compulsion": {
+            "title": "Ride out a compulsion",
+            "description": "Delay or drop a compulsion and see what happens",
+            "time": "6 min"
           }
         }
       },
@@ -124,6 +129,16 @@
             "title": "What is under the anger",
             "description": "Find the quieter feeling and what you need",
             "time": "5 min"
+          },
+          "needs-you-missed": {
+            "title": "What I needed then",
+            "description": "Link a strong reaction to a need from growing up",
+            "time": "6 min"
+          },
+          "after-betrayal": {
+            "title": "After a betrayal",
+            "description": "Sort what you know, need and can leave for now",
+            "time": "7 min"
           }
         }
       },
@@ -191,6 +206,21 @@
             "title": "Letter to someone you miss",
             "description": "Say what was left unsaid. Never sent.",
             "time": "10 min"
+          },
+          "adhd-day-setup": {
+            "title": "Set up your day your way",
+            "description": "Plan a day that fits how your attention works",
+            "time": "5 min"
+          },
+          "energy-and-masking": {
+            "title": "Energy and masking map",
+            "description": "See what drains and refills your energy",
+            "time": "6 min"
+          },
+          "drinking-check": {
+            "title": "Look at your drinking",
+            "description": "Set a goal and plan for risky moments",
+            "time": "7 min"
           }
         }
       },
