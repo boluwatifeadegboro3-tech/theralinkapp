@@ -36,6 +36,7 @@ import betweenPhoto from '@/assets/topic-grounding.webp';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { useSavedSessionFee } from '@/hooks/useSavedSessionFee';
 import { chargeableFee, formatSessionFee } from '@/lib/sessionFee';
+import { useApproxLocalPrice, RATES_CREDIT_URL } from '@/lib/localCurrency';
 import { AboutMyTherapist } from '@/components/client/AboutMyTherapist';
 import { assignmentRoute, externalAssignmentUrl, opensExternally } from '@/lib/assignmentRoutes';
 
@@ -181,6 +182,8 @@ export default function MyTherapist() {
   const freeIntro = !!connectionIdForIntro && freeIntroFor === connectionIdForIntro;
   const usingFreeIntro = freeIntro && !rescheduleOriginalSession;
   const requestFee = usingFreeIntro ? null : sessionFee;
+  // Roughly what the fee is in the client's own currency (display only).
+  const approxFee = useApproxLocalPrice(sessionFee);
 
   useEffect(() => {
     if (!user) return;
@@ -991,6 +994,11 @@ export default function MyTherapist() {
                     {t('myTherapist.feeNotice', 'Sessions with {{name}} cost {{fee}}. You pay by card when you send a request, and the payment goes straight to {{name}}.', { name: connection.therapistName, fee: formatSessionFee(sessionFee) })}
                   </p>
                 )}
+                {sessionFee && approxFee && (
+                  <p className="-mt-2 text-[13px] text-muted-foreground">
+                    {t('myTherapist.feeApproxShort', 'About {{approx}}', { approx: approxFee })} · <a href={RATES_CREDIT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{t('myTherapist.ratesCredit', 'Rates by ExchangeRate-API')}</a>
+                  </p>
+                )}
                 {loadingAvailability ? (
                   <div className="flex items-center justify-center py-6">
                     <BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" />
@@ -1202,6 +1210,7 @@ export default function MyTherapist() {
               <li className="flex items-start gap-2.5">
                 <CreditCard className="mt-0.5 h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
                 {t('myTherapist.payFirst', 'You pay now and {{name}} gets your request.', { name: connection.therapistName })}
+                {approxFee && <span className="block text-muted-foreground">{t('myTherapist.payApprox', 'About {{approx}} in your currency. Your bank converts it, so {{name}} gets the full fee.', { approx: approxFee, name: connection.therapistName })} <a href={RATES_CREDIT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{t('myTherapist.ratesCredit', 'Rates by ExchangeRate-API')}</a></span>}
               </li>
               <li className="flex items-start gap-2.5">
                 <RotateCcw className="mt-0.5 h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
