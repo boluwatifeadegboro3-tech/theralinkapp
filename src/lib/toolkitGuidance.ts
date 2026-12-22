@@ -34,6 +34,12 @@ export const TOOL_WHEN_TO_USE: Record<string, string> = {
   'three-good-things': 'Your days feel flat and you want to notice what is going right.',
   'letter-someone-you-miss': 'You are missing someone you have lost or are apart from.',
   'ask-for-what-you-need': 'You need to ask someone for something or say no, and want the words ready.',
+  'needs-you-missed': 'A reaction felt bigger than the moment, and you want to understand the need underneath it.',
+  'ride-out-a-compulsion': 'An unwanted thought keeps pushing you to check, wash, ask or go over it.',
+  'adhd-day-setup': 'Starting things is hard and you want a day that works with how your attention works.',
+  'energy-and-masking': 'You feel drained from masking or sensory overload and want to protect your energy.',
+  'drinking-check': 'You are drinking more than you want to and would like to change it.',
+  'after-betrayal': 'You have found out about a betrayal and everything feels upside down.',
   // Patterns
   'behaviour-log': 'Your mood is low and you have stopped doing things. Plan small activities that help.',
   'rumination-timer': 'You overthink for hours. Give worry a set time, then move on with your day.',

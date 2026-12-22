@@ -21,6 +21,7 @@ import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNe
 import { SleepWindDown } from './sleep';
 import { RejectionReframe } from './rejection';
 import { ButterflyTap, ParkTheWorry, OneSmallWin, ReachOutDraft } from './new-exercises/quickReliefExtra';
+import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal } from './new-exercises/clinicalExercises';
 import { KindToYourself, TestAWorry, SolveOneProblem, UnderTheAnger, LetterToSomeoneYouMiss, ComparisonCheck, AskForWhatYouNeed, ThreeGoodThings } from './new-exercises/moreExercises';
 
 export interface ToolDef {
@@ -64,6 +65,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'park-the-worry', component: <ParkTheWorry /> },
       { id: 'test-a-worry', component: <TestAWorry /> },
       { id: 'comparison-check', component: <ComparisonCheck /> },
+      { id: 'ride-out-a-compulsion', component: <RideOutACompulsion /> },
     ],
   },
   {
@@ -80,6 +82,8 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'butterfly-tap', component: <ButterflyTap /> },
       { id: 'kind-to-yourself', component: <KindToYourself /> },
       { id: 'under-the-anger', component: <UnderTheAnger /> },
+      { id: 'needs-you-missed', component: <NeedsYouMissed /> },
+      { id: 'after-betrayal', component: <AfterBetrayal /> },
     ],
   },
   {
@@ -97,6 +101,9 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'solve-one-problem', component: <SolveOneProblem /> },
       { id: 'three-good-things', component: <ThreeGoodThings /> },
       { id: 'letter-someone-you-miss', component: <LetterToSomeoneYouMiss /> },
+      { id: 'adhd-day-setup', component: <AdhdDaySetup /> },
+      { id: 'energy-and-masking', component: <EnergyAndMasking /> },
+      { id: 'drinking-check', component: <DrinkingCheck /> },
     ],
   },
   {
@@ -246,20 +253,20 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
       'thought-loop-break', 'self-doubt-steady', 'shame-ease', 'guilt-check', 'park-the-worry',
       'pressure-fear-of-failure', 'pressure-saying-no', 'pressure-rest-guilt', 'pressure-feeling-stuck', 'pressure-starting-again', 'pressure-not-enough',
       'pressure-disappointing-people', 'pressure-all-or-nothing', 'pressure-too-hard-on-yourself', 'pressure-overthinking-exhaustion', 'pressure-control-everything', 'pressure-asking-for-help', 'pressure-life-figured-out',
-      'test-a-worry', 'kind-to-yourself', 'comparison-check',
+      'test-a-worry', 'kind-to-yourself', 'comparison-check', 'ride-out-a-compulsion',
     ],
   },
   {
     id: 'running-empty',
-    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win', 'solve-one-problem', 'three-good-things'],
+    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win', 'solve-one-problem', 'three-good-things', 'adhd-day-setup', 'energy-and-masking'],
   },
   {
     id: 'new-habit',
-    toolIds: ['habit-tracker', 'micro-goals', 'change-readiness', 'values-compass'],
+    toolIds: ['habit-tracker', 'micro-goals', 'change-readiness', 'values-compass', 'drinking-check'],
   },
   {
     id: 'relationships',
-    toolIds: ['boundary-builder', 'communication-templates', 'social-confidence', 'attachment-styles', 'lonely-ease', 'reach-out', 'jealousy-settle', 'after-argument-cool', 'homesick-comfort', 'ask-for-what-you-need', 'under-the-anger'],
+    toolIds: ['boundary-builder', 'communication-templates', 'social-confidence', 'attachment-styles', 'lonely-ease', 'reach-out', 'jealousy-settle', 'after-argument-cool', 'homesick-comfort', 'ask-for-what-you-need', 'under-the-anger', 'after-betrayal', 'needs-you-missed'],
   },
   {
     id: 'therapy-prep',

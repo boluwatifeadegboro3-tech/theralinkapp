@@ -115,6 +115,12 @@ const MAP: Record<string, ToolRouteEntry> = {
   three_good_things: { itemKey: 'exercise', route: '/tools?tool=three-good-things', category: 'behaviourChange', isTool: true },
   letter_someone_you_miss: { itemKey: 'exercise', route: '/tools?tool=letter-someone-you-miss', category: 'emotions', isTool: true },
   ask_for_what_you_need: { itemKey: 'exercise', route: '/tools?tool=ask-for-what-you-need', category: 'relationships', isTool: true },
+  needs_you_missed: { itemKey: 'exercise', route: '/tools?tool=needs-you-missed', category: 'emotions', isTool: true },
+  ride_out_a_compulsion: { itemKey: 'exercise', route: '/tools?tool=ride-out-a-compulsion', category: 'thinking', isTool: true },
+  adhd_day_setup: { itemKey: 'exercise', route: '/tools?tool=adhd-day-setup', category: 'behaviourChange', isTool: true },
+  energy_and_masking: { itemKey: 'exercise', route: '/tools?tool=energy-and-masking', category: 'behaviourChange', isTool: true },
+  drinking_check: { itemKey: 'exercise', route: '/tools?tool=drinking-check', category: 'behaviourChange', isTool: true },
+  after_betrayal: { itemKey: 'exercise', route: '/tools?tool=after-betrayal', category: 'relationships', isTool: true },
   // Not therapeutic tool work.
   focus_path: { itemKey: 'focusPath', route: '/', category: 'home', isTool: false },
 };

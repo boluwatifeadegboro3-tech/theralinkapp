@@ -28,6 +28,7 @@ export const TOOLKIT_TOOL_IDS = [
   'breathing', 'grounding', 'tipp', 'urge-surfing', 'safe-place', 'self-soothing', 'opposite-action', 'vagus-reset', 'butterfly-tap', 'park-the-worry', 'one-small-win', 'reach-out',
   // added December 2026
   'test-a-worry', 'comparison-check', 'kind-to-yourself', 'under-the-anger', 'solve-one-problem', 'three-good-things', 'letter-someone-you-miss', 'ask-for-what-you-need',
+  'needs-you-missed', 'ride-out-a-compulsion', 'adhd-day-setup', 'energy-and-masking', 'drinking-check', 'after-betrayal',
   // patterns
   'behaviour-log', 'rumination-timer', 'trigger-tracker', 'energy-audit', 'boundary-builder', 'joy-menu', 'sleep-wind-down',
   // psychoeducation
