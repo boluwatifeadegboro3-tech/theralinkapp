@@ -30,6 +30,7 @@ const THERA_PLUS_DAILY_ALLOWANCE = 1000;
 const TOOLKIT_TOOL_IDS = [
   "thought-challenge", "belief-examination", "worry-tree", "exposure-ladder", "leaves-stream", "rejection-reframe",
   "breathing", "grounding", "tipp", "urge-surfing", "safe-place", "self-soothing", "opposite-action", "vagus-reset", "butterfly-tap", "park-the-worry", "one-small-win", "reach-out",
+  "test-a-worry", "comparison-check", "kind-to-yourself", "under-the-anger", "solve-one-problem", "three-good-things", "letter-someone-you-miss", "ask-for-what-you-need",
   "behaviour-log", "rumination-timer", "trigger-tracker", "energy-audit", "boundary-builder", "joy-menu", "sleep-wind-down",
   "anxiety-cycle", "cognitive-distortions", "stress-response", "attachment-styles", "window-of-tolerance",
   "habit-tracker", "micro-goals", "values-compass", "task-deescalator",

@@ -694,6 +694,13 @@
       "when": 1797930116692,
       "tag": "0098_apply_pending_free_intro_and_connected_profile",
       "breakpoints": true
+    },
+    {
+      "idx": 99,
+      "version": "7",
+      "when": 1797930176692,
+      "tag": "0099_ten_new_daily_practices",
+      "breakpoints": true
     }
   ]
 }

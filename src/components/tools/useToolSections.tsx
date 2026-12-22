@@ -21,6 +21,7 @@ import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNe
 import { SleepWindDown } from './sleep';
 import { RejectionReframe } from './rejection';
 import { ButterflyTap, ParkTheWorry, OneSmallWin, ReachOutDraft } from './new-exercises/quickReliefExtra';
+import { KindToYourself, TestAWorry, SolveOneProblem, UnderTheAnger, LetterToSomeoneYouMiss, ComparisonCheck, AskForWhatYouNeed, ThreeGoodThings } from './new-exercises/moreExercises';
 
 export interface ToolDef {
   id: string;
@@ -61,6 +62,8 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'leaves-stream', component: <LeavesOnAStream /> },
       { id: 'rejection-reframe', component: <RejectionReframe /> },
       { id: 'park-the-worry', component: <ParkTheWorry /> },
+      { id: 'test-a-worry', component: <TestAWorry /> },
+      { id: 'comparison-check', component: <ComparisonCheck /> },
     ],
   },
   {
@@ -75,6 +78,8 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'opposite-action', component: <OppositeActionPlanner /> },
       { id: 'vagus-reset', component: <VagusNerveReset /> },
       { id: 'butterfly-tap', component: <ButterflyTap /> },
+      { id: 'kind-to-yourself', component: <KindToYourself /> },
+      { id: 'under-the-anger', component: <UnderTheAnger /> },
     ],
   },
   {
@@ -89,6 +94,9 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'sleep-wind-down', component: <SleepWindDown /> },
       { id: 'one-small-win', component: <OneSmallWin /> },
       { id: 'reach-out', component: <ReachOutDraft /> },
+      { id: 'solve-one-problem', component: <SolveOneProblem /> },
+      { id: 'three-good-things', component: <ThreeGoodThings /> },
+      { id: 'letter-someone-you-miss', component: <LetterToSomeoneYouMiss /> },
     ],
   },
   {
@@ -125,6 +133,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'worry-time', component: <WorryTimeScheduler /> },
       { id: 'change-readiness', component: <ChangeReadinessWorksheet /> },
       { id: 'communication-templates', component: <CommunicationTemplates /> },
+      { id: 'ask-for-what-you-need', component: <AskForWhatYouNeed /> },
       { id: 'social-confidence', component: <SocialConfidenceTracker /> },
     ],
   },
@@ -237,11 +246,12 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
       'thought-loop-break', 'self-doubt-steady', 'shame-ease', 'guilt-check', 'park-the-worry',
       'pressure-fear-of-failure', 'pressure-saying-no', 'pressure-rest-guilt', 'pressure-feeling-stuck', 'pressure-starting-again', 'pressure-not-enough',
       'pressure-disappointing-people', 'pressure-all-or-nothing', 'pressure-too-hard-on-yourself', 'pressure-overthinking-exhaustion', 'pressure-control-everything', 'pressure-asking-for-help', 'pressure-life-figured-out',
+      'test-a-worry', 'kind-to-yourself', 'comparison-check',
     ],
   },
   {
     id: 'running-empty',
-    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win'],
+    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win', 'solve-one-problem', 'three-good-things'],
   },
   {
     id: 'new-habit',
@@ -249,7 +259,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'relationships',
-    toolIds: ['boundary-builder', 'communication-templates', 'social-confidence', 'attachment-styles', 'lonely-ease', 'reach-out', 'jealousy-settle', 'after-argument-cool', 'homesick-comfort'],
+    toolIds: ['boundary-builder', 'communication-templates', 'social-confidence', 'attachment-styles', 'lonely-ease', 'reach-out', 'jealousy-settle', 'after-argument-cool', 'homesick-comfort', 'ask-for-what-you-need', 'under-the-anger'],
   },
   {
     id: 'therapy-prep',
@@ -269,7 +279,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'rejection',
-    toolIds: ['rejection-reframe', 'heartbreak-ease', 'message-ex-pause', 'ex-on-my-mind'],
+    toolIds: ['rejection-reframe', 'heartbreak-ease', 'message-ex-pause', 'ex-on-my-mind', 'letter-someone-you-miss'],
   },
 ];
 
