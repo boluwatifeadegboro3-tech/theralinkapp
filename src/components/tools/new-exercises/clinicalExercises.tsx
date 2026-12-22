@@ -729,3 +729,108 @@ export function LookingBack() {
     />
   );
 }
+
+/** Recovery: a relapse prevention plan (Marlatt and Gordon). */
+export function RelapsePlan() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'relapse_plan',
+        title: 'Relapse prevention plan',
+        summary: 'Build a plan to protect the changes you are making to drinking, drugs, gambling or another habit, including what to do if you slip.',
+        howTo: [
+          'Write why this change matters to you.',
+          'Name your high-risk situations and warning signs.',
+          'Choose what you will do instead, and who you will contact.',
+          'Decide what you will do if you slip.',
+        ],
+        fields: [
+          { id: 'why', label: 'Why this change matters to me', hint: 'For example: to be there for my kids, to feel healthy, to get out of debt.' },
+          { id: 'risky', label: 'My high-risk situations', options: ['Payday', 'Weekends', 'Certain people', 'Stress', 'Loneliness', 'Boredom', 'Celebrations', 'After arguments'] },
+          { id: 'signs', label: 'My early warning signs', options: ['Skipping what helps', 'Isolating', 'Thinking one will not hurt', 'Romanticising the past', 'Not sleeping', 'Keeping secrets'] },
+          { id: 'instead', label: 'What I will do instead, and who I will contact', hint: 'For example: go for a run, call my sister, go to a meeting.' },
+          { id: 'slip', label: 'If I slip, I will', hint: 'For example: tell someone the same day, look at what led to it, get back to my plan.' },
+        ],
+        saveLabel: 'Save my plan',
+      }}
+    />
+  );
+}
+
+/** Gambling: choose barriers that slow urges down. */
+export function GamblingBarriers() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'gambling_barriers',
+        title: 'Gambling barriers',
+        summary: 'Choose barriers that put time and distance between an urge and a bet, and plan what to do when urges hit.',
+        howTo: [
+          'Name when you gamble most.',
+          'Pick barriers to set up this week.',
+          'Choose what you will do when an urge hits.',
+          'Decide who you will tell.',
+        ],
+        fields: [
+          { id: 'when', label: 'When I gamble most', options: ['Payday', 'During sports', 'Late at night', 'When bored', 'When stressed', 'After drinking'] },
+          { id: 'barriers', label: 'Barriers I will set up', options: ['Self-exclusion scheme', 'Blocking software', 'Bank gambling block', 'Someone else manages my money', 'Delete apps and accounts', 'Unsubscribe from offers'] },
+          { id: 'urge', label: 'When an urge hits, I will', options: ['Wait 30 minutes', 'Go for a walk', 'Call someone', 'Look at what I have lost', 'Use a helpline'] },
+          { id: 'tell', label: 'Who I will tell, and what I will ask of them', hint: 'For example: my partner, to look after my bank card for a while.' },
+        ],
+        saveLabel: 'Save my plan',
+      }}
+    />
+  );
+}
+
+/** Screens: change the environment rather than relying on willpower. */
+export function ScreenReset() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'screen_reset',
+        title: 'Screen reset',
+        summary: 'Notice what pulls you into scrolling or gaming, and choose a few changes to your devices and day that make it easier to stop.',
+        howTo: [
+          'Name what takes most of your time.',
+          'Notice when and why you reach for it.',
+          'Pick changes to your devices.',
+          'Choose what you will do instead.',
+        ],
+        fields: [
+          { id: 'what', label: 'What takes most of my time', options: ['Social media', 'Gaming', 'Videos or streaming', 'News', 'Messaging', 'Shopping'] },
+          { id: 'why', label: 'When and why I reach for it', options: ['Bored', 'Avoiding a task', 'Stressed', 'Lonely', 'In bed', 'Habit, without thinking'] },
+          { id: 'changes', label: 'Changes I will make', options: ['Turn off notifications', 'App timers or downtime', 'Phone out of the bedroom', 'Move apps off home screen', 'Greyscale mode', 'Log out after use'] },
+          { id: 'instead', label: 'What I will do instead', hint: 'For example: read before bed, meet a friend, go to the gym.' },
+        ],
+        saveLabel: 'Save my plan',
+      }}
+    />
+  );
+}
+
+/** Family of someone with an addiction: boundaries, self-care and words (CRAFT). */
+export function LovedOneUses() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'loved_one_uses',
+        title: 'When someone I love uses',
+        summary: 'Plan how to look after yourself, the boundaries you will keep, and what you want to say, when someone you love is struggling with drink, drugs or gambling.',
+        howTo: [
+          'Name how this is affecting you.',
+          'Choose the boundaries you will keep.',
+          'Plan what to say, at a calm time.',
+          'Choose one thing to look after yourself.',
+        ],
+        fields: [
+          { id: 'effect', label: 'How this is affecting me', options: ['Worried all the time', 'Angry', 'Exhausted', 'Money problems', 'Ashamed', 'Isolated', 'Not sleeping'] },
+          { id: 'boundaries', label: 'Boundaries I will keep', options: ['Not lending money', 'Not covering for them', 'Not in the home when using', 'Leaving if they are drunk or high', 'Protecting my own money'] },
+          { id: 'say', label: 'What I want to say, when they are sober', hint: 'For example: I love you, and I feel scared when you drive after drinking. I will help you find support when you are ready.' },
+          { id: 'me', label: 'One thing I will do for myself', options: ['A family support group', 'Counselling', 'Time with friends', 'Rest', 'Something I enjoy'] },
+        ],
+        saveLabel: 'Save my plan',
+      }}
+    />
+  );
+}
