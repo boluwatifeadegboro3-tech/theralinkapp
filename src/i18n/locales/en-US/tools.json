@@ -87,6 +87,16 @@
             "title": "Performance prep",
             "description": "Get ready for a presentation, interview or exam",
             "time": "6 min"
+          },
+          "rejection-check": {
+            "title": "Did they really reject me?",
+            "description": "Check the facts when rejection hits hard",
+            "time": "4 min"
+          },
+          "looking-back": {
+            "title": "Looking back with new eyes",
+            "description": "See your past with what you know now",
+            "time": "6 min"
           }
         }
       },
@@ -306,6 +316,16 @@
             "title": "What I carry",
             "description": "See what you do as a carer and share some",
             "time": "5 min"
+          },
+          "sensory-profile": {
+            "title": "My sensory profile",
+            "description": "What drains you and what helps",
+            "time": "6 min"
+          },
+          "adjustments-plan": {
+            "title": "Adjustments I need",
+            "description": "What would help at work or study, and how to ask",
+            "time": "6 min"
           }
         }
       },
