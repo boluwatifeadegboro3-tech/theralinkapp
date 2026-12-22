@@ -2,6 +2,7 @@ import { SplashScreen } from '@/components/SplashScreen';
 import { useState, useEffect, useRef, type CSSProperties } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { stepMotion, CALM_EASE } from '@/lib/calmMotion';
 import { useTranslation, Trans } from 'react-i18next';
 import { ArrowRight, ArrowLeft, Lock, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -34,18 +35,6 @@ const ROLE_KEY = 'theralink_role_intent';
 // Name, therapist (+ their code), what's on your mind, then one agreement screen.
 const TOTAL = 5;
 
-/** Steps glide in the direction of travel (custom = +1 forward, -1 back). */
-const stepMotion = {
-  variants: {
-    enter: (dir: number) => ({ opacity: 0, x: dir * 28 }),
-    center: { opacity: 1, x: 0 },
-    exit: (dir: number) => ({ opacity: 0, x: dir * -28 }),
-  },
-  initial: 'enter',
-  animate: 'center',
-  exit: 'exit',
-  transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] as const },
-};
 /** One quiet photo per step (name, therapist, invite, goals, about you, on your mind, safety). */
 const STEP_PHOTOS = [riverPhoto, cosyPhoto, hillsPhoto, stonesPhoto, valleyPhoto, jettyPhoto, lakePhoto];
 
@@ -540,10 +529,10 @@ export default function Onboarding() {
             key={step}
             src={STEP_PHOTOS[step - 1] ?? riverPhoto}
             alt=""
-            initial={{ opacity: 0, scale: 1.06 }}
+            initial={{ opacity: 0, scale: 1.03 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ opacity: { duration: 0.6 }, scale: { duration: 5, ease: [0.22, 1, 0.36, 1] } }}
+            transition={{ opacity: { duration: 0.9, ease: CALM_EASE }, scale: { duration: 7, ease: CALM_EASE } }}
             className="absolute inset-0 h-full w-full object-cover"
           />
         </AnimatePresence>
@@ -575,10 +564,10 @@ export default function Onboarding() {
               key={step}
               src={STEP_PHOTOS[step - 1] ?? riverPhoto}
               alt=""
-              initial={{ opacity: 0, scale: 1.06 }}
+              initial={{ opacity: 0, scale: 1.03 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ opacity: { duration: 0.6 }, scale: { duration: 5, ease: [0.22, 1, 0.36, 1] } }}
+              transition={{ opacity: { duration: 0.9, ease: CALM_EASE }, scale: { duration: 7, ease: CALM_EASE } }}
               className="absolute inset-0 h-full w-full object-cover"
             />
           </AnimatePresence>
@@ -588,7 +577,7 @@ export default function Onboarding() {
             <div className="flex gap-1" aria-hidden="true">
               {Array.from({ length: TOTAL }).map((_, i) => (
                 <div key={i} className="h-1.5 flex-1 overflow-hidden rounded-full bg-background/35">
-                  <span className="block h-full origin-left rounded-full bg-background transition-transform duration-700 ease-out" style={{ transform: `scaleX(${i < step ? 1 : 0})` }} />
+                  <span className="block h-full origin-left rounded-full bg-background transition-transform duration-1000 ease-[cubic-bezier(0.25,0.8,0.25,1)]" style={{ transform: `scaleX(${i < step ? 1 : 0})` }} />
                 </div>
               ))}
             </div>
@@ -601,7 +590,7 @@ export default function Onboarding() {
           <div className="flex gap-1">
             {Array.from({ length: TOTAL }).map((_, i) => (
               <div key={i} className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
-                <span className="block h-full origin-left rounded-full bg-forest transition-transform duration-700 ease-out" style={{ transform: `scaleX(${i < step ? 1 : 0})` }} />
+                <span className="block h-full origin-left rounded-full bg-forest transition-transform duration-1000 ease-[cubic-bezier(0.25,0.8,0.25,1)]" style={{ transform: `scaleX(${i < step ? 1 : 0})` }} />
               </div>
             ))}
           </div>
@@ -655,7 +644,7 @@ export default function Onboarding() {
                       onClick={() => setHasTherapist(opt.id as 'yes' | 'no')}
                       style={{ '--i': i } as CSSProperties}
                       className={cn(
-                        'tl-opt-in h-16 rounded-2xl border text-[16px] font-medium font-sans text-left px-5 transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.98]',
+                        'tl-opt-in h-16 rounded-2xl border text-[16px] font-medium font-sans text-left px-5 transition-[color,background-color,border-color,transform] duration-300 active:scale-[0.99]',
                         hasTherapist === opt.id ? 'border-forest bg-forest text-forest-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
                       )}
                     >
@@ -688,7 +677,7 @@ export default function Onboarding() {
                       onClick={() => setInviteMode(opt.id)}
                       style={{ '--i': i } as CSSProperties}
                       className={cn(
-                        'tl-opt-in min-h-14 rounded-2xl border px-5 text-left text-[15px] font-medium transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.98]',
+                        'tl-opt-in min-h-14 rounded-2xl border px-5 text-left text-[15px] font-medium transition-[color,background-color,border-color,transform] duration-300 active:scale-[0.99]',
                         inviteMode === opt.id ? 'border-forest bg-forest text-forest-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
                       )}
                     >

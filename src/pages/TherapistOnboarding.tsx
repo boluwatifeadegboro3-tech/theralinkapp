@@ -6,6 +6,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { motion, AnimatePresence } from 'framer-motion';
+import { stepMotion, photoMotion } from '@/lib/calmMotion';
 import { ArrowRight, ArrowLeft, Check, ChevronRight, Stethoscope, ShieldCheck, Globe, BookOpen, Video, Briefcase, Users, Heart, IdCard, Lock } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
@@ -135,6 +136,13 @@ export default function TherapistOnboarding() {
   const AVAILABILITY_SLOTS = useMemo(() => getAvailabilitySlots(tr), [tr]);
 
   const [step, setStep] = useState(1);
+  // Forward steps arrive from the right, Back from the left.
+  const [prevStep, setPrevStep] = useState(1);
+  const [stepDir, setStepDir] = useState(1);
+  if (step !== prevStep) {
+    setPrevStep(step);
+    setStepDir(step > prevStep ? 1 : -1);
+  }
   const [submitting, setSubmitting] = useState(false);
   const [photoUploading, setPhotoUploading] = useState(false);
 
@@ -805,10 +813,7 @@ export default function TherapistOnboarding() {
             key={`photo-${step}`}
             src={STEP_PHOTOS[step - 1] ?? stepPracticePhoto}
             alt=""
-            initial={{ opacity: 0, scale: 1.03 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
+            {...photoMotion}
             className="absolute inset-0 h-full w-full object-cover"
           />
         </AnimatePresence>
@@ -835,10 +840,7 @@ export default function TherapistOnboarding() {
               key={`m-photo-${step}`}
               src={STEP_PHOTOS[step - 1] ?? stepPracticePhoto}
               alt=""
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.5 }}
+              {...photoMotion}
               className="absolute inset-0 h-full w-full object-cover"
             />
           </AnimatePresence>
@@ -846,7 +848,9 @@ export default function TherapistOnboarding() {
           <div className="absolute inset-x-5 bottom-4">
             <div className="mb-2.5 flex gap-1" aria-hidden="true">
               {STAGES.map((st, i) => (
-                <div key={st.key} className={cn('h-1.5 flex-1 rounded-full transition-all duration-500', i <= stageIndex ? 'bg-background' : 'bg-background/35')} />
+                <div key={st.key} className="h-1.5 flex-1 overflow-hidden rounded-full bg-background/35">
+                  <span className="block h-full origin-left rounded-full bg-background transition-transform duration-1000 ease-[cubic-bezier(0.25,0.8,0.25,1)]" style={{ transform: `scaleX(${i <= stageIndex ? 1 : 0})` }} />
+                </div>
               ))}
             </div>
             <p className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-background/90">
@@ -860,13 +864,11 @@ export default function TherapistOnboarding() {
         </div>
 
         <div>
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" custom={stepDir}>
             <motion.div
               key={`step-${step}`}
-              initial={{ opacity: 0, y: 12, scale: 0.99 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.99 }}
-              transition={{ duration: 0.4, ease: 'easeOut' }}
+              {...stepMotion}
+              custom={stepDir}
               className="space-y-6"
             >
               {step === 1 && (

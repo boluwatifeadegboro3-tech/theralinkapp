@@ -126,7 +126,7 @@ function GroupBlock({ index = 0, group, byGroup, toggle, open, onToggleOpen, det
               onClick={() => toggle(group.id, item.id)}
               style={{ '--i': i } as CSSProperties}
               className={cn(
-                'tl-opt-in w-full flex items-center gap-2 text-left px-4 py-3 rounded-xl border text-sm font-medium font-sans transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.98]',
+                'tl-opt-in w-full flex items-center gap-2 text-left px-4 py-3 rounded-xl border text-sm font-medium font-sans transition-[color,background-color,border-color,transform] duration-300 active:scale-[0.99]',
                 active
                   ? 'border-forest bg-forest text-forest-foreground'
                   : 'border-card-border bg-muted/40 text-foreground hover:border-forest/40',
