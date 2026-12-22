@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Phone, ExternalLink, Globe, Siren } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -15,27 +15,10 @@ import { fireMilestone } from '@/lib/milestones';
 import { CrisisSupport } from '@/components/shared/CrisisSupport';
 import { OrgSupportCard } from '@/components/help/OrgSupportCard';
 import { useCrisisCountry } from '@/hooks/useCrisisCountry';
-import { countryName, ALL_COUNTRIES } from '@/config/countries';
+import { countryName } from '@/config/countries';
+import { cleanCrisisRows, countryFlag, emergencyNumberFor, isShownInVerifiedPanel, rowsForCountry, telHref, toCountryCode, type CrisisRow } from '@/lib/crisisDirectory';
 
-const COUNTRY_ALIASES: Record<string, string> = { uae: 'AE', uk: 'GB', usa: 'US', 'united states of america': 'US', 'south korea': 'KR' };
-function countryFlag(value: string): string {
-  const key = value.trim().toLowerCase();
-  const code = /^[a-z]{2}$/.test(key)
-    ? key.toUpperCase()
-    : COUNTRY_ALIASES[key] ?? ALL_COUNTRIES.find((c) => c.name.toLowerCase() === key)?.code;
-  if (!code) return '';
-  return String.fromCodePoint(...code.split('').map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
-}
-
-interface Resource {
-  id: string;
-  country: string | null;
-  title: string;
-  description: string | null;
-  phone: string | null;
-  url: string | null;
-  is_global: boolean;
-}
+type Resource = CrisisRow;
 
 export default function GetHelp() {
   usePageMeta(PAGE_META.getHelp);
@@ -47,8 +30,9 @@ export default function GetHelp() {
   // Shared with CrisisSupport's own search box below, so picking a country
   // once drives every location-based section on this page instead of two
   // independent "which country" states disagreeing with each other.
-  const { country: selectedCountry, setCountry: setSelectedCountry } = useCrisisCountry();
-  const userCountry = selectedCountry ?? profile?.country ?? null;
+  const { country: selectedCountry, setCountry: setSelectedCountry, suggestion } = useCrisisCountry();
+  // Profiles can hold a name or a code; one form keeps every section in agreement.
+  const userCountry = selectedCountry ?? toCountryCode(profile?.country);
   // Only one country's numbers are open at a time, each in its own full-width row.
   const [openCountry, setOpenCountry] = useState<string | null>(null);
 
@@ -65,7 +49,7 @@ export default function GetHelp() {
       .select('*')
       .order('country', { nullsFirst: false });
 
-    if (data) setResources(data);
+    if (data) setResources(cleanCrisisRows(data as Resource[]));
     setResourcesLoading(false);
   };
 
@@ -75,14 +59,35 @@ export default function GetHelp() {
     void fireMilestone('crisis_access');
   }, []);
 
-  const localResources = resources.filter(
-    (r) => r.country === userCountry && !r.is_global
-  );
-  
   const globalResources = resources.filter((r) => r.is_global);
-  
-  const otherResources = resources.filter(
-    (r) => r.country !== userCountry && !r.is_global && r.country
+  const otherResources = resources.filter((r) => !r.is_global && r.country && (!userCountry || toCountryCode(r.country) !== userCountry));
+
+  // Known country: one big number, the rest folded away. Not chosen yet: every
+  // number stays visible, with the likeliest one first.
+  const ownNumber = emergencyNumberFor(userCountry);
+  // Two different emergency numbers side by side would make someone hesitate.
+  const localResources = rowsForCountry(resources, userCountry)
+    .filter((r) => !isShownInVerifiedPanel(r, userCountry) && !(ownNumber && /^emergency services$/i.test(r.title)));
+  const likelyNumber = ownNumber ?? emergencyNumberFor(suggestion);
+  const orderedNumbers = [
+    ...emergencyNumbers.filter((n) => n.number === likelyNumber),
+    ...emergencyNumbers.filter((n) => n.number !== likelyNumber),
+  ];
+  const numberCard = (item: (typeof emergencyNumbers)[number]) => (
+    <a
+      key={item.number}
+      href={`tel:${item.number}`}
+      className="flex items-center gap-3 p-4 rounded-2xl bg-card/80 border border-transparent hover:border-rust/40 transition-colors"
+    >
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-rust text-cream" aria-hidden="true">
+        <Phone className="h-5 w-5" />
+      </span>
+      <span className="flex min-w-0 flex-col">
+        <span className="font-display text-2xl leading-none text-rust">{item.number}</span>
+        <span className="text-xs font-medium text-foreground">{item.region}</span>
+        <span className="text-xs text-muted-foreground">{item.description}</span>
+      </span>
+    </a>
   );
 
   return (
@@ -120,30 +125,34 @@ export default function GetHelp() {
           {/* Emergency Services Quick Access */}
           <Card className="mb-8 rounded-3xl border border-rust/25 bg-rust/[0.07] shadow-none">
             <CardHeader className="pb-3">
-              <CardTitle className="font-display text-2xl font-normal flex items-center gap-2 text-rust">
+              <h2 className="font-display text-2xl font-normal tracking-tight flex items-center gap-2 text-rust">
                 <Siren className="h-5 w-5" />
                 {t('help:emergency.title')}
-              </CardTitle>
+              </h2>
             </CardHeader>
             <CardContent>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {emergencyNumbers.map((item) => (
+              {ownNumber && userCountry ? (
+                <>
                   <a
-                    key={item.number}
-                    href={`tel:${item.number}`}
-                    className="flex items-center gap-3 p-4 rounded-2xl bg-card/80 border border-transparent hover:border-rust/40 transition-colors"
+                    href={`tel:${ownNumber}`}
+                    className="flex min-h-[72px] items-center gap-4 rounded-2xl bg-rust px-5 py-4 text-cream transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-rust text-cream" aria-hidden="true">
-                      <Phone className="h-5 w-5" />
-                    </span>
+                    <Phone className="h-6 w-6 shrink-0" aria-hidden="true" />
                     <span className="flex min-w-0 flex-col">
-                    <span className="font-display text-2xl leading-none text-rust">{item.number}</span>
-                    <span className="text-xs font-medium text-foreground">{item.region}</span>
-                    <span className="text-xs text-muted-foreground">{item.description}</span>
+                      <span className="font-display text-[28px] leading-tight">{t('help:emergency.callNumber', 'Call {{number}}', { number: ownNumber })}</span>
+                      <span className="text-sm">{t('help:emergency.inCountry', 'Emergency services, {{country}}', { country: countryName(userCountry) })}</span>
                     </span>
                   </a>
-                ))}
-              </div>
+                  <details className="mt-3">
+                    <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium text-foreground underline underline-offset-4">
+                      {t('help:emergency.elsewhere', 'Somewhere else right now?')}
+                    </summary>
+                    <div className="mt-2 grid gap-3 sm:grid-cols-2">{orderedNumbers.filter((n) => n.number !== ownNumber).map(numberCard)}</div>
+                  </details>
+                </>
+              ) : (
+                <div className="grid gap-3 sm:grid-cols-2">{orderedNumbers.map(numberCard)}</div>
+              )}
             </CardContent>
           </Card>
 
@@ -176,7 +185,7 @@ export default function GetHelp() {
                       )}
                       <div className="flex flex-wrap gap-2 mt-3">
                         {resource.phone && (
-                          <a href={`tel:${resource.phone.replace(/\D/g, '')}`}>
+                          <a href={telHref(resource.phone)}>
                             <Button variant="soft" size="sm">
                               <Phone className="h-4 w-4" />
                               {resource.phone}
@@ -210,9 +219,7 @@ export default function GetHelp() {
                   otherResources.reduce((acc, r) => {
                     const country = r.country || 'Other';
                     if (!acc[country]) acc[country] = [];
-                    // Skip repeated listings of the same service and number.
-                    const dupe = acc[country].some((x) => x.title === r.title && (x.phone ?? '') === (r.phone ?? ''));
-                    if (!dupe) acc[country].push(r);
+                    acc[country].push(r);
                     return acc;
                   }, {} as Record<string, Resource[]>)
                 ).map(([country, countryResources]) => (
@@ -235,7 +242,14 @@ export default function GetHelp() {
                         <div key={resource.id} className="flex flex-wrap items-center gap-2">
                           <span className="text-sm font-medium text-foreground">{resource.title}</span>
                           {resource.phone && (
-                            <Badge variant="outline">{resource.phone}</Badge>
+                            <a
+                              href={telHref(resource.phone)}
+                              aria-label={t('help:resources.callTitle', 'Call {{title}} on {{phone}}', { title: resource.title, phone: resource.phone })}
+                              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border px-3.5 text-sm font-semibold text-foreground hover:bg-muted/60"
+                            >
+                              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                              {resource.phone}
+                            </a>
                           )}
                           {resource.url && (
                             <a
@@ -305,13 +319,5 @@ export default function GetHelp() {
         </div>
       </main>
     </div>
-  );
-}
-
-function Badge({ children, variant }: { children: React.ReactNode; variant?: string }) {
-  return (
-    <span className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">
-      {children}
-    </span>
   );
 }

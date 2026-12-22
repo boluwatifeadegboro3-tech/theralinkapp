@@ -64,6 +64,11 @@ function buildVersionFile(): Plugin {
   };
 }
 
+const ON_DEMAND_LOCALES = fs
+  .readdirSync(path.resolve(__dirname, "src/i18n/resources"))
+  .map((file) => file.replace(/\.ts$/, ""))
+  .filter((code) => code !== "en");
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   define: { __BUILD_ID__: JSON.stringify(BUILD_ID) },
@@ -115,25 +120,25 @@ export default defineConfig(({ mode }) => ({
       workbox: {
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         globPatterns: ["**/*.{js,css,ico,png,svg,woff,woff2}"],
-        // og-image.png is only ever fetched by external link-preview
+        // The share images are only ever fetched by external link-preview
         // crawlers (og:image/twitter:image), never by the running app —
         // and theralink-logo-plain.png is only fetched by email clients
         // rendering send-daily-reminder's HTML (absolute URL, outside the
         // app entirely). Precaching either just makes every visitor's
         // service worker install ~2.6MB of images they will never load.
         //
-        // The 18 non-English locale chunks (src/i18n/index.ts already lazy-
-        // loads only the visitor's own locale at runtime) were previously
-        // precached unconditionally too — ~13-14MB of the ~18.4MB precache
-        // for languages a given visitor almost certainly isn't using. The
-        // existing "static-assets-cache" CacheFirst rule below already
-        // caches whichever locale chunk a visitor actually loads on first
-        // use, so excluding the rest from the precache costs nothing
-        // functionally and lets onOfflineReady fire much sooner.
+        // Languages other than English load on demand (src/i18n/index.ts) and
+        // are cached by "static-assets-cache" the first time they are used.
+        // The list is read from the folder, so a newly added language can
+        // never quietly join what every visitor downloads. Staff screens and
+        // the PDF/spreadsheet helpers are left out for the same reason.
         globIgnores: [
           "og-image.png",
+          "share-card.jpg",
           "theralink-logo-plain.png",
-          "assets/{ar,de,es,fr,hi,id,it,ja,ko,nl,pl,pt,ru,th,tr,uk,vi,zh}-*.js",
+          ...ON_DEMAND_LOCALES.map((code) => `assets/${code}-*.js`),
+          "assets/{Admin,Founder,Moderator,Enterprise,EnterpriseSetup}-*.js",
+          "assets/{jspdf,html2canvas,index.es}*.js",
         ],
         importScripts: ["/sw-push.js"],
         // Let open sessions keep the worker and assets they started with.

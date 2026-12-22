@@ -39,18 +39,23 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="#how-it-works" className={linkClass}>
+                <Link to="/#how-it-works" className={linkClass}>
                   {t('footer.linkHowItWorks', 'How it works')}
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#faq" className={linkClass}>
-                  {t('footer.linkFaq', 'FAQ')}
-                </a>
+                <Link to="/guide" className={linkClass}>
+                  {t('footer.linkGuide', 'User guide')}
+                </Link>
               </li>
               <li>
-                <Link to="/questionnaire" className={linkClass}>
+                <Link to="/onboarding" className={linkClass}>
                   {t('footer.linkGetStarted', 'Get started')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/get-help" className={linkClass}>
+                  {t('footer.linkGetHelp', 'Crisis support')}
                 </Link>
               </li>
             </ul>

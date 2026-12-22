@@ -34,9 +34,9 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
 
   const tiles = [
     { id: 'anxiety', img: anxiety, label: t('clientLanding.tileAnxiety', 'Anxiety'), to: '/reset' },
-    { id: 'sleep', img: sleep, label: t('clientLanding.tileSleep', 'Sleep'), to: '/onboarding' },
-    { id: 'lowMood', img: lowMood, label: t('clientLanding.tileLowMood', 'Low mood'), to: '/onboarding' },
-    { id: 'stress', img: stress, label: t('clientLanding.tileStress', 'Stress'), to: '/onboarding' },
+    { id: 'sleep', img: sleep, label: t('clientLanding.tileSleep', 'Sleep'), to: '/onboarding?for=sleep' },
+    { id: 'lowMood', img: lowMood, label: t('clientLanding.tileLowMood', 'Low mood'), to: '/onboarding?for=low-mood' },
+    { id: 'stress', img: stress, label: t('clientLanding.tileStress', 'Stress'), to: '/onboarding?for=stress' },
   ];
   const whatItIs = [
     { icon: Timer, when: t('clientLanding.w1When', 'In a hard moment'), title: t('clientLanding.w1Title', 'Help that takes two minutes'), body: t('clientLanding.w1Short', 'Practical steps for panic, spiralling thoughts, anger or a sleepless night.') },
@@ -69,6 +69,8 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
       <section aria-labelledby="landing-title" className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden text-white md:min-h-[620px] lg:min-h-[680px]">
         <img src={heroForest} alt="" width={1600} height={1000} fetchPriority="high" className="tl-hero-settle absolute inset-0 -z-10 h-full w-full object-cover" />
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.08)_35%,rgba(10,30,22,.85))]" />
+        {/* Pale mist sits behind the headline on wide screens; shade that side so the words stay readable. */}
+        <span aria-hidden="true" className="absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,rgba(10,30,22,.62),rgba(10,30,22,.3)_45%,transparent_72%)] md:block" />
         <div className="mx-auto w-full max-w-6xl px-5 pt-6 md:px-8">
           <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-white/85">{t('clientLanding.chooseOne', 'Choose one to start')}</p>
           <div role="group" aria-label={t('clientLanding.chooseOne', 'Choose one to start')} className="mt-3 flex flex-nowrap gap-1.5 min-[400px]:gap-2">
@@ -153,9 +155,9 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
         <section id="how-it-works" aria-labelledby="landing-how" className="scroll-mt-20 pt-16 md:pt-28">
           <Heading id="landing-how">{t('clientLanding.hwTitle1', 'From a hard moment')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.hwTitle2', 'to a better week.')}</span></Heading>
           <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-muted-foreground md:text-[18px]">{t('clientLanding.hwLead', 'Here is what happens when you use Theralink, step by step.')}</p>
-          <ol className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+          <ol className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2 md:gap-6 lg:grid-cols-4 lg:gap-5">
             {steps.map((s, i) => (
-              <li key={s.title} style={{ '--i': i } as CSSProperties} className="tl-reveal rounded-[22px] border border-border/70 bg-card p-6 md:p-8">
+              <li key={s.title} style={{ '--i': i } as CSSProperties} className="tl-reveal rounded-[22px] border border-border/70 bg-card p-6 md:p-8 lg:p-6">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-forest font-display text-[18px] text-forest-foreground" aria-hidden="true">{i + 1}</span>
                 <h3 className="mt-5 font-display text-[21px] leading-snug text-foreground">{s.title}</h3>
                 <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{s.body}</p>

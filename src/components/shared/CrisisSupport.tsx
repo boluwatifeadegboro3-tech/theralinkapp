@@ -37,7 +37,8 @@ export function CrisisSupport({ compact = false, className = '', country: contro
   const [search, setSearch] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const resolved = findCrisisCountry(country);
-  const suggested = findCrisisCountry(suggestion);
+  // Any country can be suggested: ones without a verified list still open the directory for that country.
+  const suggested = suggestion ? { code: suggestion, name: countryName(suggestion) } : null;
 
   // A plain scrollable list inside the panel. A floating popover list was
   // unusable on touch here: it opened over the sheet and swallowed scrolling.
@@ -198,7 +199,7 @@ export function CrisisSupport({ compact = false, className = '', country: contro
           <p className="text-xs text-muted-foreground">
             {t('crisisSupport.contactLocalEmergency', { country: countryName(country) })}
           </p>
-          <Button asChild size="sm" variant="outline">
+          <Button asChild size="sm" variant="outline" className="h-auto min-h-11 max-w-full whitespace-normal py-2 text-left">
             <a
               href={`${CRISIS_DIRECTORY.url}/${country.toLowerCase()}`}
               target="_blank"

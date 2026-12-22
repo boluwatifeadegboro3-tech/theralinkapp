@@ -131,6 +131,17 @@ describe("Onboarding Page", () => {
     await waitFor(() => expect(localStorage.getItem(GUEST_DRAFT_KEY)).toContain("Ada"));
   });
 
+  it("remembers the topic tapped on the landing page, shown open so it can be changed", async () => {
+    mockUseAuth.mockReturnValue({ user: null, profile: null, loading: false, refreshProfile: vi.fn() });
+    render(<Onboarding />, { initialEntries: ["/onboarding?for=sleep"] });
+    await goPastName();
+    fireEvent.click(screen.getByRole("button", { name: "Not yet" }));
+    fireEvent.click(screen.getByRole("button", { name: /continue/i }));
+    expect(await screen.findByRole("button", { name: /sleep has stopped working/i, pressed: true })).toBeInTheDocument();
+    expect(localStorage.getItem(GUEST_DRAFT_KEY)).toContain("sleep_stopped_working");
+    expect(screen.getByRole("button", { name: /continue/i })).toBeEnabled();
+  });
+
   it("asks for an 18-or-over confirmation on the last screen before the account can be made", async () => {
     mockUseAuth.mockReturnValue({ user: null, profile: null, loading: false, refreshProfile: vi.fn() });
     localStorage.setItem(GUEST_DRAFT_KEY, JSON.stringify({
