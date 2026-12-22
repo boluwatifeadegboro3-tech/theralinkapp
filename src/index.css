@@ -842,3 +842,15 @@ html.motion-ok .tl-reveal.is-in { opacity: 1; transform: none; }
   .tl-rise-in, .tl-hero-settle, .tl-opt-in { animation: none; }
   html.motion-ok .tl-reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* Dialogs, menus and dropdowns lock page scrolling by setting overflow:hidden
+   on <body>. Because html also clips sideways, that turns <body> into its own
+   scroll box: sticky panels (like the onboarding photo) slide away and the
+   page can jump to the top. Lock the page on <html> instead. */
+html:has(body[data-scroll-locked]) {
+  overflow: hidden !important;
+}
+html body[data-scroll-locked] {
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+}
