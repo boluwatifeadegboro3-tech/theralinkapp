@@ -382,3 +382,244 @@ export function AfterJobLoss() {
     />
   );
 }
+
+/** Panic: record each attack to collect evidence (Clark's cognitive model). */
+export function PanicRecord() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'panic_record',
+        title: 'Panic record',
+        summary: 'Write down what happened in a panic attack, what you feared, and what actually happened. Over time, it builds evidence that panic passes.',
+        howTo: [
+          'Note where you were and what was going on.',
+          'Write the sensations you noticed.',
+          'Write what you feared would happen.',
+          'Write what actually happened, and what helped.',
+        ],
+        fields: [
+          { id: 'where', label: 'Where was I, and what was happening?', hint: 'For example: in the supermarket queue, tired after work.' },
+          { id: 'sensations', label: 'What I felt in my body', options: ['Racing heart', 'Breathless', 'Dizzy', 'Chest tight', 'Tingling', 'Shaking', 'Hot or sweaty', 'Unreal or detached'] },
+          { id: 'feared', label: 'What I feared would happen', options: ['Heart attack', 'Fainting', 'Losing control', 'Going mad', 'Being sick', 'Embarrassing myself'] },
+          { id: 'actual', label: 'What actually happened?', hint: 'For example: it peaked after a few minutes and eased. I did not faint.' },
+          { id: 'helped', label: 'What helped, and did I escape or stay?', hint: 'Staying, even a little longer, teaches your brain panic passes on its own.' },
+        ],
+        saveLabel: 'Save my record',
+      }}
+    />
+  );
+}
+
+/** Social anxiety: replace the post-mortem with a fair review (Clark and Wells). */
+export function AfterSocialEvent() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'after_social_event',
+        title: 'After a social event',
+        summary: 'Instead of replaying everything that might have gone wrong, take a fair look at what happened, then let it go.',
+        howTo: [
+          'Name the event.',
+          'Write what you feared beforehand.',
+          'Write what actually happened, including what went well.',
+          'Notice any safety behaviours, and one to try dropping next time.',
+        ],
+        fields: [
+          { id: 'event', label: 'What was the event?', hint: 'For example: team meeting, a friend\'s birthday, a phone call.' },
+          { id: 'feared', label: 'What did I fear would happen?', hint: 'For example: I would say something stupid and everyone would notice.' },
+          { id: 'happened', label: 'What actually happened?', hint: 'Stick to what you saw and heard, not what you guess people thought.' },
+          { id: 'well', label: 'Something that went well', hint: 'Even a small thing counts.' },
+          { id: 'safety', label: 'Safety behaviours I used', options: ['Rehearsing what to say', 'Avoiding eye contact', 'Staying quiet', 'Holding a drink or phone', 'Leaving early', 'Drinking to cope'] },
+          { id: 'next', label: 'One I will try dropping next time', hint: 'For example: say what I think without rehearsing it first.' },
+        ],
+        saveLabel: 'Save and let it go',
+      }}
+    />
+  );
+}
+
+/** Health anxiety: work through one worry without checking or searching. */
+export function HealthWorryCheck() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'health_worry_check',
+        title: 'Health worry check',
+        summary: 'Work through a health worry step by step, consider other explanations, and decide what to do instead of checking or searching.',
+        howTo: [
+          'Name the sensation and the worry.',
+          'Notice the urge to check, search or ask.',
+          'Think of other explanations.',
+          'Decide what you will do, using the plan agreed with your doctor.',
+        ],
+        fields: [
+          { id: 'sensation', label: 'What sensation did I notice?', hint: 'For example: a headache, a lump, my heart skipping.' },
+          { id: 'worry', label: 'What am I afraid it means?' },
+          { id: 'urge', label: 'The urge I notice', options: ['Check my body', 'Search online', 'Ask someone for reassurance', 'Book an appointment', 'Avoid thinking about it'] },
+          { id: 'other', label: 'Other explanations', options: ['Stress or anxiety', 'Tiredness', 'Posture or strain', 'Something I ate', 'An ordinary body change', 'Something already checked'] },
+          { id: 'plan', label: 'What I will do instead', hint: 'For example: wait 30 minutes, then decide. Save it for worry time. Follow my GP plan if it gets worse.' },
+        ],
+        saveLabel: 'Save',
+      }}
+    />
+  );
+}
+
+/** Performance anxiety: plan before, review fairly after. */
+export function PerformancePrep() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'performance_prep',
+        title: 'Performance prep',
+        summary: 'Get ready for a presentation, interview, exam or performance, and review it fairly afterwards.',
+        howTo: [
+          'Name the event and what worries you most.',
+          'Choose how you will practise.',
+          'Pick a short routine for just before.',
+          'Decide where your attention will go during it.',
+        ],
+        fields: [
+          { id: 'event', label: 'What is coming up?', hint: 'For example: Thursday\'s presentation to the board.' },
+          { id: 'worry', label: 'What worries me most', options: ['My mind going blank', 'Shaking or blushing', 'My voice wobbling', 'Being judged', 'Making a mistake', 'Questions I cannot answer'] },
+          { id: 'practise', label: 'How I will practise', options: ['Out loud at home', 'In front of a friend', 'On video', 'Standing up, as on the day', 'Opening lines by heart'] },
+          { id: 'routine', label: 'My routine just before', options: ['Slow breaths, long out-breath', 'Loosen shoulders', 'Tell myself: this is energy, not danger', 'Sip of water', 'Find a friendly face'] },
+          { id: 'focus', label: 'Where my attention will go', hint: 'For example: the one thing I want them to understand.' },
+        ],
+        saveLabel: 'Save my plan',
+      }}
+    />
+  );
+}
+
+/** Estrangement: think through what contact, if any, feels right. */
+export function ContactDecision() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'contact_decision',
+        title: 'Deciding about contact',
+        summary: 'Think through what kind of contact, if any, feels right with a family member, and what you need to feel safe.',
+        howTo: [
+          'Name who this is about and how things are now.',
+          'Notice the feelings you have about them.',
+          'Choose the kind of contact that fits right now.',
+          'Write the boundaries you would need.',
+        ],
+        fields: [
+          { id: 'who', label: 'Who is this about, and how are things now?', hint: 'For example: my dad, we have not spoken for a year.' },
+          { id: 'feel', label: 'What I feel about them', options: ['Grief', 'Relief', 'Anger', 'Guilt', 'Love', 'Fear', 'Confusion'] },
+          { id: 'contact', label: 'The kind of contact that fits right now', options: ['No contact', 'Occasional message or card', 'Short calls', 'Meeting in a public place', 'Family events only', 'Regular contact'] },
+          { id: 'boundaries', label: 'What I would need for contact to feel okay', hint: 'For example: no talk about my partner, leave if voices are raised.' },
+          { id: 'support', label: 'Who supports me with this', hint: 'A friend, partner or therapist.' },
+        ],
+        saveLabel: 'Save my thoughts',
+      }}
+    />
+  );
+}
+
+/** Co-parenting: write a brief, informative, friendly, firm message (Eddy). */
+export function CoParentingMessage() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'co_parenting_message',
+        title: 'Co-parenting message',
+        summary: 'Write a message to your co-parent that is brief, sticks to facts, stays civil and makes one clear request.',
+        howTo: [
+          'Name what the message is about.',
+          'Write the facts only, about the children.',
+          'Write one clear request or statement.',
+          'Check it for blame, sarcasm or history, and take them out.',
+        ],
+        fields: [
+          { id: 'topic', label: 'What is this about?', options: ['Handover times', 'Holidays', 'School or health', 'Money', 'Rules at each home', 'A change of plan'] },
+          { id: 'facts', label: 'The facts, about the children', hint: 'For example: Mia has a dentist appointment on Tuesday at 4pm.' },
+          { id: 'request', label: 'My clear request or statement', hint: 'For example: Can you take her, or shall I pick her up at 3.30?' },
+          { id: 'check', label: 'Before I send it, I have removed', options: ['Blame', 'Sarcasm', 'The past', 'Comments about them as a person', 'Anything I would not want my child to read'] },
+          { id: 'final', label: 'My final message', hint: 'Short and polite. Read it once more before you send.' },
+        ],
+        saveLabel: 'Save my message',
+      }}
+    />
+  );
+}
+
+/** Perinatal: a gentle check-in on how a new parent is doing. */
+export function NewParentCheck() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'new_parent_check',
+        title: 'New parent check-in',
+        summary: 'Notice how you are really doing since the baby arrived, and what support would help. If anything here worries you, talk to your midwife, health visitor or doctor.',
+        howTo: [
+          'Notice how you have been feeling most days.',
+          'Check your sleep and support.',
+          'Name anything that worries you.',
+          'Choose one thing to ask for this week.',
+        ],
+        fields: [
+          { id: 'feeling', label: 'Most days lately, I have felt', options: ['Okay, mostly', 'Tearful', 'Numb or flat', 'Worried all the time', 'Irritable', 'Disconnected from the baby', 'Happy and tired'] },
+          { id: 'sleep', label: 'My sleep and rest', options: ['Getting some rest', 'Broken but manageable', 'Cannot sleep even when I could', 'Exhausted all the time'] },
+          { id: 'worry', label: 'Anything that worries me', hint: 'Including frightening thoughts. These are common and treatable. Saying them to a professional will not make them happen.' },
+          { id: 'ask', label: 'One thing I will ask for this week', options: ['Someone to take a night feed', 'A meal or shopping', 'Time to shower or nap', 'A walk with a friend', 'To talk to my health visitor or doctor'] },
+        ],
+        saveLabel: 'Save',
+      }}
+    />
+  );
+}
+
+/** Parenting stress: plan a repair after shouting or a hard moment. */
+export function RepairWithChild() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'repair_with_child',
+        title: 'Repair with my child',
+        summary: 'After shouting or a hard moment with your child, plan how to come back together. Repair matters more than never getting it wrong.',
+        howTo: [
+          'Name what happened, briefly.',
+          'Notice what was going on for you.',
+          'Plan what you will say to your child.',
+          'Choose one thing that might help next time.',
+        ],
+        fields: [
+          { id: 'what', label: 'What happened?', hint: 'For example: I shouted at bedtime when he would not get in bed.' },
+          { id: 'me', label: 'What was going on for me', options: ['Tired', 'Stressed about work or money', 'Running late', 'Already overwhelmed', 'Reminded of my own childhood'] },
+          { id: 'say', label: 'What I will say', hint: 'For example: I am sorry I shouted. I was tired and it was not your fault. I love you.' },
+          { id: 'next', label: 'One thing that might help next time', options: ['Start bedtime earlier', 'Take a breath before responding', 'Prepare the night before', 'Ask for help at that time', 'A short break for me first'] },
+        ],
+        saveLabel: 'Save',
+      }}
+    />
+  );
+}
+
+/** Carers: see what you carry and what could be shared. */
+export function CarerLoad() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'carer_load',
+        title: 'What I carry',
+        summary: 'List what you do as a carer, notice what is wearing you down, and choose something to share or a break to protect.',
+        howTo: [
+          'Write who you care for.',
+          'Tick the things you do.',
+          'Pick one task someone else could take on.',
+          'Choose one break or thing just for you.',
+        ],
+        fields: [
+          { id: 'who', label: 'Who do I care for?', hint: 'For example: my mum, who has dementia.' },
+          { id: 'tasks', label: 'What I do', options: ['Personal care', 'Medication', 'Appointments', 'Shopping and meals', 'Money and paperwork', 'Emotional support', 'Night-time care', 'Constant worrying'] },
+          { id: 'share', label: 'One task someone else could take, and who I could ask', hint: 'For example: my brother could do the weekly shop.' },
+          { id: 'break', label: 'One break or thing just for me', options: ['A walk', 'Time with a friend', 'A class or hobby', 'Respite care', 'A carers\' group', 'My own doctor\'s appointment'] },
+        ],
+        saveLabel: 'Save',
+      }}
+    />
+  );
+}

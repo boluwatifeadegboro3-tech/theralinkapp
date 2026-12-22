@@ -75,7 +75,7 @@ export const CRISIS_COUNTRIES: CrisisCountry[] = [
       },
       {
         name: "NHS 111",
-        description: "Urgent medical and mental health help that is not life-threatening.",
+        description: "Urgent help that is not life-threatening. Choose the mental health option when you call.",
         call: "111",
         hours: "24 hours, every day",
       },

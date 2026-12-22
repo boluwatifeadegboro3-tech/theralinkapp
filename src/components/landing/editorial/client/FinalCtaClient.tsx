@@ -36,7 +36,7 @@ export function FinalCtaClient() {
           className={`h-12 rounded-full px-8 text-[14px] font-medium hover:-translate-y-0.5 transition-all ${tapScaleClass}`}
           style={{ background: 'var(--ll-cream)', color: 'var(--ll-ink)', ...tapStyle }}
         >
-          <Link to="/questionnaire">{t('finalCtaClientCard.cta')}</Link>
+          <Link to="/onboarding">{t('finalCtaClientCard.cta')}</Link>
         </Button>
         <div className="mt-5">
           <Link

@@ -1,10 +1,13 @@
 import { DEEP_GUIDES } from './libraryGuidesDeep';
-import { GUIDE_REWRITES } from './libraryGuideRewrites';
+import { GUIDE_REWRITES as BASE_REWRITES } from './libraryGuideRewrites';
 import { WELLBEING_MAP_GUIDES } from './humanWellbeingMap';
 import { CLINICAL_GUIDES as CLINICAL_1 } from './libraryGuidesClinical';
 import { CLINICAL_GUIDES_2 } from './libraryGuidesClinical2';
 import { CLINICAL_GUIDES_3 } from './libraryGuidesClinical3';
-const CLINICAL_GUIDES = [...CLINICAL_1, ...CLINICAL_GUIDES_2, ...CLINICAL_GUIDES_3];
+import { CLINICAL_GUIDES_4, ANXIETY_REWRITES } from './libraryGuidesClinical4';
+import { CLINICAL_GUIDES_5, FAMILY_REWRITES } from './libraryGuidesClinical5';
+const CLINICAL_GUIDES = [...CLINICAL_1, ...CLINICAL_GUIDES_2, ...CLINICAL_GUIDES_3, ...CLINICAL_GUIDES_4, ...CLINICAL_GUIDES_5];
+const GUIDE_REWRITES = { ...BASE_REWRITES, ...ANXIETY_REWRITES, ...FAMILY_REWRITES };
 /**
  * Library reading guides. Plain-English summaries of well-established
  * psychological ideas, each with the published sources they draw on and a
@@ -82,9 +85,11 @@ export interface LibraryGuide {
 
 /** Ordered subtopics for categories that group their guides. */
 export const LIBRARY_SUBTOPICS: Partial<Record<LibraryGuideCategory, string[]>> = {
+  anxiety: ['Panic', 'Social anxiety', 'Health worries', 'Phobias and avoidance', 'Performance and public speaking', 'Intrusive thoughts and OCD'],
   'trauma-informed': ['Understanding trauma', 'Childhood experiences', 'Complex and long-term trauma', 'Abuse and violence'],
   relationships: ['Breakups and endings', 'Conflict and communication', 'Closeness and distance', 'Trust and betrayal', 'Healthy and unhealthy relationships', 'Family'],
   'work-and-money': ['Work and study stress'],
+  parenting: ['Becoming a parent', 'Parenting stress', 'Separation and new families', 'Caring for others'],
   'body-image-and-eating': ['Body image', 'Food and feelings'],
   'pressure-and-overload': [
     'Overwhelm and too much to do',
@@ -1430,6 +1435,7 @@ for (const guide of LIBRARY_GUIDES) {
   const rewrite = GUIDE_REWRITES[guide.id];
   if (!rewrite) continue;
   guide.summary = rewrite.summary;
+  if (rewrite.subtopic) guide.subtopic = rewrite.subtopic;
   guide.sections = rewrite.sections.map((sec) => ({ ...sec }));
   for (const ref of rewrite.extraReferences ?? []) if (!guide.references.includes(ref)) guide.references.push(ref);
 }

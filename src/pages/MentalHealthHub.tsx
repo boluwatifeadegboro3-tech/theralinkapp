@@ -50,7 +50,7 @@ export default function MentalHealthHub() {
               <TheralinkLogo size="sm" className="h-7" />
               Theralink
             </Link>
-            <Link to="/questionnaire" className="rounded-full bg-white px-4 py-2 text-[13.5px] font-semibold text-forest hover:bg-white/90">Start free</Link>
+            <Link to="/onboarding" className="rounded-full bg-white px-4 py-2 text-[13.5px] font-semibold text-forest hover:bg-white/90">Start free</Link>
           </div>
           <div className="mx-auto mt-auto w-full max-w-3xl px-4 pb-7 md:px-6 md:pb-10">
             <p className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/85">Free guides · No sign-up</p>
@@ -150,7 +150,7 @@ export default function MentalHealthHub() {
 
           <section aria-labelledby="mh-end" className="my-8 rounded-[24px] bg-forest px-5 py-7 text-center text-forest-foreground">
             <h2 id="mh-end" className="font-display text-[24px] leading-tight md:text-[30px]">Want help that <span className="italic font-light text-white/85">fits your day?</span></h2>
-            <Link to="/questionnaire" className="mx-auto mt-4 flex h-[52px] max-w-[320px] items-center justify-center rounded-full bg-white text-base font-semibold text-forest hover:bg-white/90">Start free</Link>
+            <Link to="/onboarding" className="mx-auto mt-4 flex h-[52px] max-w-[320px] items-center justify-center rounded-full bg-white text-base font-semibold text-forest hover:bg-white/90">Start free</Link>
             <p className="mt-2 text-[12.5px] opacity-75">Free · No card</p>
           </section>
         </div></div>

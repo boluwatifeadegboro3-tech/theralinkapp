@@ -82,7 +82,7 @@ export const CRISIS_COUNTRIES: CrisisCountry[] = [
       {
         id: 'nhs111',
         name: 'NHS 111',
-        description: 'Urgent medical and mental health help that is not life-threatening.',
+        description: 'Urgent help that is not life-threatening. Choose the mental health option when you call.',
         call: '111',
         hours: '24 hours, every day',
       },
@@ -101,12 +101,31 @@ export function findCrisisCountry(code: string | null | undefined): CrisisCountr
   return CRISIS_COUNTRIES.find((c) => c.code.toLowerCase() === value || c.name.toLowerCase() === value) ?? null;
 }
 
+/** Time zones that belong to exactly one country we hold numbers for. */
+const ZONE_COUNTRY: Record<string, string> = {
+  'Europe/London': 'GB', 'Europe/Belfast': 'GB', 'Europe/Dublin': 'IE', 'Europe/Paris': 'FR', 'Europe/Berlin': 'DE',
+  'Europe/Madrid': 'ES', 'Europe/Rome': 'IT', 'Europe/Lisbon': 'PT', 'Europe/Amsterdam': 'NL', 'Europe/Brussels': 'BE',
+  'Europe/Vienna': 'AT', 'Europe/Warsaw': 'PL', 'Europe/Stockholm': 'SE', 'Europe/Oslo': 'NO', 'Europe/Zurich': 'CH',
+  'Europe/Athens': 'GR', 'Europe/Istanbul': 'TR',
+  'Africa/Lagos': 'NG', 'Africa/Accra': 'GH', 'Africa/Nairobi': 'KE', 'Africa/Johannesburg': 'ZA', 'Africa/Cairo': 'EG',
+  'America/New_York': 'US', 'America/Chicago': 'US', 'America/Denver': 'US', 'America/Los_Angeles': 'US', 'America/Phoenix': 'US',
+  'America/Toronto': 'CA', 'America/Vancouver': 'CA', 'America/Edmonton': 'CA', 'America/Winnipeg': 'CA', 'America/Halifax': 'CA',
+  'Australia/Sydney': 'AU', 'Australia/Melbourne': 'AU', 'Australia/Brisbane': 'AU', 'Australia/Perth': 'AU', 'Australia/Adelaide': 'AU',
+  'Pacific/Auckland': 'NZ', 'Asia/Kolkata': 'IN', 'Asia/Calcutta': 'IN', 'Asia/Singapore': 'SG', 'Asia/Tokyo': 'JP', 'Asia/Seoul': 'KR',
+};
+
 /**
- * A suggestion only, derived from the browser locale. The user must confirm it —
+ * A suggestion only, derived from the device's time zone or language. The user must confirm it —
  * we never treat this as a known location and we never request geolocation.
  */
 export function suggestCountryCode(): string | null {
   if (typeof navigator === 'undefined') return null;
+  // The device's time zone is a better hint than its language: many people in
+  // the UK or Nigeria have a browser set to US English.
+  try {
+    const fromZone = ZONE_COUNTRY[Intl.DateTimeFormat().resolvedOptions().timeZone];
+    if (fromZone) return fromZone;
+  } catch { /* fall through to language */ }
   const locales = [navigator.language, ...(navigator.languages ?? [])].filter(Boolean);
   for (const locale of locales) {
     const region = locale.split('-')[1];

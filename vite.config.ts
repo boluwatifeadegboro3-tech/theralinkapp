@@ -76,12 +76,6 @@ function firstPhotoPreload(): Plugin {
   };
 }
 
-// One lazy-loaded file per language. Read from disk so a newly added language
-// is left out of the offline download without anyone updating a list.
-const LOCALE_CODES = fs.readdirSync(path.resolve(__dirname, "src/i18n/resources"))
-  .map((f) => f.replace(/\.ts$/, ""))
-  .filter((code) => code !== "en");
-
 // Each build gets its own id, baked into the app and written to /version.json.
 // Open tabs compare the two, so a new release is picked up without anyone
 // clearing their browser history, even where no service worker runs.
@@ -95,6 +89,11 @@ function buildVersionFile(): Plugin {
     },
   };
 }
+
+const ON_DEMAND_LOCALES = fs
+  .readdirSync(path.resolve(__dirname, "src/i18n/resources"))
+  .map((file) => file.replace(/\.ts$/, ""))
+  .filter((code) => code !== "en");
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -148,28 +147,25 @@ export default defineConfig(({ mode }) => ({
       workbox: {
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         globPatterns: ["**/*.{js,css,ico,png,svg,woff,woff2}"],
-        // og-image.png is only ever fetched by external link-preview
+        // The share images are only ever fetched by external link-preview
         // crawlers (og:image/twitter:image), never by the running app —
         // and theralink-logo-plain.png is only fetched by email clients
         // rendering send-daily-reminder's HTML (absolute URL, outside the
         // app entirely). Precaching either just makes every visitor's
         // service worker install ~2.6MB of images they will never load.
         //
-        // Every non-English locale chunk is left out too (src/i18n/index.ts
-        // lazy-loads only the visitor's own). A hand-written list here fell
-        // behind as languages were added, and every visitor was silently
-        // downloading ~17MB of languages they do not read. The
-        // existing "static-assets-cache" CacheFirst rule below already
-        // caches whichever locale chunk a visitor actually loads on first
-        // use, so excluding the rest from the precache costs nothing
-        // functionally and lets onOfflineReady fire much sooner.
+        // Languages other than English load on demand (src/i18n/index.ts) and
+        // are cached by "static-assets-cache" the first time they are used.
+        // The list is read from the folder, so a newly added language can
+        // never quietly join what every visitor downloads. Staff screens and
+        // the PDF/spreadsheet helpers are left out for the same reason.
         globIgnores: [
           "og-image.png",
+          "share-card.jpg",
           "theralink-logo-plain.png",
-          `assets/{${LOCALE_CODES.join(",")}}-*.js`,
-          // Staff-only screens and the PDF export: fetched when opened.
-          "assets/{Admin,Founder,jspdf,html2canvas}-*.js",
-          "assets/jspdf.*.js",
+          ...ON_DEMAND_LOCALES.map((code) => `assets/${code}-*.js`),
+          "assets/{Admin,Founder,Moderator,Enterprise,EnterpriseSetup}-*.js",
+          "assets/{jspdf,html2canvas,index.es}*.js",
         ],
         importScripts: ["/sw-push.js"],
         // Let open sessions keep the worker and assets they started with.

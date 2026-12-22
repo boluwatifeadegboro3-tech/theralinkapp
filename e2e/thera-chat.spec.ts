@@ -117,7 +117,7 @@ test.describe('Thera chat', () => {
     // The real, user-facing emergency numbers must still be there -- the
     // standing product rule is never claiming oversight Theralink doesn't
     // have, not withholding the real crisis info it does have.
-    await expect(page.getByRole('link', { name: /^911/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /^Call 911 Emergency services/ })).toBeVisible();
   });
 
   test('choosing to continue anyway still sends the flagged message', async ({ page }) => {

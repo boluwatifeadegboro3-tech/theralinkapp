@@ -11,7 +11,8 @@ const executablePath = process.env.PLAYWRIGHT_CHROMIUM_PATH || (fs.existsSync(PR
 // find the live project. Mocked requests are answered before this applies.
 const NO_LIVE_DATABASE = [
   '--host-resolver-rules=MAP *.supabase.co ~NOTFOUND',
-  '--proxy-bypass-list=*.supabase.co',
+  // A proxy would look the address up itself, past the rule above.
+  '--no-proxy-server',
 ];
 
 /**

@@ -325,7 +325,7 @@ export default function BecomeTherapist() {
           </div>
           <p className="mt-3 flex items-center gap-2.5 rounded-2xl bg-forest/10 px-4 py-3 text-[13.5px] text-foreground">
             <HeartHandshake className="h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
-            {k('clientsFree', "Clients always use Theralink free. They're never charged for anything.")}
+            {k('clientsFree', 'Clients never pay to join you, check in, do your practices or message you. Session fees are yours to set.')}
           </p>
           <p className="mt-3 text-center text-[11.5px] text-muted-foreground">{k('gbp', 'Prices in GBP. Cancel anytime.')}</p>
         </section>

@@ -128,7 +128,7 @@ export default function MentalHealthApp() {
             Theralink
           </Link>
           <Button asChild size="sm">
-            <Link to="/questionnaire">Start free</Link>
+            <Link to="/onboarding">Start free</Link>
           </Button>
         </div>
       </header>
@@ -147,7 +147,7 @@ export default function MentalHealthApp() {
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild size="lg">
-              <Link to="/questionnaire">Start free</Link>
+              <Link to="/onboarding">Start free</Link>
             </Button>
             <Button asChild size="lg" variant="outline">
               <Link to="/become-therapist">I&apos;m a therapist</Link>
@@ -228,7 +228,7 @@ export default function MentalHealthApp() {
             Answer a few short questions and Theralink sets up a space that fits how you feel. Free for clients.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button asChild size="lg"><Link to="/questionnaire">Start free</Link></Button>
+            <Button asChild size="lg"><Link to="/onboarding">Start free</Link></Button>
             <Button asChild size="lg" variant="outline"><Link to="/become-therapist">I&apos;m a therapist</Link></Button>
           </div>
         </section>

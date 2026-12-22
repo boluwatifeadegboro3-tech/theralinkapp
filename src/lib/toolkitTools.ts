@@ -31,6 +31,8 @@ export const TOOLKIT_TOOL_IDS = [
   'needs-you-missed', 'ride-out-a-compulsion', 'adhd-day-setup', 'energy-and-masking', 'drinking-check', 'after-betrayal',
   'know-your-window', 'coming-back-to-now', 'prepare-for-appointment', 'carrying-what-happened',
   'fertility-care-plan', 'before-goodbye', 'grief-and-life', 'after-job-loss',
+  'panic-record', 'health-worry-check', 'after-social-event', 'performance-prep',
+  'contact-decision', 'co-parenting-message', 'repair-with-child', 'new-parent-check', 'carer-load',
   // patterns
   'behaviour-log', 'rumination-timer', 'trigger-tracker', 'energy-audit', 'boundary-builder', 'joy-menu', 'sleep-wind-down',
   // psychoeducation

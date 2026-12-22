@@ -28,7 +28,7 @@ import jettyPhoto from '@/assets/topic-overthinking.webp';
 import lakePhoto from '@/assets/auth-forest-lake.webp';
 import { LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
 import { InviteCodeRedeemer } from '@/components/invite/InviteCodeRedeemer';
-import type { UserLifeExperience } from '@/lib/lifeExperiences';
+import { experienceFromLink, type UserLifeExperience } from '@/lib/lifeExperiences';
 import { readGuestDraft, writeGuestDraft, clearGuestDraft, isGuestDraftComplete, safeLocalPath } from '@/lib/guestOnboarding';
 
 const ROLE_KEY = 'theralink_role_intent';
@@ -197,13 +197,17 @@ export default function Onboarding() {
         draft = readOnboardingDraft(user.id);
       }
     }
+    // Tapping "Sleep" on the landing page should not be forgotten by the time
+    // we ask what's on their mind. Answers they already gave always win.
+    const fromLink = experienceFromLink(searchParams.get('for'));
+    if (fromLink && !draft?.lifeExperiences?.length) setLifeExperiences([fromLink]);
     if (!draft) return;
     if (typeof draft.step === 'number' && draft.step >= 1) setStep(Math.min(draft.step, TOTAL));
     if (typeof draft.firstName === 'string') setFirstName(draft.firstName);
     if (draft.hasTherapist === 'yes' || draft.hasTherapist === 'no') setHasTherapist(draft.hasTherapist);
     if (Array.isArray(draft.goals)) setGoals(draft.goals);
     if (Array.isArray(draft.customGoals)) setCustomGoals(draft.customGoals);
-    if (Array.isArray(draft.lifeExperiences)) setLifeExperiences(draft.lifeExperiences);
+    if (Array.isArray(draft.lifeExperiences) && draft.lifeExperiences.length) setLifeExperiences(draft.lifeExperiences);
     if (draft.focusDetails && typeof draft.focusDetails === 'object') setFocusDetails(draft.focusDetails);
     if (typeof draft.demoAge === 'string') setDemoAge(draft.demoAge);
     if (typeof draft.demoTherapyType === 'string') setDemoTherapyType(draft.demoTherapyType);

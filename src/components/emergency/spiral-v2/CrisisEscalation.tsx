@@ -7,51 +7,35 @@ import { haptics } from '@/utils/haptics';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
+import { useCrisisCountry } from '@/hooks/useCrisisCountry';
+import { telHref, urgentLines, type CrisisRow } from '@/lib/crisisDirectory';
 
 interface CrisisEscalationProps {
   onContinue: () => void;
 }
 
-interface CrisisResource {
-  id: string;
-  title: string;
-  description: string | null;
-  phone: string | null;
-}
-
-/** 112 works across the EU and many other countries, so it's a reasonable
- * single fallback when there's no country match and no global resource yet
- * — never a substitute for the real per-country numbers below. */
-const FALLBACK_RESOURCE: CrisisResource = { id: 'fallback-112', title: '112', description: null, phone: '112' };
-
 export function CrisisEscalation({ onContinue }: CrisisEscalationProps) {
   const { t } = useTranslation('emergency');
   const { profile } = useAuth();
-  // Previously a hardcoded UK-only list (Samaritans 116123, 999) shown to
-  // every person regardless of where they actually are — same `resources`
-  // table and country match GetHelp.tsx already uses, so a crisis reached
-  // mid-spiral shows numbers that actually work for this person instead of
-  // ones that may not connect at all outside the UK.
-  const [resources, setResources] = useState<CrisisResource[]>([]);
+  const { country: chosenCountry } = useCrisisCountry();
+  const country = chosenCountry ?? profile?.country ?? null;
+  // Numbers show straight away from what is built in; stored helplines for this
+  // person's country join them once loaded. A failed request changes nothing.
+  const [rows, setRows] = useState<CrisisRow[]>([]);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const country = profile?.country ?? null;
       const { data } = await supabase
         .from('resources')
-        .select('id, country, title, description, phone, is_global')
-        .order('is_global', { ascending: false })
-        .returns<{ id: string; country: string | null; title: string; description: string | null; phone: string | null; is_global: boolean }[]>();
-      if (cancelled || !data) return;
-      const withPhone = data.filter((r) => r.phone);
-      const local = country ? withPhone.filter((r) => r.country === country) : [];
-      const global = withPhone.filter((r) => r.is_global);
-      const picked = [...local, ...global].slice(0, 3);
-      setResources(picked.length ? picked : [FALLBACK_RESOURCE]);
+        .select('id, country, title, description, phone, url, is_global')
+        .returns<CrisisRow[]>();
+      if (!cancelled && data) setRows(data);
     })();
     return () => { cancelled = true; };
-  }, [profile?.country]);
+  }, []);
+
+  const resources = urgentLines(rows, country);
 
   return (
     <div className="flex flex-col px-6 py-8">
@@ -70,14 +54,14 @@ export function CrisisEscalation({ onContinue }: CrisisEscalationProps) {
         transition={{ delay: 0.2 }}
         className="text-sm text-muted-foreground mb-6"
       >
-        {t('crisisEscalation.message', "What you're feeling matters. Please talk to someone who can help. right now.")}
+        {t('crisisEscalation.message', "What you're feeling matters. Please talk to someone who can help, right now.")}
       </motion.p>
 
       <div className="flex flex-col gap-3 mb-6">
         {resources.map((resource, i) => (
           <motion.a
             key={resource.id}
-            href={`tel:${(resource.phone ?? '').replace(/\D/g, '')}`}
+            href={telHref(resource.phone)}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 + i * 0.1 }}

@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Check, ChevronDown, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
@@ -24,8 +24,16 @@ interface Props {
 
 export function LifeExperienceStep({ value, onChange, details = {}, onDetailsChange }: Props) {
   const { t } = useTranslation('common');
-  // Only one group open at a time — opening another closes the last.
-  const [openGroup, setOpenGroup] = useState<LifeExperienceGroup | null>(null);
+  // Only one group open at a time — opening another closes the last. A choice
+  // made earlier starts open, so it is seen and can be changed.
+  const [openGroup, setOpenGroup] = useState<LifeExperienceGroup | null>(() => value[0]?.group ?? null);
+  // Bring an earlier choice into view inside the list, without moving the page.
+  const listRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const list = listRef.current;
+    const chosen = list?.querySelector('[aria-pressed="true"]');
+    if (list && chosen) list.scrollTop += chosen.getBoundingClientRect().top - list.getBoundingClientRect().top - 72;
+  }, []);
   const byGroup = useMemo(() => {
     const map = new Map<LifeExperienceGroup, Set<string>>();
     value.forEach((v) => map.set(v.group, new Set(v.items)));
@@ -59,7 +67,7 @@ export function LifeExperienceStep({ value, onChange, details = {}, onDetailsCha
         </p>
       </div>
 
-      <div className="space-y-5 max-h-[55vh] overflow-y-auto pr-1 -mr-1">
+      <div ref={listRef} className="space-y-5 max-h-[55vh] overflow-y-auto pr-1 -mr-1">
         {LIFE_EXPERIENCE_GROUPS.map((group, i) => (
           <GroupBlock
             key={group.id}
@@ -123,6 +131,7 @@ function GroupBlock({ index = 0, group, byGroup, toggle, open, onToggleOpen, det
             <button
               key={item.id}
               type="button"
+              aria-pressed={active}
               onClick={() => toggle(group.id, item.id)}
               style={{ '--i': i } as CSSProperties}
               className={cn(
@@ -141,6 +150,7 @@ function GroupBlock({ index = 0, group, byGroup, toggle, open, onToggleOpen, det
           <button
             key={id}
             type="button"
+            aria-pressed={true}
             onClick={() => toggle(group.id, id)}
             className="w-full flex items-center gap-1.5 text-left px-3.5 py-2 rounded-xl border border-primary bg-primary/10 text-xs font-medium text-foreground"
           >

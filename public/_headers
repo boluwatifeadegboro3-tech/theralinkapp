@@ -27,6 +27,8 @@
   Cache-Control: no-cache
 
 # Branded static images — short cache, occasional updates.
+/share-card.jpg
+  Cache-Control: public, max-age=86400
 /og-image.png
   Cache-Control: public, max-age=86400
 /favicon.ico
