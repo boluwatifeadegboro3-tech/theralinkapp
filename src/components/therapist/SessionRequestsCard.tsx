@@ -113,7 +113,7 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
       const userIds = tcRows.map(r => r.client_user_id);
       const [{ data: reqRows }, { data: profs }, { data: proposalRows }] = await Promise.all([
         (supabase as any).from('session_requests')
-          .select('id, therapist_client_id, proposed_time, client_note, status, created_at')
+          .select('id, therapist_client_id, proposed_time, client_note, status, created_at, is_free_consultation')
           .in('therapist_client_id', tcIds)
           .order('created_at', { ascending: false })
           .limit(50),
@@ -224,9 +224,9 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
         direction: 'received',
         status: (r.status === 'pending' ? 'pending' : r.status) as Status,
         displayName: r.clientName,
-        meta: new Date(r.proposed_time).toLocaleString([], {
+        meta: [r.is_free_consultation ? t('sessionRequestsCard.freeIntro', 'Free intro') : null, new Date(r.proposed_time).toLocaleString([], {
           weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
-        }),
+        })].filter(Boolean).join(' · '),
         note: r.client_note,
         createdAt: r.created_at,
         raw: r,
@@ -437,7 +437,8 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
     // A saved fee means the client pays before the time is booked: accepting
     // sends the time back for payment instead of booking it.
     let needsPayment = false;
-    if (action === 'confirmed') {
+    const freeIntro = row.raw.is_free_consultation === true;
+    if (action === 'confirmed' && !freeIntro) {
       try {
         needsPayment = bookingNeedsPayment(await fetchSavedSessionFee(user.id));
       } catch {
@@ -478,6 +479,7 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
             duration_minutes: 50,
             notes: row.raw.client_note || null,
             created_by: user.id,
+            ...(freeIntro ? { is_free_consultation: true } : {}),
           })
           .select('id')
           .single();
