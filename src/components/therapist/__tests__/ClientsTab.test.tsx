@@ -45,8 +45,8 @@ describe("ClientsTab", () => {
     renderWithRouter(
       <ClientsTab {...defaultProps} activeClients={[]} pendingClients={[]} />
     );
-    expect(screen.getByText("Your client workspace")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Invite Client/i })).toBeInTheDocument();
+    expect(screen.getByText("No clients yet")).toBeInTheDocument();
+    for (const name of [/Invite by email/i, /Share your invite link/i, /Import a list/i]) expect(screen.getByRole("button", { name })).toBeInTheDocument();
   });
 
   it("renders active clients section", () => {
@@ -67,7 +67,7 @@ describe("ClientsTab", () => {
     renderWithRouter(
       <ClientsTab {...defaultProps} activeClients={[]} pendingClients={[]} />
     );
-    fireEvent.click(screen.getByRole("button", { name: /Invite Client/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Invite by email/i }));
     expect(defaultProps.onInviteClick).toHaveBeenCalled();
   });
 

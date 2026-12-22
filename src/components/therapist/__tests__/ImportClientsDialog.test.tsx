@@ -52,7 +52,7 @@ describe('client import dialog', () => {
     render(<ImportClientsDialog open onOpenChange={vi.fn()} onImported={vi.fn()} />);
     upload('Name\n' + Array.from({ length: 501 }, (_, i) => `Client ${i}`).join('\n'));
     await screen.findByRole('alert');
-    expect(screen.getByRole('button', { name: 'Import 0 clients' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /^Import( 0 clients)?$/ })).toBeDisabled();
     expect(rpc).not.toHaveBeenCalled();
   });
 
@@ -87,7 +87,7 @@ describe('client import dialog', () => {
 
   it('accepts rows pasted from a spreadsheet', async () => {
     render(<ImportClientsDialog open onOpenChange={vi.fn()} onImported={vi.fn()} />);
-    fireEvent.click(screen.getByRole('button', { name: /paste from a spreadsheet/i }));
+    fireEvent.click(screen.getByRole('button', { name: /paste rows instead/i }));
     fireEvent.change(screen.getByLabelText(/paste rows/i), { target: { value: 'Name\tEmail\nAlex\talex@example.com' } });
     fireEvent.click(screen.getByRole('button', { name: 'Use these rows' }));
     expect(await screen.findByRole('button', { name: 'Import 1 client' })).toBeEnabled();

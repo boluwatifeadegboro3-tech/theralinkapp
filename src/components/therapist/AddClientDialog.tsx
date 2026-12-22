@@ -8,11 +8,9 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { TherapistInviteLinkCard } from './TherapistInviteLinkCard';
 
 export interface AddClientPayload {
   name: string;
@@ -40,6 +38,7 @@ export function AddClientDialog({ open, onOpenChange, onAdd, isInviting, canAddC
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [note, setNote] = useState('');
+  const [noteOpen, setNoteOpen] = useState(false);
 
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
   const canSubmit = canAddClient && name.trim().length > 0 && emailValid && !isInviting;
@@ -59,82 +58,50 @@ export function AddClientDialog({ open, onOpenChange, onAdd, isInviting, canAddC
       setName('');
       setEmail('');
       setNote('');
+      setNoteOpen(false);
     }
   }, [open]);
 
+  const field = 'h-12 rounded-full bg-card px-4';
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{t('addClientDialog.title')}</DialogTitle>
-          <DialogDescription>
-            {t('addClientDialog.description')}
-          </DialogDescription>
+          <DialogTitle className="font-display text-2xl font-normal">{t('addClientDialog.titleEmail', 'Invite by email')}</DialogTitle>
+          <DialogDescription>{t('addClientDialog.descriptionShort', "They'll get a private invitation from you.")}</DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4 pt-2">
+        <div className="space-y-4 pt-1">
           {!canAddClient && (
-            <div role="note" className="space-y-3 rounded-2xl border border-border bg-muted/40 p-4">
-              <p className="text-sm leading-relaxed">Your plan’s client limit has been reached. Upgrade before inviting or connecting another client.</p>
-              {onUpgrade && <Button variant="outline" onClick={onUpgrade}>View upgrade options</Button>}
+            <div role="note" className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-muted/50 px-4 py-3">
+              <p className="text-sm">{t('addClientDialog.limitShort', 'Your plan is full.')}</p>
+              {onUpgrade && <button type="button" onClick={onUpgrade} className="min-h-9 text-sm font-semibold text-primary hover:underline">{t('addClientDialog.upgrade', 'Upgrade')}</button>}
             </div>
           )}
-          <div className="space-y-2">
-            <Label htmlFor="client-name">{t('addClientDialog.nameLabel')}</Label>
-            <Input
-              id="client-name"
-              placeholder={t('addClientDialog.namePlaceholder')}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              autoComplete="off"
-            />
+          <div className="space-y-1.5">
+            <Label htmlFor="client-name">{t('addClientDialog.nameShort', 'Name')}</Label>
+            <Input id="client-name" className={field} placeholder={t('addClientDialog.namePlaceholder')} value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" />
           </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="client-email">{t('addClientDialog.emailLabel')}</Label>
-            <Input
-              id="client-email"
-              type="email"
-              placeholder={t('addClientDialog.emailPlaceholder')}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              aria-invalid={email.length > 0 && !emailValid}
-              autoComplete="off"
-            />
-            <p className="text-xs text-muted-foreground">
-              {t('addClientDialog.emailHint')}
-            </p>
+          <div className="space-y-1.5">
+            <Label htmlFor="client-email">{t('addClientDialog.emailShort', 'Email')}</Label>
+            <Input id="client-email" className={field} type="email" placeholder={t('addClientDialog.emailPlaceholder')} value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={email.length > 0 && !emailValid} autoComplete="off" />
           </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="client-note">{t('addClientDialog.noteLabel')}</Label>
-            <Textarea
-              id="client-note"
-              placeholder={t('addClientDialog.notePlaceholder')}
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              maxLength={500}
-              rows={3}
-            />
-          </div>
-
-          <p className="text-sm leading-6 text-muted-foreground">Your client gets a private invitation naming you. Connecting and using check-ins, practices and shared care are free; therapy sessions and the optional Thera Plus upgrade are separate. They only connect after accepting. Your note appears inside Theralink, not in the email.</p>
-
-          {canAddClient && <div className="pt-2 border-t">
-            <p className="text-sm font-medium mb-3">{t('addClientDialog.shareLinkLabel')}</p>
-            <p className="mb-3 text-xs leading-5 text-muted-foreground">A shared code asks the client to complete intake, then waits for your review. For an existing client, send the email invitation above.</p>
-            <TherapistInviteLinkCard variant="plain" />
-          </div>}
+          {noteOpen ? (
+            <div className="space-y-1.5">
+              <Label htmlFor="client-note">{t('addClientDialog.noteShort', 'Note')}</Label>
+              <Textarea id="client-note" className="rounded-2xl bg-card" placeholder={t('addClientDialog.notePlaceholder')} value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} rows={3} autoFocus />
+            </div>
+          ) : (
+            <button type="button" onClick={() => setNoteOpen(true)} className="min-h-11 text-sm font-semibold text-primary hover:underline">
+              + {t('addClientDialog.addNote', 'Add a short note')}
+            </button>
+          )}
         </div>
 
-        <DialogFooter className="mt-2">
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
-            {t('addClientDialog.cancel')}
-          </Button>
-          <Button onClick={handleSubmit} disabled={!canSubmit}>
-            {isInviting ? t('addClientDialog.sending') : t('addClientDialog.sendInvitation')}
-          </Button>
-        </DialogFooter>
+        <Button onClick={handleSubmit} disabled={!canSubmit} className="mt-3 h-12 w-full rounded-full">
+          {isInviting ? t('addClientDialog.sending') : t('addClientDialog.sendInvitation')}
+        </Button>
+        <p className="text-center text-[12.5px] text-muted-foreground">{t('addClientDialog.freeLine', 'Connecting is free for them. Sessions are paid separately.')}</p>
       </DialogContent>
     </Dialog>
   );

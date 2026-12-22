@@ -14,7 +14,7 @@ describe("AddClientDialog accessibility", () => {
       <AddClientDialog open onOpenChange={vi.fn()} onAdd={vi.fn()} isInviting={false} />,
     );
     fireEvent.change(screen.getByLabelText(/name/i), { target: { value: "Jordan" } });
-    fireEvent.change(screen.getByLabelText(/email/i), { target: { value: "not-an-email" } });
+    fireEvent.change(screen.getByLabelText(/^email$/i), { target: { value: "not-an-email" } });
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();
