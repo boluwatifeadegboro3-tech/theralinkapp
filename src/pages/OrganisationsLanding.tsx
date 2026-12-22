@@ -69,7 +69,7 @@ export default function OrganisationsLanding() {
     <div className="landing-theme flex min-h-screen flex-col bg-background">
       <main className="flex-1">
         {/* Hero */}
-        <section aria-labelledby="org-hero" className="relative isolate overflow-hidden text-background">
+        <section aria-labelledby="org-hero" className="on-dark relative isolate overflow-hidden text-background">
           <img src={heroImg} alt="" width={1600} height={1104} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-foreground/35 via-foreground/55 to-forest" />
           <div className="mx-auto flex min-h-[600px] max-w-[1100px] flex-col px-5 pb-8 pt-4 md:min-h-[680px] md:px-10">
@@ -157,7 +157,7 @@ export default function OrganisationsLanding() {
           {/* Privacy */}
           <section aria-labelledby="org-privacy" className="mt-10">
             <p className="mx-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{k('privacyLabel', 'Privacy')}</p>
-            <div className="mt-4 rounded-[24px] bg-forest p-5 text-forest-foreground md:p-8">
+            <div className="on-dark mt-4 rounded-[24px] bg-forest p-5 text-forest-foreground md:p-8">
               <h2 id="org-privacy" className="font-display text-[26px] leading-tight md:text-[34px]">
                 {k('privacyTitle', 'Their wellbeing stays')} <em className="font-light italic">{k('privacyAccent', 'theirs.')}</em>
               </h2>
@@ -176,7 +176,7 @@ export default function OrganisationsLanding() {
         </div>
 
         {/* Closing */}
-        <section aria-labelledby="org-final" className="relative isolate mx-4 my-10 overflow-hidden rounded-[24px] px-5 py-8 text-center text-background md:mx-auto md:max-w-[1020px] md:py-12">
+        <section aria-labelledby="org-final" className="on-dark relative isolate mx-4 my-10 overflow-hidden rounded-[24px] px-5 py-8 text-center text-background md:mx-auto md:max-w-[1020px] md:py-12">
           <img src={valley} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-forest/70" />
           <h2 id="org-final" className="font-display text-[26px] leading-tight md:text-[36px]">

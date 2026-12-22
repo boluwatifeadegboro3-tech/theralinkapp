@@ -860,8 +860,8 @@ export default function Auth() {
             <h2 className="font-display text-3xl md:text-4xl text-foreground tracking-tight leading-tight">
               {mode === 'update-password' ? t('updatePassword.title')
                 : mode === 'reset' ? t('reset.title')
-                : mode === 'signup' ? <Trans t={t} i18nKey="authPage.createYourAccount" components={{ em: <em className="text-gold not-italic italic font-light" /> }} />
-                : <Trans t={t} i18nKey="authPage.welcomeBack" components={{ em: <em className="text-gold not-italic italic font-light" /> }} />}
+                : mode === 'signup' ? <Trans t={t} i18nKey="authPage.createYourAccount" components={{ em: <em className="text-gold-ink not-italic italic font-light" /> }} />
+                : <Trans t={t} i18nKey="authPage.welcomeBack" components={{ em: <em className="text-gold-ink not-italic italic font-light" /> }} />}
             </h2>
             <p className="text-muted-foreground mt-1 text-sm">
               {mode === 'update-password' ? t('updatePassword.subtitle')

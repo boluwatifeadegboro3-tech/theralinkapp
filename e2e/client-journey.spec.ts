@@ -36,7 +36,7 @@ test.describe('Client journey', () => {
 
     // The real app shell renders (header/nav), not the /auth redirect a
     // signed-out visitor would get.
-    await expect(page.getByText(/toolkit/i).first()).toBeVisible({ timeout: 15000 });
+    await expect(page.getByRole('heading', { level: 1, name: 'Toolkit' })).toBeVisible({ timeout: 15000 });
 
     // Open the "Anxious right now" need group and a tool inside it, the
     // same two taps a client would make from the hub overview.

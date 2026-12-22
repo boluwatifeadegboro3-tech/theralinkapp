@@ -1,9 +1,18 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'fs';
 import path from 'path';
-import { PUBLIC_SHARE_META, SITEMAP_ROUTES, canonicalPath, canonicalUrl, renderRouteHtml, renderSitemap } from '../shareMeta';
+import { PUBLIC_SHARE_META, SITEMAP_ROUTES, canonicalPath, canonicalUrl, fullPageTitle, renderRouteHtml, renderSitemap } from '../shareMeta';
 
 const indexHtml = fs.readFileSync(path.resolve(__dirname, '../../../index.html'), 'utf8');
+
+describe('browser-tab titles', () => {
+  it('name the brand once, whichever way the page wrote it', () => {
+    expect(fullPageTitle('Library')).toBe('Library | Theralink');
+    expect(fullPageTitle('Library · Theralink')).toBe('Library | Theralink');
+    expect(fullPageTitle('Search | Theralink')).toBe('Search | Theralink');
+    expect(fullPageTitle('Welcome to Theralink')).toBe('Welcome to Theralink | Theralink');
+  });
+});
 
 describe('public page link previews', () => {
   it('gives every public page a unique title and description', () => {

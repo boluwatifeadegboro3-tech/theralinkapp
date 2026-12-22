@@ -518,7 +518,7 @@ export default function Onboarding() {
   }
 
   return (
-    <motion.div
+    <motion.main
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.2 }}
@@ -606,11 +606,11 @@ export default function Onboarding() {
             {step === 1 && (
               <motion.div key="s1" {...stepMotion} custom={stepDir} className="space-y-5">
                 <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
-                  <Trans i18nKey="onboarding.step1.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
+                  <Trans i18nKey="onboarding.step1.heading" t={t} components={{ 1: <em className="text-gold-ink not-italic italic" /> }} />
                 </h2>
                 <div className="space-y-2">
-                  <Label>{t('onboarding.step1.firstNameLabel')}</Label>
-                  <Input value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder={t('onboarding.step1.firstNamePlaceholder')} maxLength={40} autoFocus />
+                  <Label htmlFor="onb-first-name">{t('onboarding.step1.firstNameLabel')}</Label>
+                  <Input id="onb-first-name" autoComplete="given-name" value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder={t('onboarding.step1.firstNamePlaceholder')} maxLength={40} autoFocus />
                   <p className="text-xs text-muted-foreground">{t('onboarding.step1.firstNameHelper')}</p>
                 </div>
                 <p className="text-[13px] text-muted-foreground">
@@ -625,7 +625,7 @@ export default function Onboarding() {
                 {cameFromInvite ? (
                   <>
                     <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
-                      You'll be connected with <em className="text-gold italic">{invitedTherapistName}</em>
+                      You'll be connected with <em className="text-gold-ink italic">{invitedTherapistName}</em>
                     </h2>
                     <div className="space-y-3 rounded-2xl border border-primary/30 bg-primary/5 p-5 text-[15px] leading-relaxed text-foreground">
                       <p>{invitedTherapistName} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.</p>
@@ -635,7 +635,7 @@ export default function Onboarding() {
                 ) : (
                 <>
                 <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
-                  <Trans i18nKey="onboarding.step2.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
+                  <Trans i18nKey="onboarding.step2.heading" t={t} components={{ 1: <em className="text-gold-ink not-italic italic" /> }} />
                 </h2>
                 <div className="grid grid-cols-1 gap-2">
                   {[
@@ -664,7 +664,7 @@ export default function Onboarding() {
             {step === 3 && hasTherapist === 'yes' && (
               <motion.div key="s3" {...stepMotion} custom={stepDir} className="space-y-5">
                 <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
-                  <Trans i18nKey="onboarding.step3.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
+                  <Trans i18nKey="onboarding.step3.heading" t={t} components={{ 1: <em className="text-gold-ink not-italic italic" /> }} />
                 </h2>
 
                 <p className="text-[15px] leading-relaxed text-muted-foreground">{t('onboarding.step3.lead', 'Connecting lets your therapist see how the time between sessions is going and send you things to practise. You choose what they see.')}</p>
@@ -750,7 +750,7 @@ export default function Onboarding() {
             {step === 5 && (
               <motion.div key="s8" {...stepMotion} custom={stepDir} className="space-y-5">
                 <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
-                  <Trans i18nKey="onboarding.step7.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
+                  <Trans i18nKey="onboarding.step7.heading" t={t} components={{ 1: <em className="text-gold-ink not-italic italic" /> }} />
                 </h2>
                 <ul className="space-y-3 rounded-3xl border border-card-border bg-card p-5">
                   {(['private', 'therapist', 'safe'] as const).map((k) => (
@@ -853,6 +853,6 @@ export default function Onboarding() {
         </div>
       </div>
       </div>
-    </motion.div>
+    </motion.main>
   );
 }

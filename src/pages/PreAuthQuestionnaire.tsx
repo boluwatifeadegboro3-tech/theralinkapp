@@ -39,7 +39,7 @@ export default function PreAuthQuestionnaire() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <main className="min-h-screen flex flex-col bg-background">
       <PreSignupQuestionnaire
         onComplete={handleQuestionnaireComplete}
       />
@@ -52,6 +52,6 @@ export default function PreAuthQuestionnaire() {
           {t('questionnaire.alreadyHaveAccount')}
         </button>
       </div>
-    </div>
+    </main>
   );
 }

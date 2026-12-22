@@ -139,7 +139,7 @@ export default function EmergencyCalm() {
   ];
 
   return (
-    <div className="relative min-h-dvh overflow-hidden bg-forest text-primary-foreground">
+    <main className="relative min-h-dvh overflow-hidden bg-forest text-primary-foreground">
       <img src={calmPhoto} alt="" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-b from-forest/60 to-forest/85" aria-hidden="true" />
 
@@ -204,6 +204,7 @@ export default function EmergencyCalm() {
           <div className="flex flex-1 flex-col items-center justify-center text-center">
             {selected === 'breathing' ? (
               <>
+                <h1 className="sr-only">{t('sequencePage.v2.tabBreathe', 'Breathe')}</h1>
                 <motion.div
                   key={currentStep}
                   className="flex h-60 w-60 flex-col items-center justify-center rounded-full border-2 border-primary-foreground/40 bg-primary-foreground/15 shadow-[0_0_0_24px_hsl(var(--primary-foreground)/0.06)]"
@@ -274,6 +275,6 @@ export default function EmergencyCalm() {
           <Link to="/get-help" className="font-semibold underline underline-offset-4">{t('sequencePage.v2.getHelpNow', 'Get help now')}</Link>
         </p>
       </div>
-    </div>
+    </main>
   );
 }

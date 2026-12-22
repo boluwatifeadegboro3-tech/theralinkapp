@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { installSupabaseMocks, seedAuthSession } from './support/mockSupabase';
+import { skipToReflection } from './support/moments';
 
 /**
  * Task #196: revoked-permission cascades, duplicate/interrupted submissions,
@@ -25,44 +26,62 @@ const PROFILE_ROW = {
   organization_id: null,
 };
 
-test.describe('Revoked-permission cascade', () => {
-  test('turning off therapist sharing immediately disables and unchecks toolkit sharing, which rides inside it', async ({ page }) => {
+const SHARING_TABLES = {
+  profiles: [PROFILE_ROW],
+  user_roles: [{ user_id: CLIENT_USER.id, role: 'user' }],
+  user_preferences: [{ user_id: CLIENT_USER.id, language: 'en' }],
+  client_privacy_settings: [{ user_id: CLIENT_USER.id, share_check_ins: true, share_practices: true, share_moments: false }],
+};
+
+test.describe('What a therapist can see', () => {
+  test('turning a kind of entry off sends exactly that choice and leaves the others alone', async ({ page }) => {
     await seedAuthSession(page, CLIENT_USER);
-    await installSupabaseMocks(page, {
-      user: CLIENT_USER,
-      tables: {
-        profiles: [PROFILE_ROW],
-        user_roles: [{ user_id: CLIENT_USER.id, role: 'user' }],
-        user_preferences: [{
-          user_id: CLIENT_USER.id,
-          language: 'en',
-          ai_features_enabled: true,
-          ai_therapist_sharing_enabled: true,
-          // Already on, so the cascade is actually observable -- toggling
-          // this off on a value that was already false would prove nothing.
-          ai_toolkit_sharing_enabled: true,
-        }],
-      },
+    await installSupabaseMocks(page, { user: CLIENT_USER, tables: SHARING_TABLES });
+    const sent: unknown[] = [];
+    await page.route(`${SUPABASE_URL}/rest/v1/rpc/set_client_privacy`, async (route) => {
+      sent.push(route.request().postDataJSON());
+      await route.fulfill({ status: 204, body: '' });
     });
 
-    await page.goto('/settings');
-    await page.getByRole('button', { name: /privacy.*data/i }).click();
+    await page.goto('/settings/privacy');
+    const checkIns = page.getByRole('switch', { name: /check-ins/i });
+    await expect(checkIns).toBeChecked({ timeout: 15000 });
+    await expect(page.getByRole('switch', { name: /saved moments/i })).not.toBeChecked();
 
-    const therapistSharingToggle = page.getByRole('switch', { name: /share summaries with my therapist/i });
-    const toolkitSharingToggle = page.getByRole('switch', { name: /toolkit/i });
-    await expect(therapistSharingToggle).toBeChecked();
-    await expect(toolkitSharingToggle).toBeEnabled();
-    await expect(toolkitSharingToggle).toBeChecked();
+    await checkIns.click();
+    await expect(checkIns).not.toBeChecked();
+    await expect(page.getByRole('switch', { name: /writing and practices/i })).toBeChecked();
+    expect(sent).toEqual([{ p_kind: 'check_ins', p_share: false }]);
+  });
 
-    await therapistSharingToggle.click();
-    await expect(therapistSharingToggle).not.toBeChecked();
+  test('a choice that did not save goes back and says so', async ({ page }) => {
+    await seedAuthSession(page, CLIENT_USER);
+    await installSupabaseMocks(page, { user: CLIENT_USER, tables: SHARING_TABLES });
+    await page.route(`${SUPABASE_URL}/rest/v1/rpc/set_client_privacy`, (route) =>
+      route.fulfill({ status: 500, contentType: 'application/json', body: '{"message":"Simulated database outage"}' }));
 
-    // Real client-side business rule (AiConsentSettings.tsx): toolkit sharing
-    // is meaningless without the broader consent it rides inside of. It must
-    // read as off (disabled control, unchecked) the moment the parent
-    // permission is revoked -- not just on the next full page load.
-    await expect(toolkitSharingToggle).toBeDisabled();
-    await expect(toolkitSharingToggle).not.toBeChecked();
+    await page.goto('/settings/privacy');
+    const checkIns = page.getByRole('switch', { name: /check-ins/i });
+    await expect(checkIns).toBeChecked({ timeout: 15000 });
+    await checkIns.click();
+    await expect(page.getByText("That didn't save. Please try again.", { exact: true })).toBeVisible();
+    await expect(checkIns).toBeChecked();
+  });
+
+  test('choices that could not load are never shown as if everything were shared', async ({ page }) => {
+    await seedAuthSession(page, CLIENT_USER);
+    await installSupabaseMocks(page, { user: CLIENT_USER, tables: SHARING_TABLES });
+    let down = true;
+    await page.route(`${SUPABASE_URL}/rest/v1/client_privacy_settings*`, (route) =>
+      (down ? route.fulfill({ status: 400, contentType: 'application/json', body: '{"message":"Simulated database outage"}' }) : route.fallback()));
+
+    await page.goto('/settings/privacy');
+    await expect(page.getByText(/privacy choices didn't load/i)).toBeVisible({ timeout: 15000 });
+    await expect(page.getByRole('switch')).toHaveCount(0);
+
+    down = false;
+    await page.getByRole('button', { name: 'Try again' }).click();
+    await expect(page.getByRole('switch', { name: /saved moments/i })).not.toBeChecked();
   });
 });
 
@@ -105,7 +124,7 @@ test.describe('DB write failure and rollback', () => {
     // A failed write on a control that governs what's shared with a
     // therapist must never look like it took effect -- optimistic UI is
     // only acceptable when it actually rolls back on failure.
-    await expect(page.getByText("Couldn't save that setting")).toBeVisible({ timeout: 10000 });
+    await expect(page.getByText("Couldn't save that setting", { exact: true })).toBeVisible({ timeout: 10000 });
     await expect(therapistSharingToggle).toBeChecked();
   });
 });
@@ -130,11 +149,10 @@ test.describe('Duplicate / interrupted submissions', () => {
       await route.fallback();
     });
 
-    await page.goto('/moments/spiralling?reflect=1');
-    await expect(page.getByText(/how are you now\??/i)).toBeVisible({ timeout: 15000 });
-    await page.getByPlaceholder(/what might have triggered this/i).fill('too many tabs open at once');
+    await page.goto('/moments/spiralling');
+    await skipToReflection(page);
 
-    const worseButton = page.getByRole('button', { name: 'worse', exact: true });
+    const worseButton = page.getByRole('button', { name: 'Worse', exact: true });
     await expect(worseButton).toBeVisible();
     // Two clicks fired without waiting on each other, `force: true` so a
     // disabled attribute from the first click's re-render can't stop

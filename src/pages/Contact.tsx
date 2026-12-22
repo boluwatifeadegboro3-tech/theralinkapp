@@ -25,7 +25,7 @@ export default function Contact() {
         kicker={t('contactPage.kicker', 'Contact')}
         title={<>{t('contactPage.title1', "We're here")} <span className="italic font-light">{t('contactPage.title2', 'to help.')}</span></>}
       />
-      <div className="mx-auto w-full max-w-xl px-4 pb-10 md:px-6">
+      <main className="mx-auto w-full max-w-xl px-4 pb-10 md:px-6">
         <section aria-labelledby="contact-email" className="mt-5 rounded-[20px] border border-border/70 bg-card p-5">
           <h2 id="contact-email" className="font-sans text-[16px] font-semibold text-foreground">{t('contactPage.sendEmail')}</h2>
           <p className="mt-0.5 text-[13.5px] text-muted-foreground">{t('contactPage.emailBody', 'Questions, feedback or partnerships.')}</p>
@@ -61,7 +61,7 @@ export default function Contact() {
           <AlertTriangle className="h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
           {t('contactPage.dangerLead', 'In danger now?')} <span className="font-semibold text-destructive">{t('contactPage.dangerLink', 'Get help now')} →</span>
         </Link>
-      </div>
+      </main>
     </div>
   );
 }

@@ -72,10 +72,10 @@ test.describe('Thera chat', () => {
     ]);
 
     await page.goto('/thera');
-    await expect(page.getByText("Talk it through. I'll listen.")).toBeVisible({ timeout: 15000 });
+    await expect(page.getByRole('heading', { name: "Hi, I'm Thera." })).toBeVisible({ timeout: 15000 });
 
-    await page.getByPlaceholder('Message Thera...').fill("I've had a rough week at work");
-    await page.getByPlaceholder('Message Thera...').press('Enter');
+    await page.getByPlaceholder("Share what's on your mind...").fill("I've had a rough week at work");
+    await page.getByPlaceholder("Share what's on your mind...").press('Enter');
 
     await expect(page.getByText("I've had a rough week at work")).toBeVisible();
     await expect(page.getByText("What's weighing on you most right now?")).toBeVisible({ timeout: 15000 });
@@ -85,8 +85,8 @@ test.describe('Thera chat', () => {
     // conversation history and select it back. Same proof-of-connection the
     // full journey test applies to Moments.
     await page.reload();
-    await expect(page.getByText("Talk it through. I'll listen.")).toBeVisible({ timeout: 15000 });
-    await page.getByRole('button', { name: /open conversation history/i }).click();
+    await expect(page.getByRole('heading', { name: "Hi, I'm Thera." })).toBeVisible({ timeout: 15000 });
+    await page.getByRole('button', { name: 'History', exact: true }).click();
     await page.getByText("I've had a rough week at work").click();
     // The conversation-history sheet also shows this text as its own list
     // item title -- scope to <main> (the chat transcript, not the sheet) to
@@ -101,10 +101,10 @@ test.describe('Thera chat', () => {
     await mockSupportChatReply(page, ['I should not appear -- the crisis dialog must intercept first.']);
 
     await page.goto('/thera');
-    await expect(page.getByText("Talk it through. I'll listen.")).toBeVisible({ timeout: 15000 });
+    await expect(page.getByRole('heading', { name: "Hi, I'm Thera." })).toBeVisible({ timeout: 15000 });
 
-    await page.getByPlaceholder('Message Thera...').fill("I don't want to live anymore");
-    await page.getByPlaceholder('Message Thera...').press('Enter');
+    await page.getByPlaceholder("Share what's on your mind...").fill("I don't want to live anymore");
+    await page.getByPlaceholder("Share what's on your mind...").press('Enter');
 
     await expect(page.getByText('Your safety matters most')).toBeVisible({ timeout: 10000 });
     // The message must NOT have been sent to the AI yet -- the user bubble
@@ -113,11 +113,11 @@ test.describe('Thera chat', () => {
 
     await page.getByRole('button', { name: /view all crisis resources/i }).click();
     await expect(page).toHaveURL(/\/get-help/);
-    await expect(page.getByText('Theralink cannot provide emergency services.')).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText(/Theralink is not an emergency or crisis service/)).toBeVisible({ timeout: 15000 });
     // The real, user-facing emergency numbers must still be there -- the
     // standing product rule is never claiming oversight Theralink doesn't
     // have, not withholding the real crisis info it does have.
-    await expect(page.getByRole('link', { name: '911' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /^Call 911 Emergency services/ })).toBeVisible();
   });
 
   test('choosing to continue anyway still sends the flagged message', async ({ page }) => {
@@ -125,10 +125,10 @@ test.describe('Thera chat', () => {
     await mockSupportChatReply(page, ["I'm still here with you."]);
 
     await page.goto('/thera');
-    await expect(page.getByText("Talk it through. I'll listen.")).toBeVisible({ timeout: 15000 });
+    await expect(page.getByRole('heading', { name: "Hi, I'm Thera." })).toBeVisible({ timeout: 15000 });
 
-    await page.getByPlaceholder('Message Thera...').fill("I don't want to live anymore");
-    await page.getByPlaceholder('Message Thera...').press('Enter');
+    await page.getByPlaceholder("Share what's on your mind...").fill("I don't want to live anymore");
+    await page.getByPlaceholder("Share what's on your mind...").press('Enter');
 
     await expect(page.getByText('Your safety matters most')).toBeVisible({ timeout: 10000 });
     await page.getByRole('button', { name: /continue chatting with thera anyway/i }).click();

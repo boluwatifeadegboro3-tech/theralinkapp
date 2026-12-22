@@ -38,3 +38,26 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  # Real-browser journeys (sign-in, Moments, Thera's safety message, privacy
+  # switches) on phone and computer sizes. Every request is answered by mocks,
+  # so nothing here reaches the live database.
+  journeys:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci || npm install --no-audit --no-fund
+
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser journeys
+        run: npm run test:e2e

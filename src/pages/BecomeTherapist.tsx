@@ -264,7 +264,7 @@ export default function BecomeTherapist() {
 
         <section aria-labelledby="bt-why">
           <p className={label}>{k('whyKicker', 'Why join')}</p>
-          <h2 id="bt-why" className={h2}>{k('whyLead', 'Less admin,')} <em className="text-gold">{k('whyEm', 'not more.')}</em></h2>
+          <h2 id="bt-why" className={h2}>{k('whyLead', 'Less admin,')} <em className="text-gold-ink">{k('whyEm', 'not more.')}</em></h2>
           <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-4">
             {why.map(({ icon: Icon, title, body }) => (
               <li key={title} className="rounded-2xl border border-card-border bg-card p-4">
@@ -278,7 +278,7 @@ export default function BecomeTherapist() {
 
         <section id="how-it-works" aria-labelledby="bt-how" style={{ scrollMarginTop: '5rem' }}>
           <p className={label}>{k('howKicker', 'How it works')}</p>
-          <h2 id="bt-how" className={h2}>{k('howLead', 'From application')} <em className="text-gold">{k('howEm', 'to first client')}</em></h2>
+          <h2 id="bt-how" className={h2}>{k('howLead', 'From application')} <em className="text-gold-ink">{k('howEm', 'to first client')}</em></h2>
           <ol className="divide-y divide-card-border rounded-2xl border border-card-border bg-card px-4">
             {howSteps.map((st, i) => (
               <li key={st.title} className="flex items-start gap-3 py-3.5">
@@ -294,7 +294,7 @@ export default function BecomeTherapist() {
 
         <section aria-labelledby="bt-needs">
           <p className={label}>{k('needsKicker', 'Who can apply')}</p>
-          <h2 id="bt-needs" className={h2}>{k('needsLead', 'What')} <em className="text-gold">{k('needsEm', 'you need')}</em></h2>
+          <h2 id="bt-needs" className={h2}>{k('needsLead', 'What')} <em className="text-gold-ink">{k('needsEm', 'you need')}</em></h2>
           <ul className="space-y-2.5 rounded-2xl border border-card-border bg-card p-4">
             {needs.map((n) => (
               <li key={n} className="flex items-start gap-2.5 text-[14px] text-foreground">
@@ -306,7 +306,7 @@ export default function BecomeTherapist() {
 
         <section id="pricing" aria-labelledby="bt-pricing" style={{ scrollMarginTop: '5rem' }}>
           <p className={label}>{k('pricingKicker', 'Pricing')}</p>
-          <h2 id="bt-pricing" className={h2}>{k('pricingLead', 'Start free.')} <em className="text-gold">{k('pricingEm', 'Upgrade as you grow.')}</em></h2>
+          <h2 id="bt-pricing" className={h2}>{k('pricingLead', 'Start free.')} <em className="text-gold-ink">{k('pricingEm', 'Upgrade as you grow.')}</em></h2>
           <div className="rounded-2xl border border-card-border bg-card px-4 pb-4">
             <ul className="divide-y divide-card-border">
               {plans.map((pl) => (

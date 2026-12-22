@@ -51,6 +51,15 @@ function change([now, before]: Pair) {
   return { text: `${d > 0 ? '+' : ''}${d} vs last week`, up: d > 0 };
 }
 
+const PAIR_KEYS = ['newClients', 'newTherapists', 'activePeople', 'connections', 'sessions'] as const;
+
+/** One unexpected reply from the server must not take the whole admin console down. */
+function isFounderWeekData(d: unknown): d is FounderWeekData {
+  if (!d || typeof d !== 'object') return false;
+  const v = d as Record<string, unknown>;
+  return PAIR_KEYS.every((k) => Array.isArray(v[k])) && Array.isArray(v.paid) && Array.isArray(v.events);
+}
+
 /** Founder summary: this week vs last week, money, and what just happened. */
 export function FounderWeek({ refreshKey = 0 }: { refreshKey?: number }) {
   const { t } = useTranslation('admin');
@@ -61,7 +70,7 @@ export function FounderWeek({ refreshKey = 0 }: { refreshKey?: number }) {
     let live = true;
     (supabase.rpc as any)('admin_founder_week').then(({ data: d, error }: { data: FounderWeekData | null; error: unknown }) => {
       if (!live) return;
-      if (error || !d) setFailed(true);
+      if (error || !isFounderWeekData(d)) setFailed(true);
       else { setFailed(false); setData(d); }
     });
     return () => { live = false; };

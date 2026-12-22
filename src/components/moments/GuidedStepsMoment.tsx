@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ElementType, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
@@ -127,7 +127,10 @@ export function GuidedStepsMoment({
   const [stage, setStage] = useMomentState('stage', () => Math.min(resumeStepFor(momentId), baseSteps.length - 1));
   const [answers, setAnswers] = useMomentState<Record<string, string>>('answers', {});
   const [engagedSteps, setEngagedSteps] = useMomentState<number[]>('engaged', []);
-  const [done, setDone] = useMomentState('done', false);
+  // Coming back from writing or Thera lands on "How are you now?". Signed-out visitors
+  // have no saved place, so the return address itself carries it.
+  const [searchParams] = useSearchParams();
+  const [done, setDone] = useMomentState('done', () => searchParams.get('reflect') === '1');
   const [writingResponse, setWritingResponse] = useState<GetBackResponse | null>(null);
   const [awaitingResponse, setAwaitingResponse] = useState(false);
   const [breathIn, setBreathIn] = useState(true);

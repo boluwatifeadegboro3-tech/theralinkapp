@@ -127,6 +127,9 @@ const GUIDE_PHOTOS: Record<string, string> = {
  * mutation of its own). Per-user interaction with a guide -- bookmarked,
  * last viewed -- is real user data, so it lives in user_library_guide_state.
  */
+/** Theme names contain spaces and commas, which are not allowed inside an id reference. */
+const themeHeadingId = (title: string) => `theme-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+
 export default function Library() {
   const { t } = useTranslation('tracks');
   const { t: tLife } = useTranslation('lifeExperiences');
@@ -575,8 +578,8 @@ export default function Library() {
                 const areas = theme.areas.map((id) => HUMAN_WELLBEING_MAP.find((a) => a.id === id)).filter((a): a is (typeof HUMAN_WELLBEING_MAP)[number] => !!a);
                 if (!areas.length) return null;
                 return (
-                  <section key={theme.title} aria-labelledby={`theme-${theme.title}`}>
-                    <h2 id={`theme-${theme.title}`} className="mb-3 font-display text-xl text-foreground">{t(`libraryPage.themes.${theme.title}`, theme.title)}</h2>
+                  <section key={theme.title} aria-labelledby={themeHeadingId(theme.title)}>
+                    <h2 id={themeHeadingId(theme.title)} className="mb-3 font-display text-xl text-foreground">{t(`libraryPage.themes.${theme.title}`, theme.title)}</h2>
                     <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                       {areas.map((area) => (
                         <button key={area.id} type="button" onClick={() => setParams({ area: area.id })} aria-label={area.title} className="relative h-28 overflow-hidden rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">

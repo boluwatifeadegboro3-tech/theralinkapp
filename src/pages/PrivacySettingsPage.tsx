@@ -5,6 +5,7 @@ import { Lock, NotebookPen, CheckCircle2, Bookmark } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { BrandLoader } from '@/components/BrandLoader';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
+import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -28,6 +29,8 @@ export default function PrivacySettingsPage() {
   const { toast } = useToast();
   const [shares, setShares] = useState<Shares>(ALL_ON);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [saving, setSaving] = useState<Kind | null>(null);
 
   const userId = user?.id;
@@ -35,17 +38,19 @@ export default function PrivacySettingsPage() {
     if (!userId) return;
     let alive = true;
     void (async () => {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('client_privacy_settings')
         .select('share_check_ins, share_practices, share_moments')
         .eq('user_id', userId)
         .maybeSingle();
       if (!alive) return;
+      // Never show the defaults as if they were this person's own choices.
+      setLoadFailed(!!error);
       if (data) setShares({ check_ins: data.share_check_ins, practices: data.share_practices, moments: data.share_moments });
       setLoading(false);
     })();
     return () => { alive = false; };
-  }, [userId]);
+  }, [userId, attempt]);
 
   const change = async (kind: Kind, share: boolean) => {
     const before = shares;
@@ -80,6 +85,15 @@ export default function PrivacySettingsPage() {
 
       {loading ? (
         <div className="flex justify-center py-12"><BrandLoader /></div>
+      ) : loadFailed ? (
+        <div role="alert" className="space-y-4 rounded-[20px] border border-border bg-card px-5 py-6 text-center">
+          <p className="text-[15px] leading-relaxed text-foreground">
+            {t('privacyPage.couldNotLoad', "Your privacy choices didn't load. Nothing has changed.")}
+          </p>
+          <Button variant="outline" onClick={() => { setLoading(true); setAttempt((n) => n + 1); }}>
+            {t('privacyPage.tryAgain', 'Try again')}
+          </Button>
+        </div>
       ) : (
         <section aria-labelledby="privacy-shared-heading">
           <h2 id="privacy-shared-heading" className="mx-1 mb-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">

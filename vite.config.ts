@@ -50,6 +50,32 @@ function publicPageSharePreviews(): Plugin {
   };
 }
 
+// The first photo of the landing and sign-in pages is requested before the app
+// code arrives. The same HTML answers every address, so the choice is made in
+// the page: other screens never download a photo they do not show.
+function firstPhotoPreload(): Plugin {
+  const PHOTOS = { landing: "landing-hero-forest.webp", auth: "auth-misty-river.webp" };
+  return {
+    name: "theralink-first-photo-preload",
+    apply: "build",
+    transformIndexHtml: {
+      order: "post",
+      handler(_html, ctx) {
+        const url = (name: string) => {
+          const file = Object.values(ctx.bundle ?? {}).find((f) => f.type === "asset" && f.names.includes(name));
+          if (!file) throw new Error(`first photo not found in the build: ${name}`);
+          return `/${file.fileName}`;
+        };
+        return [{
+          tag: "script",
+          injectTo: "head-prepend",
+          children: `(function(){var p=location.pathname,h=p==="/"?${JSON.stringify(url(PHOTOS.landing))}:/^\\/auth\\/?$/.test(p)?${JSON.stringify(url(PHOTOS.auth))}:"";if(!h)return;var l=document.createElement("link");l.rel="preload";l.as="image";l.href=h;l.setAttribute("fetchpriority","high");document.head.appendChild(l)})()`,
+        }];
+      },
+    },
+  };
+}
+
 // Each build gets its own id, baked into the app and written to /version.json.
 // Open tabs compare the two, so a new release is picked up without anyone
 // clearing their browser history, even where no service worker runs.
@@ -80,6 +106,7 @@ export default defineConfig(({ mode }) => ({
     react(),
     mode === "development" && componentTagger(),
     mcpPlugin(),
+    firstPhotoPreload(),
     publicPageSharePreviews(),
     buildVersionFile(),
     VitePWA({
