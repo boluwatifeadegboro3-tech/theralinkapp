@@ -1,4 +1,5 @@
 import { BrandLoader } from '@/components/BrandLoader';
+import { logClientError } from '@/lib/logClientError';
 import { WhatYourTherapistSees, saveShareHistoryChoice } from '@/components/connection/WhatYourTherapistSees';
 import { useAuth } from '@/lib/auth';
 import { useState } from 'react';
@@ -127,7 +128,7 @@ export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, t
       setMessage('');
       setForm(BLANK);
     } catch (error: unknown) {
-      const errMessage = error instanceof Error ? error.message : '';
+      const errMessage = error instanceof Error ? error.message : typeof (error as { message?: unknown })?.message === 'string' ? (error as { message: string }).message : '';
       if (errMessage.includes('therapist_not_available')) {
         toast({ title: `${therapistName} isn't taking new requests right now`, description: 'Their directory listing is switched off. Try again later or choose another therapist.', variant: 'destructive' });
         return;
@@ -138,7 +139,12 @@ export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, t
         : errMessage.includes('already_pending') ? t('profilePage.toasts.alreadyPending')
         : errMessage.includes('consent_required') ? t('dashboard:intakeForm.consentRequired')
         : t('profilePage.toasts.errorTitle');
-      toast({ title, description: knownError ? undefined : t('profilePage.toasts.sendFailed'), variant: 'destructive' });
+      if (!knownError) {
+        // Leave a trace in the admin error list with the real database reason,
+        // so a failed request can be fixed instead of guessed at.
+        logClientError('page', new Error(`Connection request failed: ${errMessage || 'unknown error'}`));
+      }
+      toast({ title, description: knownError ? undefined : `${t('profilePage.toasts.sendFailed')}${errMessage ? ` (${errMessage.slice(0, 120)})` : ''}`, variant: 'destructive' });
     } finally {
       setSubmitting(false);
     }
