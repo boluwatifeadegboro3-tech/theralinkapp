@@ -198,9 +198,11 @@ export const ClientCard = memo(function ClientCard({
                   {client.lastCheckIn ? (
                     hasHighRisk
                       ? <span className="font-semibold text-destructive">{t('clients.needsAttention', 'needs attention')}</span>
-                      : <span>{t('clients.lastCheckInAgo', 'Checked in {{time}}', { time: lastCheckInRelative })}</span>
+                      : <span>{t('clients.activeAgoLine', 'Active {{time}}', { time: lastCheckInRelative })}</span>
                   ) : (
-                    <span>{t('clients.noCheckInsYet', 'No check-ins yet')}</span>
+                    <span>{(client as unknown as { connected_at?: string | null }).connected_at
+                      ? t('clients.connectedOn', { date: new Date((client as unknown as { connected_at: string }).connected_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }), defaultValue: 'Connected {{date}}' })
+                      : t('clients.connected', 'Connected')}</span>
                   )}
                   {hasHighRisk && lastCheckInRelative && <span> · {t('clients.activeAgo', 'active {{time}}', { time: lastCheckInRelative })}</span>}
                 </p>
@@ -210,11 +212,7 @@ export const ClientCard = memo(function ClientCard({
 
             <div className="flex items-center gap-1.5 shrink-0 group">
 
-              {onViewDetail ? (
-                <button type="button" onClick={() => onViewDetail(client)} aria-label={t('clients.openClientAria', 'Open {{name}}', { name: clientName })} className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted">
-                  <ChevronRight className="h-5 w-5" aria-hidden="true" />
-                </button>
-              ) : (
+              {!onViewDetail && (
                 <Link to={`/therapist/client/${client.client_user_id || client.external_client_id || ''}`} aria-label={t('clients.openClientAria', 'Open {{name}}', { name: clientName })} className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted">
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </Link>

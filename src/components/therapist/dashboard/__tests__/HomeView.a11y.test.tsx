@@ -87,22 +87,22 @@ describe("HomeView accessibility", () => {
     expect(results).toHaveNoViolations();
   });
 
-  it("adapts ClientTriageList's full Client onChat callback to the {therapistClientId, name} shape onChat expects", async () => {
-    const onChat = vi.fn();
+  it("opens the person from their Needs attention row", async () => {
+    const onSelectClient = vi.fn();
     render(
       <HomeView
         activeClients={clients}
         assignments={assignments}
         sessionsThisWeek={1}
-        onSelectClient={vi.fn()}
+        onSelectClient={onSelectClient}
         onInviteClick={vi.fn()}
         onRemoveDemoClients={vi.fn()}
-        onChat={onChat}
+        onChat={vi.fn()}
       />,
     );
     await waitFor(() => expect(screen.getAllByText(/safety flag/i).length).toBeGreaterThan(0));
-    fireEvent.click(screen.getByRole("button", { name: /chat with jordan/i }));
-    expect(onChat).toHaveBeenCalledWith({ therapistClientId: "tc-1", name: "Jordan" });
+    fireEvent.click(screen.getByRole("button", { name: /open jordan/i }));
+    expect(onSelectClient).toHaveBeenCalledWith(expect.objectContaining({ therapistClientId: "tc-1" }));
   });
 
   it("has no axe violations with the quick-note client combobox open and its search/list showing", async () => {

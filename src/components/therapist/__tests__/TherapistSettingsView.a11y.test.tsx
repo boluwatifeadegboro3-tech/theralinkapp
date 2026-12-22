@@ -51,7 +51,7 @@ describe("TherapistSettingsView accessibility", () => {
   it("keeps every existing section reachable", async () => {
     render(<TherapistSettingsView />);
     const sections: [RegExp, string][] = [
-      [/public profile/i, "discoverability"], [/^notifications/i, "notif-prefs"], [/integrations/i, "card-payments"],
+      [/public profile/i, "discoverability"], [/^notifications/i, "notif-prefs"], [/calendar and payments/i, "card-payments"],
       [/security/i, "security"], [/data and privacy/i, "data-export"], [/help and support/i, "help-support"],
       [/report a bug/i, "bug-report"], [/delete account/i, "delete-account"],
     ];

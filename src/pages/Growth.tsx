@@ -203,13 +203,13 @@ function MoodSection({ daily, sessionDates, rangeLabel }: { daily: DayPoint[]; s
     const diff = Math.round((last - first) * 10) / 10;
     change = Math.abs(diff) < 0.5
       ? { text: 'About the same as earlier', tone: 'flat' }
-      : { text: `${diff > 0 ? 'Up' : 'Down'} ${Math.abs(diff)} points since earlier`, tone: diff > 0 ? 'up' : 'down' };
+      : { text: `${diff > 0 ? 'Up' : 'Down'} ${Math.abs(diff)} ${Math.abs(diff) === 1 ? 'point' : 'points'} since earlier`, tone: diff > 0 ? 'up' : 'down' };
   }
   const best = rated.length ? rated.reduce((a, d) => (d.value > a.value ? d : a)) : null;
   const hardest = rated.length ? rated.reduce((a, d) => (d.value < a.value ? d : a)) : null;
   const avg = rated.length ? Math.round((rated.reduce((x, d) => x + d.value, 0) / rated.length) * 10) / 10 : null;
   return (
-    <Section id="mood-heading" title="Your mood" explain={`How you rated your mood in the last ${rangeLabel === '1 year' ? 'year' : rangeLabel}. 0 is very low, 10 is very good.`}>
+    <Section id="mood-heading" title="Your mood" explain="0 is very low, 10 is very good.">
       {change && (
         <p className={`mb-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-semibold ${change.tone === 'up' ? 'bg-primary/10 text-primary' : change.tone === 'down' ? 'bg-destructive/10 text-destructive' : 'bg-muted text-muted-foreground'}`}>
           <span aria-hidden="true">{change.tone === 'up' ? '▲' : change.tone === 'down' ? '▼' : '●'}</span>{change.text}
@@ -234,7 +234,7 @@ function DaysSection({ daily, sessionCount }: { daily: DayPoint[]; sessionCount:
   const okay = counted.filter((d) => d.state === 'mixed').length;
   const hard = counted.filter((d) => d.state === 'hard').length;
   return (
-    <Section id="days-heading" title="Your days" explain="How many days you checked in, and how those days felt.">
+    <Section id="days-heading" title="Your days" explain="Days you checked in, and how they felt.">
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <Stat label="Checked in" value={`${counted.length} of ${daily.length}`} hint="days" />
         <Stat label="Good days" value={good} hint="mood 7 or more" />
@@ -252,7 +252,7 @@ function ScoreSection({ score, previousScore, checkInCount, previousCheckInCount
   const band = score != null ? bandFor100(score) : null;
   const delta = score != null && previousScore != null && checkInCount >= 3 && previousCheckInCount >= 3 ? score - previousScore : null;
   return (
-    <Section id="score-heading" title="Wellbeing score" explain="One number from 0 to 100, made from your mood, stress, sleep and energy ratings.">
+    <Section id="score-heading" title="Wellbeing score" explain="0 to 100, from your mood, stress, sleep and energy.">
       <div className="flex items-center gap-5">
         <div role="img" aria-label={score != null && band ? `${score} out of 100, ${bandLabel(t, band)}` : 'No score yet'}>
           <ScoreRing score={score} band={band} />

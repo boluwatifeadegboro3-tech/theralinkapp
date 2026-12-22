@@ -208,7 +208,7 @@ export function HomeView({
       <section aria-labelledby="therapist-greeting" className="relative isolate -mx-5 overflow-hidden text-white md:mx-0 md:rounded-[28px]">
         <img src={workspacePhoto} alt="" width={1600} height={1000} className="absolute inset-0 -z-10 h-full w-full object-cover" />
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.2)_35%,rgba(10,30,22,.9))]" />
-        <div className="flex min-h-[300px] flex-col px-5 pb-4 pt-4 md:min-h-[320px] md:px-7 md:pb-6">
+        <div className="flex min-h-[230px] flex-col px-5 pb-5 pt-4 md:min-h-[320px] md:px-7 md:pb-6">
           <div className="flex justify-end">
             <Link
               to="/dashboard?as=client"
@@ -223,7 +223,10 @@ export function HomeView({
             <h1 id="therapist-greeting" className="mt-1.5 font-display text-[32px] leading-[1.08] tracking-tight md:text-[40px]">
               {greeting}{greetingName ? <>, <span className="italic font-light">{greetingName.replace(/\.$/, '')}.</span></> : null}
             </h1>
-            <div className="mt-4 grid max-w-xl grid-cols-3 gap-2">
+            <button type="button" onClick={startBooking} className="mt-4 inline-flex h-12 items-center gap-2 rounded-full bg-white px-5 text-[14.5px] font-semibold text-forest hover:bg-white/90 md:hidden">
+              <CalendarPlus className="h-[18px] w-[18px]" aria-hidden="true" />{t('homeView.bookSession', 'Book a session')}
+            </button>
+            <div className="mt-4 hidden max-w-xl grid-cols-3 gap-2 md:grid">
               <button type="button" onClick={() => onOpenView?.('clients')} className={`${glass} bg-white text-forest hover:bg-white/90`}>
                 <Users className="h-[18px] w-[18px]" aria-hidden="true" />{t('homeView.quick.clients', 'Clients')}
               </button>

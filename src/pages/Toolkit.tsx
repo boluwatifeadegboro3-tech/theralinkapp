@@ -162,11 +162,6 @@ export default function Toolkit() {
         {view === 'exercises' ? (
           <section className={toolOpen ? '' : 'mt-8'} aria-labelledby="toolkit-exercises">
             <h2 id="toolkit-exercises" className="sr-only">{t('toolkitPage.exercisesHeading')}</h2>
-            {!toolOpen && (
-              <p className="mb-6 max-w-xl text-sm leading-6 text-muted-foreground">
-                {t('toolkitPage.exercisesIntro')}
-              </p>
-            )}
             <AllToolsHub onActiveChange={setToolOpen} onNavChange={setHubNav} />
           </section>
         ) : view === 'sounds' ? (

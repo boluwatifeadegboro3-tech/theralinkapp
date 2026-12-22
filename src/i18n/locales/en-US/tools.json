@@ -535,7 +535,7 @@
       },
       "check-in-self": {
         "label": "Checking in with yourself",
-        "subtitle": "Short question sets used across mental healthcare. Each one puts a number on one part of how you are doing, so you can compare over time. Results stay private to you, and your therapist if you are connected.",
+        "subtitle": "Short question sets to track how you are doing over time",
         "info": "These are standard questionnaires, not a diagnosis. Pick the one that matches what you want to keep an eye on, and repeat it every couple of weeks to see change."
       },
       "sleep-difficulties": {
@@ -548,6 +548,15 @@
         "subtitle": "The hurt is real, the story isn't always true",
         "info": "Separate what actually happened from the story your mind is telling you about what it means."
       }
+    },
+    "assignmentKind": {
+      "read": "Read",
+      "practice": "Practice",
+      "writing": "Writing",
+      "checkup": "Check-up",
+      "course": "Course",
+      "link": "Link",
+      "moment": "Moment"
     }
   },
   "habitTracker": {

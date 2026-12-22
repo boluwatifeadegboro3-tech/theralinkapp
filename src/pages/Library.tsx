@@ -547,7 +547,6 @@ export default function Library() {
             <div className="space-y-9">
               <section aria-labelledby="start-here-heading">
                 <h2 id="start-here-heading" className="font-display text-xl text-foreground">{picks.length ? t('libraryPage.pickedTitle', 'Picked for you') : t('libraryPage.startHere', 'Start here')}</h2>
-                {picks.length > 0 && <p className="mt-1 text-[14px] leading-6 text-muted-foreground">{t('libraryPage.pickedBody', 'From what you chose at sign-up, what you wrote lately and the Moments you use.')}</p>}
                 <HorizontalScroll label={picks.length ? t('libraryPage.pickedReads', 'Reads picked for you') : t('libraryPage.startHereReads', 'Start here reads')} className="mt-3">
                   {[
                     ...picks,
