@@ -420,21 +420,21 @@ export function TherapistWorkspace({
             type="button"
             role="tab"
             aria-selected={activeTab === tab.id}
+            aria-label={tab.id === 'shared' && newShared > 0 && activeTab !== 'shared' ? `${tab.label}, ${t('workspace.newCount', { count: newShared, defaultValue: '{{count}} new' })}` : tab.label}
             onClick={() => setActiveTab(tab.id as typeof activeTab)}
             className={`relative flex h-10 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-1 text-[13px] md:text-[13.5px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               activeTab === tab.id ? 'bg-card text-forest shadow-sm' : 'text-muted-foreground hover:bg-card/60 hover:text-foreground'
             }`}
           >
             <tab.icon className="hidden h-4 w-4 shrink-0 lg:block" aria-hidden="true" />
-            <span className="md:hidden">{tab.short}</span>
-            <span className="hidden md:inline">{tab.label}</span>
+            <span aria-hidden="true" className="md:hidden">{tab.short}</span>
+            <span aria-hidden="true" className="hidden md:inline">{tab.label}</span>
             {tab.id === 'shared' && newShared > 0 && activeTab !== 'shared' && (
               <>
                 <span aria-hidden="true" className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-secondary md:hidden" />
-                <span className="hidden rounded-full bg-sage-pale px-1.5 py-0.5 text-[11px] font-semibold text-forest md:inline">
+                <span aria-hidden="true" className="hidden md:inline md:rounded-full md:bg-sage-pale md:px-1.5 md:py-0.5 md:text-[11px] md:font-semibold md:text-forest">
                   {t('workspace.newCount', { count: newShared, defaultValue: '{{count}} new' })}
                 </span>
-                <span className="sr-only md:hidden">{t('workspace.newCount', { count: newShared, defaultValue: '{{count}} new' })}</span>
               </>
             )}
           </button>

@@ -1828,7 +1828,7 @@
       "support": "Help and support",
       "bug": "Report a bug",
       "danger": "Danger zone",
-      "integrationsLong": "Calendar, integrations and card payments"
+      "integrationsLong": "Calendar and payments"
     },
     "availabilityDesc": "Set the times you're available for new sessions from your profile.",
     "manageAvailabilityInProfile": "Manage availability in Profile",

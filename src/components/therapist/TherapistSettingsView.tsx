@@ -27,14 +27,13 @@ import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import settingsPhoto from '@/assets/landing-forest.webp';
 import { ChevronRight } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
-import { cn } from '@/lib/utils';
 import type { Client } from './types';
 import type { TherapistView } from './TherapistSidebar';
 
 type Panel = 'discoverability' | 'messaging' | 'notifications' | 'integrations' | 'security' | 'data' | 'support' | 'bug' | 'danger';
 const PANELS: Panel[] = ['discoverability', 'messaging', 'notifications', 'integrations', 'security', 'data', 'support', 'bug', 'danger'];
 
-function Row({ icon: Icon, tone, title, value, onClick }: { icon: typeof Settings; tone: string; title: string; value?: string; onClick: () => void }) {
+function Row({ icon: Icon, title, value, onClick }: { icon: typeof Settings; title: string; value?: string; onClick: () => void }) {
   return (
     <li>
       <button
@@ -42,7 +41,7 @@ function Row({ icon: Icon, tone, title, value, onClick }: { icon: typeof Setting
         onClick={onClick}
         className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
-        <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] text-white', tone)} aria-hidden="true">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sage-pale text-forest" aria-hidden="true">
           <Icon className="h-4 w-4" strokeWidth={1.8} />
         </span>
         <span className="min-w-0 flex-1 text-[15px] font-medium text-foreground">{title}</span>
@@ -175,27 +174,27 @@ export function TherapistSettingsView({
       />
 
       <Group id="ts-practice" title={t('therapistSettingsView.groups.practice', 'Your practice')}>
-        <Row icon={CalendarDays} tone="bg-[#2F5D46]" title={t('therapistSettingsView.sections.availability')}
+        <Row icon={CalendarDays} title={t('therapistSettingsView.sections.availability')}
           onClick={() => (onManageAvailability ? onManageAvailability() : onNavigate?.('profile'))} />
-        <Row icon={Globe} tone="bg-[#4F7A8C]" title={t('therapistSettingsView.sections.discoverability')} onClick={() => open('discoverability')} />
-        <Row icon={MessageCircle} tone="bg-[#6B7F4E]" title={t('therapistSettingsView.sections.messaging')}
+        <Row icon={Globe} title={t('therapistSettingsView.sections.discoverability')} onClick={() => open('discoverability')} />
+        <Row icon={MessageCircle} title={t('therapistSettingsView.sections.messaging')}
           value={allowMessaging ? t('therapistSettingsView.valueOn', 'On') : t('therapistSettingsView.valueOff', 'Off')}
           onClick={() => open('messaging')} />
       </Group>
 
       <Group id="ts-app" title={t('therapistSettingsView.groups.app', 'App')}>
-        <Row icon={Bell} tone="bg-[#B8734A]" title={t('therapistSettingsView.sections.notifications')} onClick={() => open('notifications')} />
-        <Row icon={Puzzle} tone="bg-[#5E6B8C]" title={t('therapistSettingsView.sections.integrationsLong', 'Calendar, integrations and card payments')} onClick={() => open('integrations')} />
+        <Row icon={Bell} title={t('therapistSettingsView.sections.notifications')} onClick={() => open('notifications')} />
+        <Row icon={Puzzle} title={t('therapistSettingsView.sections.integrationsLong', 'Calendar and payments')} onClick={() => open('integrations')} />
       </Group>
 
       <Group id="ts-privacy" title={t('therapistSettingsView.groups.privacy', 'Privacy and safety')}>
-        <Row icon={Lock} tone="bg-[#6E7671]" title={t('therapistSettingsView.sections.security')} onClick={() => open('security')} />
-        <Row icon={Download} tone="bg-[#8A5C7A]" title={t('therapistSettingsView.sections.data')} onClick={() => open('data')} />
+        <Row icon={Lock} title={t('therapistSettingsView.sections.security')} onClick={() => open('security')} />
+        <Row icon={Download} title={t('therapistSettingsView.sections.data')} onClick={() => open('data')} />
       </Group>
 
       <Group id="ts-help" title={t('therapistSettingsView.groups.help', 'Help')}>
-        <Row icon={HelpCircle} tone="bg-[#4F7A8C]" title={t('therapistSettingsView.sections.support')} onClick={() => open('support')} />
-        <Row icon={Bug} tone="bg-[#B4532A]" title={t('therapistSettingsView.sections.bug')} onClick={() => open('bug')} />
+        <Row icon={HelpCircle} title={t('therapistSettingsView.sections.support')} onClick={() => open('support')} />
+        <Row icon={Bug} title={t('therapistSettingsView.sections.bug')} onClick={() => open('bug')} />
       </Group>
 
       <div className="pt-4 text-center">

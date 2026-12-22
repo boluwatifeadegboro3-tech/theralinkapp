@@ -216,8 +216,8 @@ export function TherapistMessagesView({ activeClients, onOpenWorkspace }: Therap
           image={inboxPhoto}
           title={t('therapistMessagesView.title')}
           subtitle={totalUnread > 0
-            ? t('therapistMessagesView.summary', '{{unread}} unread · {{count}} clients', { unread: totalUnread, count: conversations.length })
-            : t('therapistMessagesView.summaryNoUnread', '{{count}} clients', { count: conversations.length })}
+            ? t('therapistMessagesView.summaryPeople', { unread: totalUnread, count: conversations.length, defaultValue: conversations.length === 1 ? '{{unread}} unread · 1 person' : '{{unread}} unread · {{count}} people' })
+            : t('therapistMessagesView.summaryPeopleNoUnread', { count: conversations.length, defaultValue: conversations.length === 1 ? '1 person' : '{{count}} people' })}
         />
       </div>
 

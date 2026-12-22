@@ -4,7 +4,6 @@ import { sectionPhoto } from './sectionPhotos';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useHideRepeatedToolTitle } from '@/hooks/useHideRepeatedToolTitle';
-import { Badge } from '@/components/ui/badge';
 import { Clock, ChevronRight, ArrowLeft, Star, Bookmark, BookOpen } from 'lucide-react';
 import { FeatureInfo } from '@/components/ui/feature-info';
 import { Button } from '@/components/ui/button';
@@ -76,7 +75,7 @@ function TherapistAssignedSection({ onOpen }: { onOpen: (assignment: Assignment)
                   <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">{a.instructions}</p>
                 )}
               </div>
-              <Badge variant="secondary" className="shrink-0 text-xs capitalize">{a.assignment_type}</Badge>
+              <span className="shrink-0 rounded-full bg-card px-2.5 py-0.5 text-[11.5px] font-medium text-muted-foreground">{t(`allToolsHub.assignmentKind.${ASSIGNMENT_KIND[a.assignment_type] ?? 'practice'}`, ASSIGNMENT_KIND_FALLBACK[ASSIGNMENT_KIND[a.assignment_type] ?? 'practice'])}</span>
             </div>
           </button>
         ))}
@@ -84,6 +83,13 @@ function TherapistAssignedSection({ onOpen }: { onOpen: (assignment: Assignment)
     </div>
   );
 }
+
+/** Plain words for what a therapist shared, never the stored type name. */
+const ASSIGNMENT_KIND: Record<string, 'read' | 'practice' | 'writing' | 'checkup' | 'course' | 'link' | 'moment'> = {
+  library_guide: 'read', module: 'course', track: 'course', journal: 'writing', assessment: 'checkup',
+  external_link: 'link', moment: 'moment', skill: 'practice', custom: 'practice',
+};
+const ASSIGNMENT_KIND_FALLBACK = { read: 'Read', practice: 'Practice', writing: 'Writing', checkup: 'Check-up', course: 'Course', link: 'Link', moment: 'Moment' };
 
 // ─── Saved exercises block ──────────────────────────────────────────────────
 function SavedExercisesSection({
