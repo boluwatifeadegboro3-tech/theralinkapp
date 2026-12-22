@@ -21,7 +21,7 @@ import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNe
 import { SleepWindDown } from './sleep';
 import { RejectionReframe } from './rejection';
 import { ButterflyTap, ParkTheWorry, OneSmallWin, ReachOutDraft } from './new-exercises/quickReliefExtra';
-import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss } from './new-exercises/clinicalExercises';
+import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep } from './new-exercises/clinicalExercises';
 import { KindToYourself, TestAWorry, SolveOneProblem, UnderTheAnger, LetterToSomeoneYouMiss, ComparisonCheck, AskForWhatYouNeed, ThreeGoodThings } from './new-exercises/moreExercises';
 
 export interface ToolDef {
@@ -66,6 +66,10 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'test-a-worry', component: <TestAWorry /> },
       { id: 'comparison-check', component: <ComparisonCheck /> },
       { id: 'ride-out-a-compulsion', component: <RideOutACompulsion /> },
+      { id: 'panic-record', component: <PanicRecord /> },
+      { id: 'health-worry-check', component: <HealthWorryCheck /> },
+      { id: 'after-social-event', component: <AfterSocialEvent /> },
+      { id: 'performance-prep', component: <PerformancePrep /> },
     ],
   },
   {
@@ -261,7 +265,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
       'thought-loop-break', 'self-doubt-steady', 'shame-ease', 'guilt-check', 'park-the-worry',
       'pressure-fear-of-failure', 'pressure-saying-no', 'pressure-rest-guilt', 'pressure-feeling-stuck', 'pressure-starting-again', 'pressure-not-enough',
       'pressure-disappointing-people', 'pressure-all-or-nothing', 'pressure-too-hard-on-yourself', 'pressure-overthinking-exhaustion', 'pressure-control-everything', 'pressure-asking-for-help', 'pressure-life-figured-out',
-      'test-a-worry', 'kind-to-yourself', 'comparison-check', 'ride-out-a-compulsion', 'carrying-what-happened',
+      'test-a-worry', 'kind-to-yourself', 'comparison-check', 'ride-out-a-compulsion', 'carrying-what-happened', 'panic-record', 'health-worry-check',
     ],
   },
   {
@@ -274,7 +278,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'relationships',
-    toolIds: ['boundary-builder', 'communication-templates', 'social-confidence', 'attachment-styles', 'lonely-ease', 'reach-out', 'jealousy-settle', 'after-argument-cool', 'homesick-comfort', 'ask-for-what-you-need', 'under-the-anger', 'after-betrayal', 'needs-you-missed'],
+    toolIds: ['boundary-builder', 'communication-templates', 'social-confidence', 'after-social-event', 'performance-prep', 'attachment-styles', 'lonely-ease', 'reach-out', 'jealousy-settle', 'after-argument-cool', 'homesick-comfort', 'ask-for-what-you-need', 'under-the-anger', 'after-betrayal', 'needs-you-missed'],
   },
   {
     id: 'therapy-prep',

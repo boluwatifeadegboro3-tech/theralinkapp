@@ -67,6 +67,26 @@
             "title": "Ride out a compulsion",
             "description": "Delay or drop a compulsion and see what happens",
             "time": "6 min"
+          },
+          "panic-record": {
+            "title": "Panic record",
+            "description": "Make sense of a panic attack",
+            "time": "5 min"
+          },
+          "health-worry-check": {
+            "title": "Health worry check",
+            "description": "Work through a health worry without checking",
+            "time": "5 min"
+          },
+          "after-social-event": {
+            "title": "After a social event",
+            "description": "A fair review instead of replaying it",
+            "time": "5 min"
+          },
+          "performance-prep": {
+            "title": "Performance prep",
+            "description": "Get ready for a presentation, interview or exam",
+            "time": "6 min"
           }
         }
       },
