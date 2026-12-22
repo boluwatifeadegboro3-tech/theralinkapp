@@ -126,7 +126,7 @@ describe('session brief', () => {
     expect(b.quotes[0].text).toBe('I could not face the meeting');
     expect(b.goingOn.map((g) => g.tag)).toEqual(['3 check-ins', 'Practices']);
     expect(b.mayNotSay.map((m) => m.tag)).toEqual(['Hard to say', 'Not done']);
-    expect(b.week).toContain('3 check-ins');
+    expect(b.week).toBe('Tue 4 Mar (Check-in): "I could not face the meeting"');
     expect(b.bring[0].text).toBe('The argument with my sister');
     expect(text).not.toMatch(/\/5|\/10|mood \d|stress \d/i);
   });
@@ -138,5 +138,16 @@ describe('session brief', () => {
     expect(b.bring).toEqual([]);
     expect(b.week).toBe('');
     expect(b.mayNotSay).toEqual([]);
+  });
+
+  it('uses the last shared entry for focus when there is no higher-priority topic', () => {
+    const b = parseSessionBrief(buildFallbackBrief({
+      ...empty,
+      inTheirWords: [
+        { text: 'I could not face the meeting', source: 'Check-in', date: 'Tue 4 Mar' },
+        { text: 'Preparing a first sentence helped', source: 'Reflection', date: 'Fri 7 Mar' },
+      ],
+    }))!;
+    expect(b.focus).toBe('Ask about their latest shared words (Fri 7 Mar): "Preparing a first sentence helped"');
   });
 });

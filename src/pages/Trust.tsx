@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Bot, ChevronRight, EyeOff, FileCheck, Lock, ShieldCheck, Trash2, UserCheck, BookOpenCheck } from 'lucide-react';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { FROM_TRUST } from '@/components/legal/BackToTrust';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import heroPhoto from '@/assets/auth-misty-river.webp';
 
@@ -57,7 +58,7 @@ export default function Trust() {
           <ul className="mt-3 overflow-hidden rounded-[18px] border border-border/70 bg-card">
             {learn.map(({ icon: Icon, title, body, to }, i) => (
               <li key={to} className={i ? 'border-t border-border/60' : ''}>
-                <Link to={to} className="flex items-center gap-3 px-4 py-3.5 hover:bg-muted/30">
+                <Link to={to} state={FROM_TRUST} className="flex items-center gap-3 px-4 py-3.5 hover:bg-muted/30">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-primary/10 text-primary" aria-hidden="true"><Icon className="h-4 w-4" /></span>
                   <span className="flex-1">
                     <span className="block text-[15px] font-semibold text-foreground">{title}</span>
@@ -75,7 +76,7 @@ export default function Trust() {
           <ul className="mt-3 overflow-hidden rounded-[18px] border border-border/70 bg-card">
             {docs.map((d, i) => (
               <li key={d.to} className={i ? 'border-t border-border/60' : ''}>
-                <Link to={d.to} className="flex items-center justify-between px-4 py-3.5 text-[14.5px] text-foreground hover:bg-muted/30">
+                <Link to={d.to} state={FROM_TRUST} className="flex items-center justify-between px-4 py-3.5 text-[14.5px] text-foreground hover:bg-muted/30">
                   {d.label}<ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                 </Link>
               </li>

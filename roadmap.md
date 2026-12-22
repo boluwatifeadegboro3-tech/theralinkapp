@@ -1,5 +1,30 @@
 # Roadmap
 
+## Current request (Dec 21, 01:52): invitations, sign-up, booking and example client
+- [x] Therapist with a full list: own notice when opening a client's invitation, no upgrade pitch
+- [x] Back to Trust Centre no longer loops
+- [x] Clients see their therapist's sign-up details (About section and Profile)
+- [x] Therapist sign-up: ID and photo during the questions; carry on after creating the account
+- [x] Breathing circle moves again
+- [x] Stripe returns to the same signed-in screen
+- [x] Credentials-approved email redesigned
+- [x] After accepting an invitation, Back goes home
+- [x] Message notification opens the client's messages
+- [x] Invited people go through setup and are connected as soon as the account exists
+- [x] My therapist: Book a session folded, price inside it
+- [x] Example client added by a practice invitation, shown in Clients and the normal workspace, extra to the three Free places
+- [x] Bring to my next session saves what was done and written in detail
+- [ ] Try the invited sign-up, the therapist sign-up with uploads and the Stripe return with real second accounts (cannot be driven from here)
+
+## Current request: therapist console continuation (Dec 21)
+- [x] Home Workspace action and Book inside the workspace (viewed on computer and phone sizes)
+- [x] Country names and codes resolve to authored helplines (tested; Get help page not viewed with a UK profile)
+- [x] Workspace keeps its client and section after a reload or preview; one Back returns Home without bouncing (browser-checked on computer and phone sizes)
+- [x] Invitations disabled at the plan limit; every connection route refused with a clear message; therapist told at most once a day (database dry run; not tried with a real second account)
+- [x] Removable example client with clearly labelled sample activity (viewed)
+- [x] Evidence-led session brief and useful no-AI fallback (tested; deployed; no real brief generated)
+- [ ] Back buttons on the other console screens not gone through one by one
+
 ## Current request (Dec 14, evening): screenshots and real-life standard
 - [x] Landing selector in one row on phones
 - [x] First week: tomorrow's own question, area-specific "between now and then", separate section on Home

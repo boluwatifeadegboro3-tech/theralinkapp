@@ -47,130 +47,161 @@ const logStep = (step: string, data?: unknown) => {
   console.log(`[send-credential-notification] ${step}`, data ? JSON.stringify(data) : "");
 };
 
-const getEmailTemplate = (
+// One calm, branded layout for both outcomes: white page, cream card, forest
+// green wordmark and button, and a company footer. Inline styles only, because
+// mail apps drop stylesheets.
+const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
+const SERIF = "Georgia, 'Times New Roman', serif";
+const FOREST = "#2f6b4f";
+const INK = "#1f2a24";
+const MUTED = "#5f6b64";
+
+const row = (text: string) => `
+  <tr>
+    <td valign="top" style="padding:0 12px 14px 0;width:20px;">
+      <div style="width:8px;height:8px;border-radius:8px;background:${FOREST};margin-top:8px;"></div>
+    </td>
+    <td valign="top" style="padding:0 0 14px 0;font-family:${FONT};font-size:15px;line-height:24px;color:${INK};">${text}</td>
+  </tr>`;
+
+const layout = (opts: {
+  preview: string;
+  kicker: string;
+  heading: string;
+  intro: string[];
+  panelTitle: string;
+  panelRows?: string[];
+  panelText?: string;
+  stepsTitle: string;
+  steps: string[];
+  buttonLabel: string;
+  buttonUrl: string;
+  closing: string;
+}) => `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <title>${opts.heading}</title>
+</head>
+<body style="margin:0;padding:0;background:#ffffff;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${opts.preview}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;">
+    <tr>
+      <td align="center" style="padding:32px 16px 40px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">
+          <tr>
+            <td style="padding:0 4px 24px;font-family:${SERIF};font-size:24px;letter-spacing:0.2px;color:${FOREST};">Theralink</td>
+          </tr>
+          <tr>
+            <td style="background:#faf8f3;border:1px solid #e7e2d6;border-radius:18px;padding:36px 32px;">
+              <p style="margin:0 0 10px;font-family:${FONT};font-size:12px;line-height:18px;letter-spacing:1.4px;text-transform:uppercase;font-weight:600;color:${FOREST};">${opts.kicker}</p>
+              <h1 style="margin:0 0 20px;font-family:${SERIF};font-weight:400;font-size:30px;line-height:38px;color:${INK};">${opts.heading}</h1>
+              ${opts.intro.map((p) => `<p style="margin:0 0 16px;font-family:${FONT};font-size:16px;line-height:26px;color:${INK};">${p}</p>`).join("")}
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 28px;background:#ffffff;border:1px solid #e7e2d6;border-radius:14px;">
+                <tr>
+                  <td style="padding:22px 22px 8px;">
+                    <p style="margin:0 0 14px;font-family:${FONT};font-size:13px;line-height:18px;letter-spacing:0.6px;text-transform:uppercase;font-weight:600;color:${MUTED};">${opts.panelTitle}</p>
+                    ${opts.panelRows ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${opts.panelRows.map(row).join("")}</table>` : ""}
+                    ${opts.panelText ? `<p style="margin:0 0 14px;font-family:${FONT};font-size:15px;line-height:24px;color:${INK};">${opts.panelText}</p>` : ""}
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:0 0 14px;font-family:${FONT};font-size:13px;line-height:18px;letter-spacing:0.6px;text-transform:uppercase;font-weight:600;color:${MUTED};">${opts.stepsTitle}</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                ${opts.steps.map((step, i) => `
+                <tr>
+                  <td valign="top" style="padding:0 12px 14px 0;width:26px;font-family:${SERIF};font-size:18px;line-height:24px;color:${FOREST};">${i + 1}</td>
+                  <td valign="top" style="padding:0 0 14px;font-family:${FONT};font-size:15px;line-height:24px;color:${INK};">${step}</td>
+                </tr>`).join("")}
+              </table>
+              <table role="presentation" cellpadding="0" cellspacing="0" style="margin:18px 0 26px;">
+                <tr>
+                  <td style="background:${FOREST};border-radius:999px;">
+                    <a href="${opts.buttonUrl}" style="display:inline-block;padding:15px 30px;font-family:${FONT};font-size:16px;line-height:20px;font-weight:600;color:#ffffff;text-decoration:none;">${opts.buttonLabel}</a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:0;font-family:${FONT};font-size:14px;line-height:22px;color:${MUTED};">${opts.closing}</p>
+              <p style="margin:22px 0 0;font-family:${FONT};font-size:15px;line-height:24px;color:${INK};">The Theralink team</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:24px 4px 0;font-family:${FONT};font-size:12px;line-height:19px;color:#8a938d;">
+              Theralink, the operating system for modern mental healthcare.<br>
+              <a href="https://theralinkapp.me" style="color:#8a938d;">theralinkapp.me</a> &nbsp;·&nbsp; <a href="mailto:info@theralinkapp.me" style="color:#8a938d;">info@theralinkapp.me</a><br>
+              You are receiving this because you submitted professional credentials for verification.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+
+export const getEmailTemplate = (
   type: string,
   data: {
     therapistName: string;
     rejectionReason?: string;
   }
 ) => {
-  const baseStyles = `
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    line-height: 1.6;
-    color: #333;
-  `;
-
-  const buttonStyles = `
-    display: inline-block;
-    background-color: #6366f1;
-    color: white;
-    padding: 12px 24px;
-    text-decoration: none;
-    border-radius: 6px;
-    font-weight: 500;
-  `;
-
   switch (type) {
     case "credential_approved":
       return {
-        subject: "Your Therapist Credentials Have Been Approved!",
-        html: `
-          <div style="${baseStyles}">
-            <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
-              <div style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #6366f1; margin: 0;">Theralink</h1>
-              </div>
-              
-              <h2 style="color: #22c55e;">✓ Credentials Approved</h2>
-              
-              <p>Hi ${data.therapistName},</p>
-              
-              <p>Great news! Your professional credentials have been reviewed and <strong>approved</strong>.</p>
-              
-              <div style="background-color: #f0fdf4; border-radius: 8px; padding: 20px; margin: 20px 0; border-left: 4px solid #22c55e;">
-                <h3 style="margin-top: 0; color: #22c55e;">What this means for you:</h3>
-                <ul style="margin: 0; padding-left: 20px;">
-                  <li>You now have a <strong>verified badge</strong> on your profile</li>
-                  <li>You are now <strong>visible in the therapist marketplace</strong></li>
-                  <li>Clients can discover and connect with you</li>
-                  <li>You can be assigned as a <strong>paid moderator</strong> for peer support circles</li>
-                </ul>
-              </div>
-              
-              <p><strong>Next steps:</strong></p>
-              <ul>
-                <li>Complete your therapist profile with your bio and specialties</li>
-                <li>Set your availability and hourly rate</li>
-                <li>Start accepting client connections</li>
-              </ul>
-              
-              <div style="text-align: center; margin: 30px 0;">
-                <a href="https://theralinkapp.me/therapist?utm_source=email&utm_campaign=credential_approved" style="${buttonStyles}">
-                  Open Your Therapist Console →
-                </a>
-              </div>
-              
-              <p style="color: #666; font-size: 14px;">
-                Thank you for being part of the Theralink community. We're excited to have you helping others on their mental wellness journey.
-              </p>
-              
-              <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
-              
-              <p style="color: #999; font-size: 12px; text-align: center;">
-                This email was sent by Theralink. You received this because you submitted credentials for verification.
-              </p>
-            </div>
-          </div>
-        `,
+        subject: "Your credentials are verified",
+        html: layout({
+          preview: "Your professional credentials have been reviewed and approved.",
+          kicker: "Credentials verified",
+          heading: `Welcome aboard, ${data.therapistName}`,
+          intro: [
+            "We have reviewed your professional credentials and approved them. Your Theralink practice is ready to use.",
+          ],
+          panelTitle: "What is now switched on",
+          panelRows: [
+            "A <strong>verified</strong> mark on your profile, so clients know your registration was checked.",
+            "Your profile can appear in <strong>Find a therapist</strong>, where new clients can ask to work with you.",
+            "You can invite your own clients and connect with them straight away.",
+            "You can be considered as a paid moderator for peer support circles.",
+          ],
+          stepsTitle: "Your first three steps",
+          steps: [
+            "Finish your profile: a short bio, what you work with and how sessions with you feel.",
+            "Set your session fee and connect card payments, so clients can pay when they book.",
+            "Invite your first client, or add an example client to see how the workspace works.",
+          ],
+          buttonLabel: "Open your therapist console",
+          buttonUrl: "https://theralinkapp.me/therapist?utm_source=email&utm_campaign=credential_approved",
+          closing: "If anything looks wrong, or you need a hand getting set up, reply to this email and a person will answer.",
+        }),
       };
 
     case "credential_rejected":
       return {
-        subject: "Update on Your Credential Verification",
-        html: `
-          <div style="${baseStyles}">
-            <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
-              <div style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #6366f1; margin: 0;">Theralink</h1>
-              </div>
-              
-              <h2 style="color: #f59e0b;">Credential Verification Update</h2>
-              
-              <p>Hi ${data.therapistName},</p>
-              
-              <p>Thank you for submitting your credentials for verification. After careful review, we were unable to approve your application at this time.</p>
-              
-              <div style="background-color: #fef3c7; border-radius: 8px; padding: 20px; margin: 20px 0; border-left: 4px solid #f59e0b;">
-                <h3 style="margin-top: 0; color: #b45309;">Reason for this decision:</h3>
-                <p style="margin: 0; color: #92400e;">${data.rejectionReason || "Please contact support for more details."}</p>
-              </div>
-              
-              <p><strong>What you can do:</strong></p>
-              <ul>
-                <li>Review the feedback above and address any issues</li>
-                <li>Ensure all documents are clear and legible</li>
-                <li>Verify that your license information is accurate and up-to-date</li>
-                <li>Resubmit your credentials once the issues are resolved</li>
-              </ul>
-              
-              <div style="text-align: center; margin: 30px 0;">
-                <a href="https://theralinkapp.me/become-therapist" style="${buttonStyles}">
-                  Update & Resubmit
-                </a>
-              </div>
-              
-              <p style="color: #666; font-size: 14px;">
-                If you believe this decision was made in error or have any questions, please don't hesitate to reach out to our support team.
-              </p>
-              
-              <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
-              
-              <p style="color: #999; font-size: 12px; text-align: center;">
-                This email was sent by Theralink. You received this because you submitted credentials for verification.
-              </p>
-            </div>
-          </div>
-        `,
+        subject: "An update on your credential verification",
+        html: layout({
+          preview: "We could not verify your credentials yet. Here is what to do next.",
+          kicker: "Verification update",
+          heading: "We could not verify your credentials yet",
+          intro: [
+            `Hello ${data.therapistName},`,
+            "Thank you for sending your credentials. After reviewing them, we were not able to approve your application at this stage. You are welcome to send them again.",
+          ],
+          panelTitle: "Why",
+          panelText: data.rejectionReason || "Please reply to this email and we will explain what was missing.",
+          stepsTitle: "What you can do",
+          steps: [
+            "Check that every document is clear, complete and easy to read.",
+            "Check that your registration number and professional body match your documents.",
+            "Send your credentials again once those are in place.",
+          ],
+          buttonLabel: "Update and send again",
+          buttonUrl: "https://theralinkapp.me/become-therapist",
+          closing: "If you think this decision is a mistake, reply to this email and a person will look at it again.",
+        }),
       };
 
     default:

@@ -8,7 +8,7 @@ import { useToast } from '@/hooks/use-toast';
 import { readFunctionError } from '@/lib/functionError';
 import { useSearchParams } from 'react-router-dom';
 import { connectState, type StripeConnectStatus } from '@/lib/stripeConnectStatus';
-import { goToPayment } from '@/lib/goToPayment';
+import { goToPayment, isFramed } from '@/lib/goToPayment';
 
 type Status = StripeConnectStatus;
 
@@ -58,11 +58,14 @@ export function CardPaymentsCard({ variant = 'default' }: { variant?: 'default' 
 
   const open = async (action: 'onboard' | 'dashboard') => {
     setBusy(true);
-    // Open the tab during the click so popup blockers allow it; Stripe can't load inside frames.
-    const tab = window.open('', '_blank');
+    // Setting up payments stays in this tab, so Stripe returns to the same signed-in screen.
+    // Inside a frame (where Stripe cannot load) and for the Stripe dashboard, a new tab opens
+    // during the click so popup blockers allow it.
+    const sameTab = action === 'onboard' && !isFramed();
+    const tab = sameTab ? null : window.open('', '_blank');
     let result;
     try { result = await supabase.functions.invoke('stripe-connect-account', {
-      body: { action, origin: window.location.origin },
+      body: { action, origin: window.location.origin, returnTo: `${window.location.pathname}${window.location.search}` },
     }); } catch {
       tab?.close(); setBusy(false);
       toast({ title: "Couldn't open Stripe", description: 'Please check your connection and try again.', variant: 'destructive' });
@@ -85,7 +88,9 @@ export function CardPaymentsCard({ variant = 'default' }: { variant?: 'default' 
       });
       return;
     }
-    if (tab && !tab.closed) {
+    if (sameTab) {
+      window.location.assign(data.url as string);
+    } else if (tab && !tab.closed) {
       tab.opener = null;
       tab.location.href = data.url as string;
     } else {

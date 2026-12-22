@@ -149,6 +149,12 @@ export function MyTherapistCard({
     if (!therapist) return;
     setActing(true);
     try {
+      // A full client list stops the connection and tells the therapist (at most once a day).
+      const { data: full } = await supabase.rpc('report_client_limit_attempt' as never, { _connection_id: therapist.connectionId } as never);
+      if (full) {
+        toast({ title: "You can't connect yet", description: "This therapist's client list is full right now, so you can't connect yet. They have been told that someone tried; please try again once they have made room.", variant: 'destructive' });
+        return;
+      }
       const { error } = await supabase.rpc('respond_to_therapist_invite', {
         _connection_id: therapist.connectionId,
         _accept: true,

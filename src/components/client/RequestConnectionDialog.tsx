@@ -114,6 +114,11 @@ export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, t
         _client_age: ageNum,
       } as never);
       if (error) throw error;
+      if (!data) {
+        // No request is created while the therapist's client list is full.
+        toast({ title: `${therapistName} can't take new clients right now`, description: 'Their client list is full. They have been told that someone tried to connect, so you can try again later or choose another therapist.', variant: 'destructive' });
+        return;
+      }
       const requestId = data as unknown as string;
       void notifyTherapistOfConnectionRequest(requestId);
       toast({ title: t('profilePage.toasts.requestSentTitle'), description: t('profilePage.toasts.requestSentDesc') });

@@ -504,6 +504,11 @@ export function GuidedStepsMoment({
               momentId={momentId}
               theraRef={theraRef || undefined}
               engaged={engagedSteps.length > 0}
+              sessionDetail={{
+                did: didLabels,
+                // Each answer under the step that asked for it, in the order the steps came.
+                wrote: steps.filter((x) => x.field && (answers[x.field] ?? '').trim()).map((x) => ({ label: x.label, value: answers[x.field as string] })),
+              }}
               pillBg="hsl(var(--card))"
               pillBorder="hsl(var(--forest) / 0.2)"
               pillText="hsl(var(--forest))"

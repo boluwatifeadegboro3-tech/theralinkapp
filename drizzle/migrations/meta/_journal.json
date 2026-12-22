@@ -619,10 +619,45 @@
       "breakpoints": true
     },
     {
-      "idx": 87,
+      "idx": 88,
       "version": "7",
-      "when": 1797642385688,
-      "tag": "0087_shared_new_count",
+      "when": 1797813158780,
+      "tag": "0088_client_limit_attempt_notices",
+      "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "7",
+      "when": 1797813202776,
+      "tag": "0089_client_limit_notice_route",
+      "breakpoints": true
+    },
+    {
+      "idx": 90,
+      "version": "7",
+      "when": 1797819411274,
+      "tag": "0090_dec21_notifications_example_client_topics",
+      "breakpoints": true
+    },
+    {
+      "idx": 91,
+      "version": "7",
+      "when": 1797820002132,
+      "tag": "0091_client_count_excludes_examples",
+      "breakpoints": true
+    },
+    {
+      "idx": 92,
+      "version": "7",
+      "when": 1797820175222,
+      "tag": "0092_fix_remove_example_client",
+      "breakpoints": true
+    },
+    {
+      "idx": 93,
+      "version": "7",
+      "when": 1797820235222,
+      "tag": "0093_shared_new_count",
       "breakpoints": true
     }
   ]

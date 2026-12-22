@@ -11,7 +11,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
-import { getPendingInvite } from '@/lib/invitation';
+import { getPendingInvite, clearPendingInvite, acceptPendingInvitation } from '@/lib/invitation';
 import { invokeFn } from '@/lib/invokeFn';
 import { clearFocusPlanDirty, setFocusRegenInFlight } from '@/lib/focusPlanDirty';
 import { useToast } from '@/hooks/use-toast';
@@ -130,6 +130,8 @@ export default function Onboarding() {
   // we skip the "are you working with a therapist?" questions entirely.
   const [invitedTherapistName, setInvitedTherapistName] = useState<string | null>(null);
   const cameFromInvite = invitedTherapistName !== null;
+  // The address the invitation was sent to, so sign-up opens with it filled in.
+  const [invitedEmail, setInvitedEmail] = useState('');
   // Which draft (a user id, or 'guest') has been restored on this mount.
   const draftRestoredRef = useRef<string | null>(null);
   const isGuest = !authLoading && !user;
@@ -246,6 +248,7 @@ export default function Onboarding() {
           const invRow = Array.isArray(inv) && inv.length > 0 ? (inv[0] as any) : null;
           if (!cancelled && invRow && (invRow.status === 'pending' || invRow.status === 'accepted')) {
             setInvitedTherapistName(invRow.therapist_display_name || t('onboarding.defaultTherapistName'));
+            if (typeof invRow.invited_email === 'string') setInvitedEmail(invRow.invited_email);
             setHasTherapist('yes');
             return;
           }
@@ -283,13 +286,12 @@ export default function Onboarding() {
 
   // Derive step flow — step 3 (invite code) is skipped if hasTherapist === 'no'
   const goNext = () => {
-    if (step === 1 && cameFromInvite) setStep(4);
-    else if (step === 2 && hasTherapist === 'no') setStep(4);
+    // Invited people see who they will be connected to, then skip the code step.
+    if (step === 2 && (cameFromInvite || hasTherapist === 'no')) setStep(4);
     else setStep(step + 1);
   };
   const goBack = () => {
-    if (step === 4 && cameFromInvite) setStep(1);
-    else if (step === 4 && hasTherapist === 'no') setStep(2);
+    if (step === 4 && (cameFromInvite || hasTherapist === 'no')) setStep(2);
     else setStep(step - 1);
   };
 
@@ -317,7 +319,7 @@ export default function Onboarding() {
         inviteCode: inviteCode.trim(), ready: true, redirectAfter: next, savedAt: Date.now(),
       });
       try { localStorage.setItem(ROLE_KEY, 'client'); } catch { /* optional */ }
-      navigate(`/auth?mode=signup${next ? `&redirect=${encodeURIComponent(next)}` : ''}`);
+      navigate(`/auth?mode=signup${invitedEmail ? `&email=${encodeURIComponent(invitedEmail)}` : ''}${next ? `&redirect=${encodeURIComponent(next)}` : ''}`);
       return;
     }
     setSubmitting(true);
@@ -381,6 +383,24 @@ export default function Onboarding() {
       // celebration and tour when they reach their home screen, not now.
       let postRedirect: string | null = null;
       try { postRedirect = safeLocalPath(sessionStorage.getItem('theralink_post_onboarding_redirect')); } catch { /* optional */ }
+      // Invited by a therapist: connect now that the account exists, with no
+      // separate "review the invitation" screen. A failure never blocks setup.
+      const inviteToken = getPendingInvite();
+      if (inviteToken) {
+        const outcome = await acceptPendingInvitation(inviteToken);
+        if (outcome === 'connected') {
+          clearPendingInvite();
+          if (postRedirect?.startsWith('/invite/')) postRedirect = null;
+          toast({
+            title: t('onboarding.connectedToastTitle'),
+            description: t('onboarding.connectedToastDescription', { name: invitedTherapistName || t('onboarding.defaultTherapistName') }),
+          });
+        } else if (outcome === 'full') {
+          toast({ title: "You're not connected yet", description: "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room." });
+        } else if (outcome === 'failed') {
+          toast({ title: "You're not connected yet", description: 'We could not connect you to your therapist just now. Open the link in your invitation email again to connect.' });
+        }
+      }
       const goingHome = !pendingInvite && (!postRedirect || postRedirect === '/dashboard');
       try {
         sessionStorage.setItem('theralink_welcome_confetti', '1');
@@ -582,13 +602,6 @@ export default function Onboarding() {
                   <Input value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder={t('onboarding.step1.firstNamePlaceholder')} maxLength={40} autoFocus />
                   <p className="text-xs text-muted-foreground">{t('onboarding.step1.firstNameHelper')}</p>
                 </div>
-                {cameFromInvite && (
-                  <div className="rounded-2xl border border-primary/30 bg-primary/5 p-4">
-                    <p className="text-sm text-foreground">
-                      <Trans i18nKey="onboarding.step1.connectedAfterSignup" t={t} values={{ name: invitedTherapistName }} components={{ 1: <strong /> }} />
-                    </p>
-                  </div>
-                )}
                 <p className="text-[13px] text-muted-foreground">
                   {t('onboarding.step1.dangerLine', 'In danger right now?')}{' '}
                   <Link to="/get-help" className="font-semibold text-forest underline underline-offset-2">{t('onboarding.step1.dangerLink', 'Get help now')}</Link>
@@ -598,6 +611,18 @@ export default function Onboarding() {
 
             {step === 2 && (
               <motion.div key="s2" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+                {cameFromInvite ? (
+                  <>
+                    <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
+                      You'll be connected with <em className="text-gold italic">{invitedTherapistName}</em>
+                    </h2>
+                    <div className="space-y-3 rounded-2xl border border-primary/30 bg-primary/5 p-5 text-[15px] leading-relaxed text-foreground">
+                      <p>{invitedTherapistName} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.</p>
+                      <p className="text-muted-foreground">You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.</p>
+                    </div>
+                  </>
+                ) : (
+                <>
                 <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
                   <Trans i18nKey="onboarding.step2.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
                 </h2>
@@ -619,6 +644,8 @@ export default function Onboarding() {
                     </button>
                   ))}
                 </div>
+                </>
+                )}
               </motion.div>
             )}
 

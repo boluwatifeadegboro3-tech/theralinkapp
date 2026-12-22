@@ -70,3 +70,28 @@ export async function consumePendingInvite(): Promise<AttachResult | null> {
     return { status: 'error' };
   }
 }
+
+/** Accepts the stored therapist invitation for the signed-in person. 'none' means there was nothing to accept. */
+export async function acceptPendingInvitation(token: string): Promise<'connected' | 'full' | 'failed' | 'none'> {
+  // A stalled request must never hold setup up: after ten seconds it counts as not connected.
+  const timeout = new Promise<'failed'>((resolve) => setTimeout(() => resolve('failed'), 10_000));
+  return Promise.race([acceptInvitationNow(token), timeout]);
+}
+
+async function acceptInvitationNow(token: string): Promise<'connected' | 'full' | 'failed' | 'none'> {
+  try {
+    const { data, error } = await supabase.rpc('accept_client_invitation', { _token: token });
+    const res = (data ?? {}) as { ok?: boolean; error?: string };
+    if (!error && res.ok) return 'connected';
+    if (res.error === 'client_limit_reached') return 'full';
+    if (!error && res.error && res.error !== 'not_found') return res.error === 'accepted' ? 'none' : 'failed';
+    // Older links live in a second table; an empty answer there means the list is full.
+    const { data: legacyRow } = await supabase.rpc('lookup_invite_token', { p_token: token });
+    if (!Array.isArray(legacyRow) || legacyRow.length === 0) return 'none';
+    const legacy = await supabase.rpc('accept_invite_token', { p_token: token });
+    if (legacy.error) return 'failed';
+    return legacy.data ? 'connected' : 'full';
+  } catch {
+    return 'failed';
+  }
+}

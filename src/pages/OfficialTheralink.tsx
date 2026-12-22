@@ -1,3 +1,4 @@
+import { BackToTrust } from '@/components/legal/BackToTrust';
 import { Link } from 'react-router-dom';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useTranslation, Trans } from 'react-i18next';
@@ -13,9 +14,7 @@ export default function OfficialTheralink() {
   return (
     <div className="min-h-screen bg-background">
       <main className="mx-auto max-w-2xl px-6 py-16">
-        <Link to="/trust" className="text-sm text-muted-foreground hover:underline">
-          {t('officialPage.trustCentre')}
-        </Link>
+        <BackToTrust>{t('officialPage.trustCentre')}</BackToTrust>
 
         <h1 className="mt-6 font-display text-3xl text-foreground">{t('officialPage.heading')}</h1>
         <p className="mt-4 text-muted-foreground leading-relaxed">

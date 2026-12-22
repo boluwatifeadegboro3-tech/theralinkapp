@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 interface TherapistEmptyStateProps {
   onAddFirstClient: () => void;
   onBrowseAnyway: () => void;
+  /** Practice run with an imaginary client; nothing is emailed. */
+  onTryExample?: () => void;
 }
 
 /**
@@ -14,6 +16,7 @@ interface TherapistEmptyStateProps {
 export function TherapistEmptyState({
   onAddFirstClient,
   onBrowseAnyway,
+  onTryExample,
 }: TherapistEmptyStateProps) {
   const { t } = useTranslation('therapist');
   return (
@@ -46,6 +49,13 @@ export function TherapistEmptyState({
         >
           {t('therapistEmptyState.addFirstClient')}
         </Button>
+
+        {onTryExample && (
+          <div className="mt-6 border-t border-card-border pt-6">
+            <p className="mx-auto max-w-sm text-sm leading-relaxed text-muted-foreground">Not ready to invite someone? Practise first with an imaginary client. No email is sent.</p>
+            <Button onClick={onTryExample} variant="outline" className="mt-4 h-11 rounded-full px-6">Add example client</Button>
+          </div>
+        )}
 
         <button
           type="button"

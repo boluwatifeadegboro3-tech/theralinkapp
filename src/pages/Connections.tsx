@@ -189,7 +189,9 @@ export function ConnectionsPanel() {
           ? t('connectionsPage.invitationExpired')
           : result.error === 'email_mismatch'
             ? t('connectionsPage.invitationEmailMismatch')
-            : error?.message || t('connectionsPage.couldNotUpdateInvitation'),
+            : result.error === 'client_limit_reached'
+              ? "This therapist's client list is full right now, so you can't connect yet. They have been told that someone tried; please try again once they have made room."
+              : error?.message || t('connectionsPage.couldNotUpdateInvitation'),
         variant: 'destructive',
       });
       return;

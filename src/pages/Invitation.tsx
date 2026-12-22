@@ -13,6 +13,7 @@ import { SupportLink } from '@/components/shared/SupportLink';
 import { WhatYourTherapistSees, saveShareHistoryChoice } from '@/components/connection/WhatYourTherapistSees';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { storePendingInvite, clearPendingInvite } from '@/lib/invitation';
+import { markRouteGone } from '@/lib/navStack';
 
 
 type VerifyRow = {
@@ -178,7 +179,8 @@ export default function Invitation() {
     const { data, error } = legacy
       ? await supabase.rpc('accept_invite_token', { p_token: token })
       : await supabase.rpc('accept_client_invitation', { _token: token });
-    const result: { ok?: boolean; error?: string } = legacy ? { ok: !error } : (data ?? {}) as { ok?: boolean; error?: string };
+    // A legacy code answers with no therapist when that therapist's plan is full.
+    const result: { ok?: boolean; error?: string } = legacy ? (error ? { ok: false } : data ? { ok: true } : { ok: false, error: 'client_limit_reached' }) : (data ?? {}) as { ok?: boolean; error?: string };
     if (error || !result.ok) {
       const descByCode: Record<string, string> = {
         expired: t('invitationPage.errorExpired'),
@@ -187,6 +189,7 @@ export default function Invitation() {
         inviter_not_verified_therapist: t('invitationPage.errorNotTherapist'),
         not_found: t('invitationPage.errorNotFound'),
         unauthenticated: t('invitationPage.errorUnauthenticated'),
+        client_limit_reached: "This therapist's client list is full right now, so you can't connect yet. They have been told that someone tried; please try again once they have made room.",
       };
       const code = result.error || (error as any)?.message || '';
       toast({
@@ -199,6 +202,8 @@ export default function Invitation() {
     }
 
     clearPendingInvite();
+    // This screen is finished: Back from the next screen skips it instead of bouncing here.
+    markRouteGone(`/invite/${token}`);
     void import('@/lib/activationAnalytics')
       .then(({ fireActivation }) => fireActivation('therapist_invite_accepted', user?.id, { manual: true }))
       .catch(() => {/* non-critical: never surfaces to the person accepting */});
@@ -298,7 +303,7 @@ export default function Invitation() {
               icon={<CheckCircle2 className="h-10 w-10 text-primary mx-auto" />}
               title={t('invitationPage.alreadyAcceptedTitle')}
               body={<Trans i18nKey="invitationPage.alreadyAcceptedBody" t={t} values={{ name: ui.invite.therapist_display_name }} components={{ 1: <strong /> }} />}
-              cta={<Button onClick={() => navigate('/my-therapist')} className="w-full">{t('invitationPage.openMyTherapist')}</Button>}
+              cta={<Button onClick={() => { markRouteGone(`/invite/${token}`); navigate('/my-therapist', { replace: true }); }} className="w-full">{t('invitationPage.openMyTherapist')}</Button>}
             />
           )}
 
@@ -342,7 +347,8 @@ export default function Invitation() {
               </p>
               {(() => {
                 const q = `email=${encodeURIComponent(ui.invite.invited_email)}&redirect=${encodeURIComponent(`/invite/${token}`)}`;
-                const signUp = () => navigate(`/auth?mode=signup&${q}`);
+                // New people answer the short setup questions first; they are connected the moment the account exists.
+                const signUp = () => { storePendingInvite(token); navigate('/onboarding'); };
                 const signIn = () => navigate(`/auth?mode=signin&${q}`);
                 const existing = ui.hasAccount === true;
                 return (
@@ -456,8 +462,8 @@ export default function Invitation() {
               <CheckCircle2 className="h-10 w-10 text-primary mx-auto" />
               <h2 className="text-lg font-semibold">{t('invitationPage.connectedTitle')}</h2>
               <p className="text-sm text-muted-foreground">Your therapist can now see new entries you choose to share. You can start a check-in or review your connection.</p>
-              <Button className="w-full" onClick={() => navigate('/check-in')}>Do my first check-in</Button>
-              <Button variant="outline" className="w-full" onClick={() => navigate('/my-therapist')}>{t('invitationPage.openMyTherapist')}</Button>
+              <Button className="w-full" onClick={() => navigate('/check-in', { replace: true })}>Do my first check-in</Button>
+              <Button variant="outline" className="w-full" onClick={() => navigate('/my-therapist', { replace: true })}>{t('invitationPage.openMyTherapist')}</Button>
             </div>
           )}
 

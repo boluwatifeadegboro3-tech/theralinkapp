@@ -238,3 +238,6 @@ idle(() => {
   });
 
 })();
+
+// An ID or photo picked during an abandoned therapist sign-up is deleted after a day.
+void import('./lib/guestTherapistFiles').then((m) => m.purgeExpiredGuestTherapistFiles()).catch(() => undefined);

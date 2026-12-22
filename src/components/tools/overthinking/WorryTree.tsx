@@ -18,6 +18,7 @@ import { ToolkitMomentSuggestionLink } from '@/components/tools/ToolkitMomentSug
 import { worryTreeIdeas, isStuckAnswer } from '@/lib/worryTreeIdeas';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { BringToSessionButton } from '@/components/session/BringToSessionButton';
+import { buildSessionTopicDetail } from '@/lib/sessionTopics';
 
 type Step = 'identify' | 'actionable' | 'action-plan' | 'let-go' | 'complete';
 
@@ -283,7 +284,16 @@ export function WorryTree() {
             )}
             <div className="flex flex-wrap justify-center gap-2 mb-3">
               <SaveAsMomentButton text={momentText} />
-              <BringToSessionButton text={`Worry: ${momentText}`} source="worry_tree" />
+              <BringToSessionButton
+                source="worry_tree"
+                text={buildSessionTopicDetail({
+                  title: 'Worry tree',
+                  lines: [
+                    { label: 'My worry', value: session.worry },
+                    { label: session.isActionable ? 'What I decided to do' : 'How I am letting it go', value: (session.isActionable ? session.actionPlan : session.letGoStrategy) ?? '' },
+                  ],
+                })}
+              />
             </div>
             <Button onClick={handleReset} variant="outline">
               <RotateCcw className="w-4 h-4 mr-2" /> {t('worryTree.workThroughAnother')}

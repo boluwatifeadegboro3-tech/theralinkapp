@@ -24,7 +24,8 @@ import { SuggestResourceDialog } from './SuggestResourceDialog';
 import { ScheduleVideoModal } from '@/components/communication';
 import { useVideoSessions } from '@/hooks/useVideoSessions';
 import { videoJoinState } from '@/lib/videoJoinWindow';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import type { TherapistView } from './TherapistSidebar';
 import { CheckCircle2, Trash2, Target, Notebook, Video, CalendarPlus, MessageCircle, Flag, Download, MoreHorizontal, ClipboardPlus, Lightbulb, Lock, CreditCard, ClipboardList, ChevronDown, Inbox } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
@@ -77,11 +78,17 @@ export function TherapistWorkspace({
   const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  // The address remembers the open client and section, so a reload, a return
+  // from a preview tab or Back lands exactly where the clinician was.
+  const urlClient = searchParams.get('view') === 'workspace'
+    ? activeClients.find((c) => c.client_user_id === searchParams.get('client')) : undefined;
+  const startClient = urlClient ?? activeClients[0];
   const { t } = useTranslation('therapist');
   const reduceMotion = useReducedMotion();
-  const [selectedClientId, setSelectedClientId] = useState<string>(activeClients[0]?.client_user_id || '');
+  const [selectedClientId, setSelectedClientId] = useState<string>(startClient?.client_user_id || '');
   const [notesRefreshTrigger, setNotesRefreshTrigger] = useState(0);
-  const [selectedTCId, setSelectedTCId] = useState<string>(activeClients[0]?.therapistClientId || '');
+  const [selectedTCId, setSelectedTCId] = useState<string>(startClient?.therapistClientId || '');
 
   useEffect(() => {
     if (!initialClientId) return;
@@ -100,7 +107,9 @@ export function TherapistWorkspace({
   // (messages open from the Message button instead).
   type WorkspaceTab = 'prep' | 'shared' | 'clinical' | 'plan' | 'payments';
   const toTab = (tab: NonNullable<TherapistWorkspaceProps['initialTab']>): WorkspaceTab => (tab === 'activity' || tab === 'messages' ? 'prep' : tab);
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>(initialTab ? toTab(initialTab) : 'prep');
+  const urlTab = searchParams.get('view') === 'workspace' ? searchParams.get('wtab') : null;
+  const savedTab: WorkspaceTab | null = urlTab === 'prep' || urlTab === 'shared' || urlTab === 'clinical' || urlTab === 'plan' || urlTab === 'payments' ? urlTab : null;
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>(initialTab ? toTab(initialTab) : savedTab ?? 'prep');
   useEffect(() => {
     if (initialTab) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- activeTab is independently settable by the tab UI, so this is a real state-correction sync (apply a caller-requested initial tab once), not derivable purely from props during render
@@ -142,9 +151,10 @@ export function TherapistWorkspace({
   useEffect(() => {
     const validIds = activeClients.map(c => c.client_user_id);
     if (activeClients.length > 0 && !validIds.includes(selectedClientId)) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- selectedClientId/selectedTCId are independently settable via handleClientChange, so this is a real state-correction sync (fall back to the first active client when the current selection becomes invalid), not derivable purely from props during render
-      setSelectedClientId(activeClients[0].client_user_id);
-      setSelectedTCId(activeClients[0].therapistClientId || '');
+      const target = activeClients.find((c) => c.client_user_id === new URLSearchParams(window.location.search).get('client')) ?? activeClients[0];
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- real state correction: adopt the address's client once the roster arrives, else fall back to the first active client
+      setSelectedClientId(target.client_user_id);
+      setSelectedTCId(target.therapistClientId || '');
     }
   }, [activeClients, selectedClientId]);
 
@@ -153,6 +163,25 @@ export function TherapistWorkspace({
     const client = activeClients.find(c => c.client_user_id === clientUserId);
     setSelectedTCId(client?.therapistClientId || '');
   };
+
+  // A resource preview opens a separate tab. Keep this tab's client/section
+  // in its address so browser restoration cannot send it back to Home.
+  // Written only when the client or section changes, never when the address
+  // itself changes: otherwise Back to Home was undone by this effect.
+  const writeParams = useRef(setSearchParams);
+  useEffect(() => { writeParams.current = setSearchParams; }, [setSearchParams]);
+  useEffect(() => {
+    if (!selectedClientId || initialTab) return;
+    if (new URLSearchParams(window.location.search).get('view') !== 'workspace') return;
+    writeParams.current((previous) => {
+      if (previous.get('view') === 'workspace' && previous.get('client') === selectedClientId && previous.get('wtab') === activeTab) return previous;
+      const next = new URLSearchParams(previous);
+      next.set('view', 'workspace');
+      next.set('client', selectedClientId);
+      next.set('wtab', activeTab);
+      return next;
+    }, { replace: true });
+  }, [selectedClientId, activeTab, initialTab]);
 
   useEffect(() => {
     if (!selectedTCId || !user) return;
@@ -295,6 +324,7 @@ export function TherapistWorkspace({
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.2)_35%,rgba(10,30,22,.9))]" />
         <div className="flex min-h-[290px] flex-col px-5 pb-4 pt-4 md:min-h-[300px] md:px-7 md:pb-6">
           <div className="flex items-center justify-between gap-2">
+            <SmartBackButton fallback="/therapist" className="text-white hover:bg-white/15 hover:text-white" />
             <p className="inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/15 px-3 py-1.5 text-[12.5px] font-semibold backdrop-blur-sm">
               <Lock className="h-3.5 w-3.5" aria-hidden="true" />{t('workspace.privateLine', 'Private to you')}{saving && <span> · {t('workspace.saving')}</span>}
             </p>

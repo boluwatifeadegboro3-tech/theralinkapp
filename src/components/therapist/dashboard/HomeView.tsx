@@ -32,6 +32,7 @@ interface HomeViewProps {
   onJumpToInsights?: () => void;
   onOpenWorkspace?: () => void;
   onRemoveDemoClients?: () => void | Promise<void>;
+  onAddExampleClient?: () => void;
   onChat?: (info: { therapistClientId: string; name: string }) => void;
   /** Opens another console section (Clients, Messages, Sessions). */
   onOpenView?: (view: 'clients' | 'messages' | 'sessions') => void;
@@ -52,6 +53,7 @@ export function HomeView({
   onJumpToInsights,
   onOpenWorkspace,
   onRemoveDemoClients,
+  onAddExampleClient,
   onChat,
   onOpenView,
 }: HomeViewProps) {
@@ -225,8 +227,8 @@ export function HomeView({
               {todaySessions.length > 0 ? t('homeView.sessionsTodayCount', { count: todaySessions.length }) : t('homeView.noSessionsToday', 'No sessions today')} · {t('homeView.activeClientCount', { count: activeClients.length })}
             </p>
             <div className="mt-4 grid max-w-xl grid-cols-3 gap-2">
-              <button type="button" onClick={() => onOpenView?.('clients')} className={`${glass} bg-white text-forest hover:bg-white/90`}>
-                <Users className="h-[18px] w-[18px]" aria-hidden="true" />{t('homeView.quick.clients', 'Clients')}
+              <button type="button" onClick={onOpenWorkspace} className={`${glass} bg-white text-forest hover:bg-white/90`}>
+                <Users className="h-[18px] w-[18px]" aria-hidden="true" />{t('homeView.quick.workspace', 'Workspace')}
               </button>
               <button type="button" onClick={() => onOpenView?.('messages')} className={`${glass} border border-white/40 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25`}>
                 {unreadTotal > 0 && (
@@ -258,6 +260,16 @@ export function HomeView({
       <CredentialReverificationBanner />
 
       <SetupChecklist activeClientCount={activeClients.filter((c) => !c.is_demo).length} onInviteClick={onInviteClick} />
+
+      {onAddExampleClient && !hasDemoClients && (
+        <section className="flex flex-col gap-4 rounded-[22px] border border-card-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6" aria-label="Explore with an example client">
+          <div className="space-y-2">
+            <h2 className="text-base font-semibold text-foreground">See how your workspace works</h2>
+            <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">Invite an imaginary client to see the whole process: the invitation, the acceptance, your client list and the workspace. No email is sent and no client place is used.</p>
+          </div>
+          <button type="button" onClick={onAddExampleClient} className="min-h-11 shrink-0 rounded-full border border-border px-5 text-sm font-semibold text-primary hover:bg-muted">Add example client</button>
+        </section>
+      )}
 
       {hasDemoClients && onRemoveDemoClients && (
         <div className="flex items-center justify-between gap-3 rounded-[18px] border border-border bg-muted/40 px-4 py-3">

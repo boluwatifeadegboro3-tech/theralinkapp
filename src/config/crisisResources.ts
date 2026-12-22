@@ -95,8 +95,10 @@ export const CRISIS_COUNTRIES: CrisisCountry[] = [
 
 export function findCrisisCountry(code: string | null | undefined): CrisisCountry | null {
   if (!code) return null;
-  const upper = code.toUpperCase();
-  return CRISIS_COUNTRIES.find((c) => c.code === upper) ?? null;
+  const normalized = code.trim().toLowerCase();
+  const aliases: Record<string, string> = { uk: 'gb', 'great britain': 'gb', usa: 'us', 'united states of america': 'us' };
+  const value = aliases[normalized] ?? normalized;
+  return CRISIS_COUNTRIES.find((c) => c.code.toLowerCase() === value || c.name.toLowerCase() === value) ?? null;
 }
 
 /**

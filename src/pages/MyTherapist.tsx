@@ -35,6 +35,7 @@ import betweenPhoto from '@/assets/topic-grounding.webp';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { useSavedSessionFee } from '@/hooks/useSavedSessionFee';
 import { chargeableFee, formatSessionFee } from '@/lib/sessionFee';
+import { AboutMyTherapist } from '@/components/client/AboutMyTherapist';
 import { assignmentRoute, externalAssignmentUrl, opensExternally } from '@/lib/assignmentRoutes';
 
 import { addDays, startOfWeek } from 'date-fns';
@@ -121,6 +122,12 @@ export default function MyTherapist() {
     return wanted === 'care' || wanted === 'plan' || wanted === 'exercises' ? 'care' : 'sessions';
   });
   const bookRef = useRef<HTMLElement | null>(null);
+  // "Book a session" stays folded until someone asks for a time.
+  const [bookOpen, setBookOpen] = useState(false);
+  const openBooking = () => {
+    setBookOpen(true);
+    window.setTimeout(() => bookRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  };
   const [rescheduleOriginalSession, setRescheduleOriginalSession] = useState<VideoSession | null>(null);
 
   // Exercise completion state
@@ -786,7 +793,7 @@ export default function MyTherapist() {
                   className="hover:text-white hover:underline"
                   onClick={() => {
                     setRescheduleOriginalSession(next);
-                    bookRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    openBooking();
                   }}
                 >
                   {t('myTherapist.requestReschedule')}
@@ -818,17 +825,12 @@ export default function MyTherapist() {
           <section aria-labelledby="no-session-title" className="rounded-[22px] border border-border bg-card p-5 text-center">
             <h2 id="no-session-title" className="font-sans text-[15px] font-semibold text-foreground">{t('myTherapist.noSessionBooked', 'No session booked')}</h2>
             <p className="mt-1 text-sm text-muted-foreground">{t('myTherapist.noSessionBookedHint', 'Ask {{name}} for a time that suits you.', { name: connection.therapistName })}</p>
-            <Button className="mt-4 h-11 rounded-full px-5" onClick={() => bookRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+            <Button className="mt-4 h-11 rounded-full px-5" onClick={() => openBooking()}>
               {t('myTherapist.requestASession', 'Request a session')}
             </Button>
           </section>
         )}
             <SessionAgenda key={connection.connectionId} connectionId={connection.connectionId} otherName={connection.therapistName} />
-            {sessionFee && (
-              <p role="status" className="rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-foreground">
-                {t('myTherapist.feeNotice', 'Sessions with {{name}} cost {{fee}}. You pay by card when you send a request, and the payment goes straight to {{name}}.', { name: connection.therapistName, fee: formatSessionFee(sessionFee) })}
-              </p>
-            )}
         {/* Pending session slot proposals from therapist */}
         <SessionSlotPicker
           therapistClientId={connection.connectionId}
@@ -892,7 +894,7 @@ export default function MyTherapist() {
                             className="mt-1 text-xs text-primary hover:underline"
                             onClick={() => {
                               setRescheduleOriginalSession(session);
-                              bookRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                              openBooking();
                             }}
                           >
                             {t('myTherapist.requestReschedule')}
@@ -936,9 +938,28 @@ export default function MyTherapist() {
                 </CardContent>
               </Card>
             )}
-            <h2 className="px-1 font-sans text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">{t('myTherapist.bookAnotherSession', 'Book another session')}</h2>
-            <Card className="rounded-2xl border-border">
-              <CardContent className="p-3">
+            <div className="overflow-hidden rounded-2xl border border-border bg-card">
+            <h2>
+              <button
+                type="button"
+                id="book-session-toggle"
+                aria-expanded={bookOpen}
+                aria-controls="book-session-panel"
+                onClick={() => setBookOpen((open) => !open)}
+                className="flex min-h-[56px] w-full items-center justify-between gap-3 px-4 text-left text-[15px] font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+              >
+                {t('myTherapist.bookASession', 'Book a session')}
+                <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${bookOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+              </button>
+            </h2>
+            {bookOpen && (
+            <Card id="book-session-panel" role="region" aria-labelledby="book-session-toggle" className="rounded-none border-0 border-t border-border shadow-none">
+              <CardContent className="space-y-4 p-4">
+                {sessionFee && (
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {t('myTherapist.feeNotice', 'Sessions with {{name}} cost {{fee}}. You pay by card when you send a request, and the payment goes straight to {{name}}.', { name: connection.therapistName, fee: formatSessionFee(sessionFee) })}
+                  </p>
+                )}
                 {loadingAvailability ? (
                   <div className="flex items-center justify-center py-6">
                     <BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" />
@@ -970,7 +991,10 @@ export default function MyTherapist() {
                 )}
               </CardContent>
             </Card>
+            )}
+            </div>
             </section>
+            <AboutMyTherapist therapistUserId={connection.therapistUserId} name={connection.therapistName} />
           </TabsContent>
 
           {/* Care plan: what the therapist shared, then plans, sharing and receipts */}

@@ -34,7 +34,8 @@ export function readGuestTherapistDraft<T extends Record<string, unknown>>(defau
   } catch { clearGuestTherapistDraft(); return null; }
 }
 export interface MissingTherapistItem { step: number; label: string }
-export function missingTherapistItems(a: Record<string, unknown>, guest: boolean, challengeOther: string): MissingTherapistItem[] {
+/** `guest` is kept for callers; the ID and photo are required either way, because they are now added during the questions. */
+export function missingTherapistItems(a: Record<string, unknown>, _guest: boolean, challengeOther: string): MissingTherapistItem[] {
   const missing: MissingTherapistItem[] = [];
   const text = (key: string) => typeof a[key] === 'string' ? (a[key] as string).trim() : '';
   const list = (key: string): string[] => Array.isArray(a[key]) ? a[key] as string[] : [];
@@ -45,9 +46,9 @@ export function missingTherapistItems(a: Record<string, unknown>, guest: boolean
   need(1, !list('challenges').includes(challengeOther) || !!text('challengeOther'), 'Describe the other challenge');
   need(2, !!text('accreditationBody'), 'Registering body'); need(2, !!text('accreditationNumber'), 'Registration number');
   need(2, !!text('yearsExperience'), 'Years of experience');
-  if (!guest) need(2, !!text('govIdPath'), 'Government ID');
+  need(2, !!text('govIdPath'), 'Government ID');
   need(2, a.agreementAccepted === true, 'Accept the therapist agreement');
-  need(3, !!text('displayName'), 'Display name'); if (!guest) need(3, !!text('photoUrl'), 'Profile photo');
+  need(3, !!text('displayName'), 'Display name'); need(3, !!text('photoUrl'), 'Profile photo');
   need(3, !!text('publicModality'), 'Title or approach'); need(3, !!text('publicRegion'), 'Location');
   need(3, text('publicBio').length >= 50 && text('publicBio').length <= 280, 'Bio (50–280 characters)');
   need(3, text('howIWork').length >= 30, 'What therapy with you feels like (at least 30 characters)');

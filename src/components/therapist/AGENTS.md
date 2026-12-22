@@ -12,3 +12,8 @@
 - Workspace Notes context shows check-ins and safety flags only (no questionnaire scores); SessionPrepTab keeps the brief's sections in the order the server returns them.
 - The brief's second section carries dated lines from earlier session notes (`earlierSessions` in generate-session-prep), so long-running threads are not lost between sessions.
 - Console home Book buttons open the client picker then `ScheduleVideoModal` (HomeView), so booking rules stay in the one scheduling form.
+- A full plan refuses new connections in the database functions themselves (`_client_connection_blocked`), which return a soft `client_limit_reached`/NULL instead of raising so the once-a-day `client_limit_attempt` notice (`_note_client_limit_attempt`) is not rolled back.
+- The workspace writes `view`, `client` and `wtab` to the address only when the client or section changes (never on address changes), and reads them on mount, so reload restores the place and Back to Home is not undone.
+
+- The example client is a real `external_clients` row flagged `is_demo` (made only by `add_example_client`, no email address stored, removed by `dismiss_demo_client`); every client count and capacity check excludes `is_demo`, so it never uses a plan place or sends an email.
+- A `client_message` notification opens `/therapist?chat=<relationship id>`; `/therapist/client/:id` takes a client's user id, never a relationship id.

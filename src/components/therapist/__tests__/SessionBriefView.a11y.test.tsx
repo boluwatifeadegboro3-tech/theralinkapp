@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { axe } from 'jest-axe';
-import { fireEvent, render, screen } from '@/test/test-utils';
+import { render, screen } from '@/test/test-utils';
 import { SessionBriefView } from '../SessionBriefView';
 
 const brief = {
@@ -20,8 +20,9 @@ const brief = {
 describe('SessionBriefView', () => {
   it('shows every section with folds open and has no axe violations', async () => {
     const { container } = render(<SessionBriefView brief={brief} />);
-    fireEvent.click(screen.getByRole('button', { name: /from your earlier notes/i }));
-    fireEvent.click(screen.getByRole('button', { name: /plan and goals/i }));
+    // Earlier notes and the plan are open from the start, so nothing is hidden before a session.
+    expect(screen.getByRole('button', { name: /from your earlier notes/i })).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('button', { name: /plan and goals/i })).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByText('Mon 17 Feb: agreed to tell her sister')).toBeInTheDocument();
     expect(screen.getByText(/Open flag/)).toBeInTheDocument();
     expect(screen.getByText(/steadier from Thursday/)).toBeInTheDocument();

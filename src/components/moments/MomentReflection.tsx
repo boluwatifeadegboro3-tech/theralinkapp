@@ -19,6 +19,7 @@ import { advanceRightNowSequence } from '@/lib/rightNowSequence';
 import { clearMomentState, withMomentReturn } from '@/lib/momentContinuity';
 import { SettleBreath } from './SettleBreath';
 import { BringToSessionButton } from '@/components/session/BringToSessionButton';
+import { buildSessionTopicDetail } from '@/lib/sessionTopics';
 import { getMomentFollowUps } from '@/lib/momentPractice';
 
 interface MomentReflectionProps {
@@ -42,6 +43,8 @@ interface MomentReflectionProps {
   /** Offer three guided breaths before asking how they feel, so writing-based
    * Moments still end with the body settling. */
   settleFirst?: boolean;
+  /** What they did and wrote in this Moment, so "Bring to my next session" can save it in detail. */
+  sessionDetail?: { did?: string[]; wrote?: { label: string; value: string }[] };
 }
 
 type Answer = 'better' | 'same' | 'worse';
@@ -216,6 +219,7 @@ export function MomentReflection({
   accentColor = 'hsl(var(--sage))',
   engaged = true,
   settleFirst = false,
+  sessionDetail,
 }: MomentReflectionProps) {
   const { t } = useTranslation('moments');
   const { close } = useMomentClose();
@@ -273,9 +277,17 @@ export function MomentReflection({
   // What goes to "To bring up": their own words when they wrote any,
   // otherwise just which moment it was and how it left them.
   const ownWords = [theraRef, triggerText].map((v) => v?.trim()).find(Boolean);
-  const sessionTopic = ownWords
-    ? `${momentLabel}: ${ownWords}`
-    : `${momentLabel}: felt ${answered === 'better' ? 'better after' : answered === 'worse' ? 'worse after' : 'the same after'}`;
+  const feltLine = answered === 'better' ? 'Better' : answered === 'worse' ? 'Worse' : answered === 'same' ? 'About the same' : '';
+  const wroteLines = (sessionDetail?.wrote ?? []).filter((line) => line.value.trim());
+  const sessionTopic = buildSessionTopicDetail({
+    title: momentLabel,
+    lines: [
+      { label: 'What I did', value: (sessionDetail?.did ?? []).join(', ') },
+      ...wroteLines,
+      ...(wroteLines.length === 0 && ownWords ? [{ label: 'What I wrote', value: ownWords }] : []),
+      { label: 'How I felt afterwards', value: feltLine },
+    ],
+  });
 
   const pickNextAction = (exclude: string[]): NextAction => {
     // A concrete trigger gets a content-driven suggestion first, ahead of

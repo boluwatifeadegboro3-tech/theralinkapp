@@ -42,6 +42,8 @@ export function inviteAcceptError(
       return { text: 'Your client needs to sign a sharing agreement and send a new invitation before you can connect.', wrongAccount: false };
     case 'accepted':
       return { text: 'This invitation has already been accepted from another account.', wrongAccount: false };
+    case 'client_limit_reached':
+      return { text: 'Your client list is full, so this client cannot be connected yet. The invitation stays open, and we have added a notice to your notifications. Open it again as soon as there is room on your list.', wrongAccount: false };
     case 'cancelled':
     case 'declined':
     case 'expired':

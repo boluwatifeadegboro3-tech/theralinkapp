@@ -11,6 +11,9 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { markDashboardPainted } from '@/lib/tourEvents';
 import { pageTransition } from '@/lib/motion';
+import { shouldResetConsoleEntry } from '@/lib/consoleEntry';
+import { getDepth } from '@/lib/navStack';
+import { ExampleClientDialog } from '@/components/therapist/ExampleClientDialog';
 
 import {
   TherapistLayout,
@@ -123,6 +126,7 @@ export default function Therapist() {
   const [assignDefaultClientIds, setAssignDefaultClientIds] = useState<string[]>([]);
 
   const [assigning, setAssigning] = useState(false);
+  const [exampleClientOpen, setExampleClientOpen] = useState(false);
 
   // Session prep state
   const [prepClientId, setPrepClientId] = useState<string | null>(null);
@@ -182,8 +186,10 @@ export default function Therapist() {
       }
       const newParams = new URLSearchParams(searchParams);
       newParams.delete('tab');
-      newParams.delete('client');
-      navigate(`/therapist${newParams.toString() ? `?${newParams.toString()}` : ''}${window.location.hash}`, { replace: true });
+      // Keep the place in the address so a reload or a return from a preview restores it.
+      newParams.set('view', 'workspace');
+      if (clientParam) newParams.set('wtab', 'prep'); else newParams.delete('client');
+      navigate(`/therapist?${newParams.toString()}${window.location.hash}`, { replace: true });
     } else if (tabParam && CONSOLE_VIEWS.includes(tabParam as TherapistView)) {
       setActiveView(tabParam as TherapistView);
       if (tabParam === 'workspace' && clientParam) setWorkspaceClientId(clientParam);
@@ -192,8 +198,13 @@ export default function Therapist() {
       if (tabParam === 'clients' && clientParam) setClientsInitialClientId(clientParam);
       const newParams = new URLSearchParams(searchParams);
       newParams.delete('tab');
-      newParams.delete('client');
-      newParams.delete('wtab');
+      if (tabParam === 'workspace') {
+        // Keep the workspace's client and section in the address so a reload restores them.
+        newParams.set('view', 'workspace');
+      } else {
+        newParams.delete('client');
+        newParams.delete('wtab');
+      }
       navigate(`/therapist${newParams.toString() ? `?${newParams.toString()}` : ''}${window.location.hash}`, { replace: true });
     }
   }, [searchParams, navigate]);
@@ -212,9 +223,7 @@ export default function Therapist() {
   // not a deep link, so it is dropped once; links that name a client,
   // section, tab or chat keep their destination.
   const dropEntryView = useRef(
-    navigationType === 'POP'
-    && !!searchParams.get('view')
-    && !['client', 'section', 'tab', 'chat', 'subscription'].some((k) => searchParams.has(k)),
+    shouldResetConsoleEntry(navigationType, searchParams, getDepth()),
   );
   useEffect(() => {
     if (dropEntryView.current) navigate(`/therapist${window.location.hash}`, { replace: true });
@@ -236,6 +245,10 @@ export default function Therapist() {
       // the console's own home, not an exit, so show its dashboard rather
       // than whatever section happened to be active before the pop.
       setActiveView('dashboard');
+    } else if (!viewParam && navigationType === 'REPLACE' && !searchParams.has('tab') && !searchParams.has('chat')) {
+      // The workspace always carries `view=workspace`; a bare address while it
+      // is showing means Back left it with no earlier screen (opened by a link).
+      setActiveView((current) => (current === 'workspace' ? 'dashboard' : current));
     }
   }, [searchParams, navigationType]);
 
@@ -279,16 +292,7 @@ export default function Therapist() {
   // after the console mounted, which made "Open your console" feel like it
   // needed multiple taps. The gate now runs exactly once.
 
-  // Seed an interactive demo client once, so the dashboard is never empty.
-  useEffect(() => {
-    if (!user || !profile || (profile as any).has_demo_client) return;
-    (supabase as any).rpc('seed_demo_client', { p_therapist_id: user.id }).then(() => {
-      // Refresh visible client list once seeded.
-      // eslint-disable-next-line react-hooks/immutability -- fetchData is declared below (a ~250-line useCallback); only ever invoked after mount, inside an RPC .then(), by which point it's assigned. Moving it is riskier than this reference.
-      fetchData?.();
-    }).catch(() => {});
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, profile]);
+  // Examples are explicit, isolated teaching material, never seeded into the real roster.
 
   // eslint-disable-next-line react-hooks/preserve-manual-memoization -- same root cause as the fetchData reference above: referenced before its declaration elsewhere in this file, which the compiler can't trace through
   const fetchData = useCallback(async () => {
@@ -457,7 +461,9 @@ export default function Therapist() {
 
         const fallbackName = t('console.defaultClientName', { number: idx + 1 });
         const customLabel = (client.settings as any)?.custom_label as string | null;
-        const resolvedNickname = customLabel || profileById.get(lookupId)?.nickname || fallbackName;
+        const baseNickname = customLabel || profileById.get(lookupId)?.nickname || fallbackName;
+        // An example client is always labelled, so it is never mistaken for a real person.
+        const resolvedNickname = (client as { is_demo?: boolean }).is_demo && !/example|demo/i.test(baseNickname) ? `${baseNickname} (example)` : baseNickname;
         const clientProfile = { nickname: resolvedNickname };
 
         if (client.status !== 'active') {
@@ -857,6 +863,7 @@ export default function Therapist() {
             <TherapistEmptyState
               onAddFirstClient={() => setFirstClientGuideOpen(true)}
               onBrowseAnyway={() => setEmptyStateBypassed(true)}
+              onTryExample={() => setExampleClientOpen(true)}
             />
           );
         }
@@ -901,6 +908,7 @@ export default function Therapist() {
               onInviteClick={() => setInviteOpen(true)}
               onJumpToInsights={() => goToView('clients')}
               onOpenWorkspace={() => goToView('workspace')}
+              onAddExampleClient={() => setExampleClientOpen(true)}
               onOpenView={(v) => goToView(v)}
               onChat={(info) => handleOpenChat(info)}
               onRemoveDemoClients={async () => {
@@ -1069,7 +1077,14 @@ export default function Therapist() {
       </TherapistLayout>
 
       <TherapistUpgradeModal open={upgradeModalOpen} onOpenChange={setUpgradeModalOpen} reason={upgradeReason} />
-      <AddClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onAdd={handleAddClient} isInviting={inviting} />
+      <ExampleClientDialog
+        open={exampleClientOpen}
+        onOpenChange={setExampleClientOpen}
+        onAdded={() => { void fetchData(); checkSubscription(); }}
+        onOpenWorkspace={(clientId) => { setWorkspaceClientId(clientId); goToView('workspace'); }}
+        onOpenClients={() => goToView('clients')}
+      />
+      <AddClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onAdd={handleAddClient} isInviting={inviting} canAddClient={!!subscriptionStatus && canAddClient} onUpgrade={() => { setUpgradeReason('limit_reached'); setUpgradeModalOpen(true); }} />
       <FirstClientGuide
         open={firstClientGuideOpen}
         onOpenChange={setFirstClientGuideOpen}

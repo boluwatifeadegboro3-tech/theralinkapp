@@ -10,8 +10,6 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import authForestLake from '@/assets/auth-forest-lake.webp';
 import authMistyRiver from '@/assets/auth-misty-river.webp';
 
-// Start fetching the sign-in photo as soon as this page's code loads.
-if (typeof window !== 'undefined') { const img = new Image(); img.src = authMistyRiver; }
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -650,6 +648,7 @@ export default function Auth() {
           height={1588}
           loading="eager"
           fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background/55 via-background/5 to-forest/95" aria-hidden="true" />
@@ -664,7 +663,7 @@ export default function Auth() {
           <LanguageSelector />
         </div>
 
-        <main className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-sm flex-col items-center px-6 pb-8 pt-[12vh] text-center animate-fade-in motion-reduce:animate-none">
+        <main className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-sm flex-col items-center px-6 pb-8 pt-[12vh] text-center">
           <Link to="/" className="flex flex-col items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <TheralinkLogo size="xl" />
             <h1 className="mt-2 font-display text-[48px] leading-none tracking-[0.02em] text-forest">Theralink</h1>

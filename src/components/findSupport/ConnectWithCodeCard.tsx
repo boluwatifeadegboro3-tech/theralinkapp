@@ -25,6 +25,8 @@ export function ConnectWithCodeCard({ compact = false }: { compact?: boolean } =
       const res = (data ?? {}) as RedeemResult;
       if (!error && res.error === 'needs_intake' && res.therapist_user_id) {
         setIntakeFor({ id: res.therapist_user_id, name: res.therapist_name || 'your therapist' });
+      } else if (!error && res.error === 'client_limit_reached') {
+        toast({ title: "You can't connect yet", description: "This therapist's client list is full right now, so you can't connect yet. They have been told that someone tried; please try again once they have made room.", variant: 'destructive' });
       } else if (error || !res.ok) {
         toast({ title: "That code didn't work", description: 'Check the code with your therapist and try again.', variant: 'destructive' });
       } else {
