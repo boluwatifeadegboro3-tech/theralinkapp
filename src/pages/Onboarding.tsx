@@ -1,7 +1,8 @@
 import { SplashScreen } from '@/components/SplashScreen';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, type CSSProperties } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { stepMotion, CALM_EASE } from '@/lib/calmMotion';
 import { useTranslation, Trans } from 'react-i18next';
 import { ArrowRight, ArrowLeft, Lock, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -33,6 +34,7 @@ import { readGuestDraft, writeGuestDraft, clearGuestDraft, isGuestDraftComplete,
 const ROLE_KEY = 'theralink_role_intent';
 // Name, therapist (+ their code), what's on your mind, then one agreement screen.
 const TOTAL = 5;
+
 /** One quiet photo per step (name, therapist, invite, goals, about you, on your mind, safety). */
 const STEP_PHOTOS = [riverPhoto, cosyPhoto, hillsPhoto, stonesPhoto, valleyPhoto, jettyPhoto, lakePhoto];
 
@@ -108,6 +110,13 @@ export default function Onboarding() {
   const finishingRef = useRef(false);
 
   const [step, setStep] = useState(1);
+  // Forward steps arrive from the right, Back from the left.
+  const [prevStep, setPrevStep] = useState(1);
+  const [stepDir, setStepDir] = useState(1);
+  if (step !== prevStep) {
+    setPrevStep(step);
+    setStepDir(step > prevStep ? 1 : -1);
+  }
   const [firstName, setFirstName] = useState('');
   const [hasTherapist, setHasTherapist] = useState<'yes' | 'no' | null>(null);
   const [inviteCode, setInviteCode] = useState('');
@@ -520,10 +529,10 @@ export default function Onboarding() {
             key={step}
             src={STEP_PHOTOS[step - 1] ?? riverPhoto}
             alt=""
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{ opacity: 0, scale: 1.03 }}
+            animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ opacity: { duration: 0.9, ease: CALM_EASE }, scale: { duration: 7, ease: CALM_EASE } }}
             className="absolute inset-0 h-full w-full object-cover"
           />
         </AnimatePresence>
@@ -555,10 +564,10 @@ export default function Onboarding() {
               key={step}
               src={STEP_PHOTOS[step - 1] ?? riverPhoto}
               alt=""
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              initial={{ opacity: 0, scale: 1.03 }}
+              animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.6 }}
+              transition={{ opacity: { duration: 0.9, ease: CALM_EASE }, scale: { duration: 7, ease: CALM_EASE } }}
               className="absolute inset-0 h-full w-full object-cover"
             />
           </AnimatePresence>
@@ -567,7 +576,9 @@ export default function Onboarding() {
             <p className="text-[13px] font-semibold tracking-wide text-background">{t('onboarding.stepOf', { step, total: TOTAL })}</p>
             <div className="flex gap-1" aria-hidden="true">
               {Array.from({ length: TOTAL }).map((_, i) => (
-                <div key={i} className={cn('h-1.5 flex-1 rounded-full transition-all duration-500', i < step ? 'bg-background' : 'bg-background/35')} />
+                <div key={i} className="h-1.5 flex-1 overflow-hidden rounded-full bg-background/35">
+                  <span className="block h-full origin-left rounded-full bg-background transition-transform duration-1000 ease-[cubic-bezier(0.25,0.8,0.25,1)]" style={{ transform: `scaleX(${i < step ? 1 : 0})` }} />
+                </div>
               ))}
             </div>
           </div>
@@ -578,22 +589,18 @@ export default function Onboarding() {
           <p className="text-[15px] text-foreground/80">{t('onboarding.stepOf', { step, total: TOTAL })}</p>
           <div className="flex gap-1">
             {Array.from({ length: TOTAL }).map((_, i) => (
-              <div
-                key={i}
-                className={cn(
-                  'flex-1 h-1.5 rounded-full transition-all duration-500',
-                  i < step ? 'bg-forest' : 'bg-muted'
-                )}
-              />
+              <div key={i} className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
+                <span className="block h-full origin-left rounded-full bg-forest transition-transform duration-1000 ease-[cubic-bezier(0.25,0.8,0.25,1)]" style={{ transform: `scaleX(${i < step ? 1 : 0})` }} />
+              </div>
             ))}
           </div>
         </div>
 
         <div>
 
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" custom={stepDir}>
             {step === 1 && (
-              <motion.div key="s1" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+              <motion.div key="s1" {...stepMotion} custom={stepDir} className="space-y-5">
                 <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
                   <Trans i18nKey="onboarding.step1.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
                 </h2>
@@ -610,7 +617,7 @@ export default function Onboarding() {
             )}
 
             {step === 2 && (
-              <motion.div key="s2" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+              <motion.div key="s2" {...stepMotion} custom={stepDir} className="space-y-5">
                 {cameFromInvite ? (
                   <>
                     <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
@@ -630,13 +637,14 @@ export default function Onboarding() {
                   {[
                     { id: 'yes', label: t('onboarding.step2.yes') },
                     { id: 'no', label: t('onboarding.step2.notYet') },
-                  ].map((opt) => (
+                  ].map((opt, i) => (
                     <button
                       key={opt.id}
                       type="button"
                       onClick={() => setHasTherapist(opt.id as 'yes' | 'no')}
+                      style={{ '--i': i } as CSSProperties}
                       className={cn(
-                        'h-16 rounded-2xl border text-[16px] font-medium font-sans text-left px-5 transition-colors',
+                        'tl-opt-in h-16 rounded-2xl border text-[16px] font-medium font-sans text-left px-5 transition-[color,background-color,border-color,transform] duration-300 active:scale-[0.99]',
                         hasTherapist === opt.id ? 'border-forest bg-forest text-forest-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
                       )}
                     >
@@ -650,7 +658,7 @@ export default function Onboarding() {
             )}
 
             {step === 3 && hasTherapist === 'yes' && (
-              <motion.div key="s3" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+              <motion.div key="s3" {...stepMotion} custom={stepDir} className="space-y-5">
                 <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
                   <Trans i18nKey="onboarding.step3.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
                 </h2>
@@ -661,14 +669,15 @@ export default function Onboarding() {
                   {([
                     { id: 'have', label: t('onboarding.step3.haveInviteLink') },
                     { id: 'invite', label: t('onboarding.step3.inviteMyTherapist') },
-                  ] as const).map((opt) => (
+                  ] as const).map((opt, i) => (
                     <button
                       key={opt.id}
                       type="button"
                       aria-pressed={inviteMode === opt.id}
                       onClick={() => setInviteMode(opt.id)}
+                      style={{ '--i': i } as CSSProperties}
                       className={cn(
-                        'min-h-14 rounded-2xl border px-5 text-left text-[15px] font-medium transition-colors',
+                        'tl-opt-in min-h-14 rounded-2xl border px-5 text-left text-[15px] font-medium transition-[color,background-color,border-color,transform] duration-300 active:scale-[0.99]',
                         inviteMode === opt.id ? 'border-forest bg-forest text-forest-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
                       )}
                     >
@@ -729,13 +738,13 @@ export default function Onboarding() {
             )}
 
             {step === 4 && (
-              <motion.div key="s5life" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
+              <motion.div key="s5life" {...stepMotion} custom={stepDir}>
                 <LifeExperienceStep value={lifeExperiences} onChange={setLifeExperiences} details={focusDetails} onDetailsChange={setFocusDetails} />
               </motion.div>
             )}
 
             {step === 5 && (
-              <motion.div key="s8" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+              <motion.div key="s8" {...stepMotion} custom={stepDir} className="space-y-5">
                 <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
                   <Trans i18nKey="onboarding.step7.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
                 </h2>
