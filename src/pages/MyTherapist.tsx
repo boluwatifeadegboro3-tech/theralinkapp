@@ -10,7 +10,7 @@ import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import therapistPhoto from '@/assets/home-valley.webp';
 import { AddToCalendarMenu } from '@/components/communication/AddToCalendarMenu';
 import { formatDistanceToNow } from 'date-fns';
-import { MessageCircle, BookOpen, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft, CreditCard, RotateCcw } from 'lucide-react';
+import { MessageCircle, BookOpen, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft, CreditCard, RotateCcw, HeartHandshake } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 
 import { Button } from '@/components/ui/button';
@@ -167,6 +167,20 @@ export default function MyTherapist() {
   const { fee: savedTherapistFee } = useSavedSessionFee(connection?.therapistUserId);
   // Only a fee the therapist can take by card is asked for; otherwise requests are free.
   const sessionFee = chargeableFee(savedTherapistFee);
+  // A therapist offering a free intro gives each connection one free first request.
+  const [freeIntroFor, setFreeIntroFor] = useState<string | null>(null);
+  const connectionIdForIntro = connection?.connectionId;
+  useEffect(() => {
+    if (!connectionIdForIntro) return;
+    let alive = true;
+    void supabase.rpc('free_intro_available', { p_therapist_client_id: connectionIdForIntro }).then(({ data }) => {
+      if (alive) setFreeIntroFor(data === true ? connectionIdForIntro : null);
+    });
+    return () => { alive = false; };
+  }, [connectionIdForIntro]);
+  const freeIntro = !!connectionIdForIntro && freeIntroFor === connectionIdForIntro;
+  const usingFreeIntro = freeIntro && !rescheduleOriginalSession;
+  const requestFee = usingFreeIntro ? null : sessionFee;
 
   useEffect(() => {
     if (!user) return;
@@ -553,7 +567,7 @@ export default function MyTherapist() {
 
       // A saved fee means the client pays first; the request reaches the
       // therapist once the payment goes through (refunded if declined).
-      if (sessionFee) {
+      if (requestFee) {
         const { data: pay, error: payErr } = await supabase.functions.invoke('book-paid-session', {
           body: {
             action: 'request',
@@ -595,11 +609,13 @@ export default function MyTherapist() {
           status: 'pending',
           client_note: requestNote.trim() || null,
           rescheduled_from_id: rescheduledFromId,
+          ...(usingFreeIntro ? { is_free_consultation: true } : {}),
         })
         .select('id, proposed_time, client_note, status')
         .single();
       if (error) throw error;
       if (inserted) setPendingRequests(prev => [...prev, inserted as any]);
+      if (usingFreeIntro) setFreeIntroFor(null);
       if (inserted?.id) {
         supabase.functions
           .invoke('notify-therapist-of-session-request', { body: { requestId: inserted.id } })
@@ -830,7 +846,11 @@ export default function MyTherapist() {
         {!sessionsLoading && !upcomingSessions[0] && (
           <section aria-labelledby="no-session-title" className="rounded-[22px] border border-border bg-card p-5 text-center">
             <h2 id="no-session-title" className="font-sans text-[15px] font-semibold text-foreground">{t('myTherapist.noSessionBooked', 'No session booked')}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{t('myTherapist.noSessionBookedHint', 'Ask {{name}} for a time that suits you.', { name: connection.therapistName })}</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {freeIntro
+                ? t('myTherapist.noSessionFreeIntro', 'Your first session with {{name}} is a free intro.', { name: connection.therapistName })
+                : t('myTherapist.noSessionBookedHint', 'Ask {{name}} for a time that suits you.', { name: connection.therapistName })}
+            </p>
             <Button className="mt-4 h-11 rounded-full px-5" onClick={() => openBooking()}>
               {t('myTherapist.requestASession', 'Request a session')}
             </Button>
@@ -961,6 +981,11 @@ export default function MyTherapist() {
             {bookOpen && (
             <Card id="book-session-panel" role="region" aria-labelledby="book-session-toggle" className="rounded-none border-0 border-t border-border shadow-none">
               <CardContent className="space-y-4 p-4">
+                {freeIntro && (
+                  <p className="text-sm font-semibold leading-relaxed text-foreground">
+                    {t('myTherapist.freeIntroBanner', 'Your first session with {{name}} is a free intro.', { name: connection.therapistName })}
+                  </p>
+                )}
                 {sessionFee && (
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     {t('myTherapist.feeNotice', 'Sessions with {{name}} cost {{fee}}. You pay by card when you send a request, and the payment goes straight to {{name}}.', { name: connection.therapistName, fee: formatSessionFee(sessionFee) })}
@@ -1167,7 +1192,12 @@ export default function MyTherapist() {
             rows={3}
             className="mt-2 resize-none rounded-[18px] bg-card text-[14.5px]"
           />
-          {sessionFee ? (
+          {usingFreeIntro ? (
+            <p className="mt-4 flex items-start gap-2.5 rounded-[18px] border border-card-border bg-card px-4 py-3.5 text-[13.5px] text-foreground">
+              <HeartHandshake className="mt-0.5 h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
+              {t('myTherapist.freeIntroNote', 'Your first session with {{name}} is a free intro. Nothing to pay.', { name: connection.therapistName })}
+            </p>
+          ) : requestFee ? (
             <ul className="mt-4 space-y-2.5 rounded-[18px] border border-card-border bg-card px-4 py-3.5 text-[13.5px] text-foreground">
               <li className="flex items-start gap-2.5">
                 <CreditCard className="mt-0.5 h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
@@ -1185,8 +1215,10 @@ export default function MyTherapist() {
           )}
           <Button onClick={submitSessionRequest} disabled={submittingRequest} className="mt-3 h-[54px] w-full gap-2 rounded-full bg-forest text-base text-forest-foreground hover:bg-forest/90">
             {submittingRequest && <BrandLoader className="h-4 w-4" />}
-            {sessionFee
-              ? t('myTherapist.payAndSend', 'Pay {{fee}} and send request', { fee: formatSessionFee(sessionFee) })
+            {usingFreeIntro
+              ? t('myTherapist.sendFreeIntro', 'Send free intro request')
+              : requestFee
+              ? t('myTherapist.payAndSend', 'Pay {{fee}} and send request', { fee: formatSessionFee(requestFee) })
               : t('myTherapist.requestPanel.send', 'Send request')}
           </Button>
           <button type="button" onClick={() => setRequestDialogOpen(false)} className="mt-3 block w-full text-center text-[14.5px] font-semibold text-muted-foreground hover:text-foreground">
