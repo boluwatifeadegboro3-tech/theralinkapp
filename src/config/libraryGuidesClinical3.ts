@@ -484,3 +484,309 @@ Therapists who share your language or culture, or who work with migrants and ref
     ],
   },
 ];
+
+/** Extra depth for each batch 3 read, inserted before the support section. */
+const MORE: Record<string, { heading: string; body: string }[]> = {
+  'pregnancy-loss': [
+    {
+      heading: 'For partners',
+      body: `Partners often feel their grief does not count, or that their role is to stay strong. Many describe feeling invisible: friends ask how their partner is, but not how they are. You may also have watched your partner in pain or danger and felt helpless.
+
+Your grief is real. It can help to:
+- Tell your partner how you are feeling, even if it feels different from how they are feeling
+- Find one person outside the relationship to talk to
+- Look for partner-specific support, which many pregnancy loss charities offer
+- Take time off work if you can. Some employers offer bereavement or compassionate leave after pregnancy loss.
+
+If you are in a same-sex relationship, or used a surrogate, your loss may be even less recognised. You still deserve support.`,
+    },
+    {
+      heading: 'Pregnancy after loss',
+      body: `If you become pregnant again, it is common to feel anxious rather than excited, especially around the stage when you lost your previous pregnancy. You might be afraid to bond with the baby, to tell people, or to plan. Joy and grief can be present at the same time, and feeling happy about a new pregnancy does not mean you have forgotten the baby you lost.
+
+Some things that help:
+- Tell your midwife or doctor about your previous loss. Some services offer extra scans or specialist care.
+- Take it one stage at a time, and mark small milestones.
+- Plan how you will cope while waiting for scans or results.
+- Find others who have been through pregnancy after loss, through charity forums or groups.
+
+If anxiety is constant or overwhelming, perinatal mental health services can help.`,
+    },
+    {
+      heading: 'What helps others say',
+      body: `If someone you care about has lost a pregnancy, it can be hard to know what to say. Things that usually help:
+- "I am so sorry for your loss."
+- "I am thinking of you."
+- Using the baby's name, if they have given one.
+- Remembering the due date or anniversary.
+- Asking their partner how they are, too.
+- Offering practical help, such as meals or covering tasks.
+
+Things that usually hurt, even when meant kindly:
+- "At least it was early."
+- "You can always try again."
+- "Everything happens for a reason."
+- Saying nothing at all, out of fear of saying the wrong thing.
+
+It is fine to say, "I do not know what to say, but I am here."`,
+    },
+  ],
+  'fertility-struggles': [
+    {
+      heading: 'For partners and couples',
+      body: `Fertility difficulties put pressure on relationships. Sex can start to feel like a task. One partner may carry most of the physical burden of treatment, while the other feels helpless or left out. You may disagree about how far to go with treatment, how much to spend, or when to stop. If the cause of infertility lies with one partner, they may feel guilt, and the other may feel resentment they are ashamed of.
+
+It can help to:
+- Keep talking, including about the hard feelings
+- Make time for closeness that is not about conceiving
+- Agree on decisions together, and revisit them as things change
+- Share the load where possible, such as appointments, research and telling family
+- Consider couples counselling, which many fertility clinics offer
+
+Single people and same-sex couples going through fertility treatment face their own pressures, including donor decisions and sometimes legal or cost barriers. Specialist support is available.`,
+    },
+    {
+      heading: 'When treatment ends without a baby',
+      body: `For some people, fertility treatment ends without a pregnancy, or they decide not to start or continue treatment. This can bring a deep grief: for the children you hoped for, the life you pictured, and sometimes your sense of identity. It is often called the grief of involuntary childlessness, and it is rarely acknowledged.
+
+Some people go on to explore other paths, such as adoption, fostering, donor conception or surrogacy. Others choose to build a life without children. There is no right answer, and many people need time before they can think about what comes next.
+
+Things that can help include specialist support groups for people who are childless not by choice, counselling, and finding new sources of meaning and connection. Grief can come back at milestones, such as when friends become grandparents. That is normal.`,
+    },
+    {
+      heading: 'Supporting someone with fertility struggles',
+      body: `If someone you care about is struggling to conceive:
+- Do not ask "when are you having kids?" or offer advice like "just relax and it will happen".
+- Let them share as much or as little as they want.
+- Tell them your own pregnancy news privately, by message, so they can react in their own time.
+- Remember difficult dates, such as treatment results or due dates of lost pregnancies.
+- Include them in invitations, but understand if they cannot come to baby-focused events.
+
+A simple "I am thinking of you, and I am here" can mean a great deal.`,
+    },
+  ],
+  'anticipatory-grief': [
+    {
+      heading: 'Talking about dying',
+      body: `Many families find it hard to talk about death, even when everyone knows it is coming. People often try to protect each other by not raising it. Yet many people who are dying want to talk, about their fears, their wishes and what matters to them.
+
+If you want to start a conversation, you could try:
+- "Is there anything you are worried about?"
+- "Is there anything you would like to do, or anyone you would like to see?"
+- "Have you thought about where you would want to be cared for?"
+
+Practical matters, such as wills, advance care plans, funeral wishes and what treatments they would or would not want, can feel uncomfortable but often bring relief once they are settled. Palliative care teams can help guide these conversations.
+
+Let the person lead. Some people want to talk a lot; others prefer not to. Both are okay.`,
+    },
+    {
+      heading: 'Caring and looking after yourself',
+      body: `Caring for someone who is dying can be exhausting physically and emotionally. Carers often put their own needs last until they are close to breaking point. Common experiences include broken sleep, little time for yourself, money worries, and feeling isolated.
+
+Ways to look after yourself:
+- Accept specific offers of help, such as a friend sitting with the person so you can go out
+- Ask about respite care and carer support services
+- Keep one small thing that is just for you, such as a walk, a call with a friend or a favourite programme
+- Talk to your own GP about how you are coping
+- Let go of perfection. Good enough care, given with love, is enough.
+
+Caring can bring moments of closeness alongside the strain. Both can be true.`,
+    },
+    {
+      heading: 'After the death',
+      body: `Some people expect that grieving in advance will make the death easier, and sometimes it does help them feel more prepared. But the death still brings its own grief. People often feel a mix of sadness, relief that suffering has ended, guilt about the relief, numbness and exhaustion. If you were a carer, there can also be a sudden loss of role and routine.
+
+All of these feelings are normal. It can take time to adjust to a life without caring, and to remember the person as they were before they were ill, not just at the end.
+
+Hospice bereavement services often continue to support families after a death. If grief becomes overwhelming or does not ease over time, the "When grief does not ease" read in the Library may help.`,
+    },
+  ],
+  'prolonged-grief': [
+    {
+      heading: 'Grief after sudden or traumatic death',
+      body: `Grief after a sudden death, such as an accident, suicide, overdose, violence or sudden illness, often has extra layers. There may be shock, unanswered questions, guilt about what could have been done, anger, and sometimes involvement with police, coroners or the media. Images of how the person died can intrude, even if you were not there.
+
+After a suicide, people often feel guilt, rejection, anger and shame alongside grief, and can face stigma from others. Support specifically for people bereaved by suicide is available in many places and can be very helpful.
+
+When a death was traumatic, it is common to have both grief and post-traumatic stress. Therapies can address both, often starting with the trauma so that grieving can happen.`,
+    },
+    {
+      heading: 'Common myths',
+      body: `"Grief goes through five neat stages." The well-known stages were not based on bereaved people, and grief rarely follows a fixed order. Feelings come and go in waves.
+
+"Moving on means forgetting." Healthy grieving usually involves finding a way to carry the person with you while engaging with life, not letting them go.
+
+"Strong people do not cry." Grief is not a sign of weakness. Expressing it is part of healing.
+
+"After a year you should be over it." Grief has no deadline. Prolonged grief is about grief that stays disabling, not about how long you continue to miss someone.
+
+"Keeping busy is the best cure." Distraction helps sometimes, but avoiding grief entirely can keep it stuck.`,
+    },
+    {
+      heading: 'Supporting someone whose grief is not easing',
+      body: `If someone you care about is struggling with grief long after a death:
+- Keep in touch, especially after the first few months when others often stop calling.
+- Say the person's name, and share memories. Many grieving people fear others have forgotten.
+- Remember anniversaries, birthdays and holidays.
+- Invite them to things gently, without pressure.
+- Notice if they seem stuck, withdrawn or hopeless, and encourage them to talk to their GP or a bereavement service.
+- If they talk about wanting to die or be with the person, take it seriously and help them get support.
+
+Your patience matters. Grief often outlasts other people's attention.`,
+    },
+  ],
+  'losing-your-job': [
+    {
+      heading: 'Talking to family and children',
+      body: `Many people hide a job loss from family, friends or even a partner, out of shame or wanting to protect them. Keeping it secret usually adds stress and makes support harder.
+
+When telling a partner, be honest about the practical situation and how you feel. Make plans together about money and next steps.
+
+When telling children, keep it simple and age-appropriate: "I am not working at that job any more, and I am looking for a new one. We will be okay." Children often pick up on tension, so a calm explanation is more reassuring than silence. Let them ask questions, and reassure them that it is not their worry to carry.
+
+Accepting help from family and friends is not failure. Most people go through job loss at some point.`,
+    },
+    {
+      heading: 'Rethinking what comes next',
+      body: `For some people, losing a job is a chance to reflect on what they want from work. You might ask yourself:
+- What did I enjoy most, and least, in my last role?
+- What are my strengths, and where are they most useful?
+- What matters to me most now: security, flexibility, purpose, growth, people?
+- Is there something I have always wanted to try?
+
+You do not have to make big changes, and practical needs often come first. But taking even a little time to think about your values can make your next step feel more like your choice.
+
+Free careers advice services can help with skills, retraining and job searching. Volunteering can also keep skills fresh, build contacts and lift your mood while you look.`,
+    },
+    {
+      heading: 'Supporting someone who has lost their job',
+      body: `If someone you care about has lost their job:
+- Avoid "everything happens for a reason" or rushing to find the silver lining.
+- Ask how they are feeling, not just about job applications.
+- Offer practical help, such as reviewing their CV or sharing contacts, if they want it.
+- Keep inviting them to things, and offer low-cost options if money is tight.
+- Notice signs of low mood, drinking or withdrawal, and encourage support.
+
+Feeling valued for who they are, not what they do, can help them through it.`,
+    },
+  ],
+  'moving-countries': [
+    {
+      heading: 'For people who had to leave',
+      body: `For refugees and people who had to leave their country because of war, persecution or danger, migration often involves trauma alongside loss. There may have been frightening experiences before or during the journey, separation from family, or uncertainty about loved ones still at home. Waiting for decisions about immigration status can add to the strain and make it hard to plan or settle.
+
+Common reactions include nightmares, anxiety, low mood, difficulty concentrating, and grief for the life and people left behind. These are understandable responses to what you have been through.
+
+Refugee support organisations offer practical help with housing, legal advice and language, and many offer emotional support or counselling in your own language. Trauma-focused therapy can help with post-traumatic stress, and interpreters can be used in therapy if needed.`,
+    },
+    {
+      heading: 'Children and families who move',
+      body: `Children who move countries often adapt quickly to language and school, but they also experience loss: of friends, family, familiar places and routines. They may feel caught between their family's culture and the culture at school.
+
+Things that help children:
+- Talking openly about the move, including what they miss
+- Keeping connections with family and friends at home
+- Celebrating your culture and language at home
+- Supporting friendships at school and in the community
+- Noticing signs that they are struggling, such as withdrawal, anger or changes in sleep or appetite
+
+Parents can feel pressure as their children adapt faster than they do, or take on adult roles such as translating. Shared family time, and giving everyone space to talk about what they miss, can help families adjust together.`,
+    },
+    {
+      heading: 'Supporting someone who has moved countries',
+      body: `If someone you know has moved to your country:
+- Invite them to things, and introduce them to people
+- Be patient with language, and ask about their home, culture and traditions
+- Help with practical things, such as how local systems work
+- Challenge racism and discrimination when you see it
+- Remember that homesickness can come back at holidays and family events
+
+Feeling welcomed and included can make an enormous difference.`,
+    },
+  ],
+};
+
+const MORE_2: Record<string, { heading: string; body: string }> = {
+  'pregnancy-loss': {
+    heading: 'Your body afterwards',
+    body: `Physical recovery after pregnancy loss varies a great deal depending on the stage and how the pregnancy ended. You may have bleeding and cramping for days or weeks, and your hormones take time to settle, which can affect mood. After a later loss, your body may produce milk, which many people find especially painful. Your midwife or doctor can advise on what helps.
+
+You can ask your care team:
+- What happened, if anything is known, and whether tests are possible
+- What to expect physically over the coming weeks
+- When it is safe to try again, if you want to
+- Whether further investigations are offered, for example after repeated losses
+
+Rest when you can. Your body has been through a lot, as well as your heart. If you have heavy bleeding, a fever, severe pain or feel unwell, seek medical help straight away.`,
+  },
+  'fertility-struggles': {
+    heading: 'Making decisions about treatment',
+    body: `Fertility treatment often involves big decisions with no clear right answer: which clinic, which treatment, how many cycles, whether to use donor eggs or sperm, how much money to spend, and when to stop. These decisions can feel overwhelming, especially in the middle of a cycle.
+
+Some things that can help:
+- Ask clinics for success rates that apply to people like you, such as your age and cause of infertility, and how they are measured
+- Be cautious about expensive add-on treatments that have little evidence. Ask what the evidence is.
+- Agree with your partner, if you have one, on your limits for money and number of cycles before you start, and revisit them together
+- Take time between cycles if you need it, to rest physically and emotionally
+- Use the counselling offered by your clinic to think through donor, surrogacy or stopping decisions
+
+Deciding to stop is not giving up. It can be a brave and loving choice, for yourself and your relationship.`,
+  },
+  'anticipatory-grief': {
+    heading: 'Children and a coming loss',
+    body: `When a family member is seriously ill, children usually sense that something is wrong, even when adults try to protect them. Not knowing can be more frightening than an honest, gentle explanation.
+
+Things that help children:
+- Use clear, simple words, such as "Grandad is very poorly and the doctors cannot make him better"
+- Answer questions honestly, at a level they can understand, and it is fine to say "I do not know"
+- Let them visit or stay in touch if they want to, and prepare them for what they might see
+- Keep routines as normal as possible
+- Let them know their feelings are okay, including anger or not wanting to talk
+- Tell their school, so staff can support them
+
+Children may grieve in bursts, playing happily one moment and upset the next. This is normal. Hospices and children's bereavement charities offer guidance for families.`,
+  },
+  'prolonged-grief': {
+    heading: 'Grief, culture and faith',
+    body: `How people grieve is shaped by culture, faith and family. Some traditions have long periods of mourning with clear rituals; others expect people to return to normal quickly. Some families grieve openly and loudly; others privately. None of these is the right way.
+
+Difficulties can arise when your grief does not fit what those around you expect, when you live far from your community and cannot take part in rituals, or when a death could not be marked properly, for example because of distance, restrictions or family conflict.
+
+It can help to create your own rituals: lighting a candle, cooking a meal the person loved, visiting a meaningful place, or holding a small gathering. Faith leaders and community groups can offer support that fits your beliefs. A good grief therapist will be curious about your culture and faith and work with what matters to you.`,
+  },
+  'losing-your-job': {
+    heading: 'Money worries and your mind',
+    body: `Money problems and mental health are closely linked. Worry about bills and debt can cause poor sleep, anxiety and low mood, and low mood can make it harder to deal with money. It is easy to get caught in a cycle of avoiding letters and bills, which makes things feel worse.
+
+Breaking the cycle often starts with one small step:
+- Open post at a set time each week, with someone you trust if that helps
+- List what you owe and to whom, and which bills are priority bills, such as housing, energy and council tax
+- Contact lenders early. Many have hardship arrangements and must treat you fairly if you are struggling.
+- Get free, independent debt advice. Avoid companies that charge fees or promise quick fixes.
+- Check what benefits, grants or reductions you can claim
+
+If money worries are making you feel hopeless, please talk to someone. Support is available, and debt can be dealt with.`,
+  },
+  'moving-countries': {
+    heading: 'Language and identity',
+    body: `Living in another language can be tiring. Every conversation takes more effort, and humour, warmth and personality can be harder to express. Many people say they feel like a simpler or more serious version of themselves in their second language. Others find a new side of themselves emerges.
+
+Over time, your identity may shift. You might find that when you visit home you no longer quite fit there either, and that people there see you as changed. This can bring a sense of belonging nowhere, but many people come to feel they belong in both places, in different ways.
+
+It can help to:
+- Keep using your first language with family, friends or community
+- Be patient with yourself while learning, and celebrate progress
+- Find spaces where you can be fully yourself, such as with people who share your language or background
+- Talk about the changes in your identity with people who understand
+
+Therapy in your first language, or with a therapist experienced in working across cultures, can help you make sense of these changes.`,
+  },
+};
+for (const [id, s] of Object.entries(MORE_2)) (MORE[id] ??= []).push(s);
+
+for (const guide of CLINICAL_GUIDES_3) {
+  const extra = MORE[guide.id];
+  if (!extra) continue;
+  const at = guide.sections.findIndex((s) => s.heading === 'When to look for more support');
+  guide.sections.splice(at < 0 ? guide.sections.length : at, 0, ...extra);
+}

@@ -565,3 +565,233 @@ If you have thoughts of ending your life, please use Get help now or contact you
     ],
   },
 ];
+
+/** Extra depth for each batch 2 read, inserted before the support section. */
+const MORE: Record<string, { heading: string; body: string }[]> = {
+  'complex-trauma': [
+    {
+      heading: 'Common myths',
+      body: `"It was not that bad, other people had it worse." Trauma is not a competition. What matters is how it affected you, not how it compares.
+
+"If I cannot remember it clearly, it probably did not happen." Memory for long-term trauma is often patchy, especially from childhood. Gaps are common and do not mean you are making it up. You do not need a complete memory to heal.
+
+"I should be over it by now." Complex trauma shapes how the nervous system and sense of self develop. Healing takes time, and there is no deadline.
+
+"Talking about it will make it worse." Rushing into detailed memories without support can feel overwhelming, which is why good trauma therapy starts with safety. Paced carefully, working through memories reduces distress for most people.
+
+"I am damaged for good." The brain and nervous system keep changing throughout life. Many people with complex trauma go on to have steady, connected and meaningful lives.`,
+    },
+    {
+      heading: 'Relationships and trust',
+      body: `Complex trauma often happened in relationships, so relationships are often where it shows up most. You might find yourself drawn to people who feel familiar, even when familiar means unsafe. You might keep everyone at a distance, or swing between needing closeness and pushing people away.
+
+A few things can help:
+- Notice how you feel around someone over time, not just at the start. Safe people are usually consistent, respect your "no", and do not make you feel small.
+- Practise small boundaries with low-risk people first, such as saying you would prefer a different time or that you need a break.
+- Tell a trusted person a little about what helps you, for example "If I go quiet, it helps if you ask what I can see."
+- Expect ruptures and repairs. In healthy relationships, misunderstandings happen and are put right. Experiencing repair is itself healing.
+
+Therapy is also a relationship. A good trauma therapist will go at your pace, check in with you, and welcome you telling them when something does not feel right.`,
+    },
+    {
+      heading: 'Supporting someone with complex trauma',
+      body: `If someone you care about has complex trauma:
+- Be consistent and predictable. Turning up when you say you will builds safety.
+- Do not push for details. Let them share what they choose, when they choose.
+- Learn their signs of overwhelm and shutdown, and ask what helps.
+- Try not to take strong reactions personally. A sudden withdrawal or flash of anger may be about the past, not you.
+- Respect their boundaries, even small ones.
+- Encourage professional support without pressuring.
+- Look after yourself too. Supporting someone with trauma can be tiring, and your needs matter.
+
+Your steady presence, over time, can be one of the most healing things in their life.`,
+    },
+  ],
+  'domestic-abuse-coercive-control': [
+    {
+      heading: 'An example',
+      body: `When Amara met Daniel, he was attentive and generous. Within months he wanted to know where she was at all times, which he said was because he cared. He made comments about her friends until she saw them less. He took over the household money "to help", and she now has to ask for cash. When she does something he does not like, he goes silent for days, or shouts and blames her for making him angry. He has never hit her, so she told herself it was not abuse.
+
+After seeing a post about coercive control, she called a domestic abuse helpline from a friend's phone. The adviser listened, did not pressure her, and helped her think about her options and her safety. Amara opened a bank account he does not know about and told her sister what was happening. She is not ready to leave yet, but she knows she is not to blame, that what is happening is abuse, and where to get help when she is ready.
+
+This is a composite example.`,
+    },
+    {
+      heading: 'Common myths',
+      body: `"It is only abuse if you are hit." Emotional, financial, sexual and digital abuse and coercive control can be just as harmful, and often come before physical violence.
+
+"Why does she not just leave?" Leaving is complicated and can be dangerous. The question to ask is why the abusive person chooses to abuse.
+
+"Abuse only happens to women." Most serious domestic abuse is carried out by men against women, but people of any gender can be abused, including men and people in same-sex relationships. Everyone deserves support.
+
+"They were drunk or stressed, so it was not their fault." Alcohol and stress can make things worse, but they do not cause abuse. Many people drink or are stressed without abusing anyone.
+
+"Abuse is a private family matter." Abuse is a crime in many forms, and help from outside is often what makes safety possible.`,
+    },
+    {
+      heading: 'Abuse in different forms',
+      body: `Domestic abuse can take forms that are less often talked about:
+- Abuse by family members, including adult children abusing parents, or siblings abusing each other
+- Abuse of older people by partners, family or carers
+- Forced marriage and so-called honour-based abuse, where a family or community controls someone's relationships or punishes them for bringing "shame"
+- Abuse in LGBTQ+ relationships, which may include threats to out someone or controlling how they express their identity
+- Abuse of disabled people, such as withholding medication, mobility aids or care
+- Tech abuse, such as tracking apps, smart home devices or sharing intimate images
+
+Children who live with domestic abuse are affected even if they are never directly harmed. Specialist services can support children and help keep them safe.
+
+Specialist services exist for many of these situations. Get help now lists confidential helplines.`,
+    },
+  ],
+  'after-sexual-violence': [
+    {
+      heading: 'An example',
+      body: `Priya, 24, was assaulted by a man she had been on two dates with. She had been drinking and froze when it happened. Afterwards she told no one. She kept going over what she could have done differently and felt disgusting in her own body. She started avoiding the area where it happened and stopped going out with friends.
+
+Months later, she called a rape crisis helpline late at night. The person she spoke to believed her straight away and told her it was not her fault, which she had not let herself believe. She began seeing a specialist counsellor. Over time, with trauma-focused therapy, the flashbacks became less frequent, and she began to see that freezing had been her body protecting her. She decided not to report to the police, and her counsellor fully supported that choice. She is slowly going out again, on her own terms.
+
+This is a composite example.`,
+    },
+    {
+      heading: 'Common myths',
+      body: `"If they did not fight back, it was not really rape." Many people freeze or comply to survive. This is not consent.
+
+"Most rapes are committed by strangers." Most sexual violence is carried out by someone the person knows.
+
+"If they were drinking, it is partly their fault." Responsibility lies entirely with the person who committed the assault. Being drunk means someone cannot consent.
+
+"Men cannot be sexually assaulted." People of any gender can experience sexual violence, and support is available for everyone.
+
+"If they did not report it straight away, they are not telling the truth." Many people wait months or years before telling anyone, or never report. Delays are normal and are often caused by shock, shame and fear of not being believed.
+
+"Being in a relationship means consent." Consent is needed every time, including with partners and spouses.`,
+    },
+    {
+      heading: 'Your body, intimacy and relationships',
+      body: `After sexual violence, it is common for your relationship with your body, touch and sex to change. Some people avoid intimacy altogether; others find themselves having sex they do not really want, or feeling numb during it. Some people experience pain or physical reactions during sex that are linked to trauma.
+
+These are understandable responses. It can help to:
+- Go at your own pace, and know that you can stop at any time
+- Talk with a partner, if you have one, about what feels okay and what does not, and agree a way to pause
+- Notice and name reminders that come up during intimacy, and use grounding if needed
+- Reconnect with your body in non-sexual ways that feel good, such as walking, swimming, dancing or a warm bath
+
+Specialist counsellors and psychosexual therapists can help if this feels stuck. Partners can also get support from sexual violence services.`,
+    },
+  ],
+  dissociation: [
+    {
+      heading: 'Common myths',
+      body: `"Dissociation means you have multiple personalities." Most dissociation is depersonalisation, derealisation or zoning out. Dissociative identity disorder is one rare form, and even then it is usually far less dramatic than films suggest.
+
+"People who dissociate are faking it or attention seeking." Dissociation is often very hidden, and many people go to great lengths to keep it secret.
+
+"Dissociation means you are losing touch with reality, like psychosis." In dissociation, people usually know that something feels unreal or wrong. That is different from psychosis.
+
+"If you dissociate, you cannot be helped." Dissociation responds to treatment, especially when it is approached slowly and with safety first.`,
+    },
+    {
+      heading: 'Staying safe in daily life',
+      body: `Because dissociation can affect awareness and memory, it is worth planning for safety:
+- If you dissociate while driving or cycling, talk to your doctor before driving, and consider other ways to travel when you feel it building.
+- Set reminders on your phone for medication, meals and appointments if you lose track of time.
+- Keep a notebook or notes app where you jot down what you did and agreed, so gaps are less frightening.
+- Tell one or two people you trust what dissociation looks like for you and what helps.
+- Notice your triggers. Lack of sleep, conflict, crowded places and certain reminders often make it more likely.
+
+If you find things you do not remember buying or writing, or people tell you about things you do not recall doing, speak to a professional who understands dissociation.`,
+    },
+    {
+      heading: 'Supporting someone who dissociates',
+      body: `If someone you care about dissociates:
+- Stay calm and speak gently. Use their name.
+- Help them orient: "You are at home with me. It is Tuesday. You are safe."
+- Offer grounding: a cold drink, something to hold, or asking what they can see.
+- Do not touch them suddenly, which can be frightening. Ask first.
+- Afterwards, they may feel tired, embarrassed or confused. Let them rest and do not push for an explanation.
+- Ask, at a calm time, what helps and what does not.
+
+Being patient and non-judgemental makes it easier for someone to talk about what is happening.`,
+    },
+  ],
+  'medical-trauma': [
+    {
+      heading: 'For partners after a difficult birth',
+      body: `Partners who watch a traumatic birth can be deeply affected too. You may have feared for the life of your partner or baby, felt helpless, or been sent out of the room. Afterwards, attention is usually on the mother and baby, and your distress can go unnoticed, including by you.
+
+You might notice flashbacks, anxiety, irritability, or difficulty bonding with your baby. You might avoid talking about the birth because you do not want to upset your partner.
+
+It can help to talk with each other about what you each saw and felt, because you may remember different things. Partners can also access birth reflection services, and trauma-focused therapy if symptoms persist. Asking for help is a way of looking after your family, not a distraction from it.`,
+    },
+    {
+      heading: 'Living with an ongoing illness',
+      body: `When a frightening medical event is the start of an ongoing condition, such as cancer, heart disease or a chronic illness, the trauma can feel like it never fully ends. Every scan, test or new symptom can bring it back. Psychologists sometimes describe this as an ongoing threat rather than something firmly in the past.
+
+Some things that help:
+- Separating useful attention (taking medication, going to check-ups) from unhelpful checking (searching symptoms, constant body scanning)
+- Planning for scan anxiety, for example by arranging a distraction or someone to be with you while you wait for results
+- Focusing on what is within your control, such as daily routines, movement and connection
+- Making room for grief about how life has changed
+- Connecting with others who have the same condition, through support groups or charities
+
+Many specialist medical teams have psychologists or can refer you. It is worth asking.`,
+    },
+    {
+      heading: 'Supporting someone after a medical trauma',
+      body: `If someone you care about has been through a frightening medical experience:
+- Do not assume they are fine because they are physically recovering.
+- Avoid saying "you should be grateful" or "at least you are alive". They probably are grateful, and still struggling.
+- Listen if they want to talk about it, without rushing to reassure.
+- Offer practical help with appointments, such as going with them or helping write questions.
+- Notice if they are avoiding care, and gently encourage them to talk to their doctor about why.
+- If you were there too, look after your own feelings about it.
+
+Being able to talk about what happened with someone who listens is protective.`,
+    },
+  ],
+  'moral-injury': [
+    {
+      heading: 'Moral injury at work',
+      body: `Many jobs put people in situations where they cannot do what they believe is right. Healthcare workers may be unable to give the care patients need because of staffing or resources. Social workers, teachers, police and military personnel may face impossible choices or carry out decisions they disagree with. Staff can also feel betrayed when leaders or organisations fail them or fail the people they serve.
+
+Moral injury at work is often confused with burnout, and the two can overlap. A difference is that burnout centres on exhaustion, while moral injury centres on guilt, shame and betrayal.
+
+What helps includes:
+- Talking openly with colleagues who understand, for example in reflective practice groups or peer support
+- Leaders acknowledging what staff were asked to do, and their part in it
+- Honest debriefs after difficult events, without blame
+- Speaking up through appropriate channels about the conditions that caused the harm
+
+If you work in a high-pressure role, your moral distress is a sign of your integrity, not weakness.`,
+    },
+    {
+      heading: 'Common myths',
+      body: `"If I feel guilty, I must have done something terrible." Guilt can be a sign that you care, and it is often far greater than your actual responsibility.
+
+"Forgiving myself means saying it did not matter." Self-forgiveness is about acknowledging what happened, taking appropriate responsibility, and choosing to live well anyway. It does not erase the past.
+
+"Only soldiers get moral injury." It can affect anyone whose values were violated, including healthcare workers, carers, parents, and people in ordinary life.
+
+"Talking about it will make people think badly of me." Many people find that, when they share, others respond with understanding, and often share similar experiences of their own.`,
+    },
+    {
+      heading: 'Supporting someone with moral injury',
+      body: `If someone you care about is carrying moral injury:
+- Listen without rushing to reassure. Saying "you did nothing wrong" too quickly can feel dismissive.
+- Acknowledge how much it matters to them, and that it shows what kind of person they are.
+- Help them see the wider picture, such as the pressures and choices they faced, without arguing.
+- Encourage connection, including with others who have had similar experiences.
+- If faith matters to them, a trusted faith leader may be helpful.
+- Notice signs of drinking, withdrawing or hopelessness, and encourage professional support.
+
+Moral injury tends to ease when it is shared and met with compassion rather than judgement.`,
+    },
+  ],
+};
+
+for (const guide of CLINICAL_GUIDES_2) {
+  const extra = MORE[guide.id];
+  if (!extra) continue;
+  const at = guide.sections.findIndex((s) => s.heading === 'When to look for more support');
+  guide.sections.splice(at < 0 ? guide.sections.length : at, 0, ...extra);
+}
