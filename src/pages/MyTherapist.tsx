@@ -846,7 +846,11 @@ export default function MyTherapist() {
         {!sessionsLoading && !upcomingSessions[0] && (
           <section aria-labelledby="no-session-title" className="rounded-[22px] border border-border bg-card p-5 text-center">
             <h2 id="no-session-title" className="font-sans text-[15px] font-semibold text-foreground">{t('myTherapist.noSessionBooked', 'No session booked')}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{t('myTherapist.noSessionBookedHint', 'Ask {{name}} for a time that suits you.', { name: connection.therapistName })}</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {freeIntro
+                ? t('myTherapist.noSessionFreeIntro', 'Your first session with {{name}} is a free intro.', { name: connection.therapistName })
+                : t('myTherapist.noSessionBookedHint', 'Ask {{name}} for a time that suits you.', { name: connection.therapistName })}
+            </p>
             <Button className="mt-4 h-11 rounded-full px-5" onClick={() => openBooking()}>
               {t('myTherapist.requestASession', 'Request a session')}
             </Button>
