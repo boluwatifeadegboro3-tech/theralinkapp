@@ -19,14 +19,13 @@ interface Window {
 
 interface QuietMode {
   suppress_all_notifications: boolean;
-  session_prep_only: boolean;
+  session_prep_only?: boolean;
   risk_flag_override: boolean;
   availability_windows: Window[];
 }
 
 const DEFAULTS: QuietMode = {
-  suppress_all_notifications: true,
-  session_prep_only: false,
+  suppress_all_notifications: false,
   risk_flag_override: true,
   availability_windows: [],
 };
@@ -115,7 +114,6 @@ export function QuietModeCard() {
   return (
     <div className="overflow-hidden rounded-[20px] border border-card-border bg-card">
       {sw('quiet-suppress-all', t('quietModeCard.suppressShort', 'Pause all notifications'), t('quietModeCard.suppressDescShort', 'No push or email. Signals show when you open Theralink.'), config.suppress_all_notifications, () => toggle('suppress_all_notifications'))}
-      {sw('quiet-prep-only', t('quietModeCard.prepOnlyShort', 'Only before sessions'), t('quietModeCard.prepOnlyDescShort', 'Check-ins show only in the 15 minutes before a session.'), config.session_prep_only, () => toggle('session_prep_only'))}
       {sw('quiet-risk-override', t('quietModeCard.safetyShort', 'Safety flags always reach me'), t('quietModeCard.safetyDescShort', 'Recommended.'), config.risk_flag_override, () => toggle('risk_flag_override'))}
 
       <div className="border-t border-border px-4 py-3.5">

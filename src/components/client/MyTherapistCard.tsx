@@ -87,11 +87,11 @@ export function MyTherapistCard({
           p_therapist_user_id: data.therapist_user_id,
         }).maybeSingle();
 
-        const { data: boundariesRow } = await supabase
-          .from('profiles')
-          .select('between_session_model, review_cadence, boundaries_public_note, boundaries_configured_at, messaging_quiet_hours')
-          .eq('id', data.therapist_user_id)
-          .maybeSingle();
+        // Clients cannot read their therapist's profile row, so boundaries
+        // come through a connection-checked function.
+        const { data: boundariesRow } = await (supabase.rpc as any)('get_connected_therapist_boundaries', {
+          p_therapist_user_id: data.therapist_user_id,
+        });
 
         const quietHoursRaw = (boundariesRow as any)?.messaging_quiet_hours;
         const quietHours: QuietHours | null =

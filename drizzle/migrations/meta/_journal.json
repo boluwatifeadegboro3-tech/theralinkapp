@@ -708,6 +708,13 @@
       "when": 1797930236692,
       "tag": "0100_directory_approval_gate_and_single_request_notice",
       "breakpoints": true
+    },
+    {
+      "idx": 101,
+      "version": "7",
+      "when": 1797930237692,
+      "tag": "0101_messaging_switch_and_client_boundaries",
+      "breakpoints": true
     }
   ]
 }
