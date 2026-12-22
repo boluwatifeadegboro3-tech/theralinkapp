@@ -139,6 +139,21 @@
             "title": "After a betrayal",
             "description": "Sort what you know, need and can leave for now",
             "time": "7 min"
+          },
+          "know-your-window": {
+            "title": "Know your window",
+            "description": "Map your signs of overwhelm and shutdown",
+            "time": "6 min"
+          },
+          "coming-back-to-now": {
+            "title": "Coming back to now",
+            "description": "A plan for feeling far away or unreal",
+            "time": "5 min"
+          },
+          "carrying-what-happened": {
+            "title": "Carrying what happened",
+            "description": "Guilt, responsibility and one step to repair",
+            "time": "8 min"
           }
         }
       },
@@ -221,6 +236,11 @@
             "title": "Look at your drinking",
             "description": "Set a goal and plan for risky moments",
             "time": "7 min"
+          },
+          "prepare-for-appointment": {
+            "title": "Prepare for an appointment",
+            "description": "Feel more in control before medical care",
+            "time": "6 min"
           }
         }
       },

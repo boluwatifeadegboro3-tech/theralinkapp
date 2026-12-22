@@ -21,7 +21,7 @@ import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNe
 import { SleepWindDown } from './sleep';
 import { RejectionReframe } from './rejection';
 import { ButterflyTap, ParkTheWorry, OneSmallWin, ReachOutDraft } from './new-exercises/quickReliefExtra';
-import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal } from './new-exercises/clinicalExercises';
+import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened } from './new-exercises/clinicalExercises';
 import { KindToYourself, TestAWorry, SolveOneProblem, UnderTheAnger, LetterToSomeoneYouMiss, ComparisonCheck, AskForWhatYouNeed, ThreeGoodThings } from './new-exercises/moreExercises';
 
 export interface ToolDef {
@@ -84,6 +84,9 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'under-the-anger', component: <UnderTheAnger /> },
       { id: 'needs-you-missed', component: <NeedsYouMissed /> },
       { id: 'after-betrayal', component: <AfterBetrayal /> },
+      { id: 'know-your-window', component: <KnowYourWindow /> },
+      { id: 'coming-back-to-now', component: <ComingBackToNow /> },
+      { id: 'carrying-what-happened', component: <CarryingWhatHappened /> },
     ],
   },
   {
@@ -104,6 +107,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'adhd-day-setup', component: <AdhdDaySetup /> },
       { id: 'energy-and-masking', component: <EnergyAndMasking /> },
       { id: 'drinking-check', component: <DrinkingCheck /> },
+      { id: 'prepare-for-appointment', component: <PrepareForAppointment /> },
     ],
   },
   {
@@ -239,7 +243,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   {
     id: 'anxious-now',
     toolIds: [
-      'breathing', 'grounding', 'reset', 'tipp', 'urge-surfing',
+      'breathing', 'grounding', 'reset', 'tipp', 'urge-surfing', 'know-your-window', 'coming-back-to-now',
       'safe-place', 'self-soothing', 'opposite-action', 'vagus-reset', 'anxiety-cycle', 'window-of-tolerance',
       'panic-reset', 'racing-heart-reset', 'sensory-reset', 'anger-cool-down', 'restless-release', 'cant-sleep-settle',
       'overwhelm-reset', 'come-back-to-now', 'numb-reconnect', 'tearful-settle', 'dread-step', 'butterfly-tap', 'exam-nerves-steady',
@@ -253,12 +257,12 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
       'thought-loop-break', 'self-doubt-steady', 'shame-ease', 'guilt-check', 'park-the-worry',
       'pressure-fear-of-failure', 'pressure-saying-no', 'pressure-rest-guilt', 'pressure-feeling-stuck', 'pressure-starting-again', 'pressure-not-enough',
       'pressure-disappointing-people', 'pressure-all-or-nothing', 'pressure-too-hard-on-yourself', 'pressure-overthinking-exhaustion', 'pressure-control-everything', 'pressure-asking-for-help', 'pressure-life-figured-out',
-      'test-a-worry', 'kind-to-yourself', 'comparison-check', 'ride-out-a-compulsion',
+      'test-a-worry', 'kind-to-yourself', 'comparison-check', 'ride-out-a-compulsion', 'carrying-what-happened',
     ],
   },
   {
     id: 'running-empty',
-    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win', 'solve-one-problem', 'three-good-things', 'adhd-day-setup', 'energy-and-masking'],
+    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win', 'solve-one-problem', 'three-good-things', 'adhd-day-setup', 'energy-and-masking', 'prepare-for-appointment'],
   },
   {
     id: 'new-habit',

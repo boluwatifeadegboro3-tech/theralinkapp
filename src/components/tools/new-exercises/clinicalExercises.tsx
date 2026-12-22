@@ -169,3 +169,110 @@ export function AfterBetrayal() {
     />
   );
 }
+
+/** Complex trauma: map your window of tolerance (phase-based trauma work, Siegel). */
+export function KnowYourWindow() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'know_your_window',
+        title: 'Know your window',
+        summary: 'Map the signs that you are leaving your window of tolerance, and what brings you back. You do not need to write about what happened.',
+        howTo: [
+          'Think about what you feel like when you are steady and present.',
+          'Notice your signs of going into overdrive: panic, anger, racing.',
+          'Notice your signs of shutting down: numb, blank, far away.',
+          'Write what helps you come back from each.',
+        ],
+        fields: [
+          { id: 'steady', label: 'When I am in my window, I feel', options: ['Calm enough', 'Able to think', 'Connected to people', 'Present in my body'] },
+          { id: 'up', label: 'Signs I am going into overdrive', hint: 'For example: heart racing, snapping at people, cannot sit still.' },
+          { id: 'down', label: 'Signs I am shutting down', hint: 'For example: going blank, numb, feeling far away, cannot speak.' },
+          { id: 'calm', label: 'What helps when I am in overdrive', options: ['Slow breathing', 'Moving my body', 'Cold water on my face', 'Leaving the room for a few minutes', 'Talking to someone safe'] },
+          { id: 'wake', label: 'What helps when I am shutting down', options: ['Naming things I can see', 'Strong smell or taste', 'Standing and moving', 'Holding something cold', 'Saying where I am and the date'] },
+        ],
+        saveLabel: 'Save my window',
+      }}
+    />
+  );
+}
+
+/** Dissociation: a ready-made grounding and orienting plan. */
+export function ComingBackToNow() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'coming_back_to_now',
+        title: 'Coming back to now',
+        summary: 'Write a plan for when you feel far away or unreal, so it is ready when it is hard to think.',
+        howTo: [
+          'Notice your early signs of drifting away.',
+          'Choose senses-based things that bring you back.',
+          'Write a short statement about where and when you are.',
+          'Decide who you could tell, and what they can do.',
+        ],
+        fields: [
+          { id: 'signs', label: 'My early signs', options: ['Everything looks flat or far away', 'Sounds go quiet or distant', 'My body feels not mine', 'Going blank', 'Staring', 'Losing track of time'] },
+          { id: 'senses', label: 'What brings me back', options: ['Something cold to hold', 'A strong smell like mint or coffee', 'Sour sweets', 'Pressing my feet into the floor', 'Naming five things I can see', 'Moving around'] },
+          { id: 'orient', label: 'My statement for right now', hint: 'For example: I am at home. It is 2026. I am 32. I am safe now.' },
+          { id: 'who', label: 'Someone I could tell, and what helps', hint: 'For example: my partner, ask me what I can see and stay with me.' },
+        ],
+        saveLabel: 'Save my plan',
+      }}
+    />
+  );
+}
+
+/** Medical trauma: prepare for an appointment and ask for what helps. */
+export function PrepareForAppointment() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'prepare_for_appointment',
+        title: 'Prepare for an appointment',
+        summary: 'Plan what you want to say and ask, and what will help you feel more in control, before a medical appointment or procedure.',
+        howTo: [
+          'Write what the appointment is for.',
+          'Note what worries you most.',
+          'Decide what you want to tell the staff and ask them.',
+          'Choose what will help you stay steady.',
+        ],
+        fields: [
+          { id: 'what', label: 'What is the appointment?', hint: 'For example: a blood test, a scan, a check-up after surgery.' },
+          { id: 'worry', label: 'What worries me most', options: ['Pain', 'Bad news', 'Not being listened to', 'Feeling out of control', 'Reminders of last time', 'The smell or sounds'] },
+          { id: 'tell', label: 'What I want to tell them', hint: 'For example: I had a frightening experience last time, please explain each step before you do it.' },
+          { id: 'ask', label: 'Questions I want to ask', hint: 'Write them down so you do not have to remember them.' },
+          { id: 'help', label: 'What will help me stay steady', options: ['Bringing someone with me', 'Agreeing a signal to pause', 'Music or headphones', 'Slow breathing', 'Holding something familiar', 'Seeing my notes afterwards'] },
+        ],
+        saveLabel: 'Save my plan',
+      }}
+    />
+  );
+}
+
+/** Moral injury: responsibility, values and repair (adaptive disclosure, ACT). */
+export function CarryingWhatHappened() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'carrying_what_happened',
+        title: 'Carrying what happened',
+        summary: 'Look at what happened with fairness, separate guilt from shame, and choose one step that fits your values.',
+        howTo: [
+          'Describe what happened in a sentence or two. Keep it brief.',
+          'Write what you knew and what choices you really had at the time.',
+          'Notice who else shared responsibility.',
+          'Choose one step towards repair or living your values now.',
+        ],
+        fields: [
+          { id: 'what', label: 'What happened, briefly', hint: 'One or two sentences is enough.' },
+          { id: 'then', label: 'What did you know, and what choices did you really have, at the time?', hint: 'Try not to judge with what you know now.' },
+          { id: 'shared', label: 'Who else shared responsibility?', options: ['People in charge', 'The system or organisation', 'The situation itself', 'Other people involved', 'Mostly me'] },
+          { id: 'value', label: 'What value of yours was hurt?', options: ['Caring for others', 'Honesty', 'Fairness', 'Protecting people', 'Loyalty', 'Faith'] },
+          { id: 'step', label: 'One step towards repair or living that value now', hint: 'For example: write an unsent letter, speak up about it, help someone in a similar situation.' },
+        ],
+        saveLabel: 'Save my reflection',
+      }}
+    />
+  );
+}

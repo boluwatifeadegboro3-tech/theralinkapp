@@ -121,6 +121,10 @@ const MAP: Record<string, ToolRouteEntry> = {
   energy_and_masking: { itemKey: 'exercise', route: '/tools?tool=energy-and-masking', category: 'behaviourChange', isTool: true },
   drinking_check: { itemKey: 'exercise', route: '/tools?tool=drinking-check', category: 'behaviourChange', isTool: true },
   after_betrayal: { itemKey: 'exercise', route: '/tools?tool=after-betrayal', category: 'relationships', isTool: true },
+  know_your_window: { itemKey: 'exercise', route: '/tools?tool=know-your-window', category: 'emotions', isTool: true },
+  coming_back_to_now: { itemKey: 'exercise', route: '/tools?tool=coming-back-to-now', category: 'emotions', isTool: true },
+  prepare_for_appointment: { itemKey: 'exercise', route: '/tools?tool=prepare-for-appointment', category: 'behaviourChange', isTool: true },
+  carrying_what_happened: { itemKey: 'exercise', route: '/tools?tool=carrying-what-happened', category: 'thinking', isTool: true },
   // Not therapeutic tool work.
   focus_path: { itemKey: 'focusPath', route: '/', category: 'home', isTool: false },
 };
