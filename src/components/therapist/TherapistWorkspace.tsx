@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { riseIn } from '@/lib/motion';
+import { rememberWorkspaceClient } from '@/lib/lastWorkspaceClient';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -283,6 +284,7 @@ export function TherapistWorkspace({
   };
 
   const selectedClient = activeClients.find(c => c.client_user_id === selectedClientId);
+  useEffect(() => { rememberWorkspaceClient(user?.id, selectedClient?.client_user_id); }, [user?.id, selectedClient?.client_user_id]);
 
   if (activeClients.length === 0) {
     return <WorkspaceEmptyState onNavigate={onNavigate} />;
@@ -295,7 +297,7 @@ export function TherapistWorkspace({
   const personName = selectedClient?.profile.nickname || t('workspace.thisPerson', 'this person');
   const tabs = [
     { id: 'prep', label: t('workspace.tabs.nextSession', 'Next session'), short: t('workspace.tabs.nextShort', 'Next'), icon: ClipboardList },
-    { id: 'shared', label: selectedClient?.profile.nickname ? t('workspace.tabs.sharedBy', { name: selectedClient.profile.nickname, defaultValue: 'Shared by {{name}}' }) : t('workspace.tabs.sharedShort', 'Shared'), short: t('workspace.tabs.sharedShort', 'Shared'), icon: Inbox },
+    { id: 'shared', label: t('workspace.tabs.sharedShort', 'Shared'), short: t('workspace.tabs.sharedShort', 'Shared'), icon: Inbox },
     { id: 'clinical', label: t('workspace.tabs.notesShort', 'Notes'), short: t('workspace.tabs.notesShort', 'Notes'), icon: Notebook },
     { id: 'plan', label: t('workspace.tabs.planShort', 'Plan'), short: t('workspace.tabs.planShort', 'Plan'), icon: Target },
     { id: 'payments', label: t('workspace.tabs.payments', 'Payments'), short: t('workspace.tabs.payShort', 'Pay'), icon: CreditCard },
