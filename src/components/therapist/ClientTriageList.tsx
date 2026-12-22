@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MessageCircle } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { differenceInDays } from 'date-fns';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import { Button } from '@/components/ui/button';
@@ -93,8 +93,12 @@ export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTria
           return (
             <div
               key={item.client.id}
-              className="flex items-center gap-3 px-4 py-3.5 hover:bg-muted/30 transition-colors cursor-pointer"
+              role="button"
+              tabIndex={0}
+              aria-label={t('clientTriageList.openAria', { name, defaultValue: 'Open {{name}}' })}
+              className="flex items-center gap-3 px-4 py-3.5 hover:bg-muted/30 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               onClick={() => onSelectClient(item.client)}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelectClient(item.client); } }}
             >
               {/* Avatar */}
               <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
@@ -102,36 +106,13 @@ export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTria
               </div>
 
               <div className="flex-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                  <p className="text-[15px] font-semibold truncate">{name}</p>
-                  <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${item.statusColor}`}>
-                    {item.statusTag}
-                  </span>
-                </div>
-                {item.client.lastCheckIn && <p className="text-[12.5px] text-muted-foreground mt-0.5">{t('clientTriageList.lastActiveLine', 'Last active {{time}}', { time: item.lastActivity })}</p>}
+                <p className="text-[15px] font-semibold truncate">{name}</p>
+                <p className={`mt-0.5 truncate text-[12.5px] ${item.severity === 'critical' ? 'font-semibold text-destructive' : 'text-muted-foreground'}`}>
+                  {item.statusTag}
+                  {item.client.lastCheckIn && <span className="font-normal text-muted-foreground"> · {t('clientTriageList.lastActiveLine', 'Last active {{time}}', { time: item.lastActivity })}</span>}
+                </p>
               </div>
-
-              <div className="flex items-center gap-1 shrink-0" onClick={e => e.stopPropagation()}>
-                {onChat && (
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-8 w-8 rounded-full"
-                    onClick={() => onChat(item.client)}
-                    aria-label={t('clientTriageList.chatAria', { name })}
-                  >
-                    <MessageCircle className="h-3.5 w-3.5" />
-                  </Button>
-                )}
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-8 rounded-full px-3.5 text-[13px] font-semibold"
-                  onClick={() => onSelectClient(item.client)}
-                >
-                  {t('clientTriageList.view')}
-                </Button>
-              </div>
+              <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
             </div>
           );
         })}
