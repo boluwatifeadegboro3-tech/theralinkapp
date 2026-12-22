@@ -5,8 +5,9 @@ import { CLINICAL_GUIDES as CLINICAL_1 } from './libraryGuidesClinical';
 import { CLINICAL_GUIDES_2 } from './libraryGuidesClinical2';
 import { CLINICAL_GUIDES_3 } from './libraryGuidesClinical3';
 import { CLINICAL_GUIDES_4, ANXIETY_REWRITES } from './libraryGuidesClinical4';
-const CLINICAL_GUIDES = [...CLINICAL_1, ...CLINICAL_GUIDES_2, ...CLINICAL_GUIDES_3, ...CLINICAL_GUIDES_4];
-const GUIDE_REWRITES = { ...BASE_REWRITES, ...ANXIETY_REWRITES };
+import { CLINICAL_GUIDES_5, FAMILY_REWRITES } from './libraryGuidesClinical5';
+const CLINICAL_GUIDES = [...CLINICAL_1, ...CLINICAL_GUIDES_2, ...CLINICAL_GUIDES_3, ...CLINICAL_GUIDES_4, ...CLINICAL_GUIDES_5];
+const GUIDE_REWRITES = { ...BASE_REWRITES, ...ANXIETY_REWRITES, ...FAMILY_REWRITES };
 /**
  * Library reading guides. Plain-English summaries of well-established
  * psychological ideas, each with the published sources they draw on and a
@@ -88,6 +89,7 @@ export const LIBRARY_SUBTOPICS: Partial<Record<LibraryGuideCategory, string[]>> 
   'trauma-informed': ['Understanding trauma', 'Childhood experiences', 'Complex and long-term trauma', 'Abuse and violence'],
   relationships: ['Breakups and endings', 'Conflict and communication', 'Closeness and distance', 'Trust and betrayal', 'Healthy and unhealthy relationships', 'Family'],
   'work-and-money': ['Work and study stress'],
+  parenting: ['Becoming a parent', 'Parenting stress', 'Separation and new families', 'Caring for others'],
   'body-image-and-eating': ['Body image', 'Food and feelings'],
   'pressure-and-overload': [
     'Overwhelm and too much to do',

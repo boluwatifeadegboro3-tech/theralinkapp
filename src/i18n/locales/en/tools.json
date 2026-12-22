@@ -189,6 +189,21 @@
             "title": "Grief and life alongside",
             "description": "Time to remember, and time to rebuild",
             "time": "6 min"
+          },
+          "contact-decision": {
+            "title": "Deciding about contact",
+            "description": "What contact with family feels right",
+            "time": "6 min"
+          },
+          "co-parenting-message": {
+            "title": "Co-parenting message",
+            "description": "A calm, clear message to your co-parent",
+            "time": "5 min"
+          },
+          "repair-with-child": {
+            "title": "Repair with my child",
+            "description": "Come back together after a hard moment",
+            "time": "4 min"
           }
         }
       },
@@ -281,6 +296,16 @@
             "title": "After losing a job",
             "description": "Feelings, money, routine and next steps",
             "time": "6 min"
+          },
+          "new-parent-check": {
+            "title": "New parent check-in",
+            "description": "How you are really doing since the baby",
+            "time": "4 min"
+          },
+          "carer-load": {
+            "title": "What I carry",
+            "description": "See what you do as a carer and share some",
+            "time": "5 min"
           }
         }
       },
