@@ -9,6 +9,8 @@
  * look for more support.
  */
 export interface GuideRewrite {
+  /** Optional subtopic to group the rewritten guide under. */
+  subtopic?: string;
   summary: string;
   sections: { heading: string; body: string }[];
   extraReferences?: string[];
