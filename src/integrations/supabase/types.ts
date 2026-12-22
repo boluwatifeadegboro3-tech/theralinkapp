@@ -4640,7 +4640,6 @@ export type Database = {
       }
       session_requests: {
         Row: {
-          is_free_consultation: boolean
           client_note: string | null
           created_at: string | null
           id: string
@@ -4654,7 +4653,6 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
-          is_free_consultation?: boolean
           client_note?: string | null
           created_at?: string | null
           id?: string
@@ -4667,7 +4665,6 @@ export type Database = {
           updated_at?: string | null
         }
         Update: {
-          is_free_consultation?: boolean
           client_note?: string | null
           created_at?: string | null
           id?: string
@@ -5889,7 +5886,6 @@ export type Database = {
       }
       therapist_client_video_sessions: {
         Row: {
-          is_free_consultation: boolean
           calendar_event_id: string | null
           created_at: string | null
           created_by: string
@@ -5906,7 +5902,6 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
-          is_free_consultation?: boolean
           calendar_event_id?: string | null
           created_at?: string | null
           created_by: string
@@ -5922,7 +5917,6 @@ export type Database = {
           therapist_client_id: string
         }
         Update: {
-          is_free_consultation?: boolean
           calendar_event_id?: string | null
           created_at?: string | null
           created_by?: string
@@ -8668,10 +8662,6 @@ export type Database = {
       founder_signup_journeys: {
         Args: Record<PropertyKey, never>
         Returns: Json
-      }
-      free_intro_available: {
-        Args: { p_therapist_client_id: string }
-        Returns: boolean
       }
       generate_video_room_name: {
         Args: Record<PropertyKey, never>
