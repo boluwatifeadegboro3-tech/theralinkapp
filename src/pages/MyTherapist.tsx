@@ -1,4 +1,5 @@
 import { CarePlanTab } from '@/components/client/CarePlanTab';
+import { readFunctionError } from '@/lib/functionError';
 import { InviteMyTherapistCard } from '@/components/invite/InviteMyTherapistCard';
 import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect, useRef } from 'react';
@@ -564,7 +565,8 @@ export default function MyTherapist() {
           },
         });
         if (payErr || pay?.error) {
-          const msg = String(pay?.error ?? '');
+          const body = await readFunctionError(payErr, pay);
+          const msg = String(body?.error ?? '');
           throw new Error(msg === 'time_taken' ? 'time_taken' : (msg || 'payment_start_failed'));
         }
         if (pay?.url) { window.location.assign(pay.url); return; }
@@ -620,7 +622,11 @@ export default function MyTherapist() {
         setRequestDialogOpen(false);
         if (connection) supabase.rpc('get_therapist_taken_times', { _therapist_client_id: connection.connectionId }).then(({ data }) => setTakenTimes(data ?? []));
       }
-      toast({ title: taken ? 'That time has just been booked' : t('myTherapist.genericError'), description: taken ? 'Pick another time, or message your therapist about their availability.' : t('myTherapist.couldNotSubmitRequest'), variant: 'destructive' });
+      // The server's own reason (for example a fee too small for card
+      // payments) is shown as written; unknown failures keep the general line.
+      const reason = String((err as { message?: string } | null)?.message ?? '');
+      const own = !taken && reason && reason !== 'payment_start_failed' && /\s/.test(reason) ? reason : null;
+      toast({ title: taken ? 'That time has just been booked' : t('myTherapist.genericError'), description: taken ? 'Pick another time, or message your therapist about their availability.' : (own ?? t('myTherapist.couldNotSubmitRequest')), variant: 'destructive' });
     } finally {
       setSubmittingRequest(false);
     }
