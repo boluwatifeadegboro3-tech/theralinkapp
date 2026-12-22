@@ -3706,24 +3706,24 @@
   },
   "shareEarlier": {
     "title": "What {{name}} can see",
-    "body": "Check-ins, writing and practices from the day you connected. Anything from before stays private unless you share it. You can share single entries from History, or everything at once here.",
-    "done": "Done. {{name}} can now see your earlier entries too.",
-    "cta": "Share my earlier entries",
-    "confirmTitle": "Share everything from before?",
-    "confirmBody": "{{name}} will be able to see all your earlier check-ins, writing and practices. You can still make a single entry private again from History, and disconnecting stops all sharing.",
+    "body": "Check-ins, writing and practices, unless you turn them off in Privacy. Entries from before December 2026 stay private unless you share them.",
+    "done": "Done. {{name}} can now see your older entries too.",
+    "cta": "Share my older entries",
+    "confirmTitle": "Share your older entries?",
+    "confirmBody": "{{name}} will be able to see your check-ins, writing and practices from before December 2026. You can still make a single entry private from History, and disconnecting stops all sharing.",
     "cancel": "Keep them private",
     "confirm": "Share them",
     "error": "That didn't work. Nothing was shared. Please try again.",
     "sharedTitle": "Shared with {{name}}",
-    "sharedBody": "Your check-ins, writing and practices from the day you connected ({{date}}).",
-    "sharedBodyNew": "Your check-ins, writing and practices from the day you connected.",
+    "sharedBody": "Your check-ins, writing and practices, unless you turn them off in Privacy.",
+    "sharedBodyNew": "Your check-ins, writing and practices, unless you turn them off in Privacy.",
     "privateTitle": "Stays private",
-    "privateBody": "Anything from before you connected, and any entry you make private.",
+    "privateBody": "Anything you turn off in Privacy or make private, and entries from before December 2026 you haven't shared.",
     "controlTitle": "You decide",
-    "controlBody": "Make any single entry private from History. Disconnecting stops all sharing.",
+    "controlBody": "Turn whole types off in Privacy, or make one entry private from History.",
     "openHistory": "Open History",
-    "nothingEarlier": "You have nothing from before {{date}} to share.",
-    "nothingEarlierNew": "You have nothing from before you connected to share."
+    "nothingEarlier": "You have no older entries to share.",
+    "nothingEarlierNew": "You have no older entries to share."
   },
   "momentsAll": {
     "back": "Home",
@@ -3735,11 +3735,11 @@
   },
   "connectSharing": {
     "title": "What your therapist will see",
-    "sees": "Your check-ins, writing and practices from today onwards. Anything you mark private stays private.",
-    "neverSees": "Nothing from before today unless you choose to share it, and never your conversations with Thera.",
+    "sees": "Your check-ins, writing and practices, including what you did before connecting.",
+    "neverSees": "Anything you turn off in Privacy or make private, your mood numbers, and your conversations with Thera.",
     "stop": "You can disconnect at any time, and sharing stops straight away.",
-    "alsoShareHistory": "Also share what I've written before today",
-    "alsoShareHistoryHint": "Helps your therapist understand you faster. Private entries and Thera chats stay private. You can change this later from My therapist."
+    "alsoShareHistory": "Also share my older entries",
+    "alsoShareHistoryHint": "Entries from before December 2026 stay private unless you share them. Thera chats always stay private."
   },
   "ratingSteps": {
     "valueAria": "{{label}}: {{value}} out of 10",

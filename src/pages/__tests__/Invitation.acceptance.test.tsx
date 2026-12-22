@@ -44,7 +44,7 @@ describe('therapist invitation acceptance', () => {
   it('opening a stored email invitation including auto=1 does not accept it', async () => {
     const { container } = render(<Invitation />, { initialEntries: ['/invite/test-invite?auto=1'] });
     const accept = await screen.findByRole('button', { name: /accept invitation/i });
-    expect(state.rpc.mock.calls.map(call => call[0])).toEqual(['verify_client_invitation']);
+    expect(state.rpc.mock.calls.map(call => call[0]).filter(name => name !== 'get_sharing_default_since')).toEqual(['verify_client_invitation']);
     expect(await axe(container)).toHaveNoViolations();
     fireEvent.click(accept);
     await waitFor(() => expect(state.rpc).toHaveBeenCalledWith('accept_client_invitation', { _token: 'test-invite' }));
@@ -53,7 +53,7 @@ describe('therapist invitation acceptance', () => {
     state.legacy = true;
     render(<Invitation />, { initialEntries: ['/invite/test-invite'] });
     const accept = await screen.findByRole('button', { name: /accept invitation/i });
-    expect(state.rpc.mock.calls.map(call => call[0])).toEqual(['verify_client_invitation', 'lookup_invite_token']);
+    expect(state.rpc.mock.calls.map(call => call[0]).filter(name => name !== 'get_sharing_default_since')).toEqual(['verify_client_invitation', 'lookup_invite_token']);
     fireEvent.click(accept);
     await waitFor(() => expect(state.rpc).toHaveBeenCalledWith('accept_invite_token', { p_token: 'test-invite' }));
   });
@@ -70,7 +70,7 @@ describe('therapist invitation acceptance', () => {
     const { container } = render(<Invitation />, { initialEntries: ['/invite/test-invite'] });
     await screen.findByRole('button', { name: /accept invitation/i });
     expect(screen.getByText('Looking forward to working together.')).toBeInTheDocument();
-    expect(screen.getByText(/the rest stays private/i)).toBeInTheDocument();
+    expect(screen.getByText(/you choose what's private/i)).toBeInTheDocument();
     expect(screen.getByText(/stop any time/i)).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });

@@ -14,8 +14,8 @@ describe('WhatYourTherapistSees', () => {
   it('says what is shared, offers sharing earlier entries off by default, with no a11y violations', async () => {
     const onChange = vi.fn();
     const { container } = render(<WhatYourTherapistSees shareHistory={false} onShareHistoryChange={onChange} />);
-    expect(screen.getByText(/from today onwards/)).toBeInTheDocument();
-    const box = await screen.findByRole('checkbox', { name: /Also share what I've written before today/ });
+    expect(screen.getByText(/including what you did before connecting/)).toBeInTheDocument();
+    const box = await screen.findByRole('checkbox', { name: /Also share my older entries/ });
     expect(box).toHaveAttribute('aria-checked', 'false');
     fireEvent.click(box);
     expect(onChange).toHaveBeenCalledWith(true);

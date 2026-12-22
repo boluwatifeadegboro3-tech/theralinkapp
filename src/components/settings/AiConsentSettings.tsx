@@ -14,7 +14,6 @@ const ROWS: Row[] = [
   { key: "ai_personalization_enabled", i18nKey: "personalization" },
   { key: "ai_memory_enabled", i18nKey: "memory" },
   { key: "ai_therapist_sharing_enabled", i18nKey: "therapistSharing" },
-  { key: "ai_toolkit_sharing_enabled", i18nKey: "toolkitSharing" },
 ];
 
 export function AiConsentSettings() {
@@ -34,13 +33,7 @@ export function AiConsentSettings() {
         {t("aiConsentSettings.intro")}
       </p>
       {ROWS.map((row) => {
-        // Toolkit/Moment sharing is meaningless without the broader
-        // therapist-sharing consent it rides inside of (same relationship
-        // check_ins' and captured_moments' per-entry flags already have to
-        // it, enforced server-side in generate-session-prep).
-        const disabled =
-          (masterOff && row.key !== "ai_features_enabled") ||
-          (row.key === "ai_toolkit_sharing_enabled" && !settings.ai_therapist_sharing_enabled);
+        const disabled = masterOff && row.key !== "ai_features_enabled";
         const title = t(`aiConsentSettings.rows.${row.i18nKey}.title`);
         const description = t(`aiConsentSettings.rows.${row.i18nKey}.description`);
         return (

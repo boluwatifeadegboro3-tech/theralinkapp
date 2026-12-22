@@ -19,10 +19,10 @@ vi.mock("@/hooks/useAiConsent", () => ({
 import { AiConsentSettings } from "../AiConsentSettings";
 
 describe("AiConsentSettings accessibility", () => {
-  it("has no axe violations with real settings loaded, including a disabled dependent switch", async () => {
+  it("has no axe violations with real settings loaded, after the practice-sharing switch moved to Privacy", async () => {
     const { container } = render(<AiConsentSettings />);
 
-    await waitFor(() => expect(screen.getAllByRole("switch").length).toBe(5));
+    await waitFor(() => expect(screen.getAllByRole("switch").length).toBe(4));
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();
