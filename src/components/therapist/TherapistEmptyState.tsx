@@ -1,5 +1,5 @@
-import { UserPlus } from 'lucide-react';
-import { Trans, useTranslation } from 'react-i18next';
+import { ChevronDown, Plus, UserPlus } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 
 interface TherapistEmptyStateProps {
@@ -20,51 +20,45 @@ export function TherapistEmptyState({
 }: TherapistEmptyStateProps) {
   const { t } = useTranslation('therapist');
   return (
-    <div className="px-5 md:px-8 py-10 max-w-2xl mx-auto md:mx-0">
-      <div
-        className="rounded-[24px] border border-card-border bg-card p-8 sm:p-10 text-center"
-        style={{
-          background:
-            'linear-gradient(135deg, hsl(var(--surface-warm)) 0%, hsl(var(--background)) 100%)',
-        }}
-      >
-        <div className="w-14 h-14 mx-auto rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-5">
-          <UserPlus className="h-6 w-6" />
+    <div className="px-5 md:px-8 py-10 max-w-xl mx-auto md:mx-0">
+      <div className="rounded-[24px] border border-card-border bg-card px-6 py-9 text-center">
+        <div className="w-14 h-14 mx-auto rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+          <UserPlus className="h-6 w-6" aria-hidden="true" />
         </div>
-
-        <h2 className="font-display font-light text-2xl sm:text-[28px] leading-tight text-foreground">
-          <Trans i18nKey="therapistEmptyState.heading" t={t}>
-            {'Add your first client to see '}<em className="font-display italic text-primary not-italic font-normal">Theralink</em>{' work.'}
-          </Trans>
+        <h2 className="font-display text-2xl sm:text-[28px] leading-tight text-foreground">
+          {t('therapistEmptyState.headingShort', 'Add your first client')}
         </h2>
-
-        <p className="mt-3 text-sm text-muted-foreground max-w-sm mx-auto">
-          {t('therapistEmptyState.subtitle')}
+        <p className="mt-2 text-sm text-muted-foreground">
+          {t('therapistEmptyState.subtitleShort', 'Your dashboard fills in from there.')}
         </p>
-
-        <Button
-          onClick={onAddFirstClient}
-          size="lg"
-          className="mt-6 rounded-full h-11 px-6"
-        >
-          {t('therapistEmptyState.addFirstClient')}
+        <Button onClick={onAddFirstClient} size="lg" className="mt-6 rounded-full h-12 px-7">
+          <Plus className="h-4 w-4" aria-hidden="true" />
+          {t('therapistEmptyState.addClient', 'Add a client')}
         </Button>
-
-        {onTryExample && (
-          <div className="mt-6 border-t border-card-border pt-6">
-            <p className="mx-auto max-w-sm text-sm leading-relaxed text-muted-foreground">Not ready to invite someone? Practise first with an imaginary client. No email is sent.</p>
-            <Button onClick={onTryExample} variant="outline" className="mt-4 h-11 rounded-full px-6">Add example client</Button>
-          </div>
-        )}
-
-        <button
-          type="button"
-          onClick={onBrowseAnyway}
-          className="block mx-auto mt-4 text-xs text-muted-foreground hover:text-foreground underline-offset-4 hover:underline"
-        >
-          {t('therapistEmptyState.browseAnyway')}
-        </button>
       </div>
+
+      {onTryExample && (
+        <details className="group mt-3 rounded-[20px] border border-card-border bg-card">
+          <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 [&::-webkit-details-marker]:hidden">
+            <span>
+              <span className="block text-[15px] font-semibold text-foreground">{t('therapistEmptyState.exampleTitle', 'Practise with an example client')}</span>
+              <span className="block text-[13px] text-muted-foreground">{t('therapistEmptyState.exampleHint', 'No email is sent')}</span>
+            </span>
+            <ChevronDown className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <div className="px-5 pb-5">
+            <Button onClick={onTryExample} variant="outline" className="h-11 w-full rounded-full">{t('therapistEmptyState.addExample', 'Add example client')}</Button>
+          </div>
+        </details>
+      )}
+
+      <button
+        type="button"
+        onClick={onBrowseAnyway}
+        className="mx-auto mt-5 block min-h-[44px] text-sm text-muted-foreground hover:text-foreground underline-offset-4 hover:underline"
+      >
+        {t('therapistEmptyState.browseConsole', 'Browse the console')}
+      </button>
     </div>
   );
 }

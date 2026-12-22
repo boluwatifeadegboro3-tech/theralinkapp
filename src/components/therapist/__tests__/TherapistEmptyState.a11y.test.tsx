@@ -8,7 +8,7 @@ describe("TherapistEmptyState accessibility", () => {
     const { container } = render(
       <TherapistEmptyState onAddFirstClient={vi.fn()} onBrowseAnyway={vi.fn()} />,
     );
-    expect(screen.getByRole("button", { name: /add your first client/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /add a client/i })).toBeInTheDocument();
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();

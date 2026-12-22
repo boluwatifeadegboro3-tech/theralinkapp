@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { channelId } from '@/lib/realtime';
 import { parseISO, startOfDay, endOfDay, differenceInMinutes } from 'date-fns';
 import { format } from '@/lib/dateFormat';
-import { Video, FileText, ChevronRight, MessageCircle, Check, ChevronsUpDown, Users, CalendarPlus, Plus } from 'lucide-react';
+import { Video, FileText, ChevronRight, MessageCircle, Check, ChevronsUpDown, Users, CalendarPlus, Plus, ChevronDown } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -223,12 +223,9 @@ export function HomeView({
             <h1 id="therapist-greeting" className="mt-1.5 font-display text-[32px] leading-[1.08] tracking-tight md:text-[40px]">
               {greeting}{greetingName ? <>, <span className="italic font-light">{greetingName.replace(/\.$/, '')}.</span></> : null}
             </h1>
-            <p className="mt-1 text-[14px] text-white/90">
-              {todaySessions.length > 0 ? t('homeView.sessionsTodayCount', { count: todaySessions.length }) : t('homeView.noSessionsToday', 'No sessions today')} · {t('homeView.activeClientCount', { count: activeClients.length })}
-            </p>
             <div className="mt-4 grid max-w-xl grid-cols-3 gap-2">
-              <button type="button" onClick={onOpenWorkspace} className={`${glass} bg-white text-forest hover:bg-white/90`}>
-                <Users className="h-[18px] w-[18px]" aria-hidden="true" />{t('homeView.quick.workspace', 'Workspace')}
+              <button type="button" onClick={() => onOpenView?.('clients')} className={`${glass} bg-white text-forest hover:bg-white/90`}>
+                <Users className="h-[18px] w-[18px]" aria-hidden="true" />{t('homeView.quick.clients', 'Clients')}
               </button>
               <button type="button" onClick={() => onOpenView?.('messages')} className={`${glass} border border-white/40 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25`}>
                 {unreadTotal > 0 && (
@@ -262,13 +259,16 @@ export function HomeView({
       <SetupChecklist activeClientCount={activeClients.filter((c) => !c.is_demo).length} onInviteClick={onInviteClick} />
 
       {onAddExampleClient && !hasDemoClients && (
-        <section className="flex flex-col gap-4 rounded-[22px] border border-card-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6" aria-label="Explore with an example client">
-          <div className="space-y-2">
-            <h2 className="text-base font-semibold text-foreground">See how your workspace works</h2>
-            <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">Invite an imaginary client to see the whole process: the invitation, the acceptance, your client list and the workspace. No email is sent and no client place is used.</p>
+        <details className="group rounded-[20px] border border-card-border bg-card">
+          <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 [&::-webkit-details-marker]:hidden">
+            <span className="text-[15px] font-semibold text-foreground">{t('homeView.exampleTitle', 'Practise with an example client')}</span>
+            <ChevronDown className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <div className="px-5 pb-5">
+            <p className="text-sm text-muted-foreground">{t('homeView.exampleHint', 'See invites, your list and a client page. No email is sent.')}</p>
+            <button type="button" onClick={onAddExampleClient} className="mt-3 min-h-11 w-full rounded-full border border-border px-5 text-sm font-semibold text-primary hover:bg-muted">{t('homeView.addExample', 'Add example client')}</button>
           </div>
-          <button type="button" onClick={onAddExampleClient} className="min-h-11 shrink-0 rounded-full border border-border px-5 text-sm font-semibold text-primary hover:bg-muted">Add example client</button>
-        </section>
+        </details>
       )}
 
       {hasDemoClients && onRemoveDemoClients && (
@@ -308,13 +308,13 @@ export function HomeView({
           <Skeleton className="rounded-[20px] h-36" />
         ) : todaySessions.length === 0 ? (
           <div className="rounded-[20px] border border-card-border bg-card px-5 py-6 text-center">
-            <p className="font-display text-[21px] text-foreground">{t('homeView.noSessionsToday', 'No sessions today')}</p>
-            <p className="mt-1 text-[13.5px] text-muted-foreground">
-              {nextUpcoming
-                ? t('homeView.nextSessionLine', 'Next: {{when}} with {{name}}', { when: format(parseISO(nextUpcoming.scheduled_for), 'EEEE d MMM · h:mm a'), name: nextUpcomingClient?.profile.nickname || defaultClientName })
-                : t('homeView.noSessionsBooked', 'No sessions booked yet.')}
-            </p>
-            <button type="button" onClick={startBooking} className="mx-auto mt-4 flex h-11 items-center justify-center rounded-full border border-card-border px-6 text-[14px] font-semibold text-foreground hover:bg-muted/40">
+            <p className="text-[15px] font-semibold text-foreground">{t('homeView.nothingToday', 'Nothing booked today')}</p>
+            {nextUpcoming && (
+              <p className="mt-1 text-[13.5px] text-muted-foreground">
+                {t('homeView.nextSessionLine', 'Next: {{when}} with {{name}}', { when: format(parseISO(nextUpcoming.scheduled_for), 'EEEE d MMM · h:mm a'), name: nextUpcomingClient?.profile.nickname || defaultClientName })}
+              </p>
+            )}
+            <button type="button" onClick={startBooking} className="mx-auto mt-2 flex min-h-11 items-center justify-center px-4 text-[14px] font-semibold text-forest hover:underline">
               {t('homeView.bookSession', 'Book a session')}
             </button>
           </div>

@@ -2,9 +2,8 @@ import { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Users, UserPlus, Upload, AlertTriangle, Search, X, TrendingUp, TrendingDown, Minus, UserX, ChevronDown } from 'lucide-react';
+import { Plus, AlertTriangle, Search, X, TrendingUp, TrendingDown, Minus, UserX, ChevronDown } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -14,7 +13,7 @@ import { RiskFlagClientCard } from './RiskFlagClientCard';
 import { PendingClientCard } from './PendingClientCard';
 import { PendingInvitationCard, type PendingInvitationRow } from './PendingInvitationCard';
 import { ClientDetailPanel } from './ClientDetailPanel';
-import { TherapistInviteLinkCard } from './TherapistInviteLinkCard';
+import { AddClientsCard } from './AddClientsCard';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import clientsPhoto from '@/assets/focus-stones.webp';
 import { ImportClientsDialog } from './ImportClientsDialog';
@@ -222,30 +221,13 @@ export function ClientsTab({
   } else if (activeClients.length === 0 && pendingClients.length === 0 && pendingInvitations.length === 0) {
     content = (
       <div className="space-y-4">
-        <TherapistInviteLinkCard />
-
-        {/* Pending invitations live in one quiet, foldable strip so the client
-            list stays a list of actual clients. */}
+        <PhotoHeader
+          image={clientsPhoto}
+          title={t('clientsTab.headerTitle')}
+          subtitle={t('clientsTab.noClientsYet', 'No clients yet')}
+        />
         {pendingStrip}
-        <Card>
-          <CardContent className="p-8 text-center">
-            <Users className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-lg font-semibold mb-2">{t('clientsTab.emptyTitle')}</h3>
-            <p className="text-muted-foreground mb-4">
-              {t('clientsTab.emptyBody')}
-            </p>
-            <div className="flex flex-wrap justify-center gap-2">
-            <Button variant="outline" onClick={() => setImportOpen(true)}>
-              <Upload className="h-4 w-4 mr-2" aria-hidden="true" />
-              Import clients
-            </Button>
-            <Button onClick={onInviteClick}>
-              <UserPlus className="h-4 w-4 mr-2" />
-              {t('clients.inviteClient')}
-            </Button>
-            </div>
-          </CardContent>
-        </Card>
+        <AddClientsCard onInviteByEmail={onInviteClick} onImport={() => setImportOpen(true)} />
       </div>
     );
   } else {
@@ -259,7 +241,7 @@ export function ClientsTab({
           : t('clientsTab.headerSummary', '{{count}} active', { count: activeClients.length })}
         corner={
           <button type="button" onClick={onInviteClick} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-forest px-4 text-sm font-semibold text-forest-foreground">
-            <UserPlus className="h-4 w-4" aria-hidden="true" /> {t('clientsTab.inviteShort', 'Invite')}
+            <Plus className="h-4 w-4" aria-hidden="true" /> {t('clientsTab.addShort', 'Add')}
           </button>
         }
       />
@@ -366,12 +348,7 @@ export function ClientsTab({
         </section>
       )}
 
-      <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1">
-        <button type="button" onClick={() => setImportOpen(true)} className="text-sm font-semibold text-primary hover:underline">
-          {t('clientsTab.importClients', 'Import clients')}
-        </button>
-      </div>
-      <TherapistInviteLinkCard />
+      <AddClientsCard onInviteByEmail={onInviteClick} onImport={() => setImportOpen(true)} />
 
     </div>
     );

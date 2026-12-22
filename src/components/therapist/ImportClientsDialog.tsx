@@ -144,10 +144,10 @@ export function ImportClientsDialog({ open, onOpenChange, onImported, clientsRem
 
   return (
     <Dialog open={open} onOpenChange={(o) => { if (saving) return; if (!o) reset(); onOpenChange(o); }}>
-      <DialogContent className="max-w-2xl max-h-[90dvh] overflow-y-auto">
+      <DialogContent className={`${grid ? 'max-w-2xl' : 'max-w-md'} max-h-[90dvh] overflow-y-auto`}>
         <DialogHeader>
-          <DialogTitle>Import your client list</DialogTitle>
-          <DialogDescription>Upload a spreadsheet from your current system, or paste the rows. Clients are added privately to your list. No one is emailed unless you choose to invite them.</DialogDescription>
+          <DialogTitle className="font-display text-2xl font-normal">Import a list</DialogTitle>
+          <DialogDescription>Nobody is emailed unless you invite them.</DialogDescription>
         </DialogHeader>
 
         {summary ? (
@@ -187,26 +187,20 @@ export function ImportClientsDialog({ open, onOpenChange, onImported, clientsRem
               </div>
             ) : (
               <>
-                <label className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border p-8 text-center cursor-pointer hover:bg-muted/50">
-                  <Upload className="h-6 w-6 text-muted-foreground" aria-hidden />
-                  <span className="text-sm font-medium">Choose a spreadsheet file</span>
-                  <span className="text-xs text-muted-foreground">CSV, Excel (.xlsx) or tab-separated. Needs a header row and a name column.</span>
+                <label className="flex cursor-pointer flex-col items-center gap-1.5 rounded-[20px] border-[1.5px] border-dashed border-border bg-card p-7 text-center hover:bg-muted/40">
+                  <Upload className="h-5 w-5 text-primary" aria-hidden />
+                  <span className="mt-1 text-[15px] font-semibold">Choose a spreadsheet</span>
+                  <span className="text-[13px] text-muted-foreground">CSV or Excel</span>
                   <input type="file" accept=".csv,.tsv,.txt,.xlsx,text/csv,text/plain,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" className="sr-only" aria-label="Choose a spreadsheet file" onChange={(e) => onFile(e.target.files?.[0])} />
                 </label>
-                <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                  <button type="button" className="text-primary underline underline-offset-4" onClick={() => setPasting(true)}>Paste from a spreadsheet instead</button>
-                  <a href="/templates/theralink-client-list.xlsx" download className="text-primary underline underline-offset-4">Download the Excel template</a>
-                  <button type="button" className="text-primary underline underline-offset-4" onClick={downloadTemplate}>or a CSV template</button>
+                <div className="flex items-center justify-between gap-3 px-1 text-[13.5px] font-semibold">
+                  <button type="button" className="min-h-11 text-primary hover:underline" onClick={() => setPasting(true)}>Paste rows instead</button>
+                  <span className="flex items-center gap-1.5">
+                    <a href="/templates/theralink-client-list.xlsx" download className="min-h-11 inline-flex items-center text-primary hover:underline">Get a template</a>
+                    <span className="text-muted-foreground" aria-hidden="true">·</span>
+                    <button type="button" className="min-h-11 text-primary hover:underline" onClick={downloadTemplate} aria-label="Get a CSV template">CSV</button>
+                  </span>
                 </div>
-                <details className="rounded-xl border border-border p-3 text-sm">
-                  <summary className="cursor-pointer font-medium text-foreground">Moving from another system?</summary>
-                  <ol className="mt-3 list-decimal space-y-2 pl-5 text-muted-foreground">
-                    <li><span className="text-foreground">Export your client list</span> from your current system as a spreadsheet (usually under Clients, Reports or Export) and upload it here. Only a name column is needed.</li>
-                    <li><span className="text-foreground">Your clients arrive privately.</span> No one is emailed until you choose to invite them, so you can check the list first.</li>
-                    <li><span className="text-foreground">Keep your calendar.</span> In Settings, copy your private calendar link into Google, Apple or Outlook so Theralink sessions sit beside your existing appointments.</li>
-                    <li><span className="text-foreground">Move over at your own pace.</span> Invite a few clients first and keep your old system running until you are comfortable.</li>
-                  </ol>
-                </details>
               </>
             )}
           </div>
@@ -270,6 +264,9 @@ export function ImportClientsDialog({ open, onOpenChange, onImported, clientsRem
         )}
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
 
+        {!grid && !summary ? (
+          <Button disabled className="h-12 w-full rounded-full">Import</Button>
+        ) : (
         <DialogFooter className="gap-2">
           {summary ? (
             <Button disabled={saving} onClick={() => { reset(); onOpenChange(false); }}>Done</Button>
@@ -282,6 +279,7 @@ export function ImportClientsDialog({ open, onOpenChange, onImported, clientsRem
             </>
           )}
         </DialogFooter>
+        )}
       </DialogContent>
     </Dialog>
   );

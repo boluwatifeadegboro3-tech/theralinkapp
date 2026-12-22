@@ -25,11 +25,10 @@ describe('SetupChecklist', () => {
   it('shows the three setup steps for a new practice with no axe violations', async () => {
     const { container } = render(<SetupChecklist activeClientCount={0} onInviteClick={() => {}} />);
     expect(await screen.findByRole('heading', { name: 'Set up your practice' })).toBeInTheDocument();
-    expect(screen.getByText('0 of 3 done. About five minutes in all.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Set hours/ })).toHaveAttribute('href', '/therapist?view=profile&section=availability');
-    expect(screen.getByRole('link', { name: /^Connect/ })).toHaveAttribute('href', '/therapist?view=admin&billingTab=getting-paid');
-    for (const label of ['Set your availability', 'Connect Stripe', 'Invite your first client or import your list']) expect(screen.getByText(label)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Import list' })).toHaveAttribute('href', '/therapist?view=clients&import=1');
+    expect(screen.getByText('0 of 3')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Set your hours/ })).toHaveAttribute('href', '/therapist?view=profile&section=availability');
+    expect(screen.getByRole('link', { name: /Connect Stripe/ })).toHaveAttribute('href', '/therapist?view=admin&billingTab=getting-paid');
+    for (const label of ['Set your hours', 'Connect Stripe', 'Add your first client']) expect(screen.getByText(label)).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
 
@@ -37,8 +36,8 @@ describe('SetupChecklist', () => {
     counts.therapist_availability_slots = 3;
     const onInvite = vi.fn();
     render(<SetupChecklist activeClientCount={0} onInviteClick={onInvite} />);
-    expect(await screen.findByText('1 of 3 done. About five minutes in all.')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /^Invite/ }));
+    expect(await screen.findByText('1 of 3')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Add your first client/ }));
     expect(onInvite).toHaveBeenCalled();
   });
 
@@ -60,7 +59,7 @@ describe('SetupChecklist', () => {
   it('leaves out card payments where Stripe is not available', async () => {
     counts.stripe = { eligible: false, connected: false, charges_enabled: false, details_submitted: false };
     render(<SetupChecklist activeClientCount={0} onInviteClick={() => {}} />);
-    expect(await screen.findByText('0 of 2 done. About five minutes in all.')).toBeInTheDocument();
+    expect(await screen.findByText('0 of 2')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Connect Stripe/ })).not.toBeInTheDocument();
   });
 });

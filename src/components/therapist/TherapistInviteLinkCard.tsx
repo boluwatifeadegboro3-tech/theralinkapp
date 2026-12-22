@@ -1,7 +1,7 @@
 import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Copy, Check, RefreshCw, Share2, Link2, ChevronDown } from 'lucide-react';
+import { Copy, Check, Share2, Link2, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -87,71 +87,38 @@ export function TherapistInviteLinkCard({ variant = 'card', className = '' }: Pr
     toast({ title: t('therapistInviteLinkCard.newLinkTitle'), description: t('therapistInviteLinkCard.newLinkDesc') });
   };
 
+  const field = 'h-12 rounded-full border-border bg-card px-4';
+  const copyBtn = 'h-12 shrink-0 rounded-full px-4';
   const body = (
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">
-        {t('therapistInviteLinkCard.body')}
+        {t('therapistInviteLinkCard.bodyShort', 'Anyone who opens it connects with you.')}
       </p>
-
-      <div className="space-y-2">
-        <label htmlFor="invite-link-value" className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          {t('therapistInviteLinkCard.shareableLink')}
-        </label>
+      <div className="flex gap-2">
+        <label htmlFor="invite-link-value" className="sr-only">{t('therapistInviteLinkCard.shareableLink')}</label>
+        <Input id="invite-link-value" readOnly value={loading ? t('therapistInviteLinkCard.loading') : link} className={`${field} text-sm`} onFocus={(e) => e.currentTarget.select()} />
+        <Button type="button" variant="outline" className={copyBtn} onClick={() => link && copy(link, 'link')} disabled={!link} aria-label={t('therapistInviteLinkCard.copyLinkAria')}>
+          {copied === 'link' ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+          <span>{t('therapistInviteLinkCard.copy', 'Copy')}</span>
+        </Button>
+      </div>
+      <div>
+        <label htmlFor="invite-short-code" className="mb-1.5 block text-[13.5px] font-semibold text-foreground">{t('therapistInviteLinkCard.orCode', 'Or give them a code')}</label>
         <div className="flex gap-2">
-          <Input
-            id="invite-link-value"
-            readOnly
-            value={loading ? t('therapistInviteLinkCard.loading') : link}
-            className="font-mono text-xs"
-            onFocus={(e) => e.currentTarget.select()}
-          />
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            onClick={() => link && copy(link, 'link')}
-            disabled={!link}
-            aria-label={t('therapistInviteLinkCard.copyLinkAria')}
-          >
-            {copied === 'link' ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+          <Input id="invite-short-code" readOnly value={loading ? t('therapistInviteLinkCard.shortCodeLoading') : shortCode} className={`${field} font-semibold tracking-[0.2em]`} onFocus={(e) => e.currentTarget.select()} />
+          <Button type="button" variant="outline" className={copyBtn} onClick={() => shortCode && copy(shortCode, 'code')} disabled={!shortCode} aria-label={t('therapistInviteLinkCard.copyCodeAria')}>
+            {copied === 'code' ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+            <span>{t('therapistInviteLinkCard.copy', 'Copy')}</span>
           </Button>
         </div>
       </div>
-
-      <div className="space-y-2">
-        <label htmlFor="invite-short-code" className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          {t('therapistInviteLinkCard.shortCode')}
-        </label>
-        <div className="flex gap-2">
-          <Input
-            id="invite-short-code"
-            readOnly
-            value={loading ? t('therapistInviteLinkCard.shortCodeLoading') : shortCode}
-            className="font-mono text-base tracking-widest"
-            onFocus={(e) => e.currentTarget.select()}
-          />
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            onClick={() => shortCode && copy(shortCode, 'code')}
-            disabled={!shortCode}
-            aria-label={t('therapistInviteLinkCard.copyCodeAria')}
-          >
-            {copied === 'code' ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-          </Button>
-        </div>
-      </div>
-
-      <div className="flex flex-wrap gap-2 pt-1">
-        <Button type="button" onClick={share} disabled={!link} size="sm">
-          <Share2 className="h-4 w-4 mr-2" /> {t('therapistInviteLinkCard.share')}
-        </Button>
-        <Button type="button" variant="outline" onClick={rotate} disabled={rotating || loading} size="sm">
-          {rotating ? <BrandLoader className="h-4 w-4 mr-2 animate-spin" /> : <RefreshCw className="h-4 w-4 mr-2" />}
-          {t('therapistInviteLinkCard.generateNewLink')}
-        </Button>
-      </div>
+      <Button type="button" onClick={share} disabled={!link} className="h-12 w-full rounded-full">
+        <Share2 className="h-4 w-4" aria-hidden="true" /> {t('therapistInviteLinkCard.shareLink', 'Share link')}
+      </Button>
+      <button type="button" onClick={rotate} disabled={rotating || loading} className="mx-auto flex min-h-11 items-center gap-2 text-[13.5px] text-muted-foreground underline underline-offset-4 hover:text-foreground disabled:opacity-50">
+        {rotating && <BrandLoader className="h-4 w-4" />}
+        {t('therapistInviteLinkCard.makeNewLink', 'Make a new link')}
+      </button>
     </div>
   );
 
