@@ -1266,6 +1266,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           share_check_ins?: boolean
           share_moments?: boolean
@@ -9265,17 +9266,21 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: boolean
       }
-      set_own_discoverability: {
-        Args: { _discoverable: boolean }
-        Returns: boolean
-      }
       set_client_privacy: {
         Args: { p_kind: string; p_share: boolean }
         Returns: Json
       }
+      set_own_discoverability: {
+        Args: { _discoverable: boolean }
+        Returns: boolean
+      }
       share_my_earlier_entries: {
         Args: Record<PropertyKey, never>
         Returns: Json
+      }
+      sharing_default_since: {
+        Args: Record<PropertyKey, never>
+        Returns: string
       }
       submit_client_request_with_intake: {
         Args: {
