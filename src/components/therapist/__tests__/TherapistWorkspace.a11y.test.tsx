@@ -23,6 +23,7 @@ vi.mock("../PerClientMessagingToggle", () => ({ PerClientMessagingToggle: () => 
 vi.mock("../SessionChargesCard", () => ({ SessionChargesCard: () => <div data-testid="session-charges" /> }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
+    rpc: (fn: string) => Promise.resolve({ data: fn === "count_new_shared_entries_for_therapist" ? 3 : null, error: null }),
     from: () => ({
       select: () => ({ eq: () => ({ eq: () => ({ single: () => Promise.resolve({ data: { settings: { goals: [], milestones: [] } }, error: null }) }) }) }),
       update: () => ({ eq: () => ({ eq: () => Promise.resolve({ data: null, error: null }) }) }),
@@ -88,8 +89,9 @@ describe("TherapistWorkspace accessibility", () => {
         onGenerateSessionPrep={vi.fn()}
       />,
     );
-    const tabs = await screen.findAllByRole("tab");
-    expect(tabs.map((t) => t.textContent)).toEqual(["Next session", "Shared by Jordan", "Notes", "Plan", "Payments"]);
+    expect(await screen.findByText("3 new")).toBeInTheDocument();
+    const tabs = screen.getAllByRole("tab");
+    expect(tabs.map((t) => t.textContent)).toEqual(["Next session", "Shared by Jordan3 new", "Notes", "Plan", "Payments"]);
     expect(screen.getByText(/No session booked/)).toBeInTheDocument();
     expect(screen.getByText("You shared")).toBeInTheDocument();
     expect(screen.queryByText(/client since/i)).toBeNull();

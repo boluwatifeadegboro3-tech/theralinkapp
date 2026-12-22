@@ -66,14 +66,14 @@ export function SharedEntrySheet({
         </SheetHeader>
 
         <div className="space-y-6 px-5 py-5">
-          {row && <DetailBody key={`${row.kind}-${row.id}`} clientId={clientId} clientName={clientName} row={row} />}
+          {row && <SharedEntryDetailBody key={`${row.kind}-${row.id}`} clientId={clientId} clientName={clientName} row={row} />}
         </div>
       </SheetContent>
     </Sheet>
   );
 }
 
-function DetailBody({ clientId, clientName, row }: { clientId: string; clientName: string; row: SharedEntryRow }) {
+export function SharedEntryDetailBody({ clientId, clientName, row }: { clientId: string; clientName: string; row: SharedEntryRow }) {
   const { t } = useTranslation('therapist');
   const [detail, setDetail] = useState<SharedEntryDetail | null>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'missing' | 'error'>('loading');

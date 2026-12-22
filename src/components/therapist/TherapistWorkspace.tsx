@@ -117,6 +117,16 @@ export function TherapistWorkspace({
   const [flagConcernDraft, setFlagConcernDraft] = useState('');
   const [exportingSummary, setExportingSummary] = useState(false);
   const saveDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // How many entries this person shared since you last opened their Shared tab.
+  const [newShared, setNewShared] = useState(0);
+  useEffect(() => {
+    if (!selectedClientId) return;
+    let active = true;
+    supabase.rpc('count_new_shared_entries_for_therapist' as never, { p_client_id: selectedClientId } as never).then(({ data, error }) => {
+      if (active) setNewShared(error ? 0 : Number(data) || 0);
+    });
+    return () => { active = false; };
+  }, [selectedClientId]);
 
   // 60s ticker so the join-link window (computed from "now") stays live.
   const [now, setNow] = useState<Date>(() => new Date());
@@ -387,6 +397,11 @@ export function TherapistWorkspace({
           >
             <tab.icon className="hidden h-4 w-4 shrink-0 lg:block" aria-hidden="true" />
             {tab.label}
+            {tab.id === 'shared' && newShared > 0 && activeTab !== 'shared' && (
+              <span className="rounded-full bg-sage-pale px-1.5 py-0.5 text-[11px] font-semibold text-forest">
+                {t('workspace.newCount', { count: newShared, defaultValue: '{{count}} new' })}
+              </span>
+            )}
           </button>
         ))}
       </div>
@@ -438,6 +453,7 @@ export function TherapistWorkspace({
           key={`shared-${selectedClientId}`}
           clientId={selectedClientId}
           clientName={selectedClient?.profile.nickname || undefined}
+          onSeen={() => setNewShared(0)}
         />
       )}
 
