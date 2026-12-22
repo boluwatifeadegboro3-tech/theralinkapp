@@ -24,12 +24,12 @@ const PRACTICE_GROUPS: { id: string; label: string; categories: Skill['category'
 
 /** Calm photos (the same set the Moments use), picked per group so tiles vary. */
 const GROUP_IMAGES: Record<string, string[]> = {
-  breathing: ['/moments/racing-heart', '/moments/panicky', '/moments/spiralling'],
-  grounding: ['/moments/ground', '/moments/sensory-overload'],
-  cognitive: ['/moments/overthinking', '/moments/self-doubt', '/moments/dreading'],
-  emotional: ['/moments/low', '/moments/tearful', '/moments/lonely'],
-  behavioral: ['/moments/restless', '/moments/feeling-stuck'],
-  social: ['/moments/saying-no', '/moments/asking-for-help'],
+  breathing: ['/moments/racing-heart', '/moments/anxious', '/moments/spiralling'],
+  grounding: ['/moments/ground', '/moments/sensory-overload', '/moments/faraway'],
+  cognitive: ['/moments/overthinking-exhaustion', '/moments/self-doubt', '/moments/worst-best-likely'],
+  emotional: ['/moments/low', '/moments/rest-guilt', '/moments/homesick', '/moments/too-hard-on-yourself'],
+  behavioral: ['/moments/starting-again', '/moments/feeling-stuck', '/moments/cant-sleep'],
+  social: ['/moments/saying-no', '/moments/asking-for-help', '/moments/after-argument'],
 };
 const imageFor = (category: string, index: number) => {
   const list = GROUP_IMAGES[category] ?? GROUP_IMAGES.breathing;

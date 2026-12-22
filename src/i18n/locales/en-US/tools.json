@@ -52,6 +52,16 @@
             "title": "Park the worry",
             "description": "Write it down and choose a time to come back to it",
             "time": "3 min"
+          },
+          "test-a-worry": {
+            "title": "Test a worry",
+            "description": "Turn a worry into a small test and see what happens",
+            "time": "6 min"
+          },
+          "comparison-check": {
+            "title": "Comparison check",
+            "description": "When someone else seems ahead of you",
+            "time": "4 min"
           }
         }
       },
@@ -104,6 +114,16 @@
             "title": "Butterfly tap",
             "description": "Slow alternating taps to settle an anxious body",
             "time": "2 min"
+          },
+          "kind-to-yourself": {
+            "title": "Be kind to yourself",
+            "description": "Speak to yourself like a friend",
+            "time": "4 min"
+          },
+          "under-the-anger": {
+            "title": "What is under the anger",
+            "description": "Find the quieter feeling and what you need",
+            "time": "5 min"
           }
         }
       },
@@ -156,6 +176,21 @@
             "title": "Reach out",
             "description": "Draft a short, low-pressure message to someone",
             "time": "4 min"
+          },
+          "solve-one-problem": {
+            "title": "Solve one problem",
+            "description": "Options, then one first step for today",
+            "time": "8 min"
+          },
+          "three-good-things": {
+            "title": "Three good things",
+            "description": "End the day noticing what went well",
+            "time": "3 min"
+          },
+          "letter-someone-you-miss": {
+            "title": "Letter to someone you miss",
+            "description": "Say what was left unsaid. Never sent.",
+            "time": "10 min"
           }
         }
       },
@@ -269,6 +304,11 @@
             "title": "Social confidence",
             "description": "Small social challenges to build confidence",
             "time": "5 min"
+          },
+          "ask-for-what-you-need": {
+            "title": "Ask for what you need",
+            "description": "Build a clear, kind request or a no",
+            "time": "6 min"
           }
         }
       },

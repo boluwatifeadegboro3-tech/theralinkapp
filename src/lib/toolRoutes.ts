@@ -107,6 +107,14 @@ const MAP: Record<string, ToolRouteEntry> = {
   park_the_worry: { itemKey: 'exercise', route: '/tools?tool=park-the-worry', category: 'thinking', isTool: true },
   one_small_win: { itemKey: 'exercise', route: '/tools?tool=one-small-win', category: 'behaviourChange', isTool: true },
   reach_out_draft: { itemKey: 'exercise', route: '/tools?tool=reach-out', category: 'relationships', isTool: true },
+  test_a_worry: { itemKey: 'exercise', route: '/tools?tool=test-a-worry', category: 'thinking', isTool: true },
+  comparison_check: { itemKey: 'exercise', route: '/tools?tool=comparison-check', category: 'thinking', isTool: true },
+  kind_to_yourself: { itemKey: 'exercise', route: '/tools?tool=kind-to-yourself', category: 'emotions', isTool: true },
+  under_the_anger: { itemKey: 'exercise', route: '/tools?tool=under-the-anger', category: 'emotions', isTool: true },
+  solve_one_problem: { itemKey: 'exercise', route: '/tools?tool=solve-one-problem', category: 'behaviourChange', isTool: true },
+  three_good_things: { itemKey: 'exercise', route: '/tools?tool=three-good-things', category: 'behaviourChange', isTool: true },
+  letter_someone_you_miss: { itemKey: 'exercise', route: '/tools?tool=letter-someone-you-miss', category: 'emotions', isTool: true },
+  ask_for_what_you_need: { itemKey: 'exercise', route: '/tools?tool=ask-for-what-you-need', category: 'relationships', isTool: true },
   // Not therapeutic tool work.
   focus_path: { itemKey: 'focusPath', route: '/', category: 'home', isTool: false },
 };
