@@ -125,6 +125,10 @@ const MAP: Record<string, ToolRouteEntry> = {
   coming_back_to_now: { itemKey: 'exercise', route: '/tools?tool=coming-back-to-now', category: 'emotions', isTool: true },
   prepare_for_appointment: { itemKey: 'exercise', route: '/tools?tool=prepare-for-appointment', category: 'behaviourChange', isTool: true },
   carrying_what_happened: { itemKey: 'exercise', route: '/tools?tool=carrying-what-happened', category: 'thinking', isTool: true },
+  fertility_care_plan: { itemKey: 'exercise', route: '/tools?tool=fertility-care-plan', category: 'emotions', isTool: true },
+  before_goodbye: { itemKey: 'exercise', route: '/tools?tool=before-goodbye', category: 'emotions', isTool: true },
+  grief_and_life: { itemKey: 'exercise', route: '/tools?tool=grief-and-life', category: 'emotions', isTool: true },
+  after_job_loss: { itemKey: 'exercise', route: '/tools?tool=after-job-loss', category: 'behaviourChange', isTool: true },
   // Not therapeutic tool work.
   focus_path: { itemKey: 'focusPath', route: '/', category: 'home', isTool: false },
 };
