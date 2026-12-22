@@ -701,6 +701,13 @@
       "when": 1797930176692,
       "tag": "0099_ten_new_daily_practices",
       "breakpoints": true
+    },
+    {
+      "idx": 100,
+      "version": "7",
+      "when": 1797930236692,
+      "tag": "0100_directory_approval_gate_and_single_request_notice",
+      "breakpoints": true
     }
   ]
 }
