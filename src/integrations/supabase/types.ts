@@ -6610,6 +6610,25 @@ export type Database = {
         }
         Relationships: []
       }
+      therapist_shared_seen: {
+        Row: {
+          client_id: string
+          seen_at: string
+          therapist_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          client_id: string
+          seen_at?: string
+          therapist_id: string
+        }
+        Update: {
+          client_id?: string
+          seen_at?: string
+          therapist_id?: string
+        }
+        Relationships: []
+      }
       therapist_subscriptions: {
         Row: {
           client_limit: number
@@ -8555,6 +8574,10 @@ export type Database = {
         Args: { p_external_client_id: string; p_user_id: string }
         Returns: undefined
       }
+      count_new_shared_entries_for_therapist: {
+        Args: { p_client_id: string }
+        Returns: number
+      }
       create_signed_therapist_invite: {
         Args: {
           p_email: string
@@ -9089,6 +9112,10 @@ export type Database = {
           id: string
           nickname: string
         }[]
+      }
+      mark_client_shared_seen: {
+        Args: { p_client_id: string }
+        Returns: string
       }
       moderator_add_strike: { Args: { p_user_id: string }; Returns: number }
       moderator_can_view_profile: {
