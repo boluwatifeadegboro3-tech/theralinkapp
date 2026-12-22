@@ -21,7 +21,7 @@ import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNe
 import { SleepWindDown } from './sleep';
 import { RejectionReframe } from './rejection';
 import { ButterflyTap, ParkTheWorry, OneSmallWin, ReachOutDraft } from './new-exercises/quickReliefExtra';
-import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, ContactDecision, CoParentingMessage, NewParentCheck, RepairWithChild, CarerLoad } from './new-exercises/clinicalExercises';
+import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, ContactDecision, CoParentingMessage, NewParentCheck, RepairWithChild, CarerLoad, SensoryProfile, RejectionCheck, AdjustmentsPlan, LookingBack } from './new-exercises/clinicalExercises';
 import { KindToYourself, TestAWorry, SolveOneProblem, UnderTheAnger, LetterToSomeoneYouMiss, ComparisonCheck, AskForWhatYouNeed, ThreeGoodThings } from './new-exercises/moreExercises';
 
 export interface ToolDef {
@@ -70,6 +70,8 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'health-worry-check', component: <HealthWorryCheck /> },
       { id: 'after-social-event', component: <AfterSocialEvent /> },
       { id: 'performance-prep', component: <PerformancePrep /> },
+      { id: 'rejection-check', component: <RejectionCheck /> },
+      { id: 'looking-back', component: <LookingBack /> },
     ],
   },
   {
@@ -121,6 +123,8 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'after-job-loss', component: <AfterJobLoss /> },
       { id: 'new-parent-check', component: <NewParentCheck /> },
       { id: 'carer-load', component: <CarerLoad /> },
+      { id: 'sensory-profile', component: <SensoryProfile /> },
+      { id: 'adjustments-plan', component: <AdjustmentsPlan /> },
     ],
   },
   {
@@ -270,12 +274,12 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
       'thought-loop-break', 'self-doubt-steady', 'shame-ease', 'guilt-check', 'park-the-worry',
       'pressure-fear-of-failure', 'pressure-saying-no', 'pressure-rest-guilt', 'pressure-feeling-stuck', 'pressure-starting-again', 'pressure-not-enough',
       'pressure-disappointing-people', 'pressure-all-or-nothing', 'pressure-too-hard-on-yourself', 'pressure-overthinking-exhaustion', 'pressure-control-everything', 'pressure-asking-for-help', 'pressure-life-figured-out',
-      'test-a-worry', 'kind-to-yourself', 'comparison-check', 'ride-out-a-compulsion', 'carrying-what-happened', 'panic-record', 'health-worry-check',
+      'test-a-worry', 'kind-to-yourself', 'comparison-check', 'ride-out-a-compulsion', 'carrying-what-happened', 'panic-record', 'health-worry-check', 'rejection-check',
     ],
   },
   {
     id: 'running-empty',
-    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win', 'solve-one-problem', 'three-good-things', 'adhd-day-setup', 'energy-and-masking', 'prepare-for-appointment', 'after-job-loss', 'new-parent-check', 'carer-load'],
+    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win', 'solve-one-problem', 'three-good-things', 'adhd-day-setup', 'energy-and-masking', 'prepare-for-appointment', 'after-job-loss', 'new-parent-check', 'carer-load', 'sensory-profile', 'adjustments-plan', 'looking-back'],
   },
   {
     id: 'new-habit',

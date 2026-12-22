@@ -623,3 +623,109 @@ export function CarerLoad() {
     />
   );
 }
+
+/** Sensory differences: map what drains and restores you. */
+export function SensoryProfile() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'sensory_profile',
+        title: 'My sensory profile',
+        summary: 'Notice which senses feel too much or not enough, and what helps, so you can shape your day around how your body works.',
+        howTo: [
+          'Choose what feels too much.',
+          'Choose what you seek more of.',
+          'Notice your early signs of overload.',
+          'Pick what helps, and one change to try.',
+        ],
+        fields: [
+          { id: 'too_much', label: 'What feels too much', options: ['Noise', 'Bright or flickering light', 'Clothing textures', 'Smells', 'Crowds and busy places', 'Being touched', 'Certain food textures'] },
+          { id: 'seek', label: 'What I seek more of', options: ['Movement', 'Deep pressure', 'Fidgeting', 'Strong flavours', 'Music or sound', 'Chewing'] },
+          { id: 'signs', label: 'My early signs of overload', options: ['Irritable', 'Cannot think', 'Want to escape', 'Go quiet', 'Headache', 'Tearful'] },
+          { id: 'helps', label: 'What helps', options: ['Headphones or earplugs', 'Sunglasses', 'Soft clothes', 'A quiet room', 'Weighted blanket', 'A walk outside'] },
+          { id: 'change', label: 'One change I will try this week', hint: 'For example: wear headphones on the train, shop at quieter times.' },
+        ],
+        saveLabel: 'Save my profile',
+      }}
+    />
+  );
+}
+
+/** Rejection sensitivity: check the facts before acting on the wave. */
+export function RejectionCheck() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'rejection_check',
+        title: 'Did they really reject me?',
+        summary: 'When criticism or rejection hits hard, slow down, check the facts, and decide what to do once the wave has eased.',
+        howTo: [
+          'Write what actually happened, just the facts.',
+          'Name what you felt and what you assumed.',
+          'Think of other explanations.',
+          'Decide what to do, after waiting a while.',
+        ],
+        fields: [
+          { id: 'facts', label: 'What actually happened?', hint: 'Just what was said or done. For example: she replied "ok" to my message.' },
+          { id: 'felt', label: 'What I felt', options: ['Shame', 'Hurt', 'Anger', 'Panic', 'Wanting to disappear', 'Wanting to quit'] },
+          { id: 'assumed', label: 'What I assumed it meant', hint: 'For example: she is annoyed with me.' },
+          { id: 'other', label: 'Other explanations', options: ['They were busy', 'They were tired or stressed', 'It was about the task, not me', 'They did not mean it that way', 'I cannot know yet'] },
+          { id: 'do', label: 'What I will do, once the wave has eased', options: ['Wait until tomorrow', 'Ask them gently', 'Let it go', 'Talk to someone I trust', 'Do something soothing first'] },
+        ],
+        saveLabel: 'Save',
+      }}
+    />
+  );
+}
+
+/** Neurodivergence at work or study: identify and ask for adjustments. */
+export function AdjustmentsPlan() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'adjustments_plan',
+        title: 'Adjustments I need',
+        summary: 'Work out what gets in the way at work or study, which changes would help, and how to ask for them.',
+        howTo: [
+          'Name what gets in the way.',
+          'Choose the adjustments that would help most.',
+          'Decide who to ask and what to share.',
+          'Write what you will say.',
+        ],
+        fields: [
+          { id: 'barriers', label: 'What gets in the way', options: ['Noise or busy space', 'Spoken instructions only', 'Interruptions', 'Too many meetings', 'Unclear expectations', 'Reading or writing load', 'Time pressure'] },
+          { id: 'adjust', label: 'Adjustments that would help', options: ['Quieter space or headphones', 'Written instructions', 'Focus time without meetings', 'Flexible hours or home working', 'Regular check-ins', 'Assistive software', 'Extra time'] },
+          { id: 'share', label: 'Who I will ask, and how much I will share', hint: 'For example: my manager. I will say what helps without naming a diagnosis.' },
+          { id: 'say', label: 'What I will say', hint: 'For example: I work best with written instructions and a quieter space. Could we try that for a month?' },
+        ],
+        saveLabel: 'Save my plan',
+      }}
+    />
+  );
+}
+
+/** Late diagnosis: revisit past experiences with understanding. */
+export function LookingBack() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'looking_back',
+        title: 'Looking back with new eyes',
+        summary: 'Revisit a past experience you blamed yourself for, and see it again with what you now know about how your brain works.',
+        howTo: [
+          'Choose a memory that you used to blame yourself for.',
+          'Write what you believed about yourself then.',
+          'Write what you understand now.',
+          'Say something kind to your younger self.',
+        ],
+        fields: [
+          { id: 'memory', label: 'A memory I used to blame myself for', hint: 'For example: always getting in trouble for daydreaming at school.' },
+          { id: 'then', label: 'What I believed about myself then', options: ['Lazy', 'Stupid', 'Too sensitive', 'Difficult', 'Weird', 'A failure'] },
+          { id: 'now', label: 'What I understand now', hint: 'For example: my brain needed more stimulation, and nobody knew.' },
+          { id: 'kind', label: 'Something kind to my younger self', hint: 'For example: you were doing your best without the help you needed.' },
+        ],
+        saveLabel: 'Save',
+      }}
+    />
+  );
+}

@@ -33,6 +33,7 @@ export const TOOLKIT_TOOL_IDS = [
   'fertility-care-plan', 'before-goodbye', 'grief-and-life', 'after-job-loss',
   'panic-record', 'health-worry-check', 'after-social-event', 'performance-prep',
   'contact-decision', 'co-parenting-message', 'repair-with-child', 'new-parent-check', 'carer-load',
+  'sensory-profile', 'rejection-check', 'adjustments-plan', 'looking-back',
   // patterns
   'behaviour-log', 'rumination-timer', 'trigger-tracker', 'energy-audit', 'boundary-builder', 'joy-menu', 'sleep-wind-down',
   // psychoeducation

@@ -6,7 +6,8 @@ import { CLINICAL_GUIDES_2 } from './libraryGuidesClinical2';
 import { CLINICAL_GUIDES_3 } from './libraryGuidesClinical3';
 import { CLINICAL_GUIDES_4, ANXIETY_REWRITES } from './libraryGuidesClinical4';
 import { CLINICAL_GUIDES_5, FAMILY_REWRITES } from './libraryGuidesClinical5';
-const CLINICAL_GUIDES = [...CLINICAL_1, ...CLINICAL_GUIDES_2, ...CLINICAL_GUIDES_3, ...CLINICAL_GUIDES_4, ...CLINICAL_GUIDES_5];
+import { CLINICAL_GUIDES_6 } from './libraryGuidesClinical6';
+const CLINICAL_GUIDES = [...CLINICAL_1, ...CLINICAL_GUIDES_2, ...CLINICAL_GUIDES_3, ...CLINICAL_GUIDES_4, ...CLINICAL_GUIDES_5, ...CLINICAL_GUIDES_6];
 const GUIDE_REWRITES = { ...BASE_REWRITES, ...ANXIETY_REWRITES, ...FAMILY_REWRITES };
 /**
  * Library reading guides. Plain-English summaries of well-established
@@ -89,6 +90,7 @@ export const LIBRARY_SUBTOPICS: Partial<Record<LibraryGuideCategory, string[]>> 
   'trauma-informed': ['Understanding trauma', 'Childhood experiences', 'Complex and long-term trauma', 'Abuse and violence'],
   relationships: ['Breakups and endings', 'Conflict and communication', 'Closeness and distance', 'Trust and betrayal', 'Healthy and unhealthy relationships', 'Family'],
   'work-and-money': ['Work and study stress'],
+  neurodivergence: ['ADHD', 'Autism', 'Both and more', 'Learning differences', 'Everyday life'],
   parenting: ['Becoming a parent', 'Parenting stress', 'Separation and new families', 'Caring for others'],
   'body-image-and-eating': ['Body image', 'Food and feelings'],
   'pressure-and-overload': [
