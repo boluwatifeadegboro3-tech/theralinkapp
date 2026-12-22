@@ -1,4 +1,4 @@
-import { Home, BarChart2, Library, MessageCircle, NotebookPen, Settings, CheckCircle2, User, Route, Wrench, HeartHandshake, UserSearch, Target } from 'lucide-react';
+import { Home, BarChart2, Library, MessageCircle, NotebookPen, Settings, CheckCircle2, User, Route, Wrench, HeartHandshake, UserSearch, Target, Lock } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 export type ClientNavItem = {
@@ -49,6 +49,7 @@ export const MENU_GROUPS: ClientNavGroup[] = [
   ] },
   { id: 'personalise', labelKey: 'nav.group.personalise', fallback: 'Personalise', items: [
     { to: '/profile/focus-areas', icon: Target, labelKey: 'nav.focusAreas', fallback: 'Focus areas' },
+    { to: '/settings/privacy', icon: Lock, labelKey: 'nav.privacy', fallback: 'Privacy' },
     { to: '/profile', icon: User, labelKey: 'nav.profile', fallback: 'Profile', tourId: 'nav-profile' },
     { to: '/settings', icon: Settings, labelKey: 'nav.settings', fallback: 'Settings', tourId: 'nav-settings' },
   ] },

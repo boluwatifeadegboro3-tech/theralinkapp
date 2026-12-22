@@ -76,7 +76,7 @@ Deno.serve(async (req) => {
       })
     }
 
-    const parsed = z.object({ therapistName: z.string().max(80).optional(), therapistEmail: z.string().email().max(200).optional(), note: z.string().max(300).optional(), resendInviteId: z.string().uuid().optional(), signedName: z.string().trim().min(2).max(100).optional(), agreementVersion: z.literal('2026-11-27.v1').optional(), consentFullHistory: z.boolean().optional() }).safeParse(await req.json())
+    const parsed = z.object({ therapistName: z.string().max(80).optional(), therapistEmail: z.string().email().max(200).optional(), note: z.string().max(300).optional(), resendInviteId: z.string().uuid().optional(), signedName: z.string().trim().min(2).max(100).optional(), agreementVersion: z.enum(['2026-11-27.v1', '2026-12-22.v2']).optional(), consentFullHistory: z.boolean().optional() }).safeParse(await req.json())
     if (!parsed.success) return new Response(JSON.stringify({ error: 'invalid_input' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
     const body: Payload = parsed.data
     if (!body.resendInviteId && (!body.signedName || !body.agreementVersion || body.consentFullHistory !== true)) return new Response(JSON.stringify({ error: 'agreement_required' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })

@@ -63,30 +63,30 @@ export function ShareEarlierEntriesCard({ therapistName, connectedAt }: { therap
           icon={<Eye className="h-4 w-4" />}
           title={t('shareEarlier.sharedTitle', 'Shared with {{name}}', { name: therapistName })}
           body={since
-            ? t('shareEarlier.sharedBody', 'Your check-ins, writing and practices from the day you connected ({{date}}).', { date: since })
-            : t('shareEarlier.sharedBodyNew', 'Your check-ins, writing and practices from the day you connected.')}
+            ? t('shareEarlier.sharedBody', 'Your check-ins, writing and practices, unless you turn them off in Privacy.', { date: since })
+            : t('shareEarlier.sharedBodyNew', 'Your check-ins, writing and practices, unless you turn them off in Privacy.')}
         />
         <Item
           icon={<Lock className="h-4 w-4" />}
           title={t('shareEarlier.privateTitle', 'Stays private')}
-          body={t('shareEarlier.privateBody', 'Anything from before you connected, and any entry you make private.')}
+          body={t('shareEarlier.privateBody', "Anything you turn off in Privacy or make private, and entries from before December 2026 you haven't shared.")}
         >
           {status === 'done' ? (
             <p role="status" className="mt-2 text-sm font-medium text-foreground">
-              {t('shareEarlier.done', 'Done. {{name}} can now see your earlier entries too.', { name: therapistName })}
+              {t('shareEarlier.done', 'Done. {{name}} can now see your older entries too.', { name: therapistName })}
             </p>
           ) : hasEarlier ? (
             <AlertDialog>
               <AlertDialogTrigger asChild>
                 <Button variant="outline" size="sm" className="mt-3 min-h-10 rounded-full" disabled={status === 'saving'}>
-                  {t('shareEarlier.cta', 'Share my earlier entries')}
+                  {t('shareEarlier.cta', 'Share my older entries')}
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
-                  <AlertDialogTitle>{t('shareEarlier.confirmTitle', 'Share everything from before?')}</AlertDialogTitle>
+                  <AlertDialogTitle>{t('shareEarlier.confirmTitle', 'Share your older entries?')}</AlertDialogTitle>
                   <AlertDialogDescription>
-                    {t('shareEarlier.confirmBody', "{{name}} will be able to see all your earlier check-ins, writing and practices. You can still make a single entry private again from History, and disconnecting stops all sharing.", { name: therapistName })}
+                    {t('shareEarlier.confirmBody', '{{name}} will be able to see your check-ins, writing and practices from before December 2026. You can still make a single entry private from History, and disconnecting stops all sharing.', { name: therapistName })}
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
@@ -98,8 +98,8 @@ export function ShareEarlierEntriesCard({ therapistName, connectedAt }: { therap
           ) : hasEarlier === false ? (
             <p className="mt-2 text-sm text-muted-foreground">
               {since
-                ? t('shareEarlier.nothingEarlier', 'You have nothing from before {{date}} to share.', { date: since })
-                : t('shareEarlier.nothingEarlierNew', 'You have nothing from before you connected to share.')}
+                ? t('shareEarlier.nothingEarlier', 'You have no older entries to share.', { date: since })
+                : t('shareEarlier.nothingEarlierNew', 'You have no older entries to share.')}
             </p>
           ) : null}
           {status === 'error' && (
@@ -111,7 +111,7 @@ export function ShareEarlierEntriesCard({ therapistName, connectedAt }: { therap
         <Item
           icon={<SlidersHorizontal className="h-4 w-4" />}
           title={t('shareEarlier.controlTitle', 'You decide')}
-          body={t('shareEarlier.controlBody', 'Make any single entry private from History. Disconnecting stops all sharing.')}
+          body={t('shareEarlier.controlBody', 'Turn whole types off in Privacy, or make one entry private from History.')}
         >
           <Link to="/history" className="mt-2 inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-forest hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded">
             {t('shareEarlier.openHistory', 'Open History')} <ChevronRight className="h-4 w-4" aria-hidden="true" />

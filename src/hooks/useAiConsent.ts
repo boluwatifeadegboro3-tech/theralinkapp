@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { useToast } from "@/hooks/use-toast";
-import { invalidateToolkitSharingPrefCache } from "@/lib/toolEntry";
 
 export interface AiConsentSettings {
   ai_features_enabled: boolean;
@@ -81,9 +80,6 @@ export function useAiConsent() {
         { onConflict: "user_id" },
       );
       setSaving(false);
-      if (!error && key === "ai_toolkit_sharing_enabled") {
-        invalidateToolkitSharingPrefCache(user.id);
-      }
       if (error) {
         // These toggles control whether data is shared with a therapist or
         // retained for personalization — a failed write must never look

@@ -50,7 +50,8 @@
       "learnOnly": "Learn",
       "support": "Professional support",
       "personalise": "Personalise"
-    }
+    },
+    "privacy": "Privacy"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "Toggle therapist details",

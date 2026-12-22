@@ -31,7 +31,7 @@ const ROUTE_PATTERNS: string[] = [
   '/dpia', '/gdpr', '/profile/focus-areas', '/ai-transparency',
   '/memory', '/ritual/evening', '/library', '/library/:guideId', '/saved', '/sit', '/find-support',
   '/tools/cold-reset', '/tools/tipp', '/notifications',
-  '/settings/notifications', '/reflect', '/reflect/insight/:noticeKey',
+  '/settings/notifications', '/settings/privacy', '/reflect', '/reflect/insight/:noticeKey',
   '/connections', '/integrations/:provider/callback',
   '/moments', '/moments/anxious', '/moments/cant-sleep', '/moments/lonely', '/moments/low',
   '/moments/numb', '/moments/overthinking', '/moments/panicky',

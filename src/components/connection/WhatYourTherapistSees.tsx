@@ -28,7 +28,7 @@ export async function saveShareHistoryChoice(userId: string, share: boolean): Pr
 /**
  * Said the same way everywhere a client connects to a therapist (invite link,
  * code, onboarding, inviting their own therapist), so nobody connects without
- * knowing what is shared. Matches the sharing rule: from connection onwards.
+ * knowing what is shared. Matches the sharing rule: visible unless turned off in Privacy.
  */
 export function WhatYourTherapistSees({ compact = false, variant = 'card', shareHistory, onShareHistoryChange }: {
   compact?: boolean;
@@ -53,15 +53,15 @@ export function WhatYourTherapistSees({ compact = false, variant = 'card', share
     return () => { cancelled = true; };
   }, [offered, user?.id]);
   const rows = [
-    { icon: Eye, text: t('connectSharing.sees', 'Your check-ins, writing and practices from today onwards. Anything you mark private stays private.') },
-    { icon: EyeOff, text: t('connectSharing.neverSees', 'Nothing from before today unless you choose to share it, and never your conversations with Thera.') },
+    { icon: Eye, text: t('connectSharing.sees', 'Your check-ins, writing and practices, including what you did before connecting.') },
+    { icon: EyeOff, text: t('connectSharing.neverSees', 'Anything you turn off in Privacy or make private, your mood numbers, and your conversations with Thera.') },
     { icon: Unplug, text: t('connectSharing.stop', 'You can disconnect at any time, and sharing stops straight away.') },
   ];
   if (variant === 'rows') {
     const label = 'mx-1 mb-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground';
     const items = [
-      { icon: Eye, title: t('connectSharing.rows.seesTitle', 'They see new entries'), body: t('connectSharing.rows.seesBody', 'Check-ins, writing and practices from today') },
-      { icon: Lock, title: t('connectSharing.rows.privateTitle', 'The rest stays private'), body: t('connectSharing.rows.privateBody', 'Older entries, private ones and Thera chats') },
+      { icon: Eye, title: t('connectSharing.rows.seesTitle', 'They see your activity'), body: t('connectSharing.rows.seesBody', 'Check-ins, writing and practices') },
+      { icon: Lock, title: t('connectSharing.rows.privateTitle', "You choose what's private"), body: t('connectSharing.rows.privateBody', 'Turn things off in Privacy. Thera chats stay private.') },
       { icon: Unplug, title: t('connectSharing.rows.stopTitle', 'Stop any time'), body: t('connectSharing.rows.stopBody', 'Disconnect and sharing ends at once') },
     ];
     return (
@@ -87,8 +87,8 @@ export function WhatYourTherapistSees({ compact = false, variant = 'card', share
             <h2 id="share-history-heading" className={label}>{t('connectSharing.rows.optional', 'Optional')}</h2>
             <div className="flex items-center gap-4 rounded-3xl border border-border bg-card p-4">
               <label htmlFor="share-history-on-connect" className="min-w-0 flex-1 cursor-pointer">
-                <span className="block font-semibold text-foreground">{t('connectSharing.rows.historyTitle', 'Also share what I wrote before')}</span>
-                <span className="block text-sm text-muted-foreground">{t('connectSharing.rows.historyBody', 'Helps them understand you faster. Change it later in My therapist.')}</span>
+                <span className="block font-semibold text-foreground">{t('connectSharing.rows.historyTitle', 'Also share my older entries')}</span>
+                <span className="block text-sm text-muted-foreground">{t('connectSharing.rows.historyBody', 'Entries from before December 2026. Change it later in My therapist.')}</span>
               </label>
               <Switch
                 id="share-history-on-connect"
@@ -123,9 +123,9 @@ export function WhatYourTherapistSees({ compact = false, variant = 'card', share
             className="mt-0.5"
           />
           <label htmlFor="share-history-on-connect" className="cursor-pointer text-[13px] leading-5 text-foreground">
-            {t('connectSharing.alsoShareHistory', "Also share what I've written before today")}
+            {t('connectSharing.alsoShareHistory', 'Also share my older entries')}
             <span className="block text-muted-foreground">
-              {t('connectSharing.alsoShareHistoryHint', 'Helps your therapist understand you faster. Private entries and Thera chats stay private. You can change this later from My therapist.')}
+              {t('connectSharing.alsoShareHistoryHint', 'Entries from before December 2026 stay private unless you share them. Thera chats always stay private.')}
             </span>
           </label>
         </div>

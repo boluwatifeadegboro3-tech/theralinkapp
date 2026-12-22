@@ -148,6 +148,7 @@ const TIPP = lazyWithRetry(() => import("./pages/tools/TIPP"));
 const NameIt = lazyWithRetry(() => import("./pages/tools/NameIt"));
 const Notifications = lazyWithRetry(() => import("./pages/Notifications"));
 const NotificationSettingsPage = lazyWithRetry(() => import("./pages/NotificationSettingsPage"));
+const PrivacySettingsPage = lazyWithRetry(() => import("./pages/PrivacySettingsPage"));
 
 const Reflect = lazyWithRetry(() => import("./pages/Reflect"));
 const InsightReflection = lazyWithRetry(() => import("./pages/InsightReflection"));
@@ -484,6 +485,7 @@ const router = createBrowserRouter(
         { path: "/tools/name-it", element: <NameIt /> },
         { path: "/notifications", element: <RequireAuth><Notifications /></RequireAuth> },
         { path: "/settings/notifications", element: <RequireAuth><NotificationSettingsPage /></RequireAuth> },
+        { path: "/settings/privacy", element: <RequireAuth><PrivacySettingsPage /></RequireAuth> },
 
         { path: "/reflect", element: <Reflect /> },
         { path: "/reflect/insight/:noticeKey", element: <InsightReflection /> },

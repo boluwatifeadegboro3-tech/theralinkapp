@@ -185,11 +185,11 @@
       },
       "q3": {
         "question": "Is my information private?",
-        "answer": "Your check-ins and journal entries are encrypted and private by default. You choose what, if anything, to share with a connected therapist. Read our full <privacy>privacy policy</privacy> for details."
+        "answer": "Your check-ins and journal entries are encrypted. If you connect a therapist, they see your activity, and you can turn off anything you'd rather keep private. Read our full <privacy>privacy policy</privacy> for details."
       },
       "q4": {
         "question": "Can I connect with my own therapist?",
-        "answer": "If your therapist uses Theralink, you can connect your accounts so they see what you write from the day you connect. Anything from before stays private unless you choose to share it. If not, you can still use Theralink entirely on your own."
+        "answer": "If your therapist uses Theralink, you can connect your accounts so they see your check-ins, writing and practices. You can turn off anything you'd rather keep private. If not, you can still use Theralink entirely on your own."
       },
       "q5": {
         "question": "What if I need to talk to someone right now?",

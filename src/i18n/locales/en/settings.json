@@ -608,5 +608,20 @@
     "failed": "That did not work. Please try again.",
     "loadFailed": "Your plan could not be loaded.",
     "retry": "Try again"
+  },
+  "privacyPage": {
+    "title": "Privacy",
+    "subtitle": "Your therapist sees what you do here, so they know how your week went. Turn off anything you would rather keep to yourself.",
+    "heading": "Your therapist can see",
+    "checkIns": "Check-ins",
+    "checkInsBody": "How you felt and what you wrote",
+    "practices": "Writing and practices",
+    "practicesBody": "Journal, Toolkit and Moments",
+    "moments": "Saved moments",
+    "momentsBody": "Things you captured to remember",
+    "note": "Turning one off also hides what you have already saved of that kind. To keep a single entry private, open it in",
+    "history": "History",
+    "never": "Your mood, stress, sleep and energy numbers and your conversations with Thera are never shown.",
+    "couldNotSave": "That didn't save. Please try again."
   }
 }
