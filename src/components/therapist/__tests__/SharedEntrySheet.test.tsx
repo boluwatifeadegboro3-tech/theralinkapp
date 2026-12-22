@@ -33,11 +33,25 @@ const TOOL = {
   entry_data: { situation: 'Manager went quiet', balancedThought: 'She was thinking it through', mood_after: 'better', user_id: 'x', stress_int: 7 },
 };
 
-function setup(detail: unknown) {
+function setup(detail: unknown, onSeen = vi.fn()) {
   rpc.mockImplementation((fn: string) =>
-    Promise.resolve(fn === 'get_client_shared_entries_for_therapist' ? { data: ROWS, error: null } : { data: detail, error: null }),
+    Promise.resolve(
+      fn === 'get_client_shared_entries_for_therapist'
+        ? { data: ROWS, error: null }
+        : fn === 'mark_client_shared_seen'
+          ? { data: '2026-12-13T12:00:00Z', error: null }
+          : { data: detail, error: null },
+    ),
   );
-  return render(<ClientSharedEntries clientId="u1" clientName="Jordan" />);
+  return render(<ClientSharedEntries clientId="u1" clientName="Jordan" onSeen={onSeen} />);
+}
+
+/** The opened entry: its list item, which now holds the full detail. */
+async function openEntry(name: RegExp) {
+  const button = await screen.findByRole('button', { name });
+  fireEvent.click(button);
+  expect(button).toHaveAttribute('aria-expanded', 'true');
+  return button.closest('li') as HTMLElement;
 }
 
 describe('Shared entry detail', () => {
@@ -45,8 +59,7 @@ describe('Shared entry detail', () => {
 
   it('opens a check-in with the whole conversation, plan and feeling words', async () => {
     setup(CHECKIN);
-    fireEvent.click(await screen.findByRole('button', { name: /Rough Sunday again/ }));
-    const sheet = await screen.findByRole('dialog');
+    const sheet = await openEntry(/Rough Sunday again/);
     expect(await within(sheet).findByText("That I'll freeze.")).toBeInTheDocument();
     expect(rpc).toHaveBeenCalledWith('get_client_shared_entry_for_therapist', { p_client_id: 'u1', p_kind: 'check_in', p_entry_id: 'c1' });
     // The opening answer is shown once, not repeated from the turns.
@@ -59,13 +72,24 @@ describe('Shared entry detail', () => {
 
   it('opens a practice with every answer labelled and no numbers', async () => {
     setup(TOOL);
-    fireEvent.click(await screen.findByRole('button', { name: /I messed up the report/ }));
-    const sheet = await screen.findByRole('dialog');
+    const sheet = await openEntry(/I messed up the report/);
     expect(await within(sheet).findByText('She was thinking it through')).toBeInTheDocument();
     expect(within(sheet).getByText('Balanced thought')).toBeInTheDocument();
     expect(within(sheet).getByText('Afterwards')).toBeInTheDocument();
     expect(within(sheet).queryByText('7')).toBeNull();
     expect(await axe(sheet)).toHaveNoViolations();
+  });
+
+  it('marks entries shared since the last visit as New and records the visit', async () => {
+    const onSeen = vi.fn();
+    const { container } = setup(CHECKIN, onSeen);
+    const checkin = await screen.findByRole('button', { name: /Rough Sunday again/ });
+    await screen.findByText('New');
+    expect(within(checkin).getByText('New')).toBeInTheDocument();
+    expect(within(screen.getByRole('button', { name: /I messed up the report/ })).queryByText('New')).toBeNull();
+    expect(rpc).toHaveBeenCalledWith('mark_client_shared_seen', { p_client_id: 'u1' });
+    expect(onSeen).toHaveBeenCalledTimes(1);
+    expect(await axe(container)).toHaveNoViolations();
   });
 
   it('labels fields and hides bookkeeping and scores', () => {
