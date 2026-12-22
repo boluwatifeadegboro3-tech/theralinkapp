@@ -119,7 +119,7 @@
         "description": "Text-based support if talking out loud feels like too much."
       },
       "nhs111": {
-        "description": "Urgent medical and mental health help that is not life-threatening."
+        "description": "Urgent help that is not life-threatening. Choose the mental health option when you call."
       }
     }
   },

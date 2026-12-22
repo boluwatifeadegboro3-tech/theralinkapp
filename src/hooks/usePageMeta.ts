@@ -39,7 +39,8 @@ function ensureMeta(name: string): HTMLMetaElement {
 
 export function usePageMeta({ title, description, noIndex }: PageMeta) {
   useEffect(() => {
-    const fullTitle = `${title} | Theralink`;
+    // Some callers already include the brand; never print it twice.
+    const fullTitle = `${title.replace(/\s*[|·]\s*Theralink\s*$/, '')} | Theralink`;
     const previousTitle = document.title;
     document.title = fullTitle;
 

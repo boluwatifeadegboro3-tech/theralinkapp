@@ -1,5 +1,5 @@
 import { useState, useEffect, Suspense } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { LazySection } from '@/components/LazySection';
@@ -57,6 +57,14 @@ export default function Landing() {
   }, [searchParams]);
 
 
+  // Links such as /#how-it-works arrive from other pages before this one has drawn.
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return;
+    const frame = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
+    return () => cancelAnimationFrame(frame);
+  }, [hash]);
+
   return (
     <div className="landing-theme min-h-screen flex flex-col">
       {/* ── Sticky Nav ── */}
@@ -66,6 +74,7 @@ export default function Landing() {
           top: 0,
           height: 'calc(4rem + env(safe-area-inset-top))',
           paddingTop: 'env(safe-area-inset-top)',
+          paddingBottom: 0,
           background: 'color-mix(in srgb, var(--ll-cream) 88%, transparent)',
           borderBottom: '1px solid var(--ll-border)',
         }}

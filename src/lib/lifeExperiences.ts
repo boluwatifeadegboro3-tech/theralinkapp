@@ -226,6 +226,15 @@ export interface UserLifeExperience {
   items: string[];
 }
 
+/** Topics a landing-page link can carry (/onboarding?for=sleep), ticked in advance and easy to untick. */
+const LINK_TOPICS: Record<string, UserLifeExperience> = {
+  sleep: { group: 'daily_life_and_self', items: ['sleep_stopped_working'] },
+  'low-mood': { group: 'daily_life_and_self', items: ['everything_heavier'] },
+  stress: { group: 'daily_life_and_self', items: ['feel_overwhelmed'] },
+};
+export const experienceFromLink = (topic: string | null | undefined): UserLifeExperience | null =>
+  topic && Object.prototype.hasOwnProperty.call(LINK_TOPICS, topic) ? LINK_TOPICS[topic] : null;
+
 export const getGroupDef = (id: LifeExperienceGroup) =>
   LIFE_EXPERIENCE_GROUPS.find((g) => g.id === id);
 
