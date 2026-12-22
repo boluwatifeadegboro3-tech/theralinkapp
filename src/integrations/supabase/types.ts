@@ -4643,6 +4643,7 @@ export type Database = {
           client_note: string | null
           created_at: string | null
           id: string
+          is_free_consultation: boolean
           proposed_time: string
           requested_by: string
           rescheduled_from_id: string | null
@@ -4656,6 +4657,7 @@ export type Database = {
           client_note?: string | null
           created_at?: string | null
           id?: string
+          is_free_consultation?: boolean
           proposed_time: string
           requested_by: string
           rescheduled_from_id?: string | null
@@ -4668,6 +4670,7 @@ export type Database = {
           client_note?: string | null
           created_at?: string | null
           id?: string
+          is_free_consultation?: boolean
           proposed_time?: string
           requested_by?: string
           rescheduled_from_id?: string | null
@@ -5892,6 +5895,7 @@ export type Database = {
           duration_minutes: number | null
           id: string
           is_demo: boolean
+          is_free_consultation: boolean
           join_url: string | null
           notes: string | null
           reminder_sent_at: string | null
@@ -5908,6 +5912,7 @@ export type Database = {
           duration_minutes?: number | null
           id?: string
           is_demo?: boolean
+          is_free_consultation?: boolean
           join_url?: string | null
           notes?: string | null
           reminder_sent_at?: string | null
@@ -5923,6 +5928,7 @@ export type Database = {
           duration_minutes?: number | null
           id?: string
           is_demo?: boolean
+          is_free_consultation?: boolean
           join_url?: string | null
           notes?: string | null
           reminder_sent_at?: string | null
@@ -8662,6 +8668,10 @@ export type Database = {
       founder_signup_journeys: {
         Args: Record<PropertyKey, never>
         Returns: Json
+      }
+      free_intro_available: {
+        Args: { p_therapist_client_id: string }
+        Returns: boolean
       }
       generate_video_room_name: {
         Args: Record<PropertyKey, never>
