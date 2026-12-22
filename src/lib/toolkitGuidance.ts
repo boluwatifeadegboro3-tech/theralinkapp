@@ -44,6 +44,10 @@ export const TOOL_WHEN_TO_USE: Record<string, string> = {
   'coming-back-to-now': 'You sometimes feel far away, unreal or not in your body.',
   'prepare-for-appointment': 'A medical appointment or procedure is coming up and it brings back fear.',
   'carrying-what-happened': 'You did or saw something that went against your values and the guilt will not ease.',
+  'fertility-care-plan': 'Trying to conceive is wearing you down and you want to protect yourself.',
+  'before-goodbye': 'Someone you love is very ill and you want to make the most of the time.',
+  'grief-and-life': 'Grief has taken over and you want room for both remembering and living.',
+  'after-job-loss': 'You have lost your job and need to steady yourself and plan next steps.',
   // Patterns
   'behaviour-log': 'Your mood is low and you have stopped doing things. Plan small activities that help.',
   'rumination-timer': 'You overthink for hours. Give worry a set time, then move on with your day.',

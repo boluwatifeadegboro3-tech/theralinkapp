@@ -276,3 +276,109 @@ export function CarryingWhatHappened() {
     />
   );
 }
+
+/** Fertility struggles: plan for hard moments and protect the rest of life. */
+export function FertilityCarePlan() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'fertility_care_plan',
+        title: 'Protecting myself through fertility',
+        summary: 'Plan for the moments that hurt most, and keep some space in your life that is not about trying to conceive.',
+        howTo: [
+          'Name what is hardest right now.',
+          'Pick the triggers you want a plan for.',
+          'Write a short answer for intrusive questions.',
+          'Choose one protected time each week for the rest of your life.',
+        ],
+        fields: [
+          { id: 'hardest', label: 'What is hardest right now?', options: ['The monthly wait', 'Treatment and appointments', 'Pregnancy announcements', 'Questions from others', 'Money', 'Strain between us'] },
+          { id: 'trigger', label: 'A moment I want a plan for, and what I will do', hint: 'For example: if a friend announces a pregnancy, I will reply later, not straight away.' },
+          { id: 'answer', label: 'My short answer when people ask', hint: 'For example: We are not sharing plans right now.' },
+          { id: 'protected', label: 'One protected time each week', options: ['A walk together', 'A hobby', 'Time with friends', 'A film night', 'Time outdoors', 'No fertility talk after a set time'] },
+          { id: 'support', label: 'Who knows, or who could I tell?', hint: 'One person or group who can support you.' },
+        ],
+        saveLabel: 'Save my plan',
+      }}
+    />
+  );
+}
+
+/** Anticipatory grief: what to say and do while there is time. */
+export function BeforeGoodbye() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'before_goodbye',
+        title: 'Before goodbye',
+        summary: 'When someone you love is very ill, think through what you would like to say, do or keep, and how to look after yourself too.',
+        howTo: [
+          'Think about what matters most to you in the time you have.',
+          'Write anything you would like to say.',
+          'Choose something to do or keep together.',
+          'Plan one way to look after yourself.',
+        ],
+        fields: [
+          { id: 'who', label: 'Who are you thinking about?', hint: 'A first name or how you know them.' },
+          { id: 'say', label: 'Things I would like to say', options: ['Thank you', 'I love you', 'I am sorry', 'I forgive you', 'I will be okay', 'A memory we share'] },
+          { id: 'words', label: 'In my own words', hint: 'You do not have to say it out loud. Writing it can help too.' },
+          { id: 'do', label: 'Something to do or keep together', options: ['Look at old photos', 'Record their voice or stories', 'Play music they love', 'Simply sit together', 'Write down a recipe or saying of theirs'] },
+          { id: 'me', label: 'One way I will look after myself', hint: 'For example: accept the offer of help with meals, take one afternoon off.' },
+        ],
+        saveLabel: 'Save my thoughts',
+      }}
+    />
+  );
+}
+
+/** Prolonged grief: plan time for grief and time for life (dual process model). */
+export function GriefAndLife() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'grief_and_life',
+        title: 'Grief and life alongside',
+        summary: 'Plan a little time to remember and grieve, and a little time to rebuild, so neither takes over completely.',
+        howTo: [
+          'Choose a way to spend time with your grief this week.',
+          'Choose one small step back towards life.',
+          'Notice anything you have been avoiding.',
+          'Decide on one gentle step towards it, with support.',
+        ],
+        fields: [
+          { id: 'remember', label: 'A way to remember them this week', options: ['Look at photos', 'Visit a special place', 'Write to them', 'Talk about them with someone', 'Do something they loved'] },
+          { id: 'life', label: 'One small step back towards life', options: ['See a friend', 'Try a class or group', 'Go for a walk somewhere new', 'Help someone else', 'Make a plan for the weekend'] },
+          { id: 'avoid', label: 'Something I have been avoiding', hint: 'For example: their room, a song, a place we went together.' },
+          { id: 'step', label: 'One gentle step towards it, and who could be with me', hint: 'For example: sit in their room for five minutes with my daughter.' },
+        ],
+        saveLabel: 'Save my plan',
+      }}
+    />
+  );
+}
+
+/** Job loss: feelings, money, routine and what matters next. */
+export function AfterJobLoss() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'after_job_loss',
+        title: 'After losing a job',
+        summary: 'Sort out how you feel, the practical next steps and what you want next, one piece at a time.',
+        howTo: [
+          'Name how you are feeling about it.',
+          'Pick the first practical step, especially about money.',
+          'Set a simple daily routine.',
+          'Remind yourself what you bring, beyond a job title.',
+        ],
+        fields: [
+          { id: 'feel', label: 'How I am feeling', options: ['Shocked', 'Angry', 'Worried about money', 'Ashamed', 'Relieved', 'Lost'] },
+          { id: 'first', label: 'The first practical step', options: ['Look at my money and bills', 'Get free money or benefits advice', 'Update my CV', 'Tell people I am looking', 'Check my redundancy rights'] },
+          { id: 'routine', label: 'My simple daily routine', hint: 'For example: up at 7, walk, two hours of applications, call a friend.' },
+          { id: 'bring', label: 'What I bring, beyond my job title', hint: 'For example: I am reliable, good with people, I can fix things.' },
+        ],
+        saveLabel: 'Save my plan',
+      }}
+    />
+  );
+}

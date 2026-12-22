@@ -21,7 +21,7 @@ import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNe
 import { SleepWindDown } from './sleep';
 import { RejectionReframe } from './rejection';
 import { ButterflyTap, ParkTheWorry, OneSmallWin, ReachOutDraft } from './new-exercises/quickReliefExtra';
-import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened } from './new-exercises/clinicalExercises';
+import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss } from './new-exercises/clinicalExercises';
 import { KindToYourself, TestAWorry, SolveOneProblem, UnderTheAnger, LetterToSomeoneYouMiss, ComparisonCheck, AskForWhatYouNeed, ThreeGoodThings } from './new-exercises/moreExercises';
 
 export interface ToolDef {
@@ -87,6 +87,9 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'know-your-window', component: <KnowYourWindow /> },
       { id: 'coming-back-to-now', component: <ComingBackToNow /> },
       { id: 'carrying-what-happened', component: <CarryingWhatHappened /> },
+      { id: 'before-goodbye', component: <BeforeGoodbye /> },
+      { id: 'grief-and-life', component: <GriefAndLife /> },
+      { id: 'fertility-care-plan', component: <FertilityCarePlan /> },
     ],
   },
   {
@@ -108,6 +111,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'energy-and-masking', component: <EnergyAndMasking /> },
       { id: 'drinking-check', component: <DrinkingCheck /> },
       { id: 'prepare-for-appointment', component: <PrepareForAppointment /> },
+      { id: 'after-job-loss', component: <AfterJobLoss /> },
     ],
   },
   {
@@ -262,7 +266,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'running-empty',
-    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win', 'solve-one-problem', 'three-good-things', 'adhd-day-setup', 'energy-and-masking', 'prepare-for-appointment'],
+    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win', 'solve-one-problem', 'three-good-things', 'adhd-day-setup', 'energy-and-masking', 'prepare-for-appointment', 'after-job-loss'],
   },
   {
     id: 'new-habit',
@@ -290,7 +294,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'rejection',
-    toolIds: ['rejection-reframe', 'heartbreak-ease', 'message-ex-pause', 'ex-on-my-mind', 'letter-someone-you-miss'],
+    toolIds: ['rejection-reframe', 'heartbreak-ease', 'message-ex-pause', 'ex-on-my-mind', 'letter-someone-you-miss', 'before-goodbye', 'grief-and-life', 'fertility-care-plan'],
   },
 ];
 

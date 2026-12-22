@@ -154,6 +154,21 @@
             "title": "Carrying what happened",
             "description": "Guilt, responsibility and one step to repair",
             "time": "8 min"
+          },
+          "fertility-care-plan": {
+            "title": "Protecting myself through fertility",
+            "description": "Plan for hard moments while trying to conceive",
+            "time": "6 min"
+          },
+          "before-goodbye": {
+            "title": "Before goodbye",
+            "description": "What to say and do when someone is very ill",
+            "time": "7 min"
+          },
+          "grief-and-life": {
+            "title": "Grief and life alongside",
+            "description": "Time to remember, and time to rebuild",
+            "time": "6 min"
           }
         }
       },
@@ -240,6 +255,11 @@
           "prepare-for-appointment": {
             "title": "Prepare for an appointment",
             "description": "Feel more in control before medical care",
+            "time": "6 min"
+          },
+          "after-job-loss": {
+            "title": "After losing a job",
+            "description": "Feelings, money, routine and next steps",
             "time": "6 min"
           }
         }
