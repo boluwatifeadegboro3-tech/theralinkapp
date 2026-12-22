@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useApproxLocalPrice, RATES_CREDIT_URL } from '@/lib/localCurrency';
 import { safeHttpUrl } from '@/lib/safeUrl';
 import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -135,6 +136,10 @@ export default function TherapistProfilePage() {
   ];
 
   const [therapist, setTherapist] = useState<DiscoverableTherapist | null>(null);
+  const listedFee = therapist && (therapist.therapist_hourly_rate || therapist.session_fee_min)
+    ? { amount: Number(therapist.therapist_hourly_rate || therapist.session_fee_min), currency: therapist.therapist_currency || 'gbp' }
+    : null;
+  const approxFee = useApproxLocalPrice(listedFee);
   const [connectionStatus, setConnectionStatus] = useState<string | null>(null);
   const [pendingRequestId, setPendingRequestId] = useState<string | null>(null);
   const [cancelling, setCancelling] = useState(false);
@@ -780,6 +785,7 @@ export default function TherapistProfilePage() {
                         : formatRate((t.session_fee_min || t.session_fee_max) ?? 0, t.therapist_currency ?? undefined)}
                       {' '}<span className="text-xs font-normal text-muted-foreground">{tr('profilePage.perSession')}</span>
                     </div>
+                    {approxFee && <div className="text-xs text-muted-foreground">{tr('profilePage.feeApproxFrom', { approx: approxFee, defaultValue: 'From about {{approx}} in your currency' })} · <a href={RATES_CREDIT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{tr('profilePage.ratesCredit', { defaultValue: 'Rates by ExchangeRate-API' })}</a></div>}
                   </div>
                 ) : t.therapist_hourly_rate ? (
                   <div>
@@ -787,6 +793,7 @@ export default function TherapistProfilePage() {
                     <div className="font-medium text-primary">
                       {formatRate(t.therapist_hourly_rate, t.therapist_currency ?? undefined)} <span className="text-xs font-normal text-muted-foreground">{tr('profilePage.perSession')}</span>
                     </div>
+                    {approxFee && <div className="text-xs text-muted-foreground">{tr('profilePage.feeApprox', { approx: approxFee, defaultValue: 'About {{approx}} in your currency' })} · <a href={RATES_CREDIT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{tr('profilePage.ratesCredit', { defaultValue: 'Rates by ExchangeRate-API' })}</a></div>}
                   </div>
                 ) : null}
                 {t.session_length_minutes ? (
