@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { channelId } from '@/lib/realtime';
 import { parseISO, startOfDay, endOfDay, differenceInMinutes } from 'date-fns';
 import { format } from '@/lib/dateFormat';
-import { Video, FileText, ChevronRight, MessageCircle, Check, ChevronsUpDown, Users, CalendarPlus, Plus, ChevronDown } from 'lucide-react';
+import { Video, FileText, ChevronRight, MessageCircle, Check, ChevronsUpDown, Users, CalendarPlus, Plus, ChevronDown, Briefcase } from 'lucide-react';
+import { lastWorkspaceClient, pickWorkspaceClient } from '@/lib/lastWorkspaceClient';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -187,6 +188,13 @@ export function HomeView({
   void onJumpToInsights;
   void sessionsThisWeek;
 
+  // Workspace returns to the person last opened (or the first person);
+  // with nobody connected yet it opens Clients so they can add someone.
+  const openWorkspace = () => {
+    const pick = pickWorkspaceClient(activeClients, lastWorkspaceClient(user?.id));
+    if (pick) onSelectClient(pick);
+    else onOpenView?.('clients');
+  };
   const unreadTotal = activeClients.reduce((n, c) => n + (c.unreadMessages ?? 0), 0);
   // The whole name as the therapist saved it, title included, so a title is never shown on its own.
   const greetingName = therapistFullName(profile as any, '');
@@ -227,8 +235,8 @@ export function HomeView({
               <CalendarPlus className="h-[18px] w-[18px]" aria-hidden="true" />{t('homeView.bookSession', 'Book a session')}
             </button>
             <div className="mt-4 hidden max-w-xl grid-cols-3 gap-2 md:grid">
-              <button type="button" onClick={() => onOpenView?.('clients')} className={`${glass} bg-white text-forest hover:bg-white/90`}>
-                <Users className="h-[18px] w-[18px]" aria-hidden="true" />{t('homeView.quick.clients', 'Clients')}
+              <button type="button" onClick={openWorkspace} className={`${glass} bg-white text-forest hover:bg-white/90`}>
+                <Briefcase className="h-[18px] w-[18px]" aria-hidden="true" />{t('homeView.quick.workspace', 'Workspace')}
               </button>
               <button type="button" onClick={() => onOpenView?.('messages')} className={`${glass} border border-white/40 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25`}>
                 {unreadTotal > 0 && (
