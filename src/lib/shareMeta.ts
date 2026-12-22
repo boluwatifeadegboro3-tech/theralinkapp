@@ -135,6 +135,11 @@ export function renderSitemap(routes: string[] = SITEMAP_ROUTES, lastmod: Record
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
+/** Browser-tab title. Page names that already end in the brand are not given it twice. */
+export function fullPageTitle(title: string): string {
+  return `${title.replace(/\s*[|·]\s*Theralink\s*$/i, '')} | Theralink`;
+}
+
 function escapeAttr(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
@@ -146,7 +151,7 @@ function replaceTag(html: string, pattern: RegExp, replacement: string): string 
 
 /** Return a copy of the built index.html carrying `route`'s own preview tags. */
 export function renderRouteHtml(html: string, route: string, meta: ShareMeta): string {
-  const fullTitle = escapeAttr(`${meta.title} | Theralink`);
+  const fullTitle = escapeAttr(fullPageTitle(meta.title));
   const description = escapeAttr(meta.description);
   const url = `${SITE_ORIGIN}${route}`;
   let out = html;

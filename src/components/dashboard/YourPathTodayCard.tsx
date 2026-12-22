@@ -259,7 +259,7 @@ function CarryingStage({
           <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>{t('todaysFocus.carrying.eyebrow')}</p>
           <h3 className="font-display font-light text-lg text-foreground leading-tight">
             <Trans i18nKey="todaysFocus.carrying.heading" t={t}>
-              What are you <em className="text-gold not-italic italic">carrying?</em>
+              What are you <em className="text-gold-ink not-italic italic">carrying?</em>
             </Trans>
           </h3>
         </div>

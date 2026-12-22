@@ -88,7 +88,7 @@ export function useProgressStory(range: StoryRange) {
       const HABIT_LOOKBACK_DAYS = 120;
       const habitLookbackStart = new Date(now); habitLookbackStart.setDate(habitLookbackStart.getDate() - HABIT_LOOKBACK_DAYS);
       const [entriesRes, dimensionsRes, toolsRes, actionsRes, profileRes, habitEntriesRes, habitMoodRes, memoryFactsRes, previousActionsRes, previousMemoryFactsRes, patternMemoryFactsRes, therapistClientsRes] = await Promise.all([
-        supabase.from('check_ins').select('id, created_at, entry_type, mode, title, wellbeing_inputs, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, opening_answer, one_sentence, reflection_text, reflection, additional_notes, carrying_tag').eq('user_id', user!.id).gte('created_at', previousStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
+        supabase.from('check_ins').select('id, created_at, entry_type, mode, title, wellbeing_inputs, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, opening_answer, one_sentence, reflection_text, reflection, additional_notes, free_text, trigger_text, carrying_tag').eq('user_id', user!.id).gte('created_at', previousStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
         supabase.from('check_in_dimensions').select('created_at, category, data').eq('user_id', user!.id).gte('created_at', start.toISOString()).limit(1200),
         supabase.from('user_tool_entries').select('id, tool_type, entry_data, created_at').eq('user_id', user!.id).gte('created_at', start.toISOString()).order('created_at', { ascending: false }).limit(600),
         supabase.from('action_completions' as any).select('id, action_title, action_source, focus_area, found_helpful, completed_at, route').eq('user_id', user!.id).gte('completed_at', start.toISOString()).order('completed_at', { ascending: false }).limit(600),
@@ -736,7 +736,7 @@ export function useProgressStory(range: StoryRange) {
       }
       habitImpacts.sort((a, b) => (b.afterAvg - b.beforeAvg) - (a.afterAvg - a.beforeAvg));
 
-      const entryJourney: JourneyItem[] =current.slice().reverse().slice(0, 24).map((row) => { const kind = historyEntryKind(row); return { id: row.id, date: row.created_at, kind, label: row.title || historyKindLabel(t, kind), detail: cleanDetail(row.opening_answer || row.reflection_text || row.reflection || row.one_sentence), href: `/journal/entry/${row.id}` }; });
+      const entryJourney: JourneyItem[] =current.slice().reverse().slice(0, 24).map((row) => { const kind = historyEntryKind(row); return { id: row.id, date: row.created_at, kind, label: row.title || historyKindLabel(t, kind), detail: cleanDetail(row.opening_answer || row.reflection_text || row.reflection || row.one_sentence || row.free_text || row.trigger_text), href: `/journal/entry/${row.id}` }; });
       const actionJourney: JourneyItem[] = actions.slice(0, 12).map((row) => ({ id: `action-${row.id}`, date: row.completed_at, kind: 'action', label: row.action_title, detail: row.found_helpful === true ? t('progressStory.action.markedHelpful') : row.found_helpful === false ? t('progressStory.action.notDifferent') : t('progressStory.action.completed'), href: null }));
       const journey = [...entryJourney, ...actionJourney].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
 

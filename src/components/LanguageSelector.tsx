@@ -18,7 +18,7 @@ interface LanguageSelectorProps {
 }
 
 export function LanguageSelector({ variant = 'compact', className }: LanguageSelectorProps) {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation('common');
   const { saveLanguage } = useLanguageSync();
   const [open, setOpen] = useState(false);
   
@@ -39,8 +39,9 @@ export function LanguageSelector({ variant = 'compact', className }: LanguageSel
             variant === 'full' && 'w-full justify-start gap-2',
             className
           )}
+          aria-label={t('languagePicker.label', { defaultValue: 'Language: {{language}}', language: currentLanguage.nativeName })}
         >
-          <Globe className="h-4 w-4" />
+          <Globe className="h-4 w-4" aria-hidden="true" />
           {variant === 'full' && (
             <span className="flex items-center gap-2">
               <span>{currentLanguage.flag}</span>

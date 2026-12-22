@@ -253,7 +253,7 @@ const RouteTransition = () => {
   }, [location.pathname, firstPath]);
   useEffect(() => { recordRoute(location.pathname, location.search); }, [location.pathname, location.search]);
   return (
-    <div className="route-frame relative z-10">
+    <div id="route-content" className="route-frame relative z-10">
       <NavigationTracker />
       {/* Keyed by pathname and reset per route: an error in one page's
           render never takes the rest of the app (auth, query cache, the

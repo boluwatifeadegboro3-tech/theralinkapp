@@ -12,8 +12,9 @@ const data = {
     { kind: 'error', at: now, text: 'Error on /my-therapist' },
   ],
 };
+let reply: unknown = data;
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { rpc: () => Promise.resolve({ data, error: null }) },
+  supabase: { rpc: () => Promise.resolve({ data: reply, error: null }) },
 }));
 
 describe('FounderWeek', () => {
@@ -26,5 +27,12 @@ describe('FounderWeek', () => {
     expect(screen.getByText(/1 card checkouts were started/)).toBeInTheDocument();
     expect(screen.getByText('Ada B. paid GBP 60.00')).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('says the numbers could not load instead of crashing the console on an unexpected reply', async () => {
+    reply = [];
+    render(<FounderWeek />);
+    expect(await screen.findByText(/could not load/)).toBeInTheDocument();
+    reply = data;
   });
 });

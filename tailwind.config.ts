@@ -68,6 +68,7 @@ export default {
   			'ink-soft': 'hsl(var(--ink-soft))',
   			'ink-muted': 'hsl(var(--ink-muted))',
   			gold: 'hsl(var(--gold))',
+  			'gold-ink': 'hsl(var(--gold-ink))',
   			rust: 'hsl(var(--rust))',
   			cream: 'hsl(var(--cream))',
   			'cream-deep': 'hsl(var(--cream-deep))',

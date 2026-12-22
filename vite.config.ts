@@ -50,6 +50,38 @@ function publicPageSharePreviews(): Plugin {
   };
 }
 
+// The first photo of the landing and sign-in pages is requested before the app
+// code arrives. The same HTML answers every address, so the choice is made in
+// the page: other screens never download a photo they do not show.
+function firstPhotoPreload(): Plugin {
+  const PHOTOS = { landing: "landing-hero-forest.webp", auth: "auth-misty-river.webp" };
+  return {
+    name: "theralink-first-photo-preload",
+    apply: "build",
+    transformIndexHtml: {
+      order: "post",
+      handler(_html, ctx) {
+        const url = (name: string) => {
+          const file = Object.values(ctx.bundle ?? {}).find((f) => f.type === "asset" && f.names.includes(name));
+          if (!file) throw new Error(`first photo not found in the build: ${name}`);
+          return `/${file.fileName}`;
+        };
+        return [{
+          tag: "script",
+          injectTo: "head-prepend",
+          children: `(function(){var p=location.pathname,h=p==="/"?${JSON.stringify(url(PHOTOS.landing))}:/^\\/auth\\/?$/.test(p)?${JSON.stringify(url(PHOTOS.auth))}:"";if(!h)return;var l=document.createElement("link");l.rel="preload";l.as="image";l.href=h;l.setAttribute("fetchpriority","high");document.head.appendChild(l)})()`,
+        }];
+      },
+    },
+  };
+}
+
+// One lazy-loaded file per language. Read from disk so a newly added language
+// is left out of the offline download without anyone updating a list.
+const LOCALE_CODES = fs.readdirSync(path.resolve(__dirname, "src/i18n/resources"))
+  .map((f) => f.replace(/\.ts$/, ""))
+  .filter((code) => code !== "en");
+
 // Each build gets its own id, baked into the app and written to /version.json.
 // Open tabs compare the two, so a new release is picked up without anyone
 // clearing their browser history, even where no service worker runs.
@@ -75,6 +107,7 @@ export default defineConfig(({ mode }) => ({
     react(),
     mode === "development" && componentTagger(),
     mcpPlugin(),
+    firstPhotoPreload(),
     publicPageSharePreviews(),
     buildVersionFile(),
     VitePWA({
@@ -122,10 +155,10 @@ export default defineConfig(({ mode }) => ({
         // app entirely). Precaching either just makes every visitor's
         // service worker install ~2.6MB of images they will never load.
         //
-        // The 18 non-English locale chunks (src/i18n/index.ts already lazy-
-        // loads only the visitor's own locale at runtime) were previously
-        // precached unconditionally too — ~13-14MB of the ~18.4MB precache
-        // for languages a given visitor almost certainly isn't using. The
+        // Every non-English locale chunk is left out too (src/i18n/index.ts
+        // lazy-loads only the visitor's own). A hand-written list here fell
+        // behind as languages were added, and every visitor was silently
+        // downloading ~17MB of languages they do not read. The
         // existing "static-assets-cache" CacheFirst rule below already
         // caches whichever locale chunk a visitor actually loads on first
         // use, so excluding the rest from the precache costs nothing
@@ -133,7 +166,10 @@ export default defineConfig(({ mode }) => ({
         globIgnores: [
           "og-image.png",
           "theralink-logo-plain.png",
-          "assets/{ar,de,es,fr,hi,id,it,ja,ko,nl,pl,pt,ru,th,tr,uk,vi,zh}-*.js",
+          `assets/{${LOCALE_CODES.join(",")}}-*.js`,
+          // Staff-only screens and the PDF export: fetched when opened.
+          "assets/{Admin,Founder,jspdf,html2canvas}-*.js",
+          "assets/jspdf.*.js",
         ],
         importScripts: ["/sw-push.js"],
         // Let open sessions keep the worker and assets they started with.

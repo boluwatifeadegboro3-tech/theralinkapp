@@ -95,7 +95,7 @@ export default function ClinicalEvidence() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8 max-w-3xl">
         <div className="mb-6">
           <BackToTrust>Back to Trust Centre</BackToTrust>
@@ -172,6 +172,6 @@ export default function ClinicalEvidence() {
           </p>
         </section>
       </div>
-    </div>
+    </main>
   );
 }

@@ -802,7 +802,7 @@ export default function TherapistOnboarding() {
   const stageIndex = Math.max(0, STAGES.findIndex((st) => st.steps.includes(step)));
 
   return (
-    <div className="min-h-screen bg-background lg:flex">
+    <main className="min-h-screen bg-background lg:flex">
       {/* Desktop-only photo panel, same real photo already used on the
           Apply-to-be-a-Therapist page so the two connected flows share one
           visual thread. Mobile keeps today's single-column card wizard
@@ -1451,7 +1451,7 @@ export default function TherapistOnboarding() {
         </div>
       </div>
       </div>
-    </div>
+    </main>
   );
 }
 

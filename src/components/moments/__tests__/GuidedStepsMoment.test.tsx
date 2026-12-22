@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { act, fireEvent, render, screen, waitFor, cleanup } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { MemoryRouter } from 'react-router-dom';
 import { axe } from 'jest-axe';
 import { Wind, PenLine, Compass } from 'lucide-react';
 import '@/i18n';
@@ -23,7 +24,7 @@ import { GuidedStepsMoment, type GuidedStep } from '../GuidedStepsMoment';
 import { PRESSURE_MOMENTS } from '@/pages/moments/pressureMoments';
 import { orderStepsForChoice } from '@/lib/momentChoice';
 
-const show = (steps: GuidedStep[]) => render(<GuidedStepsMoment momentId="test" route="/moments/test" resumeTitle="Test" toolType="test_words" headingPlain="Test" headingEmphasis="Moment" subtitle="" howItWorks="" steps={steps} finishLabel="Finish" doneText="Pause here" />);
+const show = (steps: GuidedStep[], address = '/moments/test') => render(<MemoryRouter initialEntries={[address]}><GuidedStepsMoment momentId="test" route="/moments/test" resumeTitle="Test" toolType="test_words" headingPlain="Test" headingEmphasis="Moment" subtitle="" howItWorks="" steps={steps} finishLabel="Finish" doneText="Pause here" /></MemoryRouter>);
 
 describe('Moment practice and saving', () => {
   it('an instruction advances without a Done/next tap and never invents completed practice', async () => {
@@ -48,6 +49,12 @@ describe('Moment practice and saving', () => {
     expect(screen.getByRole('textbox')).toBeInTheDocument();
     await act(async () => { vi.advanceTimersByTime(60000); });
     expect(screen.queryByTestId('engaged')).toBeNull();
+  });
+
+  it('coming back from writing or Thera asks how you are now instead of starting over', () => {
+    show([{ icon: Wind, label: 'Notice the room', body: 'Look around.' }], '/moments/test?reflect=1');
+    expect(screen.getByTestId('engaged')).toBeInTheDocument();
+    expect(screen.queryByText('Notice the room')).toBeNull();
   });
 
   it('a final choice saves the selected answer, not the previous render', async () => {
@@ -146,7 +153,7 @@ describe('Moment practice and saving', () => {
 
   for (const [id, { meta: _meta, ...props }] of Object.entries(PRESSURE_MOMENTS)) {
     it(`${id} carries the person's choice and exact writing into its own saved entry`, async () => {
-      render(<GuidedStepsMoment {...props} />);
+      render(<MemoryRouter><GuidedStepsMoment {...props} /></MemoryRouter>);
       const expected: Record<string, string> = {};
       // Follow the steps this person would see after tapping each choice's first option.
       const choiceIndex = props.steps.findIndex((s) => s.kind === 'choice' && s.field && (s.optionTags || s.optionKeywords || props.steps.some((x) => x.forOption || x.onlyFor)));

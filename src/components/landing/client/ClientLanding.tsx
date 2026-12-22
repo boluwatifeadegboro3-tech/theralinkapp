@@ -69,6 +69,8 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
       <section aria-labelledby="landing-title" className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden text-white md:min-h-[620px] lg:min-h-[680px]">
         <img src={heroForest} alt="" width={1600} height={1000} fetchPriority="high" className="tl-hero-settle absolute inset-0 -z-10 h-full w-full object-cover" />
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.08)_35%,rgba(10,30,22,.85))]" />
+        {/* The mist is almost white on wide screens, so the words get their own shade. */}
+        <span aria-hidden="true" className="absolute inset-y-0 left-0 -z-10 hidden w-3/4 bg-[linear-gradient(90deg,rgba(10,30,22,.62),rgba(10,30,22,.38)_50%,transparent)] md:block" />
         <div className="mx-auto w-full max-w-6xl px-5 pt-6 md:px-8">
           <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-white/85">{t('clientLanding.chooseOne', 'Choose one to start')}</p>
           <div role="group" aria-label={t('clientLanding.chooseOne', 'Choose one to start')} className="mt-3 flex flex-nowrap gap-1.5 min-[400px]:gap-2">

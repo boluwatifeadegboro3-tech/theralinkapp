@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, ChevronDown } from 'lucide-react';
@@ -27,7 +27,8 @@ export function LegalPage({ title, meta, intro, back = '/', action, children }: 
   const [toc, setToc] = useState<TocItem[]>([]);
 
   useEffect(() => { window.scrollTo(0, 0); }, []);
-  useEffect(() => {
+  // Before first paint, so the list never pushes the text down after it appears.
+  useLayoutEffect(() => {
     const headings = Array.from(body.current?.querySelectorAll('h2') ?? []);
     setToc(headings.map((h, i) => {
       const target = (h.closest('section') as HTMLElement | null) ?? h;
@@ -48,8 +49,8 @@ export function LegalPage({ title, meta, intro, back = '/', action, children }: 
       </div>
 
       {/* Extra wrapper so the app-wide 'fill the width' rule for page > div keeps this column bounded. */}
-      <div><div className="mx-auto w-full max-w-3xl px-4 pb-12 md:px-6">
-        <p className="mt-6 font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#4b7a63]">{t('legalPage.kicker', 'Legal')}</p>
+      <main><div><div className="mx-auto w-full max-w-3xl px-4 pb-12 md:px-6">
+        <p className="mt-6 font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-primary">{t('legalPage.kicker', 'Legal')}</p>
         <h1 className="mt-1.5 font-display text-[32px] leading-[1.1] tracking-tight text-foreground md:text-[40px]">{title}</h1>
         {meta && <p className="mt-2 text-[13px] text-muted-foreground">{meta}</p>}
 
@@ -94,7 +95,7 @@ export function LegalPage({ title, meta, intro, back = '/', action, children }: 
             <Link to="/trust" className="font-semibold text-forest">{t('legalPage.trust', 'Trust Centre')}</Link>
           </p>
         </footer>
-      </div></div>
+      </div></div></main>
     </div>
   );
 }

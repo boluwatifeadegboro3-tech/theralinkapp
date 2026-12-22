@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { canonicalUrl } from '@/lib/shareMeta';
+import { canonicalUrl, fullPageTitle } from '@/lib/shareMeta';
 
 interface PageMeta {
   title: string;
@@ -39,7 +39,7 @@ function ensureMeta(name: string): HTMLMetaElement {
 
 export function usePageMeta({ title, description, noIndex }: PageMeta) {
   useEffect(() => {
-    const fullTitle = `${title} | Theralink`;
+    const fullTitle = fullPageTitle(title);
     const previousTitle = document.title;
     document.title = fullTitle;
 

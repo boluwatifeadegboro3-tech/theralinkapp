@@ -157,7 +157,7 @@ export default function GetHelp() {
               {t('help:resources.helplinesNearYou', 'Helplines near you')}
             </h2>
 
-            <CrisisSupport country={userCountry} onCountryChange={setSelectedCountry} hideDisclaimer />
+            <CrisisSupport country={userCountry} onCountryChange={setSelectedCountry} />
 
           {/* Local Resources */}
           {userCountry && localResources.length > 0 && (

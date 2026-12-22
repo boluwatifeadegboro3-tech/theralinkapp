@@ -60,7 +60,7 @@ export default function RoleSelect() {
       <div className="w-full max-w-md mx-auto flex-1 flex flex-col">
         <div className="mb-8 text-center">
           <h1 className="font-display font-light text-3xl md:text-4xl text-foreground tracking-tight leading-tight">
-            {t('roleSelect.heading')}<em className="text-gold not-italic italic">…</em>
+            {t('roleSelect.heading')}<em className="text-gold-ink not-italic italic">…</em>
           </h1>
           <p className="text-muted-foreground mt-2 text-sm">
             {t('roleSelect.subheading')}

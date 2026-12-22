@@ -52,7 +52,7 @@ export function LifeExperienceStep({ value, onChange, details = {}, onDetailsCha
       <div>
         <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
           {t('onboarding.lifeExperience.headingLead')}{' '}
-          <em className="text-gold not-italic italic">{t('onboarding.lifeExperience.headingEmphasis')}</em>
+          <em className="text-gold-ink not-italic italic">{t('onboarding.lifeExperience.headingEmphasis')}</em>
         </h2>
         <p className="text-xs text-muted-foreground mt-2">
           {t('onboarding.lifeExperience.subtitle')}

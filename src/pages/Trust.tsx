@@ -43,7 +43,7 @@ export default function Trust() {
         title={<>{t('trustCentre.title1', 'Your privacy,')} <span className="italic font-light">{t('trustCentre.title2', 'in plain words.')}</span></>}
         subtitle={t('trustCentre.subtitle', 'How we keep the most personal things you share safe.')}
       />
-      <div className="mx-auto w-full max-w-3xl px-4 pb-10 md:px-6">
+      <main className="mx-auto w-full max-w-3xl px-4 pb-10 md:px-6">
         <ul className="mt-5 grid grid-cols-2 gap-2.5 md:grid-cols-4">
           {promises.map(({ icon: Icon, label }) => (
             <li key={label} className="rounded-[18px] border border-border/70 bg-card p-4">
@@ -92,7 +92,7 @@ export default function Trust() {
         </section>
 
         <p className="mt-5 text-[12px] leading-relaxed text-muted-foreground">{t('trustCentre.disclaimer')}</p>
-      </div>
+      </main>
     </div>
   );
 }
