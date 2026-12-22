@@ -491,3 +491,135 @@ export function PerformancePrep() {
     />
   );
 }
+
+/** Estrangement: think through what contact, if any, feels right. */
+export function ContactDecision() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'contact_decision',
+        title: 'Deciding about contact',
+        summary: 'Think through what kind of contact, if any, feels right with a family member, and what you need to feel safe.',
+        howTo: [
+          'Name who this is about and how things are now.',
+          'Notice the feelings you have about them.',
+          'Choose the kind of contact that fits right now.',
+          'Write the boundaries you would need.',
+        ],
+        fields: [
+          { id: 'who', label: 'Who is this about, and how are things now?', hint: 'For example: my dad, we have not spoken for a year.' },
+          { id: 'feel', label: 'What I feel about them', options: ['Grief', 'Relief', 'Anger', 'Guilt', 'Love', 'Fear', 'Confusion'] },
+          { id: 'contact', label: 'The kind of contact that fits right now', options: ['No contact', 'Occasional message or card', 'Short calls', 'Meeting in a public place', 'Family events only', 'Regular contact'] },
+          { id: 'boundaries', label: 'What I would need for contact to feel okay', hint: 'For example: no talk about my partner, leave if voices are raised.' },
+          { id: 'support', label: 'Who supports me with this', hint: 'A friend, partner or therapist.' },
+        ],
+        saveLabel: 'Save my thoughts',
+      }}
+    />
+  );
+}
+
+/** Co-parenting: write a brief, informative, friendly, firm message (Eddy). */
+export function CoParentingMessage() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'co_parenting_message',
+        title: 'Co-parenting message',
+        summary: 'Write a message to your co-parent that is brief, sticks to facts, stays civil and makes one clear request.',
+        howTo: [
+          'Name what the message is about.',
+          'Write the facts only, about the children.',
+          'Write one clear request or statement.',
+          'Check it for blame, sarcasm or history, and take them out.',
+        ],
+        fields: [
+          { id: 'topic', label: 'What is this about?', options: ['Handover times', 'Holidays', 'School or health', 'Money', 'Rules at each home', 'A change of plan'] },
+          { id: 'facts', label: 'The facts, about the children', hint: 'For example: Mia has a dentist appointment on Tuesday at 4pm.' },
+          { id: 'request', label: 'My clear request or statement', hint: 'For example: Can you take her, or shall I pick her up at 3.30?' },
+          { id: 'check', label: 'Before I send it, I have removed', options: ['Blame', 'Sarcasm', 'The past', 'Comments about them as a person', 'Anything I would not want my child to read'] },
+          { id: 'final', label: 'My final message', hint: 'Short and polite. Read it once more before you send.' },
+        ],
+        saveLabel: 'Save my message',
+      }}
+    />
+  );
+}
+
+/** Perinatal: a gentle check-in on how a new parent is doing. */
+export function NewParentCheck() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'new_parent_check',
+        title: 'New parent check-in',
+        summary: 'Notice how you are really doing since the baby arrived, and what support would help. If anything here worries you, talk to your midwife, health visitor or doctor.',
+        howTo: [
+          'Notice how you have been feeling most days.',
+          'Check your sleep and support.',
+          'Name anything that worries you.',
+          'Choose one thing to ask for this week.',
+        ],
+        fields: [
+          { id: 'feeling', label: 'Most days lately, I have felt', options: ['Okay, mostly', 'Tearful', 'Numb or flat', 'Worried all the time', 'Irritable', 'Disconnected from the baby', 'Happy and tired'] },
+          { id: 'sleep', label: 'My sleep and rest', options: ['Getting some rest', 'Broken but manageable', 'Cannot sleep even when I could', 'Exhausted all the time'] },
+          { id: 'worry', label: 'Anything that worries me', hint: 'Including frightening thoughts. These are common and treatable. Saying them to a professional will not make them happen.' },
+          { id: 'ask', label: 'One thing I will ask for this week', options: ['Someone to take a night feed', 'A meal or shopping', 'Time to shower or nap', 'A walk with a friend', 'To talk to my health visitor or doctor'] },
+        ],
+        saveLabel: 'Save',
+      }}
+    />
+  );
+}
+
+/** Parenting stress: plan a repair after shouting or a hard moment. */
+export function RepairWithChild() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'repair_with_child',
+        title: 'Repair with my child',
+        summary: 'After shouting or a hard moment with your child, plan how to come back together. Repair matters more than never getting it wrong.',
+        howTo: [
+          'Name what happened, briefly.',
+          'Notice what was going on for you.',
+          'Plan what you will say to your child.',
+          'Choose one thing that might help next time.',
+        ],
+        fields: [
+          { id: 'what', label: 'What happened?', hint: 'For example: I shouted at bedtime when he would not get in bed.' },
+          { id: 'me', label: 'What was going on for me', options: ['Tired', 'Stressed about work or money', 'Running late', 'Already overwhelmed', 'Reminded of my own childhood'] },
+          { id: 'say', label: 'What I will say', hint: 'For example: I am sorry I shouted. I was tired and it was not your fault. I love you.' },
+          { id: 'next', label: 'One thing that might help next time', options: ['Start bedtime earlier', 'Take a breath before responding', 'Prepare the night before', 'Ask for help at that time', 'A short break for me first'] },
+        ],
+        saveLabel: 'Save',
+      }}
+    />
+  );
+}
+
+/** Carers: see what you carry and what could be shared. */
+export function CarerLoad() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'carer_load',
+        title: 'What I carry',
+        summary: 'List what you do as a carer, notice what is wearing you down, and choose something to share or a break to protect.',
+        howTo: [
+          'Write who you care for.',
+          'Tick the things you do.',
+          'Pick one task someone else could take on.',
+          'Choose one break or thing just for you.',
+        ],
+        fields: [
+          { id: 'who', label: 'Who do I care for?', hint: 'For example: my mum, who has dementia.' },
+          { id: 'tasks', label: 'What I do', options: ['Personal care', 'Medication', 'Appointments', 'Shopping and meals', 'Money and paperwork', 'Emotional support', 'Night-time care', 'Constant worrying'] },
+          { id: 'share', label: 'One task someone else could take, and who I could ask', hint: 'For example: my brother could do the weekly shop.' },
+          { id: 'break', label: 'One break or thing just for me', options: ['A walk', 'Time with a friend', 'A class or hobby', 'Respite care', 'A carers\' group', 'My own doctor\'s appointment'] },
+        ],
+        saveLabel: 'Save',
+      }}
+    />
+  );
+}
