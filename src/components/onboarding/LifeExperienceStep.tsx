@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { Check, ChevronDown, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
@@ -60,9 +60,10 @@ export function LifeExperienceStep({ value, onChange, details = {}, onDetailsCha
       </div>
 
       <div className="space-y-5 max-h-[55vh] overflow-y-auto pr-1 -mr-1">
-        {LIFE_EXPERIENCE_GROUPS.map((group) => (
+        {LIFE_EXPERIENCE_GROUPS.map((group, i) => (
           <GroupBlock
             key={group.id}
+            index={i}
             group={group}
             byGroup={byGroup}
             toggle={toggle}
@@ -86,9 +87,10 @@ interface GroupBlockProps {
   onToggleOpen: () => void;
   details: Record<string, string>;
   onDetailsChange?: (next: Record<string, string>) => void;
+  index?: number;
 }
 
-function GroupBlock({ group, byGroup, toggle, open, onToggleOpen, details, onDetailsChange }: GroupBlockProps) {
+function GroupBlock({ index = 0, group, byGroup, toggle, open, onToggleOpen, details, onDetailsChange }: GroupBlockProps) {
   const { t } = useTranslation('common');
   const [custom, setCustom] = useState('');
   const items = byGroup.get(group.id);
@@ -100,7 +102,7 @@ function GroupBlock({ group, byGroup, toggle, open, onToggleOpen, details, onDet
     setCustom('');
   };
   return (
-    <div className="rounded-2xl border border-card-border/70 bg-card px-4">
+    <div style={{ '--i': index } as CSSProperties} className="tl-opt-in rounded-2xl border border-card-border/70 bg-card px-4">
       <button
         type="button"
         onClick={onToggleOpen}
@@ -113,17 +115,18 @@ function GroupBlock({ group, byGroup, toggle, open, onToggleOpen, details, onDet
         </span>
         <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} />
       </button>
-      {open && <div className="space-y-2 pb-3">
+      {open && <div className="tl-step-enter space-y-2 pb-3">
       <div className="grid grid-cols-1 gap-1.5">
-        {group.items.map((item) => {
+        {group.items.map((item, i) => {
           const active = byGroup.get(group.id)?.has(item.id) ?? false;
           return (
             <button
               key={item.id}
               type="button"
               onClick={() => toggle(group.id, item.id)}
+              style={{ '--i': i } as CSSProperties}
               className={cn(
-                'w-full flex items-center gap-2 text-left px-4 py-3 rounded-xl border text-sm font-medium font-sans transition-colors',
+                'tl-opt-in w-full flex items-center gap-2 text-left px-4 py-3 rounded-xl border text-sm font-medium font-sans transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.98]',
                 active
                   ? 'border-forest bg-forest text-forest-foreground'
                   : 'border-card-border bg-muted/40 text-foreground hover:border-forest/40',

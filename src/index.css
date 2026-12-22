@@ -819,3 +819,24 @@ html[data-public-landing='true'] {
 }
 .tl-heartbeat { animation: tl-beat 1.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .tl-heartbeat { animation: none; } }
+
+/* ── Landing and onboarding motion ─────────────────────────────────────
+   Calm, short and one-directional. Scroll reveals are switched on only
+   once JavaScript runs (html.motion-ok), so the baked HTML that crawlers
+   and no-JS readers get is never hidden. */
+@keyframes tl-rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes tl-hero-settle { from { transform: scale(1.08); } to { transform: scale(1); } }
+.tl-rise-in { animation: tl-rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 110ms + 120ms); }
+.tl-hero-settle { animation: tl-hero-settle 2.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tl-opt-in { animation: tl-rise-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 45ms + 80ms); }
+html.motion-ok .tl-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+html.motion-ok .tl-reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .tl-rise-in, .tl-hero-settle, .tl-opt-in { animation: none; }
+  html.motion-ok .tl-reveal { opacity: 1; transform: none; transition: none; }
+}
