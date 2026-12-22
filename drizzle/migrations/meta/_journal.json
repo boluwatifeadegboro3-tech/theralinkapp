@@ -673,6 +673,13 @@
       "when": 1797920530807,
       "tag": "0095_share_new_entries_by_default",
       "breakpoints": true
+    },
+    {
+      "idx": 96,
+      "version": "7",
+      "when": 1797927798100,
+      "tag": "0096_apply_pending_sharing_default_grants",
+      "breakpoints": true
     }
   ]
 }
