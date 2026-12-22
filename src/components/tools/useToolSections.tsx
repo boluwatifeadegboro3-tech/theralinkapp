@@ -21,7 +21,7 @@ import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNe
 import { SleepWindDown } from './sleep';
 import { RejectionReframe } from './rejection';
 import { ButterflyTap, ParkTheWorry, OneSmallWin, ReachOutDraft } from './new-exercises/quickReliefExtra';
-import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, ContactDecision, CoParentingMessage, NewParentCheck, RepairWithChild, CarerLoad, SensoryProfile, RejectionCheck, AdjustmentsPlan, LookingBack } from './new-exercises/clinicalExercises';
+import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, ContactDecision, CoParentingMessage, NewParentCheck, RepairWithChild, CarerLoad, SensoryProfile, RejectionCheck, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses } from './new-exercises/clinicalExercises';
 import { KindToYourself, TestAWorry, SolveOneProblem, UnderTheAnger, LetterToSomeoneYouMiss, ComparisonCheck, AskForWhatYouNeed, ThreeGoodThings } from './new-exercises/moreExercises';
 
 export interface ToolDef {
@@ -119,6 +119,10 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'adhd-day-setup', component: <AdhdDaySetup /> },
       { id: 'energy-and-masking', component: <EnergyAndMasking /> },
       { id: 'drinking-check', component: <DrinkingCheck /> },
+      { id: 'relapse-plan', component: <RelapsePlan /> },
+      { id: 'gambling-barriers', component: <GamblingBarriers /> },
+      { id: 'screen-reset', component: <ScreenReset /> },
+      { id: 'loved-one-uses', component: <LovedOneUses /> },
       { id: 'prepare-for-appointment', component: <PrepareForAppointment /> },
       { id: 'after-job-loss', component: <AfterJobLoss /> },
       { id: 'new-parent-check', component: <NewParentCheck /> },
@@ -283,11 +287,11 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'new-habit',
-    toolIds: ['habit-tracker', 'micro-goals', 'change-readiness', 'values-compass', 'drinking-check'],
+    toolIds: ['habit-tracker', 'micro-goals', 'change-readiness', 'values-compass', 'drinking-check', 'relapse-plan', 'gambling-barriers', 'screen-reset'],
   },
   {
     id: 'relationships',
-    toolIds: ['boundary-builder', 'communication-templates', 'social-confidence', 'after-social-event', 'performance-prep', 'attachment-styles', 'lonely-ease', 'reach-out', 'jealousy-settle', 'after-argument-cool', 'homesick-comfort', 'ask-for-what-you-need', 'under-the-anger', 'after-betrayal', 'needs-you-missed', 'contact-decision', 'co-parenting-message', 'repair-with-child'],
+    toolIds: ['boundary-builder', 'communication-templates', 'social-confidence', 'after-social-event', 'performance-prep', 'attachment-styles', 'lonely-ease', 'reach-out', 'jealousy-settle', 'after-argument-cool', 'homesick-comfort', 'ask-for-what-you-need', 'under-the-anger', 'after-betrayal', 'needs-you-missed', 'contact-decision', 'co-parenting-message', 'repair-with-child', 'loved-one-uses'],
   },
   {
     id: 'therapy-prep',

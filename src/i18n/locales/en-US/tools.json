@@ -326,6 +326,26 @@
             "title": "Adjustments I need",
             "description": "What would help at work or study, and how to ask",
             "time": "6 min"
+          },
+          "relapse-plan": {
+            "title": "Relapse prevention plan",
+            "description": "Protect the changes you are making",
+            "time": "8 min"
+          },
+          "gambling-barriers": {
+            "title": "Gambling barriers",
+            "description": "Put time and distance between urge and bet",
+            "time": "6 min"
+          },
+          "screen-reset": {
+            "title": "Screen reset",
+            "description": "Make it easier to put your phone down",
+            "time": "5 min"
+          },
+          "loved-one-uses": {
+            "title": "When someone I love uses",
+            "description": "Boundaries, self-care and what to say",
+            "time": "7 min"
           }
         }
       },
