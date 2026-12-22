@@ -1258,30 +1258,6 @@ export type Database = {
         }
         Relationships: []
       }
-      client_privacy_settings: {
-        Row: {
-          share_check_ins: boolean
-          share_moments: boolean
-          share_practices: boolean
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          share_check_ins?: boolean
-          share_moments?: boolean
-          share_practices?: boolean
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          share_check_ins?: boolean
-          share_moments?: boolean
-          share_practices?: boolean
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
       client_requests: {
         Row: {
           client_user_id: string
@@ -8990,10 +8966,6 @@ export type Database = {
           id: string
         }[]
       }
-      get_sharing_default_since: {
-        Args: Record<PropertyKey, never>
-        Returns: string
-      }
       get_subscription_status_for_admin: {
         Args: { p_user_id?: string }
         Returns: {
@@ -9258,10 +9230,6 @@ export type Database = {
       set_own_discoverability: {
         Args: { _discoverable: boolean }
         Returns: boolean
-      }
-      set_client_privacy: {
-        Args: { p_kind: string; p_share: boolean }
-        Returns: Json
       }
       share_my_earlier_entries: {
         Args: Record<PropertyKey, never>
