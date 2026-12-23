@@ -31,6 +31,6 @@ describe('Get help page', () => {
     render(<GetHelp />);
     for (const n of ['112', '911', '999', '000']) expect(document.querySelector(`a[href="tel:${n}"]`)).not.toBeNull();
     fireEvent.click(await screen.findByText('Ghana'));
-    expect(await screen.findByRole('link', { name: /Mental Health Authority on/ })).toHaveAttribute('href', 'tel:+233302662626');
+    expect(await screen.findByRole('link', { name: /Mental Health Authority on/ })).toHaveAttribute('href', 'tel:0800678678');
   });
 });
