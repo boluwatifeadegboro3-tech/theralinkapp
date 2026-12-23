@@ -7,15 +7,15 @@ const brief = {
   safety: ['Open flag: Tue 4 Mar: Hopeless wording'],
   week: 'A hard start at work; steadier from Thursday.',
   days: [
-    { day: 'Tue 4 Mar', text: 'Froze when the manager asked for the update.', felt: ['anxious'], body: ['chest'], tried: ['Before a hard conversation'], after: ['felt better'], quiet: false },
-    { day: 'Wed 5 Mar', text: 'Nothing shared.', felt: [], body: [], tried: [], after: [], quiet: true },
+    { day: 'Tue 4 Mar', text: 'Froze when the manager asked for the update.', felt: ['anxious'], quiet: false },
+    { day: 'Wed 5 Mar', text: 'Nothing shared.', felt: [], quiet: true },
   ],
   quotes: [{ text: 'I froze again', source: 'Check-in · Tue 4 Mar' }],
   goingOn: [{ tag: '4 of 6', text: 'Work pressure' }, { tag: 'New', text: 'Their sister came up' }],
   triggers: [{ tag: 'Tue 4 Mar', text: 'Asked for figures in front of the team, then froze.' }],
   patterns: [{ tag: '3 days', text: 'Checks work email late at night.' }],
   helping: [{ tag: 'Person', text: 'Telling their sister.' }],
-  progress: [{ tag: 'Moving', text: 'Asked for more notice.' }],
+  progress: [{ tag: 'Moving', text: 'Asked for more notice.', source: 'Your note · Mon 2 Mar' }],
   discuss: ['What made Tuesday possible'],
   mayNotSay: [{ tag: 'Hard to say', text: 'Sundays feel heavy and they do not know why.' }],
   bring: [{ from: 'them' as const, text: 'The argument with my sister' }],
@@ -38,6 +38,7 @@ describe('SessionBriefView', () => {
     expect(screen.getByText(/Sundays feel heavy/)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Tue 4 Mar' })).toBeInTheDocument();
     for (const name of ['Quick overview', 'Triggers', 'Patterns', 'What is helping', 'Progress since last session']) expect(screen.getByRole('heading', { name })).toBeInTheDocument();
+    expect(screen.getByText('Your note · Mon 2 Mar')).toBeInTheDocument();
     expect(screen.getByText('What made Tuesday possible')).toBeInTheDocument();
     expect(screen.getByText('anxious')).toBeInTheDocument();
     expect(screen.getByText('Nothing shared')).toBeInTheDocument();

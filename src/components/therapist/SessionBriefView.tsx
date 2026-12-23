@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { ChevronDown, Eye, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import type { BriefDay, SessionBrief } from '@/lib/sessionBrief';
+import type { BriefDay, SessionBrief, SourcedLine } from '@/lib/sessionBrief';
 
 const eyebrow = 'mb-3 font-sans text-[11.5px] font-bold uppercase tracking-[0.14em] text-sage';
 const card = 'rounded-[22px] border border-card-border bg-card p-5 sm:p-6';
@@ -25,7 +25,7 @@ function Fold({ title, hint, items }: { title: string; hint: string; items: stri
   );
 }
 
-function Tagged({ id, title, items }: { id: string; title: string; items: { tag: string; text: string }[] }) {
+function Tagged({ id, title, items }: { id: string; title: string; items: SourcedLine[] }) {
   if (!items.length) return null;
   return (
     <section className={card} aria-labelledby={id}>
@@ -34,7 +34,10 @@ function Tagged({ id, title, items }: { id: string; title: string; items: { tag:
         {items.map((g, i) => (
           <li key={i} className="flex gap-3 py-3 text-[14.5px] leading-relaxed text-foreground first:pt-0 last:pb-0">
             {g.tag && <span className="h-fit min-w-[84px] shrink-0 rounded-full bg-sage-pale px-2.5 py-0.5 text-center text-[12px] font-bold text-forest">{g.tag}</span>}
-            <span className="min-w-0 break-words">{g.text}</span>
+            <span className="min-w-0 break-words">
+              {g.text}
+              {g.source && <span className="mt-1 block text-[12.5px] text-muted-foreground">{g.source}</span>}
+            </span>
           </li>
         ))}
       </ul>
@@ -42,7 +45,7 @@ function Tagged({ id, title, items }: { id: string; title: string; items: { tag:
   );
 }
 
-/** One day of their week: what happened, then the feelings they chose and what they tried. */
+/** One day of their week: what happened, then the feelings they chose. */
 function Day({ d }: { d: BriefDay }) {
   const { t } = useTranslation('therapist');
   if (d.quiet) return (
@@ -51,11 +54,6 @@ function Day({ d }: { d: BriefDay }) {
       <span>{t('sessionBrief.quietDay', 'Nothing shared')}</span>
     </li>
   );
-  const facts = [
-    { label: t('sessionBrief.dayBody', 'In their body'), items: d.body },
-    { label: t('sessionBrief.dayTried', 'What they tried'), items: d.tried },
-    { label: t('sessionBrief.dayAfter', 'Afterwards'), items: d.after },
-  ].filter((f) => f.items.length > 0);
   return (
     <li className="flex flex-col gap-x-4 gap-y-1 py-4 sm:flex-row">
       <h5 className="font-sans text-[14px] font-semibold text-forest sm:w-[88px] sm:shrink-0">{d.day}</h5>
@@ -66,11 +64,6 @@ function Day({ d }: { d: BriefDay }) {
             {d.felt.map((f) => <li key={f} className="rounded-full bg-sage-pale px-2.5 py-0.5 text-[12.5px] font-medium text-forest">{f}</li>)}
           </ul>
         )}
-        {facts.map((f) => (
-          <p key={f.label} className="text-[13.5px] leading-relaxed text-muted-foreground">
-            <span className="font-semibold text-foreground/80">{f.label}:</span> {f.items.join(', ')}
-          </p>
-        ))}
       </div>
     </li>
   );

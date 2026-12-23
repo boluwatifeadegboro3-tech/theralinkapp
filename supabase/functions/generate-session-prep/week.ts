@@ -236,13 +236,10 @@ export function weekLines(week: Week, told: Map<string, string> = new Map()): st
     if (r.kind === 'quiet') return `- ${r.label} | Nothing shared.`;
     if (r.kind === 'earlier') return `- ${r.label} | Shared on ${r.count} earlier ${r.count === 1 ? 'day' : 'days'}. Open their shared entries to read them.`;
     const d = r.day;
-    const story = told.get(d.label.toLowerCase()) || quoteDay(d) || (d.tried.length ? 'No words shared, only what they used.' : 'Checked in without a note.');
+    const story = told.get(d.label.toLowerCase()) || quoteDay(d) || (d.tried.length ? `No words shared. Used: ${d.tried.join(', ')}.` : 'Checked in without a note.');
     return [
       `- ${d.label}`, cell(story),
       ...(d.felt.length ? [`Felt: ${cell(d.felt.join(', '))}`] : []),
-      ...(d.body.length ? [`Body: ${cell(d.body.join(', '))}`] : []),
-      ...(d.tried.length ? [`Tried: ${cell(d.tried.join(', '))}`] : []),
-      ...(d.after.length ? [`After: ${cell(d.after.join(', '))}`] : []),
     ].join(' | ');
   });
 }

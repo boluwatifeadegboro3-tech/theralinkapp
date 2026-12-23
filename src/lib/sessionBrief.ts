@@ -8,12 +8,12 @@ export interface BriefDay {
   day: string;
   text: string;
   felt: string[];
-  body: string[];
-  tried: string[];
-  after: string[];
   /** Nothing was shared on this day, or run of days. */
   quiet: boolean;
 }
+
+/** A line that says where it came from. */
+export interface SourcedLine { tag: string; text: string; source?: string }
 
 export interface SessionBrief {
   safety: string[];
@@ -26,8 +26,8 @@ export interface SessionBrief {
   /** What set things off, what keeps repeating, what helps, and what has moved. Empty for older briefs. */
   triggers: { tag: string; text: string }[];
   patterns: { tag: string; text: string }[];
-  helping: { tag: string; text: string }[];
-  progress: { tag: string; text: string }[];
+  helping: SourcedLine[];
+  progress: SourcedLine[];
   /** Things they may forget or find hard to say. */
   mayNotSay: { tag: string; text: string }[];
   bring: { from: 'them' | 'you'; text: string }[];
@@ -99,6 +99,11 @@ const tagged = (lines: string[]) => lines.filter((l) => l.startsWith('- ')).map(
   return m ? { tag: m[1].trim(), text: m[2].trim() } : { tag: '', text: l.slice(2).trim() };
 }).filter((g) => g.text && g.tag.toLowerCase() !== 'quiet' && !EMPTY_LINES.some((re) => re.test(g.text)));
 
+const sourced = (lines: string[]): SourcedLine[] => tagged(lines).slice(0, 5).map(({ tag, text }) => {
+  const [body, source] = text.split(/\s+\|\s+/);
+  return source ? { tag, text: body, source } : { tag, text: body };
+});
+
 const DAY_LINE = /^-\s*([^|]{3,40}?)\s*\|\s*(.+)$/;
 
 function parseDay(line: string): BriefDay | null {
@@ -106,7 +111,7 @@ function parseDay(line: string): BriefDay | null {
   if (!m) return null;
   const [text, ...facts] = m[2].split(/\s+\|\s+/);
   const fact = (name: string) => (facts.find((f) => f.toLowerCase().startsWith(`${name}:`)) ?? '').slice(name.length + 1).split(',').map((x) => x.trim()).filter(Boolean);
-  return { day: m[1].trim(), text: text.trim(), felt: fact('felt'), body: fact('body'), tried: fact('tried'), after: fact('after'), quiet: /^nothing shared\.?$/i.test(text.trim()) };
+  return { day: m[1].trim(), text: text.trim(), felt: fact('felt'), quiet: /^nothing shared\.?$/i.test(text.trim()) };
 }
 
 export function parseSessionBrief(raw: string | null | undefined): SessionBrief | null {
@@ -158,8 +163,8 @@ export function parseSessionBrief(raw: string | null | undefined): SessionBrief 
     goingOn: tagged(sections.get('going') ?? []).slice(0, 4),
     triggers: tagged(sections.get('triggers') ?? []).slice(0, 4),
     patterns: tagged(sections.get('patterns') ?? []).slice(0, 4),
-    helping: tagged(sections.get('helping') ?? []).slice(0, 4),
-    progress: tagged(sections.get('progress') ?? []).slice(0, 4),
+    helping: sourced(sections.get('helping') ?? []),
+    progress: sourced(sections.get('progress') ?? []),
     mayNotSay: tagged(sections.get('mayNot') ?? []).slice(0, 3),
     bring,
     focus: /written suggestions are unavailable/i.test(focus) ? '' : focus,

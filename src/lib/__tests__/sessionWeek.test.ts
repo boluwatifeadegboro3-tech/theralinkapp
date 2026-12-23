@@ -61,8 +61,8 @@ describe('their week, day by day', () => {
     const text = buildFallbackBrief({
       client: { name: 'Jordan', goals: [] }, sinceLastSessionLabel: 'Mon 2 Mar',
       measurementSummary: { checkInCount90Days: 2, checkInsSinceLastSession: 2, dominantEmotionWords: [] },
-      inTheirWords: [], practices: { sent: 2, completed: 1, overdue: [], items: [] }, toolsUsed: [],
-      clientTopics: ['The meeting'], therapistTopics: [], carriedFromLastNote: [],
+      inTheirWords: [], practices: { sent: 2, completed: 1, overdue: [], items: ['Ten minute walk: Completed; they wrote: "Went with my sister."'] }, toolsUsed: [],
+      clientTopics: ['The meeting'], therapistTopics: [], carriedFromLastNote: ['Try telling her'],
       plan: { workingOn: 'Speaking up', approach: '', betweenSessions: '', reviewDate: '', goals: ['Goal "Ask for help": working on it'] },
       risk: { activeRiskFlags: [], recentResolvedRiskFlags: [], safeguardingAlerts: [] }, lowestDays: [], clinicalTimeline: [], week,
     }).replace(/^Focus: .*$/m, '$&\n- Discuss: The freeze');
@@ -70,7 +70,10 @@ describe('their week, day by day', () => {
     expect(b.triggers).toEqual([{ tag: 'Fri 6 Mar', text: 'Her text at breakfast' }]);
     expect(b.patterns).toEqual([]); // nothing came up on two separate days
     expect(b.helping[0].text).toContain('Hard conversation: felt better');
-    expect(b.progress.map((p) => p.tag)).toEqual(['Practices', 'Goal']);
+    expect(b.helping[0]).toMatchObject({ source: 'Fri 6 Mar' });
+    expect(b.helping[0].text).toContain('Need to tell her before Friday');
+    expect(b.progress.map((p) => [p.tag, p.source])).toEqual([['Last time', 'Your last note'], ['Practice', 'Practice you set'], ['Goal', 'Plan']]);
+    expect(text).not.toMatch(/Body:|Tried:|After:/);
     expect(b.bring[0].text).toBe('The meeting');
     expect(b.discuss).toEqual(['The freeze']);
     expect(b.plan[0]).toBe('Working on: Speaking up');
