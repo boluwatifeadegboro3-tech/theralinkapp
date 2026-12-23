@@ -75,7 +75,6 @@
   "questionnaire": {
     "introWho5": "Over the last 2 weeks, how much of the time...",
     "introDass21": "Over the past week, please rate how much each statement applied to you:",
-    "introCore10": "Over the last week, how true were the following for you?",
     "introDefault": "Over the last 2 weeks, how often have you been bothered by:",
     "importantQuestion": "Important Question",
     "selfHarmNotice": "If you're having thoughts of self-harm, please reach out for support right now. Tap below to find crisis resources for your country, or contact your local emergency services.",
@@ -120,7 +119,6 @@
     "scoredRange": "each scored 0–{{max}}, max {{maxScore}}.",
     "higherScoresBetter": "Higher scores indicate better wellbeing.",
     "threeSubscales": "Three subscales: Depression, Anxiety, and Stress.",
-    "core10Range": "Mean score of ≤1.0 is within healthy range.",
     "privacyNote": "Your responses are private and only visible to you and any therapist you're connected with.",
     "previousResult": "Previous result",
     "cancel": "Cancel",
@@ -128,19 +126,13 @@
       "depression": "Depression",
       "anxiety": "Anxiety",
       "wellbeing": "Wellbeing",
-      "dass21": "Depression · Anxiety · Stress",
-      "core10": "Psychological distress",
-      "ors": "Session outcome",
-      "srs": "Therapeutic alliance"
+      "dass21": "Depression · Anxiety · Stress"
     },
     "descriptions": {
       "phq9": "Patient Health Questionnaire-9. Gold-standard depression screening",
       "gad7": "Generalized Anxiety Disorder-7. Validated anxiety severity measure",
       "who5": "WHO Wellbeing Index. Positive psychological wellbeing",
-      "dass21": "DASS-21. Three validated subscales in one comprehensive assessment",
-      "core10": "CORE-10. BACP-aligned distress measure widely used in UK therapy",
-      "ors": "ORS. Quick 4-item outcome measure for the start of each session",
-      "srs": "SRS. Quick 4-item alliance measure for the end of each session"
+      "dass21": "DASS-21. Three validated subscales in one comprehensive assessment"
     }
   },
   "clinicalInfo": {
@@ -163,21 +155,6 @@
       "name": "DASS-21",
       "fullName": "Depression Anxiety Stress Scales (21-item)",
       "description": "Measures depression, anxiety, and stress across three validated subscales"
-    },
-    "core10": {
-      "name": "CORE-10",
-      "fullName": "Clinical Outcomes in Routine Evaluation (10-item)",
-      "description": "A BACP-aligned measure of general psychological distress, widely used in UK therapy"
-    },
-    "ors": {
-      "name": "ORS",
-      "fullName": "Outcome Rating Scale",
-      "description": "A brief 4-item visual analog measure of client functioning. Designed for the start of each session"
-    },
-    "srs": {
-      "name": "SRS",
-      "fullName": "Session Rating Scale",
-      "description": "A brief 4-item visual analog measure of therapeutic alliance. Designed for the end of each session"
     }
   },
   "clinicalQuestions": {
@@ -230,30 +207,6 @@
       "19": "I was aware of the action of my heart in the absence of physical exertion (e.g., sense of heart rate increase, heart missing a beat)",
       "20": "I felt scared without any good reason",
       "21": "I felt that life was meaningless"
-    },
-    "core10": {
-      "1": "I have felt OK about myself",
-      "2": "I have felt unable to stop sad feelings",
-      "3": "I have been troubled by physical aches and pains",
-      "4": "I have felt frightened or full of dread",
-      "5": "I have felt able to cope when things go wrong",
-      "6": "I have been troubled by unwanted thoughts, feelings or memories",
-      "7": "I have felt not wanted by anyone",
-      "8": "I have had thoughts of hurting myself",
-      "9": "I have felt like screaming or crying",
-      "10": "I have felt like things are hopeless"
-    },
-    "ors": {
-      "1": "Individually. Personal wellbeing",
-      "2": "Interpersonally. How well things are going in close relationships",
-      "3": "Socially. Satisfaction with work, school, friendships",
-      "4": "Overall. General sense of wellbeing"
-    },
-    "srs": {
-      "1": "Relationship. I felt heard, understood, and respected",
-      "2": "Goals and Topics. We worked on and talked about what I wanted",
-      "3": "Approach or Method. The therapist's approach is a good fit for me",
-      "4": "Overall. Overall, today's session was right for me"
     }
   },
   "clinicalOptions": {
@@ -270,16 +223,7 @@
       "someDegree": "Applied to me to some degree, or some of the time",
       "considerableDegree": "Applied to me to a considerable degree, or a good part of the time",
       "veryMuch": "Applied to me very much, or most of the time"
-    },
-    "core10": {
-      "notAtAll": "Not at all",
-      "onlyOccasionally": "Only occasionally",
-      "sometimes": "Sometimes",
-      "often": "Often",
-      "mostOrAll": "Most or all of the time"
-    },
-    "vasMin": "Not at all",
-    "vasMax": "Very much"
+    }
   },
   "clinicalSeverity": {
     "who5": {
@@ -304,9 +248,6 @@
     "dass21AnxietyElevated": "Anxiety subscale is {{severity}}. Breathing and grounding tools may help manage symptoms.",
     "dass21StressElevated": "Stress subscale is {{severity}}. Try the energy audit and boundary builder tools.",
     "dass21AllNormal": "All three subscales are in the normal range. Keep monitoring over time.",
-    "core10Healthy": "Your distress is within the healthy range. Continue with self care and your current support.",
-    "core10Moderate": "Moderate distress detected. Therapeutic tools and regular check ins can help.",
-    "core10SevereA": "Your score suggests significant distress. We strongly recommend speaking with a therapist.",
     "crisisLineNotice": "If you have thoughts of self-harm, please reach out to a crisis line immediately.",
     "phqGadMinimal": "Your symptoms are minimal. Continue with your current self care practices.",
     "phqGadMildA": "Consider practicing daily mindfulness or relaxation techniques.",

@@ -322,7 +322,7 @@
       "assessments": {
         "label": "Àwọn Àyẹ̀wò Ìṣègùn",
         "subtitle": "Àwọn àyẹ̀wò ìlera ọpọlọ tí a fọwọ́sí",
-        "info": "Àwọn àyẹ̀wò tí a ṣètò, tí a fọwọ́sí ní ìṣègùn (PHQ-9, GAD-7, CORE-10 àti síi) láti wọn ìlera ọpọlọ rẹ ní àkókò.",
+        "info": "Àwọn àyẹ̀wò tí a ṣètò, tí a fọwọ́sí ní ìṣègùn (PHQ-9, GAD-7 àti síi) láti wọn ìlera ọpọlọ rẹ ní àkókò.",
         "tools": {
           "phq9": {
             "title": "PHQ-9. Ìsoríkọ́",
@@ -343,21 +343,6 @@
             "title": "DASS-21. Ìsoríkọ́, Àníyàn & Másùnmáwo",
             "description": "Ìwòye jíjinlẹ̀ sí i nígbà tí másùnmáwo, ìmọ̀lára rírẹlẹ̀ àti másùnmáwo bá dàpọ̀. Ó ń fún àbájáde ọ̀tọ̀ọ̀tọ̀ fún ọ̀kọ̀ọ̀kan.",
             "time": "5 ìṣ"
-          },
-          "core10": {
-            "title": "CORE-10. Ìnira ọpọlọ",
-            "description": "Ṣàyẹ̀wò ìnira gbogbogbò àti bí o ṣe ń dojúkọ ojoojúmọ́. A ń lò ó lọ́pọ̀lọpọ̀ nínú ìtọ́jú ní UK.",
-            "time": "3 ìṣ"
-          },
-          "ors": {
-            "title": "ORS. Ìwọ̀n Ìtẹ́wọ́gbà Àbájáde",
-            "description": "Bí ìgbésí ayé ara ẹni rẹ, ìbáṣepọ̀ àti ìlànà ojoojúmọ́ rẹ ṣe ń lọ. Ó dára jùlọ láti ṣe kí ìpàdé ìtọ́jú tó bẹ̀rẹ̀.",
-            "time": "1 ìṣ"
-          },
-          "srs": {
-            "title": "SRS. Ìwọ̀n Ìtẹ́wọ́gbà Ìpàdé",
-            "description": "Bí ìpàdé ìtọ́jú rẹ kẹ́yìn ṣe rí: gbígbọ́, àwọn góńgó àti ìlànà. Ó dára jùlọ láti ṣe lẹ́sẹ̀kẹsẹ̀ lẹ́yìn ìpàdé.",
-            "time": "1 ìṣ"
           },
           "assessment-history": {
             "title": "Wo ìtàn àyẹ̀wò",

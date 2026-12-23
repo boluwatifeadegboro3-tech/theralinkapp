@@ -322,7 +322,7 @@
       "assessments": {
         "label": "Kliniska bedömningar",
         "subtitle": "Validerade screeningar för psykisk hälsa",
-        "info": "Standardiserade, kliniskt validerade bedömningar (PHQ-9, GAD-7, CORE-10 och mer) för att mäta din psykiska hälsa över tid.",
+        "info": "Standardiserade, kliniskt validerade bedömningar (PHQ-9, GAD-7 och mer) för att mäta din psykiska hälsa över tid.",
         "tools": {
           "phq9": {
             "title": "PHQ-9. Depression",
@@ -343,21 +343,6 @@
             "title": "DASS-21. Depression, ångest och stress",
             "description": "En djupare titt när stress, nedstämdhet och spänning är blandade. Ger ett separat resultat för varje.",
             "time": "5 min"
-          },
-          "core10": {
-            "title": "CORE-10. Psykologisk stress",
-            "description": "Kontrollerar allmän stress och hur du hanterar dagen. Används flitigt inom brittisk terapi.",
-            "time": "3 min"
-          },
-          "ors": {
-            "title": "ORS. Outcome Rating Scale",
-            "description": "Hur ditt personliga liv, dina relationer och rutiner går. Görs bäst före en terapisession.",
-            "time": "1 min"
-          },
-          "srs": {
-            "title": "SRS. Session Rating Scale",
-            "description": "Hur din senaste terapisession kändes: att bli hörd, mål och tillvägagångssätt. Görs bäst direkt efter en session.",
-            "time": "1 min"
           },
           "assessment-history": {
             "title": "Visa bedömningshistorik",

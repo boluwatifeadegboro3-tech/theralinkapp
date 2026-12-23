@@ -17,6 +17,7 @@ describe('crisis directory', () => {
   it('keeps the + on international numbers so they connect', () => {
     expect(telHref('+234 806 210')).toBe('tel:+234806210');
     expect(telHref('116 123')).toBe('tel:116123');
+    expect(telHref('*4141')).toBe('tel:*4141');
   });
 
   it('replaces retired numbers, hides wrong ones and drops repeats', () => {
@@ -28,6 +29,18 @@ describe('crisis directory', () => {
       row('Global', 'Findahelpline.com', null, { id: 'x', url: 'https://www.findahelpline.com', is_global: true }),
     ]);
     expect(cleaned.map((r) => r.phone)).toEqual(['109', '988', null]);
+  });
+
+  it('swaps every stored number we checked and found out of date', () => {
+    const stored: [string, string, string][] = [
+      ['Singapore', '1800 221 4444', '1767'], ['Malaysia', '+60 3 7956 8145', '03-7627 2929'], ['Japan', '03 5774 0992', '0800-300-8355'],
+      ['Indonesia', '+62 21 7884 5555', '119'], ['Egypt', '+20 762 1602', '16328'], ['China', '010-82951332', '12356'],
+      ['Chile', '600 360 7777', '*4141'], ['India', '9152987821', '14416'], ['Portugal', '213 544 545', '1411'],
+      ['Spain', '717 003 717', '024'], ['France', '09 72 39 40 50', '3114'], ['Ghana', '+233 302 662 626', '0800 678 678'],
+      ['Vietnam', '1800 599 920', '096 306 1414'], ['Saudi Arabia', '920033360', '937'], ['Philippines', '0917 558 4673', '0917 899 8727'],
+      ['Thailand', '02 713 6793', '1323'],
+    ];
+    for (const [country, old, now] of stored) expect(cleanCrisisRows([row(country, 'Old', old)])[0].phone, country).toBe(now);
   });
 
   it('gives the emergency number only for countries we have confirmed', () => {

@@ -3288,7 +3288,21 @@
     "done": "Done",
     "notNow": "Not now"
   },
+  "sharingPending": {
+    "title": "This client hasn't chosen what to share yet",
+    "body": "Theralink asks them when they open the app, and nothing appears here until they answer. Sharing is their choice, so it may help to talk about it together.",
+    "briefBody": "This brief can only use your own notes until they answer the question in the app. Sharing is their choice, so it may help to talk about it together."
+  },
   "sessionBrief": {
+    "overview": "Quick overview",
+    "theirWeekDays": "Their week, day by day",
+    "triggers": "Triggers",
+    "patterns": "Patterns",
+    "helping": "What is helping",
+    "progress": "Progress since last session",
+    "discuss": "To talk through",
+    "quietDay": "Nothing shared",
+    "dayFelt": "Feelings they chose",
     "safetyTitle": "Safety first",
     "noSafety": "No open safety flags or alerts.",
     "theirWeek": "Their week",

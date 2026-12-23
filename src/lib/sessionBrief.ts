@@ -4,16 +4,36 @@
  * the sections the brief screen shows. Returns null for briefs written in an
  * older shape, which then show as plain sections.
  */
+export interface BriefDay {
+  day: string;
+  text: string;
+  felt: string[];
+  /** Nothing was shared on this day, or run of days. */
+  quiet: boolean;
+}
+
+/** A line that says where it came from. */
+export interface SourcedLine { tag: string; text: string; source?: string }
+
 export interface SessionBrief {
   safety: string[];
-  /** One or two sentences on how the time since the last session went. */
+  /** How the time since the last session went, told in a few sentences. */
   week: string;
+  /** The same time, day by day. Empty for briefs saved before days were added. */
+  days: BriefDay[];
   quotes: { text: string; source: string }[];
   goingOn: { tag: string; text: string }[];
+  /** What set things off, what keeps repeating, what helps, and what has moved. Empty for older briefs. */
+  triggers: { tag: string; text: string }[];
+  patterns: { tag: string; text: string }[];
+  helping: SourcedLine[];
+  progress: SourcedLine[];
   /** Things they may forget or find hard to say. */
   mayNotSay: { tag: string; text: string }[];
   bring: { from: 'them' | 'you'; text: string }[];
   focus: string;
+  /** Topics to take in order. */
+  discuss: string[];
   questions: string[];
   earlier: string[];
   plan: string[];
@@ -24,8 +44,12 @@ export interface SessionBrief {
 export const SESSION_BRIEF_HEADINGS = [
   'Safety',
   'Their week',
-  'In their words',
+  'Triggers',
+  'Patterns',
   'What they are going through',
+  'In their words',
+  'What is helping',
+  'Progress since last session',
   'They may not bring up',
   'They want to talk about',
   'Focus for this session',
@@ -33,12 +57,16 @@ export const SESSION_BRIEF_HEADINGS = [
   'Plan and goals',
 ] as const;
 
-type Key = 'safety' | 'week' | 'words' | 'going' | 'mayNot' | 'bring' | 'focus' | 'earlier' | 'plan';
+type Key = 'safety' | 'week' | 'triggers' | 'patterns' | 'helping' | 'progress' | 'words' | 'going' | 'mayNot' | 'bring' | 'focus' | 'earlier' | 'plan';
 
 /** Current headings and the ones briefs used before, so saved briefs still read. */
 const HEADING_KEYS: Record<string, Key> = {
   'safety': 'safety',
   'their week': 'week',
+  'triggers': 'triggers',
+  'patterns': 'patterns',
+  'what is helping': 'helping',
+  'progress since last session': 'progress',
   'in their words': 'words',
   'what they are going through': 'going',
   'what has been going on': 'going',
@@ -56,6 +84,10 @@ const EMPTY_LINES = [
   /^nothing recorded since/i,
   /^nothing stands out/i,
   /^no topics added/i,
+  /^no triggers described/i,
+  /^no repeated pattern/i,
+  /^nothing recorded yet/i,
+  /^nothing recorded last time/i,
   /^no earlier session notes/i,
   /^no treatment plan saved/i,
 ];
@@ -67,6 +99,21 @@ const tagged = (lines: string[]) => lines.filter((l) => l.startsWith('- ')).map(
   return m ? { tag: m[1].trim(), text: m[2].trim() } : { tag: '', text: l.slice(2).trim() };
 }).filter((g) => g.text && g.tag.toLowerCase() !== 'quiet' && !EMPTY_LINES.some((re) => re.test(g.text)));
 
+const sourced = (lines: string[]): SourcedLine[] => tagged(lines).slice(0, 5).map(({ tag, text }) => {
+  const [body, source] = text.split(/\s+\|\s+/);
+  return source ? { tag, text: body, source } : { tag, text: body };
+});
+
+const DAY_LINE = /^-\s*([^|]{3,40}?)\s*\|\s*(.+)$/;
+
+function parseDay(line: string): BriefDay | null {
+  const m = line.match(DAY_LINE);
+  if (!m) return null;
+  const [text, ...facts] = m[2].split(/\s+\|\s+/);
+  const fact = (name: string) => (facts.find((f) => f.toLowerCase().startsWith(`${name}:`)) ?? '').slice(name.length + 1).split(',').map((x) => x.trim()).filter(Boolean);
+  return { day: m[1].trim(), text: text.trim(), felt: fact('felt'), quiet: /^nothing shared\.?$/i.test(text.trim()) };
+}
+
 export function parseSessionBrief(raw: string | null | undefined): SessionBrief | null {
   if (!raw) return null;
   const text = raw.replace(/\*\*/g, '').replace(/^[ \t]*[*•][ \t]+/gm, '- ');
@@ -74,7 +121,7 @@ export function parseSessionBrief(raw: string | null | undefined): SessionBrief 
   let current: Key | null = null;
   let basedOn = '';
   for (const line of text.split('\n').map((l) => l.trim()).filter(Boolean)) {
-    const heading = line.match(/^#{0,3}\s*(\d)[.)]\s*(.+?):?$/);
+    const heading = line.match(/^#{0,3}\s*(\d{1,2})[.)]\s*(.+?):?$/);
     const key = heading ? HEADING_KEYS[heading[2].trim().toLowerCase()] : undefined;
     if (key) { current = key; sections.set(key, []); continue; }
     if (/^based on:/i.test(line)) { basedOn = line.replace(/^based on:\s*/i, ''); current = null; continue; }
@@ -99,20 +146,29 @@ export function parseSessionBrief(raw: string | null | undefined): SessionBrief 
     return m ? { from: m[1].toLowerCase() as 'them' | 'you', text: unquote(m[2]) } : { from: 'them' as const, text: unquote(l) };
   });
 
-  const week = (sections.get('week') ?? []).map((l) => l.replace(/^-\s*/, '')).join(' ').trim();
+  const weekLines = sections.get('week') ?? [];
+  const days = weekLines.map(parseDay).filter((d): d is BriefDay => !!d);
+  const week = weekLines.filter((l) => !DAY_LINE.test(l)).map((l) => l.replace(/^-\s*/, '')).join(' ').trim();
 
   const start = sections.get('focus') ?? [];
   const focus = (start.find((l) => /^focus:/i.test(l)) ?? '').replace(/^focus:\s*/i, '').trim();
+  const discuss = start.filter((l) => /^-\s*discuss:/i.test(l)).map((l) => l.replace(/^-\s*discuss:\s*/i, '').trim()).filter(Boolean).slice(0, 4);
   const questions = start.filter((l) => /^-\s*ask:/i.test(l)).map((l) => unquote(l.replace(/^-\s*ask:\s*/i, ''))).filter(Boolean).slice(0, 2);
 
   return {
     safety: bullets('safety'),
     week: EMPTY_LINES.some((re) => re.test(week)) ? '' : week,
-    quotes: quotes.slice(0, 2),
+    days,
+    quotes: quotes.slice(0, 4),
     goingOn: tagged(sections.get('going') ?? []).slice(0, 4),
+    triggers: tagged(sections.get('triggers') ?? []).slice(0, 4),
+    patterns: tagged(sections.get('patterns') ?? []).slice(0, 4),
+    helping: sourced(sections.get('helping') ?? []),
+    progress: sourced(sections.get('progress') ?? []),
     mayNotSay: tagged(sections.get('mayNot') ?? []).slice(0, 3),
     bring,
     focus: /written suggestions are unavailable/i.test(focus) ? '' : focus,
+    discuss,
     questions,
     earlier: bullets('earlier'),
     plan: bullets('plan'),

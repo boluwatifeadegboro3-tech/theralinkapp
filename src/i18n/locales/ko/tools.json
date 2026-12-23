@@ -357,7 +357,7 @@
       "assessments": {
         "label": "임상 평가",
         "subtitle": "검증된 정신 건강 검진",
-        "info": "표준화되고 임상적으로 검증된 평가(PHQ-9, GAD-7, CORE-10 등)로 시간에 따른 정신 건강 변화를 측정합니다.",
+        "info": "표준화되고 임상적으로 검증된 평가(PHQ-9, GAD-7 등)로 시간에 따른 정신 건강 변화를 측정합니다.",
         "tools": {
           "phq9": {
             "title": "PHQ-9. 우울증",
@@ -378,21 +378,6 @@
             "title": "DASS-21. 우울, 불안 및 스트레스",
             "description": "하나의 종합 평가 안에 세 가지 하위 척도를 포함합니다",
             "time": "5분"
-          },
-          "core10": {
-            "title": "CORE-10. 심리적 고통",
-            "description": "영국 치료 현장에서 널리 쓰이는 BACP 정합 고통 측정 도구입니다",
-            "time": "3분"
-          },
-          "ors": {
-            "title": "ORS. 성과 평정 척도",
-            "description": "세션 시작 시 진행하는 빠른 4문항 성과 측정입니다",
-            "time": "1분"
-          },
-          "srs": {
-            "title": "SRS. 세션 평정 척도",
-            "description": "세션 종료 시 진행하는 빠른 4문항 치료 동맹 측정입니다",
-            "time": "1분"
           },
           "assessment-history": {
             "title": "평가 기록 보기",

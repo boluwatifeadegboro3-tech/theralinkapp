@@ -75,7 +75,6 @@
   "questionnaire": {
     "introWho5": "Wie oft haben Sie sich in den letzten 2 Wochen...",
     "introDass21": "Bitte bewerten Sie, wie sehr die folgenden Aussagen in der vergangenen Woche auf Sie zutrafen:",
-    "introCore10": "Wie sehr traf Folgendes in der letzten Woche auf Sie zu?",
     "introDefault": "Wie oft haben Sie sich in den letzten 2 Wochen an Folgendem gestört:",
     "importantQuestion": "Wichtige Frage",
     "selfHarmNotice": "Wenn du Gedanken an Selbstverletzung hast, suche bitte jetzt Unterstützung. Tippe unten, um Krisenressourcen für dein Land zu finden, oder wende dich an deinen örtlichen Notdienst.",
@@ -120,7 +119,6 @@
     "scoredRange": "jeweils bewertet von 0–{{max}}, maximal {{maxScore}}.",
     "higherScoresBetter": "Höhere Werte deuten auf ein besseres Wohlbefinden hin.",
     "threeSubscales": "Drei Unterskalen: Depression, Angst und Stress.",
-    "core10Range": "Ein Mittelwert von ≤1,0 liegt im gesunden Bereich.",
     "privacyNote": "Ihre Antworten sind privat und nur für Sie und einen mit Ihnen verbundenen Therapeuten sichtbar.",
     "previousResult": "Vorheriges Ergebnis",
     "cancel": "Abbrechen",
@@ -128,19 +126,13 @@
       "depression": "Depression",
       "anxiety": "Angst",
       "wellbeing": "Wohlbefinden",
-      "dass21": "Depression · Angst · Stress",
-      "core10": "Psychische Belastung",
-      "ors": "Sitzungsergebnis",
-      "srs": "Therapeutische Allianz"
+      "dass21": "Depression · Angst · Stress"
     },
     "descriptions": {
       "phq9": "Patient Health Questionnaire-9. Goldstandard-Screening für Depression",
       "gad7": "Generalized Anxiety Disorder-7. Validiertes Maß für den Schweregrad von Angst",
       "who5": "WHO-Wohlbefindensindex. Positives psychisches Wohlbefinden",
-      "dass21": "DASS-21. Drei validierte Unterskalen in einem umfassenden Assessment",
-      "core10": "CORE-10. BACP-konformes Belastungsmaß, weit verbreitet in der britischen Therapiepraxis",
-      "ors": "ORS. Kurzes 4-Punkte-Ergebnismaß für den Beginn jeder Sitzung",
-      "srs": "SRS. Kurzes 4-Punkte-Allianzmaß für das Ende jeder Sitzung"
+      "dass21": "DASS-21. Drei validierte Unterskalen in einem umfassenden Assessment"
     }
   },
   "clinicalInfo": {
@@ -163,21 +155,6 @@
       "name": "DASS-21",
       "fullName": "Depressions-, Angst- und Stressskalen (21 Items)",
       "description": "Misst Depression, Angst und Stress anhand drei validierter Subskalen"
-    },
-    "core10": {
-      "name": "CORE-10",
-      "fullName": "Clinical Outcomes in Routine Evaluation (10 Items)",
-      "description": "Ein an BACP angelehntes Maß für allgemeine psychische Belastung, weit verbreitet in britischer Therapie"
-    },
-    "ors": {
-      "name": "ORS",
-      "fullName": "Ergebnis-Bewertungsskala",
-      "description": "Eine kurze visuelle Analogskala mit 4 Items zur Klientenfunktion. für den Beginn jeder Sitzung konzipiert"
-    },
-    "srs": {
-      "name": "SRS",
-      "fullName": "Sitzungs-Bewertungsskala",
-      "description": "Eine kurze visuelle Analogskala mit 4 Items zur therapeutischen Allianz. für das Ende jeder Sitzung konzipiert"
     }
   },
   "clinicalQuestions": {
@@ -230,30 +207,6 @@
       "19": "Ich spürte meinen Herzschlag ohne körperliche Anstrengung (z. B. Herzrasen, Aussetzer)",
       "20": "Ich hatte ohne guten Grund Angst",
       "21": "Ich hatte das Gefühl, dass das Leben sinnlos ist"
-    },
-    "core10": {
-      "1": "Ich habe mich mit mir selbst wohlgefühlt",
-      "2": "Ich konnte traurige Gefühle nicht stoppen",
-      "3": "Ich wurde von körperlichen Schmerzen geplagt",
-      "4": "Ich habe mich ängstlich oder voller Angst gefühlt",
-      "5": "Ich konnte damit umgehen, wenn etwas schiefging",
-      "6": "Ich wurde von unerwünschten Gedanken, Gefühlen oder Erinnerungen geplagt",
-      "7": "Ich habe mich von niemandem gewollt gefühlt",
-      "8": "Ich hatte Gedanken, mir selbst zu schaden",
-      "9": "Ich hatte das Gefühl, schreien oder weinen zu wollen",
-      "10": "Ich hatte das Gefühl, dass alles aussichtslos ist"
-    },
-    "ors": {
-      "1": "Individuell. Persönliches Wohlbefinden",
-      "2": "Zwischenmenschlich. Wie gut es in engen Beziehungen läuft",
-      "3": "Sozial. Zufriedenheit mit Arbeit, Schule, Freundschaften",
-      "4": "Insgesamt. Allgemeines Wohlbefinden"
-    },
-    "srs": {
-      "1": "Beziehung. Ich fühlte mich gehört, verstanden und respektiert",
-      "2": "Ziele und Themen. Wir haben an dem gearbeitet, was ich wollte",
-      "3": "Ansatz oder Methode. Der Ansatz des Therapeuten passt gut zu mir",
-      "4": "Insgesamt. Insgesamt war die heutige Sitzung richtig für mich"
     }
   },
   "clinicalOptions": {
@@ -270,16 +223,7 @@
       "someDegree": "Traf in gewissem Maße auf mich zu, oder manchmal",
       "considerableDegree": "Traf in erheblichem Maße auf mich zu, oder einen guten Teil der Zeit",
       "veryMuch": "Traf sehr stark auf mich zu, oder die meiste Zeit"
-    },
-    "core10": {
-      "notAtAll": "Überhaupt nicht",
-      "onlyOccasionally": "Nur gelegentlich",
-      "sometimes": "Manchmal",
-      "often": "Oft",
-      "mostOrAll": "Die meiste oder gesamte Zeit"
-    },
-    "vasMin": "Überhaupt nicht",
-    "vasMax": "Sehr stark"
+    }
   },
   "clinicalSeverity": {
     "who5": {
@@ -304,9 +248,6 @@
     "dass21AnxietyElevated": "Die Angst-Subskala ist {{severity}}. Atem- und Erdungstechniken können helfen, Symptome zu bewältigen.",
     "dass21StressElevated": "Die Stress-Subskala ist {{severity}}. Probiere die Energie-Check und Grenzen-Werkzeuge aus.",
     "dass21AllNormal": "Alle drei Subskalen liegen im normalen Bereich. Beobachte weiter im Zeitverlauf.",
-    "core10Healthy": "Deine Belastung liegt im gesunden Bereich. Setze deine Selbstfürsorge und aktuelle Unterstützung fort.",
-    "core10Moderate": "Mäßige Belastung erkannt. Therapeutische Werkzeuge und regelmäßige Check-ins können helfen.",
-    "core10SevereA": "Dein Wert deutet auf erhebliche Belastung hin. Wir empfehlen dringend, mit einem Therapeuten zu sprechen.",
     "crisisLineNotice": "Wenn du Gedanken an Selbstverletzung hast, wende dich bitte sofort an eine Krisenhotline.",
     "phqGadMinimal": "Deine Symptome sind minimal. Setze deine aktuellen Selbstfürsorge-Praktiken fort.",
     "phqGadMildA": "Erwäge, tägliche Achtsamkeit oder Entspannungstechniken zu üben.",

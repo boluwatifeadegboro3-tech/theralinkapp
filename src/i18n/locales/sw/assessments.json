@@ -75,7 +75,6 @@
   "questionnaire": {
     "introWho5": "Katika wiki 2 zilizopita, ni kiasi gani cha muda...",
     "introDass21": "Katika wiki iliyopita, tafadhali kadiria kiasi kila kauli ilivyokuhusu:",
-    "introCore10": "Katika wiki iliyopita, yafuatayo yalikuwa ya kweli kiasi gani kwako?",
     "introDefault": "Katika wiki 2 zilizopita, ni mara ngapi umesumbuliwa na:",
     "importantQuestion": "Swali Muhimu",
     "selfHarmNotice": "Ikiwa una mawazo ya kujidhuru, tafadhali tafuta msaada sasa hivi. Gusa hapa chini kupata rasilimali za dharura kwa nchi yako, au wasiliana na huduma zako za dharura za eneo lako.",
@@ -120,7 +119,6 @@
     "scoredRange": "kila moja imepimwa 0–{{max}}, upeo {{maxScore}}.",
     "higherScoresBetter": "Alama za juu zinaonyesha ustawi bora.",
     "threeSubscales": "Vipimo vidogo vitatu: Msongo wa Mawazo, Wasiwasi, na Msongo.",
-    "core10Range": "Alama ya wastani ya ≤1.0 iko ndani ya kiwango cha afya njema.",
     "privacyNote": "Majibu yako ni ya faragha na yanaonekana tu kwako na mtaalamu wowote uliyeunganika naye.",
     "previousResult": "Matokeo yaliyotangulia",
     "cancel": "Ghairi",
@@ -128,19 +126,13 @@
       "depression": "Msongo wa Mawazo",
       "anxiety": "Wasiwasi",
       "wellbeing": "Ustawi",
-      "dass21": "Msongo wa Mawazo · Wasiwasi · Msongo",
-      "core10": "Dhiki ya kisaikolojia",
-      "ors": "Matokeo ya kipindi",
-      "srs": "Muungano wa matibabu"
+      "dass21": "Msongo wa Mawazo · Wasiwasi · Msongo"
     },
     "descriptions": {
       "phq9": "Dodoso la Afya ya Mgonjwa-9 (Patient Health Questionnaire-9). Kipimo kikuu cha kiwango cha juu cha uchunguzi wa msongo wa mawazo",
       "gad7": "Ugonjwa wa Wasiwasi wa Jumla-7 (Generalized Anxiety Disorder-7). Kipimo kilichothibitishwa cha ukali wa wasiwasi",
       "who5": "Kielezo cha Ustawi cha WHO (WHO Wellbeing Index). Ustawi chanya wa kisaikolojia",
-      "dass21": "DASS-21. Vipimo vidogo vitatu vilivyothibitishwa katika tathmini moja kamili",
-      "core10": "CORE-10. Kipimo cha dhiki kinachoratibiwa na BACP kinachotumika sana katika tiba nchini Uingereza",
-      "ors": "ORS. Kipimo cha haraka cha vipengele 4 vya matokeo mwanzoni mwa kila kipindi",
-      "srs": "SRS. Kipimo cha haraka cha vipengele 4 vya muungano mwishoni mwa kila kipindi"
+      "dass21": "DASS-21. Vipimo vidogo vitatu vilivyothibitishwa katika tathmini moja kamili"
     }
   },
   "clinicalInfo": {
@@ -163,21 +155,6 @@
       "name": "DASS-21",
       "fullName": "Depression Anxiety Stress Scales (21-item)",
       "description": "Inapima msongo wa mawazo, wasiwasi, na msongo katika vipimo vidogo vitatu vilivyothibitishwa"
-    },
-    "core10": {
-      "name": "CORE-10",
-      "fullName": "Clinical Outcomes in Routine Evaluation (10-item)",
-      "description": "Kipimo kinachoratibiwa na BACP cha dhiki ya kisaikolojia ya jumla, kinachotumika sana katika tiba nchini Uingereza"
-    },
-    "ors": {
-      "name": "ORS",
-      "fullName": "Outcome Rating Scale",
-      "description": "Kipimo kifupi cha vipengele 4 cha mchoro wa kiwango cha utendaji wa mteja. kilichobuniwa kwa mwanzo wa kila kipindi"
-    },
-    "srs": {
-      "name": "SRS",
-      "fullName": "Session Rating Scale",
-      "description": "Kipimo kifupi cha vipengele 4 cha mchoro wa kiwango cha muungano wa matibabu. kilichobuniwa kwa mwisho wa kila kipindi"
     }
   },
   "clinicalQuestions": {
@@ -230,30 +207,6 @@
       "19": "Nilitambua mapigo ya moyo wangu bila mazoezi ya mwili (mfano, hisia ya kuongezeka kwa mapigo ya moyo, moyo kukosa pigo)",
       "20": "Nilijihisi na hofu bila sababu nzuri",
       "21": "Nilijihisi maisha hayana maana"
-    },
-    "core10": {
-      "1": "Nimejihisi sawa kuhusu nafsi yangu",
-      "2": "Nimejihisi sina uwezo wa kusimamisha hisia za huzuni",
-      "3": "Nimesumbuliwa na maumivu ya mwili",
-      "4": "Nimejihisi na hofu au nimejaa wasiwasi mkubwa",
-      "5": "Nimejihisi na uwezo wa kukabiliana mambo yanapokwenda vibaya",
-      "6": "Nimesumbuliwa na mawazo, hisia au kumbukumbu nisizozitaka",
-      "7": "Nimejihisi sina mtu anayenitaka",
-      "8": "Nimekuwa na mawazo ya kujidhuru",
-      "9": "Nimejihisi kama kupiga kelele au kulia",
-      "10": "Nimejihisi kama mambo hayana matumaini"
-    },
-    "ors": {
-      "1": "Kibinafsi. Ustawi wa kibinafsi",
-      "2": "Kati ya watu. Jinsi mambo yanavyokwenda vizuri kwenye mahusiano ya karibu",
-      "3": "Kijamii. Kuridhika na kazi, masomo, urafiki",
-      "4": "Kwa jumla. Hisia ya jumla ya ustawi"
-    },
-    "srs": {
-      "1": "Uhusiano. Nilijihisi ninasikilizwa, kueleweka, na kuheshimiwa",
-      "2": "Malengo na Mada. Tulifanya kazi na kuzungumza kuhusu nilichokitaka",
-      "3": "Mbinu au Njia. Mbinu ya mtaalamu inafaa vizuri kwangu",
-      "4": "Kwa jumla. Kwa ujumla, kipindi cha leo kilikuwa sahihi kwangu"
     }
   },
   "clinicalOptions": {
@@ -270,16 +223,7 @@
       "someDegree": "Ilinihusu kwa kiasi fulani, au baadhi ya wakati",
       "considerableDegree": "Ilinihusu kwa kiasi kikubwa, au sehemu nzuri ya wakati",
       "veryMuch": "Ilinihusu sana, au wakati mwingi"
-    },
-    "core10": {
-      "notAtAll": "Hata kidogo",
-      "onlyOccasionally": "Mara chache tu",
-      "sometimes": "Wakati mwingine",
-      "often": "Mara nyingi",
-      "mostOrAll": "Wakati mwingi au wote"
-    },
-    "vasMin": "Hata kidogo",
-    "vasMax": "Sana"
+    }
   },
   "clinicalSeverity": {
     "who5": {
@@ -304,9 +248,6 @@
     "dass21AnxietyElevated": "Kipimo kidogo cha wasiwasi ni {{severity}}. Zana za kupumua na kutuliza zinaweza kusaidia kudhibiti dalili.",
     "dass21StressElevated": "Kipimo kidogo cha msongo ni {{severity}}. Jaribu zana za ukaguzi wa nguvu na ujenzi wa mipaka.",
     "dass21AllNormal": "Vipimo vidogo vyote vitatu viko katika kiwango cha kawaida. Endelea kufuatilia kwa muda.",
-    "core10Healthy": "Dhiki yako iko ndani ya kiwango cha afya njema. Endelea na kujitunza na msaada wako wa sasa.",
-    "core10Moderate": "Dhiki ya wastani imegundulika. Zana za matibabu na kujisajili mara kwa mara zinaweza kusaidia.",
-    "core10SevereA": "Alama yako inaonyesha dhiki kubwa. Tunapendekeza sana kuzungumza na mtaalamu wa tiba.",
     "crisisLineNotice": "Ikiwa una mawazo ya kujidhuru, tafadhali wasiliana na simu ya dharura mara moja.",
     "phqGadMinimal": "Dalili zako ni ndogo sana. Endelea na mazoezi yako ya sasa ya kujitunza.",
     "phqGadMildA": "Zingatia kufanya mazoezi ya uwepo wa akili au mbinu za kustarehe kila siku.",

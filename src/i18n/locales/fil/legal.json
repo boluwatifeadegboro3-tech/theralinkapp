@@ -75,7 +75,6 @@
     "section8Intro": "Maaari lamang naming ibahagi ang data sa:",
     "section8Hosting": "Mga provider ng hosting ng imprastraktura",
     "section8Analytics": "Mga provider ng analytics (kung naaangkop)",
-    "section8Ai": "Isang provider ng pagproseso ng AI (kasalukuyang ang Lovable AI Gateway), na ginagamit para bumuo ng mga tanong sa check-in, mga pagninilay, at mga sagot ni Thera sa chat - ipinapadala sa provider na ito ang nilalaman ng iyong check-in at chat para mabuo ang mga sagot na iyon, sa ilalim ng isang kasunduan sa pagproseso ng data, at hindi ito ginagamit para i-train ang mga model nito",
     "section8Legal": "Mga legal na awtoridad kung kinakailangan ng batas",
     "section8ThirdParties": "Kinakailangan ang lahat ng third party na panatilihin ang mga pamantayan sa seguridad ng data.",
     "section9Title": "9. Mga Internasyonal na Paglilipat",
@@ -258,8 +257,7 @@
         "likelihood": "Katamtaman",
         "impact": "Katamtaman",
         "mitigation1": "Walang training gamit ang data ng user",
-        "mitigation2": "Dinadaan ang mga kahilingan sa Lovable AI Gateway sa ilalim ng mga SCC",
-        "mitigation3": "Opt-in ang mga AI feature at inilalarawan sa simpleng pananalita"
+        "mitigation2": "Dinadaan ang mga kahilingan sa Lovable AI Gateway sa ilalim ng mga SCC"
       },
       "risk5": {
         "risk": "Maling paggamit ng platform para sa suporta sa krisis",
@@ -668,7 +666,6 @@
       "intro": "Ginagamit ng Theralink ang mga sumusunod na kategorya ng sub-processor:",
       "bullet1": "Cloud hosting na imprastraktura (pag-iimbak ng data at compute)",
       "bullet2": "Mga serbisyo sa authentication (verification ng pagkakakilanlan)",
-      "bullet3": "Mga provider ng AI model (paghahanda sa session. Walang data na pinapanatili ng provider)",
       "notice": "Aabisuhan ang Controller sa anumang pagbabago sa mga sub-processor nang may <1>30 araw na paunawa</1>."
     },
     "section6": {
@@ -726,7 +723,6 @@
       "section5Intro": "Ginagamit ng Theralink ang mga sumusunod na kategorya ng sub-processor:",
       "section5Bullet1": "• Cloud hosting na imprastraktura (pag-iimbak ng data at compute)",
       "section5Bullet2": "• Mga serbisyo sa authentication (verification ng pagkakakilanlan)",
-      "section5Bullet3": "• Mga provider ng AI model (paghahanda sa session. Walang data na pinapanatili ng provider)",
       "section5Notice": "Aabisuhan ang Controller sa anumang pagbabago sa mga sub-processor nang may 30 araw na paunawa.",
       "section6Title": "6. Abiso sa Paglabag sa Data",
       "section6Intro": "Aabisuhan ng Theralink ang Controller nang walang hindi makatwirang pagkaantala (at sa anumang kaso sa loob ng 72 oras) matapos malaman ang isang paglabag sa personal na data, at ibibigay ang:",
@@ -921,8 +917,7 @@
       "a": "Hindi. Hindi kami kailanman nagbebenta o nagpapaupa ng personal na impormasyon, at hindi kami nagbabahagi ng data sa mga advertiser o vendor ng profiling."
     },
     "faq5": {
-      "q": "Mababasa ba ng AI ang aking impormasyon?",
-      "a": "Pinoproseso lamang ng mga AI feature ang nilalamang kailangan para buuin ang hiniling mo, gaya ng isang pagninilay o buod. Hindi kailanman ginagamit ang iyong nilalaman tungkol sa mental health para i-train ang mga AI model, at hindi ito pinapanatili ng mga provider ng model para sa training."
+      "q": "Mababasa ba ng AI ang aking impormasyon?"
     },
     "faq6": {
       "q": "Paano pinoprotektahan ang aking account?",
@@ -947,9 +942,7 @@
     "headerTitle": "Paano ginagamit ng Theralink ang AI",
     "introBanner": "Simpleng buod kung saan nakalagay ang AI sa Theralink, kung ano ang ginagawa nito, kung ano ang hindi nito ginagawa, at kung saan talaga napupunta ang teksto ng client.",
     "section1": {
-      "title": "Ang ginagawa ng AI",
-      "item1": "<1>Digest bago ang iyong session para sa mga therapist.</1> Kung iiwan mo lamang na naka-on ang mga AI summary para sa therapist sa Settings. Mga 24 na oras bago ang bawat naka-iskedyul na session, pinagsasama-sama ng isang awtomatikong proseso ang mga check-in ng client sa nakalipas na 14 na araw (mood, stress, tulog, enerhiya, feeling tag, malayang pagninilay), mga paulit-ulit na tema, mga tag ng karanasan sa buhay, at anumang safeguarding flag sa isang 4–7 pangungusap na salaysay para sa therapist.",
-      "item2": "<1>Mga opsyonal na helper sa loob ng app.</1> Mga pagninilay pagkatapos ng check-in, mungkahi sa pag-regulate, insight sa focus, ang companion chat na \"Thera\", at isang helper sa pagbalangkas ng session note para sa mga therapist. Gumagana lamang ang bawat isa kapag tahasang pinagana ito ng user."
+      "title": "Ang ginagawa ng AI"
     },
     "section2": {
       "title": "Hindi AI ang gumagawa ng risk screening",
@@ -959,11 +952,7 @@
     },
     "section3": {
       "title": "Kung saan napupunta ang teksto ng client",
-      "item1": "Dinadaan ang mga kahilingan sa AI sa <1>Lovable AI Gateway</1>, isang server-side na proxy. Mula roon, ipinapadala ang mga kahilingan sa <3>Google Gemini</3> (mga Gemini model). Hindi ipinapadala ang nilalaman sa anumang ibang AI provider.",
-      "item2": "Hindi namin ginagamit ang iyong nilalaman para i-train ang anumang model, at hindi namin pinapayagan ang aming AI provider na gawin ito sa ilalim ng mga tuntunin ng enterprise API na aming sinusunod. Inilalathala namin ang kasalukuyang mga tuntunin ng provider kapag hiniling.",
-      "item3": "Iniimbak ang orihinal na nilalaman ng check-in, journal, at pagninilay sa database ng Theralink, naka-encrypt habang naka-imbak, na may row-level security kaya ang user lamang (at ang kanilang therapist kung tahasang nakakonekta) ang makababasa nito.",
-      "item4": "Ang <1>mga direktang mensahe</1> sa pagitan ng client at therapist ay <3>hindi ipinapadala sa AI</3>. Iniimbak ang mga ito, sinusuri nang lokal para sa mga keyword ng krisis, at ipinapakita sa therapist.",
-      "item5": "Ang <1>mga journal entry at pribadong pagninilay</1> ay ipinapadala lamang sa AI kapag aktibong pinagana ng user ang isang AI feature sa mga ito. Hindi kailanman tahimik na ipinapadala ang mga ito para suriin."
+      "item3": "Iniimbak ang orihinal na nilalaman ng check-in, journal, at pagninilay sa database ng Theralink, naka-encrypt habang naka-imbak, na may row-level security kaya ang user lamang (at ang kanilang therapist kung tahasang nakakonekta) ang makababasa nito."
     },
     "section4": {
       "title": "Ang hindi ginagawa ng AI"
@@ -976,8 +965,7 @@
       "item5": "Palitan ang mga serbisyong pang-emergency",
       "item6": "Magbahagi ng pribadong impormasyon sa ibang mga user",
       "item7": "Tasahin o markahan ang panganib ng pagpapakamatay o pananakit sa sarili",
-      "item8": "Mag-message sa mga client sa ngalan ng isang therapist",
-      "item9": "Matuto mula sa iyong data sa paglipas ng panahon. Stateless ang bawat kahilingan"
+      "item8": "Mag-message sa mga client sa ngalan ng isang therapist"
     },
     "section5": {
       "title": "Pangangasiwa ng tao",
@@ -1055,7 +1043,6 @@
     "section8": {
       "title": "Ang hindi namin kailanman ginagawa",
       "bullet1": "Hindi kami nagbebenta o nagpapaupa ng anumang personal na data.",
-      "bullet2": "Hindi namin ginagamit ang nilalaman tungkol sa mental health (mga pagninilay, journal, chat) para i-train ang mga AI model. Hindi pinapanatili ng provider ng model para sa training ang mga pag-uusap na ipinapadala sa AI companion.",
       "bullet3": "Hindi kami nagbabahagi ng data sa mga advertiser o vendor ng analytics na bumubuo ng mga profile ng user."
     },
     "section9": {
@@ -1083,11 +1070,7 @@
       "row2Purpose": "Paghahatid ng transactional at authentication na email",
       "row2Region": "EU / US (may SCC)",
       "row3Name": "Stripe",
-      "row3Purpose": "Billing ng subscription ng therapist (walang data ng client)",
-      "row3Region": "EU / US (may SCC)",
-      "row4Name": "Lovable AI Gateway (Google Gemini)",
-      "row4Purpose": "Mga sagot ng AI companion. Walang training gamit ang data ng user.",
-      "row4Region": "EU / US (may SCC)"
+      "row3Region": "EU / US (may SCC)"
     },
     "section11": {
       "title": "Kung may magkamali",

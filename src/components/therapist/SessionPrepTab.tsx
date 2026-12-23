@@ -285,7 +285,7 @@ export function SessionPrepTab({
               </div>
 
               {brief ? (
-                <SessionBriefView brief={brief} />
+                <SessionBriefView brief={brief} clientId={selectedClientId} />
               ) : parsedSections.length > 0 ? (
                 parsedSections.map((section, i) => {
                   const lines = section.content.split('\n').map(l => l.trim()).filter(Boolean);

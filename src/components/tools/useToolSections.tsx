@@ -239,9 +239,6 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'gad7', component: null, externalPath: '/assessment/gad7' },
       { id: 'who5', component: null, externalPath: '/assessment/who5' },
       { id: 'dass21', component: null, externalPath: '/assessment/dass21' },
-      { id: 'core10', component: null, externalPath: '/assessment/core10' },
-      { id: 'ors', component: null, externalPath: '/assessment/ors' },
-      { id: 'srs', component: null, externalPath: '/assessment/srs' },
       { id: 'assessment-history', component: null, externalPath: '/assessment/history' },
     ],
   },
@@ -318,7 +315,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'check-in-self',
-    toolIds: ['phq9', 'gad7', 'who5', 'dass21', 'core10', 'ors', 'srs', 'assessment-history', 'identity-reflection', 'faith-values', 'cycle-mood-diary'],
+    toolIds: ['phq9', 'gad7', 'who5', 'dass21', 'assessment-history', 'identity-reflection', 'faith-values', 'cycle-mood-diary'],
   },
   {
     id: 'sleep-difficulties',

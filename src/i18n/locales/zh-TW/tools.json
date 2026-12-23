@@ -322,7 +322,7 @@
       "assessments": {
         "label": "臨床評估",
         "subtitle": "經驗證的心理健康篩查",
-        "info": "標準化、經臨床驗證的評估工具（PHQ-9、GAD-7、CORE-10等），幫助你長期追蹤心理健康狀況。",
+        "info": "標準化、經臨床驗證的評估工具（PHQ-9、GAD-7等），幫助你長期追蹤心理健康狀況。",
         "tools": {
           "phq9": {
             "title": "PHQ-9。抑鬱症",
@@ -343,21 +343,6 @@
             "title": "DASS-21。抑鬱、焦慮與壓力",
             "description": "一份綜合評估中包含三個子量表",
             "time": "5分鐘"
-          },
-          "core10": {
-            "title": "CORE-10。心理困擾",
-            "description": "與BACP標準接軌的困擾測量量表，在英國心理治療中廣泛使用",
-            "time": "3分鐘"
-          },
-          "ors": {
-            "title": "ORS。結果評定量表",
-            "description": "快速的4項諮詢效果測量（諮詢開始時使用）",
-            "time": "1分鐘"
-          },
-          "srs": {
-            "title": "SRS。諮詢評定量表",
-            "description": "快速的4項治療聯盟測量（諮詢結束時使用）",
-            "time": "1分鐘"
           },
           "assessment-history": {
             "title": "檢視評估歷史",

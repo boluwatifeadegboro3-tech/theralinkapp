@@ -322,7 +322,7 @@
       "assessments": {
         "label": "Kliniske vurderinger",
         "subtitle": "Validerte kartlegginger av psykisk helse",
-        "info": "Standardiserte, klinisk validerte vurderinger (PHQ-9, GAD-7, CORE-10 og mer) for å måle din psykiske helse over tid.",
+        "info": "Standardiserte, klinisk validerte vurderinger (PHQ-9, GAD-7 og mer) for å måle din psykiske helse over tid.",
         "tools": {
           "phq9": {
             "title": "PHQ-9. Depresjon",
@@ -343,21 +343,6 @@
             "title": "DASS-21. Depresjon, angst og stress",
             "description": "Et dypere blikk når stress, nedstemthet, og spenning alle blandes sammen. Gir et separat resultat for hver.",
             "time": "5 min"
-          },
-          "core10": {
-            "title": "CORE-10. Psykisk belastning",
-            "description": "Sjekker generell belastning og hvordan du mestrer dag for dag. Mye brukt i britisk terapi.",
-            "time": "3 min"
-          },
-          "ors": {
-            "title": "ORS. Outcome Rating Scale",
-            "description": "Hvordan ditt personlige liv, relasjoner, og rutine går. Best tatt før en terapisamtale.",
-            "time": "1 min"
-          },
-          "srs": {
-            "title": "SRS. Session Rating Scale",
-            "description": "Hvordan din siste terapisamtale føltes: å bli hørt, mål og tilnærming. Best tatt rett etter en samtale.",
-            "time": "1 min"
           },
           "assessment-history": {
             "title": "Se vurderingshistorikk",

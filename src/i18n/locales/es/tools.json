@@ -357,7 +357,7 @@
       "assessments": {
         "label": "Evaluaciones clínicas",
         "subtitle": "Cuestionarios de salud mental validados",
-        "info": "Evaluaciones estandarizadas y clínicamente validadas (PHQ-9, GAD-7, CORE-10 y más) para medir tu salud mental a lo largo del tiempo.",
+        "info": "Evaluaciones estandarizadas y clínicamente validadas (PHQ-9, GAD-7 y más) para medir tu salud mental a lo largo del tiempo.",
         "tools": {
           "phq9": {
             "title": "PHQ-9. Depresión",
@@ -378,21 +378,6 @@
             "title": "DASS-21. Depresión, ansiedad y estrés",
             "description": "Tres subescalas en una evaluación integral",
             "time": "5 min"
-          },
-          "core10": {
-            "title": "CORE-10. Malestar psicológico",
-            "description": "Medida de malestar alineada con BACP, muy usada en terapia en el Reino Unido",
-            "time": "3 min"
-          },
-          "ors": {
-            "title": "ORS. Escala de valoración de resultados",
-            "description": "Medida rápida de 4 ítems sobre el resultado de la sesión (al inicio)",
-            "time": "1 min"
-          },
-          "srs": {
-            "title": "SRS. Escala de valoración de sesión",
-            "description": "Medida rápida de 4 ítems sobre la alianza terapéutica (al final de la sesión)",
-            "time": "1 min"
           },
           "assessment-history": {
             "title": "Ver historial de evaluaciones",

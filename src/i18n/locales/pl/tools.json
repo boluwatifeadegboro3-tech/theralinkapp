@@ -357,7 +357,7 @@
       "assessments": {
         "label": "Oceny kliniczne",
         "subtitle": "Zwalidowane badania przesiewowe zdrowia psychicznego",
-        "info": "Standaryzowane, klinicznie zwalidowane oceny (PHQ-9, GAD-7, CORE-10 i inne) do monitorowania Twojego zdrowia psychicznego w czasie.",
+        "info": "Standaryzowane, klinicznie zwalidowane oceny (PHQ-9, GAD-7 i inne) do monitorowania Twojego zdrowia psychicznego w czasie.",
         "tools": {
           "phq9": {
             "title": "PHQ-9. Depresja",
@@ -378,21 +378,6 @@
             "title": "DASS-21. Depresja, lęk i stres",
             "description": "Trzy podskale w jednej, kompleksowej ocenie",
             "time": "5 min"
-          },
-          "core10": {
-            "title": "CORE-10. Dystres psychologiczny",
-            "description": "Miara dystresu zgodna z BACP, szeroko stosowana w terapii w Wielkiej Brytanii",
-            "time": "3 min"
-          },
-          "ors": {
-            "title": "ORS. Skala Oceny Wyniku",
-            "description": "Szybka, 4-pozycyjna miara wyniku sesji (na początku sesji)",
-            "time": "1 min"
-          },
-          "srs": {
-            "title": "SRS. Skala Oceny Sesji",
-            "description": "Szybka, 4-pozycyjna miara sojuszu terapeutycznego (na końcu sesji)",
-            "time": "1 min"
           },
           "assessment-history": {
             "title": "Zobacz historię ocen",

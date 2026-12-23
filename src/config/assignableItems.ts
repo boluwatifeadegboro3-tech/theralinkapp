@@ -28,9 +28,6 @@ export const ASSIGNABLE_ASSESSMENTS = [
   { id: 'gad7', label: 'GAD-7 (anxiety)' },
   { id: 'who5', label: 'WHO-5 (wellbeing)' },
   { id: 'dass21', label: 'DASS-21 (depression, anxiety, stress)' },
-  { id: 'core10', label: 'CORE-10 (distress)' },
-  { id: 'ors', label: 'ORS (outcome rating)' },
-  { id: 'srs', label: 'SRS (session rating)' },
 ] as const;
 
 export const ASSIGNABLE_GUIDES = LIBRARY_LIST.map((g) => ({ id: g.id, label: g.title }));

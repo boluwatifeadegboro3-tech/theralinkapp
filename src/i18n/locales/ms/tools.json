@@ -387,7 +387,7 @@
       "assessments": {
         "label": "Penilaian klinikal",
         "subtitle": "Saringan kesihatan mental yang disahkan",
-        "info": "Penilaian piawai yang disahkan secara klinikal (PHQ-9, GAD-7, CORE-10 dan banyak lagi) untuk mengukur kesihatan mental anda dari semasa ke semasa.",
+        "info": "Penilaian piawai yang disahkan secara klinikal (PHQ-9, GAD-7 dan banyak lagi) untuk mengukur kesihatan mental anda dari semasa ke semasa.",
         "tools": {
           "phq9": {
             "title": "PHQ-9. Kemurungan",
@@ -408,21 +408,6 @@
             "title": "DASS-21. Kemurungan, Kebimbangan & Tekanan",
             "description": "Tinjauan lebih mendalam apabila tekanan, mood rendah dan ketegangan bercampur aduk. Memberikan keputusan berasingan bagi setiap satu.",
             "time": "5 min"
-          },
-          "core10": {
-            "title": "CORE-10. Tekanan psikologi",
-            "description": "Menyemak tekanan umum dan cara anda menghadapi kehidupan harian. Digunakan secara meluas dalam terapi di UK.",
-            "time": "3 min"
-          },
-          "ors": {
-            "title": "ORS. Skala Penilaian Hasil",
-            "description": "Bagaimana kehidupan peribadi, hubungan dan rutin anda berjalan. Paling baik diambil sebelum sesi terapi.",
-            "time": "1 min"
-          },
-          "srs": {
-            "title": "SRS. Skala Penilaian Sesi",
-            "description": "Bagaimana rasa sesi terapi terakhir anda: didengari, matlamat dan pendekatan. Paling baik diambil sejurus selepas sesi.",
-            "time": "1 min"
           },
           "assessment-history": {
             "title": "Lihat sejarah penilaian",

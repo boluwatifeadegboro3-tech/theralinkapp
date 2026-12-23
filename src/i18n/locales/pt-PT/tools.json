@@ -357,7 +357,7 @@
       "assessments": {
         "label": "Avaliações clínicas",
         "subtitle": "Triagens validadas de saúde mental",
-        "info": "Avaliações padronizadas e clinicamente validadas (PHQ-9, GAD-7, CORE-10 e outras) para medir sua saúde mental ao longo do tempo.",
+        "info": "Avaliações padronizadas e clinicamente validadas (PHQ-9, GAD-7 e outras) para medir sua saúde mental ao longo do tempo.",
         "tools": {
           "phq9": {
             "title": "PHQ-9. Depressão",
@@ -378,21 +378,6 @@
             "title": "DASS-21. Depressão, ansiedade e estresse",
             "description": "Três subescalas em uma avaliação abrangente",
             "time": "5 min"
-          },
-          "core10": {
-            "title": "CORE-10. Sofrimento psicológico",
-            "description": "Medida de sofrimento alinhada ao BACP, amplamente usada na terapia no Reino Unido",
-            "time": "3 min"
-          },
-          "ors": {
-            "title": "ORS. Escala de Avaliação de Resultados",
-            "description": "Medida rápida de 4 itens sobre o resultado da sessão (no início da sessão)",
-            "time": "1 min"
-          },
-          "srs": {
-            "title": "SRS. Escala de Avaliação da Sessão",
-            "description": "Medida rápida de 4 itens sobre a aliança terapêutica (no fim da sessão)",
-            "time": "1 min"
           },
           "assessment-history": {
             "title": "Ver histórico de avaliações",

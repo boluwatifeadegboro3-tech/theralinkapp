@@ -41,7 +41,7 @@ const TOOLKIT_TOOL_IDS = [
   "overwhelm-reset", "come-back-to-now", "numb-reconnect", "thought-loop-break", "self-doubt-steady", "low-mood-lift", "lonely-ease", "shame-ease", "tearful-settle", "dread-step", "guilt-check",
   "heartbreak-ease", "message-ex-pause", "ex-on-my-mind", "jealousy-settle", "homesick-comfort", "exam-nerves-steady", "after-argument-cool",
   "pressure-fear-of-failure", "pressure-saying-no", "pressure-rest-guilt", "pressure-feeling-stuck", "pressure-starting-again", "pressure-not-enough", "pressure-disappointing-people", "pressure-all-or-nothing", "pressure-too-hard-on-yourself", "pressure-overthinking-exhaustion", "pressure-control-everything", "pressure-asking-for-help", "pressure-life-figured-out",
-  "phq9", "gad7", "who5", "dass21", "core10", "ors", "srs", "assessment-history",
+  "phq9", "gad7", "who5", "dass21", "assessment-history",
 ];
 
 const corsHeaders = {

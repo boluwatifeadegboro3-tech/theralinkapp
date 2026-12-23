@@ -89,8 +89,7 @@
     "section13Title": "13. Contact",
     "section13Intro": "Als u vragen heeft over dit beleid of uw gegevens:",
     "section13Email": "E-mail: <1>info@theralinkapp.me</1>",
-    "section13Location": "Locatie: Verenigd Koninkrijk",
-    "section8Ai": "Een AI-verwerkingsleverancier (momenteel de Lovable AI Gateway), gebruikt om check-in-vragen, reflecties en Thera's chatantwoorden te genereren - uw check-in- en chatinhoud wordt naar deze leverancier gestuurd om die antwoorden te produceren, onder een verwerkersovereenkomst, en wordt niet gebruikt om de modellen ervan te trainen"
+    "section13Location": "Locatie: Verenigd Koninkrijk"
   },
   "terms": {
     "brandName": "Theralink",
@@ -258,8 +257,7 @@
         "likelihood": "Gemiddeld",
         "impact": "Gemiddeld",
         "mitigation1": "Geen training op gebruikersgegevens",
-        "mitigation2": "Verzoeken worden gerouteerd via de Lovable AI Gateway onder standaardcontractbepalingen",
-        "mitigation3": "AI-functies zijn opt-in en worden in eenvoudige taal beschreven"
+        "mitigation2": "Verzoeken worden gerouteerd via de Lovable AI Gateway onder standaardcontractbepalingen"
       },
       "risk5": {
         "risk": "Misbruik van het platform voor crisisondersteuning",
@@ -668,7 +666,6 @@
       "intro": "Theralink maakt gebruik van de volgende categorieën subverwerkers:",
       "bullet1": "Cloudhostinginfrastructuur (gegevensopslag en rekenkracht)",
       "bullet2": "Authenticatiediensten (identiteitsverificatie)",
-      "bullet3": "Aanbieders van AI-modellen (sessievoorbereiding. geen gegevens bewaard door de aanbieder)",
       "notice": "De Verwerkingsverantwoordelijke wordt op de hoogte gesteld van eventuele wijzigingen in subverwerkers met een opzegtermijn van <1>30 dagen</1>."
     },
     "section6": {
@@ -726,7 +723,6 @@
       "section5Intro": "Theralink maakt gebruik van de volgende categorieën subverwerkers:",
       "section5Bullet1": "• Cloudhostinginfrastructuur (gegevensopslag en rekenkracht)",
       "section5Bullet2": "• Authenticatiediensten (identiteitsverificatie)",
-      "section5Bullet3": "• Aanbieders van AI-modellen (sessievoorbereiding. geen gegevens bewaard door de aanbieder)",
       "section5Notice": "De Verwerkingsverantwoordelijke wordt op de hoogte gesteld van eventuele wijzigingen in subverwerkers met een opzegtermijn van 30 dagen.",
       "section6Title": "6. Melding van datalekken",
       "section6Intro": "Theralink zal de Verwerkingsverantwoordelijke zonder onnodige vertraging (en in ieder geval binnen 72 uur) op de hoogte stellen nadat men kennis heeft gekregen van een inbreuk op persoonsgegevens, met vermelding van:",
@@ -921,8 +917,7 @@
       "a": "Nee. Wij verkopen of verhuren nooit persoonlijke informatie, en wij delen geen gegevens met adverteerders of profileringsaanbieders."
     },
     "faq5": {
-      "q": "Kan AI mijn informatie lezen?",
-      "a": "AI-functies verwerken alleen de inhoud die nodig is om te genereren wat u heeft gevraagd, zoals een reflectie of een samenvatting. Uw inhoud over geestelijke gezondheid wordt nooit gebruikt om AI-modellen te trainen, en modelaanbieders bewaren deze niet voor trainingsdoeleinden."
+      "q": "Kan AI mijn informatie lezen?"
     },
     "faq6": {
       "q": "Hoe wordt mijn account beschermd?",
@@ -947,9 +942,7 @@
     "headerTitle": "Hoe Theralink AI gebruikt",
     "introBanner": "Samenvatting in eenvoudige taal van waar AI wordt ingezet binnen Theralink, wat het wel en niet doet, en waar cliëntteksten daadwerkelijk naartoe gaan.",
     "section1": {
-      "title": "Wat de AI doet",
-      "item1": "<1>Digest voor uw sessie voor therapeuten.</1> Alleen als u de AI-samenvattingen voor therapeuten ingeschakeld laat in Instellingen. Ongeveer 24 uur voor elke geplande sessie synthetiseert een geautomatiseerd proces de afgelopen 14 dagen aan check-ins van de cliënt (stemming, stress, slaap, energie, gevoelstags, vrije-tekstreflecties), terugkerende thema's, levenservaringstags en eventuele beschermingsmarkeringen tot een verhaal van 4-7 zinnen voor de therapeut.",
-      "item2": "<1>Optionele in-app-hulpmiddelen.</1> Reflecties na check-in, regulatiesuggesties, focus-inzichten, de \"Thera\"-metgezelchat, en een hulpmiddel voor het opstellen van sessienotities voor therapeuten. Elk van deze wordt alleen uitgevoerd wanneer de gebruiker dit expliciet activeert."
+      "title": "Wat de AI doet"
     },
     "section2": {
       "title": "Risicoscreening gebeurt niet door AI",
@@ -959,11 +952,7 @@
     },
     "section3": {
       "title": "Waar cliëntteksten naartoe gaan",
-      "item1": "AI-verzoeken worden gerouteerd via de <1>Lovable AI Gateway</1>, een server-side proxy. Van daaruit worden verzoeken verzonden naar <3>Google Gemini</3> (Gemini-modellen). Inhoud wordt naar geen enkele andere AI-aanbieder gestuurd.",
-      "item2": "Wij gebruiken uw inhoud niet om enig model te trainen, en wij staan onze AI-aanbieder dit ook niet toe onder de enterprise API-voorwaarden waarop wij vertrouwen. Wij publiceren de huidige leveranciersvoorwaarden op verzoek.",
-      "item3": "De oorspronkelijke check-in-, dagboek- en reflectie-inhoud wordt opgeslagen in de database van Theralink, versleuteld in rust, met beveiliging op rijniveau, zodat alleen de gebruiker (en diens therapeut, indien expliciet gekoppeld) deze kan lezen.",
-      "item4": "<1>Directe berichten</1> tussen cliënt en therapeut worden <3>niet naar de AI verzonden</3>. Ze worden opgeslagen, lokaal gescand op crisistrefwoorden en aan de therapeut getoond.",
-      "item5": "<1>Dagboekvermeldingen en privéreflecties</1> worden alleen naar de AI verzonden wanneer de gebruiker hier actief een AI-functie op activeert. Ze worden nooit stilzwijgend voor analyse verzonden."
+      "item3": "De oorspronkelijke check-in-, dagboek- en reflectie-inhoud wordt opgeslagen in de database van Theralink, versleuteld in rust, met beveiliging op rijniveau, zodat alleen de gebruiker (en diens therapeut, indien expliciet gekoppeld) deze kan lezen."
     },
     "section4": {
       "title": "Wat AI niet doet"
@@ -976,8 +965,7 @@
       "item5": "hulpdiensten vervangen",
       "item6": "privé-informatie delen met andere gebruikers",
       "item7": "suïcide- of zelfbeschadigingsrisico beoordelen of inschatten",
-      "item8": "namens een therapeut berichten sturen naar cliënten",
-      "item9": "in de loop van de tijd leren van uw gegevens — elk verzoek is stateless"
+      "item8": "namens een therapeut berichten sturen naar cliënten"
     },
     "section5": {
       "title": "Menselijk toezicht",
@@ -1055,7 +1043,6 @@
     "section8": {
       "title": "Wat wij nooit doen",
       "bullet1": "Wij verkopen of verhuren geen persoonsgegevens.",
-      "bullet2": "Wij gebruiken geen inhoud over geestelijke gezondheid (reflecties, dagboeken, chats) om AI-modellen te trainen. Gesprekken die naar de AI-metgezel worden gestuurd, worden niet door de modelaanbieder bewaard voor trainingsdoeleinden.",
       "bullet3": "Wij delen geen gegevens met adverteerders of analyseaanbieders die gebruikersprofielen opbouwen."
     },
     "section9": {
@@ -1083,11 +1070,7 @@
       "row2Purpose": "Levering van transactionele en authenticatie-e-mail",
       "row2Region": "EU / VS (SCC's van toepassing)",
       "row3Name": "Stripe",
-      "row3Purpose": "Abonnementsfacturering voor therapeuten (geen cliëntgegevens)",
-      "row3Region": "EU / VS (SCC's van toepassing)",
-      "row4Name": "Lovable AI Gateway (Google Gemini)",
-      "row4Purpose": "Antwoorden van de AI-metgezel. Geen training op gebruikersgegevens.",
-      "row4Region": "EU / VS (SCC's van toepassing)"
+      "row3Region": "EU / VS (SCC's van toepassing)"
     },
     "section11": {
       "title": "Als er iets misgaat",

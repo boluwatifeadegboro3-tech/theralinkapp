@@ -6,7 +6,11 @@ import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { subWeeks, isAfter } from 'date-fns';
 
-export type AssessmentType = 'phq9' | 'gad7' | 'who5' | 'dass21' | 'core10' | 'ors' | 'srs';
+export type AssessmentType = 'phq9' | 'gad7' | 'who5' | 'dass21';
+/** Only these are offered or shown. ORS, SRS and CORE-10 were withdrawn: the first two are not
+ * licensed for digital use, and the CORE-10 wording did not match the published questionnaire.
+ * Results saved before then stay in the database but are not shown or scored. */
+export const ASSESSMENT_TYPES: AssessmentType[] = ['phq9', 'gad7', 'who5', 'dass21'];
 export type SeverityLevel = 'minimal' | 'mild' | 'moderate' | 'moderately_severe' | 'severe';
 
 export interface ClinicalAssessment {
@@ -21,7 +25,6 @@ export interface ClinicalAssessment {
 
 export interface AssessmentQuestion {
   id: number;
-  reverseScored?: boolean; // for CORE-10 wellbeing items
 }
 
 /** Resolves a question's text from assessments:clinicalQuestions.<type>.<id> at render time, in the app's current language. */
@@ -75,15 +78,6 @@ export function getDASS21Subscores(responses: number[]): DASS21Subscores {
   };
 }
 
-// CORE-10 Questions (10 items, 0–4 scale)
-// Items 1 & 5 are positively worded → reverse-scored (4 − response)
-export const CORE10_QUESTIONS: AssessmentQuestion[] = [
-  { id: 1, reverseScored: true },
-  { id: 2 }, { id: 3 }, { id: 4 },
-  { id: 5, reverseScored: true },
-  { id: 6 }, { id: 7 }, { id: 8 }, { id: 9 }, { id: 10 },
-];
-
 function fourPointOptions(t: TFunction) {
   return [
     { value: 0, label: t('assessments:options.notAtAll') },
@@ -113,35 +107,6 @@ function dass21Options(t: TFunction) {
     { value: 2, label: t('assessments:clinicalOptions.dass21.considerableDegree') },
     { value: 3, label: t('assessments:clinicalOptions.dass21.veryMuch') },
   ];
-}
-
-// CORE-10 uses a 0–4 frequency scale
-function core10Options(t: TFunction) {
-  return [
-    { value: 0, label: t('assessments:clinicalOptions.core10.notAtAll') },
-    { value: 1, label: t('assessments:clinicalOptions.core10.onlyOccasionally') },
-    { value: 2, label: t('assessments:clinicalOptions.core10.sometimes') },
-    { value: 3, label: t('assessments:clinicalOptions.core10.often') },
-    { value: 4, label: t('assessments:clinicalOptions.core10.mostOrAll') },
-  ];
-}
-
-// ORS Questions (Outcome Rating Scale — 4 visual analog items, 0–10)
-export const ORS_QUESTIONS: AssessmentQuestion[] = [
-  { id: 1 }, { id: 2 }, { id: 3 }, { id: 4 },
-];
-
-// SRS Questions (Session Rating Scale — 4 visual analog items, 0–10)
-export const SRS_QUESTIONS: AssessmentQuestion[] = [
-  { id: 1 }, { id: 2 }, { id: 3 }, { id: 4 },
-];
-
-// ORS/SRS use a 0–10 visual analog scale
-function vasOptions(t: TFunction) {
-  return Array.from({ length: 11 }, (_, i) => ({
-    value: i,
-    label: i === 0 ? t('assessments:clinicalOptions.vasMin') : i === 10 ? t('assessments:clinicalOptions.vasMax') : String(i),
-  }));
 }
 
 // ─── Severity functions ───────────────────────────────────────────────────────
@@ -209,42 +174,6 @@ export function getDASS21SubscoreSeverity(
   return 'severe';
 }
 
-// CORE-10 — total / 10 = mean (clinical reference is on mean score)
-export function getCORE10Score(responses: number[]): number {
-  const questions = CORE10_QUESTIONS;
-  return responses.reduce((sum, r, i) => {
-    const reversed = questions[i]?.reverseScored ? 4 - r : r;
-    return sum + reversed;
-  }, 0);
-}
-
-export function getCORE10Severity(score: number): SeverityLevel {
-  // Score is total (0–40)
-  const mean = score / 10;
-  if (mean <= 0.5) return 'minimal';
-  if (mean <= 1.0) return 'mild';
-  if (mean <= 1.4) return 'mild';
-  if (mean <= 1.9) return 'moderate';
-  if (mean <= 2.4) return 'moderately_severe';
-  return 'severe';
-}
-
-// ORS — clinical cutoff is 25 (scores below indicate concern)
-export function getORSSeverity(score: number): SeverityLevel {
-  if (score >= 33) return 'minimal';
-  if (score >= 25) return 'mild';
-  if (score >= 15) return 'moderate';
-  return 'severe';
-}
-
-// SRS — clinical cutoff is 36 (scores below indicate alliance issue)
-export function getSRSSeverity(score: number): SeverityLevel {
-  if (score >= 36) return 'minimal';
-  if (score >= 28) return 'mild';
-  if (score >= 20) return 'moderate';
-  return 'severe';
-}
-
 // ─── Label & colour helpers ───────────────────────────────────────────────────
 
 export function getSeverityLabel(t: TFunction, severity: SeverityLevel, isWho5 = false): string {
@@ -281,29 +210,10 @@ const SEVERITY_EXPLANATIONS: Record<AssessmentType, Partial<Record<SeverityLevel
     moderately_severe: 'Your combined score suggests a fairly high level of strain across these areas.',
     severe: "Your combined score suggests a high level of strain. Please consider talking to a professional about this — see the breakdown below for where it's coming from.",
   },
-  core10: {
-    minimal: "Your answers suggest you're doing well, with very little distress right now.",
-    mild: 'Your answers suggest a low level of distress — within a fairly typical range.',
-    moderate: 'Your answers suggest a moderate level of distress that’s worth paying attention to.',
-    moderately_severe: 'Your answers suggest a fairly high level of distress.',
-    severe: 'Your answers suggest a high level of distress. Please consider talking to a mental health professional soon.',
-  },
-  ors: {
-    minimal: 'Your score suggests things are going well across the areas that matter to you.',
-    mild: 'Your score is around where most people land — things are fairly steady.',
-    moderate: 'Your score is below the typical range, suggesting things have been harder lately.',
-    severe: 'Your score is notably low, suggesting real difficulty across these areas right now — worth raising with your therapist.',
-  },
-  srs: {
-    minimal: "Your score suggests today's session felt like a good fit for you.",
-    mild: 'Your score suggests the session was okay, with a little room to adjust.',
-    moderate: "Your score suggests something about today's session didn't quite work for you — it's worth mentioning to your therapist.",
-    severe: 'Your score suggests today’s session didn’t feel like a good fit. Please consider telling your therapist directly — this scale exists so you can.',
-  },
 };
 
 /** The question in each check-up that asks about hurting yourself (position in the list). */
-const SELF_HARM_QUESTION: Partial<Record<AssessmentType, number>> = { phq9: 8, core10: 7 };
+const SELF_HARM_QUESTION: Partial<Record<AssessmentType, number>> = { phq9: 8 };
 export const isSelfHarmQuestion = (type: AssessmentType, index: number) => SELF_HARM_QUESTION[type] === index;
 /** Any answer above "not at all" counts, however low the total score is. */
 export function reportsSelfHarm(type: AssessmentType, responses: number[]): boolean {
@@ -377,7 +287,6 @@ export function getAssessmentInfo(t: TFunction, type: AssessmentType) {
       responseOptions: fourPointOptions(t),
       isInverted: false,
       isDASS21: false,
-      isCORE10: false,
     };
   }
   if (type === 'who5') {
@@ -391,7 +300,6 @@ export function getAssessmentInfo(t: TFunction, type: AssessmentType) {
       responseOptions: who5Options(t),
       isInverted: true,
       isDASS21: false,
-      isCORE10: false,
     };
   }
   if (type === 'dass21') {
@@ -405,49 +313,6 @@ export function getAssessmentInfo(t: TFunction, type: AssessmentType) {
       responseOptions: dass21Options(t),
       isInverted: false,
       isDASS21: true,
-      isCORE10: false,
-    };
-  }
-  if (type === 'core10') {
-    return {
-      name: info('name'),
-      fullName: info('fullName'),
-      description: info('description'),
-      questions: withText(t, type, CORE10_QUESTIONS),
-      maxScore: 40,
-      getSeverity: getCORE10Severity,
-      responseOptions: core10Options(t),
-      isInverted: false,
-      isDASS21: false,
-      isCORE10: true,
-    };
-  }
-  if (type === 'ors') {
-    return {
-      name: info('name'),
-      fullName: info('fullName'),
-      description: info('description'),
-      questions: withText(t, type, ORS_QUESTIONS),
-      maxScore: 40,
-      getSeverity: getORSSeverity,
-      responseOptions: vasOptions(t),
-      isInverted: true,
-      isDASS21: false,
-      isCORE10: false,
-    };
-  }
-  if (type === 'srs') {
-    return {
-      name: info('name'),
-      fullName: info('fullName'),
-      description: info('description'),
-      questions: withText(t, type, SRS_QUESTIONS),
-      maxScore: 40,
-      getSeverity: getSRSSeverity,
-      responseOptions: vasOptions(t),
-      isInverted: true,
-      isDASS21: false,
-      isCORE10: false,
     };
   }
   // gad7 default
@@ -461,7 +326,6 @@ export function getAssessmentInfo(t: TFunction, type: AssessmentType) {
     responseOptions: fourPointOptions(t),
     isInverted: false,
     isDASS21: false,
-    isCORE10: false,
   };
 }
 
@@ -485,6 +349,7 @@ export function useClinicalAssessments(clientId?: string) {
         .from('clinical_assessments')
         .select('*')
         .eq('user_id', targetUserId)
+        .in('assessment_type', ASSESSMENT_TYPES)
         .order('created_at', { ascending: false });
 
       if (error) throw error;
@@ -513,12 +378,7 @@ export function useClinicalAssessments(clientId?: string) {
   ) => {
     if (!user) throw new Error('Not authenticated');
 
-    let totalScore: number;
-    if (type === 'core10') {
-      totalScore = getCORE10Score(responses);
-    } else {
-      totalScore = responses.reduce((sum, r) => sum + r, 0);
-    }
+    const totalScore = responses.reduce((sum, r) => sum + r, 0);
 
     const info = getAssessmentInfo(t, type);
     const severity = info.getSeverity(totalScore);

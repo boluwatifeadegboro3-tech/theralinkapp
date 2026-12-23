@@ -357,7 +357,7 @@
       "assessments": {
         "label": "Klinische beoordelingen",
         "subtitle": "Gevalideerde screenings voor geestelijke gezondheid",
-        "info": "Gestandaardiseerde, klinisch gevalideerde beoordelingen (PHQ-9, GAD-7, CORE-10 en meer) om je geestelijke gezondheid in de loop van de tijd te meten.",
+        "info": "Gestandaardiseerde, klinisch gevalideerde beoordelingen (PHQ-9, GAD-7 en meer) om je geestelijke gezondheid in de loop van de tijd te meten.",
         "tools": {
           "phq9": {
             "title": "PHQ-9. Depressie",
@@ -378,21 +378,6 @@
             "title": "DASS-21. Depressie, angst en stress",
             "description": "Drie subschalen in één uitgebreide beoordeling",
             "time": "5 min"
-          },
-          "core10": {
-            "title": "CORE-10. Psychologische spanning",
-            "description": "BACP-conforme spanningsmeting, veelgebruikt in de Britse therapiepraktijk",
-            "time": "3 min"
-          },
-          "ors": {
-            "title": "ORS. Schaal voor uitkomstbeoordeling",
-            "description": "Snelle meting van 4 items over het resultaat van de sessie (aan het begin)",
-            "time": "1 min"
-          },
-          "srs": {
-            "title": "SRS. Schaal voor sessiebeoordeling",
-            "description": "Snelle meting van 4 items over de therapeutische werkrelatie (aan het einde)",
-            "time": "1 min"
           },
           "assessment-history": {
             "title": "Beoordelingsgeschiedenis bekijken",

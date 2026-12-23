@@ -357,7 +357,7 @@
       "assessments": {
         "label": "Đánh giá lâm sàng",
         "subtitle": "Sàng lọc sức khỏe tâm thần đã được kiểm chứng",
-        "info": "Các đánh giá chuẩn hóa, đã được kiểm chứng lâm sàng (PHQ-9, GAD-7, CORE-10 và nhiều hơn nữa) để đo lường sức khỏe tâm thần của bạn theo thời gian.",
+        "info": "Các đánh giá chuẩn hóa, đã được kiểm chứng lâm sàng (PHQ-9, GAD-7 và nhiều hơn nữa) để đo lường sức khỏe tâm thần của bạn theo thời gian.",
         "tools": {
           "phq9": {
             "title": "PHQ-9. Trầm cảm",
@@ -378,21 +378,6 @@
             "title": "DASS-21. Trầm cảm, Lo âu & Căng thẳng",
             "description": "Ba thang đo con trong một đánh giá toàn diện",
             "time": "5 phút"
-          },
-          "core10": {
-            "title": "CORE-10. Đau khổ tâm lý",
-            "description": "Thang đo đau khổ theo chuẩn BACP, được sử dụng rộng rãi trong trị liệu tại Anh",
-            "time": "3 phút"
-          },
-          "ors": {
-            "title": "ORS. Thang Đánh Giá Kết Quả",
-            "description": "Thang đo kết quả buổi trị liệu nhanh gồm 4 mục (đầu buổi)",
-            "time": "1 phút"
-          },
-          "srs": {
-            "title": "SRS. Thang Đánh Giá Buổi Trị Liệu",
-            "description": "Thang đo liên minh trị liệu nhanh gồm 4 mục (cuối buổi)",
-            "time": "1 phút"
           },
           "assessment-history": {
             "title": "Xem lịch sử đánh giá",

@@ -720,7 +720,7 @@ export default function TherapistClient() {
         {/* Session Prep Result */}
         {sessionPrep && parseSessionBrief(sessionPrep) && (
           <div className="mb-6">
-            <SessionBriefView brief={parseSessionBrief(sessionPrep)!} />
+            <SessionBriefView brief={parseSessionBrief(sessionPrep)!} clientId={clientId} />
           </div>
         )}
         {sessionPrep && !parseSessionBrief(sessionPrep) && (

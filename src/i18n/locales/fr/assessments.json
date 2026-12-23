@@ -75,7 +75,6 @@
   "questionnaire": {
     "introWho5": "Au cours des 2 dernières semaines, à quelle fréquence...",
     "introDass21": "Au cours de la semaine passée, veuillez évaluer dans quelle mesure chaque affirmation s'appliquait à vous :",
-    "introCore10": "Au cours de la semaine passée, dans quelle mesure les affirmations suivantes étaient-elles vraies pour vous ?",
     "introDefault": "Au cours des 2 dernières semaines, à quelle fréquence avez-vous été gêné(e) par :",
     "importantQuestion": "Question Importante",
     "selfHarmNotice": "Si vous avez des pensées d'automutilation, veuillez chercher du soutien dès maintenant. Appuyez ci-dessous pour trouver des ressources de crise pour votre pays, ou contactez les services d'urgence locaux.",
@@ -120,7 +119,6 @@
     "scoredRange": "chacune notée de 0 à {{max}}, maximum {{maxScore}}.",
     "higherScoresBetter": "Des scores plus élevés indiquent un meilleur bien-être.",
     "threeSubscales": "Trois sous-échelles : Dépression, Anxiété et Stress.",
-    "core10Range": "Un score moyen de ≤1,0 se situe dans la plage saine.",
     "privacyNote": "Vos réponses sont privées et visibles uniquement par vous et tout thérapeute avec qui vous êtes connecté(e).",
     "previousResult": "Résultat précédent",
     "cancel": "Annuler",
@@ -128,19 +126,13 @@
       "depression": "Dépression",
       "anxiety": "Anxiété",
       "wellbeing": "Bien-être",
-      "dass21": "Dépression · Anxiété · Stress",
-      "core10": "Détresse psychologique",
-      "ors": "Résultat de session",
-      "srs": "Alliance thérapeutique"
+      "dass21": "Dépression · Anxiété · Stress"
     },
     "descriptions": {
       "phq9": "Questionnaire sur la Santé du Patient-9. Dépistage de référence de la dépression",
       "gad7": "Trouble Anxieux Généralisé-7. Mesure validée de la sévérité de l'anxiété",
       "who5": "Indice de Bien-être de l'OMS. Bien-être psychologique positif",
-      "dass21": "DASS-21. Trois sous-échelles validées en une évaluation complète",
-      "core10": "CORE-10. Mesure de détresse alignée sur le BACP, largement utilisée en thérapie au Royaume-Uni",
-      "ors": "ORS. Mesure rapide de résultat en 4 items, à faire en début de session",
-      "srs": "SRS. Mesure rapide d'alliance en 4 items, à faire en fin de session"
+      "dass21": "DASS-21. Trois sous-échelles validées en une évaluation complète"
     }
   },
   "clinicalInfo": {
@@ -163,21 +155,6 @@
       "name": "DASS-21",
       "fullName": "Échelles de Dépression, Anxiété et Stress (21 items)",
       "description": "Mesure la dépression, l'anxiété et le stress sur trois sous-échelles validées"
-    },
-    "core10": {
-      "name": "CORE-10",
-      "fullName": "Résultats Cliniques en Évaluation de Routine (10 items)",
-      "description": "Une mesure alignée BACP de la détresse psychologique générale, largement utilisée en thérapie au Royaume-Uni"
-    },
-    "ors": {
-      "name": "ORS",
-      "fullName": "Échelle de Notation des Résultats",
-      "description": "Une brève mesure analogique visuelle en 4 items du fonctionnement du client. conçue pour le début de chaque séance"
-    },
-    "srs": {
-      "name": "SRS",
-      "fullName": "Échelle de Notation de la Séance",
-      "description": "Une brève mesure analogique visuelle en 4 items de l'alliance thérapeutique. conçue pour la fin de chaque séance"
     }
   },
   "clinicalQuestions": {
@@ -230,30 +207,6 @@
       "19": "J'étais conscient(e) des battements de mon cœur en l'absence d'effort physique (par ex. sensation d'accélération cardiaque, à-coups)",
       "20": "J’ai eu peur sans bonne raison",
       "21": "J’ai senti que la vie n’avait pas de sens"
-    },
-    "core10": {
-      "1": "Je me suis senti(e) bien dans ma peau",
-      "2": "Je me suis senti(e) incapable d’arrêter des sentiments de tristesse",
-      "3": "J’ai été gêné(e) par des douleurs physiques",
-      "4": "Je me suis senti(e) effrayé(e) ou plein(e) d’appréhension",
-      "5": "Je me suis senti(e) capable de faire face quand les choses tournaient mal",
-      "6": "J’ai été gêné(e) par des pensées, sentiments ou souvenirs indésirables",
-      "7": "Je me suis senti(e) non désiré(e) par qui que ce soit",
-      "8": "J’ai eu des pensées de me faire du mal",
-      "9": "Je me suis senti(e) comme vouloir crier ou pleurer",
-      "10": "Je me suis senti(e) comme si les choses étaient sans espoir"
-    },
-    "ors": {
-      "1": "Individuellement. Bien-être personnel",
-      "2": "Sur le plan interpersonnel. Comment les choses se passent dans les relations proches",
-      "3": "Socialement. Satisfaction au travail, à l’école, dans les amitiés",
-      "4": "Globalement. Sentiment général de bien-être"
-    },
-    "srs": {
-      "1": "Relation. Je me suis senti(e) entendu(e), compris(e) et respecté(e)",
-      "2": "Objectifs et sujets. Nous avons travaillé sur ce que je voulais",
-      "3": "Approche ou méthode. L’approche du thérapeute me convient bien",
-      "4": "Globalement. Dans l'ensemble, la séance d'aujourd'hui était adaptée pour moi"
     }
   },
   "clinicalOptions": {
@@ -270,16 +223,7 @@
       "someDegree": "S’appliquait à moi dans une certaine mesure, ou parfois",
       "considerableDegree": "S’appliquait à moi dans une mesure considérable, ou une bonne partie du temps",
       "veryMuch": "S’appliquait à moi énormément, ou la plupart du temps"
-    },
-    "core10": {
-      "notAtAll": "Pas du tout",
-      "onlyOccasionally": "Seulement occasionnellement",
-      "sometimes": "Parfois",
-      "often": "Souvent",
-      "mostOrAll": "La plupart ou tout le temps"
-    },
-    "vasMin": "Pas du tout",
-    "vasMax": "Énormément"
+    }
   },
   "clinicalSeverity": {
     "who5": {
@@ -304,9 +248,6 @@
     "dass21AnxietyElevated": "La sous-échelle d’anxiété est {{severity}}. Les outils de respiration et d’ancrage peuvent aider à gérer les symptômes.",
     "dass21StressElevated": "La sous-échelle de stress est {{severity}}. Essayez les outils d’audit énergétique et de définition de limites.",
     "dass21AllNormal": "Les trois sous-échelles sont dans la plage normale. Continuez à surveiller au fil du temps.",
-    "core10Healthy": "Votre détresse est dans la plage saine. Continuez avec votre soin personnel et votre soutien actuel.",
-    "core10Moderate": "Détresse modérée détectée. Les outils thérapeutiques et des points réguliers peuvent aider.",
-    "core10SevereA": "Votre score suggère une détresse significative. Nous recommandons fortement de parler à un thérapeute.",
     "crisisLineNotice": "Si vous avez des pensées d'automutilation, veuillez contacter une ligne de crise immédiatement.",
     "phqGadMinimal": "Vos symptômes sont minimes. Continuez vos pratiques de soin personnel actuelles.",
     "phqGadMildA": "Envisagez de pratiquer la pleine conscience quotidienne ou des techniques de relaxation.",

@@ -387,7 +387,7 @@
       "assessments": {
         "label": "Mga klinikal na pagtatasa",
         "subtitle": "Mga validated na screening sa mental health",
-        "info": "Mga standardised at klinikal na validated na pagtatasa (PHQ-9, GAD-7, CORE-10 at iba pa) para sukatin ang iyong mental health sa paglipas ng panahon.",
+        "info": "Mga standardised at klinikal na validated na pagtatasa (PHQ-9, GAD-7 at iba pa) para sukatin ang iyong mental health sa paglipas ng panahon.",
         "tools": {
           "phq9": {
             "title": "PHQ-9. Depresyon",
@@ -408,21 +408,6 @@
             "title": "DASS-21. Depresyon, Pagkabalisa at Stress",
             "description": "Mas malalim na pagtingin kapag magkakahalo ang stress, malungkot na mood at tensyon. Nagbibigay ng hiwalay na resulta para sa bawat isa.",
             "time": "5 min"
-          },
-          "core10": {
-            "title": "CORE-10. Sikolohikal na pagkabagabag",
-            "description": "Sinusuri ang pangkalahatang pagkabagabag at kung paano ka humaharap araw-araw. Malawakang ginagamit sa therapy sa UK.",
-            "time": "3 min"
-          },
-          "ors": {
-            "title": "ORS. Outcome Rating Scale",
-            "description": "Kumusta ang iyong personal na buhay, mga relasyon at routine. Pinakamainam sagutan bago ang isang therapy session.",
-            "time": "1 min"
-          },
-          "srs": {
-            "title": "SRS. Session Rating Scale",
-            "description": "Ano ang pakiramdam ng huli mong therapy session: pagiging napakinggan, mga layunin at pamamaraan. Pinakamainam sagutan pagkatapos ng session.",
-            "time": "1 min"
           },
           "assessment-history": {
             "title": "Tingnan ang kasaysayan ng pagtatasa",

@@ -357,7 +357,7 @@
       "assessments": {
         "label": "临床评估",
         "subtitle": "经验证的心理健康筛查",
-        "info": "标准化、经临床验证的评估工具（PHQ-9、GAD-7、CORE-10等），帮助你长期追踪心理健康状况。",
+        "info": "标准化、经临床验证的评估工具（PHQ-9、GAD-7等），帮助你长期追踪心理健康状况。",
         "tools": {
           "phq9": {
             "title": "PHQ-9。抑郁症",
@@ -378,21 +378,6 @@
             "title": "DASS-21。抑郁、焦虑与压力",
             "description": "一份综合评估中包含三个子量表",
             "time": "5分钟"
-          },
-          "core10": {
-            "title": "CORE-10。心理困扰",
-            "description": "与BACP标准接轨的困扰测量量表，在英国心理治疗中广泛使用",
-            "time": "3分钟"
-          },
-          "ors": {
-            "title": "ORS。结果评定量表",
-            "description": "快速的4项咨询效果测量（咨询开始时使用）",
-            "time": "1分钟"
-          },
-          "srs": {
-            "title": "SRS。咨询评定量表",
-            "description": "快速的4项治疗联盟测量（咨询结束时使用）",
-            "time": "1分钟"
           },
           "assessment-history": {
             "title": "查看评估历史",

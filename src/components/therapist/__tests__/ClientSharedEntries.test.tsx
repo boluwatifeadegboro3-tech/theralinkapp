@@ -45,6 +45,14 @@ describe('ClientSharedEntries', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it("explains an empty page when the client hasn't chosen what to share", async () => {
+    rpc.mockImplementation(async (name: string) => ({ data: name === 'client_sharing_choice_pending' ? true : [], error: null }));
+    const { container } = render(<ClientSharedEntries clientId="u1" clientName="Jordan" />);
+    expect(await screen.findByText("This client hasn't chosen what to share yet")).toBeInTheDocument();
+    expect(screen.queryByText(/has not shared anything yet/)).toBeNull();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
   it('shows an error instead of an empty list when the read fails', async () => {
     rpc.mockResolvedValue({ data: null, error: { message: 'Unauthorized' } });
     render(<ClientSharedEntries clientId="u1" clientName="Jordan" />);

@@ -322,7 +322,7 @@
       "assessments": {
         "label": "Kliiniset arvioinnit",
         "subtitle": "Validoituja mielenterveysseulontoja",
-        "info": "Standardoituja, kliinisesti validoituja arviointeja (PHQ-9, GAD-7, CORE-10 ja muita) mielenterveytesi mittaamiseen ajan myötä.",
+        "info": "Standardoituja, kliinisesti validoituja arviointeja (PHQ-9, GAD-7 ja muita) mielenterveytesi mittaamiseen ajan myötä.",
         "tools": {
           "phq9": {
             "title": "PHQ-9. Masennus",
@@ -343,21 +343,6 @@
             "title": "DASS-21. Masennus, ahdistus ja stressi",
             "description": "Syvempi katsaus, kun stressi, alavireisyys ja jännitys sekoittuvat. Antaa erillisen tuloksen jokaiselle.",
             "time": "5 min"
-          },
-          "core10": {
-            "title": "CORE-10. Psykologinen kuormitus",
-            "description": "Tarkistaa yleistä kuormitusta ja sitä, miten selviydyt päivittäin. Laajasti käytössä Yhdistyneen kuningaskunnan terapiassa.",
-            "time": "3 min"
-          },
-          "ors": {
-            "title": "ORS. Outcome Rating Scale",
-            "description": "Kuinka henkilökohtainen elämäsi, ihmissuhteesi ja arkirutiinisi sujuvat. Parhaiten tehtynä ennen terapiaistuntoa.",
-            "time": "1 min"
-          },
-          "srs": {
-            "title": "SRS. Session Rating Scale",
-            "description": "Miltä viimeisin terapiaistuntosi tuntui: kuulluksi tuleminen, tavoitteet ja lähestymistapa. Parhaiten tehtynä juuri istunnon jälkeen.",
-            "time": "1 min"
           },
           "assessment-history": {
             "title": "Näytä arviointihistoria",

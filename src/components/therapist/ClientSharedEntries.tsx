@@ -6,6 +6,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { format } from '@/lib/dateFormat';
 import { toolEntryPreview, toolRouteInfo } from '@/lib/toolRoutes';
 import { sharedEntryGroup, type SharedEntryGroup, type SharedEntryRow } from '@/lib/sharedEntries';
+import { useSharingPending } from '@/hooks/useSharingPending';
 import { SharedEntryDetailBody } from './SharedEntrySheet';
 
 /**
@@ -22,6 +23,7 @@ const PAGE = 20;
 
 export function ClientSharedEntries({ clientId, clientName, onSeen }: { clientId: string; clientName?: string; /** Called once this visit is recorded, so the tab's New count can clear. */ onSeen?: () => void }) {
   const { t } = useTranslation('therapist');
+  const sharingPending = useSharingPending(clientId);
   const [rows, setRows] = useState<SharedEntryRow[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [hasMore, setHasMore] = useState(false);
@@ -114,6 +116,11 @@ export function ClientSharedEntries({ clientId, clientName, onSeen }: { clientId
         <div className="space-y-2" aria-hidden="true">
           <Skeleton className="h-20 w-full rounded-[18px]" />
           <Skeleton className="h-20 w-full rounded-[18px]" />
+        </div>
+      ) : rows.length === 0 && sharingPending ? (
+        <div className="space-y-1 rounded-[18px] border border-card-border bg-card px-4 py-5">
+          <p className="text-[15px] font-semibold text-foreground">{t('sharingPending.title', "This client hasn't chosen what to share yet")}</p>
+          <p className="text-sm leading-relaxed text-muted-foreground">{t('sharingPending.body', 'Theralink asks them when they open the app, and nothing appears here until they answer. Sharing is their choice, so it may help to talk about it together.')}</p>
         </div>
       ) : rows.length === 0 ? (
         <p className="rounded-[18px] border border-card-border bg-card px-4 py-5 text-sm text-muted-foreground">

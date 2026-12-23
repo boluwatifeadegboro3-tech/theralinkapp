@@ -75,7 +75,6 @@
     "section8Intro": "Tunaweza kushiriki data tu na:",
     "section8Hosting": "Watoa huduma wa upangishaji wa miundombinu",
     "section8Analytics": "Watoa huduma wa uchambuzi (ikihusika)",
-    "section8Ai": "Mtoa huduma wa uchakataji wa AI (kwa sasa Lovable AI Gateway), unaotumika kutengeneza maswali ya kujisajili, tafakari, na majibu ya mazungumzo ya Thera - maudhui yako ya kujisajili na mazungumzo yanatumwa kwa mtoa huduma huyu kutengeneza majibu hayo, chini ya mkataba wa uchakataji wa data, na hayatumiki kufundisha miundo yake",
     "section8Legal": "Mamlaka za kisheria ikiwa inahitajika na sheria",
     "section8ThirdParties": "Wahusika wote wa tatu wanahitajika kudumisha viwango vya usalama wa data.",
     "section9Title": "9. Uhamishaji wa Kimataifa",
@@ -258,8 +257,7 @@
         "likelihood": "Kati",
         "impact": "Kati",
         "mitigation1": "Hakuna mafunzo kwenye data ya mtumiaji",
-        "mitigation2": "Maombi yanapitishwa kupitia Lovable AI Gateway chini ya SCCs",
-        "mitigation3": "Vipengele vya AI ni vya kuchagua na vimeelezwa kwa lugha rahisi"
+        "mitigation2": "Maombi yanapitishwa kupitia Lovable AI Gateway chini ya SCCs"
       },
       "risk5": {
         "risk": "Matumizi mabaya ya jukwaa kwa msaada wa dharura",
@@ -668,7 +666,6 @@
       "intro": "Theralink inatumia aina zifuatazo za wasindikaji wadogo:",
       "bullet1": "Miundombinu ya upangishaji wa wingu (uhifadhi wa data na uchakataji)",
       "bullet2": "Huduma za uthibitisho (uthibitisho wa utambulisho)",
-      "bullet3": "Watoa huduma wa miundo ya AI (maandalizi ya kipindi. hakuna data inayodumishwa na mtoa huduma)",
       "notice": "Mdhibiti atajulishwa kuhusu mabadiliko yoyote kwa wasindikaji wadogo kwa <1>taarifa ya siku 30</1>."
     },
     "section6": {
@@ -726,7 +723,6 @@
       "section5Intro": "Theralink inatumia aina zifuatazo za wasindikaji wadogo:",
       "section5Bullet1": "• Miundombinu ya upangishaji wa wingu (uhifadhi wa data na uchakataji)",
       "section5Bullet2": "• Huduma za uthibitisho (uthibitisho wa utambulisho)",
-      "section5Bullet3": "• Watoa huduma wa miundo ya AI (maandalizi ya kipindi. hakuna data inayodumishwa na mtoa huduma)",
       "section5Notice": "Mdhibiti atajulishwa kuhusu mabadiliko yoyote kwa wasindikaji wadogo kwa taarifa ya siku 30.",
       "section6Title": "6. Taarifa ya Uvujaji wa Data",
       "section6Intro": "Theralink itamjulisha Mdhibiti bila kuchelewa bila sababu (na kwa hali yoyote ndani ya saa 72) baada ya kutambua uvujaji wa data ya kibinafsi, ikitoa:",
@@ -921,8 +917,7 @@
       "a": "Hapana. Hatuwahi kuuza au kukodisha taarifa za kibinafsi, na hatushiriki data na watangazaji au wauzaji wa uundaji wa wasifu."
     },
     "faq5": {
-      "q": "Je, AI inaweza kusoma taarifa yangu?",
-      "a": "Vipengele vya AI vinachakata tu maudhui yanayohitajika kutengeneza ulichoomba, kama tafakari au muhtasari. Maudhui yako ya afya ya akili hayatumiwi kamwe kufundisha miundo ya AI, na watoa huduma za miundo hawaidumishi kwa mafunzo."
+      "q": "Je, AI inaweza kusoma taarifa yangu?"
     },
     "faq6": {
       "q": "Akaunti yangu inalindwaje?",
@@ -947,9 +942,7 @@
     "headerTitle": "Jinsi Theralink inavyotumia AI",
     "introBanner": "Muhtasari wa lugha rahisi wa mahali AI ipo kwenye Theralink, inafanya nini, haifanyi nini, na maudhui ya mteja yanapoenda hasa.",
     "section1": {
-      "title": "AI inafanya nini",
-      "item1": "<1>Kabla ya ripoti ya kipindi chako kwa watibabu.</1> Tu ikiwa unaacha muhtasari wa AI za mtaalamu zikiwa zimewashwa kwenye Mipangilio. Karibu masaa 24 kabla ya kila kipindi kilichopangwa, kazi ya kiotomatiki inaunganisha siku 14 za mwisho za kujisajili za mteja (hisia, msongo, usingizi, nguvu, lebo za hisia, tafakari za maandishi ya bure), mada zinazojirudia, lebo za uzoefu wa maisha, na alama zozote za ulinzi kuwa simulizi ya sentensi 4-7 kwa mtaalamu.",
-      "item2": "<1>Wasaidizi wa ndani ya programu wa kuchagua.</1> Tafakari za baada ya kujisajili, mapendekezo ya udhibiti, ufahamu wa lengo, mazungumzo ya msaidizi wa \"Thera\", na msaidizi wa rasimu ya maelezo ya kipindi kwa watibabu. Kila moja inafanya kazi tu mtumiaji anapoiamsha wazi."
+      "title": "AI inafanya nini"
     },
     "section2": {
       "title": "Uchunguzi wa hatari haufanywi na AI",
@@ -959,11 +952,7 @@
     },
     "section3": {
       "title": "Maudhui ya mteja yanaenda wapi",
-      "item1": "Maombi ya AI yanapitishwa kupitia <1>Lovable AI Gateway</1>, mchakataji upande wa seva. Kutoka hapo, maombi yanatumwa kwa <3>Google Gemini</3> (miundo ya Gemini). Maudhui hayatumwi kwa mtoa huduma mwingine wa AI.",
-      "item2": "Hatutumii maudhui yako kufundisha modeli yoyote, na hatumruhusu mtoa huduma wetu wa AI kufanya hivyo chini ya vigezo vya API vya biashara tunavyotegemea. Tunachapisha vigezo vya sasa vya mtoa huduma kwa ombi.",
-      "item3": "Maudhui ya kujisajili, jarida, na tafakari ya awali yanahifadhiwa kwenye hifadhidata ya Theralink, yamesimbwa yakiwa yamehifadhiwa, na usalama wa kiwango cha safu ili mtumiaji pekee (na mtaalamu wake pale aliunganika wazi) anaweza kuyasoma.",
-      "item4": "<1>Ujumbe wa moja kwa moja</1> kati ya mteja na mtaalamu <3>hautumwi kwa AI</3>. Unahifadhiwa, kuchunguzwa kwa maneno ya dharura ndani ya kivinjari, na kuonyeshwa kwa mtaalamu.",
-      "item5": "<1>Maandishi ya jarida na tafakari za faragha</1> yanatumwa kwa AI tu mtumiaji anapoamsha wazi kipengele cha AI juu yake. Kamwe hayatumwi kimya kwa uchambuzi."
+      "item3": "Maudhui ya kujisajili, jarida, na tafakari ya awali yanahifadhiwa kwenye hifadhidata ya Theralink, yamesimbwa yakiwa yamehifadhiwa, na usalama wa kiwango cha safu ili mtumiaji pekee (na mtaalamu wake pale aliunganika wazi) anaweza kuyasoma."
     },
     "section4": {
       "title": "AI haifanyi nini"
@@ -976,8 +965,7 @@
       "item5": "Kubadilisha huduma za dharura",
       "item6": "Kushiriki taarifa za faragha na watumiaji wengine",
       "item7": "Kutathmini au kupima hatari ya kujiua au kujidhuru",
-      "item8": "Kutuma ujumbe kwa wateja kwa niaba ya mtaalamu",
-      "item9": "Kujifunza kutoka data yako kwa muda. Kila ombi halina kumbukumbu"
+      "item8": "Kutuma ujumbe kwa wateja kwa niaba ya mtaalamu"
     },
     "section5": {
       "title": "Uangalizi wa binadamu",
@@ -1055,7 +1043,6 @@
     "section8": {
       "title": "Tusiyofanya kamwe",
       "bullet1": "Hatuuzi au kukodisha data yoyote ya kibinafsi.",
-      "bullet2": "Hatutumii maudhui ya afya ya akili (tafakari, jarida, mazungumzo) kufundisha miundo ya AI. Mazungumzo yaliyotumwa kwa msaidizi wa AI hayadumishwi na mtoa huduma wa modeli kwa mafunzo.",
       "bullet3": "Hatushiriki data na watangazaji au wauzaji wa uchambuzi wanaojenga wasifu za mtumiaji."
     },
     "section9": {
@@ -1083,11 +1070,7 @@
       "row2Purpose": "Utoaji wa barua pepe za shughuli na uthibitisho",
       "row2Region": "EU / US (SCCs zipo)",
       "row3Name": "Stripe",
-      "row3Purpose": "Malipo ya usajili wa mtaalamu (hakuna data ya mteja)",
-      "row3Region": "EU / US (SCCs zipo)",
-      "row4Name": "Lovable AI Gateway (Google Gemini)",
-      "row4Purpose": "Majibu ya msaidizi wa AI. Hakuna mafunzo kwenye data ya mtumiaji.",
-      "row4Region": "EU / US (SCCs zipo)"
+      "row3Region": "EU / US (SCCs zipo)"
     },
     "section11": {
       "title": "Ikiwa jambo litaharibika",

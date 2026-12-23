@@ -89,8 +89,7 @@
     "section13Title": "13. Kontakt",
     "section13Intro": "Bei Fragen zu dieser Richtlinie oder Ihren Daten:",
     "section13Email": "E-Mail: <1>info@theralinkapp.me</1>",
-    "section13Location": "Standort: Vereinigtes Königreich",
-    "section8Ai": "Ein Anbieter für KI-Verarbeitung (derzeit das Lovable AI Gateway), der zur Erstellung von Check-in-Fragen, Reflexionen und Theras Chat-Antworten verwendet wird - Ihre Check-in- und Chat-Inhalte werden im Rahmen einer Auftragsverarbeitungsvereinbarung an diesen Anbieter gesendet, um diese Antworten zu erzeugen, und werden nicht zum Training seiner Modelle verwendet"
+    "section13Location": "Standort: Vereinigtes Königreich"
   },
   "terms": {
     "brandName": "Theralink",
@@ -258,8 +257,7 @@
         "likelihood": "Mittel",
         "impact": "Mittel",
         "mitigation1": "Kein Training mit Nutzerdaten",
-        "mitigation2": "Anfragen werden über das Lovable AI Gateway im Rahmen von SCCs geleitet",
-        "mitigation3": "KI-Funktionen sind optional (Opt-in) und werden in einfacher Sprache beschrieben"
+        "mitigation2": "Anfragen werden über das Lovable AI Gateway im Rahmen von SCCs geleitet"
       },
       "risk5": {
         "risk": "Missbrauch der Plattform zur Krisenunterstützung",
@@ -668,7 +666,6 @@
       "intro": "Theralink nutzt die folgenden Kategorien von Unterauftragsverarbeitern:",
       "bullet1": "Cloud-Hosting-Infrastruktur (Datenspeicherung und Rechenleistung)",
       "bullet2": "Authentifizierungsdienste (Identitätsprüfung)",
-      "bullet3": "KI-Modellanbieter (Sitzungsvorbereitung. keine Datenaufbewahrung durch den Anbieter)",
       "notice": "Der Verantwortliche wird über Änderungen an Unterauftragsverarbeitern mit einer Frist von <1>30 Tagen</1> informiert."
     },
     "section6": {
@@ -726,7 +723,6 @@
       "section5Intro": "Theralink nutzt die folgenden Kategorien von Unterauftragsverarbeitern:",
       "section5Bullet1": "• Cloud-Hosting-Infrastruktur (Datenspeicherung und Rechenleistung)",
       "section5Bullet2": "• Authentifizierungsdienste (Identitätsprüfung)",
-      "section5Bullet3": "• KI-Modellanbieter (Sitzungsvorbereitung. keine Datenaufbewahrung durch den Anbieter)",
       "section5Notice": "Der Verantwortliche wird über Änderungen an Unterauftragsverarbeitern mit einer Frist von 30 Tagen informiert.",
       "section6Title": "6. Meldung von Datenschutzverletzungen",
       "section6Intro": "Theralink wird den Verantwortlichen unverzüglich (und in jedem Fall innerhalb von 72 Stunden) nach Kenntnisnahme einer Verletzung des Schutzes personenbezogener Daten benachrichtigen und dabei Folgendes angeben:",
@@ -921,8 +917,7 @@
       "a": "Nein. Wir verkaufen oder vermieten niemals personenbezogene Daten und geben keine Daten an Werbetreibende oder Profiling-Anbieter weiter."
     },
     "faq5": {
-      "q": "Kann KI meine Informationen lesen?",
-      "a": "KI-Funktionen verarbeiten nur die Inhalte, die zur Erstellung des von Ihnen Angeforderten erforderlich sind, etwa eine Reflexion oder eine Zusammenfassung. Ihre Inhalte zur psychischen Gesundheit werden niemals zum Training von KI-Modellen verwendet, und Modellanbieter bewahren sie nicht zu Trainingszwecken auf."
+      "q": "Kann KI meine Informationen lesen?"
     },
     "faq6": {
       "q": "Wie ist mein Konto geschützt?",
@@ -947,9 +942,7 @@
     "headerTitle": "Wie Theralink KI einsetzt",
     "introBanner": "Zusammenfassung in einfacher Sprache, wo KI bei Theralink eingesetzt wird, was sie tut, was sie nicht tut, und wohin Klienteninhalte tatsächlich gelangen.",
     "section1": {
-      "title": "Was die KI tut",
-      "item1": "<1>Digest vor Ihrer Sitzung für Therapeuten.</1> Nur wenn Sie die KI-Zusammenfassungen für Therapeuten in den Einstellungen aktiviert lassen. Etwa 24 Stunden vor jeder geplanten Sitzung fasst ein automatisierter Vorgang die letzten 14 Tage der Check-ins des Klienten (Stimmung, Stress, Schlaf, Energie, Gefühls-Tags, Freitext-Reflexionen), wiederkehrende Themen, Lebenserfahrungs-Tags und etwaige Schutzmarkierungen zu einer 4–7 Sätze umfassenden Erzählung für den Therapeuten zusammen.",
-      "item2": "<1>Optionale In-App-Hilfen.</1> Reflexionen nach dem Check-in, Regulierungsvorschläge, Fokus-Erkenntnisse, der Begleit-Chat „Thera“ und ein Hilfsmittel zum Entwurf von Sitzungsnotizen für Therapeuten. Jede dieser Funktionen läuft nur, wenn der Nutzer sie ausdrücklich auslöst."
+      "title": "Was die KI tut"
     },
     "section2": {
       "title": "Risikoscreening erfolgt nicht durch KI",
@@ -959,11 +952,7 @@
     },
     "section3": {
       "title": "Wohin Klienteninhalte gelangen",
-      "item1": "KI-Anfragen werden über das <1>Lovable AI Gateway</1> geleitet, einen serverseitigen Proxy. Von dort werden Anfragen an <3>Google Gemini</3> (Gemini-Modelle) gesendet. Inhalte werden an keinen anderen KI-Anbieter gesendet.",
-      "item2": "Wir verwenden Ihre Inhalte nicht, um irgendein Modell zu trainieren, und wir erlauben unserem KI-Anbieter dies auch nicht im Rahmen der Enterprise-API-Bedingungen, auf die wir uns verlassen. Wir veröffentlichen die aktuellen Anbieterbedingungen auf Anfrage.",
-      "item3": "Die ursprünglichen Check-in-, Tagebuch- und Reflexionsinhalte werden in der Datenbank von Theralink gespeichert, im Ruhezustand verschlüsselt, mit Row-Level Security, sodass nur der Nutzer (und sein Therapeut, sofern ausdrücklich verbunden) sie lesen kann.",
-      "item4": "<1>Direktnachrichten</1> zwischen Klient und Therapeut werden <3>nicht an die KI gesendet</3>. Sie werden gespeichert, lokal auf Krisenschlüsselwörter gescannt und dem Therapeuten angezeigt.",
-      "item5": "<1>Tagebucheinträge und private Reflexionen</1> werden nur dann an die KI gesendet, wenn der Nutzer eine KI-Funktion dafür aktiv auslöst. Sie werden niemals stillschweigend zur Analyse gesendet."
+      "item3": "Die ursprünglichen Check-in-, Tagebuch- und Reflexionsinhalte werden in der Datenbank von Theralink gespeichert, im Ruhezustand verschlüsselt, mit Row-Level Security, sodass nur der Nutzer (und sein Therapeut, sofern ausdrücklich verbunden) sie lesen kann."
     },
     "section4": {
       "title": "Was KI nicht tut"
@@ -976,8 +965,7 @@
       "item5": "Notdienste ersetzen",
       "item6": "private Informationen mit anderen Nutzern teilen",
       "item7": "Suizid- oder Selbstverletzungsrisiko bewerten oder einstufen",
-      "item8": "im Namen eines Therapeuten mit Klienten kommunizieren",
-      "item9": "im Laufe der Zeit aus Ihren Daten lernen — jede Anfrage ist zustandslos"
+      "item8": "im Namen eines Therapeuten mit Klienten kommunizieren"
     },
     "section5": {
       "title": "Menschliche Aufsicht",
@@ -1055,7 +1043,6 @@
     "section8": {
       "title": "Was wir niemals tun",
       "bullet1": "Wir verkaufen oder vermieten keine personenbezogenen Daten.",
-      "bullet2": "Wir verwenden keine Inhalte zur psychischen Gesundheit (Reflexionen, Tagebücher, Chats) zum Training von KI-Modellen. Gespräche mit dem KI-Begleiter werden vom Modellanbieter nicht zu Trainingszwecken aufbewahrt.",
       "bullet3": "Wir geben keine Daten an Werbetreibende oder Analyseanbieter weiter, die Nutzerprofile erstellen."
     },
     "section9": {
@@ -1083,11 +1070,7 @@
       "row2Purpose": "Zustellung von Transaktions- und Authentifizierungs-E-Mails",
       "row2Region": "EU / US (SCCs vorhanden)",
       "row3Name": "Stripe",
-      "row3Purpose": "Abonnementabrechnung für Therapeuten (keine Klientendaten)",
-      "row3Region": "EU / US (SCCs vorhanden)",
-      "row4Name": "Lovable AI Gateway (Google Gemini)",
-      "row4Purpose": "Antworten des KI-Begleiters. Kein Training mit Nutzerdaten.",
-      "row4Region": "EU / US (SCCs vorhanden)"
+      "row3Region": "EU / US (SCCs vorhanden)"
     },
     "section11": {
       "title": "Wenn etwas schiefgeht",

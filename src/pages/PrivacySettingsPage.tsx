@@ -11,20 +11,22 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { getSharingChoice } from '@/lib/sharingChoice';
 
 type Kind = 'check_ins' | 'practices' | 'moments';
 type Shares = Record<Kind, boolean>;
 const ALL_ON: Shares = { check_ins: true, practices: true, moments: true };
+const ALL_OFF: Shares = { check_ins: false, practices: false, moments: false };
 
 /**
  * One place for a client to decide what their therapist sees. Everything is
- * on unless turned off; the database applies the choice to new entries
+ * off until they choose; the database applies the choice to new entries
  * (share_new_entry_by_default) and, when turning one off, to what is already
  * saved (set_client_privacy).
  */
 export default function PrivacySettingsPage() {
   const { t } = useTranslation('settings');
-  usePageMeta({ title: t('privacyPage.title', 'Privacy'), description: t('privacyPage.subtitle', 'Choose what your therapist sees.') });
+  usePageMeta({ title: t('privacyPage.title', 'Privacy'), description: t('privacyPage.metaDescription', 'Choose what your therapist sees.') });
   const { user } = useAuth();
   const { toast } = useToast();
   const [shares, setShares] = useState<Shares>(ALL_ON);
@@ -38,15 +40,19 @@ export default function PrivacySettingsPage() {
     if (!userId) return;
     let alive = true;
     void (async () => {
-      const { data, error } = await supabase
-        .from('client_privacy_settings')
-        .select('share_check_ins, share_practices, share_moments')
-        .eq('user_id', userId)
-        .maybeSingle();
+      const [{ data, error }, choice] = await Promise.all([
+        supabase
+          .from('client_privacy_settings')
+          .select('share_check_ins, share_practices, share_moments')
+          .eq('user_id', userId)
+          .maybeSingle(),
+        getSharingChoice(),
+      ]);
       if (!alive) return;
       // Never show the defaults as if they were this person's own choices.
       setLoadFailed(!!error);
       if (data) setShares({ check_ins: data.share_check_ins, practices: data.share_practices, moments: data.share_moments });
+      else setShares(choice.status === 'unavailable' ? ALL_ON : ALL_OFF);
       setLoading(false);
     })();
     return () => { alive = false; };
@@ -65,7 +71,7 @@ export default function PrivacySettingsPage() {
   };
 
   const rows: { kind: Kind; icon: LucideIcon; title: string; body: string }[] = [
-    { kind: 'check_ins', icon: CheckCircle2, title: t('privacyPage.checkIns', 'Check-ins'), body: t('privacyPage.checkInsBody', 'How you felt and what you wrote') },
+    { kind: 'check_ins', icon: CheckCircle2, title: t('privacyPage.checkIns', 'Check-ins'), body: t('privacyPage.checkInsBody', 'How you felt, what you wrote and your check-up results') },
     { kind: 'practices', icon: NotebookPen, title: t('privacyPage.practices', 'Writing and practices'), body: t('privacyPage.practicesBody', 'Journal, Toolkit and Moments') },
     { kind: 'moments', icon: Bookmark, title: t('privacyPage.moments', 'Saved moments'), body: t('privacyPage.momentsBody', 'Things you captured to remember') },
   ];
@@ -79,7 +85,7 @@ export default function PrivacySettingsPage() {
         </span>
         <h1 className="font-display text-3xl font-normal">{t('privacyPage.title', 'Privacy')}</h1>
         <p className="text-[15px] leading-relaxed text-muted-foreground">
-          {t('privacyPage.subtitle', 'Your therapist sees what you do here, so they know how your week went. Turn off anything you would rather keep to yourself.')}
+          {t('privacyPage.subtitleChoose', 'You choose what your therapist sees. Turn on what you want to share, and turn off anything you would rather keep to yourself.')}
         </p>
       </header>
 

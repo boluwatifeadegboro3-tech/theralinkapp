@@ -89,8 +89,7 @@
     "section13Title": "13. İletişim",
     "section13Intro": "Bu politika veya verileriniz hakkında sorularınız varsa:",
     "section13Email": "E-posta: <1>info@theralinkapp.me</1>",
-    "section13Location": "Konum: Birleşik Krallık",
-    "section8Ai": "Check-in soruları, yansımalar ve Thera'nın sohbet yanıtlarını oluşturmak için kullanılan bir yapay zekâ işleme sağlayıcısı (şu anda Lovable AI Gateway) — check-in ve sohbet içeriğin, bir veri işleme sözleşmesi kapsamında bu yanıtları üretmek amacıyla bu sağlayıcıya gönderilir ve sağlayıcının modellerini eğitmek için kullanılmaz"
+    "section13Location": "Konum: Birleşik Krallık"
   },
   "terms": {
     "brandName": "Theralink",
@@ -258,8 +257,7 @@
         "likelihood": "Orta",
         "impact": "Orta",
         "mitigation1": "Kullanıcı verileri üzerinde eğitim yapılmaz",
-        "mitigation2": "Talepler SCC'ler kapsamında Lovable AI Gateway üzerinden yönlendirilir",
-        "mitigation3": "Yapay zeka özellikleri isteğe bağlıdır ve sade bir dille açıklanır"
+        "mitigation2": "Talepler SCC'ler kapsamında Lovable AI Gateway üzerinden yönlendirilir"
       },
       "risk5": {
         "risk": "Platformun kriz desteği için kötüye kullanımı",
@@ -668,7 +666,6 @@
       "intro": "Theralink aşağıdaki alt işleyen kategorilerini kullanır:",
       "bullet1": "Bulut barındırma altyapısı (veri depolama ve işlem)",
       "bullet2": "Kimlik doğrulama hizmetleri (kimlik doğrulama)",
-      "bullet3": "Yapay zeka model sağlayıcıları (seans hazırlığı. sağlayıcı tarafından hiçbir veri saklanmaz)",
       "notice": "Veri Sorumlusu, alt işleyenlerdeki herhangi bir değişiklik konusunda <1>30 gün önceden</1> bilgilendirilecektir."
     },
     "section6": {
@@ -726,7 +723,6 @@
       "section5Intro": "Theralink aşağıdaki alt işleyen kategorilerini kullanır:",
       "section5Bullet1": "• Bulut barındırma altyapısı (veri depolama ve işlem)",
       "section5Bullet2": "• Kimlik doğrulama hizmetleri (kimlik doğrulama)",
-      "section5Bullet3": "• Yapay zeka model sağlayıcıları (seans hazırlığı. sağlayıcı tarafından hiçbir veri saklanmaz)",
       "section5Notice": "Veri Sorumlusu, alt işleyenlerdeki herhangi bir değişiklik konusunda 30 gün önceden bilgilendirilecektir.",
       "section6Title": "6. Veri İhlali Bildirimi",
       "section6Intro": "Theralink, bir kişisel veri ihlalinden haberdar olduktan sonra gecikmeksizin (ve her halükarda 72 saat içinde) Veri Sorumlusu'nu bilgilendirecek ve şunları sağlayacaktır:",
@@ -921,8 +917,7 @@
       "a": "Hayır. Kişisel bilgileri asla satmıyor veya kiralamıyoruz ve verileri reklamverenlerle veya profil oluşturma tedarikçileriyle paylaşmıyoruz."
     },
     "faq5": {
-      "q": "Yapay zeka bilgilerimi okuyabilir mi?",
-      "a": "Yapay zeka özellikleri yalnızca istediğiniz şeyi (örneğin bir yansıma veya özet) üretmek için gereken içeriği işler. Ruh sağlığı içeriğiniz yapay zeka modellerini eğitmek için asla kullanılmaz ve model sağlayıcıları bunu eğitim amacıyla saklamaz."
+      "q": "Yapay zeka bilgilerimi okuyabilir mi?"
     },
     "faq6": {
       "q": "Hesabım nasıl korunuyor?",
@@ -947,9 +942,7 @@
     "headerTitle": "Theralink Yapay Zekayı Nasıl Kullanıyor",
     "introBanner": "Yapay zekanın Theralink'teki yerine, ne yaptığına, ne yapmadığına ve danışan metninin gerçekte nereye gittiğine ilişkin sade bir özet.",
     "section1": {
-      "title": "Yapay Zekanın Yaptıkları",
-      "item1": "<1>Terapistler için seans öncesi özet.</1> Yalnızca Ayarlar'da terapist yapay zeka özetlerini açık bıraktıysanız. Her planlanan seanstan yaklaşık 24 saat önce, otomatik bir görev, danışanın son 14 gündeki check-in'lerini (ruh hali, stres, uyku, enerji, duygu etiketleri, serbest metin yansımaları), tekrarlayan temaları, yaşam deneyimi etiketlerini ve varsa koruma bayraklarını terapist için 4-7 cümlelik bir anlatıya dönüştürür.",
-      "item2": "<1>İsteğe bağlı uygulama içi yardımcılar.</1> Check-in sonrası yansımalar, düzenleme önerileri, odak içgörüleri, \"Thera\" yardımcı sohbeti ve terapistler için bir taslak seans notu yardımcısı. Her biri yalnızca kullanıcı açıkça tetiklediğinde çalışır."
+      "title": "Yapay Zekanın Yaptıkları"
     },
     "section2": {
       "title": "Risk Taraması Yapay Zeka Tarafından Yapılmaz",
@@ -959,11 +952,7 @@
     },
     "section3": {
       "title": "Danışan Metni Nereye Gidiyor",
-      "item1": "Yapay zeka talepleri, sunucu tarafı bir proxy olan <1>Lovable AI Gateway</1> üzerinden yönlendirilir. Oradan talepler <3>Google Gemini</3>'ye (Gemini modelleri) gönderilir. İçerik başka hiçbir yapay zeka sağlayıcısına gönderilmez.",
-      "item2": "İçeriğinizi herhangi bir modeli eğitmek için kullanmıyoruz ve güvendiğimiz kurumsal API şartları kapsamında yapay zeka sağlayıcımızın bunu yapmasına izin vermiyoruz. Talep üzerine geçerli sağlayıcı şartlarını yayınlıyoruz.",
-      "item3": "Orijinal check-in, günlük ve yansıma içeriği, yalnızca kullanıcının (ve açıkça bağlandıklarında terapistinin) okuyabilmesi için satır düzeyinde güvenlikle, bekleme durumunda şifrelenmiş olarak Theralink'in veritabanında saklanır.",
-      "item4": "Danışan ve terapist arasındaki <1>doğrudan mesajlar</1> yapay zekaya <3>gönderilmez</3>. Saklanır, kriz anahtar kelimeleri için yerel olarak taranır ve terapiste gösterilir.",
-      "item5": "<1>Günlük girişleri ve özel yansımalar</1> yalnızca kullanıcı onlar üzerinde bir yapay zeka özelliğini aktif olarak tetiklediğinde yapay zekaya gönderilir. Asla sessizce analiz için gönderilmezler."
+      "item3": "Orijinal check-in, günlük ve yansıma içeriği, yalnızca kullanıcının (ve açıkça bağlandıklarında terapistinin) okuyabilmesi için satır düzeyinde güvenlikle, bekleme durumunda şifrelenmiş olarak Theralink'in veritabanında saklanır."
     },
     "section4": {
       "title": "Yapay Zekanın Yapmadıkları"
@@ -976,8 +965,7 @@
       "item5": "Acil servislerin yerini almak",
       "item6": "Diğer kullanıcılarla özel bilgi paylaşmak",
       "item7": "İntihar veya kendine zarar verme riskini değerlendirmek veya puanlamak",
-      "item8": "Terapist adına danışanlara mesaj göndermek",
-      "item9": "Verilerinizden zamanla öğrenmek — her talep durum bilgisi içermez (stateless)"
+      "item8": "Terapist adına danışanlara mesaj göndermek"
     },
     "section5": {
       "title": "İnsan Gözetimi",
@@ -1055,7 +1043,6 @@
     "section8": {
       "title": "Asla Yapmadıklarımız",
       "bullet1": "Herhangi bir kişisel veriyi satmıyor veya kiralamıyoruz.",
-      "bullet2": "Ruh sağlığı içeriğini (yansımalar, günlükler, sohbet) yapay zeka modellerini eğitmek için kullanmıyoruz. Yapay zeka yardımcısına gönderilen konuşmalar, model sağlayıcısı tarafından eğitim amacıyla saklanmaz.",
       "bullet3": "Kullanıcı profili oluşturan reklamverenlerle veya analitik tedarikçileriyle veri paylaşmıyoruz."
     },
     "section9": {
@@ -1083,11 +1070,7 @@
       "row2Purpose": "İşlemsel ve kimlik doğrulama e-posta teslimatı",
       "row2Region": "AB / ABD (SCC'ler mevcut)",
       "row3Name": "Stripe",
-      "row3Purpose": "Terapist abonelik faturalandırması (danışan verisi yok)",
-      "row3Region": "AB / ABD (SCC'ler mevcut)",
-      "row4Name": "Lovable AI Gateway (Google Gemini)",
-      "row4Purpose": "Yapay zeka yardımcısı yanıtları. Kullanıcı verileri üzerinde eğitim yapılmaz.",
-      "row4Region": "AB / ABD (SCC'ler mevcut)"
+      "row3Region": "AB / ABD (SCC'ler mevcut)"
     },
     "section11": {
       "title": "Bir Şeyler Yanlış Giderse",

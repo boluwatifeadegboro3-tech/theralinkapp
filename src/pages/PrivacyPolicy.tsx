@@ -3,8 +3,8 @@ import { Trans, useTranslation } from 'react-i18next';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { LegalPage } from '@/components/legal/LegalPage';
 
-const EFFECTIVE_DATE = 'March 22, 2026';
-const LAST_UPDATED = 'March 22, 2026';
+const EFFECTIVE_DATE = 'December 23, 2026';
+const LAST_UPDATED = 'December 23, 2026';
 
 export default function PrivacyPolicy() {
   const { t } = useTranslation('legal');
@@ -77,6 +77,17 @@ export default function PrivacyPolicy() {
         <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
           <li>{t('privacyPolicy.section2CommunicationSupport')}</li>
         </ul>
+
+        <h3 className="text-lg font-medium text-foreground mt-4">{t('privacyPolicy.section2WellbeingTitle')}</h3>
+        <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
+          <li>{t('privacyPolicy.section2WellbeingCheckups')}</li>
+          <li>{t('privacyPolicy.section2WellbeingVoice')}</li>
+          <li>{t('privacyPolicy.section2WellbeingPlan')}</li>
+          <li>{t('privacyPolicy.section2WellbeingIntake')}</li>
+          <li>{t('privacyPolicy.section2WellbeingTherapy')}</li>
+          <li>{t('privacyPolicy.section2WellbeingPayments')}</li>
+        </ul>
+        <p className="text-muted-foreground leading-relaxed">{t('privacyPolicy.section2WellbeingSpecial')}</p>
       </section>
 
       {/* 3. How We Use Your Data */}
@@ -170,11 +181,27 @@ export default function PrivacyPolicy() {
         <p className="text-muted-foreground leading-relaxed">
           <strong>{t('privacyPolicy.section8NoSellRent')}</strong>
         </p>
+
+        <h3 className="text-lg font-medium text-foreground mt-4">{t('privacyPolicy.section8TherapistTitle')}</h3>
+        <p className="text-muted-foreground leading-relaxed">{t('privacyPolicy.section8TherapistIntro')}</p>
+        <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
+          <li>{t('privacyPolicy.section8TherapistShared')}</li>
+          <li>{t('privacyPolicy.section8TherapistIntake')}</li>
+          <li>{t('privacyPolicy.section8TherapistCheckups')}</li>
+          <li>{t('privacyPolicy.section8TherapistSafety')}</li>
+          <li>{t('privacyPolicy.section8TherapistSummary')}</li>
+        </ul>
+        <p className="text-muted-foreground leading-relaxed">{t('privacyPolicy.section8TherapistRatings')}</p>
+
+        <h3 className="text-lg font-medium text-foreground mt-4">{t('privacyPolicy.section8OthersTitle')}</h3>
         <p className="text-muted-foreground leading-relaxed">{t('privacyPolicy.section8Intro')}</p>
         <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
           <li>{t('privacyPolicy.section8Hosting')}</li>
           <li>{t('privacyPolicy.section8Analytics')}</li>
           <li>{t('privacyPolicy.section8Ai')}</li>
+          <li>{t('privacyPolicy.section8Payments')}</li>
+          <li>{t('privacyPolicy.section8Email')}</li>
+          <li>{t('privacyPolicy.section8Video')}</li>
           <li>{t('privacyPolicy.section8Legal')}</li>
         </ul>
         <p className="text-muted-foreground leading-relaxed">

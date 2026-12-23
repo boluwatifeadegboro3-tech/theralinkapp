@@ -17,6 +17,10 @@ function getSubprocessors(t: TFunction) {
     { name: t('securityPrivacy.subprocessors.row2Name'), purpose: t('securityPrivacy.subprocessors.row2Purpose'), region: t('securityPrivacy.subprocessors.row2Region') },
     { name: t('securityPrivacy.subprocessors.row3Name'), purpose: t('securityPrivacy.subprocessors.row3Purpose'), region: t('securityPrivacy.subprocessors.row3Region') },
     { name: t('securityPrivacy.subprocessors.row4Name'), purpose: t('securityPrivacy.subprocessors.row4Purpose'), region: t('securityPrivacy.subprocessors.row4Region') },
+    { name: t('securityPrivacy.subprocessors.row5Name'), purpose: t('securityPrivacy.subprocessors.row5Purpose'), region: t('securityPrivacy.subprocessors.row5Region') },
+    { name: t('securityPrivacy.subprocessors.row6Name'), purpose: t('securityPrivacy.subprocessors.row6Purpose'), region: t('securityPrivacy.subprocessors.row6Region') },
+    { name: t('securityPrivacy.subprocessors.row7Name'), purpose: t('securityPrivacy.subprocessors.row7Purpose'), region: t('securityPrivacy.subprocessors.row7Region') },
+    { name: t('securityPrivacy.subprocessors.row8Name'), purpose: t('securityPrivacy.subprocessors.row8Purpose'), region: t('securityPrivacy.subprocessors.row8Region') },
   ];
 }
 

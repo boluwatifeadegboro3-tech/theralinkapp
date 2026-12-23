@@ -10,6 +10,8 @@ import heroPhoto from '@/assets/therapist-workspace-hero.webp';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { BrandLoader } from '@/components/BrandLoader';
 import { SupportLink } from '@/components/shared/SupportLink';
+import { SharingChoiceForm } from '@/components/connection/SharingChoiceForm';
+import { getSharingChoice } from '@/lib/sharingChoice';
 import { WhatYourTherapistSees, saveShareHistoryChoice } from '@/components/connection/WhatYourTherapistSees';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { storePendingInvite, clearPendingInvite } from '@/lib/invitation';
@@ -461,9 +463,11 @@ export default function Invitation() {
             <div className="text-center space-y-3">
               <CheckCircle2 className="h-10 w-10 text-primary mx-auto" />
               <h2 className="text-lg font-semibold">{t('invitationPage.connectedTitle')}</h2>
-              <p className="text-sm text-muted-foreground">Your therapist can now see new entries you choose to share. You can start a check-in or review your connection.</p>
-              <Button className="w-full" onClick={() => navigate('/check-in', { replace: true })}>Do my first check-in</Button>
-              <Button variant="outline" className="w-full" onClick={() => navigate('/my-therapist', { replace: true })}>{t('invitationPage.openMyTherapist')}</Button>
+              <AfterAccepting>
+                <p className="text-sm text-muted-foreground">You can start a check-in or review your connection.</p>
+                <Button className="w-full" onClick={() => navigate('/check-in', { replace: true })}>Do my first check-in</Button>
+                <Button variant="outline" className="w-full" onClick={() => navigate('/my-therapist', { replace: true })}>{t('invitationPage.openMyTherapist')}</Button>
+              </AfterAccepting>
             </div>
           )}
 
@@ -479,6 +483,28 @@ export default function Invitation() {
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Asks what to share straight after connecting, then shows what comes next. */
+function AfterAccepting({ children }: { children: React.ReactNode }) {
+  const { t } = useTranslation('dashboard');
+  const [ask, setAsk] = useState<{ hasSaved: boolean } | null | undefined>(undefined);
+  useEffect(() => {
+    let alive = true;
+    void getSharingChoice().then((c) => { if (alive) setAsk(c.status === 'undecided' ? { hasSaved: c.hasSaved } : null); });
+    return () => { alive = false; };
+  }, []);
+  if (ask === undefined) return <BrandLoader className="mx-auto h-6 w-6" />;
+  if (!ask) return <>{children}</>;
+  return (
+    <div className="space-y-4">
+      <div className="space-y-1.5">
+        <h3 className="font-display text-[24px] leading-tight text-foreground">{t('sharingChoice.title', 'What can your therapist see?')}</h3>
+        <p className="text-[15px] leading-relaxed text-muted-foreground">{t('sharingChoice.intro', "You're connected, and nothing is shared yet. Sharing helps them understand your week. You can change this at any time in Privacy.")}</p>
+      </div>
+      <SharingChoiceForm hasSaved={ask.hasSaved} onDone={() => setAsk(null)} onLater={() => setAsk(null)} />
     </div>
   );
 }

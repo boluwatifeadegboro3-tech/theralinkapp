@@ -58,7 +58,6 @@ export function AssessmentResults({
   const { country, setCountry } = useCrisisCountry();
   const isWho5 = assessment.assessment_type === 'who5';
   const isDASS21 = assessment.assessment_type === 'dass21';
-  const isCORE10 = assessment.assessment_type === 'core10';
   const scorePercentage = (assessment.total_score / info.maxScore) * 100;
 
   const trend = previousAssessment
@@ -121,21 +120,6 @@ export function AssessmentResults({
       }
       return recommendations;
     }
-    if (isCORE10) {
-      // Same bands as the result shown above, so the two never disagree.
-      if (assessment.severity === 'minimal') {
-        recommendations.push({ icon: CheckCircle, text: t('recommendations.core10Healthy'), color: 'text-green-600' });
-      } else if (assessment.severity === 'mild') {
-        recommendations.push({ icon: Info, text: t('recommendations.phqGadMildA'), color: 'text-yellow-600' });
-        recommendations.push({ icon: Info, text: t('recommendations.phqGadMildB'), color: 'text-yellow-600' });
-      } else if (assessment.severity === 'moderate') {
-        recommendations.push({ icon: Info, text: t('recommendations.core10Moderate'), color: 'text-yellow-600' });
-      } else {
-        recommendations.push({ icon: AlertCircle, text: t('recommendations.core10SevereA'), color: 'text-red-600' });
-        recommendations.push({ icon: AlertCircle, text: t('recommendations.crisisLineNotice'), color: 'text-red-600' });
-      }
-      return recommendations;
-    }
     // PHQ-9 / GAD-7
     if (assessment.severity === 'minimal') {
       recommendations.push({ icon: CheckCircle, text: t('recommendations.phqGadMinimal'), color: 'text-green-600' });
@@ -193,11 +177,6 @@ export function AssessmentResults({
                   ({getWHO5Percentage(assessment.total_score)}%)
                 </span>
               )}
-              {isCORE10 && (
-                <span className="text-sm text-muted-foreground">
-                  (mean {(assessment.total_score / 10).toFixed(1)})
-                </span>
-              )}
               {TrendIcon && (
                 <div className={`flex items-center gap-1 ${trendColor}`}>
                   <TrendIcon className="h-4 w-4" />
@@ -210,8 +189,6 @@ export function AssessmentResults({
           <div className="flex justify-between text-xs text-muted-foreground">
             {isWho5 ? (
               <><span>{t('trend.zoneLow')}</span><span>{t('trend.zoneModerate')}</span><span>{t('trend.zoneGood')}</span></>
-            ) : isCORE10 ? (
-              <><span>{t('results.zoneHealthy')}</span><span>{t('trend.zoneMild')}</span><span>{t('trend.zoneModerate')}</span><span>{t('trend.zoneSevere')}</span></>
             ) : (
               <><span>{t('trend.zoneMinimal')}</span><span>{t('trend.zoneMild')}</span><span>{t('trend.zoneModerate')}</span><span>{t('trend.zoneSevere')}</span></>
             )}

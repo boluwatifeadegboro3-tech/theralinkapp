@@ -75,7 +75,6 @@
   "questionnaire": {
     "introWho5": "Kuinka suuren osan ajasta viimeisten 2 viikon aikana...",
     "introDass21": "Arvioi, kuinka hyvin seuraavat väittämät ovat kuvanneet sinua viimeisen viikon aikana:",
-    "introCore10": "Kuinka totta seuraavat väittämät ovat olleet sinulle viimeisen viikon aikana?",
     "introDefault": "Kuinka usein viimeisten 2 viikon aikana seuraavat asiat ovat vaivanneet sinua:",
     "importantQuestion": "Tärkeä kysymys",
     "selfHarmNotice": "Jos sinulla on ajatuksia itsesi vahingoittamisesta, hae tukea juuri nyt. Napauta alta löytääksesi maasi kriisiresurssit, tai ota yhteyttä paikallisiin hätäpalveluihin.",
@@ -120,7 +119,6 @@
     "scoredRange": "jokainen pisteytetty 0–{{max}}, enimmäispisteet {{maxScore}}.",
     "higherScoresBetter": "Korkeammat pisteet kertovat paremmasta hyvinvoinnista.",
     "threeSubscales": "Kolme osa-asteikkoa: masennus, ahdistus ja stressi.",
-    "core10Range": "Keskiarvo ≤1,0 on terveen vaihteluvälin sisällä.",
     "privacyNote": "Vastauksesi ovat yksityisiä ja näkyvät vain sinulle ja terapeutille, jonka kanssa olet yhteydessä.",
     "previousResult": "Edellinen tulos",
     "cancel": "Peruuta",
@@ -128,19 +126,13 @@
       "depression": "Masennus",
       "anxiety": "Ahdistus",
       "wellbeing": "Hyvinvointi",
-      "dass21": "Masennus · Ahdistus · Stressi",
-      "core10": "Psykologinen kuormitus",
-      "ors": "Istunnon tulos",
-      "srs": "Terapeuttinen yhteistyösuhde"
+      "dass21": "Masennus · Ahdistus · Stressi"
     },
     "descriptions": {
       "phq9": "Patient Health Questionnaire-9. Alan standardina pidetty masennusseulonta",
       "gad7": "Generalized Anxiety Disorder-7. Validoitu ahdistuksen vakavuuden mittari",
       "who5": "WHO:n hyvinvointi-indeksi. Positiivinen psykologinen hyvinvointi",
-      "dass21": "DASS-21. Kolme validoitua osa-asteikkoa yhdessä kattavassa arvioinnissa",
-      "core10": "CORE-10. BACP:n mukainen kuormitusmittari, laajasti käytössä Yhdistyneen kuningaskunnan terapiassa",
-      "ors": "ORS. Nopea 4-osainen tulosmittari jokaisen istunnon alkuun",
-      "srs": "SRS. Nopea 4-osainen yhteistyösuhteen mittari jokaisen istunnon loppuun"
+      "dass21": "DASS-21. Kolme validoitua osa-asteikkoa yhdessä kattavassa arvioinnissa"
     }
   },
   "clinicalInfo": {
@@ -163,21 +155,6 @@
       "name": "DASS-21",
       "fullName": "Depression Anxiety Stress Scales (21 osiota)",
       "description": "Mittaa masennusta, ahdistusta ja stressiä kolmen validoidun osa-asteikon avulla"
-    },
-    "core10": {
-      "name": "CORE-10",
-      "fullName": "Clinical Outcomes in Routine Evaluation (10 osiota)",
-      "description": "BACP:n mukainen yleisen psykologisen kuormituksen mittari, laajasti käytössä Yhdistyneen kuningaskunnan terapiassa"
-    },
-    "ors": {
-      "name": "ORS",
-      "fullName": "Outcome Rating Scale",
-      "description": "Lyhyt 4-osainen visuaalinen analogimittari asiakkaan toimintakyvystä. suunniteltu jokaisen istunnon alkuun"
-    },
-    "srs": {
-      "name": "SRS",
-      "fullName": "Session Rating Scale",
-      "description": "Lyhyt 4-osainen visuaalinen analogimittari terapeuttisesta yhteistyösuhteesta. suunniteltu jokaisen istunnon loppuun"
     }
   },
   "clinicalQuestions": {
@@ -230,30 +207,6 @@
       "19": "Olin tietoinen sydämeni toiminnasta ilman fyysistä rasitusta (esim. tunne sydämen tiheälyönnistä tai lyönnin väliin jäämisestä)",
       "20": "Pelkäsin ilman hyvää syytä",
       "21": "Tunsin, että elämä on merkityksetöntä"
-    },
-    "core10": {
-      "1": "Olen tuntenut oloni itseni suhteen ihan hyväksi",
-      "2": "En ole kyennyt pysäyttämään surullisia tunteita",
-      "3": "Fyysiset kivut ja vaivat ovat vaivanneet minua",
-      "4": "Olen tuntenut pelkoa tai täynnä kauhua",
-      "5": "Olen kyennyt selviytymään, kun asiat ovat menneet pieleen",
-      "6": "Ei-toivotut ajatukset, tunteet tai muistot ovat vaivanneet minua",
-      "7": "Olen tuntenut, ettei kukaan halua minua",
-      "8": "Minulla on ollut ajatuksia vahingoittaa itseäni",
-      "9": "Olen tuntenut halua huutaa tai itkeä",
-      "10": "Olen tuntenut, että asiat ovat toivottomia"
-    },
-    "ors": {
-      "1": "Yksilöllisesti. Henkilökohtainen hyvinvointi",
-      "2": "Ihmissuhteissa. Kuinka hyvin asiat sujuvat läheisissä ihmissuhteissa",
-      "3": "Sosiaalisesti. Tyytyväisyys työhön, kouluun, ystävyyssuhteisiin",
-      "4": "Yleisesti. Yleinen hyvinvoinnin tunne"
-    },
-    "srs": {
-      "1": "Yhteistyösuhde. Tunsin tulleeni kuulluksi, ymmärretyksi ja kunnioitetuksi",
-      "2": "Tavoitteet ja aiheet. Käsittelimme ja puhuimme siitä, mitä halusin",
-      "3": "Lähestymistapa tai menetelmä. Terapeutin lähestymistapa sopii minulle hyvin",
-      "4": "Yleisesti. Kaiken kaikkiaan tämänpäiväinen istunto sopi minulle"
     }
   },
   "clinicalOptions": {
@@ -270,16 +223,7 @@
       "someDegree": "Pätenyt minuun jossain määrin, tai jonkin aikaa",
       "considerableDegree": "Pätenyt minuun huomattavassa määrin, tai suuren osan aikaa",
       "veryMuch": "Pätenyt minuun erittäin paljon, tai suurimman osan aikaa"
-    },
-    "core10": {
-      "notAtAll": "Ei lainkaan",
-      "onlyOccasionally": "Vain satunnaisesti",
-      "sometimes": "Joskus",
-      "often": "Usein",
-      "mostOrAll": "Suurimman osan tai koko ajan"
-    },
-    "vasMin": "Ei lainkaan",
-    "vasMax": "Erittäin paljon"
+    }
   },
   "clinicalSeverity": {
     "who5": {
@@ -304,9 +248,6 @@
     "dass21AnxietyElevated": "Ahdistuksen osa-asteikko on {{severity}}. Hengitys- ja maadoitustyökalut voivat auttaa oireiden hallinnassa.",
     "dass21StressElevated": "Stressin osa-asteikko on {{severity}}. Kokeile energia-auditointia ja rajojen rakentamisen työkaluja.",
     "dass21AllNormal": "Kaikki kolme osa-asteikkoa ovat normaalilla tasolla. Jatka seurantaa ajan myötä.",
-    "core10Healthy": "Kuormituksesi on terveellä tasolla. Jatka itsestä huolehtimista ja nykyistä tukeasi.",
-    "core10Moderate": "Havaittu kohtalainen kuormitus. Terapeuttiset työkalut ja säännölliset tilannekatsaukset voivat auttaa.",
-    "core10SevereA": "Pisteesi viittaavat merkittävään kuormitukseen. Suosittelemme vahvasti keskustelemista terapeutin kanssa.",
     "crisisLineNotice": "Jos sinulla on ajatuksia itsesi vahingoittamisesta, ota välittömästi yhteyttä kriisilinjaan.",
     "phqGadMinimal": "Oireesi ovat minimaaliset. Jatka nykyisiä itsestä huolehtimisen tapojasi.",
     "phqGadMildA": "Harkitse päivittäisen tietoisen läsnäolon tai rentoutumistekniikoiden harjoittelua.",

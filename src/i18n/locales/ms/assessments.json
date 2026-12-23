@@ -75,7 +75,6 @@
   "questionnaire": {
     "introWho5": "Sepanjang 2 minggu yang lalu, berapa kerapkah...",
     "introDass21": "Sepanjang minggu lalu, sila nilaikan sejauh mana setiap pernyataan berkenaan dengan diri anda:",
-    "introCore10": "Sepanjang minggu lalu, sejauh manakah perkara berikut benar bagi anda?",
     "introDefault": "Sepanjang 2 minggu yang lalu, berapa kerapkah anda terganggu oleh:",
     "importantQuestion": "Soalan Penting",
     "selfHarmNotice": "Jika anda mempunyai fikiran untuk mencederakan diri, sila dapatkan sokongan sekarang juga. Ketik di bawah untuk mencari sumber krisis bagi negara anda, atau hubungi perkhidmatan kecemasan tempatan anda.",
@@ -120,7 +119,6 @@
     "scoredRange": "setiap satu diberi skor 0–{{max}}, maksimum {{maxScore}}.",
     "higherScoresBetter": "Skor yang lebih tinggi menunjukkan kesejahteraan yang lebih baik.",
     "threeSubscales": "Tiga subskala: Kemurungan, Kebimbangan dan Tekanan.",
-    "core10Range": "Skor min ≤1.0 berada dalam julat sihat.",
     "privacyNote": "Jawapan anda adalah peribadi dan hanya boleh dilihat oleh anda dan mana-mana ahli terapi yang berhubung dengan anda.",
     "previousResult": "Keputusan sebelumnya",
     "cancel": "Batal",
@@ -128,19 +126,13 @@
       "depression": "Kemurungan",
       "anxiety": "Kebimbangan",
       "wellbeing": "Kesejahteraan",
-      "dass21": "Kemurungan · Kebimbangan · Tekanan",
-      "core10": "Tekanan psikologi",
-      "ors": "Hasil sesi",
-      "srs": "Perikatan terapeutik"
+      "dass21": "Kemurungan · Kebimbangan · Tekanan"
     },
     "descriptions": {
       "phq9": "Soal Selidik Kesihatan Pesakit-9 (PHQ-9). Saringan kemurungan standard emas",
       "gad7": "Gangguan Kebimbangan Menyeluruh-7 (GAD-7). Ukuran keterukan kebimbangan yang disahkan",
       "who5": "Indeks Kesejahteraan WHO. Kesejahteraan psikologi yang positif",
-      "dass21": "DASS-21. Tiga subskala yang disahkan dalam satu penilaian menyeluruh",
-      "core10": "CORE-10. Ukuran tekanan selaras BACP yang digunakan secara meluas dalam terapi di UK",
-      "ors": "ORS. Ukuran hasil ringkas 4 item untuk permulaan setiap sesi",
-      "srs": "SRS. Ukuran perikatan ringkas 4 item untuk penghujung setiap sesi"
+      "dass21": "DASS-21. Tiga subskala yang disahkan dalam satu penilaian menyeluruh"
     }
   },
   "clinicalInfo": {
@@ -163,21 +155,6 @@
       "name": "DASS-21",
       "fullName": "Skala Kemurungan, Kebimbangan dan Tekanan (21 item)",
       "description": "Mengukur kemurungan, kebimbangan dan tekanan merentasi tiga subskala yang disahkan"
-    },
-    "core10": {
-      "name": "CORE-10",
-      "fullName": "Hasil Klinikal dalam Penilaian Rutin (Clinical Outcomes in Routine Evaluation, 10 item)",
-      "description": "Ukuran tekanan psikologi umum yang selaras dengan BACP, digunakan secara meluas dalam terapi di UK"
-    },
-    "ors": {
-      "name": "ORS",
-      "fullName": "Skala Penilaian Hasil (Outcome Rating Scale)",
-      "description": "Ukuran analog visual ringkas 4 item bagi kefungsian klien. Direka untuk permulaan setiap sesi"
-    },
-    "srs": {
-      "name": "SRS",
-      "fullName": "Skala Penilaian Sesi (Session Rating Scale)",
-      "description": "Ukuran analog visual ringkas 4 item bagi perikatan terapeutik. Direka untuk penghujung setiap sesi"
     }
   },
   "clinicalQuestions": {
@@ -230,30 +207,6 @@
       "19": "Saya sedar akan tindakan jantung saya walaupun tanpa melakukan aktiviti fizikal (cth. rasa kadar denyutan jantung meningkat, jantung berdegup tidak sekata)",
       "20": "Saya berasa takut tanpa sebab yang munasabah",
       "21": "Saya rasa hidup ini tidak bermakna"
-    },
-    "core10": {
-      "1": "Saya berasa okey tentang diri saya",
-      "2": "Saya berasa tidak dapat menghentikan perasaan sedih",
-      "3": "Saya terganggu oleh rasa sakit dan lenguh fizikal",
-      "4": "Saya berasa takut atau dipenuhi rasa gerun",
-      "5": "Saya berasa mampu menghadapinya apabila keadaan tidak berjalan lancar",
-      "6": "Saya terganggu oleh fikiran, perasaan atau ingatan yang tidak diingini",
-      "7": "Saya berasa tidak diingini oleh sesiapa pun",
-      "8": "Saya mempunyai fikiran untuk mencederakan diri sendiri",
-      "9": "Saya berasa seperti mahu menjerit atau menangis",
-      "10": "Saya berasa seolah-olah keadaan tiada harapan"
-    },
-    "ors": {
-      "1": "Secara individu. Kesejahteraan peribadi",
-      "2": "Secara interpersonal. Sejauh mana keadaan berjalan lancar dalam hubungan rapat",
-      "3": "Secara sosial. Kepuasan terhadap kerja, sekolah, persahabatan",
-      "4": "Secara keseluruhan. Rasa kesejahteraan secara umum"
-    },
-    "srs": {
-      "1": "Hubungan. Saya berasa didengari, difahami dan dihormati",
-      "2": "Matlamat dan Topik. Kami mengusahakan dan membincangkan apa yang saya mahukan",
-      "3": "Pendekatan atau Kaedah. Pendekatan ahli terapi sesuai untuk saya",
-      "4": "Secara keseluruhan. Secara keseluruhannya, sesi hari ini sesuai untuk saya"
     }
   },
   "clinicalOptions": {
@@ -270,16 +223,7 @@
       "someDegree": "Berkenaan dengan saya pada tahap tertentu, atau kadang-kadang",
       "considerableDegree": "Berkenaan dengan saya pada tahap yang agak besar, atau pada kebanyakan masa",
       "veryMuch": "Sangat berkenaan dengan saya, atau hampir sepanjang masa"
-    },
-    "core10": {
-      "notAtAll": "Tidak sama sekali",
-      "onlyOccasionally": "Hanya sekali-sekala",
-      "sometimes": "Kadang-kadang",
-      "often": "Kerap",
-      "mostOrAll": "Hampir atau sepanjang masa"
-    },
-    "vasMin": "Tidak sama sekali",
-    "vasMax": "Sangat banyak"
+    }
   },
   "clinicalSeverity": {
     "who5": {
@@ -304,9 +248,6 @@
     "dass21AnxietyElevated": "Subskala kebimbangan berada pada tahap {{severity}}. Alat pernafasan dan membumikan diri mungkin membantu mengurus gejala.",
     "dass21StressElevated": "Subskala tekanan berada pada tahap {{severity}}. Cuba alat audit tenaga dan pembina batasan.",
     "dass21AllNormal": "Ketiga-tiga subskala berada dalam julat normal. Teruskan pemantauan dari semasa ke semasa.",
-    "core10Healthy": "Tahap tekanan anda berada dalam julat sihat. Teruskan penjagaan diri dan sokongan semasa anda.",
-    "core10Moderate": "Tekanan sederhana dikesan. Alat terapeutik dan semakan berkala boleh membantu.",
-    "core10SevereA": "Skor anda menunjukkan tekanan yang ketara. Kami amat mengesyorkan anda bercakap dengan ahli terapi.",
     "crisisLineNotice": "Jika anda mempunyai fikiran untuk mencederakan diri, sila hubungi talian krisis dengan segera.",
     "phqGadMinimal": "Gejala anda minimum. Teruskan amalan penjagaan diri semasa anda.",
     "phqGadMildA": "Pertimbangkan untuk mengamalkan kesedaran penuh atau teknik relaksasi setiap hari.",

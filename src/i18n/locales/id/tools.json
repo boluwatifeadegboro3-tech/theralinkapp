@@ -357,7 +357,7 @@
       "assessments": {
         "label": "Asesmen klinis",
         "subtitle": "Skrining kesehatan mental yang tervalidasi",
-        "info": "Asesmen terstandardisasi dan tervalidasi secara klinis (PHQ-9, GAD-7, CORE-10, dan lainnya) untuk mengukur kesehatan mental Anda dari waktu ke waktu.",
+        "info": "Asesmen terstandardisasi dan tervalidasi secara klinis (PHQ-9, GAD-7, dan lainnya) untuk mengukur kesehatan mental Anda dari waktu ke waktu.",
         "tools": {
           "phq9": {
             "title": "PHQ-9. Depresi",
@@ -378,21 +378,6 @@
             "title": "DASS-21. Depresi, Kecemasan & Stres",
             "description": "Tiga subskala dalam satu asesmen komprehensif",
             "time": "5 menit"
-          },
-          "core10": {
-            "title": "CORE-10. Distres psikologis",
-            "description": "Ukuran distres selaras BACP yang banyak digunakan dalam terapi di Inggris",
-            "time": "3 menit"
-          },
-          "ors": {
-            "title": "ORS. Skala Penilaian Hasil",
-            "description": "Ukuran hasil sesi 4 item yang cepat (awal sesi)",
-            "time": "1 menit"
-          },
-          "srs": {
-            "title": "SRS. Skala Penilaian Sesi",
-            "description": "Ukuran aliansi terapeutik 4 item yang cepat (akhir sesi)",
-            "time": "1 menit"
           },
           "assessment-history": {
             "title": "Lihat riwayat asesmen",

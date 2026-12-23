@@ -19,7 +19,7 @@ describe("PrivacySettingsPage", () => {
     maybeSingle.mockReset();
   });
 
-  it("shows everything on by default with no axe violations", async () => {
+  it("shows everything on when the database does not ask first yet, with no axe violations", async () => {
     maybeSingle.mockResolvedValue({ data: null, error: null });
     const { container } = render(<PrivacySettingsPage />);
     const checkIns = await screen.findByRole("switch", { name: /Check-ins/ });
@@ -27,6 +27,14 @@ describe("PrivacySettingsPage", () => {
     expect(screen.getByRole("switch", { name: /Writing and practices/ })).toBeChecked();
     expect(screen.getByRole("switch", { name: /Saved moments/ })).toBeChecked();
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("shows everything off to someone who has not chosen yet", async () => {
+    maybeSingle.mockResolvedValue({ data: null, error: null });
+    rpc.mockImplementation(async (name: string) => (name === "get_my_sharing_choice" ? { data: { decided: false, connected: true, has_saved: false }, error: null } : { data: {}, error: null }));
+    render(<PrivacySettingsPage />);
+    expect(await screen.findByRole("switch", { name: /Check-ins/ })).not.toBeChecked();
+    expect(screen.getByRole("switch", { name: /Saved moments/ })).not.toBeChecked();
   });
 
   it("turns a type off through the database and keeps saved choices", async () => {

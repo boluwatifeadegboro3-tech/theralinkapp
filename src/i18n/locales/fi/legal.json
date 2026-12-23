@@ -75,7 +75,6 @@
     "section8Intro": "Voimme jakaa tietoja vain:",
     "section8Hosting": "Infrastruktuurin isännöintipalveluntarjoajien kanssa",
     "section8Analytics": "Analytiikkapalveluntarjoajien kanssa (mikäli sovellettavissa)",
-    "section8Ai": "Tekoälyn käsittelypalveluntarjoajan kanssa (nykyisin Lovable AI Gateway), jota käytetään tilannekatsauskysymysten, pohdintojen ja Theran chat-vastausten luomiseen - tilannekatsaus- ja chat-sisältösi lähetetään tälle palveluntarjoajalle näiden vastausten tuottamiseksi, tietojenkäsittelysopimuksen mukaisesti, eikä sitä käytetä sen mallien kouluttamiseen",
     "section8Legal": "Viranomaisten kanssa lain niin vaatiessa",
     "section8ThirdParties": "Kaikkien kolmansien osapuolten on noudatettava tietoturvastandardeja.",
     "section9Title": "9. Kansainväliset siirrot",
@@ -258,8 +257,7 @@
         "likelihood": "Keskitaso",
         "impact": "Keskitaso",
         "mitigation1": "Ei koulutusta käyttäjätiedoilla",
-        "mitigation2": "Pyynnöt reititetään Lovable AI Gatewayn kautta vakiosopimuslausekkeiden alla",
-        "mitigation3": "Tekoälyominaisuudet ovat valinnaisia ja kuvattu selkeällä kielellä"
+        "mitigation2": "Pyynnöt reititetään Lovable AI Gatewayn kautta vakiosopimuslausekkeiden alla"
       },
       "risk5": {
         "risk": "Alustan väärinkäyttö kriisitukena",
@@ -668,7 +666,6 @@
       "intro": "Theralink käyttää seuraavia alikäsittelijöiden luokkia:",
       "bullet1": "Pilvi-isännöintiinfrastruktuuri (tietojen tallennus ja laskenta)",
       "bullet2": "Todennuspalvelut (henkilöllisyyden vahvistus)",
-      "bullet3": "Tekoälymallien tarjoajat (istunnon valmistelu. palveluntarjoaja ei säilytä tietoja)",
       "notice": "Rekisterinpitäjälle ilmoitetaan kaikista alikäsittelijöiden muutoksista <1>30 päivän ilmoitusajalla</1>."
     },
     "section6": {
@@ -726,7 +723,6 @@
       "section5Intro": "Theralink käyttää seuraavia alikäsittelijöiden luokkia:",
       "section5Bullet1": "• Pilvi-isännöintiinfrastruktuuri (tietojen tallennus ja laskenta)",
       "section5Bullet2": "• Todennuspalvelut (henkilöllisyyden vahvistus)",
-      "section5Bullet3": "• Tekoälymallien tarjoajat (istunnon valmistelu. palveluntarjoaja ei säilytä tietoja)",
       "section5Notice": "Rekisterinpitäjälle ilmoitetaan kaikista alikäsittelijöiden muutoksista 30 päivän ilmoitusajalla.",
       "section6Title": "6. Tietoturvaloukkauksista ilmoittaminen",
       "section6Intro": "Theralinkin on ilmoitettava rekisterinpitäjälle viipymättä (ja joka tapauksessa 72 tunnin kuluessa) tultuaan tietoiseksi henkilötietojen tietoturvaloukkauksesta, antaen:",
@@ -921,8 +917,7 @@
       "a": "Ei. Emme koskaan myy tai vuokraa henkilötietoja, eikä jaa tietoja mainostajille tai profilointipalveluntarjoajille."
     },
     "faq5": {
-      "q": "Voiko tekoäly lukea tietojani?",
-      "a": "Tekoälyominaisuudet käsittelevät vain sitä sisältöä, joka tarvitaan pyytämäsi tuottamiseen, kuten pohdintaa tai yhteenvetoa. Mielenterveystietosi ei koskaan käytetä tekoälymallien kouluttamiseen, eivätkä mallien tarjoajat säilytä niitä koulutustarkoituksiin."
+      "q": "Voiko tekoäly lukea tietojani?"
     },
     "faq6": {
       "q": "Miten tilini on suojattu?",
@@ -947,9 +942,7 @@
     "headerTitle": "Miten Theralink käyttää tekoälyä",
     "introBanner": "Selkeä yhteenveto siitä, missä tekoäly sijaitsee Theralinkissa, mitä se tekee, mitä se ei tee, ja minne asiakastieto todella menee.",
     "section1": {
-      "title": "Mitä tekoäly tekee",
-      "item1": "<1>Ennen istuntoasi lähetettävä yhteenveto terapeuteille.</1> Vain, jos jätät terapeuttien tekoälyyhteenvedot päälle asetuksista. Noin 24 tuntia ennen joka ajoitettua istuntoa automaattinen tehtävä kokoaa asiakkaan viimeisten 14 päivän tilannekatsaukset (mieliala, stressi, uni, energia, tunnemerkinnät, vapaamuotoiset pohdinnat), toistuvat teemat, elämänkokemusmerkinnät ja mahdolliset suojelulliput 4–7 lauseen kertomukseksi terapeutille.",
-      "item2": "<1>Valinnaiset sovelluksen sisäiset apuvälineet.</1> Tilannekatsauksen jälkeiset pohdinnat, säätelyehdotukset, painopistenäkemykset, \"Thera\"-kumppanichat, ja luonnosistuntomuistiinpanojen apuväline terapeuteille. Jokainen käynnistyy vain, kun käyttäjä nimenomaisesti laukaisee sen."
+      "title": "Mitä tekoäly tekee"
     },
     "section2": {
       "title": "Riskiseulontaa ei tee tekoäly",
@@ -959,11 +952,7 @@
     },
     "section3": {
       "title": "Minne asiakastieto menee",
-      "item1": "Tekoälypyynnöt reititetään <1>Lovable AI Gatewayn</1> kautta, joka on palvelinpuolen välityspalvelin. Siitä pyynnöt lähetetään <3>Google Geminille</3> (Gemini-mallit). Sisältöä ei lähetetä muille tekoälypalveluntarjoajille.",
-      "item2": "Emme käytä sisältöäsi minkään mallin kouluttamiseen, eikä sallimme tekoälypalveluntarjoajamme tekevän niin sovellettavien yritystason API-ehtojen mukaisesti. Julkaisemme nykyiset palveluntarjoajan ehdot pyydettäessä.",
-      "item3": "Alkuperäinen tilannekatsaus-, päiväkirja- ja pohdintasisältö säilytetään Theralinkin tietokannassa, salattuna levossa, rivitason tietoturvalla, niin että vain käyttäjä (ja hänen terapeuttinsa, jos nimenomaisesti yhdistetty) voi lukea sitä.",
-      "item4": "<1>Suorat viestit</1> asiakkaan ja terapeutin välillä <3>ei lähetetä tekoälylle</3>. Ne säilytetään, skannataan paikallisesti kriisiavainsanojen varalta, ja näytetään terapeutille.",
-      "item5": "<1>Päiväkirjamerkinnät ja yksityiset pohdinnat</1> lähetetään tekoälylle vain, kun käyttäjä aktiivisesti laukaisee tekoälyominaisuuden niille. Niitä ei koskaan lähetetä hiljaisesti analysoitavaksi."
+      "item3": "Alkuperäinen tilannekatsaus-, päiväkirja- ja pohdintasisältö säilytetään Theralinkin tietokannassa, salattuna levossa, rivitason tietoturvalla, niin että vain käyttäjä (ja hänen terapeuttinsa, jos nimenomaisesti yhdistetty) voi lukea sitä."
     },
     "section4": {
       "title": "Mitä tekoäly ei tee"
@@ -976,8 +965,7 @@
       "item5": "Korvaa hätäpalveluita",
       "item6": "Jaa yksityisiä tietoja muille käyttäjille",
       "item7": "Arvioi tai pisteytä itsemurha- tai itsensä vahingoittamisriskiä",
-      "item8": "Viesti asiakkaille terapeutin puolesta",
-      "item9": "Opi tiedoistasi ajan myötä. Joka pyyntö on tilaton"
+      "item8": "Viesti asiakkaille terapeutin puolesta"
     },
     "section5": {
       "title": "Ihmisvalvonta",
@@ -1055,7 +1043,6 @@
     "section8": {
       "title": "Mitä emme koskaan tee",
       "bullet1": "Emme myy tai vuokraa mitään henkilötietoja.",
-      "bullet2": "Emme käytä mielenterveyssisältöä (pohdinnat, päiväkirjat, chat) tekoälymallien kouluttamiseen. Tekoälykumppanille lähetettyjä keskusteluja ei säilytä mallin tarjoaja koulutustarkoituksiin.",
       "bullet3": "Emme jaa tietoja mainostajien tai analytiikkapalveluntarjoajien kanssa, jotka rakentavat käyttäjäprofiileja."
     },
     "section9": {
@@ -1083,11 +1070,7 @@
       "row2Purpose": "Transaktio- ja todennussähköpostien toimitus",
       "row2Region": "EU / Yhdysvallat (vakiosopimuslausekkeet käytössä)",
       "row3Name": "Stripe",
-      "row3Purpose": "Terapeuttien tilauslaskutus (ei asiakastietoja)",
-      "row3Region": "EU / Yhdysvallat (vakiosopimuslausekkeet käytössä)",
-      "row4Name": "Lovable AI Gateway (Google Gemini)",
-      "row4Purpose": "Tekoälykumppanin vastaukset. Ei koulutusta käyttäjätiedoilla.",
-      "row4Region": "EU / Yhdysvallat (vakiosopimuslausekkeet käytössä)"
+      "row3Region": "EU / Yhdysvallat (vakiosopimuslausekkeet käytössä)"
     },
     "section11": {
       "title": "Jos jokin menee pieleen",

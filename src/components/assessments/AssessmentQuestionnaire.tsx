@@ -93,8 +93,6 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
     ? t('questionnaire.introWho5')
     : type === 'dass21'
     ? t('questionnaire.introDass21')
-    : type === 'core10'
-    ? t('questionnaire.introCore10')
     : t('questionnaire.introDefault');
 
   return (

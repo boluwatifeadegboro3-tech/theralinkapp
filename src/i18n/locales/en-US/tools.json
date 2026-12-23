@@ -722,7 +722,7 @@
       "assessments": {
         "label": "Clinical assessments",
         "subtitle": "Validated mental health screenings",
-        "info": "Standardised, clinically validated assessments (PHQ-9, GAD-7, CORE-10 and more) to measure your mental health over time.",
+        "info": "Standardised, clinically validated assessments (PHQ-9, GAD-7 and more) to measure your mental health over time.",
         "tools": {
           "phq9": {
             "title": "PHQ-9. Depression",
@@ -743,21 +743,6 @@
             "title": "DASS-21. Depression, Anxiety & Stress",
             "description": "A deeper look when stress, low mood and tension are all mixed together. Gives a separate result for each.",
             "time": "5 min"
-          },
-          "core10": {
-            "title": "CORE-10. Psychological distress",
-            "description": "Checks general distress and how you are coping day to day. Widely used in UK therapy.",
-            "time": "3 min"
-          },
-          "ors": {
-            "title": "ORS. Outcome Rating Scale",
-            "description": "How your personal life, relationships and routine are going. Best taken before a therapy session.",
-            "time": "1 min"
-          },
-          "srs": {
-            "title": "SRS. Session Rating Scale",
-            "description": "How your last therapy session felt: being heard, goals and approach. Best taken right after a session.",
-            "time": "1 min"
           },
           "assessment-history": {
             "title": "View assessment history",

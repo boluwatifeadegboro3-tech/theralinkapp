@@ -75,7 +75,6 @@
   "questionnaire": {
     "introWho5": "Nelle ultime 2 settimane, per quanto tempo...",
     "introDass21": "Nell'ultima settimana, valuta quanto ciascuna affermazione si applicava a te:",
-    "introCore10": "Nell'ultima settimana, quanto erano vere per te le seguenti affermazioni?",
     "introDefault": "Nelle ultime 2 settimane, quanto spesso sei stato infastidito da:",
     "importantQuestion": "Domanda Importante",
     "selfHarmNotice": "Se hai pensieri di autolesionismo, cerca subito supporto. Tocca qui sotto per trovare risorse per le crisi nel tuo paese, oppure contatta i servizi di emergenza locali.",
@@ -120,7 +119,6 @@
     "scoredRange": "ciascuna valutata 0–{{max}}, massimo {{maxScore}}.",
     "higherScoresBetter": "Punteggi più alti indicano un benessere migliore.",
     "threeSubscales": "Tre sottoscale: Depressione, Ansia e Stress.",
-    "core10Range": "Un punteggio medio ≤1,0 rientra nell'intervallo sano.",
     "privacyNote": "Le tue risposte sono private e visibili solo a te e a qualsiasi terapeuta con cui sei connesso.",
     "previousResult": "Risultato precedente",
     "cancel": "Annulla",
@@ -128,19 +126,13 @@
       "depression": "Depressione",
       "anxiety": "Ansia",
       "wellbeing": "Benessere",
-      "dass21": "Depressione · Ansia · Stress",
-      "core10": "Disagio psicologico",
-      "ors": "Esito della sessione",
-      "srs": "Alleanza terapeutica"
+      "dass21": "Depressione · Ansia · Stress"
     },
     "descriptions": {
       "phq9": "Patient Health Questionnaire-9. Screening di riferimento per la depressione",
       "gad7": "Generalized Anxiety Disorder-7. Misura validata della gravità dell'ansia",
       "who5": "Indice di Benessere WHO. Benessere psicologico positivo",
-      "dass21": "DASS-21. Tre sottoscale validate in un'unica valutazione completa",
-      "core10": "CORE-10. Misura del disagio allineata al BACP, ampiamente usata nella terapia nel Regno Unito",
-      "ors": "ORS. Misura rapida dell'esito a 4 voci per l'inizio di ogni sessione",
-      "srs": "SRS. Misura rapida dell'alleanza a 4 voci per la fine di ogni sessione"
+      "dass21": "DASS-21. Tre sottoscale validate in un'unica valutazione completa"
     }
   },
   "clinicalInfo": {
@@ -163,21 +155,6 @@
       "name": "DASS-21",
       "fullName": "Scale di Depressione, Ansia e Stress (21 item)",
       "description": "Misura depressione, ansia e stress attraverso tre sottoscale validate"
-    },
-    "core10": {
-      "name": "CORE-10",
-      "fullName": "Esiti Clinici nella Valutazione di Routine (10 item)",
-      "description": "Una misura allineata al BACP del disagio psicologico generale, ampiamente usata nella terapia nel Regno Unito"
-    },
-    "ors": {
-      "name": "ORS",
-      "fullName": "Scala di Valutazione degli Esiti",
-      "description": "Una breve misura analogica visiva di 4 item del funzionamento del cliente. progettata per l’inizio di ogni sessione"
-    },
-    "srs": {
-      "name": "SRS",
-      "fullName": "Scala di Valutazione della Sessione",
-      "description": "Una breve misura analogica visiva di 4 item dell'alleanza terapeutica. progettata per la fine di ogni sessione"
     }
   },
   "clinicalQuestions": {
@@ -230,30 +207,6 @@
       "19": "Ero consapevole del battito del mio cuore senza sforzo fisico (es. sensazione di battito accelerato, saltato)",
       "20": "Ho avuto paura senza una buona ragione",
       "21": "Ho sentito che la vita non aveva senso"
-    },
-    "core10": {
-      "1": "Mi sono sentito/a bene con me stesso/a",
-      "2": "Mi sono sentito/a incapace di fermare sentimenti di tristezza",
-      "3": "Sono stato/a disturbato/a da dolori fisici",
-      "4": "Mi sono sentito/a spaventato/a o pieno/a di terrore",
-      "5": "Mi sono sentito/a capace di affrontare le cose quando andavano male",
-      "6": "Sono stato/a disturbato/a da pensieri, sentimenti o ricordi indesiderati",
-      "7": "Mi sono sentito/a non voluto/a da nessuno",
-      "8": "Ho avuto pensieri di farmi del male",
-      "9": "Mi sono sentito/a come se volessi urlare o piangere",
-      "10": "Mi sono sentito/a come se le cose fossero senza speranza"
-    },
-    "ors": {
-      "1": "Individualmente. Benessere personale",
-      "2": "Interpersonalmente. Come vanno le cose nelle relazioni strette",
-      "3": "Socialmente. Soddisfazione per lavoro, scuola, amicizie",
-      "4": "In generale. Senso generale di benessere"
-    },
-    "srs": {
-      "1": "Relazione. Mi sono sentito/a ascoltato/a, compreso/a e rispettato/a",
-      "2": "Obiettivi e argomenti. Abbiamo lavorato e parlato di ciò che volevo",
-      "3": "Approccio o metodo. L’approccio del terapeuta è adatto a me",
-      "4": "In generale. Nel complesso, la sessione di oggi è stata giusta per me"
     }
   },
   "clinicalOptions": {
@@ -270,16 +223,7 @@
       "someDegree": "Mi è capitato in una certa misura, o qualche volta",
       "considerableDegree": "Mi è capitato in misura considerevole, o per buona parte del tempo",
       "veryMuch": "Mi è capitato moltissimo, o per la maggior parte del tempo"
-    },
-    "core10": {
-      "notAtAll": "Per niente",
-      "onlyOccasionally": "Solo occasionalmente",
-      "sometimes": "A volte",
-      "often": "Spesso",
-      "mostOrAll": "La maggior parte o tutto il tempo"
-    },
-    "vasMin": "Per niente",
-    "vasMax": "Moltissimo"
+    }
   },
   "clinicalSeverity": {
     "who5": {
@@ -304,9 +248,6 @@
     "dass21AnxietyElevated": "La sottoscala dell'ansia è {{severity}}. Gli strumenti di respirazione e radicamento possono aiutare a gestire i sintomi.",
     "dass21StressElevated": "La sottoscala dello stress è {{severity}}. Prova gli strumenti di verifica dell’energia e definizione dei limiti.",
     "dass21AllNormal": "Tutte e tre le sottoscale sono nel range normale. Continua a monitorare nel tempo.",
-    "core10Healthy": "Il tuo disagio è nel range sano. Continua con la tua auto-cura e il supporto attuale.",
-    "core10Moderate": "Rilevato disagio moderato. Strumenti terapeutici e controlli regolari possono aiutare.",
-    "core10SevereA": "Il tuo punteggio suggerisce un disagio significativo. Raccomandiamo fortemente di parlare con un terapeuta.",
     "crisisLineNotice": "Se hai pensieri di autolesionismo, contatta immediatamente una linea di crisi.",
     "phqGadMinimal": "I tuoi sintomi sono minimi. Continua con le tue attuali pratiche di auto-cura.",
     "phqGadMildA": "Considera di praticare la mindfulness quotidiana o tecniche di rilassamento.",

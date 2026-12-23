@@ -357,7 +357,7 @@
       "assessments": {
         "label": "Valutazioni cliniche",
         "subtitle": "Screening di salute mentale validati",
-        "info": "Valutazioni standardizzate e clinicamente validate (PHQ-9, GAD-7, CORE-10 e altre) per misurare la tua salute mentale nel tempo.",
+        "info": "Valutazioni standardizzate e clinicamente validate (PHQ-9, GAD-7 e altre) per misurare la tua salute mentale nel tempo.",
         "tools": {
           "phq9": {
             "title": "PHQ-9. Depressione",
@@ -378,21 +378,6 @@
             "title": "DASS-21. Depressione, ansia e stress",
             "description": "Tre sottoscale in un'unica valutazione completa",
             "time": "5 min"
-          },
-          "core10": {
-            "title": "CORE-10. Disagio psicologico",
-            "description": "Misura del disagio allineata al BACP, ampiamente usata nella terapia nel Regno Unito",
-            "time": "3 min"
-          },
-          "ors": {
-            "title": "ORS. Scala di valutazione dell'esito",
-            "description": "Misura rapida a 4 item dell'esito della seduta (a inizio seduta)",
-            "time": "1 min"
-          },
-          "srs": {
-            "title": "SRS. Scala di valutazione della seduta",
-            "description": "Misura rapida a 4 item dell'alleanza terapeutica (a fine seduta)",
-            "time": "1 min"
           },
           "assessment-history": {
             "title": "Visualizza lo storico delle valutazioni",

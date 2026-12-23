@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Eye, EyeOff, Lock, Unplug } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Switch } from '@/components/ui/switch';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { hasEarlierUnsharedEntries } from '@/lib/earlierEntries';
+import { getSharingChoice, type SharingChoice } from '@/lib/sharingChoice';
 
 /**
  * Saves the "also share what I've written before today" choice. The database
@@ -28,7 +30,8 @@ export async function saveShareHistoryChoice(userId: string, share: boolean): Pr
 /**
  * Said the same way everywhere a client connects to a therapist (invite link,
  * code, onboarding, inviting their own therapist), so nobody connects without
- * knowing what is shared. Matches the sharing rule: visible unless turned off in Privacy.
+ * knowing what is shared. Someone who has not chosen yet is told nothing is
+ * shared until they are asked; someone who has chosen sees what that means.
  */
 export function WhatYourTherapistSees({ compact = false, variant = 'card', shareHistory, onShareHistoryChange }: {
   compact?: boolean;
@@ -42,7 +45,16 @@ export function WhatYourTherapistSees({ compact = false, variant = 'card', share
   const { user } = useAuth();
   // Someone new has nothing from before today, so the choice would mean nothing to them.
   const [earlierFound, setHasEarlier] = useState(false);
-  const offered = !!onShareHistoryChange;
+  const [choice, setChoice] = useState<SharingChoice['status'] | null>(null);
+  useEffect(() => {
+    if (!user?.id) return;
+    let alive = true;
+    void getSharingChoice().then((c) => { if (alive) setChoice(c.status); });
+    return () => { alive = false; };
+  }, [user?.id]);
+  const askFirst = choice === 'undecided';
+  // The question after connecting covers what is already saved, so it is not asked twice.
+  const offered = !!onShareHistoryChange && !!choice && !askFirst;
   const hasEarlier = offered && !!user?.id && earlierFound;
   useEffect(() => {
     if (!offered || !user?.id) return;
@@ -52,14 +64,24 @@ export function WhatYourTherapistSees({ compact = false, variant = 'card', share
       .catch(() => { if (!cancelled) setHasEarlier(false); });
     return () => { cancelled = true; };
   }, [offered, user?.id]);
-  const rows = [
-    { icon: Eye, text: t('connectSharing.sees', 'Your check-ins, writing and practices, including what you did before connecting.') },
+  // Holds the space, so the buttons below do not move under someone's finger.
+  if (user?.id && !choice) return <Skeleton className={variant === 'rows' ? 'h-[248px] rounded-3xl' : 'h-[168px] rounded-2xl'} aria-hidden="true" />;
+  const rows = askFirst ? [
+    { icon: Eye, text: t('connectSharing.askSees', 'Nothing at first. Once you are connected, we ask what you want to share.') },
+    { icon: EyeOff, text: t('connectSharing.askNever', 'Your mood ratings and your conversations with Thera are never shown. If something you write suggests you may be in danger, your therapist may get a safety alert.') },
+    { icon: Unplug, text: t('connectSharing.stop', 'You can disconnect at any time, and sharing stops straight away.') },
+  ] : [
+    { icon: Eye, text: t('connectSharing.sees', 'The check-ins, writing and practices you share in Privacy, including any you shared before connecting.') },
     { icon: EyeOff, text: t('connectSharing.neverSees', 'Anything you turn off in Privacy or make private, your mood numbers, and your conversations with Thera.') },
     { icon: Unplug, text: t('connectSharing.stop', 'You can disconnect at any time, and sharing stops straight away.') },
   ];
   if (variant === 'rows') {
     const label = 'mx-1 mb-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground';
-    const items = [
+    const items = askFirst ? [
+      { icon: Lock, title: t('connectSharing.rows.askTitle', 'Nothing is shared yet'), body: t('connectSharing.rows.askBody', 'After you accept, we ask what you want to share') },
+      { icon: Eye, title: t('connectSharing.rows.safetyTitle', 'Safety alerts'), body: t('connectSharing.rows.safetyBody', 'If something you write suggests you may be in danger, your therapist may be told') },
+      { icon: Unplug, title: t('connectSharing.rows.stopTitle', 'Stop any time'), body: t('connectSharing.rows.stopBody', 'Disconnect and sharing ends at once') },
+    ] : [
       { icon: Eye, title: t('connectSharing.rows.seesTitle', 'They see your activity'), body: t('connectSharing.rows.seesBody', 'Check-ins, writing and practices') },
       { icon: Lock, title: t('connectSharing.rows.privateTitle', "You choose what's private"), body: t('connectSharing.rows.privateBody', 'Turn things off in Privacy. Thera chats stay private.') },
       { icon: Unplug, title: t('connectSharing.rows.stopTitle', 'Stop any time'), body: t('connectSharing.rows.stopBody', 'Disconnect and sharing ends at once') },
@@ -82,7 +104,7 @@ export function WhatYourTherapistSees({ compact = false, variant = 'card', share
             ))}
           </ul>
         </section>
-        {onShareHistoryChange && hasEarlier && (
+        {offered && hasEarlier && (
           <section aria-labelledby="share-history-heading" className="mt-6">
             <h2 id="share-history-heading" className={label}>{t('connectSharing.rows.optional', 'Optional')}</h2>
             <div className="flex items-center gap-4 rounded-3xl border border-border bg-card p-4">
@@ -93,7 +115,7 @@ export function WhatYourTherapistSees({ compact = false, variant = 'card', share
               <Switch
                 id="share-history-on-connect"
                 checked={!!shareHistory}
-                onCheckedChange={(v) => onShareHistoryChange(v === true)}
+                onCheckedChange={(v) => onShareHistoryChange?.(v === true)}
               />
             </div>
           </section>
@@ -114,12 +136,12 @@ export function WhatYourTherapistSees({ compact = false, variant = 'card', share
           </li>
         ))}
       </ul>
-      {onShareHistoryChange && hasEarlier && (
+      {offered && hasEarlier && (
         <div className="mt-3 flex items-start gap-2.5 border-t border-border pt-3">
           <Checkbox
             id="share-history-on-connect"
             checked={!!shareHistory}
-            onCheckedChange={(v) => onShareHistoryChange(v === true)}
+            onCheckedChange={(v) => onShareHistoryChange?.(v === true)}
             className="mt-0.5"
           />
           <label htmlFor="share-history-on-connect" className="cursor-pointer text-[13px] leading-5 text-foreground">

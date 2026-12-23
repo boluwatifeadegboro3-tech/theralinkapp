@@ -8,9 +8,9 @@ import { activityName } from '@/lib/activityName';
 export interface AssessmentRow { assessment_type: string; total_score: number; severity: string; created_at: string }
 export interface AssessmentTrend { type: string; first: number; latest: number; firstSeverity: string; latestSeverity: string; count: number; change: number; improved: boolean | null; latestDate: string }
 
-// Higher score is better only for these; for PHQ-9, GAD-7, DASS, CORE-10 lower is better.
-const HIGHER_IS_BETTER = new Set(['who5', 'ors', 'srs']);
-const CLIENT_TYPES = ['phq9', 'gad7', 'who5', 'dass21', 'core10'];
+// Higher score is better only for these; for PHQ-9, GAD-7, DASS lower is better.
+const HIGHER_IS_BETTER = new Set(['who5']);
+const CLIENT_TYPES = ['phq9', 'gad7', 'who5', 'dass21'];
 
 export function assessmentTrends(rows: AssessmentRow[]): AssessmentTrend[] {
   const byType = new Map<string, AssessmentRow[]>();

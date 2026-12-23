@@ -14,7 +14,6 @@ const result = (type: string, responses: number[]) => ({
 describe('check-up results after a self-harm answer', () => {
   it.each([
     ['phq9', [0, 0, 0, 0, 0, 0, 0, 0, 1]],
-    ['core10', [0, 0, 0, 0, 0, 0, 0, 1, 0, 0]],
   ])('shows crisis help even when the %s total is very low', async (type, responses) => {
     const { container } = render(<AssessmentResults assessment={result(type, responses)} onRetake={() => {}} />);
     expect(screen.getByRole('heading', { name: /thoughts of hurting yourself/i })).toBeInTheDocument();

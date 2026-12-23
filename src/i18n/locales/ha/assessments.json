@@ -75,7 +75,6 @@
   "questionnaire": {
     "introWho5": "A cikin makonni 2 da suka gabata, sau nawa a lokacin da...",
     "introDass21": "A cikin mako da ya gabata, don Allah ka ƴimanta yadda kowace magana ta shafi ka:",
-    "introCore10": "A cikin mako da ya gabata, yadda gaskiya waɗannan abubuwa suke a gare ka?",
     "introDefault": "A cikin makonni 2 da suka gabata, sau nawa waɗannan abubuwa suka dame ka:",
     "importantQuestion": "Tambaya Mai Mahimmanci",
     "selfHarmNotice": "Idan kana da tunanin cutar kai, don Allah ka nemi taimako yanzu. Taɴa ƴasa don neman albarkatun gaggawa na ƴasarka, ko tuntuɴi hidimomin gaggawa na yankinka.",
@@ -120,7 +119,6 @@
     "scoredRange": "kowanne an ba shi maki 0–{{max}}, mafi girma {{maxScore}}.",
     "higherScoresBetter": "Maki mai girma yana nuna lafiya mafi kyau.",
     "threeSubscales": "Ƴan-sikeli uku: Baƴin Ciki, Damuwa, da Matsin Lamba.",
-    "core10Range": "Matsakaicin maki na ≤1.0 yana cikin matakin lafiya.",
     "privacyNote": "Amsoshinka na sirri ne kuma ana ganin su ne kawai dakai da duk mai ba ka shawarwarin kwantar da hankali da aka haɗa dashi.",
     "previousResult": "Sakamako na baya",
     "cancel": "Soke",
@@ -128,19 +126,13 @@
       "depression": "Baƴin Ciki",
       "anxiety": "Damuwa",
       "wellbeing": "Lafiyar Rai",
-      "dass21": "Baƴin Ciki · Damuwa · Matsin Lamba",
-      "core10": "Damuwar Tunani",
-      "ors": "Sakamakon Zaman",
-      "srs": "Alaƴar Jiyya"
+      "dass21": "Baƴin Ciki · Damuwa · Matsin Lamba"
     },
     "descriptions": {
       "phq9": "Tambayoyin Lafiyar Mara Lafiya-9. Bincike na zinariya na baƴin ciki",
       "gad7": "Rashin Lafiyar Damuwa Gaba Ɗaya-7. Ma'aunin tsananin damuwa da aka tabbatar",
       "who5": "Ma'aunin Lafiyar Rai na WHO. Lafiyar hankali mai kyau",
-      "dass21": "DASS-21. Ƴan-sikeli uku da aka tabbatar a cikin bincike guda mai cikakke",
-      "core10": "CORE-10. Ma'aunin damuwa da ya dace da BACP, mai yawan amfani a jiyyar Birtaniya",
-      "ors": "ORS. Ma'aunin sakamako mai abu 4 cikin sauri don farkon kowane zaman",
-      "srs": "SRS. Ma'aunin alaƴa mai abu 4 cikin sauri don ƴarshen kowane zaman"
+      "dass21": "DASS-21. Ƴan-sikeli uku da aka tabbatar a cikin bincike guda mai cikakke"
     }
   },
   "clinicalInfo": {
@@ -163,21 +155,6 @@
       "name": "DASS-21",
       "fullName": "Sikeli na Baƴin Ciki, Damuwa, da Matsin Lamba (abu 21)",
       "description": "Yana auna baƴin ciki, damuwa, da matsin lamba a cikin ƴan-sikeli uku da aka tabbatar"
-    },
-    "core10": {
-      "name": "CORE-10",
-      "fullName": "Sakamakon Asibiti a Kimantawa Na Yau da Kullum (abu 10)",
-      "description": "Ma'aunin damuwar tunani gaba ɗaya da ya dace da BACP, mai yawan amfani a jiyyar Birtaniya"
-    },
-    "ors": {
-      "name": "ORS",
-      "fullName": "Sikelin Ƴimanta Sakamako",
-      "description": "Ma'auni mai sauƴi na gani na abu 4 na aikin abokin ciniki. an tsara shi don farkon kowane zaman"
-    },
-    "srs": {
-      "name": "SRS",
-      "fullName": "Sikelin Ƴimanta Zaman",
-      "description": "Ma'auni mai sauƴi na gani na abu 4 na alaƴar jiyya. an tsara shi don ƴarshen kowane zaman"
     }
   },
   "clinicalQuestions": {
@@ -230,30 +207,6 @@
       "19": "Na lura da bugun zuciyata ba tare da ƴwazin jiki ba (misali, jin ƴarin saurin bugun zuciya, ko zuciya tana rasa bugawa)",
       "20": "Na ji tsoro ba tare da wani dalili mai kyau ba",
       "21": "Na ji kamar rayuwa bata da ma'ana"
-    },
-    "core10": {
-      "1": "Na ji lafiya game da kaina",
-      "2": "Ban iya tsai da jin baƴin ciki ba",
-      "3": "Zafin jiki da ciwo sun dame ni",
-      "4": "Na ji tsoro ko cike da fargaba",
-      "5": "Na ji ina iya jurewa lokacin da abubuwa suka lalace",
-      "6": "Tunani, ji, ko tunawa da ban so sun dame ni",
-      "7": "Na ji babu wanda yake son ni",
-      "8": "Na yi tunanin cutar kaina",
-      "9": "Na ji kamar ina son yin ihu ko kuka",
-      "10": "Na ji kamar babu bege a abubuwa"
-    },
-    "ors": {
-      "1": "Na mutum. Lafiyar rai na kaina",
-      "2": "Tsakanin mutane. Yadda abubuwa suke tafiya a alaƴoƴi na kusa",
-      "3": "Zamantakewa. Gamsuwa da aiki, makaranta, abokantaka",
-      "4": "Gaba ɗaya. Jin lafiyar rai gaba ɗaya"
-    },
-    "srs": {
-      "1": "Alaƴa. Na ji an ji ni, an fahimci ni, kuma an girmama ni",
-      "2": "Manufofi da Batutuwa. Mun yi aiki akan kuma mun yi magana akan abin da nake so",
-      "3": "Tsari ko Hanya. Tsarin mai ba da shawarwarin kwantar da hankali ya dace dani",
-      "4": "Gaba ɗaya. Gaba ɗaya, zaman yau daidai yake dani"
     }
   },
   "clinicalOptions": {
@@ -270,16 +223,7 @@
       "someDegree": "Ya shafe ni ƴan kaɗan, ko wani lokaci",
       "considerableDegree": "Ya shafe ni sosai, ko yawancin lokaci",
       "veryMuch": "Ya shafe ni sosai ƴwarai, ko mafi yawan lokaci"
-    },
-    "core10": {
-      "notAtAll": "Ko kaɗan",
-      "onlyOccasionally": "Kaɗan kaɗan kawai",
-      "sometimes": "Wani lokaci",
-      "often": "Sau da yawa",
-      "mostOrAll": "Mafi yawa ko duk lokaci"
-    },
-    "vasMin": "Ko kaɗan",
-    "vasMax": "Sosai ƴwarai"
+    }
   },
   "clinicalSeverity": {
     "who5": {
@@ -304,9 +248,6 @@
     "dass21AnxietyElevated": "Ƴan-sikelin damuwa yana {{severity}}. Kayan aikin numfashi da kwantar da hankali na iya taimakawa sarrafa alamu.",
     "dass21StressElevated": "Ƴan-sikelin matsin lamba yana {{severity}}. Gwada kayan aikin bincikar ƴarfi da gina iyaka.",
     "dass21AllNormal": "Dukkan ƴan-sikeli uku suna cikin matakin daidai. Ci gaba da duba cikin lokaci.",
-    "core10Healthy": "Damuwarka tana cikin matakin lafiya. Ci gaba da kula da kanka da tallafin da kake dashi.",
-    "core10Moderate": "An gano damuwa matsakaici. Kayan aikin jiyya da rajistoci na yau da kullum na iya taimakawa.",
-    "core10SevereA": "Makinka na nuna babban damuwa. Muna ba da shawara sosai da ka yi magana da mai ba da shawarwarin kwantar da hankali.",
     "crisisLineNotice": "Idan kana da tunanin cutar kai, don Allah ka nemi layin gaggawa nan take.",
     "phqGadMinimal": "Alamunka ƴanana ne. Ci gaba da halaye na kula da kanka na yanzu.",
     "phqGadMildA": "Ka yi la'akari da yin atisayen sanin hankali ko shakatawa kowace rana.",
