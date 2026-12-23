@@ -14,6 +14,7 @@ import { format } from '@/lib/dateFormat';
 import type { Client } from './types';
 import type { TherapistView } from './TherapistSidebar';
 import { announceTherapistSetupSaved } from '@/lib/tourEvents';
+import { LoadFailed } from '@/components/common/LoadFailed';
 
 interface AvailabilitySlot {
   id: string;
@@ -64,16 +65,18 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
   const [newStart, setNewStart] = useState('09:00');
   const [newEnd, setNewEnd] = useState('17:00');
 
+  const [slotsFailed, setSlotsFailed] = useState(false);
   const fetchSlots = async () => {
     if (!user) return;
     setLoadingSlots(true);
-    const { data } = await (supabase as any)
+    const { data, error } = await (supabase as any)
       .from('therapist_availability_slots')
       .select('*')
       .eq('therapist_id', user.id)
       .order('day_of_week', { ascending: true })
       .order('start_time', { ascending: true });
-    setSlots((data as AvailabilitySlot[]) || []);
+    setSlotsFailed(!!error);
+    if (!error) setSlots((data as AvailabilitySlot[]) || []);
     setLoadingSlots(false);
   };
 
@@ -210,6 +213,8 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
             <div className="flex items-center justify-center py-4">
               <BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" />
             </div>
+          ) : slotsFailed && slots.length === 0 ? (
+            <LoadFailed onRetry={() => { void fetchSlots(); }} />
           ) : slots.length === 0 ? (
             <div className="text-center py-6 text-sm text-muted-foreground">
               <Clock className="h-8 w-8 mx-auto mb-2 opacity-40" />

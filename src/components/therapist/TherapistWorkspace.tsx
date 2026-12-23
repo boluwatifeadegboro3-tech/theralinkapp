@@ -35,6 +35,8 @@ import { exportWorkspacePDF } from '@/lib/exportPDF';
 import type { Client, Assignment } from './types';
 import workspacePhoto from '@/assets/therapist-workspace-hero.webp';
 import { PerClientMessagingToggle } from './PerClientMessagingToggle';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 
 interface Goal {
   id: string;
@@ -101,6 +103,7 @@ export function TherapistWorkspace({
     }
   }, [initialClientId, activeClients]);
   const [workspace, setWorkspace] = useState<WorkspaceData>({ goals: [], milestones: [], observations: '' });
+  const { failed: workspaceFailed, setFailed: setWorkspaceFailed, attempt: workspaceAttempt, retry: retryWorkspace } = useLoadAttempt();
   // Private notes used to live on the Plan; the box stays only for clients where some were already written.
   const [hadObservations, setHadObservations] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -186,13 +189,16 @@ export function TherapistWorkspace({
 
   useEffect(() => {
     if (!selectedTCId || !user) return;
+    let cancelled = false;
     const load = async () => {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('therapist_clients')
         .select('settings')
         .eq('id', selectedTCId)
         .eq('therapist_user_id', user.id)
         .single();
+      if (cancelled) return;
+      setWorkspaceFailed(!!error);
       if (data?.settings && typeof data.settings === 'object' && !Array.isArray(data.settings)) {
         const s = data.settings as Record<string, unknown>;
         setWorkspace({
@@ -206,18 +212,38 @@ export function TherapistWorkspace({
         setHadObservations(false);
       }
     };
+    // One client's private notes must never stay on screen under another's name.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- clears the previous client's notes the moment the client changes, before theirs are fetched
+    setWorkspace({ goals: [], milestones: [], observations: '' });
+    setHadObservations(false);
+    setWorkspaceFailed(false);
     load();
-  }, [selectedTCId, user]);
+    return () => { cancelled = true; };
+  }, [selectedTCId, user, workspaceAttempt, setWorkspaceFailed]);
 
   const saveWorkspace = async (updated: WorkspaceData): Promise<boolean> => {
-    if (!selectedTCId || !user) {
+    if (!selectedTCId || !user || workspaceFailed) {
       toast({ title: t('common.error'), description: t('common.couldNotSaveWorkspace'), variant: 'destructive' });
       return false;
     }
     setSaving(true);
+    // The same column also holds the name this therapist gave the client, so
+    // only the workspace's own parts are replaced.
+    const { data: current, error: readError } = await supabase
+      .from('therapist_clients')
+      .select('settings')
+      .eq('id', selectedTCId)
+      .eq('therapist_user_id', user.id)
+      .single();
+    if (readError) {
+      setSaving(false);
+      toast({ title: t('common.error'), description: t('common.couldNotSaveWorkspace'), variant: 'destructive' });
+      return false;
+    }
+    const kept = current?.settings && typeof current.settings === 'object' && !Array.isArray(current.settings) ? current.settings : {};
     const { error } = await supabase
       .from('therapist_clients')
-      .update({ settings: updated as unknown as import('@/integrations/supabase/types').Json })
+      .update({ settings: { ...kept, ...updated } as unknown as import('@/integrations/supabase/types').Json })
       .eq('id', selectedTCId)
       .eq('therapist_user_id', user.id);
     setSaving(false);
@@ -536,6 +562,7 @@ export function TherapistWorkspace({
         </details>
       )}
       {/* Earlier milestones and private notes stay readable where a therapist already wrote some; new plans keep to the plan above. */}
+      {activeTab === 'plan' && workspaceFailed && <LoadFailed onRetry={retryWorkspace} />}
       {activeTab === 'plan' && workspace.milestones.length > 0 && (
         <details className="group min-w-0 border-t border-border pt-6">
           <summary className={foldSummary}>

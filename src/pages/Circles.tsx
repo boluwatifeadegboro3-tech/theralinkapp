@@ -81,12 +81,12 @@ export default function Circles() {
       // another. The per-membership meeting-link lookup still has to wait
       // for memberData since it needs each membership's circle_id.
       const [
-        { data: circleData },
+        { data: circleData, error: circleError },
         { data: agendaData },
-        { data: memberData },
+        { data: memberData, error: memberError },
         { data: countData },
         { data: inviteData },
-        { data: flagData },
+        { data: flagData, error: flagError },
       ] = await Promise.all([
         // circles_public inherits the base circles table's own RLS, which
         // has no policy letting a non-member see a circle at all — this
@@ -111,6 +111,11 @@ export default function Circles() {
         supabase.from('risk_flags').select('id').eq('user_id', user!.id).eq('resolved', false)
           .gte('created_at', new Date(Date.now() - CIRCLE_RISK_HOLD_DAYS * 24 * 60 * 60 * 1000).toISOString()).limit(1),
       ]);
+
+      // The queries report failures as `error`; without this a failed load
+      // said "no circles are open" and "you haven't joined one".
+      const failure = circleError ?? memberError ?? flagError;
+      if (failure) throw failure;
 
       if (circleData) {
         const sorted = [...(circleData as Circle[])].sort((a, b) =>

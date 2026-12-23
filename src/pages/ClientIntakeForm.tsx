@@ -15,6 +15,8 @@ import { UnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
 import { useAuth } from '@/lib/auth';
 import { Input } from '@/components/ui/input';
 import { supabase } from '@/integrations/supabase/client';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 
 interface IntakeFormRow {
   presenting_concerns: string | null;
@@ -63,6 +65,7 @@ export default function ClientIntakeForm() {
   const [therapistName, setTherapistName] = useState('');
   const [form, setForm] = useState<IntakeFormRow>(BLANK);
   const [loading, setLoading] = useState(true);
+  const { failed: loadFailed, setFailed: setLoadFailed, attempt, retry } = useLoadAttempt();
   const [saving, setSaving] = useState(false);
   const [notFound, setNotFound] = useState(false);
   const [step, setStep] = useState(0);
@@ -78,12 +81,17 @@ export default function ClientIntakeForm() {
     if (!user || !connectionId) return;
     (async () => {
       setLoading(true);
-      const { data: tc } = await (supabase as any)
+      const { data: tc, error: linkError } = await (supabase as any)
         .from('therapist_clients')
         .select('id, therapist_user_id')
         .eq('id', connectionId)
         .eq('client_user_id', user.id)
         .maybeSingle();
+      if (linkError) {
+        setLoadFailed(true);
+        setLoading(false);
+        return;
+      }
       if (!tc) {
         setNotFound(true);
         setLoading(false);
@@ -94,12 +102,18 @@ export default function ClientIntakeForm() {
       }).maybeSingle();
       setTherapistName(display?.display_name || t('intakeForm.yourTherapist'));
 
-      const { data: existing } = await (supabase as any)
+      const { data: existing, error: existingError } = await (supabase as any)
         .from('client_intake_forms')
         .select('presenting_concerns, relevant_history, current_medications, safety_considerations, goals_for_therapy, consent_to_treat, client_age')
         .eq('therapist_client_id', connectionId)
         .eq('client_user_id', user.id)
         .maybeSingle();
+      // An empty form here could be sent over the answers already given.
+      if (existingError) {
+        setLoadFailed(true);
+        setLoading(false);
+        return;
+      }
       if (existing) {
         setForm(existing as IntakeFormRow);
         setBaseline(JSON.stringify(existing));
@@ -108,7 +122,7 @@ export default function ClientIntakeForm() {
       }
       setLoading(false);
     })();
-  }, [user, connectionId, t]);
+  }, [user, connectionId, t, attempt, setLoadFailed]);
 
   const update = (field: keyof IntakeFormRow, value: string | boolean | number | null) =>
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -141,12 +155,13 @@ export default function ClientIntakeForm() {
       };
       // The unique index on therapist_client_id is partial, so PostgREST's
       // upsert can't target it — update the existing row or insert a new one.
-      const { data: existingRow } = await supabase
+      const { data: existingRow, error: existingRowError } = await supabase
         .from('client_intake_forms')
         .select('id')
         .eq('therapist_client_id', connectionId)
         .eq('client_user_id', user.id)
         .maybeSingle();
+      if (existingRowError) throw existingRowError;
       const { error } = existingRow
         ? await supabase.from('client_intake_forms').update(payload).eq('id', existingRow.id)
         : await supabase.from('client_intake_forms').insert({
@@ -170,6 +185,15 @@ export default function ClientIntakeForm() {
     return (
       <div className="min-h-dvh flex items-center justify-center">
         <BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
+
+  if (loadFailed) {
+    return (
+      <div className="min-h-dvh flex flex-col items-center justify-center gap-3 px-4">
+        <LoadFailed onRetry={retry} className="w-full max-w-md" />
+        <Button variant="outline" onClick={() => navigate('/my-therapist')}>{t('intakeForm.back')}</Button>
       </div>
     );
   }

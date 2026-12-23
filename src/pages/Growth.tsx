@@ -28,6 +28,7 @@ import { ProgressTabs, PROGRESS_TABS, type ProgressTab } from '@/components/grow
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import PROGRESS_HERO from '@/assets/moments/life-figured-out.webp';
 import { MirrorCard } from '@/components/growth/MirrorCard';
+import { LoadFailed } from '@/components/common/LoadFailed';
 
 const getRanges = (t: TFunction): { value: StoryRange; label: string }[] => [
   { value: '7d', label: t('growthPage.ranges.7d') }, { value: '30d', label: t('growthPage.ranges.30d') },
@@ -358,7 +359,7 @@ export default function Growth() {
   const { t } = useTranslation('dashboard');
   usePageMeta({ title: 'Your Wellbeing | Theralink', description: 'How you have been, what is changing, and what seems to help.' });
   const [range, setRange] = useState<StoryRange>('30d');
-  const { data, isLoading } = useProgressStory(range);
+  const { data, isLoading, isError, refetch } = useProgressStory(range);
   const { therapistClientId } = useLinkedTherapist();
   const ranges = getRanges(t);
   const [params, setParams] = useSearchParams();
@@ -382,7 +383,7 @@ export default function Growth() {
       >
         <div className="grid w-full max-w-md shrink-0 grid-cols-4 gap-1 rounded-full border border-border/70 bg-card p-1" role="group" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <Button key={item.value} type="button" variant="ghost" aria-pressed={range === item.value} onClick={() => setRange(item.value)} className={`min-h-10 rounded-full px-2 py-1.5 text-xs font-medium ${range === item.value ? 'bg-forest text-forest-foreground shadow-sm hover:bg-forest hover:text-forest-foreground' : 'text-muted-foreground'}`}>{item.label}</Button>)}</div>
       </PhotoHeader>
-      {isLoading || !data ? <BrandLoader /> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
+      {isError && !data ? <LoadFailed onRetry={() => { void refetch(); }} /> : isLoading || !data ? <BrandLoader /> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
         <ProgressTabs value={tab} onValueChange={selectTab}>
 
         <TabsContent value="summary" forceMount hidden={tab !== 'summary'} className="scroll-mt-20 space-y-8 motion-reduce:animate-none">

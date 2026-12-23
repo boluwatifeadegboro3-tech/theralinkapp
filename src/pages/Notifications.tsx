@@ -11,6 +11,7 @@ import { shortTime } from '@/lib/shortTime';
 import { useNotifications, type NotificationRow } from '@/hooks/useNotifications';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { useAuth } from '@/lib/auth';
+import { LoadFailed } from '@/components/common/LoadFailed';
 
 const KIND_ICONS: Record<string, React.ElementType> = {
   session_request: Calendar,
@@ -79,7 +80,7 @@ export default function Notifications() {
   });
   const navigate = useNavigate();
   const { goBack } = useSmartBack('/dashboard');
-  const { notifications, isLoading, markRead, markAllRead, dismiss } = useNotifications();
+  const { notifications, isLoading, markRead, markAllRead, dismiss, loadFailed, retry } = useNotifications();
   const { userRole } = useAuth();
   const settingsHref = userRole === 'therapist' ? '/therapist?tab=settings#notifications' : '/settings/notifications';
 
@@ -163,7 +164,7 @@ export default function Notifications() {
       <main className="max-w-2xl mx-auto md:mx-0 md:pl-12 px-5 pt-6">
         <h1 className="font-display text-3xl text-foreground mb-1">{t('notificationsPage.heading')}</h1>
         <p className="text-sm text-muted-foreground mb-6">
-          {unreadCount > 0
+          {loadFailed ? null : unreadCount > 0
             ? t('notificationsPage.newCount', { count: unreadCount, defaultValue: '{{count}} new' })
             : t('notificationsPage.noneNew', 'Nothing new')}
         </p>
@@ -172,7 +173,9 @@ export default function Notifications() {
           <p className="text-sm text-muted-foreground">{t('notificationsPage.catchingUp')}</p>
         )}
 
-        {!isLoading && !hasAny && (
+        {loadFailed && <LoadFailed onRetry={() => { void retry(); }} />}
+
+        {!isLoading && !loadFailed && !hasAny && (
           <div className="text-center py-20">
             <Bell className="h-8 w-8 text-muted-foreground/40 mx-auto mb-4" />
             <p className="font-display italic text-xl text-muted-foreground">

@@ -13,6 +13,8 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/lib/auth';
 import { FOCUS_AREAS as FOCUS_AREA_OPTIONS } from '@/lib/therapistFocusAreas';
 import { BrandLoader } from '@/components/BrandLoader';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 
 const SESSION_FORMAT_VALUES: Array<'in_person' | 'online' | 'both'> = ['in_person', 'online', 'both'];
 
@@ -37,6 +39,7 @@ export function DiscoverabilitySection() {
   const MODALITY_SUGGESTIONS = t('discoverabilitySection.modalitySuggestions', { returnObjects: true }) as unknown as string[];
   const LANGUAGE_OPTIONS = t('discoverabilitySection.languageOptions', { returnObjects: true }) as unknown as string[];
   const [loaded, setLoaded] = useState(false);
+  const { failed: loadFailed, setFailed: setLoadFailed, attempt, retry } = useLoadAttempt();
   const [saving, setSaving] = useState(false);
   const [justSaved, setJustSaved] = useState(false);
   const [discoverable, setDiscoverable] = useState(false);
@@ -62,6 +65,8 @@ export function DiscoverabilitySection() {
       const data = await prefetchDiscoverability(user.id);
       // Later visits re-read fresh values instead of a stale cached copy.
       prefetchCache.delete(user.id);
+      // An empty form here could be published over the real profile.
+      if (!data) { setLoadFailed(true); return; }
       if (data) {
         const d = data as any;
         setDiscoverable(!!d.discoverable);
@@ -83,7 +88,7 @@ export function DiscoverabilitySection() {
       }
       setLoaded(true);
     })();
-  }, [user]);
+  }, [user, attempt, setLoadFailed]);
 
   const toggleDiscoverable = async (next: boolean) => {
     if (!user || saving) return;
@@ -221,6 +226,7 @@ export function DiscoverabilitySection() {
     );
   };
 
+  if (loadFailed) return <LoadFailed onRetry={retry} />;
   if (!loaded) return <div className="flex justify-center py-6"><BrandLoader /></div>;
 
   return (

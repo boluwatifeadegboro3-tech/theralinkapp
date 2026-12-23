@@ -21,7 +21,9 @@ export function EmailAllNotificationsSwitch() {
       .select('email_all_notifications')
       .eq('user_id', user.id)
       .maybeSingle()
-      .then(({ data }) => {
+      .then(({ data, error }) => {
+        // Stays switched off for changes until the saved choice is known.
+        if (error) return;
         if (data) setOn((data as { email_all_notifications?: boolean }).email_all_notifications !== false);
         setLoaded(true);
       });

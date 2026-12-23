@@ -84,11 +84,13 @@ export const ClientCard = memo(function ClientCard({
     if (!trimmed) return;
     setSavingName(true);
     try {
-      const { data: current } = await supabase
+      const { data: current, error: readError } = await supabase
         .from('therapist_clients')
         .select('settings')
         .eq('id', therapistClientId)
         .single();
+      // Saving without the current settings would erase the private notes kept with them.
+      if (readError) throw readError;
       const existingSettings = (current?.settings && typeof current.settings === 'object' && !Array.isArray(current.settings))
         ? (current.settings as Record<string, unknown>)
         : {};

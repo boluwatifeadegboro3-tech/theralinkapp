@@ -15,6 +15,7 @@ import { SuggestResourceDialog } from './SuggestResourceDialog';
 import { FlagConcernDialog } from './FlagConcernDialog';
 import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
+import { LoadFailed } from '@/components/common/LoadFailed';
 
 interface AssignmentRow { id: string; status: string; due_date: string | null }
 interface RiskFlag { id: string; reason: string; resolved: boolean; created_at: string }
@@ -48,6 +49,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
 
   const clientName = client.profile.nickname || t('clientDetail.clientFallback', 'Client');
 
+  const [flagsFailed, setFlagsFailed] = useState(false);
   useEffect(() => {
     if (!open || !user) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- must show the loading state the instant the sheet opens, before the async fetch below starts
@@ -83,6 +85,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
         if (cancelled) return;
         setAssignments((assignmentsRes.data as unknown as AssignmentRow[]) || []);
         setNextSession(sessionsRes.data?.[0] || null);
+        setFlagsFailed(!!flagsRes.error);
         setRiskFlags(((flagsRes.data as RiskFlag[]) || []).filter((f) => !f.resolved));
         setHasCopingPlan(!!copingRes.data);
       } catch (err) {
@@ -111,7 +114,9 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
 
   const refetchRiskFlags = async () => {
     if (!user) return;
-    const { data } = await supabase.rpc('get_client_risk_flags_for_therapist', { p_therapist_id: user.id, p_client_id: client.client_user_id });
+    const { data, error } = await supabase.rpc('get_client_risk_flags_for_therapist', { p_therapist_id: user.id, p_client_id: client.client_user_id });
+    setFlagsFailed(!!error);
+    if (error) return;
     setRiskFlags(((data as RiskFlag[]) || []).filter((f) => !f.resolved));
   };
 
@@ -200,6 +205,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
               </DropdownMenu>
             </div>
 
+            {flagsFailed && <LoadFailed onRetry={() => { void refetchRiskFlags(); }} className="border-destructive/30" message={t('clientDetail.flagsMissing', 'Safety flags could not load. Do not read this as all clear.')} />}
             {riskFlags.length > 0 && (
               <section aria-labelledby="panel-flags-title" className="rounded-[20px] border border-destructive/30 bg-destructive/5 p-4">
                 <h3 id="panel-flags-title" className="flex items-center gap-2 text-[14px] font-semibold text-destructive">

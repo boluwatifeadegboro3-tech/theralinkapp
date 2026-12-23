@@ -134,6 +134,8 @@ export function useProgressStory(range: StoryRange) {
         ? await supabase.from('therapist_client_video_sessions').select('scheduled_for').in('therapist_client_id', therapistClientIds).eq('status', 'completed').gte('scheduled_for', start.toISOString())
         : { data: [] as { scheduled_for: string }[] };
       const sessionDates = [...new Set((sessionsRes.data ?? []).map((row) => dayKey(new Date(row.scheduled_for))))];
+      // Without the check-ins this page would say there are none yet.
+      if (entriesRes.error) throw entriesRes.error;
       const all = (entriesRes.data ?? []) as any[];
       const current = all.filter((row) => row.created_at >= start.toISOString());
       const previous = all.filter((row) => row.created_at < start.toISOString());

@@ -15,6 +15,7 @@ import { TherapistSessionCard } from './TherapistSessionCard';
 import type { VideoSession } from '@/hooks/useVideoSessions';
 import type { Client } from './types';
 import type { TherapistView } from './TherapistSidebar';
+import { LoadFailed } from '@/components/common/LoadFailed';
 
 interface TherapistSessionsViewProps {
   activeClients: Client[];
@@ -42,6 +43,7 @@ export function TherapistSessionsView({ activeClients, onNavigate, onManageAvail
   const [sessions, setSessions] = useState<VideoSession[]>([]);
   const [names, setNames] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [tab, setTab] = useState<Bucket>('today');
   const [touched, setTouched] = useState(false);
 
@@ -49,10 +51,12 @@ export function TherapistSessionsView({ activeClients, onNavigate, onManageAvail
 
   const load = async () => {
     if (!user) return;
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('therapist_client_video_sessions')
       .select('*')
       .order('scheduled_for', { ascending: true });
+    setLoadFailed(!!error);
+    if (error) { setLoading(false); return; }
     setSessions((data as VideoSession[]) || []);
 
     // Resolve client names independently of the loaded caseload so a session
@@ -232,6 +236,8 @@ export function TherapistSessionsView({ activeClients, onNavigate, onManageAvail
             <div key={i} className="h-24 rounded-xl bg-muted animate-pulse" />
           ))}
         </div>
+      ) : loadFailed && sessions.length === 0 ? (
+        <LoadFailed onRetry={() => { void load(); }} />
       ) : list.length === 0 ? (
         <p className="text-sm text-muted-foreground py-6 text-center">
           {tab === 'past' ? t('therapistSessionsView.noPastSessions') : t('therapistSessionsView.nothingBooked')}

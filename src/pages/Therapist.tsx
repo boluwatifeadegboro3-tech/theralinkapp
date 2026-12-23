@@ -49,6 +49,7 @@ import { RequiredProfileQuestions } from '@/components/therapist/RequiredProfile
 import { TherapistSavedView } from '@/components/therapist/TherapistSavedView';
 import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
 import { shareWithClients, type ShareWithClientInput } from '@/lib/shareWithClient';
+import { LoadFailed } from '@/components/common/LoadFailed';
 
 const CONSOLE_VIEWS: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'sessions', 'messages', 'workspace', 'saved', 'insights', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
 
@@ -116,6 +117,9 @@ export default function Therapist() {
   const [skills, setSkills] = useState<Skill[]>([]);
   const [loading, setLoading] = useState(true);
   const [hasLoaded, setHasLoaded] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
+  // Clients are listed, but something about them (perhaps a safety flag) is missing.
+  const [detailsMissing, setDetailsMissing] = useState(false);
   const [sessionsThisWeek, setSessionsThisWeek] = useState(0);
   const [noShowRate, setNoShowRate] = useState<number | null>(null);
 
@@ -307,7 +311,7 @@ export default function Therapist() {
     // These five don't depend on each other — run them together instead of
     // one after another (was a strictly sequential waterfall on every load).
     const [
-      { data: clientsData },
+      { data: clientsData, error: clientsError },
       { data: invitesData },
       { data: assignmentsData },
       { data: tracksData },
@@ -352,6 +356,10 @@ export default function Therapist() {
         .eq('status', 'completed')
         .gte('scheduled_for', thirtyDaysAgo.toISOString()),
     ]);
+
+    // A failed read must not tell a therapist with clients to add their first one.
+    if (clientsError) throw clientsError;
+    setLoadFailed(false);
 
     setPendingInvitations(invitesData ?? []);
     setSessionsThisWeek(sessionCount ?? 0);
@@ -435,6 +443,7 @@ export default function Therapist() {
           : Promise.resolve({ data: [] as BatchAssignmentRow[] }),
       ]);
 
+      setDetailsMissing([profilesResult, checkInsResult, flagsResult, assignmentsResult].some((r) => !!(r as { error?: unknown }).error));
       const profileById = new Map<string, BatchProfileRow>((profilesResult.data ?? []).map((p) => [p.id, p]));
       const checkInsByClientId = new Map<string, BatchCheckInRow[]>();
       for (const row of checkInsResult.data ?? []) {
@@ -529,15 +538,18 @@ export default function Therapist() {
 
       setClients(enrichedClients);
     } else {
+      setDetailsMissing(false);
       setClients([]);
     }
     } catch (err) {
       console.error('Therapist dashboard fetchData failed', err);
+      setLoadFailed(true);
       toast({ title: t('console.loadErrorTitle'), description: t('console.loadErrorDesc'), variant: 'destructive' });
+      return;
     } finally {
-      setHasLoaded(true);
       setLoading(false);
     }
+    setHasLoaded(true);
   }, [user, t, toast, hasLoaded]);
 
   useEffect(() => {
@@ -853,6 +865,14 @@ export default function Therapist() {
     );
   }
 
+  if (loadFailed && !hasLoaded) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background p-6">
+        <LoadFailed onRetry={() => { void fetchData(); }} message={t('console.loadErrorTitle')} className="w-full max-w-md" />
+      </div>
+    );
+  }
+
   const timeOfDay = new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening';
   const greeting = profile?.nickname ? `${t(`dashboard.greeting.${timeOfDay}`)}, ${profile.nickname}` : t('console.welcomeBack');
 
@@ -1072,6 +1092,13 @@ export default function Therapist() {
             exit={reduceMotion ? undefined : pageTransition.exit}
             transition={reduceMotion ? { duration: 0 } : pageTransition.transition}
           >
+            {detailsMissing && (
+              <LoadFailed
+                className="m-4 border-destructive/30"
+                onRetry={() => { void fetchData(); }}
+                message={t('console.detailsMissing', 'Some client information could not load, which may include safety flags. Do not read this page as all clear.')}
+              />
+            )}
             {renderView()}
           </motion.div>
         </AnimatePresence>

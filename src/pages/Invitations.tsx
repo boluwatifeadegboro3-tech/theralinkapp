@@ -10,6 +10,7 @@ import { shortTime } from '@/lib/shortTime';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import heroPhoto from '@/assets/therapist-workspace-hero.webp';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { LoadFailed } from '@/components/common/LoadFailed';
 
 interface Row {
   id: string;
@@ -40,15 +41,18 @@ export default function Invitations() {
   const navigate = useNavigate();
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [now] = useState(() => Date.now());
 
   const load = useCallback(async () => {
     if (!user) return;
     setLoading(true);
-    const { data: invites } = await supabase
+    const { data: invites, error } = await supabase
       .from('client_invitations')
       .select('id, token, therapist_user_id, message, status, expires_at, created_at, responded_at')
       .order('created_at', { ascending: false });
+    setLoadFailed(!!error);
+    if (error) { setLoading(false); return; }
     const list = (invites ?? []) as Row[];
     if (list.length > 0) {
       const ids = Array.from(new Set(list.map((r) => r.therapist_user_id)));
@@ -91,7 +95,9 @@ export default function Invitations() {
           </div>
         )}
 
-        {!loading && rows.length === 0 && (
+        {!loading && loadFailed && <LoadFailed onRetry={() => { void load(); }} className="mb-6" />}
+
+        {!loading && !loadFailed && rows.length === 0 && (
           <div className="rounded-3xl border border-border bg-card px-6 py-10 text-center">
             <Inbox className="mx-auto h-9 w-9 text-muted-foreground" aria-hidden="true" />
             <p className="mt-3 text-muted-foreground">{t('invitationsPage.empty')}</p>

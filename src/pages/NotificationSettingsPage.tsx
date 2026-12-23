@@ -11,6 +11,8 @@ import { NotificationSettings } from '@/components/settings/NotificationSettings
 import { NudgeTimeCard } from '@/components/settings/NudgeTimeCard';
 import { PushNotificationCard } from '@/components/settings/PushNotificationCard';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 
 interface Preferences {
   email_circle_reminders: boolean;
@@ -42,16 +44,18 @@ export default function NotificationSettingsPage() {
   const { toast } = useToast();
   const [prefs, setPrefs] = useState<Preferences>(defaults);
   const [loading, setLoading] = useState(true);
+  const { failed: loadFailed, setFailed: setLoadFailed, attempt, retry } = useLoadAttempt();
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (!user) return;
     (async () => {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('user_preferences')
         .select('*')
         .eq('user_id', user.id)
         .maybeSingle();
+      setLoadFailed(!!error);
       if (data) {
         setPrefs({
           email_circle_reminders: data.email_circle_reminders ?? true,
@@ -66,7 +70,7 @@ export default function NotificationSettingsPage() {
       }
       setLoading(false);
     })();
-  }, [user]);
+  }, [user, attempt, setLoadFailed]);
 
   const handleChange = async (key: keyof Preferences, value: boolean) => {
     if (!user) return;
@@ -78,6 +82,7 @@ export default function NotificationSettingsPage() {
       .upsert({ user_id: user.id, ...next }, { onConflict: 'user_id' });
     setSaving(false);
     if (error) {
+      setPrefs((current) => ({ ...current, [key]: !value }));
       toast({ title: t('notificationSettingsPage.couldNotSave'), description: error.message, variant: 'destructive' });
     }
   };
@@ -102,6 +107,8 @@ export default function NotificationSettingsPage() {
         <div className="flex items-center justify-center py-16">
           <BrandLoader className="h-6 w-6 animate-spin text-muted-foreground" />
         </div>
+      ) : loadFailed ? (
+        <LoadFailed onRetry={() => { setLoading(true); retry(); }} />
       ) : (
         <div className="space-y-4">
           <PushNotificationCard />

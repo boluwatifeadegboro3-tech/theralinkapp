@@ -9,6 +9,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { COPING_PLAN_FIELDS, emptyCopingPlan, hasAnyCopingContent, type CopingPlanValues } from './copingPlanFields';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 
 /** Therapist-side editor for one client's personal coping plan. */
 export function CopingPlanEditor({ clientUserId }: { clientUserId: string }) {
@@ -21,17 +23,21 @@ export function CopingPlanEditor({ clientUserId }: { clientUserId: string }) {
   const [saving, setSaving] = useState(false);
   const [open, setOpen] = useState(false);
 
+  const { failed: loadFailed, setFailed: setLoadFailed, attempt, retry } = useLoadAttempt();
+
   useEffect(() => {
     if (!user) return;
     let cancelled = false;
     (async () => {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('therapist_coping_plans')
         .select('*')
         .eq('therapist_user_id', user.id)
         .eq('client_user_id', clientUserId)
         .maybeSingle();
       if (cancelled) return;
+      setLoadFailed(!!error);
+      if (error) return;
       const next = emptyCopingPlan();
       if (data) {
         for (const f of COPING_PLAN_FIELDS) next[f.key] = (data as Record<string, string | null>)[f.key] ?? '';
@@ -41,7 +47,7 @@ export function CopingPlanEditor({ clientUserId }: { clientUserId: string }) {
       setBaseline(JSON.stringify(next));
     })();
     return () => { cancelled = true; };
-  }, [user, clientUserId]);
+  }, [user, clientUserId, attempt, setLoadFailed]);
 
   const dirty = JSON.stringify(values) !== baseline;
 
@@ -76,7 +82,7 @@ export function CopingPlanEditor({ clientUserId }: { clientUserId: string }) {
         </p>
       </CardHeader>
       <CardContent className="px-4 pb-4 space-y-4">
-        {!open ? (
+        {loadFailed ? <LoadFailed onRetry={retry} /> : !open ? (
           <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
             {exists ? t('copingPlan.edit', 'View or edit plan') : t('copingPlan.create', 'Create coping plan')}
           </Button>

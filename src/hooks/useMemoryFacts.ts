@@ -28,6 +28,7 @@ export function useMemoryFacts(opts: { includeForgotten?: boolean } = {}) {
   const { user } = useAuth();
   const [facts, setFacts] = useState<MemoryFact[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   const load = useCallback(async () => {
     if (!user) { setFacts([]); setLoading(false); return; }
@@ -38,13 +39,16 @@ export function useMemoryFacts(opts: { includeForgotten?: boolean } = {}) {
         .select('*')
         .eq('user_id', user.id);
       if (!opts.includeForgotten) q = q.eq('user_forgotten', false);
-      const { data } = await q
+      const { data, error } = await q
         .order('importance', { ascending: false })
         .order('last_seen_at', { ascending: false })
         .limit(200);
+      if (error) throw error;
       setFacts((data as any) ?? []);
+      setLoadFailed(false);
     } catch (e) {
       console.error('Failed to load memory facts:', e);
+      setLoadFailed(true);
     } finally {
       setLoading(false);
     }
@@ -82,5 +86,5 @@ export function useMemoryFacts(opts: { includeForgotten?: boolean } = {}) {
     await supabase.from('user_memory_facts' as any).update({ related_fact_id: null, situation_id: null }).eq('id', id);
   }, []);
 
-  return { facts, loading, refresh: load, forget, pin, unlink, updateDetail };
+  return { facts, loading, loadFailed, refresh: load, forget, pin, unlink, updateDetail };
 }

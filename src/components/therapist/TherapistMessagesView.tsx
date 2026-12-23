@@ -13,6 +13,7 @@ import { ReplyDraftCard } from './ReplyDraftCard';
 import { EmptyState } from '@/components/common/EmptyState';
 import type { Client } from './types';
 import { waitedFor, waitingByConversation, type InboxRow, type Waiting } from '@/lib/inboxOrder';
+import { LoadFailed } from '@/components/common/LoadFailed';
 
 interface TherapistMessagesViewProps {
   activeClients: Client[];
@@ -46,6 +47,7 @@ export function TherapistMessagesView({ activeClients, onOpenWorkspace }: Therap
   const { user } = useAuth();
   const [meta, setMeta] = useState<Record<string, ConversationMeta>>({});
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [selectedTcId, setSelectedTcId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [unreadOnly, setUnreadOnly] = useState(false);
@@ -60,12 +62,15 @@ export function TherapistMessagesView({ activeClients, onOpenWorkspace }: Therap
       setLoading(false);
       return;
     }
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('therapist_client_messages')
       .select('therapist_client_id, content, created_at, sender_id, read_at')
       .in('therapist_client_id', tcIds)
       .order('created_at', { ascending: false })
       .limit(500);
+
+    setLoadFailed(!!error);
+    if (error) { setLoading(false); return; }
 
     const next: Record<string, ConversationMeta> = {};
     for (const row of (data ?? []) as { therapist_client_id: string; content: string; created_at: string; sender_id: string; read_at: string | null }[]) {
@@ -248,6 +253,7 @@ export function TherapistMessagesView({ activeClients, onOpenWorkspace }: Therap
             </button>
           </div>
 
+          {loadFailed && <LoadFailed onRetry={() => { void load(); }} className="mt-3" message={t('therapistMessagesView.loadFailed', 'New messages could not load. Someone may be waiting for a reply.')} />}
           <div className="mt-3 rounded-3xl border border-card-border bg-card px-4">
           {loading ? (
             <div className="py-4 space-y-3">

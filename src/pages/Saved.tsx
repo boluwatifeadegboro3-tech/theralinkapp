@@ -11,6 +11,7 @@ import { savedWorkImage } from '@/lib/savedWorkImage';
 import HERO from '@/assets/moments/starting-again.webp';
 import EMPTY from '@/assets/moments/rest-guilt.webp';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { LoadFailed } from '@/components/common/LoadFailed';
 
 type GroupKey = 'all' | 'writing' | 'exercises' | 'guidedTracks';
 
@@ -34,7 +35,7 @@ const WHEN_LABEL: Record<When, string> = { today: 'Today', week: 'Earlier this w
 /** Unfinished work, newest first: the most recent item leads, the rest sit in a calm dated list. */
 export default function Saved() {
   const { t } = useTranslation('dashboard');
-  const { items, loading, markDone, remove } = useSavedWork(100);
+  const { items, loading, loadFailed, refresh, markDone, remove } = useSavedWork(100);
   const navigate = useNavigate();
   const [tab, setTab] = useState<GroupKey>('all');
 
@@ -127,7 +128,9 @@ export default function Saved() {
         <div className="mt-6">
           {loading && <div className="space-y-3">{[0, 1, 2].map((i) => <div key={i} className="h-32 animate-pulse rounded-3xl bg-muted/50" />)}</div>}
 
-          {!loading && items.length === 0 && (
+          {!loading && loadFailed && items.length === 0 && <LoadFailed onRetry={() => { void refresh(); }} />}
+
+          {!loading && !loadFailed && items.length === 0 && (
             <div className="overflow-hidden rounded-3xl border border-card-border bg-card text-center">
               <img src={EMPTY} alt="" width={800} height={400} className="h-36 w-full object-cover" />
               <div className="p-6">

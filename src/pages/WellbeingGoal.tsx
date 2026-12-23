@@ -24,6 +24,7 @@ import {
 } from '@/hooks/useWellbeingGoal';
 import { dailySteps, milestones } from '@/lib/focusGoalPlan';
 import { format } from '@/lib/dateFormat';
+import { LoadFailed } from '@/components/common/LoadFailed';
 
 const SLOT_LABEL_KEY: Partial<Record<FocusSlot, string>> = {
   right_now: 'focusGoal.active.slots.rightNow',
@@ -57,7 +58,7 @@ export default function WellbeingGoal() {
   });
 
   const navigate = useNavigate();
-  const { data: goal, isLoading } = useActiveGoal();
+  const { data: goal, isLoading, isError, refetch } = useActiveGoal();
   const { data: past } = usePastGoals();
   const { data: progressSince } = useGoalProgressSince(goal);
   const { data: insights } = usePersonalInsights();
@@ -175,6 +176,8 @@ export default function WellbeingGoal() {
         <div className="w-full max-w-2xl mx-auto lg:mx-0 space-y-5">
           {isLoading ? (
             <div className="h-40 rounded-2xl animate-pulse" style={{ background: 'var(--neutral-skeleton)' }} />
+          ) : isError && goal === undefined ? (
+            <LoadFailed onRetry={() => { void refetch(); }} />
           ) : !goal ? (
             <div className="rounded-2xl p-6 text-center" style={CARD}>
               <p className="text-[16px] font-semibold" style={{ color: INK }}>

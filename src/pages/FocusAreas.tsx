@@ -26,6 +26,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import { markFocusPlanDirty, clearFocusPlanDirty, setFocusRegenInFlight } from '@/lib/focusPlanDirty';
 import { invokeFn } from '@/lib/invokeFn';
 import { MOMENT_IMAGES } from '@/lib/momentImages';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 
 const GROUP_IMAGE: Partial<Record<LifeExperienceGroup, string>> = {
   daily_life_and_self: MOMENT_IMAGES['overthinking-exhaustion'],
@@ -85,6 +87,7 @@ export default function FocusAreas() {
   const [customDraft, setCustomDraft] = useState('');
   const [areaContext, setAreaContext] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
+  const { failed: loadFailed, setFailed: setLoadFailed, attempt, retry } = useLoadAttempt();
   const [saving, setSaving] = useState(false);
   const [saveVisible, setSaveVisible] = useState(false);
   useEffect(() => {
@@ -103,12 +106,14 @@ export default function FocusAreas() {
     let cancelled = false;
     (async () => {
       if (!user?.id) { setLoading(false); return; }
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('profiles')
         .select('life_experiences, custom_focus_areas, focus_area_context')
         .eq('id', user.id)
         .maybeSingle();
       if (cancelled) return;
+      // Choosing again from an empty list would replace what was saved.
+      if (error) { setLoadFailed(true); setLoading(false); return; }
       setSelected(new Set(flattenItemIds(data?.life_experiences)));
       setCustomEntries(((data?.custom_focus_areas as string[] | null) ?? []).filter(Boolean));
       const storedContext = data?.focus_area_context;
@@ -120,7 +125,7 @@ export default function FocusAreas() {
       setLoading(false);
     })();
     return () => { cancelled = true; };
-  }, [user?.id]);
+  }, [user?.id, attempt, setLoadFailed]);
 
   const saveQueue = useRef<Promise<void>>(Promise.resolve());
   // eslint-disable-next-line react-hooks/preserve-manual-memoization -- deliberately depends on user?.id, not the whole user object, to avoid recreating persist when the user reference churns without id changing; the body only ever reads user.id
@@ -301,7 +306,9 @@ export default function FocusAreas() {
             : t('focusAreasPage.subtitlePlain', 'Pick as many as fit. You can change this anytime.')}
         </p>
 
-        {loading ? (
+        {loadFailed ? (
+          <LoadFailed onRetry={() => { setLoading(true); retry(); }} />
+        ) : loading ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground py-12">
             <BrandLoader className="h-4 w-4 animate-spin" /> {t('focusAreasPage.loading')}
           </div>

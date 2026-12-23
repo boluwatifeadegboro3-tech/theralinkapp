@@ -8,6 +8,8 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { EmailAllNotificationsSwitch } from '@/components/settings/EmailAllNotificationsSwitch';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 
 type Prefs = {
   push_session_request: boolean;
@@ -46,6 +48,8 @@ export function TherapistNotificationPreferencesCard() {
   const [prefs, setPrefs] = useState<Prefs>(DEFAULTS);
   const [loaded, setLoaded] = useState(false);
 
+  const { failed: loadFailed, setFailed: setLoadFailed, attempt, retry } = useLoadAttempt();
+
   useEffect(() => {
     if (!user) return;
     supabase
@@ -53,11 +57,13 @@ export function TherapistNotificationPreferencesCard() {
       .select('push_session_request, push_new_connection, push_messages, push_system_updates, email_client_requests, email_client_messages')
       .eq('user_id', user.id)
       .maybeSingle()
-      .then(({ data }) => {
+      .then(({ data, error }) => {
+        setLoadFailed(!!error);
+        if (error) return;
         if (data) setPrefs({ ...DEFAULTS, ...(data as Prefs) });
         setLoaded(true);
       });
-  }, [user]);
+  }, [user, attempt, setLoadFailed]);
 
   const update = async (key: keyof Prefs, value: boolean) => {
     if (!user) return;
@@ -81,7 +87,8 @@ export function TherapistNotificationPreferencesCard() {
       <p className="text-xs text-muted-foreground -mt-2">
         {t('therapistNotificationPreferencesCard.subtitle')}
       </p>
-      <div className="space-y-4">
+      {loadFailed && <LoadFailed onRetry={retry} />}
+      <div className={loadFailed ? 'hidden' : 'space-y-4'}>
         {ROWS.map((row) => (
           <div key={row.key} className="flex items-start justify-between gap-4">
             <div className="space-y-0.5">

@@ -6,6 +6,8 @@ import { Label } from '@/components/ui/label';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { BillingProfile, EMPTY_BILLING_PROFILE, isValidNpi } from '@/lib/billingProfile';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 
 const FIELDS: Array<{ key: keyof BillingProfile; label: string; hint?: string }> = [
   { key: 'practice_name', label: 'Practice or legal name' },
@@ -24,16 +26,19 @@ export function BillingDetailsCard({ therapistId, onSaved }: { therapistId: stri
   const [form, setForm] = useState<BillingProfile>(EMPTY_BILLING_PROFILE);
   const [saving, setSaving] = useState(false);
 
+  const { failed: loadFailed, setFailed: setLoadFailed, attempt, retry } = useLoadAttempt();
+
   useEffect(() => {
     (async () => {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('therapist_billing_profiles' as any)
         .select('practice_name, npi, license_number, license_state, taxonomy_code, practice_address, practice_phone')
         .eq('therapist_id', therapistId)
         .maybeSingle();
+      setLoadFailed(!!error);
       if (data) setForm(data as unknown as BillingProfile);
     })();
-  }, [therapistId]);
+  }, [therapistId, attempt, setLoadFailed]);
 
   const npiOk = isValidNpi(form.npi ?? '');
 
@@ -67,6 +72,7 @@ export function BillingDetailsCard({ therapistId, onSaved }: { therapistId: stri
         <p className="text-xs text-muted-foreground">
           Insurers usually need these on a receipt before they repay your client. Shared only with clients you have logged a charge for.
         </p>
+        {loadFailed ? <LoadFailed onRetry={retry} className="mt-3" /> : <>
         <dl className="mt-3 space-y-2 text-sm">
           {FIELDS.map(field => <div key={field.key} className="grid gap-1 sm:grid-cols-2"><dt className="text-muted-foreground">{field.label}</dt><dd className="whitespace-pre-wrap break-words">{form[field.key] || 'Not provided'}</dd></div>)}
         </dl>
@@ -92,6 +98,7 @@ export function BillingDetailsCard({ therapistId, onSaved }: { therapistId: stri
             <Button size="sm" onClick={save} disabled={saving || !npiOk}>{saving ? 'Saving…' : 'Save details'}</Button>
           </div>
         )}
+        </>}
       </div>
     </section>
   );
