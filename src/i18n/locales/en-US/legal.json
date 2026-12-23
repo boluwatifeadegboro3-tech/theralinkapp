@@ -75,7 +75,6 @@
     "section8Intro": "We may share data only with:",
     "section8Hosting": "Infrastructure hosting providers",
     "section8Analytics": "Analytics providers (if applicable)",
-    "section8Ai": "An AI processing provider (currently the Lovable AI Gateway), used to generate check-in questions, reflections, and Thera's chat replies - your check-in and chat content is sent to this provider to produce those responses, under a data processing agreement, and is not used to train its models",
     "section8Legal": "Legal authorities if required by law",
     "section8ThirdParties": "All third parties are required to maintain data security standards.",
     "section9Title": "9. International Transfers",
@@ -258,8 +257,7 @@
         "likelihood": "Medium",
         "impact": "Medium",
         "mitigation1": "No training on user data",
-        "mitigation2": "Requests routed via Lovable AI Gateway under SCCs",
-        "mitigation3": "AI features are opt-in and described in plain language"
+        "mitigation2": "Requests routed via Lovable AI Gateway under SCCs"
       },
       "risk5": {
         "risk": "Misuse of platform for crisis support",
@@ -668,7 +666,6 @@
       "intro": "Theralink uses the following categories of sub-processors:",
       "bullet1": "Cloud hosting infrastructure (data storage and compute)",
       "bullet2": "Authentication services (identity verification)",
-      "bullet3": "AI model providers (session preparation. No data retained by provider)",
       "notice": "The Controller will be notified of any changes to sub-processors with <1>30 days' notice</1>."
     },
     "section6": {
@@ -726,7 +723,6 @@
       "section5Intro": "Theralink uses the following categories of sub-processors:",
       "section5Bullet1": "• Cloud hosting infrastructure (data storage and compute)",
       "section5Bullet2": "• Authentication services (identity verification)",
-      "section5Bullet3": "• AI model providers (session preparation. no data retained by provider)",
       "section5Notice": "The Controller will be notified of any changes to sub-processors with 30 days' notice.",
       "section6Title": "6. Data Breach Notification",
       "section6Intro": "Theralink shall notify the Controller without undue delay (and in any event within 72 hours) after becoming aware of a personal data breach, providing:",
@@ -921,8 +917,7 @@
       "a": "No. We never sell or rent personal information, and we do not share data with advertisers or profiling vendors."
     },
     "faq5": {
-      "q": "Can AI read my information?",
-      "a": "AI features process only the content needed to generate what you asked for, such as a reflection or a summary. Your mental health content is never used to train AI models, and model providers do not retain it for training."
+      "q": "Can AI read my information?"
     },
     "faq6": {
       "q": "How is my account protected?",
@@ -947,9 +942,7 @@
     "headerTitle": "How Theralink uses AI",
     "introBanner": "Plain-English summary of where AI sits in Theralink, what it does, what it doesn't do, and where client text actually goes.",
     "section1": {
-      "title": "What the AI does",
-      "item1": "<1>Before your session digest for therapists.</1> Only if you leave therapist AI summaries switched on in Settings. About 24 hours before each scheduled session, an automated job synthesises the client's last 14 days of check ins (mood, stress, sleep, energy, feeling tags, free-text reflections), recurring themes, life-experience tags, and any safeguarding flags into a 4–7 sentence narrative for the therapist.",
-      "item2": "<1>Optional in-app helpers.</1> Post-check in reflections, regulation suggestions, focus insights, the \"Thera\" companion chat, and a draft session-note helper for therapists. Each only runs when the user explicitly triggers it."
+      "title": "What the AI does"
     },
     "section2": {
       "title": "Risk screening is not done by AI",
@@ -959,11 +952,7 @@
     },
     "section3": {
       "title": "Where client text goes",
-      "item1": "AI requests are routed through the <1>Lovable AI Gateway</1>, a server-side proxy. From there, requests are sent to <3>Google Gemini</3> (Gemini models). Content is not sent to any other AI provider.",
-      "item2": "We do not use your content to train any model, and we do not permit our AI provider to do so under the enterprise API terms we rely on. We publish the current provider terms on request.",
-      "item3": "The original check in, journal, and reflection content is stored in Theralink's database, encrypted at rest, with row-level security so only the user (and their therapist where explicitly connected) can read it.",
-      "item4": "<1>Direct messages</1> between client and therapist are <3>not sent to the AI</3>. They are stored, scanned locally for crisis keywords, and shown to the therapist.",
-      "item5": "<1>Journal entries and private reflections</1> are only sent to the AI when the user actively triggers an AI feature on them. They are never silently sent for analysis."
+      "item3": "The original check in, journal, and reflection content is stored in Theralink's database, encrypted at rest, with row-level security so only the user (and their therapist where explicitly connected) can read it."
     },
     "section4": {
       "title": "What AI doesn't do"
@@ -976,8 +965,7 @@
       "item5": "Replace emergency services",
       "item6": "Share private information with other users",
       "item7": "Assess or rate suicide or self-harm risk",
-      "item8": "Message clients on a therapist’s behalf",
-      "item9": "Learn from your data over time. Each request is stateless"
+      "item8": "Message clients on a therapist’s behalf"
     },
     "section5": {
       "title": "Human oversight",
@@ -1055,7 +1043,6 @@
     "section8": {
       "title": "What we never do",
       "bullet1": "We do not sell or rent any personal data.",
-      "bullet2": "We do not use mental-health content (reflections, journals, chat) to train AI models. Conversations sent to the AI companion are not retained by the model provider for training.",
       "bullet3": "We do not share data with advertisers or analytics vendors that build user profiles."
     },
     "section9": {
@@ -1083,11 +1070,7 @@
       "row2Purpose": "Transactional and authentication email delivery",
       "row2Region": "EU / US (SCCs in place)",
       "row3Name": "Stripe",
-      "row3Purpose": "Therapist subscription billing (no client data)",
-      "row3Region": "EU / US (SCCs in place)",
-      "row4Name": "Lovable AI Gateway (Google Gemini)",
-      "row4Purpose": "AI companion responses. No training on user data.",
-      "row4Region": "EU / US (SCCs in place)"
+      "row3Region": "EU / US (SCCs in place)"
     },
     "section11": {
       "title": "If something goes wrong",

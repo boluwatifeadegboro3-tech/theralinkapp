@@ -75,7 +75,6 @@
     "section8Intro": "Kami mungkin berkongsi data hanya dengan:",
     "section8Hosting": "Penyedia pengehosan infrastruktur",
     "section8Analytics": "Penyedia analitik (jika berkenaan)",
-    "section8Ai": "Penyedia pemprosesan AI (kini Lovable AI Gateway), digunakan untuk menjana soalan semakan, renungan dan balasan sembang Thera - kandungan semakan dan sembang anda dihantar kepada penyedia ini untuk menghasilkan respons tersebut, di bawah perjanjian pemprosesan data, dan tidak digunakan untuk melatih model mereka",
     "section8Legal": "Pihak berkuasa undang-undang jika dikehendaki oleh undang-undang",
     "section8ThirdParties": "Semua pihak ketiga dikehendaki mengekalkan piawaian keselamatan data.",
     "section9Title": "9. Pemindahan Antarabangsa",
@@ -258,8 +257,7 @@
         "likelihood": "Sederhana",
         "impact": "Sederhana",
         "mitigation1": "Tiada latihan menggunakan data pengguna",
-        "mitigation2": "Permintaan dihalakan melalui Lovable AI Gateway di bawah SCC",
-        "mitigation3": "Ciri AI adalah secara pilihan masuk dan diterangkan dalam bahasa mudah"
+        "mitigation2": "Permintaan dihalakan melalui Lovable AI Gateway di bawah SCC"
       },
       "risk5": {
         "risk": "Salah guna platform untuk sokongan krisis",
@@ -668,7 +666,6 @@
       "intro": "Theralink menggunakan kategori sub-pemproses berikut:",
       "bullet1": "Infrastruktur pengehosan awan (penyimpanan data dan pengkomputeran)",
       "bullet2": "Perkhidmatan pengesahan (pengesahan identiti)",
-      "bullet3": "Penyedia model AI (persediaan sesi; tiada data disimpan oleh penyedia)",
       "notice": "Pengawal akan dimaklumkan tentang sebarang perubahan kepada sub-pemproses dengan <1>notis 30 hari</1>."
     },
     "section6": {
@@ -726,7 +723,6 @@
       "section5Intro": "Theralink menggunakan kategori sub-pemproses berikut:",
       "section5Bullet1": "• Infrastruktur pengehosan awan (penyimpanan data dan pengkomputeran)",
       "section5Bullet2": "• Perkhidmatan pengesahan (pengesahan identiti)",
-      "section5Bullet3": "• Penyedia model AI (persediaan sesi; tiada data disimpan oleh penyedia)",
       "section5Notice": "Pengawal akan dimaklumkan tentang sebarang perubahan kepada sub-pemproses dengan notis 30 hari.",
       "section6Title": "6. Pemberitahuan Pelanggaran Data",
       "section6Intro": "Theralink hendaklah memaklumkan Pengawal tanpa kelewatan yang tidak wajar (dan dalam apa jua keadaan dalam masa 72 jam) selepas menyedari pelanggaran data peribadi, dengan memberikan:",
@@ -921,8 +917,7 @@
       "a": "Tidak. Kami tidak sekali-kali menjual atau menyewakan maklumat peribadi, dan kami tidak berkongsi data dengan pengiklan atau vendor pemprofilan."
     },
     "faq5": {
-      "q": "Bolehkah AI membaca maklumat saya?",
-      "a": "Ciri AI hanya memproses kandungan yang diperlukan untuk menjana apa yang anda minta, seperti renungan atau ringkasan. Kandungan kesihatan mental anda tidak sekali-kali digunakan untuk melatih model AI, dan penyedia model tidak menyimpannya untuk latihan."
+      "q": "Bolehkah AI membaca maklumat saya?"
     },
     "faq6": {
       "q": "Bagaimanakah akaun saya dilindungi?",
@@ -947,9 +942,7 @@
     "headerTitle": "Cara Theralink menggunakan AI",
     "introBanner": "Ringkasan dalam bahasa mudah tentang di mana AI berada dalam Theralink, apa yang dilakukannya, apa yang tidak dilakukannya, dan ke mana teks klien sebenarnya pergi.",
     "section1": {
-      "title": "Apa yang dilakukan oleh AI",
-      "item1": "<1>Intisari sebelum sesi untuk ahli terapi.</1> Hanya jika anda membiarkan ringkasan AI ahli terapi dihidupkan dalam Tetapan. Kira-kira 24 jam sebelum setiap sesi yang dijadualkan, tugas automatik mensintesis semakan klien selama 14 hari yang lalu (mood, tekanan, tidur, tenaga, tag perasaan, renungan teks bebas), tema berulang, tag pengalaman hidup dan sebarang bendera perlindungan kepada naratif 4–7 ayat untuk ahli terapi.",
-      "item2": "<1>Pembantu dalam aplikasi secara pilihan.</1> Renungan selepas semakan, cadangan pengawalan, cerapan fokus, sembang teman \"Thera\", dan pembantu draf nota sesi untuk ahli terapi. Setiap satu hanya berjalan apabila pengguna mencetuskannya secara eksplisit."
+      "title": "Apa yang dilakukan oleh AI"
     },
     "section2": {
       "title": "Saringan risiko tidak dilakukan oleh AI",
@@ -959,11 +952,7 @@
     },
     "section3": {
       "title": "Ke mana teks klien pergi",
-      "item1": "Permintaan AI dihalakan melalui <1>Lovable AI Gateway</1>, proksi di sisi pelayan. Dari situ, permintaan dihantar ke <3>Google Gemini</3> (model Gemini). Kandungan tidak dihantar kepada mana-mana penyedia AI lain.",
-      "item2": "Kami tidak menggunakan kandungan anda untuk melatih mana-mana model, dan kami tidak membenarkan penyedia AI kami berbuat demikian di bawah terma API perusahaan yang kami gunakan. Kami menerbitkan terma penyedia semasa atas permintaan.",
-      "item3": "Kandungan asal semakan, jurnal dan renungan disimpan dalam pangkalan data Theralink, disulitkan semasa disimpan, dengan keselamatan peringkat baris supaya hanya pengguna (dan ahli terapi mereka jika dihubungkan secara eksplisit) boleh membacanya.",
-      "item4": "<1>Mesej terus</1> antara klien dan ahli terapi <3>tidak dihantar kepada AI</3>. Ia disimpan, diimbas secara setempat untuk kata kunci krisis, dan ditunjukkan kepada ahli terapi.",
-      "item5": "<1>Catatan jurnal dan renungan peribadi</1> hanya dihantar kepada AI apabila pengguna secara aktif mencetuskan ciri AI padanya. Ia tidak sekali-kali dihantar secara senyap untuk dianalisis."
+      "item3": "Kandungan asal semakan, jurnal dan renungan disimpan dalam pangkalan data Theralink, disulitkan semasa disimpan, dengan keselamatan peringkat baris supaya hanya pengguna (dan ahli terapi mereka jika dihubungkan secara eksplisit) boleh membacanya."
     },
     "section4": {
       "title": "Apa yang tidak dilakukan oleh AI"
@@ -976,8 +965,7 @@
       "item5": "Menggantikan perkhidmatan kecemasan",
       "item6": "Berkongsi maklumat peribadi dengan pengguna lain",
       "item7": "Menilai atau mengukur risiko membunuh diri atau mencederakan diri",
-      "item8": "Menghantar mesej kepada klien bagi pihak ahli terapi",
-      "item9": "Belajar daripada data anda dari semasa ke semasa. Setiap permintaan adalah tanpa keadaan"
+      "item8": "Menghantar mesej kepada klien bagi pihak ahli terapi"
     },
     "section5": {
       "title": "Pengawasan manusia",
@@ -1055,7 +1043,6 @@
     "section8": {
       "title": "Apa yang kami tidak sekali-kali lakukan",
       "bullet1": "Kami tidak menjual atau menyewakan sebarang data peribadi.",
-      "bullet2": "Kami tidak menggunakan kandungan kesihatan mental (renungan, jurnal, sembang) untuk melatih model AI. Perbualan yang dihantar kepada teman AI tidak disimpan oleh penyedia model untuk latihan.",
       "bullet3": "Kami tidak berkongsi data dengan pengiklan atau vendor analitik yang membina profil pengguna."
     },
     "section9": {
@@ -1083,11 +1070,7 @@
       "row2Purpose": "Penghantaran e-mel transaksi dan pengesahan",
       "row2Region": "EU / AS (SCC disediakan)",
       "row3Name": "Stripe",
-      "row3Purpose": "Pengebilan langganan ahli terapi (tiada data klien)",
-      "row3Region": "EU / AS (SCC disediakan)",
-      "row4Name": "Lovable AI Gateway (Google Gemini)",
-      "row4Purpose": "Respons teman AI. Tiada latihan menggunakan data pengguna.",
-      "row4Region": "EU / AS (SCC disediakan)"
+      "row3Region": "EU / AS (SCC disediakan)"
     },
     "section11": {
       "title": "Jika berlaku masalah",

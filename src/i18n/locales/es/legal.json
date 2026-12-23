@@ -89,8 +89,7 @@
     "section13Title": "13. Contacto",
     "section13Intro": "Si tiene preguntas sobre esta política o sobre sus datos:",
     "section13Email": "Correo electrónico: <1>info@theralinkapp.me</1>",
-    "section13Location": "Ubicación: Reino Unido",
-    "section8Ai": "Un proveedor de procesamiento de IA (actualmente Lovable AI Gateway), utilizado para generar preguntas de check-in, reflexiones y las respuestas de chat de Thera - el contenido de tus check-ins y chats se envía a este proveedor para generar esas respuestas, bajo un acuerdo de procesamiento de datos, y no se utiliza para entrenar sus modelos"
+    "section13Location": "Ubicación: Reino Unido"
   },
   "terms": {
     "brandName": "Theralink",
@@ -258,8 +257,7 @@
         "likelihood": "Media",
         "impact": "Media",
         "mitigation1": "Sin entrenamiento con datos de usuarios",
-        "mitigation2": "Las solicitudes se enrutan a través de Lovable AI Gateway bajo CCT",
-        "mitigation3": "Las funciones de IA son opcionales y se describen en lenguaje sencillo"
+        "mitigation2": "Las solicitudes se enrutan a través de Lovable AI Gateway bajo CCT"
       },
       "risk5": {
         "risk": "Uso indebido de la plataforma para apoyo en crisis",
@@ -668,7 +666,6 @@
       "intro": "Theralink utiliza las siguientes categorías de subencargados:",
       "bullet1": "Infraestructura de alojamiento en la nube (almacenamiento de datos y computación)",
       "bullet2": "Servicios de autenticación (verificación de identidad)",
-      "bullet3": "Proveedores de modelos de IA (preparación de sesiones; el proveedor no conserva ningún dato)",
       "notice": "El Responsable será notificado de cualquier cambio en los subencargados con <1>30 días de antelación</1>."
     },
     "section6": {
@@ -726,7 +723,6 @@
       "section5Intro": "Theralink utiliza las siguientes categorías de subencargados:",
       "section5Bullet1": "• Infraestructura de alojamiento en la nube (almacenamiento de datos y computación)",
       "section5Bullet2": "• Servicios de autenticación (verificación de identidad)",
-      "section5Bullet3": "• Proveedores de modelos de IA (preparación de sesiones; el proveedor no conserva ningún dato)",
       "section5Notice": "El Responsable será notificado de cualquier cambio en los subencargados con 30 días de antelación.",
       "section6Title": "6. Notificación de Brechas de Datos",
       "section6Intro": "Theralink notificará al Responsable sin demora indebida (y en cualquier caso en un plazo de 72 horas) tras tener conocimiento de una brecha de datos personales, proporcionando:",
@@ -921,8 +917,7 @@
       "a": "No. Nunca vendemos ni alquilamos información personal, y no compartimos datos con anunciantes ni con proveedores de perfilado."
     },
     "faq5": {
-      "q": "¿Puede la IA leer mi información?",
-      "a": "Las funciones de IA procesan únicamente el contenido necesario para generar lo que usted solicitó, como una reflexión o un resumen. Su contenido de salud mental nunca se utiliza para entrenar modelos de IA, y los proveedores de los modelos no lo conservan con fines de entrenamiento."
+      "q": "¿Puede la IA leer mi información?"
     },
     "faq6": {
       "q": "¿Cómo está protegida mi cuenta?",
@@ -947,9 +942,7 @@
     "headerTitle": "Cómo utiliza Theralink la IA",
     "introBanner": "Resumen en lenguaje sencillo de dónde interviene la IA en Theralink, qué hace, qué no hace y a dónde va realmente el texto del cliente.",
     "section1": {
-      "title": "Qué hace la IA",
-      "item1": "<1>Resumen previo a la sesión para terapeutas.</1> Solo si mantiene activados los resúmenes de IA para terapeutas en Configuración. Aproximadamente 24 horas antes de cada sesión programada, un proceso automatizado sintetiza los últimos 14 días de check-ins del cliente (estado de ánimo, estrés, sueño, energía, etiquetas de sentimiento, reflexiones de texto libre), temas recurrentes, etiquetas de experiencias vitales y cualquier aviso de salvaguarda en una narrativa de 4 a 7 frases para el terapeuta.",
-      "item2": "<1>Asistentes opcionales dentro de la aplicación.</1> Reflexiones posteriores al check-in, sugerencias de regulación, información de enfoque, el chat del compañero \"Thera\" y un asistente de redacción de notas de sesión para terapeutas. Cada uno se ejecuta solo cuando el usuario lo activa explícitamente."
+      "title": "Qué hace la IA"
     },
     "section2": {
       "title": "El cribado de riesgo no lo realiza la IA",
@@ -959,11 +952,7 @@
     },
     "section3": {
       "title": "A dónde va el texto del cliente",
-      "item1": "Las solicitudes de IA se enrutan a través del <1>Lovable AI Gateway</1>, un proxy del lado del servidor. Desde allí, las solicitudes se envían a <3>Google Gemini</3> (modelos Gemini). El contenido no se envía a ningún otro proveedor de IA.",
-      "item2": "No utilizamos su contenido para entrenar ningún modelo, y no permitimos que nuestro proveedor de IA lo haga en virtud de los términos empresariales de la API que utilizamos. Publicamos los términos vigentes del proveedor si se solicitan.",
-      "item3": "El contenido original de los check-ins, diarios y reflexiones se almacena en la base de datos de Theralink, cifrado en reposo, con seguridad a nivel de fila, de modo que solo el usuario (y su terapeuta, cuando esté explícitamente conectado) pueden leerlo.",
-      "item4": "Los <1>mensajes directos</1> entre cliente y terapeuta <3>no se envían a la IA</3>. Se almacenan, se analizan localmente en busca de palabras clave de crisis, y se muestran al terapeuta.",
-      "item5": "Las <1>entradas de diario y reflexiones privadas</1> solo se envían a la IA cuando el usuario activa expresamente una función de IA sobre ellas. Nunca se envían de forma silenciosa para su análisis."
+      "item3": "El contenido original de los check-ins, diarios y reflexiones se almacena en la base de datos de Theralink, cifrado en reposo, con seguridad a nivel de fila, de modo que solo el usuario (y su terapeuta, cuando esté explícitamente conectado) pueden leerlo."
     },
     "section4": {
       "title": "Qué no hace la IA"
@@ -976,8 +965,7 @@
       "item5": "Sustituir a los servicios de emergencia",
       "item6": "Compartir información privada con otros usuarios",
       "item7": "Evaluar o puntuar el riesgo de suicidio o autolesión",
-      "item8": "Enviar mensajes a los clientes en nombre de un terapeuta",
-      "item9": "Aprender de sus datos con el tiempo: cada solicitud carece de estado (stateless)"
+      "item8": "Enviar mensajes a los clientes en nombre de un terapeuta"
     },
     "section5": {
       "title": "Supervisión humana",
@@ -1055,7 +1043,6 @@
     "section8": {
       "title": "Lo que nunca hacemos",
       "bullet1": "No vendemos ni alquilamos ningún dato personal.",
-      "bullet2": "No utilizamos contenido de salud mental (reflexiones, diarios, chat) para entrenar modelos de IA. Las conversaciones enviadas al compañero de IA no son conservadas por el proveedor del modelo con fines de entrenamiento.",
       "bullet3": "No compartimos datos con anunciantes ni proveedores de análisis que creen perfiles de usuario."
     },
     "section9": {
@@ -1083,11 +1070,7 @@
       "row2Purpose": "Envío de correos electrónicos transaccionales y de autenticación",
       "row2Region": "UE / EE. UU. (con CCT vigentes)",
       "row3Name": "Stripe",
-      "row3Purpose": "Facturación de suscripciones de terapeutas (sin datos de clientes)",
-      "row3Region": "UE / EE. UU. (con CCT vigentes)",
-      "row4Name": "Lovable AI Gateway (Google Gemini)",
-      "row4Purpose": "Respuestas del compañero de IA. Sin entrenamiento con datos de usuarios.",
-      "row4Region": "UE / EE. UU. (con CCT vigentes)"
+      "row3Region": "UE / EE. UU. (con CCT vigentes)"
     },
     "section11": {
       "title": "Si algo sale mal",

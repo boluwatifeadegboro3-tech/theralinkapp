@@ -75,7 +75,6 @@
     "section8Intro": "Anyị nwere ike ikekọrịta data naanị na:",
     "section8Hosting": "Ndị na-enye akụrụngwa nchekwa",
     "section8Analytics": "Ndị na-enye nyocha (ọ bụrụ na ọ dabara)",
-    "section8Ai": "Onye na-enye nhazi AI (ugbu a Lovable AI Gateway), a na-eji ya mepụta ajụjụ ntinye aka, echiche, na nzaghachi mkparịta ụka Thera - a na-eziga ọdịnaya ntinye aka na mkparịta ụka gị na onye enye a iji mepụta nzaghachi ndị ahụ, n'okpuru nkwekọrịta nhazi data, a naghị ejikwa ya azụ ụzọ AI ya",
     "section8Legal": "Ndị ọchịchị iwu ma ọ bụrụ na iwu chọrọ ya",
     "section8ThirdParties": "A na-achọ ka ndị ọzọ niile debe ụkpụrụ nchekwa data.",
     "section9Title": "9. Mbufe Mba Ụwa",
@@ -258,8 +257,7 @@
         "likelihood": "Etiti",
         "impact": "Etiti",
         "mitigation1": "Enweghị ọzụzụ na data onye ọrụ",
-        "mitigation2": "Arịrịọ gafere Lovable AI Gateway n'okpuru SCC",
-        "mitigation3": "Njirimara AI bụ ọhọrọ ma a na-akọwa ya n'asụsụ dị mfe"
+        "mitigation2": "Arịrịọ gafere Lovable AI Gateway n'okpuru SCC"
       },
       "risk5": {
         "risk": "Ojiji platform ezighị ezi maka nkwado mberede",
@@ -668,7 +666,6 @@
       "intro": "Theralink na-eji ụdị ndị nhazi nta ndị a:",
       "bullet1": "Akụrụngwa nchekwa igwe ojii (ebe echekwara data na njikwa)",
       "bullet2": "Ọrụ nkwenye (nkwenye njirimara)",
-      "bullet3": "Ndị na-enye ụdịdị AI (nkwado nnọkọ. onye na-enye ya anaghị edebe data)",
       "notice": "A ga-ama Onye Nchịkwa mgbanwe ọ bụla na ndị nhazi nta na <1>ọkwa ụbọchị 30</1>."
     },
     "section6": {
@@ -726,7 +723,6 @@
       "section5Intro": "Theralink na-eji ụdị ndị nhazi nta ndị a:",
       "section5Bullet1": "• Akụrụngwa nchekwa igwe ojii (ebe echekwara data na njikwa)",
       "section5Bullet2": "• Ọrụ nkwenye (nkwenye njirimara)",
-      "section5Bullet3": "• Ndị na-enye ụdịdị AI (nkwado nnọkọ. onye na-enye ya anaghị edebe data)",
       "section5Notice": "A ga-ama Onye Nchịkwa mgbanwe ọ bụla na ndị nhazi nta na ọkwa ụbọchị 30.",
       "section6Title": "6. Ọkwa Mmebi Data",
       "section6Intro": "Theralink ga-ama Onye Nchịkwa n'enweghị oge egbu oge (na n'ihe ọ bụla n'ime awa 72) mgbe ọ matara mmebi data onwe onye, na-enye:",
@@ -921,8 +917,7 @@
       "a": "Mba. Anyị anaghị ere ma ọ bụ gbazite ozi onwe onye, anyị anaghịkwa ekekọrịta data na ndị na-eme mgbasa ozi ma ọ bụ ndị na-ewu profaịlụ."
     },
     "faq5": {
-      "q": "AI nwere ike ịgụ ozi m?",
-      "a": "Njirimara AI na-ahazi naanị ọdịnaya achọrọ imepụta ihe ị rịọrọ, dịka echiche ma ọ bụ nchịkọta. A naghị eji ọdịnaya ahụike uche gị azụ ụzọ AI ọ bụla, ndị na-enye ụdịdị AI anaghịkwa edebe ya maka ọzụzụ."
+      "q": "AI nwere ike ịgụ ozi m?"
     },
     "faq6": {
       "q": "Kedu ka a na-echekwa akaụntụ m?",
@@ -947,9 +942,7 @@
     "headerTitle": "Otu Theralink si eji AI",
     "introBanner": "Nchịkọta n'asụsụ dị mfe nke ebe AI nọ na Theralink, ihe ọ na-eme, ihe ọ na-emeghị, na ebe ederede onye ahịa na-aga n'ezie.",
     "section1": {
-      "title": "Ihe AI na-eme",
-      "item1": "<1>Tupu nchịkọta nnọkọ gị maka ndị ọgụgụ isi.</1> Naanị ma ọ bụrụ na ị hapụrụ nchịkọta AI ọgụgụ isi gbanyere na Ntọala. Ihe dị ka awa 24 tupu nnọkọ ahaziri ọ bụla, ọrụ akpaghị aka na-ejikọta ntinye aka ụbọchị 14 gara aga nke onye ahịa (mmụọ, nrụgide, ụra, ike, akara mmetụta, echiche ederede efu), isiokwu na-emegharị, akara ahụmahụ ndụ, na ọkọlọtọ nchekwa ọ bụla n'ime akụkọ ahịrịokwu 4–7 maka ọgụgụ isi.",
-      "item2": "<1>Ndị enyemaka ọhọrọ n'ime ngwa.</1> Echiche mgbe ntinye aka gasịrị, aro nhazi, nghọta ilekwasị anya, mkparịta ụka onye enyi \"Thera\", na onye enyemaka ndetu nnọkọ nkenke maka ndị ọgụgụ isi. Onye ọ bụla na-arụ ọrụ naanị mgbe onye ọrụ kpalitere ya kpọmkwem."
+      "title": "Ihe AI na-eme"
     },
     "section2": {
       "title": "AI anaghị eme nyocha ihe egwu",
@@ -959,11 +952,7 @@
     },
     "section3": {
       "title": "Ebe ederede onye ahịa na-aga",
-      "item1": "A na-eduzi arịrịọ AI gafere <1>Lovable AI Gateway</1>, proxy n'akụkụ sava. Site n'ebe ahụ, a na-ezipu arịrịọ gaa <3>Google Gemini</3> (ụdịdị Gemini). A naghị ezipu ọdịnaya gaa onye enye AI ọzọ ọ bụla.",
-      "item2": "Anyị anaghị eji ọdịnaya gị azụ ụzọ ụdịdị ọ bụla, anyị anaghịkwa ekwe ka onye enye AI anyị na-adabere na ya mee otú ahụ n'okpuru usoro API ụlọ ọrụ anyị na-adabere na ya. Anyị na-ebipụta usoro onye enye ugbu a mgbe a rịọrọ ya.",
-      "item3": "A na-echekwa ọdịnaya ntinye aka mbụ, akwụkwọ ndekọ, na echiche n'ime database Theralink, enkrypt n'oge echekwara ya, nwere nchekwa ahịrị ka naanị onye ọrụ (na ọgụgụ isi ha ejikọrọ kpọmkwem) nwee ike ịgụ ya.",
-      "item4": "<1>Ozi kpọmkwem</1> n'etiti onye ahịa na ọgụgụ isi <3>a naghị ezipu ha na AI</3>. A na-echekwa ha, nyochaa ha n'ime njem ịntanetị maka okwu mberede, ma gosi ọgụgụ isi ha.",
-      "item5": "<1>Ihe ndekọ akwụkwọ na echiche nzuzo</1> ka a na-ezipu naanị na AI mgbe onye ọrụ kpalitere njirimara AI kpọmkwem na ha. A naghị ezigharị ha nzuzo maka nyocha."
+      "item3": "A na-echekwa ọdịnaya ntinye aka mbụ, akwụkwọ ndekọ, na echiche n'ime database Theralink, enkrypt n'oge echekwara ya, nwere nchekwa ahịrị ka naanị onye ọrụ (na ọgụgụ isi ha ejikọrọ kpọmkwem) nwee ike ịgụ ya."
     },
     "section4": {
       "title": "Ihe AI na-emeghị"
@@ -976,8 +965,7 @@
       "item5": "Dochie ọrụ mberede",
       "item6": "Ikekọrịta ozi nzuzo na ndị ọrụ ndị ọzọ",
       "item7": "Tụọ ma ọ bụ kewaa ihe egwu igbu onwe ma ọ bụ imerụ onwe ahụ́",
-      "item8": "Izipu ndị ahịa ozi n'aha ọgụgụ isi",
-      "item9": "Mụta site na data gị n'ime oge. Arịrịọ ọ bụla enweghị steeti"
+      "item8": "Izipu ndị ahịa ozi n'aha ọgụgụ isi"
     },
     "section5": {
       "title": "Nlekọta Mmadụ",
@@ -1055,7 +1043,6 @@
     "section8": {
       "title": "Ihe anyị na-emeghị mgbe ọ bụla",
       "bullet1": "Anyị anaghị ere ma ọ bụ gbazite data onwe onye ọ bụla.",
-      "bullet2": "Anyị anaghị eji ọdịnaya ahụike uche (echiche, akwụkwọ ndekọ, mkparịta ụka) azụ ụdịdị AI. Onye na-enye ụdịdị anaghị edebe mkparịta ụka ezigara onye enyi AI maka ọzụzụ.",
       "bullet3": "Anyị anaghị ekekọrịta data na ndị mgbasa ozi ma ọ bụ ndị na-ewu profaịlụ onye ọrụ."
     },
     "section9": {
@@ -1083,11 +1070,7 @@
       "row2Purpose": "Nnyefe email ndebanye aha na nkwenye",
       "row2Region": "EU / US (SCC dị)",
       "row3Name": "Stripe",
-      "row3Purpose": "Ịkwụ ụgwọ ndebanye aha ọgụgụ isi (ọ nweghị data onye ahịa)",
-      "row3Region": "EU / US (SCC dị)",
-      "row4Name": "Lovable AI Gateway (Google Gemini)",
-      "row4Purpose": "Nzaghachi onye enyi AI. Enweghị ọzụzụ na data onye ọrụ.",
-      "row4Region": "EU / US (SCC dị)"
+      "row3Region": "EU / US (SCC dị)"
     },
     "section11": {
       "title": "Ọ bụrụ na ihe agaa ezighị ezi",

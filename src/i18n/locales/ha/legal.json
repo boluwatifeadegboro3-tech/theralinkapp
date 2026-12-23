@@ -75,7 +75,6 @@
     "section8Intro": "Za mu iya raba bayani ne kawai da:",
     "section8Hosting": "Masu bayar da hidimar tsare-tsaren asali",
     "section8Analytics": "Masu bayar da bincike (idan ya shafi)",
-    "section8Ai": "Mai bayar da sarrafa AI (a yanzu Lovable AI Gateway), da ake amfani dashi don ƴirƴiri tambayoyin rajista, tunani, da amsoshin hirar Thera - ana aika abun cikin rajistarka da hirarka zuwa wannan mai bayarwa don samar da waɗancan amsoshin, bisa yarjejeniyar sarrafa bayani, kuma ba a amfani dashi don horar da samfurorinsa ba",
     "section8Legal": "Hukumomin shari'a idan doka ta buƴata",
     "section8ThirdParties": "Dukkan kamfanonin mutum na uku ana buƴatar su riƴe ƴa'idojin aminci na bayani.",
     "section9Title": "9. Canja Wurin Ƴasa da Ƴasa",
@@ -258,8 +257,7 @@
         "likelihood": "Matsakaici",
         "impact": "Matsakaici",
         "mitigation1": "Babu horarwa akan bayanin mai amfani",
-        "mitigation2": "Buƴatu suna tafiya ta Lovable AI Gateway ƴarƴashin SCC",
-        "mitigation3": "Fasalolin AI suna buƴatar shigawa kuma an bayyana su a yare mai sauƴi"
+        "mitigation2": "Buƴatu suna tafiya ta Lovable AI Gateway ƴarƴashin SCC"
       },
       "risk5": {
         "risk": "Amfani da dandali ba daidai ba don tallafin gaggawa",
@@ -668,7 +666,6 @@
       "intro": "Theralink na amfani da waɗannan rukunonin ƴanana masu sarrafa:",
       "bullet1": "Tsarin ajiyar gajimare (ajiyar bayani da lissafi)",
       "bullet2": "Hidimomin tabbatarwa (tabbatar asali)",
-      "bullet3": "Masu bayar da samfurin AI (shirin zaman. babu bayani da aka riƴe daga mai bayarwa)",
       "notice": "Za a sanar da Mai Sarrafa game da duk canje-canje zuwa ƴanana masu sarrafa tare da <1>sanarwar kwana 30</1>."
     },
     "section6": {
@@ -726,7 +723,6 @@
       "section5Intro": "Theralink na amfani da waɗannan rukunonin ƴanana masu sarrafa:",
       "section5Bullet1": "• Tsarin ajiyar gajimare (ajiyar bayani da lissafi)",
       "section5Bullet2": "• Hidimomin tabbatarwa (tabbatar asali)",
-      "section5Bullet3": "• Masu bayar da samfurin AI (shirin zaman. babu bayani da aka riƴe daga mai bayarwa)",
       "section5Notice": "Za a sanar da Mai Sarrafa game da duk canje-canje zuwa ƴanana masu sarrafa tare da sanarwar kwana 30.",
       "section6Title": "6. Sanarwar Keta Bayani",
       "section6Intro": "Theralink za ta sanar da Mai Sarrafa ba tare da jinkiri mara dalili ba (kuma a kowane hali cikin awa 72) bayan ta gane keta bayani na kai, tana bayar da:",
@@ -921,8 +917,7 @@
       "a": "A'a. Ba mu taɴa sayar ko yin haya da bayanin kai ba, kuma ba mu raba bayani da masu talla ko masu sayar bayani don gina bayanan mutum ba."
     },
     "faq5": {
-      "q": "AI na iya karanta bayanina?",
-      "a": "Fasalolin AI suna sarrafa abun ciki ne kawai da ake buƴata don ƴirƴiri abin da ka tambaya, kamar tunani ko taƴaitawa. Abun cikin lafiyar hankalinka ba a taɴa amfani dashi don horar da samfurin AI ba, kuma masu bayar da samfurin basu riƴe shi don horarwa ba."
+      "q": "AI na iya karanta bayanina?"
     },
     "faq6": {
       "q": "Yaya ake kiyaye asusuna?",
@@ -947,9 +942,7 @@
     "headerTitle": "Yadda Theralink take amfani da AI",
     "introBanner": "Taƴaitaccen bayani da yare mai sauƴi na inda AI take a cikin Theralink, me take yi, me bata yi, da inda rubutun abokin ciniki yake je da gaske.",
     "section1": {
-      "title": "Me AI take yi",
-      "item1": "<1>Taƴaitawa kafin zamanka don masu ba da shawarwarin kwantar da hankali.</1> Idan kawai ka bar taƴaitawar AI na mai ba da shawarwarin kwantar da hankali a kunne a Saituna. Kusan awa 24 kafin kowane zaman da aka tsara, aiki ta atomatik na haɗa kwanaki 14 na ƴarshe na rajistocin abokin ciniki (yanayin rai, matsin lamba, barci, ƴarfi, alamomin ji, tunani cikin rubutu) tare da batutuwan da suke maimaitawa, alamomin gogewar rayuwa, da duk tutocin kariya zuwa labari na jimloli 4-7 don mai ba da shawarwarin kwantar da hankali.",
-      "item2": "<1>Masu taimaka na zaɴi a cikin manhaja.</1> Tunani bayan rajista, shawarwarin daidaitawa, fahimtar mayar hankali, hirar abokin tafiyar \"Thera\", da mataimaki na ƴirƴirar zane na bayanin zaman don masu ba da shawarwarin kwantar da hankali. Kowanne yana aiki ne kawai lokacin da mai amfani ya kunna shi kansa."
+      "title": "Me AI take yi"
     },
     "section2": {
       "title": "Binciken Haɗari Ba AI Take Yi Ba",
@@ -959,11 +952,7 @@
     },
     "section3": {
       "title": "Inda Rubutun Abokin Ciniki Yake Je",
-      "item1": "Buƴatun AI suna tafiya ta <1>Lovable AI Gateway</1>, wakili na gefen sabar. Daga can, buƴatu ana aika su zuwa <3>Google Gemini</3> (samfurorin Gemini). Ba a aika abun ciki zuwa wani mai bayar da AI ba.",
-      "item2": "Ba mu amfani da abun cikinka don horar da wani samfuri ba, kuma ba mu baiwa mai bayar da AI namu izinin yin hakan ba ƴarƴashin sharuɗɗan API na kamfani da muke dogara dasu. Muna buga sharuɗɗan mai bayarwa na yanzu idan an buƴata.",
-      "item3": "Ana ajiye rajistar asali, diary, da abun cikin tunani a cikin ma'ajin bayanin Theralink, an rufe shi da shaida yayin ajiyewa, tare da aminci na matakin layi don mai amfani kaɴai (da mai ba shawarwarin kwantar da hankali inda aka haɗa bayyananne) za su iya karanta shi.",
-      "item4": "<1>Saƴonnin kai tsaye</1> tsakanin abokin ciniki da mai ba da shawarwarin kwantar da hankali <3>ba a aika su zuwa AI ba</3>. Ana ajiye su, ana bincika su a cikin na'ura don kalmomin gaggawa, kuma ana nuna su ga mai ba da shawarwarin kwantar da hankali.",
-      "item5": "<1>Shigarwar diary da tunani na sirri</1> ana aika su zuwa AI ne kawai lokacin da mai amfani ya kunna fasalin AI akansu da kansa. Ba a taɴa aika su a sirrance don bincike ba."
+      "item3": "Ana ajiye rajistar asali, diary, da abun cikin tunani a cikin ma'ajin bayanin Theralink, an rufe shi da shaida yayin ajiyewa, tare da aminci na matakin layi don mai amfani kaɴai (da mai ba shawarwarin kwantar da hankali inda aka haɗa bayyananne) za su iya karanta shi."
     },
     "section4": {
       "title": "Abin Da AI Bata Yi"
@@ -976,8 +965,7 @@
       "item5": "Maye gurbin hidimomin gaggawa",
       "item6": "Raba bayanin sirri da wasu masu amfani",
       "item7": "Kimanta ko tantance haɗarin kashe kai ko cutar kai",
-      "item8": "Aika saƴo zuwa abokin ciniki a madadin mai ba da shawarwarin kwantar da hankali",
-      "item9": "Koyo daga bayaninka a cikin lokaci. Kowace buƴata ba ta riƴe matsayi"
+      "item8": "Aika saƴo zuwa abokin ciniki a madadin mai ba da shawarwarin kwantar da hankali"
     },
     "section5": {
       "title": "Kulawar Mutum",
@@ -1055,7 +1043,6 @@
     "section8": {
       "title": "Abin Da Ba Mu Taɴa Yi Ba",
       "bullet1": "Ba mu sayar ko yin haya da wani bayanin kai ba.",
-      "bullet2": "Ba mu amfani da abun cikin lafiyar hankali (tunani, diary, hira) don horar da samfurin AI ba. Tattaunawowin da aka aika zuwa abokin tafiyar AI ba a riƴe su daga mai bayar da samfuri don horarwa ba.",
       "bullet3": "Ba mu raba bayani da masu talla ko masu sayar bincike wanda suke gina bayanan mai amfani ba."
     },
     "section9": {
@@ -1083,11 +1070,7 @@
       "row2Purpose": "Isar da imel na aiki da tabbatarwa",
       "row2Region": "EU / US (SCC suna nan)",
       "row3Name": "Stripe",
-      "row3Purpose": "Biyan rajista na mai ba da shawarwarin kwantar da hankali (babu bayanin abokin ciniki)",
-      "row3Region": "EU / US (SCC suna nan)",
-      "row4Name": "Lovable AI Gateway (Google Gemini)",
-      "row4Purpose": "Amsoshin abokin tafiyar AI. Babu horarwa akan bayanin mai amfani.",
-      "row4Region": "EU / US (SCC suna nan)"
+      "row3Region": "EU / US (SCC suna nan)"
     },
     "section11": {
       "title": "Idan Wani Abu Bai Yi Daidai Ba",

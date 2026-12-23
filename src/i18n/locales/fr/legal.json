@@ -89,8 +89,7 @@
     "section13Title": "13. Contact",
     "section13Intro": "Si vous avez des questions concernant cette politique ou vos données :",
     "section13Email": "E-mail : <1>info@theralinkapp.me</1>",
-    "section13Location": "Localisation : Royaume-Uni",
-    "section8Ai": "Un fournisseur de traitement par IA (actuellement Lovable AI Gateway), utilisé pour générer les questions de check-in, les réflexions et les réponses de Thera dans le chat - le contenu de vos check-ins et de vos échanges est envoyé à ce fournisseur pour produire ces réponses, dans le cadre d'un accord de traitement des données, et n'est pas utilisé pour entraîner ses modèles"
+    "section13Location": "Localisation : Royaume-Uni"
   },
   "terms": {
     "brandName": "Theralink",
@@ -258,8 +257,7 @@
         "likelihood": "Moyenne",
         "impact": "Moyen",
         "mitigation1": "Aucun entraînement sur les données des utilisateurs",
-        "mitigation2": "Requêtes acheminées via la passerelle IA Lovable, dans le cadre de CCT",
-        "mitigation3": "Fonctionnalités IA optionnelles (opt-in) et décrites en langage clair"
+        "mitigation2": "Requêtes acheminées via la passerelle IA Lovable, dans le cadre de CCT"
       },
       "risk5": {
         "risk": "Utilisation détournée de la plateforme pour un soutien de crise",
@@ -668,7 +666,6 @@
       "intro": "Theralink fait appel aux catégories de sous-traitants ultérieurs suivantes :",
       "bullet1": "Infrastructure d'hébergement cloud (stockage de données et calcul)",
       "bullet2": "Services d'authentification (vérification d'identité)",
-      "bullet3": "Fournisseurs de modèles d'IA (préparation de séance. aucune donnée conservée par le fournisseur)",
       "notice": "Le responsable du traitement sera informé de tout changement de sous-traitant avec <1>un préavis de 30 jours</1>."
     },
     "section6": {
@@ -726,7 +723,6 @@
       "section5Intro": "Theralink fait appel aux catégories de sous-traitants ultérieurs suivantes :",
       "section5Bullet1": "• Infrastructure d'hébergement cloud (stockage de données et calcul)",
       "section5Bullet2": "• Services d'authentification (vérification d'identité)",
-      "section5Bullet3": "• Fournisseurs de modèles d'IA (préparation de séance. aucune donnée conservée par le fournisseur)",
       "section5Notice": "Le responsable du traitement sera informé de tout changement de sous-traitant avec un préavis de 30 jours.",
       "section6Title": "6. Notification de violation de données",
       "section6Intro": "Theralink notifiera le responsable du traitement sans retard indu (et en tout état de cause dans un délai de 72 heures) après avoir pris connaissance d'une violation de données personnelles, en fournissant :",
@@ -921,8 +917,7 @@
       "a": "Non. Nous ne vendons ni ne louons jamais d'informations personnelles, et nous ne partageons pas de données avec des annonceurs ou des fournisseurs de profilage."
     },
     "faq5": {
-      "q": "L'IA peut-elle lire mes informations ?",
-      "a": "Les fonctionnalités d'IA traitent uniquement le contenu nécessaire pour générer ce que vous avez demandé, comme une réflexion ou un résumé. Votre contenu de santé mentale n'est jamais utilisé pour entraîner des modèles d'IA, et les fournisseurs de modèles ne le conservent pas à des fins d'entraînement."
+      "q": "L'IA peut-elle lire mes informations ?"
     },
     "faq6": {
       "q": "Comment mon compte est-il protégé ?",
@@ -947,9 +942,7 @@
     "headerTitle": "Comment Theralink utilise l'IA",
     "introBanner": "Résumé en langage clair de la place de l'IA dans Theralink, de ce qu'elle fait, de ce qu'elle ne fait pas, et de l'endroit où va réellement le texte des clients.",
     "section1": {
-      "title": "Ce que fait l'IA",
-      "item1": "<1>Synthèse avant séance pour les thérapeutes.</1> Uniquement si vous laissez les résumés IA pour thérapeutes activés dans les Paramètres. Environ 24 heures avant chaque séance planifiée, une tâche automatisée synthétise les 14 derniers jours de bilans du client (humeur, stress, sommeil, énergie, étiquettes de ressenti, réflexions en texte libre), les thèmes récurrents, les étiquettes d'expérience de vie, ainsi que tout signalement de sauvegarde, en un récit de 4 à 7 phrases destiné au thérapeute.",
-      "item2": "<1>Assistants intégrés optionnels.</1> Réflexions après bilan, suggestions de régulation, aperçus de focus, le chat compagnon « Thera », et un assistant de rédaction de notes de séance pour les thérapeutes. Chacun ne s'exécute que lorsque l'utilisateur le déclenche explicitement."
+      "title": "Ce que fait l'IA"
     },
     "section2": {
       "title": "Le dépistage des risques n'est pas effectué par l'IA",
@@ -959,11 +952,7 @@
     },
     "section3": {
       "title": "Où va le texte des clients",
-      "item1": "Les requêtes d'IA sont acheminées via la <1>passerelle IA Lovable</1>, un proxy côté serveur. De là, les requêtes sont envoyées à <3>Google Gemini</3> (modèles Gemini). Le contenu n'est envoyé à aucun autre fournisseur d'IA.",
-      "item2": "Nous n'utilisons pas votre contenu pour entraîner un quelconque modèle, et nous n'autorisons pas notre fournisseur d'IA à le faire, conformément aux conditions API d'entreprise sur lesquelles nous nous appuyons. Nous publions les conditions actuelles du fournisseur sur demande.",
-      "item3": "Le contenu original des bilans, journaux et réflexions est stocké dans la base de données de Theralink, chiffré au repos, avec une sécurité au niveau des lignes afin que seul l'utilisateur (et son thérapeute lorsqu'explicitement connecté) puisse le lire.",
-      "item4": "<1>Les messages directs</1> entre client et thérapeute <3>ne sont pas envoyés à l'IA</3>. Ils sont stockés, analysés localement pour détecter des mots-clés de crise, et affichés au thérapeute.",
-      "item5": "<1>Les entrées de journal et les réflexions privées</1> ne sont envoyées à l'IA que lorsque l'utilisateur déclenche activement une fonctionnalité d'IA les concernant. Elles ne sont jamais envoyées silencieusement pour analyse."
+      "item3": "Le contenu original des bilans, journaux et réflexions est stocké dans la base de données de Theralink, chiffré au repos, avec une sécurité au niveau des lignes afin que seul l'utilisateur (et son thérapeute lorsqu'explicitement connecté) puisse le lire."
     },
     "section4": {
       "title": "Ce que l'IA ne fait pas"
@@ -976,8 +965,7 @@
       "item5": "Remplacer les services d'urgence",
       "item6": "Partager des informations privées avec d'autres utilisateurs",
       "item7": "Évaluer ou coter le risque suicidaire ou d'automutilation",
-      "item8": "Envoyer des messages aux clients au nom d'un thérapeute",
-      "item9": "Apprendre de vos données au fil du temps — chaque requête est sans état (stateless)"
+      "item8": "Envoyer des messages aux clients au nom d'un thérapeute"
     },
     "section5": {
       "title": "Supervision humaine",
@@ -1055,7 +1043,6 @@
     "section8": {
       "title": "Ce que nous ne faisons jamais",
       "bullet1": "Nous ne vendons ni ne louons aucune donnée personnelle.",
-      "bullet2": "Nous n'utilisons pas de contenu de santé mentale (réflexions, journaux, chat) pour entraîner des modèles d'IA. Les conversations envoyées au compagnon IA ne sont pas conservées par le fournisseur du modèle à des fins d'entraînement.",
       "bullet3": "Nous ne partageons pas de données avec des annonceurs ou des fournisseurs d'analyse qui construisent des profils d'utilisateurs."
     },
     "section9": {
@@ -1083,11 +1070,7 @@
       "row2Purpose": "Envoi d'e-mails transactionnels et d'authentification",
       "row2Region": "UE / États-Unis (CCT en place)",
       "row3Name": "Stripe",
-      "row3Purpose": "Facturation des abonnements thérapeutes (aucune donnée client)",
-      "row3Region": "UE / États-Unis (CCT en place)",
-      "row4Name": "Passerelle IA Lovable (Google Gemini)",
-      "row4Purpose": "Réponses du compagnon IA. Aucun entraînement sur les données des utilisateurs.",
-      "row4Region": "UE / États-Unis (CCT en place)"
+      "row3Region": "UE / États-Unis (CCT en place)"
     },
     "section11": {
       "title": "En cas de problème",

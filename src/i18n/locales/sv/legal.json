@@ -75,7 +75,6 @@
     "section8Intro": "Vi kan dela data endast med:",
     "section8Hosting": "Leverantörer av infrastrukturhosting",
     "section8Analytics": "Analysleverantörer (om tillämpligt)",
-    "section8Ai": "En AI-behandlingsleverantör (för närvarande Lovable AI Gateway), som används för att generera incheckningsfrågor, reflektioner och Theras chattsvar - ditt incheckningsinnehåll och chattinnehåll skickas till denna leverantör för att producera dessa svar, enligt ett databehandlingsavtal, och används inte för att träna dess modeller",
     "section8Legal": "Rättsliga myndigheter om det krävs enligt lag",
     "section8ThirdParties": "Alla tredje parter är skyldiga att upprätthålla datasäkerhetsstandarder.",
     "section9Title": "9. Internationella överföringar",
@@ -258,8 +257,7 @@
         "likelihood": "Medel",
         "impact": "Medel",
         "mitigation1": "Ingen träning på användardata",
-        "mitigation2": "Förfrågningar dirigeras via Lovable AI Gateway under SCC",
-        "mitigation3": "AI-funktioner är valbara och beskrivs på ett tydligt sätt"
+        "mitigation2": "Förfrågningar dirigeras via Lovable AI Gateway under SCC"
       },
       "risk5": {
         "risk": "Missbruk av plattformen för krisstöd",
@@ -668,7 +666,6 @@
       "intro": "Theralink använder följande kategorier av underbiträden:",
       "bullet1": "Molnhostinginfrastruktur (datalagring och beräkning)",
       "bullet2": "Autentiseringstjänster (identitetsverifiering)",
-      "bullet3": "AI-modellleverantörer (sessionsförberedelse. inga data behålls av leverantören)",
       "notice": "Den personuppgiftsansvarige meddelas om eventuella ändringar av underbiträden med <1>30 dagars varsel</1>."
     },
     "section6": {
@@ -726,7 +723,6 @@
       "section5Intro": "Theralink använder följande kategorier av underbiträden:",
       "section5Bullet1": "• Molnhostinginfrastruktur (datalagring och beräkning)",
       "section5Bullet2": "• Autentiseringstjänster (identitetsverifiering)",
-      "section5Bullet3": "• AI-modellleverantörer (sessionsförberedelse. inga data behålls av leverantören)",
       "section5Notice": "Den personuppgiftsansvarige meddelas om eventuella ändringar av underbiträden med 30 dagars varsel.",
       "section6Title": "6. Anmälan om dataintrång",
       "section6Intro": "Theralink ska meddela den personuppgiftsansvarige utan onödig fördröjning (och i alla fall inom 72 timmar) efter att ha blivit medveten om ett personuppgiftsintrång, och tillhandahålla:",
@@ -921,8 +917,7 @@
       "a": "Nej. Vi säljer eller hyr aldrig ut personlig information, och vi delar inte data med annonsörer eller profileringsleverantörer."
     },
     "faq5": {
-      "q": "Kan AI läsa min information?",
-      "a": "AI-funktioner behandlar endast det innehåll som behövs för att generera det du bad om, som en reflektion eller en sammanfattning. Ditt innehåll om psykisk hälsa används aldrig för att träna AI-modeller, och modelleverantörer behåller det inte för träning."
+      "q": "Kan AI läsa min information?"
     },
     "faq6": {
       "q": "Hur skyddas mitt konto?",
@@ -947,9 +942,7 @@
     "headerTitle": "Hur Theralink använder AI",
     "introBanner": "Lättbegriplig sammanfattning av var AI används i Theralink, vad den gör, vad den inte gör, och vart klienttext faktiskt skickas.",
     "section1": {
-      "title": "Vad AI gör",
-      "item1": "<1>Sammanfattning inför sessionen för terapeuter.</1> Endast om du har terapeutens AI-sammanfattningar aktiverade i Inställningar. Cirka 24 timmar före varje schemalagd session sammanställer ett automatiskt jobb klientens senaste 14 dagar av incheckningar (humör, stress, sömn, energi, känslotaggar, fritextreflektioner), återkommande teman, livserfarenhetstaggar och eventuella skyddsflaggor till en berättelse på 4–7 meningar för terapeuten.",
-      "item2": "<1>Valfria hjälpfunktioner i appen.</1> Reflektioner efter incheckning, förslag på reglering, fokusinsikter, \"Thera\"-följeslagarens chatt, och en utkasthjälp för sessionsanteckningar för terapeuter. Varje funktion körs endast när användaren uttryckligen aktiverar den."
+      "title": "Vad AI gör"
     },
     "section2": {
       "title": "Riskscreening görs inte av AI",
@@ -959,11 +952,7 @@
     },
     "section3": {
       "title": "Vart klienttext skickas",
-      "item1": "AI-förfrågningar dirigeras genom <1>Lovable AI Gateway</1>, en serversidig proxy. Därifrån skickas förfrågningar till <3>Google Gemini</3> (Gemini-modeller). Innehåll skickas inte till någon annan AI-leverantör.",
-      "item2": "Vi använder inte ditt innehåll för att träna någon modell, och vi tillåter inte vår AI-leverantör att göra det enligt de företagsvillkor för API:er vi förlitar oss på. Vi publicerar de aktuella leverantörsvillkoren på begäran.",
-      "item3": "Den ursprungliga incheckningen, dagboken och reflektionsinnehållet lagras i Theralinks databas, krypterat vid lagring, med radnivåsäkerhet så att endast användaren (och deras terapeut där uttryckligen ansluten) kan läsa det.",
-      "item4": "<1>Direktmeddelanden</1> mellan klient och terapeut <3>skickas inte till AI</3>. De lagras, genomsöks lokalt för krisnyckelord, och visas för terapeuten.",
-      "item5": "<1>Dagboksinlägg och privata reflektioner</1> skickas endast till AI när användaren aktivt aktiverar en AI-funktion på dem. De skickas aldrig tyst för analys."
+      "item3": "Den ursprungliga incheckningen, dagboken och reflektionsinnehållet lagras i Theralinks databas, krypterat vid lagring, med radnivåsäkerhet så att endast användaren (och deras terapeut där uttryckligen ansluten) kan läsa det."
     },
     "section4": {
       "title": "Vad AI inte gör"
@@ -976,8 +965,7 @@
       "item5": "Ersätta räddningstjänsten",
       "item6": "Dela privat information med andra användare",
       "item7": "Bedöma eller gradera risk för suicid eller självskada",
-      "item8": "Skicka meddelanden till klienter på en terapeuts vägnar",
-      "item9": "Lära sig från din data över tid. Varje förfrågan är tillståndslös"
+      "item8": "Skicka meddelanden till klienter på en terapeuts vägnar"
     },
     "section5": {
       "title": "Mänsklig tillsyn",
@@ -1055,7 +1043,6 @@
     "section8": {
       "title": "Vad vi aldrig gör",
       "bullet1": "Vi säljer eller hyr aldrig ut någon personuppgift.",
-      "bullet2": "Vi använder inte innehåll om psykisk hälsa (reflektioner, dagböcker, chatt) för att träna AI-modeller. Konversationer som skickas till AI-följeslagaren behålls inte av modelleverantören för träning.",
       "bullet3": "Vi delar inte data med annonsörer eller analysleverantörer som bygger användarprofiler."
     },
     "section9": {
@@ -1083,11 +1070,7 @@
       "row2Purpose": "Leverans av transaktions- och autentiseringsmejl",
       "row2Region": "EU/USA (SCC finns på plats)",
       "row3Name": "Stripe",
-      "row3Purpose": "Fakturering av terapeutprenumerationer (ingen klientdata)",
-      "row3Region": "EU/USA (SCC finns på plats)",
-      "row4Name": "Lovable AI Gateway (Google Gemini)",
-      "row4Purpose": "AI-följeslagarens svar. Ingen träning på användardata.",
-      "row4Region": "EU/USA (SCC finns på plats)"
+      "row3Region": "EU/USA (SCC finns på plats)"
     },
     "section11": {
       "title": "Om något går fel",

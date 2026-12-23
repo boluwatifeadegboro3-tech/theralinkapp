@@ -89,8 +89,7 @@
     "section13Title": "13. Liên hệ",
     "section13Intro": "Nếu bạn có câu hỏi về chính sách này hoặc dữ liệu của mình:",
     "section13Email": "Email: <1>info@theralinkapp.me</1>",
-    "section13Location": "Địa điểm: Vương quốc Anh",
-    "section8Ai": "Một nhà cung cấp xử lý AI (hiện là Lovable AI Gateway), được dùng để tạo câu hỏi điểm danh, suy ngẫm và các phản hồi trò chuyện của Thera - nội dung điểm danh và trò chuyện của bạn được gửi đến nhà cung cấp này để tạo ra những phản hồi đó, theo một thỏa thuận xử lý dữ liệu, và không được dùng để huấn luyện các mô hình của họ"
+    "section13Location": "Địa điểm: Vương quốc Anh"
   },
   "terms": {
     "brandName": "Theralink",
@@ -258,8 +257,7 @@
         "likelihood": "Trung bình",
         "impact": "Trung bình",
         "mitigation1": "Không đào tạo trên dữ liệu người dùng",
-        "mitigation2": "Các yêu cầu được định tuyến qua Lovable AI Gateway theo SCC",
-        "mitigation3": "Các tính năng AI là tùy chọn tham gia và được mô tả bằng ngôn ngữ đơn giản"
+        "mitigation2": "Các yêu cầu được định tuyến qua Lovable AI Gateway theo SCC"
       },
       "risk5": {
         "risk": "Lạm dụng nền tảng cho hỗ trợ khủng hoảng",
@@ -668,7 +666,6 @@
       "intro": "Theralink sử dụng các danh mục bên xử lý phụ sau:",
       "bullet1": "Hạ tầng lưu trữ đám mây (lưu trữ dữ liệu và tính toán)",
       "bullet2": "Dịch vụ xác thực (xác minh danh tính)",
-      "bullet3": "Nhà cung cấp mô hình AI (chuẩn bị buổi làm việc. nhà cung cấp không lưu giữ dữ liệu nào)",
       "notice": "Bên Kiểm soát sẽ được thông báo về bất kỳ thay đổi nào đối với bên xử lý phụ với <1>thông báo trước 30 ngày</1>."
     },
     "section6": {
@@ -726,7 +723,6 @@
       "section5Intro": "Theralink sử dụng các danh mục bên xử lý phụ sau:",
       "section5Bullet1": "• Hạ tầng lưu trữ đám mây (lưu trữ dữ liệu và tính toán)",
       "section5Bullet2": "• Dịch vụ xác thực (xác minh danh tính)",
-      "section5Bullet3": "• Nhà cung cấp mô hình AI (chuẩn bị buổi làm việc. nhà cung cấp không lưu giữ dữ liệu nào)",
       "section5Notice": "Bên Kiểm soát sẽ được thông báo về bất kỳ thay đổi nào đối với bên xử lý phụ với thông báo trước 30 ngày.",
       "section6Title": "6. Thông báo Vi phạm Dữ liệu",
       "section6Intro": "Theralink sẽ thông báo cho Bên Kiểm soát không chậm trễ quá mức (và trong mọi trường hợp trong vòng 72 giờ) sau khi biết về một vi phạm dữ liệu cá nhân, cung cấp:",
@@ -921,8 +917,7 @@
       "a": "Không. Chúng tôi không bao giờ bán hoặc cho thuê thông tin cá nhân, và chúng tôi không chia sẻ dữ liệu với các nhà quảng cáo hoặc nhà cung cấp hồ sơ người dùng."
     },
     "faq5": {
-      "q": "AI có thể đọc thông tin của tôi không?",
-      "a": "Các tính năng AI chỉ xử lý nội dung cần thiết để tạo ra thứ bạn yêu cầu, chẳng hạn như một bài suy ngẫm hoặc một bản tóm tắt. Nội dung sức khỏe tâm thần của bạn không bao giờ được sử dụng để đào tạo các mô hình AI, và các nhà cung cấp mô hình không lưu giữ nó để đào tạo."
+      "q": "AI có thể đọc thông tin của tôi không?"
     },
     "faq6": {
       "q": "Tài khoản của tôi được bảo vệ như thế nào?",
@@ -947,9 +942,7 @@
     "headerTitle": "Cách Theralink sử dụng AI",
     "introBanner": "Tóm tắt bằng ngôn ngữ đơn giản về vị trí của AI trong Theralink, những gì nó làm, những gì nó không làm và nội dung văn bản của khách hàng thực sự đi đến đâu.",
     "section1": {
-      "title": "AI làm gì",
-      "item1": "<1>Bản tóm tắt trước buổi làm việc dành cho nhà trị liệu.</1> Chỉ khi bạn để bản tóm tắt AI của nhà trị liệu được bật trong Cài đặt. Khoảng 24 giờ trước mỗi buổi làm việc theo lịch, một công việc tự động tổng hợp 14 ngày check-in gần nhất của khách hàng (tâm trạng, căng thẳng, giấc ngủ, năng lượng, thẻ cảm xúc, bài suy ngẫm dạng văn bản tự do), các chủ đề lặp lại, thẻ trải nghiệm cuộc sống và bất kỳ cờ bảo vệ nào thành một bài tường thuật 4-7 câu cho nhà trị liệu.",
-      "item2": "<1>Trợ lý tùy chọn trong ứng dụng.</1> Bài suy ngẫm sau check-in, gợi ý điều chỉnh, nhận định trọng tâm, trò chuyện đồng hành \"Thera\", và một trợ lý soạn ghi chú buổi làm việc dành cho nhà trị liệu. Mỗi tính năng chỉ chạy khi người dùng chủ động kích hoạt."
+      "title": "AI làm gì"
     },
     "section2": {
       "title": "Sàng lọc Rủi ro Không được Thực hiện bởi AI",
@@ -959,11 +952,7 @@
     },
     "section3": {
       "title": "Văn bản của Khách hàng đi đến đâu",
-      "item1": "Các yêu cầu AI được định tuyến qua <1>Lovable AI Gateway</1>, một proxy phía máy chủ. Từ đó, các yêu cầu được gửi đến <3>Google Gemini</3> (các mô hình Gemini). Nội dung không được gửi đến bất kỳ nhà cung cấp AI nào khác.",
-      "item2": "Chúng tôi không sử dụng nội dung của bạn để đào tạo bất kỳ mô hình nào, và chúng tôi không cho phép nhà cung cấp AI của mình làm như vậy theo các điều khoản API doanh nghiệp mà chúng tôi dựa vào. Chúng tôi công bố các điều khoản nhà cung cấp hiện hành khi có yêu cầu.",
-      "item3": "Nội dung check-in, nhật ký và suy ngẫm gốc được lưu trữ trong cơ sở dữ liệu của Theralink, được mã hóa khi lưu trữ, với bảo mật cấp hàng để chỉ người dùng (và nhà trị liệu của họ khi được kết nối rõ ràng) mới có thể đọc được.",
-      "item4": "<1>Tin nhắn trực tiếp</1> giữa khách hàng và nhà trị liệu <3>không được gửi đến AI</3>. Chúng được lưu trữ, quét cục bộ để tìm từ khóa khủng hoảng và hiển thị cho nhà trị liệu.",
-      "item5": "<1>Nhật ký và bài suy ngẫm riêng tư</1> chỉ được gửi đến AI khi người dùng chủ động kích hoạt một tính năng AI trên chúng. Chúng không bao giờ được gửi âm thầm để phân tích."
+      "item3": "Nội dung check-in, nhật ký và suy ngẫm gốc được lưu trữ trong cơ sở dữ liệu của Theralink, được mã hóa khi lưu trữ, với bảo mật cấp hàng để chỉ người dùng (và nhà trị liệu của họ khi được kết nối rõ ràng) mới có thể đọc được."
     },
     "section4": {
       "title": "Những gì AI không làm"
@@ -976,8 +965,7 @@
       "item5": "Thay thế dịch vụ khẩn cấp",
       "item6": "Chia sẻ thông tin riêng tư với người dùng khác",
       "item7": "Đánh giá hoặc chấm điểm nguy cơ tự tử hoặc tự làm hại bản thân",
-      "item8": "Nhắn tin cho khách hàng thay mặt nhà trị liệu",
-      "item9": "Học hỏi từ dữ liệu của bạn theo thời gian — mỗi yêu cầu không lưu trạng thái (stateless)"
+      "item8": "Nhắn tin cho khách hàng thay mặt nhà trị liệu"
     },
     "section5": {
       "title": "Giám sát của Con người",
@@ -1055,7 +1043,6 @@
     "section8": {
       "title": "Những gì chúng tôi không bao giờ làm",
       "bullet1": "Chúng tôi không bán hoặc cho thuê bất kỳ dữ liệu cá nhân nào.",
-      "bullet2": "Chúng tôi không sử dụng nội dung sức khỏe tâm thần (bài suy ngẫm, nhật ký, trò chuyện) để đào tạo các mô hình AI. Các cuộc trò chuyện gửi đến người bạn đồng hành AI không được nhà cung cấp mô hình lưu giữ để đào tạo.",
       "bullet3": "Chúng tôi không chia sẻ dữ liệu với các nhà quảng cáo hoặc nhà cung cấp phân tích xây dựng hồ sơ người dùng."
     },
     "section9": {
@@ -1083,11 +1070,7 @@
       "row2Purpose": "Gửi email giao dịch và xác thực",
       "row2Region": "EU / Mỹ (có SCC)",
       "row3Name": "Stripe",
-      "row3Purpose": "Thanh toán đăng ký nhà trị liệu (không có dữ liệu khách hàng)",
-      "row3Region": "EU / Mỹ (có SCC)",
-      "row4Name": "Lovable AI Gateway (Google Gemini)",
-      "row4Purpose": "Phản hồi từ người bạn đồng hành AI. Không đào tạo trên dữ liệu người dùng.",
-      "row4Region": "EU / Mỹ (có SCC)"
+      "row3Region": "EU / Mỹ (có SCC)"
     },
     "section11": {
       "title": "Nếu có điều gì đó sai sót",

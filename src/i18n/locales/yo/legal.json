@@ -75,7 +75,6 @@
     "section8Intro": "A lè pín dátà pẹ̀lú àwọn wọ̀nyí nìkan:",
     "section8Hosting": "Àwọn olùpèsè ìkọ́lé ẹ̀rọ",
     "section8Analytics": "Àwọn olùpèsè ìtúpalẹ̀ (tí ó bá kàn án)",
-    "section8Ai": "Olùpèsè ìṣiṣẹ́ AI kan (lọ́wọ́lọ́wọ́ Lovable AI Gateway), tí a ń lò láti ṣe àwọn ìbéèrè ìyẹ̀wò-ìpò, àwọn ìrònú, àti àwọn ìdáhùn ìfọ̀rọ̀wérọ̀ Thera - a ń fi àkóónú ìyẹ̀wò-ìpò àti ìfọ̀rọ̀wérọ̀ rẹ ránṣẹ́ sí olùpèsè yìí láti dá àwọn ìdáhùn wọ̀nyí, lábẹ́ àdéhùn ìṣiṣẹ́ dátà, a kì í sì lò ó láti kọ́ àwọn àwòṣe rẹ̀",
     "section8Legal": "Àwọn aláṣẹ òfin tí òfin bá béèrè",
     "section8ThirdParties": "A béèrè pé kí gbogbo ẹgbẹ́ kẹta pa àwọn ìlànà ààbò dátà mọ́.",
     "section9Title": "9. Gbígbé Lọ Sí Òkèèrè",
@@ -258,8 +257,7 @@
         "likelihood": "Agbedemeji",
         "impact": "Agbedemeji",
         "mitigation1": "Kò sí ìkọ́ni lórí dátà olùlò",
-        "mitigation2": "Àwọn ìbéèrè ni a ń darí nípasẹ̀ Lovable AI Gateway lábẹ́ SCCs",
-        "mitigation3": "Àwọn ẹ̀yà AI jẹ́ ìyọ́nda-wọlé, tí a sì ṣàpèjúwe ní èdè rírọrùn"
+        "mitigation2": "Àwọn ìbéèrè ni a ń darí nípasẹ̀ Lovable AI Gateway lábẹ́ SCCs"
       },
       "risk5": {
         "risk": "Ìlò aburú pèpéle fún ìrànlọ́wọ́ ìdààmú",
@@ -668,7 +666,6 @@
       "intro": "Theralink ń lo àwọn ẹ̀ka olùṣiṣẹ́-kéjì wọ̀nyí:",
       "bullet1": "Ìkọ́lé ẹ̀rọ awọsánmà (ìpamọ́ dátà àti ìṣiṣẹ́)",
       "bullet2": "Àwọn iṣẹ́ ìfọwọ́sí ìdánimọ̀ (ìfọwọ́sí ìdánimọ̀)",
-      "bullet3": "Àwọn olùpèsè àwòṣe AI (ìmúrasílẹ̀ ìpàdé. kò sí dátà tí olùpèsè pa mọ́)",
       "notice": "A óò fi Olùṣàkóso létí nípa àtúnṣe kankan sí àwọn olùṣiṣẹ́-kéjì pẹ̀lú <1>ìfitónilétí ọjọ́ 30</1>."
     },
     "section6": {
@@ -726,7 +723,6 @@
       "section5Intro": "Theralink ń lo àwọn ẹ̀ka olùṣiṣẹ́-kéjì wọ̀nyí:",
       "section5Bullet1": "• Ìkọ́lé ẹ̀rọ awọsánmà (ìpamọ́ dátà àti ìṣiṣẹ́)",
       "section5Bullet2": "• Àwọn iṣẹ́ ìfọwọ́sí ìdánimọ̀ (ìfọwọ́sí ìdánimọ̀)",
-      "section5Bullet3": "• Àwọn olùpèsè àwòṣe AI (ìmúrasílẹ̀ ìpàdé. kò sí dátà tí olùpèsè pa mọ́)",
       "section5Notice": "A óò fi Olùṣàkóso létí nípa àtúnṣe kankan sí àwọn olùṣiṣẹ́-kéjì pẹ̀lú ìfitónilétí ọjọ́ 30.",
       "section6Title": "6. Ìfitónilétí Ìrúfin Dátà",
       "section6Intro": "Theralink yóò fi Olùṣàkóso létí láì sí ìdúró tí kò pọndandan (àti ní àsìkò kankan láàrin wákàtí 72) lẹ́yìn ìmọ̀ ìrúfin dátà ara ẹni kan, ní pípèsè:",
@@ -921,8 +917,7 @@
       "a": "Rárá. A kì í tà tàbí fi dátà ara ẹni sewà láé, a kì í sì pín dátà pẹ̀lú àwọn olùtajà ìpolówó tàbí àwọn olùtajà tí ń ṣe àkópọ̀."
     },
     "faq5": {
-      "q": "Ṣé AI lè kà àlàyé mi?",
-      "a": "Àwọn ẹ̀yà AI ń ṣiṣẹ́ àkóónú tí ó pọndandan láti dá ohun tí o béèrè nìkan, bí ìrònú tàbí àkópọ̀ kan. A kì í lo àkóónú ìlera ọpọlọ rẹ láti kọ́ àwọn àwòṣe AI láé, àwọn olùpèsè àwòṣe kì í sì pa á mọ́ fún ìdáǹdè."
+      "q": "Ṣé AI lè kà àlàyé mi?"
     },
     "faq6": {
       "q": "Báwo ni a ṣe ń dáàbòbo àkáǹtì mi?",
@@ -947,9 +942,7 @@
     "headerTitle": "Bí Theralink ṣe ń lo AI",
     "introBanner": "Àkópọ̀ ní èdè rírọrùn ti ibi tí AI wà nínú Theralink, ohun tí ó ń ṣe, ohun tí kò ṣe, àti ibi tí ọ̀rọ̀ alábàárà ti ń lọ ní tòótọ́.",
     "section1": {
-      "title": "Ohun Tí AI Ń Ṣe",
-      "item1": "<1>Àkópọ̀ kí ìpàdé rẹ tó dé fún àwọn onímọ̀-ìtọ́jú.</1> Nìkan tí o bá fi àwọn àkópọ̀ AI onímọ̀-ìtọ́jú sílẹ̀ tí ó ṣí nínú Ìṣètò. Nǹkan bí wákàtí 24 kí ìpàdé kan ṣe tó dé, iṣẹ́ láìfọwọ́ṣe kan ń ṣe àkópọ̀ ọjọ́ 14 tí ó kọjá ti àwọn ìyẹ̀wò-ìpò alábàárà (ìmọ̀lára, másùnmáwo, oorun, agbára, àwọn àmì ìmọ̀lára, àwọn ìrònú tí a kọ sílẹ̀), àwọn kókó tí ń padà bọ̀, àwọn àmì ìrírí-ìgbésí-ayé, àti àwọn àmì ìdáàbòbò kankan sínú ìtàn kúkúrú ti gbólóhùn 4-7 fún onímọ̀-ìtọ́jú.",
-      "item2": "<1>Àwọn olùrànlọ́wọ́ tí kò pọndandan nínú ẹ̀rọ.</1> Àwọn ìrònú lẹ́yìn-ìyẹ̀wò-ìpò, àwọn ìmọ̀ràn ìdarí, ìjìnlẹ̀ òye àfojúsùn, ìfọ̀rọ̀wérọ̀ olùbá \"Thera\", àti olùrànlọ́wọ́ àkọsílẹ̀-ìpàdé àkọ́kọ́ fún àwọn onímọ̀-ìtọ́jú. Ọ̀kọ̀ọ̀kan ń ṣiṣẹ́ nìkan tí olùlò bá fúnra rẹ̀ bẹ̀rẹ̀ rẹ̀."
+      "title": "Ohun Tí AI Ń Ṣe"
     },
     "section2": {
       "title": "AI Kì Í Ṣe Ìṣàyẹ̀wò Ewu",
@@ -959,11 +952,7 @@
     },
     "section3": {
       "title": "Níbi Tí Ọ̀rọ̀ Alábàárà Ti Ń Lọ",
-      "item1": "Àwọn ìbéèrè AI ni a ń darí nípasẹ̀ <1>Lovable AI Gateway</1>, àjà-ẹ̀rọ ní ìhà sáfà. Láti ibẹ̀, a ń fi àwọn ìbéèrè ránṣẹ́ sí <3>Google Gemini</3> (àwọn àwòṣe Gemini). A kì í fi àkóónú ránṣẹ́ sí olùpèsè AI mìíràn kankan.",
-      "item2": "A kì í lo àkóónú rẹ láti kọ́ àwòṣe kankan, a kò sì gba olùpèsè AI wa láàyè láti ṣe bẹ́ẹ̀ lábẹ́ àwọn ọ̀rọ̀ API ilé-iṣẹ́ tí a gbẹ́kẹ̀lé. À ń tẹ̀jáde àwọn ọ̀rọ̀ olùpèsè lọ́wọ́lọ́wọ́ bí a bá béèrè.",
-      "item3": "A ń fi àkóónú ìyẹ̀wò-ìpò, ìwé-ìròyìn, àti ìrònú ìpilẹ̀ pamọ́ sínú database Theralink, tí ó ní ìdáàmùrè nígbà ìpamọ́, pẹ̀lú ààbò ipele-ẹsẹ̀ kí olùlò nìkan (àti onímọ̀-ìtọ́jú wọn níbi tí a bá ti sopọ̀ ní ṣe kedere) lè kà á.",
-      "item4": "<1>Àwọn ìránṣẹ́ tààrà</1> láàrin alábàárà àti onímọ̀-ìtọ́jú <3>kì í lọ sí AI</3>. A ń fi wọn pamọ́, a ń ṣe àṣàwárí wọn ní agbègbè fún àwọn ọ̀rọ̀-àmì ìdààmú, a sì ń fi wọn hàn sí onímọ̀-ìtọ́jú.",
-      "item5": "<1>Àwọn àkọsílẹ̀ ìwé-ìròyìn àti ìrònú ìkọ̀kọ̀</1> ni a ń fi ránṣẹ́ sí AI nìkan nígbà tí olùlò bá fúnra rẹ̀ bẹ̀rẹ̀ ẹ̀yà AI lórí wọn. A kì í fi wọn ránṣẹ́ fún àyẹ̀wò láìfẹ́-kéwe láé."
+      "item3": "A ń fi àkóónú ìyẹ̀wò-ìpò, ìwé-ìròyìn, àti ìrònú ìpilẹ̀ pamọ́ sínú database Theralink, tí ó ní ìdáàmùrè nígbà ìpamọ́, pẹ̀lú ààbò ipele-ẹsẹ̀ kí olùlò nìkan (àti onímọ̀-ìtọ́jú wọn níbi tí a bá ti sopọ̀ ní ṣe kedere) lè kà á."
     },
     "section4": {
       "title": "Ohun Tí AI Kì Í Ṣe"
@@ -976,8 +965,7 @@
       "item5": "Rọ́pò iṣẹ́ pàjáwìrì",
       "item6": "Pín àlàyé ìkọ̀kọ̀ pẹ̀lú àwọn olùlò mìíràn",
       "item7": "Ṣe àyẹ̀wò tàbí àmì ewu ìgbẹ̀mí-ara-ẹni tàbí ìpalára-ara-ẹni",
-      "item8": "Fi ìránṣẹ́ ránṣẹ́ sí àwọn alábàárà ní ipò onímọ̀-ìtọ́jú",
-      "item9": "Kẹ́kọ̀ọ́ láti inú dátà rẹ ní àkókò. Ìbéèrè kọ̀ọ̀kan kò ní ìrántí"
+      "item8": "Fi ìránṣẹ́ ránṣẹ́ sí àwọn alábàárà ní ipò onímọ̀-ìtọ́jú"
     },
     "section5": {
       "title": "Àfiyèsí Ènìyàn",
@@ -1055,7 +1043,6 @@
     "section8": {
       "title": "Ohun Tí A Kì Í Ṣe Láé",
       "bullet1": "A kì í tà tàbí fi dátà ara ẹni kankan sewà.",
-      "bullet2": "A kì í lo àkóónú ìlera ọpọlọ (ìrònú, ìwé-ìròyìn, ìfọ̀rọ̀wérọ̀) láti kọ́ àwọn àwòṣe AI. Àwọn ìfọ̀rọ̀wérọ̀ tí a fi ránṣẹ́ sí olùbá AI kì í pa mọ́ fún ìdáǹdè láti ọ̀dọ̀ olùpèsè àwòṣe.",
       "bullet3": "A kì í pín dátà pẹ̀lú àwọn olùtajà ìpolówó tàbí ìtúpalẹ̀ tí ń kọ́ àkọsílẹ̀ olùlò."
     },
     "section9": {
@@ -1083,11 +1070,7 @@
       "row2Purpose": "Gbígbé í-méèlì ìṣòwò àti ìfọwọ́sí ìdánimọ̀",
       "row2Region": "EU / US (SCCs ní ààyè)",
       "row3Name": "Stripe",
-      "row3Purpose": "Ìsanwó ìforúkọsílẹ̀ onímọ̀-ìtọ́jú (kò sí dátà alábàárà)",
-      "row3Region": "EU / US (SCCs ní ààyè)",
-      "row4Name": "Lovable AI Gateway (Google Gemini)",
-      "row4Purpose": "Àwọn ìdáhùn olùbá AI. Kò sí ìkọ́ni lórí dátà olùlò.",
-      "row4Region": "EU / US (SCCs ní ààyè)"
+      "row3Region": "EU / US (SCCs ní ààyè)"
     },
     "section11": {
       "title": "Tí Nǹkan Kan Bá Ṣìṣe",

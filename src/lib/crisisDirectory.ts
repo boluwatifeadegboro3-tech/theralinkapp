@@ -60,7 +60,8 @@ export function countryFlag(value: string | null | undefined): string {
 /** A dialable link. Keeps a leading + so international numbers still connect. */
 export function telHref(phone: string): string {
   const trimmed = phone.trim();
-  return `tel:${trimmed.startsWith('+') ? '+' : ''}${trimmed.replace(/\D/g, '')}`;
+  // Some national lines start with a star (Chile's *4141); without it the call goes nowhere.
+  return `tel:${/^[+*]/.test(trimmed) ? trimmed[0] : ''}${trimmed.replace(/\D/g, '')}`;
 }
 
 // Countries where 112 reaches the emergency services.
@@ -88,7 +89,7 @@ export function emergencyNumberFor(country: string | null | undefined): string |
 const digits = (phone: string | null) => (phone ?? '').replace(/\D/g, '');
 
 /**
- * Stored numbers known to be wrong or replaced, checked 2026-12-22. Applied when
+ * Stored numbers known to be wrong or replaced, checked 2026-12-23. Applied when
  * rows are read, so a person in crisis never sees the old one even if the
  * database has not been updated yet. `null` hides the row.
  */
@@ -101,6 +102,45 @@ const CORRECTIONS: Record<string, Partial<CrisisRow> | null> = {
   'CA:18334564566': { title: '9-8-8: Suicide Crisis Helpline', description: 'Call or text, 24 hours a day, in English and French.', phone: '988', url: 'https://988.ca' },
   // Current toll-free 24-hour number. https://lifeline-international.com/member/nigeria-surpin/
   'NG:2348062106493': { phone: '+234 800 078 7746' },
+  // https://www.moh.gov.sg/seeking-healthcare/find-a-facility-or-service/mental-health-services/
+  'SG:18002214444': { phone: '1767' },
+  // https://befrienders.org.my/
+  'MY:60379568145': { description: 'Free emotional support, 24 hours a day.', phone: '03-7627 2929' },
+  // https://telljp.com/tell-hours/
+  'JP:0357740992': { description: 'Free support in English. Open every day from 9am, and all night from Saturday to Monday.', phone: '0800-300-8355' },
+  // Into The Light does not run a phone line; this is the health ministry's.
+  // https://kesprimkom.kemkes.go.id (FAQ Layanan Hotline Healing119.id)
+  'ID:622178845555': { title: 'Healing119.id', description: 'Free health ministry crisis line. Call 119, then choose extension 8.', phone: '119', url: 'https://www.healing119.id' },
+  // The old number was incomplete. https://help.unhcr.org/egypt/en/health-services/mental-health/
+  'EG:207621602': { title: 'General Secretariat of Mental Health', description: 'National psychological support line.', phone: '16328' },
+  // One national number since 1 May 2025. https://en.nhc.gov.cn/2025-02/14/c_86389.htm
+  'CN:01082951332': { title: 'National mental health support line', description: 'Psychological support and crisis help, in every province.', phone: '12356' },
+  // https://www.ventanillaunicasocial.gob.cl/ficha/310/fono-prevencion-suicidio
+  'CL:6003607777': { title: 'Línea de Prevención del Suicidio', description: 'Free, 24 hours a day, from a mobile. From a landline call 600 360 7777.', phone: '*4141' },
+  // iCall is not open at night. https://pib.gov.in/PressReleasePage.aspx?PRID=1866498
+  'IN:9152987821': { title: 'Tele-MANAS', description: 'Free government mental health line, 24 hours a day, in many languages.', phone: '14416' },
+  // Opened September 2025. https://portugal.gov.pt/pt/gc25/comunicacao/noticias/nova-linha-de-prevencao-do-suicidio-entra-em-funcionamento
+  'PT:213544545': { title: 'Linha Nacional de Prevenção do Suicídio', description: 'Free, 24 hours a day.', phone: '1411' },
+  // https://www.sanidad.gob.es/linea024/home.htm
+  'ES:717003717': { title: 'Línea 024', description: 'Free national suicide prevention line, 24 hours a day.', phone: '024' },
+  // https://www.info.gouv.fr/actualite/3114-le-numero-national-de-prevention-du-suicide-a-composer
+  'FR:0972394050': { title: '3114, prévention du suicide', description: 'Free national suicide prevention line, 24 hours a day.', phone: '3114', url: 'https://3114.fr' },
+  // https://gna.org.gh/2026/09/suicide-prevention-must-be-part-of-everyday-conversations-gasp/
+  'GH:233302662626': { description: 'Free national helpline.', phone: '0800 678 678' },
+  // https://vietnamnews.vn/society/1717892/the-lifesaving-power-of-a-phone-call.html
+  'VN:1800599920': { title: 'Ngày Mai', description: 'Emotional support from trained volunteers. Not open at all hours.', phone: '096 306 1414' },
+  // The older number keeps daytime hours; 937 is answered day and night. https://www.emro.who.int/mhps/mental_health_professionals.html
+  'SA:920033360': { title: 'Ministry of Health', description: 'Answered 24 hours a day. For a psychological consultation in the daytime, call 920033360.', phone: '937' },
+  // https://gulfnews.com/lifestyle/you-do-not-have-to-cope-alone-10-free-uae-mental-health-services-1.500462890
+  'AE:8004673': { title: 'National mental support line', description: 'Free support by call or WhatsApp, 8am to 8pm.' },
+  // https://mb.com.ph/2026/01/03/doh-nearly-1000-callers-seek-help-from-mental-health-hotline
+  'PH:09175584673': { title: 'NCMH Crisis Hotline', description: '24 hours a day. From a landline you can also call 1553.', phone: '0917 899 8727' },
+  // https://findahelpline.com/organizations/1323
+  'TH:027136793': { title: 'Department of Mental Health hotline', description: 'Free, 24 hours a day.', phone: '1323' },
+  // https://www.minsalud.gov.co/salud/publica/salud-mental/Paginas/linea-106.aspx
+  'CO:106': { description: 'Free national mental health line, 24 hours a day.' },
+  // The number listed answers in French; Dutch speakers have their own line.
+  'BE:080032123': { description: 'In French, 24 hours a day. In Dutch, call 1813.' },
 };
 
 function siteKey(url: string | null | undefined): string | null {
