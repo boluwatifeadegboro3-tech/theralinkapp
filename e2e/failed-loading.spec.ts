@@ -131,7 +131,7 @@ test("a therapist's private notes are never written where the client can read th
   const saved = page.waitForRequest((r) => r.url().includes('/rpc/save_therapist_client_private_details'));
   const skip = page.getByRole('button', { name: /skip tour/i });
   await page.addLocatorHandler(skip, async () => { await skip.click(); });
-  await expect(page.getByText('Sam from Tuesdays').first()).toBeVisible({ timeout: 20000 });
+  await expect(page.getByText('Sam from Tuesdays').filter({ visible: true }).first()).toBeVisible({ timeout: 20000 });
   await page.locator('summary', { hasText: /milestones/i }).click();
   await page.getByRole('button', { name: /Slept through the night/ }).click();
   expect((await saved).postDataJSON()).toMatchObject({
