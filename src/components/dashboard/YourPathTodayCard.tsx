@@ -5,6 +5,7 @@ import { invokeFn } from "@/lib/invokeFn";
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Check, ChevronRight, Sunrise, Sun, CloudSun, Moon, Pencil, X, MessageCircle, UserRound, Compass, TrendingUp } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
@@ -332,6 +333,7 @@ const FEELING_TO_HELPFUL: Record<FeelingKey, boolean> = {
 };
 
 function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
+  const say = useSay();
   const { t } = useTranslation('dashboard');
   const helpedTitles = useHelpedStepTitles();
   const navigate = useNavigate();
@@ -561,7 +563,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               <button
                 type="button"
                 onClick={() => void removeCarrying(item)}
-                aria-label={`Remove ${item.label}`}
+                aria-label={say('Remove {{name}}', { name: item.label })}
                 className="w-4 h-4 rounded-full flex items-center justify-center hover:bg-primary/15"
               >
                 <X className="h-3 w-3" />
@@ -574,7 +576,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               onClick={() => setCarryingOpen(true)}
               className="inline-flex items-center rounded-full border border-border bg-muted px-2.5 py-0.5 text-caption font-medium text-foreground/80"
             >
-              View all
+              {say('View all')}
             </button>
           )}
         </div>
@@ -750,7 +752,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                           <div className="min-w-0 flex-1">
                             {isNext && (
                               <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-forest">
-                                {[t('todaysFocus.path.next', 'Next'), r.duration_min ? `${r.duration_min} min` : null].filter(Boolean).join(' · ')}
+                                {[t('todaysFocus.path.next', 'Next'), r.duration_min ? say('{{minutes}} min', { minutes: r.duration_min }) : null].filter(Boolean).join(' · ')}
                               </p>
                             )}
                             <p className={`leading-snug ${done ? 'text-[14.5px] text-muted-foreground line-through decoration-muted-foreground/50' : isNext ? 'mt-0.5 text-[16px] font-semibold text-foreground' : 'text-[14.5px] font-medium text-foreground'}`}>
