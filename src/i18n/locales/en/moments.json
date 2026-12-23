@@ -673,6 +673,7 @@
     "kicker": "Overthinking · 3 short steps"
   },
   "overwhelmed": {
+    "notSaved": "We couldn't save this, but you can carry on.",
     "settleHeading": "Slow your breath first.",
     "offloadHeadingPlain": "What is loudest",
     "offloadHeadingEmphasis": "right now",
@@ -924,6 +925,7 @@
     "skipStep": "Skip this step",
     "breatheIn": "Breathe in",
     "breatheOut": "Breathe out",
+    "whoSees": "If you have a therapist, they only see this if you chose to share your writing.",
     "privateNote": "If you're connected to a therapist, they can see this, and you can make any entry private later. If you're not, only you can see it.",
     "finish": "Finish this Moment",
     "paused": "You can stop here. No need to force an exercise.",

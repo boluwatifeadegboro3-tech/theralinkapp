@@ -1033,7 +1033,7 @@
       "bullet2": "<1>Two-step verification (TOTP):</1> Available to every account from the security section of the Profile page. Strongly recommended for any account that holds client data.",
       "bullet3": "<1>No anonymous signups.</1> Email and password, or Google sign-in.",
       "bullet4": "<1>Session control:</1> You can sign out of all other devices at any time from the security section of your Profile page.",
-      "bullet5": "<1>Sharing with a therapist:</1> Everything you write is private to you until you connect a therapist. When you accept a therapist, your check ins become visible to that therapist so they have context from the start. Journal entries and reflections stay private unless you share them one by one, and ending the connection stops the sharing.",
+      "bullet5": "<1>Sharing with a therapist:</1> Everything you write is private to you until you choose to share it. After you connect with a therapist, we ask what they may see, and nothing is shared until you answer. You can change this at any time in Privacy, keep single entries private, and stop all sharing by ending the connection. If something you write suggests you may be in danger, your therapist may get a safety alert.",
       "bullet6": "<1>Inactive-account retention:</1> Accounts that are inactive for 24 months are soft-deleted, with a 30-day grace period before permanent removal. Clients are emailed before either step."
     },
     "section7": {

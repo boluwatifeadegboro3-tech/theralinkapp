@@ -19,7 +19,7 @@ export default function Grief() {
           optionKeywords: [['died', 'death', 'passed', 'funeral', 'mum', 'dad', 'grandma', 'grandad', 'nan'], ['relationship', 'ex', 'breakup', 'divorce', 'friendship', 'ended'], ['pet', 'dog', 'cat', 'horse', 'rabbit'], ['plan', 'life', 'job', 'move', 'health', 'future', 'changed', 'home']],
         },
         { icon: Waves, label: 'Let the wave be here', body: 'Say quietly: "This is a wave of missing them. It will ease." You do not have to push it away.', forOption: [0, 2], durationSeconds: 25 },
-        { icon: PenLine, label: 'Write to them', body: 'Tell them one thing about today, or something you did not get to say. It stays private.', kind: 'write', field: 'letter', placeholder: 'I wanted to tell you…', forOption: [0, 1, 2] },
+        { icon: PenLine, label: 'Write to them', body: 'Tell them one thing about today, or something you did not get to say.', kind: 'write', field: 'letter', placeholder: 'I wanted to tell you…', forOption: [0, 1, 2] },
         { icon: Sprout, label: 'A way to carry them', body: 'Choose one small thing this week that keeps the bond: their song, a recipe, a place they loved, or saying their name to someone.', onlyFor: [0, 2], doneLabel: 'I have one', waitForTap: true },
         { icon: Sun, label: 'Something just for you', body: 'Choose one small thing this week that is about your life now: a walk, a class, time with a friend.', onlyFor: [1], doneLabel: 'I have one', waitForTap: true },
         { icon: Compass, label: 'What is still possible', body: 'Name one thing that still matters to you in how things are now.', kind: 'write', field: 'possible', placeholder: 'What still matters is…', onlyFor: [3] },

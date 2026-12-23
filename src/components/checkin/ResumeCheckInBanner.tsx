@@ -41,7 +41,8 @@ function readActivePlan(): ActivePlan | null {
   }
 }
 
-const HIDDEN_PATHS = ['/check-in'];
+// Not while someone is writing: it floats over the page's own Save button.
+const HIDDEN_PATHS = ['/check-in', '/journal/new'];
 
 export function ResumeCheckInBanner() {
   const location = useLocation();
