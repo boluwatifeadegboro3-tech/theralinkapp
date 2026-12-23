@@ -237,7 +237,25 @@
       "Làm theo từng gợi ý khi nó xuất hiện, từ chân lên đến trán.",
       "Chỉ cần chú ý và giải tỏa căng thẳng ở nơi được chỉ dẫn — không cần nhập hay chạm gì cả.",
       "Tự tiến tới sau mỗi bộ đếm giờ ngắn."
-    ]
+    ],
+    "v2": {
+      "inDanger": "Đang gặp nguy hiểm?",
+      "notSafe": "Tôi không an toàn",
+      "notSafeSub": "Nhận trợ giúp ngay từ những người có thể giúp hôm nay",
+      "howNow": "Bây giờ bạn cảm thấy thế nào?",
+      "calmer": "Bình tĩnh hơn",
+      "same": "Gần như vậy",
+      "stillBad": "Vẫn tệ",
+      "forFour": "chậm rãi, đếm đến 4",
+      "forSix": "chậm rãi, đếm đến 6",
+      "breatheIn": "Hít vào",
+      "breatheOut": "Thở ra",
+      "next": "Tiếp",
+      "done": "Hoàn thành",
+      "pause": "Tạm dừng",
+      "resume": "Tiếp tục",
+      "getHelpNow": "Nhận trợ giúp ngay"
+    }
   },
   "analysis.fallbackOpening": "Mình đang lắng nghe bạn. Chia sẻ những gì đang diễn ra bên trong cần rất nhiều can đảm. Hãy cùng nhau giải quyết việc này. điều gì đang khiến bạn cảm thấy quá sức ngay lúc này?",
   "analysis.fallbackReply1": "Nghe có vẻ thực sự nặng nề. Khi nào bạn sẵn sàng, mình muốn nghe thêm về điều đó.",

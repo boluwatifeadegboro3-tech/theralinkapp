@@ -540,6 +540,18 @@
       }
     },
     "finalHeading": "Wetara ụlọ ọrụ gị Theralink",
-    "finalBody": "Theralink abụghị ọrụ mberede. A na-egosi ndị otu ụzọ enyemaka ngwa ngwa mpaghara mgbe niile."
+    "finalBody": "Theralink abụghị ọrụ mberede. A na-egosi ndị otu ụzọ enyemaka ngwa ngwa mpaghara mgbe niile.",
+    "v2": {
+      "step2Title": "Kpọọ ndị gị ọnụ"
+    }
+  },
+  "clientLanding": {
+    "forTherapists": "Abụ m ọgụgụ isi",
+    "forOrganisations": "Maka ụlọ ọrụ",
+    "orgsTitle": "Maka ụlọ ọrụ",
+    "endTitle": "Ị gaghị"
+  },
+  "therapistLanding": {
+    "trust1": "Nzuzo na nchekwa"
   }
 }

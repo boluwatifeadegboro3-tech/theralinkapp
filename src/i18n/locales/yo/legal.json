@@ -89,7 +89,8 @@
     "section13Title": "13. Kàn Sí Wa",
     "section13Intro": "Tí o bá ní ìbéèrè nípa ìlànà yìí tàbí dátà rẹ:",
     "section13Email": "Í-méèlì: <1>info@theralinkapp.me</1>",
-    "section13Location": "Ipò: United Kingdom"
+    "section13Location": "Ipò: United Kingdom",
+    "section8TherapistTitle": "Onímọ̀-Ìtọ́jú Rẹ"
   },
   "terms": {
     "brandName": "Theralink",
@@ -1096,5 +1097,10 @@
       "title": "O Nílò Ìrànlọ́wọ́?",
       "body": "Àwọn ìbéèrè nípa ìpamọ́ tàbí ààbò? Kàn sí wa ní <1>info@theralinkapp.me</1>. O tún lè ka <2>Àwọn Ìbéèrè Nípa Ààbò</2>."
     }
+  },
+  "legalPage": {
+    "dangerLead": "Ṣé o wà nínú ewu báyìí?",
+    "dangerLink": "Gba ìrànlọ́wọ́ báyìí",
+    "privacy": "Ìlànà Ìpamọ́"
   }
 }

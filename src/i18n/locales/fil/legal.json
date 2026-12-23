@@ -89,7 +89,8 @@
     "section13Title": "13. Makipag-ugnayan",
     "section13Intro": "Kung may mga tanong ka tungkol sa patakarang ito o sa iyong data:",
     "section13Email": "Email: <1>info@theralinkapp.me</1>",
-    "section13Location": "Lokasyon: United Kingdom"
+    "section13Location": "Lokasyon: United Kingdom",
+    "section8TherapistTitle": "Ang iyong therapist"
   },
   "terms": {
     "brandName": "Theralink",
@@ -1096,5 +1097,10 @@
       "title": "Kailangan mo ng tulong?",
       "body": "May mga tanong tungkol sa privacy o seguridad? Makipag-ugnayan sa amin sa <1>info@theralinkapp.me</1>. Maaari mo ring basahin ang <2>FAQ sa Seguridad</2>."
     }
+  },
+  "legalPage": {
+    "dangerLead": "Nasa panganib ka ba ngayon?",
+    "dangerLink": "Humingi ng tulong ngayon",
+    "privacy": "Patakaran sa Privacy"
   }
 }

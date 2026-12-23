@@ -273,11 +273,19 @@
       "shout": "Shout: Wyślij SMS HELLO na numer 85258",
       "international": "Międzynarodowo: odwiedź /get-help",
       "viewAllResources": "Zobacz wszystkie zasoby kryzysowe",
-      "continueAnyway": "Mimo to kontynuuj rozmowę z Thera"
+      "continueAnyway": "Mimo to kontynuuj rozmowę z Thera",
+      "notMonitored": "Nikt w Theralink nie śledzi tej rozmowy i nikt się z Tobą nie skontaktuje. Skontaktuj się teraz z jednym z tych miejsc. Są tam ludzie, którzy mogą pomóc.",
+      "therapistNote": "Jeśli będziesz kontynuować, Twój terapeuta dostanie krótką notatkę, że być może jest Ci ciężko. Może ją zobaczyć dopiero po kilku godzinach lub dniach."
     },
     "newChatLabel": "Nowa rozmowa",
     "historyLabel": "Historia",
     "notCrisisNote": "Thera nie jest usługą kryzysową.",
     "getHelpLink": "Uzyskaj pomoc teraz"
+  },
+  "crisisWatch": {
+    "body": "Część tego, co napisałeś/aś, brzmi bardzo ciężko. Nie musisz dźwigać tego w pojedynkę: ktoś może z Tobą porozmawiać już teraz."
+  },
+  "remembered": {
+    "ask": "Jak poszło?"
   }
 }

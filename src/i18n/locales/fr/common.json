@@ -29,7 +29,8 @@
     "reflections": "Réflexions",
     "progress": "Progrès",
     "history": "Historique",
-    "getHelpNow": "Obtenir de l’aide maintenant"
+    "getHelpNow": "Obtenir de l’aide maintenant",
+    "talkToThera": "En parler"
   },
   "myTherapist": {
     "title": "Mon Thérapeute",
@@ -101,7 +102,12 @@
     "requestReschedule": "Demander un report",
     "reschedulingSession": "Report de votre séance du {{date}} — choisissez un nouveau créneau ci-dessous.",
     "cancelReschedule": "Annuler",
-    "loadErrorDescription": "Une erreur s'est produite lors du chargement de votre connexion avec le thérapeute. Veuillez réessayer."
+    "loadErrorDescription": "Une erreur s'est produite lors du chargement de votre connexion avec le thérapeute. Veuillez réessayer.",
+    "cancelSession": "Annuler la séance",
+    "doneHeading": "Fait",
+    "requestPanel": {
+      "kicker": "Demander une séance"
+    }
   },
   "actions": {
     "save": "Enregistrer",
@@ -258,6 +264,12 @@
     "progress": {
       "title": "Progrès et analyses",
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
+    },
+    "therapistConsole": {
+      "title": "Console thérapeute"
+    },
+    "eveningRitual": {
+      "title": "Détente du soir"
     }
   },
   "questionnaireQuestions": {
@@ -347,7 +359,12 @@
       "title": "Contactez-nous",
       "description": "Une question sur Theralink ? Contactez notre équipe — nous répondons généralement dans la journée ouvrée."
     },
-    "openTicket": "Ouvrir un ticket de support"
+    "openTicket": "Ouvrir un ticket de support",
+    "dangerLead": "En danger en ce moment ?",
+    "quick": {
+      "orgsTitle": "Pour les organisations"
+    },
+    "dangerLink": "Obtenir de l'aide maintenant"
   },
   "unsubscribePage": {
     "title": "Se désabonner des emails Theralink",
@@ -460,6 +477,18 @@
     "meta": {
       "title": "Guide d'utilisation",
       "description": "Une présentation complète de tout ce que propose Theralink : outils thérapeutiques, programmes guidés, Thera AI, soutien professionnel, progrès et plus."
+    },
+    "v2": {
+      "crisisPrompt": "En danger en ce moment ?",
+      "crisisLink": "Obtenir de l'aide maintenant",
+      "items": {
+        "getHelp": {
+          "title": "Obtenir de l'aide maintenant"
+        },
+        "findTherapist": {
+          "title": "Trouver un thérapeute"
+        }
+      }
     }
   },
   "becomeTherapistPage": {
@@ -830,5 +859,13 @@
     "again": "Recommencer",
     "disclaimer": "Theralink n'est pas un service d'urgence. Si vous risquez de vous blesser ou de blesser quelqu'un,",
     "disclaimerLink": "trouvez de l'aide urgente maintenant"
+  },
+  "smartSearch": {
+    "crisisBody": "Si vous n'êtes peut-être pas en sécurité, de vraies personnes peuvent vous aider dès maintenant, à toute heure.",
+    "getHelp": "Obtenir de l'aide maintenant",
+    "talkThera": "En parler avec Thera"
+  },
+  "selfHarmHelpNote": {
+    "link": "Obtenir de l'aide maintenant"
   }
 }

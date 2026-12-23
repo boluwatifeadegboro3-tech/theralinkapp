@@ -89,7 +89,8 @@
     "section13Title": "13. Contatti",
     "section13Intro": "Per domande su questa informativa o sui tuoi dati:",
     "section13Email": "Email: <1>info@theralinkapp.me</1>",
-    "section13Location": "Sede: Regno Unito"
+    "section13Location": "Sede: Regno Unito",
+    "section8TherapistTitle": "Il tuo terapeuta"
   },
   "terms": {
     "brandName": "Theralink",
@@ -1096,5 +1097,9 @@
       "title": "Hai bisogno di aiuto?",
       "body": "Domande sulla privacy o sulla sicurezza? Contattaci all'indirizzo <1>info@theralinkapp.me</1>. Puoi anche leggere le <2>FAQ sulla sicurezza</2>."
     }
+  },
+  "legalPage": {
+    "dangerLead": "In pericolo in questo momento?",
+    "dangerLink": "Chiedi aiuto ora"
   }
 }

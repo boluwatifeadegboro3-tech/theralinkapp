@@ -273,11 +273,19 @@
       "shout": "Shout: 85258'e HELLO yaz",
       "international": "Uluslararası: /get-help adresini ziyaret et",
       "viewAllResources": "Tüm Kriz Kaynaklarını Gör",
-      "continueAnyway": "Yine de Thera ile sohbete devam et"
+      "continueAnyway": "Yine de Thera ile sohbete devam et",
+      "notMonitored": "Theralink'te kimse bu konuşmayı izlemiyor ve kimse sizinle iletişime geçmeyecek. Lütfen şimdi bunlardan biriyle iletişime geçin. Yardım edebilecek insanlardır.",
+      "therapistNote": "Devam ederseniz terapistiniz, zorlanıyor olabileceğinize dair kısa bir not alacak. Notu saatler ya da günler boyunca görmeyebilir."
     },
     "newChatLabel": "Yeni sohbet",
     "historyLabel": "Geçmiş",
     "notCrisisNote": "Thera bir kriz hizmeti değildir.",
     "getHelpLink": "Şimdi yardım al"
+  },
+  "crisisWatch": {
+    "body": "Yazdıklarınızın bir kısmı çok ağır görünüyor. Bunu tek başınıza taşımak zorunda değilsiniz: biri şu anda sizinle konuşabilir."
+  },
+  "remembered": {
+    "ask": "Nasıl geçti?"
   }
 }

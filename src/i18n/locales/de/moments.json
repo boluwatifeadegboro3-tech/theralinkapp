@@ -105,7 +105,11 @@
       "low": "als ich niedergeschlagen war",
       "lonely": "als ich einsam war",
       "panicky": "als ich in Panik war"
-    }
+    },
+    "notSafe": "Ich bin nicht sicher",
+    "notSafeSub": "Jetzt Hilfe holen, bei Menschen, die heute helfen können",
+    "sameCard": "Ungefähr gleich",
+    "howAreYouNowTitle": "Wie geht es dir jetzt?"
   },
   "actions": {
     "spiralling": {
@@ -528,7 +532,10 @@
     "tryGrounding": "Erdung versuchen",
     "talkToThera": "Sprich mit Thera",
     "done": "Du hast es ein Stück verlangsamt.",
-    "howItWorks": "Benenne, was dich umkreist, entscheide, ob es jetzt deine Aufmerksamkeit braucht oder warten kann, und verlangsame dann für ein paar Runden deine Atmung. Angst lässt oft nach, sobald der Gedanke einen Ort hat, an den er gehen kann."
+    "howItWorks": "Benenne, was dich umkreist, entscheide, ob es jetzt deine Aufmerksamkeit braucht oder warten kann, und verlangsame dann für ein paar Runden deine Atmung. Angst lässt oft nach, sobald der Gedanke einen Ort hat, an den er gehen kann.",
+    "privateLine": "Nur für Sie sichtbar.",
+    "urgentHelp": "Sofortige Hilfe holen",
+    "tryGroundingInstead": "Versuch stattdessen Erdung"
   },
   "numb": {
     "headingPlain": "Taubheit ist Schutz.",
@@ -638,7 +645,8 @@
       "stepDefault": "Trink ein Glas Wasser und tu dann die eine Sache, die bereits vor dir liegt.",
       "why": "Klein anzufangen reicht im Moment."
     },
-    "howItWorks": "Zuerst ein langsamer, gleichmäßiger Atemzug im Takt des wachsenden und schrumpfenden Kreises — kein Nachdenken nötig. Danach legst du ab, was dich belastet, und wir helfen dir, nur eine Sache zum Anfangen auszuwählen."
+    "howItWorks": "Zuerst ein langsamer, gleichmäßiger Atemzug im Takt des wachsenden und schrumpfenden Kreises — kein Nachdenken nötig. Danach legst du ab, was dich belastet, und wir helfen dir, nur eine Sache zum Anfangen auszuwählen.",
+    "resumeTitle": "Ich bin überfordert"
   },
   "spiralling": {
     "heading": "Lass uns das gemeinsam verlangsamen",
@@ -651,7 +659,8 @@
     "talkToThera": "Sprich mit Thera",
     "done": "Das waren {{target}} Runden.",
     "doneBody": "Bemerk deine Schultern. Bemerk deinen Kiefer.",
-    "howItWorks": "Das ist die 4-7-8-Atmung: 4 Sekunden einatmen, 7 Sekunden halten, 8 Sekunden ausatmen. Das lange Ausatmen verlangsamt deinen Herzschlag und signalisiert deinem Körper, dass es sicher ist, aufzuhören zu kreisen."
+    "howItWorks": "Das ist die 4-7-8-Atmung: 4 Sekunden einatmen, 7 Sekunden halten, 8 Sekunden ausatmen. Das lange Ausatmen verlangsamt deinen Herzschlag und signalisiert deinem Körper, dass es sicher ist, aufzuhören zu kreisen.",
+    "line": "Nichts zu entscheiden. Folg einfach dem Kreis."
   },
   "grief": {
     "heading": "Trauer kommt in Wellen, nicht in Phasen",
@@ -834,7 +843,9 @@
     "skipStep": "Schritt überspringen",
     "breatheIn": "Einatmen",
     "breatheOut": "Ausatmen",
-    "privateNote": "Nur Sie können dies sehen, es sei denn, Sie teilen es."
+    "privateNote": "Nur Sie können dies sehen, es sei denn, Sie teilen es.",
+    "next": "Weiter",
+    "somethingElse": "Etwas anderes"
   },
   "racing_heart": {
     "headingPlain": "Ihr Herz rast.",
@@ -914,5 +925,8 @@
     "count": "Atemzug {{n}} von {{total}}",
     "continue": "Weiter",
     "skip": "Atemübung überspringen"
+  },
+  "makeOwn": {
+    "getHelp": "Jetzt Hilfe holen"
   }
 }

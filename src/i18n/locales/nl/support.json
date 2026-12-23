@@ -273,11 +273,19 @@
       "shout": "Shout: sms HELLO naar 85258",
       "international": "Internationaal: bezoek /get-help",
       "viewAllResources": "Bekijk Alle Crisishulpbronnen",
-      "continueAnyway": "Toch verdergaan met chatten met Thera"
+      "continueAnyway": "Toch verdergaan met chatten met Thera",
+      "notMonitored": "Niemand bij Theralink kijkt mee met dit gesprek en niemand neemt contact met je op. Neem nu contact op met een van deze. Het zijn mensen die kunnen helpen.",
+      "therapistNote": "Als je doorgaat, krijgt je therapeut een kort bericht dat je het misschien moeilijk hebt. Het kan uren of dagen duren voor dat gezien wordt."
     },
     "newChatLabel": "Nieuwe chat",
     "historyLabel": "Geschiedenis",
     "notCrisisNote": "Thera is geen crisisdienst.",
     "getHelpLink": "Nu hulp krijgen"
+  },
+  "crisisWatch": {
+    "body": "Een deel van wat je schreef klinkt heel zwaar. Je hoeft het niet alleen te dragen: iemand kan nu met je praten."
+  },
+  "remembered": {
+    "ask": "Hoe ging het?"
   }
 }

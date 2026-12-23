@@ -207,7 +207,8 @@
     "engagementLow": "Lav",
     "clientFallback": "Klient",
     "external": "Ekstern",
-    "assignExercise": "Tildel øvelse"
+    "assignExercise": "Tildel øvelse",
+    "lastCheckInAgo": "Tjekkede ind {{time}}"
   },
   "clientDetail": {
     "openWorkspace": "Arbejdsområde",
@@ -313,6 +314,10 @@
         "safety": "Sikkerhedsovervejelser",
         "goals": "Mål for terapien"
       }
+    },
+    "notesAndPlan": "Arbejdsområde",
+    "panel": {
+      "assignExercise": "Tildel øvelse"
     }
   },
   "invitationsPage": {
@@ -332,7 +337,8 @@
       "declined": "Afvist",
       "expired": "Udløbet",
       "cancelled": "Annulleret"
-    }
+    },
+    "kicker": "Din terapeut"
   },
   "invitationPage": {
     "pageTitle": "Terapeutinvitation · Theralink",
@@ -686,7 +692,10 @@
       "markComplete": "Markér som gennemført",
       "completeAndNotes": "Afslut og tilføj noter"
     },
-    "exportSummary": "Eksportér resumé"
+    "exportSummary": "Eksportér resumé",
+    "sections": {
+      "copingPlanHint": "Til sværere øjeblikke"
+    }
   },
   "availability": {
     "title": "Ugentlig tilgængelighed",
@@ -876,7 +885,10 @@
     "subheading": "Følg reflektioner, opgaver og engagement på tværs af din klientportefølje.",
     "recentAssignments": "Seneste opgaver",
     "noAssignments": "Ingen opgaver endnu.",
-    "clientFallback": "Klient"
+    "clientFallback": "Klient",
+    "status": {
+      "done": "Færdig"
+    }
   },
   "boundariesCard": {
     "heading": "Grænser og model mellem sessioner",
@@ -1014,7 +1026,9 @@
     "lastActivityLine": "{{reason}} · Seneste aktivitet {{time}}",
     "view": "Se",
     "chatAria": "Chat med {{name}}",
-    "showLess": "Vis mindre"
+    "showLess": "Vis mindre",
+    "tagLowEngagement": "Lavt engagement",
+    "noCheckInsYet": "Ingen tjek-ind-data tilgængelige endnu."
   },
   "credentialReverificationBanner": {
     "title": "Kvalifikationer under genverifikation",
@@ -1252,7 +1266,8 @@
     ],
     "copyLink": "Kopiér link",
     "linkCopied": "Link kopieret",
-    "linkCopiedBody": "Din klient kan åbne denne øvelse med det samme efter at have logget ind."
+    "linkCopiedBody": "Din klient kan åbne denne øvelse med det samme efter at have logget ind.",
+    "previewFrom": "Fra din terapeut"
   },
   "therapistAdminView": {
     "title": "Administration",
@@ -1605,7 +1620,9 @@
       "warm": "Varm",
       "direct": "Direkte",
       "playful": "Legende"
-    }
+    },
+    "accepting": "Tager imod nye klienter",
+    "notAccepting": "Tager ikke nye klienter"
   },
   "therapistRequestsView": {
     "title": "Anmodninger, der kræver svar",
@@ -1667,7 +1684,8 @@
     "saveFailedTitle": "Fejl",
     "saveFailedDesc": "Kunne ikke gemme profilen.",
     "savedTitle": "Gemt",
-    "savedDesc": "Profilen er opdateret."
+    "savedDesc": "Profilen er opdateret.",
+    "deleteAccount": "Slet konto"
   },
   "therapistSidebar": {
     "groups": {
@@ -2879,15 +2897,24 @@
   "flagConcernDialog": {
     "eyebrow": "Klinisk bekymring",
     "title": "Markér en bekymring om {{name}}",
-    "description": "Beskriv, hvad der bekymrer dig. Dette opretter en risikomarkering, der gennemgås sammen med systemregistrerede advarsler — {{name}} får ikke direkte besked.",
+    "description": "Dette sætter et sikkerhedsflag på journalen for {{name}} som en påmindelse til dig. {{name}} kan ikke se det. Ingen hos Theralink følger op på det, så hvis nogen kan være i fare, skal du selv handle.",
     "noteLabel": "Hvad bekymrer dig?",
     "notePlaceholder": "fx klienten beskrev en følelse af håbløshed og trak sig fra planer, de havde set frem til…",
     "cancel": "Annullér",
     "submit": "Markér en bekymring",
     "sending": "Markerer…",
     "successTitle": "Bekymring markeret",
-    "successDesc": "Din note om {{name}} er registreret som en risikomarkering til gennemgang.",
+    "successDesc": "Flaget er på journalen for {{name}}. Ingen hos Theralink følger op på det, så tag selv det næste skridt.",
     "errorTitle": "Kunne ikke markere bekymringen",
     "errorDesc": "Prøv venligst igen. Hvis det bliver ved med at ske, kontakt support."
+  },
+  "therapistSaved": {
+    "statusDone": "Færdig"
+  },
+  "therapistRow": {
+    "notTaking": "Tager ikke nye klienter"
+  },
+  "practiceSuggestions": {
+    "done": "Færdig"
   }
 }

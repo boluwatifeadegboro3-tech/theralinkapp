@@ -89,7 +89,8 @@
     "section13Title": "13. التواصل",
     "section13Intro": "إذا كانت لديك أسئلة حول هذه السياسة أو بياناتك:",
     "section13Email": "البريد الإلكتروني: <1>info@theralinkapp.me</1>",
-    "section13Location": "الموقع: المملكة المتحدة"
+    "section13Location": "الموقع: المملكة المتحدة",
+    "section8TherapistTitle": "معالجك"
   },
   "terms": {
     "brandName": "Theralink",
@@ -1096,5 +1097,10 @@
       "title": "بحاجة إلى مساعدة؟",
       "body": "أسئلة حول الخصوصية أو الأمان؟ تواصل معنا عبر <1>info@theralinkapp.me</1>. يمكنك أيضًا قراءة <2>الأسئلة الشائعة حول الأمان</2>."
     }
+  },
+  "legalPage": {
+    "dangerLead": "هل أنت في خطر الآن؟",
+    "dangerLink": "احصل على المساعدة الآن",
+    "privacy": "سياسة الخصوصية"
   }
 }

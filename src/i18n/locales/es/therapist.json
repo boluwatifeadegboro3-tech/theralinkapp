@@ -84,7 +84,9 @@
     "sortAria": "Ordenar clientes por",
     "sortLastActive": "Actividad reciente",
     "sortRiskSeverity": "Gravedad de riesgo",
-    "sortName": "Nombre (A–Z)"
+    "sortName": "Nombre (A–Z)",
+    "filterLowEngagement": "Baja participación",
+    "lastCheckInAgo": "Check-in {{time}}"
   },
   "clientDetail": {
     "openWorkspace": "Espacio de Trabajo",
@@ -189,6 +191,11 @@
         "safety": "Consideraciones de seguridad",
         "goals": "Objetivos de la terapia"
       }
+    },
+    "flagConcern": "Marcar una preocupación",
+    "notesAndPlan": "Espacio de trabajo",
+    "panel": {
+      "assignExercise": "Asignar ejercicio"
     }
   },
   "invite": {
@@ -320,7 +327,10 @@
     "aiDraftReady": "Borrador de IA listo. Edita según sea necesario.",
     "draftFailedFallback": "No se pudo generar el borrador",
     "customThemePlaceholder": "Añade tu propio tema…",
-    "noDetailsRecorded": "No se registraron detalles."
+    "noDetailsRecorded": "No se registraron detalles.",
+    "crisisFlagPrompt": {
+      "flagConcern": "Marcar una preocupación"
+    }
   },
   "sessionPrep": {
     "title": "Prep. de Sesión con IA",
@@ -455,7 +465,12 @@
       "noteOnly": "Nota escrita",
       "stress": "Estrés {{n}}",
       "sleep": "Sueño {{n}}/5",
-      "energy": "Energía {{n}}/5"
+      "energy": "Energía {{n}}/5",
+      "noCheckIns": "Aún no ha compartido registros."
+    },
+    "flagConcern": "Marcar una preocupación",
+    "sections": {
+      "copingPlanHint": "Para los momentos más difíciles"
     }
   },
   "availability": {
@@ -760,7 +775,8 @@
       "expired": "Expirada",
       "cancelled": "Cancelada"
     },
-    "back": "Volver"
+    "back": "Volver",
+    "kicker": "Tu terapeuta"
   },
   "invitationPage": {
     "pageTitle": "Invitación de terapeuta · Theralink",
@@ -859,7 +875,10 @@
     "subheading": "Sigue reflexiones, tareas y participación en toda tu cartera de clientes.",
     "recentAssignments": "Tareas Recientes",
     "noAssignments": "Aún no hay tareas.",
-    "clientFallback": "Cliente"
+    "clientFallback": "Cliente",
+    "status": {
+      "done": "Hecho"
+    }
   },
   "boundariesCard": {
     "heading": "Límites y modelo entre sesiones",
@@ -1009,7 +1028,10 @@
     "lastActivityNever": "Nunca",
     "lastActivityLine": "{{reason}} · Última actividad {{time}}",
     "view": "Ver",
-    "showLess": "Mostrar menos"
+    "showLess": "Mostrar menos",
+    "chatAria": "Chatear con {{name}}",
+    "tagLowEngagement": "Baja participación",
+    "noCheckInsYet": "Sin datos de check-in disponibles."
   },
   "credentialReverificationBanner": {
     "title": "Credenciales en reverificación",
@@ -1608,7 +1630,9 @@
       "warm": "Cálido",
       "direct": "Directo",
       "playful": "Divertido"
-    }
+    },
+    "accepting": "Aceptando nuevos clientes",
+    "notAccepting": "No acepta nuevos clientes"
   },
   "therapistRequestsView": {
     "title": "Solicitudes que necesitan respuesta",
@@ -1671,7 +1695,8 @@
     "saveFailedTitle": "Error",
     "saveFailedDesc": "No se pudo guardar el perfil.",
     "savedTitle": "Guardado",
-    "savedDesc": "Perfil actualizado correctamente."
+    "savedDesc": "Perfil actualizado correctamente.",
+    "deleteAccount": "Eliminar cuenta"
   },
   "therapistSidebar": {
     "groups": {
@@ -1821,7 +1846,8 @@
     "moodLabel": "Ánimo",
     "stressLabel": "Estrés",
     "searchClientsPlaceholder": "Buscar clientes…",
-    "noClientsFound": "No se encontraron clientes."
+    "noClientsFound": "No se encontraron clientes.",
+    "selectClientAria": "Seleccionar cliente"
   },
   "sessionSavingsCard": {
     "footer": "Leer este resumen = <1>~{{minutes}} minutos ahorrados</1> al inicio de tu sesión.",
@@ -2889,14 +2915,14 @@
   "flagConcernDialog": {
     "eyebrow": "Preocupación clínica",
     "title": "Marcar una preocupación sobre {{name}}",
-    "description": "Describe qué te preocupa. Esto crea una señal de riesgo que se revisa junto con las alertas detectadas por el sistema; no notifica a {{name}} directamente.",
+    "description": "Esto añade un aviso de seguridad al registro de {{name}} como recordatorio para ti. {{name}} no puede verlo. Nadie en Theralink le dará seguimiento, así que si alguien puede estar en peligro, actúa tú.",
     "noteLabel": "¿Qué te preocupa?",
     "notePlaceholder": "p. ej., El cliente describió sentirse desesperanzado y se retiró de planes que esperaba con ilusión…",
     "cancel": "Cancelar",
     "submit": "Marcar una preocupación",
     "sending": "Marcando…",
     "successTitle": "Preocupación marcada",
-    "successDesc": "Tu nota sobre {{name}} se ha registrado como una señal de riesgo para su revisión.",
+    "successDesc": "El aviso está en el registro de {{name}}. Nadie en Theralink le dará seguimiento, así que da tú el siguiente paso.",
     "errorTitle": "No se pudo marcar la preocupación",
     "errorDesc": "Inténtalo de nuevo. Si esto sigue ocurriendo, contacta con soporte."
   },
@@ -2922,6 +2948,13 @@
       "quick": "Notas rápidas",
       "session": "Notas de sesión",
       "homework": "Tareas"
-    }
+    },
+    "statusDone": "Hecho"
+  },
+  "therapistRow": {
+    "notTaking": "No acepta nuevos clientes"
+  },
+  "practiceSuggestions": {
+    "done": "Hecho"
   }
 }

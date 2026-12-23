@@ -89,7 +89,8 @@
     "section13Title": "১৩. যোগাযোগ",
     "section13Intro": "এই নীতি বা আপনার তথ্য সম্পর্কে প্রশ্ন থাকলে:",
     "section13Email": "ইমেইল: <1>info@theralinkapp.me</1>",
-    "section13Location": "অবস্থান: যুক্তরাজ্য"
+    "section13Location": "অবস্থান: যুক্তরাজ্য",
+    "section8TherapistTitle": "আপনার থেরাপিস্ট"
   },
   "terms": {
     "brandName": "Theralink",
@@ -1096,5 +1097,10 @@
       "title": "সাহায্য প্রয়োজন?",
       "body": "গোপনীয়তা বা সুরক্ষা সম্পর্কে প্রশ্ন? আমাদের সাথে <1>info@theralinkapp.me</1>-এ যোগাযোগ করুন। আপনি <2>সুরক্ষা প্রশ্নোত্তর</2>ও পড়তে পারেন।"
     }
+  },
+  "legalPage": {
+    "dangerLead": "এখনই বিপদে আছেন?",
+    "dangerLink": "এখনই সাহায্য নিন",
+    "privacy": "গোপনীয়তা নীতি"
   }
 }

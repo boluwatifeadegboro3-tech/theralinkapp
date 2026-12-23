@@ -105,7 +105,11 @@
       "low": "quando mi sentivo giù",
       "lonely": "quando mi sentivo solo",
       "panicky": "quando ero nel panico"
-    }
+    },
+    "notSafe": "Non sono al sicuro",
+    "notSafeSub": "Ottieni aiuto ora da persone che possono aiutarti oggi",
+    "sameCard": "Più o meno uguale",
+    "howAreYouNowTitle": "Come stai adesso?"
   },
   "actions": {
     "spiralling": {
@@ -528,7 +532,10 @@
     "tryGrounding": "Prova il radicamento",
     "talkToThera": "Parla con Thera",
     "done": "Lo hai rallentato un po'.",
-    "howItWorks": "Nomina ciò che ti gira in testa, decidi se ha bisogno di te ora o può aspettare, poi rallenta il respiro per qualche ciclo. L'ansia spesso si attenua quando il pensiero ha un posto dove andare."
+    "howItWorks": "Nomina ciò che ti gira in testa, decidi se ha bisogno di te ora o può aspettare, poi rallenta il respiro per qualche ciclo. L'ansia spesso si attenua quando il pensiero ha un posto dove andare.",
+    "privateLine": "Privato solo per te.",
+    "urgentHelp": "Chiedi aiuto urgente",
+    "tryGroundingInstead": "Prova invece il radicamento"
   },
   "numb": {
     "headingPlain": "L'intorpidimento è protezione.",
@@ -638,7 +645,8 @@
       "stepDefault": "Bevi un bicchiere d'acqua, poi fai l'unica cosa già davanti a te.",
       "why": "Iniziare in piccolo è sufficiente per ora."
     },
-    "howItWorks": "Prima un respiro lento e cadenzato, al ritmo del cerchio che si allarga e si restringe — senza bisogno di pensare. Poi lascerai andare ciò che ti pesa e ti aiuteremo a scegliere una sola cosa da cui partire."
+    "howItWorks": "Prima un respiro lento e cadenzato, al ritmo del cerchio che si allarga e si restringe — senza bisogno di pensare. Poi lascerai andare ciò che ti pesa e ti aiuteremo a scegliere una sola cosa da cui partire.",
+    "resumeTitle": "Sono sopraffatto"
   },
   "spiralling": {
     "heading": "Rallentiamolo insieme",
@@ -651,7 +659,8 @@
     "talkToThera": "Parla con Thera",
     "done": "Sono {{target}} cicli.",
     "doneBody": "Nota le tue spalle. Nota la tua mascella.",
-    "howItWorks": "Questa è la respirazione 4-7-8: inspira per 4, trattieni per 7, espira per 8. L'espirazione lunga rallenta il battito cardiaco e dice al corpo che è sicuro smettere di andare in spirale."
+    "howItWorks": "Questa è la respirazione 4-7-8: inspira per 4, trattieni per 7, espira per 8. L'espirazione lunga rallenta il battito cardiaco e dice al corpo che è sicuro smettere di andare in spirale.",
+    "line": "Niente da decidere. Segui solo il cerchio."
   },
   "grief": {
     "heading": "Il lutto arriva a ondate, non a fasi",
@@ -834,7 +843,9 @@
     "skipStep": "Salta questo passaggio",
     "breatheIn": "Inspira",
     "breatheOut": "Espira",
-    "privateNote": "Questa nota è solo per te, a meno che non scelga di condividerla."
+    "privateNote": "Questa nota è solo per te, a meno che non scelga di condividerla.",
+    "next": "Avanti",
+    "somethingElse": "Qualcos'altro"
   },
   "racing_heart": {
     "headingPlain": "Il cuore ti batte forte.",
@@ -914,5 +925,8 @@
     "count": "Respiro {{n}} di {{total}}",
     "continue": "Continua",
     "skip": "Salta la respirazione"
+  },
+  "makeOwn": {
+    "getHelp": "Chiedi aiuto ora"
   }
 }

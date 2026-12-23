@@ -274,7 +274,8 @@
     "upgradeNow": "שדרוג עכשיו",
     "needMoreThanSeats": "צריכים יותר מ-{{count}} מושבים?",
     "contactEnterpriseTeam": "פנו לצוות הארגונים שלנו לתמחור ופתרונות מותאמים",
-    "contactUs": "צרו קשר"
+    "contactUs": "צרו קשר",
+    "seatsCountPlain": "{{count}} מושבים"
   },
   "orgDashboard": {
     "activeMembers": "חברים פעילים",
@@ -292,7 +293,8 @@
     "modulesCompleted": "יחידות שהושלמו",
     "assessmentCompletion": "השלמת הערכות",
     "privacyNotice": "הודעת פרטיות",
-    "privacyNoticeBody": "כל הנתונים המוצגים כאן מצטברים ואנונימיים. מידע של חברים בודדים לעולם אינו גלוי למנהלי הארגון. החברים שולטים בהגדרות הפרטיות שלהם ויכולים לבחור לצאת מהניתוחים המצטברים בכל עת."
+    "privacyNoticeBody": "כל הנתונים המוצגים כאן מצטברים ואנונימיים. מידע של חברים בודדים לעולם אינו גלוי למנהלי הארגון. החברים שולטים בהגדרות הפרטיות שלהם ויכולים לבחור לצאת מהניתוחים המצטברים בכל עת.",
+    "lessonsFinished": "שיעורים שהסתיימו"
   },
   "orgMemberList": {
     "title": "חברי הארגון",
@@ -387,7 +389,8 @@
     "failedToStartCheckout": "התחלת התשלום נכשלה.",
     "welcomeTitle": "ברוכים הבאים!",
     "joinedOrgDesc": "הצטרפתם לארגון.",
-    "failedToJoinOrg": "ההצטרפות לארגון נכשלה."
+    "failedToJoinOrg": "ההצטרפות לארגון נכשלה.",
+    "forOrganisations": "לארגונים"
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "עדיין אין מספיק חברים לתובנות צוות",
@@ -444,5 +447,10 @@
       "body": "{{checkIns}} צ'ק-אינים ו-{{modules}} השלמות יחידות השבוע. מה שמעיד על השקעה פעילה של העובדים ברווחה הנפשית."
     },
     "footerDisclaimer": "כל הנתונים מצטברים ואנונימיים. רשומות אישיות לעולם אינן משותפות."
+  },
+  "orgInsights": {
+    "activeThisWeek": "פעילים השבוע",
+    "lessonsThisWeek": "שיעורים שהסתיימו",
+    "teamActive": "{{pct}}% פעילים"
   }
 }

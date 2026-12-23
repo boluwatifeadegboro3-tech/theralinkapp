@@ -266,8 +266,11 @@
       "shout": "Shout: Send SMS med HELLO til 85258",
       "international": "Internasjonalt: besøk /get-help",
       "viewAllResources": "Se alle kriseressurser",
-      "continueAnyway": "Fortsett å chatte med Thera likevel"
-    }
+      "continueAnyway": "Fortsett å chatte med Thera likevel",
+      "notMonitored": "Ingen hos Theralink følger med på denne samtalen, og ingen vil ta kontakt. Ta kontakt med en av disse nå. Det er mennesker som kan hjelpe.",
+      "therapistNote": "Hvis du fortsetter, får terapeuten din en kort beskjed om at du kanskje har det vanskelig. Det kan gå timer eller dager før den blir sett."
+    },
+    "getHelpLink": "Få hjelp nå"
   },
   "checkInPrime": {
     "withTopic": "Takk for at du sjekket inn. Jeg kan se innsjekkingen din, så vi kan ta det opp derfra. Hva føles mest verdt å snakke om akkurat nå?",
@@ -277,5 +280,11 @@
       "Jeg trenger bare å lufte meg",
       "Sitt med meg en stund"
     ]
+  },
+  "crisisWatch": {
+    "body": "Noe av det du skrev, høres veldig tungt ut. Du trenger ikke bære det alene: et menneske kan snakke med deg akkurat nå."
+  },
+  "remembered": {
+    "ask": "Hvordan gikk det?"
   }
 }

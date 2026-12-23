@@ -1,3 +1,5 @@
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -20,6 +22,7 @@ const INK = 'hsl(var(--ink))';
 const INK_MUTED = 'hsl(var(--ink-muted))';
 
 export default function Reflect() {
+  usePageMeta(PAGE_META.reflect);
   const { t, i18n } = useTranslation('dashboard');
   const navigate = useNavigate();
   const { goBack } = useSmartBack('/dashboard');

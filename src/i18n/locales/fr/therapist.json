@@ -84,7 +84,9 @@
     "sortAria": "Trier les clients par",
     "sortLastActive": "Dernière activité",
     "sortRiskSeverity": "Gravité du risque",
-    "sortName": "Nom (A–Z)"
+    "sortName": "Nom (A–Z)",
+    "filterLowEngagement": "Faible engagement",
+    "lastCheckInAgo": "Check-in {{time}}"
   },
   "clientDetail": {
     "openWorkspace": "Espace de Travail",
@@ -189,6 +191,11 @@
         "safety": "Considérations de sécurité",
         "goals": "Objectifs de thérapie"
       }
+    },
+    "flagConcern": "Signaler une préoccupation",
+    "notesAndPlan": "Espace de travail",
+    "panel": {
+      "assignExercise": "Attribuer un exercice"
     }
   },
   "invite": {
@@ -320,7 +327,10 @@
     "aiDraftReady": "Brouillon IA prêt. Modifie si nécessaire.",
     "draftFailedFallback": "Impossible de générer le brouillon",
     "customThemePlaceholder": "Ajoutez votre propre thème…",
-    "noDetailsRecorded": "Aucun détail enregistré."
+    "noDetailsRecorded": "Aucun détail enregistré.",
+    "crisisFlagPrompt": {
+      "flagConcern": "Signaler une préoccupation"
+    }
   },
   "sessionPrep": {
     "title": "Prép. de Séance IA",
@@ -455,7 +465,12 @@
       "noteOnly": "Note écrite",
       "stress": "Stress {{n}}",
       "sleep": "Sommeil {{n}}/5",
-      "energy": "Énergie {{n}}/5"
+      "energy": "Énergie {{n}}/5",
+      "noCheckIns": "Aucun bilan partagé pour l'instant."
+    },
+    "flagConcern": "Signaler une préoccupation",
+    "sections": {
+      "copingPlanHint": "Pour les moments plus difficiles"
     }
   },
   "availability": {
@@ -859,7 +874,10 @@
     "subheading": "Suivez les réflexions, les exercices assignés et l'engagement de votre patientèle.",
     "recentAssignments": "Exercices Assignés Récents",
     "noAssignments": "Pas encore d'exercices assignés.",
-    "clientFallback": "Client"
+    "clientFallback": "Client",
+    "status": {
+      "done": "Fait"
+    }
   },
   "boundariesCard": {
     "heading": "Limites et modèle entre les séances",
@@ -1009,7 +1027,10 @@
     "lastActivityNever": "Jamais",
     "lastActivityLine": "{{reason}} · Dernière activité {{time}}",
     "view": "Voir",
-    "showLess": "Afficher moins"
+    "showLess": "Afficher moins",
+    "chatAria": "Discuter avec {{name}}",
+    "tagLowEngagement": "Faible engagement",
+    "noCheckInsYet": "Aucune donnée de check-in disponible."
   },
   "credentialReverificationBanner": {
     "title": "Qualifications en cours de re-vérification",
@@ -1608,7 +1629,9 @@
       "warm": "Chaleureux",
       "direct": "Direct",
       "playful": "Enjoué"
-    }
+    },
+    "accepting": "Accepte de nouveaux clients",
+    "notAccepting": "N'accepte pas de nouveaux clients"
   },
   "therapistRequestsView": {
     "title": "Demandes nécessitant une réponse",
@@ -1671,7 +1694,8 @@
     "saveFailedTitle": "Erreur",
     "saveFailedDesc": "Échec de l'enregistrement du profil.",
     "savedTitle": "Enregistré",
-    "savedDesc": "Profil mis à jour avec succès."
+    "savedDesc": "Profil mis à jour avec succès.",
+    "deleteAccount": "Supprimer le compte"
   },
   "therapistSidebar": {
     "groups": {
@@ -1821,7 +1845,8 @@
     "moodLabel": "Humeur",
     "stressLabel": "Stress",
     "searchClientsPlaceholder": "Rechercher des clients…",
-    "noClientsFound": "Aucun client trouvé."
+    "noClientsFound": "Aucun client trouvé.",
+    "selectClientAria": "Sélectionner un client"
   },
   "sessionSavingsCard": {
     "footer": "Lire ce résumé = <1>~{{minutes}} minutes économisées</1> au début de votre séance.",
@@ -2889,14 +2914,14 @@
   "flagConcernDialog": {
     "eyebrow": "Préoccupation clinique",
     "title": "Signaler une préoccupation à propos de {{name}}",
-    "description": "Décrivez ce qui vous préoccupe. Cela crée un signalement de risque examiné aux côtés des alertes détectées par le système — {{name}} n'en est pas directement informé(e).",
+    "description": "Cela ajoute une alerte de sécurité au dossier de {{name}}, comme rappel pour vous. {{name}} ne peut pas la voir. Personne chez Theralink n'y donnera suite : si quelqu'un risque d'être en danger, agissez vous-même.",
     "noteLabel": "Qu'est-ce qui vous préoccupe ?",
     "notePlaceholder": "p. ex. Le client a dit se sentir désespéré et s'est retiré de projets qu'il attendait avec impatience…",
     "cancel": "Annuler",
     "submit": "Signaler une préoccupation",
     "sending": "Signalement…",
     "successTitle": "Préoccupation signalée",
-    "successDesc": "Votre note à propos de {{name}} a été enregistrée comme signalement de risque pour examen.",
+    "successDesc": "L'alerte figure dans le dossier de {{name}}. Personne chez Theralink n'y donnera suite : à vous de faire la suite.",
     "errorTitle": "Impossible de signaler la préoccupation",
     "errorDesc": "Veuillez réessayer. Si le problème persiste, contactez le support."
   },
@@ -2922,6 +2947,13 @@
       "quick": "Notes rapides",
       "session": "Notes de séance",
       "homework": "Exercices"
-    }
+    },
+    "statusDone": "Fait"
+  },
+  "therapistRow": {
+    "notTaking": "N'accepte pas de nouveaux clients"
+  },
+  "practiceSuggestions": {
+    "done": "Fait"
   }
 }

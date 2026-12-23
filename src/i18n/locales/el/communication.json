@@ -62,5 +62,14 @@
   },
   "typingIndicator": {
     "avatarAlt": "Βοηθός Thera"
+  },
+  "sessionRoom": {
+    "join": "Συμμετοχή στο Πρόγραμμα Περιήγησης",
+    "goals": "Στόχοι της θεραπείας",
+    "noCheckIns": "Δεν έχουν κοινοποιηθεί ακόμη check-in.",
+    "status": {
+      "completed": "Έγινε"
+    },
+    "days_other": "{{count}} ημέρες"
   }
 }

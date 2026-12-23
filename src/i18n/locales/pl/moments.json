@@ -105,7 +105,11 @@
       "low": "gdy czułem/am dołek",
       "lonely": "gdy czułem/am się samotny(a)",
       "panicky": "gdy odczuwałem/am panikę"
-    }
+    },
+    "notSafe": "Nie jestem bezpieczny/a",
+    "notSafeSub": "Uzyskaj pomoc teraz od ludzi, którzy mogą pomóc dzisiaj",
+    "sameCard": "Mniej więcej tak samo",
+    "howAreYouNowTitle": "Jak się teraz czujesz?"
   },
   "actions": {
     "spiralling": {
@@ -528,7 +532,10 @@
     "tryGrounding": "Wypróbuj uziemienie",
     "talkToThera": "Porozmawiaj z Therą",
     "done": "Spowolniłeś/aś to trochę.",
-    "howItWorks": "Nazwij, co kłębi się w głowie, zdecyduj, czy potrzebuje twojej uwagi teraz czy może zaczekać, a potem zwolnij oddech na kilka cykli. Niepokój często słabnie, gdy myśl ma dokąd pójść."
+    "howItWorks": "Nazwij, co kłębi się w głowie, zdecyduj, czy potrzebuje twojej uwagi teraz czy może zaczekać, a potem zwolnij oddech na kilka cykli. Niepokój często słabnie, gdy myśl ma dokąd pójść.",
+    "privateLine": "Prywatne dla Ciebie.",
+    "urgentHelp": "Uzyskaj pilną pomoc",
+    "tryGroundingInstead": "Wypróbuj zamiast tego uziemienie"
   },
   "numb": {
     "headingPlain": "Odrętwienie to ochrona.",
@@ -638,7 +645,8 @@
       "stepDefault": "Wypij szklankę wody, a potem zrób tę jedną rzecz, która już jest przed tobą.",
       "why": "Na razie wystarczy zacząć od małego."
     },
-    "howItWorks": "Najpierw powolny, rytmiczny oddech, w tempie rosnącego i zmniejszającego się kółka — bez konieczności myślenia. Potem zrzucisz to, co cię obciąża, a my pomożemy wybrać jedną rzecz, od której zaczniesz."
+    "howItWorks": "Najpierw powolny, rytmiczny oddech, w tempie rosnącego i zmniejszającego się kółka — bez konieczności myślenia. Potem zrzucisz to, co cię obciąża, a my pomożemy wybrać jedną rzecz, od której zaczniesz.",
+    "resumeTitle": "Jestem przytłoczony(a)"
   },
   "spiralling": {
     "heading": "Spowolnijmy to razem",
@@ -651,7 +659,8 @@
     "talkToThera": "Porozmawiaj z Therą",
     "done": "To już {{target}} rund.",
     "doneBody": "Zauważ swoje ramiona. Zauważ swoją szczękę.",
-    "howItWorks": "To oddychanie 4-7-8: wdech na 4, wstrzymanie na 7, wydech na 8. Długi wydech zwalnia tętno i mówi ciału, że można bezpiecznie przestać wirować."
+    "howItWorks": "To oddychanie 4-7-8: wdech na 4, wstrzymanie na 7, wydech na 8. Długi wydech zwalnia tętno i mówi ciału, że można bezpiecznie przestać wirować.",
+    "line": "Nic do decydowania. Po prostu podążaj za kółkiem."
   },
   "grief": {
     "heading": "Żałoba przychodzi falami, nie etapami",
@@ -834,7 +843,9 @@
     "skipStep": "Pomiń ten krok",
     "breatheIn": "Wdech",
     "breatheOut": "Wydech",
-    "privateNote": "Tylko Ty to widzisz, chyba że zdecydujesz się tym podzielić."
+    "privateNote": "Tylko Ty to widzisz, chyba że zdecydujesz się tym podzielić.",
+    "next": "Dalej",
+    "somethingElse": "Coś innego"
   },
   "racing_heart": {
     "headingPlain": "Twoje serce mocno bije.",
@@ -914,5 +925,8 @@
     "count": "Oddech {{n}} z {{total}}",
     "continue": "Dalej",
     "skip": "Pomiń ćwiczenie oddechowe"
+  },
+  "makeOwn": {
+    "getHelp": "Uzyskaj pomoc teraz"
   }
 }

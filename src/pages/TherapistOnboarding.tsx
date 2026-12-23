@@ -817,7 +817,7 @@ export default function TherapistOnboarding() {
             className="absolute inset-0 h-full w-full object-cover"
           />
         </AnimatePresence>
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-foreground/70 to-transparent p-8">
+        <div className="on-photo absolute inset-x-0 bottom-0 bg-gradient-to-t from-foreground/70 to-transparent p-8">
           <p className="text-xs uppercase tracking-[0.14em] text-background/80">{tr('onboarding.milestoneLabel', { step })}</p>
           <p className="mt-1 font-display text-2xl text-background">{MILESTONES[step - 1]?.label}</p>
         </div>
@@ -834,7 +834,7 @@ export default function TherapistOnboarding() {
         </div>
 
         {/* One progress header: five stages, on the step photo */}
-        <div className="relative mb-6 h-44 overflow-hidden rounded-3xl">
+        <div className="on-photo relative mb-6 h-44 overflow-hidden rounded-3xl">
           <AnimatePresence mode="sync">
             <motion.img
               key={`m-photo-${step}`}

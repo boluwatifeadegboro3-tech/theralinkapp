@@ -1096,5 +1096,9 @@
       "title": "Cần trợ giúp?",
       "body": "Có câu hỏi về quyền riêng tư hoặc bảo mật? Liên hệ với chúng tôi tại <1>info@theralinkapp.me</1>. Bạn cũng có thể đọc <2>Câu hỏi Thường gặp về Bảo mật</2>."
     }
+  },
+  "legalPage": {
+    "dangerLead": "Đang gặp nguy hiểm?",
+    "dangerLink": "Nhận trợ giúp ngay"
   }
 }

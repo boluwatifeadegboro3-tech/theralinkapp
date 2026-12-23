@@ -1096,5 +1096,10 @@
       "title": "需要帮助?",
       "body": "对隐私或安全有疑问?请通过<1>info@theralinkapp.me</1>与我们联系。您也可以阅读<2>安全常见问题</2>。"
     }
+  },
+  "legalPage": {
+    "dangerLead": "现在有危险吗？",
+    "dangerLink": "立即获取帮助",
+    "privacy": "隐私政策"
   }
 }

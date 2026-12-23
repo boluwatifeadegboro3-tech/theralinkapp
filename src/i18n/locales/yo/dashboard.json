@@ -820,7 +820,8 @@
       "setLongerGoal": "Ṣètò Góńgó Tí Yóò Pẹ́",
       "forMorning": "Fún Àárọ̀ Yìí",
       "forAfternoon": "Fún Ọ̀sán Yìí",
-      "forEvening": "Fún Alẹ́ Yìí"
+      "forEvening": "Fún Alẹ́ Yìí",
+      "next": "Tókàn"
     }
   },
   "checkInFlow": {
@@ -1173,6 +1174,9 @@
       "thinking": "Ìṣẹ́jú Kan…",
       "placeholder": "Sọ bí ó ti wù ọ́, kékeré tàbí tóbi…",
       "finish": "Ìyẹn ni gbogbo rẹ̀ fún báyìí"
+    },
+    "ratings": {
+      "functioningLow": "Kò Ṣe É Ṣàkóso"
     }
   },
   "progress": {
@@ -1733,6 +1737,12 @@
         "title": "Àwọn Ìfitónilétí Ti Pa",
         "body": "Àwọn ìfitónilétí ìyẹ̀wò-ìpò bẹ̀rẹ̀ ní pípa. Bí o bá fẹ́ ìtì pẹ̀lẹ́ ojoojúmọ́, ṣí àwọn ètò ìfitónilétí rẹ kí o sì tan àwọn ìfitónilétí ní àkókò tí ó bá ọ mu.",
         "actionLabel": "Ṣí Àwọn Ètò Ìfitónilétí"
+      },
+      "betweenSessions": {
+        "actionLabel": "Ṣí Onímọ̀-Ìtọ́jú Mi"
+      },
+      "alwaysHere": {
+        "cta": "Ti Parí"
       }
     },
     "therapist": {
@@ -2209,7 +2219,12 @@
     "loggedToast": "A Ti Kọ Sílẹ̀. A Dúpẹ́ Fún Ṣíṣàyẹ̀wò-Ìpò.",
     "sessionExpiredToast": "Ìgbà rẹ nílò àtúnṣe. Jọ̀wọ́ wọlé padà.",
     "saveFailedToast": "Ìyẹn kò fi pamọ́. Àwọn ìdáhùn rẹ ṣì wà níhìn-ín. Jọ̀wọ́ gbìyànjú padà.",
-    "collapse": "Gé Kúrú"
+    "collapse": "Gé Kúrú",
+    "steps": {
+      "lonely": {
+        "title": "Nímọ̀lára pé mi ò dá wà bẹ́ẹ̀"
+      }
+    }
   },
   "savedWorkCard": {
     "title": "Iṣẹ́ Rẹ Tí A Fi Pamọ́",
@@ -2444,7 +2459,9 @@
     "completed": "Ti Parí",
     "steadySteps": "Àwọn Ìgbésẹ̀ Dúró Ṣinṣin",
     "yourFocus": "Ìdojúkọ Rẹ (ètò rẹ tí ó gùn síi): {{label}}",
-    "seeGoalProgress": "Wo Ìtẹ̀síwájú Góńgó Rẹ →"
+    "seeGoalProgress": "Wo Ìtẹ̀síwájú Góńgó Rẹ →",
+    "donePrefix": "Ti Parí",
+    "next": "Tókàn"
   },
   "activityPage": {
     "title": "Ìgbòkègbodò & Ìdúró Ṣinṣin",
@@ -2794,7 +2811,13 @@
     "today": "Lónìí",
     "yourSupport": "Ìtìlẹ́yìn Rẹ",
     "explore": "Ṣàwárí",
-    "crisisTileDesc": "Ìtìlẹ́yìn Lọ́gán"
+    "crisisTileDesc": "Ìtìlẹ́yìn Lọ́gán",
+    "dangerLead": "Ṣé o wà nínú ewu báyìí?",
+    "notEmergency": "A kì í ṣọ́ Theralink, kì í sì í ṣe iṣẹ́ pàjáwìrì. Bí o bá wà nínú ewu, pe nọ́ńbà pàjáwìrì àdúgbò rẹ.",
+    "letItOut": {
+      "talk": "Sọ Ọ̀rọ̀ Nípa Rẹ̀"
+    },
+    "dangerLink": "Gba ìrànlọ́wọ́ báyìí"
   },
   "savedWork": {
     "categoryPrefix": "Àwọn Ohun Èlò Ìtọ́jú",
@@ -3359,7 +3382,8 @@
     "presentingConcerns": {
       "label": "Kí Ló Mú Ọ Wá Sí Ìtọ́jú?",
       "hint": "Àwọn àníyàn, àmì àrùn, tàbí ipò tí o fẹ́ ìrànlọ́wọ́ nípa rẹ̀.",
-      "placeholder": "fún àpẹẹrẹ másùnmáwo ọkàn tí ó ti ń kọ́ fún oṣù díẹ̀, ìṣòro oorun..."
+      "placeholder": "fún àpẹẹrẹ másùnmáwo ọkàn tí ó ti ń kọ́ fún oṣù díẹ̀, ìṣòro oorun...",
+      "question": "Kí Ló Mú Ọ Wá Sí Ìtọ́jú?"
     },
     "relevantHistory": {
       "label": "Ìtàn Tí Ó Kàn Mọ́ Rẹ̀",
@@ -3387,7 +3411,8 @@
     "saving": "Ń Fi Ránṣẹ́…",
     "submittedTitle": "A Ti Fi Fọ́ọ̀mù Ìgbàwọlé Ránṣẹ́",
     "submittedDesc": "Onímọ̀-ìtọ́jú rẹ lè rí èyí báyìí kí ìpàdé tókàn rẹ tó dé.",
-    "saveError": "Kò lè fi fọ́ọ̀mù ìgbàwọlé rẹ pamọ́. Jọ̀wọ́ gbìyànjú padà."
+    "saveError": "Kò lè fi fọ́ọ̀mù ìgbàwọlé rẹ pamọ́. Jọ̀wọ́ gbìyànjú padà.",
+    "next": "Tókàn"
   },
   "intakeFormCard": {
     "title": "Ràn Onímọ̀-Ìtọ́jú Rẹ Lọ́wọ́ Láti Mọ̀ Ọ́",
@@ -3447,5 +3472,16 @@
     "tracks": "Àwọn Ọ̀nà Tí A Darí",
     "pickUp": "Bẹ̀rẹ̀ Láti Ibi Tí O Fi Sílẹ̀",
     "resumeBtn": "Tẹ̀síwájú"
+  },
+  "premiumHome": {
+    "fromTherapist": "Láti ọ̀dọ̀ onímọ̀-ìtọ́jú rẹ"
+  },
+  "lookBack": {
+    "month": "Oṣù Rẹ Ní Àtúnyẹ̀wò"
+  },
+  "weeklyCheckUp": {
+    "support": {
+      "emotional": "Bá Thera Sọ̀rọ̀"
+    }
   }
 }

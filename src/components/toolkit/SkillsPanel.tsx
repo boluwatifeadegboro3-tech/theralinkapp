@@ -102,7 +102,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
         key={skill.id}
         type="button"
         onClick={() => open(skill)}
-        className="tap group relative flex h-[200px] min-w-0 flex-col justify-end overflow-hidden rounded-2xl border border-card-border bg-card text-left shadow-soft transition-shadow hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="on-photo tap group relative flex h-[200px] min-w-0 flex-col justify-end overflow-hidden rounded-2xl border border-card-border bg-card text-left shadow-soft transition-shadow hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {img && <img src={img} alt="" width={400} height={300} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />}
         <span className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/25 to-transparent" aria-hidden="true" />
@@ -122,7 +122,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
         <button
           type="button"
           onClick={() => open(suggestion)}
-          className="tap relative flex h-[220px] w-full flex-col justify-end overflow-hidden rounded-3xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="on-photo tap relative flex h-[220px] w-full flex-col justify-end overflow-hidden rounded-3xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {imageFor(suggestion.category, 0) && <img src={imageFor(suggestion.category, 0)} alt="" width={800} height={400} className="absolute inset-0 h-full w-full object-cover" />}
           <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/30 to-transparent" aria-hidden="true" />

@@ -237,7 +237,27 @@
       "Folge jeder Anweisung, wenn sie erscheint, von den Füßen bis zur Stirn.",
       "Nimm einfach wahr und lass Spannung los, wo es dir gesagt wird — nichts zu tippen oder zu schreiben.",
       "Es geht nach jedem kurzen Timer von selbst weiter."
-    ]
+    ],
+    "v2": {
+      "inDanger": "Gerade in Gefahr?",
+      "notSafe": "Ich bin nicht sicher",
+      "notSafeSub": "Jetzt Hilfe holen, bei Menschen, die heute helfen können",
+      "howNow": "Wie fühlst du dich jetzt?",
+      "calmer": "Ruhiger",
+      "same": "Ungefähr gleich",
+      "stillBad": "Immer noch schlimm",
+      "forFour": "langsam, 4 Sekunden",
+      "forSix": "langsam, 6 Sekunden",
+      "breatheIn": "Einatmen",
+      "breatheOut": "Ausatmen",
+      "stillBadSub": "Mit Thera darüber sprechen",
+      "next": "Weiter",
+      "done": "Erledigt",
+      "pause": "Pause machen",
+      "resume": "Fortsetzen",
+      "getHelpNow": "Jetzt Hilfe holen"
+    },
+    "stepOf": "Schritt {{current}} von {{total}}"
   },
   "analysis.fallbackOpening": "Ich höre dich. Es braucht Mut, das zu teilen, was in dir vorgeht. Lass uns das gemeinsam angehen. was fühlt sich gerade am überwältigendsten an?",
   "analysis.fallbackReply1": "Das klingt wirklich schwer. Wenn du bereit bist, würde ich gerne mehr darüber hören.",

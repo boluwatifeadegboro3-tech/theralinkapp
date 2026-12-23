@@ -540,6 +540,18 @@
       }
     },
     "finalHeading": "Theralink اپنی تنظیم میں لائیں",
-    "finalBody": "Theralink ایک ہنگامی خدمت نہیں ہے۔ اراکین کو ہمیشہ مقامی فوری مدد کے راستے دکھائے جاتے ہیں۔"
+    "finalBody": "Theralink ایک ہنگامی خدمت نہیں ہے۔ اراکین کو ہمیشہ مقامی فوری مدد کے راستے دکھائے جاتے ہیں۔",
+    "v2": {
+      "step2Title": "اپنے لوگوں کو مدعو کریں"
+    }
+  },
+  "clientLanding": {
+    "forTherapists": "میں ایک معالج ہوں",
+    "forOrganisations": "تنظیموں کے لیے",
+    "orgsTitle": "تنظیموں کے لیے",
+    "endTitle": "آپ کو"
+  },
+  "therapistLanding": {
+    "trust1": "نجی اور محفوظ"
   }
 }

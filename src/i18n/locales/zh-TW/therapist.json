@@ -207,7 +207,8 @@
     "engagementLow": "低",
     "clientFallback": "客戶",
     "external": "外部",
-    "assignExercise": "分配練習"
+    "assignExercise": "分配練習",
+    "lastCheckInAgo": "簽到於 {{time}}"
   },
   "clientDetail": {
     "openWorkspace": "工作區",
@@ -313,6 +314,10 @@
         "safety": "安全注意事項",
         "goals": "治療目標"
       }
+    },
+    "notesAndPlan": "工作區",
+    "panel": {
+      "assignExercise": "分配練習"
     }
   },
   "invitationsPage": {
@@ -686,7 +691,10 @@
       "markComplete": "標記為完成",
       "completeAndNotes": "完成並新增筆記"
     },
-    "exportSummary": "匯出摘要"
+    "exportSummary": "匯出摘要",
+    "sections": {
+      "copingPlanHint": "應對更艱難的時刻"
+    }
   },
   "availability": {
     "title": "每週可用時間",
@@ -876,7 +884,10 @@
     "subheading": "追蹤您所有客戶的反思、任務和參與情況。",
     "recentAssignments": "近期任務",
     "noAssignments": "暫無任務。",
-    "clientFallback": "客戶"
+    "clientFallback": "客戶",
+    "status": {
+      "done": "完成"
+    }
   },
   "boundariesCard": {
     "heading": "邊界與療程間模式",
@@ -1014,7 +1025,8 @@
     "lastActivityLine": "{{reason}} · 最近活動 {{time}}",
     "view": "檢視",
     "chatAria": "與 {{name}} 聊天",
-    "showLess": "收起"
+    "showLess": "收起",
+    "noCheckInsYet": "暫無簽到資料。"
   },
   "credentialReverificationBanner": {
     "title": "資質正在重新驗證中",
@@ -1252,7 +1264,8 @@
     ],
     "copyLink": "複製連結",
     "linkCopied": "連結已複製",
-    "linkCopiedBody": "你的來訪者登入後即可直接開啟這個練習。"
+    "linkCopiedBody": "你的來訪者登入後即可直接開啟這個練習。",
+    "previewFrom": "來自你的治療師"
   },
   "therapistAdminView": {
     "title": "管理",
@@ -1605,7 +1618,9 @@
       "warm": "溫暖",
       "direct": "坦率直接",
       "playful": "輕鬆幽默"
-    }
+    },
+    "accepting": "正在接受新客戶",
+    "notAccepting": "暫不接受新客戶"
   },
   "therapistRequestsView": {
     "title": "需要回應的請求",
@@ -1667,7 +1682,8 @@
     "saveFailedTitle": "出錯了",
     "saveFailedDesc": "儲存檔案失敗。",
     "savedTitle": "已儲存",
-    "savedDesc": "檔案更新成功。"
+    "savedDesc": "檔案更新成功。",
+    "deleteAccount": "刪除帳戶"
   },
   "therapistSidebar": {
     "groups": {
@@ -2879,15 +2895,24 @@
   "flagConcernDialog": {
     "eyebrow": "臨床關注事項",
     "title": "標記關於{{name}}的擔憂",
-    "description": "描述你所擔憂的內容。這將建立一個風險標記，與系統檢測到的警報一併稽核——不會直接通知{{name}}。",
+    "description": "這會在 {{name}} 的紀錄中加上安全標記，作為給你自己的提醒。{{name}} 看不到。Theralink 不會有人跟進，如果有人可能處於危險中，請你自己採取行動。",
     "noteLabel": "你擔憂的是什麼？",
     "notePlaceholder": "例如：來訪者表示感到絕望，並退出了原本期待的計畫……",
     "cancel": "取消",
     "submit": "標記擔憂",
     "sending": "正在標記…",
     "successTitle": "已標記擔憂",
-    "successDesc": "你關於{{name}}的記錄已作為風險標記儲存，供稽核。",
+    "successDesc": "標記已加到 {{name}} 的紀錄中。Theralink 不會有人跟進，請你自己採取下一步行動。",
     "errorTitle": "無法標記擔憂",
     "errorDesc": "請重試。如果問題持續存在，請聯絡支援團隊。"
+  },
+  "therapistSaved": {
+    "statusDone": "完成"
+  },
+  "therapistRow": {
+    "notTaking": "暫不接受新客戶"
+  },
+  "practiceSuggestions": {
+    "done": "完成"
   }
 }

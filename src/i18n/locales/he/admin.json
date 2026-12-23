@@ -1094,5 +1094,12 @@
     "reasonPlaceholder": "סיבה (אופציונלי)",
     "cancel": "ביטול",
     "removeConfirm": "הסרה"
+  },
+  "adminConsole": {
+    "intake": "צינור קליטת לקוחות",
+    "nav": {
+      "profileChanges": "שינויי פרופיל",
+      "supportTickets": "קריאות תמיכה"
+    }
   }
 }

@@ -266,8 +266,11 @@
       "shout": "Shout: Fi ọ̀rọ̀ HELLO ránṣẹ́ sí 85258",
       "international": "Àgbáyé: ṣàbẹ̀wò sí /get-help",
       "viewAllResources": "Wo Gbogbo Àwọn Ohun Èlò Ìdààmú",
-      "continueAnyway": "Tẹ̀síwájú láti bá Thera sọ̀rọ̀ síbẹ̀síbẹ̀"
-    }
+      "continueAnyway": "Tẹ̀síwájú láti bá Thera sọ̀rọ̀ síbẹ̀síbẹ̀",
+      "notMonitored": "Kò sí ẹnikẹ́ni ní Theralink tó ń wo ìjíròrò yìí, kò sì sí ẹni tí yóò kàn sí ọ. Jọ̀wọ́ kàn sí ọ̀kan nínú àwọn wọ̀nyí báyìí. Ènìyàn tó lè ṣèrànwọ́ ni wọ́n.",
+      "therapistNote": "Bí o bá tẹ̀síwájú, oníwòsàn rẹ yóò gba ìfiránṣẹ́ kúkúrú pé ó ṣeé ṣe kí nǹkan le fún ọ. Ó lè gba wákàtí tàbí ọjọ́ mélòó kan kí wọ́n tó rí i."
+    },
+    "getHelpLink": "Gba ìrànlọ́wọ́ báyìí"
   },
   "checkInPrime": {
     "withTopic": "O ṣeun fún ìṣàyẹ̀wò-ìpò rẹ. Mo lè rí àyẹ̀wò-ìpò rẹ, nítorí náà a lè tẹ̀síwájú láti ibẹ̀. Kí ni ó yẹ ká sọ̀rọ̀ rẹ̀ jùlọ báyìí?",
@@ -277,5 +280,11 @@
       "Mo kàn nílò láti sọ ọkàn mi",
       "Jókòó pẹ̀lú mi fún ìgbà díẹ̀"
     ]
+  },
+  "crisisWatch": {
+    "body": "Díẹ̀ nínú ohun tí o kọ dún bí ohun tó wúwo gan-an. Kò pọn dandan kí o dá a gbé: ènìyàn kan lè bá ọ sọ̀rọ̀ báyìí."
+  },
+  "remembered": {
+    "ask": "Báwo ni ó ṣe rí?"
   }
 }

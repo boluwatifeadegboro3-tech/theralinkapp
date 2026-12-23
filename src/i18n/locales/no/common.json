@@ -29,7 +29,8 @@
     "reflections": "Reflektasjoner",
     "progress": "Fremgang",
     "history": "Historikk",
-    "getHelpNow": "Få hjelp nå"
+    "getHelpNow": "Få hjelp nå",
+    "talkToThera": "Snakk det gjennom"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "Vis/skjul terapeutdetaljer",
@@ -101,7 +102,12 @@
     "requestReschedule": "Be om ny tid",
     "reschedulingSession": "Endrer samtalen din {{date}}. Velg et nytt tidspunkt under.",
     "cancelReschedule": "Avbryt",
-    "loadErrorDescription": "Noe gikk galt under lasting av terapeuttilkoblingen din. Vennligst prøv igjen."
+    "loadErrorDescription": "Noe gikk galt under lasting av terapeuttilkoblingen din. Vennligst prøv igjen.",
+    "cancelSession": "Avlys samtale",
+    "doneHeading": "Ferdig",
+    "requestPanel": {
+      "kicker": "Be om en samtale"
+    }
   },
   "actions": {
     "save": "Lagre",
@@ -306,6 +312,15 @@
     "progress": {
       "title": "Fremgang og innsikter",
       "description": "Se humørtrender, innsjekkingskonsistens og personlig tilpassede innsikter fra dine daglige reflektasjoner. din private velværefremgang over tid."
+    },
+    "myTherapist": {
+      "title": "Terapeuten din"
+    },
+    "therapistConsole": {
+      "title": "Terapeutkonsoll"
+    },
+    "eveningRitual": {
+      "title": "Kveldsavrunding"
     }
   },
   "contactPage": {
@@ -317,7 +332,12 @@
       "title": "Kontakt oss",
       "description": "Har du et spørsmål om Theralink? Ta kontakt med teamet vårt. Vi svarer vanligvis innen én virkedag."
     },
-    "openTicket": "Åpne en support-sak"
+    "openTicket": "Åpne en support-sak",
+    "dangerLead": "I fare akkurat nå?",
+    "quick": {
+      "orgsTitle": "For organisasjoner"
+    },
+    "dangerLink": "Få hjelp nå"
   },
   "unsubscribePage": {
     "title": "Avmeld fra Theralink-e-poster",
@@ -430,6 +450,15 @@
     "meta": {
       "title": "Appguide",
       "description": "En fullstendig gjennomgang av alt Theralink tilbyr. Terapeutiske verktøy, veiledede programmer, Thera AI, profesjonell støtte, fremgang og mer."
+    },
+    "v2": {
+      "crisisPrompt": "I fare akkurat nå?",
+      "crisisLink": "Få hjelp nå",
+      "items": {
+        "getHelp": {
+          "title": "Få hjelp nå"
+        }
+      }
     }
   },
   "becomeTherapistPage": {
@@ -829,5 +858,13 @@
     "again": "Gjør det igjen",
     "disclaimer": "Theralink er ikke en nødtjeneste. Hvis du kan skade deg selv eller noen andre,",
     "disclaimerLink": "finn akutt hjelp nå"
+  },
+  "smartSearch": {
+    "crisisBody": "Hvis du kanskje ikke er trygg, kan ekte mennesker hjelpe akkurat nå, når som helst.",
+    "getHelp": "Få hjelp nå",
+    "talkThera": "Snakk det gjennom med Thera"
+  },
+  "selfHarmHelpNote": {
+    "link": "Få hjelp nå"
   }
 }

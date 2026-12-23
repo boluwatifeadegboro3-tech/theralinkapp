@@ -541,7 +541,10 @@
       }
     },
     "finalHeading": "Theralinkをあなたの組織に",
-    "finalBody": "Theralinkは緊急サービスではありません。メンバーには常に、現地の緊急支援窓口が案内されます。"
+    "finalBody": "Theralinkは緊急サービスではありません。メンバーには常に、現地の緊急支援窓口が案内されます。",
+    "v2": {
+      "step2Title": "メンバーを招待する"
+    }
   },
   "photoShowcase": {
     "client": {
@@ -582,5 +585,13 @@
         "body": "新しいクライアントが見つけられる公開プロフィール。"
       }
     }
+  },
+  "clientLanding": {
+    "forTherapists": "セラピストです",
+    "forOrganisations": "組織向け",
+    "orgsTitle": "組織向け"
+  },
+  "therapistLanding": {
+    "trust1": "プライベートで安全"
   }
 }

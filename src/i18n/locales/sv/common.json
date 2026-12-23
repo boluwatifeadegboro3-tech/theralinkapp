@@ -29,7 +29,8 @@
     "reflections": "Reflektioner",
     "progress": "Framsteg",
     "history": "Historik",
-    "getHelpNow": "Få hjälp nu"
+    "getHelpNow": "Få hjälp nu",
+    "talkToThera": "Prata igenom det"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "Växla terapeutdetaljer",
@@ -101,7 +102,12 @@
     "requestReschedule": "Begär ombokning",
     "reschedulingSession": "Ombokar din session den {{date}}. Välj en ny tid nedan.",
     "cancelReschedule": "Avbryt",
-    "loadErrorDescription": "Något gick fel när din terapeutanslutning laddades. Försök igen."
+    "loadErrorDescription": "Något gick fel när din terapeutanslutning laddades. Försök igen.",
+    "cancelSession": "Avboka session",
+    "doneHeading": "Klar",
+    "requestPanel": {
+      "kicker": "Begär en session"
+    }
   },
   "actions": {
     "save": "Spara",
@@ -306,6 +312,15 @@
     "progress": {
       "title": "Framsteg och insikter",
       "description": "Visa humörtrender, incheckningskonsistens och personliga insikter från dina dagliga reflektioner. dina privata välmåendeframsteg över tid."
+    },
+    "myTherapist": {
+      "title": "Din terapeut"
+    },
+    "therapistConsole": {
+      "title": "Terapeutkonsol"
+    },
+    "eveningRitual": {
+      "title": "Nedvarvning på kvällen"
     }
   },
   "contactPage": {
@@ -317,7 +332,12 @@
       "title": "Kontakta oss",
       "description": "Har du en fråga om Theralink? Kontakta vårt team. Vi svarar vanligtvis inom en arbetsdag."
     },
-    "openTicket": "Öppna ett supportärende"
+    "openTicket": "Öppna ett supportärende",
+    "dangerLead": "I fara just nu?",
+    "quick": {
+      "orgsTitle": "För organisationer"
+    },
+    "dangerLink": "Få hjälp nu"
   },
   "unsubscribePage": {
     "title": "Avprenumerera på Theralink-e-post",
@@ -430,6 +450,18 @@
     "meta": {
       "title": "Appguide",
       "description": "En fullständig genomgång av allt Theralink erbjuder. Terapeutiska verktyg, guidade program, Thera AI, professionellt stöd, framsteg och mer."
+    },
+    "v2": {
+      "crisisPrompt": "I fara just nu?",
+      "crisisLink": "Få hjälp nu",
+      "items": {
+        "getHelp": {
+          "title": "Få hjälp nu"
+        },
+        "findTherapist": {
+          "title": "Hitta en terapeut"
+        }
+      }
     }
   },
   "becomeTherapistPage": {
@@ -829,5 +861,13 @@
     "again": "Gör det igen",
     "disclaimer": "Theralink är inte en akutjourtjänst. Om du kan komma att skada dig själv eller någon annan,",
     "disclaimerLink": "hitta akut hjälp nu"
+  },
+  "smartSearch": {
+    "crisisBody": "Om du kanske inte är trygg kan riktiga människor hjälpa just nu, när som helst.",
+    "getHelp": "Få hjälp nu",
+    "talkThera": "Prata igenom det med Thera"
+  },
+  "selfHarmHelpNote": {
+    "link": "Få hjälp nu"
   }
 }

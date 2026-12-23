@@ -136,6 +136,9 @@
             "title": "Rytuał wyciszenia przed snem",
             "description": "Krótka wieczorna lista kontrolna pomagająca ciału przygotować się do snu",
             "time": "3 min"
+          },
+          "relapse-plan": {
+            "title": "Plan zapobiegania nawrotom"
           }
         }
       },
@@ -351,6 +354,12 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "Za dużo hałasu lub światła"
+          },
+          "cant-sleep-settle": {
+            "title": "Wyciszenie przed snem"
           }
         }
       },

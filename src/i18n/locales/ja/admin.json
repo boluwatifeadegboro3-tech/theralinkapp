@@ -182,7 +182,8 @@
     "toastUserBanned": "ユーザーをアクセス禁止にしました",
     "toastUserSuspended_one": "ユーザーを{{count}}日間停止しました",
     "toastUserSuspended_other": "ユーザーを{{count}}日間停止しました",
-    "toastModerationCleared": "モデレーション対応を解除しました"
+    "toastModerationCleared": "モデレーション対応を解除しました",
+    "caseloadActiveClients": "アクティブなクライアント"
   },
   "applicationFullDetail": {
     "preparingLinks": "安全なリンクを準備しています…",
@@ -1078,5 +1079,12 @@
     "reasonPlaceholder": "理由(任意)",
     "cancel": "キャンセル",
     "removeConfirm": "削除"
+  },
+  "adminConsole": {
+    "intake": "クライアント受け入れパイプライン",
+    "nav": {
+      "profileChanges": "プロフィール変更",
+      "supportTickets": "サポートチケット"
+    }
   }
 }

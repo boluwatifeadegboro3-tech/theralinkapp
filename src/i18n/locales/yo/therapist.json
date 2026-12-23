@@ -207,7 +207,8 @@
     "engagementLow": "Kékeré",
     "clientFallback": "Alábàárà",
     "external": "Ní Ìta",
-    "assignExercise": "Yan Eré Ìdárayá"
+    "assignExercise": "Yan Eré Ìdárayá",
+    "lastCheckInAgo": "Ṣe ìyẹ̀wò-ìpò {{time}}"
   },
   "clientDetail": {
     "openWorkspace": "Ààyè Iṣẹ́",
@@ -313,6 +314,10 @@
         "safety": "Àwọn ohun ààbò",
         "goals": "Àwọn góńgó fún ìtọ́jú"
       }
+    },
+    "notesAndPlan": "Ààyè Iṣẹ́",
+    "panel": {
+      "assignExercise": "Yan Eré Ìdárayá"
     }
   },
   "invitationsPage": {
@@ -332,7 +337,8 @@
       "declined": "Ti Kọ̀",
       "expired": "Ti Parí",
       "cancelled": "Ti Fagilé"
-    }
+    },
+    "kicker": "Onímọ̀-Ìtọ́jú Rẹ"
   },
   "invitationPage": {
     "pageTitle": "Ìpè Onímọ̀-Ìtọ́jú · Theralink",
@@ -686,7 +692,10 @@
       "markComplete": "Ṣàmì Rẹ̀ Bí Tí Ó Parí",
       "completeAndNotes": "Parí & Fi Àkọsílẹ̀ Kún"
     },
-    "exportSummary": "Mú Àkópọ̀ Jáde"
+    "exportSummary": "Mú Àkópọ̀ Jáde",
+    "sections": {
+      "copingPlanHint": "Fún àwọn àsìkò líle sí i"
+    }
   },
   "availability": {
     "title": "Ìgbà Tí Ó Wà Lọ́wọ́ Ọ̀sẹ̀ọ̀sẹ̀",
@@ -876,7 +885,10 @@
     "subheading": "Tọpinpin àwọn ìrònú, ìṣẹ́ àṣẹ́nilọ́wọ́, àti ìkópa káàkiri àwọn alábàárà rẹ.",
     "recentAssignments": "Àwọn Ìṣẹ́ Àṣẹ́nilọ́wọ́ Láìpẹ́",
     "noAssignments": "Kò sí ìṣẹ́ àṣẹ́nilọ́wọ́ síbẹ̀.",
-    "clientFallback": "Alábàárà"
+    "clientFallback": "Alábàárà",
+    "status": {
+      "done": "Ti Parí"
+    }
   },
   "boundariesCard": {
     "heading": "Ààlà & àwòṣe láàrin àwọn ìpàdé",
@@ -1014,7 +1026,9 @@
     "lastActivityLine": "{{reason}} · Ìgbòkègbodò tí ó kẹ́yìn {{time}}",
     "view": "Wo",
     "chatAria": "Bá {{name}} sọ̀rọ̀",
-    "showLess": "Fihàn Kéré Sí I"
+    "showLess": "Fihàn Kéré Sí I",
+    "tagLowEngagement": "Ìkópa Kékeré",
+    "noCheckInsYet": "Kò sí dátà ìyẹ̀wò-ìpò síbẹ̀."
   },
   "credentialReverificationBanner": {
     "title": "Àwọn Ìwé-Ẹ̀rí Ń Tún Fọwọ́sí",
@@ -1252,7 +1266,8 @@
     ],
     "copyLink": "Dàkọ Ọ̀nà Ìjápọ̀",
     "linkCopied": "Ọ̀nà Ìjápọ̀ Ti Dàkọ",
-    "linkCopiedBody": "Alábàárà rẹ lè ṣí eré ìdárayá yìí lọ́gán lẹ́yìn wíwọlé."
+    "linkCopiedBody": "Alábàárà rẹ lè ṣí eré ìdárayá yìí lọ́gán lẹ́yìn wíwọlé.",
+    "previewFrom": "Láti ọ̀dọ̀ onímọ̀-ìtọ́jú rẹ"
   },
   "therapistAdminView": {
     "title": "Alákòóso",
@@ -1605,7 +1620,9 @@
       "warm": "Onígbóná",
       "direct": "Tààrà",
       "playful": "Oníṣeré"
-    }
+    },
+    "accepting": "Ń Gba Àwọn Alábàárà Tuntun",
+    "notAccepting": "Kò Ń Gba Alábàárà Tuntun"
   },
   "therapistRequestsView": {
     "title": "Àwọn Ìbéèrè Tí Ó Nílò Ìdáhùn",
@@ -1667,7 +1684,8 @@
     "saveFailedTitle": "Àṣìṣe",
     "saveFailedDesc": "Kò lè fi ìwé àkọsílẹ̀ pamọ́.",
     "savedTitle": "Ti Fi Pamọ́",
-    "savedDesc": "Ìwé àkọsílẹ̀ ti di ìmúdójúiwọ̀n ní àṣeyọrí."
+    "savedDesc": "Ìwé àkọsílẹ̀ ti di ìmúdójúiwọ̀n ní àṣeyọrí.",
+    "deleteAccount": "Pa Àkáǹtì Rẹ́"
   },
   "therapistSidebar": {
     "groups": {
@@ -2879,15 +2897,24 @@
   "flagConcernDialog": {
     "eyebrow": "Ìbẹ̀rù Ìṣègùn",
     "title": "Fi Àmì Ìbẹ̀rù Sí Nípa {{name}}",
-    "description": "Ṣàpèjúwe ohun tí ó bẹ̀rù ọ́. Èyí ń dá àmì ewu kan tí a óò ṣe àtúnyẹ̀wò rẹ̀ pẹ̀lú àwọn ìkìlọ̀ tí ẹ̀rọ rí. Kò ní fi tí {{name}} létí tààrà.",
+    "description": "Èyí fi àmì ààbò sí àkọsílẹ̀ {{name}} láti rán ọ létí. {{name}} kò lè rí i. Kò sí ẹnikẹ́ni ní Theralink tí yóò tẹ̀lé e, nítorí náà bí ẹnì kan bá lè wà nínú ewu, gbé ìgbésẹ̀ fúnra rẹ.",
     "noteLabel": "Kí Ni Ń Bẹ̀rù Ọ́?",
     "notePlaceholder": "fún àpẹẹrẹ Alábàárà sọ pé òun ní ìmọ̀lára àìnírètí, ó sì yọ ara rẹ̀ kúrò lára àwọn ìpinnu tí ó ti ń retí…",
     "cancel": "Fagilé",
     "submit": "Fi Àmì Ìbẹ̀rù Sí",
     "sending": "Ń Fi Àmì Sí…",
     "successTitle": "Àmì Ìbẹ̀rù Ti Fi Sí",
-    "successDesc": "A ti kọ àkọsílẹ̀ rẹ nípa {{name}} sílẹ̀ gẹ́gẹ́ bí àmì ewu fún àtúnyẹ̀wò.",
+    "successDesc": "Àmì náà ti wà lórí àkọsílẹ̀ {{name}}. Kò sí ẹnikẹ́ni ní Theralink tí yóò tẹ̀lé e, nítorí náà gbé ìgbésẹ̀ tó kàn fúnra rẹ.",
     "errorTitle": "Kò Lè Fi Àmì Ìbẹ̀rù Sí",
     "errorDesc": "Jọ̀wọ́ gbìyànjú padà. Bí èyí bá ń bá a lọ, kàn sí ìtìlẹ́yìn."
+  },
+  "therapistSaved": {
+    "statusDone": "Ti Parí"
+  },
+  "therapistRow": {
+    "notTaking": "Kò Ń Gba Alábàárà Tuntun"
+  },
+  "practiceSuggestions": {
+    "done": "Ti Parí"
   }
 }

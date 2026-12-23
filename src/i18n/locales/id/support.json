@@ -273,11 +273,19 @@
       "shout": "Shout: Kirim SMS HELLO ke 85258",
       "international": "Internasional: kunjungi /get-help",
       "viewAllResources": "Lihat Semua Sumber Daya Krisis",
-      "continueAnyway": "Tetap lanjutkan mengobrol dengan Thera"
+      "continueAnyway": "Tetap lanjutkan mengobrol dengan Thera",
+      "notMonitored": "Tidak ada orang di Theralink yang memantau percakapan ini, dan tidak ada yang akan menghubungi Anda. Silakan hubungi salah satu dari ini sekarang. Mereka adalah orang yang bisa membantu.",
+      "therapistNote": "Jika Anda melanjutkan, terapis Anda akan menerima catatan singkat bahwa Anda mungkin sedang kesulitan. Mereka mungkin baru melihatnya berjam-jam atau berhari-hari kemudian."
     },
     "newChatLabel": "Obrolan baru",
     "historyLabel": "Riwayat",
     "notCrisisNote": "Thera bukan layanan krisis.",
     "getHelpLink": "Dapatkan bantuan sekarang"
+  },
+  "crisisWatch": {
+    "body": "Sebagian dari yang Anda tulis terdengar sangat berat. Anda tidak harus menanggungnya sendirian: seseorang bisa berbicara dengan Anda sekarang."
+  },
+  "remembered": {
+    "ask": "Bagaimana hasilnya?"
   }
 }

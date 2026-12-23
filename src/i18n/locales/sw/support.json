@@ -266,8 +266,11 @@
       "shout": "Shout: Tuma HELLO kwa 85258",
       "international": "Kimataifa: tembelea /get-help",
       "viewAllResources": "Tazama Rasilimali Zote za Dharura",
-      "continueAnyway": "Endelea kuongea na Thera hata hivyo"
-    }
+      "continueAnyway": "Endelea kuongea na Thera hata hivyo",
+      "notMonitored": "Hakuna mtu Theralink anayefuatilia mazungumzo haya, na hakuna atakayewasiliana nawe. Tafadhali wasiliana na mmoja wa hawa sasa. Ni watu wanaoweza kusaidia.",
+      "therapistNote": "Ukiendelea, mtaalamu wako wa tiba atapata ujumbe mfupi kwamba huenda unapitia wakati mgumu. Huenda asiuone kwa saa au siku kadhaa."
+    },
+    "getHelpLink": "Pata msaada sasa"
   },
   "checkInPrime": {
     "withTopic": "Asante kwa kujisajili. Ninaweza kuona kujisajili kwako, hivyo tunaweza kuendelea kutoka hapo. Ni nini kinachostahili zaidi kuzungumza kwa sasa?",
@@ -277,5 +280,11 @@
       "Nahitaji tu kutoa hisia",
       "Kaa nami kidogo"
     ]
+  },
+  "crisisWatch": {
+    "body": "Baadhi ya uliyoandika yanasikika mazito sana. Si lazima uyabebe peke yako: mtu anaweza kuzungumza nawe sasa hivi."
+  },
+  "remembered": {
+    "ask": "Ilikuwaje?"
   }
 }

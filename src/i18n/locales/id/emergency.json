@@ -237,7 +237,27 @@
       "Ikuti setiap petunjuk saat muncul, dari kaki hingga dahi.",
       "Cukup perhatikan dan lepaskan tegangan di tempat yang diarahkan — tidak ada yang perlu diketik atau disentuh.",
       "Berlanjut sendiri setelah setiap penghitung waktu singkat."
-    ]
+    ],
+    "v2": {
+      "inDanger": "Sedang dalam bahaya sekarang?",
+      "notSafe": "Saya tidak aman",
+      "notSafeSub": "Dapatkan bantuan sekarang dari orang yang bisa membantu hari ini",
+      "howNow": "Bagaimana perasaan Anda sekarang?",
+      "calmer": "Lebih tenang",
+      "same": "Kurang lebih sama",
+      "stillBad": "Masih buruk",
+      "forFour": "perlahan, 4 hitungan",
+      "forSix": "perlahan, 6 hitungan",
+      "breatheIn": "Tarik napas",
+      "breatheOut": "Hembuskan napas",
+      "stillBadSub": "Bicarakan dengan Thera",
+      "next": "Berikutnya",
+      "done": "Selesai",
+      "pause": "Berhenti Sejenak",
+      "resume": "Lanjutkan",
+      "getHelpNow": "Dapatkan bantuan sekarang"
+    },
+    "stepOf": "Langkah {{current}} dari {{total}}"
   },
   "analysis.fallbackOpening": "Aku mendengarmu. Butuh keberanian untuk membagikan apa yang sedang terjadi di dalam dirimu. Mari kita hadapi ini bersama. apa yang terasa paling berat sekarang?",
   "analysis.fallbackReply1": "Itu terdengar sangat berat. Kalau kamu sudah siap, aku ingin mendengar lebih banyak tentang itu.",

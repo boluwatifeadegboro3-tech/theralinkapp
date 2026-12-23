@@ -237,7 +237,27 @@
     "takeAMoment": "Gba àsìkò díẹ̀. O wà níhìn-ín. Ó dára pẹ̀lú rẹ.",
     "tryAnotherExercise": "Gbìyànjú Eré Ìdárayá Mìíràn",
     "feelingBetter": "Mo Nímọ̀lára Dára Sí I",
-    "stillStrugglingTalk": "Ṣì ń jàgbọ́n? Sọ̀rọ̀ rẹ̀ jáde"
+    "stillStrugglingTalk": "Ṣì ń jàgbọ́n? Sọ̀rọ̀ rẹ̀ jáde",
+    "v2": {
+      "inDanger": "Ṣé o wà nínú ewu báyìí?",
+      "notSafe": "Mi ò wà láìléwu",
+      "notSafeSub": "Gba ìrànlọ́wọ́ báyìí lọ́dọ̀ àwọn tó lè ṣèrànwọ́ lónìí",
+      "howNow": "Báwo ló ṣe ń rí lára rẹ báyìí?",
+      "calmer": "Ara mi ti balẹ̀ sí i",
+      "same": "Ó fẹ́rẹ̀ẹ́ rí bákan náà",
+      "stillBad": "Ó ṣì burú",
+      "forFour": "díẹ̀díẹ̀, kà dé 4",
+      "forSix": "díẹ̀díẹ̀, kà dé 6",
+      "breatheIn": "Mí sí inú",
+      "breatheOut": "Mí jáde",
+      "stillBadSub": "Sọ Ọ̀rọ̀ Nípa Rẹ̀ Pẹ̀lú Thera",
+      "next": "Tókàn",
+      "done": "Ti Parí",
+      "pause": "Dúró",
+      "resume": "Tẹ̀síwájú",
+      "getHelpNow": "Gba ìrànlọ́wọ́ báyìí"
+    },
+    "stepOf": "Ìgbésẹ̀ {{current}} nínú {{total}}"
   },
   "analysis.fallbackOpening": "Mo gbọ́ ọ̀rọ̀ rẹ. Ó nílò agbára láti pín ohun tí ń ṣẹlẹ̀ nínú rẹ. Jẹ́ ká ṣiṣẹ́ nípasẹ̀ èyí papọ̀. kí ni ó dàbí ẹni pé ó pọ̀ jù báyìí?",
   "analysis.fallbackReply1": "Ìyẹn dàbí ẹni pé ó wúwo gidigidi. Nígbà tí o bá ṣetán, mo fẹ́ gbọ́ síi nípa rẹ̀.",

@@ -541,7 +541,10 @@
       }
     },
     "finalHeading": "Leve o Theralink para sua organização",
-    "finalBody": "O Theralink não é um serviço de emergência. Os membros sempre recebem informações sobre os caminhos locais de ajuda urgente."
+    "finalBody": "O Theralink não é um serviço de emergência. Os membros sempre recebem informações sobre os caminhos locais de ajuda urgente.",
+    "v2": {
+      "step2Title": "Convide sua equipa"
+    }
   },
   "photoShowcase": {
     "client": {
@@ -582,5 +585,14 @@
         "body": "Um perfil público para que novos clientes o encontrem."
       }
     }
+  },
+  "clientLanding": {
+    "forTherapists": "Sou terapeuta",
+    "forOrganisations": "Para organizações",
+    "orgsTitle": "Para organizações",
+    "endTitle": "Você não precisa"
+  },
+  "therapistLanding": {
+    "trust1": "Privado e seguro"
   }
 }

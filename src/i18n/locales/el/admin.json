@@ -1094,5 +1094,12 @@
     "reasonPlaceholder": "Αιτία (προαιρετικό)",
     "cancel": "Ακύρωση",
     "removeConfirm": "Αφαίρεση"
+  },
+  "adminConsole": {
+    "intake": "Ροή εισαγωγής πελατών",
+    "nav": {
+      "profileChanges": "Αλλαγές προφίλ",
+      "supportTickets": "Αιτήματα υποστήριξης"
+    }
   }
 }

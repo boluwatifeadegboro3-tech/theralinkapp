@@ -93,7 +93,11 @@
       "low": "nígbà tí mo nímọ̀lára rírẹlẹ̀",
       "lonely": "nígbà tí mo nímọ̀lára àìsí ẹnikẹ́ni",
       "panicky": "nígbà tí mo nímọ̀lára ìpayà"
-    }
+    },
+    "notSafe": "Mi ò wà láìléwu",
+    "notSafeSub": "Gba ìrànlọ́wọ́ báyìí lọ́dọ̀ àwọn tó lè ṣèrànwọ́ lónìí",
+    "sameCard": "Ó fẹ́rẹ̀ẹ́ rí bákan náà",
+    "howAreYouNowTitle": "Báwo ni o ṣe wà báyìí?"
   },
   "actions": {
     "spiralling": {
@@ -409,6 +413,24 @@
         "label": "Bá Thera Sọ̀rọ̀",
         "body": "Dúró pẹ̀lú ẹnìkan nígbà tí ó ń kọjá."
       }
+    },
+    "racing_heart": {
+      "coldWater": {
+        "label": "Omi tútù lórí ojú tàbí ọwọ́ọwọ́ rẹ"
+      },
+      "tryGrounding": {
+        "body": "Àwọn ìmọ̀ ara, ọ̀kan ní àkókò kan."
+      }
+    },
+    "restless": {
+      "tryGrounding": {
+        "body": "Àwọn ìmọ̀ ara, ọ̀kan ní àkókò kan."
+      }
+    },
+    "sensory_overload": {
+      "tryGrounding": {
+        "body": "Àwọn ìmọ̀ ara, ọ̀kan ní àkókò kan."
+      }
     }
   },
   "anxious": {
@@ -432,7 +454,9 @@
     "tryGrounding": "Gbìyànjú ìdúróṣinṣin",
     "talkToThera": "Bá Thera Sọ̀rọ̀",
     "done": "O dẹ̀dẹ̀ rẹ̀ ní díẹ̀.",
-    "howItWorks": "Pe orúkọ ohun tí ń yí padà, pinnu bóyá ó nílò àfiyèsí rẹ báyìí tàbí ó lè dúró, lẹ́yìn náà dẹ̀dẹ̀ mímí rẹ fún ìgbà díẹ̀. Àníyàn sábà máa ń rọrùn nígbà tí ìrònú náà bá ní ibi láti lọ."
+    "howItWorks": "Pe orúkọ ohun tí ń yí padà, pinnu bóyá ó nílò àfiyèsí rẹ báyìí tàbí ó lè dúró, lẹ́yìn náà dẹ̀dẹ̀ mímí rẹ fún ìgbà díẹ̀. Àníyàn sábà máa ń rọrùn nígbà tí ìrònú náà bá ní ibi láti lọ.",
+    "privateLine": "Ìkọ̀kọ̀ sí ọ.",
+    "tryGroundingInstead": "Gbìyànjú ìdúróṣinṣin dípò"
   },
   "numb": {
     "headingPlain": "Àìlè nímọ̀lára jẹ́ ìdáàbòbò.",
@@ -542,7 +566,8 @@
       "stepDefault": "Mu gíláàsì omi kan, lẹ́yìn náà ṣe ohun kan tí ó ti wà níwájú rẹ tẹ́lẹ̀.",
       "why": "Kékeré tó báyìí."
     },
-    "howItWorks": "Mímí dẹ̀dẹ̀ ní àkọ́kọ́, ní àkókò pẹ̀lú àyíká tí ń pọ̀ sí i tí ó sì ń kéré sí i. Kò nílò ríronú. Lẹ́yìn náà o óò gbé ohun tí ń wúwo sí ọ sílẹ̀ a ó sì ràn ọ́ lọ́wọ́ láti yan ohun kan ṣoṣo láti bẹ̀rẹ̀ pẹ̀lú."
+    "howItWorks": "Mímí dẹ̀dẹ̀ ní àkọ́kọ́, ní àkókò pẹ̀lú àyíká tí ń pọ̀ sí i tí ó sì ń kéré sí i. Kò nílò ríronú. Lẹ́yìn náà o óò gbé ohun tí ń wúwo sí ọ sílẹ̀ a ó sì ràn ọ́ lọ́wọ́ láti yan ohun kan ṣoṣo láti bẹ̀rẹ̀ pẹ̀lú.",
+    "resumeTitle": "Ohun gbogbo ti pọ̀ jù fún mi"
   },
   "spiralling": {
     "heading": "Jẹ́ ká dẹ̀dẹ̀ èyí papọ̀",
@@ -555,7 +580,8 @@
     "talkToThera": "Bá Thera Sọ̀rọ̀",
     "done": "Ìyẹn ni ìgbà {{target}}.",
     "doneBody": "Ṣàkíyèsí àbọ̀ rẹ. Ṣàkíyèsí èrèké rẹ.",
-    "howItWorks": "Èyí jẹ́ mímí 4-7-8. Mí sí inú fún 4, dúró fún 7, mí jáde fún 8. Mímí jáde gígùn náà ń dín ìyára ọkàn rẹ kù ó sì ń sọ fún ara rẹ pé ó ní àbò láti dẹ́kun yíyí padà."
+    "howItWorks": "Èyí jẹ́ mímí 4-7-8. Mí sí inú fún 4, dúró fún 7, mí jáde fún 8. Mímí jáde gígùn náà ń dín ìyára ọkàn rẹ kù ó sì ń sọ fún ara rẹ pé ó ní àbò láti dẹ́kun yíyí padà.",
+    "line": "Kò sí nǹkan láti pinnu. Kàn tẹ̀lé àyíká náà."
   },
   "grief": {
     "heading": "Ìṣọ̀fọ̀ ń wá nínú ìjì, kì í ṣe nínú ìgbésẹ̀",
@@ -732,5 +758,19 @@
     "needGrounding": "Mo nílò ìdúróṣinṣin",
     "done": "Ìjì náà yóò kọjá. Ó máa ń kọjá nígbà gbogbo.",
     "howItWorks": "Ìpayà jẹ́ ipò ara, kì í ṣe ìṣòro ìrònú. Mẹ́ta wọ̀nyí ń ṣiṣẹ́ taara lórí ara: tutù, nímọ̀lára ẹsẹ̀ rẹ lórí ilẹ̀, lẹ́yìn náà dẹ̀dẹ̀ mímí rẹ, ní ìlà yẹn."
+  },
+  "newMoments": {
+    "breatheIn": "Mí sí inú",
+    "breatheOut": "Mí jáde",
+    "next": "Tókàn"
+  },
+  "racing_heart": {
+    "step2Body": "Sí inú fún 4. Jáde fún 8. Ṣe é padà títí ìjì náà kọjá."
+  },
+  "self_doubt": {
+    "finish": "ìyẹn tó fún báyìí"
+  },
+  "makeOwn": {
+    "getHelp": "Gba ìrànlọ́wọ́ báyìí"
   }
 }

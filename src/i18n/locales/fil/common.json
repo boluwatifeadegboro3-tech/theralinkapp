@@ -34,7 +34,8 @@
     "getSupportNow": "Humingi ng suporta ngayon",
     "getSupportHint": "Mga helpline at mga tool na pampakalma",
     "support": "Suporta",
-    "more": "Iba pa"
+    "more": "Iba pa",
+    "talkToThera": "Pag-usapan ito"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "I-toggle ang mga detalye ng therapist",
@@ -106,7 +107,12 @@
     "requestReschedule": "Humiling ng muling pag-iskedyul",
     "reschedulingSession": "Inire-reschedule ang iyong session sa {{date}}. Pumili ng bagong oras sa ibaba.",
     "cancelReschedule": "Kanselahin",
-    "loadErrorDescription": "May nangyaring mali sa pag-load ng koneksyon mo sa iyong therapist. Pakisubukang muli."
+    "loadErrorDescription": "May nangyaring mali sa pag-load ng koneksyon mo sa iyong therapist. Pakisubukang muli.",
+    "cancelSession": "Kanselahin ang session",
+    "doneHeading": "Tapos",
+    "requestPanel": {
+      "kicker": "Humiling ng session"
+    }
   },
   "actions": {
     "save": "I-save",
@@ -312,6 +318,12 @@
     "progress": {
       "title": "Progreso at mga Insight",
       "description": "Tingnan ang mga trend ng mood, pagiging tuloy-tuloy ng check-in, at mga personalized na insight mula sa iyong pang-araw-araw na pagninilay. Ang iyong pribadong progreso sa kagalingan sa paglipas ng panahon."
+    },
+    "myTherapist": {
+      "title": "Ang iyong therapist"
+    },
+    "eveningRitual": {
+      "title": "Pagpapahinga sa gabi"
     }
   },
   "contactPage": {
@@ -323,7 +335,12 @@
       "title": "Makipag-ugnayan sa Amin",
       "description": "May tanong tungkol sa Theralink? Makipag-ugnayan sa aming team. Karaniwan kaming sumasagot sa loob ng isang araw ng trabaho."
     },
-    "openTicket": "Magbukas ng support ticket"
+    "openTicket": "Magbukas ng support ticket",
+    "dangerLead": "Nasa panganib ka ba ngayon?",
+    "quick": {
+      "orgsTitle": "Para sa mga organisasyon"
+    },
+    "dangerLink": "Humingi ng tulong ngayon"
   },
   "unsubscribePage": {
     "title": "Mag-unsubscribe sa mga email ng Theralink",
@@ -448,6 +465,18 @@
       "point3Body": "Tinutulungan ka ng mga guided na programa, journaling at pagninilay na bumuo ng mga kasanayan. Kung gusto mo, maaari kang kumonekta sa isang therapist at ibahagi ang gusto mong makita nila.",
       "safety": "Hindi serbisyong pang-emergency ang Theralink. Kung ikaw ay nasa panganib o nag-iisip na saktan ang iyong sarili, buksan ang Humingi ng tulong ngayon.",
       "safetyLink": "Buksan ang Humingi ng tulong"
+    },
+    "v2": {
+      "crisisPrompt": "Nasa panganib ka ba ngayon?",
+      "crisisLink": "Humingi ng tulong ngayon",
+      "items": {
+        "getHelp": {
+          "title": "Humingi ng tulong ngayon"
+        },
+        "findTherapist": {
+          "title": "Maghanap ng therapist"
+        }
+      }
     }
   },
   "becomeTherapistPage": {
@@ -847,5 +876,13 @@
     "again": "Gawin itong muli",
     "disclaimer": "Hindi serbisyong pang-emergency ang Theralink. Kung maaari mong saktan ang iyong sarili o ibang tao,",
     "disclaimerLink": "humanap ng agarang tulong ngayon"
+  },
+  "smartSearch": {
+    "crisisBody": "Kung maaaring hindi ka ligtas, may mga totoong taong makakatulong ngayon, anumang oras.",
+    "getHelp": "Humingi ng tulong ngayon",
+    "talkThera": "Pag-usapan ito kasama si Thera"
+  },
+  "selfHarmHelpNote": {
+    "link": "Humingi ng tulong ngayon"
   }
 }

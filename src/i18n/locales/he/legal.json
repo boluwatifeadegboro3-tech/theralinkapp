@@ -89,7 +89,8 @@
     "section13Title": "13. יצירת קשר",
     "section13Intro": "אם יש לכם שאלות לגבי מדיניות זו או לגבי המידע שלכם:",
     "section13Email": "דוא\"ל: <1>info@theralinkapp.me</1>",
-    "section13Location": "מיקום: הממלכה המאוחדת"
+    "section13Location": "מיקום: הממלכה המאוחדת",
+    "section8TherapistTitle": "המטפל/ת שלכם"
   },
   "terms": {
     "brandName": "Theralink",
@@ -1096,5 +1097,10 @@
       "title": "צריכים עזרה?",
       "body": "שאלות על פרטיות או אבטחה? פנו אלינו בכתובת <1>info@theralinkapp.me</1>. תוכלו גם לקרוא את <2>השאלות הנפוצות על אבטחה</2>."
     }
+  },
+  "legalPage": {
+    "dangerLead": "בסכנה כרגע?",
+    "dangerLink": "קבלו עזרה עכשיו",
+    "privacy": "מדיניות פרטיות"
   }
 }

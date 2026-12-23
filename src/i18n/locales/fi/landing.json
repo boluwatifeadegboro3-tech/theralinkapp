@@ -540,7 +540,10 @@
       }
     },
     "finalHeading": "Tuo Theralink organisaatioosi",
-    "finalBody": "Theralink ei ole hätäpalvelu. Jäsenille näytetään aina paikalliset kiireellisen avun reitit."
+    "finalBody": "Theralink ei ole hätäpalvelu. Jäsenille näytetään aina paikalliset kiireellisen avun reitit.",
+    "v2": {
+      "step2Title": "Kutsu ihmisesi"
+    }
   },
   "photoShowcase": {
     "client": {
@@ -581,5 +584,14 @@
         "body": "Julkinen profiili, jotta uudet asiakkaat löytävät sinut."
       }
     }
+  },
+  "clientLanding": {
+    "forTherapists": "Olen terapeutti",
+    "forOrganisations": "Organisaatioille",
+    "orgsTitle": "Organisaatioille",
+    "endTitle": "Sinun ei tarvitse"
+  },
+  "therapistLanding": {
+    "trust1": "Yksityinen ja turvallinen"
   }
 }

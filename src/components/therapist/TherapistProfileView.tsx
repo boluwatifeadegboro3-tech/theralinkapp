@@ -308,7 +308,7 @@ export function TherapistProfileView({
 
   return (
     <div className="p-4 sm:p-6 space-y-8 max-w-3xl">
-      <section className="relative isolate overflow-hidden rounded-3xl text-background">
+      <section className="on-photo relative isolate overflow-hidden rounded-3xl text-background">
         <img src={workspacePhoto} alt="" width={1600} height={1000} className="absolute inset-0 -z-10 h-full w-full object-cover" />
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-foreground/85 via-foreground/40 to-foreground/10" />
         <div className="flex min-h-[15rem] flex-col px-5 pb-5 pt-4">

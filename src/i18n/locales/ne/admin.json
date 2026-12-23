@@ -1094,5 +1094,12 @@
     "reasonPlaceholder": "कारण (ऐच्छिक)",
     "cancel": "रद्द गर्नुहोस्",
     "removeConfirm": "हटाउनुहोस्"
+  },
+  "adminConsole": {
+    "intake": "क्लाइन्ट इनटेक प्रक्रिया",
+    "nav": {
+      "profileChanges": "प्रोफाइल परिवर्तन",
+      "supportTickets": "सहायता टिकटहरू"
+    }
   }
 }

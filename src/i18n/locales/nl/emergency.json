@@ -237,7 +237,26 @@
       "Volg elke aanwijzing zodra die verschijnt, van je voeten tot je voorhoofd.",
       "Merk gewoon op en laat spanning los waar je dat wordt gezegd — niets om te typen of aan te tikken.",
       "Gaat vanzelf verder na elke korte timer."
-    ]
+    ],
+    "v2": {
+      "inDanger": "Nu in gevaar?",
+      "notSafe": "Ik ben niet veilig",
+      "notSafeSub": "Krijg nu hulp van mensen die vandaag kunnen helpen",
+      "howNow": "Hoe voel je je nu?",
+      "calmer": "Rustiger",
+      "same": "Ongeveer hetzelfde",
+      "stillBad": "Nog steeds slecht",
+      "forFour": "langzaam, 4 tellen",
+      "forSix": "langzaam, 6 tellen",
+      "breatheIn": "Adem in",
+      "breatheOut": "Adem uit",
+      "next": "Volgende",
+      "done": "Afgerond",
+      "pause": "Pauzeren",
+      "resume": "Hervatten",
+      "getHelpNow": "Nu hulp krijgen"
+    },
+    "stepOf": "Stap {{current}} van {{total}}"
   },
   "analysis.fallbackOpening": "Ik hoor je. Het vraagt moed om te delen wat er vanbinnen speelt. Laten we hier samen aan werken. wat voelt nu het meest overweldigend?",
   "analysis.fallbackReply1": "Dat klinkt echt zwaar. Als je er klaar voor bent, hoor ik er graag meer over.",

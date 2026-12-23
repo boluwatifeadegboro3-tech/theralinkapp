@@ -229,7 +229,25 @@
       "Her talimatı göründüğünde takip et, ayaklarından alnına kadar.",
       "Söylenen yerde sadece fark et ve gerginliği bırak — yazacak ya da dokunacak bir şey yok.",
       "Her kısa zamanlayıcıdan sonra kendiliğinden ilerler."
-    ]
+    ],
+    "v2": {
+      "inDanger": "Şu anda tehlikede misiniz?",
+      "notSafe": "Güvende değilim",
+      "notSafeSub": "Bugün yardım edebilecek kişilerden şimdi yardım alın",
+      "howNow": "Şimdi nasıl hissediyorsunuz?",
+      "calmer": "Daha sakin",
+      "same": "Aşağı yukarı aynı",
+      "stillBad": "Hâlâ kötü",
+      "forFour": "yavaşça, 4 sayarak",
+      "forSix": "yavaşça, 6 sayarak",
+      "breatheIn": "Nefes al",
+      "breatheOut": "Nefes ver",
+      "next": "Sonraki",
+      "done": "Bitti",
+      "pause": "Dur",
+      "resume": "Devam Et",
+      "getHelpNow": "Şimdi yardım al"
+    }
   },
   "regulatePhase": {
     "breatheIn": "Nefes al",

@@ -29,7 +29,8 @@
     "reflections": "Tunani",
     "progress": "Ci Gaba",
     "history": "Tarihi",
-    "getHelpNow": "Nemi taimako yanzu"
+    "getHelpNow": "Nemi taimako yanzu",
+    "talkToThera": "Yi Magana Akai"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "Canza bayanin mai ba da shawarwarin kwantar da hankali",
@@ -101,7 +102,12 @@
     "requestReschedule": "Buƴatar sake tsara lokaci",
     "reschedulingSession": "Ana sake tsara zamanka na {{date}}. Zaɴi sabon lokaci a ƴasa.",
     "cancelReschedule": "Soke",
-    "loadErrorDescription": "Wani abu bai yi daidai ba yayin loda haɗin mai ba ka shawarwarin kwantar da hankali. Don Allah a sake gwadawa."
+    "loadErrorDescription": "Wani abu bai yi daidai ba yayin loda haɗin mai ba ka shawarwarin kwantar da hankali. Don Allah a sake gwadawa.",
+    "cancelSession": "Soke zaman",
+    "doneHeading": "An Kammala",
+    "requestPanel": {
+      "kicker": "Buƴatar zaman"
+    }
   },
   "actions": {
     "save": "Ajiye",
@@ -306,6 +312,12 @@
     "progress": {
       "title": "Ci Gaba & Fahimta",
       "description": "Duba yanayin yanayin rai, daidaiton rajista, da fahimta na musamman daga tunaninka na yau da kullum. ci gaban lafiyarka na sirri a cikin lokaci."
+    },
+    "therapistConsole": {
+      "title": "Taron mai ba da shawarwarin kwantar da hankali"
+    },
+    "eveningRitual": {
+      "title": "Shakatawar yamma"
     }
   },
   "contactPage": {
@@ -317,7 +329,12 @@
       "title": "Tuntuɴe Mu",
       "description": "Kana da tambaya game da Theralink? Tuntuɴi ƴungiyarmu. Yawanci muna amsawa cikin yini ɗaya na kasuwanci."
     },
-    "openTicket": "Buɗe takardar tallafi"
+    "openTicket": "Buɗe takardar tallafi",
+    "dangerLead": "Kana cikin haɗari yanzu?",
+    "quick": {
+      "orgsTitle": "Don ƴungiyoyi"
+    },
+    "dangerLink": "Nemi taimako yanzu"
   },
   "unsubscribePage": {
     "title": "Fita daga imel na Theralink",
@@ -430,6 +447,18 @@
     "meta": {
       "title": "Jagorar Manhaja",
       "description": "Cikakken bitar duk abin da Theralink take bayarwa. Kayan aikin jiyya, shirye-shirye da aka ja-goranta, Thera AI, tallafin ƴwararru, ci gaba da ƴari."
+    },
+    "v2": {
+      "crisisPrompt": "Kana cikin haɗari yanzu?",
+      "crisisLink": "Nemi taimako yanzu",
+      "items": {
+        "getHelp": {
+          "title": "Nemi taimako yanzu"
+        },
+        "findTherapist": {
+          "title": "Nemo mai ba da shawarwarin kwantar da hankali"
+        }
+      }
     }
   },
   "becomeTherapistPage": {
@@ -829,5 +858,12 @@
     "again": "Sake yi",
     "disclaimer": "Theralink ba hidimar gaggawa ba ne. Idan za ka iya cutar kanka ko wani,",
     "disclaimerLink": "nemi taimako na gaggawa yanzu"
+  },
+  "smartSearch": {
+    "crisisBody": "Idan mai yiwuwa ba ka cikin aminci, akwai mutane na gaske da za su iya taimakawa yanzu, a kowane lokaci.",
+    "getHelp": "Nemi taimako yanzu"
+  },
+  "selfHarmHelpNote": {
+    "link": "Nemi taimako yanzu"
   }
 }

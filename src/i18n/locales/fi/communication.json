@@ -62,5 +62,14 @@
   },
   "typingIndicator": {
     "avatarAlt": "Thera-avustaja"
+  },
+  "sessionRoom": {
+    "join": "Liity selaimessa",
+    "goals": "Terapian tavoitteet",
+    "noCheckIns": "Tilannekatsauksia ei ole vielä jaettu.",
+    "status": {
+      "completed": "Valmis"
+    },
+    "days_other": "{{count}} päivää"
   }
 }

@@ -1096,5 +1096,10 @@
       "title": "Benötigen Sie Hilfe?",
       "body": "Fragen zu Datenschutz oder Sicherheit? Kontaktieren Sie uns unter <1>info@theralinkapp.me</1>. Sie können auch die <2>Sicherheits-FAQ</2> lesen."
     }
+  },
+  "legalPage": {
+    "dangerLead": "Gerade in Gefahr?",
+    "dangerLink": "Jetzt Hilfe holen",
+    "privacy": "Datenschutzerklärung"
   }
 }

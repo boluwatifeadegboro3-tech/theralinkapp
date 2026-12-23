@@ -266,8 +266,11 @@
       "shout": "Shout：傳送 HELLO 至 85258",
       "international": "國際：訪問 /get-help",
       "viewAllResources": "檢視所有危機資源",
-      "continueAnyway": "仍然繼續與 Thera 聊天"
-    }
+      "continueAnyway": "仍然繼續與 Thera 聊天",
+      "notMonitored": "Theralink 沒有人在查看這段對話，也不會有人聯絡你。請現在聯絡以下任一管道，他們能夠提供協助。",
+      "therapistNote": "如果你繼續，你的治療師會收到一則簡短通知，說明你可能正處於困難中。他們可能要幾小時甚至幾天後才會看到。"
+    },
+    "getHelpLink": "立即獲取幫助"
   },
   "checkInPrime": {
     "withTopic": "我就在這裡。我已經知道你分享過的關於{{topic}}的事，所以不用再解釋一遍。想說多少就說多少——我在聽。",
@@ -277,5 +280,8 @@
       "I just need to vent",
       "Sit with me for a bit"
     ]
+  },
+  "crisisWatch": {
+    "body": "你寫的一些內容聽起來非常沉重。你不必獨自承受：現在就有人可以和你談談。"
   }
 }

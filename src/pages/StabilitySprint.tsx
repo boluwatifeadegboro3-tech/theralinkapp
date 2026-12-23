@@ -80,7 +80,7 @@ export default function StabilitySprint() {
   const nextDay = completedDayNumbers.has(currentDay) ? currentDay + 1 : currentDay;
 
   const header = (
-    <header className="relative h-52 overflow-hidden sm:h-64">
+    <header className="on-photo relative h-52 overflow-hidden sm:h-64">
       {HERO && <img src={HERO} alt="" width={800} height={450} className="absolute inset-0 h-full w-full object-cover" />}
       <span className="absolute inset-0 bg-gradient-to-t from-foreground/75 via-foreground/20 to-foreground/10" aria-hidden="true" />
       <div className="absolute left-3 top-[max(0.75rem,env(safe-area-inset-top))] rounded-full bg-card/90">

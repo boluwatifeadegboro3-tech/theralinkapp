@@ -115,7 +115,9 @@
     "sortAria": "Sắp xếp khách hàng theo",
     "sortLastActive": "Hoạt động gần nhất",
     "sortRiskSeverity": "Mậc độ rủi ro",
-    "sortName": "Tên (A–Z)"
+    "sortName": "Tên (A–Z)",
+    "filterLowEngagement": "Mức độ gắn kết thấp",
+    "lastCheckInAgo": "Đã điểm danh {{time}}"
   },
   "clientDetail": {
     "openWorkspace": "Không gian làm việc",
@@ -220,6 +222,11 @@
         "safety": "Các vấn đề an toàn",
         "goals": "Mục tiêu trị liệu"
       }
+    },
+    "flagConcern": "Gắn cờ mối lo ngại",
+    "notesAndPlan": "Không gian làm việc",
+    "panel": {
+      "assignExercise": "Giao bài tập"
     }
   },
   "invite": {
@@ -351,7 +358,10 @@
     "aiDraftReady": "Bản nháp AI đã sẵn sàng. Chỉnh sửa nếu cần.",
     "draftFailedFallback": "Không thể tạo bản nháp",
     "customThemePlaceholder": "Thêm chủ đề của riêng bạn…",
-    "noDetailsRecorded": "Không có chi tiết nào được ghi lại."
+    "noDetailsRecorded": "Không có chi tiết nào được ghi lại.",
+    "crisisFlagPrompt": {
+      "flagConcern": "Gắn cờ mối lo ngại"
+    }
   },
   "sessionPrep": {
     "title": "Chuẩn bị buổi trị liệu bằng AI",
@@ -486,7 +496,12 @@
       "noteOnly": "Ghi chú văn bản",
       "stress": "Căng thẳng {{n}}",
       "sleep": "Giấc ngủ {{n}}/5",
-      "energy": "Năng lượng {{n}}/5"
+      "energy": "Năng lượng {{n}}/5",
+      "noCheckIns": "Chưa có lần ghi nhận nào được chia sẻ."
+    },
+    "flagConcern": "Gắn cờ mối lo ngại",
+    "sections": {
+      "copingPlanHint": "Cho những thời điểm khó khăn hơn"
     }
   },
   "availability": {
@@ -859,7 +874,10 @@
     "subheading": "Theo dõi suy ngẫm, bài tập và sự gắn kết trên toàn bộ khách hàng của bạn.",
     "recentAssignments": "Bài tập gần đây",
     "noAssignments": "Chưa có bài tập nào.",
-    "clientFallback": "Khách hàng"
+    "clientFallback": "Khách hàng",
+    "status": {
+      "done": "Hoàn thành"
+    }
   },
   "boundariesCard": {
     "heading": "Ranh giới & mô hình giữa các buổi trị liệu",
@@ -1009,7 +1027,10 @@
     "lastActivityNever": "Chưa bao giờ",
     "lastActivityLine": "{{reason}} · Hoạt động gần nhất {{time}}",
     "view": "Xem",
-    "showLess": "Thu gọn"
+    "showLess": "Thu gọn",
+    "chatAria": "Trò chuyện với {{name}}",
+    "tagLowEngagement": "Mức độ gắn kết thấp",
+    "noCheckInsYet": "Chưa có dữ liệu điểm danh nào."
   },
   "credentialReverificationBanner": {
     "title": "Chứng chỉ đang được xác minh lại",
@@ -1608,7 +1629,9 @@
       "warm": "Ấm áp",
       "direct": "Trực tiếp, thẳng thắn",
       "playful": "Vui vẻ"
-    }
+    },
+    "accepting": "Đang nhận khách hàng mới",
+    "notAccepting": "Không nhận khách hàng mới"
   },
   "therapistRequestsView": {
     "title": "Yêu cầu cần phản hồi",
@@ -1671,7 +1694,8 @@
     "saveFailedTitle": "Lỗi",
     "saveFailedDesc": "Không thể lưu hồ sơ.",
     "savedTitle": "Đã lưu",
-    "savedDesc": "Đã cập nhật hồ sơ thành công."
+    "savedDesc": "Đã cập nhật hồ sơ thành công.",
+    "deleteAccount": "Xóa tài khoản"
   },
   "therapistSidebar": {
     "groups": {
@@ -1821,7 +1845,8 @@
     "moodLabel": "Tâm trạng",
     "stressLabel": "Căng thẳng",
     "searchClientsPlaceholder": "Tìm kiếm khách hàng…",
-    "noClientsFound": "Không tìm thấy khách hàng."
+    "noClientsFound": "Không tìm thấy khách hàng.",
+    "selectClientAria": "Chọn một khách hàng"
   },
   "sessionSavingsCard": {
     "footer": "Đọc bản tóm tắt này = <1>tiết kiệm khoảng {{minutes}} phút</1> ở đầu buổi trị liệu của bạn.",
@@ -2889,14 +2914,14 @@
   "flagConcernDialog": {
     "eyebrow": "Mối lo ngại lâm sàng",
     "title": "Gắn cờ mối lo ngại về {{name}}",
-    "description": "Mô tả điều khiến bạn lo ngại. Việc này sẽ tạo một cờ rủi ro được xem xét cùng với các cảnh báo do hệ thống phát hiện — sẽ không thông báo trực tiếp cho {{name}}.",
+    "description": "Thao tác này thêm một dấu cảnh báo an toàn vào hồ sơ của {{name}} để nhắc bạn. {{name}} không thể thấy dấu này. Không ai tại Theralink sẽ theo dõi việc này, vì vậy nếu có người có thể gặp nguy hiểm, hãy tự mình hành động.",
     "noteLabel": "Điều gì khiến bạn lo ngại?",
     "notePlaceholder": "vd: Khách hàng mô tả cảm giác tuyệt vọng và rút lui khỏi những kế hoạch mà họ từng mong chờ…",
     "cancel": "Hủy",
     "submit": "Gắn cờ mối lo ngại",
     "sending": "Đang gắn cờ…",
     "successTitle": "Đã gắn cờ mối lo ngại",
-    "successDesc": "Ghi chú của bạn về {{name}} đã được ghi lại dưới dạng cờ rủi ro để xem xét.",
+    "successDesc": "Dấu cảnh báo đã có trong hồ sơ của {{name}}. Không ai tại Theralink sẽ theo dõi việc này, vì vậy hãy tự mình thực hiện bước tiếp theo.",
     "errorTitle": "Không thể gắn cờ mối lo ngại",
     "errorDesc": "Vui lòng thử lại. Nếu tình trạng này tiếp diễn, hãy liên hệ bộ phận hỗ trợ."
   },
@@ -2922,6 +2947,13 @@
       "quick": "Ghi chú nhanh",
       "session": "Ghi chú buổi",
       "homework": "Bài tập"
-    }
+    },
+    "statusDone": "Hoàn thành"
+  },
+  "therapistRow": {
+    "notTaking": "Không nhận khách hàng mới"
+  },
+  "practiceSuggestions": {
+    "done": "Hoàn thành"
   }
 }

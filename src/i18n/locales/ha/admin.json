@@ -1094,5 +1094,12 @@
     "reasonPlaceholder": "Dalili (na zaɴi)",
     "cancel": "Soke",
     "removeConfirm": "Cire"
+  },
+  "adminConsole": {
+    "intake": "Jerin shigowar abokin ciniki",
+    "nav": {
+      "profileChanges": "Canje-canjen bayani",
+      "supportTickets": "Takardun tallafi"
+    }
   }
 }

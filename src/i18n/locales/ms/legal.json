@@ -89,7 +89,8 @@
     "section13Title": "13. Hubungi",
     "section13Intro": "Jika anda mempunyai soalan tentang dasar ini atau data anda:",
     "section13Email": "E-mel: <1>info@theralinkapp.me</1>",
-    "section13Location": "Lokasi: United Kingdom"
+    "section13Location": "Lokasi: United Kingdom",
+    "section8TherapistTitle": "Ahli terapi anda"
   },
   "terms": {
     "brandName": "Theralink",
@@ -1096,5 +1097,10 @@
       "title": "Perlukan bantuan?",
       "body": "Ada soalan tentang privasi atau keselamatan? Hubungi kami di <1>info@theralinkapp.me</1>. Anda juga boleh membaca <2>Soalan Lazim Keselamatan</2>."
     }
+  },
+  "legalPage": {
+    "dangerLead": "Dalam bahaya sekarang?",
+    "dangerLink": "Dapatkan bantuan sekarang",
+    "privacy": "Dasar Privasi"
   }
 }

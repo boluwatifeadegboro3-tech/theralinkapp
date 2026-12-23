@@ -924,7 +924,7 @@
     "skipStep": "Skip this step",
     "breatheIn": "Breathe in",
     "breatheOut": "Breathe out",
-    "privateNote": "Only you can see this. If you're connected to a therapist, they can see it too, and you can make any entry private later.",
+    "privateNote": "If you're connected to a therapist, they can see this, and you can make any entry private later. If you're not, only you can see it.",
     "finish": "Finish this Moment",
     "paused": "You can stop here. No need to force an exercise.",
     "secondsRemaining": "{{count}} seconds",

@@ -541,7 +541,10 @@
       }
     },
     "finalHeading": "Theralink를 당신의 조직으로",
-    "finalBody": "Theralink는 응급 서비스가 아닙니다. 구성원에게는 항상 현지의 긴급 도움 경로가 안내됩니다."
+    "finalBody": "Theralink는 응급 서비스가 아닙니다. 구성원에게는 항상 현지의 긴급 도움 경로가 안내됩니다.",
+    "v2": {
+      "step2Title": "구성원 초대하기"
+    }
   },
   "photoShowcase": {
     "client": {
@@ -582,5 +585,12 @@
         "body": "새 내담자가 찾을 수 있는 공개 프로필."
       }
     }
+  },
+  "clientLanding": {
+    "forOrganisations": "조직용",
+    "orgsTitle": "조직용"
+  },
+  "therapistLanding": {
+    "trust1": "비공개이고 안전함"
   }
 }

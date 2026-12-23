@@ -1094,5 +1094,12 @@
     "reasonPlaceholder": "دلیل (اختیاری)",
     "cancel": "انصراف",
     "removeConfirm": "حذف"
+  },
+  "adminConsole": {
+    "intake": "مسیر پذیرش مراجعان",
+    "nav": {
+      "profileChanges": "تغییرات نمایه",
+      "supportTickets": "درخواست‌های پشتیبانی"
+    }
   }
 }

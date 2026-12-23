@@ -1094,5 +1094,12 @@
     "reasonPlaceholder": "原因（可選）",
     "cancel": "取消",
     "removeConfirm": "移除"
+  },
+  "adminConsole": {
+    "intake": "客戶接入流程",
+    "nav": {
+      "profileChanges": "檔案變更",
+      "supportTickets": "支援工單"
+    }
   }
 }

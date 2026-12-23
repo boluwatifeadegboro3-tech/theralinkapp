@@ -614,7 +614,8 @@
     "toastModerationCleared": "मॉडरेशन साफ़ किया गया",
     "toastUserBanned": "उपयोगकर्ता बैन किया गया",
     "toastUserSuspended_one": "उपयोगकर्ता को {{count}} दिन के लिए निलंबित किया गया",
-    "toastUserSuspended_other": "उपयोगकर्ता को {{count}} दिनों के लिए निलंबित किया गया"
+    "toastUserSuspended_other": "उपयोगकर्ता को {{count}} दिनों के लिए निलंबित किया गया",
+    "caseloadActiveClients": "सक्रिय क्लाइंट"
   },
   "userGrowthChart": {
     "chartLabelNewUsers": "नए उपयोगकर्ता",
@@ -1078,5 +1079,12 @@
     "reasonPlaceholder": "कारण (वैकल्पिक)",
     "cancel": "रद्द करें",
     "removeConfirm": "हटाएँ"
+  },
+  "adminConsole": {
+    "intake": "क्लाइंट इंटेक पाइपलाइन",
+    "nav": {
+      "profileChanges": "प्रोफ़ाइल बदलाव",
+      "supportTickets": "सपोर्ट टिकट"
+    }
   }
 }

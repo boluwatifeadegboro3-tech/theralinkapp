@@ -26,7 +26,8 @@
 
 
 @layer base {
-  :root {
+  :root,
+  .dark .on-photo {
     /* Theralink palette — cream surfaces, sage accents, forest depth */
 
     --background: 36 35% 95%;            /* hsl(var(--cream)) cream */
@@ -77,7 +78,7 @@
     --negative-fg: #a8563f;
     --neutral-divider: #ece9e0;
     --neutral-skeleton: #f0ece3;
-    --neutral-caption: #9e9889;
+    --neutral-caption: #6e695d;
     --neutral-paper: #faf8f3;
 
     --gold: 36 36% 54%;                  /* #b8975a: icons, and text on photos or dark bands */
@@ -85,7 +86,7 @@
     --rust: 16 53% 43%;
     --ink: 36 14% 14%;                   /* hsl(var(--ink)) */
     --ink-soft: 36 8% 32%;               /* hsl(var(--ink-soft)) */
-    --ink-muted: 36 8% 51%;              /* hsl(var(--ink-muted)) */
+    --ink-muted: 36 8% 40%;              /* small captions: 4.9:1 on cream */
 
     --cream: 36 35% 95%;                 /* hsl(var(--cream)) */
     --cream-deep: 36 33% 91%;            /* hsl(var(--cream-deep)) */

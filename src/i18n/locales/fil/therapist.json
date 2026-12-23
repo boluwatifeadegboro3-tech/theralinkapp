@@ -208,7 +208,8 @@
     "engagementLow": "Mababa",
     "clientFallback": "Client",
     "external": "Panlabas",
-    "assignExercise": "Magtalaga ng ehersisyo"
+    "assignExercise": "Magtalaga ng ehersisyo",
+    "lastCheckInAgo": "Nag-check in {{time}}"
   },
   "clientDetail": {
     "openWorkspace": "Workspace",
@@ -314,6 +315,10 @@
         "safety": "Mga konsiderasyon sa kaligtasan",
         "goals": "Mga layunin sa therapy"
       }
+    },
+    "notesAndPlan": "Workspace",
+    "panel": {
+      "assignExercise": "Magtalaga ng ehersisyo"
     }
   },
   "invitationsPage": {
@@ -334,7 +339,8 @@
       "expired": "Nag-expire",
       "cancelled": "Kinansela"
     },
-    "back": "Bumalik"
+    "back": "Bumalik",
+    "kicker": "Ang iyong therapist"
   },
   "invitationPage": {
     "pageTitle": "Imbitasyon ng therapist · Theralink",
@@ -696,7 +702,10 @@
     "assign": "Italaga",
     "suggest": "Magmungkahi",
     "schedule": "Mag-iskedyul",
-    "more": "Higit pa"
+    "more": "Higit pa",
+    "sections": {
+      "copingPlanHint": "Para sa mas mahihirap na sandali"
+    }
   },
   "availability": {
     "title": "Lingguhang Availability",
@@ -886,7 +895,10 @@
     "subheading": "Subaybayan ang mga pagninilay, assignment, at pakikilahok sa iyong caseload.",
     "recentAssignments": "Mga Kamakailang Assignment",
     "noAssignments": "Wala pang assignment.",
-    "clientFallback": "Client"
+    "clientFallback": "Client",
+    "status": {
+      "done": "Tapos"
+    }
   },
   "boundariesCard": {
     "heading": "Mga hangganan at modelo sa pagitan ng mga session",
@@ -1038,7 +1050,9 @@
     "lastActivityLine": "{{reason}} · Huling aktibidad {{time}}",
     "view": "Tingnan",
     "chatAria": "Makipag-chat kay {{name}}",
-    "showLess": "Ipakita ang mas kaunti"
+    "showLess": "Ipakita ang mas kaunti",
+    "tagLowEngagement": "Mababang pakikilahok",
+    "noCheckInsYet": "Wala pang available na data ng check-in."
   },
   "credentialReverificationBanner": {
     "title": "Muling bine-verify ang mga kredensyal",
@@ -1641,7 +1655,9 @@
       "warm": "Magiliw",
       "direct": "Direkta",
       "playful": "Mapaglaro"
-    }
+    },
+    "accepting": "Tumatanggap ng bagong client",
+    "notAccepting": "Hindi tumatanggap ng bagong client"
   },
   "therapistRequestsView": {
     "title": "Mga kahilingang nangangailangan ng sagot",
@@ -1704,7 +1720,8 @@
     "saveFailedTitle": "Error",
     "saveFailedDesc": "Hindi na-save ang profile.",
     "savedTitle": "Na-save",
-    "savedDesc": "Matagumpay na na-update ang profile."
+    "savedDesc": "Matagumpay na na-update ang profile.",
+    "deleteAccount": "Burahin ang account"
   },
   "therapistSidebar": {
     "groups": {
@@ -2926,14 +2943,14 @@
   "flagConcernDialog": {
     "eyebrow": "Klinikal na alalahanin",
     "title": "Mag-flag ng alalahanin tungkol kay {{name}}",
-    "description": "Ilarawan ang ikinababahala mo. Lumilikha ito ng risk flag na sinusuri kasama ng mga alertong natukoy ng system — hindi direktang aabisuhan ang client.",
+    "description": "Naglalagay ito ng safety flag sa rekord ni {{name}} bilang paalala sa iyo. Hindi ito nakikita ni {{name}}. Walang sinuman sa Theralink ang kikilos tungkol dito, kaya kung may maaaring nasa panganib, ikaw mismo ang kumilos.",
     "noteLabel": "Ano ang ikinababahala mo?",
     "notePlaceholder": "hal. Inilarawan ng client na pakiramdam niya ay wala nang pag-asa at umatras siya sa mga planong inaabangan niya…",
     "cancel": "Kanselahin",
     "submit": "Mag-flag ng alalahanin",
     "sending": "Nagfa-flag…",
     "successTitle": "Na-flag ang alalahanin",
-    "successDesc": "Naitala ang iyong tala tungkol kay {{name}} bilang risk flag para suriin.",
+    "successDesc": "Nasa rekord na ni {{name}} ang flag. Walang sinuman sa Theralink ang kikilos tungkol dito, kaya ikaw mismo ang gumawa ng susunod na hakbang.",
     "errorTitle": "Hindi ma-flag ang alalahanin",
     "errorDesc": "Pakisubukang muli. Kung patuloy itong nangyayari, makipag-ugnayan sa support."
   },
@@ -2959,6 +2976,13 @@
       "quick": "Mga mabilis na tala",
       "session": "Mga tala ng session",
       "homework": "Homework"
-    }
+    },
+    "statusDone": "Tapos"
+  },
+  "therapistRow": {
+    "notTaking": "Hindi tumatanggap ng bagong client"
+  },
+  "practiceSuggestions": {
+    "done": "Tapos"
   }
 }

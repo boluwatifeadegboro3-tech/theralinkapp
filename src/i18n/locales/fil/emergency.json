@@ -237,7 +237,27 @@
     "takeAMoment": "Maglaan ng sandali. Narito ka. Okay ka.",
     "tryAnotherExercise": "Sumubok ng Ibang Ehersisyo",
     "feelingBetter": "Mas Mabuti na ang Pakiramdam Ko",
-    "stillStrugglingTalk": "Nahihirapan pa rin? Pag-usapan natin"
+    "stillStrugglingTalk": "Nahihirapan pa rin? Pag-usapan natin",
+    "v2": {
+      "inDanger": "Nasa panganib ka ba ngayon?",
+      "notSafe": "Hindi ako ligtas",
+      "notSafeSub": "Humingi ng tulong ngayon sa mga taong makakatulong ngayong araw",
+      "howNow": "Ano ang pakiramdam mo ngayon?",
+      "calmer": "Mas kalmado",
+      "same": "Halos pareho",
+      "stillBad": "Masama pa rin",
+      "forFour": "dahan-dahan, hanggang 4",
+      "forSix": "dahan-dahan, hanggang 6",
+      "breatheIn": "Lumanghap",
+      "breatheOut": "Bumuga",
+      "stillBadSub": "Pag-usapan ito kasama si Thera",
+      "next": "Susunod",
+      "done": "Tapos",
+      "pause": "Huminto",
+      "resume": "Ituloy",
+      "getHelpNow": "Humingi ng tulong ngayon"
+    },
+    "stepOf": "Hakbang {{current}} sa {{total}}"
   },
   "analysis.fallbackOpening": "Naririnig kita. Nangangailangan ng tapang ang pagbabahagi ng nangyayari sa loob mo. Harapin natin ito nang magkasama. Ano ang pinakanakalulula sa iyo ngayon?",
   "analysis.fallbackReply1": "Parang napakabigat niyan. Kapag handa ka na, gusto kong marinig pa ang tungkol diyan.",

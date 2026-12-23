@@ -89,7 +89,8 @@
     "section13Title": "13. İletişim",
     "section13Intro": "Bu politika veya verileriniz hakkında sorularınız varsa:",
     "section13Email": "E-posta: <1>info@theralinkapp.me</1>",
-    "section13Location": "Konum: Birleşik Krallık"
+    "section13Location": "Konum: Birleşik Krallık",
+    "section8TherapistTitle": "Terapistin"
   },
   "terms": {
     "brandName": "Theralink",
@@ -1096,5 +1097,10 @@
       "title": "Yardıma mı ihtiyacınız var?",
       "body": "Gizlilik veya güvenlik hakkında sorularınız mı var? Bize <1>info@theralinkapp.me</1> adresinden ulaşın. Ayrıca <2>Güvenlik SSS</2>'yi okuyabilirsiniz."
     }
+  },
+  "legalPage": {
+    "dangerLead": "Şu anda tehlikede misiniz?",
+    "dangerLink": "Şimdi yardım al",
+    "privacy": "Gizlilik Politikası"
   }
 }

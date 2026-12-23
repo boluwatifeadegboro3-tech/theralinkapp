@@ -237,7 +237,27 @@
     "takeAMoment": "Ta ett ögonblick. Du är här. Du är okej.",
     "tryAnotherExercise": "Prova en annan övning",
     "feelingBetter": "Jag mår bättre",
-    "stillStrugglingTalk": "Kämpar du fortfarande? Prata igenom det"
+    "stillStrugglingTalk": "Kämpar du fortfarande? Prata igenom det",
+    "v2": {
+      "inDanger": "I fara just nu?",
+      "notSafe": "Jag är inte trygg",
+      "notSafeSub": "Få hjälp nu av människor som kan hjälpa i dag",
+      "howNow": "Hur känns det nu?",
+      "calmer": "Lugnare",
+      "same": "Ungefär samma",
+      "stillBad": "Fortfarande dåligt",
+      "forFour": "långsamt, räkna till 4",
+      "forSix": "långsamt, räkna till 6",
+      "breatheIn": "Andas in",
+      "breatheOut": "Andas ut",
+      "stillBadSub": "Prata igenom det med Thera",
+      "next": "Nästa",
+      "done": "Klar",
+      "pause": "Paus",
+      "resume": "Återuppta",
+      "getHelpNow": "Få hjälp nu"
+    },
+    "stepOf": "Steg {{current}} av {{total}}"
   },
   "analysis.fallbackOpening": "Jag hör dig. Det krävs mod att dela vad som pågår inom dig. Låt oss arbeta igenom detta tillsammans. vad känns mest överväldigande just nu?",
   "analysis.fallbackReply1": "Det låter verkligen tungt. När du är redo skulle jag vilja höra mer om det.",

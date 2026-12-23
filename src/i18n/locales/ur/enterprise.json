@@ -274,7 +274,8 @@
     "upgradeNow": "ابھی اپگریڈ کریں",
     "needMoreThanSeats": "{{count}} سے زیادہ نشستیں درکار ہیں؟",
     "contactEnterpriseTeam": "اپنی مرضی کی قیمتوں اور حل کے لیے ہماری انٹرپرائز ٹیم سے رابطہ کریں",
-    "contactUs": "ہم سے رابطہ کریں"
+    "contactUs": "ہم سے رابطہ کریں",
+    "seatsCountPlain": "{{count}} نشستیں"
   },
   "orgDashboard": {
     "activeMembers": "فعال اراکین",
@@ -292,7 +293,8 @@
     "modulesCompleted": "مکمل شدہ ماڈیولز",
     "assessmentCompletion": "تشخیص کی تکمیل",
     "privacyNotice": "رازداری کا نوٹس",
-    "privacyNoticeBody": "یہاں دکھایا گیا تمام ڈیٹا مجموعی اور گمنام ہے۔ انفرادی رکن کا ڈیٹا کبھی تنظیمی منتظمین کو نظر نہیں آتا۔ اراکین اپنی رازداری کی سیٹنگز کو کنٹرول کرتے ہیں اور کسی بھی وقت مجموعی اینالیٹکس سے آپٹ آؤٹ کر سکتے ہیں۔"
+    "privacyNoticeBody": "یہاں دکھایا گیا تمام ڈیٹا مجموعی اور گمنام ہے۔ انفرادی رکن کا ڈیٹا کبھی تنظیمی منتظمین کو نظر نہیں آتا۔ اراکین اپنی رازداری کی سیٹنگز کو کنٹرول کرتے ہیں اور کسی بھی وقت مجموعی اینالیٹکس سے آپٹ آؤٹ کر سکتے ہیں۔",
+    "lessonsFinished": "مکمل شدہ اسباق"
   },
   "orgMemberList": {
     "title": "تنظیم کے اراکین",
@@ -317,7 +319,8 @@
     "roleUpdatedDesc": "رکن اب {{role}} ہے۔",
     "roleAdmin": "ایک ایڈمن",
     "roleMember": "ایک عام رکن",
-    "updateRoleFailedDesc": "کردار اپ ڈیٹ کرنے میں ناکامی۔"
+    "updateRoleFailedDesc": "کردار اپ ڈیٹ کرنے میں ناکامی۔",
+    "joinedShort": "{{date}} شامل ہوا"
   },
   "enterprisePage": {
     "enterpriseShort": "انٹرپرائز",
@@ -387,7 +390,8 @@
     "failedToStartCheckout": "چیک آؤٹ شروع کرنے میں ناکامی۔",
     "welcomeTitle": "خوش آمدید!",
     "joinedOrgDesc": "آپ تنظیم میں شامل ہو گئے ہیں۔",
-    "failedToJoinOrg": "تنظیم میں شامل ہونے میں ناکامی۔"
+    "failedToJoinOrg": "تنظیم میں شامل ہونے میں ناکامی۔",
+    "forOrganisations": "تنظیموں کے لیے"
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "ٹیم کی بصیرت کے لیے ابھی تک کافی اراکین نہیں",
@@ -444,5 +448,10 @@
       "body": "اس ہفتے {{checkIns}} چیک انز اور {{modules}} ماڈیول تکمیل۔ ذہنی تندرستی میں ملازمین کی فعال سرمایہ کاری ظاہر کرتا ہے۔"
     },
     "footerDisclaimer": "تمام ڈیٹا مجموعی اور گمنام ہے۔ انفرادی ریکارڈ کبھی شیئر نہیں کیے جاتے۔"
+  },
+  "orgInsights": {
+    "activeThisWeek": "اس ہفتے فعال",
+    "lessonsThisWeek": "مکمل شدہ اسباق",
+    "teamActive": "{{pct}}% فعال"
   }
 }

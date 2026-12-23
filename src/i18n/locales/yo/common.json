@@ -29,7 +29,8 @@
     "reflections": "Àwọn Ìrònú",
     "progress": "Ìtẹ̀síwájú",
     "history": "Ìtàn",
-    "getHelpNow": "Gba ìrànlọ́wọ́ báyìí"
+    "getHelpNow": "Gba ìrànlọ́wọ́ báyìí",
+    "talkToThera": "Sọ Ọ̀rọ̀ Nípa Rẹ̀"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "Ṣí/Tì àwọn àlàyé onímọ̀-ìtọ́jú",
@@ -101,7 +102,12 @@
     "requestReschedule": "Béèrè ìyípadà ìgbà",
     "reschedulingSession": "Ń yí ìpàdé rẹ ti {{date}} padà. Yan àkókò tuntun nísàlẹ̀.",
     "cancelReschedule": "Fagilé",
-    "loadErrorDescription": "Nǹkan kan ṣìṣe nígbà tí a ń kó ìsopọ̀ onímọ̀-ìtọ́jú rẹ jọ. Jọ̀wọ́ gbìyànjú padà."
+    "loadErrorDescription": "Nǹkan kan ṣìṣe nígbà tí a ń kó ìsopọ̀ onímọ̀-ìtọ́jú rẹ jọ. Jọ̀wọ́ gbìyànjú padà.",
+    "cancelSession": "Fagilé Ìpàdé",
+    "doneHeading": "Ti Parí",
+    "requestPanel": {
+      "kicker": "Béèrè Ìpàdé"
+    }
   },
   "actions": {
     "save": "Fi Pamọ́",
@@ -306,6 +312,15 @@
     "progress": {
       "title": "Ìtẹ̀síwájú & Ìjìnlẹ̀ Òye",
       "description": "Wo àwọn àṣà ìmọ̀lára, ìṣinṣin ìyẹ̀wò-ìpò, àti àwọn ìjìnlẹ̀ òye tí a ṣe fún ọ láti àwọn ìrònú ojoojúmọ́ rẹ. ìtẹ̀síwájú àlàáfíà ìkọ̀kọ̀ rẹ ní àkókò."
+    },
+    "myTherapist": {
+      "title": "Onímọ̀-Ìtọ́jú Rẹ"
+    },
+    "therapistConsole": {
+      "title": "Ilé-iṣẹ́ onímọ̀-ìtọ́jú"
+    },
+    "eveningRitual": {
+      "title": "Ìsinmi Alẹ́"
     }
   },
   "contactPage": {
@@ -317,7 +332,12 @@
       "title": "Kàn Sí Wa",
       "description": "O ní ìbéèrè nípa Theralink? Kàn sí ẹgbẹ́ wa. A sábà máa ń dáhùn láàrin ọjọ́ iṣẹ́ kan."
     },
-    "openTicket": "Ṣí tikẹ́ẹ̀tì ìrànlọ́wọ́"
+    "openTicket": "Ṣí tikẹ́ẹ̀tì ìrànlọ́wọ́",
+    "dangerLead": "Ṣé o wà nínú ewu báyìí?",
+    "quick": {
+      "orgsTitle": "Fún àwọn àjọ"
+    },
+    "dangerLink": "Gba ìrànlọ́wọ́ báyìí"
   },
   "unsubscribePage": {
     "title": "Yọ kúrò nínú í-méèlì Theralink",
@@ -430,6 +450,15 @@
     "meta": {
       "title": "Ìtọ́sọ́nà Ẹ̀rọ",
       "description": "Ìrìnàjò pípé nípasẹ̀ ohun gbogbo tí Theralink ń fúnni. Àwọn ohun èlò ìtọ́jú, àwọn ètò tí a darí, Thera AI, ìrànlọ́wọ́ akọ́ṣẹ́mọṣẹ́, ìtẹ̀síwájú àti síi."
+    },
+    "v2": {
+      "crisisPrompt": "Ṣé o wà nínú ewu báyìí?",
+      "crisisLink": "Gba ìrànlọ́wọ́ báyìí",
+      "items": {
+        "getHelp": {
+          "title": "Gba ìrànlọ́wọ́ báyìí"
+        }
+      }
     }
   },
   "becomeTherapistPage": {
@@ -829,5 +858,13 @@
     "again": "Ṣe É Padà",
     "disclaimer": "Theralink kì í ṣe iṣẹ́ pàjáwìrì. Tí o bá lè ṣe ara rẹ tàbí ẹlòmíràn ní ìpalára,",
     "disclaimerLink": "wá ìrànlọ́wọ́ kánjú báyìí"
+  },
+  "smartSearch": {
+    "crisisBody": "Bí ó bá ṣeé ṣe pé o kò wà láìléwu, àwọn ènìyàn gidi lè ṣèrànwọ́ báyìí, nígbàkígbà.",
+    "getHelp": "Gba ìrànlọ́wọ́ báyìí",
+    "talkThera": "Sọ Ọ̀rọ̀ Nípa Rẹ̀ Pẹ̀lú Thera"
+  },
+  "selfHarmHelpNote": {
+    "link": "Gba ìrànlọ́wọ́ báyìí"
   }
 }

@@ -237,7 +237,26 @@
       "Śledź każdą podpowiedź, gdy się pojawia, od stóp do czoła.",
       "Po prostu zauważ i uwolnij napięcie tam, gdzie jest to wskazane — nic do wpisania czy dotknięcia.",
       "Przechodzi dalej samo po każdym krótkim minutniku."
-    ]
+    ],
+    "v2": {
+      "inDanger": "Grozi Ci teraz niebezpieczeństwo?",
+      "notSafe": "Nie jestem bezpieczny/a",
+      "notSafeSub": "Uzyskaj pomoc teraz od ludzi, którzy mogą pomóc dzisiaj",
+      "howNow": "Jak się teraz czujesz?",
+      "calmer": "Spokojniej",
+      "same": "Mniej więcej tak samo",
+      "stillBad": "Nadal źle",
+      "forFour": "powoli, licząc do 4",
+      "forSix": "powoli, licząc do 6",
+      "breatheIn": "Wdech",
+      "breatheOut": "Wydech",
+      "next": "Dalej",
+      "done": "Gotowe",
+      "pause": "Pauza",
+      "resume": "Wznów",
+      "getHelpNow": "Uzyskaj pomoc teraz"
+    },
+    "stepOf": "Krok {{current}} z {{total}}"
   },
   "analysis.fallbackOpening": "Słyszę cię. Podzielenie się tym, co dzieje się w środku, wymaga odwagi. Zajmijmy się tym razem. co teraz wydaje się najbardziej przytłaczające?",
   "analysis.fallbackReply1": "To brzmi naprawdę ciężko. Kiedy będziesz gotowy/a, chętnie usłyszę o tym więcej.",

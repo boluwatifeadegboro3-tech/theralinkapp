@@ -62,5 +62,15 @@
   },
   "typingIndicator": {
     "avatarAlt": "Msaidizi wa Thera"
+  },
+  "sessionRoom": {
+    "join": "Jiunge kwenye Kivinjari",
+    "goals": "Malengo ya tiba",
+    "noCheckIns": "Hakuna kujisajili kilichoshirikiwa bado.",
+    "status": {
+      "completed": "Imekamilika"
+    },
+    "therapistFallback": "mtaalamu wako",
+    "days_other": "siku {{count}}"
   }
 }

@@ -143,7 +143,8 @@
     "perMonth": "/ay",
     "seatsAvailable_one": "{{count}} koltuk mevcut",
     "seatsAvailable_other": "{{count}} koltuk mevcut",
-    "planInformation": "Plan Bilgileri"
+    "planInformation": "Plan Bilgileri",
+    "seatsCountPlain": "{{count}} koltuk"
   },
   "orgDashboard": {
     "activeMembers": "Aktif Üyeler",
@@ -161,7 +162,8 @@
     "avgStress": "Ort. Stres (1-10)",
     "moderate": "Orta",
     "checkInsCompleted": "Tamamlanan check-in'ler",
-    "privacyNotice": "Gizlilik Bildirimi"
+    "privacyNotice": "Gizlilik Bildirimi",
+    "lessonsFinished": "Tamamlanan dersler"
   },
   "orgMemberList": {
     "title": "Kuruluş Üyeleri",
@@ -186,7 +188,8 @@
     "roleAdmin": "bir yönetici",
     "roleMember": "sıradan bir üye",
     "updateRoleFailedDesc": "Rol güncellenemedi.",
-    "errorTitle": "Hata"
+    "errorTitle": "Hata",
+    "joinedShort": "{{date}} tarihinde katıldı"
   },
   "enterprisePage": {
     "accountType": "{{type}} Hesabı",
@@ -256,7 +259,8 @@
     "inviteCodeLabel": "Davet Kodu",
     "enterInviteCode": "Davet kodunu girin",
     "seats": "{{count}} koltuk",
-    "errorTitle": "Hata"
+    "errorTitle": "Hata",
+    "forOrganisations": "Kurumlar için"
   },
   "orgInviteManager": {
     "adminOnly": "Yalnızca organizasyon yöneticileri davet kodlarını yönetebilir.",
@@ -444,5 +448,10 @@
       "body": "Bu hafta {{checkIns}} check-in ve {{modules}} modül tamamlama gerçekleşti. bu da çalışanların ruh sağlığına aktif yatırımını gösteriyor."
     },
     "footerDisclaimer": "Tüm veriler toplulaştırılmış ve anonimleştirilmiştir. Bireysel kayıtlar asla paylaşılmaz."
+  },
+  "orgInsights": {
+    "activeThisWeek": "Bu hafta aktif",
+    "lessonsThisWeek": "Tamamlanan dersler",
+    "teamActive": "%{{pct}} aktif"
   }
 }

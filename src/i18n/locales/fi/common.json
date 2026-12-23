@@ -29,7 +29,8 @@
     "reflections": "Pohdinnat",
     "progress": "Edistyminen",
     "history": "Historia",
-    "getHelpNow": "Hae apua nyt"
+    "getHelpNow": "Hae apua nyt",
+    "talkToThera": "Käy se läpi"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "Näytä/piilota terapeutin tiedot",
@@ -101,7 +102,12 @@
     "requestReschedule": "Pyydä uudelleenajoitusta",
     "reschedulingSession": "Ajoitetaan uudelleen istuntoasi {{date}}. Valitse uusi aika alta.",
     "cancelReschedule": "Peruuta",
-    "loadErrorDescription": "Jokin meni pieleen terapeuttiyhteytesi latauksessa. Yritä uudelleen."
+    "loadErrorDescription": "Jokin meni pieleen terapeuttiyhteytesi latauksessa. Yritä uudelleen.",
+    "cancelSession": "Peruuta istunto",
+    "doneHeading": "Valmis",
+    "requestPanel": {
+      "kicker": "Pyydä istuntoa"
+    }
   },
   "actions": {
     "save": "Tallenna",
@@ -306,6 +312,15 @@
     "progress": {
       "title": "Edistyminen ja näkemykset",
       "description": "Katso mielialatrendejä, tilannekatsausten säännöllisyyttä ja henkilökohtaisia näkemyksiä päivittäisistä pohdinnoistasi. yksityinen hyvinvointisi edistyminen ajan myötä."
+    },
+    "myTherapist": {
+      "title": "Terapeuttisi"
+    },
+    "therapistConsole": {
+      "title": "Terapeutin konsoli"
+    },
+    "eveningRitual": {
+      "title": "Illan rauhoittuminen"
     }
   },
   "contactPage": {
@@ -317,7 +332,12 @@
       "title": "Ota yhteyttä",
       "description": "Onko sinulla kysymys Theralinkista? Ota yhteyttä tiimiimme. Vastaamme tavallisesti yhden arkipäivän kuluessa."
     },
-    "openTicket": "Avaa tukipyyntö"
+    "openTicket": "Avaa tukipyyntö",
+    "dangerLead": "Oletko vaarassa juuri nyt?",
+    "quick": {
+      "orgsTitle": "Organisaatioille"
+    },
+    "dangerLink": "Hae apua nyt"
   },
   "unsubscribePage": {
     "title": "Peru Theralink-sähköpostien tilaus",
@@ -430,6 +450,15 @@
     "meta": {
       "title": "Sovellusopas",
       "description": "Täydellinen läpikäynti kaikesta, mitä Theralink tarjoaa. Terapeuttiset työkalut, ohjatut ohjelmat, Thera AI, ammattilaistuki, edistyminen ja muuta."
+    },
+    "v2": {
+      "crisisPrompt": "Oletko vaarassa juuri nyt?",
+      "crisisLink": "Hae apua nyt",
+      "items": {
+        "getHelp": {
+          "title": "Hae apua nyt"
+        }
+      }
     }
   },
   "becomeTherapistPage": {
@@ -829,5 +858,13 @@
     "again": "Tee se uudelleen",
     "disclaimer": "Theralink ei ole hätäpalvelu. Jos saatat vahingoittaa itseäsi tai jotakuta muuta,",
     "disclaimerLink": "löydä kiireellistä apua nyt"
+  },
+  "smartSearch": {
+    "crisisBody": "Jos et ehkä ole turvassa, oikeat ihmiset voivat auttaa juuri nyt, milloin tahansa.",
+    "getHelp": "Hae apua nyt",
+    "talkThera": "Käy se läpi Theran kanssa"
+  },
+  "selfHarmHelpNote": {
+    "link": "Hae apua nyt"
   }
 }

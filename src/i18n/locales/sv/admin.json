@@ -1094,5 +1094,12 @@
     "reasonPlaceholder": "Orsak (valfritt)",
     "cancel": "Avbryt",
     "removeConfirm": "Ta bort"
+  },
+  "adminConsole": {
+    "intake": "Pipeline för klientintag",
+    "nav": {
+      "profileChanges": "Profiländringar",
+      "supportTickets": "Supportärenden"
+    }
   }
 }

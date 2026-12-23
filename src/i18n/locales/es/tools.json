@@ -136,6 +136,9 @@
             "title": "Rutina para dormir",
             "description": "Una breve lista nocturna que ayuda a tu cuerpo a prepararse para dormir",
             "time": "3 min"
+          },
+          "relapse-plan": {
+            "title": "Plan de prevención de recaídas"
           }
         }
       },
@@ -351,6 +354,12 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "Demasiado ruido o luz"
+          },
+          "cant-sleep-settle": {
+            "title": "Prepárate para dormir"
           }
         }
       },

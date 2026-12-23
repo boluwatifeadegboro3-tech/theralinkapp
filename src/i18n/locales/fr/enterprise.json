@@ -143,7 +143,8 @@
     "upgradeNow": "Mettre à Niveau Maintenant",
     "needMoreThanSeats": "Besoin de plus de {{count}} places ?",
     "contactEnterpriseTeam": "Contactez notre équipe entreprise pour des tarifs et solutions sur mesure",
-    "contactUs": "Nous Contacter"
+    "contactUs": "Nous Contacter",
+    "seatsCountPlain": "{{count}} places"
   },
   "orgDashboard": {
     "activeMembers": "Membres Actifs",
@@ -161,7 +162,8 @@
     "modulesCompleted": "Modules complétés",
     "assessmentCompletion": "Évaluations complétées",
     "privacyNotice": "Avis de Confidentialité",
-    "privacyNoticeBody": "Toutes les données affichées ici sont agrégées et anonymisées. Les données individuelles des membres ne sont jamais visibles pour les administrateurs de l'organisation. Les membres contrôlent leurs propres paramètres de confidentialité et peuvent se retirer des analyses agrégées à tout moment."
+    "privacyNoticeBody": "Toutes les données affichées ici sont agrégées et anonymisées. Les données individuelles des membres ne sont jamais visibles pour les administrateurs de l'organisation. Les membres contrôlent leurs propres paramètres de confidentialité et peuvent se retirer des analyses agrégées à tout moment.",
+    "lessonsFinished": "Leçons terminées"
   },
   "orgMemberList": {
     "title": "Membres de l'Organisation",
@@ -186,7 +188,8 @@
     "roleUpdatedDesc": "Le membre est maintenant {{role}}.",
     "roleAdmin": "administrateur",
     "roleMember": "un membre ordinaire",
-    "updateRoleFailedDesc": "Échec de la mise à jour du rôle."
+    "updateRoleFailedDesc": "Échec de la mise à jour du rôle.",
+    "joinedShort": "A rejoint le {{date}}"
   },
   "enterprisePage": {
     "enterpriseShort": "Entreprise",
@@ -256,7 +259,8 @@
     "failedToStartCheckout": "Échec du démarrage du paiement.",
     "welcomeTitle": "Bienvenue !",
     "joinedOrgDesc": "Vous avez rejoint l'organisation.",
-    "failedToJoinOrg": "Échec de l'adhésion à l'organisation."
+    "failedToJoinOrg": "Échec de l'adhésion à l'organisation.",
+    "forOrganisations": "Pour les organisations"
   },
   "orgInviteManager": {
     "adminOnly": "Seuls les administrateurs de l'organisation peuvent gérer les codes d'invitation.",
@@ -444,5 +448,10 @@
       "body": "{{checkIns}} suivis et {{modules}} modules terminés cette semaine. démontrant l'investissement actif des employés dans leur bien-être mental."
     },
     "footerDisclaimer": "Toutes les données sont agrégées et anonymisées. Les données individuelles ne sont jamais partagées."
+  },
+  "orgInsights": {
+    "activeThisWeek": "Actifs cette semaine",
+    "lessonsThisWeek": "Leçons terminées",
+    "teamActive": "{{pct}}% actifs"
   }
 }

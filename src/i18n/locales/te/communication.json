@@ -117,6 +117,8 @@
     },
     "preparing": "Getting your call ready…",
     "linkError": "The call couldn’t be opened just now.",
-    "tryAgain": "Try again"
+    "tryAgain": "Try again",
+    "therapistFallback": "మీ థెరపిస్ట్",
+    "days_other": "{{count}} రోజులు"
   }
 }

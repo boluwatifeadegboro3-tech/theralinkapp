@@ -182,7 +182,8 @@
     "toastUserBanned": "用户已被封禁",
     "toastUserSuspended_one": "用户已被暂停 {{count}} 天",
     "toastUserSuspended_other": "用户已被暂停 {{count}} 天",
-    "toastModerationCleared": "管理限制已解除"
+    "toastModerationCleared": "管理限制已解除",
+    "caseloadActiveClients": "活跃客户"
   },
   "applicationFullDetail": {
     "preparingLinks": "正在准备安全链接…",
@@ -1078,5 +1079,12 @@
     "reasonPlaceholder": "原因（可选）",
     "cancel": "取消",
     "removeConfirm": "移除"
+  },
+  "adminConsole": {
+    "intake": "客户接入流程",
+    "nav": {
+      "profileChanges": "档案变更",
+      "supportTickets": "支持工单"
+    }
   }
 }

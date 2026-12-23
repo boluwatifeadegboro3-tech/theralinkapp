@@ -492,7 +492,8 @@
       "forAfternoon": "오늘 오후",
       "forEvening": "오늘 저녁",
       "goalStepsNoteOne": "오늘의 단계 중 1개는 목표에도 반영돼요: {{label}}. 진행 상황 보기 →",
-      "goalStepsNoteOther": "오늘의 단계 중 {{count}}개는 목표에도 반영돼요: {{label}}. 진행 상황 보기 →"
+      "goalStepsNoteOther": "오늘의 단계 중 {{count}}개는 목표에도 반영돼요: {{label}}. 진행 상황 보기 →",
+      "next": "다음"
     }
   },
   "checkInFlow": {
@@ -845,6 +846,9 @@
       "thinking": "잠시만요…",
       "placeholder": "하고 싶은 만큼만 말씀해 주세요…",
       "finish": "지금은 이걸로 충분해요"
+    },
+    "ratings": {
+      "functioningLow": "감당할 수 없음"
     }
   },
   "progress": {
@@ -1407,6 +1411,12 @@
         "title": "Reminders are off",
         "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
         "actionLabel": "Open notification settings"
+      },
+      "betweenSessions": {
+        "actionLabel": "내 치료사 열기"
+      },
+      "alwaysHere": {
+        "cta": "완료"
       }
     },
     "therapist": {
@@ -2432,7 +2442,9 @@
     "completed": "완료됨",
     "steadySteps": "꾸준한 단계",
     "yourFocus": "당신의 집중 (당신의 장기 계획): {{label}}",
-    "seeGoalProgress": "목표 진행 상황 보기 →"
+    "seeGoalProgress": "목표 진행 상황 보기 →",
+    "donePrefix": "완료",
+    "next": "다음"
   },
   "activityPage": {
     "title": "활동 & 연속 기록",
@@ -2742,7 +2754,13 @@
     "today": "오늘",
     "yourSupport": "나의 지원",
     "explore": "둘러보기",
-    "crisisTileDesc": "즉각적인 지원"
+    "crisisTileDesc": "즉각적인 지원",
+    "dangerLead": "지금 위험한 상황인가요?",
+    "notEmergency": "Theralink는 모니터링되지 않으며 응급 서비스가 아닙니다. 위험한 상황이라면 지역 긴급 전화번호로 전화하세요.",
+    "letItOut": {
+      "talk": "이야기 나누기"
+    },
+    "dangerLink": "지금 도움 받기"
   },
   "savedWork": {
     "categoryPrefix": "치료 도구",
@@ -3403,7 +3421,8 @@
     "presentingConcerns": {
       "label": "상담을 받으러 온 이유는 무엇인가요?",
       "hint": "도움을 받고 싶은 고민, 증상 또는 상황.",
-      "placeholder": "예: 몇 달 동안 쌓여온 불안, 수면 문제..."
+      "placeholder": "예: 몇 달 동안 쌓여온 불안, 수면 문제...",
+      "question": "상담을 받으러 온 이유는 무엇인가요?"
     },
     "relevantHistory": {
       "label": "관련 배경",
@@ -3431,7 +3450,9 @@
     "saving": "제출 중…",
     "submittedTitle": "접수 양식이 제출되었습니다",
     "submittedDesc": "치료사가 이제 다음 세션 전에 이를 볼 수 있습니다.",
-    "saveError": "접수 양식을 저장할 수 없습니다. 다시 시도해 주세요."
+    "saveError": "접수 양식을 저장할 수 없습니다. 다시 시도해 주세요.",
+    "next": "다음",
+    "send": "{{name}} 님에게 보내기"
   },
   "intakeFormCard": {
     "title": "치료사가 당신을 알아가도록 도와주세요",
@@ -3534,5 +3555,16 @@
   },
   "rail": {
     "quoteSteady": "작고 꾸준한 걸음이 중요해요. 필요할 때 언제든 돌아오세요."
+  },
+  "premiumHome": {
+    "findTherapist": "치료사 찾기"
+  },
+  "lookBack": {
+    "month": "이번 달 돌아보기"
+  },
+  "weeklyCheckUp": {
+    "support": {
+      "emotional": "테라와 대화하기"
+    }
   }
 }

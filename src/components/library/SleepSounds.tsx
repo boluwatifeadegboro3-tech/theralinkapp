@@ -123,7 +123,7 @@ export function SleepSounds() {
         aria-pressed={on}
         aria-label={`${on ? 'Pause' : 'Play'} ${t.label}`}
         className={cn(
-          'tap group relative flex h-[140px] min-w-0 flex-col justify-end overflow-hidden rounded-2xl border text-left shadow-soft transition-shadow hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+          'on-photo tap group relative flex h-[140px] min-w-0 flex-col justify-end overflow-hidden rounded-2xl border text-left shadow-soft transition-shadow hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
           on ? 'border-forest ring-2 ring-forest' : 'border-card-border',
         )}
       >

@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SubscriptionCard } from '@/components/subscription';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
@@ -29,7 +30,7 @@ export default function Subscription() {
   };
 
   const included = [
-    t('free.thera', 'Thera, any time of day'),
+    t('free.theraDaily', 'Thera, up to 100 replies a day'),
     t('free.moments', 'All Moments and the Toolkit'),
     t('free.checkins', 'Daily check-ins and Progress'),
     t('free.library', 'The Library and courses'),
@@ -65,7 +66,7 @@ export default function Subscription() {
           </ul>
         </section>
 
-        <section aria-labelledby="share-heading" className="relative mt-4 overflow-hidden rounded-3xl">
+        <section aria-labelledby="share-heading" className="on-photo relative mt-4 overflow-hidden rounded-3xl">
           <img src={SHARE} alt="" width={800} height={400} className="absolute inset-0 h-full w-full object-cover" />
           <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/40 to-foreground/10" aria-hidden="true" />
           <div className="relative px-5 pb-5 pt-16 text-background">
@@ -77,6 +78,12 @@ export default function Subscription() {
           </div>
         </section>
 
+        {!hasLegacyPlan && (
+          <p className="mt-5 text-center text-[13px] text-muted-foreground">
+            {t('free.plusNote', 'Want to talk to Thera more? Thera Plus is optional: up to 1,000 replies a day for £4.99 a month.')}{' '}
+            <Link to="/settings#theraPlus" className="font-semibold text-forest underline underline-offset-2">{t('free.plusLink', 'See Thera Plus')}</Link>
+          </p>
+        )}
         <p className="mt-5 text-center text-[13px] text-muted-foreground">{t('free.sessions', "Paying for sessions with a therapist happens on their booking page.")}</p>
       </main>
     </div>

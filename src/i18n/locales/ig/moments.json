@@ -93,7 +93,11 @@
       "low": "mgbe mmụọ m dị ala",
       "lonely": "mgbe naanị m nọ",
       "panicky": "mgbe ụjọ mere m"
-    }
+    },
+    "notSafe": "Anọghị m na nchekwa",
+    "notSafeSub": "Nweta enyemaka ugbu a n'aka ndị nwere ike inyere gị aka taa",
+    "sameCard": "Ọ fọrọ nke nta ka ọ bụrụ otu ihe ahụ",
+    "howAreYouNowTitle": "Kedu ka ị dị ugbu a?"
   },
   "actions": {
     "spiralling": {
@@ -409,6 +413,24 @@
         "label": "Gwa Thera Okwu",
         "body": "Nọnyere onye mgbe ọ na-agafe."
       }
+    },
+    "racing_heart": {
+      "coldWater": {
+        "label": "Mmiri oyi n'ihu ma ọ bụ n'ụkwụ aka gị"
+      },
+      "tryGrounding": {
+        "body": "Mmetụta anụ ahụ́, otu n'otu."
+      }
+    },
+    "restless": {
+      "tryGrounding": {
+        "body": "Mmetụta anụ ahụ́, otu n'otu."
+      }
+    },
+    "sensory_overload": {
+      "tryGrounding": {
+        "body": "Mmetụta anụ ahụ́, otu n'otu."
+      }
     }
   },
   "anxious": {
@@ -432,7 +454,9 @@
     "tryGrounding": "Nwaa idozi onwe",
     "talkToThera": "Gwa Thera Okwu",
     "done": "Ị belatara ya ntakịrị.",
-    "howItWorks": "Kpọọ ihe na-agbasa gburugburu aha, kpebie ma ọ chọrọ gị ugbu a ma ọ nwere ike ichere, mgbe ahụ belata iku ume gị ruo ugboro ole na ole. Nchegbu na-abụkarị mfe mgbe echiche ahụ nwetara ebe ọ ga-aga."
+    "howItWorks": "Kpọọ ihe na-agbasa gburugburu aha, kpebie ma ọ chọrọ gị ugbu a ma ọ nwere ike ichere, mgbe ahụ belata iku ume gị ruo ugboro ole na ole. Nchegbu na-abụkarị mfe mgbe echiche ahụ nwetara ebe ọ ga-aga.",
+    "privateLine": "Nzuzo nye gị.",
+    "tryGroundingInstead": "Nwaa idozi onwe kama"
   },
   "numb": {
     "headingPlain": "Enweghị mmetụta bụ nchekwa.",
@@ -542,7 +566,8 @@
       "stepDefault": "Ṅụọ otu iko mmiri, mgbe ahụ mee otu ihe ahụ ka dị n'ihu gị.",
       "why": "Obere ezuola ugbu a."
     },
-    "howItWorks": "Iku ume nwayọọ n'usoro mbụ, dabere na cycle na-eto na ibelata. Enweghị mkpa iche echiche. Mgbe ahụ ị ga-ewepụ ihe dị gị n'ahụ́ anyị ga-enyere gị aka ịhọrọ naanị otu ihe ị ga-amalite na ya."
+    "howItWorks": "Iku ume nwayọọ n'usoro mbụ, dabere na cycle na-eto na ibelata. Enweghị mkpa iche echiche. Mgbe ahụ ị ga-ewepụ ihe dị gị n'ahụ́ anyị ga-enyere gị aka ịhọrọ naanị otu ihe ị ga-amalite na ya.",
+    "resumeTitle": "Ihe na-eju m"
   },
   "spiralling": {
     "heading": "Ka anyị belata nke a ọnụ",
@@ -555,7 +580,8 @@
     "talkToThera": "Gwa Thera Okwu",
     "done": "Nke ahụ bụ usoro {{target}}.",
     "doneBody": "Chọpụta ubu gị. Chọpụta agba gị.",
-    "howItWorks": "Nke a bụ iku ume 4-7-8. Kuru ume ruo 4, jide ya ruo 7, kupụ ume ruo 8. Ogologo ikupu ume na-adajụ ọbọ obi gị ma gwa ahụ́ gị na ọ bụ nchekwa ịkwụsị ọnọdụ mberede."
+    "howItWorks": "Nke a bụ iku ume 4-7-8. Kuru ume ruo 4, jide ya ruo 7, kupụ ume ruo 8. Ogologo ikupu ume na-adajụ ọbọ obi gị ma gwa ahụ́ gị na ọ bụ nchekwa ịkwụsị ọnọdụ mberede.",
+    "line": "Ọ nweghị ihe ị ga-ekpebi. Naanị soro cycle ahụ."
   },
   "grief": {
     "heading": "Iru újú na-abịa n'ebili mmiri, ọ bụghị n'ogo",
@@ -732,5 +758,20 @@
     "needGrounding": "Achọrọ m idozi onwe",
     "done": "Ebili mmiri ahụ ga-agafe. Ọ na-agafekarị.",
     "howItWorks": "Ụjọ bụ ọnọdụ anụ ahụ́, ọ bụghị nsogbu echiche. Ihe atọ a na-arụ ọrụ kpọmkwem n'anụ ahụ́: mee ka ọ dị jụụ, nwee mmetụta ụkwụ gị n'ala, mgbe ahụ belata iku ume gị, n'usoro ahụ."
+  },
+  "newMoments": {
+    "breatheIn": "Kuru ume",
+    "breatheOut": "Kupụ ume",
+    "next": "Na-esote",
+    "somethingElse": "Ihe ọzọ"
+  },
+  "racing_heart": {
+    "step2Body": "N'ime 4. Kupụ n'ime 8. Mezie ruo mgbe ebili mmiri ahụ gafere."
+  },
+  "self_doubt": {
+    "finish": "nke ahụ ezuola maka ugbu a"
+  },
+  "makeOwn": {
+    "getHelp": "Nweta enyemaka ugbu a"
   }
 }

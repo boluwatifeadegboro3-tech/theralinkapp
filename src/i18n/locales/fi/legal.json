@@ -89,7 +89,8 @@
     "section13Title": "13. Yhteystiedot",
     "section13Intro": "Jos sinulla on kysymyksiä tästä käytännöstä tai tiedoistasi:",
     "section13Email": "Sähköposti: <1>info@theralinkapp.me</1>",
-    "section13Location": "Sijainti: Yhdistynyt kuningaskunta"
+    "section13Location": "Sijainti: Yhdistynyt kuningaskunta",
+    "section8TherapistTitle": "Terapeuttisi"
   },
   "terms": {
     "brandName": "Theralink",
@@ -1096,5 +1097,10 @@
       "title": "Tarvitsetko apua?",
       "body": "Kysymyksiä tietosuojasta tai turvallisuudesta? Ota meihin yhteyttä osoitteessa <1>info@theralinkapp.me</1>. Voit myös lukea <2>turvallisuuden UKK:n</2>."
     }
+  },
+  "legalPage": {
+    "dangerLead": "Oletko vaarassa juuri nyt?",
+    "dangerLink": "Hae apua nyt",
+    "privacy": "Tietosuojakäytäntö"
   }
 }

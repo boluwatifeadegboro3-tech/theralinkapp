@@ -274,7 +274,8 @@
     "upgradeNow": "Naik Taraf Sekarang",
     "needMoreThanSeats": "Perlukan lebih daripada {{count}} tempat?",
     "contactEnterpriseTeam": "Hubungi pasukan perusahaan kami untuk harga dan penyelesaian tersuai",
-    "contactUs": "Hubungi Kami"
+    "contactUs": "Hubungi Kami",
+    "seatsCountPlain": "{{count}} tempat"
   },
   "orgDashboard": {
     "activeMembers": "Ahli Aktif",
@@ -292,7 +293,8 @@
     "modulesCompleted": "Modul dilengkapkan",
     "assessmentCompletion": "Penyelesaian penilaian",
     "privacyNotice": "Notis Privasi",
-    "privacyNoticeBody": "Semua data yang ditunjukkan di sini adalah agregat dan tanpa nama. Data ahli individu tidak sekali-kali boleh dilihat oleh pentadbir organisasi. Ahli mengawal tetapan privasi mereka sendiri dan boleh menarik diri daripada analitik agregat pada bila-bila masa."
+    "privacyNoticeBody": "Semua data yang ditunjukkan di sini adalah agregat dan tanpa nama. Data ahli individu tidak sekali-kali boleh dilihat oleh pentadbir organisasi. Ahli mengawal tetapan privasi mereka sendiri dan boleh menarik diri daripada analitik agregat pada bila-bila masa.",
+    "lessonsFinished": "Pelajaran ditamatkan"
   },
   "orgMemberList": {
     "title": "Ahli Organisasi",
@@ -317,7 +319,8 @@
     "roleUpdatedDesc": "Ahli kini {{role}}.",
     "roleAdmin": "seorang pentadbir",
     "roleMember": "ahli biasa",
-    "updateRoleFailedDesc": "Gagal mengemas kini peranan."
+    "updateRoleFailedDesc": "Gagal mengemas kini peranan.",
+    "joinedShort": "Menyertai {{date}}"
   },
   "enterprisePage": {
     "enterpriseShort": "Perusahaan",
@@ -387,7 +390,8 @@
     "failedToStartCheckout": "Gagal memulakan pembayaran.",
     "welcomeTitle": "Selamat datang!",
     "joinedOrgDesc": "Anda telah menyertai organisasi.",
-    "failedToJoinOrg": "Gagal menyertai organisasi."
+    "failedToJoinOrg": "Gagal menyertai organisasi.",
+    "forOrganisations": "Untuk organisasi"
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "Belum cukup ahli untuk cerapan pasukan",
@@ -444,5 +448,10 @@
       "body": "{{checkIns}} semakan dan {{modules}} modul dilengkapkan minggu ini, menunjukkan pelaburan aktif pekerja dalam kesejahteraan mental."
     },
     "footerDisclaimer": "Semua data adalah agregat dan tanpa nama. Rekod individu tidak sekali-kali dikongsi."
+  },
+  "orgInsights": {
+    "activeThisWeek": "Aktif minggu ini",
+    "lessonsThisWeek": "Pelajaran ditamatkan",
+    "teamActive": "{{pct}}% aktif"
   }
 }

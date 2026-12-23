@@ -143,7 +143,8 @@
     "upgradeNow": "Przejdź na wyższy plan teraz",
     "needMoreThanSeats": "Potrzebujesz więcej niż {{count}} miejsc?",
     "contactEnterpriseTeam": "Skontaktuj się z naszym zespołem enterprise, aby uzyskać niestandardowe ceny i rozwiązania",
-    "contactUs": "Skontaktuj się z nami"
+    "contactUs": "Skontaktuj się z nami",
+    "seatsCountPlain": "{{count}} miejsc"
   },
   "orgDashboard": {
     "activeMembers": "Aktywni członkowie",
@@ -161,7 +162,8 @@
     "modulesCompleted": "Ukończone moduły",
     "assessmentCompletion": "Ukończenie ocen",
     "privacyNotice": "Informacja o prywatności",
-    "privacyNoticeBody": "Wszystkie wyświetlane tu dane są zagregowane i zanonimizowane. Dane poszczególnych członków nigdy nie są widoczne dla administratorów organizacji. Członkowie sami kontrolują swoje ustawienia prywatności i w każdej chwili mogą zrezygnować z analiz zbiorczych."
+    "privacyNoticeBody": "Wszystkie wyświetlane tu dane są zagregowane i zanonimizowane. Dane poszczególnych członków nigdy nie są widoczne dla administratorów organizacji. Członkowie sami kontrolują swoje ustawienia prywatności i w każdej chwili mogą zrezygnować z analiz zbiorczych.",
+    "lessonsFinished": "Ukończone lekcje"
   },
   "orgMemberList": {
     "title": "Członkowie organizacji",
@@ -186,7 +188,8 @@
     "roleUpdatedDesc": "Ten członek jest teraz {{role}}.",
     "roleAdmin": "administratorem",
     "roleMember": "zwykłym członkiem",
-    "updateRoleFailedDesc": "Nie udało się zaktualizować roli."
+    "updateRoleFailedDesc": "Nie udało się zaktualizować roli.",
+    "joinedShort": "Dołączył/a {{date}}"
   },
   "enterprisePage": {
     "accountType": "Konto {{type}}",
@@ -256,7 +259,8 @@
     "failedToStartCheckout": "Nie udało się rozpocząć płatności.",
     "welcomeTitle": "Witamy!",
     "joinedOrgDesc": "Dołączyłeś/aś do organizacji.",
-    "failedToJoinOrg": "Nie udało się dołączyć do organizacji."
+    "failedToJoinOrg": "Nie udało się dołączyć do organizacji.",
+    "forOrganisations": "Dla organizacji"
   },
   "orgInviteManager": {
     "adminOnly": "Tylko administratorzy organizacji mogą zarządzać kodami zaproszeń.",
@@ -445,5 +449,10 @@
       "body": "{{checkIns}} check-inów i {{modules}} ukończonych modułów w tym tygodniu, co świadczy o aktywnym inwestowaniu pracowników we własne zdrowie psychiczne."
     },
     "footerDisclaimer": "Wszystkie dane są zagregowane i zanonimizowane. Indywidualne rekordy nigdy nie są udostępniane."
+  },
+  "orgInsights": {
+    "activeThisWeek": "Aktywni w tym tygodniu",
+    "lessonsThisWeek": "Ukończone lekcje",
+    "teamActive": "{{pct}}% aktywnych"
   }
 }

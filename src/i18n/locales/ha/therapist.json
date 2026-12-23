@@ -207,7 +207,8 @@
     "engagementLow": "Ƴasa",
     "clientFallback": "Abokin Ciniki",
     "external": "Na Waje",
-    "assignExercise": "Ba da atisaye"
+    "assignExercise": "Ba da atisaye",
+    "lastCheckInAgo": "Ya yi rajista {{time}}"
   },
   "clientDetail": {
     "openWorkspace": "Wurin Aiki",
@@ -313,6 +314,10 @@
         "safety": "La'akarin aminci",
         "goals": "Manufofin jiyya"
       }
+    },
+    "notesAndPlan": "Wurin Aiki",
+    "panel": {
+      "assignExercise": "Ba da atisaye"
     }
   },
   "invitationsPage": {
@@ -686,7 +691,10 @@
       "markComplete": "Yiwa Alama An Kammala",
       "completeAndNotes": "Kammala & Ƴara Bayanai"
     },
-    "exportSummary": "Fitar da taƴaitawa"
+    "exportSummary": "Fitar da taƴaitawa",
+    "sections": {
+      "copingPlanHint": "Don lokutan wahala"
+    }
   },
   "availability": {
     "title": "Samuwa Ta Mako-mako",
@@ -876,7 +884,10 @@
     "subheading": "Bi diddigin tunani, ayyuka, da shigowa a fadin jerin abokan cinikinku.",
     "recentAssignments": "Ayyukan Kwanan Nan",
     "noAssignments": "Babu ayyuka tukuna.",
-    "clientFallback": "Abokin Ciniki"
+    "clientFallback": "Abokin Ciniki",
+    "status": {
+      "done": "An Kammala"
+    }
   },
   "boundariesCard": {
     "heading": "Iyakoki & samfurin tsakanin zaman",
@@ -1014,7 +1025,9 @@
     "lastActivityLine": "{{reason}} · Aiki na ƴarshe {{time}}",
     "view": "Duba",
     "chatAria": "Yi hira da {{name}}",
-    "showLess": "Nuna Ƴasa"
+    "showLess": "Nuna Ƴasa",
+    "tagLowEngagement": "Shigowa Ƴasa",
+    "noCheckInsYet": "Babu bayanin rajista tukuna."
   },
   "credentialReverificationBanner": {
     "title": "Takardun shaida ƴarƴashin sake tabbatarwa",
@@ -1252,7 +1265,8 @@
     ],
     "copyLink": "Kwafa hanya",
     "linkCopied": "An kwafa hanya",
-    "linkCopiedBody": "Abokin cinikinka na iya buɗe wannan atisaye nan take bayan shiga."
+    "linkCopiedBody": "Abokin cinikinka na iya buɗe wannan atisaye nan take bayan shiga.",
+    "previewFrom": "Daga mai ba ka shawarwarin kwantar da hankali"
   },
   "therapistAdminView": {
     "title": "Admin",
@@ -1605,7 +1619,9 @@
       "warm": "Mai Dumi",
       "direct": "Kai Tsaye",
       "playful": "Mai Wasa"
-    }
+    },
+    "accepting": "Yana karɴar sababbin abokan ciniki",
+    "notAccepting": "Bai karɴar sababbin abokan ciniki ba"
   },
   "therapistRequestsView": {
     "title": "Buƴatun Da Suke Buƴatar Amsa",
@@ -1667,7 +1683,8 @@
     "saveFailedTitle": "Kuskure",
     "saveFailedDesc": "An kasa ajiye bayanin kai.",
     "savedTitle": "An Ajiye",
-    "savedDesc": "An sabunta bayanin kai cikin nasara."
+    "savedDesc": "An sabunta bayanin kai cikin nasara.",
+    "deleteAccount": "Share asusu"
   },
   "therapistSidebar": {
     "groups": {
@@ -2879,15 +2896,24 @@
   "flagConcernDialog": {
     "eyebrow": "Damuwar asibiti",
     "title": "Yiwa damuwa tuta game da {{name}}",
-    "description": "Bayyana abin da ke damunka. Wannan na ƴirƴirar tutar haɗari da ake bita tare da sanarwar da tsarin ya gano — bazai sanar da {{name}} kai tsaye ba.",
+    "description": "Wannan yana sanya alamar tsaro a bayanan {{name}} don tunatar da kai. {{name}} ba zai iya ganinta ba. Babu wanda zai bi ta a Theralink, don haka idan akwai wanda ke iya kasancewa cikin haɗari, ka ɗauki mataki da kanka.",
     "noteLabel": "Me ke damunka?",
     "notePlaceholder": "misali Abokin ciniki ya bayyana jin rashin bege kuma ya janye daga shirye-shiryen da yake marmari…",
     "cancel": "Soke",
     "submit": "Yiwa damuwa tuta",
     "sending": "Ana yiwa tuta…",
     "successTitle": "An yiwa damuwa tuta",
-    "successDesc": "An rubuta bayaninka game da {{name}} a matsayin tutar haɗari don bita.",
+    "successDesc": "Alamar tana cikin bayanan {{name}}. Babu wanda zai bi ta a Theralink, don haka ka ɗauki mataki na gaba da kanka.",
     "errorTitle": "Ba a iya yiwa damuwa tuta ba",
     "errorDesc": "Don Allah a sake gwadawa. Idan wannan ya ci gaba da faruwa, tuntuɴi tallafi."
+  },
+  "therapistSaved": {
+    "statusDone": "An Kammala"
+  },
+  "therapistRow": {
+    "notTaking": "Bai karɴar sababbin abokan ciniki ba"
+  },
+  "practiceSuggestions": {
+    "done": "An Kammala"
   }
 }

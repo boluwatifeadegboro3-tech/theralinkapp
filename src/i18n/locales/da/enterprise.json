@@ -274,7 +274,8 @@
     "upgradeNow": "Opgrader nu",
     "needMoreThanSeats": "Brug for mere end {{count}} pladser?",
     "contactEnterpriseTeam": "Kontakt vores erhvervsteam for skræddersyede priser og løsninger",
-    "contactUs": "Kontakt os"
+    "contactUs": "Kontakt os",
+    "seatsCountPlain": "{{count}} pladser"
   },
   "orgDashboard": {
     "activeMembers": "Aktive medlemmer",
@@ -292,7 +293,8 @@
     "modulesCompleted": "Gennemførte moduler",
     "assessmentCompletion": "Gennemførte vurderinger",
     "privacyNotice": "Meddelelse om privatliv",
-    "privacyNoticeBody": "Alle data, der vises her, er samlede og anonymiserede. Individuelle medlemsdata er aldrig synlige for organisationsadministratorer. Medlemmer styrer selv deres privatlivsindstillinger og kan til enhver tid fravælge samlede analyser."
+    "privacyNoticeBody": "Alle data, der vises her, er samlede og anonymiserede. Individuelle medlemsdata er aldrig synlige for organisationsadministratorer. Medlemmer styrer selv deres privatlivsindstillinger og kan til enhver tid fravælge samlede analyser.",
+    "lessonsFinished": "Lektioner gennemført"
   },
   "orgMemberList": {
     "title": "Organisationsmedlemmer",
@@ -317,7 +319,8 @@
     "roleUpdatedDesc": "Medlemmet er nu {{role}}.",
     "roleAdmin": "administrator",
     "roleMember": "et almindeligt medlem",
-    "updateRoleFailedDesc": "Kunne ikke opdatere rolle."
+    "updateRoleFailedDesc": "Kunne ikke opdatere rolle.",
+    "joinedShort": "Tilmeldt {{date}}"
   },
   "enterprisePage": {
     "enterpriseShort": "Enterprise",
@@ -387,7 +390,8 @@
     "failedToStartCheckout": "Kunne ikke starte betaling.",
     "welcomeTitle": "Velkommen!",
     "joinedOrgDesc": "Du er nu tilmeldt organisationen.",
-    "failedToJoinOrg": "Kunne ikke tilmelde dig organisationen."
+    "failedToJoinOrg": "Kunne ikke tilmelde dig organisationen.",
+    "forOrganisations": "Til organisationer"
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "Ikke nok medlemmer endnu til teamindsigt",
@@ -444,5 +448,10 @@
       "body": "{{checkIns}} tjek-ind og {{modules}} gennemførte moduler denne uge. viser aktiv medarbejderinvestering i psykisk velvære."
     },
     "footerDisclaimer": "Alle data er samlede og anonymiserede. Individuelle registreringer deles aldrig."
+  },
+  "orgInsights": {
+    "activeThisWeek": "Aktive denne uge",
+    "lessonsThisWeek": "Lektioner gennemført",
+    "teamActive": "{{pct}}% aktive"
   }
 }

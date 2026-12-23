@@ -115,7 +115,9 @@
     "sortAria": "Sortuj klientów według",
     "sortLastActive": "Ostatnia aktywność",
     "sortRiskSeverity": "Poziom ryzyka",
-    "sortName": "Nazwa (A–Z)"
+    "sortName": "Nazwa (A–Z)",
+    "filterLowEngagement": "Niskie zaangażowanie",
+    "lastCheckInAgo": "Check-in {{time}}"
   },
   "clientDetail": {
     "openWorkspace": "Przestrzeń robocza",
@@ -220,6 +222,11 @@
         "safety": "Kwestie bezpieczeństwa",
         "goals": "Cele terapii"
       }
+    },
+    "flagConcern": "Zgłoś obawę",
+    "notesAndPlan": "Przestrzeń robocza",
+    "panel": {
+      "assignExercise": "Przypisz ćwiczenie"
     }
   },
   "invite": {
@@ -351,7 +358,10 @@
     "aiDraftReady": "Szkic AI gotowy. Edytuj w razie potrzeby.",
     "draftFailedFallback": "Nie udało się wygenerować szkicu",
     "customThemePlaceholder": "Dodaj własny temat…",
-    "noDetailsRecorded": "Nie zapisano żadnych szczegółów."
+    "noDetailsRecorded": "Nie zapisano żadnych szczegółów.",
+    "crisisFlagPrompt": {
+      "flagConcern": "Zgłoś obawę"
+    }
   },
   "sessionPrep": {
     "title": "Przygotowanie do sesji AI",
@@ -486,7 +496,12 @@
       "noteOnly": "Notatka pisemna",
       "stress": "Stres {{n}}",
       "sleep": "Sen {{n}}/5",
-      "energy": "Energia {{n}}/5"
+      "energy": "Energia {{n}}/5",
+      "noCheckIns": "Brak udostępnionych wpisów."
+    },
+    "flagConcern": "Zgłoś obawę",
+    "sections": {
+      "copingPlanHint": "Na trudniejsze chwile"
     }
   },
   "availability": {
@@ -760,7 +775,8 @@
       "expired": "Wygasłe",
       "cancelled": "Anulowane"
     },
-    "back": "Wstecz"
+    "back": "Wstecz",
+    "kicker": "Twój terapeuta"
   },
   "invitationPage": {
     "pageTitle": "Zaproszenie od terapeuty · Theralink",
@@ -859,7 +875,10 @@
     "subheading": "Śledź refleksje, zadania i zaangażowanie w całym swoim portfelu klientów.",
     "recentAssignments": "Ostatnie zadania",
     "noAssignments": "Brak jeszcze zadań.",
-    "clientFallback": "Klient"
+    "clientFallback": "Klient",
+    "status": {
+      "done": "Gotowe"
+    }
   },
   "boundariesCard": {
     "heading": "Granice i model pracy między sesjami",
@@ -1009,7 +1028,10 @@
     "lastActivityNever": "Nigdy",
     "lastActivityLine": "{{reason}} · Ostatnia aktywność {{time}}",
     "view": "Zobacz",
-    "showLess": "Pokaż mniej"
+    "showLess": "Pokaż mniej",
+    "chatAria": "Czat z {{name}}",
+    "tagLowEngagement": "Niskie zaangażowanie",
+    "noCheckInsYet": "Brak jeszcze dostępnych danych check-inów."
   },
   "credentialReverificationBanner": {
     "title": "Kwalifikacje w trakcie ponownej weryfikacji",
@@ -1108,7 +1130,8 @@
     "moodLabel": "Nastrój",
     "stressLabel": "Stres",
     "searchClientsPlaceholder": "Szukaj klientów…",
-    "noClientsFound": "Nie znaleziono klientów."
+    "noClientsFound": "Nie znaleziono klientów.",
+    "selectClientAria": "Wybierz klienta"
   },
   "console": {
     "welcomeBack": "Witaj ponownie",
@@ -2017,7 +2040,9 @@
       "warm": "Ciepły",
       "direct": "Bezpośredni",
       "playful": "Pełen humoru"
-    }
+    },
+    "accepting": "Przyjmuje nowych klientów",
+    "notAccepting": "Nie przyjmuje nowych klientów"
   },
   "therapistRequestsView": {
     "title": "Prośby wymagające odpowiedzi",
@@ -2080,7 +2105,8 @@
     "saveFailedTitle": "Błąd",
     "saveFailedDesc": "Nie udało się zapisać profilu.",
     "savedTitle": "Zapisano",
-    "savedDesc": "Profil zaktualizowany pomyślnie."
+    "savedDesc": "Profil zaktualizowany pomyślnie.",
+    "deleteAccount": "Usuń konto"
   },
   "therapistSidebar": {
     "groups": {
@@ -2893,14 +2919,14 @@
   "flagConcernDialog": {
     "eyebrow": "Obawa kliniczna",
     "title": "Zgłoś obawę dotyczącą {{name}}",
-    "description": "Opisz, co Cię niepokoi. Spowoduje to utworzenie flagi ryzyka, która zostanie przeanalizowana razem z alertami wykrytymi przez system — {{name}} nie zostanie o tym bezpośrednio powiadomiony(a).",
+    "description": "To dodaje oznaczenie bezpieczeństwa do kartoteki ({{name}}) jako przypomnienie dla Ciebie. Klient go nie widzi. Nikt w Theralink się tym nie zajmie, więc jeśli ktoś może być w niebezpieczeństwie, zareaguj samodzielnie.",
     "noteLabel": "Co Cię niepokoi?",
     "notePlaceholder": "np. Klient opisał poczucie beznadziei i wycofał się z planów, na które wcześniej czekał…",
     "cancel": "Anuluj",
     "submit": "Zgłoś obawę",
     "sending": "Zgłaszanie…",
     "successTitle": "Obawa zgłoszona",
-    "successDesc": "Twoja notatka dotycząca {{name}} została zapisana jako flaga ryzyka do przeglądu.",
+    "successDesc": "Oznaczenie jest w kartotece ({{name}}). Nikt w Theralink się tym nie zajmie, więc kolejny krok należy do Ciebie.",
     "errorTitle": "Nie udało się zgłosić obawy",
     "errorDesc": "Spróbuj ponownie. Jeśli problem się powtarza, skontaktuj się z pomocą techniczną."
   },
@@ -2926,6 +2952,13 @@
       "quick": "Szybkie notatki",
       "session": "Notatki z sesji",
       "homework": "Zadania"
-    }
+    },
+    "statusDone": "Gotowe"
+  },
+  "therapistRow": {
+    "notTaking": "Nie przyjmuje nowych klientów"
+  },
+  "practiceSuggestions": {
+    "done": "Gotowe"
   }
 }

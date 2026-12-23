@@ -93,7 +93,11 @@
       "low": "lokacin da na ji ƴasa",
       "lonely": "lokacin da na ji kaɗaici",
       "panicky": "lokacin da na ji firgita"
-    }
+    },
+    "notSafe": "Ba na cikin aminci",
+    "notSafeSub": "Nemi taimako yanzu daga mutanen da za su iya taimakawa yau",
+    "sameCard": "Kusan haka yake",
+    "howAreYouNowTitle": "Yaya kake yanzu?"
   },
   "actions": {
     "spiralling": {
@@ -409,6 +413,24 @@
         "label": "Yi magana da Thera",
         "body": "Kasance tare da wani yayin da yake wucewa."
       }
+    },
+    "racing_heart": {
+      "coldWater": {
+        "label": "Ruwan sanyi a fuskarka ko hannuwanka"
+      },
+      "tryGrounding": {
+        "body": "Azanci, guda a lokaci."
+      }
+    },
+    "restless": {
+      "tryGrounding": {
+        "body": "Azanci, guda a lokaci."
+      }
+    },
+    "sensory_overload": {
+      "tryGrounding": {
+        "body": "Azanci, guda a lokaci."
+      }
     }
   },
   "anxious": {
@@ -432,7 +454,9 @@
     "tryGrounding": "Gwada natsuwa",
     "talkToThera": "Yi magana da Thera",
     "done": "Ka ragewa shi ɗan kaɗan.",
-    "howItWorks": "Ambaci abin da yake zagayewa, yanke shawara ko yana buƴatarka yanzu ko zai iya jira, sannan ragewa numfashinka na ƴan zagaye. Damuwa sau da yawa na sauƴewa da zarar tunanin ya samu wuri."
+    "howItWorks": "Ambaci abin da yake zagayewa, yanke shawara ko yana buƴatarka yanzu ko zai iya jira, sannan ragewa numfashinka na ƴan zagaye. Damuwa sau da yawa na sauƴewa da zarar tunanin ya samu wuri.",
+    "privateLine": "Na sirri gare ka.",
+    "tryGroundingInstead": "Gwada natsuwa maimakon"
   },
   "numb": {
     "headingPlain": "Rashin jin kome kariya ne.",
@@ -542,7 +566,8 @@
       "stepDefault": "Sha gilashin ruwa, sannan yi abu ɗaya wanda yake a gabanka tuni.",
       "why": "Ƴanana ya isa yanzu."
     },
-    "howItWorks": "Numfashi a hankali tukuna, bisa lokacin da'irar take girma da raguwa. Babu buƴatar tunani. Sannan za ka fitar da abin da ke dameka kuma za mu taimaka maka zaɴi abu ɗaya kawai don farawa dashi."
+    "howItWorks": "Numfashi a hankali tukuna, bisa lokacin da'irar take girma da raguwa. Babu buƴatar tunani. Sannan za ka fitar da abin da ke dameka kuma za mu taimaka maka zaɴi abu ɗaya kawai don farawa dashi.",
+    "resumeTitle": "An mamaye ni"
   },
   "spiralling": {
     "heading": "Bari mu ragewa wannan tare",
@@ -555,7 +580,8 @@
     "talkToThera": "Yi magana da Thera",
     "done": "Wannan zagaye {{target}}.",
     "doneBody": "Lura da kafaɗunka. Lura da haƴoranka.",
-    "howItWorks": "Wannan numfashin 4-7-8 ne. Shaƴa iska na 4, riƴe na 7, fitar iska na 8. Fitar numfashin dogo na ragewa saurin bugun zuciyarka kuma yana gaya wa jikinka cewa aminci ne a tsai da zagayowar."
+    "howItWorks": "Wannan numfashin 4-7-8 ne. Shaƴa iska na 4, riƴe na 7, fitar iska na 8. Fitar numfashin dogo na ragewa saurin bugun zuciyarka kuma yana gaya wa jikinka cewa aminci ne a tsai da zagayowar.",
+    "line": "Babu abin yanke shawara akai. Kawai bi da'irar."
   },
   "grief": {
     "heading": "Baƴin ciki na rashi na zuwa a cikin tashin hankali, ba matakai ba",
@@ -732,5 +758,20 @@
     "needGrounding": "Ina buƴatar natsuwa",
     "done": "Tashin hankali zai wuce. Kullum yana wucewa.",
     "howItWorks": "Firgita yanayin jiki ne, ba matsalar tunani ba. Waɗannan uku suna aiki akan jiki kai tsaye: natsu, ji ƴafafunka a ƴasa, sannan ragewa numfashinka, a wannan tsari."
+  },
+  "newMoments": {
+    "skipStep": "Tsallake wannan mataki",
+    "breatheIn": "Shaƴa iska",
+    "breatheOut": "Fitar iska",
+    "next": "Na Gaba"
+  },
+  "racing_heart": {
+    "step2Body": "Shiga na 4. Fita na 8. Maimaita har sai tashin hankali ya wuce."
+  },
+  "self_doubt": {
+    "finish": "hakan ya isa a yanzu"
+  },
+  "makeOwn": {
+    "getHelp": "Nemi taimako yanzu"
   }
 }

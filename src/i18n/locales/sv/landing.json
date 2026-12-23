@@ -334,8 +334,7 @@
     "headingLead": "Fortsätt stödja dina",
     "headingEmphasis": "befintliga klienter",
     "body1": "Terapin tar inte slut när sessionen gör det, men mycket av det som sker mellan besök förblir ofta osynligt.",
-    "body2": "Theralink hjälper terapin fortsätta mellan sessioner, vilket gör att klienter kan förbli engagerade, stödda och ansvarstagande genom hela sin resa. Som terapeut får du meningsfull insikt i dina klienters framsteg inför varje session, vilket hjälper dig leverera mer informerad, personlig vård samtidigt som tiden för genomgång minskar."
-    ,
+    "body2": "Theralink hjälper terapin fortsätta mellan sessioner, vilket gör att klienter kan förbli engagerade, stödda och ansvarstagande genom hela sin resa. Som terapeut får du meningsfull insikt i dina klienters framsteg inför varje session, vilket hjälper dig leverera mer informerad, personlig vård samtidigt som tiden för genomgång minskar.",
     "benefits": {
       "reflectionsJournaling": "Säkra klientreflektioner och dagboksskrivning",
       "aiSupportedCare": "AI-stödd vård mellan sessioner",
@@ -541,6 +540,18 @@
       }
     },
     "finalHeading": "Ta med Theralink till din organisation",
-    "finalBody": "Theralink är inte en akutjourtjänst. Medlemmar visas alltid lokala vägar till akut hjälp."
+    "finalBody": "Theralink är inte en akutjourtjänst. Medlemmar visas alltid lokala vägar till akut hjälp.",
+    "v2": {
+      "step2Title": "Bjud in dina medarbetare"
+    }
+  },
+  "clientLanding": {
+    "forTherapists": "Jag är terapeut",
+    "forOrganisations": "För organisationer",
+    "orgsTitle": "För organisationer",
+    "endTitle": "Du behöver inte"
+  },
+  "therapistLanding": {
+    "trust1": "Privat och säkert"
   }
 }

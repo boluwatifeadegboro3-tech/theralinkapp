@@ -29,7 +29,8 @@
     "reflections": "Chiêm nghiệm",
     "progress": "Tiến trình",
     "history": "Lịch sử",
-    "getHelpNow": "Nhận trợ giúp ngay"
+    "getHelpNow": "Nhận trợ giúp ngay",
+    "talkToThera": "Nói về điều đó"
   },
   "myTherapist": {
     "title": "Nhà trị liệu của tôi",
@@ -101,7 +102,12 @@
     "requestReschedule": "Yêu cầu đổi lịch",
     "reschedulingSession": "Đang đổi lịch cho buổi của bạn vào {{date}} — chọn thời gian mới bên dưới.",
     "cancelReschedule": "Hủy",
-    "loadErrorDescription": "Đã xảy ra lỗi khi tải kết nối với chuyên gia trị liệu của bạn. Vui lòng thử lại."
+    "loadErrorDescription": "Đã xảy ra lỗi khi tải kết nối với chuyên gia trị liệu của bạn. Vui lòng thử lại.",
+    "cancelSession": "Hủy buổi trị liệu",
+    "doneHeading": "Hoàn thành",
+    "requestPanel": {
+      "kicker": "Yêu cầu một buổi trị liệu"
+    }
   },
   "actions": {
     "save": "Lưu",
@@ -285,6 +291,12 @@
     "progress": {
       "title": "Tiến trình & Thông tin chi tiết",
       "description": "Xem xu hướng tâm trạng, mức độ đều đặn khi điểm danh và những thông tin chi tiết được cá nhân hóa từ các chiêm nghiệm hằng ngày. Tiến trình sức khỏe riêng tư của bạn theo thời gian."
+    },
+    "therapistConsole": {
+      "title": "Bảng điều khiển nhà trị liệu"
+    },
+    "eveningRitual": {
+      "title": "Thư giãn buổi tối"
     }
   },
   "questionnaireQuestions": {
@@ -347,7 +359,12 @@
       "title": "Liên hệ với chúng tôi",
       "description": "Bạn có câu hỏi về Theralink? Hãy liên hệ với nhóm của chúng tôi — chúng tôi thường phản hồi trong vòng một ngày làm việc."
     },
-    "openTicket": "Mở yêu cầu hỗ trợ"
+    "openTicket": "Mở yêu cầu hỗ trợ",
+    "dangerLead": "Đang gặp nguy hiểm?",
+    "quick": {
+      "orgsTitle": "Dành cho tổ chức"
+    },
+    "dangerLink": "Nhận trợ giúp ngay"
   },
   "unsubscribePage": {
     "title": "Hủy đăng ký nhận email từ Theralink",
@@ -460,6 +477,15 @@
     "meta": {
       "title": "Hướng dẫn sử dụng",
       "description": "Hướng dẫn đầy đủ mọi thứ Theralink cung cấp: công cụ trị liệu, chương trình có hướng dẫn, Thera AI, hỗ trợ chuyên môn, tiến trình và hơn thế."
+    },
+    "v2": {
+      "crisisPrompt": "Đang gặp nguy hiểm?",
+      "crisisLink": "Nhận trợ giúp ngay",
+      "items": {
+        "getHelp": {
+          "title": "Nhận trợ giúp ngay"
+        }
+      }
     }
   },
   "becomeTherapistPage": {
@@ -830,5 +856,12 @@
     "again": "Làm lại",
     "disclaimer": "Theralink không phải dịch vụ khẩn cấp. Nếu bạn có thể làm hại bản thân hoặc người khác,",
     "disclaimerLink": "hãy tìm trợ giúp khẩn cấp ngay"
+  },
+  "smartSearch": {
+    "crisisBody": "Nếu bạn có thể không an toàn, người thật có thể giúp ngay bây giờ, bất cứ lúc nào.",
+    "getHelp": "Nhận trợ giúp ngay"
+  },
+  "selfHarmHelpNote": {
+    "link": "Nhận trợ giúp ngay"
   }
 }

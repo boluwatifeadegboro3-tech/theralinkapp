@@ -143,7 +143,8 @@
     "upgradeNow": "Aggiorna Ora",
     "needMoreThanSeats": "Hai bisogno di più di {{count}} posti?",
     "contactEnterpriseTeam": "Contatta il nostro team enterprise per prezzi e soluzioni personalizzate",
-    "contactUs": "Contattaci"
+    "contactUs": "Contattaci",
+    "seatsCountPlain": "{{count}} posti"
   },
   "orgDashboard": {
     "activeMembers": "Membri Attivi",
@@ -161,7 +162,8 @@
     "modulesCompleted": "Moduli completati",
     "assessmentCompletion": "Completamento valutazioni",
     "privacyNotice": "Informativa sulla Privacy",
-    "privacyNoticeBody": "Tutti i dati mostrati qui sono aggregati e anonimizzati. I dati dei singoli membri non sono mai visibili agli amministratori dell'organizzazione. I membri controllano le proprie impostazioni sulla privacy e possono disattivare le statistiche aggregate in qualsiasi momento."
+    "privacyNoticeBody": "Tutti i dati mostrati qui sono aggregati e anonimizzati. I dati dei singoli membri non sono mai visibili agli amministratori dell'organizzazione. I membri controllano le proprie impostazioni sulla privacy e possono disattivare le statistiche aggregate in qualsiasi momento.",
+    "lessonsFinished": "Lezioni completate"
   },
   "orgMemberList": {
     "title": "Membri dell'Organizzazione",
@@ -256,7 +258,8 @@
     "failedToStartCheckout": "Impossibile avviare il pagamento.",
     "welcomeTitle": "Benvenuto!",
     "joinedOrgDesc": "Ti sei unito all'organizzazione.",
-    "failedToJoinOrg": "Impossibile unirsi all'organizzazione."
+    "failedToJoinOrg": "Impossibile unirsi all'organizzazione.",
+    "forOrganisations": "Per le organizzazioni"
   },
   "orgInviteManager": {
     "adminOnly": "Solo gli amministratori dell'organizzazione possono gestire i codici di invito.",
@@ -444,5 +447,10 @@
       "body": "Questa settimana: {{checkIns}} check-in e {{modules}} moduli completati. a dimostrazione dell'investimento attivo dei dipendenti nel benessere mentale."
     },
     "footerDisclaimer": "Tutti i dati sono aggregati e anonimizzati. I record individuali non vengono mai condivisi."
+  },
+  "orgInsights": {
+    "activeThisWeek": "Attivi questa settimana",
+    "lessonsThisWeek": "Lezioni completate",
+    "teamActive": "{{pct}}% attivi"
   }
 }

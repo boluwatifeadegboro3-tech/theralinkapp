@@ -136,6 +136,9 @@
             "title": "Thói quen trước khi ngủ",
             "description": "Một danh sách kiểm tra buổi tối ngắn giúp cơ thể bạn chuẩn bị cho giấc ngủ",
             "time": "3 phút"
+          },
+          "relapse-plan": {
+            "title": "Kế hoạch phòng ngừa tái phát"
           }
         }
       },
@@ -351,6 +354,12 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "Quá nhiều tiếng ồn hoặc ánh sáng"
+          },
+          "cant-sleep-settle": {
+            "title": "Thư giãn để ngủ"
           }
         }
       },

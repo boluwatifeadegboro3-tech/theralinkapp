@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 
 const css = fs.readFileSync(path.resolve(__dirname, '../../index.css'), 'utf8');
-const light = css.slice(css.indexOf(':root {'), css.indexOf('.dark {'));
+const light = css.slice(css.search(/:root[,\s]/), css.indexOf('.dark {'));
 
 function luminance(token: string): number {
   const match = light.match(new RegExp(`--${token}:\\s*([\\d.]+) ([\\d.]+)% ([\\d.]+)%`));
@@ -23,7 +23,7 @@ function contrast(a: string, b: string): number {
 }
 
 describe('text colours stay readable (WCAG AA, 4.5 to 1)', () => {
-  for (const text of ['primary', 'destructive', 'sage', 'rust', 'gold-ink', 'muted-foreground']) {
+  for (const text of ['primary', 'destructive', 'sage', 'rust', 'gold-ink', 'muted-foreground', 'ink-muted']) {
     for (const surface of ['background', 'card']) {
       it(`${text} on ${surface}`, () => {
         expect(contrast(text, surface)).toBeGreaterThanOrEqual(4.5);

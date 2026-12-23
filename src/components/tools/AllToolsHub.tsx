@@ -467,7 +467,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
           <button
             key={section.id}
             onClick={() => setActiveSectionId(section.id)}
-            className="group relative h-36 overflow-hidden rounded-2xl text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            className="on-photo group relative h-36 overflow-hidden rounded-2xl text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             <img src={sectionPhoto(section.id)} alt="" loading="lazy" decoding="async" aria-hidden className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />
             <span className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/35 to-transparent" aria-hidden />

@@ -182,7 +182,8 @@
     "toastUserBanned": "แบนผู้ใช้แล้ว",
     "toastUserSuspended_one": "ระงับผู้ใช้เป็นเวลา {{count}} วัน",
     "toastUserSuspended_other": "ระงับผู้ใช้เป็นเวลา {{count}} วัน",
-    "toastModerationCleared": "ล้างการกำกับดูแลแล้ว"
+    "toastModerationCleared": "ล้างการกำกับดูแลแล้ว",
+    "caseloadActiveClients": "ผู้รับบริการที่ดูแลอยู่"
   },
   "applicationFullDetail": {
     "preparingLinks": "กำลังเตรียมลิงก์ที่ปลอดภัย…",
@@ -1078,5 +1079,12 @@
     "reasonPlaceholder": "เหตุผล (ไม่บังคับ)",
     "cancel": "ยกเลิก",
     "removeConfirm": "ลบ"
+  },
+  "adminConsole": {
+    "intake": "กระบวนการรับลูกค้า",
+    "nav": {
+      "profileChanges": "การเปลี่ยนแปลงโปรไฟล์",
+      "supportTickets": "ตั๋วสนับสนุน"
+    }
   }
 }

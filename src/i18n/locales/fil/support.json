@@ -266,7 +266,9 @@
       "shout": "Shout: Mag-text ng HELLO sa 85258",
       "international": "Pandaigdigan: bisitahin ang /get-help",
       "viewAllResources": "Tingnan ang Lahat ng Resource para sa Krisis",
-      "continueAnyway": "Ituloy pa rin ang pakikipag-chat kay Thera"
+      "continueAnyway": "Ituloy pa rin ang pakikipag-chat kay Thera",
+      "notMonitored": "Walang sinuman sa Theralink ang nagbabantay sa usapang ito, at walang tatawag sa iyo. Makipag-ugnayan sa isa sa mga ito ngayon. Mga tao silang makakatulong.",
+      "therapistNote": "Kung magpapatuloy ka, makakatanggap ang therapist mo ng maikling tala na maaaring nahihirapan ka. Maaaring abutin ng ilang oras o araw bago nila ito makita."
     },
     "notCrisisNote": "Hindi serbisyo para sa krisis si Thera.",
     "getHelpLink": "Humingi ng tulong ngayon"
@@ -279,5 +281,11 @@
       "Kailangan ko lang maglabas ng saloobin",
       "Samahan mo muna ako sandali"
     ]
+  },
+  "crisisWatch": {
+    "body": "Mabigat ang ilan sa mga isinulat mo. Hindi mo kailangang pasanin ito nang mag-isa: may taong puwedeng makipag-usap sa iyo ngayon."
+  },
+  "remembered": {
+    "ask": "Kumusta ito?"
   }
 }

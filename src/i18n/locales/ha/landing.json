@@ -540,6 +540,18 @@
       }
     },
     "finalHeading": "Kawo Theralink zuwa ƴungiyarku",
-    "finalBody": "Theralink ba hidimar gaggawa ba ne. Ana koyaushe nuna wa membobi hanyoyin taimako na gaggawa na gida."
+    "finalBody": "Theralink ba hidimar gaggawa ba ne. Ana koyaushe nuna wa membobi hanyoyin taimako na gaggawa na gida.",
+    "v2": {
+      "step2Title": "Gayyaci mutanenku"
+    }
+  },
+  "clientLanding": {
+    "forTherapists": "Ni mai ba da shawarwarin kwantar da hankali ne",
+    "forOrganisations": "Don ƴungiyoyi",
+    "orgsTitle": "Don ƴungiyoyi",
+    "endTitle": "Ba sai ka"
+  },
+  "therapistLanding": {
+    "trust1": "Na sirri kuma mai aminci"
   }
 }

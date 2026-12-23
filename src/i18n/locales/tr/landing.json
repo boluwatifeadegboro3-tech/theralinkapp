@@ -541,7 +541,10 @@
       }
     },
     "finalHeading": "Theralink'i kurumunuza getirin",
-    "finalBody": "Theralink bir acil durum hizmeti değildir. Üyelere her zaman yerel acil yardım yolları gösterilir."
+    "finalBody": "Theralink bir acil durum hizmeti değildir. Üyelere her zaman yerel acil yardım yolları gösterilir.",
+    "v2": {
+      "step2Title": "İnsanlarınızı davet edin"
+    }
   },
   "photoShowcase": {
     "client": {
@@ -582,5 +585,13 @@
         "body": "Yeni danışanların sizi bulması için herkese açık bir profil."
       }
     }
+  },
+  "clientLanding": {
+    "forTherapists": "Ben bir terapistim",
+    "forOrganisations": "Kurumlar için",
+    "orgsTitle": "Kurumlar için"
+  },
+  "therapistLanding": {
+    "trust1": "Gizli ve güvenli"
   }
 }

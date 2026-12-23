@@ -69,7 +69,7 @@ export default function OrganisationsLanding() {
     <div className="landing-theme flex min-h-screen flex-col bg-background">
       <main className="flex-1">
         {/* Hero */}
-        <section aria-labelledby="org-hero" className="on-dark relative isolate overflow-hidden text-background">
+        <section aria-labelledby="org-hero" className="on-photo on-dark relative isolate overflow-hidden text-background">
           <img src={heroImg} alt="" width={1600} height={1104} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-foreground/35 via-foreground/55 to-forest" />
           <div className="mx-auto flex min-h-[600px] max-w-[1100px] flex-col px-5 pb-8 pt-4 md:min-h-[680px] md:px-10">

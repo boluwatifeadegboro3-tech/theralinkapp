@@ -164,7 +164,7 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
               key={m.id}
               to={`${m.to}${m.to.includes('?') ? '&' : '?'}from=moment_${m.id}`}
               onClick={() => { recordUse(m.id); void fireMilestone('first_moment'); }}
-              className={`tap group relative flex aspect-[4/5] min-w-0 flex-col justify-end overflow-hidden rounded-2xl border border-card-border bg-card text-left shadow-soft transition-shadow hover:shadow-lift touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${rail ? 'w-[150px] shrink-0 snap-start md:w-auto' : ''}`}
+              className={`on-photo tap group relative flex aspect-[4/5] min-w-0 flex-col justify-end overflow-hidden rounded-2xl border border-card-border bg-card text-left shadow-soft transition-shadow hover:shadow-lift touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${rail ? 'w-[150px] shrink-0 snap-start md:w-auto' : ''}`}
             >
               {img ? (
                 <img src={img} alt="" width={400} height={500} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />

@@ -69,7 +69,7 @@ function MakeOwnPanel({ about, setAbout, className, onSubmit }: { about: string;
           maxLength={CUSTOM_MOMENT_MAX}
           onChange={(e) => setAbout(e.target.value)}
           placeholder={t('makeOwn.placeholder', 'e.g. My landlord wants me out by Friday')}
-          className="h-12 min-w-0 flex-1 rounded-2xl border-0 bg-background px-4 text-[15px] text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
+          className="h-12 w-full min-w-0 shrink-0 rounded-2xl border-0 bg-background px-4 text-[15px] text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-forest sm:w-auto sm:flex-1 sm:shrink"
         />
         <button
           type="submit"

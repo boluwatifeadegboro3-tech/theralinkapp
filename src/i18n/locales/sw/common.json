@@ -29,7 +29,8 @@
     "reflections": "Tafakari",
     "progress": "Maendeleo",
     "history": "Historia",
-    "getHelpNow": "Pata msaada sasa"
+    "getHelpNow": "Pata msaada sasa",
+    "talkToThera": "Lifikirie pamoja"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "Badilisha maelezo ya mtaalamu",
@@ -101,7 +102,12 @@
     "requestReschedule": "Omba kupanga upya",
     "reschedulingSession": "Inapanga upya kipindi chako cha {{date}}. Chagua muda mpya hapa chini.",
     "cancelReschedule": "Ghairi",
-    "loadErrorDescription": "Kuna hitilafu imetokea kupakia muunganiko wako wa mtaalamu. Tafadhali jaribu tena."
+    "loadErrorDescription": "Kuna hitilafu imetokea kupakia muunganiko wako wa mtaalamu. Tafadhali jaribu tena.",
+    "cancelSession": "Ghairi kipindi",
+    "doneHeading": "Imekamilika",
+    "requestPanel": {
+      "kicker": "Omba kipindi"
+    }
   },
   "actions": {
     "save": "Hifadhi",
@@ -306,6 +312,15 @@
     "progress": {
       "title": "Maendeleo na Ufahamu",
       "description": "Tazama mielekeo ya hisia, uthabiti wa kujisajili, na ufahamu wa kibinafsi kutoka tafakari zako za kila siku. maendeleo yako ya faragha ya ustawi kwa muda."
+    },
+    "myTherapist": {
+      "title": "Mtaalamu wako"
+    },
+    "therapistConsole": {
+      "title": "Dashibodi ya mtaalamu"
+    },
+    "eveningRitual": {
+      "title": "Upumzishaji wa jioni"
     }
   },
   "contactPage": {
@@ -317,7 +332,12 @@
       "title": "Wasiliana Nasi",
       "description": "Una swali kuhusu Theralink? Wasiliana na timu yetu. Kwa kawaida tunajibu ndani ya siku moja ya kazi."
     },
-    "openTicket": "Fungua tiketi ya msaada"
+    "openTicket": "Fungua tiketi ya msaada",
+    "dangerLead": "Uko hatarini sasa hivi?",
+    "quick": {
+      "orgsTitle": "Kwa mashirika"
+    },
+    "dangerLink": "Pata msaada sasa"
   },
   "unsubscribePage": {
     "title": "Jitoe kwenye barua pepe za Theralink",
@@ -430,6 +450,18 @@
     "meta": {
       "title": "Mwongozo wa Programu",
       "description": "Mwongozo kamili wa kila kitu Theralink inachotoa. Zana za matibabu, programu zilizoelekezwa, Thera AI, msaada wa kitaalamu, maendeleo na zaidi."
+    },
+    "v2": {
+      "crisisPrompt": "Uko hatarini sasa hivi?",
+      "crisisLink": "Pata msaada sasa",
+      "items": {
+        "getHelp": {
+          "title": "Pata msaada sasa"
+        },
+        "findTherapist": {
+          "title": "Pata mtaalamu wa tiba"
+        }
+      }
     }
   },
   "becomeTherapistPage": {
@@ -829,5 +861,13 @@
     "again": "Fanya tena",
     "disclaimer": "Theralink si huduma ya dharura. Ikiwa unaweza kujidhuru au kudhuru mtu mwingine,",
     "disclaimerLink": "pata msaada wa haraka sasa"
+  },
+  "smartSearch": {
+    "crisisBody": "Kama huenda hauko salama, watu halisi wanaweza kusaidia sasa hivi, wakati wowote.",
+    "getHelp": "Pata msaada sasa",
+    "talkThera": "Lifikirie na Thera"
+  },
+  "selfHarmHelpNote": {
+    "link": "Pata msaada sasa"
   }
 }
