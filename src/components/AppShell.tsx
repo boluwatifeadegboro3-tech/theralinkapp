@@ -8,7 +8,7 @@ import { useLanguageSync } from "@/hooks/useLanguageSync";
 import { installPointerEventsGuard } from "@/lib/pointerEventsGuard";
 import { installKeyboardAwareness } from "@/lib/keyboardAwareness";
 
-const AppShellAdornments = lazyWithRetry(() => import("./AppShellAdornments"));
+const AppShellAdornments = lazyWithRetry(() => import("./AppShellAdornments"), { firstScreenTextOnly: true });
 
 /**
  * Pulls the account's saved language preference (user_preferences.language)

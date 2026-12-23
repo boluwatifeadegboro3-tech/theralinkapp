@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ChevronRight, Footprints, LifeBuoy, MessagesSquare, Timer } from 'lucide-react';
 import heroForest from '@/assets/landing-hero-forest.webp';
+import heroForestPhone from '@/assets/landing-hero-forest-phone.webp';
 import anxiety from '@/assets/topic-anxiety.webp';
 import sleep from '@/assets/topic-sleep.webp';
 import lowMood from '@/assets/topic-low-mood.webp';
@@ -67,7 +68,11 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
     <div ref={rootRef}>
       {/* First screen: what it is, and one clear action. */}
       <section aria-labelledby="landing-title" className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden text-white md:min-h-[620px] lg:min-h-[680px]">
-        <img src={heroForest} alt="" width={1600} height={1000} fetchPriority="high" className="tl-hero-settle absolute inset-0 -z-10 h-full w-full object-cover" />
+        {/* Upright screens only ever show the middle of the photo, so they get just that part. */}
+        <picture>
+          <source media="(max-aspect-ratio: 13/20)" srcSet={heroForestPhone} />
+          <img src={heroForest} alt="" width={1600} height={1000} fetchPriority="high" className="tl-hero-settle absolute inset-0 -z-10 h-full w-full object-cover" />
+        </picture>
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.08)_35%,rgba(10,30,22,.85))]" />
         {/* Pale mist sits behind the headline on wide screens; shade that side so the words stay readable. */}
         <span aria-hidden="true" className="absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,rgba(10,30,22,.62),rgba(10,30,22,.3)_45%,transparent_72%)] md:block" />

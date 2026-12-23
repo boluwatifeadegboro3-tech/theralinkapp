@@ -19,11 +19,13 @@ import { RequireOnboarding } from "@/components/auth/RequireOnboarding";
 import { RequireAuth } from "@/components/auth/RequireAuth";
 import { useIsScrolling } from "@/hooks/useIsScrolling";
 import { lazyWithRetry } from "@/lib/lazyWithRetry";
+import { loadAllEnglish } from "@/i18n";
 
 
 // Eagerly load only the landing page — everything else is route-split
-const Landing = lazyWithRetry(() => import("./pages/Landing"));
-const Auth = lazyWithRetry(() => import("./pages/Auth"));
+const FIRST_SCREEN = { firstScreenTextOnly: true };
+const Landing = lazyWithRetry(() => import("./pages/Landing"), FIRST_SCREEN);
+const Auth = lazyWithRetry(() => import("./pages/Auth"), FIRST_SCREEN);
 const ResetPassword = lazyWithRetry(() => import("./pages/ResetPassword"));
 const Onboarding = lazyWithRetry(() => import("./pages/Onboarding"));
 const RoleSelect = lazyWithRetry(() => import("./pages/RoleSelect"));
@@ -35,7 +37,7 @@ const Dashboard = lazyWithRetry(() => import("./pages/Dashboard"));
 const CheckIn = lazyWithRetry(() => import("./pages/CheckInFlow"));
 const WeeklyCheckUp = lazyWithRetry(() => import("./pages/WeeklyCheckUp"));
 const Progress = lazyWithRetry(() => import("./pages/Progress"));
-const GetHelp = lazyWithRetry(() => import("./pages/GetHelp"));
+const GetHelp = lazyWithRetry(() => import("./pages/GetHelp"), FIRST_SCREEN);
 const Profile = lazyWithRetry(() => import("./pages/Profile"));
 const History = lazyWithRetry(() => import("./pages/History"));
 const FocusSteps = lazyWithRetry(() => import("./pages/FocusSteps"));
@@ -46,7 +48,7 @@ const WellbeingAreaDetail = lazyWithRetry(() => import("./pages/WellbeingAreaDet
 const WellbeingGoal = lazyWithRetry(() => import("./pages/WellbeingGoal"));
 const WellbeingGoalNew = lazyWithRetry(() => import("./pages/WellbeingGoalNew"));
 
-const EmergencyCalm = lazyWithRetry(() => import("./pages/EmergencyCalm"));
+const EmergencyCalm = lazyWithRetry(() => import("./pages/EmergencyCalm"), FIRST_SCREEN);
 const MomentSpiralling = lazyWithRetry(() => import("./pages/moments/Spiralling"));
 const MomentOverwhelmed = lazyWithRetry(() => import("./pages/moments/Overwhelmed"));
 const MomentGround = lazyWithRetry(() => import("./pages/moments/Ground"));
@@ -85,7 +87,7 @@ const Tracks = lazyWithRetry(() => import("./pages/Tracks"));
 const Circles = lazyWithRetry(() => import("./pages/Circles"));
 const Moderator = lazyWithRetry(() => import("./pages/Moderator"));
 const Admin = lazyWithRetry(() => import("./pages/Admin"));
-const NotFound = lazyWithRetry(() => import("./pages/NotFound"));
+const NotFound = lazyWithRetry(() => import("./pages/NotFound"), FIRST_SCREEN);
 const FocusAreas = lazyWithRetry(() => import("./pages/FocusAreas"));
 const AITransparency = lazyWithRetry(() => import("./pages/AITransparency"));
 const Memory = lazyWithRetry(() => import("./pages/Memory"));
@@ -131,8 +133,8 @@ const Trust = lazyWithRetry(() => import("./pages/Trust"));
 const OfficialTheralink = lazyWithRetry(() => import("./pages/OfficialTheralink"));
 const SecurityPrivacy = lazyWithRetry(() => import("./pages/SecurityPrivacy"));
 const ClinicalEvidence = lazyWithRetry(() => import("./pages/ClinicalEvidence"));
-const MentalHealthApp = lazyWithRetry(() => import("./pages/MentalHealthApp"));
-const MentalHealthHub = lazyWithRetry(() => import("./pages/MentalHealthHub"));
+const MentalHealthApp = lazyWithRetry(() => import("./pages/MentalHealthApp"), FIRST_SCREEN);
+const MentalHealthHub = lazyWithRetry(() => import("./pages/MentalHealthHub"), FIRST_SCREEN);
 const SecurityFAQ = lazyWithRetry(() => import("./pages/SecurityFAQ"));
 const IncidentResponse = lazyWithRetry(() => import("./pages/IncidentResponse"));
 const ResponsibleDisclosure = lazyWithRetry(() => import("./pages/ResponsibleDisclosure"));
@@ -222,7 +224,7 @@ const useIdlePrefetch = () => {
           () => import("./pages/moments/CantSleep"),
           () => import("./pages/moments/Ground"),
         ]
-      : [() => import("./pages/Auth")];
+      : [() => import("./pages/Auth"), loadAllEnglish];
 
     const runNext = () => {
       if (cancelled) return;
@@ -233,12 +235,13 @@ const useIdlePrefetch = () => {
         .finally(() => { timers.push(window.setTimeout(runNext, 1500)); });
     };
 
-    const w = window as any;
-    if (typeof w.requestIdleCallback === "function") {
-      const handle = w.requestIdleCallback(runNext, { timeout: 5000 });
-      return () => { cancelled = true; w.cancelIdleCallback?.(handle); timers.forEach(clearTimeout); };
-    }
-    timers.push(window.setTimeout(runNext, 3000));
+    // A short wait first: on a weak connection, starting straight away took
+    // bandwidth from the page being opened.
+    timers.push(window.setTimeout(() => {
+      const w = window as any;
+      if (typeof w.requestIdleCallback === "function") w.requestIdleCallback(runNext, { timeout: 5000 });
+      else runNext();
+    }, 3000));
     return () => { cancelled = true; timers.forEach(clearTimeout); };
   }, []);
 };

@@ -69,3 +69,4 @@
 - Client message sends are checked by `client_can_message` (security definer), because clients cannot read their therapist's profile row; never join `profiles` directly inside a client-side RLS policy.
 - The intake form is filled in once, with the connection request; after connecting, Care plan only offers to edit it. Therapist shares show to clients in Care plan under "From {therapist name}", and the share form names each person, never "client".
 - Live screens rely on tables in the `supabase_realtime` publication; when a screen subscribes to a new table, add it to the publication in the same change.
+- The app's main file carries English only for first screens and the calm-down tool (`src/i18n/english/firstScreens.ts`); every other page waits for `otherScreens.ts` through `lazyWithRetry`. Mark a page or shared shell part `firstScreenTextOnly` only when all its text is in that list, so visitors download little and never see missing words.

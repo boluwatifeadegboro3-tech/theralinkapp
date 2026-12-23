@@ -1,7 +1,9 @@
 import "@testing-library/jest-dom";
 import { vi, expect } from "vitest";
 import { toHaveNoViolations } from "jest-axe";
-import "@/i18n"; // real i18next init so t() resolves real English copy, not raw keys
+import { loadAllEnglish } from "@/i18n"; // real i18next init so t() resolves real English copy, not raw keys
+
+await loadAllEnglish();
 
 // Phase 8 (THERALINK_MASTER_ROADMAP.md priority 16): no automated
 // accessibility regression coverage existed anywhere in this codebase

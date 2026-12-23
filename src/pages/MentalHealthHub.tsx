@@ -5,8 +5,7 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Footer } from '@/components/Footer';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PUBLIC_SHARE_META } from '@/lib/shareMeta';
-import { SEARCH_PHRASE_GUIDES } from '@/config/searchPhraseGuides';
-import { areaLinks } from '@/lib/publicLandings';
+import { GUIDE_AREAS, GUIDE_QUESTIONS } from '@/config/guideTitles';
 import heroPhoto from '@/assets/auth-misty-river.webp';
 
 const META = PUBLIC_SHARE_META['/mental-health'];
@@ -20,7 +19,6 @@ const FIRST_AREAS = 8;
 export default function MentalHealthHub() {
   usePageMeta({ title: META.title, description: META.description });
   useEffect(() => { window.scrollTo(0, 0); }, []);
-  const areas = useMemo(() => areaLinks(), []);
   const [query, setQuery] = useState('');
   const [allQuestions, setAllQuestions] = useState(false);
   const [allAreas, setAllAreas] = useState(false);
@@ -29,14 +27,14 @@ export default function MentalHealthHub() {
   const results = useMemo(() => {
     if (!q) return [];
     const all = [
-      ...SEARCH_PHRASE_GUIDES.map((g) => ({ id: g.id, title: g.title })),
-      ...areas.flatMap(({ topics }) => topics.map((t) => ({ id: t.id, title: t.title }))),
+      ...GUIDE_QUESTIONS,
+      ...GUIDE_AREAS.flatMap(({ topics }) => topics),
     ];
     return all.filter((g) => g.title.toLowerCase().includes(q)).slice(0, 12);
-  }, [q, areas]);
+  }, [q]);
 
-  const questions = allQuestions ? SEARCH_PHRASE_GUIDES : SEARCH_PHRASE_GUIDES.slice(0, FIRST_QUESTIONS);
-  const shownAreas = allAreas ? areas : areas.slice(0, FIRST_AREAS);
+  const questions = allQuestions ? GUIDE_QUESTIONS : GUIDE_QUESTIONS.slice(0, FIRST_QUESTIONS);
+  const shownAreas = allAreas ? GUIDE_AREAS : GUIDE_AREAS.slice(0, FIRST_AREAS);
   const row = 'flex items-center justify-between gap-3 rounded-2xl border border-border/70 bg-card p-4 text-[15px] font-semibold text-foreground transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
   return (
@@ -106,9 +104,9 @@ export default function MentalHealthHub() {
                     <li key={g.id}><Link to={`/library/${g.id}`} className={row}>{g.title}<ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" /></Link></li>
                   ))}
                 </ul>
-                {SEARCH_PHRASE_GUIDES.length > FIRST_QUESTIONS && (
+                {GUIDE_QUESTIONS.length > FIRST_QUESTIONS && (
                   <button type="button" aria-expanded={allQuestions} onClick={() => setAllQuestions((v) => !v)} className="mx-auto mt-4 flex items-center gap-1 text-[14px] font-semibold text-forest">
-                    {allQuestions ? 'Show fewer' : `Show all ${SEARCH_PHRASE_GUIDES.length} questions`}
+                    {allQuestions ? 'Show fewer' : `Show all ${GUIDE_QUESTIONS.length} questions`}
                     <ChevronDown className={`h-4 w-4 transition-transform ${allQuestions ? 'rotate-180' : ''}`} aria-hidden="true" />
                   </button>
                 )}
@@ -136,9 +134,9 @@ export default function MentalHealthHub() {
                       </ul>
                     </details>
                   ))}
-                  {areas.length > FIRST_AREAS && (
+                  {GUIDE_AREAS.length > FIRST_AREAS && (
                     <button type="button" aria-expanded={allAreas} onClick={() => setAllAreas((v) => !v)} className="flex w-full items-center justify-between border-t border-border/60 px-4 py-4 text-[15px] font-semibold text-forest hover:bg-muted/30">
-                      {allAreas ? 'Show fewer areas' : `Show all ${areas.length} areas`}
+                      {allAreas ? 'Show fewer areas' : `Show all ${GUIDE_AREAS.length} areas`}
                       <ChevronDown className={`h-4 w-4 transition-transform ${allAreas ? 'rotate-180' : ''}`} aria-hidden="true" />
                     </button>
                   )}
