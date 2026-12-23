@@ -89,7 +89,7 @@ export function useProgressStory(range: StoryRange) {
       const habitLookbackStart = new Date(now); habitLookbackStart.setDate(habitLookbackStart.getDate() - HABIT_LOOKBACK_DAYS);
       const [entriesRes, dimensionsRes, toolsRes, actionsRes, profileRes, habitEntriesRes, habitMoodRes, memoryFactsRes, previousActionsRes, previousMemoryFactsRes, patternMemoryFactsRes, therapistClientsRes] = await Promise.all([
         supabase.from('check_ins').select('id, created_at, entry_type, mode, title, wellbeing_inputs, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, opening_answer, one_sentence, reflection_text, reflection, additional_notes, free_text, trigger_text, carrying_tag').eq('user_id', user!.id).gte('created_at', previousStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
-        supabase.from('check_in_dimensions').select('created_at, category, data').eq('user_id', user!.id).gte('created_at', start.toISOString()).limit(1200),
+        supabase.from('check_in_dimensions').select('check_in_id, created_at, category, data').eq('user_id', user!.id).gte('created_at', start.toISOString()).limit(1200),
         supabase.from('user_tool_entries').select('id, tool_type, entry_data, created_at').eq('user_id', user!.id).gte('created_at', start.toISOString()).order('created_at', { ascending: false }).limit(600),
         supabase.from('action_completions' as any).select('id, action_title, action_source, focus_area, found_helpful, completed_at, route').eq('user_id', user!.id).gte('completed_at', start.toISOString()).order('completed_at', { ascending: false }).limit(600),
         supabase.from('profiles').select('life_experiences, custom_focus_areas, focus_area_context').eq('id', user!.id).maybeSingle(),
@@ -378,6 +378,9 @@ export function useProgressStory(range: StoryRange) {
         }
         bumpLabel(value, at, mood, stress, entryId, note, 1, specific);
       };
+      // Words already counted from each check-in, so its dimension rows (a second
+      // copy of the same words) do not make one mention look like two.
+      const countedIn = new Map<string, Set<string>>();
       for (const row of current) {
         const mood = typeof row.mood_int === 'number' ? row.mood_int : null;
         const stress = typeof row.stress_int === 'number' ? row.stress_int : null;
@@ -412,10 +415,13 @@ export function useProgressStory(range: StoryRange) {
         (row.additional_notes?.concerns ?? []).forEach((item: any) => { const v = readable(item?.label); if (isValidPatternLabel(v)) rowLabels.push(v); });
         if (carryLabel) rowLabels.push(carryLabel);
         addCoOccurrence(rowLabels);
+        countedIn.set(row.id, new Set(rowLabels));
       }
       for (const row of dimensions) {
-        (row.data?.tags ?? []).forEach((item: unknown) => bump(item, row.created_at));
-        (row.data?.words ?? []).forEach((item: unknown) => bump(item, row.created_at));
+        const counted = countedIn.get(row.check_in_id);
+        [...(row.data?.tags ?? []), ...(row.data?.words ?? [])].forEach((item: unknown) => {
+          if (!counted?.has(readable(item))) bump(item, row.created_at);
+        });
       }
       // Tool entries' theme/focus fields are app tool names (e.g. "worry
       // scheduler"), not real-life themes, so they never feed patterns.

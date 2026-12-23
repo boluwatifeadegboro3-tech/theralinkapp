@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
 
 export interface PushPreferences {
   push_enabled: boolean;
@@ -57,19 +58,27 @@ export function usePushPreferences() {
   }, [user]);
 
   const update = useCallback(
-    async (patch: Partial<PushPreferences>) => {
-      if (!user) return;
+    /** False when it did not save; the switch is then already back and the person told. */
+    async (patch: Partial<PushPreferences>): Promise<boolean> => {
+      if (!user) return false;
       setPrefs((prev) => ({ ...prev, ...patch }));
       // Keep the person's timezone current so reminders land at their local hour.
       const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      await supabase
+      const { error } = await supabase
         .from('user_preferences')
         .upsert({ user_id: user.id, ...patch }, { onConflict: 'user_id' });
+      if (error) {
+        const before = Object.fromEntries(Object.keys(patch).map((k) => [k, prefs[k as keyof PushPreferences]]));
+        setPrefs((prev) => ({ ...prev, ...before }));
+        notifyChangeFailed();
+        return false;
+      }
       if (timezone) {
         await supabase.from('profiles').update({ timezone }).eq('id', user.id);
       }
+      return true;
     },
-    [user],
+    [user, prefs],
   );
 
   return { prefs, loading, update };

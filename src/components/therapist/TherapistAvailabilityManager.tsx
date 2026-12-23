@@ -15,6 +15,7 @@ import type { Client } from './types';
 import type { TherapistView } from './TherapistSidebar';
 import { announceTherapistSetupSaved } from '@/lib/tourEvents';
 import { LoadFailed } from '@/components/common/LoadFailed';
+import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
 
 interface AvailabilitySlot {
   id: string;
@@ -138,15 +139,17 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
   };
 
   const removeSlot = async (id: string) => {
-    await (supabase as any).from('therapist_availability_slots').delete().eq('id', id);
+    const { error } = await (supabase as any).from('therapist_availability_slots').delete().eq('id', id);
+    if (error) { notifyChangeFailed(); return; }
     setSlots(prev => prev.filter(s => s.id !== id));
   };
 
   const toggleSlotActive = async (id: string, current: boolean) => {
-    await (supabase as any)
+    const { error } = await (supabase as any)
       .from('therapist_availability_slots')
       .update({ is_active: !current })
       .eq('id', id);
+    if (error) { notifyChangeFailed(); return; }
     setSlots(prev => prev.map(s => s.id === id ? { ...s, is_active: !current } : s));
   };
 

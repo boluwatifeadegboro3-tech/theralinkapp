@@ -66,8 +66,8 @@ export default function Memory() {
   const startEdit = (f: MemoryFact) => { setEditingId(f.id); setEditText(f.detail ?? f.subject ?? ''); };
   const saveEdit = async () => {
     if (!editingId || !editText.trim()) return;
-    await updateDetail(editingId, editText.trim());
-    setEditingId(null);
+    // Keep the new wording open if it did not save.
+    if (await updateDetail(editingId, editText.trim())) setEditingId(null);
   };
   const confirmForget = async () => {
     if (!forgetTarget) return;

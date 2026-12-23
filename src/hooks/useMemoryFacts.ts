@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
 
 export interface MemoryFact {
   id: string;
@@ -59,23 +60,33 @@ export function useMemoryFacts(opts: { includeForgotten?: boolean } = {}) {
     void load();
   }, [load]);
 
+  // The screen changes at once; if the change did not save, show what is really
+  // kept. Someone who asked for a memory to be forgotten must not be told it was.
+  const save = useCallback(async (id: string, patch: Record<string, unknown>) => {
+    const { error } = await supabase.from('user_memory_facts' as any).update(patch as never).eq('id', id);
+    if (!error) return true;
+    notifyChangeFailed();
+    await load();
+    return false;
+  }, [load]);
+
   const forget = useCallback(async (id: string) => {
     setFacts(prev => prev.filter(f => f.id !== id));
-    await supabase.from('user_memory_facts' as any).update({ user_forgotten: true }).eq('id', id);
-  }, []);
+    await save(id, { user_forgotten: true });
+  }, [save]);
 
   const pin = useCallback(async (id: string, pinned: boolean) => {
     setFacts(prev => prev.map(f => f.id === id ? { ...f, user_pinned: pinned } : f));
-    await supabase.from('user_memory_facts' as any).update({ user_pinned: pinned }).eq('id', id);
-  }, []);
+    await save(id, { user_pinned: pinned });
+  }, [save]);
 
   // Lets a person fix a fact's wording in place rather than forgetting it
   // outright — for when what's remembered is basically right but phrased
   // wrong, not something to stop tracking.
   const updateDetail = useCallback(async (id: string, detail: string) => {
     setFacts(prev => prev.map(f => f.id === id ? { ...f, detail } : f));
-    await supabase.from('user_memory_facts' as any).update({ detail }).eq('id', id);
-  }, []);
+    return save(id, { detail });
+  }, [save]);
 
   // Detaches just this one fact from whatever situation it was linked
   // into — a correction for when the AI wrongly judged two separate things
@@ -83,8 +94,8 @@ export function useMemoryFacts(opts: { includeForgotten?: boolean } = {}) {
   // chain.
   const unlink = useCallback(async (id: string) => {
     setFacts(prev => prev.map(f => f.id === id ? { ...f, related_fact_id: null, situation_id: null } : f));
-    await supabase.from('user_memory_facts' as any).update({ related_fact_id: null, situation_id: null }).eq('id', id);
-  }, []);
+    await save(id, { related_fact_id: null, situation_id: null });
+  }, [save]);
 
   return { facts, loading, loadFailed, refresh: load, forget, pin, unlink, updateDetail };
 }

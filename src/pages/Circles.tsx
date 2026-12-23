@@ -372,17 +372,18 @@ export default function Circles() {
 
     setLoading(true);
     try {
-      await supabase
+      const { error: declineError } = await supabase
         .from('circle_waitlist_invites')
         .update({ status: 'declined' })
         .eq('id', pendingInvite.id);
+      if (declineError) throw declineError;
 
-      await supabase
+      const { error: leaveError } = await supabase
         .from('circle_members')
         .delete()
         .eq('circle_id', pendingInvite.circle_id)
         .eq('user_id', user.id);
-
+      if (leaveError) throw leaveError;
 
       await fetchData();
       

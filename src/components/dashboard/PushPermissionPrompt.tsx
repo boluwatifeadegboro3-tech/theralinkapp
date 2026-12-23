@@ -54,8 +54,7 @@ export function PushPermissionPrompt() {
 
   const enable = async () => {
     const ok = await subscribe();
-    if (ok) {
-      await update({ push_enabled: true });
+    if (ok && await update({ push_enabled: true })) {
       toast({
         title: t('pushPermissionPrompt.enabledToastTitle'),
         description: t('pushPermissionPrompt.enabledToastDescription'),

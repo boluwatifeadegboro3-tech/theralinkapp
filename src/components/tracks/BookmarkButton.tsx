@@ -40,11 +40,12 @@ export function BookmarkButton({
     try {
       if (isBookmarked) {
         // Remove bookmark
-        await supabase
+        const { error } = await supabase
           .from('user_module_bookmarks')
           .delete()
           .eq('user_id', user.id)
           .eq(column, value);
+        if (error) throw error;
 
         onToggle(false);
         toast({
@@ -53,12 +54,14 @@ export function BookmarkButton({
         });
       } else {
         // Add bookmark
-        await supabase
+        const { error } = await supabase
           .from('user_module_bookmarks')
           .insert({
             user_id: user.id,
             [column]: value,
           } as { user_id: string; module_id?: string; tool_type?: string });
+        // 23505: already saved, which is what they asked for.
+        if (error && error.code !== '23505') throw error;
 
         onToggle(true);
         toast({

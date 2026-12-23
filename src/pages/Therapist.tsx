@@ -50,6 +50,7 @@ import { TherapistSavedView } from '@/components/therapist/TherapistSavedView';
 import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
 import { shareWithClients, type ShareWithClientInput } from '@/lib/shareWithClient';
 import { LoadFailed } from '@/components/common/LoadFailed';
+import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
 
 const CONSOLE_VIEWS: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'sessions', 'messages', 'workspace', 'saved', 'insights', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
 
@@ -781,8 +782,8 @@ export default function Therapist() {
       setSessionPrep(data.summary);
       const now = new Date();
       setPrepGeneratedAt(now);
-      let updatedSettings: Record<string, unknown> | null = null;
-      let updatedRowId: string | undefined;
+      // Kept for this visit only. It is not written to the connection row,
+      // because the client's own account can read that row.
       setClients(prev => {
         const client = prev.find(c => c.client_user_id === clientId);
         if (!client) return prev;
@@ -793,18 +794,10 @@ export default function Therapist() {
           ...existingSettings,
           lastPrepSummary: { content: data.summary, generatedAt: now.toISOString() },
         };
-        updatedSettings = newSettings;
-        updatedRowId = client.therapistClientId || client.id;
         return prev.map(c =>
           c.client_user_id === clientId ? { ...c, settings: newSettings } : c
         );
       });
-      if (updatedSettings && updatedRowId) {
-        supabase
-          .from('therapist_clients')
-          .update({ settings: updatedSettings as any })
-          .eq('id', updatedRowId);
-      }
     } catch (err) {
       console.error('Error generating session prep:', err);
       toast({ title: t('console.sessionPrepGen.errorTitle'), description: t('console.sessionPrepGen.errorDesc'), variant: "destructive" });
@@ -934,7 +927,8 @@ export default function Therapist() {
               onChat={(info) => handleOpenChat(info)}
               onRemoveDemoClients={async () => {
                 if (!user) return;
-                await (supabase as any).rpc('dismiss_demo_client', { p_therapist_id: user.id });
+                const { error } = await (supabase as any).rpc('dismiss_demo_client', { p_therapist_id: user.id });
+                if (error) notifyChangeFailed();
                 fetchData();
               }}
             />
