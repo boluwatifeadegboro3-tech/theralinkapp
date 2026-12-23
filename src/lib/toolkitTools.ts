@@ -35,6 +35,7 @@ export const TOOLKIT_TOOL_IDS = [
   'contact-decision', 'co-parenting-message', 'repair-with-child', 'new-parent-check', 'carer-load',
   'sensory-profile', 'rejection-check', 'adjustments-plan', 'looking-back',
   'relapse-plan', 'gambling-barriers', 'screen-reset', 'loved-one-uses',
+  'ed-support-plan', 'regular-eating', 'new-food-steps', 'body-checking',
   // patterns
   'behaviour-log', 'rumination-timer', 'trigger-tracker', 'energy-audit', 'boundary-builder', 'joy-menu', 'sleep-wind-down',
   // psychoeducation

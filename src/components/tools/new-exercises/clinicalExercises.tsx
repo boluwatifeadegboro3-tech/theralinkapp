@@ -834,3 +834,108 @@ export function LovedOneUses() {
     />
   );
 }
+
+/** Eating disorders: plan who to tell and how to get help. */
+export function EdSupportPlan() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'ed_support_plan',
+        title: 'Eating disorder support plan',
+        summary: 'Plan who to tell, what to say and how to get professional help, for yourself or someone you are worried about.',
+        howTo: [
+          'Name what you have noticed.',
+          'Choose who you will tell or talk to.',
+          'Write what you want to say.',
+          'Choose your first step towards help.',
+        ],
+        fields: [
+          { id: 'noticed', label: 'What I have noticed', options: ['Skipping meals or eating very little', 'Eating a lot and feeling out of control', 'Making myself sick or using laxatives', 'Exercising when I should rest', 'Constant thoughts about food or body', 'Avoiding eating with others'] },
+          { id: 'who', label: 'Who I will tell', options: ['A friend', 'A family member', 'My partner', 'My GP', 'My therapist', 'A helpline'] },
+          { id: 'say', label: 'What I want to say', hint: 'For example: I have been struggling with food and I am scared. Could you help me book a doctor\'s appointment?' },
+          { id: 'step', label: 'My first step towards help', options: ['Book a GP appointment', 'Call a helpline', 'Tell my therapist', 'Look up an eating disorder service'] },
+        ],
+        saveLabel: 'Save my plan',
+      }}
+    />
+  );
+}
+
+/** Bulimia and binge eating: plan regular eating times (CBT-ED), never amounts. */
+export function RegularEating() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'regular_eating',
+        title: 'Regular eating plan',
+        summary: 'Plan when you will eat through the day, without long gaps. Regular eating is one of the first steps in treatment for binge eating and bulimia. This plan is about times, not amounts.',
+        howTo: [
+          'Choose rough times for meals and snacks.',
+          'Notice the times that are hardest.',
+          'Plan what helps after eating.',
+          'Decide what you will do after a hard moment.',
+        ],
+        fields: [
+          { id: 'times', label: 'When I plan to eat', hint: 'For example: breakfast 8, snack 10.30, lunch 1, snack 4, dinner 7, snack 9.' },
+          { id: 'hard', label: 'The hardest times', options: ['Mornings', 'Afternoons at work', 'Evenings alone', 'Late at night', 'Weekends', 'After stress'] },
+          { id: 'after', label: 'What helps after eating', options: ['Talk to someone', 'Go for a gentle walk', 'Watch something', 'Write down my feelings', 'Stay in a shared space'] },
+          { id: 'reset', label: 'After a hard moment, I will', hint: 'For example: eat my next planned meal as normal, rather than skipping it.' },
+        ],
+        saveLabel: 'Save my plan',
+      }}
+    />
+  );
+}
+
+/** ARFID: small, gradual steps with a new food (food chaining and exposure). */
+export function NewFoodSteps() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'new_food_steps',
+        title: 'Trying a new food',
+        summary: 'Plan small, gradual steps towards a new food, building on foods that already feel safe.',
+        howTo: [
+          'Choose a food close to one you already eat.',
+          'Pick a small step.',
+          'Notice what made it hard.',
+          'Plan the next step.',
+        ],
+        fields: [
+          { id: 'safe', label: 'A safe food I already eat', hint: 'For example: plain pasta.' },
+          { id: 'new', label: 'A similar food to try', hint: 'For example: a different pasta shape.' },
+          { id: 'step', label: 'My step', options: ['Look at it', 'Touch it', 'Smell it', 'Lick it', 'Taste a tiny amount', 'Eat a small amount'] },
+          { id: 'hard', label: 'What made it hard', options: ['Texture', 'Smell', 'Taste', 'Fear of choking', 'Fear of being sick', 'Not hungry'] },
+          { id: 'next', label: 'Next step', hint: 'For example: repeat this three more times, then try tasting it.' },
+        ],
+        saveLabel: 'Save',
+      }}
+    />
+  );
+}
+
+/** Body image and BDD: notice and reduce checking, comparing and hiding. */
+export function BodyChecking() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'body_checking',
+        title: 'Breaking body checking',
+        summary: 'Notice the ways you check, compare or hide your body, and choose one to cut back on, so the worry gets less attention.',
+        howTo: [
+          'Name what you do.',
+          'Notice how you feel afterwards.',
+          'Choose one to cut back on.',
+          'Choose what you will do instead.',
+        ],
+        fields: [
+          { id: 'do', label: 'What I do', options: ['Checking mirrors', 'Pinching or measuring', 'Weighing', 'Comparing with others', 'Asking how I look', 'Hiding with clothes or make-up', 'Avoiding mirrors or photos'] },
+          { id: 'after', label: 'How I feel afterwards', options: ['Briefly relieved', 'Worse', 'Anxious', 'Ashamed', 'Want to check again'] },
+          { id: 'cut', label: 'One I will cut back on, and how', hint: 'For example: only use the mirror for brushing teeth.' },
+          { id: 'instead', label: 'What I will do instead', hint: 'For example: when I want to check, I will leave the room and text a friend.' },
+        ],
+        saveLabel: 'Save',
+      }}
+    />
+  );
+}

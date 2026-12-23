@@ -21,7 +21,7 @@ import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNe
 import { SleepWindDown } from './sleep';
 import { RejectionReframe } from './rejection';
 import { ButterflyTap, ParkTheWorry, OneSmallWin, ReachOutDraft } from './new-exercises/quickReliefExtra';
-import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, ContactDecision, CoParentingMessage, NewParentCheck, RepairWithChild, CarerLoad, SensoryProfile, RejectionCheck, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses } from './new-exercises/clinicalExercises';
+import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, ContactDecision, CoParentingMessage, NewParentCheck, RepairWithChild, CarerLoad, SensoryProfile, RejectionCheck, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking } from './new-exercises/clinicalExercises';
 import { KindToYourself, TestAWorry, SolveOneProblem, UnderTheAnger, LetterToSomeoneYouMiss, ComparisonCheck, AskForWhatYouNeed, ThreeGoodThings } from './new-exercises/moreExercises';
 
 export interface ToolDef {
@@ -72,6 +72,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'performance-prep', component: <PerformancePrep /> },
       { id: 'rejection-check', component: <RejectionCheck /> },
       { id: 'looking-back', component: <LookingBack /> },
+      { id: 'body-checking', component: <BodyChecking /> },
     ],
   },
   {
@@ -123,6 +124,9 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'gambling-barriers', component: <GamblingBarriers /> },
       { id: 'screen-reset', component: <ScreenReset /> },
       { id: 'loved-one-uses', component: <LovedOneUses /> },
+      { id: 'ed-support-plan', component: <EdSupportPlan /> },
+      { id: 'regular-eating', component: <RegularEating /> },
+      { id: 'new-food-steps', component: <NewFoodSteps /> },
       { id: 'prepare-for-appointment', component: <PrepareForAppointment /> },
       { id: 'after-job-loss', component: <AfterJobLoss /> },
       { id: 'new-parent-check', component: <NewParentCheck /> },
@@ -278,7 +282,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
       'thought-loop-break', 'self-doubt-steady', 'shame-ease', 'guilt-check', 'park-the-worry',
       'pressure-fear-of-failure', 'pressure-saying-no', 'pressure-rest-guilt', 'pressure-feeling-stuck', 'pressure-starting-again', 'pressure-not-enough',
       'pressure-disappointing-people', 'pressure-all-or-nothing', 'pressure-too-hard-on-yourself', 'pressure-overthinking-exhaustion', 'pressure-control-everything', 'pressure-asking-for-help', 'pressure-life-figured-out',
-      'test-a-worry', 'kind-to-yourself', 'comparison-check', 'ride-out-a-compulsion', 'carrying-what-happened', 'panic-record', 'health-worry-check', 'rejection-check',
+      'test-a-worry', 'kind-to-yourself', 'comparison-check', 'ride-out-a-compulsion', 'carrying-what-happened', 'panic-record', 'health-worry-check', 'rejection-check', 'body-checking',
     ],
   },
   {
@@ -287,7 +291,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'new-habit',
-    toolIds: ['habit-tracker', 'micro-goals', 'change-readiness', 'values-compass', 'drinking-check', 'relapse-plan', 'gambling-barriers', 'screen-reset'],
+    toolIds: ['habit-tracker', 'micro-goals', 'change-readiness', 'values-compass', 'drinking-check', 'relapse-plan', 'gambling-barriers', 'screen-reset', 'regular-eating', 'new-food-steps'],
   },
   {
     id: 'relationships',
@@ -295,7 +299,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'therapy-prep',
-    toolIds: ['session-prep', 'weekly-reflection', 'trigger-tracker', 'worry-time'],
+    toolIds: ['session-prep', 'weekly-reflection', 'trigger-tracker', 'worry-time', 'ed-support-plan'],
   },
   {
     id: 'safety-planning',
