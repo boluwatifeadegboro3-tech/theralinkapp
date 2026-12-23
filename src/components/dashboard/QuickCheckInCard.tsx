@@ -14,7 +14,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { BringToSessionButton } from '@/components/session/BringToSessionButton';
 import { isLowMoodForTopic } from '@/lib/sessionTopics';
 import { acknowledgeCheckIn, SESSION_LINE } from '@/lib/checkInAcknowledgement';
-import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
+import { useSharesCheckIns } from '@/hooks/useSharesCheckIns';
 import { nextStepsAfterCheckIn, readNextSteps, writeNextSteps, markNextStepStarted, type NextStep } from '@/lib/checkInNextSteps';
 
 const FOREST = 'hsl(var(--sage))';
@@ -128,7 +128,7 @@ export function QuickCheckInCard() {
   const [draft, setDraft] = useState('');
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(cached?.saved ?? false);
-  const { hasTherapist } = useLinkedTherapist();
+  const sharesCheckIns = useSharesCheckIns();
   const [todayId, setTodayId] = useState<string | null>(cached?.id ?? null);
   const [todayMood, setTodayMood] = useState<number | null>(cached?.mood ?? null);
   const [todayTags, setTodayTags] = useState<string[]>(cached?.tags ?? []);
@@ -359,7 +359,7 @@ export function QuickCheckInCard() {
               {acknowledgeCheckIn(todayMood, todayTags) && (
                 <p className="mt-2 text-[15px] leading-relaxed" style={{ color: INK }}>{acknowledgeCheckIn(todayMood, todayTags)}</p>
               )}
-              {hasTherapist && (
+              {sharesCheckIns && (
                 <p className="mt-1.5 text-[13px]" style={{ color: INK_SOFT }}>{SESSION_LINE}</p>
               )}
               <h2 className="mt-4 font-display text-[20px] leading-tight" style={{ color: INK }}>

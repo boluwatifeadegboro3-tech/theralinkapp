@@ -837,9 +837,9 @@
       "next": "Next",
       "markDoneShort": "Mark done",
       "markDoneAria": "Mark done: {{title}}",
-      "startHereLabel": "Start here · 30 sec",
+      "startHereLabel": "Start here · 2 min",
       "startHereTitle": "Check in: how are you today?",
-      "startHereBody": "Three quick taps. It shapes the steps below.",
+      "startHereBody": "A few words and one tap. It shapes the steps below.",
       "stepAndRest": "Step {{n}} and the rest"
     },
     "checkInPrompt": {
@@ -849,6 +849,10 @@
     }
   },
   "checkInFlow": {
+    "kept": {
+      "title": "We kept what you wrote earlier.",
+      "startOver": "Start again"
+    },
     "moodWords": {
       "settled": "settled",
       "heavy": "heavy",

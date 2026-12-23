@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState, ReactNode, type Context } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, ReactNode, type Context } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import i18n, { ensureLocaleLoaded } from '@/i18n';
@@ -143,11 +143,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
 
-  const refreshProfile = async () => {
-    if (user) {
-      await fetchProfile(user.id);
-    }
-  };
+  // Must keep the same identity for the life of the provider. Screens list it
+  // as an effect dependency, and a new function on every render made them
+  // reload the profile, which re-rendered this provider, without end.
+  const refreshProfile = useCallback(async () => {
+    const userId = currentUserIdRef.current;
+    if (userId) await fetchProfile(userId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fetchProfile only touches refs and state setters
+  }, []);
 
   const inviteAttachedRef = useRef(false);
 

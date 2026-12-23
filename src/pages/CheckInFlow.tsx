@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { legacyRatingColumns } from '@/lib/weeklyCheckUp';
 import { SESSION_LINE } from '@/lib/checkInAcknowledgement';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
+import { useSharesCheckIns } from '@/hooks/useSharesCheckIns';
+import { clearCheckInDraft, readCheckInDraft, saveCheckInDraft } from '@/lib/checkin/checkInDraft';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { setActiveCheckInPlan, clearActiveCheckInPlan } from '@/components/checkin/ResumeCheckInBanner';
@@ -52,6 +54,7 @@ const FALLBACK_QUESTIONS = [
 
 export default function CheckInFlow() {
   const { hasTherapist } = useLinkedTherapist();
+  const sharesCheckIns = useSharesCheckIns();
   usePageMeta(PAGE_META.checkIn);
   const { t, i18n } = useTranslation('dashboard');
   const { user, profile, refreshProfile } = useAuth();
@@ -103,6 +106,7 @@ export default function CheckInFlow() {
   const [carryingSource, setCarryingSource] = useState<'inferred' | 'user'>('inferred');
   const [focusGateDismissed, setFocusGateDismissed] = useState(searchParams.get('focus') === 'updated');
   const startedRef = useRef(false);
+  const [restored, setRestored] = useState(false);
 
   // Deterministic crisis-keyword pre-check (UI nudge only; the safety-critical
   // write happens in saveCheckIn).
@@ -151,7 +155,7 @@ export default function CheckInFlow() {
       start.setHours(0, 0, 0, 0);
       const { data } = await supabase
         .from('check_ins')
-        .select('id, sleep_quality_int, wellbeing_inputs')
+        .select('id, sleep_quality_int, wellbeing_inputs, opening_answer, free_text')
         .eq('user_id', user.id)
         .eq('entry_type', 'check_in')
         .gte('created_at', start.toISOString())
@@ -159,9 +163,13 @@ export default function CheckInFlow() {
         .limit(1)
         .maybeSingle();
       if (cancelled || !data?.id) return;
-      setExistingRowId(data.id);
+      // Only a quick rating is continued. An entry that already holds words is
+      // finished: saving over it would erase what they wrote earlier today.
+      const written = !!(data.opening_answer || data.free_text);
+      if (!written) setExistingRowId(data.id);
       const ratings = data.wellbeing_inputs as { sleep?: number; emotional?: number; stress?: number; functioning?: number; coping?: number } | null;
       if (typeof ratings?.sleep === 'number') { setSleep(ratings.sleep); setSleepLoggedToday(true); }
+      if (written) return;
       if (typeof ratings?.emotional === 'number') setWellbeing(ratings.emotional);
       if (typeof ratings?.stress === 'number') setStress(ratings.stress);
       if (typeof ratings?.functioning === 'number') setFunctioning(ratings.functioning);
@@ -372,8 +380,54 @@ export default function CheckInFlow() {
   useEffect(() => {
     if (!user || resumeId || startedRef.current || (lifeContext.length === 0 && !focusGateDismissed)) return;
     startedRef.current = true;
+    const kept = entryId ? null : readCheckInDraft(user.id);
+    if (kept) {
+      /* eslint-disable react-hooks/set-state-in-effect -- one-time restore from device storage once the person is known */
+      setTurns(kept.turns);
+      // They left while the next question was still on its way: move on
+      // instead of asking what they have already answered.
+      const answered = kept.turns.some((x) => x.question === kept.question);
+      const next = answered ? FALLBACK_QUESTIONS[kept.turns.length - 1] : kept.question;
+      setCurrentQuestion(next ?? '');
+      setDraft(kept.draft);
+      setAiSummary(kept.aiSummary);
+      setAiTags((prev) => unique([...prev, ...kept.aiTags]));
+      setAiThemes(kept.aiThemes);
+      setAiZones(kept.aiZones);
+      turnsLenRef.current = kept.turns.length;
+      setThinking(false);
+      setRestored(true);
+      if (kept.phase === 'closing' || !next) setPhase('closing');
+      /* eslint-enable react-hooks/set-state-in-effect */
+      return;
+    }
     void askThera([]);
-  }, [user, resumeId, askThera, lifeContext.length, focusGateDismissed]);
+  }, [user, resumeId, entryId, askThera, lifeContext.length, focusGateDismissed]);
+
+  // Keep what has been written until it is saved, so leaving never loses it.
+  const userId = user?.id;
+  useEffect(() => {
+    if (!userId || resumeId || entryId || !startedRef.current || phase === 'result') return;
+    if (turns.length === 0 && !draft.trim() && !restored) return;
+    saveCheckInDraft(userId, {
+      turns, question: currentQuestion, draft, phase: phase === 'chat' ? 'chat' : 'closing',
+      aiSummary, aiTags, aiThemes, aiZones,
+    });
+  }, [userId, resumeId, entryId, phase, turns, currentQuestion, draft, restored, aiSummary, aiTags, aiThemes, aiZones]);
+
+  const startOver = () => {
+    if (userId) clearCheckInDraft(userId);
+    setTurns([]);
+    setDraft('');
+    setAiSummary(null);
+    setAiTags([]);
+    setAiThemes([]);
+    setAiZones([]);
+    turnsLenRef.current = 0;
+    setRestored(false);
+    setPhase('chat');
+    void askThera([]);
+  };
 
   const sendAnswer = (answerOverride?: string) => {
     if (thinking) return;
@@ -505,6 +559,7 @@ export default function CheckInFlow() {
       return { id: null, plan: initialPlan, analysis: currentAnalysis, recentHelpful, recentUnhelpful, recurringMoodWords };
     }
 
+    clearCheckInDraft(user.id);
     toast({ title: t('checkInFlow.toasts.savedToHistory', 'Saved to your history') });
 
     if (typeof window !== 'undefined') {
@@ -866,6 +921,15 @@ export default function CheckInFlow() {
                 </div>
               )}
 
+              {restored && (phase === 'chat' || phase === 'closing') && (
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[13px]" style={{ color: INK_SOFT }}>
+                  <p role="status">{t('checkInFlow.kept.title', 'We kept what you wrote earlier.')}</p>
+                  <button type="button" onClick={startOver} className="min-h-11 font-semibold text-forest underline-offset-4 hover:underline">
+                    {t('checkInFlow.kept.startOver', 'Start again')}
+                  </button>
+                </div>
+              )}
+
               {phase === 'chat' && (lifeContext.length > 0 || focusGateDismissed) && distressed && turns.length >= 1 && !shortOfferDismissed && (
                 // When things sound heavy, more questions aren't kind: offer to
                 // stop here. What they've said is kept; next come the quick
@@ -928,7 +992,7 @@ export default function CheckInFlow() {
                   >
                     {t('checkInFlow.closing.addMoreDetail', 'Add more detail (sleep, stress and more)')}
                   </button>
-                  {hasTherapist && (
+                  {sharesCheckIns && (
                     <p className="mt-5 text-[13px]" style={{ color: INK_SOFT }}>{SESSION_LINE}</p>
                   )}
                 </div>

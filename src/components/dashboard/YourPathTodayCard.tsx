@@ -701,13 +701,13 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                       <span className="mt-0.5 h-6 w-6 shrink-0 rounded-full border-[1.6px] border-sage/50 bg-card" aria-hidden="true" />
                       <div className="min-w-0 flex-1">
                         <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-forest">
-                          {t('todaysFocus.path.startHereLabel', 'Start here · 30 sec')}
+                          {t('todaysFocus.path.startHereLabel', 'Start here · 2 min')}
                         </p>
                         <p className="mt-0.5 text-[16px] font-semibold leading-snug text-foreground">
                           {t('todaysFocus.path.startHereTitle', 'Check in: how are you today?')}
                         </p>
                         <p className="mt-1 text-[13.5px] leading-snug text-foreground/75">
-                          {t('todaysFocus.path.startHereBody', 'Three quick taps. It shapes the steps below.')}
+                          {t('todaysFocus.path.startHereBody', 'A few words and one tap. It shapes the steps below.')}
                         </p>
                         <button
                           type="button"
