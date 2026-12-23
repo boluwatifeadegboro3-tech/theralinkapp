@@ -146,6 +146,7 @@ const MAP: Record<string, ToolRouteEntry> = {
   cycle_mood_diary: { itemKey: 'exercise', route: '/tools?tool=cycle-mood-diary', category: 'behaviourChange', isTool: true },
   early_warning_signs: { itemKey: 'exercise', route: '/tools?tool=early-warning-signs', category: 'behaviourChange', isTool: true },
   urge_plan: { itemKey: 'exercise', route: '/tools?tool=urge-plan', category: 'behaviourChange', isTool: true },
+  ask_someone: { itemKey: 'exercise', route: '/tools?tool=ask-someone', category: 'relationships', isTool: true },
   after_betrayal: { itemKey: 'exercise', route: '/tools?tool=after-betrayal', category: 'relationships', isTool: true },
   contact_decision: { itemKey: 'exercise', route: '/tools?tool=contact-decision', category: 'relationships', isTool: true },
   co_parenting_message: { itemKey: 'exercise', route: '/tools?tool=co-parenting-message', category: 'relationships', isTool: true },

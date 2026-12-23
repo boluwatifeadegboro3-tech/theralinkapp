@@ -21,7 +21,7 @@ import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNe
 import { SleepWindDown } from './sleep';
 import { RejectionReframe } from './rejection';
 import { ButterflyTap, ParkTheWorry, OneSmallWin, ReachOutDraft } from './new-exercises/quickReliefExtra';
-import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, ContactDecision, CoParentingMessage, NewParentCheck, RepairWithChild, CarerLoad, SensoryProfile, RejectionCheck, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan } from './new-exercises/clinicalExercises';
+import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, ContactDecision, CoParentingMessage, NewParentCheck, RepairWithChild, CarerLoad, SensoryProfile, RejectionCheck, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
 import { KindToYourself, TestAWorry, SolveOneProblem, UnderTheAnger, LetterToSomeoneYouMiss, ComparisonCheck, AskForWhatYouNeed, ThreeGoodThings } from './new-exercises/moreExercises';
 
 export interface ToolDef {
@@ -169,6 +169,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'relapse-prevention', component: <RelapsePreventionPlan /> },
       { id: 'early-warning-signs', component: <EarlyWarningSigns /> },
       { id: 'urge-plan', component: <UrgePlan /> },
+      { id: 'ask-someone', component: <AskSomeone /> },
     ],
   },
   {
@@ -313,7 +314,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'safety-planning',
-    toolIds: ['crisis-plan', 'relapse-prevention', 'early-warning-signs', 'urge-plan'],
+    toolIds: ['crisis-plan', 'relapse-prevention', 'early-warning-signs', 'urge-plan', 'ask-someone'],
   },
   {
     id: 'check-in-self',

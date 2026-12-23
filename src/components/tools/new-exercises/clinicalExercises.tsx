@@ -1201,3 +1201,29 @@ export function UrgePlan() {
     />
   );
 }
+
+/** Worried about someone: prepare to ask directly about suicide and connect them to help. */
+export function AskSomeone() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'ask_someone',
+        title: 'Asking someone if they are okay',
+        summary: 'Prepare to ask someone you are worried about whether they are thinking about suicide, and plan how to help them reach support. If they are in danger now, call emergency services.',
+        howTo: [
+          'Name what you have noticed.',
+          'Choose the words you will use.',
+          'Plan who you will help them contact.',
+          'Plan support for yourself.',
+        ],
+        fields: [
+          { id: 'noticed', label: 'What I have noticed', options: ['Talking about wanting to die', 'Saying they are a burden', 'Withdrawing', 'Giving things away', 'Drinking more', 'Seeming hopeless', 'Sudden calm'] },
+          { id: 'words', label: 'What I will say', hint: 'For example: I have noticed you seem really low. Are you thinking about suicide?' },
+          { id: 'help', label: 'Who I will help them contact', options: ['A crisis line, together', 'Their GP', 'A mental health team', 'Emergency services if in danger', 'Someone else they trust'] },
+          { id: 'me', label: 'Who I will talk to afterwards', hint: 'For example: my partner, a crisis line, a friend.' },
+        ],
+        saveLabel: 'Save my plan',
+      }}
+    />
+  );
+}
