@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import { differences } from "./src/i18n/applyOver";
 import { componentTagger } from "lovable-tagger";
 import { VitePWA } from "vite-plugin-pwa";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/supabase/vite";
@@ -8,6 +9,7 @@ import fs from "fs";
 import type { Plugin } from "vite";
 import { PUBLIC_SHARE_META, SITEMAP_ROUTES, renderRouteHtml, renderSitemap } from "./src/lib/shareMeta";
 import { PUBLIC_GUIDES, PUBLIC_GUIDE_ROUTES, renderGuideHtml } from "./src/lib/publicGuides";
+import { GUIDE_AREAS, GUIDE_QUESTIONS } from "./src/config/guideTitles";
 import { LIBRARY_LAST_REVIEWED } from "./src/lib/guideSeo";
 import { renderLandingHtml, LANDING_ROUTES } from "./src/lib/publicLandings";
 
@@ -50,26 +52,54 @@ function publicPageSharePreviews(): Plugin {
   };
 }
 
-// The first photo of the landing and sign-in pages is requested before the app
-// code arrives. The same HTML answers every address, so the choice is made in
-// the page: other screens never download a photo they do not show.
-function firstPhotoPreload(): Plugin {
-  const PHOTOS = { landing: "landing-hero-forest.webp", auth: "auth-misty-river.webp" };
+// Whatever the opened address needs is requested beside the app code instead of
+// after it. The same HTML answers every address, so the choice is made in the
+// page: other screens never download files they do not show.
+const FIRST_FILES: Record<string, { page: string; photo?: string; phonePhoto?: string }> = {
+  "/": { page: "Landing", photo: "landing-hero-forest.webp", phonePhoto: "landing-hero-forest-phone.webp" },
+  "/auth": { page: "Auth", photo: "auth-misty-river.webp" },
+  "/get-help": { page: "GetHelp" },
+  "/emergency-calm": { page: "EmergencyCalm" },
+  "/mental-health": { page: "MentalHealthHub", photo: "auth-misty-river.webp" },
+  "/mental-health-app": { page: "MentalHealthApp" },
+};
+
+function firstFilesPreload(): Plugin {
   return {
-    name: "theralink-first-photo-preload",
+    name: "theralink-first-files-preload",
     apply: "build",
     transformIndexHtml: {
       order: "post",
       handler(_html, ctx) {
-        const url = (name: string) => {
-          const file = Object.values(ctx.bundle ?? {}).find((f) => f.type === "asset" && f.names.includes(name));
+        const files = Object.values(ctx.bundle ?? {});
+        const photo = (name?: string) => {
+          if (!name) return "";
+          const file = files.find((f) => f.type === "asset" && f.names.includes(name));
           if (!file) throw new Error(`first photo not found in the build: ${name}`);
           return `/${file.fileName}`;
         };
+        const withImports = (start: string, seen = new Set<string>()) => {
+          const chunk = ctx.bundle?.[start];
+          if (seen.has(start) || chunk?.type !== "chunk") return seen;
+          seen.add(start);
+          chunk.imports.forEach((name) => withImports(name, seen));
+          return seen;
+        };
+        const script = (source: string) => {
+          const file = files.find((f) => f.type === "chunk" && f.moduleIds.some((id) => id.endsWith(source)));
+          if (!file) throw new Error(`first screen not found in the build: ${source}`);
+          return file.fileName;
+        };
+        const entry = files.find((f) => f.type === "chunk" && f.isEntry);
+        const already = entry ? withImports(entry.fileName) : new Set<string>();
+        const scripts = (source: string) => [...withImports(script(source))].filter((f) => !already.has(f)).map((f) => `/${f}`);
+        const pages = Object.fromEntries(Object.entries(FIRST_FILES).map(([route, { page, photo: wide, phonePhoto }]) =>
+          [route, { s: scripts(`/src/pages/${page}.tsx`), w: photo(wide), n: photo(phonePhoto ?? wide) }]));
+        const others = { s: scripts("/src/i18n/english/otherScreens.ts"), w: "", n: "" };
         return [{
           tag: "script",
           injectTo: "head-prepend",
-          children: `(function(){var p=location.pathname,h=p==="/"?${JSON.stringify(url(PHOTOS.landing))}:/^\\/auth\\/?$/.test(p)?${JSON.stringify(url(PHOTOS.auth))}:"";if(!h)return;var l=document.createElement("link");l.rel="preload";l.as="image";l.href=h;l.setAttribute("fetchpriority","high");document.head.appendChild(l)})()`,
+          children: `(function(){var a=${JSON.stringify(pages)},f=a[location.pathname.replace(/(.)\\/$/,"$1")]||${JSON.stringify(others)},add=function(r,h){var l=document.createElement("link");l.rel=r;l.href=h;if(r==="preload")l.as="image";else l.crossOrigin="";document.head.appendChild(l)};f.s.forEach(function(h){add("modulepreload",h)});var p=matchMedia("(max-aspect-ratio: 13/20)").matches?f.n:f.w;if(p)add("preload",p)})()`,
         }];
       },
     },
@@ -90,6 +120,42 @@ function buildVersionFile(): Plugin {
   };
 }
 
+// US English repeats almost all of English, so the published file holds only the
+// texts that differ. src/i18n/index.ts lays them over English.
+function usEnglishDifferences(): Plugin {
+  const folder = (code: string) => path.resolve(__dirname, "src/i18n/locales", code);
+  const read = (file: string) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {});
+  return {
+    name: "theralink-us-english-differences",
+    apply: "build",
+    enforce: "pre",
+    load(id) {
+      if (!id.split("?")[0].endsWith("src/i18n/resources/en-US.ts")) return null;
+      const out: Record<string, unknown> = {};
+      for (const file of fs.readdirSync(folder("en-US"))) {
+        this.addWatchFile(path.join(folder("en-US"), file));
+        const changed = differences(read(path.join(folder("en"), file)), read(path.join(folder("en-US"), file)));
+        if (changed !== undefined) out[file.replace(/\.json$/, "")] = changed;
+      }
+      return `export default ${JSON.stringify(out)};`;
+    },
+  };
+}
+
+// Pages that only list guides get the finished list of names, so they do not
+// download the full text of every guide to show their titles.
+function guideTitlesOnly(): Plugin {
+  return {
+    name: "theralink-guide-titles-only",
+    apply: "build",
+    enforce: "pre",
+    load(id) {
+      if (!id.split("?")[0].endsWith("src/config/guideTitles.ts")) return null;
+      return `export const GUIDE_QUESTIONS = ${JSON.stringify(GUIDE_QUESTIONS)};\nexport const GUIDE_AREAS = ${JSON.stringify(GUIDE_AREAS)};`;
+    },
+  };
+}
+
 const ON_DEMAND_LOCALES = fs
   .readdirSync(path.resolve(__dirname, "src/i18n/resources"))
   .map((file) => file.replace(/\.ts$/, ""))
@@ -106,7 +172,9 @@ export default defineConfig(({ mode }) => ({
     react(),
     mode === "development" && componentTagger(),
     mcpPlugin(),
-    firstPhotoPreload(),
+    usEnglishDifferences(),
+    guideTitlesOnly(),
+    firstFilesPreload(),
     publicPageSharePreviews(),
     buildVersionFile(),
     VitePWA({

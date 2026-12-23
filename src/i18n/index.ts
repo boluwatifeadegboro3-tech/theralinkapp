@@ -3,10 +3,10 @@ import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { supportedLanguageCodes, isRtlLanguage } from '@/lib/languages';
 
-// Eagerly bundle English only — it's the fallback and default for most users.
-// All other locales are dynamically imported on demand to keep the initial
-// JS payload small (massive landing-page perf win).
-import en from './resources/en';
+// Only the English a first visit can show is bundled. The rest of English, and
+// every other language, is fetched on demand to keep the first download small.
+import firstScreens from './english/firstScreens';
+import { applyOver, type TextTree } from './applyOver';
 
 const namespaces = [
   'common', 'landing', 'auth', 'dashboard', 'settings', 'tracks', 'circles',
@@ -60,6 +60,45 @@ const lazyLocaleLoaders: Record<string, () => Promise<{ default: any }>> = {
 
 const loadedLocales = new Set<string>(['en']);
 
+// Text already on screen in a language is redrawn when more of it arrives.
+function redrawText(code: string) {
+  if (i18n.language === code || i18n.languages?.includes(code)) {
+    i18n.emit('languageChanged', i18n.language);
+  }
+}
+
+// US English is sent as its differences from English only (see
+// usEnglishDifferences in vite.config.ts), so it is laid over whatever English
+// has loaded, and again once the rest of English arrives.
+let usEnglish: Record<string, TextTree> | null = null;
+function applyUsEnglish() {
+  if (!usEnglish) return;
+  for (const ns of namespaces) {
+    const english = i18n.getResourceBundle('en', ns);
+    if (english) i18n.addResourceBundle('en-US', ns, applyOver(english, usEnglish[ns]), true, true);
+  }
+}
+
+let allEnglish: Promise<void> | null = null;
+let allEnglishReady = false;
+
+/** True once every English text is available. */
+export const isAllEnglishLoaded = () => allEnglishReady;
+
+/** Loads the English that is not part of the first download. A failed attempt can be tried again. */
+export function loadAllEnglish(): Promise<void> {
+  allEnglish ??= import('./english/otherScreens').then(({ default: rest }) => {
+    for (const [ns, value] of Object.entries(rest)) i18n.addResourceBundle('en', ns, value, true, true);
+    applyUsEnglish();
+    allEnglishReady = true;
+    redrawText('en');
+  }).catch((error) => {
+    allEnglish = null;
+    throw error;
+  });
+  return allEnglish;
+}
+
 // Older platforms still report Filipino with the retired ISO 639-1 code 'tl'
 // (e.g. 'tl-PH'); treat it as our 'fil' locale.
 const toAppLanguageCode = (lng: string) => lng.replace(/^tl(?=$|-)/i, 'fil');
@@ -82,15 +121,18 @@ export async function ensureLocaleLoaded(lng: string) {
   try {
     const mod = await loader();
     const bundle = mod.default || mod;
-    Object.entries(bundle).forEach(([ns, value]) => {
-      i18n.addResourceBundle(code, ns, value as any, true, true);
-    });
+    if (code === 'en-US') {
+      usEnglish = bundle;
+      applyUsEnglish();
+    } else {
+      Object.entries(bundle).forEach(([ns, value]) => {
+        i18n.addResourceBundle(code, ns, value as any, true, true);
+      });
+    }
     loadedLocales.add(code);
     // Re-render the current screen straight away in the newly loaded
     // language, instead of waiting for the next navigation.
-    if (i18n.language === code || i18n.languages?.includes(code)) {
-      i18n.emit('languageChanged', i18n.language);
-    }
+    redrawText(code);
   } catch {
     // Fallback silently to English on load failure
   }
@@ -108,7 +150,7 @@ i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    resources: { en },
+    resources: { en: firstScreens },
     fallbackLng: 'en',
     supportedLngs: supportedLanguageCodes,
     // Some of our locale codes carry a region (en-US, and more regional

@@ -1,4 +1,5 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
+import { isAllEnglishLoaded, loadAllEnglish } from '@/i18n';
 import { recoverStalePage } from './recoverStalePage';
 
 // Slow mobile connections can take well over 8s to fetch and parse a page
@@ -36,10 +37,20 @@ const waitForOnline = () =>
  * Loads page files defensively: up to three quiet attempts with growing
  * time windows, waiting for connectivity if offline. One guarded reload may
  * recover a stale release; if it cannot navigate, the error boundary takes over.
+ *
+ * The page's English is fetched alongside it, so no screen shows before its
+ * words. Pass `firstScreenTextOnly` only for a page whose text is all in
+ * src/i18n/english/firstScreens.ts.
  */
 export function lazyWithRetry<T extends ComponentType<Record<string, unknown>>>(
   importer: () => Promise<{ default: T }>,
+  { firstScreenTextOnly = false }: { firstScreenTextOnly?: boolean } = {},
 ): LazyExoticComponent<T> {
+  const load = async () => {
+    if (firstScreenTextOnly || isAllEnglishLoaded()) return importer();
+    const [module] = await Promise.all([importer(), loadAllEnglish()]);
+    return module;
+  };
   return lazy(async () => {
     let lastError: unknown;
     for (let i = 0; i < ATTEMPT_TIMEOUTS_MS.length; i++) {
@@ -48,7 +59,7 @@ export function lazyWithRetry<T extends ComponentType<Record<string, unknown>>>(
         await waitForOnline();
       }
       try {
-        const module = await withTimeout(importer(), ATTEMPT_TIMEOUTS_MS[i]);
+        const module = await withTimeout(load(), ATTEMPT_TIMEOUTS_MS[i]);
         if (module?.default) return module;
         lastError = new Error('Lazy page module did not provide a default export');
       } catch (error) {

@@ -14,8 +14,8 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 import { tapStyle, tapScaleClass } from '@/components/landing/microInteractions';
 
-const Footer = lazyWithRetry(() => import('@/components/Footer').then(m => ({ default: m.Footer })));
-const LandingFAQ = lazyWithRetry(() => import('@/components/landing/LandingFAQ').then(m => ({ default: m.LandingFAQ })));
+const Footer = lazyWithRetry(() => import('@/components/Footer').then(m => ({ default: m.Footer })), { firstScreenTextOnly: true });
+const LandingFAQ = lazyWithRetry(() => import('@/components/landing/LandingFAQ').then(m => ({ default: m.LandingFAQ })), { firstScreenTextOnly: true });
 
 const REFERRAL_CODE_KEY = 'theralink_referral_code';
 

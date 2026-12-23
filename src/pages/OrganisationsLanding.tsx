@@ -11,7 +11,7 @@ import { LazySection } from '@/components/LazySection';
 import heroImg from '@/assets/landing-organisations.jpg';
 import valley from '@/assets/home-valley.webp';
 
-const Footer = lazyWithRetry(() => import('@/components/Footer').then(m => ({ default: m.Footer })));
+const Footer = lazyWithRetry(() => import('@/components/Footer').then(m => ({ default: m.Footer })), { firstScreenTextOnly: true });
 
 const SETUP = '/enterprise/setup';
 const JOIN = '/auth?mode=signup&redirect=%2Fenterprise%2Fsetup%3Fjoin%3D1';
