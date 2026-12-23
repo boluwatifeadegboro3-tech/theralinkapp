@@ -97,6 +97,11 @@
             "title": "Looking back with new eyes",
             "description": "See your past with what you know now",
             "time": "6 min"
+          },
+          "body-checking": {
+            "title": "Breaking body checking",
+            "description": "Less checking, comparing and hiding",
+            "time": "5 min"
           }
         }
       },
@@ -346,6 +351,21 @@
             "title": "When someone I love uses",
             "description": "Boundaries, self-care and what to say",
             "time": "7 min"
+          },
+          "ed-support-plan": {
+            "title": "Eating disorder support plan",
+            "description": "Who to tell and how to get help",
+            "time": "6 min"
+          },
+          "regular-eating": {
+            "title": "Regular eating plan",
+            "description": "Times, not amounts, to break the binge cycle",
+            "time": "6 min"
+          },
+          "new-food-steps": {
+            "title": "Trying a new food",
+            "description": "Small steps from foods that feel safe",
+            "time": "5 min"
           }
         }
       },
