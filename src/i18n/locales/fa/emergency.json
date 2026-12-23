@@ -255,9 +255,26 @@
       "done": "انجام شد",
       "pause": "توقف",
       "resume": "ادامه",
-      "getHelpNow": "همین حالا کمک بگیرید"
+      "getHelpNow": "همین حالا کمک بگیرید",
+      "senseSee": "دیدن",
+      "senseTouch": "لمس",
+      "senseHear": "شنیدن",
+      "senseSmell": "بوییدن",
+      "senseTaste": "چشیدن",
+      "tabBreathe": "تنفس",
+      "tabGround": "اتصال به زمین",
+      "tabBody": "بدن",
+      "calmerSub": "بازگشت به جایی که بودید",
+      "sameSubGround": "حالا اتصال به زمین را امتحان کنید، شیوهٔ متفاوتی دارد",
+      "sameSubBreathe": "حالا تنفس آهسته را امتحان کنید، شیوهٔ متفاوتی دارد",
+      "chooseExercise": "یک تمرین انتخاب کنید",
+      "progress": "پیشرفت",
+      "howNowSub": "صادق باشید، پاسخ اشتباهی وجود ندارد.",
+      "roundLine": "دور {{current}} از {{total}} · حدود ۲ دقیقه",
+      "groundHint": "بلند یا در ذهنتان بگویید. عجله نکنید."
     },
-    "stepOf": "گام {{current}} از {{total}}"
+    "stepOf": "گام {{current}} از {{total}}",
+    "roundOf": "دور {{current}} از {{total}}"
   },
   "analysis.fallbackOpening": "می‌شنوم. به اشتراک گذاشتن آنچه در درونت می‌گذرد شجاعت می‌خواهد. بیا با هم از پسش بربیاییم. همین حالا چه چیزی بیش از همه سنگین است؟",
   "analysis.fallbackReply1": "واقعاً سنگین به نظر می‌رسد. هر وقت آماده بودی، دوست دارم بیشتر بشنوم.",

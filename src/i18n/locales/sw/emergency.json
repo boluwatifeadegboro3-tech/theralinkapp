@@ -255,9 +255,26 @@
       "done": "Imekamilika",
       "pause": "Simamisha",
       "resume": "Endelea",
-      "getHelpNow": "Pata msaada sasa"
+      "getHelpNow": "Pata msaada sasa",
+      "senseSee": "Kuona",
+      "senseTouch": "Kugusa",
+      "senseHear": "Kusikia",
+      "senseSmell": "Kunusa",
+      "senseTaste": "Kuonja",
+      "tabBreathe": "Pumua",
+      "tabGround": "Kujituliza",
+      "tabBody": "Mwili",
+      "calmerSub": "Rudi ulipokuwa",
+      "sameSubGround": "Jaribu kujituliza sasa, hufanya kazi kwa njia tofauti",
+      "sameSubBreathe": "Jaribu kupumua polepole sasa, hufanya kazi kwa njia tofauti",
+      "chooseExercise": "Chagua zoezi",
+      "progress": "Maendeleo",
+      "howNowSub": "Sema ukweli, hakuna jibu lisilo sahihi.",
+      "roundLine": "Mzunguko {{current}} kati ya {{total}} · Takriban dakika 2",
+      "groundHint": "Vitaje kwa sauti au moyoni. Usiwe na haraka."
     },
-    "stepOf": "Hatua {{current}} ya {{total}}"
+    "stepOf": "Hatua {{current}} ya {{total}}",
+    "roundOf": "Mzunguko {{current}} kati ya {{total}}"
   },
   "analysis.fallbackOpening": "Nakusikia. Kunahitaji ujasiri kushiriki kinachoendelea ndani. Tufanye kazi kupitia hili pamoja. ni nini kinachohisi kigumu zaidi kwa sasa?",
   "analysis.fallbackReply1": "Hilo linasikika kuwa kizito kweli. Utakapokuwa tayari, ningependa kusikia zaidi kuhusu hilo.",

@@ -255,8 +255,26 @@
       "done": "Emechaala",
       "pause": "Kwụsị Nwa Oge",
       "resume": "Gaa N'ihu",
-      "getHelpNow": "Nweta enyemaka ugbu a"
-    }
+      "getHelpNow": "Nweta enyemaka ugbu a",
+      "senseSee": "Ịhụ",
+      "senseTouch": "Imetụ",
+      "senseHear": "Ịnụ",
+      "senseSmell": "Isi",
+      "senseTaste": "Ụtọ",
+      "tabBreathe": "Iku ume",
+      "tabGround": "Ịgbakwasị ụkwụ",
+      "tabBody": "Ahụ",
+      "calmerSub": "Laghachi ebe ị nọ",
+      "sameSubGround": "Nwaa ịgbakwasị ụkwụ ugbu a, ọ na-arụ ọrụ n'ụzọ ọzọ",
+      "sameSubBreathe": "Nwaa iku ume nwayọ ugbu a, ọ na-arụ ọrụ n'ụzọ ọzọ",
+      "chooseExercise": "Họrọ mmega",
+      "progress": "Ọganihu",
+      "howNowSub": "Kwuo eziokwu, ọ nweghị azịza na-ezighị ezi.",
+      "roundLine": "Agba {{current}} n'ime {{total}} · Ihe dị ka nkeji 2",
+      "groundHint": "Kwuo ha n'olu dara ụda ma ọ bụ n'obi gị. Were oge gị."
+    },
+    "roundOf": "Agba {{current}} n'ime {{total}}",
+    "stepOf": "Nzọụkwụ {{current}} n'ime {{total}}"
   },
   "analysis.fallbackOpening": "Ana m anụ gị. Ọ chọrọ obi ike ikekọrịta ihe na-eme n'ime gị. Ka anyị rụọ ọrụ gafere nke a ọnụ. gịnị dị gị ka ọ na-eju gị karịa ugbu a?",
   "analysis.fallbackReply1": "Nke ahụ dị ka ihe dị arọ nke ukwuu. Mgbe ị dị njikere, ọ ga-amasị m ịnụ ihe ọzọ banyere ya.",

@@ -255,9 +255,26 @@
       "done": "Valmis",
       "pause": "Keskeytä",
       "resume": "Jatka",
-      "getHelpNow": "Hae apua nyt"
+      "getHelpNow": "Hae apua nyt",
+      "senseSee": "Näe",
+      "senseTouch": "Kosketa",
+      "senseHear": "Kuule",
+      "senseSmell": "Haista",
+      "senseTaste": "Maista",
+      "tabBreathe": "Hengitys",
+      "tabGround": "Maadoitus",
+      "tabBody": "Keho",
+      "calmerSub": "Takaisin sinne, missä olit",
+      "sameSubGround": "Kokeile seuraavaksi maadoitusta, se toimii eri tavalla",
+      "sameSubBreathe": "Kokeile seuraavaksi hidasta hengitystä, se toimii eri tavalla",
+      "chooseExercise": "Valitse harjoitus",
+      "progress": "Edistyminen",
+      "howNowSub": "Vastaa rehellisesti, väärää vastausta ei ole.",
+      "roundLine": "Kierros {{current}}/{{total}} · Noin 2 minuuttia",
+      "groundHint": "Sano ne ääneen tai mielessäsi. Ota aikaa."
     },
-    "stepOf": "Vaihe {{current}}/{{total}}"
+    "stepOf": "Vaihe {{current}}/{{total}}",
+    "roundOf": "Kierros {{current}}/{{total}}"
   },
   "analysis.fallbackOpening": "Kuulen sinua. Vaatii rohkeutta jakaa, mitä sisälläsi tapahtuu. Käydään tätä läpi yhdessä. mikä tuntuu juuri nyt kaikkein kuormittavimmalta?",
   "analysis.fallbackReply1": "Se kuulostaa todella raskaalta. Kun olet valmis, haluaisin kuulla siitä enemmän.",

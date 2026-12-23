@@ -255,9 +255,26 @@
       "done": "בוצע",
       "pause": "הפסקה",
       "resume": "המשך",
-      "getHelpNow": "קבלו עזרה עכשיו"
+      "getHelpNow": "קבלו עזרה עכשיו",
+      "senseSee": "ראייה",
+      "senseTouch": "מגע",
+      "senseHear": "שמיעה",
+      "senseSmell": "ריח",
+      "senseTaste": "טעם",
+      "tabBreathe": "נשימה",
+      "tabGround": "קרקוע",
+      "tabBody": "גוף",
+      "calmerSub": "חזרה למקום שבו היית",
+      "sameSubGround": "כדאי לנסות עכשיו קרקוע, זה פועל אחרת",
+      "sameSubBreathe": "כדאי לנסות עכשיו נשימה איטית, זה פועל אחרת",
+      "chooseExercise": "בחירת תרגיל",
+      "progress": "התקדמות",
+      "howNowSub": "אפשר לענות בכנות, אין תשובה שגויה.",
+      "roundLine": "סבב {{current}} מתוך {{total}} · כ-2 דקות",
+      "groundHint": "אפשר לומר אותם בקול או בלב. בלי למהר."
     },
-    "stepOf": "שלב {{current}} מתוך {{total}}"
+    "stepOf": "שלב {{current}} מתוך {{total}}",
+    "roundOf": "סבב {{current}} מתוך {{total}}"
   },
   "analysis.fallbackOpening": "אני שומעת אתכם. נדרש אומץ כדי לשתף את מה שקורה בפנים. בואו נעבור על זה יחד. מה מרגיש הכי מציף עכשיו?",
   "analysis.fallbackReply1": "זה נשמע ממש כבד. כשתהיו מוכנים, אשמח לשמוע עוד על זה.",

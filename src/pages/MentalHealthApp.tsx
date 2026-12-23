@@ -166,7 +166,7 @@ export default function MentalHealthApp() {
         <section aria-labelledby="mha-therapists" className="mt-16">
           <h2 id="mha-therapists" className="font-display text-2xl text-foreground md:text-3xl">For therapists</h2>
           <p className="mt-3 max-w-3xl text-muted-foreground leading-relaxed">
-            Theralink uses a therapist-pays model, so your clients never pay. You can start free.{' '}
+            Your clients pay nothing to join you, check in or message you. Session fees are yours to set. You can start free.{' '}
             <Link to="/become-therapist#pricing" className="font-medium text-primary underline underline-offset-2 hover:no-underline">See therapist pricing</Link>.
           </p>
           <div className="mt-6"><ItemGrid items={THERAPIST_ITEMS} /></div>

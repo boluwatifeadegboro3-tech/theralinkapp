@@ -161,7 +161,7 @@ export default function EmergencyCalm() {
                   type="button"
                   aria-pressed={selected === tab.id}
                   onClick={() => start(tab.id)}
-                  className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground ${selected === tab.id ? 'bg-primary-foreground text-forest' : 'text-primary-foreground/80'}`}
+                  className={`whitespace-nowrap rounded-full px-2.5 py-1.5 min-[375px]:px-3.5 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground ${selected === tab.id ? 'bg-primary-foreground text-forest' : 'text-primary-foreground/80'}`}
                 >
                   {tab.label}
                 </button>

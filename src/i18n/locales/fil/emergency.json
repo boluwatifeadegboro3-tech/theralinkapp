@@ -255,9 +255,26 @@
       "done": "Tapos",
       "pause": "Huminto",
       "resume": "Ituloy",
-      "getHelpNow": "Humingi ng tulong ngayon"
+      "getHelpNow": "Humingi ng tulong ngayon",
+      "senseSee": "Paningin",
+      "senseTouch": "Paghipo",
+      "senseHear": "Pandinig",
+      "senseSmell": "Pang-amoy",
+      "senseTaste": "Panlasa",
+      "tabBreathe": "Paghinga",
+      "tabGround": "Grounding",
+      "tabBody": "Katawan",
+      "calmerSub": "Bumalik sa kinaroroonan mo",
+      "sameSubGround": "Subukan naman ang grounding, iba ang paraan nito",
+      "sameSubBreathe": "Subukan naman ang mabagal na paghinga, iba ang paraan nito",
+      "chooseExercise": "Pumili ng ehersisyo",
+      "progress": "Pag-usad",
+      "howNowSub": "Maging tapat, walang maling sagot.",
+      "roundLine": "Round {{current}} ng {{total}} · Mga 2 minuto",
+      "groundHint": "Sabihin nang malakas o sa isip mo. Huwag magmadali."
     },
-    "stepOf": "Hakbang {{current}} sa {{total}}"
+    "stepOf": "Hakbang {{current}} sa {{total}}",
+    "roundOf": "Round {{current}} ng {{total}}"
   },
   "analysis.fallbackOpening": "Naririnig kita. Nangangailangan ng tapang ang pagbabahagi ng nangyayari sa loob mo. Harapin natin ito nang magkasama. Ano ang pinakanakalulula sa iyo ngayon?",
   "analysis.fallbackReply1": "Parang napakabigat niyan. Kapag handa ka na, gusto kong marinig pa ang tungkol diyan.",

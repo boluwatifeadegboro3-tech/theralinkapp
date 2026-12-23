@@ -255,9 +255,26 @@
       "done": "Hecho",
       "pause": "Pausa",
       "resume": "Reanudar",
-      "getHelpNow": "Obtener ayuda ahora"
+      "getHelpNow": "Obtener ayuda ahora",
+      "senseSee": "Vista",
+      "senseTouch": "Tacto",
+      "senseHear": "Oído",
+      "senseSmell": "Olfato",
+      "senseTaste": "Gusto",
+      "tabBreathe": "Respirar",
+      "tabGround": "Anclaje",
+      "tabBody": "Cuerpo",
+      "calmerSub": "Volver a donde estabas",
+      "sameSubGround": "Prueba ahora el anclaje, funciona de otra manera",
+      "sameSubBreathe": "Prueba ahora la respiración lenta, funciona de otra manera",
+      "chooseExercise": "Elige un ejercicio",
+      "progress": "Progreso",
+      "howNowSub": "Responde con sinceridad, no hay respuestas incorrectas.",
+      "roundLine": "Ronda {{current}} de {{total}} · Unos 2 minutos",
+      "groundHint": "Dilas en voz alta o mentalmente. Tómate tu tiempo."
     },
-    "stepOf": "Paso {{current}} de {{total}}"
+    "stepOf": "Paso {{current}} de {{total}}",
+    "roundOf": "Ronda {{current}} de {{total}}"
   },
   "analysis.fallbackOpening": "Te escucho. Hace falta valor para compartir lo que sientes por dentro. Vamos a trabajar en esto juntos. ¿qué es lo que se siente más abrumador ahora mismo?",
   "analysis.fallbackReply1": "Eso suena muy pesado. Cuando estés listo/a, me gustaría escuchar más sobre eso.",
