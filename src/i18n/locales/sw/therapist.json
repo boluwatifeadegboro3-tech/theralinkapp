@@ -86,7 +86,9 @@
     "call999": "Piga 999",
     "footerDisclaimer": "Theralink haitoi msaada wa dharura au kuingilia kati kwa haraka. Orodha zilizoorodheshwa hapo juu zinadumisha viwango vyao vya uthibitisho. Hatukubali dhima kwa watibabu wanaopatikana kupitia orodha za nje.",
     "requiredField": "Inahitajika",
-    "enterValidEmail": "Weka barua pepe sahihi"
+    "enterValidEmail": "Weka barua pepe sahihi",
+    "back": "Rudi",
+    "tryAgain": "Jaribu tena"
   },
   "header": {
     "title": "Mlango wa Mtaalamu",
@@ -313,11 +315,16 @@
         "medications": "Dawa za sasa",
         "safety": "Mazingatio ya usalama",
         "goals": "Malengo ya tiba"
-      }
+      },
+      "age": "Umri"
     },
     "notesAndPlan": "Nafasi ya kazi",
     "panel": {
-      "assignExercise": "Pangia zoezi"
+      "assignExercise": "Pangia zoezi",
+      "more": "Zaidi",
+      "nextSession": "Kipindi kijacho",
+      "copingPlan": "Mpango wa kukabiliana",
+      "exercisesDone": "{{done}} kati ya {{total}} zimekamilika"
     }
   },
   "invitationsPage": {
@@ -338,7 +345,8 @@
       "expired": "Imepitwa na Wakati",
       "cancelled": "Imeghairiwa"
     },
-    "kicker": "Mtaalamu wako"
+    "kicker": "Mtaalamu wako",
+    "back": "Rudi"
   },
   "invitationPage": {
     "pageTitle": "Mwaliko wa mtaalamu · Theralink",
@@ -392,7 +400,8 @@
     "errorUnauthenticated": "Tafadhali ingia kukubali mwaliko huu.",
     "connectedToastTitle": "Umeunganika",
     "connectedToastDescription": "Sasa umeunganika na mtaalamu wako.",
-    "yourTherapistLower": "mtaalamu wako"
+    "yourTherapistLower": "mtaalamu wako",
+    "back": "Rudi"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "Mteja",
@@ -483,7 +492,9 @@
     "instructionsPlaceholder": "Ongeza maelekezo maalum kwa mteja wako...",
     "dueDateOptional": "Tarehe ya Mwisho (si lazima)",
     "cancel": "Ghairi",
-    "creating": "Inatengeneza…"
+    "creating": "Inatengeneza…",
+    "previewDue": "Mwisho ni {{date}}",
+    "edit": "Hariri"
   },
   "sessionNotes": {
     "title": "Maelezo ya Kipindi",
@@ -550,7 +561,9 @@
       "description": "Maelezo haya kuhusu {{name}} yamewekwa lebo kama Kipindi cha Dharura. Unaweza pia kuweka alama ya hatari ili ikaguliwe pamoja na arifa zao nyingine za hatari — au kuhifadhi tu maelezo kama yalivyo.",
       "notNow": "Hifadhi tu maelezo",
       "flagConcern": "Weka alama wasiwasi"
-    }
+    },
+    "saveNote": "Hifadhi dokezo",
+    "typeShort": "Aina"
   },
   "sessionPrep": {
     "title": "Maandalizi ya Kipindi ya AI",
@@ -658,7 +671,8 @@
       "sessions": "Vipindi vya Video",
       "availability": "Upatikanaji",
       "prep": "Maandalizi ya Kipindi",
-      "activity": "Shughuli"
+      "activity": "Shughuli",
+      "nextSession": "Kipindi kijacho"
     },
     "goals": {
       "title": "Malengo ya Matibabu",
@@ -694,8 +708,12 @@
     },
     "exportSummary": "Hamisha muhtasari",
     "sections": {
-      "copingPlanHint": "Kwa wakati mgumu zaidi"
-    }
+      "copingPlanHint": "Kwa wakati mgumu zaidi",
+      "copingPlan": "Mpango wa kukabiliana"
+    },
+    "more": "Zaidi",
+    "message": "Tuma ujumbe",
+    "newCount": "{{count}} mpya"
   },
   "availability": {
     "title": "Upatikanaji wa Kila Wiki",
@@ -874,7 +892,8 @@
     "shareLinkLabel": "Au shiriki kiungo chako cha mwaliko",
     "cancel": "Ghairi",
     "sending": "Inatuma…",
-    "sendInvitation": "Tuma mwaliko"
+    "sendInvitation": "Tuma mwaliko",
+    "nameShort": "Jina"
   },
   "betweenSessionActivity": {
     "statAssigned": "Imepangiwa",
@@ -887,8 +906,11 @@
     "noAssignments": "Hakuna kazi bado.",
     "clientFallback": "Mteja",
     "status": {
-      "done": "Imekamilika"
-    }
+      "done": "Imekamilika",
+      "notStarted": "Haijaanza",
+      "started": "Imeanza"
+    },
+    "review": "Ukaguzi"
   },
   "boundariesCard": {
     "heading": "Mipaka na mfumo wa kati ya vipindi",
@@ -945,7 +967,11 @@
       "from": "Kuanzia",
       "to": "Hadi",
       "timezoneNote": "Kulingana na eneo lako la saa ({{timezone}})."
-    }
+    },
+    "short": {
+      "weekly": "Kila wiki"
+    },
+    "saveChanges": "Hifadhi mabadiliko"
   },
   "caseloadHealth": {
     "heading": "Afya ya Idadi ya Wateja",
@@ -1004,7 +1030,8 @@
     "theirNote": "Maelezo yao",
     "decline": "Kataa",
     "accept": "Kubali",
-    "statusLabel": "Hali: {{status}}"
+    "statusLabel": "Hali: {{status}}",
+    "nameLabel": "Jina"
   },
   "clientTimeline": {
     "title": "Ratiba ya Muda ya Mteja",
@@ -1208,7 +1235,9 @@
     "cancelSession": "Ghairi kipindi",
     "message": "Tuma Ujumbe",
     "copyLink": "Nakili kiungo",
-    "cancelProposal": "Ghairi pendekezo"
+    "cancelProposal": "Ghairi pendekezo",
+    "peopleTab": "Watu",
+    "age": "Umri"
   },
   "sessionSnapshotStrip": {
     "avgMood": "Wastani wa Hisia",
@@ -1267,7 +1296,8 @@
     "copyLink": "Nakili kiungo",
     "linkCopied": "Kiungo kimenakiliwa",
     "linkCopiedBody": "Mteja wako anaweza kufungua zoezi hili mara moja baada ya kuingia.",
-    "previewFrom": "Kutoka mtaalamu wako"
+    "previewFrom": "Kutoka mtaalamu wako",
+    "edit": "Hariri"
   },
   "therapistAdminView": {
     "title": "Msimamizi Mkuu",
@@ -1352,7 +1382,8 @@
       "tasks": "Kazi",
       "workspace": "Nafasi ya Kazi",
       "admin": "Malipo na Mpango",
-      "settings": "Mipangilio"
+      "settings": "Mipangilio",
+      "saved": "Vilivyohifadhiwa"
     },
     "navAriaLabel": "Uelekezaji wa mtaalamu",
     "more": "Zaidi",
@@ -1402,7 +1433,9 @@
     "dismissFailedTitle": "Imeshindwa kuondoa",
     "filing": "Inarekodi…",
     "applyAsNote": "Tumia kama maelezo",
-    "dismissAria": "Ondoa ufahamu"
+    "dismissAria": "Ondoa ufahamu",
+    "retry": "Jaribu tena",
+    "saved": "Vilivyohifadhiwa"
   },
   "therapistInviteLinkCard": {
     "loadFailedTitle": "Imeshindwa kupakia kiungo chako cha mwaliko",
@@ -1440,7 +1473,9 @@
     "defaultClientName": "Mteja",
     "noMessagesYet": "Hakuna ujumbe bado",
     "backAria": "Rudi kwa mazungumzo",
-    "selectConversation": "Chagua mazungumzo kutazama ujumbe."
+    "selectConversation": "Chagua mazungumzo kutazama ujumbe.",
+    "all": "Zote",
+    "unread": "Hazijasomwa"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1651,7 +1686,9 @@
     "markComplete": "Weka alama imekamilika",
     "completeAndAddNotes": "Kamilisha na ongeza maelezo",
     "markNoShow": "Hakuhudhuria",
-    "markedNoShowTitle": "Kipindi kimewekwa alama ya kutohudhuria"
+    "markedNoShowTitle": "Kipindi kimewekwa alama ya kutohudhuria",
+    "today": "Leo",
+    "tomorrow": "Kesho"
   },
   "therapistSettingsView": {
     "title": "Mipangilio",
@@ -1690,7 +1727,9 @@
   "therapistSidebar": {
     "groups": {
       "main": "Kuu",
-      "manage": "Simamia"
+      "manage": "Simamia",
+      "today": "Leo",
+      "insights": "Ufahamu"
     },
     "items": {
       "dashboard": "Dashibodi",
@@ -1705,7 +1744,8 @@
       "analytics": "Uchambuzi",
       "profile": "Wasifu",
       "admin": "Malipo na Mpango",
-      "settings": "Mipangilio"
+      "settings": "Mipangilio",
+      "saved": "Vilivyohifadhiwa"
     },
     "ariaNeedsAttention": "{{label}}, {{count}} inahitaji umakini",
     "note": "Utunzaji bora unaleta siku zenye mwanga zaidi."
@@ -1737,7 +1777,10 @@
     "getStarted": "Anza",
     "pro": "Pro",
     "proDesc": "Hakuna kikomo cha wateja",
-    "bestValue": "Thamani Bora"
+    "bestValue": "Thamani Bora",
+    "yourPlan": "Mpango wako",
+    "freeLimit": "Hadi wateja 3",
+    "starterLimit": "Hadi wateja 10"
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "Kikomo cha Wateja Kimefikiwa",
@@ -1835,7 +1878,10 @@
     "openWorkspaceDesc": "Maelezo ya kipindi, ratiba, kazi za nyumbani na zana za kliniki mahali pamoja.",
     "defaultClientName": "Mteja",
     "moodLabel": "Hisia",
-    "stressLabel": "Msongo"
+    "stressLabel": "Msongo",
+    "unreadSr": "haijasomwa",
+    "review": "Ukaguzi",
+    "quickNoteShort": "Dokezo la haraka"
   },
   "sessionSavingsCard": {
     "footer": "Kusoma ripoti hii = <1>dakika ~{{minutes}} zilizoakibwa</1> mwanzoni mwa kipindi chako.",
@@ -2195,7 +2241,8 @@
     "yearsLicensedLabel": "Miaka ya leseni",
     "awardsLabel": "Tuzo",
     "publicationsLabel": "Machapisho",
-    "feeRangeLabel": "Wigo wa ada"
+    "feeRangeLabel": "Wigo wa ada",
+    "memoryLinkTitle": "Anachokumbuka Thera"
   },
   "onboarding": {
     "meta": {
@@ -2444,6 +2491,9 @@
       "continue": "Endelea",
       "submitting": "Inawasilisha…",
       "submitForReview": "Wasilisha kwa ukaguzi"
+    },
+    "stages": {
+      "review": "Ukaguzi"
     }
   },
   "signup": {
@@ -2909,12 +2959,55 @@
     "errorDesc": "Tafadhali jaribu tena. Ikiwa hii inaendelea kutokea, wasiliana na msaada."
   },
   "therapistSaved": {
-    "statusDone": "Imekamilika"
+    "statusDone": "Imekamilika",
+    "tabs": {
+      "all": "Zote",
+      "homework": "Kazi ya nyumbani"
+    },
+    "unknownClient": "Mteja",
+    "kinds": {
+      "quick": "Dokezo la haraka"
+    },
+    "retry": "Jaribu tena",
+    "title": "Vilivyohifadhiwa",
+    "groupWeek": "Wiki hii",
+    "detail": {
+      "type": "Aina"
+    }
   },
   "therapistRow": {
     "notTaking": "Hakubali wateja wapya"
   },
   "practiceSuggestions": {
-    "done": "Imekamilika"
+    "done": "Imekamilika",
+    "moment": "Wakati",
+    "exercise": "Zoezi",
+    "notNow": "Si sasa"
+  },
+  "matching": {
+    "back": "Rudi",
+    "again": "Anza upya",
+    "skip": "Ruka"
+  },
+  "sharedEntries": {
+    "filterAll": "Zote",
+    "typeCheckin": "Kujisajili",
+    "typeMoment": "Wakati",
+    "filterCheckins": "Kujisajili"
+  },
+  "assignmentReview": {
+    "due": "Mwisho ni {{date}}",
+    "types": {
+      "moment": "Wakati"
+    }
+  },
+  "sharedEntryDetail": {
+    "helpedAnswer": {
+      "yes": "Ndiyo, ilisaidia",
+      "no": "Si sana"
+    }
+  },
+  "therapistInsightsHub": {
+    "title": "Ufahamu"
   }
 }

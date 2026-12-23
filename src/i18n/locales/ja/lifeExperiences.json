@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "日々の暮らしと自分", "subtitle": "ほとんどの日にあなたと共にあるもの" },
-    "relationships": { "title": "人間関係", "subtitle": "あなたの日々を形づくる人たち" },
-    "loss_and_change": { "title": "喪失と変化", "subtitle": "痕跡を残した出来事" },
-    "identity_and_meaning": { "title": "アイデンティティと自己価値", "subtitle": "あなたが誰で、何になろうとしているか" },
-    "work_and_money": { "title": "仕事、学業、お金", "subtitle": "一週間を通して抱えているプレッシャー" },
-    "trauma_and_past": { "title": "トラウマと辛い経験", "subtitle": "今もなお重くのしかかること" },
-    "parenthood": { "title": "子育て", "subtitle": "誰かを育てる重み" },
-    "big_life_moments": { "title": "人生の大きな節目", "subtitle": "変わりつつある章" },
-    "hidden_struggles": { "title": "隠れた苦しみ", "subtitle": "自分の中にしまい込んできたこと" }
+    "daily_life_and_self": {
+      "title": "日々の暮らしと自分",
+      "subtitle": "ほとんどの日にあなたと共にあるもの"
+    },
+    "relationships": {
+      "title": "人間関係",
+      "subtitle": "あなたの日々を形づくる人たち"
+    },
+    "loss_and_change": {
+      "title": "喪失と変化",
+      "subtitle": "痕跡を残した出来事"
+    },
+    "identity_and_meaning": {
+      "title": "アイデンティティと自己価値",
+      "subtitle": "あなたが誰で、何になろうとしているか"
+    },
+    "work_and_money": {
+      "title": "仕事、学業、お金",
+      "subtitle": "一週間を通して抱えているプレッシャー"
+    },
+    "trauma_and_past": {
+      "title": "トラウマと辛い経験",
+      "subtitle": "今もなお重くのしかかること"
+    },
+    "parenthood": {
+      "title": "子育て",
+      "subtitle": "誰かを育てる重み"
+    },
+    "big_life_moments": {
+      "title": "人生の大きな節目",
+      "subtitle": "変わりつつある章"
+    },
+    "hidden_struggles": {
+      "title": "隠れた苦しみ",
+      "subtitle": "自分の中にしまい込んできたこと"
+    },
+    "anxiety_and_fear": {
+      "title": "不安と恐れ",
+      "subtitle": "何があなたを不安にさせているか"
+    },
+    "health_and_body": {
+      "title": "健康と体",
+      "subtitle": "体があなたに与えている影響"
+    },
+    "habits_and_coping": {
+      "title": "習慣と対処",
+      "subtitle": "変えたい対処の仕方"
+    },
+    "belonging_and_identity": {
+      "title": "居場所とアイデンティティ",
+      "subtitle": "この世界での自分"
+    }
   },
   "items": {
     "mind_wont_switch_off": "頭が忙しく動き続けて止まらない",
@@ -102,6 +145,30 @@
     "alone_in_this": "このことについて一人ぼっちだと感じる",
     "pretending_im_fine": "大丈夫なふりをしている",
     "scared_to_be_judged": "判断されることが怖い",
-    "thoughts_that_scare_me": "自分を怖がらせる考えが浮かぶことがある"
+    "thoughts_that_scare_me": "自分を怖がらせる考えが浮かぶことがある",
+    "panic_attacks": "パニック発作が起きる",
+    "health_worries": "健康のことがとても心配",
+    "social_situations_anxious": "人と関わる場面で不安になる",
+    "on_edge_most_of_time": "ほとんどいつも気が張っている",
+    "avoid_what_scares_me": "怖いことを避けてしまう",
+    "afraid_something_bad": "何か悪いことが起きそうで怖い",
+    "long_term_illness_or_pain": "長く続く病気や痛みと暮らしている",
+    "body_working_against_me": "体が自分の敵になっている気がする",
+    "recovering_from_illness": "病気やけがから回復している途中",
+    "eating_hard_to_manage": "食事とうまく付き合えない",
+    "tired_all_the_time": "いつも疲れている",
+    "hormones_affecting_mood": "ホルモンや更年期が気分に影響している",
+    "drinking_more_than_id_like": "思っている以上にお酒を飲んでいる",
+    "cant_stop_scrolling": "スクロールがやめられない",
+    "food_to_cope": "食べることでしのいでいる",
+    "habit_to_break": "やめたい癖がついてしまった",
+    "keep_putting_off": "つい先延ばしにしてしまう",
+    "hurt_myself_when_too_much": "つらすぎるとき、自分を傷つけてしまう",
+    "dont_belong_anywhere": "どこにも居場所がないと感じる",
+    "racism_or_discrimination": "人種差別や差別を経験した",
+    "far_from_home": "故郷や家族から遠く離れて暮らしている",
+    "might_be_neurodivergent": "自分は神経発達の特性（ADHD、自閉スペクトラム）があるかもしれない",
+    "diagnosed_adhd_or_autism": "ADHDまたは自閉スペクトラムと診断された",
+    "feel_different": "周りの人と自分は違うと感じる"
   }
 }

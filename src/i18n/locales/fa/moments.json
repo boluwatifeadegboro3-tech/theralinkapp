@@ -845,7 +845,9 @@
     "breatheOut": "بازدم",
     "privateNote": "فقط شما می‌توانید این را ببینید، مگر اینکه به اشتراک گذاشتنش را انتخاب کنید.",
     "next": "بعدی",
-    "somethingElse": "چیز دیگری"
+    "somethingElse": "چیز دیگری",
+    "talkToThera": "صحبت با Thera",
+    "skip": "رد کردن"
   },
   "racing_heart": {
     "headingPlain": "قلبتان تند می‌زند.",
@@ -927,6 +929,10 @@
     "skip": "رد شدن از تنفس"
   },
   "makeOwn": {
-    "getHelp": "همین حالا کمک بگیرید"
+    "getHelp": "همین حالا کمک بگیرید",
+    "talkToThera": "صحبت با Thera",
+    "headingEmphasis": "لحظه",
+    "label": "چه خبر است؟",
+    "submit": "گام‌هایم را بساز"
   }
 }

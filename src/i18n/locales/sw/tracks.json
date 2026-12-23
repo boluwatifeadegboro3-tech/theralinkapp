@@ -38,14 +38,24 @@
       "parenting": "Ulezi",
       "pressure-and-overload": "Pressure and overload",
       "body-image-and-eating": "Body image and eating"
-    }
+    },
+    "themes": {
+      "more": "Zaidi"
+    },
+    "commonQuestions": "Maswali ya kawaida",
+    "start": "Anza",
+    "startHere": "Anza hapa",
+    "tryAgain": "Jaribu tena",
+    "saved": "Vilivyohifadhiwa"
   },
   "list": {
     "recommended": "Inayopendekezwa kwako",
     "allTracks": "Njia Zote",
     "progress": "{{percent}}% imekamilika",
     "modules": "moduli {{count}}",
-    "estimatedTime": "dakika {{minutes}}"
+    "estimatedTime": "dakika {{minutes}}",
+    "bug": "Ripoti tatizo",
+    "organisation": "Shirika"
   },
   "module": {
     "complete": "Kamilisha Moduli",

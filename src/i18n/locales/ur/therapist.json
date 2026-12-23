@@ -86,7 +86,8 @@
     "call999": "999 پر کال کریں",
     "footerDisclaimer": "Theralink بحرانی معاونت یا ایمرجنسی مداخلت فراہم نہیں کرتا۔ اوپر دی گئی ڈائریکٹریز اپنے تصدیقی معیارات خود برقرار رکھتی ہیں۔ ہم بیرونی ڈائریکٹریز کے ذریعے ملنے والے معالجین کی ذمہ داری قبول نہیں کرتے۔",
     "requiredField": "لازمی",
-    "enterValidEmail": "ایک درست ای میل درج کریں"
+    "enterValidEmail": "ایک درست ای میل درج کریں",
+    "titlePlain": "CBT، ACT اور DBT کی مشقیں"
   },
   "header": {
     "title": "معالج پورٹل",
@@ -317,7 +318,10 @@
     },
     "notesAndPlan": "ورک اسپیس",
     "panel": {
-      "assignExercise": "مشق تفویض کریں"
+      "assignExercise": "مشق تفویض کریں",
+      "more": "معاونت",
+      "nextSession": "پروفائل",
+      "copingPlan": "علاج کا منصوبہ"
     }
   },
   "invitationsPage": {
@@ -483,7 +487,8 @@
     "instructionsPlaceholder": "اپنے کلائنٹ کے لیے کوئی مخصوص ہدایات شامل کریں...",
     "dueDateOptional": "آخری تاریخ (اختیاری)",
     "cancel": "منسوخ کریں",
-    "creating": "بنایا جا رہا ہے…"
+    "creating": "بنایا جا رہا ہے…",
+    "previewDue": "ابھی کوئی وقت دستیاب نہیں۔ وقت طے کرنے کے لیے {{name}} کو پیغام بھیجیں۔"
   },
   "sessionNotes": {
     "title": "سیشن نوٹس",
@@ -658,7 +663,8 @@
       "sessions": "ویڈیو سیشنز",
       "availability": "دستیابی",
       "prep": "سیشن کی تیاری",
-      "activity": "سرگرمی"
+      "activity": "سرگرمی",
+      "nextSession": "پروفائل"
     },
     "goals": {
       "title": "علاج کے مقاصد",
@@ -694,8 +700,12 @@
     },
     "exportSummary": "خلاصہ ایکسپورٹ کریں",
     "sections": {
-      "copingPlanHint": "مشکل لمحات کے لیے"
-    }
+      "copingPlanHint": "مشکل لمحات کے لیے",
+      "copingPlan": "علاج کا منصوبہ"
+    },
+    "more": "معاونت",
+    "message": "{{month}} سے آپ کے معالج",
+    "newCount": "سب کو پڑھا ہوا نشان زد کریں"
   },
   "availability": {
     "title": "ہفتہ وار دستیابی",
@@ -888,7 +898,8 @@
     "clientFallback": "کلائنٹ",
     "status": {
       "done": "مکمل"
-    }
+    },
+    "review": "آپ کی اسناد اور پس منظر۔ تقریباً 10 منٹ۔"
   },
   "boundariesCard": {
     "heading": "حدود اور سیشنز کے درمیان کا ماڈل",
@@ -1208,7 +1219,8 @@
     "cancelSession": "سیشن منسوخ کریں",
     "message": "پیغام",
     "copyLink": "لنک کاپی کریں",
-    "cancelProposal": "تجویز منسوخ کریں"
+    "cancelProposal": "تجویز منسوخ کریں",
+    "peopleTab": "کون استعمال کرتا ہے"
   },
   "sessionSnapshotStrip": {
     "avgMood": "اوسط موڈ",
@@ -1440,7 +1452,9 @@
     "defaultClientName": "کلائنٹ",
     "noMessagesYet": "ابھی تک کوئی پیغام نہیں",
     "backAria": "گفتگو پر واپس",
-    "selectConversation": "پیغامات دیکھنے کے لیے ایک گفتگو منتخب کریں۔"
+    "selectConversation": "پیغامات دیکھنے کے لیے ایک گفتگو منتخب کریں۔",
+    "all": "موضوعات",
+    "unread": "کچھ نیا نہیں"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1651,7 +1665,8 @@
     "markComplete": "مکمل نشان زد کریں",
     "completeAndAddNotes": "مکمل کریں اور نوٹس شامل کریں",
     "markNoShow": "عدم حاضری",
-    "markedNoShowTitle": "سیشن کو عدم حاضری کے طور پر نشان زد کیا گیا"
+    "markedNoShowTitle": "سیشن کو عدم حاضری کے طور پر نشان زد کیا گیا",
+    "today": "ایڈمن کے حصے"
   },
   "therapistSettingsView": {
     "title": "سیٹنگز",
@@ -1690,7 +1705,8 @@
   "therapistSidebar": {
     "groups": {
       "main": "مین",
-      "manage": "انتظام"
+      "manage": "انتظام",
+      "today": "ایڈمن کے حصے"
     },
     "items": {
       "dashboard": "ڈیش بورڈ",
@@ -1737,7 +1753,10 @@
     "getStarted": "شروع کریں",
     "pro": "پرو",
     "proDesc": "کوئی کلائنٹ کی حد نہیں",
-    "bestValue": "بہترین قدر"
+    "bestValue": "بہترین قدر",
+    "yourPlan": "{{date}} کو بھیجا گیا · ترمیم کریں",
+    "freeLimit": "ریموٹ سیشنز پیش کرنے کی صلاحیت",
+    "starterLimit": "3 کلائنٹس تک"
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "کلائنٹ کی حد پوری ہو گئی",
@@ -1835,7 +1854,9 @@
     "openWorkspaceDesc": "سیشن نوٹس، ایجنڈے، گھریلو کام اور کلینیکل آلات ایک ہی جگہ پر۔",
     "defaultClientName": "کلائنٹ",
     "moodLabel": "موڈ",
-    "stressLabel": "تناؤ"
+    "stressLabel": "تناؤ",
+    "unreadSr": "پیغام بھیجیں",
+    "review": "آپ کی اسناد اور پس منظر۔ تقریباً 10 منٹ۔"
   },
   "sessionSavingsCard": {
     "footer": "اس خلاصے کو پڑھنا = آپ کے سیشن کے آغاز میں <1>~{{minutes}} منٹ کی بچت</1>۔",
@@ -2444,6 +2465,9 @@
       "continue": "جاری رکھیں",
       "submitting": "جمع ہو رہا ہے…",
       "submitForReview": "جائزے کے لیے جمع کریں"
+    },
+    "stages": {
+      "review": "آپ کی اسناد اور پس منظر۔ تقریباً 10 منٹ۔"
     }
   },
   "signup": {
@@ -2909,12 +2933,29 @@
     "errorDesc": "براہ کرم دوبارہ کوشش کریں۔ اگر یہ جاری رہے تو معاونت سے رابطہ کریں۔"
   },
   "therapistSaved": {
-    "statusDone": "مکمل"
+    "statusDone": "مکمل",
+    "tabs": {
+      "all": "موضوعات"
+    },
+    "unknownClient": "آپ کے کلائنٹس، سیشنز اور پیغامات۔"
   },
   "therapistRow": {
     "notTaking": "نئے کلائنٹس نہیں لے رہے"
   },
   "practiceSuggestions": {
-    "done": "مکمل"
+    "done": "مکمل",
+    "moment": "آپ جس صورت حال سے گزر رہے ہیں اس کے لیے صحیح مدد تلاش کریں۔",
+    "exercise": "لمحہ"
+  },
+  "sharedEntries": {
+    "filterAll": "موضوعات",
+    "typeCheckin": "لوگ اور پیش رفت",
+    "typeMoment": "آپ جس صورت حال سے گزر رہے ہیں اس کے لیے صحیح مدد تلاش کریں۔"
+  },
+  "assignmentReview": {
+    "due": "ابھی کوئی وقت دستیاب نہیں۔ وقت طے کرنے کے لیے {{name}} کو پیغام بھیجیں۔",
+    "types": {
+      "moment": "آپ جس صورت حال سے گزر رہے ہیں اس کے لیے صحیح مدد تلاش کریں۔"
+    }
   }
 }

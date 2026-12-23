@@ -141,7 +141,9 @@
     "confirmDescription": "Czy na pewno chcesz dodać ostrzeżenie użytkownikowi {{name}}? Obecnie ma on/ona {{count}} ostrzeżeń.",
     "defaultUserLower": "tego użytkownika",
     "cancel": "Anuluj",
-    "adding": "Dodawanie..."
+    "adding": "Dodawanie...",
+    "strikeCount_few": "{{count}} ostrzeżenia",
+    "strikeCount_many": "{{count}} ostrzeżeń"
   },
   "strikesTab": {
     "noStrikes": "Brak użytkowników z ostrzeżeniami."

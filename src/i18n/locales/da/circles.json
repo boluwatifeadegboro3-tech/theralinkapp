@@ -64,7 +64,7 @@
     "explainer": "Circles er live, moderatorledede gruppesessioner. En trænet moderator starter og guider hvert møde. Du ser join-linket, så snart du er medlem.",
     "riskFlagNotice": "Adgang til circles er midlertidigt begrænset. Besøg venligst <link>Få hjælp-siden</link>.",
     "couldNotLoadCircles": "Vi kunne ikke indlæse circles lige nu. Din forbindelse eller vores system kan have haft et problem.",
-    "noCirclesAvailable": "Der er ingen circles åbne for tilmelding lige nu. Kig forbi igen snart.",
+    "noCirclesAvailable": "Ingen cirkler er åbne lige nu. Der åbner jævnligt nye, så kig forbi igen snart.",
     "tryAgain": "Prøv igen",
     "allSessionsFull": "Alle sessioner er fulde",
     "allCirclesFullNotice": "Alle circles for dette emne er i øjeblikket fulde. Tilmeld dig ventelisten for at blive underrettet, når en plads bliver ledig, eller en ny circle oprettes.",
@@ -101,7 +101,38 @@
       "inviteDeclinedDesc": "Du er blevet fjernet fra ventelisten.",
       "reportSubmittedTitle": "Rapport indsendt",
       "reportSubmittedDesc": "Tak for at hjælpe med at holde vores fællesskab trygt."
-    }
+    },
+    "back": "Tilbage",
+    "heroA": "Du er",
+    "heroB": "ikke den eneste.",
+    "heroSub": "Små grupper, ledet af en uddannet moderator.",
+    "noneJoined": "Du er ikke med i en cirkel endnu.",
+    "howItWorks": "Sådan fungerer cirkler",
+    "how": [
+      {
+        "title": "Bliv en del af en cirkel",
+        "body": "En lille gruppe med lignende erfaringer."
+      },
+      {
+        "title": "Mødes live",
+        "body": "En moderator starter og guider hver session."
+      },
+      {
+        "title": "Del kun det, du vil",
+        "body": "Det er altid nok bare at lytte."
+      }
+    ],
+    "yourCircle": "Din cirkel",
+    "findACircle": "Find en cirkel",
+    "topicFilter": "Emner",
+    "allTopics": "Alle",
+    "zoneYours": "Tidspunkterne er i din tidszone.",
+    "zoneOther": "Tidspunkterne er i {{zone}}-tid.",
+    "weekly": "Mødes hver uge",
+    "whatYouCover": "Det kommer I igennem",
+    "youreIn": "Du er med",
+    "tryAnotherTime": "Prøv et andet tidspunkt",
+    "reportProblem": "Rapportér et problem"
   },
   "days": {
     "sunday": "Søndag",
@@ -121,7 +152,8 @@
       "Ingen opsøgende salg, spam eller rekruttering uden for platformen.",
       "Følg sessionens dagsorden og tidsgrænser.",
       "Respekter privatliv. Del ikke personlige oplysninger."
-    ]
+    ],
+    "summary": "{{n}} regler, som alle medlemmer siger ja til"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Sessionsdagsorden: {{title}}",
@@ -153,26 +185,29 @@
     "selectIssueTypePlaceholder": "Vælg problemtype",
     "issueHarassment": "Chikane",
     "issueInappropriateContent": "Upassende indhold",
-    "issueCrisisBehavior": "Krisebetinget adfærd / sprog om selvskade",
+    "issueCrisisBehavior": "Kriseadfærd / udtalelser om selvskade",
     "issueMedicalAdvice": "Utryg eller ukvalificeret medicinsk rådgivning",
-    "issueRuleViolation": "Overtrædelse af regler eller grænser",
+    "issueRuleViolation": "Brud på regler eller grænser",
     "issueSpam": "Spam",
     "issueOther": "Andet",
     "additionalNotesLabel": "Yderligere noter (valgfrit)",
     "additionalNotesPlaceholder": "Angiv eventuel yderligere kontekst...",
     "submitReport": "Indsend rapport",
-    "onWaitlist": "På venteliste",
+    "onWaitlist": "På ventelisten",
     "fullTryAnother": "Fuld. prøv en anden session",
     "joinWaitlist": "Tilmeld venteliste",
     "join": "Deltag"
   },
   "myCirclesSection": {
-    "heading": "Min circle",
+    "heading": "Din cirkel",
     "activeMember": "Aktivt medlem",
     "scheduleTBC": "Tidsplan ikke fastlagt endnu",
     "dayPlural": "{{day}}e",
     "joinSession": "Deltag i session",
-    "noLinkYet": "Intet link endnu",
-    "leave": "Forlad"
+    "noLinkYet": "Linket er ikke klar endnu",
+    "leave": "Forlad",
+    "nextSession": "Næste session: {{when}}",
+    "people_one": "{{count}} person",
+    "people_other": "{{count}} personer"
   }
 }

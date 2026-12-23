@@ -30,7 +30,28 @@
     "progress": "進展",
     "history": "歷史",
     "getHelpNow": "立即獲取幫助",
-    "talkToThera": "聊一聊"
+    "talkToThera": "聊一聊",
+    "menu": "選單",
+    "getSupportNow": "立即尋求支援",
+    "support": "支援",
+    "more": "更多",
+    "talk": "聊聊",
+    "writeItOut": "寫下來",
+    "exercises": "工具箱",
+    "myTherapist": "我的治療師",
+    "myProgramme": "我的方案",
+    "library": "資料庫",
+    "focusAreas": "關注領域",
+    "settings": "設定",
+    "group": {
+      "rightNow": "此刻需要",
+      "progress": "你的進展",
+      "learnOnly": "學習",
+      "support": "專業支援",
+      "personalise": "個人化",
+      "account": "帳戶"
+    },
+    "privacy": "隱私"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "切換治療師詳情",
@@ -106,8 +127,57 @@
     "cancelSession": "取消療程",
     "doneHeading": "完成",
     "requestPanel": {
-      "kicker": "申請療程"
-    }
+      "kicker": "申請療程",
+      "kickerMove": "更改療程時間",
+      "title": "這個時間可以嗎？",
+      "meta": "{{month}} · 視訊 · 50 分鐘",
+      "change": "更改",
+      "noteLabel": "有什麼想先說的嗎？",
+      "optional": "選填",
+      "notePlaceholder": "例如：我想聊聊睡眠",
+      "whatNext": "{{name}} 會確認，屆時你會收到通知。",
+      "send": "傳送請求"
+    },
+    "care": {
+      "more": "更多",
+      "privacyGroup": "隱私",
+      "notShared": "尚未分享",
+      "updated": "{{date}} 更新",
+      "treatment": "治療計畫",
+      "coping": "因應計畫",
+      "privacy": "{{name}} 可以看到什麼",
+      "receipts": "收據",
+      "rate": "為 {{name}} 評分",
+      "intakeTitle": "你的接診表",
+      "intakeSent": "{{date}} 已傳送 · 編輯",
+      "planGroup": "你的計畫",
+      "privacyDetail": "{{date}} 起的記錄",
+      "privacyDetailNew": "從你們連結時起的記錄",
+      "payGroup": "付款與意見回饋",
+      "receiptCount_one": "{{count}} 張收據",
+      "receiptCount_other": "{{count}} 張收據",
+      "noReceipts": "尚無收據",
+      "rateDetail": "絕不會顯示你的姓名",
+      "moreHint": "隱私、收據、評分、中斷連結"
+    },
+    "therapistSince": "自 {{month}} 起擔任你的治療師",
+    "message": "傳訊息",
+    "unread": "未讀",
+    "profile": "個人檔案",
+    "nextSession": "下次療程",
+    "nextSessionMeta": "視訊 · {{minutes}} 分鐘 · {{when}}",
+    "joinNow": "加入療程",
+    "joinOpens": "開始前 10 分鐘可加入",
+    "cancelSessionConfirmTitle": "要取消這次療程嗎？",
+    "cancelSessionConfirmDesc": "系統會通知 {{name}}。若距開始不到 24 小時，已付款的療程不予退款。",
+    "keepSession": "保留療程",
+    "carePlanShort": "照護計畫",
+    "noTimesShort": "目前沒有可預約的時段。請傳訊息給 {{name}} 約時間。",
+    "dueOn": "{{date}} 到期",
+    "fromName": "來自 {{name}}",
+    "fromNameHeading": "來自 {{name}}",
+    "markDone": "標記為完成",
+    "bookASession": "預約療程"
   },
   "actions": {
     "save": "儲存",
@@ -141,7 +211,7 @@
     "text": "Theralink不能替代專業心理健康治療。如果您處於危機中，請立即尋求幫助。"
   },
   "footer": {
-    "brandTagline": "療程之間的支援",
+    "brandTagline": "一小步一小步，讓日子更安穩",
     "colClients": "面向客戶",
     "colTherapists": "面向治療師",
     "colLegal": "法律資訊",
@@ -164,7 +234,11 @@
     "linkIncidentResponse": "事件響應",
     "builtFor": "為治療師及其客戶打造 · 英國",
     "badgeGdpr": "GDPR",
-    "badgeUk": "英國"
+    "badgeUk": "英國",
+    "linkMentalHealthApp": "關於此應用程式",
+    "linkMentalHealthGuides": "心理健康指南",
+    "linkGuide": "使用指南",
+    "linkGetHelp": "危機支援"
   },
   "questionnaire": {
     "somethingElse": "其他...",
@@ -213,7 +287,11 @@
     "adminConsoleAriaLabel": "管理員控制檯",
     "openMenuAriaLabel": "開啟選單",
     "settings": "設定",
-    "signOut": "登出"
+    "signOut": "登出",
+    "searchOpen": "搜尋",
+    "searchClear": "清除",
+    "searchLabel": "搜尋工具和資源",
+    "searchPlaceholder": "搜尋資源、工具或任何內容…"
   },
   "installPrompt": {
     "inlineTitle": "在手機上安裝應用",
@@ -226,8 +304,8 @@
   },
   "seo": {
     "landing": {
-      "title": "Theralink——現代治療的作業系統",
-      "description": "一個統一的強大平台，既是個人的私密庇護所，也是治療師的高效能客戶管理系統。"
+      "title": "現代心理健康照護的作業系統",
+      "description": "為每個人提供心理健康支持。給個人的免費舒緩工具與引導方案、給治療師的療程間照護，以及給組織的系統化支援。"
     },
     "auth": {
       "title": "登入或建立帳戶",
@@ -314,10 +392,44 @@
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
     },
     "therapistConsole": {
-      "title": "治療師控制檯"
+      "title": "治療師控制檯",
+      "description": "您的客戶、療程和訊息。"
     },
     "eveningRitual": {
-      "title": "夜間放鬆"
+      "title": "夜間放鬆",
+      "description": "為一天收尾的簡短方式。"
+    },
+    "reflect": {
+      "title": "寫下來",
+      "description": "一個安靜寫字的地方。"
+    },
+    "focusAreas": {
+      "title": "關注領域",
+      "description": "選擇你想獲得協助的方面。"
+    },
+    "memory": {
+      "title": "你的記憶",
+      "description": "Theralink 記得關於你的哪些事。"
+    },
+    "myTherapist": {
+      "title": "你的治療師",
+      "description": "你的療程、訊息和照護計畫。"
+    },
+    "focusSteps": {
+      "title": "今日步驟",
+      "description": "每天為你準備的簡短步驟。"
+    },
+    "therapistClient": {
+      "title": "客戶",
+      "description": "治療師主控台中的客戶紀錄。"
+    },
+    "connections": {
+      "title": "連線",
+      "description": "與你建立連結的人。"
+    },
+    "therapistProfile": {
+      "title": "治療師檔案",
+      "description": "認識一位治療師以及對方的工作方式。"
     }
   },
   "contactPage": {
@@ -332,9 +444,20 @@
     "openTicket": "提交支援工單",
     "dangerLead": "現在有危險嗎？",
     "quick": {
-      "orgsTitle": "面向機構"
+      "orgsTitle": "面向機構",
+      "faqTitle": "常見問題",
+      "faqBody": "Theralink 如何運作。",
+      "trustTitle": "隱私與安全",
+      "trustBody": "信任中心。",
+      "orgsBody": "適用於團隊和學校的方案。"
     },
-    "dangerLink": "立即獲取幫助"
+    "dangerLink": "立即獲取幫助",
+    "kicker": "聯絡我們",
+    "title1": "我們在這裡",
+    "title2": "隨時協助你。",
+    "emailBody": "問題、意見回饋或合作洽詢。",
+    "emailUs": "寄電子郵件給我們",
+    "quickTitle": "快速解答"
   },
   "unsubscribePage": {
     "title": "取消訂閱 Theralink 郵件",
@@ -418,8 +541,8 @@
         "description": "與經過驗證的治療師建立連線，獲得專業、持續的支援。"
       },
       "stabilitySprint": {
-        "title": "穩定衝刺計畫",
-        "description": "為期 7 天的專注計畫，重建穩定性和健康的日常習慣。"
+        "title": "用一週走出卡關",
+        "description": "選修的 7 天課程：每天一個問題和一個實際步驟。"
       },
       "getHelp": {
         "title": "獲取幫助",
@@ -453,12 +576,68 @@
       "crisisLink": "立即獲取幫助",
       "items": {
         "getHelp": {
-          "title": "立即獲取幫助"
+          "title": "立即獲取幫助",
+          "body": "你所在國家的危機專線"
         },
         "findTherapist": {
-          "title": "尋找治療師"
+          "title": "尋找治療師",
+          "body": "經過驗證的治療師，只在你需要時"
+        },
+        "toolkit": {
+          "title": "工具箱",
+          "body": "來自 CBT、ACT 和 DBT 的練習"
+        },
+        "checkIn": {
+          "title": "簽到",
+          "body": "寫下你心裡在想的事。大約一分鐘。"
+        },
+        "focus": {
+          "title": "今日重點",
+          "body": "為你挑選的兩三個小步驟"
+        },
+        "thera": {
+          "title": "和 Thera 聊聊",
+          "body": "隨時都能一起把事情想清楚"
+        },
+        "moments": {
+          "title": "時刻",
+          "body": "針對你當下處境的簡短實用步驟"
+        },
+        "library": {
+          "title": "資料庫與課程",
+          "body": "短篇文章和循序漸進的課程"
+        },
+        "circles": {
+          "title": "同儕圈子",
+          "body": "有版主帶領的小團體"
+        },
+        "progress": {
+          "title": "進展",
+          "body": "有什麼在改變，什麼對你有幫助"
         }
+      },
+      "kicker": "應用程式指南",
+      "title": "Theralink 如何運作",
+      "subtitle": "免費且私密。有沒有治療師都能用。",
+      "feelHeading": "你現在感覺如何？",
+      "allHeading": "應用程式中的所有功能",
+      "feelings": {
+        "anxious": "焦慮",
+        "overwhelmed": "不堪負荷",
+        "low": "低落",
+        "lonely": "孤單",
+        "overthinking": "想太多",
+        "hardOnMyself": "對自己很嚴苛"
+      },
+      "groups": {
+        "everyDay": "每一天",
+        "hardMoments": "難熬的時刻",
+        "learn": "學習與練習",
+        "people": "人與進展"
       }
+    },
+    "intro": {
+      "safety": "Theralink 不是緊急服務。如果你身處危險，或正在想傷害自己，請開啟「立即取得協助」。"
     }
   },
   "becomeTherapistPage": {
@@ -547,6 +726,76 @@
     "meta": {
       "title": "治療師專區",
       "description": "加入 Theralink 治療師網路——透過 AI 驅動的療程準備、可分配的工具和實時洞察，在療程之間持續支援您的客戶。申請完全免費。"
+    },
+    "v2": {
+      "why": {
+        "prepared": {
+          "title": "有備而來",
+          "body": "每次療程前，先看到對方這一週的摘要。"
+        },
+        "found": {
+          "title": "讓人找到您",
+          "body": "正在尋求協助的人可以找到您。"
+        },
+        "rates": {
+          "title": "費用與時間由您決定",
+          "body": "自訂收費和時程。收入歸您所有。"
+        },
+        "verified": {
+          "title": "經驗證的網絡"
+        }
+      },
+      "how": {
+        "apply": {
+          "title": "申請",
+          "body": "您的資格與背景。約 10 分鐘。"
+        },
+        "review": {
+          "title": "審查",
+          "body": "我們會審查您的申請，通常在 24 小時內完成。"
+        },
+        "verify": {
+          "title": "驗證",
+          "body": "一通簡短的資格確認通話。"
+        },
+        "start": {
+          "title": "開始",
+          "body": "開啟您的主控台，邀請客戶。"
+        }
+      },
+      "needs": {
+        "licensed": "持有執照的治療師、諮商師或心理師",
+        "credentials": "受認可機構核發的資格證明",
+        "experience": "至少 2 年臨床經驗",
+        "remote": "能提供遠距療程"
+      },
+      "plans": {
+        "free": "最多 3 位客戶",
+        "starter": "最多 10 位客戶",
+        "pro": "客戶人數不限，版主培訓方案"
+      },
+      "kicker": "給治療師",
+      "heroLead": "先了解對方這週過得如何，",
+      "heroEm": "再坐下來會談。",
+      "heroSub": "客戶在療程之間簽到，您會收到兩分鐘即可讀完的摘要。不需要額外填寫任何東西。",
+      "heroNote": "免費申請 · 約 10 分鐘",
+      "whyKicker": "為什麼加入",
+      "whyLead": "行政工作更少，",
+      "whyEm": "而不是更多。",
+      "howKicker": "如何運作",
+      "howLead": "從提出申請",
+      "howEm": "到第一位客戶",
+      "needsKicker": "誰可以申請",
+      "needsLead": "您需要",
+      "needsEm": "具備的條件",
+      "pricingKicker": "價格",
+      "pricingLead": "免費開始。",
+      "pricingEm": "隨著業務成長再升級。",
+      "everyPlan": "所有方案皆含：完整主控台、工具、進展追蹤和 AI 療程準備。",
+      "endTitle": "把時間花在治療上，而不是文書作業。",
+      "cta": "開始申請",
+      "perMonth": "／月",
+      "gbp": "價格以英鎊計。可隨時取消。"
     }
   },
   "questionnaireQuestions": {
@@ -621,13 +870,14 @@
   "notFound": {
     "title": "404",
     "message": "抱歉！頁面未找到",
-    "returnHome": "返回首頁"
+    "returnHome": "返回首頁",
+    "linkHelp": "取得危機支援"
   },
   "notificationsPage": {
     "pageTitle": "通知 · Theralink",
     "pageDescription": "所有需要您關注的內容，一目瞭然。",
     "back": "返回",
-    "markAllRead": "全部標記為已讀",
+    "markAllRead": "全部標為已讀",
     "heading": "通知",
     "subheading": "只有真實的事件，我們絕不會因您「不活躍」而打擾您。",
     "catchingUp": "正在為您載入最新內容…",
@@ -637,7 +887,17 @@
     "thisWeek": "本週",
     "earlier": "更早",
     "dismiss": "關閉",
-    "notificationSettings": "通知設定"
+    "notificationSettings": "通知設定",
+    "actions": {
+      "review": "審查",
+      "start": "開始",
+      "reply": "回覆",
+      "viewSession": "查看療程"
+    },
+    "newCount": "{{count}} 則新通知",
+    "noneNew": "沒有新通知",
+    "unread": "未讀",
+    "swipeHint": "向左滑動即可清除一則"
   },
   "oauthCallback": {
     "completing": "正在完成連線…",
@@ -843,11 +1103,11 @@
     "skip": "跳到著陸練習",
     "stepCount": "第 {{current}} / {{total}} 步",
     "groundSteps": [
-      "Name 5 things you can see",
-      "Notice 4 things you can feel, like your feet on the floor",
-      "Listen for 3 things you can hear",
-      "Find 2 things you can smell",
-      "Notice 1 thing you can taste"
+      "說出你看得到的 5 樣東西",
+      "留意你感覺得到的 4 樣東西，例如雙腳踩在地板上",
+      "仔細聽出你聽得到的 3 種聲音",
+      "找出你聞得到的 2 種氣味",
+      "留意你嚐得到的 1 種味道"
     ],
     "takeTime": "慢慢來。準備好了就點一下。",
     "next": "下一步",
@@ -861,9 +1121,152 @@
   },
   "smartSearch": {
     "crisisBody": "如果你可能不安全，隨時都有真人可以立即提供協助。",
-    "getHelp": "立即獲取幫助"
+    "getHelp": "立即獲取幫助",
+    "kindRead": "資料庫",
+    "start": "開始",
+    "metaTitle": "搜尋 | Theralink",
+    "metaDescription": "針對你正在經歷的事，找到合適的協助。",
+    "kindMoment": "時刻",
+    "kindExercise": "練習",
+    "theraDefault": "可以陪我聊聊一件事嗎？",
+    "label": "發生什麼事了？",
+    "placeholder": "發生什麼事了？",
+    "clear": "清除",
+    "emptyTitle": "告訴我們發生了什麼事",
+    "emptyBody": "用你自己的話說。我們會找出最適合開始的地方。",
+    "try1": "前任傳訊息給我了",
+    "try2": "考試前我睡不著",
+    "try3": "主管對我大吼",
+    "try4": "我覺得很孤單",
+    "crisisKicker": "你不必獨自面對",
+    "crisisTitle": "請現在就找一個人談談",
+    "whenSafe": "等你安全了",
+    "reachOne": "聯絡一個人",
+    "reachOneWhy": "讓別人走近你的簡短步驟。",
+    "talkThera": "和 Thera 聊聊這件事",
+    "startHere": "從這裡開始",
+    "alsoFits": "也適合",
+    "noneTitle": "還沒有完全符合的內容",
+    "noneBody": "為它建立一個「時刻」：寫下發生的事，取得簡短實用的步驟。",
+    "makeMoment": "產生我的步驟",
+    "thinking": "正在尋找最適合的內容…",
+    "notQuite": "不太符合？建立你自己的「時刻」",
+    "footnote": "依語意比對，而非逐字比對。你輸入的內容不會被儲存。"
   },
   "selfHarmHelpNote": {
-    "link": "立即獲取幫助"
+    "link": "立即獲取幫助",
+    "body": "謝謝你告訴我們。你值得在這件事上得到支持。"
+  },
+  "profileOverview": {
+    "back": "返回",
+    "focusAreas": "關注領域",
+    "settings": "設定",
+    "subscriptionDetail": "你的計畫",
+    "checkIns": "簽到",
+    "name": "名稱",
+    "app": "應用程式",
+    "practices": "練習"
+  },
+  "back": "返回",
+  "free": {
+    "back": "返回",
+    "yourPlan": "你的計畫"
+  },
+  "therapistSessionCard": {
+    "cancelTitle": "要取消這次療程嗎？",
+    "minutes": "{{count}} 分鐘",
+    "join": "加入視訊",
+    "completed": "已完成",
+    "video": "視訊"
+  },
+  "invitationLink": {
+    "review": "審查",
+    "many": "有 {{count}} 份治療師邀請在等你",
+    "one": "{{name}} 邀請你建立連結",
+    "oneNoName": "一位治療師邀請你建立連結"
+  },
+  "concept": {
+    "navPricing": "價格",
+    "resetStep1": "放慢呼吸",
+    "f": {
+      "c1t": "當下的支持",
+      "c1b": "針對恐慌、想太多、心情低落和失眠夜晚的「此刻」引導練習。",
+      "c2t": "私密又安全",
+      "c2b": "儲存和傳輸時皆加密。你的文字絕不會用來訓練 AI。",
+      "c3t": "用你自己的話記錄進展",
+      "c3b": "看看什麼有幫助，只依你實際寫下和記錄的內容整理。",
+      "c4t": "需要時有真人",
+      "c4bNoCircles": "尋找治療師、連結你已經在看的治療師，或把摘要分享給你的家庭醫師。",
+      "t1t": "客戶管理",
+      "t1b": "在一個畫面總覽您的客戶、療程、筆記和療程之間的作業。"
+    }
+  },
+  "copingPlan": {
+    "saving": "儲存中…",
+    "close": "關閉",
+    "clientHeading": "你的因應計畫",
+    "clientNote": "與你的治療師一起撰寫。{{date}} 更新。",
+    "emergency": "如果你有立即的危險，請使用「取得協助」頁面，或撥打當地緊急電話。",
+    "saveFailed": "無法儲存因應計畫",
+    "saved": "因應計畫已分享給您的客戶",
+    "heading": "個人因應計畫",
+    "sharedNote": "您的客戶可以從「我的治療師」開啟這份計畫。",
+    "emptyNote": "一起為較艱難的時刻擬定計畫。您儲存後，客戶就看得到。",
+    "edit": "查看或編輯計畫",
+    "create": "建立因應計畫",
+    "save": "儲存並分享"
+  },
+  "safetyPlan": {
+    "edit": "編輯",
+    "makeTitle": "製作安全計畫",
+    "makeBody": "最好在比較平靜的日子完成。之後需要時它就在這裡。",
+    "helps": "什麼對我有幫助",
+    "around": "可以陪伴的人和地方",
+    "safer": "讓我的空間更安全",
+    "reasons": "對我重要的事",
+    "title": "我的安全計畫",
+    "people": "我可以打電話的人",
+    "call": "打給 {{name}}"
+  },
+  "getBack": {
+    "edit": "編輯",
+    "thisWeek": "本週",
+    "worthKnowing": "值得留意",
+    "copy": "複製"
+  },
+  "savedNotice": {
+    "title": "已儲存",
+    "open": "開啟"
+  },
+  "homeRail": {
+    "helpTitle": "立即取得協助",
+    "prompt1": "我心裡有很多事",
+    "prompt2": "我覺得焦慮",
+    "prompt3": "我需要換個角度看看",
+    "theraSub": "隨時都在的支持空間。",
+    "hiName": "嗨，{{name}}，你今天感覺如何？",
+    "hi": "嗨，你今天感覺如何？",
+    "message": "傳訊息給 Thera…",
+    "helpSub": "如果你正處於危機或需要立即支持，你並不孤單。",
+    "viewResources": "查看資源"
+  },
+  "languagePicker": {
+    "label": "語言：{{language}}"
+  },
+  "unsaved": {
+    "title": "不儲存就離開嗎？",
+    "bodyWith": "你將失去{{what}}。此操作無法復原。",
+    "body": "你將失去在此寫下的內容。此操作無法復原。",
+    "keepEditing": "繼續編輯",
+    "discard": "捨棄並離開"
+  },
+  "evening": {
+    "eyebrow": "晚間放鬆",
+    "doneTitleName": "今天你做得夠多了。晚安，{{name}}。",
+    "doneTitle": "今天你做得夠多了。晚安。",
+    "doneBody": "現在可以放下手機了。明天重新開始。",
+    "title": "溫柔地結束這一天",
+    "focusClosure": "圍繞你選擇的領域安靜收尾，今晚不再增加功課。",
+    "oneIsEnough": "只選一個就好。今晚這樣就夠了。"
   }
 }

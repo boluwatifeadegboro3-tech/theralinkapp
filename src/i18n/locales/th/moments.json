@@ -845,7 +845,8 @@
     "breatheOut": "หายใจออก",
     "privateNote": "มีแค่คุณเท่านั้นที่เห็นข้อความนี้ เว้นแต่คุณจะเลือกแชร์",
     "next": "ต่อไป",
-    "somethingElse": "อย่างอื่น"
+    "somethingElse": "อย่างอื่น",
+    "talkToThera": "คุยกับ Thera"
   },
   "racing_heart": {
     "headingPlain": "หัวใจกำลังเต้นเร็ว",
@@ -927,6 +928,8 @@
     "skip": "ข้ามการฝึกหายใจ"
   },
   "makeOwn": {
-    "getHelp": "ขอความช่วยเหลือตอนนี้"
+    "getHelp": "ขอความช่วยเหลือตอนนี้",
+    "talkToThera": "คุยกับ Thera",
+    "headingEmphasis": "โมเมนต์"
   }
 }

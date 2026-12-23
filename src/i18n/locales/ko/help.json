@@ -78,5 +78,11 @@
     "warningSigns": "경고 신호",
     "copingStrategies": "대처 전략",
     "supportContacts": "지원 연락처"
+  },
+  "orgSupport": {
+    "title": "소속 조직의 지원",
+    "titleNamed": "{{org}}의 지원",
+    "line": "직원 상담 전화",
+    "contact": "웰빙 담당자"
   }
 }

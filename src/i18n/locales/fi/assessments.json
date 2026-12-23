@@ -133,7 +133,8 @@
       "gad7": "Generalized Anxiety Disorder-7. Validoitu ahdistuksen vakavuuden mittari",
       "who5": "WHO:n hyvinvointi-indeksi. Positiivinen psykologinen hyvinvointi",
       "dass21": "DASS-21. Kolme validoitua osa-asteikkoa yhdessä kattavassa arvioinnissa"
-    }
+    },
+    "back": "Takaisin"
   },
   "clinicalInfo": {
     "phq9": {

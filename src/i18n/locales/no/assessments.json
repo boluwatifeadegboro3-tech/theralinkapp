@@ -133,7 +133,8 @@
       "gad7": "Generalized Anxiety Disorder-7. Validert mål på angstens alvorlighetsgrad",
       "who5": "WHO Wellbeing Index. Positiv psykologisk velvære",
       "dass21": "DASS-21. Tre validerte underskalaer i én omfattende vurdering"
-    }
+    },
+    "back": "Tilbake"
   },
   "clinicalInfo": {
     "phq9": {
@@ -148,7 +149,7 @@
     },
     "who5": {
       "name": "WHO-5",
-      "fullName": "WHO Wellbeing Index",
+      "fullName": "WHOs trivselsindeks",
       "description": "Et validert mål på positiv psykologisk velvære"
     },
     "dass21": {

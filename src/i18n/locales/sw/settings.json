@@ -579,5 +579,19 @@
       "disableFailedTitle": "Imeshindwa kuzima",
       "disabledTitle": "Uthibitisho wa hatua mbili umezimwa"
     }
+  },
+  "privacyPage": {
+    "title": "Faragha",
+    "tryAgain": "Jaribu tena",
+    "checkIns": "Kujisajili",
+    "practices": "Maandishi na mazoezi",
+    "moments": "Nyakati zilizohifadhiwa",
+    "momentsBody": "Mambo uliyonasa ili kuyakumbuka"
+  },
+  "theraPlus": {
+    "notNow": "Usighairi",
+    "yourPlan": "Mpango wako",
+    "saving": "Inahifadhi…",
+    "retry": "Jaribu tena"
   }
 }

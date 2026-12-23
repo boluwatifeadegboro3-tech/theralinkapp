@@ -30,7 +30,29 @@
     "progress": "진행 상황",
     "history": "기록",
     "getHelpNow": "지금 도움 받기",
-    "talkToThera": "이야기 나누기"
+    "talkToThera": "이야기 나누기",
+    "menu": "메뉴",
+    "getSupportNow": "지금 지원받기",
+    "support": "지원",
+    "more": "더보기",
+    "talk": "대화",
+    "writeItOut": "글로 쓰기",
+    "exercises": "도구함",
+    "myTherapist": "내 치료사",
+    "myProgramme": "내 프로그램",
+    "library": "라이브러리",
+    "focusAreas": "집중 영역",
+    "settings": "설정",
+    "group": {
+      "rightNow": "지금 당장",
+      "progress": "나의 진행 상황",
+      "learnOnly": "배우기",
+      "support": "전문가 지원",
+      "personalise": "맞춤 설정",
+      "account": "계정"
+    },
+    "privacy": "개인정보",
+    "therapistConsole": "치료사 콘솔"
   },
   "myTherapist": {
     "title": "내 치료사",
@@ -106,8 +128,57 @@
     "cancelSession": "세션 취소",
     "doneHeading": "완료",
     "requestPanel": {
-      "kicker": "세션 요청"
-    }
+      "kicker": "세션 요청",
+      "kickerMove": "세션 시간 옮기기",
+      "title": "이 시간이 맞나요?",
+      "meta": "{{month}} · 영상 · 50분",
+      "change": "변경",
+      "noteLabel": "전하고 싶은 말이 있나요?",
+      "optional": "선택 사항",
+      "notePlaceholder": "예: 수면에 대해 이야기하고 싶어요",
+      "whatNext": "{{name}} 님이 확인하면 알림을 보내 드려요.",
+      "send": "요청 보내기"
+    },
+    "care": {
+      "more": "더보기",
+      "privacyGroup": "개인정보",
+      "notShared": "아직 공유되지 않음",
+      "updated": "{{date}} 업데이트",
+      "treatment": "치료 계획",
+      "coping": "대처 계획",
+      "privacy": "{{name}} 님이 볼 수 있는 것",
+      "receipts": "영수증",
+      "rate": "{{name}} 님 평가하기",
+      "intakeTitle": "나의 사전 문진표",
+      "intakeSent": "{{date}} 보냄 · 수정",
+      "planGroup": "나의 플랜",
+      "privacyDetail": "{{date}} 이후 기록",
+      "privacyDetailNew": "연결한 시점부터의 기록",
+      "payGroup": "결제 및 피드백",
+      "receiptCount_one": "영수증 {{count}}개",
+      "receiptCount_other": "영수증 {{count}}개",
+      "noReceipts": "아직 없음",
+      "rateDetail": "이름은 절대 표시되지 않아요",
+      "moreHint": "개인정보, 영수증, 평가, 연결 해제"
+    },
+    "therapistSince": "{{month}}부터 함께한 치료사",
+    "message": "메시지",
+    "unread": "읽지 않음",
+    "profile": "프로필",
+    "nextSession": "다음 세션",
+    "nextSessionMeta": "영상 · {{minutes}}분 · {{when}}",
+    "joinNow": "세션 참여",
+    "joinOpens": "시작 10분 전부터 참여 가능",
+    "cancelSessionConfirmTitle": "이 세션을 취소할까요?",
+    "cancelSessionConfirmDesc": "{{name}} 님에게 알림이 전달돼요. 시작까지 24시간이 남지 않은 경우, 결제한 세션은 환불되지 않아요.",
+    "keepSession": "유지하기",
+    "carePlanShort": "케어 플랜",
+    "noTimesShort": "아직 가능한 시간이 없어요. {{name}} 님에게 메시지를 보내 시간을 정해 보세요.",
+    "dueOn": "마감 {{date}}",
+    "fromName": "{{name}} 님이 보냄",
+    "fromNameHeading": "{{name}} 님이 보냄",
+    "markDone": "완료 표시",
+    "bookASession": "세션 예약"
   },
   "actions": {
     "save": "저장",
@@ -178,8 +249,8 @@
   },
   "seo": {
     "landing": {
-      "title": "Theralink - 현대 심리치료를 위한 운영체제",
-      "description": "개인을 위한 사적인 안식처이자 테라피스트를 위한 고성능 내담자 관리 시스템이 하나의 강력한 플랫폼으로 통합되어 있어요."
+      "title": "현대 정신건강 케어를 위한 운영 체제",
+      "description": "모두를 위한 마음 건강 지원. 개인에게는 무료 진정 도구와 가이드 프로그램을, 치료사에게는 세션 사이 케어를, 조직에게는 체계적인 지원을 제공합니다."
     },
     "auth": {
       "title": "로그인 또는 계정 만들기",
@@ -266,10 +337,44 @@
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
     },
     "therapistConsole": {
-      "title": "치료사 콘솔"
+      "title": "치료사 콘솔",
+      "description": "내담자, 세션, 메시지."
     },
     "eveningRitual": {
-      "title": "저녁 마무리"
+      "title": "저녁 마무리",
+      "description": "하루를 마무리하는 짧은 방법."
+    },
+    "reflect": {
+      "title": "글로 쓰기",
+      "description": "조용히 글을 쓰는 곳."
+    },
+    "focusAreas": {
+      "title": "집중 영역",
+      "description": "도움받고 싶은 것을 선택하세요."
+    },
+    "memory": {
+      "title": "나의 기억",
+      "description": "Theralink가 당신에 대해 기억하는 것."
+    },
+    "myTherapist": {
+      "title": "내 치료사",
+      "description": "세션, 메시지, 케어 플랜."
+    },
+    "focusSteps": {
+      "title": "오늘의 단계",
+      "description": "매일 당신을 위해 만든 짧은 단계."
+    },
+    "therapistClient": {
+      "title": "내담자",
+      "description": "치료사 콘솔의 내담자 기록."
+    },
+    "connections": {
+      "title": "연결",
+      "description": "나와 연결된 사람들."
+    },
+    "therapistProfile": {
+      "title": "치료사 프로필",
+      "description": "치료사와 그 작업 방식에 대해 알아보세요."
     }
   },
   "questionnaireQuestions": {
@@ -324,7 +429,7 @@
     }
   },
   "footer": {
-    "brandTagline": "세션 사이의 지원",
+    "brandTagline": "더 안정된 하루를 위한 작은 걸음",
     "colClients": "클라이언트용",
     "colTherapists": "치료사용",
     "colLegal": "법적 고지",
@@ -348,7 +453,10 @@
     "linkAiTransparency": "AI 투명성",
     "linkDpia": "DPIA",
     "linkIncidentResponse": "사고 대응",
-    "linkMentalHealthApp": "앱 소개"
+    "linkMentalHealthApp": "앱 소개",
+    "linkMentalHealthGuides": "정신건강 가이드",
+    "linkGuide": "사용 안내",
+    "linkGetHelp": "위기 지원"
   },
   "contactPage": {
     "title": "문의하기",
@@ -362,9 +470,20 @@
     "openTicket": "지원 티켓 열기",
     "dangerLead": "지금 위험한 상황인가요?",
     "quick": {
-      "orgsTitle": "조직용"
+      "orgsTitle": "조직용",
+      "faqTitle": "자주 묻는 질문",
+      "faqBody": "Theralink 이용 방법.",
+      "trustTitle": "개인정보 보호 및 보안",
+      "trustBody": "신뢰 센터.",
+      "orgsBody": "팀과 학교를 위한 플랜."
     },
-    "dangerLink": "지금 도움 받기"
+    "dangerLink": "지금 도움 받기",
+    "kicker": "문의",
+    "title1": "도와드리려고",
+    "title2": "여기 있어요.",
+    "emailBody": "질문, 의견 또는 제휴 문의.",
+    "emailUs": "이메일 보내기",
+    "quickTitle": "빠른 답변"
   },
   "unsubscribePage": {
     "title": "Theralink 이메일 구독 해지",
@@ -448,8 +567,8 @@
         "description": "전문적이고 지속적인 지원을 위해 검증된 치료사와 연결하세요."
       },
       "stabilitySprint": {
-        "title": "안정화 스프린트",
-        "description": "안정과 건강한 일상 습관을 다시 세우는 집중적인 7일 프로그램이에요."
+        "title": "막막함에서 벗어나는 일주일",
+        "description": "선택해서 참여하는 7일 과정: 하루에 질문 하나와 실천 단계 하나."
       },
       "getHelp": {
         "title": "도움 받기",
@@ -483,12 +602,68 @@
       "crisisLink": "지금 도움 받기",
       "items": {
         "getHelp": {
-          "title": "지금 도움 받기"
+          "title": "지금 도움 받기",
+          "body": "거주 국가의 위기 상담 전화"
         },
         "findTherapist": {
-          "title": "치료사 찾기"
+          "title": "치료사 찾기",
+          "body": "검증된 치료사, 원할 때만"
+        },
+        "toolkit": {
+          "title": "도구함",
+          "body": "CBT, ACT, DBT 기반 연습"
+        },
+        "checkIn": {
+          "title": "체크인",
+          "body": "마음에 있는 것을 적어 보세요. 1분 정도면 돼요."
+        },
+        "focus": {
+          "title": "오늘의 포커스",
+          "body": "당신을 위해 고른 작은 단계 두세 가지"
+        },
+        "thera": {
+          "title": "Thera와 대화하기",
+          "body": "언제든 함께 생각을 정리해요"
+        },
+        "moments": {
+          "title": "모먼트",
+          "body": "지금 겪는 일을 위한 짧고 실용적인 단계"
+        },
+        "library": {
+          "title": "라이브러리와 과정",
+          "body": "짧은 읽을거리와 단계별 과정"
+        },
+        "circles": {
+          "title": "동료 서클",
+          "body": "중재자가 있는 소규모 그룹"
+        },
+        "progress": {
+          "title": "진행 상황",
+          "body": "무엇이 달라지고 있는지, 무엇이 도움이 되는지"
         }
+      },
+      "kicker": "앱 안내",
+      "title": "Theralink 이용 방법",
+      "subtitle": "무료이며 비공개예요. 치료사가 있어도, 없어도 괜찮아요.",
+      "feelHeading": "지금 기분이 어떠세요?",
+      "allHeading": "앱의 모든 기능",
+      "feelings": {
+        "anxious": "불안해요",
+        "overwhelmed": "벅차요",
+        "low": "가라앉아요",
+        "lonely": "외로워요",
+        "overthinking": "생각이 많아요",
+        "hardOnMyself": "나에게 엄격해요"
+      },
+      "groups": {
+        "everyDay": "매일",
+        "hardMoments": "힘든 순간",
+        "learn": "배우고 연습하기",
+        "people": "사람과 진행 상황"
       }
+    },
+    "intro": {
+      "safety": "Theralink는 응급 서비스가 아닙니다. 위험한 상황이거나 자해를 생각하고 있다면 '지금 도움 받기'를 여세요."
     }
   },
   "becomeTherapistPage": {
@@ -577,7 +752,77 @@
     "accessRemovedTitle": "치료사 접근 권한이 제거되었습니다",
     "accessRemovedExplanation": "치료사 콘솔 접근 권한이 제거되었습니다. 클라이언트로 계속 Theralink를 사용하거나 문의 사항이 있으면 연락해 주세요.",
     "statusCheckFailed": "신청을 확인하는 중 문제가 발생했습니다. 연결 문제이거나 저희 쪽 문제일 수 있습니다.",
-    "tryAgain": "다시 시도"
+    "tryAgain": "다시 시도",
+    "v2": {
+      "why": {
+        "prepared": {
+          "title": "준비된 상태로 시작하기",
+          "body": "내담자의 한 주를 세션 전마다 요약해 드려요."
+        },
+        "found": {
+          "title": "나를 알리기",
+          "body": "도움을 찾는 사람들이 당신을 찾을 수 있어요."
+        },
+        "rates": {
+          "title": "요금도 시간도 내가 정하기",
+          "body": "상담료와 일정을 직접 정하세요. 수익은 그대로 가져가세요."
+        },
+        "verified": {
+          "title": "검증된 네트워크"
+        }
+      },
+      "how": {
+        "apply": {
+          "title": "지원",
+          "body": "자격과 경력. 약 10분."
+        },
+        "review": {
+          "title": "검토",
+          "body": "보통 24시간 이내에 지원서를 확인해요."
+        },
+        "verify": {
+          "title": "확인",
+          "body": "짧은 자격 확인 통화."
+        },
+        "start": {
+          "title": "시작",
+          "body": "콘솔을 열고 내담자를 초대하세요."
+        }
+      },
+      "needs": {
+        "licensed": "면허를 가진 치료사, 상담사 또는 심리학자",
+        "credentials": "인정받는 기관에서 취득한 자격",
+        "experience": "최소 2년의 임상 경력",
+        "remote": "원격 세션 제공 가능"
+      },
+      "plans": {
+        "free": "내담자 최대 3명",
+        "starter": "내담자 최대 10명",
+        "pro": "내담자 무제한, 중재자 프로그램"
+      },
+      "kicker": "치료사를 위해",
+      "heroLead": "내담자가 자리에 앉기 전에,",
+      "heroEm": "그 한 주가 어땠는지 알 수 있어요.",
+      "heroSub": "내담자는 세션 사이에 체크인하고, 당신은 2분 분량의 요약을 받아요. 추가로 작성할 것은 없어요.",
+      "heroNote": "무료 지원 · 약 10분",
+      "whyKicker": "함께해야 하는 이유",
+      "whyLead": "행정 업무는 늘리지 않고,",
+      "whyEm": "오히려 줄여요.",
+      "howKicker": "이용 방법",
+      "howLead": "지원서 제출부터",
+      "howEm": "첫 내담자까지",
+      "needsKicker": "지원 자격",
+      "needsLead": "지원에",
+      "needsEm": "필요한 것",
+      "pricingKicker": "요금",
+      "pricingLead": "무료로 시작하고,",
+      "pricingEm": "성장에 맞춰 업그레이드하세요.",
+      "everyPlan": "모든 플랜: 전체 콘솔, 도구, 진행 상황 추적, AI 세션 준비.",
+      "endTitle": "서류 작업이 아니라 치료에 시간을 쓰세요.",
+      "cta": "지원 시작하기",
+      "perMonth": "/월",
+      "gbp": "가격은 GBP 기준이에요. 언제든 해지할 수 있어요."
+    }
   },
   "lensToggle": {
     "ariaLabel": "집중하고 있는 항목으로 필터링",
@@ -600,13 +845,14 @@
   "notFound": {
     "message": "이런! 페이지를 찾을 수 없어요",
     "returnHome": "홈으로 돌아가기",
-    "title": "404"
+    "title": "404",
+    "linkHelp": "위기 지원 받기"
   },
   "notificationsPage": {
     "pageTitle": "알림 · Theralink",
     "pageDescription": "주목해야 할 모든 것을 한곳에서 확인하세요.",
     "back": "뒤로",
-    "markAllRead": "모두 읽음으로 표시",
+    "markAllRead": "모두 읽음 표시",
     "heading": "알림",
     "subheading": "실제로 일어난 일만 알려드려요. 아무 일도 없다고 메시지를 보내지는 않아요.",
     "catchingUp": "불러오는 중…",
@@ -616,7 +862,17 @@
     "thisWeek": "이번 주",
     "earlier": "이전",
     "dismiss": "닫기",
-    "notificationSettings": "알림 설정"
+    "notificationSettings": "알림 설정",
+    "actions": {
+      "review": "검토",
+      "start": "시작",
+      "reply": "답장",
+      "viewSession": "세션 보기"
+    },
+    "newCount": "새 알림 {{count}}개",
+    "noneNew": "새 알림 없음",
+    "unread": "읽지 않음",
+    "swipeHint": "왼쪽으로 밀어 하나씩 지우세요"
   },
   "oauthCallback": {
     "completing": "연결을 완료하는 중…",
@@ -777,7 +1033,11 @@
     "adminConsoleAriaLabel": "관리자 콘솔",
     "openMenuAriaLabel": "메뉴 열기",
     "settings": "설정",
-    "signOut": "로그아웃"
+    "signOut": "로그아웃",
+    "searchOpen": "검색",
+    "searchClear": "지우기",
+    "searchLabel": "도구와 자료 검색",
+    "searchPlaceholder": "자료, 도구 등 무엇이든 검색하세요..."
   },
   "installPrompt": {
     "inlineTitle": "휴대폰에 앱 설치하기",
@@ -863,9 +1123,223 @@
   "smartSearch": {
     "crisisBody": "안전하지 않을 수도 있다면, 언제든 지금 바로 실제 사람이 도와줄 수 있습니다.",
     "getHelp": "지금 도움 받기",
-    "talkThera": "Thera와 이야기 나누기"
+    "talkThera": "Thera와 이야기 나누기",
+    "kindRead": "라이브러리",
+    "start": "시작",
+    "metaTitle": "검색 | Theralink",
+    "metaDescription": "지금 겪고 있는 일에 맞는 도움을 찾아보세요.",
+    "kindMoment": "모먼트",
+    "kindExercise": "연습",
+    "theraDefault": "이야기를 좀 나눠 볼까요?",
+    "label": "무슨 일이 있나요?",
+    "placeholder": "무슨 일이 있나요?",
+    "clear": "지우기",
+    "emptyTitle": "무슨 일인지 알려 주세요",
+    "emptyBody": "편한 말로 적어 주세요. 시작하기 가장 좋은 곳을 찾아 드려요.",
+    "try1": "전 연인에게서 메시지가 왔어요",
+    "try2": "시험을 앞두고 잠이 안 와요",
+    "try3": "상사가 나에게 소리를 질렀어요",
+    "try4": "외로워요",
+    "crisisKicker": "혼자 감당하지 않아도 돼요",
+    "crisisTitle": "지금 바로 사람과 이야기해 주세요",
+    "whenSafe": "안전해진 다음에",
+    "reachOne": "한 사람에게 연락하기",
+    "reachOneWhy": "누군가에게 마음을 여는 짧은 단계예요.",
+    "startHere": "여기서 시작하기",
+    "alsoFits": "이것도 맞을 수 있어요",
+    "noneTitle": "아직 딱 맞는 것이 없어요",
+    "noneBody": "이에 맞는 모먼트를 만들어 보세요. 무슨 일인지 적으면 짧고 실용적인 단계를 받을 수 있어요.",
+    "makeMoment": "나의 단계 만들기",
+    "thinking": "가장 잘 맞는 것을 찾는 중…",
+    "notQuite": "원하던 것이 아닌가요? 나만의 모먼트 만들기",
+    "footnote": "똑같은 단어가 아니라 의미로 찾았어요. 입력한 내용은 저장되지 않아요."
   },
   "selfHarmHelpNote": {
-    "link": "지금 도움 받기"
+    "link": "지금 도움 받기",
+    "body": "말해 주셔서 감사해요. 당신은 이 일에 도움을 받을 자격이 있어요."
+  },
+  "profileOverview": {
+    "back": "뒤로",
+    "focusAreas": "집중 영역",
+    "settings": "설정",
+    "subscriptionDetail": "나의 플랜",
+    "checkIns": "체크인",
+    "name": "이름",
+    "app": "앱",
+    "practices": "연습",
+    "you": "나",
+    "focusNone": "아직 선택하지 않음",
+    "focusMany": "{{first}} 외 {{count}}개",
+    "nameFailed": "이름을 저장하지 못했어요",
+    "daysWith": "함께한 날",
+    "since": "{{date}}부터 Theralink와 함께",
+    "addName": "이름 추가",
+    "email": "이메일",
+    "settingsDetail": "알림, 개인정보, 언어",
+    "subscription": "구독",
+    "help": "도움말 및 지원",
+    "signOut": "로그아웃",
+    "editName": "이름",
+    "cancel": "취소",
+    "save": "저장"
+  },
+  "back": "뒤로",
+  "free": {
+    "back": "뒤로",
+    "yourPlan": "나의 플랜"
+  },
+  "therapistSessionCard": {
+    "cancelTitle": "이 세션을 취소할까요?",
+    "minutes": "{{count}}분",
+    "join": "영상 참여",
+    "video": "영상"
+  },
+  "invitationLink": {
+    "review": "검토",
+    "many": "치료사 초대 {{count}}건이 기다리고 있어요",
+    "one": "{{name}} 님이 연결을 초대했어요",
+    "oneNoName": "치료사가 연결을 초대했어요"
+  },
+  "concept": {
+    "navPricing": "요금",
+    "f": {
+      "c1t": "그 순간의 지원",
+      "c1b": "공황, 생각 과잉, 가라앉은 기분, 잠 못 드는 밤을 위한 '지금 당장' 안내 연습.",
+      "c2t": "비공개이며 안전함",
+      "c2b": "저장 중에도 전송 중에도 암호화돼요. 당신의 말은 AI 학습에 절대 사용되지 않아요.",
+      "c3t": "나만의 말로 보는 진행 상황",
+      "c3b": "실제로 작성하고 기록한 것만을 바탕으로 무엇이 도움이 되는지 확인하세요.",
+      "c4t": "필요할 때 만나는 실제 사람",
+      "c4bNoCircles": "치료사를 찾거나, 이미 만나는 치료사를 연결하거나, 주치의와 요약을 공유하세요.",
+      "t1t": "내담자 관리",
+      "t1b": "내담자, 세션, 메모, 세션 사이 작업을 한눈에.",
+      "t2t": "안전하고 규정 준수",
+      "t2b": "AES-256 암호화, 엄격한 접근 규칙, GDPR에 맞춘 데이터 처리.",
+      "t3t": "실행으로 이어지는 인사이트",
+      "t3b": "내담자가 실제로 기록한 내용으로 만든 세션 전 요약.",
+      "t4t": "어떤 환경에도 유연하게",
+      "t4b": "개인 치료사, 그룹 진료소, 조직을 위해 설계했어요."
+    },
+    "featuresEyebrow": "더 사람다운 방식",
+    "featuresTitle": "더 나은 정신건강 케어에 필요한 모든 것",
+    "featuresSub": "통합된 도구. 의미 있는 인사이트. 모두를 위한 더 연결된 경험.",
+    "forProviders": "전문가용",
+    "navProviders": "전문가용",
+    "forOrganisations": "조직용",
+    "navOrganisations": "조직용",
+    "previewNoteFeatures": "Theralink의 예시 화면.",
+    "cardBreathing": "호흡 연습",
+    "breatheIn": "들이마시기",
+    "resetStep1": "호흡 늦추기",
+    "resetStep2": "보이는 것 5가지 말하기",
+    "resetStep3": "작은 다음 단계 하나 고르기",
+    "cardReset": "60초 리셋",
+    "cardReflection": "세션 사이 메모",
+    "cardReflectionText": "오늘 도움이 된 것과 다음 세션에서 나누고 싶은 것.",
+    "cardReflectionNote": "당신만 볼 수 있어요. 원할 때만 공유하세요."
+  },
+  "safetyPlan": {
+    "edit": "수정",
+    "makeTitle": "안전 계획 만들기",
+    "makeBody": "마음이 더 차분한 날에 하는 것이 좋아요. 그러면 필요할 때 언제든 여기에 있어요.",
+    "helps": "나에게 도움이 되는 것",
+    "around": "함께 있을 사람과 장소",
+    "safer": "내 공간을 더 안전하게 하기",
+    "reasons": "내게 소중한 것",
+    "title": "나의 안전 계획",
+    "people": "전화할 수 있는 사람",
+    "call": "{{name}}에게 전화"
+  },
+  "getBack": {
+    "edit": "수정",
+    "thisWeek": "이번 주",
+    "worthKnowing": "알아 두면 좋은 점",
+    "copy": "복사",
+    "reading": "작성한 내용을 읽는 중…",
+    "title": "돌려받는 것",
+    "standsOut": "눈에 띄는 점",
+    "copied": "복사됨",
+    "doneEditing": "완료"
+  },
+  "savedNotice": {
+    "title": "저장됨",
+    "open": "미해결"
+  },
+  "copingPlan": {
+    "close": "닫기",
+    "saving": "저장 중…",
+    "clientHeading": "나의 대처 계획",
+    "clientNote": "치료사와 함께 작성했어요. {{date}} 업데이트.",
+    "emergency": "즉각적인 위험에 처해 있다면 '도움 받기' 페이지를 이용하거나 지역 응급 번호로 전화하세요.",
+    "saveFailed": "대처 계획을 저장하지 못했어요",
+    "saved": "대처 계획을 내담자와 공유했어요",
+    "heading": "개인 대처 계획",
+    "sharedNote": "내담자는 '내 치료사'에서 이 계획을 열 수 있어요.",
+    "emptyNote": "더 힘든 순간을 위한 계획을 함께 작성하세요. 저장하면 내담자가 볼 수 있어요.",
+    "edit": "계획 보기 또는 수정",
+    "create": "대처 계획 만들기",
+    "save": "저장하고 공유"
+  },
+  "homeRail": {
+    "helpTitle": "지금 도움 받기",
+    "prompt1": "마음이 복잡해요",
+    "prompt2": "불안해요",
+    "prompt3": "다른 시각이 필요해요",
+    "theraSub": "언제든 기댈 수 있는 공간.",
+    "hiName": "{{name}} 님, 안녕하세요. 오늘 기분은 어떠세요?",
+    "hi": "안녕하세요, 오늘 기분은 어떠세요?",
+    "message": "Thera에게 메시지…",
+    "helpSub": "위기 상황이거나 즉각적인 지원이 필요하다면, 당신은 혼자가 아니에요.",
+    "viewResources": "지원 자료 보기"
+  },
+  "languagePicker": {
+    "label": "언어: {{language}}"
+  },
+  "unsaved": {
+    "title": "저장하지 않고 나갈까요?",
+    "bodyWith": "{{what}}이(가) 사라져요. 되돌릴 수 없어요.",
+    "body": "여기에 작성한 내용이 사라져요. 되돌릴 수 없어요.",
+    "keepEditing": "계속 작성하기",
+    "discard": "버리고 나가기"
+  },
+  "evening": {
+    "eyebrow": "저녁 마무리",
+    "doneTitleName": "오늘은 이만하면 충분해요. {{name}} 님, 잘 자요.",
+    "doneTitle": "오늘은 이만하면 충분해요. 잘 자요.",
+    "doneBody": "이제 휴대폰을 내려놓아도 돼요. 내일은 새로 시작해요.",
+    "title": "하루를 부드럽게 마무리하기",
+    "focusClosure": "오늘 밤에는 더 애쓰지 않고, 선택한 영역을 중심으로 조용히 마무리해요.",
+    "oneIsEnough": "하나만 고르세요. 오늘 밤은 그것으로 충분해요."
+  },
+  "quoteBand": {
+    "text": "\"세션 사이에는 내담자에게 더 나은 지원을. 치료사에게는 더 적은 부담을.\"",
+    "attr": "Theralink의 약속"
+  },
+  "emailAllNotifications": {
+    "saveFailed": "설정을 저장하지 못했어요",
+    "label": "알림을 이메일로 받기",
+    "desc": "알림에 새로운 것이 올 때마다 이메일을 받아요."
+  },
+  "chatConcept": {
+    "welcome": "안녕하세요, Thera예요.",
+    "introductionShort": "마음에 있는 것이 무엇이든 듣고 도와드릴게요.",
+    "urgentTitle": "긴급한 지원이 필요하신가요?",
+    "urgentDescription": "위기 상황이거나 안전하지 않다고 느끼면 즉시 도움을 요청해 주세요.",
+    "getHelp": "지금 도움 받기",
+    "placeholder": "마음에 있는 것을 나눠 주세요..."
+  },
+  "addClients": {
+    "byEmail": "이메일로 초대",
+    "shareLink": "초대 링크 공유",
+    "import": "목록 가져오기",
+    "title": "내담자 추가",
+    "linkTitle": "내 초대 링크",
+    "linkDesc": "상대방이 당신과 연결되는 링크나 코드를 공유하세요."
+  },
+  "assignmentOutcome": {
+    "completedOn": "{{date}} 완료",
+    "score": "점수 {{score}} · {{severity}}",
+    "noScore": "과제로 내준 이후 저장된 설문 답변이 없어요.",
+    "noNote": "내담자가 남긴 메모가 없어요."
   }
 }

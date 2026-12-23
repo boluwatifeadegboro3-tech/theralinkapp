@@ -4,9 +4,9 @@
     "audienceAriaLabel": "Välj målgrupp. tryck på en flik för att byta",
     "audienceTherapist": "Jag är terapeut",
     "audienceClient": "Jag vill förbättra mitt välmående",
-    "headlineClient": "Stöd för mentalt välmående, <1>alltid inom räckhåll</1>.",
+    "headlineClient": "Stöd för psykiskt välmående, <1>alltid nära till hands</1>.",
     "headlineTherapist": "<1>Stöd</1> dina klienter. <2>Förenkla</2> din praktik. <3>Väx</3> din räckvidd.",
-    "sublineClient": "Praktiska terapeutiska verktyg, guidade program, egenhjälpsresurser och tillgång till professionellt stöd, samlat på ett privat ställe.",
+    "sublineClient": "Praktiska terapeutiska verktyg, vägledda program, självhjälpsresurser och tillgång till professionellt stöd, samlat på ett privat ställe.",
     "sublineTherapist": "Håll kontakten med dina klienter mellan sessioner, minska administration och gör det lättare för nya klienter att hitta dig.",
     "ctaTherapist": "Skapa ditt terapeutkonto →",
     "ctaClient": "Starta min resa mot välmående →",
@@ -14,7 +14,8 @@
     "signInToAccount": "Logga in på ditt konto",
     "trustPrivate": "Privat och säkert",
     "trustFree": "Gratis, inget kreditkort",
-    "trustAvailable": "Tillgängligt i hela världen"
+    "trustAvailable": "Tillgängligt i hela världen",
+    "chooseOne": "Välj en att börja med"
   },
   "nav": {
     "howItWorks": "Så fungerar det",
@@ -137,7 +138,8 @@
   "founder": {
     "title": "Varför jag byggde Theralink",
     "text": "Jag byggde Theralink efter att ha sett hur mycket terapeutiskt arbete som sker utanför terapirummet. Mitt mål är enkelt: hjälpa terapeuter stödja klienter mellan sessioner utan att öka arbetsbördan.",
-    "attribution": "Sam Tife, grundare"
+    "attribution": "Sam Tife, grundare",
+    "thisWeek": "Denna vecka"
   },
   "emailCapture": {
     "placeholder": "Din e-postadress",
@@ -171,7 +173,7 @@
     },
     "q6": {
       "question": "Är Theralink en krisjourtjänst?",
-      "answer": "Nej. Theralink stödjer klienter mellan sessioner men är inte en ersättning för terapi eller akutvård. Om du eller en klient befinner sig i en krissituation, använd <help>lokala akutresurser</help>."
+      "answer": "Nej. Theralink stödjer klienter mellan sessionerna men ersätter inte terapi eller akutvård, och ingen övervakar vad klienter skriver. Om en ansluten klient använder språk som tyder på kris får du en notis, men det är inte en varning i realtid. Om du eller en klient är i kris, använd <help>lokala akutresurser</help>."
     },
     "client": {
       "subheading": "Allt du kanske undrar innan du börjar.",
@@ -181,19 +183,19 @@
       },
       "q2": {
         "question": "Är det verkligen gratis?",
-        "answer": "Ja. Theralink är gratis för dig att använda. Terapeuter betalar för plattformen, inte klienter."
+        "answer": "Ja. Allt i Theralink är gratis, med upp till 100 svar om dagen från Thera, vår AI-följeslagare. Vill du ha mer är Thera Plus ett tillval som ger upp till 1 000 om dagen för £4.99 i månaden. En terapeut kan ta betalt för sina sessioner."
       },
       "q3": {
         "question": "Är min information privat?",
-        "answer": "Dina incheckningar och dagboksanteckningar är krypterade och privata som standard. Du väljer vad, om något, som ska delas med en ansluten terapeut. Läs vår fullständiga <privacy>integritetspolicy</privacy> för detaljer."
+        "answer": "Dina incheckningar och dagboksinlägg är krypterade. Om du ansluter en terapeut ser hen din aktivitet, och du kan stänga av allt som du hellre vill hålla privat. Läs vår fullständiga <privacy>integritetspolicy</privacy> för detaljer."
       },
       "q4": {
         "question": "Kan jag ansluta till min egen terapeut?",
-        "answer": "Om din terapeut använder Theralink kan du koppla ihop era konton så att de kan se vad du väljer att dela. Om inte kan du fortfarande använda Theralink helt på egen hand."
+        "answer": "Om din terapeut använder Theralink kan ni ansluta era konton så att terapeuten ser dina incheckningar, texter och övningar. Du kan stänga av allt som du hellre vill hålla privat. Om inte kan du ändå använda Theralink helt på egen hand."
       },
       "q5": {
         "question": "Vad om jag behöver prata med någon just nu?",
-        "answer": "Theralink är inte en krisjourtjänst. Om du eller någon annan är i omedelbar fara, använd <help>lokala akutresurser</help>. Theralink kan hjälpa dig hitta dem för ditt land."
+        "answer": "Theralink är ingen kristjänst, och ingen övervakar den. Om du eller någon annan är i omedelbar fara, använd <help>lokala akutresurser</help>. Theralink kan hjälpa dig hitta dem i ditt land."
       },
       "q6": {
         "question": "Kan jag radera mina uppgifter?",
@@ -413,10 +415,10 @@
     "bullets": {
       "daysStopBlurring": {
         "title": "Praktiska verktyg för verkliga stunder",
-        "body": "guidade övningar hämtade från KBT, ACT och DBT för ångest, överväldigande känslor, nedstämdhet och stress."
+        "body": "vägledda övningar från KBT, ACT och DBT för ångest, överväldigande känslor, nedstämdhet och stress."
       },
       "noticePatterns": {
-        "title": "Guidade program och resurser",
+        "title": "Vägledda program och resurser",
         "body": "strukturerade spår och läsning som bygger färdigheter steg för steg, i din egen takt."
       },
       "hardMomentsSomewhere": {
@@ -425,7 +427,7 @@
       },
       "notAlone": {
         "title": "Professionellt stöd när du vill ha det",
-        "body": "hitta en terapeut, eller anslut den du redan ser, så att vården fortsätter mellan sessioner."
+        "body": "hitta en terapeut, eller anslut den du redan går hos, så att vården fortsätter mellan sessionerna."
       },
       "startToFeelBetter": {
         "title": "Du börjar må bättre",
@@ -479,7 +481,40 @@
       "terms": "Användarvillkor"
     },
     "questionsPrefix": "Frågor om integritet eller säkerhet? Mejla",
-    "disclaimer": "Denna sida underhålls av Theralink-teamet för att besvara vanliga frågor om säkerhet och integritet gällande plattformen. Den beskriver våra egna rutiner och är inte en oberoende certifiering eller granskning."
+    "disclaimer": "Denna sida underhålls av Theralink-teamet för att besvara vanliga frågor om säkerhet och integritet gällande plattformen. Den beskriver våra egna rutiner och är inte en oberoende certifiering eller granskning.",
+    "emailUs": "Mejla oss",
+    "promises": {
+      "encrypted": "Krypterat, både vid överföring och lagring",
+      "noTraining": "Används aldrig för att träna AI",
+      "youChoose": "Du väljer vem som får se det",
+      "delete": "Radera det när du vill"
+    },
+    "learn": {
+      "security": {
+        "title": "Säkerhet och integritet",
+        "body": "Så skyddas dina data."
+      },
+      "clinical": {
+        "title": "Klinisk evidens",
+        "body": "Forskningen bakom verktygen."
+      },
+      "ai": {
+        "title": "Så används AI",
+        "body": "Vad den gör, och aldrig gör."
+      },
+      "compliance": {
+        "title": "Integritet och regelefterlevnad",
+        "body": "GDPR och regionala detaljer."
+      }
+    },
+    "kicker": "Förtroendecenter",
+    "title1": "Din integritet,",
+    "title2": "i klartext.",
+    "subtitle": "Så skyddar vi det mest personliga du delar.",
+    "learnTitle": "Läs mer",
+    "docsTitle": "Dokument",
+    "askTitle": "Frågor om dina data?",
+    "askBody": "Mejla oss så återkommer vi."
   },
   "organisationsPage": {
     "metaTitle": "Theralink för organisationer",
@@ -542,16 +577,171 @@
     "finalHeading": "Ta med Theralink till din organisation",
     "finalBody": "Theralink är inte en akutjourtjänst. Medlemmar visas alltid lokala vägar till akut hjälp.",
     "v2": {
-      "step2Title": "Bjud in dina medarbetare"
+      "step2Title": "Bjud in dina medarbetare",
+      "privacyLabel": "Integritet",
+      "howLabel": "Så fungerar det",
+      "priceLabel": "Priser",
+      "privacyLink": "Översikt över säkerhet och integritet",
+      "ctaJoin": "Jag har en inbjudningskod",
+      "whoUniversities": "Universitet",
+      "whoWorkplaces": "Arbetsplatser",
+      "whoPublic": "NHS och offentlig sektor",
+      "getMomentTitle": "Hjälp i stunden",
+      "getMomentBody": "Vägledda steg för de svåraste minuterna.",
+      "getTrendsTitle": "Teamtrender",
+      "getTrendsBody": "Bara totalsiffror. Små grupper döljs.",
+      "getCareTitle": "Riktig vård",
+      "getCareBody": "En väg till en legitimerad terapeut.",
+      "getSeatsTitle": "Enkla platser",
+      "getSeatsBody": "Bjud in med en kod. Lägg till platser när som helst.",
+      "step1Title": "Kom igång",
+      "step1Body": "Namn, typ och antal platser. Ungefär 2 minuter.",
+      "step2Body": "Dela en kod. Varje person går med privat.",
+      "step3Title": "Se vad som hjälper",
+      "step3Body": "Teamtrender varje vecka, aldrig enskilda inlägg.",
+      "privacy1": "Ledare ser bara totalsiffror, aldrig inlägg",
+      "privacy2": "Krypterat. Används aldrig för att träna AI.",
+      "privacy3": "Personuppgiftsbiträdesavtal och DPIA finns klara",
+      "navLabel": "Huvudmeny",
+      "signIn": "Logga in",
+      "headingA": "Välmåendestöd som era medarbetare",
+      "headingB": "faktiskt kommer att använda.",
+      "trust": "Klart på några minuter · Från £99 i månaden · Avsluta när som helst",
+      "whoTitle": "Byggt för",
+      "whoAccent": "er gemenskap",
+      "getLabel": "Det här får ni",
+      "getTitle": "Allt på",
+      "getAccent": "ett privat ställe",
+      "howTitle": "Igång",
+      "howAccent": "i dag",
+      "priceUnit": "i månaden för 10 personer",
+      "priceMore": "Upp till 250 personer från £5.20 per person. Större team £5.50 per person.",
+      "seePlans": "Se alla planer",
+      "privacyTitle": "Deras välmående förblir",
+      "privacyAccent": "deras.",
+      "finalA": "Ta med Theralink till",
+      "finalB": "er organisation",
+      "notEmergency": "Theralink är ingen räddningstjänst. Medlemmar ser alltid lokala krislinjer.",
+      "sub": "Snabb hjälp i svåra stunder, dagliga verktyg och en väg till riktig vård. Ni ser teamtrender, aldrig någons inlägg.",
+      "whoLabel": "Vem det är för"
     }
   },
   "clientLanding": {
     "forTherapists": "Jag är terapeut",
     "forOrganisations": "För organisationer",
     "orgsTitle": "För organisationer",
-    "endTitle": "Du behöver inte"
+    "endTitle": "Du behöver inte",
+    "therapistsTitle": "För terapeuter",
+    "howItWorks": "Så fungerar det",
+    "tileStress": "Stress",
+    "tileSleep": "Sömn",
+    "p1": "Krypterat. Används aldrig för att träna AI.",
+    "tileLowMood": "Nedstämdhet",
+    "tileAnxiety": "Ångest",
+    "p2": "Du väljer vem som får se det.",
+    "p3": "Radera det när du vill.",
+    "forMe": "För mig",
+    "chooseOne": "Välj en att börja med",
+    "title1": "Stöd för psykiskt välmående,",
+    "title2": "alltid nära till hands.",
+    "subtitle": "För tankespiralen klockan 2 på natten, söndagsångesten och dagarna du inte kan sätta ord på. Hjälp på två minuter och färdigheter som stannar hos dig.",
+    "startFree": "Börja gratis",
+    "mind1": "Vad du än",
+    "mind2": "bär på.",
+    "crisisLead": "Behöver du hjälp nu?",
+    "crisisLink": "Få krisstöd",
+    "private1": "Dina tankar är dina.",
+    "private2": "Punkt slut.",
+    "protect": "Så skyddar vi dig",
+    "therapistsBody": "Se hur klienterna har det mellan sessionerna.",
+    "orgsBody": "Riktigt stöd för personal och studenter.",
+    "seeMore": "Se mer",
+    "endTitle2": "bära det ensam.",
+    "w1Short": "Praktiska steg vid panik, snurrande tankar, ilska eller en sömnlös natt.",
+    "w2Short": "En incheckning på 30 sekunder och ett steg byggt kring det du vill ha hjälp med.",
+    "w3Short": "Terapeuten skickar övningar och ser bara det du väljer att dela.",
+    "freeSmall": "Inget kort. Ingen reklam.",
+    "hw4BodyCbt": "Thera är AI-följeslagaren som vet vad du valt. Den hjälper dig att komma fram till vad du ska säga, vad du ska göra härnäst och vilken KBT-, ACT- eller DBT-övning som passar.",
+    "endFree": "Gratis för dig. Inte en provperiod.",
+    "whatLeadSteps": "Steg i verkliga livet som hjälper dig att må bättre, oavsett om det gäller ett uppbrott, ångest, stress eller något annat du går igenom. Använd det på egen hand eller tillsammans med terapi."
   },
   "therapistLanding": {
-    "trust1": "Privat och säkert"
+    "trust1": "Privat och säkert",
+    "f2Title": "Bli hittad",
+    "f2Body": "Människor som söker hjälp kan hitta dig.",
+    "title1": "Vet hur deras vecka varit,",
+    "title2": "innan de ens satt sig.",
+    "get1": "Mindre administration,",
+    "get2": "inte mer.",
+    "w2When": "Mellan sessionerna",
+    "trustLink": "Förtroendecenter",
+    "p1": "Krypterat. Används aldrig för att träna AI.",
+    "pc1Title": "Vet redan när ni börjar",
+    "pc1Body": "Deras vecka, sammanfattad åt dig. Ingen uppdatering behövs.",
+    "pc2Title": "Ställ in det en gång",
+    "pc2Body": "Skicka en övning. Theralink påminner dem, så slipper du.",
+    "f1Title": "Ett ställe, inte fem",
+    "f1Body": "Anteckningar, sessioner, meddelanden.",
+    "f3Title": "Påminnelser skickas åt dig",
+    "f3Body": "Färre missade sessioner.",
+    "f4Title": "Säkert som standard",
+    "f4Body": "Krypterat. Anpassat efter GDPR.",
+    "p2": "AI sammanfattar. Den ställer aldrig diagnos och fattar aldrig beslut.",
+    "p3": "Du ser bara det klienterna väljer att dela.",
+    "subtitle": "Dina klienter checkar in mellan sessionerna. Du får en sammanfattning på två minuter. Inget extra för dig att fylla i.",
+    "create": "Skapa gratis konto",
+    "trust2": "Gratis att börja",
+    "trust3": "Över hela världen",
+    "trustTitle1": "Din bedömning.",
+    "trustTitle2": "Våra skyddsåtgärder.",
+    "selfTitle": "Behöver du själv stöd?",
+    "selfBody": "Theralink är för alla.",
+    "orgsBody": "Gruppmottagningar och kliniker.",
+    "endTitle1": "Lägg tiden på terapi,",
+    "endTitle2": "inte pappersarbete.",
+    "endNote": "Gratis att börja · Inget kort",
+    "planFree": "Gratis",
+    "perMonth": "i månaden",
+    "w1When": "Din praktik"
+  },
+  "photoShowcase": {
+    "tiles": {
+      "sleep": {
+        "title": "Sömn",
+        "body": "Varva ner när tankarna inte vill stänga av."
+      },
+      "anxiety": {
+        "title": "Ångest och panik",
+        "body": "Vägledda steg för att lugna ner andningen och kroppen."
+      },
+      "lowMood": {
+        "title": "Nedstämdhet",
+        "body": "Små, praktiska handlingar för tunga dagar."
+      },
+      "burnout": {
+        "title": "Stress och utbrändhet",
+        "body": "Program som hjälper dig att återfå energin."
+      },
+      "between": {
+        "title": "Stöd mellan sessionerna",
+        "body": "Ge hemuppgifter och se vad klienterna gör klart."
+      },
+      "prep": {
+        "title": "Kom in förberedd",
+        "body": "Incheckningar och anteckningar, sammanfattade före varje session."
+      },
+      "discover": {
+        "title": "Bli upptäckt",
+        "body": "En offentlig profil så att nya klienter kan hitta dig."
+      }
+    },
+    "client": {
+      "eyebrow": "Stöd för det du går igenom",
+      "title": "Börja med det som är viktigt för dig i dag"
+    },
+    "therapist": {
+      "eyebrow": "Byggt kring din praktik",
+      "title": "Mindre administration. Mer av arbetet du utbildat dig för."
+    }
   }
 }

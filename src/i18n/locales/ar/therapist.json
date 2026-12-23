@@ -86,7 +86,18 @@
     "sortRiskSeverity": "خطورة الخطر",
     "sortName": "الاسم (A–Z)",
     "filterLowEngagement": "انخراط منخفض",
-    "lastCheckInAgo": "سجّل الحضور {{time}}"
+    "lastCheckInAgo": "سجّل الحضور {{time}}",
+    "moreActionsAria": "المزيد من الإجراءات",
+    "clearSearchAria": "مسح البحث",
+    "filterNeedsAttention": "يحتاج إلى الانتباه",
+    "needsAttention": "يحتاج إلى الانتباه",
+    "activeAgoLine": "نشط {{time}}",
+    "connectedOn": "ارتبط في {{date}}",
+    "connected": "مرتبط",
+    "activeAgo": "نشط {{time}}",
+    "openClientAria": "فتح {{name}}",
+    "openWorkspace": "فتح مساحة العمل",
+    "filterQuiet": "بلا نشاط"
   },
   "invite": {
     "title": "دعوة عميل",
@@ -139,7 +150,7 @@
     "deselectAll": "إلغاء تحديد الكل",
     "noActiveClients": "لا يوجد عملاء نشطون.",
     "clientFallback": "عميل",
-    "assignmentType": "نوع المهمة",
+    "assignmentType": "ما الذي تريد مشاركته",
     "selectTypePlaceholder": "اختر النوع",
     "typeTrack": "مسار",
     "typeModule": "وحدة",
@@ -155,10 +166,37 @@
     "titleLabel": "العنوان",
     "titlePlaceholder": "عنوان المهمة",
     "instructionsLabel": "التعليمات (اختياري)",
-    "instructionsPlaceholder": "أضف أي تعليمات محددة لعميلك...",
+    "instructionsPlaceholder": "أي شيء تود أن يعرفه أو يفعله",
     "dueDateOptional": "تاريخ الاستحقاق (اختياري)",
     "cancel": "إلغاء",
-    "creating": "جارٍ الإنشاء…"
+    "creating": "جارٍ الإنشاء…",
+    "previewDue": "مستحقة في {{date}}",
+    "edit": "تعديل",
+    "send": "إرسال",
+    "shareTitleNone": "شارك شيئًا",
+    "shareTitleNamed": "المشاركة مع {{names}}",
+    "shareDescription": "تمرين أو قراءة أو رابط أو أي شيء بكلماتك الخاصة. يصلهم إشعار فورًا وتذكير قبل تاريخ الاستحقاق.",
+    "reviewIntroNamed": "هذا ما سيراه {{names}}. لا يُرسل شيء حتى تضغط «إرسال».",
+    "previewFrom": "من معالجك",
+    "previewRead": "القراءة · {{minutes}} دقيقة",
+    "openToCheck": "افتحه لترى بالضبط ما سيقومون به",
+    "previewRecipients": "الإرسال إلى",
+    "whoGetsIt": "من سيتلقاه",
+    "typeTool": "تمرين من الأدوات",
+    "typeMoment": "لحظة «الآن»",
+    "typeAssessment": "استبيان فحص",
+    "typeLibraryGuide": "قراءة من المكتبة",
+    "typeExternalLink": "رابط خارجي (فيديو أو مقال أو بودكاست)",
+    "chooseTool": "اختيار تمرين",
+    "chooseItemPlaceholder": "اختر واحدًا",
+    "chooseItem": "اختر ما تكلّف به",
+    "linkLabel": "رابط الموقع",
+    "linkOptionalLabel": "إضافة رابط موقع (اختياري)",
+    "linkInvalid": "أدخل عنوان موقع كاملًا، مثل https://example.com",
+    "dueReminderHint": "مع تحديد تاريخ استحقاق، يصل عميلك تذكير واحد في اليوم السابق.",
+    "preview": "معاينة",
+    "sentToNames": "أُرسل إلى {{names}}",
+    "sentWhere": "يظهر في خطة الرعاية لديهم."
   },
   "sessionNotes": {
     "title": "ملاحظات الجلسة",
@@ -219,8 +257,54 @@
     "customThemePlaceholder": "أضف موضوعك الخاص…",
     "noDetailsRecorded": "لم يتم تسجيل أي تفاصيل.",
     "crisisFlagPrompt": {
-      "flagConcern": "الإبلاغ عن مخاوف"
-    }
+      "flagConcern": "الإبلاغ عن مخاوف",
+      "title": "هل تريد أيضًا وضع علامة قلق لهذا العميل؟",
+      "description": "هذه الملاحظة عن {{name}} موسومة بأنها «جلسة أزمة». يمكنك أيضًا رفع علامة خطر لتُراجَع مع تنبيهات الخطر الأخرى الخاصة به، أو حفظ الملاحظة كما هي موسومة فقط.",
+      "notNow": "حفظ الملاحظة فقط"
+    },
+    "typeShort": "النوع",
+    "addCustomThemeAria": "إضافة موضوع مخصص",
+    "addActionItemAria": "إضافة بند عمل",
+    "noteCount_one": "ملاحظة واحدة ({{count}})",
+    "noteCount_other": "{{count}} ملاحظات",
+    "itemsCount_one": "المضاف: {{count}}",
+    "itemsCount_other": "المضاف: {{count}}",
+    "todayLead": "جلسات",
+    "soap": {
+      "s": "ما قاله",
+      "sHint": "كلماته، وكيف كان أسبوعه…",
+      "o": "ما لاحظته",
+      "oHint": "المظهر والسلوك والوجدان والتفاعل…",
+      "a": "تقييمك",
+      "aHint": "التقدم والخطر والصياغة السريرية…",
+      "p": "الخطة",
+      "pHint": "الخطوات التالية والتدخلات…",
+      "aShort": "التقييم"
+    },
+    "todayTail": "ملاحظة",
+    "drafting": "جارٍ الصياغة…",
+    "redraft": "إعادة الصياغة بالذكاء الاصطناعي",
+    "draftWithAi": "صياغة بالذكاء الاصطناعي",
+    "draftHint": "صيغت من تسجيلاته وأهدافه. عدّلها قبل الحفظ.",
+    "dateShort": "التاريخ",
+    "freeText": "نص حر",
+    "themesShort": "المواضيع",
+    "addShort": "+ إضافة",
+    "practiceFor": "تمرين لـ {{name}}",
+    "removeItemAria": "إزالة {{item}}",
+    "focusNextTime": "التركيز في المرة القادمة",
+    "saveNote": "حفظ الملاحظة",
+    "pastLead": "الملاحظات",
+    "pastTail": "السابقة",
+    "practiceHeading": "تمرين للعميل",
+    "noteCount_zero": "{{count}} ملاحظة",
+    "noteCount_two": "ملاحظتان",
+    "noteCount_few": "{{count}} ملاحظات",
+    "noteCount_many": "{{count}} ملاحظة",
+    "itemsCount_zero": "المضاف: {{count}}",
+    "itemsCount_two": "المضاف: {{count}}",
+    "itemsCount_few": "المضاف: {{count}}",
+    "itemsCount_many": "المضاف: {{count}}"
   },
   "sessionPrep": {
     "title": "تحضير الجلسة بالذكاء الاصطناعي",
@@ -258,7 +342,12 @@
       "areasOfConcern": "مجالات القلق",
       "notes": "ملاحظات",
       "generalSummary": "ملخص عام"
-    }
+    },
+    "kicker": "ملخص بالذكاء الاصطناعي · آخر 7 أيام",
+    "descriptionShort": "قراءة قصيرة قبل أن تلتقيا.",
+    "titleBeforeSession": "قبل الجلسة",
+    "generateBtnPrepare": "إعداد الملخص",
+    "sourceNote": "كُتب بالذكاء الاصطناعي مما شاركه عميلك وما سجّلته أنت. لا يشخّص أبدًا؛ قارنه بملاحظاتك الخاصة."
   },
   "insights": {
     "title": "رؤى العميل",
@@ -275,7 +364,7 @@
     "commonTags": "أكثر الوسوم العاطفية شيوعاً",
     "recurringFeelings": "المشاعر المتكررة المسجلة",
     "recentCheckIns": "التسجيلات الأخيرة",
-    "noCheckInData": "لا توجد بيانات تسجيل متاحة.",
+    "noCheckInData": "لا توجد تسجيلات بعد",
     "mood": "المزاج",
     "stress": "التوتر",
     "generateReport": "تقرير شهري",
@@ -305,7 +394,14 @@
       "sessions": "جلسات الفيديو",
       "availability": "التوفر",
       "prep": "تحضير الجلسة",
-      "activity": "النشاط"
+      "activity": "النشاط",
+      "nextSession": "الجلسة التالية",
+      "sharedShort": "المشتركة",
+      "notesShort": "الملاحظات",
+      "nextShort": "التالي",
+      "planShort": "الخطة",
+      "payments": "المدفوعات",
+      "payShort": "الدفع"
     },
     "goals": {
       "title": "أهداف العلاج",
@@ -315,7 +411,7 @@
       "done": "مكتمل"
     },
     "milestones": {
-      "title": "معالم العلاج",
+      "title": "المعالم",
       "placeholder": "تسجيل معلم محقق...",
       "noMilestones": "لا توجد معالم مسجلة.",
       "delete": "حذف المَعلَم"
@@ -325,7 +421,10 @@
       "description": "ملاحظات خاصة حول الأنماط والتقدم. غير مشتركة مع العميل.",
       "placeholder": "سجّل ملاحظاتك السريرية الخاصة هنا...",
       "save": "حفظ الملاحظات",
-      "saved": "تم حفظ الملاحظات."
+      "saved": "تم حفظ الملاحظات.",
+      "titlePrivate": "ملاحظات خاصة",
+      "descriptionShort": "لا يراها غيرك.",
+      "saveShort": "حفظ الملاحظات"
     },
     "sessions": {
       "title": "جلسات {{name}}",
@@ -356,12 +455,45 @@
       "stress": "التوتر {{n}}",
       "sleep": "النوم {{n}}/5",
       "energy": "الطاقة {{n}}/5",
-      "noCheckIns": "لم تتم مشاركة تسجيلات اطمئنان حتى الآن."
+      "noCheckIns": "لم تتم مشاركة تسجيلات اطمئنان حتى الآن.",
+      "title": "السياق السريري",
+      "description": "التسجيلات الأخيرة واتجاه التقييمات وسجل علامات الخطر لـ {{name}}، للقراءة فقط.",
+      "riskFlags": "سجل علامات الخطر",
+      "openFlag": "مفتوحة",
+      "resolvedFlag": "تمت معالجتها",
+      "loading": "جارٍ تحميل السياق السريري…",
+      "pastFlags": "علامات السلامة السابقة",
+      "kicker": "منذ الجلسة الأخيرة · للقراءة فقط",
+      "safetyTitle": "علامات السلامة",
+      "aboutTitle": "نبذة عن {{name}}"
     },
     "flagConcern": "الإبلاغ عن مخاوف",
     "sections": {
-      "copingPlanHint": "للحظات الأصعب"
-    }
+      "copingPlanHint": "للحظات الأصعب",
+      "copingPlan": "خطة التأقلم",
+      "youShared": "شاركت",
+      "paymentsFrom": "المدفوعات من {{name}}"
+    },
+    "message": "مراسلة",
+    "newCount": "{{count}} جديدة",
+    "intake": {
+      "title": "نبذة عن {{name}}",
+      "none": "لا يوجد نموذج استقبال بعد",
+      "notAnswered": "لم تتم الإجابة"
+    },
+    "bookAnother": "حجز جلسة أخرى",
+    "joinNow": "الانضمام إلى الفيديو",
+    "book": "حجز",
+    "shareSomething": "شارك شيئًا",
+    "nextSessionLine": "الجلسة التالية {{when}}",
+    "thisPerson": "هذا الشخص",
+    "breadcrumbAria": "مسار التنقل",
+    "privateLine": "خاص بك",
+    "suggestResource": "اقتراح مورد",
+    "sinceLine": "منذ {{month}}",
+    "noSessionLine": "لا توجد جلسة محجوزة",
+    "share": "مشاركة",
+    "sectionsAria": "أقسام مساحة العمل"
   },
   "availability": {
     "title": "التوفر الأسبوعي",
@@ -453,7 +585,8 @@
     "acceptErrorAlreadyHandled": "تم الرد على هذا الاقتراح بالفعل.",
     "acceptErrorExpired": "انتهت صلاحية هذا الاقتراح. اطلب من معالجك إرسال موعد جديد.",
     "acceptErrorNotFound": "لم يعد هذا الاقتراح موجودًا.",
-    "alreadyHandled": "تمت معالجة هذا الاقتراح بالفعل — جارٍ التحديث."
+    "alreadyHandled": "تمت معالجة هذا الاقتراح بالفعل — جارٍ التحديث.",
+    "cancellationPolicy": "الإلغاء مجاني حتى 24 ساعة قبل الموعد. لا يُرد مبلغ الإلغاءات المتأخرة أو الجلسات الفائتة. إذا ألغى معالجك، تسترد المبلغ كاملًا."
   },
   "verification": {
     "title": "حالة التحقق",
@@ -504,7 +637,7 @@
       "modulesDone": "الوحدات المكتملة",
       "pendingTasks": "المهام المعلقة"
     },
-    "externalBanner": "هذا عميل خارجي غير مسجَّل على ثيرالينك. ملاحظات الجلسة والواجبات والجدولة متاحة بالكامل. بيانات التسجيل وتتبع المزاج والمراسلة داخل التطبيق تتطلب حساباً على ثيرالينك.",
+    "externalBanner": "هذا عميل خارجي غير مسجّل في Theralink. ملاحظات الجلسات والمهام والجدولة متاحة بالكامل. تتطلب بيانات التسجيل ونشاط العافية والمراسلة داخل التطبيق حسابًا في Theralink.",
     "tabs": {
       "overview": "نظرة عامة",
       "assessments": "التقييمات",
@@ -512,7 +645,8 @@
       "checkins": "التسجيلات",
       "assignments": "الواجبات",
       "notes": "ملاحظات الجلسة",
-      "progress": "التقدم"
+      "progress": "التقدم",
+      "beforeSession": "قبل الجلسة القادمة"
     },
     "theraNoticed": "لاحظت Thera",
     "theraNoticedDesc": "أنماط حديثة ظهرت من نشاط هذا العميل.",
@@ -564,18 +698,35 @@
         "medications": "الأدوية الحالية",
         "safety": "اعتبارات السلامة",
         "goals": "أهداف العلاج"
-      }
+      },
+      "age": "العمر",
+      "notAnswered": "لم تتم الإجابة"
     },
     "flagConcern": "الإبلاغ عن مخاوف",
     "notesAndPlan": "مساحة العمل",
     "panel": {
-      "assignExercise": "تعيين تمرين"
-    }
+      "assignExercise": "تعيين تمرين",
+      "more": "المزيد",
+      "nextSession": "الجلسة التالية",
+      "copingPlan": "خطة التأقلم",
+      "exercisesDone": "تم {{done}} من {{total}}",
+      "lastCheckIn": "آخر تسجيل {{ago}}",
+      "noSession": "لا حجوزات",
+      "exercises": "التمارين",
+      "noExercises": "لم يُرسل شيء بعد",
+      "exercisesDue": "تم {{done}} من {{total}} · التالي مستحق {{day}}",
+      "copingWritten": "مكتوبة",
+      "copingNotYet": "لم تُكتب بعد",
+      "openWorkspace": "فتح مساحة العمل الكاملة",
+      "workspaceHint": "نموذج الاستقبال والملاحظات والتسجيلات والمدفوعات في مساحة العمل."
+    },
+    "flagsMissing": "تعذّر تحميل علامات السلامة. لا تعتبر هذا دليلًا على أن كل شيء بخير.",
+    "detailsMissing": "تعذّر تحميل بعض معلومات هذا العميل، وقد تشمل علامات السلامة. لا تعتبر هذه الصفحة دليلًا على أن كل شيء بخير."
   },
   "moderation": {
     "loading": "جارٍ تحميل مهام الإشراف…",
     "noAssignmentsTitle": "لا توجد مهام إشراف على مجموعات",
-    "noAssignmentsDesc": "لم تُسنَد إليك بعد مهمة الإشراف على أي مجموعات دعم الأقران. تواصل مع المسؤول إذا كنت مهتمًا بأن تصبح مشرفًا مدفوع الأجر.",
+    "noAssignmentsDesc": "لم يتم تكليفك بالإشراف على أي دوائر دعم أقران بعد. تواصل مع <1>المسؤول</1> إذا كنت مهتمًا بأن تصبح مشرفًا مدفوع الأجر.",
     "myCircles": "مجموعاتي",
     "myCirclesDesc": "مجموعات دعم الأقران المُكلَّف بالإشراف عليها.",
     "unknownCircle": "مجموعة غير معروفة",
@@ -634,7 +785,8 @@
     "reportedBy": "أبلغ عنه {{name}}",
     "sessionsLower": "جلسات",
     "viewMembers": "الأعضاء",
-    "viewReports": "البلاغات"
+    "viewReports": "البلاغات",
+    "submitNoteAria": "إرسال الملاحظة"
   },
   "connectionsPage": {
     "metaTitle": "الاتصالات · ثيرالينك",
@@ -724,7 +876,15 @@
     "footerDisclaimer": "لا يقدّم ثيرالينك دعم الأزمات أو التدخل الطارئ. تحتفظ الأدلة المذكورة أعلاه بمعايير التحقق الخاصة بها. نحن لا نتحمل مسؤولية المعالجين الذين يُعثر عليهم عبر أدلة خارجية.",
     "requiredField": "مطلوب",
     "enterValidEmail": "أدخل بريدًا إلكترونيًا صحيحًا",
-    "back": "رجوع"
+    "back": "رجوع",
+    "titlePlain": "العثور على معالج",
+    "tryAgain": "المحاولة مرة أخرى",
+    "getHelpNow": "احصل على المساعدة الآن",
+    "subtitlePlain": "لست مضطرًا إلى القيام بهذا بمفردك.",
+    "haveCode": "لديك رمز من معالجك؟",
+    "listCouldNotLoad": "تعذّر تحميل القائمة. تحقق من اتصالك وحاول مرة أخرى، أو استخدم الأدلة أدناه.",
+    "inCrisisShort": "في أزمة الآن؟",
+    "footerShort": "تتحقق الأدلة من أعضائها بنفسها. Theralink ليس خدمة أزمات."
   },
   "dashboard": {
     "greeting": {
@@ -776,7 +936,20 @@
       "cancelled": "ملغاة"
     },
     "back": "رجوع",
-    "kicker": "معالجك"
+    "kicker": "معالجك",
+    "title": "الدعوات",
+    "sentTo": "أُرسلت إلى {{email}}",
+    "waiting": "بانتظارك",
+    "earlier": "سابقًا",
+    "sentShort": "أُرسلت {{time}}",
+    "openFor_one": "مفتوحة ليوم آخر ({{count}})",
+    "openFor_other": "مفتوحة لمدة {{count}} أيام أخرى",
+    "reviewInvitation": "مراجعة الدعوة",
+    "privacyNote": "لا يُشارَك شيء حتى تقبل. تبقى الإدخالات السابقة خاصة.",
+    "openFor_zero": "الأيام المتبقية على انتهاء الدعوة: {{count}}",
+    "openFor_two": "مفتوحة ليومين آخرين",
+    "openFor_few": "مفتوحة لمدة {{count}} أيام أخرى",
+    "openFor_many": "مفتوحة لمدة {{count}} يومًا آخر"
   },
   "invitationPage": {
     "pageTitle": "دعوة معالج · ثيرالينك",
@@ -795,8 +968,8 @@
     "alreadyDeclinedBody": "إذا غيّرت رأيك، اطلب من <1>{{name}}</1> إرسال دعوة جديدة.",
     "cancelledTitle": "تم إلغاء هذه الدعوة",
     "cancelledBody": "ألغى المعالج الدعوة قبل قبولها.",
-    "signInPrompt": "سجّل الدخول أو أنشئ حساب ثيرالينك مجاني بـ <1>{{email}}</1> للقبول.",
-    "signInPromptNoEmail": "سجّل الدخول أو أنشئ حساب ثيرالينك مجاني للقبول.",
+    "signInPrompt": "جديد على Theralink؟ أنشئ حسابك المجاني باستخدام <1>{{email}}</1>. تجيب عن بضعة أسئلة قصيرة ويتم الارتباط بمجرد إنشاء حسابك. مسجّل بالفعل؟ سجّل الدخول بذلك العنوان واقبل.",
+    "signInPromptNoEmail": "أنشئ حسابك المجاني أو سجّل الدخول، ثم راجع هذه الدعوة واقبلها.",
     "createAccountOrSignIn": "إنشاء حساب أو تسجيل الدخول",
     "senderViewSentTo": "هذه الدعوة التي أرسلتها إلى",
     "senderViewAwaiting": "بانتظار ردهم",
@@ -830,7 +1003,11 @@
     "errorUnauthenticated": "يرجى تسجيل الدخول لقبول هذه الدعوة.",
     "connectedToastTitle": "تم الاتصال",
     "connectedToastDescription": "أنت الآن متصل بمعالجك.",
-    "yourTherapistLower": "معالجك"
+    "yourTherapistLower": "معالجك",
+    "back": "رجوع",
+    "signIn": "تسجيل الدخول",
+    "openDashboard": "فتح Theralink",
+    "signUp": "إنشاء حساب"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "عميل",
@@ -847,7 +1024,7 @@
     "notNow": "ليس الآن",
     "connectedToastTitle": "تم الاتصال",
     "connectedToastDescription": "يظهرون الآن في قائمة عملائك.",
-    "errorNotVerifiedTherapist": "حسابك ليس بعد حساب معالج معتمداً. بمجرد الموافقة على طلبك يمكنك قبول هذه الدعوة.",
+    "errorNotVerifiedTherapist": "حفظنا هذه الدعوة لك. بمجرد الموافقة على طلبك كمعالج، سيتم ربطك بهذا العميل تلقائيًا.",
     "errorNotFound": "لم نتمكن من العثور على تلك الدعوة. اطلب من عميلك إرسال واحدة جديدة.",
     "errorGeneric": "لم تعد تلك الدعوة نشطة. اطلب من عميلك إرسال واحدة جديدة."
   },
@@ -860,11 +1037,20 @@
     "emailPlaceholder": "client@example.com",
     "emailHint": "مطلوب. هذه طريقتنا للوصول إليه.",
     "noteLabel": "ملاحظة قصيرة (اختياري)",
-    "notePlaceholder": "جملة واحدة سيراها في الدعوة.",
+    "notePlaceholder": "ملاحظة قصيرة سيراها بخصوصية داخل Theralink.",
     "shareLinkLabel": "أو شارك رابط دعوتك",
     "cancel": "إلغاء",
     "sending": "جارٍ الإرسال…",
-    "sendInvitation": "إرسال الدعوة"
+    "sendInvitation": "إرسال الدعوة",
+    "nameShort": "الاسم",
+    "emailShort": "البريد الإلكتروني",
+    "titleEmail": "دعوة عبر البريد",
+    "descriptionShort": "ستصله دعوة خاصة منك.",
+    "limitShort": "خطتك ممتلئة.",
+    "upgrade": "ترقية",
+    "noteShort": "ملاحظة",
+    "addNote": "إضافة ملاحظة قصيرة",
+    "freeLine": "الارتباط مجاني لهم. تُدفع الجلسات بشكل منفصل."
   },
   "betweenSessionActivity": {
     "statAssigned": "مُسنَد",
@@ -874,11 +1060,18 @@
     "heading": "النشاط بين الجلسات",
     "subheading": "تتبع التأملات والواجبات والانخراط عبر قائمة عملائك.",
     "recentAssignments": "الواجبات الأخيرة",
-    "noAssignments": "لا توجد واجبات بعد.",
+    "noAssignments": "لم تتم مشاركة شيء بعد.",
     "clientFallback": "عميل",
     "status": {
-      "done": "اكتملت"
-    }
+      "done": "اكتملت",
+      "overdue": "متأخرة",
+      "started": "بدأت",
+      "notStarted": "لم تبدأ"
+    },
+    "review": "المراجعة",
+    "historyTitle": "سجل كل ما أرسلته",
+    "sentOn": "أُرسل في {{date}}",
+    "reviewAria": "مراجعة ما أرسلته: {{title}}"
   },
   "boundariesCard": {
     "heading": "الحدود ونموذج ما بين الجلسات",
@@ -935,14 +1128,39 @@
       "from": "من",
       "to": "إلى",
       "timezoneNote": "استنادًا إلى المنطقة الزمنية الخاصة بك ({{timezone}})."
-    }
+    },
+    "short": {
+      "weekly": "أسبوعيًا",
+      "reflectionOnly": "التأمل فقط",
+      "reflectionOnlyDesc": "أراجع فقط ما يُطرح في جلساتنا.",
+      "reviewsSummaries": "ملخصات قبل المواعيد",
+      "reviewsSummariesDesc": "أقرأ الملخص قبل كل جلسة، لا كل إدخال.",
+      "occasional": "اطلاع من حين لآخر",
+      "occasionalDesc": "قد أطّلع على الإدخالات المشتركة بين الجلسات.",
+      "perClient": "القرار لكل عميل",
+      "perClientDesc": "أتفق على هذا مع كل عميل.",
+      "beforeAppointments": "قبل المواعيد",
+      "onDemand": "عندما أختار",
+      "never": "أبدًا"
+    },
+    "saveChanges": "حفظ التغييرات",
+    "sections": {
+      "messages": "رسائل العملاء",
+      "model": "طريقة عملك بين الجلسات",
+      "cadence": "كم مرة تراجع",
+      "preview": "ما يراه عملاؤك"
+    },
+    "previewKicker": "في ملفك وفي المحادثة",
+    "previewQuiet": "الرسائل متوقفة من {{from}} إلى {{to}}.",
+    "previewHelp": "في حالة الطوارئ، استخدم «احصل على المساعدة الآن»."
   },
   "caseloadHealth": {
     "heading": "صحة قائمة العملاء",
     "active": "نشط",
     "improving": "يتحسن",
     "atRisk": "معرَّض للخطر",
-    "disengaged": "غير منخرط"
+    "disengaged": "غير منخرط",
+    "viewDisengagedAria": "عرض العملاء غير المتفاعلين: {{count}}"
   },
   "clientNudgeCard": {
     "title": "أرسل تنبيهاً لطيفاً",
@@ -974,7 +1192,8 @@
     "basedOn_two": "بناءً على تسجيلين مشترَكين في آخر {{range}} يوماً.",
     "basedOn_few": "بناءً على {{count}} تسجيلات مشترَكة في آخر {{range}} يوماً.",
     "basedOn_many": "بناءً على {{count}} تسجيلاً مشترَكاً في آخر {{range}} يوماً.",
-    "basedOn_other": "بناءً على {{count}} تسجيل مشترَك في آخر {{range}} يوماً."
+    "basedOn_other": "بناءً على {{count}} تسجيل مشترَك في آخر {{range}} يوماً.",
+    "basedOn_zero": "بناءً على {{count}} تسجيل مشترك خلال آخر {{range}} يومًا."
   },
   "clientPatternDetection": {
     "title": "الأنماط المكتشَفة",
@@ -1010,7 +1229,9 @@
     "theirNote": "ملاحظته",
     "decline": "رفض",
     "accept": "قبول",
-    "statusLabel": "الحالة: {{status}}"
+    "statusLabel": "الحالة: {{status}}",
+    "nameLabel": "الاسم",
+    "countryLabel": "البلد"
   },
   "clientTimeline": {
     "title": "الخط الزمني للعميل",
@@ -1033,7 +1254,12 @@
     "view": "عرض",
     "showLess": "عرض أقل",
     "tagLowEngagement": "انخراط منخفض",
-    "noCheckInsYet": "لا توجد بيانات تسجيل متاحة."
+    "noCheckInsYet": "لا توجد بيانات تسجيل متاحة.",
+    "tagSafety": "علامة سلامة",
+    "headingShort1": "يحتاجون",
+    "headingShort2": "إلى الانتباه",
+    "lastActiveLine": "آخر نشاط {{time}}",
+    "openAria": "فتح {{name}}"
   },
   "credentialReverificationBanner": {
     "title": "المؤهلات قيد إعادة التحقق",
@@ -1087,7 +1313,7 @@
   },
   "perClientMessagingToggle": {
     "title": "السماح بالمراسلة بين الجلسات",
-    "description": "يتجاوز إعدادك العام لهذا العميل فقط. تنبيهات الأزمات تصل دائماً.",
+    "description": "يتجاوز إعدادك المعتاد لهذا الشخص فقط. تنبيهات الأزمات تصل دائمًا.",
     "updateError": "تعذّر التحديث",
     "disabledTitle": "المراسلة معطَّلة لهذا العميل",
     "disabledDesc": "سيرى هذا العميل إشعاراً بأنك تتواصل داخل الجلسات فقط.",
@@ -1138,7 +1364,16 @@
       "خميس",
       "جمعة",
       "سبت"
-    ]
+    ],
+    "dayOfWeekAria": "يوم الأسبوع",
+    "startTimeAria": "وقت البدء",
+    "endTimeAria": "وقت الانتهاء",
+    "suppressShort": "إيقاف كل الإشعارات مؤقتًا",
+    "suppressDescShort": "لا إشعارات فورية ولا بريد. تظهر الإشارات عندما تفتح Theralink.",
+    "safetyShort": "علامات السلامة تصلني دائمًا",
+    "safetyDescShort": "موصى به.",
+    "addWindow": "إضافة فترة توافر",
+    "savesInstantly": "تُحفظ هذه فورًا."
   },
   "riskFlagClientCard": {
     "clientFallback": "عميل",
@@ -1210,7 +1445,28 @@
     "cancelSession": "إلغاء الجلسة",
     "message": "رسالة",
     "copyLink": "نسخ الرابط",
-    "cancelProposal": "إلغاء الاقتراح"
+    "cancelProposal": "إلغاء الاقتراح",
+    "peopleTab": "الأشخاص",
+    "age": "العمر",
+    "waitingForYou": "بانتظارك",
+    "sessionsTab": "الجلسات",
+    "new": "جديد",
+    "freeIntro": "جلسة تعارف مجانية",
+    "declinedRefunded": "تم رد المبلغ كاملًا إلى عميلك.",
+    "timeTakenDesc": "تم رد المبلغ كاملًا إلى عميلك.",
+    "declinedRefundFailed": "لم تتم عملية رد المبلغ. ردّه من «الفوترة» ثم «المدفوعات».",
+    "timeTakenTitle": "لم يعد ذلك الوقت متاحًا",
+    "youInvited": "دعوت",
+    "youOffered": "الأوقات التي عرضتها",
+    "sentAgo": "أُرسل {{when}}",
+    "wantsToWork": "يريد العمل معك",
+    "statusWaiting": "قيد الانتظار",
+    "lookingFor": "يبحث عن مساعدة في",
+    "readIntake": "قراءة نموذج الاستقبال",
+    "timesProposed_zero": "الأوقات المقترحة: {{count}}",
+    "timesProposed_two": "اقتُرح وقتان",
+    "timesProposed_few": "اقتُرحت {{count}} أوقات",
+    "timesProposed_many": "اقتُرح {{count}} وقتًا"
   },
   "sessionSnapshotStrip": {
     "avgMood": "متوسط المزاج",
@@ -1233,7 +1489,8 @@
     "paymentFailed": "فشل الدفع. تم إيقاف {{tier}} مؤقتاً",
     "accessLimited": "الوصول محدود إلى 3 من عملائك البالغ عددهم {{count}}. جميع بيانات العملاء آمنة.",
     "updateBilling": "تحديث الفوترة",
-    "upgrade": "ترقية"
+    "upgrade": "ترقية",
+    "usageAria": "استخدام العملاء"
   },
   "suggestResourceDialog": {
     "eyebrow": "اقتراح شخصي",
@@ -1318,10 +1575,14 @@
     "noReviews": "لا توجد تقييمات بعد.",
     "review_one": "({{count}} تقييم)",
     "review_other": "({{count}} تقييمات)",
-    "anonymous": "مجهول"
+    "anonymous": "مجهول",
+    "review_zero": "({{count}} تقييم)",
+    "review_two": "(تقييمان)",
+    "review_few": "({{count}} تقييمات)",
+    "review_many": "({{count}} تقييمًا)"
   },
   "therapistDiscoveryPanel": {
-    "searchPlaceholder": "ابحث بالاسم، المشكلة، نوع العلاج، أو اللغة…",
+    "searchPlaceholder": "ابحث بالاسم أو بما تحتاج إليه",
     "searchAriaLabel": "ابحث عن معالجين",
     "locationAriaLabel": "الموقع",
     "anywhereWorldwide": "أي مكان في العالم",
@@ -1347,7 +1608,10 @@
       "relationships": "العلاقات",
       "grief": "الحزن",
       "stressBurnout": "التوتر والإرهاق"
-    }
+    },
+    "onlineChip": "عبر الإنترنت",
+    "where": "المكان",
+    "noMatchesShort": "لا يوجد من يقبل عملاء جدد بعد. جرّب الأدلة أدناه."
   },
   "therapistBottomNav": {
     "items": {
@@ -1375,7 +1639,14 @@
     "heading": "أضف عميلك الأول لترى <1>ثيرالينك</1> يعمل.",
     "subtitle": "تمتلئ لوحتك في اللحظة التي يسجّل فيها عميل. خطوة واحدة.",
     "addFirstClient": "أضف عميلك الأول",
-    "browseAnyway": "تصفّح اللوحة على أي حال"
+    "browseAnyway": "تصفّح اللوحة على أي حال",
+    "headingShort": "أضف أول عميل لك",
+    "subtitleShort": "تمتلئ لوحتك من هناك.",
+    "addClient": "إضافة عميل",
+    "exampleTitle": "تمرّن مع عميل نموذجي",
+    "exampleHint": "لا يُرسل أي بريد",
+    "addExample": "إضافة عميل نموذجي",
+    "browseConsole": "تصفّح لوحة التحكم"
   },
   "therapistFeatureGate": {
     "tiers": {
@@ -1390,12 +1661,13 @@
     "upgradeBody": "أنت على خطة <strong>{{current}}</strong>. رقِّ إلى <strong>{{target}}</strong> لفتح هذه الميزة."
   },
   "therapistInsightsView": {
-    "title": "رؤى Thera",
+    "title": "الرؤى",
     "subtitle": "إشارات لاحظتها Thera عبر قائمة عملائك النشطين. أرشِف أياً منها كملاحظة خاصة بضغطة واحدة.",
     "filters": {
       "all": "الكل",
-      "high": "أولوية عالية",
-      "unread": "لم يُتخذ إجراء بشأنها"
+      "high": "يحتاج إلى الانتباه",
+      "unread": "لم يُتخذ إجراء بشأنها",
+      "well": "تسير على ما يرام"
     },
     "loading": "جارٍ التحميل…",
     "insightCount_one": "رؤية واحدة",
@@ -1414,7 +1686,17 @@
     "dismissFailedTitle": "تعذّر التجاهل",
     "filing": "جارٍ الأرشفة…",
     "applyAsNote": "طبّق كملاحظة",
-    "dismissAria": "تجاهل الرؤية"
+    "dismissAria": "تجاهل الرؤية",
+    "saved": "المحفوظات",
+    "retry": "المحاولة مرة أخرى",
+    "open": "مفتوحة",
+    "sectionWell": "تسير على ما يرام",
+    "loadFailed": "تعذّر تحميل الرؤى. يرجى المحاولة مرة أخرى.",
+    "filterAria": "عرض",
+    "sectionAttention": "يحتاج إلى الانتباه",
+    "emptyShort": "لا شيء لافت الآن.",
+    "openClientAria": "فتح ملف العميل {{name}}",
+    "saveAsNote": "حفظ كملاحظة"
   },
   "therapistInviteLinkCard": {
     "loadFailedTitle": "تعذّر تحميل رابط دعوتك",
@@ -1436,7 +1718,12 @@
     "share": "مشاركة",
     "generateNewLink": "إنشاء رابط جديد",
     "toggleAria": "تبديل رابط الدعوة",
-    "cardTitle": "رابط دعوة عملائك"
+    "cardTitle": "رابط دعوة عملائك",
+    "copy": "نسخ",
+    "bodyShort": "كل من يفتحه يرتبط بك.",
+    "orCode": "أو أعطه رمزًا",
+    "shareLink": "مشاركة الرابط",
+    "makeNewLink": "إنشاء رابط جديد"
   },
   "therapistLayout": {
     "clientDashboardAria": "فتح لوحة تحكم العميل",
@@ -1452,7 +1739,22 @@
     "defaultClientName": "عميل",
     "noMessagesYet": "لا توجد رسائل بعد",
     "backAria": "العودة إلى المحادثات",
-    "selectConversation": "اختر محادثة لعرض الرسائل."
+    "selectConversation": "اختر محادثة لعرض الرسائل.",
+    "all": "الكل",
+    "unread": "غير مقروءة",
+    "yesterday": "أمس",
+    "filterLabel": "عرض",
+    "waitingOnYou": "بانتظارك · {{count}}",
+    "upToDate": "لا شيء معلّق",
+    "waiting": "ينتظر {{time}}",
+    "question": "سؤال · {{time}}",
+    "you": "أنت:",
+    "sayHello": "لا رسائل بعد · ألقِ التحية",
+    "searchLabel": "البحث في العملاء أو الرسائل",
+    "loadFailed": "تعذّر تحميل الرسائل الجديدة. قد يكون هناك من ينتظر ردًا.",
+    "noMatches": "لا توجد محادثات مطابقة.",
+    "nextSession": "الجلسة التالية {{when}}",
+    "workspace": "مساحة العمل"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1634,12 +1936,51 @@
       "playful": "مرح"
     },
     "accepting": "يقبل عملاء جدد",
-    "notAccepting": "لا يقبل عملاء جدد"
+    "notAccepting": "لا يقبل عملاء جدد",
+    "groups": {
+      "clientsSee": "ما يراه العملاء",
+      "sessions": "الجلسات",
+      "account": "الحساب"
+    },
+    "summaries": {
+      "availability": "أوقاتك الأسبوعية للجلسات",
+      "delete": "إزالة ملفك وحسابك"
+    },
+    "billingRow": "الفوترة والخطة",
+    "clientView": "عرض العميل",
+    "strength": "اكتمال الملف",
+    "strengthHint": "أضف {{items}} ليختار العملاء بثقة.",
+    "strengthDone": "ملفك مكتمل.",
+    "and": " و",
+    "missing": "شيء ناقص",
+    "need": {
+      "photo": "صورة",
+      "bio": "نبذة قصيرة",
+      "clinical": "طريقة عملك",
+      "fit": "من تعمل معهم",
+      "fees": "رسومك",
+      "formats": "صيغ جلساتك",
+      "credentials": "تدريبك"
+    },
+    "billingSummary_one": "العملاء النشطون: {{count}} · الخطط والفواتير وإيصالات التأمين",
+    "billingSummary_other": "العملاء النشطون: {{count}} · الخطط والفواتير وإيصالات التأمين",
+    "yearsShort_one": "سنة واحدة ({{count}})",
+    "yearsShort_other": "{{count}} سنوات",
+    "billingSummary_zero": "العملاء النشطون: {{count}} · الخطط والفواتير وإيصالات التأمين",
+    "billingSummary_two": "عميلان نشطان · الخطط والفواتير وإيصالات التأمين",
+    "billingSummary_few": "{{count}} عملاء نشطين · الخطط والفواتير وإيصالات التأمين",
+    "billingSummary_many": "{{count}} عميلًا نشطًا · الخطط والفواتير وإيصالات التأمين",
+    "yearsShort_zero": "{{count}} سنة",
+    "yearsShort_two": "سنتان",
+    "yearsShort_few": "{{count}} سنوات",
+    "yearsShort_many": "{{count}} سنة"
   },
   "therapistRequestsView": {
-    "title": "طلبات تحتاج رداً",
+    "title": "الطلبات",
     "subtitle": "صندوق وارد واحد لكل طلب اتصال أو جلسة — مستلَم أو مرسَل.",
-    "addClient": "إضافة عميل"
+    "addClient": "إضافة عميل",
+    "waitingCount": "بانتظارك: {{count}}",
+    "nothingWaiting": "لا شيء بانتظارك الآن"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1664,7 +2005,15 @@
     "markComplete": "تحديد كمكتمل",
     "completeAndAddNotes": "إكمال وإضافة ملاحظات",
     "markNoShow": "لم يحضر",
-    "markedNoShowTitle": "تم تمييز الجلسة كعدم حضور"
+    "markedNoShowTitle": "تم تمييز الجلسة كعدم حضور",
+    "today": "اليوم",
+    "tomorrow": "غدًا",
+    "yesterday": "أمس",
+    "headerToday": "اليوم: {{count}} · التالية {{when}}",
+    "headerNext": "التالية {{when}}",
+    "headerNone": "لا حجوزات بعد",
+    "availability": "الأوقات المتاحة",
+    "tabsLabel": "أي الجلسات"
   },
   "therapistSettingsView": {
     "title": "الإعدادات",
@@ -1680,7 +2029,8 @@
       "tour": "جولة المنتج",
       "support": "المساعدة والدعم",
       "bug": "الإبلاغ عن خلل",
-      "danger": "منطقة الخطر"
+      "danger": "منطقة الخطر",
+      "integrationsLong": "التقويم والمدفوعات"
     },
     "availabilityDesc": "حدد الأوقات التي تكون فيها متاحاً لجلسات جديدة من ملفك الشخصي.",
     "manageAvailabilityInProfile": "أدر الأوقات المتاحة في الملف الشخصي",
@@ -1698,12 +2048,29 @@
     "saveFailedDesc": "فشل حفظ الملف الشخصي.",
     "savedTitle": "تم الحفظ",
     "savedDesc": "تم تحديث الملف الشخصي بنجاح.",
-    "deleteAccount": "حذف الحساب"
+    "deleteAccount": "حذف الحساب",
+    "subtitleShort": "اجعل لوحة التحكم تعمل بطريقتك.",
+    "valueOn": "مفعّل",
+    "valueOff": "متوقف",
+    "groups": {
+      "practice": "ممارستك",
+      "app": "التطبيق",
+      "privacy": "الخصوصية والسلامة",
+      "help": "المساعدة"
+    },
+    "messagingIntro": "كيف يمكن للعملاء الوصول إليك، وما يمكنهم توقعه.",
+    "allowMessagingShort": "السماح بالرسائل بين الجلسات",
+    "allowMessagingDescShort": "تنبيهات لغة الأزمات تصلك دائمًا. يُحفظ هذا المفتاح فورًا.",
+    "yourNotifications": "إشعاراتك"
   },
   "therapistSidebar": {
     "groups": {
       "main": "الرئيسية",
-      "manage": "إدارة"
+      "manage": "إدارة",
+      "today": "اليوم",
+      "insights": "الإحصاءات",
+      "yourPractice": "ممارستك",
+      "clientWork": "العملاء"
     },
     "items": {
       "dashboard": "لوحة التحكم",
@@ -1751,7 +2118,24 @@
     "getStarted": "ابدأ الآن",
     "pro": "Pro",
     "proDesc": "بلا حدود للعملاء",
-    "bestValue": "الأفضل قيمة"
+    "bestValue": "الأفضل قيمة",
+    "yourPlan": "خطتك",
+    "freeLimit": "حتى 3 عملاء",
+    "starterLimit": "حتى 10 عملاء",
+    "pilotUntil": "مجاني ضمن البرنامج التجريبي لـ Theralink حتى {{date}}. لن يُخصم منك أي مبلغ.",
+    "perMonth": "/شهريًا",
+    "perYear": "/سنويًا",
+    "clientsUnlimited": "العملاء: {{current}} · بلا حد",
+    "clientsOf": "{{current}} من {{limit}} عملاء",
+    "nearLimitShort": "أنت قريب من حد العملاء لديك.",
+    "billingPeriod": "فترة الفوترة",
+    "annualSave": "سنويًا · وفّر 30%",
+    "comparePlans": "مقارنة الخطط",
+    "bestValueShort": "أفضل قيمة",
+    "current": "الحالية",
+    "chooseAria": "اختيار {{plan}}",
+    "choose": "اختيار",
+    "everyPlan": "تشمل كل خطة لوحة التحكم الكاملة والأدوات وتتبع التقدم وتحضير الجلسات بالذكاء الاصطناعي. وتتيح لك الخطة الاحترافية أيضًا الانضمام إلى برنامج المشرفين مدفوعي الأجر."
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "وصلت إلى حد العملاء",
@@ -1785,8 +2169,8 @@
       "afternoon": "مساء الخير",
       "evening": "مساء الخير"
     },
-    "demoBanner": "أنت تستكشف مع بعض العملاء التجريبيين.",
-    "removeDemoClients": "إزالة العملاء التجريبيين",
+    "demoBanner": "لديك عميل نموذجي. إنه متخيَّل ولن يُرسل إليه بريد أبدًا.",
+    "removeDemoClients": "إزالة العميل النموذجي",
     "removingDemoClients": "جارٍ الإزالة…",
     "requestWaiting_one": "طلب عميل واحد بانتظار ردك",
     "requestWaiting_other": "{{count}} طلبات عملاء بانتظار ردك",
@@ -1849,7 +2233,40 @@
     "stressLabel": "التوتر",
     "searchClientsPlaceholder": "البحث عن العملاء…",
     "noClientsFound": "لم يتم العر على عملاء.",
-    "selectClientAria": "اختر عميلاً"
+    "selectClientAria": "اختر عميلاً",
+    "unreadSr": "غير مقروءة",
+    "review": "المراجعة",
+    "clientView": "عرض العميل",
+    "quick.clients": "العملاء",
+    "readBrief": "قراءة الملخص",
+    "joinVideo": "الانضمام إلى الفيديو",
+    "quick.messages": "الرسائل",
+    "quick.book": "حجز",
+    "todayWord": "جلسات",
+    "sessionsWord": "اليوم",
+    "allSessions": "كل الجلسات",
+    "nextSessionLine": "التالية: {{when}} مع {{name}}",
+    "bookSession": "حجز جلسة",
+    "videoCheckIns": "مرئية · التسجيلات: {{count}}",
+    "joinOpensShort": "يُتاح الانضمام قبل 10 دقائق من البدء.",
+    "quickNoteShort": "ملاحظة سريعة",
+    "newRequests_one": "{{count}} طلب جديد بانتظارك",
+    "newRequests_other": "{{count}} طلبات جديدة بانتظارك",
+    "bookAddClient": "إضافة عميل",
+    "exampleTitle": "تمرّن مع عميل نموذجي",
+    "addExample": "إضافة عميل نموذجي",
+    "quick": {
+      "workspace": "مساحة العمل"
+    },
+    "exampleHint": "اطّلع على الدعوات وقائمتك وصفحة عميل. لا يُرسل أي بريد.",
+    "nothingToday": "لا حجوزات اليوم",
+    "bookFor": "لمن الجلسة؟",
+    "bookForBody": "اختر عميلًا، ثم حدّد التاريخ والوقت.",
+    "bookNoClients": "تحتاج إلى عميل في قائمتك قبل أن تتمكن من حجز جلسة.",
+    "newRequests_zero": "الطلبات الجديدة بانتظارك: {{count}}",
+    "newRequests_two": "طلبان جديدان بانتظارك",
+    "newRequests_few": "{{count}} طلبات جديدة بانتظارك",
+    "newRequests_many": "{{count}} طلبًا جديدًا بانتظارك"
   },
   "sessionSavingsCard": {
     "footer": "قراءة هذا الملخص = <1>حوالي {{minutes}} دقائق موفَّرة</1> في بداية جلستك.",
@@ -2007,7 +2424,12 @@
       "errorDesc": "فشل إنشاء تحضير الجلسة."
     },
     "loadErrorTitle": "تعذر تحميل لوحة التحكم",
-    "loadErrorDesc": "حدث خطأ أثناء تحميل عملائك. يرجى المحاولة مرة أخرى."
+    "loadErrorDesc": "حدث خطأ أثناء تحميل عملائك. يرجى المحاولة مرة أخرى.",
+    "previewAsClient": {
+      "title": "المعاينة كعميل",
+      "description": "اطّلع على ملفك تمامًا كما يراه العملاء."
+    },
+    "detailsMissing": "تعذّر تحميل بعض معلومات العملاء، وقد تشمل علامات السلامة. لا تعتبر هذه الصفحة دليلًا على أن كل شيء بخير."
   },
   "welcome": {
     "meta": {
@@ -2083,6 +2505,24 @@
       "title": "تعذّر تحميل حالة طلبك",
       "description": "حدث خطأ أثناء التحقق من طلبك. قد يكون بسبب اتصالك أو من جانبنا.",
       "retry": "حاول مرة أخرى"
+    },
+    "v2": {
+      "kicker": "طلب الانضمام كمعالج",
+      "pendingTitle": "نحن نتحقق من بياناتك",
+      "pendingSub": "عادةً خلال 24 ساعة. سنراسلك بالبريد.",
+      "progressLabel": "تقدم الطلب",
+      "stepSent": "تم إرسال الطلب",
+      "stepChecking": "التحقق من مؤهلاتك",
+      "stepCheckingBody": "ترخيصك ومستنداتك",
+      "stepUnlock": "تُفتح لوحة التحكم",
+      "stepUnlockBody": "ستدخل مباشرة في المرة القادمة التي تسجّل فيها الدخول",
+      "whileYouWait": "أثناء الانتظار",
+      "tryTitle": "جرّبه كعميل",
+      "tryBody": "سجّل حالتك وافتح لحظة، كما سيفعل عملاؤك",
+      "profileTitle": "تم حفظ ملفك",
+      "profileBody": "يظهر في «العثور على معالج» بعد الموافقة عليك",
+      "question": "سؤال حول طلبك؟",
+      "clientDashboard": "الانتقال إلى لوحة العميل"
     }
   },
   "profilePage": {
@@ -2208,7 +2648,9 @@
     "yearsLicensedLabel": "سنوات الترخيص",
     "awardsLabel": "الجوائز",
     "publicationsLabel": "المنشورات",
-    "feeRangeLabel": "نطاق الرسوم"
+    "feeRangeLabel": "نطاق الرسوم",
+    "memoryLinkTitle": "ما يتذكره Thera",
+    "memoryLinkDescription": "اطّلع على ما يتذكره Thera عنك وأدِره."
   },
   "onboarding": {
     "meta": {
@@ -2362,7 +2804,11 @@
       "feePlaceholder": "مثال: 60",
       "slidingScaleLabel": "تسعير متدرج متاح",
       "availabilityLabel": "الأوقات المعتادة *",
-      "acceptingClientsLabel": "يقبل عملاء جدد حالياً"
+      "acceptingClientsLabel": "يقبل عملاء جدد حالياً",
+      "lead": "يتيح الارتباط لمعالجك أن يرى كيف يسير الوقت بين الجلسات وأن يرسل لك أشياء للتمرّن عليها. أنت تختار ما يراه.",
+      "chooseHow": "كيف تود الارتباط؟",
+      "inviteAfterSetup": "لم يُرسل شيء بعد. عند انتهاء إعدادك نعرض لك بالضبط ما سيتمكن معالجك من رؤيته، ولا تُرسل الدعوة إلا عندما توافق.",
+      "skipNote": "لست مستعدًا؟ اترك هذا فارغًا وتابع. يمكنك الارتباط لاحقًا من «معالجي»."
     },
     "step4": {
       "educationLabel": "التعليم والتدريب",
@@ -2415,7 +2861,7 @@
       "welcomeMessagePlaceholder": "مثال: شكراً لاتخاذك الخطوة الأولى. التواصل ليس سهلاً — يسعدني وجودك هنا.",
       "firstSessionLabel": "ما يمكن توقعه في الجلسة الأولى",
       "firstSessionPlaceholder": "مثال: سنقضي معظم الساعة في تكوين صورة عما أتى بك إلى هنا، وسأجيب عن أي أسئلة حول طريقة عملي.",
-      "philosophyLabel": "فلسفة العلاج",
+      "philosophyLabel": "فلسفة العلاج (اختياري، يمكنك إضافتها لاحقًا)",
       "philosophyPlaceholder": "مثال: أؤمن بأن العلاج يعمل بشكل أفضل عندما يكون تشاركياً، فضولياً، ومرتكزاً على الجسد بقدر ارتكازه على العقل."
     },
     "step8": {
@@ -2466,7 +2912,11 @@
       "clients": "طريقة عملك",
       "review": "المراجعة"
     },
-    "stagesAria": "مراحل الطلب"
+    "stagesAria": "مراحل الطلب",
+    "lifeExperience": {
+      "detailLabel": "المزيد قليلًا عن «{{label}}» (اختياري)",
+      "detailPlaceholder": "ما الذي يحدث، ومتى يميل إلى الظهور"
+    }
   },
   "signup": {
     "arrays": {
@@ -2612,7 +3062,8 @@
       "body": "سيراجع فريقنا مؤهلاتك، عادة خلال دقائق، وحتى 24 ساعة. راقب بريدك الوارد — سنُخطرك بمجرد اتخاذ قرار.",
       "body2": "أثناء انتظارك، يسعدنا أن تستخدم ثيرالينك كما يستخدمه العملاء — جرّب تسجيلاً، استكشف الأدوات، شاهد التجربة من جانبهم.",
       "viewStatus": "عرض حالة الطلب",
-      "exploreWhileWait": "استكشف ثيرالينك أثناء انتظارك"
+      "exploreWhileWait": "استكشف ثيرالينك أثناء انتظارك",
+      "message": "أهلًا بك في Theralink."
     },
     "step1": {
       "title": "أنشئ حسابك",
@@ -2735,7 +3186,7 @@
         "availabilityWindowsHelper": "اضغط على الأوقات التي تكون فيها متاحًا بشكل عام لرؤية العملاء. يظهر هذا في ملفك الشخصي العام، ويمكنك تعديله في أي وقت."
       },
       "sub6": {
-        "intro": "كل ما هنا اختياري. الحقول التي تملأها ستظهر في ملفك العام وتساعد العملاء على تحديد ما إذا كنت الخيار المناسب.",
+        "intro": "كل ما يلي اختياري. ستظهر الحقول التي تملؤها في ملفك العام وتساعد العملاء على معرفة إن كنت مناسبًا لهم.",
         "professionalExtras": "إضافات احترافية",
         "introVideoLabel": "رابط فيديو التعريف",
         "introVideoPlaceholder": "https://youtube.com/…",
@@ -2874,7 +3325,18 @@
     "suggestionMoodDeclining": "راجع حالة {{name}}. تراجع في المزاج",
     "suggestionReply": "الرد على {{name}}",
     "completedCount": "المكتملة ({{count}})",
-    "empty": "لا توجد مهام بعد. أضف واحدة أعلاه أو انقر على أحد الاقتراحات."
+    "empty": "لا توجد مهام بعد. أضف واحدة أعلاه أو انقر على أحد الاقتراحات.",
+    "removeTaskAria": "إزالة المهمة: {{text}}",
+    "suggestCheckOn": "الاطمئنان على {{name}}",
+    "suggestReply": "الرد على {{name}}",
+    "reasonRisk": "موسوم للانتباه",
+    "reasonReply": "أرسل لك رسالة",
+    "headerSummary": "المطلوب: {{count}}",
+    "headerSummarySuggested": "المطلوب: {{count}} · المقترح: {{suggested}}",
+    "addSuggestionAria": "إضافة مهمة: {{text}}",
+    "toDo": "المطلوب",
+    "emptyShort": "لا شيء مطلوب. أضف مهمة أعلاه.",
+    "doneTitle": "المنجزة · {{count}}"
   },
   "clientsTab": {
     "pendingInvitationsCount_one": "دعوة واحدة بانتظار الرد",
@@ -2885,7 +3347,15 @@
     "inviteButton": "دعوة عميل",
     "needsAttentionTitle": "يحتاج إلى اهتمام",
     "needsAttentionCount_one": "عميل واحد لديه إشارة سلامة حالية تستدعي المراجعة",
-    "needsAttentionCount_other": "{{count}} عملاء لديهم إشارة سلامة حالية تستدعي المراجعة"
+    "needsAttentionCount_other": "{{count}} عملاء لديهم إشارة سلامة حالية تستدعي المراجعة",
+    "noClientsYet": "لا يوجد عملاء بعد",
+    "headerSummaryAttention": "النشطون: {{count}} · يحتاجون إلى الانتباه: {{attention}}",
+    "headerSummary": "النشطون: {{count}}",
+    "addShort": "إضافة",
+    "pendingInvitationsCount_zero": "الدعوات التي تنتظر ردًا: {{count}}",
+    "pendingInvitationsCount_two": "دعوتان تنتظران ردًا",
+    "pendingInvitationsCount_few": "{{count}} دعوات تنتظر ردًا",
+    "pendingInvitationsCount_many": "{{count}} دعوة تنتظر ردًا"
   },
   "sessionCharges": {
     "heading": "رسوم الجلسات",
@@ -2907,12 +3377,18 @@
     "markPaid": "وضع علامة كمدفوع",
     "markUnpaid": "وضع علامة كغير مدفوع",
     "fetchError": "تعذّر تحميل الرسوم. يرجى المحاولة مرة أخرى.",
-    "updateError": "تعذّر تحديث الرسوم. يرجى المحاولة مرة أخرى."
+    "updateError": "تعذّر تحديث الرسوم. يرجى المحاولة مرة أخرى.",
+    "refundConfirm": "هل تريد رد هذا المبلغ كاملًا إلى عميلك؟ لا يمكن التراجع عن ذلك.",
+    "refundError": "تعذّر رد هذا المبلغ.",
+    "refunded": "تم رد المبلغ كاملًا",
+    "lateCancel": "إلغاء متأخر: احتُفظ بالرسوم",
+    "issueRefund": "رد المبلغ كاملًا"
   },
   "clientDetailPanel": {
     "overview": "نظرة عامة",
     "chat": "الدردشة",
-    "chatUnavailableExternal": "الدردشة غير متاحة للعملاء الخارجيين (غير المسجلين في Theralink)."
+    "chatUnavailableExternal": "الدردشة غير متاحة للعملاء الخارجيين (غير المسجلين في Theralink).",
+    "backAria": "رجوع"
   },
   "flagConcernDialog": {
     "eyebrow": "مخاوف سريرية",
@@ -2943,20 +3419,206 @@
     "statusOpen": "لم يُنجز بعد",
     "kinds": {
       "quick": "ملاحظة سريعة",
-      "session": "ملاحظة جلسة"
+      "session": "ملاحظة جلسة",
+      "sessionNotes": "ملاحظات الجلسات",
+      "practice": "تمرين"
     },
     "tabs": {
       "all": "الكل",
       "quick": "ملاحظات سريعة",
       "session": "ملاحظات الجلسات",
-      "homework": "الواجبات"
+      "homework": "الواجبات",
+      "sessions": "الجلسات",
+      "notes": "الملاحظات",
+      "practices": "التمارين"
     },
-    "statusDone": "اكتملت"
+    "statusDone": "اكتملت",
+    "groupWeek": "هذا الأسبوع",
+    "detail": {
+      "type": "النوع",
+      "link": "رابط",
+      "sessionType": "نوع الجلسة",
+      "sessionDate": "تاريخ الجلسة",
+      "due": "تاريخ الاستحقاق",
+      "completed": "اكتمل",
+      "clientNotes": "تأمل العميل"
+    },
+    "groupEarlier": "سابقًا",
+    "headerSummary": "الملاحظات: {{notes}} · التمارين المرسلة: {{practices}}",
+    "practiceSent": "تم إرسال تمرين",
+    "emptyShort": "لا شيء محفوظ بعد. ستظهر هنا الملاحظات والتمارين التي ترسلها.",
+    "copied": "تم النسخ",
+    "noText": "لم يُحفظ نص مكتوب مع هذا العنصر.",
+    "copy": "نسخ النص"
   },
   "therapistRow": {
-    "notTaking": "لا يقبل عملاء جدد"
+    "notTaking": "لا يقبل عملاء جدد",
+    "years_one": "سنة واحدة ({{count}})",
+    "years_other": "{{count}} سنوات",
+    "therapist": "معالج",
+    "video": "مرئية",
+    "inPerson": "حضوريًا",
+    "both": "مرئية أو حضورية",
+    "years_zero": "{{count}} سنة",
+    "years_two": "سنتان",
+    "years_few": "{{count}} سنوات",
+    "years_many": "{{count}} سنة"
   },
   "practiceSuggestions": {
-    "done": "اكتملت"
+    "done": "اكتملت",
+    "moment": "لحظة",
+    "exercise": "تمرين",
+    "notNow": "ليس الآن",
+    "title": "شيء لما بين الجلسات؟",
+    "body": "مطابق لما كتبته للتو. لا يُرسل شيء حتى تختار.",
+    "instructions": "جرّب هذا قبل جلستنا القادمة. تكفي بضع دقائق.",
+    "sentToast": "تم الإرسال إلى {{name}}",
+    "yourClient": "عميلك",
+    "failed": "تعذّر إرسال ذلك. يرجى المحاولة مرة أخرى.",
+    "fits": "يناسب «{{words}}»",
+    "sentLabel": "تم إرسال {{title}}",
+    "sendLabel": "إرسال {{title}}",
+    "sent": "أُرسل",
+    "send": "إرسال"
+  },
+  "matching": {
+    "back": "رجوع",
+    "again": "البدء من جديد",
+    "skip": "تخطٍّ",
+    "therapist": "معالج",
+    "foldedHint": "ثلاثة أسئلة سريعة للعثور على من يناسبك.",
+    "concern": "ما الذي تود الدعم فيه؟",
+    "style": "ما الأسلوب الذي تفضّله؟",
+    "language": "ما اللغة التي تفضّلها؟",
+    "title": "ساعدني على الاختيار",
+    "stepOf": "السؤال {{current}} من {{total}}",
+    "see": "عرض الخيارات المحتملة",
+    "next": "التالي",
+    "note": "بناءً على ملفهم العام فقط. وليست توصية سريرية.",
+    "view": "عرض",
+    "none": "لا توجد خيارات قريبة بعد. تصفّح الجميع أدناه."
+  },
+  "sharedEntries": {
+    "filterAll": "الكل",
+    "typeCheckin": "تسجيل الوصول",
+    "typeMoment": "لحظة",
+    "filterCheckins": "التسجيلات",
+    "filterAria": "عرض",
+    "typePractice": "تمرين",
+    "filterPractices": "التمارين",
+    "title": "مشترك معك",
+    "subtitle": "ما اختار {{name}} مشاركته. الأحدث أولًا.",
+    "error": "تعذّر علينا تحميل ما تمت مشاركته. يرجى المحاولة لاحقًا.",
+    "empty": "لم يشارك {{name}} أي شيء بعد. تظهر هنا التسجيلات والكتابات والتمارين الجديدة بمجرد مشاركتها.",
+    "filterAllCount": "الكل · {{count}}",
+    "filterWriting": "الكتابات",
+    "typeCapture": "الكتابات",
+    "noneOfType": "لا شيء من هذا النوع بعد.",
+    "showOlder": "عرض الأقدم",
+    "beforeConnecting": "قبل الارتباط",
+    "checkinNoWords": "سجّل الحالة دون ملاحظة.",
+    "feelingWords": "كلمات الشعور",
+    "thisPerson": "هذا الشخص",
+    "new": "جديد"
+  },
+  "assignmentReview": {
+    "due": "مستحقة في {{date}}",
+    "types": {
+      "moment": "لحظة",
+      "custom": "تمرين",
+      "library_guide": "دليل المكتبة",
+      "track": "برنامج",
+      "module": "وحدة من برنامج",
+      "assessment": "استبيان",
+      "skill": "مهارة",
+      "journal_prompt": "موضوع للكتابة",
+      "external_link": "رابط"
+    },
+    "meta": "{{kind}} · أُرسل {{sent}}",
+    "yourNote": "ملاحظتك إلى {{name}}",
+    "noNote": "لم تُضف ملاحظة.",
+    "readGuide": "قراءة الدليل",
+    "openLink": "فتح الرابط",
+    "whereTheyAre": "أين وصل {{name}}",
+    "notDoneYet": "سترى هنا ما كتبه {{name}} بمجرد أن ينهيه."
+  },
+  "sharedEntryDetail": {
+    "helpedAnswer": {
+      "yes": "نعم، ساعدت",
+      "no": "ليس كثيرًا",
+      "somewhat": "إلى حد ما"
+    },
+    "checkinTitle": "تسجيل {{name}}",
+    "writingTitle": "شيء كتبه {{name}}",
+    "beforeConnecting": "من قبل أن ترتبطا. اختار {{name}} مشاركته.",
+    "error": "تعذّر علينا فتح هذا. يرجى المحاولة لاحقًا.",
+    "missing": "لم يعد {{name}} يشارك هذا.",
+    "conversation": "المحادثة",
+    "inTheirWords": "بكلماته",
+    "carrying": "ما يحمله",
+    "body": "أين شعر به",
+    "plan": "الخطة التي وضعها",
+    "helped": "هل ساعد؟",
+    "noWriting": "أُنجز دون أي كتابة.",
+    "afterwards": "بعد ذلك"
+  },
+  "therapistInsightsHub": {
+    "title": "الإحصاءات",
+    "subtitle": "آخر أسبوعين، مما يشاركه عملاؤك",
+    "tabsAria": "أقسام الرؤى",
+    "patterns": "الأنماط",
+    "numbers": "الأرقام"
+  },
+  "sessionBrief": {
+    "patterns": "الأنماط",
+    "inTheirWords": "بكلماته",
+    "overview": "نظرة عامة سريعة",
+    "theirWeekDays": "أسبوعه، يومًا بيوم",
+    "triggers": "المحفّزات",
+    "helping": "ما الذي يساعد",
+    "progress": "التقدم منذ الجلسة الأخيرة",
+    "discuss": "للحديث عنه",
+    "quietDay": "لم يُشارَك شيء",
+    "dayFelt": "المشاعر التي اختارها",
+    "safetyTitle": "السلامة أولًا",
+    "noSafety": "لا توجد علامات أو تنبيهات سلامة مفتوحة.",
+    "goingOn": "ما يمر به",
+    "mayNotSay": "قد لا يطرحه",
+    "wantToTalk": "يريد الحديث عن",
+    "fromThem": "منه",
+    "fromYou": "منك",
+    "startWith": "تركيز هذه الجلسة",
+    "youCouldAsk": "يمكنك أن تسأل",
+    "earlierNotes": "من ملاحظاتك السابقة",
+    "thingsToPickUp_one": "أمر واحد للمتابعة ({{count}})",
+    "thingsToPickUp_other": "{{count}} أمور للمتابعة",
+    "planGoals": "الخطة والأهداف",
+    "lines_one": "سطر واحد ({{count}})",
+    "lines_other": "{{count}} أسطر",
+    "basedOn": "استنادًا إلى",
+    "footer": "كُتب بالذكاء الاصطناعي فقط مما شاركه عميلك وما سجّلته أنت. لا تقييمات أبدًا، ولا تشخيص أبدًا.",
+    "thingsToPickUp_zero": "أمور للمتابعة: {{count}}",
+    "thingsToPickUp_two": "أمران للمتابعة",
+    "thingsToPickUp_few": "{{count}} أمور للمتابعة",
+    "thingsToPickUp_many": "{{count}} أمرًا للمتابعة",
+    "lines_zero": "{{count}} سطر",
+    "lines_two": "سطران",
+    "lines_few": "{{count}} أسطر",
+    "lines_many": "{{count}} سطرًا"
+  },
+  "replyDraft": {
+    "title": "رد مقترح",
+    "kicker": "رد مقترح · عدّله قبل الإرسال",
+    "loading": "جارٍ صياغة رد…",
+    "use": "استخدام هذا",
+    "shorter": "أقصر",
+    "shortening": "جارٍ الاختصار…",
+    "dismiss": "تجاهل",
+    "crisis": "قد تتطلب رسالة {{name}} خطوات السلامة لديك. لا يوجد رد مقترح لهذه."
+  },
+  "sharingPending": {
+    "title": "لم يختر هذا العميل بعد ما يشاركه",
+    "body": "يسأله Theralink عندما يفتح التطبيق، ولا يظهر هنا شيء حتى يجيب. المشاركة خياره، لذا قد يفيد أن تتحدثا عنها معًا.",
+    "briefBody": "لا يمكن لهذا الملخص استخدام سوى ملاحظاتك الخاصة حتى يجيب عن السؤال في التطبيق. المشاركة خياره، لذا قد يفيد أن تتحدثا عنها معًا."
   }
 }

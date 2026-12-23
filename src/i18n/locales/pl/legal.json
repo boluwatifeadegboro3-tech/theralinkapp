@@ -90,7 +90,27 @@
     "section13Intro": "Jeśli masz pytania dotyczące niniejszej polityki lub swoich danych:",
     "section13Email": "E-mail: <1>info@theralinkapp.me</1>",
     "section13Location": "Lokalizacja: Wielka Brytania",
-    "section8TherapistTitle": "Twój terapeuta"
+    "section8TherapistTitle": "Twój terapeuta",
+    "section8Ai": "Dostawcy AI, dostępni przez Lovable AI Gateway: Google (Gemini) i OpenAI. Otrzymują fragmenty Twoich check-inów, czatów i innych wpisów potrzebne do napisania odpowiedzi, refleksji lub podsumowania oraz nagrania, gdy decydujesz się mówić. Theralink nie używa Twoich treści do trenowania AI, a Lovable oświadcza, że jego umowy zabraniają tym dostawcom trenowania na nich i ich przechowywania",
+    "section2WellbeingTitle": "E. Informacje o dobrostanie i terapii",
+    "section2WellbeingCheckups": "Odpowiedzi w wypełnianych przez Ciebie przeglądach (kwestionariuszach) i ich wyniki",
+    "section2WellbeingVoice": "To, co mówisz, jeśli decydujesz się mówić zamiast pisać, oraz tekst, na który zostaje to zamienione",
+    "section2WellbeingPlan": "Twój plan bezpieczeństwa, w tym imiona i numery osób, które do niego dodajesz",
+    "section2WellbeingIntake": "Odpowiedzi w formularzu wstępnym wysyłanym, gdy prosisz o połączenie z terapeutą",
+    "section2WellbeingTherapy": "Jeśli masz tu terapeutę: wiadomości, terminy sesji, tematy, ćwiczenia, cele i notatki prowadzone przez terapeutę",
+    "section2WellbeingPayments": "Rejestr płatności. Dane karty obsługuje Stripe i Theralink ich nie przechowuje",
+    "section2WellbeingSpecial": "Znaczna część to informacje o Twoim zdrowiu, które prawo chroni w szczególny sposób.",
+    "section8TherapistIntro": "Jeśli połączysz się z terapeutą w Theralink, będzie mieć wgląd w poniższe informacje. Bez połączenia nikt nie widzi ich jako Twój terapeuta.",
+    "section8TherapistShared": "Check-iny, Chwile, teksty i ćwiczenia, które postanawiasz udostępnić. Po połączeniu pytamy, co udostępnić, i nic nie jest udostępniane, dopóki nie odpowiesz. Możesz uwzględnić to, co masz zapisane wcześniej, zmienić wybór w każdej chwili w ustawieniach prywatności albo ustawić pojedynczy wpis jako prywatny. Jeśli połączenie istniało, zanim zaczęliśmy o to pytać, udostępnianie pozostało bez zmian",
+    "section8TherapistIntake": "Twój formularz wstępny, wiadomości, tematy sesji oraz ćwiczenia i cele, nad którymi razem pracujecie",
+    "section8TherapistCheckups": "Wyniki wypełnianych przez Ciebie przeglądów, jeśli udostępniasz check-iny, oraz ukończone kroki programu, jeśli udostępniasz ćwiczenia",
+    "section8TherapistSafety": "Alerty bezpieczeństwa, na przykład gdy coś, co piszesz, wskazuje, że możesz być w grupie ryzyka. Mogą być pokazane terapeucie, nawet jeśli dany wpis nie był udostępniony",
+    "section8TherapistSummary": "Podsumowanie czasu od ostatniej sesji, napisane z pomocą AI na podstawie powyższych informacji. Możesz to wyłączyć w Ustawieniach",
+    "section8TherapistRatings": "Podsumowanie sesji nigdy nie zawiera Twoich ocen nastroju, stresu, snu ani energii. Twój terapeuta odpowiada za notatki, które o Tobie prowadzi.",
+    "section8OthersTitle": "Firmy, które pomagają nam prowadzić Theralink",
+    "section8Payments": "Stripe, do przyjmowania płatności za subskrypcje i sesje",
+    "section8Email": "Resend, do wysyłania e-maili",
+    "section8Video": "Whereby, do sesji wideo. Jeśli Twój terapeuta połączy Zoom lub Google Calendar, trafiają tam termin sesji i notatka dodana przez terapeutę do rezerwacji"
   },
   "terms": {
     "brandName": "Theralink",
@@ -258,7 +278,8 @@
         "likelihood": "Średnie",
         "impact": "Średni",
         "mitigation1": "Brak trenowania modeli na danych użytkowników",
-        "mitigation2": "Żądania kierowane przez Lovable AI Gateway na podstawie SCC"
+        "mitigation2": "Żądania kierowane przez Lovable AI Gateway na podstawie SCC",
+        "mitigation3": "Funkcje AI można wyłączyć w Ustawieniach i są opisane prostym językiem"
       },
       "risk5": {
         "risk": "Niewłaściwe wykorzystanie platformy jako wsparcia kryzysowego",
@@ -667,7 +688,8 @@
       "intro": "Theralink korzysta z następujących kategorii podprzetwarzających:",
       "bullet1": "Infrastruktura hostingu w chmurze (przechowywanie danych i moc obliczeniowa)",
       "bullet2": "Usługi uwierzytelniania (weryfikacja tożsamości)",
-      "notice": "Administrator zostanie powiadomiony o wszelkich zmianach podprzetwarzających z <1>30-dniowym wyprzedzeniem</1>."
+      "notice": "Administrator zostanie powiadomiony o wszelkich zmianach podprzetwarzających z <1>30-dniowym wyprzedzeniem</1>.",
+      "bullet3": "Dostawcy AI, do streszczeń przed sesją i wersji roboczych (Google i OpenAI, przez Lovable AI Gateway)"
     },
     "section6": {
       "title": "6. Powiadamianie o naruszeniach danych",
@@ -740,7 +762,8 @@
       "section10Title": "10. Kontakt",
       "section10Line1": "Zapytania ws. ochrony danych: info@theralinkapp.me",
       "section10Line2": "Lokalizacja: Wielka Brytania",
-      "footerLine": "Theralink. Umowa powierzenia przetwarzania danych. Strona {{page}} z {{total}}"
+      "footerLine": "Theralink. Umowa powierzenia przetwarzania danych. Strona {{page}} z {{total}}",
+      "section5Bullet3": "• Dostawcy AI, do streszczeń przed sesją i wersji roboczych (Google i OpenAI, przez Lovable AI Gateway)"
     }
   },
   "therapistAgreement": {
@@ -918,7 +941,8 @@
       "a": "Nie. Nigdy nie sprzedajemy ani nie wynajmujemy danych osobowych i nie udostępniamy danych reklamodawcom ani dostawcom profilowania."
     },
     "faq5": {
-      "q": "Czy AI może odczytywać moje informacje?"
+      "q": "Czy AI może odczytywać moje informacje?",
+      "a": "Funkcje AI przetwarzają tylko treści potrzebne do wygenerowania tego, o co prosisz, np. refleksji lub podsumowania. Theralink nie używa Twoich treści dotyczących zdrowia psychicznego do trenowania AI. Lovable, który zapewnia nam połączenie z AI, oświadcza, że jego umowy zabraniają dostawcom AI trenowania na tych treściach i ich przechowywania."
     },
     "faq6": {
       "q": "Jak chronione jest moje konto?",
@@ -943,7 +967,9 @@
     "headerTitle": "Jak Theralink wykorzystuje AI",
     "introBanner": "Proste wyjaśnienie tego, gdzie w Theralink wykorzystywana jest AI, co robi, czego nie robi oraz dokąd trafia rzeczywisty tekst klienta.",
     "section1": {
-      "title": "Co robi AI"
+      "title": "Co robi AI",
+      "item1": "<1>Streszczenie dla Twojego terapeuty przed sesją.</1> Tylko jeśli streszczenia AI dla terapeuty są włączone w Ustawieniach. Gdy terapeuta o to poprosi, AI opisuje czas od ostatniej sesji, dzień po dniu, na podstawie tego, co masz udostępnione, Twoich tematów i ćwiczeń, ewentualnych alertów bezpieczeństwa i własnych notatek terapeuty. Twoje oceny nastroju, stresu, snu i energii nie są wykorzystywane.",
+      "item2": "<1>Pomoc w aplikacji.</1> Refleksje po check-inie, propozycje, spostrzeżenia, podsumowania tygodnia, czat towarzyszący „Thera” oraz wersje robocze notatek i odpowiedzi dla terapeutów. Większość działa, gdy Ty lub Twój terapeuta korzystacie z funkcji. Niektóre, np. spostrzeżenia, są przygotowywane dla Ciebie, gdy funkcje AI są włączone."
     },
     "section2": {
       "title": "Badanie ryzyka nie jest wykonywane przez AI",
@@ -953,7 +979,11 @@
     },
     "section3": {
       "title": "Dokąd trafia tekst klienta",
-      "item3": "Oryginalna treść odpraw, dziennika i refleksji jest przechowywana w bazie danych Theralink, zaszyfrowana w spoczynku, z zabezpieczeniami na poziomie wiersza, dzięki czemu może ją odczytać wyłącznie użytkownik (oraz jego terapeuta, jeśli został wyraźnie połączony)."
+      "item3": "Oryginalna treść odpraw, dziennika i refleksji jest przechowywana w bazie danych Theralink, zaszyfrowana w spoczynku, z zabezpieczeniami na poziomie wiersza, dzięki czemu może ją odczytać wyłącznie użytkownik (oraz jego terapeuta, jeśli został wyraźnie połączony).",
+      "item1": "Zapytania do AI przechodzą przez <1>Lovable AI Gateway</1>. Stamtąd są wysyłane do <3>Google (Gemini) lub OpenAI</3>. Nagrania są wysyłane do OpenAI w celu zamiany na tekst. ElevenLabs czyta lekcje na głos i otrzymuje tylko tekst lekcji, nic, co piszesz.",
+      "item2": "Theralink nie używa Twoich treści do trenowania żadnego modelu. Lovable oświadcza, że jego umowy zabraniają dostawcom AI trenowania na tych treściach i ich przechowywania.",
+      "item4": "<1>Wiadomości bezpośrednie</1> między klientem a terapeutą są przechowywane, sprawdzane pod kątem słów kryzysowych bez użycia AI i pokazywane terapeucie. Są <3>wysyłane do AI tylko wtedy, gdy terapeuta prosi o pomoc w przygotowaniu odpowiedzi</3>.",
+      "item5": "<1>Wpisy w dzienniku i ćwiczenia</1> mogą być wykorzystywane przez funkcje AI, gdy AI jest włączona, na przykład do przygotowania Twoich spostrzeżeń. Wyłącz funkcje AI w Ustawieniach, a nie będą wysyłane."
     },
     "section4": {
       "title": "Czego AI nie robi"
@@ -966,7 +996,8 @@
       "item5": "Zastępować służb ratunkowych",
       "item6": "Udostępniać prywatnych informacji innym użytkownikom",
       "item7": "Oceniać ani szacować ryzyka samobójstwa lub samookaleczenia",
-      "item8": "Wysyłać wiadomości do klientów w imieniu terapeuty"
+      "item8": "Wysyłać wiadomości do klientów w imieniu terapeuty",
+      "item9": "Zachowywać wspomnień o Tobie, jeśli wyłączysz pamięć AI w Ustawieniach"
     },
     "section5": {
       "title": "Nadzór ludzki",
@@ -1044,7 +1075,8 @@
     "section8": {
       "title": "Czego nigdy nie robimy",
       "bullet1": "Nigdy nie sprzedajemy ani nie wynajmujemy żadnych danych osobowych.",
-      "bullet3": "Nie udostępniamy danych reklamodawcom ani dostawcom analityki budującym profile użytkowników."
+      "bullet3": "Nie udostępniamy danych reklamodawcom ani dostawcom analityki budującym profile użytkowników.",
+      "bullet2": "Theralink nie używa treści dotyczących zdrowia psychicznego (refleksji, dzienników, czatu) do trenowania modeli AI. Lovable, który zapewnia nam połączenie z AI, oświadcza, że jego umowy zabraniają dostawcom AI trenowania na nich i ich przechowywania."
     },
     "section9": {
       "title": "Twoje prawa",
@@ -1071,7 +1103,23 @@
       "row2Purpose": "Dostarczanie e-maili transakcyjnych i uwierzytelniających",
       "row2Region": "UE / USA (obowiązują SCC)",
       "row3Name": "Stripe",
-      "row3Region": "UE / USA (obowiązują SCC)"
+      "row3Region": "UE / USA (obowiązują SCC)",
+      "row3Purpose": "Płatności za subskrypcje i sesje terapeutyczne, w tym adres e-mail osoby płacącej",
+      "row4Name": "Lovable AI Gateway (Google Gemini i OpenAI)",
+      "row4Purpose": "Odpowiedzi AI, refleksje i streszczenia sesji oraz zamiana mowy na tekst",
+      "row4Region": "UE / USA",
+      "row8Region": "UE / USA",
+      "row5Name": "Whereby",
+      "row5Purpose": "Sesje wideo",
+      "row5Region": "EOG",
+      "row6Name": "Zoom i Google Calendar",
+      "row6Purpose": "Tylko jeśli terapeuta je połączy: termin sesji i notatka do rezerwacji",
+      "row6Region": "USA",
+      "row7Region": "USA",
+      "row7Name": "ElevenLabs",
+      "row7Purpose": "Czytanie lekcji na głos. Otrzymuje tylko tekst lekcji",
+      "row8Name": "Google",
+      "row8Purpose": "Logowanie przez Google, jeśli je wybierzesz, oraz czcionki wczytywane przez aplikację"
     },
     "section11": {
       "title": "Jeśli coś pójdzie nie tak",
@@ -1101,6 +1149,14 @@
   "legalPage": {
     "dangerLead": "Grozi Ci teraz niebezpieczeństwo?",
     "dangerLink": "Uzyskaj pomoc teraz",
-    "privacy": "Polityka prywatności"
+    "privacy": "Polityka prywatności",
+    "back": "Wstecz",
+    "trust": "Centrum zaufania",
+    "crumb": "Informacje prawne",
+    "kicker": "Informacje prawne",
+    "onThisPage": "Na tej stronie",
+    "questions": "Pytania?",
+    "alsoSee": "Zobacz też:",
+    "terms": "Warunki korzystania"
   }
 }

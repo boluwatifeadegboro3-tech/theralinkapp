@@ -95,7 +95,8 @@
       "social": "मानिसहरू"
     },
     "noMatch": "अहिलेसम्म त्यससँग मिल्ने कुनै सीप छैन।",
-    "clearSearch": "खोज हटाउनुहोस्"
+    "clearSearch": "खोज हटाउनुहोस्",
+    "start": "सुरुवात"
   },
   "toasts": {
     "practiceLoggedTitle": "अभ्यास रेकर्ड भयो!",

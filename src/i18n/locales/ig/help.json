@@ -18,7 +18,10 @@
     "worksInEU": "Ọ na-arụ ọrụ na EU, na mba ndị ọzọ dị ọtụtụ",
     "policeFireMedical": "Ndị uwe ojii, Ọkụ, Ahụike",
     "emergencyServices": "Ọrụ mberede",
-    "tapToCall": "Pịa nọmba ka ị kpọọ. Ọ bụrụ na ị amaghị nke ị ga-eji, nwaa 112 (ọ na-arụ ọrụ na mba ọtụtụ)."
+    "tapToCall": "Pịa nọmba ka ị kpọọ. Ọ bụrụ na ị amaghị nke ị ga-eji, nwaa 112 (ọ na-arụ ọrụ na mba ọtụtụ).",
+    "callNumber": "Kpọọ {{number}}",
+    "inCountry": "Ọrụ mberede, {{country}}",
+    "elsewhere": "Ị nọ ebe ọzọ ugbu a?"
   },
   "crisis": {
     "title": "Nkwado Mberede",
@@ -26,7 +29,8 @@
     "hotlines": "Ahịrị Ekwentị Mberede",
     "text": "Nkwado Site na Text",
     "chat": "Mkparịta ụka n'ịntanetị",
-    "emergencyNotice": "Ọ bụrụ na ọ dị gị ka ị nọghị na nchekwa, na-eche echiche imerụ onwe gị ahụ́, ma ọ bụ nwere ike imerụ onye ọzọ ahụ́, kpọtụrụ nọmba mberede mpaghara gị ozugbo. Theralink enweghị ike inye ọrụ mberede."
+    "emergencyNotice": "Ọ bụrụ na ọ dị gị ka ị nọghị na nchekwa, na-eche echiche imerụ onwe gị ahụ́, ma ọ bụ nwere ike imerụ onye ọzọ ahụ́, kpọtụrụ nọmba mberede mpaghara gị ozugbo. Theralink enweghị ike inye ọrụ mberede.",
+    "emergencyNoticeShort": "Ị nọ n'ihe egwu ugbu a? Kpọọ nọmba mberede nke mpaghara gị."
   },
   "grounding": {
     "title": "Usoro Idozi Onwe",
@@ -57,7 +61,9 @@
     "searchTip": "Chọọ \"[mba gị] crisis hotline\" ma ọ bụ \"mental health helpline\"",
     "hospitalTip": "Kpọtụrụ ụlọ ọgwụ mpaghara ma ọ bụ ọrụ ahụike maka nkwado uche mberede",
     "generalEmergencyTip": "N'ọtụtụ mba, ọrụ mberede ọzọ (dịka 911, 999, ma ọ bụ 112) nwere ike inyere aka",
-    "findHelpline": "Chọta Ahịrị Enyemaka (findahelpline.com)"
+    "findHelpline": "Chọta Ahịrị Enyemaka (findahelpline.com)",
+    "helplinesNearYou": "Ahịrị enyemaka dị gị nso",
+    "callTitle": "Kpọọ {{title}} na {{phone}}"
   },
   "calm": {
     "title": "Dajụọ Ugbu A",
@@ -68,7 +74,7 @@
   },
   "professional": {
     "title": "Enyemaka Ọkachamara",
-    "findTherapist": "Chọta Ọgụgụ Isi",
+    "findTherapist": "Chọta Onye nduzi",
     "talkToSomeone": "Gwa Onye Ọzọ Okwu",
     "scheduleSession": "Hazie Nnọkọ"
   },
@@ -77,5 +83,11 @@
     "warningSigns": "Ihe Ngosi Ịdọ Aka Ná Ntị",
     "copingStrategies": "Atụmatụ Iju Ihe",
     "supportContacts": "Ndị Nkwado A Ga-akpọtụrụ"
+  },
+  "orgSupport": {
+    "title": "Nkwado sitere n'ụlọ ọrụ gị",
+    "titleNamed": "Nkwado sitere na {{org}}",
+    "line": "Ahịrị enyemaka ndị ọrụ",
+    "contact": "Onye a ga-akpọtụrụ maka ọdịmma"
   }
 }

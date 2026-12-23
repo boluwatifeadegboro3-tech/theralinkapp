@@ -38,14 +38,24 @@
       "parenting": "Vanhemmuus",
       "pressure-and-overload": "Pressure and overload",
       "body-image-and-eating": "Body image and eating"
-    }
+    },
+    "themes": {
+      "more": "Lisää"
+    },
+    "commonQuestions": "Yleiset kysymykset",
+    "start": "Aloitus",
+    "startHere": "Aloita tästä",
+    "tryAgain": "Yritä uudelleen",
+    "saved": "Tallennetut"
   },
   "list": {
     "recommended": "Suositeltu sinulle",
     "allTracks": "Kaikki polut",
     "progress": "{{percent}} % valmis",
     "modules": "{{count}} osiota",
-    "estimatedTime": "{{minutes}} min"
+    "estimatedTime": "{{minutes}} min",
+    "bug": "Ilmoita ongelmasta",
+    "organisation": "Organisaatio"
   },
   "module": {
     "complete": "Suorita osio",
@@ -139,7 +149,8 @@
     "breatheIn": "Hengitä sisään...",
     "hold": "Pidätä...",
     "breatheOut": "Hengitä ulos...",
-    "noPressure": "Ei painetta. Sulje milloin tahansa."
+    "noPressure": "Ei painetta. Sulje milloin tahansa.",
+    "finish": "Lopeta"
   },
   "lessonCard": {
     "audioIssueTitle": "Äänentoisto-ongelma",

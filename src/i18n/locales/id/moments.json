@@ -844,7 +844,9 @@
     "breatheIn": "Tarik napas",
     "breatheOut": "Hembuskan napas",
     "privateNote": "Hanya kamu yang bisa melihat ini, kecuali kamu memilih untuk membagikannya.",
-    "next": "Berikutnya"
+    "next": "Berikutnya",
+    "talkToThera": "Bicara dengan Thera",
+    "skip": "Lewati"
   },
   "racing_heart": {
     "headingPlain": "Jantungmu berdebar kencang.",
@@ -926,6 +928,10 @@
     "skip": "Lewati latihan napas"
   },
   "makeOwn": {
-    "getHelp": "Dapatkan bantuan sekarang"
+    "getHelp": "Dapatkan bantuan sekarang",
+    "talkToThera": "Bicara dengan Thera",
+    "headingEmphasis": "Momen",
+    "label": "Apa yang sedang terjadi?",
+    "submit": "Buat langkah saya"
   }
 }

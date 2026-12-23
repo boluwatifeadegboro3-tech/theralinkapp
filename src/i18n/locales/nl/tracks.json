@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Begeleide Tracks",
+    "title": "Mijn programma",
     "backToDashboard": "Dashboard"
   },
   "list": {
@@ -8,7 +8,33 @@
     "allTracks": "Alle Tracks",
     "progress": "{{percent}}% voltooid",
     "modules": "{{count}} modules",
-    "estimatedTime": "{{minutes}} min"
+    "estimatedTime": "{{minutes}} min",
+    "bug": "Meld een probleem",
+    "organisation": "Organisatie",
+    "privacySafety": "Privacy en veiligheid",
+    "helpGroup": "Help",
+    "therapist": "Therapeut",
+    "help": "Hulp en ondersteuning",
+    "dark": "Donker",
+    "system": "Automatisch",
+    "light": "Licht",
+    "large": "Groot",
+    "small": "Klein",
+    "normal": "Normaal",
+    "appearance": "Weergave en tekstgrootte",
+    "tone": "Hoe Thera praat",
+    "suggestions": "Persoonlijke suggesties",
+    "privacy": "Privacy en gegevens",
+    "location": "Locatie en tijdzone",
+    "delete": "Account verwijderen",
+    "subtitle": "Laat Theralink werken zoals jij wilt.",
+    "yourApp": "Jouw app",
+    "appearanceShort": "Weergave",
+    "textSize": "Tekstgrootte",
+    "yourCare": "Jouw zorg",
+    "therapistValue": "Verbinden of uitnodigen",
+    "organisationValue": "Deelnemen met een code",
+    "feedback": "Feedback versturen"
   },
   "module": {
     "complete": "Module Voltooid",
@@ -91,8 +117,45 @@
       "self-esteem": "Zelfwaardering",
       "boundaries": "Grenzen",
       "grief": "Verdriet",
-      "healthy-habits": "Gezonde gewoontes"
-    }
+      "healthy-habits": "Gezonde gewoontes",
+      "trauma-informed": "Traumasensitieve ondersteuning",
+      "loneliness": "Eenzaamheid",
+      "life-transitions": "Levensovergangen",
+      "work-and-money": "Werk en geld",
+      "identity-and-meaning": "Identiteit en zingeving",
+      "parenting": "Ouderschap",
+      "pressure-and-overload": "Druk en overbelasting",
+      "body-image-and-eating": "Lichaamsbeeld en eten",
+      "neurodivergence": "Neurodivergentie",
+      "addiction-and-recovery": "Verslaving en herstel"
+    },
+    "themes": {
+      "more": "Meer"
+    },
+    "commonQuestions": "Veelgestelde vragen",
+    "start": "Starten",
+    "startHere": "Begin hier",
+    "saved": "Opgeslagen",
+    "tryAgain": "Opnieuw proberen",
+    "pickedTitle": "Voor jou gekozen",
+    "pickedChose": "Je koos {{label}}",
+    "pickedSignup": "Uit je aanmelding",
+    "pickedMoments": "Uit je Momenten",
+    "pickedReads": "Leesstukken voor jou gekozen",
+    "pickedWrote": "Je schreef deze week over {{label}}",
+    "save": "Opslaan",
+    "minRead": "{{count}} min lezen",
+    "inShort": "In het kort",
+    "lastReviewed": "Laatst nagekeken",
+    "tryThisNow": "Probeer dit nu",
+    "couldNotLoad": "Dit leesstuk kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.",
+    "relatedReads": "Verwante leesstukken",
+    "subtitlePlain": "Korte teksten en cursussen.",
+    "firstWeekKicker": "7 dagen · Optioneel",
+    "weekCourseTitle": "Een week om weer in beweging te komen",
+    "weekCourseDescription": "Eén vraag en één praktische stap per dag, zeven dagen lang. Ga in je eigen tempo.",
+    "searching": "Zoeken…",
+    "startHereReads": "Leesstukken om mee te beginnen"
   },
   "bookmarkButton": {
     "removedToast": "Verwijderd uit favorieten",
@@ -119,7 +182,10 @@
     "breatheIn": "Adem in...",
     "hold": "Vasthouden...",
     "breatheOut": "Adem uit...",
-    "noPressure": "Geen druk. Sluit dit wanneer je wilt."
+    "noPressure": "Geen druk. Sluit dit wanneer je wilt.",
+    "finish": "Afronden",
+    "stepOf": "Stap {{current}} van {{total}}",
+    "nextStep": "Volgende stap"
   },
   "lessonCard": {
     "audioIssueTitle": "Probleem met audioweergave",
@@ -132,7 +198,8 @@
     "ariaPlayAudio": "Audio afspelen voor deze les",
     "exerciseLabel": "Oefening",
     "purposeLabel": "Doel: {{purpose}}",
-    "instructionsLabel": "Instructies"
+    "instructionsLabel": "Instructies",
+    "optionalPractice": "Optionele oefening"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -160,7 +227,8 @@
     "listen": "Luisteren",
     "ttsWhyThisHappens": "Waarom dit gebeurt.",
     "ttsWhatToDo": "Wat te doen.",
-    "ttsLowEnergyPrefix": "Als vandaag zwaar voelt, telt dit nog steeds mee: {{option}}"
+    "ttsLowEnergyPrefix": "Als vandaag zwaar voelt, telt dit nog steeds mee: {{option}}",
+    "references": "Bronnen en verder lezen"
   },
   "moduleFeedback": {
     "question": "Heeft dit vandaag geholpen?",
@@ -175,7 +243,9 @@
     "trackLessonProgress": "{{trackName}} · Les {{current}} van {{total}}",
     "practiceWithGuidance": "Oefen met begeleiding (2 min)",
     "completed": "Voltooid",
-    "markAsComplete": "Markeren als voltooid"
+    "markAsComplete": "Markeren als voltooid",
+    "completeAndContinue": "Module afronden en doorgaan",
+    "finishLessonsFirst": "Lees elke les om deze module af te ronden."
   },
   "outcomeStatement": {
     "position": {
@@ -199,7 +269,7 @@
     "whatNext": "Wat nu?",
     "repeatLater": "Herhaal dit traject later",
     "repeatLaterDesc": "Kom terug wanneer je het nodig hebt",
-    "startNext": "Start: {{trackName}}",
+    "startNext": "Starten: {{trackName}}",
     "recommendedNextStep": "Aanbevolen volgende stap",
     "joinCircle": "Deelnemen aan {{circleName}}",
     "circleLabel": "Cirkel {{label}}",

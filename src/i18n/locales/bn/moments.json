@@ -845,7 +845,9 @@
     "breatheOut": "শ্বাস ছাড়ো",
     "privateNote": "শেয়ার না করলে এটি শুধু তুমিই দেখতে পাবে।",
     "next": "পরবর্তী",
-    "somethingElse": "অন্য কিছু"
+    "somethingElse": "অন্য কিছু",
+    "talkToThera": "Thera-র সাথে কথা বলুন",
+    "skip": "এড়িয়ে যান"
   },
   "racing_heart": {
     "headingPlain": "তোমার বুক ধড়ফড় করছে।",
@@ -927,6 +929,10 @@
     "skip": "শ্বাসপ্রশ্বাসের অনুশীলন বাদ দিন"
   },
   "makeOwn": {
-    "getHelp": "এখনই সাহায্য নিন"
+    "getHelp": "এখনই সাহায্য নিন",
+    "talkToThera": "Thera-র সাথে কথা বলুন",
+    "headingEmphasis": "মুহূর্ত",
+    "label": "কী হচ্ছে?",
+    "submit": "আমার পদক্ষেপ তৈরি করুন"
   }
 }

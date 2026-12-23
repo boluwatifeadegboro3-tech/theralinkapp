@@ -133,7 +133,8 @@
       "gad7": "Generalized Anxiety Disorder-7. Valideret mål for angstsværhedsgrad",
       "who5": "WHO's velværeindeks. Positiv psykologisk velvære",
       "dass21": "DASS-21. Tre validerede underskalaer i én samlet vurdering"
-    }
+    },
+    "back": "Tilbage"
   },
   "clinicalInfo": {
     "phq9": {

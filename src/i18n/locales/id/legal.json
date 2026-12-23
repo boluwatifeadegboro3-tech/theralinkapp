@@ -89,7 +89,8 @@
     "section13Title": "13. Kontak",
     "section13Intro": "Jika Anda memiliki pertanyaan tentang kebijakan ini atau data Anda:",
     "section13Email": "Email: <1>info@theralinkapp.me</1>",
-    "section13Location": "Lokasi: Inggris Raya"
+    "section13Location": "Lokasi: Inggris Raya",
+    "section8TherapistTitle": "Terapis Anda"
   },
   "terms": {
     "brandName": "Theralink",
@@ -1100,6 +1101,7 @@
   "legalPage": {
     "dangerLead": "Sedang dalam bahaya sekarang?",
     "dangerLink": "Dapatkan bantuan sekarang",
-    "privacy": "Kebijakan Privasi"
+    "privacy": "Kebijakan Privasi",
+    "back": "Kembali"
   }
 }

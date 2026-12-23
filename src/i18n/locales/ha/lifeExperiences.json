@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "Rayuwar yau da kullum da kai", "subtitle": "Abin da ke tare da kai kusan kowace rana" },
-    "relationships": { "title": "Alaƙoki", "subtitle": "Mutanen da suke tsara kwanakinka" },
-    "loss_and_change": { "title": "Rashi da canji", "subtitle": "Wani abu da ya bar alama" },
-    "identity_and_meaning": { "title": "Asali da darajar kai", "subtitle": "Wanene kai, wanene kake zama" },
-    "work_and_money": { "title": "Aiki, karatu da kuɗi", "subtitle": "Matsin lambar da kake ɗauka cikin mako" },
-    "trauma_and_past": { "title": "Rauni da abubuwan da suka faru masu wahala", "subtitle": "Abubuwan da har yanzu suke da nauyi" },
-    "parenthood": { "title": "Iyaye", "subtitle": "Nauyin renon wani" },
-    "big_life_moments": { "title": "Manyan lokutan rayuwa", "subtitle": "Surori da suka canza" },
-    "hidden_struggles": { "title": "Gwagwarmayar da ake ɓoyewa", "subtitle": "Abubuwan da ka riƙe a cikinka" }
+    "daily_life_and_self": {
+      "title": "Rayuwar yau da kullum da kai",
+      "subtitle": "Abin da ke tare da kai kusan kowace rana"
+    },
+    "relationships": {
+      "title": "Alaƙoki",
+      "subtitle": "Mutanen da suke tsara kwanakinka"
+    },
+    "loss_and_change": {
+      "title": "Rashi da canji",
+      "subtitle": "Wani abu da ya bar alama"
+    },
+    "identity_and_meaning": {
+      "title": "Asali da darajar kai",
+      "subtitle": "Wanene kai, wanene kake zama"
+    },
+    "work_and_money": {
+      "title": "Aiki, karatu da kuɗi",
+      "subtitle": "Matsin lambar da kake ɗauka cikin mako"
+    },
+    "trauma_and_past": {
+      "title": "Rauni da abubuwan da suka faru masu wahala",
+      "subtitle": "Abubuwan da har yanzu suke da nauyi"
+    },
+    "parenthood": {
+      "title": "Iyaye",
+      "subtitle": "Nauyin renon wani"
+    },
+    "big_life_moments": {
+      "title": "Manyan lokutan rayuwa",
+      "subtitle": "Surori da suka canza"
+    },
+    "hidden_struggles": {
+      "title": "Gwagwarmayar da ake ɓoyewa",
+      "subtitle": "Abubuwan da ka riƙe a cikinka"
+    },
+    "anxiety_and_fear": {
+      "title": "Damuwa da tsoro",
+      "subtitle": "Abin da ke sa ka damuwa"
+    },
+    "health_and_body": {
+      "title": "Lafiya da jiki",
+      "subtitle": "Yadda jikinka ke shafar ka"
+    },
+    "habits_and_coping": {
+      "title": "Halaye da jurewa",
+      "subtitle": "Hanyoyin jurewa da kake son canjawa"
+    },
+    "belonging_and_identity": {
+      "title": "Kasancewa cikin jama'a da asalin kai",
+      "subtitle": "Wane ne kai a duniya"
+    }
   },
   "items": {
     "mind_wont_switch_off": "Hankalina yana cike kuma ba zai kwanta ba",
@@ -102,6 +145,30 @@
     "alone_in_this": "Ina jin ni kaɗai a cikin wannan",
     "pretending_im_fine": "Ina yin kamar lafiya lau",
     "scared_to_be_judged": "Ina tsoron a yi min hukunci",
-    "thoughts_that_scare_me": "Ina da tunani da yake ba ni tsoro"
+    "thoughts_that_scare_me": "Ina da tunani da yake ba ni tsoro",
+    "panic_attacks": "Ina samun harin firgita",
+    "health_worries": "Ina yawan damuwa game da lafiyata",
+    "social_situations_anxious": "Kasancewa cikin mutane yana sa ni damuwa",
+    "on_edge_most_of_time": "Ina jin fargaba yawancin lokaci",
+    "avoid_what_scares_me": "Ina guje wa abubuwan da ke ba ni tsoro",
+    "afraid_something_bad": "Ina tsoron wani mugun abu zai faru",
+    "long_term_illness_or_pain": "Ina rayuwa da ciwo ko rashin lafiya na dogon lokaci",
+    "body_working_against_me": "Ina jin kamar jikina yana aiki a kaina",
+    "recovering_from_illness": "Ina murmurewa daga rashin lafiya ko rauni",
+    "eating_hard_to_manage": "Cin abincina yana da wuyar sarrafawa",
+    "tired_all_the_time": "Ina jin gajiya koyaushe",
+    "hormones_affecting_mood": "Sinadaran jiki (hormones) ko daina haila suna shafar yanayin raina",
+    "drinking_more_than_id_like": "Ina shan barasa fiye da yadda nake so",
+    "cant_stop_scrolling": "Ba na iya daina kallon waya",
+    "food_to_cope": "Ina amfani da abinci don jurewa",
+    "habit_to_break": "Na ɗauki wata ɗabi'a da nake so in daina",
+    "keep_putting_off": "Ina ta jinkirta abubuwa",
+    "hurt_myself_when_too_much": "Ina cutar da kaina idan abubuwa suka yi yawa",
+    "dont_belong_anywhere": "Ba na jin na dace da ko'ina",
+    "racism_or_discrimination": "Na fuskanci wariyar launin fata ko nuna bambanci",
+    "far_from_home": "Ina zaune nesa da gida ko iyali",
+    "might_be_neurodivergent": "Ina tsammanin ƙwaƙwalwata tana aiki dabam da ta yawancin mutane (ADHD, autism)",
+    "diagnosed_adhd_or_autism": "An gano ina da ADHD ko autism",
+    "feel_different": "Ina jin na bambanta da mutanen da ke kewaye da ni"
   }
 }

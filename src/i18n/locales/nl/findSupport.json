@@ -48,6 +48,9 @@
         "psychologyTodayWorldwide": "Regiokiezers voor VK, VS, Canada, Australië, Ierland en meer.",
         "findAHelpline": "Gratis, vertrouwelijke hulplijnen in meer dan 130 landen."
       }
-    }
+    },
+    "compactHeading": "Gidsen met hulpverleners: {{place}}",
+    "opensNewTab": "(opent in een nieuw tabblad)",
+    "otherCountries": "Andere landen"
   }
 }

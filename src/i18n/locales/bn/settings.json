@@ -579,5 +579,16 @@
       "disableFailedTitle": "বন্ধ করা যায়নি",
       "disabledTitle": "টু-স্টেপ ভেরিফিকেশন বন্ধ হয়েছে"
     }
+  },
+  "privacyPage": {
+    "title": "গোপনীয়তা",
+    "checkIns": "চেক-ইন",
+    "practices": "লেখা ও অনুশীলন",
+    "moments": "সংরক্ষিত মুহূর্ত",
+    "momentsBody": "মনে রাখার জন্য যা টুকে রেখেছেন"
+  },
+  "theraPlus": {
+    "notNow": "রেখে দিন",
+    "yourPlan": "আপনার পরিকল্পনা"
   }
 }

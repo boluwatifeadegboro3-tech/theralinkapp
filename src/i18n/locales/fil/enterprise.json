@@ -27,7 +27,8 @@
     "toastCopiedDescription": "Nakopya ang invite code sa clipboard.",
     "toastDeletedTitle": "Nabura ang code",
     "toastDeletedDescription": "Inalis na ang invite code.",
-    "toastDeleteFailedDescription": "Hindi nabura ang code."
+    "toastDeleteFailedDescription": "Hindi nabura ang code.",
+    "change": "Palitan"
   },
   "orgSettingsTab": {
     "adminOnly": "Ang mga administrator ng organisasyon lamang ang maaaring mamahala ng mga setting.",
@@ -79,7 +80,9 @@
     "toastSettingsSavedTitle": "Na-save ang mga setting",
     "toastSettingsSavedDescription": "Na-update ang mga setting ng iyong organisasyon",
     "toastSaveFailedTitle": "Hindi na-save",
-    "toastSaveFailedDescription": "Hindi na-save ang mga setting. Pakisubukang muli."
+    "toastSaveFailedDescription": "Hindi na-save ang mga setting. Pakisubukang muli.",
+    "privacy": "Privacy",
+    "freqOptional": "Opsyonal"
   },
   "orgDepartmentsTab": {
     "adminOnly": "Ang mga administrator ng organisasyon lamang ang maaaring mamahala ng mga departamento.",
@@ -132,7 +135,9 @@
     "toastMemberAssignedTitle": "Naitalaga ang miyembro",
     "toastMemberAssignedDescription": "Naitalaga na ang miyembro sa departamento",
     "toastMemberUnassignedDescription": "Inalis na sa pagkakatalaga ang miyembro",
-    "toastAssignFailedDescription": "Hindi naitalaga ang miyembro"
+    "toastAssignFailedDescription": "Hindi naitalaga ang miyembro",
+    "peopleCount_one": "{{count}} tao",
+    "peopleCount_other": "{{count}} tao"
   },
   "tabs": {
     "dashboard": "Dashboard",
@@ -141,7 +146,9 @@
     "invite": "Mag-imbita",
     "analytics": "Analytics",
     "billing": "Billing",
-    "settings": "Settings"
+    "settings": "Settings",
+    "overview": "Pangkalahatang-tanaw",
+    "people": "Mga Tao"
   },
   "stats": {
     "totalMembers": "Kabuuang Miyembro",
@@ -275,7 +282,8 @@
     "needMoreThanSeats": "Kailangan ng higit sa {{count}} seat?",
     "contactEnterpriseTeam": "Makipag-ugnayan sa aming enterprise team para sa custom na presyo at solusyon",
     "contactUs": "Makipag-ugnayan sa Amin",
-    "seatsCountPlain": "{{count}} seat"
+    "seatsCountPlain": "{{count}} seat",
+    "yourPlan": "Ang plano mo"
   },
   "orgDashboard": {
     "activeMembers": "Mga Aktibong Miyembro",
@@ -320,7 +328,10 @@
     "roleAdmin": "isang admin",
     "roleMember": "isang regular na miyembro",
     "updateRoleFailedDesc": "Hindi na-update ang tungkulin.",
-    "joinedShort": "Sumali noong {{date}}"
+    "joinedShort": "Sumali noong {{date}}",
+    "peopleLabel": "Mga Tao",
+    "peopleCount_one": "{{count}} tao",
+    "peopleCount_other": "{{count}} tao"
   },
   "enterprisePage": {
     "enterpriseShort": "Enterprise",
@@ -391,7 +402,8 @@
     "welcomeTitle": "Maligayang pagdating!",
     "joinedOrgDesc": "Sumali ka na sa organisasyon.",
     "failedToJoinOrg": "Hindi nakasali sa organisasyon.",
-    "forOrganisations": "Para sa mga organisasyon"
+    "forOrganisations": "Para sa mga organisasyon",
+    "nPeople": "{{count}} tao"
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "Hindi pa sapat ang mga miyembro para sa mga insight ng team",

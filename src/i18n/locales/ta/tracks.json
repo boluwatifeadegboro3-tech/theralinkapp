@@ -38,14 +38,18 @@
       "parenting": "பிள்ளை வளர்ப்பு",
       "pressure-and-overload": "Pressure and overload",
       "body-image-and-eating": "Body image and eating"
-    }
+    },
+    "commonQuestions": "பொதுவான கேள்விகள்",
+    "start": "தொடக்கம்",
+    "startHere": "இங்கே தொடங்குங்கள்"
   },
   "list": {
     "recommended": "உங்களுக்காகப் பரிந்துரைக்கப்பட்டவை",
     "allTracks": "அனைத்துத் தடங்களும்",
     "progress": "{{percent}}% முடிந்தது",
     "modules": "{{count}} தொகுதிகள்",
-    "estimatedTime": "{{minutes}} நிமி"
+    "estimatedTime": "{{minutes}} நிமி",
+    "bug": "ஒரு சிக்கலைப் புகாரளி"
   },
   "module": {
     "complete": "தொகுதியை முடி",

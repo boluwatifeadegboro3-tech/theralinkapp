@@ -77,5 +77,11 @@
     "warningSigns": "警示跡象",
     "copingStrategies": "應對策略",
     "supportContacts": "支援聯絡人"
+  },
+  "orgSupport": {
+    "title": "來自你組織的支援",
+    "titleNamed": "來自 {{org}} 的支援",
+    "line": "員工協助專線",
+    "contact": "身心健康聯絡人"
   }
 }

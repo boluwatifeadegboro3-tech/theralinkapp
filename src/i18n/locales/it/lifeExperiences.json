@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "Vita quotidiana e te stesso", "subtitle": "Ciò che ti accompagna la maggior parte dei giorni" },
-    "relationships": { "title": "Relazioni", "subtitle": "Le persone che danno forma alle tue giornate" },
-    "loss_and_change": { "title": "Perdita e cambiamento", "subtitle": "Qualcosa che ha lasciato un segno" },
-    "identity_and_meaning": { "title": "Identità e autostima", "subtitle": "Chi sei, chi stai diventando" },
-    "work_and_money": { "title": "Lavoro, studio e denaro", "subtitle": "Le pressioni che porti durante la settimana" },
-    "trauma_and_past": { "title": "Trauma ed esperienze difficili", "subtitle": "Cose che pesano ancora" },
-    "parenthood": { "title": "Genitorialità", "subtitle": "Il peso di crescere qualcuno" },
-    "big_life_moments": { "title": "Grandi momenti della vita", "subtitle": "Capitoli che sono cambiati" },
-    "hidden_struggles": { "title": "Lotte nascoste", "subtitle": "Cose che hai tenuto dentro di te" }
+    "daily_life_and_self": {
+      "title": "Vita quotidiana e te stesso",
+      "subtitle": "Ciò che ti accompagna la maggior parte dei giorni"
+    },
+    "relationships": {
+      "title": "Relazioni",
+      "subtitle": "Le persone che danno forma alle tue giornate"
+    },
+    "loss_and_change": {
+      "title": "Perdita e cambiamento",
+      "subtitle": "Qualcosa che ha lasciato un segno"
+    },
+    "identity_and_meaning": {
+      "title": "Identità e autostima",
+      "subtitle": "Chi sei, chi stai diventando"
+    },
+    "work_and_money": {
+      "title": "Lavoro, studio e denaro",
+      "subtitle": "Le pressioni che porti durante la settimana"
+    },
+    "trauma_and_past": {
+      "title": "Trauma ed esperienze difficili",
+      "subtitle": "Cose che pesano ancora"
+    },
+    "parenthood": {
+      "title": "Genitorialità",
+      "subtitle": "Il peso di crescere qualcuno"
+    },
+    "big_life_moments": {
+      "title": "Grandi momenti della vita",
+      "subtitle": "Capitoli che sono cambiati"
+    },
+    "hidden_struggles": {
+      "title": "Lotte nascoste",
+      "subtitle": "Cose che hai tenuto dentro di te"
+    },
+    "anxiety_and_fear": {
+      "title": "Ansia e paura",
+      "subtitle": "Cosa ti mette ansia"
+    },
+    "health_and_body": {
+      "title": "Salute e corpo",
+      "subtitle": "Come il corpo ti sta influenzando"
+    },
+    "habits_and_coping": {
+      "title": "Abitudini e strategie",
+      "subtitle": "Modi di affrontare le cose che vuoi cambiare"
+    },
+    "belonging_and_identity": {
+      "title": "Appartenenza e identità",
+      "subtitle": "Chi sei nel mondo"
+    }
   },
   "items": {
     "mind_wont_switch_off": "La mia mente è agitata e non si spegne",
@@ -102,6 +145,30 @@
     "alone_in_this": "Mi sento solo/a in questo",
     "pretending_im_fine": "Sto fingendo di stare bene",
     "scared_to_be_judged": "Ho paura di essere giudicato/a",
-    "thoughts_that_scare_me": "Ho pensieri che mi spaventano"
+    "thoughts_that_scare_me": "Ho pensieri che mi spaventano",
+    "panic_attacks": "Ho attacchi di panico",
+    "health_worries": "Mi preoccupo molto per la mia salute",
+    "social_situations_anxious": "Le situazioni sociali mi mettono ansia",
+    "on_edge_most_of_time": "Mi sento in allerta per la maggior parte del tempo",
+    "avoid_what_scares_me": "Evito le cose che mi spaventano",
+    "afraid_something_bad": "Temo che succeda qualcosa di brutto",
+    "long_term_illness_or_pain": "Convivo con una malattia o un dolore cronico",
+    "body_working_against_me": "Mi sembra che il mio corpo mi remi contro",
+    "recovering_from_illness": "Mi sto riprendendo da una malattia o un infortunio",
+    "eating_hard_to_manage": "Faccio fatica a gestire l'alimentazione",
+    "tired_all_the_time": "Mi sento sempre senza energie",
+    "hormones_affecting_mood": "Gli ormoni o la menopausa stanno influenzando il mio umore",
+    "drinking_more_than_id_like": "Sto bevendo più di quanto vorrei",
+    "cant_stop_scrolling": "Non riesco a smettere di scorrere lo schermo",
+    "food_to_cope": "Uso il cibo per affrontare le cose",
+    "habit_to_break": "Ho preso un'abitudine che voglio interrompere",
+    "keep_putting_off": "Continuo a rimandare",
+    "hurt_myself_when_too_much": "Mi faccio del male quando tutto diventa troppo",
+    "dont_belong_anywhere": "Sento di non appartenere a nessun posto",
+    "racism_or_discrimination": "Ho vissuto episodi di razzismo o discriminazione",
+    "far_from_home": "Vivo lontano da casa o dalla famiglia",
+    "might_be_neurodivergent": "Penso di poter essere neurodivergente (ADHD, autismo)",
+    "diagnosed_adhd_or_autism": "Ho ricevuto una diagnosi di ADHD o autismo",
+    "feel_different": "Sento una differenza tra me e le persone intorno"
   }
 }

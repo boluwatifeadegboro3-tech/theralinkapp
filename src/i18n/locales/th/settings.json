@@ -583,5 +583,12 @@
       "title": "ข้อมูล Theralink ของคุณ"
     },
     "preparing": "กำลังเตรียม..."
+  },
+  "privacyPage": {
+    "title": "ความเป็นส่วนตัว"
+  },
+  "theraPlus": {
+    "notNow": "ไม่ยกเลิก",
+    "yourPlan": "แผนของคุณ"
   }
 }

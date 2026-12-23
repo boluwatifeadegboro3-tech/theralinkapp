@@ -16,7 +16,24 @@
     "racing_heart": "Herzrasen",
     "restless": "Innere Unruhe",
     "self_doubt": "Selbstzweifel",
-    "sensory_overload": "Reizüberflutung"
+    "sensory_overload": "Reizüberflutung",
+    "fear-of-failure": "Angst zu scheitern",
+    "saying-no": "Nein sagen",
+    "rest-guilt": "Schuldgefühle beim Ausruhen",
+    "feeling-stuck": "Festgefahren",
+    "starting-again": "Neu anfangen",
+    "not-enough": "Nicht genug tun",
+    "disappointing-people": "Angst, andere zu enttäuschen",
+    "all-or-nothing": "Alles-oder-nichts-Denken",
+    "too-hard-on-yourself": "Zu streng mit dir",
+    "overthinking-exhaustion": "Vom Grübeln erschöpft",
+    "control-everything": "Alles kontrollieren wollen",
+    "asking-for-help": "Um Hilfe bitten",
+    "life-figured-out": "Druck durch den Lebensplan",
+    "ashamed": "Scham",
+    "tearful": "Den Tränen nah",
+    "dreading": "Vor etwas grauen",
+    "guilty": "Schuldgefühle"
   },
   "grid": {
     "eyebrow": "Gerade jetzt",
@@ -51,12 +68,44 @@
       "racing-heart": "Beruhigen Sie Ihren Herzschlag mit langen, sanften Atemzügen",
       "restless": "Bauen Sie die Unruhe ab und wählen Sie einen nächsten Schritt",
       "self-doubt": "Schreiben Sie den Zweifel auf und betrachten Sie ihn wohlwollender",
-      "sensory-overload": "Reize reduzieren und den Sinnen eine Pause gönnen"
+      "sensory-overload": "Reize reduzieren und den Sinnen eine Pause gönnen",
+      "fear-of-failure": "Die Angst beruhigen und einen winzigen mutigen Schritt gehen",
+      "saying-no": "Freundliche Worte finden, um deine Zeit zu schützen",
+      "rest-guilt": "Dir erlauben, dich richtig auszuruhen",
+      "feeling-stuck": "Ein wenig in Bewegung kommen und einen nächsten Schritt finden",
+      "starting-again": "Nach einem Rückschlag freundlich wieder aufstehen",
+      "not-enough": "Zählen, was du getan hast, und festlegen, was heute genug ist",
+      "disappointing-people": "Die Sorge beruhigen und wählen, was du tragen musst",
+      "all-or-nothing": "Die Mitte zwischen perfekt und sinnlos finden",
+      "too-hard-on-yourself": "Deinem inneren Kritiker antworten wie einem Freund oder einer Freundin",
+      "overthinking-exhaustion": "Deinem vollen Kopf einen Ort zum Ablegen geben",
+      "control-everything": "Sortieren, was du kontrollieren kannst und was du sein lassen kannst",
+      "asking-for-help": "Wählen, wen du fragst, und die passenden Worte",
+      "life-figured-out": "Den Zeitdruck lindern und deinen nächsten Schritt finden",
+      "heartbreak": "Den Schmerz auffangen und eine freundliche Sache wählen",
+      "message-my-ex": "Innehalten und es dorthin schreiben, wo nichts gesendet wird",
+      "thinking-about-them": "Das ganze Bild sehen und dann ins Heute zurückkehren"
     },
     "tileRacingHeart": "Mein Herz rast",
     "tileRestless": "Ich kann nicht stillsitzen",
     "tileSelfDoubt": "Ich zweifle an mir",
-    "tileSensoryOverload": "Zu viel Lärm oder Licht"
+    "tileSensoryOverload": "Zu viel Lärm oder Licht",
+    "tileFearOfFailure": "Ich habe Angst zu scheitern",
+    "tileSayingNo": "Ich muss Nein sagen",
+    "tileRestGuilt": "Ausruhen macht mir Schuldgefühle",
+    "tileFeelingStuck": "Ich stecke fest",
+    "tileStartingAgain": "Ich muss neu anfangen",
+    "tileNotEnough": "Ich tue nicht genug",
+    "tileDisappointingPeople": "Ich habe Angst, andere zu enttäuschen",
+    "tileAllOrNothing": "Alles oder nichts",
+    "tileTooHardOnYourself": "Ich bin streng mit mir",
+    "tileOverthinkingExhaustion": "Ich bin vom Grübeln erschöpft",
+    "tileControlEverything": "Ich muss alles kontrollieren",
+    "tileAskingForHelp": "Um Hilfe zu bitten fällt mir schwer",
+    "tileLifeFiguredOut": "Ich sollte mein Leben im Griff haben",
+    "tileHeartbreak": "Mein Herz ist gebrochen",
+    "tileMessageMyEx": "Ich will meinem Ex schreiben",
+    "tileThinkingAboutThem": "Die Person geht mir nicht aus dem Kopf"
   },
   "chrome": {
     "label": "Jetzt gerade",
@@ -80,13 +129,13 @@
     "notSomethingToClick": "etwas zum Tun, nicht zum Anklicken",
     "toolkitRecommendationBody": "Ein Tool, das zu dem passt, was du geschrieben hast.",
     "libraryGuideBody": "Ein kurzer Text, der zu dem passt, was du geschrieben hast.",
-    "betterTitle": "Gut. das ist es wert, bemerkt zu werden.",
-    "betterBody": "Kleine Erfolge wirken im Nervensystem nach. Möchtest du das festhalten?",
+    "betterTitle": "Gut. Diese Veränderung ist es wert, bemerkt zu werden.",
+    "betterBody": "Achte darauf, was sich für dich anders anfühlt. Du kannst es hier belassen oder wiederkommen, wann immer Unterstützung helfen würde.",
     "saveAsReflection": "Als Reflexion speichern",
     "saving": "Wird gespeichert…",
     "backToDashboard": "Zurück zum Dashboard",
-    "worseTitle": "Danke, dass du ehrlich bist.",
-    "sameTitle": "Okay. Manchmal braucht es mehr als einen Versuch.",
+    "worseTitle": "Du musst da nicht einfach durch.",
+    "sameTitle": "Keine Veränderung ist eine gültige Antwort.",
     "reflectionSaved": "In deinem Verlauf gespeichert",
     "view": "Ansehen",
     "reflectionSaveFailed": "Diese Reflexion konnte nicht gespeichert werden",
@@ -109,13 +158,18 @@
     "notSafe": "Ich bin nicht sicher",
     "notSafeSub": "Jetzt Hilfe holen, bei Menschen, die heute helfen können",
     "sameCard": "Ungefähr gleich",
-    "howAreYouNowTitle": "Wie geht es dir jetzt?"
+    "howAreYouNowTitle": "Wie geht es dir jetzt?",
+    "movingOn": "Gespeichert. Dein nächster Schritt wird geöffnet…",
+    "betterSub": "Zurück in deinen Tag",
+    "sameSub": "Als Nächstes etwas anderes probieren",
+    "worseSub": "Mehr Unterstützung, Schritt für Schritt",
+    "noWrongAnswer": "Es gibt keine falsche Antwort."
   },
   "actions": {
     "spiralling": {
       "coldWater": {
-        "label": "Spritz dir kaltes Wasser ins Gesicht",
-        "body": "Das holt dein Nervensystem aus der Schleife. 10 Sekunden reichen."
+        "label": "Angenehm kühles Wasser probieren",
+        "body": "Wenn es für dich passt, spüle deine Hände mit kühlem Wasser ab. Lass Kälte weg, wenn sie unangenehm oder medizinisch ungeeignet ist."
       },
       "stepOutside": {
         "label": "Geh für eine Minute nach draußen",
@@ -167,7 +221,7 @@
     "ground": {
       "holdCold": {
         "label": "Halt etwas Kaltes",
-        "body": "Eis, ein kaltes Getränk, kaltes Wasser auf den Handgelenken."
+        "body": "Probiere ein kühles Getränk oder einen vertrauten Gegenstand mit spürbarer Oberfläche, ohne schmerzhafte oder extreme Kälte."
       },
       "pressFeet": {
         "label": "Drück deine Füße in den Boden",
@@ -179,7 +233,7 @@
       },
       "coldWaterTool": {
         "label": "Kaltes Wasser",
-        "body": "Ein Spritzer ins Gesicht wirkt schneller als die meisten anderen Mittel."
+        "body": "Ein freiwilliger, angenehmer Neustart für die Sinne. Er muss nichts daran ändern, wie du dich fühlst."
       },
       "slowerBreathing": {
         "label": "Versuch ein langsameres Atemmuster",
@@ -218,7 +272,7 @@
     },
     "anger": {
       "shakeHands": {
-        "label": "Schüttel deine Hände kräftig aus",
+        "label": "Deine Hände sanft lockern",
         "body": "15 Sekunden. Lass die Anspannung durch die Hände abfließen."
       },
       "stepOutside": {
@@ -227,7 +281,7 @@
       },
       "moveBody": {
         "label": "Beweg es durch deinen Körper",
-        "body": "90 Sekunden Fäuste, Atem, Bewegung."
+        "body": "Sanfte Bewegung und angenehmes Atmen, ohne Überanstrengung oder Aggression."
       },
       "drinkWater": {
         "label": "Trink etwas kaltes Wasser",
@@ -235,7 +289,7 @@
       },
       "writeCantSay": {
         "label": "Schreib, was du nicht sagen kannst",
-        "body": "Privat. Niemand sieht es. Lass es auf dem Papier raus."
+        "body": "Schreib auf, was passiert ist und was du gebraucht hättest. Ob gespeichert und geteilt wird, bestimmst du."
       },
       "talkToThera": {
         "label": "Sprich mit Thera",
@@ -257,7 +311,7 @@
       },
       "writeToThem": {
         "label": "Schreib ihr/ihm etwas",
-        "body": "Ein unversendeter Brief. Bleibt ganz privat bei dir."
+        "body": "Ein Brief, den du nicht abschickst, wenn du möchtest. Du entscheidest, ob du ihn speicherst und teilst."
       },
       "callSomeone": {
         "label": "Ruf jemanden an, der sie/ihn kannte",
@@ -282,8 +336,8 @@
         "body": "Gedämpftes Licht, kein Bildschirm. Dann zurück ins Bett."
       },
       "breathe478": {
-        "label": "Atme sechs Runden lang im 4-7-8-Rhythmus",
-        "body": "Der Rhythmus, der dem Körper Ruhe signalisiert."
+        "label": "Noch einmal sanftes Atmen probieren",
+        "body": "Locker einatmen und etwas länger ausatmen, ohne den Atem anzuhalten oder etwas zu erzwingen."
       },
       "talkToThera": {
         "label": "Sprich mit Thera",
@@ -319,15 +373,15 @@
       },
       "fourBreaths": {
         "label": "Vier langsame Atemzüge, länger aus- als einatmen",
-        "body": "Signalisiert deinem Körper Sicherheit."
+        "body": "Probiere einen angenehmen Rhythmus, ohne besonders tief zu atmen oder die Luft anzuhalten."
       },
       "writeWorry": {
         "label": "Schreib die Sorge in einem Satz auf",
-        "body": "Auf dem Papier hört sie auf zu wachsen."
+        "body": "Ein Satz kann es leichter machen, die Sorge zu betrachten; sie braucht keine sofortige Lösung."
       },
       "stepOutside": {
         "label": "Geh nach draußen oder öffne ein Fenster",
-        "body": "Kühlere Luft verändert den Zustand schneller als Nachdenken."
+        "body": "Wenn es sicher und angenehm ist, wechsle für einen Moment die Umgebung."
       },
       "tryGrounding": {
         "label": "Versuch stattdessen Erdung",
@@ -353,7 +407,7 @@
       },
       "doTask": {
         "label": "Erledige eine kleine, körperliche Aufgabe",
-        "body": "Abwasch, Aufräumen, ein kurzer Spaziergang. Der Körper durchbricht die Schleife."
+        "body": "Wähle eine machbare Bewegung oder Alltagsaufgabe, wenn es hilft. Ausruhen ist auch eine Möglichkeit."
       },
       "talkToThera": {
         "label": "Sprich mit Thera",
@@ -402,20 +456,24 @@
       "talkToThera": {
         "label": "Sprich mit Thera",
         "body": "Kein Ersatz für echte Verbindung. Nur gerade eine Präsenz."
+      },
+      "reachOutTool": {
+        "label": "Melde dich bei einem Menschen",
+        "body": "Wähle jemanden aus und schick eine kurze Nachricht. Das Werkzeug „Kontakt aufnehmen“ hilft dir mit den Worten."
       }
     },
     "panicky": {
       "coldWater": {
         "label": "Kaltes Wasser ins Gesicht oder auf die Handgelenke",
-        "body": "Aktiviert den Tauchreflex. Der schnellste körperliche Reset, den es gibt."
+        "body": "Ein angenehm kühles Tuch kann helfen, die Aufmerksamkeit umzulenken. Vermeide extreme Kälte und lass es weg, wenn es nicht geeignet ist."
       },
       "pressFeet": {
         "label": "Drück deine Füße fest in den Boden",
-        "body": "Spür den Boden. Du bist gerade körperlich sicher."
+        "body": "Spüre den Boden und sieh dich um. Wenn du in Gefahr bist, hol dir zuerst Hilfe."
       },
       "breatheOut": {
         "label": "Atme länger aus als du einatmest",
-        "body": "4 Sekunden ein. 8 Sekunden aus. Bis die Welle vorbei ist."
+        "body": "Versuche, auf vier einzuatmen und auf sechs auszuatmen, wenn es angenehm ist. Brich diesen Rhythmus ab, wenn dir schwindelig wird oder es dir schlechter geht."
       },
       "tryGrounding": {
         "label": "Versuch stattdessen Erdung",
@@ -433,7 +491,7 @@
       },
       "coldWater": {
         "label": "Kaltes Wasser auf Gesicht oder Handgelenke",
-        "body": "Abkühlung hilft, den Puls zu senken."
+        "body": "Ein angenehm kühles Tuch kann die Aufmerksamkeit umlenken. Es ist keine Behandlung für ein Herzsymptom."
       },
       "sitDown": {
         "label": "Hinsetzen und anlehnen",
@@ -531,11 +589,12 @@
     "thatsEnough": "das reicht",
     "tryGrounding": "Erdung versuchen",
     "talkToThera": "Sprich mit Thera",
-    "done": "Du hast es ein Stück verlangsamt.",
+    "done": "Nimm dir einen Moment, um wahrzunehmen, wie es dir jetzt geht.",
     "howItWorks": "Benenne, was dich umkreist, entscheide, ob es jetzt deine Aufmerksamkeit braucht oder warten kann, und verlangsame dann für ein paar Runden deine Atmung. Angst lässt oft nach, sobald der Gedanke einen Ort hat, an den er gehen kann.",
     "privateLine": "Nur für Sie sichtbar.",
     "urgentHelp": "Sofortige Hilfe holen",
-    "tryGroundingInstead": "Versuch stattdessen Erdung"
+    "tryGroundingInstead": "Versuch stattdessen Erdung",
+    "kicker": "Ich habe Angst · 3 kurze Schritte"
   },
   "numb": {
     "headingPlain": "Taubheit ist Schutz.",
@@ -553,8 +612,9 @@
     "notePlaceholder": "Kein Druck. Ein Wort reicht.",
     "talkToThera": "Sprich mit Thera",
     "thatsEnough": "Das reicht",
-    "done": "Du bist dabeigeblieben. Das zählt.",
-    "howItWorks": "Betäubung schützt dich, sie ist kein Problem, das man schnell lösen muss. Das sind kleine, druckfreie Anstöße, wieder etwas zu fühlen — bemerke eine Sache, erzwinge nichts."
+    "done": "Du musst kein Gefühl erzwingen. Wenn die Taubheit anhält, sprich mit deinem Therapeuten oder deiner Ärztin bzw. deinem Arzt.",
+    "howItWorks": "Betäubung schützt dich, sie ist kein Problem, das man schnell lösen muss. Das sind kleine, druckfreie Anstöße, wieder etwas zu fühlen — bemerke eine Sache, erzwinge nichts.",
+    "kicker": "Wie betäubt · 4 kurze Schritte"
   },
   "low": {
     "headingPlain": "Niedergeschlagen sein ist erlaubt.",
@@ -582,12 +642,13 @@
     "savedNote": "In deinem Journal gespeichert, damit dieser Tag Teil dessen ist, was Theralink für dich festhält.",
     "twoMinuteReset": "Ein Zwei-Minuten-Reset",
     "seeJournal": "Journal ansehen",
-    "howItWorks": "Das Gewicht benennen, eine kleine Geste der Fürsorge wählen und festhalten, was früher geholfen hat — nicht um deine Stimmung sofort zu heben, sondern um dir selbst heute Gesellschaft zu leisten."
+    "howItWorks": "Das Gewicht benennen, eine kleine Geste der Fürsorge wählen und festhalten, was früher geholfen hat — nicht um deine Stimmung sofort zu heben, sondern um dir selbst heute Gesellschaft zu leisten.",
+    "kicker": "Niedergeschlagen · 3 kurze Schritte"
   },
   "overthinking": {
     "headingPlain": "Dein Kopf dreht sich im Kreis.",
     "headingEmphasis": "Lass uns den Kreislauf unterbrechen.",
-    "subtitle": "Bring die Gedanken raus. Dann durchbrechen wir die Schleife.",
+    "subtitle": "Schreib den Gedanken auf. Gib dann deinem Körper etwas zu tun.",
     "quote": "Welcher Gedanke kommt immer wieder zurück? Schreib ihn hier auf. Raus aus deinem Kopf, rauf aufs Papier.",
     "placeholder": "Ich denke immer wieder an…",
     "circuitBreak": "Unterbrechung — 60 Sekunden",
@@ -601,7 +662,7 @@
     "breakStep5": "Ein langer Ausatem. Setz dich wieder hin.",
     "circuitBreakLabel": "Unterbrechung",
     "thatsEnough": "das reicht",
-    "done": "Die Schleife ist vorerst durchbrochen.",
+    "done": "Achte darauf, ob sich der Gedanke irgendwie anders anfühlt.",
     "doneBody": "Wenn es wieder anfängt, ist das normal. Du weißt jetzt, wie du es unterbrechen kannst.",
     "writtenLabel": "Was du geschrieben hast",
     "saveForLater": "Nur speichern",
@@ -611,42 +672,53 @@
     "underneathHeading": "Danke, dass du tiefer gegangen bist.",
     "underneathBody": "Was auch immer du gefunden hast, es ist gespeichert. Du kannst jederzeit darauf zurückkommen.",
     "tryExerciseNow": "Beruhigungsübung jetzt versuchen",
-    "howItWorks": "Schreib es auf, um es aus deinem Kopf zu bekommen — danach gibt dir, wenn du willst, der 60-Sekunden-Unterbrecher deinem Körper etwas Physisches zu tun, statt sich im Kreis zu drehen. Schreiben und die Übung bleiben beide verfügbar; keines schließt das andere aus."
+    "howItWorks": "Schreib es auf, um es aus deinem Kopf zu bekommen — danach gibt dir, wenn du willst, der 60-Sekunden-Unterbrecher deinem Körper etwas Physisches zu tun, statt sich im Kreis zu drehen. Schreiben und die Übung bleiben beide verfügbar; keines schließt das andere aus.",
+    "kicker": "Grübeln · 3 kurze Schritte"
   },
   "overwhelmed": {
     "settleHeading": "Lass uns zuerst den Atem verlangsamen.",
-    "offloadHeadingPlain": "Leg ein paar",
-    "offloadHeadingEmphasis": "Dinge",
+    "offloadHeadingPlain": "Was gerade",
+    "offloadHeadingEmphasis": "am lautesten ist",
     "offloadHeadingTail": "hier ab",
     "planHeading": "Fang hier an.",
     "parkedHeading": "Es ist abgelegt.",
     "settleSubtitle": "Nichts zu entscheiden. Folg einfach dem Kreis.",
-    "offloadSubtitle": "Tipp, was dich beschäftigt. Theralink wählt aus, womit du anfängst.",
+    "offloadSubtitle": "Schreib zuerst das Lauteste auf, dann alles andere, was dich beschäftigt.",
     "breatheInLabel": "Einatmen…",
     "hold": "Halten",
     "breatheOutLabel": "Ausatmen…",
     "skipAhead": "Weiter überspringen",
     "placeholder": "eine Sache pro Zeile…",
     "addAnother": "Noch etwas hinzufügen…",
-    "tellMeWhereToStart": "Sag mir, wo ich anfangen soll",
-    "orLeaveItDone": "Oder leg es einfach hier ab und sei fertig",
+    "tellMeWhereToStart": "Hilf mir, eines auszuwählen",
+    "orLeaveItDone": "Hier belassen und aufhören",
     "thinkingLabel": "Finde heraus, was gerade am wichtigsten ist…",
-    "theOneToHold": "Die eine Sache für heute",
-    "yourNextStep": "Dein nächster Schritt",
-    "okayStartThere": "Okay, ich fang damit an",
+    "theOneToHold": "Beginne mit",
+    "yourNextStep": "Erster kleiner Schritt",
+    "okayStartThere": "Damit fange ich an",
     "somethingElseWrite": "Etwas anderes stattdessen. Schreib darüber",
     "backToList": "Zurück zur Liste",
-    "parkedBody": "Du musst heute Abend nichts davon wieder aufnehmen.",
+    "parkedBody": "Was nicht dringend ist, kannst du vorerst hier lassen. Wähle, was machbar ist, auch Ausruhen oder Unterstützung.",
     "pageMeta": {
       "title": "Lege ein paar Dinge ab. Theralink"
     },
     "fallback": {
-      "stepWithPick": "Widme fünf Minuten dem ersten kleinen Teil von „{{pick}}“. Nichts weiter für heute.",
+      "stepWithPick": "Wenn es hilfreich erscheint, probiere zwei Minuten lang den kleinsten Teil von „{{pick}}“. Du kannst aufhören oder um Hilfe bitten.",
       "stepDefault": "Trink ein Glas Wasser und tu dann die eine Sache, die bereits vor dir liegt.",
       "why": "Klein anzufangen reicht im Moment."
     },
     "howItWorks": "Zuerst ein langsamer, gleichmäßiger Atemzug im Takt des wachsenden und schrumpfenden Kreises — kein Nachdenken nötig. Danach legst du ab, was dich belastet, und wir helfen dir, nur eine Sache zum Anfangen auszuwählen.",
-    "resumeTitle": "Ich bin überfordert"
+    "resumeTitle": "Ich bin überfordert",
+    "kicker": "Ich bin überfordert · 3 kurze Schritte",
+    "restLine": "Alles andere kann warten. Ausruhen zählt auch.",
+    "kickerTwo": "Ich bin überfordert · 2 kurze Schritte",
+    "loudestLabel": "Das Lauteste",
+    "alsoLabel": "Beschäftigt mich auch",
+    "loudestPlaceholder": "Was braucht dich am meisten?",
+    "alsoPlaceholder": "Noch etwas…",
+    "ratherAnother": "Lieber mit etwas anderem anfangen?",
+    "writeItOut": "Stattdessen aufschreiben",
+    "offloadStepName": "Was ist gerade am lautesten?"
   },
   "spiralling": {
     "heading": "Lass uns das gemeinsam verlangsamen",
@@ -657,10 +729,12 @@
     "roundLabel": "Runde {{round}} von {{target}}. für mehr auf den Kreis tippen",
     "tryGrounding": "Versuch stattdessen Erdung",
     "talkToThera": "Sprich mit Thera",
-    "done": "Das waren {{target}} Runden.",
+    "done": "Halte inne und nimm wahr, wie es dir geht.",
     "doneBody": "Bemerk deine Schultern. Bemerk deinen Kiefer.",
     "howItWorks": "Das ist die 4-7-8-Atmung: 4 Sekunden einatmen, 7 Sekunden halten, 8 Sekunden ausatmen. Das lange Ausatmen verlangsamt deinen Herzschlag und signalisiert deinem Körper, dass es sicher ist, aufzuhören zu kreisen.",
-    "line": "Nichts zu entscheiden. Folg einfach dem Kreis."
+    "line": "Nichts zu entscheiden. Folg einfach dem Kreis.",
+    "kicker": "Meine Gedanken kreisen · 1 Minute",
+    "finish": "Fertig"
   },
   "grief": {
     "heading": "Trauer kommt in Wellen, nicht in Phasen",
@@ -673,9 +747,10 @@
     "breatheTitle": "Atme durch diese Welle",
     "breatheBody": "90 Sekunden langsamer, bewusster Atem.",
     "talkToThera": "Sprich mit Thera",
-    "footer": "oder bleib hier sitzen. die Kerze reicht.",
+    "footer": "Oder bleib einfach eine Weile hier sitzen.",
     "howItWorks": "Trauer lässt sich nicht beheben, nur durchleben. Wähle, was sich jetzt möglich anfühlt — bei einer Erinnerung verweilen, schreiben, was du nicht sagen konntest, oder einfach eine Minute atmen.",
-    "checkInCta": "Wie fühle ich mich jetzt?"
+    "checkInCta": "Wie fühle ich mich jetzt?",
+    "kicker": "Trauer · 3 kleine Dinge"
   },
   "cant_sleep": {
     "headingPlain": "Die Nacht zieht sich.",
@@ -715,7 +790,8 @@
     "scanPart9": "deine Füße",
     "done": "Das reicht für heute Nacht.",
     "doneBody": "Lass deine Augen zufallen, wann immer sie wollen.",
-    "howItWorks": "Drei langsame Werkzeuge für einen Kopf, der nicht abschaltet: getaktete Atmung, aufschreiben, was sich im Kreis dreht, oder ein Körper-Scan, der deine Aufmerksamkeit durch jeden Teil von dir führt, bis er schwer genug ist, um zu ruhen."
+    "howItWorks": "Drei langsame Werkzeuge für einen Kopf, der nicht abschaltet: getaktete Atmung, aufschreiben, was sich im Kreis dreht, oder ein Körper-Scan, der deine Aufmerksamkeit durch jeden Teil von dir führt, bis er schwer genug ist, um zu ruhen.",
+    "kicker": "Schlaflos · 3 kurze Schritte"
   },
   "ground": {
     "sense5Name": "Dinge, die du siehst",
@@ -736,7 +812,8 @@
     "done": "Du bist hier.",
     "coldWater": "Kaltes Wasser",
     "talkToThera": "Sprich mit Thera",
-    "howItWorks": "Die 5-4-3-2-1-Technik: nenne 5 Dinge, die du siehst, 4, die du berühren kannst, 3, die du hörst, 2, die du riechst, 1, das du schmeckst — in dieser Reihenfolge. Die Sinne durchzugehen holt deine Aufmerksamkeit aus deinem Kopf zurück in den Raum."
+    "howItWorks": "Die 5-4-3-2-1-Technik: nenne 5 Dinge, die du siehst, 4, die du berühren kannst, 3, die du hörst, 2, die du riechst, 1, das du schmeckst — in dieser Reihenfolge. Die Sinne durchzugehen holt deine Aufmerksamkeit aus deinem Kopf zurück in den Raum.",
+    "kicker": "Erdung · 5 Sinne"
   },
   "faraway": {
     "heading": "Lass uns langsam deinen Weg zurückfinden",
@@ -756,7 +833,8 @@
     "anchor02Placeholder": "Was hast du bemerkt?",
     "stepProgress": "Schritt {{current}} von {{total}}",
     "skipStep": "Diesen Schritt überspringen",
-    "continueStep": "Fortfahren"
+    "continueStep": "Fortfahren",
+    "kicker": "Wie weit weg · {{count}} kurze Schritte"
   },
   "anger": {
     "menuHeadingPlain": "Wut ist",
@@ -765,7 +843,7 @@
     "menuSubtitle": "du musst nicht ruhig sein. du musst sicher sein.",
     "menuQuote": "Etwas hat eine Grenze überschritten. Dein Körper sagt dir, dass es wichtig war.",
     "moveTitle": "Beweg es durch deinen Körper",
-    "moveBody": "90 Sekunden. Fäuste, Atem, Bewegung.",
+    "moveBody": "90 Sekunden sanfte Bewegung, ruhiges Atmen und Raum.",
     "writeTitle": "Schreib, was du nicht sagen kannst",
     "writeBody": "privat. niemand sieht das.",
     "underneathTitle": "Was steckt darunter?",
@@ -794,12 +872,13 @@
     "howItWorks": "Wut braucht einen Ort, bevor sie sprechen kann. Bewege deinen Körper 90 Sekunden lang, schreib ungefiltert, oder benenne, was darunter liegt — was sich gerade am wahrsten anfühlt.",
     "imDone": "Ich bin fertig",
     "stepProgress": "Schritt {{current}} von {{total}}",
-    "skipStep": "Diesen Schritt überspringen"
+    "skipStep": "Diesen Schritt überspringen",
+    "kicker": "Ich bin wütend · {{count}} kurze Schritte"
   },
   "lonely": {
     "headingPlain": "Einsamkeit ist ein echter Schmerz.",
     "headingEmphasis": "Lass uns nicht so tun, als wäre sie nicht da.",
-    "subtitle": "Jemanden zu vermissen heißt, dass die Verbindung wichtig war.",
+    "subtitle": "Einsamkeit kann auch unter anderen Menschen auftreten. Du kannst eine Art von Kontakt wählen, die für dich machbar ist.",
     "quote": "Du brauchst keinen Raum voller Menschen. Nur eine ehrliche Sache, laut ausgesprochen.",
     "writeLetterTitle": "Schreib den unversendeten Brief",
     "writeLetterBody": "An wen auch immer dir wirklich fehlt. Er muss nie abgeschickt werden.",
@@ -812,10 +891,11 @@
     "talkToThera": "Sprich mit Thera",
     "talkToTheraBody": "Kein Ersatz für echte Verbindung. Nur gerade eine Präsenz.",
     "enoughForNow": "das reicht für jetzt",
-    "done": "Du hast es irgendwo gesagt. Das ist nicht nichts.",
+    "done": "Verbindung kann mit einem kleinen, sicheren Schritt beginnen.",
     "howItWorks": "Drei Schritte, einer nach dem anderen: schreib, was du jemandem sagen würdest, auch wenn du es nie schickst; such dann eine kleine Verbindung im echten Leben; sprich danach mit Thera darüber, die immer da ist. Überspringe einen Schritt, wann immer du musst.",
     "stepProgress": "Schritt {{current}} von {{total}}",
-    "skipStep": "Diesen Schritt überspringen"
+    "skipStep": "Diesen Schritt überspringen",
+    "kicker": "Einsam · {{count}} kurze Schritte"
   },
   "panicky": {
     "headingPlain": "Dein Körper schlägt Alarm.",
@@ -835,90 +915,112 @@
     "closingQuote": "Die Welle wird vorbeiziehen. Das tut sie immer.",
     "talkToThera": "Sprich mit Thera",
     "needGrounding": "Ich brauche Erdung",
-    "done": "Die Welle wird vorbeiziehen. Das tut sie immer.",
-    "howItWorks": "Panik ist ein Körperzustand, kein Denkproblem — diese drei wirken direkt auf den Körper: abkühlen, deine Füße auf dem Boden fühlen, dann deine Atmung verlangsamen, in dieser Reihenfolge."
+    "done": "Nimm wahr, was du jetzt brauchst. Du musst keine Ruhe erzwingen.",
+    "howItWorks": "Angenehme Sinneseindrücke und sanftes Atmen können bei Panik helfen. Sie sind freiwillig, kein Test. Hol dir bei neuen, starken oder ungewöhnlichen Symptomen dringend ärztliche Hilfe."
   },
   "newMoments": {
     "doneNext": "Erledigt, weiter",
     "skipStep": "Schritt überspringen",
     "breatheIn": "Einatmen",
     "breatheOut": "Ausatmen",
-    "privateNote": "Nur Sie können dies sehen, es sei denn, Sie teilen es.",
+    "privateNote": "Wenn du mit einem Therapeuten verbunden bist, kann er das sehen, und du kannst jeden Eintrag später auf privat setzen. Wenn nicht, kannst nur du es sehen.",
     "next": "Weiter",
-    "somethingElse": "Etwas anderes"
+    "somethingElse": "Etwas anderes",
+    "talkToThera": "Mit Thera sprechen",
+    "skip": "Überspringen",
+    "finish": "Diesen Moment abschließen",
+    "paused": "Du kannst hier aufhören. Du musst keine Übung erzwingen.",
+    "secondsRemaining": "{{count}} Sekunden",
+    "saveFailed": "Deine Worte sind noch da. Speichern fehlgeschlagen, bitte versuche es erneut.",
+    "notSavedGuest": "Mach weiter. Deine Worte werden nicht gespeichert, weil du nicht angemeldet bist.",
+    "journalNeedsAccount": "Dein Tagebuch wird in deinem Konto gespeichert, deshalb wirst du zuerst gebeten, dich anzumelden.",
+    "kickerDone": "{{title}} · Fertig",
+    "kickerStep": "{{title}} · Schritt {{current}} von {{total}}",
+    "kicker": "{{title}} · {{count}} kurze Schritte",
+    "returnDidNotHelp": "Beim letzten Mal hat das nicht viel geholfen, deshalb sind die Schritte heute anders, auch wie du deinen Körper beruhigst.",
+    "returnHelped": "Willkommen zurück. Beim letzten Mal hat das geholfen, deshalb bleibt der beruhigende Teil gleich und der Rest ist neu.",
+    "returnNew": "Willkommen zurück. Die Schritte sind heute etwas anders.",
+    "pickAny": "Wähle alles aus, was passt.",
+    "inYourWords": "In deinen eigenen Worten",
+    "ownPlaceholder": "Was ist es für dich?",
+    "seconds": "Sekunden",
+    "continue": "Weiter",
+    "youDid": "Du hast gemacht:",
+    "ratherTalk": "Lieber darüber sprechen?",
+    "paused2": "Pausiert"
   },
   "racing_heart": {
     "headingPlain": "Ihr Herz rast.",
     "headingEmphasis": "Bringen wir es gemeinsam zur Ruhe.",
-    "subtitle": "Vier kurze Schritte. Etwa zwei Minuten.",
+    "subtitle": "Ein paar kurze Schritte. Etwa zwei Minuten.",
     "safety": "Wenn Sie Schmerzen oder Druck in der Brust haben, keine Luft bekommen oder Ihnen schwindelig wird, rufen Sie sofort den Notruf.",
     "safetyLink": "Sofortige Hilfe holen",
-    "howItWorks": "Herzrasen ist eine häufige Stressreaktion. Wenn Sie länger aus- als einatmen, signalisiert das Ihrem Körper Sicherheit. Meist beruhigt sich der Puls nach wenigen Minuten.",
-    "step1Label": "Legen Sie eine Hand auf Ihre Brust",
-    "step1Body": "Spüren Sie den Herzschlag. Sie müssen ihn noch nicht ändern, nehmen Sie ihn einfach wahr.",
+    "howItWorks": "Herzrasen kann von Stress, Koffein, Bewegung, ausgelassenem Essen oder Krankheit kommen. Diese Schritte helfen Ihrem Körper, zur Ruhe zu kommen. Sie sind keine Diagnose und kein Ersatz für medizinische Versorgung.",
+    "step1Label": "Hand auf die Brust",
+    "step1Body": "Setzen Sie sich gut abgestützt hin und spüren Sie den Stuhl. Achten Sie nur dann auf Ihren Herzschlag, wenn sich das in Ordnung anfühlt.",
     "step2Label": "Atmen Sie langsam aus, wie durch einen Strohhalm",
-    "step2Body": "4 Sekunden durch die Nase ein. 6 Sekunden durch die Lippen aus. Folgen Sie dem Kreis für ein paar Runden.",
+    "step2Body": "Auf vier einatmen, auf sechs ausatmen. Nicht anhalten. Hören Sie auf, wenn Ihnen schwindelig wird.",
     "step3Label": "Lassen Sie die Schultern sinken und den Kiefer locker",
     "step3Body": "Schultern hängen lassen. Zähne voneinander lösen. Hände öffnen.",
     "step4Label": "Spüren Sie, wie es nachlässt",
     "step4Body": "Ihr Herz muss noch nicht ganz ruhig sein, nur etwas langsamer. Atmen Sie so lange betont langsam aus, wie es guttut.",
     "finish": "Es wird langsamer",
-    "done": "Ihr Körper kommt zur Ruhe. Gut gemacht, dass Sie drangeblieben sind."
+    "done": "Halten Sie inne und nehmen Sie wahr, wie es Ihnen geht, ohne dass Ihr Herz langsamer sein muss."
   },
   "restless": {
-    "headingPlain": "Sie können nicht stillsitzen.",
-    "headingEmphasis": "Geben wir dieser Energie ein Ventil.",
+    "headingPlain": "Können Sie nicht stillsitzen?",
+    "headingEmphasis": "Nutzen wir diese Energie.",
     "subtitle": "Erst bewegen, dann eine kleine Sache vornehmen.",
     "howItWorks": "Innere Unruhe ist Energie, die nicht weiß, wohin. Gezielte Bewegung baut etwas davon ab, und ein nächster Schritt gibt dem Rest eine Richtung.",
-    "step1Label": "Schütteln Sie Hände und Arme aus",
-    "step1Body": "Etwa 20 Sekunden lang locker ausschütteln. Es darf sich ruhig ein wenig albern anfühlen.",
+    "step1Label": "Hände ausschütteln",
+    "step1Body": "Schütteln Sie Hände und Arme zwanzig Sekunden lang aus. Kleine Bewegungen reichen.",
     "step2Label": "Gegen eine Wand drücken",
-    "step2Body": "Beide Handflächen 10 Sekunden lang so fest wie möglich gegen eine Wand drücken, dann loslassen. Dreimal wiederholen.",
+    "step2Body": "Drücken Sie die Handflächen zehn Sekunden lang gegen eine Wand und lassen Sie dann los. Bis zu dreimal. Ohne Schmerzen.",
     "step3Label": "Zehn bewusste Schritte gehen",
-    "step3Body": "Ganz langsam und aufmerksam gehen. Spüren Sie bei jedem Schritt erst die Ferse, dann die Zehen.",
-    "step4Label": "Wählen Sie eine kleine nächste Aufgabe",
-    "step4Body": "Etwas, das Sie in den nächsten fünf Minuten beginnen können. Halten Sie es ganz klein.",
+    "step3Body": "Spüren Sie, wie jeder Fuß den Boden berührt. Oder wackeln Sie einfach mit den Zehen.",
+    "step4Label": "Einen kleinen nächsten Schritt wählen",
+    "step4Body": "Etwas, das Sie in fünf Minuten beginnen können.",
     "step4Placeholder": "Als Nächstes werde ich…",
     "finish": "Ich bin bereit",
-    "done": "Ein Teil der Unruhe hat nun eine Richtung gefunden."
+    "done": "Hat die Bewegung geholfen? Wenn nicht, ruhen Sie sich aus oder melden Sie sich bei jemandem."
   },
   "self_doubt": {
-    "headingPlain": "Sie zweifeln an sich.",
-    "headingEmphasis": "Schauen wir uns den Gedanken genauer an.",
+    "headingPlain": "Zweifeln Sie an sich?",
+    "headingEmphasis": "Prüfen wir den Gedanken.",
     "subtitle": "Aufschreiben, prüfen und freundlich beantworten.",
     "howItWorks": "Selbstzweifel klingen oft überzeugend, aber sie sind nur Gedanken, keine Tatsachen. Aufschreiben schafft Abstand – so können Sie den Gedanken so betrachten, wie Sie es für einen lieben Menschen tun würden.",
     "step1Label": "Was sagt der Zweifel?",
-    "step1Body": "Schreiben Sie es genau so auf, wie es in Ihrem Kopf klingt.",
+    "step1Body": "Schreiben Sie ihn so auf, wie er in Ihrem Kopf klingt.",
     "step1Placeholder": "Ich bin nicht gut genug, um…",
     "step2Label": "Ist das eine Tatsache oder ein Gefühl?",
-    "step2Body": "Sich nicht gut genug zu fühlen, ist echt und tut weh. Es ist aber kein Beweis dafür, dass Sie es nicht sind. Lesen Sie Ihre Worte als reines Gefühl.",
+    "step2Body": "Das Gefühl ist echt. Es ist kein Beweis.",
     "step3Label": "Was würden Sie einer Freundin oder einem Freund sagen?",
-    "step3Body": "Wenn jemand, der Ihnen wichtig ist, das über sich sagen würde: Wie würden Sie antworten?",
+    "step3Body": "Wie würden Sie einem Freund oder einer Freundin antworten, die das sagt?",
     "step3Placeholder": "Ich würde sagen…",
     "step4Label": "Eine Sache, die Sie geschafft haben",
-    "step4Body": "Etwas, das Ihnen gelungen ist, das Sie gelernt oder durchgestanden haben – ganz egal, wie klein.",
+    "step4Body": "Etwas, das Sie geschafft oder überstanden haben, so klein es auch ist.",
     "step4Placeholder": "Ich habe…",
     "finish": "Das reicht für den Moment",
-    "done": "Der Zweifel ist nur ein Gedanke. Sie haben ihm geantwortet."
+    "done": "Sie müssen dem Zweifel nicht zustimmen."
   },
   "sensory_overload": {
-    "headingPlain": "Alles ist zu laut und zu hell.",
-    "headingEmphasis": "Schrauben wir die Reize herunter.",
-    "subtitle": "Eindrücke verringern, dann den Körper zur Ruhe kommen lassen.",
-    "howItWorks": "Wenn mehr Geräusche, Licht oder Bewegung da sind, als das Gehirn verarbeiten kann, reagiert es mit Alarm. Weniger Reize und ruhiges Atmen helfen dem Nervensystem, sich wieder zu entspannen.",
+    "headingPlain": "Zu laut, zu hell?",
+    "headingEmphasis": "Drehen wir es leiser.",
+    "subtitle": "Verringern Sie, was auf Sie einströmt, beginnend mit dem Stärksten.",
+    "howItWorks": "Wenn mehr Geräusche, Licht oder Bewegung da sind, als Ihr Gehirn sortieren kann, behandelt es das als Bedrohung. Wenn Sie verringern, was hereinkommt, beginnend mit dem Stärksten, kann sich Ihr Nervensystem beruhigen.",
     "step1Label": "Reize dämpfen",
-    "step1Body": "Ton leiser stellen, Bildschirm oder Licht dimmen oder Kopfhörer aufsetzen, falls zur Hand.",
-    "step2Label": "Einen ruhigeren Ort suchen",
-    "step2Body": "Ein anderes Zimmer, das Bad oder kurz nach draußen. Wenn Sie nicht weg können, drehen Sie sich zu einer Wand oder einer ruhigen Fläche.",
+    "step1Body": "Machen Sie es leiser oder dimmen Sie das Licht. Kopfhörer helfen.",
+    "step2Label": "Einen ruhigeren Ort finden",
+    "step2Body": "Ein anderes Zimmer, ein Bad oder nach draußen. Wenn Sie nicht wegkönnen, schauen Sie auf eine leere Wand.",
     "step3Label": "Den Augen eine Pause gönnen",
-    "step3Body": "Augen schließen oder einen ruhigen Punkt fixieren. Alles andere verschwimmen lassen.",
+    "step3Body": "Schließen Sie die Augen oder schauen Sie auf eine unbewegte Sache.",
     "step4Label": "Ruhige, sanfte Atemzüge",
     "step4Body": "4 Sekunden ein, 6 Sekunden aus. Folgen Sie dem Kreis, bis sich alles etwas weicher anfühlt.",
     "finish": "Es wird ruhiger",
-    "done": "Weniger Eindrücke. Etwas mehr Raum zum Durchatmen."
+    "done": "Halten Sie es so lange ruhig, wie Sie es brauchen."
   },
   "settle": {
-    "after": "Spüre kurz nach. Dein Körper kommt langsam zur Ruhe.",
+    "after": "Nimm wahr, wie es dir jetzt geht. Es muss sich nichts Bestimmtes verändert haben.",
     "intro": "Bevor du gehst: drei ruhige Atemzüge im Takt des Kreises.",
     "in": "Einatmen …",
     "out": "und langsam ausatmen",
@@ -927,6 +1029,47 @@
     "skip": "Atemübung überspringen"
   },
   "makeOwn": {
-    "getHelp": "Jetzt Hilfe holen"
+    "getHelp": "Jetzt Hilfe holen",
+    "talkToThera": "Mit Thera sprechen",
+    "headingEmphasis": "Moment",
+    "label": "Was ist los?",
+    "submit": "Meine Schritte erstellen",
+    "finish": "Diesen Moment abschließen",
+    "tileTitle": "Eigenen erstellen",
+    "kicker": "Eigenen erstellen",
+    "tileBody": "Nicht dabei? Schreib, was los ist.",
+    "title": "Nicht dabei? Erstelle deinen eigenen Moment",
+    "body": "Schreib, was los ist. Theralink erstellt kurze Schritte dafür.",
+    "placeholder": "z. B. Mein Vermieter will, dass ich bis Freitag ausziehe",
+    "metaTitle": "Erstelle deinen eigenen Moment",
+    "metaDescription": "Schreib, was los ist, und erhalte kurze, praktische Schritte dafür.",
+    "headingPlain": "Dein",
+    "building": "Deine Schritte werden zusammengestellt…",
+    "unsafeTitle": "Das klingt nach mehr, als ein Moment auffangen kann",
+    "unsafeBody": "Wenn du vielleicht nicht sicher bist, sprich bitte jetzt mit einem Menschen. Du musst das nicht allein durchstehen.",
+    "help": "Ein oder zwei Sätze reichen. Theralink erstellt dafür kurze, praktische Schritte.",
+    "done": "Du hast es Schritt für Schritt durchgearbeitet.",
+    "fallback": {
+      "title": "Dein Moment",
+      "s1Label": "Was ist daran gerade am schwersten?",
+      "s1Body": "Es zu benennen hilft dir, den richtigen nächsten Schritt zu wählen.",
+      "s1o1": "Ich weiß nicht, was ich tun soll",
+      "s1o2": "Es liegt nicht in meiner Hand",
+      "s1o3": "Was ich dabei fühle",
+      "s1o4": "Eine andere beteiligte Person",
+      "s2Label": "Der Teil, bei dem du handeln kannst",
+      "s2Body": "Auch in einer schwierigen Lage kannst du meist einen Teil selbst bewegen. Schreib diesen Teil auf.",
+      "s2Placeholder": "Der Teil, bei dem ich etwas tun kann, ist…",
+      "s3Label": "Dein kleinster nächster Schritt",
+      "s3Body": "Mach ihn so klein, dass du ihn heute in unter zehn Minuten schaffst.",
+      "s3Placeholder": "Heute werde ich…",
+      "s4Label": "Den Rest parken",
+      "s4Body": "Was du heute nicht ändern kannst, darf warten. Leg eine Zeit fest, um es wieder anzuschauen, und lass es bis dahin ruhen."
+    },
+    "topic": {
+      "askBody": "Es zu benennen hilft dir, den richtigen nächsten Schritt zu wählen."
+    },
+    "finderHelp": "Wenn du vielleicht nicht sicher bist, hol dir jetzt Hilfe",
+    "finderTitle": "Dafür gibt es schon einen Moment"
   }
 }

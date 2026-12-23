@@ -52,7 +52,10 @@
     "yourResponses": "Jouw antwoorden",
     "notAvailable": "N.v.t.",
     "disclaimerLabel": "Disclaimer:",
-    "disclaimerText": "Dit screeningsinstrument is geen diagnostisch instrument. Resultaten moeten worden besproken met een gekwalificeerde zorgverlener voor een juiste beoordeling en behandeladviezen."
+    "disclaimerText": "Dit screeningsinstrument is geen diagnostisch instrument. Resultaten moeten worden besproken met een gekwalificeerde zorgverlener voor een juiste beoordeling en behandeladviezen.",
+    "selfHarmTitle": "Je vertelde ons dat je gedachten hebt gehad om jezelf iets aan te doen",
+    "selfHarmBody": "Dank je voor je eerlijkheid. Je verdient hierbij steun, wat je score ook zegt. Praat vandaag met iemand. Als je op deze gedachten zou kunnen handelen, bel dan nu de hulpdiensten.",
+    "selfHarmPlan": "Open crisishulp en mijn veiligheidsplan"
   },
   "reminder": {
     "title": "Herinnering Beoordeling",
@@ -133,7 +136,12 @@
       "gad7": "Generalized Anxiety Disorder-7. Gevalideerde meting van angstniveau",
       "who5": "WHO Welzijnsindex. Positief psychologisch welzijn",
       "dass21": "DASS-21. Drie gevalideerde subschalen in één uitgebreide beoordeling"
-    }
+    },
+    "back": "Terug",
+    "titlePlain": "Check-ups",
+    "introPlain2": "Een paar vragen om te zien hoe het met je gaat.",
+    "pastResults": "Eerdere resultaten",
+    "lastResult": "Laatste: {{result}}"
   },
   "clinicalInfo": {
     "phq9": {

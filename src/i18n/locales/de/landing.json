@@ -92,7 +92,20 @@
   "founder": {
     "title": "Warum ich Theralink gebaut habe",
     "text": "Ich habe Theralink gebaut, nachdem ich gesehen habe, wie viel therapeutische Arbeit außerhalb des Therapieraums stattfindet. Mein Ziel ist einfach: Therapeuten zu helfen, Klienten zwischen den Sitzungen zu unterstützen, ohne die Arbeitsbelastung zu erhöhen.",
-    "attribution": "Sam Tife, Gründer"
+    "attribution": "Sam Tife, Gründer",
+    "thisWeek": "Diese Woche",
+    "failed": "Die Zahlen dieser Woche konnten nicht geladen werden. Bitte aktualisieren.",
+    "refunds": "{{count}} erstattet",
+    "sessionsPaid": "{{count}} bezahlte Sitzungen",
+    "newClients": "Neue Klienten",
+    "newTherapists": "Neue Therapeuten",
+    "active": "Aktive Personen",
+    "connections": "Hergestellte Verbindungen",
+    "sessions": "Gebuchte Sitzungen",
+    "paid": "Über Theralink bezahlt",
+    "failedPayments": "{{count}} Kartenzahlungen wurden vor über einem Tag begonnen und nie bezahlt.",
+    "justHappened": "Gerade passiert",
+    "quiet": "Diese Woche noch nichts Neues."
   },
   "nav": {
     "howItWorks": "So funktioniert's",
@@ -155,7 +168,7 @@
     },
     "q6": {
       "question": "Ist Theralink ein Krisendienst?",
-      "answer": "Nein. Theralink unterstützt Klienten zwischen den Sitzungen, ersetzt jedoch keine Therapie oder Notfallversorgung. Wenn Sie oder ein Klient sich in einer Krise befinden, nutzen Sie bitte <help>örtliche Notfallressourcen</help>."
+      "answer": "Nein. Theralink unterstützt Klienten zwischen den Sitzungen, ist aber kein Ersatz für Therapie oder Notfallversorgung, und niemand überwacht, was Klienten schreiben. Wenn ein verbundener Klient Krisensprache verwendet, erhalten Sie einen Hinweis, aber das ist keine Echtzeit-Warnung. Wenn Sie oder ein Klient in einer Krise sind, nutzen Sie bitte <help>Notfallangebote vor Ort</help>."
     },
     "client": {
       "subheading": "Alles, was du dich vielleicht fragst, bevor du anfängst.",
@@ -165,19 +178,19 @@
       },
       "q2": {
         "question": "Ist es wirklich kostenlos?",
-        "answer": "Ja. Theralink ist für dich kostenlos nutzbar — Therapeuten bezahlen für die Plattform, nicht Klienten."
+        "answer": "Ja. Alles in Theralink ist kostenlos, mit bis zu 100 Antworten pro Tag von Thera, unserem KI-Begleiter. Wenn Sie mehr möchten: Thera Plus ist optional und bietet bis zu 1.000 pro Tag für £4.99 im Monat. Ein Therapeut kann für seine Sitzungen Geld verlangen."
       },
       "q3": {
         "question": "Sind meine Informationen privat?",
-        "answer": "Deine Check-ins und Tagebucheinträge sind standardmäßig verschlüsselt und privat. Du entscheidest, was du – wenn überhaupt – mit einem verbundenen Therapeuten teilst. Lies unsere vollständige <privacy>Datenschutzerklärung</privacy> für Details."
+        "answer": "Ihre Check-ins und Tagebucheinträge sind verschlüsselt. Wenn Sie sich mit einem Therapeuten verbinden, sieht er Ihre Aktivität, und Sie können alles ausschalten, was Sie lieber privat halten möchten. Einzelheiten finden Sie in unserer vollständigen <privacy>Datenschutzerklärung</privacy>."
       },
       "q4": {
         "question": "Kann ich mich mit meinem eigenen Therapeuten verbinden?",
-        "answer": "Wenn dein Therapeut Theralink nutzt, kannst du eure Konten verbinden, damit er sehen kann, was du teilen möchtest. Falls nicht, kannst du Theralink trotzdem ganz für dich allein nutzen."
+        "answer": "Wenn Ihr Therapeut Theralink nutzt, können Sie Ihre Konten verbinden, sodass er Ihre Check-ins, Texte und Übungen sieht. Sie können alles ausschalten, was Sie lieber privat halten möchten. Wenn nicht, können Sie Theralink auch ganz für sich allein nutzen."
       },
       "q5": {
         "question": "Was, wenn ich gerade jetzt mit jemandem sprechen muss?",
-        "answer": "Theralink ist kein Krisendienst. Wenn du oder jemand anderes in unmittelbarer Gefahr ist, nutze bitte <help>lokale Notfallressourcen</help> — Theralink kann dir helfen, diese für dein Land zu finden."
+        "answer": "Theralink ist kein Krisendienst, und niemand überwacht es. Wenn Sie oder jemand anderes in unmittelbarer Gefahr sind, nutzen Sie bitte <help>Notfallangebote vor Ort</help>. Theralink kann Ihnen helfen, sie für Ihr Land zu finden."
       },
       "q6": {
         "question": "Kann ich meine Daten löschen?",
@@ -396,20 +409,20 @@
     "quote": "„Wenn Sie einen Therapeuten haben, können Sie ihn verbinden. Wenn nicht, ist das auch in Ordnung.“",
     "bullets": {
       "daysStopBlurring": {
-        "title": "Tage verschwimmen nicht mehr ineinander",
-        "body": "ein privater Check-in in dem Moment, in dem etwas aufkommt, damit Sie sehen können, was wirklich los ist."
+        "title": "Praktische Werkzeuge für echte Momente",
+        "body": "angeleitete Übungen aus KVT, ACT und DBT bei Angst, Überforderung, gedrückter Stimmung und Stress."
       },
       "noticePatterns": {
-        "title": "Sie beginnen, Ihre eigenen Muster zu erkennen",
-        "body": "was schwere Tage noch schwerer macht, und was tatsächlich, leise, hilft."
+        "title": "Geführte Programme und Materialien",
+        "body": "strukturierte Kurse und Texte, die Schritt für Schritt Fähigkeiten aufbauen, in Ihrem Tempo."
       },
       "hardMomentsSomewhere": {
         "title": "Schwierige Momente haben einen Ort, wohin sie können",
         "body": "kleine geführte Resets für Abwärtsspiralen, Überforderung, Wut, Trauer, Taubheit oder das Bedürfnis, sich zu erden."
       },
       "notAlone": {
-        "title": "Sie machen das nicht allein",
-        "body": "Thera erinnert sich, was Sie erzählt haben, sodass Sie sich nie wiederholen oder bei null anfangen müssen."
+        "title": "Professionelle Unterstützung, wenn Sie möchten",
+        "body": "finden Sie einen Therapeuten oder verbinden Sie den, den Sie schon haben, damit die Begleitung zwischen den Sitzungen weitergeht."
       },
       "startToFeelBetter": {
         "title": "Sie beginnen, sich besser zu fühlen",
@@ -463,16 +476,49 @@
       "terms": "Nutzungsbedingungen"
     },
     "questionsPrefix": "Fragen zu Datenschutz oder Sicherheit? Schreiben Sie an",
-    "disclaimer": "Diese Seite wird vom Theralink-Team gepflegt, um häufige Fragen zu Sicherheit und Datenschutz der Plattform zu beantworten. Sie beschreibt unsere eigenen Praktiken und ist keine unabhängige Zertifizierung oder Prüfung."
+    "disclaimer": "Diese Seite wird vom Theralink-Team gepflegt, um häufige Fragen zu Sicherheit und Datenschutz der Plattform zu beantworten. Sie beschreibt unsere eigenen Praktiken und ist keine unabhängige Zertifizierung oder Prüfung.",
+    "emailUs": "Schreiben Sie uns",
+    "promises": {
+      "encrypted": "Verschlüsselt, bei der Übertragung und bei der Speicherung",
+      "noTraining": "Nie zum Trainieren von KI verwendet",
+      "youChoose": "Sie wählen, wer es sieht",
+      "delete": "Jederzeit löschbar"
+    },
+    "learn": {
+      "security": {
+        "title": "Sicherheit und Datenschutz",
+        "body": "Wie Ihre Daten geschützt werden."
+      },
+      "clinical": {
+        "title": "Klinische Evidenz",
+        "body": "Die Forschung hinter den Werkzeugen."
+      },
+      "ai": {
+        "title": "Wie KI eingesetzt wird",
+        "body": "Was sie tut und was sie nie tut."
+      },
+      "compliance": {
+        "title": "Datenschutz und Compliance",
+        "body": "DSGVO und regionale Details."
+      }
+    },
+    "kicker": "Trust Center",
+    "title1": "Ihr Datenschutz,",
+    "title2": "in klaren Worten.",
+    "subtitle": "Wie wir das Persönlichste, das Sie teilen, schützen.",
+    "learnTitle": "Mehr erfahren",
+    "docsTitle": "Dokumente",
+    "askTitle": "Fragen zu Ihren Daten?",
+    "askBody": "Schreiben Sie uns eine E-Mail, und wir melden uns bei Ihnen."
   },
   "editorialHero": {
     "sectionHeading": "Das Betriebssystem für moderne psychische Gesundheitsversorgung",
     "audienceAriaLabel": "Zielgruppe wählen. tippe auf einen Tab, um zu wechseln",
     "audienceTherapist": "Ich bin Therapeut/in",
     "audienceClient": "Ich möchte mein Wohlbefinden verbessern",
-    "headlineClient": "Verstehe dein mentales <1>Wohlbefinden</1>.",
+    "headlineClient": "Unterstützung für das psychische Wohlbefinden, <1>immer in Reichweite</1>.",
     "headlineTherapist": "<1>Unterstütze</1> deine Klient:innen. <2>Vereinfache</2> deine Praxis. <3>Erweitere</3> deine Reichweite.",
-    "sublineClient": "Verfolge, wie du dich fühlst, verstehe, was dein Wohlbefinden beeinflusst, und unternimm sinnvolle Schritte, um dich besser zu fühlen.",
+    "sublineClient": "Praktische therapeutische Werkzeuge, geführte Programme, Selbsthilfeangebote und Zugang zu professioneller Unterstützung, verbunden an einem privaten Ort.",
     "sublineTherapist": "Bleib zwischen den Sitzungen mit deinen Klient:innen verbunden, reduziere den Verwaltungsaufwand und mach es neuen Klient:innen leichter, dich zu finden.",
     "ctaTherapist": "Erstelle dein Therapeutenkonto →",
     "ctaClient": "Meine Wohlbefindens-Reise starten →",
@@ -480,7 +526,9 @@
     "signInToAccount": "Melde dich bei deinem Konto an",
     "trustPrivate": "Privat und sicher",
     "trustFree": "Kostenlos, keine Kreditkarte nötig",
-    "trustAvailable": "Weltweit verfügbar"
+    "trustAvailable": "Weltweit verfügbar",
+    "chooseOne": "Wählen Sie zum Start eines aus",
+    "audienceOrganisation": "Für Organisationen"
   },
   "organisationsPage": {
     "metaTitle": "Theralink für Organisationen",
@@ -543,7 +591,53 @@
     "finalHeading": "Bringen Sie Theralink in Ihre Organisation",
     "finalBody": "Theralink ist kein Notdienst. Mitgliedern werden stets lokale Hilfsangebote für Notfälle angezeigt.",
     "v2": {
-      "step2Title": "Laden Sie Ihre Mitarbeitenden ein"
+      "step2Title": "Laden Sie Ihre Mitarbeitenden ein",
+      "privacyLabel": "Datenschutz",
+      "howLabel": "So funktioniert's",
+      "priceLabel": "Preise",
+      "privacyLink": "Überblick zu Sicherheit und Datenschutz",
+      "ctaJoin": "Ich habe einen Einladungscode",
+      "whoUniversities": "Hochschulen",
+      "whoWorkplaces": "Unternehmen",
+      "whoPublic": "NHS und öffentlicher Sektor",
+      "getMomentTitle": "Hilfe im Moment",
+      "getMomentBody": "Angeleitete Schritte für die schwersten Minuten.",
+      "getTrendsTitle": "Team-Trends",
+      "getTrendsBody": "Nur Gesamtwerte. Kleine Gruppen verborgen.",
+      "getCareTitle": "Echte Versorgung",
+      "getCareBody": "Ein Weg zu einem zugelassenen Therapeuten.",
+      "getSeatsTitle": "Einfache Plätze",
+      "getSeatsBody": "Mit einem Code einladen. Plätze jederzeit hinzufügen.",
+      "step1Title": "Einrichten",
+      "step1Body": "Name, Art und Plätze. Etwa 2 Minuten.",
+      "step2Body": "Teilen Sie einen Code. Jede Person tritt privat bei.",
+      "step3Title": "Sehen, was hilft",
+      "step3Body": "Wöchentliche Team-Trends, nie einzelne Einträge.",
+      "privacy1": "Führungskräfte sehen nur Gesamtwerte, nie Einträge",
+      "privacy2": "Verschlüsselt. Nie zum Trainieren von KI verwendet.",
+      "privacy3": "Auftragsverarbeitungsvertrag und DSFA bereit",
+      "navLabel": "Hauptnavigation",
+      "signIn": "Anmelden",
+      "headingA": "Unterstützung fürs Wohlbefinden, die Ihre Leute",
+      "headingB": "wirklich nutzen.",
+      "trust": "In Minuten startklar · Ab £99 im Monat · Jederzeit kündbar",
+      "whoTitle": "Gemacht für",
+      "whoAccent": "Ihre Gemeinschaft",
+      "getLabel": "Was Sie bekommen",
+      "getTitle": "Alles an",
+      "getAccent": "einem privaten Ort",
+      "howTitle": "Startklar",
+      "howAccent": "noch heute",
+      "priceUnit": "im Monat für 10 Personen",
+      "priceMore": "Bis zu 250 Personen ab £5.20 pro Person. Größere Teams £5.50 pro Person.",
+      "seePlans": "Alle Tarife ansehen",
+      "privacyTitle": "Ihr Wohlbefinden bleibt",
+      "privacyAccent": "ihre Sache.",
+      "finalA": "Holen Sie Theralink in",
+      "finalB": "Ihre Organisation",
+      "notEmergency": "Theralink ist kein Notdienst. Mitglieder sehen immer die örtlichen Krisentelefone.",
+      "sub": "Schnelle Hilfe in schweren Momenten, tägliche Werkzeuge und ein Weg zu echter Versorgung. Sie sehen Team-Trends, nie die Einträge einzelner Personen.",
+      "whoLabel": "Für wen es ist"
     }
   },
   "photoShowcase": {
@@ -588,9 +682,138 @@
   },
   "clientLanding": {
     "forOrganisations": "Für Organisationen",
-    "orgsTitle": "Für Organisationen"
+    "orgsTitle": "Für Organisationen",
+    "therapistsTitle": "Für Therapeuten",
+    "howItWorks": "So funktioniert's",
+    "p1": "Verschlüsselt. Nie zum Trainieren von KI verwendet.",
+    "tileAnxiety": "Angst",
+    "tileSleep": "Schlaf",
+    "tileLowMood": "Gedrückte Stimmung",
+    "tileStress": "Stress",
+    "p2": "Sie wählen, wer es sieht.",
+    "p3": "Jederzeit löschbar.",
+    "forMe": "Für mich",
+    "forTherapists": "Ich bin Therapeut",
+    "chooseOne": "Wählen Sie zum Start eines aus",
+    "title1": "Unterstützung für das psychische Wohlbefinden,",
+    "title2": "immer in Reichweite.",
+    "subtitle": "Für das Gedankenkarussell um 2 Uhr nachts, die Sonntagsangst und die Tage, die man nicht benennen kann. Hilfe in zwei Minuten und Fähigkeiten, die bleiben.",
+    "startFree": "Kostenlos starten",
+    "mind1": "Was auch immer Sie",
+    "mind2": "mit sich tragen.",
+    "crisisLead": "Brauchen Sie jetzt Hilfe?",
+    "crisisLink": "Krisenhilfe holen",
+    "private1": "Ihre Gedanken gehören Ihnen.",
+    "private2": "Punkt.",
+    "protect": "So schützen wir Sie",
+    "therapistsBody": "Sehen, wie es Klienten zwischen den Sitzungen geht.",
+    "orgsBody": "Echte Unterstützung für Mitarbeitende und Studierende.",
+    "seeMore": "Mehr ansehen",
+    "endTitle": "Sie müssen das nicht",
+    "endTitle2": "allein tragen.",
+    "w1Short": "Praktische Schritte bei Panik, kreisenden Gedanken, Wut oder einer schlaflosen Nacht.",
+    "w2Short": "Ein 30-Sekunden-Check-in und ein Schritt, der zu dem passt, wobei Sie Hilfe möchten.",
+    "w3Short": "Er schickt Übungen und sieht nur, was Sie teilen möchten.",
+    "freeSmall": "Keine Karte. Keine Werbung.",
+    "hw4BodyCbt": "Thera ist der KI-Begleiter, der weiß, was Sie gewählt haben. Thera hilft Ihnen herauszufinden, was Sie sagen, was Sie als Nächstes tun und welche Übung aus KVT, ACT oder DBT passt.",
+    "endFree": "Für Sie kostenlos. Kein Testzeitraum.",
+    "whatLeadSteps": "Schritte aus dem echten Leben, die Ihnen helfen, sich besser zu fühlen, ob Trennung, Angst, Stress oder was auch immer Sie gerade durchmachen. Allein nutzbar oder neben einer Therapie.",
+    "w1When": "In einem schweren Moment",
+    "w1Title": "Hilfe, die zwei Minuten dauert",
+    "w2When": "Im Alltag",
+    "w2Title": "Ein kleiner Schritt, für heute gewählt",
+    "w3When": "Mit Ihrem Therapeuten",
+    "w3Title": "Zwischen den Sitzungen verbunden bleiben",
+    "hw1Title": "Sagen Sie, was los ist",
+    "hw1Body": "Wählen Sie, womit Sie gerade zu tun haben, von Trennung bis Burnout, oder schreiben Sie es in eigenen Worten. Alles Weitere baut darauf auf.",
+    "hw4Title": "Mit Thera durchsprechen",
+    "hw5Title": "Sehen, was wirklich hilft",
+    "hw5Body": "Ein 30-Sekunden-Check-in. Über die Wochen sehen Sie, was Sie aufbaut und was etwas auslöst, in Ihren eigenen Worten.",
+    "hw6Title": "Holen Sie Ihren Therapeuten dazu",
+    "hw6Body": "Wenn Sie einen haben, laden Sie ihn ein. Er sieht, was Sie teilen möchten, schickt Ihnen Übungen und beginnt jede Sitzung dort, wo Sie wirklich stehen.",
+    "eyebrow": "Eine kostenlose, private App für psychisches Wohlbefinden",
+    "subtitleClear": "Theralink hilft Ihnen, auf Ihre Psyche zu achten: Hilfe in zwei Minuten, wenn ein Moment schwer ist, ein kleiner Schritt pro Tag und ein Weg, zwischen den Sitzungen nah an Ihrem Therapeuten zu bleiben, wenn Sie einen haben.",
+    "what1": "Was Theralink",
+    "what2": "für Sie ist.",
+    "hwTitle1": "Von einem schweren Moment",
+    "hwTitle2": "zu einer besseren Woche.",
+    "hwLead": "Das passiert, wenn Sie Theralink nutzen, Schritt für Schritt."
   },
   "therapistLanding": {
-    "trust1": "Privat und sicher"
+    "trust1": "Privat und sicher",
+    "f2Title": "Gefunden werden",
+    "f2Body": "Menschen, die Hilfe suchen, können Sie finden.",
+    "title1": "Wissen, wie die Woche war,",
+    "title2": "bevor die Sitzung beginnt.",
+    "get1": "Weniger Verwaltung,",
+    "get2": "nicht mehr.",
+    "w2When": "Zwischen den Sitzungen",
+    "trustLink": "Trust Center",
+    "p1": "Verschlüsselt. Nie zum Trainieren von KI verwendet.",
+    "pc1Title": "Schon vorab Bescheid wissen",
+    "pc1Body": "Die Woche Ihrer Klienten, für Sie zusammengefasst. Kein Nachholen nötig.",
+    "pc2Title": "Einmal einrichten",
+    "pc2Body": "Senden Sie eine Übung. Theralink erinnert daran, nicht Sie.",
+    "f1Title": "Ein Ort statt fünf",
+    "f1Body": "Notizen, Sitzungen, Nachrichten.",
+    "f3Title": "Erinnerungen automatisch versendet",
+    "f3Body": "Weniger verpasste Sitzungen.",
+    "f4Title": "Von Grund auf sicher",
+    "f4Body": "Verschlüsselt. An der DSGVO ausgerichtet.",
+    "p2": "KI fasst zusammen. Sie stellt nie Diagnosen und entscheidet nie.",
+    "p3": "Klienten sehen nur, was sie teilen möchten.",
+    "subtitle": "Ihre Klienten checken zwischen den Sitzungen ein. Sie erhalten eine Zusammenfassung in zwei Minuten Lesezeit. Nichts zusätzlich für Sie auszufüllen.",
+    "create": "Kostenloses Konto erstellen",
+    "trust2": "Kostenlos starten",
+    "trust3": "Weltweit",
+    "trustTitle1": "Ihr Urteil.",
+    "trustTitle2": "Unsere Schutzmaßnahmen.",
+    "selfTitle": "Brauchen Sie selbst Unterstützung?",
+    "selfBody": "Theralink ist für alle da.",
+    "orgsBody": "Gemeinschaftspraxen und Kliniken.",
+    "endTitle1": "Verbringen Sie Ihre Zeit mit Therapie,",
+    "endTitle2": "nicht mit Papierkram.",
+    "endNote": "Kostenlos starten · Keine Karte",
+    "planFree": "Kostenlos",
+    "perMonth": "im Monat",
+    "w1When": "Ihre Praxis",
+    "what1": "Was Theralink",
+    "w1Title": "Alles an einem Ort",
+    "w1Body": "Sitzungsnotizen, Behandlungspläne, Videositzungen, Ihr Kalender und Bezahlung, bevor eine Sitzung gebucht wird.",
+    "w2Title": "Die Woche sehen, nicht nur die Stunde",
+    "hw3Title": "Die Woche sehen, nicht nur die Stunde",
+    "w2Body": "Klienten checken ein und machen die Übungen, die Sie senden. Vor jeder Sitzung lesen Sie ein kurzes Briefing aus dem, was sie geteilt haben.",
+    "w3When": "Ihre Klienten",
+    "w3Title": "Für sie kostenlos, einfach beizutreten",
+    "w3Body": "Importieren Sie Ihre Liste oder senden Sie einen Link. Sie treten mit jedem Handy bei und zahlen nie für Theralink.",
+    "hw1Title": "In etwa fünf Minuten eingerichtet",
+    "hw1Body": "Ihr Profil, Ihr Sitzungshonorar und Ihre Zeiten. Nichts zu installieren.",
+    "hw2Title": "Bringen Sie Ihre Klienten mit",
+    "hw2Body": "Importieren Sie Ihre Liste aus einer Tabelle oder senden Sie einen Link. Klienten treten mit jedem Handy bei, und es kostet sie nichts.",
+    "hw3Body": "Klienten checken ein und machen die Übungen, die Sie senden. Theralink erinnert sie, damit Sie nicht hinterherlaufen müssen.",
+    "hw4Title": "Vor jeder Sitzung ein Briefing lesen",
+    "hw4Body": "Sicherheit zuerst, was aus früheren Sitzungen mitzunehmen ist, was sich verändert hat, was mitgebracht werden soll und wo der Plan steht.",
+    "hw5Title": "Die Sitzung an einem Ort führen",
+    "hw5Body": "Video, Notizen neben dem Gespräch, Behandlungsplan und Ziele. Kein Wechseln zwischen fünf Programmen.",
+    "hw6Title": "Bezahlt werden, bevor Sie sich treffen",
+    "hw6Body": "Klienten zahlen beim Buchen, und das Geld geht auf Ihr eigenes Konto. Weniger Nichterscheinen, keine offenen Rechnungen.",
+    "planFreeBody": "Bis zu 3 Klienten, mit allen Funktionen. Keine Karte nötig.",
+    "planStarter": "Starter",
+    "planStarterBody": "Bis zu 10 Klienten.",
+    "planPro": "Pro",
+    "planProBody": "Unbegrenzt viele Klienten.",
+    "eyebrow": "Praxissoftware für Therapeuten",
+    "subtitleClear": "In Theralink führen Sie Ihre Praxis und bleiben zwischen den Sitzungen mit Klienten verbunden: Notizen, Pläne, Videositzungen und Zahlungen an einem Ort, mit einem kurzen Briefing zu jedem Klienten vor dem Treffen.",
+    "what2": "für Sie tut.",
+    "whatLead": "Ein System für die Arbeit rund um die Therapie und eine kostenlose App für Ihre Klienten, die Ihnen die Woche zwischen den Sitzungen zeigt.",
+    "whatNote": "Kostenlos für bis zu drei Klienten. Klinische Entscheidungen bleiben immer bei Ihnen.",
+    "hwTitle1": "Von der Registrierung",
+    "hwTitle2": "zur vorbereiteten Sitzung.",
+    "hwLead": "So sieht die Nutzung von Theralink aus, vom ersten Tag bis zu den Minuten, bevor ein Klient ankommt.",
+    "priceTitle1": "Einfache Preise.",
+    "priceTitle2": "Kostenlos für Ihre Klienten.",
+    "priceClientsTitle": "Theralink ist für Klienten kostenlos",
+    "priceClientsBody": "Ihre Klienten zahlen nie, um sich mit Ihnen zu verbinden, einzuchecken, Ihre Übungen zu machen oder Ihnen zu schreiben, und Ihnen wird nie berechnet, was sie nutzen. Ihr Tarif ist der einzige Kostenpunkt.",
+    "priceLink": "Alle Leistungen der Tarife ansehen"
   }
 }

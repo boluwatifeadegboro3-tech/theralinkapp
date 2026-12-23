@@ -31,7 +31,8 @@
     },
     "transcribing": "Transkriberar...",
     "listeningSpeakNow": "Lyssnar... prata nu",
-    "aiDisclaimer": "Theralink kan göra fel. Inte ett substitut för professionell vård."
+    "aiDisclaimer": "Theralink kan göra fel. Inte ett substitut för professionell vård.",
+    "messageLabel": "Meddelande"
   },
   "chat": {
     "placeholder": "Meddelande till Thera...",
@@ -64,7 +65,8 @@
     "timeoutDesc": "Inget svar än. Försök igen.",
     "retryHint": "Det meddelandet gick inte igenom. Försök igen.",
     "connectionIssue": "Anslutningsproblem",
-    "deleteError": "Fel vid borttagning av samtal"
+    "deleteError": "Fel vid borttagning av samtal",
+    "upgradePlus": "Dina gratis svar börjar om i morgon, eller skaffa Thera Plus för upp till 1 000 om dagen."
   },
   "suggestions": {
     "title": "Föreslagna ämnen",
@@ -79,7 +81,7 @@
   },
   "disclaimer": {
     "title": "Friskrivning för AI-stöd",
-    "text": "Thera erbjuder stödjande samtal men är inte en ersättning för professionell psykiatrisk vård. Om du befinner dig i en krissituation, vänd dig till en vårdprofessional eller räddningstjänsten."
+    "text": "Thera erbjuder stödjande samtal men ersätter inte professionell psykisk vård. Om du är i kris, kontakta en person som arbetar med psykisk hälsa eller räddningstjänsten."
   },
   "feedback": {
     "helpful": "Var detta till hjälp?",
@@ -119,7 +121,7 @@
         "description": "Textbaserat stöd om det känns för mycket att prata högt."
       },
       "nhs111": {
-        "description": "Akut medicinsk hjälp och hjälp för psykisk hälsa som inte är livshotande."
+        "description": "Brådskande hjälp som inte är livshotande. Välj alternativet för psykisk hälsa när du ringer."
       }
     }
   },
@@ -243,7 +245,14 @@
         "Något har förändrats",
         "Börja om istället"
       ]
-    }
+    },
+    "pausedMoment": "Du lämnade {{title}} vid ”{{step}}”. Vad händer? Din plats är sparad, så vi kan gå tillbaka när du är redo.",
+    "pausedMomentWithRef": "Du lämnade {{title}} vid ”{{step}}”. Hittills har du delat: ”{{ref}}”. Vad händer? Din plats är sparad, så vi kan gå tillbaka när du är redo.",
+    "pausedMomentChips": [
+      "Det känns mycket",
+      "Jag vill förklara",
+      "Vet inte riktigt hur jag ska svara"
+    ]
   },
   "chatContainer": {
     "brandName": "Thera",
@@ -260,7 +269,7 @@
     },
     "crisisDialog": {
       "title": "Din säkerhet är viktigast",
-      "description": "Det låter som att du kan gå igenom något allvarligt. Thera är inte utrustad för krisstöd. vänd dig till omedelbar professionell hjälp.",
+      "description": "Det låter som att du kan gå igenom något allvarligt. Thera kan inte hjälpa i en kris.",
       "resourcesLabel": "Krisresurser:",
       "samaritans": "🇬🇧 Samaritans: 116 123 (gratis, dygnet runt)",
       "shout": "Shout: SMS HELLO till 85258",
@@ -270,7 +279,9 @@
       "notMonitored": "Ingen på Theralink följer det här samtalet, och ingen kommer att höra av sig. Kontakta någon av dessa nu. Det är människor som kan hjälpa.",
       "therapistNote": "Om du fortsätter får din terapeut ett kort meddelande om att du kanske har det svårt. Det kan dröja timmar eller dagar innan det blir läst."
     },
-    "getHelpLink": "Få hjälp nu"
+    "getHelpLink": "Få hjälp nu",
+    "pausedMoment": "Din plats i {{title}} är sparad",
+    "backToMoment": "Gå tillbaka"
   },
   "checkInPrime": {
     "withTopic": "Tack för att du checkade in. Jag kan se din incheckning, så vi kan fortsätta därifrån. Vad känns mest värt att prata om just nu?",
@@ -282,9 +293,46 @@
     ]
   },
   "crisisWatch": {
-    "body": "En del av det du skrev låter väldigt tungt. Du behöver inte bära det ensam: en människa kan prata med dig just nu."
+    "body": "En del av det du skrev låter väldigt tungt. Du behöver inte bära det ensam: en människa kan prata med dig just nu.",
+    "title": "Dina ord är sparade"
   },
   "remembered": {
-    "ask": "Hur gick det?"
+    "ask": "Hur gick det?",
+    "today": "I dag",
+    "todayPlain": "i dag",
+    "yesterday": "I går",
+    "intro": "{{day}} gjorde du en Stund. Du planerade ett nästa steg:",
+    "did": "Jag gjorde det",
+    "notYet": "Inte än",
+    "else": "Jag har något annat i tankarna",
+    "message": "Om min Stund ”{{title}}” från {{day}}: mitt nästa steg var ”{{step}}”. {{reply}}",
+    "note": "Thera minns dina Stunder i en vecka.",
+    "change": "Ändra i Inställningar",
+    "helpedBefore": "Hjälpte dig tidigare · Öppna",
+    "yesterdayPlain": "i går",
+    "onDay": "I {{day}}s"
+  },
+  "theraDown": {
+    "write": "Skriv av dig",
+    "moments": "Stunder",
+    "title": "Thera kan inte svara just nu",
+    "body": "Det här är ett problem hos oss, inte något du har gjort. Ditt meddelande finns kvar i rutan nedan. Det här fungerar utan Thera:",
+    "therapist": "Skriv till min terapeut",
+    "help": "Få hjälp nu"
+  },
+  "modes": {
+    "question": "Hur vill du att jag ska hjälpa?",
+    "listen": "Bara lyssna",
+    "listenHint": "Jag lyssnar på dig. Inga råd om du inte ber om det.",
+    "sort": "Hjälp mig reda ut det",
+    "sortHint": "Vi nystar upp det och hittar ett nästa steg.",
+    "calm": "Lugna ner mig",
+    "calmHint": "Jag guidar dig genom en kort återställning, steg för steg."
+  },
+  "theraPlus": {
+    "onTitle": "Thera Plus är på",
+    "onBody": "Nu kan du få upp till 1 000 svar från Thera om dagen. Det kan ta en minut innan det börjar. Se din plan i Inställningar.",
+    "cancelledTitle": "Ingen betalning drogs",
+    "cancelledBody": "Du kan skaffa Thera Plus när som helst under Inställningar."
   }
 }

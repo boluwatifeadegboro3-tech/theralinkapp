@@ -87,7 +87,8 @@
     "footerDisclaimer": "Theralink நெருக்கடி ஆதரவையோ அவசரத் தலையீட்டையோ வழங்குவதில்லை. மேலே பட்டியலிடப்பட்ட கோப்பகங்கள் தங்கள் சொந்தச் சரிபார்ப்புத் தரங்களைப் பராமரிக்கின்றன. வெளிக் கோப்பகங்கள் மூலம் கண்டறியப்படும் சிகிச்சையாளர்களுக்கு நாங்கள் பொறுப்பேற்பதில்லை.",
     "requiredField": "தேவை",
     "enterValidEmail": "சரியான மின்னஞ்சலை உள்ளிடுங்கள்",
-    "back": "பின்செல்"
+    "back": "பின்செல்",
+    "titlePlain": "ஒரு சிகிச்சையாளரைக் கண்டறியுங்கள்"
   },
   "header": {
     "title": "சிகிச்சையாளர் போர்டல்",
@@ -318,7 +319,9 @@
     },
     "notesAndPlan": "பணியிடம்",
     "panel": {
-      "assignExercise": "பயிற்சியை ஒதுக்கு"
+      "assignExercise": "பயிற்சியை ஒதுக்கு",
+      "nextSession": "அடுத்த அமர்வு",
+      "copingPlan": "சமாளிப்புத் திட்டம்"
     }
   },
   "invitationsPage": {
@@ -394,7 +397,8 @@
     "errorUnauthenticated": "இந்த அழைப்பை ஏற்க உள்நுழையுங்கள்.",
     "connectedToastTitle": "இணைக்கப்பட்டது",
     "connectedToastDescription": "நீங்கள் இப்போது உங்கள் சிகிச்சையாளருடன் இணைக்கப்பட்டுள்ளீர்கள்.",
-    "yourTherapistLower": "உங்கள் சிகிச்சையாளர்"
+    "yourTherapistLower": "உங்கள் சிகிச்சையாளர்",
+    "back": "பின்செல்"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "ஒரு வாடிக்கையாளர்",
@@ -485,7 +489,8 @@
     "instructionsPlaceholder": "உங்கள் வாடிக்கையாளருக்கான குறிப்பிட்ட வழிமுறைகளைச் சேருங்கள்...",
     "dueDateOptional": "கெடு தேதி (விருப்பத்தேர்வு)",
     "cancel": "ரத்து செய்",
-    "creating": "உருவாக்கப்படுகிறது…"
+    "creating": "உருவாக்கப்படுகிறது…",
+    "previewDue": "கெடு {{date}}"
   },
   "sessionNotes": {
     "title": "அமர்வுக் குறிப்புகள்",
@@ -664,7 +669,8 @@
       "sessions": "காணொளி அமர்வுகள்",
       "availability": "கிடைக்கும் நேரம்",
       "prep": "அமர்வுத் தயாரிப்பு",
-      "activity": "செயல்பாடு"
+      "activity": "செயல்பாடு",
+      "nextSession": "அடுத்த அமர்வு"
     },
     "goals": {
       "title": "சிகிச்சை இலக்குகள்",
@@ -704,8 +710,11 @@
     "schedule": "திட்டமிடு",
     "more": "மேலும்",
     "sections": {
-      "copingPlanHint": "கடினமான தருணங்களுக்காக"
-    }
+      "copingPlanHint": "கடினமான தருணங்களுக்காக",
+      "copingPlan": "சமாளிப்புத் திட்டம்"
+    },
+    "message": "செய்தி அனுப்பு",
+    "newCount": "{{count}} புதியவை"
   },
   "availability": {
     "title": "வாராந்திரக் கிடைக்கும் நேரம்",
@@ -898,7 +907,8 @@
     "clientFallback": "வாடிக்கையாளர்",
     "status": {
       "done": "முடிந்தது"
-    }
+    },
+    "review": "மதிப்பாய்வு"
   },
   "boundariesCard": {
     "heading": "எல்லைகளும் அமர்வுகளுக்கு இடையிலான மாதிரியும்",
@@ -1232,7 +1242,8 @@
     "cancelSession": "அமர்வை ரத்து செய்",
     "message": "செய்தி",
     "copyLink": "இணைப்பை நகலெடு",
-    "cancelProposal": "முன்மொழிவை ரத்து செய்"
+    "cancelProposal": "முன்மொழிவை ரத்து செய்",
+    "peopleTab": "மக்கள்"
   },
   "sessionSnapshotStrip": {
     "avgMood": "சராசரி மனநிலை",
@@ -1475,7 +1486,9 @@
     "defaultClientName": "வாடிக்கையாளர்",
     "noMessagesYet": "இன்னும் செய்திகள் இல்லை",
     "backAria": "உரையாடல்களுக்குத் திரும்பு",
-    "selectConversation": "செய்திகளைப் பார்க்க ஒரு உரையாடலைத் தேர்ந்தெடுங்கள்."
+    "selectConversation": "செய்திகளைப் பார்க்க ஒரு உரையாடலைத் தேர்ந்தெடுங்கள்.",
+    "all": "அனைத்தும்",
+    "unread": "படிக்காதவை"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1687,7 +1700,8 @@
     "markComplete": "முடிந்ததாகக் குறி",
     "completeAndAddNotes": "முடித்துக் குறிப்புகளைச் சேர்",
     "markNoShow": "வரவில்லை",
-    "markedNoShowTitle": "அமர்வு வராமை எனக் குறிக்கப்பட்டது"
+    "markedNoShowTitle": "அமர்வு வராமை எனக் குறிக்கப்பட்டது",
+    "today": "இன்று"
   },
   "therapistSettingsView": {
     "title": "அமைப்புகள்",
@@ -1726,7 +1740,8 @@
   "therapistSidebar": {
     "groups": {
       "main": "முதன்மை",
-      "manage": "நிர்வகி"
+      "manage": "நிர்வகி",
+      "today": "இன்று"
     },
     "items": {
       "dashboard": "டாஷ்போர்டு",
@@ -1774,7 +1789,10 @@
     "getStarted": "தொடங்குங்கள்",
     "pro": "Pro",
     "proDesc": "வாடிக்கையாளர் வரம்புகள் இல்லை",
-    "bestValue": "சிறந்த மதிப்பு"
+    "bestValue": "சிறந்த மதிப்பு",
+    "yourPlan": "உங்கள் திட்டம்",
+    "freeLimit": "3 வாடிக்கையாளர்கள் வரை",
+    "starterLimit": "10 வாடிக்கையாளர்கள் வரை"
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "வாடிக்கையாளர் வரம்பை அடைந்துவிட்டீர்கள்",
@@ -1872,7 +1890,9 @@
     "openWorkspaceDesc": "அமர்வுக் குறிப்புகள், நிகழ்ச்சி நிரல்கள், வீட்டுப்பாடம் மற்றும் மருத்துவக் கருவிகள் ஒரே இடத்தில்.",
     "defaultClientName": "வாடிக்கையாளர்",
     "moodLabel": "மனநிலை",
-    "stressLabel": "மன அழுத்தம்"
+    "stressLabel": "மன அழுத்தம்",
+    "unreadSr": "படிக்காதவை",
+    "review": "மதிப்பாய்வு"
   },
   "sessionSavingsCard": {
     "footer": "இந்தச் சுருக்கத்தைப் படிப்பது = உங்கள் அமர்வின் தொடக்கத்தில் <1>~{{minutes}} நிமிடங்கள் மிச்சம்</1>.",
@@ -2983,6 +3003,22 @@
     "notTaking": "புதிய வாடிக்கையாளர்களை ஏற்கவில்லை"
   },
   "practiceSuggestions": {
-    "done": "முடிந்தது"
+    "done": "முடிந்தது",
+    "moment": "தருணம்",
+    "exercise": "பயிற்சி"
+  },
+  "matching": {
+    "back": "பின்செல்"
+  },
+  "sharedEntries": {
+    "filterAll": "அனைத்தும்",
+    "typeCheckin": "செக்-இன்",
+    "typeMoment": "தருணம்"
+  },
+  "assignmentReview": {
+    "due": "கெடு {{date}}",
+    "types": {
+      "moment": "தருணம்"
+    }
   }
 }

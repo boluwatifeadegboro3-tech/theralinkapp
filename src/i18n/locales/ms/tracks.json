@@ -38,14 +38,23 @@
       "parenting": "Keibubapaan",
       "pressure-and-overload": "Pressure and overload",
       "body-image-and-eating": "Body image and eating"
-    }
+    },
+    "themes": {
+      "more": "Lagi"
+    },
+    "commonQuestions": "Soalan lazim",
+    "start": "Mula",
+    "startHere": "Mula di sini",
+    "saved": "Disimpan"
   },
   "list": {
     "recommended": "Disyorkan untuk anda",
     "allTracks": "Semua Laluan",
     "progress": "{{percent}}% selesai",
     "modules": "{{count}} modul",
-    "estimatedTime": "{{minutes}} min"
+    "estimatedTime": "{{minutes}} min",
+    "bug": "Laporkan masalah",
+    "organisation": "Organisasi"
   },
   "module": {
     "complete": "Lengkapkan Modul",

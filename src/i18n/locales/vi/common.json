@@ -30,7 +30,28 @@
     "progress": "Tiến trình",
     "history": "Lịch sử",
     "getHelpNow": "Nhận trợ giúp ngay",
-    "talkToThera": "Nói về điều đó"
+    "talkToThera": "Nói về điều đó",
+    "menu": "Menu",
+    "getSupportNow": "Nhận hỗ trợ ngay",
+    "support": "Hỗ trợ",
+    "more": "Thêm",
+    "talk": "Trò chuyện",
+    "writeItOut": "Viết ra",
+    "exercises": "Bộ công cụ",
+    "myTherapist": "Chuyên gia trị liệu của tôi",
+    "myProgramme": "Chương trình của tôi",
+    "library": "Thư viện",
+    "focusAreas": "Lĩnh vực trọng tâm",
+    "settings": "Cài đặt",
+    "group": {
+      "rightNow": "Cho lúc này",
+      "progress": "Tiến trình của bạn",
+      "learnOnly": "Học hỏi",
+      "support": "Hỗ trợ chuyên môn",
+      "personalise": "Cá nhân hóa",
+      "account": "Tài khoản"
+    },
+    "privacy": "Quyền riêng tư"
   },
   "myTherapist": {
     "title": "Nhà trị liệu của tôi",
@@ -106,8 +127,56 @@
     "cancelSession": "Hủy buổi trị liệu",
     "doneHeading": "Hoàn thành",
     "requestPanel": {
-      "kicker": "Yêu cầu một buổi trị liệu"
-    }
+      "kicker": "Yêu cầu một buổi trị liệu",
+      "kickerMove": "Dời buổi của bạn",
+      "title": "Giờ này được chứ?",
+      "meta": "{{month}} · Video · 50 phút",
+      "change": "Đổi",
+      "noteLabel": "Bạn có muốn nhắn thêm gì không?",
+      "optional": "Không bắt buộc",
+      "notePlaceholder": "ví dụ: Tôi muốn nói về giấc ngủ",
+      "whatNext": "{{name}} sẽ xác nhận, và bạn sẽ nhận được thông báo.",
+      "send": "Gửi yêu cầu"
+    },
+    "care": {
+      "more": "Thêm",
+      "privacyGroup": "Quyền riêng tư",
+      "notShared": "Chưa được chia sẻ",
+      "updated": "Cập nhật {{date}}",
+      "treatment": "Kế hoạch trị liệu",
+      "coping": "Kế hoạch ứng phó",
+      "privacy": "{{name}} có thể xem những gì",
+      "receipts": "Biên lai",
+      "rate": "Đánh giá {{name}}",
+      "intakeTitle": "Mẫu tiếp nhận của bạn",
+      "intakeSent": "Đã gửi {{date}} · Chỉnh sửa",
+      "planGroup": "Kế hoạch của bạn",
+      "privacyDetail": "Các bài từ {{date}} trở đi",
+      "privacyDetailNew": "Các bài từ khi bạn kết nối",
+      "payGroup": "Thanh toán và phản hồi",
+      "receiptCount_one": "{{count}} biên lai",
+      "receiptCount_other": "{{count}} biên lai",
+      "noReceipts": "Chưa có",
+      "rateDetail": "Tên của bạn không bao giờ hiển thị"
+    },
+    "therapistSince": "Chuyên gia trị liệu của bạn từ {{month}}",
+    "message": "Nhắn tin",
+    "unread": "chưa đọc",
+    "profile": "Hồ sơ",
+    "nextSession": "Buổi tiếp theo",
+    "nextSessionMeta": "Video · {{minutes}} phút · {{when}}",
+    "joinNow": "Tham gia buổi",
+    "joinOpens": "Có thể vào trước 10 phút",
+    "cancelSessionConfirmTitle": "Hủy buổi này?",
+    "cancelSessionConfirmDesc": "{{name}} sẽ được thông báo. Nếu còn dưới 24 giờ trước giờ bắt đầu, buổi đã thanh toán sẽ không được hoàn tiền.",
+    "keepSession": "Giữ lại",
+    "carePlanShort": "Kế hoạch chăm sóc",
+    "noTimesShort": "Chưa có giờ trống. Hãy nhắn cho {{name}} để tìm giờ.",
+    "dueOn": "Hạn {{date}}",
+    "fromName": "Từ {{name}}",
+    "fromNameHeading": "Từ {{name}}",
+    "markDone": "Đánh dấu hoàn thành",
+    "bookASession": "Đặt buổi trị liệu"
   },
   "actions": {
     "save": "Lưu",
@@ -141,7 +210,7 @@
     "text": "Theralink không thay thế cho điều trị sức khỏe tâm thần chuyên nghiệp. Nếu bạn đang gặp khủng hoảng, vui lòng tìm kiếm trợ giúp ngay lập tức."
   },
   "footer": {
-    "brandTagline": "Đồng hành giữa các buổi trị liệu",
+    "brandTagline": "Những bước nhỏ cho những ngày vững vàng hơn",
     "colClients": "Dành cho khách hàng",
     "colTherapists": "Dành cho nhà trị liệu",
     "colLegal": "Pháp lý",
@@ -205,8 +274,8 @@
   },
   "seo": {
     "landing": {
-      "title": "Theralink - hệ điều hành cho trị liệu tâm lý hiện đại",
-      "description": "Một nơi trú ẩn riêng tư cho cá nhân và một hệ thống quản lý khách hàng hiệu suất cao cho nhà trị liệu, hợp nhất trong một nền tảng mạnh mẽ."
+      "title": "Hệ điều hành cho chăm sóc sức khỏe tinh thần hiện đại",
+      "description": "Hỗ trợ sức khỏe tinh thần cho mọi người. Công cụ giúp bình tĩnh và chương trình hướng dẫn miễn phí cho cá nhân, chăm sóc giữa các buổi cho chuyên gia trị liệu, và hỗ trợ có cấu trúc cho tổ chức."
     },
     "auth": {
       "title": "Đăng nhập hoặc tạo tài khoản",
@@ -293,10 +362,44 @@
       "description": "Xem xu hướng tâm trạng, mức độ đều đặn khi điểm danh và những thông tin chi tiết được cá nhân hóa từ các chiêm nghiệm hằng ngày. Tiến trình sức khỏe riêng tư của bạn theo thời gian."
     },
     "therapistConsole": {
-      "title": "Bảng điều khiển nhà trị liệu"
+      "title": "Bảng điều khiển nhà trị liệu",
+      "description": "Khách hàng, buổi trị liệu và tin nhắn của bạn."
     },
     "eveningRitual": {
-      "title": "Thư giãn buổi tối"
+      "title": "Thư giãn buổi tối",
+      "description": "Một cách ngắn gọn để khép lại ngày."
+    },
+    "reflect": {
+      "title": "Viết ra",
+      "description": "Một nơi yên tĩnh để viết."
+    },
+    "focusAreas": {
+      "title": "Lĩnh vực trọng tâm",
+      "description": "Chọn điều bạn muốn được giúp đỡ."
+    },
+    "memory": {
+      "title": "Trí nhớ của bạn",
+      "description": "Những gì Theralink ghi nhớ về bạn."
+    },
+    "myTherapist": {
+      "title": "Chuyên gia trị liệu của bạn",
+      "description": "Các buổi, tin nhắn và kế hoạch chăm sóc của bạn."
+    },
+    "focusSteps": {
+      "title": "Các bước hôm nay",
+      "description": "Những bước ngắn dành riêng cho bạn mỗi ngày."
+    },
+    "therapistClient": {
+      "title": "Khách hàng",
+      "description": "Hồ sơ khách hàng trong bảng làm việc của chuyên gia trị liệu."
+    },
+    "connections": {
+      "title": "Kết nối",
+      "description": "Những người bạn đang kết nối."
+    },
+    "therapistProfile": {
+      "title": "Hồ sơ chuyên gia trị liệu",
+      "description": "Tìm hiểu về chuyên gia trị liệu và cách họ làm việc."
     }
   },
   "questionnaireQuestions": {
@@ -362,9 +465,20 @@
     "openTicket": "Mở yêu cầu hỗ trợ",
     "dangerLead": "Đang gặp nguy hiểm?",
     "quick": {
-      "orgsTitle": "Dành cho tổ chức"
+      "orgsTitle": "Dành cho tổ chức",
+      "faqTitle": "Câu hỏi thường gặp",
+      "faqBody": "Theralink hoạt động thế nào.",
+      "trustTitle": "Quyền riêng tư và bảo mật",
+      "trustBody": "Trung tâm Tin cậy.",
+      "orgsBody": "Gói dành cho đội nhóm và trường học."
     },
-    "dangerLink": "Nhận trợ giúp ngay"
+    "dangerLink": "Nhận trợ giúp ngay",
+    "kicker": "Liên hệ",
+    "title1": "Chúng tôi ở đây",
+    "title2": "để giúp bạn.",
+    "emailBody": "Câu hỏi, góp ý hoặc hợp tác.",
+    "emailUs": "Gửi email cho chúng tôi",
+    "quickTitle": "Giải đáp nhanh"
   },
   "unsubscribePage": {
     "title": "Hủy đăng ký nhận email từ Theralink",
@@ -448,8 +562,8 @@
         "description": "Kết nối với nhà trị liệu đã được xác minh để được hỗ trợ chuyên nghiệp, lâu dài."
       },
       "stabilitySprint": {
-        "title": "Chặng nước rút ổn định",
-        "description": "Chương trình tập trung 7 ngày giúp xây dựng lại sự ổn định và thói quen lành mạnh hằng ngày."
+        "title": "Một tuần để gỡ bế tắc",
+        "description": "Khóa học 7 ngày tùy chọn: mỗi ngày một câu hỏi và một bước thiết thực."
       },
       "getHelp": {
         "title": "Nhận trợ giúp",
@@ -483,9 +597,68 @@
       "crisisLink": "Nhận trợ giúp ngay",
       "items": {
         "getHelp": {
-          "title": "Nhận trợ giúp ngay"
+          "title": "Nhận trợ giúp ngay",
+          "body": "Đường dây khủng hoảng tại quốc gia của bạn"
+        },
+        "toolkit": {
+          "title": "Bộ công cụ",
+          "body": "Bài tập từ CBT, ACT và DBT"
+        },
+        "checkIn": {
+          "title": "Check-in",
+          "body": "Viết điều bạn đang nghĩ. Khoảng một phút."
+        },
+        "focus": {
+          "title": "Trọng tâm hôm nay",
+          "body": "Hai hoặc ba bước nhỏ được chọn cho bạn"
+        },
+        "thera": {
+          "title": "Trò chuyện với Thera",
+          "body": "Cùng suy nghĩ cho thấu đáo, bất cứ lúc nào"
+        },
+        "moments": {
+          "title": "Khoảnh khắc",
+          "body": "Các bước ngắn, thiết thực cho điều bạn đang đối mặt"
+        },
+        "library": {
+          "title": "Thư viện và khóa học",
+          "body": "Bài đọc ngắn và khóa học từng bước"
+        },
+        "findTherapist": {
+          "title": "Tìm chuyên gia trị liệu",
+          "body": "Chuyên gia trị liệu đã xác minh, chỉ khi bạn muốn"
+        },
+        "circles": {
+          "title": "Nhóm đồng cảnh",
+          "body": "Nhóm nhỏ, có người điều phối"
+        },
+        "progress": {
+          "title": "Tiến trình",
+          "body": "Điều gì đang thay đổi và điều gì giúp ích"
         }
+      },
+      "kicker": "Hướng dẫn ứng dụng",
+      "title": "Theralink hoạt động thế nào",
+      "subtitle": "Miễn phí và riêng tư. Có hoặc không có chuyên gia trị liệu.",
+      "feelHeading": "Lúc này bạn cảm thấy thế nào?",
+      "allHeading": "Mọi thứ trong ứng dụng",
+      "feelings": {
+        "anxious": "Lo âu",
+        "overwhelmed": "Quá tải",
+        "low": "Buồn chán",
+        "lonely": "Cô đơn",
+        "overthinking": "Nghĩ quá nhiều",
+        "hardOnMyself": "Khắt khe với bản thân"
+      },
+      "groups": {
+        "everyDay": "Hằng ngày",
+        "hardMoments": "Lúc khó khăn",
+        "learn": "Học và thực hành",
+        "people": "Con người và tiến trình"
       }
+    },
+    "intro": {
+      "safety": "Theralink không phải dịch vụ cấp cứu. Nếu bạn đang gặp nguy hiểm hoặc nghĩ đến việc tự làm hại bản thân, hãy mở Nhận trợ giúp ngay."
     }
   },
   "becomeTherapistPage": {
@@ -574,7 +747,77 @@
     "accessRemovedTitle": "Quyền truy cập nhà trị liệu của bạn đã bị gỡ",
     "accessRemovedExplanation": "Quyền truy cập bảng điều khiển nhà trị liệu của bạn đã bị gỡ bỏ. Bạn vẫn có thể dùng Theralink với tư cách khách hàng, hoặc liên hệ với chúng tôi nếu có thắc mắc.",
     "statusCheckFailed": "Đã có lỗi khi kiểm tra đơn của bạn. Có thể do kết nối của bạn hoặc do phía chúng tôi.",
-    "tryAgain": "Thử lại"
+    "tryAgain": "Thử lại",
+    "v2": {
+      "why": {
+        "prepared": {
+          "title": "Bước vào đã sẵn sàng",
+          "body": "Tuần của họ, được tóm tắt trước mỗi buổi."
+        },
+        "found": {
+          "title": "Được tìm thấy",
+          "body": "Người đang tìm sự giúp đỡ có thể tìm thấy bạn."
+        },
+        "rates": {
+          "title": "Mức phí của bạn, giờ của bạn",
+          "body": "Tự đặt phí và lịch. Giữ thu nhập của mình."
+        },
+        "verified": {
+          "title": "Mạng lưới đã xác minh"
+        }
+      },
+      "how": {
+        "apply": {
+          "title": "Đăng ký",
+          "body": "Bằng cấp và quá trình của bạn. Khoảng 10 phút."
+        },
+        "review": {
+          "title": "Xét duyệt",
+          "body": "Chúng tôi kiểm tra đơn của bạn, thường trong vòng 24 giờ."
+        },
+        "verify": {
+          "title": "Xác minh",
+          "body": "Một cuộc gọi ngắn để xác minh bằng cấp."
+        },
+        "start": {
+          "title": "Bắt đầu",
+          "body": "Mở bảng làm việc và mời khách hàng."
+        }
+      },
+      "needs": {
+        "licensed": "Nhà trị liệu, chuyên viên tư vấn hoặc nhà tâm lý học có giấy phép",
+        "credentials": "Bằng cấp từ cơ sở được công nhận",
+        "experience": "Ít nhất 2 năm kinh nghiệm lâm sàng",
+        "remote": "Có thể cung cấp buổi trị liệu từ xa"
+      },
+      "plans": {
+        "free": "Tối đa 3 khách hàng",
+        "starter": "Tối đa 10 khách hàng",
+        "pro": "Không giới hạn khách hàng, chương trình điều phối viên"
+      },
+      "kicker": "Dành cho chuyên gia trị liệu",
+      "heroLead": "Biết tuần của họ diễn ra thế nào,",
+      "heroEm": "trước khi họ ngồi xuống.",
+      "heroSub": "Khách hàng check-in giữa các buổi. Bạn nhận bản tóm tắt đọc trong hai phút. Không phải điền thêm gì.",
+      "heroNote": "Đăng ký miễn phí · Khoảng 10 phút",
+      "whyKicker": "Vì sao tham gia",
+      "whyLead": "Ít việc hành chính hơn,",
+      "whyEm": "chứ không phải nhiều hơn.",
+      "howKicker": "Cách hoạt động",
+      "howLead": "Từ lúc đăng ký",
+      "howEm": "đến khách hàng đầu tiên",
+      "needsKicker": "Ai có thể đăng ký",
+      "needsLead": "Những gì",
+      "needsEm": "bạn cần có",
+      "pricingKicker": "Bảng giá",
+      "pricingLead": "Bắt đầu miễn phí.",
+      "pricingEm": "Nâng cấp khi bạn phát triển.",
+      "everyPlan": "Gói nào cũng có: bảng làm việc đầy đủ, công cụ, theo dõi tiến trình và chuẩn bị buổi trị liệu bằng AI.",
+      "endTitle": "Dành thời gian cho trị liệu, không phải giấy tờ.",
+      "cta": "Bắt đầu đăng ký",
+      "perMonth": "/tháng",
+      "gbp": "Giá tính bằng GBP. Hủy bất cứ lúc nào."
+    }
   },
   "lensToggle": {
     "ariaLabel": "Lọc theo điều bạn đang tập trung",
@@ -597,7 +840,8 @@
   "notFound": {
     "title": "404",
     "message": "Ôi! Không tìm thấy trang",
-    "returnHome": "Về trang chủ"
+    "returnHome": "Về trang chủ",
+    "linkHelp": "Nhận hỗ trợ khủng hoảng"
   },
   "notificationsPage": {
     "pageTitle": "Thông báo · Theralink",
@@ -613,7 +857,17 @@
     "thisWeek": "Tuần này",
     "earlier": "Trước đó",
     "dismiss": "Bỏ qua",
-    "notificationSettings": "Cài đặt thông báo"
+    "notificationSettings": "Cài đặt thông báo",
+    "actions": {
+      "review": "Xét duyệt",
+      "start": "Bắt đầu",
+      "reply": "Trả lời",
+      "viewSession": "Xem buổi"
+    },
+    "newCount": "{{count}} mới",
+    "noneNew": "Không có gì mới",
+    "unread": "Chưa đọc",
+    "swipeHint": "Vuốt sang trái để xóa một mục"
   },
   "oauthCallback": {
     "completing": "Đang hoàn tất kết nối…",
@@ -774,7 +1028,9 @@
     "adminConsoleAriaLabel": "Bảng điều khiển quản trị",
     "openMenuAriaLabel": "Mở menu",
     "settings": "Cài đặt",
-    "signOut": "Đăng xuất"
+    "signOut": "Đăng xuất",
+    "searchOpen": "Tìm kiếm",
+    "searchClear": "Xóa"
   },
   "installPrompt": {
     "inlineTitle": "Cài đặt ứng dụng trên điện thoại của bạn",
@@ -859,9 +1115,87 @@
   },
   "smartSearch": {
     "crisisBody": "Nếu bạn có thể không an toàn, người thật có thể giúp ngay bây giờ, bất cứ lúc nào.",
-    "getHelp": "Nhận trợ giúp ngay"
+    "getHelp": "Nhận trợ giúp ngay",
+    "kindRead": "Thư viện",
+    "start": "Bắt đầu",
+    "metaTitle": "Tìm kiếm | Theralink",
+    "metaDescription": "Tìm sự giúp đỡ phù hợp cho điều bạn đang trải qua.",
+    "kindMoment": "Khoảnh khắc",
+    "kindExercise": "Bài tập",
+    "theraDefault": "Mình cùng trò chuyện về một chuyện được không?",
+    "label": "Có chuyện gì vậy?",
+    "placeholder": "Có chuyện gì vậy?",
+    "clear": "Xóa",
+    "emptyTitle": "Kể cho chúng tôi chuyện đang xảy ra",
+    "emptyBody": "Hãy dùng lời của bạn. Chúng tôi sẽ tìm điểm bắt đầu phù hợp nhất.",
+    "try1": "Người yêu cũ nhắn tin cho tôi",
+    "try2": "Tôi không ngủ được trước ngày thi",
+    "try3": "Sếp đã quát tôi",
+    "try4": "Tôi thấy cô đơn",
+    "crisisKicker": "Bạn không phải một mình đối mặt với chuyện này",
+    "crisisTitle": "Hãy nói chuyện với một người ngay bây giờ",
+    "whenSafe": "Khi bạn đã an toàn",
+    "reachOne": "Liên lạc với một người",
+    "reachOneWhy": "Các bước ngắn để mở lòng với ai đó.",
+    "talkThera": "Trò chuyện cùng Thera",
+    "startHere": "Bắt đầu từ đây",
+    "alsoFits": "Cũng phù hợp",
+    "noneTitle": "Chưa có mục nào thật sự phù hợp",
+    "noneBody": "Tạo một Khoảnh khắc cho chuyện này: viết điều đang xảy ra và nhận các bước ngắn, thiết thực.",
+    "makeMoment": "Tạo các bước cho tôi",
+    "thinking": "Đang tìm mục phù hợp nhất…",
+    "notQuite": "Chưa đúng lắm? Tự tạo Khoảnh khắc của bạn",
+    "footnote": "Khớp theo ý nghĩa, không cần đúng từng chữ. Nội dung bạn gõ không được lưu."
   },
   "selfHarmHelpNote": {
-    "link": "Nhận trợ giúp ngay"
+    "link": "Nhận trợ giúp ngay",
+    "body": "Cảm ơn bạn đã cho chúng tôi biết. Bạn xứng đáng được hỗ trợ trong chuyện này."
+  },
+  "profileOverview": {
+    "back": "Quay lại",
+    "focusAreas": "Lĩnh vực trọng tâm",
+    "settings": "Cài đặt",
+    "subscriptionDetail": "Kế hoạch của bạn",
+    "checkIns": "Check-in",
+    "name": "Tên",
+    "app": "Ứng dụng",
+    "practices": "Bài thực hành"
+  },
+  "back": "Quay lại",
+  "free": {
+    "back": "Quay lại",
+    "yourPlan": "Kế hoạch của bạn"
+  },
+  "therapistSessionCard": {
+    "cancelTitle": "Hủy buổi này?",
+    "minutes": "{{count}} phút",
+    "join": "Vào video",
+    "video": "Video"
+  },
+  "invitationLink": {
+    "review": "Xét duyệt"
+  },
+  "concept": {
+    "navPricing": "Bảng giá"
+  },
+  "safetyPlan": {
+    "edit": "Sửa"
+  },
+  "getBack": {
+    "edit": "Sửa",
+    "thisWeek": "Tuần này",
+    "worthKnowing": "Điều nên biết",
+    "copy": "Sao chép"
+  },
+  "savedNotice": {
+    "title": "Đã lưu",
+    "open": "Đang mở"
+  },
+  "copingPlan": {
+    "close": "Đóng",
+    "saving": "Đang lưu…"
+  },
+  "homeRail": {
+    "helpTitle": "Nhận trợ giúp ngay"
   }
 }

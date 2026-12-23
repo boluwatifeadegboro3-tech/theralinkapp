@@ -27,7 +27,8 @@
     "toastCopiedDescription": "دعوتی کوڈ کلپ بورڈ پر کاپی ہو گیا۔",
     "toastDeletedTitle": "کوڈ مٹ گیا",
     "toastDeletedDescription": "دعوتی کوڈ ہٹا دیا گیا ہے۔",
-    "toastDeleteFailedDescription": "کوڈ مٹانے میں ناکامی۔"
+    "toastDeleteFailedDescription": "کوڈ مٹانے میں ناکامی۔",
+    "change": "{{month}} · ویڈیو · 50 منٹ"
   },
   "orgSettingsTab": {
     "adminOnly": "صرف تنظیمی منتظمین سیٹنگز کا انتظام کر سکتے ہیں۔",
@@ -79,7 +80,9 @@
     "toastSettingsSavedTitle": "سیٹنگز محفوظ ہو گئیں",
     "toastSettingsSavedDescription": "آپ کی تنظیم کی سیٹنگز اپ ڈیٹ ہو گئی ہیں",
     "toastSaveFailedTitle": "محفوظ کرنا ناکام",
-    "toastSaveFailedDescription": "سیٹنگز محفوظ کرنے میں ناکامی۔ براہ کرم دوبارہ کوشش کریں۔"
+    "toastSaveFailedDescription": "سیٹنگز محفوظ کرنے میں ناکامی۔ براہ کرم دوبارہ کوشش کریں۔",
+    "privacy": "ذاتی بنائیں",
+    "freqOptional": "کوئی بات بتانا چاہیں گے؟"
   },
   "orgDepartmentsTab": {
     "adminOnly": "صرف تنظیمی منتظمین شعبوں کا انتظام کر سکتے ہیں۔",
@@ -132,7 +135,9 @@
     "toastMemberAssignedTitle": "رکن تفویض ہو گیا",
     "toastMemberAssignedDescription": "رکن کو شعبے میں تفویض کر دیا گیا ہے",
     "toastMemberUnassignedDescription": "رکن کو غیر تفویض کر دیا گیا ہے",
-    "toastAssignFailedDescription": "رکن تفویض کرنے میں ناکامی"
+    "toastAssignFailedDescription": "رکن تفویض کرنے میں ناکامی",
+    "peopleCount_one": "اگلا سیشن: {{when}}",
+    "peopleCount_other": "{{count}} فرد"
   },
   "tabs": {
     "dashboard": "ڈیش بورڈ",
@@ -141,7 +146,9 @@
     "invite": "دعوت",
     "analytics": "اینالیٹکس",
     "billing": "بلنگ",
-    "settings": "سیٹنگز"
+    "settings": "سیٹنگز",
+    "overview": "کیا لوگ واپس آ رہے ہیں؟",
+    "people": "کون استعمال کرتا ہے"
   },
   "stats": {
     "totalMembers": "کل اراکین",
@@ -275,7 +282,8 @@
     "needMoreThanSeats": "{{count}} سے زیادہ نشستیں درکار ہیں؟",
     "contactEnterpriseTeam": "اپنی مرضی کی قیمتوں اور حل کے لیے ہماری انٹرپرائز ٹیم سے رابطہ کریں",
     "contactUs": "ہم سے رابطہ کریں",
-    "seatsCountPlain": "{{count}} نشستیں"
+    "seatsCountPlain": "{{count}} نشستیں",
+    "yourPlan": "{{date}} کو بھیجا گیا · ترمیم کریں"
   },
   "orgDashboard": {
     "activeMembers": "فعال اراکین",
@@ -320,7 +328,10 @@
     "roleAdmin": "ایک ایڈمن",
     "roleMember": "ایک عام رکن",
     "updateRoleFailedDesc": "کردار اپ ڈیٹ کرنے میں ناکامی۔",
-    "joinedShort": "{{date}} شامل ہوا"
+    "joinedShort": "{{date}} شامل ہوا",
+    "peopleLabel": "کون استعمال کرتا ہے",
+    "peopleCount_one": "اگلا سیشن: {{when}}",
+    "peopleCount_other": "{{count}} فرد"
   },
   "enterprisePage": {
     "enterpriseShort": "انٹرپرائز",
@@ -391,7 +402,8 @@
     "welcomeTitle": "خوش آمدید!",
     "joinedOrgDesc": "آپ تنظیم میں شامل ہو گئے ہیں۔",
     "failedToJoinOrg": "تنظیم میں شامل ہونے میں ناکامی۔",
-    "forOrganisations": "تنظیموں کے لیے"
+    "forOrganisations": "تنظیموں کے لیے",
+    "nPeople": "{{count}} فرد"
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "ٹیم کی بصیرت کے لیے ابھی تک کافی اراکین نہیں",

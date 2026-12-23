@@ -471,6 +471,9 @@
         "subtitle": "Kesakitan itu nyata, tetapi ceritanya tidak semestinya benar",
         "info": "Pisahkan apa yang sebenarnya berlaku daripada cerita yang diceritakan oleh minda anda tentang maknanya."
       }
+    },
+    "assignmentKind": {
+      "moment": "Detik"
     }
   },
   "habitTracker": {
@@ -1906,8 +1909,8 @@
   },
   "stabilitySprint": {
     "meta": {
-      "title": "Pecutan Kestabilan 7 Hari",
-      "description": "Bina asas kesihatan mental anda dalam 7 hari"
+      "title": "Seminggu untuk keluar daripada kebuntuan",
+      "description": "Kursus 7 hari pilihan: satu soalan dan satu langkah praktikal setiap hari."
     },
     "dashboard": "Papan Pemuka",
     "back": "Kembali",
@@ -1962,6 +1965,9 @@
         "title": "Renungan kemajuan",
         "subtitle": "Semak minggu anda dan raikan"
       }
+    },
+    "plain": {
+      "backHome": "Kembali ke Utama"
     }
   },
   "toolkitPage": {
@@ -1988,7 +1994,8 @@
     "skillsHeading": "Kemahiran",
     "skillsIntro": "Perkara yang anda amalkan lebih daripada sekali. Ia memerlukan pengulangan dan bukannya sekali cuba, dan ia menjadi lebih mudah setiap kali anda kembali.",
     "mainAriaLabel": "Kit Alat",
-    "skillMeta": "{{duration}} min · amalkan semula"
+    "skillMeta": "{{duration}} min · amalkan semula",
+    "titlePlain": "Kit Alat"
   },
   "saveAsMoment": {
     "button": "Jadikan renungan Moment",
@@ -2088,6 +2095,7 @@
       "grief": "Kedukaan dan kehilangan",
       "sleep": "Tidur",
       "burnout": "Keletihan melampau di tempat kerja"
-    }
+    },
+    "all": "Semua"
   }
 }

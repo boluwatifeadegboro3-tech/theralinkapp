@@ -329,7 +329,8 @@
     "brand": "Theralink",
     "roleLabel": "Alákòóso",
     "dashboard": "Dáṣíbodù",
-    "refreshAriaLabel": "Ṣe Ìmúdójúiwọ̀n"
+    "refreshAriaLabel": "Ṣe Ìmúdójúiwọ̀n",
+    "back": "Padà"
   },
   "statsGrid": {
     "totalUsers": "Àpapọ̀ Olùlò",
@@ -361,7 +362,13 @@
     "activeFlag": "Àmì Tí Ń Ṣiṣẹ́",
     "user": "Olùlò",
     "resolve": "Yanjú",
-    "noFlags": "Kò sí àmì ewu tí a rí."
+    "noFlags": "Kò sí àmì ewu tí a rí.",
+    "countsOnlyDescription": "Iye nìkan. Kò sí ènìyàn tí ó ń ṣọ́ Theralink, nítorí náà a kì í to àwọn àmì ewu kọ̀ọ̀kan síhìn-ín. Onímọ̀-ìtọ́jú tí ó sopọ̀ ń rí àwọn àmì ewu ti alábàárà tirẹ̀.",
+    "last7Days": "Ọjọ́ 7 tó kọjá",
+    "last30Days": "Ọjọ́ 30 tó kọjá",
+    "bySourceCaption": "Àwọn àmì ewu ní ọjọ́ 30 tó kọjá gẹ́gẹ́ bí ibi tí wọ́n ti wá",
+    "source": "Orísun",
+    "count": "Iye"
   },
   "userCard": {
     "noNickname": "Kò sí ìpè-àmì",
@@ -535,7 +542,15 @@
     "heading": "Èsì Olùlò ({{count}})",
     "noFeedback": "Kò sí èsì tí a fi sílẹ̀ síbẹ̀.",
     "from": "Láti: {{email}}",
-    "page": "Ojú-Ìwé: {{url}}"
+    "page": "Ojú-Ìwé: {{url}}",
+    "typeHelpfulness": "Bí ó ṣe ràn lọ́wọ́ tó",
+    "typeProgramme": "Èrò nípa ètò ìtọ́sọ́nà",
+    "typeTool": "Èrò nípa ohun èlò",
+    "typeNote": "Àkọsílẹ̀ fún ìmúdára",
+    "typeMoment": "Èrò nípa Àsìkò",
+    "typeCheckin": "Èrò nípa ìyẹ̀wò-ìpò",
+    "typeFocus": "Èrò nípa ìgbésẹ̀",
+    "typeWeekly": "Èrò ọ̀sọ̀ọ̀sẹ̀"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Gbìyànjú Padà",
@@ -1098,7 +1113,47 @@
   "adminConsole": {
     "intake": "Ìlà Gbígbàlejò Alábàárà",
     "nav": {
-      "profileChanges": "Àtúnṣe Ìwé"
-    }
+      "profileChanges": "Àtúnṣe Ìwé",
+      "today": "Òní",
+      "overview": "Àkópọ̀",
+      "growth": "Ìdàgbàsókè",
+      "funnel": "Àwọn ìpele ìforúkọsílẹ̀",
+      "whoUses": "Àwọn tó ń lò ó",
+      "people": "Àwọn ènìyàn",
+      "users": "Àwọn olùmúlò",
+      "applications": "Àwọn ìbéèrè ìdarapọ̀",
+      "verifications": "Àwọn ìfìdímúlẹ̀",
+      "pilot": "Ààyè ìdánwò",
+      "waitlist": "Àtòkọ ìdúró",
+      "earlyAccess": "Ààyè àkọ́kọ́",
+      "safety": "Ààbò àti ìtìlẹ́yìn",
+      "riskFlags": "Àwọn àmì ewu",
+      "supportTickets": "Àwọn ìbéèrè ìtìlẹ́yìn",
+      "feedback": "Èrò àwọn olùmúlò",
+      "errors": "Àwọn àṣìṣe",
+      "moderators": "Àwọn olùdarí àwùjọ",
+      "content": "Àkóónú",
+      "circles": "Àwọn àwùjọ",
+      "tracks": "Àwọn ìtọ́nisọ́nà",
+      "agendas": "Àwọn ètò ìpàdé",
+      "listings": "Àwọn àkọsílẹ̀ onímọ̀-ìtọ́jú",
+      "system": "Ètò ìṣiṣẹ́",
+      "featureSwitches": "Títan àti pípa àwọn ẹ̀yà",
+      "access": "Ààyè àti àwọn ìpè",
+      "settings": "Àkóónú àti ìṣètò"
+    },
+    "menuLabel": "Àwọn abala alábòójútó",
+    "todayTitle": "Òní",
+    "needsYou": "Ó nílò rẹ",
+    "comingBack": "Ṣé àwọn ènìyàn ń padà wá?",
+    "needs": {
+      "applications": "Àwọn ìbéèrè ìdarapọ̀ láti yẹ̀ wò",
+      "verification": "Àwọn ìwé-àṣẹ láti fìdí múlẹ̀",
+      "supportTickets": "Àwọn ìbéèrè ìtìlẹ́yìn tó ṣì wà ní ṣíṣí",
+      "flags": "Àwọn àmì ewu tó ṣì wà ní ṣíṣí",
+      "errors": "Àwọn àṣìṣe tuntun lónìí",
+      "feedback": "Èrò àwọn olùmúlò ní ọ̀sẹ̀ yìí"
+    },
+    "allTime": "Àpapọ̀ láti ìbẹ̀rẹ̀"
   }
 }

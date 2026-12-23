@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "Hverdagsliv og deg selv", "subtitle": "Det som fyller de fleste dagene dine" },
-    "relationships": { "title": "Relasjoner", "subtitle": "Menneskene som former dagene dine" },
-    "loss_and_change": { "title": "Tap og forandring", "subtitle": "Noe som satte spor" },
-    "identity_and_meaning": { "title": "Identitet og egenverd", "subtitle": "Hvem du er, hvem du er på vei til å bli" },
-    "work_and_money": { "title": "Arbeid, studier og økonomi", "subtitle": "Belastningen du bærer inn i uken" },
-    "trauma_and_past": { "title": "Traumer og vonde opplevelser", "subtitle": "Ting som fortsatt tynger" },
-    "parenthood": { "title": "Foreldreskap", "subtitle": "Byrden av å oppdra noen" },
-    "big_life_moments": { "title": "Store livsøyeblikk", "subtitle": "Kapitler som har endret seg" },
-    "hidden_struggles": { "title": "Skjulte kamper", "subtitle": "Ting du har holdt for deg selv" }
+    "daily_life_and_self": {
+      "title": "Hverdagsliv og deg selv",
+      "subtitle": "Det som fyller de fleste dagene dine"
+    },
+    "relationships": {
+      "title": "Relasjoner",
+      "subtitle": "Menneskene som former dagene dine"
+    },
+    "loss_and_change": {
+      "title": "Tap og forandring",
+      "subtitle": "Noe som satte spor"
+    },
+    "identity_and_meaning": {
+      "title": "Identitet og egenverd",
+      "subtitle": "Hvem du er, hvem du er på vei til å bli"
+    },
+    "work_and_money": {
+      "title": "Arbeid, studier og økonomi",
+      "subtitle": "Belastningen du bærer inn i uken"
+    },
+    "trauma_and_past": {
+      "title": "Traumer og vonde opplevelser",
+      "subtitle": "Ting som fortsatt tynger"
+    },
+    "parenthood": {
+      "title": "Foreldreskap",
+      "subtitle": "Byrden av å oppdra noen"
+    },
+    "big_life_moments": {
+      "title": "Store livsøyeblikk",
+      "subtitle": "Kapitler som har endret seg"
+    },
+    "hidden_struggles": {
+      "title": "Skjulte kamper",
+      "subtitle": "Ting du har holdt for deg selv"
+    },
+    "anxiety_and_fear": {
+      "title": "Angst og frykt",
+      "subtitle": "Det som gjør deg engstelig"
+    },
+    "health_and_body": {
+      "title": "Helse og kropp",
+      "subtitle": "Hvordan kroppen påvirker deg"
+    },
+    "habits_and_coping": {
+      "title": "Vaner og mestring",
+      "subtitle": "Måter å mestre på som du vil endre"
+    },
+    "belonging_and_identity": {
+      "title": "Tilhørighet og identitet",
+      "subtitle": "Hvem du er i verden"
+    }
   },
   "items": {
     "mind_wont_switch_off": "Sinnet mitt er travelt og vil ikke slå seg av",
@@ -102,6 +145,30 @@
     "alone_in_this": "Jeg føler meg alene med dette",
     "pretending_im_fine": "Jeg later som jeg har det bra",
     "scared_to_be_judged": "Jeg er redd for å bli dømt",
-    "thoughts_that_scare_me": "Jeg har tanker som skremmer meg"
+    "thoughts_that_scare_me": "Jeg har tanker som skremmer meg",
+    "panic_attacks": "Jeg får panikkanfall",
+    "health_worries": "Jeg bekymrer meg mye for helsen",
+    "social_situations_anxious": "Sosiale situasjoner gjør meg engstelig",
+    "on_edge_most_of_time": "Jeg føler meg på vakt mesteparten av tiden",
+    "avoid_what_scares_me": "Jeg unngår ting som skremmer meg",
+    "afraid_something_bad": "Jeg er redd for at noe ille skal skje",
+    "long_term_illness_or_pain": "Jeg lever med en langvarig sykdom eller smerter",
+    "body_working_against_me": "Det føles som kroppen motarbeider meg",
+    "recovering_from_illness": "Jeg holder på å komme meg etter sykdom eller skade",
+    "eating_hard_to_manage": "Spisingen min føles vanskelig å håndtere",
+    "tired_all_the_time": "Jeg er trøtt hele tiden",
+    "hormones_affecting_mood": "Hormoner eller overgangsalderen påvirker humøret mitt",
+    "drinking_more_than_id_like": "Jeg drikker mer enn jeg vil",
+    "cant_stop_scrolling": "Jeg klarer ikke å slutte å scrolle",
+    "food_to_cope": "Jeg bruker mat for å mestre",
+    "habit_to_break": "Jeg har fått en vane jeg vil bryte",
+    "keep_putting_off": "Jeg utsetter ting hele tiden",
+    "hurt_myself_when_too_much": "Jeg skader meg selv når det blir for mye",
+    "dont_belong_anywhere": "Jeg føler ikke at jeg hører til noe sted",
+    "racism_or_discrimination": "Jeg har opplevd rasisme eller diskriminering",
+    "far_from_home": "Jeg bor langt fra hjemstedet eller familien",
+    "might_be_neurodivergent": "Jeg tror jeg kan være nevrodivergent (ADHD, autisme)",
+    "diagnosed_adhd_or_autism": "Jeg har fått diagnosen ADHD eller autisme",
+    "feel_different": "Jeg føler meg annerledes enn folkene rundt meg"
   }
 }

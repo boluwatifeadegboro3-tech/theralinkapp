@@ -319,6 +319,59 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "come-back-to-now": {
+            "title": "Palaa tähän huoneeseen"
+          },
+          "low-mood-lift": {
+            "title": "Kevennä raskasta mieltä"
+          },
+          "cant-sleep-settle": {
+            "title": "Rauhoitu uneen"
+          },
+          "pressure-feeling-stuck": {
+            "title": "Jumissa olemisen tunne",
+            "description": "Liiku vähän ja löydä yksi seuraava askel"
+          },
+          "pressure-starting-again": {
+            "title": "Alusta aloittaminen",
+            "description": "Nouse takaisin jaloillesi takaiskun jälkeen, lempeästi"
+          },
+          "pressure-not-enough": {
+            "title": "En tee tarpeeksi",
+            "description": "Laske, mitä teit, ja päätä, mikä riittää tänään"
+          },
+          "pressure-all-or-nothing": {
+            "title": "Kaikki tai ei mitään -ajattelu",
+            "description": "Löydä keskitie täydellisen ja turhan väliltä"
+          },
+          "pressure-control-everything": {
+            "title": "Tarve hallita kaikkea",
+            "description": "Erota se, mihin voit vaikuttaa, siitä, minkä voit antaa olla"
+          },
+          "pressure-fear-of-failure": {
+            "description": "Rauhoita pelkoa ja ota yksi pieni rohkea askel"
+          },
+          "pressure-rest-guilt": {
+            "description": "Anna itsellesi lupa levätä kunnolla"
+          },
+          "pressure-disappointing-people": {
+            "description": "Rauhoita huoli ja valitse, mikä on sinun kannettavasi"
+          },
+          "pressure-too-hard-on-yourself": {
+            "description": "Vastaa sisäiselle arvostelijallesi niin kuin vastaisit ystävälle"
+          },
+          "pressure-overthinking-exhaustion": {
+            "description": "Anna kiireiselle mielellesi paikka, johon laskea asiat"
+          },
+          "pressure-asking-for-help": {
+            "description": "Valitse, keneltä pyydät apua ja millä sanoilla"
+          },
+          "pressure-life-figured-out": {
+            "description": "Hellitä aikataulupaineita ja löydä seuraava askel"
+          },
+          "sensory-reset": {
+            "title": "Liikaa melua tai valoa"
           }
         }
       },
@@ -406,6 +459,9 @@
         "subtitle": "Satutus on todellinen, tarina ei aina ole totta",
         "info": "Erota se, mitä todella tapahtui, tarinasta, jota mielesi kertoo sinulle siitä, mitä se tarkoittaa."
       }
+    },
+    "assignmentKind": {
+      "moment": "Hetki"
     }
   },
   "habitTracker": {
@@ -1841,8 +1897,8 @@
   },
   "stabilitySprint": {
     "meta": {
-      "title": "7 päivän vakausjakso",
-      "description": "Rakenna mielenterveytesi perusta 7 päivässä"
+      "title": "Viikko, jolla pääset liikkeelle",
+      "description": "Valinnainen 7 päivän kurssi: yksi kysymys ja yksi käytännön askel päivässä."
     },
     "dashboard": "Kojelauta",
     "back": "Takaisin",
@@ -1897,6 +1953,9 @@
         "title": "Edistymisen pohdinta",
         "subtitle": "Käy viikkosi läpi ja juhli"
       }
+    },
+    "plain": {
+      "backHome": "Takaisin etusivulle"
     }
   },
   "toolkitPage": {
@@ -1923,7 +1982,8 @@
     "skillsHeading": "Taidot",
     "skillsIntro": "Asioita, joita harjoittelet useammin kuin kerran. Ne vaativat toistoa yhden kerran sijaan, ja ne helpottuvat joka kerta, kun palaat niihin.",
     "mainAriaLabel": "Työkalupakki",
-    "skillMeta": "{{duration}} min · harjoittele uudelleen"
+    "skillMeta": "{{duration}} min · harjoittele uudelleen",
+    "titlePlain": "Työkalupakki"
   },
   "saveAsMoment": {
     "button": "Muuta Hetki-pohdinnaksi",
@@ -2023,6 +2083,7 @@
       "grief": "Suru ja menetys",
       "sleep": "Uni",
       "burnout": "Työuupumus"
-    }
+    },
+    "all": "Kaikki"
   }
 }

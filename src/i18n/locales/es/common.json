@@ -30,7 +30,29 @@
     "progress": "Progreso",
     "history": "Historial",
     "getHelpNow": "Obtener ayuda ahora",
-    "talkToThera": "Hablarlo"
+    "talkToThera": "Hablarlo",
+    "menu": "Menú",
+    "getSupportNow": "Obtener apoyo ahora",
+    "support": "Apoyo",
+    "more": "Más",
+    "talk": "Hablar",
+    "writeItOut": "Escríbelo",
+    "exercises": "Herramientas",
+    "myTherapist": "Mi terapeuta",
+    "myProgramme": "Mi programa",
+    "library": "Biblioteca",
+    "focusAreas": "Áreas de enfoque",
+    "settings": "Ajustes",
+    "group": {
+      "rightNow": "Para ahora mismo",
+      "progress": "Tu progreso",
+      "learnOnly": "Aprender",
+      "support": "Apoyo profesional",
+      "personalise": "Personalizar",
+      "account": "Cuenta"
+    },
+    "privacy": "Privacidad",
+    "therapistConsole": "Consola de terapeuta"
   },
   "myTherapist": {
     "title": "Mi Terapeuta",
@@ -106,8 +128,84 @@
     "cancelSession": "Cancelar sesión",
     "doneHeading": "Hecho",
     "requestPanel": {
-      "kicker": "Solicitar una sesión"
-    }
+      "kicker": "Solicitar una sesión",
+      "kickerMove": "Cambiar tu sesión",
+      "title": "¿Te viene bien esta hora?",
+      "meta": "{{month}} · Vídeo · 50 min",
+      "change": "Cambiar",
+      "noteLabel": "¿Algo que quieras comentar?",
+      "optional": "Opcional",
+      "notePlaceholder": "ej. Me gustaría hablar del sueño",
+      "whatNext": "{{name}} lo confirmará y recibirás una notificación.",
+      "send": "Enviar solicitud"
+    },
+    "care": {
+      "more": "Más",
+      "privacyGroup": "Privacidad",
+      "notShared": "Aún no compartido",
+      "updated": "Actualizado el {{date}}",
+      "treatment": "Plan de tratamiento",
+      "coping": "Plan de afrontamiento",
+      "privacy": "Qué puede ver {{name}}",
+      "receipts": "Recibos",
+      "rate": "Valorar a {{name}}",
+      "intakeTitle": "Tu formulario de admisión",
+      "intakeSent": "Enviado el {{date}} · Editar",
+      "planGroup": "Tu plan",
+      "privacyDetail": "Entradas a partir del {{date}}",
+      "privacyDetailNew": "Entradas desde que conectaste",
+      "payGroup": "Pagos y opiniones",
+      "receiptCount_one": "{{count}} recibo",
+      "receiptCount_other": "{{count}} recibos",
+      "noReceipts": "Aún ninguno",
+      "rateDetail": "Tu nombre nunca se muestra",
+      "moreHint": "Privacidad, recibos, valoración, desconectar"
+    },
+    "therapistSince": "Tu terapeuta desde {{month}}",
+    "message": "Mensaje",
+    "unread": "sin leer",
+    "profile": "Perfil",
+    "nextSession": "Próxima sesión",
+    "nextSessionMeta": "Vídeo · {{minutes}} minutos · {{when}}",
+    "joinNow": "Entrar a la sesión",
+    "joinOpens": "Se abre 10 min antes",
+    "cancelSessionConfirmTitle": "¿Cancelar esta sesión?",
+    "cancelSessionConfirmDesc": "Avisaremos a {{name}}. Si faltan menos de 24 horas para el inicio, una sesión pagada no se reembolsa.",
+    "keepSession": "Mantenerla",
+    "carePlanShort": "Plan de atención",
+    "noTimesShort": "Aún no hay horarios libres. Escribe a {{name}} para encontrar uno.",
+    "dueOn": "Vence el {{date}}",
+    "fromName": "De {{name}}",
+    "fromNameHeading": "De {{name}}",
+    "markDone": "Marcar como hecho",
+    "bookASession": "Reservar una sesión",
+    "noSessionBooked": "Sin sesión reservada",
+    "paidRequestSentTitle": "Pagado. Tu solicitud va en camino",
+    "paidRequestSentShort": "Recibirás una notificación cuando respondan. Si se rechaza, se te reembolsa de inmediato.",
+    "paidRequestRefundedTitle": "Acaban de ocupar ese horario",
+    "paidRequestRefundedDesc": "Se te ha reembolsado por completo. Elige otra hora.",
+    "requestRefunded": "Se te ha reembolsado por completo.",
+    "cancelRefunded": "Se te reembolsará el pago completo.",
+    "cancelFeeKept": "Faltaban menos de 24 horas para la sesión, así que la tarifa no se reembolsa. Puedes escribir a tu terapeuta.",
+    "alreadyPaidSentTitle": "Ya pagaste por este horario",
+    "alreadyPaidSentDesc": "Tu solicitud se ha enviado a {{name}}. Si la rechaza, se te reembolsa de inmediato.",
+    "requestsAndHistory": "Solicitudes e historial",
+    "noSessionFreeIntro": "Tu primera sesión con {{name}} es una toma de contacto gratuita.",
+    "freeIntroBanner": "Tu primera sesión con {{name}} es una toma de contacto gratuita.",
+    "noSessionBookedHint": "Pide a {{name}} una hora que te venga bien.",
+    "requestASession": "Solicitar una sesión",
+    "pastSessionsCount": "Sesiones anteriores ({{count}})",
+    "feeNotice": "Las sesiones con {{name}} cuestan {{fee}}. Pagas con tarjeta al enviar una solicitud, y el pago va directamente a {{name}}.",
+    "feeApproxShort": "Aprox. {{approx}}",
+    "ratesCredit": "Tipos de cambio de ExchangeRate-API",
+    "nothingFromName": "Nada de {{name}} por ahora.",
+    "doneCount": "Hecho ({{count}})",
+    "freeIntroNote": "Tu primera sesión con {{name}} es una toma de contacto gratuita. No hay nada que pagar.",
+    "payFirst": "Pagas ahora y {{name}} recibe tu solicitud.",
+    "payApprox": "Unos {{approx}} en tu moneda. Tu banco hace la conversión, así que {{name}} recibe la tarifa completa.",
+    "refundIfDeclined": "Si {{name}} rechaza la solicitud, se te reembolsa de inmediato. Si {{name}} cancela una sesión reservada, o la cancelas tú al menos 24 horas antes, también se te reembolsa.",
+    "sendFreeIntro": "Solicitar toma de contacto gratis",
+    "payAndSend": "Pagar {{fee}} y enviar solicitud"
   },
   "actions": {
     "save": "Guardar",
@@ -178,8 +276,8 @@
   },
   "seo": {
     "landing": {
-      "title": "Theralink - el sistema operativo para la terapia moderna",
-      "description": "Un refugio privado para las personas y un sistema de gestión de clientes de alto rendimiento para terapeutas, unificados en una sola plataforma potente."
+      "title": "El sistema operativo de la atención moderna en salud mental",
+      "description": "Apoyo al bienestar mental para todo el mundo. Herramientas de calma y programas guiados gratuitos para particulares, atención entre sesiones para terapeutas y apoyo estructurado para organizaciones."
     },
     "auth": {
       "title": "Iniciar sesión o crear cuenta",
@@ -266,13 +364,44 @@
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
     },
     "myTherapist": {
-      "title": "Tu terapeuta"
+      "title": "Tu terapeuta",
+      "description": "Tus sesiones, mensajes y plan de atención."
     },
     "therapistConsole": {
-      "title": "Consola de terapeuta"
+      "title": "Consola de terapeuta",
+      "description": "Tus clientes, sesiones y mensajes."
     },
     "eveningRitual": {
-      "title": "Cierre de la noche"
+      "title": "Cierre de la noche",
+      "description": "Una forma breve de cerrar el día."
+    },
+    "reflect": {
+      "title": "Escríbelo",
+      "description": "Un lugar tranquilo para escribir."
+    },
+    "focusAreas": {
+      "title": "Áreas de enfoque",
+      "description": "Elige en qué te gustaría recibir ayuda."
+    },
+    "memory": {
+      "title": "Tu memoria",
+      "description": "Lo que Theralink recuerda de ti."
+    },
+    "focusSteps": {
+      "title": "Los pasos de hoy",
+      "description": "Pasos breves pensados para ti cada día."
+    },
+    "therapistClient": {
+      "title": "Cliente",
+      "description": "La ficha de un cliente en tu consola de terapeuta."
+    },
+    "connections": {
+      "title": "Conexiones",
+      "description": "Las personas con las que has conectado."
+    },
+    "therapistProfile": {
+      "title": "Perfil de terapeuta",
+      "description": "Conoce a un terapeuta y su forma de trabajar."
     }
   },
   "questionnaireQuestions": {
@@ -327,7 +456,7 @@
     }
   },
   "footer": {
-    "brandTagline": "Apoyo entre sesiones",
+    "brandTagline": "Pequeños pasos para días más estables",
     "colClients": "Para Clientes",
     "colTherapists": "Para Terapeutas",
     "colLegal": "Legal",
@@ -351,7 +480,10 @@
     "linkAiTransparency": "Transparencia de la IA",
     "linkDpia": "EIPD",
     "linkIncidentResponse": "Respuesta a incidentes",
-    "linkMentalHealthApp": "Sobre la app"
+    "linkMentalHealthApp": "Sobre la app",
+    "linkMentalHealthGuides": "Guías de salud mental",
+    "linkGuide": "Guía de uso",
+    "linkGetHelp": "Apoyo en crisis"
   },
   "contactPage": {
     "title": "Ponte en contacto",
@@ -365,9 +497,20 @@
     "openTicket": "Abrir un ticket de soporte",
     "dangerLead": "¿En peligro ahora mismo?",
     "quick": {
-      "orgsTitle": "Para organizaciones"
+      "orgsTitle": "Para organizaciones",
+      "faqTitle": "Preguntas frecuentes",
+      "faqBody": "Cómo funciona Theralink.",
+      "trustTitle": "Privacidad y seguridad",
+      "trustBody": "Centro de confianza.",
+      "orgsBody": "Planes para equipos y centros educativos."
     },
-    "dangerLink": "Obtener ayuda ahora"
+    "dangerLink": "Obtener ayuda ahora",
+    "kicker": "Contacto",
+    "title1": "Estamos aquí",
+    "title2": "para ayudarte.",
+    "emailBody": "Preguntas, comentarios o colaboraciones.",
+    "emailUs": "Escríbenos",
+    "quickTitle": "Respuestas rápidas"
   },
   "unsubscribePage": {
     "title": "Cancelar suscripción a los correos de Theralink",
@@ -451,8 +594,8 @@
         "description": "Conéctate con un terapeuta verificado para apoyo profesional y continuo."
       },
       "stabilitySprint": {
-        "title": "Sprint de Estabilidad",
-        "description": "Un programa enfocado de 7 días para reconstruir la estabilidad y hábitos diarios saludables."
+        "title": "Una semana para desatascarte",
+        "description": "Un curso opcional de 7 días: una pregunta y un paso práctico al día."
       },
       "getHelp": {
         "title": "Obtener Ayuda",
@@ -486,9 +629,68 @@
       "crisisLink": "Obtener ayuda ahora",
       "items": {
         "getHelp": {
-          "title": "Obtener ayuda ahora"
+          "title": "Obtener ayuda ahora",
+          "body": "Líneas de crisis de tu país"
+        },
+        "toolkit": {
+          "title": "Herramientas",
+          "body": "Ejercicios de TCC, ACT y DBT"
+        },
+        "checkIn": {
+          "title": "Check-in",
+          "body": "Escribe lo que tienes en mente. Cerca de un minuto."
+        },
+        "focus": {
+          "title": "Enfoque de hoy",
+          "body": "Dos o tres pasos pequeños elegidos para ti"
+        },
+        "thera": {
+          "title": "Habla con Thera",
+          "body": "Piénsalo en voz alta, a cualquier hora"
+        },
+        "moments": {
+          "title": "Momentos",
+          "body": "Pasos breves y prácticos para lo que estás afrontando"
+        },
+        "library": {
+          "title": "Biblioteca y cursos",
+          "body": "Lecturas breves y cursos paso a paso"
+        },
+        "findTherapist": {
+          "title": "Encontrar un terapeuta",
+          "body": "Terapeutas con verificación, solo si quieres uno"
+        },
+        "circles": {
+          "title": "Círculos de pares",
+          "body": "Grupos pequeños y moderados"
+        },
+        "progress": {
+          "title": "Progreso",
+          "body": "Qué está cambiando y qué ayuda"
         }
+      },
+      "kicker": "Guía de la app",
+      "title": "Cómo funciona Theralink",
+      "subtitle": "Gratis y privado. Con o sin terapeuta.",
+      "feelHeading": "¿Cómo te sientes ahora mismo?",
+      "allHeading": "Todo lo que hay en la app",
+      "feelings": {
+        "anxious": "Ansiedad",
+        "overwhelmed": "Agobio",
+        "low": "Bajo ánimo",
+        "lonely": "Soledad",
+        "overthinking": "Dar muchas vueltas",
+        "hardOnMyself": "Dureza conmigo"
+      },
+      "groups": {
+        "everyDay": "Cada día",
+        "hardMoments": "Momentos difíciles",
+        "learn": "Aprender y practicar",
+        "people": "Personas y progreso"
       }
+    },
+    "intro": {
+      "safety": "Theralink no es un servicio de emergencias. Si estás en peligro o piensas en hacerte daño, abre Obtener ayuda ahora."
     }
   },
   "becomeTherapistPage": {
@@ -577,7 +779,79 @@
     "accessRemovedTitle": "Se eliminó tu acceso de terapeuta",
     "accessRemovedExplanation": "Se eliminó tu acceso a la consola de terapeuta. Aún puedes usar Theralink como cliente, o contactarnos si tienes preguntas.",
     "statusCheckFailed": "Algo salió mal al revisar tu solicitud. Puede ser tu conexión o algo de nuestro lado.",
-    "tryAgain": "Intentar de nuevo"
+    "tryAgain": "Intentar de nuevo",
+    "v2": {
+      "why": {
+        "prepared": {
+          "title": "Llega con preparación",
+          "body": "Su semana, resumida antes de cada sesión."
+        },
+        "found": {
+          "title": "Que te encuentren",
+          "body": "Quienes buscan ayuda pueden encontrarte."
+        },
+        "rates": {
+          "title": "Tus tarifas, tus horarios",
+          "body": "Fija tus honorarios y tu agenda. Conserva tus ganancias."
+        },
+        "verified": {
+          "title": "Red verificada",
+          "body": "Se comprueban las credenciales de cada terapeuta."
+        }
+      },
+      "how": {
+        "apply": {
+          "title": "Solicita",
+          "body": "Tus credenciales y trayectoria. Unos 10 minutos."
+        },
+        "review": {
+          "title": "Revisión",
+          "body": "Revisamos tu solicitud, normalmente en 24 horas."
+        },
+        "verify": {
+          "title": "Verificación",
+          "body": "Una breve llamada sobre tus credenciales."
+        },
+        "start": {
+          "title": "Empieza",
+          "body": "Abre tu consola e invita a tus clientes."
+        }
+      },
+      "needs": {
+        "licensed": "Terapeuta, consejero o psicólogo con licencia",
+        "credentials": "Credenciales de una institución reconocida",
+        "experience": "Al menos 2 años de experiencia clínica",
+        "remote": "Posibilidad de ofrecer sesiones a distancia"
+      },
+      "plans": {
+        "free": "Hasta 3 clientes",
+        "starter": "Hasta 10 clientes",
+        "pro": "Clientes ilimitados, programa de moderadores"
+      },
+      "kicker": "Para terapeutas",
+      "heroLead": "Sabe cómo les fue la semana,",
+      "heroEm": "antes de que se sienten.",
+      "heroSub": "Los clientes hacen check-in entre sesiones. Tú recibes un resumen de dos minutos. Nada más que rellenar.",
+      "heroNote": "Solicitarlo es gratis · Unos 10 minutos",
+      "whyKicker": "Por qué unirte",
+      "whyLead": "Menos gestiones,",
+      "whyEm": "no más.",
+      "howKicker": "Cómo funciona",
+      "howLead": "De la solicitud",
+      "howEm": "al primer cliente",
+      "needsKicker": "Quién puede solicitarlo",
+      "needsLead": "Lo que",
+      "needsEm": "necesitas",
+      "pricingKicker": "Precios",
+      "pricingLead": "Empieza gratis.",
+      "pricingEm": "Mejora tu plan a medida que creces.",
+      "everyPlan": "Todos los planes: consola completa, herramientas, seguimiento del progreso y preparación de sesiones con IA.",
+      "endTitle": "Dedica tu tiempo a la terapia, no al papeleo.",
+      "cta": "Empieza tu solicitud",
+      "perMonth": "/mes",
+      "gbp": "Precios en GBP. Cancela cuando quieras.",
+      "clientsFree": "Los clientes nunca pagan por unirse a ti, hacer check-in, hacer tus prácticas o escribirte. Los honorarios de las sesiones los fijas tú."
+    }
   },
   "lensToggle": {
     "ariaLabel": "Filtrar por en qué te estás enfocando",
@@ -600,7 +874,12 @@
   "notFound": {
     "title": "404",
     "message": "¡Ups! Página no encontrada",
-    "returnHome": "Volver al Inicio"
+    "returnHome": "Volver al Inicio",
+    "linkHelp": "Obtener apoyo en crisis",
+    "linkReset": "Calma en 60 segundos",
+    "linkGuides": "Leer una guía breve",
+    "heading": "Esta página no está aquí",
+    "body": "Puede que el enlace sea antiguo o esté mal escrito. No se ha perdido nada de lo que guardaste."
   },
   "notificationsPage": {
     "pageTitle": "Notificaciones · Theralink",
@@ -616,7 +895,17 @@
     "thisWeek": "Esta semana",
     "earlier": "Anterior",
     "dismiss": "Descartar",
-    "notificationSettings": "Configuración de notificaciones"
+    "notificationSettings": "Configuración de notificaciones",
+    "actions": {
+      "review": "Revisión",
+      "start": "Empieza",
+      "reply": "Responder",
+      "viewSession": "Ver sesión"
+    },
+    "newCount": "{{count}} nuevas",
+    "noneNew": "Nada nuevo",
+    "unread": "Sin leer",
+    "swipeHint": "Desliza a la izquierda para borrar una"
   },
   "oauthCallback": {
     "completing": "Completando conexión…",
@@ -772,7 +1061,11 @@
     "adminConsoleAriaLabel": "Consola de administrador",
     "openMenuAriaLabel": "Abrir menú",
     "settings": "Ajustes",
-    "signOut": "Cerrar sesión"
+    "signOut": "Cerrar sesión",
+    "searchOpen": "Buscar",
+    "searchClear": "Borrar",
+    "searchLabel": "Buscar herramientas y recursos",
+    "searchPlaceholder": "Busca recursos, herramientas o lo que sea..."
   },
   "installPrompt": {
     "inlineTitle": "Instala la app en tu teléfono",
@@ -863,9 +1156,296 @@
   "smartSearch": {
     "crisisBody": "Si puede que no estés a salvo, hay personas reales que pueden ayudarte ahora mismo, a cualquier hora.",
     "getHelp": "Obtener ayuda ahora",
-    "talkThera": "Hablarlo con Thera"
+    "talkThera": "Hablarlo con Thera",
+    "kindRead": "Biblioteca",
+    "start": "Empieza",
+    "metaTitle": "Buscar | Theralink",
+    "metaDescription": "Encuentra la ayuda adecuada para lo que estás viviendo.",
+    "kindMoment": "Momento",
+    "kindExercise": "Ejercicio",
+    "theraDefault": "¿Podemos hablar de algo?",
+    "label": "¿Qué está pasando?",
+    "placeholder": "¿Qué está pasando?",
+    "clear": "Borrar",
+    "emptyTitle": "Cuéntanos qué está pasando",
+    "emptyBody": "Usa tus propias palabras. Buscamos el mejor lugar para empezar.",
+    "try1": "Mi ex me ha escrito",
+    "try2": "No puedo dormir antes de mi examen",
+    "try3": "Mi jefe me ha gritado",
+    "try4": "Siento soledad",
+    "crisisKicker": "No tienes que afrontar esto sin ayuda",
+    "crisisTitle": "Por favor, habla con una persona ahora",
+    "whenSafe": "Cuando estés a salvo",
+    "reachOne": "Contacta con una persona",
+    "reachOneWhy": "Pasos breves para dejar que alguien te acompañe.",
+    "startHere": "Empieza aquí",
+    "alsoFits": "También encaja",
+    "noneTitle": "Nada encaja del todo todavía",
+    "noneBody": "Crea un Momento para esto: escribe lo que pasa y recibe pasos breves y prácticos.",
+    "makeMoment": "Crear mis pasos",
+    "thinking": "Buscando lo que mejor encaja…",
+    "notQuite": "¿No es esto? Crea tu propio Momento",
+    "footnote": "Se busca por significado, no por palabras exactas. Nada de lo que escribes se guarda."
   },
   "selfHarmHelpNote": {
-    "link": "Obtener ayuda ahora"
+    "link": "Obtener ayuda ahora",
+    "body": "Gracias por contárnoslo. Mereces apoyo con esto."
+  },
+  "profileOverview": {
+    "back": "Atrás",
+    "focusAreas": "Áreas de enfoque",
+    "settings": "Ajustes",
+    "subscriptionDetail": "Tu plan",
+    "checkIns": "Check-ins",
+    "name": "Nombre",
+    "app": "App",
+    "practices": "Prácticas",
+    "you": "Tú",
+    "focusNone": "Aún sin elegir",
+    "focusMany": "{{first}} y {{count}} más",
+    "nameFailed": "No se pudo guardar tu nombre",
+    "daysWith": "Días con nosotros",
+    "since": "En Theralink desde el {{date}}",
+    "addName": "Añadir un nombre",
+    "email": "Correo",
+    "settingsDetail": "Notificaciones, privacidad, idioma",
+    "subscription": "Suscripción",
+    "help": "Ayuda y soporte",
+    "signOut": "Cerrar sesión",
+    "editName": "Tu nombre",
+    "cancel": "Cancelar",
+    "save": "Guardar"
+  },
+  "back": "Atrás",
+  "free": {
+    "back": "Atrás",
+    "yourPlan": "Tu plan",
+    "shareText": "Theralink me ayuda a cuidar mi salud mental. Es gratis.",
+    "copied": "Enlace copiado",
+    "theraDaily": "Thera, hasta 100 respuestas al día",
+    "moments": "Todos los Momentos y Herramientas",
+    "checkins": "Check-ins diarios y Progreso",
+    "library": "La Biblioteca y los cursos",
+    "therapist": "Conectar con tu propio terapeuta",
+    "title": "Theralink es gratis",
+    "subtitle": "Todo lo de abajo es tuyo, sin coste.",
+    "planDetails": "Detalles del plan",
+    "included": "Qué incluye",
+    "shareTitle": "Compartir Theralink",
+    "shareBody": "¿Conoces a alguien a quien pueda ayudar? Envíale tu enlace.",
+    "shareButton": "Compartir mi enlace",
+    "plusNote": "¿Quieres hablar más con Thera? Thera Plus es opcional: hasta 1,000 respuestas al día por £4.99 al mes.",
+    "plusLink": "Ver Thera Plus",
+    "sessions": "El pago de las sesiones con un terapeuta se hace en su página de reservas."
+  },
+  "therapistSessionCard": {
+    "cancelTitle": "¿Cancelar esta sesión?",
+    "minutes": "{{count}} min",
+    "join": "Entrar al vídeo",
+    "video": "Vídeo",
+    "completed": "Completado",
+    "cancelled": "Cancelada",
+    "noShow": "No asistió",
+    "startingSoon": "Empieza pronto",
+    "liveNow": "En directo",
+    "startsIn": "Empieza {{when}}",
+    "brief": "Resumen",
+    "moreActions": "Más acciones para esta sesión",
+    "addGoogle": "Añadir a Google Calendar",
+    "addOther": "Añadir a Apple, Outlook u otro",
+    "cancelSession": "Cancelar sesión",
+    "joinNote": "Se abre 10 minutos antes · Funciona en el navegador, sin app",
+    "cancelDescription": "Avisaremos a {{name}} de que la sesión se ha cancelado.",
+    "keep": "Mantener sesión"
+  },
+  "invitationLink": {
+    "review": "Revisión",
+    "many": "{{count}} invitaciones de terapeutas en espera",
+    "one": "{{name}} te ha invitado a conectar",
+    "oneNoName": "Un terapeuta te ha invitado a conectar"
+  },
+  "concept": {
+    "navPricing": "Precios",
+    "f": {
+      "c1t": "Apoyo en el momento",
+      "c1b": "Ejercicios guiados para ahora mismo: pánico, dar vueltas, bajo ánimo y noches sin dormir.",
+      "c2t": "Privado y seguro",
+      "c2b": "Cifrado en reposo y en tránsito. Tus palabras nunca se usan para entrenar IA.",
+      "c3t": "Progreso con tus propias palabras",
+      "c3b": "Ve qué ayuda, a partir solo de lo que de verdad has escrito y registrado.",
+      "c4t": "Personas reales cuando las necesites",
+      "c4bNoCircles": "Encuentra un terapeuta, conecta con el que ya te atiende o comparte un resumen con tu médico de cabecera.",
+      "t1t": "Gestión de clientes",
+      "t1b": "Una vista unificada de tus clientes, sesiones, notas y trabajo entre sesiones.",
+      "t2t": "Seguro y conforme",
+      "t2b": "Cifrado AES-256, reglas de acceso estrictas y tratamiento de datos alineado con el RGPD.",
+      "t3t": "Información útil para actuar",
+      "t3b": "Resúmenes previos a la sesión creados a partir de lo que los clientes registraron de verdad.",
+      "t4t": "Flexible para cualquier entorno",
+      "t4b": "Diseñado para profesionales independientes, consultas de grupo y organizaciones."
+    },
+    "featuresEyebrow": "Una forma más humana de avanzar",
+    "featuresTitle": "Todo lo que necesitas para una mejor atención en salud mental",
+    "featuresSub": "Herramientas integradas. Información con sentido. Una experiencia más conectada para todos.",
+    "forProviders": "Para profesionales",
+    "navProviders": "Para profesionales",
+    "forOrganisations": "Para organizaciones",
+    "navOrganisations": "Para organizaciones",
+    "previewNoteFeatures": "Pantallas de ejemplo de Theralink.",
+    "cardBreathing": "Ejercicio de respiración",
+    "breatheIn": "Inspira",
+    "resetStep1": "Haz más lenta la respiración",
+    "resetStep2": "Nombra 5 cosas que puedas ver",
+    "resetStep3": "Elige un pequeño siguiente paso",
+    "cardReset": "Reinicio de 60 segundos",
+    "cardReflection": "Nota entre sesiones",
+    "cardReflectionText": "Lo que ayudó hoy y lo que quiero llevar a mi próxima sesión.",
+    "cardReflectionNote": "Privado para ti. Compártelo solo si quieres.",
+    "navResources": "Recursos",
+    "getStarted": "Empezar"
+  },
+  "safetyPlan": {
+    "edit": "Editar",
+    "makeTitle": "Crea un plan de seguridad",
+    "makeBody": "Mejor hacerlo en un día tranquilo. Luego estará aquí siempre que lo necesites.",
+    "helps": "Lo que me ayuda",
+    "around": "Personas y lugares para acompañarme",
+    "safer": "Hacer mi entorno más seguro",
+    "reasons": "Lo que me importa",
+    "title": "Mi plan de seguridad",
+    "people": "Personas a las que puedo llamar",
+    "call": "Llamar a {{name}}"
+  },
+  "getBack": {
+    "edit": "Editar",
+    "thisWeek": "Esta semana",
+    "worthKnowing": "Conviene saberlo",
+    "copy": "Copiar",
+    "reading": "Leyendo lo que escribiste…",
+    "title": "Lo que recibes",
+    "standsOut": "Lo que destaca",
+    "copied": "Copiado",
+    "doneEditing": "Listo"
+  },
+  "savedNotice": {
+    "title": "Guardado",
+    "open": "Abierto",
+    "where": "Guardado en Tu trabajo guardado."
+  },
+  "copingPlan": {
+    "close": "Cerrar",
+    "saving": "Guardando…",
+    "clientHeading": "Tu plan de afrontamiento",
+    "clientNote": "Escrito con tu terapeuta. Actualizado el {{date}}.",
+    "emergency": "Si estás en peligro inmediato, usa la página Obtener ayuda o llama a tu número de emergencias local.",
+    "saveFailed": "No se pudo guardar el plan de afrontamiento",
+    "saved": "Plan de afrontamiento compartido con tu cliente",
+    "heading": "Plan de afrontamiento personal",
+    "sharedNote": "Tu cliente puede abrir este plan desde Mi terapeuta.",
+    "emptyNote": "Escribid un plan para los momentos más difíciles. Tu cliente lo verá cuando guardes.",
+    "edit": "Ver o editar el plan",
+    "create": "Crear plan de afrontamiento",
+    "save": "Guardar y compartir"
+  },
+  "homeRail": {
+    "helpTitle": "Obtener ayuda ahora",
+    "prompt1": "Tengo muchas cosas en la cabeza",
+    "prompt2": "Siento ansiedad",
+    "prompt3": "Me vendría bien otra perspectiva",
+    "theraSub": "Un espacio de apoyo, a cualquier hora.",
+    "hiName": "Hola, {{name}}, ¿cómo te sientes hoy?",
+    "hi": "Hola, ¿cómo te sientes hoy?",
+    "message": "Escribe a Thera…",
+    "helpSub": "Si estás en crisis o necesitas apoyo inmediato, no tienes por qué pasarlo sin ayuda.",
+    "viewResources": "Ver recursos"
+  },
+  "languagePicker": {
+    "label": "Idioma: {{language}}"
+  },
+  "unsaved": {
+    "title": "¿Salir sin guardar?",
+    "bodyWith": "Perderás {{what}}. Esto no se puede deshacer.",
+    "body": "Perderás lo que has escrito aquí. Esto no se puede deshacer.",
+    "keepEditing": "Seguir editando",
+    "discard": "Descartar y salir"
+  },
+  "evening": {
+    "eyebrow": "Desconexión de la noche",
+    "doneTitleName": "Ya has hecho suficiente por hoy. Buenas noches, {{name}}.",
+    "doneTitle": "Ya has hecho suficiente por hoy. Buenas noches.",
+    "doneBody": "Ya puedes dejar el móvil. Mañana se empieza de nuevo.",
+    "title": "Cierra el día con suavidad",
+    "focusClosure": "Un final tranquilo en torno a las áreas que elegiste, sin trabajar más en ellas esta noche.",
+    "oneIsEnough": "Elige solo una. Con eso basta por esta noche."
+  },
+  "quoteBand": {
+    "text": "«Mejor apoyo para el cliente entre sesiones. Menos carga mental para el terapeuta».",
+    "attr": "La promesa de Theralink"
+  },
+  "emailAllNotifications": {
+    "saveFailed": "No se pudo guardar ese ajuste",
+    "label": "Enviarme las notificaciones por correo",
+    "desc": "Recibe un correo cada vez que aparezca algo nuevo en tus notificaciones."
+  },
+  "chatConcept": {
+    "welcome": "Hola, soy Thera.",
+    "introductionShort": "Estoy aquí para escucharte y ayudarte con lo que tengas en mente.",
+    "urgentTitle": "¿Necesitas apoyo urgente?",
+    "urgentDescription": "Si estás en crisis o no te sientes a salvo, busca ayuda inmediata.",
+    "getHelp": "Obtener ayuda ahora",
+    "placeholder": "Comparte lo que tienes en mente..."
+  },
+  "addClients": {
+    "byEmail": "Invitar por correo",
+    "shareLink": "Comparte tu enlace de invitación",
+    "import": "Importar una lista",
+    "title": "Añadir clientes",
+    "linkTitle": "Tu enlace de invitación",
+    "linkDesc": "Comparte un enlace o un código que conecta a alguien contigo."
+  },
+  "assignmentOutcome": {
+    "completedOn": "Completado el {{date}}",
+    "score": "Puntuación {{score}} · {{severity}}",
+    "noScore": "No se han guardado respuestas al cuestionario desde que se asignó.",
+    "noNote": "El cliente no dejó ninguna nota."
+  },
+  "calendarFeedCard": {
+    "addGoogle": "Añadir a Google Calendar",
+    "failed": "No se completó",
+    "failedDesc": "No se cambió nada. Inténtalo de nuevo.",
+    "replaced": "Enlace nuevo creado. El anterior ha dejado de funcionar.",
+    "turnedOff": "Enlace de calendario desactivado.",
+    "addApple": "Añadir a Apple Calendar",
+    "addOutlook": "Añadir a Outlook",
+    "copied": "Enlace de calendario copiado",
+    "copyFailed": "No se pudo copiar. Selecciona el enlace y cópialo a mano.",
+    "title": "Enlace de calendario",
+    "intro": "Ve tus sesiones de Theralink en el calendario de Google, Apple u Outlook, junto a todo lo demás. Las sesiones aparecen como \"Theralink session\", sin nombres de clientes.",
+    "loadFailed": "No se pudo cargar tu enlace de calendario ahora. Vuelve a abrir esta sección para intentarlo de nuevo.",
+    "create": "Crear mi enlace de calendario",
+    "linkLabel": "Tu enlace de calendario privado",
+    "copy": "Copiar enlace",
+    "howTitle": "Cómo añadirlo",
+    "howGoogle": "Google Calendar: el botón de arriba lo abre con el enlace ya puesto. Para hacerlo a mano, usa un ordenador en calendar.google.com: Otros calendarios, el signo más y luego \"Desde URL\". La app móvil de Google Calendar no puede añadir enlaces.",
+    "howApple": "Apple Calendar: Archivo y luego \"Nueva suscripción a calendario\". Pega el enlace.",
+    "howOutlook": "Outlook: Agregar calendario y luego \"Suscribirse desde la web\". Pega el enlace.",
+    "delay": "Las apps de calendario se actualizan a su ritmo, así que una reserva nueva puede tardar unas horas en aparecer allí. Theralink siempre está al día.",
+    "secret": "Cualquiera con este enlace puede ver los horarios de tus sesiones, así que guárdalo para ti. Si se comparte por error, sustitúyelo.",
+    "replace": "Sustituir enlace",
+    "turnOff": "Desactivar"
+  },
+  "guide": {
+    "readMore": "Leer la guía de la Biblioteca: {{title}}"
+  },
+  "changeFailed": {
+    "body": "Ese cambio no se guardó. Inténtalo de nuevo."
+  },
+  "saveFailed": {
+    "title": "Aún sin guardar",
+    "body": "Tus palabras siguen aquí. Revisa tu conexión e inténtalo de nuevo."
+  },
+  "loading": "Espera un momento...",
+  "journalNewEntry": {
+    "pageTitle": "Nueva entrada de diario"
   }
 }

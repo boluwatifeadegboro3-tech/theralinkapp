@@ -583,5 +583,16 @@
       "title": "Data Theralink Kamu"
     },
     "preparing": "Sedang menyiapkan..."
+  },
+  "privacyPage": {
+    "title": "Privasi",
+    "checkIns": "Check-in",
+    "practices": "Tulisan dan latihan",
+    "moments": "Momen tersimpan",
+    "momentsBody": "Hal yang Anda tangkap untuk diingat"
+  },
+  "theraPlus": {
+    "notNow": "Pertahankan",
+    "yourPlan": "Rencana Anda"
   }
 }

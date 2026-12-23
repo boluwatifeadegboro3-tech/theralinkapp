@@ -95,7 +95,10 @@
       "social": "آدم‌ها"
     },
     "noMatch": "هنوز هیچ مهارتی با این مطابقت ندارد.",
-    "clearSearch": "پاک کردن جست‌وجو"
+    "clearSearch": "پاک کردن جست‌وجو",
+    "start": "شروع",
+    "progressOf": "{{count}} از {{total}}",
+    "minutes": "{{count}} دقیقه"
   },
   "toasts": {
     "practiceLoggedTitle": "تمرین ثبت شد!",

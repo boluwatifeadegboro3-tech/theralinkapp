@@ -95,7 +95,10 @@
       "social": "Mennesker"
     },
     "noMatch": "Ingen ferdighet matcher det ennå.",
-    "clearSearch": "Fjern søk"
+    "clearSearch": "Fjern søk",
+    "start": "Kom i gang",
+    "progressOf": "{{count}} av {{total}}",
+    "minutes": "{{count}} min"
   },
   "toasts": {
     "practiceLoggedTitle": "Øving registrert!",

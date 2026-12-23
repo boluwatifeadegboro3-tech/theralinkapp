@@ -2,7 +2,7 @@
   "allToolsHub": {
     "back": "Laghachi",
     "allExercises": "Mmega Ahụ Niile",
-    "fromYourTherapist": "Site n'aka ọgụgụ isi gị",
+    "fromYourTherapist": "Site n'aka onye nduzi gị",
     "savedExercises": "Mmega Ahụ Echekwara",
     "evidenceBasedSubtitle": "Mmega ahụ dabere n'ihe akwadoro a na-eji n'etiti nnọkọ",
     "feedback": {
@@ -20,22 +20,22 @@
         "tools": {
           "thought-challenge": {
             "title": "Ịgba echiche ọsọ",
-            "description": "Chọpụta ma gbanwee usoro iche echiche na-emerụ ahụ́",
+            "description": "Jide echiche na-adịghị enyere aka ma chọta nke ziri ezi karịa",
             "time": "nkeji 3–5"
           },
           "belief-examination": {
             "title": "Nyocha nkwenye",
-            "description": "Gba nkatọ onwe siri ike na nkwenye isi ọsọ",
+            "description": "Jiri obiọma karịa zaa olu ime siri ike",
             "time": "nkeji 5"
           },
           "worry-tree": {
             "title": "Osisi nchegbu",
-            "description": "Kpebie ma nchegbu bụ ihe ị ga-eme ihe gbasara ya ma ị ga-ahapụ ya",
+            "description": "Kpebie ma ị ga-eme ihe banyere nchegbu ma ọ bụ hapụ ya",
             "time": "nkeji 3"
           },
           "exposure-ladder": {
             "title": "Steepụ ihu egwu",
-            "description": "Chee ihu egwu nke nta nke nta na nzọụkụ ya na nsochi",
+            "description": "Jiri obere nzọụkwụ dị nchekwa chee ụjọ ihu",
             "time": "nkeji 10"
           },
           "leaves-stream": {
@@ -47,6 +47,76 @@
             "title": "Nhazigharị ajụjụ",
             "description": "Kewapụ ihe mere n'akụkọ ị na-agwa onwe gị",
             "time": "nkeji 5"
+          },
+          "park-the-worry": {
+            "title": "Debe nchegbu ahụ n'akụkụ",
+            "description": "Dee ya ma họrọ oge ị ga-alaghachi na ya",
+            "time": "Nkeji 3"
+          },
+          "test-a-worry": {
+            "title": "Nwalee nchegbu",
+            "description": "Mee ka nchegbu bụrụ obere nnwale ma hụ ihe ga-eme",
+            "time": "Nkeji 6"
+          },
+          "ride-out-a-compulsion": {
+            "time": "Nkeji 6",
+            "title": "Die ọchịchọ ime ihe ugboro ugboro",
+            "description": "Yigharịa ma ọ bụ hapụ omume na-amanye gị ma hụ ihe ga-eme"
+          },
+          "performance-prep": {
+            "time": "Nkeji 6",
+            "title": "Nkwadebe maka ihe ngosi",
+            "description": "Kwadebe maka ihe ngosi, ajụjụ ọnụ ọrụ ma ọ bụ ule"
+          },
+          "looking-back": {
+            "time": "Nkeji 6",
+            "title": "Ileghachi anya azụ n'anya ọhụrụ",
+            "description": "Jiri ihe ị maara ugbu a hụ ndụ gị gara aga"
+          },
+          "identity-reflection": {
+            "time": "Nkeji 6",
+            "title": "Onye m bụ, n'ọsọ nke m",
+            "description": "Chọpụta onye ị bụ, na-enweghị oge akara aka"
+          },
+          "faith-values": {
+            "time": "Nkeji 6",
+            "title": "Okwukwe na ụkpụrụ",
+            "description": "Obi abụọ, ajụjụ na ihe ka dị mkpa"
+          },
+          "living-with-illness": {
+            "time": "Nkeji 6",
+            "title": "Ibi ndụ n'akụkụ ọrịa",
+            "description": "Jidesie ihe dị mkpa ike"
+          },
+          "comparison-check": {
+            "title": "Nnyocha iji onwe tụnyere ndị ọzọ",
+            "description": "Mgbe ọ dị ka onye ọzọ ọ̀ gafeela gị",
+            "time": "Nkeji 4"
+          },
+          "rejection-check": {
+            "time": "Nkeji 4",
+            "title": "Hà jụrụ m n'ezie?",
+            "description": "Nyochaa eziokwu mgbe ịjụ metụrụ gị n'ahụ nke ukwuu"
+          },
+          "panic-record": {
+            "title": "Ndekọ oké ụjọ",
+            "description": "Ghọta mwakpo oké ụjọ",
+            "time": "Nkeji 5"
+          },
+          "health-worry-check": {
+            "time": "Nkeji 5",
+            "title": "Nnyocha nchegbu ahụike",
+            "description": "Lebaa nchegbu ahụike anya na-enyochaghị ahụ gị"
+          },
+          "after-social-event": {
+            "time": "Nkeji 5",
+            "title": "Mgbe mmemme mmadụ na ibe ya gasịrị",
+            "description": "Nlebagharị ziri ezi kama ịtụgharị ya n'uche ugboro ugboro"
+          },
+          "body-checking": {
+            "time": "Nkeji 5",
+            "title": "Ịkwụsị inyocha ahụ gị ugboro ugboro",
+            "description": "Ibelata inyocha, iji onwe tụnyere ndị ọzọ na izo ahụ"
           }
         }
       },
@@ -57,32 +127,32 @@
         "tools": {
           "breathing": {
             "title": "Nhazi iku ume",
-            "description": "Iku ume nduzi iji dajụọ akwara ahụ́",
+            "description": "Iku ume nwayọọ iji mee ka ahụ gị dajụọ",
             "time": "nkeji 2–5"
           },
           "grounding": {
             "title": "Mmega ahụ idozi onwe",
-            "description": "Usoro idozi onwe mmetụta anụ ahụ́ 5-4-3-2-1",
+            "description": "Jiri ụzọ mmetụta gị ise laghachi n'ime ụlọ ahụ",
             "time": "nkeji 3"
           },
           "tipp": {
             "title": "Nka TIPP",
-            "description": "Usoro anụ ahụ́ DBT. belata mmetụta uche siri ike ngwa ngwa",
+            "description": "Ụzọ anọ dị ngwa iji belata mmetụta siri ike ngwa ngwa",
             "time": "nkeji 5"
           },
           "urge-surfing": {
             "title": "Igafe mmanye",
-            "description": "Gafe ọchịchọ n'emeghị ihe gbasara ya",
+            "description": "Die agụụ ime ihe na-emeghị ya",
             "time": "nkeji 15"
           },
           "safe-place": {
-            "title": "Nyocha ebe nchekwa",
-            "description": "Wuo ebe nchekwa n'uche maka oge ihe na-eju mmadụ",
+            "title": "Ebe nchekwa",
+            "description": "Were anya uche hụ ebe dị jụụ i nwere ike ịlaghachi",
             "time": "nkeji 5"
           },
           "self-soothing": {
             "title": "Akpa idozi onwe",
-            "description": "Ndepụta iju ihe mmetụta anụ ahụ́ ise emere adaba gị maka mgbu",
+            "description": "Ndepụta nke gị maka ihe na-akasi ụzọ mmetụta nke ọ bụla obi",
             "time": "nkeji 5"
           },
           "opposite-action": {
@@ -92,8 +162,93 @@
           },
           "vagus-reset": {
             "title": "Nhazigharị ahụ́",
-            "description": "Iku ume nwayọọ na-apụ, ịgụ egwu olu ala, na ichegharị iji dajụọ akwara ahụ́ gị",
+            "description": "Iku ume nwayọọ, ịmụ ude na ile anya gburugburu iji mee ka ahụ gị dajụọ",
             "time": "nkeji 3"
+          },
+          "needs-you-missed": {
+            "time": "Nkeji 6",
+            "title": "Ihe m chọrọ mgbe ahụ",
+            "description": "Jikọọ mmeghachi omume siri ike na mkpa i nwere mgbe ị na-etolite"
+          },
+          "know-your-window": {
+            "time": "Nkeji 6",
+            "title": "Mara ókè ị nwere ike idi",
+            "description": "Depụta ihe na-egosi na ihe karịrị gị ma ọ bụ na i mechiela onwe gị"
+          },
+          "fertility-care-plan": {
+            "time": "Nkeji 6",
+            "title": "Ichekwa onwe m n'oge ịchọ afọ ime",
+            "description": "Atụmatụ maka oge siri ike mgbe ị na-agbalị ịtụrụ ime"
+          },
+          "grief-and-life": {
+            "time": "Nkeji 6",
+            "title": "Iru újú na ndụ n'akụkụ ibe ha",
+            "description": "Oge icheta, na oge iwughachi"
+          },
+          "contact-decision": {
+            "time": "Nkeji 6",
+            "title": "Ikpebi banyere mkpakọrịta",
+            "description": "Mkpakọrịta gị na ezinụlọ nke dị gị mma"
+          },
+          "between-cultures": {
+            "time": "Nkeji 6",
+            "title": "N'etiti ọdịnala abụọ",
+            "description": "Ihe ị chọrọ idebe site na nke ọ bụla"
+          },
+          "after-racism": {
+            "time": "Nkeji 6",
+            "title": "Mgbe ihe ịkpa ókè agbụrụ mere gị",
+            "description": "Ihe merenụ na ihe ị chọrọ"
+          },
+          "kind-to-yourself": {
+            "time": "Nkeji 4",
+            "title": "Meere onwe gị ebere",
+            "description": "Gwa onwe gị okwu dịka enyi"
+          },
+          "repair-with-child": {
+            "time": "Nkeji 4",
+            "title": "Mmezi n'etiti mụ na nwa m",
+            "description": "Dịghachi n'otu mgbe oge siri ike gasịrị"
+          },
+          "under-the-anger": {
+            "time": "Nkeji 5",
+            "title": "Ihe dị n'okpuru iwe ahụ",
+            "description": "Chọta mmetụta ahụ ka dị jụụ na ihe ị chọrọ"
+          },
+          "coming-back-to-now": {
+            "time": "Nkeji 5",
+            "title": "Ịlaghachi na ugbu a",
+            "description": "Atụmatụ maka mgbe ọ dị gị ka ị nọ n'ebe dị anya ma ọ bụ ka ihe ọ̀ dịghị adị"
+          },
+          "co-parenting-message": {
+            "time": "Nkeji 5",
+            "title": "Ozi maka onye gị na ya na-azụ nwa",
+            "description": "Ozi dị jụụ ma doo anya maka onye gị na ya na-azụ nwa"
+          },
+          "butterfly-tap": {
+            "title": "Mmetụ aka urukurubụba",
+            "description": "Mmetụ aka nwayọọ n'otu n'otu iji mee ka ahụ nchegbu ji dajụọ",
+            "time": "Nkeji 2"
+          },
+          "after-betrayal": {
+            "title": "Mgbe a rara gị nye",
+            "description": "Hazie ihe ị maara, ihe ị chọrọ na ihe i nwere ike ịhapụ ugbu a",
+            "time": "Nkeji 7"
+          },
+          "before-goodbye": {
+            "time": "Nkeji 7",
+            "title": "Tupu ịsị ka ọ dị",
+            "description": "Ihe ị ga-ekwu na ihe ị ga-eme mgbe mmadụ na-arịasi ọrịa ike"
+          },
+          "coming-out-plan": {
+            "time": "Nkeji 7",
+            "title": "Ịgwa mmadụ onye m bụ",
+            "description": "Ma ị ga-eme ya, onye ị ga-agwa na otú ị ga-esi eme ya, na nchekwa"
+          },
+          "carrying-what-happened": {
+            "title": "Ibu ihe merenụ",
+            "description": "Obi amamikpe, ibu ọrụ na otu nzọụkwụ iji mezie",
+            "time": "Nkeji 8"
           }
         }
       },
@@ -104,27 +259,27 @@
         "tools": {
           "behaviour-log": {
             "title": "Ndekọ Omume",
-            "description": "Hazie omume ndị na-eweta obi ụtọ na nkà",
+            "description": "Hazie obere ihe omume ndị na-ebuli mmetụta gị",
             "time": "nkeji 5"
           },
           "rumination-timer": {
-            "title": "Ihe ndekọ oge iche echiche",
-            "description": "Debe iche echiche karịa n'ime oge elekwasịrị anya, mgbe ahụ chigharịa echiche",
+            "title": "Elekere iche echiche gabiga ókè",
+            "description": "Nye iche echiche gabiga ókè obere oge, gaazie n'ihu",
             "time": "nkeji 10"
           },
           "trigger-tracker": {
             "title": "Onye na-esochi ihe na-akpali",
-            "description": "Dekọọ ihe na-akpali, mmetụta uche na nzaghachi. chọpụta usoro n'ime oge",
+            "description": "Detuo ihe kpalitere gị ma hụ usoro ya",
             "time": "nkeji 3"
           },
           "energy-audit": {
             "title": "Nyocha ike",
-            "description": "Depụta ihe na-ewepụ ma na-emeghachite ike gị kwa ụbọchị",
+            "description": "Hụ ihe na-agwụ gị ike na ihe na-enyeghachi gị ya",
             "time": "nkeji 5"
           },
           "boundary-builder": {
             "title": "Onye na-ewu oke",
-            "description": "Kọwaa, na-eme, ma soro oke onwe gị",
+            "description": "Kpebie ókè gị ma mụọ otú ị ga-esi kwuo ya",
             "time": "nkeji 8"
           },
           "joy-menu": {
@@ -138,7 +293,119 @@
             "time": "nkeji 3"
           },
           "relapse-plan": {
-            "title": "Atụmatụ mgbochi ịdaghachi azụ"
+            "title": "Atụmatụ mgbochi ịdaghachi azụ",
+            "time": "Nkeji 8",
+            "description": "Chekwaa mgbanwe ndị ị na-eme"
+          },
+          "three-good-things": {
+            "time": "Nkeji 3",
+            "title": "Ihe ọma atọ",
+            "description": "Mechie ụbọchị site n'ịchọpụta ihe gara nke ọma"
+          },
+          "cycle-mood-diary": {
+            "time": "Nkeji 3",
+            "title": "Akwụkwọ ndekọ nsọ nwaanyị na mmetụta",
+            "description": "Chọpụta usoro ị ga-agwa dọkịta gị"
+          },
+          "energy-and-masking": {
+            "time": "Nkeji 6",
+            "title": "Eserese ike na izo onwe",
+            "description": "Hụ ihe na-agwụ gị ike na ihe na-enyeghachi gị ya"
+          },
+          "prepare-for-appointment": {
+            "time": "Nkeji 6",
+            "title": "Kwadebe maka ịhụ dọkịta",
+            "description": "Nwekwuo njikwa tupu nlekọta ahụike"
+          },
+          "after-job-loss": {
+            "time": "Nkeji 6",
+            "title": "Mgbe ọrụ funahụchara gị",
+            "description": "Mmetụta, ego, usoro kwa ụbọchị na nzọụkwụ ndị ọzọ"
+          },
+          "sensory-profile": {
+            "time": "Nkeji 6",
+            "title": "Otú m si anabata ụda, ìhè na mmetụ",
+            "description": "Ihe na-agwụ gị ike na ihe na-enyere aka"
+          },
+          "adjustments-plan": {
+            "time": "Nkeji 6",
+            "title": "Mgbanwe ndị m chọrọ",
+            "description": "Ihe ga-enyere aka n'ọrụ ma ọ bụ n'ọmụmụ, na otú ị ga-esi arịọ ya"
+          },
+          "gambling-barriers": {
+            "time": "Nkeji 6",
+            "title": "Ihe mgbochi ịgba chaa chaa",
+            "description": "Tinye oge na ebe dị anya n'etiti agụụ ahụ na ịgba chaa chaa"
+          },
+          "ed-support-plan": {
+            "time": "Nkeji 6",
+            "title": "Atụmatụ nkwado maka ọrịa iri nri",
+            "description": "Onye ị ga-agwa na otú ị ga-esi nweta enyemaka"
+          },
+          "regular-eating": {
+            "time": "Nkeji 6",
+            "title": "Atụmatụ iri nri mgbe niile",
+            "description": "Oge, ọ bụghị ọ̀tụ̀tụ̀, iji kwụsị okirikiri iribiga nri ókè"
+          },
+          "pacing-plan": {
+            "time": "Nkeji 6",
+            "title": "Ihazi otú m si eji ike m",
+            "description": "Ụbọchị kwụ chịm kama ime ihe karịa akarị ma daa mbà"
+          },
+          "reach-out": {
+            "time": "Nkeji 4",
+            "title": "Kpọtụrụ mmadụ",
+            "description": "Dee ozi dị mkpụmkpụ na-enweghị nrụgide nye mmadụ"
+          },
+          "new-parent-check": {
+            "time": "Nkeji 4",
+            "title": "Nnyocha maka onye mụrụ nwa ọhụrụ",
+            "description": "Otú i mere n'ezie kemgbe nwa ahụ bịara"
+          },
+          "one-small-win": {
+            "time": "Nkeji 5",
+            "title": "Otu obere mmeri",
+            "description": "Belata ụbọchị kpọchiri akpọchi ka ọ bụrụ otu ọrụ nkeji ise"
+          },
+          "adhd-day-setup": {
+            "time": "Nkeji 5",
+            "title": "Hazie ụbọchị gị n'ụzọ nke gị",
+            "description": "Hazie ụbọchị dabara otú uche gị si arụ ọrụ"
+          },
+          "carer-load": {
+            "time": "Nkeji 5",
+            "title": "Ihe m bu",
+            "description": "Hụ ihe ị na-eme dịka onye nlekọta ma kesaa ụfọdụ"
+          },
+          "screen-reset": {
+            "time": "Nkeji 5",
+            "title": "Mweghachi ihuenyo",
+            "description": "Mee ka ọ dịkwuo mfe ịtọgbọ ekwentị gị"
+          },
+          "new-food-steps": {
+            "time": "Nkeji 5",
+            "title": "Ịnwale nri ọhụrụ",
+            "description": "Obere nzọụkwụ site na nri ndị dị gị nchekwa"
+          },
+          "drinking-check": {
+            "time": "Nkeji 7",
+            "title": "Lee ịṅụ mmanya gị anya",
+            "description": "Tọọ ebumnuche ma mee atụmatụ maka oge dị ize ndụ"
+          },
+          "loved-one-uses": {
+            "time": "Nkeji 7",
+            "title": "Mgbe onye m hụrụ n'anya na-aṅụ ihe na-eri ahụ",
+            "description": "Ókè, ilekọta onwe gị na ihe ị ga-ekwu"
+          },
+          "solve-one-problem": {
+            "time": "Nkeji 8",
+            "title": "Dozie otu nsogbu",
+            "description": "Nhọrọ, emesịa otu nzọụkwụ mbụ maka taa"
+          },
+          "letter-someone-you-miss": {
+            "title": "Akwụkwọ ozi nye onye agụụ ya na-agụ gị",
+            "description": "Kwuo ihe a na-ekwughị. A naghị ezipụ ya ma ọlị.",
+            "time": "Nkeji 10"
           }
         }
       },
@@ -149,27 +416,27 @@
         "tools": {
           "anxiety-cycle": {
             "title": "Usoro nchegbu",
-            "description": "Ghọta usoro ihe na-akpali → izere → ime ka o sie ike",
+            "description": "Otú izere ụjọ si eme ka nchegbu gaa n'ihu",
             "time": "nkeji 3"
           },
           "cognitive-distortions": {
             "title": "Mgbagọ echiche",
-            "description": "Ọnya iche echiche izugbe iri nwere ọmụmaatụ na ngwọta",
+            "description": "Ọnyà echiche 10 a na-ahụkarị na otú ị ga-esi amata ha",
             "time": "nkeji 5"
           },
           "stress-response": {
             "title": "Nzaghachi nrụgide",
-            "description": "Nkọwa Lụso Ọgụ, Gbapụ, Kwụsị, na Nabata",
+            "description": "Ịlụ ọgụ, ịgba ọsọ, ikpọnwụ na ime mmadụ obi ụtọ, akọwara ya n'ụzọ dị mfe",
             "time": "nkeji 3"
           },
           "attachment-styles": {
             "title": "Ụdị njikọ",
-            "description": "Usoro nchekwa, nchegbu, izere, na enweghị nhazi",
+            "description": "Otú njikọ mbụ na ndụ si akpụ otú i si ejikọ na ndị mmadụ ugbu a",
             "time": "nkeji 4"
           },
           "window-of-tolerance": {
             "title": "Oghere ndidi",
-            "description": "Mpaghara mkpali dị elu/dị ala na otu ị ga-esi nọgide na nhazi",
+            "description": "Chọpụta mgbe ị dị oke n'elu elu ma ọ bụ mechiri onwe gị",
             "time": "nkeji 3"
           }
         }
@@ -181,12 +448,12 @@
         "tools": {
           "habit-tracker": {
             "title": "Onye na-esochi omume",
-            "description": "Soro omume kwa ụbọchị site na gird imezu kwa izu",
+            "description": "Kaa obere àgwà kwa ụbọchị maka izu a",
             "time": "nkeji 2"
           },
           "micro-goals": {
-            "title": "Ebumnuche obere ọrụ",
-            "description": "Kewaa ebumnuche n'ime nzọụkwụ nta. soro ọganihu gị",
+            "title": "Obere nzọụkwụ",
+            "description": "Kewaa ebumnuche n'obere nzọụkwụ",
             "time": "nkeji 5"
           },
           "values-compass": {
@@ -204,54 +471,74 @@
       "safety": {
         "label": "Nhazi Nchekwa",
         "subtitle": "Nkwado mberede na mgbochi",
-        "info": "Atụmatụ nchekwa haziri maka oge mberede na mgbochi ịdaghachi azụ. kacha mma mgbe emezuru ya na ọgụgụ isi gị.",
+        "info": "Atụmatụ nchekwa haziri maka oge mberede na mgbochi ịdaghachi azụ. kacha mma mgbe emezuru ya na onye nduzi gị.",
         "tools": {
           "crisis-plan": {
-            "title": "Atụmatụ iju ihe mberede",
-            "description": "Atụmatụ nchekwa Stanley-Brown. nkwado mberede haziri",
+            "title": "Atụmatụ nchekwa",
+            "description": "Nzọụkwụ gị na ndị gị maka mgbe ihe siri nnọọ ike",
             "time": "nkeji 15"
           },
           "relapse-prevention": {
             "title": "Atụmatụ mgbochi ịdaghachi azụ",
-            "description": "Chọpụta ihe na-akpali, ngosi ịdọ aka ná ntị, na atụmatụ iju ihe",
+            "description": "Mara ihe ịrịba ama gị na ihe na-enyere aka",
             "time": "nkeji 10"
+          },
+          "urge-plan": {
+            "time": "Nkeji 6",
+            "title": "Mgbe agụụ ahụ bịara",
+            "description": "Ihe ị ga-anwale na onye ị ga-akpọtụrụ"
+          },
+          "ask-someone": {
+            "time": "Nkeji 5",
+            "title": "Ịjụ mmadụ ma ọ̀ dị ya mma",
+            "description": "Kwadebe ịjụ, ma nyere ya aka inweta nkwado"
+          },
+          "early-warning-signs": {
+            "time": "Nkeji 7",
+            "title": "Ihe ịrịba ama mbụ m",
+            "description": "Hụ mgbanwe n'oge ma mara ihe ị ga-eme"
           }
         }
       },
       "session-prep": {
         "label": "Nkwado",
         "subtitle": "Mmata n'etiti nnọkọ",
-        "info": "Kwadebe maka nnọkọ ọgwụgwọ gị ma tụgharịa uche n'izu gị. ọgụgụ isi gị nwere ike ịhụ ndetu nkwado nnọkọ gị.",
+        "info": "Kwadebe maka nnọkọ ọgwụgwọ gị ma tụgharịa uche n'izu gị. onye nduzi gị nwere ike ịhụ ndetu nkwado nnọkọ gị.",
         "tools": {
           "session-prep": {
             "title": "Nkwado nnọkọ",
-            "description": "Kwadebe ndetu maka nnọkọ ọgwụgwọ na-esote gị. ọgụgụ isi nwere ike ịhụ ha",
+            "description": "Ndetu maka nnọkọ gị ọzọ. Onye nduzi gị nwere ike ịhụ ha",
             "time": "nkeji 5"
           },
           "weekly-reflection": {
             "title": "Echiche kwa izu",
-            "description": "Ọkpụkpọ ọnụ atọ iji mechie izu nwere ebumnuche",
+            "description": "Ajụjụ atọ iji mechie izu gị",
             "time": "nkeji 5"
           },
           "worry-time": {
-            "title": "Nhazi oge nchegbu",
-            "description": "Debe nchegbu n'ime oge edobere ka ọ ghara iwere ihe niile",
+            "title": "Oge nchegbu",
+            "description": "Tọọ obere oge kwa ụbọchị maka ichegbu onwe",
             "time": "nkeji 5"
           },
           "change-readiness": {
             "title": "Njikere mgbanwe",
-            "description": "Chọpụta ogo mgbanwe gị na ihe na-ebu gị gaa n'ihu",
+            "description": "Hụ ebe i ruru na mgbanwe na ihe ga-enyere aka ọzọ",
             "time": "nkeji 10"
           },
           "communication-templates": {
             "title": "Ihe odide mkparịta ụka",
-            "description": "Ihe odide akwadoro maka mkparịta ụka siri ike",
+            "description": "Okwu maka mkparịta ụka siri ike",
             "time": "nkeji 5"
           },
           "social-confidence": {
-            "title": "Onye na-esochi ntụkwasị obi mmekọrịta",
-            "description": "Hazie ma soro obere ihe ị ga-eme na mmekọrịta",
+            "title": "Ntụkwasị obi n'etiti ndị mmadụ",
+            "description": "Obere ihe ịma aka n'etiti ndị mmadụ iji wulite ntụkwasị obi",
             "time": "nkeji 5"
+          },
+          "ask-for-what-you-need": {
+            "time": "Nkeji 6",
+            "title": "Rịọ ihe ị chọrọ",
+            "description": "Hazie arịrịọ doro anya nke dị obiọma ma ọ bụ mba"
           }
         }
       },
@@ -262,17 +549,17 @@
         "tools": {
           "reset": {
             "title": "Nhazigharị nkeji 2",
-            "description": "Idajụ ngwa ngwa. iku ume na idozi onwe ejikọta",
+            "description": "Iku ume na idozi onwe n'ime nkeji abụọ",
             "time": "nkeji 2"
           },
           "focus-block": {
             "title": "Oge ilekwasị anya",
-            "description": "Ọrụ miri emi dịka Pomodoro nwere ndekọ ihe na-asachapụ uche",
-            "time": "Pomodoro"
+            "description": "Oge ọrụ atụrụ oge nwere obere ezumike",
+            "time": "Nkeji 25"
           },
           "burnout-check": {
-            "title": "Nyocha ike ọgwụgwụ",
-            "description": "Tụọ ike ọgwụgwụ gafere akụkụ dọkịta atọ",
+            "title": "Nnyocha ike ọgwụgwụ",
+            "description": "Nyochaa ókè ike gwụruru gị n'akụkụ atọ",
             "time": "nkeji 5"
           },
           "shame-ease": {
@@ -319,6 +606,146 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "come-back-to-now": {
+            "title": "Laghachi n'ime ụlọ ahụ ị nọ",
+            "time": "Nkeji 3",
+            "description": "Nọrọ na ugbu a ọzọ mgbe ihe niile dị ka ọ̀ dị anya"
+          },
+          "low-mood-lift": {
+            "title": "Bulie mmetụta dị arọ",
+            "time": "Nkeji 3",
+            "description": "Otu obere nzọụkwụ obiọma mgbe ihe niile dị arọ"
+          },
+          "cant-sleep-settle": {
+            "title": "Dajụọ maka ụra",
+            "time": "Nkeji 5",
+            "description": "Mee ka uche na-agba ọsọ dajụọ mgbe ụra na-abịaghị"
+          },
+          "pressure-feeling-stuck": {
+            "title": "Ịkpọchi n'otu ebe",
+            "description": "Megharịa ahụ ntakịrị ma chọta otu nzọụkwụ ọzọ",
+            "time": "Nkeji 3"
+          },
+          "pressure-starting-again": {
+            "title": "Ịmaliteghachi",
+            "description": "Jiri obiọma bilie ọzọ mgbe ihe dara",
+            "time": "Nkeji 3"
+          },
+          "pressure-not-enough": {
+            "title": "Anaghị eme ihe zuru ezu",
+            "description": "Gụọ ihe ndị i mere ma kpebie ihe zuru ezu maka taa",
+            "time": "Nkeji 3"
+          },
+          "pressure-all-or-nothing": {
+            "title": "Echiche ihe niile ma ọ bụ ihe ọ bụla",
+            "description": "Chọta etiti dị n'agbata izu okè na enweghị isi",
+            "time": "Nkeji 3"
+          },
+          "pressure-control-everything": {
+            "title": "Ịgbalị ijikwa ihe niile",
+            "description": "Kewaa ihe i nwere ike ijikwa n'ihe i nwere ike ịhapụ otú ọ dị",
+            "time": "Nkeji 3"
+          },
+          "pressure-fear-of-failure": {
+            "description": "Mee ka ụjọ ahụ dajụọ ma were otu obere nzọụkwụ obi ike",
+            "time": "Nkeji 3",
+            "title": "Ụjọ ịda ada"
+          },
+          "pressure-rest-guilt": {
+            "description": "Nye onwe gị ikike izu ike nke ọma",
+            "time": "Nkeji 3",
+            "title": "Izu ike n'enweghị obi amamikpe"
+          },
+          "pressure-disappointing-people": {
+            "description": "Mee ka nchegbu dajụọ ma họrọ ihe bụ ibu nke gị",
+            "time": "Nkeji 3",
+            "title": "Ụjọ imechu ndị mmadụ ihu"
+          },
+          "pressure-too-hard-on-yourself": {
+            "description": "Zaa olu na-akatọ gị n'ime otú ị ga-esi aza enyi",
+            "time": "Nkeji 3",
+            "title": "Ịkwatosi onwe gị gabiga ókè"
+          },
+          "pressure-overthinking-exhaustion": {
+            "description": "Nye uche gị na-agba ọsọ ebe ọ ga-ebudata ihe",
+            "time": "Nkeji 3",
+            "title": "Ike gwụrụ gị site n'iche echiche gabiga ókè"
+          },
+          "pressure-asking-for-help": {
+            "description": "Họrọ onye ị ga-ajụ na okwu ị ga-eji",
+            "time": "Nkeji 3",
+            "title": "O siiri gị ike ịrịọ enyemaka"
+          },
+          "pressure-life-figured-out": {
+            "description": "Belata nrụgide oge ma chọta nzọụkwụ gị ọzọ",
+            "time": "Nkeji 3",
+            "title": "Nrụgide ka ndụ gị dịrịlarị n'usoro"
+          },
+          "sensory-reset": {
+            "title": "Ụda ma ọ bụ ìhè dị ukwuu",
+            "time": "Nkeji 3",
+            "description": "Belata ihe na-abata ma dajụọ mgbe ihe niile na-ada ụda"
+          },
+          "panic-reset": {
+            "time": "Nkeji 3",
+            "title": "Mweghachi oké ụjọ",
+            "description": "Jiri iku ume a tụrụ atụ na okwu dị jụụ belata ebili mmiri oké ụjọ"
+          },
+          "racing-heart-reset": {
+            "time": "Nkeji 3",
+            "title": "Mweghachi obi ịgba ọsọ",
+            "description": "Weghachi obi na-akụsi ike n'ọnọdụ ya nzọụkwụ site na nzọụkwụ"
+          },
+          "restless-release": {
+            "time": "Nkeji 3",
+            "title": "Ntọhapụ ahụ na-erughị ala",
+            "description": "Jiri nchekwa wepụta ike na-ekweghị gị nọrọ jụụ n'ahụ gị"
+          },
+          "overwhelm-reset": {
+            "time": "Nkeji 3",
+            "title": "Ihe karịrị akarị n'otu oge",
+            "description": "Belata nrụgide kpakọbara ka ọ bụrụ otu nzọụkwụ ọzọ"
+          },
+          "numb-reconnect": {
+            "time": "Nkeji 3",
+            "title": "Enweghị mmetụta ọ bụla",
+            "description": "Jiri nwayọọ kpọtee ụzọ mmetụta gị mgbe ị na-enweghị mmetụta ọ bụla"
+          },
+          "thought-loop-break": {
+            "time": "Nkeji 3",
+            "title": "Kwụsị okirikiri echiche",
+            "description": "Si n'iche echiche gabiga ókè pụta laghachi n'ụbọchị gị"
+          },
+          "self-doubt-steady": {
+            "time": "Nkeji 3",
+            "title": "Mee ka obi abụọ n'onwe dajụọ",
+            "description": "Jiri ihe ziri ezi karịa zaa olu ime siri ike"
+          },
+          "lonely-ease": {
+            "time": "Nkeji 3",
+            "title": "Belata owu ọmụma",
+            "description": "Ụzọ dị nwayọọ iji nwee njikọ ọzọ"
+          },
+          "pressure-saying-no": {
+            "time": "Nkeji 3",
+            "title": "Iji obiọma sị mba",
+            "description": "Chọta okwu ị ga-eji chekwaa oge gị"
+          },
+          "message-ex-pause": {
+            "time": "Nkeji 4",
+            "title": "Tupu i zigara onye gị na ya kewara ozi",
+            "description": "Kwụsịtụ agụụ ahụ ma dee ya ebe a na-anaghị ezipụ ihe ọ bụla"
+          },
+          "ex-on-my-mind": {
+            "time": "Nkeji 4",
+            "title": "Mgbe onye ahụ dị gị n'uche",
+            "description": "Nye echiche ndị ahụ oge, lọghachizie na taa"
+          },
+          "anger-cool-down": {
+            "title": "Mee ka iwe jụrụ",
+            "description": "Ka mgbapụta iwe gafee tupu i mee ihe",
+            "time": "Sekọnd 90"
           }
         }
       },
@@ -328,28 +755,28 @@
         "info": "Nyocha ahaziri, akwadoro dọkịta (PHQ-9, GAD-7 na ndị ọzọ) iji tụọ ahụike uche gị n'ime oge.",
         "tools": {
           "phq9": {
-            "title": "PHQ-9. Mgbu Mkpu",
-            "description": "Na-enyocha mmụọ dị ala, ike ọgwụgwụ na mmasị furu efu n'izu abụọ gara aga. Jiri ya hụ ma oge arọ na-ebelata.",
+            "title": "PHQ-9. Ịda mba n'obi",
+            "description": "Na-enyocha obi ịda ada, ike ọgwụgwụ na enweghị mmasị n'ihe n'ime izu abụọ gara aga. Jiri ya hụ ma oge ndị dị arọ ọ̀ na-ebelata.",
             "time": "nkeji 2–3"
           },
           "gad7": {
             "title": "GAD-7. Nchegbu",
-            "description": "Na-enyocha nchegbu, nrụgide na mmetụta ụjọ n'izu abụọ gara aga. Jiri ya soro nchegbu n'ime oge.",
+            "description": "Na-enyocha nchegbu, ahụ isi ike na ahụ ịdị n'elu elu n'ime izu abụọ gara aga. Jiri ya soro nchegbu ka oge na-aga.",
             "time": "nkeji 2"
           },
           "who5": {
             "title": "WHO-5. Ahụike",
-            "description": "Ajụjụ ise ngwa ngwa banyere udo, ike na mmasị na ndụ kwa ụbọchị. Nnyocha mgbe niile dị mma. Elu ka mma.",
+            "description": "Ajụjụ ise dị ngwa banyere ịdị jụụ, ike na mmasị na ndụ kwa ụbọchị. Ezigbo nnyocha a ga-eme mgbe mgbe. Nke dị elu ka mma.",
             "time": "nkeji 2"
           },
           "dass21": {
-            "title": "DASS-21. Mgbu Mkpu, Nchegbu & Nrụgide",
-            "description": "Nlele miri emi mgbe nrụgide, mmụọ dị ala na nchegbu niile gbakọrọ ọnụ. Na-enye nsonaazụ dị iche maka ọ bụla.",
+            "title": "DASS-21. Ịda mba n'obi, Nchegbu & Nrụgide",
+            "description": "Nlele miri emi karịa mgbe nrụgide, obi ịda ada na ahụ isi ike gwakọtara ọnụ. Na-enye nsonaazụ dị iche maka nke ọ bụla.",
             "time": "nkeji 5"
           },
           "assessment-history": {
             "title": "Hụ akụkọ nyocha",
-            "description": "Hụ nsonaazụ gị gara aga n'akụkụ ibe ya iji chọpụta ka ihe gbanwere.",
+            "description": "Hụ nsonaazụ gị ndị gara aga n'akụkụ ibe ha iji chọpụta otú ihe siworo gbanwee.",
             "time": ""
           }
         }
@@ -393,8 +820,8 @@
       },
       "check-in-self": {
         "label": "Itinye aka na onwe gị",
-        "subtitle": "Ajụjụ nkenke a na-eji gafere nlekọta ahụike uche. Nke ọ bụla na-enye ọnụ ọgụgụ n'otu akụkụ nke otu ị dị, ka ị tụnyere ya n'ime oge. Nsonaazụ na-anọgide nzuzo nye gị, na ọgụgụ isi gị ma ọ bụrụ na ị jikọrọ.",
-        "info": "Ndị a bụ ajụjụ izugbe, ọ bụghị nchọpụta ọrịa. Họrọ nke dabara ihe ị chọrọ ileba anya, mezie ya kwa izu abụọ iji hụ mgbanwe."
+        "subtitle": "Obere usoro ajụjụ iji soro otú i mere ka oge na-aga",
+        "info": "Ndị a bụ ajụjụ nnyocha a na-ejikarị, ọ bụghị nchọpụta ọrịa. Họrọ nke dabara n'ihe ị chọrọ ileru anya, ma megharịa ya kwa izu ole na ole iji hụ mgbanwe."
       },
       "sleep-difficulties": {
         "label": "Nsogbu ihi ụra",
@@ -402,11 +829,22 @@
         "info": "Ndepụta mgbede nkenke dabere n'omume n'azụ ụzọ kachasị bara uru enweghị ọgwụ maka ụra na-adịghị mma."
       },
       "rejection": {
-        "label": "Ijikwa ajụjụ",
+        "label": "Ịjụ na obi mgbawa",
         "subtitle": "Mmerụ ahụ bụ eziokwu, akụkọ ahụ abụghị eziokwu mgbe niile",
         "info": "Kewapụ ihe mere n'ezie n'akụkọ uche gị na-agwa gị banyere ihe ọ pụtara."
       }
-    }
+    },
+    "assignmentKind": {
+      "moment": "Oge",
+      "practice": "Mmega",
+      "writing": "Ihe odide",
+      "link": "Njikọ",
+      "read": "Ịgụ ihe",
+      "checkup": "Nnyocha ahụike",
+      "course": "Mmemme ọmụmụ"
+    },
+    "backTo": "Laghachi na {{section}}",
+    "unsavedWhat": "ihe i dere na mmega a"
   },
   "habitTracker": {
     "title": "Onye Na-esochi Omume",
@@ -417,13 +855,16 @@
     "habitAdded": "Agbakwunyere omume",
     "habitRemoved": "Ewepụrụ omume",
     "toastSaveFailedTitle": "Enweghị ike ichekwa mgbanwe ahụ",
-    "howToSummary": "Soro omume nta kwa ụbọchị ma lee ka ịdigidere gị si eto n'izu. Gird ahụ na-eme ka usoro oge gị pụta ihe, nke na-eme ka ọ dị mfe ịgaba n'ihu.",
+    "howToSummary": "Kaa obere àgwà kwa ụbọchị. Tebụl ahụ na-egosi izu gị n'otu nlele.",
     "howToSteps": [
       "Tinye omume ị chọrọ iwu. Mee ya nta na kpọmkwem.",
       "Pịa igbe taa mgbe ọ bụla ị mere ya.",
       "Lelegharịa azụ n'izu iji hụ usoro gị, ọ bụghị naanị taa.",
       "Wepụ omume mgbe ọ bụla ọ dabaghịzi ihe ị chọrọ."
-    ]
+    ],
+    "addHabitAriaLabel": "Tinye àgwà",
+    "removeHabitAriaLabel": "Wepụ {{name}}",
+    "toggleDayAriaLabel": "{{habit}} na {{day}}"
   },
   "microTaskGoals": {
     "title": "Ebumnuche Obere Ọrụ",
@@ -432,13 +873,17 @@
     "taskPlaceholder": "Tinye obere ọrụ...",
     "emptyState": "Mepụta ebumnuche mbụ gị iji malite",
     "goalCompleted": "Emezuru ebumnuche!",
-    "howToSummary": "Kewaa ebumnuche buru ibu n'ime obere ọrụ ị nwere ike ikaa n'ezie. Ume na-esite n'imezu ihe nta, ọ bụghị n'ogo ebumnuche.",
+    "howToSummary": "Kewaa ebumnuche n'obere ọrụ i nwere ike ịka akara. Ịrụcha obere ihe na-enye ike ịga n'ihu.",
     "howToSteps": [
       "Kpọọ aha ebumnuche ị na-arụ ọrụ gaa na ya.",
       "Kewaa ya n'ime obere ọrụ doro anya ole na ole. Nta nke ga-eme ka ị mezuo n'otu oge.",
       "Kaa ọrụ ka ị na-emezu ha ma lee ka ihe ngosi ọganihu na-ejupụta.",
       "Tinye ọrụ ndị ọzọ ka ebumnuche na-aga n'ihu; ọ dị mma ịgbanwe ka ị na-aga."
-    ]
+    ],
+    "addGoalAriaLabel": "Tinye ebumnuche",
+    "goalProgressAriaLabel": "Ọganihu {{goal}}",
+    "deleteGoalAriaLabel": "Hichapụ {{goal}}",
+    "addTaskAriaLabel": "Tinye ọrụ"
   },
   "exposureLadder": {
     "title": "Steepụ Ihu Egwu",
@@ -463,7 +908,7 @@
     "added": "Agbakwunyere na steepụ gị",
     "greatProgress": "Ezigbo ọganihu!",
     "everyAttempt": "Mgbalị ọ bụla na-ewuli ike",
-    "cancel": "Kagbuo",
+    "cancel": "Laghachi azụ",
     "toastAddFailedTitle": "Enweghị ike ịgbakwunye ihe",
     "toastRecordFailedTitle": "Enweghị ike idekọ mgbalị",
     "toastDeleteFailedTitle": "Enweghị ike ihichapụ"
@@ -479,9 +924,9 @@
     "prev": "Gara Aga",
     "next": "Na-esote",
     "back": "Laghachi",
-    "cancel": "Kagbuo",
+    "cancel": "Laghachi azụ",
     "cancelConfirmTitle": "Wụlie ịgba echiche a ọsọ?",
-    "cancelConfirmDescription": "Ihe ị dere ruo ugbu a (ọnọdụ, echiche, ihe akaebe ọ bụla) ga-efu. Enweghị ike ịgbanwe nke a mgbe emechaa.",
+    "cancelConfirmDescription": "Ihe i dere ruo ugbu a ga-efunahụ gị. A gaghị eweghachili ya.",
     "cancelConfirmKeepGoing": "Gaa n'ihu",
     "cancelConfirmDiscard": "Wụlie",
     "history": "Ịgba Ọsọ Gara Aga",
@@ -490,7 +935,7 @@
     "newChallenge": "Ịgba Ọsọ Ọhụrụ",
     "saveComplete": "Chekwaa & Mezuo",
     "howItWorks": "Otu o si arụ ọrụ",
-    "howToSummary": "Mgbe echiche nchegbu dị ka ọ na-eju mmadụ, akụrụngwa a na-eduzi gị ịnyochaa ya n'enweghị akparamaagwa (ịchọta ihe akaebe maka ya na megide ya) iji mepụta echiche dabara adaba karịa.",
+    "howToSummary": "Lee ihe akaebe na-akwado echiche na nke na-emegide ya, chọtazie nke kwụ n'etiti karịa.",
     "howToSteps": [
       "Dee ọnọdụ ahụ na echiche akpaghị aka kpọmkwem ka ọ bịara gị.",
       "Kpọọ aha mmetụta uche ahụ na otu o siri dị ike.",
@@ -546,7 +991,8 @@
       "Ihere",
       "Ime Naanị",
       "Ụjọ"
-    ]
+    ],
+    "startOver": "Malite ọzọ"
   },
   "worryTimeScheduler": {
     "title": "Nhazi Oge Nchegbu",
@@ -565,7 +1011,7 @@
     "processTitle": "Hazie Nchegbu A",
     "whatDecided": "Gịnị ka ị kpebiri/chọpụtara?",
     "markProcessed": "Kaa Dịka Ehaziri",
-    "cancel": "Kagbuo",
+    "cancel": "Laghachi azụ",
     "parkWorryBtn": "Doo Nchegbu",
     "pendingCount": "Na-eche ({{count}})",
     "addedOn": "Agbakwunyere {{date}}",
@@ -580,7 +1026,7 @@
     "revisitAt": "Laghachị {{date}}",
     "notUntil": "Erubeghị {{date}}. Ị ka nwere ike ihazi ya tupu oge ma ọ dị gị mkpa.",
     "toastSaveFailedTitle": "Enweghị ike ichekwa nke ahụ",
-    "howToSummary": "Kama ịchụpụ nchegbu ma ọ bụ ịnọgide na ya, doo ya maka oge kpọmkwem. Nke a na-enye uche gị ikike ịkwụsị ugbu a, ebe ọ maara na ị ga-alaghachị na ya.",
+    "howToSummary": "Debe nchegbu maka oge a tọrọ atọ ma e mechaa. Uche gị nwere ike ịkwụsị ugbu a, ebe ọ maara na ị ga-alaghachi na ya.",
     "howToSteps": [
       "Dee nchegbu ahụ ma họrọ mgbe ị ga-alaghachị na ya.",
       "Hapụ ya ruo mgbe oge ahụ ga-eru. Ị debeworo ya na oge.",
@@ -607,11 +1053,16 @@
       "Chekwaa nyocha taa iji hụ nguzozi ike gị.",
       "Laghachị kwa ụbọchị ichọpụta usoro n'ihe na-ewepụ ma ọ bụ enyere gị aka."
     ],
-    "energyBalance": "Nguzozi Ike"
+    "energyBalance": "Nguzozi Ike",
+    "balanceDescLow": "Ihe gwụrụ gị ike taa karịrị nnọọ ihe nyere gị ike: nke a yiri ụbọchị chọrọ ezigbo izu ike, ọ bụghị naanị otu awa dị jụụ n'etiti ọrụ.",
+    "balanceDescDeficit": "Ike gị erughị ntakịrị taa: obere ihe ole na ole ọzọ na-enye ike nwere ike iweghachi ihe n'ịha nhata tupu echi.",
+    "balanceDescGood": "Ihe na-enye gị ike taa hà nhata ma ọ bụ karịa ihe na-agwụ gị ike: nke a na-egosi na i nwere ike ịnọgide n'ọsọ a.",
+    "addDrainAriaLabel": "Tinye ihe na-agwụ ike",
+    "addGainAriaLabel": "Tinye ihe na-enye ike"
   },
   "behavioralActivation": {
     "title": "Ndekọ Omume Ime Ihe",
-    "description": "Hazie ma soro omume na-eweta obi ụtọ iji lụso mgbu mkpu ọgụ.",
+    "description": "Hazie ma soro omume na-eweta obi ụtọ iji lụso ịda mba n'obi ọgụ.",
     "activityPlaceholder": "Ma ọ bụ tinye nke gị...",
     "activityAdded": "Agbakwunyere omume!",
     "activityAddedDesc": "Mezuo ya ma tụnye otu o siri dị.",
@@ -648,11 +1099,11 @@
     "pleasureHint": "Olee ka ọ tọrọ ụtọ?",
     "masteryHint": "Olee ka ị na-enwe mmetụta imezu ya?",
     "toastSaveFailedTitle": "Enweghị ike ichekwa nke ahụ",
-    "howToSummary": "Omume ime ihe na-alụso mmụọ dị ala ọgụ site n'ihazi omume na-eweta obi ụtọ ma ọ bụ mmetụta imezu ihe. Ọbụlagodi tupu ị nwee mkpali ime ha.",
+    "howToSummary": "Hazie obere ihe omume ndị na-eweta obi ụtọ ma ọ bụ mmetụta nke imezu ihe. Mee ha tupu mmasị ime ha abịa.",
     "howToSteps": [
       "Họrọ omume n'ime nhọrọ ngwa ngwa, ma ọ bụ tinye nke gị. Ihe nta ka ọ bara uru.",
       "Mee omume ahụ ọbụlagodi n'enweghị mkpali. Omume na-abụkarị tupu mkpali, ọ bụghị mgbe ahụ.",
-      "Mgbe emechaa, tụnye otu obi ụtọ na nkà o nyere gị. Nke a na-ewu ihe akaebe eziokwu nke ihe na-enyere aka.",
+      "E mechaa, nye akara ókè o nyeruru gị aka. Ka oge na-aga, ị ga-ahụ ihe na-arụrụ gị ọrụ.",
       "Lelee ndepụta ihe emezuru mgbe ị kwụsịrị n'otu ebe maka ihe ị ga-anwa na-esote."
     ]
   },
@@ -670,14 +1121,15 @@
     "distractions": "Ihe Na-asachapụ Uche",
     "toastSavedTitle": "Echekwara oge ilekwasị anya",
     "toastSaveFailedTitle": "Enweghị ike ichekwa",
-    "howToSummary": "Họrọ otu ọrụ na oge, mgbe ahụ chebe oge ahụ. A na-edekọ ihe na-asachapụ uche kama imeso ha, ya mere ha anaghị adọpụ gị na ọrụ gị.",
+    "howToSummary": "Họrọ otu ọrụ na oge ị ga-eji rụọ ya. Dee ihe ndị na-adọpụ uche gị kama ime ha.",
     "howToSteps": [
       "Kpọọ aha otu ọrụ ị ga-elekwasị anya na ya ma họrọ ogologo oge.",
       "Malite oge ahụ ma rụọ ọrụ naanị na ọrụ ahụ.",
       "Mgbe ihe na-asachapụ uche gị, dekọọ ya kama ikwụsị ijikwa ya.",
       "N'ikpeazụ, tụnye ilekwasị anya gị ma dee ihe ị mezuru."
     ],
-    "durationLabel": "Ogologo Oge"
+    "durationLabel": "Ogologo Oge",
+    "logDistractionAriaLabel": "Dekọọ ihe dọpụrụ uche"
   },
   "ruminationTimer": {
     "title": "Ihe Ndekọ Oge Iche Echiche Ugboro Ugboro",
@@ -690,10 +1142,10 @@
     "sessionSavedDesc": "Ị na-ewu usoro iche echiche ahụike karịa.",
     "insightPlaceholder": "Ị nwetara nghọta ọ bụla? Nchegbu a bụ ihe ị nwere ike ime gbasara ya?",
     "thoughtPlaceholder": "Dee ihe dị n'uche gị...",
-    "howToSummary": "Nye onwe gị ikike iche echiche nchegbu gafere. Mana naanị maka oge edobere. Nke a na-ejide echiche ugboro ugboro kama ikwe ka o were ụbọchị gị dum.",
+    "howToSummary": "Nye nchegbu oge a tọrọ atọ. Mgbe oge ahụ gwụrụ, gaa n'ihu n'ụbọchị gị.",
     "howToSteps": [
       "Kpọọ aha echiche ma ọ bụ nchegbu kpọmkwem ị chọrọ ilekwasị anya na ya.",
-      "Malite ihe ndekọ oge ma kwere ka onwe gị cheezuo ya. Enweghị ikpe ikpe, enweghị idozi, naanị iche echiche.",
+      "Malite elekere ahụ ma cheghaa ya. Ekpela ikpe, edozila ya.",
       "Mgbe oge gwụsịrị, kwụsị ma dee nghọta ọ bụla tupu ị gaa n'ihu.",
       "Ọ bụrụ na nchegbu ahụ alaghachị emesịa, chetara onwe gị na ị nyewo ya oge ya."
     ],
@@ -749,7 +1201,7 @@
     "workThroughAnother": "Gafee nchegbu ọzọ",
     "toastSavedTitle": "Echekwara nnọkọ",
     "toastSavedDescription": "Echekwara echiche osisi nchegbu gị.",
-    "howToSummary": "Kewaa nchegbu n'ime ihe ị nwere ike ime gbasara ya ma ọ bụ ihe ị chọrọ ihapụ, site n'iji usoro osisi nchegbu izugbe.",
+    "howToSummary": "Kewaa nchegbu ka ọ bụrụ ihe i nwere ike ime ihe banyere ya ma ọ bụ ihe ị ga-ahapụ.",
     "howToSteps": [
       "Kpọọ aha nchegbu ị kwụsịrị na ya.",
       "Jụọ onwe gị: o nwere ihe m nwere ike ime n'ezie gbasara nke a?",
@@ -764,11 +1216,11 @@
     "whatHappenedHeading": "Gịnị mere?",
     "whatHappenedSubheading": "Naanị eziokwu, n'enweghị uru ị na-enye ya ugbu a.",
     "whatHappenedPlaceholder": "dịka, Ha azaghachighị ozi m / Enwetaghị m ọrụ ahụ / Ha kwuru mba mgbe m jụrụ",
-    "howToSummary": "Ajụjụ na-abụkarị na akụkọ gafere eziokwu. \"Ọ dịghị onye chọrọ m,\" \"Aga m anọgide naanị m mgbe niile.\" Nke a na-ekewapụ ihe mere n'akụkọ ahụ, mgbe ahụ nwaa ya.",
+    "howToSummary": "Ịjụ na-esokarị akụkọ, dịka \"ọ dịghị onye chọrọ m\". Kewapụ ihe merenụ na akụkọ ahụ, nwalezie ya.",
     "howToSteps": [
       "Kọwaa ihe mere n'ezie, n'akọwapụtaghị ya ugbu a.",
       "Chọpụta akụkọ uche gị na-agwa gị banyere ihe nke a pụtara.",
-      "Nwaa akụkọ ahụ: gịnị ka ị ga-agwa enyi n'ọnọdụ a? O nwere oge o mechaghị bụrụ eziokwu?"
+      "Nwalee akụkọ ahụ: gịnị ka ị ga-agwa enyi gị? Ọ̀ dịtụla mgbe ọ na-abụghị eziokwu?"
     ],
     "continueBtn": "Gaa n'ihu",
     "back": "Laghachi",
@@ -776,18 +1228,18 @@
     "theStorySubheading": "Gịnị ka nke a pụtara, n'uche gị, banyere gị ma ọ bụ ọdịnihu gị?",
     "theStoryPlaceholder": "dịka, Nke a pụtara na m erughị eru / Ọ dịghị onye ga-achọ m mgbe ọ bụla / M na-eme nke a ezighị ezi mgbe niile",
     "whatsTrueHeading": "Gịnị bụ eziokwu n'ezie?",
-    "whatsTrueSubheading": "Gịnị ka ị ga-agwa enyi n'ọnọdụ a kpọmkwem? O nwere oge akụkọ a na-echekwaghị?",
-    "whatsTruePlaceholder": "dịka, Otu ajụjụ anaghị akọ ajụjụ ọdịnihu niile. Nke a na-emerụ ahụ, nke ahụkwa adịghị eme ka akụkọ ahụ bụrụ eziokwu.",
+    "whatsTrueSubheading": "Gịnị ka ị ga-agwa enyi gị nọ n'ọnọdụ a?",
+    "whatsTruePlaceholder": "dịka, Otu ịjụ anaghị ekwu na ọzọ ga-eme.",
     "complete": "Emechara",
     "wellDone": "Nke ahụ chọrọ obi ike.",
-    "completeMessage": "Ajụjụ na-emerụ ahụ n'ihi na ọ dị gị mkpa, ọ bụghị n'ihi na akụkọ ahụ bụ eziokwu. Nwee obi ebere nye onwe gị ugbu a dịka ị ga-esi inwe ya nye onye ị hụrụ n'anya.",
+    "completeMessage": "Ịjụ na-afụ ụfụ n'ihi na ọ dị mkpa, ọ bụghị n'ihi na akụkọ ahụ bụ eziokwu. Meere onwe gị ebere ugbu a.",
     "workThroughAnother": "Gafee nke ọzọ",
     "toastSavedTitle": "Echekwara nhazigharị"
   },
   "sleepWindDown": {
     "title": "Idajụ Tupu Ụra",
-    "description": "Ndepụta mgbede nkenke dabere n'omume n'azụ ụzọ kachasị bara uru enweghị ọgwụ maka ụra na-adịghị mma.",
-    "howToSummary": "Nzọụkwụ ndị a agaghị edozi abalị njọ n'onwe ha, mana ime ha mgbe niile, ọtụtụ abalị, bụ ihe n'ezie na-enyere ahụ́ gị aka ịmụta mgbe ị ga-edajụ.",
+    "description": "Ndepụta mgbede dị mkpụmkpụ dabere n'àgwà ụra e gosiri na ọ na-arụ ọrụ.",
+    "howToSummary": "Otu abalị agaghị edozi ụra. Ime ihe ndị a n'ọtụtụ abalị na-akụziri ahụ gị mgbe ọ ga-adajụ.",
     "howToSteps": [
       "Gafee ndepụta abalị a tupu ị nwaa ihi ụra.",
       "Kaa ihe ọ bụla ị mezuru n'ezie. Akụkụ ya bara uru.",
@@ -795,7 +1247,7 @@
     ],
     "lastNightLabel": "Abalị gara aga",
     "stepsFollowed": "nzọụkwụ e soro",
-    "stillAwakeTip": "Ka na-amụ anya mgbe nkeji 20 gasịrị? Bilie, mee ihe dị jụụ n'ọkụ dị nro, laghachị mgbe ụra chọrọ ịba gị. Idina na-amanye ụra na-abụkarị ihe megidere ya.",
+    "stillAwakeTip": "Ị mụ anya ihe dịka nkeji 20? Bilie, mee ihe dị jụụ n'ìhè na-adịchaghị, lọghachi mgbe ụra na-atụ gị.",
     "doneRatio": "{{done}}/{{total}} n'abalị a",
     "saveBtn": "Chekwaa abalị a",
     "toastSavedTitle": "Echekwara",
@@ -824,7 +1276,7 @@
   },
   "anxietyCycle": {
     "title": "Usoro Nchegbu",
-    "description": "Nchegbu na-azụ onwe ya gafere usoro. Ịghọta usoro a bụ nzọụkwụ mbụ ikwụsị ya.",
+    "description": "Nchegbu na-azụ onwe ya site n'okirikiri. Ịhụ okirikiri ahụ na-enyere gị aka ịkwụsị ya.",
     "steps": {
       "trigger": {
         "label": "Ihe Na-akpali",
@@ -851,13 +1303,13 @@
     "tryTool": "Nwaa akụrụngwa",
     "cycleRepeatsNote": "↻ Usoro ahụ na-emegharị ma na-eto n'ime oge",
     "keyTakeawayLabel": "Isi Ihe Ị Ga-ebu",
-    "keyTakeawayText": "Izere na-enye izu ike oge nta mana mmerụ ogologo oge. Ikwụsị usoro ahụ pụtara ichee ihu egwu nke nta nke nta kama izere ya. nke a bụ ndabere nke ọgwụgwọ ihu egwu.",
+    "keyTakeawayText": "Izere ụjọ na-eweta ahụ efe ngwa ngwa mana ọ na-eme ka nchegbu gaa n'ihu. Iji nwayọọ nwayọọ chee ya ihu na-akwụsị okirikiri ahụ.",
     "tryThoughtChallengerBtn": "Nwaa Onye Na-agba Echiche Ọsọ →",
-    "howToSummary": "Nchegbu na-azụ onwe ya gafere usoro. Pịa ogo ọ bụla iji hụ ihe na-eme na ihe mere o ji anọgide na-aga.",
+    "howToSummary": "Pịa ogbo ọ bụla iji hụ ihe na-eme na ihe mere okirikiri ahụ ji aga n'ihu.",
     "howToSteps": [
       "Pịa ogo ọ bụla nke usoro ahụ iji gụọ ihe na-eme n'oge ahụ.",
       "Chọpụta ebe n'ime usoro ahụ ị na-ejidekarị.",
-      "Jiri akụrụngwa metụtara n'okpuru iji mee ka ị kwụsị usoro ahụ."
+      "Jiri ngwá ọrụ metụtara ya n'okpuru mụọ otú ị ga-esi kwụsịtụ okirikiri ahụ."
     ]
   },
   "cognitiveDistortions": {
@@ -910,7 +1362,7 @@
         "fix": "Tụlee nkọwa niile nwere ike ịdị, ọ bụghị naanị ịta onwe gị ụta."
       }
     ],
-    "howToSummary": "Ọnya iche echiche na-eme ka ọnọdụ dị njọ karịa ka ọ dị n'ezie. Pịa nke ọ bụla iji hụ ọmụmaatụ na ụzọ ị ga-eji gbanwee ya.",
+    "howToSummary": "Ọnyà echiche na-eme ka ihe dị njọ karịa otú ọ dị. Pịa otu iji hụ ihe atụ na ụzọ mgbapụ.",
     "howToSteps": [
       "Pịa mgbagọ echiche iji hụ ọmụmaatụ n'ezi ndụ otu o si ada n'isi gị.",
       "Gụọ nhazigharị a tụrụ aro n'akụkụ ya.",
@@ -969,7 +1421,7 @@
       "physical": "Anụ Ahụ́",
       "digital": "Dijitalụ"
     },
-    "howToSummary": "Oke na-arụ ọrụ naanị ma ị nwere okwu njikere tupu ị chọrọ ha. Dee oke ahụ na ihe odide nzaghachi ugbu a, ka ị dị jụụ.",
+    "howToSummary": "Dee ókè gị na okwu ị ga-eji ugbu a, ka obi dị gị jụụ.",
     "howToSteps": [
       "Họrọ mpaghara ndụ ị chọrọ oke.",
       "Dee oke ahụ n'onwe ya n'okwu dị mfe, doro anya.",
@@ -994,7 +1446,7 @@
         "placeholders": [
           "situation",
           "emotion",
-          "specific boundary"
+          "ókè a kapịrị ọnụ"
         ]
       },
       {
@@ -1032,7 +1484,7 @@
         "title": "Inye Nzaghachi Bara Uru",
         "script": "Achọpụtara m [omume kpọmkwem] ma achọrọ m ikekọrịta echiche m. Echere m na [nleba anya/mmetụta]. Gịnị bụ echiche gị? Enwere m ike ịnụ akụkụ gị.",
         "placeholders": [
-          "specific behavior",
+          "omume a kapịrị ọnụ",
           "observation/impact"
         ]
       },
@@ -1042,8 +1494,8 @@
         "title": "Ịrịọ Mgbaghara N'ezi Obi",
         "script": "Achọrọ m arịọ mgbaghara maka [omume kpọmkwem]. Ana m ahụ otu nke ahụ si emetụta gị, ana m anara ọrụ maka akụkụ m. Ekwenyere m [mgbanwe kpọmkwem]. Anyị nwere ike ikwu banyere otu anyị ga-esi gaa n'ihu?",
         "placeholders": [
-          "specific action",
-          "specific change"
+          "ihe omume a kapịrị ọnụ",
+          "mgbanwe a kapịrị ọnụ"
         ]
       },
       {
@@ -1054,11 +1506,11 @@
         "placeholders": [
           "emotion",
           "need",
-          "specific request"
+          "arịrịọ a kapịrị ọnụ"
         ]
       }
     ],
-    "howToSummary": "Ihe odide edeburu ede maka mkparịta ụka siri ike. Họrọ otu, mejupụta ebe efu maka ọnọdụ gị, ma jiri ya dịka ọ dị ma ọ bụ dịka ebe ị ga-amalite.",
+    "howToSummary": "Okwu edoziri edozi maka mkparịta ụka siri ike. Họrọ otu, dejupụta oghere, ma jiri ya otú ọ dị ma ọ bụ dịka mmalite.",
     "howToSteps": [
       "Chọgharịa site na ngalaba ma ọ bụ lelee ihe odide niile maka mkparịta ụka ị chọrọ.",
       "Pịa ihe odide iji meghee ya ma mejupụta akụkụ gbara ákà na nkọwa gị.",
@@ -1079,12 +1531,13 @@
     "saveButtonLabel": "Chekwaa",
     "savedButtonLabel": "Echekwara",
     "copiedButtonLabel": "Edepụtala!",
-    "copyToClipboardButtonLabel": "Depụta na Clipboard"
+    "copyToClipboardButtonLabel": "Depụta na Clipboard",
+    "closeTemplate": "Mechie ihe atụ okwu a"
   },
   "crisisCopingPlan": {
     "title": "Atụmatụ Iju Ihe Mberede",
     "description": "Mepụta atụmatụ nchekwa emere adaba gị maka oge siri ike.",
-    "introText": "Atụmatụ nchekwa haziri dabere n'ụdịdị Stanley-Brown. Mezuo nke a na ọgụgụ isi gị ma ọ bụ n'onwe gị.",
+    "introText": "Atụmatụ nchekwa nzọụkwụ site na nzọụkwụ. Dejupụta ya naanị gị ma ọ bụ gị na onye nduzi gị.",
     "warningSigns": "Ngosi Ịdọ Aka Ná Ntị",
     "copingStrategies": "Atụmatụ Iju Ihe",
     "trustedContacts": "Ndị A Tụkwasịrị Obi",
@@ -1123,7 +1576,7 @@
     "supportContactsTitle": "5. Ndị m nwere ike ịkpọtụrụ maka enyemaka",
     "supportContactsSubtitle": "Ndị mmadụ ị nwere ike ịkpọtụrụ mgbe ị chọrọ nkwado",
     "professionalsTitle": "6. Ndị ọkachamara & ahịrị mberede",
-    "professionalsSubtitle": "Ndị ọgụgụ isi, dọkịta, ahịrị mberede (Samaritans: 116 123)",
+    "professionalsSubtitle": "Ndị onye nduzi, dọkịta, ahịrị mberede (Samaritans: 116 123)",
     "environmentSafetyTitle": "7. Ime ka gburugburu dị nchekwa",
     "reasonsForLivingTitle": "8. Ihe kpatara m ga-adị ndụ",
     "saveSafetyPlanBtn": "Chekwaa atụmatụ nchekwa",
@@ -1134,7 +1587,15 @@
       "Tinye ndị mmadụ na ebe na-enyere gị aka inwe mmetụta nchigharị uche ma ọ bụ idozi onwe.",
       "Depụta ndị nkwado na ndị ọkachamara ka nọmba ha dị n'otu ebe.",
       "Chekwaa ya, laghachị melite ya mgbe ọ bụla ọnọdụ gị gbanwere."
-    ]
+    ],
+    "savedOnDevice": "Echekwala na ngwaọrụ a",
+    "savedOnDeviceBody": "I nwere ike imepe ya ebe a oge ọ bụla. A ga-etinye ya n'akaụntụ gị mgbe ọzọ i mepere ya n'ịntanetị.",
+    "removeItem": "Wepụ \"{{item}}\"",
+    "addItem": "Tinye na {{title}}",
+    "removeContact": "Wepụ \"{{name}}\"",
+    "removeProfessional": "Wepụ \"{{name}}\"",
+    "addSupportContact": "Tinye onye nkwado",
+    "addProfessional": "Tinye ọkachamara"
   },
   "innerCriticTranslator": {
     "title": "Onye Ntụgharị Nkatọ N'ime",
@@ -1166,7 +1627,7 @@
     "compassionateTranslationLabel": "Ntụgharị nwere obi ebere:",
     "tryThis": "Nwaa nke a:",
     "nextTip": "Ndụmọdụ na-esote",
-    "saveToLibrary": "Chekwaa n'Ọbá Akwụkwọ",
+    "saveToLibrary": "Chekwaa ntụgharị",
     "needInspiration": "Achọrọ mkpali? Nwaa ọmụmaatụ:",
     "yourKinderVocabulary": "Okwu Gị Dị Obiọma Karịa",
     "backToTranslator": "Laghachi na onye ntụgharị",
@@ -1176,7 +1637,7 @@
     "toastSavedDescription": "Agbakwunyere n'ọbá akwụkwọ okwu gị dị obiọma karịa.",
     "toastDeletedTitle": "Ehichapụrụ",
     "toastDeletedDescription": "Ewepụrụ ntụgharị.",
-    "howToSummary": "Mgbe onye nkatọ n'ime gị dara ụda, akụrụngwa a na-enyere gị aka ijide echiche siri ike ma degharịa ya n'olu dị obiọma karịa, bụ eziokwu.",
+    "howToSummary": "Jide echiche siri ike ma degharịa ya n'olu nwere obiọma ma zie karịa.",
     "howToSteps": [
       "Dee kpọmkwem ihe onye nkatọ n'ime gị na-ekwu.",
       "Jiri ndụmọdụ nduzi ma ọ bụrụ na ị kwụsịrị n'otu ebe banyere otu ị ga-esi zaghachi.",
@@ -1193,17 +1654,17 @@
     "emotionalTonePlaceholder": "Ụda mmetụta uche nke izu a. dịka nchegbu, olileanya karịa, ike gwụrụ…",
     "topicToExplore": "Isiokwu Iji Nyochaa",
     "topicToExplorePlaceholder": "Isiokwu, ihe, ma ọ bụ mmetụta ị chọrọ inyochaa karịa…",
-    "questionsForTherapist": "Ajụjụ Maka Ọgụgụ Isi",
+    "questionsForTherapist": "Ajụjụ Maka Onye nduzi",
     "questionsPlaceholder": "Ihe ọ bụla ị na-eche echiche ya ma ọ bụ chọrọ ịjụ…",
     "save": "Chekwaa",
     "saved": "Echekwara nkwado nnọkọ!",
     "digestHeading": "Nchịkọta Tupu Nnọkọ",
-    "digestSubheading": "Kwadebe maka nnọkọ ọgwụgwọ gị. ọgụgụ isi gị nwere ike ịhụ ndetu ndị a",
+    "digestSubheading": "Kwadebe maka nnọkọ ọgwụgwọ gị. onye nduzi gị nwere ike ịhụ ndetu ndị a",
     "lastSaved": "Echekwara ikpeazụ {{time}}",
     "weekEventsLabel": "Gịnị mere n'izu a?",
     "howFeltLabel": "Kedu ka ị dị n'ozuzu ya?",
     "bringToSessionLabel": "Gịnị ka ị chọrọ iwebata na nnọkọ gị?",
-    "questionsForTherapistLabel": "Ajụjụ maka ọgụgụ isi gị",
+    "questionsForTherapistLabel": "Ajụjụ maka onye nduzi gị",
     "savingBtn": "Na-echekwa…",
     "saveNotesBtn": "Chekwaa ndetu nkwado",
     "hidePreviousNotes": "Zoo ndetu gara aga ({{count}} echekwara)",
@@ -1213,11 +1674,11 @@
     "toastSavedTitle": "Echekwara nkwado nnọkọ",
     "toastSavedDescription": "Ndetu gị adịla njikere maka nnọkọ gị na-esote.",
     "toastSaveFailedTitle": "Enweghị ike ichekwa ndetu gị",
-    "howToSummary": "Dee ihe mere n'izu a na ihe ị chọrọ iwelite, ka ị banye na nnọkọ gị na-esote njikere kama ịnwa icheta ihe niile ozugbo.",
+    "howToSummary": "Detuo ihe mere n'izu a na ihe ị chọrọ ikwu, ka i wee bịa na njikere.",
     "howToSteps": [
       "Dekọọ ihe mere n'izu a na otu ha siri dị ka ha ka dị ọhụrụ.",
       "Dee otu ihe ị chọrọ iwelite karịa.",
-      "Tinye ajụjụ ọ bụla ị chọrọ ịjụ ọgụgụ isi gị.",
+      "Tinye ajụjụ ọ bụla ị chọrọ ịjụ onye nduzi gị.",
       "Chekwaa ya, gụọ ya ozugbo nnọkọ gị amalite."
     ]
   },
@@ -1258,14 +1719,15 @@
     "recentTriggersHeading": "Ihe na-akpali na-adịbeghị anya",
     "entryIntensity": "{{emotion}} · Ike Ya {{intensity}}/10",
     "emptyTitle": "Edekọbeghị ihe na-akpali ọ bụla.",
-    "emptySubtitle": "Isochi usoro na-enyere gị na ọgụgụ isi gị aka.",
-    "howToSummary": "Soro ihe na-akpali mmetụta uche siri ike, otu o siri dị ike, na otu ị zaghachiri. Usoro na-apụta ìhè ozugbo ị tụnyeere ntinye ole na ole.",
+    "emptySubtitle": "Isochi usoro na-enyere gị na onye nduzi gị aka.",
+    "howToSummary": "Detuo ihe kpalitere mmetụta siri ike na otú i si meghachi omume. Usoro na-apụta mgbe i dechara ugboro ole na ole.",
     "howToSteps": [
       "Dekọọ ọnọdụ ahụ ozugbo ị nwere ike emesịa, ka nkọwa ka dị ọhụrụ.",
       "Họrọ mmetụta ọ kpaliri ma tụnye otu o siri dị ike.",
       "Dee otu ị zaghachiri n'ezie. Ọ bụghị otu ị chọrọ ka ị zaghachiri.",
       "Nyochaa ntinye gara aga mgbe ụfọdụ iji chọpụta ihe na-akpalikarị ma ọ bụ nzaghachi bara uru."
-    ]
+    ],
+    "deleteEntryAriaLabel": "Hichapụ ndekọ"
   },
   "weeklyReflection": {
     "title": "Echiche Kwa Izu",
@@ -1289,7 +1751,7 @@
     "habitHint": "Omume kwa izu nkeji 5 nke na-eto ngwa ngwa.",
     "toastSavedTitle": "Echekwara echiche",
     "toastSavedDescription": "Ezigbo ọrụ ịtụgharị uche n'izu gị.",
-    "howToSummary": "Ntinye aka nkenke kwa izu na onwe gị (ihe gara nke ọma, ihe siri ike, na ihe ị ga-eme n'ụzọ dị iche) na-ewu ịmara onwe gị n'ime oge.",
+    "howToSummary": "Ihe gara nke ọma, ihe siri ike, na ihe ị ga-eme n'ụzọ dị iche. Obere ileghachi anya azụ kwa izu.",
     "howToSteps": [
       "Dee otu ma ọ bụ ihe abụọ gara nke ọma n'izu a.",
       "Dee ihe dị ka ọ siri ike.",
@@ -1310,7 +1772,7 @@
     "toastAddedTitle": "Agbakwunyere ihe ịma aka",
     "toastAddFailedTitle": "Enweghị ike ichekwa ihe ịma aka",
     "toastRemovedTitle": "Ewepụrụ ihe ịma aka",
-    "howToSummary": "Debe obere ihe ịma aka mmekọrịta, soro mgbalị gị, ma wuo ntụkwasị obi otu nzọụkwụ n'otu oge. Ebumnuche bụ omume, ọ bụghị izu okè.",
+    "howToSummary": "Tọọ obere ihe ịma aka n'etiti ndị mmadụ ma soro ha. Ọ bụ ịmụ ihe, ọ bụghị izu okè.",
     "howToSteps": [
       "Tinye obere ihe ịma aka mmekọrịta. Họrọ ọmụmaatụ ma ọ bụ dee nke gị.",
       "Tụnye otu o siri ike tupu ị nwaa ya.",
@@ -1329,7 +1791,7 @@
     "difficultyMedium": "Etiti",
     "difficultyHigh": "Elu",
     "saving": "Na-echekwa…",
-    "cancel": "Kagbuo",
+    "cancel": "Laghachi azụ",
     "orPickExample": "Ma ọ bụ họrọ ọmụmaatụ:",
     "loadingChallenges": "Na-ebubata ihe ịma aka gị…",
     "difficultyShort": "Ihe Isi Ike {{value}}/10",
@@ -1344,17 +1806,19 @@
   "coldReset": {
     "toastLoggedTitle": "Edekọrọ",
     "toastLogFailedTitle": "Enweghị ike idekọ nke a. Nhazigharị gị ka bara uru, mana anyị enweghị ike ichekwa ya",
-    "howToSummary": "Oyi na-ebelata ọbọ obi gị n'ime sekọnd site n'ịkpalite mmetụta anụ ahụ́ gị. Gafee nzọụkwụ atọ ndị ahụ n'usoro, ma ọ bụ wụlie gaa n'ihu site n'iji \"Nzọụkwụ na-esote\" mgbe ị dị njikere ịga n'ihu.",
+    "howToSummary": "Ihe oyi n'akpụkpọ ahụ gị nwere ike ibelata ọsọ obi gị ma mee ka mmetụta ahụ dị nro. Nzọụkwụ atọ; pịa \"Nzọụkwụ ọzọ\" iji gaa n'ihu n'oge.",
     "howToSteps": [
       "Fesaa ma ọ bụ jide ihe oyi n'ihu gị ma ọ bụ n'ụkwụ aka gị ruo oge nzọụkwụ ahụ zuru ezu.",
       "Jiri \"Nzọụkwụ na-esote\" iji gaa n'ihu tupu oge, ma ọ bụ kwere ka ihe ndekọ oge gwụsịa. Ha abụọ na-ebuga gị n'ihu.",
       "Mgbe nzọụkwụ ikpeazụ gasịrị, chọpụta iku ume gị tupu ị pịa \"Emechaala m\"."
-    ]
+    ],
+    "caution": "Mafee nzọụkwụ oyi ma ọ bụrụ na i nwere ọrịa obi, ọbara mgbali dị ala, ọrịa iri nri ma ọ bụ ọrịa oyi na-emetụta, belụsọ ma dọkịta gị kwuru na ọ dị nchekwa. Nzọụkwụ 3 dabara onye ọ bụla.",
+    "intro": "Mmiri dị jụụ nwere ike ibelata ọsọ obi gị ma mee ka mmetụta ahụ dị nro. Nzọụkwụ atọ, ihe dịka nkeji abụọ."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Enweghị ike ichekwa nke a. Ọ ka bara uru, mana anyị enweghị ike idekọ ya",
     "oneWordPlaceholder": "Otu okwu",
-    "howToSummary": "Itinye otu okwu na mmetụta uche na-edozi akụkụ ụbụrụ na-akpali ya. Họrọ okwu, nọnyere ya ntakịrị oge, mgbe ahụ kwuo otu ọ dị.",
+    "howToSummary": "Ịkpọ mmetụta aha na-enyere ya aka ịdajụ. Họrọ otu okwu, kwụsịtụ, kwuzie otú ọ dị gị.",
     "howToSteps": [
       "Pịa otu n'ime okwu atụrụ aro, ma ọ bụ pịnye nke gị.",
       "Kwuo ahịrịokwu ahụ na onwe gị ma kwere ka okwu ahụ dịrị n'enweghị ịnwa idozi ya.",
@@ -1392,7 +1856,7 @@
     "save": "Chekwaa",
     "saved": "Echekwara akwụkwọ!",
     "history": "Akụkọ",
-    "howToSummary": "Dabere na ụdịdị Ọgo Mgbanwe, akwụkwọ a na-enyere gị aka ịchọpụta kpọmkwem ebe ị nọ na mgbanwe, ka ị were nzọụkwụ eziokwu na-esote kama ịnwa ịga n'ihu nke bụ anya dị anya.",
+    "howToSummary": "Chọta ebe i ruru na mgbanwe, ka i mee nzọụkwụ ọzọ dabara gị kama nke dị oke anya n'ihu.",
     "howToSteps": [
       "Kọwaa mgbanwe kpọmkwem ị na-aga na ya.",
       "Họrọ ogo dabara eziokwu n'ebe ị nọ ugbu a. Ọ bụghị ebe ị chọrọ ịnọ.",
@@ -1401,7 +1865,7 @@
     ]
   },
   "common": {
-    "cancel": "Kagbuo",
+    "cancel": "Laghachi azụ",
     "save": "Chekwaa",
     "back": "Laghachi",
     "next": "Na-esote",
@@ -1482,7 +1946,7 @@
       "lowDesc": "Azịza gị na-egosi na ihe ka na-aka nchịkwa ugbu a.",
       "moderateDesc": "Nrụgide eziokwu na-egosi. Kwesịrị mgbanwe nta tupu ọ bawanye.",
       "highDesc": "Nke a bụ ọtụtụ ị na-ebu. Nzọụkụ ndị a kwesịrị na ị ga-eme ha, ọ bụghị naanị ịgụ ha.",
-      "criticalDesc": "Azịza gị na-akọwa ogo nrụgide siri ike iji nọgide na ya. Biko tụlekwa ikwu na ọgụgụ isi gị ma ọ bụ onye ọkachamara ọzọ banyere nke a."
+      "criticalDesc": "Ibu ruru otu a siri ike ịga n'ihu ibu. Biko gwa onye nduzi gị ma ọ bụ ọkachamara ọzọ banyere ya."
     },
     "recommendations": {
       "overload": [
@@ -1505,7 +1969,7 @@
         "Nke a bụ ọkọlọtọ ime mgbanwe dị ukwuu. anwala n'onwe gị naanị"
       ]
     },
-    "howToSummary": "Nyocha a na-atụ ike ọgwụgwụ gafere akụkụ atọ ka ị hụ ihe n'ezie na-akpali ya, ọ bụghị naanị na ike ọgwụgwụ dị gị.",
+    "howToSummary": "Nyochaa ike ọgwụgwụ n'akụkụ atọ iji hụ ihe na-ebute ya.",
     "howToSteps": [
       "Zaa eziokwu dabere n'otu ị siri nwee mmetụta na-adịbeghị anya, ọ bụghị otu ị chere na ị kwesịrị inwe.",
       "Gafee ajụjụ itoolu niile. Nke ọ bụla na-aba n'otu n'ime akụkụ atọ n'okpuru.",
@@ -1513,32 +1977,33 @@
       "Mezie ya mgbe ụfọdụ ma lelee akụkọ gị iji hụ ma ihe na-emelite."
     ],
     "recommendationsBasedOn": "Dabere nke ukwuu na akara {{dimension}} gị. Ebe ahụ bụ ebe ndị a ga-enyere aka karịa.",
-    "recommendationsBalanced": "Mpaghara atọ gị gbara ohere nke ọma, ya mere ndị a na-ekpuchi ntakịrị ihe niile."
+    "recommendationsBalanced": "Mpaghara atọ gị gbara ohere nke ọma, ya mere ndị a na-ekpuchi ntakịrị ihe niile.",
+    "savedTitle": "Echekwala nyocha"
   },
   "tippSkillTool": {
-    "title": "Nka TIPP. Nhazi DBT",
-    "description": "TIPP na-elekwasị anya na anụ ahụ́ gị iji belata ngwa ngwa mmetụta uche na-eju mmadụ. Họrọ usoro.",
+    "title": "Nka TIPP",
+    "description": "Ụzọ anọ dị ngwa e ji ahụ eme iji belata mmetụta siri ike. Họrọ otu.",
     "techniques": {
       "temperature": {
         "label": "Okpomọkụ",
-        "tagline": "Mee ka akwara ahụ́ gị dị oyi ngwa ngwa",
+        "tagline": "Mmiri dị jụụ iji belata ọsọ ihe",
         "steps": [
-          "Jupụta efere nwere mmiri oyi ma ọ bụ jide ice pack.",
-          "Kuo ume miri emi ma jide ya (ọ bụrụ na ọ dị mfe).",
-          "Tinye ihu gị n'ime mmiri oyi ruo sekọnd 30, MA Ọ BỤ jide ice pack n'ihu/ụkwụ aka gị.",
-          "Lekwasị anya na mmetụta anụ ahụ́. oyi na-akarị ike mmetụta uche.",
-          "Mezie ugboro 2–3 dịka achọrọ."
+          "Nke mbụ: mafee nke a ma ọ bụrụ na i nwere ọrịa obi, ọbara mgbali dị ala, ọrịa iri nri ma ọ bụ ọrịa oyi na-emetụta, belụsọ ma dọkịta gị kwuru na ọ dị nchekwa.",
+          "Gbanye mmiri dị jụụ n'efere, ma ọ bụ jiri ákwà dị jụụ na-ede mmiri ma ọ bụ ihe oyi e ji ákwà kechie.",
+          "Hulata n'ihu ma jiri mmiri dị jụụ ma ọ bụ ákwà metụ ihu gị ruo sekọnd 15 ruo 30. Na-eku ume otú i si eku na mbụ.",
+          "Chọpụta otú ọ jụrụ gị oyi. Nye ọtụtụ mmadụ, ọ na-ebelata ọsọ obi ma mee ka mmetụta ahụ dị nro.",
+          "Zuo ike, megharịazie ya otu ugboro ma ọ bụ abụọ ma ọ bụrụ na ọ na-enyere aka."
         ]
       },
       "intense-exercise": {
         "label": "Mmega Ahụ Siri Ike",
         "tagline": "Gbaa ike mmetụta uche ọkụ",
         "steps": [
-          "Họrọ mmegharị siri ike: ịwụli elu, ịgba ọsọ n'otu ebe, mgbalị aka, ma ọ bụ ịrịgo steepụ ngwa ngwa.",
-          "Mee ya ike gị niile ruo nkeji 20. ma ọ bụ opekata mpe nkeji 5 ma ọ bụrụ na 20 ekwe omume.",
+          "Họrọ mmegharị ahụ dị nchekwa maka ahụ gị: ije ọsọ ọsọ, steepụ, ịgba egwú ma ọ bụ ịgba ọsọ n'otu ebe.",
+          "Megharịa ahụ ngwa ngwa nke ga-eme ka obi gị kụwanye ngwa, ruo nkeji ole na ole ma ọ bụ ruo 20 ma ọ bụrụ na ọ dị gị mma.",
           "Lekwasị anya n'iku ume gị na ahụ́ gị, ọ bụghị mmetụta uche ahụ.",
-          "Mgbe emechaa: nwayọọ belata ya, setịpụ, ṅụọ mmiri.",
-          "Chọpụta ka ike mmetụta uche gị gbanwere."
+          "E mechaa, jiri nwayọọ nwayọọ belata ọsọ, setịa ahụ gị ma ṅụọ mmiri.",
+          "Kwụsị ozugbo ma ọ bụrụ na igbe obi na-afụ gị ụfụ, ọ na-adị gị ka ị̀ ga-ada n'amaghị onwe gị, ma ọ bụ na iku ume na-esiri gị ike n'ụzọ a na-ahụtụbeghị. Nweta enyemaka ahụike ma ọ bụrụ na ọ dajụghị."
         ]
       },
       "paced-breathing": {
@@ -1584,19 +2049,22 @@
     "useAnotherTechnique": "Jiri usoro ọzọ",
     "toastSaved": "Echekwara nnọkọ TIPP",
     "toastSaveFailed": "Enweghị ike ichekwa. nwaa ọzọ",
-    "howToSummary": "TIPP na-eji anụ ahụ́ gị ebelata mmetụta uche na-eju mmadụ ngwa ngwa. Họrọ otu usoro ma soro ya ruo ọgwụgwụ.",
+    "howToSummary": "Họrọ otu usoro ma mee ya ruo ọgwụgwụ.",
     "howToSteps": [
       "Họrọ usoro dabara ihe ị nwere ugbu a.",
       "Tụnye otu mmetụta ahụ siri ike tupu ị malite.",
       "Soro nzọụkwụ maka usoro ahụ.",
       "Tụnye ike ya ọzọ mgbe emechaa iji hụ ihe gbanwere."
-    ]
+    ],
+    "breatheIn": "Kuru ume",
+    "breatheHold": "Jide",
+    "breatheOut": "Kupụ ume"
   },
   "attachmentStylesGuide": {
     "title": "Ụdị Njikọ",
-    "description": "Otu ị mụtara ijikọ na mbụ ndụ gị na-akpụzi usoro mmekọrịta gị taa. Ịmata ya bụ nzọụkwụ mbụ ịgbanwe.",
+    "description": "Otú ị mụtara ijikọ na ndị mmadụ na mmalite ndụ na-akpụ mmekọrịta gị ugbu a.",
     "keyTakeawayLabel": "Isi Ihe Ị Ga-ebu",
-    "keyTakeaway": "Ụdị njikọ anaghị adịgide kpamkpam. Site na mmata na omume. na-abụkarị n'ọgwụgwọ. ị nwere ike iwu njikọ \"nchekwa e nwetara\" n'ime oge. Ọtụtụ mmadụ na-egosi ngwakọta ụdị dabere n'ọnọdụ.",
+    "keyTakeaway": "Ụdị ndị a na-agbanwe agbanwe. Site na mmata na omume, ọtụtụ mgbe na ọgwụgwọ, i nwere ike inwekwu obi iru ala na mmekọrịta. Ọtụtụ mmadụ bụ ngwakọta.",
     "styles": {
       "secure": {
         "name": "Nchekwa",
@@ -1639,19 +2107,19 @@
         ]
       }
     },
-    "howToSummary": "Otu ị mụtara ijikọ na mbụ ndụ gị na-akpụzi usoro mmekọrịta gị ugbu a. Pịa ụdị ọ bụla iji hụ njirimara ya.",
+    "howToSummary": "Pịa ụdị ọ bụla iji hụ àgwà ya.",
     "howToSteps": [
       "Pịa ụdị njikọ ọ bụla iji gụọ usoro isi ya na njirimara ya.",
-      "Chọpụta ụdị ndị dị gị ka ha kacha yie gị. Ọtụtụ mmadụ bụ ngwakọta dabere na mmekọrịta.",
+      "Chọpụta ụdị ndị yiri gị. Ọtụtụ mmadụ bụ ngwakọta.",
       "Jiri nke a dịka ebe ị ga-amalite ịghọta onwe gị, ọ bụghị akara na-agbanwe agbanwe."
     ]
   },
   "stressResponseExplainer": {
     "title": "Nzaghachi Nrụgide",
-    "description": "Akwara ahụ́ gị nwere nzaghachi akpaghị aka anọ maka ihe egwu ọ matara. Ọ nweghị nke \"ezighị ezi\". ha bụ atụmatụ ndụ.",
+    "description": "Ahụ gị nwere ụzọ anọ o si emeghachi omume n'ihe egwu na-akpaghị aka. O nweghị nke dị njọ. Ha bụ ụzọ isi lanarị.",
     "signsOf": "Ngosi nzaghachi {{name}}:",
     "keyTakeawayLabel": "Isi Ihe Ị Ga-ebu",
-    "keyTakeaway": "Nzaghachi ndị a bụ akpaghị aka. ahụ́ gị na-agba mbọ ichebe gị. Mmụta ịmata nzaghachi ị na-akpagharị na-enyere gị aka ịhọrọ nzaghachi nwere ebumnuche karịa.",
+    "keyTakeaway": "Mmeghachi omume ndị a na-abịa na-akpaghị aka: ahụ gị na-echekwa gị. Ịmara nke gị na-abụkarị na-enyere gị aka ịhọrọ ihe ị ga-eme ọzọ.",
     "tryTipp": "Nwaa Nka TIPP maka nhazi →",
     "responses": {
       "fight": {
@@ -1695,7 +2163,7 @@
         ]
       }
     },
-    "howToSummary": "Akwara ahụ́ gị nwere nzaghachi akpaghị aka anọ maka ihe egwu ọ matara. Pịa nke ọ bụla iji hụ ngosi ya ma mụta nke ị na-akpagharịkarị.",
+    "howToSummary": "Pịa mmeghachi omume ọ bụla iji hụ ihe na-egosi ya ma mata nke gị na-abụkarị.",
     "howToSteps": [
       "Pịa nzaghachi ọ bụla iji hụ ngosi ya.",
       "Chọpụta nke dị gị ka ọ kacha amara maka gị n'oge nrụgide.",
@@ -1704,9 +2172,9 @@
   },
   "windowOfToleranceExplainer": {
     "title": "Oghere Ndidi",
-    "description": "Akwara ahụ́ gị nwere \"oghere\" ebe ị nwere ike iju nrụgide. N'èzí oghere a, ị na-enwe nhazi efu.",
+    "description": "E nwere ókè ị nwere ike idi nrụgide n'ime ya. Mgbe ị pụrụ na ya, ị na-adị oke n'elu elu ma ọ bụ mechie onwe gị.",
     "keyTakeawayLabel": "Isi Ihe Ị Ga-ebu",
-    "keyTakeaway": "Mmerụ ahụ́, nrụgide, na ụra erughị eru na-ebelata oghere gị. Ọgwụgwọ, nka nhazi, na ilekọta onwe na-agbasa ya. Ebumnuche abụghị ịhapụ oghere gị mgbe ọ bụla. ọ bụ ịlaghachị ngwa ngwa.",
+    "keyTakeaway": "Nrụgide, mmerụ obi na ụra ezughị ezu na-eme ka ókè ahụ dị warara. Izu ike, ọgwụgwọ na nka na-eme ka obi dajụọ na-eme ka ọ sara mbara. Ebumnuche ya bụ ịlaghachi ngwa ngwa karịa, ọ bụghị ịghara ịpụ ma ọlị.",
     "tryBreathing": "Nwaa mmega ahụ iku ume & idozi onwe →",
     "zones": {
       "hyperarousal": {
@@ -1746,7 +2214,7 @@
         "regulation": "Mmegharị, mkpali mmetụta anụ ahụ́, mgbanwe okpomọkụ"
       }
     },
-    "howToSummary": "Akwara ahụ́ gị nwere mpaghara ebe ị nwere ike iju nrụgide nke ọma. Gụọ mpaghara ọ bụla iji mata mgbe ị hapụrụ ya na ihe na-enyere gị aka ịlaghachị.",
+    "howToSummary": "Gụọ mpaghara ọ bụla iji chọpụta mgbe ị pụrụ n'ókè ahụ na ihe na-enyere gị aka ịlaghachi.",
     "howToSteps": [
       "Gụọ mpaghara atọ niile iji ghọta ókè ya zuru oke.",
       "Chọpụta mpaghara ị nọ ugbu a.",
@@ -1756,14 +2224,14 @@
   "urgeSurfingTimer": {
     "title": "Ihe Ndekọ Oge Igafe Mmanye",
     "activeTitle": "Igafe Mmanye",
-    "description": "Mmanye na-arịgo elu ma gafee n'ime nkeji 15–20. Akụrụngwa a na-eduzi gị gafe ebili mmiri ahụ kama ime ihe gbasara ya.",
+    "description": "Agụụ ime ihe na-arị elu ma gafee n'ihe dịka nkeji 15 ruo 20. Soro ebili mmiri ahụ kama ime ihe ọ chọrọ.",
     "whatUrge": "Kedu mmanye ị na-enwe?",
     "urgePlaceholder": "dịka, Mmanye ịṅụ ọgwụ, mmanye ịchọgharị ngwa ọnụ ọgụgụ, mmanye ikewapụ onwe…",
     "howIntenseNow": "Olee ka o siri ike ugbu a? ({{intensity}}/10)",
     "barelyNoticeable": "0. Erughị ihe a ga-ahụ",
     "overwhelming": "10. Na-eju mmadụ",
     "howItWorksLabel": "Otu igafe mmanye si arụ ọrụ:",
-    "howItWorksDesc": "Ị na-ele mmanye ahụ anya dịka ebili mmiri. n'alụsoghị ya ọgụ ma ọ bụ inye ya onwe gị. Ọkpụkpọ ọnụ nduzi na-apụta kwa nkeji 3 iji nyere gị aka ịnọgide n'oge a. Ọtụtụ mmanye na-efu ike ha dị elu n'ime nkeji 15.",
+    "howItWorksDesc": "Lelee agụụ ahụ anya dịka ebili mmiri, na-alụsoghị ya ọgụ ma ọ bụ kwenyere ya. Ozi ncheta na-apụta kwa nkeji 3. Ọtụtụ agụụ na-ebelata n'ime nkeji 15.",
     "startSurf": "Malite igafe mmanye nkeji 15",
     "pause": "Kwụsị Nwa Oge",
     "resume": "Gaa n'ihu",
@@ -1775,7 +2243,7 @@
     "saveFinish": "Chekwaa & mezuo",
     "saving": "Na-echekwa…",
     "surfedTheWave": "Ị gafere ebili mmiri ahụ.",
-    "intensityDropped": "Ike mmanye belatara site n'akara {{points}}. Nke ahụ bụ akwara ahụ́ gị na-egosi na ọ nwere ike iju ya.",
+    "intensityDropped": "Agụụ ahụ jiri akara {{points}} belata. I diri ya ruo ọgwụgwụ.",
     "stayedWithDiscomfort": "Ị nọnyeere ihe mgbu ahụ n'emeghị ihe gbasara ya. Nke ahụ bụ omume ahụ.",
     "startNewSession": "Malite nnọkọ ọhụrụ",
     "toastSaved": "Echekwara nnọkọ. ezigbo ọrụ",
@@ -1786,7 +2254,7 @@
       "p2": "Mmanye dị ka ebili mmiri. ha na-ebili, na-eru elu, ma na-agafe. Ị bụ ọnụ mmiri, ọ bụghị ebili mmiri ahụ.",
       "p3": "Chọpụta mmanye ahụ n'ekpeghị ya ikpe. Ọ bụ ozi, ọ bụghị iwu.",
       "p4": "Ị gafeela ọkara ya. Ọtụtụ mmanye na-eru elu n'etiti nkeji 5–10. Chọpụta ma ọ na-agbanwe.",
-      "p5": "Ị abụghị mmanye gị. Oghere dị n'etiti mmetụta ahụ na omume ahụ. Ị nọ n'oghere ahụ."
+      "p5": "Ị bụghị agụụ gị. E nwere oghere n'etiti mmetụta na omume."
     },
     "howToSteps": [
       "Chọpụta mmanye ahụ n'emeghị ihe gbasara ya.",
@@ -1796,7 +2264,7 @@
   },
   "relapsePreventionPlan": {
     "title": "Atụmatụ Mgbochi Ịdaghachi Azụ",
-    "description": "Chọpụta ihe egwu gị ma wuo atụmatụ iji nọgide n'ụzọ. Nyochaa nke a mgbe niile na ọgụgụ isi gị.",
+    "description": "Mara ihe ize ndụ gị ma nwee atụmatụ ịnọgide n'ụzọ. Gị na onye nduzi gị lebaa ya anya.",
     "commitmentsLabel": "Nkwenye M",
     "commitmentsSubtitle": "Gịnị ka ị na-ekwe nkwa? Dee ya n'okwu nke gị.",
     "commitmentsPlaceholder": "dịka, Ekwenyere m ịkpọtụrụ onye tupu ihe ka njọ...",
@@ -1822,16 +2290,18 @@
       "supportContacts": {
         "title": "Netwọk Nkwado M",
         "subtitle": "Ndị mmadụ nwere ike inyere aka mgbe ihe siri ike",
-        "placeholder": "dịka, Ọgụgụ isi m, ezigbo enyi m Sarah..."
+        "placeholder": "dịka, Onye nduzi m, ezigbo enyi m Sarah..."
       }
     },
-    "howToSummary": "Chọpụta ihe egwu gị tupu ha aghọọ ịdaghachi azụ, ma nwee atụmatụ njikere maka oge ị chọrọ ya.",
+    "howToSummary": "Hụ ihe ize ndụ gị n'oge ma nwee atụmatụ dị njikere.",
     "howToSteps": [
       "Depụta ihe na-akpali gị na ngosi ịdọ aka ná ntị mbụ n'eziokwu, ọbụlagodi ndị nta.",
       "Dee atụmatụ iju ihe ị nwere ike iji n'ezie n'oge ahụ, ọ bụghị naanị n'echiche.",
       "Tinye ndị mmadụ ị nwere ike ịkpọtụrụ, ma kwee nkwa ime ya tupu ihe ka njọ.",
-      "Nyochaa atụmatụ a mgbe niile na ọgụgụ isi gị ma melite ya ka ị na-amụtakwu banyere onwe gị."
-    ]
+      "Nyochaa atụmatụ a mgbe niile na onye nduzi gị ma melite ya ka ị na-amụtakwu banyere onwe gị."
+    ],
+    "removeItem": "Wepụ \"{{item}}\"",
+    "addItem": "Tinye na {{title}}"
   },
   "needFinder": {
     "showMe": "Gosi m",
@@ -1841,8 +2311,8 @@
   },
   "stabilitySprint": {
     "meta": {
-      "title": "Ọsọ Ịdị Kwụ Aka Ụbọchị 7",
-      "description": "Wuo ntọala ahụike uche gị n'ime ụbọchị 7"
+      "title": "Otu izu iji pụta n'ebe ị kpọchiri",
+      "description": "Mmemme ụbọchị 7 i nwere ike ịhọrọ: otu ajụjụ na otu nzọụkwụ bara uru kwa ụbọchị."
     },
     "dashboard": "Dashboard",
     "back": "Laghachi",
@@ -1875,7 +2345,7 @@
       },
       "2": {
         "title": "Njikwa iku ume n'okpuru nrụgide",
-        "subtitle": "Iku ume 4-7-8 nduzi nwere ihe ndekọ oge"
+        "subtitle": "Iku ume nwayọọ: kuru ruo anọ, kupụ ruo isii"
       },
       "3": {
         "title": "Jide echiche ahụ",
@@ -1897,6 +2367,34 @@
         "title": "Echiche ọganihu",
         "subtitle": "Nyochaa izu gị ma mee mmemme"
       }
+    },
+    "plain": {
+      "backHome": "Laghachi na Mbido",
+      "doneLabel": "Emechara",
+      "courseTitle": "Otu izu iji pụta n'ebe ị kpọchiri",
+      "toastDone": "Nọgide na-eji nka ndị a na Mmega kwa ụbọchị.",
+      "subtitlePractical": "Otu nzọụkwụ bara uru kwa ụbọchị, maka ihe ị na-eche ihu.",
+      "builtAround": "E wuru ya gburugburu ihe ị họọrọ",
+      "changeAreas": "Gbanwee ndị a",
+      "noAreasTitle": "Gwa anyị ihe ị chọrọ enyemaka na ya",
+      "noAreasBody": "Họrọ ihe dị gị n'uche, a ga-ahazikwa ụbọchị ọ bụla dabere na ya. I nwekwara ike ịmalite n'ahọrọghị.",
+      "chooseAreas": "Họrọ ihe ndị ị ga-elekwasị anya",
+      "forArea": "Maka: {{area}}",
+      "doneTitle": "I mechaala izu mbụ gị",
+      "doneBodyPractical": "Ị kpọọla ihe na-eme aha, mee atụmatụ maka oge kacha sie ike, nwalee echiche na-eme ka ọ gaa n'ihu, depụta ihe na-akpalite ya ma mụọ iji olu ziri ezi karịa. Ihe a ga-elekwasị anya taa na-esi ebe a gaa n'ihu, otu obere nzọụkwụ kwa ụbọchị.",
+      "toFocus": "Gaa na Ihe a ga-elekwasị anya taa",
+      "toPractice": "Gaa na Mmega kwa ụbọchị",
+      "youWrote": "Ihe i dere n'izu a",
+      "introPractical": "Ụbọchị asaa, ihe dịka nkeji ise kwa ụbọchị. Ụbọchị ọ bụla na-ajụ otu ajụjụ banyere ihe ị na-eche ihu n'ezie ma na-enye gị otu ihe bara uru ị ga-eme banyere ya, otú onye nduzi ahụike uche ga-esi mee. Mee otu, lọghachizie echi maka nke ọzọ.",
+      "start": "Malite ụbọchị 1",
+      "dayDone": "Emechara ụbọchị {{day}}",
+      "comeBackFor": "Echi, ụbọchị {{day}}: {{title}}",
+      "tomorrowFor": "Echi bụ maka: {{area}}",
+      "tomorrowQuestion": "Ajụjụ nke echi",
+      "untilThenLabel": "Site ugbu a ruo mgbe ahụ",
+      "comeBackHint": "Ụbọchị ọ bụla na-emepe awa 24 mgbe nke bu ya ụzọ gasịrị.",
+      "todayFor": "Taa bụ maka: {{area}}",
+      "weekFor": "Izu a dị maka: {{areas}}"
     }
   },
   "toolkitPage": {
@@ -1906,7 +2404,7 @@
     },
     "backAriaLabel": "Laghachi",
     "heading": "Akpa Akụrụngwa",
-    "intro": "Ihe niile bara uru n'otu ebe. Kọwaa ihe ị na-agafe, anyị ga-emeghe nke ziri ezi.",
+    "intro": "Ihe niile bara uru n'otu ebe, ahaziri dịka mgbe ị chọrọ ya.",
     "finder": {
       "heading": "Gwa anyị nkenke ihe ị na-agafe",
       "placeholder": "Ahịrịokwu otu ma ọ bụ abụọ ezuru, dịka, echiche na-aga ngwa ngwa tupu ụra, ma ọ bụ ịtụ egwu ọrụ echi",
@@ -1923,7 +2421,11 @@
     "skillsHeading": "Nka",
     "skillsIntro": "Ihe ị na-emegharị karịa otu ugboro. Ha chọrọ imegharị karịa otu ugboro, na-adịkwa mfe ka ị na-alaghachi na ha.",
     "mainAriaLabel": "Akpa Akụrụngwa",
-    "skillMeta": "{{duration}} nkeji · megharịa ọzọ"
+    "skillMeta": "{{duration}} nkeji · megharịa ọzọ",
+    "titlePlain": "Akpa Ngwá Ọrụ",
+    "tabExercises": "Mmega",
+    "tabExercisesHint": "Nka dịka isiokwu siri dị",
+    "subtitleSkills": "Nka ị ga-ewulite n'etiti oge siri ike."
   },
   "saveAsMoment": {
     "button": "Gbanwee ya ka ọ bụrụ echiche Moment",
@@ -1931,12 +2433,12 @@
   },
   "newExercises": {
     "vagusReset": {
-      "summary": "Usoro dabere n'anụ ahụ́ nkenke na-agwa akwara ahụ́ gị na nchekwa dị: iku ume na-apụ nwayọọ, ịgụ egwu, ileba anya n'ime ụlọ na nsetịpụ olu nwayọọ.",
+      "summary": "Ikupụ ume nwayọọ, ịmụ ude, ile anya gburugburu na ịsetị olu nwayọọ iji nyere ahụ gị aka inwe mmetụta nchekwa.",
       "howTo": [
-        "Kuru ume site n'imi gị, mgbe ahụ were nkeji iku ume nta nke abụọ, mgbe ahụ kupụ ume nwayọọ site n'ọnụ gị. Mezie ya ugboro atọ.",
+        "Were imi gị kuru ume, kurutụkwuo obere ikuku ọzọ, kupụzie nwayọọ nwayọọ. Ugboro atọ.",
         "Gụọ otu ụda dị ala, kwụ aka maka otu ogologo ikupu ume. Nwee mmetụta ịma jijiji n'obi na akpịrị gị.",
-        "Tụgharịa isi gị nwayọọ ma kwere ka anya gị zuru ike n'elu ihe ise gburugburu gị. Chọpụta na ị nọ ebe a, ugbu a.",
-        "Jikọta mkpịsị aka gị n'azụ isi gị ma lee n'otu akụkụ naanị anya gị ruo sekọnd 30, mgbe ahụ akụkụ nke ọzọ."
+        "Jiri nwayọọ tụgharịa isi gị ma lee ihe ise gbara gị gburugburu.",
+        "Kpakọta mkpịsị aka gị n'azụ isi gị. Were naanị anya gị lee otu akụkụ ruo sekọnd 30, leekwa akụkụ nke ọzọ."
       ],
       "fields": {
         "before": {
@@ -1972,7 +2474,7 @@
       }
     },
     "taskDeescalator": {
-      "summary": "Mgbe ọrụ dị ka ọ buru ibu ịmalite, belata ya ruo mgbe nzọụkwụ mbụ ya na-ewe nkeji abụọ ma ọ bụ erubeghị ya. Baara ADHD, mmụọ dị ala na ihe na-eju mmadụ uru.",
+      "summary": "Belata ọrụ ruo mgbe nzọụkwụ mbụ na-ewe nkeji abụọ ma ọ bụ ihe na-erughị ya.",
       "howTo": [
         "Kpọọ aha ọrụ ị na-azerekarị.",
         "Chọpụta ihe na-eme ka ọ sie ike ịmalite.",
@@ -2023,6 +2525,7 @@
       "grief": "Iru újú na mfu",
       "sleep": "Ụra",
       "burnout": "Ike ọgwụgwụ ọrụ"
-    }
+    },
+    "all": "Niile"
   }
 }

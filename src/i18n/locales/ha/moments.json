@@ -5,34 +5,55 @@
     "ground": "Kwantar da Hankali",
     "faraway": "Nesa",
     "anger": "Fushi",
-    "grief": "Baƴin Ciki na Rashi",
+    "grief": "Baƙin Ciki na Rashi",
     "cant_sleep": "Ba Zan Iya Barci Ba",
     "numb": "Rashin Jin Kome",
     "anxious": "Damuwa",
     "overthinking": "Tunani Mai Yawa",
-    "low": "Ƴasa",
+    "low": "Ƙasa",
     "lonely": "Kaɗaici",
-    "panicky": "Firgita"
+    "panicky": "Firgita",
+    "racing_heart": "Bugun zuciya da sauri",
+    "restless": "Rashin natsuwa",
+    "self_doubt": "Shakkar kai",
+    "sensory_overload": "Yawan sauti, haske ko taɓawa",
+    "fear-of-failure": "Tsoron gazawa",
+    "saying-no": "Cewa a'a",
+    "rest-guilt": "Jin laifi saboda hutu",
+    "feeling-stuck": "Jin makalewa",
+    "starting-again": "Sake farawa",
+    "not-enough": "Rashin yin isasshe",
+    "disappointing-people": "Tsoron ɓata wa mutane rai",
+    "all-or-nothing": "Tunanin komai ko babu",
+    "too-hard-on-yourself": "Tsananta wa kai",
+    "overthinking-exhaustion": "Gajiya daga tunani mai yawa",
+    "control-everything": "Ƙoƙarin sarrafa komai",
+    "asking-for-help": "Neman taimako",
+    "life-figured-out": "Matsin lambar jadawalin rayuwa",
+    "ashamed": "Jin kunya",
+    "tearful": "Jin kamar zan yi kuka",
+    "dreading": "Fargabar wani abu",
+    "guilty": "Jin laifi"
   },
   "grid": {
     "eyebrow": "Right now",
-    "subtitle": "Babu laifi a taɴa kawai.",
+    "subtitle": "Babu laifi a taɓa kawai.",
     "tileSpiralling": "Ina faɗawa cikin zagayowa",
     "tileOverwhelmed": "An mamaye ni",
-    "tileGround": "Ina buƴatar natsuwa",
+    "tileGround": "Ina buƙatar natsuwa",
     "tileFaraway": "Ina jin nesa",
     "tileAngry": "Ina fushi",
-    "tileGrieving": "Ina baƴin ciki na rashi",
+    "tileGrieving": "Ina baƙin ciki na rashi",
     "tileAnxious": "Ina jin damuwa",
     "tileOverthinking": "Ina yin tunani mai yawa",
     "tileCantSleep": "Ba zan iya barci ba",
-    "tileLow": "Ina jin ƴasa",
+    "tileLow": "Ina jin ƙasa",
     "tileNumb": "Ba na jin kome",
     "tileLonely": "Ina cikin kaɗaici",
     "tilePanicky": "Jikina na jin firgita",
     "desc": {
       "spiralling": "Gajeren sake saita da aka ja-goranta don ragewa tunani mai gudu",
-      "overwhelmed": "Rarraba abin da ke taruwa zuwa mataki ƴanana guda",
+      "overwhelmed": "Rarraba abin da ke taruwa zuwa mataki ƙanana guda",
       "ground": "Atisaye na azanci cikin sauri don mayar da kai zuwa yanzu",
       "far-away": "Gayyata mai taushi don sake haɗuwa da inda kake",
       "angry": "Hanya mai aminci don fitar da shi kafin ya cika",
@@ -40,11 +61,51 @@
       "anxious": "Numfashi da kwantar da hankali don kwantar da jikinka",
       "overthinking": "Rubuta shi, sannan karya zagayowar",
       "cant-sleep": "Natsar da hankalinka maimakon kwance dashi",
-      "low": "Rajista mai taushi da abu ƴanana guda da zai iya taimakawa",
-      "numb": "Hanyoyi masu sauƴi don sake jin wani abu, a hankali",
+      "low": "Rajista mai taushi da abu ƙanana guda da zai iya taimakawa",
+      "numb": "Hanyoyi masu sauƙi don sake jin wani abu, a hankali",
       "lonely": "Wani abu don yi da jin, daidai inda kake",
-      "panicky": "Hanyoyi masu sauri don kwantar da tsarin jijiyoyinka"
-    }
+      "panicky": "Hanyoyi masu sauri don kwantar da tsarin jijiyoyinka",
+      "racing-heart": "Rage gudun zuciyarka da dogon fitar da iska mai sauƙi",
+      "restless": "Bar kuzarin rashin natsuwa ya fita, sannan zaɓi mataki ɗaya na gaba",
+      "self-doubt": "Rubuta shakkar, sannan ka kalle ta da taushi",
+      "sensory-overload": "Rage abubuwa ka ba gaɓoɓin jinka hutu",
+      "fear-of-failure": "Kwantar da tsoron ka ɗauki ƙaramin mataki ɗaya na jarumtaka",
+      "saying-no": "Nemo kalmomi masu taushi don kare lokacinka",
+      "rest-guilt": "Ba kanka izinin hutawa da kyau",
+      "feeling-stuck": "Ɗan motsa ka nemo mataki ɗaya na gaba",
+      "starting-again": "Tashi bayan koma baya, da taushi",
+      "not-enough": "Ƙidaya abin da ka yi ka saita abin da ya isa yau",
+      "disappointing-people": "Kwantar da damuwar ka zaɓi abin da ya rataya a kanka",
+      "all-or-nothing": "Nemo tsaka-tsaki tsakanin cikakke da mara amfani",
+      "too-hard-on-yourself": "Amsa mai sukar da ke cikinka yadda za ka amsa wa aboki",
+      "overthinking-exhaustion": "Ba hankalinka mai aiki wurin da zai ajiye abubuwa",
+      "control-everything": "Ware abin da za ka iya sarrafawa da abin da za ka iya bari",
+      "asking-for-help": "Zaɓi wanda za ka tambaya da kalmomin da za ka yi amfani da su",
+      "life-figured-out": "Rage matsin jadawalin ka nemo matakinka na gaba",
+      "heartbreak": "Kwantar da raɗaɗin ka zaɓi abu ɗaya mai taushi",
+      "message-my-ex": "Dakata, ka rubuta shi inda ba a aika komai",
+      "thinking-about-them": "Dubi cikakken hoton, sannan ka dawo yau"
+    },
+    "tileRacingHeart": "Zuciyata tana bugawa da sauri",
+    "tileRestless": "Ba na iya zama wuri ɗaya",
+    "tileSelfDoubt": "Ina shakkar kaina",
+    "tileSensoryOverload": "Sauti ko haske ya yi yawa",
+    "tileFearOfFailure": "Ina tsoron gazawa",
+    "tileSayingNo": "Ina buƙatar cewa a'a",
+    "tileRestGuilt": "Ina jin laifi idan na huta",
+    "tileFeelingStuck": "Ina jin na makale",
+    "tileStartingAgain": "Ina buƙatar sake farawa",
+    "tileNotEnough": "Ba na yin isasshe",
+    "tileDisappointingPeople": "Ina tsoron ba wa mutane kunya",
+    "tileAllOrNothing": "Ko komai ko babu",
+    "tileTooHardOnYourself": "Ina tsananta wa kaina",
+    "tileOverthinkingExhaustion": "Na gaji da tunani mai yawa",
+    "tileControlEverything": "Ina buƙatar sarrafa komai",
+    "tileAskingForHelp": "Neman taimako yana yi mini wuya",
+    "tileLifeFiguredOut": "Ya kamata in gama tsara rayuwata",
+    "tileHeartbreak": "Zuciyata ta karye",
+    "tileMessageMyEx": "Ina so in aika wa tsohon masoyi saƙo",
+    "tileThinkingAboutThem": "Ba na iya daina tunanin mutumin"
   },
   "chrome": {
     "label": "Right now",
@@ -57,7 +118,7 @@
   },
   "reflection": {
     "howAreYouNow": "Yaya kake yanzu?",
-    "triggerLabel": "Me zai iya haifar da wannan? (na zaɴi)",
+    "triggerLabel": "Me zai iya haifar da wannan? (na zaɓi)",
     "triggerPlaceholder": "Babu matsin lamba. Tsallake idan baka son faɗa ba",
     "better": "mafi kyau",
     "same": "daidai",
@@ -68,13 +129,13 @@
     "notSomethingToClick": "wani abu don yi, ba wani wuri don danna ba",
     "toolkitRecommendationBody": "Kayan aiki wanda yake dacewa da abin da ka rubuta.",
     "libraryGuideBody": "Gajeren karatu wanda yake dacewa da abin da ka rubuta.",
-    "betterTitle": "Mai kyau. Wannan canji na da ƴima lura dashi.",
-    "betterBody": "Jikinka ya natsu ƴan kaɗan. Ɗauki hakan zuwa sauran ranarka, kuma koma a kowane lokaci da kake buƴatarsa.",
+    "betterTitle": "Yayi kyau. Wannan canjin ya cancanci a lura da shi.",
+    "betterBody": "Lura da abin da ya bambanta a gare ka. Za ka iya barin shi a nan ko ka dawo duk lokacin da tallafi zai taimaka.",
     "saveAsReflection": "Ajiye a matsayin tunani",
     "saving": "Ana ajiyewa…",
     "backToDashboard": "Koma zuwa dashboard",
-    "worseTitle": "Na gode da faɗar gaskiya.",
-    "sameTitle": "To. Wani lokaci yana buƴatar fiye da gwaji ɗaya.",
+    "worseTitle": "Ba sai ka tilasta wa kanka wuce wannan ba.",
+    "sameTitle": "Babu canji ma amsa ce mai kyau.",
     "reflectionSaved": "An ajiye zuwa tarihinka",
     "view": "Duba",
     "reflectionSaveFailed": "Ba a iya ajiye wannan tunani ba",
@@ -85,37 +146,42 @@
       "ground": "natsar da kaina",
       "faraway": "lokacin da na ji nesa",
       "anger": "lokacin da na ji fushi",
-      "grief": "zama da baƴin ciki na rashi",
+      "grief": "zama da baƙin ciki na rashi",
       "cant_sleep": "lokacin da ba zan iya barci ba",
       "numb": "lokacin da ba na jin kome",
       "anxious": "lokacin da na ji damuwa",
       "overthinking": "lokacin da nake yin tunani mai yawa",
-      "low": "lokacin da na ji ƴasa",
+      "low": "lokacin da na ji ƙasa",
       "lonely": "lokacin da na ji kaɗaici",
       "panicky": "lokacin da na ji firgita"
     },
     "notSafe": "Ba na cikin aminci",
     "notSafeSub": "Nemi taimako yanzu daga mutanen da za su iya taimakawa yau",
     "sameCard": "Kusan haka yake",
-    "howAreYouNowTitle": "Yaya kake yanzu?"
+    "howAreYouNowTitle": "Yaya kake yanzu?",
+    "movingOn": "An ajiye. Ana buɗe matakinka na gaba…",
+    "betterSub": "Koma ga ranarka",
+    "sameSub": "Gwada wani abu dabam a gaba",
+    "worseSub": "Ƙarin tallafi, mataki ɗaya a lokaci guda",
+    "noWrongAnswer": "Babu amsar da ba daidai ba."
   },
   "actions": {
     "spiralling": {
       "coldWater": {
-        "label": "Yayyafa ruwan sanyi a fuskarka",
-        "body": "Yana girgiza tsarin jijiyoyi daga zagayowar. Daƴiƴoƴi 10 ya isa."
+        "label": "Gwada ruwa mai sanyi-sanyi da ke da daɗi",
+        "body": "Idan ya dace da kai, wanke hannunka da ruwa mai sanyi-sanyi. Tsallake sanyi idan ba ka jin daɗinsa ko bai dace da lafiyarka ba."
       },
       "stepOutside": {
         "label": "Fita waje na minti ɗaya",
-        "body": "Canjin iska, canjin haske. Ko bakin ƴofa yana da ƴima."
+        "body": "Canjin iska, canjin haske. Ko bakin ƙofa yana da ƙima."
       },
       "coldReset": {
-        "label": "Gwada sake saita sanyi na daƴiƴoƴi 30",
+        "label": "Gwada sake saita sanyi na daƙiƙoƙi 30",
         "body": "Sake saita da aka ja-goranta don lokacin da numfashi kawai bai isa ba."
       },
       "callSomeone": {
-        "label": "Kira ko aika saƴo zuwa wani",
-        "body": "Bai buƴata ya kasance game da wannan ba. Jin murya kawai na iya natsar da kai."
+        "label": "Kira ko aika saƙo zuwa wani",
+        "body": "Bai buƙata ya kasance game da wannan ba. Jin murya kawai na iya natsar da kai."
       },
       "tryGrounding": {
         "label": "Gwada natsuwa maimakon",
@@ -123,7 +189,7 @@
       },
       "talkToThera": {
         "label": "Yi magana da Thera",
-        "body": "Faɗi abin da ke zagayowa, da ƴarfi ko ta rubutu. Ambace shi na ragewa."
+        "body": "Faɗi abin da ke zagayowa, da ƙarfi ko ta rubutu. Ambace shi na ragewa."
       }
     },
     "overwhelmed": {
@@ -133,11 +199,11 @@
       },
       "drinkWater": {
         "label": "Sha gilashin ruwa cike",
-        "body": "Ƴanana, mai sauƴin yi, an yi. Hakan na ƴima nasara a yanzu."
+        "body": "Ƙanana, mai sauƙin yi, an yi. Hakan na ƙima nasara a yanzu."
       },
       "stretch": {
-        "label": "Miƴa hannayenka sama",
-        "body": "Daƴiƴoƴi 20. Kafaɗu ƴasa, fitar iska yayin fitowa."
+        "label": "Miƙa hannayenka sama",
+        "body": "Daƙiƙoƙi 20. Kafaɗu ƙasa, fitar iska yayin fitowa."
       },
       "tryGrounding": {
         "label": "Gwada natsuwa maimakon",
@@ -145,7 +211,7 @@
       },
       "writeLine": {
         "label": "Rubuta layi guda kawai",
-        "body": "Ba shirin ba. Kawai abin da yafi ƴarfi yanzu."
+        "body": "Ba shirin ba. Kawai abin da yafi ƙarfi yanzu."
       },
       "talkToThera": {
         "label": "Yi magana da Thera",
@@ -154,42 +220,42 @@
     },
     "ground": {
       "holdCold": {
-        "label": "Riƴe wani abu mai sanyi",
-        "body": "Kankara, abin sha mai sanyi, ruwan sanyi a hannuwanka."
+        "label": "Riƙe wani abu mai sanyi",
+        "body": "Gwada abin sha mai sanyi-sanyi ko wani abu da ka saba da shi mai laushi ko kaushi, ba tare da sanyi mai sa ciwo ko mai tsanani ba."
       },
       "pressFeet": {
-        "label": "Matsa ƴafafunka zuwa bene",
-        "body": "Lura da hulɗar gaskiya. Matsa na ƴan daƴiƴoƴi."
+        "label": "Matsa ƙafafunka zuwa bene",
+        "body": "Lura da hulɗar gaskiya. Matsa na ƴan daƙiƙoƙi."
       },
       "nameSounds": {
         "label": "Ambaci sautuka uku da za ka ji da kunne",
-        "body": "Kusa, nesa, kusa kuma. Babu buƴatar sanin su."
+        "body": "Kusa, nesa, kusa kuma. Babu buƙatar sanin su."
       },
       "coldWaterTool": {
         "label": "Ruwan sanyi",
-        "body": "Yayyafawa akan fuska yana sake saita sauri fiye da yawancin kayan aiki."
+        "body": "Hutun jin jiki mai daɗi na zaɓi. Ba dole ne ya canja yadda kake ji ba."
       },
       "slowerBreathing": {
         "label": "Gwada alamar numfashi mai hankali",
-        "body": "Fitar iska mai tsayi fiye da shaƴa, zagaye ƴan kaɗan."
+        "body": "Fitar iska mai tsayi fiye da shaƙa, zagaye ƴan kaɗan."
       },
       "talkToThera": {
         "label": "Yi magana da Thera",
-        "body": "Faɗi da ƴarfi inda kake da abin da ke kewaye dakai."
+        "body": "Faɗi da ƙarfi inda kake da abin da ke kewaye dakai."
       }
     },
     "faraway": {
       "holdTexture": {
-        "label": "Riƴe wani abu mai yanayi",
-        "body": "Yadi, bango, hannayenka. Lura da ƴarari."
+        "label": "Riƙe wani abu mai yanayi",
+        "body": "Yadi, bango, hannayenka. Lura da ƙarari."
       },
       "sayNameDate": {
-        "label": "Faɗi sunanka da ranar yau da ƴarfi",
-        "body": "Ƴanana gaskiya na jawo ka baya zuwa ɗakin."
+        "label": "Faɗi sunanka da ranar yau da ƙarfi",
+        "body": "Ƙanana gaskiya na jawo ka baya zuwa ɗakin."
       },
       "splashWater": {
         "label": "Yayyafa ruwan sanyi a fuskarka",
-        "body": "Tsayawa mai ƴarfi, na jiki zuwa jikinka."
+        "body": "Tsayawa mai ƙarfi, na jiki zuwa jikinka."
       },
       "slowBodyScan": {
         "label": "Bincikar jiki a hankali",
@@ -206,8 +272,8 @@
     },
     "anger": {
       "shakeHands": {
-        "label": "Girgiza hannayenka da ƴarfi",
-        "body": "Daƴiƴoƴi 15. Bari matsin lamba ya fita ta hannayenka."
+        "label": "Sassauta hannayenka a hankali",
+        "body": "Daƙiƙoƙi 15. Bari matsin lamba ya fita ta hannayenka."
       },
       "stepOutside": {
         "label": "Fita waje ko zuwa wani ɗaki",
@@ -215,15 +281,15 @@
       },
       "moveBody": {
         "label": "Motsa shi ta jikinka",
-        "body": "Daƴiƴoƴi 90 na daƴuno, numfashi, motsi."
+        "body": "Motsi mai taushi da numfashi mai daɗi, ba tare da matsa kai ko faɗa ba."
       },
       "drinkWater": {
         "label": "Sha ruwan sanyi ƴan kaɗan",
-        "body": "Ƴanana sake saitawa na jiki yayin da zafin yake natsuwa."
+        "body": "Ƙanana sake saitawa na jiki yayin da zafin yake natsuwa."
       },
       "writeCantSay": {
         "label": "Rubuta abin da ba za ka iya faɗa ba",
-        "body": "Na sirri. Babu wanda zai gani. Bari shi ya fita akan takarda."
+        "body": "Rubuta abin da ya faru da abin da ka buƙata. Ajiyewa da rabawa suna hannunka."
       },
       "talkToThera": {
         "label": "Yi magana da Thera",
@@ -241,11 +307,11 @@
       },
       "breatheWave": {
         "label": "Yi numfashi ta cikin wannan tashin hankali",
-        "body": "Daƴiƴoƴi 90 na numfashi a hankali, da aka lura dashi."
+        "body": "Daƙiƙoƙi 90 na numfashi a hankali, da aka lura dashi."
       },
       "writeToThem": {
         "label": "Rubuta wani abu zuwa gare su",
-        "body": "Wasiƴa da ba a aika ba. Na sirri ne gare ka."
+        "body": "Wasiƙa ta zaɓi da ba a aikawa. Zaɓi ko za ka ajiye ka kuma raba."
       },
       "callSomeone": {
         "label": "Kira wanda ya san su",
@@ -253,7 +319,7 @@
       },
       "talkToThera": {
         "label": "Yi magana da Thera",
-        "body": "Bari wani ya riƴe wannan tashin hankali tare dakai."
+        "body": "Bari wani ya riƙe wannan tashin hankali tare dakai."
       }
     },
     "cant_sleep": {
@@ -263,15 +329,15 @@
       },
       "scanBody": {
         "label": "Kwanta cikin natsuwa kuma bincika jikinka",
-        "body": "Kai zuwa ƴafafu, a hankali. Babu manufa sai lura."
+        "body": "Kai zuwa ƙafafu, a hankali. Babu manufa sai lura."
       },
       "getUp": {
         "label": "Tashi na minti biyar",
-        "body": "Haske mara ƴarfi, babu allo. Sannan koma kan gado."
+        "body": "Haske mara ƙarfi, babu allo. Sannan koma kan gado."
       },
       "breathe478": {
-        "label": "Yi numfashi 4-7-8 na zagaye shida",
-        "body": "Alamar da take baiwa hutawa."
+        "label": "Sake gwada numfashi mai taushi",
+        "body": "Shaƙar iska mai sauƙi da fitar da iska mai ɗan tsawo fiye da ita, ba tare da riƙewa ko tilastawa ba."
       },
       "talkToThera": {
         "label": "Yi magana da Thera",
@@ -280,8 +346,8 @@
     },
     "numb": {
       "holdColdTextured": {
-        "label": "Riƴe wani abu mai sanyi ko yanayi",
-        "body": "Jin jiki kafin ji. Babu matsin lamba don jin ƴari."
+        "label": "Riƙe wani abu mai sanyi ko yanayi",
+        "body": "Jin jiki kafin ji. Babu matsin lamba don jin ƙari."
       },
       "nameSound": {
         "label": "Ambaci abu ɗaya da za ka ji da kunne",
@@ -289,7 +355,7 @@
       },
       "moveSlowly": {
         "label": "Motsa jikinka a hankali na minti ɗaya",
-        "body": "Miƴa, yi tafiya a ɗakin. Mai taushi, ba mai ƴarfafawa ba."
+        "body": "Miƙa, yi tafiya a ɗakin. Mai taushi, ba mai ƙarfafawa ba."
       },
       "writeLine": {
         "label": "Rubuta layi ɗaya game da rashin jin kome",
@@ -297,25 +363,25 @@
       },
       "talkToThera": {
         "label": "Yi magana da Thera",
-        "body": "Bayyana lebewar ba tare da buƴatar gyara shi ba."
+        "body": "Bayyana lebewar ba tare da buƙatar gyara shi ba."
       }
     },
     "anxious": {
       "askNowOrLater": {
-        "label": "Tambaya: yanzu, ko wataƴila zai faru?",
+        "label": "Tambaya: yanzu, ko wataƙila zai faru?",
         "body": "Tambayar da take katse zagayowar."
       },
       "fourBreaths": {
         "label": "Numfashi hudu a hankali, fiye tsayi a fita fiye da a shiga",
-        "body": "Yana nuna aminci ga jiki."
+        "body": "Gwada tsarin numfashi mai daɗi, ba tare da tilasta zurfi ko riƙe numfashinka ba."
       },
       "writeWorry": {
         "label": "Rubuta damuwar a jimla ɗaya",
-        "body": "A kan takarda ta tsaida girma."
+        "body": "Jimla ɗaya na iya sauƙaƙa duba damuwar; ba ta buƙatar mafita nan take."
       },
       "stepOutside": {
         "label": "Fita waje ko buɗe taga",
-        "body": "Iska mai sanyi na canza yanayin fiye da tunani."
+        "body": "Idan akwai aminci kuma kana jin daɗi, canja inda kake na ɗan lokaci."
       },
       "tryGrounding": {
         "label": "Gwada natsuwa maimakon",
@@ -323,12 +389,12 @@
       },
       "talkToThera": {
         "label": "Yi magana da Thera",
-        "body": "Ambaci abin da ke haifar da shi da ƴarfi."
+        "body": "Ambaci abin da ke haifar da shi da ƙarfi."
       }
     },
     "overthinking": {
       "circuitBreak": {
-        "label": "Katse zagaye. Daƴiƴoƴi 60",
+        "label": "Katse zagaye. Daƙiƙoƙi 60",
         "body": "Katse alamar jiki. Tashi, girgiza shi."
       },
       "writeLoop": {
@@ -337,20 +403,20 @@
       },
       "setTimeSlot": {
         "label": "Baiwa tunanin lokaci na musamman",
-        "body": "\"Zan yi tunani akan wannan da ƴarfe 6 na yamma.\" Sannan bar shi a can."
+        "body": "\"Zan yi tunani akan wannan da ƙarfe 6 na yamma.\" Sannan bar shi a can."
       },
       "doTask": {
-        "label": "Yi aiki guda na jiki, ƴanana",
-        "body": "Wanke tasa, tsarawa, gajeren tafiya. Jiki na katse zagayowar."
+        "label": "Yi aiki guda na jiki, ƙanana",
+        "body": "Zaɓi motsi ko aikin yau da kullum da za ka iya, idan zai taimaka. Hutu ma zaɓi ne."
       },
       "talkToThera": {
         "label": "Yi magana da Thera",
-        "body": "Duba abin da ke ƴarƴashin zagayowar."
+        "body": "Duba abin da ke ƙarƙashin zagayowar."
       }
     },
     "low": {
       "oneActOfCare": {
-        "label": "Aiki ƴanana guda na kulawa",
+        "label": "Aiki ƙanana guda na kulawa",
         "body": "Ruwa, dumi, gajeren tafiya. Guda kawai."
       },
       "nameWeight": {
@@ -358,8 +424,8 @@
         "body": "Ba sai ka bayyana shi ba."
       },
       "messagePerson": {
-        "label": "Aika saƴo zuwa mutum ɗaya, layi biyu",
-        "body": "Babu buƴatar faɗi kana ƴasa. Tuntuɴar ita ce manufa."
+        "label": "Aika saƙo zuwa mutum ɗaya, layi biyu",
+        "body": "Babu buƙatar faɗi kana ƙasa. Tuntuɓar ita ce manufa."
       },
       "writeWhatHelps": {
         "label": "Rubuta abin da zai taimaka yanzu",
@@ -372,16 +438,16 @@
     },
     "lonely": {
       "writeLetter": {
-        "label": "Rubuta wasiƴar da ba a aika ba",
+        "label": "Rubuta wasiƙar da ba a aika ba",
         "body": "Zuwa ga duk wanda kake jin rashinsa da gaske."
       },
       "sendMessage": {
-        "label": "Aika saƴo guda, babu manufa",
+        "label": "Aika saƙo guda, babu manufa",
         "body": "Wani da ba ka yi magana dasu ba na wani lokaci."
       },
       "beAroundPeople": {
         "label": "Kasance kewaye da mutane ba tare da magana ba",
-        "body": "Gidan abinci, kujerar wurin shaƴatawa, kantin sayar. Kusanci yana da ƴima."
+        "body": "Gidan abinci, kujerar wurin shaƙatawa, kantin sayar. Kusanci yana da ƙima."
       },
       "sitInCircle": {
         "label": "Zauna a Circle",
@@ -390,20 +456,24 @@
       "talkToThera": {
         "label": "Yi magana da Thera",
         "body": "Ba maimakon haɗin kai na gaskiya ba. Kawai kasancewa yanzu."
+      },
+      "reachOutTool": {
+        "label": "Tuntuɓi mutum ɗaya",
+        "body": "Zaɓi wani ka aika gajeren saƙo. Kayan aikin Tuntuɓa yana taimakawa da kalmomin."
       }
     },
     "panicky": {
       "coldWater": {
         "label": "Ruwan sanyi a fuskarka ko hannuwanka",
-        "body": "Yana kunna tsokokin ruwa. Sake saitawar jiki mafi sauri da akwai."
+        "body": "Kyalle mai sanyi-sanyi da ke da daɗi na iya taimakawa wajen juya hankali. Guji sanyi mai tsanani, ka tsallake idan bai dace ba."
       },
       "pressFeet": {
-        "label": "Matsa ƴafafunka da ƴarfi zuwa bene",
-        "body": "Ji ƴasa. Kana cikin aminci na jiki yanzu."
+        "label": "Matsa ƙafafunka da ƙarfi zuwa bene",
+        "body": "Lura da ƙasa ka duba inda kake. Idan kana cikin haɗari, ka fara da neman taimako."
       },
       "breatheOut": {
-        "label": "Fitar numfashi fiye tsayi fiye da shaƴa",
-        "body": "Shiga na 4. Fita na 8. Har sai tashin hankali ya wuce."
+        "label": "Fitar numfashi fiye tsayi fiye da shaƙa",
+        "body": "Gwada shaƙar iska na huɗu, fitar da iska na shida idan kana jin daɗi. Dakatar da wannan tsarin idan ka ji jiri ko damuwarka ta ƙaru."
       },
       "tryGrounding": {
         "label": "Gwada natsuwa maimakon",
@@ -416,28 +486,94 @@
     },
     "racing_heart": {
       "coldWater": {
-        "label": "Ruwan sanyi a fuskarka ko hannuwanka"
+        "label": "Ruwan sanyi a fuskarka ko hannuwanka",
+        "body": "Kyalle mai sanyi-sanyi da ke da daɗi na iya juya hankali. Ba maganin alamar ciwon zuciya ba ne."
       },
       "tryGrounding": {
-        "body": "Azanci, guda a lokaci."
+        "body": "Azanci, guda a lokaci.",
+        "label": "Gwada kwantar da hankali"
+      },
+      "talkToThera": {
+        "label": "Yi magana da Thera",
+        "body": "Kasance da wani yayin da yake lafawa."
+      },
+      "longExhale": {
+        "label": "Fitar da iska na tsawon lokaci",
+        "body": "Shaƙa na 4, fitar na 6. Ƙarin ƴan zagaye."
+      },
+      "sitDown": {
+        "label": "Zauna ka jingina baya",
+        "body": "Bar kujerar ta ɗauki nauyinka."
       }
     },
     "restless": {
       "tryGrounding": {
-        "body": "Azanci, guda a lokaci."
+        "body": "Azanci, guda a lokaci.",
+        "label": "Gwada kwantar da hankali"
+      },
+      "talkToThera": {
+        "label": "Yi magana da Thera",
+        "body": "Tattauna abin da ke hana ka natsuwa."
+      },
+      "briskWalk": {
+        "label": "Yi tafiya da sauri ta minti biyar",
+        "body": "Ko hawa da sauka matakala ma ya isa."
+      },
+      "wallPush": {
+        "label": "Sake tura bango",
+        "body": "Daƙiƙa goma, sau uku."
+      },
+      "doNextStep": {
+        "label": "Fara ƙaramin abin da ka zaɓa",
+        "body": "Minti ɗayansa na farko kawai."
       }
     },
     "sensory_overload": {
       "tryGrounding": {
-        "body": "Azanci, guda a lokaci."
+        "body": "Azanci, guda a lokaci.",
+        "label": "Gwada kwantar da hankali"
+      },
+      "talkToThera": {
+        "label": "Yi magana da Thera",
+        "body": "Wuri mai natsuwa don tattauna shi."
+      },
+      "stayQuiet": {
+        "label": "Zauna a wuri mai shiru na ɗan ƙarin lokaci",
+        "body": "Babu gaggawar komawa ciki."
+      },
+      "headphones": {
+        "label": "Belun kunne ko abin toshe kunne",
+        "body": "Shiru, ko sauti ɗaya mai natsuwa yana maimaitawa."
+      },
+      "dimLights": {
+        "label": "Rage hasken fitila ko na allo",
+        "body": "Rage haske sosai."
+      }
+    },
+    "self_doubt": {
+      "talkToThera": {
+        "label": "Yi magana da Thera",
+        "body": "Tattauna shakkar da wani."
+      },
+      "thoughtChallenge": {
+        "label": "Ƙalubalanci tunanin da kyau",
+        "body": "Duba tunani mataki-mataki."
+      },
+      "askSomeone": {
+        "label": "Tambayi wanda ka amince da shi",
+        "body": "\"Me kake ganin na iya da kyau?\""
+      },
+      "writeWins": {
+        "label": "Rubuta abubuwa uku da ka yi",
+        "body": "Ko da ƙanana ne. Ajiye jerin."
       }
     }
   },
   "anxious": {
-    "headingPlain": "Damuwa tana ƴoƴarin kiyaye ka.",
+    "headingPlain": "Damuwa tana ƙoƙarin kiyaye ka.",
     "headingEmphasis": "Bari mu ragewa shi.",
     "subtitle": "Mataki guda a lokaci. Ba sai ka natsar da shi duka a lokaci ɗaya ba.",
-    "quote": "Jin yana na gaskiya. Abin da ke haifar dashi na iya zama ƴanana fiye da yadda yake kama yanzu.",
+    "quote": "Jin yana na gaskiya. Abin da ke haifar dashi na iya zama ƙanana fiye da yadda yake kama yanzu.",
     "stepLabel": "mataki {{step}} na 3",
     "step0Prompt": "Ambaci abin da kake damuwa akai. Jimla guda. Abin kawai.",
     "step0Placeholder": "Ina damuwa game da…",
@@ -447,24 +583,25 @@
     "optionLater": "Damuwa ne game da abin da zai iya faruwa",
     "step2PromptLater": "To bai zo nan tukuna ba. Ɗauki numfashi hudu a hankali, sannan koma gare shi.",
     "step2PromptNow": "To bari mu sadu dashi da jiki mai hankali. Numfashi hudu a hankali.",
-    "breatheIn": "shaƴa iska",
+    "breatheIn": "shaƙa iska",
     "breatheOut": "fitar iska",
     "breathCount": "numfashi {{current}} na {{total}}",
     "thatsEnough": "hakan ya isa",
     "tryGrounding": "Gwada natsuwa",
     "talkToThera": "Yi magana da Thera",
-    "done": "Ka ragewa shi ɗan kaɗan.",
-    "howItWorks": "Ambaci abin da yake zagayewa, yanke shawara ko yana buƴatarka yanzu ko zai iya jira, sannan ragewa numfashinka na ƴan zagaye. Damuwa sau da yawa na sauƴewa da zarar tunanin ya samu wuri.",
+    "done": "Ɗauki ɗan lokaci ka lura da yadda kake ji yanzu.",
+    "howItWorks": "Ambaci abin da yake zagayewa, yanke shawara ko yana buƙatarka yanzu ko zai iya jira, sannan ragewa numfashinka na ƴan zagaye. Damuwa sau da yawa na sauƙewa da zarar tunanin ya samu wuri.",
     "privateLine": "Na sirri gare ka.",
-    "tryGroundingInstead": "Gwada natsuwa maimakon"
+    "tryGroundingInstead": "Gwada natsuwa maimakon",
+    "kicker": "Ina damuwa · gajerun matakai 3"
   },
   "numb": {
     "headingPlain": "Rashin jin kome kariya ne.",
     "headingEmphasis": "Bari mu zauna dashi a hankali.",
-    "subtitle": "Ba sai ka ji ƴari ba. Kawai lura da abin da ke nan.",
+    "subtitle": "Ba sai ka ji ƙari ba. Kawai lura da abin da ke nan.",
     "quote": "Rashin jin kome ba babu kome ba ne. Hankali yana neman dakatawa. Hakan an yarda da shi.",
     "promptSee": "Lura da abu ɗaya da za ka gani",
-    "promptSeeBody": "Kawai ambace shi da ƴarfi. Komai.",
+    "promptSeeBody": "Kawai ambace shi da ƙarfi. Komai.",
     "promptTouch": "Ji wani abu da hannayenka",
     "promptTouchBody": "Yanayi, zafi, nauyi.",
     "promptHear": "Sauti ɗaya da za ka ji da kunne yanzu",
@@ -474,18 +611,19 @@
     "notePlaceholder": "Babu matsin lamba. Kalma ɗaya tana da kyau.",
     "talkToThera": "Yi magana da Thera",
     "thatsEnough": "Hakan ya isa",
-    "done": "Ka zauna dashi. Hakan na da ƴima.",
-    "howItWorks": "Rashin jin kome kariya ne, ba matsala don gyara da sauri ba. Waɗannan ƴanana zuga ne babu matsin lamba zuwa jin wani abu kuma. Lura da abu ɗaya, kada ka tilasta komai."
+    "done": "Ba sai ka tilasta wani ji ba. Idan rashin jin komai ya ci gaba, yi magana da mai ba ka shawarwarin kwantar da hankali ko likitanka.",
+    "howItWorks": "Rashin jin kome kariya ne, ba matsala don gyara da sauri ba. Waɗannan ƙanana zuga ne babu matsin lamba zuwa jin wani abu kuma. Lura da abu ɗaya, kada ka tilasta komai.",
+    "kicker": "Rashin jin komai · gajerun matakai 4"
   },
   "low": {
-    "headingPlain": "Ƴasa an yarda dashi.",
+    "headingPlain": "Ƙasa an yarda dashi.",
     "headingEmphasis": "Bari mu kasance nan kawai na ɗan lokaci.",
-    "subtitle": "Ba sai ka ji daɗi yanzu ba. Kawai ƴan ƴasa kaɗaici.",
-    "quote": "Ƴasa bai nufi kuskure ba. Yana nufin wani abu ya kasance nauyi kuma jikinka ya sani.",
+    "subtitle": "Ba sai ka ji daɗi yanzu ba. Kawai ƴan ƙasa kaɗaici.",
+    "quote": "Ƙasa bai nufi kuskure ba. Yana nufin wani abu ya kasance nauyi kuma jikinka ya sani.",
     "weightLabel": "Ambaci nauyin yau",
     "weightHint": "Kalma ɗaya. Ba sai ka bayyana ba.",
     "weightPlaceholder": "kalma ɗaya",
-    "careLabel": "Aiki ƴanana guda na kulawa",
+    "careLabel": "Aiki ƙanana guda na kulawa",
     "careHint": "Ruwa, dumi, gajeren tafiya. Guda kawai.",
     "careWater": "Gilashin ruwa",
     "careWarm": "Wani abu mai dumi",
@@ -493,171 +631,188 @@
     "careLieDown": "Kwanta na minti goma",
     "helpsLabel": "Rubuta abin da zai taimaka yanzu",
     "helpsHint": "Ko da shi kawai \"Ban sani ba.\"",
-    "closingQuote": "Kwanakin ƴasa suna wucewa. Ba sai ka gaggauta su ba.",
+    "closingQuote": "Kwanakin ƙasa suna wucewa. Ba sai ka gaggauta su ba.",
     "talkToThera": "Yi magana da Thera",
     "saveAndSit": "Ajiye kuma zauna a nan",
     "saving": "Ana ajiyewa…",
     "whatYouSaid": "Abin da ka faɗa",
     "todayFelt": "Yau ya ji {{weight}}. An ɗauke shi, kuma yanzu an rubuta shi.",
-    "careSaid": "Aikinka na kulawa guda: {{care}}. Ƴanana yana da ƴima yau.",
-    "savedNote": "An ajiye zuwa diary ɴinka, don wannan rana ta zama daga abin da Theralink take bibiya dakai.",
+    "careSaid": "Aikinka na kulawa guda: {{care}}. Ƙanana yana da ƙima yau.",
+    "savedNote": "An ajiye zuwa diary ɓinka, don wannan rana ta zama daga abin da Theralink take bibiya dakai.",
     "twoMinuteReset": "Sake saita minti biyu",
-    "seeJournal": "Duba diary ɴinka",
-    "howItWorks": "Ambaci nauyin, zaɴar aiki ƴanana guda na kulawa, da rubuta abin da ya taimaka a baya. Ba don ɗaga yanayin raini nan take ba, kawai don kasancewa da shaida daga kanka yau."
+    "seeJournal": "Duba diary ɓinka",
+    "howItWorks": "Ambaci nauyin, zaɓar aiki ƙanana guda na kulawa, da rubuta abin da ya taimaka a baya. Ba don ɗaga yanayin raini nan take ba, kawai don kasancewa da shaida daga kanka yau.",
+    "kicker": "Yanayin rai mara kyau · gajerun matakai 3"
   },
   "overthinking": {
     "headingPlain": "Hankalinka na zagayowa.",
     "headingEmphasis": "Bari mu katse zagayen.",
-    "subtitle": "Fitar tunani waje. Sannan mu karya zagayowar.",
+    "subtitle": "Rubuta tunanin. Sannan ka ba jikinka abin yi.",
     "quote": "Wane tunani ne yake kullum dawowa? Rubuta shi a nan. Fitar dashi daga hankalinka zuwa takarda.",
     "placeholder": "Ina kullum tunani game da…",
-    "circuitBreak": "Katse zagaye. Daƴiƴoƴi 60",
+    "circuitBreak": "Katse zagaye. Daƙiƙoƙi 60",
     "circuitBreakBody": "Katse alamar jiki. Tashi, girgiza shi.",
     "talkToThera": "Yi magana da Thera",
-    "whatsUnderneath": "Me ke ƴarƴashinsa?",
+    "whatsUnderneath": "Me ke ƙarƙashinsa?",
     "breakStep1": "Tashi.",
-    "breakStep2": "Girgiza hannayenka, da ƴarfi.",
+    "breakStep2": "Girgiza hannayenka, da ƙarfi.",
     "breakStep3": "Jujjuya kafaɗunka baya, sau biyu.",
-    "breakStep4": "Duba wani abu a ɗakin ƴasa.",
+    "breakStep4": "Duba wani abu a ɗakin ƙasa.",
     "breakStep5": "Fitar iska guda mai tsayi. Sake zama.",
     "circuitBreakLabel": "katse zagaye",
     "thatsEnough": "hakan ya isa",
-    "done": "Zagayowar ta karye a yanzu.",
+    "done": "Lura ko tunanin ya bambanta yanzu.",
     "doneBody": "Idan ta sake farawa, hakan na daidai. Kana sani yadda za ka katse ta.",
     "writtenLabel": "Abin da ka rubuta",
     "saveForLater": "Kawai ajiye wannan",
     "savedToast": "An ajiye. Za ka iya samunsa a Aikin Da Aka Ajiye.",
     "tryExerciseNow": "Gwada atisayen kwantar da hankali",
     "savedHeading": "An rubuta hakan.",
-    "savedBody": "Bai buƴata ya rage a hankalinka yanzu ba. Koma gareshi duk lokacin da ka shirya.",
+    "savedBody": "Bai buƙata ya rage a hankalinka yanzu ba. Koma gareshi duk lokacin da ka shirya.",
     "underneathHeading": "Na gode da zurfafa.",
     "underneathBody": "Duk abin da ka samu, an ajiye shi. Za ka iya komawa gareshi a kowane lokaci.",
-    "howItWorks": "Rubuta shi don fitar dashi daga hankalinka. Sannan, idan kana so, katsewar zagaye na daƴiƴoƴi 60 na baiwa jikinka wani abu na jiki don yi maimakon zagayewa. Rubutawa da atisayen duka suna nan; babu wanda yake hana wancan."
+    "howItWorks": "Rubuta shi don fitar dashi daga hankalinka. Sannan, idan kana so, katsewar zagaye na daƙiƙoƙi 60 na baiwa jikinka wani abu na jiki don yi maimakon zagayewa. Rubutawa da atisayen duka suna nan; babu wanda yake hana wancan.",
+    "kicker": "Tunani mai yawa · gajerun matakai 3"
   },
   "overwhelmed": {
     "settleHeading": "Bari mu ragewa numfashi tukuna.",
-    "offloadHeadingPlain": "Sanya wasu",
-    "offloadHeadingEmphasis": "abubuwa",
+    "offloadHeadingPlain": "Me ya fi damunka",
+    "offloadHeadingEmphasis": "a yanzu",
     "offloadHeadingTail": "a nan",
     "planHeading": "Fara nan.",
-    "parkedHeading": "An sanya shi ƴasa.",
+    "parkedHeading": "An sanya shi ƙasa.",
     "settleSubtitle": "Babu abin yanke shawara akai. Kawai bi da'irar.",
-    "offloadSubtitle": "Rubuta abin da ke akanka. Theralink za ta zaɴi abin da za mu fara dashi.",
-    "breatheInLabel": "Shaƴa iska…",
-    "hold": "Riƴe",
+    "offloadSubtitle": "Fara da rubuta abin da ya fi damunka, sannan duk wani abu da ke ranka.",
+    "breatheInLabel": "Shaƙa iska…",
+    "hold": "Riƙe",
     "breatheOutLabel": "Fitar iska…",
     "skipAhead": "Tsallake zuwa gaba",
     "placeholder": "abu ɗaya a layinsa…",
-    "addAnother": "Ƴara wani…",
-    "tellMeWhereToStart": "Gaya mani ina zan fara",
-    "orLeaveItDone": "Ko kawai bar shi a nan kuma an kammala",
+    "addAnother": "Ƙara wani…",
+    "tellMeWhereToStart": "Taimaka mini in zaɓi ɗaya",
+    "orLeaveItDone": "Bar shi a nan ka tsaya",
     "thinkingLabel": "Ana gano abu ɗaya wanda yafi mahimmanci…",
-    "theOneToHold": "Guda don riƴewa yau",
-    "yourNextStep": "Matakinka na gaba",
-    "okayStartThere": "To, zan fara nan",
+    "theOneToHold": "Fara da",
+    "yourNextStep": "Ƙaramin mataki na farko",
+    "okayStartThere": "Zan fara daga nan",
     "somethingElseWrite": "Wani abu dabam maimakon. rubuta game da shi",
     "backToList": "Koma zuwa jerin",
-    "parkedBody": "Ba sai ka ɗauki ko ɗaya daga ciki baya a daren yau ba.",
+    "parkedBody": "Za ka iya barin abubuwan da ba na gaggawa ba a nan yanzu. Zaɓi abin da za ka iya, har da hutu ko tallafi.",
     "pageMeta": {
-      "title": "Sanya wasu abubuwa ƴasa. Theralink"
+      "title": "Sanya wasu abubuwa ƙasa. Theralink"
     },
     "fallback": {
-      "stepWithPick": "Baiwa minti biyar ga sashi ƴanana na farko na \"{{pick}}\". Babu wani abu dabam yau.",
+      "stepWithPick": "Idan ka ga zai taimaka, gwada mafi ƙanƙantar ɓangaren “{{pick}}” na minti biyu. Za ka iya tsayawa ko ka nemi taimako.",
       "stepDefault": "Sha gilashin ruwa, sannan yi abu ɗaya wanda yake a gabanka tuni.",
-      "why": "Ƴanana ya isa yanzu."
+      "why": "Ƙanana ya isa yanzu."
     },
-    "howItWorks": "Numfashi a hankali tukuna, bisa lokacin da'irar take girma da raguwa. Babu buƴatar tunani. Sannan za ka fitar da abin da ke dameka kuma za mu taimaka maka zaɴi abu ɗaya kawai don farawa dashi.",
-    "resumeTitle": "An mamaye ni"
+    "howItWorks": "Numfashi a hankali tukuna, bisa lokacin da'irar take girma da raguwa. Babu buƙatar tunani. Sannan za ka fitar da abin da ke dameka kuma za mu taimaka maka zaɓi abu ɗaya kawai don farawa dashi.",
+    "resumeTitle": "An mamaye ni",
+    "kicker": "Abubuwa sun fi ƙarfina · gajerun matakai 3",
+    "restLine": "Sauran komai na iya jira. Hutu ma yana da amfani.",
+    "kickerTwo": "Abubuwa sun fi ƙarfina · gajerun matakai 2",
+    "loudestLabel": "Abin da ya fi damuna",
+    "alsoLabel": "Abin da ke raina kuma",
+    "loudestPlaceholder": "Me ya fi buƙatar ka?",
+    "alsoPlaceholder": "Wani abu dabam…",
+    "ratherAnother": "Ka fi so ka fara da wani?",
+    "writeItOut": "Rubuta shi maimakon haka",
+    "offloadStepName": "Me ya fi damunka a yanzu?"
   },
   "spiralling": {
     "heading": "Bari mu ragewa wannan tare",
-    "breatheIn": "shaƴa iska",
-    "hold": "riƴe",
+    "breatheIn": "shaƙa iska",
+    "hold": "riƙe",
     "breatheOut": "fitar iska",
-    "extendAria": "Ƴara zagaye hudu",
-    "roundLabel": "zagaye {{round}} na {{target}}. taɴa da'ira don ƴari",
+    "extendAria": "Ƙara zagaye hudu",
+    "roundLabel": "zagaye {{round}} na {{target}}. taɓa da'ira don ƙari",
     "tryGrounding": "Gwada natsuwa maimakon",
     "talkToThera": "Yi magana da Thera",
-    "done": "Wannan zagaye {{target}}.",
-    "doneBody": "Lura da kafaɗunka. Lura da haƴoranka.",
-    "howItWorks": "Wannan numfashin 4-7-8 ne. Shaƴa iska na 4, riƴe na 7, fitar iska na 8. Fitar numfashin dogo na ragewa saurin bugun zuciyarka kuma yana gaya wa jikinka cewa aminci ne a tsai da zagayowar.",
-    "line": "Babu abin yanke shawara akai. Kawai bi da'irar."
+    "done": "Dakata ka lura da yadda kake ji.",
+    "doneBody": "Lura da kafaɗunka. Lura da haƙoranka.",
+    "howItWorks": "Wannan numfashin 4-7-8 ne. Shaƙa iska na 4, riƙe na 7, fitar iska na 8. Fitar numfashin dogo na ragewa saurin bugun zuciyarka kuma yana gaya wa jikinka cewa aminci ne a tsai da zagayowar.",
+    "line": "Babu abin yanke shawara akai. Kawai bi da'irar.",
+    "kicker": "Ina faɗawa cikin zagayowa · minti 1",
+    "finish": "Gama"
   },
   "grief": {
-    "heading": "Baƴin ciki na rashi na zuwa a cikin tashin hankali, ba matakai ba",
-    "subtitle": "yau na iya zama mai nauyi, ko mai sauƴi, ko baƴon. duka an yarda dashi.",
-    "quote": "Ba sai ka yi komai a nan ba. Amma idan kana so, akwai abubuwa ƴanana uku da suke jira.",
+    "heading": "Baƙin ciki na rashi na zuwa a cikin tashin hankali, ba matakai ba",
+    "subtitle": "yau na iya zama mai nauyi, ko mai sauƙi, ko baƙon. duka an yarda dashi.",
+    "quote": "Ba sai ka yi komai a nan ba. Amma idan kana so, akwai abubuwa ƙanana uku da suke jira.",
     "memoryTitle": "Kasance da tunanin baya",
-    "memoryBody": "Hoto, ƴamshi, lokacin da zasu yi dariya akai.",
+    "memoryBody": "Hoto, ƙamshi, lokacin da zasu yi dariya akai.",
     "letterTitle": "Rubuta wani abu zuwa gare su",
-    "letterBody": "Wasiƴa da ba a aika ba. Na sirri ne gare ka.",
+    "letterBody": "Wasiƙa da ba a aika ba. Na sirri ne gare ka.",
     "breatheTitle": "Yi numfashi ta cikin wannan tashin hankali",
-    "breatheBody": "Daƴiƴoƴi 90 na numfashi a hankali, da aka lura dashi.",
+    "breatheBody": "Daƙiƙoƙi 90 na numfashi a hankali, da aka lura dashi.",
     "talkToThera": "Yi magana da Thera",
-    "footer": "ko zauna a nan. kyandir ya isa.",
-    "howItWorks": "Babu gyara ga baƴin ciki na rashi, sai kawai tafiya ta cikinsa. Zaɴi duk abin da yake jin mai yiwuwa yanzu. Zama da tunanin baya, rubuta abin da baka faɗa ba, ko kawai yin numfashi na minti ɗaya.",
-    "checkInCta": "Yaya nake ji yanzu?"
+    "footer": "Ko kuma ka zauna a nan na ɗan lokaci kawai.",
+    "howItWorks": "Babu gyara ga baƙin ciki na rashi, sai kawai tafiya ta cikinsa. Zaɓi duk abin da yake jin mai yiwuwa yanzu. Zama da tunanin baya, rubuta abin da baka faɗa ba, ko kawai yin numfashi na minti ɗaya.",
+    "checkInCta": "Yaya nake ji yanzu?",
+    "kicker": "Baƙin cikin rashi · ƙananan abubuwa 3"
   },
   "cant_sleep": {
     "headingPlain": "Dare na yin tsayi.",
-    "headingEmphasis": "Bari mu mayar dashi mai sauƴi.",
+    "headingEmphasis": "Bari mu mayar dashi mai sauƙi.",
     "subtitle": "Ba sai ka tilasta barci ba. Bari mu kusanta zuwa gareshi.",
-    "quote": "Sanya tunani a nan. Dare bai buƴatar ka magance komai ba.",
+    "quote": "Sanya tunani a nan. Dare bai buƙatar ka magance komai ba.",
     "progressNote": "Wannan {{count}} na {{total}}. Na gaba: {{next}}.",
     "toolBreathLabel": "Numfashin barci 4-7-8",
     "toolBreathBody": "Alamar da take baiwa hutawa",
     "toolDumpLabel": "Fitar tunani kafin kwanciya",
     "toolDumpBody": "Zubar hankali akan takarda",
     "toolScanLabel": "Bincikar jiki, a hankali",
-    "toolScanBody": "Kai zuwa ƴafafu. Bari kowane sashe ya huta.",
+    "toolScanBody": "Kai zuwa ƙafafu. Bari kowane sashe ya huta.",
     "doneSuffix": " · an kammala",
     "talkToThera": "Yi magana da Thera",
     "justBreathe": "Kawai yi numfashi",
-    "breatheIn": "shaƴa iska",
-    "hold": "riƴe",
+    "breatheIn": "shaƙa iska",
+    "hold": "riƙe",
     "breatheOut": "fitar iska",
     "roundOf6": "zagaye {{round}} na 6",
     "thatsEnough": "hakan ya isa",
     "brainDumpHeading": "Sanya tunani a nan.",
-    "brainDumpBody": "Dare bai buƴatar ka magance komai ba. Wannan na rage a wannan allo.",
+    "brainDumpBody": "Dare bai buƙatar ka magance komai ba. Wannan na rage a wannan allo.",
     "brainDumpPlaceholder": "Duk abin da har yanzu yake a farke a hankalinka…",
     "leaveItHere": "Bar shi a nan don daren",
     "bodyScanLabel": "bincikar jiki",
     "letPartRest": "Bari {{part}} ya huta.",
     "scanProgress": "{{current}} na {{total}} · babu abin yi sai lura",
     "scanPart1": "goshinka",
-    "scanPart2": "haƴoranka",
+    "scanPart2": "haƙoranka",
     "scanPart3": "kafaɗunka",
     "scanPart4": "hannayenka",
-    "scanPart5": "ƴirjinka",
+    "scanPart5": "ƙirjinka",
     "scanPart6": "cikinka",
-    "scanPart7": "ƴugunka",
-    "scanPart8": "ƴafafunka",
-    "scanPart9": "tafin ƴafafunka",
+    "scanPart7": "ƙugunka",
+    "scanPart8": "ƙafafunka",
+    "scanPart9": "tafin ƙafafunka",
     "done": "Hakan ya isa don daren yau.",
     "doneBody": "Bari idanunka su rufe duk lokacin da suke so.",
-    "howItWorks": "Kayan aiki uku a hankali don hankali wanda bazai kwanta ba: numfashi mai saurin da aka tsara, rubuta abin da ke zagayowa, ko bincikar jiki wanda yake tafiya da hankalinka ta kowane sashe har sai ya yi nauyi don hutawa."
+    "howItWorks": "Kayan aiki uku a hankali don hankali wanda bazai kwanta ba: numfashi mai saurin da aka tsara, rubuta abin da ke zagayowa, ko bincikar jiki wanda yake tafiya da hankalinka ta kowane sashe har sai ya yi nauyi don hutawa.",
+    "kicker": "Kasa barci · gajerun matakai 3"
   },
   "ground": {
     "sense5Name": "abubuwan da za ka gani",
-    "sense5Hint": "ambace su da ƴarfi idan za ka iya",
-    "sense4Name": "abubuwan da za ka iya taɴawa",
+    "sense5Hint": "ambace su da ƙarfi idan za ka iya",
+    "sense4Name": "abubuwan da za ka iya taɓawa",
     "sense4Hint": "ji kowanne a hankali",
     "sense3Name": "abubuwan da za ka ji da kunne",
     "sense3Hint": "sautukan kusa, sautukan nesa",
-    "sense2Name": "abubuwan da za ka iya jin ƴamshinsu",
-    "sense2Hint": "ko tuna ƴamshi",
+    "sense2Name": "abubuwan da za ka iya jin ƙamshinsu",
+    "sense2Hint": "ko tuna ƙamshi",
     "sense1Name": "abu da za ka ɗandana",
     "sense1Hint": "numfashi ɗaya, ɗanɗano ɗaya",
     "headingPlain": "Koma zuwa",
     "headingEmphasis": "jikinka",
-    "countdown": "5. 4. 3. 2. 1. a hankali yadda kake buƴata.",
-    "tapWhenReady": "Taɴa idan a shirye ›",
-    "tapToContinue": "taɴa katin da aka haskaka don ci gaba",
+    "countdown": "5. 4. 3. 2. 1. a hankali yadda kake buƙata.",
+    "tapWhenReady": "Taɓa idan a shirye ›",
+    "tapToContinue": "taɓa katin da aka haskaka don ci gaba",
     "done": "Kana nan.",
     "coldWater": "Ruwan sanyi",
     "talkToThera": "Yi magana da Thera",
-    "howItWorks": "Dabarar 5-4-3-2-1: ambaci abubuwa 5 da za ka gani, 4 da za ka iya taɴawa, 3 da za ka ji da kunne, 2 da za ka iya jin ƴamshinsu, 1 da za ka ɗandana. Bisa wannan tsari. Tafiya ta azancinka na jawo hankalinka daga kanka zuwa ɗakin."
+    "howItWorks": "Dabarar 5-4-3-2-1: ambaci abubuwa 5 da za ka gani, 4 da za ka iya taɓawa, 3 da za ka ji da kunne, 2 da za ka iya jin ƙamshinsu, 1 da za ka ɗandana. Bisa wannan tsari. Tafiya ta azancinka na jawo hankalinka daga kanka zuwa ɗakin.",
+    "kicker": "Kwantar da hankali · gaɓoɓin ji 5"
   },
   "faraway": {
     "heading": "Bari mu nemo hanyarka ta dawowa, a hankali",
@@ -666,8 +821,8 @@
     "anchor01Prompt": "Ambaci inda kake.",
     "anchor01Placeholder": "Ina a cikin…",
     "anchor02Label": "Tsaiko 02",
-    "anchor02Prompt": "Nemo jin mai ƴarfi.",
-    "anchor02Body": "Ruwan sanyi. Ɗandano mai ƴarfi. Matsa ƴafafunka zuwa bene.",
+    "anchor02Prompt": "Nemo jin mai ƙarfi.",
+    "anchor02Body": "Ruwan sanyi. Ɗandano mai ƙarfi. Matsa ƙafafunka zuwa bene.",
     "anchor02Placeholder": "Me ka lura dashi?",
     "anchor03Label": "Tsaiko 03",
     "anchor03Prompt": "Jimla guda wanda ya zama gaskiya yanzu.",
@@ -677,7 +832,8 @@
     "stepProgress": "Mataki {{current}} na {{total}}",
     "skipStep": "Tsallake wannan mataki",
     "continueStep": "Ci gaba",
-    "howItWorks": "Tsaiko ƴanana uku baya zuwa ɗakin: ambaci inda kake, lura da abu ɗaya wanda har yanzu gaskiya ne, kuma rubuta shi. Rabuwa na sauƴewa lokacin da azancinka suke da wani abu na gaskiya don riƴewa."
+    "howItWorks": "Tsaiko ƙanana uku baya zuwa ɗakin: ambaci inda kake, lura da abu ɗaya wanda har yanzu gaskiya ne, kuma rubuta shi. Rabuwa na sauƙewa lokacin da azancinka suke da wani abu na gaskiya don riƙewa.",
+    "kicker": "Jin nesa · gajerun matakai {{count}}"
   },
   "anger": {
     "menuHeadingPlain": "Fushi shine",
@@ -686,68 +842,70 @@
     "menuSubtitle": "ba sai ka kasance natsu ba. sai ka kasance cikin aminci.",
     "menuQuote": "Wani abu ya wuce iyaka. Jikinka na gaya maka cewa yana da mahimmanci.",
     "moveTitle": "Motsa shi ta jikinka",
-    "moveBody": "Daƴiƴoƴi 90. daƴuno, numfashi, motsi.",
+    "moveBody": "Daƙiƙa 90 na motsi mai taushi, numfashi mai sauƙi da ɗan sarari.",
     "writeTitle": "Rubuta abin da ba za ka iya faɗa ba",
     "writeBody": "na sirri. babu wanda zai ga wannan.",
-    "underneathTitle": "Me ke ƴarƴashinsa?",
+    "underneathTitle": "Me ke ƙarƙashinsa?",
     "underneathBody": "bayan zafin. ciwo, tsoro, rashin iko.",
     "talkToThera": "Yi magana da Thera",
-    "needSpace": "Ina buƴatar wuri kawai",
-    "movePrompt1": "daƴuno a tsananta. matsi",
-    "movePrompt2": "saki. fitar iska da ƴarfi",
+    "needSpace": "Ina buƙatar wuri kawai",
+    "movePrompt1": "daƙuno a tsananta. matsi",
+    "movePrompt2": "saki. fitar iska da ƙarfi",
     "movePrompt3": "girgiza hannayenka",
-    "movePrompt4": "matsa ƴafafu zuwa bene",
+    "movePrompt4": "matsa ƙafafu zuwa bene",
     "movePrompt5": "numfashi guda babba",
     "restBreathe": "huta. yi numfashi.",
     "stop": "Tsaida",
-    "writeDisclaimer": "wannan bazai taɴa barin na'urarka ba. babu abin da ake ajiyewa.",
+    "writeDisclaimer": "wannan bazai taɓa barin na'urarka ba. babu abin da ake ajiyewa.",
     "writePlaceholder": "faɗi komai. babu wani a nan.",
     "clearAndClose": "share kuma rufe",
-    "whatsUnderneathArrow": "me ke ƴarƴashinsa? →",
+    "whatsUnderneathArrow": "me ke ƙarƙashinsa? →",
     "stepProgress": "Mataki {{current}} na {{total}}",
     "skipStep": "Tsallake wannan mataki",
-    "underneathHeading": "Ƴarƴashin zafin. me dabam ke nan?",
+    "underneathHeading": "Ƙarƙashin zafin. me dabam ke nan?",
     "underneathWord1": "ciwo",
     "underneathWord2": "tsoro",
     "underneathWord3": "rashin iko",
-    "underneathWord4": "baƴin ciki na rashi",
+    "underneathWord4": "baƙin ciki na rashi",
     "underneathWord5": "kunya",
-    "underneathWord6": "buƴatar da ba a cika ba",
-    "namingEnough": "ambata ya isa. babu amsa da ake buƴata.",
-    "howItWorks": "Fushi na buƴatar wuri don zuwa kafin ya iya yin magana. Motsa jikinka na daƴiƴoƴi 90, rubuta ba tare da tace ba, ko ambaci abin da ke ƴarƴashinsa. Duk wanda yake jin mafi gaskiya yanzu.",
-    "imDone": "Na kammala"
+    "underneathWord6": "buƙatar da ba a cika ba",
+    "namingEnough": "ambata ya isa. babu amsa da ake buƙata.",
+    "howItWorks": "Fushi na buƙatar wuri don zuwa kafin ya iya yin magana. Motsa jikinka na daƙiƙoƙi 90, rubuta ba tare da tace ba, ko ambaci abin da ke ƙarƙashinsa. Duk wanda yake jin mafi gaskiya yanzu.",
+    "imDone": "Na kammala",
+    "kicker": "Ina fushi · gajerun matakai {{count}}"
   },
   "lonely": {
     "headingPlain": "Kaɗaici ciwo na gaskiya ne.",
     "headingEmphasis": "Kada mu yi kamar bai nan.",
-    "subtitle": "Jin rashin wani na nufin haɗin kai ya kasance da mahimmanci.",
-    "quote": "Baka buƴatar ɗaki cike da mutane ba. Kawai abu guda na gaskiya da aka faɗa da ƴarfi.",
-    "writeLetterTitle": "Rubuta wasiƴar da ba a aika ba",
-    "writeLetterBody": "Zuwa ga duk wanda kake jin rashinsa da gaske. Bai buƴatar aikawa ba koyaushe.",
+    "subtitle": "Kaɗaici na iya zuwa ko da kana tare da mutane. Za ka iya zaɓar irin kusancin da za ka iya.",
+    "quote": "Baka buƙatar ɗaki cike da mutane ba. Kawai abu guda na gaskiya da aka faɗa da ƙarfi.",
+    "writeLetterTitle": "Rubuta wasiƙar da ba a aika ba",
+    "writeLetterBody": "Zuwa ga duk wanda kake jin rashinsa da gaske. Bai buƙatar aikawa ba koyaushe.",
     "dearPrefix": "Masoyi…",
     "letterPlaceholder": "Abin da za ka faɗa idan babu sakamako.",
-    "keepItUnsent": "Riƴe shi a nan, ba a aika ba",
-    "connectionTitle": "Haɗin kai ƴanana guda, a rayuwar gaskiya",
-    "connectionBody": "Aika saƴo guda zuwa wanda ba ka yi magana dasu ba na wani lokaci. Babu manufa. Layi biyu ya isa.",
+    "keepItUnsent": "Riƙe shi a nan, ba a aika ba",
+    "connectionTitle": "Haɗin kai ƙanana guda, a rayuwar gaskiya",
+    "connectionBody": "Aika saƙo guda zuwa wanda ba ka yi magana dasu ba na wani lokaci. Babu manufa. Layi biyu ya isa.",
     "sitInCircle": "Ko zauna da wasu mutane a Circle",
     "talkToThera": "Yi magana da Thera",
     "talkToTheraBody": "Ba maimakon haɗin kai na gaskiya ba. Kawai kasancewa yanzu.",
     "enoughForNow": "hakan ya isa a yanzu",
-    "done": "Ka faɗi shi a wani wuri. Wannan ba babu kome ba.",
-    "howItWorks": "Matakai uku, guda a lokaci: rubuta abin da za ka faɗa wa wani, ko da bazaka taɴa aikawa ba; sannan nemi haɗin kai ƴanana guda a rayuwar gaskiya; sannan yi magana akai da Thera, kullum a nan bayan haka. Tsallake zuwa gaba a duk lokacin da kake buƴata.",
+    "done": "Kusanci da mutane na iya farawa da ƙaramin mataki ɗaya mai aminci.",
+    "howItWorks": "Matakai uku, guda a lokaci: rubuta abin da za ka faɗa wa wani, ko da bazaka taɓa aikawa ba; sannan nemi haɗin kai ƙanana guda a rayuwar gaskiya; sannan yi magana akai da Thera, kullum a nan bayan haka. Tsallake zuwa gaba a duk lokacin da kake buƙata.",
     "stepProgress": "Mataki {{current}} na {{total}}",
-    "skipStep": "Tsallake wannan mataki"
+    "skipStep": "Tsallake wannan mataki",
+    "kicker": "Jin kaɗaici · gajerun matakai {{count}}"
   },
   "panicky": {
-    "headingPlain": "Jikinka na kiran ƴara.",
-    "headingEmphasis": "Bari mu mayar dashi ƴasa.",
+    "headingPlain": "Jikinka na kiran ƙara.",
+    "headingEmphasis": "Bari mu mayar dashi ƙasa.",
     "subtitle": "Wannan na jiki ne. Muna magance shi ta jiki tukuna.",
-    "quote": "Firgita ƴaran ƴarya ne. Amma jiki bai sani ba tukuna. Taimaka masa ya ji aminci.",
+    "quote": "Firgita ƙaran ƙarya ne. Amma jiki bai sani ba tukuna. Taimaka masa ya ji aminci.",
     "anchor1Label": "Ruwan sanyi a fuskarka ko hannuwanka",
     "anchor1Body": "Yana kunna tsokokin ruwa. Yana ragewa saurin bugun zuciya. Yi wannan tukuna.",
-    "anchor2Label": "Matsa ƴafafunka da ƴarfi zuwa bene",
-    "anchor2Body": "Ji ƴasa. Kana cikin aminci na jiki yanzu.",
-    "anchor3Label": "Fitar numfashi fiye tsayi fiye da shaƴa",
+    "anchor2Label": "Matsa ƙafafunka da ƙarfi zuwa bene",
+    "anchor2Body": "Ji ƙasa. Kana cikin aminci na jiki yanzu.",
+    "anchor3Label": "Fitar numfashi fiye tsayi fiye da shaƙa",
     "anchor3Body": "Shiga na 4. Fita na 8. Maimaita har sai tashin hankali ya wuce.",
     "breathInCount": "shiga… 4",
     "breathOutCount": "fita… 8",
@@ -755,23 +913,155 @@
     "waveIsPassing": "Tashin hankali na wucewa",
     "closingQuote": "Tashin hankali zai wuce. Kullum yana wucewa.",
     "talkToThera": "Yi magana da Thera",
-    "needGrounding": "Ina buƴatar natsuwa",
-    "done": "Tashin hankali zai wuce. Kullum yana wucewa.",
-    "howItWorks": "Firgita yanayin jiki ne, ba matsalar tunani ba. Waɗannan uku suna aiki akan jiki kai tsaye: natsu, ji ƴafafunka a ƴasa, sannan ragewa numfashinka, a wannan tsari."
+    "needGrounding": "Ina buƙatar natsuwa",
+    "done": "Lura da abin da kake buƙata yanzu. Ba sai ka tilasta natsuwa ba.",
+    "howItWorks": "Jin jiki mai daɗi da numfashi mai taushi na iya taimakawa yayin firgita. Na zaɓi ne, ba jarabawa ba. Nemi taimakon likita na gaggawa idan alamun sababbi ne, masu tsanani ko da ba a saba gani ba."
   },
   "newMoments": {
     "skipStep": "Tsallake wannan mataki",
-    "breatheIn": "Shaƴa iska",
+    "breatheIn": "Shaƙa iska",
     "breatheOut": "Fitar iska",
-    "next": "Na Gaba"
+    "next": "Na Gaba",
+    "talkToThera": "Yi magana da Thera",
+    "skip": "Tsallake",
+    "doneNext": "An gama, na gaba",
+    "privateNote": "Idan an haɗa ka da mai ba da shawarwarin kwantar da hankali, zai iya ganin wannan, kuma za ka iya mayar da kowace shigarwa sirri daga baya. Idan ba a haɗa ka ba, kai kaɗai za ka iya gani.",
+    "finish": "Gama wannan Moment",
+    "paused": "Za ka iya tsayawa a nan. Ba sai ka tilasta wa kanka atisaye ba.",
+    "secondsRemaining": "Daƙiƙa {{count}}",
+    "saveFailed": "Kalmominka suna nan har yanzu. Ajiyewa ta kasa; don Allah a sake gwadawa.",
+    "notSavedGuest": "Ci gaba. Ba a ajiye kalmominka ba saboda ba ka shiga asusu ba.",
+    "journalNeedsAccount": "Ana ajiye diary ɗinka a asusunka, don haka za a nemi ka shiga tukuna.",
+    "kickerDone": "{{title}} · An gama",
+    "kickerStep": "{{title}} · Mataki na {{current}} cikin {{total}}",
+    "kicker": "{{title}} · gajerun matakai {{count}}",
+    "returnDidNotHelp": "A baya wannan bai taimaka sosai ba, don haka matakan yau sun bambanta, har da yadda za ka kwantar da jikinka.",
+    "returnHelped": "Barka da dawowa. A baya wannan ya taimaka, don haka ɓangaren kwantar da hankali yana nan yadda yake, sauran kuma sababbi ne.",
+    "returnNew": "Barka da dawowa. Matakan sun ɗan bambanta yau.",
+    "pickAny": "Zaɓi duk waɗanda suka dace.",
+    "inYourWords": "Da kalmominka",
+    "ownPlaceholder": "Mene ne a gare ka?",
+    "somethingElse": "Wani abu dabam",
+    "seconds": "daƙiƙa",
+    "continue": "Ci gaba",
+    "youDid": "Ka yi:",
+    "ratherTalk": "Ka fi so ka tattauna shi?",
+    "paused2": "An dakatar"
   },
   "racing_heart": {
-    "step2Body": "Shiga na 4. Fita na 8. Maimaita har sai tashin hankali ya wuce."
+    "step2Body": "Shaƙa na huɗu, fitar na shida. Babu riƙe numfashi. Tsaya idan ka ji jiri.",
+    "headingPlain": "Zuciyarka tana bugawa da sauri.",
+    "headingEmphasis": "Bari mu rage gudunta tare.",
+    "subtitle": "Ƴan gajerun matakai. Kusan minti biyu.",
+    "safety": "Idan kana da ciwon ƙirji ko matsi a ƙirji, ba ka iya samun numfashi, ko kana jin kamar za ka suma, kira hidimomin gaggawa yanzu.",
+    "safetyLink": "Samu taimakon gaggawa",
+    "howItWorks": "Bugun zuciya da sauri na iya zuwa daga matsin lamba, caffeine, motsa jiki, rashin cin abinci ko rashin lafiya. Waɗannan matakan suna taimaka wa jikinka ya natsu. Ba gano cuta ba ne kuma ba sa maye gurbin kulawar likita.",
+    "step1Label": "Hannu a kan ƙirjinka",
+    "step1Body": "Zauna ka jingina ka ji kujerar. Lura da bugun zuciyarka ne kawai idan hakan bai dame ka ba.",
+    "step3Body": "Bar kafaɗunka su sauka. Saki haƙoranka. Buɗe hannayenka.",
+    "finish": "Yana raguwa",
+    "done": "Dakata ka lura da yadda kake ji, ba tare da buƙatar zuciyarka ta rage gudu ba."
   },
   "self_doubt": {
-    "finish": "hakan ya isa a yanzu"
+    "finish": "hakan ya isa a yanzu",
+    "headingPlain": "Kana shakkar kanka?",
+    "headingEmphasis": "Bari mu duba tunanin.",
+    "subtitle": "Rubuta shi, duba shi, sannan ka amsa masa da taushi.",
+    "howItWorks": "Shakkar kai tana kama da tabbas, amma tunani ce, ba gaskiya ba. Rubuta ta yana sanya ɗan tazara tsakaninka da ita, don ka iya duba ta yadda za ka yi wa wanda kake ƙauna.",
+    "step1Label": "Me shakkar take cewa?",
+    "step1Body": "Rubuta ta yadda take fitowa a kanka.",
+    "step1Placeholder": "Ban isa in…",
+    "step2Label": "Wannan gaskiya ce ko ji?",
+    "step2Body": "Jin na gaske ne. Ba hujja ba ne.",
+    "step3Label": "Me za ka gaya wa aboki?",
+    "step3Body": "Yaya za ka amsa wa abokin da ya faɗi haka?",
+    "step3Placeholder": "Zan gaya masa…",
+    "step4Label": "Abu ɗaya da ka yi mai amfani",
+    "step4Body": "Wani abu da ka iya yi ko ka wuce, ko yaya ƙanƙantarsa.",
+    "step4Placeholder": "Na taɓa…",
+    "done": "Ba dole ba ne ka yarda da shakkar."
   },
   "makeOwn": {
-    "getHelp": "Nemi taimako yanzu"
+    "getHelp": "Nemi taimako yanzu",
+    "talkToThera": "Yi magana da Thera",
+    "headingEmphasis": "Moment",
+    "label": "Me ke faruwa?",
+    "submit": "Shirya matakaina",
+    "finish": "Gama wannan Moment",
+    "tileTitle": "Yi naka",
+    "kicker": "Yi naka",
+    "tileBody": "Babu naka a jerin? Rubuta abin da ke faruwa.",
+    "title": "Babu naka a jerin? Yi naka Moment",
+    "body": "Rubuta abin da ke faruwa. Theralink yana shirya masa gajerun matakai.",
+    "placeholder": "misali: Mai gidan haya yana so in fita kafin Jumma'a",
+    "metaTitle": "Yi naka Moment",
+    "metaDescription": "Rubuta abin da ke faruwa ka samu gajerun matakai masu amfani.",
+    "headingPlain": "Naka",
+    "building": "Ana haɗa matakanka…",
+    "unsafeTitle": "Da alama wannan ya fi abin da Moment zai iya ɗauka",
+    "unsafeBody": "Idan akwai yiwuwar ba ka cikin aminci, don Allah ka yi magana da mutum yanzu. Ba sai ka bi ta wannan kai kaɗai ba.",
+    "help": "Jimla ɗaya ko biyu ta isa. Theralink yana gina masa gajerun matakai masu amfani.",
+    "done": "Ka bi ta cikinsa, mataki-mataki.",
+    "fallback": {
+      "title": "Moment ɗinka",
+      "s1Label": "Me ya fi wuya a cikinsa yanzu?",
+      "s1Body": "Faɗin sunansa yana taimaka maka zaɓar mataki na gaba da ya dace.",
+      "s1o1": "Ban san abin da zan yi ba",
+      "s1o2": "Ba a hannuna yake ba",
+      "s1o3": "Yadda nake ji game da shi",
+      "s1o4": "Akwai wani mutum a ciki",
+      "s2Label": "Ɓangaren da za ka iya yin wani abu a kai",
+      "s2Body": "Ko a yanayi mai wuya, yawanci akwai ɓangaren da yake hannunka. Rubuta wannan ɓangaren.",
+      "s2Placeholder": "Ɓangaren da zan iya yin wani abu a kai shi ne…",
+      "s3Label": "Mafi ƙanƙantar matakinka na gaba",
+      "s3Body": "Sa ya yi ƙanƙanta har za ka iya yin sa yau, cikin ƙasa da minti goma.",
+      "s3Placeholder": "Yau zan…",
+      "s4Label": "Ajiye sauran",
+      "s4Body": "Ɓangarorin da ba za ka iya canjawa yau ba na iya jira. Zaɓi lokacin da za ka sake duba su, ka bar su har zuwa lokacin."
+    },
+    "topic": {
+      "askBody": "Faɗin sunansa yana taimaka maka zaɓar mataki na gaba da ya dace."
+    },
+    "finderHelp": "Idan akwai yiwuwar ba ka cikin aminci, nemi taimako yanzu",
+    "finderTitle": "Akwai Moment don wannan tuni"
+  },
+  "settle": {
+    "continue": "Ci gaba",
+    "after": "Lura da yadda kake ji yanzu. Ba a buƙatar wani canji na musamman.",
+    "intro": "Kafin ka tafi, numfashi uku a hankali tare da circle.",
+    "in": "Shaƙa iska…",
+    "out": "ka fitar da ita a hankali",
+    "count": "Numfashi na {{n}} cikin {{total}}",
+    "skip": "Tsallake numfashi"
+  },
+  "restless": {
+    "headingPlain": "Ba ka iya zama wuri ɗaya?",
+    "headingEmphasis": "Bari mu yi amfani da wannan kuzarin.",
+    "subtitle": "Fara da motsi, sannan ka zaɓi ƙaramin abu ɗaya da za ka yi.",
+    "howItWorks": "Rashin natsuwa kuzari ne da ba shi da inda zai je. Ɗan motsi da gangan yana amfani da wani ɓangare nasa, kuma faɗin mataki ɗaya na gaba yana ba sauran alkibla.",
+    "step1Label": "Girgiza hannayenka",
+    "step1Body": "Girgiza hannayenka daga tafi har sama na daƙiƙa ashirin. Ƙananan motsi ma sun isa.",
+    "step2Label": "Tura bango",
+    "step2Body": "Danna tafin hannunka a bango na daƙiƙa goma, sannan ka saki. Har sau uku. Kada ya yi ciwo.",
+    "step3Label": "Yi taku goma a hankali",
+    "step3Body": "Ji kowace ƙafa tana taɓa ƙasa. Ko ka motsa yatsun ƙafarka kawai.",
+    "step4Label": "Zaɓi ƙaramin mataki ɗaya na gaba",
+    "step4Body": "Abin da za ka iya farawa cikin minti biyar.",
+    "step4Placeholder": "Na gaba, zan…",
+    "finish": "Na shirya",
+    "done": "Motsin ya taimaka? Idan bai yi ba, ka huta ko ka tuntuɓi wani."
+  },
+  "sensory_overload": {
+    "headingPlain": "Sauti ko haske ya yi yawa?",
+    "headingEmphasis": "Bari mu rage shi.",
+    "subtitle": "Rage abin da ke shigowa, ka fara da abin da ya fi ƙarfi.",
+    "howItWorks": "Idan sauti, haske ko motsi ya fi yadda ƙwaƙwalwarka za ta iya tacewa, tana ɗaukar shi a matsayin barazana. Rage abin da ke shigowa, farawa da abin da ya fi ƙarfi, yana barin jijiyoyin jikinka su natsu.",
+    "step1Body": "Rage sauti ko rage haske. Belun kunne yana taimakawa.",
+    "step2Label": "Nemo wuri mafi shiru",
+    "step2Body": "Wani ɗaki, bandaki ko waje. Idan ba za ka iya motsawa ba, fuskanci bango mara ado.",
+    "step3Label": "Huta idanunka",
+    "step3Body": "Rufe su, ko ka kalli abu ɗaya da ba ya motsi.",
+    "finish": "Ya fi shiru yanzu",
+    "done": "Bar komai cikin shiru har tsawon lokacin da kake buƙata."
   }
 }

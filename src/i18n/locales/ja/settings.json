@@ -174,7 +174,7 @@
       },
       "personalization": {
         "title": "パーソナライズされた提案",
-        "description": "Theraがあなたのチェックインや振り返りを使って、今日のフォーカスや気づきを組み立てられるようにします。"
+        "description": "Theralinkが、あなたのチェックイン、振り返り、選んだフォーカスを使って、「今日のフォーカス」、インサイト、非公開のおすすめを調整できるようにします。"
       },
       "memory": {
         "title": "セッションをまたいで記憶する",
@@ -232,7 +232,8 @@
       "leaveFailed": "サークルを退会できませんでした。もう一度お試しください。",
       "leftTitle": "サークルを退会しました",
       "leftDescription": "「{{title}}」を退会しました"
-    }
+    },
+    "leaveCircleAria": "{{title}}をやめる"
   },
   "connectTherapistCard": {
     "title": "セラピストとつながる",
@@ -338,7 +339,9 @@
       "profileDeletedTitle": "公開プロフィールを削除しました",
       "profileDeletedDescription": "「セラピストを探す」への掲載は解除されました。",
       "savedTitle": "変更を保存しました",
-      "savedDescription": "公開プロフィールを更新しました。"
+      "savedDescription": "公開プロフィールを更新しました。",
+      "pendingTitle": "審査に送りました",
+      "pendingDescription": "新しい掲載情報は、一覧に表示される前に私たちのチームが確認します。"
     },
     "saved": "保存しました"
   },
@@ -346,8 +349,8 @@
     "title": "通知",
     "description": "受け取りたい更新情報を選んでください。",
     "dailyQuote": {
-      "label": "毎日の名言",
-      "description": "あなたに合わせた励ましの言葉を毎日お届けします"
+      "label": "今日のためのひととき",
+      "description": "下で選んだ時刻に、短い振り返りと、チェックインへのやさしいお誘いが届きます"
     },
     "circleReminders": {
       "label": "サークルセッションのリマインド",
@@ -355,7 +358,7 @@
     },
     "weeklySummary": {
       "label": "週次の進捗サマリー",
-      "description": "あなたの心の健康の歩みについての週次サマリーを受け取ります"
+      "description": "ウェルネスの歩みの週間まとめが、日曜日の下で選んだ時刻に届きます"
     },
     "milestones": {
       "label": "マイルストーンの達成",
@@ -363,13 +366,13 @@
     },
     "checkinReminder": {
       "label": "デイリーチェックインのリマインド",
-      "description": "毎日のチェックインを完了するための、やさしいリマインドです"
+      "description": "下で選んだ時刻に、毎日のチェックインをやさしくお知らせします"
     }
   },
   "nudgeTimeCard": {
-    "title": "リマインドを受け取りたい時間",
-    "description": "いつ声をかけましょうか？手間がかかるとチェックイン率が下がるため、1日1回のやさしいリマインドに絞っています。",
-    "sendLabel": "毎日のリマインドを送るタイミング：",
+    "title": "いつお知らせしますか？",
+    "description": "毎日のチェックインのリマインダー、今日のひととき、週間の進捗まとめの時刻を指定してください。私たちではなく、あなたのペースに合わせた、やさしいお知らせです。",
+    "sendLabel": "リマインダーを送る時刻",
     "placeholder": "時間を選択",
     "options": {
       "morning": "朝（9時頃）",
@@ -534,7 +537,9 @@
     "toastPasswordsDontMatchDescription": "両方のパスワードが一致していることを確認してください。",
     "toastPasswordUpdatedTitle": "パスワードを更新しました",
     "toastPasswordUpdatedDescription": "パスワードが正常に変更されました。",
-    "toastUpdateFailedDescription": "パスワードを更新できませんでした。もう一度お試しください。"
+    "toastUpdateFailedDescription": "パスワードを更新できませんでした。もう一度お試しください。",
+    "showPasswordAria": "パスワードを表示",
+    "hidePasswordAria": "パスワードを隠す"
   },
   "appearanceSettings": {
     "themeCardTitle": "テーマ",
@@ -583,5 +588,51 @@
       "title": "あなたのTheralinkデータ"
     },
     "preparing": "準備中..."
+  },
+  "privacyPage": {
+    "title": "プライバシー",
+    "checkIns": "チェックイン",
+    "practices": "書いた内容と練習",
+    "moments": "保存した瞬間",
+    "momentsBody": "覚えておくために記録したこと",
+    "tryAgain": "再試行",
+    "metaDescription": "セラピストに見せるものを選んでください。",
+    "subtitleChoose": "セラピストに見せるものはあなたが決めます。共有したいものをオンにし、自分だけにしておきたいものはオフにしてください。",
+    "heading": "セラピストが見られるもの",
+    "checkInsBody": "感じたこと、書いた内容、チェックの結果",
+    "practicesBody": "ジャーナル、ツールキット、モーメント",
+    "note": "オフにすると、その種類のすでに保存したものも非表示になります。記録を個別に非公開にするには、次の画面で開いてください：",
+    "history": "履歴",
+    "never": "気分、ストレス、睡眠、元気の数値と、Theraとの会話が表示されることはありません。",
+    "couldNotSave": "保存できませんでした。もう一度お試しください。"
+  },
+  "theraPlus": {
+    "notNow": "キャンセルしない",
+    "yourPlan": "あなたのプラン",
+    "name": "Thera Plus",
+    "rowValue": "プランと請求",
+    "free": "無料",
+    "freeBody": "Theraからの返信は1日100件。Theralinkの他の機能はすべて含まれています。",
+    "perMonth": "/月",
+    "point1": "Theraからの返信が1日最大1,000件",
+    "point2": "同じThera、同じプライバシー",
+    "point3": "ここの「設定」でいつでも解約できます",
+    "get": "Thera Plusに登録",
+    "opening": "開いています…",
+    "plusBody": "Theraからの返信が1日最大1,000件。",
+    "endsOn": "{{date}}に終了します。それまではThera Plusをご利用いただけます。",
+    "renewsOn": "{{date}}に£4.99で更新されます。",
+    "receipts": "領収書と支払いカード",
+    "keep": "Thera Plusを継続",
+    "cancel": "Thera Plusを解約",
+    "saving": "保存中…",
+    "confirmTitle": "Thera Plusを解約しますか？",
+    "confirmBody": "{{date}}まではご利用いただけます。その後はTheraの無料返信1日100件に戻ります。今後の請求はありません。",
+    "confirmCancel": "はい、解約します",
+    "cancelledToast": "Thera Plusは{{date}}に終了します",
+    "keptToast": "Thera Plusは継続されます",
+    "failed": "うまくいきませんでした。もう一度お試しください。",
+    "loadFailed": "プランを読み込めませんでした。",
+    "retry": "再試行"
   }
 }

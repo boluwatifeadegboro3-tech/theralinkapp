@@ -95,7 +95,10 @@
       "social": "Watu"
     },
     "noMatch": "Hakuna ujuzi unaolingana bado.",
-    "clearSearch": "Futa utafutaji"
+    "clearSearch": "Futa utafutaji",
+    "start": "Anza",
+    "progressOf": "{{count}} kati ya {{total}}",
+    "minutes": "Dakika {{count}}"
   },
   "toasts": {
     "practiceLoggedTitle": "Mazoezi yamerekodiwa!",

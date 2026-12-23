@@ -50,7 +50,7 @@
   },
   "topics": {
     "anxiety": "Nchegbu",
-    "depression": "Mgbu Mkpu",
+    "depression": "Ịda mba n'obi",
     "burnout": "Ike Ọgwụgwụ",
     "relationships": "Mmekọrịta",
     "self-worth": "Uru Onwe",
@@ -64,7 +64,7 @@
     "explainer": "Circles bụ nnọkọ otu dị ndụ nke onye nchịkwa na-edu. Onye nchịkwa a zụrụ azụ na-amalite ma na-eduzi nnọkọ ọ bụla. Ị ga-ahụ njikọ isonye mgbe ị ghọrọ onye otu.",
     "riskFlagNotice": "A gbochiela ohere ịnweta circles nwa oge. Biko gaa na <link>Peeji Nweta Enyemaka</link>.",
     "couldNotLoadCircles": "Anyị enweghị ike ibubata circles ugbu a. Njikọ gị ma ọ bụ anyị nwere ike inwe nsogbu.",
-    "noCirclesAvailable": "Ọ nweghị circles mepere emepe ị ga-esonye ugbu a. Lelee ọzọ n'oge na-adịghị anya.",
+    "noCirclesAvailable": "Ọ nweghị circle mepere emepe ugbu a. A na-emepe ndị ọhụrụ mgbe mgbe, ya mere lọghachi n'oge na-adịghị anya.",
     "tryAgain": "Nwaa ọzọ",
     "allSessionsFull": "Nnọkọ niile juru eju",
     "allCirclesFullNotice": "Circles niile maka isiokwu a juru eju ugbu a. Sonye na ndepụta ndị na-eche ka a mara gị mgbe oghere mepere ma ọ bụ e mepụta circle ọhụrụ.",
@@ -101,7 +101,38 @@
       "inviteDeclinedDesc": "A wepụla gị na ndepụta ndị na-eche.",
       "reportSubmittedTitle": "Ebunyere akụkọ",
       "reportSubmittedDesc": "Daalụ maka inyere aka debe obodo anyị nchekwa."
-    }
+    },
+    "back": "Laghachi",
+    "heroA": "Ọ bụghị",
+    "heroB": "naanị gị nọ na ya.",
+    "heroSub": "Obere otu, onye nchịkwa a zụrụ azụ na-edu.",
+    "noneJoined": "Ị sonyebeghị na circle ọ bụla.",
+    "howItWorks": "Otú circle si arụ ọrụ",
+    "how": [
+      {
+        "title": "Sonye na circle",
+        "body": "Obere otu nwere ahụmahụ yiri nke gị."
+      },
+      {
+        "title": "Zukọọ ozugbo n'ịntanetị",
+        "body": "Onye nchịkwa na-amalite ma na-edu nnọkọ ọ bụla."
+      },
+      {
+        "title": "Kekọrịta naanị ihe ị chọrọ",
+        "body": "Ige ntị ezuola mgbe niile."
+      }
+    ],
+    "yourCircle": "Circle gị",
+    "findACircle": "Chọta circle",
+    "topicFilter": "Isiokwu",
+    "allTopics": "Niile",
+    "zoneYours": "Oge ndị a dị na mpaghara oge gị.",
+    "zoneOther": "Oge ndị a bụ oge {{zone}}.",
+    "weekly": "Na-ezukọ kwa izu",
+    "whatYouCover": "Ihe unu ga-atụle",
+    "youreIn": "Ị sonyela",
+    "tryAnotherTime": "Nwaa oge ọzọ",
+    "reportProblem": "Kọọ nsogbu"
   },
   "days": {
     "sunday": "Sọndee",
@@ -121,7 +152,8 @@
       "Enweghị arịrịọ, spam, ma ọ bụ ịnakọta ndị na-abụghị n'elu platform.",
       "Soro usoro nnọkọ na oke oge.",
       "Sọpụrụ nzuzo. ekekọrịtaghị nkọwa onwe gị."
-    ]
+    ],
+    "summary": "Iwu {{n}} onye otu ọ bụla na-ekwenye na ya"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Usoro Nnọkọ: {{title}}",
@@ -153,26 +185,29 @@
     "selectIssueTypePlaceholder": "Họrọ ụdị nsogbu",
     "issueHarassment": "Mkpagbu",
     "issueInappropriateContent": "Ọdịnaya Ezighị Ezi",
-    "issueCrisisBehavior": "Omume mberede / okwu imerụ onwe ahụ́",
+    "issueCrisisBehavior": "Omume mberede / okwu imerụ onwe ahụ",
     "issueMedicalAdvice": "Ndụmọdụ dọkịta na-adịghị nchekwa ma ọ bụ enweghị ikike",
-    "issueRuleViolation": "Mmebi iwu ma ọ bụ oke",
+    "issueRuleViolation": "Imebi iwu ma ọ bụ ókè",
     "issueSpam": "Spam",
     "issueOther": "Ihe Ọzọ",
     "additionalNotesLabel": "Ndetu Ọzọ (Nke Ọ Bụla)",
     "additionalNotesPlaceholder": "Nye ozi ọ bụla ọzọ gbasara ya...",
     "submitReport": "Bunye Akụkọ",
-    "onWaitlist": "Na Ndepụta Ndị Na-eche",
+    "onWaitlist": "Nọ na ndepụta ndị na-eche",
     "fullTryAnother": "Juru eju. nwaa nnọkọ ọzọ",
     "joinWaitlist": "Sonye na Ndepụta Ndị Na-eche",
     "join": "Sonye"
   },
   "myCirclesSection": {
-    "heading": "Circle M",
+    "heading": "Circle gị",
     "activeMember": "Onye Otu Na-arụ Ọrụ",
     "scheduleTBC": "A Ka Na-ekpebi Oge",
     "dayPlural": "{{day}} niile",
     "joinSession": "Sonye na Nnọkọ",
-    "noLinkYet": "Ọ nweghị njikọ ugbu a",
-    "leave": "Hapụ"
+    "noLinkYet": "Njikọ adịbeghị njikere",
+    "leave": "Hapụ",
+    "nextSession": "Nnọkọ ọzọ: {{when}}",
+    "people_one": "Mmadụ {{count}}",
+    "people_other": "Mmadụ {{count}}"
   }
 }

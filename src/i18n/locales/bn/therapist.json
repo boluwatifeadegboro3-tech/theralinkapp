@@ -314,11 +314,16 @@
         "medications": "বর্তমান ওষুধ",
         "safety": "নিরাপত্তা বিবেচনা",
         "goals": "থেরাপির লক্ষ্য"
-      }
+      },
+      "age": "বয়স"
     },
     "notesAndPlan": "ওয়ার্কস্পেস",
     "panel": {
-      "assignExercise": "অনুশীলন বরাদ্দ করুন"
+      "assignExercise": "অনুশীলন বরাদ্দ করুন",
+      "more": "আরও",
+      "nextSession": "পরবর্তী সেশন",
+      "copingPlan": "মোকাবিলার পরিকল্পনা",
+      "exercisesDone": "{{total}}টির মধ্যে {{done}}টি সম্পন্ন"
     }
   },
   "invitationsPage": {
@@ -394,7 +399,9 @@
     "errorUnauthenticated": "এই আমন্ত্রণ গ্রহণ করতে অনুগ্রহ করে সাইন ইন করুন।",
     "connectedToastTitle": "সংযুক্ত",
     "connectedToastDescription": "আপনি এখন আপনার থেরাপিস্টের সাথে সংযুক্ত।",
-    "yourTherapistLower": "আপনার থেরাপিস্ট"
+    "yourTherapistLower": "আপনার থেরাপিস্ট",
+    "back": "ফিরে যান",
+    "signIn": "সাইন ইন"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "একজন ক্লায়েন্ট",
@@ -485,7 +492,9 @@
     "instructionsPlaceholder": "আপনার ক্লায়েন্টের জন্য কোনো নির্দিষ্ট নির্দেশনা যুক্ত করুন...",
     "dueDateOptional": "প্রাপ্য তারিখ (ঐচ্ছিক)",
     "cancel": "বাতিল করুন",
-    "creating": "তৈরি করা হচ্ছে…"
+    "creating": "তৈরি করা হচ্ছে…",
+    "previewDue": "শেষ তারিখ {{date}}",
+    "edit": "সম্পাদনা"
   },
   "sessionNotes": {
     "title": "সেশন নোট",
@@ -552,7 +561,8 @@
       "description": "{{name}} সম্পর্কে এই নোটটি সংকট সেশন হিসেবে ট্যাগ করা হয়েছে। আপনি অতিরিক্তভাবে একটি ঝুঁকি ফ্ল্যাগ উত্থাপন করতে পারেন যাতে এটি তাদের অন্য ঝুঁকি সতর্কতার সাথে পর্যালোচনা করা হয় — অথবা শুধু নোটটি লেবেল করা হিসেবে সংরক্ষণ করুন।",
       "notNow": "শুধু নোট সংরক্ষণ করুন",
       "flagConcern": "একটি উদ্বেগ ফ্ল্যাগ করুন"
-    }
+    },
+    "typeShort": "ধরন"
   },
   "sessionPrep": {
     "title": "AI সেশন প্রস্তুতি",
@@ -664,7 +674,8 @@
       "sessions": "ভিডিও সেশন",
       "availability": "উপলব্ধতা",
       "prep": "সেশন প্রস্তুতি",
-      "activity": "কার্যক্রম"
+      "activity": "কার্যক্রম",
+      "nextSession": "পরবর্তী সেশন"
     },
     "goals": {
       "title": "চিকিৎসার লক্ষ্য",
@@ -704,8 +715,11 @@
     "schedule": "সময় নির্ধারণ করুন",
     "more": "আরও",
     "sections": {
-      "copingPlanHint": "কঠিন মুহূর্তের জন্য"
-    }
+      "copingPlanHint": "কঠিন মুহূর্তের জন্য",
+      "copingPlan": "মোকাবিলার পরিকল্পনা"
+    },
+    "message": "বার্তা পাঠান",
+    "newCount": "{{count}}টি নতুন"
   },
   "availability": {
     "title": "সাপ্তাহিক উপলব্ধতা",
@@ -884,7 +898,8 @@
     "shareLinkLabel": "অথবা আপনার আমন্ত্রণ লিঙ্ক শেয়ার করুন",
     "cancel": "বাতিল করুন",
     "sending": "পাঠানো হচ্ছে…",
-    "sendInvitation": "আমন্ত্রণ পাঠান"
+    "sendInvitation": "আমন্ত্রণ পাঠান",
+    "nameShort": "নাম"
   },
   "betweenSessionActivity": {
     "statAssigned": "বরাদ্দকৃত",
@@ -898,7 +913,8 @@
     "clientFallback": "ক্লায়েন্ট",
     "status": {
       "done": "সম্পন্ন"
-    }
+    },
+    "review": "পর্যালোচনা"
   },
   "boundariesCard": {
     "heading": "সীমারেখা ও সেশনের মধ্যবর্তী মডেল",
@@ -955,7 +971,11 @@
       "from": "থেকে",
       "to": "পর্যন্ত",
       "timezoneNote": "আপনার টাইমজোনের উপর ভিত্তি করে ({{timezone}})।"
-    }
+    },
+    "short": {
+      "weekly": "সাপ্তাহিক"
+    },
+    "saveChanges": "পরিবর্তন সংরক্ষণ করুন"
   },
   "caseloadHealth": {
     "heading": "কেসলোড স্বাস্থ্য",
@@ -1028,7 +1048,8 @@
     "theirNote": "তাদের নোট",
     "decline": "প্রত্যাখ্যান করুন",
     "accept": "গ্রহণ করুন",
-    "statusLabel": "অবস্থা: {{status}}"
+    "statusLabel": "অবস্থা: {{status}}",
+    "nameLabel": "নাম"
   },
   "clientTimeline": {
     "title": "ক্লায়েন্ট টাইমলাইন",
@@ -1231,7 +1252,9 @@
     "cancelSession": "সেশন বাতিল করুন",
     "message": "বার্তা",
     "copyLink": "লিঙ্ক কপি করুন",
-    "cancelProposal": "প্রস্তাব বাতিল করুন"
+    "cancelProposal": "প্রস্তাব বাতিল করুন",
+    "peopleTab": "মানুষ",
+    "age": "বয়স"
   },
   "sessionSnapshotStrip": {
     "avgMood": "গড় মুড",
@@ -1436,7 +1459,8 @@
     "dismissFailedTitle": "খারিজ করা যায়নি",
     "filing": "ফাইল করা হচ্ছে…",
     "applyAsNote": "নোট হিসেবে প্রয়োগ করুন",
-    "dismissAria": "অন্তর্দৃষ্টি খারিজ করুন"
+    "dismissAria": "অন্তর্দৃষ্টি খারিজ করুন",
+    "saved": "সংরক্ষিত"
   },
   "therapistInviteLinkCard": {
     "loadFailedTitle": "আপনার আমন্ত্রণ লিঙ্ক লোড করা যায়নি",
@@ -1458,7 +1482,8 @@
     "share": "শেয়ার করুন",
     "generateNewLink": "নতুন লিঙ্ক তৈরি করুন",
     "toggleAria": "আমন্ত্রণ লিঙ্ক টগল করুন",
-    "cardTitle": "আপনার ক্লায়েন্ট আমন্ত্রণ লিঙ্ক"
+    "cardTitle": "আপনার ক্লায়েন্ট আমন্ত্রণ লিঙ্ক",
+    "copy": "কপি"
   },
   "therapistLayout": {
     "clientDashboardAria": "ক্লায়েন্ট ড্যাশবোর্ড খুলুন",
@@ -1474,7 +1499,9 @@
     "defaultClientName": "ক্লায়েন্ট",
     "noMessagesYet": "এখনও কোনো বার্তা নেই",
     "backAria": "কথোপকথনে ফিরে যান",
-    "selectConversation": "বার্তা দেখতে একটি কথোপকথন নির্বাচন করুন।"
+    "selectConversation": "বার্তা দেখতে একটি কথোপকথন নির্বাচন করুন।",
+    "all": "সব",
+    "unread": "অপঠিত"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1686,7 +1713,9 @@
     "markComplete": "সম্পন্ন বলে চিহ্নিত করুন",
     "completeAndAddNotes": "সম্পন্ন করুন ও নোট যুক্ত করুন",
     "markNoShow": "উপস্থিত হননি",
-    "markedNoShowTitle": "সেশন উপস্থিত না হওয়া বলে চিহ্নিত"
+    "markedNoShowTitle": "সেশন উপস্থিত না হওয়া বলে চিহ্নিত",
+    "today": "আজ",
+    "tomorrow": "আগামীকাল"
   },
   "therapistSettingsView": {
     "title": "সেটিংস",
@@ -1725,7 +1754,9 @@
   "therapistSidebar": {
     "groups": {
       "main": "মূল",
-      "manage": "পরিচালনা"
+      "manage": "পরিচালনা",
+      "today": "আজ",
+      "insights": "ইনসাইট"
     },
     "items": {
       "dashboard": "ড্যাশবোর্ড",
@@ -1773,7 +1804,10 @@
     "getStarted": "শুরু করুন",
     "pro": "প্রো",
     "proDesc": "কোনো ক্লায়েন্ট সীমা নেই",
-    "bestValue": "সেরা মূল্য"
+    "bestValue": "সেরা মূল্য",
+    "yourPlan": "আপনার পরিকল্পনা",
+    "freeLimit": "সর্বোচ্চ ৩ জন ক্লায়েন্ট",
+    "starterLimit": "সর্বোচ্চ ১০ জন ক্লায়েন্ট"
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "ক্লায়েন্ট সীমা পৌঁছেছে",
@@ -1871,7 +1905,9 @@
     "openWorkspaceDesc": "সেশন নোট, আলোচ্যসূচি, হোমওয়ার্ক এবং ক্লিনিক্যাল সরঞ্জাম এক জায়গায়।",
     "defaultClientName": "ক্লায়েন্ট",
     "moodLabel": "মুড",
-    "stressLabel": "চাপ"
+    "stressLabel": "চাপ",
+    "unreadSr": "অপঠিত",
+    "review": "পর্যালোচনা"
   },
   "sessionSavingsCard": {
     "footer": "এই ডাইজেস্ট পড়া = আপনার সেশনের শুরুতে <1>~{{minutes}} মিনিট সাশ্রয়</1>।",
@@ -2231,7 +2267,8 @@
     "yearsLicensedLabel": "লাইসেন্সপ্রাপ্ত বছর",
     "awardsLabel": "পুরস্কার",
     "publicationsLabel": "প্রকাশনা",
-    "feeRangeLabel": "ফি পরিসর"
+    "feeRangeLabel": "ফি পরিসর",
+    "memoryLinkTitle": "Thera যা মনে রাখে"
   },
   "onboarding": {
     "meta": {
@@ -2976,12 +3013,45 @@
       "session": "সেশন নোট",
       "homework": "হোমওয়ার্ক"
     },
-    "statusDone": "সম্পন্ন"
+    "statusDone": "সম্পন্ন",
+    "groupWeek": "এই সপ্তাহ",
+    "detail": {
+      "type": "ধরন"
+    }
   },
   "therapistRow": {
     "notTaking": "নতুন ক্লায়েন্ট নিচ্ছেন না"
   },
   "practiceSuggestions": {
-    "done": "সম্পন্ন"
+    "done": "সম্পন্ন",
+    "moment": "মুহূর্ত",
+    "exercise": "অনুশীলন",
+    "notNow": "এখন না"
+  },
+  "matching": {
+    "back": "ফিরে যান",
+    "again": "আবার শুরু করুন",
+    "skip": "এড়িয়ে যান"
+  },
+  "sharedEntries": {
+    "filterAll": "সব",
+    "typeCheckin": "চেক-ইন",
+    "typeMoment": "মুহূর্ত",
+    "filterCheckins": "চেক-ইন"
+  },
+  "assignmentReview": {
+    "due": "শেষ তারিখ {{date}}",
+    "types": {
+      "moment": "মুহূর্ত"
+    }
+  },
+  "sharedEntryDetail": {
+    "helpedAnswer": {
+      "yes": "হ্যাঁ, সাহায্য করেছে",
+      "no": "তেমন না"
+    }
+  },
+  "therapistInsightsHub": {
+    "title": "ইনসাইট"
   }
 }

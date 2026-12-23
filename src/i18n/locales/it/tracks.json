@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Percorsi Guidati",
+    "title": "Il mio programma",
     "backToDashboard": "Dashboard"
   },
   "list": {
@@ -8,7 +8,33 @@
     "allTracks": "Tutti i Percorsi",
     "progress": "{{percent}}% completato",
     "modules": "{{count}} moduli",
-    "estimatedTime": "{{minutes}} min"
+    "estimatedTime": "{{minutes}} min",
+    "bug": "Segnala un problema",
+    "organisation": "Organizzazione",
+    "privacySafety": "Privacy e sicurezza",
+    "helpGroup": "Aiuto",
+    "therapist": "Terapeuta",
+    "help": "Aiuto e assistenza",
+    "dark": "Scuro",
+    "system": "Automatico",
+    "light": "Chiaro",
+    "large": "Grande",
+    "small": "Piccolo",
+    "normal": "Normale",
+    "appearance": "Aspetto e dimensione del testo",
+    "tone": "Come parla Thera",
+    "suggestions": "Suggerimenti personalizzati",
+    "privacy": "Privacy e dati",
+    "location": "Luogo e fuso orario",
+    "delete": "Elimina account",
+    "subtitle": "Fai funzionare Theralink a modo tuo.",
+    "yourApp": "La tua app",
+    "appearanceShort": "Aspetto",
+    "textSize": "Dimensione del testo",
+    "yourCare": "La tua assistenza",
+    "therapistValue": "Collega o invita",
+    "organisationValue": "Entra con un codice",
+    "feedback": "Invia feedback"
   },
   "module": {
     "complete": "Completa Modulo",
@@ -90,8 +116,45 @@
       "self-esteem": "Autostima",
       "boundaries": "Confini",
       "grief": "Lutto",
-      "healthy-habits": "Abitudini sane"
-    }
+      "healthy-habits": "Abitudini sane",
+      "trauma-informed": "Supporto informato sul trauma",
+      "loneliness": "Solitudine",
+      "life-transitions": "Transizioni di vita",
+      "work-and-money": "Lavoro e soldi",
+      "identity-and-meaning": "Identità e significato",
+      "parenting": "Genitorialità",
+      "pressure-and-overload": "Pressione e sovraccarico",
+      "body-image-and-eating": "Immagine del corpo e alimentazione",
+      "neurodivergence": "Neurodivergenza",
+      "addiction-and-recovery": "Dipendenze e recupero"
+    },
+    "themes": {
+      "more": "Altro"
+    },
+    "commonQuestions": "Domande frequenti",
+    "start": "Inizia",
+    "startHere": "Inizia da qui",
+    "saved": "Salvati",
+    "tryAgain": "Riprova",
+    "pickedTitle": "Scelti per te",
+    "pickedChose": "Hai scelto {{label}}",
+    "pickedSignup": "Dalla tua iscrizione",
+    "pickedMoments": "Dai tuoi Momenti",
+    "pickedReads": "Letture scelte per te",
+    "pickedWrote": "Hai scritto di {{label}} questa settimana",
+    "save": "Salva",
+    "minRead": "{{count}} min di lettura",
+    "inShort": "In breve",
+    "lastReviewed": "Ultima revisione",
+    "tryThisNow": "Provalo ora",
+    "couldNotLoad": "Non è stato possibile caricare questa lettura. Controlla la connessione e riprova.",
+    "relatedReads": "Letture correlate",
+    "subtitlePlain": "Letture brevi e corsi.",
+    "firstWeekKicker": "7 giorni · Facoltativo",
+    "weekCourseTitle": "Una settimana per sbloccarti",
+    "weekCourseDescription": "Una domanda e un passo pratico al giorno, per sette giorni. Vai al tuo ritmo.",
+    "searching": "Ricerca…",
+    "startHereReads": "Letture da cui iniziare"
   },
   "bookmarkButton": {
     "removedToast": "Rimosso dai preferiti",
@@ -118,7 +181,10 @@
     "breatheIn": "Inspira...",
     "hold": "Trattieni...",
     "breatheOut": "Espira...",
-    "noPressure": "Nessuna pressione. Chiudi quando vuoi."
+    "noPressure": "Nessuna pressione. Chiudi quando vuoi.",
+    "finish": "Fine",
+    "stepOf": "Passo {{current}} di {{total}}",
+    "nextStep": "Passo successivo"
   },
   "lessonCard": {
     "audioIssueTitle": "Problema di riproduzione audio",
@@ -131,7 +197,8 @@
     "ariaPlayAudio": "Riproduci l'audio per questa lezione",
     "exerciseLabel": "Esercizio",
     "purposeLabel": "Scopo: {{purpose}}",
-    "instructionsLabel": "Istruzioni"
+    "instructionsLabel": "Istruzioni",
+    "optionalPractice": "Pratica facoltativa"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -159,7 +226,8 @@
     "listen": "Ascolta",
     "ttsWhyThisHappens": "Perché succede questo.",
     "ttsWhatToDo": "Cosa fare.",
-    "ttsLowEnergyPrefix": "Se oggi ti sembra pesante, questo conta comunque: {{option}}"
+    "ttsLowEnergyPrefix": "Se oggi ti sembra pesante, questo conta comunque: {{option}}",
+    "references": "Riferimenti e letture di approfondimento"
   },
   "moduleFeedback": {
     "question": "Questo ti ha aiutato oggi?",
@@ -174,7 +242,9 @@
     "trackLessonProgress": "{{trackName}} · Lezione {{current}} di {{total}}",
     "practiceWithGuidance": "Pratica Guidata (2 min)",
     "completed": "Completato",
-    "markAsComplete": "Segna come Completato"
+    "markAsComplete": "Segna come Completato",
+    "completeAndContinue": "Completa il modulo e continua",
+    "finishLessonsFirst": "Leggi tutte le lezioni per completare questo modulo."
   },
   "outcomeStatement": {
     "position": {

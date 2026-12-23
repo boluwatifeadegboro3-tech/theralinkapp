@@ -52,7 +52,10 @@
     "yourResponses": "Suas respostas",
     "notAvailable": "N/D",
     "disclaimerLabel": "Aviso:",
-    "disclaimerText": "Esta ferramenta de triagem não é um instrumento diagnóstico. Os resultados devem ser discutidos com um profissional de saúde qualificado para avaliação adequada e recomendações de tratamento."
+    "disclaimerText": "Esta ferramenta de triagem não é um instrumento diagnóstico. Os resultados devem ser discutidos com um profissional de saúde qualificado para avaliação adequada e recomendações de tratamento.",
+    "selfHarmTitle": "Você nos contou que teve pensamentos de se machucar",
+    "selfHarmBody": "Obrigado pela sinceridade. Você merece apoio com isso, seja qual for o seu resultado. Fale com alguém hoje. Se houver chance de você agir sobre esses pensamentos, ligue agora para os serviços de emergência.",
+    "selfHarmPlan": "Abrir ajuda em crise e meu plano de segurança"
   },
   "reminder": {
     "title": "Lembrete de Avaliação",
@@ -133,7 +136,12 @@
       "gad7": "Generalized Anxiety Disorder-7. Medida validada de gravidade da ansiedade",
       "who5": "Índice de Bem-Estar da OMS. Bem-estar psicológico positivo",
       "dass21": "DASS-21. Três subescalas validadas numa avaliação abrangente"
-    }
+    },
+    "back": "Voltar",
+    "titlePlain": "Avaliações",
+    "introPlain2": "Algumas perguntas para ver como você está.",
+    "pastResults": "Resultados anteriores",
+    "lastResult": "Último: {{result}}"
   },
   "clinicalInfo": {
     "phq9": {

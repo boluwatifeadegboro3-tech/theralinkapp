@@ -314,11 +314,16 @@
         "medications": "داروهای فعلی",
         "safety": "ملاحظات ایمنی",
         "goals": "اهداف درمان"
-      }
+      },
+      "age": "سن"
     },
     "notesAndPlan": "فضای کاری",
     "panel": {
-      "assignExercise": "تخصیص تمرین"
+      "assignExercise": "تخصیص تمرین",
+      "more": "بیشتر",
+      "nextSession": "جلسهٔ بعدی",
+      "copingPlan": "برنامهٔ مقابله",
+      "exercisesDone": "{{done}} از {{total}} انجام شد"
     }
   },
   "invitationsPage": {
@@ -394,7 +399,8 @@
     "errorUnauthenticated": "برای پذیرفتن این دعوت لطفاً وارد شوید.",
     "connectedToastTitle": "متصل شد",
     "connectedToastDescription": "اکنون به درمانگر خود متصل هستید.",
-    "yourTherapistLower": "درمانگر شما"
+    "yourTherapistLower": "درمانگر شما",
+    "back": "بازگشت"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "یک مراجع",
@@ -485,7 +491,9 @@
     "instructionsPlaceholder": "هر دستورالعمل خاصی برای مراجعتان اضافه کنید...",
     "dueDateOptional": "مهلت (اختیاری)",
     "cancel": "انصراف",
-    "creating": "در حال ایجاد…"
+    "creating": "در حال ایجاد…",
+    "previewDue": "مهلت {{date}}",
+    "edit": "ویرایش"
   },
   "sessionNotes": {
     "title": "یادداشت‌های جلسه",
@@ -664,7 +672,8 @@
       "sessions": "جلسات ویدیویی",
       "availability": "زمان‌های در دسترس",
       "prep": "آماده‌سازی جلسه",
-      "activity": "فعالیت"
+      "activity": "فعالیت",
+      "nextSession": "جلسهٔ بعدی"
     },
     "goals": {
       "title": "اهداف درمان",
@@ -704,8 +713,11 @@
     "schedule": "زمان‌بندی",
     "more": "بیشتر",
     "sections": {
-      "copingPlanHint": "برای لحظه‌های سخت‌تر"
-    }
+      "copingPlanHint": "برای لحظه‌های سخت‌تر",
+      "copingPlan": "برنامهٔ مقابله"
+    },
+    "message": "پیام",
+    "newCount": "{{count}} مورد جدید"
   },
   "availability": {
     "title": "زمان‌های در دسترس هفتگی",
@@ -898,7 +910,8 @@
     "clientFallback": "مراجع",
     "status": {
       "done": "انجام شد"
-    }
+    },
+    "review": "بررسی"
   },
   "boundariesCard": {
     "heading": "مرزها و مدل بین جلسات",
@@ -1232,7 +1245,9 @@
     "cancelSession": "لغو جلسه",
     "message": "پیام",
     "copyLink": "کپی لینک",
-    "cancelProposal": "لغو پیشنهاد"
+    "cancelProposal": "لغو پیشنهاد",
+    "peopleTab": "افراد",
+    "age": "سن"
   },
   "sessionSnapshotStrip": {
     "avgMood": "میانگین خلق",
@@ -1437,7 +1452,8 @@
     "dismissFailedTitle": "بستن ممکن نشد",
     "filing": "در حال ثبت…",
     "applyAsNote": "ثبت به‌عنوان یادداشت",
-    "dismissAria": "بستن بینش"
+    "dismissAria": "بستن بینش",
+    "saved": "ذخیره‌شده‌ها"
   },
   "therapistInviteLinkCard": {
     "loadFailedTitle": "بارگذاری لینک دعوت شما ممکن نشد",
@@ -1475,7 +1491,9 @@
     "defaultClientName": "مراجع",
     "noMessagesYet": "هنوز پیامی وجود ندارد",
     "backAria": "بازگشت به گفت‌وگوها",
-    "selectConversation": "یک گفت‌وگو را برای مشاهدهٔ پیام‌ها انتخاب کنید."
+    "selectConversation": "یک گفت‌وگو را برای مشاهدهٔ پیام‌ها انتخاب کنید.",
+    "all": "همه",
+    "unread": "خوانده‌نشده"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1687,7 +1705,9 @@
     "markComplete": "علامت‌گذاری به‌عنوان انجام‌شده",
     "completeAndAddNotes": "تکمیل و افزودن یادداشت",
     "markNoShow": "عدم حضور",
-    "markedNoShowTitle": "جلسه به‌عنوان عدم حضور علامت خورد"
+    "markedNoShowTitle": "جلسه به‌عنوان عدم حضور علامت خورد",
+    "today": "امروز",
+    "tomorrow": "فردا"
   },
   "therapistSettingsView": {
     "title": "تنظیمات",
@@ -1726,7 +1746,8 @@
   "therapistSidebar": {
     "groups": {
       "main": "اصلی",
-      "manage": "مدیریت"
+      "manage": "مدیریت",
+      "today": "امروز"
     },
     "items": {
       "dashboard": "داشبورد",
@@ -1774,7 +1795,10 @@
     "getStarted": "شروع کنید",
     "pro": "Pro",
     "proDesc": "بدون محدودیت مراجع",
-    "bestValue": "بهترین ارزش"
+    "bestValue": "بهترین ارزش",
+    "yourPlan": "برنامهٔ شما",
+    "freeLimit": "تا ۳ مراجع",
+    "starterLimit": "تا ۱۰ مراجع"
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "به سقف مراجعان رسیدید",
@@ -1872,7 +1896,9 @@
     "openWorkspaceDesc": "یادداشت‌های جلسه، دستور جلسه‌ها، تکالیف و ابزارهای بالینی در یک جا.",
     "defaultClientName": "مراجع",
     "moodLabel": "خلق",
-    "stressLabel": "استرس"
+    "stressLabel": "استرس",
+    "unreadSr": "خوانده‌نشده",
+    "review": "بررسی"
   },
   "sessionSavingsCard": {
     "footer": "خواندن این خلاصه = <1>حدود {{minutes}} دقیقه صرفه‌جویی</1> در ابتدای جلسه.",
@@ -2232,7 +2258,8 @@
     "yearsLicensedLabel": "سال‌های دارای مجوز",
     "awardsLabel": "جوایز",
     "publicationsLabel": "انتشارات",
-    "feeRangeLabel": "بازهٔ هزینه"
+    "feeRangeLabel": "بازهٔ هزینه",
+    "memoryLinkTitle": "آنچه Thera به یاد دارد"
   },
   "onboarding": {
     "meta": {
@@ -2983,6 +3010,32 @@
     "notTaking": "مراجع جدید نمی‌پذیرد"
   },
   "practiceSuggestions": {
-    "done": "انجام شد"
+    "done": "انجام شد",
+    "moment": "لحظه",
+    "exercise": "تمرین",
+    "notNow": "الان نه"
+  },
+  "matching": {
+    "back": "بازگشت",
+    "again": "شروع دوباره",
+    "skip": "رد کردن"
+  },
+  "sharedEntries": {
+    "filterAll": "همه",
+    "typeCheckin": "ثبت حال",
+    "typeMoment": "لحظه",
+    "filterCheckins": "ثبت حال‌ها"
+  },
+  "assignmentReview": {
+    "due": "مهلت {{date}}",
+    "types": {
+      "moment": "لحظه"
+    }
+  },
+  "sharedEntryDetail": {
+    "helpedAnswer": {
+      "yes": "بله، کمک کرد",
+      "no": "نه چندان"
+    }
   }
 }

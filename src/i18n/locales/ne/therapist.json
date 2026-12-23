@@ -87,7 +87,8 @@
     "footerDisclaimer": "Theralink ले संकट सहायता वा आपतकालीन हस्तक्षेप प्रदान गर्दैन। माथि सूचीबद्ध निर्देशिकाहरूले आफ्नै प्रमाणीकरण मापदण्डहरू कायम राख्छन्। बाह्य निर्देशिकामार्फत भेटिएका थेरापिस्टहरूको दायित्व हामी स्वीकार गर्दैनौं।",
     "requiredField": "आवश्यक",
     "enterValidEmail": "मान्य इमेल लेख्नुहोस्",
-    "back": "पछाडि"
+    "back": "पछाडि",
+    "titlePlain": "थेरापिस्ट खोज्नुहोस्"
   },
   "header": {
     "title": "थेरापिस्ट पोर्टल",
@@ -318,7 +319,9 @@
     },
     "notesAndPlan": "कार्यस्थान",
     "panel": {
-      "assignExercise": "अभ्यास तोक्नुहोस्"
+      "assignExercise": "अभ्यास तोक्नुहोस्",
+      "nextSession": "अर्को सत्र",
+      "copingPlan": "सामना गर्ने योजना"
     }
   },
   "invitationsPage": {
@@ -394,7 +397,8 @@
     "errorUnauthenticated": "यो निम्तो स्वीकार गर्न कृपया साइन इन गर्नुहोस्।",
     "connectedToastTitle": "जोडियो",
     "connectedToastDescription": "तपाईं अब आफ्नो थेरापिस्टसँग जोडिनुभएको छ।",
-    "yourTherapistLower": "तपाईंको थेरापिस्ट"
+    "yourTherapistLower": "तपाईंको थेरापिस्ट",
+    "back": "पछाडि"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "एक क्लाइन्ट",
@@ -485,7 +489,8 @@
     "instructionsPlaceholder": "आफ्नो क्लाइन्टका लागि कुनै विशेष निर्देशन थप्नुहोस्...",
     "dueDateOptional": "म्याद मिति (ऐच्छिक)",
     "cancel": "रद्द गर्नुहोस्",
-    "creating": "बनाउँदै…"
+    "creating": "बनाउँदै…",
+    "previewDue": "{{date}} सम्म"
   },
   "sessionNotes": {
     "title": "सत्र नोटहरू",
@@ -664,7 +669,8 @@
       "sessions": "भिडियो सत्रहरू",
       "availability": "उपलब्धता",
       "prep": "सत्र तयारी",
-      "activity": "गतिविधि"
+      "activity": "गतिविधि",
+      "nextSession": "अर्को सत्र"
     },
     "goals": {
       "title": "उपचारका लक्ष्यहरू",
@@ -704,8 +710,11 @@
     "schedule": "तालिका",
     "more": "थप",
     "sections": {
-      "copingPlanHint": "कठिन क्षणहरूका लागि"
-    }
+      "copingPlanHint": "कठिन क्षणहरूका लागि",
+      "copingPlan": "सामना गर्ने योजना"
+    },
+    "message": "सन्देश",
+    "newCount": "{{count}} नयाँ"
   },
   "availability": {
     "title": "साप्ताहिक उपलब्धता",
@@ -898,7 +907,8 @@
     "clientFallback": "क्लाइन्ट",
     "status": {
       "done": "पूरा"
-    }
+    },
+    "review": "समीक्षा"
   },
   "boundariesCard": {
     "heading": "सीमा र सत्रहरूबीचको मोडेल",
@@ -1232,7 +1242,8 @@
     "cancelSession": "सत्र रद्द गर्नुहोस्",
     "message": "सन्देश",
     "copyLink": "लिङ्क कपी गर्नुहोस्",
-    "cancelProposal": "प्रस्ताव रद्द गर्नुहोस्"
+    "cancelProposal": "प्रस्ताव रद्द गर्नुहोस्",
+    "peopleTab": "मानिसहरू"
   },
   "sessionSnapshotStrip": {
     "avgMood": "औसत मुड",
@@ -1475,7 +1486,9 @@
     "defaultClientName": "क्लाइन्ट",
     "noMessagesYet": "अहिलेसम्म कुनै सन्देश छैन",
     "backAria": "कुराकानीहरूमा फर्कनुहोस्",
-    "selectConversation": "सन्देशहरू हेर्न कुराकानी छान्नुहोस्।"
+    "selectConversation": "सन्देशहरू हेर्न कुराकानी छान्नुहोस्।",
+    "all": "सबै",
+    "unread": "नपढिएको"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1687,7 +1700,8 @@
     "markComplete": "पूरा भएको चिन्ह लगाउनुहोस्",
     "completeAndAddNotes": "पूरा गरी नोट थप्नुहोस्",
     "markNoShow": "अनुपस्थित",
-    "markedNoShowTitle": "सत्रलाई अनुपस्थितको रूपमा चिन्ह लगाइयो"
+    "markedNoShowTitle": "सत्रलाई अनुपस्थितको रूपमा चिन्ह लगाइयो",
+    "today": "आज"
   },
   "therapistSettingsView": {
     "title": "सेटिङ्स",
@@ -1726,7 +1740,8 @@
   "therapistSidebar": {
     "groups": {
       "main": "मुख्य",
-      "manage": "व्यवस्थापन"
+      "manage": "व्यवस्थापन",
+      "today": "आज"
     },
     "items": {
       "dashboard": "ड्यासबोर्ड",
@@ -1774,7 +1789,10 @@
     "getStarted": "सुरु गर्नुहोस्",
     "pro": "Pro",
     "proDesc": "कुनै क्लाइन्ट सीमा छैन",
-    "bestValue": "उत्तम मूल्य"
+    "bestValue": "उत्तम मूल्य",
+    "yourPlan": "तपाईंको योजना",
+    "freeLimit": "3 जनासम्म क्लाइन्ट",
+    "starterLimit": "10 जनासम्म क्लाइन्ट"
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "क्लाइन्ट सीमा पुग्यो",
@@ -1872,7 +1890,9 @@
     "openWorkspaceDesc": "सत्र नोट, कार्यसूची, गृहकार्य र क्लिनिकल उपकरणहरू एकै ठाउँमा।",
     "defaultClientName": "क्लाइन्ट",
     "moodLabel": "मुड",
-    "stressLabel": "तनाव"
+    "stressLabel": "तनाव",
+    "unreadSr": "नपढिएको",
+    "review": "समीक्षा"
   },
   "sessionSavingsCard": {
     "footer": "यो संक्षेप पढ्दा = तपाईंको सत्रको सुरुमा <1>~{{minutes}} मिनेट बचत</1>।",
@@ -2983,6 +3003,22 @@
     "notTaking": "नयाँ क्लाइन्ट लिइरहनुभएको छैन"
   },
   "practiceSuggestions": {
-    "done": "पूरा"
+    "done": "पूरा",
+    "moment": "क्षण",
+    "exercise": "अभ्यास"
+  },
+  "matching": {
+    "back": "पछाडि"
+  },
+  "sharedEntries": {
+    "filterAll": "सबै",
+    "typeCheckin": "चेक-इन",
+    "typeMoment": "क्षण"
+  },
+  "assignmentReview": {
+    "due": "{{date}} सम्म",
+    "types": {
+      "moment": "क्षण"
+    }
   }
 }

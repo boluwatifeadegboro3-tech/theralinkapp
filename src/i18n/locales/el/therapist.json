@@ -86,7 +86,10 @@
     "call999": "Καλέστε το 999",
     "footerDisclaimer": "Το Theralink δεν παρέχει υποστήριξη σε κρίση ή παρέμβαση έκτακτης ανάγκης. Οι κατάλογοι που αναφέρονται παραπάνω διατηρούν τα δικά τους πρότυπα επαλήθευσης. Δεν φέρουμε ευθύνη για θεραπευτές που βρίσκονται μέσω εξωτερικών καταλόγων.",
     "requiredField": "Υποχρεωτικό",
-    "enterValidEmail": "Εισαγάγετε ένα έγκυρο email"
+    "enterValidEmail": "Εισαγάγετε ένα έγκυρο email",
+    "back": "Πίσω",
+    "titlePlain": "Βρείτε θεραπευτή",
+    "tryAgain": "Δοκιμάστε ξανά"
   },
   "header": {
     "title": "Πύλη Θεραπευτή",
@@ -313,11 +316,16 @@
         "medications": "Τρέχουσα φαρμακευτική αγωγή",
         "safety": "Ζητήματα ασφάλειας",
         "goals": "Στόχοι της θεραπείας"
-      }
+      },
+      "age": "Ηλικία"
     },
     "notesAndPlan": "Χώρος εργασίας",
     "panel": {
-      "assignExercise": "Ανάθεση άσκησης"
+      "assignExercise": "Ανάθεση άσκησης",
+      "more": "Περισσότερα",
+      "nextSession": "Επόμενη συνεδρία",
+      "copingPlan": "Πλάνο αντιμετώπισης",
+      "exercisesDone": "Ολοκληρώθηκαν {{done}} από {{total}}"
     }
   },
   "invitationsPage": {
@@ -338,7 +346,8 @@
       "expired": "Έληξε",
       "cancelled": "Ακυρώθηκε"
     },
-    "kicker": "Ο θεραπευτής σας"
+    "kicker": "Ο θεραπευτής σας",
+    "back": "Πίσω"
   },
   "invitationPage": {
     "pageTitle": "Πρόσκληση θεραπευτή · Theralink",
@@ -392,7 +401,9 @@
     "errorUnauthenticated": "Συνδεθείτε για να αποδεχτείτε αυτή την πρόσκληση.",
     "connectedToastTitle": "Συνδεθήκατε",
     "connectedToastDescription": "Είστε πλέον συνδεδεμένοι με τον θεραπευτή σας.",
-    "yourTherapistLower": "τον θεραπευτή σας"
+    "yourTherapistLower": "τον θεραπευτή σας",
+    "back": "Πίσω",
+    "signIn": "Σύνδεση"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "Ένας πελάτης",
@@ -483,7 +494,9 @@
     "instructionsPlaceholder": "Προσθέστε συγκεκριμένες οδηγίες για τον πελάτη σας...",
     "dueDateOptional": "Προθεσμία (προαιρετικό)",
     "cancel": "Ακύρωση",
-    "creating": "Δημιουργία…"
+    "creating": "Δημιουργία…",
+    "previewDue": "Προθεσμία: {{date}}",
+    "edit": "Επεξεργασία"
   },
   "sessionNotes": {
     "title": "Σημειώσεις Συνεδρίας",
@@ -550,7 +563,9 @@
       "description": "Αυτή η σημείωση για τον/την {{name}} έχει ετικέτα Συνεδρία Κρίσης. Μπορείτε επιπλέον να εγείρετε μια σήμανση κινδύνου ώστε να εξεταστεί μαζί με τις άλλες ειδοποιήσεις κινδύνου του/της. Ή απλώς να αποθηκεύσετε τη σημείωση με την ετικέτα της.",
       "notNow": "Απλώς αποθήκευση της σημείωσης",
       "flagConcern": "Επισήμανση ανησυχίας"
-    }
+    },
+    "saveNote": "Αποθήκευση σημείωσης",
+    "typeShort": "Τύπος"
   },
   "sessionPrep": {
     "title": "Προετοιμασία Συνεδρίας με AI",
@@ -658,7 +673,8 @@
       "sessions": "Συνεδρίες Βίντεο",
       "availability": "Διαθεσιμότητα",
       "prep": "Προετοιμασία Συνεδρίας",
-      "activity": "Δραστηριότητα"
+      "activity": "Δραστηριότητα",
+      "nextSession": "Επόμενη συνεδρία"
     },
     "goals": {
       "title": "Θεραπευτικοί Στόχοι",
@@ -694,8 +710,12 @@
     },
     "exportSummary": "Εξαγωγή σύνοψης",
     "sections": {
-      "copingPlanHint": "Για τις πιο δύσκολες στιγμές"
-    }
+      "copingPlanHint": "Για τις πιο δύσκολες στιγμές",
+      "copingPlan": "Πλάνο αντιμετώπισης"
+    },
+    "more": "Περισσότερα",
+    "message": "Μήνυμα",
+    "newCount": "{{count}} νέες"
   },
   "availability": {
     "title": "Εβδομαδιαία Διαθεσιμότητα",
@@ -874,7 +894,8 @@
     "shareLinkLabel": "Ή μοιραστείτε τον σύνδεσμο πρόσκλησής σας",
     "cancel": "Ακύρωση",
     "sending": "Αποστολή…",
-    "sendInvitation": "Αποστολή πρόσκλησης"
+    "sendInvitation": "Αποστολή πρόσκλησης",
+    "nameShort": "Όνομα"
   },
   "betweenSessionActivity": {
     "statAssigned": "Ανατέθηκαν",
@@ -887,8 +908,11 @@
     "noAssignments": "Δεν υπάρχουν ακόμη αναθέσεις.",
     "clientFallback": "Πελάτης",
     "status": {
-      "done": "Έγινε"
-    }
+      "done": "Έγινε",
+      "notStarted": "Δεν έχει ξεκινήσει",
+      "started": "Ξεκίνησε"
+    },
+    "review": "Έλεγχος"
   },
   "boundariesCard": {
     "heading": "Όρια & μοντέλο ανάμεσα στις συνεδρίες",
@@ -945,7 +969,11 @@
       "from": "Από",
       "to": "Έως",
       "timezoneNote": "Με βάση τη ζώνη ώρας σας ({{timezone}})."
-    }
+    },
+    "short": {
+      "weekly": "Εβδομαδιαία"
+    },
+    "saveChanges": "Αποθήκευση αλλαγών"
   },
   "caseloadHealth": {
     "heading": "Υγεία Πελατολογίου",
@@ -1004,7 +1032,8 @@
     "theirNote": "Το σημείωμά του/της",
     "decline": "Απόρριψη",
     "accept": "Αποδοχή",
-    "statusLabel": "Κατάσταση: {{status}}"
+    "statusLabel": "Κατάσταση: {{status}}",
+    "nameLabel": "Όνομα"
   },
   "clientTimeline": {
     "title": "Χρονολόγιο Πελάτη",
@@ -1208,7 +1237,9 @@
     "cancelSession": "Ακύρωση συνεδρίας",
     "message": "Μήνυμα",
     "copyLink": "Αντιγραφή συνδέσμου",
-    "cancelProposal": "Ακύρωση πρότασης"
+    "cancelProposal": "Ακύρωση πρότασης",
+    "peopleTab": "Άτομα",
+    "age": "Ηλικία"
   },
   "sessionSnapshotStrip": {
     "avgMood": "Μέση Διάθεση",
@@ -1267,7 +1298,8 @@
     "copyLink": "Αντιγραφή συνδέσμου",
     "linkCopied": "Ο σύνδεσμος αντιγράφηκε",
     "linkCopiedBody": "Ο πελάτης σας μπορεί να ανοίξει αυτή την άσκηση αμέσως μετά τη σύνδεση.",
-    "previewFrom": "Από τον θεραπευτή σας"
+    "previewFrom": "Από τον θεραπευτή σας",
+    "edit": "Επεξεργασία"
   },
   "therapistAdminView": {
     "title": "Διαχείριση",
@@ -1352,7 +1384,8 @@
       "tasks": "Εργασίες",
       "workspace": "Χώρος Εργασίας",
       "admin": "Χρέωση & Πλάνο",
-      "settings": "Ρυθμίσεις"
+      "settings": "Ρυθμίσεις",
+      "saved": "Αποθηκευμένα"
     },
     "navAriaLabel": "Πλοήγηση θεραπευτή",
     "more": "Περισσότερα",
@@ -1402,7 +1435,9 @@
     "dismissFailedTitle": "Δεν ήταν δυνατή η απόρριψη",
     "filing": "Καταχώριση…",
     "applyAsNote": "Καταχώριση ως σημείωση",
-    "dismissAria": "Απόρριψη παρατήρησης"
+    "dismissAria": "Απόρριψη παρατήρησης",
+    "retry": "Δοκιμάστε ξανά",
+    "saved": "Αποθηκευμένα"
   },
   "therapistInviteLinkCard": {
     "loadFailedTitle": "Δεν ήταν δυνατή η φόρτωση του συνδέσμου πρόσκλησής σας",
@@ -1424,7 +1459,8 @@
     "share": "Κοινοποίηση",
     "generateNewLink": "Δημιουργία νέου συνδέσμου",
     "toggleAria": "Εναλλαγή συνδέσμου πρόσκλησης",
-    "cardTitle": "Ο σύνδεσμος πρόσκλησης πελατών σας"
+    "cardTitle": "Ο σύνδεσμος πρόσκλησης πελατών σας",
+    "copy": "Αντιγραφή"
   },
   "therapistLayout": {
     "clientDashboardAria": "Άνοιγμα πίνακα ελέγχου πελάτη",
@@ -1440,7 +1476,9 @@
     "defaultClientName": "Πελάτης",
     "noMessagesYet": "Δεν υπάρχουν ακόμη μηνύματα",
     "backAria": "Επιστροφή στις συνομιλίες",
-    "selectConversation": "Επιλέξτε μια συνομιλία για να δείτε τα μηνύματα."
+    "selectConversation": "Επιλέξτε μια συνομιλία για να δείτε τα μηνύματα.",
+    "all": "Όλα",
+    "unread": "Μη αναγνωσμένες"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1650,7 +1688,9 @@
     "markComplete": "Σήμανση ως ολοκληρωμένης",
     "completeAndAddNotes": "Ολοκλήρωση & προσθήκη σημειώσεων",
     "markNoShow": "Μη προσέλευση",
-    "markedNoShowTitle": "Η συνεδρία σημειώθηκε ως μη προσέλευση"
+    "markedNoShowTitle": "Η συνεδρία σημειώθηκε ως μη προσέλευση",
+    "today": "Σήμερα",
+    "tomorrow": "Αύριο"
   },
   "therapistSettingsView": {
     "title": "Ρυθμίσεις",
@@ -1689,7 +1729,9 @@
   "therapistSidebar": {
     "groups": {
       "main": "Κύρια",
-      "manage": "Διαχείριση"
+      "manage": "Διαχείριση",
+      "today": "Σήμερα",
+      "insights": "Στατιστικά"
     },
     "items": {
       "dashboard": "Πίνακας Ελέγχου",
@@ -1704,7 +1746,8 @@
       "analytics": "Αναλυτικά",
       "profile": "Προφίλ",
       "admin": "Χρέωση & Πλάνο",
-      "settings": "Ρυθμίσεις"
+      "settings": "Ρυθμίσεις",
+      "saved": "Αποθηκευμένα"
     },
     "ariaNeedsAttention": "{{label}}, {{count}} χρειάζονται προσοχή",
     "note": "Η καλύτερη φροντίδα φέρνει πιο φωτεινές μέρες."
@@ -1736,7 +1779,10 @@
     "getStarted": "Ξεκινήστε",
     "pro": "Pro",
     "proDesc": "Χωρίς όρια πελατών",
-    "bestValue": "Καλύτερη Αξία"
+    "bestValue": "Καλύτερη Αξία",
+    "yourPlan": "Το πλάνο σας",
+    "freeLimit": "Έως 3 πελάτες",
+    "starterLimit": "Έως 10 πελάτες"
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "Συμπληρώθηκε το Όριο Πελατών",
@@ -1834,7 +1880,10 @@
     "openWorkspaceDesc": "Σημειώσεις συνεδριών, ατζέντες, εργασίες για το σπίτι και κλινικά εργαλεία σε ένα μέρος.",
     "defaultClientName": "Πελάτης",
     "moodLabel": "Διάθεση",
-    "stressLabel": "Στρες"
+    "stressLabel": "Στρες",
+    "unreadSr": "μη αναγνωσμένα",
+    "review": "Έλεγχος",
+    "quickNoteShort": "Γρήγορη σημείωση"
   },
   "sessionSavingsCard": {
     "footer": "Η ανάγνωση αυτής της περίληψης = <1>~{{minutes}} λεπτά εξοικονόμησης</1> στην αρχή της συνεδρίας σας.",
@@ -2194,7 +2243,8 @@
     "yearsLicensedLabel": "Χρόνια με άδεια άσκησης",
     "awardsLabel": "Βραβεία",
     "publicationsLabel": "Δημοσιεύσεις",
-    "feeRangeLabel": "Εύρος αμοιβής"
+    "feeRangeLabel": "Εύρος αμοιβής",
+    "memoryLinkTitle": "Τι θυμάται η Thera"
   },
   "onboarding": {
     "meta": {
@@ -2443,6 +2493,9 @@
       "continue": "Συνέχεια",
       "submitting": "Υποβολή…",
       "submitForReview": "Υποβολή για εξέταση"
+    },
+    "stages": {
+      "review": "Έλεγχος"
     }
   },
   "signup": {
@@ -2908,12 +2961,55 @@
     "errorDesc": "Δοκιμάστε ξανά. Αν αυτό συνεχίσει να συμβαίνει, επικοινωνήστε με την υποστήριξη."
   },
   "therapistSaved": {
-    "statusDone": "Έγινε"
+    "statusDone": "Έγινε",
+    "tabs": {
+      "all": "Όλα",
+      "homework": "Εργασίες για το σπίτι"
+    },
+    "unknownClient": "Πελάτης",
+    "kinds": {
+      "quick": "Γρήγορη σημείωση"
+    },
+    "retry": "Δοκιμάστε ξανά",
+    "title": "Αποθηκευμένα",
+    "groupWeek": "Αυτή την εβδομάδα",
+    "detail": {
+      "type": "Τύπος"
+    }
   },
   "therapistRow": {
     "notTaking": "Δεν δέχεται νέους πελάτες"
   },
   "practiceSuggestions": {
-    "done": "Έγινε"
+    "done": "Έγινε",
+    "moment": "Στιγμή",
+    "exercise": "Άσκηση",
+    "notNow": "Όχι τώρα"
+  },
+  "matching": {
+    "back": "Πίσω",
+    "again": "Ξεκινήστε από την αρχή",
+    "skip": "Παράλειψη"
+  },
+  "sharedEntries": {
+    "filterAll": "Όλα",
+    "typeCheckin": "Check-in",
+    "typeMoment": "Στιγμή",
+    "filterCheckins": "Check-in"
+  },
+  "assignmentReview": {
+    "due": "Προθεσμία: {{date}}",
+    "types": {
+      "moment": "Στιγμή"
+    }
+  },
+  "sharedEntryDetail": {
+    "helpedAnswer": {
+      "yes": "Ναι, βοήθησε",
+      "no": "Όχι πραγματικά"
+    }
+  },
+  "therapistInsightsHub": {
+    "title": "Στατιστικά"
   }
 }

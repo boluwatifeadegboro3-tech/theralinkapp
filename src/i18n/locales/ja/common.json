@@ -30,7 +30,29 @@
     "reflections": "Reflections",
     "history": "履歴",
     "getHelpNow": "今すぐ助けを求める",
-    "talkToThera": "話してみる"
+    "talkToThera": "話してみる",
+    "menu": "メニュー",
+    "getSupportNow": "今すぐサポートを受ける",
+    "support": "サポート",
+    "more": "その他",
+    "talk": "話す",
+    "writeItOut": "書き出す",
+    "exercises": "ツールキット",
+    "myTherapist": "担当セラピスト",
+    "myProgramme": "マイプログラム",
+    "library": "ライブラリ",
+    "focusAreas": "フォーカスエリア",
+    "settings": "設定",
+    "group": {
+      "rightNow": "今すぐ使う",
+      "progress": "あなたの進み具合",
+      "learnOnly": "学ぶ",
+      "support": "専門家のサポート",
+      "personalise": "カスタマイズ",
+      "account": "アカウント"
+    },
+    "privacy": "プライバシー",
+    "therapistConsole": "セラピストコンソール"
   },
   "actions": {
     "save": "保存",
@@ -94,8 +116,8 @@
   },
   "seo": {
     "landing": {
-      "title": "Theralink - 現代セラピーのためのオペレーティングシステム",
-      "description": "個人のためのプライベートな避難所であり、セラピストのための高性能なクライアント管理システムでもある、1つの強力なプラットフォームです。"
+      "title": "現代のメンタルヘルスケアのための基盤システム",
+      "description": "すべての人のためのメンタルウェルビーイング支援。個人には無料の落ち着くツールとガイド付きプログラム、セラピストにはセッション間のケア、組織には体系的なサポートを提供します。"
     },
     "auth": {
       "title": "サインインまたはアカウント作成",
@@ -182,13 +204,44 @@
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
     },
     "myTherapist": {
-      "title": "あなたのセラピスト"
+      "title": "あなたのセラピスト",
+      "description": "あなたのセッション、メッセージ、ケアプラン。"
     },
     "therapistConsole": {
-      "title": "セラピストコンソール"
+      "title": "セラピストコンソール",
+      "description": "あなたのクライアント、セッション、メッセージ。"
     },
     "eveningRitual": {
-      "title": "夜のクールダウン"
+      "title": "夜のクールダウン",
+      "description": "一日を締めくくる短い時間です。"
+    },
+    "reflect": {
+      "title": "書き出す",
+      "description": "静かに書ける場所です。"
+    },
+    "focusAreas": {
+      "title": "フォーカスエリア",
+      "description": "サポートしてほしいことを選んでください。"
+    },
+    "memory": {
+      "title": "あなたの記憶",
+      "description": "Theralinkがあなたについて覚えていること。"
+    },
+    "focusSteps": {
+      "title": "今日のステップ",
+      "description": "毎日あなた向けに用意される短いステップです。"
+    },
+    "therapistClient": {
+      "title": "クライアント",
+      "description": "セラピストコンソール内のクライアント記録です。"
+    },
+    "connections": {
+      "title": "つながり",
+      "description": "あなたとつながっている人たち。"
+    },
+    "therapistProfile": {
+      "title": "セラピストのプロフィール",
+      "description": "セラピストとその進め方についてご覧ください。"
     }
   },
   "questionnaireQuestions": {
@@ -316,8 +369,58 @@
     "cancelSession": "セッションをキャンセル",
     "doneHeading": "完了",
     "requestPanel": {
-      "kicker": "セッションをリクエスト"
-    }
+      "kicker": "セッションをリクエスト",
+      "kickerMove": "セッションの日時を変更",
+      "title": "この日時でよろしいですか？",
+      "meta": "{{month}} · ビデオ · 50分",
+      "change": "変更",
+      "noteLabel": "伝えておきたいことはありますか？",
+      "optional": "任意",
+      "notePlaceholder": "例：睡眠について話したい",
+      "whatNext": "{{name}}さんが確認すると、通知が届きます。",
+      "send": "リクエストを送る"
+    },
+    "care": {
+      "more": "その他",
+      "privacyGroup": "プライバシー",
+      "notShared": "まだ共有されていません",
+      "updated": "{{date}}に更新",
+      "treatment": "治療計画",
+      "coping": "対処プラン",
+      "privacy": "{{name}}さんが見られる内容",
+      "receipts": "領収書",
+      "rate": "{{name}}さんを評価",
+      "intakeTitle": "あなたのインテークフォーム",
+      "intakeSent": "{{date}}に送信 · 編集",
+      "planGroup": "あなたのプラン",
+      "privacyDetail": "{{date}}以降の記録",
+      "privacyDetailNew": "つながった時点からの記録",
+      "payGroup": "お支払いとフィードバック",
+      "receiptCount_one": "領収書{{count}}件",
+      "receiptCount_other": "領収書{{count}}件",
+      "noReceipts": "まだありません",
+      "rateDetail": "あなたの名前が表示されることはありません",
+      "moreHint": "プライバシー、領収書、評価、つながりの解除"
+    },
+    "therapistSince": "{{month}}からの担当セラピスト",
+    "message": "メッセージ",
+    "unread": "未読",
+    "profile": "プロフィール",
+    "nextSession": "次回のセッション",
+    "nextSessionMeta": "ビデオ · {{minutes}}分 · {{when}}",
+    "joinNow": "セッションに参加",
+    "joinOpens": "開始10分前から参加できます",
+    "cancelSessionConfirmTitle": "このセッションをキャンセルしますか？",
+    "cancelSessionConfirmDesc": "{{name}}さんに通知されます。開始まで24時間を切ると、支払い済みのセッションは返金されません。",
+    "keepSession": "キャンセルしない",
+    "carePlanShort": "ケアプラン",
+    "noTimesShort": "まだ空き時間はありません。{{name}}さんにメッセージを送って相談してください。",
+    "dueOn": "期限：{{date}}",
+    "fromName": "{{name}}さんから",
+    "fromNameHeading": "{{name}}さんから",
+    "markDone": "完了にする",
+    "bookASession": "セッションを予約",
+    "noSessionBooked": "予約されたセッションはありません"
   },
   "time": {
     "today": "Today",
@@ -327,7 +430,7 @@
     "monthsAgo": "{{count}}か月前"
   },
   "footer": {
-    "brandTagline": "セッションとセッションの間のサポート",
+    "brandTagline": "穏やかな日々への小さな一歩",
     "colClients": "クライアントの方へ",
     "colTherapists": "セラピストの方へ",
     "colLegal": "法的情報",
@@ -351,7 +454,10 @@
     "linkAiTransparency": "AIの透明性",
     "linkDpia": "DPIA",
     "linkIncidentResponse": "インシデント対応",
-    "linkMentalHealthApp": "アプリについて"
+    "linkMentalHealthApp": "アプリについて",
+    "linkMentalHealthGuides": "メンタルヘルスのガイド",
+    "linkGuide": "ユーザーガイド",
+    "linkGetHelp": "危機サポート"
   },
   "contactPage": {
     "title": "お問い合わせ",
@@ -365,9 +471,20 @@
     "openTicket": "サポートチケットを開く",
     "dangerLead": "今、危険な状況ですか？",
     "quick": {
-      "orgsTitle": "組織向け"
+      "orgsTitle": "組織向け",
+      "faqTitle": "よくある質問",
+      "faqBody": "Theralinkの仕組み。",
+      "trustTitle": "プライバシーとセキュリティ",
+      "trustBody": "トラストセンター。",
+      "orgsBody": "チームや学校向けのプラン。"
     },
-    "dangerLink": "今すぐ助けを求める"
+    "dangerLink": "今すぐ助けを求める",
+    "kicker": "お問い合わせ",
+    "title1": "お手伝い",
+    "title2": "します。",
+    "emailBody": "ご質問、ご意見、提携のご相談。",
+    "emailUs": "メールを送る",
+    "quickTitle": "すぐわかる回答"
   },
   "unsubscribePage": {
     "title": "Theralinkからのメール配信を停止する",
@@ -451,8 +568,8 @@
         "description": "認証されたセラピストとつながり、専門的で継続的なサポートを受けられます。"
       },
       "stabilitySprint": {
-        "title": "スタビリティ・スプリント",
-        "description": "安定した毎日の習慣を取り戻すための、7日間の集中プログラムです。"
+        "title": "行き詰まりを抜け出す1週間",
+        "description": "任意の7日間コースです。1日に1つの質問と、1つの実践的なステップに取り組みます。"
       },
       "getHelp": {
         "title": "ヘルプを取得",
@@ -486,12 +603,68 @@
       "crisisLink": "今すぐ助けを求める",
       "items": {
         "getHelp": {
-          "title": "今すぐ助けを求める"
+          "title": "今すぐ助けを求める",
+          "body": "お住まいの国の危機相談窓口"
         },
         "findTherapist": {
-          "title": "セラピストを探す"
+          "title": "セラピストを探す",
+          "body": "確認済みのセラピスト。希望する場合のみです"
+        },
+        "toolkit": {
+          "title": "ツールキット",
+          "body": "CBT、ACT、DBTに基づくエクササイズ"
+        },
+        "checkIn": {
+          "title": "チェックイン",
+          "body": "心にあることを書きます。約1分です。"
+        },
+        "focus": {
+          "title": "今日のフォーカス",
+          "body": "あなたに選んだ2つか3つの小さなステップ"
+        },
+        "thera": {
+          "title": "Theraと話す",
+          "body": "いつでも、一緒に考えを整理できます"
+        },
+        "moments": {
+          "title": "モーメント",
+          "body": "今直面していることに向けた、短く実践的なステップ"
+        },
+        "library": {
+          "title": "ライブラリとコース",
+          "body": "短い読み物と、段階的に進むコース"
+        },
+        "circles": {
+          "title": "ピアサークル",
+          "body": "モデレーターがいる少人数グループ"
+        },
+        "progress": {
+          "title": "進捗",
+          "body": "何が変わっていて、何が役立つか"
         }
+      },
+      "kicker": "アプリガイド",
+      "title": "Theralinkの仕組み",
+      "subtitle": "無料で非公開。セラピストがいてもいなくても使えます。",
+      "feelHeading": "今の気分はいかがですか？",
+      "allHeading": "アプリでできること",
+      "feelings": {
+        "anxious": "不安",
+        "overwhelmed": "いっぱいいっぱい",
+        "low": "落ち込んでいる",
+        "lonely": "孤独",
+        "overthinking": "考えすぎ",
+        "hardOnMyself": "自分に厳しい"
+      },
+      "groups": {
+        "everyDay": "毎日",
+        "hardMoments": "つらいとき",
+        "learn": "学んで練習する",
+        "people": "人と進み具合"
       }
+    },
+    "intro": {
+      "safety": "Theralinkは緊急対応サービスではありません。危険な状況にある場合や、自分を傷つけることを考えている場合は、「今すぐ助けを求める」を開いてください。"
     }
   },
   "becomeTherapistPage": {
@@ -580,7 +753,79 @@
     "accessRemovedTitle": "セラピストアクセスが削除されました",
     "accessRemovedExplanation": "セラピストコンソールへのアクセスが削除されました。クライアントとしてTheralinkを引き続き利用できます。ご質問があればお問い合わせください。",
     "statusCheckFailed": "申請の確認中に問題が発生しました。接続の問題か、こちら側の問題の可能性があります。",
-    "tryAgain": "再試行"
+    "tryAgain": "再試行",
+    "v2": {
+      "why": {
+        "prepared": {
+          "title": "準備してセッションへ",
+          "body": "毎回のセッション前に、クライアントの1週間をまとめて確認できます。"
+        },
+        "found": {
+          "title": "見つけてもらう",
+          "body": "助けを求める人があなたを見つけられます。"
+        },
+        "rates": {
+          "title": "料金も時間もあなた次第",
+          "body": "料金とスケジュールを自分で設定できます。収益はあなたのものです。"
+        },
+        "verified": {
+          "title": "確認済みのネットワーク",
+          "body": "すべてのセラピストの資格を確認しています。"
+        }
+      },
+      "how": {
+        "apply": {
+          "title": "応募",
+          "body": "資格と経歴を入力します。約10分です。"
+        },
+        "review": {
+          "title": "審査",
+          "body": "応募内容を確認します。通常24時間以内です。"
+        },
+        "verify": {
+          "title": "確認",
+          "body": "資格確認のための短い通話です。"
+        },
+        "start": {
+          "title": "開始",
+          "body": "コンソールを開いて、クライアントを招待します。"
+        }
+      },
+      "needs": {
+        "licensed": "免許を持つセラピスト、カウンセラー、または心理士",
+        "credentials": "認定された機関の資格",
+        "experience": "2年以上の臨床経験",
+        "remote": "オンラインでセッションを提供できること"
+      },
+      "plans": {
+        "free": "クライアント3名まで",
+        "starter": "クライアント10名まで",
+        "pro": "クライアント数無制限、モデレータープログラム"
+      },
+      "kicker": "セラピストの方へ",
+      "heroLead": "座る前に、",
+      "heroEm": "その人の1週間がわかります。",
+      "heroSub": "クライアントはセッションの合間にチェックインします。あなたは2分で読める要約を受け取れます。追加の記入は不要です。",
+      "heroNote": "応募は無料 · 約10分",
+      "whyKicker": "参加する理由",
+      "whyLead": "事務作業は",
+      "whyEm": "増やさず、減らす。",
+      "howKicker": "仕組み",
+      "howLead": "応募から",
+      "howEm": "最初のクライアントまで",
+      "needsKicker": "応募できる方",
+      "needsLead": "必要な",
+      "needsEm": "条件",
+      "pricingKicker": "料金",
+      "pricingLead": "無料で始める。",
+      "pricingEm": "成長に合わせてアップグレード。",
+      "everyPlan": "全プラン共通：コンソールのすべての機能、ツール、進捗の記録、AIによるセッション準備。",
+      "endTitle": "時間は書類ではなく、セラピーに使いましょう。",
+      "cta": "応募を始める",
+      "perMonth": "/月",
+      "gbp": "価格はGBP表示です。いつでも解約できます。",
+      "clientsFree": "クライアントは、参加、チェックイン、あなたの練習への取り組み、あなたへのメッセージに料金を払うことはありません。セッション料金はあなたが設定できます。"
+    }
   },
   "lensToggle": {
     "ariaLabel": "注目しているテーマで絞り込む",
@@ -603,7 +848,8 @@
   "notFound": {
     "title": "404",
     "message": "おっと！ページが見つかりません",
-    "returnHome": "ホームに戻る"
+    "returnHome": "ホームに戻る",
+    "linkHelp": "危機サポートを受ける"
   },
   "notificationsPage": {
     "pageTitle": "通知 · Theralink",
@@ -619,7 +865,17 @@
     "thisWeek": "今週",
     "earlier": "それ以前",
     "dismiss": "閉じる",
-    "notificationSettings": "通知設定"
+    "notificationSettings": "通知設定",
+    "actions": {
+      "review": "審査",
+      "start": "開始",
+      "reply": "返信",
+      "viewSession": "セッションを表示"
+    },
+    "newCount": "新着{{count}}件",
+    "noneNew": "新着はありません",
+    "unread": "未読",
+    "swipeHint": "左にスワイプして1件消去"
   },
   "oauthCallback": {
     "completing": "連携を完了しています…",
@@ -780,7 +1036,11 @@
     "adminConsoleAriaLabel": "管理者コンソール",
     "openMenuAriaLabel": "メニューを開く",
     "settings": "設定",
-    "signOut": "サインアウト"
+    "signOut": "サインアウト",
+    "searchOpen": "検索",
+    "searchClear": "クリア",
+    "searchLabel": "ツールと資料を検索",
+    "searchPlaceholder": "資料、ツールなど何でも検索..."
   },
   "installPrompt": {
     "inlineTitle": "スマートフォンにアプリをインストール",
@@ -865,9 +1125,280 @@
   },
   "smartSearch": {
     "crisisBody": "安全ではないかもしれないときは、いつでも今すぐ、実際の人が力になれます。",
-    "getHelp": "今すぐ助けを求める"
+    "getHelp": "今すぐ助けを求める",
+    "kindRead": "ライブラリ",
+    "start": "開始",
+    "metaTitle": "検索 | Theralink",
+    "metaDescription": "今の状況に合った助けを見つけましょう。",
+    "kindMoment": "モーメント",
+    "kindExercise": "エクササイズ",
+    "theraDefault": "少し話を聞いてもらえますか？",
+    "label": "どうしましたか？",
+    "placeholder": "どうしましたか？",
+    "clear": "クリア",
+    "emptyTitle": "何があったか教えてください",
+    "emptyBody": "自分の言葉で大丈夫です。どこから始めるのがよいか一緒に見つけます。",
+    "try1": "元恋人から連絡が来た",
+    "try2": "試験前で眠れない",
+    "try3": "上司に怒鳴られた",
+    "try4": "ひとりぼっちに感じる",
+    "crisisKicker": "ひとりで抱え込まなくて大丈夫です",
+    "crisisTitle": "今すぐ誰かと話してください",
+    "whenSafe": "安全が確保できたら",
+    "reachOne": "誰かひとりに連絡する",
+    "reachOneWhy": "誰かに心を開くための短いステップです。",
+    "talkThera": "Theraと話して整理する",
+    "startHere": "ここから始める",
+    "alsoFits": "こちらも合うかもしれません",
+    "noneTitle": "ぴったり合うものはまだありません",
+    "noneBody": "モーメントを作りましょう。今起きていることを書くと、短く実践的なステップが届きます。",
+    "makeMoment": "ステップを作る",
+    "thinking": "一番合うものを探しています…",
+    "notQuite": "少し違いますか？自分のモーメントを作る",
+    "footnote": "言葉の一致ではなく、意味で探しています。入力した内容は保存されません。"
   },
   "selfHarmHelpNote": {
-    "link": "今すぐ助けを求める"
+    "link": "今すぐ助けを求める",
+    "body": "話してくれてありがとうございます。あなたはこのことでサポートを受けてよいのです。"
+  },
+  "profileOverview": {
+    "back": "戻る",
+    "focusAreas": "フォーカスエリア",
+    "settings": "設定",
+    "subscriptionDetail": "あなたのプラン",
+    "checkIns": "チェックイン",
+    "name": "名前",
+    "app": "アプリ",
+    "practices": "練習",
+    "you": "あなた",
+    "focusNone": "まだ選んでいません",
+    "focusMany": "{{first}} 他{{count}}件",
+    "nameFailed": "名前を保存できませんでした",
+    "daysWith": "ご利用日数",
+    "since": "{{date}}からTheralinkを利用",
+    "addName": "名前を追加",
+    "email": "メール",
+    "settingsDetail": "通知、プライバシー、言語",
+    "subscription": "サブスクリプション",
+    "help": "ヘルプとサポート",
+    "signOut": "サインアウト",
+    "editName": "お名前",
+    "cancel": "キャンセル",
+    "save": "保存"
+  },
+  "back": "戻る",
+  "free": {
+    "back": "戻る",
+    "yourPlan": "あなたのプラン"
+  },
+  "therapistSessionCard": {
+    "cancelTitle": "このセッションをキャンセルしますか？",
+    "minutes": "{{count}}分",
+    "join": "ビデオに参加",
+    "video": "ビデオ",
+    "completed": "完了",
+    "cancelled": "キャンセル済み",
+    "noShow": "無断欠席",
+    "startingSoon": "まもなく開始",
+    "liveNow": "実施中",
+    "startsIn": "{{when}}開始",
+    "brief": "要約",
+    "moreActions": "このセッションのその他の操作",
+    "addGoogle": "Googleカレンダーに追加",
+    "addOther": "Apple、Outlookなどに追加",
+    "cancelSession": "セッションをキャンセル",
+    "joinNote": "開始10分前から参加できます · ブラウザで利用でき、アプリは不要です",
+    "cancelDescription": "{{name}}さんにセッションのキャンセルが通知されます。",
+    "keep": "キャンセルしない"
+  },
+  "invitationLink": {
+    "review": "審査",
+    "many": "{{count}}件のセラピストからの招待が届いています",
+    "one": "{{name}}さんからつながりの招待が届いています",
+    "oneNoName": "セラピストからつながりの招待が届いています"
+  },
+  "concept": {
+    "navPricing": "料金",
+    "f": {
+      "c1t": "その場ですぐのサポート",
+      "c1b": "パニック、考えすぎ、落ち込み、眠れない夜のためのガイド付き「今すぐ」エクササイズ。",
+      "c2t": "非公開で安全",
+      "c2b": "保存中も通信中も暗号化。あなたの言葉がAIの学習に使われることはありません。",
+      "c3t": "自分の言葉で見える進歩",
+      "c3b": "実際に書いて記録した内容だけをもとに、何が役立っているかがわかります。",
+      "c4t": "必要なときは本物の人に",
+      "c4bNoCircles": "セラピストを探す、今通っているセラピストとつながる、またはかかりつけ医に要約を共有できます。",
+      "t1t": "クライアント管理",
+      "t1b": "クライアント、セッション、メモ、セッション間の取り組みをまとめて表示します。",
+      "t2t": "安全で法令遵守",
+      "t2b": "AES-256暗号化、厳格なアクセス規則、GDPRに準拠したデータ管理。",
+      "t3t": "活かせるインサイト",
+      "t3b": "クライアントが実際に記録した内容から作る、セッション前の要約。",
+      "t4t": "どんな現場にも柔軟に対応",
+      "t4b": "個人開業、グループ開業、組織向けに設計しています。"
+    },
+    "featuresEyebrow": "より人間らしい道へ",
+    "featuresTitle": "よりよいメンタルヘルスケアに必要なすべて",
+    "featuresSub": "一体化したツール。意味のあるインサイト。すべての人にとって、よりつながりのある体験を。",
+    "forProviders": "支援者の方へ",
+    "navProviders": "支援者の方へ",
+    "forOrganisations": "組織の方へ",
+    "navOrganisations": "組織の方へ",
+    "previewNoteFeatures": "Theralinkの画面例です。",
+    "cardBreathing": "呼吸エクササイズ",
+    "breatheIn": "息を吸う",
+    "resetStep1": "呼吸をゆっくりにする",
+    "resetStep2": "見えるものを5つ挙げる",
+    "resetStep3": "次の小さな一歩をひとつ選ぶ",
+    "cardReset": "60秒リセット",
+    "cardReflection": "セッション間のメモ",
+    "cardReflectionText": "今日役立ったこと、次のセッションに持っていきたいこと。",
+    "cardReflectionNote": "あなただけのものです。共有するかはあなたが決めます。",
+    "navResources": "資料",
+    "getStarted": "はじめる"
+  },
+  "safetyPlan": {
+    "edit": "編集",
+    "makeTitle": "安全プランを作る",
+    "makeBody": "落ち着いている日に作るのがおすすめです。作っておけば、必要なときにいつでもここにあります。",
+    "helps": "私の助けになること",
+    "around": "一緒にいるとよい人と場所",
+    "safer": "自分のいる場所をより安全にする",
+    "reasons": "私にとって大切なもの",
+    "title": "私の安全プラン",
+    "people": "電話できる人",
+    "call": "{{name}}さんに電話"
+  },
+  "getBack": {
+    "edit": "編集",
+    "thisWeek": "今週",
+    "worthKnowing": "知っておきたいこと",
+    "copy": "コピー",
+    "reading": "書いた内容を読んでいます…",
+    "title": "受け取れるもの",
+    "standsOut": "目立つ点",
+    "copied": "コピーしました",
+    "doneEditing": "完了"
+  },
+  "savedNotice": {
+    "title": "保存済み",
+    "open": "未解決",
+    "where": "「保存した取り組み」に保存しました。"
+  },
+  "copingPlan": {
+    "close": "閉じる",
+    "saving": "保存中…",
+    "clientHeading": "あなたの対処プラン",
+    "clientNote": "セラピストと一緒に作成しました。{{date}}に更新。",
+    "emergency": "差し迫った危険がある場合は、「ヘルプを取得」ページを使うか、地域の緊急通報番号に電話してください。",
+    "saveFailed": "対処プランを保存できませんでした",
+    "saved": "対処プランをクライアントと共有しました",
+    "heading": "個人の対処プラン",
+    "sharedNote": "クライアントは「担当セラピスト」からこのプランを開けます。",
+    "emptyNote": "つらいときのためのプランを一緒に作りましょう。保存するとクライアントに表示されます。",
+    "edit": "プランを表示・編集",
+    "create": "対処プランを作成",
+    "save": "保存して共有"
+  },
+  "homeRail": {
+    "helpTitle": "今すぐ助けを求める",
+    "prompt1": "考えることがたくさんあります",
+    "prompt2": "不安を感じています",
+    "prompt3": "別の見方がほしいです",
+    "theraSub": "いつでも使える、安心できる場所。",
+    "hiName": "{{name}}さん、こんにちは。今日の気分はいかがですか？",
+    "hi": "こんにちは。今日の気分はいかがですか？",
+    "message": "Theraにメッセージ…",
+    "helpSub": "危機的な状況にある、または今すぐサポートが必要な場合でも、あなたはひとりではありません。",
+    "viewResources": "相談先を見る"
+  },
+  "languagePicker": {
+    "label": "言語：{{language}}"
+  },
+  "unsaved": {
+    "title": "保存せずに離れますか？",
+    "bodyWith": "{{what}}が失われます。元に戻すことはできません。",
+    "body": "ここに書いた内容が失われます。元に戻すことはできません。",
+    "keepEditing": "編集を続ける",
+    "discard": "破棄して離れる"
+  },
+  "evening": {
+    "eyebrow": "夜のくつろぎ",
+    "doneTitleName": "今日はもう十分がんばりました。おやすみなさい、{{name}}さん。",
+    "doneTitle": "今日はもう十分がんばりました。おやすみなさい。",
+    "doneBody": "もうスマホを置いて大丈夫です。明日はまた新しく始まります。",
+    "title": "一日をやさしく締めくくる",
+    "focusClosure": "あなたが選んだ分野にまつわる静かな締めくくりです。今夜はそれ以上取り組まなくて大丈夫です。",
+    "oneIsEnough": "ひとつだけ選んでください。今夜はそれで十分です。"
+  },
+  "quoteBand": {
+    "text": "「クライアントにはセッションの合間のより良いサポートを。セラピストには心の負担の軽減を。」",
+    "attr": "Theralinkの約束"
+  },
+  "emailAllNotifications": {
+    "saveFailed": "その設定を保存できませんでした",
+    "label": "通知をメールで受け取る",
+    "desc": "通知に新しいものが届くたびに、メールを受け取ります。"
+  },
+  "chatConcept": {
+    "welcome": "こんにちは、Theraです。",
+    "introductionShort": "お話をお聞きして、気になっていることを一緒に考えます。",
+    "urgentTitle": "緊急のサポートが必要ですか？",
+    "urgentDescription": "危機的な状況にある、または安全でないと感じる場合は、今すぐ助けを求めてください。",
+    "getHelp": "今すぐ助けを求める",
+    "placeholder": "心にあることを書いてください..."
+  },
+  "addClients": {
+    "byEmail": "メールで招待",
+    "shareLink": "招待リンクを共有",
+    "import": "リストを取り込む",
+    "title": "クライアントを追加",
+    "linkTitle": "あなたの招待リンク",
+    "linkDesc": "あなたとつながるためのリンクかコードを共有します。"
+  },
+  "assignmentOutcome": {
+    "completedOn": "{{date}}に完了",
+    "score": "スコア{{score}} · {{severity}}",
+    "noScore": "割り当て以降、保存された質問票の回答はありません。",
+    "noNote": "クライアントからのメモはありません。"
+  },
+  "calendarFeedCard": {
+    "addGoogle": "Googleカレンダーに追加",
+    "failed": "うまくいきませんでした",
+    "failedDesc": "何も変更されていません。もう一度お試しください。",
+    "replaced": "新しいリンクを作成しました。古いリンクは使えなくなりました。",
+    "turnedOff": "カレンダーリンクをオフにしました。",
+    "addApple": "Appleカレンダーに追加",
+    "addOutlook": "Outlookに追加",
+    "copied": "カレンダーリンクをコピーしました",
+    "copyFailed": "コピーできませんでした。リンクを選択して手動でコピーしてください。",
+    "title": "カレンダーリンク",
+    "intro": "Theralinkのセッションを、Google、Apple、Outlookのカレンダーで他の予定と一緒に確認できます。セッションは「Theralink session」と表示され、クライアント名は表示されません。",
+    "loadFailed": "今はカレンダーリンクを読み込めませんでした。この項目を開き直してもう一度お試しください。",
+    "create": "カレンダーリンクを作成",
+    "linkLabel": "あなた専用の非公開カレンダーリンク",
+    "copy": "リンクをコピー",
+    "howTitle": "追加方法",
+    "howGoogle": "Googleカレンダー：上のボタンを押すと、リンクが入力された状態で開きます。手動の場合は、パソコンでcalendar.google.comを開き、「他のカレンダー」、プラス記号、「URLで追加」の順に進みます。Googleカレンダーのスマホアプリではリンクを追加できません。",
+    "howApple": "Appleカレンダー：「ファイル」、「新規カレンダー照会」の順に選び、リンクを貼り付けます。",
+    "howOutlook": "Outlook：「予定表の追加」、「Webから購読」の順に選び、リンクを貼り付けます。",
+    "delay": "カレンダーアプリはそれぞれの間隔で更新されるため、新しい予約が表示されるまで数時間かかることがあります。Theralink自体は常に最新です。",
+    "secret": "このリンクを知っている人は誰でもセッションの時間を見られるので、人に教えないでください。誤って共有された場合は、リンクを作り直してください。",
+    "replace": "リンクを作り直す",
+    "turnOff": "オフにする"
+  },
+  "guide": {
+    "readMore": "ライブラリのガイドを読む：{{title}}"
+  },
+  "changeFailed": {
+    "body": "その変更は保存されませんでした。もう一度お試しください。"
+  },
+  "saveFailed": {
+    "title": "まだ保存されていません",
+    "body": "書いた言葉はまだここにあります。接続を確認して、もう一度お試しください。"
+  },
+  "loading": "お待ちください...",
+  "journalNewEntry": {
+    "pageTitle": "ジャーナルを新規作成"
   }
 }

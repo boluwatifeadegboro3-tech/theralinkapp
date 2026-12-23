@@ -1,8 +1,8 @@
 {
   "directoriesSection": {
-    "heading": "Ndepụta ndị ọgụgụ isi n'ụwa niile",
+    "heading": "Ndepụta ndị onye nduzi n'ụwa niile",
     "subtitle": "Ndepụta ọha na ndị a tụkwasịrị obi, dịka mpaghara si dị.",
-    "footer": "Ọ bụrụ na ị chọta ọgụgụ isi site n'otu n'ime ndepụta ndị a, ị nwere ike ịkpọ ya ka ọ bịa na Theralink ka o wee nye gị nkwado n'etiti nnọkọ gị n'ebe a kwa.",
+    "footer": "Ọ bụrụ na ị chọta onye nduzi site n'otu n'ime ndepụta ndị a, ị nwere ike ịkpọ ya ka ọ bịa na Theralink ka o wee nye gị nkwado n'etiti nnọkọ gị n'ebe a kwa.",
     "regions": {
       "uk": {
         "label": "United Kingdom",
@@ -15,7 +15,7 @@
         "label": "United States",
         "psychologyToday": "Ndepụta a na-eji ọtụtụ eme ihe na US. Jiri mbufe ihe mkpuchi ahụike, ọkachamara, na njirimara nyochaa.",
         "apaLocator": "Chọta dibịa uche enyere ikike nke dị gị nso na US.",
-        "goodTherapy": "Ndị ọgụgụ isi US a nyochanyochara nke kwadoro ezi omume na ọrụ ọnụ.",
+        "goodTherapy": "Ndị onye nduzi US a nyochanyochara nke kwadoro ezi omume na ọrụ ọnụ.",
         "inclusiveTherapists": "Nlekọta gbadoro ụkwụ n'ọdịnala na ikike mmadụ niile ha."
       },
       "ca": {
@@ -39,15 +39,18 @@
         "efpa": "Ndị otu ọkachamara uche nke mba dị iche iche na Europe.",
         "bptk": "Ụlọ ọrụ ọchịchị etiti Germany maka ndị dibịa uche. ndị ọrụ edebanyere aha.",
         "ffpp": "Ndepụta otu France maka ndị ọkachamara uche edebanyere aha.",
-        "itsComplicated": "Ndị ọgụgụ isi Europe a nyochanyochara na-enye nnọkọ n'ịntanetị n'asụsụ dị iche iche."
+        "itsComplicated": "Ndị onye nduzi Europe a nyochanyochara na-enye nnọkọ n'ịntanetị n'asụsụ dị iche iche."
       },
       "global": {
         "label": "Ụwa niile na n'ịntanetị",
-        "therapyRoute": "Chọọ ndị ọgụgụ isi n'ihe karịrị mba 150. n'ahụ onwe ha na n'ịntanetị.",
+        "therapyRoute": "Chọọ ndị onye nduzi n'ihe karịrị mba 150. n'ahụ onwe ha na n'ịntanetị.",
         "inclusiveTherapistsGlobal": "Nlekọta gbadoro ụkwụ n'ọdịnala dị na mpaghara dị iche iche.",
         "psychologyTodayWorldwide": "Nhọrọ mpaghara maka UK, US, Canada, Australia, Ireland, na ndị ọzọ.",
         "findAHelpline": "Nkwado ekwughị aha, n'efu na mba karịrị 130."
       }
-    }
+    },
+    "compactHeading": "Ndepụta aha: {{place}}",
+    "opensNewTab": "(na-emepe na taabụ ọhụrụ)",
+    "otherCountries": "Obodo ndị ọzọ"
   }
 }

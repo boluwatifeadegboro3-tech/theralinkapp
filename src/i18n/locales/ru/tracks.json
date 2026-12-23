@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Направляющие треки",
+    "title": "Моя программа",
     "backToDashboard": "Панель управления"
   },
   "list": {
@@ -8,7 +8,13 @@
     "allTracks": "Все треки",
     "progress": "{{percent}}% завершено",
     "modules": "{{count}} модулей",
-    "estimatedTime": "{{minutes}} мин"
+    "estimatedTime": "{{minutes}} мин",
+    "bug": "Сообщить о проблеме",
+    "organisation": "Организация",
+    "privacySafety": "Конфиденциальность и безопасность",
+    "helpGroup": "Помощь",
+    "therapist": "Терапевт",
+    "help": "Помощь и поддержка"
   },
   "module": {
     "complete": "Завершить модуль",
@@ -90,8 +96,33 @@
       "self-esteem": "Самооценка",
       "boundaries": "Границы",
       "grief": "Горе",
-      "healthy-habits": "Здоровые привычки"
-    }
+      "healthy-habits": "Здоровые привычки",
+      "trauma-informed": "Поддержка с учётом травматического опыта",
+      "loneliness": "Одиночество",
+      "life-transitions": "Перемены в жизни",
+      "work-and-money": "Работа и деньги",
+      "identity-and-meaning": "Идентичность и смысл",
+      "parenting": "Родительство",
+      "pressure-and-overload": "Давление и перегрузка",
+      "body-image-and-eating": "Образ тела и питание",
+      "neurodivergence": "Нейроотличия",
+      "addiction-and-recovery": "Зависимость и восстановление"
+    },
+    "themes": {
+      "more": "Ещё"
+    },
+    "commonQuestions": "Частые вопросы",
+    "start": "Начало",
+    "startHere": "Начните здесь",
+    "saved": "Сохранённое",
+    "tryAgain": "Попробовать снова",
+    "pickedTitle": "Подобрано для вас",
+    "pickedChose": "Вы выбрали: {{label}}",
+    "pickedSignup": "По вашей регистрации",
+    "pickedMoments": "По вашим Моментам",
+    "pickedReads": "Тексты, подобранные для вас",
+    "pickedWrote": "На этой неделе вы писали о теме «{{label}}»",
+    "save": "Сохранить"
   },
   "bookmarkButton": {
     "removedToast": "Удалено из избранного",
@@ -118,7 +149,8 @@
     "breatheIn": "Вдох...",
     "hold": "Задержка...",
     "breatheOut": "Выдох...",
-    "noPressure": "Никакого давления. Закройте в любой момент."
+    "noPressure": "Никакого давления. Закройте в любой момент.",
+    "finish": "Готово"
   },
   "lessonCard": {
     "audioIssueTitle": "Проблема с воспроизведением аудио",

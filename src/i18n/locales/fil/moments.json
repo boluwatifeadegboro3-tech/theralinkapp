@@ -845,7 +845,8 @@
     "breatheOut": "Bumuga",
     "privateNote": "Ikaw lamang ang makakakita nito maliban kung piliin mong ibahagi ito.",
     "next": "Susunod",
-    "somethingElse": "Iba pa"
+    "somethingElse": "Iba pa",
+    "talkToThera": "Makipag-usap kay Thera"
   },
   "racing_heart": {
     "headingPlain": "Mabilis ang tibok ng iyong puso.",
@@ -927,6 +928,8 @@
     "skip": "Laktawan ang paghinga"
   },
   "makeOwn": {
-    "getHelp": "Humingi ng tulong ngayon"
+    "getHelp": "Humingi ng tulong ngayon",
+    "talkToThera": "Makipag-usap kay Thera",
+    "headingEmphasis": "Moment"
   }
 }

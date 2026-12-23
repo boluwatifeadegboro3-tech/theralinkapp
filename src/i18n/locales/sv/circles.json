@@ -64,7 +64,7 @@
     "explainer": "Cirklar är direktsända, moderatorledda gruppsessioner. En utbildad moderator startar och leder varje möte. Du ser anslutningslänken när du blivit medlem.",
     "riskFlagNotice": "Åtkomst till cirklar är tillfälligt begränsad. Besök <link>sidan Få hjälp</link>.",
     "couldNotLoadCircles": "Vi kunde inte läsa in cirklarna just nu. Din anslutning eller vår sida kan ha haft ett hack.",
-    "noCirclesAvailable": "Det finns inga cirklar öppna att gå med i just nu. Kom tillbaka snart.",
+    "noCirclesAvailable": "Inga cirklar är öppna just nu. Nya öppnar regelbundet, så titta in igen snart.",
     "tryAgain": "Försök igen",
     "allSessionsFull": "Alla sessioner fulla",
     "allCirclesFullNotice": "Alla cirklar för detta ämne är fulla just nu. Gå med i väntelistan för att bli meddelad när en plats öppnas eller en ny cirkel skapas.",
@@ -101,7 +101,38 @@
       "inviteDeclinedDesc": "Du har tagits bort från väntelistan.",
       "reportSubmittedTitle": "Rapport skickad",
       "reportSubmittedDesc": "Tack för att du hjälper oss hålla vår community säker."
-    }
+    },
+    "back": "Tillbaka",
+    "heroA": "Du är",
+    "heroB": "inte ensam om det.",
+    "heroSub": "Små grupper, ledda av en utbildad moderator.",
+    "noneJoined": "Du har inte gått med i någon cirkel ännu.",
+    "howItWorks": "Så fungerar cirklar",
+    "how": [
+      {
+        "title": "Gå med i en cirkel",
+        "body": "En liten grupp med liknande erfarenheter."
+      },
+      {
+        "title": "Träffas live",
+        "body": "En moderator inleder och leder varje session."
+      },
+      {
+        "title": "Dela bara det du vill",
+        "body": "Att lyssna räcker alltid."
+      }
+    ],
+    "yourCircle": "Din cirkel",
+    "findACircle": "Hitta en cirkel",
+    "topicFilter": "Ämnen",
+    "allTopics": "Alla",
+    "zoneYours": "Tiderna visas i din tidszon.",
+    "zoneOther": "Tiderna gäller {{zone}}-tid.",
+    "weekly": "Träffas varje vecka",
+    "whatYouCover": "Det här tar ni upp",
+    "youreIn": "Du är med",
+    "tryAnotherTime": "Prova en annan tid",
+    "reportProblem": "Rapportera ett problem"
   },
   "days": {
     "sunday": "Söndag",
@@ -121,7 +152,8 @@
       "Ingen marknadsföring, skräppost eller rekrytering utanför plattformen.",
       "Följ sessionsagendor och tidsgränser.",
       "Respektera andras integritet. dela inte personliga detaljer."
-    ]
+    ],
+    "summary": "{{n}} regler som alla medlemmar godkänner"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Sessionsagenda: {{title}}",
@@ -155,7 +187,7 @@
     "issueInappropriateContent": "Olämpligt innehåll",
     "issueCrisisBehavior": "Krisbeteende / språk om självskada",
     "issueMedicalAdvice": "Osäker eller obehörig medicinsk rådgivning",
-    "issueRuleViolation": "Regel- eller gränsöverträdelse",
+    "issueRuleViolation": "Brott mot regler eller gränser",
     "issueSpam": "Skräppost",
     "issueOther": "Annat",
     "additionalNotesLabel": "Ytterligare anteckningar (valfritt)",
@@ -167,12 +199,15 @@
     "join": "Gå med"
   },
   "myCirclesSection": {
-    "heading": "Min cirkel",
+    "heading": "Din cirkel",
     "activeMember": "Aktiv medlem",
     "scheduleTBC": "Schema ej bestämt",
     "dayPlural": "{{day}}ar",
     "joinSession": "Gå med i sessionen",
-    "noLinkYet": "Ingen länk än",
-    "leave": "Lämna"
+    "noLinkYet": "Länken är inte klar än",
+    "leave": "Lämna",
+    "nextSession": "Nästa session: {{when}}",
+    "people_one": "{{count}} person",
+    "people_other": "{{count}} personer"
   }
 }

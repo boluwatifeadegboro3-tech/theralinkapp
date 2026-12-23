@@ -20,22 +20,22 @@
         "tools": {
           "thought-challenge": {
             "title": "Tankeutmaning",
-            "description": "Identifiera och omformulera negativa tankemönster",
+            "description": "Fånga en ohjälpsam tanke och hitta en mer rättvis",
             "time": "3–5 min"
           },
           "belief-examination": {
             "title": "Granskning av föreställningar",
-            "description": "Utmana hård inre kritik och grundläggande föreställningar",
+            "description": "Svara en hård inre röst med mer vänlighet",
             "time": "5 min"
           },
           "worry-tree": {
             "title": "Orosträdet",
-            "description": "Avgör om en oro går att agera på eller behöver släppas",
+            "description": "Bestäm om du ska agera på en oro eller släppa den",
             "time": "3 min"
           },
           "exposure-ladder": {
             "title": "Exponeringstrappa",
-            "description": "Möt rädslor steg för steg med spårning",
+            "description": "Möt en rädsla i små, trygga steg",
             "time": "10 min"
           },
           "leaves-stream": {
@@ -47,6 +47,76 @@
             "title": "Omformulering av avvisning",
             "description": "Skilj på vad som hände och berättelsen du berättar för dig själv",
             "time": "5 min"
+          },
+          "park-the-worry": {
+            "title": "Parkera oron",
+            "description": "Skriv ner den och välj en tid att återkomma till den",
+            "time": "3 min"
+          },
+          "test-a-worry": {
+            "title": "Testa en oro",
+            "description": "Gör en oro till ett litet test och se vad som händer",
+            "time": "6 min"
+          },
+          "ride-out-a-compulsion": {
+            "time": "6 min",
+            "title": "Rid ut ett tvång",
+            "description": "Skjut upp eller hoppa över en tvångshandling och se vad som händer"
+          },
+          "performance-prep": {
+            "time": "6 min",
+            "title": "Förbered en prestation",
+            "description": "Gör dig redo för en presentation, intervju eller tenta"
+          },
+          "looking-back": {
+            "time": "6 min",
+            "title": "Se tillbaka med nya ögon",
+            "description": "Se ditt förflutna med det du vet nu"
+          },
+          "identity-reflection": {
+            "time": "6 min",
+            "title": "Vem jag är, i min takt",
+            "description": "Utforska vem du är, utan någon tidsgräns"
+          },
+          "faith-values": {
+            "time": "6 min",
+            "title": "Tro och värderingar",
+            "description": "Tvivel, frågor och vad som fortfarande är viktigt"
+          },
+          "living-with-illness": {
+            "time": "6 min",
+            "title": "Leva med sjukdom",
+            "description": "Håll fast vid det som är viktigt"
+          },
+          "comparison-check": {
+            "title": "Jämförelsekollen",
+            "description": "När någon annan verkar ligga före dig",
+            "time": "4 min"
+          },
+          "rejection-check": {
+            "time": "4 min",
+            "title": "Blev jag verkligen avvisad?",
+            "description": "Kontrollera fakta när ett avvisande tar hårt"
+          },
+          "panic-record": {
+            "title": "Panikprotokoll",
+            "description": "Förstå en panikattack",
+            "time": "5 min"
+          },
+          "health-worry-check": {
+            "time": "5 min",
+            "title": "Kolla hälsooron",
+            "description": "Arbeta igenom en oro för hälsan utan att kontrollera kroppen"
+          },
+          "after-social-event": {
+            "time": "5 min",
+            "title": "Efter en social tillställning",
+            "description": "En rättvis tillbakablick istället för att älta"
+          },
+          "body-checking": {
+            "time": "5 min",
+            "title": "Bryt kroppskontrollerandet",
+            "description": "Mindre kontrollerande, jämförande och döljande"
           }
         }
       },
@@ -57,32 +127,32 @@
         "tools": {
           "breathing": {
             "title": "Andningsreglering",
-            "description": "Guidad andning för att lugna nervsystemet",
+            "description": "Långsam andning för att lugna kroppen",
             "time": "2–5 min"
           },
           "grounding": {
             "title": "Jordningsövning",
-            "description": "5-4-3-2-1-metoden för sensorisk jordning",
+            "description": "Använd dina fem sinnen för att komma tillbaka till rummet",
             "time": "3 min"
           },
           "tipp": {
             "title": "TIPP-övningen",
-            "description": "DBT:s fysiologiska teknik. minska intensiva känslor snabbt",
+            "description": "Fyra snabba sätt att snabbt dämpa en stark känsla",
             "time": "5 min"
           },
           "urge-surfing": {
             "title": "Surfa på suget",
-            "description": "Rid ut begär utan att agera på dem",
+            "description": "Rid ut en impuls utan att agera på den",
             "time": "15 min"
           },
           "safe-place": {
-            "title": "Visualisering av trygg plats",
-            "description": "Bygg en mental trygg plats för stunder av överväldigande känslor",
+            "title": "Trygg plats",
+            "description": "Föreställ dig en lugn plats du kan återvända till",
             "time": "5 min"
           },
           "self-soothing": {
             "title": "Självlugnande kit",
-            "description": "Personlig meny med fem sinnen för stresshantering",
+            "description": "Din egen lista med tröst för varje sinne",
             "time": "5 min"
           },
           "opposite-action": {
@@ -92,8 +162,93 @@
           },
           "vagus-reset": {
             "title": "Kroppsåterställning",
-            "description": "Långsamma utandningar, nynnande och orientering för att lugna ditt nervsystem",
+            "description": "Långsamma andetag, nynnande och att se sig omkring för att lugna kroppen",
             "time": "3 min"
+          },
+          "needs-you-missed": {
+            "time": "6 min",
+            "title": "Vad jag behövde då",
+            "description": "Koppla en stark reaktion till ett behov från uppväxten"
+          },
+          "know-your-window": {
+            "time": "6 min",
+            "title": "Lär känna ditt fönster",
+            "description": "Kartlägg dina tecken på överväldigande och avstängning"
+          },
+          "fertility-care-plan": {
+            "time": "6 min",
+            "title": "Värna mig själv under fertilitetsresan",
+            "description": "Planera för svåra stunder medan ni försöker få barn"
+          },
+          "grief-and-life": {
+            "time": "6 min",
+            "title": "Sorgen och livet vid sidan av",
+            "description": "Tid att minnas och tid att bygga upp igen"
+          },
+          "contact-decision": {
+            "time": "6 min",
+            "title": "Besluta om kontakt",
+            "description": "Vilken kontakt med familjen som känns rätt"
+          },
+          "between-cultures": {
+            "time": "6 min",
+            "title": "Mellan två kulturer",
+            "description": "Vad du vill behålla från var och en"
+          },
+          "after-racism": {
+            "time": "6 min",
+            "title": "Efter en rasistisk upplevelse",
+            "description": "Vad som hände och vad du behöver"
+          },
+          "kind-to-yourself": {
+            "time": "4 min",
+            "title": "Var snäll mot dig själv",
+            "description": "Prata med dig själv som med en vän"
+          },
+          "repair-with-child": {
+            "time": "4 min",
+            "title": "Reparera med mitt barn",
+            "description": "Hitta tillbaka till varandra efter en svår stund"
+          },
+          "under-the-anger": {
+            "time": "5 min",
+            "title": "Vad som ligger under ilskan",
+            "description": "Hitta den tystare känslan och vad du behöver"
+          },
+          "coming-back-to-now": {
+            "time": "5 min",
+            "title": "Tillbaka till nuet",
+            "description": "En plan för när allt känns avlägset eller overkligt"
+          },
+          "co-parenting-message": {
+            "time": "5 min",
+            "title": "Meddelande om samföräldraskap",
+            "description": "Ett lugnt, tydligt meddelande till den andra föräldern"
+          },
+          "butterfly-tap": {
+            "title": "Fjärilsklapp",
+            "description": "Långsamma växelvisa klappar för att lugna en orolig kropp",
+            "time": "2 min"
+          },
+          "after-betrayal": {
+            "title": "Efter ett svek",
+            "description": "Sortera vad du vet, behöver och kan lämna för nu",
+            "time": "7 min"
+          },
+          "before-goodbye": {
+            "time": "7 min",
+            "title": "Före avskedet",
+            "description": "Vad du kan säga och göra när någon är mycket sjuk"
+          },
+          "coming-out-plan": {
+            "time": "7 min",
+            "title": "Att berätta för någon vem jag är",
+            "description": "Om, för vem och hur, på ett tryggt sätt"
+          },
+          "carrying-what-happened": {
+            "title": "Att bära det som hände",
+            "description": "Skuld, ansvar och ett steg för att gottgöra",
+            "time": "8 min"
           }
         }
       },
@@ -104,27 +259,27 @@
         "tools": {
           "behaviour-log": {
             "title": "Beteendelogg",
-            "description": "Schemalägg aktiviteter som ger glädje och kompetenskänsla",
+            "description": "Planera små aktiviteter som lyfter humöret",
             "time": "5 min"
           },
           "rumination-timer": {
-            "title": "Ruminationstimer",
-            "description": "Begränsa överanalysering till ett fokuserat fönster, och omdirigera därefter",
+            "title": "Grubbeltimer",
+            "description": "Ge grubblandet en kort tidsgräns och gå sedan vidare",
             "time": "10 min"
           },
           "trigger-tracker": {
             "title": "Utlösarspårare",
-            "description": "Logga utlösare, känslor och reaktioner. upptäck mönster över tid",
+            "description": "Notera vad som utlöste det och upptäck mönster",
             "time": "3 min"
           },
           "energy-audit": {
             "title": "Energirevision",
-            "description": "Kartlägg vad som dränerar och återställer din energi varje dag",
+            "description": "Se vad som tar din energi och vad som fyller på den",
             "time": "5 min"
           },
           "boundary-builder": {
             "title": "Gränsbyggaren",
-            "description": "Definiera, öva på och följ upp dina personliga gränser",
+            "description": "Bestäm en gräns och öva på att säga den",
             "time": "8 min"
           },
           "joy-menu": {
@@ -138,7 +293,119 @@
             "time": "3 min"
           },
           "relapse-plan": {
-            "title": "Återfallspreventionsplan"
+            "title": "Återfallspreventionsplan",
+            "time": "8 min",
+            "description": "Värna förändringarna du gör"
+          },
+          "three-good-things": {
+            "time": "3 min",
+            "title": "Tre bra saker",
+            "description": "Avsluta dagen med att lägga märke till vad som gick bra"
+          },
+          "cycle-mood-diary": {
+            "time": "3 min",
+            "title": "Dagbok för cykel och humör",
+            "description": "Upptäck mönster att dela med din läkare"
+          },
+          "energy-and-masking": {
+            "time": "6 min",
+            "title": "Karta över energi och maskering",
+            "description": "Se vad som tar och fyller på din energi"
+          },
+          "prepare-for-appointment": {
+            "time": "6 min",
+            "title": "Förbered ett vårdbesök",
+            "description": "Känn mer kontroll inför vården"
+          },
+          "after-job-loss": {
+            "time": "6 min",
+            "title": "Efter att ha förlorat jobbet",
+            "description": "Känslor, pengar, rutiner och nästa steg"
+          },
+          "sensory-profile": {
+            "time": "6 min",
+            "title": "Min sensoriska profil",
+            "description": "Vad som tar din energi och vad som hjälper"
+          },
+          "adjustments-plan": {
+            "time": "6 min",
+            "title": "Anpassningar jag behöver",
+            "description": "Vad som skulle hjälpa på jobbet eller i studierna, och hur du ber om det"
+          },
+          "gambling-barriers": {
+            "time": "6 min",
+            "title": "Spärrar mot spelande",
+            "description": "Lägg in tid och avstånd mellan spelsuget och insatsen"
+          },
+          "ed-support-plan": {
+            "time": "6 min",
+            "title": "Stödplan vid ätstörning",
+            "description": "Vem du ska berätta för och hur du får hjälp"
+          },
+          "regular-eating": {
+            "time": "6 min",
+            "title": "Plan för regelbundna måltider",
+            "description": "Tider, inte mängder, för att bryta cykeln av hetsätning"
+          },
+          "pacing-plan": {
+            "time": "6 min",
+            "title": "Hushålla med min energi",
+            "description": "Jämna dagar istället för toppar och dalar"
+          },
+          "reach-out": {
+            "time": "4 min",
+            "title": "Hör av dig",
+            "description": "Skriv ett utkast till ett kort, kravlöst meddelande till någon"
+          },
+          "new-parent-check": {
+            "time": "4 min",
+            "title": "Incheckning för nyblivna föräldrar",
+            "description": "Hur du egentligen mått sedan barnet kom"
+          },
+          "one-small-win": {
+            "time": "5 min",
+            "title": "En liten seger",
+            "description": "Krymp en dag som står still till en uppgift på fem minuter"
+          },
+          "adhd-day-setup": {
+            "time": "5 min",
+            "title": "Lägg upp dagen på ditt sätt",
+            "description": "Planera en dag som passar hur din uppmärksamhet fungerar"
+          },
+          "carer-load": {
+            "time": "5 min",
+            "title": "Det jag bär",
+            "description": "Se vad du gör som anhörigvårdare och fördela en del"
+          },
+          "screen-reset": {
+            "time": "5 min",
+            "title": "Skärmåterställning",
+            "description": "Gör det lättare att lägga ifrån dig telefonen"
+          },
+          "new-food-steps": {
+            "time": "5 min",
+            "title": "Prova en ny mat",
+            "description": "Små steg från mat som känns trygg"
+          },
+          "drinking-check": {
+            "time": "7 min",
+            "title": "Se över ditt drickande",
+            "description": "Sätt ett mål och planera för riskfyllda stunder"
+          },
+          "loved-one-uses": {
+            "time": "7 min",
+            "title": "När någon jag älskar missbrukar",
+            "description": "Gränser, egenvård och vad du kan säga"
+          },
+          "solve-one-problem": {
+            "time": "8 min",
+            "title": "Lös ett problem",
+            "description": "Alternativ och sedan ett första steg för i dag"
+          },
+          "letter-someone-you-miss": {
+            "title": "Brev till någon du saknar",
+            "description": "Säg det som blev osagt. Skickas aldrig.",
+            "time": "10 min"
           }
         }
       },
@@ -149,27 +416,27 @@
         "tools": {
           "anxiety-cycle": {
             "title": "Ångestcykeln",
-            "description": "Förstå loopen utlösare → undvikande → förstärkning",
+            "description": "Hur undvikande av en rädsla håller ångesten vid liv",
             "time": "3 min"
           },
           "cognitive-distortions": {
             "title": "Kognitiva distorsioner",
-            "description": "10 vanliga tankefällor med exempel och lösningar",
+            "description": "10 vanliga tankefällor och hur du upptäcker dem",
             "time": "5 min"
           },
           "stress-response": {
             "title": "Stressreaktionen",
-            "description": "Fäkta, fly, frys och fjäska förklarat",
+            "description": "Kamp, flykt, frysning och underkastelse, enkelt förklarat",
             "time": "3 min"
           },
           "attachment-styles": {
             "title": "Anknytningsstilar",
-            "description": "Trygga, otrygga, undvikande och desorganiserade mönster",
+            "description": "Hur tidiga band formar hur du knyter an i dag",
             "time": "4 min"
           },
           "window-of-tolerance": {
             "title": "Toleransfönstret",
-            "description": "Hyper-/hypoaktiveringszoner och hur man förblir reglerad",
+            "description": "Lägg märke till när du är för uppvarvad eller avstängd",
             "time": "3 min"
           }
         }
@@ -181,12 +448,12 @@
         "tools": {
           "habit-tracker": {
             "title": "Vanespårare",
-            "description": "Följ dagliga vanor med ett veckovis genomförandeschema",
+            "description": "Bocka av små dagliga vanor för veckan",
             "time": "2 min"
           },
           "micro-goals": {
-            "title": "Mikrouppgiftsmål",
-            "description": "Bryt ner mål i små steg. följ dina framsteg",
+            "title": "Små steg",
+            "description": "Dela upp ett mål i små steg",
             "time": "5 min"
           },
           "values-compass": {
@@ -208,13 +475,28 @@
         "tools": {
           "crisis-plan": {
             "title": "Krishanteringsplan",
-            "description": "Stanley-Brown-säkerhetsplan. strukturerat krisstöd",
+            "description": "Dina steg och personer för när det blir mycket svårt",
             "time": "15 min"
           },
           "relapse-prevention": {
             "title": "Återfallspreventionsplan",
-            "description": "Identifiera utlösare, varningstecken och hanteringsstrategier",
+            "description": "Känn till dina varningstecken och vad som hjälper",
             "time": "10 min"
+          },
+          "urge-plan": {
+            "time": "6 min",
+            "title": "När impulsen kommer",
+            "description": "Vad du kan prova och vem du kan kontakta"
+          },
+          "ask-someone": {
+            "time": "5 min",
+            "title": "Fråga någon om de mår bra",
+            "description": "Förbered dig på att fråga och hjälp personen att få stöd"
+          },
+          "early-warning-signs": {
+            "time": "7 min",
+            "title": "Mina tidiga varningstecken",
+            "description": "Fånga förändringar tidigt och vet vad du ska göra"
           }
         }
       },
@@ -225,33 +507,38 @@
         "tools": {
           "session-prep": {
             "title": "Sessionsförberedelse",
-            "description": "Förbered anteckningar för din nästa terapisession. terapeuten kan se dessa",
+            "description": "Anteckningar inför nästa session. Din terapeut kan se dem",
             "time": "5 min"
           },
           "weekly-reflection": {
             "title": "Veckoreflektion",
-            "description": "Tre frågor för att avsluta veckan med avsikt",
+            "description": "Tre frågor för att avsluta veckan",
             "time": "5 min"
           },
           "worry-time": {
-            "title": "Schemaläggare för orostid",
-            "description": "Begränsa oro till ett bestämt tidsfönster så att det inte tar över",
+            "title": "Orostid",
+            "description": "Sätt av en kort stund varje dag för att oroa dig",
             "time": "5 min"
           },
           "change-readiness": {
             "title": "Förändringsberedskap",
-            "description": "Identifiera ditt förändringsstadium och vad som för dig framåt",
+            "description": "Se var du befinner dig i en förändring och vad som hjälper härnäst",
             "time": "10 min"
           },
           "communication-templates": {
             "title": "Kommunikationsmanus",
-            "description": "Färdiga manus för svåra samtal",
+            "description": "Ord för svåra samtal",
             "time": "5 min"
           },
           "social-confidence": {
-            "title": "Spårning av socialt självförtroende",
-            "description": "Sätt upp och följ små sociala exponeringsutmaningar",
+            "title": "Social trygghet",
+            "description": "Små sociala utmaningar som bygger självförtroende",
             "time": "5 min"
+          },
+          "ask-for-what-you-need": {
+            "time": "6 min",
+            "title": "Be om det du behöver",
+            "description": "Formulera en tydlig, vänlig begäran eller ett nej"
           }
         }
       },
@@ -262,17 +549,17 @@
         "tools": {
           "reset": {
             "title": "2-minuters återställning",
-            "description": "Snabb lugnande effekt. andning och jordning kombinerat",
+            "description": "Andning och jordning på två minuter",
             "time": "2 min"
           },
           "focus-block": {
             "title": "Fokusblock",
-            "description": "Pomodoro-liknande djupt arbete med en distraktionslogg",
-            "time": "Pomodoro"
+            "description": "Ett tidsatt arbetspass med korta pauser",
+            "time": "25 min"
           },
           "burnout-check": {
-            "title": "Utbrändhetsdiagnos",
-            "description": "Mät utbrändhet över 3 kliniska dimensioner",
+            "title": "Utbrändhetskoll",
+            "description": "Se hur utsliten du är på tre områden",
             "time": "5 min"
           },
           "shame-ease": {
@@ -319,6 +606,124 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "come-back-to-now": {
+            "title": "Kom tillbaka till rummet",
+            "time": "3 min",
+            "description": "Känn dig närvarande igen när allt verkar långt borta"
+          },
+          "low-mood-lift": {
+            "title": "Lätta på ett tungt humör",
+            "time": "3 min"
+          },
+          "cant-sleep-settle": {
+            "title": "Kom till ro inför sömnen",
+            "time": "5 min",
+            "description": "Tysta ett upptaget huvud när du inte kan somna"
+          },
+          "pressure-feeling-stuck": {
+            "title": "Känner att jag sitter fast",
+            "description": "Rör på dig lite och hitta ett nästa steg",
+            "time": "3 min"
+          },
+          "pressure-starting-again": {
+            "title": "Börja om",
+            "description": "Res dig efter ett bakslag, med vänlighet",
+            "time": "3 min"
+          },
+          "pressure-not-enough": {
+            "title": "Gör inte nog",
+            "description": "Räkna det du gjort och bestäm vad som är nog för i dag",
+            "time": "3 min"
+          },
+          "pressure-all-or-nothing": {
+            "title": "Allt eller inget-tänkande",
+            "description": "Hitta en medelväg mellan perfekt och meningslöst",
+            "time": "3 min"
+          },
+          "pressure-control-everything": {
+            "title": "Försöker kontrollera allt",
+            "description": "Sortera det du kan påverka från det du kan låta vara",
+            "time": "3 min"
+          },
+          "pressure-fear-of-failure": {
+            "description": "Lugna rädslan och ta ett pyttelitet modigt steg",
+            "time": "3 min"
+          },
+          "pressure-rest-guilt": {
+            "description": "Ge dig själv tillåtelse att vila ordentligt",
+            "time": "3 min"
+          },
+          "pressure-disappointing-people": {
+            "description": "Stilla oron och välj vad som är ditt att bära",
+            "time": "3 min"
+          },
+          "pressure-too-hard-on-yourself": {
+            "description": "Svara din inre kritiker så som du skulle svara en vän",
+            "time": "3 min"
+          },
+          "pressure-overthinking-exhaustion": {
+            "description": "Ge ditt upptagna huvud någonstans att lägga ifrån sig saker",
+            "time": "3 min"
+          },
+          "pressure-asking-for-help": {
+            "description": "Välj vem du ska fråga och vilka ord du ska använda",
+            "time": "3 min"
+          },
+          "pressure-life-figured-out": {
+            "description": "Lätta på tidspressen och hitta ditt nästa steg",
+            "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "För mycket ljud eller ljus",
+            "time": "3 min",
+            "description": "Minska intrycken och kom till ro när allt känns högljutt"
+          },
+          "panic-reset": {
+            "time": "3 min",
+            "title": "Panikåterställning",
+            "description": "Bromsa en panikvåg med taktad andning och lugna ord"
+          },
+          "racing-heart-reset": {
+            "time": "3 min",
+            "title": "Återställning vid hjärtklappning",
+            "description": "Få ett bultande hjärta att lugna sig, steg för steg"
+          },
+          "restless-release": {
+            "time": "3 min",
+            "title": "Släpp ut kroppens rastlöshet",
+            "description": "Få ut rastlös energi ur kroppen på ett säkert sätt"
+          },
+          "overwhelm-reset": {
+            "time": "3 min",
+            "title": "För mycket på en gång",
+            "description": "Krymp en hög av press till ett enda nästa steg"
+          },
+          "numb-reconnect": {
+            "time": "3 min"
+          },
+          "thought-loop-break": {
+            "time": "3 min"
+          },
+          "self-doubt-steady": {
+            "time": "3 min"
+          },
+          "lonely-ease": {
+            "time": "3 min"
+          },
+          "pressure-saying-no": {
+            "time": "3 min"
+          },
+          "message-ex-pause": {
+            "time": "4 min"
+          },
+          "ex-on-my-mind": {
+            "time": "4 min"
+          },
+          "anger-cool-down": {
+            "title": "Kyl ner ilskan",
+            "description": "Låt en våg av ilska passera innan du agerar på den",
+            "time": "90 sek"
           }
         }
       },
@@ -406,6 +811,12 @@
         "subtitle": "Smärtan är äkta, berättelsen är inte alltid sann",
         "info": "Skilj på vad som faktiskt hände och berättelsen ditt sinne berättar för dig om vad det betyder."
       }
+    },
+    "assignmentKind": {
+      "moment": "Stund",
+      "practice": "Övning",
+      "writing": "Skrivande",
+      "link": "Länk"
     }
   },
   "habitTracker": {
@@ -1841,8 +2252,8 @@
   },
   "stabilitySprint": {
     "meta": {
-      "title": "7-dagars stabilitetssprint",
-      "description": "Bygg din grund för psykisk hälsa på 7 dagar"
+      "title": "En vecka för att komma loss",
+      "description": "En valfri 7-dagarskurs: en fråga och ett praktiskt steg om dagen."
     },
     "dashboard": "Instrumentpanel",
     "back": "Tillbaka",
@@ -1897,6 +2308,9 @@
         "title": "Framstegsreflektion",
         "subtitle": "Granska din vecka och fira"
       }
+    },
+    "plain": {
+      "backHome": "Tillbaka till Hem"
     }
   },
   "toolkitPage": {
@@ -1923,7 +2337,9 @@
     "skillsHeading": "Övningar att återkomma till",
     "skillsIntro": "Saker du övar på mer än en gång. De kräver upprepning snarare än ett enda försök, och de blir lättare varje gång du återkommer.",
     "mainAriaLabel": "Verktygslåda",
-    "skillMeta": "{{duration}} min · öva igen"
+    "skillMeta": "{{duration}} min · öva igen",
+    "titlePlain": "Verktygslåda",
+    "tabExercises": "Övningar"
   },
   "saveAsMoment": {
     "button": "Omvandla till en Moments-reflektion",
@@ -2023,6 +2439,7 @@
       "grief": "Sorg och förlust",
       "sleep": "Sömn",
       "burnout": "Arbetsrelaterad utbrändhet"
-    }
+    },
+    "all": "Alla"
   }
 }

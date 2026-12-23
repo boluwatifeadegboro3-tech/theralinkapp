@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "Vida diária e você", "subtitle": "O que está presente na maioria dos seus dias" },
-    "relationships": { "title": "Relacionamentos", "subtitle": "As pessoas que moldam os seus dias" },
-    "loss_and_change": { "title": "Perda e mudança", "subtitle": "Algo que deixou uma marca" },
-    "identity_and_meaning": { "title": "Identidade e autoestima", "subtitle": "Quem você é, em quem está se tornando" },
-    "work_and_money": { "title": "Trabalho, estudos e dinheiro", "subtitle": "As pressões que você carrega durante a semana" },
-    "trauma_and_past": { "title": "Trauma e experiências difíceis", "subtitle": "Coisas que ainda pesam" },
-    "parenthood": { "title": "Parentalidade", "subtitle": "O peso de criar alguém" },
-    "big_life_moments": { "title": "Grandes momentos da vida", "subtitle": "Capítulos que mudaram" },
-    "hidden_struggles": { "title": "Lutas escondidas", "subtitle": "Coisas que você guardou para si" }
+    "daily_life_and_self": {
+      "title": "Vida diária e você",
+      "subtitle": "O que está presente na maioria dos seus dias"
+    },
+    "relationships": {
+      "title": "Relacionamentos",
+      "subtitle": "As pessoas que moldam os seus dias"
+    },
+    "loss_and_change": {
+      "title": "Perda e mudança",
+      "subtitle": "Algo que deixou uma marca"
+    },
+    "identity_and_meaning": {
+      "title": "Identidade e autoestima",
+      "subtitle": "Quem você é, em quem está se tornando"
+    },
+    "work_and_money": {
+      "title": "Trabalho, estudos e dinheiro",
+      "subtitle": "As pressões que você carrega durante a semana"
+    },
+    "trauma_and_past": {
+      "title": "Trauma e experiências difíceis",
+      "subtitle": "Coisas que ainda pesam"
+    },
+    "parenthood": {
+      "title": "Parentalidade",
+      "subtitle": "O peso de criar alguém"
+    },
+    "big_life_moments": {
+      "title": "Grandes momentos da vida",
+      "subtitle": "Capítulos que mudaram"
+    },
+    "hidden_struggles": {
+      "title": "Lutas escondidas",
+      "subtitle": "Coisas que você guardou para si"
+    },
+    "anxiety_and_fear": {
+      "title": "Ansiedade e medo",
+      "subtitle": "O que está deixando você com ansiedade"
+    },
+    "health_and_body": {
+      "title": "Saúde e corpo",
+      "subtitle": "Como seu corpo está afetando você"
+    },
+    "habits_and_coping": {
+      "title": "Hábitos e formas de lidar",
+      "subtitle": "Jeitos de lidar que você quer mudar"
+    },
+    "belonging_and_identity": {
+      "title": "Pertencimento e identidade",
+      "subtitle": "Quem você é no mundo"
+    }
   },
   "items": {
     "mind_wont_switch_off": "Minha mente está agitada e não desliga",
@@ -102,6 +145,30 @@
     "alone_in_this": "Me sinto sozinho(a) nisso",
     "pretending_im_fine": "Estou fingindo que estou bem",
     "scared_to_be_judged": "Tenho medo de ser julgado(a)",
-    "thoughts_that_scare_me": "Tenho pensamentos que me assustam"
+    "thoughts_that_scare_me": "Tenho pensamentos que me assustam",
+    "panic_attacks": "Tenho ataques de pânico",
+    "health_worries": "Eu me preocupo muito com a minha saúde",
+    "social_situations_anxious": "Situações sociais me deixam com ansiedade",
+    "on_edge_most_of_time": "Sinto que estou no limite quase o tempo todo",
+    "avoid_what_scares_me": "Evito coisas que me assustam",
+    "afraid_something_bad": "Tenho medo de que algo ruim aconteça",
+    "long_term_illness_or_pain": "Convivo com uma doença ou dor de longa duração",
+    "body_working_against_me": "Sinto que meu corpo está jogando contra mim",
+    "recovering_from_illness": "Estou me recuperando de uma doença ou lesão",
+    "eating_hard_to_manage": "Está difícil lidar com a minha alimentação",
+    "tired_all_the_time": "Sinto cansaço o tempo todo",
+    "hormones_affecting_mood": "Hormônios ou a menopausa estão afetando meu humor",
+    "drinking_more_than_id_like": "Estou bebendo mais do que gostaria",
+    "cant_stop_scrolling": "Não consigo parar de rolar a tela",
+    "food_to_cope": "Uso a comida para lidar com as coisas",
+    "habit_to_break": "Peguei um hábito que quero largar",
+    "keep_putting_off": "Fico adiando as coisas",
+    "hurt_myself_when_too_much": "Eu me machuco quando tudo fica demais",
+    "dont_belong_anywhere": "Sinto que não pertenço a lugar nenhum",
+    "racism_or_discrimination": "Já sofri racismo ou discriminação",
+    "far_from_home": "Moro longe de casa ou da família",
+    "might_be_neurodivergent": "Acho que posso ser neurodivergente (TDAH, autismo)",
+    "diagnosed_adhd_or_autism": "Recebi um diagnóstico de TDAH ou autismo",
+    "feel_different": "Sinto que sou diferente das pessoas ao meu redor"
   }
 }

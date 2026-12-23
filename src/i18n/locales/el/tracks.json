@@ -38,14 +38,24 @@
       "parenting": "Γονεϊκότητα",
       "pressure-and-overload": "Pressure and overload",
       "body-image-and-eating": "Body image and eating"
-    }
+    },
+    "themes": {
+      "more": "Περισσότερα"
+    },
+    "commonQuestions": "Συχνές ερωτήσεις",
+    "start": "Έναρξη",
+    "startHere": "Ξεκινήστε εδώ",
+    "tryAgain": "Δοκιμάστε ξανά",
+    "saved": "Αποθηκευμένα"
   },
   "list": {
     "recommended": "Προτείνονται για εσάς",
     "allTracks": "Όλες οι Διαδρομές",
     "progress": "{{percent}}% ολοκληρώθηκε",
     "modules": "{{count}} ενότητες",
-    "estimatedTime": "{{minutes}} λεπτά"
+    "estimatedTime": "{{minutes}} λεπτά",
+    "bug": "Αναφορά προβλήματος",
+    "organisation": "Οργανισμός"
   },
   "module": {
     "complete": "Ολοκλήρωση Ενότητας",

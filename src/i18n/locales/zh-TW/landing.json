@@ -4,9 +4,9 @@
     "audienceAriaLabel": "選擇身份，點選標籤切換",
     "audienceTherapist": "我是治療師",
     "audienceClient": "我想改善我的身心健康",
-    "headlineClient": "瞭解你的<1>身心健康</1>。",
+    "headlineClient": "心理健康支持，<1>隨時觸手可及</1>。",
     "headlineTherapist": "<1>支援</1>你的來訪者。<2>簡化</2>你的工作。<3>拓展</3>你的影響力。",
-    "sublineClient": "追蹤你的情緒狀態，瞭解影響身心健康的因素，並採取切實的行動，讓自己感覺更好。",
+    "sublineClient": "實用的療癒工具、引導方案、自助資源和專業支援管道，全部串連在一個私密的地方。",
     "sublineTherapist": "在療程之間與來訪者保持聯絡，減少行政事務，讓新來訪者更容易找到你。",
     "ctaTherapist": "建立治療師帳戶 →",
     "ctaClient": "開始我的身心健康之旅 →",
@@ -14,7 +14,8 @@
     "signInToAccount": "登入你的帳戶",
     "trustPrivate": "私密且安全",
     "trustFree": "免費，無需信用卡",
-    "trustAvailable": "全球可用"
+    "trustAvailable": "全球可用",
+    "chooseOne": "選一項開始"
   },
   "nav": {
     "howItWorks": "使用方式",
@@ -137,7 +138,20 @@
   "founder": {
     "title": "我為什麼建立 Theralink",
     "text": "在看到治療工作在治療室之外發生得如此之多後，我建立了 Theralink。我的目標很簡單：幫助治療師在不增加工作量的情況下支援會話之間的客戶。",
-    "attribution": "Sam Tife，創始人"
+    "attribution": "Sam Tife，創始人",
+    "thisWeek": "本週",
+    "failed": "無法載入本週數據。請試著重新整理。",
+    "refunds": "已退款 {{count}} 筆",
+    "sessionsPaid": "{{count}} 場付費療程",
+    "newClients": "新客戶",
+    "newTherapists": "新治療師",
+    "active": "活躍人數",
+    "connections": "建立的連結",
+    "sessions": "預約的療程",
+    "paid": "透過 Theralink 支付",
+    "failedPayments": "有 {{count}} 筆信用卡結帳在一天多前開始但從未付款。",
+    "justHappened": "剛剛發生",
+    "quiet": "本週尚無新動態。"
   },
   "emailCapture": {
     "placeholder": "您的電子郵箱",
@@ -171,7 +185,7 @@
     },
     "q6": {
       "question": "Theralink 是危機服務嗎？",
-      "answer": "不是。Theralink 在療程之間為客戶提供支援，但不能替代治療或緊急護理。如果您或您的客戶正處於危機中，請使用<help>當地緊急資源</help>。"
+      "answer": "不是。Theralink 在療程之間支持客戶，但不能取代治療或緊急照護，而且沒有人監看客戶寫下的內容。如果已連結的客戶使用了危機相關的言詞，您會收到通知，但這不是即時警報。如果您或客戶正處於危機中，請使用<help>當地的緊急資源</help>。"
     },
     "client": {
       "subheading": "在你開始之前，你可能想知道的一切。",
@@ -181,19 +195,19 @@
       },
       "q2": {
         "question": "真的是免費的嗎？",
-        "answer": "是的。Theralink 對你來說是免費的——為平台付費的是治療師，而不是客戶。"
+        "answer": "是的。Theralink 中的所有功能都免費，AI 夥伴 Thera 每天最多回覆 100 則。如果你需要更多，可以選擇 Thera Plus，每月 £4.99，每天最多 1,000 則。治療師可能會收取療程費用。"
       },
       "q3": {
         "question": "我的資訊是私密的嗎？",
-        "answer": "你的簽到記錄和日記條目預設是加密且私密的。你可以選擇與已連線的治療師分享（或不分享）什麼內容。閱讀我們完整的<privacy>隱私政策</privacy>瞭解詳情。"
+        "answer": "你的簽到和日記都經過加密。如果你與治療師連結，對方會看到你的活動，你可以關閉任何想保持私密的內容。詳情請閱讀完整的<privacy>隱私權政策</privacy>。"
       },
       "q4": {
         "question": "我可以與自己的治療師建立連線嗎？",
-        "answer": "如果你的治療師使用 Theralink，你們可以連線帳戶，這樣他們就能看到你選擇分享的內容。如果沒有，你仍然可以完全獨立地使用 Theralink。"
+        "answer": "如果你的治療師使用 Theralink，你們可以連結帳戶，讓對方看到你的簽到、書寫和練習。你可以關閉任何想保持私密的內容。如果沒有，你仍然可以完全自己使用 Theralink。"
       },
       "q5": {
         "question": "如果我現在就需要找人傾訴怎麼辦？",
-        "answer": "Theralink 不是危機服務。如果你或他人正處於緊急危險中，請使用<help>當地緊急資源</help>——Theralink 可以幫助你找到你所在國家的相應資源。"
+        "answer": "Theralink 不是危機處理服務，也沒有人監看。如果你或他人有立即的危險，請使用<help>當地的緊急資源</help>。Theralink 可以幫你找到你所在國家的資源。"
       },
       "q6": {
         "question": "我可以刪除我的資料嗎？",
@@ -412,20 +426,20 @@
     "quote": "「如果你有治療師，可以與他們連線；如果沒有，也完全沒關係。」",
     "bullets": {
       "daysStopBlurring": {
-        "title": "日子不再模糊成一片",
-        "body": "情緒湧起的那一刻，就能私密簽到，看清究竟發生了什麼。"
+        "title": "面對真實時刻的實用工具",
+        "body": "取自 CBT、ACT 和 DBT 的引導練習，適用於焦慮、不堪負荷、心情低落和壓力。"
       },
       "noticePatterns": {
-        "title": "你開始察覺自己的規律",
-        "body": "什麼讓艱難的日子更艱難，什麼又真正地、悄悄地有幫助。"
+        "title": "引導方案與資源",
+        "body": "結構化的課程路線和閱讀內容，依你自己的步調一步步培養技能。"
       },
       "hardMomentsSomewhere": {
         "title": "艱難的時刻有處可去",
         "body": "針對情緒螺旋、不堪重負、憤怒、悲傷、麻木或需要紮根時刻的小型引導式練習。"
       },
       "notAlone": {
-        "title": "你不是一個人在面對",
-        "body": "Thera 會記住你告訴過它的事，你永遠不必重新解釋，也不用從零開始。"
+        "title": "需要時有專業支援",
+        "body": "尋找治療師，或連結你已經在看的治療師，讓照護在療程之間延續。"
       },
       "startToFeelBetter": {
         "title": "你開始感覺好一些",
@@ -479,7 +493,40 @@
       "terms": "使用條款"
     },
     "questionsPrefix": "對隱私或安全有疑問？請發郵件至",
-    "disclaimer": "本頁面由 Theralink 團隊維護，用於解答關於本平台的常見安全與隱私問題。它描述的是我們自身的實踐，並非獨立認證或審計結果。"
+    "disclaimer": "本頁面由 Theralink 團隊維護，用於解答關於本平台的常見安全與隱私問題。它描述的是我們自身的實踐，並非獨立認證或審計結果。",
+    "emailUs": "寄電子郵件給我們",
+    "promises": {
+      "encrypted": "傳輸和儲存時皆加密",
+      "noTraining": "絕不用於訓練 AI",
+      "youChoose": "由你決定誰能看到",
+      "delete": "隨時可以刪除"
+    },
+    "learn": {
+      "security": {
+        "title": "安全與隱私",
+        "body": "你的資料如何受到保護。"
+      },
+      "clinical": {
+        "title": "臨床實證",
+        "body": "工具背後的研究。"
+      },
+      "ai": {
+        "title": "AI 如何使用",
+        "body": "它做什麼，以及絕不做什麼。"
+      },
+      "compliance": {
+        "title": "隱私與法規遵循",
+        "body": "GDPR 與各地區細節。"
+      }
+    },
+    "kicker": "信任中心",
+    "title1": "你的隱私，",
+    "title2": "白話說清楚。",
+    "subtitle": "我們如何保護你分享的最私密內容。",
+    "learnTitle": "深入了解",
+    "docsTitle": "文件",
+    "askTitle": "對你的資料有疑問？",
+    "askBody": "寄電子郵件給我們，我們會回覆你。"
   },
   "organisationsPage": {
     "metaTitle": "面向機構的 Theralink",
@@ -542,16 +589,192 @@
     "finalHeading": "將 Theralink 帶入您的機構",
     "finalBody": "Theralink 不是緊急服務。成員始終會看到當地的緊急求助途徑。",
     "v2": {
-      "step2Title": "邀請您的成員"
+      "step2Title": "邀請您的成員",
+      "privacyLabel": "隱私",
+      "howLabel": "如何運作",
+      "priceLabel": "價格",
+      "privacyLink": "安全與隱私總覽",
+      "ctaJoin": "我有邀請碼",
+      "whoUniversities": "大學",
+      "whoWorkplaces": "職場",
+      "whoPublic": "NHS 與公部門",
+      "getMomentTitle": "當下的協助",
+      "getMomentBody": "陪你度過最難熬幾分鐘的引導步驟。",
+      "getTrendsTitle": "團隊趨勢",
+      "getTrendsBody": "只顯示總計。人數少的群組會隱藏。",
+      "getCareTitle": "真正的照護",
+      "getCareBody": "通往持照治療師的管道。",
+      "getSeatsTitle": "簡單的席次",
+      "getSeatsBody": "用代碼邀請。可隨時增加席次。",
+      "step1Title": "設定",
+      "step1Body": "名稱、類型和席次。約 2 分鐘。",
+      "step2Body": "分享一組代碼。每個人私下加入。",
+      "step3Title": "看看什麼有幫助",
+      "step3Body": "每週的團隊趨勢，絕不顯示個人記錄。",
+      "privacy1": "主管只能看到總計，絕不會看到記錄",
+      "privacy2": "經過加密。絕不用於訓練 AI。",
+      "privacy3": "資料處理協議與 DPIA 皆已備妥",
+      "navLabel": "主要",
+      "signIn": "登入",
+      "headingA": "成員真正會用的",
+      "headingB": "身心健康支持。",
+      "trust": "幾分鐘即可啟用 · 每月 £99 起 · 可隨時取消",
+      "whoTitle": "專為",
+      "whoAccent": "你的社群打造",
+      "getLabel": "你會得到什麼",
+      "getTitle": "所有功能都在",
+      "getAccent": "一個私密的地方",
+      "howTitle": "今天就能",
+      "howAccent": "上線",
+      "priceUnit": "每月，10 人",
+      "priceMore": "最多 250 人，每人 £5.20 起。更大的團隊每人 £5.50。",
+      "seePlans": "查看所有方案",
+      "privacyTitle": "他們的身心狀態，",
+      "privacyAccent": "仍然屬於他們自己。",
+      "finalA": "把 Theralink 帶進",
+      "finalB": "你的組織",
+      "notEmergency": "Theralink 不是緊急服務。成員隨時可以看到當地的危機專線。",
+      "sub": "難熬時刻的即時協助、日常工具，以及通往真正照護的管道。你看到的是團隊趨勢，絕不是任何人的記錄。",
+      "whoLabel": "適用對象"
     }
   },
   "clientLanding": {
     "forTherapists": "我是治療師",
     "forOrganisations": "面向機構",
     "orgsTitle": "面向機構",
-    "endTitle": "你不必"
+    "endTitle": "你不必",
+    "therapistsTitle": "給治療師",
+    "howItWorks": "如何運作",
+    "hw4Title": "和 Thera 聊聊這件事",
+    "tileStress": "壓力",
+    "tileSleep": "睡眠",
+    "p1": "經過加密。絕不用於訓練 AI。",
+    "tileLowMood": "心情低落",
+    "tileAnxiety": "焦慮",
+    "p2": "由你決定誰能看到。",
+    "p3": "可隨時刪除。",
+    "forMe": "我自己",
+    "chooseOne": "選一項開始",
+    "title1": "心理健康支持，",
+    "title2": "隨時觸手可及。",
+    "subtitle": "無論是凌晨兩點的思緒打轉、週日晚上的不安，還是說不出所以然的日子。兩分鐘就能得到幫助，也學到能一直陪著你的技能。",
+    "startFree": "免費開始",
+    "mind1": "不管你正背負著",
+    "mind2": "什麼。",
+    "crisisLead": "現在需要幫助嗎？",
+    "crisisLink": "取得危機支援",
+    "private1": "你的想法屬於你。",
+    "private2": "就是這樣。",
+    "protect": "我們如何保護你",
+    "therapistsBody": "查看客戶在療程之間的狀況。",
+    "orgsBody": "給員工和學生的實質支持。",
+    "seeMore": "查看更多",
+    "endTitle2": "獨自承擔。",
+    "w1Short": "面對恐慌、思緒打轉、憤怒或失眠夜晚的實用步驟。",
+    "w2Short": "30 秒簽到，加上一個依你想獲得的協助而安排的步驟。",
+    "w3Short": "對方傳來練習，而且只看得到你選擇分享的內容。",
+    "freeSmall": "不需信用卡。沒有廣告。",
+    "hw4BodyCbt": "Thera 是知道你選了什麼的 AI 夥伴。它幫你想清楚該說什麼、下一步做什麼，以及哪個 CBT、ACT 或 DBT 練習適合。",
+    "endFree": "對你免費。不是試用。",
+    "whatLeadSteps": "貼近真實生活的步驟，幫助你好起來，無論是分手、焦慮、壓力，或你正在經歷的任何事。可以自己使用，也可以搭配治療。",
+    "w1When": "在難熬的時刻",
+    "w1Title": "兩分鐘就能幫上忙",
+    "w2When": "日常生活中",
+    "w2Title": "為今天挑選的一個小步驟",
+    "w3When": "和你的治療師一起",
+    "w3Title": "療程之間保持聯繫",
+    "hw1Title": "告訴它發生了什麼事",
+    "hw1Body": "選擇你正在面對的事，從分手到倦怠，或用自己的話寫下來。之後的一切都圍繞它打造。",
+    "hw5Title": "看看什麼真正有幫助",
+    "hw5Body": "30 秒簽到。幾週下來，你會用自己的話看到什麼讓你好起來、什麼觸發你。",
+    "hw6Title": "邀請你的治療師加入",
+    "hw6Body": "如果你有治療師，邀請對方。對方能看到你選擇分享的內容、傳練習給你，並從你真正的狀態開始每次療程。",
+    "eyebrow": "免費、私密的心理健康應用程式",
+    "subtitleClear": "Theralink 幫助你照顧自己的心：難熬時刻的兩分鐘協助、每天一個小步驟，如果你有治療師，還能在療程之間保持聯繫。",
+    "what1": "Theralink",
+    "what2": "能做什麼。",
+    "hwTitle1": "從一個難熬的時刻",
+    "hwTitle2": "到更好的一週。",
+    "hwLead": "以下是使用 Theralink 時一步一步會發生的事。"
   },
   "therapistLanding": {
-    "trust1": "私密且安全"
+    "trust1": "私密且安全",
+    "f2Title": "讓人找到您",
+    "f2Body": "正在尋求協助的人可以找到您。",
+    "title1": "先了解對方這週過得如何，",
+    "title2": "再坐下來會談。",
+    "get1": "行政工作更少，",
+    "get2": "而不是更多。",
+    "w2When": "療程之間",
+    "trustLink": "信任中心",
+    "p1": "經過加密。絕不用於訓練 AI。",
+    "pc1Title": "進入療程前就已掌握",
+    "pc1Body": "對方這一週的狀況已為您整理好，不必再花時間補進度。",
+    "pc2Title": "設定一次就好",
+    "pc2Body": "傳送一項練習。由 Theralink 提醒對方，不用您來。",
+    "f1Title": "一個地方，不是五個",
+    "f1Body": "筆記、療程、訊息。",
+    "f3Title": "自動代您發送提醒",
+    "f3Body": "減少缺席的療程。",
+    "f4Title": "預設即安全",
+    "f4Body": "經過加密。符合 GDPR。",
+    "p2": "AI 只做摘要。它絕不診斷，也不做決定。",
+    "p3": "客戶只讓您看到他們選擇分享的內容。",
+    "subtitle": "您的客戶在療程之間簽到，您會收到兩分鐘即可讀完的摘要。您不需要額外填寫任何東西。",
+    "create": "建立免費帳戶",
+    "trust2": "免費開始",
+    "trust3": "全球適用",
+    "trustTitle1": "由您做專業判斷，",
+    "trustTitle2": "由我們做好防護。",
+    "selfTitle": "您自己也需要支持嗎？",
+    "selfBody": "Theralink 適合每一個人。",
+    "orgsBody": "團體執業與診所。",
+    "endTitle1": "把時間花在治療上，",
+    "endTitle2": "而不是文書作業。",
+    "endNote": "免費開始 · 不需信用卡",
+    "planFree": "免費",
+    "perMonth": "每月",
+    "w1When": "您的執業",
+    "what1": "Theralink"
+  },
+  "photoShowcase": {
+    "tiles": {
+      "sleep": {
+        "title": "睡眠",
+        "body": "當腦袋停不下來時，幫助你放鬆下來。"
+      },
+      "anxiety": {
+        "title": "焦慮與恐慌",
+        "body": "引導步驟，幫助放慢呼吸、讓身體緩下來。"
+      },
+      "lowMood": {
+        "title": "心情低落",
+        "body": "在沉重的日子裡，小而實際的行動。"
+      },
+      "burnout": {
+        "title": "壓力與倦怠",
+        "body": "幫助你恢復精力的方案。"
+      },
+      "between": {
+        "title": "療程之間的支持",
+        "body": "指派作業，並查看客戶完成了哪些。"
+      },
+      "prep": {
+        "title": "進入療程前心裡有數",
+        "body": "每次療程前，簽到和筆記都已整理成摘要。"
+      },
+      "discover": {
+        "title": "被更多人發現",
+        "body": "公開檔案讓新客戶找得到您。"
+      }
+    },
+    "client": {
+      "eyebrow": "支持你正在面對的事",
+      "title": "從今天對你重要的事開始"
+    },
+    "therapist": {
+      "eyebrow": "圍繞您的執業打造",
+      "title": "行政工作更少，有更多時間做您受訓要做的事。"
+    }
   }
 }

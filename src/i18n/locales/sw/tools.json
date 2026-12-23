@@ -319,6 +319,15 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "come-back-to-now": {
+            "title": "Rudi hapa chumbani"
+          },
+          "low-mood-lift": {
+            "title": "Inua hisia nzito"
+          },
+          "cant-sleep-settle": {
+            "title": "Tulia kwa ajili ya usingizi"
           }
         }
       },
@@ -406,6 +415,9 @@
         "subtitle": "Maumivu ni ya kweli, hadithi si ya kweli kila wakati",
         "info": "Tenganisha kilichotokea kwa kweli na hadithi akili yako inakwambia kuhusu maana yake."
       }
+    },
+    "assignmentKind": {
+      "moment": "Wakati"
     }
   },
   "habitTracker": {
@@ -1841,8 +1853,8 @@
   },
   "stabilitySprint": {
     "meta": {
-      "title": "Mbio za Uthabiti za Siku 7",
-      "description": "Jenga msingi wa afya yako ya akili katika siku 7"
+      "title": "Wiki moja ya kujikwamua",
+      "description": "Kozi ya hiari ya siku 7: swali moja na hatua moja ya vitendo kwa siku."
     },
     "dashboard": "Dashibodi",
     "back": "Rudi",
@@ -1897,6 +1909,9 @@
         "title": "Tafakari ya maendeleo",
         "subtitle": "Kagua wiki yako na usherehekee"
       }
+    },
+    "plain": {
+      "backHome": "Rudi Nyumbani"
     }
   },
   "toolkitPage": {
@@ -1923,7 +1938,8 @@
     "skillsHeading": "Ujuzi",
     "skillsIntro": "Mambo unayoyafanyia mazoezi zaidi ya mara moja. Yanahitaji kurudia badala ya mara moja, na yanakuwa rahisi zaidi kila wakati unaporudi.",
     "mainAriaLabel": "Zana",
-    "skillMeta": "dakika {{duration}} · fanya mazoezi tena"
+    "skillMeta": "dakika {{duration}} · fanya mazoezi tena",
+    "titlePlain": "Zana"
   },
   "saveAsMoment": {
     "button": "Badilisha kuwa tafakari ya Momenti",
@@ -2023,6 +2039,7 @@
       "grief": "Majonzi na hasara",
       "sleep": "Usingizi",
       "burnout": "Uchovu wa kazi"
-    }
+    },
+    "all": "Zote"
   }
 }

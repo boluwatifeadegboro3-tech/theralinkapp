@@ -359,9 +359,9 @@
     "bioLabel": "Pampublikong bio (2 pangungusap, hanggang 280 character)",
     "bioCounter": "{{count}}/280",
     "languagesLabel": "Mga wikang sinasalita",
-    "accreditationBodyLabel": "Accreditation body",
+    "accreditationBodyLabel": "Ahensya ng akreditasyon",
     "accreditationBodyPlaceholder": "hal. BACP",
-    "accreditationNumberLabel": "Registration number",
+    "accreditationNumberLabel": "Numero ng rehistrasyon",
     "showAccreditationLabel": "Ipakita ang aking accreditation sa publiko",
     "focusAreasLabel": "Ang mga natutulungan ko",
     "focusAreasPlaceholder": "Magdagdag ng sarili mo (hal. Postnatal anxiety). Pindutin ang Enter",
@@ -579,5 +579,12 @@
       "disableFailedTitle": "Hindi ma-disable",
       "disabledTitle": "Na-off ang two-step verification"
     }
+  },
+  "privacyPage": {
+    "title": "Privacy"
+  },
+  "theraPlus": {
+    "notNow": "Ituloy ito",
+    "yourPlan": "Ang plano mo"
   }
 }

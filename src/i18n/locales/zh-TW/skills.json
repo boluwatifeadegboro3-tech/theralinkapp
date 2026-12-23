@@ -95,7 +95,10 @@
       "social": "人際"
     },
     "noMatch": "暫時沒有匹配的技能。",
-    "clearSearch": "清除搜尋"
+    "clearSearch": "清除搜尋",
+    "start": "開始",
+    "progressOf": "{{count}}／{{total}}",
+    "minutes": "{{count}} 分鐘"
   },
   "toasts": {
     "practiceLoggedTitle": "練習已記錄！",

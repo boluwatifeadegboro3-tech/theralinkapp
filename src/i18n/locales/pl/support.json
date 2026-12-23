@@ -34,7 +34,8 @@
     "timeoutDesc": "Jeszcze brak odpowiedzi. Spróbuj ponownie.",
     "retryHint": "Ta wiadomość nie została wysłana. Spróbuj ponownie.",
     "connectionIssue": "Problem z połączeniem",
-    "deleteError": "Błąd podczas usuwania rozmowy"
+    "deleteError": "Błąd podczas usuwania rozmowy",
+    "upgradePlus": "Darmowe odpowiedzi wrócą jutro. Możesz też wybrać Thera Plus: do 1,000 dziennie."
   },
   "suggestions": {
     "title": "Sugerowane tematy",
@@ -49,7 +50,7 @@
   },
   "disclaimer": {
     "title": "Zastrzeżenie dotyczące wsparcia AI",
-    "text": "Thera oferuje wspierającą rozmowę, ale nie zastępuje profesjonalnej opieki zdrowia psychicznego. Jeśli przeżywasz kryzys, skontaktuj się ze specjalistą zdrowia psychicznego lub służbami ratunkowymi."
+    "text": "Thera prowadzi wspierające rozmowy, ale nie zastępuje profesjonalnej opieki psychicznej. Jeśli jesteś w kryzysie, skontaktuj się ze specjalistą zdrowia psychicznego lub służbami ratunkowymi."
   },
   "feedback": {
     "helpful": "Czy to było pomocne?",
@@ -106,7 +107,7 @@
         "description": "Wsparcie w formie SMS, jeśli rozmowa na głos wydaje się zbyt trudna."
       },
       "nhs111": {
-        "description": "Pilna pomoc medyczna i w zakresie zdrowia psychicznego, która nie zagraża życiu."
+        "description": "Pilna pomoc w sytuacjach, które nie zagrażają życiu. Po połączeniu wybierz opcję zdrowia psychicznego."
       }
     }
   },
@@ -230,11 +231,19 @@
         "Coś się zmieniło",
         "Zacznijmy od nowa"
       ]
-    }
+    },
+    "pausedMoment": "Chwila {{title}} zatrzymała się na „{{step}}”. Co się dzieje? Twoje miejsce jest zapisane, więc możemy tam wrócić, kiedy zechcesz.",
+    "pausedMomentWithRef": "Chwila {{title}} zatrzymała się na „{{step}}”. Do tej pory udostępnione: „{{ref}}”. Co się dzieje? Twoje miejsce jest zapisane, więc możemy tam wrócić, kiedy zechcesz.",
+    "pausedMomentChips": [
+      "To bardzo dużo",
+      "Chcę wyjaśnić",
+      "Nie wiem, jak odpowiedzieć"
+    ],
+    "pickUp": "Udostępnione przez Ciebie: „{{text}}”. Możemy zacząć właśnie od tego, nie trzeba powtarzać."
   },
   "checkInPrime": {
-    "withTopic": "Jestem tu, przy tobie. Mam już to, co podzieliłeś się na temat {{topic}}, więc nie musisz niczego tłumaczyć od nowa. Powiedz tyle, ile chcesz — słucham.",
-    "noTopic": "Jestem tu, przy tobie. Mam już to, czym się podzieliłeś, więc nie musisz niczego tłumaczyć od nowa. Powiedz tyle, ile chcesz — słucham.",
+    "withTopic": "Dziękuję za check-in. Widzę go, więc możemy od niego zacząć. O czym najbardziej warto teraz porozmawiać?",
+    "noTopic": "Dziękuję za check-in. Widzę go, więc możemy od niego zacząć. O czym najbardziej warto teraz porozmawiać?",
     "chips": [
       "Kryje się za tym coś więcej",
       "Muszę po prostu to z siebie wyrzucić",
@@ -252,7 +261,11 @@
     },
     "transcribing": "Transkrybowanie...",
     "listeningSpeakNow": "Słucham... mów teraz",
-    "aiDisclaimer": "Theralink może popełniać błędy. Nie zastępuje profesjonalnej opieki."
+    "aiDisclaimer": "Theralink może popełniać błędy. Nie zastępuje profesjonalnej opieki.",
+    "messageLabel": "Napisz",
+    "stopVoice": "Zatrzymaj wprowadzanie głosowe",
+    "startVoice": "Mów zamiast pisać",
+    "send": "Wyślij wiadomość"
   },
   "chatContainer": {
     "brandName": "Thera",
@@ -267,7 +280,7 @@
     },
     "crisisDialog": {
       "title": "Twoje bezpieczeństwo jest najważniejsze",
-      "description": "Wygląda na to, że przechodzisz przez coś poważnego. Thera nie jest przystosowana do wsparcia w kryzysie. Poszukaj natychmiastowej pomocy profesjonalnej.",
+      "description": "Wygląda na to, że możesz przechodzić przez coś poważnego. Thera nie może pomóc w kryzysie.",
       "resourcesLabel": "Zasoby kryzysowe:",
       "samaritans": "🇬🇧 Samaritans: 116 123 (bezpłatnie, 24/7)",
       "shout": "Shout: Wyślij SMS HELLO na numer 85258",
@@ -280,12 +293,55 @@
     "newChatLabel": "Nowa rozmowa",
     "historyLabel": "Historia",
     "notCrisisNote": "Thera nie jest usługą kryzysową.",
-    "getHelpLink": "Uzyskaj pomoc teraz"
+    "getHelpLink": "Uzyskaj pomoc teraz",
+    "pausedMoment": "Twoje miejsce w {{title}} jest zapisane",
+    "backToMoment": "Wróć",
+    "newChatShort": "Nowy czat",
+    "toneShort": "Ton",
+    "pageTitle": "Porozmawiaj z Therą"
   },
   "crisisWatch": {
-    "body": "Część tego, co napisałeś/aś, brzmi bardzo ciężko. Nie musisz dźwigać tego w pojedynkę: ktoś może z Tobą porozmawiać już teraz."
+    "body": "Część tego, co napisałeś/aś, brzmi bardzo ciężko. Nie musisz dźwigać tego w pojedynkę: ktoś może z Tobą porozmawiać już teraz.",
+    "title": "Twoje słowa są zapisane"
   },
   "remembered": {
-    "ask": "Jak poszło?"
+    "ask": "Jak poszło?",
+    "today": "Dzisiaj",
+    "todayPlain": "już dziś",
+    "yesterday": "Wczoraj",
+    "intro": "{{day}} była u Ciebie Chwila. Zaplanowany następny krok:",
+    "did": "Zrobione",
+    "notYet": "Jeszcze nie",
+    "else": "Mam na myśli coś innego",
+    "message": "O mojej Chwili „{{title}}” ({{day}}): moim następnym krokiem było „{{step}}”. {{reply}}",
+    "note": "Thera pamięta Twoje Chwile przez tydzień.",
+    "change": "Zmień w Ustawieniach",
+    "helpedBefore": "Pomogło Ci wcześniej · Otwórz",
+    "yesterdayPlain": "wczoraj",
+    "onDay": "W dniu: {{day}}"
+  },
+  "theraDown": {
+    "write": "Wypisz to",
+    "moments": "Chwile",
+    "title": "Thera nie może teraz odpowiedzieć",
+    "body": "To problem po naszej stronie, nie coś, co zostało zrobione przez Ciebie. Twoja wiadomość nadal jest w polu poniżej. Te opcje działają bez Thery:",
+    "therapist": "Napisz do mojego terapeuty",
+    "help": "Uzyskaj pomoc teraz"
+  },
+  "modes": {
+    "question": "Jak mogę Ci pomóc?",
+    "listen": "Tylko posłuchaj",
+    "listenHint": "Wysłucham Cię. Bez rad, chyba że poprosisz.",
+    "sort": "Pomóż mi to poukładać",
+    "sortHint": "Rozplączemy to i znajdziemy jeden następny krok.",
+    "calm": "Uspokój mnie",
+    "calmHint": "Przeprowadzę Cię krok po kroku przez krótki reset.",
+    "optional": "Opcjonalnie. Możesz też po prostu zacząć pisać."
+  },
+  "theraPlus": {
+    "onTitle": "Thera Plus jest włączony",
+    "onBody": "Masz teraz do 1,000 odpowiedzi Thery dziennie. Uruchomienie może potrwać minutę. Swój plan zobaczysz w Ustawieniach.",
+    "cancelledTitle": "Nie pobrano żadnej płatności",
+    "cancelledBody": "Thera Plus możesz wybrać w każdej chwili w Ustawieniach."
   }
 }

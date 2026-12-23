@@ -78,5 +78,11 @@
     "warningSigns": "Tanda Amaran",
     "copingStrategies": "Strategi Mengatasi",
     "supportContacts": "Kenalan Sokongan"
+  },
+  "orgSupport": {
+    "title": "Sokongan daripada organisasi anda",
+    "titleNamed": "Sokongan daripada {{org}}",
+    "line": "Talian bantuan pekerja",
+    "contact": "Pegawai kesejahteraan"
   }
 }

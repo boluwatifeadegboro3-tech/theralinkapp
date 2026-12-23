@@ -52,7 +52,10 @@
     "yourResponses": "Àwọn Ìdáhùn Rẹ",
     "notAvailable": "Kò Sí",
     "disclaimerLabel": "Ìkìlọ̀:",
-    "disclaimerText": "Ohun èlò àyẹ̀wò yìí kì í ṣe ohun èlò àyẹ̀wò àìsàn. A yẹ kí a jíròrò àwọn àbájáde pẹ̀lú olùpèsè ìtọ́jú ìlera tí ó yẹ fún ìgbéléwọ̀n àti ìmọ̀ràn ìtọ́jú tí ó tọ́."
+    "disclaimerText": "Ohun èlò àyẹ̀wò yìí kì í ṣe ohun èlò àyẹ̀wò àìsàn. A yẹ kí a jíròrò àwọn àbájáde pẹ̀lú olùpèsè ìtọ́jú ìlera tí ó yẹ fún ìgbéléwọ̀n àti ìmọ̀ràn ìtọ́jú tí ó tọ́.",
+    "selfHarmTitle": "O sọ fún wa pé o ti ní èrò láti ṣe ara rẹ léṣe",
+    "selfHarmBody": "O ṣeun pé o sọ òtítọ́. Ìtìlẹ́yìn tọ́ sí ọ nínú èyí, ohunkóhun tó wù kí ìwọ̀n rẹ sọ. Jọ̀wọ́ bá ẹnìkan sọ̀rọ̀ lónìí. Bí o bá lè ṣe ohun tí àwọn èrò wọ̀nyí ń sọ, pe àwọn iṣẹ́ pàjáwìrì báyìí.",
+    "selfHarmPlan": "Ṣí ìrànlọ́wọ́ ìdààmú líle àti ètò ààbò mi"
   },
   "reminder": {
     "title": "Ìfitónilétí Àyẹ̀wò",
@@ -133,7 +136,12 @@
       "gad7": "Àìsàn Àníyàn Gbogbogbò-7. Ìwọ̀n ìró àníyàn tí a fọwọ́sí",
       "who5": "Ìwọ̀n Àlàáfíà WHO. Àlàáfíà ọpọlọ rere",
       "dass21": "DASS-21. Ẹ̀ka mẹ́ta tí a fọwọ́sí nínú àyẹ̀wò kan tí ó pé"
-    }
+    },
+    "back": "Padà",
+    "titlePlain": "Àwọn àyẹ̀wò",
+    "introPlain2": "Ìbéèrè díẹ̀ láti wo bí o ṣe wà.",
+    "pastResults": "Àwọn èsì àtijọ́",
+    "lastResult": "Èyí tó kẹ́yìn: {{result}}"
   },
   "clinicalInfo": {
     "phq9": {

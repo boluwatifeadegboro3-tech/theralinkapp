@@ -78,5 +78,11 @@
     "warningSigns": "Tanda Peringatan",
     "copingStrategies": "Strategi Mengatasi",
     "supportContacts": "Kontak Pendukung"
+  },
+  "orgSupport": {
+    "title": "Dukungan dari organisasi Anda",
+    "titleNamed": "Dukungan dari {{org}}",
+    "line": "Saluran bantuan karyawan",
+    "contact": "Kontak kesejahteraan"
   }
 }

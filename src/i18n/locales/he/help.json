@@ -78,5 +78,11 @@
     "warningSigns": "סימני אזהרה",
     "copingStrategies": "אסטרטגיות התמודדות",
     "supportContacts": "אנשי קשר לתמיכה"
+  },
+  "orgSupport": {
+    "title": "תמיכה מהארגון שלכם",
+    "titleNamed": "תמיכה מ{{org}}",
+    "line": "קו סיוע לעובדים",
+    "contact": "איש קשר לרווחה"
   }
 }

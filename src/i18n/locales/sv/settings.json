@@ -255,7 +255,7 @@
       },
       "personalization": {
         "title": "Personliga förslag",
-        "description": "Låter Thera använda dina incheckningar och reflektioner för att forma Dagens fokus och insikter."
+        "description": "Låter Theralink använda dina incheckningar, reflektioner och valda fokus för att forma Dagens fokus, insikter och privata rekommendationer."
       },
       "memory": {
         "title": "Kom ihåg saker mellan sessioner",
@@ -428,8 +428,8 @@
     "title": "Aviseringar",
     "description": "Välj vilka uppdateringar du vill ta emot.",
     "dailyQuote": {
-      "label": "Ett ögonblick för idag",
-      "description": "En kort reflektion och en mild inbjudan att checka in, vid den tid du väljer nedan"
+      "label": "En stund för i dag",
+      "description": "En kort reflektion och en varsam inbjudan att checka in, vid den tid du väljer nedan"
     },
     "circleReminders": {
       "label": "Påminnelser om cirkelsessioner",
@@ -437,7 +437,7 @@
     },
     "weeklySummary": {
       "label": "Veckovis framstegssammanfattning",
-      "description": "En veckovis sammanfattning av din resa mot välmående, söndagar vid den tid du väljer nedan"
+      "description": "En veckosammanfattning av din välmåenderesa, söndagar vid den tid du väljer nedan"
     },
     "milestones": {
       "label": "Milstolpar",
@@ -445,13 +445,13 @@
     },
     "checkinReminder": {
       "label": "Daglig incheckningspåminnelse",
-      "description": "En mild knuff att slutföra din dagliga incheckning, vid den tid du väljer nedan"
+      "description": "En mild knuff att göra din dagliga incheckning, vid den tid du väljer nedan"
     }
   },
   "nudgeTimeCard": {
-    "title": "När ska vi nå dig?",
-    "description": "Välj den exakta tiden för din dagliga incheckningspåminnelse, dagliga ögonblick och veckovisa framstegssammanfattning. En mild knuff, på ditt schema, inte vårt.",
-    "sendLabel": "Skicka mina påminnelser klockan",
+    "title": "När ska vi höra av oss?",
+    "description": "Välj exakt tid för din dagliga incheckningspåminnelse, dagens stund och veckans framstegssammanfattning. En mild knuff enligt ditt schema, inte vårt.",
+    "sendLabel": "Skicka mina påminnelser kl.",
     "helperText": "I din lokala tid ({{timezone}}). Slå på eller av enskilda påminnelser ovan.",
     "toasts": {
       "saveFailedTitle": "Det gick inte att spara",
@@ -579,5 +579,51 @@
       "disableFailedTitle": "Det gick inte att avaktivera",
       "disabledTitle": "Tvåstegsverifiering avstängd"
     }
+  },
+  "privacyPage": {
+    "title": "Integritet",
+    "tryAgain": "Försök igen",
+    "checkIns": "Incheckningar",
+    "practices": "Skrivande och övningar",
+    "moments": "Sparade stunder",
+    "momentsBody": "Saker du fångat för att komma ihåg",
+    "metaDescription": "Välj vad din terapeut ser.",
+    "subtitleChoose": "Du väljer vad din terapeut ser. Slå på det du vill dela och stäng av allt du hellre vill behålla för dig själv.",
+    "heading": "Din terapeut kan se",
+    "checkInsBody": "Hur du mådde, vad du skrev och dina resultat från veckokontroller",
+    "practicesBody": "Dagbok, Verktygslåda och Stunder",
+    "note": "Att stänga av något döljer även det du redan har sparat av den typen. Vill du hålla ett enskilt inlägg privat, öppna det i",
+    "history": "Historik",
+    "never": "Dina siffror för humör, stress, sömn och energi och dina samtal med Thera visas aldrig.",
+    "couldNotSave": "Det sparades inte. Försök igen."
+  },
+  "theraPlus": {
+    "notNow": "Behåll den",
+    "yourPlan": "Din plan",
+    "saving": "Sparar…",
+    "retry": "Försök igen",
+    "name": "Thera Plus",
+    "rowValue": "Plan och fakturering",
+    "free": "Gratis",
+    "freeBody": "100 svar från Thera om dagen. Allt annat i Theralink ingår.",
+    "perMonth": "i månaden",
+    "point1": "Upp till 1 000 svar från Thera om dagen",
+    "point2": "Samma Thera, samma integritet",
+    "point3": "Avsluta när som helst, här i Inställningar",
+    "get": "Skaffa Thera Plus",
+    "opening": "Öppnar…",
+    "plusBody": "Upp till 1 000 svar från Thera om dagen.",
+    "endsOn": "Upphör {{date}}. Du behåller Thera Plus till dess.",
+    "renewsOn": "Förnyas {{date}} för £4.99.",
+    "receipts": "Kvitton och betalkort",
+    "keep": "Behåll Thera Plus",
+    "cancel": "Avsluta Thera Plus",
+    "confirmTitle": "Avsluta Thera Plus?",
+    "confirmBody": "Du behåller det till {{date}}. Därefter går du tillbaka till 100 gratis svar från Thera om dagen. Du debiteras inte igen.",
+    "confirmCancel": "Ja, avsluta",
+    "cancelledToast": "Thera Plus upphör {{date}}",
+    "keptToast": "Thera Plus fortsätter",
+    "failed": "Det fungerade inte. Försök igen.",
+    "loadFailed": "Det gick inte att läsa in din plan."
   }
 }

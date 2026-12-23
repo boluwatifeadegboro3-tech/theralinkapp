@@ -20,22 +20,22 @@
         "tools": {
           "thought-challenge": {
             "title": "Düşünceyi sorgulama",
-            "description": "Olumsuz düşünce örüntülerini fark edin ve yeniden çerçeveleyin",
+            "description": "İşe yaramayan bir düşünceyi yakala ve daha adil olanını bul",
             "time": "3-5 dk"
           },
           "belief-examination": {
             "title": "İnanç incelemesi",
-            "description": "Katı iç eleştiriye ve temel inançlara meydan okuyun",
+            "description": "Sert bir iç sese daha şefkatle yanıt ver",
             "time": "5 dk"
           },
           "worry-tree": {
             "title": "Kaygı ağacı",
-            "description": "Bir kaygının üzerinde çalışılabilir mi yoksa bırakılmalı mı, karar verin",
+            "description": "Bir endişe için harekete mi geçeceğine yoksa onu bırakacağına karar ver",
             "time": "3 dk"
           },
           "exposure-ladder": {
             "title": "Maruz kalma merdiveni",
-            "description": "Kaydını tutarak korkularla adım adım, kademeli olarak yüzleşin",
+            "description": "Bir korkuyla küçük, güvenli adımlarla yüzleş",
             "time": "10 dk"
           },
           "leaves-stream": {
@@ -47,6 +47,76 @@
             "title": "Reddi yeniden çerçeveleme",
             "description": "Olanı kendine anlattığın hikayeden ayır",
             "time": "5 dk"
+          },
+          "park-the-worry": {
+            "title": "Endişeyi beklet",
+            "description": "Yaz ve ona geri döneceğin bir zaman seç",
+            "time": "3 dk"
+          },
+          "test-a-worry": {
+            "title": "Bir endişeyi sına",
+            "description": "Bir endişeyi küçük bir sınamaya dönüştür ve ne olacağını gör",
+            "time": "6 dk"
+          },
+          "ride-out-a-compulsion": {
+            "time": "6 dk",
+            "title": "Kompulsiyonun geçmesini bekle",
+            "description": "Bir kompulsiyonu ertele veya bırak ve ne olacağını gör"
+          },
+          "performance-prep": {
+            "time": "6 dk",
+            "title": "Performansa hazırlık",
+            "description": "Bir sunuma, görüşmeye veya sınava hazırlan"
+          },
+          "looking-back": {
+            "time": "6 dk",
+            "title": "Geçmişe yeni gözlerle bakmak",
+            "description": "Geçmişini şimdi bildiklerinle gör"
+          },
+          "identity-reflection": {
+            "time": "6 dk",
+            "title": "Ben kimim, kendi hızımda",
+            "description": "Kim olduğunu süre baskısı olmadan keşfet"
+          },
+          "faith-values": {
+            "time": "6 dk",
+            "title": "İnanç ve değerler",
+            "description": "Şüpheler, sorular ve hâlâ önemli olanlar"
+          },
+          "living-with-illness": {
+            "time": "6 dk",
+            "title": "Hastalıkla birlikte yaşamak",
+            "description": "Senin için önemli olanlara tutun"
+          },
+          "comparison-check": {
+            "title": "Kıyaslama kontrolü",
+            "description": "Başkası senden önde görünüyorsa",
+            "time": "4 dk"
+          },
+          "rejection-check": {
+            "time": "4 dk",
+            "title": "Gerçekten beni reddettiler mi?",
+            "description": "Reddedilmek ağır geldiğinde gerçekleri kontrol et"
+          },
+          "panic-record": {
+            "title": "Panik kaydı",
+            "description": "Bir panik atağı anlamlandır",
+            "time": "5 dk"
+          },
+          "health-worry-check": {
+            "time": "5 dk",
+            "title": "Sağlık endişesi kontrolü",
+            "description": "Kontrol etmeden bir sağlık endişesinin üzerinde çalış"
+          },
+          "after-social-event": {
+            "time": "5 dk",
+            "title": "Sosyal bir ortamdan sonra",
+            "description": "Kafanda tekrar tekrar oynatmak yerine adil bir değerlendirme"
+          },
+          "body-checking": {
+            "time": "5 dk",
+            "title": "Beden kontrolünü bırakmak",
+            "description": "Daha az kontrol etme, kıyaslama ve saklama"
           }
         }
       },
@@ -57,32 +127,32 @@
         "tools": {
           "breathing": {
             "title": "Nefes düzenleme",
-            "description": "Sinir sistemini sakinleştiren rehberli nefes egzersizi",
+            "description": "Bedenini sakinleştirmek için yavaş nefes",
             "time": "2-5 dk"
           },
           "grounding": {
             "title": "Topraklanma egzersizi",
-            "description": "5-4-3-2-1 duyusal topraklanma yöntemi",
+            "description": "Odaya geri dönmek için beş duyunu kullan",
             "time": "3 dk"
           },
           "tipp": {
             "title": "TIPP becerisi",
-            "description": "DBT'nin fizyolojik tekniği. yoğun duyguları hızla azaltır",
+            "description": "Güçlü bir duyguyu hızla yatıştırmanın dört kısa yolu",
             "time": "5 dk"
           },
           "urge-surfing": {
             "title": "Dürtü sörfü",
-            "description": "Harekete geçmeden dürtülerin geçmesine izin verin",
+            "description": "Bir dürtüye uymadan geçmesini bekle",
             "time": "15 dk"
           },
           "safe-place": {
-            "title": "Güvenli yer görselleştirmesi",
-            "description": "Bunaltıcı anlar için zihinsel bir güvenli yer oluşturun",
+            "title": "Güvenli yer",
+            "description": "Geri dönebileceğin sakin bir yer hayal et",
             "time": "5 dk"
           },
           "self-soothing": {
             "title": "Kendini yatıştırma kiti",
-            "description": "Sıkıntı için kişiselleştirilmiş 5 duyu başa çıkma menüsü",
+            "description": "Her duyu için sana iyi gelen şeylerden kendi listen",
             "time": "5 dk"
           },
           "opposite-action": {
@@ -92,8 +162,93 @@
           },
           "vagus-reset": {
             "title": "Bedeni sıfırla",
-            "description": "Sinir sistemini sakinleştirmek için yavaş nefes verme, mırıldanma ve yönelme",
+            "description": "Bedenini sakinleştirmek için yavaş nefesler, mırıldanma ve etrafa bakma",
             "time": "3 dk"
+          },
+          "needs-you-missed": {
+            "time": "6 dk",
+            "title": "O zaman neye ihtiyacım vardı",
+            "description": "Güçlü bir tepkiyi büyürken karşılanmamış bir ihtiyaçla ilişkilendir"
+          },
+          "know-your-window": {
+            "time": "6 dk",
+            "title": "Pencereni tanı",
+            "description": "Bunalma ve kapanma işaretlerinin haritasını çıkar"
+          },
+          "fertility-care-plan": {
+            "time": "6 dk",
+            "title": "Doğurganlık sürecinde kendimi korumak",
+            "description": "Gebe kalmaya çalışırken zor anlar için plan yap"
+          },
+          "grief-and-life": {
+            "time": "6 dk",
+            "title": "Yas ve yanı sıra hayat",
+            "description": "Anmak için zaman, yeniden kurmak için zaman"
+          },
+          "contact-decision": {
+            "time": "6 dk",
+            "title": "Görüşme konusunda karar vermek",
+            "description": "Aileyle nasıl bir iletişim sana doğru geliyor"
+          },
+          "between-cultures": {
+            "time": "6 dk",
+            "title": "İki kültür arasında",
+            "description": "Her birinden neyi korumak istediğin"
+          },
+          "after-racism": {
+            "time": "6 dk",
+            "title": "Irkçı bir deneyimden sonra",
+            "description": "Ne oldu ve neye ihtiyacın var"
+          },
+          "kind-to-yourself": {
+            "time": "4 dk",
+            "title": "Kendine şefkatli ol",
+            "description": "Kendinle bir arkadaşınla konuşur gibi konuş"
+          },
+          "repair-with-child": {
+            "time": "4 dk",
+            "title": "Çocuğumla arayı onarmak",
+            "description": "Zor bir andan sonra yeniden yakınlaşın"
+          },
+          "under-the-anger": {
+            "time": "5 dk",
+            "title": "Öfkenin altında ne var",
+            "description": "Daha sessiz olan duyguyu ve neye ihtiyacın olduğunu bul"
+          },
+          "coming-back-to-now": {
+            "time": "5 dk",
+            "title": "Şimdiye geri dönmek",
+            "description": "Uzakta veya gerçek dışı hissetmek için bir plan"
+          },
+          "co-parenting-message": {
+            "time": "5 dk",
+            "title": "Ortak ebeveyn mesajı",
+            "description": "Diğer ebeveyne sakin ve net bir mesaj"
+          },
+          "butterfly-tap": {
+            "title": "Kelebek dokunuşu",
+            "description": "Kaygılı bir bedeni yatıştırmak için dönüşümlü yavaş dokunuşlar",
+            "time": "2 dk"
+          },
+          "after-betrayal": {
+            "title": "İhanetten sonra",
+            "description": "Ne bildiğini, neye ihtiyacın olduğunu ve şimdilik neyi bırakabileceğini ayır",
+            "time": "7 dk"
+          },
+          "before-goodbye": {
+            "time": "7 dk",
+            "title": "Vedadan önce",
+            "description": "Biri çok hastayken ne söylemeli ve ne yapmalı"
+          },
+          "coming-out-plan": {
+            "time": "7 dk",
+            "title": "Birine kim olduğumu söylemek",
+            "description": "Söyleyip söylememek, kime ve nasıl; güvenli bir şekilde"
+          },
+          "carrying-what-happened": {
+            "title": "Olanları taşımak",
+            "description": "Suçluluk, sorumluluk ve onarmak için bir adım",
+            "time": "8 dk"
           }
         }
       },
@@ -104,27 +259,27 @@
         "tools": {
           "behaviour-log": {
             "title": "Davranış günlüğü",
-            "description": "Keyif ve başarı hissi veren etkinlikleri planlayın",
+            "description": "Ruh halini yükselten küçük etkinlikler planla",
             "time": "5 dk"
           },
           "rumination-timer": {
-            "title": "Geviş getirme zamanlayıcısı",
-            "description": "Aşırı düşünmeyi belirli bir zaman dilimine hapsedin, sonra dikkatinizi yönlendirin",
+            "title": "Fazla düşünme zamanlayıcısı",
+            "description": "Fazla düşünmeye kısa bir süre sınırı koy, sonra devam et",
             "time": "10 dk"
           },
           "trigger-tracker": {
             "title": "Tetikleyici takipçisi",
-            "description": "Tetikleyicileri, duyguları ve tepkileri kaydedin. zamanla örüntüleri fark edin",
+            "description": "Seni neyin tetiklediğini not et ve örüntüleri fark et",
             "time": "3 dk"
           },
           "energy-audit": {
             "title": "Enerji denetimi",
-            "description": "Her gün neyin enerjinizi tükettiğini ve neyin yenilediğini haritalandırın",
+            "description": "Seni neyin tükettiğini ve neyin yeniden doldurduğunu gör",
             "time": "5 dk"
           },
           "boundary-builder": {
             "title": "Sınır oluşturucu",
-            "description": "Kişisel sınırlarınızı tanımlayın, uygulayın ve takip edin",
+            "description": "Bir sınır belirle ve onu söylemeyi prova et",
             "time": "8 dk"
           },
           "joy-menu": {
@@ -138,7 +293,119 @@
             "time": "3 dk"
           },
           "relapse-plan": {
-            "title": "Nüksü önleme planı"
+            "title": "Nüksü önleme planı",
+            "time": "8 dk",
+            "description": "Yaptığın değişiklikleri koru"
+          },
+          "three-good-things": {
+            "time": "3 dk",
+            "title": "Üç güzel şey",
+            "description": "Günü iyi giden şeyleri fark ederek bitir"
+          },
+          "cycle-mood-diary": {
+            "time": "3 dk",
+            "title": "Döngü ve ruh hali günlüğü",
+            "description": "Doktorunla paylaşmak için örüntüleri fark et"
+          },
+          "energy-and-masking": {
+            "time": "6 dk",
+            "title": "Enerji ve maskeleme haritası",
+            "description": "Enerjini neyin tükettiğini ve doldurduğunu gör"
+          },
+          "prepare-for-appointment": {
+            "time": "6 dk",
+            "title": "Randevuya hazırlan",
+            "description": "Tıbbi bakımdan önce kendini daha kontrolde hisset"
+          },
+          "after-job-loss": {
+            "time": "6 dk",
+            "title": "İşini kaybettikten sonra",
+            "description": "Duygular, para, günlük düzen ve sıradaki adımlar"
+          },
+          "sensory-profile": {
+            "time": "6 dk",
+            "title": "Duyusal profilim",
+            "description": "Seni neyin tükettiği ve neyin iyi geldiği"
+          },
+          "adjustments-plan": {
+            "time": "6 dk",
+            "title": "İhtiyacım olan düzenlemeler",
+            "description": "İşte veya okulda neyin yardımcı olacağı ve nasıl isteneceği"
+          },
+          "gambling-barriers": {
+            "time": "6 dk",
+            "title": "Kumar engelleri",
+            "description": "Dürtü ile bahis arasına zaman ve mesafe koy"
+          },
+          "ed-support-plan": {
+            "time": "6 dk",
+            "title": "Yeme bozukluğu destek planı",
+            "description": "Kime söyleyeceğin ve nasıl yardım alacağın"
+          },
+          "regular-eating": {
+            "time": "6 dk",
+            "title": "Düzenli beslenme planı",
+            "description": "Tıkınırcasına yeme döngüsünü kırmak için miktar değil saat"
+          },
+          "pacing-plan": {
+            "time": "6 dk",
+            "title": "Enerjimi dengelemek",
+            "description": "İniş çıkışlar yerine dengeli günler"
+          },
+          "reach-out": {
+            "time": "4 dk",
+            "title": "Birine ulaş",
+            "description": "Birine kısa, baskısız bir mesaj taslağı hazırla"
+          },
+          "new-parent-check": {
+            "time": "4 dk",
+            "title": "Yeni ebeveyn check-in'i",
+            "description": "Bebekten bu yana gerçekte nasılsın"
+          },
+          "one-small-win": {
+            "time": "5 dk",
+            "title": "Küçük bir başarı",
+            "description": "Tıkanmış bir günü beş dakikalık tek bir işe küçült"
+          },
+          "adhd-day-setup": {
+            "time": "5 dk",
+            "title": "Gününü kendi tarzında kur",
+            "description": "Dikkatinin çalışma biçimine uyan bir gün planla"
+          },
+          "carer-load": {
+            "time": "5 dk",
+            "title": "Taşıdığım yük",
+            "description": "Bakım veren olarak neler yaptığını gör ve bir kısmını paylaştır"
+          },
+          "screen-reset": {
+            "time": "5 dk",
+            "title": "Ekran sıfırlaması",
+            "description": "Telefonunu bırakmayı kolaylaştır"
+          },
+          "new-food-steps": {
+            "time": "5 dk",
+            "title": "Yeni bir yiyecek denemek",
+            "description": "Güvenli gelen yiyeceklerden başlayan küçük adımlar"
+          },
+          "drinking-check": {
+            "time": "7 dk",
+            "title": "İçki alışkanlığına bak",
+            "description": "Bir hedef belirle ve riskli anlar için plan yap"
+          },
+          "loved-one-uses": {
+            "time": "7 dk",
+            "title": "Sevdiğim biri madde kullandığında",
+            "description": "Sınırlar, öz bakım ve ne söyleneceği"
+          },
+          "solve-one-problem": {
+            "time": "8 dk",
+            "title": "Bir sorunu çöz",
+            "description": "Seçenekler, sonra bugün için ilk adım"
+          },
+          "letter-someone-you-miss": {
+            "title": "Özlediğin birine mektup",
+            "description": "Söylenmemiş kalanları söyle. Asla gönderilmez.",
+            "time": "10 dk"
           }
         }
       },
@@ -149,27 +416,27 @@
         "tools": {
           "anxiety-cycle": {
             "title": "Kaygı döngüsü",
-            "description": "Tetikleyici → kaçınma → pekiştirme döngüsünü anlayın",
+            "description": "Bir korkudan kaçınmanın kaygıyı nasıl sürdürdüğü",
             "time": "3 dk"
           },
           "cognitive-distortions": {
             "title": "Bilişsel çarpıtmalar",
-            "description": "Örnekler ve çözümleriyle 10 yaygın düşünce tuzağı",
+            "description": "10 yaygın düşünce tuzağı ve nasıl fark edileceği",
             "time": "5 dk"
           },
           "stress-response": {
             "title": "Stres tepkisi",
-            "description": "Savaş, kaç, don ve yaltaklanma tepkileri açıklanıyor",
+            "description": "Savaş, kaç, don ve uyum sağla; basitçe anlatım",
             "time": "3 dk"
           },
           "attachment-styles": {
             "title": "Bağlanma stilleri",
-            "description": "Güvenli, kaygılı, kaçıngan ve dağınık örüntüler",
+            "description": "Erken bağların bugün kurduğun bağları nasıl şekillendirdiği",
             "time": "4 dk"
           },
           "window-of-tolerance": {
             "title": "Tolerans penceresi",
-            "description": "Aşırı/az uyarılma bölgeleri ve dengede kalma yolları",
+            "description": "Ne zaman fazla gerildiğini veya kapandığını fark et",
             "time": "3 dk"
           }
         }
@@ -181,12 +448,12 @@
         "tools": {
           "habit-tracker": {
             "title": "Alışkanlık takipçisi",
-            "description": "Haftalık tamamlama tablosuyla günlük alışkanlıkları takip edin",
+            "description": "Hafta boyunca küçük günlük alışkanlıkları işaretle",
             "time": "2 dk"
           },
           "micro-goals": {
-            "title": "Mikro görev hedefleri",
-            "description": "Hedefleri küçük adımlara bölün. ilerlemenizi takip edin",
+            "title": "Küçük adımlar",
+            "description": "Bir hedefi küçük adımlara böl",
             "time": "5 dk"
           },
           "values-compass": {
@@ -207,14 +474,29 @@
         "info": "Kriz anları ve nüksü önleme için yapılandırılmış güvenlik planları. ideal olarak terapistinizle birlikte tamamlanmalıdır.",
         "tools": {
           "crisis-plan": {
-            "title": "Kriz başa çıkma planı",
-            "description": "Stanley-Brown güvenlik planı. yapılandırılmış kriz desteği",
+            "title": "Güvenlik planı",
+            "description": "İşler çok zorlaştığında atacağın adımlar ve ulaşacağın kişiler",
             "time": "15 dk"
           },
           "relapse-prevention": {
             "title": "Nüksü önleme planı",
-            "description": "Tetikleyicileri, uyarı işaretlerini ve başa çıkma stratejilerini belirleyin",
+            "description": "Uyarı işaretlerini ve neyin iyi geldiğini bil",
             "time": "10 dk"
+          },
+          "urge-plan": {
+            "time": "6 dk",
+            "title": "Dürtü geldiğinde",
+            "description": "Ne denemeli ve kimle iletişime geçmeli"
+          },
+          "ask-someone": {
+            "time": "5 dk",
+            "title": "Birine iyi olup olmadığını sormak",
+            "description": "Sormaya hazırlan ve desteğe ulaşmasına yardım et"
+          },
+          "early-warning-signs": {
+            "time": "7 dk",
+            "title": "Erken uyarı işaretlerim",
+            "description": "Değişiklikleri erken yakala ve ne yapacağını bil"
           }
         }
       },
@@ -225,33 +507,38 @@
         "tools": {
           "session-prep": {
             "title": "Seans hazırlığı",
-            "description": "Bir sonraki terapi seansınız için notlar hazırlayın. terapistiniz bunları görebilir",
+            "description": "Sonraki seansın için notlar. Terapistin bunları görebilir",
             "time": "5 dk"
           },
           "weekly-reflection": {
             "title": "Haftalık değerlendirme",
-            "description": "Haftayı bir amaçla kapatmak için üç soru",
+            "description": "Haftanı kapatmak için üç soru",
             "time": "5 dk"
           },
           "worry-time": {
-            "title": "Kaygı zamanı planlayıcısı",
-            "description": "Kaygıyı belirli bir zaman dilimine hapsedin, hayatınızı ele geçirmesin",
+            "title": "Endişe zamanı",
+            "description": "Endişelenmek için her gün kısa bir süre belirle",
             "time": "5 dk"
           },
           "change-readiness": {
             "title": "Değişime hazır oluş",
-            "description": "Değişim aşamanızı ve sizi ileriye taşıyanı belirleyin",
+            "description": "Bir değişiklikte nerede olduğunu ve sırada neyin yardımcı olacağını gör",
             "time": "10 dk"
           },
           "communication-templates": {
             "title": "İletişim senaryoları",
-            "description": "Zor konuşmalar için hazır senaryolar",
+            "description": "Zor konuşmalar için sözler",
             "time": "5 dk"
           },
           "social-confidence": {
-            "title": "Sosyal özgüven takipçisi",
-            "description": "Küçük sosyal maruz kalma hedefleri belirleyin ve takip edin",
+            "title": "Sosyal özgüven",
+            "description": "Özgüven kazanmak için küçük sosyal meydan okumalar",
             "time": "5 dk"
+          },
+          "ask-for-what-you-need": {
+            "time": "6 dk",
+            "title": "İhtiyacın olanı iste",
+            "description": "Net ve nazik bir rica veya bir hayır oluştur"
           }
         }
       },
@@ -262,17 +549,17 @@
         "tools": {
           "reset": {
             "title": "2 dakikalık sıfırlama",
-            "description": "Nefes ve topraklanmayı birleştiren hızlı bir sakinleşme",
+            "description": "İki dakikada nefes ve topraklanma",
             "time": "2 dk"
           },
           "focus-block": {
             "title": "Odak bloğu",
-            "description": "Dikkat dağıtıcı kaydıyla birlikte Pomodoro tarzı derin çalışma",
-            "time": "Pomodoro"
+            "description": "Kısa molalarla süreli bir çalışma bloğu",
+            "time": "25 dk"
           },
           "burnout-check": {
-            "title": "Tükenmişlik tanılaması",
-            "description": "3 klinik boyutta tükenmişliği ölçün",
+            "title": "Tükenmişlik kontrolü",
+            "description": "Üç alanda ne kadar yıprandığını kontrol et",
             "time": "5 dk"
           },
           "overwhelm-reset": {
@@ -356,10 +643,109 @@
             "time": "3 min"
           },
           "sensory-reset": {
-            "title": "Çok fazla ses ya da ışık var"
+            "title": "Çok fazla ses ya da ışık var",
+            "time": "3 dk",
+            "description": "Her şey gürültülü geldiğinde uyaranları azalt ve yatış"
           },
           "cant-sleep-settle": {
-            "title": "Uykuya hazırlan"
+            "title": "Uykuya hazırlan",
+            "time": "5 dk",
+            "description": "Uykuya dalamadığında meşgul zihnini sustur"
+          },
+          "pressure-feeling-stuck": {
+            "title": "Sıkışmış hissetmek",
+            "description": "Biraz hareket et ve sıradaki tek adımı bul",
+            "time": "3 dk"
+          },
+          "pressure-starting-again": {
+            "title": "Yeniden başlamak",
+            "description": "Bir aksilikten sonra kendine şefkatle yeniden ayağa kalk",
+            "time": "3 dk"
+          },
+          "pressure-not-enough": {
+            "title": "Yeterince yapmamak",
+            "description": "Yaptıklarını say ve bugünün yeterlisini belirle",
+            "time": "3 dk"
+          },
+          "pressure-all-or-nothing": {
+            "title": "Ya hep ya hiç düşüncesi",
+            "description": "Mükemmel ile anlamsız arasındaki orta yolu bul",
+            "time": "3 dk"
+          },
+          "pressure-control-everything": {
+            "title": "Her şeyi kontrol etmeye çalışmak",
+            "description": "Kontrol edebildiklerini akışına bırakabileceklerinden ayır",
+            "time": "3 dk"
+          },
+          "pressure-fear-of-failure": {
+            "description": "Korkuyu yatıştır ve minicik cesur bir adım at",
+            "time": "3 dk",
+            "title": "Başarısız olmaktan korkmak"
+          },
+          "pressure-rest-guilt": {
+            "description": "Kendine gerçekten dinlenme izni ver",
+            "time": "3 dk",
+            "title": "Suçluluk duymadan dinlen"
+          },
+          "pressure-disappointing-people": {
+            "description": "Endişeyi yatıştır ve hangi yükün senin olduğunu seç",
+            "time": "3 dk",
+            "title": "Hayal kırıklığına uğratma korkusu"
+          },
+          "pressure-too-hard-on-yourself": {
+            "description": "İç eleştirmenine bir arkadaşına yanıt verir gibi yanıt ver",
+            "time": "3 dk",
+            "title": "Kendine fazla yüklenmek"
+          },
+          "pressure-overthinking-exhaustion": {
+            "description": "Meşgul zihnine yükünü bırakacağı bir yer ver",
+            "time": "3 dk",
+            "title": "Fazla düşünmekten tükenmek"
+          },
+          "pressure-asking-for-help": {
+            "description": "Kimden isteyeceğini ve hangi sözleri kullanacağını seç",
+            "time": "3 dk",
+            "title": "Yardım istemekte zorlanmak"
+          },
+          "pressure-life-figured-out": {
+            "description": "Zaman baskısını hafiflet ve sıradaki adımını bul",
+            "time": "3 dk",
+            "title": "Hayatı yoluna koyma baskısı"
+          },
+          "panic-reset": {
+            "time": "3 dk",
+            "title": "Panik sıfırlaması",
+            "description": "Panik dalgasını ritimli nefes ve sakin sözlerle yavaşlat"
+          },
+          "racing-heart-reset": {
+            "time": "3 dk",
+            "title": "Hızlı kalp atışı sıfırlaması",
+            "description": "Güm güm atan kalbi adım adım yavaşlat"
+          },
+          "restless-release": {
+            "time": "3 dk",
+            "title": "Huzursuz bedeni rahatlatma",
+            "description": "Huzursuz enerjiyi bedeninden güvenle at"
+          },
+          "pressure-saying-no": {
+            "time": "3 dk",
+            "title": "Nazikçe hayır demek",
+            "description": "Zamanını korumak için doğru sözleri bul"
+          },
+          "message-ex-pause": {
+            "time": "4 dk",
+            "title": "Eski sevgiline mesaj atmadan önce",
+            "description": "Dürtüyü beklet ve hiçbir şeyin gönderilmediği bir yere yaz"
+          },
+          "ex-on-my-mind": {
+            "time": "4 dk",
+            "title": "Aklından çıkmadığında",
+            "description": "Düşüncelere bir zaman ver, sonra bugüne dön"
+          },
+          "anger-cool-down": {
+            "title": "Öfkeyi yatıştır",
+            "description": "Harekete geçmeden önce bir öfke dalgasının geçmesini bekle",
+            "time": "90 sn"
           }
         }
       },
@@ -370,27 +756,27 @@
         "tools": {
           "phq9": {
             "title": "PHQ-9. Depresyon",
-            "description": "9 maddeden oluşan, altın standart depresyon şiddeti taraması",
+            "description": "Son iki haftadaki keyifsizlik, yorgunluk ve ilgi kaybını kontrol eder. Ağır dönemlerin hafifleyip hafiflemediğini görmek için kullan.",
             "time": "2-3 dk"
           },
           "gad7": {
             "title": "GAD-7. Kaygı",
-            "description": "Doğrulanmış 7 maddelik kaygı şiddeti ölçeği",
+            "description": "Son iki haftadaki endişe, gerginlik ve diken üstünde olma hissini kontrol eder. Kaygıyı zaman içinde takip etmek için kullan.",
             "time": "2 dk"
           },
           "who5": {
             "title": "WHO-5. İyi oluş",
-            "description": "Pozitif iyi oluş endeksi. yüksek puan = daha iyi durum",
+            "description": "Günlük hayatta sakinlik, enerji ve ilgi üzerine beş kısa soru. Düzenli kontrol için iyidir. Yüksek puan daha iyidir.",
             "time": "2 dk"
           },
           "dass21": {
             "title": "DASS-21. Depresyon, Kaygı ve Stres",
-            "description": "Tek bir kapsamlı değerlendirmede üç alt ölçek",
+            "description": "Stres, keyifsizlik ve gerginlik birbirine karıştığında daha derin bir bakış. Her biri için ayrı bir sonuç verir.",
             "time": "5 dk"
           },
           "assessment-history": {
             "title": "Değerlendirme geçmişini görüntüle",
-            "description": "Geçmiş puanları inceleyin ve zaman içindeki ilerlemenizi takip edin",
+            "description": "Nelerin değiştiğini fark etmek için geçmiş sonuçlarını yan yana gör.",
             "time": ""
           }
         }
@@ -434,8 +820,8 @@
       },
       "check-in-self": {
         "label": "Kendini kontrol etmek",
-        "subtitle": "Kısa, doğrulanmış değerlendirmeler",
-        "info": "PHQ-9 ve GAD-7 gibi hızlı klinik değerlendirmelerle zaman içindeki durumunu takip et."
+        "subtitle": "Zaman içinde nasıl olduğunu takip etmek için kısa soru setleri",
+        "info": "Bunlar standart anketlerdir, tanı değildir. Takip etmek istediğine uyanı seç ve değişimi görmek için birkaç haftada bir tekrarla."
       },
       "sleep-difficulties": {
         "label": "Uyku sorunu",
@@ -443,11 +829,22 @@
         "info": "Uyku sorunlarına yönelik en etkili ilaçsız yaklaşımın ardındaki alışkanlıklara dayanan kısa bir akşam kontrol listesi."
       },
       "rejection": {
-        "label": "Reddedilmeyle baş etmek",
+        "label": "Reddedilme ve kalp kırıklığı",
         "subtitle": "Acı gerçek, ama hikaye her zaman doğru değil",
         "info": "Gerçekte ne olduğunu, zihninin bunun ne anlama geldiği hakkında anlattığı hikayeden ayır."
       }
-    }
+    },
+    "assignmentKind": {
+      "moment": "An",
+      "practice": "Pratik",
+      "writing": "Yazılar",
+      "link": "Bağlantı",
+      "read": "Okuma",
+      "checkup": "Değerlendirme",
+      "course": "Kurs"
+    },
+    "backTo": "{{section}} bölümüne dön",
+    "unsavedWhat": "bu egzersizde yazdıkların"
   },
   "habitTracker": {
     "title": "Alışkanlık Takipçisi",
@@ -458,13 +855,16 @@
     "habitAdded": "Alışkanlık eklendi",
     "habitRemoved": "Alışkanlık kaldırıldı",
     "toastSaveFailedTitle": "Bu değişiklik kaydedilemedi",
-    "howToSummary": "Küçük günlük alışkanlıkları takip edin ve tutarlılığınızın hafta boyunca nasıl geliştiğini görün — ızgara serinizi görünür kılar, böylece devam etmek daha kolay olur.",
+    "howToSummary": "Küçük günlük alışkanlıkları işaretle. Tablo haftanı bir bakışta gösterir.",
     "howToSteps": [
       "Geliştirmek istediğiniz bir alışkanlık ekleyin — küçük ve spesifik tutun.",
       "Her yaptığınızda bugünün kutusuna dokunun.",
       "Sadece bugünü değil, tüm haftaya bakarak kalıbınızı görün.",
       "İhtiyacınıza artık uymuyorsa alışkanlığı istediğiniz zaman kaldırın."
-    ]
+    ],
+    "addHabitAriaLabel": "Alışkanlık ekle",
+    "removeHabitAriaLabel": "{{name}} öğesini kaldır",
+    "toggleDayAriaLabel": "{{day}}: {{habit}}"
   },
   "microTaskGoals": {
     "title": "Mikro Görev Hedefleri",
@@ -473,13 +873,17 @@
     "taskPlaceholder": "Bir mikro görev ekleyin...",
     "emptyState": "Başlamak için ilk hedefinizi oluşturun",
     "goalCompleted": "Hedef tamamlandı!",
-    "howToSummary": "Daha büyük bir hedefi gerçekten işaretleyebileceğiniz küçük görevlere bölün — ivme, küçük şeyleri bitirmekten gelir, hedefin büyüklüğünden değil.",
+    "howToSummary": "Bir hedefi işaretleyebileceğin küçük görevlere böl. Küçük şeyleri bitirmek ivme kazandırır.",
     "howToSteps": [
       "Üzerinde çalıştığınız bir hedefi adlandırın.",
       "Bir oturumda bitirecek kadar küçük, birkaç somut göreve bölün.",
       "Görevleri tamamladığınızda işaretleyin ve ilerleme çubuğunun dolmasını izleyin.",
       "Hedef geliştikçe daha fazla görev ekleyin; yol boyunca ayarlamak sorun değil."
-    ]
+    ],
+    "addGoalAriaLabel": "Hedef ekle",
+    "goalProgressAriaLabel": "{{goal}} ilerlemesi",
+    "deleteGoalAriaLabel": "{{goal}} hedefini sil",
+    "addTaskAriaLabel": "Görev ekle"
   },
   "exposureLadder": {
     "title": "Maruz Kalma Merdiveni",
@@ -504,7 +908,7 @@
     "added": "Merdiveninize eklendi",
     "greatProgress": "Harika ilerleme!",
     "everyAttempt": "Her deneme güç katar",
-    "cancel": "Cancel",
+    "cancel": "Geri dön",
     "toastAddFailedTitle": "Öğe eklenemedi",
     "toastRecordFailedTitle": "Deneme kaydedilemedi",
     "toastDeleteFailedTitle": "Silme başarısız"
@@ -525,7 +929,7 @@
     "saveComplete": "Kaydet ve Tamamla",
     "howItWorks": "Nasıl çalışır",
     "toastSaveFailedTitle": "Kaydetme başarısız",
-    "howToSummary": "Kaygılı bir düşünce bunaltıcı hissettirdiğinde, bu araç onu nesnel olarak incelemenize yardımcı olur — lehte ve aleyhte kanıt bularak — daha dengeli bir bakış açısı geliştirmeniz için.",
+    "howToSummary": "Bir düşünceyi destekleyen ve çürüten kanıtlara bak, sonra daha dengeli birini bul.",
     "howToSteps": [
       "Durumu ve otomatik düşünceyi geldiği gibi tam olarak yazın.",
       "Duyguyu adlandırın ve ne kadar yoğun olduğunu belirtin.",
@@ -545,8 +949,8 @@
     "thoughtLabel": "Düşünce:",
     "balancedLabel": "Dengeli düşünce:",
     "back": "Geri",
-    "cancel": "İptal",
-    "cancelConfirmDescription": "Şimdiye kadar yazdıkların — durum, düşünce, kanıtlar — kaybolacak. Bu geri alınamaz.",
+    "cancel": "Geri dön",
+    "cancelConfirmDescription": "Şimdiye kadar yazdıkların kaybolacak. Bu geri alınamaz.",
     "cancelConfirmDiscard": "Sil",
     "cancelConfirmKeepGoing": "Devam et",
     "cancelConfirmTitle": "Bu düşünce sorgulamasını silmek istiyor musun?",
@@ -587,7 +991,8 @@
       "Utanmış",
       "Yalnız",
       "Korkmuş"
-    ]
+    ],
+    "startOver": "Baştan başla"
   },
   "worryTimeScheduler": {
     "title": "Endişe Zamanı Planlayıcısı",
@@ -606,7 +1011,7 @@
     "processTitle": "Bu Endişeyi İşle",
     "whatDecided": "Neye karar verdin/ne fark ettin?",
     "markProcessed": "İşlendi Olarak İşaretle",
-    "cancel": "İptal",
+    "cancel": "Geri dön",
     "parkWorryBtn": "Endişeyi Beklet",
     "pendingCount": "Bekleyen ({{count}})",
     "addedOn": "{{date}} tarihinde eklendi",
@@ -621,7 +1026,7 @@
     "revisitAt": "{{date}} tarihinde tekrar bak",
     "notUntil": "{{date}}'e kadar değil — gerekirse daha erken de işleyebilirsiniz.",
     "toastSaveFailedTitle": "Bu kaydedilemedi",
-    "howToSummary": "Bir kaygıyı uzağa itmek veya ona sıkışmak yerine, belirli bir zaman için bekletin. Bu, zihninize şimdi durma izni verir, çünkü ona geri döneceğinizi bilirsiniz.",
+    "howToSummary": "Bir endişeyi sonraki belirli bir zamana bırak. Ona döneceğini bilen zihnin şimdi durabilir.",
     "howToSteps": [
       "Kaygıyı yazın ve ona ne zaman geri döneceğinizi seçin.",
       "O zaman gelene kadar bırakın — zaten planladınız.",
@@ -648,7 +1053,12 @@
       "Enerji dengenizi görmek için bugünün denetimini kaydedin.",
       "Enerjinizi neyin tükettiğini veya neyin yardımcı olduğunu fark etmek için her gün geri dönün."
     ],
-    "energyBalance": "Enerji Dengesi"
+    "energyBalance": "Enerji Dengesi",
+    "balanceDescLow": "Bugün seni tüketenler kazandıklarından açıkça fazla; bu, yalnızca işler arasında daha sakin bir saat değil, gerçek bir toparlanma gerektiren bir güne benziyor.",
+    "balanceDescDeficit": "Bugün hafif bir açık veriyorsun; birkaç küçük kazanç daha yarından önce dengeyi geri getirebilir.",
+    "balanceDescGood": "Bugün kazandıkların tükettiklerine denk veya daha fazla; bu tempo sürdürülebilir görünüyor.",
+    "addDrainAriaLabel": "Enerji tüketen ekle",
+    "addGainAriaLabel": "Enerji kazandıran ekle"
   },
   "behavioralActivation": {
     "title": "Davranışsal Aktivasyon Günlüğü",
@@ -689,11 +1099,11 @@
     "pleasureHint": "Ne kadar keyif aldın?",
     "masteryHint": "Kendini ne kadar başarılı hissediyorsun?",
     "toastSaveFailedTitle": "Bu kaydedilemedi",
-    "howToSummary": "Davranışsal aktivasyon, henüz motivasyon hissetmeden önce bile keyif veya başarı hissi veren etkinlikler planlayarak düşük ruh haliyle savaşır.",
+    "howToSummary": "Keyif veya başarı hissi veren küçük etkinlikler planla. Motivasyon gelmeden önce yap.",
     "howToSteps": [
       "Hızlı seçeneklerden bir etkinlik seçin veya kendi etkinliğinizi ekleyin — küçük bir şey bile sayılır.",
       "Motivasyon olmasa bile etkinliği yapın — eylem genellikle motivasyondan önce gelir, sonra değil.",
-      "Sonrasında, size ne kadar keyif ve başarı hissi verdiğini değerlendirin — bu, neyin işe yaradığına dair gerçek kanıt oluşturur.",
+      "Sonrasında ne kadar iyi geldiğini puanla. Zamanla sana neyin iyi geldiğini göreceksin.",
       "Fikir bulamadığınızda tamamlanan listenize bakın."
     ]
   },
@@ -711,14 +1121,15 @@
     "distractions": "Distractions",
     "toastSavedTitle": "Odaklanma bloğu kaydedildi",
     "toastSaveFailedTitle": "Kaydedilemedi",
-    "howToSummary": "Bir görev ve bir zaman bloğu seçin, ardından o zamanı koruyun. Dikkat dağıtıcılar üzerinde hareket edilmek yerine kaydedilir, böylece sizi akıştan çıkarmazlar.",
+    "howToSummary": "Tek bir iş ve bir süre seç. Dikkatini dağıtan şeylere uymak yerine onları not al.",
     "howToSteps": [
       "Odaklanacağınız tek görevi adlandırın ve bir süre seçin.",
       "Bloğu başlatın ve sadece o görev üzerinde çalışın.",
       "Bir şey dikkatinizi dağıttığında, onunla ilgilenmek için durmak yerine yakalayıcıya kaydedin.",
       "Sonunda, odaklanmanızı değerlendirin ve ne yaptığınızı not edin."
     ],
-    "durationLabel": "Süre"
+    "durationLabel": "Süre",
+    "logDistractionAriaLabel": "Dikkat dağıtıcıyı kaydet"
   },
   "ruminationTimer": {
     "title": "Geviş Getirme Zamanlayıcısı",
@@ -731,10 +1142,10 @@
     "sessionSavedDesc": "Daha sağlıklı düşünce örüntüleri oluşturuyorsunuz.",
     "insightPlaceholder": "Herhangi bir içgörü edindiniz mi? Bu endişe üzerinde harekete geçilebilir mi?",
     "thoughtPlaceholder": "Aklınızdakileri yazın...",
-    "howToSummary": "Kendinize bir kaygıyı düşünme izni verin — ama sadece belirlenmiş bir süre için. Bu, kaygının tüm gününüzü ele geçirmesine izin vermek yerine onu sınırlar.",
+    "howToSummary": "Bir endişeye belirli bir süre ver. Zamanlayıcı bitince gününe devam et.",
     "howToSteps": [
       "Odaklanmak istediğiniz belirli düşünceyi veya kaygıyı adlandırın.",
-      "Zamanlayıcıyı başlatın ve tamamen düşünmenize izin verin — yargılamadan, çözmeden, sadece düşünün.",
+      "Zamanlayıcıyı başlat ve konuyu düşün. Yargılamak yok, çözmek yok.",
       "Süre dolduğunda durun ve devam etmeden önce fark ettiğiniz bir şeyi not edin.",
       "Kaygı daha sonra geri dönerse, ona zamanını zaten verdiğinizi hatırlayın."
     ],
@@ -790,7 +1201,7 @@
         "description": "Bu endişeyi tekrar ele almak için belirli bir zaman belirle"
       }
     },
-    "howToSummary": "Klasik kaygı ağacı yöntemini kullanarak bir kaygıyı harekete geçebileceğiniz bir şey veya bırakmanız gereken bir şey olarak sınıflandırın.",
+    "howToSummary": "Bir endişeyi harekete geçebileceğin veya bırakabileceğin bir şey olarak ayır.",
     "howToSteps": [
       "Takıldığınız kaygıya bir ad verin.",
       "Kendinize sorun: bu konuda gerçekten yapabileceğim bir şey var mı?",
@@ -801,7 +1212,7 @@
   },
   "anxietyCycle": {
     "title": "Kaygı Döngüsü",
-    "description": "Kaygı, bir döngü aracılığıyla kendini besler. Bu döngüyü anlamak, onu kırmanın ilk adımıdır.",
+    "description": "Kaygı bir döngüyle kendini besler. Döngüyü görmek onu kırmana yardımcı olur.",
     "steps": {
       "trigger": {
         "label": "Tetikleyici",
@@ -828,13 +1239,13 @@
     "tryTool": "Bir araç dene",
     "cycleRepeatsNote": "↻ Bu döngü zamanla tekrarlanır ve yoğunlaşır",
     "keyTakeawayLabel": "Önemli çıkarım",
-    "keyTakeawayText": "Kaçınma kısa vadede rahatlama sağlar ama uzun vadede zarar verir. Döngüyü kırmak, korkulardan kaçınmak yerine onlarla yavaş yavaş yüzleşmek anlamına gelir. bu, maruz bırakma terapisinin temelidir.",
+    "keyTakeawayText": "Bir korkudan kaçınmak hızlı bir rahatlama getirir ama kaygıyı sürdürür. Onunla yavaş yavaş yüzleşmek döngüyü kırar.",
     "tryThoughtChallengerBtn": "Düşünce Sorgulayıcıyı Dene →",
-    "howToSummary": "Kaygı kendini bir döngü içinde besler. Her aşamaya dokunarak ne olduğunu ve neden sürdüğünü görün.",
+    "howToSummary": "Ne olduğunu ve döngünün neden sürdüğünü görmek için her aşamaya dokun.",
     "howToSteps": [
       "Döngünün her aşamasına dokunarak o noktada ne olduğunu okuyun.",
       "Döngüde genellikle hangi noktada sıkışıp kaldığınıza dikkat edin.",
-      "O aşamada döngüyü kırmayı pratik etmek için aşağıdaki ilgili aracı kullanın."
+      "Döngüyü kesmeyi denemek için aşağıdaki ilgili aracı kullan."
     ]
   },
   "cognitiveDistortions": {
@@ -887,7 +1298,7 @@
         "fix": "Sadece kendini suçlamak yerine tüm olası açıklamaları düşünün."
       }
     ],
-    "howToSummary": "Düşünce tuzakları durumları gerçekte olduğundan daha kötü hissettirir. Her birine dokunarak bir örnek ve karşı koyma yolu görün.",
+    "howToSummary": "Düşünce tuzakları her şeyi olduğundan kötü hissettirir. Bir örnek ve çıkış yolu görmek için birine dokun.",
     "howToSteps": [
       "Bir çarpıtmaya dokunarak kafanızda nasıl duyulduğuna dair gerçek bir örnek görün.",
       "Yanındaki önerilen yeniden çerçevelemeyi okuyun.",
@@ -946,7 +1357,7 @@
       "physical": "Fiziksel",
       "digital": "Dijital"
     },
-    "howToSummary": "Bir sınır, ihtiyacınız olmadan önce sözler hazır olduğunda işe yarar. Sakinken şimdi sınırı ve bir yanıt senaryosunu yazın.",
+    "howToSummary": "Sınırını ve kullanacağın sözleri şimdi, sakinken yaz.",
     "howToSteps": [
       "Sınıra ihtiyaç duyduğunuz yaşam alanını seçin.",
       "Sınırın kendisini basit, açık sözlerle yazın.",
@@ -1035,7 +1446,7 @@
     ],
     "toastCopiedTitle": "Kopyalandı!",
     "toastCopiedDescription": "Senaryo panoya kopyalandı.",
-    "howToSummary": "Zor konuşmalar için önceden yazılmış senaryolar — birini seçin, durumunuz için boşlukları doldurun ve olduğu gibi veya başlangıç noktası olarak kullanın.",
+    "howToSummary": "Zor konuşmalar için hazır sözler. Birini seç, boşlukları doldur; olduğu gibi veya bir başlangıç olarak kullan.",
     "howToSteps": [
       "Kategoriye göre göz atın veya ihtiyacınız olan konuşma için tüm şablonlara bakın.",
       "Bir şablona dokunarak açın ve köşeli parantez içindeki kısımları kendi detaylarınızla doldurun.",
@@ -1056,7 +1467,8 @@
     "saveButtonLabel": "Kaydet",
     "savedButtonLabel": "Kaydedildi",
     "copiedButtonLabel": "Kopyalandı!",
-    "copyToClipboardButtonLabel": "Panoya Kopyala"
+    "copyToClipboardButtonLabel": "Panoya Kopyala",
+    "closeTemplate": "Şablonu kapat"
   },
   "crisisCopingPlan": {
     "title": "Kriz Başa Çıkma Planı",
@@ -1074,7 +1486,7 @@
     "reasonsPlaceholder": "Sizin için en önemli olan şey. insanlar, hedefler, değerler...",
     "saved": "Plan kaydedildi!",
     "savedDesc": "Kriz başa çıkma planınız güncellendi.",
-    "introText": "Stanley-Brown modeline dayanan yapılandırılmış bir güvenlik planı. Bunu terapistinle veya kendi başına tamamla.",
+    "introText": "Adım adım bir güvenlik planı. Tek başına veya terapistinle doldur.",
     "supportContactsTitle": "5. Yardım için ulaşabileceğim kişiler",
     "supportContactsSubtitle": "Desteğe ihtiyacın olduğunda ulaşabileceğin kişiler",
     "professionalsTitle": "6. Uzmanlar ve kriz hatları",
@@ -1111,7 +1523,15 @@
       "Dikkatinizi dağıtmanıza veya köklenmiş hissetmenize yardımcı olan insanları ve yerleri ekleyin.",
       "Destek kişilerini ve profesyonelleri listeleyin, böylece numaralar zaten tek bir yerde olsun.",
       "Kaydedin ve durumunuz değiştiğinde güncellemek için her zaman geri dönün."
-    ]
+    ],
+    "savedOnDevice": "Bu cihaza kaydedildi",
+    "savedOnDeviceBody": "Buradan istediğin zaman açabilirsin. Onu bir sonraki sefer çevrimiçi açtığında hesabına eklenecek.",
+    "removeItem": "\"{{item}}\" öğesini kaldır",
+    "addItem": "{{title}} bölümüne ekle",
+    "removeContact": "\"{{name}}\" kişisini kaldır",
+    "removeProfessional": "\"{{name}}\" kişisini kaldır",
+    "addSupportContact": "Destek kişisi ekle",
+    "addProfessional": "Uzman ekle"
   },
   "innerCriticTranslator": {
     "title": "İç Eleştirmen Çevirmeni",
@@ -1143,7 +1563,7 @@
     "compassionateTranslationLabel": "Şefkatli çeviri:",
     "tryThis": "Bunu dene:",
     "nextTip": "Sonraki ipucu",
-    "saveToLibrary": "Kütüphaneye kaydet",
+    "saveToLibrary": "Çeviriyi kaydet",
     "needInspiration": "İlhama mı ihtiyacın var? Bir örnek dene:",
     "yourKinderVocabulary": "Daha nazik kelime hazinen",
     "backToTranslator": "Çeviriciye dön",
@@ -1153,7 +1573,7 @@
     "toastSavedDescription": "Nazik kelime kütüphanene eklendi.",
     "toastDeletedTitle": "Silindi",
     "toastDeletedDescription": "Çeviri kaldırıldı.",
-    "howToSummary": "İç eleştirmeniniz yükseldiğinde, bu araç sert düşünceyi fark etmenize ve onu daha nazik, daha dürüst bir sesle yeniden yazmanıza yardımcı olur.",
+    "howToSummary": "Sert bir düşünceyi yakala ve daha şefkatli, daha adil bir sesle yeniden yaz.",
     "howToSteps": [
       "İç eleştirmeninizin söylediği şeyi tam olarak yazın.",
       "Nasıl yanıt vereceğinizi bilmiyorsanız yönlendirici bir ipucu kullanın.",
@@ -1190,7 +1610,7 @@
     "toastSavedTitle": "Seans hazırlığı kaydedildi",
     "toastSavedDescription": "Notların bir sonraki seansın için hazır.",
     "toastSaveFailedTitle": "Notlarınız kaydedilemedi",
-    "howToSummary": "Bu hafta ne olduğunu ve ne konuşmak istediğinizi not edin, böylece bir sonraki seansınıza her şeyi anında hatırlamaya çalışmak yerine hazırlıklı girersiniz.",
+    "howToSummary": "Bu hafta neler olduğunu ve neyi gündeme getirmek istediğini not et, böylece hazır gel.",
     "howToSteps": [
       "Haftanın olaylarını ve bunların nasıl hissettirdiğini henüz tazeyken not edin.",
       "En çok konuşmak istediğiniz tek şeyi yazın.",
@@ -1236,13 +1656,14 @@
     "entryIntensity": "{{emotion}} · Yoğunluk {{intensity}}/10",
     "emptyTitle": "Henüz kaydedilmiş bir tetikleyici yok.",
     "emptySubtitle": "Kalıpları takip etmek sana ve terapistine yardımcı olur.",
-    "howToSummary": "Güçlü duyguları tetikleyen şeyi, ne kadar yoğun olduğunu ve nasıl tepki verdiğinizi takip edin — birkaç kaydı karşılaştırdığınızda kalıplar görünür hale gelir.",
+    "howToSummary": "Güçlü bir duyguyu neyin başlattığını ve nasıl tepki verdiğini not et. Birkaç kayıttan sonra örüntüler ortaya çıkar.",
     "howToSteps": [
       "Olaydan sonra mümkün olan en kısa sürede, detaylar hâlâ tazeyken durumu kaydedin.",
       "Ortaya çıkan duyguyu seçin ve yoğunluğunu değerlendirin.",
       "Gerçekte nasıl tepki verdiğinizi not edin — nasıl tepki vermek istediğinizi değil.",
       "Tekrarlayan tetikleyicileri veya işe yarayan tepkileri fark etmek için eski kayıtları ara sıra gözden geçirin."
-    ]
+    ],
+    "deleteEntryAriaLabel": "Kaydı sil"
   },
   "weeklyReflection": {
     "title": "Haftalık Yansıma",
@@ -1266,7 +1687,7 @@
     "habitHint": "Hızla birikim sağlayan 5 dakikalık haftalık bir alışkanlık.",
     "toastSavedTitle": "Yansıma kaydedildi",
     "toastSavedDescription": "Haftanı değerlendirdiğin için harika bir iş.",
-    "howToSummary": "Kendinizle kısa bir haftalık kontrol — ne iyi gitti, ne zordu, ve ne farklı yapardınız — zamanla öz farkındalık inşa eder.",
+    "howToSummary": "Neler iyi gitti, ne zordu ve neyi farklı yapardın. Haftaya kısa bir geri bakış.",
     "howToSteps": [
       "Bu hafta iyi giden bir veya iki şeyi yazın.",
       "Zorlayıcı veya zor hissettiren şeyi not edin.",
@@ -1287,7 +1708,7 @@
     "toastAddedTitle": "Meydan okuma eklendi",
     "toastAddFailedTitle": "Meydan okuma kaydedilemedi",
     "toastRemovedTitle": "Meydan okuma kaldırıldı",
-    "howToSummary": "Küçük sosyal zorluklar belirleyin, girişimlerinizi takip edin ve adım adım özgüven inşa edin — hedef mükemmellik değil pratik yapmaktır.",
+    "howToSummary": "Küçük sosyal meydan okumalar belirle ve takip et. Amaç mükemmellik değil, pratik.",
     "howToSteps": [
       "Küçük bir sosyal zorluk ekleyin — bir örnek seçin veya kendi yazın.",
       "Denemeden önce ne kadar zor hissettirdiğini değerlendirin.",
@@ -1306,7 +1727,7 @@
     "difficultyMedium": "Orta",
     "difficultyHigh": "Yüksek",
     "saving": "Kaydediliyor…",
-    "cancel": "İptal",
+    "cancel": "Geri dön",
     "orPickExample": "Veya bir örnek seçin:",
     "loadingChallenges": "Görevleriniz yükleniyor…",
     "difficultyShort": "Zorluk {{value}}/10",
@@ -1348,7 +1769,7 @@
     "history": "History",
     "toastSavedTitle": "Çalışma sayfası kaydedildi",
     "toastSaveFailedTitle": "Kaydedilemedi",
-    "howToSummary": "Değişim Aşamaları modeline dayanarak, bu çalışma sayfası bir geçişte tam olarak nerede olduğunuzu anlamanıza yardımcı olur, böylece çok ileride olan bir adımı zorlamak yerine gerçekçi bir sonraki adımı atabilirsiniz.",
+    "howToSummary": "Bir değişiklikte nerede olduğunu bul; böylece çok ileridekini değil, sana uyan sıradaki adımı atarsın.",
     "howToSteps": [
       "İçinden geçtiğiniz belirli değişimi veya geçişi tanımlayın.",
       "Şu anda gerçekten bulunduğunuz aşamayı seçin — olmayı diledeğiniz aşamayı değil.",
@@ -1357,7 +1778,7 @@
     ]
   },
   "common": {
-    "cancel": "Cancel",
+    "cancel": "Geri dön",
     "save": "Save",
     "back": "Back",
     "next": "Next",
@@ -1434,7 +1855,7 @@
       "lowDesc": "Yanıtlarınız şu anda durumun büyük ölçüde idare edilebilir olduğunu gösteriyor.",
       "moderateDesc": "Gerçek bir gerilim görülüyor. Daha da artmadan birkaç küçük değişiklik yapmaya değer.",
       "highDesc": "Taşıdığınız yük hayli fazla. Aşağıdaki adımlar sadece okunmaya değil, uygulanmaya değer.",
-      "criticalDesc": "Yanıtlarınız sürdürülmesi zor bir gerilim düzeyini tanımlıyor. Lütfen bunu terapistinizle veya başka bir uzmanla konuşmayı da düşünün."
+      "criticalDesc": "Bu düzeyde bir yükü sürdürmek zordur. Lütfen terapistinle veya başka bir uzmanla bunu konuş."
     },
     "historyMeaningShort": "Anlam",
     "takeAgain": "Tekrar Yap",
@@ -1461,7 +1882,7 @@
         "Bu, önemli değişiklikler yapmanız gerektiğine dair bir sinyal. tek başınıza zorlamayın"
       ]
     },
-    "howToSummary": "Bu değerlendirme, sadece tükendiğinizi hissettiğinizi değil, gerçekten neyin buna sebep olduğunu görebilmeniz için tükenmişliği üç boyutta ölçer.",
+    "howToSummary": "Tükenmişliği neyin beslediğini görmek için üç alanda kontrol et.",
     "howToSteps": [
       "Nasıl hissetmeniz gerektiğine değil, son zamanlarda gerçekte nasıl hissettiğinize göre dürüstçe cevap verin.",
       "Dokuz sorunun hepsinden geçin — her biri aşağıdaki üç boyuttan birine katkıda bulunur.",
@@ -1469,32 +1890,33 @@
       "Periyodik olarak tekrar yapın ve işlerin iyileşip iyileşmediğini görmek için geçmişinizi kontrol edin."
     ],
     "recommendationsBasedOn": "Esas olarak {{dimension}} puanınıza dayanıyor — en çok orada yardımcı olacaklar.",
-    "recommendationsBalanced": "Üç alanınız da oldukça dengeli, bu yüzden bunlar her şeyden biraz içeriyor."
+    "recommendationsBalanced": "Üç alanınız da oldukça dengeli, bu yüzden bunlar her şeyden biraz içeriyor.",
+    "savedTitle": "Değerlendirme kaydedildi"
   },
   "tippSkillTool": {
-    "title": "TIPP Becerisi. DDT Düzenleme",
-    "description": "TIPP, aşırı yoğun duyguları hızla azaltmak için bedeninizin fizyolojisini hedefler. Bir teknik seçin.",
+    "title": "TIPP becerisi",
+    "description": "Güçlü bir duyguyu yatıştırmanın beden odaklı dört kısa yolu. Birini seç.",
     "techniques": {
       "temperature": {
         "label": "Sıcaklık",
-        "tagline": "Sinir sisteminizi hızla soğutun",
+        "tagline": "Yavaşlatmak için serin su",
         "steps": [
-          "Bir kaba soğuk su doldurun veya bir buz paketi tutun.",
-          "Derin bir nefes alın ve tutun (rahatsanız).",
-          "Yüzünüzü 30 saniye soğuk suya batırın YA DA buz paketini yüzünüze/bileklerinize tutun.",
-          "Fiziksel hissi hedefleyin. soğuk, duygusal yoğunluğu bastırır.",
-          "Gerektiğinde 2-3 kez tekrarlayın."
+          "Önce: kalp rahatsızlığın, düşük tansiyonun, yeme bozukluğun veya soğuktan etkilenen bir durumun varsa, doktorun güvenli demedikçe bunu atla.",
+          "Bir kâseyi serin suyla doldur veya serin, nemli bir bez ya da beze sarılmış bir buz aküsü kullan.",
+          "Öne eğil ve serin suyu veya bezi 15 ila 30 saniye yüzüne tut. Normal nefes almaya devam et.",
+          "Serinlik hissini fark et. Birçok kişide kalbi yavaşlatır ve duyguyu hafifletir.",
+          "Dinlen, sonra işine yararsa bir iki kez tekrarla."
         ]
       },
       "intense-exercise": {
         "label": "Yoğun Egzersiz",
         "tagline": "Duygusal enerjinizi yakın",
         "steps": [
-          "Yoğun bir hareket seçin: ip atlama, yerinde koşu, şınav veya hızlı merdiven çıkma.",
-          "20 dakika boyunca elinizden geldiğince zorlayın. veya 20 mümkün değilse en az 5 dakika.",
+          "Bedenin için güvenli bir hareket seç: tempolu yürüyüş, merdiven çıkma, dans veya yerinde koşu.",
+          "Nabzın yükselecek kadar tempolu hareket et; birkaç dakika veya rahatsa 20 dakikaya kadar.",
           "Duygunuza değil, nefesinize ve bedeninize odaklanın.",
-          "Sonrasında: yavaşça hızınızı düşürün, esneyin, su için.",
-          "Duygusal yoğunluğunuzun nasıl değiştiğini fark edin."
+          "Sonrasında yavaş yavaş temponu düşür, esne ve biraz su iç.",
+          "Göğüs ağrısı, baygınlık hissi veya alışılmadık nefes darlığı yaşarsan hemen dur. Geçmezse tıbbi yardım al."
         ]
       },
       "paced-breathing": {
@@ -1540,19 +1962,22 @@
     "saving": "Kaydediliyor…",
     "sessionRecorded": "Oturum kaydedildi",
     "toastSaveFailed": "Kaydedilemedi. tekrar deneyin",
-    "howToSummary": "TIPP, bunaltıcı bir duyguyu hızla düşürmek için vücudunuzun fizyolojisini kullanır — bir teknik seçin ve sonuna kadar uygulayın.",
+    "howToSummary": "Bir teknik seç ve sonuna kadar uygula.",
     "howToSteps": [
       "Şu anda elinizde olana uyan tekniği seçin.",
       "Başlamadan önce hissin ne kadar yoğun olduğunu değerlendirin.",
       "O tekniğin adımlarını takip edin.",
       "Sonrasında ne değiştiğini görmek için yoğunluğu yeniden değerlendirin."
-    ]
+    ],
+    "breatheIn": "Nefes al",
+    "breatheHold": "Tut",
+    "breatheOut": "Nefes ver"
   },
   "attachmentStylesGuide": {
     "title": "Bağlanma Stilleri",
-    "description": "Erken yaşta bağlantı kurmayı nasıl öğrendiğiniz, bugünkü ilişki kalıplarınızı şekillendirir. Farkındalık, değişimin ilk adımıdır.",
+    "description": "Hayatın erken döneminde bağ kurmayı nasıl öğrendiğin, bugünkü ilişkilerini şekillendirir.",
     "keyTakeawayLabel": "Önemli çıkarım",
-    "keyTakeaway": "Bağlanma stilleri sabit değildir. Farkındalık ve pratikle. çoğu zaman terapiyle. zamanla \"kazanılmış güvenli\" bağlanma geliştirebilirsiniz. Çoğu insan, bağlama göre değişen bir stil karışımı gösterir.",
+    "keyTakeaway": "Stiller sabit değildir. Farkındalık ve pratikle, çoğu zaman terapide, daha güvenli bağlanabilirsin. Çoğu insan bir karışımdır.",
     "styles": {
       "secure": {
         "name": "Güvenli",
@@ -1595,17 +2020,17 @@
         ]
       }
     },
-    "howToSummary": "Hayatınızın erken döneminde bağlanmayı nasıl öğrendiğiniz, bugünkü ilişki kalıplarınızı şekillendirir. Her stile dokunarak özelliklerini görün.",
+    "howToSummary": "Özelliklerini görmek için her stile dokun.",
     "howToSteps": [
       "Her bağlanma stiline dokunarak temel kalıbını ve özelliklerini okuyun.",
-      "Hangi stilin (veya stillerin) size en çok uyduğuna dikkat edin — çoğu insan ilişkiye bağlı olarak bir karışımdır.",
+      "Hangi stillerin sana benzediğine dikkat et. Çoğu insan bir karışımdır.",
       "Bunu sabit bir etiket olarak değil, kendini anlamanın başlangıç noktası olarak kullanın."
     ]
   },
   "stressResponseExplainer": {
-    "description": "Sinir sisteminizin algılanan tehditlere karşı dört otomatik tepkisi vardır. Hiçbiri \"yanlış\" değildir. bunlar hayatta kalma stratejileridir.",
+    "description": "Bedeninin tehdide karşı dört otomatik tepkisi vardır. Hiçbiri yanlış değil. Bunlar hayatta kalma yollarıdır.",
     "keyTakeawayLabel": "Önemli çıkarım",
-    "keyTakeaway": "Bu tepkiler otomatiktir. bedeniniz sizi korumaya çalışır. Varsayılan olarak hangi tepkiye yöneldiğinizi tanımayı öğrenmek, daha bilinçli bir tepki seçmenize yardımcı olur.",
+    "keyTakeaway": "Bu tepkiler otomatiktir: bedenin seni koruyor. Genellikle hangisini verdiğini bilmek, sonra ne yapacağını seçmene yardımcı olur.",
     "tryTipp": "Düzenleme için TIPP Becerisini deneyin →",
     "responses": {
       "fight": {
@@ -1651,7 +2076,7 @@
     },
     "title": "Stres Tepkisi",
     "signsOf": "{{name}} tepkisinin belirtileri:",
-    "howToSummary": "Sinir sisteminizin algılanan tehdide karşı dört otomatik tepkisi vardır. Her birine dokunarak belirtilerini görün ve varsayılan olarak hangisini kullandığınızı öğrenin.",
+    "howToSummary": "İşaretlerini görmek ve genellikle verdiğin tepkiyi fark etmek için her birine dokun.",
     "howToSteps": [
       "Her tepkiye dokunarak belirtilerini görün.",
       "Stres altında size en tanıdık gelen tepkiye dikkat edin.",
@@ -1659,9 +2084,9 @@
     ]
   },
   "windowOfToleranceExplainer": {
-    "description": "Sinir sisteminizin stresle başa çıkabildiğiniz bir \"penceresi\" vardır. Bu pencerenin dışında düzensizleşirsiniz.",
+    "description": "Stresle başa çıkabildiğin bir bölge vardır. Onun dışında kendini fazla gergin veya kapanmış hissedersin.",
     "keyTakeawayLabel": "Önemli çıkarım",
-    "keyTakeaway": "Travma, stres ve uyku eksikliği pencerenizi daraltır. Terapi, düzenleme becerileri ve öz bakım onu genişletir. Amaç pencerenizden hiç çıkmamak değildir. daha hızlı geri dönebilmektir.",
+    "keyTakeaway": "Stres, travma ve kötü uyku pencereyi daraltır. Dinlenme, terapi ve sakinleşme becerileri genişletir. Amaç hiç çıkmamak değil, daha hızlı geri dönmek.",
     "tryBreathing": "Nefes ve topraklama egzersizlerini deneyin →",
     "zones": {
       "hyperarousal": {
@@ -1702,7 +2127,7 @@
       }
     },
     "title": "Tolerans Penceresi",
-    "howToSummary": "Sinir sisteminizin, stresle iyi başa çıkabildiğiniz bir bölgesi vardır. Her bölgeyi okuyarak ne zaman ondan ayrıldığınızı ve geri dönmenize ne yardımcı olduğunu fark edin.",
+    "howToSummary": "Pencerenden çıktığını fark etmek ve geri dönmene neyin yardımcı olduğunu görmek için her bölgeyi oku.",
     "howToSteps": [
       "Tüm aralığı anlamak için üç bölgenin hepsini okuyun.",
       "Şu anda hangi bölgede olduğunuza dikkat edin.",
@@ -1712,13 +2137,13 @@
   "urgeSurfingTimer": {
     "title": "Dürtü Sörfü Zamanlayıcısı",
     "activeTitle": "Dürtü Sörfü",
-    "description": "Dürtüler 15-20 dakika içinde zirveye ulaşır ve geçer. Bu araç, ona uymak yerine dalgayla sörf yapmanızda size rehberlik eder.",
+    "description": "Dürtüler yaklaşık 15-20 dakikada yükselip geçer. Uymak yerine dalganın üzerinde kal.",
     "whatUrge": "Ne tür bir dürtü yaşıyorsunuz?",
     "urgePlaceholder": "örn. İçme dürtüsü, kaydırma dürtüsü, kendini izole etme dürtüsü…",
     "howIntenseNow": "Şu anda ne kadar yoğun? ({{intensity}}/10)",
     "overwhelming": "10. Bunaltıcı",
     "howItWorksLabel": "Dürtü sörfü nasıl çalışır:",
-    "howItWorksDesc": "Dürtüyü bir dalga gibi gözlemlersiniz. onunla savaşmadan ya da ona teslim olmadan. Anda kalmanıza yardımcı olmak için her 3 dakikada bir rehberli ipuçları belirir. Çoğu dürtü, 15 dakika içinde en yoğun noktasını kaybeder.",
+    "howItWorksDesc": "Dürtüyle savaşmadan ve teslim olmadan, onu bir dalga gibi izle. Her 3 dakikada bir hatırlatma belirir. Çoğu dürtü 15 dakika içinde hafifler.",
     "startSurf": "15 dakikalık dürtü sörfünü başlat",
     "postRateTitle": "Dalgadan sonra. dürtü şimdi ne kadar yoğun?",
     "surfedFor": "{{time}} boyunca sörf yaptınız. Dürtü yoğunluğunuzu şimdi puanlayın.",
@@ -1726,7 +2151,7 @@
     "moveSlider": "Şimdi nasıl hissettiğinizi puanlamak için kaydırıcıyı hareket ettirin.",
     "saveFinish": "Kaydet ve bitir",
     "surfedTheWave": "Dalgayla sörf yaptınız.",
-    "intensityDropped": "Dürtü yoğunluğu {{points}} puan düştü. Bu, sinir sisteminizin bunu atlatabileceğini kanıtlıyor.",
+    "intensityDropped": "Dürtü {{points}} puan düştü. Dalgayı atlattın.",
     "stayedWithDiscomfort": "Rahatsızlıkla, ona göre hareket etmeden kaldınız. Pratik budur.",
     "startNewSession": "Yeni bir oturum başlat",
     "prompts": {
@@ -1735,7 +2160,7 @@
       "p2": "Dürtüler dalgalar gibidir. yükselir, zirveye ulaşır ve geçer. Siz kıyısınız, dalga değil.",
       "p3": "Dürtüyü yargılamadan gözlemleyin. O bir bilgidir, bir emir değil.",
       "p4": "Yarı yolu geçtiniz. Çoğu dürtü 5-10 dakika arasında zirveye ulaşır. Değişip değişmediğini fark edin.",
-      "p5": "Siz dürtünüz değilsiniz. His ile eylem arasında bir boşluk vardır. Şu anda o boşluktasınız."
+      "p5": "Sen dürtün değilsin. Duygu ile eylem arasında bir boşluk var."
     },
     "barelyNoticeable": "0. Zar zor fark edilir",
     "pause": "Duraklat",
@@ -1752,7 +2177,7 @@
   },
   "relapsePreventionPlan": {
     "title": "Nüksü Önleme Planı",
-    "description": "Risklerinizi belirleyin ve yolunda kalmak için bir plan oluşturun. Bunu düzenli olarak terapistinizle gözden geçirin.",
+    "description": "Risklerini bil ve yolda kalmak için bir planın olsun. Terapistinle gözden geçir.",
     "commitmentsLabel": "Taahhütlerim",
     "commitmentsSubtitle": "Neye söz veriyorsunuz? Kendi kelimelerinizle yazın.",
     "commitmentsPlaceholder": "örn. İşler kötüleşmeden önce birine ulaşmaya söz veriyorum...",
@@ -1781,13 +2206,15 @@
       }
     },
     "toastSavedTitle": "Plan kaydedildi",
-    "howToSummary": "Riskleriniz bir gerilemeye dönüşmeden önce belirleyin ve ihtiyacınız olduğu an için bir plan hazır tutun.",
+    "howToSummary": "Risklerini erken fark et ve bir planın hazır olsun.",
     "howToSteps": [
       "Tetikleyicilerinizi ve erken uyarı işaretlerinizi dürüstçe listeleyin, küçük olanları bile.",
       "Sadece teoride değil, o anda gerçekten kullanabileceğiniz baş etme stratejileri yazın.",
       "İletişime geçebileceğiniz insanları ekleyin ve işler kötüleşmeden bunu yapmaya söz verin.",
       "Bu planı terapistinizle düzenli olarak gözden geçirin ve kendiniz hakkında daha fazla öğrendikçe güncelleyin."
-    ]
+    ],
+    "removeItem": "\"{{item}}\" öğesini kaldır",
+    "addItem": "{{title}} bölümüne ekle"
   },
   "needFinder": {
     "showMe": "Bana göster",
@@ -1797,8 +2224,8 @@
   },
   "stabilitySprint": {
     "meta": {
-      "title": "7 Günlük İstikrar Sprinti",
-      "description": "Ruh sağlığı temelinizi 7 günde inşa edin"
+      "title": "Takıldığın yerden çıkmak için bir hafta",
+      "description": "İsteğe bağlı 7 günlük bir program: her gün bir soru ve bir pratik adım."
     },
     "complete": {
       "title": "Sprint Tamamlandı!",
@@ -1831,7 +2258,7 @@
       },
       "2": {
         "title": "Baskı altında nefes kontrolü",
-        "subtitle": "Zamanlayıcılı rehberli 4-7-8 nefes tekniği"
+        "subtitle": "Yavaş nefes: dörde kadar al, altıya kadar ver"
       },
       "3": {
         "title": "Düşünceyi yakala",
@@ -1853,6 +2280,34 @@
         "title": "İlerleme değerlendirmesi",
         "subtitle": "Haftanı gözden geçir ve kutla"
       }
+    },
+    "plain": {
+      "backHome": "Ana sayfaya dön",
+      "doneLabel": "Tamam",
+      "courseTitle": "Takıldığın yerden çıkmak için bir hafta",
+      "toastDone": "Bu becerileri Günlük pratik bölümünde sürdür.",
+      "subtitlePractical": "Uğraştığın konu için her gün bir pratik adım.",
+      "builtAround": "Seçtiklerine göre oluşturuldu",
+      "changeAreas": "Bunları değiştir",
+      "noAreasTitle": "Hangi konuda yardım istediğini anlat",
+      "noAreasBody": "Aklındakini seç, her gün ona göre şekillensin. Seçim yapmadan da başlayabilirsin.",
+      "chooseAreas": "Odak alanlarını seç",
+      "forArea": "Şunun için: {{area}}",
+      "doneTitle": "İlk haftanı tamamladın",
+      "doneBodyPractical": "Neler olduğunu adlandırdın, en zor an için plan yaptın, bunu sürdüren düşünceyi sınadın, neyin tetiklediğinin haritasını çıkardın ve daha adil bir sesle konuşma pratiği yaptın. Bugünün Odağı buradan, her gün küçük bir adımla devam ediyor.",
+      "toFocus": "Bugünün Odağı'na git",
+      "toPractice": "Günlük pratiğe git",
+      "youWrote": "Bu hafta yazdıkların",
+      "introPractical": "Yedi gün, her biri yaklaşık beş dakika. Her gün gerçekten uğraştığın şey hakkında bir soru sorar ve bir terapistin yapacağı gibi, bununla ilgili yapabileceğin pratik bir şey verir. Birini yaparsın, sonraki için yarın geri gelirsin.",
+      "start": "1. güne başla",
+      "dayDone": "{{day}}. gün tamamlandı",
+      "comeBackFor": "Yarın, {{day}}. gün: {{title}}",
+      "tomorrowFor": "Yarının konusu: {{area}}",
+      "tomorrowQuestion": "Yarının sorusu",
+      "untilThenLabel": "O zamana kadar",
+      "comeBackHint": "Her gün, bir öncekinden 24 saat sonra açılır.",
+      "todayFor": "Bugünün konusu: {{area}}",
+      "weekFor": "Bu haftanın konusu: {{areas}}"
     }
   },
   "toolkitPage": {
@@ -1861,7 +2316,7 @@
       "description": "Zor anlar için kanıta dayalı egzersizler ve tekrar tekrar uygulayabileceğiniz beceriler."
     },
     "heading": "Araç Seti",
-    "intro": "Tüm pratik araçlar tek bir yerde. Neler yaşadığınızı anlatın, doğru olanı açalım.",
+    "intro": "Pratik olan her şey tek yerde, ne zaman ihtiyacın olduğuna göre sıralanmış.",
     "finder": {
       "heading": "Neler yaşadığınızı bize anlatın",
       "placeholder": "Örneğin: İşi düşünmeden duramıyorum",
@@ -1879,22 +2334,28 @@
     },
     "exercisesHeading": "Egzersizler",
     "skillsHeading": "Beceriler",
-    "skillMeta": "{{duration}} dk · tekrar uygula"
+    "skillMeta": "{{duration}} dk · tekrar uygula",
+    "titlePlain": "Araç kiti",
+    "tabExercises": "Egzersizler",
+    "tabExercisesHint": "Konuya göre beceriler",
+    "subtitleSkills": "Zor anlar arasında geliştirilecek beceriler."
   },
   "coldReset": {
     "toastLoggedTitle": "Kaydedildi",
     "toastLogFailedTitle": "Bu kaydedilemedi — sıfırlaman yine de sayılır, ancak kaydedemedik",
-    "howToSummary": "Soğuk, vücudunun dalış refleksini tetikleyerek saniyeler içinde kalp atışını yavaşlatır. Üç adımı sırayla yap, ya da hazır olduğunda \"Next step\" ile ileri geç.",
+    "howToSummary": "Cildine değen soğuk bir şey kalbini yavaşlatıp gerginliği hafifletebilir. Üç adım; erken geçmek için \"Sonraki adım\"a dokun.",
     "howToSteps": [
       "Adımın süresi boyunca yüzüne veya bileğine soğuk bir şey tut ya da su serp.",
       "Erken geçmek için \"Next step\"i kullan, ya da zamanlayıcının bitmesini bekle — ikisi de seni ileri taşır.",
       "Son adımdan sonra, \"I'm done\"a dokunmadan önce nefesine dikkat et."
-    ]
+    ],
+    "caution": "Kalp rahatsızlığın, düşük tansiyonun, yeme bozukluğun veya soğuktan etkilenen bir durumun varsa, doktorun güvenli demedikçe soğuk adımlarını atla. 3. adım herkes için uygundur.",
+    "intro": "Serin su kalbini yavaşlatıp gerginliği hafifletebilir. Üç adım, yaklaşık iki dakika."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Bu kaydedilemedi — yine de sayılır, ancak kaydedemedik",
     "oneWordPlaceholder": "Tek kelime",
-    "howToSummary": "Bir hisse tek bir kelime vermek, onu tetikleyen beyin bölgesini sakinleştirir. Bir kelime seç, kısa bir süre onunla kal, sonra nasıl hissettiğini söyle.",
+    "howToSummary": "Bir duyguya ad vermek yatışmasına yardımcı olur. Bir sözcük seç, dur, sonra nasıl hissettirdiğini söyle.",
     "howToSteps": [
       "Önerilen kelimelerden birine dokun, ya da kendi kelimeni yaz.",
       "Cümleyi kendine söyle ve kelimeyi düzeltmeye çalışmadan orada olmasına izin ver.",
@@ -1912,11 +2373,11 @@
     "whatHappenedHeading": "Ne oldu?",
     "whatHappenedSubheading": "Sadece gerçekler, henüz onlara verdiğin anlam olmadan.",
     "whatHappenedPlaceholder": "örn. Mesajıma cevap vermediler / İşi alamadım / Sorduğumda hayır dediler",
-    "howToSummary": "Reddedilme genellikle gerçeklerin ötesine geçen bir hikayeyle gelir — \"kimse beni istemiyor\", \"hep yalnız kalacağım\". Bu, olanı o hikayeden ayırır, sonra onu sınar.",
+    "howToSummary": "Reddedilme çoğu zaman \"kimse beni istemiyor\" gibi bir hikâyeyle gelir. Olanı bu hikâyeden ayır, sonra hikâyeyi sına.",
     "howToSteps": [
       "Henüz yorumlamadan, gerçekte ne olduğunu anlat.",
       "Zihninin bunun anlamı hakkında anlattığı hikayeyi fark et.",
-      "O hikayeyi sına: Bu durumdaki bir arkadaşına ne söylerdin? Doğru çıkmadığı bir zaman oldu mu?"
+      "Hikâyeyi sına: bir arkadaşına ne derdin? Hiç doğru çıkmadığı oldu mu?"
     ],
     "continueBtn": "Devam et",
     "back": "Geri",
@@ -1924,18 +2385,18 @@
     "theStorySubheading": "Bu, kafanda, senin veya geleceğin hakkında ne anlama geliyor?",
     "theStoryPlaceholder": "örn. Bu, yeterince iyi olmadığım anlamına geliyor / Beni kimse hiç istemeyecek / Hep bunu yanlış yapıyorum",
     "whatsTrueHeading": "Gerçekte doğru olan ne?",
-    "whatsTrueSubheading": "Tam da bu durumdaki bir arkadaşına ne söylerdin? Bu hikayenin tutmadığı bir zaman oldu mu?",
-    "whatsTruePlaceholder": "örn. Bir reddedilme, gelecekteki her reddedilmeyi öngörmez. Bu acı veriyor, ama bu hikayeyi doğru yapmıyor.",
+    "whatsTrueSubheading": "Bu durumda bir arkadaşına ne derdin?",
+    "whatsTruePlaceholder": "örn. Bir kez reddedilmek, bir sonrakinin nasıl olacağını göstermez.",
     "complete": "Tamamlandı",
     "wellDone": "Bunun için cesaret gerekti.",
-    "completeMessage": "Reddedilme acı verir çünkü senin için önemli, hikaye doğru olduğu için değil. Şu an sevdiğin birine davranacağın kadar kendine de nazik ol.",
+    "completeMessage": "Reddedilmek, hikâye doğru olduğu için değil, önemli olduğu için acıtır. Şu anda kendine şefkatli ol.",
     "workThroughAnother": "Bir tane daha üzerinde çalış",
     "toastSavedTitle": "Yeniden çerçeveleme kaydedildi"
   },
   "sleepWindDown": {
     "title": "Uykuya Hazırlık Rutini",
-    "description": "Uyku sorunlarına yönelik en etkili ilaçsız yaklaşımın ardındaki alışkanlıklara dayanan kısa bir akşam kontrol listesi.",
-    "howToSummary": "Bu adımlar tek başına kötü bir geceyi düzeltmez, ama çoğu akşam tutarlı şekilde yapmak, vücudunun ne zaman yavaşlaması gerektiğini öğrenmesine gerçekten yardımcı olur.",
+    "description": "Kanıtlanmış uyku alışkanlıklarına dayanan kısa bir akşam kontrol listesi.",
+    "howToSummary": "Tek bir gece uykuyu düzeltmez. Bunları çoğu gece yapmak, bedenine ne zaman gevşeyeceğini öğretir.",
     "howToSteps": [
       "Uyumayı denemeden önce bu akşamın listesini tamamla.",
       "Gerçekten yapabildiklerini işaretle — kısmi de sayılır.",
@@ -1943,7 +2404,7 @@
     ],
     "lastNightLabel": "Dün gece",
     "stepsFollowed": "adım uygulandı",
-    "stillAwakeTip": "20 dakika gibi hissettiren bir sürenin ardından hâlâ uyanık mısın? Kalk, loş ışıkta sakin bir şey yap ve uykun geldiğinde geri dön. Orada yatıp uykuyu zorlamaya çalışmak genellikle ters etki yapar.",
+    "stillAwakeTip": "Yaklaşık 20 dakikadır uyanık mısın? Kalk, loş ışıkta sakin bir şey yap ve uykun gelince yatağa dön.",
     "doneRatio": "Bu akşam {{done}}/{{total}}",
     "saveBtn": "Bu akşamı kaydet",
     "toastSavedTitle": "Kaydedildi",
@@ -1972,12 +2433,12 @@
   },
   "newExercises": {
     "vagusReset": {
-      "summary": "Sinir sistemine güvende olduğunu bildiren kısa, bedene dayalı bir dizi: yavaş nefes verme, mırıldanma, odaya göz gezdirme ve hafif boyun esnetme.",
+      "summary": "Bedeninin güvende hissetmesine yardımcı olmak için yavaş nefes verişler, mırıldanma, etrafa bakma ve nazik bir boyun esnetmesi.",
       "howTo": [
-        "Burnundan nefes al, ikinci küçük bir nefes daha al, sonra ağzından yavaşça ver. Üç kez tekrarla.",
+        "Burnundan nefes al, küçük bir yudum hava daha çek, sonra yavaşça ver. Üç kez.",
         "Uzun bir nefes verişi boyunca alçak, sabit bir ses mırıldan. Göğsünde ve boğazında titreşimi hisset.",
-        "Başını yavaşça çevir ve bakışını çevrendeki beş şeyde dinlendir. Şu an burada olduğunu fark et.",
-        "Parmaklarını başının arkasında birleştir ve 30 saniye yalnızca gözlerinle bir yana, sonra diğer yana bak."
+        "Başını yavaşça çevir ve gözlerini etrafındaki beş şeyin üzerinde dinlendir.",
+        "Parmaklarını başının arkasında kenetle. Yalnızca gözlerinle 30 saniye bir yana, sonra diğer yana bak."
       ],
       "fields": {
         "before": {
@@ -2013,7 +2474,7 @@
       }
     },
     "taskDeescalator": {
-      "summary": "Bir iş başlamak için fazla büyük geldiğinde, ilk adım iki dakika ya da daha az sürene kadar küçült. DEHB, düşük ruh hali ve bunalmışlıkta işe yarar.",
+      "summary": "Bir işi, ilk adımı iki dakika veya daha az sürecek kadar küçült.",
       "howTo": [
         "Ertelediğin işi söyle.",
         "Başlamayı neyin zorlaştırdığını fark et.",
@@ -2064,6 +2525,7 @@
       "grief": "Yas ve kayıp",
       "sleep": "Uyku",
       "burnout": "İş tükenmişliği"
-    }
+    },
+    "all": "Tümü"
   }
 }

@@ -120,7 +120,8 @@
   "founder": {
     "title": "Mengapa saya membangun Theralink",
     "text": "Saya membangun Theralink setelah melihat betapa banyaknya pekerjaan terapeutik yang terjadi di luar ruang terapi. Tujuan saya sederhana: membantu terapis mendukung klien di antara sesi tanpa menambah beban kerja.",
-    "attribution": "Sam Tife, Pendiri"
+    "attribution": "Sam Tife, Pendiri",
+    "thisWeek": "Minggu ini"
   },
   "emailCapture": {
     "placeholder": "Alamat email Anda",
@@ -154,7 +155,7 @@
     },
     "q6": {
       "question": "Apakah Theralink adalah layanan krisis?",
-      "answer": "Tidak. Theralink mendukung klien di antara sesi tetapi bukan pengganti terapi atau perawatan darurat. Jika Anda atau klien Anda dalam keadaan krisis, silakan gunakan <help>sumber daya darurat setempat</help>."
+      "answer": "Tidak. Theralink mendukung klien di antara sesi tetapi bukan pengganti terapi atau perawatan darurat, dan tidak ada yang memantau apa yang ditulis klien. Jika klien yang terhubung menggunakan bahasa krisis, Anda mendapat pemberitahuan, tetapi itu bukan peringatan waktu nyata. Jika Anda atau klien sedang dalam krisis, silakan gunakan <help>sumber daya darurat setempat</help>."
     },
     "client": {
       "subheading": "Semua yang mungkin ingin kamu tanyakan sebelum memulai.",
@@ -462,16 +463,17 @@
       "terms": "Ketentuan Penggunaan"
     },
     "questionsPrefix": "Pertanyaan tentang privasi atau keamanan? Kirim email ke",
-    "disclaimer": "Halaman ini dikelola oleh tim Theralink untuk menjawab pertanyaan umum tentang keamanan dan privasi platform. Halaman ini menjelaskan praktik kami sendiri dan bukan merupakan sertifikasi atau audit independen."
+    "disclaimer": "Halaman ini dikelola oleh tim Theralink untuk menjawab pertanyaan umum tentang keamanan dan privasi platform. Halaman ini menjelaskan praktik kami sendiri dan bukan merupakan sertifikasi atau audit independen.",
+    "emailUs": "Kirimi kami email"
   },
   "editorialHero": {
     "sectionHeading": "Sistem operasi untuk layanan kesehatan mental modern",
     "audienceAriaLabel": "Pilih audiens. ketuk salah satu tab untuk beralih",
     "audienceTherapist": "Saya terapis",
     "audienceClient": "Saya ingin meningkatkan kesejahteraan saya",
-    "headlineClient": "Pahami <1>kesejahteraan</1> mental Anda.",
+    "headlineClient": "Dukungan kesejahteraan mental, <1>selalu dalam jangkauan</1>.",
     "headlineTherapist": "<1>Dukung</1> klien Anda. <2>Sederhanakan</2> praktik Anda. <3>Perluas</3> jangkauan Anda.",
-    "sublineClient": "Lacak perasaan Anda, pahami apa yang memengaruhi kesejahteraan Anda, dan ambil langkah-langkah berarti untuk merasa lebih baik.",
+    "sublineClient": "Alat terapi praktis, program terpandu, sumber bantuan mandiri, dan akses ke dukungan profesional, terhubung dalam satu tempat privat.",
     "sublineTherapist": "Tetap terhubung dengan klien Anda di antara sesi, kurangi pekerjaan administratif, dan permudah klien baru menemukan Anda.",
     "ctaTherapist": "Buat akun terapis Anda →",
     "ctaClient": "Mulai perjalanan kesejahteraan saya →",
@@ -542,7 +544,12 @@
     "finalHeading": "Bawa Theralink ke organisasi Anda",
     "finalBody": "Theralink bukan layanan darurat. Anggota selalu ditunjukkan jalur bantuan darurat setempat.",
     "v2": {
-      "step2Title": "Undang orang-orang Anda"
+      "step2Title": "Undang orang-orang Anda",
+      "privacyLabel": "Privasi",
+      "howLabel": "Cara kerjanya",
+      "priceLabel": "Harga",
+      "privacyLink": "Ikhtisar keamanan dan privasi",
+      "ctaJoin": "Saya punya kode undangan"
     }
   },
   "photoShowcase": {
@@ -589,9 +596,18 @@
     "forTherapists": "Saya terapis",
     "forOrganisations": "Untuk organisasi",
     "orgsTitle": "Untuk organisasi",
-    "endTitle": "Anda tidak perlu"
+    "endTitle": "Anda tidak perlu",
+    "therapistsTitle": "Untuk terapis",
+    "howItWorks": "Cara kerjanya"
   },
   "therapistLanding": {
-    "trust1": "Privat dan aman"
+    "trust1": "Privat dan aman",
+    "f2Title": "Mudah ditemukan",
+    "f2Body": "Orang yang mencari bantuan dapat menemukan Anda.",
+    "title1": "Ketahui bagaimana minggu mereka,",
+    "title2": "sebelum mereka duduk.",
+    "get1": "Lebih sedikit administrasi,",
+    "get2": "bukan lebih banyak.",
+    "w2When": "Di antara sesi"
   }
 }

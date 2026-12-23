@@ -12,7 +12,28 @@
     "overthinking": "Liiallinen murehtiminen",
     "low": "Alavireinen",
     "lonely": "Yksinäinen",
-    "panicky": "Paniikissa"
+    "panicky": "Paniikissa",
+    "racing_heart": "Sydän hakkaa",
+    "restless": "Levottomuus",
+    "self_doubt": "Itsensä epäily",
+    "sensory_overload": "Aistikuormitus",
+    "fear-of-failure": "Epäonnistumisen pelko",
+    "saying-no": "Kieltäytyminen",
+    "rest-guilt": "Syyllisyys levosta",
+    "feeling-stuck": "Jumissa olemisen tunne",
+    "starting-again": "Alusta aloittaminen",
+    "not-enough": "En tee tarpeeksi",
+    "disappointing-people": "Pelko pettymyksen tuottamisesta",
+    "all-or-nothing": "Kaikki tai ei mitään -ajattelu",
+    "too-hard-on-yourself": "Ankaruus itseä kohtaan",
+    "overthinking-exhaustion": "Uupumus liiasta ajattelusta",
+    "control-everything": "Tarve hallita kaikkea",
+    "asking-for-help": "Avun pyytäminen",
+    "life-figured-out": "Elämän aikataulupaineet",
+    "ashamed": "Häpeän tunne",
+    "tearful": "Itkuinen olo",
+    "dreading": "Jonkin asian pelkääminen etukäteen",
+    "guilty": "Syyllisyyden tunne"
   },
   "grid": {
     "eyebrow": "Juuri nyt",
@@ -43,8 +64,48 @@
       "low": "Lempeä tilannekatsaus ja yksi pieni asia, joka voisi auttaa",
       "numb": "Yksinkertaisia tapoja tuntea jotain uudelleen, hitaasti",
       "lonely": "Jotain tehtävää tunteen kanssa, juuri siellä missä olet",
-      "panicky": "Nopeita tapoja rauhoittaa hermostoasi"
-    }
+      "panicky": "Nopeita tapoja rauhoittaa hermostoasi",
+      "racing-heart": "Rauhoita sydäntä pitkillä, kevyillä uloshengityksillä",
+      "restless": "Päästä levoton energia ulos ja valitse sitten yksi seuraava askel",
+      "self-doubt": "Kirjoita epäilys ylös ja katso sitä sitten lempeämmin",
+      "sensory-overload": "Vähennä ärsykkeitä ja anna aistiesi levätä",
+      "fear-of-failure": "Rauhoita pelkoa ja ota yksi pieni rohkea askel",
+      "saying-no": "Löydä ystävälliset sanat, joilla suojelet aikaasi",
+      "rest-guilt": "Anna itsellesi lupa levätä kunnolla",
+      "feeling-stuck": "Liiku vähän ja löydä yksi seuraava askel",
+      "starting-again": "Nouse takaisin jaloillesi takaiskun jälkeen, lempeästi",
+      "not-enough": "Laske, mitä teit, ja päätä, mikä riittää tänään",
+      "disappointing-people": "Rauhoita huoli ja valitse, mikä on sinun kannettavasi",
+      "all-or-nothing": "Löydä keskitie täydellisen ja turhan väliltä",
+      "too-hard-on-yourself": "Vastaa sisäiselle arvostelijallesi niin kuin vastaisit ystävälle",
+      "overthinking-exhaustion": "Anna kiireiselle mielellesi paikka, johon laskea asiat",
+      "control-everything": "Erota se, mihin voit vaikuttaa, siitä, minkä voit antaa olla",
+      "asking-for-help": "Valitse, keneltä pyydät apua ja millä sanoilla",
+      "life-figured-out": "Hellitä aikataulupaineita ja löydä seuraava askel",
+      "heartbreak": "Tyynnytä kipua ja valitse yksi ystävällinen teko",
+      "message-my-ex": "Pysähdy ja kirjoita se sinne, mistä mitään ei lähetetä",
+      "thinking-about-them": "Näe koko kuva ja palaa sitten tähän päivään"
+    },
+    "tileRacingHeart": "Sydämeni hakkaa",
+    "tileRestless": "En pysty istumaan paikallani",
+    "tileSelfDoubt": "Epäilen itseäni",
+    "tileSensoryOverload": "Liikaa melua tai valoa",
+    "tileFearOfFailure": "Pelkään epäonnistuvani",
+    "tileSayingNo": "Minun täytyy sanoa ei",
+    "tileRestGuilt": "Koen syyllisyyttä, kun lepään",
+    "tileFeelingStuck": "Olen jumissa",
+    "tileStartingAgain": "Minun täytyy aloittaa alusta",
+    "tileNotEnough": "En tee tarpeeksi",
+    "tileDisappointingPeople": "Pelkään tuottavani pettymyksen",
+    "tileAllOrNothing": "Kaikki tai ei mitään",
+    "tileTooHardOnYourself": "Olen ankara itselleni",
+    "tileOverthinkingExhaustion": "Olen uupunut liiasta ajattelusta",
+    "tileControlEverything": "Minun täytyy hallita kaikkea",
+    "tileAskingForHelp": "Avun pyytäminen on minulle vaikeaa",
+    "tileLifeFiguredOut": "Elämän pitäisi jo olla hallinnassa",
+    "tileHeartbreak": "Sydämeni on särkynyt",
+    "tileMessageMyEx": "Haluan lähettää viestin eksälleni",
+    "tileThinkingAboutThem": "En pysty lakkaamaan ajattelemasta häntä"
   },
   "chrome": {
     "label": "Juuri nyt",
@@ -68,13 +129,13 @@
     "notSomethingToClick": "jotain tehtävää, ei jotain napautettavaa",
     "toolkitRecommendationBody": "Työkalu, joka vastaa kirjoittamaasi.",
     "libraryGuideBody": "Lyhyt lukukappale, joka vastaa kirjoittamaasi.",
-    "betterTitle": "Hyvä. Se muutos on huomionarvoinen.",
-    "betterBody": "Kehosi rauhoittui hieman. Kanna sitä mukanasi loppupäivän, ja palaa tähän milloin tahansa tarvitset sitä.",
+    "betterTitle": "Hyvä. Tuo muutos kannattaa huomata.",
+    "betterBody": "Huomaa, mikä tuntuu sinusta erilaiselta. Voit jättää tämän tähän tai palata aina, kun tuki auttaisi.",
     "saveAsReflection": "Tallenna pohdintana",
     "saving": "Tallennetaan…",
     "backToDashboard": "Takaisin kojelautaan",
-    "worseTitle": "Kiitos, että kerroit totuuden.",
-    "sameTitle": "Selvä. Joskus vaaditaan useampi kierros.",
+    "worseTitle": "Sinun ei tarvitse puskea tämän läpi.",
+    "sameTitle": "Ei muutosta on täysin kelpo vastaus.",
     "reflectionSaved": "Tallennettu historiaasi",
     "view": "Näytä",
     "reflectionSaveFailed": "Pohdintaa ei voitu tallentaa",
@@ -97,13 +158,18 @@
     "notSafe": "En ole turvassa",
     "notSafeSub": "Hae apua nyt ihmisiltä, jotka voivat auttaa tänään",
     "sameCard": "Suunnilleen sama",
-    "howAreYouNowTitle": "Miltä sinusta tuntuu nyt?"
+    "howAreYouNowTitle": "Miltä sinusta tuntuu nyt?",
+    "movingOn": "Tallennettu. Avataan seuraava askelesi…",
+    "betterSub": "Takaisin päivääsi",
+    "sameSub": "Kokeile seuraavaksi jotain muuta",
+    "worseSub": "Lisää tukea, askel kerrallaan",
+    "noWrongAnswer": "Väärää vastausta ei ole."
   },
   "actions": {
     "spiralling": {
       "coldWater": {
-        "label": "Roiskuta kylmää vettä kasvoillesi",
-        "body": "Yllättää hermoston pois kierteestä. 10 sekuntia riittää."
+        "label": "Kokeile miellyttävän viileää vettä",
+        "body": "Jos se sopii sinulle, huuhtele kädet viileällä vedellä. Jätä kylmä väliin, jos se tuntuu epämukavalta tai ei sovi terveydellesi."
       },
       "stepOutside": {
         "label": "Astu ulos minuutiksi",
@@ -155,7 +221,7 @@
     "ground": {
       "holdCold": {
         "label": "Pidä jotain kylmää",
-        "body": "Jäätä, kylmä juoma, kylmää vettä ranteillesi."
+        "body": "Kokeile viileää juomaa tai tuttua esinettä, jossa on tuntua, ilman kivuliasta tai äärimmäistä kylmää."
       },
       "pressFeet": {
         "label": "Paina jalkasi lattiaa vasten",
@@ -167,7 +233,7 @@
       },
       "coldWaterTool": {
         "label": "Kylmä vesi",
-        "body": "Roiske kasvoille palauttaa nopeammin kuin useimmat työkalut."
+        "body": "Valinnainen, miellyttävä aistien nollaus. Sen ei tarvitse muuttaa oloasi."
       },
       "slowerBreathing": {
         "label": "Kokeile hidastempoisempaa hengitystä",
@@ -206,7 +272,7 @@
     },
     "anger": {
       "shakeHands": {
-        "label": "Ravistele käsiäsi kovaa",
+        "label": "Rentouta kätesi lempeästi",
         "body": "15 sekuntia. Anna jännityksen poistua käsiesi kautta."
       },
       "stepOutside": {
@@ -215,7 +281,7 @@
       },
       "moveBody": {
         "label": "Liikuta sitä kehosi läpi",
-        "body": "90 sekuntia nyrkkejä, hengitystä, liikettä."
+        "body": "Lempeää liikettä ja mukavaa hengitystä, ilman rasitusta tai aggressiota."
       },
       "drinkWater": {
         "label": "Juo kylmää vettä",
@@ -223,7 +289,7 @@
       },
       "writeCantSay": {
         "label": "Kirjoita se, mitä et voi sanoa",
-        "body": "Yksityistä. Kukaan ei näe sitä. Päästä se ulos paperille."
+        "body": "Kirjoita, mitä tapahtui ja mitä olisit tarvinnut. Sinä päätät edelleen tallentamisesta ja jakamisesta."
       },
       "talkToThera": {
         "label": "Keskustele Theran kanssa",
@@ -245,7 +311,7 @@
       },
       "writeToThem": {
         "label": "Kirjoita hänelle jotain",
-        "body": "Lähettämätön kirje. Pysyy sinun yksityisenä."
+        "body": "Valinnainen kirje, jota ei lähetetä. Valitse, tallennatko ja jaatko sen."
       },
       "callSomeone": {
         "label": "Soita jollekulle, joka tunsi hänet",
@@ -270,8 +336,8 @@
         "body": "Himmeä valo, ei näyttöä. Palaa sitten takaisin sänkyyn."
       },
       "breathe478": {
-        "label": "Hengitä 4-7-8 kuusi kierrosta",
-        "body": "Rytmi, joka viestii levosta."
+        "label": "Kokeile lempeää hengitystä uudelleen",
+        "body": "Kevyt sisäänhengitys ja hieman pidempi uloshengitys, ilman pidättämistä tai pakottamista."
       },
       "talkToThera": {
         "label": "Keskustele Theran kanssa",
@@ -307,15 +373,15 @@
       },
       "fourBreaths": {
         "label": "Neljä hidasta hengitystä, pidempi ulos kuin sisään",
-        "body": "Viestii turvallisuudesta keholle."
+        "body": "Kokeile mukavaa rytmiä pakottamatta syvyyttä tai pidättämättä hengitystä."
       },
       "writeWorry": {
         "label": "Kirjoita huoli yhdeksi lauseeksi",
-        "body": "Paperilla se lakkaa kasvamasta."
+        "body": "Yksi lause voi tehdä huolen tarkastelusta helpompaa; se ei tarvitse heti ratkaisua."
       },
       "stepOutside": {
         "label": "Astu ulos tai avaa ikkuna",
-        "body": "Viileämpi ilma muuttaa tilaa nopeammin kuin ajattelu."
+        "body": "Jos se on turvallista ja tuntuu hyvältä, vaihda hetkeksi ympäristöä."
       },
       "tryGrounding": {
         "label": "Kokeile maadoitusta sen sijaan",
@@ -341,7 +407,7 @@
       },
       "doTask": {
         "label": "Tee yksi fyysinen, pieni tehtävä",
-        "body": "Astianpesu, siistiminen, lyhyt kävely. Keho katkaisee kierteen."
+        "body": "Valitse sopivan kokoinen liike tai arkinen tehtävä, jos siitä on apua. Lepääminen on myös vaihtoehto."
       },
       "talkToThera": {
         "label": "Keskustele Theran kanssa",
@@ -390,20 +456,24 @@
       "talkToThera": {
         "label": "Keskustele Theran kanssa",
         "body": "Ei korvaa todellista yhteyttä. Vain läsnäoloa juuri nyt."
+      },
+      "reachOutTool": {
+        "label": "Ota yhteys yhteen ihmiseen",
+        "body": "Valitse joku ja lähetä lyhyt viesti. Ota yhteyttä -työkalu auttaa sanojen kanssa."
       }
     },
     "panicky": {
       "coldWater": {
         "label": "Kylmää vettä kasvoillesi tai ranteillesi",
-        "body": "Aktivoi sukellusrefleksin. Nopein kehon palautus, mitä on."
+        "body": "Miellyttävän viileä liina voi auttaa suuntaamaan huomion muualle. Vältä äärimmäistä kylmää ja jätä väliin, jos se ei sovi sinulle."
       },
       "pressFeet": {
         "label": "Paina jalkasi kovaa lattiaa vasten",
-        "body": "Tunne maa. Olet fyysisesti turvassa juuri nyt."
+        "body": "Huomaa maa jalkojesi alla ja katso ympärillesi. Jos olet vaarassa, hae ensisijaisesti apua."
       },
       "breatheOut": {
         "label": "Hengitä ulos pidempään kuin sisään",
-        "body": "Sisään 4. Ulos 8. Kunnes aalto menee ohi."
+        "body": "Kokeile hengittää sisään neljään laskien ja ulos kuuteen, jos se tuntuu mukavalta. Lopeta tahdissa hengittäminen, jos sinua huimaa tai olo ahdistuu enemmän."
       },
       "tryGrounding": {
         "label": "Kokeile maadoitusta sen sijaan",
@@ -416,20 +486,86 @@
     },
     "racing_heart": {
       "coldWater": {
-        "label": "Kylmää vettä kasvoillesi tai ranteillesi"
+        "label": "Kylmää vettä kasvoillesi tai ranteillesi",
+        "body": "Miellyttävän viileä liina voi suunnata huomion muualle. Se ei ole hoito sydänoireeseen."
       },
       "tryGrounding": {
-        "body": "Aisteja, yksi kerrallaan."
+        "body": "Aisteja, yksi kerrallaan.",
+        "label": "Kokeile maadoitusta"
+      },
+      "talkToThera": {
+        "label": "Keskustele Theran kanssa",
+        "body": "Ole jonkun seurassa, kun olo tasaantuu."
+      },
+      "longExhale": {
+        "label": "Hengitä ulos pidempään",
+        "body": "Sisään 4, ulos 6. Vielä muutama kierros."
+      },
+      "sitDown": {
+        "label": "Istu alas ja nojaa taaksepäin",
+        "body": "Anna tuolin kannatella painoasi."
       }
     },
     "restless": {
       "tryGrounding": {
-        "body": "Aisteja, yksi kerrallaan."
+        "body": "Aisteja, yksi kerrallaan.",
+        "label": "Kokeile maadoitusta"
+      },
+      "talkToThera": {
+        "label": "Keskustele Theran kanssa",
+        "body": "Puhu siitä, mikä tekee sinut levottomaksi."
+      },
+      "briskWalk": {
+        "label": "Tee reipas viiden minuutin kävely",
+        "body": "Portaiden kulkeminen ylös ja alaskin käy."
+      },
+      "wallPush": {
+        "label": "Työnnä taas seinää vasten",
+        "body": "Kymmenen sekuntia, kolme kertaa."
+      },
+      "doNextStep": {
+        "label": "Aloita valitsemasi pieni asia",
+        "body": "Vain sen ensimmäinen minuutti."
       }
     },
     "sensory_overload": {
       "tryGrounding": {
-        "body": "Aisteja, yksi kerrallaan."
+        "body": "Aisteja, yksi kerrallaan.",
+        "label": "Kokeile maadoitusta"
+      },
+      "talkToThera": {
+        "label": "Keskustele Theran kanssa",
+        "body": "Rauhallinen paikka puhua se läpi."
+      },
+      "stayQuiet": {
+        "label": "Pysy rauhallisessa paikassa vielä vähän",
+        "body": "Takaisin ei ole kiire."
+      },
+      "headphones": {
+        "label": "Kuulokkeet tai korvatulpat",
+        "body": "Hiljaisuus tai yksi rauhallinen ääni toistolla."
+      },
+      "dimLights": {
+        "label": "Himmennä valot tai näyttö",
+        "body": "Säädä kirkkaus aivan alas."
+      }
+    },
+    "self_doubt": {
+      "talkToThera": {
+        "label": "Keskustele Theran kanssa",
+        "body": "Puhu epäilys läpi jonkun kanssa."
+      },
+      "thoughtChallenge": {
+        "label": "Haasta ajatus kunnolla",
+        "body": "Vaiheittainen ajatuksen tarkistus."
+      },
+      "askSomeone": {
+        "label": "Kysy joltakulta, johon luotat",
+        "body": "\"Missä olen mielestäsi hyvä?\""
+      },
+      "writeWins": {
+        "label": "Kirjoita ylös kolme asiaa, jotka olet tehnyt",
+        "body": "Minkä kokoisia tahansa. Säilytä lista."
       }
     }
   },
@@ -453,10 +589,11 @@
     "thatsEnough": "se riittää",
     "tryGrounding": "Kokeile maadoitusta",
     "talkToThera": "Keskustele Theran kanssa",
-    "done": "Hidastit sitä yhden pykälän.",
+    "done": "Pysähdy hetkeksi huomaamaan, miltä sinusta nyt tuntuu.",
     "howItWorks": "Nimeä, mikä pyörii mielessä, päätä tarvitseeko se sinua juuri nyt vai voiko se odottaa, ja hidasta sitten hengitystäsi muutaman kierroksen ajan. Ahdistus helpottaa usein, kun ajatuksella on paikka minne mennä.",
     "privateLine": "Yksityinen sinulle.",
-    "tryGroundingInstead": "Kokeile maadoitusta sen sijaan"
+    "tryGroundingInstead": "Kokeile maadoitusta sen sijaan",
+    "kicker": "Minua ahdistaa · 3 lyhyttä askelta"
   },
   "numb": {
     "headingPlain": "Turtumus on suojaa.",
@@ -474,8 +611,9 @@
     "notePlaceholder": "Ei painetta. Yksi sana riittää.",
     "talkToThera": "Keskustele Theran kanssa",
     "thatsEnough": "Se riittää",
-    "done": "Pysyit sen kanssa. Se lasketaan.",
-    "howItWorks": "Turtumus on suojaava, ei ongelma, joka täytyy korjata nopeasti. Nämä ovat pieniä, painostuksettomia kehotteita kohti jonkin tuntemista uudelleen. Huomaa yksi asia, älä pakota mitään."
+    "done": "Tunnetta ei tarvitse pakottaa. Jos turtumus jatkuu, puhu terapeuttisi tai lääkärin kanssa.",
+    "howItWorks": "Turtumus on suojaava, ei ongelma, joka täytyy korjata nopeasti. Nämä ovat pieniä, painostuksettomia kehotteita kohti jonkin tuntemista uudelleen. Huomaa yksi asia, älä pakota mitään.",
+    "kicker": "Turta olo · 4 lyhyttä askelta"
   },
   "low": {
     "headingPlain": "Alavireisyys on sallittua.",
@@ -503,12 +641,13 @@
     "savedNote": "Tallennettu päiväkirjaasi, niin tämä päivä on osa sitä, mitä Theralink seuraa puolestasi.",
     "twoMinuteReset": "Kahden minuutin palautus",
     "seeJournal": "Katso päiväkirjaasi",
-    "howItWorks": "Painolastin nimeäminen, yhden pienen huolenpidon teon valitseminen ja sen muistaminen, mikä on aiemmin auttanut. Ei kohottaaksesi mielialaasi välittömästi, vain ollaksesi tänään itsesi todistaja."
+    "howItWorks": "Painolastin nimeäminen, yhden pienen huolenpidon teon valitseminen ja sen muistaminen, mikä on aiemmin auttanut. Ei kohottaaksesi mielialaasi välittömästi, vain ollaksesi tänään itsesi todistaja.",
+    "kicker": "Mieli maassa · 3 lyhyttä askelta"
   },
   "overthinking": {
     "headingPlain": "Mielesi pyörii kehässä.",
     "headingEmphasis": "Keskeytetään kierto.",
-    "subtitle": "Saa ajatukset ulos. Sitten katkaisemme kierteen.",
+    "subtitle": "Kirjoita ajatus ylös. Anna sitten keholle jotain tekemistä.",
     "quote": "Mikä on se ajatus, joka palaa jatkuvasti? Kirjoita se tähän. Saa se pois päästäsi ja paperille.",
     "placeholder": "Jatkuvasti ajattelen…",
     "circuitBreak": "Katkaise kierto. 60 sekuntia",
@@ -522,7 +661,7 @@
     "breakStep5": "Yksi pitkä uloshengitys. Istu takaisin alas.",
     "circuitBreakLabel": "kierron katkaisu",
     "thatsEnough": "se riittää",
-    "done": "Kierre on nyt katkaistu.",
+    "done": "Huomaa, tuntuuko ajatus yhtään erilaiselta.",
     "doneBody": "Jos se alkaa uudelleen, se on normaalia. Tiedät, miten se keskeytetään.",
     "writtenLabel": "Mitä kirjoitit",
     "saveForLater": "Tallenna tämä vain",
@@ -532,42 +671,53 @@
     "savedBody": "Sen ei tarvitse pysyä päässäsi juuri nyt. Palaa siihen, kun olet valmis.",
     "underneathHeading": "Kiitos, että menit syvemmälle.",
     "underneathBody": "Mitä ikinä löysitkin, se on tallennettu. Voit palata tähän milloin tahansa.",
-    "howItWorks": "Kirjoita se ylös saadaksesi sen pois päästäsi. Sitten, jos haluat, 60 sekunnin kierron katkaisu antaa keholle jotain fyysistä tehtävää kiertämisen sijaan. Kirjoittaminen ja harjoitus pysyvät molemmat saatavilla; ei kumpikaan sulje toista pois."
+    "howItWorks": "Kirjoita se ylös saadaksesi sen pois päästäsi. Sitten, jos haluat, 60 sekunnin kierron katkaisu antaa keholle jotain fyysistä tehtävää kiertämisen sijaan. Kirjoittaminen ja harjoitus pysyvät molemmat saatavilla; ei kumpikaan sulje toista pois.",
+    "kicker": "Liikaa ajatuksia · 3 lyhyttä askelta"
   },
   "overwhelmed": {
     "settleHeading": "Hidastetaan hengitys ensin.",
-    "offloadHeadingPlain": "Laske",
-    "offloadHeadingEmphasis": "joitain asioita",
+    "offloadHeadingPlain": "Mikä huutaa kovimmin",
+    "offloadHeadingEmphasis": "juuri nyt",
     "offloadHeadingTail": "tähän alas",
     "planHeading": "Aloita tästä.",
     "parkedHeading": "Se on laskettu alas.",
     "settleSubtitle": "Ei mitään päätettävää. Seuraa vain ympyrää.",
-    "offloadSubtitle": "Kirjoita, mikä painaa sinua. Theralink valitsee, mistä aloittaa.",
+    "offloadSubtitle": "Kirjoita ensin kovimmin huutava asia ja sitten kaikki muu, mitä mielessäsi on.",
     "breatheInLabel": "Hengitä sisään…",
     "hold": "Pidätä",
     "breatheOutLabel": "Hengitä ulos…",
     "skipAhead": "Ohita eteenpäin",
     "placeholder": "yksi asia omalla rivillään…",
     "addAnother": "Lisää toinen…",
-    "tellMeWhereToStart": "Kerro, mistä aloitan",
-    "orLeaveItDone": "Tai jätä se tähän ja ole valmis",
+    "tellMeWhereToStart": "Auta minua valitsemaan yksi",
+    "orLeaveItDone": "Jätä se tähän ja lopeta",
     "thinkingLabel": "Selvitetään, mikä yksi asia on tärkein…",
-    "theOneToHold": "Se, mitä kannatella tänään",
-    "yourNextStep": "Seuraava askelesi",
-    "okayStartThere": "Selvä, aloitan siitä",
+    "theOneToHold": "Aloita tästä",
+    "yourNextStep": "Ensimmäinen pieni askel",
+    "okayStartThere": "Aloitan siitä",
     "somethingElseWrite": "Jokin muu sen sijaan. kirjoita siitä",
     "backToList": "Takaisin listaan",
-    "parkedBody": "Sinun ei tarvitse ottaa mitään niistä takaisin käsittelyyn tänä iltana.",
+    "parkedBody": "Voit jättää kiireettömät asiat tähän toistaiseksi. Valitse, mihin jaksat tarttua, myös lepo tai tuki käyvät.",
     "pageMeta": {
       "title": "Laske joitain asioita alas. Theralink"
     },
     "fallback": {
-      "stepWithPick": "Anna viisi minuuttia ensimmäiselle pienelle osalle \"{{pick}}\". Ei muuta tänään.",
+      "stepWithPick": "Jos siitä tuntuu olevan hyötyä, kokeile pienintä osaa asiasta ”{{pick}}” kahden minuutin ajan. Voit lopettaa tai pyytää apua.",
       "stepDefault": "Juo lasi vettä, tee sitten se yksi asia, joka on jo edessäsi.",
       "why": "Pieni riittää juuri nyt."
     },
     "howItWorks": "Hidas, tahdistettu hengitys ensin, tahdistettuna ympyrän kasvamiseen ja kutistumiseen. Ei ajattelua vaadita. Sitten purat sen, mikä painaa sinua, ja autamme sinua valitsemaan vain yhden asian, josta aloittaa.",
-    "resumeTitle": "Olen kuormittunut"
+    "resumeTitle": "Olen kuormittunut",
+    "kicker": "Kaikki on liikaa · 3 lyhyttä askelta",
+    "restLine": "Kaikki muu voi odottaa. Lepokin lasketaan.",
+    "kickerTwo": "Kaikki on liikaa · 2 lyhyttä askelta",
+    "loudestLabel": "Kovimmin huutava asia",
+    "alsoLabel": "Myös mielessä",
+    "loudestPlaceholder": "Mikä tarvitsee sinua eniten?",
+    "alsoPlaceholder": "Jotain muuta…",
+    "ratherAnother": "Aloittaisitko mieluummin toisesta?",
+    "writeItOut": "Kirjoita se ulos sen sijaan",
+    "offloadStepName": "Mikä huutaa kovimmin juuri nyt?"
   },
   "spiralling": {
     "heading": "Hidastetaan tätä yhdessä",
@@ -578,10 +728,12 @@
     "roundLabel": "kierros {{round}}/{{target}}. napauta ympyrää saadaksesi lisää",
     "tryGrounding": "Kokeile maadoitusta sen sijaan",
     "talkToThera": "Keskustele Theran kanssa",
-    "done": "Se on {{target}} kierrosta.",
+    "done": "Pysähdy ja huomaa, miltä sinusta tuntuu.",
     "doneBody": "Huomaa hartiasi. Huomaa leukasi.",
     "howItWorks": "Tämä on 4-7-8-hengitys. Hengitä sisään 4 laskua, pidätä 7 laskua, hengitä ulos 8 laskua. Pitkä uloshengitys hidastaa sykettäsi ja kertoo keholle, että on turvallista lopettaa kierteessä oleminen.",
-    "line": "Ei mitään päätettävää. Seuraa vain ympyrää."
+    "line": "Ei mitään päätettävää. Seuraa vain ympyrää.",
+    "kicker": "Olen kierteessä · 1 minuutti",
+    "finish": "Lopeta"
   },
   "grief": {
     "heading": "Suru tulee aalloina, ei vaiheina",
@@ -594,9 +746,10 @@
     "breatheTitle": "Hengitä tämän aallon läpi",
     "breatheBody": "90 sekuntia hidasta, havainnoitua hengitystä.",
     "talkToThera": "Keskustele Theran kanssa",
-    "footer": "tai istu tässä. kynttilä riittää.",
+    "footer": "Tai vain istu tässä hetken.",
     "howItWorks": "Surua ei voi korjata, sen läpi voi vain kulkea. Valitse se, mikä tuntuu juuri nyt mahdolliselta. Istuminen muiston kanssa, sen kirjoittaminen, mitä et ehtinyt sanoa, tai vain hengittäminen minuutin ajan.",
-    "checkInCta": "Miltä minusta tuntuu nyt?"
+    "checkInCta": "Miltä minusta tuntuu nyt?",
+    "kicker": "Suru · 3 pientä asiaa"
   },
   "cant_sleep": {
     "headingPlain": "Yö on pitkittymässä.",
@@ -636,7 +789,8 @@
     "scanPart9": "jalkaterät",
     "done": "Se riittää tälle illalle.",
     "doneBody": "Anna silmiesi sulkeutua, kun ne haluavat.",
-    "howItWorks": "Kolme hidasta työkalua mielelle, joka ei suostu sammumaan: tahdistettu hengitys, kehämäisten ajatusten kirjoittaminen ylös, tai kehonskannaus, joka kulkee huomiosi läpi joka osan, kunnes se on tarpeeksi raskas levätäkseen."
+    "howItWorks": "Kolme hidasta työkalua mielelle, joka ei suostu sammumaan: tahdistettu hengitys, kehämäisten ajatusten kirjoittaminen ylös, tai kehonskannaus, joka kulkee huomiosi läpi joka osan, kunnes se on tarpeeksi raskas levätäkseen.",
+    "kicker": "Uni ei tule · 3 lyhyttä askelta"
   },
   "ground": {
     "sense5Name": "asiaa, jotka näet",
@@ -657,7 +811,8 @@
     "done": "Olet tässä.",
     "coldWater": "Kylmä vesi",
     "talkToThera": "Keskustele Theran kanssa",
-    "howItWorks": "5-4-3-2-1-tekniikka: nimeä 5 asiaa, jotka näet, 4 joita voit koskettaa, 3 jotka kuulet, 2 joita haistat, 1 jonka maistat. Tässä järjestyksessä. Aistien läpi kulkeminen vetää huomiosi pois päästäsi ja takaisin huoneeseen."
+    "howItWorks": "5-4-3-2-1-tekniikka: nimeä 5 asiaa, jotka näet, 4 joita voit koskettaa, 3 jotka kuulet, 2 joita haistat, 1 jonka maistat. Tässä järjestyksessä. Aistien läpi kulkeminen vetää huomiosi pois päästäsi ja takaisin huoneeseen.",
+    "kicker": "Maadoitus · 5 aistia"
   },
   "faraway": {
     "heading": "Löydetään tiesi takaisin, hitaasti",
@@ -677,7 +832,8 @@
     "stepProgress": "Vaihe {{current}}/{{total}}",
     "skipStep": "Ohita tämä vaihe",
     "continueStep": "Jatka",
-    "howItWorks": "Kolme pientä ankkuria takaisin huoneeseen: nimeä, missä olet, huomaa yksi asia, joka on yhä totta, ja kirjoita se ylös. Irtautuminen helpottaa, kun aisteillasi on jotain todellista, mihin tarttua."
+    "howItWorks": "Kolme pientä ankkuria takaisin huoneeseen: nimeä, missä olet, huomaa yksi asia, joka on yhä totta, ja kirjoita se ylös. Irtautuminen helpottaa, kun aisteillasi on jotain todellista, mihin tarttua.",
+    "kicker": "Kaukainen olo · {{count}} lyhyttä askelta"
   },
   "anger": {
     "menuHeadingPlain": "Viha on",
@@ -686,7 +842,7 @@
     "menuSubtitle": "sinun ei tarvitse olla rauhallinen. sinun täytyy olla turvassa.",
     "menuQuote": "Jokin ylitti rajan. Kehosi kertoo sinulle, että se oli tärkeää.",
     "moveTitle": "Liikuta sitä kehosi läpi",
-    "moveBody": "90 sekuntia. nyrkkejä, hengitystä, liikettä.",
+    "moveBody": "90 sekuntia lempeää liikettä, kevyttä hengitystä ja tilaa.",
     "writeTitle": "Kirjoita se, mitä et voi sanoa",
     "writeBody": "yksityistä. kukaan ei näe tätä.",
     "underneathTitle": "Mitä on alla?",
@@ -715,12 +871,13 @@
     "underneathWord6": "täyttymätön tarve",
     "namingEnough": "nimeäminen riittää. ei vastausta vaadita.",
     "howItWorks": "Vihan täytyy saada paikka, minne mennä, ennen kuin se voi puhua. Liikuta kehoasi 90 sekuntia, kirjoita suodattamatta, tai nimeä, mitä sen alla on. Kumpi tahansa tuntuu juuri nyt todemmalta.",
-    "imDone": "Olen valmis"
+    "imDone": "Olen valmis",
+    "kicker": "Olen vihainen · {{count}} lyhyttä askelta"
   },
   "lonely": {
     "headingPlain": "Yksinäisyys on todellinen kipu.",
     "headingEmphasis": "Ei teeskennellä sitä pois.",
-    "subtitle": "Jonkun kaipaaminen tarkoittaa, että yhteys oli tärkeä.",
+    "subtitle": "Yksinäisyyttä voi tuntea myös muiden seurassa. Voit valita sellaisen yhteyden muodon, johon jaksat tarttua.",
     "quote": "Et tarvitse huonetta täynnä ihmisiä. Vain yksi rehellinen asia sanottuna ääneen.",
     "writeLetterTitle": "Kirjoita lähettämätön kirje",
     "writeLetterBody": "Kenelle tahansa, jota todella kaipaat. Sitä ei koskaan tarvitse lähettää.",
@@ -733,10 +890,11 @@
     "talkToThera": "Keskustele Theran kanssa",
     "talkToTheraBody": "Ei korvaa todellista yhteyttä. Vain läsnäoloa juuri nyt.",
     "enoughForNow": "se riittää toistaiseksi",
-    "done": "Sanoit sen jossain. Se ei ole ei mitään.",
+    "done": "Yhteys voi alkaa yhdestä pienestä, turvallisesta askelesta.",
     "howItWorks": "Kolme askelta, otettuna yksi kerrallaan: kirjoita, mitä sanoisit jollekulle, vaikka ette koskaan lähettäisi sitä; tavoittele sitten yhtä pientä yhteyttä todellisessa elämässä; keskustele sitten siitä Theran kanssa, aina läsnä sen jälkeen. Ohita eteenpäin milloin tahansa tarvitset.",
     "stepProgress": "Vaihe {{current}}/{{total}}",
-    "skipStep": "Ohita tämä vaihe"
+    "skipStep": "Ohita tämä vaihe",
+    "kicker": "Yksinäinen olo · {{count}} lyhyttä askelta"
   },
   "panicky": {
     "headingPlain": "Kehosi hälyttää.",
@@ -756,22 +914,151 @@
     "closingQuote": "Aalto menee ohi. Se tekee aina niin.",
     "talkToThera": "Keskustele Theran kanssa",
     "needGrounding": "Tarvitsen maadoitusta",
-    "done": "Aalto menee ohi. Se tekee aina niin.",
-    "howItWorks": "Paniikki on kehon tila, ei ajattelun ongelma. Nämä kolme vaikuttavat suoraan kehoon: viilennä, tunne jalkasi maassa, ja hidasta sitten hengitystäsi, tässä järjestyksessä."
+    "done": "Huomaa, mitä tarvitset nyt. Rauhallisuutta ei tarvitse pakottaa.",
+    "howItWorks": "Miellyttävät tuntemukset ja lempeä hengitys voivat auttaa paniikin aikana. Ne ovat valinnaisia, eivät testi. Hakeudu kiireellisesti lääkäriin, jos oireet ovat uusia, voimakkaita tai epätavallisia."
   },
   "newMoments": {
     "skipStep": "Ohita tämä vaihe",
     "breatheIn": "Hengitä sisään",
     "breatheOut": "Hengitä ulos",
-    "next": "Seuraava"
+    "next": "Seuraava",
+    "talkToThera": "Keskustele Theran kanssa",
+    "skip": "Ohita",
+    "doneNext": "Valmis, seuraava",
+    "privateNote": "Jos olet yhteydessä terapeuttiin, hän näkee tämän, ja voit myöhemmin tehdä minkä tahansa merkinnän yksityiseksi. Jos et ole, vain sinä näet sen.",
+    "finish": "Päätä tämä Hetki",
+    "paused": "Voit lopettaa tähän. Harjoitusta ei tarvitse pakottaa.",
+    "secondsRemaining": "{{count}} sekuntia",
+    "saveFailed": "Sanasi ovat yhä tässä. Tallennus epäonnistui, yritä uudelleen.",
+    "notSavedGuest": "Jatka vain. Sanojasi ei tallenneta, koska et ole kirjautunut sisään.",
+    "journalNeedsAccount": "Päiväkirjasi säilytetään tililläsi, joten sinua pyydetään ensin kirjautumaan sisään.",
+    "kickerDone": "{{title}} · Valmis",
+    "kickerStep": "{{title}} · Vaihe {{current}}/{{total}}",
+    "kicker": "{{title}} · {{count}} lyhyttä askelta",
+    "returnDidNotHelp": "Viimeksi tästä ei ollut paljon apua, joten tänään askeleet ovat erilaiset, myös se, miten rauhoitat kehosi.",
+    "returnHelped": "Tervetuloa takaisin. Viimeksi tämä auttoi, joten rauhoittava osa pysyy samana ja loput ovat uusia.",
+    "returnNew": "Tervetuloa takaisin. Askeleet ovat tänään hieman erilaiset.",
+    "pickAny": "Valitse kaikki sopivat.",
+    "inYourWords": "Omin sanoin",
+    "ownPlaceholder": "Mitä se on sinulle?",
+    "somethingElse": "Jotain muuta",
+    "seconds": "sekuntia",
+    "continue": "Jatka",
+    "youDid": "Teit nämä:",
+    "ratherTalk": "Puhuisitko sen mieluummin läpi?"
   },
   "racing_heart": {
-    "step2Body": "Sisään 4. Ulos 8. Toista, kunnes aalto menee ohi."
+    "step2Body": "Sisään neljään, ulos kuuteen. Älä pidätä hengitystä. Lopeta, jos sinua huimaa.",
+    "headingPlain": "Sydämesi hakkaa.",
+    "headingEmphasis": "Hidastetaan sitä yhdessä.",
+    "subtitle": "Muutama lyhyt askel. Noin kaksi minuuttia.",
+    "safety": "Jos sinulla on rintakipua tai puristusta rinnassa, et saa henkeä tai tunnet pyörtyväsi, soita hätänumeroon nyt.",
+    "safetyLink": "Hae kiireellistä apua",
+    "howItWorks": "Sydämen hakkaaminen voi johtua stressistä, kofeiinista, liikunnasta, syömättömyydestä tai sairaudesta. Nämä askeleet auttavat kehoa rauhoittumaan. Ne eivät ole diagnoosi eivätkä korvaa lääkärin hoitoa.",
+    "step1Label": "Käsi rinnalle",
+    "step1Body": "Istu tuettuna ja tunne tuoli. Huomaa sydämenlyöntisi vain, jos se tuntuu sopivalta.",
+    "step3Body": "Anna hartioiden laskeutua. Irrota hampaat toisistaan. Avaa kädet.",
+    "finish": "Se hidastuu",
+    "done": "Pysähdy ja huomaa, miltä sinusta tuntuu, ilman että sydämen tarvitsee lyödä hitaammin."
   },
   "self_doubt": {
-    "finish": "se riittää toistaiseksi"
+    "finish": "se riittää toistaiseksi",
+    "headingPlain": "Epäiletkö itseäsi?",
+    "headingEmphasis": "Tarkistetaan ajatus.",
+    "subtitle": "Kirjoita se ylös, tarkista se ja vastaa sille sitten ystävällisesti.",
+    "howItWorks": "Itsensä epäily kuulostaa varmalta, mutta se on ajatus, ei tosiasia. Ylös kirjoittaminen tuo vähän etäisyyttä sinun ja sen välille, niin voit tarkistaa sen kuten tekisit läheisesi puolesta.",
+    "step1Label": "Mitä epäilys sanoo?",
+    "step1Body": "Kirjoita se sellaisena kuin se kuuluu päässäsi.",
+    "step1Placeholder": "En ole tarpeeksi hyvä…",
+    "step2Label": "Onko tämä tosiasia vai tunne?",
+    "step2Body": "Tunne on todellinen. Se ei ole todiste.",
+    "step3Label": "Mitä sanoisit ystävälle?",
+    "step3Body": "Miten vastaisit ystävälle, joka sanoisi näin?",
+    "step3Placeholder": "Sanoisin hänelle…",
+    "step4Label": "Yksi tekemäsi asia, joka lasketaan",
+    "step4Body": "Jotain, missä onnistuit tai mistä selvisit, olipa se kuinka pientä tahansa.",
+    "step4Placeholder": "Olen…",
+    "done": "Sinun ei tarvitse olla samaa mieltä epäilyksen kanssa."
   },
   "makeOwn": {
-    "getHelp": "Hae apua nyt"
+    "getHelp": "Hae apua nyt",
+    "talkToThera": "Keskustele Theran kanssa",
+    "headingEmphasis": "Hetki",
+    "label": "Mitä on meneillään?",
+    "submit": "Tee minulle askeleet",
+    "finish": "Päätä tämä Hetki",
+    "tileTitle": "Tee oma",
+    "kicker": "Tee oma",
+    "tileBody": "Puuttuuko sopiva? Kirjoita, mitä on meneillään.",
+    "title": "Puuttuuko sopiva? Tee oma Hetki",
+    "body": "Kirjoita, mitä on meneillään. Theralink tekee sitä varten lyhyet askeleet.",
+    "placeholder": "esim. Vuokranantaja haluaa minut ulos perjantaihin mennessä",
+    "metaTitle": "Tee oma Hetki",
+    "metaDescription": "Kirjoita, mitä on meneillään, ja saat siihen lyhyitä, käytännöllisiä askelia.",
+    "headingPlain": "Oma",
+    "building": "Askeleitasi kootaan…",
+    "unsafeTitle": "Tämä kuulostaa enemmältä kuin mitä Hetki pystyy kantamaan",
+    "unsafeBody": "Jos et ehkä ole turvassa, puhu nyt ihmiselle. Sinun ei tarvitse käydä tätä läpi yksin.",
+    "help": "Lause tai kaksi riittää. Theralink tekee sitä varten lyhyitä, käytännöllisiä askelia.",
+    "done": "Kävit sen läpi, askel kerrallaan.",
+    "fallback": {
+      "title": "Sinun Hetkesi",
+      "s1Label": "Mikä siinä on juuri nyt vaikeinta?",
+      "s1Body": "Sen nimeäminen auttaa valitsemaan oikean seuraavan askelen.",
+      "s1o1": "En tiedä, mitä tehdä",
+      "s1o2": "En voi vaikuttaa siihen",
+      "s1o3": "Se, miltä se minusta tuntuu",
+      "s1o4": "Joku toinen, joka liittyy asiaan",
+      "s2Label": "Osa, johon voit vaikuttaa",
+      "s2Body": "Vaikeassakin tilanteessa jokin osa on yleensä sinun liikutettavissasi. Kirjoita se osa.",
+      "s2Placeholder": "Voin tehdä jotain tälle osalle…",
+      "s3Label": "Pienin seuraava askelesi",
+      "s3Body": "Tee siitä niin pieni, että voit tehdä sen tänään alle kymmenessä minuutissa.",
+      "s3Placeholder": "Tänään aion…",
+      "s4Label": "Laita loput odottamaan",
+      "s4Body": "Ne osat, joita et voi muuttaa tänään, voivat odottaa. Valitse aika, jolloin palaat niihin, ja anna niiden olla siihen asti."
+    },
+    "topic": {
+      "askBody": "Sen nimeäminen auttaa valitsemaan oikean seuraavan askelen."
+    }
+  },
+  "settle": {
+    "continue": "Jatka",
+    "after": "Huomaa, miltä sinusta nyt tuntuu. Mitään tiettyä muutosta ei tarvita.",
+    "intro": "Ennen kuin lähdet, kolme hidasta hengitystä ympyrän mukana.",
+    "in": "Hengitä sisään…",
+    "out": "ja hitaasti ulos",
+    "count": "Hengitys {{n}}/{{total}}",
+    "skip": "Ohita hengitys"
+  },
+  "restless": {
+    "headingPlain": "Etkö pysty istumaan paikallasi?",
+    "headingEmphasis": "Käytetään se energia.",
+    "subtitle": "Liiku ensin ja valitse sitten yksi pieni asia tehtäväksi.",
+    "howItWorks": "Levottomuus on energiaa, jolla ei ole paikkaa minne mennä. Pieni tarkoituksellinen liike kuluttaa siitä osan, ja yhden seuraavan askelen nimeäminen antaa lopulle suunnan.",
+    "step1Label": "Ravistele käsiä",
+    "step1Body": "Ravistele käsiä ja käsivarsia kaksikymmentä sekuntia. Pienetkin liikkeet käyvät.",
+    "step2Label": "Työnnä seinää vasten",
+    "step2Body": "Paina kämmenet seinää vasten kymmenen sekunnin ajan ja päästä sitten irti. Enintään kolme kertaa. Ilman kipua.",
+    "step3Label": "Ota kymmenen hidasta askelta",
+    "step3Body": "Tunne, miten kumpikin jalka koskettaa lattiaa. Tai vain liikuttele varpaita.",
+    "step4Label": "Valitse yksi pieni seuraava askel",
+    "step4Body": "Jotain, minkä voit aloittaa viiden minuutin sisällä.",
+    "step4Placeholder": "Seuraavaksi aion…",
+    "finish": "Olen valmis",
+    "done": "Auttoiko liikkuminen? Jos ei, lepää tai ota yhteyttä johonkuhun."
+  },
+  "sensory_overload": {
+    "headingPlain": "Liian kovaa, liian kirkasta?",
+    "headingEmphasis": "Käännetään sitä pienemmälle.",
+    "subtitle": "Vähennä sitä, mitä aisteihisi tulee, aloittaen voimakkaimmasta.",
+    "howItWorks": "Kun ääntä, valoa tai liikettä on enemmän kuin aivot pystyvät käsittelemään, ne tulkitsevat sen uhaksi. Kun vähennät ärsykkeitä voimakkaimmasta alkaen, hermostosi saa rauhoittua.",
+    "step1Body": "Laske äänenvoimakkuutta tai himmennä valoja. Kuulokkeet auttavat.",
+    "step2Label": "Etsi hiljaisempi paikka",
+    "step2Body": "Toinen huone, kylpyhuone tai ulkoilma. Jos et voi siirtyä, käänny kohti tyhjää seinää.",
+    "step3Label": "Lepuuta silmiä",
+    "step3Body": "Sulje ne tai katso yhtä liikkumatonta kohdetta.",
+    "finish": "Nyt tuntuu hiljaisemmalta",
+    "done": "Pidä ympäristö rauhallisena niin kauan kuin tarvitset."
   }
 }

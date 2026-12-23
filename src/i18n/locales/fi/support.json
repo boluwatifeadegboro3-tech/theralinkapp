@@ -31,7 +31,8 @@
     },
     "transcribing": "Litteroidaan...",
     "listeningSpeakNow": "Kuunnellaan... puhu nyt",
-    "aiDisclaimer": "Theralink voi tehdä virheitä. Ei korvaa ammatillista hoitoa."
+    "aiDisclaimer": "Theralink voi tehdä virheitä. Ei korvaa ammatillista hoitoa.",
+    "messageLabel": "Viesti"
   },
   "chat": {
     "placeholder": "Viesti Theralle...",
@@ -64,7 +65,8 @@
     "timeoutDesc": "Ei vastausta vielä. Yritä uudelleen.",
     "retryHint": "Viesti ei mennyt perille. Yritä uudelleen.",
     "connectionIssue": "Yhteysongelma",
-    "deleteError": "Virhe keskustelun poistamisessa"
+    "deleteError": "Virhe keskustelun poistamisessa",
+    "upgradePlus": "Maksuttomat vastauksesi alkavat taas huomenna, tai hanki Thera Plus, niin saat enintään 1 000 päivässä."
   },
   "suggestions": {
     "title": "Ehdotetut aiheet",
@@ -285,6 +287,14 @@
     "body": "Osa kirjoittamastasi kuulostaa todella raskaalta. Sinun ei tarvitse kantaa sitä yksin: ihminen voi puhua kanssasi juuri nyt."
   },
   "remembered": {
-    "ask": "Miten se sujui?"
+    "ask": "Miten se sujui?",
+    "today": "Tänään",
+    "todayPlain": "tänään"
+  },
+  "theraDown": {
+    "write": "Kirjoita se ulos",
+    "moments": "Hetket",
+    "title": "Thera ei voi vastata juuri nyt",
+    "body": "Vika on meidän päässämme, et tehnyt mitään väärin. Viestisi on yhä alla olevassa kentässä. Nämä toimivat ilman Theraa:"
   }
 }

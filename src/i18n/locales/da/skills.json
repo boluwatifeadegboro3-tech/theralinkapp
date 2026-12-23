@@ -17,7 +17,7 @@
   },
   "card": {
     "practice": "Begynd at øve",
-    "duration": "{{minutes}} min",
+    "duration": "{{minutes}} min.",
     "practiced": "Du har øvet dette {{count}} gange",
     "lastPracticed": "Sidst øvet {{date}}",
     "confidence": "Tiltro: {{level}}/5"
@@ -95,7 +95,10 @@
       "social": "Mennesker"
     },
     "noMatch": "Ingen færdighed matcher det endnu.",
-    "clearSearch": "Ryd søgning"
+    "clearSearch": "Ryd søgning",
+    "start": "Start",
+    "progressOf": "{{count}} af {{total}}",
+    "minutes": "{{count}} min."
   },
   "toasts": {
     "practiceLoggedTitle": "Øvelse logget!",

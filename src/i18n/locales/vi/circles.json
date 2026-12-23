@@ -73,7 +73,7 @@
     "explainer": "Vòng kết nối là các buổi nhóm trực tiếp do người kiểm duyệt dẫn dắt. Một người kiểm duyệt được đào tạo sẽ bắt đầu và hướng dẫn mỗi buổi họp. Bạn sẽ thấy liên kết tham gia ngay khi trở thành thành viên.",
     "riskFlagNotice": "Quyền truy cập vào vòng kết nối tạm thời bị giới hạn. Vui lòng truy cập <link>trang Nhận trợ giúp</link>.",
     "couldNotLoadCircles": "Chúng tôi không thể tải các vòng kết nối vào lúc này. Có thể do kết nối của bạn hoặc hệ thống của chúng tôi đang gặp trục trặc.",
-    "noCirclesAvailable": "Hiện tại không có nhóm nào để tham gia. Hãy kiểm tra lại sau.",
+    "noCirclesAvailable": "Hiện chưa có nhóm nào đang mở. Nhóm mới được mở thường xuyên, hãy sớm quay lại nhé.",
     "tryAgain": "Thử lại",
     "allSessionsFull": "Tất cả buổi đã đầy",
     "allCirclesFullNotice": "Tất cả vòng kết nối cho chủ đề này hiện đã đầy. Tham gia danh sách chờ để được thông báo khi có chỗ trống hoặc khi có vòng kết nối mới được tạo.",
@@ -110,7 +110,38 @@
       "inviteDeclinedDesc": "Bạn đã được xóa khỏi danh sách chờ.",
       "reportSubmittedTitle": "Đã gửi báo cáo",
       "reportSubmittedDesc": "Cảm ơn bạn đã giúp giữ an toàn cho cộng đồng của chúng ta."
-    }
+    },
+    "back": "Quay lại",
+    "heroA": "Bạn không phải là",
+    "heroB": "người duy nhất.",
+    "heroSub": "Nhóm nhỏ, do người điều phối được đào tạo dẫn dắt.",
+    "noneJoined": "Bạn chưa tham gia nhóm nào.",
+    "howItWorks": "Nhóm hoạt động thế nào",
+    "how": [
+      {
+        "title": "Tham gia một nhóm",
+        "body": "Một nhóm nhỏ có trải nghiệm tương tự."
+      },
+      {
+        "title": "Gặp trực tiếp qua mạng",
+        "body": "Người điều phối mở đầu và dẫn dắt mỗi buổi."
+      },
+      {
+        "title": "Chỉ chia sẻ điều bạn muốn",
+        "body": "Chỉ lắng nghe cũng đủ rồi."
+      }
+    ],
+    "yourCircle": "Nhóm của bạn",
+    "findACircle": "Tìm một nhóm",
+    "topicFilter": "Chủ đề",
+    "allTopics": "Tất cả",
+    "zoneYours": "Giờ hiển thị theo múi giờ của bạn.",
+    "zoneOther": "Giờ hiển thị theo giờ {{zone}}.",
+    "weekly": "Họp hằng tuần",
+    "whatYouCover": "Nội dung sẽ đề cập",
+    "youreIn": "Bạn đã tham gia",
+    "tryAnotherTime": "Thử giờ khác",
+    "reportProblem": "Báo cáo vấn đề"
   },
   "communityRulesCard": {
     "title": "Quy tắc cộng đồng",
@@ -121,7 +152,8 @@
       "Không chào mời, spam hay lôi kéo ra ngoài nền tảng.",
       "Tuân theo chương trình và thời gian của buổi họp.",
       "Tôn trọng quyền riêng tư. Không chia sẻ thông tin cá nhân."
-    ]
+    ],
+    "summary": "{{n}} quy tắc mọi thành viên đều đồng ý"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Chương trình buổi họp: {{title}}",
@@ -140,13 +172,16 @@
     "remainingMinutes": "còn {{minutes}} phút"
   },
   "myCirclesSection": {
-    "heading": "Vòng kết nối của tôi",
+    "heading": "Nhóm của bạn",
     "activeMember": "Thành viên đang hoạt động",
     "scheduleTBC": "Lịch sẽ được thông báo sau",
     "dayPlural": "{{day}}",
     "joinSession": "Tham gia buổi họp",
-    "noLinkYet": "Chưa có liên kết",
-    "leave": "Rời khỏi"
+    "noLinkYet": "Liên kết chưa sẵn sàng",
+    "leave": "Rời khỏi",
+    "nextSession": "Buổi tiếp theo: {{when}}",
+    "people_one": "{{count}} người",
+    "people_other": "{{count}} người"
   },
   "circleCard": {
     "full": "Đã đầy",
@@ -162,8 +197,8 @@
     "selectIssueTypePlaceholder": "Chọn loại vấn đề",
     "issueHarassment": "Quấy rối",
     "issueInappropriateContent": "Nội dung không phù hợp",
-    "issueCrisisBehavior": "Hành vi khủng hoảng",
-    "issueRuleViolation": "Vi phạm quy tắc",
+    "issueCrisisBehavior": "Hành vi khủng hoảng / lời lẽ về tự làm hại bản thân",
+    "issueRuleViolation": "Vi phạm quy tắc hoặc ranh giới",
     "issueOther": "Khác",
     "additionalNotesLabel": "Ghi chú bổ sung (Không bắt buộc)",
     "additionalNotesPlaceholder": "Cung cấp thêm bối cảnh...",

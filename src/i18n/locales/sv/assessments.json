@@ -133,7 +133,8 @@
       "gad7": "Generalized Anxiety Disorder-7. Validerat mått på ångestens allvarlighetsgrad",
       "who5": "WHO:s välmåendeindex. Positivt psykologiskt välmående",
       "dass21": "DASS-21. Tre validerade delskalor i en övergripande bedömning"
-    }
+    },
+    "back": "Tillbaka"
   },
   "clinicalInfo": {
     "phq9": {

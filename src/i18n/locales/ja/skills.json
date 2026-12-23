@@ -95,7 +95,12 @@
       "social": "人間関係"
     },
     "noMatch": "該当するスキルが見つかりませんでした。",
-    "clearSearch": "検索をクリア"
+    "clearSearch": "検索をクリア",
+    "start": "開始",
+    "progressOf": "{{total}}中{{count}}",
+    "minutes": "{{count}}分",
+    "learned": "学習済み",
+    "practiseToday": "今日練習する"
   },
   "toasts": {
     "practiceLoggedTitle": "練習を記録しました！",

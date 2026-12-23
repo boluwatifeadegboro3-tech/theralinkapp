@@ -86,7 +86,10 @@
     "call999": "Soita 999",
     "footerDisclaimer": "Theralink ei tarjoa kriisitukea tai hätäinterventiota. Yllä luetelluilla hakemistoilla on omat vahvistusstandardinsa. Emme vastaa ulkoisten hakemistojen kautta löydetyistä terapeuteista.",
     "requiredField": "Pakollinen",
-    "enterValidEmail": "Anna kelvollinen sähköpostiosoite"
+    "enterValidEmail": "Anna kelvollinen sähköpostiosoite",
+    "back": "Takaisin",
+    "titlePlain": "Löydä terapeutti",
+    "tryAgain": "Yritä uudelleen"
   },
   "header": {
     "title": "Terapeutin portaali",
@@ -313,11 +316,16 @@
         "medications": "Nykyinen lääkitys",
         "safety": "Turvallisuuteen liittyvät seikat",
         "goals": "Terapian tavoitteet"
-      }
+      },
+      "age": "Ikä"
     },
     "notesAndPlan": "Työtila",
     "panel": {
-      "assignExercise": "Anna harjoitus"
+      "assignExercise": "Anna harjoitus",
+      "more": "Lisää",
+      "nextSession": "Seuraava istunto",
+      "copingPlan": "Selviytymissuunnitelma",
+      "exercisesDone": "{{done}}/{{total}} tehty"
     }
   },
   "invitationsPage": {
@@ -338,7 +346,8 @@
       "expired": "Vanhentunut",
       "cancelled": "Peruutettu"
     },
-    "kicker": "Terapeuttisi"
+    "kicker": "Terapeuttisi",
+    "back": "Takaisin"
   },
   "invitationPage": {
     "pageTitle": "Terapeutin kutsu · Theralink",
@@ -392,7 +401,9 @@
     "errorUnauthenticated": "Kirjaudu sisään hyväksyäksesi tämän kutsun.",
     "connectedToastTitle": "Yhdistetty",
     "connectedToastDescription": "Olet nyt yhteydessä terapeuttiisi.",
-    "yourTherapistLower": "terapeuttisi"
+    "yourTherapistLower": "terapeuttisi",
+    "back": "Takaisin",
+    "signIn": "Kirjaudu sisään"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "Asiakas",
@@ -483,7 +494,9 @@
     "instructionsPlaceholder": "Lisää asiakkaallesi erityisiä ohjeita...",
     "dueDateOptional": "Määräpäivä (valinnainen)",
     "cancel": "Peruuta",
-    "creating": "Luodaan…"
+    "creating": "Luodaan…",
+    "previewDue": "Määräaika {{date}}",
+    "edit": "Muokkaa"
   },
   "sessionNotes": {
     "title": "Istuntomuistiinpanot",
@@ -550,7 +563,9 @@
       "description": "Tämä asiakasta {{name}} koskeva muistiinpano on merkitty kriisi-istunnoksi. Voit lisäksi nostaa riskilipun, jotta se tarkistetaan hänen muiden riskihälytystensä yhteydessä — tai vain tallentaa muistiinpanon merkittynä.",
       "notNow": "Tallenna vain muistiinpano",
       "flagConcern": "Ilmaise huoli"
-    }
+    },
+    "saveNote": "Tallenna muistiinpano",
+    "typeShort": "Tyyppi"
   },
   "sessionPrep": {
     "title": "Tekoälyavusteinen istunnon valmistelu",
@@ -658,7 +673,8 @@
       "sessions": "Videoistunnot",
       "availability": "Saatavuus",
       "prep": "Istunnon valmistelu",
-      "activity": "Toiminta"
+      "activity": "Toiminta",
+      "nextSession": "Seuraava istunto"
     },
     "goals": {
       "title": "Hoitotavoitteet",
@@ -694,8 +710,12 @@
     },
     "exportSummary": "Vie yhteenveto",
     "sections": {
-      "copingPlanHint": "Vaikeampiin hetkiin"
-    }
+      "copingPlanHint": "Vaikeampiin hetkiin",
+      "copingPlan": "Selviytymissuunnitelma"
+    },
+    "more": "Lisää",
+    "message": "Viesti",
+    "newCount": "{{count}} uutta"
   },
   "availability": {
     "title": "Viikoittainen saatavuus",
@@ -874,7 +894,8 @@
     "shareLinkLabel": "Tai jaa kutsulinkkisi",
     "cancel": "Peruuta",
     "sending": "Lähetetään…",
-    "sendInvitation": "Lähetä kutsu"
+    "sendInvitation": "Lähetä kutsu",
+    "nameShort": "Nimi"
   },
   "betweenSessionActivity": {
     "statAssigned": "Annettu",
@@ -887,8 +908,11 @@
     "noAssignments": "Ei tehtäviä vielä.",
     "clientFallback": "Asiakas",
     "status": {
-      "done": "Valmis"
-    }
+      "done": "Valmis",
+      "notStarted": "Ei aloitettu",
+      "started": "Aloitettu"
+    },
+    "review": "Tarkistus"
   },
   "boundariesCard": {
     "heading": "Rajat ja istuntojen välinen malli",
@@ -945,7 +969,11 @@
       "from": "Alkaen",
       "to": "Asti",
       "timezoneNote": "Perustuu aikavyöhykkeeseesi ({{timezone}})."
-    }
+    },
+    "short": {
+      "weekly": "Viikoittain"
+    },
+    "saveChanges": "Tallenna muutokset"
   },
   "caseloadHealth": {
     "heading": "Asiakaskunnan tila",
@@ -1004,7 +1032,8 @@
     "theirNote": "Hänen viestinsä",
     "decline": "Hylkää",
     "accept": "Hyväksy",
-    "statusLabel": "Tila: {{status}}"
+    "statusLabel": "Tila: {{status}}",
+    "nameLabel": "Nimi"
   },
   "clientTimeline": {
     "title": "Asiakkaan aikajana",
@@ -1208,7 +1237,9 @@
     "cancelSession": "Peruuta istunto",
     "message": "Viesti",
     "copyLink": "Kopioi linkki",
-    "cancelProposal": "Peruuta ehdotus"
+    "cancelProposal": "Peruuta ehdotus",
+    "peopleTab": "Ihmiset",
+    "age": "Ikä"
   },
   "sessionSnapshotStrip": {
     "avgMood": "Keskim. mieliala",
@@ -1267,7 +1298,8 @@
     "copyLink": "Kopioi linkki",
     "linkCopied": "Linkki kopioitu",
     "linkCopiedBody": "Asiakkaasi voi avata tämän harjoituksen heti kirjauduttuaan sisään.",
-    "previewFrom": "Terapeutiltasi"
+    "previewFrom": "Terapeutiltasi",
+    "edit": "Muokkaa"
   },
   "therapistAdminView": {
     "title": "Ylläpito",
@@ -1352,7 +1384,8 @@
       "tasks": "Tehtävät",
       "workspace": "Työtila",
       "admin": "Laskutus ja tilaus",
-      "settings": "Asetukset"
+      "settings": "Asetukset",
+      "saved": "Tallennetut"
     },
     "navAriaLabel": "Terapeutin navigointi",
     "more": "Lisää",
@@ -1402,7 +1435,9 @@
     "dismissFailedTitle": "Hylkääminen epäonnistui",
     "filing": "Tallennetaan…",
     "applyAsNote": "Tallenna muistiinpanoksi",
-    "dismissAria": "Hylkää näkemys"
+    "dismissAria": "Hylkää näkemys",
+    "retry": "Yritä uudelleen",
+    "saved": "Tallennetut"
   },
   "therapistInviteLinkCard": {
     "loadFailedTitle": "Kutsulinkkiäsi ei voitu ladata",
@@ -1424,7 +1459,8 @@
     "share": "Jaa",
     "generateNewLink": "Luo uusi linkki",
     "toggleAria": "Näytä/piilota kutsulinkki",
-    "cardTitle": "Asiakkaan kutsulinkkisi"
+    "cardTitle": "Asiakkaan kutsulinkkisi",
+    "copy": "Kopioi"
   },
   "therapistLayout": {
     "clientDashboardAria": "Avaa asiakkaan kojelauta",
@@ -1440,7 +1476,9 @@
     "defaultClientName": "Asiakas",
     "noMessagesYet": "Ei viestejä vielä",
     "backAria": "Takaisin keskusteluihin",
-    "selectConversation": "Valitse keskustelu nähdäksesi viestit."
+    "selectConversation": "Valitse keskustelu nähdäksesi viestit.",
+    "all": "Kaikki",
+    "unread": "Lukematta"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1651,7 +1689,9 @@
     "markComplete": "Merkitse suoritetuksi",
     "completeAndAddNotes": "Suorita ja lisää muistiinpanot",
     "markNoShow": "Ei saapunut",
-    "markedNoShowTitle": "Istunto merkitty poissaoloksi"
+    "markedNoShowTitle": "Istunto merkitty poissaoloksi",
+    "today": "Tänään",
+    "tomorrow": "Huomenna"
   },
   "therapistSettingsView": {
     "title": "Asetukset",
@@ -1690,7 +1730,9 @@
   "therapistSidebar": {
     "groups": {
       "main": "Pää",
-      "manage": "Hallinta"
+      "manage": "Hallinta",
+      "today": "Tänään",
+      "insights": "Koosteet"
     },
     "items": {
       "dashboard": "Kojelauta",
@@ -1705,7 +1747,8 @@
       "analytics": "Analytiikka",
       "profile": "Profiili",
       "admin": "Laskutus ja tilaus",
-      "settings": "Asetukset"
+      "settings": "Asetukset",
+      "saved": "Tallennetut"
     },
     "ariaNeedsAttention": "{{label}}, {{count}} vaatii huomiota",
     "note": "Parempi hoito tuo valoisampia päiviä."
@@ -1737,7 +1780,10 @@
     "getStarted": "Aloita",
     "pro": "Pro",
     "proDesc": "Ei asiakasrajoja",
-    "bestValue": "Paras hinta-laatusuhde"
+    "bestValue": "Paras hinta-laatusuhde",
+    "yourPlan": "Suunnitelmasi",
+    "freeLimit": "Enintään 3 asiakasta",
+    "starterLimit": "Enintään 10 asiakasta"
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "Asiakasraja saavutettu",
@@ -1835,7 +1881,10 @@
     "openWorkspaceDesc": "Istuntomuistiinpanot, asialistat, kotitehtävät ja kliiniset työkalut yhdessä paikassa.",
     "defaultClientName": "Asiakas",
     "moodLabel": "Mieliala",
-    "stressLabel": "Stressi"
+    "stressLabel": "Stressi",
+    "unreadSr": "lukematta",
+    "review": "Tarkistus",
+    "quickNoteShort": "Pikamuistiinpano"
   },
   "sessionSavingsCard": {
     "footer": "Tämän yhteenvedon lukeminen = <1>~{{minutes}} minuuttia säästetty</1> istuntosi alussa.",
@@ -2195,7 +2244,8 @@
     "yearsLicensedLabel": "Lisensoituna vuosia",
     "awardsLabel": "Palkinnot",
     "publicationsLabel": "Julkaisut",
-    "feeRangeLabel": "Hintahaarukka"
+    "feeRangeLabel": "Hintahaarukka",
+    "memoryLinkTitle": "Mitä Thera muistaa"
   },
   "onboarding": {
     "meta": {
@@ -2444,6 +2494,9 @@
       "continue": "Jatka",
       "submitting": "Lähetetään…",
       "submitForReview": "Lähetä tarkistettavaksi"
+    },
+    "stages": {
+      "review": "Tarkistus"
     }
   },
   "signup": {
@@ -2909,12 +2962,55 @@
     "errorDesc": "Yritä uudelleen. Jos tämä jatkuu, ota yhteyttä tukeen."
   },
   "therapistSaved": {
-    "statusDone": "Valmis"
+    "statusDone": "Valmis",
+    "tabs": {
+      "all": "Kaikki",
+      "homework": "Kotitehtävät"
+    },
+    "unknownClient": "Asiakas",
+    "kinds": {
+      "quick": "Pikamuistiinpano"
+    },
+    "retry": "Yritä uudelleen",
+    "title": "Tallennetut",
+    "groupWeek": "Tämä viikko",
+    "detail": {
+      "type": "Tyyppi"
+    }
   },
   "therapistRow": {
     "notTaking": "Ei ota uusia asiakkaita"
   },
   "practiceSuggestions": {
-    "done": "Valmis"
+    "done": "Valmis",
+    "moment": "Hetki",
+    "exercise": "Harjoitus",
+    "notNow": "Ei nyt"
+  },
+  "matching": {
+    "back": "Takaisin",
+    "again": "Aloita alusta",
+    "skip": "Ohita"
+  },
+  "sharedEntries": {
+    "filterAll": "Kaikki",
+    "typeCheckin": "Tilannekatsaus",
+    "typeMoment": "Hetki",
+    "filterCheckins": "Tilannekatsaukset"
+  },
+  "assignmentReview": {
+    "due": "Määräaika {{date}}",
+    "types": {
+      "moment": "Hetki"
+    }
+  },
+  "sharedEntryDetail": {
+    "helpedAnswer": {
+      "yes": "Kyllä, auttoi",
+      "no": "Ei oikeastaan"
+    }
+  },
+  "therapistInsightsHub": {
+    "title": "Koosteet"
   }
 }

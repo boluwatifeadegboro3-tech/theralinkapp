@@ -95,7 +95,8 @@
       "social": "ผู้คน"
     },
     "noMatch": "ยังไม่พบทักษะที่ตรงกัน",
-    "clearSearch": "ล้างการค้นหา"
+    "clearSearch": "ล้างการค้นหา",
+    "start": "เริ่มต้น"
   },
   "toasts": {
     "practiceLoggedTitle": "บันทึกการฝึกฝนแล้ว!",

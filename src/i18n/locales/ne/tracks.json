@@ -38,14 +38,18 @@
       "parenting": "अभिभावकत्व",
       "pressure-and-overload": "Pressure and overload",
       "body-image-and-eating": "Body image and eating"
-    }
+    },
+    "commonQuestions": "धेरै सोधिने प्रश्नहरू",
+    "start": "सुरुवात",
+    "startHere": "यहाँबाट सुरु गर्नुहोस्"
   },
   "list": {
     "recommended": "तपाईंका लागि सिफारिस गरिएका",
     "allTracks": "सबै ट्र्याकहरू",
     "progress": "{{percent}}% पूरा",
     "modules": "{{count}} मोड्युलहरू",
-    "estimatedTime": "{{minutes}} मिनेट"
+    "estimatedTime": "{{minutes}} मिनेट",
+    "bug": "समस्या रिपोर्ट गर्नुहोस्"
   },
   "module": {
     "complete": "मोड्युल पूरा गर्नुहोस्",

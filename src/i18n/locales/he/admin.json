@@ -329,7 +329,8 @@
     "brand": "Theralink",
     "roleLabel": "ניהול",
     "dashboard": "לוח הבקרה",
-    "refreshAriaLabel": "רענון"
+    "refreshAriaLabel": "רענון",
+    "back": "חזרה"
   },
   "statsGrid": {
     "totalUsers": "סך המשתמשים",
@@ -361,7 +362,13 @@
     "activeFlag": "סימון פעיל",
     "user": "משתמש/ת",
     "resolve": "טיפול",
-    "noFlags": "לא נמצאו סימוני סיכון."
+    "noFlags": "לא נמצאו סימוני סיכון.",
+    "countsOnlyDescription": "ספירות בלבד. אף אדם לא מנטר את Theralink, ולכן סימונים בודדים לא מוצגים כאן. מטפל/ת שמחובר/ת רואה את הסימונים של הלקוחות שלו/ה.",
+    "last7Days": "7 הימים האחרונים",
+    "last30Days": "30 הימים האחרונים",
+    "bySourceCaption": "סימונים ב-30 הימים האחרונים לפי המקור שלהם",
+    "source": "מקור",
+    "count": "כמות"
   },
   "userCard": {
     "noNickname": "ללא כינוי",
@@ -1099,7 +1106,43 @@
     "intake": "צינור קליטת לקוחות",
     "nav": {
       "profileChanges": "שינויי פרופיל",
-      "supportTickets": "קריאות תמיכה"
+      "supportTickets": "קריאות תמיכה",
+      "today": "היום",
+      "overview": "סקירה",
+      "growth": "צמיחה",
+      "funnel": "משפך ההרשמה",
+      "whoUses": "מי משתמש בזה",
+      "people": "אנשים",
+      "users": "משתמשים",
+      "applications": "בקשות הצטרפות",
+      "verifications": "אימותים",
+      "pilot": "גישת פיילוט",
+      "waitlist": "רשימת המתנה",
+      "earlyAccess": "גישה מוקדמת",
+      "safety": "בטיחות ותמיכה",
+      "riskFlags": "סימוני סיכון",
+      "feedback": "משוב",
+      "errors": "שגיאות",
+      "moderators": "מנחים",
+      "content": "תוכן",
+      "circles": "מעגלים",
+      "tracks": "מסלולים",
+      "agendas": "סדרי יום",
+      "listings": "רישומים",
+      "system": "מערכת",
+      "featureSwitches": "מתגי תכונות"
+    },
+    "menuLabel": "אזורי ניהול",
+    "todayTitle": "היום",
+    "needsYou": "מחכה לכם",
+    "comingBack": "אנשים חוזרים?",
+    "needs": {
+      "applications": "בקשות לבדיקה",
+      "verification": "רישיונות לאימות",
+      "supportTickets": "קריאות תמיכה פתוחות",
+      "flags": "סימוני סיכון פתוחים",
+      "errors": "שגיאות חדשות היום",
+      "feedback": "משוב השבוע"
     }
   }
 }

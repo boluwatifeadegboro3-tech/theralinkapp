@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "Cuộc sống hằng ngày và bản thân", "subtitle": "Điều đồng hành cùng bạn hầu hết các ngày" },
-    "relationships": { "title": "Các mối quan hệ", "subtitle": "Những người định hình ngày của bạn" },
-    "loss_and_change": { "title": "Mất mát và thay đổi", "subtitle": "Điều gì đó đã để lại dấu ấn" },
-    "identity_and_meaning": { "title": "Bản dạng và giá trị bản thân", "subtitle": "Bạn là ai, bạn đang trở thành ai" },
-    "work_and_money": { "title": "Công việc, học tập và tiền bạc", "subtitle": "Áp lực bạn mang theo suốt tuần" },
-    "trauma_and_past": { "title": "Sang chấn và trải nghiệm khó khăn", "subtitle": "Những điều vẫn còn nặng nề" },
-    "parenthood": { "title": "Làm cha mẹ", "subtitle": "Gánh nặng nuôi dạy một ai đó" },
-    "big_life_moments": { "title": "Những thời khắc lớn trong đời", "subtitle": "Những chương đã thay đổi" },
-    "hidden_struggles": { "title": "Những cuộc chiến thầm lặng", "subtitle": "Những điều bạn giữ kín trong lòng" }
+    "daily_life_and_self": {
+      "title": "Cuộc sống hằng ngày và bản thân",
+      "subtitle": "Điều đồng hành cùng bạn hầu hết các ngày"
+    },
+    "relationships": {
+      "title": "Các mối quan hệ",
+      "subtitle": "Những người định hình ngày của bạn"
+    },
+    "loss_and_change": {
+      "title": "Mất mát và thay đổi",
+      "subtitle": "Điều gì đó đã để lại dấu ấn"
+    },
+    "identity_and_meaning": {
+      "title": "Bản dạng và giá trị bản thân",
+      "subtitle": "Bạn là ai, bạn đang trở thành ai"
+    },
+    "work_and_money": {
+      "title": "Công việc, học tập và tiền bạc",
+      "subtitle": "Áp lực bạn mang theo suốt tuần"
+    },
+    "trauma_and_past": {
+      "title": "Sang chấn và trải nghiệm khó khăn",
+      "subtitle": "Những điều vẫn còn nặng nề"
+    },
+    "parenthood": {
+      "title": "Làm cha mẹ",
+      "subtitle": "Gánh nặng nuôi dạy một ai đó"
+    },
+    "big_life_moments": {
+      "title": "Những thời khắc lớn trong đời",
+      "subtitle": "Những chương đã thay đổi"
+    },
+    "hidden_struggles": {
+      "title": "Những cuộc chiến thầm lặng",
+      "subtitle": "Những điều bạn giữ kín trong lòng"
+    },
+    "anxiety_and_fear": {
+      "title": "Lo âu và sợ hãi",
+      "subtitle": "Điều khiến bạn lo âu"
+    },
+    "health_and_body": {
+      "title": "Sức khỏe và cơ thể",
+      "subtitle": "Cơ thể đang ảnh hưởng đến bạn thế nào"
+    },
+    "habits_and_coping": {
+      "title": "Thói quen và cách ứng phó",
+      "subtitle": "Cách ứng phó bạn muốn thay đổi"
+    },
+    "belonging_and_identity": {
+      "title": "Sự thuộc về và bản sắc",
+      "subtitle": "Bạn là ai giữa thế giới"
+    }
   },
   "items": {
     "mind_wont_switch_off": "Tâm trí tôi luôn bận rộn và không chịu dừng lại",
@@ -102,6 +145,30 @@
     "alone_in_this": "Tôi cảm thấy đơn độc trong chuyện này",
     "pretending_im_fine": "Tôi đang giả vờ rằng mình ổn",
     "scared_to_be_judged": "Tôi sợ bị phán xét",
-    "thoughts_that_scare_me": "Tôi có những suy nghĩ khiến tôi sợ hãi"
+    "thoughts_that_scare_me": "Tôi có những suy nghĩ khiến tôi sợ hãi",
+    "panic_attacks": "Tôi bị các cơn hoảng loạn",
+    "health_worries": "Tôi lo nhiều về sức khỏe của mình",
+    "social_situations_anxious": "Các tình huống giao tiếp làm tôi lo âu",
+    "on_edge_most_of_time": "Tôi hầu như lúc nào cũng căng như dây đàn",
+    "avoid_what_scares_me": "Tôi tránh những điều làm tôi sợ",
+    "afraid_something_bad": "Tôi sợ điều gì đó tồi tệ sẽ xảy ra",
+    "long_term_illness_or_pain": "Tôi sống với một bệnh hoặc cơn đau lâu dài",
+    "body_working_against_me": "Tôi thấy như cơ thể đang chống lại mình",
+    "recovering_from_illness": "Tôi đang hồi phục sau bệnh hoặc chấn thương",
+    "eating_hard_to_manage": "Tôi thấy khó kiểm soát việc ăn uống",
+    "tired_all_the_time": "Tôi lúc nào cũng mệt",
+    "hormones_affecting_mood": "Nội tiết tố hoặc mãn kinh đang ảnh hưởng đến tâm trạng của tôi",
+    "drinking_more_than_id_like": "Tôi đang uống rượu bia nhiều hơn mức mình muốn",
+    "cant_stop_scrolling": "Tôi không ngừng lướt điện thoại được",
+    "food_to_cope": "Tôi dùng việc ăn để đối phó",
+    "habit_to_break": "Tôi đã hình thành một thói quen mà tôi muốn bỏ",
+    "keep_putting_off": "Tôi cứ trì hoãn mọi việc",
+    "hurt_myself_when_too_much": "Tôi tự làm đau mình khi mọi thứ quá sức",
+    "dont_belong_anywhere": "Tôi không cảm thấy mình thuộc về nơi nào",
+    "racism_or_discrimination": "Tôi từng bị phân biệt chủng tộc hoặc đối xử bất công",
+    "far_from_home": "Tôi sống xa nhà hoặc xa gia đình",
+    "might_be_neurodivergent": "Tôi nghĩ mình có thể thuộc nhóm đa dạng thần kinh (ADHD, tự kỷ)",
+    "diagnosed_adhd_or_autism": "Tôi đã được chẩn đoán mắc ADHD hoặc tự kỷ",
+    "feel_different": "Tôi thấy mình khác với mọi người xung quanh"
   }
 }

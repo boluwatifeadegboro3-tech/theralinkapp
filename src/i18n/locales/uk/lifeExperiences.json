@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "Повсякденне життя і ти", "subtitle": "Що супроводжує тебе більшість днів" },
-    "relationships": { "title": "Стосунки", "subtitle": "Люди, які формують твої дні" },
-    "loss_and_change": { "title": "Втрата і зміни", "subtitle": "Щось, що залишило слід" },
-    "identity_and_meaning": { "title": "Ідентичність і самооцінка", "subtitle": "Хто ти є, ким ти стаєш" },
-    "work_and_money": { "title": "Робота, навчання і гроші", "subtitle": "Тиск, який ти несеш протягом тижня" },
-    "trauma_and_past": { "title": "Травма і важкий досвід", "subtitle": "Речі, які досі важать" },
-    "parenthood": { "title": "Батьківство", "subtitle": "Тягар виховання когось" },
-    "big_life_moments": { "title": "Великі життєві моменти", "subtitle": "Розділи, що змінилися" },
-    "hidden_struggles": { "title": "Приховані боротьби", "subtitle": "Речі, які ти тримаєш у собі" }
+    "daily_life_and_self": {
+      "title": "Повсякденне життя і ти",
+      "subtitle": "Що супроводжує тебе більшість днів"
+    },
+    "relationships": {
+      "title": "Стосунки",
+      "subtitle": "Люди, які формують твої дні"
+    },
+    "loss_and_change": {
+      "title": "Втрата і зміни",
+      "subtitle": "Щось, що залишило слід"
+    },
+    "identity_and_meaning": {
+      "title": "Ідентичність і самооцінка",
+      "subtitle": "Хто ти є, ким ти стаєш"
+    },
+    "work_and_money": {
+      "title": "Робота, навчання і гроші",
+      "subtitle": "Тиск, який ти несеш протягом тижня"
+    },
+    "trauma_and_past": {
+      "title": "Травма і важкий досвід",
+      "subtitle": "Речі, які досі важать"
+    },
+    "parenthood": {
+      "title": "Батьківство",
+      "subtitle": "Тягар виховання когось"
+    },
+    "big_life_moments": {
+      "title": "Великі життєві моменти",
+      "subtitle": "Розділи, що змінилися"
+    },
+    "hidden_struggles": {
+      "title": "Приховані боротьби",
+      "subtitle": "Речі, які ти тримаєш у собі"
+    },
+    "anxiety_and_fear": {
+      "title": "Тривога та страх",
+      "subtitle": "Що викликає у вас тривогу"
+    },
+    "health_and_body": {
+      "title": "Здоров'я і тіло",
+      "subtitle": "Як ваше тіло на вас впливає"
+    },
+    "habits_and_coping": {
+      "title": "Звички та способи справлятися",
+      "subtitle": "Способи справлятися, які ви хочете змінити"
+    },
+    "belonging_and_identity": {
+      "title": "Приналежність та ідентичність",
+      "subtitle": "Хто ви у світі"
+    }
   },
   "items": {
     "mind_wont_switch_off": "Мій розум зайнятий і не вимикається",
@@ -102,6 +145,30 @@
     "alone_in_this": "Я почуваюся самотнім/ою в цьому",
     "pretending_im_fine": "Я вдаю, що зі мною все гаразд",
     "scared_to_be_judged": "Я боюся, що мене осудять",
-    "thoughts_that_scare_me": "У мене є думки, які мене лякають"
+    "thoughts_that_scare_me": "У мене є думки, які мене лякають",
+    "panic_attacks": "У мене бувають панічні атаки",
+    "health_worries": "Я дуже хвилююся за своє здоров'я",
+    "social_situations_anxious": "Соціальні ситуації викликають у мене тривогу",
+    "on_edge_most_of_time": "Я майже постійно в напрузі",
+    "avoid_what_scares_me": "Я уникаю того, що мене лякає",
+    "afraid_something_bad": "Я боюся, що станеться щось погане",
+    "long_term_illness_or_pain": "Я живу з тривалою хворобою чи болем",
+    "body_working_against_me": "Здається, моє тіло працює проти мене",
+    "recovering_from_illness": "Я відновлююся після хвороби чи травми",
+    "eating_hard_to_manage": "Мені важко давати раду харчуванню",
+    "tired_all_the_time": "Я весь час відчуваю втому",
+    "hormones_affecting_mood": "Гормони чи менопауза впливають на мій настрій",
+    "drinking_more_than_id_like": "Я п'ю більше, ніж мені хотілося б",
+    "cant_stop_scrolling": "Я не можу припинити гортати стрічку",
+    "food_to_cope": "Я використовую їжу, щоб справлятися",
+    "habit_to_break": "У мене з'явилася звичка, якої я хочу позбутися",
+    "keep_putting_off": "Я постійно все відкладаю",
+    "hurt_myself_when_too_much": "Я завдаю собі шкоди, коли всього стає занадто",
+    "dont_belong_anywhere": "Мені здається, що я ніде не на своєму місці",
+    "racism_or_discrimination": "Мені доводиться стикатися з расизмом чи дискримінацією",
+    "far_from_home": "Я живу далеко від дому чи родини",
+    "might_be_neurodivergent": "Я думаю, що, можливо, маю нейровідмінність (РДУГ, аутизм)",
+    "diagnosed_adhd_or_autism": "У мене діагностовано РДУГ або аутизм",
+    "feel_different": "Я відчуваю, що відрізняюся від людей навколо"
   }
 }

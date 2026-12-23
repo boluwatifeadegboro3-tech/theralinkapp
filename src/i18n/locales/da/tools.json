@@ -319,6 +319,59 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "come-back-to-now": {
+            "title": "Vend tilbage til rummet"
+          },
+          "low-mood-lift": {
+            "title": "Let et tungt humør"
+          },
+          "cant-sleep-settle": {
+            "title": "Fald til ro før søvnen"
+          },
+          "pressure-feeling-stuck": {
+            "title": "Føler sig fastlåst",
+            "description": "Bevæg dig lidt, og find ét næste skridt"
+          },
+          "pressure-starting-again": {
+            "title": "At starte forfra",
+            "description": "Kom op igen efter et tilbageslag, med venlighed"
+          },
+          "pressure-not-enough": {
+            "title": "Gør ikke nok",
+            "description": "Tæl det, du har gjort, og sæt grænsen for, hvad der er nok i dag"
+          },
+          "pressure-all-or-nothing": {
+            "title": "Alt eller intet-tænkning",
+            "description": "Find en mellemvej mellem perfekt og meningsløst"
+          },
+          "pressure-control-everything": {
+            "title": "At prøve at styre alt",
+            "description": "Sortér det, du kan styre, fra det, du kan lade være"
+          },
+          "pressure-fear-of-failure": {
+            "description": "Dæmp frygten, og tag ét lillebitte, modigt skridt"
+          },
+          "pressure-rest-guilt": {
+            "description": "Giv dig selv lov til at hvile ordentligt"
+          },
+          "pressure-disappointing-people": {
+            "description": "Få ro på bekymringen, og vælg, hvad der er dit at bære"
+          },
+          "pressure-too-hard-on-yourself": {
+            "description": "Svar din indre kritiker, som du ville svare en ven"
+          },
+          "pressure-overthinking-exhaustion": {
+            "description": "Giv dit travle sind et sted at lægge tingene"
+          },
+          "pressure-asking-for-help": {
+            "description": "Vælg, hvem du vil spørge, og hvilke ord du vil bruge"
+          },
+          "pressure-life-figured-out": {
+            "description": "Let presset fra tidslinjen, og find dit næste skridt"
+          },
+          "sensory-reset": {
+            "title": "For meget larm eller lys"
           }
         }
       },
@@ -406,6 +459,11 @@
         "subtitle": "Smerten er ægte, historien er ikke altid sand",
         "info": "Skil, hvad der faktisk skete, fra historien dit sind fortæller dig om, hvad det betyder."
       }
+    },
+    "assignmentKind": {
+      "moment": "Øjeblik",
+      "practice": "Øvelse",
+      "writing": "Tekster"
     }
   },
   "habitTracker": {
@@ -1841,8 +1899,8 @@
   },
   "stabilitySprint": {
     "meta": {
-      "title": "7-dages stabilitetssprint",
-      "description": "Byg dit fundament for psykisk sundhed på 7 dage"
+      "title": "En uge til at komme videre",
+      "description": "Et valgfrit 7-dages kursus: ét spørgsmål og ét praktisk skridt om dagen."
     },
     "dashboard": "Dashboard",
     "back": "Tilbage",
@@ -1897,6 +1955,9 @@
         "title": "Fremskridtsreflektion",
         "subtitle": "Gennemgå din uge, og fejr"
       }
+    },
+    "plain": {
+      "backHome": "Tilbage til Hjem"
     }
   },
   "toolkitPage": {
@@ -1923,7 +1984,9 @@
     "skillsHeading": "Færdigheder",
     "skillsIntro": "Ting, du øver mere end én gang. De kræver gentagelse frem for en enkelt omgang, og de bliver nemmere, hver gang du kommer tilbage.",
     "mainAriaLabel": "Værktøjskasse",
-    "skillMeta": "{{duration}} min · øv igen"
+    "skillMeta": "{{duration}} min · øv igen",
+    "titlePlain": "Værktøjskasse",
+    "tabExercises": "Øvelser"
   },
   "saveAsMoment": {
     "button": "Gør til en Moment-reflektion",
@@ -2023,6 +2086,7 @@
       "grief": "Sorg og tab",
       "sleep": "Søvn",
       "burnout": "Arbejdsudbrændthed"
-    }
+    },
+    "all": "Alle"
   }
 }

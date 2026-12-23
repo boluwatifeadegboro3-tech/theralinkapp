@@ -579,5 +579,16 @@
       "disableFailedTitle": "לא ניתן היה לכבות",
       "disabledTitle": "האימות הדו-שלבי כובה"
     }
+  },
+  "privacyPage": {
+    "title": "פרטיות",
+    "checkIns": "צ'ק-אינים",
+    "practices": "כתיבה ותרגולים",
+    "moments": "רגעים שנשמרו",
+    "momentsBody": "דברים שלכדתם כדי לזכור"
+  },
+  "theraPlus": {
+    "notNow": "להשאיר",
+    "yourPlan": "התוכנית שלכם"
   }
 }

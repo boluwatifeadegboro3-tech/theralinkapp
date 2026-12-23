@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Rehberli Parkurlar",
+    "title": "Programım",
     "backToDashboard": "Gösterge Paneli"
   },
   "list": {
@@ -8,7 +8,33 @@
     "allTracks": "Tüm Parkurlar",
     "progress": "%{{percent}} tamamlandı",
     "modules": "{{count}} modül",
-    "estimatedTime": "{{minutes}} dk"
+    "estimatedTime": "{{minutes}} dk",
+    "bug": "Sorun bildir",
+    "organisation": "Kurum",
+    "privacySafety": "Gizlilik ve güvenlik",
+    "helpGroup": "Yardım",
+    "therapist": "Terapist",
+    "help": "Yardım ve destek",
+    "dark": "Koyu",
+    "system": "Otomatik",
+    "light": "Açık",
+    "large": "Büyük",
+    "small": "Küçük",
+    "normal": "Normal",
+    "appearance": "Görünüm ve metin boyutu",
+    "tone": "Thera nasıl konuşsun",
+    "suggestions": "Kişiselleştirilmiş öneriler",
+    "privacy": "Gizlilik ve veriler",
+    "location": "Konum ve saat dilimi",
+    "delete": "Hesabı sil",
+    "subtitle": "Theralink'i kendine göre ayarla.",
+    "yourApp": "Uygulaman",
+    "appearanceShort": "Görünüm",
+    "textSize": "Metin boyutu",
+    "yourCare": "Bakımın",
+    "therapistValue": "Bağlan veya davet et",
+    "organisationValue": "Kodla katıl",
+    "feedback": "Geri bildirim gönder"
   },
   "module": {
     "complete": "Modülü tamamla",
@@ -88,10 +114,47 @@
       "self-esteem": "Benlik saygısı",
       "boundaries": "Sınırlar",
       "grief": "Yas",
-      "healthy-habits": "Sağlıklı alışkanlıklar"
+      "healthy-habits": "Sağlıklı alışkanlıklar",
+      "trauma-informed": "Travmaya duyarlı destek",
+      "loneliness": "Yalnızlık",
+      "life-transitions": "Hayat geçişleri",
+      "work-and-money": "İş ve para",
+      "identity-and-meaning": "Kimlik ve anlam",
+      "parenting": "Ebeveynlik",
+      "pressure-and-overload": "Baskı ve aşırı yük",
+      "body-image-and-eating": "Beden imajı ve yeme",
+      "neurodivergence": "Nöroçeşitlilik",
+      "addiction-and-recovery": "Bağımlılık ve iyileşme"
     },
     "backAriaLabel": "Geri",
-    "programsTitle": "Programlar"
+    "programsTitle": "Programlar",
+    "themes": {
+      "more": "Daha fazla"
+    },
+    "commonQuestions": "Sık sorulan sorular",
+    "start": "Başlayın",
+    "startHere": "Buradan başla",
+    "saved": "Kaydedilenler",
+    "tryAgain": "Tekrar dene",
+    "pickedTitle": "Senin için seçildi",
+    "pickedChose": "Seçtiğin: {{label}}",
+    "pickedSignup": "Kaydından",
+    "pickedMoments": "Anlarından",
+    "pickedReads": "Senin için seçilen okumalar",
+    "pickedWrote": "Bu hafta {{label}} hakkında yazdın",
+    "save": "Kaydet",
+    "minRead": "{{count}} dk okuma",
+    "inShort": "Kısaca",
+    "lastReviewed": "Son inceleme",
+    "tryThisNow": "Şimdi bunu dene",
+    "couldNotLoad": "Bu okuma yüklenemedi. Bağlantını kontrol edip tekrar dene.",
+    "relatedReads": "İlgili okumalar",
+    "subtitlePlain": "Kısa okumalar ve kurslar.",
+    "firstWeekKicker": "7 gün · İsteğe bağlı",
+    "weekCourseTitle": "Takıldığın yerden çıkmak için bir hafta",
+    "weekCourseDescription": "Yedi gün boyunca her gün bir soru ve bir pratik adım. Kendi hızında ilerle.",
+    "searching": "Aranıyor…",
+    "startHereReads": "Başlangıç okumaları"
   },
   "bookmarkButton": {
     "removedToast": "Favorilerden kaldırıldı",
@@ -118,7 +181,10 @@
     "breatheIn": "Nefes alın...",
     "noPressure": "Baskı yok. İstediğiniz zaman kapatın.",
     "hold": "Tutun...",
-    "breatheOut": "Nefes verin..."
+    "breatheOut": "Nefes verin...",
+    "finish": "Bitir",
+    "stepOf": "Adım {{current}}/{{total}}",
+    "nextStep": "Sonraki adım"
   },
   "lessonCard": {
     "ttsPurposePrefix": "Amaç: {{purpose}}. ",
@@ -131,7 +197,8 @@
     "ttsExercisePrefix": " Egzersiz: {{name}}. ",
     "ariaPauseAudio": "Sesi duraklat",
     "exerciseLabel": "Egzersiz",
-    "instructionsLabel": "Talimatlar"
+    "instructionsLabel": "Talimatlar",
+    "optionalPractice": "İsteğe bağlı pratik"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -159,7 +226,8 @@
     "next": "Sonraki",
     "estimatedDuration": "~5 dk",
     "pause": "Duraklat",
-    "listen": "Dinle"
+    "listen": "Dinle",
+    "references": "Kaynaklar ve ek okumalar"
   },
   "moduleFeedback": {
     "question": "Bu bugün yardımcı oldu mu?",
@@ -174,7 +242,9 @@
     "completed": "Tamamlandı",
     "markAsComplete": "Tamamlandı Olarak İşaretle",
     "trackLessonProgress": "{{trackName}} · Ders {{current}} / {{total}}",
-    "practiceWithGuidance": "Rehberli Pratik Yap (2 dk)"
+    "practiceWithGuidance": "Rehberli Pratik Yap (2 dk)",
+    "completeAndContinue": "Modülü tamamla ve devam et",
+    "finishLessonsFirst": "Bu modülü bitirmek için tüm dersleri oku."
   },
   "outcomeStatement": {
     "position": {

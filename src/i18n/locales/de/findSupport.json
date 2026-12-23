@@ -48,6 +48,9 @@
         "psychologyTodayWorldwide": "Regionsauswahl für Großbritannien, USA, Kanada, Australien, Irland und mehr.",
         "findAHelpline": "Kostenlose, vertrauliche Hilfetelefone in über 130 Ländern."
       }
-    }
+    },
+    "compactHeading": "Verzeichnisse: {{place}}",
+    "opensNewTab": "(öffnet in neuem Tab)",
+    "otherCountries": "Andere Länder"
   }
 }

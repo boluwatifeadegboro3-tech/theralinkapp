@@ -329,7 +329,8 @@
     "brand": "Theralink",
     "roleLabel": "Administrator",
     "dashboard": "Dashboard",
-    "refreshAriaLabel": "Opdater"
+    "refreshAriaLabel": "Opdater",
+    "back": "Tilbage"
   },
   "statsGrid": {
     "totalUsers": "Brugere i alt",
@@ -348,9 +349,9 @@
   "roleFilterBar": {
     "all": "Alle ({{count}})",
     "users": "Brugere ({{count}})",
-    "mods": "Mods ({{count}})",
+    "mods": "Moderatorer ({{count}})",
     "therapists": "Terapeuter ({{count}})",
-    "enterprise": "Enterprise ({{count}})",
+    "enterprise": "Virksomheder ({{count}})",
     "partners": "Partnere ({{count}})",
     "admins": "Administratorer ({{count}})"
   },
@@ -361,7 +362,13 @@
     "activeFlag": "Aktiv markering",
     "user": "Bruger",
     "resolve": "Løs",
-    "noFlags": "Ingen risikomarkeringer fundet."
+    "noFlags": "Ingen risikomarkeringer fundet.",
+    "countsOnlyDescription": "Kun antal. Theralink overvåges ikke af en person, så de enkelte markeringer vises ikke her. En tilknyttet terapeut ser sine egne klienters markeringer.",
+    "last7Days": "Seneste 7 dage",
+    "last30Days": "Seneste 30 dage",
+    "bySourceCaption": "Markeringer de seneste 30 dage fordelt på, hvor de kom fra",
+    "source": "Kilde",
+    "count": "Antal"
   },
   "userCard": {
     "noNickname": "Intet kaldenavn",
@@ -1099,7 +1106,43 @@
     "intake": "Klientindtagspipeline",
     "nav": {
       "profileChanges": "Profilændringer",
-      "supportTickets": "Supportsager"
+      "supportTickets": "Supportsager",
+      "today": "I dag",
+      "overview": "Oversigt",
+      "growth": "Vækst",
+      "funnel": "Tilmeldingstragt",
+      "whoUses": "Hvem bruger det",
+      "people": "Personer",
+      "users": "Brugere",
+      "applications": "Ansøgninger",
+      "verifications": "Verificeringer",
+      "pilot": "Pilotadgang",
+      "waitlist": "Venteliste",
+      "earlyAccess": "Tidlig adgang",
+      "safety": "Sikkerhed og support",
+      "riskFlags": "Risikomarkeringer",
+      "feedback": "Feedback",
+      "errors": "Fejl",
+      "moderators": "Moderatorer",
+      "content": "Indhold",
+      "circles": "Cirkler",
+      "tracks": "Forløb",
+      "agendas": "Dagsordener",
+      "listings": "Profilopslag",
+      "system": "System",
+      "featureSwitches": "Funktionskontakter"
+    },
+    "menuLabel": "Administrationssektioner",
+    "todayTitle": "I dag",
+    "needsYou": "Kræver din handling",
+    "comingBack": "Kommer folk igen?",
+    "needs": {
+      "applications": "Ansøgninger til gennemgang",
+      "verification": "Autorisationer til bekræftelse",
+      "supportTickets": "Åbne supportsager",
+      "flags": "Åbne risikomarkeringer",
+      "errors": "Nye fejl i dag",
+      "feedback": "Feedback i denne uge"
     }
   }
 }

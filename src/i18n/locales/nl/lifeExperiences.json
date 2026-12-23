@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "Het dagelijks leven en jij", "subtitle": "Wat de meeste dagen met je meegaat" },
-    "relationships": { "title": "Relaties", "subtitle": "De mensen die je dagen vormgeven" },
-    "loss_and_change": { "title": "Verlies en verandering", "subtitle": "Iets dat een spoor heeft achtergelaten" },
-    "identity_and_meaning": { "title": "Identiteit en eigenwaarde", "subtitle": "Wie je bent, wie je aan het worden bent" },
-    "work_and_money": { "title": "Werk, studie en geld", "subtitle": "De druk die je door de week heen draagt" },
-    "trauma_and_past": { "title": "Trauma en moeilijke ervaringen", "subtitle": "Dingen die nog steeds zwaar wegen" },
-    "parenthood": { "title": "Ouderschap", "subtitle": "De last van iemand grootbrengen" },
-    "big_life_moments": { "title": "Grote levensmomenten", "subtitle": "Hoofdstukken die zijn verschoven" },
-    "hidden_struggles": { "title": "Verborgen worstelingen", "subtitle": "Dingen die je voor jezelf hebt gehouden" }
+    "daily_life_and_self": {
+      "title": "Het dagelijks leven en jij",
+      "subtitle": "Wat de meeste dagen met je meegaat"
+    },
+    "relationships": {
+      "title": "Relaties",
+      "subtitle": "De mensen die je dagen vormgeven"
+    },
+    "loss_and_change": {
+      "title": "Verlies en verandering",
+      "subtitle": "Iets dat een spoor heeft achtergelaten"
+    },
+    "identity_and_meaning": {
+      "title": "Identiteit en eigenwaarde",
+      "subtitle": "Wie je bent, wie je aan het worden bent"
+    },
+    "work_and_money": {
+      "title": "Werk, studie en geld",
+      "subtitle": "De druk die je door de week heen draagt"
+    },
+    "trauma_and_past": {
+      "title": "Trauma en moeilijke ervaringen",
+      "subtitle": "Dingen die nog steeds zwaar wegen"
+    },
+    "parenthood": {
+      "title": "Ouderschap",
+      "subtitle": "De last van iemand grootbrengen"
+    },
+    "big_life_moments": {
+      "title": "Grote levensmomenten",
+      "subtitle": "Hoofdstukken die zijn verschoven"
+    },
+    "hidden_struggles": {
+      "title": "Verborgen worstelingen",
+      "subtitle": "Dingen die je voor jezelf hebt gehouden"
+    },
+    "anxiety_and_fear": {
+      "title": "Angst en vrees",
+      "subtitle": "Wat je angstig maakt"
+    },
+    "health_and_body": {
+      "title": "Gezondheid en lichaam",
+      "subtitle": "Hoe je lichaam je beïnvloedt"
+    },
+    "habits_and_coping": {
+      "title": "Gewoonten en omgaan ermee",
+      "subtitle": "Manieren van omgaan die je wilt veranderen"
+    },
+    "belonging_and_identity": {
+      "title": "Erbij horen en identiteit",
+      "subtitle": "Wie je bent in de wereld"
+    }
   },
   "items": {
     "mind_wont_switch_off": "Mijn hoofd is druk en staat niet stil",
@@ -102,6 +145,30 @@
     "alone_in_this": "Ik voel me hier alleen in",
     "pretending_im_fine": "Ik doe alsof het goed met me gaat",
     "scared_to_be_judged": "Ik ben bang om beoordeeld te worden",
-    "thoughts_that_scare_me": "Ik heb gedachten die me bang maken"
+    "thoughts_that_scare_me": "Ik heb gedachten die me bang maken",
+    "panic_attacks": "Ik krijg paniekaanvallen",
+    "health_worries": "Ik maak me veel zorgen om mijn gezondheid",
+    "social_situations_anxious": "Sociale situaties maken me angstig",
+    "on_edge_most_of_time": "Ik sta meestal op scherp",
+    "avoid_what_scares_me": "Ik vermijd dingen die me bang maken",
+    "afraid_something_bad": "Ik ben bang dat er iets ergs gaat gebeuren",
+    "long_term_illness_or_pain": "Ik leef met een langdurige ziekte of pijn",
+    "body_working_against_me": "Mijn lichaam voelt alsof het tegen me werkt",
+    "recovering_from_illness": "Ik herstel van een ziekte of blessure",
+    "eating_hard_to_manage": "Mijn eetgedrag voelt moeilijk te hanteren",
+    "tired_all_the_time": "Ik ben de hele tijd moe",
+    "hormones_affecting_mood": "Hormonen of de overgang beïnvloeden mijn stemming",
+    "drinking_more_than_id_like": "Ik drink meer dan ik zou willen",
+    "cant_stop_scrolling": "Ik kan niet stoppen met scrollen",
+    "food_to_cope": "Ik gebruik eten om ermee om te gaan",
+    "habit_to_break": "Ik heb een gewoonte gekregen die ik wil doorbreken",
+    "keep_putting_off": "Ik blijf dingen uitstellen",
+    "hurt_myself_when_too_much": "Ik doe mezelf pijn als het te veel wordt",
+    "dont_belong_anywhere": "Ik heb het gevoel dat ik nergens bij hoor",
+    "racism_or_discrimination": "Ik heb racisme of discriminatie meegemaakt",
+    "far_from_home": "Ik woon ver van huis of familie",
+    "might_be_neurodivergent": "Ik denk dat ik neurodivergent zou kunnen zijn (ADHD, autisme)",
+    "diagnosed_adhd_or_autism": "Ik heb de diagnose ADHD of autisme",
+    "feel_different": "Ik voel me anders dan de mensen om me heen"
   }
 }

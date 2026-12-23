@@ -95,7 +95,9 @@
   "adminHeader": {
     "roleLabel": "Администратор",
     "dashboard": "Панель управления",
-    "brand": "Theralink"
+    "brand": "Theralink",
+    "refreshAriaLabel": "Обновить",
+    "back": "Назад"
   },
   "statsGrid": {
     "totalUsers": "Всего пользователей",
@@ -127,7 +129,13 @@
     "activeFlag": "Активная отметка",
     "user": "Пользователь",
     "resolve": "Обработать",
-    "noFlags": "Отметки риска не найдены."
+    "noFlags": "Отметки риска не найдены.",
+    "countsOnlyDescription": "Только количество. Ни один человек не следит за Theralink, поэтому отдельные сигналы здесь не показаны. Подключённый терапевт видит сигналы своего клиента.",
+    "last7Days": "Последние 7 дней",
+    "last30Days": "Последние 30 дней",
+    "bySourceCaption": "Сигналы за последние 30 дней по источникам",
+    "source": "Источник",
+    "count": "Количество"
   },
   "userCard": {
     "noNickname": "Нет псевдонима",
@@ -183,7 +191,13 @@
     "toastUserSuspended_one": "Пользователь приостановлен на {{count}} день",
     "toastUserSuspended_other": "Пользователь приостановлен на {{count}} дней",
     "toastModerationCleared": "Ограничения сняты",
-    "caseloadActiveClients": "Активные клиенты"
+    "caseloadActiveClients": "Активные клиенты",
+    "roleSelectAriaLabel": "Роль",
+    "viewCaseload": "Посмотреть список клиентов",
+    "caseloadLoading": "Загрузка сводки по клиентам...",
+    "caseloadOpenRiskFlags": "Открытые сигналы риска",
+    "caseloadQuiet7d": "Без активности 7+ дней",
+    "caseloadQuiet14d": "Без активности 14+ дней"
   },
   "applicationFullDetail": {
     "preparingLinks": "Подготовка защищённых ссылок…",
@@ -295,7 +309,15 @@
     "heading": "Обратная связь пользователей ({{count}})",
     "noFeedback": "Пока нет отправленных отзывов.",
     "from": "От: {{email}}",
-    "page": "Страница: {{url}}"
+    "page": "Страница: {{url}}",
+    "typeHelpfulness": "Полезность",
+    "typeProgramme": "Отзыв о программе",
+    "typeTool": "Отзыв об инструменте",
+    "typeNote": "Предложение по улучшению",
+    "typeMoment": "Отзыв о Моменте",
+    "typeCheckin": "Отзыв об отметке",
+    "typeFocus": "Отзыв о действии",
+    "typeWeekly": "Еженедельный отзыв"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Повторить",
@@ -314,7 +336,9 @@
     "outOf100Finished": "Из каждых 100 столько завершили",
     "stepByStep": "Отсев по шагам",
     "activityHeading": "Активность по дням",
-    "activityDescription": "Сколько действий по регистрации происходило каждый день в этот период."
+    "activityDescription": "Сколько действий по регистрации происходило каждый день в этот период.",
+    "refreshAriaLabel": "Обновить",
+    "dateRangeAriaLabel": "Диапазон дат"
   },
   "profileChangesTab": {
     "title": "Изменения профиля терапевта",
@@ -381,7 +405,8 @@
     "topCampaigns": "Топ кампаний",
     "signUps": "Регистраций",
     "advancedToggle": "Расширенно (клинические детали и вовлечённость)",
-    "utmCampaign": "utm_campaign"
+    "utmCampaign": "utm_campaign",
+    "dateRangeAriaLabel": "Диапазон дат"
   },
   "userGrowthChart": {
     "chartLabelNewUsers": "Новые пользователи",
@@ -703,7 +728,12 @@
     "toastSessionApprovedTitle": "Сессия утверждена",
     "toastSessionApprovedDescription": "Сессия утверждена для оплаты.",
     "toastSessionRejectedTitle": "Сессия отклонена",
-    "toastPayoutMarkedPaidTitle": "Выплата отмечена как завершённая"
+    "toastPayoutMarkedPaidTitle": "Выплата отмечена как завершённая",
+    "pauseAssignmentAria": "Приостановить назначение",
+    "resumeAssignmentAria": "Возобновить назначение",
+    "terminateAssignmentAria": "Прекратить назначение",
+    "approveSessionAria": "Одобрить сессию",
+    "rejectSessionAria": "Отклонить сессию"
   },
   "therapistApplications": {
     "error": "Ошибка",
@@ -1090,7 +1120,45 @@
     "intake": "Процесс приёма клиентов",
     "nav": {
       "profileChanges": "Изменения профилей",
-      "supportTickets": "Обращения в поддержку"
+      "supportTickets": "Обращения в поддержку",
+      "today": "Сегодня",
+      "overview": "Обзор",
+      "growth": "Рост",
+      "funnel": "Воронка регистрации",
+      "whoUses": "Кто пользуется",
+      "people": "Люди",
+      "users": "Пользователи",
+      "applications": "Заявки",
+      "verifications": "Проверки",
+      "pilot": "Пилотный доступ",
+      "waitlist": "Список ожидания",
+      "earlyAccess": "Ранний доступ",
+      "safety": "Безопасность и поддержка",
+      "riskFlags": "Сигналы риска",
+      "feedback": "Отзывы",
+      "errors": "Ошибки",
+      "moderators": "Модераторы",
+      "content": "Контент",
+      "circles": "Круги",
+      "tracks": "Треки",
+      "agendas": "Повестки",
+      "listings": "Карточки в каталоге",
+      "system": "Система",
+      "featureSwitches": "Переключатели функций",
+      "access": "Доступ и приглашения",
+      "settings": "Контент и настройки"
+    },
+    "menuLabel": "Разделы администрирования",
+    "todayTitle": "Сегодня",
+    "needsYou": "Требует вашего внимания",
+    "comingBack": "Возвращаются ли люди?",
+    "needs": {
+      "applications": "Заявки на рассмотрение",
+      "verification": "Лицензии на проверку",
+      "supportTickets": "Открытые обращения в поддержку",
+      "flags": "Открытые сигналы риска",
+      "errors": "Новые ошибки за сегодня",
+      "feedback": "Отзывы за неделю"
     }
   }
 }

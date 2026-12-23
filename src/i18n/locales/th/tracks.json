@@ -30,14 +30,20 @@
       "boundaries": "ขอบเขต",
       "grief": "ความเศร้าโศก",
       "healthy-habits": "นิสัยที่ดีต่อสุขภาพ"
-    }
+    },
+    "themes": {
+      "more": "เพิ่มเติม"
+    },
+    "commonQuestions": "คำถามที่พบบ่อย",
+    "start": "เริ่มต้น"
   },
   "list": {
     "recommended": "แนะนำสำหรับคุณ",
     "allTracks": "คอร์สฝึกทั้งหมด",
     "progress": "{{percent}}% เสร็จสิ้น",
     "modules": "{{count}} โมดูล",
-    "estimatedTime": "{{minutes}} นาที"
+    "estimatedTime": "{{minutes}} นาที",
+    "bug": "รายงานปัญหา"
   },
   "module": {
     "complete": "จบโมดูล",

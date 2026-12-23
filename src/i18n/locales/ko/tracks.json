@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "가이드 트랙",
+    "title": "내 프로그램",
     "backToDashboard": "대시보드"
   },
   "list": {
@@ -8,7 +8,13 @@
     "allTracks": "모든 트랙",
     "progress": "{{percent}}% 완료",
     "modules": "모듈 {{count}}개",
-    "estimatedTime": "{{minutes}}분"
+    "estimatedTime": "{{minutes}}분",
+    "bug": "문제 신고",
+    "organisation": "조직",
+    "privacySafety": "개인정보 보호 및 안전",
+    "helpGroup": "도움말",
+    "therapist": "치료사",
+    "help": "도움말 및 지원"
   },
   "module": {
     "complete": "모듈 완료",
@@ -90,8 +96,33 @@
       "self-esteem": "자존감",
       "boundaries": "경계",
       "grief": "애도",
-      "healthy-habits": "건강한 습관"
-    }
+      "healthy-habits": "건강한 습관",
+      "trauma-informed": "트라우마를 고려한 지원",
+      "loneliness": "외로움",
+      "life-transitions": "삶의 전환기",
+      "work-and-money": "일과 돈",
+      "identity-and-meaning": "정체성과 의미",
+      "parenting": "육아",
+      "pressure-and-overload": "압박과 과부하",
+      "body-image-and-eating": "신체 이미지와 식사",
+      "neurodivergence": "신경다양성",
+      "addiction-and-recovery": "중독과 회복"
+    },
+    "themes": {
+      "more": "더보기"
+    },
+    "commonQuestions": "자주 묻는 질문",
+    "start": "시작",
+    "startHere": "여기서 시작하기",
+    "saved": "저장됨",
+    "tryAgain": "다시 시도",
+    "pickedTitle": "당신을 위해 고름",
+    "pickedChose": "{{label}}을(를) 선택했어요",
+    "pickedSignup": "가입할 때의 답변에서",
+    "pickedMoments": "나의 모먼트에서",
+    "pickedReads": "당신을 위해 고른 읽을거리",
+    "pickedWrote": "이번 주에 {{label}}에 대해 썼어요",
+    "save": "저장"
   },
   "bookmarkButton": {
     "removedToast": "즐겨찾기에서 제거되었습니다",
@@ -118,7 +149,8 @@
     "breatheIn": "들이쉬세요...",
     "hold": "멈추세요...",
     "breatheOut": "내쉬세요...",
-    "noPressure": "부담 갖지 마세요. 언제든 닫아도 괜찮아요."
+    "noPressure": "부담 갖지 마세요. 언제든 닫아도 괜찮아요.",
+    "finish": "마치기"
   },
   "lessonCard": {
     "audioIssueTitle": "오디오 재생 문제",

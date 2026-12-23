@@ -95,7 +95,12 @@
       "social": "Àwọn Ènìyàn"
     },
     "noMatch": "Kò sí ọgbọ́n tí ó bá èyí mu síbẹ̀.",
-    "clearSearch": "Mú àwárí kúrò"
+    "clearSearch": "Mú àwárí kúrò",
+    "start": "Bẹ̀rẹ̀",
+    "progressOf": "{{count}} nínú {{total}}",
+    "minutes": "Ìṣẹ́jú {{count}}",
+    "learned": "O ti kọ́ ọ",
+    "practiseToday": "Fi dánra wò lónìí"
   },
   "toasts": {
     "practiceLoggedTitle": "A ti kọ àṣà sílẹ̀!",

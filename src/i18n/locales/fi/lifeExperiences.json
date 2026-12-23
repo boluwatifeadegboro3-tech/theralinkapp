@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "Arki ja oma hyvinvointi", "subtitle": "Se, mikä on läsnä elämässäsi useimpina päivinä" },
-    "relationships": { "title": "Ihmissuhteet", "subtitle": "Ihmiset, jotka muovaavat arkeasi" },
-    "loss_and_change": { "title": "Menetys ja muutos", "subtitle": "Jokin, joka jätti jälkensä" },
-    "identity_and_meaning": { "title": "Identiteetti ja itsearvostus", "subtitle": "Kuka olet, keneksi olet tulossa" },
-    "work_and_money": { "title": "Työ, opiskelu ja raha", "subtitle": "Paineet, joita kannat mukanasi viikon aikana" },
-    "trauma_and_past": { "title": "Trauma ja vaikeat kokemukset", "subtitle": "Asiat, jotka vielä painavat" },
-    "parenthood": { "title": "Vanhemmuus", "subtitle": "Vastuu toisen kasvattamisesta" },
-    "big_life_moments": { "title": "Suuret elämänmuutokset", "subtitle": "Elämänvaiheet, jotka ovat muuttuneet" },
-    "hidden_struggles": { "title": "Piilossa pidetyt vaikeudet", "subtitle": "Asiat, jotka olet pitänyt sisälläsi" }
+    "daily_life_and_self": {
+      "title": "Arki ja oma hyvinvointi",
+      "subtitle": "Se, mikä on läsnä elämässäsi useimpina päivinä"
+    },
+    "relationships": {
+      "title": "Ihmissuhteet",
+      "subtitle": "Ihmiset, jotka muovaavat arkeasi"
+    },
+    "loss_and_change": {
+      "title": "Menetys ja muutos",
+      "subtitle": "Jokin, joka jätti jälkensä"
+    },
+    "identity_and_meaning": {
+      "title": "Identiteetti ja itsearvostus",
+      "subtitle": "Kuka olet, keneksi olet tulossa"
+    },
+    "work_and_money": {
+      "title": "Työ, opiskelu ja raha",
+      "subtitle": "Paineet, joita kannat mukanasi viikon aikana"
+    },
+    "trauma_and_past": {
+      "title": "Trauma ja vaikeat kokemukset",
+      "subtitle": "Asiat, jotka vielä painavat"
+    },
+    "parenthood": {
+      "title": "Vanhemmuus",
+      "subtitle": "Vastuu toisen kasvattamisesta"
+    },
+    "big_life_moments": {
+      "title": "Suuret elämänmuutokset",
+      "subtitle": "Elämänvaiheet, jotka ovat muuttuneet"
+    },
+    "hidden_struggles": {
+      "title": "Piilossa pidetyt vaikeudet",
+      "subtitle": "Asiat, jotka olet pitänyt sisälläsi"
+    },
+    "anxiety_and_fear": {
+      "title": "Ahdistus ja pelko",
+      "subtitle": "Mikä saa sinut ahdistumaan"
+    },
+    "health_and_body": {
+      "title": "Terveys ja keho",
+      "subtitle": "Miten kehosi vaikuttaa sinuun"
+    },
+    "habits_and_coping": {
+      "title": "Tavat ja selviytyminen",
+      "subtitle": "Selviytymiskeinot, joita haluat muuttaa"
+    },
+    "belonging_and_identity": {
+      "title": "Kuuluminen ja identiteetti",
+      "subtitle": "Kuka olet maailmassa"
+    }
   },
   "items": {
     "mind_wont_switch_off": "Mieleni on kiireinen eikä rauhoitu",
@@ -102,6 +145,30 @@
     "alone_in_this": "Tunnen olevani tässä yksin",
     "pretending_im_fine": "Teeskentelen olevani kunnossa",
     "scared_to_be_judged": "Pelkään tulevani tuomituksi",
-    "thoughts_that_scare_me": "Minulla on ajatuksia, jotka pelottavat minua"
+    "thoughts_that_scare_me": "Minulla on ajatuksia, jotka pelottavat minua",
+    "panic_attacks": "Saan paniikkikohtauksia",
+    "health_worries": "Huolehdin paljon terveydestäni",
+    "social_situations_anxious": "Sosiaaliset tilanteet ahdistavat minua",
+    "on_edge_most_of_time": "Olen suurimman osan ajasta jännittynyt",
+    "avoid_what_scares_me": "Välttelen asioita, jotka pelottavat minua",
+    "afraid_something_bad": "Pelkään, että jotain pahaa tapahtuu",
+    "long_term_illness_or_pain": "Elän pitkäaikaisen sairauden tai kivun kanssa",
+    "body_working_against_me": "Tuntuu, että kehoni toimii minua vastaan",
+    "recovering_from_illness": "Toivun sairaudesta tai vammasta",
+    "eating_hard_to_manage": "Syömistäni on vaikea hallita",
+    "tired_all_the_time": "Olen koko ajan väsynyt",
+    "hormones_affecting_mood": "Hormonit tai vaihdevuodet vaikuttavat mielialaani",
+    "drinking_more_than_id_like": "Juon enemmän kuin haluaisin",
+    "cant_stop_scrolling": "En pysty lopettamaan selaamista",
+    "food_to_cope": "Käytän ruokaa selviytymiseen",
+    "habit_to_break": "Olen omaksunut tavan, josta haluan päästä eroon",
+    "keep_putting_off": "Lykkään asioita jatkuvasti",
+    "hurt_myself_when_too_much": "Vahingoitan itseäni, kun kaikki käy liian raskaaksi",
+    "dont_belong_anywhere": "Minusta tuntuu, etten kuulu mihinkään",
+    "racism_or_discrimination": "Olen kokenut rasismia tai syrjintää",
+    "far_from_home": "Asun kaukana kotoa tai perheestä",
+    "might_be_neurodivergent": "Luulen, että saatan olla neurokirjolla (ADHD, autismi)",
+    "diagnosed_adhd_or_autism": "Minulla on todettu ADHD tai autismi",
+    "feel_different": "Tunnen olevani erilainen kuin ympärilläni olevat ihmiset"
   }
 }

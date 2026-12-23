@@ -174,7 +174,7 @@
       },
       "personalization": {
         "title": "Kişiselleştirilmiş öneriler",
-        "description": "Thera'nın, Bugünün Odağı'nı ve içgörüleri şekillendirmek için check-in'lerinizi ve yansımalarınızı kullanmasına izin verir."
+        "description": "Theralink'in check-in'lerini, düşünmelerini ve seçtiğin odakları kullanarak Bugünün Odağı'nı, içgörüleri ve özel önerileri oluşturmasını sağlar."
       },
       "memory": {
         "title": "Seanslar arasında şeyleri hatırla",
@@ -232,7 +232,8 @@
       "leftDescription": "\"{{title}}\" çevresinden ayrıldınız",
       "errorTitle": "Hata"
     },
-    "waitlistBadge": "Bekleme Listesi"
+    "waitlistBadge": "Bekleme Listesi",
+    "leaveCircleAria": "{{title}} grubundan ayrıl"
   },
   "connectTherapistCard": {
     "title": "Bir terapistle bağlantı kurun",
@@ -312,7 +313,9 @@
       "errorTitle": "Hata",
       "savedNotListedTitle": "Kaydedildi, ancak listelenmedi",
       "savedTitle": "Değişiklikler kaydedildi",
-      "savedDescription": "Herkese açık profiliniz güncellendi."
+      "savedDescription": "Herkese açık profiliniz güncellendi.",
+      "pendingTitle": "İncelemeye gönderildi",
+      "pendingDescription": "Ekibimiz yeni ilanları dizinde görünmeden önce inceler."
     },
     "bioCounter": "{{count}}/280",
     "accreditationBodyLabel": "Akreditasyon kurumu",
@@ -345,8 +348,8 @@
   "notificationSettingsCard": {
     "description": "Hangi güncellemeleri almak istediğinizi seçin.",
     "dailyQuote": {
-      "label": "Günlük İlham Verici Söz",
-      "description": "Her gün kişiselleştirilmiş, motive edici bir söz alın"
+      "label": "Bugün için bir an",
+      "description": "Kısa bir düşünme ve check-in için nazik bir davet, aşağıda seçtiğin saatte"
     },
     "circleReminders": {
       "label": "Çevre Oturumu Hatırlatıcıları",
@@ -354,7 +357,7 @@
     },
     "weeklySummary": {
       "label": "Haftalık İlerleme Özeti",
-      "description": "İyi oluş yolculuğunuzun haftalık özetini alın"
+      "description": "İyi oluş yolculuğunun haftalık özeti, pazar günleri aşağıda seçtiğin saatte"
     },
     "milestones": {
       "label": "Kilometre Taşı Başarıları",
@@ -362,14 +365,14 @@
     },
     "checkinReminder": {
       "label": "Günlük Check-in Hatırlatıcısı",
-      "description": "Günlük check-in'inizi tamamlamanız için nazik bir dürtme"
+      "description": "Günlük check-in'ini tamamlaman için nazik bir hatırlatma, aşağıda seçtiğin saatte"
     },
     "title": "Bildirimler"
   },
   "nudgeTimeCard": {
-    "title": "Tercih edilen dürtme zamanı",
-    "description": "Size ne zaman omzunuzdan hafifçe dokunmalıyız? Sürtünme check-in oranlarını düşürür, bu yüzden günde bir nazik dürtmeyle sınırlı tutuyoruz.",
-    "sendLabel": "Günlük dürtmemi şu zaman gönder…",
+    "title": "Sana ne zaman ulaşalım?",
+    "description": "Günlük check-in hatırlatman, günün anı ve haftalık ilerleme özetin için tam saati seç. Bizim değil, senin programına göre nazik bir hatırlatma.",
+    "sendLabel": "Hatırlatmalarımı şu saatte gönder",
     "placeholder": "Bir zaman seçin",
     "options": {
       "morning": "Sabah (09:00 civarı)",
@@ -534,7 +537,9 @@
     "toastPasswordsDontMatchDescription": "Lütfen her iki şifrenin de eşleştiğinden emin ol.",
     "toastPasswordUpdatedTitle": "Şifre güncellendi",
     "toastPasswordUpdatedDescription": "Şifren başarıyla değiştirildi.",
-    "toastUpdateFailedDescription": "Şifre güncellenemedi. Lütfen tekrar deneyin."
+    "toastUpdateFailedDescription": "Şifre güncellenemedi. Lütfen tekrar deneyin.",
+    "showPasswordAria": "Şifreyi göster",
+    "hidePasswordAria": "Şifreyi gizle"
   },
   "appearanceSettings": {
     "themeCardTitle": "Tema",
@@ -583,5 +588,52 @@
       "title": "Theralink Verilerin"
     },
     "preparing": "Hazırlanıyor..."
+  },
+  "privacyPage": {
+    "title": "Gizlilik",
+    "checkIns": "Check-in'ler",
+    "practices": "Yazılar ve pratikler",
+    "moments": "Kaydedilen anlar",
+    "momentsBody": "Hatırlamak için kaydettiğin şeyler",
+    "tryAgain": "Tekrar dene",
+    "metaDescription": "Terapistinin neleri göreceğini seç.",
+    "subtitleChoose": "Terapistinin neleri göreceğini sen seçersin. Paylaşmak istediklerini aç, kendine saklamak istediklerini kapat.",
+    "heading": "Terapistin şunları görebilir",
+    "checkInsBody": "Nasıl hissettiğin, yazdıkların ve değerlendirme sonuçların",
+    "practicesBody": "Günlük, Araç kiti ve Anlar",
+    "note": "Birini kapatmak, o türden daha önce kaydettiklerini de gizler. Tek bir kaydı gizli tutmak için onu şuradan aç:",
+    "history": "Geçmiş",
+    "never": "Ruh hali, stres, uyku ve enerji sayıların ile Thera ile konuşmaların asla gösterilmez.",
+    "couldNotSave": "Kaydedilemedi. Lütfen tekrar dene.",
+    "couldNotLoad": "Gizlilik tercihlerin yüklenemedi. Hiçbir şey değişmedi."
+  },
+  "theraPlus": {
+    "notNow": "Kalsın",
+    "yourPlan": "Planın",
+    "name": "Thera Plus",
+    "rowValue": "Plan ve faturalandırma",
+    "free": "Ücretsiz",
+    "freeBody": "Günde 100 Thera yanıtı. Theralink'teki diğer her şey dahil.",
+    "perMonth": "aylık",
+    "point1": "Günde en fazla 1.000 Thera yanıtı",
+    "point2": "Aynı Thera, aynı gizlilik",
+    "point3": "Buradan, Ayarlar'dan istediğin zaman iptal et",
+    "get": "Thera Plus'ı al",
+    "opening": "Açılıyor…",
+    "plusBody": "Günde en fazla 1.000 Thera yanıtı.",
+    "endsOn": "{{date}} tarihinde sona eriyor. O zamana kadar Thera Plus sende kalır.",
+    "renewsOn": "{{date}} tarihinde £4.99 karşılığında yenilenir.",
+    "receipts": "Makbuzlar ve ödeme kartı",
+    "keep": "Thera Plus'ta kal",
+    "cancel": "Thera Plus'ı iptal et",
+    "saving": "Kaydediliyor…",
+    "confirmTitle": "Thera Plus iptal edilsin mi?",
+    "confirmBody": "{{date}} tarihine kadar sende kalır. Sonrasında günde 100 ücretsiz Thera yanıtına dönersin. Tekrar ücret alınmaz.",
+    "confirmCancel": "Evet, iptal et",
+    "cancelledToast": "Thera Plus {{date}} tarihinde sona erecek",
+    "keptToast": "Thera Plus devam edecek",
+    "failed": "İşlem olmadı. Lütfen tekrar dene.",
+    "loadFailed": "Planın yüklenemedi.",
+    "retry": "Tekrar dene"
   }
 }

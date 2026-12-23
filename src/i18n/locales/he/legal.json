@@ -1101,6 +1101,7 @@
   "legalPage": {
     "dangerLead": "בסכנה כרגע?",
     "dangerLink": "קבלו עזרה עכשיו",
-    "privacy": "מדיניות פרטיות"
+    "privacy": "מדיניות פרטיות",
+    "back": "חזרה"
   }
 }

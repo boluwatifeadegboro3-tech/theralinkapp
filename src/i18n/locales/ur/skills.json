@@ -95,7 +95,8 @@
       "social": "لوگ"
     },
     "noMatch": "ابھی تک کوئی مہارت میل نہیں کرتی۔",
-    "clearSearch": "تلاش صاف کریں"
+    "clearSearch": "تلاش صاف کریں",
+    "start": "اسناد کے لیے ایک مختصر کال۔"
   },
   "toasts": {
     "practiceLoggedTitle": "مشق لاگ ہو گئی!",

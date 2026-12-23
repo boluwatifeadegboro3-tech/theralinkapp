@@ -329,7 +329,8 @@
     "brand": "Theralink",
     "roleLabel": "Ylläpitäjä",
     "dashboard": "Kojelauta",
-    "refreshAriaLabel": "Päivitä"
+    "refreshAriaLabel": "Päivitä",
+    "back": "Takaisin"
   },
   "statsGrid": {
     "totalUsers": "Käyttäjiä yhteensä",
@@ -350,7 +351,7 @@
     "users": "Käyttäjät ({{count}})",
     "mods": "Valvojat ({{count}})",
     "therapists": "Terapeutit ({{count}})",
-    "enterprise": "Enterprise ({{count}})",
+    "enterprise": "Yritystaso ({{count}})",
     "partners": "Kumppanit ({{count}})",
     "admins": "Ylläpitäjät ({{count}})"
   },
@@ -361,7 +362,13 @@
     "activeFlag": "Aktiivinen lippu",
     "user": "Käyttäjä",
     "resolve": "Ratkaise",
-    "noFlags": "Riskilippuja ei löytynyt."
+    "noFlags": "Riskilippuja ei löytynyt.",
+    "countsOnlyDescription": "Vain lukumäärät. Kukaan ihminen ei valvo Theralinkiä, joten yksittäisiä lippuja ei näytetä tässä. Yhdistetty terapeutti näkee oman asiakkaansa liput.",
+    "last7Days": "Viimeiset 7 päivää",
+    "last30Days": "Viimeiset 30 päivää",
+    "bySourceCaption": "Viimeisten 30 päivän liput lähteen mukaan",
+    "source": "Lähde",
+    "count": "Määrä"
   },
   "userCard": {
     "noNickname": "Ei lempinimeä",
@@ -1099,7 +1106,43 @@
     "intake": "Asiakkaan vastaanottoputki",
     "nav": {
       "profileChanges": "Profiilimuutokset",
-      "supportTickets": "Tukipyynnöt"
+      "supportTickets": "Tukipyynnöt",
+      "today": "Tänään",
+      "overview": "Yleiskatsaus",
+      "growth": "Kasvu",
+      "funnel": "Rekisteröitymispolku",
+      "whoUses": "Ketkä käyttävät",
+      "people": "Ihmiset",
+      "users": "Käyttäjät",
+      "applications": "Hakemukset",
+      "verifications": "Vahvistukset",
+      "pilot": "Pilottikäyttö",
+      "waitlist": "Jonotuslista",
+      "earlyAccess": "Ennakkokäyttö",
+      "safety": "Turvallisuus ja tuki",
+      "riskFlags": "Riskiliput",
+      "feedback": "Palaute",
+      "errors": "Virheet",
+      "moderators": "Moderaattorit",
+      "content": "Sisältö",
+      "circles": "Piirit",
+      "tracks": "Polut",
+      "agendas": "Asialistat",
+      "listings": "Listaukset",
+      "system": "Järjestelmä",
+      "featureSwitches": "Ominaisuuskytkimet"
+    },
+    "menuLabel": "Ylläpidon osiot",
+    "todayTitle": "Tänään",
+    "needsYou": "Odottaa sinua",
+    "comingBack": "Palaavatko ihmiset?",
+    "needs": {
+      "applications": "Tarkistettavat hakemukset",
+      "verification": "Vahvistettavat toimiluvat",
+      "supportTickets": "Avoimet tukipyynnöt",
+      "flags": "Avoimet riskiliput",
+      "errors": "Uudet virheet tänään",
+      "feedback": "Palaute tällä viikolla"
     }
   }
 }

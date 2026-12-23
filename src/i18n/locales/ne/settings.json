@@ -579,5 +579,12 @@
       "disableFailedTitle": "बन्द गर्न सकिएन",
       "disabledTitle": "दुई-चरण प्रमाणीकरण बन्द गरियो"
     }
+  },
+  "privacyPage": {
+    "title": "गोपनीयता"
+  },
+  "theraPlus": {
+    "notNow": "यथावत् राख्नुहोस्",
+    "yourPlan": "तपाईंको योजना"
   }
 }

@@ -18,7 +18,10 @@
     "worksInEU": "AB ve birçok diğer ülkede çalışır",
     "policeFireMedical": "Polis, İtfaiye, Sağlık",
     "emergencyServices": "Acil yardım hizmetleri",
-    "tapToCall": "Aramak için bir numaraya dokunun. Hangisini kullanacağınızdan emin değilseniz, 112'yi deneyin (birçok ülkede çalışır)."
+    "tapToCall": "Aramak için bir numaraya dokunun. Hangisini kullanacağınızdan emin değilseniz, 112'yi deneyin (birçok ülkede çalışır).",
+    "callNumber": "{{number}} numarasını ara",
+    "inCountry": "Acil servisler, {{country}}",
+    "elsewhere": "Şu anda başka bir yerde misin?"
   },
   "crisis": {
     "title": "Kriz Desteği",
@@ -26,7 +29,8 @@
     "hotlines": "Kriz Destek Hatları",
     "text": "Yazılı Destek",
     "chat": "Çevrimiçi Sohbet",
-    "emergencyNotice": "Kendinizi güvende hissetmiyorsanız, kendinize zarar vermeyi düşünüyorsanız veya başkasına zarar verebileceğinizi düşünüyorsanız, hemen yerel acil durum numaranızla iletişime geçin. Theralink acil servis hizmetleri sağlayamaz."
+    "emergencyNotice": "Kendinizi güvende hissetmiyorsanız, kendinize zarar vermeyi düşünüyorsanız veya başkasına zarar verebileceğinizi düşünüyorsanız, hemen yerel acil durum numaranızla iletişime geçin. Theralink acil servis hizmetleri sağlayamaz.",
+    "emergencyNoticeShort": "Şu anda tehlikede misin? Yerel acil yardım numaranı ara."
   },
   "grounding": {
     "title": "Topraklama Teknikleri",
@@ -58,7 +62,9 @@
     "searchTip": "\"[ülkeniz] kriz hattı\" veya \"ruh sağlığı destek hattı\" diye aratın",
     "hospitalTip": "Acil ruh sağlığı desteği için yerel hastanelerle veya sağlık hizmetleriyle iletişime geçin",
     "generalEmergencyTip": "Birçok ülkede, genel acil servisler (911, 999 veya 112 gibi) yardımcı olabilir",
-    "findHelpline": "Bir Destek Hattı Bulun (findahelpline.com)"
+    "findHelpline": "Bir Destek Hattı Bulun (findahelpline.com)",
+    "helplinesNearYou": "Yakınındaki yardım hatları",
+    "callTitle": "{{title}} hattını ara: {{phone}}"
   },
   "calm": {
     "title": "Şimdi Sakinleş",
@@ -78,5 +84,11 @@
     "warningSigns": "Uyarı İşaretleri",
     "copingStrategies": "Başa Çıkma Stratejileri",
     "supportContacts": "Destek Kişileri"
+  },
+  "orgSupport": {
+    "title": "Kurumunuzdan destek",
+    "titleNamed": "{{org}} desteği",
+    "line": "Çalışan destek hattı",
+    "contact": "İyi oluş irtibat kişisi"
   }
 }

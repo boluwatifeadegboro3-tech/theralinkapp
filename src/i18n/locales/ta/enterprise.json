@@ -27,7 +27,8 @@
     "toastCopiedDescription": "அழைப்புக் குறியீடு கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது.",
     "toastDeletedTitle": "குறியீடு நீக்கப்பட்டது",
     "toastDeletedDescription": "அழைப்புக் குறியீடு அகற்றப்பட்டது.",
-    "toastDeleteFailedDescription": "குறியீட்டை நீக்க முடியவில்லை."
+    "toastDeleteFailedDescription": "குறியீட்டை நீக்க முடியவில்லை.",
+    "change": "மாற்று"
   },
   "orgSettingsTab": {
     "adminOnly": "நிறுவன நிர்வாகிகள் மட்டுமே அமைப்புகளை நிர்வகிக்க முடியும்.",
@@ -79,7 +80,9 @@
     "toastSettingsSavedTitle": "அமைப்புகள் சேமிக்கப்பட்டன",
     "toastSettingsSavedDescription": "உங்கள் நிறுவன அமைப்புகள் புதுப்பிக்கப்பட்டன",
     "toastSaveFailedTitle": "சேமித்தல் தோல்வியடைந்தது",
-    "toastSaveFailedDescription": "அமைப்புகளைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
+    "toastSaveFailedDescription": "அமைப்புகளைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+    "privacy": "தனியுரிமை",
+    "freqOptional": "விருப்பத்தேர்வு"
   },
   "orgDepartmentsTab": {
     "adminOnly": "நிறுவன நிர்வாகிகள் மட்டுமே துறைகளை நிர்வகிக்க முடியும்.",
@@ -132,7 +135,9 @@
     "toastMemberAssignedTitle": "உறுப்பினர் ஒதுக்கப்பட்டார்",
     "toastMemberAssignedDescription": "உறுப்பினர் துறைக்கு ஒதுக்கப்பட்டார்",
     "toastMemberUnassignedDescription": "உறுப்பினரின் ஒதுக்கீடு நீக்கப்பட்டது",
-    "toastAssignFailedDescription": "உறுப்பினரை ஒதுக்க முடியவில்லை"
+    "toastAssignFailedDescription": "உறுப்பினரை ஒதுக்க முடியவில்லை",
+    "peopleCount_one": "{{count}} நபர்",
+    "peopleCount_other": "{{count}} பேர்"
   },
   "tabs": {
     "dashboard": "டாஷ்போர்டு",
@@ -141,7 +146,9 @@
     "invite": "அழை",
     "analytics": "பகுப்பாய்வு",
     "billing": "கட்டணம்",
-    "settings": "அமைப்புகள்"
+    "settings": "அமைப்புகள்",
+    "overview": "மேலோட்டம்",
+    "people": "மக்கள்"
   },
   "stats": {
     "totalMembers": "மொத்த உறுப்பினர்கள்",
@@ -275,7 +282,8 @@
     "needMoreThanSeats": "{{count}}-க்கும் மேற்பட்ட இடங்கள் தேவையா?",
     "contactEnterpriseTeam": "தனிப்பயன் விலை மற்றும் தீர்வுகளுக்கு எங்கள் எண்டர்பிரைஸ் குழுவைத் தொடர்பு கொள்ளுங்கள்",
     "contactUs": "எங்களைத் தொடர்பு கொள்ளுங்கள்",
-    "seatsCountPlain": "{{count}} இடங்கள்"
+    "seatsCountPlain": "{{count}} இடங்கள்",
+    "yourPlan": "உங்கள் திட்டம்"
   },
   "orgDashboard": {
     "activeMembers": "செயலில் உள்ள உறுப்பினர்கள்",
@@ -320,7 +328,10 @@
     "roleAdmin": "ஒரு நிர்வாகி",
     "roleMember": "ஒரு வழக்கமான உறுப்பினர்",
     "updateRoleFailedDesc": "பங்கைப் புதுப்பிக்க முடியவில்லை.",
-    "joinedShort": "{{date}} அன்று இணைந்தார்"
+    "joinedShort": "{{date}} அன்று இணைந்தார்",
+    "peopleLabel": "மக்கள்",
+    "peopleCount_one": "{{count}} நபர்",
+    "peopleCount_other": "{{count}} பேர்"
   },
   "enterprisePage": {
     "enterpriseShort": "எண்டர்பிரைஸ்",
@@ -391,7 +402,8 @@
     "welcomeTitle": "வருக!",
     "joinedOrgDesc": "நீங்கள் நிறுவனத்தில் இணைந்துவிட்டீர்கள்.",
     "failedToJoinOrg": "நிறுவனத்தில் இணைய முடியவில்லை.",
-    "forOrganisations": "நிறுவனங்களுக்கு"
+    "forOrganisations": "நிறுவனங்களுக்கு",
+    "nPeople": "{{count}} பேர்"
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "குழு நுண்ணறிவுகளுக்கு இன்னும் போதுமான உறுப்பினர்கள் இல்லை",

@@ -252,7 +252,8 @@
     },
     "transcribing": "Mentranskripsi...",
     "listeningSpeakNow": "Mendengarkan... bicara sekarang",
-    "aiDisclaimer": "Theralink bisa membuat kesalahan. Bukan pengganti perawatan profesional."
+    "aiDisclaimer": "Theralink bisa membuat kesalahan. Bukan pengganti perawatan profesional.",
+    "messageLabel": "Pesan"
   },
   "chatContainer": {
     "brandName": "Thera",
@@ -286,6 +287,11 @@
     "body": "Sebagian dari yang Anda tulis terdengar sangat berat. Anda tidak harus menanggungnya sendirian: seseorang bisa berbicara dengan Anda sekarang."
   },
   "remembered": {
-    "ask": "Bagaimana hasilnya?"
+    "ask": "Bagaimana hasilnya?",
+    "today": "Hari ini"
+  },
+  "theraDown": {
+    "write": "Tuliskan",
+    "moments": "Momen"
   }
 }

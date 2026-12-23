@@ -8,7 +8,12 @@
     "allTracks": "Tất cả lộ trình",
     "progress": "Hoàn thành {{percent}}%",
     "modules": "{{count}} bài học",
-    "estimatedTime": "{{minutes}} phút"
+    "estimatedTime": "{{minutes}} phút",
+    "bug": "Báo cáo vấn đề",
+    "organisation": "Tổ chức",
+    "privacySafety": "Quyền riêng tư và an toàn",
+    "helpGroup": "Trợ giúp",
+    "therapist": "Chuyên gia trị liệu"
   },
   "module": {
     "complete": "Hoàn thành bài học",
@@ -91,7 +96,15 @@
       "boundaries": "Ranh giới",
       "grief": "Đau buồn",
       "healthy-habits": "Thói quen lành mạnh"
-    }
+    },
+    "themes": {
+      "more": "Thêm"
+    },
+    "commonQuestions": "Câu hỏi thường gặp",
+    "start": "Bắt đầu",
+    "startHere": "Bắt đầu từ đây",
+    "saved": "Đã lưu",
+    "tryAgain": "Thử lại"
   },
   "bookmarkButton": {
     "removedToast": "Đã xóa khỏi mục yêu thích",
@@ -118,7 +131,8 @@
     "breatheIn": "Hít vào...",
     "hold": "Giữ hơi...",
     "breatheOut": "Thở ra...",
-    "noPressure": "Không áp lực. Đóng lại bất cứ lúc nào."
+    "noPressure": "Không áp lực. Đóng lại bất cứ lúc nào.",
+    "finish": "Hoàn tất"
   },
   "lessonCard": {
     "audioIssueTitle": "Sự cố phát âm thanh",

@@ -38,14 +38,17 @@
       "parenting": "Pagiging magulang",
       "pressure-and-overload": "Pressure and overload",
       "body-image-and-eating": "Body image and eating"
-    }
+    },
+    "commonQuestions": "Mga karaniwang tanong",
+    "start": "Magsimula"
   },
   "list": {
     "recommended": "Inirerekomenda para sa iyo",
     "allTracks": "Lahat ng Track",
     "progress": "{{percent}}% tapos na",
     "modules": "{{count}} module",
-    "estimatedTime": "{{minutes}} min"
+    "estimatedTime": "{{minutes}} min",
+    "bug": "Mag-ulat ng problema"
   },
   "module": {
     "complete": "Kumpletuhin ang Module",

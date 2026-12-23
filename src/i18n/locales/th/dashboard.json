@@ -147,7 +147,9 @@
       "cancelEdit": "ยกเลิก",
       "forgetConfirmTitle": "ลืมสิ่งนี้ไหม",
       "forgetConfirmBody": "Theralink จะไม่พูดถึงเรื่องนี้อีกเว้นแต่คุณจะพูดถึงมันเอง"
-    }
+    },
+    "titlePlain": "ความจำเกี่ยวกับคุณ",
+    "subtitlePlain": "สิ่งที่ Theralink จดจำเกี่ยวกับคุณ"
   },
   "insightsPage": {
     "pageTitle": "ข้อมูลเชิงลึกของคุณ | Theralink",
@@ -767,7 +769,10 @@
       "forEvening": "สำหรับช่วงเย็นวันนี้",
       "goalStepsNoteOne": "1 ขั้นตอนของวันนี้นับรวมในเป้าหมายของคุณด้วย: {{label}} ดูความคืบหน้าของคุณ →",
       "goalStepsNoteOther": "{{count}} ขั้นตอนของวันนี้นับรวมในเป้าหมายของคุณด้วย: {{label}} ดูความคืบหน้าของคุณ →",
-      "next": "ต่อไป"
+      "next": "ต่อไป",
+      "markDoneShort": "ทำเครื่องหมายว่าเสร็จ",
+      "titleShort": "โฟกัสของวันนี้",
+      "start": "เริ่มต้น"
     }
   },
   "checkInFlow": {
@@ -1601,7 +1606,8 @@
       "previousStep": "ขั้นตอนก่อนหน้า",
       "continueTour": "ดำเนินทัวร์ต่อ",
       "skipTour": "ข้ามทัวร์",
-      "newStep": "ใหม่"
+      "newStep": "ใหม่",
+      "back": "ย้อนกลับ"
     },
     "client": {
       "next": "ถัดไป",
@@ -1689,6 +1695,9 @@
       },
       "alwaysHere": {
         "cta": "เสร็จ"
+      },
+      "moments": {
+        "title": "โมเมนต์"
       }
     },
     "therapist": {
@@ -2234,7 +2243,8 @@
       "exercises": "แบบฝึกหัด",
       "guidedTracks": "คอร์สนำทาง",
       "writing": "การเขียน"
-    }
+    },
+    "back": "ย้อนกลับ"
   },
   "sectionHeader": {
     "showLess": "แสดงน้อยลง",
@@ -2442,7 +2452,9 @@
     "yourFocus": "สิ่งที่คุณจดจ่อ (แผนระยะยาวของคุณ): {{label}}",
     "seeGoalProgress": "ดูความคืบหน้าของเป้าหมาย →",
     "donePrefix": "เสร็จ",
-    "next": "ต่อไป"
+    "next": "ต่อไป",
+    "refresh": "รีเฟรช",
+    "subtitleEmpty": "ขั้นตอนสั้นๆ ที่จัดให้คุณในแต่ละวัน"
   },
   "activityPage": {
     "title": "กิจกรรมและสถิติต่อเนื่อง",
@@ -2595,7 +2607,10 @@
     "dismissConfirmTitle": "ไม่เกี่ยวข้องใช่ไหม",
     "dismissConfirmBody": "Theralink จะไม่พูดถึงเรื่องนี้อีกเว้นแต่คุณจะพูดถึงมันเอง",
     "dismissCancel": "ยกเลิก",
-    "dismissConfirmAction": "ไม่เกี่ยวข้อง"
+    "dismissConfirmAction": "ไม่เกี่ยวข้อง",
+    "redesign": {
+      "title": "ความก้าวหน้า"
+    }
   },
   "historyPage": {
     "eyebrow": "ประวัติ",
@@ -2756,7 +2771,8 @@
     "dangerLead": "กำลังอยู่ในอันตรายหรือไม่?",
     "notEmergency": "Theralink ไม่มีคนเฝ้าดูและไม่ใช่บริการฉุกเฉิน หากคุณอยู่ในอันตราย โปรดโทรหมายเลขฉุกเฉินในพื้นที่ของคุณ",
     "letItOut": {
-      "talk": "พูดคุยเรื่องนี้"
+      "talk": "พูดคุยเรื่องนี้",
+      "write": "เขียนระบายออกมา"
     },
     "dangerLink": "ขอความช่วยเหลือตอนนี้"
   },
@@ -3452,7 +3468,12 @@
     "submittedDesc": "นักบำบัดของคุณสามารถดูสิ่งนี้ได้ก่อนเซสชันถัดไป",
     "saveError": "ไม่สามารถบันทึกแบบฟอร์มรับเคสของคุณได้ กรุณาลองใหม่อีกครั้ง",
     "next": "ต่อไป",
-    "send": "ส่งให้ {{name}}"
+    "send": "ส่งให้ {{name}}",
+    "backStep": "ย้อนกลับ",
+    "age": {
+      "question": "คุณอายุเท่าไร"
+    },
+    "heading": "แบบฟอร์มข้อมูลเบื้องต้นของคุณ"
   },
   "intakeFormCard": {
     "title": "ช่วยให้นักบำบัดของคุณรู้จักคุณ",
@@ -3514,7 +3535,8 @@
     "resumeBtn": "ทำต่อ"
   },
   "rail": {
-    "quoteSteady": "ก้าวเล็ก ๆ ที่สม่ำเสมอมีความหมาย กลับมาได้ทุกเมื่อที่ต้องการ"
+    "quoteSteady": "ก้าวเล็ก ๆ ที่สม่ำเสมอมีความหมาย กลับมาได้ทุกเมื่อที่ต้องการ",
+    "last7": "7 วันล่าสุด"
   },
   "lookBack": {
     "month": "เดือนของคุณในภาพรวม"
@@ -3522,6 +3544,29 @@
   "weeklyCheckUp": {
     "support": {
       "emotional": "พูดคุยกับ Thera"
+    },
+    "back": "ย้อนกลับ",
+    "start": "เริ่มต้น"
+  },
+  "shareEarlier": {
+    "title": "สิ่งที่ {{name}} เห็นได้"
+  },
+  "connectSharing": {
+    "rows": {
+      "optional": "ไม่บังคับ"
     }
+  },
+  "dashboardHeader": {
+    "searchSubmit": "ค้นหา"
+  },
+  "premiumHome": {
+    "focusEyebrow": "โฟกัสของวันนี้",
+    "momentsTitle": "โมเมนต์",
+    "findTherapist": "ค้นหานักบำบัด",
+    "start": "เริ่มต้น"
+  },
+  "momentsAll": {
+    "title": "โมเมนต์",
+    "titleMoments": "โมเมนต์"
   }
 }

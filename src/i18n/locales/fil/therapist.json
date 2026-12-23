@@ -90,7 +90,7 @@
     "back": "Bumalik"
   },
   "header": {
-    "title": "Therapist Portal",
+    "title": "Portal ng Therapist",
     "backToDashboard": "Dashboard"
   },
   "dashboard": {
@@ -318,7 +318,9 @@
     },
     "notesAndPlan": "Workspace",
     "panel": {
-      "assignExercise": "Magtalaga ng ehersisyo"
+      "assignExercise": "Magtalaga ng ehersisyo",
+      "nextSession": "Susunod na session",
+      "copingPlan": "Coping plan"
     }
   },
   "invitationsPage": {
@@ -394,7 +396,8 @@
     "errorUnauthenticated": "Pakimag-sign in para tanggapin ang imbitasyong ito.",
     "connectedToastTitle": "Nakakonekta",
     "connectedToastDescription": "Nakakonekta ka na ngayon sa iyong therapist.",
-    "yourTherapistLower": "ang iyong therapist"
+    "yourTherapistLower": "ang iyong therapist",
+    "back": "Bumalik"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "Isang client",
@@ -485,7 +488,8 @@
     "instructionsPlaceholder": "Magdagdag ng anumang tiyak na tagubilin para sa iyong client...",
     "dueDateOptional": "Takdang Petsa (opsyonal)",
     "cancel": "Kanselahin",
-    "creating": "Ginagawa…"
+    "creating": "Ginagawa…",
+    "previewDue": "Takdang petsa: {{date}}"
   },
   "sessionNotes": {
     "title": "Mga Tala ng Session",
@@ -664,7 +668,8 @@
       "sessions": "Mga Video Session",
       "availability": "Availability",
       "prep": "Paghahanda sa Session",
-      "activity": "Aktibidad"
+      "activity": "Aktibidad",
+      "nextSession": "Susunod na session"
     },
     "goals": {
       "title": "Mga Layunin sa Paggamot",
@@ -704,8 +709,11 @@
     "schedule": "Mag-iskedyul",
     "more": "Higit pa",
     "sections": {
-      "copingPlanHint": "Para sa mas mahihirap na sandali"
-    }
+      "copingPlanHint": "Para sa mas mahihirap na sandali",
+      "copingPlan": "Coping plan"
+    },
+    "message": "Mag-message",
+    "newCount": "{{count}} bago"
   },
   "availability": {
     "title": "Lingguhang Availability",
@@ -898,7 +906,8 @@
     "clientFallback": "Client",
     "status": {
       "done": "Tapos"
-    }
+    },
+    "review": "Pagsusuri"
   },
   "boundariesCard": {
     "heading": "Mga hangganan at modelo sa pagitan ng mga session",
@@ -1232,7 +1241,8 @@
     "cancelSession": "Kanselahin ang session",
     "message": "Mensahe",
     "copyLink": "Kopyahin ang link",
-    "cancelProposal": "Kanselahin ang mungkahi"
+    "cancelProposal": "Kanselahin ang mungkahi",
+    "peopleTab": "Mga Tao"
   },
   "sessionSnapshotStrip": {
     "avgMood": "Avg na Mood",
@@ -1475,7 +1485,9 @@
     "defaultClientName": "Client",
     "noMessagesYet": "Wala pang mensahe",
     "backAria": "Bumalik sa mga usapan",
-    "selectConversation": "Pumili ng usapan para makita ang mga mensahe."
+    "selectConversation": "Pumili ng usapan para makita ang mga mensahe.",
+    "all": "Lahat",
+    "unread": "Hindi pa nababasa"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1687,7 +1699,8 @@
     "markComplete": "Markahang tapos",
     "completeAndAddNotes": "Tapusin at magdagdag ng tala",
     "markNoShow": "Hindi sumipot",
-    "markedNoShowTitle": "Minarkahang hindi sumipot sa session"
+    "markedNoShowTitle": "Minarkahang hindi sumipot sa session",
+    "today": "Ngayong araw"
   },
   "therapistSettingsView": {
     "title": "Settings",
@@ -1726,7 +1739,8 @@
   "therapistSidebar": {
     "groups": {
       "main": "Pangunahin",
-      "manage": "Pamahalaan"
+      "manage": "Pamahalaan",
+      "today": "Ngayong araw"
     },
     "items": {
       "dashboard": "Dashboard",
@@ -1774,7 +1788,10 @@
     "getStarted": "Magsimula",
     "pro": "Pro",
     "proDesc": "Walang limitasyon sa client",
-    "bestValue": "Pinakasulit"
+    "bestValue": "Pinakasulit",
+    "yourPlan": "Ang plano mo",
+    "freeLimit": "Hanggang 3 client",
+    "starterLimit": "Hanggang 10 client"
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "Naabot na ang Limitasyon ng Client",
@@ -1872,7 +1889,9 @@
     "openWorkspaceDesc": "Mga tala ng session, agenda, homework at klinikal na tool sa iisang lugar.",
     "defaultClientName": "Client",
     "moodLabel": "Mood",
-    "stressLabel": "Stress"
+    "stressLabel": "Stress",
+    "unreadSr": "hindi pa nababasa",
+    "review": "Pagsusuri"
   },
   "sessionSavingsCard": {
     "footer": "Ang pagbasa sa digest na ito = <1>~{{minutes}} minutong natipid</1> sa simula ng iyong session.",
@@ -2218,8 +2237,8 @@
     "inclusivitySpecialisms": "Inklusibidad at espesyalisasyon",
     "clientReviews": "Mga review ng client",
     "introVideoTitle": "Pagpapakilala ng therapist",
-    "accreditationBody": "Accreditation body",
-    "accreditationNumber": "Registration number",
+    "accreditationBody": "Ahensya ng akreditasyon",
+    "accreditationNumber": "Numero ng rehistrasyon",
     "gettingStarted": "Pagsisimula",
     "treatmentPhilosophyLabel": "Ang aking pamamaraan sa therapy",
     "firstSessionExpectationsLabel": "Ano ang aasahan sa iyong unang session",
@@ -2983,6 +3002,21 @@
     "notTaking": "Hindi tumatanggap ng bagong client"
   },
   "practiceSuggestions": {
-    "done": "Tapos"
+    "done": "Tapos",
+    "moment": "Moment"
+  },
+  "matching": {
+    "back": "Bumalik"
+  },
+  "sharedEntries": {
+    "filterAll": "Lahat",
+    "typeCheckin": "Check-in",
+    "typeMoment": "Moment"
+  },
+  "assignmentReview": {
+    "due": "Takdang petsa: {{date}}",
+    "types": {
+      "moment": "Moment"
+    }
   }
 }

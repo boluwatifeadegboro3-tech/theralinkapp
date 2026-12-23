@@ -95,7 +95,9 @@
   "adminHeader": {
     "brand": "Theralink",
     "roleLabel": "Quản trị viên",
-    "dashboard": "Bảng điều khiển"
+    "dashboard": "Bảng điều khiển",
+    "refreshAriaLabel": "Làm mới",
+    "back": "Quay lại"
   },
   "statsGrid": {
     "totalUsers": "Tổng người dùng",
@@ -127,7 +129,13 @@
     "activeFlag": "Cảnh báo đang hoạt động",
     "user": "Người dùng",
     "resolve": "Xử lý",
-    "noFlags": "Không tìm thấy cảnh báo rủi ro nào."
+    "noFlags": "Không tìm thấy cảnh báo rủi ro nào.",
+    "countsOnlyDescription": "Chỉ hiển thị số lượng. Theralink không có người giám sát, nên từng cảnh báo riêng không được liệt kê ở đây. Chuyên gia trị liệu đã kết nối sẽ thấy cảnh báo của khách hàng mình.",
+    "last7Days": "7 ngày qua",
+    "last30Days": "30 ngày qua",
+    "bySourceCaption": "Cảnh báo trong 30 ngày qua theo nguồn phát sinh",
+    "source": "Nguồn",
+    "count": "Số lượng"
   },
   "userCard": {
     "noNickname": "Không có biệt danh",
@@ -183,7 +191,13 @@
     "toastUserSuspended_one": "Người dùng bị đình chỉ trong {{count}} ngày",
     "toastUserSuspended_other": "Người dùng bị đình chỉ trong {{count}} ngày",
     "toastModerationCleared": "Đã xóa kiểm duyệt",
-    "caseloadActiveClients": "Khách hàng đang hoạt động"
+    "caseloadActiveClients": "Khách hàng đang hoạt động",
+    "roleSelectAriaLabel": "Vai trò",
+    "viewCaseload": "Xem danh sách khách hàng",
+    "caseloadLoading": "Đang tải tóm tắt danh sách khách hàng...",
+    "caseloadOpenRiskFlags": "Cảnh báo rủi ro đang mở",
+    "caseloadQuiet7d": "Im lặng 7+ ngày",
+    "caseloadQuiet14d": "Im lặng 14+ ngày"
   },
   "applicationFullDetail": {
     "preparingLinks": "Đang chuẩn bị liên kết bảo mật…",
@@ -314,7 +328,9 @@
     "outOf100Finished": "Trên mỗi 100 người, số này đã hoàn thành",
     "stepByStep": "Tỷ lệ bỏ cuộc theo từng bước",
     "activityHeading": "Hoạt động theo từng ngày",
-    "activityDescription": "Có bao nhiêu hành động đăng ký diễn ra mỗi ngày trong khoảng thời gian này."
+    "activityDescription": "Có bao nhiêu hành động đăng ký diễn ra mỗi ngày trong khoảng thời gian này.",
+    "refreshAriaLabel": "Làm mới",
+    "dateRangeAriaLabel": "Khoảng thời gian"
   },
   "profileChangesTab": {
     "emptyValue": "—",
@@ -381,7 +397,8 @@
     "topCampaigns": "Chiến dịch hàng đầu",
     "utmCampaign": "utm_campaign",
     "signUps": "Lượt đăng ký",
-    "advancedToggle": "Nâng cao (chi tiết lâm sàng & gắn kết)"
+    "advancedToggle": "Nâng cao (chi tiết lâm sàng & gắn kết)",
+    "dateRangeAriaLabel": "Khoảng thời gian"
   },
   "userGrowthChart": {
     "chartLabelNewUsers": "Người dùng mới",
@@ -703,7 +720,12 @@
     "toastSessionApprovedTitle": "Đã phê duyệt phiên",
     "toastSessionApprovedDescription": "Phiên đã được phê duyệt để thanh toán.",
     "toastSessionRejectedTitle": "Đã từ chối phiên",
-    "toastPayoutMarkedPaidTitle": "Đã đánh dấu khoản chi trả hoàn tất"
+    "toastPayoutMarkedPaidTitle": "Đã đánh dấu khoản chi trả hoàn tất",
+    "pauseAssignmentAria": "Tạm dừng phân công",
+    "resumeAssignmentAria": "Tiếp tục phân công",
+    "terminateAssignmentAria": "Chấm dứt phân công",
+    "approveSessionAria": "Phê duyệt buổi",
+    "rejectSessionAria": "Từ chối buổi"
   },
   "therapistApplications": {
     "error": "Lỗi",
@@ -1084,7 +1106,43 @@
     "intake": "Quy trình tiếp nhận khách hàng",
     "nav": {
       "profileChanges": "Thay đổi hồ sơ",
-      "supportTickets": "Yêu cầu hỗ trợ"
+      "supportTickets": "Yêu cầu hỗ trợ",
+      "today": "Hôm nay",
+      "overview": "Tổng quan",
+      "growth": "Tăng trưởng",
+      "funnel": "Phễu đăng ký",
+      "whoUses": "Ai đang sử dụng",
+      "people": "Con người",
+      "users": "Người dùng",
+      "applications": "Đơn đăng ký",
+      "verifications": "Xác minh",
+      "pilot": "Quyền truy cập thí điểm",
+      "waitlist": "Danh sách chờ",
+      "earlyAccess": "Truy cập sớm",
+      "safety": "An toàn và hỗ trợ",
+      "riskFlags": "Cảnh báo rủi ro",
+      "feedback": "Phản hồi",
+      "errors": "Lỗi",
+      "moderators": "Người điều phối",
+      "content": "Nội dung",
+      "circles": "Nhóm",
+      "tracks": "Lộ trình",
+      "agendas": "Chương trình buổi họp",
+      "listings": "Danh mục",
+      "system": "Hệ thống",
+      "featureSwitches": "Bật/tắt tính năng"
+    },
+    "menuLabel": "Các mục quản trị",
+    "todayTitle": "Hôm nay",
+    "needsYou": "Cần bạn xử lý",
+    "comingBack": "Mọi người có quay lại không?",
+    "needs": {
+      "applications": "Đơn đăng ký cần xét duyệt",
+      "verification": "Giấy phép cần xác minh",
+      "supportTickets": "Yêu cầu hỗ trợ đang mở",
+      "flags": "Cảnh báo rủi ro đang mở",
+      "errors": "Lỗi mới hôm nay",
+      "feedback": "Phản hồi trong tuần này"
     }
   }
 }

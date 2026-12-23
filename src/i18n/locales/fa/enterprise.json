@@ -27,7 +27,8 @@
     "toastCopiedDescription": "کد دعوت در کلیپ‌بورد کپی شد.",
     "toastDeletedTitle": "کد حذف شد",
     "toastDeletedDescription": "کد دعوت حذف شد.",
-    "toastDeleteFailedDescription": "حذف کد ناموفق بود."
+    "toastDeleteFailedDescription": "حذف کد ناموفق بود.",
+    "change": "تغییر"
   },
   "orgSettingsTab": {
     "adminOnly": "فقط مدیران سازمان می‌توانند تنظیمات را مدیریت کنند.",
@@ -79,7 +80,10 @@
     "toastSettingsSavedTitle": "تنظیمات ذخیره شد",
     "toastSettingsSavedDescription": "تنظیمات سازمان شما به‌روز شد",
     "toastSaveFailedTitle": "ذخیره ناموفق بود",
-    "toastSaveFailedDescription": "ذخیرهٔ تنظیمات ناموفق بود. لطفاً دوباره تلاش کنید."
+    "toastSaveFailedDescription": "ذخیرهٔ تنظیمات ناموفق بود. لطفاً دوباره تلاش کنید.",
+    "privacy": "حریم خصوصی",
+    "freqOptional": "اختیاری",
+    "checkins": "ثبت حال‌ها"
   },
   "orgDepartmentsTab": {
     "adminOnly": "فقط مدیران سازمان می‌توانند دپارتمان‌ها را مدیریت کنند.",
@@ -132,7 +136,9 @@
     "toastMemberAssignedTitle": "عضو تخصیص داده شد",
     "toastMemberAssignedDescription": "عضو به دپارتمان تخصیص داده شد",
     "toastMemberUnassignedDescription": "تخصیص عضو برداشته شد",
-    "toastAssignFailedDescription": "تخصیص عضو ناموفق بود"
+    "toastAssignFailedDescription": "تخصیص عضو ناموفق بود",
+    "peopleCount_one": "{{count}} نفر",
+    "peopleCount_other": "{{count}} نفر"
   },
   "tabs": {
     "dashboard": "داشبورد",
@@ -141,7 +147,9 @@
     "invite": "دعوت",
     "analytics": "تحلیل‌ها",
     "billing": "صورت‌حساب",
-    "settings": "تنظیمات"
+    "settings": "تنظیمات",
+    "overview": "نمای کلی",
+    "people": "افراد"
   },
   "stats": {
     "totalMembers": "کل اعضا",
@@ -275,7 +283,8 @@
     "needMoreThanSeats": "به بیش از {{count}} صندلی نیاز دارید؟",
     "contactEnterpriseTeam": "برای قیمت‌گذاری و راهکارهای سفارشی با تیم سازمانی ما تماس بگیرید",
     "contactUs": "تماس با ما",
-    "seatsCountPlain": "{{count}} صندلی"
+    "seatsCountPlain": "{{count}} صندلی",
+    "yourPlan": "برنامهٔ شما"
   },
   "orgDashboard": {
     "activeMembers": "اعضای فعال",
@@ -294,7 +303,8 @@
     "assessmentCompletion": "تکمیل ارزیابی",
     "privacyNotice": "اطلاعیهٔ حریم خصوصی",
     "privacyNoticeBody": "همهٔ داده‌های نمایش‌داده‌شده در اینجا تجمیعی و ناشناس هستند. داده‌های فردی اعضا هرگز برای مدیران سازمان قابل مشاهده نیست. اعضا تنظیمات حریم خصوصی خود را کنترل می‌کنند و هر زمان می‌توانند از تحلیل‌های تجمیعی انصراف دهند.",
-    "lessonsFinished": "درس‌های تمام‌شده"
+    "lessonsFinished": "درس‌های تمام‌شده",
+    "checkIns": "ثبت حال‌ها"
   },
   "orgMemberList": {
     "title": "اعضای سازمان",
@@ -320,7 +330,10 @@
     "roleAdmin": "مدیر",
     "roleMember": "عضو عادی",
     "updateRoleFailedDesc": "به‌روزرسانی نقش ناموفق بود.",
-    "joinedShort": "پیوسته در {{date}}"
+    "joinedShort": "پیوسته در {{date}}",
+    "peopleLabel": "افراد",
+    "peopleCount_one": "{{count}} نفر",
+    "peopleCount_other": "{{count}} نفر"
   },
   "enterprisePage": {
     "enterpriseShort": "سازمانی",
@@ -391,7 +404,8 @@
     "welcomeTitle": "خوش آمدید!",
     "joinedOrgDesc": "به سازمان پیوستید.",
     "failedToJoinOrg": "پیوستن به سازمان ناموفق بود.",
-    "forOrganisations": "برای سازمان‌ها"
+    "forOrganisations": "برای سازمان‌ها",
+    "nPeople": "{{count}} نفر"
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "هنوز اعضای کافی برای بینش‌های تیمی وجود ندارد",

@@ -329,7 +329,8 @@
     "brand": "Theralink",
     "roleLabel": "Administratör",
     "dashboard": "Instrumentpanel",
-    "refreshAriaLabel": "Uppdatera"
+    "refreshAriaLabel": "Uppdatera",
+    "back": "Tillbaka"
   },
   "statsGrid": {
     "totalUsers": "Totalt antal användare",
@@ -350,8 +351,8 @@
     "users": "Användare ({{count}})",
     "mods": "Moderatorer ({{count}})",
     "therapists": "Terapeuter ({{count}})",
-    "enterprise": "Enterprise ({{count}})",
-    "partners": "Partners ({{count}})",
+    "enterprise": "Företag ({{count}})",
+    "partners": "Partner ({{count}})",
     "admins": "Administratörer ({{count}})"
   },
   "riskFlagsTab": {
@@ -361,7 +362,13 @@
     "activeFlag": "Aktiv flagga",
     "user": "Användare",
     "resolve": "Lös",
-    "noFlags": "Inga riskflaggor hittades."
+    "noFlags": "Inga riskflaggor hittades.",
+    "countsOnlyDescription": "Endast antal. Ingen person övervakar Theralink, så enskilda flaggor visas inte här. En ansluten terapeut ser sin egen klients flaggor.",
+    "last7Days": "Senaste 7 dagarna",
+    "last30Days": "Senaste 30 dagarna",
+    "bySourceCaption": "Flaggor de senaste 30 dagarna efter varifrån de kom",
+    "source": "Källa",
+    "count": "Antal"
   },
   "userCard": {
     "noNickname": "Inget smeknamn",
@@ -1099,7 +1106,43 @@
     "intake": "Pipeline för klientintag",
     "nav": {
       "profileChanges": "Profiländringar",
-      "supportTickets": "Supportärenden"
+      "supportTickets": "Supportärenden",
+      "today": "I dag",
+      "overview": "Översikt",
+      "growth": "Tillväxt",
+      "funnel": "Registreringstratt",
+      "whoUses": "Vilka som använder det",
+      "people": "Personer",
+      "users": "Användare",
+      "applications": "Ansökningar",
+      "verifications": "Verifieringar",
+      "pilot": "Pilotåtkomst",
+      "waitlist": "Väntelista",
+      "earlyAccess": "Tidig åtkomst",
+      "safety": "Säkerhet och support",
+      "riskFlags": "Riskflaggor",
+      "feedback": "Feedback",
+      "errors": "Fel",
+      "moderators": "Moderatorer",
+      "content": "Innehåll",
+      "circles": "Cirklar",
+      "tracks": "Spår",
+      "agendas": "Dagordningar",
+      "listings": "Listningar",
+      "system": "System",
+      "featureSwitches": "Funktionsreglage"
+    },
+    "menuLabel": "Adminavdelningar",
+    "todayTitle": "I dag",
+    "needsYou": "Kräver din åtgärd",
+    "comingBack": "Kommer folk tillbaka?",
+    "needs": {
+      "applications": "Ansökningar att granska",
+      "verification": "Legitimationer att verifiera",
+      "supportTickets": "Öppna supportärenden",
+      "flags": "Öppna riskflaggor",
+      "errors": "Nya fel i dag",
+      "feedback": "Feedback denna vecka"
     }
   }
 }

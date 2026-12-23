@@ -31,7 +31,8 @@
     },
     "transcribing": "Sedang mentranskripsi...",
     "listeningSpeakNow": "Sedang mendengar... bercakap sekarang",
-    "aiDisclaimer": "Theralink boleh melakukan kesilapan. Bukan pengganti penjagaan profesional."
+    "aiDisclaimer": "Theralink boleh melakukan kesilapan. Bukan pengganti penjagaan profesional.",
+    "messageLabel": "Mesej"
   },
   "chat": {
     "placeholder": "Hantar mesej kepada Thera...",
@@ -286,6 +287,11 @@
     "body": "Sebahagian daripada yang anda tulis kedengaran sangat berat. Anda tidak perlu menanggungnya seorang diri: seseorang boleh bercakap dengan anda sekarang."
   },
   "remembered": {
-    "ask": "Bagaimana ia berjalan?"
+    "ask": "Bagaimana ia berjalan?",
+    "today": "Hari ini"
+  },
+  "theraDown": {
+    "write": "Luahkan dalam tulisan",
+    "moments": "Detik"
   }
 }

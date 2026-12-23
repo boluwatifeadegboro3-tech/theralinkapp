@@ -89,7 +89,28 @@
     "section13Title": "13. Kontakt",
     "section13Intro": "Bei Fragen zu dieser Richtlinie oder Ihren Daten:",
     "section13Email": "E-Mail: <1>info@theralinkapp.me</1>",
-    "section13Location": "Standort: Vereinigtes Königreich"
+    "section13Location": "Standort: Vereinigtes Königreich",
+    "section8TherapistTitle": "Ihr Therapeut",
+    "section8Ai": "KI-Anbieter, erreicht über das Lovable AI Gateway: Google (Gemini) und OpenAI. Sie erhalten die Teile Ihrer Check-ins, Chats und anderen Einträge, die nötig sind, um eine Antwort, Reflexion oder Zusammenfassung zu schreiben, sowie Aufnahmen, wenn Sie sich entscheiden zu sprechen. Theralink verwendet Ihre Inhalte nicht zum Trainieren von KI, und Lovable gibt an, dass seine Verträge diese Anbieter darin einschränken, damit zu trainieren oder sie aufzubewahren",
+    "section2WellbeingTitle": "E. Angaben zu Wohlbefinden und Therapie",
+    "section2WellbeingCheckups": "Antworten und Ergebnisse der Kurzchecks (Fragebögen), die Sie ausfüllen",
+    "section2WellbeingVoice": "Was Sie sagen, wenn Sie sich entscheiden, zu sprechen statt zu tippen, und den daraus erzeugten Text",
+    "section2WellbeingPlan": "Ihren Sicherheitsplan, einschließlich der Namen und Nummern der Personen, die Sie darin eintragen",
+    "section2WellbeingIntake": "Antworten im Aufnahmeformular, das Sie senden, wenn Sie um eine Verbindung mit einem Therapeuten bitten",
+    "section2WellbeingTherapy": "Wenn Sie hier einen Therapeuten haben: Nachrichten, Sitzungszeiten, Themen, Übungen, Ziele und die Notizen, die Ihr Therapeut führt",
+    "section2WellbeingPayments": "Zahlungsunterlagen. Kartendaten werden von Stripe verarbeitet und nicht von Theralink gespeichert",
+    "section2WellbeingSpecial": "Vieles davon sind Angaben über Ihre Gesundheit, die gesetzlich besonders geschützt sind.",
+    "section8TherapistIntro": "Wenn Sie sich auf Theralink mit einem Therapeuten verbinden, kann er Folgendes sehen. Niemand sieht es als Ihr Therapeut, solange Sie nicht verbunden sind.",
+    "section8TherapistShared": "Die Check-ins, Moments, Texte und Übungen, die Sie teilen möchten. Nachdem Sie sich verbunden haben, fragen wir, was geteilt werden soll, und nichts wird geteilt, bevor Sie geantwortet haben. Sie können früher Gespeichertes einbeziehen, Ihre Wahl jederzeit in Ihren Datenschutzeinstellungen ändern oder einen einzelnen Eintrag auf privat setzen. Wenn Sie verbunden waren, bevor wir zu fragen begannen, ist Ihr Teilen unverändert geblieben",
+    "section8TherapistIntake": "Ihr Aufnahmeformular, Nachrichten, Sitzungsthemen sowie die Übungen und Ziele, an denen Sie gemeinsam arbeiten",
+    "section8TherapistCheckups": "Die Ergebnisse der Kurzchecks, die Sie ausfüllen, wenn Sie Ihre Check-ins teilen, und die Programmschritte, die Sie abschließen, wenn Sie Ihre Übungen teilen",
+    "section8TherapistSafety": "Sicherheitswarnungen, zum Beispiel wenn etwas, das Sie schreiben, darauf hindeutet, dass Sie gefährdet sein könnten. Diese können dem Therapeuten angezeigt werden, auch wenn Sie den Eintrag nicht geteilt haben",
+    "section8TherapistSummary": "Eine Zusammenfassung Ihrer Zeit seit der letzten Sitzung, mit KI aus den oben genannten Angaben geschrieben. Sie können dies in den Einstellungen ausschalten",
+    "section8TherapistRatings": "Die Sitzungszusammenfassung enthält nie Ihre Bewertungen zu Stimmung, Stress, Schlaf oder Energie. Ihr Therapeut ist für die Notizen verantwortlich, die er über Sie führt.",
+    "section8OthersTitle": "Unternehmen, die uns beim Betrieb von Theralink helfen",
+    "section8Payments": "Stripe, um Zahlungen für Abonnements und Sitzungen einzuziehen",
+    "section8Email": "Resend, um E-Mails zu versenden",
+    "section8Video": "Whereby, für Videositzungen. Wenn Ihr Therapeut Zoom oder Google Kalender verbindet, werden die Sitzungszeit und eine von ihm zur Buchung hinzugefügte Notiz dorthin gesendet"
   },
   "terms": {
     "brandName": "Theralink",
@@ -257,7 +278,8 @@
         "likelihood": "Mittel",
         "impact": "Mittel",
         "mitigation1": "Kein Training mit Nutzerdaten",
-        "mitigation2": "Anfragen werden über das Lovable AI Gateway im Rahmen von SCCs geleitet"
+        "mitigation2": "Anfragen werden über das Lovable AI Gateway im Rahmen von SCCs geleitet",
+        "mitigation3": "KI-Funktionen können in den Einstellungen ausgeschaltet werden und sind in verständlicher Sprache beschrieben"
       },
       "risk5": {
         "risk": "Missbrauch der Plattform zur Krisenunterstützung",
@@ -666,7 +688,8 @@
       "intro": "Theralink nutzt die folgenden Kategorien von Unterauftragsverarbeitern:",
       "bullet1": "Cloud-Hosting-Infrastruktur (Datenspeicherung und Rechenleistung)",
       "bullet2": "Authentifizierungsdienste (Identitätsprüfung)",
-      "notice": "Der Verantwortliche wird über Änderungen an Unterauftragsverarbeitern mit einer Frist von <1>30 Tagen</1> informiert."
+      "notice": "Der Verantwortliche wird über Änderungen an Unterauftragsverarbeitern mit einer Frist von <1>30 Tagen</1> informiert.",
+      "bullet3": "KI-Anbieter, für Sitzungsbriefings und Entwürfe (Google und OpenAI, über das Lovable AI Gateway)"
     },
     "section6": {
       "title": "6. Meldung von Datenschutzverletzungen",
@@ -739,7 +762,8 @@
       "section10Title": "10. Kontakt",
       "section10Line1": "Datenschutzanfragen: info@theralinkapp.me",
       "section10Line2": "Standort: Vereinigtes Königreich",
-      "footerLine": "Theralink. Auftragsverarbeitungsvertrag. Seite {{page}} von {{total}}"
+      "footerLine": "Theralink. Auftragsverarbeitungsvertrag. Seite {{page}} von {{total}}",
+      "section5Bullet3": "• KI-Anbieter, für Sitzungsbriefings und Entwürfe (Google und OpenAI, über das Lovable AI Gateway)"
     }
   },
   "therapistAgreement": {
@@ -917,7 +941,8 @@
       "a": "Nein. Wir verkaufen oder vermieten niemals personenbezogene Daten und geben keine Daten an Werbetreibende oder Profiling-Anbieter weiter."
     },
     "faq5": {
-      "q": "Kann KI meine Informationen lesen?"
+      "q": "Kann KI meine Informationen lesen?",
+      "a": "KI-Funktionen verarbeiten nur die Inhalte, die nötig sind, um das zu erzeugen, worum Sie gebeten haben, etwa eine Reflexion oder eine Zusammenfassung. Theralink verwendet Ihre Inhalte zur psychischen Gesundheit nicht zum Trainieren von KI. Lovable, das unsere KI-Anbindung bereitstellt, gibt an, dass seine Verträge KI-Anbieter darin einschränken, mit diesen Inhalten zu trainieren oder sie aufzubewahren."
     },
     "faq6": {
       "q": "Wie ist mein Konto geschützt?",
@@ -942,7 +967,9 @@
     "headerTitle": "Wie Theralink KI einsetzt",
     "introBanner": "Zusammenfassung in einfacher Sprache, wo KI bei Theralink eingesetzt wird, was sie tut, was sie nicht tut, und wohin Klienteninhalte tatsächlich gelangen.",
     "section1": {
-      "title": "Was die KI tut"
+      "title": "Was die KI tut",
+      "item1": "<1>Ein Briefing für Ihren Therapeuten vor einer Sitzung.</1> Nur wenn Sie die KI-Zusammenfassungen für Therapeuten in den Einstellungen eingeschaltet lassen. Wenn Ihr Therapeut es anfordert, beschreibt KI Ihre Zeit seit der letzten Sitzung, Tag für Tag, anhand dessen, was Sie geteilt haben, Ihrer Themen und Übungen, etwaiger Sicherheitswarnungen und der eigenen Notizen Ihres Therapeuten. Ihre Bewertungen zu Stimmung, Stress, Schlaf und Energie werden nicht verwendet.",
+      "item2": "<1>Hilfe innerhalb der App.</1> Reflexionen nach einem Check-in, Vorschläge, Einblicke, Wochenrückblicke, der Begleiter-Chat „Thera“ sowie Entwürfe von Notizen und Antworten für Therapeuten. Die meisten laufen, wenn Sie oder Ihr Therapeut eine Funktion nutzen. Manche, etwa Einblicke, werden für Sie vorbereitet, solange KI-Funktionen eingeschaltet sind."
     },
     "section2": {
       "title": "Risikoscreening erfolgt nicht durch KI",
@@ -952,7 +979,11 @@
     },
     "section3": {
       "title": "Wohin Klienteninhalte gelangen",
-      "item3": "Die ursprünglichen Check-in-, Tagebuch- und Reflexionsinhalte werden in der Datenbank von Theralink gespeichert, im Ruhezustand verschlüsselt, mit Row-Level Security, sodass nur der Nutzer (und sein Therapeut, sofern ausdrücklich verbunden) sie lesen kann."
+      "item3": "Die ursprünglichen Check-in-, Tagebuch- und Reflexionsinhalte werden in der Datenbank von Theralink gespeichert, im Ruhezustand verschlüsselt, mit Row-Level Security, sodass nur der Nutzer (und sein Therapeut, sofern ausdrücklich verbunden) sie lesen kann.",
+      "item1": "KI-Anfragen laufen über das <1>Lovable AI Gateway</1>. Von dort werden sie an <3>Google (Gemini) oder OpenAI</3> gesendet. Aufnahmen werden an OpenAI gesendet, um in Text umgewandelt zu werden. ElevenLabs liest Lektionen vor und erhält nur den Lektionstext, nichts, was Sie geschrieben haben.",
+      "item2": "Theralink verwendet Ihre Inhalte nicht, um irgendein Modell zu trainieren. Lovable gibt an, dass seine Verträge seine KI-Anbieter darin einschränken, mit diesen Inhalten zu trainieren oder sie aufzubewahren.",
+      "item4": "<1>Direktnachrichten</1> zwischen Klient und Therapeut werden gespeichert, ohne KI auf Krisenwörter geprüft und dem Therapeuten angezeigt. Sie werden <3>nur dann an die KI gesendet, wenn ein Therapeut um Hilfe beim Entwerfen einer Antwort bittet</3>.",
+      "item5": "<1>Tagebucheinträge und Übungen</1> können von KI-Funktionen verwendet werden, solange KI eingeschaltet ist, zum Beispiel um Ihre Einblicke vorzubereiten. Schalten Sie die KI-Funktionen in den Einstellungen aus, dann werden sie nicht gesendet."
     },
     "section4": {
       "title": "Was KI nicht tut"
@@ -965,7 +996,8 @@
       "item5": "Notdienste ersetzen",
       "item6": "private Informationen mit anderen Nutzern teilen",
       "item7": "Suizid- oder Selbstverletzungsrisiko bewerten oder einstufen",
-      "item8": "im Namen eines Therapeuten mit Klienten kommunizieren"
+      "item8": "im Namen eines Therapeuten mit Klienten kommunizieren",
+      "item9": "Erinnerungen über Sie behalten, wenn Sie das KI-Gedächtnis in den Einstellungen ausschalten"
     },
     "section5": {
       "title": "Menschliche Aufsicht",
@@ -1043,7 +1075,8 @@
     "section8": {
       "title": "Was wir niemals tun",
       "bullet1": "Wir verkaufen oder vermieten keine personenbezogenen Daten.",
-      "bullet3": "Wir geben keine Daten an Werbetreibende oder Analyseanbieter weiter, die Nutzerprofile erstellen."
+      "bullet3": "Wir geben keine Daten an Werbetreibende oder Analyseanbieter weiter, die Nutzerprofile erstellen.",
+      "bullet2": "Theralink verwendet Inhalte zur psychischen Gesundheit (Reflexionen, Tagebücher, Chat) nicht zum Trainieren von KI-Modellen. Lovable, das unsere KI-Anbindung bereitstellt, gibt an, dass seine Verträge KI-Anbieter darin einschränken, damit zu trainieren oder sie aufzubewahren."
     },
     "section9": {
       "title": "Ihre Rechte",
@@ -1070,7 +1103,23 @@
       "row2Purpose": "Zustellung von Transaktions- und Authentifizierungs-E-Mails",
       "row2Region": "EU / US (SCCs vorhanden)",
       "row3Name": "Stripe",
-      "row3Region": "EU / US (SCCs vorhanden)"
+      "row3Region": "EU / US (SCCs vorhanden)",
+      "row3Purpose": "Zahlungen für Abonnements und Therapiesitzungen, einschließlich der E-Mail-Adresse der zahlenden Person",
+      "row4Name": "Lovable AI Gateway (Google Gemini und OpenAI)",
+      "row4Purpose": "KI-Antworten, Reflexionen und Sitzungszusammenfassungen sowie Umwandlung von Sprache in Text",
+      "row4Region": "EU / USA",
+      "row8Region": "EU / USA",
+      "row5Name": "Whereby",
+      "row5Purpose": "Videositzungen",
+      "row5Region": "EWR",
+      "row6Name": "Zoom und Google Kalender",
+      "row6Purpose": "Nur wenn ein Therapeut sie verbindet: Sitzungszeit und Buchungsnotiz",
+      "row6Region": "USA",
+      "row7Region": "USA",
+      "row7Name": "ElevenLabs",
+      "row7Purpose": "Vorlesen von Lektionen. Erhält nur den Lektionstext",
+      "row8Name": "Google",
+      "row8Purpose": "Google-Anmeldung, wenn Sie sie wählen, und die Schriftarten, die die App lädt"
     },
     "section11": {
       "title": "Wenn etwas schiefgeht",
@@ -1100,6 +1149,14 @@
   "legalPage": {
     "dangerLead": "Gerade in Gefahr?",
     "dangerLink": "Jetzt Hilfe holen",
-    "privacy": "Datenschutzerklärung"
+    "privacy": "Datenschutzerklärung",
+    "back": "Zurück",
+    "trust": "Trust Center",
+    "crumb": "Rechtliches",
+    "kicker": "Rechtliches",
+    "onThisPage": "Auf dieser Seite",
+    "questions": "Fragen?",
+    "alsoSee": "Siehe auch:",
+    "terms": "Nutzungsbedingungen"
   }
 }

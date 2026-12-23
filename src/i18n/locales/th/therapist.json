@@ -87,7 +87,8 @@
     "footerDisclaimer": "Theralink ไม่ได้ให้การสนับสนุนในภาวะวิกฤตหรือการแทรกแซงฉุกเฉิน ทำเนียบที่ระบุไว้ข้างต้นมีมาตรฐานการยืนยันตัวตนของตนเอง เราไม่รับผิดชอบต่อนักบำบัดที่พบผ่านทำเนียบภายนอก",
     "requiredField": "ต้องระบุ",
     "enterValidEmail": "กรุณากรอกอีเมลที่ถูกต้อง",
-    "back": "ย้อนกลับ"
+    "back": "ย้อนกลับ",
+    "titlePlain": "ค้นหานักบำบัด"
   },
   "header": {
     "title": "พอร์ทัลนักบำบัด",
@@ -316,7 +317,10 @@
     "flagConcern": "แจ้งข้อกังวล",
     "notesAndPlan": "พื้นที่ทำงาน",
     "panel": {
-      "assignExercise": "มอบหมายแบบฝึกหัด"
+      "assignExercise": "มอบหมายแบบฝึกหัด",
+      "more": "เพิ่มเติม",
+      "nextSession": "เซสชันถัดไป",
+      "copingPlan": "แผนรับมือ"
     }
   },
   "invitationsPage": {
@@ -392,7 +396,8 @@
     "errorUnauthenticated": "กรุณาเข้าสู่ระบบเพื่อยอมรับคำเชิญนี้",
     "connectedToastTitle": "เชื่อมต่อแล้ว",
     "connectedToastDescription": "ตอนนี้คุณเชื่อมต่อกับนักบำบัดของคุณแล้ว",
-    "yourTherapistLower": "นักบำบัดของคุณ"
+    "yourTherapistLower": "นักบำบัดของคุณ",
+    "back": "ย้อนกลับ"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "ผู้รับบริการ",
@@ -483,7 +488,8 @@
     "instructionsPlaceholder": "เพิ่มคำแนะนำเฉพาะสำหรับลูกค้าของคุณ...",
     "dueDateOptional": "วันครบกำหนด (ไม่บังคับ)",
     "cancel": "ยกเลิก",
-    "creating": "กำลังสร้าง…"
+    "creating": "กำลังสร้าง…",
+    "previewDue": "ครบกำหนด {{date}}"
   },
   "sessionNotes": {
     "title": "บันทึกเซสชัน",
@@ -634,7 +640,8 @@
       "sessions": "วิดีโอเซสชัน",
       "availability": "เวลาว่าง",
       "prep": "เตรียมเซสชัน",
-      "activity": "กิจกรรม"
+      "activity": "กิจกรรม",
+      "nextSession": "เซสชันถัดไป"
     },
     "goals": {
       "title": "เป้าหมายการบำบัด",
@@ -685,8 +692,11 @@
     },
     "flagConcern": "แจ้งข้อกังวล",
     "sections": {
-      "copingPlanHint": "สำหรับช่วงเวลาที่ยากขึ้น"
-    }
+      "copingPlanHint": "สำหรับช่วงเวลาที่ยากขึ้น",
+      "copingPlan": "แผนรับมือ"
+    },
+    "message": "ส่งข้อความ",
+    "newCount": "ใหม่ {{count}} รายการ"
   },
   "availability": {
     "title": "เวลาว่างรายสัปดาห์",
@@ -878,7 +888,8 @@
     "clientFallback": "Client",
     "status": {
       "done": "เสร็จ"
-    }
+    },
+    "review": "ตรวจสอบ"
   },
   "boundariesCard": {
     "heading": "ขอบเขตและรูปแบบการสื่อสารระหว่างเซสชัน",
@@ -1208,7 +1219,8 @@
     "cancelSession": "ยกเลิกเซสชัน",
     "message": "Message",
     "copyLink": "คัดลอกลิงก์",
-    "cancelProposal": "ยกเลิกข้อเสนอ"
+    "cancelProposal": "ยกเลิกข้อเสนอ",
+    "peopleTab": "ผู้คน"
   },
   "sessionSnapshotStrip": {
     "avgMood": "อารมณ์เฉลี่ย",
@@ -1450,7 +1462,9 @@
     "defaultClientName": "Client",
     "noMessagesYet": "ยังไม่มีข้อความ",
     "backAria": "กลับไปที่บทสนทนา",
-    "selectConversation": "เลือกบทสนทนาเพื่อดูข้อความ"
+    "selectConversation": "เลือกบทสนทนาเพื่อดูข้อความ",
+    "all": "ทั้งหมด",
+    "unread": "ยังไม่ได้อ่าน"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1661,7 +1675,8 @@
     "markComplete": "ทำเครื่องหมายเสร็จสิ้น",
     "completeAndAddNotes": "เสร็จสิ้นและเพิ่มบันทึก",
     "markNoShow": "ไม่มาตามนัด",
-    "markedNoShowTitle": "บันทึกเซสชันเป็นไม่มาตามนัด"
+    "markedNoShowTitle": "บันทึกเซสชันเป็นไม่มาตามนัด",
+    "today": "วันนี้"
   },
   "therapistSettingsView": {
     "title": "Settings",
@@ -1700,7 +1715,8 @@
   "therapistSidebar": {
     "groups": {
       "main": "Main",
-      "manage": "Manage"
+      "manage": "Manage",
+      "today": "วันนี้"
     },
     "items": {
       "dashboard": "Dashboard",
@@ -1748,7 +1764,10 @@
     "getStarted": "เริ่มต้นใช้งาน",
     "pro": "Pro",
     "proDesc": "ไม่จำกัดจำนวนผู้รับบริการ",
-    "bestValue": "คุ้มค่าที่สุด"
+    "bestValue": "คุ้มค่าที่สุด",
+    "yourPlan": "แผนของคุณ",
+    "freeLimit": "ผู้รับบริการสูงสุด 3 คน",
+    "starterLimit": "ผู้รับบริการสูงสุด 10 คน"
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "ถึงขีดจำกัดจำนวนผู้รับบริการแล้ว",
@@ -1846,7 +1865,9 @@
     "stressLabel": "ความเครียด",
     "searchClientsPlaceholder": "ค้นหาละกความ…",
     "noClientsFound": "ไม่พบละกความ",
-    "selectClientAria": "เลือกผู้รับบริการ"
+    "selectClientAria": "เลือกผู้รับบริการ",
+    "unreadSr": "ยังไม่ได้อ่าน",
+    "review": "ตรวจสอบ"
   },
   "sessionSavingsCard": {
     "footer": "การอ่านสรุปนี้ = <1>ประหยัดได้ ~{{minutes}} นาที</1> ในช่วงเริ่มต้นเซสชันของคุณ",
@@ -2909,7 +2930,8 @@
   "clientDetailPanel": {
     "overview": "ภาพรวม",
     "chat": "แชท",
-    "chatUnavailableExternal": "แชทไม่พร้อมใช้งานสำหรับลูกค้าภายนอก (ที่ไม่ได้ใช้ Theralink)"
+    "chatUnavailableExternal": "แชทไม่พร้อมใช้งานสำหรับลูกค้าภายนอก (ที่ไม่ได้ใช้ Theralink)",
+    "backAria": "ย้อนกลับ"
   },
   "flagConcernDialog": {
     "eyebrow": "ข้อกังวลทางคลินิก",
@@ -2954,6 +2976,22 @@
     "notTaking": "ไม่รับผู้รับบริการใหม่"
   },
   "practiceSuggestions": {
-    "done": "เสร็จ"
+    "done": "เสร็จ",
+    "moment": "โมเมนต์",
+    "exercise": "แบบฝึก"
+  },
+  "matching": {
+    "back": "ย้อนกลับ"
+  },
+  "sharedEntries": {
+    "filterAll": "ทั้งหมด",
+    "typeCheckin": "เช็กอิน",
+    "typeMoment": "โมเมนต์"
+  },
+  "assignmentReview": {
+    "due": "ครบกำหนด {{date}}",
+    "types": {
+      "moment": "โมเมนต์"
+    }
   }
 }

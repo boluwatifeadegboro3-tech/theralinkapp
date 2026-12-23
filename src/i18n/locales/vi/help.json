@@ -78,5 +78,11 @@
     "warningSigns": "Dấu hiệu cảnh báo",
     "copingStrategies": "Chiến lược ứng phó",
     "supportContacts": "Liên hệ hỗ trợ"
+  },
+  "orgSupport": {
+    "title": "Hỗ trợ từ tổ chức của bạn",
+    "titleNamed": "Hỗ trợ từ {{org}}",
+    "line": "Đường dây hỗ trợ nhân viên",
+    "contact": "Người phụ trách sức khỏe tinh thần"
   }
 }

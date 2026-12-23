@@ -48,6 +48,9 @@
         "psychologyTodayWorldwide": "イギリス、米国、カナダ、オーストラリア、アイルランドなどの地域選択。",
         "findAHelpline": "130カ国以上で無料、機密のサポートホットライン。"
       }
-    }
+    },
+    "compactHeading": "相談先一覧：{{place}}",
+    "opensNewTab": "（新しいタブで開きます）",
+    "otherCountries": "その他の国"
   }
 }

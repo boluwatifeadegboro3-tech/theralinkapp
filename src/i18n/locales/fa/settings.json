@@ -579,5 +579,14 @@
       "disableFailedTitle": "غیرفعال کردن ممکن نشد",
       "disabledTitle": "تأیید دومرحله‌ای خاموش شد"
     }
+  },
+  "privacyPage": {
+    "title": "حریم خصوصی",
+    "checkIns": "ثبت حال‌ها",
+    "practices": "نوشته‌ها و تمرین‌ها"
+  },
+  "theraPlus": {
+    "notNow": "نگهش دار",
+    "yourPlan": "برنامهٔ شما"
   }
 }

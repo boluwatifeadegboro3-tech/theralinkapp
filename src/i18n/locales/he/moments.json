@@ -845,7 +845,9 @@
     "breatheOut": "נשפו",
     "privateNote": "רק אתם יכולים לראות את זה, אלא אם תבחרו לשתף.",
     "next": "הבא",
-    "somethingElse": "משהו אחר"
+    "somethingElse": "משהו אחר",
+    "talkToThera": "דברו עם Thera",
+    "skip": "דילוג"
   },
   "racing_heart": {
     "headingPlain": "הלב שלכם דוהר.",
@@ -927,6 +929,10 @@
     "skip": "דילוג על הנשימה"
   },
   "makeOwn": {
-    "getHelp": "קבלו עזרה עכשיו"
+    "getHelp": "קבלו עזרה עכשיו",
+    "talkToThera": "דברו עם Thera",
+    "headingEmphasis": "Moment",
+    "label": "מה קורה?",
+    "submit": "יצירת הצעדים שלי"
   }
 }

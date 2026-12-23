@@ -48,10 +48,10 @@
   "credentials": {
     "error": "Njehie",
     "toastApprovedTitle": "Akwadoro akwụkwọ ikike",
-    "toastApprovedDescription": "Akwadoro ọgụgụ isi ahụ ma mara ya ozi site na email.",
+    "toastApprovedDescription": "Akwadoro onye nduzi ahụ ma mara ya ozi site na email.",
     "toastApproveFailedDescription": "Enweghị ike ikwado akwụkwọ ikike.",
     "toastRejectedTitle": "Ajụrụ akwụkwọ ikike",
-    "toastRejectedDescription": "Amaara ọgụgụ isi ahụ ozi site na email nwere ihe kpatara ajụjụ ahụ.",
+    "toastRejectedDescription": "Amaara onye nduzi ahụ ozi site na email nwere ihe kpatara ajụjụ ahụ.",
     "toastRejectFailedDescription": "Enweghị ike ịjụ akwụkwọ ikike."
   },
   "moderatorAssignments": {
@@ -63,26 +63,26 @@
     "tabAssignments": "Ọrụ Enyere",
     "tabSessions": "Nnọkọ",
     "tabPayouts": "Ịkwụ Ụgwọ",
-    "assignTherapistBtn": "Nye Ọgụgụ Isi Ọrụ",
-    "assignDialogTitle": "Nye Ọgụgụ Isi Ọrụ Nchịkwa Circle",
-    "assignDialogDescription": "Nye ọgụgụ isi dịka onye nchịkwa a na-akwụ ụgwọ maka circle nkwado ndị ibe.",
+    "assignTherapistBtn": "Nye Onye nduzi Ọrụ",
+    "assignDialogTitle": "Nye Onye nduzi Ọrụ Nchịkwa Circle",
+    "assignDialogDescription": "Nye onye nduzi dịka onye nchịkwa a na-akwụ ụgwọ maka circle nkwado ndị ibe.",
     "circleLabel": "Circle",
     "selectCircle": "Họrọ circle",
     "allCirclesAssigned": "Circles niile nwere onye nchịkwa enyere na-arụ ọrụ.",
-    "therapistLabel": "Ọgụgụ Isi",
-    "selectTherapist": "Họrọ ọgụgụ isi",
-    "noTherapistsFound": "Achọtaghị ọgụgụ isi ọ bụla. Nye ọrụ ọgụgụ isi mbụ.",
+    "therapistLabel": "Onye nduzi",
+    "selectTherapist": "Họrọ onye nduzi",
+    "noTherapistsFound": "Achọtaghị onye nduzi ọ bụla. Nye ọrụ onye nduzi mbụ.",
     "rateLabel": "Ọnụ Ahịa Kwa Nnọkọ (£)",
     "notesLabel": "Ndetu (nke ọ bụla)",
     "notesPlaceholder": "Ntụziaka pụrụ iche ọ bụla ma ọ bụ ndetu...",
     "cancel": "Kagbuo",
     "assigning": "Na-enye ọrụ...",
     "createAssignmentBtn": "Mepụta Ọrụ Enyere",
-    "assignmentsCardTitle": "Ọrụ Onye Nchịkwa Ọgụgụ Isi Enyere",
-    "assignmentsCardDescription": "Jikwaa ndị ọgụgụ isi na-achịkwa circles nkwado ndị ibe na ọnụ ahịa ịkwụ ha ụgwọ.",
-    "noAssignmentsYet": "Ọ nweghị ọrụ onye nchịkwa enyere ugbu a. Nye ọgụgụ isi ọrụ iji malite.",
+    "assignmentsCardTitle": "Ọrụ Onye Nchịkwa Onye nduzi Enyere",
+    "assignmentsCardDescription": "Jikwaa ndị onye nduzi na-achịkwa circles nkwado ndị ibe na ọnụ ahịa ịkwụ ha ụgwọ.",
+    "noAssignmentsYet": "Ọ nweghị ọrụ onye nchịkwa enyere ugbu a. Nye onye nduzi ọrụ iji malite.",
     "colCircle": "Circle",
-    "colTherapist": "Ọgụgụ Isi",
+    "colTherapist": "Onye nduzi",
     "colRate": "Ọnụ Ahịa",
     "colStatus": "Ọnọdụ",
     "colAssigned": "Enyere",
@@ -91,7 +91,7 @@
     "resumeAssignmentAria": "Malitegharịa ọrụ enyere",
     "terminateAssignmentAria": "Kwụsị ọrụ enyere kpamkpam",
     "sessionsCardTitle": "Nkwado Nnọkọ",
-    "sessionsCardDescription": "Nyochaa ma kwado nnọkọ nchịkwa ndị ọgụgụ isi dekọrọ.",
+    "sessionsCardDescription": "Nyochaa ma kwado nnọkọ nchịkwa ndị onye nduzi dekọrọ.",
     "noSessionsYet": "Ọ nweghị nnọkọ ị ga-enyocha ugbu a.",
     "colDate": "Ụbọchị",
     "colDuration": "Ogologo Oge",
@@ -101,7 +101,7 @@
     "approveSessionAria": "Kwado nnọkọ",
     "rejectSessionAria": "Jụ nnọkọ",
     "payoutsCardTitle": "Akụkọ Ịkwụ Ụgwọ",
-    "payoutsCardDescription": "Soro ịkwụ ụgwọ e mere ndị onye nchịkwa ọgụgụ isi.",
+    "payoutsCardDescription": "Soro ịkwụ ụgwọ e mere ndị onye nchịkwa onye nduzi.",
     "noPayoutsYet": "Edekọbeghị ịkwụ ụgwọ ọ bụla ugbu a.",
     "colPeriod": "Oge",
     "colSessions": "Nnọkọ",
@@ -124,13 +124,13 @@
       "Satọdee"
     ],
     "error": "Njehie",
-    "toastAlreadyAssigned": "Ọgụgụ isi a enyereworo ọrụ na circle a.",
+    "toastAlreadyAssigned": "Onye nduzi a enyereworo ọrụ na circle a.",
     "toastAssignmentCreatedTitle": "Emepụtara ọrụ enyere",
-    "toastAssignmentCreatedDescription": "Enyeworo ọgụgụ isi ọrụ ịchịkwa circle ahụ.",
+    "toastAssignmentCreatedDescription": "Enyeworo onye nduzi ọrụ ịchịkwa circle ahụ.",
     "toastStatusUpdatedTitle": "Emelitere ọnọdụ",
     "toastStatusUpdatedDescription": "Ọrụ enyere bụzi {{status}}.",
     "toastAssignmentTerminatedTitle": "Akwụsịrị ọrụ enyere kpamkpam",
-    "toastAssignmentTerminatedDescription": "Ewepụla ọgụgụ isi n'ime circle a.",
+    "toastAssignmentTerminatedDescription": "Ewepụla onye nduzi n'ime circle a.",
     "toastSessionApprovedTitle": "Akwadoro nnọkọ",
     "toastSessionApprovedDescription": "Akwadoro nnọkọ ahụ maka ịkwụ ụgwọ.",
     "toastSessionRejectedTitle": "Ajụrụ nnọkọ",
@@ -140,7 +140,7 @@
     "error": "Njehie",
     "toastFetchFailedDescription": "Enweghị ike inweta akwụkwọ arịrịọ.",
     "toastApprovedTitle": "Akwadoro Akwụkwọ Arịrịọ ✓",
-    "toastApprovedDescription": "Enyeworo ohere ọgụgụ isi ma zipu email ekele.",
+    "toastApprovedDescription": "Enyeworo ohere onye nduzi ma zipu email ekele.",
     "toastApproveFailedDescription": "Enweghị ike ikwado akwụkwọ arịrịọ.",
     "toastRejectedTitle": "Ajụrụ Akwụkwọ Arịrịọ",
     "toastRejectedDescription": "Ajụrụ akwụkwọ arịrịọ ahụ ma mara onye tinyere ya ozi.",
@@ -174,7 +174,7 @@
     "reviewedOnLabel": "Enyochara",
     "rejectionReasonInlineLabel": "Ihe Kpatara",
     "refresh": "Melite",
-    "cardTitle": "Akwụkwọ Arịrịọ Ọgụgụ Isi",
+    "cardTitle": "Akwụkwọ Arịrịọ Onye nduzi",
     "noApplicationsYet": "Ọ nweghị akwụkwọ arịrịọ ugbu a.",
     "noName": "Enweghị aha",
     "unknownEmail": "Email amaghị ama",
@@ -226,7 +226,7 @@
   },
   "roles": {
     "user": "Onye Ọrụ",
-    "therapist": "Ọgụgụ Isi",
+    "therapist": "Onye nduzi",
     "moderator": "Onye Nchịkwa",
     "admin": "Onye Nchịkwa Isi",
     "enterprise_admin": "Onye Nchịkwa Enterprise"
@@ -302,8 +302,8 @@
   },
   "verificationRequestsTab": {
     "loading": "Na-ebubata arịrịọ nkwenye...",
-    "title": "Arịrịọ Nkwenye Ọgụgụ Isi",
-    "description": "Nyochaa ma kwado akwụkwọ ikike ọgụgụ isi tupu ha apụta n'ahịa",
+    "title": "Arịrịọ Nkwenye Onye nduzi",
+    "description": "Nyochaa ma kwado akwụkwọ ikike onye nduzi tupu ha apụta n'ahịa",
     "searchPlaceholder": "Chọọ site na email ma ọ bụ nọmba akwụkwọ ikike...",
     "allCount": "Niile ({{count}})",
     "pendingCount": "Na-eche ({{count}})",
@@ -329,7 +329,8 @@
     "brand": "Theralink",
     "roleLabel": "Onye Nchịkwa Isi",
     "dashboard": "Dashboard",
-    "refreshAriaLabel": "Melite"
+    "refreshAriaLabel": "Melite",
+    "back": "Laghachi"
   },
   "statsGrid": {
     "totalUsers": "Ndị Ọrụ Dum",
@@ -349,8 +350,8 @@
     "all": "Niile ({{count}})",
     "users": "Ndị Ọrụ ({{count}})",
     "mods": "Ndị Nchịkwa ({{count}})",
-    "therapists": "Ndị Ọgụgụ Isi ({{count}})",
-    "enterprise": "Enterprise ({{count}})",
+    "therapists": "Ndị Onye nduzi ({{count}})",
+    "enterprise": "Ụlọ ọrụ ({{count}})",
     "partners": "Ndị Mmekọ ({{count}})",
     "admins": "Ndị Nchịkwa Isi ({{count}})"
   },
@@ -361,14 +362,20 @@
     "activeFlag": "Ọkọlọtọ Na-arụ Ọrụ",
     "user": "Onye Ọrụ",
     "resolve": "Dozie",
-    "noFlags": "Achọtaghị ọkọlọtọ ihe egwu."
+    "noFlags": "Achọtaghị ọkọlọtọ ihe egwu.",
+    "countsOnlyDescription": "Naanị ọnụ ọgụgụ. Ọ nweghị mmadụ na-enyocha Theralink oge niile, ya mere anaghị edepụta ọkọlọtọ nke ọ bụla ebe a. Onye nduzi ahụike uche ejikọrọ na onye ahịa na-ahụ ọkọlọtọ nke onye ahịa ya.",
+    "last7Days": "Ụbọchị 7 gara aga",
+    "last30Days": "Ụbọchị 30 gara aga",
+    "bySourceCaption": "Ọkọlọtọ n'ime ụbọchị 30 gara aga, dịka ebe ha si pụta siri dị",
+    "source": "Ebe o si",
+    "count": "Ọnụ ọgụgụ"
   },
   "userCard": {
     "noNickname": "Enweghị aha nkenke",
     "roleSelectAriaLabel": "Ọrụ",
     "roleUser": "onye ọrụ",
     "roleModerator": "onye nchịkwa",
-    "roleTherapist": "ọgụgụ isi",
+    "roleTherapist": "onye nduzi",
     "roleEnterpriseShort": "enterprise",
     "rolePartner": "onye mmekọ",
     "roleAdmin": "onye nchịkwa isi",
@@ -380,7 +387,7 @@
     "joined": "Esonyere {{date}}",
     "selectRoleUser": "Onye Ọrụ",
     "selectRoleModerator": "Onye Nchịkwa",
-    "selectRoleTherapist": "Ọgụgụ Isi",
+    "selectRoleTherapist": "Onye nduzi",
     "selectRoleEnterpriseAdmin": "Onye Nchịkwa Enterprise",
     "selectRolePartner": "Onye Mmekọ",
     "selectRoleAdmin": "Onye Nchịkwa Isi",
@@ -535,7 +542,15 @@
     "heading": "Nzaghachi Onye Ọrụ ({{count}})",
     "noFeedback": "Ebunyebeghị nzaghachi ọ bụla.",
     "from": "Si: {{email}}",
-    "page": "Peeji: {{url}}"
+    "page": "Peeji: {{url}}",
+    "typeHelpfulness": "Otú o nyeruru aka",
+    "typeProgramme": "Nzaghachi mmemme",
+    "typeTool": "Nzaghachi ngwá ọrụ",
+    "typeNote": "Ndetu maka imeziwanye",
+    "typeMoment": "Nzaghachi Oge",
+    "typeCheckin": "Nzaghachi nnyocha",
+    "typeFocus": "Nzaghachi ihe omume",
+    "typeWeekly": "Nzaghachi kwa izu"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Nwaa Ọzọ",
@@ -560,8 +575,8 @@
   },
   "profileChangesTab": {
     "emptyValue": "—",
-    "title": "Mgbanwe profaịlụ ọgụgụ isi",
-    "description": "Nyochaa mgbanwe ahịa (nkọwa, foto, mpaghara ilekwasị anya, ọnụ ahịa, oge ọ dị, ozi nabata) tupu ha apụta na profaịlụ ọgụgụ isi ọha.",
+    "title": "Mgbanwe profaịlụ onye nduzi",
+    "description": "Nyochaa mgbanwe ahịa (nkọwa, foto, mpaghara ilekwasị anya, ọnụ ahịa, oge ọ dị, ozi nabata) tupu ha apụta na profaịlụ onye nduzi ọha.",
     "refresh": "Melite",
     "noPendingChanges": "Ọ nweghị mgbanwe profaịlụ na-eche.",
     "unknown": "Amaghị",
@@ -569,7 +584,7 @@
     "changesPending_other": "Mgbanwe {{count}} na-eche",
     "live": "Na-arụ Ọrụ · {{label}}",
     "pending": "Na-eche · {{label}}",
-    "rejectionReasonPlaceholder": "Ihe kpatara nke ọ bụla ma ọ bụrụ na ị na-ajụ (a ga-ekekọrịta ya na ọgụgụ isi)…",
+    "rejectionReasonPlaceholder": "Ihe kpatara nke ọ bụla ma ọ bụrụ na ị na-ajụ (a ga-ekekọrịta ya na onye nduzi)…",
     "approve": "Kwado",
     "reject": "Jụ",
     "toastLoadFailed": "Enweghị ike ibubata",
@@ -605,9 +620,9 @@
     "kpiNewThisWeekHint": "{{sign}}{{percent}}% megide izu gara aga",
     "kpiActiveThisWeek": "Na-arụ ọrụ izu a",
     "kpiActiveThisWeekHint": "Ndị ọrụ tinyere aka ma ọ bụ dere akwụkwọ ndekọ.",
-    "kpiTherapistsSignedUp": "Ndị ọgụgụ isi debanyere aha",
-    "kpiTherapistsSignedUpHint": "Akwụkwọ arịrịọ ọgụgụ isi dum.",
-    "kpiPayingTherapists": "Ndị ọgụgụ isi na-akwụ ụgwọ",
+    "kpiTherapistsSignedUp": "Ndị onye nduzi debanyere aha",
+    "kpiTherapistsSignedUpHint": "Akwụkwọ arịrịọ onye nduzi dum.",
+    "kpiPayingTherapists": "Ndị onye nduzi na-akwụ ụgwọ",
     "kpiPayingTherapistsHint": "Na atụmatụ Starter ma ọ bụ Pro.",
     "heading": "Uto Theralink",
     "subheading": "Nnyocha nkenke n'asụsụ dị mfe banyere otu ngwa a si aga.",
@@ -688,7 +703,7 @@
     "todaysBriefing": "Akụkọ nkenke taa",
     "regenerate": "Mepụtagharịa",
     "readingNumbers": "Na-agụ ọnụọgụgụ ndị ahụ…",
-    "askPlaceholder": "Jụọ banyere ọnụọgụgụ ndị ahụ. Dịka, gịnị mere ndị ọgụgụ isi anaghị amalite?",
+    "askPlaceholder": "Jụọ banyere ọnụọgụgụ ndị ahụ. Dịka, gịnị mere ndị onye nduzi anaghị amalite?",
     "thinking": "Na-eche echiche…",
     "ask": "Jụọ",
     "couldNotAnswer": "Enweghị ike ịza: {{error}}",
@@ -717,7 +732,7 @@
       "signedUpFrom": "Debanyere Aha Site",
       "role": "Ọrụ",
       "region": "Mpaghara",
-      "therapist": "Ọgụgụ Isi",
+      "therapist": "Onye nduzi",
       "checkIns": "Ntinye Aka",
       "journals": "Akwụkwọ Ndekọ",
       "ai": "AI",
@@ -726,7 +741,7 @@
       "lastSeen": "Nke Ikpeazụ Ahụrụ Ya"
     },
     "direct": "Kpọmkwem",
-    "therapistLabel": "Ọgụgụ Isi",
+    "therapistLabel": "Onye nduzi",
     "client": "Onye Ahịa",
     "connected": "Ejikọọla",
     "online": "Na Ịntanetị"
@@ -746,7 +761,7 @@
       "retention": "Ijigide",
       "wellbeing": "Ahụike",
       "ai": "AI",
-      "therapists": "Ndị Ọgụgụ Isi",
+      "therapists": "Ndị Onye nduzi",
       "communities": "Obodo",
       "revenue": "Ego Ọnụ",
       "notifications": "Ọkwa",
@@ -761,7 +776,7 @@
       "weakestDimensions": "Akụkụ Ahụike Dị Ike Erughị",
       "assessmentsCompleted": "Nyocha Emezuru",
       "largestCircles": "Circles Kachasị Ukwuu",
-      "therapistPlans": "Atụmatụ Ọgụgụ Isi",
+      "therapistPlans": "Atụmatụ Onye nduzi",
       "featuresUsed30d": "Njirimara Ejiri, Ụbọchị 30 Gara Aga",
       "toolsUsed30d": "Akụrụngwa Ọgwụgwọ Ejiri, Ụbọchị 30 Gara Aga"
     },
@@ -837,7 +852,7 @@
     "pendingCount": "{{count}} na-eche",
     "approvedCount": "{{count}} akwadoro & na-arụ ọrụ",
     "blastTitle": "Mkpọsa Ịchọpụta",
-    "blastDescription": "Ziga ọgụgụ isi ọ bụla nke ndepụta ọha ha gbanyụrụ ugbu a email, na-agba ha ume ịgbanye ya. A ga-eziga ọgụgụ isi ọ bụla naanị otu ugboro.",
+    "blastDescription": "Ziga onye nduzi ọ bụla nke ndepụta ọha ha gbanyụrụ ugbu a email, na-agba ha ume ịgbanye ya. A ga-eziga onye nduzi ọ bụla naanị otu ugboro.",
     "send": "Zipu",
     "pending": "Na-eche",
     "noPendingListings": "Ọ nweghị ndepụta na-eche.",
@@ -853,22 +868,22 @@
     "cancel": "Kagbuo",
     "sendAndReject": "Zipu & jụ",
     "sendEmailsConfirm": "Zipu email ịchọpụta?",
-    "countingEligible": "Na-agụta ndị ọgụgụ isi dabara…",
-    "eligibleDescOne": "Ọgụgụ isi {{count}} gbanyụrụ ịchọpụta ma ga-anata email mkpali. A ga-eziga onye ọ bụla na-anata ya naanị otu ugboro.",
-    "eligibleDescMany": "Ndị ọgụgụ isi {{count}} gbanyụrụ ịchọpụta ma ga-anata email mkpali. A ga-eziga onye ọ bụla na-anata ya naanị otu ugboro.",
+    "countingEligible": "Na-agụta ndị onye nduzi dabara…",
+    "eligibleDescOne": "Onye nduzi {{count}} gbanyụrụ ịchọpụta ma ga-anata email mkpali. A ga-eziga onye ọ bụla na-anata ya naanị otu ugboro.",
+    "eligibleDescMany": "Ndị onye nduzi {{count}} gbanyụrụ ịchọpụta ma ga-anata email mkpali. A ga-eziga onye ọ bụla na-anata ya naanị otu ugboro.",
     "sending": "Na-ezipu…",
     "sendTo": "Zipu na {{value}}",
     "toasts": {
       "approvedTitle": "Akwadoro",
       "approvedDesc": "{{name}} na-arụ ọrụ ugbu a.",
       "rejectedTitle": "Ajụrụ",
-      "rejectedDesc": "Amaara ọgụgụ isi ahụ ozi.",
+      "rejectedDesc": "Amaara onye nduzi ahụ ozi.",
       "removedTitle": "Ewepụrụ na peeji ọha",
       "sendFailedTitle": "Izipu dara",
       "sendFailedDesc": "Biko nwaa ọzọ.",
       "emailsQueuedTitle": "Edobere email n'usoro",
-      "emailsQueuedDescOne": "Ọgụgụ isi {{count}} ga-anata email ịchọpụta.",
-      "emailsQueuedDescMany": "Ndị ọgụgụ isi {{count}} ga-anata email ịchọpụta."
+      "emailsQueuedDescOne": "Onye nduzi {{count}} ga-anata email ịchọpụta.",
+      "emailsQueuedDescMany": "Ndị onye nduzi {{count}} ga-anata email ịchọpụta."
     }
   },
   "clientErrorsTab": {
@@ -904,7 +919,7 @@
       "bug": "Akụkọ Njehie",
       "billing": "Ịkwụ Ụgwọ",
       "account": "Akaụntụ",
-      "therapist": "Njikọ Ọgụgụ Isi",
+      "therapist": "Njikọ Onye nduzi",
       "other": "Ihe Ọzọ"
     },
     "status": {
@@ -942,7 +957,7 @@
       "flags": {
         "what": "Ngosi nchekwa ntinye aka ma ọ bụ Thera welitere (dịka okwu mberede ma ọ bụ mmụọ na-ada ngwa ngwa).",
         "why": "Ndị a bụ ihe kachasị dị mkpa ozugbo na platform.",
-        "todo": "Nyochaa ọkọlọtọ edozibeghị ọ bụla kwa ụbọchị. Dozie ya naanị mgbe egosiworo onye ahụ akụrụngwa mberede ma ọ bụ ọgụgụ isi ha maara ya."
+        "todo": "Nyochaa ọkọlọtọ edozibeghị ọ bụla kwa ụbọchị. Dozie ya naanị mgbe egosiworo onye ahụ akụrụngwa mberede ma ọ bụ onye nduzi ha maara ya."
       },
       "moderators": {
         "what": "Onye na-achịkwa circle ndị ibe na ụzọ ndị a.",
@@ -965,22 +980,22 @@
         "todo": "Nye onye nchịkwa ọrụ ịnyocha ọdịnaya na ajụjụ."
       },
       "applications": {
-        "what": "Akwụkwọ arịrịọ ọgụgụ isi ọ bụla, nwere azịza niile site na ihe ngosi 1 ruo 9 na ndepụta \"Tupu ikwado\".",
-        "why": "Naanị ndị ọgụgụ isi akwadoro nwere ike ịhụ ndị ahịa.",
+        "what": "Akwụkwọ arịrịọ onye nduzi ọ bụla, nwere azịza niile site na ihe ngosi 1 ruo 9 na ndepụta \"Tupu ikwado\".",
+        "why": "Naanị ndị onye nduzi akwadoro nwere ike ịhụ ndị ahịa.",
         "todo": "Lelee akwụkwọ ikike na ndekọ ọha, dekọta njirimara, mgbe ahụ kwado. Ikwado na-anọgide akpọchiri ruo mgbe ejupụtara ihe achọrọ."
       },
       "marketplace": {
-        "what": "Ndị ọgụgụ isi na-egosi na Chọta Ọgụgụ Isi.",
+        "what": "Ndị onye nduzi na-egosi na Chọta Onye nduzi.",
         "why": "Ihe ndị ahịa na-ahụ mgbe ha na-achọ.",
-        "todo": "Wepụ ndepụta (nwere ihe kpatara ọgụgụ isi ga-ahụ) ma ọ bụrụ na ọ mebiri iwu; depụtagharịa mgbe edozie ya."
+        "todo": "Wepụ ndepụta (nwere ihe kpatara onye nduzi ga-ahụ) ma ọ bụrụ na ọ mebiri iwu; depụtagharịa mgbe edozie ya."
       },
       "verification": {
-        "what": "Ndị ọgụgụ isi na-arịọ ka akwado akwụkwọ ikike ha mgbe ekwadoro ha.",
+        "what": "Ndị onye nduzi na-arịọ ka akwado akwụkwọ ikike ha mgbe ekwadoro ha.",
         "why": "Akara nkwenye na-ewu ntụkwasị obi na ndị ahịa.",
         "todo": "Meghee akwụkwọ ọ bụla ma kwado na ọ dabara na profaịlụ."
       },
       "profilechanges": {
-        "what": "Mgbanwe ndị ọgụgụ isi mere na profaịlụ ọha ha chọrọ nlele.",
+        "what": "Mgbanwe ndị onye nduzi mere na profaịlụ ọha ha chọrọ nlele.",
         "why": "Na-egbochi nkwuputa na-eduhie ịpụta.",
         "todo": "Kwado ma ọ bụ jụ mgbanwe ọ bụla."
       },
@@ -1010,29 +1025,29 @@
         "todo": "Gbanyụọ njirimara ma ọ bụrụ na ọ na-akpata njehie, mgbe ahụ dozie ya."
       },
       "supportTickets": {
-        "what": "Arịrịọ nkwado si n'aka ndị ọrụ na ndị ọgụgụ isi.",
+        "what": "Arịrịọ nkwado si n'aka ndị ọrụ na ndị onye nduzi.",
         "why": "Tiketi azaghị azịza na-efu ntụkwasị obi.",
         "todo": "Zaa tiketi mepere emepe ọ bụla n'ime otu ụbọchị ọrụ."
       }
     },
     "founderGuides": {
       "overview": {
-        "what": "Ahịrị ahụike, akụkọ nkenke AI, ndebanye aha izu a megide izu gara aga, akaụntụ amalitere, ndị ọgụgụ isi na onye ahịa na-arụ ọrụ ọnụ, na ebe ndebanye aha si abịa.",
+        "what": "Ahịrị ahụike, akụkọ nkenke AI, ndebanye aha izu a megide izu gara aga, akaụntụ amalitere, ndị onye nduzi na onye ahịa na-arụ ọrụ ọnụ, na ebe ndebanye aha si abịa.",
         "why": "Na-aza \"Theralink na-eto na-abawanye ojiji?\" n'otu nlele.",
         "todo": "Lekwasị anya karịa n'ndị na-arụ ọrụ ọnụ na ndị ọrụ na-arụ ọrụ: ha na-egosi ojiji n'ezie, ọ bụghị naanị ndebanye aha."
       },
       "people": {
-        "what": "Ọgụgụ isi na onye ahịa ọ bụla nwere ụbọchị ọ sonyere, omume ikpeazụ, otu ha si eji Theralink mgbe niile na ihe ha emewo.",
+        "what": "Onye nduzi na onye ahịa ọ bụla nwere ụbọchị ọ sonyere, omume ikpeazụ, otu ha si eji Theralink mgbe niile na ihe ha emewo.",
         "why": "Na-enye gị ike ịchọpụta mmadụ n'otu n'otu iji kelee, nyere aka ma ọ bụ soro ha.",
-        "todo": "Pịa ahịrị maka nkọwa. Kpọtụrụ ndị ọgụgụ isi akaara \"Ka Erubeghị\" amalite. Wepụta ya na CSV ma ọ bụrụ na achọrọ."
+        "todo": "Pịa ahịrị maka nkọwa. Kpọtụrụ ndị onye nduzi akaara \"Ka Erubeghị\" amalite. Wepụta ya na CSV ma ọ bụrụ na achọrọ."
       },
       "engagement": {
-        "what": "Ntinye aka, Moments, mkparịta ụka Thera, nchịkọta emeghere, ndị ọgụgụ isi na onye ahịa na-arụ ọrụ ọnụ, ọnụ ọgụgụ ịlaghachi Ụbọchị 7 na Ụbọchị 30, ndị nwere ike ịhapụ, na isi mpaghara ilekwasị anya.",
+        "what": "Ntinye aka, Moments, mkparịta ụka Thera, nchịkọta emeghere, ndị onye nduzi na onye ahịa na-arụ ọrụ ọnụ, ọnụ ọgụgụ ịlaghachi Ụbọchị 7 na Ụbọchị 30, ndị nwere ike ịhapụ, na isi mpaghara ilekwasị anya.",
         "why": "Na-egosi ma ndị mmadụ na-alaghachikwa n'etiti nnọkọ.",
         "todo": "Kpọtụrụ ndị nwere ike ịhapụ na ndị otu kwụsịrị. Ọnụ ọgụgụ ịlaghachi Ụbọchị 7 dị ala pụtara na izu mbụ chọrọ ọrụ."
       },
       "live": {
-        "what": "Onye nọ na ịntanetị ugbu a, nyocha platform zuru oke (uto, ahụike, AI, ndị ọgụgụ isi, ego ọnụ, ọkwa, ojiji njirimara) na njem ndebanye aha onye ọ bụla.",
+        "what": "Onye nọ na ịntanetị ugbu a, nyocha platform zuru oke (uto, ahụike, AI, ndị onye nduzi, ego ọnụ, ọkwa, ojiji njirimara) na njem ndebanye aha onye ọ bụla.",
         "why": "Onyonyo zuru oke nke ihe niile na-eme na Theralink.",
         "todo": "Jiri njem ndebanye aha hụ kpọmkwem ebe mmadụ n'otu n'otu kwụsịrị."
       }
@@ -1064,7 +1079,7 @@
   },
   "intakePipelineCard": {
     "title": "Usoro Nnabata Onye Ahịa",
-    "subtitle": "Site n'ọkpụkpọ ọnụ ọgụgụ isi, ruo fọm nnabata, ruo arịrịọ ọgụgụ isi ga-enyocha.",
+    "subtitle": "Site n'ọkpụkpọ ọnụ onye nduzi, ruo fọm nnabata, ruo arịrịọ onye nduzi ga-enyocha.",
     "loadError": "Enweghị ike ibubata ọnụọgụgụ ndị a. Melite iji nwaa ọzọ.",
     "clientsInvited": "Ndị Ahịa A Kpọrọ Ọnụ",
     "clientsInvitedNote": "{{pending}} na-eche · {{accepted}} sonyere",
@@ -1076,21 +1091,21 @@
     "acceptedSoFar": "{{count}} anabatara ruo ugbu a"
   },
   "marketplaceTab": {
-    "title": "Ndepụta Chọta Ọgụgụ Isi",
-    "subtitle": "Wepụ ọgụgụ isi na ndepụta ọha. Akaụntụ ha, ndị ahịa na data ha adịghị emetụta; ha ga-naanị akwụsị ịpụta nye ndị ahịa ọhụrụ.",
+    "title": "Ndepụta Chọta Onye nduzi",
+    "subtitle": "Wepụ onye nduzi na ndepụta ọha. Akaụntụ ha, ndị ahịa na data ha adịghị emetụta; ha ga-naanị akwụsị ịpụta nye ndị ahịa ọhụrụ.",
     "searchPlaceholder": "Chọọ site n'aha ma ọ bụ email",
-    "loadErrorTitle": "Enweghị ike ibubata ndị ọgụgụ isi",
+    "loadErrorTitle": "Enweghị ike ibubata ndị onye nduzi",
     "updateErrorTitle": "Enweghị ike imelite ndepụta",
-    "backOnListing": "Ọ Laghachiri na Chọta Ọgụgụ Isi",
-    "removedFromListing": "Ewepụrụ na Chọta Ọgụgụ Isi",
-    "noListedTherapists": "Ọ nweghị ndị ọgụgụ isi depụtara.",
-    "unnamedTherapist": "Ọgụgụ isi na-enweghị aha",
+    "backOnListing": "Ọ Laghachiri na Chọta Onye nduzi",
+    "removedFromListing": "Ewepụrụ na Chọta Onye nduzi",
+    "noListedTherapists": "Ọ nweghị ndị onye nduzi depụtara.",
+    "unnamedTherapist": "Onye nduzi na-enweghị aha",
     "listed": "Edepụtara",
     "removed": "Ewepụrụ",
     "removeButton": "Wepụ",
     "relistButton": "Depụtagharịa",
-    "removeDialogTitle": "Wepụ na Chọta Ọgụgụ Isi?",
-    "removeDialogDescription": "Ha agaghị apụtazi nye ndị ahịa ọhụrụ. Njikọ ndị dị adịgide ka na-arụ ọrụ. A ga-egosi ọgụgụ isi ihe kpatara ya na ntọala ha.",
+    "removeDialogTitle": "Wepụ na Chọta Onye nduzi?",
+    "removeDialogDescription": "Ha agaghị apụtazi nye ndị ahịa ọhụrụ. Njikọ ndị dị adịgide ka na-arụ ọrụ. A ga-egosi onye nduzi ihe kpatara ya na ntọala ha.",
     "reasonPlaceholder": "Ihe kpatara (nke ọ bụla)",
     "cancel": "Kagbuo",
     "removeConfirm": "Wepụ"
@@ -1098,7 +1113,47 @@
   "adminConsole": {
     "intake": "Usoro Nnabata Onye Ahịa",
     "nav": {
-      "profileChanges": "Mgbanwe Profaịlụ"
-    }
+      "profileChanges": "Mgbanwe Profaịlụ",
+      "today": "Taa",
+      "overview": "Nchịkọta",
+      "growth": "Uto",
+      "funnel": "Usoro ndebanye aha",
+      "whoUses": "Ndị na-eji ya",
+      "people": "Ndị mmadụ",
+      "users": "Ndị ọrụ",
+      "applications": "Akwụkwọ arịrịọ",
+      "verifications": "Nkwado akwụkwọ ikike",
+      "pilot": "Ohere nnwale",
+      "waitlist": "Ndepụta ndị na-eche",
+      "earlyAccess": "Ohere mbụ",
+      "safety": "Nchekwa na nkwado",
+      "riskFlags": "Ọkọlọtọ ihe egwu",
+      "supportTickets": "Arịrịọ nkwado",
+      "feedback": "Nzaghachi",
+      "errors": "Njehie",
+      "moderators": "Ndị nchịkwa circle",
+      "content": "Ọdịnaya",
+      "circles": "Circles",
+      "tracks": "Ụzọ mmụta",
+      "agendas": "Usoro nnọkọ",
+      "listings": "Ndepụta ndị nduzi",
+      "system": "Sistemụ",
+      "featureSwitches": "Mgbanye atụmatụ",
+      "access": "Ohere na ọkpụkpọ òkù",
+      "settings": "Ọdịnaya na ntọala"
+    },
+    "menuLabel": "Ngalaba nchịkwa",
+    "todayTitle": "Taa",
+    "needsYou": "Chọrọ gị",
+    "comingBack": "Ndị mmadụ hà na-alaghachi?",
+    "needs": {
+      "applications": "Akwụkwọ arịrịọ a ga-enyocha",
+      "verification": "Akwụkwọ ikike a ga-akwado",
+      "supportTickets": "Arịrịọ nkwado ka mepere emepe",
+      "flags": "Ọkọlọtọ ihe egwu ka mepere emepe",
+      "errors": "Njehie ọhụrụ taa",
+      "feedback": "Nzaghachi izu a"
+    },
+    "allTime": "Mkpokọta kemgbe mmalite"
   }
 }

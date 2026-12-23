@@ -31,7 +31,8 @@
     },
     "transcribing": "מתמלל...",
     "listeningSpeakNow": "מקשיבה... דברו עכשיו",
-    "aiDisclaimer": "Theralink עלולה לטעות. אינה תחליף לטיפול מקצועי."
+    "aiDisclaimer": "Theralink עלולה לטעות. אינה תחליף לטיפול מקצועי.",
+    "messageLabel": "הודעה"
   },
   "chat": {
     "placeholder": "כתבו הודעה ל-Thera...",
@@ -286,6 +287,11 @@
     "body": "חלק ממה שכתבת נשמע כבד מאוד. לא חייבים לשאת את זה לבד: אדם יכול לדבר איתך עכשיו."
   },
   "remembered": {
-    "ask": "איך זה הלך?"
+    "ask": "איך זה הלך?",
+    "today": "היום"
+  },
+  "theraDown": {
+    "write": "לכתוב את זה",
+    "moments": "Moments"
   }
 }

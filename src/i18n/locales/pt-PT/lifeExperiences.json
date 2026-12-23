@@ -35,6 +35,22 @@
     "hidden_struggles": {
       "title": "Lutas escondidas",
       "subtitle": "Coisas que você guardou para si"
+    },
+    "anxiety_and_fear": {
+      "title": "Ansiedade e medo",
+      "subtitle": "O que lhe está a causar ansiedade"
+    },
+    "health_and_body": {
+      "title": "Saúde e corpo",
+      "subtitle": "Como o corpo o está a afetar"
+    },
+    "habits_and_coping": {
+      "title": "Hábitos e formas de lidar",
+      "subtitle": "Formas de lidar que quer mudar"
+    },
+    "belonging_and_identity": {
+      "title": "Pertença e identidade",
+      "subtitle": "Quem é no mundo"
     }
   },
   "items": {
@@ -129,6 +145,30 @@
     "alone_in_this": "Me sinto sozinho(a) nisso",
     "pretending_im_fine": "Estou fingindo que estou bem",
     "scared_to_be_judged": "Tenho medo de ser julgado(a)",
-    "thoughts_that_scare_me": "Tenho pensamentos que me assustam"
+    "thoughts_that_scare_me": "Tenho pensamentos que me assustam",
+    "panic_attacks": "Tenho ataques de pânico",
+    "health_worries": "Preocupo-me muito com a minha saúde",
+    "social_situations_anxious": "As situações sociais causam-me ansiedade",
+    "on_edge_most_of_time": "Sinto-me em alerta a maior parte do tempo",
+    "avoid_what_scares_me": "Evito coisas que me assustam",
+    "afraid_something_bad": "Tenho medo de que algo de mau aconteça",
+    "long_term_illness_or_pain": "Vivo com uma doença ou dor prolongada",
+    "body_working_against_me": "Sinto que o meu corpo trabalha contra mim",
+    "recovering_from_illness": "Estou a recuperar de uma doença ou lesão",
+    "eating_hard_to_manage": "Sinto dificuldade em gerir a alimentação",
+    "tired_all_the_time": "Sinto cansaço o tempo todo",
+    "hormones_affecting_mood": "As hormonas ou a menopausa estão a afetar o meu humor",
+    "drinking_more_than_id_like": "Estou a beber mais do que gostaria",
+    "cant_stop_scrolling": "Não consigo parar de deslizar no ecrã",
+    "food_to_cope": "Uso a comida para lidar com as coisas",
+    "habit_to_break": "Ganhei um hábito que quero largar",
+    "keep_putting_off": "Estou sempre a adiar as coisas",
+    "hurt_myself_when_too_much": "Magoo-me quando as coisas se tornam demasiado",
+    "dont_belong_anywhere": "Sinto que não pertenço a lado nenhum",
+    "racism_or_discrimination": "Já vivi racismo ou discriminação",
+    "far_from_home": "Vivo longe de casa ou da família",
+    "might_be_neurodivergent": "Acho que posso ser neurodivergente (PHDA, autismo)",
+    "diagnosed_adhd_or_autism": "Recebi um diagnóstico de PHDA ou autismo",
+    "feel_different": "Sinto que sou diferente das pessoas à minha volta"
   }
 }

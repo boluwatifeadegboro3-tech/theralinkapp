@@ -38,14 +38,27 @@
       "parenting": "Föräldraskap",
       "pressure-and-overload": "Pressure and overload",
       "body-image-and-eating": "Body image and eating"
-    }
+    },
+    "themes": {
+      "more": "Mer"
+    },
+    "commonQuestions": "Vanliga frågor",
+    "start": "Börja",
+    "startHere": "Börja här",
+    "tryAgain": "Försök igen",
+    "saved": "Sparat"
   },
   "list": {
     "recommended": "Rekommenderat för dig",
     "allTracks": "Alla spår",
     "progress": "{{percent}}% klart",
     "modules": "{{count}} moduler",
-    "estimatedTime": "{{minutes}} min"
+    "estimatedTime": "{{minutes}} min",
+    "bug": "Rapportera ett problem",
+    "organisation": "Organisation",
+    "privacySafety": "Integritet och säkerhet",
+    "helpGroup": "Hjälp",
+    "therapist": "Terapeut"
   },
   "module": {
     "complete": "Slutför modul",
@@ -139,7 +152,8 @@
     "breatheIn": "Andas in...",
     "hold": "Håll...",
     "breatheOut": "Andas ut...",
-    "noPressure": "Ingen press. Stäng när som helst."
+    "noPressure": "Ingen press. Stäng när som helst.",
+    "finish": "Avsluta"
   },
   "lessonCard": {
     "audioIssueTitle": "Problem med ljuduppspelning",

@@ -329,7 +329,8 @@
     "brand": "Theralink",
     "roleLabel": "مدیر",
     "dashboard": "داشبورد",
-    "refreshAriaLabel": "تازه‌سازی"
+    "refreshAriaLabel": "تازه‌سازی",
+    "back": "بازگشت"
   },
   "statsGrid": {
     "totalUsers": "کل کاربران",
@@ -361,7 +362,13 @@
     "activeFlag": "هشدار فعال",
     "user": "کاربر",
     "resolve": "برطرف کردن",
-    "noFlags": "هیچ هشدار خطری پیدا نشد."
+    "noFlags": "هیچ هشدار خطری پیدا نشد.",
+    "countsOnlyDescription": "فقط تعداد. هیچ شخصی بر Theralink نظارت نمی‌کند، بنابراین هشدارهای تک‌تک اینجا فهرست نمی‌شوند. درمانگرِ متصل، هشدارهای مراجع خودش را می‌بیند.",
+    "last7Days": "۷ روز اخیر",
+    "last30Days": "۳۰ روز اخیر",
+    "bySourceCaption": "هشدارهای ۳۰ روز اخیر بر اساس منبع آن‌ها",
+    "source": "منبع",
+    "count": "تعداد"
   },
   "userCard": {
     "noNickname": "بدون نام مستعار",
@@ -1099,7 +1106,43 @@
     "intake": "مسیر پذیرش مراجعان",
     "nav": {
       "profileChanges": "تغییرات نمایه",
-      "supportTickets": "درخواست‌های پشتیبانی"
+      "supportTickets": "درخواست‌های پشتیبانی",
+      "today": "امروز",
+      "overview": "نمای کلی",
+      "growth": "رشد",
+      "funnel": "مسیر ثبت‌نام",
+      "whoUses": "چه کسانی استفاده می‌کنند",
+      "people": "افراد",
+      "users": "کاربران",
+      "applications": "درخواست‌ها",
+      "verifications": "تأییدها",
+      "pilot": "دسترسی آزمایشی",
+      "waitlist": "فهرست انتظار",
+      "earlyAccess": "دسترسی زودهنگام",
+      "safety": "ایمنی و پشتیبانی",
+      "riskFlags": "هشدارهای خطر",
+      "feedback": "بازخورد",
+      "errors": "خطاها",
+      "moderators": "ناظران",
+      "content": "محتوا",
+      "circles": "حلقه‌ها",
+      "tracks": "مسیرها",
+      "agendas": "دستور جلسه‌ها",
+      "listings": "آگهی‌ها",
+      "system": "سیستم",
+      "featureSwitches": "کلیدهای قابلیت‌ها"
+    },
+    "menuLabel": "بخش‌های مدیریت",
+    "todayTitle": "امروز",
+    "needsYou": "نیازمند رسیدگی شما",
+    "comingBack": "آیا افراد برمی‌گردند؟",
+    "needs": {
+      "applications": "درخواست‌های در انتظار بررسی",
+      "verification": "پروانه‌های در انتظار تأیید",
+      "supportTickets": "درخواست‌های پشتیبانی باز",
+      "flags": "هشدارهای خطر باز",
+      "errors": "خطاهای جدید امروز",
+      "feedback": "بازخوردهای این هفته"
     }
   }
 }

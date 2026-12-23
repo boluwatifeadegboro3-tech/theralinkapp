@@ -95,7 +95,9 @@
   "adminHeader": {
     "brand": "Theralink",
     "roleLabel": "Admin",
-    "dashboard": "Tableau de bord"
+    "dashboard": "Tableau de bord",
+    "refreshAriaLabel": "Actualiser",
+    "back": "Retour"
   },
   "statsGrid": {
     "totalUsers": "Utilisateurs Totaux",
@@ -127,7 +129,13 @@
     "activeFlag": "Signalement Actif",
     "user": "Utilisateur",
     "resolve": "Résoudre",
-    "noFlags": "Aucun signalement à risque trouvé."
+    "noFlags": "Aucun signalement à risque trouvé.",
+    "countsOnlyDescription": "Chiffres uniquement. Aucune personne ne surveille Theralink, les signalements individuels ne sont donc pas listés ici. Un thérapeute connecté voit les signalements de son propre client.",
+    "last7Days": "7 derniers jours",
+    "last30Days": "30 derniers jours",
+    "bySourceCaption": "Signalements des 30 derniers jours, selon leur provenance",
+    "source": "Source",
+    "count": "Nombre"
   },
   "userCard": {
     "noNickname": "Aucun surnom",
@@ -183,7 +191,13 @@
     "toastUserSuspended_one": "Utilisateur suspendu pour {{count}} jour",
     "toastUserSuspended_other": "Utilisateur suspendu pour {{count}} jours",
     "toastModerationCleared": "Modération levée",
-    "caseloadActiveClients": "Clients actifs"
+    "caseloadActiveClients": "Clients actifs",
+    "roleSelectAriaLabel": "Rôle",
+    "viewCaseload": "Voir la liste des clients",
+    "caseloadLoading": "Chargement du résumé des clients suivis...",
+    "caseloadOpenRiskFlags": "Signalements de risque ouverts",
+    "caseloadQuiet7d": "Sans activité depuis 7 jours ou plus",
+    "caseloadQuiet14d": "Sans activité depuis 14 jours ou plus"
   },
   "applicationFullDetail": {
     "preparingLinks": "Préparation des liens sécurisés…",
@@ -295,7 +309,15 @@
     "heading": "Retours Utilisateurs ({{count}})",
     "noFeedback": "Aucun retour soumis pour l'instant.",
     "from": "De : {{email}}",
-    "page": "Page : {{url}}"
+    "page": "Page : {{url}}",
+    "typeHelpfulness": "Utilité",
+    "typeProgramme": "Avis sur le programme",
+    "typeTool": "Avis sur un outil",
+    "typeNote": "Note d'amélioration",
+    "typeMoment": "Avis sur un Moment",
+    "typeCheckin": "Avis sur un check-in",
+    "typeFocus": "Avis sur une action",
+    "typeWeekly": "Avis hebdomadaire"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Réessayer",
@@ -314,7 +336,9 @@
     "outOf100Finished": "Sur 100, voici combien ont terminé",
     "stepByStep": "Abandon étape par étape",
     "activityHeading": "Activité jour par jour",
-    "activityDescription": "Combien d'actions d'inscription ont eu lieu chaque jour sur cette période."
+    "activityDescription": "Combien d'actions d'inscription ont eu lieu chaque jour sur cette période.",
+    "refreshAriaLabel": "Actualiser",
+    "dateRangeAriaLabel": "Période"
   },
   "profileChangesTab": {
     "emptyValue": "—",
@@ -381,7 +405,8 @@
     "topCampaigns": "Meilleures campagnes",
     "utmCampaign": "utm_campaign",
     "signUps": "Inscriptions",
-    "advancedToggle": "Avancé (détail clinique et engagement)"
+    "advancedToggle": "Avancé (détail clinique et engagement)",
+    "dateRangeAriaLabel": "Période"
   },
   "userGrowthChart": {
     "chartLabelNewUsers": "Nouveaux Utilisateurs",
@@ -703,7 +728,12 @@
     "toastSessionApprovedTitle": "Séance approuvée",
     "toastSessionApprovedDescription": "La séance a été approuvée pour le paiement.",
     "toastSessionRejectedTitle": "Séance rejetée",
-    "toastPayoutMarkedPaidTitle": "Paiement marqué comme terminé"
+    "toastPayoutMarkedPaidTitle": "Paiement marqué comme terminé",
+    "pauseAssignmentAria": "Mettre l'assignation en pause",
+    "resumeAssignmentAria": "Reprendre l'assignation",
+    "terminateAssignmentAria": "Mettre fin à l'assignation",
+    "approveSessionAria": "Approuver la séance",
+    "rejectSessionAria": "Refuser la séance"
   },
   "therapistApplications": {
     "error": "Erreur",
@@ -1084,7 +1114,46 @@
     "intake": "Pipeline d'intégration des clients",
     "nav": {
       "profileChanges": "Modifications de profil",
-      "supportTickets": "Tickets de support"
-    }
+      "supportTickets": "Tickets de support",
+      "today": "Aujourd'hui",
+      "overview": "Vue d'ensemble",
+      "growth": "Croissance",
+      "funnel": "Parcours d'inscription",
+      "whoUses": "Qui l'utilise",
+      "people": "Personnes",
+      "users": "Utilisateurs",
+      "applications": "Candidatures",
+      "verifications": "Vérifications",
+      "pilot": "Accès pilote",
+      "waitlist": "Liste d'attente",
+      "earlyAccess": "Accès anticipé",
+      "safety": "Sécurité et assistance",
+      "riskFlags": "Signalements de risque",
+      "feedback": "Avis",
+      "errors": "Erreurs",
+      "moderators": "Modérateurs",
+      "content": "Contenu",
+      "circles": "Cercles",
+      "tracks": "Parcours",
+      "agendas": "Ordres du jour",
+      "listings": "Annuaire",
+      "system": "Système",
+      "featureSwitches": "Activation des fonctions",
+      "access": "Accès et invitations",
+      "settings": "Contenu et paramètres"
+    },
+    "menuLabel": "Sections d'administration",
+    "todayTitle": "Aujourd'hui",
+    "needsYou": "À traiter par vous",
+    "comingBack": "Les gens reviennent-ils ?",
+    "needs": {
+      "applications": "Candidatures à examiner",
+      "verification": "Autorisations d'exercice à vérifier",
+      "supportTickets": "Demandes d'assistance ouvertes",
+      "flags": "Signalements de risque ouverts",
+      "errors": "Nouvelles erreurs aujourd'hui",
+      "feedback": "Avis reçus cette semaine"
+    },
+    "allTime": "Totaux depuis le début"
   }
 }

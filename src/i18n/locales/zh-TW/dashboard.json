@@ -2,54 +2,54 @@
   "theraMoment": {
     "messages": {
       "low_mood_checkin": [
-        "That took courage to log. Be gentle with yourself today.",
-        "Naming how you feel is the first step. I'm here.",
-        "Hard days are part of the journey. You showed up. that matters."
+        "能記錄下來需要勇氣。今天對自己溫柔一點。",
+        "說出自己的感受是第一步。我在這裡。",
+        "難熬的日子也是這段路的一部分。你來了，這很重要。"
       ],
       "high_stress_checkin": [
-        "You're carrying a lot right now. Try the breathing reset. it helps.",
-        "Stress noted. Even one slow breath can shift things. You've got this.",
-        "Thank you for checking in honestly. Rest when you can."
+        "你現在背負了很多。試試呼吸重置，會有幫助。",
+        "收到你的壓力了。即使只是慢慢呼吸一次，也能帶來改變。你做得到。",
+        "謝謝你誠實地簽到。能休息時就休息。"
       ],
       "good_checkin": [
-        "Love to see it. Moments like this are worth savouring.",
-        "You're doing the work. and it shows.",
-        "A good day logged. Keep building on it."
+        "真好。像這樣的時刻值得細細品味。",
+        "你一直在努力，看得出來。",
+        "記下了美好的一天。繼續累積下去。"
       ],
       "module_completed": [
-        "You keep showing up. That matters more than you know.",
-        "One more module down. The progress is real, even when it's subtle.",
-        "Nice work today. Learning this stuff is genuinely hard. well done."
+        "你一直持續出現。這比你想的更重要。",
+        "又完成一個單元。即使變化細微，進步也是真實的。",
+        "今天做得很好。學這些真的不容易，辛苦了。"
       ],
       "streak_3": [
-        "3 days in a row. That's a pattern forming.",
-        "Consistency is the quietest superpower."
+        "連續 3 天。一個習慣正在成形。",
+        "持之以恆是最安靜的超能力。"
       ],
       "streak_7": [
-        "A full week. Not because you had to. because you chose to.",
-        "Seven days. That's real commitment. Be proud of that."
+        "整整一週。不是因為必須，而是因為你選擇如此。",
+        "七天。這是真正的投入，為自己感到驕傲吧。"
       ],
       "streak_14": [
-        "Two weeks of showing up for yourself. That's something.",
-        "14 days. The habit is yours now."
+        "兩週以來，你一直為自己出現。這很了不起。",
+        "14 天。這個習慣現在屬於你了。"
       ],
       "streak_30": [
-        "30 days. Whatever brought you here. you stayed. That's everything.",
-        "A month of choosing yourself. That's not a streak, that's a life change."
+        "30 天。不管是什麼讓你來到這裡，你留下來了。這就是一切。",
+        "一整個月都選擇了自己。這不只是連續紀錄，而是生活的改變。"
       ],
       "challenge_completed": [
-        "Challenge complete. Small wins add up to big shifts.",
-        "Done. You showed up every step of the way."
+        "挑戰完成。小小的勝利累積成大大的改變。",
+        "完成了。每一步你都沒有缺席。"
       ],
       "first_checkin": [
-        "Your first check in. Welcome. I'm glad you're here.",
-        "That first step is often the hardest. You did it."
+        "你的第一次簽到。歡迎，很高興你在這裡。",
+        "第一步往往最難。你做到了。"
       ],
       "trauma_checkin": [
-        "You're safe right now. One breath at a time.",
-        "That was brave to name. You don't have to carry it all today.",
-        "Naming hard things takes real courage. I'm here with you.",
-        "You showed up even with this weight on you. That matters."
+        "你現在是安全的。一次一個呼吸。",
+        "能說出來很勇敢。你不必在今天扛下全部。",
+        "說出艱難的事需要真正的勇氣。我在這裡陪你。",
+        "即使背著這樣的重擔，你還是來了。這很重要。"
       ]
     }
   },
@@ -175,24 +175,24 @@
     "backAriaLabel": "返回",
     "intro": "一份關於你一直承載著什麼的安靜記錄——你反覆回到的主題、你寫下的內容、以及過去幾周的整體樣貌。",
     "whereYouAre": "你現在的狀態",
-    "thingsCaptured": "你記錄下的內容",
-    "captureEmpty": "在儀表板上點選「記錄」的任何內容都會出現在這裡，不必寫很多。",
+    "thingsCaptured": "已記下",
+    "captureEmpty": "在首頁點一下「記下」，即可把想法存在這裡。",
     "empty": "（空）",
     "deleteAriaLabel": "刪除",
     "couldNotDelete": "刪除失敗",
-    "whatYoureHereFor": "你來到這裡的原因",
+    "whatYoureHereFor": "你的關注重點",
     "update": "更新",
-    "recurringThemes": "反覆出現的主題",
-    "themesEmpty": "再多幾次簽到後，規律就會開始在這裡顯現。",
-    "thingsWritten": "你寫下的內容",
-    "writtenEmpty": "這裡暫時還沒有內容。隨著你不斷簽到，你寫下的反思會逐漸彙集在這裡。",
+    "recurringThemes": "主題",
+    "themesEmpty": "簽到幾次後就會顯示。",
+    "thingsWritten": "你寫的話",
+    "writtenEmpty": "你的簽到筆記會顯示在這裡。",
     "situations": {
       "heading": "事情是如何發展的",
       "notRelated": "不是同一種情況"
     },
     "facts": {
-      "heading": "Theralink 記住的內容",
-      "empty": "目前還沒有記住任何內容——隨著你寫下和分享的內容增多，這裡會逐漸積累。",
+      "heading": "記住的事",
+      "empty": "目前還沒有。隨著你書寫和對話會逐漸累積。",
       "pinAriaLabel": "標記為重要",
       "unpinAriaLabel": "取消標記",
       "forgetAriaLabel": "忘記這條",
@@ -201,7 +201,10 @@
       "cancelEdit": "取消",
       "forgetConfirmTitle": "要忘記這條嗎？",
       "forgetConfirmBody": "除非你自己再次提起，否則 Theralink 不會再提到這件事。"
-    }
+    },
+    "titlePlain": "你的記憶",
+    "subtitlePlain": "Theralink 記得關於你的哪些事。",
+    "editPlain": "編輯"
   },
   "insightsPage": {
     "pageTitle": "你的洞察 | Theralink",
@@ -332,7 +335,7 @@
     "thera": "隨時與你的AI夥伴交流。Thera不帶評判地傾聽，並在你需要時提供溫和的指引。",
     "tracks": "由心理健康專家設計的系統學習路徑。你可以按自己的節奏，學習焦慮、倦怠、人際關係等主題。",
     "circles": "加入有主持引導的小組活動，與面臨相似挑戰的人交流。在安全的空間裡分享經歷、互相學習。",
-    "assessments": "Evidence-based questionnaires (PHQ-9, GAD-7, WHO-5) to measure depression, anxiety, and well-being over time.",
+    "assessments": "以實證為基礎的問卷（PHQ-9、GAD-7、WHO-5），用來長期追蹤憂鬱、焦慮和身心健康狀況。",
     "skillPractice": "呼吸技巧和著地練習等簡短練習。持續練習能幫你建立心理健康工具箱。",
     "trends": "See how your mood and stress change over time. Patterns help you understand what affects your well-being.",
     "focusAreas": "AI-generated insights about your progress and areas to prioritize based on your goals and check-ins.",
@@ -648,9 +651,9 @@
       "smellDefault2": "精油（薰衣草）",
       "smellDefault3": "新鮮咖啡",
       "howToSteps": [
-        "Add things that soothe each of your five senses.",
-        "Use the suggested defaults if you're stuck for ideas.",
-        "Save your kit so it's ready whenever you need grounding."
+        "為五種感官分別加入能安撫你的事物。",
+        "如果想不出來，可以使用建議的預設項目。",
+        "儲存你的安撫工具包，需要讓自己穩定下來時隨時可用。"
       ]
     },
     "safePlace": {
@@ -679,9 +682,9 @@
       "smellQ": "你聞到了什麼？",
       "smellPlaceholder": "例如：新鮮的雨水，花朵...",
       "howToSteps": [
-        "Picture a place that feels calm and safe. Real or imagined.",
-        "Walk through what you'd see, hear, feel, and smell there.",
-        "Save it so you can return to it any time you feel overwhelmed."
+        "想像一個讓你感到平靜安全的地方。真實或想像的都可以。",
+        "在心中走一遍，留意你在那裡會看到、聽到、感覺到和聞到什麼。",
+        "儲存下來，當你感到不堪負荷時隨時回到這裡。"
       ]
     }
   },
@@ -821,7 +824,27 @@
       "forMorning": "今日上午",
       "forAfternoon": "今日下午",
       "forEvening": "今日傍晚",
-      "next": "下一個"
+      "next": "下一個",
+      "markDoneShort": "標記為完成",
+      "titleShort": "今日重點",
+      "start": "開始",
+      "edit": "編輯",
+      "helped": "有幫助",
+      "noted": "已記下",
+      "doneOf": "已完成 {{done}}／{{total}}",
+      "seeAllStepsLong": "查看全部 {{count}} 個步驟",
+      "helpedBefore": "上次對你有幫助",
+      "markDoneAria": "標記為完成：{{title}}",
+      "startHereLabel": "從這裡開始 · 2 分鐘",
+      "startHereTitle": "簽到：你今天好嗎？",
+      "startHereBody": "幾個字、點一下。下面的步驟會依此調整。",
+      "stepAndRest": "步驟 {{n}} 和其餘步驟",
+      "restingTitle": "休息到明天",
+      "restingBody": "暫時離開、讓身體安定下來，也是過程的一部分。明天見。",
+      "changeMind": "改變主意了？安排更多步驟"
+    },
+    "checkInPrompt": {
+      "title": "你今天好嗎？"
     }
   },
   "checkInFlow": {
@@ -1087,7 +1110,10 @@
       "change": "更改",
       "chooseOne": "選擇一項",
       "noneOfThese": "都不是",
-      "twoQuickOnesLeft": "還剩兩個簡短的問題，之後我會為你建議現在可能有幫助的方法。"
+      "twoQuickOnesLeft": "還剩兩個簡短的問題，之後我會為你建議現在可能有幫助的方法。",
+      "feelingQuestion": "整體來說，你感覺如何？",
+      "seeWhatMightHelp": "看看什麼可能有幫助",
+      "addMoreDetail": "補充更多細節（睡眠、壓力等）"
     },
     "nextSteps": {
       "themes": {
@@ -1176,7 +1202,35 @@
       "finish": "暫時就這些了"
     },
     "ratings": {
-      "functioningLow": "無法應對"
+      "functioningLow": "無法應對",
+      "emotionalLow": "非常艱難",
+      "copingLow": "非常艱難",
+      "emotionalHigh": "非常好",
+      "copingHigh": "非常好",
+      "stress": "你覺得壓力有多大，或有多不堪負荷？",
+      "stressLow": "完全沒有",
+      "stressHigh": "極度",
+      "sleep": "你的睡眠和休息狀況如何？",
+      "sleepLow": "非常差",
+      "sleepHigh": "很能恢復精神",
+      "functioning": "日常生活感覺有多能應付？",
+      "functioningHigh": "很能應付",
+      "coping": "你覺得自己應對得如何？",
+      "energy": "你現在的精力如何？（選填）"
+    },
+    "kept": {
+      "title": "我們保留了你先前寫的內容。",
+      "startOver": "重新開始"
+    },
+    "bringToSession": "想記下來留到下次療程嗎？",
+    "shortOffer": {
+      "title": "聽起來你現在承受了很多。",
+      "body": "你不必再回答更多。可以在這裡停下，我們會給你一個此刻能做的小步驟。",
+      "stop": "停在這裡",
+      "keepGoing": "繼續聊"
+    },
+    "detail": {
+      "kicker": "更多細節 · 第 {{n}} 題，共 {{total}} 題"
     }
   },
   "progress": {
@@ -1265,7 +1319,7 @@
     "monthInReview": {
       "title": "你的月度回顧",
       "subtitle": "供你自己回顧——除非你選擇分享，否則這裡的內容都不會離開這個應用。",
-      "checkIns": "打卡次數",
+      "checkIns": "已儲存的簽到",
       "longestStreak": "最長連續記錄",
       "day": "{{count}} 天",
       "days": "{{count}} 天",
@@ -1273,7 +1327,7 @@
       "scoreInfo": "根據本月記錄的心情、睡眠、精力和壓力資料，取平均值並換算為百分制。",
       "steadierDays": "更平穩的日子",
       "harderDays": "更艱難的日子",
-      "mostPresent": "最常出現：",
+      "mostPresent": "本月最常出現",
       "searchCta": "搜尋 theralinkapp.me",
       "downloaded": "已下載",
       "downloadedDesc": "你的月度回顧已儲存到裝置。",
@@ -1283,7 +1337,12 @@
       "shareMonth": "分享本月",
       "downloadImage": "下載為圖片",
       "seeSection": "檢視本月回顧",
-      "notEnoughData": "上個月的簽到次數還不夠，無法整理出總結——再記錄幾次後回來看看。"
+      "notEnoughData": "上個月的簽到次數還不夠，無法整理出總結——再記錄幾次後回來看看。",
+      "daysWithEntry": "你簽到的天數",
+      "ofDays": "{{count}}／{{total}}",
+      "scoreInfoShort": "滿分 100，依你的心情、睡眠、精力和壓力評分計算。",
+      "goodDays": "好日子（心情 7 以上）",
+      "hardDays": "難熬的日子（心情 4 以下）"
     },
     "weeklyFeedback": {
       "thanks": "謝謝——這有助於我們改進 Theralink。",
@@ -1655,14 +1714,15 @@
       "previousStep": "上一步",
       "continueTour": "繼續導覽",
       "skipTour": "跳過導覽",
-      "newStep": "新增"
+      "newStep": "新增",
+      "back": "返回"
     },
     "client": {
       "next": "下一步",
       "welcome": {
         "title": "歡迎使用 Theralink",
         "body": "快速瀏覽一遍，讓你知道一切都在哪裡。你可以隨時退出。",
-        "cta": "開始導覽"
+        "cta": "帶我看看"
       },
       "quickCheckIn": {
         "title": "快速打卡",
@@ -1670,8 +1730,8 @@
         "actionLabel": "開啟打卡"
       },
       "todaysFocus": {
-        "title": "今日焦點",
-        "body": "根據您告訴我們的資訊生成的一份簡短計畫——通常包含應用內的一項任務和現實生活中的一項任務。完成後打勾；它會根據您當天的狀態、心情和時間自動調整。",
+        "title": "你今天的步驟",
+        "body": "依你目前背負的事挑選的小步驟。整天都不會變。完成後打勾，明天我們會問你有沒有幫助。",
         "actionLabel": "檢視我的今日重點"
       },
       "toolkit": {
@@ -1681,13 +1741,13 @@
       },
       "progress": {
         "title": "進展",
-        "body": "對「我是否在變好？」這一問題的清晰回答，以及您的故事：7天、30天或90天內的情緒與壓力變化、前後對比、恢復時間、取得的成就以及課程進展。",
+        "body": "你過得如何、什麼一再出現，以及你說過什麼有幫助。只依你儲存的內容整理。",
         "actionLabel": "檢視我的進展"
       },
       "youreReady": {
-        "title": "您已準備就緒",
-        "body": "從一次打卡開始——不到一分鐘即可完成。您可以隨時在設定中重新觀看此導覽。",
-        "cta": "開始我的第一次打卡"
+        "title": "就這樣",
+        "body": "每天花兩分鐘簽到，是取得適合你的步驟的最好方式。",
+        "cta": "做第一次簽到"
       },
       "getHelp": {
         "title": "現在需要幫助嗎？",
@@ -1739,10 +1799,38 @@
         "actionLabel": "Open notification settings"
       },
       "betweenSessions": {
-        "actionLabel": "開啟我的治療師"
+        "actionLabel": "開啟我的治療師",
+        "title": "療程之間",
+        "body": "治療師分享的作業和你的下次療程會顯示在這裡，兩次會談之間就不會遺漏任何事。"
       },
       "alwaysHere": {
-        "cta": "完成"
+        "cta": "完成",
+        "title": "Thera 和「立即平靜」隨時都在",
+        "body": "和 Thera 聊聊、寫下來，或在一切太難承受時使用「立即平靜」。"
+      },
+      "moments": {
+        "title": "時刻",
+        "body": "依你告訴我們的內容挑選，陪你度過難熬時刻的簡短引導步驟。沒有列出的？自己建立一個。"
+      },
+      "letItOut": {
+        "title": "當心裡很沉重",
+        "body": "和 Thera 聊聊、私下寫下來，或點「立即平靜」做兩分鐘重置。Thera 也在底部的列上。"
+      },
+      "calmNow": {
+        "title": "當一切太難承受",
+        "body": "「立即平靜」為你的身體或奔騰的思緒提供 60 秒重置。如需緊急協助，選單中隨時都有「取得協助」。"
+      },
+      "menu": {
+        "title": "工具箱和更多",
+        "body": "選單裡有你的工具箱（練習和舒緩聲音）、進展、治療師和設定。"
+      },
+      "planToday": {
+        "title": "你今天的計畫",
+        "body": "先花 30 秒簽到。今天的步驟就在下面，做完一項就打勾。"
+      },
+      "whenHard": {
+        "title": "當某件事很難熬",
+        "body": "選擇最接近的「時刻」，取得簡短實用的步驟。符合你所說情況的會排在前面。"
       }
     },
     "therapist": {
@@ -1750,16 +1838,16 @@
       "welcome": {
         "title": "歡迎使用 Theralink",
         "body": "快速瀏覽一遍你的控制檯。你可以隨時退出。",
-        "cta": "開始導覽"
+        "cta": "帶我看看"
       },
       "clients": {
         "title": "客戶",
-        "body": "所有已連線的客戶都在一個列表中，按最需要您關注的順序排列。開啟某位客戶即可檢視其時間線、打卡記錄、共享的反思、評估、筆記和任務。",
+        "body": "所有已連結的客戶都在同一份清單，依最需要您的順序排列。開啟任一位即可查看時間軸、簽到、筆記和指派作業。",
         "actionLabel": "開啟我的客戶"
       },
       "requests": {
         "title": "請求",
-        "body": "來自客戶的連線請求和會診請求都會彙總在請求中。您可以接受或拒絕；接受會診會立即將其加入您的日程，並自動通知客戶已獲批准。",
+        "body": "連結和療程請求會出現在這裡。接受或婉拒，客戶都會收到通知。",
         "actionLabel": "開啟請求"
       },
       "sessions": {
@@ -1769,13 +1857,13 @@
       },
       "publicProfile": {
         "title": "公開資料",
-        "body": "您的工作方式、療法、專長、費用、語言和評價。所有內容都可編輯，輸入時即自動儲存。資質的更改會由管理員稽核，通常在 24 小時內完成。",
-        "actionLabel": "立即編輯我的資料"
+        "body": "您的工作方式、專長、收費和可預約時間。這是客戶尋找治療師時看到的內容。",
+        "actionLabel": "編輯我的檔案"
       },
       "youreSetUp": {
         "title": "您已完成設定",
-        "body": "完善您的資料，讓客戶能夠找到您。您可以隨時在個人資料設定中重新觀看此導覽。",
-        "cta": "開啟我的資料"
+        "body": "完成您的檔案並設定可預約時間，讓客戶找得到您並預約。",
+        "cta": "完成我的檔案"
       },
       "messages": {
         "title": "訊息",
@@ -1793,8 +1881,8 @@
         "actionLabel": "開啟任務"
       },
       "workspace": {
-        "title": "工作區",
-        "body": "撰寫會面記錄，為即將到來的會面做準備，並儲存你自己的工作文件。",
+        "title": "筆記與計畫",
+        "body": "開啟任一客戶，再開啟「筆記與計畫」：準備療程、撰寫筆記、設定目標，以及指派或建議事項。傳送任何內容前，您都能清楚看到對方會收到什麼。",
         "actionLabel": "開啟工作區"
       },
       "insights": {
@@ -2159,7 +2247,10 @@
       "F",
       "S",
       "S"
-    ]
+    ],
+    "morning": "今天早上，從你現在的狀態開始就好。",
+    "afternoon": "在這裡安靜一分鐘也算數。",
+    "evening": "不管今天過得如何，都可以在這裡放下。"
   },
   "pushPermissionPrompt": {
     "dismissAriaLabel": "關閉提醒彈窗",
@@ -2222,9 +2313,45 @@
     "collapse": "收起",
     "steps": {
       "lonely": {
-        "title": "減少孤獨感"
+        "title": "減少孤獨感",
+        "body": "用溫和的方式尋求連結"
+      },
+      "breathe": {
+        "title": "放慢呼吸",
+        "body": "短短吸氣兩次，長長吐氣一次"
+      },
+      "ground": {
+        "title": "回到當下的空間",
+        "body": "說出你看到、聽到和感覺到的東西"
+      },
+      "low": {
+        "title": "讓沉重的心情輕一點",
+        "body": "此刻做一個小小的、善待自己的步驟"
+      },
+      "sleep": {
+        "title": "安定下來準備入睡",
+        "body": "睡前讓忙碌的思緒安靜下來"
+      },
+      "overwhelmed": {
+        "title": "把那一堆事變小",
+        "body": "挑一件事，其他先放下"
+      },
+      "body": {
+        "title": "關心一下你的身體",
+        "body": "留意身體緊繃的地方，讓它放鬆"
+      },
+      "savour": {
+        "title": "記下有幫助的事",
+        "body": "寫一行，之後可以回來看"
       }
-    }
+    },
+    "addSleepEnergy": "加上睡眠和精力（選填）",
+    "nextEyebrow": "已記錄。現在留一點時間給自己",
+    "nextTitle": "大約兩分鐘，讓自己安穩一些",
+    "nextDismiss": "暫時不要",
+    "minutes_one": "{{count}} 分鐘",
+    "minutes_other": "{{count}} 分鐘",
+    "badge": "快速簽到 · 30 秒"
   },
   "savedWorkCard": {
     "title": "您儲存的內容",
@@ -2234,7 +2361,9 @@
     "done": "完成",
     "removeAriaLabel": "從儲存內容中移除 {{label}}",
     "removeTitle": "從儲存內容中移除",
-    "seeAll": "檢視全部"
+    "seeAll": "檢視全部",
+    "pickUp": "從上次中斷處繼續",
+    "more": "查看全部"
   },
   "savedWorkPage": {
     "backToDashboard": "返回儀表盤",
@@ -2253,7 +2382,10 @@
     "meta": {
       "title": "已儲存內容",
       "description": "你開始並儲存的一切 —— 從上次停下的地方繼續。"
-    }
+    },
+    "back": "返回",
+    "continue": "繼續",
+    "started": "{{when}} 開始"
   },
   "sectionHeader": {
     "showLess": "收起",
@@ -2352,7 +2484,9 @@
       "better": "之後感覺好些了",
       "same": "感覺大致相同",
       "worse": "感覺更糟了"
-    }
+    },
+    "moodValue": "心情 {{value}}/10",
+    "stressValue": "壓力 {{value}}/10"
   },
   "journalCard": {
     "guidedJournal": "引導式日記",
@@ -2360,7 +2494,8 @@
     "journal": "日記",
     "untitledEntry": "無標題條目",
     "wordCount_one": "{{count}} 個字",
-    "wordCount_other": "{{count}} 個字"
+    "wordCount_other": "{{count}} 個字",
+    "unsentLetter": "不寄出的信 · 從未寄出"
   },
   "entryDetailDialog": {
     "logged": "已記錄",
@@ -2461,7 +2596,16 @@
     "yourFocus": "您的專注點（您的長期計畫）：{{label}}",
     "seeGoalProgress": "檢視你的目標進度 →",
     "donePrefix": "完成",
-    "next": "下一個"
+    "next": "下一個",
+    "subtitleEmpty": "每天為你準備的簡短步驟。",
+    "edit": "編輯",
+    "doneOf": "已完成 {{done}}／{{total}}",
+    "minutes": "{{count}} 分鐘",
+    "inOrder": "依序",
+    "nextWithMinutes": "下一步 · {{count}} 分鐘",
+    "markDone": "將「{{title}}」標記為完成",
+    "completedLabel": "{{title}}：已完成",
+    "forArea": "針對「{{area}}」"
   },
   "activityPage": {
     "title": "活動與連續記錄",
@@ -2527,13 +2671,13 @@
     "seeMorePatterns_other": "還有 {{count}} 件事至少出現了兩次：{{labels}}",
     "sections": {
       "changesTitle": "正在發生的變化",
-      "changesSubtitle": "此時段僅與你自己之前的時段進行比較。",
+      "changesSubtitle": "現在和之前相比有什麼不同。",
       "patternsTitle": "規律",
-      "patternsSubtitle": "你在簽到時反覆提到的內容——包括通常在艱難的一天來臨之前出現的跡象。",
+      "patternsSubtitle": "你的書寫中一再出現的人、地方和情境。",
       "goingWellTitle": "進展順利的事",
-      "goingWellSubtitle": "同樣反覆出現的、更平靜、更穩定的事情。",
+      "goingWellSubtitle": "生活中進展順利的事，例如完成的任務，或談過的艱難對話。",
       "helpsTitle": "有幫助的方法",
-      "helpsSubtitle": "只呈現有你自己反饋支援的內容——絕不是泛泛的建議。",
+      "helpsSubtitle": "你說過有幫助的事，包括生活中和 Theralink 裡的。",
       "combinedPatternsTitle": "一直出現的事",
       "comparedTitle": "與上一時段相比",
       "focusTitle": "你的焦點"
@@ -2584,13 +2728,15 @@
       "title": "幸福感評分",
       "notEnoughData": "此區間內的簽到還不夠，無法顯示評分——至少需要3次包含心情、睡眠、壓力或精力評分的簽到。",
       "vsPrevious": "與上一個{{range}}相比",
-      "description": "基於心情、壓力、睡眠和精力，在此區間內取平均得出的0–100分數。"
+      "description": "以 0 到 100 呈現你對感受、壓力、睡眠、日常生活和應對方式的評分，取此期間的平均值。"
     },
     "moodTrend": {
       "title": "情緒變化趨勢",
       "notEnoughData": "情緒記錄還不夠多，暫時無法顯示趨勢。",
       "tooltip": "情緒：{{score}}/10",
-      "sessionDay": "標記的日子有過一次治療會話"
+      "sessionDay": "標記的日子有過一次治療會話",
+      "dotLegend": "你簽到的一天",
+      "avgLegend": "你的平均值（{{avg}}）"
     },
     "streak": {
       "none": "今天打卡，開始你的連續記錄。",
@@ -2614,7 +2760,11 @@
     "dismissConfirmTitle": "不相關嗎？",
     "dismissConfirmBody": "除非你自己再次提起，否則 Theralink 不會再提到這件事。",
     "dismissCancel": "取消",
-    "dismissConfirmAction": "不相關"
+    "dismissConfirmAction": "不相關",
+    "redesign": {
+      "title": "進展"
+    },
+    "showMore": "再顯示 {{count}} 項"
   },
   "historyPage": {
     "eyebrow": "歷史記錄",
@@ -2627,7 +2777,11 @@
       "journal": "日記",
       "ritual": "晚間儀式",
       "toolkit": "已儲存",
-      "moments": "瞬間"
+      "moments": "瞬間",
+      "dailyPractice": "每日練習",
+      "guides": "引導式反思",
+      "saved": "已儲存",
+      "reflections": "反思"
     },
     "gathering": "正在收集您的簽到記錄…",
     "emptyState": "你的故事從第一次簽到開始。準備好時，花一點時間記錄下來吧。",
@@ -2638,15 +2792,17 @@
     "savedFromToolkit": {
       "title": "從工具包儲存",
       "seeAll": "檢視全部"
-    }
+    },
+    "tryAgain": "再試一次",
+    "subtitleV2": "你寫過的一切，都在這裡。"
   },
   "insightReflectionPage": {
     "defaultTitle": "一篇反思",
     "defaultWhy": "這篇反思是從一條 Theralink 觀察結果中開啟的。",
     "defaultQuestions": [
-      "What is coming up for you as you read this?",
-      "When did you first notice this pattern in yourself?",
-      "What would feel supportive to try next?"
+      "讀到這裡時，你心裡浮現了什麼？",
+      "你最早是什麼時候注意到自己有這個模式？",
+      "接下來嘗試什麼會讓你覺得受到支持？"
     ],
     "emotional": {
       "title": "這背後承載著什麼",
@@ -2801,7 +2957,9 @@
     "myDayTitle": "您的日常",
     "myDayHint": "您起床、工作或學習的時間，與您在一起的人，您的夜晚以及您的睡眠時間。今天的步驟會圍繞這些安排。",
     "myDayPlaceholder": "例如：早上7點起床，8點到9點通勤，工作到5點，週二健身，晚上8點前孩子入睡，晚上11點左右睡覺",
-    "notRightNow": "我現在不想說"
+    "notRightNow": "我現在不想說",
+    "savedShort": "已儲存",
+    "continue": "繼續"
   },
   "dashboardPage": {
     "spiraling": "情緒失控了嗎？",
@@ -2815,9 +2973,16 @@
     "dangerLead": "現在有危險嗎？",
     "notEmergency": "Theralink 無人監控，也不是緊急服務。如果你有危險，請撥打當地的緊急電話。",
     "letItOut": {
-      "talk": "聊一聊"
+      "talk": "聊一聊",
+      "write": "寫下來",
+      "title": "心裡有事嗎？"
     },
-    "dangerLink": "立即獲取幫助"
+    "dangerLink": "立即獲取幫助",
+    "checkInPrompt": {
+      "title": "你今天好嗎？",
+      "body": "兩分鐘的簽到。你會得到一個適合今天的小步驟。",
+      "cta": "簽到"
+    }
   },
   "savedWork": {
     "categoryPrefix": "治療工具",
@@ -2862,7 +3027,17 @@
       "momentAshamedWrite": "Ashamed: kind words",
       "momentTearfulWrite": "Tearful: what it is about",
       "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release"
+      "momentGuiltyWrite": "Guilt: repair or release",
+      "momentRestlessWrite": "坐立難安：下一步",
+      "momentCustomWrite": "你自己的「時刻」",
+      "momentSelfDoubtWrite": "自我懷疑：寫下來",
+      "libraryGuideReflection": "資料庫反思",
+      "momentWorstBestLikelyWrite": "最壞、最好、最可能",
+      "momentMessageMyExWrite": "一則沒有傳出去的訊息",
+      "momentThinkingAboutThemWrite": "整個全貌",
+      "momentGriefLetter": "思念某個人：你寫下的話",
+      "momentSpirallingCheck": "思緒打轉：你的下一步",
+      "momentLonelyLetter": "孤單：主動聯繫"
     },
     "preview": {
       "moodBetter": "之後感覺好了一些",
@@ -2983,10 +3158,10 @@
         "evenings": "晚上",
         "lateAtNight": "深夜"
       },
-      "whyEarly": "目前為止提到了 {{count}} 次。還不足以稱為一種規律——Theralink 會繼續觀察。",
-      "whyEarlyPlural": "目前為止提到了 {{count}} 次。還不足以稱為一種規律——Theralink 會繼續觀察。",
-      "whyEarlyWhen": "目前為止提到了 {{count}} 次，{{when}}。還不足以稱為一種規律——Theralink 會繼續觀察。",
-      "whyEarlyWhenPlural": "目前為止提到了 {{count}} 次，{{when}}。還不足以稱為一種規律——Theralink 會繼續觀察。",
+      "whyEarly": "目前提到 {{count}} 次。時間還早，Theralink 會再觀察一陣子，才稱它為一種模式。",
+      "whyEarlyPlural": "目前提到 {{count}} 次。時間還早，Theralink 會再觀察一陣子，才稱它為一種模式。",
+      "whyEarlyWhen": "目前提到 {{count}} 次，{{when}}。時間還早，Theralink 會再觀察一陣子，才稱它為一種模式。",
+      "whyEarlyWhenPlural": "目前提到 {{count}} 次，{{when}}。時間還早，Theralink 會再觀察一陣子，才稱它為一種模式。",
       "whyNoticeHardDay": "在這段時間的 {{total}} 條記錄中提到了 {{count}} 次——其中 {{hardDay}} 次也被標記為艱難的一天。這通常是一天狀態轉差的早期訊號。",
       "whyNoticeStress": "提到了 {{count}} 次，通常與你壓力值最高的時候同時出現。",
       "whyNoticeStressPlural": "提到了 {{count}} 次，通常與你壓力值最高的時候同時出現。",
@@ -3309,9 +3484,9 @@
     "day7": {
       "instructions": "您已經完成了這一整週！讓我們一起回顧一下發生了哪些變化。",
       "questions": [
-        "What surprised you this week?",
-        "Which exercise helped the most?",
-        "What will you keep doing?"
+        "這週有什麼讓你感到意外？",
+        "哪個練習最有幫助？",
+        "你會繼續做什麼？"
       ]
     },
     "finalReflectionLabel": "最終反思",
@@ -3383,27 +3558,41 @@
       "label": "是什麼讓您來接受治療？",
       "hint": "您希望獲得幫助的擔憂、症狀或情況。",
       "placeholder": "例如：幾個月來逐漸加重的焦慮、睡眠困難……",
-      "question": "是什麼讓您來接受治療？"
+      "question": "是什麼讓您來接受治療？",
+      "shortHint": "你希望得到協助的擔心、感受或情境。",
+      "short": "求助原因"
     },
     "relevantHistory": {
       "label": "相關病史",
       "hint": "以往的治療、診斷、重大生活事件——任何您覺得相關的內容。",
-      "placeholder": "例如：2022年因喪親之痛接受過治療，此前無診斷……"
+      "placeholder": "例如：2022年因喪親之痛接受過治療，此前無診斷……",
+      "question": "過去有什麼與此相關、值得一提的事嗎？",
+      "shortHint": "過往治療、診斷或重大人生事件。",
+      "short": "背景"
     },
     "medications": {
       "label": "目前用藥",
       "hint": "您目前服用的任何藥物（如相關）。",
-      "placeholder": "例如：無，或列出藥物及劑量"
+      "placeholder": "例如：無，或列出藥物及劑量",
+      "question": "你目前有在服用任何藥物嗎？",
+      "shortHint": "如果沒有請留空。",
+      "short": "用藥"
     },
     "safety": {
       "label": "安全注意事項",
       "hint": "您的治療師需要了解的、有助於保護您安全的任何資訊。如無可留空。",
-      "placeholder": "例如：目前沒有"
+      "placeholder": "例如：目前沒有",
+      "shortHint": "如果沒有請留空。",
+      "question": "為了保護你的安全，有什麼是 {{name}} 應該知道的嗎？",
+      "short": "安全"
     },
     "goals": {
       "label": "您的治療目標",
       "hint": "對您來說，進步會是什麼樣子？",
-      "placeholder": "例如：日常感覺不那麼不堪重負、更好地理解自己的模式……"
+      "placeholder": "例如：日常感覺不那麼不堪重負、更好地理解自己的模式……",
+      "question": "你想改變什麼？",
+      "shortHint": "對你來說，進步會是什麼樣子？",
+      "short": "目標"
     },
     "consentLabel": "我同意透過Theralink接受{{name}}的治療，並理解此資訊將與其共享。",
     "consentRequired": "請在提交前確認您的同意。",
@@ -3412,7 +3601,44 @@
     "submittedTitle": "接診表已提交",
     "submittedDesc": "您的治療師現在可以在下次會談前檢視此資訊。",
     "saveError": "無法儲存您的接診表，請重試。",
-    "next": "下一個"
+    "next": "下一個",
+    "backStep": "返回",
+    "age": {
+      "question": "你幾歲？",
+      "shortHint": "幫助 {{name}} 為你調整療程內容。",
+      "short": "年齡",
+      "label": "你的年齡"
+    },
+    "heading": "你的接診表",
+    "skipped": "已略過",
+    "edit": "編輯",
+    "close": "關閉",
+    "kicker": "給 {{name}} · 約 5 分鐘",
+    "questionOf": "第 {{n}} 題，共 {{total}} 題",
+    "optional": "選填",
+    "lastStep": "最後一步",
+    "skip": "略過",
+    "reviewTitle": "確認並傳送",
+    "consentShort": "我同意透過 Theralink 接受 {{name}} 的治療，並與對方分享這些回答。",
+    "send": "傳送給 {{name}}",
+    "presentingRequired": "請先描述你為什麼尋求治療。",
+    "ageInvalid": "請以數字輸入年齡。",
+    "country": {
+      "label": "國家（選填）",
+      "placeholder": "例如：英國"
+    },
+    "pronouns": {
+      "label": "代稱（選填）",
+      "placeholder": "例如：she/her"
+    },
+    "availability": {
+      "label": "你通常什麼時候有空？（選填）",
+      "placeholder": "例如：平日晚上、週六上午"
+    },
+    "supportPreference": {
+      "label": "什麼樣的支持適合你？（選填）",
+      "placeholder": "例如：給我實際可以嘗試的方法的人，或主要傾聽的人。"
+    }
   },
   "intakeFormCard": {
     "title": "幫助您的治療師瞭解您",
@@ -3475,14 +3701,202 @@
   },
   "premiumHome": {
     "fromTherapist": "來自你的治療師",
-    "findTherapist": "尋找治療師"
+    "findTherapist": "尋找治療師",
+    "focusEyebrow": "今日重點",
+    "momentsTitle": "時刻",
+    "start": "開始",
+    "focusEmptyTitle": "今天的一個小步驟",
+    "focusEmptyBody": "告訴我們你目前背負著什麼，Theralink 會建議幾個溫和的步驟。",
+    "allSteps": "查看所有步驟",
+    "homework": "作業",
+    "seeAllMoments": "查看所有「時刻」",
+    "momentsBody": "陪你度過難熬時刻的簡短引導步驟。選最接近的一個。",
+    "allDoneTitle": "你今天都完成了",
+    "restingBody": "休息也是過程的一部分。明天早上會為你準備好新的步驟。",
+    "comeBackTomorrow": "今天完成了。明天再回來看下一步。",
+    "welcomeBack": "歡迎回來。這裡沒有要守住的連續紀錄，準備好時做一個小步驟就好。",
+    "resetBody": "根據你的簽到。現在為自己花一兩分鐘。",
+    "allDoneTag": "全部完成",
+    "chooseFocusAreas": "選擇你的關注領域",
+    "seeCompleted": "查看已完成的步驟"
   },
   "lookBack": {
-    "month": "你的月度回顧"
+    "month": "你的月度回顧",
+    "title": "回顧",
+    "history": "你寫過和做過的一切",
+    "historyHint": "簽到、書寫、「時刻」和練習",
+    "saved": "已儲存的練習",
+    "savedHint": "你完成並保留的練習",
+    "memory": "Thera 記得的事",
+    "memoryHint": "查看、修改或刪除",
+    "monthHint": "平靜地回顧過去一個月"
   },
   "weeklyCheckUp": {
     "support": {
-      "emotional": "與Thera交談"
+      "emotional": "與Thera交談",
+      "coping": "每日練習",
+      "stress": "暫停一下，穩住自己",
+      "sleep": "助眠聲音",
+      "functioning": "找出一個起點"
+    },
+    "back": "返回",
+    "start": "開始",
+    "q": {
+      "coping": "你覺得自己應對得如何？",
+      "emotional": "整體來說，你這週感覺如何？",
+      "stress": "你覺得壓力有多大，或有多不堪負荷？",
+      "sleep": "你的睡眠和休息狀況如何？",
+      "functioning": "日常生活感覺有多能應付？"
+    },
+    "savedTitle": "已儲存",
+    "metaTitle": "每週檢視",
+    "kicker": "每週檢視",
+    "metaDescription": "五個快速評分，得出你的每週身心健康分數。",
+    "titleA": "你這一週",
+    "titleB": "過得如何？",
+    "subtitle": "5 個快速評分 · 約 30 秒",
+    "youGet": "你會得到",
+    "youGetBody": "本週的身心健康分數，以及與上次的比較。",
+    "youllRate": "你要評分的項目",
+    "areas": "感受 · 壓力 · 睡眠 · 日常生活 · 應對",
+    "remindTomorrow": "明天提醒我",
+    "stepKicker": "每週檢視 · 第 {{n}} 題，共 {{total}} 題",
+    "seeScore": "查看我的分數",
+    "saveFailed": "無法儲存你的檢視結果。請再試一次。",
+    "thisWeek": "本週",
+    "yourScore": "你的身心健康分數",
+    "outOf100": "滿分 100 分",
+    "same": "和上次相同",
+    "up": "比上次高 {{n}} 分",
+    "down": "比上次低 {{n}} 分",
+    "noScore": "下次五項都評分即可得到分數。跳過的項目絕不會算作零分。",
+    "worthKnowing": "值得留意",
+    "seeProgress": "查看你的進展",
+    "backHome": "回到首頁",
+    "hardest": {
+      "emotional": "本週你評分最低的是整體感受。",
+      "stress": "本週最吃力的是壓力。",
+      "sleep": "本週你評分最低的是睡眠。",
+      "functioning": "本週最難應付的是日常生活。",
+      "coping": "本週你評分最低的是應對。"
     }
+  },
+  "rail": {
+    "last7": "最近 7 天",
+    "quoteSteady": "小而穩定的步伐都算數。需要時隨時回來。",
+    "thisWeek": "本週",
+    "steadiness": "穩定度",
+    "steadinessNote": "依你簽到的 {{count}} 天計算。",
+    "steadinessEmpty": "在兩個不同的日子簽到，你的穩定度曲線就會開始顯示在這裡。",
+    "toolkit": "工具箱練習",
+    "conversations": "支持性對話",
+    "library": "資料庫資源",
+    "smallSteps": "小步驟會累積起來。",
+    "weekCount": "目前已簽到 {{count}} 天",
+    "checkedIn": "已簽到",
+    "notCheckedIn": "未簽到"
+  },
+  "shareEarlier": {
+    "title": "{{name}} 可以看到什麼",
+    "body": "你在「隱私」中選擇分享的簽到、書寫和練習。2026 年 12 月以前的記錄會保持私密，除非你自行分享。",
+    "done": "完成。{{name}} 現在也能看到你較早的記錄了。",
+    "cta": "分享我較早的記錄",
+    "confirmTitle": "要分享較早的記錄嗎？",
+    "confirmBody": "{{name}} 將能看到你在 2026 年 12 月以前的簽到、書寫和練習。你仍可從「歷史紀錄」將單一記錄設為私密，中斷連結後所有分享都會停止。",
+    "cancel": "保持私密",
+    "confirm": "分享",
+    "error": "沒有成功。沒有分享任何內容。請再試一次。",
+    "sharedTitle": "已與 {{name}} 分享",
+    "sharedBody": "你在「隱私」中選擇分享的簽到、書寫和練習。",
+    "sharedBodyNew": "你在「隱私」中選擇分享的簽到、書寫和練習。",
+    "privateTitle": "保持私密",
+    "privateBody": "你在「隱私」中關閉或設為私密的內容，以及 2026 年 12 月以前尚未分享的記錄。",
+    "controlTitle": "由你決定",
+    "controlBody": "可在「隱私」中關閉整類內容，或從「歷史紀錄」將單一記錄設為私密。",
+    "openHistory": "開啟「歷史紀錄」",
+    "nothingEarlier": "你沒有可分享的較早記錄。",
+    "nothingEarlierNew": "你沒有可分享的較早記錄。"
+  },
+  "connectSharing": {
+    "rows": {
+      "optional": "選填",
+      "historyTitle": "同時分享我較早的記錄",
+      "askTitle": "目前尚未分享任何內容",
+      "askBody": "接受後，我們會詢問你想分享什麼",
+      "safetyTitle": "安全警示",
+      "safetyBody": "如果你寫的內容顯示你可能有危險，你的治療師可能會被告知",
+      "stopTitle": "隨時停止",
+      "stopBody": "中斷連結，分享立即結束",
+      "seesTitle": "對方看得到你的活動",
+      "seesBody": "簽到、書寫和練習",
+      "privateTitle": "由你決定什麼保持私密",
+      "privateBody": "在「隱私」中關閉項目。與 Thera 的對話保持私密。",
+      "heading": "如果你接受",
+      "historyBody": "2026 年 12 月以前的記錄。之後可在「我的治療師」中更改。"
+    },
+    "askSees": "一開始什麼都看不到。連結之後，我們會詢問你想分享什麼。",
+    "askNever": "你的心情評分和你與 Thera 的對話絕不會顯示給對方。如果你寫的內容顯示你可能有危險，你的治療師可能會收到安全警示。",
+    "title": "你的治療師會看到什麼",
+    "sees": "你在「隱私」中選擇分享的簽到、書寫和練習，包括你在連結前就已分享的內容。",
+    "neverSees": "你在「隱私」中關閉或設為私密的任何內容、你的心情數值，以及你與 Thera 的對話。",
+    "stop": "你可以隨時中斷連結，分享會立即停止。",
+    "alsoShareHistory": "同時分享我較早的記錄",
+    "alsoShareHistoryHint": "2026 年 12 月以前的記錄會保持私密，除非你自行分享。與 Thera 的對話永遠保持私密。"
+  },
+  "dashboardHeader": {
+    "searchSubmit": "搜尋"
+  },
+  "momentsAll": {
+    "title": "時刻",
+    "titleMoments": "時刻",
+    "back": "首頁",
+    "subtitle": "針對常見難熬時刻的簡短引導協助。在任何一種時刻，你都不孤單。",
+    "captureTitle": "記下一個瞬間",
+    "captureBody": "儲存一種感受、一個想法或一件小成就。"
+  },
+  "stepCheck": {
+    "notNow": "暫時不要",
+    "question": "「{{title}}」有幫助嗎？",
+    "why": "你的回答會影響之後給你的步驟。",
+    "yes": "有，有幫助",
+    "no": "不太有",
+    "thanks": "謝謝。明天的步驟會把這點考慮進去。",
+    "yesShort": "有"
+  },
+  "welcomeFirstStep": {
+    "dismiss": "關閉",
+    "titleNamed": "{{name}}，歡迎。可以從這裡開始。",
+    "title": "歡迎。可以從這裡開始。",
+    "body": "我們依你告訴我們的內容安排了今天的步驟。第一步只需幾分鐘。如果現在有事壓在你心上，「聊聊看」隨時都在。",
+    "cta": "顯示我的第一步"
+  },
+  "sharingChoice": {
+    "title": "你的治療師可以看到什麼？",
+    "intro": "你們已經連結，目前還沒有分享任何內容。分享能幫助對方了解你這一週。你可以隨時在「隱私」中更改。",
+    "legend": "我的治療師可以看到",
+    "checkIns": "簽到",
+    "checkInsBody": "你的感受、你寫下的內容，以及每週檢視的結果",
+    "practices": "書寫與練習",
+    "practicesBody": "你的日記、練習、「時刻」和完成的步驟",
+    "moments": "已儲存的瞬間",
+    "momentsBody": "你特地記下來想記住的事",
+    "includeSaved": "包含我已經儲存的內容",
+    "includeSavedBody": "不勾選則只分享從今天起的內容。",
+    "never": "你的心情、壓力、睡眠和精力評分，以及你與 Thera 的對話，絕不會顯示給對方。",
+    "safety": "如果你寫的內容顯示你可能有危險，即使你將記錄保持私密，你的治療師仍可能收到安全警示。",
+    "failed": "沒有儲存成功，因此沒有分享任何內容。請再試一次。",
+    "share": "分享我勾選的內容",
+    "keepPrivate": "全部保持私密",
+    "later": "稍後再決定",
+    "savedShared": "你的選擇已儲存",
+    "savedPrivate": "所有內容保持私密",
+    "savedBody": "你可以隨時在「隱私」中更改。"
+  },
+  "ratingSteps": {
+    "valueAria": "{{label}}：{{value}} 分，滿分 10 分",
+    "outOfTen": "{{value}} 分，滿分 10 分",
+    "tapToGoOn": "點選一個答案即可繼續",
+    "previous": "上一題",
+    "skip": "跳過這題"
   }
 }

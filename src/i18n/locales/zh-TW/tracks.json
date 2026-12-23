@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "引導式課程",
+    "title": "我的方案",
     "backToDashboard": "儀表盤"
   },
   "libraryPage": {
@@ -37,15 +37,36 @@
       "identity-and-meaning": "自我認同與生命意義",
       "parenting": "親職教養",
       "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating"
-    }
+      "body-image-and-eating": "Body image and eating",
+      "neurodivergence": "神經多樣性",
+      "addiction-and-recovery": "成癮與復原"
+    },
+    "themes": {
+      "more": "更多"
+    },
+    "commonQuestions": "常見問題",
+    "start": "開始",
+    "startHere": "從這裡開始",
+    "tryAgain": "再試一次",
+    "saved": "已儲存",
+    "pickedTitle": "為你挑選",
+    "pickedChose": "你選了{{label}}",
+    "pickedSignup": "來自你的註冊資料",
+    "pickedMoments": "來自你的「時刻」",
+    "pickedReads": "為你挑選的閱讀",
+    "pickedWrote": "你本週寫到了{{label}}"
   },
   "list": {
     "recommended": "為您推薦",
     "allTracks": "所有課程",
     "progress": "{{percent}}% 完成",
     "modules": "{{count}} 個單元",
-    "estimatedTime": "{{minutes}} 分鐘"
+    "estimatedTime": "{{minutes}} 分鐘",
+    "bug": "回報問題",
+    "organisation": "組織",
+    "privacySafety": "隱私與安全",
+    "helpGroup": "說明",
+    "therapist": "治療師"
   },
   "module": {
     "complete": "完成單元",
@@ -139,7 +160,8 @@
     "breatheIn": "吸氣...",
     "hold": "屏息...",
     "breatheOut": "呼氣...",
-    "noPressure": "沒有壓力，隨時可以關閉。"
+    "noPressure": "沒有壓力，隨時可以關閉。",
+    "finish": "完成"
   },
   "lessonCard": {
     "audioIssueTitle": "音訊播放出現問題",

@@ -30,7 +30,29 @@
     "reflections": "Reflections",
     "history": "历史",
     "getHelpNow": "立即获取帮助",
-    "talkToThera": "聊一聊"
+    "talkToThera": "聊一聊",
+    "menu": "菜单",
+    "getSupportNow": "立即获取支持",
+    "support": "支持",
+    "more": "更多",
+    "talk": "聊聊",
+    "writeItOut": "写出来",
+    "exercises": "工具箱",
+    "myTherapist": "我的治疗师",
+    "myProgramme": "我的计划",
+    "library": "资料库",
+    "focusAreas": "关注领域",
+    "settings": "设置",
+    "group": {
+      "rightNow": "此刻需要",
+      "progress": "你的进展",
+      "learnOnly": "学习",
+      "support": "专业支持",
+      "personalise": "个性化",
+      "account": "账户"
+    },
+    "privacy": "隐私",
+    "therapistConsole": "治疗师控制台"
   },
   "actions": {
     "save": "保存",
@@ -101,8 +123,8 @@
   },
   "seo": {
     "landing": {
-      "title": "Theralink——现代治疗的操作系统",
-      "description": "一个统一的强大平台，既是个人的私密庇护所，也是治疗师的高性能客户管理系统。"
+      "title": "现代心理健康服务的操作系统",
+      "description": "面向所有人的心理健康支持。为个人提供免费的舒缓工具和引导式课程，为治疗师提供会话间的照护，为机构提供系统化支持。"
     },
     "auth": {
       "title": "登录或创建账户",
@@ -189,10 +211,44 @@
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
     },
     "therapistConsole": {
-      "title": "治疗师控制台"
+      "title": "治疗师控制台",
+      "description": "您的客户、会话和消息。"
     },
     "eveningRitual": {
-      "title": "夜间放松"
+      "title": "夜间放松",
+      "description": "为一天收尾的简短方式。"
+    },
+    "reflect": {
+      "title": "写出来",
+      "description": "一个安静书写的地方。"
+    },
+    "focusAreas": {
+      "title": "关注领域",
+      "description": "选择你希望在哪些方面获得帮助。"
+    },
+    "memory": {
+      "title": "你的记忆",
+      "description": "Theralink 记住了关于你的哪些内容。"
+    },
+    "myTherapist": {
+      "title": "你的治疗师",
+      "description": "你的会话、消息和护理计划。"
+    },
+    "focusSteps": {
+      "title": "今天的步骤",
+      "description": "每天为你准备的简短步骤。"
+    },
+    "therapistClient": {
+      "title": "客户",
+      "description": "治疗师控制台中的一份客户档案。"
+    },
+    "connections": {
+      "title": "连接",
+      "description": "与你建立连接的人。"
+    },
+    "therapistProfile": {
+      "title": "治疗师资料",
+      "description": "了解一位治疗师及其工作方式。"
     }
   },
   "questionnaireQuestions": {
@@ -320,11 +376,87 @@
     "cancelSession": "取消疗程",
     "doneHeading": "完成",
     "requestPanel": {
-      "kicker": "申请疗程"
-    }
+      "kicker": "申请疗程",
+      "kickerMove": "改约会话",
+      "title": "这个时间合适吗？",
+      "meta": "{{month}} · 视频 · 50 分钟",
+      "change": "更改",
+      "noteLabel": "有什么想说明的吗？",
+      "optional": "选填",
+      "notePlaceholder": "例如：我想聊聊睡眠",
+      "whatNext": "{{name}} 确认后，你会收到通知。",
+      "send": "发送请求"
+    },
+    "care": {
+      "more": "更多",
+      "privacyGroup": "隐私",
+      "notShared": "尚未分享",
+      "updated": "更新于 {{date}}",
+      "treatment": "治疗计划",
+      "coping": "应对计划",
+      "privacy": "{{name}} 能看到什么",
+      "receipts": "收据",
+      "rate": "给 {{name}} 评分",
+      "intakeTitle": "你的接诊表",
+      "intakeSent": "{{date}} 已发送 · 编辑",
+      "planGroup": "你的计划",
+      "privacyDetail": "{{date}} 起的记录",
+      "privacyDetailNew": "从你建立连接时起的记录",
+      "payGroup": "付款与反馈",
+      "receiptCount_one": "{{count}} 张收据",
+      "receiptCount_other": "{{count}} 张收据",
+      "noReceipts": "暂无",
+      "rateDetail": "绝不会显示你的姓名",
+      "moreHint": "隐私、收据、评分、断开连接"
+    },
+    "therapistSince": "自{{month}}起担任你的治疗师",
+    "message": "发消息",
+    "unread": "未读",
+    "profile": "个人资料",
+    "nextSession": "下次会话",
+    "nextSessionMeta": "视频 · {{minutes}} 分钟 · {{when}}",
+    "joinNow": "加入会话",
+    "joinOpens": "开始前 10 分钟可加入",
+    "cancelSessionConfirmTitle": "取消这次会话？",
+    "cancelSessionConfirmDesc": "我们会告知 {{name}}。距开始不足 24 小时取消的，已付费的会话不予退款。",
+    "keepSession": "保留",
+    "carePlanShort": "护理计划",
+    "noTimesShort": "暂时没有可预约时间。给 {{name}} 发消息约一个吧。",
+    "dueOn": "{{date}} 截止",
+    "fromName": "来自 {{name}}",
+    "fromNameHeading": "来自 {{name}}",
+    "markDone": "标记为完成",
+    "bookASession": "预约会话",
+    "noSessionBooked": "暂无预约会话",
+    "paidRequestSentTitle": "已付款。你的请求已发送",
+    "paidRequestSentShort": "收到答复后你会收到通知。如果被拒绝，会立即为你退款。",
+    "paidRequestRefundedTitle": "那个时间刚刚被约走了",
+    "paidRequestRefundedDesc": "已为你全额退款。请另选一个时间。",
+    "requestRefunded": "已为你全额退款。",
+    "cancelRefunded": "你的付款将全额退还。",
+    "cancelFeeKept": "距会话开始不足 24 小时，因此费用不予退还。你可以给治疗师发消息。",
+    "alreadyPaidSentTitle": "这个时间你已经付过款了",
+    "alreadyPaidSentDesc": "你的请求已发送给 {{name}}。如果对方拒绝，会立即为你退款。",
+    "requestsAndHistory": "请求与历史记录",
+    "noSessionFreeIntro": "你与 {{name}} 的首次会话是免费初次会谈。",
+    "freeIntroBanner": "你与 {{name}} 的首次会话是免费初次会谈。",
+    "noSessionBookedHint": "向 {{name}} 询问一个适合你的时间。",
+    "requestASession": "请求预约会话",
+    "pastSessionsCount": "过往会话（{{count}}）",
+    "feeNotice": "与 {{name}} 的会话费用为 {{fee}}。发送请求时用银行卡支付，款项直接付给 {{name}}。",
+    "feeApproxShort": "约 {{approx}}",
+    "ratesCredit": "汇率来自 ExchangeRate-API",
+    "nothingFromName": "目前没有来自 {{name}} 的内容。",
+    "doneCount": "已完成（{{count}}）",
+    "freeIntroNote": "你与 {{name}} 的首次会话是免费初次会谈。无需支付任何费用。",
+    "payFirst": "你现在付款，{{name}} 会收到你的请求。",
+    "payApprox": "约合你所用货币 {{approx}}。由你的银行换算，因此 {{name}} 收到全额费用。",
+    "refundIfDeclined": "如果 {{name}} 拒绝，会立即为你退款。如果已预约的会话由 {{name}} 取消，或由你至少提前 24 小时取消，同样会退款。",
+    "sendFreeIntro": "发送免费初次会谈请求",
+    "payAndSend": "支付 {{fee}} 并发送请求"
   },
   "footer": {
-    "brandTagline": "疗程之间的支持",
+    "brandTagline": "一小步一小步，让日子更安稳",
     "colClients": "面向客户",
     "colTherapists": "面向治疗师",
     "colLegal": "法律信息",
@@ -348,7 +480,10 @@
     "linkAiTransparency": "AI 透明度",
     "linkDpia": "数据保护影响评估",
     "linkIncidentResponse": "事件响应",
-    "linkMentalHealthApp": "关于应用"
+    "linkMentalHealthApp": "关于应用",
+    "linkMentalHealthGuides": "心理健康指南",
+    "linkGuide": "用户指南",
+    "linkGetHelp": "危机支持"
   },
   "contactPage": {
     "title": "联系我们",
@@ -362,9 +497,20 @@
     "openTicket": "提交支持工单",
     "dangerLead": "现在有危险吗？",
     "quick": {
-      "orgsTitle": "面向机构"
+      "orgsTitle": "面向机构",
+      "faqTitle": "常见问题",
+      "faqBody": "Theralink 如何运作。",
+      "trustTitle": "隐私与安全",
+      "trustBody": "信任中心。",
+      "orgsBody": "面向团队和学校的套餐。"
     },
-    "dangerLink": "立即获取帮助"
+    "dangerLink": "立即获取帮助",
+    "kicker": "联系我们",
+    "title1": "我们随时",
+    "title2": "为你提供帮助。",
+    "emailBody": "问题、反馈或合作事宜。",
+    "emailUs": "给我们发邮件",
+    "quickTitle": "快速解答"
   },
   "unsubscribePage": {
     "title": "取消订阅 Theralink 邮件",
@@ -448,8 +594,8 @@
         "description": "与经过验证的治疗师建立连接，获得专业、持续的支持。"
       },
       "stabilitySprint": {
-        "title": "稳定冲刺计划",
-        "description": "为期 7 天的专注计划，重建稳定性和健康的日常习惯。"
+        "title": "用一周走出停滞",
+        "description": "可选的 7 天课程：每天一个问题、一个实际步骤。"
       },
       "getHelp": {
         "title": "获取帮助",
@@ -483,12 +629,68 @@
       "crisisLink": "立即获取帮助",
       "items": {
         "getHelp": {
-          "title": "立即获取帮助"
+          "title": "立即获取帮助",
+          "body": "你所在国家/地区的危机热线"
         },
         "findTherapist": {
-          "title": "寻找治疗师"
+          "title": "寻找治疗师",
+          "body": "经过验证的治疗师，需要时再找"
+        },
+        "toolkit": {
+          "title": "工具箱",
+          "body": "来自 CBT、ACT 和 DBT 的练习"
+        },
+        "checkIn": {
+          "title": "签到",
+          "body": "写下你心里的事。大约一分钟。"
+        },
+        "focus": {
+          "title": "今日重点",
+          "body": "为你挑选的两三个小步骤"
+        },
+        "thera": {
+          "title": "和Thera聊聊",
+          "body": "随时理一理思绪"
+        },
+        "moments": {
+          "title": "瞬间",
+          "body": "针对你当下处境的简短实用步骤"
+        },
+        "library": {
+          "title": "资料库与课程",
+          "body": "短篇读物和分步课程"
+        },
+        "circles": {
+          "title": "同伴圈子",
+          "body": "有主持人的小型小组"
+        },
+        "progress": {
+          "title": "进展",
+          "body": "哪些在改变，什么有帮助"
         }
+      },
+      "kicker": "应用指南",
+      "title": "Theralink 如何运作",
+      "subtitle": "免费且私密。有没有治疗师都可以使用。",
+      "feelHeading": "你现在感觉怎么样？",
+      "allHeading": "应用里的全部功能",
+      "feelings": {
+        "anxious": "焦虑",
+        "overwhelmed": "不堪重负",
+        "low": "低落",
+        "lonely": "孤单",
+        "overthinking": "想太多",
+        "hardOnMyself": "苛责自己"
+      },
+      "groups": {
+        "everyDay": "每天",
+        "hardMoments": "艰难时刻",
+        "learn": "学习与练习",
+        "people": "他人与进展"
       }
+    },
+    "intro": {
+      "safety": "Theralink 不是紧急服务。如果你正处于危险中或有伤害自己的念头，请打开“立即获取帮助”。"
     }
   },
   "becomeTherapistPage": {
@@ -577,7 +779,79 @@
     "accessRemovedTitle": "你的治疗师权限已被移除",
     "accessRemovedExplanation": "你的治疗师控制台权限已被移除。你仍可以作为客户使用 Theralink，如有疑问请联系我们。",
     "statusCheckFailed": "检查你的申请时出了点问题。可能是你的网络连接，也可能是我们这边的问题。",
-    "tryAgain": "重试"
+    "tryAgain": "重试",
+    "v2": {
+      "why": {
+        "prepared": {
+          "title": "有备而来",
+          "body": "每次会话前，为您总结他们这一周。"
+        },
+        "found": {
+          "title": "被人找到",
+          "body": "寻求帮助的人可以找到您。"
+        },
+        "rates": {
+          "title": "您定收费，您定时间",
+          "body": "自行设定费用和日程。收入归您所有。"
+        },
+        "verified": {
+          "title": "经过验证的专业网络",
+          "body": "每位治疗师的资质都经过核验。"
+        }
+      },
+      "how": {
+        "apply": {
+          "title": "申请",
+          "body": "您的资质与背景。约 10 分钟。"
+        },
+        "review": {
+          "title": "审核",
+          "body": "我们审核您的申请，通常在 24 小时内完成。"
+        },
+        "verify": {
+          "title": "核验",
+          "body": "一次简短的资质核验通话。"
+        },
+        "start": {
+          "title": "开始",
+          "body": "打开您的控制台，邀请客户。"
+        }
+      },
+      "needs": {
+        "licensed": "持证治疗师、咨询师或心理学家",
+        "credentials": "由认可机构颁发的资质",
+        "experience": "至少 2 年临床经验",
+        "remote": "能够提供远程会话"
+      },
+      "plans": {
+        "free": "最多 3 位客户",
+        "starter": "最多 10 位客户",
+        "pro": "客户数量不限，含主持人项目"
+      },
+      "kicker": "治疗师专区",
+      "heroLead": "他们这一周过得如何，",
+      "heroEm": "落座之前您就知道。",
+      "heroSub": "客户在两次会话之间签到。您会收到一份两分钟即可读完的摘要。无需额外填写任何内容。",
+      "heroNote": "免费申请 · 约 10 分钟",
+      "whyKicker": "为什么加入",
+      "whyLead": "行政事务更少，",
+      "whyEm": "而不是更多。",
+      "howKicker": "运作方式",
+      "howLead": "从提交申请",
+      "howEm": "到迎来首位客户",
+      "needsKicker": "谁可以申请",
+      "needsLead": "您需要",
+      "needsEm": "具备什么",
+      "pricingKicker": "价格",
+      "pricingLead": "免费起步。",
+      "pricingEm": "随业务增长再升级。",
+      "everyPlan": "所有套餐均包含：完整控制台、工具、进展追踪和 AI 会话准备。",
+      "endTitle": "把时间花在治疗上，而不是文书上。",
+      "cta": "开始申请",
+      "perMonth": "/月",
+      "gbp": "价格以英镑（GBP）计。可随时取消。",
+      "clientsFree": "客户加入、签到、完成您的练习或给您发消息都无需付费。会话费用由您设定。"
+    }
   },
   "lensToggle": {
     "ariaLabel": "按您当前关注的内容筛选",
@@ -600,13 +874,18 @@
   "notFound": {
     "title": "404",
     "message": "抱歉！页面未找到",
-    "returnHome": "返回首页"
+    "returnHome": "返回首页",
+    "linkHelp": "获取危机支持",
+    "linkReset": "60 秒平静下来",
+    "linkGuides": "阅读一篇简短指南",
+    "heading": "这个页面不存在",
+    "body": "链接可能已过期或输入有误。你保存的任何内容都没有丢失。"
   },
   "notificationsPage": {
     "pageTitle": "通知 · Theralink",
     "pageDescription": "所有需要您关注的内容，一目了然。",
     "back": "返回",
-    "markAllRead": "全部标记为已读",
+    "markAllRead": "全部标为已读",
     "heading": "通知",
     "subheading": "只有真实的事件，我们绝不会因您“不活跃”而打扰您。",
     "catchingUp": "正在为您加载最新内容…",
@@ -616,7 +895,17 @@
     "thisWeek": "本周",
     "earlier": "更早",
     "dismiss": "关闭",
-    "notificationSettings": "通知设置"
+    "notificationSettings": "通知设置",
+    "actions": {
+      "review": "审核",
+      "start": "开始",
+      "reply": "回复",
+      "viewSession": "查看会话"
+    },
+    "newCount": "{{count}} 条新消息",
+    "noneNew": "没有新内容",
+    "unread": "未读",
+    "swipeHint": "向左滑动可清除一条"
   },
   "oauthCallback": {
     "completing": "正在完成连接…",
@@ -777,7 +1066,11 @@
     "adminConsoleAriaLabel": "管理员控制台",
     "openMenuAriaLabel": "打开菜单",
     "settings": "设置",
-    "signOut": "退出登录"
+    "signOut": "退出登录",
+    "searchOpen": "搜索",
+    "searchClear": "清除",
+    "searchLabel": "搜索工具和资源",
+    "searchPlaceholder": "搜索资源、工具或任何内容..."
   },
   "installPrompt": {
     "inlineTitle": "在手机上安装应用",
@@ -862,9 +1155,297 @@
   },
   "smartSearch": {
     "crisisBody": "如果你可能不安全，随时都有真人可以立即提供帮助。",
-    "getHelp": "立即获取帮助"
+    "getHelp": "立即获取帮助",
+    "kindRead": "资料库",
+    "start": "开始",
+    "metaTitle": "搜索 | Theralink",
+    "metaDescription": "为你正在经历的事情找到合适的帮助。",
+    "kindMoment": "瞬间",
+    "kindExercise": "练习",
+    "theraDefault": "我们可以聊聊一件事吗？",
+    "label": "发生了什么？",
+    "placeholder": "发生了什么？",
+    "clear": "清除",
+    "emptyTitle": "告诉我们发生了什么",
+    "emptyBody": "用你自己的话说就好。我们来找最合适的起点。",
+    "try1": "前任给我发消息了",
+    "try2": "考试前我睡不着",
+    "try3": "老板对我大吼",
+    "try4": "我觉得很孤单",
+    "crisisKicker": "你不必独自面对这些",
+    "crisisTitle": "请现在就和一个人说说",
+    "whenSafe": "等你安全了再看",
+    "reachOne": "联系一个人",
+    "reachOneWhy": "让别人走近你的几个简短步骤。",
+    "talkThera": "和 Thera 说说看",
+    "startHere": "从这里开始",
+    "alsoFits": "也适合你",
+    "noneTitle": "还没有完全匹配的内容",
+    "noneBody": "为此创建一个瞬间：写下正在发生的事，获得简短实用的步骤。",
+    "makeMoment": "生成我的步骤",
+    "thinking": "正在寻找最合适的内容…",
+    "notQuite": "不太对？创建你自己的瞬间",
+    "footnote": "按意思匹配，而不是逐字匹配。你输入的内容不会被保存。"
   },
   "selfHarmHelpNote": {
-    "link": "立即获取帮助"
+    "link": "立即获取帮助",
+    "body": "谢谢你告诉我们。在这件事上，你值得获得支持。"
+  },
+  "profileOverview": {
+    "back": "返回",
+    "focusAreas": "关注领域",
+    "settings": "设置",
+    "subscriptionDetail": "你的计划",
+    "checkIns": "签到",
+    "name": "名称",
+    "app": "应用",
+    "practices": "练习",
+    "you": "你",
+    "focusNone": "尚未选择",
+    "focusMany": "{{first}} +另外 {{count}} 项",
+    "nameFailed": "无法保存你的姓名",
+    "daysWith": "与我们同行的天数",
+    "since": "自 {{date}} 起使用 Theralink",
+    "addName": "添加姓名",
+    "email": "电子邮箱",
+    "settingsDetail": "通知、隐私、语言",
+    "subscription": "订阅",
+    "help": "帮助与支持",
+    "signOut": "退出登录",
+    "editName": "你的姓名",
+    "cancel": "取消",
+    "save": "保存"
+  },
+  "back": "返回",
+  "free": {
+    "back": "返回",
+    "yourPlan": "你的计划",
+    "shareText": "Theralink 帮我照顾心理健康。它是免费的。",
+    "copied": "链接已复制",
+    "theraDaily": "Thera，每天最多 100 条回复",
+    "moments": "全部瞬间和工具箱",
+    "checkins": "每日签到和进展",
+    "library": "资料库和课程",
+    "therapist": "与你自己的治疗师建立连接",
+    "title": "Theralink 免费使用",
+    "subtitle": "以下所有内容都归你使用，分文不收。",
+    "planDetails": "套餐详情",
+    "included": "包含内容",
+    "shareTitle": "分享 Theralink",
+    "shareBody": "认识可能从中受益的人吗？把你的链接发给他们。",
+    "shareButton": "分享我的链接",
+    "plusNote": "想和 Thera 多聊聊？可选择 Thera Plus：每月 £4.99，每天最多 1,000 条回复。",
+    "plusLink": "查看 Thera Plus",
+    "sessions": "向治疗师支付会话费用在其预约页面上进行。"
+  },
+  "therapistSessionCard": {
+    "cancelTitle": "取消这次会话？",
+    "minutes": "{{count}} 分钟",
+    "join": "加入视频",
+    "video": "视频",
+    "completed": "已完成",
+    "cancelled": "已取消",
+    "noShow": "缺席",
+    "startingSoon": "即将开始",
+    "liveNow": "正在进行",
+    "startsIn": "{{when}}开始",
+    "brief": "简报",
+    "moreActions": "此会话的更多操作",
+    "addGoogle": "添加到 Google Calendar",
+    "addOther": "添加到 Apple、Outlook 或其他",
+    "cancelSession": "取消会话",
+    "joinNote": "开始前 10 分钟可加入 · 在浏览器中运行，无需应用",
+    "cancelDescription": "我们会告知 {{name}} 会话已取消。",
+    "keep": "保留会话"
+  },
+  "invitationLink": {
+    "review": "审核",
+    "many": "有 {{count}} 个治疗师邀请在等你",
+    "one": "{{name}} 邀请你建立连接",
+    "oneNoName": "一位治疗师邀请你建立连接"
+  },
+  "concept": {
+    "navPricing": "价格",
+    "f": {
+      "c1t": "此刻的支持",
+      "c1b": "针对惊恐、想太多、情绪低落和失眠之夜的“此刻”引导练习。",
+      "c2t": "私密且安全",
+      "c2b": "存储和传输时均加密。你的文字绝不会用于训练 AI。",
+      "c3t": "用你自己的话记录进展",
+      "c3b": "看看什么有帮助，仅根据你实际写下和记录的内容得出。",
+      "c4t": "需要时有真人相助",
+      "c4bNoCircles": "寻找治疗师、连接你正在看的那一位，或与你的全科医生分享一份摘要。",
+      "t1t": "客户管理",
+      "t1b": "在一个视图中查看您的客户、会话、笔记和会话间的任务。",
+      "t2t": "安全合规",
+      "t2b": "AES-256 加密、严格的访问规则和符合 GDPR 的数据处理。",
+      "t3t": "可付诸行动的洞察",
+      "t3b": "根据客户实际记录的内容生成的会话前摘要。",
+      "t4t": "适配各种场景",
+      "t4b": "专为独立执业者、团体执业和机构设计。"
+    },
+    "featuresEyebrow": "更人性化的前进方式",
+    "featuresTitle": "更好的心理健康照护所需的一切",
+    "featuresSub": "整合的工具。有意义的洞察。让每个人都拥有联系更紧密的体验。",
+    "forProviders": "服务提供者",
+    "navProviders": "服务提供者",
+    "forOrganisations": "机构",
+    "navOrganisations": "机构",
+    "previewNoteFeatures": "Theralink 的示例界面。",
+    "cardBreathing": "呼吸练习",
+    "breatheIn": "吸气",
+    "resetStep1": "放慢呼吸",
+    "resetStep2": "说出你看到的 5 样东西",
+    "resetStep3": "选一个下一小步",
+    "cardReset": "60 秒调整",
+    "cardReflection": "两次会话之间的笔记",
+    "cardReflectionText": "今天什么有帮助，以及下次会话我想带去什么。",
+    "cardReflectionNote": "仅你可见。只在你选择时分享。",
+    "navResources": "资源",
+    "getStarted": "开始使用"
+  },
+  "safetyPlan": {
+    "edit": "编辑",
+    "makeTitle": "制定安全计划",
+    "makeBody": "最好在平静一些的日子完成。之后需要时随时可用。",
+    "helps": "什么对我有帮助",
+    "around": "可以陪伴的人和可以去的地方",
+    "safer": "让我的环境更安全",
+    "reasons": "对我重要的事",
+    "title": "我的安全计划",
+    "people": "我可以打电话的人",
+    "call": "致电 {{name}}"
+  },
+  "getBack": {
+    "edit": "编辑",
+    "thisWeek": "本周",
+    "worthKnowing": "值得留意",
+    "copy": "复制",
+    "reading": "正在阅读你写的内容…",
+    "title": "你会得到什么",
+    "standsOut": "值得注意的地方",
+    "copied": "已复制",
+    "doneEditing": "完成"
+  },
+  "savedNotice": {
+    "title": "已保存",
+    "open": "未处理",
+    "where": "已保存到“你保存的内容”。"
+  },
+  "copingPlan": {
+    "close": "关闭",
+    "saving": "正在保存…",
+    "clientHeading": "你的应对计划",
+    "clientNote": "与你的治疗师共同撰写。更新于 {{date}}。",
+    "emergency": "如果你面临紧迫危险，请使用“获取帮助”页面，或拨打当地紧急电话。",
+    "saveFailed": "无法保存应对计划",
+    "saved": "应对计划已与您的客户分享",
+    "heading": "个人应对计划",
+    "sharedNote": "您的客户可以在“我的治疗师”中打开此计划。",
+    "emptyNote": "一起为艰难时刻写一份计划。您保存后，客户即可看到。",
+    "edit": "查看或编辑计划",
+    "create": "创建应对计划",
+    "save": "保存并分享"
+  },
+  "homeRail": {
+    "helpTitle": "立即获取帮助",
+    "prompt1": "我心里装了很多事",
+    "prompt2": "我感到焦虑",
+    "prompt3": "我想换个角度看看",
+    "theraSub": "一个随时可来的支持空间。",
+    "hiName": "你好 {{name}}，今天感觉怎么样？",
+    "hi": "你好，今天感觉怎么样？",
+    "message": "给 Thera 发消息…",
+    "helpSub": "如果你正处于危机中或需要即时支持，你并不孤单。",
+    "viewResources": "查看资源"
+  },
+  "languagePicker": {
+    "label": "语言：{{language}}"
+  },
+  "unsaved": {
+    "title": "不保存就离开？",
+    "bodyWith": "你将丢失{{what}}。此操作无法撤销。",
+    "body": "你将丢失在此写下的内容。此操作无法撤销。",
+    "keepEditing": "继续编辑",
+    "discard": "放弃并离开"
+  },
+  "evening": {
+    "eyebrow": "睡前放松",
+    "doneTitleName": "今天你已经做得够多了。晚安，{{name}}。",
+    "doneTitle": "今天你已经做得够多了。晚安。",
+    "doneBody": "现在可以放下手机了。明天是新的开始。",
+    "title": "温柔地结束这一天",
+    "focusClosure": "围绕你选择的领域安静收尾，今晚不再为它们费力。",
+    "oneIsEnough": "只选一个。今晚这样就够了。"
+  },
+  "quoteBand": {
+    "text": "“客户在两次会话之间得到更好的支持，治疗师的心理负担更轻。”",
+    "attr": "Theralink 的承诺"
+  },
+  "emailAllNotifications": {
+    "saveFailed": "无法保存该设置",
+    "label": "通过邮件发送我的通知",
+    "desc": "每当通知中出现新内容时，收到一封电子邮件。"
+  },
+  "chatConcept": {
+    "welcome": "你好，我是 Thera。",
+    "introductionShort": "我在这里倾听，帮你应对心里的任何事。",
+    "urgentTitle": "需要紧急支持？",
+    "urgentDescription": "如果你正处于危机中或感到不安全，请立即寻求帮助。",
+    "getHelp": "立即获取帮助",
+    "placeholder": "说说你心里的事..."
+  },
+  "addClients": {
+    "byEmail": "通过邮件邀请",
+    "shareLink": "分享您的邀请链接",
+    "import": "导入名单",
+    "title": "添加客户",
+    "linkTitle": "您的邀请链接",
+    "linkDesc": "分享一个链接或代码，让对方与您建立连接。"
+  },
+  "assignmentOutcome": {
+    "completedOn": "完成于 {{date}}",
+    "score": "得分 {{score}} · {{severity}}",
+    "noScore": "自布置此任务以来未保存任何问卷回答。",
+    "noNote": "客户没有留言。"
+  },
+  "calendarFeedCard": {
+    "addGoogle": "添加到 Google Calendar",
+    "failed": "操作未成功",
+    "failedDesc": "没有任何更改。请重试。",
+    "replaced": "新链接已创建。旧链接已失效。",
+    "turnedOff": "日历链接已关闭。",
+    "addApple": "添加到 Apple Calendar",
+    "addOutlook": "添加到 Outlook",
+    "copied": "日历链接已复制",
+    "copyFailed": "无法复制。请选中链接手动复制。",
+    "title": "日历链接",
+    "intro": "在 Google、Apple 或 Outlook 日历中，将您的 Theralink 会话与其他日程一起查看。会话显示为“Theralink session”，不含客户姓名。",
+    "loadFailed": "暂时无法加载您的日历链接。请重新打开此部分再试。",
+    "create": "创建我的日历链接",
+    "linkLabel": "您的私人日历链接",
+    "copy": "复制链接",
+    "howTitle": "如何添加",
+    "howGoogle": "Google Calendar：上方按钮会打开它并填好链接。如需手动添加，请在电脑上访问 calendar.google.com：依次选择“其他日历”、加号、“通过网址添加”。Google Calendar 手机应用无法添加链接。",
+    "howApple": "Apple Calendar：选择“文件”，然后选择“新建日历订阅”。粘贴链接。",
+    "howOutlook": "Outlook：选择“添加日历”，然后选择“从 Web 订阅”。粘贴链接。",
+    "delay": "日历应用按各自的周期刷新，因此新预约可能需要几个小时才会显示。Theralink 本身始终是最新的。",
+    "secret": "任何持有此链接的人都能看到您的会话时间，请自行妥善保管。如果不慎泄露，请更换链接。",
+    "replace": "更换链接",
+    "turnOff": "关闭"
+  },
+  "guide": {
+    "readMore": "阅读资料库指南：{{title}}"
+  },
+  "changeFailed": {
+    "body": "这项更改未保存。请重试。"
+  },
+  "saveFailed": {
+    "title": "尚未保存",
+    "body": "你写的内容还在。请检查网络连接后重试。"
+  },
+  "loading": "请稍候...",
+  "journalNewEntry": {
+    "pageTitle": "新建日记"
   }
 }

@@ -31,7 +31,8 @@
     },
     "transcribing": "Inaandika...",
     "listeningSpeakNow": "Inasikiliza... zungumza sasa",
-    "aiDisclaimer": "Theralink inaweza kufanya makosa. Si mbadala wa utunzaji wa kitaalamu."
+    "aiDisclaimer": "Theralink inaweza kufanya makosa. Si mbadala wa utunzaji wa kitaalamu.",
+    "messageLabel": "Tuma ujumbe"
   },
   "chat": {
     "placeholder": "Tuma ujumbe kwa Thera...",
@@ -285,6 +286,11 @@
     "body": "Baadhi ya uliyoandika yanasikika mazito sana. Si lazima uyabebe peke yako: mtu anaweza kuzungumza nawe sasa hivi."
   },
   "remembered": {
-    "ask": "Ilikuwaje?"
+    "ask": "Ilikuwaje?",
+    "today": "Leo"
+  },
+  "theraDown": {
+    "write": "Andika yaliyo moyoni",
+    "moments": "Nyakati"
   }
 }

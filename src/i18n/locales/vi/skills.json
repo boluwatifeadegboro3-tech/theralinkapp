@@ -95,7 +95,10 @@
       "social": "Con người"
     },
     "noMatch": "Chưa có kỹ năng nào phù hợp.",
-    "clearSearch": "Xóa tìm kiếm"
+    "clearSearch": "Xóa tìm kiếm",
+    "start": "Bắt đầu",
+    "progressOf": "{{count}}/{{total}}",
+    "minutes": "{{count}} phút"
   },
   "toasts": {
     "practiceLoggedTitle": "Đã ghi nhận buổi luyện tập!",

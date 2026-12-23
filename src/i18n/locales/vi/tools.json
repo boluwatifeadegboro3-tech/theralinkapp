@@ -20,22 +20,22 @@
         "tools": {
           "thought-challenge": {
             "title": "Thách thức suy nghĩ",
-            "description": "Nhận diện và tái cấu trúc các kiểu suy nghĩ tiêu cực",
+            "description": "Nhận ra một suy nghĩ không có ích và tìm một cách nghĩ công bằng hơn",
             "time": "3–5 phút"
           },
           "belief-examination": {
             "title": "Xem xét niềm tin",
-            "description": "Thách thức sự tự phê phán khắc nghiệt và các niềm tin cốt lõi",
+            "description": "Đáp lại tiếng nói khắt khe bên trong một cách nhân từ hơn",
             "time": "5 phút"
           },
           "worry-tree": {
             "title": "Cây lo âu",
-            "description": "Quyết định xem một mối lo có cần hành động hay nên buông bỏ",
+            "description": "Quyết định hành động trước nỗi lo hay để nó qua",
             "time": "3 phút"
           },
           "exposure-ladder": {
             "title": "Thang phơi nhiễm",
-            "description": "Đối mặt với nỗi sợ từng bước một, có theo dõi tiến trình",
+            "description": "Đối diện nỗi sợ bằng những bước nhỏ, an toàn",
             "time": "10 phút"
           },
           "leaves-stream": {
@@ -47,6 +47,76 @@
             "title": "Nhìn nhận lại sự từ chối",
             "description": "Tách những gì đã xảy ra khỏi câu chuyện bạn đang kể cho mình",
             "time": "5 phút"
+          },
+          "park-the-worry": {
+            "title": "Gác nỗi lo lại",
+            "description": "Viết ra và chọn một lúc để quay lại với nó",
+            "time": "3 phút"
+          },
+          "test-a-worry": {
+            "title": "Kiểm chứng một nỗi lo",
+            "description": "Biến nỗi lo thành một thử nghiệm nhỏ và xem điều gì xảy ra",
+            "time": "6 phút"
+          },
+          "ride-out-a-compulsion": {
+            "time": "6 phút",
+            "title": "Vượt qua thôi thúc cưỡng chế",
+            "description": "Trì hoãn hoặc bỏ một hành vi cưỡng chế và xem điều gì xảy ra"
+          },
+          "performance-prep": {
+            "time": "6 phút",
+            "title": "Chuẩn bị trước khi thể hiện",
+            "description": "Sẵn sàng cho bài thuyết trình, phỏng vấn hoặc kỳ thi"
+          },
+          "looking-back": {
+            "time": "6 phút",
+            "title": "Nhìn lại bằng con mắt mới",
+            "description": "Nhìn quá khứ với những gì bạn biết bây giờ"
+          },
+          "identity-reflection": {
+            "time": "6 phút",
+            "title": "Tôi là ai, theo nhịp của tôi",
+            "description": "Khám phá con người bạn, không hạn chót"
+          },
+          "faith-values": {
+            "time": "6 phút",
+            "title": "Niềm tin và giá trị",
+            "description": "Hoài nghi, câu hỏi và điều vẫn còn quan trọng"
+          },
+          "living-with-illness": {
+            "time": "6 phút",
+            "title": "Sống cùng bệnh tật",
+            "description": "Giữ lấy điều quan trọng"
+          },
+          "comparison-check": {
+            "title": "Kiểm tra sự so sánh",
+            "description": "Khi người khác có vẻ đi trước bạn",
+            "time": "4 phút"
+          },
+          "rejection-check": {
+            "time": "4 phút",
+            "title": "Họ có thật sự từ chối tôi không?",
+            "description": "Kiểm tra sự thật khi bị từ chối làm đau sâu"
+          },
+          "panic-record": {
+            "title": "Ghi chép cơn hoảng loạn",
+            "description": "Hiểu rõ một cơn hoảng loạn",
+            "time": "5 phút"
+          },
+          "health-worry-check": {
+            "time": "5 phút",
+            "title": "Kiểm tra nỗi lo sức khỏe",
+            "description": "Xử lý nỗi lo sức khỏe mà không cần kiểm tra cơ thể"
+          },
+          "after-social-event": {
+            "time": "5 phút",
+            "title": "Sau một buổi gặp gỡ",
+            "description": "Nhìn lại công bằng thay vì tua đi tua lại"
+          },
+          "body-checking": {
+            "time": "5 phút",
+            "title": "Phá vòng kiểm tra cơ thể",
+            "description": "Bớt kiểm tra, so sánh và che giấu"
           }
         }
       },
@@ -57,32 +127,32 @@
         "tools": {
           "breathing": {
             "title": "Điều hòa hơi thở",
-            "description": "Hướng dẫn thở để làm dịu hệ thần kinh",
+            "description": "Thở chậm để làm dịu cơ thể",
             "time": "2–5 phút"
           },
           "grounding": {
             "title": "Bài tập neo giữ",
-            "description": "Phương pháp neo giữ giác quan 5-4-3-2-1",
+            "description": "Dùng năm giác quan để trở về với căn phòng",
             "time": "3 phút"
           },
           "tipp": {
             "title": "Kỹ năng TIPP",
-            "description": "Kỹ thuật sinh lý học của DBT. giảm nhanh cảm xúc mạnh",
+            "description": "Bốn cách nhanh để hạ nhanh một cảm xúc mạnh",
             "time": "5 phút"
           },
           "urge-surfing": {
             "title": "Lướt qua cơn thôi thúc",
-            "description": "Vượt qua cơn thèm muốn mà không hành động theo nó",
+            "description": "Vượt qua cơn thôi thúc mà không làm theo",
             "time": "15 phút"
           },
           "safe-place": {
-            "title": "Hình dung nơi an toàn",
-            "description": "Xây dựng một nơi an toàn trong tâm trí cho những lúc quá tải",
+            "title": "Nơi an toàn",
+            "description": "Hình dung một nơi bình yên bạn có thể trở về",
             "time": "5 phút"
           },
           "self-soothing": {
             "title": "Bộ công cụ tự xoa dịu",
-            "description": "Thực đơn ứng phó 5 giác quan được cá nhân hóa cho lúc căng thẳng",
+            "description": "Danh sách những điều an ủi của riêng bạn cho từng giác quan",
             "time": "5 phút"
           },
           "opposite-action": {
@@ -92,8 +162,93 @@
           },
           "vagus-reset": {
             "title": "Đặt lại cơ thể",
-            "description": "Thở ra chậm, ngân nga và định hướng để làm dịu hệ thần kinh",
+            "description": "Thở chậm, ngân nga và nhìn quanh để làm dịu cơ thể",
             "time": "3 phút"
+          },
+          "needs-you-missed": {
+            "time": "6 phút",
+            "title": "Điều tôi đã cần lúc đó",
+            "description": "Liên hệ một phản ứng mạnh với một nhu cầu từ thời lớn lên"
+          },
+          "know-your-window": {
+            "time": "6 phút",
+            "title": "Biết ngưỡng chịu đựng của bạn",
+            "description": "Vẽ ra các dấu hiệu quá tải và đóng băng của bạn"
+          },
+          "fertility-care-plan": {
+            "time": "6 phút",
+            "title": "Tự bảo vệ mình trong hành trình mong con",
+            "description": "Lên kế hoạch cho những lúc khó khăn khi đang cố thụ thai"
+          },
+          "grief-and-life": {
+            "time": "6 phút",
+            "title": "Nỗi mất mát và cuộc sống song hành",
+            "description": "Thời gian để nhớ, và thời gian để gây dựng lại"
+          },
+          "contact-decision": {
+            "time": "6 phút",
+            "title": "Quyết định về việc liên lạc",
+            "description": "Mức liên lạc với gia đình nào thấy phù hợp"
+          },
+          "between-cultures": {
+            "time": "6 phút",
+            "title": "Giữa hai nền văn hóa",
+            "description": "Điều bạn muốn giữ lại từ mỗi bên"
+          },
+          "after-racism": {
+            "time": "6 phút",
+            "title": "Sau khi bị phân biệt chủng tộc",
+            "description": "Điều đã xảy ra và điều bạn cần"
+          },
+          "kind-to-yourself": {
+            "time": "4 phút",
+            "title": "Tử tế với bản thân",
+            "description": "Nói với mình như nói với một người bạn"
+          },
+          "repair-with-child": {
+            "time": "4 phút",
+            "title": "Hàn gắn với con",
+            "description": "Gần lại nhau sau một lúc khó khăn"
+          },
+          "under-the-anger": {
+            "time": "5 phút",
+            "title": "Bên dưới cơn giận là gì",
+            "description": "Tìm cảm xúc thầm lặng hơn và điều bạn cần"
+          },
+          "coming-back-to-now": {
+            "time": "5 phút",
+            "title": "Trở về với hiện tại",
+            "description": "Kế hoạch cho lúc thấy xa vời hoặc không thực"
+          },
+          "co-parenting-message": {
+            "time": "5 phút",
+            "title": "Tin nhắn cùng nuôi con",
+            "description": "Tin nhắn bình tĩnh, rõ ràng cho người cùng nuôi con"
+          },
+          "butterfly-tap": {
+            "title": "Vỗ cánh bướm",
+            "description": "Vỗ nhẹ, chậm, luân phiên để làm dịu cơ thể đang lo âu",
+            "time": "2 phút"
+          },
+          "after-betrayal": {
+            "title": "Sau khi bị phản bội",
+            "description": "Sắp xếp điều bạn biết, điều bạn cần và điều có thể tạm để đó",
+            "time": "7 phút"
+          },
+          "before-goodbye": {
+            "time": "7 phút",
+            "title": "Trước lời tạm biệt",
+            "description": "Nói gì và làm gì khi ai đó bệnh rất nặng"
+          },
+          "coming-out-plan": {
+            "time": "7 phút",
+            "title": "Nói cho ai đó biết tôi là ai",
+            "description": "Có nói không, với ai và thế nào, một cách an toàn"
+          },
+          "carrying-what-happened": {
+            "title": "Mang theo chuyện đã xảy ra",
+            "description": "Cảm giác tội lỗi, trách nhiệm và một bước để hàn gắn",
+            "time": "8 phút"
           }
         }
       },
@@ -104,27 +259,27 @@
         "tools": {
           "behaviour-log": {
             "title": "Nhật ký hành vi",
-            "description": "Lên lịch các hoạt động mang lại niềm vui và cảm giác làm chủ",
+            "description": "Lên kế hoạch cho những hoạt động nhỏ giúp tâm trạng tốt lên",
             "time": "5 phút"
           },
           "rumination-timer": {
-            "title": "Hẹn giờ suy nghĩ lặp lại",
-            "description": "Giới hạn việc suy nghĩ quá mức trong một khoảng thời gian, sau đó chuyển hướng",
+            "title": "Đồng hồ hẹn giờ nghĩ quá nhiều",
+            "description": "Cho việc nghĩ quá nhiều một giới hạn ngắn, rồi bước tiếp",
             "time": "10 phút"
           },
           "trigger-tracker": {
             "title": "Theo dõi yếu tố kích hoạt",
-            "description": "Ghi lại yếu tố kích hoạt, cảm xúc và phản ứng. nhận ra khuôn mẫu theo thời gian",
+            "description": "Ghi lại điều đã khơi gợi bạn và nhận ra khuôn mẫu",
             "time": "3 phút"
           },
           "energy-audit": {
             "title": "Kiểm tra năng lượng",
-            "description": "Lập bản đồ những gì làm cạn kiệt và phục hồi năng lượng của bạn mỗi ngày",
+            "description": "Xem điều gì làm bạn cạn kiệt và điều gì nạp lại cho bạn",
             "time": "5 phút"
           },
           "boundary-builder": {
             "title": "Xây dựng ranh giới",
-            "description": "Xác định, luyện tập và theo dõi ranh giới cá nhân của bạn",
+            "description": "Quyết định một ranh giới và tập nói ra",
             "time": "8 phút"
           },
           "joy-menu": {
@@ -138,7 +293,119 @@
             "time": "3 phút"
           },
           "relapse-plan": {
-            "title": "Kế hoạch phòng ngừa tái phát"
+            "title": "Kế hoạch phòng ngừa tái phát",
+            "time": "8 phút",
+            "description": "Bảo vệ những thay đổi bạn đang tạo ra"
+          },
+          "three-good-things": {
+            "time": "3 phút",
+            "title": "Ba điều tốt đẹp",
+            "description": "Khép lại ngày bằng cách để ý điều đã suôn sẻ"
+          },
+          "cycle-mood-diary": {
+            "time": "3 phút",
+            "title": "Nhật ký chu kỳ và tâm trạng",
+            "description": "Nhận ra khuôn mẫu để chia sẻ với bác sĩ"
+          },
+          "energy-and-masking": {
+            "time": "6 phút",
+            "title": "Bản đồ năng lượng và che giấu bản thân",
+            "description": "Xem điều gì làm cạn và điều gì nạp lại năng lượng của bạn"
+          },
+          "prepare-for-appointment": {
+            "time": "6 phút",
+            "title": "Chuẩn bị cho một buổi khám",
+            "description": "Cảm thấy chủ động hơn trước khi đi khám"
+          },
+          "after-job-loss": {
+            "time": "6 phút",
+            "title": "Sau khi mất việc",
+            "description": "Cảm xúc, tiền bạc, nếp sinh hoạt và bước tiếp theo"
+          },
+          "sensory-profile": {
+            "time": "6 phút",
+            "title": "Hồ sơ giác quan của tôi",
+            "description": "Điều gì làm bạn cạn kiệt và điều gì giúp ích"
+          },
+          "adjustments-plan": {
+            "time": "6 phút",
+            "title": "Những điều chỉnh tôi cần",
+            "description": "Điều gì sẽ giúp ở nơi làm việc hay học tập, và cách đề nghị"
+          },
+          "gambling-barriers": {
+            "time": "6 phút",
+            "title": "Rào chắn cờ bạc",
+            "description": "Đặt thời gian và khoảng cách giữa cơn thôi thúc và lần đặt cược"
+          },
+          "ed-support-plan": {
+            "time": "6 phút",
+            "title": "Kế hoạch hỗ trợ rối loạn ăn uống",
+            "description": "Nên nói với ai và cách tìm sự giúp đỡ"
+          },
+          "regular-eating": {
+            "time": "6 phút",
+            "title": "Kế hoạch ăn đều đặn",
+            "description": "Giờ giấc, không phải lượng ăn, để phá vòng ăn uống vô độ"
+          },
+          "pacing-plan": {
+            "time": "6 phút",
+            "title": "Giữ nhịp năng lượng",
+            "description": "Những ngày ổn định thay vì bùng lên rồi kiệt sức"
+          },
+          "reach-out": {
+            "time": "4 phút",
+            "title": "Liên lạc",
+            "description": "Soạn một tin nhắn ngắn, không áp lực gửi cho ai đó"
+          },
+          "new-parent-check": {
+            "time": "4 phút",
+            "title": "Check-in cho cha mẹ mới",
+            "description": "Bạn thật sự đang thế nào từ khi có em bé"
+          },
+          "one-small-win": {
+            "time": "5 phút",
+            "title": "Một chiến thắng nhỏ",
+            "description": "Thu một ngày bế tắc lại còn một việc năm phút"
+          },
+          "adhd-day-setup": {
+            "time": "5 phút",
+            "title": "Sắp xếp ngày theo cách của bạn",
+            "description": "Lên kế hoạch cho một ngày hợp với cách bạn chú ý"
+          },
+          "carer-load": {
+            "time": "5 phút",
+            "title": "Những gì tôi đang gánh",
+            "description": "Thấy những gì bạn làm khi chăm sóc người khác và chia sẻ bớt"
+          },
+          "screen-reset": {
+            "time": "5 phút",
+            "title": "Thiết lập lại với màn hình",
+            "description": "Giúp việc đặt điện thoại xuống dễ hơn"
+          },
+          "new-food-steps": {
+            "time": "5 phút",
+            "title": "Thử một món mới",
+            "description": "Những bước nhỏ từ các món bạn thấy an toàn"
+          },
+          "drinking-check": {
+            "time": "7 phút",
+            "title": "Nhìn lại việc uống rượu bia",
+            "description": "Đặt mục tiêu và lên kế hoạch cho những lúc dễ sa vào"
+          },
+          "loved-one-uses": {
+            "time": "7 phút",
+            "title": "Khi người tôi yêu thương dùng chất",
+            "description": "Ranh giới, tự chăm sóc và nên nói gì"
+          },
+          "solve-one-problem": {
+            "time": "8 phút",
+            "title": "Giải quyết một vấn đề",
+            "description": "Các lựa chọn, rồi một bước đầu tiên cho hôm nay"
+          },
+          "letter-someone-you-miss": {
+            "title": "Thư gửi người bạn nhớ",
+            "description": "Nói điều còn chưa nói. Không bao giờ gửi đi.",
+            "time": "10 phút"
           }
         }
       },
@@ -149,27 +416,27 @@
         "tools": {
           "anxiety-cycle": {
             "title": "Vòng lặp lo âu",
-            "description": "Hiểu vòng lặp kích hoạt → né tránh → củng cố",
+            "description": "Việc né tránh nỗi sợ khiến lo âu kéo dài như thế nào",
             "time": "3 phút"
           },
           "cognitive-distortions": {
             "title": "Bóp méo nhận thức",
-            "description": "10 bẫy tư duy phổ biến kèm ví dụ và cách khắc phục",
+            "description": "10 bẫy suy nghĩ phổ biến và cách nhận ra",
             "time": "5 phút"
           },
           "stress-response": {
             "title": "Phản ứng căng thẳng",
-            "description": "Giải thích về chống trả, bỏ chạy, đóng băng và làm hài lòng",
+            "description": "Chiến, chạy, đóng băng và xoa dịu, giải thích đơn giản",
             "time": "3 phút"
           },
           "attachment-styles": {
             "title": "Kiểu gắn bó",
-            "description": "Các kiểu an toàn, lo âu, né tránh và hỗn loạn",
+            "description": "Những gắn bó thuở nhỏ định hình cách bạn kết nối bây giờ",
             "time": "4 phút"
           },
           "window-of-tolerance": {
             "title": "Cửa sổ dung nạp",
-            "description": "Vùng kích thích quá mức/thiếu hụt và cách duy trì sự điều hòa",
+            "description": "Nhận ra khi bạn quá căng hoặc tê liệt",
             "time": "3 phút"
           }
         }
@@ -181,12 +448,12 @@
         "tools": {
           "habit-tracker": {
             "title": "Theo dõi thói quen",
-            "description": "Theo dõi thói quen hằng ngày bằng lưới hoàn thành hằng tuần",
+            "description": "Đánh dấu các thói quen nhỏ hằng ngày trong tuần",
             "time": "2 phút"
           },
           "micro-goals": {
-            "title": "Mục tiêu từng bước nhỏ",
-            "description": "Chia mục tiêu thành các bước nhỏ. theo dõi tiến trình của bạn",
+            "title": "Bước nhỏ",
+            "description": "Chia một mục tiêu thành các bước nhỏ",
             "time": "5 phút"
           },
           "values-compass": {
@@ -207,14 +474,29 @@
         "info": "Kế hoạch an toàn có cấu trúc cho những thời điểm khủng hoảng và phòng ngừa tái phát. lý tưởng là hoàn thành cùng nhà trị liệu của bạn.",
         "tools": {
           "crisis-plan": {
-            "title": "Kế hoạch ứng phó khủng hoảng",
-            "description": "Kế hoạch an toàn Stanley-Brown. hỗ trợ khủng hoảng có cấu trúc",
+            "title": "Kế hoạch an toàn",
+            "description": "Các bước và những người dành cho lúc mọi thứ trở nên rất khó khăn",
             "time": "15 phút"
           },
           "relapse-prevention": {
             "title": "Kế hoạch phòng ngừa tái phát",
-            "description": "Nhận diện yếu tố kích hoạt, dấu hiệu cảnh báo và chiến lược ứng phó",
+            "description": "Biết dấu hiệu cảnh báo của bạn và điều gì giúp ích",
             "time": "10 phút"
+          },
+          "urge-plan": {
+            "time": "6 phút",
+            "title": "Khi cơn thôi thúc đến",
+            "description": "Nên thử gì và liên lạc với ai"
+          },
+          "ask-someone": {
+            "time": "5 phút",
+            "title": "Hỏi ai đó xem họ có ổn không",
+            "description": "Chuẩn bị để hỏi, và giúp họ tìm được hỗ trợ"
+          },
+          "early-warning-signs": {
+            "time": "7 phút",
+            "title": "Dấu hiệu cảnh báo sớm của tôi",
+            "description": "Phát hiện thay đổi sớm và biết cần làm gì"
           }
         }
       },
@@ -225,33 +507,38 @@
         "tools": {
           "session-prep": {
             "title": "Chuẩn bị buổi trị liệu",
-            "description": "Chuẩn bị ghi chú cho buổi trị liệu tiếp theo. nhà trị liệu có thể xem những ghi chú này",
+            "description": "Ghi chú cho buổi trị liệu tới. Chuyên gia trị liệu của bạn có thể xem",
             "time": "5 phút"
           },
           "weekly-reflection": {
             "title": "Nhìn lại tuần",
-            "description": "Ba câu hỏi để khép lại tuần một cách có chủ đích",
+            "description": "Ba câu hỏi để khép lại tuần",
             "time": "5 phút"
           },
           "worry-time": {
-            "title": "Lên lịch thời gian lo âu",
-            "description": "Giới hạn lo âu trong một khoảng thời gian để nó không lấn át bạn",
+            "title": "Giờ lo lắng",
+            "description": "Đặt một khoảng ngắn hằng ngày dành cho lo lắng",
             "time": "5 phút"
           },
           "change-readiness": {
             "title": "Sẵn sàng thay đổi",
-            "description": "Nhận diện giai đoạn thay đổi của bạn và điều gì giúp bạn tiến lên",
+            "description": "Xem bạn đang ở đâu trong một thay đổi và điều gì giúp bước tiếp",
             "time": "10 phút"
           },
           "communication-templates": {
             "title": "Kịch bản giao tiếp",
-            "description": "Kịch bản có sẵn cho những cuộc trò chuyện khó khăn",
+            "description": "Lời lẽ cho những cuộc nói chuyện khó",
             "time": "5 phút"
           },
           "social-confidence": {
-            "title": "Theo dõi sự tự tin xã hội",
-            "description": "Đặt và theo dõi những thử thách tiếp xúc xã hội nhỏ",
+            "title": "Tự tin giao tiếp",
+            "description": "Những thử thách giao tiếp nhỏ để xây sự tự tin",
             "time": "5 phút"
+          },
+          "ask-for-what-you-need": {
+            "time": "6 phút",
+            "title": "Đề nghị điều bạn cần",
+            "description": "Soạn một lời đề nghị hoặc lời từ chối rõ ràng, tử tế"
           }
         }
       },
@@ -262,17 +549,17 @@
         "tools": {
           "reset": {
             "title": "Tái tạo 2 phút",
-            "description": "Bình tĩnh nhanh chóng. kết hợp thở và neo giữ",
+            "description": "Thở và tiếp đất trong hai phút",
             "time": "2 phút"
           },
           "focus-block": {
             "title": "Khối tập trung",
-            "description": "Làm việc sâu theo phong cách Pomodoro kèm nhật ký xao nhãng",
-            "time": "Pomodoro"
+            "description": "Một khối làm việc tính giờ với những quãng nghỉ ngắn",
+            "time": "25 phút"
           },
           "burnout-check": {
-            "title": "Chẩn đoán kiệt sức",
-            "description": "Đo lường mức độ kiệt sức trên 3 khía cạnh lâm sàng",
+            "title": "Kiểm tra kiệt sức",
+            "description": "Xem bạn đang kiệt sức đến đâu ở ba mặt",
             "time": "5 phút"
           },
           "overwhelm-reset": {
@@ -356,10 +643,109 @@
             "time": "3 min"
           },
           "sensory-reset": {
-            "title": "Quá nhiều tiếng ồn hoặc ánh sáng"
+            "title": "Quá nhiều tiếng ồn hoặc ánh sáng",
+            "time": "3 phút",
+            "description": "Giảm bớt kích thích và lắng lại khi mọi thứ đều ồn ào"
           },
           "cant-sleep-settle": {
-            "title": "Thư giãn để ngủ"
+            "title": "Thư giãn để ngủ",
+            "time": "5 phút",
+            "description": "Làm dịu tâm trí bận rộn khi bạn không ngủ được"
+          },
+          "pressure-feeling-stuck": {
+            "title": "Cảm thấy bế tắc",
+            "description": "Nhúc nhích một chút và tìm một bước tiếp theo",
+            "time": "3 phút"
+          },
+          "pressure-starting-again": {
+            "title": "Bắt đầu lại",
+            "description": "Đứng dậy sau vấp ngã, một cách nhẹ nhàng với mình",
+            "time": "3 phút"
+          },
+          "pressure-not-enough": {
+            "title": "Làm chưa đủ",
+            "description": "Đếm những gì bạn đã làm và đặt mức đủ cho hôm nay",
+            "time": "3 phút"
+          },
+          "pressure-all-or-nothing": {
+            "title": "Suy nghĩ được ăn cả, ngã về không",
+            "description": "Tìm khoảng giữa hoàn hảo và vô nghĩa",
+            "time": "3 phút"
+          },
+          "pressure-control-everything": {
+            "title": "Cố kiểm soát mọi thứ",
+            "description": "Phân biệt điều bạn kiểm soát được với điều nên để yên",
+            "time": "3 phút"
+          },
+          "pressure-fear-of-failure": {
+            "description": "Làm dịu nỗi sợ và bước một bước can đảm thật nhỏ",
+            "time": "3 phút",
+            "title": "Sợ thất bại"
+          },
+          "pressure-rest-guilt": {
+            "description": "Cho phép mình nghỉ ngơi thật sự",
+            "time": "3 phút",
+            "title": "Nghỉ ngơi không áy náy"
+          },
+          "pressure-disappointing-people": {
+            "description": "Làm dịu nỗi lo và chọn điều nào là phần bạn cần gánh",
+            "time": "3 phút",
+            "title": "Sợ làm người khác thất vọng"
+          },
+          "pressure-too-hard-on-yourself": {
+            "description": "Đáp lại tiếng nói phê phán bên trong như bạn đáp một người bạn",
+            "time": "3 phút",
+            "title": "Quá khắt khe với bản thân"
+          },
+          "pressure-overthinking-exhaustion": {
+            "description": "Cho tâm trí bận rộn một chỗ để đặt mọi thứ xuống",
+            "time": "3 phút",
+            "title": "Kiệt sức vì nghĩ quá nhiều"
+          },
+          "pressure-asking-for-help": {
+            "description": "Chọn người để hỏi và lời để nói",
+            "time": "3 phút",
+            "title": "Khó mở lời nhờ giúp đỡ"
+          },
+          "pressure-life-figured-out": {
+            "description": "Nới bớt áp lực thời gian và tìm bước tiếp theo",
+            "time": "3 phút",
+            "title": "Áp lực phải sắp xếp xong cuộc đời"
+          },
+          "panic-reset": {
+            "time": "3 phút",
+            "title": "Lấy lại nhịp khi hoảng loạn",
+            "description": "Làm chậm cơn sóng hoảng loạn bằng thở theo nhịp và lời trấn an"
+          },
+          "racing-heart-reset": {
+            "time": "3 phút",
+            "title": "Lấy lại nhịp khi tim đập nhanh",
+            "description": "Đưa trái tim đang đập mạnh dịu lại từng bước"
+          },
+          "restless-release": {
+            "time": "3 phút",
+            "title": "Giải tỏa cơ thể bồn chồn",
+            "description": "Đưa năng lượng bồn chồn ra khỏi cơ thể một cách an toàn"
+          },
+          "pressure-saying-no": {
+            "time": "3 phút",
+            "title": "Từ chối một cách nhẹ nhàng",
+            "description": "Tìm lời để giữ thời gian của bạn"
+          },
+          "message-ex-pause": {
+            "time": "4 phút",
+            "title": "Trước khi nhắn cho người yêu cũ",
+            "description": "Tạm dừng cơn thôi thúc và viết ra ở nơi không gửi đi đâu cả"
+          },
+          "ex-on-my-mind": {
+            "time": "4 phút",
+            "title": "Khi người ấy ở trong tâm trí",
+            "description": "Dành cho những suy nghĩ một khoảng thời gian, rồi trở về với hôm nay"
+          },
+          "anger-cool-down": {
+            "title": "Hạ nhiệt cơn giận",
+            "description": "Để cơn giận dâng lên qua đi trước khi hành động",
+            "time": "90 giây"
           }
         }
       },
@@ -370,27 +756,27 @@
         "tools": {
           "phq9": {
             "title": "PHQ-9. Trầm cảm",
-            "description": "Sàng lọc mức độ trầm cảm 9 mục, tiêu chuẩn vàng",
+            "description": "Kiểm tra tâm trạng chùng xuống, mệt mỏi và mất hứng thú trong hai tuần qua. Dùng để xem giai đoạn nặng nề có đang vơi đi không.",
             "time": "2–3 phút"
           },
           "gad7": {
             "title": "GAD-7. Lo âu",
-            "description": "Thang đo mức độ lo âu 7 mục đã được kiểm chứng",
+            "description": "Kiểm tra lo lắng, căng thẳng và cảm giác bồn chồn trong hai tuần qua. Dùng để theo dõi lo âu theo thời gian.",
             "time": "2 phút"
           },
           "who5": {
             "title": "WHO-5. Sự an lạc",
-            "description": "Chỉ số an lạc tích cực. điểm càng cao càng tốt",
+            "description": "Năm câu hỏi nhanh về sự bình tĩnh, năng lượng và hứng thú trong cuộc sống hằng ngày. Một cách kiểm tra định kỳ tốt. Điểm càng cao càng tốt.",
             "time": "2 phút"
           },
           "dass21": {
             "title": "DASS-21. Trầm cảm, Lo âu & Căng thẳng",
-            "description": "Ba thang đo con trong một đánh giá toàn diện",
+            "description": "Nhìn sâu hơn khi căng thẳng, tâm trạng chùng và bồn chồn lẫn lộn. Cho kết quả riêng cho từng mục.",
             "time": "5 phút"
           },
           "assessment-history": {
             "title": "Xem lịch sử đánh giá",
-            "description": "Xem lại điểm số trước đây và theo dõi tiến trình của bạn theo thời gian",
+            "description": "Xem các kết quả trước đây cạnh nhau để nhận ra mọi thứ đã thay đổi thế nào.",
             "time": ""
           }
         }
@@ -434,8 +820,8 @@
       },
       "check-in-self": {
         "label": "Kiểm tra bản thân",
-        "subtitle": "Các đánh giá ngắn, đã được xác nhận",
-        "info": "Các đánh giá lâm sàng nhanh như PHQ-9 và GAD-7 để theo dõi tình trạng của bạn theo thời gian."
+        "subtitle": "Các bộ câu hỏi ngắn để theo dõi bạn đang thế nào theo thời gian",
+        "info": "Đây là các bảng câu hỏi tiêu chuẩn, không phải chẩn đoán. Chọn bảng khớp với điều bạn muốn theo dõi, và làm lại vài tuần một lần để thấy thay đổi."
       },
       "sleep-difficulties": {
         "label": "Khó ngủ",
@@ -443,10 +829,19 @@
         "info": "Một danh sách kiểm tra buổi tối ngắn, dựa trên những thói quen đằng sau phương pháp không dùng thuốc hiệu quả nhất cho vấn đề về giấc ngủ."
       },
       "rejection": {
-        "label": "Đối mặt với sự từ chối",
+        "label": "Bị từ chối & đau lòng",
         "subtitle": "Nỗi đau là thật, nhưng câu chuyện không phải lúc nào cũng đúng",
         "info": "Tách những gì thực sự đã xảy ra khỏi câu chuyện mà tâm trí bạn đang kể về ý nghĩa của nó."
       }
+    },
+    "assignmentKind": {
+      "moment": "Khoảnh khắc",
+      "practice": "Bài thực hành",
+      "writing": "Bài viết",
+      "link": "Liên kết",
+      "read": "Đọc",
+      "checkup": "Đánh giá",
+      "course": "Khóa học"
     }
   },
   "habitTracker": {
@@ -458,7 +853,7 @@
     "habitAdded": "Đã thêm thói quen",
     "habitRemoved": "Đã xóa thói quen",
     "toastSaveFailedTitle": "Không thể lưu thay đổi đó",
-    "howToSummary": "Theo dõi những thói quen nhỏ hàng ngày và xem sự kiên định của bạn được xây dựng trong suốt tuần — lưới giúp chuỗi liên tục của bạn hiển thị để dễ dàng tiếp tục hơn.",
+    "howToSummary": "Đánh dấu các thói quen nhỏ hằng ngày. Lưới cho bạn thấy cả tuần trong nháy mắt.",
     "howToSteps": [
       "Thêm một thói quen bạn muốn xây dựng — giữ nó nhỏ và cụ thể.",
       "Chạm vào ô của hôm nay mỗi khi bạn thực hiện nó.",
@@ -473,7 +868,7 @@
     "taskPlaceholder": "Thêm một nhiệm vụ nhỏ...",
     "emptyState": "Tạo mục tiêu đầu tiên của bạn để bắt đầu",
     "goalCompleted": "Đã hoàn thành mục tiêu!",
-    "howToSummary": "Chia một mục tiêu lớn hơn thành những nhiệm vụ nhỏ mà bạn thực sự có thể đánh dấu hoàn thành — động lực đến từ việc hoàn thành những việc nhỏ, không phải từ kích thước của mục tiêu.",
+    "howToSummary": "Chia mục tiêu thành các việc nhỏ có thể đánh dấu. Hoàn thành việc nhỏ tạo đà tiến.",
     "howToSteps": [
       "Đặt tên cho mục tiêu bạn đang hướng tới.",
       "Chia nó thành vài nhiệm vụ nhỏ, cụ thể — đủ nhỏ để hoàn thành trong một lần.",
@@ -504,7 +899,7 @@
     "added": "Đã thêm vào thang của bạn",
     "greatProgress": "Tiến bộ tuyệt vời!",
     "everyAttempt": "Mỗi lần thử đều xây dựng sức mạnh",
-    "cancel": "Hủy",
+    "cancel": "Quay lại",
     "toastAddFailedTitle": "Không thể thêm mục",
     "toastRecordFailedTitle": "Không thể ghi lại lần thử",
     "toastDeleteFailedTitle": "Xóa thất bại"
@@ -525,7 +920,7 @@
     "saveComplete": "Lưu & Hoàn thành",
     "howItWorks": "Cách hoạt động",
     "toastSaveFailedTitle": "Lưu thất bại",
-    "howToSummary": "Khi một suy nghĩ lo lắng cảm thấy quá tải, công cụ này hướng dẫn bạn xem xét nó một cách khách quan — tìm bằng chứng ủng hộ và phản đối — để phát triển một góc nhìn cân bằng hơn.",
+    "howToSummary": "Xem bằng chứng ủng hộ và phản bác một suy nghĩ, rồi tìm một cách nghĩ cân bằng hơn.",
     "howToSteps": [
       "Viết ra tình huống và suy nghĩ tự động đúng như nó xuất hiện.",
       "Đặt tên cho cảm xúc và mức độ mạnh của nó.",
@@ -545,8 +940,8 @@
     "thoughtLabel": "Suy nghĩ:",
     "balancedLabel": "Suy nghĩ cân bằng:",
     "back": "Quay lại",
-    "cancel": "Hủy",
-    "cancelConfirmDescription": "Những gì bạn đã viết — tình huống, suy nghĩ, mọi bằng chứng — sẽ bị mất. Không thể hoàn tác việc này.",
+    "cancel": "Quay lại",
+    "cancelConfirmDescription": "Những gì bạn đã viết đến giờ sẽ bị mất. Không thể hoàn tác.",
     "cancelConfirmDiscard": "Bỏ qua",
     "cancelConfirmKeepGoing": "Tiếp tục",
     "cancelConfirmTitle": "Bỏ qua thử thách suy nghĩ này?",
@@ -606,7 +1001,7 @@
     "processTitle": "Xử lý lo lắng này",
     "whatDecided": "Bạn đã quyết định/nhận ra điều gì?",
     "markProcessed": "Đánh dấu là đã xử lý",
-    "cancel": "Hủy",
+    "cancel": "Quay lại",
     "parkWorryBtn": "Gác lại lo lắng",
     "pendingCount": "Đang chờ ({{count}})",
     "addedOn": "Đã thêm {{date}}",
@@ -621,7 +1016,7 @@
     "revisitAt": "Xem lại {{date}}",
     "notUntil": "Chưa đến {{date}} — bạn vẫn có thể xử lý sớm hơn nếu cần.",
     "toastSaveFailedTitle": "Không thể lưu điều đó",
-    "howToSummary": "Thay vì đẩy một nỗi lo đi xa hoặc mắc kẹt trong đó, hãy tạm gác nó lại cho một thời điểm cụ thể. Điều này cho phép tâm trí bạn ngừng lại ngay bây giờ, biết rằng bạn sẽ trở lại với nó.",
+    "howToSummary": "Gác nỗi lo lại đến một giờ định sẵn sau đó. Lúc này tâm trí có thể ngừng, vì biết bạn sẽ quay lại với nó.",
     "howToSteps": [
       "Viết ra nỗi lo và chọn thời điểm bạn sẽ xem lại nó.",
       "Hãy để nó qua đi cho đến khi thời điểm đó đến — bạn đã lên lịch cho nó.",
@@ -689,11 +1084,11 @@
     "pleasureHint": "Bạn thấy nó thú vị đến mức nào?",
     "masteryHint": "Bạn cảm thấy mình làm được đến mức nào?",
     "toastSaveFailedTitle": "Không thể lưu điều đó",
-    "howToSummary": "Kích hoạt hành vi chống lại tâm trạng thấp bằng cách lên kế hoạch cho các hoạt động mang lại niềm vui hoặc cảm giác hoàn thành — ngay cả trước khi bạn cảm thấy có động lực để làm chúng.",
+    "howToSummary": "Lên kế hoạch cho những hoạt động nhỏ mang lại niềm vui hoặc cảm giác đạt được điều gì. Làm trước khi có động lực.",
     "howToSteps": [
       "Chọn một hoạt động từ danh sách gợi ý nhanh, hoặc thêm hoạt động của riêng bạn — một điều nhỏ cũng có ý nghĩa.",
       "Thực hiện hoạt động ngay cả khi không có động lực — hành động thường đến trước động lực, không phải sau đó.",
-      "Sau đó, hãy đánh giá mức độ vui vẻ và thành tựu mà nó mang lại — điều này tạo ra bằng chứng thực sự về điều gì giúp ích.",
+      "Sau đó, đánh giá nó giúp ích đến đâu. Theo thời gian bạn sẽ thấy điều gì hợp với mình.",
       "Xem lại danh sách đã hoàn thành khi bạn hết ý tưởng."
     ]
   },
@@ -711,7 +1106,7 @@
     "distractions": "Yếu tố gây xao nhãng",
     "toastSavedTitle": "Đã lưu khối tập trung",
     "toastSaveFailedTitle": "Không thể lưu",
-    "howToSummary": "Chọn một nhiệm vụ và một khoảng thời gian, sau đó bảo vệ thời gian đó. Những điều gây xao nhãng được ghi lại thay vì được xử lý ngay, để chúng không kéo bạn ra khỏi trạng thái tập trung.",
+    "howToSummary": "Chọn một việc và một khối thời gian. Ghi các điều gây xao nhãng ra thay vì làm theo.",
     "howToSteps": [
       "Đặt tên cho nhiệm vụ duy nhất bạn sẽ tập trung vào và chọn thời lượng.",
       "Bắt đầu khoảng thời gian và chỉ làm việc với nhiệm vụ đó.",
@@ -731,10 +1126,10 @@
     "sessionSavedDesc": "Bạn đang xây dựng những mẫu tư duy lành mạnh hơn.",
     "insightPlaceholder": "Bạn có nhận ra điều gì không? Lo lắng này có thể hành động được không?",
     "thoughtPlaceholder": "Viết ra những gì đang trong tâm trí bạn...",
-    "howToSummary": "Cho phép bản thân suy nghĩ về một nỗi lo — nhưng chỉ trong khoảng thời gian đã định. Điều này giới hạn việc suy nghĩ lan man thay vì để nó chiếm hết cả ngày của bạn.",
+    "howToSummary": "Cho nỗi lo một khoảng thời gian định sẵn. Khi hết giờ, tiếp tục ngày của bạn.",
     "howToSteps": [
       "Xác định suy nghĩ hoặc nỗi lo cụ thể mà bạn muốn tập trung vào.",
-      "Bắt đầu hẹn giờ và để bản thân suy nghĩ thật kỹ — không phán xét, không giải quyết, chỉ suy nghĩ.",
+      "Bắt đầu đồng hồ và nghĩ cho thấu. Không phán xét, không giải quyết.",
       "Khi hết thời gian, hãy dừng lại và ghi lại bất kỳ nhận thức nào trước khi tiếp tục.",
       "Nếu nỗi lo trở lại sau đó, hãy nhắc bản thân rằng bạn đã dành thời gian cho nó rồi."
     ],
@@ -790,7 +1185,7 @@
         "description": "Đặt một thời điểm cụ thể để xem lại nỗi lo này"
       }
     },
-    "howToSummary": "Phân loại một lo lắng thành thứ bạn có thể hành động hoặc thứ bạn cần buông bỏ, sử dụng phương pháp cây lo lắng cổ điển.",
+    "howToSummary": "Phân loại nỗi lo thành điều bạn có thể hành động hoặc điều nên buông.",
     "howToSteps": [
       "Đặt tên cho lo lắng mà bạn đang bị kẹt.",
       "Hỏi bản thân: có điều gì tôi thực sự có thể làm về việc này không?",
@@ -801,7 +1196,7 @@
   },
   "anxietyCycle": {
     "title": "Vòng lặp lo âu",
-    "description": "Lo âu tự nuôi dưỡng chính nó qua một vòng lặp. Hiểu được vòng lặp này là bước đầu tiên để phá vỡ nó.",
+    "description": "Lo âu tự nuôi mình qua một vòng lặp. Thấy được vòng lặp giúp bạn phá nó.",
     "steps": {
       "trigger": {
         "label": "Yếu tố kích hoạt",
@@ -828,13 +1223,13 @@
     "tryTool": "Thử một công cụ",
     "cycleRepeatsNote": "↻ Vòng lặp này lặp lại và tăng dần cường độ theo thời gian",
     "keyTakeawayLabel": "Điểm chính cần nhớ",
-    "keyTakeawayText": "Sự trốn tránh mang lại cảm giác nhẹ nhõm trong ngắn hạn nhưng gây hại về lâu dài. Phá vỡ vòng lặp này nghĩa là dần dần đối mặt với nỗi sợ thay vì trốn tránh nó. đây chính là nền tảng của liệu pháp phơi nhiễm.",
+    "keyTakeawayText": "Né tránh nỗi sợ đem lại nhẹ nhõm nhanh nhưng khiến lo âu tiếp diễn. Đối diện dần dần sẽ phá vòng lặp.",
     "tryThoughtChallengerBtn": "Thử công cụ Thử thách suy nghĩ →",
-    "howToSummary": "Sự lo lắng tự nuôi dưỡng chính nó qua một vòng lặp. Nhấn vào mỗi giai đoạn để xem điều gì đang xảy ra và vì sao nó tiếp diễn.",
+    "howToSummary": "Chạm vào từng giai đoạn để xem điều gì xảy ra và vì sao vòng lặp cứ tiếp diễn.",
     "howToSteps": [
       "Nhấn vào mỗi giai đoạn của vòng lặp để đọc những gì xảy ra tại điểm đó.",
       "Chú ý xem bạn thường mắc kẹt ở đâu trong vòng lặp.",
-      "Sử dụng công cụ liên quan bên dưới để luyện tập cách phá vỡ vòng lặp ở giai đoạn đó."
+      "Dùng công cụ liên quan bên dưới để tập ngắt vòng lặp."
     ]
   },
   "cognitiveDistortions": {
@@ -887,7 +1282,7 @@
         "fix": "Cân nhắc tất cả các lời giải thích có thể, không chỉ tự trách bản thân."
       }
     ],
-    "howToSummary": "Những cái bẫy trong suy nghĩ làm cho tình huống cảm thấy tồi tệ hơn thực tế. Nhấn vào từng cái để xem ví dụ và cách đối phó với nó.",
+    "howToSummary": "Bẫy suy nghĩ khiến mọi thứ có vẻ tệ hơn thực tế. Chạm vào một bẫy để xem ví dụ và lối ra.",
     "howToSteps": [
       "Nhấn vào một sự bóp méo để xem ví dụ thực tế về cách nó nghe như thế nào trong đầu bạn.",
       "Đọc cách diễn giải lại được gợi ý bên cạnh.",
@@ -946,7 +1341,7 @@
       "physical": "Thể chất",
       "digital": "Kỹ thuật số"
     },
-    "howToSummary": "Một giới hạn chỉ hiệu quả khi bạn đã có sẵn lời nói trước khi cần đến nó. Hãy viết ra giới hạn và một đoạn phản hồi ngay bây giờ, khi bạn đang bình tĩnh.",
+    "howToSummary": "Viết ranh giới của bạn và lời bạn sẽ nói ngay bây giờ, khi đang bình tĩnh.",
     "howToSteps": [
       "Chọn lĩnh vực cuộc sống mà bạn cần một giới hạn.",
       "Viết giới hạn đó bằng những từ ngữ đơn giản, rõ ràng.",
@@ -1035,7 +1430,7 @@
     ],
     "toastCopiedTitle": "Đã sao chép!",
     "toastCopiedDescription": "Đã sao chép kịch bản vào bộ nhớ tạm.",
-    "howToSummary": "Các kịch bản được viết sẵn cho những cuộc trò chuyện khó khăn — chọn một, điền vào các khoảng trống cho tình huống của bạn, và sử dụng nguyên văn hoặc như một điểm khởi đầu.",
+    "howToSummary": "Lời soạn sẵn cho những cuộc nói chuyện khó. Chọn một mẫu, điền vào chỗ trống, và dùng nguyên hoặc làm điểm bắt đầu.",
     "howToSteps": [
       "Duyệt theo danh mục hoặc xem tất cả các mẫu cho cuộc trò chuyện bạn cần.",
       "Chạm vào một mẫu để mở nó và điền các phần trong ngoặc với chi tiết của riêng bạn.",
@@ -1074,7 +1469,7 @@
     "reasonsPlaceholder": "Điều gì quan trọng nhất với bạn — con người, mục tiêu, giá trị...",
     "saved": "Đã lưu kế hoạch!",
     "savedDesc": "Kế hoạch ứng phó khủng hoảng của bạn đã được cập nhật.",
-    "introText": "Một kế hoạch an toàn có cấu trúc dựa trên mô hình Stanley-Brown. Hoàn thành nó cùng nhà trị liệu của bạn hoặc tự mình.",
+    "introText": "Kế hoạch an toàn từng bước. Tự điền hoặc cùng chuyên gia trị liệu.",
     "supportContactsTitle": "5. Những người tôi có thể liên hệ để được giúp đỡ",
     "supportContactsSubtitle": "Những người bạn có thể liên hệ khi cần hỗ trợ",
     "professionalsTitle": "6. Chuyên gia & đường dây nóng khủng hoảng",
@@ -1143,7 +1538,7 @@
     "compassionateTranslationLabel": "Bản dịch đầy trắc ẩn:",
     "tryThis": "Hãy thử điều này:",
     "nextTip": "Mẹo tiếp theo",
-    "saveToLibrary": "Lưu vào thư viện",
+    "saveToLibrary": "Lưu bản chuyển lời",
     "needInspiration": "Cần cảm hứng? Hãy thử một ví dụ:",
     "yourKinderVocabulary": "Vốn từ dịu dàng của bạn",
     "backToTranslator": "Quay lại trình dịch",
@@ -1153,7 +1548,7 @@
     "toastSavedDescription": "Đã thêm vào thư viện từ vựng dịu dàng của bạn.",
     "toastDeletedTitle": "Đã xóa",
     "toastDeletedDescription": "Đã xóa bản dịch.",
-    "howToSummary": "Khi nhà phê bình nội tâm của bạn lớn tiếng, công cụ này giúp bạn nhận ra suy nghĩ khắc nghiệt đó và viết lại bằng một giọng điệu tử tế, trung thực hơn.",
+    "howToSummary": "Bắt lấy một suy nghĩ khắt khe và viết lại bằng giọng tử tế, công bằng hơn.",
     "howToSteps": [
       "Viết ra chính xác những gì nhà phê bình nội tâm của bạn đang nói.",
       "Sử dụng một gợi ý hướng dẫn nếu bạn không biết phải phản hồi thế nào.",
@@ -1190,7 +1585,7 @@
     "toastSavedTitle": "Đã lưu chuẩn bị phiên",
     "toastSavedDescription": "Ghi chú của bạn đã sẵn sàng cho phiên tiếp theo.",
     "toastSaveFailedTitle": "Không thể lưu ghi chú của bạn",
-    "howToSummary": "Ghi lại những gì đã xảy ra trong tuần này và những gì bạn muốn nói đến, để bạn bước vào buổi tiếp theo đã chuẩn bị sẵn thay vì cố gắng nhớ hết mọi thứ ngay lúc đó.",
+    "howToSummary": "Ghi lại chuyện trong tuần và điều bạn muốn nêu ra, để đến buổi trị liệu đã sẵn sàng.",
     "howToSteps": [
       "Ghi lại các sự kiện trong tuần và cảm giác của bạn khi chúng vẫn còn mới.",
       "Viết ra điều duy nhất mà bạn muốn nói đến nhất.",
@@ -1236,7 +1631,7 @@
     "entryIntensity": "{{emotion}} · Cường độ {{intensity}}/10",
     "emptyTitle": "Chưa có yếu tố kích hoạt nào được ghi lại.",
     "emptySubtitle": "Theo dõi các khuôn mẫu giúp ích cho bạn và nhà trị liệu của bạn.",
-    "howToSummary": "Theo dõi điều gì gây ra cảm xúc mạnh, mức độ dữ dội của nó, và bạn đã phản ứng như thế nào — các mô hình sẽ hiện rõ khi bạn so sánh vài mục ghi chép.",
+    "howToSummary": "Ghi lại điều đã khơi lên một cảm xúc mạnh và cách bạn phản ứng. Khuôn mẫu sẽ lộ ra sau vài lần ghi.",
     "howToSteps": [
       "Ghi lại tình huống càng sớm càng tốt sau khi nó xảy ra, khi các chi tiết còn tươi mới.",
       "Chọn cảm xúc mà nó gây ra và đánh giá mức độ dữ dội của nó.",
@@ -1266,7 +1661,7 @@
     "habitHint": "Một thói quen hàng tuần 5 phút tích lũy nhanh chóng.",
     "toastSavedTitle": "Đã lưu suy ngẫm",
     "toastSavedDescription": "Làm tốt lắm khi suy ngẫm về tuần của bạn.",
-    "howToSummary": "Một buổi kiểm tra ngắn hàng tuần với chính mình — điều gì đã diễn ra tốt, điều gì khó khăn, và điều gì bạn sẽ làm khác đi — xây dựng sự tự nhận thức theo thời gian.",
+    "howToSummary": "Điều gì suôn sẻ, điều gì khó khăn, và bạn sẽ làm khác thế nào. Nhìn lại ngắn hằng tuần.",
     "howToSteps": [
       "Viết một hoặc hai điều đã diễn ra tốt trong tuần này.",
       "Ghi lại điều gì cảm thấy khó khăn hoặc thử thách.",
@@ -1287,7 +1682,7 @@
     "toastAddedTitle": "Đã thêm thử thách",
     "toastAddFailedTitle": "Không thể lưu thử thách",
     "toastRemovedTitle": "Đã xóa thử thách",
-    "howToSummary": "Đặt ra những thử thách xã hội nhỏ, theo dõi những lần thử của bạn, và xây dựng sự tự tin từng bước — mục tiêu là luyện tập, không phải sự hoàn hảo.",
+    "howToSummary": "Đặt những thử thách giao tiếp nhỏ và theo dõi. Luyện tập, không cần hoàn hảo.",
     "howToSteps": [
       "Thêm một thử thách xã hội nhỏ — chọn một ví dụ hoặc viết thử thách của riêng bạn.",
       "Đánh giá mức độ khó của nó trước khi bạn thử.",
@@ -1306,7 +1701,7 @@
     "difficultyMedium": "Trung bình",
     "difficultyHigh": "Cao",
     "saving": "Đang lưu…",
-    "cancel": "Hủy",
+    "cancel": "Quay lại",
     "orPickExample": "Hoặc chọn một ví dụ:",
     "loadingChallenges": "Đang tải các thử thách của bạn…",
     "difficultyShort": "Độ khó {{value}}/10",
@@ -1348,7 +1743,7 @@
     "history": "Lịch sử",
     "toastSavedTitle": "Đã lưu bảng tính",
     "toastSaveFailedTitle": "Không thể lưu",
-    "howToSummary": "Dựa trên mô hình Các Giai Đoạn Thay Đổi, bảng công việc này giúp bạn xác định chính xác bạn đang ở đâu trong một sự chuyển đổi, để bạn có thể thực hiện bước tiếp theo thực tế thay vì cố gắng đạt tới một bước quá xa.",
+    "howToSummary": "Tìm xem bạn đang ở đâu trong một thay đổi, để bước tiếp theo vừa sức thay vì quá xa.",
     "howToSteps": [
       "Mô tả sự thay đổi hoặc chuyển đổi cụ thể mà bạn đang trải qua.",
       "Chọn giai đoạn trung thực phù hợp với vị trí hiện tại của bạn — không phải nơi bạn muốn ở.",
@@ -1357,7 +1752,7 @@
     ]
   },
   "common": {
-    "cancel": "Hủy",
+    "cancel": "Quay lại",
     "save": "Lưu",
     "back": "Quay lại",
     "next": "Tiếp theo",
@@ -1438,7 +1833,7 @@
       "lowDesc": "Câu trả lời của bạn cho thấy mọi thứ hiện vẫn khá kiểm soát được.",
       "moderateDesc": "Có áp lực thực sự đang xuất hiện. Đáng để thực hiện vài thay đổi nhỏ trước khi nó tăng thêm.",
       "highDesc": "Đây là gánh nặng khá lớn bạn đang mang. Các bước dưới đây đáng để thực hiện, không chỉ để đọc.",
-      "criticalDesc": "Câu trả lời của bạn mô tả một mức độ áp lực khó mà duy trì được. Vui lòng cân nhắc trao đổi với nhà trị liệu của bạn hoặc một chuyên gia khác về điều này."
+      "criticalDesc": "Mức căng thẳng này khó mà duy trì. Vui lòng nói chuyện với chuyên gia trị liệu hoặc một chuyên gia khác về điều đó."
     },
     "recommendations": {
       "overload": [
@@ -1461,7 +1856,7 @@
         "Đây là dấu hiệu cần thay đổi đáng kể. Đừng cố gắng vượt qua một mình"
       ]
     },
-    "howToSummary": "Đánh giá này đo lường sự kiệt sức trên ba khía cạnh để bạn có thể thấy điều gì thực sự gây ra nó, không chỉ là bạn cảm thấy kiệt sức.",
+    "howToSummary": "Kiểm tra kiệt sức ở ba mặt để xem điều gì đang gây ra nó.",
     "howToSteps": [
       "Trả lời trung thực dựa trên cảm giác thực tế của bạn gần đây, không phải cách bạn nghĩ mình nên cảm thấy.",
       "Hoàn thành cả chín câu hỏi — mỗi câu đóng góp vào một trong ba khía cạnh dưới đây.",
@@ -1472,25 +1867,25 @@
     "recommendationsBalanced": "Ba lĩnh vực của bạn khá cân bằng, vì vậy những điều này bao quát một chút của tất cả."
   },
   "tippSkillTool": {
-    "title": "Kỹ năng TIPP. Điều hòa DBT",
-    "description": "TIPP tác động vào sinh lý cơ thể để nhanh chóng giảm những cảm xúc quá tải. Hãy chọn một kỹ thuật.",
+    "title": "Kỹ năng TIPP",
+    "description": "Bốn cách nhanh, dựa trên cơ thể, để hạ một cảm xúc mạnh. Chọn một cách.",
     "techniques": {
       "temperature": {
         "label": "Nhiệt độ",
-        "tagline": "Làm dịu nhanh hệ thần kinh của bạn",
+        "tagline": "Nước mát để làm mọi thứ chậm lại",
         "steps": [
-          "Đổ đầy nước lạnh vào một cái bát hoặc cầm túi đá.",
-          "Hít một hơi thật sâu và giữ lại (nếu thấy thoải mái).",
-          "Ngâm mặt vào nước lạnh trong 30 giây, HOẶC áp túi đá lên mặt/cổ tay.",
-          "Tập trung vào cảm giác vật lý. Cái lạnh sẽ lấn át cường độ cảm xúc.",
-          "Lặp lại 2-3 lần nếu cần."
+          "Trước hết: bỏ qua cách này nếu bạn có bệnh tim, huyết áp thấp, rối loạn ăn uống hoặc bệnh bị ảnh hưởng bởi lạnh, trừ khi bác sĩ nói là an toàn.",
+          "Đổ nước mát vào một cái chậu, hoặc dùng khăn ẩm mát hay túi lạnh bọc trong khăn.",
+          "Cúi người về phía trước và áp nước mát hoặc khăn lên mặt trong 15 đến 30 giây. Vẫn thở bình thường.",
+          "Cảm nhận sự mát lạnh. Với nhiều người, nó làm chậm nhịp tim và làm dịu cảm xúc.",
+          "Nghỉ, rồi lặp lại một hoặc hai lần nếu thấy có ích."
         ]
       },
       "intense-exercise": {
         "label": "Vận động mạnh",
         "tagline": "Đốt cháy năng lượng cảm xúc",
         "steps": [
-          "Chọn một động tác mạnh: nhảy dang tay chân, chạy tại chỗ, hít đất, hoặc leo cầu thang nhanh.",
+          "Chọn một động tác an toàn cho cơ thể bạn: đi bộ nhanh, leo cầu thang, nhảy múa hoặc chạy tại chỗ.",
           "Vận động hết sức trong 20 phút, hoặc ít nhất 5 phút nếu 20 phút không khả thi.",
           "Tập trung vào hơi thở và cơ thể, không phải cảm xúc.",
           "Sau đó: chậm lại dần dần, giãn cơ, uống nước.",
@@ -1797,8 +2192,8 @@
   },
   "stabilitySprint": {
     "meta": {
-      "title": "Thử thách Ổn định 7 Ngày",
-      "description": "Xây dựng nền tảng sức khỏe tinh thần của bạn trong 7 ngày"
+      "title": "Một tuần để gỡ bế tắc",
+      "description": "Khóa học 7 ngày tùy chọn: mỗi ngày một câu hỏi và một bước thiết thực."
     },
     "dashboard": "Bảng điều khiển",
     "back": "Quay lại",
@@ -1853,6 +2248,9 @@
         "title": "Suy ngẫm về tiến bộ",
         "subtitle": "Nhìn lại tuần của bạn và ăn mừng"
       }
+    },
+    "plain": {
+      "backHome": "Về Trang chủ"
     }
   },
   "toolkitPage": {
@@ -1879,22 +2277,26 @@
     "skillsHeading": "Kỹ năng",
     "skillsIntro": "Những điều bạn luyện tập nhiều hơn một lần. Chúng cần sự lặp lại thay vì chỉ một lần thực hiện, và sẽ dễ dàng hơn mỗi khi bạn quay lại.",
     "mainAriaLabel": "Bộ công cụ",
-    "skillMeta": "{{duration}} phút · luyện tập lại"
+    "skillMeta": "{{duration}} phút · luyện tập lại",
+    "titlePlain": "Bộ công cụ",
+    "tabExercises": "Bài tập"
   },
   "coldReset": {
     "toastLoggedTitle": "Đã ghi lại",
     "toastLogFailedTitle": "Không thể ghi lại điều này — lần reset của bạn vẫn được tính, nhưng chúng tôi không thể lưu nó",
-    "howToSummary": "Cái lạnh làm chậm nhịp tim của bạn trong vài giây bằng cách kích hoạt phản xạ lặn của cơ thể. Thực hiện cả ba bước theo thứ tự, hoặc bỏ qua bằng \"Next step\" khi bạn đã sẵn sàng.",
+    "howToSummary": "Thứ gì đó lạnh trên da có thể làm chậm nhịp tim và bớt căng. Ba bước; chạm \"Bước tiếp\" để chuyển sớm.",
     "howToSteps": [
       "Vẩy hoặc áp vật lạnh lên mặt hoặc cổ tay trong suốt thời gian của bước đó.",
       "Dùng \"Next step\" để chuyển bước sớm, hoặc để bộ đếm giờ chạy hết — cả hai cách đều giúp bạn tiến tới.",
       "Sau bước cuối, hãy để ý hơi thở của mình trước khi chạm \"I'm done\"."
-    ]
+    ],
+    "caution": "Bỏ qua các bước dùng lạnh nếu bạn có bệnh tim, huyết áp thấp, rối loạn ăn uống hoặc bệnh bị ảnh hưởng bởi lạnh, trừ khi bác sĩ nói là an toàn. Bước 3 phù hợp với mọi người.",
+    "intro": "Nước mát có thể làm chậm nhịp tim và bớt căng. Ba bước, khoảng hai phút."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Không thể lưu điều này — vẫn được tính, nhưng chúng tôi không thể ghi lại nó",
     "oneWordPlaceholder": "Một từ",
-    "howToSummary": "Gọi tên một cảm xúc bằng một từ duy nhất giúp làm dịu phần não đang tạo ra nó. Chọn một từ, ở lại với nó trong một khoảng dừng ngắn, rồi nói cảm giác như thế nào.",
+    "howToSummary": "Gọi tên một cảm xúc giúp nó lắng xuống. Chọn một từ, dừng lại, rồi nói xem cảm giác ra sao.",
     "howToSteps": [
       "Chạm vào một trong các từ được gợi ý, hoặc tự nhập từ của bạn.",
       "Nói câu đó với chính mình và để từ đó ở đó mà không cố sửa nó.",
@@ -1912,11 +2314,11 @@
     "whatHappenedHeading": "Điều gì đã xảy ra?",
     "whatHappenedSubheading": "Chỉ sự thật, chưa cần ý nghĩa bạn đang gán cho nó.",
     "whatHappenedPlaceholder": "VD: Họ không trả lời tin nhắn của tôi / Tôi không được công việc đó / Họ nói không khi tôi hỏi",
-    "howToSummary": "Sự từ chối thường kèm theo một câu chuyện vượt xa sự thật — \"không ai muốn tôi\", \"tôi sẽ luôn một mình\". Bài tập này tách những gì đã xảy ra khỏi câu chuyện đó, rồi kiểm chứng nó.",
+    "howToSummary": "Bị từ chối thường đi kèm một câu chuyện, như \"không ai cần tôi\". Tách điều đã xảy ra khỏi câu chuyện đó, rồi kiểm chứng.",
     "howToSteps": [
       "Mô tả điều thực sự đã xảy ra, chưa diễn giải nó.",
       "Để ý câu chuyện mà tâm trí bạn đang kể về ý nghĩa của điều này.",
-      "Kiểm chứng câu chuyện đó: bạn sẽ nói gì với một người bạn trong tình huống này? Có lúc nào nó không đúng không?"
+      "Kiểm chứng câu chuyện: bạn sẽ nói gì với một người bạn? Nó đã từng sai bao giờ chưa?"
     ],
     "continueBtn": "Tiếp tục",
     "back": "Quay lại",
@@ -1924,18 +2326,18 @@
     "theStorySubheading": "Điều này có nghĩa gì, trong đầu bạn, về bạn hoặc tương lai của bạn?",
     "theStoryPlaceholder": "VD: Điều này nghĩa là tôi không đủ tốt / Sẽ không ai muốn tôi nữa / Tôi luôn làm sai điều này",
     "whatsTrueHeading": "Điều gì thực sự đúng?",
-    "whatsTrueSubheading": "Bạn sẽ nói gì với một người bạn trong chính tình huống này? Có lúc nào câu chuyện này không đúng không?",
-    "whatsTruePlaceholder": "VD: Một lần từ chối không dự đoán mọi lần từ chối trong tương lai. Điều này đau, nhưng điều đó không làm câu chuyện trở thành sự thật.",
+    "whatsTrueSubheading": "Bạn sẽ nói gì với một người bạn trong tình huống này?",
+    "whatsTruePlaceholder": "ví dụ: Một lần bị từ chối không đoán trước được lần sau.",
     "complete": "Hoàn thành",
     "wellDone": "Điều đó cần sự can đảm.",
-    "completeMessage": "Sự từ chối đau vì nó quan trọng với bạn, không phải vì câu chuyện đó đúng. Hãy tử tế với bản thân ngay bây giờ như bạn sẽ làm với người bạn yêu thương.",
+    "completeMessage": "Bị từ chối làm đau vì điều đó quan trọng, không phải vì câu chuyện kia là thật. Lúc này hãy tử tế với bản thân.",
     "workThroughAnother": "Làm thêm một lần nữa",
     "toastSavedTitle": "Đã lưu bản nhìn nhận lại"
   },
   "sleepWindDown": {
     "title": "Thói Quen Trước Khi Ngủ",
-    "description": "Một danh sách kiểm tra buổi tối ngắn, dựa trên những thói quen đằng sau phương pháp không dùng thuốc hiệu quả nhất cho vấn đề về giấc ngủ.",
-    "howToSummary": "Những bước này không tự giải quyết một đêm tồi tệ, nhưng làm chúng đều đặn, hầu hết các đêm, thực sự giúp cơ thể bạn học được khi nào nên thư giãn.",
+    "description": "Danh sách ngắn buổi tối dựa trên các thói quen ngủ đã được chứng minh.",
+    "howToSummary": "Một đêm không chữa được giấc ngủ. Làm những điều này hầu hết các tối sẽ dạy cơ thể biết khi nào nên thư giãn.",
     "howToSteps": [
       "Hoàn thành danh sách kiểm tra tối nay trước khi bạn thử ngủ.",
       "Đánh dấu những gì bạn thực sự làm được — làm một phần cũng được tính.",
@@ -1943,7 +2345,7 @@
     ],
     "lastNightLabel": "Tối qua",
     "stepsFollowed": "bước đã thực hiện",
-    "stillAwakeTip": "Vẫn thức sau khoảng 20 phút? Hãy đứng lên, làm điều gì nhẹ nhàng trong ánh sáng mờ, và trở lại khi bạn cảm thấy buồn ngủ. Nằm đó và cố ép giấc ngủ đến thường có tác dụng ngược.",
+    "stillAwakeTip": "Thức khoảng 20 phút rồi? Hãy dậy, làm việc gì đó nhẹ nhàng dưới ánh sáng mờ, và quay lại giường khi buồn ngủ.",
     "doneRatio": "{{done}}/{{total}} tối nay",
     "saveBtn": "Lưu tối nay",
     "toastSavedTitle": "Đã lưu",
@@ -2064,6 +2466,7 @@
       "grief": "Đau buồn và mất mát",
       "sleep": "Giấc ngủ",
       "burnout": "Kiệt sức vì công việc"
-    }
+    },
+    "all": "Tất cả"
   }
 }

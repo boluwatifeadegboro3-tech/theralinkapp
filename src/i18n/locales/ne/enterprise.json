@@ -27,7 +27,8 @@
     "toastCopiedDescription": "निम्तो कोड क्लिपबोर्डमा कपी गरियो।",
     "toastDeletedTitle": "कोड मेटाइयो",
     "toastDeletedDescription": "निम्तो कोड हटाइएको छ।",
-    "toastDeleteFailedDescription": "कोड मेटाउन असफल भयो।"
+    "toastDeleteFailedDescription": "कोड मेटाउन असफल भयो।",
+    "change": "बदल्नुहोस्"
   },
   "orgSettingsTab": {
     "adminOnly": "संस्थाका प्रशासकहरूले मात्र सेटिङ्स व्यवस्थापन गर्न सक्छन्।",
@@ -79,7 +80,9 @@
     "toastSettingsSavedTitle": "सेटिङ्स सुरक्षित गरियो",
     "toastSettingsSavedDescription": "तपाईंको संस्थाका सेटिङ्स अपडेट गरिएका छन्",
     "toastSaveFailedTitle": "सुरक्षित गर्न असफल भयो",
-    "toastSaveFailedDescription": "सेटिङ्स सुरक्षित गर्न असफल भयो। कृपया फेरि प्रयास गर्नुहोस्।"
+    "toastSaveFailedDescription": "सेटिङ्स सुरक्षित गर्न असफल भयो। कृपया फेरि प्रयास गर्नुहोस्।",
+    "privacy": "गोपनीयता",
+    "freqOptional": "ऐच्छिक"
   },
   "orgDepartmentsTab": {
     "adminOnly": "संस्थाका प्रशासकहरूले मात्र विभागहरू व्यवस्थापन गर्न सक्छन्।",
@@ -132,7 +135,9 @@
     "toastMemberAssignedTitle": "सदस्य तोकियो",
     "toastMemberAssignedDescription": "सदस्यलाई विभागमा तोकिएको छ",
     "toastMemberUnassignedDescription": "सदस्यलाई हटाइएको छ",
-    "toastAssignFailedDescription": "सदस्य तोक्न असफल भयो"
+    "toastAssignFailedDescription": "सदस्य तोक्न असफल भयो",
+    "peopleCount_one": "{{count}} जना",
+    "peopleCount_other": "{{count}} जना"
   },
   "tabs": {
     "dashboard": "ड्यासबोर्ड",
@@ -141,7 +146,9 @@
     "invite": "निम्तो",
     "analytics": "विश्लेषण",
     "billing": "बिलिङ",
-    "settings": "सेटिङ्स"
+    "settings": "सेटिङ्स",
+    "overview": "सिंहावलोकन",
+    "people": "मानिसहरू"
   },
   "stats": {
     "totalMembers": "जम्मा सदस्यहरू",
@@ -275,7 +282,8 @@
     "needMoreThanSeats": "{{count}} भन्दा बढी सिटहरू चाहिन्छ?",
     "contactEnterpriseTeam": "अनुकूल मूल्य र समाधानका लागि हाम्रो एन्टरप्राइज टोलीलाई सम्पर्क गर्नुहोस्",
     "contactUs": "हामीलाई सम्पर्क गर्नुहोस्",
-    "seatsCountPlain": "{{count}} सिटहरू"
+    "seatsCountPlain": "{{count}} सिटहरू",
+    "yourPlan": "तपाईंको योजना"
   },
   "orgDashboard": {
     "activeMembers": "सक्रिय सदस्यहरू",
@@ -320,7 +328,10 @@
     "roleAdmin": "एडमिन",
     "roleMember": "सामान्य सदस्य",
     "updateRoleFailedDesc": "भूमिका अपडेट गर्न असफल भयो।",
-    "joinedShort": "{{date}} मा सामेल"
+    "joinedShort": "{{date}} मा सामेल",
+    "peopleLabel": "मानिसहरू",
+    "peopleCount_one": "{{count}} जना",
+    "peopleCount_other": "{{count}} जना"
   },
   "enterprisePage": {
     "enterpriseShort": "एन्टरप्राइज",
@@ -391,7 +402,8 @@
     "welcomeTitle": "स्वागत छ!",
     "joinedOrgDesc": "तपाईं संस्थामा सामेल हुनुभएको छ।",
     "failedToJoinOrg": "संस्थामा सामेल हुन असफल भयो।",
-    "forOrganisations": "संस्थाहरूका लागि"
+    "forOrganisations": "संस्थाहरूका लागि",
+    "nPeople": "{{count}} जना"
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "टोलीको अन्तर्दृष्टिका लागि अहिलेसम्म पर्याप्त सदस्यहरू छैनन्",

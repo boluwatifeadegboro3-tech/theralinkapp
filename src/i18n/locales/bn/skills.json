@@ -95,7 +95,10 @@
       "social": "মানুষ"
     },
     "noMatch": "এখনও কোনো স্কিল মেলেনি।",
-    "clearSearch": "অনুসন্ধান মুছুন"
+    "clearSearch": "অনুসন্ধান মুছুন",
+    "start": "শুরু",
+    "progressOf": "{{total}}-এর মধ্যে {{count}}",
+    "minutes": "{{count}} মিনিট"
   },
   "toasts": {
     "practiceLoggedTitle": "অনুশীলন লগ করা হয়েছে!",

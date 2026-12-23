@@ -175,24 +175,24 @@
     "backAriaLabel": "Tilbake",
     "intro": "En stille oversikt over det du har båret på: temaene du stadig vender tilbake til, det du har skrevet ned, formen på de siste ukene.",
     "whereYouAre": "Hvor du er",
-    "thingsCaptured": "Ting du har tatt vare på",
-    "captureEmpty": "Alt du trykker «ta vare på» på fra oversikten havner her. Ikke noe press om å skrive mye.",
+    "thingsCaptured": "Fanget opp",
+    "captureEmpty": "Trykk på Fang opp på Hjem for å lagre en tanke her.",
     "empty": "(tom)",
     "deleteAriaLabel": "Slett",
     "couldNotDelete": "Kunne ikke slette",
-    "whatYoureHereFor": "Hva du er her for",
+    "whatYoureHereFor": "Ditt fokus",
     "update": "Oppdater",
-    "recurringThemes": "Gjentakende temaer",
-    "themesEmpty": "Etter noen flere innsjekkinger vil mønstre begynne å vises her.",
-    "thingsWritten": "Ting du har skrevet",
-    "writtenEmpty": "Ingenting her ennå. De skrevne refleksjonene dine samles her etter hvert som du sjekker inn.",
+    "recurringThemes": "Temaer",
+    "themesEmpty": "Vises etter noen få innsjekkinger.",
+    "thingsWritten": "Dine ord",
+    "writtenEmpty": "Notatene fra innsjekkingene dine vises her.",
     "situations": {
       "heading": "Hvordan ting utspilte seg",
       "notRelated": "Ikke den samme situasjonen"
     },
     "facts": {
-      "heading": "Det Theralink husker",
-      "empty": "Ingenting huskes ennå. Det samles etter hvert som du skriver og snakker.",
+      "heading": "Husket",
+      "empty": "Ingenting ennå. Det bygges opp etter hvert som du skriver og snakker.",
       "pinAriaLabel": "Fest som viktig",
       "unpinAriaLabel": "Løsne",
       "forgetAriaLabel": "Glem dette",
@@ -201,7 +201,10 @@
       "cancelEdit": "Avbryt",
       "forgetConfirmTitle": "Glemme dette?",
       "forgetConfirmBody": "Theralink vil ikke ta dette opp igjen med mindre du nevner det selv."
-    }
+    },
+    "titlePlain": "Hukommelsen din",
+    "subtitlePlain": "Det Theralink husker om deg.",
+    "editPlain": "Rediger"
   },
   "insightsPage": {
     "pageTitle": "Dine innsikter | Theralink",
@@ -332,7 +335,7 @@
     "thera": "Snakk med AI-følgesvennen din når som helst. Thera lytter uten å dømme og gir mild veiledning når du trenger det.",
     "tracks": "Strukturerte læringsløp utviklet av eksperter på psykisk helse. Jobb deg gjennom temaer som angst, utbrenthet eller relasjoner i ditt eget tempo.",
     "circles": "Bli med i modererte gruppesamlinger med andre som står overfor lignende utfordringer. Del erfaringer og lær av hverandre i et trygt rom.",
-    "assessments": "Evidensbaserte spørreskjemaer (PHQ-9, GAD-7, WHO-5) for å måle depresjon, angst og velvære over tid.",
+    "assessments": "Forskningsbaserte spørreskjemaer (PHQ-9, GAD-7, WHO-5) som måler depresjon, angst og trivsel over tid.",
     "skillPractice": "Korte øvelser som pusteteknikker og jording. Øving bygger verktøykassen din for psykisk helse.",
     "trends": "Se hvordan humøret og stresset ditt endrer seg over tid. Mønstre hjelper deg å forstå hva som påvirker velværet ditt.",
     "focusAreas": "AI-genererte innsikter om fremgangen din og områder å prioritere basert på målene og innsjekkingene dine.",
@@ -821,7 +824,24 @@
       "forMorning": "For denne morgenen",
       "forAfternoon": "For denne ettermiddagen",
       "forEvening": "For denne kvelden",
-      "next": "Neste"
+      "next": "Neste",
+      "markDoneShort": "Marker som ferdig",
+      "titleShort": "Dagens fokus",
+      "start": "Kom i gang",
+      "edit": "Rediger",
+      "helped": "Hjalp",
+      "noted": "Notert",
+      "doneOf": "{{done}} av {{total}} fullført",
+      "seeAllStepsLong": "Se alle {{count}} stegene",
+      "helpedBefore": "Hjalp deg sist",
+      "markDoneAria": "Marker som ferdig: {{title}}",
+      "startHereLabel": "Start her · 2 min",
+      "startHereTitle": "Sjekk inn: hvordan har du det i dag?",
+      "startHereBody": "Noen få ord og ett trykk. Det former stegene under.",
+      "stepAndRest": "Steg {{n}} og resten"
+    },
+    "checkInPrompt": {
+      "title": "Hvordan har du det i dag?"
     }
   },
   "checkInFlow": {
@@ -1087,7 +1107,10 @@
       "change": "Endre",
       "chooseOne": "Velg ett",
       "noneOfThese": "Ingen av disse",
-      "twoQuickOnesLeft": "To raske igjen, så foreslår jeg hva som kan hjelpe akkurat nå."
+      "twoQuickOnesLeft": "To raske igjen, så foreslår jeg hva som kan hjelpe akkurat nå.",
+      "feelingQuestion": "Alt i alt, hvordan føler du deg?",
+      "seeWhatMightHelp": "Se hva som kan hjelpe",
+      "addMoreDetail": "Legg til flere detaljer (søvn, stress og mer)"
     },
     "nextSteps": {
       "themes": {
@@ -1176,7 +1199,35 @@
       "finish": "Det var alt for nå"
     },
     "ratings": {
-      "functioningLow": "Ikke håndterbart"
+      "functioningLow": "Ikke håndterbart",
+      "emotionalLow": "Veldig vanskelig",
+      "copingLow": "Veldig vanskelig",
+      "emotionalHigh": "Veldig bra",
+      "copingHigh": "Veldig bra",
+      "stress": "Hvor stresset eller overveldet føler du deg?",
+      "stressLow": "Ikke i det hele tatt",
+      "stressHigh": "Ekstremt",
+      "sleep": "Hvordan har søvnen og hvilen din vært?",
+      "sleepLow": "Veldig dårlig",
+      "sleepHigh": "Veldig god og uthvilende",
+      "functioning": "Hvor håndterbar føles hverdagen?",
+      "functioningHigh": "Veldig håndterbar",
+      "coping": "Hvor godt synes du at du har mestret det?",
+      "energy": "Hvordan er energien din akkurat nå? (valgfritt)"
+    },
+    "kept": {
+      "title": "Vi har tatt vare på det du skrev tidligere.",
+      "startOver": "Start på nytt"
+    },
+    "bringToSession": "Vil du huske dette til neste samtale?",
+    "shortOffer": {
+      "title": "Dette høres ut som mye akkurat nå.",
+      "body": "Du trenger ikke svare på mer. Du kan stoppe her, så får du ett lite steg for akkurat nå.",
+      "stop": "Stopp her",
+      "keepGoing": "Fortsett å snakke"
+    },
+    "detail": {
+      "kicker": "Flere detaljer · {{n}} av {{total}}"
     }
   },
   "progress": {
@@ -1265,7 +1316,7 @@
     "monthInReview": {
       "title": "Måneden din oppsummert",
       "subtitle": "Din å se tilbake på. Ingenting her forlater appen med mindre du velger å dele det.",
-      "checkIns": "Innsjekkinger lagret",
+      "checkIns": "Lagrede innsjekkinger",
       "longestStreak": "Lengste rekke",
       "day": "{{count}} dag",
       "days": "{{count}} dager",
@@ -1283,7 +1334,9 @@
       "shareMonth": "Del denne måneden",
       "downloadImage": "Last ned som bilde",
       "seeSection": "Se månedsoppsummeringen din",
-      "notEnoughData": "Ingen innsjekkinger registrert denne eller forrige måned ennå. Oppsummeringen fylles ut så snart du sjekker inn."
+      "notEnoughData": "Ingen innsjekkinger registrert denne eller forrige måned ennå. Oppsummeringen fylles ut så snart du sjekker inn.",
+      "daysWithEntry": "Dager du sjekket inn",
+      "ofDays": "{{count}} av {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Takk. Det hjelper oss å gjøre Theralink bedre.",
@@ -1655,7 +1708,8 @@
       "previousStep": "Forrige steg",
       "continueTour": "Fortsett omvisningen",
       "skipTour": "Hopp over omvisningen",
-      "newStep": "Ny"
+      "newStep": "Ny",
+      "back": "Tilbake"
     },
     "client": {
       "next": "Neste",
@@ -1670,8 +1724,8 @@
         "actionLabel": "Åpne innsjekkingen"
       },
       "todaysFocus": {
-        "title": "Dagens fokus",
-        "body": "Det du bærer på akkurat nå, og stegene for i dag. Det oppdateres når du sjekker inn.",
+        "title": "Stegene dine for i dag",
+        "body": "Små steg valgt ut fra det du bærer på. De er de samme hele dagen. Kryss av når et steg er gjort, så spør vi i morgen om det hjalp.",
         "actionLabel": "Vis meg fokuset mitt"
       },
       "toolkit": {
@@ -1685,9 +1739,9 @@
         "actionLabel": "Se fremgangen min"
       },
       "youreReady": {
-        "title": "Det var det",
-        "body": "Jo mer du sjekker inn, jo bedre forstår Theralink hva som hjelper deg.",
-        "cta": "Ta min første innsjekking"
+        "title": "Det var alt",
+        "body": "En innsjekking på to minutter hver dag er den beste måten å få steg som passer for deg.",
+        "cta": "Gjør min første innsjekking"
       },
       "getHelp": {
         "title": "Trenger du hjelp akkurat nå?",
@@ -1739,10 +1793,38 @@
         "actionLabel": "Åpne varslingsinnstillinger"
       },
       "betweenSessions": {
-        "actionLabel": "Åpne min terapeut"
+        "actionLabel": "Åpne min terapeut",
+        "title": "Mellom samtalene",
+        "body": "Oppgaver terapeuten din deler, og neste samtale vises her, så ingenting blir borte mellom avtalene."
       },
       "alwaysHere": {
-        "cta": "Ferdig"
+        "cta": "Ferdig",
+        "title": "Thera og Ro ned nå er alltid her",
+        "body": "Snakk det gjennom med Thera, skriv det ut, eller bruk Ro ned nå når alt blir for mye."
+      },
+      "moments": {
+        "title": "Øyeblikk",
+        "body": "Korte, veiledede steg for en tung stund, valgt ut fra det du fortalte oss. Står det ikke på listen? Lag ditt eget."
+      },
+      "letItOut": {
+        "title": "Når noe føles tungt",
+        "body": "Snakk det gjennom med Thera, skriv det ned privat, eller trykk på Ro ned nå for en pause på to minutter. Thera finner du også i linjen nederst."
+      },
+      "calmNow": {
+        "title": "Når det blir for mye",
+        "body": "Ro ned nå gir deg 60 sekunder til å roe ned kroppen eller tankekjøret. Trenger du hjelp raskt, ligger Få hjelp alltid i menyen."
+      },
+      "menu": {
+        "title": "Verktøykasse og mer",
+        "body": "I menyen finner du Verktøykassen (øvelser og beroligende lyder), Fremgang, terapeuten din og innstillinger."
+      },
+      "planToday": {
+        "title": "Din plan for i dag",
+        "body": "Start med en innsjekking på 30 sekunder. Stegene for i dag ligger under. Kryss dem av etter hvert."
+      },
+      "whenHard": {
+        "title": "Når noe er vanskelig",
+        "body": "Velg det Øyeblikket som ligger nærmest, for korte, praktiske steg. De som passer med det du fortalte oss, kommer først."
       }
     },
     "therapist": {
@@ -1754,12 +1836,12 @@
       },
       "clients": {
         "title": "Klienter",
-        "body": "Alle tilkoblede klienter i én liste, sortert etter hvem som trenger deg mest. Åpne en for tidslinje, innsjekkinger, notater og oppgaver.",
+        "body": "Alle tilknyttede klienter i én liste, sortert etter hvem som trenger deg mest. Åpne en klient for å se tidslinje, innsjekkinger, notater og oppgaver.",
         "actionLabel": "Åpne klientene mine"
       },
       "requests": {
         "title": "Forespørsler",
-        "body": "Tilkoblings- og samtaleforespørsler havner her. Godta eller avslå, og klienten får beskjed uansett.",
+        "body": "Forespørsler om tilknytning og samtaler havner her. Godta eller avslå, så får klienten beskjed uansett.",
         "actionLabel": "Åpne forespørsler"
       },
       "sessions": {
@@ -1769,12 +1851,12 @@
       },
       "publicProfile": {
         "title": "Den offentlige profilen din",
-        "body": "Hvordan du jobber, spesialområdene dine, honorarer og tilgjengelighet. Dette er hva klienter ser når de leter etter en terapeut.",
+        "body": "Hvordan du jobber, spesialfeltene dine, priser og ledige tider. Dette ser klienter når de leter etter en terapeut.",
         "actionLabel": "Rediger profilen min"
       },
       "youreSetUp": {
         "title": "Du er klar",
-        "body": "Fullfør profilen din og angi tilgjengeligheten din slik at klienter kan finne og booke deg.",
+        "body": "Fullfør profilen og legg inn ledige tider, så klienter kan finne deg og bestille time.",
         "cta": "Fullfør profilen min"
       },
       "messages": {
@@ -1793,8 +1875,8 @@
         "actionLabel": "Åpne oppgaver"
       },
       "workspace": {
-        "title": "Arbeidsområde",
-        "body": "Skriv utkast til samtalenotater, forbered kommende samtaler, og ha dine egne arbeidsdokumenter.",
+        "title": "Notater og plan",
+        "body": "Åpne en klient og deretter Notater og plan: forbered samtaler, skriv notater, sett mål og tildel eller foreslå noe. Du ser nøyaktig hva klienten får før noe sendes.",
         "actionLabel": "Åpne arbeidsområde"
       },
       "insights": {
@@ -2159,7 +2241,10 @@
       "F",
       "L",
       "S"
-    ]
+    ],
+    "morning": "Start der du er nå i dag tidlig.",
+    "afternoon": "Et stille minutt her teller.",
+    "evening": "Uansett hvordan dagen gikk, kan du legge den fra deg her."
   },
   "pushPermissionPrompt": {
     "dismissAriaLabel": "Lukk påminnelsesforespørsel",
@@ -2222,9 +2307,44 @@
     "collapse": "Skjul",
     "steps": {
       "lonely": {
-        "title": "Føle meg mindre alene"
+        "title": "Føle meg mindre alene",
+        "body": "En varsom måte å søke kontakt på"
+      },
+      "breathe": {
+        "title": "Pust saktere",
+        "body": "To korte innpust, ett langt utpust"
+      },
+      "ground": {
+        "title": "Kom tilbake til rommet",
+        "body": "Si hva du kan se, høre og kjenne"
+      },
+      "low": {
+        "title": "Løft et tungt humør",
+        "body": "Ett lite, vennlig steg for akkurat nå"
+      },
+      "sleep": {
+        "title": "Ro ned før søvnen",
+        "body": "Demp tankekjøret før du legger deg"
+      },
+      "overwhelmed": {
+        "title": "Gjør haugen mindre",
+        "body": "Velg én ting og legg fra deg resten"
+      },
+      "body": {
+        "title": "Sjekk inn med kroppen",
+        "body": "Legg merke til hvor du spenner deg, og myk opp"
+      },
+      "savour": {
+        "title": "Noter hva som hjalp",
+        "body": "Én linje, så du kan komme tilbake til det"
       }
-    }
+    },
+    "addSleepEnergy": "Legg til søvn og energi (valgfritt)",
+    "nextEyebrow": "Registrert. Nå et øyeblikk for deg",
+    "nextTitle": "Føl deg litt stødigere på omtrent to minutter",
+    "nextDismiss": "Ikke nå",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min"
   },
   "savedWorkCard": {
     "title": "Det lagrede arbeidet ditt",
@@ -2253,7 +2373,9 @@
     "meta": {
       "title": "Lagret arbeid",
       "description": "Alt du har startet og lagret. Fortsett der du slapp."
-    }
+    },
+    "back": "Tilbake",
+    "continue": "Fortsett"
   },
   "sectionHeader": {
     "showLess": "Vis mindre",
@@ -2461,7 +2583,16 @@
     "yourFocus": "Fokuset ditt (den lengre planen din): {{label}}",
     "seeGoalProgress": "Se fremgangen mot målet ditt →",
     "donePrefix": "Ferdig",
-    "next": "Neste"
+    "next": "Neste",
+    "subtitleEmpty": "Korte steg laget for deg hver dag.",
+    "edit": "Rediger",
+    "doneOf": "{{done}} av {{total}} fullført",
+    "minutes": "{{count}} min",
+    "inOrder": "I rekkefølge",
+    "nextWithMinutes": "Neste · {{count}} min",
+    "markDone": "Marker {{title}} som ferdig",
+    "completedLabel": "{{title}}: ferdig",
+    "forArea": "For {{area}}"
   },
   "activityPage": {
     "title": "Aktivitet og rekke",
@@ -2527,13 +2658,13 @@
     "seeMorePatterns_other": "{{count}} ting til kom opp minst to ganger: {{labels}}",
     "sections": {
       "changesTitle": "Hva som endrer seg",
-      "changesSubtitle": "Hva som er annerledes nå sammenlignet med før: virkelige situasjoner, relasjoner, bekymringer, beslutninger og hvordan du reagerer.",
+      "changesSubtitle": "Hva som er annerledes nå sammenlignet med før.",
       "patternsTitle": "Mønstre",
-      "patternsSubtitle": "Hva skjer igjen og igjen? Menneskene, situasjonene, hendelsene, bekymringene og vanene som stadig dukker opp i det du skriver.",
+      "patternsSubtitle": "Personer, steder og situasjoner som stadig dukker opp i det du skriver.",
       "goingWellTitle": "Hva som går bra",
-      "goingWellSubtitle": "Hva som har gått bra i livet ditt: oppgaver du fullførte, vanskelige samtaler, prestasjoner og gode utviklinger.",
+      "goingWellSubtitle": "Ting som gikk bra i livet ditt, som oppgaver du fullførte eller vanskelige samtaler du tok.",
       "helpsTitle": "Hva som hjelper",
-      "helpsSubtitle": "Hva du har funnet nyttig: virkelige handlinger, samtaler, beslutninger og opplevelser, pluss Theralink-verktøy du sa hjalp.",
+      "helpsSubtitle": "Ting du har sagt hjalp, i livet ditt og i Theralink.",
       "combinedPatternsTitle": "Hva som stadig dukker opp",
       "comparedTitle": "Sammenlignet med forrige periode",
       "focusTitle": "Fokuset ditt"
@@ -2584,7 +2715,7 @@
       "title": "Velværepoeng",
       "notEnoughData": "Ikke nok innsjekkinger i denne perioden ennå til å vise en poengsum. Det trengs minst 3 med en vurdering av humør, søvn, stress eller energi.",
       "vsPrevious": "mot de forrige {{range}}",
-      "description": "En vurdering fra 0 til 100 av humør, stress, søvn og energi, i gjennomsnitt over denne perioden."
+      "description": "Et mål fra 0–100 på hvordan du vurderte følelser, stress, søvn, hverdagen og mestring, i snitt for denne perioden."
     },
     "moodTrend": {
       "title": "Humør over tid",
@@ -2614,7 +2745,10 @@
     "dismissConfirmTitle": "Ikke relevant?",
     "dismissConfirmBody": "Theralink vil ikke ta dette opp igjen med mindre du nevner det selv.",
     "dismissCancel": "Avbryt",
-    "dismissConfirmAction": "Ikke relevant"
+    "dismissConfirmAction": "Ikke relevant",
+    "redesign": {
+      "title": "Fremgang"
+    }
   },
   "historyPage": {
     "eyebrow": "Historikk",
@@ -2627,7 +2761,11 @@
       "journal": "Dagbok",
       "ritual": "Kveldsritual",
       "toolkit": "Lagret",
-      "moments": "Moments"
+      "moments": "Moments",
+      "dailyPractice": "Daglig øving",
+      "guides": "Veiledede refleksjoner",
+      "saved": "Lagret",
+      "reflections": "Refleksjoner"
     },
     "gathering": "Samler innsjekkingene dine…",
     "emptyState": "Historien din starter med én innsjekking. Ta et øyeblikk når du er klar.",
@@ -2638,7 +2776,9 @@
     "savedFromToolkit": {
       "title": "Lagret fra verktøykassen",
       "seeAll": "Se alle"
-    }
+    },
+    "tryAgain": "Prøv igjen",
+    "subtitleV2": "Alt du har skrevet, samlet på ett sted."
   },
   "insightReflectionPage": {
     "defaultTitle": "En refleksjon",
@@ -2801,7 +2941,9 @@
     "myDayTitle": "Den vanlige dagen din",
     "myDayHint": "Når du våkner, jobber eller studerer, hvem du er sammen med, kveldene dine og når du sover. Dagens steg tilpasses rundt dette.",
     "myDayPlaceholder": "f.eks. Opp kl. 7, pendler 8 til 9, jobber til 17, trening på tirsdager, barna i seng kl. 20, sover rundt 23",
-    "notRightNow": "Jeg vil helst ikke si det akkurat nå"
+    "notRightNow": "Jeg vil helst ikke si det akkurat nå",
+    "savedShort": "Lagret",
+    "continue": "Fortsett"
   },
   "dashboardPage": {
     "spiraling": "Spiraler du?",
@@ -2815,9 +2957,16 @@
     "dangerLead": "I fare akkurat nå?",
     "notEmergency": "Theralink overvåkes ikke og er ikke en nødtjeneste. Hvis du er i fare, ring det lokale nødnummeret.",
     "letItOut": {
-      "talk": "Snakk det gjennom"
+      "talk": "Snakk det gjennom",
+      "write": "Skriv det ut",
+      "title": "Bærer du på noe?"
     },
-    "dangerLink": "Få hjelp nå"
+    "dangerLink": "Få hjelp nå",
+    "checkInPrompt": {
+      "title": "Hvordan har du det i dag?",
+      "body": "En innsjekking på to minutter. Du får ett lite steg som passer dagen din.",
+      "cta": "Sjekk inn"
+    }
   },
   "savedWork": {
     "categoryPrefix": "Terapeutiske verktøy",
@@ -2862,7 +3011,17 @@
       "momentAshamedWrite": "Ashamed: kind words",
       "momentTearfulWrite": "Tearful: what it is about",
       "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release"
+      "momentGuiltyWrite": "Guilt: repair or release",
+      "momentRestlessWrite": "Rastløs: neste steg",
+      "momentCustomWrite": "Ditt eget Øyeblikk",
+      "momentSelfDoubtWrite": "Tvil på deg selv: skrevet ned",
+      "libraryGuideReflection": "Refleksjon fra biblioteket",
+      "momentWorstBestLikelyWrite": "Verst, best, mest sannsynlig",
+      "momentMessageMyExWrite": "En melding jeg ikke sendte",
+      "momentThinkingAboutThemWrite": "Hele bildet",
+      "momentGriefLetter": "Savnet av noen: det du skrev",
+      "momentSpirallingCheck": "Tankespinn: ditt neste trekk",
+      "momentLonelyLetter": "Ensom: ta kontakt"
     },
     "preview": {
       "moodBetter": "Følte meg litt bedre etterpå",
@@ -2983,10 +3142,10 @@
         "evenings": "om kvelden",
         "lateAtNight": "sent på natten"
       },
-      "whyEarly": "Nevnt {{count}} gang så langt. Fortsatt tidlig, så Theralink følger med videre før det kalles et mønster.",
-      "whyEarlyPlural": "Nevnt {{count}} ganger så langt. Fortsatt tidlig, så Theralink følger med videre før det kalles et mønster.",
-      "whyEarlyWhen": "Nevnt {{count}} gang så langt, {{when}}. Fortsatt tidlig, så Theralink følger med videre før det kalles et mønster.",
-      "whyEarlyWhenPlural": "Nevnt {{count}} ganger så langt, {{when}}. Fortsatt tidlig, så Theralink følger med videre før det kalles et mønster.",
+      "whyEarly": "Nevnt {{count}} gang så langt. Det er fortsatt tidlig, så Theralink følger med videre før det kalles et mønster.",
+      "whyEarlyPlural": "Nevnt {{count}} ganger så langt. Det er fortsatt tidlig, så Theralink følger med videre før det kalles et mønster.",
+      "whyEarlyWhen": "Nevnt {{count}} gang så langt, {{when}}. Det er fortsatt tidlig, så Theralink følger med videre før det kalles et mønster.",
+      "whyEarlyWhenPlural": "Nevnt {{count}} ganger så langt, {{when}}. Det er fortsatt tidlig, så Theralink følger med videre før det kalles et mønster.",
       "whyNoticeHardDay": "Nevnt i {{count}} av dine {{total}} innlegg denne perioden. Og {{hardDay}} av dem ble også markert som en tyngre dag. Ofte et tidlig tegn på at en dag er i ferd med å snu.",
       "whyNoticeStress": "Nevnt {{count}} gang, oftest sammen med dine høyeste stressvurderinger.",
       "whyNoticeStressPlural": "Nevnt {{count}} ganger, oftest sammen med dine høyeste stressvurderinger.",
@@ -3383,27 +3542,41 @@
       "label": "Hva bringer deg til terapi?",
       "hint": "Bekymringene, symptomene eller situasjonene du vil ha hjelp med.",
       "placeholder": "f.eks. angst som har bygget seg opp over noen måneder, søvnvansker...",
-      "question": "Hva bringer deg til terapi?"
+      "question": "Hva bringer deg til terapi?",
+      "shortHint": "Bekymringene, følelsene eller situasjonene du vil ha hjelp med.",
+      "short": "Hvorfor du søker hjelp"
     },
     "relevantHistory": {
       "label": "Relevant bakgrunn",
       "hint": "Tidligere terapi, diagnoser, store livshendelser. Det som føles relevant.",
-      "placeholder": "f.eks. gikk til terapeut i 2022 for sorg, ingen tidligere diagnoser..."
+      "placeholder": "f.eks. gikk til terapeut i 2022 for sorg, ingen tidligere diagnoser...",
+      "question": "Er det noe fra fortiden din som er viktig her?",
+      "shortHint": "Tidligere terapi, diagnoser eller store livshendelser.",
+      "short": "Bakgrunn"
     },
     "medications": {
       "label": "Nåværende medisiner",
       "hint": "Eventuelle medisiner du tar nå, hvis relevant.",
-      "placeholder": "f.eks. ingen, eller list opp medisiner og doser"
+      "placeholder": "f.eks. ingen, eller list opp medisiner og doser",
+      "question": "Bruker du noen medisiner?",
+      "shortHint": "La stå tomt hvis ingen.",
+      "short": "Medisiner"
     },
     "safety": {
       "label": "Sikkerhetshensyn",
       "hint": "Alt terapeuten din bør vite for å holde deg trygg. La stå tomt hvis ingen.",
-      "placeholder": "f.eks. ingen akkurat nå"
+      "placeholder": "f.eks. ingen akkurat nå",
+      "shortHint": "La stå tomt hvis ingen.",
+      "question": "Er det noe {{name}} bør vite for å ivareta sikkerheten din?",
+      "short": "Sikkerhet"
     },
     "goals": {
       "label": "Målene dine for terapien",
       "hint": "Hvordan ville fremgang sett ut for deg?",
-      "placeholder": "f.eks. føle meg mindre overveldet i hverdagen, forstå mønstrene mine bedre..."
+      "placeholder": "f.eks. føle meg mindre overveldet i hverdagen, forstå mønstrene mine bedre...",
+      "question": "Hva vil du gjerne endre?",
+      "shortHint": "Hvordan ville fremgang sett ut for deg?",
+      "short": "Mål"
     },
     "consentLabel": "Jeg samtykker til å motta terapi fra {{name}} gjennom Theralink og forstår at denne informasjonen vil bli delt med dem.",
     "consentRequired": "Vennligst bekreft samtykket ditt før du sender inn.",
@@ -3412,7 +3585,25 @@
     "submittedTitle": "Inntaksskjema sendt inn",
     "submittedDesc": "Terapeuten din kan nå se dette før neste samtale.",
     "saveError": "Kunne ikke lagre inntaksskjemaet ditt. Vennligst prøv igjen.",
-    "next": "Neste"
+    "next": "Neste",
+    "backStep": "Tilbake",
+    "age": {
+      "question": "Hvor gammel er du?",
+      "shortHint": "Hjelper {{name}} med å tilpasse samtalene til deg.",
+      "short": "Alder"
+    },
+    "heading": "Kartleggingsskjemaet ditt",
+    "skipped": "Hoppet over",
+    "edit": "Rediger",
+    "close": "Lukk",
+    "kicker": "Til {{name}} · Omtrent 5 minutter",
+    "questionOf": "Spørsmål {{n}} av {{total}}",
+    "optional": "valgfritt",
+    "lastStep": "Siste steg",
+    "skip": "Hopp over",
+    "reviewTitle": "Sjekk og send",
+    "consentShort": "Jeg samtykker til terapi med {{name}} gjennom Theralink, og til å dele disse svarene med terapeuten.",
+    "send": "Send til {{name}}"
   },
   "intakeFormCard": {
     "title": "Hjelp terapeuten din å bli kjent med deg",
@@ -3474,14 +3665,173 @@
     "resumeBtn": "Gjenoppta"
   },
   "premiumHome": {
-    "fromTherapist": "Fra terapeuten din"
+    "fromTherapist": "Fra terapeuten din",
+    "focusEyebrow": "Dagens fokus",
+    "momentsTitle": "Øyeblikk",
+    "findTherapist": "Finn en terapeut",
+    "start": "Kom i gang",
+    "focusEmptyTitle": "Ett lite steg i dag",
+    "focusEmptyBody": "Fortell oss hva du bærer på, så foreslår Theralink noen varsomme steg.",
+    "allSteps": "Se alle stegene",
+    "homework": "Hjemmeoppgaver",
+    "seeAllMoments": "Se alle Øyeblikk",
+    "momentsBody": "Korte, veiledede steg for en tung stund. Velg det som ligger nærmest."
   },
   "lookBack": {
-    "month": "Måneden din oppsummert"
+    "month": "Måneden din oppsummert",
+    "title": "Se tilbake",
+    "history": "Alt du har skrevet og gjort",
+    "historyHint": "Innsjekkinger, skriving, Øyeblikk og øvelser",
+    "saved": "Lagrede øvelser",
+    "savedHint": "Øvelser du har fullført og tatt vare på",
+    "memory": "Det Thera husker",
+    "memoryHint": "Se, endre eller slett det",
+    "monthHint": "Et rolig blikk på den siste måneden"
   },
   "weeklyCheckUp": {
     "support": {
-      "emotional": "Snakk med Thera"
+      "emotional": "Snakk med Thera",
+      "coping": "Daglig øving",
+      "stress": "En jordingspause",
+      "sleep": "Søvnlyder",
+      "functioning": "Finn ett sted å begynne"
+    },
+    "back": "Tilbake",
+    "start": "Kom i gang",
+    "q": {
+      "coping": "Hvor godt synes du at du har mestret det?",
+      "emotional": "Alt i alt, hvordan har du hatt det denne uken?",
+      "stress": "Hvor stresset eller overveldet har du følt deg?",
+      "sleep": "Hvordan har søvnen og hvilen din vært?",
+      "functioning": "Hvor håndterbar har hverdagen føltes?"
+    },
+    "savedTitle": "Lagret",
+    "metaTitle": "Ukessjekk",
+    "kicker": "Ukessjekk",
+    "metaDescription": "Fem raske vurderinger til din ukentlige velværeskår.",
+    "titleA": "Hvordan var",
+    "titleB": "uken din?",
+    "subtitle": "5 raske vurderinger · omtrent 30 sekunder",
+    "youGet": "Du får",
+    "youGetBody": "Velværeskåren din for uken, og hvordan den er sammenlignet med forrige gang.",
+    "youllRate": "Du vurderer",
+    "areas": "Følelser · Stress · Søvn · Hverdagen · Mestring",
+    "remindTomorrow": "Minn meg på det i morgen",
+    "stepKicker": "Ukessjekk · {{n}} av {{total}}",
+    "seeScore": "Se skåren min",
+    "saveFailed": "Ukessjekken din kunne ikke lagres. Prøv igjen.",
+    "thisWeek": "Denne uken",
+    "yourScore": "Velværeskåren din",
+    "outOf100": "av 100",
+    "same": "Samme som forrige gang",
+    "up": "Opp {{n}} siden forrige gang",
+    "down": "Ned {{n}} siden forrige gang",
+    "noScore": "Vurder alle fem neste gang for å få en skår. Spørsmål du hopper over, teller aldri som null.",
+    "worthKnowing": "Verdt å vite",
+    "seeProgress": "Se fremgangen din",
+    "backHome": "Tilbake til Hjem",
+    "hardest": {
+      "emotional": "Hvordan du har hatt det, var den laveste vurderingen din denne uken.",
+      "stress": "Stress var det vanskeligste området ditt denne uken.",
+      "sleep": "Søvn var den laveste vurderingen din denne uken.",
+      "functioning": "Hverdagen føltes vanskeligst å håndtere denne uken.",
+      "coping": "Mestring var den laveste vurderingen din denne uken."
     }
+  },
+  "rail": {
+    "last7": "Siste 7 dager",
+    "quoteSteady": "Små, stødige steg teller. Kom tilbake når du trenger det.",
+    "thisWeek": "Denne uken"
+  },
+  "shareEarlier": {
+    "title": "Hva {{name}} kan se",
+    "body": "Innsjekkingene, skrivingen og øvelsene du deler i Personvern. Innlegg fra før desember 2026 forblir private med mindre du deler dem.",
+    "done": "Ferdig. {{name}} kan nå se de eldre innleggene dine også.",
+    "cta": "Del de eldre innleggene mine",
+    "confirmTitle": "Dele de eldre innleggene dine?",
+    "confirmBody": "{{name}} vil kunne se innsjekkingene, skrivingen og øvelsene dine fra før desember 2026. Du kan fortsatt gjøre enkeltinnlegg private fra Historikk, og hvis du kobler fra, stopper all deling.",
+    "cancel": "Hold dem private",
+    "confirm": "Del dem",
+    "error": "Det virket ikke. Ingenting ble delt. Prøv igjen.",
+    "sharedTitle": "Delt med {{name}}",
+    "sharedBody": "Innsjekkingene, skrivingen og øvelsene du deler i Personvern.",
+    "sharedBodyNew": "Innsjekkingene, skrivingen og øvelsene du deler i Personvern.",
+    "privateTitle": "Forblir privat",
+    "privateBody": "Alt du slår av i Personvern eller gjør privat, og innlegg fra før desember 2026 som du ikke har delt.",
+    "controlTitle": "Du bestemmer",
+    "controlBody": "Slå av hele typer i Personvern, eller gjør ett enkelt innlegg privat fra Historikk.",
+    "openHistory": "Åpne Historikk",
+    "nothingEarlier": "Du har ingen eldre innlegg å dele.",
+    "nothingEarlierNew": "Du har ingen eldre innlegg å dele."
+  },
+  "connectSharing": {
+    "rows": {
+      "optional": "Valgfritt",
+      "historyTitle": "Del også de eldre innleggene mine"
+    },
+    "askSees": "Ingenting til å begynne med. Når dere er koblet sammen, spør vi hva du vil dele.",
+    "askNever": "Humørvurderingene dine og samtalene dine med Thera vises aldri. Hvis noe du skriver tyder på at du kan være i fare, kan terapeuten din få et sikkerhetsvarsel.",
+    "title": "Dette vil terapeuten din se",
+    "sees": "Innsjekkingene, skrivingen og øvelsene du deler i Personvern, inkludert alt du delte før dere ble koblet sammen.",
+    "neverSees": "Alt du slår av i Personvern eller gjør privat, humørtallene dine og samtalene dine med Thera.",
+    "stop": "Du kan koble fra når som helst, og delingen stopper umiddelbart.",
+    "alsoShareHistory": "Del også de eldre innleggene mine",
+    "alsoShareHistoryHint": "Innlegg fra før desember 2026 forblir private med mindre du deler dem. Samtaler med Thera forblir alltid private."
+  },
+  "dashboardHeader": {
+    "searchSubmit": "Søk"
+  },
+  "momentsAll": {
+    "title": "Øyeblikk",
+    "titleMoments": "Øyeblikk",
+    "back": "Hjem",
+    "subtitle": "Kort, veiledet hjelp for vanlige tunge stunder. Du er ikke alene om noen av dem.",
+    "captureTitle": "Fang et øyeblikk",
+    "captureBody": "Lagre en følelse, en tanke eller en seier."
+  },
+  "stepCheck": {
+    "notNow": "Ikke nå",
+    "question": "Hjalp «{{title}}»?",
+    "why": "Svaret ditt former stegene du får videre.",
+    "yes": "Ja, det hjalp",
+    "no": "Ikke egentlig",
+    "thanks": "Takk. Stegene i morgen tar hensyn til det.",
+    "yesShort": "Ja"
+  },
+  "welcomeFirstStep": {
+    "dismiss": "Lukk",
+    "titleNamed": "Velkommen, {{name}}. Her kan du begynne.",
+    "title": "Velkommen. Her kan du begynne.",
+    "body": "Vi laget stegene for i dag ut fra det du fortalte oss. Det første tar noen minutter. Hvis noe tynger deg akkurat nå, er Snakk det gjennom alltid her.",
+    "cta": "Vis mitt første steg"
+  },
+  "sharingChoice": {
+    "title": "Hva kan terapeuten din se?",
+    "intro": "Dere er koblet sammen, og ingenting er delt ennå. Deling hjelper terapeuten å forstå uken din. Du kan endre dette når som helst i Personvern.",
+    "legend": "Terapeuten min kan se",
+    "checkIns": "Innsjekkinger",
+    "checkInsBody": "Hvordan du hadde det, det du skrev, og resultatene fra ukessjekkene dine",
+    "practices": "Skriving og øvelser",
+    "practicesBody": "Dagboken din, øvelser, Øyeblikk og stegene du fullfører",
+    "moments": "Lagrede øyeblikk",
+    "momentsBody": "Ting du har fanget opp for å huske",
+    "includeSaved": "Ta med det jeg allerede har lagret",
+    "includeSavedBody": "La dette stå av for å dele bare fra i dag.",
+    "never": "Vurderingene dine av humør, stress, søvn og energi og samtalene dine med Thera vises aldri.",
+    "safety": "Hvis noe du skriver tyder på at du kan være i fare, kan terapeuten din få et sikkerhetsvarsel, selv om du holder innleggene dine private.",
+    "failed": "Det ble ikke lagret, så ingenting er delt. Prøv igjen.",
+    "share": "Del det jeg krysset av",
+    "keepPrivate": "Hold alt privat",
+    "later": "Bestem senere",
+    "savedShared": "Valget ditt er lagret",
+    "savedPrivate": "Alt forblir privat",
+    "savedBody": "Du kan endre dette når som helst i Personvern."
+  },
+  "ratingSteps": {
+    "valueAria": "{{label}}: {{value}} av 10",
+    "outOfTen": "{{value}} av 10",
+    "tapToGoOn": "Trykk på et svar for å gå videre",
+    "previous": "Forrige",
+    "skip": "Hopp over denne"
   }
 }

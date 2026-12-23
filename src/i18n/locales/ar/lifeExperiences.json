@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "الحياة اليومية وذاتك", "subtitle": "ما يرافقك في معظم أيامك" },
-    "relationships": { "title": "العلاقات", "subtitle": "الأشخاص الذين يشكّلون أيامك" },
-    "loss_and_change": { "title": "الفقد والتغيير", "subtitle": "شيء ترك أثرًا" },
-    "identity_and_meaning": { "title": "الهوية وتقدير الذات", "subtitle": "من أنت، ومن تصبح" },
-    "work_and_money": { "title": "العمل والدراسة والمال", "subtitle": "الضغوط التي تحملها خلال الأسبوع" },
-    "trauma_and_past": { "title": "الصدمات والتجارب الصعبة", "subtitle": "أشياء لا تزال تثقل عليك" },
-    "parenthood": { "title": "الأبوة والأمومة", "subtitle": "عبء تربية شخص ما" },
-    "big_life_moments": { "title": "لحظات كبيرة في الحياة", "subtitle": "فصول تغيّرت" },
-    "hidden_struggles": { "title": "صراعات خفية", "subtitle": "أشياء احتفظت بها في داخلك" }
+    "daily_life_and_self": {
+      "title": "الحياة اليومية وذاتك",
+      "subtitle": "ما يرافقك في معظم أيامك"
+    },
+    "relationships": {
+      "title": "العلاقات",
+      "subtitle": "الأشخاص الذين يشكّلون أيامك"
+    },
+    "loss_and_change": {
+      "title": "الفقد والتغيير",
+      "subtitle": "شيء ترك أثرًا"
+    },
+    "identity_and_meaning": {
+      "title": "الهوية وتقدير الذات",
+      "subtitle": "من أنت، ومن تصبح"
+    },
+    "work_and_money": {
+      "title": "العمل والدراسة والمال",
+      "subtitle": "الضغوط التي تحملها خلال الأسبوع"
+    },
+    "trauma_and_past": {
+      "title": "الصدمات والتجارب الصعبة",
+      "subtitle": "أشياء لا تزال تثقل عليك"
+    },
+    "parenthood": {
+      "title": "الأبوة والأمومة",
+      "subtitle": "عبء تربية شخص ما"
+    },
+    "big_life_moments": {
+      "title": "لحظات كبيرة في الحياة",
+      "subtitle": "فصول تغيّرت"
+    },
+    "hidden_struggles": {
+      "title": "صراعات خفية",
+      "subtitle": "أشياء احتفظت بها في داخلك"
+    },
+    "anxiety_and_fear": {
+      "title": "القلق والخوف",
+      "subtitle": "ما الذي يقلقك"
+    },
+    "health_and_body": {
+      "title": "الصحة والجسد",
+      "subtitle": "كيف يؤثر جسدك فيك"
+    },
+    "habits_and_coping": {
+      "title": "العادات والتأقلم",
+      "subtitle": "طرق التأقلم التي تود تغييرها"
+    },
+    "belonging_and_identity": {
+      "title": "الانتماء والهوية",
+      "subtitle": "من أنت في هذا العالم"
+    }
   },
   "items": {
     "mind_wont_switch_off": "عقلي مشغول ولا يتوقف",
@@ -102,6 +145,30 @@
     "alone_in_this": "أشعر بالوحدة في هذا الأمر",
     "pretending_im_fine": "أتظاهر بأنني بخير",
     "scared_to_be_judged": "أخشى أن يُحكم عليّ",
-    "thoughts_that_scare_me": "لدي أفكار تخيفني"
+    "thoughts_that_scare_me": "لدي أفكار تخيفني",
+    "panic_attacks": "تصيبني نوبات هلع",
+    "health_worries": "أقلق كثيرًا على صحتي",
+    "social_situations_anxious": "المواقف الاجتماعية تقلقني",
+    "on_edge_most_of_time": "أشعر بالتوتر والترقب معظم الوقت",
+    "avoid_what_scares_me": "أتجنب الأشياء التي تخيفني",
+    "afraid_something_bad": "أخشى أن يحدث شيء سيئ",
+    "long_term_illness_or_pain": "أعيش مع مرض أو ألم مزمن",
+    "body_working_against_me": "أشعر أن جسدي يعمل ضدي",
+    "recovering_from_illness": "أتعافى من مرض أو إصابة",
+    "eating_hard_to_manage": "أجد صعوبة في التحكم في أكلي",
+    "tired_all_the_time": "أشعر بالتعب طوال الوقت",
+    "hormones_affecting_mood": "الهرمونات أو انقطاع الطمث تؤثر في مزاجي",
+    "drinking_more_than_id_like": "أشرب الكحول أكثر مما أود",
+    "cant_stop_scrolling": "لا أستطيع التوقف عن التمرير",
+    "food_to_cope": "ألجأ إلى الطعام للتأقلم",
+    "habit_to_break": "اكتسبت عادة أريد التخلص منها",
+    "keep_putting_off": "أؤجل الأمور باستمرار",
+    "hurt_myself_when_too_much": "أؤذي نفسي عندما تصبح الأمور فوق طاقتي",
+    "dont_belong_anywhere": "لا أشعر أنني أنتمي إلى أي مكان",
+    "racism_or_discrimination": "تعرضت للعنصرية أو التمييز",
+    "far_from_home": "أعيش بعيدًا عن بيتي أو عائلتي",
+    "might_be_neurodivergent": "أظن أنني قد أكون من ذوي التنوع العصبي (ADHD أو التوحد)",
+    "diagnosed_adhd_or_autism": "تم تشخيصي باضطراب ADHD أو التوحد",
+    "feel_different": "أشعر أنني مختلف عمن حولي"
   }
 }

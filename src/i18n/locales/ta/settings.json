@@ -579,5 +579,12 @@
       "disableFailedTitle": "முடக்க முடியவில்லை",
       "disabledTitle": "இரு-படிச் சரிபார்ப்பு அணைக்கப்பட்டது"
     }
+  },
+  "privacyPage": {
+    "title": "தனியுரிமை"
+  },
+  "theraPlus": {
+    "notNow": "ரத்து வேண்டாம்",
+    "yourPlan": "உங்கள் திட்டம்"
   }
 }

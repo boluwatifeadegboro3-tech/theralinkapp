@@ -95,7 +95,12 @@
       "social": "Mutane"
     },
     "noMatch": "Babu fasahar da ta dace da wannan tukuna.",
-    "clearSearch": "Share bincike"
+    "clearSearch": "Share bincike",
+    "start": "Fara",
+    "progressOf": "{{count}} cikin {{total}}",
+    "minutes": "Minti {{count}}",
+    "learned": "An koya",
+    "practiseToday": "Yi atisaye yau"
   },
   "toasts": {
     "practiceLoggedTitle": "An rubuta atisaye!",

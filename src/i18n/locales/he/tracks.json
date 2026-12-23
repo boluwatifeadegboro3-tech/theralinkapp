@@ -38,14 +38,23 @@
       "parenting": "הורות",
       "pressure-and-overload": "Pressure and overload",
       "body-image-and-eating": "Body image and eating"
-    }
+    },
+    "themes": {
+      "more": "עוד"
+    },
+    "commonQuestions": "שאלות נפוצות",
+    "start": "התחלה",
+    "startHere": "התחילו כאן",
+    "saved": "נשמרו"
   },
   "list": {
     "recommended": "מומלץ עבורכם",
     "allTracks": "כל המסלולים",
     "progress": "{{percent}}% הושלמו",
     "modules": "{{count}} יחידות",
-    "estimatedTime": "{{minutes}} דק'"
+    "estimatedTime": "{{minutes}} דק'",
+    "bug": "דיווח על בעיה",
+    "organisation": "ארגון"
   },
   "module": {
     "complete": "סיום היחידה",

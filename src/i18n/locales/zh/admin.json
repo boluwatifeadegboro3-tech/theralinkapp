@@ -95,7 +95,9 @@
   "adminHeader": {
     "brand": "Theralink",
     "roleLabel": "管理员",
-    "dashboard": "仪表板"
+    "dashboard": "仪表板",
+    "refreshAriaLabel": "刷新",
+    "back": "返回"
   },
   "statsGrid": {
     "totalUsers": "用户总数",
@@ -127,7 +129,13 @@
     "activeFlag": "活跃标记",
     "user": "用户",
     "resolve": "处理",
-    "noFlags": "未找到风险标记。"
+    "noFlags": "未找到风险标记。",
+    "countsOnlyDescription": "仅显示数量。Theralink 没有人员实时监看，因此这里不列出单条风险标记。已建立连接的治疗师可以看到自己客户的标记。",
+    "last7Days": "最近 7 天",
+    "last30Days": "最近 30 天",
+    "bySourceCaption": "最近 30 天的风险标记（按来源）",
+    "source": "来源",
+    "count": "数量"
   },
   "userCard": {
     "noNickname": "无昵称",
@@ -183,7 +191,13 @@
     "toastUserSuspended_one": "用户已被暂停 {{count}} 天",
     "toastUserSuspended_other": "用户已被暂停 {{count}} 天",
     "toastModerationCleared": "管理限制已解除",
-    "caseloadActiveClients": "活跃客户"
+    "caseloadActiveClients": "活跃客户",
+    "roleSelectAriaLabel": "角色",
+    "viewCaseload": "查看个案量",
+    "caseloadLoading": "正在加载个案概况...",
+    "caseloadOpenRiskFlags": "未处理的风险标记",
+    "caseloadQuiet7d": "7 天以上无动态",
+    "caseloadQuiet14d": "14 天以上无动态"
   },
   "applicationFullDetail": {
     "preparingLinks": "正在准备安全链接…",
@@ -295,7 +309,15 @@
     "heading": "用户反馈（{{count}}）",
     "noFeedback": "暂无反馈提交。",
     "from": "来自：{{email}}",
-    "page": "页面：{{url}}"
+    "page": "页面：{{url}}",
+    "typeHelpfulness": "是否有帮助",
+    "typeProgramme": "课程反馈",
+    "typeTool": "工具反馈",
+    "typeNote": "改进建议",
+    "typeMoment": "瞬间反馈",
+    "typeCheckin": "签到反馈",
+    "typeFocus": "行动反馈",
+    "typeWeekly": "每周反馈"
   },
   "funnelAnalyticsDashboard": {
     "retry": "重试",
@@ -314,7 +336,9 @@
     "outOf100Finished": "每 100 人中，有这么多人完成了注册",
     "stepByStep": "逐步流失情况",
     "activityHeading": "每日活动情况",
-    "activityDescription": "此时间段内每天发生的注册相关操作数量。"
+    "activityDescription": "此时间段内每天发生的注册相关操作数量。",
+    "refreshAriaLabel": "刷新",
+    "dateRangeAriaLabel": "日期范围"
   },
   "profileChangesTab": {
     "emptyValue": "—",
@@ -381,7 +405,8 @@
     "topCampaigns": "热门推广活动",
     "utmCampaign": "utm_campaign",
     "signUps": "注册数",
-    "advancedToggle": "高级视图（临床与参与度详情）"
+    "advancedToggle": "高级视图（临床与参与度详情）",
+    "dateRangeAriaLabel": "日期范围"
   },
   "userGrowthChart": {
     "chartLabelNewUsers": "新用户",
@@ -703,7 +728,12 @@
     "toastSessionApprovedTitle": "会话已批准",
     "toastSessionApprovedDescription": "该会话已获批准付款。",
     "toastSessionRejectedTitle": "会话已拒绝",
-    "toastPayoutMarkedPaidTitle": "付款已标记为完成"
+    "toastPayoutMarkedPaidTitle": "付款已标记为完成",
+    "pauseAssignmentAria": "暂停分配",
+    "resumeAssignmentAria": "恢复分配",
+    "terminateAssignmentAria": "终止分配",
+    "approveSessionAria": "批准会话",
+    "rejectSessionAria": "拒绝会话"
   },
   "therapistApplications": {
     "error": "错误",
@@ -1084,7 +1114,46 @@
     "intake": "客户接入流程",
     "nav": {
       "profileChanges": "档案变更",
-      "supportTickets": "支持工单"
-    }
+      "supportTickets": "支持工单",
+      "today": "今天",
+      "overview": "概览",
+      "growth": "增长",
+      "funnel": "注册转化漏斗",
+      "whoUses": "使用人群",
+      "people": "人员",
+      "users": "用户",
+      "applications": "申请",
+      "verifications": "资质核验",
+      "pilot": "试点访问",
+      "waitlist": "候补名单",
+      "earlyAccess": "抢先体验",
+      "safety": "安全与支持",
+      "riskFlags": "风险标记",
+      "feedback": "反馈",
+      "errors": "错误",
+      "moderators": "主持人",
+      "content": "内容",
+      "circles": "圈子",
+      "tracks": "课程",
+      "agendas": "议程",
+      "listings": "名录条目",
+      "system": "系统",
+      "featureSwitches": "功能开关",
+      "access": "访问与邀请",
+      "settings": "内容与设置"
+    },
+    "menuLabel": "管理栏目",
+    "todayTitle": "今天",
+    "needsYou": "需要您处理",
+    "comingBack": "用户会回来吗？",
+    "needs": {
+      "applications": "待审核的申请",
+      "verification": "待核验的执照",
+      "supportTickets": "未结的支持工单",
+      "flags": "未处理的风险标记",
+      "errors": "今日新增错误",
+      "feedback": "本周反馈"
+    },
+    "allTime": "历史累计总数"
   }
 }

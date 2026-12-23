@@ -73,7 +73,7 @@
     "explainer": "الدوائر هي جلسات جماعية مباشرة يقودها مُيسِّر. يبدأ مُيسِّر مُدرَّب كل لقاء ويوجّهه. سترى رابط الانضمام بمجرد أن تصبح عضواً.",
     "riskFlagNotice": "الوصول إلى الدوائر مقيّد مؤقتاً. يرجى زيارة <link>صفحة طلب المساعدة</link>.",
     "couldNotLoadCircles": "تعذّر علينا تحميل الدوائر الآن. ربما كانت هناك مشكلة في اتصالك أو من جانبنا.",
-    "noCirclesAvailable": "لا توجد حلقات مفتوحة للانضمام الآن. تحقق مرة أخرى قريبًا.",
+    "noCirclesAvailable": "لا توجد دوائر مفتوحة الآن. تُفتح دوائر جديدة بانتظام، فعاود الاطلاع قريبًا.",
     "tryAgain": "حاول مرة أخرى",
     "allSessionsFull": "جميع الجلسات ممتلئة",
     "allCirclesFullNotice": "جميع الدوائر الخاصة بهذا الموضوع ممتلئة حالياً. انضم إلى قائمة الانتظار لتُخطَر عند توفر مكان أو إنشاء دائرة جديدة.",
@@ -110,7 +110,38 @@
       "inviteDeclinedDesc": "تمت إزالتك من قائمة الانتظار.",
       "reportSubmittedTitle": "تم إرسال البلاغ",
       "reportSubmittedDesc": "شكراً لمساعدتك في الحفاظ على أمان مجتمعنا."
-    }
+    },
+    "back": "رجوع",
+    "heroA": "لست",
+    "heroB": "الوحيد في هذا.",
+    "heroSub": "مجموعات صغيرة يقودها مشرف مدرَّب.",
+    "noneJoined": "لم تنضم إلى أي دائرة بعد.",
+    "howItWorks": "كيف تعمل الدوائر",
+    "how": [
+      {
+        "title": "انضم إلى دائرة",
+        "body": "مجموعة صغيرة تجمعها تجربة متشابهة."
+      },
+      {
+        "title": "لقاء مباشر",
+        "body": "يبدأ المشرف كل جلسة ويديرها."
+      },
+      {
+        "title": "شارك ما تريده فقط",
+        "body": "يكفي دائمًا أن تستمع."
+      }
+    ],
+    "yourCircle": "دائرتك",
+    "findACircle": "العثور على دائرة",
+    "topicFilter": "المواضيع",
+    "allTopics": "الكل",
+    "zoneYours": "الأوقات بتوقيتك المحلي.",
+    "zoneOther": "الأوقات بتوقيت {{zone}}.",
+    "weekly": "تلتقي كل أسبوع",
+    "whatYouCover": "ما ستتناولونه",
+    "youreIn": "أنت في الدائرة",
+    "tryAnotherTime": "جرّب وقتًا آخر",
+    "reportProblem": "الإبلاغ عن مشكلة"
   },
   "communityRulesCard": {
     "title": "قواعد المجتمع",
@@ -121,7 +152,8 @@
       "لا استقطاب أو رسائل ترويجية أو تجنيد خارج المنصة.",
       "التزم بأجندة الجلسة والوقت المحدد لها.",
       "احترم الخصوصية. لا تشارك تفاصيل شخصية."
-    ]
+    ],
+    "summary": "{{n}} قواعد يوافق عليها كل عضو"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "أجندة الجلسة: {{title}}",
@@ -140,13 +172,20 @@
     "remainingMinutes": "متبقٍ {{minutes}} د"
   },
   "myCirclesSection": {
-    "heading": "دائرتي",
+    "heading": "دائرتك",
     "activeMember": "عضو نشط",
     "scheduleTBC": "الجدول لم يُحدد بعد",
     "dayPlural": "أيام {{day}}",
     "joinSession": "انضم إلى الجلسة",
-    "noLinkYet": "لا يوجد رابط بعد",
-    "leave": "غادر"
+    "noLinkYet": "الرابط ليس جاهزًا بعد",
+    "leave": "غادر",
+    "nextSession": "الجلسة التالية: {{when}}",
+    "people_one": "شخص واحد ({{count}})",
+    "people_other": "{{count}} أشخاص",
+    "people_zero": "{{count}} شخص",
+    "people_two": "شخصان",
+    "people_few": "{{count}} أشخاص",
+    "people_many": "{{count}} شخصًا"
   },
   "circleCard": {
     "full": "مكتمل العدد",
@@ -162,8 +201,8 @@
     "selectIssueTypePlaceholder": "اختر نوع المشكلة",
     "issueHarassment": "تحرّش",
     "issueInappropriateContent": "محتوى غير لائق",
-    "issueCrisisBehavior": "سلوك يدل على أزمة",
-    "issueRuleViolation": "مخالفة للقواعد",
+    "issueCrisisBehavior": "سلوك ينذر بأزمة / حديث عن إيذاء النفس",
+    "issueRuleViolation": "خرق للقواعد أو تجاوز للحدود",
     "issueOther": "أخرى",
     "additionalNotesLabel": "ملاحظات إضافية (اختياري)",
     "additionalNotesPlaceholder": "قدّم أي سياق إضافي...",
@@ -173,6 +212,10 @@
     "joinWaitlist": "الانضمام إلى قائمة الانتظار",
     "join": "انضمام",
     "issueMedicalAdvice": "نصيحة طبية غير آمنة أو غير مؤهلة",
-    "issueSpam": "رسائل مزعجة"
+    "issueSpam": "رسائل مزعجة",
+    "spotsLeft_zero": "المقاعد المتبقية: {{count}}",
+    "spotsLeft_two": "تبقّى مقعدان",
+    "spotsLeft_few": "تبقّت {{count}} مقاعد",
+    "spotsLeft_many": "تبقّى {{count}} مقعدًا"
   }
 }

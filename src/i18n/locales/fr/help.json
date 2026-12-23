@@ -18,7 +18,10 @@
     "worksInEU": "Fonctionne dans l'UE et de nombreux autres pays",
     "policeFireMedical": "Police, Pompiers, Médical",
     "emergencyServices": "Services d'urgence",
-    "tapToCall": "Appuyez sur un numéro pour appeler. En cas de doute sur lequel utiliser, essayez le 112 (fonctionne dans de nombreux pays)."
+    "tapToCall": "Appuyez sur un numéro pour appeler. En cas de doute sur lequel utiliser, essayez le 112 (fonctionne dans de nombreux pays).",
+    "callNumber": "Appeler le {{number}}",
+    "inCountry": "Services d'urgence, {{country}}",
+    "elsewhere": "Ailleurs en ce moment ?"
   },
   "crisis": {
     "title": "Soutien en Crise",
@@ -26,7 +29,8 @@
     "hotlines": "Lignes d'Aide",
     "text": "Support par SMS",
     "chat": "Chat en Ligne",
-    "emergencyNotice": "Si vous vous sentez en danger, avez des pensées d'automutilation, ou risquez de blesser quelqu'un d'autre, contactez immédiatement votre numéro d'urgence local. Theralink ne peut pas fournir de services d'urgence."
+    "emergencyNotice": "Si vous vous sentez en danger, avez des pensées d'automutilation, ou risquez de blesser quelqu'un d'autre, contactez immédiatement votre numéro d'urgence local. Theralink ne peut pas fournir de services d'urgence.",
+    "emergencyNoticeShort": "En danger en ce moment ? Appelez votre numéro d'urgence local."
   },
   "grounding": {
     "title": "Techniques d'Ancrage",
@@ -58,7 +62,9 @@
     "searchTip": "Recherchez « ligne d'aide en cas de crise [votre pays] » ou « ligne d'écoute santé mentale »",
     "hospitalTip": "Contactez les hôpitaux ou services de santé locaux pour un soutien en santé mentale d'urgence",
     "generalEmergencyTip": "Dans de nombreux pays, les services d'urgence généraux (comme le 911, le 999 ou le 112) peuvent vous aider",
-    "findHelpline": "Trouver une Ligne d'Aide (findahelpline.com)"
+    "findHelpline": "Trouver une Ligne d'Aide (findahelpline.com)",
+    "helplinesNearYou": "Lignes d'aide près de chez vous",
+    "callTitle": "Appeler {{title}} au {{phone}}"
   },
   "calm": {
     "title": "Calme Maintenant",
@@ -78,5 +84,11 @@
     "warningSigns": "Signes d'Alerte",
     "copingStrategies": "Stratégies d'Adaptation",
     "supportContacts": "Contacts de Soutien"
+  },
+  "orgSupport": {
+    "title": "Soutien de votre organisation",
+    "titleNamed": "Soutien de {{org}}",
+    "line": "Ligne d'aide aux employés",
+    "contact": "Contact bien-être"
   }
 }

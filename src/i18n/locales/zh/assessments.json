@@ -52,7 +52,10 @@
     "yourResponses": "你的回答",
     "notAvailable": "无数据",
     "disclaimerLabel": "免责声明：",
-    "disclaimerText": "此筛查工具不是诊断工具。应与合格的医疗专业人员讨论结果，以进行适当的评估和获取治疗建议。"
+    "disclaimerText": "此筛查工具不是诊断工具。应与合格的医疗专业人员讨论结果，以进行适当的评估和获取治疗建议。",
+    "selfHarmTitle": "你告诉我们你有过伤害自己的念头",
+    "selfHarmBody": "谢谢你的坦诚。无论分数如何，在这件事上你都值得获得支持。请今天就和一个人谈谈。如果你可能会将这些念头付诸行动，请立即拨打紧急服务电话。",
+    "selfHarmPlan": "打开危机帮助和我的安全计划"
   },
   "reminder": {
     "title": "评估提醒",
@@ -133,7 +136,12 @@
       "gad7": "广泛性焦虑障碍量表-7（GAD-7）。经过验证的焦虑严重程度测量工具",
       "who5": "世界卫生组织幸福感指数（WHO-5）。衡量积极心理幸福感",
       "dass21": "DASS-21。三个经过验证的子量表整合于一次综合评估"
-    }
+    },
+    "back": "返回",
+    "titlePlain": "测评",
+    "introPlain2": "几个问题，看看你现在的状况。",
+    "pastResults": "过往结果",
+    "lastResult": "上次：{{result}}"
   },
   "clinicalInfo": {
     "phq9": {

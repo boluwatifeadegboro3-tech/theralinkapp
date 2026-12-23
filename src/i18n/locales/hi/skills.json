@@ -95,7 +95,12 @@
     "description": "ऐसे कौशल जिनका आप एक से ज़्यादा बार अभ्यास करते हैं। हर बार लौटने पर यह आसान होता जाता है, और आपका अभ्यास आपके इतिहास में सहेजा जाता है।",
     "noMatch": "अभी तक कोई कौशल इससे मेल नहीं खाता।",
     "searchAriaLabel": "कौशल खोजें",
-    "searchPlaceholder": "कौशल खोजें"
+    "searchPlaceholder": "कौशल खोजें",
+    "start": "शुरुआत",
+    "progressOf": "{{total}} में से {{count}}",
+    "minutes": "{{count}} मिनट",
+    "learned": "सीखा हुआ",
+    "practiseToday": "आज अभ्यास करें"
   },
   "toasts": {
     "practiceLoggedTitle": "अभ्यास लॉग किया गया!",

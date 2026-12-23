@@ -88,7 +88,9 @@
     "monthly": "Miesięczny",
     "annual": "Roczny",
     "perYear": "/rok",
-    "maybeLater": "Może później"
+    "maybeLater": "Może później",
+    "resetsIn_few": "Odnowi się za {{count}} godziny",
+    "resetsIn_many": "Odnowi się za {{count}} godzin"
   },
   "subscriptionCard": {
     "checkoutErrorTitle": "Błąd",
@@ -129,7 +131,9 @@
     "upgradeToPremium": "Przejdź na Premium",
     "messagesLeft_one": "Pozostała {{count}} wiadomość na dziś",
     "messagesLeft_other": "Pozostało {{count}} wiadomości na dziś",
-    "upgrade": "Przejdź na wyższy plan"
+    "upgrade": "Przejdź na wyższy plan",
+    "messagesLeft_few": "Na dziś zostały {{count}} wiadomości",
+    "messagesLeft_many": "Na dziś zostało {{count}} wiadomości"
   },
   "page": {
     "meta": {

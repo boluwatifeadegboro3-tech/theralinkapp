@@ -38,14 +38,27 @@
       "parenting": "Foreldreskap",
       "pressure-and-overload": "Pressure and overload",
       "body-image-and-eating": "Body image and eating"
-    }
+    },
+    "themes": {
+      "more": "Mer"
+    },
+    "commonQuestions": "Vanlige spørsmål",
+    "start": "Kom i gang",
+    "startHere": "Start her",
+    "tryAgain": "Prøv igjen",
+    "saved": "Lagret"
   },
   "list": {
     "recommended": "Anbefalt for deg",
     "allTracks": "Alle løp",
     "progress": "{{percent}}% fullført",
     "modules": "{{count}} moduler",
-    "estimatedTime": "{{minutes}} min"
+    "estimatedTime": "{{minutes}} min",
+    "bug": "Rapporter et problem",
+    "organisation": "Organisasjon",
+    "privacySafety": "Personvern og sikkerhet",
+    "helpGroup": "Hjelp",
+    "therapist": "Terapeut"
   },
   "module": {
     "complete": "Fullfør modul",
@@ -139,7 +152,8 @@
     "breatheIn": "Pust inn...",
     "hold": "Hold...",
     "breatheOut": "Pust ut...",
-    "noPressure": "Ikke noe press. Avslutt når som helst."
+    "noPressure": "Ikke noe press. Avslutt når som helst.",
+    "finish": "Avslutt"
   },
   "lessonCard": {
     "audioIssueTitle": "Problem med lydavspilling",

@@ -3,7 +3,7 @@
   "subtitle": "Nyocha ahụike uche dabere na ihe akwadoro",
   "backToDashboard": "Dashboard",
   "types": {
-    "phq9": "PHQ-9 Mgbu Mkpu",
+    "phq9": "PHQ-9 Ịda mba n'obi",
     "gad7": "GAD-7 Nchegbu",
     "burnout": "Nyocha Ike Ọgwụgwụ"
   },
@@ -46,13 +46,16 @@
     "trendStable": "Kwụ Aka",
     "subscaleScores": "Akara Ngalaba Nta",
     "dass21Norm": "A na-amụba akara ya ugboro abụọ ka o dabara na ụkpụrụ DASS-42 (e tinyere mmụba ×2)",
-    "subscaleDepression": "Mgbu Mkpu",
+    "subscaleDepression": "Ịda mba n'obi",
     "subscaleAnxiety": "Nchegbu",
     "subscaleStress": "Nrụgide",
     "yourResponses": "Nzaghachi Gị",
     "notAvailable": "Enweghị",
     "disclaimerLabel": "Nkwuputa:",
-    "disclaimerText": "Akụrụngwa nyocha a abụghị ihe nchọpụta ọrịa. Ekwesịrị ịkpa nsonaazụ ya na onye nlekọta ahụike zuru ezu maka nyocha na ndụmọdụ ọgwụgwọ ziri ezi."
+    "disclaimerText": "Akụrụngwa nyocha a abụghị ihe nchọpụta ọrịa. Ekwesịrị ịkpa nsonaazụ ya na onye nlekọta ahụike zuru ezu maka nyocha na ndụmọdụ ọgwụgwọ ziri ezi.",
+    "selfHarmTitle": "Ị gwara anyị na i nweela echiche imerụ onwe gị ahụ",
+    "selfHarmBody": "Daalụ maka ikwu eziokwu. I kwesịrị inweta nkwado n'ihe a, n'agbanyeghị ihe akara gị na-ekwu. Biko gwa mmadụ okwu taa. Ọ bụrụ na i nwere ike ime ihe echiche ndị a na-ekwu, kpọọ ọrụ mberede ugbu a.",
+    "selfHarmPlan": "Mepee enyemaka mberede na atụmatụ nchekwa m"
   },
   "reminder": {
     "title": "Ncheta Nyocha",
@@ -109,7 +112,7 @@
     "historyTitle": "Akụkọ Nyocha",
     "assessmentMetaTitle": "Nyocha {{name}}",
     "metaDescription": "Soro ahụike uche gị site n'akụrụngwa nyocha dọkịta akwadoro",
-    "intro": "Akụrụngwa nyocha dabere na ihe akwadoro. Nsonaazụ bụ nzuzo ma naanị ekekọrịta ya na ọgụgụ isi gị jikọrọ.",
+    "intro": "Akụrụngwa nyocha dabere na ihe akwadoro. Nsonaazụ bụ nzuzo ma naanị ekekọrịta ya na onye nduzi gị jikọrọ.",
     "lastScore": "Akara ikpeazụ:",
     "viewAllHistory": "Hụ akụkọ niile",
     "viewAllHistoryDesc": "Nyochaa nyocha gara aga ma soro ọganihu gị n'ime oge",
@@ -118,49 +121,54 @@
     "questionsCount": "Ajụjụ {{count}}",
     "scoredRange": "akara ọ bụla site na 0 ruo {{max}}, kachasị {{maxScore}}.",
     "higherScoresBetter": "Akara dị elu na-egosi ahụike mma karịa.",
-    "threeSubscales": "Ngalaba nta atọ: Mgbu Mkpu, Nchegbu, na Nrụgide.",
-    "privacyNote": "Nzaghachi gị bụ nzuzo ma naanị gị na ọgụgụ isi ọ bụla ejikọrọ ya ga-ahụ ya.",
+    "threeSubscales": "Ngalaba nta atọ: Ịda mba n'obi, Nchegbu, na Nrụgide.",
+    "privacyNote": "Nzaghachi gị bụ nzuzo ma naanị gị na onye nduzi ọ bụla ejikọrọ ya ga-ahụ ya.",
     "previousResult": "Nsonaazụ gara aga",
     "cancel": "Kagbuo",
     "badges": {
-      "depression": "Mgbu Mkpu",
+      "depression": "Ịda mba n'obi",
       "anxiety": "Nchegbu",
       "wellbeing": "Ahụike",
-      "dass21": "Mgbu Mkpu · Nchegbu · Nrụgide"
+      "dass21": "Ịda mba n'obi · Nchegbu · Nrụgide"
     },
     "descriptions": {
-      "phq9": "Patient Health Questionnaire-9. Ọkọlọtọ nyocha mgbu mkpu kacha mma",
+      "phq9": "Patient Health Questionnaire-9. Ọkọlọtọ nyocha ịda mba n'obi kacha mma",
       "gad7": "Generalized Anxiety Disorder-7. Ihe atụ ike nchegbu akwadoro",
       "who5": "WHO Wellbeing Index. Ahụike uche ọma",
       "dass21": "DASS-21. Ngalaba nta atọ akwadoro n'otu nyocha zuru ezu"
-    }
+    },
+    "back": "Laghachi",
+    "titlePlain": "Nnyocha ahụike",
+    "introPlain2": "Ajụjụ ole na ole iji hụ otú i mere.",
+    "pastResults": "Nsonaazụ ndị gara aga",
+    "lastResult": "Nke ikpeazụ: {{result}}"
   },
   "clinicalInfo": {
     "phq9": {
       "name": "PHQ-9",
-      "fullName": "Patient Health Questionnaire-9",
-      "description": "Akụrụngwa nyocha akwadoro maka ogo mgbu mkpu"
+      "fullName": "Ajụjụ Ahụike Onye Ọrịa-9",
+      "description": "Akụrụngwa nyocha akwadoro maka ogo ịda mba n'obi"
     },
     "gad7": {
       "name": "GAD-7",
-      "fullName": "Generalized Anxiety Disorder-7",
+      "fullName": "Ọrịa Nchegbu Izugbe-7",
       "description": "Akụrụngwa nyocha akwadoro maka ogo nchegbu"
     },
     "who5": {
       "name": "WHO-5",
-      "fullName": "WHO Wellbeing Index",
+      "fullName": "Ntụ Ọdịmma nke WHO",
       "description": "Ihe atụ akwadoro nke ahụike uche ọma"
     },
     "dass21": {
       "name": "DASS-21",
       "fullName": "Depression Anxiety Stress Scales (ihe 21)",
-      "description": "Na-atụ mgbu mkpu, nchegbu, na nrụgide site na ngalaba nta atọ akwadoro"
+      "description": "Na-atụ ịda mba n'obi, nchegbu, na nrụgide site na ngalaba nta atọ akwadoro"
     }
   },
   "clinicalQuestions": {
     "phq9": {
       "1": "Mmasị ntakịrị ma ọ bụ obi ụtọ ntakịrị n'ime ihe",
-      "2": "Ịnwe mmetụta ịda mbà, mgbu mkpu, ma ọ bụ enweghị olileanya",
+      "2": "Ịnwe mmetụta ịda mbà, ịda mba n'obi, ma ọ bụ enweghị olileanya",
       "3": "Nsogbu idaba n'ụra ma ọ bụ ịnọgide n'ụra, ma ọ bụ ihi ụra oke ukwuu",
       "4": "Ịnwe mmetụta ike gwụrụ gị ma ọ bụ enweghị ike",
       "5": "Agụụ adịghị eri gị nke ọma ma ọ bụ iri nri oke ukwuu",
@@ -242,9 +250,9 @@
     "who5Good": "Ahụike gị dị mma! Gaa n'ihu na omume mma na nlekọta onwe gị.",
     "who5ModerateA": "Tụlee ịgbakwunye omume ndị na-eweta gị ọṅụ na ọganihu.",
     "who5ModerateB": "Lekwasị anya n'ịdị mma ụra na idobe mmekọrịta.",
-    "who5LowA": "Achọpụtara ahụike dị ala. Tụlee ime nyocha mgbu mkpu PHQ-9.",
+    "who5LowA": "Achọpụtara ahụike dị ala. Tụlee ime nyocha ịda mba n'obi PHQ-9.",
     "who5LowB": "Ịgwa onye ọkachamara ahụike uche okwu nwere ike ịbara uru.",
-    "dass21DepressionElevated": "Ngalaba nta mgbu mkpu dị {{severity}}. Tụlee ikwu banyere nke a na ọgụgụ isi gị ma ọ bụ onye ọkachamara.",
+    "dass21DepressionElevated": "Ngalaba nta ịda mba n'obi dị {{severity}}. Tụlee ikwu banyere nke a na onye nduzi gị ma ọ bụ onye ọkachamara.",
     "dass21AnxietyElevated": "Ngalaba nta nchegbu dị {{severity}}. Akụrụngwa iku ume na idozi onwe nwere ike inyere aka ijikwa mgbaàmà.",
     "dass21StressElevated": "Ngalaba nta nrụgide dị {{severity}}. Nwaa akụrụngwa nyocha ike na iwu oke.",
     "dass21AllNormal": "Ngalaba nta atọ niile dị n'ime ogo izugbe. Gaa n'ihu na-enyocha ya n'ime oge.",

@@ -579,5 +579,16 @@
       "disableFailedTitle": "Tidak dapat melumpuhkan",
       "disabledTitle": "Pengesahan dua langkah dimatikan"
     }
+  },
+  "privacyPage": {
+    "title": "Privasi",
+    "checkIns": "Semakan",
+    "practices": "Penulisan dan amalan",
+    "moments": "Detik yang disimpan",
+    "momentsBody": "Perkara yang anda catat untuk diingati"
+  },
+  "theraPlus": {
+    "notNow": "Kekalkan",
+    "yourPlan": "Pelan anda"
   }
 }

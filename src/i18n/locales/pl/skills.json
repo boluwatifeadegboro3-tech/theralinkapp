@@ -95,7 +95,12 @@
       "social": "Relacje"
     },
     "noMatch": "Żadna umiejętność jeszcze nie pasuje.",
-    "clearSearch": "Wyczyść wyszukiwanie"
+    "clearSearch": "Wyczyść wyszukiwanie",
+    "start": "Start",
+    "progressOf": "{{count}} z {{total}}",
+    "minutes": "{{count}} min",
+    "learned": "Poznane",
+    "practiseToday": "Ćwicz dziś"
   },
   "toasts": {
     "practiceLoggedTitle": "Ćwiczenie zapisane!",

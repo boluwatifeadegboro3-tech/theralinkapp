@@ -73,7 +73,7 @@
     "explainer": "Kreise sind live, moderatorengeführte Gruppensitzungen. Ein geschulter Moderator startet und leitet jedes Treffen. Sobald Sie Mitglied sind, sehen Sie den Beitrittslink.",
     "riskFlagNotice": "Der Zugang zu Kreisen ist vorübergehend eingeschränkt. Bitte besuchen Sie die <link>Hilfe-Seite</link>.",
     "couldNotLoadCircles": "Wir konnten die Kreise gerade nicht laden. Möglicherweise gab es ein Problem mit Ihrer Verbindung oder bei uns.",
-    "noCirclesAvailable": "Momentan sind keine Kreise zum Beitreten offen. Schau bald wieder vorbei.",
+    "noCirclesAvailable": "Gerade ist kein Kreis offen. Neue starten regelmäßig, schauen Sie also bald wieder vorbei.",
     "tryAgain": "Erneut versuchen",
     "allSessionsFull": "Alle Sitzungen voll",
     "allCirclesFullNotice": "Alle Kreise zu diesem Thema sind derzeit voll. Tragen Sie sich in die Warteliste ein, um benachrichtigt zu werden, sobald ein Platz frei wird oder ein neuer Kreis entsteht.",
@@ -110,7 +110,38 @@
       "inviteDeclinedDesc": "Sie wurden von der Warteliste entfernt.",
       "reportSubmittedTitle": "Meldung übermittelt",
       "reportSubmittedDesc": "Danke, dass Sie helfen, unsere Community sicher zu halten."
-    }
+    },
+    "back": "Zurück",
+    "heroA": "Sie sind",
+    "heroB": "nicht allein damit.",
+    "heroSub": "Kleine Gruppen, geleitet von geschulten Moderatoren.",
+    "noneJoined": "Sie sind noch keinem Kreis beigetreten.",
+    "howItWorks": "So funktionieren Kreise",
+    "how": [
+      {
+        "title": "Einem Kreis beitreten",
+        "body": "Eine kleine Gruppe mit ähnlichen Erfahrungen."
+      },
+      {
+        "title": "Live treffen",
+        "body": "Die Moderation eröffnet und begleitet jede Sitzung."
+      },
+      {
+        "title": "Teilen Sie nur, was Sie möchten",
+        "body": "Zuhören reicht immer."
+      }
+    ],
+    "yourCircle": "Ihr Kreis",
+    "findACircle": "Kreis finden",
+    "topicFilter": "Themen",
+    "allTopics": "Alle",
+    "zoneYours": "Die Zeiten gelten in Ihrer Zeitzone.",
+    "zoneOther": "Die Zeiten gelten für die Zeitzone {{zone}}.",
+    "weekly": "Trifft sich jede Woche",
+    "whatYouCover": "Darum geht es",
+    "youreIn": "Sie sind dabei",
+    "tryAnotherTime": "Andere Zeit probieren",
+    "reportProblem": "Problem melden"
   },
   "communityRulesCard": {
     "title": "Community-Regeln",
@@ -121,7 +152,8 @@
       "Keine Werbung, Spam oder Abwerbung außerhalb der Plattform.",
       "Halten Sie sich an Sitzungsablauf und Zeitlimits.",
       "Respektieren Sie die Privatsphäre. keine persönlichen Details teilen."
-    ]
+    ],
+    "summary": "{{n}} Regeln, denen alle Mitglieder zustimmen"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Sitzungsablauf: {{title}}",
@@ -140,13 +172,16 @@
     "remainingMinutes": "noch {{minutes}} Min."
   },
   "myCirclesSection": {
-    "heading": "Mein Kreis",
+    "heading": "Ihr Kreis",
     "activeMember": "Aktives Mitglied",
     "scheduleTBC": "Zeitplan noch offen",
     "dayPlural": "{{day}}e",
     "joinSession": "Sitzung beitreten",
-    "noLinkYet": "Noch kein Link",
-    "leave": "Verlassen"
+    "noLinkYet": "Link noch nicht bereit",
+    "leave": "Verlassen",
+    "nextSession": "Nächste Sitzung: {{when}}",
+    "people_one": "{{count}} Person",
+    "people_other": "{{count}} Personen"
   },
   "circleCard": {
     "full": "Voll",
@@ -162,8 +197,8 @@
     "selectIssueTypePlaceholder": "Problemart auswählen",
     "issueHarassment": "Belästigung",
     "issueInappropriateContent": "Unangemessener Inhalt",
-    "issueCrisisBehavior": "Krisenverhalten",
-    "issueRuleViolation": "Regelverstoß",
+    "issueCrisisBehavior": "Krisenverhalten / Äußerungen über Selbstverletzung",
+    "issueRuleViolation": "Verstoß gegen Regeln oder Grenzen",
     "issueOther": "Sonstiges",
     "additionalNotesLabel": "Zusätzliche Notizen (optional)",
     "additionalNotesPlaceholder": "Geben Sie zusätzlichen Kontext an...",

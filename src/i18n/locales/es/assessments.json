@@ -52,7 +52,10 @@
     "yourResponses": "Tus respuestas",
     "notAvailable": "N/D",
     "disclaimerLabel": "Aviso:",
-    "disclaimerText": "Esta herramienta de detección no es un instrumento diagnóstico. Los resultados deben comentarse con un profesional de la salud cualificado para una evaluación adecuada y recomendaciones de tratamiento."
+    "disclaimerText": "Esta herramienta de detección no es un instrumento diagnóstico. Los resultados deben comentarse con un profesional de la salud cualificado para una evaluación adecuada y recomendaciones de tratamiento.",
+    "selfHarmTitle": "Nos has contado que has tenido pensamientos de hacerte daño",
+    "selfHarmBody": "Gracias por tu sinceridad. Mereces apoyo con esto, diga lo que diga tu puntuación. Habla con alguien hoy. Si puede que actúes según estos pensamientos, llama a los servicios de emergencia ahora.",
+    "selfHarmPlan": "Abrir ayuda en crisis y mi plan de seguridad"
   },
   "reminder": {
     "title": "Recordatorio de Evaluación",
@@ -133,7 +136,12 @@
       "gad7": "Trastorno de Ansiedad Generalizada-7. Medida validada de severidad de ansiedad",
       "who5": "Índice de Bienestar de la OMS. Bienestar psicológico positivo",
       "dass21": "DASS-21. Tres subescalas validadas en una evaluación integral"
-    }
+    },
+    "back": "Atrás",
+    "titlePlain": "Revisiones",
+    "introPlain2": "Unas preguntas para ver cómo estás.",
+    "pastResults": "Resultados anteriores",
+    "lastResult": "Último: {{result}}"
   },
   "clinicalInfo": {
     "phq9": {

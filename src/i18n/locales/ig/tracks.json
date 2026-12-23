@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Ụzọ Nduzi",
+    "title": "Mmemme m",
     "backToDashboard": "Dashboard"
   },
   "libraryPage": {
@@ -37,15 +37,70 @@
       "identity-and-meaning": "Njirimara na uru",
       "parenting": "Ịzụ Nwa",
       "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating"
-    }
+      "body-image-and-eating": "Body image and eating",
+      "neurodivergence": "Uche na-arụ ọrụ n'ụzọ dị iche",
+      "addiction-and-recovery": "Ihe riri ahụ na mgbake"
+    },
+    "themes": {
+      "more": "Ndị ọzọ"
+    },
+    "commonQuestions": "Ajụjụ a na-ajụkarị",
+    "start": "Malite",
+    "startHere": "Malite ebe a",
+    "tryAgain": "Nwaa ọzọ",
+    "saved": "Echekwara",
+    "pickedTitle": "Ahọpụtaara gị",
+    "pickedChose": "Ị họọrọ {{label}}",
+    "pickedSignup": "Site na ndebanye aha gị",
+    "pickedMoments": "Site n'Oge gị",
+    "pickedReads": "Ihe ọgụgụ ahọpụtaara gị",
+    "pickedWrote": "I dere banyere {{label}} n'izu a",
+    "save": "Chekwaa",
+    "minRead": "Ọgụgụ nkeji {{count}}",
+    "inShort": "Na nkenke",
+    "lastReviewed": "Nlele ikpeazụ",
+    "tryThisNow": "Nwaa nke a ugbu a",
+    "couldNotLoad": "Enweghị ike ibu ihe ọgụgụ a. Lelee njikọ ịntanetị gị ma nwaa ọzọ.",
+    "relatedReads": "Ihe ọgụgụ ndị yiri ya",
+    "subtitlePlain": "Ihe ọgụgụ na mmemme ọmụmụ dị mkpụmkpụ.",
+    "firstWeekKicker": "Ụbọchị 7 · Ọ bụghị iwu",
+    "weekCourseTitle": "Otu izu iji pụta n'ebe ị kpọchiri",
+    "weekCourseDescription": "Otu ajụjụ na otu nzọụkwụ bara uru kwa ụbọchị, ruo ụbọchị asaa. Gaa n'ọsọ nke gị.",
+    "searching": "Na-achọ…",
+    "startHereReads": "Ihe ọgụgụ ị ga-eji malite"
   },
   "list": {
     "recommended": "A tụrụ aro maka gị",
     "allTracks": "Ụzọ Niile",
     "progress": "{{percent}}% zuru oke",
     "modules": "Ngalaba {{count}}",
-    "estimatedTime": "Nkeji {{minutes}}"
+    "estimatedTime": "Nkeji {{minutes}}",
+    "bug": "Kọọ nsogbu",
+    "organisation": "Ụlọ ọrụ",
+    "privacySafety": "Nzuzo na nchekwa",
+    "helpGroup": "Enyemaka",
+    "therapist": "Onye nduzi ahụike uche",
+    "help": "Enyemaka na nkwado",
+    "dark": "Ọchịchịrị",
+    "system": "Akpaghị aka",
+    "light": "Ìhè",
+    "large": "Ukwu",
+    "small": "Nta",
+    "normal": "Nkịtị",
+    "appearance": "Ọdịdị na nha ederede",
+    "tone": "Otú Thera si ekwu okwu",
+    "suggestions": "Aro ahaziri maka gị",
+    "privacy": "Nzuzo na data",
+    "location": "Ebe na mpaghara oge",
+    "delete": "Hichapụ akaụntụ",
+    "subtitle": "Mee ka Theralink rụọ ọrụ otú ị chọrọ.",
+    "yourApp": "Ngwa gị",
+    "appearanceShort": "Ọdịdị",
+    "textSize": "Nha ederede",
+    "yourCare": "Nlekọta gị",
+    "therapistValue": "Jikọọ ma ọ bụ kpọọ òkù",
+    "organisationValue": "Jiri koodu sonye",
+    "feedback": "Zipu nzaghachi"
   },
   "module": {
     "complete": "Mezuo Ngalaba",
@@ -108,7 +163,7 @@
   },
   "names": {
     "managing-anxiety": "Ijikwa Nchegbu",
-    "overcoming-depression": "Imeri Mgbu Mkpu",
+    "overcoming-depression": "Imeri Ịda mba n'obi",
     "building-self-worth": "Iwu Uru Onwe",
     "healing-relationships": "Igwọ Mmekọrịta",
     "beating-burnout": "Imeri Ike Ọgwụgwụ",
@@ -139,7 +194,10 @@
     "breatheIn": "Kuru ume...",
     "hold": "Jide ya...",
     "breatheOut": "Kupụ ume...",
-    "noPressure": "Enweghị nrụgide. Mechie ya mgbe ọ bụla."
+    "noPressure": "Enweghị nrụgide. Mechie ya mgbe ọ bụla.",
+    "finish": "Mechaa",
+    "stepOf": "Nzọụkwụ {{current}} n'ime {{total}}",
+    "nextStep": "Nzọụkwụ ọzọ"
   },
   "lessonCard": {
     "audioIssueTitle": "Nsogbu ịkpọ ụda",
@@ -152,7 +210,8 @@
     "ariaPlayAudio": "Kpọọ ụda maka nkuzi a",
     "exerciseLabel": "Mmega Ahụ",
     "purposeLabel": "Ebumnuche: {{purpose}}",
-    "instructionsLabel": "Ntụziaka"
+    "instructionsLabel": "Ntụziaka",
+    "optionalPractice": "Mmega ị nwere ike ịhọrọ"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -180,7 +239,8 @@
     "listen": "Gee Ntị",
     "ttsWhyThisHappens": "Ihe mere nke a si eme.",
     "ttsWhatToDo": "Ihe ị ga-eme.",
-    "ttsLowEnergyPrefix": "Ọ bụrụ na taa adị arọ, nke a ka ga-aba uru: {{option}}"
+    "ttsLowEnergyPrefix": "Ọ bụrụ na taa adị arọ, nke a ka ga-aba uru: {{option}}",
+    "references": "Ebe e si nweta ozi na ihe ọgụgụ ndị ọzọ"
   },
   "moduleFeedback": {
     "question": "Nke a nyere aka taa?",
@@ -195,7 +255,9 @@
     "trackLessonProgress": "{{trackName}} · Nkuzi {{current}} nke {{total}}",
     "practiceWithGuidance": "Mee ya na Nduzi (nkeji 2)",
     "completed": "Emechara",
-    "markAsComplete": "Kaa dịka Emezuru"
+    "markAsComplete": "Kaa dịka Emezuru",
+    "completeAndContinue": "Mechaa akụkụ a ma gaa n'ihu",
+    "finishLessonsFirst": "Gụọ ihe ọmụmụ niile iji mechaa akụkụ a."
   },
   "outcomeStatement": {
     "position": {

@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "Alltag und du selbst", "subtitle": "Was dich die meisten Tage begleitet" },
-    "relationships": { "title": "Beziehungen", "subtitle": "Die Menschen, die deine Tage prägen" },
-    "loss_and_change": { "title": "Verlust und Veränderung", "subtitle": "Etwas, das Spuren hinterlassen hat" },
-    "identity_and_meaning": { "title": "Identität und Selbstwert", "subtitle": "Wer du bist, wer du gerade wirst" },
-    "work_and_money": { "title": "Arbeit, Studium und Geld", "subtitle": "Der Druck, den du durch die Woche trägst" },
-    "trauma_and_past": { "title": "Trauma und schwierige Erfahrungen", "subtitle": "Dinge, die noch Gewicht haben" },
-    "parenthood": { "title": "Elternschaft", "subtitle": "Die Last, jemanden großzuziehen" },
-    "big_life_moments": { "title": "Große Lebensmomente", "subtitle": "Kapitel, die sich verschoben haben" },
-    "hidden_struggles": { "title": "Verborgene Kämpfe", "subtitle": "Dinge, die du für dich behalten hast" }
+    "daily_life_and_self": {
+      "title": "Alltag und du selbst",
+      "subtitle": "Was dich die meisten Tage begleitet"
+    },
+    "relationships": {
+      "title": "Beziehungen",
+      "subtitle": "Die Menschen, die deine Tage prägen"
+    },
+    "loss_and_change": {
+      "title": "Verlust und Veränderung",
+      "subtitle": "Etwas, das Spuren hinterlassen hat"
+    },
+    "identity_and_meaning": {
+      "title": "Identität und Selbstwert",
+      "subtitle": "Wer du bist, wer du gerade wirst"
+    },
+    "work_and_money": {
+      "title": "Arbeit, Studium und Geld",
+      "subtitle": "Der Druck, den du durch die Woche trägst"
+    },
+    "trauma_and_past": {
+      "title": "Trauma und schwierige Erfahrungen",
+      "subtitle": "Dinge, die noch Gewicht haben"
+    },
+    "parenthood": {
+      "title": "Elternschaft",
+      "subtitle": "Die Last, jemanden großzuziehen"
+    },
+    "big_life_moments": {
+      "title": "Große Lebensmomente",
+      "subtitle": "Kapitel, die sich verschoben haben"
+    },
+    "hidden_struggles": {
+      "title": "Verborgene Kämpfe",
+      "subtitle": "Dinge, die du für dich behalten hast"
+    },
+    "anxiety_and_fear": {
+      "title": "Angst und Furcht",
+      "subtitle": "Was dir Angst macht"
+    },
+    "health_and_body": {
+      "title": "Gesundheit und Körper",
+      "subtitle": "Wie sich dein Körper auf dich auswirkt"
+    },
+    "habits_and_coping": {
+      "title": "Gewohnheiten und Bewältigung",
+      "subtitle": "Bewältigungsweisen, die du ändern möchtest"
+    },
+    "belonging_and_identity": {
+      "title": "Zugehörigkeit und Identität",
+      "subtitle": "Wer du in der Welt bist"
+    }
   },
   "items": {
     "mind_wont_switch_off": "Mein Kopf ist unruhig und kommt nicht zur Ruhe",
@@ -102,6 +145,30 @@
     "alone_in_this": "Ich fühle mich damit allein",
     "pretending_im_fine": "Ich tue so, als wäre alles in Ordnung",
     "scared_to_be_judged": "Ich habe Angst, verurteilt zu werden",
-    "thoughts_that_scare_me": "Ich habe Gedanken, die mir Angst machen"
+    "thoughts_that_scare_me": "Ich habe Gedanken, die mir Angst machen",
+    "panic_attacks": "Ich bekomme Panikattacken",
+    "health_worries": "Ich mache mir viele Sorgen um meine Gesundheit",
+    "social_situations_anxious": "Soziale Situationen machen mir Angst",
+    "on_edge_most_of_time": "Ich bin die meiste Zeit angespannt",
+    "avoid_what_scares_me": "Ich vermeide Dinge, die mir Angst machen",
+    "afraid_something_bad": "Ich habe Angst, dass etwas Schlimmes passiert",
+    "long_term_illness_or_pain": "Ich lebe mit einer chronischen Krankheit oder chronischen Schmerzen",
+    "body_working_against_me": "Mein Körper fühlt sich an, als würde er gegen mich arbeiten",
+    "recovering_from_illness": "Ich erhole mich von einer Krankheit oder Verletzung",
+    "eating_hard_to_manage": "Mein Essverhalten ist schwer in den Griff zu bekommen",
+    "tired_all_the_time": "Ich bin ständig müde",
+    "hormones_affecting_mood": "Hormone oder die Wechseljahre wirken sich auf meine Stimmung aus",
+    "drinking_more_than_id_like": "Ich trinke mehr, als mir lieb ist",
+    "cant_stop_scrolling": "Ich kann nicht aufhören zu scrollen",
+    "food_to_cope": "Ich nutze Essen, um zurechtzukommen",
+    "habit_to_break": "Ich habe mir eine Gewohnheit angeeignet, die ich loswerden will",
+    "keep_putting_off": "Ich schiebe Dinge immer wieder auf",
+    "hurt_myself_when_too_much": "Ich verletze mich selbst, wenn alles zu viel wird",
+    "dont_belong_anywhere": "Ich habe das Gefühl, nirgendwo dazuzugehören",
+    "racism_or_discrimination": "Ich habe Rassismus oder Diskriminierung erlebt",
+    "far_from_home": "Ich lebe weit weg von zu Hause oder der Familie",
+    "might_be_neurodivergent": "Ich glaube, ich könnte neurodivergent sein (ADHS, Autismus)",
+    "diagnosed_adhd_or_autism": "Bei mir wurde ADHS oder Autismus diagnostiziert",
+    "feel_different": "Ich fühle mich anders als die Menschen um mich herum"
   }
 }

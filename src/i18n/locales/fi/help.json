@@ -77,5 +77,11 @@
     "warningSigns": "Varoitusmerkit",
     "copingStrategies": "Selviytymiskeinot",
     "supportContacts": "Tukiyhteydet"
+  },
+  "orgSupport": {
+    "title": "Tukea organisaatioltasi",
+    "titleNamed": "Tukea: {{org}}",
+    "line": "Työntekijöiden tukipuhelin",
+    "contact": "Hyvinvoinnin yhteyshenkilö"
   }
 }

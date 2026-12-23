@@ -90,7 +90,27 @@
     "section13Intro": "Hvis du har spørsmål om denne erklæringen eller dataene dine:",
     "section13Email": "E-post: <1>info@theralinkapp.me</1>",
     "section13Location": "Sted: Storbritannia",
-    "section8TherapistTitle": "Terapeuten din"
+    "section8TherapistTitle": "Terapeuten din",
+    "section8Ai": "KI-leverandører, som nås gjennom Lovable AI Gateway: Google (Gemini) og OpenAI. De mottar de delene av innsjekkingene, samtalene og andre innlegg som trengs for å skrive et svar, en refleksjon eller en oppsummering, og opptak når du velger å snakke. Theralink bruker ikke innholdet ditt til å trene KI, og Lovable opplyser at kontraktene deres hindrer disse leverandørene i å trene på det eller beholde det",
+    "section2WellbeingTitle": "E. Velværeopplysninger og terapiopplysninger",
+    "section2WellbeingCheckups": "Svar på og resultater fra sjekkene (spørreskjemaene) du fullfører",
+    "section2WellbeingVoice": "Det du sier, hvis du velger å snakke i stedet for å skrive, og teksten det gjøres om til",
+    "section2WellbeingPlan": "Krisemesttringsplanen din, inkludert navn og numre til personer du legger inn i den",
+    "section2WellbeingIntake": "Svar på kartleggingsskjemaet du sender når du ber om å bli koblet til en terapeut",
+    "section2WellbeingTherapy": "Hvis du har en terapeut her: meldinger, samtaletidspunkter, temaer, øvelser, mål og notatene terapeuten din fører",
+    "section2WellbeingPayments": "Betalingsopplysninger. Kortopplysninger behandles av Stripe og lagres ikke av Theralink",
+    "section2WellbeingSpecial": "Mye av dette er opplysninger om helsen din, som har et ekstra vern i loven.",
+    "section8TherapistIntro": "Hvis du kobler deg til en terapeut på Theralink, kan terapeuten se følgende. Ingen ser det som terapeuten din med mindre dere er koblet sammen.",
+    "section8TherapistShared": "Innsjekkingene, Øyeblikkene, skrivingen og øvelsene du velger å dele. Etter at dere er koblet sammen, spør vi hva du vil dele, og ingenting deles før du svarer. Du kan ta med det du har lagret tidligere, endre valget ditt når som helst i personverninnstillingene, eller gjøre et enkelt innlegg privat. Hvis dere var koblet sammen før vi begynte å spørre, er delingen din som den var",
+    "section8TherapistIntake": "Kartleggingsskjemaet ditt, meldinger, temaer for samtalene og øvelsene og målene dere jobber med sammen",
+    "section8TherapistCheckups": "Resultatene fra sjekkene du fullfører hvis du deler innsjekkingene dine, og programstegene du fullfører hvis du deler øvelsene dine",
+    "section8TherapistSafety": "Sikkerhetsvarsler, for eksempel når noe du skriver tyder på at du kan være i fare. Disse kan vises for terapeuten selv om du ikke delte innlegget",
+    "section8TherapistSummary": "En oppsummering av tiden siden forrige samtale, skrevet med KI ut fra opplysningene ovenfor. Du kan slå dette av i Innstillinger",
+    "section8TherapistRatings": "Samtaleoppsummeringen inneholder aldri vurderingene dine av humør, stress, søvn eller energi. Terapeuten din er ansvarlig for notatene terapeuten fører om deg.",
+    "section8OthersTitle": "Selskaper som hjelper oss å drive Theralink",
+    "section8Payments": "Stripe, for å ta imot betaling for abonnementer og samtaler",
+    "section8Email": "Resend, for å sende e-post",
+    "section8Video": "Whereby, for videosamtaler. Hvis terapeuten din kobler til Zoom eller Google Calendar, sendes tidspunktet for samtalen og eventuelle notater terapeuten la til i bestillingen dit"
   },
   "terms": {
     "brandName": "Theralink",
@@ -258,7 +278,8 @@
         "likelihood": "Middels",
         "impact": "Middels",
         "mitigation1": "Ingen trening på brukerdata",
-        "mitigation2": "Forespørsler rutet via Lovable AI Gateway under SCC-er"
+        "mitigation2": "Forespørsler rutet via Lovable AI Gateway under SCC-er",
+        "mitigation3": "KI-funksjonene kan slås av i Innstillinger og er beskrevet i klart språk"
       },
       "risk5": {
         "risk": "Misbruk av plattformen for krisestøtte",
@@ -667,7 +688,8 @@
       "intro": "Theralink bruker følgende kategorier av underleverandører:",
       "bullet1": "Skyhostinginfrastruktur (datalagring og databehandling)",
       "bullet2": "Autentiseringstjenester (identitetsverifisering)",
-      "notice": "Den ansvarlige vil bli varslet om eventuelle endringer i underleverandører med <1>30 dagers varsel</1>."
+      "notice": "Den ansvarlige vil bli varslet om eventuelle endringer i underleverandører med <1>30 dagers varsel</1>.",
+      "bullet3": "KI-leverandører, for samtaleoppsummeringer og utkast (Google og OpenAI, gjennom Lovable AI Gateway)"
     },
     "section6": {
       "title": "6. Varsling om databrudd",
@@ -740,7 +762,8 @@
       "section10Title": "10. Kontakt",
       "section10Line1": "Forespørsler om databeskyttelse: info@theralinkapp.me",
       "section10Line2": "Sted: Storbritannia",
-      "footerLine": "Theralink. Databehandleravtale. Side {{page}} av {{total}}"
+      "footerLine": "Theralink. Databehandleravtale. Side {{page}} av {{total}}",
+      "section5Bullet3": "• KI-leverandører, for samtaleoppsummeringer og utkast (Google og OpenAI, gjennom Lovable AI Gateway)"
     }
   },
   "therapistAgreement": {
@@ -918,7 +941,8 @@
       "a": "Nei. Vi selger eller leier aldri personopplysninger, og vi deler ikke data med annonsører eller profileringsleverandører."
     },
     "faq5": {
-      "q": "Kan AI lese informasjonen min?"
+      "q": "Kan AI lese informasjonen min?",
+      "a": "KI-funksjonene behandler bare det innholdet som trengs for å lage det du ba om, for eksempel en refleksjon eller en oppsummering. Theralink bruker ikke innholdet ditt om psykisk helse til å trene KI. Lovable, som leverer KI-tilkoblingen vår, opplyser at kontraktene deres hindrer KI-leverandører i å trene på dette innholdet eller beholde det."
     },
     "faq6": {
       "q": "Hvordan er kontoen min beskyttet?",
@@ -943,7 +967,9 @@
     "headerTitle": "Hvordan Theralink bruker AI",
     "introBanner": "Enkelt sammendrag av hvor AI befinner seg i Theralink, hva det gjør, hva det ikke gjør, og hvor klientteksten faktisk går.",
     "section1": {
-      "title": "Hva AI-en gjør"
+      "title": "Hva AI-en gjør",
+      "item1": "<1>En oppsummering til terapeuten din før en samtale.</1> Bare hvis du lar KI-oppsummeringer for terapeuten stå på i Innstillinger. Når terapeuten ber om det, beskriver KI tiden din siden forrige samtale, dag for dag, ut fra det du har delt, temaene og øvelsene dine, eventuelle sikkerhetsvarsler og terapeutens egne notater. Vurderingene dine av humør, stress, søvn og energi brukes ikke.",
+      "item2": "<1>Hjelp inne i appen.</1> Refleksjoner etter en innsjekking, forslag, innsikt, ukentlige tilbakeblikk, samtalefølget «Thera» og utkast til notater og svar for terapeuter. Det meste kjøres når du eller terapeuten din bruker en funksjon. Noe, som innsikt, forberedes for deg mens KI-funksjonene er slått på."
     },
     "section2": {
       "title": "Risikokartlegging gjøres ikke av AI",
@@ -953,7 +979,11 @@
     },
     "section3": {
       "title": "Hvor klientteksten går",
-      "item3": "Det originale innsjekkings-, dagbok-, og reflektasjonsinnholdet lagres i Theralinks database, kryptert i ro, med radnivå-sikkerhet slik at bare brukeren (og deres terapeut der explisitt tilkoblet) kan lese det."
+      "item3": "Det originale innsjekkings-, dagbok-, og reflektasjonsinnholdet lagres i Theralinks database, kryptert i ro, med radnivå-sikkerhet slik at bare brukeren (og deres terapeut der explisitt tilkoblet) kan lese det.",
+      "item1": "KI-forespørsler går gjennom <1>Lovable AI Gateway</1>. Derfra sendes de til <3>Google (Gemini) eller OpenAI</3>. Opptak sendes til OpenAI for å bli gjort om til tekst. ElevenLabs leser leksjoner høyt og mottar bare leksjonsteksten, ikke noe du har skrevet.",
+      "item2": "Theralink bruker ikke innholdet ditt til å trene noen modell. Lovable opplyser at kontraktene deres hindrer KI-leverandørene deres i å trene på dette innholdet eller beholde det.",
+      "item4": "<1>Direktemeldinger</1> mellom klient og terapeut lagres, sjekkes for kriseord uten KI, og vises til terapeuten. De <3>sendes til KI bare når en terapeut ber om hjelp til å lage utkast til et svar</3>.",
+      "item5": "<1>Dagbokinnlegg og øvelser</1> kan brukes av KI-funksjoner mens KI er slått på, for eksempel for å lage innsikten din. Slå av KI-funksjonene i Innstillinger, så sendes de ikke."
     },
     "section4": {
       "title": "Hva AI ikke gjør"
@@ -966,7 +996,8 @@
       "item5": "Erstatte nødtjenester",
       "item6": "Dele privat informasjon med andre brukere",
       "item7": "Vurdere eller rangere risiko for selvmord eller selvskading",
-      "item8": "Sende meldinger til klienter på en terapeuts vegne"
+      "item8": "Sende meldinger til klienter på en terapeuts vegne",
+      "item9": "Beholder minner om deg hvis du slår av KI-hukommelsen i Innstillinger"
     },
     "section5": {
       "title": "Menneskelig tilsyn",
@@ -1044,7 +1075,8 @@
     "section8": {
       "title": "Hva vi aldri gjør",
       "bullet1": "Vi selger eller leier ikke ut personopplysninger.",
-      "bullet3": "Vi deler ikke data med annonsører eller analyseleverandører som bygger brukerprofiler."
+      "bullet3": "Vi deler ikke data med annonsører eller analyseleverandører som bygger brukerprofiler.",
+      "bullet2": "Theralink bruker ikke innhold om psykisk helse (refleksjoner, dagbok, samtaler) til å trene KI-modeller. Lovable, som leverer KI-tilkoblingen vår, opplyser at kontraktene deres hindrer KI-leverandører i å trene på det eller beholde det."
     },
     "section9": {
       "title": "Dine rettigheter",
@@ -1071,7 +1103,23 @@
       "row2Purpose": "Levering av transaksjons- og autentiserings-e-post",
       "row2Region": "EU / USA (SCC-er på plass)",
       "row3Name": "Stripe",
-      "row3Region": "EU / USA (SCC-er på plass)"
+      "row3Region": "EU / USA (SCC-er på plass)",
+      "row3Purpose": "Betaling for abonnementer og terapisamtaler, inkludert e-postadressen til den som betaler",
+      "row4Name": "Lovable AI Gateway (Google Gemini og OpenAI)",
+      "row4Purpose": "KI-svar, refleksjoner og samtaleoppsummeringer, og omgjøring av tale til tekst",
+      "row4Region": "EU / USA",
+      "row8Region": "EU / USA",
+      "row5Name": "Whereby",
+      "row5Purpose": "Videosamtaler",
+      "row5Region": "EØS",
+      "row6Name": "Zoom og Google Calendar",
+      "row6Purpose": "Bare hvis en terapeut kobler dem til: tidspunktet for samtalen og notatet til bestillingen",
+      "row6Region": "USA",
+      "row7Region": "USA",
+      "row7Name": "ElevenLabs",
+      "row7Purpose": "Leser leksjoner høyt. Mottar bare leksjonsteksten",
+      "row8Name": "Google",
+      "row8Purpose": "Innlogging med Google hvis du velger det, og skriftene appen laster inn"
     },
     "section11": {
       "title": "Hvis noe går galt",
@@ -1101,6 +1149,14 @@
   "legalPage": {
     "dangerLead": "I fare akkurat nå?",
     "dangerLink": "Få hjelp nå",
-    "privacy": "Personvernerklæring"
+    "privacy": "Personvernerklæring",
+    "back": "Tilbake",
+    "trust": "Tillitssenter",
+    "crumb": "Juridisk",
+    "kicker": "Juridisk",
+    "onThisPage": "På denne siden",
+    "questions": "Spørsmål?",
+    "alsoSee": "Se også:",
+    "terms": "Bruksvilkår"
   }
 }

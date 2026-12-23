@@ -133,27 +133,28 @@
       "gad7": "Ugonjwa wa Wasiwasi wa Jumla-7 (Generalized Anxiety Disorder-7). Kipimo kilichothibitishwa cha ukali wa wasiwasi",
       "who5": "Kielezo cha Ustawi cha WHO (WHO Wellbeing Index). Ustawi chanya wa kisaikolojia",
       "dass21": "DASS-21. Vipimo vidogo vitatu vilivyothibitishwa katika tathmini moja kamili"
-    }
+    },
+    "back": "Rudi"
   },
   "clinicalInfo": {
     "phq9": {
       "name": "PHQ-9",
-      "fullName": "Patient Health Questionnaire-9",
+      "fullName": "Dodoso la Afya ya Mgonjwa-9",
       "description": "Zana ya uchunguzi iliyothibitishwa kwa ukali wa msongo wa mawazo"
     },
     "gad7": {
       "name": "GAD-7",
-      "fullName": "Generalized Anxiety Disorder-7",
+      "fullName": "Kipimo cha Wasiwasi wa Jumla-7",
       "description": "Zana ya uchunguzi iliyothibitishwa kwa ukali wa wasiwasi"
     },
     "who5": {
       "name": "WHO-5",
-      "fullName": "WHO Wellbeing Index",
+      "fullName": "Kipimo cha Ustawi cha WHO",
       "description": "Kipimo kilichothibitishwa cha ustawi chanya wa kisaikolojia"
     },
     "dass21": {
       "name": "DASS-21",
-      "fullName": "Depression Anxiety Stress Scales (21-item)",
+      "fullName": "Vipimo vya Sonona, Wasiwasi na Msongo (maswali 21)",
       "description": "Inapima msongo wa mawazo, wasiwasi, na msongo katika vipimo vidogo vitatu vilivyothibitishwa"
     }
   },

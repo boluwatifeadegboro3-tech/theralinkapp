@@ -38,14 +38,22 @@
       "parenting": "والدگری",
       "pressure-and-overload": "Pressure and overload",
       "body-image-and-eating": "Body image and eating"
-    }
+    },
+    "themes": {
+      "more": "بیشتر"
+    },
+    "commonQuestions": "پرسش‌های رایج",
+    "start": "شروع",
+    "startHere": "از اینجا شروع کنید",
+    "saved": "ذخیره‌شده‌ها"
   },
   "list": {
     "recommended": "پیشنهادی برای شما",
     "allTracks": "همهٔ مسیرها",
     "progress": "{{percent}}% تکمیل شده",
     "modules": "{{count}} بخش",
-    "estimatedTime": "{{minutes}} دقیقه"
+    "estimatedTime": "{{minutes}} دقیقه",
+    "bug": "گزارش مشکل"
   },
   "module": {
     "complete": "تکمیل بخش",

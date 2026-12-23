@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "निर्देशित ट्रैक",
+    "title": "मेरा प्रोग्राम",
     "backToDashboard": "डैशबोर्ड"
   },
   "list": {
@@ -8,7 +8,33 @@
     "allTracks": "सभी ट्रैक",
     "progress": "{{percent}}% पूरा हुआ",
     "modules": "{{count}} मॉड्यूल",
-    "estimatedTime": "{{minutes}} मिनट"
+    "estimatedTime": "{{minutes}} मिनट",
+    "bug": "समस्या की रिपोर्ट करें",
+    "organisation": "संगठन",
+    "privacySafety": "निजता और सुरक्षा",
+    "helpGroup": "मदद",
+    "therapist": "थेरेपिस्ट",
+    "help": "मदद और सहायता",
+    "dark": "गहरा",
+    "system": "अपने-आप",
+    "light": "हल्का",
+    "large": "बड़ा",
+    "small": "छोटा",
+    "normal": "सामान्य",
+    "appearance": "दिखावट और अक्षर का आकार",
+    "tone": "Thera कैसे बात करता है",
+    "suggestions": "आपके हिसाब से सुझाव",
+    "privacy": "निजता और डेटा",
+    "location": "लोकेशन और टाइम ज़ोन",
+    "delete": "खाता मिटाएँ",
+    "subtitle": "Theralink को अपने तरीके से चलाएँ।",
+    "yourApp": "आपका ऐप",
+    "appearanceShort": "दिखावट",
+    "textSize": "अक्षर का आकार",
+    "yourCare": "आपकी देखभाल",
+    "therapistValue": "जुड़ें या आमंत्रित करें",
+    "organisationValue": "कोड से जुड़ें",
+    "feedback": "फ़ीडबैक भेजें"
   },
   "module": {
     "complete": "मॉड्यूल पूरा करें",
@@ -89,7 +115,10 @@
     "hold": "रोकें...",
     "noPressure": "कोई दबाव नहीं। कभी भी बंद करें।",
     "practiceComplete": "अभ्यास पूरा हुआ",
-    "stayedPresent": "आप {{minutes}} मिनट तक उपस्थित रहे। इसके लिए हिम्मत चाहिए।"
+    "stayedPresent": "आप {{minutes}} मिनट तक उपस्थित रहे। इसके लिए हिम्मत चाहिए।",
+    "finish": "समाप्त करें",
+    "stepOf": "कदम {{current}} / {{total}}",
+    "nextStep": "अगला कदम"
   },
   "lessonCard": {
     "ariaLoadingAudio": "ऑडियो लोड हो रहा है",
@@ -102,7 +131,8 @@
     "srLessonNumber": "पाठ {{number}}: ",
     "ttsExercisePrefix": " अभ्यास: {{name}}। ",
     "ttsLessonIntro": "पाठ {{number}}। {{title}}। {{content}}।",
-    "ttsPurposePrefix": "उद्देश्य: {{purpose}}। "
+    "ttsPurposePrefix": "उद्देश्य: {{purpose}}। ",
+    "optionalPractice": "वैकल्पिक अभ्यास"
   },
   "libraryPage": {
     "backAriaLabel": "वापस",
@@ -125,13 +155,50 @@
       "self-esteem": "आत्म-सम्मान",
       "boundaries": "सीमाएं",
       "grief": "शोक",
-      "healthy-habits": "स्वस्थ आदतें"
+      "healthy-habits": "स्वस्थ आदतें",
+      "trauma-informed": "ट्रॉमा का ध्यान रखने वाली सहायता",
+      "loneliness": "अकेलापन",
+      "life-transitions": "ज़िंदगी के बदलाव",
+      "work-and-money": "काम और पैसा",
+      "identity-and-meaning": "पहचान और अर्थ",
+      "parenting": "बच्चों की परवरिश",
+      "pressure-and-overload": "दबाव और बोझ",
+      "body-image-and-eating": "शरीर की छवि और खान-पान",
+      "neurodivergence": "न्यूरोडाइवर्जेंस",
+      "addiction-and-recovery": "लत और रिकवरी"
     },
     "heading": "लाइब्रेरी",
     "pageDescription": "जब चाहें तब पढ़ने के लेख और लंबे कार्यक्रम। कोई कोर्स का दबाव नहीं। अभी जो मदद करे उसे टैप करें।",
     "pageTitle": "लाइब्रेरी · Theralink",
     "programsDescription": "चिंता, कम मूड, भावनात्मक नियमन और अधिक के माध्यम से लंबी यात्राएं। किसी भी क्रम में पढ़ें। कोई स्ट्रीक खोने का डर नहीं।",
-    "programsTitle": "कार्यक्रम"
+    "programsTitle": "कार्यक्रम",
+    "themes": {
+      "more": "और"
+    },
+    "commonQuestions": "आम सवाल",
+    "start": "शुरुआत",
+    "startHere": "यहाँ से शुरू करें",
+    "saved": "सेव किए गए",
+    "tryAgain": "दोबारा कोशिश करें",
+    "pickedTitle": "आपके लिए चुना गया",
+    "pickedChose": "आपने {{label}} चुना",
+    "pickedSignup": "आपके साइन-अप से",
+    "pickedMoments": "आपके मोमेंट्स से",
+    "pickedReads": "आपके लिए चुने गए लेख",
+    "pickedWrote": "आपने इस हफ़्ते {{label}} के बारे में लिखा",
+    "save": "सेव करें",
+    "minRead": "पढ़ने में {{count}} मिनट",
+    "inShort": "संक्षेप में",
+    "lastReviewed": "आखिरी समीक्षा",
+    "tryThisNow": "इसे अभी आज़माएँ",
+    "couldNotLoad": "यह लेख लोड नहीं हो सका। अपना कनेक्शन जाँचें और दोबारा कोशिश करें।",
+    "relatedReads": "इससे जुड़े लेख",
+    "subtitlePlain": "छोटे लेख और कोर्स।",
+    "firstWeekKicker": "7 दिन · वैकल्पिक",
+    "weekCourseTitle": "अटकन से निकलने का एक हफ़्ता",
+    "weekCourseDescription": "सात दिन तक, हर दिन एक सवाल और एक व्यावहारिक कदम। अपनी रफ़्तार से चलें।",
+    "searching": "खोज रहे हैं…",
+    "startHereReads": "शुरुआत के लिए लेख"
   },
   "moduleContent": {
     "audioIssueTitle": "ऑडियो चलाने में समस्या",
@@ -159,7 +226,8 @@
     "ttsWhatToDo": "क्या करें।",
     "ttsWhyThisHappens": "यह क्यों होता है।",
     "whatToDo": "क्या करें",
-    "whyThisHappens": "यह क्यों होता है"
+    "whyThisHappens": "यह क्यों होता है",
+    "references": "संदर्भ और आगे पढ़ने की सामग्री"
   },
   "moduleFeedback": {
     "no": "नहीं",
@@ -174,7 +242,9 @@
     "completed": "पूरा हुआ",
     "markAsComplete": "पूर्ण के रूप में चिह्नित करें",
     "practiceWithGuidance": "मार्गदर्शन के साथ अभ्यास करें (2 मिनट)",
-    "trackLessonProgress": "{{trackName}} · पाठ {{current}} / {{total}}"
+    "trackLessonProgress": "{{trackName}} · पाठ {{current}} / {{total}}",
+    "completeAndContinue": "मॉड्यूल पूरा करें और आगे बढ़ें",
+    "finishLessonsFirst": "यह मॉड्यूल पूरा करने के लिए हर पाठ पढ़ें।"
   },
   "outcomeStatement": {
     "position": {

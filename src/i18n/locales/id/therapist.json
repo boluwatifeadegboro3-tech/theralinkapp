@@ -87,7 +87,8 @@
     "footerDisclaimer": "Theralink tidak menyediakan dukungan krisis atau intervensi darurat. Direktori yang tercantum di atas memiliki standar verifikasi mereka sendiri. Kami tidak bertanggung jawab atas terapis yang ditemukan melalui direktori eksternal.",
     "requiredField": "Wajib diisi",
     "enterValidEmail": "Masukkan email yang valid",
-    "back": "Kembali"
+    "back": "Kembali",
+    "titlePlain": "Temukan terapis"
   },
   "header": {
     "title": "Portal Terapis",
@@ -311,12 +312,17 @@
         "medications": "Obat yang sedang dikonsumsi",
         "safety": "Pertimbangan keselamatan",
         "goals": "Tujuan terapi"
-      }
+      },
+      "age": "Usia"
     },
     "flagConcern": "Tandai kekhawatiran",
     "notesAndPlan": "Ruang kerja",
     "panel": {
-      "assignExercise": "Tetapkan latihan"
+      "assignExercise": "Tetapkan latihan",
+      "more": "Lainnya",
+      "nextSession": "Sesi berikutnya",
+      "copingPlan": "Rencana koping",
+      "exercisesDone": "{{done}} dari {{total}} selesai"
     }
   },
   "invitationsPage": {
@@ -337,7 +343,8 @@
       "expired": "Kedaluwarsa",
       "cancelled": "Dibatalkan"
     },
-    "back": "Kembali"
+    "back": "Kembali",
+    "kicker": "Terapis Anda"
   },
   "invitationPage": {
     "pageTitle": "Undangan terapis · Theralink",
@@ -391,7 +398,8 @@
     "errorUnauthenticated": "Silakan masuk untuk menerima undangan ini.",
     "connectedToastTitle": "Terhubung",
     "connectedToastDescription": "Anda kini terhubung dengan terapis Anda.",
-    "yourTherapistLower": "terapis Anda"
+    "yourTherapistLower": "terapis Anda",
+    "back": "Kembali"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "Seorang klien",
@@ -482,7 +490,9 @@
     "instructionsPlaceholder": "Tambahkan instruksi khusus untuk klien Anda...",
     "dueDateOptional": "Tanggal Jatuh Tempo (opsional)",
     "cancel": "Batal",
-    "creating": "Membuat…"
+    "creating": "Membuat…",
+    "previewDue": "Tenggat {{date}}",
+    "edit": "Ubah"
   },
   "sessionNotes": {
     "title": "Catatan Sesi",
@@ -544,7 +554,8 @@
     "noDetailsRecorded": "Tidak ada detail yang tercatat.",
     "crisisFlagPrompt": {
       "flagConcern": "Tandai kekhawatiran"
-    }
+    },
+    "typeShort": "Jenis"
   },
   "sessionPrep": {
     "title": "Persiapan Sesi AI",
@@ -633,7 +644,8 @@
       "sessions": "Sesi Video",
       "availability": "Ketersediaan",
       "prep": "Persiapan Sesi",
-      "activity": "Aktivitas"
+      "activity": "Aktivitas",
+      "nextSession": "Sesi berikutnya"
     },
     "goals": {
       "title": "Tujuan Pengobatan",
@@ -684,8 +696,11 @@
     },
     "flagConcern": "Tandai kekhawatiran",
     "sections": {
-      "copingPlanHint": "Untuk momen yang lebih berat"
-    }
+      "copingPlanHint": "Untuk momen yang lebih berat",
+      "copingPlan": "Rencana koping"
+    },
+    "message": "Pesan",
+    "newCount": "{{count}} baru"
   },
   "availability": {
     "title": "Ketersediaan Mingguan",
@@ -863,7 +878,8 @@
     "shareLinkLabel": "Atau bagikan tautan undangan Anda",
     "cancel": "Batal",
     "sending": "Mengirim…",
-    "sendInvitation": "Kirim undangan"
+    "sendInvitation": "Kirim undangan",
+    "nameShort": "Nama"
   },
   "betweenSessionActivity": {
     "statAssigned": "Ditugaskan",
@@ -877,7 +893,8 @@
     "clientFallback": "Klien",
     "status": {
       "done": "Selesai"
-    }
+    },
+    "review": "Tinjauan"
   },
   "boundariesCard": {
     "heading": "Batasan & model antar-sesi",
@@ -934,7 +951,11 @@
       "from": "Dari",
       "to": "Sampai",
       "timezoneNote": "Berdasarkan zona waktu Anda ({{timezone}})."
-    }
+    },
+    "short": {
+      "weekly": "Mingguan"
+    },
+    "saveChanges": "Simpan perubahan"
   },
   "caseloadHealth": {
     "heading": "Kesehatan Daftar Klien",
@@ -1006,7 +1027,8 @@
     "theirNote": "Catatan mereka",
     "decline": "Tolak",
     "accept": "Terima",
-    "statusLabel": "Status: {{status}}"
+    "statusLabel": "Status: {{status}}",
+    "nameLabel": "Nama"
   },
   "clientTimeline": {
     "title": "Linimasa Klien",
@@ -1206,7 +1228,9 @@
     "cancelSession": "Batalkan sesi",
     "message": "Pesan",
     "copyLink": "Salin tautan",
-    "cancelProposal": "Batalkan usulan"
+    "cancelProposal": "Batalkan usulan",
+    "peopleTab": "Orang",
+    "age": "Usia"
   },
   "sessionSnapshotStrip": {
     "avgMood": "Rata-rata Suasana Hati",
@@ -1410,7 +1434,8 @@
     "dismissFailedTitle": "Tidak dapat menutup",
     "filing": "Filing…",
     "applyAsNote": "Terapkan sebagai catatan",
-    "dismissAria": "Tutup wawasan"
+    "dismissAria": "Tutup wawasan",
+    "saved": "Tersimpan"
   },
   "therapistInviteLinkCard": {
     "loadFailedTitle": "Tidak dapat memuat tautan undangan Anda",
@@ -1432,7 +1457,8 @@
     "share": "Share",
     "generateNewLink": "Buat tautan baru",
     "toggleAria": "Alihkan tautan undangan",
-    "cardTitle": "Tautan undangan klien Anda"
+    "cardTitle": "Tautan undangan klien Anda",
+    "copy": "Salin"
   },
   "therapistLayout": {
     "clientDashboardAria": "Buka dasbor klien",
@@ -1448,7 +1474,9 @@
     "defaultClientName": "Client",
     "noMessagesYet": "Belum ada pesan",
     "backAria": "Kembali ke percakapan",
-    "selectConversation": "Pilih percakapan untuk melihat pesan."
+    "selectConversation": "Pilih percakapan untuk melihat pesan.",
+    "all": "Semua",
+    "unread": "Belum dibaca"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1660,7 +1688,9 @@
     "markComplete": "Tandai selesai",
     "completeAndAddNotes": "Selesaikan & tambahkan catatan",
     "markNoShow": "Tidak hadir",
-    "markedNoShowTitle": "Sesi ditandai sebagai tidak hadir"
+    "markedNoShowTitle": "Sesi ditandai sebagai tidak hadir",
+    "today": "Hari ini",
+    "tomorrow": "Besok"
   },
   "therapistSettingsView": {
     "title": "Settings",
@@ -1699,7 +1729,9 @@
   "therapistSidebar": {
     "groups": {
       "main": "Main",
-      "manage": "Manage"
+      "manage": "Manage",
+      "today": "Hari ini",
+      "insights": "Wawasan"
     },
     "items": {
       "dashboard": "Dashboard",
@@ -1747,7 +1779,10 @@
     "getStarted": "Mulai Sekarang",
     "pro": "Pro",
     "proDesc": "Tanpa batas klien",
-    "bestValue": "Nilai Terbaik"
+    "bestValue": "Nilai Terbaik",
+    "yourPlan": "Rencana Anda",
+    "freeLimit": "Hingga 3 klien",
+    "starterLimit": "Hingga 10 klien"
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "Batas Klien Tercapai",
@@ -1845,7 +1880,9 @@
     "stressLabel": "Stres",
     "searchClientsPlaceholder": "Cari klien…",
     "noClientsFound": "Klien tidak ditemukan.",
-    "selectClientAria": "Pilih klien"
+    "selectClientAria": "Pilih klien",
+    "unreadSr": "belum dibaca",
+    "review": "Tinjauan"
   },
   "sessionSavingsCard": {
     "footer": "Membaca intisari ini = <1>~{{minutes}} menit terhemat</1> di awal sesi Anda.",
@@ -2204,7 +2241,8 @@
     "yearsLicensedLabel": "Tahun berlisensi",
     "awardsLabel": "Penghargaan",
     "publicationsLabel": "Publikasi",
-    "feeRangeLabel": "Kisaran biaya"
+    "feeRangeLabel": "Kisaran biaya",
+    "memoryLinkTitle": "Yang diingat Thera"
   },
   "onboarding": {
     "meta": {
@@ -2908,7 +2946,8 @@
   "clientDetailPanel": {
     "overview": "Ringkasan",
     "chat": "Obrolan",
-    "chatUnavailableExternal": "Obrolan tidak tersedia untuk klien eksternal (non-Theralink)."
+    "chatUnavailableExternal": "Obrolan tidak tersedia untuk klien eksternal (non-Theralink).",
+    "backAria": "Kembali"
   },
   "flagConcernDialog": {
     "eyebrow": "Kekhawatiran klinis",
@@ -2947,12 +2986,45 @@
       "session": "Catatan sesi",
       "homework": "Tugas"
     },
-    "statusDone": "Selesai"
+    "statusDone": "Selesai",
+    "groupWeek": "Minggu ini",
+    "detail": {
+      "type": "Jenis"
+    }
   },
   "therapistRow": {
     "notTaking": "Tidak menerima klien baru"
   },
   "practiceSuggestions": {
-    "done": "Selesai"
+    "done": "Selesai",
+    "moment": "Momen",
+    "exercise": "Latihan",
+    "notNow": "Jangan sekarang"
+  },
+  "matching": {
+    "back": "Kembali",
+    "again": "Mulai dari awal",
+    "skip": "Lewati"
+  },
+  "sharedEntries": {
+    "filterAll": "Semua",
+    "typeCheckin": "Check-in",
+    "typeMoment": "Momen",
+    "filterCheckins": "Check-in"
+  },
+  "assignmentReview": {
+    "due": "Tenggat {{date}}",
+    "types": {
+      "moment": "Momen"
+    }
+  },
+  "sharedEntryDetail": {
+    "helpedAnswer": {
+      "yes": "Ya, membantu",
+      "no": "Tidak juga"
+    }
+  },
+  "therapistInsightsHub": {
+    "title": "Wawasan"
   }
 }

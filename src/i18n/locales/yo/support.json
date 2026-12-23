@@ -31,7 +31,11 @@
     },
     "transcribing": "Ń Kọ Sílẹ̀...",
     "listeningSpeakNow": "Ń Gbọ́... sọ̀rọ̀ báyìí",
-    "aiDisclaimer": "Theralink lè ṣe àṣìṣe. Kì í ṣe àropò fún ìtọ́jú akọ́ṣẹ́mọṣẹ́."
+    "aiDisclaimer": "Theralink lè ṣe àṣìṣe. Kì í ṣe àropò fún ìtọ́jú akọ́ṣẹ́mọṣẹ́.",
+    "messageLabel": "Fi ìránṣẹ́ ránṣẹ́",
+    "stopVoice": "Dá ọ̀rọ̀ sísọ dúró",
+    "startVoice": "Sọ̀rọ̀ dípò títẹ̀",
+    "send": "Fi ìránṣẹ́ ránṣẹ́"
   },
   "chat": {
     "placeholder": "Fi ìránṣẹ́ ránṣẹ́ sí Thera...",
@@ -64,7 +68,8 @@
     "timeoutDesc": "Kò sí ìdáhùn síbẹ̀. Jọ̀wọ́ gbìyànjú padà.",
     "retryHint": "Ìránṣẹ́ yẹn kò lọ. Jọ̀wọ́ gbìyànjú padà.",
     "connectionIssue": "Ìṣòro ìsopọ̀",
-    "deleteError": "Àṣìṣe ìparẹ́ ìfọ̀rọ̀wérọ̀"
+    "deleteError": "Àṣìṣe ìparẹ́ ìfọ̀rọ̀wérọ̀",
+    "upgradePlus": "Àwọn ìdáhùn ọ̀fẹ́ rẹ yóò tún bẹ̀rẹ̀ lọ́la, tàbí kí o gba Thera Plus fún ìdáhùn tó tó 1,000 lójúmọ́."
   },
   "suggestions": {
     "title": "Àwọn Kókó-Ẹ̀kọ́ Tí A Dámọ̀ràn",
@@ -79,7 +84,7 @@
   },
   "disclaimer": {
     "title": "Ìkìlọ̀ Ìrànlọ́wọ́ AI",
-    "text": "Thera ń pèsè ìfọ̀rọ̀wérọ̀ ìrànlọ́wọ́ ṣùgbọ́n kì í ṣe àropò fún ìtọ́jú ìlera ọpọlọ akọ́ṣẹ́mọṣẹ́. Tí o bá wà nínú ìdààmú ńlá, jọ̀wọ́ kàn sí akọ́ṣẹ́mọṣẹ́ ìlera ọpọlọ tàbí iṣẹ́ pàjáwìrì."
+    "text": "Thera ń bá ọ sọ̀rọ̀ láti tì ọ́ lẹ́yìn, ṣùgbọ́n kì í ṣe arọ́pò ìtọ́jú ìlera ọpọlọ láti ọ̀dọ̀ amọṣẹ́dunjú. Bí o bá wà nínú ìdààmú líle, jọ̀wọ́ kàn sí amọṣẹ́dunjú ìlera ọpọlọ tàbí àwọn iṣẹ́ pàjáwìrì."
   },
   "feedback": {
     "helpful": "Ṣé èyí ṣe ìrànlọ́wọ́?",
@@ -119,7 +124,7 @@
         "description": "Ìrànlọ́wọ́ nípasẹ̀ ọ̀rọ̀-ìkọ̀wé tí sísọ̀rọ̀ sókè bá wúwo jù."
       },
       "nhs111": {
-        "description": "Ìrànlọ́wọ́ ìṣègùn àti ìlera ọpọlọ kánjú tí kò léwu sí ẹ̀mí."
+        "description": "Ìrànlọ́wọ́ kánjúkánjú fún ohun tí kò fi ẹ̀mí wewu. Yan àṣàyàn ìlera ọpọlọ nígbà tí o bá pè."
       }
     }
   },
@@ -243,7 +248,15 @@
         "Nǹkan kan ti yípadà",
         "Bẹ̀rẹ̀ tuntun dípò"
       ]
-    }
+    },
+    "pausedMoment": "O jáde kúrò nínú {{title}} ní \"{{step}}\". Kí ló ń ṣẹlẹ̀? A ti fi ibi tí o dé pamọ́, nítorí náà a lè padà síbẹ̀ nígbàkigbà tí o bá ṣetán.",
+    "pausedMomentWithRef": "O jáde kúrò nínú {{title}} ní \"{{step}}\". Títí di báyìí o pín: \"{{ref}}\". Kí ló ń ṣẹlẹ̀? A ti fi ibi tí o dé pamọ́, nítorí náà a lè padà síbẹ̀ nígbàkigbà tí o bá ṣetán.",
+    "pausedMomentChips": [
+      "Ó dà bí pé ó pọ̀ jù",
+      "Mo fẹ́ ṣàlàyé",
+      "N kò mọ bí màá ṣe dáhùn"
+    ],
+    "pickUp": "O pín: \"{{text}}\". A lè bẹ̀rẹ̀ láti ibẹ̀ gan-an, kò sí ìdí láti tún un sọ."
   },
   "chatContainer": {
     "brandName": "Thera",
@@ -260,7 +273,7 @@
     },
     "crisisDialog": {
       "title": "Ààbò rẹ pọ̀ jùlọ ní pàtàkì",
-      "description": "Ó dàbí pé o lè ń kojú nǹkan kan tí ó le gidigidi. Thera kò múra sílẹ̀ fún ìrànlọ́wọ́ ìdààmú. jọ̀wọ́ kàn sí ìrànlọ́wọ́ akọ́ṣẹ́mọṣẹ́ lójúkanná.",
+      "description": "Ó dà bí pé o lè máa la ohun tó le gan-an kọjá. Thera kò lè ṣèrànlọ́wọ́ nínú ìdààmú líle.",
       "resourcesLabel": "Àwọn ohun èlò ìdààmú:",
       "samaritans": "🇬🇧 Samaritans: 116 123 (ọ̀fẹ́, wákàtí 24/7)",
       "shout": "Shout: Fi ọ̀rọ̀ HELLO ránṣẹ́ sí 85258",
@@ -270,11 +283,16 @@
       "notMonitored": "Kò sí ẹnikẹ́ni ní Theralink tó ń wo ìjíròrò yìí, kò sì sí ẹni tí yóò kàn sí ọ. Jọ̀wọ́ kàn sí ọ̀kan nínú àwọn wọ̀nyí báyìí. Ènìyàn tó lè ṣèrànwọ́ ni wọ́n.",
       "therapistNote": "Bí o bá tẹ̀síwájú, oníwòsàn rẹ yóò gba ìfiránṣẹ́ kúkúrú pé ó ṣeé ṣe kí nǹkan le fún ọ. Ó lè gba wákàtí tàbí ọjọ́ mélòó kan kí wọ́n tó rí i."
     },
-    "getHelpLink": "Gba ìrànlọ́wọ́ báyìí"
+    "getHelpLink": "Gba ìrànlọ́wọ́ báyìí",
+    "pausedMoment": "A ti fi ibi tí o dé nínú {{title}} pamọ́",
+    "backToMoment": "Padà",
+    "newChatShort": "Ìfọ̀rọ̀wérọ̀ tuntun",
+    "toneShort": "Ohùn ọ̀rọ̀",
+    "pageTitle": "Bá Thera sọ̀rọ̀"
   },
   "checkInPrime": {
-    "withTopic": "O ṣeun fún ìṣàyẹ̀wò-ìpò rẹ. Mo lè rí àyẹ̀wò-ìpò rẹ, nítorí náà a lè tẹ̀síwájú láti ibẹ̀. Kí ni ó yẹ ká sọ̀rọ̀ rẹ̀ jùlọ báyìí?",
-    "noTopic": "O ṣeun fún ìṣàyẹ̀wò-ìpò rẹ. Mo lè rí àyẹ̀wò-ìpò rẹ, nítorí náà a lè tẹ̀síwájú láti ibẹ̀. Kí ni ó yẹ ká sọ̀rọ̀ rẹ̀ jùlọ báyìí?",
+    "withTopic": "O ṣeun pé o ṣe ìyẹ̀wò-ìpò. Mo lè rí ìyẹ̀wò-ìpò rẹ, nítorí náà a lè bẹ̀rẹ̀ láti ibẹ̀. Kí ni o rò pé ó yẹ jù láti sọ̀rọ̀ nípa rẹ̀ báyìí?",
+    "noTopic": "O ṣeun pé o ṣe ìyẹ̀wò-ìpò. Mo lè rí ìyẹ̀wò-ìpò rẹ, nítorí náà a lè bẹ̀rẹ̀ láti ibẹ̀. Kí ni o rò pé ó yẹ jù láti sọ̀rọ̀ nípa rẹ̀ báyìí?",
     "chips": [
       "Ó ní síi sí i",
       "Mo kàn nílò láti sọ ọkàn mi",
@@ -282,9 +300,47 @@
     ]
   },
   "crisisWatch": {
-    "body": "Díẹ̀ nínú ohun tí o kọ dún bí ohun tó wúwo gan-an. Kò pọn dandan kí o dá a gbé: ènìyàn kan lè bá ọ sọ̀rọ̀ báyìí."
+    "body": "Díẹ̀ nínú ohun tí o kọ dún bí ohun tó wúwo gan-an. Kò pọn dandan kí o dá a gbé: ènìyàn kan lè bá ọ sọ̀rọ̀ báyìí.",
+    "title": "A ti fi ọ̀rọ̀ rẹ pamọ́"
   },
   "remembered": {
-    "ask": "Báwo ni ó ṣe rí?"
+    "ask": "Báwo ni ó ṣe rí?",
+    "today": "Òní",
+    "todayPlain": "lónìí",
+    "yesterday": "Àná",
+    "intro": "{{day}} o ṣe Àsìkò kan. O pinnu ìgbésẹ̀ kan tó kàn:",
+    "did": "Mo ṣe é",
+    "notYet": "Kò tí ì yá",
+    "else": "Nǹkan mìíràn ló wà lọ́kàn mi",
+    "message": "Nípa Àsìkò \"{{title}}\" mi láti {{day}}: ìgbésẹ̀ mi tó kàn ni \"{{step}}\". {{reply}}",
+    "note": "Thera ń rántí àwọn Àsìkò rẹ fún ọ̀sẹ̀ kan.",
+    "change": "Yí i padà nínú Ìṣètò",
+    "helpedBefore": "Ó ti ràn ọ́ lọ́wọ́ rí · Ṣí i",
+    "yesterdayPlain": "àná",
+    "onDay": "Ní {{day}}"
+  },
+  "theraDown": {
+    "write": "Kọ ọ́ jáde",
+    "moments": "Àwọn Àsìkò",
+    "title": "Thera kò lè dáhùn báyìí",
+    "body": "Ọ̀dọ̀ wa ni ìṣòro yìí ti wá, kì í ṣe ohun tí o ṣe. Ìránṣẹ́ rẹ ṣì wà nínú àpótí ìsàlẹ̀ yìí. Àwọn wọ̀nyí ń ṣiṣẹ́ láìsí Thera:",
+    "therapist": "Fi ìránṣẹ́ ránṣẹ́ sí onímọ̀-ìtọ́jú mi",
+    "help": "Gba ìrànlọ́wọ́ báyìí"
+  },
+  "modes": {
+    "question": "Báwo ni o ṣe fẹ́ kí n ràn ọ́ lọ́wọ́?",
+    "listen": "Kàn gbọ́ mi",
+    "listenHint": "Màá fetí sí ọ dé òpin. Kò sí ìmọ̀ràn àyàfi bí o bá béèrè.",
+    "sort": "Ràn mí lọ́wọ́ láti tò ó",
+    "sortHint": "A óò tú u palẹ̀, a óò sì wá ìgbésẹ̀ kan tó kàn.",
+    "calm": "Mú mi fara balẹ̀",
+    "calmHint": "Màá tọ́ ọ sọ́nà nínú ìtura kúkúrú, ìgbésẹ̀ kan lẹ́yìn òmíràn.",
+    "optional": "Kò pọn dandan. O tún lè kàn bẹ̀rẹ̀ sí tẹ̀wé."
+  },
+  "theraPlus": {
+    "onTitle": "Thera Plus ti tàn",
+    "onBody": "O lè gba ìdáhùn Thera tó tó 1,000 lójúmọ́ báyìí. Ó lè gba ìṣẹ́jú kan kí ó tó bẹ̀rẹ̀. Wo ètò rẹ nínú Ìṣètò.",
+    "cancelledTitle": "A kò gba owó kankan",
+    "cancelledBody": "O lè gba Thera Plus nígbàkigbà láti inú Ìṣètò."
   }
 }

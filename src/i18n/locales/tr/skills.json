@@ -95,7 +95,12 @@
     "noMatch": "Buna uyan bir beceri yok.",
     "clearSearch": "Aramayı temizle",
     "searchPlaceholder": "Beceri ara",
-    "searchAriaLabel": "Beceri ara"
+    "searchAriaLabel": "Beceri ara",
+    "start": "Başlayın",
+    "progressOf": "{{count}}/{{total}}",
+    "minutes": "{{count}} dk",
+    "learned": "Öğrenildi",
+    "practiseToday": "Bugün pratik yap"
   },
   "toasts": {
     "practiceLoggedTitle": "Alıştırma kaydedildi!",

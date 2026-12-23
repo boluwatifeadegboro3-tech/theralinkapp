@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "المسارات الموجهة",
+    "title": "برنامجي",
     "backToDashboard": "لوحة التحكم"
   },
   "list": {
@@ -8,7 +8,33 @@
     "allTracks": "جميع المسارات",
     "progress": "{{percent}}% مكتمل",
     "modules": "{{count}} وحدات",
-    "estimatedTime": "{{minutes}} دقيقة"
+    "estimatedTime": "{{minutes}} دقيقة",
+    "bug": "الإبلاغ عن مشكلة",
+    "organisation": "المؤسسة",
+    "privacySafety": "الخصوصية والسلامة",
+    "helpGroup": "المساعدة",
+    "therapist": "معالج",
+    "help": "المساعدة والدعم",
+    "dark": "داكن",
+    "system": "تلقائي",
+    "light": "فاتح",
+    "large": "كبير",
+    "small": "صغير",
+    "normal": "عادي",
+    "appearance": "المظهر وحجم النص",
+    "tone": "أسلوب حديث Thera",
+    "suggestions": "اقتراحات مخصصة",
+    "privacy": "الخصوصية والبيانات",
+    "location": "الموقع والمنطقة الزمنية",
+    "delete": "حذف الحساب",
+    "subtitle": "اجعل Theralink يعمل بطريقتك.",
+    "yourApp": "تطبيقك",
+    "appearanceShort": "المظهر",
+    "textSize": "حجم النص",
+    "yourCare": "رعايتك",
+    "therapistValue": "ارتبط أو ادعُ",
+    "organisationValue": "انضم برمز",
+    "feedback": "إرسال ملاحظاتك"
   },
   "module": {
     "complete": "إتمام الوحدة",
@@ -90,8 +116,45 @@
       "self-esteem": "تقدير الذات",
       "boundaries": "الحدود",
       "grief": "الحزن",
-      "healthy-habits": "عادات صحية"
-    }
+      "healthy-habits": "عادات صحية",
+      "trauma-informed": "دعم يراعي أثر الصدمات",
+      "loneliness": "الوحدة",
+      "life-transitions": "تحولات الحياة",
+      "work-and-money": "العمل والمال",
+      "identity-and-meaning": "الهوية والمعنى",
+      "parenting": "التربية",
+      "pressure-and-overload": "الضغط وكثرة الأعباء",
+      "body-image-and-eating": "صورة الجسد والأكل",
+      "neurodivergence": "التنوع العصبي",
+      "addiction-and-recovery": "الإدمان والتعافي"
+    },
+    "themes": {
+      "more": "المزيد"
+    },
+    "commonQuestions": "أسئلة شائعة",
+    "start": "البدء",
+    "startHere": "ابدأ من هنا",
+    "saved": "المحفوظات",
+    "tryAgain": "المحاولة مرة أخرى",
+    "pickedTitle": "مختارة لك",
+    "pickedChose": "اخترت {{label}}",
+    "pickedSignup": "من تسجيلك",
+    "pickedMoments": "من لحظاتك",
+    "pickedReads": "قراءات مختارة لك",
+    "pickedWrote": "كتبت عن {{label}} هذا الأسبوع",
+    "save": "حفظ",
+    "minRead": "قراءة {{count}} دقيقة",
+    "inShort": "باختصار",
+    "lastReviewed": "آخر مراجعة",
+    "tryThisNow": "جرّب هذا الآن",
+    "couldNotLoad": "تعذّر تحميل هذه القراءة. تحقق من اتصالك وحاول مرة أخرى.",
+    "relatedReads": "قراءات ذات صلة",
+    "subtitlePlain": "قراءات ودورات قصيرة.",
+    "firstWeekKicker": "7 أيام · اختياري",
+    "weekCourseTitle": "أسبوع لتجاوز التعثّر",
+    "weekCourseDescription": "سؤال واحد وخطوة عملية واحدة كل يوم، لمدة سبعة أيام. تقدّم بالوتيرة التي تناسبك.",
+    "searching": "جارٍ البحث…",
+    "startHereReads": "قراءات «ابدأ من هنا»"
   },
   "bookmarkButton": {
     "removedToast": "أُزيل من المفضلة",
@@ -118,7 +181,10 @@
     "breatheIn": "شهيق...",
     "hold": "احبس...",
     "breatheOut": "زفير...",
-    "noPressure": "بلا ضغط. أغلق في أي وقت."
+    "noPressure": "بلا ضغط. أغلق في أي وقت.",
+    "finish": "إنهاء",
+    "stepOf": "الخطوة {{current}} من {{total}}",
+    "nextStep": "الخطوة التالية"
   },
   "lessonCard": {
     "audioIssueTitle": "مشكلة في تشغيل الصوت",
@@ -131,7 +197,8 @@
     "ariaPlayAudio": "تشغيل صوت هذا الدرس",
     "exerciseLabel": "تمرين",
     "purposeLabel": "الهدف: {{purpose}}",
-    "instructionsLabel": "التعليمات"
+    "instructionsLabel": "التعليمات",
+    "optionalPractice": "تمرين اختياري"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -159,7 +226,8 @@
     "listen": "استمع",
     "ttsWhyThisHappens": "لماذا يحدث هذا.",
     "ttsWhatToDo": "ماذا تفعل.",
-    "ttsLowEnergyPrefix": "إذا كان اليوم يبدو ثقيلاً، هذا لا يزال يُحتسب: {{option}}"
+    "ttsLowEnergyPrefix": "إذا كان اليوم يبدو ثقيلاً، هذا لا يزال يُحتسب: {{option}}",
+    "references": "المراجع وقراءات إضافية"
   },
   "moduleFeedback": {
     "question": "هل ساعدك هذا اليوم؟",
@@ -174,7 +242,9 @@
     "trackLessonProgress": "{{trackName}} · الدرس {{current}} من {{total}}",
     "practiceWithGuidance": "تدرّب بإرشاد (دقيقتان)",
     "completed": "مكتمل",
-    "markAsComplete": "تحديد كمكتمل"
+    "markAsComplete": "تحديد كمكتمل",
+    "completeAndContinue": "إكمال الوحدة والمتابعة",
+    "finishLessonsFirst": "اقرأ كل الدروس لإنهاء هذه الوحدة."
   },
   "outcomeStatement": {
     "position": {
@@ -217,7 +287,11 @@
       "thursday": "الخميس",
       "friday": "الجمعة",
       "saturday": "السبت"
-    }
+    },
+    "spotsAvailable_zero": "الأماكن المتاحة: {{count}}",
+    "spotsAvailable_two": "يتوفر مكانان",
+    "spotsAvailable_few": "تتوفر {{count}} أماكن",
+    "spotsAvailable_many": "يتوفر {{count}} مكانًا"
   },
   "trackFinder": {
     "heading": "أخبرنا بما تمر به الآن",

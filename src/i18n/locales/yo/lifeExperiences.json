@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "Ìgbésí ayé ojoojúmọ́ àti ara rẹ", "subtitle": "Ohun tí ó wà pẹ̀lú rẹ ní ọ̀pọ̀lọpọ̀ ọjọ́" },
-    "relationships": { "title": "Ìbáṣepọ̀", "subtitle": "Àwọn ènìyàn tí ó ń ṣe àwòṣe ọjọ́ rẹ" },
-    "loss_and_change": { "title": "Ìpàdánù àti ìyípadà", "subtitle": "Ohun kan tí ó fi àpá sílẹ̀" },
-    "identity_and_meaning": { "title": "Ìdánimọ̀ àti iyì ara ẹni", "subtitle": "Ẹni tí o jẹ́, ẹni tí o ń di" },
-    "work_and_money": { "title": "Iṣẹ́, ìkẹ́kọ̀ọ́ àti owó", "subtitle": "Àwọn ìwúwo tí o ń gbé wá sí inú ọ̀sẹ̀" },
-    "trauma_and_past": { "title": "Ìpalára ọkàn àti ìrírí líle", "subtitle": "Àwọn nǹkan tí ó ṣì wúwo" },
-    "parenthood": { "title": "Ipò Òbí", "subtitle": "Ìwúwo ìtọ́jú ẹnìkan dàgbà" },
-    "big_life_moments": { "title": "Àwọn ìgbà pàtàkì nínú ìgbésí ayé", "subtitle": "Àwọn orí tí ó ti yípadà" },
-    "hidden_struggles": { "title": "Àwọn ìjàkadí tí a fi pamọ́", "subtitle": "Àwọn nǹkan tí o ti fi pamọ́ sínú ara rẹ" }
+    "daily_life_and_self": {
+      "title": "Ìgbésí ayé ojoojúmọ́ àti ara rẹ",
+      "subtitle": "Ohun tí ó wà pẹ̀lú rẹ ní ọ̀pọ̀lọpọ̀ ọjọ́"
+    },
+    "relationships": {
+      "title": "Ìbáṣepọ̀",
+      "subtitle": "Àwọn ènìyàn tí ó ń ṣe àwòṣe ọjọ́ rẹ"
+    },
+    "loss_and_change": {
+      "title": "Ìpàdánù àti ìyípadà",
+      "subtitle": "Ohun kan tí ó fi àpá sílẹ̀"
+    },
+    "identity_and_meaning": {
+      "title": "Ìdánimọ̀ àti iyì ara ẹni",
+      "subtitle": "Ẹni tí o jẹ́, ẹni tí o ń di"
+    },
+    "work_and_money": {
+      "title": "Iṣẹ́, ìkẹ́kọ̀ọ́ àti owó",
+      "subtitle": "Àwọn ìwúwo tí o ń gbé wá sí inú ọ̀sẹ̀"
+    },
+    "trauma_and_past": {
+      "title": "Ìpalára ọkàn àti ìrírí líle",
+      "subtitle": "Àwọn nǹkan tí ó ṣì wúwo"
+    },
+    "parenthood": {
+      "title": "Ipò Òbí",
+      "subtitle": "Ìwúwo ìtọ́jú ẹnìkan dàgbà"
+    },
+    "big_life_moments": {
+      "title": "Àwọn ìgbà pàtàkì nínú ìgbésí ayé",
+      "subtitle": "Àwọn orí tí ó ti yípadà"
+    },
+    "hidden_struggles": {
+      "title": "Àwọn ìjàkadí tí a fi pamọ́",
+      "subtitle": "Àwọn nǹkan tí o ti fi pamọ́ sínú ara rẹ"
+    },
+    "anxiety_and_fear": {
+      "title": "Àníyàn àti ìbẹ̀rù",
+      "subtitle": "Ohun tó ń kó àníyàn bá ọ"
+    },
+    "health_and_body": {
+      "title": "Ìlera àti ara",
+      "subtitle": "Bí ara rẹ ṣe ń nípa lórí rẹ"
+    },
+    "habits_and_coping": {
+      "title": "Àwọn àṣà àti ìfaradà",
+      "subtitle": "Àwọn ọ̀nà ìfaradà tí o fẹ́ yí padà"
+    },
+    "belonging_and_identity": {
+      "title": "Níní ibi tí a ti jẹ́ ara wọn àti ìdánimọ̀",
+      "subtitle": "Ẹni tí o jẹ́ nínú ayé"
+    }
   },
   "items": {
     "mind_wont_switch_off": "Ọpọlọ mi dà bí ẹni tí ó ń ṣiṣẹ́ kò sì lè dúró",
@@ -102,6 +145,30 @@
     "alone_in_this": "Mo nímọ̀lára pé mo wà nìkan nínú èyí",
     "pretending_im_fine": "Mo ń ṣe bí ẹni pé gbogbo rẹ̀ dára",
     "scared_to_be_judged": "Mo ń bẹ̀rù pé wọn yóò ṣe ìdájọ́ mi",
-    "thoughts_that_scare_me": "Mo ní èrò inú tí ó ń bà mí lẹ́rù"
+    "thoughts_that_scare_me": "Mo ní èrò inú tí ó ń bà mí lẹ́rù",
+    "panic_attacks": "Mo máa ń ní ìpayà ńlá",
+    "health_worries": "Mo máa ń ṣàníyàn púpọ̀ nípa ìlera mi",
+    "social_situations_anxious": "Wíwà láàrin àwọn ènìyàn ń kó àníyàn bá mi",
+    "on_edge_most_of_time": "Ara mi kì í balẹ̀ ní ọ̀pọ̀ ìgbà",
+    "avoid_what_scares_me": "Mo máa ń yẹra fún àwọn ohun tó ń bà mí lẹ́rù",
+    "afraid_something_bad": "Ẹ̀rù ń bà mí pé ohun búburú kan yóò ṣẹlẹ̀",
+    "long_term_illness_or_pain": "Mo ń gbé pẹ̀lú àìsàn tàbí ìrora ọlọ́jọ́ pípẹ́",
+    "body_working_against_me": "Ó dà bí pé ara mi ń ṣiṣẹ́ lòdì sí mi",
+    "recovering_from_illness": "Mo ń bọ̀ sípò láti inú àìsàn tàbí ìpalára",
+    "eating_hard_to_manage": "Ó nira fún mi láti ṣàkóso bí mo ṣe ń jẹun",
+    "tired_all_the_time": "Ó máa ń rẹ̀ mí ní gbogbo ìgbà",
+    "hormones_affecting_mood": "Họ́mọ́ọ̀nù tàbí ìdáwọ́dúró nǹkan oṣù ń nípa lórí ìmọ̀lára mi",
+    "drinking_more_than_id_like": "Mo ń mu ọtí ju bí mo ṣe fẹ́ lọ",
+    "cant_stop_scrolling": "N kò lè dáwọ́ wíwo fóònù dúró",
+    "food_to_cope": "Mo ń lo oúnjẹ láti fara dà á",
+    "habit_to_break": "Mo ti kọ́ àṣà kan tí mo fẹ́ jáwọ́ nínú rẹ̀",
+    "keep_putting_off": "Mo máa ń sún nǹkan síwájú ṣáá",
+    "hurt_myself_when_too_much": "Mo máa ń ṣe ara mi léṣe nígbà tí nǹkan bá pọ̀ jù",
+    "dont_belong_anywhere": "N kò nímọ̀lára pé mo ní ibi tí mo jẹ́ ara wọn",
+    "racism_or_discrimination": "Mo ti rí ìwà ẹlẹ́yàmẹ̀yà tàbí ìyàsọ́tọ̀",
+    "far_from_home": "Mo ń gbé jìnnà sí ilé tàbí ẹbí",
+    "might_be_neurodivergent": "Mo rò pé ọpọlọ mi lè máa ṣiṣẹ́ lọ́nà tó yàtọ̀ (ADHD, autism)",
+    "diagnosed_adhd_or_autism": "A ti ṣe àyẹ̀wò pé mo ní ADHD tàbí autism",
+    "feel_different": "Mo nímọ̀lára pé mo yàtọ̀ sí àwọn tó wà ní àyíká mi"
   }
 }

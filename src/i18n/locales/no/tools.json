@@ -319,6 +319,59 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "come-back-to-now": {
+            "title": "Kom tilbake til rommet"
+          },
+          "low-mood-lift": {
+            "title": "Løft et tungt humør"
+          },
+          "cant-sleep-settle": {
+            "title": "Ro ned før søvnen"
+          },
+          "pressure-feeling-stuck": {
+            "title": "Føler at du står fast",
+            "description": "Rør litt på deg og finn ett neste steg"
+          },
+          "pressure-starting-again": {
+            "title": "Å starte på nytt",
+            "description": "Reis deg etter et tilbakeslag, på en snill måte"
+          },
+          "pressure-not-enough": {
+            "title": "Ikke gjør nok",
+            "description": "Tell det du har gjort, og bestem hva som er nok i dag"
+          },
+          "pressure-all-or-nothing": {
+            "title": "Alt eller ingenting-tenkning",
+            "description": "Finn mellomtingen mellom perfekt og meningsløst"
+          },
+          "pressure-control-everything": {
+            "title": "Prøver å kontrollere alt",
+            "description": "Skill mellom det du kan kontrollere og det du kan la være"
+          },
+          "pressure-fear-of-failure": {
+            "description": "Ro ned frykten og ta ett bitte lite, modig steg"
+          },
+          "pressure-rest-guilt": {
+            "description": "Gi deg selv lov til å hvile ordentlig"
+          },
+          "pressure-disappointing-people": {
+            "description": "Ro ned bekymringen og velg hva som er ditt å bære"
+          },
+          "pressure-too-hard-on-yourself": {
+            "description": "Svar den indre kritikeren slik du ville svart en venn"
+          },
+          "pressure-overthinking-exhaustion": {
+            "description": "Gi det travle hodet et sted å legge fra seg ting"
+          },
+          "pressure-asking-for-help": {
+            "description": "Velg hvem du vil spørre og hvilke ord du vil bruke"
+          },
+          "pressure-life-figured-out": {
+            "description": "Lett på tidspresset og finn ditt neste steg"
+          },
+          "sensory-reset": {
+            "title": "For mye lyd eller lys"
           }
         }
       },
@@ -406,6 +459,12 @@
         "subtitle": "Smerten er reell, historien er ikke alltid sann",
         "info": "Skill det som faktisk skjedde fra historien sinnet ditt forteller deg om hva det betyr."
       }
+    },
+    "assignmentKind": {
+      "moment": "Øyeblikk",
+      "practice": "Øvelse",
+      "writing": "Skriving",
+      "link": "Lenke"
     }
   },
   "habitTracker": {
@@ -1841,8 +1900,8 @@
   },
   "stabilitySprint": {
     "meta": {
-      "title": "7-dagers stabilitetsintensiv",
-      "description": "Bygg ditt psykiske helsefundament på 7 dager"
+      "title": "En uke for å komme videre",
+      "description": "Et valgfritt 7-dagers kurs: ett spørsmål og ett praktisk steg om dagen."
     },
     "dashboard": "Oversikt",
     "back": "Tilbake",
@@ -1897,6 +1956,9 @@
         "title": "Fremgangsreflektasjon",
         "subtitle": "Gjennomgå uken din og feire"
       }
+    },
+    "plain": {
+      "backHome": "Tilbake til Hjem"
     }
   },
   "toolkitPage": {
@@ -1923,7 +1985,9 @@
     "skillsHeading": "Ferdigheter",
     "skillsIntro": "Ting du øver på mer enn én gang. De krever repetisjon i stedet for ett enkelt forsøk, og de blir lettere hver gang du kommer tilbake.",
     "mainAriaLabel": "Verktøykasse",
-    "skillMeta": "{{duration}} min · øv på nytt"
+    "skillMeta": "{{duration}} min · øv på nytt",
+    "titlePlain": "Verktøykasse",
+    "tabExercises": "Øvelser"
   },
   "saveAsMoment": {
     "button": "Gjør til en Moment-reflektasjon",
@@ -2023,6 +2087,7 @@
       "grief": "Sorg og tap",
       "sleep": "Søvn",
       "burnout": "Utbrenthet på jobb"
-    }
+    },
+    "all": "Alle"
   }
 }

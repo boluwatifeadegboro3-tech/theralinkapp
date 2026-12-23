@@ -79,7 +79,7 @@
   "cognitive.shareWithAI": "Kekọrịta na AI",
   "cognitive.skipStep": "Wụlie nzọụkwụ a",
   "cognitive.justForYou": "Nke a bụ naanị maka gị. Ọ na-enyere ụbụrụ gị aka ihapụ ya.",
-  "spiraling.button": "Ana M Ada N'Ọnọdụ Mberede",
+  "spiraling.button": "Echiche Na-ebu M",
   "dump.writeDown": "Dee ihe mere.",
   "dump.getItOut": "Wepụ ya n'isi gị. Debe ya nzuzo, ma ọ bụ kekọrịta ya na Thera iji kwuo okwu banyere ya.",
   "dump.contained": "Ejidere ya",
@@ -142,7 +142,7 @@
     "confirmed": "Anyị ga-atinye aka na gị n'ime awa abụọ"
   },
   "interruptPhase": {
-    "thisIsASpiral": "Nke a bụ ọnọdụ mberede.",
+    "thisIsASpiral": "Nke a bụ mgbe echiche na-ebugharị gị.",
     "youAreHere": "Ị nọ ebe a."
   },
   "reflectionCapture": {
@@ -176,7 +176,7 @@
     "continue": "Gaa n'ihu"
   },
   "spiralSessionModal": {
-    "dialogTitle": "Spiral Interruption"
+    "dialogTitle": "Ịkwụsị Echiche Na-ebu Gị"
   },
   "sequencePage": {
     "breathing": {

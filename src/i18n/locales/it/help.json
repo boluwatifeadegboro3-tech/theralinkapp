@@ -18,7 +18,10 @@
     "worksInEU": "Funziona nell'UE, in molti altri paesi",
     "policeFireMedical": "Polizia, Vigili del Fuoco, Medico",
     "emergencyServices": "Servizi di emergenza",
-    "tapToCall": "Tocca un numero per chiamare. Se non sei sicuro quale usare, prova il 112 (funziona in molti paesi)."
+    "tapToCall": "Tocca un numero per chiamare. Se non sei sicuro quale usare, prova il 112 (funziona in molti paesi).",
+    "callNumber": "Chiama il {{number}}",
+    "inCountry": "Servizi di emergenza, {{country}}",
+    "elsewhere": "Ti trovi altrove in questo momento?"
   },
   "crisis": {
     "title": "Supporto Crisi",
@@ -26,7 +29,8 @@
     "hotlines": "Linee di Crisi",
     "text": "Supporto Testuale",
     "chat": "Chat Online",
-    "emergencyNotice": "Se ti senti insicuro, stai pensando all'autolesionismo o potresti fare del male a qualcun altro, contatta immediatamente il tuo numero di emergenza locale. Theralink non può fornire servizi di emergenza."
+    "emergencyNotice": "Se ti senti insicuro, stai pensando all'autolesionismo o potresti fare del male a qualcun altro, contatta immediatamente il tuo numero di emergenza locale. Theralink non può fornire servizi di emergenza.",
+    "emergencyNoticeShort": "In pericolo in questo momento? Chiama il numero di emergenza locale."
   },
   "grounding": {
     "title": "Tecniche di Grounding",
@@ -58,7 +62,9 @@
     "searchTip": "Cerca \"[tuo paese] linea di crisi\" o \"linea di ascolto per la salute mentale\"",
     "hospitalTip": "Contatta ospedali locali o servizi sanitari per supporto di emergenza per la salute mentale",
     "generalEmergencyTip": "In molti paesi, i servizi di emergenza generali (come 911, 999 o 112) possono aiutare",
-    "findHelpline": "Trova una Helpline (findahelpline.com)"
+    "findHelpline": "Trova una Helpline (findahelpline.com)",
+    "helplinesNearYou": "Linee di ascolto vicino a te",
+    "callTitle": "Chiama {{title}} al {{phone}}"
   },
   "calm": {
     "title": "Calmati Ora",
@@ -78,5 +84,11 @@
     "warningSigns": "Segnali di Avvertimento",
     "copingStrategies": "Strategie di Coping",
     "supportContacts": "Contatti di Supporto"
+  },
+  "orgSupport": {
+    "title": "Supporto dalla tua organizzazione",
+    "titleNamed": "Supporto da {{org}}",
+    "line": "Linea di assistenza per i dipendenti",
+    "contact": "Referente per il benessere"
   }
 }

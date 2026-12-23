@@ -95,7 +95,8 @@
       "social": "Kapwa"
     },
     "noMatch": "Wala pang kasanayang tugma riyan.",
-    "clearSearch": "I-clear ang paghahanap"
+    "clearSearch": "I-clear ang paghahanap",
+    "start": "Magsimula"
   },
   "toasts": {
     "practiceLoggedTitle": "Na-log ang pagsasanay!",

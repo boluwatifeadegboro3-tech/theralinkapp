@@ -77,5 +77,11 @@
     "warningSigns": "Varselstegn",
     "copingStrategies": "Mestringsstrategier",
     "supportContacts": "Støttekontakter"
+  },
+  "orgSupport": {
+    "title": "Støtte fra organisasjonen din",
+    "titleNamed": "Støtte fra {{org}}",
+    "line": "Støtteordning for ansatte",
+    "contact": "Velværekontakt"
   }
 }

@@ -52,7 +52,10 @@
     "yourResponses": "Twoje odpowiedzi",
     "notAvailable": "Brak danych",
     "disclaimerLabel": "Zastrzeżenie:",
-    "disclaimerText": "To narzędzie przesiewowe nie jest narzędziem diagnostycznym. Wyniki należy omówić z wykwalifikowanym pracownikiem służby zdrowia w celu prawidłowej oceny i zaleceń dotyczących leczenia."
+    "disclaimerText": "To narzędzie przesiewowe nie jest narzędziem diagnostycznym. Wyniki należy omówić z wykwalifikowanym pracownikiem służby zdrowia w celu prawidłowej oceny i zaleceń dotyczących leczenia.",
+    "selfHarmTitle": "Z Twoich odpowiedzi wynika, że pojawiają się myśli o zrobieniu sobie krzywdy",
+    "selfHarmBody": "Dziękujemy za szczerość. Zasługujesz na wsparcie w tej sprawie, niezależnie od wyniku. Porozmawiaj z kimś jeszcze dziś. Jeśli możesz działać pod wpływem tych myśli, zadzwoń teraz po służby ratunkowe.",
+    "selfHarmPlan": "Otwórz pomoc w kryzysie i mój plan bezpieczeństwa"
   },
   "reminder": {
     "title": "Przypomnienie o ocenie",
@@ -133,7 +136,12 @@
       "gad7": "Zespół lęku uogólnionego-7 (GAD-7). Zwalidowana miara nasilenia lęku",
       "who5": "Wskaźnik dobrostanu WHO. Pozytywny dobrostan psychiczny",
       "dass21": "DASS-21. Trzy zwalidowane podskale w jednej kompleksowej ocenie"
-    }
+    },
+    "back": "Wstecz",
+    "titlePlain": "Przeglądy",
+    "introPlain2": "Kilka pytań, aby zobaczyć, jak się masz.",
+    "pastResults": "Wcześniejsze wyniki",
+    "lastResult": "Ostatnio: {{result}}"
   },
   "clinicalInfo": {
     "phq9": {

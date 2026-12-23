@@ -34,7 +34,8 @@
     "timeoutDesc": "尚未收到回复，请重试。",
     "retryHint": "该消息未能发送，请重试。",
     "connectionIssue": "连接出现问题",
-    "deleteError": "删除对话失败"
+    "deleteError": "删除对话失败",
+    "upgradePlus": "你的免费回复明天重新开始，或获取 Thera Plus，每天最多 1,000 条。"
   },
   "suggestions": {
     "title": "建议的主题",
@@ -49,7 +50,7 @@
   },
   "disclaimer": {
     "title": "AI支持免责声明",
-    "text": "Thera提供支持性对话，但不能替代专业的心理健康护理。如果您遇到危机，请联系心理健康专业人士或紧急服务机构。"
+    "text": "Thera 提供支持性对话，但不能替代专业的心理健康护理。如果你正处于危机中，请联系心理健康专业人员或紧急服务。"
   },
   "feedback": {
     "helpful": "这有帮助吗？",
@@ -106,7 +107,7 @@
         "description": "如果大声说出来让你觉得太难，可以通过短信获得支持。"
       },
       "nhs111": {
-        "description": "针对非致命但紧急的医疗和心理健康问题的帮助。"
+        "description": "非危及生命的紧急帮助。拨打时请选择心理健康选项。"
       }
     }
   },
@@ -230,11 +231,19 @@
         "有些事情变了",
         "重新开始"
       ]
-    }
+    },
+    "pausedMoment": "你在“{{step}}”这一步离开了 {{title}}。发生什么事了？你的进度已保存，准备好时我们随时可以回去。",
+    "pausedMomentWithRef": "你在“{{step}}”这一步离开了 {{title}}。目前你分享了：“{{ref}}”。发生什么事了？你的进度已保存，准备好时我们随时可以回去。",
+    "pausedMomentChips": [
+      "感觉压力很大",
+      "我想解释一下",
+      "不知道怎么回答"
+    ],
+    "pickUp": "你分享过：“{{text}}”。我们可以直接从这里接着聊，无需重复。"
   },
   "checkInPrime": {
-    "withTopic": "我就在这里。我已经知道你分享过的关于{{topic}}的事，所以不用再解释一遍。想说多少就说多少——我在听。",
-    "noTopic": "我就在这里。我已经知道你分享过的事，所以不用再解释一遍。想说多少就说多少——我在听。",
+    "withTopic": "谢谢你来签到。我能看到你的签到内容，我们可以从那里接着聊。现在你觉得最值得聊的是什么？",
+    "noTopic": "谢谢你来签到。我能看到你的签到内容，我们可以从那里接着聊。现在你觉得最值得聊的是什么？",
     "chips": [
       "这背后还有更多",
       "我只是需要倾诉一下",
@@ -252,7 +261,11 @@
     },
     "transcribing": "转录中...",
     "listeningSpeakNow": "正在聆听……现在说话",
-    "aiDisclaimer": "Theralink 可能会出错，不能替代专业护理。"
+    "aiDisclaimer": "Theralink 可能会出错，不能替代专业护理。",
+    "messageLabel": "发消息",
+    "stopVoice": "停止语音输入",
+    "startVoice": "用语音代替打字",
+    "send": "发送消息"
   },
   "chatContainer": {
     "brandName": "Thera",
@@ -267,7 +280,7 @@
     },
     "crisisDialog": {
       "title": "您的安全最重要",
-      "description": "听起来您可能正在经历一些严重的事情。Thera 并不具备危机干预的能力，请立即寻求专业帮助。",
+      "description": "听起来你可能正在经历很严重的事情。Thera 无法在危机中提供帮助。",
       "resourcesLabel": "危机资源：",
       "samaritans": "🇬🇧 撒玛利亚会：116 123（免费，24/7）",
       "shout": "Shout：发送 HELLO 至 85258",
@@ -280,9 +293,55 @@
     "newChatLabel": "新对话",
     "historyLabel": "历史",
     "notCrisisNote": "Thera 不是危机服务。",
-    "getHelpLink": "立即获取帮助"
+    "getHelpLink": "立即获取帮助",
+    "pausedMoment": "你在 {{title}} 中的进度已保存",
+    "backToMoment": "返回",
+    "newChatShort": "新对话",
+    "toneShort": "语气",
+    "pageTitle": "与 Thera 聊聊"
   },
   "crisisWatch": {
-    "body": "你写的一些内容听起来非常沉重。你不必独自承受：现在就有人可以和你谈谈。"
+    "body": "你写的一些内容听起来非常沉重。你不必独自承受：现在就有人可以和你谈谈。",
+    "title": "你写的内容已保存"
+  },
+  "remembered": {
+    "today": "今天",
+    "todayPlain": "就在今天",
+    "yesterday": "昨天",
+    "intro": "{{day}}你做了一个瞬间。你计划了下一步：",
+    "ask": "进行得怎么样？",
+    "did": "我做到了",
+    "notYet": "还没有",
+    "else": "我心里想着别的事",
+    "message": "关于我{{day}}的“{{title}}”瞬间：我的下一步是“{{step}}”。{{reply}}",
+    "note": "Thera 会记住你的瞬间一周。",
+    "change": "在“设置”中更改",
+    "helpedBefore": "之前帮到过你 · 打开",
+    "yesterdayPlain": "昨天",
+    "onDay": "在{{day}}"
+  },
+  "theraDown": {
+    "write": "写出来",
+    "moments": "瞬间",
+    "title": "Thera 现在无法回复",
+    "body": "这是我们这边的问题，不是你做错了什么。你的消息仍在下方输入框中。以下功能无需 Thera 也能使用：",
+    "therapist": "给我的治疗师发消息",
+    "help": "立即获取帮助"
+  },
+  "modes": {
+    "question": "你希望我怎么帮你？",
+    "listen": "只要倾听",
+    "listenHint": "我会听你说完。除非你问，否则不给建议。",
+    "sort": "帮我理一理",
+    "sortHint": "我们一起理清头绪，找到下一步。",
+    "calm": "帮我平静下来",
+    "calmHint": "我会一步步带你做一次简短的调整。",
+    "optional": "选填。你也可以直接开始输入。"
+  },
+  "theraPlus": {
+    "onTitle": "Thera Plus 已开启",
+    "onBody": "现在你每天最多可获得 Thera 的 1,000 条回复。生效可能需要一分钟。可在“设置”中查看你的套餐。",
+    "cancelledTitle": "未收取任何款项",
+    "cancelledBody": "你可以随时在“设置”中获取 Thera Plus。"
   }
 }

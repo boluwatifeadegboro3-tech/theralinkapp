@@ -471,6 +471,9 @@
         "subtitle": "Totoo ang sakit, pero hindi laging totoo ang kuwento",
         "info": "Ihiwalay kung ano talaga ang nangyari sa kuwentong sinasabi ng iyong isip tungkol sa kahulugan nito."
       }
+    },
+    "assignmentKind": {
+      "moment": "Moment"
     }
   },
   "habitTracker": {
@@ -1906,8 +1909,8 @@
   },
   "stabilitySprint": {
     "meta": {
-      "title": "7-Araw na Stability Sprint",
-      "description": "Buuin ang pundasyon ng iyong mental health sa loob ng 7 araw"
+      "title": "Isang linggo para makausad",
+      "description": "Opsyonal na 7-araw na kurso: isang tanong at isang praktikal na hakbang bawat araw."
     },
     "dashboard": "Dashboard",
     "back": "Bumalik",
@@ -1988,7 +1991,8 @@
     "skillsHeading": "Mga Kasanayan",
     "skillsIntro": "Mga bagay na sinasanay mo nang higit sa isang beses. Nangangailangan ang mga ito ng pag-uulit sa halip na iisang subok, at nagiging mas madali sa bawat pagbalik mo.",
     "mainAriaLabel": "Toolkit",
-    "skillMeta": "{{duration}} min · sanayin muli"
+    "skillMeta": "{{duration}} min · sanayin muli",
+    "titlePlain": "Toolkit"
   },
   "saveAsMoment": {
     "button": "Gawing pagninilay sa Moment",
@@ -2088,6 +2092,7 @@
       "grief": "Pagdadalamhati at pagkawala",
       "sleep": "Tulog",
       "burnout": "Burnout sa trabaho"
-    }
+    },
+    "all": "Lahat"
   }
 }

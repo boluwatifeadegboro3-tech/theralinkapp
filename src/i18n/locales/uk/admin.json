@@ -95,7 +95,9 @@
   "adminHeader": {
     "roleLabel": "Адмін",
     "dashboard": "Панель керування",
-    "brand": "Theralink"
+    "brand": "Theralink",
+    "refreshAriaLabel": "Оновити",
+    "back": "Назад"
   },
   "statsGrid": {
     "totalUsers": "Всього користувачів",
@@ -127,7 +129,13 @@
     "activeFlag": "Активна позначка",
     "user": "Користувач",
     "resolve": "Вирішити",
-    "noFlags": "Позначок ризику не знайдено."
+    "noFlags": "Позначок ризику не знайдено.",
+    "countsOnlyDescription": "Лише кількість. Жодна людина не стежить за Theralink, тому окремі позначки тут не наведено. Підключений терапевт бачить позначки свого клієнта.",
+    "last7Days": "Останні 7 днів",
+    "last30Days": "Останні 30 днів",
+    "bySourceCaption": "Позначки за останні 30 днів за джерелом",
+    "source": "Джерело",
+    "count": "Кількість"
   },
   "userCard": {
     "noNickname": "Немає псевдоніма",
@@ -183,7 +191,13 @@
     "toastUserSuspended_one": "Користувача призупинено на {{count}} день",
     "toastUserSuspended_other": "Користувача призупинено на {{count}} днів",
     "toastModerationCleared": "Модерацію знято",
-    "caseloadActiveClients": "Активні клієнти"
+    "caseloadActiveClients": "Активні клієнти",
+    "roleSelectAriaLabel": "Роль",
+    "viewCaseload": "Переглянути клієнтів терапевта",
+    "caseloadLoading": "Завантажуємо зведення про клієнтів...",
+    "caseloadOpenRiskFlags": "Відкриті позначки ризику",
+    "caseloadQuiet7d": "Тиша 7+ днів",
+    "caseloadQuiet14d": "Тиша 14+ днів"
   },
   "applicationFullDetail": {
     "preparingLinks": "Готуємо захищені посилання…",
@@ -295,7 +309,15 @@
     "heading": "Відгуки користувачів ({{count}})",
     "noFeedback": "Відгуків ще немає.",
     "from": "Від: {{email}}",
-    "page": "Сторінка: {{url}}"
+    "page": "Сторінка: {{url}}",
+    "typeHelpfulness": "Корисність",
+    "typeProgramme": "Відгук про програму",
+    "typeTool": "Відгук про інструмент",
+    "typeNote": "Пропозиція щодо покращення",
+    "typeMoment": "Відгук про Момент",
+    "typeCheckin": "Відгук про чек-ін",
+    "typeFocus": "Відгук про дію",
+    "typeWeekly": "Щотижневий відгук"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Повторити",
@@ -314,7 +336,9 @@
     "outOf100Finished": "З кожних 100, стільки завершили",
     "stepByStep": "Втрати крок за кроком",
     "activityHeading": "Активність день за днем",
-    "activityDescription": "Скільки дій реєстрації відбувалося щодня за цей період."
+    "activityDescription": "Скільки дій реєстрації відбувалося щодня за цей період.",
+    "refreshAriaLabel": "Оновити",
+    "dateRangeAriaLabel": "Діапазон дат"
   },
   "profileChangesTab": {
     "title": "Зміни профілю терапевта",
@@ -381,7 +405,8 @@
     "topCampaigns": "Топ кампаній",
     "signUps": "Реєстрації",
     "advancedToggle": "Розширено (клінічні деталі та деталі залученості)",
-    "utmCampaign": "utm_campaign"
+    "utmCampaign": "utm_campaign",
+    "dateRangeAriaLabel": "Діапазон дат"
   },
   "userGrowthChart": {
     "chartLabelNewUsers": "Нові користувачі",
@@ -703,7 +728,12 @@
     "toastSessionApprovedTitle": "Сесію затверджено",
     "toastSessionApprovedDescription": "Сесію затверджено для оплати.",
     "toastSessionRejectedTitle": "Сесію відхилено",
-    "toastPayoutMarkedPaidTitle": "Виплату позначено як завершену"
+    "toastPayoutMarkedPaidTitle": "Виплату позначено як завершену",
+    "pauseAssignmentAria": "Призупинити призначення",
+    "resumeAssignmentAria": "Відновити призначення",
+    "terminateAssignmentAria": "Припинити призначення",
+    "approveSessionAria": "Схвалити сесію",
+    "rejectSessionAria": "Відхилити сесію"
   },
   "therapistApplications": {
     "error": "Помилка",
@@ -1090,7 +1120,46 @@
     "intake": "Процес прийому клієнтів",
     "nav": {
       "profileChanges": "Зміни профілю",
-      "supportTickets": "Звернення до підтримки"
-    }
+      "supportTickets": "Звернення до підтримки",
+      "today": "Сьогодні",
+      "overview": "Огляд",
+      "growth": "Зростання",
+      "funnel": "Шлях реєстрації",
+      "whoUses": "Хто користується",
+      "people": "Люди",
+      "users": "Користувачі",
+      "applications": "Заявки",
+      "verifications": "Перевірки",
+      "pilot": "Пілотний доступ",
+      "waitlist": "Список очікування",
+      "earlyAccess": "Ранній доступ",
+      "safety": "Безпека та підтримка",
+      "riskFlags": "Позначки ризику",
+      "feedback": "Відгуки",
+      "errors": "Помилки",
+      "moderators": "Модератори",
+      "content": "Вміст",
+      "circles": "Кола",
+      "tracks": "Треки",
+      "agendas": "Порядки денні",
+      "listings": "Оголошення",
+      "system": "Система",
+      "featureSwitches": "Перемикачі функцій",
+      "access": "Доступ і запрошення",
+      "settings": "Вміст і налаштування"
+    },
+    "menuLabel": "Розділи адміністрування",
+    "todayTitle": "Сьогодні",
+    "needsYou": "Потребує вашої уваги",
+    "comingBack": "Чи повертаються люди?",
+    "needs": {
+      "applications": "Заявки на розгляд",
+      "verification": "Ліцензії на перевірку",
+      "supportTickets": "Відкриті звернення в підтримку",
+      "flags": "Відкриті позначки ризику",
+      "errors": "Нові помилки за сьогодні",
+      "feedback": "Відгуки за тиждень"
+    },
+    "allTime": "Підсумки за весь час"
   }
 }

@@ -89,7 +89,28 @@
     "section13Title": "13. 联系我们",
     "section13Intro": "如您对本政策或您的数据有任何疑问:",
     "section13Email": "电子邮箱:<1>info@theralinkapp.me</1>",
-    "section13Location": "所在地:英国"
+    "section13Location": "所在地:英国",
+    "section8TherapistTitle": "你的治疗师",
+    "section8Ai": "AI 提供商（通过 Lovable AI Gateway 访问）：Google（Gemini）和 OpenAI。它们会收到撰写回复、反思或摘要所需的那部分签到、聊天及其他记录内容，以及当你选择用语音表达时的录音。Theralink 不使用你的内容训练 AI，且 Lovable 声明其合同限制这些提供商使用这些内容进行训练或保留这些内容",
+    "section2WellbeingTitle": "E. 身心健康与治疗信息",
+    "section2WellbeingCheckups": "你完成的测评（问卷）的回答和结果",
+    "section2WellbeingVoice": "如果你选择说话而非打字，你所说的内容以及由其转成的文字",
+    "section2WellbeingPlan": "你的安全计划，包括你添加到其中的人员姓名和电话号码",
+    "section2WellbeingIntake": "你请求与治疗师建立连接时发送的接诊表中的回答",
+    "section2WellbeingTherapy": "如果你在这里有治疗师：消息、会话时间、话题、练习、目标以及你的治疗师保存的笔记",
+    "section2WellbeingPayments": "付款记录。银行卡信息由 Stripe 处理，Theralink 不予存储",
+    "section2WellbeingSpecial": "其中很多是有关你健康状况的信息，受到法律的额外保护。",
+    "section8TherapistIntro": "如果你在 Theralink 上与治疗师建立连接，他们可以看到以下内容。除非你们已建立连接，否则任何人都无法以你的治疗师身份看到这些内容。",
+    "section8TherapistShared": "你选择分享的签到、瞬间、书写和练习。建立连接后，我们会问你要分享什么，在你回答之前不会分享任何内容。你可以包括以前保存的内容，可以随时在隐私设置中更改选择，或将单条记录设为私密。如果你在我们开始询问之前就已建立连接，你的分享设置保持原样",
+    "section8TherapistIntake": "你的接诊表、消息、会话话题，以及你们共同进行的练习和目标",
+    "section8TherapistCheckups": "如果你分享签到，则包括你完成的测评结果；如果你分享练习，则包括你完成的课程步骤",
+    "section8TherapistSafety": "安全提醒，例如当你写的内容显示你可能有风险时。即使你没有分享该条记录，这些提醒也可能向他们显示",
+    "section8TherapistSummary": "自上次会话以来你这段时间的摘要，由 AI 根据上述信息撰写。你可以在“设置”中将其关闭",
+    "section8TherapistRatings": "会话摘要绝不包含你的心情、压力、睡眠或精力评分。你的治疗师对其保存的关于你的笔记负责。",
+    "section8OthersTitle": "协助我们运营 Theralink 的公司",
+    "section8Payments": "Stripe，用于收取订阅和会话费用",
+    "section8Email": "Resend，用于发送电子邮件",
+    "section8Video": "Whereby，用于视频会话。如果你的治疗师连接了 Zoom 或 Google Calendar，会话时间以及他们在预约中添加的任何备注会发送到那里"
   },
   "terms": {
     "brandName": "Theralink",
@@ -257,7 +278,8 @@
         "likelihood": "中",
         "impact": "中",
         "mitigation1": "不使用用户数据进行模型训练",
-        "mitigation2": "请求通过 Lovable AI Gateway 在 SCC 框架下路由"
+        "mitigation2": "请求通过 Lovable AI Gateway 在 SCC 框架下路由",
+        "mitigation3": "AI 功能可在“设置”中关闭，并以通俗语言加以说明"
       },
       "risk5": {
         "risk": "平台被误用为危机支持工具",
@@ -666,7 +688,8 @@
       "intro": "Theralink 使用以下类别的分包处理商:",
       "bullet1": "云托管基础设施(数据存储与计算)",
       "bullet2": "身份验证服务(身份核实)",
-      "notice": "如分包处理商发生任何变更,将<1>提前 30 天</1>通知控制者。"
+      "notice": "如分包处理商发生任何变更,将<1>提前 30 天</1>通知控制者。",
+      "bullet3": "AI 提供商，用于会话简报和草稿（Google 和 OpenAI，通过 Lovable AI Gateway）"
     },
     "section6": {
       "title": "6. 数据泄露通知",
@@ -739,7 +762,8 @@
       "section10Title": "10. 联系我们",
       "section10Line1": "数据保护咨询:info@theralinkapp.me",
       "section10Line2": "所在地:英国",
-      "footerLine": "Theralink。数据处理协议。第 {{page}} 页,共 {{total}} 页"
+      "footerLine": "Theralink。数据处理协议。第 {{page}} 页,共 {{total}} 页",
+      "section5Bullet3": "• AI 提供商，用于会话简报和草稿（Google 和 OpenAI，通过 Lovable AI Gateway）"
     }
   },
   "therapistAgreement": {
@@ -917,7 +941,8 @@
       "a": "不会。我们从不出售或出租个人信息,也不会与广告商或数据画像供应商共享数据。"
     },
     "faq5": {
-      "q": "AI 可以读取我的信息吗?"
+      "q": "AI 可以读取我的信息吗?",
+      "a": "AI 功能仅处理生成你所请求内容（例如反思或摘要）所必需的内容。Theralink 不使用你的心理健康内容训练 AI。为我们提供 AI 连接的 Lovable 声明，其合同限制 AI 提供商使用这些内容进行训练或保留这些内容。"
     },
     "faq6": {
       "q": "我的账户如何受到保护?",
@@ -942,7 +967,9 @@
     "headerTitle": "Theralink 如何使用 AI",
     "introBanner": "关于 AI 在 Theralink 中的定位、它做什么、不做什么,以及来访者文本实际去向的通俗说明。",
     "section1": {
-      "title": "AI 做什么"
+      "title": "AI 做什么",
+      "item1": "<1>会话前给治疗师的简报。</1>仅当你在“设置”中保持治疗师 AI 摘要开启时提供。当你的治疗师请求时，AI 会根据你分享的内容、你的话题和练习、任何安全提醒以及治疗师自己的笔记，逐日描述自上次会话以来你这段时间的情况。你的心情、压力、睡眠和精力评分不会被使用。",
+      "item2": "<1>应用内帮助。</1>签到后的反思、建议、洞察、每周回顾、“Thera”陪伴聊天，以及为治疗师起草的笔记和回复。多数功能在你或你的治疗师使用某项功能时运行。有些功能（例如洞察）会在 AI 功能开启期间为你预先准备。"
     },
     "section2": {
       "title": "风险筛查并非由 AI 完成",
@@ -952,7 +979,11 @@
     },
     "section3": {
       "title": "来访者文本去向何处",
-      "item3": "原始的打卡、日记和反思内容存储在 Theralink 的数据库中,处于静态加密状态,并采用行级安全,确保只有用户本人(及在明确连接情况下的治疗师)可以读取。"
+      "item3": "原始的打卡、日记和反思内容存储在 Theralink 的数据库中,处于静态加密状态,并采用行级安全,确保只有用户本人(及在明确连接情况下的治疗师)可以读取。",
+      "item1": "AI 请求经由 <1>Lovable AI Gateway</1>。然后从那里发送给 <3>Google（Gemini）或 OpenAI</3>。录音会发送给 OpenAI 以转成文字。ElevenLabs 负责朗读课程，只接收课程文本，不接收你写的任何内容。",
+      "item2": "Theralink 不使用你的内容训练任何模型。Lovable 声明其合同限制其 AI 提供商使用这些内容进行训练或保留这些内容。",
+      "item4": "客户与治疗师之间的<1>私信</1>会被存储，在不使用 AI 的情况下检查危机词语，并显示给治疗师。<3>只有当治疗师请求协助起草回复时，这些消息才会发送给 AI</3>。",
+      "item5": "AI 开启期间，AI 功能可以使用<1>日记和练习</1>，例如用于准备你的洞察。在“设置”中关闭 AI 功能后，它们不会被发送。"
     },
     "section4": {
       "title": "AI 不会做什么"
@@ -965,7 +996,8 @@
       "item5": "取代紧急服务",
       "item6": "与其他用户共享私人信息",
       "item7": "评估或评定自杀或自我伤害风险",
-      "item8": "代表治疗师向来访者发送消息"
+      "item8": "代表治疗师向来访者发送消息",
+      "item9": "如果你在“设置”中关闭 AI 记忆，仍保留关于你的记忆"
     },
     "section5": {
       "title": "人工监督",
@@ -1043,7 +1075,8 @@
     "section8": {
       "title": "我们绝不做的事",
       "bullet1": "我们不会出售或出租任何个人数据。",
-      "bullet3": "我们不会与构建用户画像的广告商或分析供应商共享数据。"
+      "bullet3": "我们不会与构建用户画像的广告商或分析供应商共享数据。",
+      "bullet2": "Theralink 不使用心理健康内容（反思、日记、聊天）训练 AI 模型。为我们提供 AI 连接的 Lovable 声明，其合同限制 AI 提供商使用这些内容进行训练或保留这些内容。"
     },
     "section9": {
       "title": "您的权利",
@@ -1070,7 +1103,23 @@
       "row2Purpose": "交易类及身份验证邮件投递",
       "row2Region": "欧盟/美国(已签订 SCC)",
       "row3Name": "Stripe",
-      "row3Region": "欧盟/美国(已签订 SCC)"
+      "row3Region": "欧盟/美国(已签订 SCC)",
+      "row3Purpose": "收取订阅和治疗会话费用，包括付款人的电子邮箱地址",
+      "row4Name": "Lovable AI Gateway（Google Gemini 和 OpenAI）",
+      "row4Purpose": "AI 回复、反思和会话摘要，以及将语音转为文字",
+      "row4Region": "欧盟 / 美国",
+      "row8Region": "欧盟 / 美国",
+      "row5Name": "Whereby",
+      "row5Purpose": "视频会话",
+      "row5Region": "欧洲经济区",
+      "row6Name": "Zoom 和 Google Calendar",
+      "row6Purpose": "仅当治疗师连接它们时：会话时间和预约备注",
+      "row6Region": "美国",
+      "row7Region": "美国",
+      "row7Name": "ElevenLabs",
+      "row7Purpose": "朗读课程。仅接收课程文本",
+      "row8Name": "Google",
+      "row8Purpose": "如果你选择使用，则用于 Google 登录，以及应用加载的字体"
     },
     "section11": {
       "title": "如果出现问题",
@@ -1100,6 +1149,14 @@
   "legalPage": {
     "dangerLead": "现在有危险吗？",
     "dangerLink": "立即获取帮助",
-    "privacy": "隐私政策"
+    "privacy": "隐私政策",
+    "back": "返回",
+    "trust": "信任中心",
+    "crumb": "法律信息",
+    "kicker": "法律信息",
+    "onThisPage": "本页内容",
+    "questions": "有疑问？",
+    "alsoSee": "另请参阅：",
+    "terms": "使用条款"
   }
 }

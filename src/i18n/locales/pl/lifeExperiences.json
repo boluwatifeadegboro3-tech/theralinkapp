@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "Codzienne życie i ty", "subtitle": "Co towarzyszy ci przez większość dni" },
-    "relationships": { "title": "Relacje", "subtitle": "Ludzie, którzy kształtują twoje dni" },
-    "loss_and_change": { "title": "Strata i zmiana", "subtitle": "Coś, co pozostawiło ślad" },
-    "identity_and_meaning": { "title": "Tożsamość i poczucie własnej wartości", "subtitle": "Kim jesteś, kim się stajesz" },
-    "work_and_money": { "title": "Praca, nauka i pieniądze", "subtitle": "Presja, którą niesiesz przez cały tydzień" },
-    "trauma_and_past": { "title": "Trauma i trudne doświadczenia", "subtitle": "Rzeczy, które nadal ciążą" },
-    "parenthood": { "title": "Rodzicielstwo", "subtitle": "Ciężar wychowywania kogoś" },
-    "big_life_moments": { "title": "Ważne momenty w życiu", "subtitle": "Rozdziały, które się zmieniły" },
-    "hidden_struggles": { "title": "Ukryte zmagania", "subtitle": "Rzeczy, które zatrzymałeś/aś dla siebie" }
+    "daily_life_and_self": {
+      "title": "Codzienne życie i ty",
+      "subtitle": "Co towarzyszy ci przez większość dni"
+    },
+    "relationships": {
+      "title": "Relacje",
+      "subtitle": "Ludzie, którzy kształtują twoje dni"
+    },
+    "loss_and_change": {
+      "title": "Strata i zmiana",
+      "subtitle": "Coś, co pozostawiło ślad"
+    },
+    "identity_and_meaning": {
+      "title": "Tożsamość i poczucie własnej wartości",
+      "subtitle": "Kim jesteś, kim się stajesz"
+    },
+    "work_and_money": {
+      "title": "Praca, nauka i pieniądze",
+      "subtitle": "Presja, którą niesiesz przez cały tydzień"
+    },
+    "trauma_and_past": {
+      "title": "Trauma i trudne doświadczenia",
+      "subtitle": "Rzeczy, które nadal ciążą"
+    },
+    "parenthood": {
+      "title": "Rodzicielstwo",
+      "subtitle": "Ciężar wychowywania kogoś"
+    },
+    "big_life_moments": {
+      "title": "Ważne momenty w życiu",
+      "subtitle": "Rozdziały, które się zmieniły"
+    },
+    "hidden_struggles": {
+      "title": "Ukryte zmagania",
+      "subtitle": "Rzeczy, które zatrzymałeś/aś dla siebie"
+    },
+    "anxiety_and_fear": {
+      "title": "Lęk i strach",
+      "subtitle": "Co wywołuje Twój niepokój"
+    },
+    "health_and_body": {
+      "title": "Zdrowie i ciało",
+      "subtitle": "Jak Twoje ciało na Ciebie wpływa"
+    },
+    "habits_and_coping": {
+      "title": "Nawyki i radzenie sobie",
+      "subtitle": "Sposoby radzenia sobie, które chcesz zmienić"
+    },
+    "belonging_and_identity": {
+      "title": "Przynależność i tożsamość",
+      "subtitle": "Kim jesteś w świecie"
+    }
   },
   "items": {
     "mind_wont_switch_off": "Mój umysł jest zajęty i nie chce się wyłączyć",
@@ -102,6 +145,30 @@
     "alone_in_this": "Czuję się z tym sam/sama",
     "pretending_im_fine": "Udaję, że wszystko jest w porządku",
     "scared_to_be_judged": "Boję się, że zostanę oceniony/a",
-    "thoughts_that_scare_me": "Mam myśli, które mnie przerażają"
+    "thoughts_that_scare_me": "Mam myśli, które mnie przerażają",
+    "panic_attacks": "Miewam ataki paniki",
+    "health_worries": "Bardzo martwię się o zdrowie",
+    "social_situations_anxious": "Sytuacje towarzyskie wywołują u mnie lęk",
+    "on_edge_most_of_time": "Przez większość czasu czuję napięcie",
+    "avoid_what_scares_me": "Unikam rzeczy, które mnie przerażają",
+    "afraid_something_bad": "Boję się, że stanie się coś złego",
+    "long_term_illness_or_pain": "Żyję z przewlekłą chorobą lub bólem",
+    "body_working_against_me": "Czuję, jakby moje ciało działało przeciwko mnie",
+    "recovering_from_illness": "Wracam do zdrowia po chorobie lub urazie",
+    "eating_hard_to_manage": "Trudno mi zapanować nad jedzeniem",
+    "tired_all_the_time": "Ciągle czuję zmęczenie",
+    "hormones_affecting_mood": "Hormony lub menopauza wpływają na mój nastrój",
+    "drinking_more_than_id_like": "Piję więcej, niż chcę",
+    "cant_stop_scrolling": "Nie mogę przestać przewijać ekranu",
+    "food_to_cope": "Radzę sobie jedzeniem",
+    "habit_to_break": "Mam nawyk, z którym chcę skończyć",
+    "keep_putting_off": "Ciągle odkładam rzeczy na później",
+    "hurt_myself_when_too_much": "Robię sobie krzywdę, gdy wszystkiego jest za dużo",
+    "dont_belong_anywhere": "Czuję, że nigdzie nie pasuję",
+    "racism_or_discrimination": "Mam za sobą doświadczenie rasizmu lub dyskryminacji",
+    "far_from_home": "Mieszkam daleko od domu lub rodziny",
+    "might_be_neurodivergent": "Myślę, że mogę być osobą neuroatypową (ADHD, autyzm)",
+    "diagnosed_adhd_or_autism": "Mam diagnozę ADHD lub autyzmu",
+    "feel_different": "Czuję, że różnię się od ludzi wokół"
   }
 }

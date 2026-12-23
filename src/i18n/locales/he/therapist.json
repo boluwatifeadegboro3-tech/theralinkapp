@@ -87,7 +87,8 @@
     "footerDisclaimer": "Theralink אינה מספקת תמיכה במשבר או התערבות חירום. המאגרים המפורטים למעלה מקיימים תקני אימות משלהם. איננו מקבלים אחריות למטפלים שנמצאו דרך מאגרים חיצוניים.",
     "requiredField": "שדה חובה",
     "enterValidEmail": "הזינו כתובת דוא\"ל תקינה",
-    "back": "חזרה"
+    "back": "חזרה",
+    "titlePlain": "מציאת מטפל/ת"
   },
   "header": {
     "title": "פורטל מטפלים",
@@ -314,11 +315,16 @@
         "medications": "תרופות נוכחיות",
         "safety": "שיקולי בטיחות",
         "goals": "מטרות לטיפול"
-      }
+      },
+      "age": "גיל"
     },
     "notesAndPlan": "סביבת עבודה",
     "panel": {
-      "assignExercise": "הקצאת תרגיל"
+      "assignExercise": "הקצאת תרגיל",
+      "more": "עוד",
+      "nextSession": "הפגישה הבאה",
+      "copingPlan": "תוכנית התמודדות",
+      "exercisesDone": "{{done}} מתוך {{total}} בוצעו"
     }
   },
   "invitationsPage": {
@@ -394,7 +400,8 @@
     "errorUnauthenticated": "אנא התחברו כדי לאשר את ההזמנה.",
     "connectedToastTitle": "מחוברים",
     "connectedToastDescription": "כעת אתם מחוברים למטפל/ת שלכם.",
-    "yourTherapistLower": "המטפל/ת שלכם"
+    "yourTherapistLower": "המטפל/ת שלכם",
+    "back": "חזרה"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "לקוח/ה",
@@ -485,7 +492,9 @@
     "instructionsPlaceholder": "הוסיפו הוראות ספציפיות ללקוח/ה שלכם...",
     "dueDateOptional": "תאריך יעד (אופציונלי)",
     "cancel": "ביטול",
-    "creating": "יוצר…"
+    "creating": "יוצר…",
+    "previewDue": "להגשה עד {{date}}",
+    "edit": "עריכה"
   },
   "sessionNotes": {
     "title": "הערות פגישה",
@@ -552,7 +561,8 @@
       "description": "ההערה הזו על {{name}} מתויגת כפגישת משבר. תוכלו בנוסף להעלות סימון סיכון כדי שייבדק לצד התראות הסיכון האחרות שלהם — או פשוט לשמור את ההערה כפי שתויגה.",
       "notNow": "רק לשמור את ההערה",
       "flagConcern": "סימון חשש"
-    }
+    },
+    "typeShort": "סוג"
   },
   "sessionPrep": {
     "title": "הכנה לפגישה בעזרת AI",
@@ -664,7 +674,8 @@
       "sessions": "פגישות וידאו",
       "availability": "זמינות",
       "prep": "הכנה לפגישה",
-      "activity": "פעילות"
+      "activity": "פעילות",
+      "nextSession": "הפגישה הבאה"
     },
     "goals": {
       "title": "מטרות טיפול",
@@ -704,8 +715,11 @@
     "schedule": "תזמון",
     "more": "עוד",
     "sections": {
-      "copingPlanHint": "לרגעים הקשים יותר"
-    }
+      "copingPlanHint": "לרגעים הקשים יותר",
+      "copingPlan": "תוכנית התמודדות"
+    },
+    "message": "הודעה",
+    "newCount": "{{count}} חדשות"
   },
   "availability": {
     "title": "זמינות שבועית",
@@ -884,7 +898,8 @@
     "shareLinkLabel": "או שתפו את קישור ההזמנה שלכם",
     "cancel": "ביטול",
     "sending": "שולח…",
-    "sendInvitation": "שליחת הזמנה"
+    "sendInvitation": "שליחת הזמנה",
+    "nameShort": "שם"
   },
   "betweenSessionActivity": {
     "statAssigned": "הוקצו",
@@ -898,7 +913,8 @@
     "clientFallback": "לקוח/ה",
     "status": {
       "done": "בוצע"
-    }
+    },
+    "review": "בדיקה"
   },
   "boundariesCard": {
     "heading": "גבולות ומודל העבודה בין הפגישות",
@@ -955,7 +971,11 @@
       "from": "מ-",
       "to": "עד",
       "timezoneNote": "לפי אזור הזמן שלכם ({{timezone}})."
-    }
+    },
+    "short": {
+      "weekly": "שבועי"
+    },
+    "saveChanges": "שמירת השינויים"
   },
   "caseloadHealth": {
     "heading": "מצב רשימת הלקוחות",
@@ -1028,7 +1048,8 @@
     "theirNote": "ההערה שלהם",
     "decline": "דחייה",
     "accept": "אישור",
-    "statusLabel": "סטטוס: {{status}}"
+    "statusLabel": "סטטוס: {{status}}",
+    "nameLabel": "שם"
   },
   "clientTimeline": {
     "title": "ציר הזמן של הלקוח/ה",
@@ -1232,7 +1253,9 @@
     "cancelSession": "ביטול הפגישה",
     "message": "הודעה",
     "copyLink": "העתקת קישור",
-    "cancelProposal": "ביטול ההצעה"
+    "cancelProposal": "ביטול ההצעה",
+    "peopleTab": "אנשים",
+    "age": "גיל"
   },
   "sessionSnapshotStrip": {
     "avgMood": "מצב רוח ממוצע",
@@ -1437,7 +1460,8 @@
     "dismissFailedTitle": "לא ניתן היה לסגור",
     "filing": "מתייק…",
     "applyAsNote": "תיוק כהערה",
-    "dismissAria": "סגירת התובנה"
+    "dismissAria": "סגירת התובנה",
+    "saved": "נשמרו"
   },
   "therapistInviteLinkCard": {
     "loadFailedTitle": "לא ניתן היה לטעון את קישור ההזמנה שלכם",
@@ -1459,7 +1483,8 @@
     "share": "שיתוף",
     "generateNewLink": "יצירת קישור חדש",
     "toggleAria": "הצגה/הסתרה של קישור ההזמנה",
-    "cardTitle": "קישור ההזמנה שלכם ללקוחות"
+    "cardTitle": "קישור ההזמנה שלכם ללקוחות",
+    "copy": "העתקה"
   },
   "therapistLayout": {
     "clientDashboardAria": "פתיחת לוח הבקרה ללקוחות",
@@ -1475,7 +1500,9 @@
     "defaultClientName": "לקוח/ה",
     "noMessagesYet": "עדיין אין הודעות",
     "backAria": "חזרה לשיחות",
-    "selectConversation": "בחרו שיחה כדי לצפות בהודעות."
+    "selectConversation": "בחרו שיחה כדי לצפות בהודעות.",
+    "all": "הכול",
+    "unread": "לא נקראו"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1686,7 +1713,9 @@
     "markComplete": "סימון כהושלמה",
     "completeAndAddNotes": "השלמה והוספת הערות",
     "markNoShow": "אי-הגעה",
-    "markedNoShowTitle": "הפגישה סומנה כאי-הגעה"
+    "markedNoShowTitle": "הפגישה סומנה כאי-הגעה",
+    "today": "היום",
+    "tomorrow": "מחר"
   },
   "therapistSettingsView": {
     "title": "הגדרות",
@@ -1725,7 +1754,9 @@
   "therapistSidebar": {
     "groups": {
       "main": "ראשי",
-      "manage": "ניהול"
+      "manage": "ניהול",
+      "today": "היום",
+      "insights": "תובנות"
     },
     "items": {
       "dashboard": "לוח הבקרה",
@@ -1773,7 +1804,10 @@
     "getStarted": "התחילו",
     "pro": "Pro",
     "proDesc": "ללא מגבלת לקוחות",
-    "bestValue": "התמורה הטובה ביותר"
+    "bestValue": "התמורה הטובה ביותר",
+    "yourPlan": "התוכנית שלכם",
+    "freeLimit": "עד 3 לקוחות",
+    "starterLimit": "עד 10 לקוחות"
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "הגעתם למגבלת הלקוחות",
@@ -1871,7 +1905,9 @@
     "openWorkspaceDesc": "הערות פגישה, סדרי יום, משימות בית וכלים קליניים במקום אחד.",
     "defaultClientName": "לקוח/ה",
     "moodLabel": "מצב רוח",
-    "stressLabel": "לחץ"
+    "stressLabel": "לחץ",
+    "unreadSr": "לא נקראו",
+    "review": "בדיקה"
   },
   "sessionSavingsCard": {
     "footer": "קריאת התקציר הזה = <1>~{{minutes}} דקות שנחסכות</1> בתחילת הפגישה שלכם.",
@@ -2231,7 +2267,8 @@
     "yearsLicensedLabel": "שנות רישוי",
     "awardsLabel": "פרסים",
     "publicationsLabel": "פרסומים",
-    "feeRangeLabel": "טווח תעריפים"
+    "feeRangeLabel": "טווח תעריפים",
+    "memoryLinkTitle": "מה Thera זוכרת"
   },
   "onboarding": {
     "meta": {
@@ -2976,12 +3013,45 @@
       "session": "הערות פגישה",
       "homework": "משימות בית"
     },
-    "statusDone": "בוצע"
+    "statusDone": "בוצע",
+    "groupWeek": "השבוע",
+    "detail": {
+      "type": "סוג"
+    }
   },
   "therapistRow": {
     "notTaking": "לא מקבל/ת לקוחות חדשים"
   },
   "practiceSuggestions": {
-    "done": "בוצע"
+    "done": "בוצע",
+    "moment": "Moment",
+    "exercise": "תרגיל",
+    "notNow": "לא עכשיו"
+  },
+  "matching": {
+    "back": "חזרה",
+    "again": "להתחיל מחדש",
+    "skip": "דילוג"
+  },
+  "sharedEntries": {
+    "filterAll": "הכול",
+    "typeCheckin": "צ'ק-אין",
+    "typeMoment": "Moment",
+    "filterCheckins": "צ'ק-אינים"
+  },
+  "assignmentReview": {
+    "due": "להגשה עד {{date}}",
+    "types": {
+      "moment": "Moment"
+    }
+  },
+  "sharedEntryDetail": {
+    "helpedAnswer": {
+      "yes": "כן, זה עזר",
+      "no": "לא ממש"
+    }
+  },
+  "therapistInsightsHub": {
+    "title": "תובנות"
   }
 }

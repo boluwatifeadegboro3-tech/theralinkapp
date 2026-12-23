@@ -31,7 +31,8 @@
     },
     "transcribing": "Isinasalin sa teksto...",
     "listeningSpeakNow": "Nakikinig... magsalita na",
-    "aiDisclaimer": "Maaaring magkamali ang Theralink. Hindi ito kapalit ng propesyonal na pangangalaga."
+    "aiDisclaimer": "Maaaring magkamali ang Theralink. Hindi ito kapalit ng propesyonal na pangangalaga.",
+    "messageLabel": "Mag-message"
   },
   "chat": {
     "placeholder": "Mag-message kay Thera...",
@@ -286,6 +287,11 @@
     "body": "Mabigat ang ilan sa mga isinulat mo. Hindi mo kailangang pasanin ito nang mag-isa: may taong puwedeng makipag-usap sa iyo ngayon."
   },
   "remembered": {
-    "ask": "Kumusta ito?"
+    "ask": "Kumusta ito?",
+    "today": "Ngayong araw"
+  },
+  "theraDown": {
+    "write": "Isulat mo",
+    "moments": "Moments"
   }
 }

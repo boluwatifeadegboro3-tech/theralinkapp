@@ -24,7 +24,7 @@
         "crpo": "Àkójọ gbogbogbò ti àwọn onímọ̀-ìtọ́jú ọpọlọ tí a ṣàkóso ní Ontario."
       },
       "au": {
-        "label": "Australia & New Zealand",
+        "label": "Ọsirélíà àti New Zealand",
         "aps": "Wá onímọ̀ọ́gbọ́n-orí tí a forúkọsílẹ̀ ní ibi gbogbo ní Australia.",
         "pacfa": "Àwọn adánilẹ́kọ̀ọ́ àti onímọ̀-ìtọ́jú ọpọlọ tí a forúkọsílẹ̀ ní Australia.",
         "nzac": "Wá adánilẹ́kọ̀ọ́ tí a forúkọsílẹ̀ ní Aotearoa New Zealand."
@@ -42,12 +42,15 @@
         "itsComplicated": "Àwọn onímọ̀-ìtọ́jú Europe tí a ti yẹ̀wò, tí wọ́n ń fúnni ní ìpàdé lórí ẹ̀rọ ní ọ̀pọ̀lọpọ̀ èdè."
       },
       "global": {
-        "label": "Worldwide & online",
+        "label": "Káàkiri àgbáyé àti lórí ayélujára",
         "therapyRoute": "Wá àwọn onímọ̀-ìtọ́jú ní orílẹ̀-èdè tí ó ju 150 lọ. lójú ẹsẹ̀ àti lórí ẹ̀rọ.",
         "inclusiveTherapistsGlobal": "Ìtọ́jú tí ó bá àṣà mu wà ní onírúurú agbègbè.",
         "psychologyTodayWorldwide": "Àwọn yàn-àgbègbè fún UK, US, Canada, Australia, Ireland, àti síwájú sí.",
         "findAHelpline": "Ìrànlọ́wọ́ tẹlifóònù ọ̀fẹ́, tí a kò sọ orúkọ rẹ̀, ní orílẹ̀-èdè tó ju 130 lọ."
       }
-    }
+    },
+    "compactHeading": "Àwọn àtòkọ onímọ̀-ìtọ́jú: {{place}}",
+    "opensNewTab": "(yóò ṣí nínú táàbù tuntun)",
+    "otherCountries": "Àwọn orílẹ̀-èdè mìíràn"
   }
 }

@@ -201,7 +201,9 @@
       "cancelEdit": "Kanselahin",
       "forgetConfirmTitle": "Kalimutan ito?",
       "forgetConfirmBody": "Hindi na ito babanggitin muli ng Theralink maliban kung ikaw mismo ang bumanggit."
-    }
+    },
+    "titlePlain": "Ang memorya mo",
+    "subtitlePlain": "Ang mga naaalala ng Theralink tungkol sa iyo."
   },
   "insightsPage": {
     "pageTitle": "Ang Iyong mga Insight | Theralink",
@@ -821,7 +823,10 @@
       "forMorning": "Para ngayong umaga",
       "forAfternoon": "Para ngayong hapon",
       "forEvening": "Para ngayong gabi",
-      "next": "Susunod"
+      "next": "Susunod",
+      "markDoneShort": "Markahang tapos",
+      "titleShort": "Focus ngayong araw",
+      "start": "Magsimula"
     }
   },
   "checkInFlow": {
@@ -1655,7 +1660,8 @@
       "previousStep": "Nakaraang hakbang",
       "continueTour": "Ituloy ang tour",
       "skipTour": "Laktawan ang tour",
-      "newStep": "Bago"
+      "newStep": "Bago",
+      "back": "Bumalik"
     },
     "client": {
       "next": "Susunod",
@@ -1745,6 +1751,9 @@
       },
       "alwaysHere": {
         "cta": "Tapos"
+      },
+      "moments": {
+        "title": "Moments"
       }
     },
     "therapist": {
@@ -2290,7 +2299,8 @@
     "meta": {
       "title": "Naka-save na gawa",
       "description": "Lahat ng sinimulan at na-save mo. Ituloy kung saan ka huminto."
-    }
+    },
+    "back": "Bumalik"
   },
   "sectionHeader": {
     "showLess": "Ipakita ang mas kaunti",
@@ -2498,7 +2508,8 @@
     "yourFocus": "Ang iyong focus (ang mas mahaba mong plano): {{label}}",
     "seeGoalProgress": "Tingnan ang progreso ng iyong layunin →",
     "donePrefix": "Tapos",
-    "next": "Susunod"
+    "next": "Susunod",
+    "subtitleEmpty": "Maiikling hakbang na ginawa para sa iyo bawat araw."
   },
   "activityPage": {
     "title": "Aktibidad at Streak",
@@ -2651,7 +2662,10 @@
     "dismissConfirmTitle": "Hindi kaugnay?",
     "dismissConfirmBody": "Hindi na ito babanggitin muli ng Theralink maliban kung ikaw mismo ang bumanggit.",
     "dismissCancel": "Kanselahin",
-    "dismissConfirmAction": "Hindi kaugnay"
+    "dismissConfirmAction": "Hindi kaugnay",
+    "redesign": {
+      "title": "Progreso"
+    }
   },
   "historyPage": {
     "eyebrow": "Kasaysayan",
@@ -2852,7 +2866,8 @@
     "notEmergency": "Hindi binabantayan ang Theralink at hindi ito serbisyong pang-emergency. Kung nasa panganib ka, tumawag sa iyong lokal na numerong pang-emergency.",
     "dangerLead": "Nasa panganib ka ba ngayon?",
     "letItOut": {
-      "talk": "Pag-usapan ito"
+      "talk": "Pag-usapan ito",
+      "write": "Isulat mo"
     },
     "dangerLink": "Humingi ng tulong ngayon"
   },
@@ -3454,7 +3469,12 @@
     "submittedDesc": "Makikita na ito ng iyong therapist bago ang susunod mong session.",
     "saveError": "Hindi ma-save ang iyong intake form. Pakisubukang muli.",
     "next": "Susunod",
-    "send": "Ipadala kay {{name}}"
+    "send": "Ipadala kay {{name}}",
+    "backStep": "Bumalik",
+    "age": {
+      "question": "Ilang taon ka na?"
+    },
+    "heading": "Ang intake form mo"
   },
   "intakeFormCard": {
     "title": "Tulungan ang iyong therapist na makilala ka",
@@ -3516,7 +3536,8 @@
     "resumeBtn": "Ituloy"
   },
   "rail": {
-    "quoteSteady": "Mahalaga ang maliliit at tuloy-tuloy na hakbang. Bumalik kahit kailan mo kailangan."
+    "quoteSteady": "Mahalaga ang maliliit at tuloy-tuloy na hakbang. Bumalik kahit kailan mo kailangan.",
+    "last7": "Nakaraang 7 araw"
   },
   "premiumHome": {
     "focusEyebrow": "Focus ngayong araw",
@@ -3531,7 +3552,8 @@
     "viewAll": "Tingnan lahat",
     "noHomework": "Walang homework sa ngayon. Kapag may ibinahagi ang iyong therapist, lalabas ito rito.",
     "findTherapist": "Maghanap ng therapist",
-    "homework": "Homework"
+    "homework": "Homework",
+    "momentsTitle": "Moments"
   },
   "lookBack": {
     "month": "Ang iyong buwan sa pagbabalik-tanaw"
@@ -3539,6 +3561,23 @@
   "weeklyCheckUp": {
     "support": {
       "emotional": "Makipag-usap kay Thera"
+    },
+    "back": "Bumalik",
+    "start": "Magsimula"
+  },
+  "shareEarlier": {
+    "title": "Ano ang nakikita ni {{name}}"
+  },
+  "connectSharing": {
+    "rows": {
+      "optional": "Opsyonal"
     }
+  },
+  "dashboardHeader": {
+    "searchSubmit": "Maghanap"
+  },
+  "momentsAll": {
+    "title": "Moments",
+    "titleMoments": "Moments"
   }
 }

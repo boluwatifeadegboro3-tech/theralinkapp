@@ -133,7 +133,8 @@
       "gad7": "Rối loạn Lo âu Lan tỏa-7 (GAD-7). Thước đo mức độ lo âu đã được kiểm chứng",
       "who5": "Chỉ số Sức khỏe tinh thần WHO (WHO-5). Đo lường sức khỏe tâm lý tích cực",
       "dass21": "DASS-21. Ba thang đo phụ đã được kiểm chứng trong một đánh giá toàn diện"
-    }
+    },
+    "back": "Quay lại"
   },
   "clinicalInfo": {
     "phq9": {

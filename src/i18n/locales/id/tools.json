@@ -447,6 +447,9 @@
         "subtitle": "Sakitnya nyata, tapi ceritanya tidak selalu benar",
         "info": "Pisahkan apa yang sebenarnya terjadi dari cerita yang pikiranmu katakan tentang artinya."
       }
+    },
+    "assignmentKind": {
+      "moment": "Momen"
     }
   },
   "habitTracker": {
@@ -1797,8 +1800,8 @@
   },
   "stabilitySprint": {
     "meta": {
-      "title": "Sprint Stabilitas 7 Hari",
-      "description": "Bangun fondasi kesehatan mental Anda dalam 7 hari"
+      "title": "Seminggu untuk keluar dari kebuntuan",
+      "description": "Kursus opsional 7 hari: satu pertanyaan dan satu langkah praktis setiap hari."
     },
     "dashboard": "Dasbor",
     "back": "Kembali",
@@ -1853,6 +1856,9 @@
         "title": "Refleksi kemajuan",
         "subtitle": "Tinjau minggumu dan rayakan"
       }
+    },
+    "plain": {
+      "backHome": "Kembali ke Beranda"
     }
   },
   "toolkitPage": {
@@ -1879,7 +1885,8 @@
     "skillsHeading": "Keterampilan",
     "skillsIntro": "Hal-hal yang Anda latih lebih dari sekali. Ini membutuhkan pengulangan, bukan sekali percobaan, dan menjadi lebih mudah setiap kali Anda kembali.",
     "mainAriaLabel": "Perangkat",
-    "skillMeta": "{{duration}} mnt · latih lagi"
+    "skillMeta": "{{duration}} mnt · latih lagi",
+    "titlePlain": "Perangkat"
   },
   "coldReset": {
     "toastLoggedTitle": "Dicatat",
@@ -2064,6 +2071,7 @@
       "grief": "Duka dan kehilangan",
       "sleep": "Tidur",
       "burnout": "Kelelahan kerja"
-    }
+    },
+    "all": "Semua"
   }
 }

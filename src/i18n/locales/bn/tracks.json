@@ -38,14 +38,23 @@
       "parenting": "পিতৃত্ব/মাতৃত্ব",
       "pressure-and-overload": "Pressure and overload",
       "body-image-and-eating": "Body image and eating"
-    }
+    },
+    "themes": {
+      "more": "আরও"
+    },
+    "commonQuestions": "সাধারণ প্রশ্ন",
+    "start": "শুরু",
+    "startHere": "এখান থেকে শুরু করুন",
+    "saved": "সংরক্ষিত"
   },
   "list": {
     "recommended": "আপনার জন্য প্রস্তাবিত",
     "allTracks": "সব ট্র্যাক",
     "progress": "{{percent}}% সম্পন্ন",
     "modules": "{{count}}টি মডিউল",
-    "estimatedTime": "{{minutes}} মিনিট"
+    "estimatedTime": "{{minutes}} মিনিট",
+    "bug": "সমস্যা জানান",
+    "organisation": "প্রতিষ্ঠান"
   },
   "module": {
     "complete": "মডিউল সম্পন্ন করুন",

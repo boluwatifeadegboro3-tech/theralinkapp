@@ -64,7 +64,7 @@
     "explainer": "Bulatan ialah sesi kumpulan secara langsung yang dipimpin oleh moderator. Seorang moderator terlatih memulakan dan membimbing setiap pertemuan. Anda akan melihat pautan untuk menyertai sebaik sahaja anda menjadi ahli.",
     "riskFlagNotice": "Akses kepada bulatan dihadkan buat sementara waktu. Sila lawati <link>halaman Dapatkan Bantuan</link>.",
     "couldNotLoadCircles": "Kami tidak dapat memuatkan bulatan sebentar tadi. Mungkin ada gangguan pada sambungan anda atau di pihak kami.",
-    "noCirclesAvailable": "Tiada bulatan yang dibuka untuk disertai buat masa ini. Sila semak semula tidak lama lagi.",
+    "noCirclesAvailable": "Tiada bulatan yang dibuka sekarang. Bulatan baharu dibuka secara berkala, jadi semaklah semula nanti.",
     "tryAgain": "Cuba lagi",
     "allSessionsFull": "Semua sesi penuh",
     "allCirclesFullNotice": "Semua bulatan untuk topik ini kini penuh. Sertai senarai menunggu untuk dimaklumkan apabila ada tempat kosong atau bulatan baharu diwujudkan.",
@@ -101,7 +101,38 @@
       "inviteDeclinedDesc": "Anda telah dikeluarkan daripada senarai menunggu.",
       "reportSubmittedTitle": "Laporan dihantar",
       "reportSubmittedDesc": "Terima kasih kerana membantu memastikan komuniti kami selamat."
-    }
+    },
+    "back": "Kembali",
+    "heroA": "Anda bukan",
+    "heroB": "satu-satunya.",
+    "heroSub": "Kumpulan kecil, diterajui oleh moderator terlatih.",
+    "noneJoined": "Anda belum menyertai mana-mana bulatan.",
+    "howItWorks": "Cara bulatan berfungsi",
+    "how": [
+      {
+        "title": "Sertai bulatan",
+        "body": "Kumpulan kecil dengan pengalaman yang serupa."
+      },
+      {
+        "title": "Bertemu secara langsung",
+        "body": "Moderator memulakan dan membimbing setiap sesi."
+      },
+      {
+        "title": "Kongsi hanya apa yang anda mahu",
+        "body": "Mendengar sahaja sudah memadai."
+      }
+    ],
+    "yourCircle": "Bulatan anda",
+    "findACircle": "Cari bulatan",
+    "topicFilter": "Topik",
+    "allTopics": "Semua",
+    "zoneYours": "Masa dipaparkan dalam zon waktu anda.",
+    "zoneOther": "Masa dipaparkan dalam waktu {{zone}}.",
+    "weekly": "Bertemu setiap minggu",
+    "whatYouCover": "Apa yang akan anda pelajari",
+    "youreIn": "Anda sudah menyertai",
+    "tryAnotherTime": "Cuba masa lain",
+    "reportProblem": "Laporkan masalah"
   },
   "days": {
     "sunday": "Ahad",
@@ -121,7 +152,8 @@
       "Tiada permintaan, spam atau pengambilan ahli di luar platform.",
       "Patuhi agenda sesi dan had masa.",
       "Hormati privasi. Jangan kongsi butiran peribadi."
-    ]
+    ],
+    "summary": "{{n}} peraturan yang dipersetujui setiap ahli"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Agenda Sesi: {{title}}",
@@ -161,18 +193,21 @@
     "additionalNotesLabel": "Nota Tambahan (Pilihan)",
     "additionalNotesPlaceholder": "Berikan sebarang konteks tambahan...",
     "submitReport": "Hantar Laporan",
-    "onWaitlist": "Dalam Senarai Menunggu",
+    "onWaitlist": "Dalam senarai menunggu",
     "fullTryAnother": "Penuh. Cuba sesi lain",
     "joinWaitlist": "Sertai Senarai Menunggu",
     "join": "Sertai"
   },
   "myCirclesSection": {
-    "heading": "Bulatan Saya",
+    "heading": "Bulatan anda",
     "activeMember": "Ahli Aktif",
     "scheduleTBC": "Jadual Akan Dimaklumkan",
     "dayPlural": "Setiap {{day}}",
     "joinSession": "Sertai Sesi",
-    "noLinkYet": "Belum ada pautan",
-    "leave": "Keluar"
+    "noLinkYet": "Pautan belum tersedia",
+    "leave": "Keluar",
+    "nextSession": "Sesi seterusnya: {{when}}",
+    "people_one": "{{count}} orang",
+    "people_other": "{{count}} orang"
   }
 }

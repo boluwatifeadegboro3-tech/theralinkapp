@@ -20,22 +20,22 @@
         "tools": {
           "thought-challenge": {
             "title": "Gedachte uitdagen",
-            "description": "Herken en herformuleer negatieve denkpatronen",
+            "description": "Vang een niet-helpende gedachte en vind een eerlijkere",
             "time": "3–5 min"
           },
           "belief-examination": {
             "title": "Overtuigingen onderzoeken",
-            "description": "Daag harde innerlijke kritiek en kernovertuigingen uit",
+            "description": "Beantwoord een harde innerlijke stem vriendelijker",
             "time": "5 min"
           },
           "worry-tree": {
             "title": "Zorgenboom",
-            "description": "Bepaal of een zorg iets is om aan te pakken of los te laten",
+            "description": "Bepaal of je iets met een zorg doet of die loslaat",
             "time": "3 min"
           },
           "exposure-ladder": {
             "title": "Exposureladder",
-            "description": "Doorloop je angsten stap voor stap, met voortgangsregistratie",
+            "description": "Ga een angst aan in kleine, veilige stappen",
             "time": "10 min"
           },
           "leaves-stream": {
@@ -47,6 +47,76 @@
             "title": "Afwijzing herkaderen",
             "description": "Scheid wat er gebeurd is van het verhaal dat je jezelf vertelt",
             "time": "5 min"
+          },
+          "park-the-worry": {
+            "title": "Parkeer de zorg",
+            "description": "Schrijf het op en kies een moment om erop terug te komen",
+            "time": "3 min"
+          },
+          "test-a-worry": {
+            "title": "Test een zorg",
+            "description": "Maak van een zorg een kleine test en kijk wat er gebeurt",
+            "time": "6 min"
+          },
+          "ride-out-a-compulsion": {
+            "time": "6 min",
+            "title": "Een dwanghandeling uitzitten",
+            "description": "Stel een dwanghandeling uit of laat die achterwege en kijk wat er gebeurt"
+          },
+          "performance-prep": {
+            "time": "6 min",
+            "title": "Voorbereiding op een prestatie",
+            "description": "Bereid je voor op een presentatie, sollicitatiegesprek of examen"
+          },
+          "looking-back": {
+            "time": "6 min",
+            "title": "Terugkijken met nieuwe ogen",
+            "description": "Kijk naar je verleden met wat je nu weet"
+          },
+          "identity-reflection": {
+            "time": "6 min",
+            "title": "Wie ik ben, in mijn tempo",
+            "description": "Verken wie je bent, zonder deadline"
+          },
+          "faith-values": {
+            "time": "6 min",
+            "title": "Geloof en waarden",
+            "description": "Twijfels, vragen en wat er nog toe doet"
+          },
+          "living-with-illness": {
+            "time": "6 min",
+            "title": "Leven met ziekte",
+            "description": "Blijf vasthouden wat ertoe doet"
+          },
+          "comparison-check": {
+            "title": "Vergelijkingscheck",
+            "description": "Als iemand anders verder lijkt te zijn",
+            "time": "4 min"
+          },
+          "rejection-check": {
+            "time": "4 min",
+            "title": "Ben ik echt afgewezen?",
+            "description": "Check de feiten als afwijzing hard aankomt"
+          },
+          "panic-record": {
+            "title": "Paniekverslag",
+            "description": "Krijg grip op een paniekaanval",
+            "time": "5 min"
+          },
+          "health-worry-check": {
+            "time": "5 min",
+            "title": "Check bij gezondheidszorgen",
+            "description": "Werk een zorg over je gezondheid door zonder te controleren"
+          },
+          "after-social-event": {
+            "time": "5 min",
+            "title": "Na een sociale gebeurtenis",
+            "description": "Een eerlijke terugblik in plaats van het eindeloos herhalen"
+          },
+          "body-checking": {
+            "time": "5 min",
+            "title": "Lichaamscontrole doorbreken",
+            "description": "Minder controleren, vergelijken en verbergen"
           }
         }
       },
@@ -57,32 +127,32 @@
         "tools": {
           "breathing": {
             "title": "Ademhalingsregulatie",
-            "description": "Begeleide ademhaling om het zenuwstelsel te kalmeren",
+            "description": "Rustig ademen om je lichaam te kalmeren",
             "time": "2–5 min"
           },
           "grounding": {
             "title": "Groundingoefening",
-            "description": "5-4-3-2-1 zintuiglijke groundingmethode",
+            "description": "Gebruik je vijf zintuigen om weer in het hier en nu te komen",
             "time": "3 min"
           },
           "tipp": {
             "title": "TIPP-vaardigheid",
-            "description": "Fysiologische DBT-techniek. vermindert intense emoties snel",
+            "description": "Vier snelle manieren om een sterk gevoel snel te laten zakken",
             "time": "5 min"
           },
           "urge-surfing": {
             "title": "Surfen op de drang",
-            "description": "Laat hunkeringen voorbijgaan zonder ernaar te handelen",
+            "description": "Zit een drang uit zonder ernaar te handelen",
             "time": "15 min"
           },
           "safe-place": {
-            "title": "Veilige plek visualisatie",
-            "description": "Creëer een mentale veilige plek voor overweldigende momenten",
+            "title": "Veilige plek",
+            "description": "Stel je een rustige plek voor waar je naar terug kunt",
             "time": "5 min"
           },
           "self-soothing": {
             "title": "Zelfkalmerende kit",
-            "description": "Persoonlijk 5-zintuigen coping-menu voor spanning",
+            "description": "Je eigen lijst met troostmiddelen voor elk zintuig",
             "time": "5 min"
           },
           "opposite-action": {
@@ -92,8 +162,93 @@
           },
           "vagus-reset": {
             "title": "Lichaam resetten",
-            "description": "Langzaam uitademen, neuriën en oriënteren om je zenuwstelsel te kalmeren",
+            "description": "Rustig ademen, neuriën en rondkijken om je lichaam te kalmeren",
             "time": "3 min"
+          },
+          "needs-you-missed": {
+            "time": "6 min",
+            "title": "Wat ik toen nodig had",
+            "description": "Verbind een sterke reactie met een behoefte uit je jeugd"
+          },
+          "know-your-window": {
+            "time": "6 min",
+            "title": "Ken je spanningsvenster",
+            "description": "Breng je signalen van overweldiging en dichtklappen in kaart"
+          },
+          "fertility-care-plan": {
+            "time": "6 min",
+            "title": "Mezelf beschermen tijdens vruchtbaarheid",
+            "description": "Een plan voor moeilijke momenten tijdens het proberen zwanger te worden"
+          },
+          "grief-and-life": {
+            "time": "6 min",
+            "title": "Rouw en het leven ernaast",
+            "description": "Tijd om te herinneren en tijd om weer op te bouwen"
+          },
+          "contact-decision": {
+            "time": "6 min",
+            "title": "Beslissen over contact",
+            "description": "Welk contact met familie goed voelt"
+          },
+          "between-cultures": {
+            "time": "6 min",
+            "title": "Tussen twee culturen",
+            "description": "Wat je uit elk wilt behouden"
+          },
+          "after-racism": {
+            "time": "6 min",
+            "title": "Na een racistische ervaring",
+            "description": "Wat er gebeurde en wat je nodig hebt"
+          },
+          "kind-to-yourself": {
+            "time": "4 min",
+            "title": "Wees lief voor jezelf",
+            "description": "Praat tegen jezelf als tegen een vriend"
+          },
+          "repair-with-child": {
+            "time": "4 min",
+            "title": "Herstellen met mijn kind",
+            "description": "Weer bij elkaar komen na een moeilijk moment"
+          },
+          "under-the-anger": {
+            "time": "5 min",
+            "title": "Wat onder de boosheid zit",
+            "description": "Vind het stillere gevoel en wat je nodig hebt"
+          },
+          "coming-back-to-now": {
+            "time": "5 min",
+            "title": "Terugkomen in het nu",
+            "description": "Een plan voor als je je ver weg of onwerkelijk voelt"
+          },
+          "co-parenting-message": {
+            "time": "5 min",
+            "title": "Bericht in co-ouderschap",
+            "description": "Een rustig, duidelijk bericht aan je co-ouder"
+          },
+          "butterfly-tap": {
+            "title": "Vlindertikken",
+            "description": "Rustig om en om tikken om een angstig lichaam te kalmeren",
+            "time": "2 min"
+          },
+          "after-betrayal": {
+            "title": "Na bedrog",
+            "description": "Zet op een rij wat je weet, wat je nodig hebt en wat nu kan wachten",
+            "time": "7 min"
+          },
+          "before-goodbye": {
+            "time": "7 min",
+            "title": "Vóór het afscheid",
+            "description": "Wat te zeggen en doen als iemand heel ziek is"
+          },
+          "coming-out-plan": {
+            "time": "7 min",
+            "title": "Iemand vertellen wie ik ben",
+            "description": "Of, aan wie en hoe, op een veilige manier"
+          },
+          "carrying-what-happened": {
+            "title": "Dragen wat er gebeurd is",
+            "description": "Schuldgevoel, verantwoordelijkheid en één stap om te herstellen",
+            "time": "8 min"
           }
         }
       },
@@ -104,27 +259,27 @@
         "tools": {
           "behaviour-log": {
             "title": "Gedragslogboek",
-            "description": "Plan activiteiten die plezier en een gevoel van beheersing geven",
+            "description": "Plan kleine activiteiten die je stemming verbeteren",
             "time": "5 min"
           },
           "rumination-timer": {
             "title": "Piekertimer",
-            "description": "Beperk overdenken tot een vast tijdsblok en richt je aandacht daarna om",
+            "description": "Geef piekeren een korte tijdslimiet en ga dan verder",
             "time": "10 min"
           },
           "trigger-tracker": {
             "title": "Triggertracker",
-            "description": "Registreer triggers, emoties en reacties. herken patronen na verloop van tijd",
+            "description": "Noteer wat je triggerde en ontdek patronen",
             "time": "3 min"
           },
           "energy-audit": {
             "title": "Energie-audit",
-            "description": "Breng in kaart wat je energie elke dag kost en wat het herstelt",
+            "description": "Zie wat je uitput en wat je weer oplaadt",
             "time": "5 min"
           },
           "boundary-builder": {
             "title": "Grenzenbouwer",
-            "description": "Bepaal, oefen en volg je persoonlijke grenzen",
+            "description": "Kies een grens en oefen met uitspreken",
             "time": "8 min"
           },
           "joy-menu": {
@@ -138,7 +293,119 @@
             "time": "3 min"
           },
           "relapse-plan": {
-            "title": "Terugvalpreventieplan"
+            "title": "Terugvalpreventieplan",
+            "time": "8 min",
+            "description": "Bescherm de veranderingen die je aan het maken bent"
+          },
+          "three-good-things": {
+            "time": "3 min",
+            "title": "Drie goede dingen",
+            "description": "Sluit de dag af door op te merken wat goed ging"
+          },
+          "cycle-mood-diary": {
+            "time": "3 min",
+            "title": "Cyclus- en stemmingsdagboek",
+            "description": "Ontdek patronen om met je arts te delen"
+          },
+          "energy-and-masking": {
+            "time": "6 min",
+            "title": "Kaart van energie en maskeren",
+            "description": "Zie wat je energie kost en weer aanvult"
+          },
+          "prepare-for-appointment": {
+            "time": "6 min",
+            "title": "Bereid een afspraak voor",
+            "description": "Voel meer grip vóór medische zorg"
+          },
+          "after-job-loss": {
+            "time": "6 min",
+            "title": "Na baanverlies",
+            "description": "Gevoelens, geld, routine en volgende stappen"
+          },
+          "sensory-profile": {
+            "time": "6 min",
+            "title": "Mijn prikkelprofiel",
+            "description": "Wat je uitput en wat helpt"
+          },
+          "adjustments-plan": {
+            "time": "6 min",
+            "title": "Aanpassingen die ik nodig heb",
+            "description": "Wat zou helpen op werk of studie, en hoe je erom vraagt"
+          },
+          "gambling-barriers": {
+            "time": "6 min",
+            "title": "Drempels tegen gokken",
+            "description": "Zet tijd en afstand tussen drang en inzet"
+          },
+          "ed-support-plan": {
+            "time": "6 min",
+            "title": "Steunplan bij een eetstoornis",
+            "description": "Wie je het vertelt en hoe je hulp krijgt"
+          },
+          "regular-eating": {
+            "time": "6 min",
+            "title": "Plan voor regelmatig eten",
+            "description": "Tijden, geen hoeveelheden, om de eetbuicyclus te doorbreken"
+          },
+          "pacing-plan": {
+            "time": "6 min",
+            "title": "Mijn energie doseren",
+            "description": "Stabiele dagen in plaats van pieken en instorten"
+          },
+          "reach-out": {
+            "time": "4 min",
+            "title": "Contact zoeken",
+            "description": "Stel een kort bericht zonder druk op voor iemand"
+          },
+          "new-parent-check": {
+            "time": "4 min",
+            "title": "Check-in voor nieuwe ouders",
+            "description": "Hoe het echt met je gaat sinds de baby"
+          },
+          "one-small-win": {
+            "time": "5 min",
+            "title": "Eén kleine overwinning",
+            "description": "Verklein een vastgelopen dag tot één taak van vijf minuten"
+          },
+          "adhd-day-setup": {
+            "time": "5 min",
+            "title": "Richt je dag in op jouw manier",
+            "description": "Plan een dag die past bij hoe jouw aandacht werkt"
+          },
+          "carer-load": {
+            "time": "5 min",
+            "title": "Wat ik draag",
+            "description": "Zie wat je als mantelzorger doet en deel een deel"
+          },
+          "screen-reset": {
+            "time": "5 min",
+            "title": "Schermreset",
+            "description": "Maak het makkelijker om je telefoon weg te leggen"
+          },
+          "new-food-steps": {
+            "time": "5 min",
+            "title": "Nieuw eten proberen",
+            "description": "Kleine stappen vanuit eten dat veilig voelt"
+          },
+          "drinking-check": {
+            "time": "7 min",
+            "title": "Kijk naar je drankgebruik",
+            "description": "Stel een doel en plan voor risicomomenten"
+          },
+          "loved-one-uses": {
+            "time": "7 min",
+            "title": "Als iemand van wie ik houd gebruikt",
+            "description": "Grenzen, zelfzorg en wat te zeggen"
+          },
+          "solve-one-problem": {
+            "time": "8 min",
+            "title": "Los één probleem op",
+            "description": "Opties, en dan een eerste stap voor vandaag"
+          },
+          "letter-someone-you-miss": {
+            "title": "Brief aan iemand die je mist",
+            "description": "Zeg wat ongezegd bleef. Wordt nooit verstuurd.",
+            "time": "10 min"
           }
         }
       },
@@ -149,27 +416,27 @@
         "tools": {
           "anxiety-cycle": {
             "title": "De angstcyclus",
-            "description": "Begrijp de lus van trigger → vermijding → versterking",
+            "description": "Hoe het vermijden van een angst die angst in stand houdt",
             "time": "3 min"
           },
           "cognitive-distortions": {
             "title": "Cognitieve vertekeningen",
-            "description": "10 veelvoorkomende denkvalkuilen met voorbeelden en oplossingen",
+            "description": "10 veelvoorkomende denkfouten en hoe je ze herkent",
             "time": "5 min"
           },
           "stress-response": {
             "title": "De stressreactie",
-            "description": "Vecht, vlucht, bevries en vlei uitgelegd",
+            "description": "Vechten, vluchten, bevriezen en pleasen, eenvoudig uitgelegd",
             "time": "3 min"
           },
           "attachment-styles": {
             "title": "Hechtingsstijlen",
-            "description": "Veilige, angstige, vermijdende en gedesorganiseerde patronen",
+            "description": "Hoe vroege banden bepalen hoe je nu verbinding maakt",
             "time": "4 min"
           },
           "window-of-tolerance": {
             "title": "Tolerantievenster",
-            "description": "Hyper-/hypo-arousalzones en hoe je gereguleerd blijft",
+            "description": "Merk op wanneer je te opgefokt of juist afgesloten bent",
             "time": "3 min"
           }
         }
@@ -181,12 +448,12 @@
         "tools": {
           "habit-tracker": {
             "title": "Gewoontetracker",
-            "description": "Volg dagelijkse gewoontes met een wekelijks voltooiingsoverzicht",
+            "description": "Vink de hele week kleine dagelijkse gewoonten af",
             "time": "2 min"
           },
           "micro-goals": {
-            "title": "Micro-taakdoelen",
-            "description": "Verdeel doelen in kleine stappen. volg je voortgang",
+            "title": "Kleine stappen",
+            "description": "Verdeel een doel in kleine stappen",
             "time": "5 min"
           },
           "values-compass": {
@@ -207,14 +474,29 @@
         "info": "Gestructureerde veiligheidsplannen voor crisismomenten en terugvalpreventie. idealiter samen met je therapeut ingevuld.",
         "tools": {
           "crisis-plan": {
-            "title": "Crisis-copingplan",
-            "description": "Stanley-Brown veiligheidsplan. gestructureerde crisisondersteuning",
+            "title": "Veiligheidsplan",
+            "description": "Je stappen en mensen voor als het heel zwaar wordt",
             "time": "15 min"
           },
           "relapse-prevention": {
             "title": "Terugvalpreventieplan",
-            "description": "Herken triggers, waarschuwingssignalen en copingstrategieën",
+            "description": "Ken je waarschuwingssignalen en wat helpt",
             "time": "10 min"
+          },
+          "urge-plan": {
+            "time": "6 min",
+            "title": "Als de drang komt",
+            "description": "Wat je kunt proberen en met wie je contact kunt opnemen"
+          },
+          "ask-someone": {
+            "time": "5 min",
+            "title": "Iemand vragen of het goed gaat",
+            "description": "Bereid je voor om het te vragen en help de ander steun te vinden"
+          },
+          "early-warning-signs": {
+            "time": "7 min",
+            "title": "Mijn vroege waarschuwingssignalen",
+            "description": "Merk veranderingen vroeg op en weet wat je kunt doen"
           }
         }
       },
@@ -225,33 +507,38 @@
         "tools": {
           "session-prep": {
             "title": "Sessievoorbereiding",
-            "description": "Bereid notities voor voor je volgende therapiesessie. je therapeut kan deze zien",
+            "description": "Notities voor je volgende sessie. Je therapeut kan ze zien",
             "time": "5 min"
           },
           "weekly-reflection": {
             "title": "Wekelijkse reflectie",
-            "description": "Drie vragen om de week bewust af te sluiten",
+            "description": "Drie vragen om je week af te sluiten",
             "time": "5 min"
           },
           "worry-time": {
-            "title": "Piekertijd planner",
-            "description": "Beperk piekeren tot een vast tijdsblok zodat het niet overheerst",
+            "title": "Piekertijd",
+            "description": "Kies dagelijks een korte tijd om te piekeren",
             "time": "5 min"
           },
           "change-readiness": {
             "title": "Veranderbereidheid",
-            "description": "Bepaal je veranderfase en wat je verder helpt",
+            "description": "Zie waar je staat met een verandering en wat nu helpt",
             "time": "10 min"
           },
           "communication-templates": {
             "title": "Communicatiescripts",
-            "description": "Kant-en-klare scripts voor moeilijke gesprekken",
+            "description": "Woorden voor moeilijke gesprekken",
             "time": "5 min"
           },
           "social-confidence": {
-            "title": "Sociale zelfvertrouwentracker",
-            "description": "Stel kleine sociale exposure-uitdagingen in en volg ze",
+            "title": "Sociaal zelfvertrouwen",
+            "description": "Kleine sociale uitdagingen om zelfvertrouwen op te bouwen",
             "time": "5 min"
+          },
+          "ask-for-what-you-need": {
+            "time": "6 min",
+            "title": "Vraag wat je nodig hebt",
+            "description": "Stel een duidelijk, vriendelijk verzoek of een nee op"
           }
         }
       },
@@ -262,17 +549,17 @@
         "tools": {
           "reset": {
             "title": "2-minuten reset",
-            "description": "Snelle rust. ademhaling en grounding gecombineerd",
+            "description": "Ademen en aarden in twee minuten",
             "time": "2 min"
           },
           "focus-block": {
             "title": "Focusblok",
-            "description": "Diepgaand werk in Pomodoro-stijl met een afleidingslogboek",
-            "time": "Pomodoro"
+            "description": "Een werkblok met timer en korte pauzes",
+            "time": "25 min"
           },
           "burnout-check": {
-            "title": "Burn-outdiagnose",
-            "description": "Meet burn-out op 3 klinische dimensies",
+            "title": "Burn-outcheck",
+            "description": "Kijk op drie gebieden hoe uitgeput je bent",
             "time": "5 min"
           },
           "overwhelm-reset": {
@@ -356,10 +643,109 @@
             "time": "3 min"
           },
           "sensory-reset": {
-            "title": "Te veel geluid of licht"
+            "title": "Te veel geluid of licht",
+            "time": "3 min",
+            "description": "Verminder prikkels en kom tot rust als alles hard aankomt"
           },
           "cant-sleep-settle": {
-            "title": "Klaarmaken voor de nacht"
+            "title": "Klaarmaken voor de nacht",
+            "time": "5 min",
+            "description": "Breng een druk hoofd tot rust als je niet in slaap komt"
+          },
+          "pressure-feeling-stuck": {
+            "title": "Vastlopen",
+            "description": "Beweeg een beetje en vind één volgende stap",
+            "time": "3 min"
+          },
+          "pressure-starting-again": {
+            "title": "Opnieuw beginnen",
+            "description": "Sta na een tegenslag weer op, met mildheid",
+            "time": "3 min"
+          },
+          "pressure-not-enough": {
+            "title": "Niet genoeg doen",
+            "description": "Tel wat je deed en bepaal wat vandaag genoeg is",
+            "time": "3 min"
+          },
+          "pressure-all-or-nothing": {
+            "title": "Alles-of-nietsdenken",
+            "description": "Vind de middenweg tussen perfect en zinloos",
+            "time": "3 min"
+          },
+          "pressure-control-everything": {
+            "title": "Alles onder controle willen houden",
+            "description": "Scheid wat je kunt beïnvloeden van wat je kunt laten",
+            "time": "3 min"
+          },
+          "pressure-fear-of-failure": {
+            "description": "Kalmeer de angst en zet één klein dapper stapje",
+            "time": "3 min",
+            "title": "Bang om te falen"
+          },
+          "pressure-rest-guilt": {
+            "description": "Geef jezelf toestemming om echt te rusten",
+            "time": "3 min",
+            "title": "Rusten zonder schuldgevoel"
+          },
+          "pressure-disappointing-people": {
+            "description": "Breng de zorg tot rust en kies wat jij moet dragen",
+            "time": "3 min",
+            "title": "Bang om teleur te stellen"
+          },
+          "pressure-too-hard-on-yourself": {
+            "description": "Antwoord je innerlijke criticus zoals je een vriend zou antwoorden",
+            "time": "3 min",
+            "title": "Te streng voor jezelf zijn"
+          },
+          "pressure-overthinking-exhaustion": {
+            "description": "Geef je drukke hoofd een plek om dingen neer te leggen",
+            "time": "3 min",
+            "title": "Uitgeput van het piekeren"
+          },
+          "pressure-asking-for-help": {
+            "description": "Kies wie je het vraagt en welke woorden je gebruikt",
+            "time": "3 min",
+            "title": "Moeite om hulp te vragen"
+          },
+          "pressure-life-figured-out": {
+            "description": "Verlicht de druk van de tijdlijn en vind je volgende stap",
+            "time": "3 min",
+            "title": "Druk om je leven op orde te hebben"
+          },
+          "panic-reset": {
+            "time": "3 min",
+            "title": "Paniekreset",
+            "description": "Rem een paniekgolf af met ademen op tempo en rustige woorden"
+          },
+          "racing-heart-reset": {
+            "time": "3 min",
+            "title": "Reset bij een bonzend hart",
+            "description": "Breng een bonzend hart stap voor stap tot rust"
+          },
+          "restless-release": {
+            "time": "3 min",
+            "title": "Onrust uit je lichaam laten",
+            "description": "Beweeg onrustige energie veilig uit je lichaam"
+          },
+          "pressure-saying-no": {
+            "time": "3 min",
+            "title": "Vriendelijk nee zeggen",
+            "description": "Vind de woorden om je tijd te beschermen"
+          },
+          "message-ex-pause": {
+            "time": "4 min",
+            "title": "Voordat je je ex een bericht stuurt",
+            "description": "Pauzeer de drang en schrijf het ergens waar niets wordt verzonden"
+          },
+          "ex-on-my-mind": {
+            "time": "4 min",
+            "title": "Als die persoon in je hoofd zit",
+            "description": "Geef de gedachten een tijd en keer dan terug naar vandaag"
+          },
+          "anger-cool-down": {
+            "title": "Boosheid laten afkoelen",
+            "description": "Laat een golf van boosheid voorbijgaan voordat je ernaar handelt",
+            "time": "90 sec"
           }
         }
       },
@@ -370,27 +756,27 @@
         "tools": {
           "phq9": {
             "title": "PHQ-9. Depressie",
-            "description": "Gouden standaard screening van 9 items voor de ernst van depressie",
+            "description": "Kijkt naar somberheid, vermoeidheid en verlies van interesse in de laatste twee weken. Gebruik het om te zien of zware periodes minder worden.",
             "time": "2–3 min"
           },
           "gad7": {
             "title": "GAD-7. Angst",
-            "description": "Gevalideerde meting van 7 items voor de ernst van angst",
+            "description": "Kijkt naar zorgen, spanning en je opgejaagd voelen in de laatste twee weken. Gebruik het om angst in de tijd te volgen.",
             "time": "2 min"
           },
           "who5": {
             "title": "WHO-5. Welzijn",
-            "description": "Index voor positief welzijn. hogere scores = beter",
+            "description": "Vijf snelle vragen over rust, energie en interesse in het dagelijks leven. Een goede regelmatige check. Hoger is beter.",
             "time": "2 min"
           },
           "dass21": {
             "title": "DASS-21. Depressie, angst en stress",
-            "description": "Drie subschalen in één uitgebreide beoordeling",
+            "description": "Een diepere blik wanneer stress, somberheid en spanning door elkaar lopen. Geeft voor elk een apart resultaat.",
             "time": "5 min"
           },
           "assessment-history": {
             "title": "Beoordelingsgeschiedenis bekijken",
-            "description": "Bekijk eerdere scores en volg je voortgang in de loop van de tijd",
+            "description": "Zie je eerdere resultaten naast elkaar om te merken hoe dingen zijn verschoven.",
             "time": ""
           }
         }
@@ -434,8 +820,8 @@
       },
       "check-in-self": {
         "label": "Bij jezelf checken",
-        "subtitle": "Korte, gevalideerde beoordelingen",
-        "info": "Snelle klinische beoordelingen zoals PHQ-9 en GAD-7 om je verloop in de tijd te volgen."
+        "subtitle": "Korte vragenlijsten om te volgen hoe het in de tijd met je gaat",
+        "info": "Dit zijn standaardvragenlijsten, geen diagnose. Kies de lijst die past bij wat je in de gaten wilt houden en herhaal die om de paar weken om verandering te zien."
       },
       "sleep-difficulties": {
         "label": "Moeite met slapen",
@@ -443,11 +829,22 @@
         "info": "Een korte avondchecklist, gebaseerd op de gewoonten achter de meest effectieve niet-medicamenteuze aanpak van slaapproblemen."
       },
       "rejection": {
-        "label": "Omgaan met afwijzing",
+        "label": "Afwijzing & liefdesverdriet",
         "subtitle": "De pijn is echt, het verhaal niet altijd waar",
         "info": "Scheid wat er echt gebeurd is van het verhaal dat je geest je vertelt over wat het betekent."
       }
-    }
+    },
+    "assignmentKind": {
+      "moment": "Moment",
+      "practice": "Oefening",
+      "writing": "Teksten",
+      "link": "Link",
+      "read": "Lezen",
+      "checkup": "Check-up",
+      "course": "Cursus"
+    },
+    "backTo": "Terug naar {{section}}",
+    "unsavedWhat": "wat je in deze oefening hebt geschreven"
   },
   "habitTracker": {
     "title": "Gewoontetracker",
@@ -458,13 +855,16 @@
     "habitAdded": "Gewoonte toegevoegd",
     "habitRemoved": "Gewoonte verwijderd",
     "toastSaveFailedTitle": "Die wijziging kon niet worden opgeslagen",
-    "howToSummary": "Volg kleine dagelijkse gewoonten en zie je consistentie door de week heen opbouwen — het raster maakt je reeks zichtbaar, waardoor het makkelijker is om door te gaan.",
+    "howToSummary": "Vink kleine dagelijkse gewoonten af. Het raster toont je week in één oogopslag.",
     "howToSteps": [
       "Voeg een gewoonte toe die je wilt opbouwen — houd het klein en specifiek.",
       "Tik op het vakje van vandaag elke keer dat je het doet.",
       "Kijk terug op de hele week om je patroon te zien, niet alleen vandaag.",
       "Verwijder een gewoonte op elk moment als die niet meer past bij wat je nodig hebt."
-    ]
+    ],
+    "addHabitAriaLabel": "Gewoonte toevoegen",
+    "removeHabitAriaLabel": "{{name}} verwijderen",
+    "toggleDayAriaLabel": "{{habit}} op {{day}}"
   },
   "microTaskGoals": {
     "title": "Micro-taakdoelen",
@@ -473,13 +873,17 @@
     "taskPlaceholder": "Voeg een microtaak toe...",
     "emptyState": "Maak je eerste doel aan om te beginnen",
     "goalCompleted": "Doel behaald!",
-    "howToSummary": "Splits een groter doel op in kleine taken die je echt kunt afvinken — momentum komt van het afronden van kleine dingen, niet van de grootte van het doel.",
+    "howToSummary": "Verdeel een doel in kleine taken die je kunt afvinken. Kleine dingen afmaken geeft vaart.",
     "howToSteps": [
       "Noem een doel waar je aan werkt.",
       "Splits het op in een paar kleine, concrete taken — klein genoeg om in één sessie af te ronden.",
       "Vink taken af zodra je ze voltooit en kijk de voortgangsbalk vullen.",
       "Voeg meer taken toe als het doel evolueert; het is oké om tussentijds aan te passen."
-    ]
+    ],
+    "addGoalAriaLabel": "Doel toevoegen",
+    "goalProgressAriaLabel": "Voortgang van {{goal}}",
+    "deleteGoalAriaLabel": "{{goal}} verwijderen",
+    "addTaskAriaLabel": "Taak toevoegen"
   },
   "exposureLadder": {
     "title": "Exposureladder",
@@ -504,7 +908,7 @@
     "added": "Toegevoegd aan je ladder",
     "greatProgress": "Geweldige voortgang!",
     "everyAttempt": "Elke poging bouwt kracht op",
-    "cancel": "Cancel",
+    "cancel": "Ga terug",
     "toastAddFailedTitle": "Item toevoegen mislukt",
     "toastRecordFailedTitle": "Poging registreren mislukt",
     "toastDeleteFailedTitle": "Verwijderen mislukt"
@@ -525,7 +929,7 @@
     "saveComplete": "Opslaan & Voltooien",
     "howItWorks": "Hoe het werkt",
     "toastSaveFailedTitle": "Opslaan mislukt",
-    "howToSummary": "Wanneer een angstige gedachte overweldigend aanvoelt, begeleidt deze tool je bij het objectief onderzoeken ervan — door bewijs voor en tegen te vinden — om een evenwichtiger perspectief te ontwikkelen.",
+    "howToSummary": "Kijk naar de argumenten voor en tegen een gedachte en vind dan een meer gebalanceerde.",
     "howToSteps": [
       "Schrijf de situatie en de automatische gedachte precies op zoals die bij je opkwam.",
       "Benoem de emotie en hoe intens die was.",
@@ -545,8 +949,8 @@
     "thoughtLabel": "Gedachte:",
     "balancedLabel": "Evenwichtig:",
     "back": "Terug",
-    "cancel": "Annuleren",
-    "cancelConfirmDescription": "Wat je tot nu toe hebt geschreven — de situatie, de gedachte, eventueel bewijs — gaat verloren. Dit kan niet ongedaan worden gemaakt.",
+    "cancel": "Ga terug",
+    "cancelConfirmDescription": "Wat je tot nu toe hebt geschreven, gaat verloren. Dit kan niet ongedaan worden gemaakt.",
     "cancelConfirmDiscard": "Verwijderen",
     "cancelConfirmKeepGoing": "Doorgaan",
     "cancelConfirmTitle": "Deze gedachte-uitdaging verwijderen?",
@@ -587,7 +991,8 @@
       "Beschaamd",
       "Eenzaam",
       "Bang"
-    ]
+    ],
+    "startOver": "Opnieuw beginnen"
   },
   "worryTimeScheduler": {
     "title": "Zorgentijd Planner",
@@ -606,7 +1011,7 @@
     "processTitle": "Verwerk Deze Zorg",
     "whatDecided": "Wat heb je besloten/ingezien?",
     "markProcessed": "Markeer als Verwerkt",
-    "cancel": "Annuleren",
+    "cancel": "Ga terug",
     "parkWorryBtn": "Zorg Parkeren",
     "pendingCount": "In afwachting ({{count}})",
     "addedOn": "Toegevoegd op {{date}}",
@@ -621,7 +1026,7 @@
     "revisitAt": "Terugkijken op {{date}}",
     "notUntil": "Niet voor {{date}} — je kunt het eerder verwerken als dat nodig is.",
     "toastSaveFailedTitle": "Dat kon niet worden opgeslagen",
-    "howToSummary": "In plaats van een zorg weg te duwen of erin vast te zitten, parkeer het voor een specifiek moment. Dit geeft je geest toestemming om nu te stoppen, wetende dat je erop terugkomt.",
+    "howToSummary": "Parkeer een zorg tot een vast moment later. Je hoofd kan nu stoppen, omdat je er nog op terugkomt.",
     "howToSteps": [
       "Schrijf de zorg op en kies wanneer je erop terugkomt.",
       "Laat het los tot dat moment komt — je hebt het al ingepland.",
@@ -648,7 +1053,12 @@
       "Sla de audit van vandaag op om je energiebalans te zien.",
       "Kom dagelijks terug om patronen op te merken in wat je energie uitput of helpt."
     ],
-    "energyBalance": "Energiebalans"
+    "energyBalance": "Energiebalans",
+    "balanceDescLow": "Wat vandaag energie kost, weegt duidelijk zwaarder dan wat het oplevert. Dit lijkt een dag die echt herstel vraagt, niet alleen een rustiger uurtje tussen taken.",
+    "balanceDescDeficit": "Je hebt vandaag een licht tekort. Nog een paar kleine dingen die energie geven, kunnen het voor morgen weer in balans brengen.",
+    "balanceDescGood": "Wat je energie geeft, houdt vandaag gelijke tred met wat het kost of weegt zwaarder. Een teken dat dit tempo vol te houden is.",
+    "addDrainAriaLabel": "Energievreter toevoegen",
+    "addGainAriaLabel": "Energiegever toevoegen"
   },
   "behavioralActivation": {
     "title": "Gedragsactivatie Logboek",
@@ -689,11 +1099,11 @@
     "pleasureHint": "Hoe leuk was het?",
     "masteryHint": "Hoeveel voldoening voel je?",
     "toastSaveFailedTitle": "Dat kon niet worden opgeslagen",
-    "howToSummary": "Gedragsactivatie bestrijdt een lage stemming door activiteiten te plannen die plezier of een gevoel van prestatie geven — zelfs voordat je je gemotiveerd voelt om ze te doen.",
+    "howToSummary": "Plan kleine activiteiten die plezier of een gevoel van voldoening geven. Doe ze voordat de motivatie er is.",
     "howToSteps": [
       "Kies een activiteit uit de snelkeuzes, of voeg je eigen toe — iets kleins telt ook.",
       "Doe de activiteit ook zonder motivatie — actie komt meestal vóór motivatie, niet erna.",
-      "Beoordeel daarna hoeveel plezier en succes het je gaf — dit levert echt bewijs op van wat helpt.",
+      "Beoordeel na afloop hoeveel het hielp. Na een tijd zie je wat voor jou werkt.",
       "Bekijk je lijst met voltooide activiteiten wanneer je geen ideeën meer hebt."
     ]
   },
@@ -711,14 +1121,15 @@
     "distractions": "Distractions",
     "toastSavedTitle": "Focusblok opgeslagen",
     "toastSaveFailedTitle": "Kan niet opslaan",
-    "howToSummary": "Kies één taak en een tijdsblok, en bescherm die tijd dan. Afleidingen worden genoteerd in plaats van opgevolgd, zodat ze je niet uit je flow halen.",
+    "howToSummary": "Kies één taak en een tijdblok. Schrijf afleidingen op in plaats van ernaar te handelen.",
     "howToSteps": [
       "Noem de ene taak waarop je je zult richten en kies een duur.",
       "Start het blok en werk alleen aan die taak.",
       "Als iets je afleidt, noteer het in de vanger in plaats van te stoppen om het aan te pakken.",
       "Beoordeel aan het einde je focus en noteer wat je hebt gedaan."
     ],
-    "durationLabel": "Duur"
+    "durationLabel": "Duur",
+    "logDistractionAriaLabel": "Afleiding noteren"
   },
   "ruminationTimer": {
     "title": "Piekertimer",
@@ -731,10 +1142,10 @@
     "sessionSavedDesc": "Je bouwt aan gezondere denkpatronen.",
     "insightPlaceholder": "Heb je nieuwe inzichten opgedaan? Is deze zorg bruikbaar?",
     "thoughtPlaceholder": "Schrijf op wat er in je opkomt...",
-    "howToSummary": "Geef jezelf toestemming om over een zorg na te denken — maar alleen voor een vastgestelde tijd. Dit beperkt piekeren in plaats van het je hele dag te laten overnemen.",
+    "howToSummary": "Geef een zorg een vaste tijd. Ga verder met je dag als de timer afloopt.",
     "howToSteps": [
       "Benoem de specifieke gedachte of zorg waarop je je wilt richten.",
-      "Start de timer en laat jezelf er volledig over nadenken — niet oordelen of oplossen, alleen denken.",
+      "Start de timer en denk het door. Niet oordelen, niet oplossen.",
       "Stop wanneer de tijd om is en schrijf eventuele inzichten op voordat je verdergaat.",
       "Komt de zorg later terug, herinner jezelf eraan dat je er al tijd aan hebt gegeven."
     ],
@@ -790,7 +1201,7 @@
         "description": "Stel een specifiek moment vast om op deze zorg terug te komen"
       }
     },
-    "howToSummary": "Sorteer een zorg in iets waarop je kunt handelen of iets dat je moet loslaten, met de klassieke zorgenboom-methode.",
+    "howToSummary": "Sorteer een zorg in iets waar je iets mee kunt of iets om los te laten.",
     "howToSteps": [
       "Benoem de zorg waarbij je vastloopt.",
       "Vraag jezelf af: is er iets wat ik hier echt aan kan doen?",
@@ -801,7 +1212,7 @@
   },
   "anxietyCycle": {
     "title": "De Angstkringloop",
-    "description": "Angst houdt zichzelf in stand via een kringloop. Deze kringloop begrijpen is de eerste stap om hem te doorbreken.",
+    "description": "Angst voedt zichzelf via een cirkel. De cirkel zien helpt je hem te doorbreken.",
     "steps": {
       "trigger": {
         "label": "Trigger",
@@ -828,13 +1239,13 @@
     "tryTool": "Probeer een tool",
     "cycleRepeatsNote": "↻ De kringloop herhaalt zich en wordt sterker na verloop van tijd",
     "keyTakeawayLabel": "Belangrijkste inzicht",
-    "keyTakeawayText": "Vermijding geeft kortetermijnverlichting maar langetermijnschade. De kringloop doorbreken betekent geleidelijk je angsten onder ogen zien in plaats van ze te vermijden. dit is de basis van exposuretherapie.",
+    "keyTakeawayText": "Een angst vermijden geeft snel opluchting, maar houdt de angst in stand. Die geleidelijk aangaan doorbreekt de cirkel.",
     "tryThoughtChallengerBtn": "Probeer de Gedachte-uitdager →",
-    "howToSummary": "Angst voedt zichzelf via een kringloop. Tik op elke fase om te zien wat er gebeurt en waarom het doorgaat.",
+    "howToSummary": "Tik op elke fase om te zien wat er gebeurt en waarom de cirkel doorgaat.",
     "howToSteps": [
       "Tik op elke fase van de cyclus om te lezen wat er op dat moment gebeurt.",
       "Let op waar in de cyclus je meestal vast komt te zitten.",
-      "Gebruik de gekoppelde tool hieronder om te oefenen met het doorbreken van de cyclus op dat punt."
+      "Gebruik het bijbehorende hulpmiddel hieronder om het onderbreken van de cirkel te oefenen."
     ]
   },
   "cognitiveDistortions": {
@@ -887,7 +1298,7 @@
         "fix": "Overweeg alle mogelijke verklaringen, niet alleen zelfverwijt."
       }
     ],
-    "howToSummary": "Denkfouten laten situaties erger aanvoelen dan ze werkelijk zijn. Tik op elke om een voorbeeld en een manier om het tegen te gaan te zien.",
+    "howToSummary": "Denkfouten laten dingen erger voelen dan ze zijn. Tik op een voor een voorbeeld en een uitweg.",
     "howToSteps": [
       "Tik op een denkfout om een praktisch voorbeeld te zien van hoe het in je hoofd klinkt.",
       "Lees de voorgestelde herformulering erbij.",
@@ -946,7 +1357,7 @@
       "physical": "Fysiek",
       "digital": "Digitaal"
     },
-    "howToSummary": "Een grens werkt alleen als je de woorden al klaar hebt voordat je ze nodig hebt. Schrijf de grens en een reactiescript nu, terwijl je rustig bent.",
+    "howToSummary": "Schrijf je grens en de woorden die je gebruikt nu op, terwijl je rustig bent.",
     "howToSteps": [
       "Kies het levensgebied waar je een grens nodig hebt.",
       "Schrijf de grens zelf op in eenvoudige, duidelijke woorden.",
@@ -1035,7 +1446,7 @@
     ],
     "toastCopiedTitle": "Gekopieerd!",
     "toastCopiedDescription": "Script gekopieerd naar klembord.",
-    "howToSummary": "Voorgeschreven scripts voor moeilijke gesprekken — kies er een, vul de blanco's in voor jouw situatie, en gebruik het zoals het is of als startpunt.",
+    "howToSummary": "Kant-en-klare woorden voor moeilijke gesprekken. Kies er een, vul de lege plekken in en gebruik het zo of als begin.",
     "howToSteps": [
       "Blader op categorie of bekijk alle sjablonen voor het gesprek dat je nodig hebt.",
       "Tik op een sjabloon om het te openen en vul de delen tussen haakjes met je eigen details.",
@@ -1056,7 +1467,8 @@
     "saveButtonLabel": "Opslaan",
     "savedButtonLabel": "Opgeslagen",
     "copiedButtonLabel": "Gekopieerd!",
-    "copyToClipboardButtonLabel": "Kopiëren naar klembord"
+    "copyToClipboardButtonLabel": "Kopiëren naar klembord",
+    "closeTemplate": "Sjabloon sluiten"
   },
   "crisisCopingPlan": {
     "title": "Crisis-copingplan",
@@ -1074,7 +1486,7 @@
     "reasonsPlaceholder": "Wat is het belangrijkst voor je. mensen, doelen, waarden...",
     "saved": "Plan opgeslagen!",
     "savedDesc": "Je crisis-copingplan is bijgewerkt.",
-    "introText": "Een gestructureerd veiligheidsplan gebaseerd op het Stanley-Brown-model. Vul dit in met je therapeut of alleen.",
+    "introText": "Een veiligheidsplan in stappen. Vul het zelf in of samen met je therapeut.",
     "supportContactsTitle": "5. Mensen die ik kan contacteren voor hulp",
     "supportContactsSubtitle": "Mensen naar wie je toe kunt gaan als je steun nodig hebt",
     "professionalsTitle": "6. Professionals en crisislijnen",
@@ -1111,7 +1523,15 @@
       "Voeg mensen en plekken toe die je helpen afgeleid of geaard te voelen.",
       "Vermeld steuncontacten en professionals zodat de nummers al op één plek staan.",
       "Bewaar het, en kom terug om het bij te werken wanneer je situatie verandert."
-    ]
+    ],
+    "savedOnDevice": "Opgeslagen op dit apparaat",
+    "savedOnDeviceBody": "Je kunt het hier altijd openen. Het wordt aan je account toegevoegd wanneer je het de volgende keer online opent.",
+    "removeItem": "\"{{item}}\" verwijderen",
+    "addItem": "Toevoegen aan {{title}}",
+    "removeContact": "\"{{name}}\" verwijderen",
+    "removeProfessional": "\"{{name}}\" verwijderen",
+    "addSupportContact": "Steuncontact toevoegen",
+    "addProfessional": "Professional toevoegen"
   },
   "innerCriticTranslator": {
     "title": "Innerlijke Criticus Vertaler",
@@ -1143,7 +1563,7 @@
     "compassionateTranslationLabel": "Vriendelijke vertaling:",
     "tryThis": "Probeer dit:",
     "nextTip": "Volgende tip",
-    "saveToLibrary": "Opslaan in bibliotheek",
+    "saveToLibrary": "Vertaling opslaan",
     "needInspiration": "Inspiratie nodig? Probeer een voorbeeld:",
     "yourKinderVocabulary": "Jouw vriendelijkere woordenschat",
     "backToTranslator": "Terug naar de vertaler",
@@ -1153,7 +1573,7 @@
     "toastSavedDescription": "Toegevoegd aan je bibliotheek met vriendelijke taal.",
     "toastDeletedTitle": "Verwijderd",
     "toastDeletedDescription": "Vertaling verwijderd.",
-    "howToSummary": "Wanneer je innerlijke criticus luid wordt, helpt deze tool je de harde gedachte op te merken en die om te schrijven met een vriendelijkere, eerlijkere stem.",
+    "howToSummary": "Vang een harde gedachte en herschrijf die met een vriendelijkere, eerlijkere stem.",
     "howToSteps": [
       "Schrijf precies op wat je innerlijke criticus zegt.",
       "Gebruik een leidende prompt als je vastloopt op hoe te reageren.",
@@ -1190,7 +1610,7 @@
     "toastSavedTitle": "Sessievoorbereiding opgeslagen",
     "toastSavedDescription": "Je notities zijn klaar voor je volgende sessie.",
     "toastSaveFailedTitle": "Je notities konden niet worden opgeslagen",
-    "howToSummary": "Noteer wat er deze week is gebeurd en wat je wilt aankaarten, zodat je voorbereid je volgende sessie ingaat in plaats van te proberen alles ter plekke te onthouden.",
+    "howToSummary": "Noteer wat er deze week gebeurde en wat je wilt bespreken, zodat je voorbereid komt.",
     "howToSteps": [
       "Noteer de gebeurtenissen van de week en hoe ze aanvoelden terwijl ze nog vers zijn.",
       "Schrijf het ene ding op dat je het meest wilt aankaarten.",
@@ -1236,13 +1656,14 @@
     "entryIntensity": "{{emotion}} · Intensiteit {{intensity}}/10",
     "emptyTitle": "Nog geen triggers vastgelegd.",
     "emptySubtitle": "Patronen bijhouden helpt jou en je therapeut.",
-    "howToSummary": "Houd bij wat sterke emoties oproept, hoe intens ze waren en hoe je reageerde — patronen worden zichtbaar zodra je een paar items vergelijkt.",
+    "howToSummary": "Noteer wat een sterk gevoel opriep en hoe je reageerde. Patronen worden zichtbaar na een paar notities.",
     "howToSteps": [
       "Noteer de situatie zo snel mogelijk erna, terwijl de details nog vers zijn.",
       "Kies het gevoel dat het opriep en beoordeel hoe intens het was.",
       "Noteer hoe je daadwerkelijk reageerde — niet hoe je had willen reageren.",
       "Bekijk eerdere items af en toe om terugkerende triggers of nuttige reacties te ontdekken."
-    ]
+    ],
+    "deleteEntryAriaLabel": "Notitie verwijderen"
   },
   "weeklyReflection": {
     "title": "Wekelijkse Reflectie",
@@ -1266,7 +1687,7 @@
     "habitHint": "Een wekelijkse gewoonte van 5 minuten die snel effect heeft.",
     "toastSavedTitle": "Reflectie opgeslagen",
     "toastSavedDescription": "Goed gedaan met het reflecteren op je week.",
-    "howToSummary": "Een korte wekelijkse check-in met jezelf — wat ging goed, wat was moeilijk, en wat zou je anders doen — bouwt zelfbewustzijn op in de tijd.",
+    "howToSummary": "Wat ging goed, wat was zwaar en wat zou je anders doen. Een korte wekelijkse terugblik.",
     "howToSteps": [
       "Schrijf een of twee dingen op die deze week goed gingen.",
       "Noteer wat uitdagend of moeilijk aanvoelde.",
@@ -1287,7 +1708,7 @@
     "toastAddedTitle": "Uitdaging toegevoegd",
     "toastAddFailedTitle": "Kan uitdaging niet opslaan",
     "toastRemovedTitle": "Uitdaging verwijderd",
-    "howToSummary": "Stel kleine sociale uitdagingen, volg je pogingen, en bouw stap voor stap zelfvertrouwen op — het doel is oefenen, niet perfectie.",
+    "howToSummary": "Stel kleine sociale uitdagingen in en volg ze. Oefenen, niet perfectie.",
     "howToSteps": [
       "Voeg een kleine sociale uitdaging toe — kies een voorbeeld of schrijf je eigen.",
       "Beoordeel hoe moeilijk het aanvoelt voordat je het probeert.",
@@ -1306,7 +1727,7 @@
     "difficultyMedium": "Gemiddeld",
     "difficultyHigh": "Hoog",
     "saving": "Opslaan…",
-    "cancel": "Annuleren",
+    "cancel": "Ga terug",
     "orPickExample": "Of kies een voorbeeld:",
     "loadingChallenges": "Je uitdagingen worden geladen…",
     "difficultyShort": "Moeilijkheid {{value}}/10",
@@ -1348,7 +1769,7 @@
     "history": "History",
     "toastSavedTitle": "Werkblad opgeslagen",
     "toastSaveFailedTitle": "Kan niet opslaan",
-    "howToSummary": "Gebaseerd op het Stages of Change-model helpt dit werkblad je precies te bepalen waar je staat met een overgang, zodat je de volgende realistische stap kunt zetten in plaats van naar een te verre stap te streven.",
+    "howToSummary": "Ontdek waar je staat met een verandering, zodat je de volgende stap zet die past in plaats van een die te ver vooruit ligt.",
     "howToSteps": [
       "Beschrijf de specifieke verandering of overgang die je doormaakt.",
       "Kies de fase die eerlijk overeenkomt met waar je nu bent — niet waar je zou willen zijn.",
@@ -1357,7 +1778,7 @@
     ]
   },
   "common": {
-    "cancel": "Cancel",
+    "cancel": "Ga terug",
     "save": "Save",
     "back": "Back",
     "next": "Next",
@@ -1438,7 +1859,7 @@
       "lowDesc": "Je antwoorden suggereren dat de dingen nu grotendeels hanteerbaar zijn.",
       "moderateDesc": "Er is echte spanning merkbaar. Een paar kleine veranderingen zijn de moeite waard voordat het verder oploopt.",
       "highDesc": "Dit is veel om te dragen. De onderstaande stappen zijn de moeite waard om te doen, niet alleen te lezen.",
-      "criticalDesc": "Je antwoorden beschrijven een niveau van spanning dat moeilijk vol te houden is. Overweeg dit ook te bespreken met je therapeut of een andere professional."
+      "criticalDesc": "Deze mate van belasting is moeilijk vol te houden. Praat er alsjeblieft over met je therapeut of een andere professional."
     },
     "recommendations": {
       "overload": [
@@ -1461,7 +1882,7 @@
         "Dit is een signaal om ingrijpende veranderingen te maken. probeer er niet alleen doorheen te bijten"
       ]
     },
-    "howToSummary": "Deze beoordeling meet burn-out over drie dimensies, zodat je kunt zien wat het echt veroorzaakt, niet alleen dat je je opgebrand voelt.",
+    "howToSummary": "Check burn-out op drie gebieden om te zien wat erachter zit.",
     "howToSteps": [
       "Beantwoord eerlijk op basis van hoe je je de laatste tijd hebt gevoeld, niet hoe je denkt dat je je zou moeten voelen.",
       "Doorloop alle negen vragen — elke draagt bij aan een van de drie dimensies hieronder.",
@@ -1469,32 +1890,33 @@
       "Herhaal het periodiek en controleer je geschiedenis om te zien of dingen verbeteren."
     ],
     "recommendationsBasedOn": "Vooral gebaseerd op je {{dimension}}-score — daar helpen ze het meest.",
-    "recommendationsBalanced": "Je drie gebieden zijn vrij in balans, dus dit dekt een beetje van alles."
+    "recommendationsBalanced": "Je drie gebieden zijn vrij in balans, dus dit dekt een beetje van alles.",
+    "savedTitle": "Beoordeling opgeslagen"
   },
   "tippSkillTool": {
-    "title": "TIPP-vaardigheid. DBT-regulatie",
-    "description": "TIPP richt zich op de fysiologie van je lichaam om overweldigende emoties snel te verminderen. Kies een techniek.",
+    "title": "TIPP-vaardigheid",
+    "description": "Vier snelle, lichaamsgerichte manieren om een sterk gevoel te laten zakken. Kies er een.",
     "techniques": {
       "temperature": {
         "label": "Temperatuur",
-        "tagline": "Koel je zenuwstelsel snel af",
+        "tagline": "Koel water om alles te vertragen",
         "steps": [
-          "Vul een kom met koud water of pak een ice pack.",
-          "Adem diep in en houd vast (als dat comfortabel is).",
-          "Dompel je gezicht 30 seconden onder in koud water, OF houd de ice pack tegen je gezicht/polsen.",
-          "Focus op de fysieke sensatie. kou overstemt emotionele intensiteit.",
-          "Herhaal indien nodig 2–3 keer."
+          "Eerst: sla dit over als je een hartaandoening, lage bloeddruk, een eetstoornis of een aandoening die door kou wordt beïnvloed hebt, tenzij je arts zegt dat het veilig is.",
+          "Vul een kom met koel water, of gebruik een koele, vochtige doek of een koudpakking in een doek.",
+          "Buig naar voren en houd 15 tot 30 seconden koel water of een doek tegen je gezicht. Blijf normaal ademen.",
+          "Merk het koele gevoel op. Bij veel mensen vertraagt het het hart en verzacht het het gevoel.",
+          "Rust, en herhaal het een of twee keer als het helpt."
         ]
       },
       "intense-exercise": {
         "label": "Intensieve beweging",
         "tagline": "Verbrand emotionele energie",
         "steps": [
-          "Kies een intensieve beweging: jumping jacks, ter plekke rennen, push-ups of snel traplopen.",
-          "Ga 20 minuten lang zo hard als je kunt. of minstens 5 minuten als 20 niet lukt.",
+          "Kies een beweging die veilig is voor je lichaam: stevig wandelen, traplopen, dansen of op de plaats rennen.",
+          "Beweeg zo stevig dat je hartslag omhooggaat, een paar minuten of tot 20 als dat prettig voelt.",
           "Focus op je adem en lichaam, niet op de emotie.",
-          "Erna: bouw geleidelijk af, rek uit, drink water.",
-          "Merk op hoe je emotionele intensiteit is veranderd."
+          "Bouw daarna rustig af, rek je uit en drink wat water.",
+          "Stop meteen als je pijn op de borst, flauwte of ongewone kortademigheid voelt. Zoek medische hulp als het niet wegtrekt."
         ]
       },
       "paced-breathing": {
@@ -1540,19 +1962,22 @@
     "useAnotherTechnique": "Gebruik een andere techniek",
     "toastSaved": "TIPP-sessie opgeslagen",
     "toastSaveFailed": "Opslaan is niet gelukt. probeer het opnieuw",
-    "howToSummary": "TIPP gebruikt de fysiologie van je lichaam om overweldigende emoties snel te verlagen — kies één techniek en voer die volledig uit.",
+    "howToSummary": "Kies één techniek en doe die helemaal.",
     "howToSteps": [
       "Kies de techniek die past bij wat je nu beschikbaar hebt.",
       "Beoordeel hoe intens het gevoel is voordat je begint.",
       "Volg de stappen voor die techniek.",
       "Beoordeel de intensiteit daarna opnieuw om te zien wat er veranderd is."
-    ]
+    ],
+    "breatheIn": "Adem in",
+    "breatheHold": "Vasthouden",
+    "breatheOut": "Adem uit"
   },
   "attachmentStylesGuide": {
     "title": "Hechtingsstijlen",
-    "description": "Hoe je vroeg in je leven leerde je te verbinden, vormt vandaag je relatiepatronen. Bewustwording is de eerste stap naar verandering.",
+    "description": "Hoe je vroeg in je leven leerde verbinden, bepaalt nu je relaties.",
     "keyTakeawayLabel": "Belangrijkste inzicht",
-    "keyTakeaway": "Hechtingsstijlen liggen niet vast. Met bewustwording en oefening, vaak in therapie, kun je in de loop van de tijd een \"verworven veilige\" hechting ontwikkelen. De meeste mensen vertonen een mix van stijlen, afhankelijk van de context.",
+    "keyTakeaway": "Stijlen liggen niet vast. Met bewustzijn en oefening, vaak in therapie, kun je je veiliger gaan hechten. De meeste mensen zijn een mix.",
     "styles": {
       "secure": {
         "name": "Veilig",
@@ -1595,19 +2020,19 @@
         ]
       }
     },
-    "howToSummary": "Hoe je vroeg in je leven leerde om je te verbinden, vormt je huidige relatiepatronen. Tik op elke stijl om de kenmerken te zien.",
+    "howToSummary": "Tik op elke stijl om de kenmerken te zien.",
     "howToSteps": [
       "Tik op elke hechtingsstijl om het kernpatroon en de kenmerken te lezen.",
-      "Let op welke stijl(en) het meest op jou lijken — de meeste mensen zijn een mix, afhankelijk van de relatie.",
+      "Merk op welke stijlen als jou klinken. De meeste mensen zijn een mix.",
       "Gebruik dit als startpunt voor zelfinzicht, niet als een vast label."
     ]
   },
   "stressResponseExplainer": {
     "title": "De stressreactie",
-    "description": "Je zenuwstelsel heeft vier automatische reacties op een waargenomen dreiging. Geen enkele is \"fout\". het zijn overlevingsstrategieën.",
+    "description": "Je lichaam heeft vier automatische reacties op dreiging. Geen ervan is fout. Het zijn manieren om te overleven.",
     "signsOf": "Signalen van de {{name}}-reactie:",
     "keyTakeawayLabel": "Belangrijkste inzicht",
-    "keyTakeaway": "Deze reacties zijn automatisch. je lichaam probeert je te beschermen. Leren herkennen welke reactie je standaard hebt, helpt je een bewustere reactie te kiezen.",
+    "keyTakeaway": "Deze reacties zijn automatisch: je lichaam beschermt je. Weten wat jouw gebruikelijke reactie is, helpt je kiezen wat je daarna doet.",
     "tryTipp": "Probeer de TIPP-vaardigheid voor regulatie →",
     "responses": {
       "fight": {
@@ -1651,7 +2076,7 @@
         ]
       }
     },
-    "howToSummary": "Je zenuwstelsel heeft vier automatische reacties op een waargenomen dreiging. Tik op elke om de signalen te zien en te leren welke jij standaard gebruikt.",
+    "howToSummary": "Tik op elke reactie om de signalen te zien en je gebruikelijke te herkennen.",
     "howToSteps": [
       "Tik op elke reactie om de signalen te zien.",
       "Let op welke het meest herkenbaar voelt onder stress.",
@@ -1660,9 +2085,9 @@
   },
   "windowOfToleranceExplainer": {
     "title": "Het tolerantievenster",
-    "description": "Je zenuwstelsel heeft een \"venster\" waarbinnen je met stress kunt omgaan. Buiten dit venster raak je ontregeld.",
+    "description": "Er is een zone waarin je stress aankunt. Daarbuiten voel je je te opgefokt of juist afgesloten.",
     "keyTakeawayLabel": "Belangrijkste inzicht",
-    "keyTakeaway": "Trauma, stress en slaaptekort maken dit venster allemaal kleiner. Therapie, regulatievaardigheden en zelfzorg maken het groter. Het doel is niet om je venster nooit te verlaten. het doel is om er sneller in terug te keren.",
+    "keyTakeaway": "Stress, trauma en slechte slaap maken het venster smaller. Rust, therapie en kalmerende vaardigheden maken het breder. Het doel is sneller terugkomen, niet er nooit uit gaan.",
     "tryBreathing": "Probeer ademhalings- en grondingsoefeningen →",
     "zones": {
       "hyperarousal": {
@@ -1702,7 +2127,7 @@
         ]
       }
     },
-    "howToSummary": "Je zenuwstelsel heeft een zone waarin je goed met stress kunt omgaan. Lees elke zone om te herkennen wanneer je die hebt verlaten en wat helpt om terug te keren.",
+    "howToSummary": "Lees elke zone om te merken wanneer je buiten het venster bent en wat je helpt terug te komen.",
     "howToSteps": [
       "Lees alle drie de zones om het volledige bereik te begrijpen.",
       "Let op in welke zone je je nu bevindt.",
@@ -1712,14 +2137,14 @@
   "urgeSurfingTimer": {
     "title": "Urge Surfing-timer",
     "activeTitle": "Surfen op de Drang",
-    "description": "Hunkeringen bereiken hun piek en zakken weer weg binnen 15–20 minuten. Deze tool begeleidt je bij het surfen op de golf in plaats van ernaar te handelen.",
+    "description": "Een drang komt op en gaat voorbij in ongeveer 15 tot 20 minuten. Surf op de golf in plaats van ernaar te handelen.",
     "whatUrge": "Welke drang ervaar je?",
     "urgePlaceholder": "bijv. drang om te drinken, drang om te scrollen, drang om je te isoleren…",
     "howIntenseNow": "Hoe intens is het nu? ({{intensity}}/10)",
     "barelyNoticeable": "0. Nauwelijks merkbaar",
     "overwhelming": "10. Overweldigend",
     "howItWorksLabel": "Hoe urge surfing werkt:",
-    "howItWorksDesc": "Je observeert de hunkering als een golf. zonder ertegen te vechten of eraan toe te geven. Om de 3 minuten verschijnen begeleidende aanwijzingen om je te helpen aanwezig te blijven. De meeste hunkeringen verliezen hun piekintensiteit binnen 15 minuten.",
+    "howItWorksDesc": "Kijk naar de drang als naar een golf, zonder te vechten of toe te geven. Elke 3 minuten verschijnt een aanwijzing. De meeste drang neemt binnen 15 minuten af.",
     "startSurf": "Start 15-min surfsessie",
     "pause": "Pauzeren",
     "resume": "Hervatten",
@@ -1731,7 +2156,7 @@
     "saveFinish": "Opslaan & afronden",
     "saving": "Opslaan…",
     "surfedTheWave": "Je hebt de golf gesurft.",
-    "intensityDropped": "De intensiteit van de hunkering daalde met {{points}} punten. Dat bewijst dat je zenuwstelsel het kan uitzitten.",
+    "intensityDropped": "De drang daalde {{points}} punten. Je hebt hem uitgezeten.",
     "stayedWithDiscomfort": "Je bleef bij het ongemak zonder ernaar te handelen. Dat is de oefening.",
     "startNewSession": "Start een nieuwe sessie",
     "toastSaved": "Sessie opgeslagen. goed gedaan",
@@ -1742,7 +2167,7 @@
       "p2": "Hunkeringen zijn als golven. ze bouwen op, bereiken een piek en zakken weg. Jij bent de kust, niet de golf.",
       "p3": "Observeer de hunkering zonder erover te oordelen. Het is informatie, geen bevel.",
       "p4": "Je bent voorbij het halverwege punt. Veel hunkeringen pieken tussen de 5–10 minuten. Merk op of het verandert.",
-      "p5": "Jij bent niet je hunkering. Er is ruimte tussen het gevoel en de actie. Jij bevindt je in die ruimte."
+      "p5": "Je bent niet je drang. Er zit ruimte tussen het gevoel en de daad."
     },
     "howToSteps": [
       "Merk de drang op zonder erop te reageren.",
@@ -1752,7 +2177,7 @@
   },
   "relapsePreventionPlan": {
     "title": "Terugvalpreventieplan",
-    "description": "Breng je risico's in kaart en bouw een plan om op koers te blijven. Bespreek dit regelmatig met je therapeut.",
+    "description": "Ken je risico's en heb een plan om op koers te blijven. Neem het door met je therapeut.",
     "commitmentsLabel": "Mijn toezeggingen",
     "commitmentsSubtitle": "Waar verbind je je aan? Schrijf het in je eigen woorden.",
     "commitmentsPlaceholder": "bijv. Ik beloof contact te zoeken voordat het erger wordt...",
@@ -1781,13 +2206,15 @@
         "placeholder": "bijv. Mijn therapeut, mijn beste vriendin Sarah..."
       }
     },
-    "howToSummary": "Identificeer je risico's voordat ze een terugval worden, en heb een plan klaar voor het moment dat je het nodig hebt.",
+    "howToSummary": "Herken je risico's vroeg en houd een plan klaar.",
     "howToSteps": [
       "Vermeld je triggers en vroege waarschuwingssignalen eerlijk, ook de kleine.",
       "Schrijf copingstrategieën die je daadwerkelijk op het moment kunt gebruiken, niet alleen in theorie.",
       "Voeg mensen toe die je kunt bereiken, en beloof dit te doen voordat dingen erger worden.",
       "Bekijk dit plan regelmatig met je therapeut en werk het bij terwijl je meer over jezelf leert."
-    ]
+    ],
+    "removeItem": "\"{{item}}\" verwijderen",
+    "addItem": "Toevoegen aan {{title}}"
   },
   "needFinder": {
     "showMe": "Laat zien",
@@ -1797,8 +2224,8 @@
   },
   "stabilitySprint": {
     "meta": {
-      "title": "7-daagse Stabiliteitssprint",
-      "description": "Bouw in 7 dagen aan de basis van je mentale gezondheid"
+      "title": "Een week om weer in beweging te komen",
+      "description": "Een optionele cursus van 7 dagen: één vraag en één praktische stap per dag."
     },
     "dashboard": "Dashboard",
     "back": "Terug",
@@ -1831,7 +2258,7 @@
       },
       "2": {
         "title": "Ademhalingscontrole onder druk",
-        "subtitle": "Begeleide 4-7-8 ademhaling met timer"
+        "subtitle": "Rustig ademen: vier tellen in, zes tellen uit"
       },
       "3": {
         "title": "Vang de gedachte",
@@ -1853,6 +2280,34 @@
         "title": "Reflectie op vooruitgang",
         "subtitle": "Blik terug op je week en vier het"
       }
+    },
+    "plain": {
+      "backHome": "Terug naar Home",
+      "doneLabel": "Klaar",
+      "courseTitle": "Een week om weer in beweging te komen",
+      "toastDone": "Houd deze vaardigheden vast in Dagelijkse oefening.",
+      "subtitlePractical": "Eén praktische stap per dag, voor wat je meemaakt.",
+      "builtAround": "Opgebouwd rond wat je koos",
+      "changeAreas": "Deze wijzigen",
+      "noAreasTitle": "Vertel ons waar je hulp bij wilt",
+      "noAreasBody": "Kies wat je bezighoudt en elke dag wordt daaromheen vormgegeven. Je kunt ook beginnen zonder te kiezen.",
+      "chooseAreas": "Focusgebieden kiezen",
+      "forArea": "Voor: {{area}}",
+      "doneTitle": "Je hebt je eerste week afgerond",
+      "doneBodyPractical": "Je hebt benoemd wat er speelt, een plan gemaakt voor het moeilijkste moment, de gedachte getoetst die het in stand hield, in kaart gebracht wat het oproept en een eerlijkere stem geoefend. Focus van vandaag gaat vanaf hier verder, elke dag één kleine stap.",
+      "toFocus": "Naar Focus van vandaag",
+      "toPractice": "Naar Dagelijkse oefening",
+      "youWrote": "Wat je deze week schreef",
+      "introPractical": "Zeven dagen, elk ongeveer vijf minuten. Elke dag stelt één vraag over wat je nu echt meemaakt en geeft je één praktisch ding om eraan te doen, zoals een therapeut zou doen. Je doet er een en komt morgen terug voor de volgende.",
+      "start": "Start dag 1",
+      "dayDone": "Dag {{day}} klaar",
+      "comeBackFor": "Morgen, dag {{day}}: {{title}}",
+      "tomorrowFor": "Morgen is voor: {{area}}",
+      "tomorrowQuestion": "De vraag van morgen",
+      "untilThenLabel": "Tussen nu en dan",
+      "comeBackHint": "Elke dag gaat 24 uur na de vorige open.",
+      "todayFor": "Vandaag is voor: {{area}}",
+      "weekFor": "Deze week was voor: {{areas}}"
     }
   },
   "toolkitPage": {
@@ -1862,7 +2317,7 @@
     },
     "backAriaLabel": "Terug",
     "heading": "Gereedschapskist",
-    "intro": "Alles praktisch op één plek. Beschrijf wat je doormaakt en wij openen de juiste tool.",
+    "intro": "Alles wat praktisch is op één plek, gesorteerd op wanneer je het nodig hebt.",
     "finder": {
       "heading": "Vertel ons wat je doormaakt",
       "placeholder": "Bijvoorbeeld: ik kan niet stoppen met denken aan werk",
@@ -1879,22 +2334,28 @@
     "skillsHeading": "Vaardigheden",
     "skillsIntro": "Dingen die je vaker dan één keer oefent. Ze vragen om herhaling in plaats van één poging, en worden makkelijker elke keer dat je terugkomt.",
     "mainAriaLabel": "Gereedschapskist",
-    "skillMeta": "{{duration}} min · opnieuw oefenen"
+    "skillMeta": "{{duration}} min · opnieuw oefenen",
+    "titlePlain": "Toolkit",
+    "tabExercises": "Oefeningen",
+    "tabExercisesHint": "Vaardigheden per onderwerp",
+    "subtitleSkills": "Vaardigheden om op te bouwen tussen moeilijke momenten."
   },
   "coldReset": {
     "toastLoggedTitle": "Geregistreerd",
     "toastLogFailedTitle": "Kon dit niet registreren — je reset telt nog steeds, maar we konden het niet opslaan",
-    "howToSummary": "Kou vertraagt je hartslag binnen seconden door de duikreflex van je lichaam te activeren. Doorloop alle drie de stappen in volgorde, of sla over met \"Next step\" als je verder wilt.",
+    "howToSummary": "Iets kouds op je huid kan je hart vertragen en de scherpe rand eraf halen. Drie stappen; tik op \"Volgende stap\" om eerder door te gaan.",
     "howToSteps": [
       "Spetter of houd iets kouds tegen je gezicht of pols gedurende de hele stap.",
       "Gebruik \"Next step\" om eerder verder te gaan, of laat de timer aflopen — allebei brengt je verder.",
       "Let na de laatste stap op je ademhaling voordat je op \"I'm done\" tikt."
-    ]
+    ],
+    "caution": "Sla de stappen met kou over als je een hartaandoening, lage bloeddruk, een eetstoornis of een aandoening die door kou wordt beïnvloed hebt, tenzij je arts zegt dat het veilig is. Stap 3 is voor iedereen geschikt.",
+    "intro": "Koel water kan je hart vertragen en de scherpe rand eraf halen. Drie stappen, ongeveer twee minuten."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Kon dit niet opslaan — het telt nog steeds, maar we konden het niet registreren",
     "oneWordPlaceholder": "Eén woord",
-    "howToSummary": "Eén woord geven aan een gevoel kalmeert het deel van het brein dat het aandrijft. Kies een woord, zit er even mee, en zeg dan hoe het voelt.",
+    "howToSummary": "Een gevoel benoemen helpt het te laten zakken. Kies een woord, pauzeer en zeg dan hoe het voelt.",
     "howToSteps": [
       "Tik op een van de voorgestelde woorden, of typ je eigen woord.",
       "Zeg de zin tegen jezelf en laat het woord er zijn zonder het te willen oplossen.",
@@ -1912,11 +2373,11 @@
     "whatHappenedHeading": "Wat is er gebeurd?",
     "whatHappenedSubheading": "Alleen de feiten, zonder de betekenis die je er nu al aan geeft.",
     "whatHappenedPlaceholder": "bijv. Ze reageerden niet op mijn bericht / Ik kreeg de baan niet / Ze zeiden nee toen ik het vroeg",
-    "howToSummary": "Afwijzing komt vaak met een verhaal dat verder gaat dan de feiten — \"niemand wil mij\", \"ik zal altijd alleen zijn\". Dit scheidt wat er gebeurd is van dat verhaal, en test het dan.",
+    "howToSummary": "Bij afwijzing hoort vaak een verhaal, zoals \"niemand wil mij\". Scheid wat er gebeurde van dat verhaal en toets het dan.",
     "howToSteps": [
       "Beschrijf wat er echt gebeurd is, zonder het nog te interpreteren.",
       "Merk het verhaal op dat je geest je vertelt over wat dit betekent.",
-      "Test dat verhaal: wat zou je een vriend in deze situatie zeggen? Was er een moment waarop het niet uitkwam?"
+      "Toets het verhaal: wat zou je tegen een vriend zeggen? Is het ooit niet waar gebleken?"
     ],
     "continueBtn": "Doorgaan",
     "back": "Terug",
@@ -1924,18 +2385,18 @@
     "theStorySubheading": "Wat betekent dit, in je hoofd, over jou of je toekomst?",
     "theStoryPlaceholder": "bijv. Dit betekent dat ik niet goed genoeg ben / Niemand zal mij ooit willen / Ik doe dit altijd fout",
     "whatsTrueHeading": "Wat is er echt waar?",
-    "whatsTrueSubheading": "Wat zou je een vriend zeggen in precies deze situatie? Was er een moment waarop dit verhaal niet klopte?",
-    "whatsTruePlaceholder": "bijv. Eén afwijzing voorspelt niet elke toekomstige. Dit doet pijn, en dat maakt het verhaal niet waar.",
+    "whatsTrueSubheading": "Wat zou je in deze situatie tegen een vriend zeggen?",
+    "whatsTruePlaceholder": "bijv. Eén afwijzing voorspelt de volgende niet.",
     "complete": "Klaar",
     "wellDone": "Daar was moed voor nodig.",
-    "completeMessage": "Afwijzing doet pijn omdat het je iets kan schelen, niet omdat het verhaal waar is. Wees nu net zo vriendelijk voor jezelf als je zou zijn voor iemand die je liefhebt.",
+    "completeMessage": "Afwijzing doet pijn omdat het ertoe doet, niet omdat het verhaal waar is. Wees nu lief voor jezelf.",
     "workThroughAnother": "Nog een doorwerken",
     "toastSavedTitle": "Herkadering opgeslagen"
   },
   "sleepWindDown": {
     "title": "Slaap-afbouwroutine",
-    "description": "Een korte avondchecklist, gebaseerd op de gewoonten achter de meest effectieve niet-medicamenteuze aanpak van slaapproblemen.",
-    "howToSummary": "Deze stappen lossen een slechte nacht niet vanzelf op, maar ze consequent uitvoeren, de meeste avonden, is wat je lichaam echt helpt leren wanneer het moet afbouwen.",
+    "description": "Een korte checklist voor de avond, gebaseerd op bewezen slaapgewoonten.",
+    "howToSummary": "Eén nacht lost slaap niet op. Als je dit de meeste avonden doet, leert je lichaam wanneer het tijd is om af te bouwen.",
     "howToSteps": [
       "Doorloop de checklist van vanavond voordat je proberen te slapen.",
       "Vink af wat je echt hebt gedaan — gedeeltelijk telt ook.",
@@ -1943,7 +2404,7 @@
     ],
     "lastNightLabel": "Afgelopen nacht",
     "stepsFollowed": "stappen gevolgd",
-    "stillAwakeTip": "Nog wakker na wat 20 minuten aanvoelt? Sta op, doe iets rustigs bij gedimd licht, en kom terug als je slaperig wordt. Blijven liggen en slaap willen afdwingen werkt vaak averechts.",
+    "stillAwakeTip": "Ongeveer 20 minuten wakker? Sta op, doe iets rustigs bij gedimd licht en ga terug als je slaperig bent.",
     "doneRatio": "{{done}}/{{total}} vanavond",
     "saveBtn": "Vanavond opslaan",
     "toastSavedTitle": "Opgeslagen",
@@ -1972,12 +2433,12 @@
   },
   "newExercises": {
     "vagusReset": {
-      "summary": "Een korte lichaamsgerichte reeks die je zenuwstelsel veiligheid laat voelen: langzaam uitademen, neuriën, rondkijken en een zachte nekstretch.",
+      "summary": "Langzaam uitademen, neuriën, rondkijken en een zachte nekrek om je lichaam te helpen zich veilig te voelen.",
       "howTo": [
-        "Adem in door je neus, neem een tweede kleine teug lucht en adem langzaam uit door je mond. Herhaal drie keer.",
+        "Adem in door je neus, neem nog een klein teugje lucht en adem dan langzaam uit. Drie keer.",
         "Neurie een lage, rustige toon tijdens één lange uitademing. Voel het trillen in je borst en keel.",
-        "Draai langzaam je hoofd en laat je blik op vijf dingen om je heen rusten. Merk op dat je hier bent, nu.",
-        "Vouw je vingers achter je hoofd en kijk 30 seconden alleen met je ogen naar één kant, daarna naar de andere."
+        "Draai je hoofd langzaam en laat je ogen rusten op vijf dingen om je heen.",
+        "Vouw je vingers achter je hoofd in elkaar. Kijk 30 seconden alleen met je ogen naar één kant en dan naar de andere."
       ],
       "fields": {
         "before": {
@@ -2013,7 +2474,7 @@
       }
     },
     "taskDeescalator": {
-      "summary": "Als een taak te groot voelt om te beginnen, maak hem kleiner tot de eerste stap twee minuten of minder duurt. Handig bij ADHD, sombere stemming en overweldiging.",
+      "summary": "Verklein een taak tot de eerste stap twee minuten of minder duurt.",
       "howTo": [
         "Noem de taak die je blijft vermijden.",
         "Merk op wat het moeilijk maakt om te beginnen.",
@@ -2064,6 +2525,7 @@
       "grief": "Rouw en verlies",
       "sleep": "Slaap",
       "burnout": "Burn-out door werk"
-    }
+    },
+    "all": "Alle"
   }
 }

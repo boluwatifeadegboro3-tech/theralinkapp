@@ -6,7 +6,7 @@
     "audienceClient": "Saya mahu meningkatkan kesejahteraan saya",
     "headlineClient": "Sokongan kesejahteraan mental, <1>sentiasa dalam jangkauan</1>.",
     "headlineTherapist": "<1>Sokong</1> klien anda. <2>Permudahkan</2> amalan anda. <3>Luaskan</3> jangkauan anda.",
-    "sublineClient": "Alat terapeutik yang praktikal, program berpandu, sumber bantu diri dan akses kepada sokongan profesional, dihubungkan di satu tempat yang peribadi.",
+    "sublineClient": "Alat terapeutik praktikal, program berpandu, sumber bantu diri dan akses kepada sokongan profesional, dihubungkan di satu tempat yang peribadi.",
     "sublineTherapist": "Kekal berhubung dengan klien anda antara sesi, kurangkan kerja pentadbiran, dan permudahkan klien baharu untuk menemui anda.",
     "ctaTherapist": "Cipta akaun ahli terapi anda →",
     "ctaClient": "Mulakan perjalanan kesejahteraan saya →",
@@ -137,7 +137,8 @@
   "founder": {
     "title": "Mengapa saya membina Theralink",
     "text": "Saya membina Theralink setelah melihat betapa banyak kerja terapeutik berlaku di luar bilik terapi. Matlamat saya mudah: membantu ahli terapi menyokong klien antara sesi tanpa menambah beban kerja.",
-    "attribution": "Sam Tife, Pengasas"
+    "attribution": "Sam Tife, Pengasas",
+    "thisWeek": "Minggu ini"
   },
   "emailCapture": {
     "placeholder": "Alamat e-mel anda",
@@ -171,7 +172,7 @@
     },
     "q6": {
       "question": "Adakah Theralink perkhidmatan krisis?",
-      "answer": "Tidak. Theralink menyokong klien antara sesi tetapi bukan pengganti terapi atau penjagaan kecemasan. Jika anda atau klien berada dalam krisis, sila gunakan <help>sumber kecemasan tempatan</help>."
+      "answer": "Tidak. Theralink menyokong klien antara sesi tetapi bukan pengganti terapi atau penjagaan kecemasan, dan tiada sesiapa memantau apa yang klien tulis. Jika klien yang dihubungkan menggunakan bahasa krisis, anda akan menerima nota, tetapi ia bukan amaran masa nyata. Jika anda atau klien berada dalam krisis, sila gunakan <help>sumber kecemasan tempatan</help>."
     },
     "client": {
       "subheading": "Semua yang mungkin anda tertanya-tanya sebelum bermula.",
@@ -181,19 +182,19 @@
       },
       "q2": {
         "question": "Adakah ia benar-benar percuma?",
-        "answer": "Ya. Theralink percuma untuk anda gunakan. Ahli terapi yang membayar untuk platform ini, bukan klien."
+        "answer": "Ya. Semua dalam Theralink adalah percuma, dengan sehingga 100 balasan sehari daripada Thera, teman AI kami. Jika anda mahu lebih, Thera Plus adalah pilihan dan memberi sehingga 1,000 sehari dengan £4.99 sebulan. Ahli terapi mungkin mengenakan bayaran untuk sesi mereka."
       },
       "q3": {
         "question": "Adakah maklumat saya peribadi?",
-        "answer": "Semakan dan catatan jurnal anda disulitkan dan peribadi secara lalai. Anda memilih apa yang hendak dikongsi, jika ada, dengan ahli terapi yang berhubung dengan anda. Baca <privacy>dasar privasi</privacy> penuh kami untuk butiran."
+        "answer": "Semakan dan catatan jurnal anda disulitkan. Jika anda berhubung dengan ahli terapi, mereka melihat aktiviti anda, dan anda boleh mematikan apa-apa yang anda mahu rahsiakan. Baca <privacy>dasar privasi</privacy> penuh kami untuk butiran."
       },
       "q4": {
         "question": "Bolehkah saya berhubung dengan ahli terapi saya sendiri?",
-        "answer": "Jika ahli terapi anda menggunakan Theralink, anda boleh menghubungkan akaun anda supaya mereka dapat melihat apa yang anda pilih untuk dikongsi. Jika tidak, anda masih boleh menggunakan Theralink sepenuhnya secara sendiri."
+        "answer": "Jika ahli terapi anda menggunakan Theralink, anda boleh menghubungkan akaun anda supaya mereka melihat semakan, penulisan dan amalan anda. Anda boleh mematikan apa-apa yang anda mahu rahsiakan. Jika tidak, anda masih boleh menggunakan Theralink sepenuhnya secara sendiri."
       },
       "q5": {
         "question": "Bagaimana jika saya perlu bercakap dengan seseorang sekarang juga?",
-        "answer": "Theralink bukan perkhidmatan krisis. Jika anda atau orang lain berada dalam bahaya segera, sila gunakan <help>sumber kecemasan tempatan</help>. Theralink boleh membantu anda mencarinya untuk negara anda."
+        "answer": "Theralink bukan perkhidmatan krisis, dan tiada sesiapa memantaunya. Jika anda atau orang lain dalam bahaya segera, sila gunakan <help>sumber kecemasan tempatan</help>. Theralink boleh membantu anda mencarinya untuk negara anda."
       },
       "q6": {
         "question": "Bolehkah saya memadam data saya?",
@@ -479,7 +480,8 @@
       "terms": "Terma Penggunaan"
     },
     "questionsPrefix": "Ada soalan tentang privasi atau keselamatan? E-mel",
-    "disclaimer": "Halaman ini diselenggara oleh pasukan Theralink untuk menjawab soalan lazim tentang keselamatan dan privasi platform. Ia menerangkan amalan kami sendiri dan bukan pensijilan atau audit bebas."
+    "disclaimer": "Halaman ini diselenggara oleh pasukan Theralink untuk menjawab soalan lazim tentang keselamatan dan privasi platform. Ia menerangkan amalan kami sendiri dan bukan pensijilan atau audit bebas.",
+    "emailUs": "E-mel kami"
   },
   "organisationsPage": {
     "metaTitle": "Theralink untuk organisasi",
@@ -542,7 +544,12 @@
     "finalHeading": "Bawa Theralink ke organisasi anda",
     "finalBody": "Theralink bukan perkhidmatan kecemasan. Ahli sentiasa ditunjukkan laluan bantuan segera tempatan.",
     "v2": {
-      "step2Title": "Jemput warga anda"
+      "step2Title": "Jemput warga anda",
+      "privacyLabel": "Privasi",
+      "howLabel": "Cara ia berfungsi",
+      "priceLabel": "Harga",
+      "privacyLink": "Gambaran keseluruhan keselamatan dan privasi",
+      "ctaJoin": "Saya ada kod jemputan"
     }
   },
   "photoShowcase": {
@@ -589,9 +596,17 @@
     "forTherapists": "Saya seorang ahli terapi",
     "forOrganisations": "Untuk organisasi",
     "orgsTitle": "Untuk organisasi",
-    "endTitle": "Anda tidak perlu"
+    "endTitle": "Anda tidak perlu",
+    "therapistsTitle": "Untuk ahli terapi",
+    "howItWorks": "Cara ia berfungsi"
   },
   "therapistLanding": {
-    "trust1": "Peribadi dan selamat"
+    "trust1": "Peribadi dan selamat",
+    "f2Title": "Mudah ditemui",
+    "f2Body": "Orang yang mencari bantuan boleh menemui anda.",
+    "title1": "Ketahui bagaimana minggu mereka,",
+    "title2": "sebelum mereka duduk.",
+    "get1": "Kurang kerja pentadbiran,",
+    "get2": "bukan lebih."
   }
 }

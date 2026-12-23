@@ -92,7 +92,20 @@
   "founder": {
     "title": "Waarom ik Theralink heb gebouwd",
     "text": "Ik heb Theralink gebouwd nadat ik zag hoeveel therapeutisch werk er buiten de therapieruimte plaatsvindt. Mijn doel is simpel: therapeuten helpen cliënten tussen sessies te ondersteunen zonder de werkdruk te verhogen.",
-    "attribution": "Sam Tife, Oprichter"
+    "attribution": "Sam Tife, Oprichter",
+    "thisWeek": "Deze week",
+    "failed": "De cijfers van deze week konden niet worden geladen. Probeer te vernieuwen.",
+    "refunds": "{{count}} terugbetaald",
+    "sessionsPaid": "{{count}} betaalde sessies",
+    "newClients": "Nieuwe cliënten",
+    "newTherapists": "Nieuwe therapeuten",
+    "active": "Actieve mensen",
+    "connections": "Gemaakte connecties",
+    "sessions": "Geboekte sessies",
+    "paid": "Betaald via Theralink",
+    "failedPayments": "{{count}} betalingen met kaart werden meer dan een dag geleden gestart en nooit voltooid.",
+    "justHappened": "Zojuist gebeurd",
+    "quiet": "Deze week nog niets nieuws."
   },
   "nav": {
     "howItWorks": "Hoe het werkt",
@@ -155,7 +168,7 @@
     },
     "q6": {
       "question": "Is Theralink een crisisdienst?",
-      "answer": "Nee. Theralink ondersteunt cliënten tussen sessies door, maar is geen vervanging voor therapie of spoedeisende zorg. Als u of een cliënt in een crisis verkeert, gebruik dan <help>lokale hulpdiensten</help>."
+      "answer": "Nee. Theralink ondersteunt cliënten tussen sessies, maar vervangt geen therapie of spoedeisende zorg, en niemand houdt in de gaten wat cliënten schrijven. Als een verbonden cliënt crisistaal gebruikt, krijgt u een bericht, maar het is geen realtime melding. Bent u of een cliënt in crisis, gebruik dan <help>lokale noodhulpbronnen</help>."
     },
     "client": {
       "subheading": "Alles wat je je misschien afvraagt voordat je begint.",
@@ -165,19 +178,19 @@
       },
       "q2": {
         "question": "Is het echt gratis?",
-        "answer": "Ja. Theralink is gratis voor jou om te gebruiken — therapeuten betalen voor het platform, niet cliënten."
+        "answer": "Ja. Alles in Theralink is gratis, met tot 100 antwoorden per dag van Thera, onze AI-metgezel. Wil je meer, dan is Thera Plus optioneel en geeft het tot 1.000 per dag voor £4.99 per maand. Een therapeut kan kosten rekenen voor de sessies."
       },
       "q3": {
         "question": "Is mijn informatie privé?",
-        "answer": "Je check-ins en dagboekitems zijn standaard versleuteld en privé. Jij kiest wat je, als je dat al wilt, deelt met een verbonden therapeut. Lees ons volledige <privacy>privacybeleid</privacy> voor details."
+        "answer": "Je check-ins en journalnotities zijn versleuteld. Als je een therapeut koppelt, ziet die je activiteit, en je kunt alles uitzetten wat je liever privé houdt. Lees ons volledige <privacy>privacybeleid</privacy> voor de details."
       },
       "q4": {
         "question": "Kan ik verbinding maken met mijn eigen therapeut?",
-        "answer": "Als jouw therapeut Theralink gebruikt, kun je jullie accounts koppelen zodat hij of zij kan zien wat jij kiest te delen. Zo niet, dan kun je Theralink nog steeds helemaal zelfstandig gebruiken."
+        "answer": "Als je therapeut Theralink gebruikt, kunnen jullie je accounts verbinden, zodat die je check-ins, teksten en oefeningen ziet. Je kunt alles uitzetten wat je liever privé houdt. Zo niet, dan kun je Theralink ook helemaal zelfstandig gebruiken."
       },
       "q5": {
         "question": "Wat als ik nu meteen met iemand moet praten?",
-        "answer": "Theralink is geen crisisdienst. Als jij of iemand anders in direct gevaar is, gebruik dan <help>lokale noodhulpbronnen</help> — Theralink kan je helpen deze voor jouw land te vinden."
+        "answer": "Theralink is geen crisisdienst en niemand houdt het in de gaten. Ben jij of iemand anders in direct gevaar, gebruik dan <help>lokale noodhulpbronnen</help>. Theralink kan je helpen die voor jouw land te vinden."
       },
       "q6": {
         "question": "Kan ik mijn gegevens verwijderen?",
@@ -396,20 +409,20 @@
     "quote": "“Als je een therapeut hebt, kun je die koppelen. Heb je er geen, dan is dat ook prima.”",
     "bullets": {
       "daysStopBlurring": {
-        "title": "Dagen vervagen niet meer in elkaar",
-        "body": "een privé check-in op het moment dat iets opkomt, zodat je kunt zien wat er echt speelt."
+        "title": "Praktische hulpmiddelen voor echte momenten",
+        "body": "begeleide oefeningen uit CGT, ACT en DGT bij angst, overweldiging, somberheid en stress."
       },
       "noticePatterns": {
-        "title": "Je begint je eigen patronen op te merken",
-        "body": "wat de moeilijke dagen moeilijker maakt, en wat écht, stilletjes, helpt."
+        "title": "Begeleide programma's en bronnen",
+        "body": "gestructureerde trajecten en teksten die stap voor stap vaardigheden opbouwen, in je eigen tempo."
       },
       "hardMomentsSomewhere": {
         "title": "Moeilijke momenten hebben ergens een plek",
         "body": "korte begeleide resets voor spiralen, overweldiging, woede, verdriet, verdoving of behoefte aan gronding."
       },
       "notAlone": {
-        "title": "Je doet dit niet alleen",
-        "body": "Thera onthoudt wat je hebt verteld, zodat je nooit opnieuw hoeft uit te leggen of vanaf nul hoeft te beginnen."
+        "title": "Professionele ondersteuning wanneer je die wilt",
+        "body": "zoek een therapeut, of koppel de therapeut die je al ziet, zodat de zorg doorloopt tussen de sessies."
       },
       "startToFeelBetter": {
         "title": "Je begint je beter te voelen",
@@ -463,16 +476,49 @@
       "terms": "Gebruiksvoorwaarden"
     },
     "questionsPrefix": "Vragen over privacy of beveiliging? Mail naar",
-    "disclaimer": "Deze pagina wordt beheerd door het Theralink-team om veelgestelde vragen over beveiliging en privacy van het platform te beantwoorden. Ze beschrijft onze eigen werkwijzen en is geen onafhankelijke certificering of audit."
+    "disclaimer": "Deze pagina wordt beheerd door het Theralink-team om veelgestelde vragen over beveiliging en privacy van het platform te beantwoorden. Ze beschrijft onze eigen werkwijzen en is geen onafhankelijke certificering of audit.",
+    "emailUs": "E-mail ons",
+    "promises": {
+      "encrypted": "Versleuteld, tijdens verzending en bij opslag",
+      "noTraining": "Nooit gebruikt om AI te trainen",
+      "youChoose": "Jij kiest wie het ziet",
+      "delete": "Verwijder het wanneer je wilt"
+    },
+    "learn": {
+      "security": {
+        "title": "Beveiliging en privacy",
+        "body": "Hoe je gegevens worden beschermd."
+      },
+      "clinical": {
+        "title": "Klinisch bewijs",
+        "body": "Het onderzoek achter de hulpmiddelen."
+      },
+      "ai": {
+        "title": "Hoe AI wordt gebruikt",
+        "body": "Wat het doet, en nooit doet."
+      },
+      "compliance": {
+        "title": "Privacy en compliance",
+        "body": "Details over de AVG en per regio."
+      }
+    },
+    "kicker": "Vertrouwenscentrum",
+    "title1": "Je privacy,",
+    "title2": "in gewone woorden.",
+    "subtitle": "Hoe we de meest persoonlijke dingen die je deelt veilig houden.",
+    "learnTitle": "Meer lezen",
+    "docsTitle": "Documenten",
+    "askTitle": "Vragen over je gegevens?",
+    "askBody": "Mail ons en we nemen contact met je op."
   },
   "editorialHero": {
     "sectionHeading": "Het besturingssysteem voor moderne geestelijke gezondheidszorg",
     "audienceAriaLabel": "Kies je doelgroep. tik op een tab om te wisselen",
     "audienceTherapist": "Ik ben therapeut",
     "audienceClient": "Ik wil mijn welzijn verbeteren",
-    "headlineClient": "Begrijp je mentale <1>welzijn</1>.",
+    "headlineClient": "Ondersteuning voor mentaal welzijn, <1>altijd binnen bereik</1>.",
     "headlineTherapist": "<1>Ondersteun</1> je cliënten. <2>Vereenvoudig</2> je praktijk. <3>Vergroot</3> je bereik.",
-    "sublineClient": "Houd bij hoe je je voelt, begrijp wat je welzijn beïnvloedt en zet betekenisvolle stappen om je beter te voelen.",
+    "sublineClient": "Praktische therapeutische hulpmiddelen, begeleide programma's, zelfhulpbronnen en toegang tot professionele ondersteuning, verbonden op één privéplek.",
     "sublineTherapist": "Blijf tussen sessies in contact met je cliënten, verminder administratie en maak het nieuwe cliënten makkelijker om je te vinden.",
     "ctaTherapist": "Maak je therapeutaccount aan →",
     "ctaClient": "Start mijn welzijnsreis →",
@@ -480,7 +526,9 @@
     "signInToAccount": "Log in op je account",
     "trustPrivate": "Privé en veilig",
     "trustFree": "Gratis, geen creditcard nodig",
-    "trustAvailable": "Wereldwijd beschikbaar"
+    "trustAvailable": "Wereldwijd beschikbaar",
+    "chooseOne": "Kies er een om te beginnen",
+    "audienceOrganisation": "Voor organisaties"
   },
   "organisationsPage": {
     "metaTitle": "Theralink voor organisaties",
@@ -543,7 +591,53 @@
     "finalHeading": "Breng Theralink naar uw organisatie",
     "finalBody": "Theralink is geen noodhulpdienst. Leden krijgen altijd lokale noodhulproutes te zien.",
     "v2": {
-      "step2Title": "Nodig uw mensen uit"
+      "step2Title": "Nodig uw mensen uit",
+      "privacyLabel": "Privacy",
+      "howLabel": "Hoe het werkt",
+      "priceLabel": "Prijzen",
+      "privacyLink": "Overzicht van beveiliging en privacy",
+      "ctaJoin": "Ik heb een uitnodigingscode",
+      "whoUniversities": "Universiteiten",
+      "whoWorkplaces": "Werkplekken",
+      "whoPublic": "NHS en publieke sector",
+      "getMomentTitle": "Hulp op het moment zelf",
+      "getMomentBody": "Begeleide stappen voor de zwaarste minuten.",
+      "getTrendsTitle": "Teamtrends",
+      "getTrendsBody": "Alleen totalen. Kleine groepen verborgen.",
+      "getCareTitle": "Echte zorg",
+      "getCareBody": "Een route naar een gediplomeerde therapeut.",
+      "getSeatsTitle": "Eenvoudige plaatsen",
+      "getSeatsBody": "Uitnodigen met een code. Voeg altijd plaatsen toe.",
+      "step1Title": "Opzetten",
+      "step1Body": "Naam, type en plaatsen. Ongeveer 2 minuten.",
+      "step2Body": "Deel één code. Iedereen sluit zich privé aan.",
+      "step3Title": "Zie wat helpt",
+      "step3Body": "Elke week teamtrends, nooit individuele notities.",
+      "privacy1": "Leidinggevenden zien alleen totalen, nooit notities",
+      "privacy2": "Versleuteld. Nooit gebruikt om AI te trainen.",
+      "privacy3": "Verwerkersovereenkomst en DPIA beschikbaar",
+      "navLabel": "Hoofdmenu",
+      "signIn": "Inloggen",
+      "headingA": "Welzijnsondersteuning die uw mensen",
+      "headingB": "echt gaan gebruiken.",
+      "trust": "Binnen enkele minuten klaar · Vanaf £99 per maand · Altijd opzegbaar",
+      "whoTitle": "Gemaakt voor",
+      "whoAccent": "uw gemeenschap",
+      "getLabel": "Wat u krijgt",
+      "getTitle": "Alles op",
+      "getAccent": "één privéplek",
+      "howTitle": "Vandaag nog",
+      "howAccent": "live",
+      "priceUnit": "per maand voor 10 personen",
+      "priceMore": "Tot 250 personen vanaf £5.20 per persoon. Grotere teams £5.50 per persoon.",
+      "seePlans": "Bekijk alle plannen",
+      "privacyTitle": "Hun welzijn blijft",
+      "privacyAccent": "van hen.",
+      "finalA": "Breng Theralink naar",
+      "finalB": "uw organisatie",
+      "notEmergency": "Theralink is geen hulpdienst voor noodgevallen. Leden zien altijd lokale crisislijnen.",
+      "sub": "Snelle hulp voor moeilijke momenten, dagelijkse hulpmiddelen en een route naar echte zorg. U ziet teamtrends, nooit iemands notities.",
+      "whoLabel": "Voor wie het is"
     }
   },
   "photoShowcase": {
@@ -589,9 +683,137 @@
   "clientLanding": {
     "forTherapists": "Ik ben therapeut",
     "forOrganisations": "Voor organisaties",
-    "orgsTitle": "Voor organisaties"
+    "orgsTitle": "Voor organisaties",
+    "therapistsTitle": "Voor therapeuten",
+    "howItWorks": "Hoe het werkt",
+    "hw4Title": "Praat erover met Thera",
+    "p1": "Versleuteld. Nooit gebruikt om AI te trainen.",
+    "tileAnxiety": "Angst",
+    "tileSleep": "Slaap",
+    "tileLowMood": "Somberheid",
+    "tileStress": "Stress",
+    "p2": "Jij kiest wie het ziet.",
+    "p3": "Verwijder het wanneer je wilt.",
+    "forMe": "Voor mij",
+    "chooseOne": "Kies er een om te beginnen",
+    "title1": "Ondersteuning voor mentaal welzijn,",
+    "title2": "altijd binnen bereik.",
+    "subtitle": "Voor de spiraal om 2 uur 's nachts, de zondagse tegenzin en de dagen die je niet kunt benoemen. Hulp in twee minuten en vaardigheden die je bijblijven.",
+    "startFree": "Begin gratis",
+    "mind1": "Wat je ook",
+    "mind2": "met je meedraagt.",
+    "crisisLead": "Nu hulp nodig?",
+    "crisisLink": "Krijg crisishulp",
+    "private1": "Je gedachten zijn van jou.",
+    "private2": "Punt.",
+    "protect": "Hoe we je beschermen",
+    "therapistsBody": "Zie hoe het met cliënten gaat tussen sessies.",
+    "orgsBody": "Echte ondersteuning voor personeel en studenten.",
+    "seeMore": "Meer bekijken",
+    "endTitle": "Je hoeft het niet",
+    "endTitle2": "alleen te dragen.",
+    "w1Short": "Praktische stappen bij paniek, malende gedachten, boosheid of een slapeloze nacht.",
+    "w2Short": "Een check-in van 30 seconden en één stap, afgestemd op waar je hulp bij wilt.",
+    "w3Short": "Die stuurt oefeningen en ziet alleen wat jij kiest te delen.",
+    "freeSmall": "Geen betaalkaart. Geen advertenties.",
+    "hw4BodyCbt": "Thera is de AI-metgezel die weet wat jij koos. Thera helpt je uitzoeken wat je kunt zeggen, wat je nu kunt doen en welke oefening uit CGT, ACT of DGT past.",
+    "endFree": "Gratis voor jou. Geen proefperiode.",
+    "whatLeadSteps": "Stappen uit het echte leven die je helpen je beter te voelen, of het nu gaat om een relatiebreuk, angst, stress of wat je ook doormaakt. Gebruik het zelfstandig of naast therapie.",
+    "w1When": "Op een moeilijk moment",
+    "w1Title": "Hulp die twee minuten kost",
+    "w2When": "Van dag tot dag",
+    "w2Title": "Eén kleine stap, voor vandaag gekozen",
+    "w3When": "Met je therapeut",
+    "w3Title": "Blijf verbonden tussen sessies",
+    "hw1Title": "Vertel wat er speelt",
+    "hw1Body": "Kies waar je mee zit, van een relatiebreuk tot burn-out, of schrijf het in je eigen woorden. Alles daarna wordt eromheen opgebouwd.",
+    "hw5Title": "Zie wat echt helpt",
+    "hw5Body": "Een check-in van 30 seconden. In de loop van de weken zie je wat je optilt en wat dingen in gang zet, in je eigen woorden.",
+    "hw6Title": "Betrek je therapeut",
+    "hw6Body": "Heb je er een, nodig die dan uit. Die ziet wat jij kiest te delen, stuurt je oefeningen en begint elke sessie waar je echt bent.",
+    "eyebrow": "Een gratis privé-app voor mentaal welzijn",
+    "subtitleClear": "Theralink helpt je voor je mentale gezondheid te zorgen: hulp in twee minuten als een moment zwaar is, elke dag één kleine stap en een manier om dicht bij je therapeut te blijven tussen de sessies, als je er een hebt.",
+    "what1": "Waar Theralink",
+    "what2": "voor is.",
+    "hwTitle1": "Van een moeilijk moment",
+    "hwTitle2": "naar een betere week.",
+    "hwLead": "Dit gebeurt er als je Theralink gebruikt, stap voor stap."
   },
   "therapistLanding": {
-    "trust1": "Privé en veilig"
+    "trust1": "Privé en veilig",
+    "f2Title": "Word gevonden",
+    "f2Body": "Mensen die hulp zoeken, kunnen u vinden.",
+    "title1": "Weet hoe hun week was,",
+    "title2": "nog voor ze gaan zitten.",
+    "get1": "Minder administratie,",
+    "get2": "niet meer.",
+    "w2When": "Tussen sessies",
+    "trustLink": "Vertrouwenscentrum",
+    "p1": "Versleuteld. Nooit gebruikt om AI te trainen.",
+    "pc1Title": "Kom binnen en weet het al",
+    "pc1Body": "Hun week, voor u samengevat. Bijpraten niet nodig.",
+    "pc2Title": "Eén keer instellen",
+    "pc2Body": "Stuur een oefening. Theralink herinnert de cliënt eraan, niet u.",
+    "f1Title": "Eén plek, niet vijf",
+    "f1Body": "Notities, sessies, berichten.",
+    "f3Title": "Herinneringen voor u verstuurd",
+    "f3Body": "Minder gemiste sessies.",
+    "f4Title": "Standaard beveiligd",
+    "f4Body": "Versleuteld. Conform de AVG.",
+    "p2": "AI vat samen. Het stelt nooit een diagnose en beslist niets.",
+    "p3": "Cliënten zien alleen wat ze zelf kiezen te delen.",
+    "subtitle": "Uw cliënten checken tussen sessies in. U krijgt een samenvatting van twee minuten. Niets extra's voor u in te vullen.",
+    "create": "Gratis account aanmaken",
+    "trust2": "Gratis te starten",
+    "trust3": "Wereldwijd",
+    "trustTitle1": "Uw oordeel.",
+    "trustTitle2": "Onze waarborgen.",
+    "selfTitle": "Zelf ondersteuning nodig?",
+    "selfBody": "Theralink is voor iedereen.",
+    "orgsBody": "Groepspraktijken en klinieken.",
+    "endTitle1": "Besteed uw tijd aan therapie,",
+    "endTitle2": "niet aan papierwerk.",
+    "endNote": "Gratis te starten · Geen betaalkaart",
+    "planFree": "Gratis",
+    "perMonth": "per maand",
+    "w1When": "Uw praktijk",
+    "what1": "Waar Theralink",
+    "w1Title": "Alles op één plek",
+    "w1Body": "Sessienotities, behandelplannen, videosessies, uw agenda en betaling die is geïnd voordat een sessie wordt geboekt.",
+    "w2Title": "Zie de week, niet alleen het uur",
+    "hw3Title": "Zie de week, niet alleen het uur",
+    "w2Body": "Cliënten checken in en doen de oefeningen die u stuurt. Vóór elke sessie leest u een korte briefing, geschreven op basis van wat ze deelden.",
+    "w3When": "Uw cliënten",
+    "w3Title": "Gratis voor hen, eenvoudig om mee te doen",
+    "w3Body": "Importeer uw lijst of stuur één link. Ze doen mee op elke telefoon en betalen nooit voor Theralink.",
+    "hw1Title": "Klaar in ongeveer vijf minuten",
+    "hw1Body": "Uw profiel, uw sessietarief en uw uren. Niets te installeren.",
+    "hw2Title": "Neem uw cliënten mee",
+    "hw2Body": "Importeer uw lijst uit een spreadsheet of stuur één link. Cliënten doen mee op elke telefoon en het kost hen niets.",
+    "hw3Body": "Cliënten checken in en doen de oefeningen die u stuurt. Theralink herinnert hen eraan, zodat u er niet achteraan hoeft.",
+    "hw4Title": "Lees vóór elke sessie één briefing",
+    "hw4Body": "Veiligheid eerst, wat mee te nemen uit eerdere sessies, wat er veranderde, wat de cliënt wil inbrengen en waar het plan staat.",
+    "hw5Title": "Voer de sessie op één plek",
+    "hw5Body": "Video, notities naast het gesprek, het behandelplan en doelen. Niet schakelen tussen vijf tools.",
+    "hw6Title": "Krijg betaald voordat u elkaar spreekt",
+    "hw6Body": "Cliënten betalen bij het boeken en het geld gaat naar uw eigen rekening. Minder no-shows, geen facturen om achteraan te gaan.",
+    "planFreeBody": "Tot 3 cliënten, met alle functies. Geen betaalkaart nodig.",
+    "planStarter": "Starter",
+    "planStarterBody": "Tot 10 cliënten.",
+    "planPro": "Pro",
+    "planProBody": "Onbeperkt cliënten.",
+    "eyebrow": "Praktijksoftware voor therapeuten",
+    "subtitleClear": "In Theralink runt u uw praktijk en blijft u verbonden met cliënten tussen sessies: notities, plannen, videosessies en betalingen op één plek, met een korte briefing over elke cliënt voordat u elkaar spreekt.",
+    "what2": "voor u doet.",
+    "whatLead": "Eén systeem voor het werk rondom therapie, en een gratis app voor uw cliënten die u de week tussen de sessies laat zien.",
+    "whatNote": "Gratis voor maximaal drie cliënten. Klinische beslissingen blijven altijd bij u.",
+    "hwTitle1": "Van aanmelding",
+    "hwTitle2": "tot een voorbereide sessie.",
+    "hwLead": "Hoe het gebruik van Theralink eruitziet, van uw eerste dag tot de minuten voordat een cliënt binnenkomt.",
+    "priceTitle1": "Eenvoudige prijzen.",
+    "priceTitle2": "Gratis voor uw cliënten.",
+    "priceClientsTitle": "Theralink is gratis voor cliënten",
+    "priceClientsBody": "Uw cliënten betalen nooit om zich bij u aan te sluiten, in te checken, de oefeningen te doen die u stuurt of u berichten te sturen, en u betaalt nooit voor wat zij gebruiken. Uw plan is de enige kostenpost.",
+    "priceLink": "Bekijk alles in elk plan"
   }
 }

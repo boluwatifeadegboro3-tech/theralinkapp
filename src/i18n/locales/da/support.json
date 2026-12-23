@@ -31,7 +31,8 @@
     },
     "transcribing": "Transskriberer...",
     "listeningSpeakNow": "Lytter... tal nu",
-    "aiDisclaimer": "Theralink kan tage fejl. Ikke en erstatning for professionel behandling."
+    "aiDisclaimer": "Theralink kan tage fejl. Ikke en erstatning for professionel behandling.",
+    "messageLabel": "Besked"
   },
   "chat": {
     "placeholder": "Skriv til Thera...",
@@ -64,7 +65,8 @@
     "timeoutDesc": "Intet svar endnu. Prøv venligst igen.",
     "retryHint": "Den besked blev ikke sendt. Prøv venligst igen.",
     "connectionIssue": "Forbindelsesproblem",
-    "deleteError": "Fejl ved sletning af samtale"
+    "deleteError": "Fejl ved sletning af samtale",
+    "upgradePlus": "Dine gratis svar starter igen i morgen, eller få Thera Plus med op til 1.000 om dagen."
   },
   "suggestions": {
     "title": "Forslag til emner",
@@ -79,7 +81,7 @@
   },
   "disclaimer": {
     "title": "Ansvarsfraskrivelse for AI-støtte",
-    "text": "Thera tilbyder støttende samtale, men er ikke en erstatning for professionel psykisk behandling. Hvis du er i krise, skal du kontakte en fagperson inden for psykisk sundhed eller alarmtjenesterne."
+    "text": "Thera tilbyder støttende samtale, men erstatter ikke professionel behandling for mental sundhed. Hvis du er i krise, så kontakt en fagperson inden for mental sundhed eller alarmtjenesten."
   },
   "feedback": {
     "helpful": "Var dette nyttigt?",
@@ -119,7 +121,7 @@
         "description": "Sms-baseret støtte, hvis det føles som for meget at tale højt."
       },
       "nhs111": {
-        "description": "Akut medicinsk og psykisk hjælp, der ikke er livstruende."
+        "description": "Akut hjælp, der ikke er livstruende. Vælg muligheden for mental sundhed, når du ringer."
       }
     }
   },
@@ -243,7 +245,14 @@
         "Noget har ændret sig",
         "Start på ny i stedet"
       ]
-    }
+    },
+    "pausedMoment": "Du forlod {{title}} ved \"{{step}}\". Hvad sker der? Din plads er gemt, så vi kan gå tilbage, når du er klar.",
+    "pausedMomentWithRef": "Du forlod {{title}} ved \"{{step}}\". Indtil nu har du delt: \"{{ref}}\". Hvad sker der? Din plads er gemt, så vi kan gå tilbage, når du er klar.",
+    "pausedMomentChips": [
+      "Det føles som meget",
+      "Jeg vil gerne forklare",
+      "Ved ikke, hvordan jeg skal svare"
+    ]
   },
   "chatContainer": {
     "brandName": "Thera",
@@ -260,7 +269,7 @@
     },
     "crisisDialog": {
       "title": "Din sikkerhed betyder mest",
-      "description": "Det lyder, som om du måske går igennem noget alvorligt. Thera er ikke udstyret til krisehjælp. søg venligst øjeblikkelig professionel hjælp.",
+      "description": "Det lyder, som om du måske går igennem noget alvorligt. Thera kan ikke hjælpe i en krise.",
       "resourcesLabel": "Kriseressourcer:",
       "samaritans": "🇬🇧 Samaritans: 116 123 (gratis, 24/7)",
       "shout": "Shout: Sms HELLO til 85258",
@@ -270,11 +279,13 @@
       "notMonitored": "Ingen hos Theralink følger med i denne samtale, og ingen vil kontakte dig. Kontakt en af disse nu. Det er mennesker, der kan hjælpe.",
       "therapistNote": "Hvis du fortsætter, får din terapeut en kort besked om, at du måske har det svært. Der kan gå timer eller dage, før den bliver set."
     },
-    "getHelpLink": "Få hjælp nu"
+    "getHelpLink": "Få hjælp nu",
+    "pausedMoment": "Din plads i {{title}} er gemt",
+    "backToMoment": "Gå tilbage"
   },
   "checkInPrime": {
-    "withTopic": "Tak for at tjekke ind. Jeg kan se dit tjek-ind, så vi kan fortsætte derfra. Hvad føles mest værd at tale om lige nu?",
-    "noTopic": "Tak for at tjekke ind. Jeg kan se dit tjek-ind, så vi kan fortsætte derfra. Hvad føles mest værd at tale om lige nu?",
+    "withTopic": "Tak, fordi du tjekkede ind. Jeg kan se dit tjek-ind, så vi kan tage fat derfra. Hvad føles vigtigst at tale om lige nu?",
+    "noTopic": "Tak, fordi du tjekkede ind. Jeg kan se dit tjek-ind, så vi kan tage fat derfra. Hvad føles vigtigst at tale om lige nu?",
     "chips": [
       "Der er mere i det",
       "Jeg har bare brug for at lufte ud",
@@ -282,9 +293,46 @@
     ]
   },
   "crisisWatch": {
-    "body": "Noget af det, du skrev, lyder rigtig tungt. Du behøver ikke bære det alene: et menneske kan tale med dig lige nu."
+    "body": "Noget af det, du skrev, lyder rigtig tungt. Du behøver ikke bære det alene: et menneske kan tale med dig lige nu.",
+    "title": "Dine ord er gemt"
   },
   "remembered": {
-    "ask": "Hvordan gik det?"
+    "ask": "Hvordan gik det?",
+    "today": "I dag",
+    "todayPlain": "i dag",
+    "yesterday": "I går",
+    "intro": "{{day}} lavede du et Øjeblik. Du planlagde et næste skridt:",
+    "did": "Jeg gjorde det",
+    "notYet": "Ikke endnu",
+    "else": "Jeg har noget andet på hjerte",
+    "message": "Om mit Øjeblik \"{{title}}\" fra {{day}}: mit næste skridt var \"{{step}}\". {{reply}}",
+    "note": "Thera husker dine Øjeblikke i en uge.",
+    "change": "Skift i Indstillinger",
+    "helpedBefore": "Hjalp dig før · Åbn det",
+    "yesterdayPlain": "i går",
+    "onDay": "{{day}}"
+  },
+  "theraDown": {
+    "write": "Skriv det ud",
+    "moments": "Øjeblikke",
+    "title": "Thera kan ikke svare lige nu",
+    "body": "Problemet ligger hos os, det er ikke noget, du har gjort. Din besked ligger stadig i feltet herunder. Dette virker uden Thera:",
+    "therapist": "Send besked til min terapeut",
+    "help": "Få hjælp nu"
+  },
+  "modes": {
+    "question": "Hvordan vil du gerne have, at jeg hjælper?",
+    "listen": "Bare lyt",
+    "listenHint": "Jeg lytter til dig. Ingen råd, medmindre du spørger.",
+    "sort": "Hjælp mig med at få styr på det",
+    "sortHint": "Vi reder det ud og finder ét næste skridt.",
+    "calm": "Få mig til at falde til ro",
+    "calmHint": "Jeg guider dig gennem en kort nulstilling, skridt for skridt."
+  },
+  "theraPlus": {
+    "onTitle": "Thera Plus er slået til",
+    "onBody": "Du kan nu få op til 1.000 svar fra Thera om dagen. Det kan tage et minut, før det starter. Se dit abonnement i Indstillinger.",
+    "cancelledTitle": "Der blev ikke trukket penge",
+    "cancelledBody": "Du kan altid få Thera Plus fra Indstillinger."
   }
 }

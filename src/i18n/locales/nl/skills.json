@@ -95,7 +95,12 @@
       "social": "Mensen"
     },
     "noMatch": "Nog geen vaardigheid die daarmee overeenkomt.",
-    "clearSearch": "Zoekopdracht wissen"
+    "clearSearch": "Zoekopdracht wissen",
+    "start": "Starten",
+    "progressOf": "{{count}} van {{total}}",
+    "minutes": "{{count}} min",
+    "learned": "Geleerd",
+    "practiseToday": "Vandaag oefenen"
   },
   "toasts": {
     "practiceLoggedTitle": "Oefening geregistreerd!",

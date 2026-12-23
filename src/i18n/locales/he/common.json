@@ -30,7 +30,27 @@
     "progress": "התקדמות",
     "history": "היסטוריה",
     "getHelpNow": "קבלו עזרה עכשיו",
-    "talkToThera": "לדבר על זה"
+    "talkToThera": "לדבר על זה",
+    "menu": "תפריט",
+    "getSupportNow": "קבלו תמיכה עכשיו",
+    "support": "תמיכה",
+    "more": "עוד",
+    "talk": "לדבר",
+    "writeItOut": "לכתוב את זה",
+    "exercises": "ערכת כלים",
+    "myTherapist": "המטפל/ת שלי",
+    "myProgramme": "התוכנית שלי",
+    "library": "ספרייה",
+    "focusAreas": "תחומי מיקוד",
+    "settings": "הגדרות",
+    "group": {
+      "rightNow": "לרגע הזה",
+      "progress": "ההתקדמות שלכם",
+      "learnOnly": "ללמוד",
+      "support": "תמיכה מקצועית",
+      "personalise": "התאמה אישית"
+    },
+    "privacy": "פרטיות"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "הצגה/הסתרה של פרטי המטפל/ת",
@@ -106,8 +126,55 @@
     "cancelSession": "ביטול הפגישה",
     "doneHeading": "בוצע",
     "requestPanel": {
-      "kicker": "בקשת פגישה"
-    }
+      "kicker": "בקשת פגישה",
+      "kickerMove": "העברת הפגישה",
+      "title": "המועד הזה מתאים?",
+      "meta": "{{month}} · וידאו · 50 דק'",
+      "change": "שינוי",
+      "noteLabel": "יש משהו שחשוב לציין?",
+      "optional": "לא חובה",
+      "notePlaceholder": "למשל: אשמח לדבר על שינה",
+      "whatNext": "אחרי אישור מצד {{name}} תקבלו התראה.",
+      "send": "שליחת הבקשה"
+    },
+    "care": {
+      "more": "עוד",
+      "privacyGroup": "פרטיות",
+      "notShared": "עדיין לא שותף",
+      "updated": "עודכן ב-{{date}}",
+      "treatment": "תוכנית טיפולית",
+      "coping": "תוכנית התמודדות",
+      "privacy": "מה גלוי ל{{name}}",
+      "receipts": "קבלות",
+      "rate": "דירוג {{name}}",
+      "intakeTitle": "טופס הקליטה שלכם",
+      "intakeSent": "נשלח ב-{{date}} · עריכה",
+      "planGroup": "התוכנית שלכם",
+      "privacyDetail": "רשומות מ-{{date}} ואילך",
+      "privacyDetailNew": "רשומות מרגע שהתחברתם",
+      "payGroup": "תשלומים ומשוב",
+      "receiptCount_one": "קבלה אחת ({{count}})",
+      "receiptCount_other": "{{count}} קבלות",
+      "noReceipts": "עדיין אין",
+      "rateDetail": "השם שלכם לעולם לא מוצג"
+    },
+    "therapistSince": "המטפל/ת שלכם מאז {{month}}",
+    "message": "הודעה",
+    "unread": "לא נקראו",
+    "profile": "פרופיל",
+    "nextSession": "הפגישה הבאה",
+    "nextSessionMeta": "וידאו · {{minutes}} דקות · {{when}}",
+    "joinNow": "הצטרפות לפגישה",
+    "joinOpens": "אפשר להצטרף 10 דקות לפני",
+    "cancelSessionConfirmTitle": "לבטל את הפגישה הזו?",
+    "cancelSessionConfirmDesc": "נודיע על כך ל{{name}}. בביטול פחות מ-24 שעות לפני ההתחלה, אין החזר על פגישה ששולמה.",
+    "keepSession": "להשאיר",
+    "carePlanShort": "תוכנית טיפול",
+    "noTimesShort": "עדיין אין מועדים פנויים. שלחו הודעה ל{{name}} כדי למצוא מועד.",
+    "dueOn": "להגשה עד {{date}}",
+    "fromName": "מאת {{name}}",
+    "fromNameHeading": "מאת {{name}}",
+    "markDone": "סימון כבוצע"
   },
   "actions": {
     "save": "שמירה",
@@ -141,7 +208,7 @@
     "text": "Theralink אינה תחליף לטיפול מקצועי בבריאות הנפש. אם אתם במשבר, אנא פנו לעזרה מיידית."
   },
   "footer": {
-    "brandTagline": "תמיכה בין הפגישות",
+    "brandTagline": "צעדים קטנים לימים יציבים יותר",
     "colClients": "ללקוחות",
     "colTherapists": "למטפלים",
     "colLegal": "משפטי",
@@ -214,7 +281,9 @@
     "adminConsoleAriaLabel": "מסוף ניהול",
     "openMenuAriaLabel": "פתיחת התפריט",
     "settings": "הגדרות",
-    "signOut": "התנתקות"
+    "signOut": "התנתקות",
+    "searchOpen": "חיפוש",
+    "searchClear": "ניקוי"
   },
   "installPrompt": {
     "inlineTitle": "התקינו את האפליקציה בטלפון",
@@ -227,8 +296,8 @@
   },
   "seo": {
     "landing": {
-      "title": "מערכת ההפעלה לבריאות הנפש המודרנית",
-      "description": "תמיכה ברווחה נפשית לכולם. כלי הרגעה ותוכניות מודרכות בחינם לאנשים פרטיים, טיפול בין הפגישות למטפלים ותמיכה מובנית לארגונים."
+      "title": "מערכת ההפעלה לטיפול נפשי מודרני",
+      "description": "תמיכה ברווחה הנפשית לכולם. כלי הרגעה ותוכניות מודרכות בחינם לאנשים פרטיים, ליווי בין הפגישות למטפלים, ותמיכה מובנית לארגונים."
     },
     "auth": {
       "title": "התחברות או יצירת חשבון",
@@ -315,13 +384,44 @@
       "description": "צפו במגמות מצב רוח, בעקביות הצ'ק-אינים ובתובנות מותאמות אישית מההתבוננויות היומיות שלכם. ההתקדמות הפרטית שלכם ברווחה לאורך זמן."
     },
     "myTherapist": {
-      "title": "המטפל/ת שלכם"
+      "title": "המטפל/ת שלכם",
+      "description": "הפגישות, ההודעות ותוכנית הטיפול שלכם."
     },
     "therapistConsole": {
-      "title": "מסוף מטפלים"
+      "title": "מסוף מטפלים",
+      "description": "הלקוחות, הפגישות וההודעות שלכם."
     },
     "eveningRitual": {
-      "title": "הירגעות ערב"
+      "title": "הירגעות ערב",
+      "description": "דרך קצרה לסגור את היום."
+    },
+    "reflect": {
+      "title": "לכתוב את זה",
+      "description": "מקום שקט לכתוב."
+    },
+    "focusAreas": {
+      "title": "תחומי מיקוד",
+      "description": "בחרו במה תרצו עזרה."
+    },
+    "memory": {
+      "title": "הזיכרון שלכם",
+      "description": "מה Theralink זוכרת עליכם."
+    },
+    "focusSteps": {
+      "title": "הצעדים של היום",
+      "description": "צעדים קצרים שנבנים בשבילכם בכל יום."
+    },
+    "therapistClient": {
+      "title": "לקוח/ה",
+      "description": "תיק לקוח במסוף המטפלים שלכם."
+    },
+    "connections": {
+      "title": "קשרים",
+      "description": "האנשים שאתם מחוברים אליהם."
+    },
+    "therapistProfile": {
+      "title": "פרופיל מטפל/ת",
+      "description": "קראו על מטפל/ת ועל דרך העבודה."
     }
   },
   "contactPage": {
@@ -336,9 +436,20 @@
     "openTicket": "פתיחת קריאת תמיכה",
     "dangerLead": "בסכנה כרגע?",
     "quick": {
-      "orgsTitle": "לארגונים"
+      "orgsTitle": "לארגונים",
+      "faqTitle": "שאלות נפוצות",
+      "faqBody": "איך Theralink עובדת.",
+      "trustTitle": "פרטיות ואבטחה",
+      "trustBody": "מרכז האמון.",
+      "orgsBody": "תוכניות לצוותים ולבתי ספר."
     },
-    "dangerLink": "קבלו עזרה עכשיו"
+    "dangerLink": "קבלו עזרה עכשיו",
+    "kicker": "יצירת קשר",
+    "title1": "אנחנו כאן",
+    "title2": "כדי לעזור.",
+    "emailBody": "שאלות, משוב או שיתופי פעולה.",
+    "emailUs": "שלחו לנו אימייל",
+    "quickTitle": "תשובות מהירות"
   },
   "unsubscribePage": {
     "title": "ביטול הרשמה להודעות דוא\"ל מ-Theralink",
@@ -422,8 +533,8 @@
         "description": "התחברו למטפל/ת מאומתים לתמיכה מקצועית מתמשכת."
       },
       "stabilitySprint": {
-        "title": "ספרינט יציבות",
-        "description": "תוכנית ממוקדת בת 7 ימים לבניית יציבות והרגלים יומיים בריאים מחדש."
+        "title": "שבוע לצאת מהתקיעות",
+        "description": "קורס רשות בן 7 ימים: שאלה אחת וצעד מעשי אחד בכל יום."
       },
       "getHelp": {
         "title": "קבלת עזרה",
@@ -469,8 +580,64 @@
       "crisisLink": "קבלו עזרה עכשיו",
       "items": {
         "getHelp": {
-          "title": "קבלו עזרה עכשיו"
+          "title": "קבלו עזרה עכשיו",
+          "body": "קווי משבר במדינה שלכם"
+        },
+        "toolkit": {
+          "title": "ערכת כלים",
+          "body": "תרגילים מתוך CBT, ACT ו-DBT"
+        },
+        "checkIn": {
+          "title": "צ'ק-אין",
+          "body": "כתבו מה עובר עליכם. בערך דקה."
+        },
+        "focus": {
+          "title": "המיקוד של היום",
+          "body": "שניים או שלושה צעדים קטנים שנבחרו בשבילכם"
+        },
+        "thera": {
+          "title": "דברו עם Thera",
+          "body": "לחשוב על זה יחד, בכל שעה"
+        },
+        "moments": {
+          "title": "Moments",
+          "body": "צעדים קצרים ומעשיים למה שאתם מתמודדים איתו"
+        },
+        "library": {
+          "title": "ספרייה וקורסים",
+          "body": "קריאה קצרה וקורסים צעד אחר צעד"
+        },
+        "findTherapist": {
+          "title": "מציאת מטפל/ת",
+          "body": "מטפלים מאומתים, רק אם תרצו"
+        },
+        "circles": {
+          "title": "מעגלי עמיתים",
+          "body": "קבוצות קטנות עם הנחיה"
+        },
+        "progress": {
+          "title": "התקדמות",
+          "body": "מה משתנה, ומה עוזר"
         }
+      },
+      "kicker": "מדריך לאפליקציה",
+      "title": "איך Theralink עובדת",
+      "subtitle": "בחינם ובפרטיות. עם מטפל/ת או בלי.",
+      "feelHeading": "איך אתם מרגישים עכשיו?",
+      "allHeading": "כל מה שיש באפליקציה",
+      "feelings": {
+        "anxious": "חרדה",
+        "overwhelmed": "הצפה",
+        "low": "מצב רוח ירוד",
+        "lonely": "בדידות",
+        "overthinking": "מחשבות בלי סוף",
+        "hardOnMyself": "ביקורת עצמית קשה"
+      },
+      "groups": {
+        "everyDay": "כל יום",
+        "hardMoments": "רגעים קשים",
+        "learn": "ללמוד ולתרגל",
+        "people": "אנשים והתקדמות"
       }
     }
   },
@@ -560,6 +727,76 @@
     "meta": {
       "title": "למטפלים",
       "description": "הצטרפו לרשת המטפלים של Theralink. תמכו בלקוחות בין הפגישות עם הכנה לפגישות בעזרת AI, כלים להקצאה ותובנות בזמן אמת. ההגשה חינמית."
+    },
+    "v2": {
+      "why": {
+        "prepared": {
+          "title": "להגיע מוכנים",
+          "body": "השבוע שלהם, מסוכם לפני כל פגישה."
+        },
+        "found": {
+          "title": "שימצאו אתכם",
+          "body": "אנשים שמחפשים עזרה יכולים למצוא אתכם."
+        },
+        "rates": {
+          "title": "התעריפים שלכם, השעות שלכם",
+          "body": "קבעו את התעריף ואת לוח הזמנים. ההכנסות נשארות אצלכם."
+        },
+        "verified": {
+          "title": "רשת מאומתת"
+        }
+      },
+      "how": {
+        "apply": {
+          "title": "הגשת בקשה",
+          "body": "ההסמכות והרקע שלכם. בערך 10 דקות."
+        },
+        "review": {
+          "title": "בדיקה",
+          "body": "אנחנו בודקים את הבקשה, בדרך כלל תוך 24 שעות."
+        },
+        "verify": {
+          "title": "אימות",
+          "body": "שיחה קצרה לאימות ההסמכות."
+        },
+        "start": {
+          "title": "התחלה",
+          "body": "פתחו את המסוף שלכם והזמינו לקוחות."
+        }
+      },
+      "needs": {
+        "licensed": "מטפל/ת, יועץ/ת או פסיכולוג/ית עם רישיון",
+        "credentials": "הסמכות ממוסד מוכר",
+        "experience": "ניסיון קליני של שנתיים לפחות",
+        "remote": "אפשרות להציע פגישות מרחוק"
+      },
+      "plans": {
+        "free": "עד 3 לקוחות",
+        "starter": "עד 10 לקוחות",
+        "pro": "לקוחות ללא הגבלה, תוכנית מנחים"
+      },
+      "kicker": "למטפלים",
+      "heroLead": "דעו איך עבר עליהם השבוע,",
+      "heroEm": "עוד לפני שהם מתיישבים.",
+      "heroSub": "לקוחות עושים צ'ק-אין בין הפגישות. אתם מקבלים סיכום של שתי דקות. אין שום דבר נוסף למלא.",
+      "heroNote": "הגשת הבקשה בחינם · בערך 10 דקות",
+      "whyKicker": "למה להצטרף",
+      "whyLead": "פחות ניירת,",
+      "whyEm": "לא יותר.",
+      "howKicker": "איך זה עובד",
+      "howLead": "מהגשת הבקשה",
+      "howEm": "ועד הלקוח הראשון",
+      "needsKicker": "מי יכולים להגיש",
+      "needsLead": "מה",
+      "needsEm": "תצטרכו",
+      "pricingKicker": "תמחור",
+      "pricingLead": "מתחילים בחינם.",
+      "pricingEm": "משדרגים כשגדלים.",
+      "everyPlan": "בכל תוכנית: מסוף מלא, כלים, מעקב התקדמות והכנה לפגישות בעזרת AI.",
+      "endTitle": "הקדישו את הזמן לטיפול, לא לניירת.",
+      "cta": "התחילו את הבקשה",
+      "perMonth": "לחודש",
+      "gbp": "המחירים בלירות שטרלינג (GBP). אפשר לבטל בכל עת."
     }
   },
   "questionnaireQuestions": {
@@ -650,7 +887,17 @@
     "thisWeek": "השבוע",
     "earlier": "מוקדם יותר",
     "dismiss": "סגירה",
-    "notificationSettings": "הגדרות התראות"
+    "notificationSettings": "הגדרות התראות",
+    "actions": {
+      "review": "בדיקה",
+      "start": "התחלה",
+      "reply": "תשובה",
+      "viewSession": "צפייה בפגישה"
+    },
+    "newCount": "{{count}} חדשות",
+    "noneNew": "אין שום דבר חדש",
+    "unread": "לא נקראו",
+    "swipeHint": "החליקו שמאלה כדי להסיר התראה"
   },
   "oauthCallback": {
     "completing": "משלימים את החיבור…",
@@ -875,9 +1122,77 @@
   "smartSearch": {
     "crisisBody": "אם ייתכן שהמצב שלך לא בטוח, אנשים אמיתיים יכולים לעזור עכשיו, בכל שעה.",
     "getHelp": "קבלו עזרה עכשיו",
-    "talkThera": "דברו על זה עם Thera"
+    "talkThera": "דברו על זה עם Thera",
+    "kindRead": "ספרייה",
+    "start": "התחלה",
+    "metaTitle": "חיפוש | Theralink",
+    "metaDescription": "מצאו את העזרה המתאימה למה שעובר עליכם.",
+    "kindMoment": "Moment",
+    "kindExercise": "תרגיל",
+    "theraDefault": "אפשר לדבר על משהו?",
+    "label": "מה קורה?",
+    "placeholder": "מה קורה?",
+    "clear": "ניקוי",
+    "emptyTitle": "ספרו לנו מה קורה",
+    "emptyBody": "במילים שלכם. אנחנו נמצא את המקום הטוב ביותר להתחיל ממנו.",
+    "try1": "קיבלתי הודעה מהאקס/ית",
+    "try2": "אני לא מצליח/ה לישון לפני המבחן",
+    "try3": "הבוס/ית צעקו עליי",
+    "try4": "אני מרגיש/ה לבד",
+    "crisisKicker": "אתם לא צריכים להתמודד עם זה לבד",
+    "crisisTitle": "בבקשה דברו עם אדם עכשיו",
+    "whenSafe": "כשתהיו בטוחים",
+    "reachOne": "לפנות לאדם אחד",
+    "reachOneWhy": "צעדים קצרים כדי לתת למישהו להיכנס.",
+    "startHere": "התחילו כאן",
+    "alsoFits": "עשוי להתאים גם",
+    "noneTitle": "עדיין אין משהו שמתאים בדיוק",
+    "noneBody": "צרו Moment בשביל זה: כתבו מה קורה וקבלו צעדים קצרים ומעשיים.",
+    "makeMoment": "יצירת הצעדים שלי",
+    "thinking": "מחפשים את ההתאמה הטובה ביותר…",
+    "notQuite": "לא בדיוק זה? צרו Moment משלכם",
+    "footnote": "ההתאמה היא לפי משמעות, לא לפי מילים מדויקות. שום דבר שאתם מקלידים לא נשמר."
   },
   "selfHarmHelpNote": {
-    "link": "קבלו עזרה עכשיו"
+    "link": "קבלו עזרה עכשיו",
+    "body": "תודה שסיפרתם לנו. מגיעה לכם תמיכה בזה."
+  },
+  "profileOverview": {
+    "back": "חזרה",
+    "focusAreas": "תחומי מיקוד",
+    "settings": "הגדרות",
+    "subscriptionDetail": "התוכנית שלכם",
+    "checkIns": "צ'ק-אינים",
+    "name": "שם"
+  },
+  "back": "חזרה",
+  "free": {
+    "back": "חזרה",
+    "yourPlan": "התוכנית שלכם"
+  },
+  "therapistSessionCard": {
+    "cancelTitle": "לבטל את הפגישה הזו?",
+    "minutes": "{{count}} דק'"
+  },
+  "invitationLink": {
+    "review": "בדיקה"
+  },
+  "concept": {
+    "navPricing": "תמחור"
+  },
+  "safetyPlan": {
+    "edit": "עריכה"
+  },
+  "getBack": {
+    "edit": "עריכה",
+    "thisWeek": "השבוע",
+    "worthKnowing": "כדאי לדעת",
+    "copy": "העתקה"
+  },
+  "savedNotice": {
+    "title": "נשמרו"
+  },
+  "copingPlan": {
+    "close": "סגירה"
   }
 }

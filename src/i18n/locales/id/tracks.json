@@ -30,14 +30,23 @@
       "boundaries": "Batasan",
       "grief": "Duka",
       "healthy-habits": "Kebiasaan sehat"
-    }
+    },
+    "themes": {
+      "more": "Lainnya"
+    },
+    "commonQuestions": "Pertanyaan umum",
+    "start": "Mulai",
+    "startHere": "Mulai di sini",
+    "saved": "Tersimpan"
   },
   "list": {
     "recommended": "Direkomendasikan untuk Anda",
     "allTracks": "Semua Lagu",
     "progress": "{{percent}}% selesai",
     "modules": "{{count}} modul",
-    "estimatedTime": "{{minutes}} mnt"
+    "estimatedTime": "{{minutes}} mnt",
+    "bug": "Laporkan masalah",
+    "organisation": "Organisasi"
   },
   "module": {
     "complete": "Selesaikan Modul",

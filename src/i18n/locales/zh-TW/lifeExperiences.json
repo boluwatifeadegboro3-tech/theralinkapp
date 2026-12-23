@@ -35,6 +35,22 @@
     "hidden_struggles": {
       "title": "隱藏的掙扎",
       "subtitle": "你一直埋藏在心底的事"
+    },
+    "anxiety_and_fear": {
+      "title": "焦慮與恐懼",
+      "subtitle": "讓你焦慮的事"
+    },
+    "health_and_body": {
+      "title": "健康與身體",
+      "subtitle": "身體如何影響你"
+    },
+    "habits_and_coping": {
+      "title": "習慣與因應",
+      "subtitle": "你想改變的因應方式"
+    },
+    "belonging_and_identity": {
+      "title": "歸屬與認同",
+      "subtitle": "你在世界上是誰"
     }
   },
   "items": {
@@ -129,6 +145,30 @@
     "alone_in_this": "我在這件事上感到孤單",
     "pretending_im_fine": "我在假裝自己沒事",
     "scared_to_be_judged": "我害怕被評判",
-    "thoughts_that_scare_me": "我有一些讓我害怕的想法"
+    "thoughts_that_scare_me": "我有一些讓我害怕的想法",
+    "panic_attacks": "我會恐慌發作",
+    "health_worries": "我很擔心自己的健康",
+    "social_situations_anxious": "社交場合讓我焦慮",
+    "on_edge_most_of_time": "我大部分時間都神經緊繃",
+    "avoid_what_scares_me": "我會逃避讓我害怕的事",
+    "afraid_something_bad": "我害怕會發生不好的事",
+    "long_term_illness_or_pain": "我長期患病或受疼痛困擾",
+    "body_working_against_me": "我覺得身體在跟我作對",
+    "recovering_from_illness": "我正在從疾病或受傷中復原",
+    "eating_hard_to_manage": "我覺得飲食很難控制",
+    "tired_all_the_time": "我總是很累",
+    "hormones_affecting_mood": "荷爾蒙或更年期正在影響我的心情",
+    "drinking_more_than_id_like": "我喝酒喝得比自己希望的多",
+    "cant_stop_scrolling": "我停不下滑手機",
+    "food_to_cope": "我用食物來應付情緒",
+    "habit_to_break": "我養成了一個想戒掉的習慣",
+    "keep_putting_off": "我一直拖延事情",
+    "hurt_myself_when_too_much": "事情太難承受時我會傷害自己",
+    "dont_belong_anywhere": "我覺得自己哪裡都不屬於",
+    "racism_or_discrimination": "我經歷過種族歧視或其他歧視",
+    "far_from_home": "我住得離家鄉或家人很遠",
+    "might_be_neurodivergent": "我覺得自己可能是神經多樣性族群（ADHD、自閉症）",
+    "diagnosed_adhd_or_autism": "我被診斷出有 ADHD 或自閉症",
+    "feel_different": "我覺得自己和身邊的人不一樣"
   }
 }

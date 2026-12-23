@@ -20,22 +20,22 @@
         "tools": {
           "thought-challenge": {
             "title": "Kwestionowanie myśli",
-            "description": "Rozpoznaj i przekształć negatywne wzorce myślowe",
+            "description": "Wychwyć niepomocną myśl i znajdź sprawiedliwszą",
             "time": "3–5 min"
           },
           "belief-examination": {
             "title": "Analiza przekonań",
-            "description": "Zakwestionuj surową samokrytykę i przekonania kluczowe",
+            "description": "Odpowiedz surowemu wewnętrznemu głosowi łagodniej",
             "time": "5 min"
           },
           "worry-tree": {
             "title": "Drzewo zmartwień",
-            "description": "Zdecyduj, czy zmartwienie wymaga działania, czy warto je odpuścić",
+            "description": "Zdecyduj, czy działać w sprawie zmartwienia, czy je puścić",
             "time": "3 min"
           },
           "exposure-ladder": {
             "title": "Drabina ekspozycji",
-            "description": "Mierz się z lękami krok po kroku, z bieżącym śledzeniem postępów",
+            "description": "Zmierz się z lękiem małymi, bezpiecznymi krokami",
             "time": "10 min"
           },
           "leaves-stream": {
@@ -47,6 +47,76 @@
             "title": "Przeformułowanie odrzucenia",
             "description": "Oddziel to, co się stało, od historii, którą sobie opowiadasz",
             "time": "5 min"
+          },
+          "park-the-worry": {
+            "title": "Zaparkuj zmartwienie",
+            "description": "Zapisz je i wybierz czas, by do niego wrócić",
+            "time": "3 min"
+          },
+          "test-a-worry": {
+            "title": "Sprawdź zmartwienie",
+            "description": "Zamień zmartwienie w mały test i zobacz, co się stanie",
+            "time": "6 min"
+          },
+          "ride-out-a-compulsion": {
+            "time": "6 min",
+            "title": "Przeczekaj kompulsję",
+            "description": "Odłóż lub pomiń kompulsję i zobacz, co się stanie"
+          },
+          "performance-prep": {
+            "time": "6 min",
+            "title": "Przed występem",
+            "description": "Przygotuj się do prezentacji, rozmowy lub egzaminu"
+          },
+          "looking-back": {
+            "time": "6 min",
+            "title": "Spojrzenie wstecz nowymi oczami",
+            "description": "Zobacz swoją przeszłość z dzisiejszą wiedzą"
+          },
+          "identity-reflection": {
+            "time": "6 min",
+            "title": "Kim jestem, w swoim tempie",
+            "description": "Odkrywaj, kim jesteś, bez terminu"
+          },
+          "faith-values": {
+            "time": "6 min",
+            "title": "Wiara i wartości",
+            "description": "Wątpliwości, pytania i to, co nadal ważne"
+          },
+          "living-with-illness": {
+            "time": "6 min",
+            "title": "Życie z chorobą",
+            "description": "Nie trać z oczu tego, co ważne"
+          },
+          "comparison-check": {
+            "title": "Gdy się porównujesz",
+            "description": "Kiedy ktoś wydaje się być przed Tobą",
+            "time": "4 min"
+          },
+          "rejection-check": {
+            "time": "4 min",
+            "title": "Czy to na pewno odrzucenie?",
+            "description": "Sprawdź fakty, gdy odrzucenie mocno boli"
+          },
+          "panic-record": {
+            "title": "Zapis ataku paniki",
+            "description": "Zrozum atak paniki",
+            "time": "5 min"
+          },
+          "health-worry-check": {
+            "time": "5 min",
+            "title": "Zmartwienie o zdrowie",
+            "description": "Przepracuj zmartwienie o zdrowie bez sprawdzania"
+          },
+          "after-social-event": {
+            "time": "5 min",
+            "title": "Po spotkaniu towarzyskim",
+            "description": "Uczciwe spojrzenie zamiast odtwarzania w kółko"
+          },
+          "body-checking": {
+            "time": "5 min",
+            "title": "Mniej sprawdzania ciała",
+            "description": "Mniej sprawdzania, porównywania i ukrywania"
           }
         }
       },
@@ -57,32 +127,32 @@
         "tools": {
           "breathing": {
             "title": "Regulacja oddechu",
-            "description": "Prowadzony oddech uspokajający układ nerwowy",
+            "description": "Powolne oddychanie, by uspokoić ciało",
             "time": "2–5 min"
           },
           "grounding": {
             "title": "Ćwiczenie uziemiające",
-            "description": "Metoda uziemienia zmysłowego 5-4-3-2-1",
+            "description": "Pięć zmysłów, by wrócić do tu i teraz",
             "time": "3 min"
           },
           "tipp": {
             "title": "Umiejętność TIPP",
-            "description": "Fizjologiczna technika DBT. szybko redukuje silne emocje",
+            "description": "Cztery szybkie sposoby, by szybko wyciszyć silne uczucie",
             "time": "5 min"
           },
           "urge-surfing": {
             "title": "Surfowanie na impulsie",
-            "description": "Przetrwaj silne pragnienia, nie działając pod ich wpływem",
+            "description": "Przeczekaj impuls, nie działając pod jego wpływem",
             "time": "15 min"
           },
           "safe-place": {
-            "title": "Wizualizacja bezpiecznego miejsca",
-            "description": "Zbuduj w wyobraźni bezpieczne miejsce na chwile przytłoczenia",
+            "title": "Bezpieczne miejsce",
+            "description": "Wyobraź sobie spokojne miejsce, do którego możesz wracać",
             "time": "5 min"
           },
           "self-soothing": {
             "title": "Zestaw do samo-ukojenia",
-            "description": "Spersonalizowane menu radzenia sobie oparte na 5 zmysłach na chwile napięcia",
+            "description": "Twoja lista pocieszeń dla każdego zmysłu",
             "time": "5 min"
           },
           "opposite-action": {
@@ -92,8 +162,93 @@
           },
           "vagus-reset": {
             "title": "Reset ciała",
-            "description": "Powolne wydechy, nucenie i orientacja, by uspokoić układ nerwowy",
+            "description": "Powolne oddechy, mruczenie i rozglądanie się, by uspokoić ciało",
             "time": "3 min"
+          },
+          "needs-you-missed": {
+            "time": "6 min",
+            "title": "Czego było mi wtedy trzeba",
+            "description": "Połącz silną reakcję z potrzebą z dorastania"
+          },
+          "know-your-window": {
+            "time": "6 min",
+            "title": "Poznaj swoje okno tolerancji",
+            "description": "Rozpoznaj swoje sygnały przeciążenia i wycofania"
+          },
+          "fertility-care-plan": {
+            "time": "6 min",
+            "title": "Troska o siebie w staraniach o płodność",
+            "description": "Plan na trudne chwile podczas starań o dziecko"
+          },
+          "grief-and-life": {
+            "time": "6 min",
+            "title": "Żałoba i życie obok niej",
+            "description": "Czas na pamięć i czas na odbudowę"
+          },
+          "contact-decision": {
+            "time": "6 min",
+            "title": "Decyzja o kontakcie",
+            "description": "Jaki kontakt z rodziną jest dla Ciebie dobry"
+          },
+          "between-cultures": {
+            "time": "6 min",
+            "title": "Między dwiema kulturami",
+            "description": "Co chcesz zachować z każdej z nich"
+          },
+          "after-racism": {
+            "time": "6 min",
+            "title": "Po doświadczeniu rasizmu",
+            "description": "Co się stało i czego potrzebujesz"
+          },
+          "kind-to-yourself": {
+            "time": "4 min",
+            "title": "Życzliwość dla siebie",
+            "description": "Mów do siebie jak do przyjaciela"
+          },
+          "repair-with-child": {
+            "time": "4 min",
+            "title": "Naprawa relacji z dzieckiem",
+            "description": "Wróćcie do siebie po trudnej chwili"
+          },
+          "under-the-anger": {
+            "time": "5 min",
+            "title": "Co kryje się pod złością",
+            "description": "Znajdź cichsze uczucie i to, czego potrzebujesz"
+          },
+          "coming-back-to-now": {
+            "time": "5 min",
+            "title": "Powrót do teraz",
+            "description": "Plan na poczucie oddalenia lub nierealności"
+          },
+          "co-parenting-message": {
+            "time": "5 min",
+            "title": "Wiadomość do drugiego rodzica",
+            "description": "Spokojna, jasna wiadomość do drugiego rodzica Twojego dziecka"
+          },
+          "butterfly-tap": {
+            "title": "Motyli uścisk",
+            "description": "Powolne, naprzemienne stukanie, by uspokoić niespokojne ciało",
+            "time": "2 min"
+          },
+          "after-betrayal": {
+            "title": "Po zdradzie",
+            "description": "Uporządkuj, co wiesz, czego potrzebujesz i co może poczekać",
+            "time": "7 min"
+          },
+          "before-goodbye": {
+            "time": "7 min",
+            "title": "Przed pożegnaniem",
+            "description": "Co powiedzieć i zrobić, gdy ktoś jest ciężko chory"
+          },
+          "coming-out-plan": {
+            "time": "7 min",
+            "title": "Powiedzieć komuś, kim jestem",
+            "description": "Czy, komu i jak, bezpiecznie"
+          },
+          "carrying-what-happened": {
+            "title": "Dźwigając to, co się stało",
+            "description": "Wina, odpowiedzialność i jeden krok ku naprawie",
+            "time": "8 min"
           }
         }
       },
@@ -104,27 +259,27 @@
         "tools": {
           "behaviour-log": {
             "title": "Dziennik zachowań",
-            "description": "Zaplanuj aktywności, które dają przyjemność i poczucie sprawstwa",
+            "description": "Zaplanuj drobne aktywności, które poprawiają nastrój",
             "time": "5 min"
           },
           "rumination-timer": {
-            "title": "Minutnik ruminacji",
-            "description": "Ogranicz nadmierne rozmyślanie do konkretnego okna czasowego, a potem przekieruj uwagę",
+            "title": "Minutnik na gonitwę myśli",
+            "description": "Daj rozmyślaniu krótki limit czasu, a potem idź dalej",
             "time": "10 min"
           },
           "trigger-tracker": {
             "title": "Śledzenie wyzwalaczy",
-            "description": "Zapisuj wyzwalacze, emocje i reakcje. dostrzegaj wzorce w czasie",
+            "description": "Zanotuj, co Cię poruszyło, i zauważaj wzorce",
             "time": "3 min"
           },
           "energy-audit": {
             "title": "Audyt energii",
-            "description": "Zmapuj, co codziennie odbiera Ci energię, a co ją przywraca",
+            "description": "Zobacz, co zabiera Ci energię, a co ją uzupełnia",
             "time": "5 min"
           },
           "boundary-builder": {
             "title": "Budowanie granic",
-            "description": "Określ, ćwicz i śledź swoje osobiste granice",
+            "description": "Ustal swoją granicę i przećwicz, jak ją powiedzieć",
             "time": "8 min"
           },
           "joy-menu": {
@@ -138,7 +293,119 @@
             "time": "3 min"
           },
           "relapse-plan": {
-            "title": "Plan zapobiegania nawrotom"
+            "title": "Plan zapobiegania nawrotom",
+            "time": "8 min",
+            "description": "Chroń zmiany, które wprowadzasz"
+          },
+          "three-good-things": {
+            "time": "3 min",
+            "title": "Trzy dobre rzeczy",
+            "description": "Zakończ dzień, zauważając, co poszło dobrze"
+          },
+          "cycle-mood-diary": {
+            "time": "3 min",
+            "title": "Dzienniczek cyklu i nastroju",
+            "description": "Zauważaj wzorce, którymi możesz się podzielić z lekarzem"
+          },
+          "energy-and-masking": {
+            "time": "6 min",
+            "title": "Mapa energii i maskowania",
+            "description": "Zobacz, co zabiera, a co uzupełnia Twoją energię"
+          },
+          "prepare-for-appointment": {
+            "time": "6 min",
+            "title": "Przed wizytą",
+            "description": "Poczuj więcej kontroli przed wizytą u lekarza"
+          },
+          "after-job-loss": {
+            "time": "6 min",
+            "title": "Po utracie pracy",
+            "description": "Uczucia, pieniądze, rytm dnia i następne kroki"
+          },
+          "sensory-profile": {
+            "time": "6 min",
+            "title": "Mój profil sensoryczny",
+            "description": "Co Cię wyczerpuje i co pomaga"
+          },
+          "adjustments-plan": {
+            "time": "6 min",
+            "title": "Potrzebne mi dostosowania",
+            "description": "Co pomogłoby w pracy lub nauce i jak o to poprosić"
+          },
+          "gambling-barriers": {
+            "time": "6 min",
+            "title": "Bariery przed hazardem",
+            "description": "Wprowadź czas i dystans między impuls a zakład"
+          },
+          "ed-support-plan": {
+            "time": "6 min",
+            "title": "Plan wsparcia przy zaburzeniach odżywiania",
+            "description": "Komu powiedzieć i jak uzyskać pomoc"
+          },
+          "regular-eating": {
+            "time": "6 min",
+            "title": "Plan regularnych posiłków",
+            "description": "Pory, nie ilości, by przerwać cykl objadania się"
+          },
+          "pacing-plan": {
+            "time": "6 min",
+            "title": "Gospodarowanie energią",
+            "description": "Równe dni zamiast zrywów i załamań"
+          },
+          "reach-out": {
+            "time": "4 min",
+            "title": "Odezwij się",
+            "description": "Napisz szkic krótkiej, niezobowiązującej wiadomości do kogoś"
+          },
+          "new-parent-check": {
+            "time": "4 min",
+            "title": "Check-in dla świeżo upieczonych rodziców",
+            "description": "Jak naprawdę się masz od narodzin dziecka"
+          },
+          "one-small-win": {
+            "time": "5 min",
+            "title": "Jeden mały sukces",
+            "description": "Zmniejsz dzień utknięcia do jednego pięciominutowego zadania"
+          },
+          "adhd-day-setup": {
+            "time": "5 min",
+            "title": "Ułóż dzień po swojemu",
+            "description": "Zaplanuj dzień dopasowany do tego, jak działa Twoja uwaga"
+          },
+          "carer-load": {
+            "time": "5 min",
+            "title": "To, co dźwigam",
+            "description": "Zobacz, ile robisz jako osoba opiekująca się, i podziel się częścią"
+          },
+          "screen-reset": {
+            "time": "5 min",
+            "title": "Reset od ekranu",
+            "description": "Ułatw sobie odkładanie telefonu"
+          },
+          "new-food-steps": {
+            "time": "5 min",
+            "title": "Próbowanie nowego jedzenia",
+            "description": "Małe kroki, zaczynając od potraw, które dają poczucie bezpieczeństwa"
+          },
+          "drinking-check": {
+            "time": "7 min",
+            "title": "Przyjrzyj się swojemu piciu",
+            "description": "Ustal cel i plan na ryzykowne momenty"
+          },
+          "loved-one-uses": {
+            "time": "7 min",
+            "title": "Gdy bliska osoba bierze",
+            "description": "Granice, dbanie o siebie i co powiedzieć"
+          },
+          "solve-one-problem": {
+            "time": "8 min",
+            "title": "Rozwiąż jeden problem",
+            "description": "Możliwości, a potem jeden pierwszy krok na dziś"
+          },
+          "letter-someone-you-miss": {
+            "title": "List do kogoś, za kim tęsknisz",
+            "description": "Powiedz to, co zostało niewypowiedziane. Nigdy nie zostanie wysłany.",
+            "time": "10 min"
           }
         }
       },
@@ -149,27 +416,27 @@
         "tools": {
           "anxiety-cycle": {
             "title": "Cykl lęku",
-            "description": "Zrozum pętlę wyzwalacz → unikanie → wzmocnienie",
+            "description": "Jak unikanie lęku go podtrzymuje",
             "time": "3 min"
           },
           "cognitive-distortions": {
             "title": "Zniekształcenia poznawcze",
-            "description": "10 typowych pułapek myślowych z przykładami i sposobami radzenia sobie",
+            "description": "10 częstych pułapek myślenia i jak je zauważać",
             "time": "5 min"
           },
           "stress-response": {
             "title": "Reakcja na stres",
-            "description": "Wyjaśnienie walki, ucieczki, zamrożenia i przypodobania się",
+            "description": "Walka, ucieczka, zamrożenie i uległość w prostych słowach",
             "time": "3 min"
           },
           "attachment-styles": {
             "title": "Style przywiązania",
-            "description": "Wzorce bezpieczny, lękowy, unikający i zdezorganizowany",
+            "description": "Jak wczesne więzi kształtują to, jak dziś budujesz relacje",
             "time": "4 min"
           },
           "window-of-tolerance": {
             "title": "Okno tolerancji",
-            "description": "Strefy hiper- i hipopobudzenia oraz sposoby na utrzymanie regulacji",
+            "description": "Zauważ, kiedy napięcie jest zbyt duże albo następuje wycofanie",
             "time": "3 min"
           }
         }
@@ -181,12 +448,12 @@
         "tools": {
           "habit-tracker": {
             "title": "Śledzenie nawyków",
-            "description": "Śledź codzienne nawyki za pomocą tygodniowej siatki realizacji",
+            "description": "Odhaczaj małe codzienne nawyki w ciągu tygodnia",
             "time": "2 min"
           },
           "micro-goals": {
-            "title": "Cele w mikrokrokach",
-            "description": "Podziel cele na małe kroki. śledź swoje postępy",
+            "title": "Małe kroki",
+            "description": "Podziel cel na małe kroki",
             "time": "5 min"
           },
           "values-compass": {
@@ -207,14 +474,29 @@
         "info": "Ustrukturyzowane plany bezpieczeństwa na chwile kryzysu i zapobieganie nawrotom. najlepiej opracować je wspólnie z terapeutą.",
         "tools": {
           "crisis-plan": {
-            "title": "Plan radzenia sobie w kryzysie",
-            "description": "Plan bezpieczeństwa Stanleya-Browna. ustrukturyzowane wsparcie kryzysowe",
+            "title": "Plan bezpieczeństwa",
+            "description": "Twoje kroki i osoby na bardzo trudne momenty",
             "time": "15 min"
           },
           "relapse-prevention": {
             "title": "Plan zapobiegania nawrotom",
-            "description": "Rozpoznaj wyzwalacze, sygnały ostrzegawcze i strategie radzenia sobie",
+            "description": "Poznaj swoje sygnały ostrzegawcze i to, co pomaga",
             "time": "10 min"
+          },
+          "urge-plan": {
+            "time": "6 min",
+            "title": "Gdy przychodzi impuls",
+            "description": "Czego spróbować i z kim się skontaktować"
+          },
+          "ask-someone": {
+            "time": "5 min",
+            "title": "Pytanie kogoś, czy wszystko w porządku",
+            "description": "Przygotuj się, by zapytać, i pomóż tej osobie znaleźć wsparcie"
+          },
+          "early-warning-signs": {
+            "time": "7 min",
+            "title": "Moje wczesne sygnały ostrzegawcze",
+            "description": "Wychwyć zmiany wcześnie i wiedz, co robić"
           }
         }
       },
@@ -225,33 +507,38 @@
         "tools": {
           "session-prep": {
             "title": "Przygotowanie do sesji",
-            "description": "Przygotuj notatki na kolejną sesję terapeutyczną. terapeuta może je zobaczyć",
+            "description": "Notatki na następną sesję. Twój terapeuta może je widzieć",
             "time": "5 min"
           },
           "weekly-reflection": {
             "title": "Refleksja tygodniowa",
-            "description": "Trzy pytania, by świadomie zamknąć tydzień",
+            "description": "Trzy pytania na zamknięcie tygodnia",
             "time": "5 min"
           },
           "worry-time": {
-            "title": "Planer czasu na zmartwienia",
-            "description": "Ogranicz zmartwienia do wyznaczonego okna czasowego, by nie przejęły kontroli",
+            "title": "Czas na zmartwienia",
+            "description": "Ustal krótką codzienną porę na martwienie się",
             "time": "5 min"
           },
           "change-readiness": {
             "title": "Gotowość do zmiany",
-            "description": "Rozpoznaj swój etap zmiany i to, co popycha Cię naprzód",
+            "description": "Zobacz, na jakim etapie zmiany jesteś i co pomoże dalej",
             "time": "10 min"
           },
           "communication-templates": {
             "title": "Skrypty komunikacyjne",
-            "description": "Gotowe skrypty do trudnych rozmów",
+            "description": "Słowa na trudne rozmowy",
             "time": "5 min"
           },
           "social-confidence": {
-            "title": "Śledzenie pewności siebie w kontaktach społecznych",
-            "description": "Wyznaczaj i śledź małe wyzwania ekspozycji społecznej",
+            "title": "Pewność w kontaktach",
+            "description": "Małe wyzwania towarzyskie budujące pewność siebie",
             "time": "5 min"
+          },
+          "ask-for-what-you-need": {
+            "time": "6 min",
+            "title": "Poproś o to, czego potrzebujesz",
+            "description": "Ułóż jasną, życzliwą prośbę lub odmowę"
           }
         }
       },
@@ -262,17 +549,17 @@
         "tools": {
           "reset": {
             "title": "2-minutowy reset",
-            "description": "Szybkie uspokojenie. połączenie oddechu i uziemienia",
+            "description": "Oddech i uziemienie w dwie minuty",
             "time": "2 min"
           },
           "focus-block": {
             "title": "Blok skupienia",
-            "description": "Głęboka praca w stylu Pomodoro z dziennikiem rozproszeń",
-            "time": "Pomodoro"
+            "description": "Odmierzony blok pracy z krótkimi przerwami",
+            "time": "25 min"
           },
           "burnout-check": {
-            "title": "Diagnostyka wypalenia",
-            "description": "Zmierz wypalenie w 3 wymiarach klinicznych",
+            "title": "Test wypalenia",
+            "description": "Sprawdź poziom wyczerpania w trzech obszarach",
             "time": "5 min"
           },
           "overwhelm-reset": {
@@ -356,10 +643,109 @@
             "time": "3 min"
           },
           "sensory-reset": {
-            "title": "Za dużo hałasu lub światła"
+            "title": "Za dużo hałasu lub światła",
+            "time": "3 min",
+            "description": "Ogranicz bodźce i wycisz się, gdy wszystko jest za głośne"
           },
           "cant-sleep-settle": {
-            "title": "Wyciszenie przed snem"
+            "title": "Wyciszenie przed snem",
+            "time": "5 min",
+            "description": "Wycisz zajętą głowę, gdy nie możesz zasnąć"
+          },
+          "pressure-feeling-stuck": {
+            "title": "Poczucie utknięcia",
+            "description": "Rusz się trochę i znajdź następny krok",
+            "time": "3 min"
+          },
+          "pressure-starting-again": {
+            "title": "Zaczynanie od nowa",
+            "description": "Podnieś się po potknięciu, z życzliwością dla siebie",
+            "time": "3 min"
+          },
+          "pressure-not-enough": {
+            "title": "Poczucie, że robię za mało",
+            "description": "Policz, co już zrobione, i ustal, ile na dziś wystarczy",
+            "time": "3 min"
+          },
+          "pressure-all-or-nothing": {
+            "title": "Myślenie „wszystko albo nic”",
+            "description": "Znajdź drogę pośrodku, między „idealnie” a „bez sensu”",
+            "time": "3 min"
+          },
+          "pressure-control-everything": {
+            "title": "Próby kontrolowania wszystkiego",
+            "description": "Oddziel to, na co masz wpływ, od tego, co można zostawić",
+            "time": "3 min"
+          },
+          "pressure-fear-of-failure": {
+            "description": "Ucisz lęk i zrób jeden malutki, odważny krok",
+            "time": "3 min",
+            "title": "Lęk przed porażką"
+          },
+          "pressure-rest-guilt": {
+            "description": "Daj sobie prawo do prawdziwego odpoczynku",
+            "time": "3 min",
+            "title": "Odpoczynek bez poczucia winy"
+          },
+          "pressure-disappointing-people": {
+            "description": "Ukój zmartwienie i wybierz, co naprawdę należy do Ciebie",
+            "time": "3 min",
+            "title": "Lęk przed rozczarowaniem innych"
+          },
+          "pressure-too-hard-on-yourself": {
+            "description": "Odpowiedz wewnętrznemu krytykowi tak, jak przyjacielowi",
+            "time": "3 min",
+            "title": "Zbytnia surowość wobec siebie"
+          },
+          "pressure-overthinking-exhaustion": {
+            "description": "Daj zajętej głowie miejsce, by coś odłożyć",
+            "time": "3 min",
+            "title": "Zmęczenie nadmiernym myśleniem"
+          },
+          "pressure-asking-for-help": {
+            "description": "Wybierz, kogo poprosić, i słowa, których użyjesz",
+            "time": "3 min",
+            "title": "Trudność z proszeniem o pomoc"
+          },
+          "pressure-life-figured-out": {
+            "description": "Zmniejsz presję terminów i znajdź następny krok",
+            "time": "3 min",
+            "title": "Presja, by mieć życie poukładane"
+          },
+          "panic-reset": {
+            "time": "3 min",
+            "title": "Reset przy panice",
+            "description": "Spowolnij falę paniki rytmicznym oddechem i spokojnymi słowami"
+          },
+          "racing-heart-reset": {
+            "time": "3 min",
+            "title": "Reset przy szybkim biciu serca",
+            "description": "Krok po kroku uspokój kołaczące serce"
+          },
+          "restless-release": {
+            "time": "3 min",
+            "title": "Uwolnij niepokój z ciała",
+            "description": "Bezpiecznie rozładuj niespokojną energię z ciała"
+          },
+          "pressure-saying-no": {
+            "time": "3 min",
+            "title": "Życzliwa odmowa",
+            "description": "Znajdź słowa, by chronić swój czas"
+          },
+          "message-ex-pause": {
+            "time": "4 min",
+            "title": "Zanim napiszesz do byłego partnera",
+            "description": "Zatrzymaj impuls i napisz to tam, skąd nic nie zostanie wysłane"
+          },
+          "ex-on-my-mind": {
+            "time": "4 min",
+            "title": "Gdy ta osoba siedzi Ci w głowie",
+            "description": "Daj myślom ich czas, a potem wróć do dzisiaj"
+          },
+          "anger-cool-down": {
+            "title": "Ostudź złość",
+            "description": "Pozwól fali złości minąć, zanim pod jej wpływem coś zrobisz",
+            "time": "90 s"
           }
         }
       },
@@ -370,27 +756,27 @@
         "tools": {
           "phq9": {
             "title": "PHQ-9. Depresja",
-            "description": "Złoty standard przesiewowej oceny nasilenia depresji, 9 pozycji",
+            "description": "Sprawdza obniżony nastrój, zmęczenie i utratę zainteresowań w ostatnich dwóch tygodniach. Pozwala zobaczyć, czy ciężkie okresy mijają.",
             "time": "2–3 min"
           },
           "gad7": {
             "title": "GAD-7. Lęk",
-            "description": "Zwalidowana 7-pozycyjna miara nasilenia lęku",
+            "description": "Sprawdza zamartwianie się, napięcie i poczucie rozdrażnienia w ostatnich dwóch tygodniach. Pozwala śledzić lęk w czasie.",
             "time": "2 min"
           },
           "who5": {
             "title": "WHO-5. Dobrostan",
-            "description": "Wskaźnik pozytywnego dobrostanu. wyższy wynik = lepiej",
+            "description": "Pięć szybkich pytań o spokój, energię i zainteresowanie codziennym życiem. Dobre regularne sprawdzenie. Wyższy wynik jest lepszy.",
             "time": "2 min"
           },
           "dass21": {
             "title": "DASS-21. Depresja, lęk i stres",
-            "description": "Trzy podskale w jednej, kompleksowej ocenie",
+            "description": "Głębsze spojrzenie, gdy stres, obniżony nastrój i napięcie mieszają się ze sobą. Daje osobny wynik dla każdego z nich.",
             "time": "5 min"
           },
           "assessment-history": {
             "title": "Zobacz historię ocen",
-            "description": "Przejrzyj wcześniejsze wyniki i śledź swoje postępy w czasie",
+            "description": "Zobacz wcześniejsze wyniki obok siebie, by zauważyć, co się zmieniło.",
             "time": ""
           }
         }
@@ -434,8 +820,8 @@
       },
       "check-in-self": {
         "label": "Sprawdzenie siebie",
-        "subtitle": "Krótkie, zwalidowane oceny",
-        "info": "Szybkie oceny kliniczne, takie jak PHQ-9 i GAD-7, do śledzenia swojego stanu w czasie."
+        "subtitle": "Krótkie zestawy pytań, by śledzić, jak się masz w czasie",
+        "info": "To standardowe kwestionariusze, nie diagnoza. Wybierz ten, który pasuje do tego, co chcesz obserwować, i powtarzaj go co parę tygodni, aby widzieć zmiany."
       },
       "sleep-difficulties": {
         "label": "Problemy ze snem",
@@ -443,11 +829,22 @@
         "info": "Krótka wieczorna lista kontrolna oparta na zwyczajach stojących za najskuteczniejszym niefarmakologicznym podejściem do problemów ze snem."
       },
       "rejection": {
-        "label": "Radzenie sobie z odrzuceniem",
+        "label": "Odrzucenie i złamane serce",
         "subtitle": "Ból jest prawdziwy, historia nie zawsze",
         "info": "Oddziel to, co naprawdę się stało, od historii, którą twój umysł opowiada o jej znaczeniu."
       }
-    }
+    },
+    "assignmentKind": {
+      "moment": "Chwila",
+      "practice": "Ćwiczenie",
+      "writing": "Teksty",
+      "link": "Link",
+      "read": "Czytanie",
+      "checkup": "Przegląd",
+      "course": "Kurs"
+    },
+    "backTo": "Wróć do: {{section}}",
+    "unsavedWhat": "to, co jest napisane w tym ćwiczeniu"
   },
   "habitTracker": {
     "title": "Śledzenie nawyków",
@@ -458,13 +855,16 @@
     "habitAdded": "Nawyk dodany",
     "habitRemoved": "Nawyk usunięty",
     "toastSaveFailedTitle": "Nie udało się zapisać tej zmiany",
-    "howToSummary": "Śledź małe codzienne nawyki i obserwuj, jak twoja regularność buduje się w ciągu tygodnia — siatka sprawia, że twoja seria jest widoczna, dzięki czemu łatwiej jest kontynuować.",
+    "howToSummary": "Odhaczaj małe codzienne nawyki. Siatka pokazuje Twój tydzień na pierwszy rzut oka.",
     "howToSteps": [
       "Dodaj nawyk, który chcesz zbudować — zachowaj go małym i konkretnym.",
       "Dotknij pola dnia każdym razem, gdy go wykonujesz.",
       "Spójrz na cały tydzień, aby zobaczyć swój wzorzec, nie tylko dzisiaj.",
       "Usuń nawyk w każdej chwili, gdy już nie odpowiada twoim potrzebom."
-    ]
+    ],
+    "addHabitAriaLabel": "Dodaj nawyk",
+    "removeHabitAriaLabel": "Usuń {{name}}",
+    "toggleDayAriaLabel": "{{habit}}: {{day}}"
   },
   "microTaskGoals": {
     "title": "Cele w mikro-zadaniach",
@@ -473,13 +873,17 @@
     "taskPlaceholder": "Dodaj mikro-zadanie...",
     "emptyState": "Stwórz swój pierwszy cel, by zacząć",
     "goalCompleted": "Cel ukończony!",
-    "howToSummary": "Podziel większy cel na małe zadania, które możesz faktycznie odhaczyć — rozmach pochodzi z kończenia małych rzeczy, nie z rozmiaru celu.",
+    "howToSummary": "Podziel cel na małe zadania do odhaczenia. Kończenie drobnych rzeczy nadaje rozpędu.",
     "howToSteps": [
       "Nazwij cel, nad którym pracujesz.",
       "Podziel go na kilka małych, konkretnych zadań — wystarczająco małych, by zakończyć je za jednym razem.",
       "Odhaczaj zadania w miarę ich wykonywania i obserwuj, jak wypełnia się pasek postępu.",
       "Dodawaj kolejne zadania, gdy cel się rozwija; można dostosowywać w trakcie."
-    ]
+    ],
+    "addGoalAriaLabel": "Dodaj cel",
+    "goalProgressAriaLabel": "Postęp: {{goal}}",
+    "deleteGoalAriaLabel": "Usuń {{goal}}",
+    "addTaskAriaLabel": "Dodaj zadanie"
   },
   "exposureLadder": {
     "title": "Drabina ekspozycji",
@@ -504,7 +908,7 @@
     "added": "Dodano do Twojej drabiny",
     "greatProgress": "Świetny postęp!",
     "everyAttempt": "Każda próba buduje siłę",
-    "cancel": "Anuluj",
+    "cancel": "Wróć",
     "toastAddFailedTitle": "Nie udało się dodać elementu",
     "toastRecordFailedTitle": "Nie udało się zarejestrować próby",
     "toastDeleteFailedTitle": "Usuwanie nie powiodło się"
@@ -525,7 +929,7 @@
     "saveComplete": "Zapisz i zakończ",
     "howItWorks": "Jak to działa",
     "toastSaveFailedTitle": "Zapisywanie nie powiodło się",
-    "howToSummary": "Kiedy niespokojna myśl wydaje się przytłaczająca, to narzędzie prowadzi Cię przez obiektywne jej badanie — znajdowanie dowodów za i przeciw — aby rozwinąć bardziej zrównoważoną perspektywę.",
+    "howToSummary": "Przyjrzyj się dowodom za i przeciw myśli, a potem znajdź bardziej wyważoną.",
     "howToSteps": [
       "Zapisz sytuację i automatyczną myśl dokładnie tak, jak się pojawiła.",
       "Nazwij emocję i określ, jak intensywna była.",
@@ -545,8 +949,8 @@
     "thoughtLabel": "Myśl:",
     "balancedLabel": "Zrównoważona myśl:",
     "back": "Wstecz",
-    "cancel": "Anuluj",
-    "cancelConfirmDescription": "To, co dotąd napisałeś/aś — sytuacja, myśl, dowody — zostanie utracone. Tego nie można cofnąć.",
+    "cancel": "Wróć",
+    "cancelConfirmDescription": "To, co już napisane, przepadnie. Tej czynności nie można cofnąć.",
     "cancelConfirmDiscard": "Odrzuć",
     "cancelConfirmKeepGoing": "Kontynuuj",
     "cancelConfirmTitle": "Odrzucić to podważenie myśli?",
@@ -587,7 +991,8 @@
       "Zawstydzony",
       "Samotny",
       "Przestraszony"
-    ]
+    ],
+    "startOver": "Zacznij od nowa"
   },
   "worryTimeScheduler": {
     "title": "Planer czasu na zmartwienia",
@@ -606,7 +1011,7 @@
     "processTitle": "Przetwórz to zmartwienie",
     "whatDecided": "Co ustaliłeś/aś lub uświadomiłeś/aś sobie?",
     "markProcessed": "Oznacz jako przetworzone",
-    "cancel": "Anuluj",
+    "cancel": "Wróć",
     "parkWorryBtn": "Odłóż zmartwienie",
     "pendingCount": "Oczekujące ({{count}})",
     "addedOn": "Dodano {{date}}",
@@ -621,7 +1026,7 @@
     "revisitAt": "Wróć do tego {{date}}",
     "notUntil": "Nie wcześniej niż {{date}} — możesz to przetworzyć wcześniej, jeśli potrzebujesz.",
     "toastSaveFailedTitle": "Nie udało się tego zapisać",
-    "howToSummary": "Zamiast odpychać zmartwienie lub w nim utkwić, odłóż je na konkretny moment. To daje umysłowi pozwolenie na zatrzymanie się teraz, wiedząc, że wrócisz do niego.",
+    "howToSummary": "Zaparkuj zmartwienie na ustaloną porę. Głowa może teraz odpuścić, wiedząc, że do niego wrócisz.",
     "howToSteps": [
       "Napisz zmartwienie i wybierz, kiedy do niego wrócisz.",
       "Odpuść je, aż nadejdzie ten czas — już go zaplanowałeś.",
@@ -648,7 +1053,12 @@
       "Zapisz dzisiejszy przegląd, aby zobaczyć swój bilans energii.",
       "Wracaj codziennie, aby zauważyć wzorce tego, co wyczerpuje lub pomaga Twojej energii."
     ],
-    "energyBalance": "Bilans energii"
+    "energyBalance": "Bilans energii",
+    "balanceDescLow": "To, co dziś zabiera energię, wyraźnie przeważa nad tym, co ją daje. Wygląda to na dzień, który wymaga prawdziwej regeneracji, a nie tylko spokojniejszej godziny między zadaniami.",
+    "balanceDescDeficit": "Masz dziś lekki deficyt. Jeszcze kilka małych zastrzyków energii może przywrócić równowagę przed jutrem.",
+    "balanceDescGood": "To, co daje energię, dorównuje dziś temu, co ją zabiera, lub przeważa. To znak, że to tempo da się utrzymać.",
+    "addDrainAriaLabel": "Dodaj to, co zabiera energię",
+    "addGainAriaLabel": "Dodaj to, co daje energię"
   },
   "behavioralActivation": {
     "title": "Dziennik aktywacji behawioralnej",
@@ -689,11 +1099,11 @@
     "pleasureHint": "Jak bardzo było to przyjemne?",
     "masteryHint": "Jak bardzo czujesz się spełniony/a?",
     "toastSaveFailedTitle": "Nie udało się tego zapisać",
-    "howToSummary": "Aktywacja behawioralna zwalcza niski nastrój poprzez planowanie czynności, które dają przyjemność lub poczucie osiągnięcia — zanim jeszcze poczujesz motywację do ich wykonania.",
+    "howToSummary": "Zaplanuj drobne aktywności, które dają przyjemność lub poczucie osiągnięcia. Zrób je, zanim przyjdzie motywacja.",
     "howToSteps": [
       "Wybierz czynność z szybkich propozycji albo dodaj własną — nawet mała rzecz się liczy.",
       "Wykonaj czynność nawet bez motywacji — działanie zwykle wyprzedza motywację, a nie odwrotnie.",
-      "Potem oceń, ile przyjemności i satysfakcji dała ci ta czynność — to buduje realny dowód tego, co pomaga.",
+      "Potem oceń, jak bardzo to pomogło. Z czasem zobaczysz, co u Ciebie działa.",
       "Sprawdź listę zrealizowanych czynności, gdy brakuje ci pomysłów."
     ]
   },
@@ -711,14 +1121,15 @@
     "distractions": "Rozproszenia",
     "toastSavedTitle": "Blok skupienia zapisany",
     "toastSaveFailedTitle": "Nie udało się zapisać",
-    "howToSummary": "Wybierz jedno zadanie i blok czasu, a potem chroń ten czas. Rozpraszacze są zapisywane, a nie realizowane, więc nie wyciągają cię ze stanu skupienia.",
+    "howToSummary": "Wybierz jedno zadanie i blok czasu. Rozpraszacze zapisuj, zamiast za nimi iść.",
     "howToSteps": [
       "Nazwij jedyne zadanie, na którym się skoncentrujesz, i wybierz czas trwania.",
       "Uruchom blok i pracuj tylko nad tym zadaniem.",
       "Gdy coś cię rozprasza, zapisz to w łapaczu, zamiast przerywać, by się tym zająć.",
       "Na końcu oceń swoje skupienie i zanotuj, co udało się zrobić."
     ],
-    "durationLabel": "Czas trwania"
+    "durationLabel": "Czas trwania",
+    "logDistractionAriaLabel": "Zapisz rozproszenie"
   },
   "ruminationTimer": {
     "title": "Stoper rozmyślań",
@@ -731,10 +1142,10 @@
     "sessionSavedDesc": "Budujesz zdrowsze wzorce myślenia.",
     "insightPlaceholder": "Zyskałeś/aś jakieś spostrzeżenia? Czy to zmartwienie jest możliwe do rozwiązania?",
     "thoughtPlaceholder": "Zapisz, co masz na myśli...",
-    "howToSummary": "Pozwól sobie przemyśleć zmartwienie — ale tylko w wyznaczonym czasie. To ogranicza rozmyślanie, zamiast pozwolić mu zdominować cały dzień.",
+    "howToSummary": "Daj zmartwieniu ustalony czas. Gdy minutnik się skończy, wróć do swojego dnia.",
     "howToSteps": [
       "Nazwij konkretną myśl lub zmartwienie, na którym chcesz się skupić.",
-      "Uruchom minutnik i pozwól sobie w pełni je przemyśleć — bez oceniania, bez rozwiązywania, tylko myślenie.",
+      "Włącz minutnik i przemyśl sprawę. Bez oceniania, bez rozwiązywania.",
       "Gdy czas się skończy, zatrzymaj się i zapisz wszelkie wnioski przed przejściem dalej.",
       "Jeśli zmartwienie wróci później, przypomnij sobie, że już poświęciłeś mu jego czas."
     ],
@@ -790,7 +1201,7 @@
         "description": "Ustal konkretny czas, by wrócić do tego zmartwienia"
       }
     },
-    "howToSummary": "Rozdziel zmartwienie na coś, na co możesz zareagować, lub coś, co musisz puścić, korzystając z klasycznej metody drzewa zmartwień.",
+    "howToSummary": "Ustal, czy w sprawie zmartwienia możesz coś zrobić, czy lepiej je puścić.",
     "howToSteps": [
       "Nazwij zmartwienie, przy którym jesteś zablokowany/a.",
       "Zadaj sobie pytanie: czy jest coś, co naprawdę mogę z tym zrobić?",
@@ -801,7 +1212,7 @@
   },
   "anxietyCycle": {
     "title": "Cykl lęku",
-    "description": "Lęk podsyca sam siebie poprzez pętlę. Zrozumienie tego cyklu to pierwszy krok do jego przerwania.",
+    "description": "Lęk napędza się w błędnym kole. Zobaczenie tego koła pomaga je przerwać.",
     "steps": {
       "trigger": {
         "label": "Wyzwalacz",
@@ -828,13 +1239,13 @@
     "tryTool": "Wypróbuj narzędzie",
     "cycleRepeatsNote": "↻ Cykl powtarza się i z czasem się nasila",
     "keyTakeawayLabel": "Kluczowy wniosek",
-    "keyTakeawayText": "Unikanie daje krótkotrwałą ulgę, ale długoterminowo szkodzi. Przerwanie cyklu oznacza stopniowe stawianie czoła lękom zamiast ich unikania. to podstawa terapii ekspozycyjnej.",
+    "keyTakeawayText": "Unikanie lęku daje szybką ulgę, ale go podtrzymuje. Stopniowe mierzenie się z nim przerywa błędne koło.",
     "tryThoughtChallengerBtn": "Wypróbuj Konfrontację z myślami →",
-    "howToSummary": "Lęk podtrzymuje się poprzez pętlę. Dotknij każdego etapu, aby zobaczyć, co się dzieje i czemu to trwa.",
+    "howToSummary": "Stuknij każdy etap, aby zobaczyć, co się dzieje i dlaczego koło się kręci.",
     "howToSteps": [
       "Dotknij każdego etapu cyklu, aby przeczytać, co dzieje się w tym momencie.",
       "Zauważ, w którym miejscu pętli najczęściej się zatrzymujesz.",
-      "Skorzystaj z powiązanego narzędzia poniżej, aby poćwiczyć przerywanie cyklu w tym etapie."
+      "Użyj powiązanego narzędzia poniżej, aby ćwiczyć przerywanie cyklu."
     ]
   },
   "cognitiveDistortions": {
@@ -887,7 +1298,7 @@
         "fix": "Rozważ wszystkie możliwe wyjaśnienia, nie tylko obwinianie siebie."
       }
     ],
-    "howToSummary": "Pułapki myślowe sprawiają, że sytuacje wydają się gorsze, niż są w rzeczywistości. Dotknij każdej, aby zobaczyć przykład i sposób na przeciwdziałanie.",
+    "howToSummary": "Pułapki myślenia sprawiają, że wszystko wydaje się gorsze, niż jest. Stuknij którąś, aby zobaczyć przykład i wyjście.",
     "howToSteps": [
       "Dotknij zniekształcenia, aby zobaczyć realny przykład tego, jak brzmi w twojej głowie.",
       "Przeczytaj sugerowane przeformułowanie obok.",
@@ -946,7 +1357,7 @@
       "physical": "Ciało",
       "digital": "Cyfrowa"
     },
-    "howToSummary": "Granica działa tylko wtedy, gdy masz gotowe słowa, zanim ich potrzebujesz. Napisz granicę i scenariusz odpowiedzi teraz, gdy jesteś spokojny.",
+    "howToSummary": "Zapisz swoją granicę i słowa, których użyjesz, teraz, gdy masz spokój.",
     "howToSteps": [
       "Wybierz obszar życia, w którym potrzebujesz granicy.",
       "Zapisz samą granicę prostymi, jasnymi słowami.",
@@ -1035,7 +1446,7 @@
     ],
     "toastCopiedTitle": "Skopiowano!",
     "toastCopiedDescription": "Skrypt skopiowany do schowka.",
-    "howToSummary": "Gotowe scenariusze na trudne rozmowy — wybierz jeden, wypełnij puste miejsca dla swojej sytuacji, i użyj go w takiej formie lub jako punktu wyjścia.",
+    "howToSummary": "Gotowe słowa na trudne rozmowy. Wybierz, uzupełnij luki i użyj bez zmian lub jako punktu wyjścia.",
     "howToSteps": [
       "Przeglądaj według kategorii lub zobacz wszystkie szablony dla potrzebnej rozmowy.",
       "Dotknij szablonu, aby go otworzyć, i wypełnij części w nawiasach własnymi szczegółami.",
@@ -1056,7 +1467,8 @@
     "saveButtonLabel": "Zapisz",
     "savedButtonLabel": "Zapisano",
     "copiedButtonLabel": "Skopiowano!",
-    "copyToClipboardButtonLabel": "Kopiuj do schowka"
+    "copyToClipboardButtonLabel": "Kopiuj do schowka",
+    "closeTemplate": "Zamknij szablon"
   },
   "crisisCopingPlan": {
     "title": "Kryzysowy plan radzenia sobie",
@@ -1074,7 +1486,7 @@
     "reasonsPlaceholder": "Co jest dla Ciebie najważniejsze. ludzie, cele, wartości...",
     "saved": "Plan zapisany!",
     "savedDesc": "Twój kryzysowy plan radzenia sobie został zaktualizowany.",
-    "introText": "Ustrukturyzowany plan bezpieczeństwa oparty na modelu Stanley-Brown. Uzupełnij go razem z terapeutą lub samodzielnie.",
+    "introText": "Plan bezpieczeństwa krok po kroku. Wypełnij go samodzielnie lub z terapeutą.",
     "supportContactsTitle": "5. Osoby, z którymi mogę się skontaktować po pomoc",
     "supportContactsSubtitle": "Osoby, do których możesz się zwrócić, gdy potrzebujesz wsparcia",
     "professionalsTitle": "6. Specjaliści i infolinie kryzysowe",
@@ -1111,7 +1523,15 @@
       "Dodaj ludzi i miejsca, które pomagają ci poczuć się rozproszonym lub ugruntowanym.",
       "Wymień kontakty wsparcia i specjalistów, aby numery były już w jednym miejscu.",
       "Zapisz go i wracaj, aby go aktualizować, kiedy twoja sytuacja się zmieni."
-    ]
+    ],
+    "savedOnDevice": "Zapisano na tym urządzeniu",
+    "savedOnDeviceBody": "Możesz otworzyć to tutaj w każdej chwili. Zostanie dodane do Twojego konta, gdy następnym razem otworzysz to z internetem.",
+    "removeItem": "Usuń „{{item}}”",
+    "addItem": "Dodaj do: {{title}}",
+    "removeContact": "Usuń „{{name}}”",
+    "removeProfessional": "Usuń „{{name}}”",
+    "addSupportContact": "Dodaj osobę wsparcia",
+    "addProfessional": "Dodaj specjalistę"
   },
   "innerCriticTranslator": {
     "title": "Tłumacz wewnętrznego krytyka",
@@ -1143,7 +1563,7 @@
     "compassionateTranslationLabel": "Współczujące tłumaczenie:",
     "tryThis": "Spróbuj tego:",
     "nextTip": "Następna wskazówka",
-    "saveToLibrary": "Zapisz w bibliotece",
+    "saveToLibrary": "Zapisz przekład",
     "needInspiration": "Potrzebujesz inspiracji? Wypróbuj przykład:",
     "yourKinderVocabulary": "Twoje łagodniejsze słownictwo",
     "backToTranslator": "Powrót do tłumacza",
@@ -1153,7 +1573,7 @@
     "toastSavedDescription": "Dodano do twojej biblioteki łagodnego słownictwa.",
     "toastDeletedTitle": "Usunięto",
     "toastDeletedDescription": "Tłumaczenie zostało usunięte.",
-    "howToSummary": "Kiedy twój wewnętrzny krytyk staje się głośny, to narzędzie pomaga Ci zauważyć surową myśl i przepisać ją bardziej życzliwym, szczerym głosem.",
+    "howToSummary": "Wychwyć surową myśl i przepisz ją łagodniejszym, sprawiedliwszym głosem.",
     "howToSteps": [
       "Zapisz dokładnie, co mówi Twój wewnętrzny krytyk.",
       "Skorzystaj z podsuwanej wskazówki, jeśli nie wiesz, jak odpowiedzieć.",
@@ -1190,7 +1610,7 @@
     "toastSavedTitle": "Zapisano przygotowanie do sesji",
     "toastSavedDescription": "Twoje notatki są gotowe na następną sesję.",
     "toastSaveFailedTitle": "Nie udało się zapisać Twoich notatek",
-    "howToSummary": "Zapisz, co wydarzyło się w tym tygodniu i co chcesz poruszyć, aby wejść na następną sesję przygotowanym, a nie próbować wszystkiego przypomnieć na miejscu.",
+    "howToSummary": "Zanotuj, co się działo w tym tygodniu i co chcesz poruszyć, aby przyjść z przygotowaniem.",
     "howToSteps": [
       "Zanotuj wydarzenia tygodnia i jak się czułeś, póki są jeszcze świeże.",
       "Napisz tę jedną rzecz, którą najbardziej chcesz poruszyć.",
@@ -1236,13 +1656,14 @@
     "entryIntensity": "{{emotion}} · Intensywność {{intensity}}/10",
     "emptyTitle": "Nie zapisano jeszcze żadnych wyzwalaczy.",
     "emptySubtitle": "Śledzenie wzorców pomaga Tobie i Twojemu terapeucie.",
-    "howToSummary": "Śledź, co wywołuje silne emocje, jak intensywne były oraz jak zareagowałeś — wzorce staną się widoczne, gdy porównasz kilka wpisów.",
+    "howToSummary": "Zanotuj, co wywołało silne uczucie i jak przebiegła Twoja reakcja. Po kilku wpisach widać wzorce.",
     "howToSteps": [
       "Zapisz sytuację jak najszybciej po jej wystąpieniu, póki szczegóły są świeże.",
       "Wybierz uczucie, które wywołała, i oceń jego intensywność.",
       "Zanotuj, jak faktycznie zareagowałeś — nie jak chciałbyś zareagować.",
       "Przeglądaj wcześniejsze wpisy od czasu do czasu, by zauważyć powtarzające się wyzwalacze lub przydatne reakcje."
-    ]
+    ],
+    "deleteEntryAriaLabel": "Usuń wpis"
   },
   "weeklyReflection": {
     "title": "Cotygodniowa refleksja",
@@ -1266,7 +1687,7 @@
     "habitHint": "5-minutowy cotygodniowy nawyk, który szybko się sumuje.",
     "toastSavedTitle": "Zapisano refleksję",
     "toastSavedDescription": "Dobra robota z refleksją nad swoim tygodniem.",
-    "howToSummary": "Krótkie tygodniowe spotkanie ze sobą — co poszło dobrze, co było trudne, i co zrobiłbyś inaczej — buduje samoświadomość z czasem.",
+    "howToSummary": "Co poszło dobrze, co było trudne i co można zrobić inaczej. Krótkie cotygodniowe spojrzenie wstecz.",
     "howToSteps": [
       "Napisz jedną lub dwie rzeczy, które poszły dobrze w tym tygodniu.",
       "Zanotuj, co było trudne lub wyzwaniem.",
@@ -1287,7 +1708,7 @@
     "toastAddedTitle": "Wyzwanie dodane",
     "toastAddFailedTitle": "Nie udało się zapisać wyzwania",
     "toastRemovedTitle": "Wyzwanie usunięte",
-    "howToSummary": "Ustalaj małe społeczne wyzwania, śledź swoje próby i buduj pewność siebie krok po kroku — celem jest praktyka, nie perfekcja.",
+    "howToSummary": "Wyznaczaj małe wyzwania towarzyskie i śledź je. Ćwiczenie, nie perfekcja.",
     "howToSteps": [
       "Dodaj małe społeczne wyzwanie — wybierz przykład lub napisz własne.",
       "Oceń, jak trudne wydaje się, zanim je podejmiesz.",
@@ -1306,7 +1727,7 @@
     "difficultyMedium": "Średnia",
     "difficultyHigh": "Wysoka",
     "saving": "Zapisywanie…",
-    "cancel": "Anuluj",
+    "cancel": "Wróć",
     "orPickExample": "Albo wybierz przykład:",
     "loadingChallenges": "Wczytywanie Twoich wyzwań…",
     "difficultyShort": "Trudność {{value}}/10",
@@ -1348,7 +1769,7 @@
     "history": "Historia",
     "toastSavedTitle": "Arkusz zapisany",
     "toastSaveFailedTitle": "Nie udało się zapisać",
-    "howToSummary": "Oparty na modelu Etapów Zmiany, ten arkusz pomaga dokładnie określić, w którym miejscu jesteś podczas przejścia, dzięki czemu możesz podjąć realistyczny następny krok, a nie pchać się ku takiemu, który jest za daleko.",
+    "howToSummary": "Ustal, na jakim etapie zmiany jesteś, aby zrobić pasujący następny krok, a nie taki zbyt daleko naprzód.",
     "howToSteps": [
       "Opisz konkretną zmianę lub przejście, przez które przechodzisz.",
       "Wybierz etap, który szczerze odpowiada temu, gdzie jesteś teraz — nie temu, gdzie chciałbyś być.",
@@ -1357,7 +1778,7 @@
     ]
   },
   "common": {
-    "cancel": "Anuluj",
+    "cancel": "Wróć",
     "save": "Zapisz",
     "back": "Wstecz",
     "next": "Dalej",
@@ -1438,7 +1859,7 @@
       "lowDesc": "Twoje odpowiedzi sugerują, że obecnie sytuacja jest w większości do opanowania.",
       "moderateDesc": "Widać realne obciążenie. Warto wprowadzić kilka małych zmian, zanim się ono pogłębi.",
       "highDesc": "To dużo do udźwignięcia. Poniższe kroki warto wprowadzić w życie, a nie tylko przeczytać.",
-      "criticalDesc": "Twoje odpowiedzi opisują poziom obciążenia trudny do utrzymania. Rozważ też rozmowę o tym ze swoim terapeutą lub innym specjalistą."
+      "criticalDesc": "Takie obciążenie trudno długo znosić. Porozmawiaj o tym ze swoim terapeutą lub innym specjalistą."
     },
     "recommendations": {
       "overload": [
@@ -1461,7 +1882,7 @@
         "To sygnał, by wprowadzić znaczące zmiany — nie próbuj przez to przebrnąć samodzielnie"
       ]
     },
-    "howToSummary": "Ta ocena mierzy wypalenie w trzech wymiarach, dzięki czemu widzisz, co faktycznie je powoduje, nie tylko że czujesz się wypalony.",
+    "howToSummary": "Sprawdź wypalenie w trzech obszarach, aby zobaczyć, co je napędza.",
     "howToSteps": [
       "Odpowiadaj szczerze na podstawie tego, jak się ostatnio czułeś, nie tego, jak myślisz, że powinieneś się czuć.",
       "Przejdź przez wszystkie dziewięć pytań — każde zasila jeden z trzech wymiarów poniżej.",
@@ -1469,32 +1890,33 @@
       "Powtarzaj okresowo i sprawdzaj swoją historię, aby zobaczyć, czy sytuacja się poprawia."
     ],
     "recommendationsBasedOn": "Oparte głównie na Twoim wyniku w obszarze {{dimension}} — tam pomogą najbardziej.",
-    "recommendationsBalanced": "Twoje trzy obszary są dość wyrównane, więc te kroki obejmują po trochu wszystkiego."
+    "recommendationsBalanced": "Twoje trzy obszary są dość wyrównane, więc te kroki obejmują po trochu wszystkiego.",
+    "savedTitle": "Zapisano ocenę"
   },
   "tippSkillTool": {
-    "title": "Umiejętność TIPP. Regulacja DBT",
-    "description": "TIPP oddziałuje na fizjologię Twojego ciała, by szybko zmniejszyć przytłaczające emocje. Wybierz technikę.",
+    "title": "Umiejętność TIPP",
+    "description": "Cztery szybkie sposoby przez ciało, by wyciszyć silne uczucie. Wybierz jeden.",
     "techniques": {
       "temperature": {
         "label": "Temperatura",
-        "tagline": "Szybko schłodź swój układ nerwowy",
+        "tagline": "Chłodna woda, by zwolnić",
         "steps": [
-          "Napełnij miskę zimną wodą lub weź okład z lodu.",
-          "Weź głęboki oddech i zatrzymaj go (jeśli to komfortowe).",
-          "Zanurz twarz w zimnej wodzie na 30 sekund LUB przyłóż okład z lodu do twarzy/nadgarstków.",
-          "Skup się na doznaniu fizycznym — zimno przebija intensywność emocji.",
-          "Powtórz 2–3 razy w razie potrzeby."
+          "Najpierw: pomiń to, jeśli masz chorobę serca, niskie ciśnienie, zaburzenia odżywiania lub chorobę, na którą wpływa zimno, chyba że lekarz mówi, że to bezpieczne.",
+          "Napełnij miskę chłodną wodą albo użyj chłodnej, wilgotnej ściereczki lub zimnego okładu owiniętego w materiał.",
+          "Pochyl się do przodu i trzymaj przy twarzy chłodną wodę lub ściereczkę przez 15 do 30 sekund. Oddychaj normalnie.",
+          "Zauważ uczucie chłodu. U wielu osób spowalnia to serce i łagodzi emocje.",
+          "Odpocznij, a potem powtórz raz lub dwa, jeśli to pomaga."
         ]
       },
       "intense-exercise": {
         "label": "Intensywny wysiłek fizyczny",
         "tagline": "Spal emocjonalną energię",
         "steps": [
-          "Wybierz intensywny ruch: pajacyki, bieg w miejscu, pompki lub szybkie wchodzenie po schodach.",
-          "Ćwicz najintensywniej, jak potrafisz, przez 20 minut — lub co najmniej 5 minut, jeśli 20 nie jest możliwe.",
+          "Wybierz ruch bezpieczny dla Twojego ciała: szybki marsz, schody, taniec lub bieg w miejscu.",
+          "Ruszaj się na tyle żwawo, by tętno wzrosło, przez kilka minut lub do 20, jeśli jest to dla Ciebie w porządku.",
           "Skup się na oddechu i ciele, nie na emocji.",
-          "Potem: zwalniaj stopniowo, rozciągnij się, wypij wodę.",
-          "Zauważ, jak zmieniła się intensywność Twoich emocji."
+          "Potem stopniowo zwolnij, rozciągnij się i napij wody.",
+          "Przerwij od razu, jeśli poczujesz ból w klatce piersiowej, słabość jak przed omdleniem lub nietypową duszność. Jeśli to nie ustępuje, poszukaj pomocy medycznej."
         ]
       },
       "paced-breathing": {
@@ -1540,19 +1962,22 @@
     "useAnotherTechnique": "Użyj innej techniki",
     "toastSaved": "Sesja TIPP zapisana",
     "toastSaveFailed": "Nie udało się zapisać, spróbuj ponownie",
-    "howToSummary": "TIPP wykorzystuje fizjologię Twojego ciała, aby szybko zmniejszyć przytłaczającą emocję — wybierz jedną technikę i przejdź przez nią do końca.",
+    "howToSummary": "Wybierz jedną technikę i wykonaj ją do końca.",
     "howToSteps": [
       "Wybierz technikę, która odpowiada temu, co masz teraz do dyspozycji.",
       "Oceń, jak intensywne jest to uczucie przed rozpoczęciem.",
       "Postępuj zgodnie z krokami tej techniki.",
       "Oceń intensywność ponownie potem, aby zobaczyć, co się zmieniło."
-    ]
+    ],
+    "breatheIn": "Wdech",
+    "breatheHold": "Zatrzymaj",
+    "breatheOut": "Wydech"
   },
   "attachmentStylesGuide": {
     "title": "Style przywiązania",
-    "description": "To, jak nauczyłeś/aś się nawiązywać więzi we wczesnym dzieciństwie, kształtuje Twoje dzisiejsze wzorce relacji. Świadomość to pierwszy krok do zmiany.",
+    "description": "To, jak uczymy się budować więzi we wczesnym życiu, kształtuje nasze relacje dzisiaj.",
     "keyTakeawayLabel": "Kluczowy wniosek",
-    "keyTakeaway": "Style przywiązania nie są ustalone raz na zawsze. Dzięki świadomości i praktyce, często w terapii, możesz z czasem wypracować przywiązanie „wyuczone bezpieczne”. U większości osób występuje mieszanka stylów w zależności od kontekstu.",
+    "keyTakeaway": "Style nie są na zawsze. Dzięki świadomości i praktyce, często w terapii, można zyskać więcej poczucia bezpieczeństwa. Większość ludzi to mieszanka.",
     "styles": {
       "secure": {
         "name": "Bezpieczny",
@@ -1595,19 +2020,19 @@
         ]
       }
     },
-    "howToSummary": "Sposób, w jaki nauczyłeś się nawiązywać relacje na początku życia, kształtuje twoje dzisiejsze wzorce relacji. Dotknij każdego stylu, aby zobaczyć jego cechy.",
+    "howToSummary": "Stuknij każdy styl, aby zobaczyć jego cechy.",
     "howToSteps": [
       "Dotknij każdego stylu przywiązania, aby przeczytać jego główny wzorzec i cechy.",
-      "Zauważ, który styl (lub style) najbardziej do ciebie przypomina — większość ludzi to mieszanka, zależna od relacji.",
+      "Zauważ, które style brzmią jak Ty. Większość ludzi to mieszanka.",
       "Użyj tego jako punktu wyjścia do zrozumienia siebie, a nie jako trwałej etykiety."
     ]
   },
   "stressResponseExplainer": {
     "title": "Reakcja na stres",
-    "description": "Twój układ nerwowy ma cztery automatyczne reakcje na postrzegane zagrożenie. Żadna z nich nie jest „zła” — to strategie przetrwania.",
+    "description": "Ciało ma cztery automatyczne reakcje na zagrożenie. Żadna nie jest zła. To sposoby na przetrwanie.",
     "signsOf": "Oznaki reakcji „{{name}}”:",
     "keyTakeawayLabel": "Kluczowy wniosek",
-    "keyTakeaway": "Te reakcje są automatyczne — Twoje ciało próbuje Cię chronić. Nauka rozpoznawania, którą reakcję stosujesz domyślnie, pomaga wybrać bardziej świadomą odpowiedź.",
+    "keyTakeaway": "Te reakcje są automatyczne: ciało Cię chroni. Gdy znasz swoją typową, łatwiej wybrać, co zrobić dalej.",
     "tryTipp": "Wypróbuj umiejętność TIPP do regulacji →",
     "responses": {
       "fight": {
@@ -1651,7 +2076,7 @@
         ]
       }
     },
-    "howToSummary": "Twój układ nerwowy ma cztery automatyczne reakcje na postrzegane zagrożenie. Dotknij każdej, aby zobaczyć jej objawy i dowiedzieć się, którą stosujesz najczęściej.",
+    "howToSummary": "Stuknij każdą reakcję, aby zobaczyć jej oznaki i rozpoznać swoją typową.",
     "howToSteps": [
       "Dotknij każdej reakcji, aby zobaczyć jej objawy.",
       "Zauważ, która wydaje ci się najbardziej znana pod wpływem stresu.",
@@ -1660,9 +2085,9 @@
   },
   "windowOfToleranceExplainer": {
     "title": "Okno tolerancji",
-    "description": "Twój układ nerwowy ma „okno”, w którym możesz radzić sobie ze stresem. Poza tym oknem tracisz regulację.",
+    "description": "Jest strefa, w której radzisz sobie ze stresem. Poza nią pojawia się zbyt duże napięcie albo wycofanie.",
     "keyTakeawayLabel": "Kluczowy wniosek",
-    "keyTakeaway": "Trauma, stres i niedobór snu zawężają Twoje okno. Terapia, umiejętności regulacji i samoopieka je poszerzają. Celem nie jest nigdy nie opuszczać swojego okna — celem jest szybszy powrót do niego.",
+    "keyTakeaway": "Stres, trauma i słaby sen zwężają to okno. Odpoczynek, terapia i umiejętności wyciszania je poszerzają. Celem jest szybszy powrót, a nie to, by nigdy z niego nie wychodzić.",
     "tryBreathing": "Wypróbuj ćwiczenia oddechowe i uziemiające →",
     "zones": {
       "hyperarousal": {
@@ -1702,7 +2127,7 @@
         "regulation": "Ruch, stymulacja sensoryczna, zmiana temperatury"
       }
     },
-    "howToSummary": "Twój układ nerwowy ma strefę, w której dobrze radzisz sobie ze stresem. Przeczytaj każdą strefę, aby rozpoznać, kiedy ją opuściłeś i co pomaga wrócić.",
+    "howToSummary": "Przeczytaj o każdej strefie, aby zauważać wyjście poza okno i wiedzieć, co pomaga do niego wrócić.",
     "howToSteps": [
       "Przeczytaj wszystkie trzy strefy, aby zrozumieć cały zakres.",
       "Zauważ, w której strefie jesteś teraz.",
@@ -1712,14 +2137,14 @@
   "urgeSurfingTimer": {
     "title": "Zegar surfowania po impulsie",
     "activeTitle": "Surfowanie po impulsie",
-    "description": "Impulsy osiągają szczyt i mijają w ciągu 15–20 minut. To narzędzie prowadzi Cię przez „surfowanie po fali” zamiast działania pod jej wpływem.",
+    "description": "Impulsy narastają i mijają w około 15 do 20 minut. Płyń na tej fali, zamiast działać pod jej wpływem.",
     "whatUrge": "Jaki impuls teraz odczuwasz?",
     "urgePlaceholder": "np. Chęć wypicia alkoholu, chęć przewijania telefonu, chęć izolowania się…",
     "howIntenseNow": "Jak intensywny jest teraz? ({{intensity}}/10)",
     "barelyNoticeable": "0. Ledwo zauważalny",
     "overwhelming": "10. Przytłaczający",
     "howItWorksLabel": "Jak działa surfowanie po impulsie:",
-    "howItWorksDesc": "Obserwujesz impuls jak falę — bez walki z nim i bez poddawania się. Co 3 minuty pojawiają się prowadzone podpowiedzi, które pomagają Ci pozostać obecnym/ą. Większość impulsów traci swoją szczytową intensywność w ciągu 15 minut.",
+    "howItWorksDesc": "Obserwuj impuls jak falę, bez walki i bez ulegania. Co 3 minuty pojawia się podpowiedź. Większość impulsów słabnie w ciągu 15 minut.",
     "startSurf": "Rozpocznij 15-minutowe surfowanie po impulsie",
     "pause": "Pauza",
     "resume": "Wznów",
@@ -1731,7 +2156,7 @@
     "saveFinish": "Zapisz i zakończ",
     "saving": "Zapisywanie…",
     "surfedTheWave": "Przesurfowałeś/aś falę.",
-    "intensityDropped": "Intensywność impulsu spadła o {{points}} punktów. To Twój układ nerwowy udowadnia, że potrafi przez to przejść.",
+    "intensityDropped": "Impuls spadł o {{points}} pkt. Udało Ci się go przeczekać.",
     "stayedWithDiscomfort": "Pozostałeś/aś z dyskomfortem, nie działając pod jego wpływem. To jest właśnie praktyka.",
     "startNewSession": "Rozpocznij nową sesję",
     "toastSaved": "Sesja zapisana. Brawo",
@@ -1742,7 +2167,7 @@
       "p2": "Impulsy są jak fale — narastają, osiągają szczyt i mijają. Ty jesteś brzegiem, nie falą.",
       "p3": "Obserwuj impuls bez oceniania go. To informacja, nie polecenie.",
       "p4": "Jesteś już za połową drogi. Wiele impulsów osiąga szczyt między 5. a 10. minutą. Zauważ, czy coś się zmienia.",
-      "p5": "Nie jesteś swoim impulsem. Jest przestrzeń między uczuciem a działaniem. Jesteś w tej przestrzeni."
+      "p5": "Ty to nie Twój impuls. Między uczuciem a działaniem jest przestrzeń."
     },
     "howToSteps": [
       "Zauważ chęć, nie reagując na nią.",
@@ -1752,7 +2177,7 @@
   },
   "relapsePreventionPlan": {
     "title": "Plan zapobiegania nawrotom",
-    "description": "Rozpoznaj swoje ryzyka i stwórz plan, by pozostać na dobrej drodze. Przeglądaj go regularnie ze swoim terapeutą.",
+    "description": "Znaj swoje ryzyka i miej plan, by nie zboczyć z drogi. Omów go z terapeutą.",
     "commitmentsLabel": "Moje zobowiązania",
     "commitmentsSubtitle": "Do czego się zobowiązujesz? Napisz to własnymi słowami.",
     "commitmentsPlaceholder": "np. Zobowiązuję się poprosić o pomoc, zanim sytuacja się pogorszy...",
@@ -1781,13 +2206,15 @@
         "placeholder": "np. Mój terapeuta, moja najlepsza przyjaciółka Sara..."
       }
     },
-    "howToSummary": "Rozpoznaj swoje ryzyka, zanim przekształcą się w nawrót, i miej gotowy plan na moment, w którym go potrzebujesz.",
+    "howToSummary": "Rozpoznaj ryzyka wcześnie i miej gotowy plan.",
     "howToSteps": [
       "Wymień szczerze swoje wyzwalacze i wczesne sygnały ostrzegawcze, nawet te małe.",
       "Napisz strategie radzenia sobie, które naprawdę możesz wykorzystać w danym momencie, a nie tylko w teorii.",
       "Dodaj ludzi, z którymi możesz się skontaktować, i zobowiąż się do tego, zanim sytuacja się pogorszy.",
       "Przeglądaj ten plan regularnie ze swoim terapeutą i aktualizuj go, ucząc się więcej o sobie."
-    ]
+    ],
+    "removeItem": "Usuń „{{item}}”",
+    "addItem": "Dodaj do: {{title}}"
   },
   "needFinder": {
     "showMe": "Pokaż mi",
@@ -1797,8 +2224,8 @@
   },
   "stabilitySprint": {
     "meta": {
-      "title": "7-dniowy Sprint stabilności",
-      "description": "Zbuduj fundament swojego zdrowia psychicznego w 7 dni"
+      "title": "Tydzień, by ruszyć z miejsca",
+      "description": "Opcjonalny kurs na 7 dni: jedno pytanie i jeden praktyczny krok dziennie."
     },
     "dashboard": "Panel",
     "back": "Wstecz",
@@ -1831,7 +2258,7 @@
       },
       "2": {
         "title": "Kontrola oddechu pod presją",
-        "subtitle": "Prowadzone oddychanie 4-7-8 z minutnikiem"
+        "subtitle": "Powolne oddychanie: wdech na cztery, wydech na sześć"
       },
       "3": {
         "title": "Złap myśl",
@@ -1853,6 +2280,34 @@
         "title": "Refleksja nad postępami",
         "subtitle": "Podsumuj swój tydzień i uczcij go"
       }
+    },
+    "plain": {
+      "backHome": "Wróć na ekran główny",
+      "doneLabel": "Gotowe",
+      "courseTitle": "Tydzień, by ruszyć z miejsca",
+      "toastDone": "Rozwijaj te umiejętności w „Codziennej praktyce”.",
+      "subtitlePractical": "Jeden praktyczny krok dziennie na to, z czym się mierzysz.",
+      "builtAround": "Zbudowane wokół Twojego wyboru",
+      "changeAreas": "Zmień",
+      "noAreasTitle": "Powiedz nam, w czym chcesz pomocy",
+      "noAreasBody": "Wybierz, co masz na głowie, a każdy dzień będzie budowany wokół tego. Możesz też zacząć bez wybierania.",
+      "chooseAreas": "Wybierz obszary pracy",
+      "forArea": "Obszar: {{area}}",
+      "doneTitle": "Pierwszy tydzień za Tobą",
+      "doneBodyPractical": "To, co się dzieje, ma już nazwę, na najtrudniejszy moment jest plan, myśl, która to podtrzymywała, przeszła test, wyzwalacze są rozpisane, a sprawiedliwszy głos przećwiczony. Dalej prowadzi Cię „Na dziś”, jeden mały krok każdego dnia.",
+      "toFocus": "Przejdź do „Na dziś”",
+      "toPractice": "Przejdź do „Codziennej praktyki”",
+      "youWrote": "To, co piszesz w tym tygodniu",
+      "introPractical": "Siedem dni, po około pięć minut. Każdego dnia jest jedno pytanie o to, z czym naprawdę się mierzysz, i jedna praktyczna rzecz do zrobienia, tak jak u terapeuty. Robisz jedną, a jutro wracasz po następną.",
+      "start": "Zacznij dzień 1",
+      "dayDone": "Dzień {{day}} ukończony",
+      "comeBackFor": "Jutro, dzień {{day}}: {{title}}",
+      "tomorrowFor": "Jutro zajmiemy się: {{area}}",
+      "tomorrowQuestion": "Jutrzejsze pytanie",
+      "untilThenLabel": "Do tego czasu",
+      "comeBackHint": "Każdy dzień otwiera się 24 godziny po poprzednim.",
+      "todayFor": "Dziś zajmujemy się: {{area}}",
+      "weekFor": "Ten tydzień dotyczył: {{areas}}"
     }
   },
   "toolkitPage": {
@@ -1862,7 +2317,7 @@
     },
     "backAriaLabel": "Wstecz",
     "heading": "Zestaw narzędzi",
-    "intro": "Wszystko praktyczne w jednym miejscu. Opisz, przez co przechodzisz, a my otworzymy właściwe narzędzie.",
+    "intro": "Wszystko, co praktyczne, w jednym miejscu, ułożone według tego, kiedy tego potrzebujesz.",
     "finder": {
       "heading": "Powiedz nam, przez co przechodzisz",
       "placeholder": "Na przykład: Nie mogę przestać myśleć o pracy",
@@ -1879,22 +2334,28 @@
     "skillsHeading": "Umiejętności",
     "skillsIntro": "Rzeczy, które ćwiczysz więcej niż raz. Wymagają powtarzania, a nie jednorazowego wykonania, i stają się łatwiejsze za każdym razem, gdy do nich wracasz.",
     "mainAriaLabel": "Zestaw narzędzi",
-    "skillMeta": "{{duration}} min · ćwicz ponownie"
+    "skillMeta": "{{duration}} min · ćwicz ponownie",
+    "titlePlain": "Zestaw narzędzi",
+    "tabExercises": "Ćwiczenia",
+    "tabExercisesHint": "Umiejętności według tematu",
+    "subtitleSkills": "Umiejętności do budowania między trudnymi chwilami."
   },
   "coldReset": {
     "toastLoggedTitle": "Zapisano",
     "toastLogFailedTitle": "Nie udało się tego zapisać — twój reset nadal się liczy, ale nie mogliśmy go zapisać",
-    "howToSummary": "Chłód w ciągu kilku sekund zwalnia tętno, uruchamiając odruch nurkowania twojego ciała. Przejdź przez trzy kroki po kolei albo przejdź dalej za pomocą \"Next step\", gdy będziesz gotowy.",
+    "howToSummary": "Coś zimnego na skórze może spowolnić serce i złagodzić napięcie. Trzy kroki; stuknij „Następny krok”, aby przejść wcześniej.",
     "howToSteps": [
       "Spryskaj lub przyłóż coś zimnego do twarzy albo nadgarstka na cały czas trwania kroku.",
       "Użyj \"Next step\", aby przejść dalej wcześniej, albo pozwól, by minutnik dobiegł końca — oba sposoby przechodzą dalej.",
       "Po ostatnim kroku zwróć uwagę na swój oddech, zanim dotkniesz \"I'm done\"."
-    ]
+    ],
+    "caution": "Pomiń kroki z zimnem, jeśli masz chorobę serca, niskie ciśnienie, zaburzenia odżywiania lub chorobę, na którą wpływa zimno, chyba że lekarz mówi, że to bezpieczne. Krok 3 jest dla każdego.",
+    "intro": "Chłodna woda może spowolnić serce i złagodzić napięcie. Trzy kroki, około dwóch minut."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Nie udało się tego zapisać — nadal się liczy, ale nie mogliśmy tego odnotować",
     "oneWordPlaceholder": "Jedno słowo",
-    "howToSummary": "Nadanie uczuciu jednego słowa uspokaja część mózgu, która je napędza. Wybierz słowo, zostań z nim na krótką pauzę, a potem powiedz, jak się czujesz.",
+    "howToSummary": "Nazwanie uczucia pomaga mu się uspokoić. Wybierz słowo, zatrzymaj się, a potem powiedz, jakie to uczucie.",
     "howToSteps": [
       "Dotknij jednego z podsuniętych słów albo wpisz swoje własne.",
       "Powiedz sobie to zdanie i pozwól, by słowo po prostu tam było, bez próby naprawiania go.",
@@ -1912,11 +2373,11 @@
     "whatHappenedHeading": "Co się stało?",
     "whatHappenedSubheading": "Tylko fakty, bez znaczenia, które im jeszcze przypisujesz.",
     "whatHappenedPlaceholder": "np. Nie odpowiedzieli na moją wiadomość / Nie dostałem/am tej pracy / Powiedzieli nie, gdy zapytałem/am",
-    "howToSummary": "Odrzuceniu często towarzyszy historia, która wykracza poza fakty — \"nikt mnie nie chce\", \"zawsze będę sam/sama\". To ćwiczenie oddziela to, co się stało, od tej historii, a potem ją testuje.",
+    "howToSummary": "Odrzuceniu często towarzyszy opowieść, np. „nikt mnie nie chce”. Oddziel to, co się stało, od tej opowieści, a potem ją sprawdź.",
     "howToSteps": [
       "Opisz to, co naprawdę się stało, bez interpretowania tego jeszcze.",
       "Zauważ historię, którą twój umysł opowiada o tym, co to znaczy.",
-      "Przetestuj tę historię: co powiedziałbyś/powiedziałabyś przyjacielowi w tej sytuacji? Czy był moment, gdy się nie potwierdziła?"
+      "Sprawdź tę opowieść: co powiesz przyjacielowi? Czy kiedykolwiek okazała się nieprawdziwa?"
     ],
     "continueBtn": "Dalej",
     "back": "Wstecz",
@@ -1924,18 +2385,18 @@
     "theStorySubheading": "Co to znaczy, w twojej głowie, o tobie lub twojej przyszłości?",
     "theStoryPlaceholder": "np. To znaczy, że nie jestem wystarczająco dobry/dobra / Nikt mnie nigdy nie zechce / Zawsze robię to źle",
     "whatsTrueHeading": "Co naprawdę jest prawdą?",
-    "whatsTrueSubheading": "Co powiedziałbyś/powiedziałabyś przyjacielowi w tej samej sytuacji? Czy był moment, gdy ta historia się nie potwierdziła?",
-    "whatsTruePlaceholder": "np. Jedno odrzucenie nie przewiduje każdego następnego. To boli, a to nie czyni historii prawdziwą.",
+    "whatsTrueSubheading": "Co powiesz przyjacielowi w takiej sytuacji?",
+    "whatsTruePlaceholder": "np. Jedno odrzucenie nie przesądza o kolejnym.",
     "complete": "Zrobione",
     "wellDone": "To wymagało odwagi.",
-    "completeMessage": "Odrzucenie boli, bo to dla ciebie ważne, a nie dlatego, że historia jest prawdziwa. Bądź teraz dla siebie tak łagodny/łagodna, jak byłbyś/byłabyś dla kogoś, kogo kochasz.",
+    "completeMessage": "Odrzucenie boli, bo to coś ważnego, a nie dlatego, że ta opowieść jest prawdziwa. Potraktuj się teraz życzliwie.",
     "workThroughAnother": "Przepracuj kolejne",
     "toastSavedTitle": "Przeformułowanie zapisane"
   },
   "sleepWindDown": {
     "title": "Rytuał Wyciszenia Przed Snem",
-    "description": "Krótka wieczorna lista kontrolna oparta na zwyczajach stojących za najskuteczniejszym niefarmakologicznym podejściem do problemów ze snem.",
-    "howToSummary": "Te kroki nie naprawią jednej złej noc same w sobie, ale robienie ich konsekwentnie, w większości wieczorów, naprawdę pomaga twojemu ciału nauczyć się, kiedy się wyciszyć.",
+    "description": "Krótka wieczorna lista oparta na sprawdzonych nawykach snu.",
+    "howToSummary": "Jedna noc nie naprawi snu. Robienie tego w większość wieczorów uczy ciało, kiedy się wyciszać.",
     "howToSteps": [
       "Przejdź przez dzisiejszą listę kontrolną, zanim spróbujesz spać.",
       "Zaznacz to, co faktycznie udało ci się zrobić — częściowe też się liczy.",
@@ -1943,7 +2404,7 @@
     ],
     "lastNightLabel": "Zeszłej noc",
     "stepsFollowed": "kroków wykonanych",
-    "stillAwakeTip": "Wciąż nie śpisz po tym, co wydaje się 20 minutami? Wstań, zrób coś spokojnego w przyciemnionym świetle i wróć, gdy poczujesz się śpiący/śpiąca. Leżenie i zmuszanie się do snu zwykle działa odwrotnie.",
+    "stillAwakeTip": "Nie śpisz od około 20 minut? Wstań, zrób coś spokojnego przy słabym świetle i wróć, gdy poczujesz senność.",
     "doneRatio": "{{done}}/{{total}} dzisiaj wieczorem",
     "saveBtn": "Zapisz dzisiejszy wieczór",
     "toastSavedTitle": "Zapisano",
@@ -1972,12 +2433,12 @@
   },
   "newExercises": {
     "vagusReset": {
-      "summary": "Krótka sekwencja oparta na ciele, która sygnalizuje układowi nerwowemu bezpieczeństwo: powolne wydechy, nucenie, rozglądanie się i delikatne rozciąganie szyi.",
+      "summary": "Powolne wydechy, mruczenie, rozglądanie się i łagodne rozciąganie szyi, by pomóc ciału poczuć się bezpiecznie.",
       "howTo": [
-        "Wdech przez nos, drugi mały łyk powietrza, potem powolny wydech ustami. Powtórz trzy razy.",
+        "Weź wdech nosem, dobierz jeszcze mały łyk powietrza, a potem powoli zrób wydech. Trzy razy.",
         "Nuć niski, równy dźwięk przez jeden długi wydech. Poczuj wibrację w klatce piersiowej i gardle.",
-        "Powoli obróć głowę i zatrzymaj wzrok na pięciu rzeczach wokół. Zauważ, że jesteś tu i teraz.",
-        "Spleć palce za głową i patrz w bok samymi oczami przez 30 sekund, potem w drugą stronę."
+        "Powoli obracaj głowę i zatrzymaj wzrok na pięciu rzeczach wokół siebie.",
+        "Spleć palce za głową. Samymi oczami patrz w jedną stronę przez 30 sekund, potem w drugą."
       ],
       "fields": {
         "before": {
@@ -2013,7 +2474,7 @@
       }
     },
     "taskDeescalator": {
-      "summary": "Gdy zadanie wydaje się za duże, zmniejszaj je, aż pierwszy krok zajmie najwyżej dwie minuty. Pomaga przy ADHD, obniżonym nastroju i przytłoczeniu.",
+      "summary": "Zmniejszaj zadanie, aż pierwszy krok zajmie dwie minuty lub mniej.",
       "howTo": [
         "Nazwij zadanie, którego wciąż unikasz.",
         "Zauważ, co utrudnia rozpoczęcie.",
@@ -2064,6 +2525,7 @@
       "grief": "Żałoba i strata",
       "sleep": "Sen",
       "burnout": "Wypalenie zawodowe"
-    }
+    },
+    "all": "Wszystkie"
   }
 }

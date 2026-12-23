@@ -15,7 +15,9 @@
   "adminHeader": {
     "brand": "Theralink",
     "roleLabel": "Beheerder",
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "refreshAriaLabel": "Vernieuwen",
+    "back": "Terug"
   },
   "tabs": {
     "users": "Gebruikers",
@@ -127,7 +129,13 @@
     "activeFlag": "Actieve melding",
     "user": "Gebruiker",
     "resolve": "Afhandelen",
-    "noFlags": "Geen risicomeldingen gevonden."
+    "noFlags": "Geen risicomeldingen gevonden.",
+    "countsOnlyDescription": "Alleen aantallen. Theralink wordt niet door een persoon gemonitord, dus afzonderlijke signaleringen staan hier niet. Een verbonden therapeut ziet de signaleringen van de eigen cliënt.",
+    "last7Days": "Laatste 7 dagen",
+    "last30Days": "Laatste 30 dagen",
+    "bySourceCaption": "Signaleringen van de afgelopen 30 dagen, naar herkomst",
+    "source": "Bron",
+    "count": "Aantal"
   },
   "userCard": {
     "noNickname": "Geen bijnaam",
@@ -183,7 +191,13 @@
     "toastUserSuspended_one": "Gebruiker {{count}} dag geschorst",
     "toastUserSuspended_other": "Gebruiker {{count}} dagen geschorst",
     "toastModerationCleared": "Moderatie gewist",
-    "caseloadActiveClients": "Actieve cliënten"
+    "caseloadActiveClients": "Actieve cliënten",
+    "roleSelectAriaLabel": "Rol",
+    "viewCaseload": "Caseload bekijken",
+    "caseloadLoading": "Overzicht van caseload laden...",
+    "caseloadOpenRiskFlags": "Open risicosignalen",
+    "caseloadQuiet7d": "7+ dagen stil",
+    "caseloadQuiet14d": "14+ dagen stil"
   },
   "applicationFullDetail": {
     "preparingLinks": "Beveiligde links worden voorbereid…",
@@ -295,7 +309,15 @@
     "heading": "Gebruikersfeedback ({{count}})",
     "noFeedback": "Nog geen feedback ingediend.",
     "from": "Van: {{email}}",
-    "page": "Pagina: {{url}}"
+    "page": "Pagina: {{url}}",
+    "typeHelpfulness": "Behulpzaamheid",
+    "typeProgramme": "Feedback op programma",
+    "typeTool": "Feedback op hulpmiddel",
+    "typeNote": "Verbeternotitie",
+    "typeMoment": "Feedback op Moment",
+    "typeCheckin": "Feedback op check-in",
+    "typeFocus": "Feedback op actie",
+    "typeWeekly": "Wekelijkse feedback"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Opnieuw proberen",
@@ -314,7 +336,9 @@
     "outOf100Finished": "Van elke 100 maakten er dit aantal de aanmelding af",
     "stepByStep": "Uitval stap voor stap",
     "activityHeading": "Activiteit dag voor dag",
-    "activityDescription": "Hoeveel aanmeldacties er elke dag plaatsvonden in deze periode."
+    "activityDescription": "Hoeveel aanmeldacties er elke dag plaatsvonden in deze periode.",
+    "refreshAriaLabel": "Vernieuwen",
+    "dateRangeAriaLabel": "Datumbereik"
   },
   "profileChangesTab": {
     "title": "Wijzigingen therapeutprofiel",
@@ -381,7 +405,8 @@
     "topCampaigns": "Topcampagnes",
     "signUps": "Aanmeldingen",
     "advancedToggle": "Geavanceerd (klinische en betrokkenheidsdetails)",
-    "utmCampaign": "utm_campaign"
+    "utmCampaign": "utm_campaign",
+    "dateRangeAriaLabel": "Datumbereik"
   },
   "userGrowthChart": {
     "chartLabelNewUsers": "Nieuwe gebruikers",
@@ -703,7 +728,12 @@
     "toastSessionApprovedTitle": "Sessie goedgekeurd",
     "toastSessionApprovedDescription": "De sessie is goedgekeurd voor betaling.",
     "toastSessionRejectedTitle": "Sessie afgewezen",
-    "toastPayoutMarkedPaidTitle": "Uitbetaling gemarkeerd als voltooid"
+    "toastPayoutMarkedPaidTitle": "Uitbetaling gemarkeerd als voltooid",
+    "pauseAssignmentAria": "Toewijzing pauzeren",
+    "resumeAssignmentAria": "Toewijzing hervatten",
+    "terminateAssignmentAria": "Toewijzing beëindigen",
+    "approveSessionAria": "Sessie goedkeuren",
+    "rejectSessionAria": "Sessie afwijzen"
   },
   "therapistApplications": {
     "error": "Fout",
@@ -1084,7 +1114,46 @@
     "intake": "Intakepijplijn cliënten",
     "nav": {
       "profileChanges": "Profielwijzigingen",
-      "supportTickets": "Supporttickets"
-    }
+      "supportTickets": "Supporttickets",
+      "today": "Vandaag",
+      "overview": "Overzicht",
+      "growth": "Groei",
+      "funnel": "Aanmeldtrechter",
+      "whoUses": "Wie het gebruikt",
+      "people": "Mensen",
+      "users": "Gebruikers",
+      "applications": "Aanmeldingen",
+      "verifications": "Verificaties",
+      "pilot": "Pilottoegang",
+      "waitlist": "Wachtlijst",
+      "earlyAccess": "Vroege toegang",
+      "safety": "Veiligheid en ondersteuning",
+      "riskFlags": "Risicosignalen",
+      "feedback": "Feedback",
+      "errors": "Fouten",
+      "moderators": "Moderatoren",
+      "content": "Inhoud",
+      "circles": "Cirkels",
+      "tracks": "Trajecten",
+      "agendas": "Agenda's",
+      "listings": "Vermeldingen",
+      "system": "Systeem",
+      "featureSwitches": "Functieschakelaars",
+      "access": "Toegang en uitnodigingen",
+      "settings": "Inhoud en instellingen"
+    },
+    "menuLabel": "Beheeronderdelen",
+    "todayTitle": "Vandaag",
+    "needsYou": "Wacht op jou",
+    "comingBack": "Komen mensen terug?",
+    "needs": {
+      "applications": "Te beoordelen aanmeldingen",
+      "verification": "Te verifiëren licenties",
+      "supportTickets": "Open supporttickets",
+      "flags": "Open risicosignalen",
+      "errors": "Nieuwe fouten vandaag",
+      "feedback": "Feedback deze week"
+    },
+    "allTime": "Totalen sinds het begin"
   }
 }

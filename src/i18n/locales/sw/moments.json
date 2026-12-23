@@ -420,16 +420,30 @@
       },
       "tryGrounding": {
         "body": "Hisia, moja kwa wakati."
+      },
+      "talkToThera": {
+        "label": "Ongea na Thera"
       }
     },
     "restless": {
       "tryGrounding": {
         "body": "Hisia, moja kwa wakati."
+      },
+      "talkToThera": {
+        "label": "Ongea na Thera"
       }
     },
     "sensory_overload": {
       "tryGrounding": {
         "body": "Hisia, moja kwa wakati."
+      },
+      "talkToThera": {
+        "label": "Ongea na Thera"
+      }
+    },
+    "self_doubt": {
+      "talkToThera": {
+        "label": "Ongea na Thera"
       }
     }
   },
@@ -764,7 +778,9 @@
     "breatheIn": "Vuta pumzi",
     "breatheOut": "Toa pumzi",
     "next": "Inayofuata",
-    "somethingElse": "Kitu kingine"
+    "somethingElse": "Kitu kingine",
+    "talkToThera": "Ongea na Thera",
+    "skip": "Ruka"
   },
   "racing_heart": {
     "step2Body": "Vuta kwa 4. Toa kwa 8. Rudia hadi wimbi lipite."
@@ -773,6 +789,10 @@
     "finish": "hiyo inatosha kwa sasa"
   },
   "makeOwn": {
-    "getHelp": "Pata msaada sasa"
+    "getHelp": "Pata msaada sasa",
+    "talkToThera": "Ongea na Thera",
+    "headingEmphasis": "Wakati",
+    "label": "Nini kinaendelea?",
+    "submit": "Tengeneza hatua zangu"
   }
 }

@@ -18,7 +18,10 @@
     "worksInEU": "Działa w UE i wielu innych krajach",
     "policeFireMedical": "Policja, straż pożarna, pogotowie",
     "emergencyServices": "Służby ratunkowe",
-    "tapToCall": "Dotknij numeru, aby zadzwonić. Jeśli nie wiesz, którego użyć, spróbuj 112 (działa w wielu krajach)."
+    "tapToCall": "Dotknij numeru, aby zadzwonić. Jeśli nie wiesz, którego użyć, spróbuj 112 (działa w wielu krajach).",
+    "callNumber": "Zadzwoń: {{number}}",
+    "inCountry": "Służby ratunkowe, {{country}}",
+    "elsewhere": "Jesteś teraz gdzie indziej?"
   },
   "crisis": {
     "title": "Wsparcie kryzysowe",
@@ -26,7 +29,8 @@
     "hotlines": "Telefony zaufania",
     "text": "Wsparcie przez SMS",
     "chat": "Czat online",
-    "emergencyNotice": "Jeśli czujesz się niebezpiecznie, myślisz o samookaleczeniu lub możesz skrzywdzić kogoś innego, natychmiast skontaktuj się z lokalnym numerem alarmowym. Theralink nie może świadczyć usług ratunkowych."
+    "emergencyNotice": "Jeśli czujesz się niebezpiecznie, myślisz o samookaleczeniu lub możesz skrzywdzić kogoś innego, natychmiast skontaktuj się z lokalnym numerem alarmowym. Theralink nie może świadczyć usług ratunkowych.",
+    "emergencyNoticeShort": "Jesteś teraz w niebezpieczeństwie? Zadzwoń na lokalny numer alarmowy."
   },
   "grounding": {
     "title": "Techniki uziemienia",
@@ -58,7 +62,9 @@
     "searchTip": "Wyszukaj „telefon zaufania [Twój kraj]” lub „infolinia zdrowia psychicznego”",
     "hospitalTip": "Skontaktuj się z lokalnymi szpitalami lub placówkami zdrowia w sprawie doraźnego wsparcia zdrowia psychicznego",
     "generalEmergencyTip": "W wielu krajach mogą pomóc ogólne numery alarmowe (np. 112 lub lokalny odpowiednik)",
-    "findHelpline": "Znajdź infolinię (findahelpline.com)"
+    "findHelpline": "Znajdź infolinię (findahelpline.com)",
+    "helplinesNearYou": "Telefony zaufania w pobliżu",
+    "callTitle": "Zadzwoń: {{title}}, {{phone}}"
   },
   "calm": {
     "title": "Uspokój się teraz",
@@ -78,5 +84,11 @@
     "warningSigns": "Sygnały ostrzegawcze",
     "copingStrategies": "Strategie radzenia sobie",
     "supportContacts": "Kontakty wsparcia"
+  },
+  "orgSupport": {
+    "title": "Wsparcie od Twojej organizacji",
+    "titleNamed": "Wsparcie od {{org}}",
+    "line": "Linia pomocy dla pracowników",
+    "contact": "Kontakt ds. dobrostanu"
   }
 }

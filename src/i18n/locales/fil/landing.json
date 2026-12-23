@@ -479,7 +479,8 @@
       "terms": "Mga Tuntunin ng Paggamit"
     },
     "questionsPrefix": "May mga tanong tungkol sa privacy o seguridad? Mag-email sa",
-    "disclaimer": "Pinapanatili ng Theralink team ang pahinang ito para sagutin ang mga karaniwang tanong tungkol sa seguridad at privacy ng platform. Inilalarawan nito ang sarili naming mga gawi at hindi ito independiyenteng sertipikasyon o audit."
+    "disclaimer": "Pinapanatili ng Theralink team ang pahinang ito para sagutin ang mga karaniwang tanong tungkol sa seguridad at privacy ng platform. Inilalarawan nito ang sarili naming mga gawi at hindi ito independiyenteng sertipikasyon o audit.",
+    "emailUs": "I-email kami"
   },
   "organisationsPage": {
     "metaTitle": "Theralink para sa mga organisasyon",
@@ -542,7 +543,10 @@
     "finalHeading": "Dalhin ang Theralink sa iyong organisasyon",
     "finalBody": "Hindi serbisyong pang-emergency ang Theralink. Laging ipinapakita sa mga miyembro ang mga lokal na daan para sa agarang tulong.",
     "v2": {
-      "step2Title": "Imbitahan ang iyong mga tao"
+      "step2Title": "Imbitahan ang iyong mga tao",
+      "privacyLabel": "Privacy",
+      "howLabel": "Paano ito gumagana",
+      "priceLabel": "Presyo"
     }
   },
   "photoShowcase": {
@@ -589,9 +593,17 @@
     "forTherapists": "Isa akong therapist",
     "forOrganisations": "Para sa mga organisasyon",
     "orgsTitle": "Para sa mga organisasyon",
-    "endTitle": "Hindi mo kailangang"
+    "endTitle": "Hindi mo kailangang",
+    "therapistsTitle": "Para sa mga therapist",
+    "howItWorks": "Paano ito gumagana"
   },
   "therapistLanding": {
-    "trust1": "Pribado at ligtas"
+    "trust1": "Pribado at ligtas",
+    "f2Title": "Mahanap ka",
+    "f2Body": "Matatagpuan ka ng mga naghahanap ng tulong.",
+    "title1": "Alamin kung kumusta ang linggo nila,",
+    "title2": "bago pa sila umupo.",
+    "get1": "Mas kaunting admin,",
+    "get2": "hindi mas marami."
   }
 }
