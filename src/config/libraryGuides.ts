@@ -17,8 +17,10 @@ import { EVERYDAY_REWRITES_A } from './libraryGuidesClinical13';
 import { EVERYDAY_REWRITES_B } from './libraryGuidesClinical14';
 import { PRESSURE_REWRITES_A } from './libraryGuidesClinical15';
 import { PRESSURE_REWRITES_B } from './libraryGuidesClinical16';
+import { PRESSURE_REWRITES_C } from './libraryGuidesClinical17';
+import { PRESSURE_REWRITES_D } from './libraryGuidesClinical18';
 const CLINICAL_GUIDES = [...CLINICAL_1, ...CLINICAL_GUIDES_2, ...CLINICAL_GUIDES_3, ...CLINICAL_GUIDES_4, ...CLINICAL_GUIDES_5, ...CLINICAL_GUIDES_6, ...CLINICAL_GUIDES_7, ...CLINICAL_GUIDES_8, ...CLINICAL_GUIDES_9, ...CLINICAL_GUIDES_10, ...CLINICAL_GUIDES_11, ...CLINICAL_GUIDES_12];
-const GUIDE_REWRITES = { ...BASE_REWRITES, ...ANXIETY_REWRITES, ...FAMILY_REWRITES, ...EATING_REWRITES, ...IDENTITY_REWRITES, ...HEALTH_REWRITES, ...EVERYDAY_REWRITES_A, ...EVERYDAY_REWRITES_B, ...PRESSURE_REWRITES_A, ...PRESSURE_REWRITES_B };
+const GUIDE_REWRITES = { ...BASE_REWRITES, ...ANXIETY_REWRITES, ...FAMILY_REWRITES, ...EATING_REWRITES, ...IDENTITY_REWRITES, ...HEALTH_REWRITES, ...EVERYDAY_REWRITES_A, ...EVERYDAY_REWRITES_B, ...PRESSURE_REWRITES_A, ...PRESSURE_REWRITES_B, ...PRESSURE_REWRITES_C, ...PRESSURE_REWRITES_D };
 /**
  * Library reading guides. Plain-English summaries of well-established
  * psychological ideas, each with the published sources they draw on and a
