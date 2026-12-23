@@ -182,7 +182,8 @@
     "toastUserBanned": "Đã cấm người dùng",
     "toastUserSuspended_one": "Người dùng bị đình chỉ trong {{count}} ngày",
     "toastUserSuspended_other": "Người dùng bị đình chỉ trong {{count}} ngày",
-    "toastModerationCleared": "Đã xóa kiểm duyệt"
+    "toastModerationCleared": "Đã xóa kiểm duyệt",
+    "caseloadActiveClients": "Khách hàng đang hoạt động"
   },
   "applicationFullDetail": {
     "preparingLinks": "Đang chuẩn bị liên kết bảo mật…",
@@ -1078,5 +1079,12 @@
     "reasonPlaceholder": "Lý do (không bắt buộc)",
     "cancel": "Hủy",
     "removeConfirm": "Xóa"
+  },
+  "adminConsole": {
+    "intake": "Quy trình tiếp nhận khách hàng",
+    "nav": {
+      "profileChanges": "Thay đổi hồ sơ",
+      "supportTickets": "Yêu cầu hỗ trợ"
+    }
   }
 }

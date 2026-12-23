@@ -1,3 +1,5 @@
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -19,6 +21,7 @@ import NIGHT from '@/assets/moments/tearful.webp';
 import { noticeWriting } from '@/lib/crisisWatch';
 
 export default function EveningRitual() {
+  usePageMeta(PAGE_META.eveningRitual);
   const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const { goBack } = useSmartBack('/dashboard');
@@ -121,7 +124,7 @@ export default function EveningRitual() {
   if (done) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
-        <div className="relative h-44 shrink-0 overflow-hidden sm:h-52">
+        <div className="on-photo relative h-44 shrink-0 overflow-hidden sm:h-52">
           <img src={NIGHT} alt="" width={1200} height={600} className="absolute inset-0 h-full w-full object-cover" />
           <span className="absolute inset-0 bg-gradient-to-t from-foreground/70 to-transparent" aria-hidden="true" />
         </div>
@@ -156,7 +159,7 @@ export default function EveningRitual() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <UnsavedChangesDialog guard={guard} whatIsLost={t('eveningRitualPage.unsavedWhat', "your answers to tonight's questions")} />
-      <div className="relative h-44 shrink-0 overflow-hidden sm:h-52">
+      <div className="on-photo relative h-44 shrink-0 overflow-hidden sm:h-52">
         <img src={NIGHT} alt="" width={1200} height={600} className="absolute inset-0 h-full w-full object-cover" />
         <span className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-foreground/10" aria-hidden="true" />
         <Button variant="ghost" size="sm" onClick={back} className="absolute left-3 top-3 gap-1.5 rounded-full bg-card/90 text-foreground hover:bg-card">

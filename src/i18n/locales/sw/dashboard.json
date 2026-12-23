@@ -820,7 +820,8 @@
       "setLongerGoal": "Weka lengo la muda mrefu zaidi",
       "forMorning": "Kwa asubuhi hii",
       "forAfternoon": "Kwa mchana huu",
-      "forEvening": "Kwa jioni hii"
+      "forEvening": "Kwa jioni hii",
+      "next": "Inayofuata"
     }
   },
   "checkInFlow": {
@@ -1173,6 +1174,9 @@
       "thinking": "Dakika moja…",
       "placeholder": "Sema kiasi unachotaka…",
       "finish": "Hiyo ni yote kwa sasa"
+    },
+    "ratings": {
+      "functioningLow": "Haiwezi kudhibitiwa"
     }
   },
   "progress": {
@@ -1733,6 +1737,12 @@
         "title": "Vikumbusho vimezimwa",
         "body": "Vikumbusho vya kujisajili vinaanza vimezimwa. Ikiwa ungependa ukumbusho laini wa kila siku, fungua mipangilio yako ya arifa na washa vikumbusho kwa muda unaokufaa.",
         "actionLabel": "Fungua mipangilio ya arifa"
+      },
+      "betweenSessions": {
+        "actionLabel": "Fungua mtaalamu wangu"
+      },
+      "alwaysHere": {
+        "cta": "Imekamilika"
       }
     },
     "therapist": {
@@ -2209,7 +2219,12 @@
     "loggedToast": "Imerekodiwa. Asante kwa kujisajili.",
     "sessionExpiredToast": "Kipindi chako kinahitaji kuburudishwa. Tafadhali ingia tena.",
     "saveFailedToast": "Hiyo haikuhifadhiwa. Majibu yako bado yapo hapa. Tafadhali jaribu tena.",
-    "collapse": "Kunja"
+    "collapse": "Kunja",
+    "steps": {
+      "lonely": {
+        "title": "Kujihisi mpweke kidogo"
+      }
+    }
   },
   "savedWorkCard": {
     "title": "Kazi yako iliyohifadhiwa",
@@ -2444,7 +2459,9 @@
     "completed": "Imekamilika",
     "steadySteps": "Hatua thabiti",
     "yourFocus": "Lengo lako (mpango wako mrefu zaidi): {{label}}",
-    "seeGoalProgress": "Tazama maendeleo ya lengo lako →"
+    "seeGoalProgress": "Tazama maendeleo ya lengo lako →",
+    "donePrefix": "Imekamilika",
+    "next": "Inayofuata"
   },
   "activityPage": {
     "title": "Shughuli na Mfululizo",
@@ -2794,7 +2811,13 @@
     "today": "Leo",
     "yourSupport": "Msaada wako",
     "explore": "Chunguza",
-    "crisisTileDesc": "Msaada wa haraka"
+    "crisisTileDesc": "Msaada wa haraka",
+    "dangerLead": "Uko hatarini sasa hivi?",
+    "notEmergency": "Theralink haifuatiliwi na si huduma ya dharura. Ukiwa hatarini, piga nambari ya dharura ya eneo lako.",
+    "letItOut": {
+      "talk": "Lifikirie pamoja"
+    },
+    "dangerLink": "Pata msaada sasa"
   },
   "savedWork": {
     "categoryPrefix": "Zana za matibabu",
@@ -3359,7 +3382,8 @@
     "presentingConcerns": {
       "label": "Kinachokuleta kwenye tiba ni nini?",
       "hint": "Mahangaiko, dalili, au hali unayotaka msaada kwayo.",
-      "placeholder": "mfano, wasiwasi unaojijenga kwa miezi michache, matatizo ya usingizi..."
+      "placeholder": "mfano, wasiwasi unaojijenga kwa miezi michache, matatizo ya usingizi...",
+      "question": "Kinachokuleta kwenye tiba ni nini?"
     },
     "relevantHistory": {
       "label": "Historia inayofaa",
@@ -3387,7 +3411,8 @@
     "saving": "Inawasilisha…",
     "submittedTitle": "Fomu ya ujio imewasilishwa",
     "submittedDesc": "Mtaalamu wako anaweza sasa kuona hii kabla ya kipindi chako kijacho.",
-    "saveError": "Haikuweza kuhifadhi fomu yako ya ujio. Tafadhali jaribu tena."
+    "saveError": "Haikuweza kuhifadhi fomu yako ya ujio. Tafadhali jaribu tena.",
+    "next": "Inayofuata"
   },
   "intakeFormCard": {
     "title": "Msaidie mtaalamu wako kukufahamu",
@@ -3447,5 +3472,17 @@
     "tracks": "Njia zilizoelekezwa",
     "pickUp": "Endelea pale ulipoacha",
     "resumeBtn": "Endelea"
+  },
+  "premiumHome": {
+    "fromTherapist": "Kutoka mtaalamu wako",
+    "findTherapist": "Pata mtaalamu wa tiba"
+  },
+  "lookBack": {
+    "month": "Mwezi wako kwa mtazamo"
+  },
+  "weeklyCheckUp": {
+    "support": {
+      "emotional": "Ongea na Thera"
+    }
   }
 }

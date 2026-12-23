@@ -273,11 +273,19 @@
       "shout": "Shout : envoie HELLO au 85258",
       "international": "International : consulte /get-help",
       "viewAllResources": "Voir toutes les ressources de crise",
-      "continueAnyway": "Continuer à discuter avec Thera quand même"
+      "continueAnyway": "Continuer à discuter avec Thera quand même",
+      "notMonitored": "Personne chez Theralink ne suit cette conversation et personne ne vous contactera. Veuillez contacter l'un de ces services maintenant. Ce sont des personnes qui peuvent aider.",
+      "therapistNote": "Si vous continuez, votre thérapeute recevra une courte note indiquant que vous traversez peut-être un moment difficile. Il peut s'écouler des heures ou des jours avant qu'elle soit lue."
     },
     "newChatLabel": "Nouveau chat",
     "historyLabel": "Historique",
     "notCrisisNote": "Thera n'est pas un service d'urgence.",
     "getHelpLink": "Obtenir de l'aide maintenant"
+  },
+  "crisisWatch": {
+    "body": "Une partie de ce que vous avez écrit semble très lourde. Vous n'avez pas à porter cela sans aide : quelqu'un peut vous parler dès maintenant."
+  },
+  "remembered": {
+    "ask": "Comment ça s'est passé ?"
   }
 }

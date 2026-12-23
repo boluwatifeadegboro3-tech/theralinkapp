@@ -143,7 +143,8 @@
     "upgradeNow": "今すぐアップグレード",
     "needMoreThanSeats": "{{count}}シート以上が必要ですか？",
     "contactEnterpriseTeam": "カスタム料金・ソリューションについては、エンタープライズチームまでご連絡ください",
-    "contactUs": "お問い合わせ"
+    "contactUs": "お問い合わせ",
+    "seatsCountPlain": "{{count}}シート"
   },
   "orgDashboard": {
     "activeMembers": "アクティブなメンバー",
@@ -161,7 +162,8 @@
     "modulesCompleted": "完了したモジュール数",
     "assessmentCompletion": "評価の完了率",
     "privacyNotice": "プライバシーに関するお知らせ",
-    "privacyNoticeBody": "ここに表示されるデータはすべて集計・匿名化されたものです。個々のメンバーのデータが組織の管理者に表示されることはありません。メンバーは自身のプライバシー設定を管理でき、いつでも集計分析からオプトアウトできます。"
+    "privacyNoticeBody": "ここに表示されるデータはすべて集計・匿名化されたものです。個々のメンバーのデータが組織の管理者に表示されることはありません。メンバーは自身のプライバシー設定を管理でき、いつでも集計分析からオプトアウトできます。",
+    "lessonsFinished": "完了したレッスン数"
   },
   "orgMemberList": {
     "title": "組織のメンバー",
@@ -186,7 +188,8 @@
     "roleUpdatedDesc": "このメンバーは{{role}}になりました。",
     "roleAdmin": "管理者",
     "roleMember": "一般メンバー",
-    "updateRoleFailedDesc": "役割を更新できませんでした。"
+    "updateRoleFailedDesc": "役割を更新できませんでした。",
+    "joinedShort": "{{date}}に参加"
   },
   "enterprisePage": {
     "enterpriseShort": "エンタープライズ",
@@ -256,7 +259,8 @@
     "failedToStartCheckout": "お支払い手続きを開始できませんでした。",
     "welcomeTitle": "ようこそ！",
     "joinedOrgDesc": "組織に参加しました。",
-    "failedToJoinOrg": "組織に参加できませんでした。"
+    "failedToJoinOrg": "組織に参加できませんでした。",
+    "forOrganisations": "組織向け"
   },
   "orgInviteManager": {
     "adminOnly": "招待コードは組織の管理者のみ管理できます。",
@@ -281,7 +285,8 @@
     "toastCopiedDescription": "招待コードをクリップボードにコピーしました。",
     "toastDeletedTitle": "コードを削除しました",
     "toastDeletedDescription": "招待コードが削除されました。",
-    "toastDeleteFailedDescription": "コードの削除に失敗しました。"
+    "toastDeleteFailedDescription": "コードの削除に失敗しました。",
+    "seatsAvailable_one": "残り{{count}}シート"
   },
   "orgSettingsTab": {
     "adminOnly": "設定は組織の管理者のみ管理できます。",
@@ -443,5 +448,9 @@
       "body": "今週は{{checkIns}}件のチェックインと{{modules}}件のモジュール完了がありました。従業員がメンタルウェルネスに積極的に投資していることを示しています。"
     },
     "footerDisclaimer": "すべてのデータは集計・匿名化されています。個人の記録が共有されることはありません。"
+  },
+  "orgInsights": {
+    "lessonsThisWeek": "完了したレッスン数",
+    "teamActive": "{{pct}}%がアクティブ"
   }
 }

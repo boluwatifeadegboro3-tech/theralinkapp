@@ -62,5 +62,14 @@
   },
   "typingIndicator": {
     "avatarAlt": "Olùrànlọ́wọ́ Thera"
+  },
+  "sessionRoom": {
+    "join": "Darapọ̀ Nínú Ẹ̀rọ Aṣàwárí",
+    "goals": "Àwọn góńgó fún ìtọ́jú",
+    "noCheckIns": "Kò sí ìyẹ̀wò-ìpò tí a pín síbẹ̀.",
+    "status": {
+      "completed": "Ti Parí"
+    },
+    "therapistFallback": "onímọ̀-ìtọ́jú rẹ"
   }
 }

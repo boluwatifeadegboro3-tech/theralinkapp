@@ -298,13 +298,17 @@ export default function Onboarding() {
   }, [user, authLoading, t]);
 
   // Derive step flow — step 3 (invite code) is skipped if hasTherapist === 'no'
+  const skipsCode = cameFromInvite || hasTherapist === 'no';
+  // Count only the steps this person will see, so 2 is never followed by 4.
+  const shownStep = skipsCode && step > 3 ? step - 1 : step;
+  const shownTotal = skipsCode ? TOTAL - 1 : TOTAL;
   const goNext = () => {
     // Invited people see who they will be connected to, then skip the code step.
-    if (step === 2 && (cameFromInvite || hasTherapist === 'no')) setStep(4);
+    if (step === 2 && skipsCode) setStep(4);
     else setStep(step + 1);
   };
   const goBack = () => {
-    if (step === 4 && (cameFromInvite || hasTherapist === 'no')) setStep(2);
+    if (step === 4 && skipsCode) setStep(2);
     else setStep(step - 1);
   };
 
@@ -562,7 +566,7 @@ export default function Onboarding() {
           )}
         </div>
 
-        <div className="relative mb-7 h-40 overflow-hidden rounded-3xl lg:hidden">
+        <div className="on-photo relative mb-7 h-40 overflow-hidden rounded-3xl lg:hidden">
           <AnimatePresence initial={false}>
             <motion.img
               key={step}
@@ -577,11 +581,11 @@ export default function Onboarding() {
           </AnimatePresence>
           <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" aria-hidden="true" />
           <div className="absolute inset-x-4 bottom-4 space-y-2">
-            <p className="text-[13px] font-semibold tracking-wide text-background">{t('onboarding.stepOf', { step, total: TOTAL })}</p>
+            <p className="text-[13px] font-semibold tracking-wide text-background">{t('onboarding.stepOf', { step: shownStep, total: shownTotal })}</p>
             <div className="flex gap-1" aria-hidden="true">
-              {Array.from({ length: TOTAL }).map((_, i) => (
+              {Array.from({ length: shownTotal }).map((_, i) => (
                 <div key={i} className="h-1.5 flex-1 overflow-hidden rounded-full bg-background/35">
-                  <span className="block h-full origin-left rounded-full bg-background transition-transform duration-1000 ease-[cubic-bezier(0.25,0.8,0.25,1)]" style={{ transform: `scaleX(${i < step ? 1 : 0})` }} />
+                  <span className="block h-full origin-left rounded-full bg-background transition-transform duration-1000 ease-[cubic-bezier(0.25,0.8,0.25,1)]" style={{ transform: `scaleX(${i < shownStep ? 1 : 0})` }} />
                 </div>
               ))}
             </div>
@@ -590,11 +594,11 @@ export default function Onboarding() {
 
         {/* Progress (larger screens, beside the photo panel) */}
         <div className="mb-8 hidden space-y-2.5 lg:block">
-          <p className="text-[15px] text-foreground/80">{t('onboarding.stepOf', { step, total: TOTAL })}</p>
+          <p className="text-[15px] text-foreground/80">{t('onboarding.stepOf', { step: shownStep, total: shownTotal })}</p>
           <div className="flex gap-1">
-            {Array.from({ length: TOTAL }).map((_, i) => (
+            {Array.from({ length: shownTotal }).map((_, i) => (
               <div key={i} className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
-                <span className="block h-full origin-left rounded-full bg-forest transition-transform duration-1000 ease-[cubic-bezier(0.25,0.8,0.25,1)]" style={{ transform: `scaleX(${i < step ? 1 : 0})` }} />
+                <span className="block h-full origin-left rounded-full bg-forest transition-transform duration-1000 ease-[cubic-bezier(0.25,0.8,0.25,1)]" style={{ transform: `scaleX(${i < shownStep ? 1 : 0})` }} />
               </div>
             ))}
           </div>

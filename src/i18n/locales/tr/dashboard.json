@@ -492,7 +492,8 @@
       "forAfternoon": "Bu öğleden sonra için",
       "forEvening": "Bu akşam için",
       "goalStepsNoteOne": "Bugünün adımlarından 1 tanesi odağına da katkı sağlıyor: {{label}}. İlerlemeni gör →",
-      "goalStepsNoteOther": "Bugünün adımlarından {{count}} tanesi odağına da katkı sağlıyor: {{label}}. İlerlemeni gör →"
+      "goalStepsNoteOther": "Bugünün adımlarından {{count}} tanesi odağına da katkı sağlıyor: {{label}}. İlerlemeni gör →",
+      "next": "Sonraki"
     }
   },
   "checkInFlow": {
@@ -845,6 +846,9 @@
       "thinking": "Bir saniye…",
       "placeholder": "İstediğin kadar konuş…",
       "finish": "Şimdilik bu kadar"
+    },
+    "ratings": {
+      "functioningLow": "Baş edilemez"
     }
   },
   "progress": {
@@ -1407,6 +1411,12 @@
         "title": "Reminders are off",
         "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
         "actionLabel": "Open notification settings"
+      },
+      "betweenSessions": {
+        "actionLabel": "Terapistimi aç"
+      },
+      "alwaysHere": {
+        "cta": "Bitti"
       }
     },
     "therapist": {
@@ -2432,7 +2442,9 @@
     "back": "Geri",
     "done": "Bitti",
     "yourFocus": "Odak noktanız (uzun vadeli planınız): {{label}}",
-    "seeGoalProgress": "Hedefindeki ilerlemeyi gör →"
+    "seeGoalProgress": "Hedefindeki ilerlemeyi gör →",
+    "donePrefix": "Bitti",
+    "next": "Sonraki"
   },
   "activityPage": {
     "title": "Etkinlik ve Seri",
@@ -2742,7 +2754,13 @@
     "today": "Bugün",
     "yourSupport": "Desteğin",
     "explore": "Keşfet",
-    "crisisTileDesc": "Anında destek"
+    "crisisTileDesc": "Anında destek",
+    "dangerLead": "Şu anda tehlikede misiniz?",
+    "notEmergency": "Theralink izlenmez ve acil servis değildir. Tehlikedeyseniz yerel acil durum numarasını arayın.",
+    "letItOut": {
+      "talk": "Konuş"
+    },
+    "dangerLink": "Şimdi yardım al"
   },
   "savedWork": {
     "categoryPrefix": "Terapötik araçlar",
@@ -3405,7 +3423,8 @@
     "presentingConcerns": {
       "label": "Sizi terapiye ne getiriyor?",
       "hint": "Yardım istediğiniz kaygılar, belirtiler veya durumlar.",
-      "placeholder": "örn. birkaç aydır biriken kaygı, uyku sorunu..."
+      "placeholder": "örn. birkaç aydır biriken kaygı, uyku sorunu...",
+      "question": "Sizi terapiye ne getiriyor?"
     },
     "relevantHistory": {
       "label": "İlgili geçmiş",
@@ -3433,7 +3452,9 @@
     "saving": "Gönderiliyor…",
     "submittedTitle": "Giriş formu gönderildi",
     "submittedDesc": "Terapistiniz bunu şimdi bir sonraki seanstan önce görebilir.",
-    "saveError": "Giriş formunuz kaydedilemedi. Lütfen tekrar deneyin."
+    "saveError": "Giriş formunuz kaydedilemedi. Lütfen tekrar deneyin.",
+    "next": "Sonraki",
+    "send": "{{name}} kişisine gönder"
   },
   "intakeFormCard": {
     "title": "Terapistinizin sizi tanımasına yardım edin",
@@ -3496,5 +3517,16 @@
   },
   "rail": {
     "quoteSteady": "Küçük ama istikrarlı adımlar önemlidir. İhtiyaç duyduğunuzda geri gelin."
+  },
+  "premiumHome": {
+    "fromTherapist": "Terapistinizden"
+  },
+  "lookBack": {
+    "month": "Ayın özeti"
+  },
+  "weeklyCheckUp": {
+    "support": {
+      "emotional": "Thera ile Konuş"
+    }
   }
 }

@@ -182,7 +182,8 @@
     "toastUserBanned": "Пользователь заблокирован",
     "toastUserSuspended_one": "Пользователь приостановлен на {{count}} день",
     "toastUserSuspended_other": "Пользователь приостановлен на {{count}} дней",
-    "toastModerationCleared": "Ограничения сняты"
+    "toastModerationCleared": "Ограничения сняты",
+    "caseloadActiveClients": "Активные клиенты"
   },
   "applicationFullDetail": {
     "preparingLinks": "Подготовка защищённых ссылок…",
@@ -1084,5 +1085,12 @@
     "reasonPlaceholder": "Причина (необязательно)",
     "cancel": "Отмена",
     "removeConfirm": "Удалить"
+  },
+  "adminConsole": {
+    "intake": "Процесс приёма клиентов",
+    "nav": {
+      "profileChanges": "Изменения профилей",
+      "supportTickets": "Обращения в поддержку"
+    }
   }
 }

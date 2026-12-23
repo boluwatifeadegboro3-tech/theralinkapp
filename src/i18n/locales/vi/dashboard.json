@@ -492,7 +492,8 @@
       "forAfternoon": "Cho buổi chiều này",
       "forEvening": "Cho buổi tối này",
       "goalStepsNoteOne": "1 trong các bước hôm nay cũng được tính vào trọng tâm của bạn: {{label}}. Xem tiến độ của bạn →",
-      "goalStepsNoteOther": "{{count}} trong các bước hôm nay cũng được tính vào trọng tâm của bạn: {{label}}. Xem tiến độ của bạn →"
+      "goalStepsNoteOther": "{{count}} trong các bước hôm nay cũng được tính vào trọng tâm của bạn: {{label}}. Xem tiến độ của bạn →",
+      "next": "Tiếp"
     }
   },
   "checkInFlow": {
@@ -845,6 +846,9 @@
       "thinking": "Một chút…",
       "placeholder": "Nói bao nhiêu tùy bạn…",
       "finish": "Vậy là đủ cho bây giờ"
+    },
+    "ratings": {
+      "functioningLow": "Không thể kiểm soát được"
     }
   },
   "progress": {
@@ -1405,6 +1409,12 @@
         "title": "Reminders are off",
         "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
         "actionLabel": "Open notification settings"
+      },
+      "betweenSessions": {
+        "actionLabel": "Mở chuyên gia trị liệu của tôi"
+      },
+      "alwaysHere": {
+        "cta": "Hoàn thành"
       }
     },
     "therapist": {
@@ -2430,7 +2440,9 @@
     "completed": "Đã hoàn thành",
     "steadySteps": "Các bước ổn định",
     "yourFocus": "Trọng tâm của bạn (kế hoạch dài hạn của bạn): {{label}}",
-    "seeGoalProgress": "Xem tiến độ mục tiêu của bạn →"
+    "seeGoalProgress": "Xem tiến độ mục tiêu của bạn →",
+    "donePrefix": "Hoàn thành",
+    "next": "Tiếp"
   },
   "activityPage": {
     "title": "Hoạt động & Chuỗi ngày",
@@ -2740,7 +2752,13 @@
     "today": "Hôm nay",
     "yourSupport": "Hỗ trợ của bạn",
     "explore": "Khám phá",
-    "crisisTileDesc": "Hỗ trợ ngay lập tức"
+    "crisisTileDesc": "Hỗ trợ ngay lập tức",
+    "dangerLead": "Đang gặp nguy hiểm?",
+    "notEmergency": "Theralink không được giám sát và không phải là dịch vụ khẩn cấp. Nếu bạn gặp nguy hiểm, hãy gọi số khẩn cấp tại địa phương.",
+    "letItOut": {
+      "talk": "Nói về điều đó"
+    },
+    "dangerLink": "Nhận trợ giúp ngay"
   },
   "savedWork": {
     "categoryPrefix": "Công cụ trị liệu",
@@ -3401,7 +3419,8 @@
     "presentingConcerns": {
       "label": "Điều gì đưa bạn đến trị liệu?",
       "hint": "Những mối lo, triệu chứng, hoặc tình huống bạn muốn được giúp đỡ.",
-      "placeholder": "ví dụ: lo lắng tích tụ trong vài tháng qua, khó ngủ..."
+      "placeholder": "ví dụ: lo lắng tích tụ trong vài tháng qua, khó ngủ...",
+      "question": "Điều gì đưa bạn đến trị liệu?"
     },
     "relevantHistory": {
       "label": "Lịch sử liên quan",
@@ -3429,7 +3448,9 @@
     "saving": "Đang gửi…",
     "submittedTitle": "Đã gửi mẫu tiếp nhận",
     "submittedDesc": "Nhà trị liệu của bạn giờ có thể xem điều này trước buổi tiếp theo.",
-    "saveError": "Không thể lưu mẫu tiếp nhận của bạn. Vui lòng thử lại."
+    "saveError": "Không thể lưu mẫu tiếp nhận của bạn. Vui lòng thử lại.",
+    "next": "Tiếp",
+    "send": "Gửi cho {{name}}"
   },
   "intakeFormCard": {
     "title": "Giúp nhà trị liệu hiểu bạn hơn",
@@ -3492,5 +3513,13 @@
   },
   "rail": {
     "quoteSteady": "Những bước nhỏ, đều đặn đều có ý nghĩa. Hãy quay lại bất cứ khi nào bạn cần."
+  },
+  "lookBack": {
+    "month": "Tháng của bạn nhìn lại"
+  },
+  "weeklyCheckUp": {
+    "support": {
+      "emotional": "Nói chuyện với Thera"
+    }
   }
 }

@@ -136,6 +136,9 @@
             "title": "Unen rauhoittuminen",
             "description": "Lyhyt iltatarkistuslista, joka auttaa kehoasi rauhoittumaan unta varten",
             "time": "3 min"
+          },
+          "relapse-plan": {
+            "title": "Retkahduksen ehkäisysuunnitelma"
           }
         }
       },

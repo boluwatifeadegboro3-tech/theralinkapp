@@ -24,7 +24,7 @@ export function PhotoHeader({ image, title, subtitle, back, kicker, corner, chil
   // A back that steps out of a sub-screen is also what the top bar's Back does.
   useBackOverride(back?.onClick);
   return (
-    <div className="relative isolate overflow-hidden rounded-3xl">
+    <div className="on-photo relative isolate overflow-hidden rounded-3xl">
       <img src={image} alt="" width={1200} height={600} className="absolute inset-0 -z-10 h-full w-full object-cover" />
       <span className="absolute inset-0 -z-10 bg-gradient-to-t from-foreground/80 via-foreground/35 to-foreground/5" aria-hidden="true" />
       <div className={`flex min-h-[11rem] flex-col justify-end gap-1 px-5 pb-5 sm:min-h-[13rem] ${back ? (inShell ? 'pt-[4.5rem] md:pt-14' : 'pt-[4.5rem]') : 'pt-14'}`}>

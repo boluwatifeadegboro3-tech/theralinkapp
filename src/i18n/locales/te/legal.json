@@ -89,7 +89,8 @@
     "section13Title": "13. సంప్రదింపు",
     "section13Intro": "ఈ విధానం లేదా మీ డేటా గురించి మీకు ప్రశ్నలు ఉంటే:",
     "section13Email": "ఇమెయిల్: <1>info@theralinkapp.me</1>",
-    "section13Location": "స్థానం: యునైటెడ్ కింగ్‌డమ్"
+    "section13Location": "స్థానం: యునైటెడ్ కింగ్‌డమ్",
+    "section8TherapistTitle": "మీ థెరపిస్ట్"
   },
   "terms": {
     "brandName": "Theralink",
@@ -1096,5 +1097,10 @@
       "title": "సహాయం కావాలా?",
       "body": "గోప్యత లేదా భద్రత గురించి ప్రశ్నలు ఉన్నాయా? <1>info@theralinkapp.me</1>లో మమ్మల్ని సంప్రదించండి. మీరు <2>భద్రతా FAQ</2>ను కూడా చదవవచ్చు."
     }
+  },
+  "legalPage": {
+    "dangerLead": "ఇప్పుడు ప్రమాదంలో ఉన్నారా?",
+    "dangerLink": "ఇప్పుడే సహాయం పొందండి",
+    "privacy": "గోప్యతా విధానం"
   }
 }

@@ -29,7 +29,8 @@
     "reflections": "성찰",
     "progress": "진행 상황",
     "history": "기록",
-    "getHelpNow": "지금 도움 받기"
+    "getHelpNow": "지금 도움 받기",
+    "talkToThera": "이야기 나누기"
   },
   "myTherapist": {
     "title": "내 치료사",
@@ -101,7 +102,12 @@
     "requestReschedule": "일정 변경 요청",
     "reschedulingSession": "{{date}} 세션 일정을 변경합니다 — 아래에서 새 시간을 선택하세요.",
     "cancelReschedule": "취소",
-    "loadErrorDescription": "치료사 연결 정보를 불러오는 중 문제가 발생했습니다. 다시 시도해 주세요."
+    "loadErrorDescription": "치료사 연결 정보를 불러오는 중 문제가 발생했습니다. 다시 시도해 주세요.",
+    "cancelSession": "세션 취소",
+    "doneHeading": "완료",
+    "requestPanel": {
+      "kicker": "세션 요청"
+    }
   },
   "actions": {
     "save": "저장",
@@ -258,6 +264,12 @@
     "progress": {
       "title": "진행 상황 및 인사이트",
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
+    },
+    "therapistConsole": {
+      "title": "치료사 콘솔"
+    },
+    "eveningRitual": {
+      "title": "저녁 마무리"
     }
   },
   "questionnaireQuestions": {
@@ -347,7 +359,12 @@
       "title": "문의하기",
       "description": "Theralink에 대해 궁금한 점이 있으신가요? 저희 팀에 문의해 주세요 — 보통 영업일 기준 하루 안에 답변드립니다."
     },
-    "openTicket": "지원 티켓 열기"
+    "openTicket": "지원 티켓 열기",
+    "dangerLead": "지금 위험한 상황인가요?",
+    "quick": {
+      "orgsTitle": "조직용"
+    },
+    "dangerLink": "지금 도움 받기"
   },
   "unsubscribePage": {
     "title": "Theralink 이메일 구독 해지",
@@ -460,6 +477,18 @@
     "meta": {
       "title": "사용자 가이드",
       "description": "Theralink의 모든 것을 담은 완전 가이드: 치료 도구, 가이드 프로그램, Thera AI, 전문가 지원, 진행 상황 등."
+    },
+    "v2": {
+      "crisisPrompt": "지금 위험한 상황인가요?",
+      "crisisLink": "지금 도움 받기",
+      "items": {
+        "getHelp": {
+          "title": "지금 도움 받기"
+        },
+        "findTherapist": {
+          "title": "치료사 찾기"
+        }
+      }
     }
   },
   "becomeTherapistPage": {
@@ -830,5 +859,13 @@
     "again": "다시 하기",
     "disclaimer": "Theralink는 응급 서비스가 아닙니다. 자신이나 다른 사람을 해칠 수 있다면,",
     "disclaimerLink": "지금 긴급 도움을 받으세요"
+  },
+  "smartSearch": {
+    "crisisBody": "안전하지 않을 수도 있다면, 언제든 지금 바로 실제 사람이 도와줄 수 있습니다.",
+    "getHelp": "지금 도움 받기",
+    "talkThera": "Thera와 이야기 나누기"
+  },
+  "selfHarmHelpNote": {
+    "link": "지금 도움 받기"
   }
 }

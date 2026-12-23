@@ -492,7 +492,8 @@
       "forAfternoon": "Per questo pomeriggio",
       "forEvening": "Per questa sera",
       "goalStepsNoteOne": "1 dei passi di oggi conta anche per il tuo obiettivo: {{label}}. Vedi i tuoi progressi →",
-      "goalStepsNoteOther": "{{count}} dei passi di oggi contano anche per il tuo obiettivo: {{label}}. Vedi i tuoi progressi →"
+      "goalStepsNoteOther": "{{count}} dei passi di oggi contano anche per il tuo obiettivo: {{label}}. Vedi i tuoi progressi →",
+      "next": "Avanti"
     }
   },
   "checkInFlow": {
@@ -845,6 +846,9 @@
       "thinking": "Un momento…",
       "placeholder": "Dì tanto o poco quanto vuoi…",
       "finish": "Per ora è tutto"
+    },
+    "ratings": {
+      "functioningLow": "Non gestibile"
     }
   },
   "progress": {
@@ -1407,6 +1411,12 @@
         "title": "Reminders are off",
         "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
         "actionLabel": "Open notification settings"
+      },
+      "betweenSessions": {
+        "actionLabel": "Apri il mio terapeuta"
+      },
+      "alwaysHere": {
+        "cta": "Completato"
       }
     },
     "therapist": {
@@ -2432,7 +2442,9 @@
     "completed": "Completato",
     "steadySteps": "Passi stabili",
     "yourFocus": "Il tuo focus (il tuo piano a lungo termine): {{label}}",
-    "seeGoalProgress": "Vedi i progressi del tuo obiettivo →"
+    "seeGoalProgress": "Vedi i progressi del tuo obiettivo →",
+    "donePrefix": "Completato",
+    "next": "Avanti"
   },
   "activityPage": {
     "title": "Attività e Serie",
@@ -2742,7 +2754,13 @@
     "today": "Oggi",
     "yourSupport": "Il tuo supporto",
     "explore": "Esplora",
-    "crisisTileDesc": "Supporto immediato"
+    "crisisTileDesc": "Supporto immediato",
+    "dangerLead": "In pericolo in questo momento?",
+    "notEmergency": "Theralink non è monitorato e non è un servizio di emergenza. Se sei in pericolo, chiama il numero di emergenza locale.",
+    "letItOut": {
+      "talk": "Parlarne"
+    },
+    "dangerLink": "Chiedi aiuto ora"
   },
   "savedWork": {
     "categoryPrefix": "Strumenti terapeutici",
@@ -3405,7 +3423,8 @@
     "presentingConcerns": {
       "label": "Cosa ti porta in terapia?",
       "hint": "Le preoccupazioni, i sintomi o le situazioni per cui vuoi aiuto.",
-      "placeholder": "es. ansia che cresce da alcuni mesi, difficoltà a dormire..."
+      "placeholder": "es. ansia che cresce da alcuni mesi, difficoltà a dormire...",
+      "question": "Cosa ti porta in terapia?"
     },
     "relevantHistory": {
       "label": "Storia rilevante",
@@ -3433,7 +3452,9 @@
     "saving": "Invio in corso…",
     "submittedTitle": "Modulo di ammissione inviato",
     "submittedDesc": "Il tuo terapeuta può ora vederlo prima della prossima sessione.",
-    "saveError": "Non è stato possibile salvare il modulo di ammissione. Riprova."
+    "saveError": "Non è stato possibile salvare il modulo di ammissione. Riprova.",
+    "next": "Avanti",
+    "send": "Invia a {{name}}"
   },
   "intakeFormCard": {
     "title": "Aiuta il tuo terapeuta a conoscerti",
@@ -3536,5 +3557,16 @@
   },
   "rail": {
     "quoteSteady": "I piccoli passi costanti contano. Torna quando ne hai bisogno."
+  },
+  "premiumHome": {
+    "fromTherapist": "Dal tuo terapeuta"
+  },
+  "lookBack": {
+    "month": "Il tuo mese in rassegna"
+  },
+  "weeklyCheckUp": {
+    "support": {
+      "emotional": "Parla con Thera"
+    }
   }
 }

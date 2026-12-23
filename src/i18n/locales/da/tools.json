@@ -136,6 +136,9 @@
             "title": "Aftennedtrapning",
             "description": "En kort aftentjekliste, der hjælper din krop med at falde til ro til søvn",
             "time": "3 min"
+          },
+          "relapse-plan": {
+            "title": "Tilbagefaldsforebyggelsesplan"
           }
         }
       },

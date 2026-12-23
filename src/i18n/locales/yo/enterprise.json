@@ -274,7 +274,8 @@
     "upgradeNow": "Gòkè Lọ Báyìí",
     "needMoreThanSeats": "Nílò ààyè ju {{count}} lọ?",
     "contactEnterpriseTeam": "Kàn sí ẹgbẹ́ ilé-iṣẹ́ wa fún owó àti àwọn ìdáhùn tí a ṣe fún ọ",
-    "contactUs": "Kàn Sí Wa"
+    "contactUs": "Kàn Sí Wa",
+    "seatsCountPlain": "Ààyè {{count}}"
   },
   "orgDashboard": {
     "activeMembers": "Àwọn Ọmọ Ẹgbẹ́ Tí Ń Ṣiṣẹ́",
@@ -292,7 +293,8 @@
     "modulesCompleted": "Àwọn ẹ̀kọ́ tí ó parí",
     "assessmentCompletion": "Ìparí àyẹ̀wò",
     "privacyNotice": "Ìkéde Ìpamọ́",
-    "privacyNoticeBody": "Gbogbo dátà tí a fihàn níhìn-ín jẹ́ àkópọ̀ àti aláìníkọ. A kì í fi dátà ọmọ ẹgbẹ́ ẹnìkọ̀ọ̀kan hàn sí àwọn alábòójútó àjọ láé. Àwọn ọmọ ẹgbẹ́ ń ṣàkóso àwọn ètò ìpamọ́ tiwọn, wọ́n sì lè yọ̀ kúrò nínú ìtúpalẹ̀ àkópọ̀ nígbàkigbà."
+    "privacyNoticeBody": "Gbogbo dátà tí a fihàn níhìn-ín jẹ́ àkópọ̀ àti aláìníkọ. A kì í fi dátà ọmọ ẹgbẹ́ ẹnìkọ̀ọ̀kan hàn sí àwọn alábòójútó àjọ láé. Àwọn ọmọ ẹgbẹ́ ń ṣàkóso àwọn ètò ìpamọ́ tiwọn, wọ́n sì lè yọ̀ kúrò nínú ìtúpalẹ̀ àkópọ̀ nígbàkigbà.",
+    "lessonsFinished": "Ẹ̀kọ́ Tí Ó Parí"
   },
   "orgMemberList": {
     "title": "Àwọn Ọmọ Ẹgbẹ́ Àjọ",
@@ -317,7 +319,8 @@
     "roleUpdatedDesc": "Ọmọ ẹgbẹ́ náà jẹ́ {{role}} báyìí.",
     "roleAdmin": "alábòójútó kan",
     "roleMember": "ọmọ ẹgbẹ́ déédé kan",
-    "updateRoleFailedDesc": "Kò lè ṣe ìmúdójúiwọ̀n ipò."
+    "updateRoleFailedDesc": "Kò lè ṣe ìmúdójúiwọ̀n ipò.",
+    "joinedShort": "Dara Pọ̀ {{date}}"
   },
   "enterprisePage": {
     "enterpriseShort": "Ilé-Iṣẹ́",
@@ -387,7 +390,8 @@
     "failedToStartCheckout": "Kò lè bẹ̀rẹ̀ ìsanwó.",
     "welcomeTitle": "Káàbọ̀!",
     "joinedOrgDesc": "O ti dara pọ̀ mọ́ àjọ náà.",
-    "failedToJoinOrg": "Kò lè dara pọ̀ mọ́ àjọ."
+    "failedToJoinOrg": "Kò lè dara pọ̀ mọ́ àjọ.",
+    "forOrganisations": "Fún àwọn àjọ"
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "Kò sí ọmọ ẹgbẹ́ tó síbẹ̀ fún ìjìnlẹ̀ òye ẹgbẹ́",
@@ -444,5 +448,9 @@
       "body": "Ìyẹ̀wò-ìpò {{checkIns}} àti ìparí ẹ̀kọ́ {{modules}} ní ọ̀sẹ̀ yìí. ó fi hàn ìfilọ́lẹ̀ àwọn òṣìṣẹ́ nínú àlàáfíà ọpọlọ."
     },
     "footerDisclaimer": "Gbogbo dátà jẹ́ àkópọ̀ àti aláìníkọ. A kì í pín àwọn àkọsílẹ̀ ẹnìkọ̀ọ̀kan láé."
+  },
+  "orgInsights": {
+    "lessonsThisWeek": "Ẹ̀kọ́ Tí Ó Parí",
+    "teamActive": "{{pct}}% ń ṣiṣẹ́"
   }
 }

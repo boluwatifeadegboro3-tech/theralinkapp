@@ -274,7 +274,8 @@
     "upgradeNow": "Haɴaka Yanzu",
     "needMoreThanSeats": "Kuna buƴatar fiye da wurare {{count}}?",
     "contactEnterpriseTeam": "Tuntuɴi ƴungiyar kamfaninmu don farashi da hanyoyin musamman",
-    "contactUs": "Tuntuɴi Mu"
+    "contactUs": "Tuntuɴi Mu",
+    "seatsCountPlain": "wurare {{count}}"
   },
   "orgDashboard": {
     "activeMembers": "Membobi Masu Aiki",
@@ -292,7 +293,8 @@
     "modulesCompleted": "Sassan da aka kammala",
     "assessmentCompletion": "Kammala bincike",
     "privacyNotice": "Sanarwar Sirri",
-    "privacyNoticeBody": "Dukkan bayanin da aka nuna a nan an tattara su ba tare da suna ba. Admin na ƴungiya ba su taɴa ganin bayanin memba ɗaya ba. Membobi suna sarrafa saitunan sirrin kansu kuma za su iya ƴin bincike a kowane lokaci."
+    "privacyNoticeBody": "Dukkan bayanin da aka nuna a nan an tattara su ba tare da suna ba. Admin na ƴungiya ba su taɴa ganin bayanin memba ɗaya ba. Membobi suna sarrafa saitunan sirrin kansu kuma za su iya ƴin bincike a kowane lokaci.",
+    "lessonsFinished": "Darussan Da Aka Kammala"
   },
   "orgMemberList": {
     "title": "Membobin Ƴungiya",
@@ -317,7 +319,8 @@
     "roleUpdatedDesc": "Memba yanzu {{role}}.",
     "roleAdmin": "admin ne",
     "roleMember": "memba na yau da kullum ne",
-    "updateRoleFailedDesc": "An kasa sabunta matsayi."
+    "updateRoleFailedDesc": "An kasa sabunta matsayi.",
+    "joinedShort": "Ya shiga {{date}}"
   },
   "enterprisePage": {
     "enterpriseShort": "Kamfani",
@@ -387,7 +390,8 @@
     "failedToStartCheckout": "An kasa fara biyan kuɗi.",
     "welcomeTitle": "Barka da zuwa!",
     "joinedOrgDesc": "Ka shiga ƴungiya.",
-    "failedToJoinOrg": "An kasa shiga ƴungiya."
+    "failedToJoinOrg": "An kasa shiga ƴungiya.",
+    "forOrganisations": "Don ƴungiyoyi"
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "Babu isashen membobi tukuna don fahimtar ƴungiya",
@@ -444,5 +448,9 @@
       "body": "Rajistoci {{checkIns}} da kammala sassa {{modules}} wannan mako. yana nuna zuba jari na aiki na ma'aikata a lafiyar hankali."
     },
     "footerDisclaimer": "Dukkan bayani an tattara su ba tare da suna ba. Ba a taɴa raba rajistan mutum ɗaya ba."
+  },
+  "orgInsights": {
+    "lessonsThisWeek": "Darussan Da Aka Kammala",
+    "teamActive": "{{pct}}% masu aiki"
   }
 }

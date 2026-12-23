@@ -1094,5 +1094,12 @@
     "reasonPlaceholder": "కారణం (ఐచ్ఛికం)",
     "cancel": "రద్దు చేయండి",
     "removeConfirm": "తీసివేయండి"
+  },
+  "adminConsole": {
+    "intake": "క్లయింట్ ఇన్‌టేక్ పైప్‌లైన్",
+    "nav": {
+      "profileChanges": "ప్రొఫైల్ మార్పులు",
+      "supportTickets": "సపోర్ట్ టికెట్‌లు"
+    }
   }
 }

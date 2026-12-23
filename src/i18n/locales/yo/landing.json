@@ -540,6 +540,18 @@
       }
     },
     "finalHeading": "Mú Theralink wá sí àjọ rẹ",
-    "finalBody": "Theralink kì í ṣe iṣẹ́ pàjáwìrì. A máa ń fi àwọn ọ̀nà ìrànlọ́wọ́ kánjú agbègbè hàn sí àwọn ọmọ ẹgbẹ́ nígbà gbogbo."
+    "finalBody": "Theralink kì í ṣe iṣẹ́ pàjáwìrì. A máa ń fi àwọn ọ̀nà ìrànlọ́wọ́ kánjú agbègbè hàn sí àwọn ọmọ ẹgbẹ́ nígbà gbogbo.",
+    "v2": {
+      "step2Title": "Pe àwọn ènìyàn rẹ"
+    }
+  },
+  "clientLanding": {
+    "forTherapists": "Onímọ̀-ìtọ́jú ni mi",
+    "forOrganisations": "Fún àwọn àjọ",
+    "orgsTitle": "Fún àwọn àjọ",
+    "endTitle": "O kò nílò láti"
+  },
+  "therapistLanding": {
+    "trust1": "Ìkọ̀kọ̀ àti láàbò"
   }
 }

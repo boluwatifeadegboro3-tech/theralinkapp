@@ -1096,5 +1096,10 @@
       "title": "Hulp nodig?",
       "body": "Vragen over privacy of beveiliging? Neem contact met ons op via <1>info@theralinkapp.me</1>. U kunt ook de <2>Veelgestelde vragen over beveiliging</2> lezen."
     }
+  },
+  "legalPage": {
+    "dangerLead": "Nu in gevaar?",
+    "dangerLink": "Nu hulp krijgen",
+    "privacy": "Privacybeleid"
   }
 }

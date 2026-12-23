@@ -84,7 +84,9 @@
     "sortAria": "クリエントの並び替え",
     "sortLastActive": "最近のアトビティ",
     "sortRiskSeverity": "リスクの重度",
-    "sortName": "名前（A–Z）"
+    "sortName": "名前（A–Z）",
+    "filterLowEngagement": "エンゲージメントが低い",
+    "lastCheckInAgo": "{{time}}にチェックインしました"
   },
   "clientDetail": {
     "openWorkspace": "ワークスペース",
@@ -189,6 +191,11 @@
         "safety": "安全上の配慮",
         "goals": "セラピーの目標"
       }
+    },
+    "flagConcern": "懸念を報告",
+    "notesAndPlan": "ワークスペース",
+    "panel": {
+      "assignExercise": "エクササイズを割り当てる"
     }
   },
   "invite": {
@@ -320,7 +327,10 @@
     "aiDraftReady": "AI下書きの準備ができました。必要に応じて編集してください。",
     "draftFailedFallback": "下書きを生成できませんでした",
     "customThemePlaceholder": "独自のテーマを追加…",
-    "noDetailsRecorded": "詳細は記録されていません。"
+    "noDetailsRecorded": "詳細は記録されていません。",
+    "crisisFlagPrompt": {
+      "flagConcern": "懸念を報告"
+    }
   },
   "sessionPrep": {
     "title": "AIセッション準備",
@@ -455,7 +465,12 @@
       "noteOnly": "記入メモ",
       "stress": "ストレス {{n}}",
       "sleep": "睡眠 {{n}}/5",
-      "energy": "気力 {{n}}/5"
+      "energy": "気力 {{n}}/5",
+      "noCheckIns": "まだチェックインの共有はありません。"
+    },
+    "flagConcern": "懸念を報告",
+    "sections": {
+      "copingPlanHint": "つらい時のために"
     }
   },
   "availability": {
@@ -760,7 +775,8 @@
       "expired": "期限切れ",
       "cancelled": "キャンセル済み"
     },
-    "back": "戻る"
+    "back": "戻る",
+    "kicker": "あなたのセラピスト"
   },
   "invitationPage": {
     "pageTitle": "セラピストからの招待 · Theralink",
@@ -859,7 +875,10 @@
     "subheading": "担当するすべてのクライアントの振り返り、課題、エンゲージメントを把握します。",
     "recentAssignments": "最近の課題",
     "noAssignments": "まだ課題はありません。",
-    "clientFallback": "クライアント"
+    "clientFallback": "クライアント",
+    "status": {
+      "done": "完了"
+    }
   },
   "boundariesCard": {
     "heading": "境界線とセッション間の運用方針",
@@ -1009,7 +1028,9 @@
     "lastActivityNever": "なし",
     "lastActivityLine": "{{reason}} · 最終アクティビティ {{time}}",
     "view": "表示",
-    "showLess": "表示を減らす"
+    "showLess": "表示を減らす",
+    "tagLowEngagement": "エンゲージメントが低い",
+    "noCheckInsYet": "まだチェックインデータがありません。"
   },
   "credentialReverificationBanner": {
     "title": "資格情報の再確認中",
@@ -1608,7 +1629,9 @@
       "warm": "温かい",
       "direct": "率直",
       "playful": "遊び心のある"
-    }
+    },
+    "accepting": "新規クライアント受付中",
+    "notAccepting": "現在新規クライアントを受け付けていません"
   },
   "therapistRequestsView": {
     "title": "返答が必要なリクエスト",
@@ -1671,7 +1694,8 @@
     "saveFailedTitle": "エラー",
     "saveFailedDesc": "プロフィールを保存できませんでした。",
     "savedTitle": "保存しました",
-    "savedDesc": "プロフィールが正常に更新されました。"
+    "savedDesc": "プロフィールが正常に更新されました。",
+    "deleteAccount": "アカウントを削除"
   },
   "therapistSidebar": {
     "groups": {
@@ -1821,7 +1845,8 @@
     "moodLabel": "気分",
     "stressLabel": "ストレス",
     "searchClientsPlaceholder": "クリエントを検索…",
-    "noClientsFound": "クリエントが見つかりません。"
+    "noClientsFound": "クリエントが見つかりません。",
+    "selectClientAria": "クライアントを選択"
   },
   "sessionSavingsCard": {
     "footer": "このダイジェストを読むことは、セッション開始時に<1>約{{minutes}}分の時間短縮</1>になります。",
@@ -2889,14 +2914,14 @@
   "flagConcernDialog": {
     "eyebrow": "臨床的な懸念",
     "title": "{{name}}さんについて懸念を報告",
-    "description": "気になる点を記入してください。これによりリスクフラグが作成され、システムが検知したアラートと合わせて確認されます。{{name}}さんに直接通知されることはありません。",
+    "description": "{{name}}さんの記録に、あなたの覚え書きとして安全フラグを付けます。{{name}}さんには見えません。Theralinkの誰かが対応することはありません。危険な状況かもしれない場合は、ご自身で対応してください。",
     "noteLabel": "何が気になりますか？",
     "notePlaceholder": "例：クライアントが絶望感を訴え、楽しみにしていた予定から距離を置くようになった…",
     "cancel": "キャンセル",
     "submit": "懸念を報告",
     "sending": "報告中…",
     "successTitle": "懸念を報告しました",
-    "successDesc": "{{name}}さんについてのメモは、確認用のリスクフラグとして記録されました。",
+    "successDesc": "{{name}}さんの記録にフラグを付けました。Theralinkの誰かが対応することはありません。次の対応はご自身で行ってください。",
     "errorTitle": "懸念を報告できませんでした",
     "errorDesc": "もう一度お試しください。問題が続く場合はサポートにお問い合わせください。"
   },
@@ -2922,6 +2947,13 @@
       "quick": "クイックメモ",
       "session": "セッションノート",
       "homework": "課題"
-    }
+    },
+    "statusDone": "完了"
+  },
+  "therapistRow": {
+    "notTaking": "現在新規クライアントを受け付けていません"
+  },
+  "practiceSuggestions": {
+    "done": "完了"
   }
 }

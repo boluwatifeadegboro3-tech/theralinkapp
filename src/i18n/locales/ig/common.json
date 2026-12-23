@@ -29,7 +29,8 @@
     "reflections": "Echiche",
     "progress": "Ọganihu",
     "history": "Akụkọ",
-    "getHelpNow": "Nweta enyemaka ugbu a"
+    "getHelpNow": "Nweta enyemaka ugbu a",
+    "talkToThera": "Kparịta ya"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "Gbanwee nkọwa ọgụgụ isi",
@@ -101,7 +102,12 @@
     "requestReschedule": "Rịọ nhazigharị oge",
     "reschedulingSession": "Na-ahazigharị nnọkọ gị na {{date}}. Họrọ oge ọhụrụ n'okpuru.",
     "cancelReschedule": "Kagbuo",
-    "loadErrorDescription": "Ihe gara ezighị ezi n'ibubata njikọ ọgụgụ isi gị. Biko nwaa ọzọ."
+    "loadErrorDescription": "Ihe gara ezighị ezi n'ibubata njikọ ọgụgụ isi gị. Biko nwaa ọzọ.",
+    "cancelSession": "Kagbuo nnọkọ",
+    "doneHeading": "Emechaala",
+    "requestPanel": {
+      "kicker": "Rịọ nnọkọ"
+    }
   },
   "actions": {
     "save": "Chekwaa",
@@ -306,6 +312,12 @@
     "progress": {
       "title": "Ọganihu & Nghọta",
       "description": "Hụ usoro mmụọ, ịdigidere ntinye aka, na nghọta emere adaba gị site n'echiche gị kwa ụbọchị. ọganihu ahụike nzuzo gị n'ime oge."
+    },
+    "therapistConsole": {
+      "title": "Console ọgụgụ isi"
+    },
+    "eveningRitual": {
+      "title": "Izu ike mgbede"
     }
   },
   "contactPage": {
@@ -317,7 +329,12 @@
       "title": "Kpọtụrụ Anyị",
       "description": "O nwere ajụjụ banyere Theralink? Kpọtụrụ otu anyị. Anyị na-azaghachikarị n'ime otu ụbọchị ọrụ."
     },
-    "openTicket": "Mepee tiketi nkwado"
+    "openTicket": "Mepee tiketi nkwado",
+    "dangerLead": "Ị nọ n'ihe ize ndụ ugbu a?",
+    "quick": {
+      "orgsTitle": "Maka ụlọ ọrụ"
+    },
+    "dangerLink": "Nweta enyemaka ugbu a"
   },
   "unsubscribePage": {
     "title": "Wụlie na email Theralink",
@@ -430,6 +447,15 @@
     "meta": {
       "title": "Nduzi Ngwa",
       "description": "Nduzi zuru oke nke ihe niile Theralink na-enye. Akụrụngwa ọgwụgwọ, mmemme nduzi, Thera AI, nkwado ọkachamara, ọganihu na ndị ọzọ."
+    },
+    "v2": {
+      "crisisPrompt": "Ị nọ n'ihe ize ndụ ugbu a?",
+      "crisisLink": "Nweta enyemaka ugbu a",
+      "items": {
+        "getHelp": {
+          "title": "Nweta enyemaka ugbu a"
+        }
+      }
     }
   },
   "becomeTherapistPage": {
@@ -829,5 +855,13 @@
     "again": "Mee ya ọzọ",
     "disclaimer": "Theralink abụghị ọrụ mberede. Ọ bụrụ na ị nwere ike imerụ onwe gị ahụ́ ma ọ bụ onye ọzọ,",
     "disclaimerLink": "chọta enyemaka ngwa ngwa ugbu a"
+  },
+  "smartSearch": {
+    "crisisBody": "Ọ bụrụ na ị nwere ike ịbụ onye anọghị na nchekwa, ezigbo mmadụ nwere ike inye aka ugbu a, n'oge ọ bụla.",
+    "getHelp": "Nweta enyemaka ugbu a",
+    "talkThera": "Kparịta ya na Thera"
+  },
+  "selfHarmHelpNote": {
+    "link": "Nweta enyemaka ugbu a"
   }
 }

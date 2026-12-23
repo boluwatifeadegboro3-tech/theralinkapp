@@ -29,7 +29,8 @@
     "reflections": "Refleksi",
     "progress": "Kemajuan",
     "history": "Riwayat",
-    "getHelpNow": "Dapatkan bantuan sekarang"
+    "getHelpNow": "Dapatkan bantuan sekarang",
+    "talkToThera": "Membicarakannya"
   },
   "myTherapist": {
     "title": "Terapis Saya",
@@ -101,7 +102,12 @@
     "requestReschedule": "Minta penjadwalan ulang",
     "reschedulingSession": "Menjadwalkan ulang sesi Anda pada {{date}} — pilih waktu baru di bawah.",
     "cancelReschedule": "Batal",
-    "loadErrorDescription": "Terjadi kesalahan saat memuat koneksi terapis Anda. Silakan coba lagi."
+    "loadErrorDescription": "Terjadi kesalahan saat memuat koneksi terapis Anda. Silakan coba lagi.",
+    "cancelSession": "Batalkan sesi",
+    "doneHeading": "Selesai",
+    "requestPanel": {
+      "kicker": "Minta sesi"
+    }
   },
   "actions": {
     "save": "Simpan",
@@ -285,6 +291,12 @@
     "progress": {
       "title": "Kemajuan & Wawasan",
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
+    },
+    "therapistConsole": {
+      "title": "Konsol terapis"
+    },
+    "eveningRitual": {
+      "title": "Penenang malam"
     }
   },
   "contactPage": {
@@ -296,7 +308,12 @@
       "title": "Hubungi Kami",
       "description": "Punya pertanyaan tentang Theralink? Hubungi tim kami — kami biasanya membalas dalam satu hari kerja."
     },
-    "openTicket": "Buka tiket dukungan"
+    "openTicket": "Buka tiket dukungan",
+    "dangerLead": "Sedang dalam bahaya sekarang?",
+    "quick": {
+      "orgsTitle": "Untuk organisasi"
+    },
+    "dangerLink": "Dapatkan bantuan sekarang"
   },
   "unsubscribePage": {
     "title": "Berhenti berlangganan email Theralink",
@@ -409,6 +426,15 @@
     "meta": {
       "title": "Panduan pengguna",
       "description": "Panduan lengkap semua yang ditawarkan Theralink: alat terapeutik, program terpandu, Thera AI, dukungan profesional, kemajuan, dan lainnya."
+    },
+    "v2": {
+      "crisisPrompt": "Sedang dalam bahaya sekarang?",
+      "crisisLink": "Dapatkan bantuan sekarang",
+      "items": {
+        "getHelp": {
+          "title": "Dapatkan bantuan sekarang"
+        }
+      }
     }
   },
   "becomeTherapistPage": {
@@ -830,5 +856,13 @@
     "again": "Ulangi",
     "disclaimer": "Theralink bukan layanan darurat. Jika kamu mungkin menyakiti diri sendiri atau orang lain,",
     "disclaimerLink": "cari bantuan darurat sekarang"
+  },
+  "smartSearch": {
+    "crisisBody": "Jika Anda mungkin tidak aman, orang sungguhan bisa membantu sekarang, kapan saja.",
+    "getHelp": "Dapatkan bantuan sekarang",
+    "talkThera": "Bicarakan dengan Thera"
+  },
+  "selfHarmHelpNote": {
+    "link": "Dapatkan bantuan sekarang"
   }
 }

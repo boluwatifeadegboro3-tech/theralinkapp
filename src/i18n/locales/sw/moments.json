@@ -93,7 +93,11 @@
       "low": "wakati nilijihisi chini",
       "lonely": "wakati nilijihisi mpweke",
       "panicky": "wakati nilijihisi hofu kubwa"
-    }
+    },
+    "notSafe": "Siko salama",
+    "notSafeSub": "Pata msaada sasa kutoka kwa watu wanaoweza kusaidia leo",
+    "sameCard": "Karibu sawa",
+    "howAreYouNowTitle": "Unajisikiaje sasa?"
   },
   "actions": {
     "spiralling": {
@@ -409,6 +413,24 @@
         "label": "Ongea na Thera",
         "body": "Kaa na mtu wakati linapopita."
       }
+    },
+    "racing_heart": {
+      "coldWater": {
+        "label": "Maji baridi usoni au vifundo vya mkono"
+      },
+      "tryGrounding": {
+        "body": "Hisia, moja kwa wakati."
+      }
+    },
+    "restless": {
+      "tryGrounding": {
+        "body": "Hisia, moja kwa wakati."
+      }
+    },
+    "sensory_overload": {
+      "tryGrounding": {
+        "body": "Hisia, moja kwa wakati."
+      }
     }
   },
   "anxious": {
@@ -432,7 +454,9 @@
     "tryGrounding": "Jaribu kutuliza",
     "talkToThera": "Ongea na Thera",
     "done": "Umeipunguza kasi kidogo.",
-    "howItWorks": "Taja kinachozunguka, amua kama kinahitaji wewe sasa hivi au kinaweza kusubiri, kisha punguza kasi ya kupumua kwako kwa mizunguko michache. Wasiwasi mara nyingi hupungua pindi wazo linapokuwa na mahali pa kwenda."
+    "howItWorks": "Taja kinachozunguka, amua kama kinahitaji wewe sasa hivi au kinaweza kusubiri, kisha punguza kasi ya kupumua kwako kwa mizunguko michache. Wasiwasi mara nyingi hupungua pindi wazo linapokuwa na mahali pa kwenda.",
+    "privateLine": "Faragha kwako.",
+    "tryGroundingInstead": "Jaribu kutuliza badala yake"
   },
   "numb": {
     "headingPlain": "Kutokuwa na hisia ni ulinzi.",
@@ -542,7 +566,8 @@
       "stepDefault": "Kunywa glasi ya maji, kisha fanya kile kimoja kilichopo mbele yako tayari.",
       "why": "Kidogo kinatosha sasa hivi."
     },
-    "howItWorks": "Pumzi ya polepole iliyoratibiwa kwanza, kwa mpangilio na duara linalokua na kupungua. Hakuna kufikiri kunahitajika. Kisha utatoa kinachokulemea na tutakusaidia kuchagua kitu kimoja cha kuanza nacho."
+    "howItWorks": "Pumzi ya polepole iliyoratibiwa kwanza, kwa mpangilio na duara linalokua na kupungua. Hakuna kufikiri kunahitajika. Kisha utatoa kinachokulemea na tutakusaidia kuchagua kitu kimoja cha kuanza nacho.",
+    "resumeTitle": "Nimezidiwa"
   },
   "spiralling": {
     "heading": "Tupunguze kasi hii pamoja",
@@ -555,7 +580,8 @@
     "talkToThera": "Ongea na Thera",
     "done": "Hiyo ni mizunguko {{target}}.",
     "doneBody": "Tambua mabega yako. Tambua taya lako.",
-    "howItWorks": "Hii ni kupumua kwa 4-7-8. Vuta pumzi kwa 4, shikilia kwa 7, toa pumzi kwa 8. Pumzi ndefu ya kutoa inapunguza mapigo ya moyo wako na kuuambia mwili wako ni salama kusimamisha kuzunguka."
+    "howItWorks": "Hii ni kupumua kwa 4-7-8. Vuta pumzi kwa 4, shikilia kwa 7, toa pumzi kwa 8. Pumzi ndefu ya kutoa inapunguza mapigo ya moyo wako na kuuambia mwili wako ni salama kusimamisha kuzunguka.",
+    "line": "Hakuna la kuamua. Fuata tu duara."
   },
   "grief": {
     "heading": "Majonzi yanakuja kwa mawimbi, si hatua",
@@ -732,5 +758,21 @@
     "needGrounding": "Ninahitaji kutuliza",
     "done": "Wimbi litapita. Daima linapita.",
     "howItWorks": "Hofu kubwa ni hali ya mwili, si tatizo la kufikiri. Hizi tatu zinafanya kazi kwenye mwili moja kwa moja: poa, hisi miguu yako sakafuni, kisha punguza kasi ya pumzi yako, kwa mpangilio huo."
+  },
+  "newMoments": {
+    "skipStep": "Ruka hatua hii",
+    "breatheIn": "Vuta pumzi",
+    "breatheOut": "Toa pumzi",
+    "next": "Inayofuata",
+    "somethingElse": "Kitu kingine"
+  },
+  "racing_heart": {
+    "step2Body": "Vuta kwa 4. Toa kwa 8. Rudia hadi wimbi lipite."
+  },
+  "self_doubt": {
+    "finish": "hiyo inatosha kwa sasa"
+  },
+  "makeOwn": {
+    "getHelp": "Pata msaada sasa"
   }
 }

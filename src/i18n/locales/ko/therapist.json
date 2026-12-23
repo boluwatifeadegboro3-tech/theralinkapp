@@ -84,7 +84,9 @@
     "sortAria": "고객 정렬 기준",
     "sortLastActive": "최신 활동",
     "sortRiskSeverity": "위험 심각도",
-    "sortName": "이름 (A–Z)"
+    "sortName": "이름 (A–Z)",
+    "filterLowEngagement": "낮은 참여도",
+    "lastCheckInAgo": "{{time}} 체크인됨"
   },
   "clientDetail": {
     "openWorkspace": "워크스페이스",
@@ -189,6 +191,11 @@
         "safety": "안전 관련 고려사항",
         "goals": "상담 목표"
       }
+    },
+    "flagConcern": "우려 신고",
+    "notesAndPlan": "워크스페이스",
+    "panel": {
+      "assignExercise": "연습 과제 할당"
     }
   },
   "invite": {
@@ -320,7 +327,10 @@
     "aiDraftReady": "AI 초안이 준비되었습니다. 필요에 따라 편집하세요.",
     "draftFailedFallback": "초안을 생성할 수 없습니다",
     "customThemePlaceholder": "직접 테마 추가…",
-    "noDetailsRecorded": "기록된 세부 정보가 없습니다."
+    "noDetailsRecorded": "기록된 세부 정보가 없습니다.",
+    "crisisFlagPrompt": {
+      "flagConcern": "우려 신고"
+    }
   },
   "sessionPrep": {
     "title": "AI 세션 준비",
@@ -455,7 +465,12 @@
       "noteOnly": "작성한 메모",
       "stress": "스트레스 {{n}}",
       "sleep": "수면 {{n}}/5",
-      "energy": "에너지 {{n}}/5"
+      "energy": "에너지 {{n}}/5",
+      "noCheckIns": "아직 공유된 체크인이 없어요."
+    },
+    "flagConcern": "우려 신고",
+    "sections": {
+      "copingPlanHint": "힘든 순간을 위해"
     }
   },
   "availability": {
@@ -859,7 +874,10 @@
     "subheading": "담당 클라이언트 전체의 성찰, 과제, 참여도를 추적합니다.",
     "recentAssignments": "최근 과제",
     "noAssignments": "아직 과제가 없습니다.",
-    "clientFallback": "클라이언트"
+    "clientFallback": "클라이언트",
+    "status": {
+      "done": "완료"
+    }
   },
   "boundariesCard": {
     "heading": "경계 & 세션 사이 방식",
@@ -1009,7 +1027,10 @@
     "lastActivityNever": "없음",
     "lastActivityLine": "{{reason}} · 마지막 활동 {{time}}",
     "view": "보기",
-    "showLess": "간략히 보기"
+    "showLess": "간략히 보기",
+    "chatAria": "{{name}}님과 채팅",
+    "tagLowEngagement": "낮은 참여도",
+    "noCheckInsYet": "아직 체크인 데이터가 없습니다."
   },
   "credentialReverificationBanner": {
     "title": "자격 재확인 진행 중",
@@ -1608,7 +1629,9 @@
       "warm": "따뜻한",
       "direct": "직설적",
       "playful": "유쾌한"
-    }
+    },
+    "accepting": "신규 내담자 받는 중",
+    "notAccepting": "신규 내담자 받지 않음"
   },
   "therapistRequestsView": {
     "title": "응답이 필요한 요청",
@@ -1671,7 +1694,8 @@
     "saveFailedTitle": "오류",
     "saveFailedDesc": "프로필을 저장하지 못했습니다.",
     "savedTitle": "저장됨",
-    "savedDesc": "프로필이 성공적으로 업데이트되었습니다."
+    "savedDesc": "프로필이 성공적으로 업데이트되었습니다.",
+    "deleteAccount": "계정 삭제"
   },
   "therapistSidebar": {
     "groups": {
@@ -1821,7 +1845,8 @@
     "moodLabel": "기분",
     "stressLabel": "스트레스",
     "searchClientsPlaceholder": "고객 검색…",
-    "noClientsFound": "고객을 찾을 수 없습니다."
+    "noClientsFound": "고객을 찾을 수 없습니다.",
+    "selectClientAria": "클라이언트 선택"
   },
   "sessionSavingsCard": {
     "footer": "이 요약을 읽으면 세션 시작 시 <1>약 {{minutes}}분 절약</1>됩니다.",
@@ -2889,14 +2914,14 @@
   "flagConcernDialog": {
     "eyebrow": "임상적 우려",
     "title": "{{name}}님에 대한 우려 신고",
-    "description": "무엇이 우려되는지 설명해 주세요. 이는 시스템이 감지한 경고와 함께 검토되는 위험 신호를 생성합니다. {{name}}님에게 직접 알리지는 않습니다.",
+    "description": "나를 위한 알림으로 {{name}} 님의 기록에 안전 표시를 추가합니다. {{name}} 님은 볼 수 없습니다. Theralink에서는 아무도 후속 조치를 하지 않으니, 누군가 위험할 수 있다면 직접 조치하세요.",
     "noteLabel": "무엇이 우려되나요?",
     "notePlaceholder": "예: 내담자가 절망감을 느낀다고 말했고 기대하던 계획에서 물러났습니다…",
     "cancel": "취소",
     "submit": "우려 신고",
     "sending": "신고 중…",
     "successTitle": "우려가 신고되었습니다",
-    "successDesc": "{{name}}님에 대한 메모가 검토를 위한 위험 신호로 기록되었습니다.",
+    "successDesc": "{{name}} 님의 기록에 표시했습니다. Theralink에서는 아무도 후속 조치를 하지 않으니, 다음 단계는 직접 진행하세요.",
     "errorTitle": "우려를 신고할 수 없습니다",
     "errorDesc": "다시 시도해 주세요. 계속 발생하면 지원팀에 문의하세요."
   },
@@ -2922,6 +2947,13 @@
       "quick": "빠른 메모",
       "session": "세션 노트",
       "homework": "과제"
-    }
+    },
+    "statusDone": "완료"
+  },
+  "therapistRow": {
+    "notTaking": "신규 내담자 받지 않음"
+  },
+  "practiceSuggestions": {
+    "done": "완료"
   }
 }

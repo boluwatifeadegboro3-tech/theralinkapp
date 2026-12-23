@@ -136,6 +136,9 @@
             "title": "Bertenang sebelum tidur",
             "description": "Senarai semak petang yang ringkas untuk membantu badan anda bersedia untuk tidur",
             "time": "3 min"
+          },
+          "relapse-plan": {
+            "title": "Pelan pencegahan kambuh"
           }
         }
       },

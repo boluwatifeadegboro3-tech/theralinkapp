@@ -237,7 +237,26 @@
     "takeAMoment": "Tag et øjeblik. Du er her. Du er okay.",
     "tryAnotherExercise": "Prøv en anden øvelse",
     "feelingBetter": "Jeg har det bedre",
-    "stillStrugglingTalk": "Stadig svært? Tal det igennem"
+    "stillStrugglingTalk": "Stadig svært? Tal det igennem",
+    "v2": {
+      "inDanger": "I fare lige nu?",
+      "notSafe": "Jeg er ikke i sikkerhed",
+      "notSafeSub": "Få hjælp nu fra mennesker, der kan hjælpe i dag",
+      "howNow": "Hvordan har du det nu?",
+      "calmer": "Roligere",
+      "same": "Cirka det samme",
+      "stillBad": "Stadig slemt",
+      "forFour": "langsomt, i 4",
+      "forSix": "langsomt, i 6",
+      "breatheIn": "Træk vejret ind",
+      "breatheOut": "Ånd ud",
+      "stillBadSub": "Tal det igennem med Thera",
+      "next": "Næste",
+      "done": "Færdig",
+      "resume": "Genoptag",
+      "getHelpNow": "Få hjælp nu"
+    },
+    "stepOf": "Trin {{current}} af {{total}}"
   },
   "analysis.fallbackOpening": "Jeg hører dig. Det kræver mod at dele, hvad der sker indeni. Lad os arbejde os igennem dette sammen. hvad føles mest overvældende lige nu?",
   "analysis.fallbackReply1": "Det lyder virkelig tungt. Når du er klar, vil jeg gerne høre mere om det.",

@@ -820,7 +820,8 @@
       "setLongerGoal": "Tọọ ebumnuche dị ogologo oge",
       "forMorning": "Maka ụtụtụ a",
       "forAfternoon": "Maka ehihie a",
-      "forEvening": "Maka mgbede a"
+      "forEvening": "Maka mgbede a",
+      "next": "Na-esote"
     }
   },
   "checkInFlow": {
@@ -1173,6 +1174,9 @@
       "thinking": "Otu ntabi anya…",
       "placeholder": "Kwuo ọtụtụ ma ọ bụ ntakịrị ka ị chọrọ…",
       "finish": "Nke ahụ zuru ugbu a"
+    },
+    "ratings": {
+      "functioningLow": "Enweghị ike ijikwa ya"
     }
   },
   "progress": {
@@ -1733,6 +1737,12 @@
         "title": "Ncheta amanyụrụ",
         "body": "Ncheta nnyocha na-amalite na-amanyụ. Ọ bụrụ na ị ga-achọ ncheta nwayọọ kwa ụbọchị, mepee ntọala ọkwa gị ma gbanye ncheta n'oge dabara gị.",
         "actionLabel": "Mepee ntọala ọkwa"
+      },
+      "betweenSessions": {
+        "actionLabel": "Meghee ọgụgụ isi m"
+      },
+      "alwaysHere": {
+        "cta": "Emechaala"
       }
     },
     "therapist": {
@@ -2209,7 +2219,12 @@
     "loggedToast": "Edekọrọ. Daalụ maka ịnyocha.",
     "sessionExpiredToast": "Oge nnọkọ gị chọrọ imewanye ọhụrụ. Biko banye ọzọ.",
     "saveFailedToast": "Nke ahụ echekwaghị. Azịza gị ka dị ebe a. Biko nwaa ọzọ.",
-    "collapse": "Kpakọta"
+    "collapse": "Kpakọta",
+    "steps": {
+      "lonely": {
+        "title": "Nwee mmetụta na naanị m anọghị"
+      }
+    }
   },
   "savedWorkCard": {
     "title": "Ọrụ echekwara gị",
@@ -2444,7 +2459,9 @@
     "completed": "Emechara",
     "steadySteps": "Nzọụkwụ kwụ aka",
     "yourFocus": "Ihe lekwasịrị anya gị (atụmatụ gị dị ogologo): {{label}}",
-    "seeGoalProgress": "Hụ ọganihu ebumnuche gị →"
+    "seeGoalProgress": "Hụ ọganihu ebumnuche gị →",
+    "donePrefix": "Emechaala",
+    "next": "Na-esote"
   },
   "activityPage": {
     "title": "Mmega & Usoro",
@@ -2794,7 +2811,13 @@
     "today": "Taa",
     "yourSupport": "Nkwado gị",
     "explore": "Nyochaa",
-    "crisisTileDesc": "Nkwado ozugbo"
+    "crisisTileDesc": "Nkwado ozugbo",
+    "dangerLead": "Ị nọ n'ihe ize ndụ ugbu a?",
+    "notEmergency": "Ọ nweghị onye na-eleba Theralink anya, ọ bụghịkwa ọrụ mberede. Ọ bụrụ na ị nọ n'ihe ize ndụ, kpọọ nọmba mberede mpaghara gị.",
+    "letItOut": {
+      "talk": "Kparịta ya"
+    },
+    "dangerLink": "Nweta enyemaka ugbu a"
   },
   "savedWork": {
     "categoryPrefix": "Ngwá ọrụ ọgwụgwọ",
@@ -3359,7 +3382,8 @@
     "presentingConcerns": {
       "label": "Gịnị na-eme ka ị bịa maka ọgwụgwọ?",
       "hint": "Nchegbu, mgbaàmà, ma ọ bụ ọnọdụ ị chọrọ enyemaka na ya.",
-      "placeholder": "dị ka nchegbu na-eto eto n'ọnwa ole na ole gara aga, nsogbu ịhi ụra..."
+      "placeholder": "dị ka nchegbu na-eto eto n'ọnwa ole na ole gara aga, nsogbu ịhi ụra...",
+      "question": "Gịnị na-eme ka ị bịa maka ọgwụgwọ?"
     },
     "relevantHistory": {
       "label": "Ihe mere gara aga metụtara",
@@ -3387,7 +3411,8 @@
     "saving": "Na-enyefe…",
     "submittedTitle": "Enyefere fọm mbata",
     "submittedDesc": "Onye nduzi gị nwere ike ịhụ nke a ugbu a tupu nnọkọ ọzọ gị.",
-    "saveError": "Enweghị ike ichekwa fọm mbata gị. Biko nwaa ọzọ."
+    "saveError": "Enweghị ike ichekwa fọm mbata gị. Biko nwaa ọzọ.",
+    "next": "Na-esote"
   },
   "intakeFormCard": {
     "title": "Nyere onye nduzi gị aka ịmata gị",
@@ -3447,5 +3472,16 @@
     "tracks": "Ụzọ mmụta a duziri",
     "pickUp": "Site ebe ị hapụrụ ya",
     "resumeBtn": "Gaa n'ihu"
+  },
+  "premiumHome": {
+    "fromTherapist": "Site n'aka ọgụgụ isi gị"
+  },
+  "lookBack": {
+    "month": "Ọnwa gị n'ozuzu ya"
+  },
+  "weeklyCheckUp": {
+    "support": {
+      "emotional": "Gwa Thera Okwu"
+    }
   }
 }

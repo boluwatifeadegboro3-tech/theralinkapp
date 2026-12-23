@@ -1094,5 +1094,12 @@
     "reasonPlaceholder": "Dahilan (opsyonal)",
     "cancel": "Kanselahin",
     "removeConfirm": "Alisin"
+  },
+  "adminConsole": {
+    "intake": "Pipeline ng intake ng client",
+    "nav": {
+      "profileChanges": "Mga pagbabago sa profile",
+      "supportTickets": "Mga support ticket"
+    }
   }
 }

@@ -89,7 +89,8 @@
     "section13Title": "13. お問い合わせ",
     "section13Intro": "本ポリシーまたはお客様のデータについてご不明な点がある場合:",
     "section13Email": "メール:<1>info@theralinkapp.me</1>",
-    "section13Location": "所在地:英国"
+    "section13Location": "所在地:英国",
+    "section8TherapistTitle": "あなたのセラピスト"
   },
   "terms": {
     "brandName": "Theralink",
@@ -1096,5 +1097,10 @@
       "title": "お困りですか?",
       "body": "プライバシーやセキュリティについてご質問がありますか?<1>info@theralinkapp.me</1>までご連絡ください。<2>セキュリティに関するよくある質問</2>もあわせてご覧いただけます。"
     }
+  },
+  "legalPage": {
+    "dangerLead": "今、危険な状況ですか？",
+    "dangerLink": "今すぐ助けを求める",
+    "privacy": "プライバシーポリシー"
   }
 }

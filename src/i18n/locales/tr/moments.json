@@ -105,7 +105,11 @@
       "low": "kendimi düşkün hissettiğimde",
       "lonely": "yalnız hissettiğimde",
       "panicky": "panik olduğumda"
-    }
+    },
+    "notSafe": "Güvende değilim",
+    "notSafeSub": "Bugün yardım edebilecek kişilerden şimdi yardım alın",
+    "sameCard": "Aşağı yukarı aynı",
+    "howAreYouNowTitle": "Şimdi nasılsın?"
   },
   "actions": {
     "spiralling": {
@@ -528,7 +532,10 @@
     "tryGrounding": "Topraklanmayı dene",
     "talkToThera": "Thera ile konuş",
     "done": "Onu bir tık yavaşlattın.",
-    "howItWorks": "Kafanda dönen şeyi adlandır, şu an dikkatini mi istiyor yoksa bekleyebilir mi diye karar ver, sonra birkaç tur nefesini yavaşlat. Düşüncenin gidecek bir yeri olduğunda kaygı genellikle hafifler."
+    "howItWorks": "Kafanda dönen şeyi adlandır, şu an dikkatini mi istiyor yoksa bekleyebilir mi diye karar ver, sonra birkaç tur nefesini yavaşlat. Düşüncenin gidecek bir yeri olduğunda kaygı genellikle hafifler.",
+    "privateLine": "Size özel.",
+    "urgentHelp": "Acil yardım al",
+    "tryGroundingInstead": "Bunun yerine topraklanmayı dene"
   },
   "numb": {
     "headingPlain": "Hissizlik bir korumadır.",
@@ -638,7 +645,8 @@
       "stepDefault": "Bir bardak su iç, sonra zaten önünde olan tek şeyi yap.",
       "why": "Şu an için küçük başlamak yeterli."
     },
-    "howItWorks": "Önce yavaş, düzenli bir nefes, büyüyüp küçülen çemberle aynı ritimde — düşünmene gerek yok. Sonra seni ağırlaştıran şeyleri boşaltacaksın ve başlayacağın tek bir şeyi seçmene yardım edeceğiz."
+    "howItWorks": "Önce yavaş, düzenli bir nefes, büyüyüp küçülen çemberle aynı ritimde — düşünmene gerek yok. Sonra seni ağırlaştıran şeyleri boşaltacaksın ve başlayacağın tek bir şeyi seçmene yardım edeceğiz.",
+    "resumeTitle": "Bunalmış hissediyorum"
   },
   "spiralling": {
     "heading": "Bunu birlikte yavaşlatalım",
@@ -651,7 +659,8 @@
     "talkToThera": "Thera ile konuş",
     "done": "Bu {{target}} tur.",
     "doneBody": "Omuzlarını fark et. Çeneni fark et.",
-    "howItWorks": "Bu 4-7-8 nefes tekniği: 4 sayarak nefes al, 7 sayarak tut, 8 sayarak ver. Uzun nefes verme kalp atışını yavaşlatır ve vücuduna dönmeyi bırakmanın güvenli olduğunu söyler."
+    "howItWorks": "Bu 4-7-8 nefes tekniği: 4 sayarak nefes al, 7 sayarak tut, 8 sayarak ver. Uzun nefes verme kalp atışını yavaşlatır ve vücuduna dönmeyi bırakmanın güvenli olduğunu söyler.",
+    "line": "Karar verilecek bir şey yok. Sadece daireyi takip et."
   },
   "grief": {
     "heading": "Yas dalgalar halinde gelir, evreler halinde değil",
@@ -834,7 +843,9 @@
     "skipStep": "Bu adımı geç",
     "breatheIn": "Nefes al",
     "breatheOut": "Nefes ver",
-    "privateNote": "Sen paylaşmayı seçmedikçe bunu yalnızca sen görebilirsin."
+    "privateNote": "Sen paylaşmayı seçmedikçe bunu yalnızca sen görebilirsin.",
+    "next": "Sonraki",
+    "somethingElse": "Başka bir şey"
   },
   "racing_heart": {
     "headingPlain": "Kalbin hızlı çarpıyor.",
@@ -914,5 +925,8 @@
     "count": "Nefes: {{n}} / {{total}}",
     "continue": "Devam et",
     "skip": "Nefesi atla"
+  },
+  "makeOwn": {
+    "getHelp": "Şimdi yardım al"
   }
 }

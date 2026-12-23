@@ -1,3 +1,5 @@
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 import { SplashScreen } from '@/components/SplashScreen';
 import { channelId } from '@/lib/realtime';
 import { useEffect, useState, useCallback, useRef, useMemo } from 'react';
@@ -86,6 +88,7 @@ interface BatchAssignmentRow {
 }
 
 export default function Therapist() {
+  usePageMeta(PAGE_META.therapistConsole);
   const { user, profile, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();

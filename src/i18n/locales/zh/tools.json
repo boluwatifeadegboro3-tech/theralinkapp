@@ -136,6 +136,9 @@
             "title": "睡前放松",
             "description": "一份简短的晚间清单，帮助你的身体为睡眠做好准备",
             "time": "3分钟"
+          },
+          "relapse-plan": {
+            "title": "复发预防计划"
           }
         }
       },
@@ -351,6 +354,12 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "太吵或太刺眼了"
+          },
+          "cant-sleep-settle": {
+            "title": "安心入睡"
           }
         }
       },

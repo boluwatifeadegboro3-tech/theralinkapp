@@ -136,6 +136,9 @@
             "title": "수면 준비 루틴",
             "description": "몸이 잠들 준비를 하도록 돕는 짧은 저녁 체크리스트",
             "time": "3분"
+          },
+          "relapse-plan": {
+            "title": "재발 방지 계획"
           }
         }
       },
@@ -351,6 +354,12 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "소리나 빛이 너무 버거워요"
+          },
+          "cant-sleep-settle": {
+            "title": "잠들 준비하기"
           }
         }
       },

@@ -29,7 +29,8 @@
     "reflections": "התבוננויות",
     "progress": "התקדמות",
     "history": "היסטוריה",
-    "getHelpNow": "קבלו עזרה עכשיו"
+    "getHelpNow": "קבלו עזרה עכשיו",
+    "talkToThera": "לדבר על זה"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "הצגה/הסתרה של פרטי המטפל/ת",
@@ -101,7 +102,12 @@
     "requestReschedule": "בקשה לשינוי מועד",
     "reschedulingSession": "שינוי מועד הפגישה שלכם בתאריך {{date}}. בחרו מועד חדש למטה.",
     "cancelReschedule": "ביטול",
-    "loadErrorDescription": "משהו השתבש בטעינת החיבור למטפל/ת שלכם. נסו שוב."
+    "loadErrorDescription": "משהו השתבש בטעינת החיבור למטפל/ת שלכם. נסו שוב.",
+    "cancelSession": "ביטול הפגישה",
+    "doneHeading": "בוצע",
+    "requestPanel": {
+      "kicker": "בקשת פגישה"
+    }
   },
   "actions": {
     "save": "שמירה",
@@ -307,6 +313,15 @@
     "progress": {
       "title": "התקדמות ותובנות",
       "description": "צפו במגמות מצב רוח, בעקביות הצ'ק-אינים ובתובנות מותאמות אישית מההתבוננויות היומיות שלכם. ההתקדמות הפרטית שלכם ברווחה לאורך זמן."
+    },
+    "myTherapist": {
+      "title": "המטפל/ת שלכם"
+    },
+    "therapistConsole": {
+      "title": "מסוף מטפלים"
+    },
+    "eveningRitual": {
+      "title": "הירגעות ערב"
     }
   },
   "contactPage": {
@@ -318,7 +333,12 @@
       "title": "צרו קשר",
       "description": "יש לכם שאלה על Theralink? צרו קשר עם הצוות שלנו. בדרך כלל אנו משיבים תוך יום עסקים אחד."
     },
-    "openTicket": "פתיחת קריאת תמיכה"
+    "openTicket": "פתיחת קריאת תמיכה",
+    "dangerLead": "בסכנה כרגע?",
+    "quick": {
+      "orgsTitle": "לארגונים"
+    },
+    "dangerLink": "קבלו עזרה עכשיו"
   },
   "unsubscribePage": {
     "title": "ביטול הרשמה להודעות דוא\"ל מ-Theralink",
@@ -443,6 +463,15 @@
       "point3Body": "תוכניות מודרכות, כתיבת יומן והתבוננויות עוזרות לכם לבנות מיומנויות. אם תבחרו, תוכלו להתחבר למטפל/ת ולשתף את מה שתרצו שיראו.",
       "safety": "Theralink אינה שירות חירום. אם אתם בסכנה או חושבים על פגיעה בעצמכם, פתחו את 'קבלו עזרה עכשיו'.",
       "safetyLink": "פתיחת 'קבלת עזרה'"
+    },
+    "v2": {
+      "crisisPrompt": "בסכנה כרגע?",
+      "crisisLink": "קבלו עזרה עכשיו",
+      "items": {
+        "getHelp": {
+          "title": "קבלו עזרה עכשיו"
+        }
+      }
     }
   },
   "becomeTherapistPage": {
@@ -842,5 +871,13 @@
     "again": "לעשות שוב",
     "disclaimer": "Theralink אינה שירות חירום. אם אתם עלולים לפגוע בעצמכם או במישהו אחר,",
     "disclaimerLink": "מצאו עזרה דחופה עכשיו"
+  },
+  "smartSearch": {
+    "crisisBody": "אם ייתכן שהמצב שלך לא בטוח, אנשים אמיתיים יכולים לעזור עכשיו, בכל שעה.",
+    "getHelp": "קבלו עזרה עכשיו",
+    "talkThera": "דברו על זה עם Thera"
+  },
+  "selfHarmHelpNote": {
+    "link": "קבלו עזרה עכשיו"
   }
 }

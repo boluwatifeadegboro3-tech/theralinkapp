@@ -541,7 +541,10 @@
       }
     },
     "finalHeading": "Breng Theralink naar uw organisatie",
-    "finalBody": "Theralink is geen noodhulpdienst. Leden krijgen altijd lokale noodhulproutes te zien."
+    "finalBody": "Theralink is geen noodhulpdienst. Leden krijgen altijd lokale noodhulproutes te zien.",
+    "v2": {
+      "step2Title": "Nodig uw mensen uit"
+    }
   },
   "photoShowcase": {
     "client": {
@@ -582,5 +585,13 @@
         "body": "Een openbaar profiel zodat nieuwe cliënten je vinden."
       }
     }
+  },
+  "clientLanding": {
+    "forTherapists": "Ik ben therapeut",
+    "forOrganisations": "Voor organisaties",
+    "orgsTitle": "Voor organisaties"
+  },
+  "therapistLanding": {
+    "trust1": "Privé en veilig"
   }
 }

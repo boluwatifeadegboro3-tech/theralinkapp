@@ -541,7 +541,10 @@
       }
     },
     "finalHeading": "将 Theralink 带入您的机构",
-    "finalBody": "Theralink 不是紧急服务。成员始终会看到当地的紧急求助途径。"
+    "finalBody": "Theralink 不是紧急服务。成员始终会看到当地的紧急求助途径。",
+    "v2": {
+      "step2Title": "邀请您的成员"
+    }
   },
   "photoShowcase": {
     "client": {
@@ -582,5 +585,14 @@
         "body": "公开资料，让新来访者找到你。"
       }
     }
+  },
+  "clientLanding": {
+    "forTherapists": "我是治疗师",
+    "forOrganisations": "面向机构",
+    "orgsTitle": "面向机构",
+    "endTitle": "你不必"
+  },
+  "therapistLanding": {
+    "trust1": "私密且安全"
   }
 }

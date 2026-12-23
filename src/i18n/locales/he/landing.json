@@ -540,7 +540,10 @@
       }
     },
     "finalHeading": "הביאו את Theralink לארגון שלכם",
-    "finalBody": "Theralink אינה שירות חירום. לחברים מוצגים תמיד מסלולי עזרה דחופה מקומיים."
+    "finalBody": "Theralink אינה שירות חירום. לחברים מוצגים תמיד מסלולי עזרה דחופה מקומיים.",
+    "v2": {
+      "step2Title": "הזמינו את האנשים שלכם"
+    }
   },
   "photoShowcase": {
     "client": {
@@ -581,5 +584,14 @@
         "body": "פרופיל ציבורי כדי שלקוחות חדשים יוכלו למצוא אתכם."
       }
     }
+  },
+  "clientLanding": {
+    "forTherapists": "אני מטפל/ת",
+    "forOrganisations": "לארגונים",
+    "orgsTitle": "לארגונים",
+    "endTitle": "אתם לא חייבים"
+  },
+  "therapistLanding": {
+    "trust1": "פרטי ומאובטח"
   }
 }

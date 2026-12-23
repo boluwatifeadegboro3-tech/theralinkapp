@@ -274,7 +274,8 @@
     "upgradeNow": "Pandisha Sasa",
     "needMoreThanSeats": "Unahitaji zaidi ya nafasi {{count}}?",
     "contactEnterpriseTeam": "Wasiliana na timu yetu ya biashara kwa bei na ufumbuzi maalum",
-    "contactUs": "Wasiliana Nasi"
+    "contactUs": "Wasiliana Nasi",
+    "seatsCountPlain": "nafasi {{count}}"
   },
   "orgDashboard": {
     "activeMembers": "Wanachama Hai",
@@ -292,7 +293,8 @@
     "modulesCompleted": "Moduli zilizokamilika",
     "assessmentCompletion": "Ukamilishaji wa tathmini",
     "privacyNotice": "Taarifa ya Faragha",
-    "privacyNoticeBody": "Data zote zinazoonyeshwa hapa zimekusanywa na hazina utambulisho. Data ya mwanachama binafsi haionekani kamwe kwa wasimamizi wa shirika. Wanachama wanadhibiti mipangilio yao wenyewe ya faragha na wanaweza kujitoa kwenye uchambuzi wa jumla wakati wowote."
+    "privacyNoticeBody": "Data zote zinazoonyeshwa hapa zimekusanywa na hazina utambulisho. Data ya mwanachama binafsi haionekani kamwe kwa wasimamizi wa shirika. Wanachama wanadhibiti mipangilio yao wenyewe ya faragha na wanaweza kujitoa kwenye uchambuzi wa jumla wakati wowote.",
+    "lessonsFinished": "Masomo yaliyokamilika"
   },
   "orgMemberList": {
     "title": "Wanachama wa Shirika",
@@ -317,7 +319,8 @@
     "roleUpdatedDesc": "Mwanachama sasa ni {{role}}.",
     "roleAdmin": "msimamizi",
     "roleMember": "mwanachama wa kawaida",
-    "updateRoleFailedDesc": "Imeshindwa kusasisha jukumu."
+    "updateRoleFailedDesc": "Imeshindwa kusasisha jukumu.",
+    "joinedShort": "Alijiunga {{date}}"
   },
   "enterprisePage": {
     "enterpriseShort": "Biashara",
@@ -387,7 +390,8 @@
     "failedToStartCheckout": "Imeshindwa kuanzisha malipo.",
     "welcomeTitle": "Karibu!",
     "joinedOrgDesc": "Umejiunga na shirika.",
-    "failedToJoinOrg": "Imeshindwa kujiunga na shirika."
+    "failedToJoinOrg": "Imeshindwa kujiunga na shirika.",
+    "forOrganisations": "Kwa mashirika"
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "Bado hakuna wanachama wa kutosha kwa ufahamu wa timu",
@@ -444,5 +448,9 @@
       "body": "Kujisajili {{checkIns}} na ukamilishaji wa moduli {{modules}} wiki hii. ikidhihirisha uwekezaji hai wa wafanyakazi katika ustawi wa akili."
     },
     "footerDisclaimer": "Data zote zimekusanywa na hazina utambulisho. Rekodi za mtu binafsi hazishirikiwi kamwe."
+  },
+  "orgInsights": {
+    "lessonsThisWeek": "Masomo yaliyokamilika",
+    "teamActive": "{{pct}}% hai"
   }
 }

@@ -1,3 +1,5 @@
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 import { fullStepList } from '@/lib/focusStepOrder';
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -21,6 +23,7 @@ import { startRightNowSequence, withRightNowMarker } from '@/lib/rightNowSequenc
  * so step 2 here is step 2 there.
  */
 export default function FocusSteps() {
+  usePageMeta(PAGE_META.focusSteps);
   const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const { data: rawData, loading, complete, reload } = useFocusActionPlan();

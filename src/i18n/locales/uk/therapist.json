@@ -115,7 +115,9 @@
     "sortAria": "Сортувати клієнтів за",
     "sortLastActive": "Остання активність",
     "sortRiskSeverity": "Ступінь ризику",
-    "sortName": "ім'я (А–я)"
+    "sortName": "ім'я (А–я)",
+    "filterLowEngagement": "Низька залученість",
+    "lastCheckInAgo": "Чек-ін {{time}}"
   },
   "clientDetail": {
     "openWorkspace": "Робочий простір",
@@ -220,6 +222,11 @@
         "safety": "Питання безпеки",
         "goals": "Цілі терапії"
       }
+    },
+    "flagConcern": "Позначити занепокоєння",
+    "notesAndPlan": "Робочий простір",
+    "panel": {
+      "assignExercise": "Призначити вправу"
     }
   },
   "invite": {
@@ -351,7 +358,10 @@
     "aiDraftReady": "Чернетку ШІ готово. Редагуй за потреби.",
     "draftFailedFallback": "Не вдалося створити чернетку",
     "customThemePlaceholder": "Додайте власну тему…",
-    "noDetailsRecorded": "Деталі не записано."
+    "noDetailsRecorded": "Деталі не записано.",
+    "crisisFlagPrompt": {
+      "flagConcern": "Позначити занепокоєння"
+    }
   },
   "sessionPrep": {
     "title": "AI-підготовка до сесії",
@@ -486,7 +496,12 @@
       "noteOnly": "Письмова нотатка",
       "stress": "Стрес {{n}}",
       "sleep": "Сон {{n}}/5",
-      "energy": "Енергія {{n}}/5"
+      "energy": "Енергія {{n}}/5",
+      "noCheckIns": "Ще немає спільних чекінів."
+    },
+    "flagConcern": "Позначити занепокоєння",
+    "sections": {
+      "copingPlanHint": "Для складніших моментів"
     }
   },
   "availability": {
@@ -840,7 +855,10 @@
     "subheading": "Відстежуйте рефлексії, завдання та залученість у всіх ваших клієнтах.",
     "recentAssignments": "Останні завдання",
     "noAssignments": "Завдань ще немає.",
-    "clientFallback": "Клієнт"
+    "clientFallback": "Клієнт",
+    "status": {
+      "done": "Виконано"
+    }
   },
   "boundariesCard": {
     "heading": "Межі та модель роботи між сесіями",
@@ -990,7 +1008,10 @@
     "lastActivityNever": "Ніколи",
     "lastActivityLine": "{{reason}} · Остання активність {{time}}",
     "view": "Переглянути",
-    "showLess": "Показати менше"
+    "showLess": "Показати менше",
+    "chatAria": "Чат з {{name}}",
+    "tagLowEngagement": "Низька залученість",
+    "noCheckInsYet": "Поки що немає даних чек-інів."
   },
   "credentialReverificationBanner": {
     "title": "Кваліфікація на повторній перевірці",
@@ -1086,7 +1107,8 @@
     "moodLabel": "Настрій",
     "stressLabel": "Стрес",
     "searchClientsPlaceholder": "Пошук клієнтів…",
-    "noClientsFound": "Клієнтів не знайдено."
+    "noClientsFound": "Клієнтів не знайдено.",
+    "selectClientAria": "Обери клієнта"
   },
   "console": {
     "welcomeBack": "З поверненням",
@@ -1737,7 +1759,9 @@
       "warm": "Теплий",
       "direct": "Прямий",
       "playful": "Грайливий"
-    }
+    },
+    "accepting": "Приймає нових клієнтів",
+    "notAccepting": "Не бере нових клієнтів"
   },
   "therapistRequestsView": {
     "title": "Запити, що потребують відповіді",
@@ -1800,7 +1824,8 @@
     "saveFailedTitle": "Помилка",
     "saveFailedDesc": "Не вдалося зберегти профіль.",
     "savedTitle": "Збережено",
-    "savedDesc": "Профіль успішно оновлено."
+    "savedDesc": "Профіль успішно оновлено.",
+    "deleteAccount": "Видалити обліковий запис"
   },
   "therapistSidebar": {
     "groups": {
@@ -2893,14 +2918,14 @@
   "flagConcernDialog": {
     "eyebrow": "Клінічне занепокоєння",
     "title": "Позначити занепокоєння щодо {{name}}",
-    "description": "Опишіть, що вас турбує. Це створює позначку ризику, яку розглядають разом із попередженнями, виявленими системою — {{name}} безпосередньо про це не повідомляється.",
+    "description": "Це додасть позначку безпеки до картки ({{name}}) як нагадування для вас. Клієнт її не бачить. Ніхто в Theralink цим не займатиметься, тож якщо комусь може загрожувати небезпека, дійте самостійно.",
     "noteLabel": "Що вас турбує?",
     "notePlaceholder": "наприклад: клієнт описав відчуття безнадії та відмовився від планів, яких із нетерпінням чекав…",
     "cancel": "Скасувати",
     "submit": "Позначити занепокоєння",
     "sending": "Позначення…",
     "successTitle": "Занепокоєння позначено",
-    "successDesc": "Вашу нотатку про {{name}} записано як позначку ризику для розгляду.",
+    "successDesc": "Позначку додано до картки ({{name}}). Ніхто в Theralink цим не займатиметься, тож наступний крок за вами.",
     "errorTitle": "Не вдалося позначити занепокоєння",
     "errorDesc": "Спробуйте ще раз. Якщо це повторюється, зверніться до служби підтримки."
   },
@@ -2926,6 +2951,13 @@
       "quick": "Швидкі нотатки",
       "session": "Нотатки сесій",
       "homework": "Завдання"
-    }
+    },
+    "statusDone": "Виконано"
+  },
+  "therapistRow": {
+    "notTaking": "Не бере нових клієнтів"
+  },
+  "practiceSuggestions": {
+    "done": "Виконано"
   }
 }

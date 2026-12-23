@@ -820,7 +820,8 @@
       "setLongerGoal": "Saita manufa ta tsawon lokaci",
       "forMorning": "Don wannan safiya",
       "forAfternoon": "Don wannan rana",
-      "forEvening": "Don wannan yamma"
+      "forEvening": "Don wannan yamma",
+      "next": "Na Gaba"
     }
   },
   "checkInFlow": {
@@ -1173,6 +1174,9 @@
       "thinking": "Ɗan lokaci…",
       "placeholder": "Faɗi da yawa ko ƴasa kamar yadda kake so…",
       "finish": "Hakan duka ne na yanzu"
+    },
+    "ratings": {
+      "functioningLow": "Ba za a iya sarrafawa ba"
     }
   },
   "progress": {
@@ -1733,6 +1737,12 @@
         "title": "Tunatarwa An Kashe",
         "body": "Tunatarwar rajista na farawa a kashe. Idan kana son tunatarwa ta yau da kullum mai taushi, buɗe zaɴuƴƴukan sanarwarka kuma kunna tunatarwa a lokacin da ya dace dakai.",
         "actionLabel": "Buɗe zaɴuƴƴukan sanarwa"
+      },
+      "betweenSessions": {
+        "actionLabel": "Buɗe mai ba ni shawarwarin kwantar da hankali"
+      },
+      "alwaysHere": {
+        "cta": "An Kammala"
       }
     },
     "therapist": {
@@ -2209,7 +2219,12 @@
     "loggedToast": "An rubuta. Na gode da yin rajista.",
     "sessionExpiredToast": "Zamanka na buƴatar sabuntawa. Don Allah a sake shiga.",
     "saveFailedToast": "Hakan bai ajiye ba. Amsoshinka na nan tukuna. Don Allah a sake gwadawa.",
-    "collapse": "Ragewa"
+    "collapse": "Ragewa",
+    "steps": {
+      "lonely": {
+        "title": "Jin ƴasa kaɗaici"
+      }
+    }
   },
   "savedWorkCard": {
     "title": "Aikinka Da Aka Ajiye",
@@ -2444,7 +2459,9 @@
     "completed": "An Kammala",
     "steadySteps": "Matakai Masu Tsayawa",
     "yourFocus": "Mayar hankalinka (shirinka mai tsawo): {{label}}",
-    "seeGoalProgress": "Duba ci gaban manufarka →"
+    "seeGoalProgress": "Duba ci gaban manufarka →",
+    "donePrefix": "An Kammala",
+    "next": "Na Gaba"
   },
   "activityPage": {
     "title": "Ayyuka & Jeri",
@@ -2794,7 +2811,13 @@
     "today": "Yau",
     "yourSupport": "Tallafinka",
     "explore": "Bincika",
-    "crisisTileDesc": "Tallafi Na Nan Take"
+    "crisisTileDesc": "Tallafi Na Nan Take",
+    "dangerLead": "Kana cikin haɗari yanzu?",
+    "notEmergency": "Ba a sa ido a kan Theralink kuma ba sabis na gaggawa ba ne. Idan kana cikin haɗari, kira lambar gaggawa ta yankinku.",
+    "letItOut": {
+      "talk": "Yi Magana Akai"
+    },
+    "dangerLink": "Nemi taimako yanzu"
   },
   "savedWork": {
     "categoryPrefix": "Kayan Aikin Jiyya",
@@ -3359,7 +3382,8 @@
     "presentingConcerns": {
       "label": "Me ke kawo ka jiyya?",
       "hint": "Damuwa, alamomi, ko yanayi da kake son taimako akai.",
-      "placeholder": "misali, damuwa wacce take ginawa na watanni, matsalar barci..."
+      "placeholder": "misali, damuwa wacce take ginawa na watanni, matsalar barci...",
+      "question": "Me ke kawo ka jiyya?"
     },
     "relevantHistory": {
       "label": "Bayanan Baya Masu Dangantaka",
@@ -3387,7 +3411,8 @@
     "saving": "Ana Miƴawa…",
     "submittedTitle": "An Miƴa Fom Na Shiga",
     "submittedDesc": "Mai ba ka shawarwarin kwantar da hankali zai iya ganin wannan kafin zamanka na gaba.",
-    "saveError": "Ba a iya ajiye fom na shigarka ba. Don Allah a sake gwadawa."
+    "saveError": "Ba a iya ajiye fom na shigarka ba. Don Allah a sake gwadawa.",
+    "next": "Na Gaba"
   },
   "intakeFormCard": {
     "title": "Taimaka wa mai ba ka shawarwarin kwantar da hankali ya san ka",
@@ -3447,5 +3472,17 @@
     "tracks": "Hanyoyi Da Aka Ja-Goranta",
     "pickUp": "Ci Gaba Daga Inda Ka Tsaya",
     "resumeBtn": "Ci Gaba"
+  },
+  "premiumHome": {
+    "fromTherapist": "Daga mai ba ka shawarwarin kwantar da hankali",
+    "findTherapist": "Nemo mai ba da shawarwarin kwantar da hankali"
+  },
+  "lookBack": {
+    "month": "Watanka cikin bita"
+  },
+  "weeklyCheckUp": {
+    "support": {
+      "emotional": "Yi magana da Thera"
+    }
   }
 }

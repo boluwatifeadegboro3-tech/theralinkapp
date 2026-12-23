@@ -136,6 +136,9 @@
             "title": "روتين الاستعداد للنوم",
             "description": "قائمة مسائية قصيرة تساعد جسمك على الاستعداد للنوم",
             "time": "٣ دقائق"
+          },
+          "relapse-plan": {
+            "title": "خطة الوقاية من الانتكاس"
           }
         }
       },
@@ -351,6 +354,12 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "الكثير من الضجيج أو الضوء"
+          },
+          "cant-sleep-settle": {
+            "title": "تهيّأ للنوم"
           }
         }
       },

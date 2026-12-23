@@ -237,7 +237,27 @@
     "takeAMoment": "Ambil sedikit masa. Anda berada di sini. Anda okey.",
     "tryAnotherExercise": "Cuba Latihan Lain",
     "feelingBetter": "Saya Berasa Lebih Baik",
-    "stillStrugglingTalk": "Masih bergelut? Bincangkannya"
+    "stillStrugglingTalk": "Masih bergelut? Bincangkannya",
+    "v2": {
+      "inDanger": "Dalam bahaya sekarang?",
+      "notSafe": "Saya tidak selamat",
+      "notSafeSub": "Dapatkan bantuan sekarang daripada orang yang boleh membantu hari ini",
+      "howNow": "Apa perasaan anda sekarang?",
+      "calmer": "Lebih tenang",
+      "same": "Lebih kurang sama",
+      "stillBad": "Masih teruk",
+      "forFour": "perlahan-lahan, kiraan 4",
+      "forSix": "perlahan-lahan, kiraan 6",
+      "breatheIn": "Tarik nafas",
+      "breatheOut": "Hembus nafas",
+      "stillBadSub": "Bincangkannya dengan Thera",
+      "next": "Seterusnya",
+      "done": "Selesai",
+      "pause": "Berhenti Seketika",
+      "resume": "Sambung",
+      "getHelpNow": "Dapatkan bantuan sekarang"
+    },
+    "stepOf": "Langkah {{current}} daripada {{total}}"
   },
   "analysis.fallbackOpening": "Saya mendengar anda. Ia memerlukan keberanian untuk berkongsi apa yang sedang berlaku dalam diri anda. Mari kita hadapinya bersama-sama. Apakah yang paling membebankan sekarang?",
   "analysis.fallbackReply1": "Itu kedengaran sangat berat. Apabila anda sudah bersedia, saya ingin mendengar lebih lanjut tentangnya.",

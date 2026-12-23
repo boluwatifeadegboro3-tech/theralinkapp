@@ -29,7 +29,8 @@
     "reflections": "Reflecties",
     "progress": "Vooruitgang",
     "history": "Geschiedenis",
-    "getHelpNow": "Nu hulp krijgen"
+    "getHelpNow": "Nu hulp krijgen",
+    "talkToThera": "Erover praten"
   },
   "myTherapist": {
     "title": "Mijn Therapeut",
@@ -101,7 +102,12 @@
     "requestReschedule": "Verzetten aanvragen",
     "reschedulingSession": "Je sessie op {{date}} wordt verzet — kies hieronder een nieuwe tijd.",
     "cancelReschedule": "Annuleren",
-    "loadErrorDescription": "Er is iets misgegaan bij het laden van je therapeutverbinding. Probeer het opnieuw."
+    "loadErrorDescription": "Er is iets misgegaan bij het laden van je therapeutverbinding. Probeer het opnieuw.",
+    "cancelSession": "Sessie annuleren",
+    "doneHeading": "Afgerond",
+    "requestPanel": {
+      "kicker": "Sessie aanvragen"
+    }
   },
   "actions": {
     "save": "Opslaan",
@@ -258,6 +264,12 @@
     "progress": {
       "title": "Voortgang & Inzichten",
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
+    },
+    "therapistConsole": {
+      "title": "Therapeutenconsole"
+    },
+    "eveningRitual": {
+      "title": "Avondafsluiting"
     }
   },
   "questionnaireQuestions": {
@@ -347,7 +359,12 @@
       "title": "Neem contact op",
       "description": "Heb je een vraag over Theralink? Neem contact op met ons team — we reageren meestal binnen één werkdag."
     },
-    "openTicket": "Een supportticket openen"
+    "openTicket": "Een supportticket openen",
+    "dangerLead": "Nu in gevaar?",
+    "quick": {
+      "orgsTitle": "Voor organisaties"
+    },
+    "dangerLink": "Nu hulp krijgen"
   },
   "unsubscribePage": {
     "title": "Afmelden voor Theralink-e-mails",
@@ -460,6 +477,15 @@
     "meta": {
       "title": "Gebruikersgids",
       "description": "Een volledig overzicht van alles wat Theralink biedt: therapeutische hulpmiddelen, begeleide programma's, Thera AI, professionele steun, voortgang en meer."
+    },
+    "v2": {
+      "crisisPrompt": "Nu in gevaar?",
+      "crisisLink": "Nu hulp krijgen",
+      "items": {
+        "getHelp": {
+          "title": "Nu hulp krijgen"
+        }
+      }
     }
   },
   "becomeTherapistPage": {
@@ -830,5 +856,12 @@
     "again": "Nog een keer",
     "disclaimer": "Theralink is geen noodhulpdienst. Als je jezelf of iemand anders iets zou kunnen aandoen,",
     "disclaimerLink": "zoek nu direct hulp"
+  },
+  "smartSearch": {
+    "crisisBody": "Als je misschien niet veilig bent, kunnen echte mensen nu helpen, op elk moment.",
+    "getHelp": "Nu hulp krijgen"
+  },
+  "selfHarmHelpNote": {
+    "link": "Nu hulp krijgen"
   }
 }

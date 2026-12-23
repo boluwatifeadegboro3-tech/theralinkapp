@@ -182,7 +182,8 @@
     "toastUserBanned": "Pengguna diblokir",
     "toastUserSuspended_one": "Pengguna ditangguhkan selama {{count}} hari",
     "toastUserSuspended_other": "Pengguna ditangguhkan selama {{count}} hari",
-    "toastModerationCleared": "Moderasi dihapus"
+    "toastModerationCleared": "Moderasi dihapus",
+    "caseloadActiveClients": "Klien aktif"
   },
   "applicationFullDetail": {
     "preparingLinks": "Menyiapkan tautan aman…",
@@ -1078,5 +1079,12 @@
     "reasonPlaceholder": "Alasan (opsional)",
     "cancel": "Batal",
     "removeConfirm": "Hapus"
+  },
+  "adminConsole": {
+    "intake": "Alur penerimaan klien",
+    "nav": {
+      "profileChanges": "Perubahan profil",
+      "supportTickets": "Tiket dukungan"
+    }
   }
 }

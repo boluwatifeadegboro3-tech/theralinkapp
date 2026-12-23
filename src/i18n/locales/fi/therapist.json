@@ -207,7 +207,8 @@
     "engagementLow": "Matala",
     "clientFallback": "Asiakas",
     "external": "Ulkoinen",
-    "assignExercise": "Anna harjoitus"
+    "assignExercise": "Anna harjoitus",
+    "lastCheckInAgo": "Tilannekatsaus {{time}}"
   },
   "clientDetail": {
     "openWorkspace": "Työtila",
@@ -313,6 +314,10 @@
         "safety": "Turvallisuuteen liittyvät seikat",
         "goals": "Terapian tavoitteet"
       }
+    },
+    "notesAndPlan": "Työtila",
+    "panel": {
+      "assignExercise": "Anna harjoitus"
     }
   },
   "invitationsPage": {
@@ -332,7 +337,8 @@
       "declined": "Hylätty",
       "expired": "Vanhentunut",
       "cancelled": "Peruutettu"
-    }
+    },
+    "kicker": "Terapeuttisi"
   },
   "invitationPage": {
     "pageTitle": "Terapeutin kutsu · Theralink",
@@ -686,7 +692,10 @@
       "markComplete": "Merkitse suoritetuksi",
       "completeAndNotes": "Suorita ja lisää muistiinpanot"
     },
-    "exportSummary": "Vie yhteenveto"
+    "exportSummary": "Vie yhteenveto",
+    "sections": {
+      "copingPlanHint": "Vaikeampiin hetkiin"
+    }
   },
   "availability": {
     "title": "Viikoittainen saatavuus",
@@ -876,7 +885,10 @@
     "subheading": "Seuraa pohdintoja, tehtäviä ja sitoutumista koko asiakaskunnassasi.",
     "recentAssignments": "Viimeaikaiset tehtävät",
     "noAssignments": "Ei tehtäviä vielä.",
-    "clientFallback": "Asiakas"
+    "clientFallback": "Asiakas",
+    "status": {
+      "done": "Valmis"
+    }
   },
   "boundariesCard": {
     "heading": "Rajat ja istuntojen välinen malli",
@@ -1014,7 +1026,9 @@
     "lastActivityLine": "{{reason}} · Viimeisin toiminta {{time}}",
     "view": "Näytä",
     "chatAria": "Keskustele: {{name}}",
-    "showLess": "Näytä vähemmän"
+    "showLess": "Näytä vähemmän",
+    "tagLowEngagement": "Vähäinen sitoutuminen",
+    "noCheckInsYet": "Tilannekatsaustietoja ei ole vielä saatavilla."
   },
   "credentialReverificationBanner": {
     "title": "Pätevyyksiä vahvistetaan uudelleen",
@@ -1252,7 +1266,8 @@
     ],
     "copyLink": "Kopioi linkki",
     "linkCopied": "Linkki kopioitu",
-    "linkCopiedBody": "Asiakkaasi voi avata tämän harjoituksen heti kirjauduttuaan sisään."
+    "linkCopiedBody": "Asiakkaasi voi avata tämän harjoituksen heti kirjauduttuaan sisään.",
+    "previewFrom": "Terapeutiltasi"
   },
   "therapistAdminView": {
     "title": "Ylläpito",
@@ -1605,7 +1620,9 @@
       "warm": "Lämmin",
       "direct": "Suora",
       "playful": "Leikkisä"
-    }
+    },
+    "accepting": "Ottaa uusia asiakkaita",
+    "notAccepting": "Ei ota uusia asiakkaita"
   },
   "therapistRequestsView": {
     "title": "Vastausta odottavat pyynnöt",
@@ -1667,7 +1684,8 @@
     "saveFailedTitle": "Virhe",
     "saveFailedDesc": "Profiilin tallentaminen epäonnistui.",
     "savedTitle": "Tallennettu",
-    "savedDesc": "Profiili päivitetty onnistuneesti."
+    "savedDesc": "Profiili päivitetty onnistuneesti.",
+    "deleteAccount": "Poista tili"
   },
   "therapistSidebar": {
     "groups": {
@@ -2879,15 +2897,24 @@
   "flagConcernDialog": {
     "eyebrow": "Kliininen huoli",
     "title": "Ilmaise huoli asiakkaasta {{name}}",
-    "description": "Kuvaile, mikä huolestuttaa sinua. Tämä luo riskilipun, joka tarkistetaan järjestelmän havaitsemien hälytysten rinnalla — se ei ilmoita asiasta suoraan henkilölle {{name}}.",
+    "description": "Tämä lisää turvamerkinnän asiakkaan {{name}} tietoihin muistutukseksi sinulle. Asiakas ei näe sitä. Kukaan Theralinkissä ei seuraa sitä, joten jos joku voi olla vaarassa, toimi itse.",
     "noteLabel": "Mikä sinua huolestuttaa?",
     "notePlaceholder": "esim. Asiakas kertoi tuntevansa toivottomuutta ja vetäytyi suunnitelmista, joita hän oli odottanut…",
     "cancel": "Peruuta",
     "submit": "Ilmaise huoli",
     "sending": "Ilmaistaan…",
     "successTitle": "Huoli ilmaistu",
-    "successDesc": "Huomiosi asiakkaasta {{name}} on kirjattu riskilipuksi tarkistusta varten.",
+    "successDesc": "Merkintä on asiakkaan {{name}} tiedoissa. Kukaan Theralinkissä ei seuraa sitä, joten ota seuraava askel itse.",
     "errorTitle": "Huolta ei voitu ilmaista",
     "errorDesc": "Yritä uudelleen. Jos tämä jatkuu, ota yhteyttä tukeen."
+  },
+  "therapistSaved": {
+    "statusDone": "Valmis"
+  },
+  "therapistRow": {
+    "notTaking": "Ei ota uusia asiakkaita"
+  },
+  "practiceSuggestions": {
+    "done": "Valmis"
   }
 }

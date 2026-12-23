@@ -93,7 +93,11 @@
       "low": "kun tunsin oloni alavireiseksi",
       "lonely": "kun tunsin oloni yksinäiseksi",
       "panicky": "kun olin paniikissa"
-    }
+    },
+    "notSafe": "En ole turvassa",
+    "notSafeSub": "Hae apua nyt ihmisiltä, jotka voivat auttaa tänään",
+    "sameCard": "Suunnilleen sama",
+    "howAreYouNowTitle": "Miltä sinusta tuntuu nyt?"
   },
   "actions": {
     "spiralling": {
@@ -409,6 +413,24 @@
         "label": "Keskustele Theran kanssa",
         "body": "Pysy jonkun kanssa sen ohimenon ajan."
       }
+    },
+    "racing_heart": {
+      "coldWater": {
+        "label": "Kylmää vettä kasvoillesi tai ranteillesi"
+      },
+      "tryGrounding": {
+        "body": "Aisteja, yksi kerrallaan."
+      }
+    },
+    "restless": {
+      "tryGrounding": {
+        "body": "Aisteja, yksi kerrallaan."
+      }
+    },
+    "sensory_overload": {
+      "tryGrounding": {
+        "body": "Aisteja, yksi kerrallaan."
+      }
     }
   },
   "anxious": {
@@ -432,7 +454,9 @@
     "tryGrounding": "Kokeile maadoitusta",
     "talkToThera": "Keskustele Theran kanssa",
     "done": "Hidastit sitä yhden pykälän.",
-    "howItWorks": "Nimeä, mikä pyörii mielessä, päätä tarvitseeko se sinua juuri nyt vai voiko se odottaa, ja hidasta sitten hengitystäsi muutaman kierroksen ajan. Ahdistus helpottaa usein, kun ajatuksella on paikka minne mennä."
+    "howItWorks": "Nimeä, mikä pyörii mielessä, päätä tarvitseeko se sinua juuri nyt vai voiko se odottaa, ja hidasta sitten hengitystäsi muutaman kierroksen ajan. Ahdistus helpottaa usein, kun ajatuksella on paikka minne mennä.",
+    "privateLine": "Yksityinen sinulle.",
+    "tryGroundingInstead": "Kokeile maadoitusta sen sijaan"
   },
   "numb": {
     "headingPlain": "Turtumus on suojaa.",
@@ -542,7 +566,8 @@
       "stepDefault": "Juo lasi vettä, tee sitten se yksi asia, joka on jo edessäsi.",
       "why": "Pieni riittää juuri nyt."
     },
-    "howItWorks": "Hidas, tahdistettu hengitys ensin, tahdistettuna ympyrän kasvamiseen ja kutistumiseen. Ei ajattelua vaadita. Sitten purat sen, mikä painaa sinua, ja autamme sinua valitsemaan vain yhden asian, josta aloittaa."
+    "howItWorks": "Hidas, tahdistettu hengitys ensin, tahdistettuna ympyrän kasvamiseen ja kutistumiseen. Ei ajattelua vaadita. Sitten purat sen, mikä painaa sinua, ja autamme sinua valitsemaan vain yhden asian, josta aloittaa.",
+    "resumeTitle": "Olen kuormittunut"
   },
   "spiralling": {
     "heading": "Hidastetaan tätä yhdessä",
@@ -555,7 +580,8 @@
     "talkToThera": "Keskustele Theran kanssa",
     "done": "Se on {{target}} kierrosta.",
     "doneBody": "Huomaa hartiasi. Huomaa leukasi.",
-    "howItWorks": "Tämä on 4-7-8-hengitys. Hengitä sisään 4 laskua, pidätä 7 laskua, hengitä ulos 8 laskua. Pitkä uloshengitys hidastaa sykettäsi ja kertoo keholle, että on turvallista lopettaa kierteessä oleminen."
+    "howItWorks": "Tämä on 4-7-8-hengitys. Hengitä sisään 4 laskua, pidätä 7 laskua, hengitä ulos 8 laskua. Pitkä uloshengitys hidastaa sykettäsi ja kertoo keholle, että on turvallista lopettaa kierteessä oleminen.",
+    "line": "Ei mitään päätettävää. Seuraa vain ympyrää."
   },
   "grief": {
     "heading": "Suru tulee aalloina, ei vaiheina",
@@ -732,5 +758,20 @@
     "needGrounding": "Tarvitsen maadoitusta",
     "done": "Aalto menee ohi. Se tekee aina niin.",
     "howItWorks": "Paniikki on kehon tila, ei ajattelun ongelma. Nämä kolme vaikuttavat suoraan kehoon: viilennä, tunne jalkasi maassa, ja hidasta sitten hengitystäsi, tässä järjestyksessä."
+  },
+  "newMoments": {
+    "skipStep": "Ohita tämä vaihe",
+    "breatheIn": "Hengitä sisään",
+    "breatheOut": "Hengitä ulos",
+    "next": "Seuraava"
+  },
+  "racing_heart": {
+    "step2Body": "Sisään 4. Ulos 8. Toista, kunnes aalto menee ohi."
+  },
+  "self_doubt": {
+    "finish": "se riittää toistaiseksi"
+  },
+  "makeOwn": {
+    "getHelp": "Hae apua nyt"
   }
 }

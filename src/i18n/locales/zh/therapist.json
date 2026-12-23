@@ -84,7 +84,9 @@
     "sortAria": "按此排序客户",
     "sortLastActive": "最近活动",
     "sortRiskSeverity": "风险程度",
-    "sortName": "姓名（A–Z）"
+    "sortName": "姓名（A–Z）",
+    "filterLowEngagement": "参与度较低",
+    "lastCheckInAgo": "签到于 {{time}}"
   },
   "clientDetail": {
     "openWorkspace": "工作区",
@@ -189,6 +191,11 @@
         "safety": "安全注意事项",
         "goals": "治疗目标"
       }
+    },
+    "flagConcern": "标记担忧",
+    "notesAndPlan": "工作区",
+    "panel": {
+      "assignExercise": "分配练习"
     }
   },
   "invite": {
@@ -320,7 +327,10 @@
     "aiDraftReady": "AI草稿已就绪，请按需编辑。",
     "draftFailedFallback": "无法生成草稿",
     "customThemePlaceholder": "添加自定义主题…",
-    "noDetailsRecorded": "未记录任何详情。"
+    "noDetailsRecorded": "未记录任何详情。",
+    "crisisFlagPrompt": {
+      "flagConcern": "标记担忧"
+    }
   },
   "sessionPrep": {
     "title": "AI 会话准备",
@@ -455,7 +465,12 @@
       "noteOnly": "文字记录",
       "stress": "压力 {{n}}",
       "sleep": "睡眠 {{n}}/5",
-      "energy": "精力 {{n}}/5"
+      "energy": "精力 {{n}}/5",
+      "noCheckIns": "暂无分享的记录。"
+    },
+    "flagConcern": "标记担忧",
+    "sections": {
+      "copingPlanHint": "应对更艰难的时刻"
     }
   },
   "availability": {
@@ -859,7 +874,10 @@
     "subheading": "追踪您所有客户的反思、任务和参与情况。",
     "recentAssignments": "近期任务",
     "noAssignments": "暂无任务。",
-    "clientFallback": "客户"
+    "clientFallback": "客户",
+    "status": {
+      "done": "完成"
+    }
   },
   "boundariesCard": {
     "heading": "边界与疗程间模式",
@@ -1009,7 +1027,9 @@
     "lastActivityNever": "从未",
     "lastActivityLine": "{{reason}} · 最近活动 {{time}}",
     "view": "查看",
-    "showLess": "收起"
+    "showLess": "收起",
+    "tagLowEngagement": "参与度较低",
+    "noCheckInsYet": "暂无签到数据。"
   },
   "credentialReverificationBanner": {
     "title": "资质正在重新验证中",
@@ -1608,7 +1628,9 @@
       "warm": "温暖",
       "direct": "坦率直接",
       "playful": "轻松幽默"
-    }
+    },
+    "accepting": "正在接受新客户",
+    "notAccepting": "暂不接受新客户"
   },
   "therapistRequestsView": {
     "title": "需要回应的请求",
@@ -1671,7 +1693,8 @@
     "saveFailedTitle": "出错了",
     "saveFailedDesc": "保存档案失败。",
     "savedTitle": "已保存",
-    "savedDesc": "档案更新成功。"
+    "savedDesc": "档案更新成功。",
+    "deleteAccount": "删除账户"
   },
   "therapistSidebar": {
     "groups": {
@@ -1821,7 +1844,8 @@
     "moodLabel": "心情",
     "stressLabel": "压力",
     "searchClientsPlaceholder": "搜索客户…",
-    "noClientsFound": "未找到客户。"
+    "noClientsFound": "未找到客户。",
+    "selectClientAria": "选择一位客户"
   },
   "sessionSavingsCard": {
     "footer": "阅读这份摘要 = 在疗程开始时<1>节省约 {{minutes}} 分钟</1>。",
@@ -2889,14 +2913,14 @@
   "flagConcernDialog": {
     "eyebrow": "临床关注事项",
     "title": "标记关于{{name}}的担忧",
-    "description": "描述你所担忧的内容。这将创建一个风险标记，与系统检测到的警报一并审核——不会直接通知{{name}}。",
+    "description": "这会在 {{name}} 的记录中添加一个安全标记，作为给你自己的提醒。{{name}} 看不到。Theralink 不会有人跟进，如果有人可能处于危险中，请你自己采取行动。",
     "noteLabel": "你担忧的是什么？",
     "notePlaceholder": "例如：来访者表示感到绝望，并退出了原本期待的计划……",
     "cancel": "取消",
     "submit": "标记担忧",
     "sending": "正在标记…",
     "successTitle": "已标记担忧",
-    "successDesc": "你关于{{name}}的记录已作为风险标记保存，供审核。",
+    "successDesc": "标记已添加到 {{name}} 的记录中。Theralink 不会有人跟进，请你自己采取下一步行动。",
     "errorTitle": "无法标记担忧",
     "errorDesc": "请重试。如果问题持续存在，请联系支持团队。"
   },
@@ -2922,6 +2946,13 @@
       "quick": "快速笔记",
       "session": "会谈笔记",
       "homework": "作业"
-    }
+    },
+    "statusDone": "完成"
+  },
+  "therapistRow": {
+    "notTaking": "暂不接受新客户"
+  },
+  "practiceSuggestions": {
+    "done": "完成"
   }
 }

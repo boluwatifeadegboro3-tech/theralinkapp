@@ -766,7 +766,8 @@
       "forAfternoon": "สำหรับช่วงบ่ายวันนี้",
       "forEvening": "สำหรับช่วงเย็นวันนี้",
       "goalStepsNoteOne": "1 ขั้นตอนของวันนี้นับรวมในเป้าหมายของคุณด้วย: {{label}} ดูความคืบหน้าของคุณ →",
-      "goalStepsNoteOther": "{{count}} ขั้นตอนของวันนี้นับรวมในเป้าหมายของคุณด้วย: {{label}} ดูความคืบหน้าของคุณ →"
+      "goalStepsNoteOther": "{{count}} ขั้นตอนของวันนี้นับรวมในเป้าหมายของคุณด้วย: {{label}} ดูความคืบหน้าของคุณ →",
+      "next": "ต่อไป"
     }
   },
   "checkInFlow": {
@@ -1119,6 +1120,9 @@
       "thinking": "สักครู่…",
       "placeholder": "พูดได้มากหรือน้อยเท่าที่คุณต้องการ…",
       "finish": "แค่นี้ก่อนตอนนี้"
+    },
+    "ratings": {
+      "functioningLow": "จัดการไม่ได้"
     }
   },
   "progress": {
@@ -1679,6 +1683,12 @@
         "title": "Reminders are off",
         "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
         "actionLabel": "Open notification settings"
+      },
+      "betweenSessions": {
+        "actionLabel": "เปิดหน้านักบำบัดของฉัน"
+      },
+      "alwaysHere": {
+        "cta": "เสร็จ"
       }
     },
     "therapist": {
@@ -2430,7 +2440,9 @@
     "completed": "เสร็จสมบูรณ์แล้ว",
     "steadySteps": "ขั้นตอนที่มั่นคง",
     "yourFocus": "สิ่งที่คุณจดจ่อ (แผนระยะยาวของคุณ): {{label}}",
-    "seeGoalProgress": "ดูความคืบหน้าของเป้าหมาย →"
+    "seeGoalProgress": "ดูความคืบหน้าของเป้าหมาย →",
+    "donePrefix": "เสร็จ",
+    "next": "ต่อไป"
   },
   "activityPage": {
     "title": "กิจกรรมและสถิติต่อเนื่อง",
@@ -2740,7 +2752,13 @@
     "today": "วันนี้",
     "yourSupport": "การสนับสนุนของคุณ",
     "explore": "สำรวจ",
-    "crisisTileDesc": "การสนับสนุนทันที"
+    "crisisTileDesc": "การสนับสนุนทันที",
+    "dangerLead": "กำลังอยู่ในอันตรายหรือไม่?",
+    "notEmergency": "Theralink ไม่มีคนเฝ้าดูและไม่ใช่บริการฉุกเฉิน หากคุณอยู่ในอันตราย โปรดโทรหมายเลขฉุกเฉินในพื้นที่ของคุณ",
+    "letItOut": {
+      "talk": "พูดคุยเรื่องนี้"
+    },
+    "dangerLink": "ขอความช่วยเหลือตอนนี้"
   },
   "savedWork": {
     "categoryPrefix": "เครื่องมือบำบัด",
@@ -3403,7 +3421,8 @@
     "presentingConcerns": {
       "label": "อะไรที่นำคุณมาสู่การบำบัด?",
       "hint": "ข้อห่วงใย อาการ หรือสถานการณ์ที่คุณต้องการความช่วยเหลือ",
-      "placeholder": "เช่น ความวิตกกังวลที่สะสมมาหลายเดือน นอนไม่หลับ..."
+      "placeholder": "เช่น ความวิตกกังวลที่สะสมมาหลายเดือน นอนไม่หลับ...",
+      "question": "อะไรที่นำคุณมาสู่การบำบัด?"
     },
     "relevantHistory": {
       "label": "ประวัติที่เกี่ยวข้อง",
@@ -3431,7 +3450,9 @@
     "saving": "กำลังส่ง…",
     "submittedTitle": "ส่งแบบฟอร์มรับเคสแล้ว",
     "submittedDesc": "นักบำบัดของคุณสามารถดูสิ่งนี้ได้ก่อนเซสชันถัดไป",
-    "saveError": "ไม่สามารถบันทึกแบบฟอร์มรับเคสของคุณได้ กรุณาลองใหม่อีกครั้ง"
+    "saveError": "ไม่สามารถบันทึกแบบฟอร์มรับเคสของคุณได้ กรุณาลองใหม่อีกครั้ง",
+    "next": "ต่อไป",
+    "send": "ส่งให้ {{name}}"
   },
   "intakeFormCard": {
     "title": "ช่วยให้นักบำบัดของคุณรู้จักคุณ",
@@ -3494,5 +3515,13 @@
   },
   "rail": {
     "quoteSteady": "ก้าวเล็ก ๆ ที่สม่ำเสมอมีความหมาย กลับมาได้ทุกเมื่อที่ต้องการ"
+  },
+  "lookBack": {
+    "month": "เดือนของคุณในภาพรวม"
+  },
+  "weeklyCheckUp": {
+    "support": {
+      "emotional": "พูดคุยกับ Thera"
+    }
   }
 }

@@ -84,7 +84,9 @@
     "sortAria": "ترتيب العملاء حسب",
     "sortLastActive": "النشاط الأخير",
     "sortRiskSeverity": "خطورة الخطر",
-    "sortName": "الاسم (A–Z)"
+    "sortName": "الاسم (A–Z)",
+    "filterLowEngagement": "انخراط منخفض",
+    "lastCheckInAgo": "سجّل الحضور {{time}}"
   },
   "invite": {
     "title": "دعوة عميل",
@@ -215,7 +217,10 @@
     "aiDraftReady": "مسودة الذكاء الاصطناعي جاهزة. عدّل حسب الحاجة.",
     "draftFailedFallback": "تعذر إنشاء المسودة",
     "customThemePlaceholder": "أضف موضوعك الخاص…",
-    "noDetailsRecorded": "لم يتم تسجيل أي تفاصيل."
+    "noDetailsRecorded": "لم يتم تسجيل أي تفاصيل.",
+    "crisisFlagPrompt": {
+      "flagConcern": "الإبلاغ عن مخاوف"
+    }
   },
   "sessionPrep": {
     "title": "تحضير الجلسة بالذكاء الاصطناعي",
@@ -350,7 +355,12 @@
       "noteOnly": "ملاحظة مكتوبة",
       "stress": "التوتر {{n}}",
       "sleep": "النوم {{n}}/5",
-      "energy": "الطاقة {{n}}/5"
+      "energy": "الطاقة {{n}}/5",
+      "noCheckIns": "لم تتم مشاركة تسجيلات اطمئنان حتى الآن."
+    },
+    "flagConcern": "الإبلاغ عن مخاوف",
+    "sections": {
+      "copingPlanHint": "للحظات الأصعب"
     }
   },
   "availability": {
@@ -555,6 +565,11 @@
         "safety": "اعتبارات السلامة",
         "goals": "أهداف العلاج"
       }
+    },
+    "flagConcern": "الإبلاغ عن مخاوف",
+    "notesAndPlan": "مساحة العمل",
+    "panel": {
+      "assignExercise": "تعيين تمرين"
     }
   },
   "moderation": {
@@ -760,7 +775,8 @@
       "expired": "منتهية الصلاحية",
       "cancelled": "ملغاة"
     },
-    "back": "رجوع"
+    "back": "رجوع",
+    "kicker": "معالجك"
   },
   "invitationPage": {
     "pageTitle": "دعوة معالج · ثيرالينك",
@@ -859,7 +875,10 @@
     "subheading": "تتبع التأملات والواجبات والانخراط عبر قائمة عملائك.",
     "recentAssignments": "الواجبات الأخيرة",
     "noAssignments": "لا توجد واجبات بعد.",
-    "clientFallback": "عميل"
+    "clientFallback": "عميل",
+    "status": {
+      "done": "اكتملت"
+    }
   },
   "boundariesCard": {
     "heading": "الحدود ونموذج ما بين الجلسات",
@@ -1012,7 +1031,9 @@
     "lastActivityNever": "أبداً",
     "lastActivityLine": "{{reason}} · آخر نشاط {{time}}",
     "view": "عرض",
-    "showLess": "عرض أقل"
+    "showLess": "عرض أقل",
+    "tagLowEngagement": "انخراط منخفض",
+    "noCheckInsYet": "لا توجد بيانات تسجيل متاحة."
   },
   "credentialReverificationBanner": {
     "title": "المؤهلات قيد إعادة التحقق",
@@ -1611,7 +1632,9 @@
       "warm": "دافئ",
       "direct": "مباشر",
       "playful": "مرح"
-    }
+    },
+    "accepting": "يقبل عملاء جدد",
+    "notAccepting": "لا يقبل عملاء جدد"
   },
   "therapistRequestsView": {
     "title": "طلبات تحتاج رداً",
@@ -1674,7 +1697,8 @@
     "saveFailedTitle": "خطأ",
     "saveFailedDesc": "فشل حفظ الملف الشخصي.",
     "savedTitle": "تم الحفظ",
-    "savedDesc": "تم تحديث الملف الشخصي بنجاح."
+    "savedDesc": "تم تحديث الملف الشخصي بنجاح.",
+    "deleteAccount": "حذف الحساب"
   },
   "therapistSidebar": {
     "groups": {
@@ -1824,7 +1848,8 @@
     "moodLabel": "المزاج",
     "stressLabel": "التوتر",
     "searchClientsPlaceholder": "البحث عن العملاء…",
-    "noClientsFound": "لم يتم العر على عملاء."
+    "noClientsFound": "لم يتم العر على عملاء.",
+    "selectClientAria": "اختر عميلاً"
   },
   "sessionSavingsCard": {
     "footer": "قراءة هذا الملخص = <1>حوالي {{minutes}} دقائق موفَّرة</1> في بداية جلستك.",
@@ -2892,14 +2917,14 @@
   "flagConcernDialog": {
     "eyebrow": "مخاوف سريرية",
     "title": "الإبلاغ عن مخاوف بشأن {{name}}",
-    "description": "صف ما يقلقك. هذا يُنشئ علامة مخاطر تُراجَع إلى جانب التنبيهات التي يكتشفها النظام — ولن يتم إخطار {{name}} مباشرة.",
+    "description": "يضيف هذا علامة أمان إلى سجل {{name}} كتذكير لك. لا يمكن لـ {{name}} رؤيتها. لن يتابعها أحد في Theralink، لذا إذا كان هناك من قد يكون في خطر، فتصرّف بنفسك.",
     "noteLabel": "ما الذي يقلقك؟",
     "notePlaceholder": "مثال: وصف العميل شعوره باليأس وانسحب من خطط كان يتطلع إليها…",
     "cancel": "إلغاء",
     "submit": "الإبلاغ عن مخاوف",
     "sending": "جارٍ الإبلاغ…",
     "successTitle": "تم الإبلاغ عن المخاوف",
-    "successDesc": "تم تسجيل ملاحظتك بشأن {{name}} كعلامة مخاطر للمراجعة.",
+    "successDesc": "أُضيفت العلامة إلى سجل {{name}}. لن يتابعها أحد في Theralink، لذا اتخذ أي خطوة تالية بنفسك.",
     "errorTitle": "تعذر الإبلاغ عن المخاوف",
     "errorDesc": "يرجى المحاولة مرة أخرى. إذا استمرت هذه المشكلة، تواصل مع الدعم."
   },
@@ -2925,6 +2950,13 @@
       "quick": "ملاحظات سريعة",
       "session": "ملاحظات الجلسات",
       "homework": "الواجبات"
-    }
+    },
+    "statusDone": "اكتملت"
+  },
+  "therapistRow": {
+    "notTaking": "لا يقبل عملاء جدد"
+  },
+  "practiceSuggestions": {
+    "done": "اكتملت"
   }
 }

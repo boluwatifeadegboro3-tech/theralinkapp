@@ -1094,5 +1094,12 @@
     "reasonPlaceholder": "Syy (valinnainen)",
     "cancel": "Peruuta",
     "removeConfirm": "Poista"
+  },
+  "adminConsole": {
+    "intake": "Asiakkaan vastaanottoputki",
+    "nav": {
+      "profileChanges": "Profiilimuutokset",
+      "supportTickets": "Tukipyynnöt"
+    }
   }
 }

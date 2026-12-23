@@ -136,6 +136,9 @@
             "title": "ঘুমের প্রস্তুতি",
             "description": "আপনার শরীরকে ঘুমের জন্য স্থির হতে সাহায্য করার একটি সংক্ষিপ্ত সন্ধ্যার চেকলিস্ট",
             "time": "৩ মিনিট"
+          },
+          "relapse-plan": {
+            "title": "পুনরাবৃত্তি প্রতিরোধ পরিকল্পনা"
           }
         }
       },
@@ -351,6 +354,12 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "অতিরিক্ত শব্দ বা আলো"
+          },
+          "cant-sleep-settle": {
+            "title": "ঘুমের প্রস্তুতি নিন"
           }
         }
       },

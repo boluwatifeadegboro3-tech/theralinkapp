@@ -237,7 +237,27 @@
     "takeAMoment": "Chukua dakika. Upo hapa. Uko sawa.",
     "tryAnotherExercise": "Jaribu Zoezi Lingine",
     "feelingBetter": "Ninajisikia Vizuri Zaidi",
-    "stillStrugglingTalk": "Bado unapambana? Zungumza kuhusu hilo"
+    "stillStrugglingTalk": "Bado unapambana? Zungumza kuhusu hilo",
+    "v2": {
+      "inDanger": "Uko hatarini sasa hivi?",
+      "notSafe": "Siko salama",
+      "notSafeSub": "Pata msaada sasa kutoka kwa watu wanaoweza kusaidia leo",
+      "howNow": "Unajisikiaje sasa?",
+      "calmer": "Nimetulia zaidi",
+      "same": "Karibu sawa",
+      "stillBad": "Bado vibaya",
+      "forFour": "polepole, hesabu 4",
+      "forSix": "polepole, hesabu 6",
+      "breatheIn": "Vuta pumzi",
+      "breatheOut": "Toa pumzi",
+      "stillBadSub": "Lifikirie na Thera",
+      "next": "Inayofuata",
+      "done": "Imekamilika",
+      "pause": "Simamisha",
+      "resume": "Endelea",
+      "getHelpNow": "Pata msaada sasa"
+    },
+    "stepOf": "Hatua {{current}} ya {{total}}"
   },
   "analysis.fallbackOpening": "Nakusikia. Kunahitaji ujasiri kushiriki kinachoendelea ndani. Tufanye kazi kupitia hili pamoja. ni nini kinachohisi kigumu zaidi kwa sasa?",
   "analysis.fallbackReply1": "Hilo linasikika kuwa kizito kweli. Utakapokuwa tayari, ningependa kusikia zaidi kuhusu hilo.",

@@ -143,7 +143,8 @@
     "upgradeNow": "Nu upgraden",
     "needMoreThanSeats": "Meer dan {{count}} plekken nodig?",
     "contactEnterpriseTeam": "Neem contact op met ons enterpriseteam voor aangepaste prijzen en oplossingen",
-    "contactUs": "Neem contact op"
+    "contactUs": "Neem contact op",
+    "seatsCountPlain": "{{count}} plekken"
   },
   "orgDashboard": {
     "activeMembers": "Actieve leden",
@@ -161,7 +162,8 @@
     "modulesCompleted": "Voltooide modules",
     "assessmentCompletion": "Voltooide beoordelingen",
     "privacyNotice": "Privacyverklaring",
-    "privacyNoticeBody": "Alle hier getoonde gegevens zijn geaggregeerd en geanonimiseerd. Individuele gegevens van leden zijn nooit zichtbaar voor organisatiebeheerders. Leden bepalen zelf hun privacy-instellingen en kunnen zich op elk moment afmelden voor geaggregeerde analyses."
+    "privacyNoticeBody": "Alle hier getoonde gegevens zijn geaggregeerd en geanonimiseerd. Individuele gegevens van leden zijn nooit zichtbaar voor organisatiebeheerders. Leden bepalen zelf hun privacy-instellingen en kunnen zich op elk moment afmelden voor geaggregeerde analyses.",
+    "lessonsFinished": "Afgeronde lessen"
   },
   "orgMemberList": {
     "title": "Organisatieleden",
@@ -256,7 +258,8 @@
     "failedToStartCheckout": "Het starten van de checkout is mislukt.",
     "welcomeTitle": "Welkom!",
     "joinedOrgDesc": "U bent nu lid van de organisatie.",
-    "failedToJoinOrg": "Het deelnemen aan de organisatie is mislukt."
+    "failedToJoinOrg": "Het deelnemen aan de organisatie is mislukt.",
+    "forOrganisations": "Voor organisaties"
   },
   "orgInviteManager": {
     "adminOnly": "Alleen organisatiebeheerders kunnen uitnodigingscodes beheren.",
@@ -444,5 +447,10 @@
       "body": "{{checkIns}} check-ins en {{modules}} voltooide modules deze week. een bewijs van de actieve investering van medewerkers in mentaal welzijn."
     },
     "footerDisclaimer": "Alle gegevens zijn geaggregeerd en geanonimiseerd. Individuele gegevens worden nooit gedeeld."
+  },
+  "orgInsights": {
+    "activeThisWeek": "Actief deze week",
+    "lessonsThisWeek": "Afgeronde lessen",
+    "teamActive": "{{pct}}% actief"
   }
 }

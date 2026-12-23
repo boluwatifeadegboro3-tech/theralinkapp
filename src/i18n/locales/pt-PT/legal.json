@@ -89,7 +89,8 @@
     "section13Title": "13. Contacto",
     "section13Intro": "Se tiver dúvidas sobre esta política ou sobre os seus dados:",
     "section13Email": "E-mail: <1>info@theralinkapp.me</1>",
-    "section13Location": "Localização: Reino Unido"
+    "section13Location": "Localização: Reino Unido",
+    "section8TherapistTitle": "Seu terapeuta"
   },
   "terms": {
     "brandName": "Theralink",
@@ -1096,5 +1097,10 @@
       "title": "Precisa de ajuda?",
       "body": "Dúvidas sobre privacidade ou segurança? Contacte-nos através de <1>info@theralinkapp.me</1>. Também pode consultar as <2>Perguntas Frequentes sobre Segurança</2>."
     }
+  },
+  "legalPage": {
+    "dangerLead": "Em perigo neste momento?",
+    "dangerLink": "Obter ajuda agora",
+    "privacy": "Política de Privacidade"
   }
 }

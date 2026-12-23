@@ -62,5 +62,15 @@
   },
   "typingIndicator": {
     "avatarAlt": "Thera-assistent"
+  },
+  "sessionRoom": {
+    "join": "Gå med i webbläsaren",
+    "goals": "Mål för terapin",
+    "noCheckIns": "Inga incheckningar delade än.",
+    "status": {
+      "completed": "Klar"
+    },
+    "therapistFallback": "din terapeut",
+    "days_other": "{{count}} dagar"
   }
 }

@@ -207,7 +207,8 @@
     "engagementLow": "Ala",
     "clientFallback": "Onye Ahịa",
     "external": "Èzí",
-    "assignExercise": "Nye Mmega Ahụ"
+    "assignExercise": "Nye Mmega Ahụ",
+    "lastCheckInAgo": "Etinyere aka {{time}}"
   },
   "clientDetail": {
     "openWorkspace": "Ebe Ọrụ",
@@ -313,6 +314,10 @@
         "safety": "Ntụle nchekwa",
         "goals": "Ebumnuche maka ọgwụgwọ"
       }
+    },
+    "notesAndPlan": "Ebe Ọrụ",
+    "panel": {
+      "assignExercise": "Nye Mmega Ahụ"
     }
   },
   "invitationsPage": {
@@ -686,7 +691,10 @@
       "markComplete": "Kaa Dịka Emezuru",
       "completeAndNotes": "Mezuo & Tinye Ndetu"
     },
-    "exportSummary": "Wepụta nchịkọta"
+    "exportSummary": "Wepụta nchịkọta",
+    "sections": {
+      "copingPlanHint": "Maka oge siri ike karịa"
+    }
   },
   "availability": {
     "title": "Oge Ọ Dị Kwa Izu",
@@ -876,7 +884,10 @@
     "subheading": "Soro echiche, ọrụ e nyere, na itinye aka gafere ndị ahịa gị niile.",
     "recentAssignments": "Ọrụ E Nyere Na-adịbeghị Anya",
     "noAssignments": "Ọ nweghị ọrụ e nyere ugbu a.",
-    "clientFallback": "Onye Ahịa"
+    "clientFallback": "Onye Ahịa",
+    "status": {
+      "done": "Emechaala"
+    }
   },
   "boundariesCard": {
     "heading": "Oke & ụdịdị n'etiti nnọkọ",
@@ -1014,7 +1025,9 @@
     "lastActivityLine": "{{reason}} · Omume ikpeazụ {{time}}",
     "view": "Hụ",
     "chatAria": "Kparịta ụka na {{name}}",
-    "showLess": "Gosi ntakịrị"
+    "showLess": "Gosi ntakịrị",
+    "tagLowEngagement": "Itinye Aka Dị Ala",
+    "noCheckInsYet": "Ọ nweghị data ntinye aka dị ugbu a."
   },
   "credentialReverificationBanner": {
     "title": "Akwụkwọ ikike n'okpuru nkwenye ọzọ",
@@ -1252,7 +1265,8 @@
     ],
     "copyLink": "Depụta njikọ",
     "linkCopied": "Edepụtala njikọ",
-    "linkCopiedBody": "Onye ahịa gị nwere ike imeghe mmega ahụ a ozugbo ha banyesịrị."
+    "linkCopiedBody": "Onye ahịa gị nwere ike imeghe mmega ahụ a ozugbo ha banyesịrị.",
+    "previewFrom": "Site n'aka ọgụgụ isi gị"
   },
   "therapistAdminView": {
     "title": "Onye Nchịkwa Isi",
@@ -1605,7 +1619,9 @@
       "warm": "Dị Ọkụ",
       "direct": "Kpọmkwem",
       "playful": "Na-atọ Ọchị"
-    }
+    },
+    "accepting": "Na-anabata ndị ahịa ọhụrụ",
+    "notAccepting": "Anaghị anabata ndị ahịa ọhụrụ"
   },
   "therapistRequestsView": {
     "title": "Arịrịọ Chọrọ Nzaghachi",
@@ -1667,7 +1683,8 @@
     "saveFailedTitle": "Njehie",
     "saveFailedDesc": "Enweghị ike ichekwa profaịlụ.",
     "savedTitle": "Echekwara",
-    "savedDesc": "Emelitere profaịlụ nke ọma."
+    "savedDesc": "Emelitere profaịlụ nke ọma.",
+    "deleteAccount": "Hichapụ akaụntụ"
   },
   "therapistSidebar": {
     "groups": {
@@ -2879,15 +2896,24 @@
   "flagConcernDialog": {
     "eyebrow": "Nchegbu Dọkịta",
     "title": "Mee ọkọlọtọ nchegbu banyere {{name}}",
-    "description": "Kọwaa ihe na-echegbu gị. Nke a na-emepụta ọkọlọtọ ihe egwu a na-enyocha ya tinyere ọkwa sistemu chọpụtara — ọ naghị ama {{name}} ozi kpọmkwem.",
+    "description": "Nke a na-etinye akara nchekwa na ndekọ {{name}} iji chetara gị. {{name}} enweghị ike ịhụ ya. Ọ nweghị onye nọ na Theralink ga-eme ihe banyere ya, ya mere ọ bụrụ na mmadụ nwere ike ịnọ n'ihe ize ndụ, mee ihe n'onwe gị.",
     "noteLabel": "Gịnị na-echegbu gị?",
     "notePlaceholder": "dịka, Onye ahịa kọwara mmetụta enweghị olileanya ma wepụ onwe ya n'atụmatụ ha na-atụ anya ya…",
     "cancel": "Kagbuo",
     "submit": "Mee ọkọlọtọ nchegbu",
     "sending": "Na-eme ọkọlọtọ…",
     "successTitle": "Emere Ọkọlọtọ Nchegbu",
-    "successDesc": "Edekọla ndetu gị banyere {{name}} dịka ọkọlọtọ ihe egwu maka nyocha.",
+    "successDesc": "Akara ahụ dị na ndekọ {{name}}. Ọ nweghị onye nọ na Theralink ga-eme ihe banyere ya, ya mere were nzọụkwụ na-esote n'onwe gị.",
     "errorTitle": "Enweghị Ike Ime Ọkọlọtọ Nchegbu",
     "errorDesc": "Biko nwaa ọzọ. Ọ bụrụ na nke a na-aga n'ihu ime, kpọtụrụ nkwado."
+  },
+  "therapistSaved": {
+    "statusDone": "Emechaala"
+  },
+  "therapistRow": {
+    "notTaking": "Anaghị anabata ndị ahịa ọhụrụ"
+  },
+  "practiceSuggestions": {
+    "done": "Emechaala"
   }
 }

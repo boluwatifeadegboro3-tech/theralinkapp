@@ -62,5 +62,14 @@
   },
   "typingIndicator": {
     "avatarAlt": "Thera 助手"
+  },
+  "sessionRoom": {
+    "join": "在瀏覽器中加入",
+    "goals": "治療目標",
+    "noCheckIns": "尚無已分享的打卡記錄。",
+    "status": {
+      "completed": "完成"
+    },
+    "therapistFallback": "您的治療師"
   }
 }

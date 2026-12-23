@@ -102,7 +102,7 @@ function MomentTile({ item, onOpen }: { item: MomentItem; onOpen: () => void }) 
     <Link
       to={`${item.to}${item.to.includes('?') ? '&' : '?'}from=moment_${item.id}`}
       onClick={onOpen}
-      className="tap group relative flex h-[130px] min-w-0 flex-col justify-end overflow-hidden rounded-2xl border border-card-border bg-card text-left shadow-soft transition-shadow hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[150px]"
+      className="on-photo tap group relative flex h-[130px] min-w-0 flex-col justify-end overflow-hidden rounded-2xl border border-card-border bg-card text-left shadow-soft transition-shadow hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[150px]"
     >
       {img ? (
         <img src={img} alt="" width={400} height={300} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />

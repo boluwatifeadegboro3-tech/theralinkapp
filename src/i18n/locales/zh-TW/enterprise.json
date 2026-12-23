@@ -274,7 +274,8 @@
     "upgradeNow": "立即升級",
     "needMoreThanSeats": "需要超過 {{count}} 個席位？",
     "contactEnterpriseTeam": "聯絡我們的企業團隊獲取定製價格與解決方案",
-    "contactUs": "聯絡我們"
+    "contactUs": "聯絡我們",
+    "seatsCountPlain": "{{count}} 個席位"
   },
   "orgDashboard": {
     "activeMembers": "活躍成員",
@@ -292,7 +293,8 @@
     "modulesCompleted": "已完成課程模組",
     "assessmentCompletion": "評估完成率",
     "privacyNotice": "隱私宣告",
-    "privacyNoticeBody": "此處顯示的所有資料均已彙總和匿名化處理。組織管理員永遠無法看到成員的個人資料。成員可自行控制隱私設定，並可隨時選擇退出彙總分析。"
+    "privacyNoticeBody": "此處顯示的所有資料均已彙總和匿名化處理。組織管理員永遠無法看到成員的個人資料。成員可自行控制隱私設定，並可隨時選擇退出彙總分析。",
+    "lessonsFinished": "已完成的課程"
   },
   "orgMemberList": {
     "title": "組織成員",
@@ -317,7 +319,8 @@
     "roleUpdatedDesc": "該成員現在是{{role}}。",
     "roleAdmin": "管理員",
     "roleMember": "普通成員",
-    "updateRoleFailedDesc": "更新角色失敗。"
+    "updateRoleFailedDesc": "更新角色失敗。",
+    "joinedShort": "加入於 {{date}}"
   },
   "enterprisePage": {
     "enterpriseShort": "企業版",
@@ -387,7 +390,8 @@
     "failedToStartCheckout": "開始結帳失敗。",
     "welcomeTitle": "歡迎！",
     "joinedOrgDesc": "您已加入該組織。",
-    "failedToJoinOrg": "加入組織失敗。"
+    "failedToJoinOrg": "加入組織失敗。",
+    "forOrganisations": "面向機構"
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "團隊成員數量尚不足以生成洞察",
@@ -444,5 +448,10 @@
       "body": "本週共有 {{checkIns}} 次簽到和 {{modules}} 個模組完成，體現了員工對心理健康的積極投入。"
     },
     "footerDisclaimer": "所有資料均經過彙總和匿名化處理，個人記錄永遠不會被共享。"
+  },
+  "orgInsights": {
+    "activeThisWeek": "本週活躍",
+    "lessonsThisWeek": "已完成的課程",
+    "teamActive": "{{pct}}% 活躍"
   }
 }

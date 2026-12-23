@@ -136,6 +136,9 @@
             "title": "Nedvarvning för sömn",
             "description": "En kort kvällschecklista som hjälper kroppen slå sig till ro",
             "time": "3 min"
+          },
+          "relapse-plan": {
+            "title": "Återfallspreventionsplan"
           }
         }
       },

@@ -1,3 +1,5 @@
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState, useCallback } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
@@ -57,6 +59,7 @@ const nameOf = (therapist?: Therapist, fallback = 'Therapist') => therapist?.pub
 
 /** Connections now live inside My therapist; old links land on its Requests section. */
 export default function Connections() {
+  usePageMeta(PAGE_META.connections);
   const [params] = useSearchParams();
   const tab = params.get('tab');
   return <Navigate to={`/my-therapist${tab ? `?requests=${encodeURIComponent(tab)}` : ''}#requests`} replace />;

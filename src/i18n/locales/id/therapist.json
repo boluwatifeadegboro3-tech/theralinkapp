@@ -205,7 +205,9 @@
     "sortAria": "Urutkan klien berdasarkan",
     "sortLastActive": "Terakhir aktif",
     "sortRiskSeverity": "Tingkat risiko",
-    "sortName": "Nama (A–Z)"
+    "sortName": "Nama (A–Z)",
+    "filterLowEngagement": "Keterlibatan rendah",
+    "lastCheckInAgo": "Check-in {{time}}"
   },
   "clientDetail": {
     "openWorkspace": "Ruang Kerja",
@@ -310,6 +312,11 @@
         "safety": "Pertimbangan keselamatan",
         "goals": "Tujuan terapi"
       }
+    },
+    "flagConcern": "Tandai kekhawatiran",
+    "notesAndPlan": "Ruang kerja",
+    "panel": {
+      "assignExercise": "Tetapkan latihan"
     }
   },
   "invitationsPage": {
@@ -534,7 +541,10 @@
     "aiDraftReady": "Draf AI siap. Edit sesuai kebutuhan.",
     "draftFailedFallback": "Gagal membuat draf",
     "customThemePlaceholder": "Tambahkan tema Anda sendiri…",
-    "noDetailsRecorded": "Tidak ada detail yang tercatat."
+    "noDetailsRecorded": "Tidak ada detail yang tercatat.",
+    "crisisFlagPrompt": {
+      "flagConcern": "Tandai kekhawatiran"
+    }
   },
   "sessionPrep": {
     "title": "Persiapan Sesi AI",
@@ -669,7 +679,12 @@
       "noteOnly": "Catatan tertulis",
       "stress": "Stres {{n}}",
       "sleep": "Tidur {{n}}/5",
-      "energy": "Energi {{n}}/5"
+      "energy": "Energi {{n}}/5",
+      "noCheckIns": "Belum ada check-in yang dibagikan."
+    },
+    "flagConcern": "Tandai kekhawatiran",
+    "sections": {
+      "copingPlanHint": "Untuk momen yang lebih berat"
     }
   },
   "availability": {
@@ -859,7 +874,10 @@
     "subheading": "Lacak refleksi, tugas, dan keterlibatan di seluruh daftar klien Anda.",
     "recentAssignments": "Tugas Terbaru",
     "noAssignments": "Belum ada tugas.",
-    "clientFallback": "Klien"
+    "clientFallback": "Klien",
+    "status": {
+      "done": "Selesai"
+    }
   },
   "boundariesCard": {
     "heading": "Batasan & model antar-sesi",
@@ -1009,7 +1027,9 @@
     "lastActivityNever": "Tidak pernah",
     "lastActivityLine": "{{reason}} · Aktivitas terakhir {{time}}",
     "view": "Lihat",
-    "showLess": "Tampilkan lebih sedikit"
+    "showLess": "Tampilkan lebih sedikit",
+    "tagLowEngagement": "Keterlibatan rendah",
+    "noCheckInsYet": "Belum ada data check-in yang tersedia."
   },
   "credentialReverificationBanner": {
     "title": "Kredensial sedang diverifikasi ulang",
@@ -1608,7 +1628,9 @@
       "warm": "Warm",
       "direct": "Direct",
       "playful": "Playful"
-    }
+    },
+    "accepting": "Menerima klien baru",
+    "notAccepting": "Tidak menerima klien baru"
   },
   "therapistRequestsView": {
     "title": "Permintaan yang memerlukan tanggapan",
@@ -1671,7 +1693,8 @@
     "saveFailedTitle": "Error",
     "saveFailedDesc": "Gagal menyimpan profil.",
     "savedTitle": "Saved",
-    "savedDesc": "Profil berhasil diperbarui."
+    "savedDesc": "Profil berhasil diperbarui.",
+    "deleteAccount": "Hapus akun"
   },
   "therapistSidebar": {
     "groups": {
@@ -1821,7 +1844,8 @@
     "moodLabel": "Suasana Hati",
     "stressLabel": "Stres",
     "searchClientsPlaceholder": "Cari klien…",
-    "noClientsFound": "Klien tidak ditemukan."
+    "noClientsFound": "Klien tidak ditemukan.",
+    "selectClientAria": "Pilih klien"
   },
   "sessionSavingsCard": {
     "footer": "Membaca intisari ini = <1>~{{minutes}} menit terhemat</1> di awal sesi Anda.",
@@ -2889,14 +2913,14 @@
   "flagConcernDialog": {
     "eyebrow": "Kekhawatiran klinis",
     "title": "Tandai kekhawatiran tentang {{name}}",
-    "description": "Jelaskan apa yang membuat Anda khawatir. Ini akan membuat tanda risiko yang ditinjau bersama peringatan yang terdeteksi sistem — tidak akan memberi tahu {{name}} secara langsung.",
+    "description": "Ini menambahkan tanda keselamatan pada catatan {{name}} sebagai pengingat untuk Anda. {{name}} tidak dapat melihatnya. Tidak ada orang di Theralink yang akan menindaklanjutinya, jadi jika seseorang mungkin dalam bahaya, bertindaklah sendiri.",
     "noteLabel": "Apa yang membuat Anda khawatir?",
     "notePlaceholder": "mis. Klien menggambarkan perasaan putus asa dan menarik diri dari rencana yang sebelumnya dinanti-nantikan…",
     "cancel": "Batal",
     "submit": "Tandai kekhawatiran",
     "sending": "Menandai…",
     "successTitle": "Kekhawatiran ditandai",
-    "successDesc": "Catatan Anda tentang {{name}} telah dicatat sebagai tanda risiko untuk ditinjau.",
+    "successDesc": "Tanda sudah ada pada catatan {{name}}. Tidak ada orang di Theralink yang akan menindaklanjutinya, jadi ambillah langkah berikutnya sendiri.",
     "errorTitle": "Tidak dapat menandai kekhawatiran",
     "errorDesc": "Silakan coba lagi. Jika ini terus terjadi, hubungi dukungan."
   },
@@ -2922,6 +2946,13 @@
       "quick": "Catatan cepat",
       "session": "Catatan sesi",
       "homework": "Tugas"
-    }
+    },
+    "statusDone": "Selesai"
+  },
+  "therapistRow": {
+    "notTaking": "Tidak menerima klien baru"
+  },
+  "practiceSuggestions": {
+    "done": "Selesai"
   }
 }

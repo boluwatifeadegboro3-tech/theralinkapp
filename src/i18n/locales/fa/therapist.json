@@ -208,7 +208,8 @@
     "engagementLow": "پایین",
     "clientFallback": "مراجع",
     "external": "بیرونی",
-    "assignExercise": "تخصیص تمرین"
+    "assignExercise": "تخصیص تمرین",
+    "lastCheckInAgo": "ثبت حال {{time}}"
   },
   "clientDetail": {
     "openWorkspace": "فضای کاری",
@@ -314,6 +315,10 @@
         "safety": "ملاحظات ایمنی",
         "goals": "اهداف درمان"
       }
+    },
+    "notesAndPlan": "فضای کاری",
+    "panel": {
+      "assignExercise": "تخصیص تمرین"
     }
   },
   "invitationsPage": {
@@ -334,7 +339,8 @@
       "expired": "منقضی‌شده",
       "cancelled": "لغوشده"
     },
-    "back": "بازگشت"
+    "back": "بازگشت",
+    "kicker": "درمانگر شما"
   },
   "invitationPage": {
     "pageTitle": "دعوت درمانگر · Theralink",
@@ -696,7 +702,10 @@
     "assign": "تخصیص",
     "suggest": "پیشنهاد",
     "schedule": "زمان‌بندی",
-    "more": "بیشتر"
+    "more": "بیشتر",
+    "sections": {
+      "copingPlanHint": "برای لحظه‌های سخت‌تر"
+    }
   },
   "availability": {
     "title": "زمان‌های در دسترس هفتگی",
@@ -886,7 +895,10 @@
     "subheading": "تأملات، تکالیف و مشارکت را در کل فهرست مراجعانتان پیگیری کنید.",
     "recentAssignments": "تکالیف اخیر",
     "noAssignments": "هنوز تکلیفی وجود ندارد.",
-    "clientFallback": "مراجع"
+    "clientFallback": "مراجع",
+    "status": {
+      "done": "انجام شد"
+    }
   },
   "boundariesCard": {
     "heading": "مرزها و مدل بین جلسات",
@@ -1038,7 +1050,9 @@
     "lastActivityLine": "{{reason}} · آخرین فعالیت {{time}}",
     "view": "مشاهده",
     "chatAria": "گفت‌وگو با {{name}}",
-    "showLess": "نمایش کمتر"
+    "showLess": "نمایش کمتر",
+    "tagLowEngagement": "مشارکت کم",
+    "noCheckInsYet": "هنوز دادهٔ ثبت حالی در دسترس نیست."
   },
   "credentialReverificationBanner": {
     "title": "مدارک در حال احراز مجدد",
@@ -1641,7 +1655,9 @@
       "warm": "گرم",
       "direct": "رک",
       "playful": "بازیگوش"
-    }
+    },
+    "accepting": "مراجع جدید می‌پذیرد",
+    "notAccepting": "مراجع جدید نمی‌پذیرد"
   },
   "therapistRequestsView": {
     "title": "درخواست‌هایی که نیاز به پاسخ دارند",
@@ -1704,7 +1720,8 @@
     "saveFailedTitle": "خطا",
     "saveFailedDesc": "ذخیرهٔ نمایه ناموفق بود.",
     "savedTitle": "ذخیره شد",
-    "savedDesc": "نمایه با موفقیت به‌روز شد."
+    "savedDesc": "نمایه با موفقیت به‌روز شد.",
+    "deleteAccount": "حذف حساب"
   },
   "therapistSidebar": {
     "groups": {
@@ -2926,14 +2943,14 @@
   "flagConcernDialog": {
     "eyebrow": "نگرانی بالینی",
     "title": "علامت‌گذاری نگرانی دربارهٔ {{name}}",
-    "description": "توضیح دهید چه چیزی نگرانتان کرده است. این کار یک هشدار خطر ایجاد می‌کند که همراه با هشدارهای شناسایی‌شده توسط سیستم بررسی می‌شود — مستقیماً به مراجع اطلاع داده نمی‌شود.",
+    "description": "این کار یک نشان ایمنی به پروندهٔ {{name}} اضافه می‌کند تا یادآور شما باشد. {{name}} آن را نمی‌بیند. هیچ‌کس در Theralink آن را پیگیری نمی‌کند، پس اگر ممکن است کسی در خطر باشد، خودتان اقدام کنید.",
     "noteLabel": "چه چیزی نگرانتان کرده؟",
     "notePlaceholder": "مثلاً مراجع از احساس ناامیدی گفت و از برنامه‌هایی که مشتاقشان بود کناره گرفت…",
     "cancel": "انصراف",
     "submit": "علامت‌گذاری نگرانی",
     "sending": "در حال علامت‌گذاری…",
     "successTitle": "نگرانی علامت‌گذاری شد",
-    "successDesc": "یادداشت شما دربارهٔ {{name}} به‌عنوان یک هشدار خطر برای بررسی ثبت شد.",
+    "successDesc": "نشان در پروندهٔ {{name}} ثبت شد. هیچ‌کس در Theralink آن را پیگیری نمی‌کند، پس گام بعدی را خودتان بردارید.",
     "errorTitle": "علامت‌گذاری نگرانی ممکن نشد",
     "errorDesc": "لطفاً دوباره تلاش کنید. اگر ادامه داشت، با پشتیبانی تماس بگیرید."
   },
@@ -2959,6 +2976,13 @@
       "quick": "یادداشت‌های سریع",
       "session": "یادداشت‌های جلسه",
       "homework": "تکلیف"
-    }
+    },
+    "statusDone": "انجام شد"
+  },
+  "therapistRow": {
+    "notTaking": "مراجع جدید نمی‌پذیرد"
+  },
+  "practiceSuggestions": {
+    "done": "انجام شد"
   }
 }

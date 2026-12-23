@@ -29,7 +29,8 @@
     "applyTherapist": "थेरेपिस्ट बनने के लिए आवेदन करें",
     "reflections": "Reflections",
     "history": "इतिहास",
-    "getHelpNow": "अभी मदद लें"
+    "getHelpNow": "अभी मदद लें",
+    "talkToThera": "इस बारे में बात करें"
   },
   "actions": {
     "save": "सहेजें",
@@ -179,6 +180,15 @@
     "progress": {
       "title": "प्रगति और इनसाइट्स",
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
+    },
+    "myTherapist": {
+      "title": "आपका थेरेपिस्ट"
+    },
+    "therapistConsole": {
+      "title": "थेरेपिस्ट कंसोल"
+    },
+    "eveningRitual": {
+      "title": "शाम की विश्रांति"
     }
   },
   "questionnaireQuestions": {
@@ -302,7 +312,12 @@
     "requestReschedule": "पुनर्निर्धारण का अनुरोध करें",
     "reschedulingSession": "{{date}} को आपका सत्र पुनर्निर्धारित किया जा रहा है — नीचे नया समय चुनें।",
     "cancelReschedule": "रद्द करें",
-    "loadErrorDescription": "आपके थेरेपिस्ट कनेक्शन को लोड करने में कुछ गलत हो गया। कृपया पुनः प्रयास करें।"
+    "loadErrorDescription": "आपके थेरेपिस्ट कनेक्शन को लोड करने में कुछ गलत हो गया। कृपया पुनः प्रयास करें।",
+    "cancelSession": "सत्र रद्द करें",
+    "doneHeading": "पूरा हुआ",
+    "requestPanel": {
+      "kicker": "एक सत्र का अनुरोध करें"
+    }
   },
   "time": {
     "today": "Today",
@@ -418,6 +433,15 @@
     "meta": {
       "title": "उपयोगकर्ता गाइड",
       "description": "Theralink की हर सुविधा की पूरी जानकारी: थेरेप्यूटिक टूल्स, गाइडेड प्रोग्राम, Thera AI, पेशेवर सहायता, प्रगति और बहुत कुछ।"
+    },
+    "v2": {
+      "crisisPrompt": "क्या आप अभी खतरे में हैं?",
+      "crisisLink": "अभी मदद लें",
+      "items": {
+        "getHelp": {
+          "title": "अभी मदद लें"
+        }
+      }
     }
   },
   "becomeTherapistPage": {
@@ -517,7 +541,12 @@
       "title": "हमसे संपर्क करें",
       "description": "Theralink के बारे में कोई प्रश्न है? हमारी टीम से संपर्क करें — हम आमतौर पर एक कार्यदिवस के भीतर जवाब देते हैं।"
     },
-    "openTicket": "एक सपोर्ट टिकट खोलें"
+    "openTicket": "एक सपोर्ट टिकट खोलें",
+    "dangerLead": "क्या आप अभी खतरे में हैं?",
+    "quick": {
+      "orgsTitle": "संगठनों के लिए"
+    },
+    "dangerLink": "अभी मदद लें"
   },
   "errorUi": {
     "fallback": {
@@ -830,5 +859,12 @@
     "again": "फिर से करें",
     "disclaimer": "Theralink आपातकालीन सेवा नहीं है। अगर आप खुद को या किसी और को नुकसान पहुँचा सकते हैं,",
     "disclaimerLink": "अभी तुरंत मदद लें"
+  },
+  "smartSearch": {
+    "crisisBody": "अगर हो सकता है कि आप सुरक्षित न हों, तो असली लोग अभी, किसी भी समय मदद कर सकते हैं।",
+    "getHelp": "अभी मदद लें"
+  },
+  "selfHarmHelpNote": {
+    "link": "अभी मदद लें"
   }
 }

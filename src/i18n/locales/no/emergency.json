@@ -237,7 +237,25 @@
     "takeAMoment": "Ta deg et øyeblikk. Du er her. Du har det bra.",
     "tryAnotherExercise": "Prøv en annen øvelse",
     "feelingBetter": "Jeg har det bedre",
-    "stillStrugglingTalk": "Fortsatt sliter? Snakk det gjennom"
+    "stillStrugglingTalk": "Fortsatt sliter? Snakk det gjennom",
+    "v2": {
+      "inDanger": "I fare akkurat nå?",
+      "notSafe": "Jeg er ikke trygg",
+      "notSafeSub": "Få hjelp nå fra mennesker som kan hjelpe i dag",
+      "howNow": "Hvordan har du det nå?",
+      "calmer": "Roligere",
+      "same": "Omtrent det samme",
+      "stillBad": "Fortsatt ille",
+      "forFour": "sakte, tell til 4",
+      "forSix": "sakte, tell til 6",
+      "breatheIn": "Pust inn",
+      "breatheOut": "Pust ut",
+      "stillBadSub": "Snakk det gjennom med Thera",
+      "next": "Neste",
+      "done": "Ferdig",
+      "resume": "Fortsett",
+      "getHelpNow": "Få hjelp nå"
+    }
   },
   "analysis.fallbackOpening": "Jeg hører deg. Det krever mot å dele hva som skjer inni deg. La oss jobbe gjennom dette sammen. hva føles mest overveldende akkurat nå?",
   "analysis.fallbackReply1": "Det hører tungt ut. Når du er klar, vil jeg høre mer om det.",

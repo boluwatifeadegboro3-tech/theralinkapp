@@ -105,7 +105,11 @@
       "low": "khi tôi cảm thấy buồn bã",
       "lonely": "khi tôi cảm thấy cô đơn",
       "panicky": "khi tôi hoảng loạn"
-    }
+    },
+    "notSafe": "Tôi không an toàn",
+    "notSafeSub": "Nhận trợ giúp ngay từ những người có thể giúp hôm nay",
+    "sameCard": "Gần như vậy",
+    "howAreYouNowTitle": "Bây giờ bạn cảm thấy thế nào?"
   },
   "actions": {
     "spiralling": {
@@ -528,7 +532,10 @@
     "tryGrounding": "Thử tiếp đất",
     "talkToThera": "Trò chuyện với Thera",
     "done": "Bạn đã làm chậm nó lại một chút.",
-    "howItWorks": "Gọi tên điều đang xoay quanh trong đầu, quyết định xem nó cần sự chú ý của bạn ngay bây giờ hay có thể chờ, sau đó làm chậm nhịp thở trong vài vòng. Lo lắng thường giảm khi suy nghĩ có một nơi để đi."
+    "howItWorks": "Gọi tên điều đang xoay quanh trong đầu, quyết định xem nó cần sự chú ý của bạn ngay bây giờ hay có thể chờ, sau đó làm chậm nhịp thở trong vài vòng. Lo lắng thường giảm khi suy nghĩ có một nơi để đi.",
+    "privateLine": "Riêng tư cho bạn.",
+    "urgentHelp": "Trợ giúp khẩn cấp",
+    "tryGroundingInstead": "Thử tiếp đất thay vào đó"
   },
   "numb": {
     "headingPlain": "Sự tê liệt là một sự bảo vệ.",
@@ -638,7 +645,8 @@
       "stepDefault": "Uống một cốc nước, sau đó làm việc duy nhất đã có sẵn trước mắt bạn.",
       "why": "Bắt đầu từ điều nhỏ là đủ cho lúc này."
     },
-    "howItWorks": "Đầu tiên là một hơi thở chậm, đều, theo nhịp vòng tròn phồng lên và thu nhỏ — không cần suy nghĩ. Sau đó bạn sẽ giải tỏa những gì đang nặng nề và chúng tôi sẽ giúp bạn chọn một việc duy nhất để bắt đầu."
+    "howItWorks": "Đầu tiên là một hơi thở chậm, đều, theo nhịp vòng tròn phồng lên và thu nhỏ — không cần suy nghĩ. Sau đó bạn sẽ giải tỏa những gì đang nặng nề và chúng tôi sẽ giúp bạn chọn một việc duy nhất để bắt đầu.",
+    "resumeTitle": "Tôi đang quá tải"
   },
   "spiralling": {
     "heading": "Hãy cùng làm chậm điều này lại",
@@ -651,7 +659,8 @@
     "talkToThera": "Trò chuyện với Thera",
     "done": "Đó là {{target}} vòng.",
     "doneBody": "Chú ý đến vai bạn. Chú ý đến hàm bạn.",
-    "howItWorks": "Đây là kỹ thuật thở 4-7-8: hít vào trong 4 giây, giữ 7 giây, thở ra trong 8 giây. Hơi thở ra dài làm chậm nhịp tim và báo cho cơ thể biết an toàn để ngừng xoáy vào vòng lặp."
+    "howItWorks": "Đây là kỹ thuật thở 4-7-8: hít vào trong 4 giây, giữ 7 giây, thở ra trong 8 giây. Hơi thở ra dài làm chậm nhịp tim và báo cho cơ thể biết an toàn để ngừng xoáy vào vòng lặp.",
+    "line": "Không có gì phải quyết định. Chỉ cần theo vòng tròn."
   },
   "grief": {
     "heading": "Đau buồn đến theo từng đợt sóng, không phải các giai đoạn",
@@ -834,7 +843,8 @@
     "skipStep": "Bỏ qua bước này",
     "breatheIn": "Hít vào",
     "breatheOut": "Thở ra",
-    "privateNote": "Chỉ bạn mới thấy nội dung này, trừ khi bạn chọn chia sẻ."
+    "privateNote": "Chỉ bạn mới thấy nội dung này, trừ khi bạn chọn chia sẻ.",
+    "next": "Tiếp"
   },
   "racing_heart": {
     "headingPlain": "Tim bạn đang đập nhanh.",
@@ -914,5 +924,8 @@
     "count": "Nhịp thở {{n}} trên {{total}}",
     "continue": "Tiếp tục",
     "skip": "Bỏ qua phần hít thở"
+  },
+  "makeOwn": {
+    "getHelp": "Nhận trợ giúp ngay"
   }
 }

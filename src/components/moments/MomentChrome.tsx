@@ -38,7 +38,7 @@ export function MomentChrome({ children, hero, hideCrisisLink = false }: MomentC
       className="relative flex min-h-[100dvh] flex-col overflow-x-hidden bg-background text-foreground"
       style={{ fontFamily: 'var(--font-sans)' }}
     >
-      <div className={`relative w-full shrink-0 overflow-hidden transition-[height] duration-500 ${hero?.compact ? 'h-[92px]' : hero ? 'h-[300px] sm:h-[340px]' : 'h-[200px] sm:h-[240px]'}`}>
+      <div className={`${hero ? 'on-photo ' : ''}relative w-full shrink-0 overflow-hidden transition-[height] duration-500 ${hero?.compact ? 'h-[92px]' : hero ? 'h-[300px] sm:h-[340px]' : 'h-[200px] sm:h-[240px]'}`}>
         {photo && (
           <motion.img
             src={photo}

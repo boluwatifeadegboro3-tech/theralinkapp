@@ -105,7 +105,11 @@
       "low": "toen ik me somber voelde",
       "lonely": "toen ik me eenzaam voelde",
       "panicky": "toen ik paniekerig was"
-    }
+    },
+    "notSafe": "Ik ben niet veilig",
+    "notSafeSub": "Krijg nu hulp van mensen die vandaag kunnen helpen",
+    "sameCard": "Ongeveer hetzelfde",
+    "howAreYouNowTitle": "Hoe voel je je nu?"
   },
   "actions": {
     "spiralling": {
@@ -528,7 +532,10 @@
     "tryGrounding": "Probeer te aarden",
     "talkToThera": "Praat met Thera",
     "done": "Je hebt het een tandje vertraagd.",
-    "howItWorks": "Benoem wat er rondmaalt, besluit of het nu je aandacht nodig heeft of kan wachten, en vertraag dan je ademhaling voor een paar rondes. Angst neemt vaak af zodra de gedachte een plek heeft om naartoe te gaan."
+    "howItWorks": "Benoem wat er rondmaalt, besluit of het nu je aandacht nodig heeft of kan wachten, en vertraag dan je ademhaling voor een paar rondes. Angst neemt vaak af zodra de gedachte een plek heeft om naartoe te gaan.",
+    "privateLine": "Alleen van jou.",
+    "urgentHelp": "Zoek nu acute hulp",
+    "tryGroundingInstead": "Probeer in plaats daarvan te aarden"
   },
   "numb": {
     "headingPlain": "Gevoelloosheid is bescherming.",
@@ -638,7 +645,8 @@
       "stepDefault": "Drink een glas water en doe dan het ene ding dat al vóór je ligt.",
       "why": "Klein beginnen is voor nu genoeg."
     },
-    "howItWorks": "Eerst een langzame, gelijkmatige ademhaling, in het tempo van de cirkel die groeit en krimpt — geen nadenken nodig. Daarna leg je af wat op je drukt en helpen we je om maar één ding te kiezen om mee te beginnen."
+    "howItWorks": "Eerst een langzame, gelijkmatige ademhaling, in het tempo van de cirkel die groeit en krimpt — geen nadenken nodig. Daarna leg je af wat op je drukt en helpen we je om maar één ding te kiezen om mee te beginnen.",
+    "resumeTitle": "Ik ben overweldigd"
   },
   "spiralling": {
     "heading": "Laten we dit samen vertragen",
@@ -651,7 +659,8 @@
     "talkToThera": "Praat met Thera",
     "done": "Dat zijn {{target}} rondes.",
     "doneBody": "Merk je schouders op. Merk je kaak op.",
-    "howItWorks": "Dit is 4-7-8-ademhaling: adem 4 tellen in, houd 7 tellen vast, adem 8 tellen uit. De lange uitademing vertraagt je hartslag en vertelt je lichaam dat het veilig is om te stoppen met tollen."
+    "howItWorks": "Dit is 4-7-8-ademhaling: adem 4 tellen in, houd 7 tellen vast, adem 8 tellen uit. De lange uitademing vertraagt je hartslag en vertelt je lichaam dat het veilig is om te stoppen met tollen.",
+    "line": "Niets te beslissen. Volg gewoon de cirkel."
   },
   "grief": {
     "heading": "Verdriet komt in golven, niet in fasen",
@@ -834,7 +843,9 @@
     "skipStep": "Stap overslaan",
     "breatheIn": "Adem in",
     "breatheOut": "Adem uit",
-    "privateNote": "Alleen jij kunt dit zien, tenzij je het zelf wilt delen."
+    "privateNote": "Alleen jij kunt dit zien, tenzij je het zelf wilt delen.",
+    "next": "Volgende",
+    "somethingElse": "Iets anders"
   },
   "racing_heart": {
     "headingPlain": "Je hart gaat tekeer.",
@@ -914,5 +925,8 @@
     "count": "Ademhaling {{n}} van {{total}}",
     "continue": "Verder",
     "skip": "Ademhaling overslaan"
+  },
+  "makeOwn": {
+    "getHelp": "Nu hulp krijgen"
   }
 }

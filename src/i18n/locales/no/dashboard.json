@@ -820,7 +820,8 @@
       "setLongerGoal": "Sett et mer langsiktig mål",
       "forMorning": "For denne morgenen",
       "forAfternoon": "For denne ettermiddagen",
-      "forEvening": "For denne kvelden"
+      "forEvening": "For denne kvelden",
+      "next": "Neste"
     }
   },
   "checkInFlow": {
@@ -1173,6 +1174,9 @@
       "thinking": "Et øyeblikk…",
       "placeholder": "Si så mye eller så lite du vil…",
       "finish": "Det var alt for nå"
+    },
+    "ratings": {
+      "functioningLow": "Ikke håndterbart"
     }
   },
   "progress": {
@@ -1733,6 +1737,12 @@
         "title": "Påminnelser er slått av",
         "body": "Påminnelser om innsjekking er slått av fra start. Hvis du vil ha en mild daglig påminnelse, åpne varslingsinnstillingene og slå på påminnelser på et tidspunkt som passer deg.",
         "actionLabel": "Åpne varslingsinnstillinger"
+      },
+      "betweenSessions": {
+        "actionLabel": "Åpne min terapeut"
+      },
+      "alwaysHere": {
+        "cta": "Ferdig"
       }
     },
     "therapist": {
@@ -2209,7 +2219,12 @@
     "loggedToast": "Registrert. Takk for at du sjekket inn.",
     "sessionExpiredToast": "Økten din må oppdateres. Vennligst logg inn igjen.",
     "saveFailedToast": "Det ble ikke lagret. Svarene dine er fortsatt her. Vennligst prøv igjen.",
-    "collapse": "Skjul"
+    "collapse": "Skjul",
+    "steps": {
+      "lonely": {
+        "title": "Føle meg mindre alene"
+      }
+    }
   },
   "savedWorkCard": {
     "title": "Det lagrede arbeidet ditt",
@@ -2444,7 +2459,9 @@
     "completed": "Fullført",
     "steadySteps": "Stødige steg",
     "yourFocus": "Fokuset ditt (den lengre planen din): {{label}}",
-    "seeGoalProgress": "Se fremgangen mot målet ditt →"
+    "seeGoalProgress": "Se fremgangen mot målet ditt →",
+    "donePrefix": "Ferdig",
+    "next": "Neste"
   },
   "activityPage": {
     "title": "Aktivitet og rekke",
@@ -2794,7 +2811,13 @@
     "today": "I dag",
     "yourSupport": "Din støtte",
     "explore": "Utforsk",
-    "crisisTileDesc": "Umiddelbar støtte"
+    "crisisTileDesc": "Umiddelbar støtte",
+    "dangerLead": "I fare akkurat nå?",
+    "notEmergency": "Theralink overvåkes ikke og er ikke en nødtjeneste. Hvis du er i fare, ring det lokale nødnummeret.",
+    "letItOut": {
+      "talk": "Snakk det gjennom"
+    },
+    "dangerLink": "Få hjelp nå"
   },
   "savedWork": {
     "categoryPrefix": "Terapeutiske verktøy",
@@ -3359,7 +3382,8 @@
     "presentingConcerns": {
       "label": "Hva bringer deg til terapi?",
       "hint": "Bekymringene, symptomene eller situasjonene du vil ha hjelp med.",
-      "placeholder": "f.eks. angst som har bygget seg opp over noen måneder, søvnvansker..."
+      "placeholder": "f.eks. angst som har bygget seg opp over noen måneder, søvnvansker...",
+      "question": "Hva bringer deg til terapi?"
     },
     "relevantHistory": {
       "label": "Relevant bakgrunn",
@@ -3387,7 +3411,8 @@
     "saving": "Sender inn…",
     "submittedTitle": "Inntaksskjema sendt inn",
     "submittedDesc": "Terapeuten din kan nå se dette før neste samtale.",
-    "saveError": "Kunne ikke lagre inntaksskjemaet ditt. Vennligst prøv igjen."
+    "saveError": "Kunne ikke lagre inntaksskjemaet ditt. Vennligst prøv igjen.",
+    "next": "Neste"
   },
   "intakeFormCard": {
     "title": "Hjelp terapeuten din å bli kjent med deg",
@@ -3447,5 +3472,16 @@
     "tracks": "Veiledede løp",
     "pickUp": "Fortsett der du slapp",
     "resumeBtn": "Gjenoppta"
+  },
+  "premiumHome": {
+    "fromTherapist": "Fra terapeuten din"
+  },
+  "lookBack": {
+    "month": "Måneden din oppsummert"
+  },
+  "weeklyCheckUp": {
+    "support": {
+      "emotional": "Snakk med Thera"
+    }
   }
 }

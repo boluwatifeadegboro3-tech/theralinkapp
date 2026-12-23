@@ -105,7 +105,11 @@
       "low": "saat saya merasa murung",
       "lonely": "saat saya merasa kesepian",
       "panicky": "saat saya merasa panik"
-    }
+    },
+    "notSafe": "Saya tidak aman",
+    "notSafeSub": "Dapatkan bantuan sekarang dari orang yang bisa membantu hari ini",
+    "sameCard": "Kurang lebih sama",
+    "howAreYouNowTitle": "Bagaimana perasaanmu sekarang?"
   },
   "actions": {
     "spiralling": {
@@ -528,7 +532,10 @@
     "tryGrounding": "Coba grounding",
     "talkToThera": "Bicara dengan Thera",
     "done": "Anda sudah memperlambatnya sedikit.",
-    "howItWorks": "Sebutkan apa yang berputar di pikiranmu, tentukan apakah itu butuh perhatianmu sekarang atau bisa menunggu, lalu perlambat napasmu selama beberapa putaran. Kecemasan sering berkurang begitu pikiran punya tempat untuk pergi."
+    "howItWorks": "Sebutkan apa yang berputar di pikiranmu, tentukan apakah itu butuh perhatianmu sekarang atau bisa menunggu, lalu perlambat napasmu selama beberapa putaran. Kecemasan sering berkurang begitu pikiran punya tempat untuk pergi.",
+    "privateLine": "Privat untuk Anda.",
+    "urgentHelp": "Cari bantuan darurat",
+    "tryGroundingInstead": "Coba grounding sebagai gantinya"
   },
   "numb": {
     "headingPlain": "Mati rasa adalah perlindungan.",
@@ -638,7 +645,8 @@
       "stepDefault": "Minum segelas air, lalu lakukan satu hal yang sudah ada di depanmu.",
       "why": "Memulai dari yang kecil sudah cukup untuk saat ini."
     },
-    "howItWorks": "Pertama, napas pelan dan teratur, mengikuti lingkaran yang membesar dan mengecil — tanpa perlu berpikir. Lalu kamu akan menuangkan apa yang membebanimu dan kami akan membantumu memilih satu hal untuk mulai."
+    "howItWorks": "Pertama, napas pelan dan teratur, mengikuti lingkaran yang membesar dan mengecil — tanpa perlu berpikir. Lalu kamu akan menuangkan apa yang membebanimu dan kami akan membantumu memilih satu hal untuk mulai.",
+    "resumeTitle": "Saya merasa kewalahan"
   },
   "spiralling": {
     "heading": "Mari perlambat ini bersama-sama",
@@ -651,7 +659,8 @@
     "talkToThera": "Bicara dengan Thera",
     "done": "Itu {{target}} putaran.",
     "doneBody": "Perhatikan bahu Anda. Perhatikan rahang Anda.",
-    "howItWorks": "Ini pernapasan 4-7-8: tarik napas selama 4, tahan selama 7, hembuskan selama 8. Embusan panjang memperlambat detak jantungmu dan memberi tahu tubuhmu bahwa aman untuk berhenti berputar-putar."
+    "howItWorks": "Ini pernapasan 4-7-8: tarik napas selama 4, tahan selama 7, hembuskan selama 8. Embusan panjang memperlambat detak jantungmu dan memberi tahu tubuhmu bahwa aman untuk berhenti berputar-putar.",
+    "line": "Tidak ada yang perlu diputuskan. Cukup ikuti lingkarannya."
   },
   "grief": {
     "heading": "Duka datang bergelombang, bukan bertahap",
@@ -834,7 +843,8 @@
     "skipStep": "Lewati langkah ini",
     "breatheIn": "Tarik napas",
     "breatheOut": "Hembuskan napas",
-    "privateNote": "Hanya kamu yang bisa melihat ini, kecuali kamu memilih untuk membagikannya."
+    "privateNote": "Hanya kamu yang bisa melihat ini, kecuali kamu memilih untuk membagikannya.",
+    "next": "Berikutnya"
   },
   "racing_heart": {
     "headingPlain": "Jantungmu berdebar kencang.",
@@ -914,5 +924,8 @@
     "count": "Napas ke-{{n}} dari {{total}}",
     "continue": "Lanjutkan",
     "skip": "Lewati latihan napas"
+  },
+  "makeOwn": {
+    "getHelp": "Dapatkan bantuan sekarang"
   }
 }

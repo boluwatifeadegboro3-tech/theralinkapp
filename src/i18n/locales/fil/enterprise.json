@@ -274,7 +274,8 @@
     "upgradeNow": "Mag-upgrade Ngayon",
     "needMoreThanSeats": "Kailangan ng higit sa {{count}} seat?",
     "contactEnterpriseTeam": "Makipag-ugnayan sa aming enterprise team para sa custom na presyo at solusyon",
-    "contactUs": "Makipag-ugnayan sa Amin"
+    "contactUs": "Makipag-ugnayan sa Amin",
+    "seatsCountPlain": "{{count}} seat"
   },
   "orgDashboard": {
     "activeMembers": "Mga Aktibong Miyembro",
@@ -292,7 +293,8 @@
     "modulesCompleted": "Mga natapos na module",
     "assessmentCompletion": "Pagkumpleto ng pagtatasa",
     "privacyNotice": "Abiso sa Privacy",
-    "privacyNoticeBody": "Pinagsama-sama at anonymised ang lahat ng data na ipinapakita rito. Hindi kailanman nakikita ng mga admin ng organisasyon ang data ng indibidwal na miyembro. Kinokontrol ng mga miyembro ang sarili nilang mga setting ng privacy at maaari silang mag-opt out sa pinagsama-samang analytics anumang oras."
+    "privacyNoticeBody": "Pinagsama-sama at anonymised ang lahat ng data na ipinapakita rito. Hindi kailanman nakikita ng mga admin ng organisasyon ang data ng indibidwal na miyembro. Kinokontrol ng mga miyembro ang sarili nilang mga setting ng privacy at maaari silang mag-opt out sa pinagsama-samang analytics anumang oras.",
+    "lessonsFinished": "Mga natapos na aralin"
   },
   "orgMemberList": {
     "title": "Mga Miyembro ng Organisasyon",
@@ -317,7 +319,8 @@
     "roleUpdatedDesc": "Ang miyembro ay {{role}} na ngayon.",
     "roleAdmin": "isang admin",
     "roleMember": "isang regular na miyembro",
-    "updateRoleFailedDesc": "Hindi na-update ang tungkulin."
+    "updateRoleFailedDesc": "Hindi na-update ang tungkulin.",
+    "joinedShort": "Sumali noong {{date}}"
   },
   "enterprisePage": {
     "enterpriseShort": "Enterprise",
@@ -387,7 +390,8 @@
     "failedToStartCheckout": "Hindi masimulan ang checkout.",
     "welcomeTitle": "Maligayang pagdating!",
     "joinedOrgDesc": "Sumali ka na sa organisasyon.",
-    "failedToJoinOrg": "Hindi nakasali sa organisasyon."
+    "failedToJoinOrg": "Hindi nakasali sa organisasyon.",
+    "forOrganisations": "Para sa mga organisasyon"
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "Hindi pa sapat ang mga miyembro para sa mga insight ng team",
@@ -444,5 +448,10 @@
       "body": "{{checkIns}} check-in at {{modules}} natapos na module ngayong linggo. Nagpapakita ng aktibong pamumuhunan ng mga empleyado sa mental na kagalingan."
     },
     "footerDisclaimer": "Pinagsama-sama at anonymised ang lahat ng data. Hindi kailanman ibinabahagi ang mga indibidwal na record."
+  },
+  "orgInsights": {
+    "activeThisWeek": "Aktibo ngayong linggo",
+    "lessonsThisWeek": "Mga natapos na aralin",
+    "teamActive": "{{pct}}% aktibo"
   }
 }

@@ -1,3 +1,5 @@
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -48,6 +50,7 @@ interface CapturedMoment {
 }
 
 export default function Memory() {
+  usePageMeta(PAGE_META.memory);
   const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const { user, profile } = useAuth();

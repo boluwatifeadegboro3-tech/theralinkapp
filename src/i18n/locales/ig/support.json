@@ -266,8 +266,11 @@
       "shout": "Shout: Zipu text HELLO na 85258",
       "international": "Mba ụwa: gaa na /get-help",
       "viewAllResources": "Hụ Akụrụngwa Mberede Niile",
-      "continueAnyway": "Gaa n'ihu kparịta ụka na Thera na agbanyeghị"
-    }
+      "continueAnyway": "Gaa n'ihu kparịta ụka na Thera na agbanyeghị",
+      "notMonitored": "Ọ nweghị onye nọ na Theralink na-ele mkparịta ụka a, ọ nweghịkwa onye ga-akpọtụrụ gị. Biko kpọtụrụ otu n'ime ndị a ugbu a. Ha bụ ndị nwere ike inye aka.",
+      "therapistNote": "Ọ bụrụ na ị gaa n'ihu, onye na-agwọ gị ga-enweta obere ozi na ọ nwere ike ịbụ na ihe na-esiri gị ike. Ọ nwere ike were ọtụtụ awa ma ọ bụ ụbọchị tupu ọ hụ ya."
+    },
+    "getHelpLink": "Nweta enyemaka ugbu a"
   },
   "checkInPrime": {
     "withTopic": "Daalụ maka ịtinye aka. Ana m ahụ ntinye aka gị, ya mere anyị nwere ike malite ebe ahụ. Gịnị dị mkpa karịa ikwu okwu banyere ya ugbu a?",
@@ -277,5 +280,11 @@
       "Achọrọ m naanị ikwupụta obi m",
       "Nọnyere m obere oge"
     ]
+  },
+  "crisisWatch": {
+    "body": "Ụfọdụ n'ime ihe i dere dị arọ nke ukwuu. I kwesịghị iburu ya naanị gị: mmadụ nwere ike ịgwa gị okwu ugbu a."
+  },
+  "remembered": {
+    "ask": "Kedu ka ọ gara?"
   }
 }

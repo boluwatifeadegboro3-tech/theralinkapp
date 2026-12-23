@@ -1094,5 +1094,11 @@
     "reasonPlaceholder": "Ìdí (kò pọndandan)",
     "cancel": "Fagilé",
     "removeConfirm": "Mú Kúrò"
+  },
+  "adminConsole": {
+    "intake": "Ìlà Gbígbàlejò Alábàárà",
+    "nav": {
+      "profileChanges": "Àtúnṣe Ìwé"
+    }
   }
 }

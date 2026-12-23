@@ -1094,5 +1094,11 @@
     "reasonPlaceholder": "Sababu (si lazima)",
     "cancel": "Ghairi",
     "removeConfirm": "Ondoa"
+  },
+  "adminConsole": {
+    "intake": "Mtiririko wa Uandikishaji wa Mteja",
+    "nav": {
+      "profileChanges": "Mabadiliko ya wasifu"
+    }
   }
 }

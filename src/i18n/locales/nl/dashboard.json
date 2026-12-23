@@ -492,7 +492,8 @@
       "forAfternoon": "Voor deze middag",
       "forEvening": "Voor deze avond",
       "goalStepsNoteOne": "1 van de stappen van vandaag telt ook mee voor je focus: {{label}}. Bekijk je voortgang →",
-      "goalStepsNoteOther": "{{count}} van de stappen van vandaag tellen ook mee voor je focus: {{label}}. Bekijk je voortgang →"
+      "goalStepsNoteOther": "{{count}} van de stappen van vandaag tellen ook mee voor je focus: {{label}}. Bekijk je voortgang →",
+      "next": "Volgende"
     }
   },
   "checkInFlow": {
@@ -845,6 +846,9 @@
       "thinking": "Een moment…",
       "placeholder": "Zeg zo veel of zo weinig als je wilt…",
       "finish": "Dat is voorlopig alles"
+    },
+    "ratings": {
+      "functioningLow": "Niet hanteerbaar"
     }
   },
   "progress": {
@@ -1407,6 +1411,12 @@
         "title": "Reminders are off",
         "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
         "actionLabel": "Open notification settings"
+      },
+      "betweenSessions": {
+        "actionLabel": "Mijn therapeut openen"
+      },
+      "alwaysHere": {
+        "cta": "Afgerond"
       }
     },
     "therapist": {
@@ -2432,7 +2442,9 @@
     "completed": "Voltooid",
     "steadySteps": "Stabiele stappen",
     "yourFocus": "Jouw focus (jouw langere plan): {{label}}",
-    "seeGoalProgress": "Bekijk de voortgang van je doel →"
+    "seeGoalProgress": "Bekijk de voortgang van je doel →",
+    "donePrefix": "Afgerond",
+    "next": "Volgende"
   },
   "activityPage": {
     "title": "Activiteit & reeks",
@@ -2742,7 +2754,13 @@
     "today": "Vandaag",
     "yourSupport": "Jouw ondersteuning",
     "explore": "Verkennen",
-    "crisisTileDesc": "Directe ondersteuning"
+    "crisisTileDesc": "Directe ondersteuning",
+    "dangerLead": "Nu in gevaar?",
+    "notEmergency": "Theralink wordt niet bewaakt en is geen nooddienst. Ben je in gevaar, bel dan je lokale alarmnummer.",
+    "letItOut": {
+      "talk": "Erover praten"
+    },
+    "dangerLink": "Nu hulp krijgen"
   },
   "savedWork": {
     "categoryPrefix": "Therapeutische hulpmiddelen",
@@ -3405,7 +3423,8 @@
     "presentingConcerns": {
       "label": "Wat brengt je naar therapie?",
       "hint": "De klachten, symptomen of situaties waarbij je hulp wilt.",
-      "placeholder": "bv. angst die al maanden opbouwt, slaapproblemen..."
+      "placeholder": "bv. angst die al maanden opbouwt, slaapproblemen...",
+      "question": "Wat brengt je naar therapie?"
     },
     "relevantHistory": {
       "label": "Relevante achtergrond",
@@ -3433,7 +3452,9 @@
     "saving": "Verzenden…",
     "submittedTitle": "Intakeformulier verzonden",
     "submittedDesc": "Je therapeut kan dit nu zien voor je volgende sessie.",
-    "saveError": "Je intakeformulier kon niet worden opgeslagen. Probeer het opnieuw."
+    "saveError": "Je intakeformulier kon niet worden opgeslagen. Probeer het opnieuw.",
+    "next": "Volgende",
+    "send": "Versturen naar {{name}}"
   },
   "intakeFormCard": {
     "title": "Help je therapeut je te leren kennen",
@@ -3496,5 +3517,16 @@
   },
   "rail": {
     "quoteSteady": "Kleine, vaste stappen tellen. Kom terug wanneer je het nodig hebt."
+  },
+  "premiumHome": {
+    "fromTherapist": "Van je therapeut"
+  },
+  "lookBack": {
+    "month": "Jouw maand in beeld"
+  },
+  "weeklyCheckUp": {
+    "support": {
+      "emotional": "Praat met Thera"
+    }
   }
 }

@@ -208,7 +208,8 @@
     "engagementLow": "Rendah",
     "clientFallback": "Klien",
     "external": "Luar",
-    "assignExercise": "Tugaskan latihan"
+    "assignExercise": "Tugaskan latihan",
+    "lastCheckInAgo": "Membuat semakan {{time}}"
   },
   "clientDetail": {
     "openWorkspace": "Ruang Kerja",
@@ -314,6 +315,10 @@
         "safety": "Pertimbangan keselamatan",
         "goals": "Matlamat terapi"
       }
+    },
+    "notesAndPlan": "Ruang Kerja",
+    "panel": {
+      "assignExercise": "Tugaskan latihan"
     }
   },
   "invitationsPage": {
@@ -334,7 +339,8 @@
       "expired": "Tamat tempoh",
       "cancelled": "Dibatalkan"
     },
-    "back": "Kembali"
+    "back": "Kembali",
+    "kicker": "Ahli terapi anda"
   },
   "invitationPage": {
     "pageTitle": "Jemputan ahli terapi · Theralink",
@@ -696,7 +702,10 @@
     "assign": "Tugaskan",
     "suggest": "Cadangkan",
     "schedule": "Jadualkan",
-    "more": "Lagi"
+    "more": "Lagi",
+    "sections": {
+      "copingPlanHint": "Untuk detik-detik yang lebih sukar"
+    }
   },
   "availability": {
     "title": "Ketersediaan Mingguan",
@@ -886,7 +895,10 @@
     "subheading": "Jejaki renungan, tugasan dan penglibatan merentasi beban kes anda.",
     "recentAssignments": "Tugasan Terkini",
     "noAssignments": "Belum ada tugasan.",
-    "clientFallback": "Klien"
+    "clientFallback": "Klien",
+    "status": {
+      "done": "Selesai"
+    }
   },
   "boundariesCard": {
     "heading": "Batasan & model antara sesi",
@@ -1038,7 +1050,9 @@
     "lastActivityLine": "{{reason}} · Aktiviti terakhir {{time}}",
     "view": "Lihat",
     "chatAria": "Bersembang dengan {{name}}",
-    "showLess": "Tunjukkan kurang"
+    "showLess": "Tunjukkan kurang",
+    "tagLowEngagement": "Penglibatan rendah",
+    "noCheckInsYet": "Belum ada data semakan."
   },
   "credentialReverificationBanner": {
     "title": "Kelayakan sedang disahkan semula",
@@ -1641,7 +1655,9 @@
       "warm": "Mesra",
       "direct": "Berterus terang",
       "playful": "Ceria"
-    }
+    },
+    "accepting": "Menerima klien baharu",
+    "notAccepting": "Tidak menerima klien baharu"
   },
   "therapistRequestsView": {
     "title": "Permintaan yang memerlukan jawapan",
@@ -1704,7 +1720,8 @@
     "saveFailedTitle": "Ralat",
     "saveFailedDesc": "Gagal menyimpan profil.",
     "savedTitle": "Disimpan",
-    "savedDesc": "Profil berjaya dikemas kini."
+    "savedDesc": "Profil berjaya dikemas kini.",
+    "deleteAccount": "Padam akaun"
   },
   "therapistSidebar": {
     "groups": {
@@ -2926,14 +2943,14 @@
   "flagConcernDialog": {
     "eyebrow": "Kebimbangan klinikal",
     "title": "Benderakan kebimbangan tentang {{name}}",
-    "description": "Terangkan apa yang membimbangkan anda. Ini mencipta bendera risiko yang disemak bersama amaran yang dikesan oleh sistem — klien tidak dimaklumkan secara terus.",
+    "description": "Ini meletakkan tanda keselamatan pada rekod {{name}} sebagai peringatan untuk anda. {{name}} tidak dapat melihatnya. Tiada sesiapa di Theralink akan mengambil tindakan, jadi jika seseorang mungkin dalam bahaya, bertindaklah sendiri.",
     "noteLabel": "Apakah yang membimbangkan anda?",
     "notePlaceholder": "cth. Klien menggambarkan berasa putus asa dan menarik diri daripada rancangan yang dinanti-nantikannya…",
     "cancel": "Batal",
     "submit": "Benderakan kebimbangan",
     "sending": "Sedang membenderakan…",
     "successTitle": "Kebimbangan dibenderakan",
-    "successDesc": "Nota anda tentang {{name}} telah direkodkan sebagai bendera risiko untuk disemak.",
+    "successDesc": "Tanda itu ada pada rekod {{name}}. Tiada sesiapa di Theralink akan mengambil tindakan, jadi ambil langkah seterusnya sendiri.",
     "errorTitle": "Tidak dapat membenderakan kebimbangan",
     "errorDesc": "Sila cuba lagi. Jika ini terus berlaku, hubungi sokongan."
   },
@@ -2959,6 +2976,13 @@
       "quick": "Nota pantas",
       "session": "Nota sesi",
       "homework": "Kerja rumah"
-    }
+    },
+    "statusDone": "Selesai"
+  },
+  "therapistRow": {
+    "notTaking": "Tidak menerima klien baharu"
+  },
+  "practiceSuggestions": {
+    "done": "Selesai"
   }
 }

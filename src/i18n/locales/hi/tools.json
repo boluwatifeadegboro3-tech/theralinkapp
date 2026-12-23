@@ -136,6 +136,9 @@
             "title": "सोने से पहले की रूटीन",
             "description": "आपके शरीर को सोने के लिए तैयार होने में मदद करने वाली एक छोटी शाम की चेकलिस्ट",
             "time": "3 मिनट"
+          },
+          "relapse-plan": {
+            "title": "पुनरावृत्ति रोकथाम योजना"
           }
         }
       },
@@ -351,6 +354,12 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "बहुत ज़्यादा शोर या रोशनी है"
+          },
+          "cant-sleep-settle": {
+            "title": "सोने की तैयारी करें"
           }
         }
       },

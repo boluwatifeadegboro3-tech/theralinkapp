@@ -136,6 +136,9 @@
             "title": "就寝前のルーティン",
             "description": "身体が眠りに向けて整うための短い夜のチェックリスト",
             "time": "3分"
+          },
+          "relapse-plan": {
+            "title": "再発予防プラン"
           }
         }
       },
@@ -351,6 +354,12 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "音や光がつらい"
+          },
+          "cant-sleep-settle": {
+            "title": "眠る準備をととのえる"
           }
         }
       },

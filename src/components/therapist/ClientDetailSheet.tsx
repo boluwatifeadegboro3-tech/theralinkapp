@@ -101,7 +101,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
   const handleMarkReviewed = async (flagId: string) => {
     setMarkingFlagId(flagId);
     try {
-      const { error } = await (supabase as any).from('risk_flags').update({ resolved: true }).eq('id', flagId);
+      const { error } = await supabase.rpc('therapist_resolve_risk_flag' as never, { p_flag_id: flagId } as never);
       if (error) throw error;
       setRiskFlags((prev) => prev.filter((f) => f.id !== flagId));
       toast({ title: t('insights.markReviewed') });

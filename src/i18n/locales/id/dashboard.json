@@ -766,7 +766,8 @@
       "forAfternoon": "Untuk siang ini",
       "forEvening": "Untuk malam ini",
       "goalStepsNoteOne": "1 langkah hari ini juga terhitung untuk fokusmu: {{label}}. Lihat progresmu →",
-      "goalStepsNoteOther": "{{count}} langkah hari ini juga terhitung untuk fokusmu: {{label}}. Lihat progresmu →"
+      "goalStepsNoteOther": "{{count}} langkah hari ini juga terhitung untuk fokusmu: {{label}}. Lihat progresmu →",
+      "next": "Berikutnya"
     }
   },
   "checkInFlow": {
@@ -1119,6 +1120,9 @@
       "thinking": "Sebentar…",
       "placeholder": "Katakan sebanyak atau sesedikit yang kamu mau…",
       "finish": "Sekian dulu untuk saat ini"
+    },
+    "ratings": {
+      "functioningLow": "Tidak bisa diatasi"
     }
   },
   "progress": {
@@ -1679,6 +1683,12 @@
         "title": "Reminders are off",
         "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
         "actionLabel": "Open notification settings"
+      },
+      "betweenSessions": {
+        "actionLabel": "Buka terapis saya"
+      },
+      "alwaysHere": {
+        "cta": "Selesai"
       }
     },
     "therapist": {
@@ -2430,7 +2440,9 @@
     "completed": "Selesai",
     "steadySteps": "Langkah stabil",
     "yourFocus": "Fokus Anda (rencana jangka panjang Anda): {{label}}",
-    "seeGoalProgress": "Lihat progres tujuanmu →"
+    "seeGoalProgress": "Lihat progres tujuanmu →",
+    "donePrefix": "Selesai",
+    "next": "Berikutnya"
   },
   "activityPage": {
     "title": "Aktivitas & Rentetan",
@@ -2740,7 +2752,13 @@
     "today": "Hari ini",
     "yourSupport": "Dukungan Anda",
     "explore": "Jelajahi",
-    "crisisTileDesc": "Dukungan langsung"
+    "crisisTileDesc": "Dukungan langsung",
+    "dangerLead": "Sedang dalam bahaya sekarang?",
+    "notEmergency": "Theralink tidak dipantau dan bukan layanan darurat. Jika Anda dalam bahaya, hubungi nomor darurat setempat.",
+    "letItOut": {
+      "talk": "Membicarakannya"
+    },
+    "dangerLink": "Dapatkan bantuan sekarang"
   },
   "savedWork": {
     "categoryPrefix": "Alat terapeutik",
@@ -3401,7 +3419,8 @@
     "presentingConcerns": {
       "label": "Apa yang membawa Anda ke terapi?",
       "hint": "Keluhan, gejala, atau situasi yang ingin Anda dapatkan bantuan.",
-      "placeholder": "misalnya kecemasan yang meningkat selama beberapa bulan, kesulitan tidur..."
+      "placeholder": "misalnya kecemasan yang meningkat selama beberapa bulan, kesulitan tidur...",
+      "question": "Apa yang membawa Anda ke terapi?"
     },
     "relevantHistory": {
       "label": "Riwayat yang relevan",
@@ -3429,7 +3448,9 @@
     "saving": "Mengirim…",
     "submittedTitle": "Formulir asesmen awal terkirim",
     "submittedDesc": "Terapis Anda kini dapat melihat ini sebelum sesi berikutnya.",
-    "saveError": "Formulir asesmen awal Anda tidak dapat disimpan. Silakan coba lagi."
+    "saveError": "Formulir asesmen awal Anda tidak dapat disimpan. Silakan coba lagi.",
+    "next": "Berikutnya",
+    "send": "Kirim ke {{name}}"
   },
   "intakeFormCard": {
     "title": "Bantu terapis Anda mengenal Anda",
@@ -3492,5 +3513,16 @@
   },
   "rail": {
     "quoteSteady": "Langkah kecil yang konsisten itu berarti. Kembalilah kapan pun Anda perlu."
+  },
+  "premiumHome": {
+    "fromTherapist": "Dari terapis Anda"
+  },
+  "lookBack": {
+    "month": "Ulasan bulananmu"
+  },
+  "weeklyCheckUp": {
+    "support": {
+      "emotional": "Bicara dengan Thera"
+    }
   }
 }

@@ -143,7 +143,8 @@
     "upgradeNow": "지금 업그레이드",
     "needMoreThanSeats": "좌석 {{count}}개보다 더 필요하신가요?",
     "contactEnterpriseTeam": "맞춤 가격 및 솔루션은 엔터프라이즈 팀에 문의하세요",
-    "contactUs": "문의하기"
+    "contactUs": "문의하기",
+    "seatsCountPlain": "좌석 {{count}}개"
   },
   "orgDashboard": {
     "activeMembers": "활성 회원",
@@ -161,7 +162,8 @@
     "modulesCompleted": "완료된 모듈",
     "assessmentCompletion": "평가 완료율",
     "privacyNotice": "개인정보 안내",
-    "privacyNoticeBody": "여기에 표시되는 모든 데이터는 집계되고 익명화되었습니다. 개별 회원의 데이터는 조직 관리자에게 절대 공개되지 않습니다. 회원은 자신의 개인정보 설정을 직접 관리하며, 언제든 집계 분석에서 제외를 선택할 수 있습니다."
+    "privacyNoticeBody": "여기에 표시되는 모든 데이터는 집계되고 익명화되었습니다. 개별 회원의 데이터는 조직 관리자에게 절대 공개되지 않습니다. 회원은 자신의 개인정보 설정을 직접 관리하며, 언제든 집계 분석에서 제외를 선택할 수 있습니다.",
+    "lessonsFinished": "완료된 레슨"
   },
   "orgMemberList": {
     "title": "조직 구성원",
@@ -256,7 +258,8 @@
     "failedToStartCheckout": "결제를 시작하지 못했습니다.",
     "welcomeTitle": "환영합니다!",
     "joinedOrgDesc": "조직에 참여했습니다.",
-    "failedToJoinOrg": "조직에 참여하지 못했습니다."
+    "failedToJoinOrg": "조직에 참여하지 못했습니다.",
+    "forOrganisations": "조직용"
   },
   "orgInviteManager": {
     "adminOnly": "조직 관리자만 초대 코드를 관리할 수 있습니다.",
@@ -281,7 +284,8 @@
     "toastCopiedDescription": "초대 코드가 클립보드에 복사되었습니다.",
     "toastDeletedTitle": "코드가 삭제되었습니다",
     "toastDeletedDescription": "초대 코드가 제거되었습니다.",
-    "toastDeleteFailedDescription": "코드 삭제에 실패했습니다."
+    "toastDeleteFailedDescription": "코드 삭제에 실패했습니다.",
+    "seatsAvailable_one": "{{count}}개 좌석 이용 가능"
   },
   "orgSettingsTab": {
     "adminOnly": "조직 관리자만 설정을 관리할 수 있습니다.",
@@ -443,5 +447,10 @@
       "body": "이번 주 체크인 {{checkIns}}건, 모듈 완료 {{modules}}건을 기록했습니다. 직원들이 정신 건강에 적극적으로 투자하고 있음을 보여줍니다."
     },
     "footerDisclaimer": "모든 데이터는 집계 및 익명화됩니다. 개인 기록은 절대 공유되지 않습니다."
+  },
+  "orgInsights": {
+    "activeThisWeek": "이번 주 활성",
+    "lessonsThisWeek": "완료된 레슨",
+    "teamActive": "{{pct}}% 활성"
   }
 }

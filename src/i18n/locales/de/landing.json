@@ -541,7 +541,10 @@
       }
     },
     "finalHeading": "Bringen Sie Theralink in Ihre Organisation",
-    "finalBody": "Theralink ist kein Notdienst. Mitgliedern werden stets lokale Hilfsangebote für Notfälle angezeigt."
+    "finalBody": "Theralink ist kein Notdienst. Mitgliedern werden stets lokale Hilfsangebote für Notfälle angezeigt.",
+    "v2": {
+      "step2Title": "Laden Sie Ihre Mitarbeitenden ein"
+    }
   },
   "photoShowcase": {
     "client": {
@@ -582,5 +585,12 @@
         "body": "Ein öffentliches Profil, damit neue Klienten Sie finden."
       }
     }
+  },
+  "clientLanding": {
+    "forOrganisations": "Für Organisationen",
+    "orgsTitle": "Für Organisationen"
+  },
+  "therapistLanding": {
+    "trust1": "Privat und sicher"
   }
 }

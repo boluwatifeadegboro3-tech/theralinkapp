@@ -3133,14 +3133,14 @@
   "flagConcernDialog": {
     "eyebrow": "Clinical concern",
     "title": "Flag a concern about {{name}}",
-    "description": "Describe what concerns you. This creates a risk flag reviewed alongside system-detected alerts — the client is not notified directly.",
+    "description": "This puts a safety flag on {{name}}'s record as a reminder for you. {{name}} can't see it. Nobody at Theralink will follow it up, so if someone may be in danger, act on it yourself.",
     "noteLabel": "What's concerning you?",
     "notePlaceholder": "e.g. Client described feeling hopeless and withdrew from plans they'd been looking forward to…",
     "cancel": "Cancel",
     "submit": "Flag a concern",
     "sending": "Flagging…",
     "successTitle": "Concern flagged",
-    "successDesc": "Your note about {{name}} has been recorded as a risk flag for review.",
+    "successDesc": "The flag is on {{name}}'s record. Nobody at Theralink will follow it up, so take any next step yourself.",
     "errorTitle": "Could not flag concern",
     "errorDesc": "Please try again. If this keeps happening, contact support."
   },

@@ -182,7 +182,8 @@
     "roleEnterpriseShort": "enterprise",
     "rolePartner": "partner",
     "selectRoleModerator": "Moderator",
-    "selectRolePartner": "Partner"
+    "selectRolePartner": "Partner",
+    "caseloadActiveClients": "Aktywni klienci"
   },
   "applicationFullDetail": {
     "preparingLinks": "Przygotowywanie bezpiecznych linków…",
@@ -1084,5 +1085,12 @@
     "reasonPlaceholder": "Powód (opcjonalnie)",
     "cancel": "Anuluj",
     "removeConfirm": "Usuń"
+  },
+  "adminConsole": {
+    "intake": "Proces przyjmowania klientów",
+    "nav": {
+      "profileChanges": "Zmiany profilu",
+      "supportTickets": "Zgłoszenia pomocy technicznej"
+    }
   }
 }

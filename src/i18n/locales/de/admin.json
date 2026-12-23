@@ -182,7 +182,8 @@
     "toastUserBanned": "Nutzer gesperrt",
     "toastUserSuspended_one": "Nutzer für {{count}} Tag gesperrt",
     "toastUserSuspended_other": "Nutzer für {{count}} Tage gesperrt",
-    "toastModerationCleared": "Moderation aufgehoben"
+    "toastModerationCleared": "Moderation aufgehoben",
+    "caseloadActiveClients": "Aktive Klienten"
   },
   "applicationFullDetail": {
     "preparingLinks": "Sichere Links werden vorbereitet…",
@@ -1078,5 +1079,12 @@
     "reasonPlaceholder": "Grund (optional)",
     "cancel": "Abbrechen",
     "removeConfirm": "Entfernen"
+  },
+  "adminConsole": {
+    "intake": "Klienten-Intake-Pipeline",
+    "nav": {
+      "profileChanges": "Profiländerungen",
+      "supportTickets": "Support-Tickets"
+    }
   }
 }

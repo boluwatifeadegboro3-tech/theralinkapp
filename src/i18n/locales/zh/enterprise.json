@@ -143,7 +143,8 @@
     "upgradeNow": "立即升级",
     "needMoreThanSeats": "需要超过 {{count}} 个席位？",
     "contactEnterpriseTeam": "联系我们的企业团队获取定制价格与解决方案",
-    "contactUs": "联系我们"
+    "contactUs": "联系我们",
+    "seatsCountPlain": "{{count}} 个席位"
   },
   "orgDashboard": {
     "activeMembers": "活跃成员",
@@ -161,7 +162,8 @@
     "modulesCompleted": "已完成课程模块",
     "assessmentCompletion": "评估完成率",
     "privacyNotice": "隐私声明",
-    "privacyNoticeBody": "此处显示的所有数据均已汇总和匿名化处理。组织管理员永远无法看到成员的个人数据。成员可自行控制隐私设置，并可随时选择退出汇总分析。"
+    "privacyNoticeBody": "此处显示的所有数据均已汇总和匿名化处理。组织管理员永远无法看到成员的个人数据。成员可自行控制隐私设置，并可随时选择退出汇总分析。",
+    "lessonsFinished": "已完成的课程"
   },
   "orgMemberList": {
     "title": "组织成员",
@@ -186,7 +188,8 @@
     "roleUpdatedDesc": "该成员现在是{{role}}。",
     "roleAdmin": "管理员",
     "roleMember": "普通成员",
-    "updateRoleFailedDesc": "更新角色失败。"
+    "updateRoleFailedDesc": "更新角色失败。",
+    "joinedShort": "加入于 {{date}}"
   },
   "enterprisePage": {
     "enterpriseShort": "企业版",
@@ -256,7 +259,8 @@
     "failedToStartCheckout": "开始结账失败。",
     "welcomeTitle": "欢迎！",
     "joinedOrgDesc": "您已加入该组织。",
-    "failedToJoinOrg": "加入组织失败。"
+    "failedToJoinOrg": "加入组织失败。",
+    "forOrganisations": "面向机构"
   },
   "orgInviteManager": {
     "adminOnly": "只有组织管理员才能管理邀请码。",
@@ -281,7 +285,8 @@
     "toastCopiedDescription": "邀请码已复制到剪贴板。",
     "toastDeletedTitle": "邀请码已删除",
     "toastDeletedDescription": "该邀请码已被删除。",
-    "toastDeleteFailedDescription": "删除邀请码失败。"
+    "toastDeleteFailedDescription": "删除邀请码失败。",
+    "seatsAvailable_one": "{{count}} 个可用席位"
   },
   "orgSettingsTab": {
     "adminOnly": "只有组织管理员才能管理设置。",
@@ -443,5 +448,10 @@
       "body": "本周共有 {{checkIns}} 次签到和 {{modules}} 个模块完成，体现了员工对心理健康的积极投入。"
     },
     "footerDisclaimer": "所有数据均经过汇总和匿名化处理，个人记录永远不会被共享。"
+  },
+  "orgInsights": {
+    "activeThisWeek": "本周活跃",
+    "lessonsThisWeek": "已完成的课程",
+    "teamActive": "{{pct}}% 活跃"
   }
 }

@@ -266,8 +266,11 @@
       "shout": "Shout: Aika rubutu HELLO zuwa 85258",
       "international": "Na ƴasa da ƴasa: ziyarci /get-help",
       "viewAllResources": "Duba Dukkan Albarkatun Gaggawa",
-      "continueAnyway": "Ci gaba da hira da Thera duk da haka"
-    }
+      "continueAnyway": "Ci gaba da hira da Thera duk da haka",
+      "notMonitored": "Babu wani a Theralink da ke lura da wannan tattaunawa, kuma babu wanda zai tuntuɓe ka. Da fatan ka tuntuɓi ɗaya daga cikin waɗannan yanzu. Mutane ne da za su iya taimakawa.",
+      "therapistNote": "Idan ka ci gaba, likitan kwantar da hankalinka zai sami gajeren saƙo cewa mai yiwuwa kana shan wahala. Yana iya ɗaukar sa'o'i ko kwanaki kafin ya gani."
+    },
+    "getHelpLink": "Nemi taimako yanzu"
   },
   "checkInPrime": {
     "withTopic": "Na gode da yin rajista. Zan iya ganin rajistarka, don haka za mu iya ci gaba daga nan. Me yafi cancanta a yi magana akai yanzu?",
@@ -277,5 +280,11 @@
       "Ina buƴatar fitar da ciki kawai",
       "Zauna tare dani na ƴan lokaci"
     ]
+  },
+  "crisisWatch": {
+    "body": "Wasu abubuwan da ka rubuta suna da nauyi sosai. Ba sai ka ɗauke su kai kaɗai ba: akwai wanda zai iya magana da kai yanzu."
+  },
+  "remembered": {
+    "ask": "Yaya ya tafi?"
   }
 }

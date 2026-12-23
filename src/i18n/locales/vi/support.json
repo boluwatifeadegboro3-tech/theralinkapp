@@ -273,11 +273,16 @@
       "shout": "Shout: Nhắn tin HELLO đến 85258",
       "international": "Quốc tế: truy cập /get-help",
       "viewAllResources": "Xem tất cả nguồn hỗ trợ khủng hoảng",
-      "continueAnyway": "Vẫn tiếp tục trò chuyện với Thera"
+      "continueAnyway": "Vẫn tiếp tục trò chuyện với Thera",
+      "notMonitored": "Không ai tại Theralink đang theo dõi cuộc trò chuyện này và sẽ không ai liên hệ với bạn. Hãy liên hệ ngay với một trong những nơi này. Đó là những người có thể giúp.",
+      "therapistNote": "Nếu bạn tiếp tục, nhà trị liệu của bạn sẽ nhận được một ghi chú ngắn rằng có thể bạn đang gặp khó khăn. Có thể vài giờ hoặc vài ngày sau họ mới thấy."
     },
     "newChatLabel": "Cuộc trò chuyện mới",
     "historyLabel": "Lịch sử",
     "notCrisisNote": "Thera không phải là dịch vụ khủng hoảng.",
     "getHelpLink": "Nhận trợ giúp ngay"
+  },
+  "crisisWatch": {
+    "body": "Một số điều bạn viết nghe rất nặng nề. Bạn không phải gánh chịu một mình: có người có thể nói chuyện với bạn ngay bây giờ."
   }
 }

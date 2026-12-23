@@ -1094,5 +1094,12 @@
     "reasonPlaceholder": "কারণ (ঐচ্ছিক)",
     "cancel": "বাতিল করুন",
     "removeConfirm": "অপসারণ করুন"
+  },
+  "adminConsole": {
+    "intake": "ক্লায়েন্ট ইনটেক পাইপলাইন",
+    "nav": {
+      "profileChanges": "প্রোফাইল পরিবর্তন",
+      "supportTickets": "সহায়তা টিকিট"
+    }
   }
 }

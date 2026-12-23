@@ -1096,5 +1096,10 @@
       "title": "Kana Buƴatar Taimako?",
       "body": "Tambayoyi game da sirri ko aminci? Tuntuɴe mu a <1>info@theralinkapp.me</1>. Za ka iya kuma karanta <2>Tambayoyin Aminci</2>."
     }
+  },
+  "legalPage": {
+    "dangerLead": "Kana cikin haɗari yanzu?",
+    "dangerLink": "Nemi taimako yanzu",
+    "privacy": "Manufar Sirri"
   }
 }
