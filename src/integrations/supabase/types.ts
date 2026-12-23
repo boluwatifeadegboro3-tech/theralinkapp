@@ -8871,6 +8871,10 @@ export type Database = {
           wellbeing_inputs: Json
         }[]
       }
+      get_connected_therapist_boundaries: {
+        Args: { p_therapist_user_id: string }
+        Returns: Json
+      }
       get_connected_therapist_details: {
         Args: { p_therapist_user_id: string }
         Returns: Json
