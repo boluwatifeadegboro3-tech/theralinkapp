@@ -492,6 +492,11 @@
             "title": "When the urge comes",
             "description": "What to try and who to contact",
             "time": "6 min"
+          },
+          "ask-someone": {
+            "title": "Asking someone if they are okay",
+            "description": "Prepare to ask, and help them reach support",
+            "time": "5 min"
           }
         }
       },
