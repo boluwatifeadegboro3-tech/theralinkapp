@@ -8,6 +8,7 @@ import { LessonCard } from './LessonCard';
 import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
+import { useReading } from '@/hooks/useReading';
 import type { TFunction } from 'i18next';
 import { toLessonBlocks } from '@/lib/lessonText';
 
@@ -132,6 +133,7 @@ export function ModuleContent({
   onLessonIndexChange,
 }: ModuleContentProps) {
   const { t } = useTranslation(['tracks', 'common']);
+  const { read } = useReading();
   const parsedForState = whyThisHappens ? isLessonsContent(whyThisHappens, t) : null;
   const lessonCount = parsedForState?.lessons.length ?? 0;
   const [currentLessonIndex, setCurrentLessonIndex] = useState(() =>
@@ -293,7 +295,7 @@ export function ModuleContent({
 
 
   const getTextToRead = () => {
-    return `${t('moduleContent.ttsWhyThisHappens')} ${whyThisHappens}. ${t('moduleContent.ttsWhatToDo')} ${todaysAction}. ${lowEnergyOption ? t('moduleContent.ttsLowEnergyPrefix', { option: lowEnergyOption }) : ''}`;
+    return `${t('moduleContent.ttsWhyThisHappens')} ${toLessonBlocks(readableWhy).map((block) => (block.kind === 'paragraph' ? read(block.text) : block.items.map(read).join('. '))).join(' ')} ${t('moduleContent.ttsWhatToDo')} ${read(todaysAction ?? '')}. ${lowEnergyOption ? t('moduleContent.ttsLowEnergyPrefix', { option: read(lowEnergyOption) }) : ''}`;
   };
 
   const handleAudioToggle = async () => {
@@ -345,10 +347,10 @@ export function ModuleContent({
         <div className="max-w-prose space-y-4">
           {toLessonBlocks(readableWhy).map((block, idx) =>
             block.kind === 'paragraph' ? (
-              <p key={idx} className="text-[15px] text-foreground leading-7">{block.text}</p>
+              <p key={idx} className="text-[15px] text-foreground leading-7">{read(block.text)}</p>
             ) : (
               <ul key={idx} className={`${block.ordered ? 'list-decimal' : 'list-disc'} pl-5 space-y-2 text-[15px] leading-7 text-foreground`}>
-                {block.items.map((it, i) => <li key={i}>{it}</li>)}
+                {block.items.map((it, i) => <li key={i}>{read(it)}</li>)}
               </ul>
             ),
           )}
@@ -375,7 +377,7 @@ export function ModuleContent({
               <TheralinkMark className="h-5 w-5 text-primary shrink-0 mt-0.5" />
               <div>
                 <p className="font-medium text-foreground text-sm mb-1">{t('moduleContent.todaysAction')}</p>
-                <p className="text-sm text-foreground">{todaysAction}</p>
+                <p className="text-sm text-foreground">{read(todaysAction)}</p>
               </div>
             </div>
 
@@ -385,7 +387,7 @@ export function ModuleContent({
                 <p className="text-xs text-muted-foreground mb-1">
                   {t('moduleContent.lowEnergyPrefix')}
                 </p>
-                <p className="text-sm text-foreground">{lowEnergyOption}</p>
+                <p className="text-sm text-foreground">{read(lowEnergyOption)}</p>
               </div>
             )}
 

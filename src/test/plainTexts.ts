@@ -1,6 +1,8 @@
 import ts from 'typescript';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { SUBTOPICS, WELLBEING_AREAS } from '@/config/libraryLists';
+import { AREA_SHORT } from '@/config/libraryThemes';
 
 /**
  * Every English text looked up by its own wording (see src/i18n/plain.tsx):
@@ -74,6 +76,8 @@ export function collectPlainTexts(): string[] {
     }
   };
   walk('src');
+  // The Library's own headings, which reach the page from its lists.
+  ['Short reads', 'Courses', ...WELLBEING_AREAS.map((area) => area.title), ...Object.values(AREA_SHORT), ...Object.values(SUBTOPICS).flat()].forEach((text) => add(text));
   return [...found];
 }
 

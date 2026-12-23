@@ -1,6 +1,7 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Target, Flag, CheckCircle2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useReading } from '@/hooks/useReading';
 
 type OutcomePosition = 'start' | 'midpoint' | 'completion';
 
@@ -29,6 +30,7 @@ const positionConfig = {
 
 export function OutcomeStatement({ statement, position }: OutcomeStatementProps) {
   const { t } = useTranslation('tracks');
+  const { read } = useReading();
   const config = positionConfig[position];
   const Icon = config.icon;
   const label = t(`outcomeStatement.position.${position}`);
@@ -41,7 +43,7 @@ export function OutcomeStatement({ statement, position }: OutcomeStatementProps)
           <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
             {label}
           </p>
-          <p className="text-sm text-foreground">{statement}</p>
+          <p className="text-sm text-foreground">{read(statement)}</p>
         </div>
       </CardContent>
     </Card>

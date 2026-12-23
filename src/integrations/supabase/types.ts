@@ -4196,6 +4196,28 @@ export type Database = {
         }
         Relationships: []
       }
+      reading_translations: {
+        Row: {
+          created_at: string
+          language: string
+          source_hash: string
+          translation: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          language: string
+          source_hash: string
+          translation: string
+        }
+        Update: {
+          created_at?: string
+          language?: string
+          source_hash?: string
+          translation?: string
+        }
+        Relationships: []
+      }
       referral_rewards: {
         Row: {
           created_at: string | null

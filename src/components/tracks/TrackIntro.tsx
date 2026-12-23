@@ -1,3 +1,4 @@
+import { useReading } from '@/hooks/useReading';
 import { Card, CardContent } from '@/components/ui/card';
 import { Info, AlertCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +18,7 @@ export function TrackIntro({
   whoItsFor,
 }: TrackIntroProps) {
   const { t } = useTranslation('tracks');
+  const { read } = useReading();
 
   // Generate sensible defaults based on track name
   const getDefaultWhoItsFor = () => {
@@ -52,7 +54,7 @@ export function TrackIntro({
   };
 
   const displayWhoItsFor = whoItsFor || getDefaultWhoItsFor();
-  const displayOutcome = outcomeStatement || t('trackIntro.defaultOutcome');
+  const displayOutcome = outcomeStatement ? read(outcomeStatement) : t('trackIntro.defaultOutcome');
 
   return (
     <Card className="bg-primary/5 border-primary/20 animate-fade-in">

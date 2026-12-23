@@ -1,3 +1,4 @@
+import { useReading } from '@/hooks/useReading';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -45,6 +46,7 @@ export function TrackCompletionScreen({
   allComplete = false,
 }: TrackCompletionScreenProps) {
   const { t } = useTranslation('tracks');
+  const { read } = useReading();
   const [relatedCircle, setRelatedCircle] = useState<Circle | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -118,7 +120,7 @@ export function TrackCompletionScreen({
           </div>
           <CardTitle className="text-xl">{t('trackCompletionScreen.title')}</CardTitle>
           <p className="text-muted-foreground text-sm mt-2">
-            {completedTrack.name}
+            {read(completedTrack.name)}
           </p>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -165,7 +167,7 @@ export function TrackCompletionScreen({
               >
                 <ArrowRight className="h-5 w-5 text-primary" />
                 <div className="text-left">
-                  <p className="font-medium">{t('trackCompletionScreen.startNext', { trackName: recommendedTrack.name })}</p>
+                  <p className="font-medium">{t('trackCompletionScreen.startNext', { trackName: read(recommendedTrack.name) })}</p>
                   <p className="text-sm text-muted-foreground">{t('trackCompletionScreen.recommendedNextStep')}</p>
                 </div>
               </Button>
