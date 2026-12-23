@@ -1,3 +1,4 @@
+import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { notifySaved } from '@/lib/notifySaved';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -69,6 +70,7 @@ export function WorryTree() {
       queryClient.invalidateQueries({ queryKey: ['user-tool-entries'] });
       notifySaved(t('worryTree.toastSavedTitle'));
     },
+    onError: () => notifySaveFailed(),
   });
 
   const resolution = session.isActionable ? session.actionPlan : session.letGoStrategy && `letting go by: ${session.letGoStrategy}`;

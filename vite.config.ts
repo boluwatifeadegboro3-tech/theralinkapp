@@ -214,7 +214,10 @@ export default defineConfig(({ mode }) => ({
       },
       workbox: {
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-        globPatterns: ["**/*.{js,css,ico,png,svg,woff,woff2}"],
+        globPatterns: ["**/*.{js,css,ico,png,svg,woff,woff2}", "index.html"],
+        // index.html is stored only as the no-internet fallback below. This
+        // stops it answering "/" itself, so online visits still ask the server first.
+        directoryIndex: null,
         // The share images are only ever fetched by external link-preview
         // crawlers (og:image/twitter:image), never by the running app —
         // and theralink-logo-plain.png is only fetched by email clients
@@ -257,6 +260,9 @@ export default defineConfig(({ mode }) => ({
             options: {
               cacheName: 'pages-cache',
               networkTimeoutSeconds: 3,
+              // No internet and this page was never opened before: still open the
+              // app, so the crisis plan and calming tools are there.
+              precacheFallback: { fallbackURL: '/index.html' },
               expiration: {
                 maxEntries: 20,
                 maxAgeSeconds: 60 * 60 * 24, // 1 day

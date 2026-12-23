@@ -1,3 +1,4 @@
+import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { notifySaved } from '@/lib/notifySaved';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -54,6 +55,7 @@ export function RejectionReframe() {
       queryClient.invalidateQueries({ queryKey: ['user-tool-entries'] });
       notifySaved(t('rejectionReframe.toastSavedTitle'));
     },
+    onError: () => notifySaveFailed(),
   });
 
   const momentText = `${session.whatHappened} — ${session.whatsTrue}`;

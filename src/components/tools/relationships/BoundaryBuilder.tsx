@@ -1,3 +1,4 @@
+import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { notifySaved } from '@/lib/notifySaved';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
@@ -109,7 +110,8 @@ export function BoundaryBuilder() {
       setBoundary('');
       setResponseScript('');
       notifySaved(t('boundaryBuilder.boundaryAdded'));
-    }
+    },
+    onError: () => notifySaveFailed(),
   });
 
   // Track usage mutation
@@ -130,7 +132,8 @@ export function BoundaryBuilder() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['boundaries'] });
       notifySaved(t('boundaryBuilder.enforced'));
-    }
+    },
+    onError: () => notifySaveFailed(),
   });
 
   const groupedBoundaries = BOUNDARY_AREAS.reduce((acc, area) => {
@@ -159,16 +162,17 @@ export function BoundaryBuilder() {
           <div className="space-y-4 p-4 bg-muted/30 rounded-lg">
             <div>
               <label className="text-sm font-medium mb-2 block">{t('boundaryBuilder.area')}</label>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label={t('boundaryBuilder.area')}>
                 {BOUNDARY_AREAS.map(area => (
-                  <Badge
+                  <button
                     key={area}
-                    variant={selectedArea === area ? "default" : "outline"}
-                    className="cursor-pointer"
+                    type="button"
+                    aria-pressed={selectedArea === area}
                     onClick={() => setSelectedArea(area)}
+                    className={`min-h-11 rounded-full border px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${selectedArea === area ? 'border-forest bg-forest text-forest-foreground' : 'border-border bg-card text-foreground hover:bg-muted/60'}`}
                   >
                     {areaLabel(area)}
-                  </Badge>
+                  </button>
                 ))}
               </div>
             </div>

@@ -1,3 +1,4 @@
+import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { BrandLoader } from '@/components/BrandLoader';
 import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect } from 'react';
@@ -59,12 +60,14 @@ export function MicroTaskGoals() {
   }, [user]);
 
   async function saveData(updatedGoals: Goal[]) {
-    if (!user) return;
-    await saveToolEntry({
+    if (!user) return false;
+    const { error } = await saveToolEntry({
       userId: user.id,
       toolType: 'micro_goals',
       entryData: { goals: updatedGoals },
     });
+    if (error) notifySaveFailed();
+    return !error;
   }
 
   function addGoal() {
@@ -78,7 +81,7 @@ export function MicroTaskGoals() {
     const updated = [goal, ...goals];
     setGoals(updated);
     setNewGoal('');
-    saveData(updated).then(() => notifySaved(goal.title));
+    void saveData(updated).then((ok) => { if (ok) notifySaved(goal.title); });
     import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: `Goal: ${goal.title}`, source_type: 'tool_entry' }));
   }
 

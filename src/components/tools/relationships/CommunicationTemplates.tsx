@@ -1,3 +1,4 @@
+import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageSquare, Copy, Check, Star, StarOff, ChevronDown, ChevronUp, Edit3, X } from 'lucide-react';
@@ -109,6 +110,7 @@ export function CommunicationTemplates() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['template-favorites'] });
     },
+    onError: () => notifySaveFailed(),
   });
 
   const templates: Template[] = BUILT_IN_TEMPLATES.map((t, i) => ({

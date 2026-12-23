@@ -1,3 +1,4 @@
+import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { notifySaved } from '@/lib/notifySaved';
 import { useState } from 'react';
 import { Moon, Check, Lightbulb } from 'lucide-react';
@@ -74,6 +75,7 @@ export function SleepWindDown() {
       notifySaved(t('sleepWindDown.toastSavedTitle'));
       setChecked({ wakeTime: false, screensAway: false, dimLights: false, worriesWritten: false, onlyWhenSleepy: false });
     },
+    onError: () => notifySaveFailed(),
   });
 
   const doneCount = WIND_DOWN_ITEM_IDS.filter((id) => checked[id]).length;
