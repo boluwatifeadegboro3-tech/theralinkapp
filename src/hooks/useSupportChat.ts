@@ -79,6 +79,10 @@ type CheckInContext = {
 /** How someone asked Thera to help: just listen, help sort it out, or calm down. */
 export type TheraMode = 'listen' | 'sort' | 'calm';
 
+/** A message Thera never answered. It goes back in the box so nobody has to
+ * write it twice. `serviceDown` means trying again straight away won't help. */
+export interface UndeliveredMessage { text: string; serviceDown: boolean }
+
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/support-chat`;
 const MAX_RETRIES = 2;
 const RETRY_DELAY = 1000;
@@ -92,6 +96,7 @@ export function useSupportChat() {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const primeRef = useRef<((...args: any[]) => Promise<unknown>) | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
+  const [undelivered, setUndelivered] = useState<UndeliveredMessage | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [dailyLimitReached, setDailyLimitReached] = useState(false);
   // Separate from isLoading: true only while a moment/check-in-originated
@@ -604,8 +609,10 @@ export function useSupportChat() {
     };
 
     setMessages(prev => [...prev, userMsg]);
+    setUndelivered(null);
     setIsLoading(true);
 
+    let serviceDown = false;
     let assistantContent = "";
     let receivedAnyChunk = false;
     let watchdog: ReturnType<typeof setTimeout> | null = null;
@@ -688,6 +695,7 @@ export function useSupportChat() {
 
       if (!resp.ok) {
         const errorData = await resp.json().catch(() => ({}));
+        serviceDown = resp.status === 402 || resp.status >= 500;
 
         // Handle specific error codes
         if (resp.status === 429 && errorData?.code === 'daily_limit') {
@@ -847,14 +855,19 @@ export function useSupportChat() {
         ? t('messages.retryHint', 'That message did not go through. Please try again.')
         : rawMessage;
 
-      toast({
-        variant: "destructive",
-        title: t('messages.connectionIssue', 'Connection issue'),
-        description,
-      });
+      // When the service is down the chat screen explains it and offers other
+      // ways to get support; a toast would say the same thing twice.
+      if (!serviceDown) {
+        toast({
+          variant: "destructive",
+          title: t('messages.connectionIssue', 'Connection issue'),
+          description,
+        });
+      }
 
-      // Remove the user message since nothing came back.
+      // Nothing came back: take the bubble away and hand the words back.
       setMessages(prev => prev.slice(0, -1));
+      setUndelivered({ text: input.trim(), serviceDown });
 
     } finally {
       clearWatchdog();
@@ -927,6 +940,7 @@ export function useSupportChat() {
 
   return {
     dailyLimitReached,
+    undelivered,
     messages,
     isLoading,
     isPriming,

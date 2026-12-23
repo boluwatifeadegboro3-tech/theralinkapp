@@ -13,6 +13,8 @@ interface ChatInputProps {
   isLoading: boolean;
   placeholder?: string;
   initialInput?: string;
+  /** A message that did not go through, put back so it is not lost. */
+  returned?: { text: string } | null;
 }
 
 const getErrorMessage = (error: string, t: TFunction): string => {
@@ -32,7 +34,7 @@ const getErrorMessage = (error: string, t: TFunction): string => {
   }
 };
 
-export function ChatInput({ onSend, isLoading, placeholder, initialInput }: ChatInputProps) {
+export function ChatInput({ onSend, isLoading, placeholder, initialInput, returned }: ChatInputProps) {
   const { t } = useTranslation('support');
   const [input, setInput] = useState(initialInput ?? '');
   const [isListening, setIsListening] = useState(false);
@@ -125,6 +127,12 @@ export function ChatInput({ onSend, isLoading, placeholder, initialInput }: Chat
 
     recognition.start();
   };
+
+  useEffect(() => {
+    if (!returned) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- a failed send is an outside event, and anything typed since is kept
+    setInput((current) => (current.trim() ? current : returned.text));
+  }, [returned]);
 
   // Auto-resize textarea
   useEffect(() => {

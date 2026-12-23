@@ -67,6 +67,14 @@
     "deleteError": "Error deleting conversation",
     "upgradePlus": "Your free replies start again tomorrow, or get Thera Plus for up to 1,000 a day."
   },
+  "theraDown": {
+    "title": "Thera can't reply right now",
+    "body": "This is a problem on our side, not something you did. Your message is still in the box below. These work without Thera:",
+    "moments": "Moments",
+    "write": "Write it out",
+    "therapist": "Message my therapist",
+    "help": "Get help now"
+  },
   "suggestions": {
     "title": "Suggested Topics",
     "anxiety": "I'm feeling anxious about an upcoming situation",

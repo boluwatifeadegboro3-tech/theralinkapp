@@ -144,4 +144,60 @@ describe("CheckInFlow smoke test (mocked backend)", () => {
     // The conversation itself is stored so History can read it back.
     expect(payload.additional_notes.turns.length).toBeGreaterThanOrEqual(2);
   });
+
+  it("keeps what was written when the person leaves before finishing", async () => {
+    localStorage.clear();
+    const first = render(<CheckInFlow />, { initialEntries: ["/check-in"] });
+    fireEvent.click(await screen.findByRole('button', { name: 'Write what is on my mind' }));
+    const box = await screen.findByPlaceholderText(/Say as much or as little/i);
+    fireEvent.change(box, { target: { value: "I froze in the meeting." } });
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    const box2 = await screen.findByPlaceholderText(/Say as much or as little/i);
+    fireEvent.change(box2, { target: { value: "Half a thou" } });
+    first.unmount();
+
+    render(<CheckInFlow />, { initialEntries: ["/check-in"] });
+    fireEvent.click(await screen.findByRole('button', { name: 'Write what is on my mind' }));
+    expect(await screen.findByText("We kept what you wrote earlier.")).toBeInTheDocument();
+    expect(screen.getByText("I froze in the meeting.")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/Say as much or as little/i)).toHaveValue("Half a thou");
+
+    fireEvent.click(screen.getByRole("button", { name: "Start again" }));
+    await waitFor(() => expect(screen.queryByText("I froze in the meeting.")).toBeNull());
+    expect(Object.keys(localStorage).filter((k) => k.startsWith("theralink_draft_checkin"))).toHaveLength(0);
+  });
+
+  it.each([
+    ["written words", { opening_answer: "This morning was rough" }, 1, 0],
+    ["only a quick rating", { opening_answer: null, free_text: null }, 0, 1],
+  ])("an entry from earlier today with %s is handled without losing anything", async (_label, earlier, inserts, updates) => {
+    localStorage.clear();
+    const original = mockSupabase.from.getMockImplementation()!;
+    mockSupabase.from.mockImplementation((table: string) => {
+      const b = original(table);
+      if (table === "check_ins") b.maybeSingle = vi.fn(() => Promise.resolve({ data: { id: "earlier", ...earlier }, error: null })) as never;
+      return b;
+    });
+    try {
+      render(<CheckInFlow />, { initialEntries: ["/check-in"] });
+      fireEvent.click(await screen.findByRole('button', { name: 'Write what is on my mind' }));
+      const box = await screen.findByPlaceholderText(/Say as much or as little/i);
+      fireEvent.change(box, { target: { value: "This evening is calmer." } });
+      fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+      const box2 = await screen.findByPlaceholderText(/Say as much or as little/i);
+      fireEvent.change(box2, { target: { value: "I rang my sister." } });
+      fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+      fireEvent.click(await screen.findByText("That's everything for now"));
+      await screen.findByText("I hear you");
+      // Not sharing check-ins, so the app must not say the therapist sees it.
+      expect(screen.queryByText(/Your therapist can see this check-in/)).toBeNull();
+      fireEvent.click(screen.getByRole("button", { name: "Overall, how are you feeling?: 7 out of 10" }));
+      fireEvent.click(screen.getByRole("button", { name: "See what might help" }));
+      await waitFor(() => expect(screen.getByText('What I heard')).toBeInTheDocument(), { timeout: 5000 });
+      expect(insertedPayloads.check_ins ?? []).toHaveLength(inserts);
+      expect((updatedPayloads.check_ins ?? []).filter((p) => "opening_answer" in (p as object))).toHaveLength(updates);
+    } finally {
+      mockSupabase.from.mockImplementation(original);
+    }
+  });
 });

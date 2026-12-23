@@ -20,6 +20,7 @@ import { momentReturnRoute, withMomentReturn } from '@/lib/momentContinuity';
 import { parseToolChip, resolveToolkitToolRoute } from '@/lib/toolkitTools';
 import { parseMomentChip } from '@/lib/momentChip';
 import { TheraCrisisDialog } from './TheraCrisisDialog';
+import { TheraUnavailable } from './TheraUnavailable';
 import { TheraModePicker } from './TheraModePicker';
 import { RememberedMomentCard } from './RememberedMomentCard';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
@@ -42,6 +43,7 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
 
   const {
     dailyLimitReached,
+    undelivered,
     messages,
     isLoading,
     isPriming,
@@ -403,10 +405,12 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
 
           <div className="shrink-0 w-full border-t border-border/60 bg-background">
             {dailyLimitReached && <div className="px-4 pt-3"><TheraPlusUpgradeCard /></div>}
+            {undelivered?.serviceDown && <TheraUnavailable hasTherapist={hasTherapist} />}
             <ChatInput
               onSend={handleSendMessage}
               isLoading={isLoading}
               placeholder={t('support:chatConcept.placeholder', "Share what's on your mind...")}
+              returned={undelivered}
               initialInput={searchParams.get('prompt') ?? undefined}
             />
           </div>
