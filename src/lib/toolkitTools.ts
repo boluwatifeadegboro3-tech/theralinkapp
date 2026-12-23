@@ -38,6 +38,7 @@ export const TOOLKIT_TOOL_IDS = [
   'ed-support-plan', 'regular-eating', 'new-food-steps', 'body-checking',
   'identity-reflection', 'coming-out-plan', 'faith-values', 'between-cultures', 'after-racism',
   'pacing-plan', 'living-with-illness', 'cycle-mood-diary',
+  'early-warning-signs', 'urge-plan',
   // patterns
   'behaviour-log', 'rumination-timer', 'trigger-tracker', 'energy-audit', 'boundary-builder', 'joy-menu', 'sleep-wind-down',
   // psychoeducation

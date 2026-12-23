@@ -65,6 +65,8 @@ export const TOOL_WHEN_TO_USE: Record<string, string> = {
   'pacing-plan': 'Pain or fatigue means good days turn into crashes.',
   'living-with-illness': 'A long-term health condition is wearing you down.',
   'cycle-mood-diary': 'Your mood seems to change with your cycle or around menopause.',
+  'early-warning-signs': 'You live with bipolar disorder, psychosis or another condition and want to catch changes early.',
+  'urge-plan': 'You sometimes feel the urge to hurt yourself and want a plan for those moments.',
   'adhd-day-setup': 'Starting things is hard and you want a day that works with how your attention works.',
   'energy-and-masking': 'You feel drained from masking or sensory overload and want to protect your energy.',
   'drinking-check': 'You are drinking more than you want to and would like to change it.',
