@@ -246,8 +246,27 @@
       "done": "Bitti",
       "pause": "Dur",
       "resume": "Devam Et",
-      "getHelpNow": "Şimdi yardım al"
-    }
+      "getHelpNow": "Şimdi yardım al",
+      "senseSee": "Görme",
+      "senseTouch": "Dokunma",
+      "senseHear": "Duyma",
+      "senseSmell": "Koku",
+      "senseTaste": "Tat",
+      "tabBreathe": "Nefes",
+      "tabGround": "Topraklanma",
+      "tabBody": "Beden",
+      "calmerSub": "Bulunduğunuz yere dönün",
+      "sameSubGround": "Şimdi topraklanmayı deneyin, farklı şekilde işe yarar",
+      "sameSubBreathe": "Şimdi yavaş nefes almayı deneyin, farklı şekilde işe yarar",
+      "chooseExercise": "Bir egzersiz seçin",
+      "progress": "İlerleme",
+      "howNowSub": "Dürüst olun, yanlış cevap yoktur.",
+      "roundLine": "Tur {{current}} / {{total}} · Yaklaşık 2 dakika",
+      "groundHint": "Yüksek sesle veya içinizden söyleyin. Acele etmeyin.",
+      "stillBadSub": "Thera ile konuşun"
+    },
+    "roundOf": "Tur {{current}} / {{total}}",
+    "stepOf": "Adım {{current}} / {{total}}"
   },
   "regulatePhase": {
     "breatheIn": "Nefes al",

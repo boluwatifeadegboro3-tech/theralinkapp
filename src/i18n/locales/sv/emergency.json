@@ -255,9 +255,26 @@
       "done": "Klar",
       "pause": "Paus",
       "resume": "Återuppta",
-      "getHelpNow": "Få hjälp nu"
+      "getHelpNow": "Få hjälp nu",
+      "senseSee": "Se",
+      "senseTouch": "Känna",
+      "senseHear": "Höra",
+      "senseSmell": "Lukta",
+      "senseTaste": "Smaka",
+      "tabBreathe": "Andas",
+      "tabGround": "Grundning",
+      "tabBody": "Kropp",
+      "calmerSub": "Tillbaka till där du var",
+      "sameSubGround": "Prova grundning nu, det fungerar annorlunda",
+      "sameSubBreathe": "Prova långsam andning nu, det fungerar annorlunda",
+      "chooseExercise": "Välj en övning",
+      "progress": "Framsteg",
+      "howNowSub": "Var ärlig, det finns inget fel svar.",
+      "roundLine": "Omgång {{current}} av {{total}} · Cirka 2 minuter",
+      "groundHint": "Säg dem högt eller tyst för dig själv. Ta den tid du behöver."
     },
-    "stepOf": "Steg {{current}} av {{total}}"
+    "stepOf": "Steg {{current}} av {{total}}",
+    "roundOf": "Omgång {{current}} av {{total}}"
   },
   "analysis.fallbackOpening": "Jag hör dig. Det krävs mod att dela vad som pågår inom dig. Låt oss arbeta igenom detta tillsammans. vad känns mest överväldigande just nu?",
   "analysis.fallbackReply1": "Det låter verkligen tungt. När du är redo skulle jag vilja höra mer om det.",

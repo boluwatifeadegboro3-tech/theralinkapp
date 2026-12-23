@@ -255,9 +255,26 @@
       "done": "Selesai",
       "pause": "Berhenti Sejenak",
       "resume": "Lanjutkan",
-      "getHelpNow": "Dapatkan bantuan sekarang"
+      "getHelpNow": "Dapatkan bantuan sekarang",
+      "senseSee": "Lihat",
+      "senseTouch": "Sentuh",
+      "senseHear": "Dengar",
+      "senseSmell": "Cium",
+      "senseTaste": "Rasa",
+      "tabBreathe": "Napas",
+      "tabGround": "Grounding",
+      "tabBody": "Tubuh",
+      "calmerSub": "Kembali ke tempat Anda tadi",
+      "sameSubGround": "Coba grounding sekarang, cara kerjanya berbeda",
+      "sameSubBreathe": "Coba napas pelan sekarang, cara kerjanya berbeda",
+      "chooseExercise": "Pilih latihan",
+      "progress": "Kemajuan",
+      "howNowSub": "Jujurlah, tidak ada jawaban yang salah.",
+      "roundLine": "Putaran {{current}} dari {{total}} · Sekitar 2 menit",
+      "groundHint": "Ucapkan dengan suara atau dalam hati. Tidak perlu terburu-buru."
     },
-    "stepOf": "Langkah {{current}} dari {{total}}"
+    "stepOf": "Langkah {{current}} dari {{total}}",
+    "roundOf": "Putaran {{current}} dari {{total}}"
   },
   "analysis.fallbackOpening": "Aku mendengarmu. Butuh keberanian untuk membagikan apa yang sedang terjadi di dalam dirimu. Mari kita hadapi ini bersama. apa yang terasa paling berat sekarang?",
   "analysis.fallbackReply1": "Itu terdengar sangat berat. Kalau kamu sudah siap, aku ingin mendengar lebih banyak tentang itu.",

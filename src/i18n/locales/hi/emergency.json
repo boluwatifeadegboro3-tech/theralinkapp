@@ -245,8 +245,27 @@
       "done": "पूरा हुआ",
       "pause": "रुकें",
       "resume": "फिर शुरू करें",
-      "getHelpNow": "अभी मदद लें"
-    }
+      "getHelpNow": "अभी मदद लें",
+      "senseSee": "देखना",
+      "senseTouch": "छूना",
+      "senseHear": "सुनना",
+      "senseSmell": "सूँघना",
+      "senseTaste": "स्वाद",
+      "tabBreathe": "साँस",
+      "tabGround": "ग्राउंडिंग",
+      "tabBody": "शरीर",
+      "calmerSub": "जहाँ थे वहाँ वापस",
+      "sameSubGround": "अब ग्राउंडिंग आज़माएँ, यह अलग तरह से काम करती है",
+      "sameSubBreathe": "अब धीमी साँस आज़माएँ, यह अलग तरह से काम करती है",
+      "chooseExercise": "एक अभ्यास चुनें",
+      "progress": "प्रगति",
+      "howNowSub": "ईमानदारी से बताएँ, कोई जवाब गलत नहीं है।",
+      "roundLine": "राउंड {{current}} / {{total}} · लगभग 2 मिनट",
+      "groundHint": "इन्हें ज़ोर से या मन में कहें। आराम से करें।",
+      "stillBadSub": "Thera से इस बारे में बात करें"
+    },
+    "roundOf": "राउंड {{current}} / {{total}}",
+    "stepOf": "चरण {{current}} / {{total}}"
   },
   "situationProtocol": {
     "continue": "जारी रखें",
