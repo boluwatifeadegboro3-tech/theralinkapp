@@ -351,7 +351,7 @@ export function GuidedStepsMoment({
                         onChange={(e) => { const field = current.field; if (field) setAnswers({ ...answers, [field]: e.target.value.slice(0, MAX_WRITE) }); }}
                         className="min-h-[96px] resize-none rounded-2xl text-[15px]"
                       />
-                      <p className="mt-1.5 text-[12px] text-muted-foreground">{t('newMoments.privateNote')}</p>
+                      <p className="mt-1.5 text-[12px] text-muted-foreground">{t('newMoments.whoSees', 'If you have a therapist, they only see this if you chose to share your writing.')}</p>
                     </div>
                   )}
                   {current.kind === 'choice' && current.field && (() => {

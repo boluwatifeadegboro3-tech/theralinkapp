@@ -295,7 +295,7 @@ const STEPS: Record<LifeExperienceGroup, Record<number, DayStep>> = {
     6: { ask: 'What are you telling yourself about where your life should be by now?', lens: 'Write whose timetable that is. Then write a fairer version based on your own circumstances.' },
   },
   hidden_struggles: {
-    1: { ask: 'What have you been carrying on your own, and for how long?', lens: 'Write it here. This page is private to you, and writing it is the first time it has been outside your head.' },
+    1: { ask: 'What have you been carrying on your own, and for how long?', lens: 'Write it here. Writing it may be the first time it has been outside your head.' },
     2: { ask: 'Who is the safest person you could tell even a small part of this to?', lens: 'Write their name and the first sentence you would say, such as "There is something I have been finding hard". You do not have to say it yet.' },
     3: { ask: 'What do you expect would happen if someone knew?', lens: 'Write the thought that keeps you quiet, such as "They would think less of me".' },
     4: { ask: 'What would you think of a friend who told you the same thing?', lens: 'Write that honestly. Then write what it costs you to keep carrying this alone.' },

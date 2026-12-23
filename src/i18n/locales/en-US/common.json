@@ -840,7 +840,8 @@
   },
   "privacyNote": {
     "short": "Private to you.",
-    "full": "Theralink is private to you."
+    "full": "Theralink is private to you.",
+    "withTherapist": "Your therapist only sees what you share in Privacy settings."
   },
   "onboarding": {
     "lifeExperience": {

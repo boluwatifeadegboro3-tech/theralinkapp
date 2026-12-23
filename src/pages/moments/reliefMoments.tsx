@@ -176,7 +176,7 @@ export function MessageMyExMoment() {
       steps={[
         { icon: Phone, label: 'Put the phone out of reach', body: 'Close the chat and put your phone face down across the room. You are not deciding never. You are deciding not now.', doneLabel: 'Done', waitForTap: true },
         { icon: Scale, label: 'Notice the pull', body: 'How strong is the urge, from 0 to 10? It will rise and fall. You do not have to act on it now.' },
-        { icon: PenLine, label: 'Write it here instead', body: 'Say everything you want to say. This stays private. Nothing is sent.', kind: 'write', field: 'unsent', placeholder: 'What I want to say is…' },
+        { icon: PenLine, label: 'Write it here instead', body: 'Say everything you want to say. Nothing is sent to them.', kind: 'write', field: 'unsent', placeholder: 'What I want to say is…' },
         {
           icon: Heart, label: 'What do you need most?', body: 'Pick any that fit.', kind: 'choice', field: 'need',
           options: ['Comfort', 'To feel less alone', 'Answers', 'To let it out'],

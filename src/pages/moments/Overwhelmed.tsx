@@ -15,6 +15,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { toast } from '@/hooks/use-toast';
 import { noteGuestWritingNotSaved } from '@/hooks/useMomentWritingSave';
 import { noticeWriting } from '@/lib/crisisWatch';
+import { saveToolEntry } from '@/lib/toolEntry';
 
 type Step = 'offload' | 'thinking' | 'plan' | 'parked';
 
@@ -36,6 +37,7 @@ export default function Overwhelmed() {
   const [items, setItems] = useMomentState<string[]>('items', ['']);
   const [plan, setPlan] = useMomentState<{ pick: string; step: string; why: string } | null>('plan', null);
   const savingRef = useRef(false);
+  const savedRef = useRef<{ id: string | null; entry: Record<string, string> } | null>(null);
 
   useEffect(() => {
     if (searchParams.get('reflect') === '1') setStep('parked');
@@ -48,24 +50,35 @@ export default function Overwhelmed() {
   };
   const add = () => setItems([...items, '']);
 
-  const persist = async (kind: string, text: string) => {
-    if (!text.trim()) return true;
-    if (!user?.id) { noteGuestWritingNotSaved(t('newMoments.notSavedGuest', "Carry on. Your words aren't saved because you're not signed in.")); return true; }
+  /**
+   * Keeps the list the same way every other Moment does. A failed save says so
+   * but never holds anyone back: the words stay on this screen, and someone who
+   * is overwhelmed still gets their one small step.
+   */
+  const saveList = async (list: string[]) => {
+    if (!list.length) return;
+    if (!user?.id) { noteGuestWritingNotSaved(t('newMoments.notSavedGuest', "Carry on. Your words aren't saved because you're not signed in.")); return; }
+    const entry = { loudest: list[0], ...(list.length > 1 ? { also_on_my_mind: list.slice(1).join('\n') } : {}) };
+    if (JSON.stringify(entry) === JSON.stringify(savedRef.current?.entry)) return;
     try {
-      const result = await supabase.from('captured_moments').insert({
-        user_id: user.id,
-        kind,
-        text: text.trim(),
-        source: 'moment_overwhelmed',
-      });
-      if (result.error) throw result.error;
-      noticeWriting(text);
+      const { data, error } = await saveToolEntry({ userId: user.id, toolType: 'moment_overwhelmed', entryData: entry });
+      if (error) throw error;
+      savedRef.current = { id: data?.[0]?.id ?? null, entry };
+      void import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: list.join('\n'), source_type: 'tool_entry' })).catch(() => {});
     } catch {
-      toast({ title: t('newMoments.saveFailed'), variant: 'destructive' });
-      return false;
+      noticeWriting(list);
+      toast({ title: t('overwhelmed.notSaved', "We couldn't save this, but you can carry on."), variant: 'destructive' });
     }
-    if (kind === 'overwhelm_list') void import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: text.trim(), source_type: 'tool_entry' })).catch(() => {});
-    return true;
+  };
+
+  /** Adds what they were given to start with to the same saved entry. */
+  const saveStep = async (next: { pick: string; step: string }) => {
+    const saved = savedRef.current;
+    if (!user?.id || !saved?.id) return;
+    await supabase.from('user_tool_entries')
+      .update({ entry_data: { ...saved.entry, start_with: next.pick, next_step: next.step } })
+      .eq('id', saved.id).eq('user_id', user.id)
+      .then(() => undefined, () => undefined);
   };
 
   const decideForMe = async (chosen?: string) => {
@@ -75,11 +88,7 @@ export default function Overwhelmed() {
     // Choosing one of their own items asks for a first step for that item only.
     const filtered = chosen ? [chosen] : all;
     setStep('thinking');
-    if (!chosen && filtered.length && !(await persist('overwhelm_list', filtered.join('\n')))) {
-      savingRef.current = false;
-      setStep('offload');
-      return;
-    }
+    if (!chosen) await saveList(all);
 
     let result = {
       pick: filtered[0] ?? '',
@@ -109,7 +118,7 @@ export default function Overwhelmed() {
       // deterministic fallback above already stands
     }
     setPlan(result);
-    void persist('overwhelm_next_step', result.step);
+    void saveStep(result);
     setStep('plan');
     savingRef.current = false;
   };
@@ -209,7 +218,7 @@ export default function Overwhelmed() {
               type="button"
               onClick={async () => {
                 const filtered = items.map((s) => s.trim()).filter(Boolean);
-                if (filtered.length && !(await persist('overwhelm_list', filtered.join('\n')))) return;
+                await saveList(filtered);
                 setStep('parked');
               }}
               className="text-[13px] underline-offset-4 hover:underline"
@@ -285,7 +294,6 @@ export default function Overwhelmed() {
             <button
               type="button"
               onClick={() => {
-                void persist('overwhelm_write_link', plan.pick);
                 const returnTo = encodeURIComponent('/moments/overwhelmed?reflect=1');
                 navigate(`/journal/new?prompt=${encodeURIComponent(plan.pick || plan.step)}&returnTo=${returnTo}`);
               }}
