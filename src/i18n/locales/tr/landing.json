@@ -147,7 +147,7 @@
     },
     "q4": {
       "question": "Danışanlarım için gerçekten ücretsiz mi?",
-      "answer": "Evet. Theralink, terapistin ödediği bir model kullanır. danışanlarınız hiçbir zaman tek kuruş ödemez. <pricing>Terapist fiyatlandırmasına</pricing> bakın."
+      "answer": "Danışanlarınız size katılmak, durumlarını kaydetmek veya size mesaj göndermek için ücret ödemez. Thera'dan daha fazla yanıt isterlerse Thera Plus isteğe bağlı ve ücretlidir. Seans ücretini siz belirlersiniz. <pricing>Terapist fiyatlarına</pricing> bakın."
     },
     "q5": {
       "question": "İptal edersem danışan verilerime ne olur?",

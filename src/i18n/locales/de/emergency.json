@@ -255,9 +255,26 @@
       "done": "Erledigt",
       "pause": "Pause machen",
       "resume": "Fortsetzen",
-      "getHelpNow": "Jetzt Hilfe holen"
+      "getHelpNow": "Jetzt Hilfe holen",
+      "senseSee": "Sehen",
+      "senseTouch": "Fühlen",
+      "senseHear": "Hören",
+      "senseSmell": "Riechen",
+      "senseTaste": "Schmecken",
+      "tabBreathe": "Atmen",
+      "tabGround": "Erden",
+      "tabBody": "Körper",
+      "calmerSub": "Zurück dorthin, wo du warst",
+      "sameSubGround": "Versuche als Nächstes Erdung, sie wirkt anders",
+      "sameSubBreathe": "Versuche als Nächstes langsames Atmen, es wirkt anders",
+      "chooseExercise": "Übung auswählen",
+      "progress": "Fortschritt",
+      "howNowSub": "Sei ehrlich, es gibt keine falsche Antwort.",
+      "roundLine": "Runde {{current}} von {{total}} · Etwa 2 Minuten",
+      "groundHint": "Sag sie laut oder in Gedanken. Lass dir Zeit."
     },
-    "stepOf": "Schritt {{current}} von {{total}}"
+    "stepOf": "Schritt {{current}} von {{total}}",
+    "roundOf": "Runde {{current}} von {{total}}"
   },
   "analysis.fallbackOpening": "Ich höre dich. Es braucht Mut, das zu teilen, was in dir vorgeht. Lass uns das gemeinsam angehen. was fühlt sich gerade am überwältigendsten an?",
   "analysis.fallbackReply1": "Das klingt wirklich schwer. Wenn du bereit bist, würde ich gerne mehr darüber hören.",

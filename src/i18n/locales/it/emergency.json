@@ -255,8 +255,26 @@
       "done": "Completato",
       "pause": "Pausa",
       "resume": "Riprendi",
-      "getHelpNow": "Chiedi aiuto ora"
-    }
+      "getHelpNow": "Chiedi aiuto ora",
+      "senseSee": "Vista",
+      "senseTouch": "Tatto",
+      "senseHear": "Udito",
+      "senseSmell": "Olfatto",
+      "senseTaste": "Gusto",
+      "tabBreathe": "Respira",
+      "tabGround": "Radicamento",
+      "tabBody": "Corpo",
+      "calmerSub": "Torna dove eri",
+      "sameSubGround": "Prova ora il radicamento, funziona in modo diverso",
+      "sameSubBreathe": "Prova ora la respirazione lenta, funziona in modo diverso",
+      "chooseExercise": "Scegli un esercizio",
+      "progress": "Progressi",
+      "howNowSub": "Rispondi con sincerità, non ci sono risposte sbagliate.",
+      "roundLine": "Ciclo {{current}} di {{total}} · Circa 2 minuti",
+      "groundHint": "Dille ad alta voce o nella tua mente. Prenditi il tuo tempo."
+    },
+    "roundOf": "Ciclo {{current}} di {{total}}",
+    "stepOf": "Passo {{current}} di {{total}}"
   },
   "analysis.fallbackOpening": "Ti ascolto. Ci vuole coraggio per condividere quello che succede dentro di te. Affrontiamolo insieme. cosa ti sembra più opprimente in questo momento?",
   "analysis.fallbackReply1": "Sembra davvero pesante. Quando sarai pronto/a, mi piacerebbe saperne di più.",

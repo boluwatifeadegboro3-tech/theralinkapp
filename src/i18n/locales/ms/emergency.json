@@ -255,9 +255,26 @@
       "done": "Selesai",
       "pause": "Berhenti Seketika",
       "resume": "Sambung",
-      "getHelpNow": "Dapatkan bantuan sekarang"
+      "getHelpNow": "Dapatkan bantuan sekarang",
+      "senseSee": "Lihat",
+      "senseTouch": "Sentuh",
+      "senseHear": "Dengar",
+      "senseSmell": "Hidu",
+      "senseTaste": "Rasa",
+      "tabBreathe": "Nafas",
+      "tabGround": "Grounding",
+      "tabBody": "Badan",
+      "calmerSub": "Kembali ke tempat anda tadi",
+      "sameSubGround": "Cuba grounding pula, caranya berbeza",
+      "sameSubBreathe": "Cuba nafas perlahan pula, caranya berbeza",
+      "chooseExercise": "Pilih latihan",
+      "progress": "Kemajuan",
+      "howNowSub": "Jujurlah, tiada jawapan yang salah.",
+      "roundLine": "Pusingan {{current}} daripada {{total}} · Kira-kira 2 minit",
+      "groundHint": "Sebutkan dengan kuat atau dalam hati. Ambil masa anda."
     },
-    "stepOf": "Langkah {{current}} daripada {{total}}"
+    "stepOf": "Langkah {{current}} daripada {{total}}",
+    "roundOf": "Pusingan {{current}} daripada {{total}}"
   },
   "analysis.fallbackOpening": "Saya mendengar anda. Ia memerlukan keberanian untuk berkongsi apa yang sedang berlaku dalam diri anda. Mari kita hadapinya bersama-sama. Apakah yang paling membebankan sekarang?",
   "analysis.fallbackReply1": "Itu kedengaran sangat berat. Apabila anda sudah bersedia, saya ingin mendengar lebih lanjut tentangnya.",

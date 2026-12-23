@@ -255,9 +255,26 @@
       "done": "Ti Parí",
       "pause": "Dúró",
       "resume": "Tẹ̀síwájú",
-      "getHelpNow": "Gba ìrànlọ́wọ́ báyìí"
+      "getHelpNow": "Gba ìrànlọ́wọ́ báyìí",
+      "senseSee": "Rí",
+      "senseTouch": "Fọwọ́kàn",
+      "senseHear": "Gbọ́",
+      "senseSmell": "Gbóòórùn",
+      "senseTaste": "Tọ́wò",
+      "tabBreathe": "Mímí",
+      "tabGround": "Ìfìdímúlẹ̀",
+      "tabBody": "Ara",
+      "calmerSub": "Padà sí ibi tí o wà",
+      "sameSubGround": "Gbìyànjú ìfìdímúlẹ̀ báyìí, ó ń ṣiṣẹ́ lọ́nà mìíràn",
+      "sameSubBreathe": "Gbìyànjú mímí díẹ̀díẹ̀ báyìí, ó ń ṣiṣẹ́ lọ́nà mìíràn",
+      "chooseExercise": "Yan ìdárayá kan",
+      "progress": "Ìlọsíwájú",
+      "howNowSub": "Sọ òótọ́, kò sí ìdáhùn tí kò tọ́.",
+      "roundLine": "Ìpele {{current}} nínú {{total}} · Bíi ìṣẹ́jú 2",
+      "groundHint": "Sọ wọ́n sókè tàbí nínú ọkàn rẹ. Má ṣe kánjú."
     },
-    "stepOf": "Ìgbésẹ̀ {{current}} nínú {{total}}"
+    "stepOf": "Ìgbésẹ̀ {{current}} nínú {{total}}",
+    "roundOf": "Ìpele {{current}} nínú {{total}}"
   },
   "analysis.fallbackOpening": "Mo gbọ́ ọ̀rọ̀ rẹ. Ó nílò agbára láti pín ohun tí ń ṣẹlẹ̀ nínú rẹ. Jẹ́ ká ṣiṣẹ́ nípasẹ̀ èyí papọ̀. kí ni ó dàbí ẹni pé ó pọ̀ jù báyìí?",
   "analysis.fallbackReply1": "Ìyẹn dàbí ẹni pé ó wúwo gidigidi. Nígbà tí o bá ṣetán, mo fẹ́ gbọ́ síi nípa rẹ̀.",

@@ -163,7 +163,7 @@
     },
     "q4": {
       "question": "Onko se todella maksuton asiakkaillani?",
-      "answer": "Kyllä. Theralink käyttää mallia, jossa terapeutti maksaa. asiakkaasi eivät koskaan maksa penniäkään. Katso <pricing>terapeutin hinnoittelu</pricing>."
+      "answer": "Asiakkaasi eivät maksa mitään yhteyden luomisesta, kirjauksista tai viesteistä sinulle. Jos he haluavat enemmän vastauksia Theralta, Thera Plus on valinnainen ja maksullinen. Istuntojen hinnat päätät itse. Katso <pricing>hinnat terapeuteille</pricing>."
     },
     "q5": {
       "question": "Mitä tapahtuu asiakastiedoille, jos peruutan tilaukseni?",
