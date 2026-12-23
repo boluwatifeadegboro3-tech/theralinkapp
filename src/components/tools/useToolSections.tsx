@@ -21,7 +21,7 @@ import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNe
 import { SleepWindDown } from './sleep';
 import { RejectionReframe } from './rejection';
 import { ButterflyTap, ParkTheWorry, OneSmallWin, ReachOutDraft } from './new-exercises/quickReliefExtra';
-import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, ContactDecision, CoParentingMessage, NewParentCheck, RepairWithChild, CarerLoad, SensoryProfile, RejectionCheck, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking } from './new-exercises/clinicalExercises';
+import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, ContactDecision, CoParentingMessage, NewParentCheck, RepairWithChild, CarerLoad, SensoryProfile, RejectionCheck, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism } from './new-exercises/clinicalExercises';
 import { KindToYourself, TestAWorry, SolveOneProblem, UnderTheAnger, LetterToSomeoneYouMiss, ComparisonCheck, AskForWhatYouNeed, ThreeGoodThings } from './new-exercises/moreExercises';
 
 export interface ToolDef {
@@ -73,6 +73,8 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'rejection-check', component: <RejectionCheck /> },
       { id: 'looking-back', component: <LookingBack /> },
       { id: 'body-checking', component: <BodyChecking /> },
+      { id: 'identity-reflection', component: <IdentityReflection /> },
+      { id: 'faith-values', component: <FaithValues /> },
     ],
   },
   {
@@ -124,6 +126,9 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'gambling-barriers', component: <GamblingBarriers /> },
       { id: 'screen-reset', component: <ScreenReset /> },
       { id: 'loved-one-uses', component: <LovedOneUses /> },
+      { id: 'coming-out-plan', component: <ComingOutPlan /> },
+      { id: 'between-cultures', component: <BetweenCultures /> },
+      { id: 'after-racism', component: <AfterRacism /> },
       { id: 'ed-support-plan', component: <EdSupportPlan /> },
       { id: 'regular-eating', component: <RegularEating /> },
       { id: 'new-food-steps', component: <NewFoodSteps /> },
@@ -295,7 +300,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'relationships',
-    toolIds: ['boundary-builder', 'communication-templates', 'social-confidence', 'after-social-event', 'performance-prep', 'attachment-styles', 'lonely-ease', 'reach-out', 'jealousy-settle', 'after-argument-cool', 'homesick-comfort', 'ask-for-what-you-need', 'under-the-anger', 'after-betrayal', 'needs-you-missed', 'contact-decision', 'co-parenting-message', 'repair-with-child', 'loved-one-uses'],
+    toolIds: ['boundary-builder', 'communication-templates', 'social-confidence', 'after-social-event', 'performance-prep', 'attachment-styles', 'lonely-ease', 'reach-out', 'jealousy-settle', 'after-argument-cool', 'homesick-comfort', 'ask-for-what-you-need', 'under-the-anger', 'after-betrayal', 'needs-you-missed', 'contact-decision', 'co-parenting-message', 'repair-with-child', 'loved-one-uses', 'coming-out-plan', 'between-cultures', 'after-racism'],
   },
   {
     id: 'therapy-prep',
@@ -307,7 +312,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'check-in-self',
-    toolIds: ['phq9', 'gad7', 'who5', 'dass21', 'core10', 'ors', 'srs', 'assessment-history'],
+    toolIds: ['phq9', 'gad7', 'who5', 'dass21', 'core10', 'ors', 'srs', 'assessment-history', 'identity-reflection', 'faith-values'],
   },
   {
     id: 'sleep-difficulties',

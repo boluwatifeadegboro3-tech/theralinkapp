@@ -939,3 +939,135 @@ export function BodyChecking() {
     />
   );
 }
+
+/** Identity: reflect on who you are, at your own pace. */
+export function IdentityReflection() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'identity_reflection',
+        title: 'Who I am, at my pace',
+        summary: 'Reflect on who you are and who you are becoming, with no pressure to reach an answer.',
+        howTo: [
+          'Name what you are exploring.',
+          'Notice moments that feel right, and ones that do not.',
+          'Choose what matters to you.',
+          'Pick one small, safe step.',
+        ],
+        fields: [
+          { id: 'exploring', label: 'What I am exploring', options: ['My gender', 'My sexuality', 'My faith or beliefs', 'My culture or heritage', 'Who I am after a big change', 'What I want from life'] },
+          { id: 'right', label: 'Moments that feel right', hint: 'For example: when friends use my new name.' },
+          { id: 'wrong', label: 'Moments that feel wrong or uncomfortable', hint: 'For example: when I have to play a role at work.' },
+          { id: 'values', label: 'What matters to me', options: ['Honesty', 'Freedom', 'Family', 'Belonging', 'Safety', 'Creativity', 'Faith', 'Kindness'] },
+          { id: 'step', label: 'One small, safe step', hint: 'For example: read one book by someone with a similar experience.' },
+        ],
+        saveLabel: 'Save',
+      }}
+    />
+  );
+}
+
+/** Coming out: plan who to tell, safely and on your terms. */
+export function ComingOutPlan() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'coming_out_plan',
+        title: 'Telling someone who I am',
+        summary: 'Plan whether, who and how to tell someone about your sexuality or gender, with your safety first. You never have to tell anyone.',
+        howTo: [
+          'Choose who you are thinking of telling.',
+          'Check your safety.',
+          'Choose how, and write what you might say.',
+          'Plan your support for afterwards.',
+        ],
+        fields: [
+          { id: 'who', label: 'Who I am thinking of telling', options: ['A friend', 'A sibling', 'A parent', 'A partner', 'Someone at work', 'Not sure yet'] },
+          { id: 'safe', label: 'Is it safe?', options: ['Yes, I think so', 'I am not sure', 'I depend on them for housing or money', 'They might react badly', 'I need a back-up plan'] },
+          { id: 'how', label: 'How I might tell them', options: ['Face to face', 'In a letter or message', 'With a friend there', 'Casually, in conversation'] },
+          { id: 'say', label: 'What I might say', hint: 'For example: I trust you, and I want you to know I am bisexual. I would love your support.' },
+          { id: 'support', label: 'Who I will talk to afterwards', hint: 'For example: my best friend, or an LGBTQ+ helpline.' },
+        ],
+        saveLabel: 'Save my plan',
+      }}
+    />
+  );
+}
+
+/** Faith: reflect on beliefs, doubts and what you want to keep. */
+export function FaithValues() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'faith_values',
+        title: 'Faith and values',
+        summary: 'Reflect on your faith or beliefs, the questions you are carrying, and what you want to keep whatever your path.',
+        howTo: [
+          'Name what you are struggling with.',
+          'Write the question you keep returning to.',
+          'Notice what still brings meaning.',
+          'Choose who you could talk to.',
+        ],
+        fields: [
+          { id: 'struggle', label: 'What I am struggling with', options: ['Doubt', 'Feeling far from God', 'Guilt or fear', 'Conflict with my community', 'Faith and my identity', 'Leaving my faith', 'Harm I experienced'] },
+          { id: 'question', label: 'The question I keep returning to', hint: 'For example: how could a loving God let this happen?' },
+          { id: 'meaning', label: 'What still brings meaning', options: ['Prayer or meditation', 'Community', 'Music', 'Nature', 'Helping others', 'Family traditions'] },
+          { id: 'talk', label: 'Who I could talk to', options: ['A faith leader', 'A chaplain', 'A friend', 'A therapist', 'Someone outside my community'] },
+        ],
+        saveLabel: 'Save',
+      }}
+    />
+  );
+}
+
+/** Bicultural identity: name the tension and what you want to keep. */
+export function BetweenCultures() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'between_cultures',
+        title: 'Between two cultures',
+        summary: 'Name the expectations pulling you in different directions, and what you want to keep from each part of who you are.',
+        howTo: [
+          'Name the expectations you feel.',
+          'Notice where they pull against each other.',
+          'Choose what you want to keep.',
+          'Decide one conversation or step.',
+        ],
+        fields: [
+          { id: 'expect', label: 'Expectations I feel', options: ['Career', 'Marriage or relationships', 'Religion', 'Living at home', 'Language', 'How I dress or behave', 'Success and achievement'] },
+          { id: 'pull', label: 'Where they pull against each other', hint: 'For example: my parents expect me to study medicine; I want to do design.' },
+          { id: 'keep', label: 'What I want to keep from each culture', hint: 'For example: family meals and our language; independence in my career.' },
+          { id: 'step', label: 'One conversation or step', hint: 'For example: talk to my mum about why this matters to me.' },
+        ],
+        saveLabel: 'Save',
+      }}
+    />
+  );
+}
+
+/** Racism: process an experience and decide what you need. */
+export function AfterRacism() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'after_racism',
+        title: 'After a racist experience',
+        summary: 'Write down what happened, how it affected you and what you need, so you can decide how to respond and look after yourself.',
+        howTo: [
+          'Write what happened, in your words.',
+          'Name how it affected you.',
+          'Choose how you want to respond.',
+          'Choose something to restore you.',
+        ],
+        fields: [
+          { id: 'what', label: 'What happened', hint: 'Write it as you remember it. Your experience is valid.' },
+          { id: 'felt', label: 'How it affected me', options: ['Angry', 'Hurt', 'Shocked', 'Afraid', 'Exhausted', 'Doubting myself', 'Numb'] },
+          { id: 'respond', label: 'How I want to respond', options: ['Talk to someone who understands', 'Report it', 'Raise it at work', 'Keep a record', 'Get legal advice', 'Not engage, and protect my energy'] },
+          { id: 'restore', label: 'Something to restore me', hint: 'For example: time with friends, music, rest, being with my community.' },
+        ],
+        saveLabel: 'Save',
+      }}
+    />
+  );
+}
