@@ -1149,3 +1149,55 @@ export function CycleMoodDiary() {
     />
   );
 }
+
+/** Bipolar disorder and psychosis: a relapse signature and action plan. */
+export function EarlyWarningSigns() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'early_warning_signs',
+        title: 'My early warning signs',
+        summary: 'Map the early signs that you may be becoming unwell, and agree what you and people you trust will do. Share it with your care team.',
+        howTo: [
+          'Choose your early signs.',
+          'Note what tends to trigger them.',
+          'Plan what you will do.',
+          'Name who to contact.',
+        ],
+        fields: [
+          { id: 'signs', label: 'My early signs', options: ['Sleeping much less', 'Sleeping much more', 'Racing thoughts', 'Talking fast', 'Spending more', 'Feeling suspicious', 'Withdrawing from people', 'Hearing or seeing things', 'Feeling hopeless'] },
+          { id: 'triggers', label: 'What tends to set them off', options: ['Lost sleep', 'Stress', 'Alcohol or drugs', 'Missing medication', 'Big life changes', 'Conflict'] },
+          { id: 'do', label: 'What I will do', options: ['Protect my sleep', 'Contact my care team', 'Reduce plans', 'Avoid alcohol and drugs', 'Take medication as agreed', 'Tell someone I trust'] },
+          { id: 'contact', label: 'Who to contact, and their number', hint: 'For example: my care coordinator, my sister, the crisis line.' },
+        ],
+        saveLabel: 'Save my plan',
+      }}
+    />
+  );
+}
+
+/** Self-harm: a plan for when the urge comes, always with human contact. */
+export function UrgePlan() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'urge_plan',
+        title: 'When the urge comes',
+        summary: 'Plan what you will try and who you will contact when the urge to hurt yourself comes. If you are in danger now, use Get help now.',
+        howTo: [
+          'Name what usually comes before the urge.',
+          'Choose things to try instead.',
+          'Choose who you will contact.',
+          'Write a reminder to yourself.',
+        ],
+        fields: [
+          { id: 'before', label: 'What usually comes before the urge', options: ['Feeling overwhelmed', 'Feeling numb', 'Anger', 'Shame', 'Feeling rejected', 'Being alone at night', 'Arguments'] },
+          { id: 'try', label: 'Things I will try instead', options: ['Wait 15 minutes', 'Hold ice or take a cold shower', 'Intense exercise', 'Write or draw', 'Go somewhere with people', 'Soothing music', 'Put things out of reach'] },
+          { id: 'contact', label: 'Who I will contact', hint: 'For example: my friend Sam, my mum, a helpline. Add their numbers.' },
+          { id: 'reminder', label: 'A reminder to myself', hint: 'For example: this feeling will pass. I deserve care, not pain.' },
+        ],
+        saveLabel: 'Save my plan',
+      }}
+    />
+  );
+}

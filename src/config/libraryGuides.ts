@@ -11,7 +11,8 @@ import { CLINICAL_GUIDES_7 } from './libraryGuidesClinical7';
 import { CLINICAL_GUIDES_8, EATING_REWRITES } from './libraryGuidesClinical8';
 import { CLINICAL_GUIDES_9, IDENTITY_REWRITES } from './libraryGuidesClinical9';
 import { CLINICAL_GUIDES_10, HEALTH_REWRITES } from './libraryGuidesClinical10';
-const CLINICAL_GUIDES = [...CLINICAL_1, ...CLINICAL_GUIDES_2, ...CLINICAL_GUIDES_3, ...CLINICAL_GUIDES_4, ...CLINICAL_GUIDES_5, ...CLINICAL_GUIDES_6, ...CLINICAL_GUIDES_7, ...CLINICAL_GUIDES_8, ...CLINICAL_GUIDES_9, ...CLINICAL_GUIDES_10];
+import { CLINICAL_GUIDES_11 } from './libraryGuidesClinical11';
+const CLINICAL_GUIDES = [...CLINICAL_1, ...CLINICAL_GUIDES_2, ...CLINICAL_GUIDES_3, ...CLINICAL_GUIDES_4, ...CLINICAL_GUIDES_5, ...CLINICAL_GUIDES_6, ...CLINICAL_GUIDES_7, ...CLINICAL_GUIDES_8, ...CLINICAL_GUIDES_9, ...CLINICAL_GUIDES_10, ...CLINICAL_GUIDES_11];
 const GUIDE_REWRITES = { ...BASE_REWRITES, ...ANXIETY_REWRITES, ...FAMILY_REWRITES, ...EATING_REWRITES, ...IDENTITY_REWRITES, ...HEALTH_REWRITES };
 /**
  * Library reading guides. Plain-English summaries of well-established
@@ -97,6 +98,8 @@ export const LIBRARY_SUBTOPICS: Partial<Record<LibraryGuideCategory, string[]>> 
   'addiction-and-recovery': ['Alcohol and drugs', 'Gambling', 'Screens and gaming', 'Sex and porn', 'Recovery', 'Family and friends'],
   neurodivergence: ['ADHD', 'Autism', 'Both and more', 'Learning differences', 'Everyday life'],
   parenting: ['Becoming a parent', 'Parenting stress', 'Separation and new families', 'Caring for others'],
+  mood: ['Low mood and depression', 'Bipolar and mood swings', 'Psychosis and unusual experiences'],
+  emotions: ['Intense emotions', 'Self-harm'],
   'life-transitions': ['Big changes', 'Health and the body'],
   'identity-and-meaning': ['Who you are', 'Gender and sexuality', 'Faith and meaning', 'Culture and race'],
   'body-image-and-eating': ['Body image', 'Food and feelings', 'Eating disorders', 'Supporting someone'],
