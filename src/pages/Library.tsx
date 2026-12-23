@@ -5,8 +5,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Bookmark, Check, BookmarkCheck, BookOpen, ChevronDown, Clock, History, MessageCircle, Zap } from 'lucide-react';
 import type { LibraryGuideCategory } from '@/config/libraryGuides';
-import { LIBRARY_LIST, PHRASE_LIST, TOPIC_LIST, WELLBEING_AREAS, type GuideListing } from '@/config/libraryLists';
-import { LIBRARY_SUBTOPICS } from '@/config/librarySubtopics';
+import { LIBRARY_LIST, PHRASE_LIST, SUBTOPICS, TOPIC_LIST, WELLBEING_AREAS, type GuideListing } from '@/config/libraryLists';
 import { tookOverBakedGuide } from '@/lib/bakedGuide';
 import { loadAllGuideText, useGuideText, type GuideText } from '@/lib/guideText';
 import { ListenToGuide } from '@/components/library/ListenToGuide';
@@ -306,7 +305,7 @@ export default function Library() {
 
   const selectedCategory = activeArea?.category ?? activeCategory;
   const visibleGuides = selectedCategory ? guidesInCategory(selectedCategory).filter(item => !item.id.startsWith('wellbeing-')) : [];
-  const subtopics = selectedCategory ? LIBRARY_SUBTOPICS[selectedCategory] : undefined;
+  const subtopics = selectedCategory ? SUBTOPICS[selectedCategory] : undefined;
   const guideGroups: { heading?: string; guides: GuideListing[] }[] = selectedCategory
     ? subtopics
       ? [...subtopics.map((h) => ({ heading: h, guides: visibleGuides.filter((g) => subtopicFor(g, selectedCategory) === h) })), { heading: 'More in this area', guides: visibleGuides.filter(g => !subtopics.includes(subtopicFor(g, selectedCategory) ?? '')) }].filter((grp) => grp.guides.length > 0)

@@ -1,8 +1,12 @@
 import "../_shared/admin-only-delivery.ts";
+import { deliverDuringPause } from "../_shared/quiet-mode.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { isEmailSuppressed } from "../_shared/suppressed-emails.ts";
+
+// About the account itself, so it is sent even while notifications are paused.
+deliverDuringPause();
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",

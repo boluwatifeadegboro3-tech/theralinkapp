@@ -722,6 +722,13 @@
       "when": 1797988028417,
       "tag": "0102_ten_new_daily_practices",
       "breakpoints": true
+    },
+    {
+      "idx": 103,
+      "version": "7",
+      "when": 1797989652886,
+      "tag": "0103_read_only_shared_check_ins_and_privacy_hygiene",
+      "breakpoints": true
     }
   ]
 }

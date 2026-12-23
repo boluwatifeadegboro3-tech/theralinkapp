@@ -5,7 +5,7 @@
  * finishedLists in vite.config.ts); src/lib/guideText.ts fetches one read's
  * text when it is opened.
  */
-import { LIBRARY_GUIDES, TOOL_ID_TO_GUIDE, type LibraryGuide } from './libraryGuides';
+import { LIBRARY_GUIDES, LIBRARY_SUBTOPICS, TOOL_ID_TO_GUIDE, type LibraryGuide } from './libraryGuides';
 import { SEARCH_PHRASE_GUIDES } from './searchPhraseGuides';
 import { HUMAN_WELLBEING_MAP, WELLBEING_TOPIC_GUIDES } from './humanWellbeingMap';
 
@@ -20,6 +20,9 @@ const listing = ({ sections: _sections, references, faq: _faq, talkPrompt: _talk
 export const LIBRARY_LIST: GuideListing[] = LIBRARY_GUIDES.map(listing);
 export const PHRASE_LIST: GuideListing[] = SEARCH_PHRASE_GUIDES.map(listing);
 export const TOPIC_LIST: GuideListing[] = WELLBEING_TOPIC_GUIDES.map(listing);
+
+/** Ordered subtopics for categories that group their reads. */
+export const SUBTOPICS = LIBRARY_SUBTOPICS;
 
 export const WELLBEING_AREAS = HUMAN_WELLBEING_MAP.map(({ id, title, category, topics }) => ({
   id, title, category, topics: topics.map((topic) => topic.title),

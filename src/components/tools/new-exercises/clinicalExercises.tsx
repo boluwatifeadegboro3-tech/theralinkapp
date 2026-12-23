@@ -1071,3 +1071,81 @@ export function AfterRacism() {
     />
   );
 }
+
+/** Chronic pain and fatigue: pace activity to break boom and bust. */
+export function PacingPlan() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'pacing_plan',
+        title: 'Pacing my energy',
+        summary: 'Plan a steady amount of activity each day, with breaks before you need them, so good days do not turn into crashes.',
+        howTo: [
+          'Notice your boom and bust pattern.',
+          'Choose activities to break into smaller pieces.',
+          'Plan breaks before pain or tiredness build.',
+          'Choose a small, steady starting point.',
+        ],
+        fields: [
+          { id: 'pattern', label: 'My pattern on good days', options: ['I do everything at once', 'I catch up on chores', 'I skip breaks', 'I say yes to everything', 'I pay for it later'] },
+          { id: 'activities', label: 'Activities I will break into smaller pieces', hint: 'For example: housework in 15-minute chunks across the day.' },
+          { id: 'breaks', label: 'How I will take breaks', options: ['Set a timer', 'Rest before I need to', 'Change position', 'Short lie down', 'Relaxation or breathing'] },
+          { id: 'start', label: 'My steady starting point', hint: 'For example: a 10-minute walk every day, good day or bad, for two weeks.' },
+        ],
+        saveLabel: 'Save my plan',
+      }}
+    />
+  );
+}
+
+/** Long-term illness: make room for illness and keep hold of what matters (ACT). */
+export function LivingWithIllness() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'living_with_illness',
+        title: 'Living alongside illness',
+        summary: 'Name what your condition has taken and what it asks of you, and choose how to keep hold of what matters most.',
+        howTo: [
+          'Name what feels hardest right now.',
+          'Notice what you can and cannot control.',
+          'Choose what matters most to you.',
+          'Pick one small way to do some of it.',
+        ],
+        fields: [
+          { id: 'hardest', label: 'What feels hardest right now', options: ['Symptoms', 'Fatigue', 'Appointments and treatment', 'Uncertainty', 'Not being understood', 'What I have lost', 'Work or money'] },
+          { id: 'control', label: 'What I can influence', options: ['Sleep', 'Pacing', 'Asking for help', 'Questions for my team', 'How I speak to myself', 'Time with people'] },
+          { id: 'matters', label: 'What matters most to me', options: ['Family', 'Friends', 'Work', 'Creativity', 'Faith', 'Being outdoors', 'Learning', 'Helping others'] },
+          { id: 'step', label: 'One small, adapted way to do some of it', hint: 'For example: a short video call with a friend instead of going out.' },
+        ],
+        saveLabel: 'Save',
+      }}
+    />
+  );
+}
+
+/** PMDD and perimenopause: track mood with the cycle to share with a doctor. */
+export function CycleMoodDiary() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'cycle_mood_diary',
+        title: 'Cycle and mood diary',
+        summary: 'Note your mood and symptoms alongside your cycle, so you can spot patterns and share them with your doctor. Save one entry a day for at least two cycles.',
+        howTo: [
+          'Note where you are in your cycle.',
+          'Choose how you feel today.',
+          'Note body symptoms and sleep.',
+          'Add anything else that stood out.',
+        ],
+        fields: [
+          { id: 'cycle', label: 'Where I am in my cycle', options: ['Period', 'Week after my period', 'Middle of my cycle', 'Week before my period', 'Periods irregular', 'Periods have stopped'] },
+          { id: 'mood', label: 'How I feel today', options: ['Calm', 'Low', 'Anxious', 'Irritable', 'Tearful', 'Hopeless', 'Overwhelmed', 'Foggy'] },
+          { id: 'body', label: 'Body and sleep', options: ['Hot flushes', 'Night sweats', 'Poor sleep', 'Bloating', 'Headache', 'Very tired', 'Sore breasts'] },
+          { id: 'notes', label: 'Anything else that stood out', hint: 'For example: snapped at my partner, cried at work, felt like myself again.' },
+        ],
+        saveLabel: 'Save today',
+      }}
+    />
+  );
+}
