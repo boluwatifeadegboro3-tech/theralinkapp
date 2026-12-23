@@ -188,6 +188,7 @@ export function ThoughtChallenger() {
                   key={e}
                   variant={emotion === e ? 'default' : 'outline'}
                   className="cursor-pointer"
+                  aria-pressed={emotion === e}
                   onClick={() => setEmotion(e)}
                 >
                   {e}

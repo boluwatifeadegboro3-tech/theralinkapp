@@ -1,3 +1,4 @@
+import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { notifySaved } from '@/lib/notifySaved';
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -99,6 +100,7 @@ export function InnerCriticTranslator() {
       setTranslation('');
       setCurrentPromptIndex(0);
     },
+    onError: () => notifySaveFailed(),
   });
 
   const deleteTranslation = useMutation({
@@ -114,6 +116,7 @@ export function InnerCriticTranslator() {
       queryClient.invalidateQueries({ queryKey: ['inner-critic-translations'] });
       toast({ title: t('innerCriticTranslator.toastDeletedTitle'), description: t('innerCriticTranslator.toastDeletedDescription') });
     },
+    onError: () => notifySaveFailed(),
   });
 
   const cyclePrompt = () => {

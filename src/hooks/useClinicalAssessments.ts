@@ -302,6 +302,15 @@ const SEVERITY_EXPLANATIONS: Record<AssessmentType, Partial<Record<SeverityLevel
   },
 };
 
+/** The question in each check-up that asks about hurting yourself (position in the list). */
+const SELF_HARM_QUESTION: Partial<Record<AssessmentType, number>> = { phq9: 8, core10: 7 };
+export const isSelfHarmQuestion = (type: AssessmentType, index: number) => SELF_HARM_QUESTION[type] === index;
+/** Any answer above "not at all" counts, however low the total score is. */
+export function reportsSelfHarm(type: AssessmentType, responses: number[]): boolean {
+  const index = SELF_HARM_QUESTION[type];
+  return index !== undefined && (responses[index] ?? 0) > 0;
+}
+
 /** A plain-English sentence for what this score/severity actually means — the
  * results screen otherwise shows only a number and a clinical-sounding label
  * ("Moderate · 12/27"), which tells most people nothing on its own. */

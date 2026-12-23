@@ -1,3 +1,4 @@
+import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { BrandLoader } from '@/components/BrandLoader';
 import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect } from 'react';
@@ -69,11 +70,12 @@ export function RelapsePreventionPlan() {
 
   async function savePlan() {
     if (!user) return;
-    await saveToolEntry({
+    const { error } = await saveToolEntry({
       userId: user.id,
       toolType: 'relapse_prevention',
       entryData: plan,
     });
+    if (error) { notifySaveFailed(); return; }
     notifySaved(t('relapsePreventionPlan.toastSavedTitle', 'Plan saved'));
   }
 

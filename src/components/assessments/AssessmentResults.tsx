@@ -14,7 +14,14 @@ import {
   getDASS21Subscores,
   getDASS21SubscoreSeverity,
   getSeverityExplanation,
+  reportsSelfHarm,
 } from '@/hooks/useClinicalAssessments';
+
+import { CrisisSupport } from '@/components/shared/CrisisSupport';
+import { Link } from 'react-router-dom';
+import { useAuth } from '@/lib/auth';
+import { useCrisisCountry } from '@/hooks/useCrisisCountry';
+import { toCountryCode } from '@/lib/crisisDirectory';
 
 interface AssessmentResultsProps {
   assessment: ClinicalAssessment;
@@ -46,6 +53,9 @@ export function AssessmentResults({
 }: AssessmentResultsProps) {
   const { t } = useTranslation('assessments');
   const info = getAssessmentInfo(t, assessment.assessment_type);
+  const selfHarm = reportsSelfHarm(assessment.assessment_type, assessment.responses);
+  const { profile } = useAuth();
+  const { country, setCountry } = useCrisisCountry();
   const isWho5 = assessment.assessment_type === 'who5';
   const isDASS21 = assessment.assessment_type === 'dass21';
   const isCORE10 = assessment.assessment_type === 'core10';
@@ -78,6 +88,8 @@ export function AssessmentResults({
 
   const getRecommendations = () => {
     const recommendations = [];
+    // "Carry on as you are" must never sit under an answer about hurting yourself.
+    if (selfHarm) return [{ icon: AlertCircle, text: t('recommendations.crisisLineNotice'), color: 'text-red-600' }];
     if (isWho5) {
       if (assessment.severity === 'minimal') {
         recommendations.push({ icon: CheckCircle, text: t('recommendations.who5Good'), color: 'text-green-600' });
@@ -110,10 +122,13 @@ export function AssessmentResults({
       return recommendations;
     }
     if (isCORE10) {
-      const mean = assessment.total_score / 10;
-      if (mean <= 1.0) {
+      // Same bands as the result shown above, so the two never disagree.
+      if (assessment.severity === 'minimal') {
         recommendations.push({ icon: CheckCircle, text: t('recommendations.core10Healthy'), color: 'text-green-600' });
-      } else if (mean <= 1.9) {
+      } else if (assessment.severity === 'mild') {
+        recommendations.push({ icon: Info, text: t('recommendations.phqGadMildA'), color: 'text-yellow-600' });
+        recommendations.push({ icon: Info, text: t('recommendations.phqGadMildB'), color: 'text-yellow-600' });
+      } else if (assessment.severity === 'moderate') {
         recommendations.push({ icon: Info, text: t('recommendations.core10Moderate'), color: 'text-yellow-600' });
       } else {
         recommendations.push({ icon: AlertCircle, text: t('recommendations.core10SevereA'), color: 'text-red-600' });
@@ -141,22 +156,31 @@ export function AssessmentResults({
     <Card className="rounded-3xl border-card-border/70 shadow-none">
       <CardHeader className="items-center pt-8 text-center">
         <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-          {t('results.resultsTitle', { name: info.name })}
+          {t('results.title')}
         </p>
         <CardTitle className="mt-3 font-display text-[44px] font-normal leading-none text-forest">
           {getSeverityLabel(t, assessment.severity, isWho5)}
         </CardTitle>
         <CardDescription className="mt-3">
-          {t('results.completed', { date: format(new Date(assessment.created_at), 'MMMM d, yyyy') })}
+          {format(new Date(assessment.created_at), 'd MMMM yyyy')}
         </CardDescription>
         {onRetake && (
           <Button variant="outline" size="sm" className="mt-4 rounded-full" onClick={onRetake}>
-            {t('results.retake')}
+            {t('retake')}
           </Button>
         )}
       </CardHeader>
 
       <CardContent className="space-y-6">
+        {/* Comes before the score: a low total must never hide this answer. */}
+        {selfHarm && (
+          <section aria-labelledby="self-harm-help" className="space-y-3 rounded-2xl border border-rust/25 bg-rust/[0.07] p-4">
+            <h3 id="self-harm-help" className="font-display text-[22px] leading-tight text-foreground">{t('results.selfHarmTitle', 'You told us you have had thoughts of hurting yourself')}</h3>
+            <p className="text-[15px] leading-relaxed text-foreground/85">{t('results.selfHarmBody', 'Thank you for being honest. You deserve support with this, whatever your score says. Please talk to someone today. If you might act on these thoughts, call emergency services now.')}</p>
+            <CrisisSupport compact hideDisclaimer country={country ?? toCountryCode(profile?.country)} onCountryChange={setCountry} />
+            <Link to="/get-help" className="inline-flex min-h-11 items-center text-[15px] font-semibold text-foreground underline underline-offset-4">{t('results.selfHarmPlan', 'Open crisis help and my safety plan')}</Link>
+          </section>
+        )}
         {/* Score display */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
@@ -182,7 +206,7 @@ export function AssessmentResults({
               )}
             </div>
           </div>
-          <Progress value={scorePercentage} className="h-3 bg-muted [&>div]:bg-forest" />
+          <Progress aria-label={t('results.yourScore')} value={scorePercentage} className="h-3 bg-muted [&>div]:bg-forest" />
           <div className="flex justify-between text-xs text-muted-foreground">
             {isWho5 ? (
               <><span>{t('trend.zoneLow')}</span><span>{t('trend.zoneModerate')}</span><span>{t('trend.zoneGood')}</span></>
