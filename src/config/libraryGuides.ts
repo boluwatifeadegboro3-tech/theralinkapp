@@ -9,8 +9,9 @@ import { CLINICAL_GUIDES_5, FAMILY_REWRITES } from './libraryGuidesClinical5';
 import { CLINICAL_GUIDES_6 } from './libraryGuidesClinical6';
 import { CLINICAL_GUIDES_7 } from './libraryGuidesClinical7';
 import { CLINICAL_GUIDES_8, EATING_REWRITES } from './libraryGuidesClinical8';
-const CLINICAL_GUIDES = [...CLINICAL_1, ...CLINICAL_GUIDES_2, ...CLINICAL_GUIDES_3, ...CLINICAL_GUIDES_4, ...CLINICAL_GUIDES_5, ...CLINICAL_GUIDES_6, ...CLINICAL_GUIDES_7, ...CLINICAL_GUIDES_8];
-const GUIDE_REWRITES = { ...BASE_REWRITES, ...ANXIETY_REWRITES, ...FAMILY_REWRITES, ...EATING_REWRITES };
+import { CLINICAL_GUIDES_9, IDENTITY_REWRITES } from './libraryGuidesClinical9';
+const CLINICAL_GUIDES = [...CLINICAL_1, ...CLINICAL_GUIDES_2, ...CLINICAL_GUIDES_3, ...CLINICAL_GUIDES_4, ...CLINICAL_GUIDES_5, ...CLINICAL_GUIDES_6, ...CLINICAL_GUIDES_7, ...CLINICAL_GUIDES_8, ...CLINICAL_GUIDES_9];
+const GUIDE_REWRITES = { ...BASE_REWRITES, ...ANXIETY_REWRITES, ...FAMILY_REWRITES, ...EATING_REWRITES, ...IDENTITY_REWRITES };
 /**
  * Library reading guides. Plain-English summaries of well-established
  * psychological ideas, each with the published sources they draw on and a
@@ -95,6 +96,7 @@ export const LIBRARY_SUBTOPICS: Partial<Record<LibraryGuideCategory, string[]>> 
   'addiction-and-recovery': ['Alcohol and drugs', 'Gambling', 'Screens and gaming', 'Sex and porn', 'Recovery', 'Family and friends'],
   neurodivergence: ['ADHD', 'Autism', 'Both and more', 'Learning differences', 'Everyday life'],
   parenting: ['Becoming a parent', 'Parenting stress', 'Separation and new families', 'Caring for others'],
+  'identity-and-meaning': ['Who you are', 'Gender and sexuality', 'Faith and meaning', 'Culture and race'],
   'body-image-and-eating': ['Body image', 'Food and feelings', 'Eating disorders', 'Supporting someone'],
   'pressure-and-overload': [
     'Overwhelm and too much to do',
