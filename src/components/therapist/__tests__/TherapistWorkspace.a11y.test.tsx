@@ -25,7 +25,7 @@ vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     rpc: (fn: string) => Promise.resolve({ data: fn === "count_new_shared_entries_for_therapist" ? 3 : null, error: null }),
     from: () => ({
-      select: () => ({ eq: () => ({ eq: () => ({ single: () => Promise.resolve({ data: { settings: { goals: [], milestones: [] } }, error: null }) }) }) }),
+      select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: { details: { goals: [], milestones: [] } }, error: null }) }) }),
       update: () => ({ eq: () => ({ eq: () => Promise.resolve({ data: null, error: null }) }) }),
     }),
   },

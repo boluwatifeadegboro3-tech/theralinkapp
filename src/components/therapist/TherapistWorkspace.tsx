@@ -37,6 +37,7 @@ import workspacePhoto from '@/assets/therapist-workspace-hero.webp';
 import { PerClientMessagingToggle } from './PerClientMessagingToggle';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { useLoadAttempt } from '@/hooks/useLoadAttempt';
+import { loadClientPrivateDetails, saveClientPrivateDetails } from '@/lib/clientPrivateDetails';
 
 interface Goal {
   id: string;
@@ -191,26 +192,16 @@ export function TherapistWorkspace({
     if (!selectedTCId || !user) return;
     let cancelled = false;
     const load = async () => {
-      const { data, error } = await supabase
-        .from('therapist_clients')
-        .select('settings')
-        .eq('id', selectedTCId)
-        .eq('therapist_user_id', user.id)
-        .single();
+      const { details, error } = await loadClientPrivateDetails(selectedTCId);
       if (cancelled) return;
       setWorkspaceFailed(!!error);
-      if (data?.settings && typeof data.settings === 'object' && !Array.isArray(data.settings)) {
-        const s = data.settings as Record<string, unknown>;
-        setWorkspace({
-          goals: (s.goals as Goal[]) || [],
-          milestones: (s.milestones as string[]) || [],
-          observations: (s.observations as string) || '',
-        });
-        setHadObservations(typeof s.observations === 'string' && s.observations.trim().length > 0);
-      } else {
-        setWorkspace({ goals: [], milestones: [], observations: '' });
-        setHadObservations(false);
-      }
+      if (error) return;
+      setWorkspace({
+        goals: (details.goals as Goal[]) || [],
+        milestones: (details.milestones as string[]) || [],
+        observations: (details.observations as string) || '',
+      });
+      setHadObservations(typeof details.observations === 'string' && details.observations.trim().length > 0);
     };
     // One client's private notes must never stay on screen under another's name.
     // eslint-disable-next-line react-hooks/set-state-in-effect -- clears the previous client's notes the moment the client changes, before theirs are fetched
@@ -227,25 +218,7 @@ export function TherapistWorkspace({
       return false;
     }
     setSaving(true);
-    // The same column also holds the name this therapist gave the client, so
-    // only the workspace's own parts are replaced.
-    const { data: current, error: readError } = await supabase
-      .from('therapist_clients')
-      .select('settings')
-      .eq('id', selectedTCId)
-      .eq('therapist_user_id', user.id)
-      .single();
-    if (readError) {
-      setSaving(false);
-      toast({ title: t('common.error'), description: t('common.couldNotSaveWorkspace'), variant: 'destructive' });
-      return false;
-    }
-    const kept = current?.settings && typeof current.settings === 'object' && !Array.isArray(current.settings) ? current.settings : {};
-    const { error } = await supabase
-      .from('therapist_clients')
-      .update({ settings: { ...kept, ...updated } as unknown as import('@/integrations/supabase/types').Json })
-      .eq('id', selectedTCId)
-      .eq('therapist_user_id', user.id);
+    const { error } = await saveClientPrivateDetails(selectedTCId, { ...updated });
     setSaving(false);
     if (error) {
       toast({ title: t('common.error'), description: t('common.couldNotSaveWorkspace'), variant: 'destructive' });

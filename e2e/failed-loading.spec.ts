@@ -94,7 +94,11 @@ const CASELOAD: TableRows = {
   therapist_clients: [{
     id: 'connection-1', therapist_user_id: 'e2e-failed-therapist', client_user_id: 'client-1', external_client_id: null,
     status: 'active', connected_at: now, invited_at: now, is_demo: false, is_locked_by_billing: false,
-    settings: { custom_label: 'Sam from Tuesdays', milestones: ['Slept through the night', 'Called a friend'], observations: 'Private words' },
+    settings: { invited_by_client: true },
+  }],
+  therapist_client_private_details: [{
+    therapist_client_id: 'connection-1',
+    details: { custom_label: 'Sam from Tuesdays', milestones: ['Slept through the night', 'Called a friend'], observations: 'Private words' },
   }],
 };
 
@@ -120,14 +124,27 @@ test('an outage does not tell a therapist they have lost access to a client', as
   await expect(page.getByText(/access denied/i)).toHaveCount(0);
 });
 
-test("editing a client's milestones keeps the name and notes stored with them", async ({ page }) => {
+test("a therapist's private notes are never written where the client can read them", async ({ page }) => {
+  const exposed: string[] = [];
+  page.on('request', (r) => { if (r.method() !== 'GET' && r.url().includes('/rest/v1/therapist_clients')) exposed.push(r.postData() ?? ''); });
   await open(page, 'therapist', '/therapist?tab=workspace&client=client-1&wtab=plan', [], CASELOAD);
-  const saved = page.waitForRequest((r) => r.method() === 'PATCH' && r.url().includes('/rest/v1/therapist_clients'));
+  const saved = page.waitForRequest((r) => r.url().includes('/rpc/save_therapist_client_private_details'));
   const skip = page.getByRole('button', { name: /skip tour/i });
   await page.addLocatorHandler(skip, async () => { await skip.click(); });
-  await page.locator('summary', { hasText: /milestones/i }).click({ timeout: 20000 });
+  await expect(page.getByText('Sam from Tuesdays').first()).toBeVisible({ timeout: 20000 });
+  await page.locator('summary', { hasText: /milestones/i }).click();
   await page.getByRole('button', { name: /Slept through the night/ }).click();
-  expect((await saved).postDataJSON()).toEqual({
-    settings: expect.objectContaining({ custom_label: 'Sam from Tuesdays', milestones: ['Called a friend'], observations: 'Private words' }),
+  expect((await saved).postDataJSON()).toMatchObject({
+    p_therapist_client_id: 'connection-1',
+    p_changes: { milestones: ['Called a friend'], observations: 'Private words' },
   });
+  expect(exposed.join()).not.toContain('Private words');
+});
+
+test('private notes that did not load say so', async ({ page }) => {
+  await open(page, 'therapist', '/therapist?tab=workspace&client=client-1&wtab=plan', ['therapist_client_private_details'], CASELOAD);
+  const skip = page.getByRole('button', { name: /skip tour/i });
+  await page.addLocatorHandler(skip, async () => { await skip.click(); });
+  await expect(failed(page)).toBeVisible({ timeout: 20000 });
+  await expect(page.getByText('Private words')).toHaveCount(0);
 });

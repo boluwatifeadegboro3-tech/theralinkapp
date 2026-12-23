@@ -51,6 +51,7 @@ import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
 import { shareWithClients, type ShareWithClientInput } from '@/lib/shareWithClient';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
+import { loadAllClientPrivateDetails, withPrivateDetails } from '@/lib/clientPrivateDetails';
 
 const CONSOLE_VIEWS: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'sessions', 'messages', 'workspace', 'saved', 'insights', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
 
@@ -312,7 +313,8 @@ export default function Therapist() {
     // These five don't depend on each other — run them together instead of
     // one after another (was a strictly sequential waterfall on every load).
     const [
-      { data: clientsData, error: clientsError },
+      { data: clientRows, error: clientsError },
+      privateDetails,
       { data: invitesData },
       { data: assignmentsData },
       { data: tracksData },
@@ -326,6 +328,7 @@ export default function Therapist() {
         .select('id, client_user_id, external_client_id, status, connected_at, invited_at, settings, is_locked_by_billing, is_demo')
         .eq('therapist_user_id', user.id)
         .order('connected_at', { ascending: false, nullsFirst: false }),
+      loadAllClientPrivateDetails(),
       supabase
         .from('client_invitations')
         .select('id, invited_email, status, expires_at, created_at, message, token')
@@ -360,6 +363,10 @@ export default function Therapist() {
 
     // A failed read must not tell a therapist with clients to add their first one.
     if (clientsError) throw clientsError;
+    const clientsData = clientRows?.map((c) => ({
+      ...c,
+      settings: withPrivateDetails(c.settings, privateDetails.byConnection.get(c.id)) as typeof c.settings,
+    }));
     setLoadFailed(false);
 
     setPendingInvitations(invitesData ?? []);
@@ -444,7 +451,7 @@ export default function Therapist() {
           : Promise.resolve({ data: [] as BatchAssignmentRow[] }),
       ]);
 
-      setDetailsMissing([profilesResult, checkInsResult, flagsResult, assignmentsResult].some((r) => !!(r as { error?: unknown }).error));
+      setDetailsMissing([privateDetails, profilesResult, checkInsResult, flagsResult, assignmentsResult].some((r) => !!(r as { error?: unknown }).error));
       const profileById = new Map<string, BatchProfileRow>((profilesResult.data ?? []).map((p) => [p.id, p]));
       const checkInsByClientId = new Map<string, BatchCheckInRow[]>();
       for (const row of checkInsResult.data ?? []) {
