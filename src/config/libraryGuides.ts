@@ -1477,7 +1477,7 @@ for (const guide of LIBRARY_GUIDES) {
  * around. Derived from tryIt.to rather than duplicated as a second map, so
  * the two links can never point at different things.
  */
-const TOOL_ID_TO_GUIDE = new Map<string, LibraryGuide>();
+export const TOOL_ID_TO_GUIDE = new Map<string, LibraryGuide>();
 // Short reads added later link to existing exercises; they never take over an
 // exercise's "related read", which stays with the guide written for it.
 const LATER_SHORT_READS = new Set([

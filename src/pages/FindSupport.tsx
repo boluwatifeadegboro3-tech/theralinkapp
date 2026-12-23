@@ -185,7 +185,6 @@ function RequestDialog({
 
 export default function FindSupport() {
   const { t } = useTranslation('therapist');
-  const { toast } = useToast();
   usePageMeta({
     title: t('findSupportPage.metaTitle'),
     description: t('findSupportPage.metaDescription'),
@@ -193,6 +192,8 @@ export default function FindSupport() {
 
   const [therapists, setTherapists] = useState<DiscoverableTherapist[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [requestOpen, setRequestOpen] = useState(false);
   const [active] = useState<DiscoverableTherapist | null>(null);
 
@@ -205,14 +206,14 @@ export default function FindSupport() {
         setTherapists(data as DiscoverableTherapist[]);
       } else if (error) {
         console.error('FindSupport fetch failed', error);
-        toast({ title: t('marketplace.loadErrorTitle'), description: t('marketplace.loadErrorDesc'), variant: 'destructive' });
+        setLoadFailed(true);
       }
       setLoading(false);
     })();
     return () => {
       cancelled = true;
     };
-  }, [t, toast]);
+  }, [attempt]);
 
   const { user } = useAuth();
   const navigateTo = useNavigate();
@@ -234,12 +235,18 @@ export default function FindSupport() {
           </section>
         )}
 
-        {!loading && <TherapistMatching therapists={therapists} onOpen={(id) => navigateTo(`/therapists/${id}`)} />}
+        {!loading && !loadFailed && <TherapistMatching therapists={therapists} onOpen={(id) => navigateTo(`/therapists/${id}`)} />}
 
         <section aria-labelledby="on-theralink-heading" className="mt-6">
           <h2 id="on-theralink-heading" className="mb-3 px-1 font-display text-xl text-foreground">{t('findSupportPage.therapistsOnTheralink')}</h2>
           {loading ? (
             <div role="status" className="flex justify-center py-10"><BrandLoader size="md" className="text-primary" /></div>
+          ) : loadFailed ? (
+            // Never "none open": that would read as a fact about therapists.
+            <div role="alert" className="rounded-2xl border border-card-border bg-card p-6 text-center">
+              <p className="text-[15px] leading-relaxed text-muted-foreground">{t('findSupportPage.listCouldNotLoad', 'The list could not load. Check your connection and try again, or use the directories below.')}</p>
+              <Button type="button" variant="outline" className="mt-3 rounded-full" onClick={() => { setLoadFailed(false); setLoading(true); setAttempt((n) => n + 1); }}>{t('findSupportPage.tryAgain', 'Try again')}</Button>
+            </div>
           ) : therapists.length === 0 ? (
             <p className="rounded-2xl border border-card-border bg-card p-6 text-center text-[15px] leading-relaxed text-muted-foreground">
               {t('therapistDiscoveryPanel.noMatchesShort', 'None open to new clients yet. Try the directories below.')}

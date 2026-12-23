@@ -16,7 +16,7 @@ import { useNeedGroups, type ToolDef } from './useToolSections';
 import { assignmentRoute, externalAssignmentUrl, opensExternally } from '@/lib/assignmentRoutes';
 import { BookmarkButton } from '@/components/tracks/BookmarkButton';
 import { ExerciseFeedback, type FeedbackResponse } from './ExerciseFeedback';
-import { findGuideForTool } from '@/config/libraryGuides';
+import { TOOL_READS } from '@/config/libraryLists';
 import { toolWhenToUse } from '@/lib/toolkitGuidance';
 import { useTypedWorkTracker } from '@/hooks/useTypedWorkTracker';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
@@ -357,7 +357,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
       navigate(`${activeTool.externalPath}${sep}returnTo=${encodeURIComponent(back)}`);
       return null;
     }
-    const libraryGuide = findGuideForTool(activeTool.id);
+    const libraryGuide = TOOL_READS[activeTool.id];
     return (
       <div className="space-y-5">
         <PhotoHeader

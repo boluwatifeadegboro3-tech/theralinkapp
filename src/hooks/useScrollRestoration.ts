@@ -1,3 +1,4 @@
+import { isTakingOverBakedGuide } from '@/lib/bakedGuide';
 import { useEffect, useRef } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 
@@ -105,7 +106,8 @@ export function useScrollRestoration() {
         requestAnimationFrame(attempt);
       }
     } else {
-      window.scrollTo(0, 0);
+      // Someone already reading a guide keeps their place while the app loads.
+      if (!isTakingOverBakedGuide()) window.scrollTo(0, 0);
     }
 
     const save = () => {

@@ -5,12 +5,12 @@
  * never sends anything anywhere. Serious-support sign-up answers are never
  * used to pick reads (those point to human help elsewhere).
  */
-import { LIBRARY_GUIDES, type LibraryGuide } from '@/config/libraryGuides';
+import { LIBRARY_LIST, type GuideListing } from '@/config/libraryLists';
 import { MOMENT_GROUPS } from '@/pages/MomentsAll';
 import { buildCatalog, keywordSearch } from '@/lib/smartSearch';
 import { scanForCrisisLanguage } from '@/lib/riskDetection';
 
-export interface LibraryPick { guide: LibraryGuide; reason: string; momentPath?: string }
+export interface LibraryPick { guide: GuideListing; reason: string; momentPath?: string }
 
 /** Everyday topics found in someone's own recent writing: [pattern, search words, label used in the reason]. */
 const WRITING_TOPICS: [RegExp, string, string][] = [
@@ -48,7 +48,7 @@ export function pickLibraryReads(input: {
   reasons: { chose: (label: string) => string; choseGeneric: string; moments: string; wrote?: (label: string) => string };
 }): LibraryPick[] {
   const reads = buildCatalog({}).filter((i) => i.kind === 'read');
-  const byId = new Map(LIBRARY_GUIDES.map((g) => [g.id, g]));
+  const byId = new Map(LIBRARY_LIST.map((g) => [g.id, g]));
   const picks: LibraryPick[] = [];
   const taken = new Set<string>();
   const add = (query: string, reason: string, momentPath?: string) => {

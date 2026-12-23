@@ -1,4 +1,4 @@
-import { LIBRARY_GUIDES } from '@/config/libraryGuides';
+import { LIBRARY_LIST } from '@/config/libraryLists';
 
 // Everything outside tracks/skills a therapist can prescribe. The slug is
 // stored in therapist_assignments.suggestion_target so assignmentRoute can
@@ -33,7 +33,7 @@ export const ASSIGNABLE_ASSESSMENTS = [
   { id: 'srs', label: 'SRS (session rating)' },
 ] as const;
 
-export const ASSIGNABLE_GUIDES = LIBRARY_GUIDES.map((g) => ({ id: g.id, label: g.title }));
+export const ASSIGNABLE_GUIDES = LIBRARY_LIST.map((g) => ({ id: g.id, label: g.title }));
 
 export function assignableOptions(type: string): { id: string; label: string }[] {
   if (type === 'moment') return [...ASSIGNABLE_MOMENTS];

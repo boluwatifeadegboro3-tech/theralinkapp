@@ -19,9 +19,12 @@ export function formatGuideDate(iso: string): string {
   return `${d} ${months[(m || 1) - 1]} ${y}`;
 }
 
-const areasOf = (g: LibraryGuide) => [g.category, ...(g.alsoIn ?? []).map((a) => a.category)];
+/** The parts of a read used to find others like it. */
+type Relatable = Pick<LibraryGuide, 'id' | 'title' | 'summary' | 'category' | 'alsoIn'>;
 
-const words = (g: LibraryGuide) => new Set(
+const areasOf = (g: Relatable) => [g.category, ...(g.alsoIn ?? []).map((a) => a.category)];
+
+const words = (g: Relatable) => new Set(
   `${g.title} ${g.summary}`.toLowerCase().match(/[a-z]{4,}/g) ?? [],
 );
 
@@ -29,10 +32,10 @@ const words = (g: LibraryGuide) => new Set(
  * Up to `count` other reads: those sharing an area of life first, ranked by
  * how many title and summary words they share, so the links stay on topic.
  */
-export function relatedGuides(g: LibraryGuide, all: LibraryGuide[], count = 4): LibraryGuide[] {
+export function relatedGuides<T extends Relatable>(g: Relatable, all: T[], count = 4): T[] {
   const mine = new Set(areasOf(g));
   const myWords = words(g);
-  const score = (o: LibraryGuide) => {
+  const score = (o: Relatable) => {
     const shared = areasOf(o).filter((a) => mine.has(a)).length;
     let overlap = 0;
     for (const w of words(o)) if (myWords.has(w)) overlap += 1;

@@ -79,6 +79,12 @@ function applyUsEnglish() {
   }
 }
 
+/** Adds more of the English text, in both its versions. */
+export function addEnglish(texts: Record<string, TextTree>) {
+  for (const [ns, value] of Object.entries(texts)) i18n.addResourceBundle('en', ns, value, true, true);
+  applyUsEnglish();
+}
+
 let allEnglish: Promise<void> | null = null;
 let allEnglishReady = false;
 
@@ -88,8 +94,7 @@ export const isAllEnglishLoaded = () => allEnglishReady;
 /** Loads the English that is not part of the first download. A failed attempt can be tried again. */
 export function loadAllEnglish(): Promise<void> {
   allEnglish ??= import('./english/otherScreens').then(({ default: rest }) => {
-    for (const [ns, value] of Object.entries(rest)) i18n.addResourceBundle('en', ns, value, true, true);
-    applyUsEnglish();
+    addEnglish(rest);
     allEnglishReady = true;
     redrawText('en');
   }).catch((error) => {
