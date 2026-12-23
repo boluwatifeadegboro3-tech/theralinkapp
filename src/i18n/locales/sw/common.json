@@ -48,9 +48,11 @@
       "progress": "Maendeleo yako",
       "learnOnly": "Jifunze",
       "support": "Msaada wa kitaalamu",
-      "personalise": "Binafsisha"
+      "personalise": "Binafsisha",
+      "account": "Akaunti"
     },
-    "privacy": "Faragha"
+    "privacy": "Faragha",
+    "therapistConsole": "Dashibodi ya mtaalamu"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "Badilisha maelezo ya mtaalamu",
@@ -156,7 +158,8 @@
       "receiptCount_one": "Risiti {{count}}",
       "receiptCount_other": "Risiti {{count}}",
       "noReceipts": "Bado hakuna",
-      "rateDetail": "Jina lako halionyeshwi kamwe"
+      "rateDetail": "Jina lako halionyeshwi kamwe",
+      "moreHint": "Faragha, risiti, kutoa alama, kukatisha muunganiko"
     },
     "therapistSince": "Mtaalamu wako tangu {{month}}",
     "message": "Tuma ujumbe",
@@ -174,7 +177,35 @@
     "dueOn": "Mwisho ni {{date}}",
     "fromName": "Kutoka kwa {{name}}",
     "fromNameHeading": "Kutoka kwa {{name}}",
-    "markDone": "Weka kuwa imekamilika"
+    "markDone": "Weka kuwa imekamilika",
+    "bookASession": "Weka miadi ya kipindi",
+    "noSessionBooked": "Hakuna kipindi kilichowekewa miadi",
+    "paidRequestSentTitle": "Umelipa. Ombi lako liko njiani",
+    "paidRequestSentShort": "Utapata arifa litakapojibiwa. Likikataliwa, unarejeshewa pesa mara moja.",
+    "paidRequestRefundedTitle": "Wakati huo umechukuliwa sasa hivi",
+    "paidRequestRefundedDesc": "Umerejeshewa pesa zote. Tafadhali chagua wakati mwingine.",
+    "requestRefunded": "Umerejeshewa pesa zote.",
+    "cancelRefunded": "Malipo yako yatarejeshwa yote.",
+    "cancelFeeKept": "Hii ilikuwa chini ya saa 24 kabla ya kipindi, kwa hiyo ada hairejeshwi. Unaweza kumtumia mtaalamu wako ujumbe.",
+    "alreadyPaidSentTitle": "Tayari umelipia wakati huu",
+    "alreadyPaidSentDesc": "Ombi lako limetumwa kwa {{name}}. Akikataa, unarejeshewa pesa mara moja.",
+    "requestsAndHistory": "Maombi na historia",
+    "noSessionFreeIntro": "Kipindi chako cha kwanza na {{name}} ni cha utambulisho, bila malipo.",
+    "freeIntroBanner": "Kipindi chako cha kwanza na {{name}} ni cha utambulisho, bila malipo.",
+    "noSessionBookedHint": "Mwombe {{name}} wakati unaokufaa.",
+    "requestASession": "Omba kipindi",
+    "pastSessionsCount": "Vipindi vilivyopita ({{count}})",
+    "feeNotice": "Vipindi na {{name}} vinagharimu {{fee}}. Unalipa kwa kadi unapotuma ombi, na malipo huenda moja kwa moja kwa {{name}}.",
+    "feeApproxShort": "Kama {{approx}}",
+    "ratesCredit": "Viwango kutoka ExchangeRate-API",
+    "nothingFromName": "Hakuna kitu kutoka kwa {{name}} sasa hivi.",
+    "doneCount": "Zimekamilika ({{count}})",
+    "freeIntroNote": "Kipindi chako cha kwanza na {{name}} ni cha utambulisho, bila malipo. Hakuna cha kulipa.",
+    "payFirst": "Unalipa sasa na {{name}} anapata ombi lako.",
+    "payApprox": "Kama {{approx}} kwa sarafu yako. Benki yako huibadilisha, kwa hiyo {{name}} anapata ada kamili.",
+    "refundIfDeclined": "{{name}} akikataa, unarejeshewa pesa mara moja. Kipindi kilichowekewa miadi kikighairiwa na {{name}}, au na wewe angalau saa 24 kabla, unarejeshewa pesa pia.",
+    "sendFreeIntro": "Tuma ombi la utambulisho wa bure",
+    "payAndSend": "Lipa {{fee}} na utume ombi"
   },
   "actions": {
     "save": "Hifadhi",
@@ -232,7 +263,10 @@
     "builtFor": "Imejengwa kwa watibabu na wateja wao · Uingereza",
     "badgeGdpr": "GDPR",
     "badgeUk": "UK",
-    "linkMentalHealthApp": "Kuhusu programu"
+    "linkMentalHealthApp": "Kuhusu programu",
+    "linkMentalHealthGuides": "Miongozo ya afya ya akili",
+    "linkGuide": "Mwongozo wa mtumiaji",
+    "linkGetHelp": "Msaada wa dharura"
   },
   "questionnaire": {
     "somethingElse": "Kitu kingine...",
@@ -283,7 +317,9 @@
     "settings": "Mipangilio",
     "signOut": "Toka",
     "searchOpen": "Tafuta",
-    "searchClear": "Futa"
+    "searchClear": "Futa",
+    "searchLabel": "Tafuta zana na nyenzo",
+    "searchPlaceholder": "Tafuta nyenzo, zana, au chochote..."
   },
   "installPrompt": {
     "inlineTitle": "Weka programu kwenye simu yako",
@@ -618,7 +654,7 @@
         "overwhelmed": "Kuzidiwa",
         "low": "Kuwa chini",
         "lonely": "Upweke",
-        "overthinking": "Kuwaza kupita kiasi",
+        "overthinking": "Kufikiria kupita kiasi",
         "hardOnMyself": "Kujilaumu sana"
       },
       "groups": {
@@ -734,7 +770,8 @@
           "body": "Weka ada na ratiba yako. Mapato yako ni yako."
         },
         "verified": {
-          "title": "Mtandao uliothibitishwa"
+          "title": "Mtandao uliothibitishwa",
+          "body": "Sifa za kila mtaalamu hukaguliwa."
         }
       },
       "how": {
@@ -787,7 +824,8 @@
       "endTitle": "Tumia muda wako kwa tiba, si makaratasi.",
       "cta": "Anza ombi lako",
       "perMonth": "/mwezi",
-      "gbp": "Bei ni kwa GBP. Ghairi wakati wowote."
+      "gbp": "Bei ni kwa GBP. Ghairi wakati wowote.",
+      "clientsFree": "Wateja hawalipi kamwe ili kujiunga nawe, kujisajili, kufanya mazoezi yako au kukutumia ujumbe. Ada za vipindi unaziweka wewe."
     }
   },
   "questionnaireQuestions": {
@@ -848,7 +886,8 @@
   },
   "privacyNote": {
     "short": "Faragha kwako.",
-    "full": "Theralink ni ya faragha kwako."
+    "full": "Theralink ni ya faragha kwako.",
+    "withTherapist": "Mtaalamu wako huona tu unachoshiriki kwenye mipangilio ya Faragha."
   },
   "onboarding": {
     "lifeExperience": {
@@ -862,7 +901,12 @@
   "notFound": {
     "title": "404",
     "message": "Samahani! Ukurasa haujapatikana",
-    "returnHome": "Rudi Nyumbani"
+    "returnHome": "Rudi Nyumbani",
+    "linkHelp": "Pata msaada wa dharura",
+    "linkReset": "Tulia kwa sekunde 60",
+    "linkGuides": "Soma mwongozo mfupi",
+    "heading": "Ukurasa huu haupo hapa",
+    "body": "Huenda kiungo ni cha zamani au kimeandikwa vibaya. Hakuna ulichohifadhi kilichopotea."
   },
   "notificationsPage": {
     "pageTitle": "Arifa · Theralink",
@@ -1154,37 +1198,255 @@
     "settings": "Mipangilio",
     "subscriptionDetail": "Mpango wako",
     "checkIns": "Kujisajili",
-    "name": "Jina"
+    "name": "Jina",
+    "app": "Programu",
+    "practices": "Mazoezi",
+    "you": "Wewe",
+    "focusNone": "Bado hakijachaguliwa",
+    "focusMany": "{{first}} +{{count}} zaidi",
+    "nameFailed": "Imeshindwa kuhifadhi jina lako",
+    "daysWith": "Siku ulizokuwa nasi",
+    "since": "Kwenye Theralink tangu {{date}}",
+    "addName": "Ongeza jina",
+    "email": "Barua pepe",
+    "settingsDetail": "Arifa, faragha, lugha",
+    "subscription": "Usajili",
+    "help": "Msaada na usaidizi",
+    "signOut": "Toka",
+    "editName": "Jina lako",
+    "cancel": "Ghairi",
+    "save": "Hifadhi"
   },
   "back": "Rudi",
   "free": {
     "back": "Rudi",
-    "yourPlan": "Mpango wako"
+    "yourPlan": "Mpango wako",
+    "shareText": "Theralink hunisaidia kutunza afya yangu ya akili. Ni bure.",
+    "copied": "Kiungo kimenakiliwa",
+    "theraDaily": "Thera, hadi majibu 100 kwa siku",
+    "moments": "Nyakati zote na Zana",
+    "checkins": "Kujisajili kila siku na Maendeleo",
+    "library": "Maktaba na kozi",
+    "therapist": "Kuunganishwa na mtaalamu wako mwenyewe",
+    "title": "Theralink ni bure",
+    "subtitle": "Kila kitu hapa chini ni chako, bila gharama.",
+    "planDetails": "Maelezo ya mpango",
+    "included": "Kilichojumuishwa",
+    "shareTitle": "Shiriki Theralink",
+    "shareBody": "Unamjua mtu ambaye inaweza kumsaidia? Mtumie kiungo chako.",
+    "shareButton": "Shiriki kiungo changu",
+    "plusNote": "Unataka kuzungumza na Thera zaidi? Thera Plus ni ya hiari: hadi majibu 1,000 kwa siku kwa £4.99 kwa mwezi.",
+    "plusLink": "Tazama Thera Plus",
+    "sessions": "Kulipia vipindi na mtaalamu hufanyika kwenye ukurasa wake wa kuweka miadi."
   },
   "therapistSessionCard": {
     "cancelTitle": "Ghairi kipindi hiki?",
-    "minutes": "Dakika {{count}}"
+    "minutes": "Dakika {{count}}",
+    "join": "Jiunge kwa video",
+    "completed": "Imekamilika",
+    "video": "Video",
+    "cancelled": "Kimeghairiwa",
+    "noShow": "Hakufika",
+    "startingSoon": "Kinaanza hivi karibuni",
+    "liveNow": "Kinaendelea sasa",
+    "startsIn": "Kinaanza {{when}}",
+    "brief": "Muhtasari",
+    "moreActions": "Vitendo zaidi kwa kipindi hiki",
+    "addGoogle": "Ongeza kwenye Google Calendar",
+    "addOther": "Ongeza kwenye Apple, Outlook au nyingine",
+    "cancelSession": "Ghairi kipindi",
+    "joinNote": "Kujiunga hufunguliwa dakika 10 kabla · Hufanya kazi kwenye kivinjari, huhitaji programu",
+    "cancelDescription": "{{name}} ataarifiwa kwamba kipindi kimeghairiwa.",
+    "keep": "Usighairi kipindi"
   },
   "invitationLink": {
-    "review": "Ukaguzi"
+    "review": "Ukaguzi",
+    "many": "Mialiko {{count}} ya wataalamu inakusubiri",
+    "one": "{{name}} amekualika kuunganishwa",
+    "oneNoName": "Mtaalamu wa tiba amekualika kuunganishwa"
   },
   "concept": {
     "navPricing": "Bei",
-    "resetStep1": "Punguza kasi ya kupumua kwako"
+    "resetStep1": "Punguza kasi ya kupumua kwako",
+    "f": {
+      "c1t": "Msaada papo hapo",
+      "c1b": "Mazoezi yenye mwongozo ya Sasa hivi kwa hofu kubwa, kufikiria kupita kiasi, hisia za chini na usiku bila usingizi.",
+      "c2t": "Ya faragha na salama",
+      "c2b": "Imesimbwa kwa njia fiche inapohifadhiwa na inaposafirishwa. Maneno yako hayatumiwi kamwe kufundisha AI.",
+      "c3t": "Maendeleo kwa maneno yako mwenyewe",
+      "c3b": "Ona kinachosaidia, kutokana tu na ulichoandika na kurekodi kweli.",
+      "c4t": "Watu halisi unapowahitaji",
+      "c4bNoCircles": "Pata mtaalamu wa tiba, unganisha yule unayemwona tayari, au shiriki muhtasari na daktari wako.",
+      "t1t": "Usimamizi wa wateja",
+      "t1b": "Mtazamo mmoja wa wateja wako, vipindi, maelezo na kazi za kati ya vipindi.",
+      "t2t": "Salama na inayozingatia sheria",
+      "t2b": "Usimbaji fiche wa AES-256, kanuni kali za ufikiaji na ushughulikiaji wa data unaolingana na GDPR.",
+      "t3t": "Ufahamu unaoweza kutumika",
+      "t3b": "Muhtasari wa kabla ya kipindi unaojengwa kutokana na walichorekodi wateja kweli.",
+      "t4t": "Inafaa kwa kila mazingira",
+      "t4b": "Imeundwa kwa wataalamu wanaofanya kazi peke yao, vikundi vya wataalamu na mashirika."
+    },
+    "featuresEyebrow": "Njia yenye utu zaidi ya kusonga mbele",
+    "featuresTitle": "Kila unachohitaji kwa huduma bora zaidi ya afya ya akili",
+    "featuresSub": "Zana zilizounganishwa. Ufahamu wenye maana. Hali ya kuungana zaidi kwa kila mtu.",
+    "forProviders": "Kwa watoa huduma",
+    "navProviders": "Kwa watoa huduma",
+    "forOrganisations": "Kwa mashirika",
+    "navOrganisations": "Kwa mashirika",
+    "previewNoteFeatures": "Mifano ya skrini kutoka Theralink.",
+    "cardBreathing": "Zoezi la kupumua",
+    "breatheIn": "Vuta pumzi",
+    "resetStep2": "Taja vitu 5 unavyoweza kuviona",
+    "resetStep3": "Chagua hatua moja ndogo inayofuata",
+    "cardReset": "Utulivu wa sekunde 60",
+    "cardReflection": "Dokezo la kati ya vipindi",
+    "cardReflectionText": "Kilichosaidia leo, na ninachotaka kuleta kwenye kipindi changu kijacho.",
+    "cardReflectionNote": "Ni faragha yako. Shiriki tu ukichagua.",
+    "navResources": "Nyenzo",
+    "getStarted": "Anza sasa"
   },
   "copingPlan": {
     "saving": "Inahifadhi…",
-    "close": "Funga"
+    "close": "Funga",
+    "clientHeading": "Mpango wako wa kukabiliana",
+    "clientNote": "Umeandikwa pamoja na mtaalamu wako. Umesasishwa {{date}}.",
+    "emergency": "Ikiwa uko katika hatari ya haraka, tumia ukurasa wa Pata msaada au piga nambari ya dharura ya eneo lako.",
+    "saveFailed": "Imeshindwa kuhifadhi mpango wa kukabiliana",
+    "saved": "Mpango wa kukabiliana umeshirikiwa na mteja wako",
+    "heading": "Mpango binafsi wa kukabiliana",
+    "sharedNote": "Mteja wako anaweza kufungua mpango huu kutoka Mtaalamu wangu.",
+    "emptyNote": "Andikeni mpango pamoja kwa nyakati ngumu zaidi. Mteja wako huuona ukishauhifadhi.",
+    "edit": "Tazama au hariri mpango",
+    "create": "Tengeneza mpango wa kukabiliana",
+    "save": "Hifadhi na ushiriki"
   },
   "safetyPlan": {
-    "edit": "Hariri"
+    "edit": "Hariri",
+    "makeTitle": "Tengeneza mpango wa kukabiliana na dharura",
+    "makeBody": "Ni bora kuufanya katika siku tulivu zaidi. Kisha utakuwa hapa wakati wowote unapouhitaji.",
+    "helps": "Kinachonisaidia",
+    "around": "Watu na mahali pa kuwa karibu napo",
+    "safer": "Kufanya mahali nilipo pawe salama zaidi",
+    "reasons": "Kilicho muhimu kwangu",
+    "title": "Mpango wangu wa kukabiliana na dharura",
+    "people": "Watu ninaoweza kuwapigia simu",
+    "call": "Mpigie {{name}}"
   },
   "getBack": {
     "edit": "Hariri",
     "thisWeek": "Wiki hii",
-    "worthKnowing": "Inafaa kujua"
+    "worthKnowing": "Inafaa kujua",
+    "copy": "Nakili",
+    "reading": "Inasoma ulichoandika…",
+    "title": "Unachorudishiwa",
+    "standsOut": "Kinachojitokeza",
+    "copied": "Imenakiliwa",
+    "doneEditing": "Imekamilika"
   },
   "savedNotice": {
-    "title": "Vilivyohifadhiwa"
+    "title": "Imehifadhiwa",
+    "open": "Fungua",
+    "where": "Imehifadhiwa kwenye Kazi yako iliyohifadhiwa."
+  },
+  "homeRail": {
+    "helpTitle": "Pata msaada sasa",
+    "prompt1": "Nina mengi akilini mwangu",
+    "prompt2": "Ninahisi wasiwasi",
+    "prompt3": "Ningependa mtazamo mwingine",
+    "theraSub": "Mahali pa kupata msaada, wakati wowote.",
+    "hiName": "Habari {{name}}, unajisikiaje leo?",
+    "hi": "Habari, unajisikiaje leo?",
+    "message": "Mtumie Thera ujumbe…",
+    "helpSub": "Ikiwa uko katika hali ya dharura au unahitaji msaada wa haraka, hauko peke yako.",
+    "viewResources": "Tazama nyenzo"
+  },
+  "languagePicker": {
+    "label": "Lugha: {{language}}"
+  },
+  "unsaved": {
+    "title": "Uondoke bila kuhifadhi?",
+    "bodyWith": "Utapoteza {{what}}. Hili haliwezi kutenduliwa.",
+    "body": "Utapoteza ulichoandika hapa. Hili haliwezi kutenduliwa.",
+    "keepEditing": "Endelea kuhariri",
+    "discard": "Tupa na uondoke"
+  },
+  "evening": {
+    "eyebrow": "Utulivu wa jioni",
+    "doneTitleName": "Umefanya vya kutosha kwa leo. Usiku mwema, {{name}}.",
+    "doneTitle": "Umefanya vya kutosha kwa leo. Usiku mwema.",
+    "doneBody": "Unaweza kuiweka simu yako chini sasa. Kesho ni mwanzo mpya.",
+    "title": "Funga siku kwa upole",
+    "focusClosure": "Mwisho tulivu kuhusu maeneo uliyochagua, bila kuyafanyia kazi zaidi usiku huu.",
+    "oneIsEnough": "Chagua moja tu. Hiyo inatosha kwa usiku huu."
+  },
+  "quoteBand": {
+    "text": "\"Msaada bora zaidi kwa mteja kati ya vipindi. Mzigo mdogo wa kiakili kwa mtaalamu.\"",
+    "attr": "Ahadi ya Theralink"
+  },
+  "emailAllNotifications": {
+    "saveFailed": "Imeshindwa kuhifadhi mpangilio huo",
+    "label": "Nitumie arifa zangu kwa barua pepe",
+    "desc": "Pata barua pepe kila kitu kipya kinapoonekana kwenye arifa zako."
+  },
+  "chatConcept": {
+    "welcome": "Habari, mimi ni Thera.",
+    "introductionShort": "Niko hapa kusikiliza na kusaidia kwa chochote kilicho akilini mwako.",
+    "urgentTitle": "Unahitaji msaada wa haraka?",
+    "urgentDescription": "Ikiwa uko katika hali ya dharura au hujihisi salama, tafadhali tafuta msaada wa haraka.",
+    "getHelp": "Pata msaada sasa",
+    "placeholder": "Shiriki kilicho akilini mwako..."
+  },
+  "addClients": {
+    "byEmail": "Karibisha kwa barua pepe",
+    "shareLink": "Shiriki kiungo chako cha mwaliko",
+    "import": "Ingiza orodha",
+    "title": "Ongeza wateja",
+    "linkTitle": "Kiungo chako cha mwaliko",
+    "linkDesc": "Shiriki kiungo au msimbo unaomuunganisha mtu nawe."
+  },
+  "assignmentOutcome": {
+    "completedOn": "Imekamilika {{date}}",
+    "score": "Alama {{score}} · {{severity}}",
+    "noScore": "Hakuna majibu ya dodoso yaliyohifadhiwa tangu hili lilipotolewa.",
+    "noNote": "Mteja hakuacha ujumbe."
+  },
+  "calendarFeedCard": {
+    "addGoogle": "Ongeza kwenye Google Calendar",
+    "failed": "Haikufanikiwa",
+    "failedDesc": "Hakuna kilichobadilishwa. Tafadhali jaribu tena.",
+    "replaced": "Kiungo kipya kimetengenezwa. Cha zamani kimeacha kufanya kazi.",
+    "turnedOff": "Kiungo cha kalenda kimezimwa.",
+    "addApple": "Ongeza kwenye Apple Calendar",
+    "addOutlook": "Ongeza kwenye Outlook",
+    "copied": "Kiungo cha kalenda kimenakiliwa",
+    "copyFailed": "Imeshindwa kunakili. Chagua kiungo na ukinakili kwa mkono.",
+    "title": "Kiungo cha kalenda",
+    "intro": "Ona vipindi vyako vya Theralink kwenye kalenda ya Google, Apple au Outlook, kando ya mambo mengine yote. Vipindi huonekana kama \"Theralink session\" bila majina ya wateja.",
+    "loadFailed": "Kiungo chako cha kalenda hakikuweza kupakiwa sasa hivi. Fungua tena sehemu hii ili kujaribu tena.",
+    "create": "Tengeneza kiungo changu cha kalenda",
+    "linkLabel": "Kiungo chako cha faragha cha kalenda",
+    "copy": "Nakili kiungo",
+    "howTitle": "Jinsi ya kukiongeza",
+    "howGoogle": "Google Calendar: kitufe kilicho hapo juu huifungua kiungo kikiwa kimejazwa. Ili kufanya mwenyewe kwa mkono, tumia kompyuta kwenye calendar.google.com: Kalenda nyingine, alama ya kuongeza, kisha \"Kutoka kwenye URL\". Programu ya simu ya Google Calendar haiwezi kuongeza viungo.",
+    "howApple": "Apple Calendar: Faili, kisha \"Usajili Mpya wa Kalenda\". Bandika kiungo.",
+    "howOutlook": "Outlook: Ongeza kalenda, kisha \"Jisajili kutoka kwenye wavuti\". Bandika kiungo.",
+    "delay": "Programu za kalenda hujisasisha kwa ratiba yake, kwa hiyo miadi mipya inaweza kuchukua saa chache kuonekana huko. Theralink yenyewe imesasishwa daima.",
+    "secret": "Yeyote mwenye kiungo hiki anaweza kuona nyakati za vipindi vyako, kwa hiyo kiweke mwenyewe. Kikishirikiwa kwa bahati mbaya, kibadilishe.",
+    "replace": "Badilisha kiungo",
+    "turnOff": "Zima"
+  },
+  "guide": {
+    "readMore": "Soma mwongozo wa Maktaba: {{title}}"
+  },
+  "changeFailed": {
+    "body": "Badiliko hilo halikuhifadhiwa. Tafadhali jaribu tena."
+  },
+  "saveFailed": {
+    "title": "Bado haijahifadhiwa",
+    "body": "Maneno yako bado yapo hapa. Angalia muunganisho wako na ujaribu tena."
+  },
+  "loading": "Tafadhali subiri...",
+  "journalNewEntry": {
+    "pageTitle": "Maandishi mapya ya jarida"
   }
 }

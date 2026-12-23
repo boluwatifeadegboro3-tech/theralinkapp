@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "คอร์สฝึกแบบมีไกด์",
+    "title": "โปรแกรมของฉัน",
     "backToDashboard": "แดชบอร์ด"
   },
   "libraryPage": {
@@ -29,13 +29,45 @@
       "self-esteem": "ความภาคภูมิใจในตนเอง",
       "boundaries": "ขอบเขต",
       "grief": "ความเศร้าโศก",
-      "healthy-habits": "นิสัยที่ดีต่อสุขภาพ"
+      "healthy-habits": "นิสัยที่ดีต่อสุขภาพ",
+      "trauma-informed": "การช่วยเหลือที่คำนึงถึงบาดแผลทางใจ",
+      "loneliness": "ความเหงา",
+      "life-transitions": "การเปลี่ยนผ่านของชีวิต",
+      "work-and-money": "งานและเงิน",
+      "identity-and-meaning": "ตัวตนและความหมาย",
+      "parenting": "การเลี้ยงลูก",
+      "pressure-and-overload": "แรงกดดันและภาระล้น",
+      "body-image-and-eating": "ภาพลักษณ์ร่างกายและการกิน",
+      "neurodivergence": "ความหลากหลายทางระบบประสาท",
+      "addiction-and-recovery": "การเสพติดและการฟื้นฟู"
     },
     "themes": {
       "more": "เพิ่มเติม"
     },
     "commonQuestions": "คำถามที่พบบ่อย",
-    "start": "เริ่มต้น"
+    "start": "เริ่มต้น",
+    "startHere": "เริ่มตรงนี้",
+    "saved": "บันทึกแล้ว",
+    "tryAgain": "ลองอีกครั้ง",
+    "pickedTitle": "เลือกมาให้คุณ",
+    "pickedChose": "คุณเลือก {{label}}",
+    "pickedSignup": "จากตอนสมัครสมาชิก",
+    "pickedMoments": "จากโมเมนต์ของคุณ",
+    "pickedReads": "บทอ่านที่เลือกมาให้คุณ",
+    "pickedWrote": "สัปดาห์นี้คุณเขียนเกี่ยวกับ {{label}}",
+    "save": "บันทึก",
+    "minRead": "อ่าน {{count}} นาที",
+    "inShort": "สรุปสั้นๆ",
+    "lastReviewed": "ตรวจทานล่าสุด",
+    "tryThisNow": "ลองทำตอนนี้",
+    "couldNotLoad": "โหลดบทอ่านนี้ไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "relatedReads": "บทอ่านที่เกี่ยวข้อง",
+    "subtitlePlain": "บทอ่านสั้นและคอร์ส",
+    "firstWeekKicker": "7 วัน · เลือกทำได้",
+    "weekCourseTitle": "หนึ่งสัปดาห์เพื่อก้าวออกจากจุดที่ติดอยู่",
+    "weekCourseDescription": "หนึ่งคำถามและหนึ่งขั้นตอนที่ทำได้จริงในแต่ละวัน เป็นเวลาเจ็ดวัน ทำตามจังหวะของคุณเอง",
+    "searching": "กำลังค้นหา…",
+    "startHereReads": "บทอ่านสำหรับเริ่มต้น"
   },
   "list": {
     "recommended": "แนะนำสำหรับคุณ",
@@ -43,7 +75,32 @@
     "progress": "{{percent}}% เสร็จสิ้น",
     "modules": "{{count}} โมดูล",
     "estimatedTime": "{{minutes}} นาที",
-    "bug": "รายงานปัญหา"
+    "bug": "รายงานปัญหา",
+    "organisation": "องค์กร",
+    "privacySafety": "ความเป็นส่วนตัวและความปลอดภัย",
+    "helpGroup": "ความช่วยเหลือ",
+    "therapist": "นักบำบัด",
+    "help": "ความช่วยเหลือและการสนับสนุน",
+    "dark": "มืด",
+    "system": "อัตโนมัติ",
+    "light": "สว่าง",
+    "large": "ใหญ่",
+    "small": "เล็ก",
+    "normal": "ปกติ",
+    "appearance": "รูปลักษณ์และขนาดตัวอักษร",
+    "tone": "น้ำเสียงของ Thera",
+    "suggestions": "คำแนะนำเฉพาะคุณ",
+    "privacy": "ความเป็นส่วนตัวและข้อมูล",
+    "location": "ตำแหน่งและเขตเวลา",
+    "delete": "ลบบัญชี",
+    "subtitle": "ปรับ Theralink ให้เข้ากับวิธีของคุณ",
+    "yourApp": "แอปของคุณ",
+    "appearanceShort": "รูปลักษณ์",
+    "textSize": "ขนาดตัวอักษร",
+    "yourCare": "การดูแลของคุณ",
+    "therapistValue": "เชื่อมต่อหรือเชิญ",
+    "organisationValue": "เข้าร่วมด้วยรหัส",
+    "feedback": "ส่งความคิดเห็น"
   },
   "module": {
     "complete": "จบโมดูล",
@@ -124,7 +181,10 @@
     "breatheIn": "หายใจเข้า...",
     "hold": "กลั้นไว้...",
     "breatheOut": "หายใจออก...",
-    "noPressure": "ไม่มีแรงกดดัน ปิดได้ทุกเมื่อ"
+    "noPressure": "ไม่มีแรงกดดัน ปิดได้ทุกเมื่อ",
+    "finish": "เสร็จ",
+    "stepOf": "ขั้นที่ {{current}} จาก {{total}}",
+    "nextStep": "ขั้นถัดไป"
   },
   "lessonCard": {
     "audioIssueTitle": "ปัญหาการเล่นเสียง",
@@ -137,7 +197,8 @@
     "ariaPlayAudio": "เล่นเสียงสำหรับบทเรียนนี้",
     "exerciseLabel": "แบบฝึกหัด",
     "purposeLabel": "จุดประสงค์: {{purpose}}",
-    "instructionsLabel": "คำแนะนำ"
+    "instructionsLabel": "คำแนะนำ",
+    "optionalPractice": "การฝึกเสริม (ไม่บังคับ)"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -165,7 +226,8 @@
     "listen": "ฟัง",
     "ttsWhyThisHappens": "ทำไมสิ่งนี้จึงเกิดขึ้น",
     "ttsWhatToDo": "สิ่งที่ควรทำ",
-    "ttsLowEnergyPrefix": "หากวันนี้รู้สึกหนักอึ้ง สิ่งนี้ก็ยังนับด้วย: {{option}}"
+    "ttsLowEnergyPrefix": "หากวันนี้รู้สึกหนักอึ้ง สิ่งนี้ก็ยังนับด้วย: {{option}}",
+    "references": "เอกสารอ้างอิงและอ่านเพิ่มเติม"
   },
   "moduleFeedback": {
     "question": "วันนี้สิ่งนี้ช่วยคุณได้หรือไม่?",
@@ -180,7 +242,9 @@
     "trackLessonProgress": "{{trackName}} · บทเรียนที่ {{current}} จาก {{total}}",
     "practiceWithGuidance": "ฝึกฝนพร้อมคำแนะนำ (2 นาที)",
     "completed": "เสร็จสมบูรณ์",
-    "markAsComplete": "ทำเครื่องหมายว่าเสร็จสมบูรณ์"
+    "markAsComplete": "ทำเครื่องหมายว่าเสร็จสมบูรณ์",
+    "completeAndContinue": "จบโมดูลและดำเนินการต่อ",
+    "finishLessonsFirst": "อ่านทุกบทเรียนเพื่อจบโมดูลนี้"
   },
   "outcomeStatement": {
     "position": {

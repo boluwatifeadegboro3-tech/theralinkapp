@@ -32,7 +32,10 @@
     "transcribing": "Isinasalin sa teksto...",
     "listeningSpeakNow": "Nakikinig... magsalita na",
     "aiDisclaimer": "Maaaring magkamali ang Theralink. Hindi ito kapalit ng propesyonal na pangangalaga.",
-    "messageLabel": "Mag-message"
+    "messageLabel": "Mag-message",
+    "stopVoice": "Itigil ang voice input",
+    "startVoice": "Magsalita sa halip na mag-type",
+    "send": "Ipadala ang mensahe"
   },
   "chat": {
     "placeholder": "Mag-message kay Thera...",
@@ -65,7 +68,8 @@
     "timeoutDesc": "Wala pang sagot. Pakisubukang muli.",
     "retryHint": "Hindi naipadala ang mensaheng iyon. Pakisubukang muli.",
     "connectionIssue": "Problema sa koneksyon",
-    "deleteError": "Error sa pagbura ng usapan"
+    "deleteError": "Error sa pagbura ng usapan",
+    "upgradePlus": "Magsisimula ulit bukas ang mga libre mong sagot, o kunin ang Thera Plus para sa hanggang 1,000 kada araw."
   },
   "suggestions": {
     "title": "Mga Iminumungkahing Paksa",
@@ -80,7 +84,7 @@
   },
   "disclaimer": {
     "title": "Paalala tungkol sa Suporta ng AI",
-    "text": "Nagbibigay si Thera ng mapagsuportang pakikipag-usap pero hindi kapalit ng propesyonal na pangangalaga sa mental health. Kung ikaw ay nasa krisis, pakiusap na makipag-ugnayan sa isang propesyonal sa mental health o sa mga serbisyong pang-emergency."
+    "text": "Nagbibigay si Thera ng sumusuportang pakikipag-usap pero hindi ito kapalit ng propesyonal na pangangalaga sa kalusugang pangkaisipan. Kung nasa krisis ka, makipag-ugnayan sa propesyonal sa kalusugang pangkaisipan o sa mga serbisyong pang-emergency."
   },
   "feedback": {
     "helpful": "Nakatulong ba ito?",
@@ -120,7 +124,7 @@
         "description": "Suportang nakabatay sa text kung parang sobra ang magsalita nang malakas."
       },
       "nhs111": {
-        "description": "Agarang tulong medikal at sa mental health na hindi nagbabanta sa buhay."
+        "description": "Agarang tulong na hindi nagbabanta sa buhay. Piliin ang opsyon para sa kalusugang pangkaisipan pagtawag mo."
       }
     }
   },
@@ -244,7 +248,15 @@
         "May nagbago",
         "Magsimula na lang muli"
       ]
-    }
+    },
+    "pausedMoment": "Umalis ka sa {{title}} sa \"{{step}}\". Anong nangyayari? Naka-save kung nasaan ka, kaya puwede tayong bumalik kapag handa ka na.",
+    "pausedMomentWithRef": "Umalis ka sa {{title}} sa \"{{step}}\". Sa ngayon, ibinahagi mo: \"{{ref}}\". Anong nangyayari? Naka-save kung nasaan ka, kaya puwede tayong bumalik kapag handa ka na.",
+    "pausedMomentChips": [
+      "Parang ang dami",
+      "Gusto kong magpaliwanag",
+      "Hindi ko alam paano sasagot"
+    ],
+    "pickUp": "Ibinahagi mo: \"{{text}}\". Puwede tayong magpatuloy mula roon, hindi mo na kailangang ulitin."
   },
   "chatContainer": {
     "brandName": "Thera",
@@ -261,7 +273,7 @@
     },
     "crisisDialog": {
       "title": "Pinakamahalaga ang iyong kaligtasan",
-      "description": "Mukhang may pinagdaraanan kang seryoso. Hindi handa si Thera para sa suporta sa krisis. Pakiusap na humingi ng agarang propesyonal na tulong.",
+      "description": "Mukhang may seryoso kang pinagdaraanan. Hindi makatutulong si Thera sa krisis.",
       "resourcesLabel": "Mga resource para sa krisis:",
       "samaritans": "🇬🇧 Samaritans: 116 123 (libre, 24/7)",
       "shout": "Shout: Mag-text ng HELLO sa 85258",
@@ -272,11 +284,16 @@
       "therapistNote": "Kung magpapatuloy ka, makakatanggap ang therapist mo ng maikling tala na maaaring nahihirapan ka. Maaaring abutin ng ilang oras o araw bago nila ito makita."
     },
     "notCrisisNote": "Hindi serbisyo para sa krisis si Thera.",
-    "getHelpLink": "Humingi ng tulong ngayon"
+    "getHelpLink": "Humingi ng tulong ngayon",
+    "pausedMoment": "Naka-save kung nasaan ka sa {{title}}",
+    "backToMoment": "Bumalik",
+    "newChatShort": "Bagong chat",
+    "toneShort": "Tono",
+    "pageTitle": "Makipag-usap kay Thera"
   },
   "checkInPrime": {
-    "withTopic": "Salamat sa pag-check in. Nakikita ko ang iyong check-in, kaya maaari nating ituloy mula roon. Ano ang pinakamahalagang pag-usapan ngayon?",
-    "noTopic": "Salamat sa pag-check in. Nakikita ko ang iyong check-in, kaya maaari nating ituloy mula roon. Ano ang pinakamahalagang pag-usapan ngayon?",
+    "withTopic": "Salamat sa pag-check in. Nakikita ko ang check-in mo, kaya puwede tayong magpatuloy mula roon. Ano sa tingin mo ang pinakasulit pag-usapan ngayon?",
+    "noTopic": "Salamat sa pag-check in. Nakikita ko ang check-in mo, kaya puwede tayong magpatuloy mula roon. Ano sa tingin mo ang pinakasulit pag-usapan ngayon?",
     "chips": [
       "May higit pa rito",
       "Kailangan ko lang maglabas ng saloobin",
@@ -284,14 +301,47 @@
     ]
   },
   "crisisWatch": {
-    "body": "Mabigat ang ilan sa mga isinulat mo. Hindi mo kailangang pasanin ito nang mag-isa: may taong puwedeng makipag-usap sa iyo ngayon."
+    "body": "Mabigat ang ilan sa mga isinulat mo. Hindi mo kailangang pasanin ito nang mag-isa: may taong puwedeng makipag-usap sa iyo ngayon.",
+    "title": "Naka-save ang mga salita mo"
   },
   "remembered": {
     "ask": "Kumusta ito?",
-    "today": "Ngayong araw"
+    "today": "Ngayong araw",
+    "todayPlain": "ngayong araw",
+    "yesterday": "Kahapon",
+    "intro": "{{day}} gumawa ka ng Moment. Nagplano ka ng susunod na hakbang:",
+    "did": "Nagawa ko",
+    "notYet": "Hindi pa",
+    "else": "Iba ang nasa isip ko",
+    "message": "Tungkol sa \"{{title}}\" kong Moment mula {{day}}: ang susunod kong hakbang ay \"{{step}}\". {{reply}}",
+    "note": "Naaalala ni Thera ang mga Moments mo sa loob ng isang linggo.",
+    "change": "Palitan sa Mga Setting",
+    "helpedBefore": "Nakatulong sa iyo dati · Buksan",
+    "yesterdayPlain": "kahapon",
+    "onDay": "Noong {{day}}"
   },
   "theraDown": {
     "write": "Isulat mo",
-    "moments": "Moments"
+    "moments": "Moments",
+    "title": "Hindi makasagot si Thera sa ngayon",
+    "body": "Problema ito sa panig namin, hindi dahil sa ginawa mo. Nasa kahon pa rin sa ibaba ang mensahe mo. Gumagana ang mga ito kahit wala si Thera:",
+    "therapist": "I-message ang therapist ko",
+    "help": "Humingi ng tulong ngayon"
+  },
+  "modes": {
+    "question": "Paano mo gustong tumulong ako?",
+    "listen": "Makinig lang",
+    "listenHint": "Pakikinggan kita. Walang payo maliban kung hihingin mo.",
+    "sort": "Tulungan akong ayusin ito",
+    "sortHint": "Aayusin natin ang gusot at hahanap ng isang susunod na hakbang.",
+    "calm": "Pakalmahin ako",
+    "calmHint": "Gagabayan kita sa maikling reset, hakbang-hakbang.",
+    "optional": "Opsyonal. Puwede ka ring magsimula nang mag-type."
+  },
+  "theraPlus": {
+    "onTitle": "Naka-on na ang Thera Plus",
+    "onBody": "Puwede ka na ngayong magkaroon ng hanggang 1,000 sagot ni Thera kada araw. Maaaring abutin ng isang minuto bago magsimula. Tingnan ang plano mo sa Mga Setting.",
+    "cancelledTitle": "Walang siningil na bayad",
+    "cancelledBody": "Puwede mong kunin ang Thera Plus anumang oras mula sa Mga Setting."
   }
 }

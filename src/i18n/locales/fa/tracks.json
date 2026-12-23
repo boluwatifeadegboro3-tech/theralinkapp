@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "مسیرهای راهنما",
+    "title": "برنامهٔ من",
     "backToDashboard": "داشبورد"
   },
   "libraryPage": {
@@ -37,7 +37,9 @@
       "identity-and-meaning": "هویت و معنا",
       "parenting": "والدگری",
       "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating"
+      "body-image-and-eating": "Body image and eating",
+      "neurodivergence": "تنوع عصبی",
+      "addiction-and-recovery": "اعتیاد و بهبودی"
     },
     "themes": {
       "more": "بیشتر"
@@ -45,7 +47,27 @@
     "commonQuestions": "پرسش‌های رایج",
     "start": "شروع",
     "startHere": "از اینجا شروع کنید",
-    "saved": "ذخیره‌شده‌ها"
+    "saved": "ذخیره‌شده‌ها",
+    "tryAgain": "تلاش دوباره",
+    "pickedTitle": "انتخاب‌شده برای شما",
+    "pickedChose": "شما {{label}} را انتخاب کردید",
+    "pickedSignup": "از ثبت‌نام شما",
+    "pickedMoments": "از لحظه‌های شما",
+    "pickedReads": "مطالبی که برای شما انتخاب شده",
+    "pickedWrote": "این هفته دربارهٔ {{label}} نوشتید",
+    "save": "ذخیره",
+    "minRead": "{{count}} دقیقه مطالعه",
+    "inShort": "به‌طور خلاصه",
+    "lastReviewed": "آخرین بازبینی",
+    "tryThisNow": "همین حالا امتحان کنید",
+    "couldNotLoad": "این مطلب بارگذاری نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.",
+    "relatedReads": "مطالب مرتبط",
+    "subtitlePlain": "مطالب کوتاه و دوره‌ها.",
+    "firstWeekKicker": "۷ روز · اختیاری",
+    "weekCourseTitle": "یک هفته برای رهایی از گیر کردن",
+    "weekCourseDescription": "هر روز یک پرسش و یک گام عملی، برای هفت روز. با سرعت خودتان پیش بروید.",
+    "searching": "در حال جست‌وجو…",
+    "startHereReads": "مطالب برای شروع"
   },
   "list": {
     "recommended": "پیشنهادی برای شما",
@@ -53,7 +75,32 @@
     "progress": "{{percent}}% تکمیل شده",
     "modules": "{{count}} بخش",
     "estimatedTime": "{{minutes}} دقیقه",
-    "bug": "گزارش مشکل"
+    "bug": "گزارش مشکل",
+    "organisation": "سازمان",
+    "privacySafety": "حریم خصوصی و ایمنی",
+    "helpGroup": "راهنما",
+    "therapist": "درمانگر",
+    "help": "راهنما و پشتیبانی",
+    "dark": "تیره",
+    "system": "خودکار",
+    "light": "روشن",
+    "large": "بزرگ",
+    "small": "کوچک",
+    "normal": "معمولی",
+    "appearance": "ظاهر و اندازهٔ متن",
+    "tone": "شیوهٔ صحبت Thera",
+    "suggestions": "پیشنهادهای شخصی‌سازی‌شده",
+    "privacy": "حریم خصوصی و داده‌ها",
+    "location": "مکان و منطقهٔ زمانی",
+    "delete": "حذف حساب",
+    "subtitle": "Theralink را به شیوهٔ خودتان تنظیم کنید.",
+    "yourApp": "برنامهٔ شما",
+    "appearanceShort": "ظاهر",
+    "textSize": "اندازهٔ متن",
+    "yourCare": "مراقبت شما",
+    "therapistValue": "اتصال یا دعوت",
+    "organisationValue": "پیوستن با کد",
+    "feedback": "ارسال بازخورد"
   },
   "module": {
     "complete": "تکمیل بخش",
@@ -147,7 +194,10 @@
     "breatheIn": "دم...",
     "hold": "نگه دارید...",
     "breatheOut": "بازدم...",
-    "noPressure": "بدون فشار. هر وقت خواستید ببندید."
+    "noPressure": "بدون فشار. هر وقت خواستید ببندید.",
+    "finish": "پایان",
+    "stepOf": "گام {{current}} از {{total}}",
+    "nextStep": "گام بعدی"
   },
   "lessonCard": {
     "audioIssueTitle": "مشکل در پخش صدا",
@@ -160,7 +210,8 @@
     "ariaPlayAudio": "پخش صدای این درس",
     "exerciseLabel": "تمرین",
     "purposeLabel": "هدف: {{purpose}}",
-    "instructionsLabel": "دستورالعمل‌ها"
+    "instructionsLabel": "دستورالعمل‌ها",
+    "optionalPractice": "تمرین اختیاری"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -188,7 +239,8 @@
     "listen": "گوش دادن",
     "ttsWhyThisHappens": "چرا این اتفاق می‌افتد.",
     "ttsWhatToDo": "چه کار کنیم.",
-    "ttsLowEnergyPrefix": "اگر امروز سنگین است، این هم حساب می‌شود: {{option}}"
+    "ttsLowEnergyPrefix": "اگر امروز سنگین است، این هم حساب می‌شود: {{option}}",
+    "references": "منابع و مطالعهٔ بیشتر"
   },
   "moduleFeedback": {
     "question": "آیا این امروز کمک کرد؟",
@@ -203,7 +255,9 @@
     "trackLessonProgress": "{{trackName}} · درس {{current}} از {{total}}",
     "practiceWithGuidance": "تمرین با راهنمایی (۲ دقیقه)",
     "completed": "تکمیل شد",
-    "markAsComplete": "علامت‌گذاری به‌عنوان تکمیل‌شده"
+    "markAsComplete": "علامت‌گذاری به‌عنوان تکمیل‌شده",
+    "completeAndContinue": "تکمیل بخش و ادامه",
+    "finishLessonsFirst": "برای تمام کردن این بخش همهٔ درس‌ها را بخوانید."
   },
   "outcomeStatement": {
     "position": {

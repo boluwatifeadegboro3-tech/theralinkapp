@@ -137,6 +137,14 @@
     "calendar": "Ongeza kwenye kalenda",
     "calendarDetail": "Google, Apple au Outlook",
     "calendarOther": "Apple, Outlook au nyingine",
-    "messageDetail": "Ukichelewa"
+    "messageDetail": "Ukichelewa",
+    "briefMissing": "Baadhi ya haya hayakuweza kupakiwa, na huenda yakajumuisha alama za usalama. Usichukulie kwamba kila kitu kiko salama.",
+    "endFailed": "Kipindi hakikuweza kumalizwa sasa hivi",
+    "tryAgainShort": "Tafadhali jaribu tena.",
+    "end": "Maliza kipindi",
+    "endConfirm": "Maliza kipindi",
+    "endTitle": "Umalize kipindi kwa nyote wawili?",
+    "endBody": "Simu itafungwa kwako na kwa {{name}}, na kipindi kitawekwa kuwa kimekwisha.",
+    "keepGoing": "Endelea"
   }
 }

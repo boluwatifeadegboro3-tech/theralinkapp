@@ -32,7 +32,10 @@
     "transcribing": "Inaandika...",
     "listeningSpeakNow": "Inasikiliza... zungumza sasa",
     "aiDisclaimer": "Theralink inaweza kufanya makosa. Si mbadala wa utunzaji wa kitaalamu.",
-    "messageLabel": "Tuma ujumbe"
+    "messageLabel": "Tuma ujumbe",
+    "stopVoice": "Acha kuingiza kwa sauti",
+    "startVoice": "Zungumza badala ya kuandika",
+    "send": "Tuma ujumbe"
   },
   "chat": {
     "placeholder": "Tuma ujumbe kwa Thera...",
@@ -65,7 +68,8 @@
     "timeoutDesc": "Hakuna jibu bado. Tafadhali jaribu tena.",
     "retryHint": "Ujumbe huo haukufika. Tafadhali jaribu tena.",
     "connectionIssue": "Tatizo la muunganisho",
-    "deleteError": "Hitilafu ya kufuta mazungumzo"
+    "deleteError": "Hitilafu ya kufuta mazungumzo",
+    "upgradePlus": "Majibu yako ya bure yanaanza tena kesho, au pata Thera Plus kwa hadi majibu 1,000 kwa siku."
   },
   "suggestions": {
     "title": "Mada Zinazopendekezwa",
@@ -80,7 +84,7 @@
   },
   "disclaimer": {
     "title": "Tahadhari ya Msaada wa AI",
-    "text": "Thera hutoa mazungumzo ya msaada lakini si mbadala wa utunzaji wa kitaalamu wa afya ya akili. Ikiwa unakabiliwa na dharura, tafadhali wasiliana na mtaalamu wa afya ya akili au huduma za dharura."
+    "text": "Thera hutoa mazungumzo ya kutia moyo lakini si mbadala wa huduma ya kitaalamu ya afya ya akili. Ikiwa uko katika hali ya dharura, tafadhali wasiliana na mtaalamu wa afya ya akili au huduma za dharura."
   },
   "feedback": {
     "helpful": "Je, hii ilikuwa ya msaada?",
@@ -120,7 +124,7 @@
         "description": "Msaada wa ujumbe wa maandishi ikiwa kuzungumza kwa sauti kunahisi kuwa ni kingi sana."
       },
       "nhs111": {
-        "description": "Msaada wa haraka wa kitiba na afya ya akili usio hatarishi maisha."
+        "description": "Msaada wa haraka kwa hali isiyohatarisha maisha. Chagua chaguo la afya ya akili unapopiga simu."
       }
     }
   },
@@ -244,7 +248,15 @@
         "Kitu kimebadilika",
         "Anza upya badala yake"
       ]
-    }
+    },
+    "pausedMoment": "Ulitoka kwenye {{title}} ukiwa \"{{step}}\". Nini kinaendelea? Mahali ulipoishia pamehifadhiwa, kwa hiyo tunaweza kurudi wakati wowote ukiwa tayari.",
+    "pausedMomentWithRef": "Ulitoka kwenye {{title}} ukiwa \"{{step}}\". Hadi sasa ulishiriki: \"{{ref}}\". Nini kinaendelea? Mahali ulipoishia pamehifadhiwa, kwa hiyo tunaweza kurudi wakati wowote ukiwa tayari.",
+    "pausedMomentChips": [
+      "Naona ni mengi sana",
+      "Ninataka kueleza",
+      "Sina hakika nijibu vipi"
+    ],
+    "pickUp": "Ulishiriki: \"{{text}}\". Tunaweza kuendelea kutoka hapo hapo, huhitaji kurudia."
   },
   "chatContainer": {
     "brandName": "Thera",
@@ -261,7 +273,7 @@
     },
     "crisisDialog": {
       "title": "Usalama wako ni muhimu zaidi",
-      "description": "Inaonekana unaweza kuwa unapitia jambo kubwa. Thera hajawekewa vifaa vya msaada wa dharura. tafadhali tafuta msaada wa kitaalamu wa haraka.",
+      "description": "Inaonekana huenda unapitia jambo zito. Thera hawezi kusaidia katika hali ya dharura.",
       "resourcesLabel": "Rasilimali za dharura:",
       "samaritans": "🇬🇧 Samaritans: 116 123 (bure, saa 24/7)",
       "shout": "Shout: Tuma HELLO kwa 85258",
@@ -271,11 +283,16 @@
       "notMonitored": "Hakuna mtu Theralink anayefuatilia mazungumzo haya, na hakuna atakayewasiliana nawe. Tafadhali wasiliana na mmoja wa hawa sasa. Ni watu wanaoweza kusaidia.",
       "therapistNote": "Ukiendelea, mtaalamu wako wa tiba atapata ujumbe mfupi kwamba huenda unapitia wakati mgumu. Huenda asiuone kwa saa au siku kadhaa."
     },
-    "getHelpLink": "Pata msaada sasa"
+    "getHelpLink": "Pata msaada sasa",
+    "pausedMoment": "Mahali ulipoishia kwenye {{title}} pamehifadhiwa",
+    "backToMoment": "Rudi",
+    "newChatShort": "Mazungumzo mapya",
+    "toneShort": "Mtindo wa kuzungumza",
+    "pageTitle": "Ongea na Thera"
   },
   "checkInPrime": {
-    "withTopic": "Asante kwa kujisajili. Ninaweza kuona kujisajili kwako, hivyo tunaweza kuendelea kutoka hapo. Ni nini kinachostahili zaidi kuzungumza kwa sasa?",
-    "noTopic": "Asante kwa kujisajili. Ninaweza kuona kujisajili kwako, hivyo tunaweza kuendelea kutoka hapo. Ni nini kinachostahili zaidi kuzungumza kwa sasa?",
+    "withTopic": "Asante kwa kujisajili. Ninaona kujisajili kwako, kwa hiyo tunaweza kuendelea kutoka hapo. Ni nini unachohisi kinafaa zaidi kuzungumziwa sasa hivi?",
+    "noTopic": "Asante kwa kujisajili. Ninaona kujisajili kwako, kwa hiyo tunaweza kuendelea kutoka hapo. Ni nini unachohisi kinafaa zaidi kuzungumziwa sasa hivi?",
     "chips": [
       "Kuna zaidi ya hilo",
       "Nahitaji tu kutoa hisia",
@@ -283,14 +300,47 @@
     ]
   },
   "crisisWatch": {
-    "body": "Baadhi ya uliyoandika yanasikika mazito sana. Si lazima uyabebe peke yako: mtu anaweza kuzungumza nawe sasa hivi."
+    "body": "Baadhi ya uliyoandika yanasikika mazito sana. Si lazima uyabebe peke yako: mtu anaweza kuzungumza nawe sasa hivi.",
+    "title": "Maneno yako yamehifadhiwa"
   },
   "remembered": {
     "ask": "Ilikuwaje?",
-    "today": "Leo"
+    "today": "Leo",
+    "todayPlain": "leo",
+    "yesterday": "Jana",
+    "intro": "{{day}} ulifanya Wakati. Ulipanga hatua inayofuata:",
+    "did": "Niliifanya",
+    "notYet": "Bado",
+    "else": "Kuna jambo jingine akilini mwangu",
+    "message": "Kuhusu Wakati wangu wa \"{{title}}\" wa {{day}}: hatua yangu inayofuata ilikuwa \"{{step}}\". {{reply}}",
+    "note": "Thera hukumbuka Nyakati zako kwa wiki moja.",
+    "change": "Badilisha kwenye Mipangilio",
+    "helpedBefore": "Ilikusaidia hapo awali · Ifungue",
+    "yesterdayPlain": "jana",
+    "onDay": "Siku ya {{day}}"
   },
   "theraDown": {
     "write": "Andika yaliyo moyoni",
-    "moments": "Nyakati"
+    "moments": "Nyakati",
+    "title": "Thera hawezi kujibu sasa hivi",
+    "body": "Hili ni tatizo la upande wetu, si jambo ulilofanya wewe. Ujumbe wako bado uko kwenye kisanduku hapa chini. Hivi hufanya kazi bila Thera:",
+    "therapist": "Mtumie mtaalamu wangu ujumbe",
+    "help": "Pata msaada sasa"
+  },
+  "modes": {
+    "question": "Ungependa nikusaidie vipi?",
+    "listen": "Sikiliza tu",
+    "listenHint": "Nitakusikiliza hadi mwisho. Hakuna ushauri isipokuwa uombe.",
+    "sort": "Nisaidie kulipanga",
+    "sortHint": "Tutalitatua na kupata hatua moja inayofuata.",
+    "calm": "Nitulize",
+    "calmHint": "Nitakuongoza kwenye zoezi fupi la kutulia, hatua kwa hatua.",
+    "optional": "Si lazima. Unaweza pia kuanza tu kuandika."
+  },
+  "theraPlus": {
+    "onTitle": "Thera Plus imewashwa",
+    "onBody": "Sasa unaweza kupata hadi majibu 1,000 ya Thera kwa siku. Inaweza kuchukua dakika moja kuanza. Tazama mpango wako kwenye Mipangilio.",
+    "cancelledTitle": "Hakuna malipo yaliyochukuliwa",
+    "cancelledBody": "Unaweza kupata Thera Plus wakati wowote kutoka Mipangilio."
   }
 }

@@ -87,7 +87,15 @@
     "footerDisclaimer": "Theralink حمایت در بحران یا مداخلهٔ اورژانسی ارائه نمی‌دهد. فهرست‌های بالا استانداردهای احراز صلاحیت خود را دارند. ما مسئولیتی در قبال درمانگرانی که از طریق فهرست‌های بیرونی پیدا می‌شوند نمی‌پذیریم.",
     "requiredField": "الزامی",
     "enterValidEmail": "یک ایمیل معتبر وارد کنید",
-    "back": "بازگشت"
+    "back": "بازگشت",
+    "tryAgain": "تلاش دوباره",
+    "getHelpNow": "همین حالا کمک بگیرید",
+    "titlePlain": "یافتن درمانگر",
+    "subtitlePlain": "لازم نیست این کار را تنها انجام دهید.",
+    "haveCode": "از درمانگرتان کدی دارید؟",
+    "listCouldNotLoad": "فهرست بارگذاری نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید، یا از فهرست‌های پایین استفاده کنید.",
+    "inCrisisShort": "همین حالا در بحران هستید؟",
+    "footerShort": "فهرست‌ها اعضای خود را بررسی می‌کنند. Theralink خدمات بحران نیست."
   },
   "header": {
     "title": "پورتال درمانگر",
@@ -209,7 +217,16 @@
     "clientFallback": "مراجع",
     "external": "بیرونی",
     "assignExercise": "تخصیص تمرین",
-    "lastCheckInAgo": "ثبت حال {{time}}"
+    "lastCheckInAgo": "ثبت حال {{time}}",
+    "filterNeedsAttention": "نیازمند توجه",
+    "needsAttention": "نیازمند توجه",
+    "activeAgoLine": "فعال {{time}}",
+    "connectedOn": "متصل از {{date}}",
+    "connected": "متصل",
+    "activeAgo": "فعال {{time}}",
+    "openClientAria": "باز کردن {{name}}",
+    "openWorkspace": "باز کردن فضای کاری",
+    "filterQuiet": "ساکت"
   },
   "clientDetail": {
     "openWorkspace": "فضای کاری",
@@ -254,7 +271,7 @@
       "modulesDone": "بخش‌های انجام‌شده",
       "pendingTasks": "کارهای در انتظار"
     },
-    "externalBanner": "این یک مراجع بیرونی است که در Theralink ثبت‌نام نکرده است. یادداشت‌های جلسه، تکالیف و زمان‌بندی کاملاً در دسترس هستند. داده‌های ثبت حال، فعالیت بهزیستی و پیام‌رسانی درون اپلیکیشن به حساب Theralink نیاز دارند.",
+    "externalBanner": "این مراجع بیرونی است و در Theralink ثبت‌نام نکرده است. یادداشت‌های جلسه، تکالیف و زمان‌بندی کاملاً در دسترس‌اند. داده‌های ثبت حال، فعالیت بهزیستی و پیام‌رسانی درون برنامه به حساب Theralink نیاز دارند.",
     "tabs": {
       "overview": "نمای کلی",
       "assessments": "ارزیابی‌ها",
@@ -262,7 +279,8 @@
       "checkins": "ثبت حال‌ها",
       "assignments": "تکالیف",
       "notes": "یادداشت‌های جلسه",
-      "progress": "پیشرفت"
+      "progress": "پیشرفت",
+      "beforeSession": "پیش از جلسهٔ بعدی"
     },
     "theraNoticed": "Thera متوجه شد",
     "theraNoticedDesc": "الگوهای اخیر برگرفته از فعالیت این مراجع.",
@@ -315,7 +333,8 @@
         "safety": "ملاحظات ایمنی",
         "goals": "اهداف درمان"
       },
-      "age": "سن"
+      "age": "سن",
+      "notAnswered": "پاسخ داده نشده"
     },
     "notesAndPlan": "فضای کاری",
     "panel": {
@@ -323,8 +342,19 @@
       "more": "بیشتر",
       "nextSession": "جلسهٔ بعدی",
       "copingPlan": "برنامهٔ مقابله",
-      "exercisesDone": "{{done}} از {{total}} انجام شد"
-    }
+      "exercisesDone": "{{done}} از {{total}} انجام شد",
+      "lastCheckIn": "آخرین ثبت حال {{ago}}",
+      "noSession": "چیزی رزرو نشده",
+      "exercises": "تمرین‌ها",
+      "noExercises": "هنوز چیزی فرستاده نشده",
+      "exercisesDue": "{{done}} از {{total}} انجام شد · مهلت بعدی {{day}}",
+      "copingWritten": "نوشته شده",
+      "copingNotYet": "هنوز نوشته نشده",
+      "openWorkspace": "باز کردن فضای کاری کامل",
+      "workspaceHint": "فرم پذیرش، یادداشت‌ها، ثبت حال‌ها و پرداخت‌ها در فضای کاری هستند."
+    },
+    "flagsMissing": "هشدارهای ایمنی بارگذاری نشد. این را به معنای بی‌خطر بودن همه‌چیز ندانید.",
+    "detailsMissing": "بخشی از اطلاعات این مراجع بارگذاری نشد، که ممکن است شامل هشدارهای ایمنی باشد. این صفحه را به معنای بی‌خطر بودن همه‌چیز ندانید."
   },
   "invitationsPage": {
     "pageTitle": "دعوت‌های من · Theralink",
@@ -345,7 +375,16 @@
       "cancelled": "لغوشده"
     },
     "back": "بازگشت",
-    "kicker": "درمانگر شما"
+    "kicker": "درمانگر شما",
+    "title": "دعوت‌نامه‌ها",
+    "sentTo": "ارسال‌شده به {{email}}",
+    "waiting": "در انتظار شما",
+    "earlier": "قبلی‌ها",
+    "sentShort": "ارسال‌شده {{time}}",
+    "openFor_one": "{{count}} روز دیگر باز است",
+    "openFor_other": "{{count}} روز دیگر باز است",
+    "reviewInvitation": "بررسی دعوت‌نامه",
+    "privacyNote": "تا نپذیرید چیزی به اشتراک گذاشته نمی‌شود. نوشته‌های قبلی خصوصی می‌مانند."
   },
   "invitationPage": {
     "pageTitle": "دعوت درمانگر · Theralink",
@@ -364,8 +403,8 @@
     "alreadyDeclinedBody": "اگر نظرتان عوض شد، از <1>{{name}}</1> بخواهید دعوت جدیدی بفرستد.",
     "cancelledTitle": "این دعوت لغو شد",
     "cancelledBody": "درمانگر پیش از پذیرش، دعوت را لغو کرد.",
-    "signInPrompt": "برای پذیرفتن، با <1>{{email}}</1> وارد شوید یا یک حساب رایگان Theralink بسازید.",
-    "signInPromptNoEmail": "برای پذیرفتن، وارد شوید یا یک حساب رایگان Theralink بسازید.",
+    "signInPrompt": "تازه با Theralink آشنا شده‌اید؟ با <1>{{email}}</1> حساب رایگان بسازید. به چند پرسش کوتاه پاسخ می‌دهید و به محض ساخته شدن حساب متصل می‌شوید. قبلاً ثبت‌نام کرده‌اید؟ با همان نشانی وارد شوید و بپذیرید.",
+    "signInPromptNoEmail": "حساب رایگان بسازید یا وارد شوید، سپس این دعوت را بررسی کنید و بپذیرید.",
     "createAccountOrSignIn": "ایجاد حساب یا ورود",
     "senderViewSentTo": "این دعوتی است که فرستاده‌اید به",
     "senderViewAwaiting": "در انتظار پاسخ او",
@@ -400,7 +439,10 @@
     "connectedToastTitle": "متصل شد",
     "connectedToastDescription": "اکنون به درمانگر خود متصل هستید.",
     "yourTherapistLower": "درمانگر شما",
-    "back": "بازگشت"
+    "back": "بازگشت",
+    "signIn": "ورود",
+    "openDashboard": "باز کردن Theralink",
+    "signUp": "ثبت‌نام"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "یک مراجع",
@@ -417,7 +459,7 @@
     "notNow": "الان نه",
     "connectedToastTitle": "متصل شد",
     "connectedToastDescription": "او اکنون در فهرست مراجعان شما نمایش داده می‌شود.",
-    "errorNotVerifiedTherapist": "حساب شما هنوز یک حساب درمانگر تأییدشده نیست. پس از تأیید درخواستتان می‌توانید این دعوت را بپذیرید.",
+    "errorNotVerifiedTherapist": "این دعوت را برای شما ذخیره کرده‌ایم. پس از تأیید درخواست درمانگری شما، به‌طور خودکار به این مراجع متصل می‌شوید.",
     "errorNotFound": "آن دعوت را پیدا نکردیم. از مراجعتان بخواهید دعوت جدیدی بفرستد.",
     "errorGeneric": "آن دعوت دیگر فعال نیست. از مراجعتان بخواهید دعوت جدیدی بفرستد."
   },
@@ -472,7 +514,7 @@
     "deselectAll": "لغو انتخاب همه",
     "noActiveClients": "هیچ مراجع فعالی وجود ندارد.",
     "clientFallback": "مراجع",
-    "assignmentType": "نوع تکلیف",
+    "assignmentType": "چه چیزی به اشتراک بگذارید",
     "selectTypePlaceholder": "انتخاب نوع",
     "typeTrack": "مسیر",
     "typeModule": "بخش",
@@ -488,12 +530,37 @@
     "titleLabel": "عنوان",
     "titlePlaceholder": "عنوان تکلیف",
     "instructionsLabel": "دستورالعمل‌ها (اختیاری)",
-    "instructionsPlaceholder": "هر دستورالعمل خاصی برای مراجعتان اضافه کنید...",
+    "instructionsPlaceholder": "هر چیزی که می‌خواهید بداند یا انجام دهد",
     "dueDateOptional": "مهلت (اختیاری)",
     "cancel": "انصراف",
     "creating": "در حال ایجاد…",
     "previewDue": "مهلت {{date}}",
-    "edit": "ویرایش"
+    "edit": "ویرایش",
+    "send": "ارسال",
+    "shareTitleNone": "چیزی به اشتراک بگذارید",
+    "shareTitleNamed": "اشتراک‌گذاری با {{names}}",
+    "shareDescription": "یک تمرین، مطلب، لینک یا هر چیزی با کلمات خودتان. بلافاصله به آن‌ها اطلاع داده می‌شود و پیش از مهلت یادآوری دریافت می‌کنند.",
+    "reviewIntroNamed": "این چیزی است که {{names}} خواهند دید. تا «ارسال» را نزنید چیزی فرستاده نمی‌شود.",
+    "previewFrom": "از طرف درمانگرتان",
+    "previewRead": "مطلب · {{minutes}} دقیقه",
+    "openToCheck": "بازش کنید تا دقیقاً ببینید چه خواهند کرد",
+    "previewRecipients": "ارسال به",
+    "whoGetsIt": "چه کسی دریافتش می‌کند",
+    "typeTool": "تمرین جعبه‌ابزار",
+    "typeMoment": "لحظهٔ «برای همین حالا»",
+    "typeAssessment": "پرسشنامهٔ ارزیابی",
+    "typeLibraryGuide": "مطلب کتابخانه",
+    "typeExternalLink": "لینک بیرونی (ویدیو، مقاله، پادکست)",
+    "chooseTool": "یک تمرین انتخاب کنید",
+    "chooseItemPlaceholder": "یکی را انتخاب کنید",
+    "chooseItem": "انتخاب کنید چه چیزی تکلیف شود",
+    "linkLabel": "لینک وب",
+    "linkOptionalLabel": "افزودن لینک وب (اختیاری)",
+    "linkInvalid": "نشانی کامل وب را وارد کنید، مثل https://example.com",
+    "dueReminderHint": "اگر مهلت تعیین شود، مراجعتان یک روز قبل یک یادآوری دریافت می‌کند.",
+    "preview": "پیش‌نمایش",
+    "sentToNames": "برای {{names}} ارسال شد",
+    "sentWhere": "در «برنامهٔ مراقبت» آن‌ها نمایش داده می‌شود."
   },
   "sessionNotes": {
     "title": "یادداشت‌های جلسه",
@@ -560,7 +627,40 @@
       "description": "این یادداشت دربارهٔ {{name}} به‌عنوان جلسهٔ بحران برچسب خورده است. می‌توانید علاوه بر آن یک هشدار خطر ایجاد کنید تا همراه با سایر هشدارهای خطرش بررسی شود — یا فقط یادداشت را با همین برچسب ذخیره کنید.",
       "notNow": "فقط یادداشت را ذخیره کن",
       "flagConcern": "علامت‌گذاری یک نگرانی"
-    }
+    },
+    "typeShort": "نوع",
+    "noteCount_one": "{{count}} یادداشت",
+    "noteCount_other": "{{count}} یادداشت",
+    "itemsCount_one": "{{count}} مورد افزوده شد",
+    "itemsCount_other": "{{count}} مورد افزوده شد",
+    "todayLead": "امروز:",
+    "soap": {
+      "s": "آنچه گفتند",
+      "sHint": "کلمات خودشان، هفته چه حسی داشت…",
+      "o": "آنچه متوجه شدید",
+      "oHint": "ظاهر و رفتار، عاطفه، مشارکت…",
+      "a": "ارزیابی شما",
+      "aHint": "پیشرفت، خطر، فرمول‌بندی…",
+      "p": "برنامه",
+      "pHint": "گام‌های بعدی، مداخله‌ها…",
+      "aShort": "ارزیابی"
+    },
+    "todayTail": "یادداشت",
+    "drafting": "در حال نوشتن پیش‌نویس…",
+    "redraft": "پیش‌نویس دوباره با هوش مصنوعی",
+    "draftWithAi": "پیش‌نویس با هوش مصنوعی",
+    "draftHint": "پیش‌نویس بر اساس ثبت حال‌ها و اهداف آن‌ها نوشته شده. پیش از ذخیره ویرایش کنید.",
+    "dateShort": "تاریخ",
+    "freeText": "متن آزاد",
+    "themesShort": "موضوع‌ها",
+    "addShort": "+ افزودن",
+    "practiceFor": "تمرین برای {{name}}",
+    "removeItemAria": "حذف {{item}}",
+    "focusNextTime": "تمرکز دفعهٔ بعد",
+    "saveNote": "ذخیرهٔ یادداشت",
+    "pastLead": "یادداشت‌های",
+    "pastTail": "پیشین",
+    "practiceHeading": "تمرین برای مراجع"
   },
   "sessionPrep": {
     "title": "آماده‌سازی جلسه با هوش مصنوعی",
@@ -598,7 +698,12 @@
       "areasOfConcern": "حوزه‌های نگرانی",
       "notes": "یادداشت‌ها",
       "generalSummary": "خلاصهٔ کلی"
-    }
+    },
+    "kicker": "خلاصهٔ هوش مصنوعی · ۷ روز اخیر",
+    "descriptionShort": "مطالعه‌ای کوتاه پیش از دیدارتان.",
+    "titleBeforeSession": "پیش از جلسه",
+    "generateBtnPrepare": "آماده کردن خلاصه",
+    "sourceNote": "با هوش مصنوعی و از آنچه مراجعتان به اشتراک گذاشته و آنچه خودتان ثبت کرده‌اید نوشته شده است. هرگز تشخیص نمی‌دهد؛ آن را با یادداشت‌های خود تطبیق دهید."
   },
   "insights": {
     "title": "بینش‌های مراجع",
@@ -615,7 +720,7 @@
     "commonTags": "رایج‌ترین برچسب‌های هیجانی",
     "recurringFeelings": "احساسات تکرارشونده‌ای که این مراجع ثبت کرده است",
     "recentCheckIns": "ثبت حال‌های اخیر",
-    "noCheckInData": "هنوز دادهٔ ثبت حالی در دسترس نیست.",
+    "noCheckInData": "هنوز ثبت حالی نیست",
     "mood": "خلق",
     "stress": "استرس",
     "generateReport": "گزارش ماهانه",
@@ -663,7 +768,11 @@
       "noteOnly": "یادداشت نوشتاری",
       "stress": "استرس {{n}}",
       "sleep": "خواب {{n}}/5",
-      "energy": "انرژی {{n}}/5"
+      "energy": "انرژی {{n}}/5",
+      "pastFlags": "هشدارهای ایمنی گذشته",
+      "kicker": "از آخرین جلسه · فقط خواندنی",
+      "safetyTitle": "هشدارهای ایمنی",
+      "aboutTitle": "دربارهٔ {{name}}"
     },
     "tabs": {
       "notes": "یادداشت‌های جلسه",
@@ -673,7 +782,13 @@
       "availability": "زمان‌های در دسترس",
       "prep": "آماده‌سازی جلسه",
       "activity": "فعالیت",
-      "nextSession": "جلسهٔ بعدی"
+      "nextSession": "جلسهٔ بعدی",
+      "sharedShort": "به‌اشتراک‌گذاشته‌شده",
+      "notesShort": "یادداشت‌ها",
+      "nextShort": "بعدی",
+      "planShort": "برنامه",
+      "payments": "پرداخت‌ها",
+      "payShort": "پرداخت"
     },
     "goals": {
       "title": "اهداف درمان",
@@ -684,7 +799,7 @@
       "done": "انجام شد"
     },
     "milestones": {
-      "title": "نقاط عطف درمان",
+      "title": "نقاط عطف",
       "placeholder": "ثبت یک نقطهٔ عطف به‌دست‌آمده...",
       "addAria": "افزودن نقطهٔ عطف",
       "noMilestones": "هنوز نقطهٔ عطفی ثبت نشده است.",
@@ -695,7 +810,10 @@
       "description": "یادداشت‌های خصوصی دربارهٔ الگوها، رفتارها و مشاهدات پیشرفت. با مراجع به اشتراک گذاشته نمی‌شود.",
       "placeholder": "مشاهدات بالینی خصوصی خود را اینجا ثبت کنید...",
       "save": "ذخیرهٔ مشاهدات",
-      "saved": "مشاهدات ذخیره شد."
+      "saved": "مشاهدات ذخیره شد.",
+      "titlePrivate": "یادداشت‌های خصوصی",
+      "descriptionShort": "فقط شما این‌ها را می‌بینید.",
+      "saveShort": "ذخیرهٔ یادداشت‌ها"
     },
     "sessions": {
       "title": "جلسات {{name}}",
@@ -714,10 +832,30 @@
     "more": "بیشتر",
     "sections": {
       "copingPlanHint": "برای لحظه‌های سخت‌تر",
-      "copingPlan": "برنامهٔ مقابله"
+      "copingPlan": "برنامهٔ مقابله",
+      "youShared": "شما به اشتراک گذاشتید",
+      "paymentsFrom": "پرداخت‌های {{name}}"
     },
     "message": "پیام",
-    "newCount": "{{count}} مورد جدید"
+    "newCount": "{{count}} مورد جدید",
+    "intake": {
+      "title": "دربارهٔ {{name}}",
+      "none": "هنوز فرم پذیرشی نیست",
+      "notAnswered": "پاسخ داده نشده"
+    },
+    "bookAnother": "رزرو جلسهٔ دیگر",
+    "joinNow": "پیوستن به ویدیو",
+    "book": "رزرو",
+    "shareSomething": "چیزی به اشتراک بگذارید",
+    "nextSessionLine": "جلسهٔ بعدی {{when}}",
+    "thisPerson": "این فرد",
+    "breadcrumbAria": "مسیر صفحه",
+    "privateLine": "خصوصی برای شما",
+    "suggestResource": "پیشنهاد یک منبع",
+    "sinceLine": "از {{month}}",
+    "noSessionLine": "جلسه‌ای رزرو نشده",
+    "share": "اشتراک‌گذاری",
+    "sectionsAria": "بخش‌های فضای کاری"
   },
   "availability": {
     "title": "زمان‌های در دسترس هفتگی",
@@ -763,7 +901,7 @@
   "moderation": {
     "loading": "در حال بارگذاری تخصیص‌های نظارت…",
     "noAssignmentsTitle": "هیچ تخصیص حلقه‌ای وجود ندارد",
-    "noAssignmentsDesc": "هنوز برای نظارت بر هیچ حلقهٔ حمایت همتایانی تعیین نشده‌اید. اگر علاقه دارید ناظر حق‌الزحمه‌ای شوید، با <1>مدیر</1> تماس بگیرید.",
+    "noAssignmentsDesc": "هنوز برای نظارت بر هیچ حلقهٔ حمایتی همتایان تعیین نشده‌اید. اگر علاقه‌مندید ناظر دستمزدبگیر شوید، با <1>مدیر سامانه</1> تماس بگیرید.",
     "myCircles": "حلقه‌های من",
     "myCirclesDesc": "حلقه‌های حمایت همتایانی که ناظرشان هستید.",
     "unknownCircle": "حلقهٔ نامشخص",
@@ -874,7 +1012,8 @@
     "proposedOn": "پیشنهادشده در",
     "acceptErrorNotFound": "این پیشنهاد دیگر وجود ندارد.",
     "acceptErrorAlreadyHandled": "به این پیشنهاد قبلاً پاسخ داده شده است.",
-    "acceptErrorExpired": "این پیشنهاد منقضی شده است. از درمانگرتان بخواهید زمان جدیدی بفرستد."
+    "acceptErrorExpired": "این پیشنهاد منقضی شده است. از درمانگرتان بخواهید زمان جدیدی بفرستد.",
+    "cancellationPolicy": "لغو تا ۲۴ ساعت قبل رایگان است. لغو دیرتر یا جلسهٔ از دست رفته بازپرداخت نمی‌شود. اگر درمانگرتان لغو کند، کل مبلغ بازگردانده می‌شود."
   },
   "verification": {
     "title": "وضعیت احراز صلاحیت",
@@ -892,11 +1031,20 @@
     "emailPlaceholder": "client@example.com",
     "emailHint": "الزامی. از این طریق با او ارتباط می‌گیریم.",
     "noteLabel": "یادداشت کوتاه (اختیاری)",
-    "notePlaceholder": "یک جملهٔ کوتاه که در دعوت‌نامه خواهد دید.",
+    "notePlaceholder": "یادداشتی کوتاه که به‌صورت خصوصی درون Theralink می‌بیند.",
     "shareLinkLabel": "یا لینک دعوت خود را به اشتراک بگذارید",
     "cancel": "انصراف",
     "sending": "در حال ارسال…",
-    "sendInvitation": "ارسال دعوت‌نامه"
+    "sendInvitation": "ارسال دعوت‌نامه",
+    "nameShort": "نام",
+    "emailShort": "ایمیل",
+    "titleEmail": "دعوت با ایمیل",
+    "descriptionShort": "دعوتی خصوصی از شما دریافت می‌کند.",
+    "limitShort": "طرح شما پر شده است.",
+    "upgrade": "ارتقا",
+    "noteShort": "یادداشت",
+    "addNote": "افزودن یادداشت کوتاه",
+    "freeLine": "اتصال برای او رایگان است. هزینهٔ جلسه‌ها جداگانه پرداخت می‌شود."
   },
   "betweenSessionActivity": {
     "statAssigned": "تخصیص‌یافته",
@@ -906,12 +1054,18 @@
     "heading": "فعالیت بین جلسات",
     "subheading": "تأملات، تکالیف و مشارکت را در کل فهرست مراجعانتان پیگیری کنید.",
     "recentAssignments": "تکالیف اخیر",
-    "noAssignments": "هنوز تکلیفی وجود ندارد.",
+    "noAssignments": "هنوز چیزی به اشتراک گذاشته نشده.",
     "clientFallback": "مراجع",
     "status": {
-      "done": "انجام شد"
+      "done": "انجام شد",
+      "overdue": "مهلت گذشته",
+      "started": "شروع شده",
+      "notStarted": "شروع نشده"
     },
-    "review": "بررسی"
+    "review": "بررسی",
+    "historyTitle": "تاریخچهٔ همهٔ آنچه فرستاده‌اید",
+    "sentOn": "ارسال‌شده {{date}}",
+    "reviewAria": "مرور آنچه فرستادید: {{title}}"
   },
   "boundariesCard": {
     "heading": "مرزها و مدل بین جلسات",
@@ -968,7 +1122,31 @@
       "from": "از",
       "to": "تا",
       "timezoneNote": "بر اساس منطقهٔ زمانی شما ({{timezone}})."
-    }
+    },
+    "short": {
+      "weekly": "هفتگی",
+      "reflectionOnly": "فقط تأمل",
+      "reflectionOnlyDesc": "فقط آنچه در جلسه‌هایمان مطرح می‌شود بررسی می‌کنم.",
+      "reviewsSummaries": "خلاصه‌ها پیش از قرار",
+      "reviewsSummariesDesc": "پیش از هر جلسه خلاصه را می‌خوانم، نه تک‌تک نوشته‌ها را.",
+      "occasional": "بررسی گاه‌به‌گاه",
+      "occasionalDesc": "ممکن است بین جلسه‌ها نوشته‌های به‌اشتراک‌گذاشته‌شده را ببینم.",
+      "perClient": "برای هر مراجع جدا تصمیم می‌گیرم",
+      "perClientDesc": "این را با هر مراجع توافق می‌کنم.",
+      "beforeAppointments": "پیش از قرارها",
+      "onDemand": "هر وقت خودم بخواهم",
+      "never": "هرگز"
+    },
+    "saveChanges": "ذخیرهٔ تغییرات",
+    "sections": {
+      "messages": "پیام‌های مراجعان",
+      "model": "شیوهٔ کار شما بین جلسه‌ها",
+      "cadence": "هر چند وقت یک‌بار بررسی می‌کنید",
+      "preview": "آنچه مراجعانتان می‌بینند"
+    },
+    "previewKicker": "در نمایه و گفت‌وگوی شما",
+    "previewQuiet": "پیام‌ها از {{from}} تا {{to}} متوقف‌اند.",
+    "previewHelp": "در شرایط اضطراری از «همین حالا کمک بگیرید» استفاده کنید."
   },
   "caseloadHealth": {
     "heading": "وضعیت فهرست مراجعان",
@@ -1041,7 +1219,9 @@
     "theirNote": "یادداشت او",
     "decline": "رد کردن",
     "accept": "پذیرفتن",
-    "statusLabel": "وضعیت: {{status}}"
+    "statusLabel": "وضعیت: {{status}}",
+    "nameLabel": "نام",
+    "countryLabel": "کشور"
   },
   "clientTimeline": {
     "title": "جدول زمانی مراجع",
@@ -1065,7 +1245,12 @@
     "chatAria": "گفت‌وگو با {{name}}",
     "showLess": "نمایش کمتر",
     "tagLowEngagement": "مشارکت کم",
-    "noCheckInsYet": "هنوز دادهٔ ثبت حالی در دسترس نیست."
+    "noCheckInsYet": "هنوز دادهٔ ثبت حالی در دسترس نیست.",
+    "tagSafety": "هشدار ایمنی",
+    "headingShort1": "نیازمند",
+    "headingShort2": "توجه",
+    "lastActiveLine": "آخرین فعالیت {{time}}",
+    "openAria": "باز کردن {{name}}"
   },
   "credentialReverificationBanner": {
     "title": "مدارک در حال احراز مجدد",
@@ -1119,7 +1304,7 @@
   },
   "perClientMessagingToggle": {
     "title": "اجازهٔ پیام‌رسانی بین جلسات",
-    "description": "تنظیم کلی شما را فقط برای این مراجع نادیده می‌گیرد. هشدارهای بحران همچنان دریافت می‌شوند.",
+    "description": "تنظیم معمول شما را فقط برای این فرد تغییر می‌دهد. هشدارهای بحران همچنان می‌رسند.",
     "updateError": "به‌روزرسانی ممکن نشد",
     "disabledTitle": "پیام‌رسانی برای این مراجع غیرفعال شد",
     "disabledDesc": "این مراجع اطلاعیه‌ای می‌بیند که شما فقط در جلسات ارتباط برقرار می‌کنید.",
@@ -1173,7 +1358,13 @@
       "پنجشنبه",
       "جمعه",
       "شنبه"
-    ]
+    ],
+    "suppressShort": "توقف همهٔ اعلان‌ها",
+    "suppressDescShort": "بدون اعلان فشاری یا ایمیل. نشانه‌ها وقتی Theralink را باز کنید نمایش داده می‌شوند.",
+    "safetyShort": "هشدارهای ایمنی همیشه به من می‌رسند",
+    "safetyDescShort": "توصیه می‌شود.",
+    "addWindow": "افزودن بازهٔ در دسترس بودن",
+    "savesInstantly": "این‌ها بلافاصله ذخیره می‌شوند."
   },
   "riskFlagClientCard": {
     "clientFallback": "مراجع",
@@ -1247,7 +1438,22 @@
     "copyLink": "کپی لینک",
     "cancelProposal": "لغو پیشنهاد",
     "peopleTab": "افراد",
-    "age": "سن"
+    "age": "سن",
+    "waitingForYou": "در انتظار شما",
+    "sessionsTab": "جلسه‌ها",
+    "new": "جدید",
+    "freeIntro": "جلسهٔ آشنایی رایگان",
+    "declinedRefunded": "کل مبلغ به مراجعتان بازگردانده شد.",
+    "timeTakenDesc": "کل مبلغ به مراجعتان بازگردانده شد.",
+    "declinedRefundFailed": "بازپرداخت انجام نشد. آن را از «صورت‌حساب»، «پرداخت‌ها» بازپرداخت کنید.",
+    "timeTakenTitle": "آن زمان دیگر خالی نیست",
+    "youInvited": "شما دعوت کردید",
+    "youOffered": "زمان‌هایی که پیشنهاد دادید",
+    "sentAgo": "ارسال‌شده {{when}}",
+    "wantsToWork": "می‌خواهد با شما کار کند",
+    "statusWaiting": "در انتظار",
+    "lookingFor": "به دنبال کمک برای",
+    "readIntake": "خواندن فرم پذیرش"
   },
   "sessionSnapshotStrip": {
     "avgMood": "میانگین خلق",
@@ -1359,7 +1565,7 @@
     "anonymous": "ناشناس"
   },
   "therapistDiscoveryPanel": {
-    "searchPlaceholder": "جست‌وجو بر اساس نام، مسئله، نوع درمان یا زبان…",
+    "searchPlaceholder": "جست‌وجو با نام یا آنچه نیاز دارید",
     "searchAriaLabel": "جست‌وجوی درمانگران",
     "locationAriaLabel": "موقعیت",
     "anywhereWorldwide": "هر جای جهان",
@@ -1385,7 +1591,10 @@
       "relationships": "روابط",
       "grief": "سوگ",
       "stressBurnout": "استرس و فرسودگی"
-    }
+    },
+    "onlineChip": "آنلاین",
+    "where": "کجا",
+    "noMatchesShort": "هنوز کسی پذیرای مراجع جدید نیست. فهرست‌های پایین را امتحان کنید."
   },
   "therapistBottomNav": {
     "items": {
@@ -1413,7 +1622,14 @@
     "heading": "اولین مراجع خود را اضافه کنید تا عملکرد <1>Theralink</1> را ببینید.",
     "subtitle": "داشبورد شما به محض ثبت حال یک مراجع پر می‌شود. یک گام.",
     "addFirstClient": "اولین مراجع خود را اضافه کنید",
-    "browseAnyway": "به هر حال کنسول را مرور کن"
+    "browseAnyway": "به هر حال کنسول را مرور کن",
+    "headingShort": "اولین مراجع خود را اضافه کنید",
+    "subtitleShort": "داشبوردتان از همان‌جا پر می‌شود.",
+    "addClient": "افزودن مراجع",
+    "exampleTitle": "با یک مراجع نمونه تمرین کنید",
+    "exampleHint": "هیچ ایمیلی فرستاده نمی‌شود",
+    "addExample": "افزودن مراجع نمونه",
+    "browseConsole": "گشتن در کنسول"
   },
   "therapistFeatureGate": {
     "tiers": {
@@ -1428,12 +1644,13 @@
     "upgradeBody": "شما در طرح <strong>{{current}}</strong> هستید. برای باز کردن این ویژگی به <strong>{{target}}</strong> ارتقا دهید."
   },
   "therapistInsightsView": {
-    "title": "بینش‌های Thera",
+    "title": "بینش‌ها",
     "subtitle": "نشانه‌هایی که Thera در فهرست مراجعان فعال شما متوجه شده است. هر کدام را با یک ضربه به‌عنوان یادداشت خصوصی ثبت کنید.",
     "filters": {
       "all": "همه",
-      "high": "اولویت بالا",
-      "unread": "اقدام‌نشده"
+      "high": "نیازمند توجه",
+      "unread": "اقدام‌نشده",
+      "well": "خوب پیش می‌رود"
     },
     "loading": "در حال بارگذاری…",
     "insightCount_one": "{{count}} بینش",
@@ -1453,7 +1670,16 @@
     "filing": "در حال ثبت…",
     "applyAsNote": "ثبت به‌عنوان یادداشت",
     "dismissAria": "بستن بینش",
-    "saved": "ذخیره‌شده‌ها"
+    "saved": "ذخیره‌شده‌ها",
+    "retry": "تلاش دوباره",
+    "sectionWell": "خوب پیش می‌رود",
+    "loadFailed": "بینش‌ها بارگذاری نشد. لطفاً دوباره تلاش کنید.",
+    "filterAria": "نمایش",
+    "sectionAttention": "نیازمند توجه",
+    "emptyShort": "فعلاً چیز خاصی به چشم نمی‌آید.",
+    "open": "باز کردن",
+    "openClientAria": "باز کردن مراجع {{name}}",
+    "saveAsNote": "ذخیره به‌عنوان یادداشت"
   },
   "therapistInviteLinkCard": {
     "loadFailedTitle": "بارگذاری لینک دعوت شما ممکن نشد",
@@ -1475,7 +1701,12 @@
     "share": "اشتراک‌گذاری",
     "generateNewLink": "ساخت لینک جدید",
     "toggleAria": "نمایش/پنهان کردن لینک دعوت",
-    "cardTitle": "لینک دعوت مراجع شما"
+    "cardTitle": "لینک دعوت مراجع شما",
+    "copy": "کپی",
+    "bodyShort": "هر کس آن را باز کند به شما متصل می‌شود.",
+    "orCode": "یا یک کد به او بدهید",
+    "shareLink": "اشتراک‌گذاری لینک",
+    "makeNewLink": "ساخت لینک جدید"
   },
   "therapistLayout": {
     "clientDashboardAria": "باز کردن داشبورد مراجع",
@@ -1493,7 +1724,20 @@
     "backAria": "بازگشت به گفت‌وگوها",
     "selectConversation": "یک گفت‌وگو را برای مشاهدهٔ پیام‌ها انتخاب کنید.",
     "all": "همه",
-    "unread": "خوانده‌نشده"
+    "unread": "خوانده‌نشده",
+    "yesterday": "دیروز",
+    "filterLabel": "نمایش",
+    "waitingOnYou": "در انتظار شما · {{count}}",
+    "upToDate": "همه‌چیز به‌روز است",
+    "waiting": "{{time}} در انتظار",
+    "question": "پرسش · {{time}}",
+    "you": "شما:",
+    "sayHello": "هنوز پیامی نیست · سلام کنید",
+    "searchLabel": "جست‌وجوی مراجعان یا پیام‌ها",
+    "loadFailed": "پیام‌های جدید بارگذاری نشد. ممکن است کسی منتظر پاسخ باشد.",
+    "noMatches": "هیچ گفت‌وگویی منطبق نیست.",
+    "nextSession": "جلسهٔ بعدی {{when}}",
+    "workspace": "فضای کاری"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1512,7 +1756,10 @@
     "emptyTitle": "چیز جدیدی نیست",
     "emptyDesc": "نشانه‌های مراجعان و به‌روزرسانی‌های پلتفرم اینجا نمایش داده می‌شوند.",
     "markRead": "علامت‌گذاری به‌عنوان خوانده‌شده",
-    "dismiss": "بستن"
+    "dismiss": "بستن",
+    "newCount": "{{count}} مورد جدید",
+    "caughtUpShort": "همه را دیده‌اید",
+    "settings": "تنظیمات"
   },
   "therapistProfileView": {
     "title": "نمایهٔ حرفه‌ای",
@@ -1675,12 +1922,43 @@
       "playful": "بازیگوش"
     },
     "accepting": "مراجع جدید می‌پذیرد",
-    "notAccepting": "مراجع جدید نمی‌پذیرد"
+    "notAccepting": "مراجع جدید نمی‌پذیرد",
+    "groups": {
+      "clientsSee": "آنچه مراجعان می‌بینند",
+      "sessions": "جلسه‌ها",
+      "account": "حساب"
+    },
+    "summaries": {
+      "availability": "زمان‌های هفتگی شما برای جلسه‌ها",
+      "delete": "حذف نمایه و حسابتان"
+    },
+    "billingRow": "صورت‌حساب و طرح",
+    "clientView": "نمای مراجع",
+    "strength": "کامل بودن نمایه",
+    "strengthHint": "{{items}} را اضافه کنید تا مراجعان با اطمینان انتخاب کنند.",
+    "strengthDone": "نمایهٔ شما کامل است.",
+    "and": " و",
+    "missing": "چیزی کم است",
+    "need": {
+      "photo": "یک عکس",
+      "bio": "یک معرفی کوتاه",
+      "clinical": "شیوهٔ کارتان",
+      "fit": "اینکه با چه کسانی کار می‌کنید",
+      "fees": "هزینه‌هایتان",
+      "formats": "قالب‌های جلسه‌تان",
+      "credentials": "آموزش‌هایتان"
+    },
+    "billingSummary_one": "{{count}} مراجع فعال · طرح‌ها، صورت‌حساب‌ها و رسیدهای بیمه",
+    "billingSummary_other": "{{count}} مراجع فعال · طرح‌ها، صورت‌حساب‌ها و رسیدهای بیمه",
+    "yearsShort_one": "{{count}} سال",
+    "yearsShort_other": "{{count}} سال"
   },
   "therapistRequestsView": {
-    "title": "درخواست‌هایی که نیاز به پاسخ دارند",
+    "title": "درخواست‌ها",
     "subtitle": "یک صندوق برای همهٔ درخواست‌های اتصال و جلسه. دریافتی یا ارسالی.",
-    "addClient": "افزودن مراجع"
+    "addClient": "افزودن مراجع",
+    "waitingCount": "{{count}} در انتظار شما",
+    "nothingWaiting": "فعلاً چیزی در انتظار نیست"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1707,7 +1985,13 @@
     "markNoShow": "عدم حضور",
     "markedNoShowTitle": "جلسه به‌عنوان عدم حضور علامت خورد",
     "today": "امروز",
-    "tomorrow": "فردا"
+    "tomorrow": "فردا",
+    "yesterday": "دیروز",
+    "headerToday": "{{count}} امروز · بعدی {{when}}",
+    "headerNext": "بعدی {{when}}",
+    "headerNone": "هنوز چیزی رزرو نشده",
+    "availability": "زمان‌های در دسترس",
+    "tabsLabel": "کدام جلسه‌ها"
   },
   "therapistSettingsView": {
     "title": "تنظیمات",
@@ -1723,7 +2007,8 @@
       "tour": "تور محصول",
       "support": "راهنما و پشتیبانی",
       "bug": "گزارش اشکال",
-      "danger": "منطقهٔ خطر"
+      "danger": "منطقهٔ خطر",
+      "integrationsLong": "تقویم و پرداخت‌ها"
     },
     "availabilityDesc": "زمان‌هایی را که برای جلسات جدید در دسترس هستید از نمایهٔ خود تعیین کنید.",
     "manageAvailabilityInProfile": "مدیریت زمان‌های در دسترس در نمایه",
@@ -1741,13 +2026,29 @@
     "saveFailedDesc": "ذخیرهٔ نمایه ناموفق بود.",
     "savedTitle": "ذخیره شد",
     "savedDesc": "نمایه با موفقیت به‌روز شد.",
-    "deleteAccount": "حذف حساب"
+    "deleteAccount": "حذف حساب",
+    "subtitleShort": "کنسول را به شیوهٔ خودتان تنظیم کنید.",
+    "valueOn": "روشن",
+    "valueOff": "خاموش",
+    "groups": {
+      "practice": "کار شما",
+      "app": "برنامه",
+      "privacy": "حریم خصوصی و ایمنی",
+      "help": "راهنما"
+    },
+    "messagingIntro": "مراجعان چگونه می‌توانند با شما تماس بگیرند و چه انتظاری داشته باشند.",
+    "allowMessagingShort": "اجازهٔ پیام بین جلسه‌ها",
+    "allowMessagingDescShort": "هشدارهای زبان بحرانی همیشه به شما می‌رسند. این کلید بلافاصله ذخیره می‌شود.",
+    "yourNotifications": "اعلان‌های شما"
   },
   "therapistSidebar": {
     "groups": {
       "main": "اصلی",
       "manage": "مدیریت",
-      "today": "امروز"
+      "today": "امروز",
+      "insights": "گزارش‌های تحلیلی",
+      "yourPractice": "کار شما",
+      "clientWork": "مراجعان"
     },
     "items": {
       "dashboard": "داشبورد",
@@ -1798,7 +2099,21 @@
     "bestValue": "بهترین ارزش",
     "yourPlan": "برنامهٔ شما",
     "freeLimit": "تا ۳ مراجع",
-    "starterLimit": "تا ۱۰ مراجع"
+    "starterLimit": "تا ۱۰ مراجع",
+    "pilotUntil": "رایگان به‌عنوان بخشی از طرح آزمایشی Theralink تا {{date}}. هزینه‌ای از شما گرفته نمی‌شود.",
+    "perMonth": "/ماه",
+    "perYear": "/سال",
+    "clientsUnlimited": "{{current}} مراجع · بدون محدودیت",
+    "clientsOf": "{{current}} از {{limit}} مراجع",
+    "nearLimitShort": "به سقف تعداد مراجعان خود نزدیک شده‌اید.",
+    "billingPeriod": "دورهٔ صورت‌حساب",
+    "annualSave": "سالانه · ۳۰٪ صرفه‌جویی",
+    "comparePlans": "مقایسهٔ طرح‌ها",
+    "bestValueShort": "به‌صرفه‌ترین",
+    "current": "فعلی",
+    "chooseAria": "انتخاب {{plan}}",
+    "choose": "انتخاب",
+    "everyPlan": "هر طرح شامل داشبورد کامل، ابزارها، پیگیری پیشرفت و آماده‌سازی جلسه با هوش مصنوعی است. Pro همچنین امکان پیوستن به برنامهٔ دستمزدی ناظران را می‌دهد."
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "به سقف مراجعان رسیدید",
@@ -1832,8 +2147,8 @@
       "afternoon": "ظهر بخیر",
       "evening": "عصر بخیر"
     },
-    "demoBanner": "در حال کاوش با چند مراجع نمونه هستید.",
-    "removeDemoClients": "حذف مراجعان نمونه",
+    "demoBanner": "یک مراجع نمونه دارید. او خیالی است و هرگز ایمیلی برایش فرستاده نمی‌شود.",
+    "removeDemoClients": "حذف مراجع نمونه",
     "removingDemoClients": "در حال حذف…",
     "requestWaiting_one": "{{count}} درخواست مراجع منتظر پاسخ شماست",
     "requestWaiting_other": "{{count}} درخواست مراجع منتظر پاسخ شماست",
@@ -1898,7 +2213,34 @@
     "moodLabel": "خلق",
     "stressLabel": "استرس",
     "unreadSr": "خوانده‌نشده",
-    "review": "بررسی"
+    "review": "بررسی",
+    "clientView": "نمای مراجع",
+    "quick.clients": "مراجعان",
+    "readBrief": "خواندن خلاصه",
+    "joinVideo": "پیوستن به ویدیو",
+    "quick.messages": "پیام‌ها",
+    "quick.book": "رزرو",
+    "todayWord": "امروز:",
+    "sessionsWord": "جلسه‌ها",
+    "allSessions": "همهٔ جلسه‌ها",
+    "nextSessionLine": "بعدی: {{when}} با {{name}}",
+    "bookSession": "رزرو جلسه",
+    "videoCheckIns": "ویدیو · {{count}} ثبت حال",
+    "joinOpensShort": "امکان پیوستن ۱۰ دقیقه پیش از شروع باز می‌شود.",
+    "quickNoteShort": "یادداشت سریع",
+    "newRequests_one": "{{count}} درخواست جدید در انتظار شماست",
+    "newRequests_other": "{{count}} درخواست جدید در انتظار شماست",
+    "bookAddClient": "افزودن مراجع",
+    "exampleTitle": "با یک مراجع نمونه تمرین کنید",
+    "addExample": "افزودن مراجع نمونه",
+    "quick": {
+      "workspace": "فضای کاری"
+    },
+    "exampleHint": "دعوت‌ها، فهرستتان و صفحهٔ یک مراجع را ببینید. هیچ ایمیلی فرستاده نمی‌شود.",
+    "nothingToday": "امروز چیزی رزرو نشده",
+    "bookFor": "جلسه برای چه کسی است؟",
+    "bookForBody": "یک مراجع انتخاب کنید، سپس تاریخ و ساعت را برگزینید.",
+    "bookNoClients": "پیش از رزرو جلسه باید یک مراجع در فهرستتان داشته باشید."
   },
   "sessionSavingsCard": {
     "footer": "خواندن این خلاصه = <1>حدود {{minutes}} دقیقه صرفه‌جویی</1> در ابتدای جلسه.",
@@ -2056,7 +2398,12 @@
       "errorDesc": "تولید آماده‌سازی جلسه ناموفق بود."
     },
     "loadErrorTitle": "بارگذاری داشبورد شما ممکن نشد",
-    "loadErrorDesc": "در بارگذاری مراجعان شما مشکلی پیش آمد. لطفاً دوباره تلاش کنید."
+    "loadErrorDesc": "در بارگذاری مراجعان شما مشکلی پیش آمد. لطفاً دوباره تلاش کنید.",
+    "previewAsClient": {
+      "title": "پیش‌نمایش از دید مراجع",
+      "description": "نمایه‌تان را دقیقاً همان‌طور که مراجعان می‌بینند ببینید."
+    },
+    "detailsMissing": "بخشی از اطلاعات مراجعان بارگذاری نشد، که ممکن است شامل هشدارهای ایمنی باشد. این صفحه را به معنای بی‌خطر بودن همه‌چیز ندانید."
   },
   "welcome": {
     "meta": {
@@ -2133,6 +2480,24 @@
     "publicListing": {
       "title": "هنوز به‌صورت عمومی فهرست نشده‌اید",
       "body": "نمایهٔ شما (از جمله اینکه مراجع جدید می‌پذیرید یا نه) ذخیره شده است، اما تا تأیید درخواستتان در یافتن درمانگر نمایش داده نمی‌شود."
+    },
+    "v2": {
+      "kicker": "درخواست درمانگری",
+      "pendingTitle": "در حال بررسی اطلاعات شما هستیم",
+      "pendingSub": "معمولاً ظرف ۲۴ ساعت. به شما ایمیل می‌زنیم.",
+      "progressLabel": "پیشرفت درخواست",
+      "stepSent": "درخواست ارسال شد",
+      "stepChecking": "بررسی مدارک شما",
+      "stepCheckingBody": "پروانه و اسناد شما",
+      "stepUnlock": "باز شدن کنسول",
+      "stepUnlockBody": "دفعهٔ بعد که وارد شوید مستقیم به آن می‌روید",
+      "whileYouWait": "تا منتظرید",
+      "tryTitle": "به‌عنوان مراجع امتحانش کنید",
+      "tryBody": "مثل مراجعانتان حالتان را ثبت کنید و یک لحظه را باز کنید",
+      "profileTitle": "نمایهٔ شما ذخیره شده است",
+      "profileBody": "پس از تأیید شما در «یافتن درمانگر» نمایش داده می‌شود",
+      "question": "پرسشی دربارهٔ درخواستتان دارید؟",
+      "clientDashboard": "رفتن به داشبورد مراجع"
     }
   },
   "profilePage": {
@@ -2259,7 +2624,8 @@
     "awardsLabel": "جوایز",
     "publicationsLabel": "انتشارات",
     "feeRangeLabel": "بازهٔ هزینه",
-    "memoryLinkTitle": "آنچه Thera به یاد دارد"
+    "memoryLinkTitle": "آنچه Thera به یاد دارد",
+    "memoryLinkDescription": "آنچه Thera دربارهٔ شما به یاد دارد ببینید و مدیریت کنید."
   },
   "onboarding": {
     "meta": {
@@ -2413,7 +2779,14 @@
       "feePlaceholder": "مثلاً ۶۰",
       "slidingScaleLabel": "هزینهٔ شناور ارائه می‌شود",
       "availabilityLabel": "زمان‌های معمول در دسترس *",
-      "acceptingClientsLabel": "در حال حاضر مراجع جدید می‌پذیرم"
+      "acceptingClientsLabel": "در حال حاضر مراجع جدید می‌پذیرم",
+      "lead": "اتصال به درمانگرتان کمک می‌کند ببیند زمان بین جلسه‌ها چطور می‌گذرد و چیزهایی برای تمرین برایتان بفرستد. شما انتخاب می‌کنید چه ببیند.",
+      "chooseHow": "چگونه می‌خواهید متصل شوید؟",
+      "inviteAfterSetup": "هنوز چیزی ارسال نشده است. وقتی راه‌اندازی تمام شد، دقیقاً نشانتان می‌دهیم درمانگرتان چه می‌تواند ببیند و دعوت‌نامه فقط با موافقت شما ارسال می‌شود.",
+      "skipNote": "آماده نیستید؟ خالی بگذارید و ادامه دهید. بعداً می‌توانید از «درمانگر من» متصل شوید.",
+      "howIWorkLabel": "درمان با شما چه حسی دارد",
+      "howIWorkHintRequired": "جلسه‌ها با شما چه حسی دارند و با هم روی چه چیزی کار می‌کنید.",
+      "howIWorkPlaceholder": "مثلاً: با هم فکرهای تکرارشونده را باز می‌کنیم و یک ابزار کوچک را تمرین می‌کنیم که بتوانید بین جلسه‌ها از آن استفاده کنید."
     },
     "step4": {
       "educationLabel": "تحصیلات و آموزش",
@@ -2466,7 +2839,7 @@
       "welcomeMessagePlaceholder": "مثلاً ممنون که اولین گام را برداشتید. کمک خواستن آسان نیست. خوشحالم که اینجا هستید.",
       "firstSessionLabel": "در جلسهٔ اول چه انتظاری داشته باشند (الزامی)",
       "firstSessionPlaceholder": "مثلاً بیشتر این یک ساعت را صرف این می‌کنیم که تصویری از آنچه شما را به اینجا آورده به دست بیاوریم و به هر پرسشی دربارهٔ نحوهٔ کارم پاسخ می‌دهم.",
-      "philosophyLabel": "فلسفهٔ درمان (الزامی)",
+      "philosophyLabel": "فلسفهٔ درمان (اختیاری، می‌توانید بعداً اضافه کنید)",
       "philosophyPlaceholder": "مثلاً باور دارم درمان زمانی بهترین نتیجه را دارد که مشارکتی، کنجکاوانه و ریشه‌دار در بدن و ذهن باشد."
     },
     "step8": {
@@ -2517,7 +2890,11 @@
       "clients": "نحوهٔ کار شما",
       "review": "بررسی"
     },
-    "stagesAria": "مراحل درخواست"
+    "stagesAria": "مراحل درخواست",
+    "lifeExperience": {
+      "detailLabel": "کمی بیشتر دربارهٔ «{{label}}» (اختیاری)",
+      "detailPlaceholder": "چه اتفاقی می‌افتد و معمولاً چه وقت بروز می‌کند"
+    }
   },
   "signup": {
     "arrays": {
@@ -2663,7 +3040,8 @@
       "body": "تیم ما مدارک شما را بررسی می‌کند، معمولاً ظرف چند دقیقه و حداکثر ۲۴ ساعت. صندوق ورودی خود را زیر نظر داشته باشید. به محض تصمیم‌گیری به شما اطلاع می‌دهیم.",
       "body2": "در زمان انتظار، می‌توانید همان‌طور که مراجعان از Theralink استفاده می‌کنند از آن استفاده کنید. یک ثبت حال انجام دهید، ابزارها را کاوش کنید و تجربه را از نگاه آن‌ها ببینید.",
       "viewStatus": "مشاهدهٔ وضعیت درخواست",
-      "exploreWhileWait": "در زمان انتظار Theralink را کاوش کنید"
+      "exploreWhileWait": "در زمان انتظار Theralink را کاوش کنید",
+      "message": "به Theralink خوش آمدید."
     },
     "step1": {
       "title": "حساب خود را بسازید",
@@ -2786,7 +3164,7 @@
         "availabilityWindowsHelper": "زمان‌هایی را که معمولاً برای دیدن مراجعان آزاد هستید انتخاب کنید. در نمایهٔ عمومی شما نمایش داده می‌شود. هر زمان می‌توانید آن را دقیق‌تر کنید."
       },
       "sub6": {
-        "intro": "همهٔ موارد زیر اختیاری هستند. فیلدهایی که پر کنید در نمایهٔ عمومی شما نمایش داده می‌شوند و به مراجعان کمک می‌کنند تصمیم بگیرند آیا شما مناسب آن‌ها هستید.",
+        "intro": "همهٔ موارد زیر اختیاری است. بخش‌هایی که پر کنید در نمایهٔ عمومی شما نمایش داده می‌شوند و به مراجعان کمک می‌کنند ببینند آیا برایشان مناسبید.",
         "professionalExtras": "موارد حرفه‌ای تکمیلی",
         "introVideoLabel": "نشانی ویدیوی معرفی",
         "introVideoPlaceholder": "https://youtube.com/…",
@@ -2926,7 +3304,17 @@
     "suggestionReply": "پاسخ به {{name}}",
     "completedCount": "انجام‌شده ({{count}})",
     "empty": "هنوز کاری وجود ندارد. یکی در بالا اضافه کنید یا روی یک پیشنهاد کلیک کنید.",
-    "removeTaskAria": "حذف کار: {{text}}"
+    "removeTaskAria": "حذف کار: {{text}}",
+    "suggestCheckOn": "سر زدن به {{name}}",
+    "suggestReply": "پاسخ به {{name}}",
+    "reasonRisk": "برای توجه علامت‌گذاری شده",
+    "reasonReply": "برایتان پیام فرستاده",
+    "headerSummary": "{{count}} کار برای انجام",
+    "headerSummarySuggested": "{{count}} کار برای انجام · {{suggested}} پیشنهادی",
+    "addSuggestionAria": "افزودن کار: {{text}}",
+    "toDo": "کارهای پیش‌رو",
+    "emptyShort": "کاری برای انجام نیست. بالا یک کار اضافه کنید.",
+    "doneTitle": "انجام‌شده · {{count}}"
   },
   "clientsTab": {
     "pendingInvitationsCount_one": "{{count}} دعوت در انتظار پاسخ",
@@ -2937,7 +3325,11 @@
     "inviteButton": "دعوت از یک مراجع",
     "needsAttentionTitle": "نیازمند توجه",
     "needsAttentionCount_one": "{{count}} مراجع با یک نشانهٔ ایمنی فعلی برای بررسی",
-    "needsAttentionCount_other": "{{count}} مراجع با یک نشانهٔ ایمنی فعلی برای بررسی"
+    "needsAttentionCount_other": "{{count}} مراجع با یک نشانهٔ ایمنی فعلی برای بررسی",
+    "noClientsYet": "هنوز مراجعی نیست",
+    "headerSummaryAttention": "{{count}} فعال · {{attention}} نیازمند توجه",
+    "headerSummary": "{{count}} فعال",
+    "addShort": "افزودن"
   },
   "sessionCharges": {
     "heading": "هزینه‌های جلسه",
@@ -2959,7 +3351,12 @@
     "markPaid": "علامت‌گذاری به‌عنوان پرداخت‌شده",
     "markUnpaid": "علامت‌گذاری به‌عنوان پرداخت‌نشده",
     "fetchError": "بارگذاری هزینه‌ها ممکن نشد. لطفاً دوباره تلاش کنید.",
-    "updateError": "به‌روزرسانی هزینه ممکن نشد. لطفاً دوباره تلاش کنید."
+    "updateError": "به‌روزرسانی هزینه ممکن نشد. لطفاً دوباره تلاش کنید.",
+    "refundConfirm": "کل این پرداخت به مراجعتان بازگردانده شود؟ این کار قابل بازگشت نیست.",
+    "refundError": "بازپرداخت این پرداخت ممکن نشد.",
+    "refunded": "کامل بازپرداخت شد",
+    "lateCancel": "لغو دیرهنگام: هزینه نگه داشته شد",
+    "issueRefund": "انجام بازپرداخت کامل"
   },
   "clientDetailPanel": {
     "backAria": "بازگشت",
@@ -2996,46 +3393,194 @@
     "statusOpen": "هنوز انجام نشده",
     "kinds": {
       "quick": "یادداشت سریع",
-      "session": "یادداشت جلسه"
+      "session": "یادداشت جلسه",
+      "sessionNotes": "یادداشت‌های جلسه",
+      "practice": "تمرین"
     },
     "tabs": {
       "all": "همه",
       "quick": "یادداشت‌های سریع",
       "session": "یادداشت‌های جلسه",
-      "homework": "تکلیف"
+      "homework": "تکلیف",
+      "sessions": "جلسه‌ها",
+      "notes": "یادداشت‌ها",
+      "practices": "تمرین‌ها"
     },
-    "statusDone": "انجام شد"
+    "statusDone": "انجام شد",
+    "groupWeek": "این هفته",
+    "detail": {
+      "type": "نوع",
+      "link": "لینک",
+      "sessionType": "نوع جلسه",
+      "sessionDate": "تاریخ جلسه",
+      "due": "مهلت",
+      "completed": "تکمیل‌شده",
+      "clientNotes": "تأمل مراجع"
+    },
+    "groupEarlier": "قبلی‌ها",
+    "headerSummary": "{{notes}} یادداشت · {{practices}} تمرین ارسال‌شده",
+    "practiceSent": "تمرین ارسال شد",
+    "emptyShort": "هنوز چیزی ذخیره نشده. یادداشت‌ها و تمرین‌هایی که می‌فرستید اینجا نمایش داده می‌شوند.",
+    "copied": "کپی شد",
+    "noText": "همراه این مورد متنی ذخیره نشده است.",
+    "copy": "کپی متن"
   },
   "therapistRow": {
-    "notTaking": "مراجع جدید نمی‌پذیرد"
+    "notTaking": "مراجع جدید نمی‌پذیرد",
+    "years_one": "{{count}} سال",
+    "years_other": "{{count}} سال",
+    "therapist": "درمانگر",
+    "video": "ویدیو",
+    "inPerson": "حضوری",
+    "both": "ویدیویی یا حضوری"
   },
   "practiceSuggestions": {
     "done": "انجام شد",
     "moment": "لحظه",
     "exercise": "تمرین",
-    "notNow": "الان نه"
+    "notNow": "الان نه",
+    "title": "چیزی برای بین جلسه‌ها؟",
+    "body": "متناسب با آنچه همین حالا نوشتید. تا انتخاب نکنید چیزی ارسال نمی‌شود.",
+    "instructions": "پیش از جلسهٔ بعدی‌مان این را امتحان کنید. چند دقیقه کافی است.",
+    "sentToast": "برای {{name}} ارسال شد",
+    "yourClient": "مراجع شما",
+    "failed": "ارسال ممکن نشد. لطفاً دوباره تلاش کنید.",
+    "fits": "مناسب «{{words}}»",
+    "sentLabel": "{{title}} ارسال شد",
+    "sendLabel": "ارسال {{title}}",
+    "sent": "ارسال شد",
+    "send": "ارسال"
   },
   "matching": {
     "back": "بازگشت",
     "again": "شروع دوباره",
-    "skip": "رد کردن"
+    "skip": "رد کردن",
+    "therapist": "درمانگر",
+    "foldedHint": "سه پرسش کوتاه برای یافتن گزینهٔ مناسب.",
+    "concern": "برای چه چیزی پشتیبانی می‌خواهید؟",
+    "style": "چه رویکردی را ترجیح می‌دهید؟",
+    "language": "کدام زبان را ترجیح می‌دهید؟",
+    "title": "کمکم کن انتخاب کنم",
+    "stepOf": "پرسش {{current}} از {{total}}",
+    "see": "دیدن گزینه‌های احتمالی",
+    "next": "بعدی",
+    "note": "فقط بر اساس نمایهٔ عمومی آن‌ها. توصیهٔ بالینی نیست.",
+    "view": "مشاهده",
+    "none": "هنوز گزینهٔ نزدیکی نیست. همهٔ موارد پایین را مرور کنید."
   },
   "sharedEntries": {
     "filterAll": "همه",
     "typeCheckin": "ثبت حال",
     "typeMoment": "لحظه",
-    "filterCheckins": "ثبت حال‌ها"
+    "filterCheckins": "ثبت حال‌ها",
+    "filterAria": "نمایش",
+    "typePractice": "تمرین",
+    "filterPractices": "تمرین‌ها",
+    "title": "به‌اشتراک‌گذاشته‌شده با شما",
+    "subtitle": "آنچه {{name}} انتخاب کرده به اشتراک بگذارد. جدیدترین‌ها اول.",
+    "error": "آنچه به اشتراک گذاشته شده بارگذاری نشد. لطفاً بعداً دوباره تلاش کنید.",
+    "empty": "{{name}} هنوز چیزی به اشتراک نگذاشته است. ثبت حال‌ها، نوشته‌ها و تمرین‌های جدید پس از اشتراک‌گذاری اینجا نمایش داده می‌شوند.",
+    "filterAllCount": "همه · {{count}}",
+    "filterWriting": "نوشته‌ها",
+    "typeCapture": "نوشته‌ها",
+    "noneOfType": "هنوز چیزی از این نوع نیست.",
+    "showOlder": "نمایش قدیمی‌ترها",
+    "beforeConnecting": "پیش از اتصال",
+    "checkinNoWords": "ثبت حال بدون یادداشت.",
+    "feelingWords": "واژه‌های احساسی",
+    "thisPerson": "این فرد",
+    "new": "جدید"
   },
   "assignmentReview": {
     "due": "مهلت {{date}}",
     "types": {
-      "moment": "لحظه"
-    }
+      "moment": "لحظه",
+      "custom": "تمرین",
+      "library_guide": "راهنمای کتابخانه",
+      "track": "برنامه",
+      "module": "بخش برنامه",
+      "assessment": "پرسشنامه",
+      "skill": "مهارت",
+      "journal_prompt": "موضوع نوشتن",
+      "external_link": "لینک"
+    },
+    "meta": "{{kind}} · ارسال‌شده {{sent}}",
+    "yourNote": "یادداشت شما برای {{name}}",
+    "noNote": "یادداشتی اضافه نکردید.",
+    "readGuide": "خواندن راهنما",
+    "openLink": "باز کردن لینک",
+    "whereTheyAre": "{{name}} کجای کار است",
+    "notDoneYet": "وقتی {{name}} تمامش کند، آنچه نوشته را اینجا می‌بینید."
   },
   "sharedEntryDetail": {
     "helpedAnswer": {
       "yes": "بله، کمک کرد",
-      "no": "نه چندان"
-    }
+      "no": "نه چندان",
+      "somewhat": "تا حدی"
+    },
+    "checkinTitle": "ثبت حال {{name}}",
+    "writingTitle": "چیزی که {{name}} نوشته",
+    "beforeConnecting": "از پیش از اتصال شما. {{name}} انتخاب کرده آن را به اشتراک بگذارد.",
+    "error": "باز کردن این ممکن نشد. لطفاً بعداً دوباره تلاش کنید.",
+    "missing": "{{name}} دیگر این را به اشتراک نمی‌گذارد.",
+    "conversation": "گفت‌وگو",
+    "inTheirWords": "به زبان خودشان",
+    "carrying": "آنچه با خود حمل می‌کند",
+    "body": "جایی که در بدن حسش کرد",
+    "plan": "برنامه‌ای که ریخت",
+    "helped": "کمک کرد؟",
+    "noWriting": "بدون هیچ نوشته‌ای انجام شد.",
+    "afterwards": "بعد از آن"
+  },
+  "therapistInsightsHub": {
+    "title": "گزارش‌های تحلیلی",
+    "subtitle": "۲ هفتهٔ اخیر، از آنچه مراجعانتان به اشتراک می‌گذارند",
+    "tabsAria": "بخش‌های بینش‌ها",
+    "patterns": "الگوها",
+    "numbers": "اعداد"
+  },
+  "sessionBrief": {
+    "patterns": "الگوها",
+    "inTheirWords": "به زبان خودشان",
+    "overview": "نمای کلی سریع",
+    "theirWeekDays": "هفتهٔ او، روزبه‌روز",
+    "triggers": "محرک‌ها",
+    "helping": "چه چیزی کمک می‌کند",
+    "progress": "پیشرفت از آخرین جلسه",
+    "discuss": "برای گفت‌وگو",
+    "quietDay": "چیزی به اشتراک گذاشته نشده",
+    "dayFelt": "احساس‌هایی که انتخاب کرد",
+    "safetyTitle": "اول ایمنی",
+    "noSafety": "هشدار ایمنی باز یا اعلانی نیست.",
+    "goingOn": "آنچه از سر می‌گذراند",
+    "mayNotSay": "شاید خودش مطرح نکند",
+    "wantToTalk": "می‌خواهد دربارهٔ این‌ها صحبت کند",
+    "fromThem": "از خود او",
+    "fromYou": "از شما",
+    "startWith": "تمرکز این جلسه",
+    "youCouldAsk": "می‌توانید بپرسید",
+    "earlierNotes": "از یادداشت‌های قبلی شما",
+    "thingsToPickUp_one": "{{count}} نکته برای پیگیری",
+    "thingsToPickUp_other": "{{count}} نکته برای پیگیری",
+    "planGoals": "برنامه و اهداف",
+    "lines_one": "{{count}} خط",
+    "lines_other": "{{count}} خط",
+    "basedOn": "بر اساس",
+    "footer": "با هوش مصنوعی و فقط از آنچه مراجعتان به اشتراک گذاشته و آنچه خودتان ثبت کرده‌اید نوشته شده است. هرگز امتیازها و هرگز تشخیص در آن نیست."
+  },
+  "replyDraft": {
+    "title": "پاسخ پیشنهادی",
+    "kicker": "پاسخ پیشنهادی · پیش از ارسال ویرایش کنید",
+    "loading": "در حال نوشتن پیش‌نویس پاسخ…",
+    "use": "استفاده از این",
+    "shorter": "کوتاه‌تر",
+    "shortening": "در حال کوتاه کردن…",
+    "dismiss": "نادیده گرفتن",
+    "crisis": "پیام {{name}} ممکن است نیازمند اقدامات ایمنی شما باشد. برای این پیام پاسخی پیشنهاد نمی‌شود."
+  },
+  "sharingPending": {
+    "title": "این مراجع هنوز انتخاب نکرده چه چیزی به اشتراک بگذارد",
+    "body": "Theralink وقتی برنامه را باز کند از او می‌پرسد و تا پاسخ ندهد چیزی اینجا نمایش داده نمی‌شود. اشتراک‌گذاری انتخاب خود اوست، پس شاید گفت‌وگو دربارهٔ آن با هم کمک کند.",
+    "briefBody": "این خلاصه تا وقتی او به پرسش داخل برنامه پاسخ ندهد فقط می‌تواند از یادداشت‌های خود شما استفاده کند. اشتراک‌گذاری انتخاب خود اوست، پس شاید گفت‌وگو دربارهٔ آن با هم کمک کند."
   }
 }

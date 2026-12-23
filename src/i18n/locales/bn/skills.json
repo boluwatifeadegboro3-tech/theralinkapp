@@ -98,7 +98,9 @@
     "clearSearch": "অনুসন্ধান মুছুন",
     "start": "শুরু",
     "progressOf": "{{total}}-এর মধ্যে {{count}}",
-    "minutes": "{{count}} মিনিট"
+    "minutes": "{{count}} মিনিট",
+    "learned": "শেখা হয়েছে",
+    "practiseToday": "আজ অনুশীলন করুন"
   },
   "toasts": {
     "practiceLoggedTitle": "অনুশীলন লগ করা হয়েছে!",

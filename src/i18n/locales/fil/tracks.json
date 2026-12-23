@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Mga Guided Track",
+    "title": "Ang programme ko",
     "backToDashboard": "Dashboard"
   },
   "libraryPage": {
@@ -37,10 +37,37 @@
       "identity-and-meaning": "Pagkakakilanlan at kahulugan",
       "parenting": "Pagiging magulang",
       "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating"
+      "body-image-and-eating": "Body image and eating",
+      "neurodivergence": "Neurodivergence",
+      "addiction-and-recovery": "Adiksyon at paggaling"
     },
     "commonQuestions": "Mga karaniwang tanong",
-    "start": "Magsimula"
+    "start": "Magsimula",
+    "startHere": "Magsimula rito",
+    "saved": "Na-save",
+    "tryAgain": "Subukang muli",
+    "themes": {
+      "more": "Iba pa"
+    },
+    "pickedTitle": "Pinili para sa iyo",
+    "pickedChose": "Pinili mo ang {{label}}",
+    "pickedSignup": "Mula sa pag-sign up mo",
+    "pickedMoments": "Mula sa mga Moments mo",
+    "pickedReads": "Mga babasahing pinili para sa iyo",
+    "pickedWrote": "Sumulat ka tungkol sa {{label}} ngayong linggo",
+    "save": "I-save",
+    "minRead": "{{count}} min na babasahin",
+    "inShort": "Sa madaling salita",
+    "lastReviewed": "Huling sinuri",
+    "tryThisNow": "Subukan ito ngayon",
+    "couldNotLoad": "Hindi ma-load ang babasahing ito. Suriin ang koneksyon mo at subukang muli.",
+    "relatedReads": "Mga kaugnay na babasahin",
+    "subtitlePlain": "Maiikling babasahin at kurso.",
+    "firstWeekKicker": "7 araw · Opsyonal",
+    "weekCourseTitle": "Isang linggo para makausad",
+    "weekCourseDescription": "Isang tanong at isang praktikal na hakbang bawat araw, sa loob ng pitong araw. Sa sarili mong bilis.",
+    "searching": "Naghahanap…",
+    "startHereReads": "Mga panimulang babasahin"
   },
   "list": {
     "recommended": "Inirerekomenda para sa iyo",
@@ -48,7 +75,32 @@
     "progress": "{{percent}}% tapos na",
     "modules": "{{count}} module",
     "estimatedTime": "{{minutes}} min",
-    "bug": "Mag-ulat ng problema"
+    "bug": "Mag-ulat ng problema",
+    "organisation": "Organisasyon",
+    "privacySafety": "Privacy at kaligtasan",
+    "helpGroup": "Tulong",
+    "therapist": "Therapist",
+    "help": "Tulong at suporta",
+    "dark": "Madilim",
+    "system": "Awtomatiko",
+    "light": "Maliwanag",
+    "large": "Malaki",
+    "small": "Maliit",
+    "normal": "Normal",
+    "appearance": "Itsura at laki ng teksto",
+    "tone": "Kung paano magsalita si Thera",
+    "suggestions": "Mga naka-personalise na mungkahi",
+    "privacy": "Privacy at data",
+    "location": "Lokasyon at time zone",
+    "delete": "Burahin ang account",
+    "subtitle": "Gawing angkop sa iyo ang Theralink.",
+    "yourApp": "Ang app mo",
+    "appearanceShort": "Itsura",
+    "textSize": "Laki ng teksto",
+    "yourCare": "Ang pangangalaga mo",
+    "therapistValue": "Kumonekta o mag-imbita",
+    "organisationValue": "Sumali gamit ang code",
+    "feedback": "Magpadala ng feedback"
   },
   "module": {
     "complete": "Kumpletuhin ang Module",
@@ -142,7 +194,10 @@
     "breatheIn": "Lumanghap...",
     "hold": "Pigilan...",
     "breatheOut": "Bumuga...",
-    "noPressure": "Walang pressure. Isara anumang oras."
+    "noPressure": "Walang pressure. Isara anumang oras.",
+    "finish": "Tapusin",
+    "stepOf": "Hakbang {{current}} sa {{total}}",
+    "nextStep": "Susunod na hakbang"
   },
   "lessonCard": {
     "audioIssueTitle": "Problema sa pag-play ng audio",
@@ -155,7 +210,8 @@
     "ariaPlayAudio": "I-play ang audio para sa araling ito",
     "exerciseLabel": "Ehersisyo",
     "purposeLabel": "Layunin: {{purpose}}",
-    "instructionsLabel": "Mga Tagubilin"
+    "instructionsLabel": "Mga Tagubilin",
+    "optionalPractice": "Opsyonal na practice"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -183,7 +239,8 @@
     "listen": "Makinig",
     "ttsWhyThisHappens": "Bakit ito nangyayari.",
     "ttsWhatToDo": "Ano ang gagawin.",
-    "ttsLowEnergyPrefix": "Kung mabigat ang pakiramdam ngayong araw, mahalaga pa rin ito: {{option}}"
+    "ttsLowEnergyPrefix": "Kung mabigat ang pakiramdam ngayong araw, mahalaga pa rin ito: {{option}}",
+    "references": "Mga sanggunian at karagdagang babasahin"
   },
   "moduleFeedback": {
     "question": "Nakatulong ba ito ngayong araw?",
@@ -198,7 +255,9 @@
     "trackLessonProgress": "{{trackName}} · Aralin {{current}} sa {{total}}",
     "practiceWithGuidance": "Magsanay nang may Gabay (2 min)",
     "completed": "Tapos na",
-    "markAsComplete": "Markahang Tapos"
+    "markAsComplete": "Markahang Tapos",
+    "completeAndContinue": "Kumpletuhin ang module at magpatuloy",
+    "finishLessonsFirst": "Basahin ang bawat aralin para matapos ang module na ito."
   },
   "outcomeStatement": {
     "position": {
@@ -282,7 +341,7 @@
           "description": "Unti-unting harapin ang mga takot nang hakbang-hakbang habang sinusubaybayan ang pag-unlad"
         },
         "thoughtChallenger": {
-          "name": "Thought Challenger",
+          "name": "Paghamon sa Iniisip",
           "description": "Suriin at baguhin ang pananaw sa mga balisang pag-iisip gamit ang CBT"
         },
         "worryTime": {
@@ -306,7 +365,7 @@
           "description": "Mag-iskedyul ng mga gawaing nagdudulot ng kasiyahan at kahusayan"
         },
         "thoughtChallenger": {
-          "name": "Thought Challenger",
+          "name": "Paghamon sa Iniisip",
           "description": "Hamunin ang mga negatibong awtomatikong pag-iisip gamit ang ebidensya"
         }
       },
@@ -320,13 +379,13 @@
           "description": "Ilagay ang rumination sa 10-minutong window, saka ibaling ang atensyon"
         },
         "thoughtChallenger": {
-          "name": "Thought Challenger",
+          "name": "Paghamon sa Iniisip",
           "description": "Putulin ang paikot-ikot sa pamamagitan ng pagsusuri sa ebidensya ng iyong mga iniisip"
         }
       },
       "stress": {
         "thoughtChallenger": {
-          "name": "Thought Challenger",
+          "name": "Paghamon sa Iniisip",
           "description": "Baguhin ang pananaw sa mga sakuna o hindi nakatutulong na pag-iisip na dulot ng stress"
         },
         "worryTime": {
@@ -354,7 +413,7 @@
           "description": "Isalin ang malupit na pagpuna sa sarili sa wikang may habag sa sarili"
         },
         "thoughtChallenger": {
-          "name": "Thought Challenger",
+          "name": "Paghamon sa Iniisip",
           "description": "Hamunin ang mga paniniwalang ginagamit ng iyong inner critic laban sa iyo"
         }
       },
@@ -364,7 +423,7 @@
           "description": "Pisyolohikal na technique ng DBT. Mabilis na bawasan ang napakatinding emosyon"
         },
         "thoughtChallenger": {
-          "name": "Thought Challenger",
+          "name": "Paghamon sa Iniisip",
           "description": "Suriin ang mga pag-iisip na nagtutulak ng emosyonal na dysregulation"
         },
         "ruminationTimer": {
@@ -410,7 +469,7 @@
           "description": "Ihiwalay ang kawalang-katiyakang may magagawa ka mula sa mga bagay na wala sa iyong kontrol"
         },
         "thoughtChallenger": {
-          "name": "Thought Challenger",
+          "name": "Paghamon sa Iniisip",
           "description": "Hamunin ang sakunang pag-iisip tungkol sa kahulugan ng pagbabago"
         }
       },
@@ -424,7 +483,7 @@
           "description": "Palitan ang pag-uugaling dulot ng pagnanasa ng mga positibong gawain"
         },
         "thoughtChallenger": {
-          "name": "Thought Challenger",
+          "name": "Paghamon sa Iniisip",
           "description": "Hamunin ang mga nagbibigay-katwirang pag-iisip na nauuna sa isang pagbalik sa dating gawi"
         }
       }

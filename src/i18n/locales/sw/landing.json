@@ -6,7 +6,7 @@
     "audienceClient": "Nataka kuboresha ustawi wangu",
     "headlineClient": "Msaada wa ustawi wa akili, <1>daima karibu nawe</1>.",
     "headlineTherapist": "<1>Saidia</1> wateja wako. <2>Rahisisha</2> taaluma yako. <3>Kuza</3> wigo wako.",
-    "sublineClient": "Zana za matibabu za vitendo, programu zilizoelekezwa, rasilimali za kujisaidia na ufikiaji wa msaada wa kitaalamu, zote zimeunganishwa mahali pa faragha pamoja.",
+    "sublineClient": "Zana za tiba za vitendo, mipango yenye mwongozo, nyenzo za kujisaidia na ufikiaji wa msaada wa kitaalamu, zikiunganishwa mahali pamoja pa faragha.",
     "sublineTherapist": "Dumisha muunganiko na wateja wako kati ya vipindi, punguza utawala, na fanya iwe rahisi zaidi kwa wateja wapya kukupata.",
     "ctaTherapist": "Fungua akaunti yako ya mtaalamu →",
     "ctaClient": "Anza safari yangu ya ustawi →",
@@ -14,7 +14,9 @@
     "signInToAccount": "Ingia kwenye akaunti yako",
     "trustPrivate": "Faragha na salama",
     "trustFree": "Bure, hakuna kadi ya malipo",
-    "trustAvailable": "Inapatikana duniani kote"
+    "trustAvailable": "Inapatikana duniani kote",
+    "chooseOne": "Chagua moja ili kuanza",
+    "audienceOrganisation": "Kwa mashirika"
   },
   "nav": {
     "howItWorks": "Jinsi inavyofanya kazi",
@@ -138,7 +140,19 @@
     "title": "Kwa nini nilijenga Theralink",
     "text": "Nilijenga Theralink baada ya kuona kiasi kikubwa cha kazi ya matibabu kinachotokea nje ya chumba cha tiba. Lengo langu ni rahisi: kuwasaidia watibabu kusaidia wateja kati ya vipindi bila kuongeza mzigo wa kazi.",
     "attribution": "Sam Tife, Mwanzilishi",
-    "thisWeek": "Wiki hii"
+    "thisWeek": "Wiki hii",
+    "failed": "Takwimu za wiki hii hazikuweza kupakiwa. Jaribu kuonyesha upya.",
+    "refunds": "{{count}} zimerejeshwa pesa",
+    "sessionsPaid": "Vipindi {{count}} vilivyolipiwa",
+    "newClients": "Wateja wapya",
+    "newTherapists": "Wataalamu wapya",
+    "active": "Watu hai",
+    "connections": "Miunganisho iliyofanywa",
+    "sessions": "Vipindi vilivyowekewa miadi",
+    "paid": "Zilizolipwa kupitia Theralink",
+    "failedPayments": "Malipo {{count}} ya kadi yalianzishwa zaidi ya siku moja iliyopita na hayakulipwa kamwe.",
+    "justHappened": "Yametokea sasa hivi",
+    "quiet": "Bado hakuna jipya wiki hii."
   },
   "emailCapture": {
     "placeholder": "Anwani yako ya barua pepe",
@@ -172,7 +186,7 @@
     },
     "q6": {
       "question": "Je, Theralink ni huduma ya dharura?",
-      "answer": "Hapana. Theralink inasaidia wateja kati ya vipindi lakini si mbadala wa tiba au huduma ya dharura. Ikiwa wewe au mteja uko katika dharura, tafadhali tumia <help>rasilimali za dharura za eneo lako</help>."
+      "answer": "Hapana. Theralink huwasaidia wateja kati ya vipindi lakini si mbadala wa tiba wala huduma ya dharura, na hakuna mtu anayefuatilia wanachoandika wateja. Mteja aliyeunganishwa akitumia maneno ya dharura unapata taarifa, lakini si tahadhari ya wakati halisi. Ikiwa wewe au mteja yuko katika hali ya dharura, tafadhali tumia <help>huduma za dharura za eneo lako</help>."
     },
     "client": {
       "subheading": "Kila kitu unachoweza kuwa unajiuliza kabla ya kuanza.",
@@ -182,19 +196,19 @@
       },
       "q2": {
         "question": "Je, ni bure kweli?",
-        "answer": "Ndiyo. Theralink ni bure kwako kutumia. Watibabu wanalipa kwa jukwaa, si wateja."
+        "answer": "Ndiyo. Kila kitu kwenye Theralink ni bure, pamoja na hadi majibu 100 kwa siku kutoka kwa Thera, mwenzi wetu wa AI. Ukitaka zaidi, Thera Plus ni ya hiari na hutoa hadi 1,000 kwa siku kwa £4.99 kwa mwezi. Mtaalamu anaweza kutoza malipo kwa vipindi vyake."
       },
       "q3": {
         "question": "Je, taarifa yangu ni ya faragha?",
-        "answer": "Kujisajili kwako na maandishi ya jarida yamesimbwa na ni ya faragha kwa default. Unachagua ni nini, kama kipo, kushiriki na mtaalamu uliyeunganika naye. Soma <privacy>sera yetu kamili ya faragha</privacy> kwa maelezo."
+        "answer": "Kujisajili kwako na maandishi ya jarida lako yamesimbwa kwa njia fiche. Ukiunganisha mtaalamu, ataona shughuli zako, na unaweza kuzima chochote ambacho ungependa kibaki faragha. Soma <privacy>sera yetu ya faragha</privacy> kamili kwa maelezo."
       },
       "q4": {
         "question": "Ninaweza kuunganika na mtaalamu wangu mwenyewe?",
-        "answer": "Ikiwa mtaalamu wako anatumia Theralink, unaweza kuunganisha akaunti zenu ili waweze kuona unachochagua kushiriki. Ikiwa hapana, unaweza bado kutumia Theralink peke yako kabisa."
+        "answer": "Ikiwa mtaalamu wako anatumia Theralink, mnaweza kuunganisha akaunti zenu ili aone kujisajili kwako, maandishi na mazoezi. Unaweza kuzima chochote ambacho ungependa kibaki faragha. Kama hatumii, bado unaweza kutumia Theralink peke yako kabisa."
       },
       "q5": {
         "question": "Je, ikiwa ninahitaji kuzungumza na mtu sasa hivi?",
-        "answer": "Theralink si huduma ya dharura. Ikiwa wewe au mtu mwingine uko katika hatari ya haraka, tafadhali tumia <help>rasilimali za dharura za eneo lako</help>. Theralink inaweza kukusaidia kuzipata kwa nchi yako."
+        "answer": "Theralink si huduma ya dharura, na hakuna mtu anayeifuatilia. Ikiwa wewe au mtu mwingine yuko katika hatari ya haraka, tafadhali tumia <help>huduma za dharura za eneo lako</help>. Theralink inaweza kukusaidia kuzipata kwa nchi yako."
       },
       "q6": {
         "question": "Ninaweza kufuta data yangu?",
@@ -413,12 +427,12 @@
     "quote": "\"Ikiwa una mtaalamu wa tiba, unaweza kumuunganisha. Ikiwa hapana, hiyo ni sawa pia.\"",
     "bullets": {
       "daysStopBlurring": {
-        "title": "Zana za vitendo kwa wakati halisi",
-        "body": "mazoezi yaliyoelekezwa yanayotoka kwa CBT, ACT na DBT kwa wasiwasi, kuzidiwa, hisia ya chini na msongo."
+        "title": "Zana za vitendo kwa nyakati halisi",
+        "body": "mazoezi yenye mwongozo kutoka CBT, ACT na DBT kwa wasiwasi, kuzidiwa, hisia za chini na msongo."
       },
       "noticePatterns": {
-        "title": "Programu zilizoelekezwa na rasilimali",
-        "body": "njia zilizopangwa na masomo yanayojenga ujuzi hatua kwa hatua, kwa kasi yako mwenyewe."
+        "title": "Mipango na nyenzo zenye mwongozo",
+        "body": "njia na masomo yaliyopangwa yanayojenga ujuzi hatua kwa hatua, kwa kasi yako mwenyewe."
       },
       "hardMomentsSomewhere": {
         "title": "Wakati mgumu una mahali pa kwenda",
@@ -426,7 +440,7 @@
       },
       "notAlone": {
         "title": "Msaada wa kitaalamu unapouhitaji",
-        "body": "pata mtaalamu wa tiba, au unganisha yule unayemwona tayari, ili utunzaji uendelee kati ya vipindi."
+        "body": "pata mtaalamu wa tiba, au unganisha yule unayemwona tayari, ili huduma iendelee kati ya vipindi."
       },
       "startToFeelBetter": {
         "title": "Unaanza kujihisi vizuri zaidi",
@@ -481,7 +495,39 @@
     },
     "questionsPrefix": "Una maswali kuhusu faragha au usalama? Tuma barua pepe",
     "disclaimer": "Ukurasa huu unasimamiwa na timu ya Theralink kujibu maswali ya kawaida ya usalama na faragha kuhusu jukwaa. Unaelezea mbinu zetu wenyewe na si uthibitisho au ukaguzi huru.",
-    "emailUs": "Tutumie barua pepe"
+    "emailUs": "Tutumie barua pepe",
+    "promises": {
+      "encrypted": "Imesimbwa kwa njia fiche, inaposafirishwa na inapohifadhiwa",
+      "noTraining": "Haitumiwi kamwe kufundisha AI",
+      "youChoose": "Wewe huchagua nani anaiona",
+      "delete": "Ifute wakati wowote"
+    },
+    "learn": {
+      "security": {
+        "title": "Usalama na faragha",
+        "body": "Jinsi data yako inavyolindwa."
+      },
+      "clinical": {
+        "title": "Ushahidi wa kitabibu",
+        "body": "Utafiti ulio nyuma ya zana."
+      },
+      "ai": {
+        "title": "Jinsi AI inavyotumika",
+        "body": "Inachofanya, na isichofanya kamwe."
+      },
+      "compliance": {
+        "title": "Faragha na uzingatiaji",
+        "body": "GDPR na maelezo ya kikanda."
+      }
+    },
+    "kicker": "Kituo cha Uaminifu",
+    "title1": "Faragha yako,",
+    "title2": "kwa maneno rahisi.",
+    "subtitle": "Jinsi tunavyoweka salama mambo ya kibinafsi zaidi unayoshiriki.",
+    "learnTitle": "Jifunze zaidi",
+    "docsTitle": "Nyaraka",
+    "askTitle": "Una maswali kuhusu data yako?",
+    "askBody": "Tutumie barua pepe nasi tutakujibu."
   },
   "organisationsPage": {
     "metaTitle": "Theralink kwa mashirika",
@@ -549,7 +595,48 @@
       "howLabel": "Jinsi inavyofanya kazi",
       "priceLabel": "Bei",
       "privacyLink": "Muhtasari wa usalama na faragha",
-      "ctaJoin": "Nina msimbo wa mwaliko"
+      "ctaJoin": "Nina msimbo wa mwaliko",
+      "whoUniversities": "Vyuo vikuu",
+      "whoWorkplaces": "Mahali pa kazi",
+      "whoPublic": "NHS na sekta ya umma",
+      "getMomentTitle": "Msaada papo hapo",
+      "getMomentBody": "Hatua zenye mwongozo kwa dakika ngumu zaidi.",
+      "getTrendsTitle": "Mielekeo ya timu",
+      "getTrendsBody": "Jumla tu. Vikundi vidogo hufichwa.",
+      "getCareTitle": "Huduma halisi",
+      "getCareBody": "Njia ya kumfikia mtaalamu wa tiba mwenye leseni.",
+      "getSeatsTitle": "Nafasi kwa urahisi",
+      "getSeatsBody": "Karibisha kwa msimbo. Ongeza nafasi wakati wowote.",
+      "step1Title": "Anzisha",
+      "step1Body": "Jina, aina na nafasi. Kama dakika 2.",
+      "step2Body": "Shiriki msimbo mmoja. Kila mtu hujiunga kwa faragha.",
+      "step3Title": "Ona kinachosaidia",
+      "step3Body": "Mielekeo ya timu kila wiki, kamwe si maandishi ya mtu binafsi.",
+      "privacy1": "Viongozi huona jumla tu, kamwe si maandishi",
+      "privacy2": "Imesimbwa kwa njia fiche. Haitumiwi kamwe kufundisha AI.",
+      "privacy3": "Mkataba wa uchakataji wa data na DPIA viko tayari",
+      "navLabel": "Kuu",
+      "signIn": "Ingia",
+      "headingA": "Msaada wa ustawi ambao watu wako",
+      "headingB": "watautumia kweli.",
+      "trust": "Tayari ndani ya dakika chache · Kuanzia £99 kwa mwezi · Ghairi wakati wowote",
+      "whoTitle": "Imeundwa kwa ajili ya",
+      "whoAccent": "jumuiya yako",
+      "getLabel": "Unachopata",
+      "getTitle": "Kila kitu",
+      "getAccent": "mahali pamoja pa faragha",
+      "howTitle": "Anza kutumia",
+      "howAccent": "leo",
+      "priceUnit": "kwa mwezi kwa watu 10",
+      "priceMore": "Hadi watu 250 kuanzia £5.20 kila mmoja. Timu kubwa zaidi £5.50 kila mmoja.",
+      "seePlans": "Tazama mipango yote",
+      "privacyTitle": "Ustawi wao unabaki",
+      "privacyAccent": "wao wenyewe.",
+      "finalA": "Leta Theralink kwenye",
+      "finalB": "shirika lako",
+      "notEmergency": "Theralink si huduma ya dharura. Wanachama huona daima simu za msaada wa dharura za eneo lao.",
+      "sub": "Msaada wa haraka kwa nyakati ngumu, zana za kila siku na njia ya kufikia huduma halisi. Unaona mielekeo ya timu, kamwe si maandishi ya mtu yeyote.",
+      "whoLabel": "Ni kwa ajili ya nani"
     }
   },
   "clientLanding": {
@@ -560,7 +647,56 @@
     "therapistsTitle": "Kwa wataalamu wa tiba",
     "howItWorks": "Jinsi inavyofanya kazi",
     "tileStress": "Msongo",
-    "tileSleep": "Usingizi"
+    "tileSleep": "Usingizi",
+    "p1": "Imesimbwa kwa njia fiche. Haitumiwi kamwe kufundisha AI.",
+    "tileLowMood": "Hisia za chini",
+    "tileAnxiety": "Wasiwasi",
+    "p2": "Wewe huchagua nani anaiona.",
+    "p3": "Ifute wakati wowote.",
+    "forMe": "Kwa ajili yangu",
+    "chooseOne": "Chagua moja ili kuanza",
+    "title1": "Msaada wa ustawi wa akili,",
+    "title2": "daima karibu nawe.",
+    "subtitle": "Kwa mawazo yanayozunguka saa nane usiku, hofu ya Jumapili, na siku usizoweza kuzitaja. Msaada kwa dakika mbili, na ujuzi unaobaki nawe.",
+    "startFree": "Anza bure",
+    "mind1": "Chochote kile",
+    "mind2": "unachobeba.",
+    "crisisLead": "Unahitaji msaada sasa?",
+    "crisisLink": "Pata msaada wa dharura",
+    "private1": "Mawazo yako ni yako.",
+    "private2": "Basi.",
+    "protect": "Jinsi tunavyokulinda",
+    "therapistsBody": "Ona jinsi wateja wanavyoendelea kati ya vipindi.",
+    "orgsBody": "Msaada halisi kwa wafanyakazi na wanafunzi.",
+    "seeMore": "Tazama zaidi",
+    "endTitle2": "kulibeba peke yako.",
+    "w1Short": "Hatua za vitendo kwa hofu kubwa, mawazo yanayozunguka, hasira au usiku bila usingizi.",
+    "w2Short": "Kujisajili kwa sekunde 30 na hatua moja inayojengwa kuzunguka unachotaka kusaidiwa.",
+    "w3Short": "Hutuma mazoezi na huona tu unachochagua kushiriki.",
+    "freeSmall": "Bila kadi. Bila matangazo.",
+    "hw4BodyCbt": "Thera ni mwenzi wa AI anayejua ulichochagua. Hukusaidia kupata la kusema, la kufanya baadaye na zoezi gani la CBT, ACT au DBT linafaa.",
+    "endFree": "Bure kwako. Si jaribio.",
+    "whatLeadSteps": "Hatua za maisha halisi zinazokusaidia kujisikia vizuri zaidi, iwe ni kuvunjika kwa uhusiano, wasiwasi, msongo au chochote unachopitia. Itumie peke yako, au sambamba na tiba.",
+    "w1When": "Wakati mgumu",
+    "w1Title": "Msaada unaochukua dakika mbili",
+    "w2When": "Siku hadi siku",
+    "w2Title": "Hatua moja ndogo, iliyochaguliwa kwa leo",
+    "w3When": "Pamoja na mtaalamu wako",
+    "w3Title": "Endeleeni kuunganishwa kati ya vipindi",
+    "hw1Title": "Iambie kinachoendelea",
+    "hw1Body": "Chagua unachokabiliana nacho, kuanzia kuvunjika kwa uhusiano hadi uchovu wa kupindukia, au kiandike kwa maneno yako mwenyewe. Kila kinachofuata hujengwa kuzunguka hilo.",
+    "hw4Title": "Lifikirie pamoja na Thera",
+    "hw5Title": "Ona kinachosaidia kweli",
+    "hw5Body": "Kujisajili kwa sekunde 30. Wiki zinavyopita unaona kinachokuinua na kinachokuchochea, kwa maneno yako mwenyewe.",
+    "hw6Title": "Mshirikishe mtaalamu wako",
+    "hw6Body": "Ikiwa unaye, mwalike. Huona unachochagua kushiriki, hukutumia mazoezi na huanza kila kipindi pale ulipo kweli.",
+    "eyebrow": "Programu ya bure na ya faragha ya ustawi wa akili",
+    "subtitleClear": "Theralink hukusaidia kutunza akili yako: msaada wa dakika mbili wakati mambo ni magumu, hatua moja ndogo kila siku, na njia ya kubaki karibu na mtaalamu wako kati ya vipindi ikiwa unaye.",
+    "what1": "Theralink",
+    "what2": "ni ya nini.",
+    "hwTitle1": "Kutoka wakati mgumu",
+    "hwTitle2": "hadi wiki bora zaidi.",
+    "hwLead": "Hivi ndivyo inavyokuwa unapotumia Theralink, hatua kwa hatua."
   },
   "therapistLanding": {
     "trust1": "Faragha na salama",
@@ -570,13 +706,113 @@
     "title2": "kabla hawajaketi.",
     "get1": "Kazi za ofisini zipungue,",
     "get2": "zisiongezeke.",
-    "w2When": "Kati ya vipindi"
+    "w2When": "Kati ya vipindi",
+    "trustLink": "Kituo cha Uaminifu",
+    "p1": "Imesimbwa kwa njia fiche. Haitumiwi kamwe kufundisha AI.",
+    "pc1Title": "Ingia ukiwa tayari unajua",
+    "pc1Body": "Wiki yao, kwa muhtasari wako. Hakuna haja ya kuulizia yaliyopita.",
+    "pc2Title": "Weka mara moja",
+    "pc2Body": "Tuma zoezi. Theralink huwakumbusha, si wewe.",
+    "f1Title": "Mahali pamoja, si patano",
+    "f1Body": "Maelezo, vipindi, ujumbe.",
+    "f3Title": "Vikumbusho hutumwa kwa niaba yako",
+    "f3Body": "Vipindi vichache vinavyokosekana.",
+    "f4Title": "Salama tangu mwanzo",
+    "f4Body": "Imesimbwa kwa njia fiche. Inalingana na GDPR.",
+    "p2": "AI hutoa muhtasari. Haitambui ugonjwa wala haifanyi maamuzi kamwe.",
+    "p3": "Unaona tu kile ambacho wateja wanachagua kushiriki.",
+    "subtitle": "Wateja wako hujisajili kati ya vipindi. Unapata muhtasari wa dakika mbili. Hakuna cha ziada cha wewe kujaza.",
+    "create": "Fungua akaunti bila malipo",
+    "trust2": "Kuanza ni bure",
+    "trust3": "Duniani kote",
+    "trustTitle1": "Uamuzi wako.",
+    "trustTitle2": "Ulinzi wetu.",
+    "selfTitle": "Wewe mwenyewe unahitaji msaada?",
+    "selfBody": "Theralink ni kwa kila mtu.",
+    "orgsBody": "Vikundi vya wataalamu na kliniki.",
+    "endTitle1": "Tumia muda wako kwa tiba,",
+    "endTitle2": "si makaratasi.",
+    "endNote": "Kuanza ni bure · Bila kadi",
+    "planFree": "Bure",
+    "perMonth": "kwa mwezi",
+    "w1When": "Kazi yako",
+    "what1": "Theralink",
+    "w1Title": "Kila kitu mahali pamoja",
+    "w1Body": "Maelezo ya vipindi, mipango ya matibabu, vipindi vya video, kalenda yako na malipo yanayochukuliwa kabla ya kipindi kuwekewa miadi.",
+    "w2Title": "Ona wiki nzima, si saa moja tu",
+    "hw3Title": "Ona wiki nzima, si saa moja tu",
+    "w2Body": "Wateja hujisajili na kufanya mazoezi unayotuma. Kabla ya kila kipindi unasoma muhtasari mfupi ulioandikwa kutokana na walichoshiriki.",
+    "w3When": "Wateja wako",
+    "w3Title": "Bure kwao, rahisi kujiunga",
+    "w3Body": "Ingiza orodha yako au tuma kiungo kimoja. Hujiunga kwenye simu yoyote na hawalipii Theralink kamwe.",
+    "hw1Title": "Anzisha kwa kama dakika tano",
+    "hw1Body": "Wasifu wako, ada yako ya kipindi na saa zako. Hakuna cha kusakinisha.",
+    "hw2Title": "Njoo na wateja wako",
+    "hw2Body": "Ingiza orodha yako kutoka lahajedwali au tuma kiungo kimoja. Wateja hujiunga kwenye simu yoyote na hawalipi chochote.",
+    "hw3Body": "Wateja hujisajili na kufanya mazoezi unayotuma. Theralink huwakumbusha, ili usilazimike kuwafuatilia.",
+    "hw4Title": "Soma muhtasari mmoja kabla ya kila kipindi",
+    "hw4Body": "Usalama kwanza, cha kuendeleza kutoka vipindi vya awali, kilichobadilika, wanachotaka kuleta na mpango ulipofikia.",
+    "hw5Title": "Endesha kipindi mahali pamoja",
+    "hw5Body": "Video, maelezo kando ya simu, mpango wa matibabu na malengo. Hakuna kuhama kati ya zana tano.",
+    "hw6Title": "Lipwa kabla hamjakutana",
+    "hw6Body": "Wateja hulipa wanapoweka miadi na pesa huingia kwenye akaunti yako mwenyewe. Wasiofika hupungua, na hakuna ankara za kufuatilia.",
+    "planFreeBody": "Hadi wateja 3, pamoja na kila kipengele. Huhitaji kadi.",
+    "planStarter": "Starter",
+    "planStarterBody": "Hadi wateja 10.",
+    "planPro": "Pro",
+    "planProBody": "Wateja bila kikomo.",
+    "eyebrow": "Programu ya kuendesha kazi ya wataalamu wa tiba",
+    "subtitleClear": "Theralink ndipo unapoendesha kazi yako na kubaki umeunganishwa na wateja kati ya vipindi: maelezo, mipango, vipindi vya video na malipo mahali pamoja, pamoja na muhtasari mfupi wa kila mteja kabla hamjakutana.",
+    "what2": "inakufanyia nini.",
+    "whatLead": "Mfumo mmoja kwa kazi zinazozunguka tiba, na programu ya bure kwa wateja wako inayokuonyesha wiki ya kati ya vipindi.",
+    "whatNote": "Bure kwa hadi wateja watatu. Maamuzi ya kitabibu yanabaki kwako daima.",
+    "hwTitle1": "Kutoka kufungua akaunti",
+    "hwTitle2": "hadi kipindi kilichoandaliwa.",
+    "hwLead": "Jinsi kutumia Theralink kulivyo, kuanzia siku yako ya kwanza hadi dakika chache kabla mteja hajafika.",
+    "priceTitle1": "Bei rahisi kuelewa.",
+    "priceTitle2": "Bure kwa wateja wako.",
+    "priceClientsTitle": "Theralink ni bure kwa wateja",
+    "priceClientsBody": "Wateja wako hawalipi kamwe ili kujiunga nawe, kujisajili, kufanya mazoezi unayotuma au kukutumia ujumbe, nawe hutozwi kamwe kwa wanachotumia. Mpango wako ndiyo gharama pekee.",
+    "priceLink": "Tazama kila kilichomo kwenye kila mpango"
   },
   "photoShowcase": {
     "tiles": {
       "sleep": {
-        "title": "Usingizi"
+        "title": "Usingizi",
+        "body": "Pumzika akili yako inapokataa kutulia."
+      },
+      "anxiety": {
+        "title": "Wasiwasi na hofu kubwa",
+        "body": "Hatua zenye mwongozo za kupunguza kasi ya kupumua na kutuliza mwili wako."
+      },
+      "lowMood": {
+        "title": "Hisia za chini",
+        "body": "Hatua ndogo za vitendo kwa siku nzito."
+      },
+      "burnout": {
+        "title": "Msongo na uchovu wa kupindukia",
+        "body": "Mipango inayokusaidia kurejesha nguvu zako."
+      },
+      "between": {
+        "title": "Msaada kati ya vipindi",
+        "body": "Toa kazi za nyumbani na uone wateja wanachokamilisha."
+      },
+      "prep": {
+        "title": "Ingia ukiwa unajua",
+        "body": "Kujisajili na maelezo, kwa muhtasari kabla ya kila kipindi."
+      },
+      "discover": {
+        "title": "Gundulika",
+        "body": "Wasifu wa umma ili wateja wapya waweze kukupata."
       }
+    },
+    "client": {
+      "eyebrow": "Msaada kwa unachokabiliana nacho",
+      "title": "Anza na kilicho muhimu kwako leo"
+    },
+    "therapist": {
+      "eyebrow": "Imejengwa kuzunguka kazi yako",
+      "title": "Kazi za ofisini kidogo. Zaidi ya kazi uliyosomea."
     }
   }
 }

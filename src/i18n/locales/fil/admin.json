@@ -542,7 +542,15 @@
     "heading": "Feedback ng User ({{count}})",
     "noFeedback": "Wala pang isinumiteng feedback.",
     "from": "Mula kay: {{email}}",
-    "page": "Pahina: {{url}}"
+    "page": "Pahina: {{url}}",
+    "typeHelpfulness": "Pagiging nakatulong",
+    "typeProgramme": "Feedback sa programme",
+    "typeTool": "Feedback sa tool",
+    "typeNote": "Tala para sa pagpapabuti",
+    "typeMoment": "Feedback sa Moment",
+    "typeCheckin": "Feedback sa check-in",
+    "typeFocus": "Feedback sa aksyon",
+    "typeWeekly": "Lingguhang feedback"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Subukang muli",
@@ -1130,7 +1138,9 @@
       "agendas": "Mga Agenda",
       "listings": "Mga Listing",
       "system": "System",
-      "featureSwitches": "Mga switch ng feature"
+      "featureSwitches": "Mga switch ng feature",
+      "access": "Access at mga imbitasyon",
+      "settings": "Content at mga setting"
     },
     "menuLabel": "Mga seksyon ng admin",
     "todayTitle": "Ngayong araw",
@@ -1143,6 +1153,7 @@
       "flags": "Mga bukas na risk flag",
       "errors": "Mga bagong error ngayong araw",
       "feedback": "Feedback ngayong linggo"
-    }
+    },
+    "allTime": "Kabuuan mula sa simula"
   }
 }

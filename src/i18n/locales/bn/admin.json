@@ -542,7 +542,15 @@
     "heading": "ব্যবহারকারীর মতামত ({{count}})",
     "noFeedback": "এখনও কোনো মতামত জমা নেই।",
     "from": "থেকে: {{email}}",
-    "page": "পেজ: {{url}}"
+    "page": "পেজ: {{url}}",
+    "typeHelpfulness": "সহায়কতা",
+    "typeProgramme": "প্রোগ্রাম ফিডব্যাক",
+    "typeTool": "টুল ফিডব্যাক",
+    "typeNote": "উন্নতির নোট",
+    "typeMoment": "মুহূর্ত ফিডব্যাক",
+    "typeCheckin": "চেক-ইন ফিডব্যাক",
+    "typeFocus": "কার্যক্রম ফিডব্যাক",
+    "typeWeekly": "সাপ্তাহিক ফিডব্যাক"
   },
   "funnelAnalyticsDashboard": {
     "retry": "পুনরায় চেষ্টা করুন",
@@ -1130,7 +1138,9 @@
       "agendas": "এজেন্ডা",
       "listings": "তালিকাভুক্তি",
       "system": "সিস্টেম",
-      "featureSwitches": "ফিচার সুইচ"
+      "featureSwitches": "ফিচার সুইচ",
+      "access": "অ্যাক্সেস ও আমন্ত্রণ",
+      "settings": "কনটেন্ট ও সেটিংস"
     },
     "menuLabel": "অ্যাডমিন বিভাগ",
     "todayTitle": "আজ",
@@ -1143,6 +1153,7 @@
       "flags": "খোলা ঝুঁকি-ফ্ল্যাগ",
       "errors": "আজকের নতুন ত্রুটি",
       "feedback": "এই সপ্তাহের ফিডব্যাক"
-    }
+    },
+    "allTime": "সর্বকালের মোট"
   }
 }

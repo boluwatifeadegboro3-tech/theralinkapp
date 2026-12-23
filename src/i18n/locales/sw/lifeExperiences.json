@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "Maisha ya kila siku na nafsi", "subtitle": "Kilicho chumbani pamoja nawe siku nyingi" },
-    "relationships": { "title": "Mahusiano", "subtitle": "Watu wanaounda siku zako" },
-    "loss_and_change": { "title": "Hasara na mabadiliko", "subtitle": "Kitu kilichoacha alama" },
-    "identity_and_meaning": { "title": "Utambulisho na thamani ya nafsi", "subtitle": "Wewe ni nani, unayekuwa" },
-    "work_and_money": { "title": "Kazi, masomo na fedha", "subtitle": "Mizigo unayobeba kwenye wiki" },
-    "trauma_and_past": { "title": "Majeraha na uzoefu mgumu", "subtitle": "Mambo ambayo bado yana uzito" },
-    "parenthood": { "title": "Uzazi", "subtitle": "Uzito wa kumlea mtu" },
-    "big_life_moments": { "title": "Matukio makubwa ya maisha", "subtitle": "Sura zilizobadilika" },
-    "hidden_struggles": { "title": "Mapambano yaliyofichika", "subtitle": "Mambo uliyoyashika ndani" }
+    "daily_life_and_self": {
+      "title": "Maisha ya kila siku na nafsi",
+      "subtitle": "Kilicho chumbani pamoja nawe siku nyingi"
+    },
+    "relationships": {
+      "title": "Mahusiano",
+      "subtitle": "Watu wanaounda siku zako"
+    },
+    "loss_and_change": {
+      "title": "Hasara na mabadiliko",
+      "subtitle": "Kitu kilichoacha alama"
+    },
+    "identity_and_meaning": {
+      "title": "Utambulisho na thamani ya nafsi",
+      "subtitle": "Wewe ni nani, unayekuwa"
+    },
+    "work_and_money": {
+      "title": "Kazi, masomo na fedha",
+      "subtitle": "Mizigo unayobeba kwenye wiki"
+    },
+    "trauma_and_past": {
+      "title": "Majeraha na uzoefu mgumu",
+      "subtitle": "Mambo ambayo bado yana uzito"
+    },
+    "parenthood": {
+      "title": "Uzazi",
+      "subtitle": "Uzito wa kumlea mtu"
+    },
+    "big_life_moments": {
+      "title": "Matukio makubwa ya maisha",
+      "subtitle": "Sura zilizobadilika"
+    },
+    "hidden_struggles": {
+      "title": "Mapambano yaliyofichika",
+      "subtitle": "Mambo uliyoyashika ndani"
+    },
+    "anxiety_and_fear": {
+      "title": "Wasiwasi na hofu",
+      "subtitle": "Kinachokutia wasiwasi"
+    },
+    "health_and_body": {
+      "title": "Afya na mwili",
+      "subtitle": "Jinsi mwili wako unavyokuathiri"
+    },
+    "habits_and_coping": {
+      "title": "Mazoea na kukabiliana",
+      "subtitle": "Njia za kukabiliana unazotaka kubadilisha"
+    },
+    "belonging_and_identity": {
+      "title": "Kukubalika na utambulisho",
+      "subtitle": "Wewe ni nani duniani"
+    }
   },
   "items": {
     "mind_wont_switch_off": "Akili yangu inahisi busy na haitaki kutuliza",
@@ -102,6 +145,30 @@
     "alone_in_this": "Ninajihisi peke yangu katika hili",
     "pretending_im_fine": "Ninajifanya niko sawa",
     "scared_to_be_judged": "Ninaogopa kuhukumiwa",
-    "thoughts_that_scare_me": "Nina mawazo yanayoniogofya"
+    "thoughts_that_scare_me": "Nina mawazo yanayoniogofya",
+    "panic_attacks": "Ninapata mashambulio ya hofu kubwa",
+    "health_worries": "Nina wasiwasi sana kuhusu afya yangu",
+    "social_situations_anxious": "Kuwa na watu hunitia wasiwasi",
+    "on_edge_most_of_time": "Ninahisi wasiwasi na tahadhari muda mwingi",
+    "avoid_what_scares_me": "Ninaepuka mambo yanayonitisha",
+    "afraid_something_bad": "Ninaogopa kwamba kitu kibaya kitatokea",
+    "long_term_illness_or_pain": "Ninaishi na ugonjwa au maumivu ya muda mrefu",
+    "body_working_against_me": "Ninahisi kama mwili wangu unafanya kazi dhidi yangu",
+    "recovering_from_illness": "Ninapona kutokana na ugonjwa au jeraha",
+    "eating_hard_to_manage": "Ulaji wangu ni mgumu kuudhibiti",
+    "tired_all_the_time": "Ninachoka kila wakati",
+    "hormones_affecting_mood": "Homoni au kukoma hedhi vinaathiri hisia zangu",
+    "drinking_more_than_id_like": "Ninakunywa pombe zaidi ya ninavyopenda",
+    "cant_stop_scrolling": "Siwezi kuacha kuperuzi simu",
+    "food_to_cope": "Ninatumia chakula kukabiliana na mambo",
+    "habit_to_break": "Nimeanza tabia ninayotaka kuiacha",
+    "keep_putting_off": "Ninaendelea kuahirisha mambo",
+    "hurt_myself_when_too_much": "Ninajiumiza mambo yanaponizidi",
+    "dont_belong_anywhere": "Sihisi kama nina mahali popote ninapokubalika",
+    "racism_or_discrimination": "Nimepitia ubaguzi wa rangi au ubaguzi mwingine",
+    "far_from_home": "Ninaishi mbali na nyumbani au familia",
+    "might_be_neurodivergent": "Nadhani ubongo wangu huenda unafanya kazi kwa njia tofauti (ADHD, usonji)",
+    "diagnosed_adhd_or_autism": "Nimetambuliwa kitabibu kuwa na ADHD au usonji",
+    "feel_different": "Ninajihisi tofauti na watu wanaonizunguka"
   }
 }

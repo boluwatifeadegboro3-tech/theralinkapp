@@ -96,7 +96,11 @@
     },
     "noMatch": "ยังไม่พบทักษะที่ตรงกัน",
     "clearSearch": "ล้างการค้นหา",
-    "start": "เริ่มต้น"
+    "start": "เริ่มต้น",
+    "progressOf": "{{count}} จาก {{total}}",
+    "minutes": "{{count}} นาที",
+    "learned": "เรียนรู้แล้ว",
+    "practiseToday": "ฝึกวันนี้"
   },
   "toasts": {
     "practiceLoggedTitle": "บันทึกการฝึกฝนแล้ว!",

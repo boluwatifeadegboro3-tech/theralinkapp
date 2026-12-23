@@ -79,7 +79,7 @@
   "cognitive.shareWithAI": "AI सँग साझा गर्नुहोस्",
   "cognitive.skipStep": "यो चरण छोड्नुहोस्",
   "cognitive.justForYou": "यो तपाईंका लागि मात्र हो। यसले तपाईंको दिमागलाई छोड्न मद्दत गर्छ।",
-  "spiraling.button": "म घुमिरहेको सोचमा फसेको छु",
+  "spiraling.button": "म विचारको भुमरीमा छु",
   "dump.writeDown": "के भयो लेख्नुहोस्।",
   "dump.getItOut": "यसलाई दिमागबाट बाहिर निकाल्नुहोस्। निजी राख्नुहोस्, वा कुरा गर्न Thera सँग साझा गर्नुहोस्।",
   "dump.contained": "समेटियो",
@@ -176,7 +176,7 @@
     "continue": "जारी राख्नुहोस्"
   },
   "spiralSessionModal": {
-    "dialogTitle": "Spiral Interruption"
+    "dialogTitle": "विचारको भुमरी रोक्ने"
   },
   "sequencePage": {
     "breathing": {

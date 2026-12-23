@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "మార్గదర్శక ట్రాక్‌లు",
+    "title": "నా కార్యక్రమం",
     "backToDashboard": "డాష్‌బోర్డ్"
   },
   "libraryPage": {
@@ -37,15 +37,70 @@
       "identity-and-meaning": "గుర్తింపు మరియు అర్థం",
       "parenting": "పిల్లల పెంపకం",
       "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating"
-    }
+      "body-image-and-eating": "Body image and eating",
+      "neurodivergence": "న్యూరోడైవర్జెన్స్",
+      "addiction-and-recovery": "వ్యసనం మరియు కోలుకోవడం"
+    },
+    "commonQuestions": "తరచుగా అడిగే ప్రశ్నలు",
+    "start": "ప్రారంభించండి",
+    "startHere": "ఇక్కడ ప్రారంభించండి",
+    "saved": "సేవ్ చేయబడింది",
+    "tryAgain": "మళ్ళీ ప్రయత్నించండి",
+    "themes": {
+      "more": "మరిన్ని"
+    },
+    "pickedTitle": "మీ కోసం ఎంచుకున్నవి",
+    "pickedChose": "మీరు {{label}} ఎంచుకున్నారు",
+    "pickedSignup": "మీ సైన్-అప్ నుండి",
+    "pickedMoments": "మీ Moments నుండి",
+    "pickedReads": "మీ కోసం ఎంచుకున్న పఠనాలు",
+    "pickedWrote": "ఈ వారం మీరు {{label}} గురించి రాశారు",
+    "save": "సేవ్ చేయండి",
+    "minRead": "{{count}} నిమిషాల పఠనం",
+    "inShort": "క్లుప్తంగా",
+    "lastReviewed": "చివరిగా సమీక్షించినది",
+    "tryThisNow": "దీన్ని ఇప్పుడు ప్రయత్నించండి",
+    "couldNotLoad": "ఈ పఠనం లోడ్ కాలేదు. మీ కనెక్షన్‌ను సరిచూసి మళ్ళీ ప్రయత్నించండి.",
+    "relatedReads": "సంబంధిత పఠనాలు",
+    "subtitlePlain": "చిన్న పఠనాలు మరియు కోర్సులు.",
+    "firstWeekKicker": "7 రోజులు · ఐచ్ఛికం",
+    "weekCourseTitle": "ఆగిపోయిన చోటు నుండి కదలడానికి ఒక వారం",
+    "weekCourseDescription": "ఏడు రోజుల పాటు, రోజుకు ఒక ప్రశ్న, ఒక ఆచరణాత్మక అడుగు. మీ సొంత వేగంతో సాగండి.",
+    "searching": "వెతుకుతోంది…",
+    "startHereReads": "ఇక్కడ ప్రారంభించడానికి పఠనాలు"
   },
   "list": {
     "recommended": "మీ కోసం సిఫార్సు చేయబడినవి",
     "allTracks": "అన్ని ట్రాక్‌లు",
     "progress": "{{percent}}% పూర్తయింది",
     "modules": "{{count}} మాడ్యూల్స్",
-    "estimatedTime": "{{minutes}} నిమి."
+    "estimatedTime": "{{minutes}} నిమి.",
+    "bug": "సమస్యను నివేదించండి",
+    "organisation": "సంస్థ",
+    "privacySafety": "గోప్యత మరియు భద్రత",
+    "helpGroup": "సహాయం",
+    "therapist": "థెరపిస్ట్",
+    "help": "సహాయం మరియు మద్దతు",
+    "dark": "డార్క్",
+    "system": "ఆటోమేటిక్",
+    "light": "లైట్",
+    "large": "పెద్దది",
+    "small": "చిన్నది",
+    "normal": "సాధారణం",
+    "appearance": "రూపం మరియు అక్షరాల పరిమాణం",
+    "tone": "Thera మాట్లాడే తీరు",
+    "suggestions": "మీకు తగిన సూచనలు",
+    "privacy": "గోప్యత మరియు డేటా",
+    "location": "స్థానం మరియు టైమ్‌జోన్",
+    "delete": "ఖాతాను తొలగించండి",
+    "subtitle": "Theralinkను మీకు నచ్చినట్లు పనిచేసేలా చేసుకోండి.",
+    "yourApp": "మీ యాప్",
+    "appearanceShort": "రూపం",
+    "textSize": "అక్షరాల పరిమాణం",
+    "yourCare": "మీ సంరక్షణ",
+    "therapistValue": "కనెక్ట్ అవ్వండి లేదా ఆహ్వానించండి",
+    "organisationValue": "కోడ్‌తో చేరండి",
+    "feedback": "అభిప్రాయాన్ని పంపండి"
   },
   "module": {
     "complete": "మాడ్యూల్‌ను పూర్తి చేయండి",
@@ -139,7 +194,10 @@
     "breatheIn": "శ్వాస లోపలికి పీల్చండి...",
     "hold": "ఆపండి...",
     "breatheOut": "శ్వాస బయటకు వదలండి...",
-    "noPressure": "ఒత్తిడి లేదు. ఎప్పుడైనా మూసివేయండి."
+    "noPressure": "ఒత్తిడి లేదు. ఎప్పుడైనా మూసివేయండి.",
+    "finish": "ముగించండి",
+    "stepOf": "దశ {{current}} / {{total}}",
+    "nextStep": "తదుపరి దశ"
   },
   "lessonCard": {
     "audioIssueTitle": "ఆడియో ప్లేబ్యాక్ సమస్య",
@@ -152,7 +210,8 @@
     "ariaPlayAudio": "ఈ పాఠం కోసం ఆడియోను ప్లే చేయండి",
     "exerciseLabel": "వ్యాయామం",
     "purposeLabel": "ఉద్దేశ్యం: {{purpose}}",
-    "instructionsLabel": "సూచనలు"
+    "instructionsLabel": "సూచనలు",
+    "optionalPractice": "ఐచ్ఛిక సాధన"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -180,7 +239,8 @@
     "listen": "వినండి",
     "ttsWhyThisHappens": "ఇది ఎందుకు జరుగుతుంది.",
     "ttsWhatToDo": "ఏమి చేయాలి.",
-    "ttsLowEnergyPrefix": "ఈరోజు భారంగా అనిపిస్తే, ఇది కూడా లెక్కలోకి వస్తుంది: {{option}}"
+    "ttsLowEnergyPrefix": "ఈరోజు భారంగా అనిపిస్తే, ఇది కూడా లెక్కలోకి వస్తుంది: {{option}}",
+    "references": "మూలాలు మరియు మరింత చదవడానికి"
   },
   "moduleFeedback": {
     "question": "ఈరోజు ఇది సహాయపడిందా?",
@@ -195,7 +255,9 @@
     "trackLessonProgress": "{{trackName}} · పాఠం {{current}} / {{total}}",
     "practiceWithGuidance": "మార్గదర్శకత్వంతో సాధన చేయండి (2 నిమి.)",
     "completed": "పూర్తయింది",
-    "markAsComplete": "పూర్తయినట్లు గుర్తించండి"
+    "markAsComplete": "పూర్తయినట్లు గుర్తించండి",
+    "completeAndContinue": "మాడ్యూల్‌ను పూర్తి చేసి కొనసాగండి",
+    "finishLessonsFirst": "ఈ మాడ్యూల్‌ను పూర్తి చేయడానికి ప్రతి పాఠాన్ని చదవండి."
   },
   "outcomeStatement": {
     "position": {

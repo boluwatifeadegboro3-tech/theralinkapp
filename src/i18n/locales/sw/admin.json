@@ -542,7 +542,15 @@
     "heading": "Maoni ya Watumiaji ({{count}})",
     "noFeedback": "Hakuna maoni yaliyowasilishwa bado.",
     "from": "Kutoka: {{email}}",
-    "page": "Ukurasa: {{url}}"
+    "page": "Ukurasa: {{url}}",
+    "typeHelpfulness": "Kama ilisaidia",
+    "typeProgramme": "Maoni kuhusu mpango",
+    "typeTool": "Maoni kuhusu zana",
+    "typeNote": "Dokezo la uboreshaji",
+    "typeMoment": "Maoni kuhusu Wakati",
+    "typeCheckin": "Maoni kuhusu kujisajili",
+    "typeFocus": "Maoni kuhusu hatua",
+    "typeWeekly": "Maoni ya kila wiki"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Jaribu Tena",
@@ -1130,7 +1138,9 @@
       "agendas": "Ajenda",
       "listings": "Orodha za wataalamu",
       "system": "Mfumo",
-      "featureSwitches": "Swichi za vipengele"
+      "featureSwitches": "Swichi za vipengele",
+      "access": "Ufikiaji na mialiko",
+      "settings": "Maudhui na mipangilio"
     },
     "menuLabel": "Sehemu za usimamizi",
     "todayTitle": "Leo",
@@ -1143,6 +1153,7 @@
       "flags": "Alama za hatari zilizo wazi",
       "errors": "Hitilafu mpya leo",
       "feedback": "Maoni ya wiki hii"
-    }
+    },
+    "allTime": "Jumla za wakati wote"
   }
 }

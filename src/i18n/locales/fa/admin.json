@@ -542,7 +542,15 @@
     "heading": "بازخورد کاربران ({{count}})",
     "noFeedback": "هنوز بازخوردی ارسال نشده است.",
     "from": "از: {{email}}",
-    "page": "صفحه: {{url}}"
+    "page": "صفحه: {{url}}",
+    "typeHelpfulness": "سودمندی",
+    "typeProgramme": "بازخورد برنامه",
+    "typeTool": "بازخورد ابزار",
+    "typeNote": "نکتهٔ بهبود",
+    "typeMoment": "بازخورد لحظه",
+    "typeCheckin": "بازخورد ثبت حال",
+    "typeFocus": "بازخورد اقدام",
+    "typeWeekly": "بازخورد هفتگی"
   },
   "funnelAnalyticsDashboard": {
     "retry": "تلاش دوباره",
@@ -1130,7 +1138,9 @@
       "agendas": "دستور جلسه‌ها",
       "listings": "آگهی‌ها",
       "system": "سیستم",
-      "featureSwitches": "کلیدهای قابلیت‌ها"
+      "featureSwitches": "کلیدهای قابلیت‌ها",
+      "access": "دسترسی و دعوت‌ها",
+      "settings": "محتوا و تنظیمات"
     },
     "menuLabel": "بخش‌های مدیریت",
     "todayTitle": "امروز",
@@ -1143,6 +1153,7 @@
       "flags": "هشدارهای خطر باز",
       "errors": "خطاهای جدید امروز",
       "feedback": "بازخوردهای این هفته"
-    }
+    },
+    "allTime": "مجموع از ابتدا"
   }
 }

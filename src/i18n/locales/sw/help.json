@@ -18,7 +18,10 @@
     "worksInEU": "Inafanya kazi Ulaya, na nchi nyingine nyingi",
     "policeFireMedical": "Polisi, Zimamoto, Matibabu",
     "emergencyServices": "Huduma za dharura",
-    "tapToCall": "Gusa nambari ili kupiga simu. Ikiwa hauhakika ni nambari gani kutumia, jaribu 112 (inafanya kazi katika nchi nyingi)."
+    "tapToCall": "Gusa nambari ili kupiga simu. Ikiwa hauhakika ni nambari gani kutumia, jaribu 112 (inafanya kazi katika nchi nyingi).",
+    "callNumber": "Piga {{number}}",
+    "inCountry": "Huduma za dharura, {{country}}",
+    "elsewhere": "Uko mahali pengine sasa hivi?"
   },
   "crisis": {
     "title": "Msaada wa Dharura",
@@ -26,7 +29,8 @@
     "hotlines": "Simu za Dharura",
     "text": "Msaada wa Ujumbe",
     "chat": "Mazungumzo Mtandaoni",
-    "emergencyNotice": "Ikiwa unajisikia hauna usalama, unafikiria kujidhuru, au unaweza kumdhuru mtu mwingine, wasiliana na nambari yako ya dharura ya eneo lako mara moja. Theralink hawezi kutoa huduma za dharura."
+    "emergencyNotice": "Ikiwa unajisikia hauna usalama, unafikiria kujidhuru, au unaweza kumdhuru mtu mwingine, wasiliana na nambari yako ya dharura ya eneo lako mara moja. Theralink hawezi kutoa huduma za dharura.",
+    "emergencyNoticeShort": "Uko hatarini sasa hivi? Piga nambari ya dharura ya eneo lako."
   },
   "grounding": {
     "title": "Mbinu za Kutuliza",
@@ -57,7 +61,9 @@
     "searchTip": "Tafuta \"[nchi yako] simu ya dharura\" au \"huduma ya simu ya afya ya akili\"",
     "hospitalTip": "Wasiliana na hospitali za karibu au huduma za afya kwa msaada wa dharura wa afya ya akili",
     "generalEmergencyTip": "Katika nchi nyingi, huduma za dharura za jumla (kama 911, 999, au 112) zinaweza kusaidia",
-    "findHelpline": "Pata Simu ya Msaada (findahelpline.com)"
+    "findHelpline": "Pata Simu ya Msaada (findahelpline.com)",
+    "helplinesNearYou": "Simu za msaada karibu nawe",
+    "callTitle": "Pigia {{title}} kwa {{phone}}"
   },
   "calm": {
     "title": "Tulia Sasa",
@@ -77,5 +83,11 @@
     "warningSigns": "Dalili za Onyo",
     "copingStrategies": "Mbinu za Kukabiliana",
     "supportContacts": "Mawasiliano ya Msaada"
+  },
+  "orgSupport": {
+    "title": "Msaada kutoka shirika lako",
+    "titleNamed": "Msaada kutoka {{org}}",
+    "line": "Laini ya msaada kwa wafanyakazi",
+    "contact": "Mhusika wa ustawi"
   }
 }

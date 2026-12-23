@@ -255,7 +255,7 @@
       },
       "personalization": {
         "title": "Mapendekezo ya kibinafsi",
-        "description": "Inamwezesha Thera kutumia kujisajili kwako na tafakari zako kuunda Lengo la Leo na ufahamu."
+        "description": "Huruhusu Theralink kutumia kujisajili kwako, tafakari na malengo uliyochagua kuunda Lengo la leo, ufahamu na mapendekezo ya faragha."
       },
       "memory": {
         "title": "Kumbuka mambo kati ya vipindi",
@@ -420,7 +420,9 @@
       "profileDeletedTitle": "Wasifu wa umma umefutwa",
       "profileDeletedDescription": "Hauko tena kwenye orodha ya Pata Mtaalamu wa Tiba.",
       "savedTitle": "Mabadiliko yamehifadhiwa",
-      "savedDescription": "Wasifu wako wa umma umesasishwa."
+      "savedDescription": "Wasifu wako wa umma umesasishwa.",
+      "pendingTitle": "Imetumwa kwa ukaguzi",
+      "pendingDescription": "Timu yetu hukagua orodha mpya kabla hazijaonekana kwenye saraka."
     },
     "saved": "Imehifadhiwa"
   },
@@ -428,8 +430,8 @@
     "title": "Arifa",
     "description": "Chagua masasisho unayopenda kupokea.",
     "dailyQuote": {
-      "label": "Dakika kwa leo",
-      "description": "Tafakari fupi na mwaliko laini wa kujisajili, kwa muda unaochagua hapa chini"
+      "label": "Wakati wa leo",
+      "description": "Tafakari fupi na mwaliko wa upole wa kujisajili, kwa wakati unaochagua hapa chini"
     },
     "circleReminders": {
       "label": "Vikumbusho vya Kipindi cha Kikundi",
@@ -437,7 +439,7 @@
     },
     "weeklySummary": {
       "label": "Muhtasari wa Maendeleo wa Kila Wiki",
-      "description": "Muhtasari wa kila wiki wa safari yako ya ustawi, Jumapili kwa muda unaochagua hapa chini"
+      "description": "Muhtasari wa kila wiki wa safari yako ya ustawi, Jumapili kwa wakati unaochagua hapa chini"
     },
     "milestones": {
       "label": "Mafanikio ya Alama za Hatua",
@@ -445,12 +447,12 @@
     },
     "checkinReminder": {
       "label": "Kikumbusho cha Kujisajili Kila Siku",
-      "description": "Uhamasishaji laini wa kukamilisha kujisajili kwako kwa siku, kwa muda unaochagua hapa chini"
+      "description": "Ukumbusho wa upole wa kukamilisha kujisajili kwako kwa siku, kwa wakati unaochagua hapa chini"
     }
   },
   "nudgeTimeCard": {
-    "title": "Tukufikie saa ngapi?",
-    "description": "Chagua muda sahihi kwa kikumbusho chako cha kujisajili kila siku, dakika ya kila siku, na muhtasari wa maendeleo wa kila wiki. Uhamasishaji laini, kwa ratiba yako, si yetu.",
+    "title": "Tukufikie lini?",
+    "description": "Chagua wakati kamili wa kikumbusho chako cha kujisajili kila siku, wakati wa kila siku, na muhtasari wa maendeleo wa kila wiki. Ukumbusho wa upole, kwa ratiba yako, si yetu.",
     "sendLabel": "Tuma vikumbusho vyangu saa",
     "helperText": "Kwa muda wako wa eneo ({{timezone}}). Washa au zima vikumbusho mahususi hapo juu.",
     "toasts": {
@@ -586,12 +588,45 @@
     "checkIns": "Kujisajili",
     "practices": "Maandishi na mazoezi",
     "moments": "Nyakati zilizohifadhiwa",
-    "momentsBody": "Mambo uliyonasa ili kuyakumbuka"
+    "momentsBody": "Mambo uliyonasa ili kuyakumbuka",
+    "metaDescription": "Chagua mtaalamu wako anachoona.",
+    "subtitleChoose": "Wewe huchagua mtaalamu wako anachoona. Washa unachotaka kushiriki, na uzime chochote ambacho ungependa kubaki nacho mwenyewe.",
+    "heading": "Mtaalamu wako anaweza kuona",
+    "checkInsBody": "Jinsi ulivyohisi, ulichoandika na matokeo ya tathmini zako",
+    "practicesBody": "Jarida, Zana na Nyakati",
+    "note": "Kuzima moja huficha pia ulichokwisha kuhifadhi cha aina hiyo. Ili kuweka ingizo moja kuwa la faragha, lifungue kwenye",
+    "history": "Historia",
+    "never": "Namba zako za hisia, msongo, usingizi na nguvu na mazungumzo yako na Thera hayaonyeshwi kamwe.",
+    "couldNotSave": "Haikuhifadhiwa. Tafadhali jaribu tena.",
+    "couldNotLoad": "Chaguo zako za faragha hazikupakiwa. Hakuna kilichobadilika."
   },
   "theraPlus": {
     "notNow": "Usighairi",
     "yourPlan": "Mpango wako",
     "saving": "Inahifadhi…",
-    "retry": "Jaribu tena"
+    "retry": "Jaribu tena",
+    "name": "Thera Plus",
+    "rowValue": "Mpango na malipo",
+    "free": "Bure",
+    "freeBody": "Majibu 100 ya Thera kwa siku. Mengine yote kwenye Theralink yamejumuishwa.",
+    "perMonth": "kwa mwezi",
+    "point1": "Hadi majibu 1,000 ya Thera kwa siku",
+    "point2": "Thera yuleyule, faragha ileile",
+    "point3": "Ghairi wakati wowote, hapa kwenye Mipangilio",
+    "get": "Pata Thera Plus",
+    "opening": "Inafungua…",
+    "plusBody": "Hadi majibu 1,000 ya Thera kwa siku.",
+    "endsOn": "Inaisha tarehe {{date}}. Unabaki na Thera Plus hadi wakati huo.",
+    "renewsOn": "Itajisasisha tarehe {{date}} kwa £4.99.",
+    "receipts": "Risiti na kadi ya malipo",
+    "keep": "Baki na Thera Plus",
+    "cancel": "Ghairi Thera Plus",
+    "confirmTitle": "Ughairi Thera Plus?",
+    "confirmBody": "Unabaki nayo hadi {{date}}. Baada ya hapo unarudi kwenye majibu 100 ya bure ya Thera kwa siku. Hutatozwa tena.",
+    "confirmCancel": "Ndiyo, ghairi",
+    "cancelledToast": "Thera Plus itaisha tarehe {{date}}",
+    "keptToast": "Thera Plus itaendelea",
+    "failed": "Haikufanikiwa. Tafadhali jaribu tena.",
+    "loadFailed": "Mpango wako haukuweza kupakiwa."
   }
 }

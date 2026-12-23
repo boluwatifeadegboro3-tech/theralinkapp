@@ -98,7 +98,9 @@
     "clearSearch": "پاک کردن جست‌وجو",
     "start": "شروع",
     "progressOf": "{{count}} از {{total}}",
-    "minutes": "{{count}} دقیقه"
+    "minutes": "{{count}} دقیقه",
+    "learned": "آموخته‌شده",
+    "practiseToday": "امروز تمرین کنید"
   },
   "toasts": {
     "practiceLoggedTitle": "تمرین ثبت شد!",

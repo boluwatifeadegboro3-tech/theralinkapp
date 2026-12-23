@@ -12,7 +12,28 @@
     "overthinking": "Kufikiria Kupita Kiasi",
     "low": "Chini",
     "lonely": "Mpweke",
-    "panicky": "Hofu Kubwa"
+    "panicky": "Hofu Kubwa",
+    "racing_heart": "Moyo kwenda mbio",
+    "restless": "Kutotulia",
+    "self_doubt": "Kujitilia shaka",
+    "sensory_overload": "Hisia za mwili kuzidiwa",
+    "fear-of-failure": "Hofu ya kushindwa",
+    "saying-no": "Kusema hapana",
+    "rest-guilt": "Hatia ya kupumzika",
+    "feeling-stuck": "Kuhisi umekwama",
+    "starting-again": "Kuanza tena",
+    "not-enough": "Kutofanya vya kutosha",
+    "disappointing-people": "Hofu ya kuwavunja watu moyo",
+    "all-or-nothing": "Fikra za yote au hakuna",
+    "too-hard-on-yourself": "Kujilaumu sana",
+    "overthinking-exhaustion": "Uchovu wa kufikiria kupita kiasi",
+    "control-everything": "Kujaribu kudhibiti kila kitu",
+    "asking-for-help": "Kuomba msaada",
+    "life-figured-out": "Shinikizo la ratiba ya maisha",
+    "ashamed": "Kuhisi aibu",
+    "tearful": "Kuhisi kulia",
+    "dreading": "Kuogopa jambo linalokuja",
+    "guilty": "Kuhisi hatia"
   },
   "grid": {
     "eyebrow": "Sasa hivi",
@@ -43,8 +64,48 @@
       "low": "Kujisajili laini na kitu kimoja kidogo kinachoweza kusaidia",
       "numb": "Njia rahisi za kuhisi kitu tena, pole pole",
       "lonely": "Kitu cha kufanya na hisia, pale ulipo",
-      "panicky": "Njia za haraka kutuliza mfumo wako wa neva"
-    }
+      "panicky": "Njia za haraka kutuliza mfumo wako wa neva",
+      "racing-heart": "Punguza mapigo ya moyo wako kwa pumzi ndefu za taratibu za kutoa nje",
+      "restless": "Itoe nguvu ya kutotulia, kisha chagua hatua moja inayofuata",
+      "self-doubt": "Andika shaka hiyo, kisha iangalie kwa upole zaidi",
+      "sensory-overload": "Punguza sauti na mwanga na uzipumzishe hisia zako",
+      "fear-of-failure": "Tuliza hofu na uchukue hatua moja ndogo sana ya ujasiri",
+      "saying-no": "Tafuta maneno ya upole ya kulinda muda wako",
+      "rest-guilt": "Jipe ruhusa ya kupumzika ipasavyo",
+      "feeling-stuck": "Sogea kidogo na utafute hatua moja inayofuata",
+      "starting-again": "Inuka tena baada ya kurudi nyuma, kwa upole",
+      "not-enough": "Hesabu ulichofanya na uamue kinachotosha leo",
+      "disappointing-people": "Tuliza wasiwasi na uchague kilicho chako kubeba",
+      "all-or-nothing": "Tafuta njia ya kati kati ya ukamilifu na kutokuwa na maana",
+      "too-hard-on-yourself": "Mjibu mkosoaji wako wa ndani kama ambavyo ungemjibu rafiki",
+      "overthinking-exhaustion": "Ipe akili yako yenye shughuli nyingi mahali pa kutua mambo",
+      "control-everything": "Tenganisha unachoweza kudhibiti na unachoweza kuacha kiwe",
+      "asking-for-help": "Chagua wa kumwomba na maneno ya kutumia",
+      "life-figured-out": "Punguza shinikizo la ratiba ya maisha na upate hatua yako inayofuata",
+      "heartbreak": "Tuliza maumivu na uchague jambo moja la upole",
+      "message-my-ex": "Tulia kidogo, na uandike mahali ambapo hakuna kinachotumwa",
+      "thinking-about-them": "Ona picha nzima, kisha urudi kwenye leo"
+    },
+    "tileRacingHeart": "Moyo wangu unakwenda mbio",
+    "tileRestless": "Siwezi kukaa kwa utulivu",
+    "tileSelfDoubt": "Ninajitilia shaka",
+    "tileSensoryOverload": "Kelele au mwanga mwingi mno",
+    "tileFearOfFailure": "Ninaogopa kushindwa",
+    "tileSayingNo": "Ninahitaji kusema hapana",
+    "tileRestGuilt": "Ninahisi hatia ninapopumzika",
+    "tileFeelingStuck": "Ninahisi nimekwama",
+    "tileStartingAgain": "Ninahitaji kuanza tena",
+    "tileNotEnough": "Sifanyi vya kutosha",
+    "tileDisappointingPeople": "Ninaogopa kuwavunja watu moyo",
+    "tileAllOrNothing": "Ni yote au hakuna",
+    "tileTooHardOnYourself": "Ninajilaumu sana",
+    "tileOverthinkingExhaustion": "Nimechoshwa na kufikiria kupita kiasi",
+    "tileControlEverything": "Ninahitaji kudhibiti kila kitu",
+    "tileAskingForHelp": "Naona vigumu kuomba msaada",
+    "tileLifeFiguredOut": "Ningepaswa kuwa nimeshapanga maisha yangu",
+    "tileHeartbreak": "Nimevunjika moyo",
+    "tileMessageMyEx": "Ninataka kumtumia ujumbe mpenzi wangu wa zamani",
+    "tileThinkingAboutThem": "Siwezi kuacha kumfikiria"
   },
   "chrome": {
     "label": "Sasa hivi",
@@ -68,13 +129,13 @@
     "notSomethingToClick": "kitu cha kufanya, si mahali pa kubonyeza",
     "toolkitRecommendationBody": "Zana inayolingana na ulichoandika.",
     "libraryGuideBody": "Usomaji mfupi unaolingana na ulichoandika.",
-    "betterTitle": "Vizuri. Mabadiliko hayo yanastahili kutambuliwa.",
-    "betterBody": "Mwili wako umetulia kidogo. Beba hilo katika sehemu iliyobaki ya siku yako, na urudi wakati wowote unapouhitaji.",
+    "betterTitle": "Vizuri. Badiliko hilo linastahili kutambuliwa.",
+    "betterBody": "Tambua kinachohisi tofauti kwako. Unaweza kuishia hapa au kurudi wakati wowote msaada utakapofaa.",
     "saveAsReflection": "Hifadhi kama tafakari",
     "saving": "Inahifadhi…",
     "backToDashboard": "Rudi kwa dashibodi",
-    "worseTitle": "Asante kwa kusema ukweli.",
-    "sameTitle": "Sawa. Wakati mwingine inahitaji zaidi ya mara moja.",
+    "worseTitle": "Huhitaji kujilazimisha kupitia hili.",
+    "sameTitle": "Kutobadilika ni jibu sahihi pia.",
     "reflectionSaved": "Imehifadhiwa kwenye historia yako",
     "view": "Tazama",
     "reflectionSaveFailed": "Imeshindwa kuhifadhi tafakari hiyo",
@@ -97,13 +158,18 @@
     "notSafe": "Siko salama",
     "notSafeSub": "Pata msaada sasa kutoka kwa watu wanaoweza kusaidia leo",
     "sameCard": "Karibu sawa",
-    "howAreYouNowTitle": "Unajisikiaje sasa?"
+    "howAreYouNowTitle": "Unajisikiaje sasa?",
+    "movingOn": "Imehifadhiwa. Inafungua hatua yako inayofuata…",
+    "betterSub": "Rudi kwenye siku yako",
+    "sameSub": "Jaribu kitu tofauti sasa",
+    "worseSub": "Msaada zaidi, hatua moja kwa wakati",
+    "noWrongAnswer": "Hakuna jibu lisilo sahihi."
   },
   "actions": {
     "spiralling": {
       "coldWater": {
-        "label": "Mwagia maji baridi usoni mwako",
-        "body": "Inashtua mfumo wa neva kutoka kwenye mzunguko. Sekunde 10 zinatosha."
+        "label": "Jaribu maji ya baridi kiasi yasiyokusumbua",
+        "body": "Ikiwa inakufaa, suuza mikono yako kwa maji ya baridi kiasi. Ruka baridi kama inakusumbua au haikufai kiafya."
       },
       "stepOutside": {
         "label": "Toka nje kwa dakika moja",
@@ -155,7 +221,7 @@
     "ground": {
       "holdCold": {
         "label": "Shikilia kitu baridi",
-        "body": "Barafu, kinywaji baridi, maji baridi kwenye vifundo vya mkono wako."
+        "body": "Jaribu kinywaji cha baridi kiasi au kitu unachokifahamu chenye umbile, bila baridi kali au inayoumiza."
       },
       "pressFeet": {
         "label": "Bonyeza miguu yako sakafuni",
@@ -167,7 +233,7 @@
       },
       "coldWaterTool": {
         "label": "Maji baridi",
-        "body": "Mwago usoni unarejesha haraka zaidi kuliko zana nyingi."
+        "body": "Zoezi la hiari la kutuliza hisi, lisilokusumbua. Si lazima libadilishe unavyohisi."
       },
       "slowerBreathing": {
         "label": "Jaribu mfumo wa kupumua wa polepole",
@@ -206,7 +272,7 @@
     },
     "anger": {
       "shakeHands": {
-        "label": "Tikisa mikono yako kwa nguvu",
+        "label": "Legeza mikono yako kwa upole",
         "body": "Sekunde 15. Acha mkazo utoke kupitia mikono yako."
       },
       "stepOutside": {
@@ -215,7 +281,7 @@
       },
       "moveBody": {
         "label": "Lisogeze kupitia mwili wako",
-        "body": "Sekunde 90 za ngumi, pumzi, mwendo."
+        "body": "Kusogea kwa upole na kupumua bila shida, bila kujikaza wala ukali."
       },
       "drinkWater": {
         "label": "Kunywa maji baridi",
@@ -223,7 +289,7 @@
       },
       "writeCantSay": {
         "label": "Andika usichoweza kusema",
-        "body": "Faragha. Hakuna anayekiona. Kiachilie kwenye ukurasa."
+        "body": "Andika kilichotokea na ulichohitaji. Kuhifadhi na kushiriki kunabaki chini ya udhibiti wako."
       },
       "talkToThera": {
         "label": "Ongea na Thera",
@@ -245,7 +311,7 @@
       },
       "writeToThem": {
         "label": "Andika kitu kwao",
-        "body": "Barua isiyotumwa. Inabaki ya faragha kwako."
+        "body": "Barua ya hiari isiyotumwa. Chagua kama utaihifadhi na kuishiriki."
       },
       "callSomeone": {
         "label": "Piga simu mtu aliyewafahamu",
@@ -270,8 +336,8 @@
         "body": "Mwanga hafifu, hakuna skrini. Kisha urudi kitandani."
       },
       "breathe478": {
-        "label": "Pumua 4-7-8 kwa mizunguko sita",
-        "body": "Mdundo unaoonyesha mapumziko."
+        "label": "Jaribu tena kupumua kwa upole",
+        "body": "Kuvuta pumzi kwa urahisi na kutoa pumzi kwa muda mrefu kidogo zaidi, bila kushikilia wala kulazimisha."
       },
       "talkToThera": {
         "label": "Ongea na Thera",
@@ -307,15 +373,15 @@
       },
       "fourBreaths": {
         "label": "Pumzi nne za polepole, kutoa kwa muda mrefu zaidi ya kuvuta",
-        "body": "Inaashiria usalama kwa mwili."
+        "body": "Jaribu mdundo usiokusumbua, bila kulazimisha pumzi za kina wala kushikilia pumzi."
       },
       "writeWorry": {
         "label": "Andika wasiwasi kwa sentensi moja",
-        "body": "Kwenye ukurasa unaacha kukua."
+        "body": "Sentensi moja inaweza kurahisisha kuutafakari wasiwasi; hauhitaji suluhisho la mara moja."
       },
       "stepOutside": {
         "label": "Toka nje au fungua dirisha",
-        "body": "Hewa baridi zaidi inabadilisha hali kwa kasi kuliko kufikiri."
+        "body": "Ikiwa ni salama na huna shida, badilisha mazingira yako kwa muda kidogo."
       },
       "tryGrounding": {
         "label": "Jaribu kutuliza badala yake",
@@ -341,7 +407,7 @@
       },
       "doTask": {
         "label": "Fanya kazi moja ndogo, ya kimwili",
-        "body": "Vyombo, kusafisha, matembezi mafupi. Mwili unavunja mzunguko."
+        "body": "Chagua mwendo au kazi ya kila siku unayoiweza, ikiwa inasaidia. Kupumzika pia ni chaguo."
       },
       "talkToThera": {
         "label": "Ongea na Thera",
@@ -390,20 +456,24 @@
       "talkToThera": {
         "label": "Ongea na Thera",
         "body": "Si mbadala wa muunganiko halisi. Uwepo tu sasa hivi."
+      },
+      "reachOutTool": {
+        "label": "Wasiliana na mtu mmoja",
+        "body": "Chagua mtu na utume ujumbe mfupi. Zana ya Wasiliana husaidia kupata maneno."
       }
     },
     "panicky": {
       "coldWater": {
         "label": "Maji baridi usoni au vifundo vya mkono",
-        "body": "Inaamsha mwitikio wa kupiga mbizi. Urejeshaji wa mwili wa haraka zaidi uliopo."
+        "body": "Kitambaa cha baridi kiasi kisichokusumbua kinaweza kusaidia kuelekeza umakini kwingine. Epuka baridi kali na uruke kama hakikufai."
       },
       "pressFeet": {
         "label": "Bonyeza miguu yako kwa nguvu sakafuni",
-        "body": "Hisi ardhi. Uko salama kimwili sasa hivi."
+        "body": "Tambua ardhi iliyo chini yako na uangalie mazingira yako. Ikiwa uko hatarini, tanguliza kupata msaada."
       },
       "breatheOut": {
         "label": "Toa pumzi kwa muda mrefu kuliko unavyovuta",
-        "body": "Vuta kwa 4. Toa kwa 8. Hadi wimbi lipite."
+        "body": "Jaribu kuvuta kwa hesabu nne, kutoa kwa hesabu sita ikiwa huna shida. Acha mwendo huo ukihisi kizunguzungu au kutaabika zaidi."
       },
       "tryGrounding": {
         "label": "Jaribu kutuliza badala yake",
@@ -416,34 +486,86 @@
     },
     "racing_heart": {
       "coldWater": {
-        "label": "Maji baridi usoni au vifundo vya mkono"
+        "label": "Maji baridi usoni au vifundo vya mkono",
+        "body": "Kitambaa cha baridi kiasi kisichokusumbua kinaweza kuelekeza umakini kwingine. Si matibabu ya dalili ya moyo."
       },
       "tryGrounding": {
-        "body": "Hisia, moja kwa wakati."
+        "body": "Hisia, moja kwa wakati.",
+        "label": "Jaribu kujituliza"
       },
       "talkToThera": {
-        "label": "Ongea na Thera"
+        "label": "Ongea na Thera",
+        "body": "Kaa na mtu hali inapotulia."
+      },
+      "longExhale": {
+        "label": "Toa pumzi kwa muda mrefu zaidi",
+        "body": "Vuta kwa 4, toa kwa 6. Mizunguko michache zaidi."
+      },
+      "sitDown": {
+        "label": "Keti na uegemee nyuma",
+        "body": "Acha kiti kibebe uzito wako."
       }
     },
     "restless": {
       "tryGrounding": {
-        "body": "Hisia, moja kwa wakati."
+        "body": "Hisia, moja kwa wakati.",
+        "label": "Jaribu kujituliza"
       },
       "talkToThera": {
-        "label": "Ongea na Thera"
+        "label": "Ongea na Thera",
+        "body": "Zungumza kuhusu kinachokufanya usitulie."
+      },
+      "briskWalk": {
+        "label": "Tembea kwa haraka kwa dakika tano",
+        "body": "Hata kupanda na kushuka ngazi kunatosha."
+      },
+      "wallPush": {
+        "label": "Sukuma ukuta tena",
+        "body": "Sekunde kumi, mara tatu."
+      },
+      "doNextStep": {
+        "label": "Anza jambo dogo ulilochagua",
+        "body": "Dakika yake ya kwanza tu."
       }
     },
     "sensory_overload": {
       "tryGrounding": {
-        "body": "Hisia, moja kwa wakati."
+        "body": "Hisia, moja kwa wakati.",
+        "label": "Jaribu kujituliza"
       },
       "talkToThera": {
-        "label": "Ongea na Thera"
+        "label": "Ongea na Thera",
+        "body": "Mahali tulivu pa kuzungumza kuhusu hilo."
+      },
+      "stayQuiet": {
+        "label": "Kaa mahali tulivu kwa muda zaidi kidogo",
+        "body": "Hakuna haraka ya kurudi ndani."
+      },
+      "headphones": {
+        "label": "Vipokea sauti vya kichwani au vizibo vya masikio",
+        "body": "Ukimya, au sauti moja tulivu inayojirudia."
+      },
+      "dimLights": {
+        "label": "Punguza mwanga wa taa au skrini",
+        "body": "Punguza mwangaza kabisa."
       }
     },
     "self_doubt": {
       "talkToThera": {
-        "label": "Ongea na Thera"
+        "label": "Ongea na Thera",
+        "body": "Zungumza na mtu kuhusu shaka hiyo."
+      },
+      "thoughtChallenge": {
+        "label": "Ihoji fikra hiyo ipasavyo",
+        "body": "Ukaguzi wa fikra hatua kwa hatua."
+      },
+      "askSomeone": {
+        "label": "Muulize mtu unayemwamini",
+        "body": "\"Unadhani mimi ni hodari katika nini?\""
+      },
+      "writeWins": {
+        "label": "Andika mambo matatu uliyofanya",
+        "body": "Ya ukubwa wowote. Hifadhi orodha."
       }
     }
   },
@@ -467,10 +589,11 @@
     "thatsEnough": "hiyo inatosha",
     "tryGrounding": "Jaribu kutuliza",
     "talkToThera": "Ongea na Thera",
-    "done": "Umeipunguza kasi kidogo.",
+    "done": "Chukua muda kidogo kutambua unavyojisikia sasa.",
     "howItWorks": "Taja kinachozunguka, amua kama kinahitaji wewe sasa hivi au kinaweza kusubiri, kisha punguza kasi ya kupumua kwako kwa mizunguko michache. Wasiwasi mara nyingi hupungua pindi wazo linapokuwa na mahali pa kwenda.",
     "privateLine": "Faragha kwako.",
-    "tryGroundingInstead": "Jaribu kutuliza badala yake"
+    "tryGroundingInstead": "Jaribu kutuliza badala yake",
+    "kicker": "Nina wasiwasi · Hatua 3 fupi"
   },
   "numb": {
     "headingPlain": "Kutokuwa na hisia ni ulinzi.",
@@ -488,8 +611,9 @@
     "notePlaceholder": "Hakuna shinikizo. Neno moja ni sawa.",
     "talkToThera": "Ongea na Thera",
     "thatsEnough": "Hiyo inatosha",
-    "done": "Umekaa nalo. Hilo linahesabika.",
-    "howItWorks": "Kutokuwa na hisia ni ulinzi, si tatizo la kurekebisha haraka. Hizi ni hamasisho ndogo, zisizo na shinikizo kuelekea kuhisi kitu tena. Tambua kitu kimoja, usilazimishe chochote."
+    "done": "Hakuna haja ya kulazimisha hisia. Kutokuwa na hisia kukiendelea, zungumza na mtaalamu wako au daktari.",
+    "howItWorks": "Kutokuwa na hisia ni ulinzi, si tatizo la kurekebisha haraka. Hizi ni hamasisho ndogo, zisizo na shinikizo kuelekea kuhisi kitu tena. Tambua kitu kimoja, usilazimishe chochote.",
+    "kicker": "Kutokuwa na hisia · Hatua 4 fupi"
   },
   "low": {
     "headingPlain": "Kuwa chini kunakubalika.",
@@ -517,12 +641,13 @@
     "savedNote": "Imehifadhiwa kwenye jarida lako, hivyo siku hii ni sehemu ya kile Theralink inachokufuatilia.",
     "twoMinuteReset": "Urejeshaji wa dakika mbili",
     "seeJournal": "Tazama jarida lako",
-    "howItWorks": "Kutaja uzito, kuchagua kitendo kimoja kidogo cha kujitunza, na kutambua kilichosaidia hapo awali. Si kuinua hisia zako mara moja, ni tu kushuhudiwa na nafsi yako leo."
+    "howItWorks": "Kutaja uzito, kuchagua kitendo kimoja kidogo cha kujitunza, na kutambua kilichosaidia hapo awali. Si kuinua hisia zako mara moja, ni tu kushuhudiwa na nafsi yako leo.",
+    "kicker": "Kujihisi chini · Hatua 3 fupi"
   },
   "overthinking": {
     "headingPlain": "Ubongo wako unazunguka.",
     "headingEmphasis": "Tuusimamishe mzunguko.",
-    "subtitle": "Toa mawazo nje. Kisha tuvunje mzunguko.",
+    "subtitle": "Andika wazo hilo. Kisha upe mwili wako kitu cha kufanya.",
     "quote": "Wazo gani linaendelea kurudi? Liandike hapa. Litoe kichwani mwako na kuliweka kwenye ukurasa.",
     "placeholder": "Ninaendelea kufikiria kuhusu…",
     "circuitBreak": "Kuvunja mzunguko. Sekunde 60",
@@ -536,7 +661,7 @@
     "breakStep5": "Pumzi moja ndefu ya kutoa. Kaa chini tena.",
     "circuitBreakLabel": "kuvunja mzunguko",
     "thatsEnough": "hiyo inatosha",
-    "done": "Mzunguko umevunjwa kwa sasa.",
+    "done": "Tambua kama wazo hilo linahisi tofauti yoyote.",
     "doneBody": "Ikiwa unaanza tena, hiyo ni ya kawaida. Unajua jinsi ya kuusimamisha.",
     "writtenLabel": "Ulichoandika",
     "saveForLater": "Hifadhi hii tu",
@@ -546,42 +671,54 @@
     "savedBody": "Haihitaji kubaki kichwani mwako sasa hivi. Rudi kwake wakati wowote utakapokuwa tayari.",
     "underneathHeading": "Asante kwa kuingia ndani zaidi.",
     "underneathBody": "Chochote ulichokigundua, kimehifadhiwa. Unaweza kurudi kwake wakati wowote.",
-    "howItWorks": "Liandike kulitoa kichwani mwako. Kisha, ukipenda, kuvunja mzunguko kwa sekunde 60 kunampatia mwili wako kitu cha kimwili cha kufanya badala ya kuzunguka. Uandishi na zoezi vyote vinabaki vinapatikana; hakuna kinachotenga kingine."
+    "howItWorks": "Liandike kulitoa kichwani mwako. Kisha, ukipenda, kuvunja mzunguko kwa sekunde 60 kunampatia mwili wako kitu cha kimwili cha kufanya badala ya kuzunguka. Uandishi na zoezi vyote vinabaki vinapatikana; hakuna kinachotenga kingine.",
+    "kicker": "Kufikiria kupita kiasi · Hatua 3 fupi"
   },
   "overwhelmed": {
     "settleHeading": "Tupunguze kasi ya pumzi kwanza.",
-    "offloadHeadingPlain": "Weka baadhi ya",
-    "offloadHeadingEmphasis": "mambo",
+    "offloadHeadingPlain": "Kinachopiga kelele zaidi",
+    "offloadHeadingEmphasis": "sasa hivi",
     "offloadHeadingTail": "chini hapa",
     "planHeading": "Anzia hapa.",
     "parkedHeading": "Limewekwa chini.",
     "settleSubtitle": "Hakuna la kuamua. Fuata tu duara.",
-    "offloadSubtitle": "Andika kilichokuzidia. Theralink itachagua cha kuanza nacho.",
+    "offloadSubtitle": "Andika kinachopiga kelele zaidi kwanza, kisha kingine chochote kilicho akilini mwako.",
     "breatheInLabel": "Vuta pumzi…",
     "hold": "Shikilia",
     "breatheOutLabel": "Toa pumzi…",
     "skipAhead": "Ruka mbele",
     "placeholder": "kitu kimoja kwenye mstari wake…",
     "addAnother": "Ongeza kingine…",
-    "tellMeWhereToStart": "Niambie nianzie wapi",
-    "orLeaveItDone": "Au liache hapa tu na umekamilika",
+    "tellMeWhereToStart": "Nisaidie kuchagua kimoja",
+    "orLeaveItDone": "Acha hapa na uishie",
     "thinkingLabel": "Inatafuta kitu kimoja muhimu zaidi…",
-    "theOneToHold": "Kile cha kushikilia leo",
-    "yourNextStep": "Hatua yako inayofuata",
-    "okayStartThere": "Sawa, nitaanzia hapo",
+    "theOneToHold": "Anza na",
+    "yourNextStep": "Hatua ndogo ya kwanza",
+    "okayStartThere": "Nitaanzia hapo",
     "somethingElseWrite": "Kitu kingine badala yake. andika kuhusu hilo",
     "backToList": "Rudi kwenye orodha",
-    "parkedBody": "Hauhitaji kuyachukua yote tena leo usiku.",
+    "parkedBody": "Unaweza kuacha mambo yasiyo ya haraka hapa kwa sasa. Chagua unachoweza, ikiwemo kupumzika au kupata msaada.",
     "pageMeta": {
       "title": "Weka baadhi ya mambo chini. Theralink"
     },
     "fallback": {
-      "stepWithPick": "Toa dakika tano kwa sehemu ndogo ya kwanza ya \"{{pick}}\". Hakuna kingine leo.",
+      "stepWithPick": "Ikionekana kusaidia, jaribu sehemu ndogo zaidi ya “{{pick}}” kwa dakika mbili. Unaweza kuacha au kuomba msaada.",
       "stepDefault": "Kunywa glasi ya maji, kisha fanya kile kimoja kilichopo mbele yako tayari.",
       "why": "Kidogo kinatosha sasa hivi."
     },
     "howItWorks": "Pumzi ya polepole iliyoratibiwa kwanza, kwa mpangilio na duara linalokua na kupungua. Hakuna kufikiri kunahitajika. Kisha utatoa kinachokulemea na tutakusaidia kuchagua kitu kimoja cha kuanza nacho.",
-    "resumeTitle": "Nimezidiwa"
+    "resumeTitle": "Nimezidiwa",
+    "kicker": "Nimezidiwa · Hatua 3 fupi",
+    "restLine": "Mengine yote yanaweza kusubiri. Kupumzika pia kuna maana.",
+    "kickerTwo": "Nimezidiwa · Hatua 2 fupi",
+    "loudestLabel": "Kinachopiga kelele zaidi",
+    "alsoLabel": "Pia akilini mwangu",
+    "loudestPlaceholder": "Nini kinakuhitaji zaidi?",
+    "alsoPlaceholder": "Kitu kingine…",
+    "ratherAnother": "Ungependa kuanza na kingine?",
+    "writeItOut": "Andika badala yake",
+    "offloadStepName": "Nini kinapiga kelele zaidi sasa hivi?",
+    "notSaved": "Hatukuweza kuhifadhi hili, lakini unaweza kuendelea."
   },
   "spiralling": {
     "heading": "Tupunguze kasi hii pamoja",
@@ -592,10 +729,12 @@
     "roundLabel": "mzunguko {{round}} wa {{target}}. gusa duara kwa zaidi",
     "tryGrounding": "Jaribu kutuliza badala yake",
     "talkToThera": "Ongea na Thera",
-    "done": "Hiyo ni mizunguko {{target}}.",
+    "done": "Tulia kidogo na utambue unavyojisikia.",
     "doneBody": "Tambua mabega yako. Tambua taya lako.",
     "howItWorks": "Hii ni kupumua kwa 4-7-8. Vuta pumzi kwa 4, shikilia kwa 7, toa pumzi kwa 8. Pumzi ndefu ya kutoa inapunguza mapigo ya moyo wako na kuuambia mwili wako ni salama kusimamisha kuzunguka.",
-    "line": "Hakuna la kuamua. Fuata tu duara."
+    "line": "Hakuna la kuamua. Fuata tu duara.",
+    "kicker": "Ninazunguka kimawazo · Dakika 1",
+    "finish": "Maliza"
   },
   "grief": {
     "heading": "Majonzi yanakuja kwa mawimbi, si hatua",
@@ -608,9 +747,10 @@
     "breatheTitle": "Pumua kupitia wimbi hili",
     "breatheBody": "Sekunde 90 za pumzi ya polepole, iliyoshuhudiwa.",
     "talkToThera": "Ongea na Thera",
-    "footer": "au kaa hapa. mshumaa unatosha.",
+    "footer": "Au kaa tu hapa kwa muda.",
     "howItWorks": "Hakuna kurekebisha majonzi, tu kupita kati yake. Chagua inayohisi inawezekana sasa hivi. Kukaa na kumbukumbu, kuandika usichopata kusema, au kupumua tu kwa dakika moja.",
-    "checkInCta": "Ninajisikiaje sasa?"
+    "checkInCta": "Ninajisikiaje sasa?",
+    "kicker": "Majonzi · Mambo 3 madogo"
   },
   "cant_sleep": {
     "headingPlain": "Usiku unakuwa mrefu.",
@@ -650,7 +790,8 @@
     "scanPart9": "vidole vya miguu yako",
     "done": "Hiyo inatosha kwa usiku huu.",
     "doneBody": "Acha macho yako yafunge wakati wowote yanapotaka.",
-    "howItWorks": "Zana tatu za polepole kwa akili isiyotaka kuzima: kupumua kwa kasi iliyoratibiwa, kuandika kinachozunguka, au ukaguzi wa mwili unaopitisha umakini wako kupitia kila sehemu yako hadi iwe nzito vya kutosha kupumzika."
+    "howItWorks": "Zana tatu za polepole kwa akili isiyotaka kuzima: kupumua kwa kasi iliyoratibiwa, kuandika kinachozunguka, au ukaguzi wa mwili unaopitisha umakini wako kupitia kila sehemu yako hadi iwe nzito vya kutosha kupumzika.",
+    "kicker": "Siwezi kulala · Hatua 3 fupi"
   },
   "ground": {
     "sense5Name": "vitu unavyoweza kuviona",
@@ -671,7 +812,8 @@
     "done": "Upo hapa.",
     "coldWater": "Maji baridi",
     "talkToThera": "Ongea na Thera",
-    "howItWorks": "Mbinu ya 5-4-3-2-1: taja vitu 5 unavyoweza kuviona, 4 unavyoweza kugusa, 3 unavyoweza kusikia, 2 unavyoweza kunusa, 1 unachoweza kuonja. Kwa mpangilio huo. Kufanya kazi kupitia hisia kunavuta umakini wako kutoka kichwani mwako na kurudi chumbani."
+    "howItWorks": "Mbinu ya 5-4-3-2-1: taja vitu 5 unavyoweza kuviona, 4 unavyoweza kugusa, 3 unavyoweza kusikia, 2 unavyoweza kunusa, 1 unachoweza kuonja. Kwa mpangilio huo. Kufanya kazi kupitia hisia kunavuta umakini wako kutoka kichwani mwako na kurudi chumbani.",
+    "kicker": "Kutuliza · Hisi 5"
   },
   "faraway": {
     "heading": "Tutafute njia yako ya kurudi, pole pole",
@@ -691,7 +833,8 @@
     "stepProgress": "Hatua {{current}} ya {{total}}",
     "skipStep": "Ruka hatua hii",
     "continueStep": "Endelea",
-    "howItWorks": "Nukta tatu ndogo za kurudi chumbani: taja ulipo, tambua kitu kimoja bado ni cha kweli, na kiandike. Kutojihisi unganika kunapungua wakati hisia zako zina kitu halisi cha kushikilia."
+    "howItWorks": "Nukta tatu ndogo za kurudi chumbani: taja ulipo, tambua kitu kimoja bado ni cha kweli, na kiandike. Kutojihisi unganika kunapungua wakati hisia zako zina kitu halisi cha kushikilia.",
+    "kicker": "Kujihisi mbali · Hatua {{count}} fupi"
   },
   "anger": {
     "menuHeadingPlain": "Hasira ni",
@@ -700,7 +843,7 @@
     "menuSubtitle": "hauhitaji kuwa mtulivu. unahitaji kuwa salama.",
     "menuQuote": "Kitu kimevuka mstari. Mwili wako unakwambia kilikuwa na maana.",
     "moveTitle": "Lisogeze kupitia mwili wako",
-    "moveBody": "sekunde 90. ngumi, pumzi, mwendo.",
+    "moveBody": "Sekunde 90 za kusogea kwa upole, kupumua kwa urahisi na nafasi.",
     "writeTitle": "Andika usichoweza kusema",
     "writeBody": "faragha. hakuna anayekiona hiki.",
     "underneathTitle": "Nini kipo chini?",
@@ -729,12 +872,13 @@
     "underneathWord6": "hitaji lisilotimizwa",
     "namingEnough": "kutaja kunatosha. hakuna jibu linalohitajika.",
     "howItWorks": "Hasira inahitaji mahali pa kwenda kabla ya kuongea. Sogeza mwili wako kwa sekunde 90, andika bila kuchuja, au taja nini kipo chini yake. Chochote kinachohisi cha kweli zaidi sasa hivi.",
-    "imDone": "Nimekamilisha"
+    "imDone": "Nimekamilisha",
+    "kicker": "Nina hasira · Hatua {{count}} fupi"
   },
   "lonely": {
     "headingPlain": "Upweke ni maumivu halisi.",
     "headingEmphasis": "Tusijifanye hauko.",
-    "subtitle": "Kumkosa mtu kunamaanisha muunganiko ulikuwa na maana.",
+    "subtitle": "Upweke unaweza kutokea hata ukiwa na watu wengine. Unaweza kuchagua aina ya kuungana na watu unayoiweza.",
     "quote": "Hauhitaji chumba kilichojaa watu. Kitu kimoja cha kweli tu kilichosemwa kwa sauti.",
     "writeLetterTitle": "Andika barua isiyotumwa",
     "writeLetterBody": "Kwa yeyote unayemkosa kwa kweli. Haihitaji kutumwa kamwe.",
@@ -747,10 +891,11 @@
     "talkToThera": "Ongea na Thera",
     "talkToTheraBody": "Si mbadala wa muunganiko halisi. Uwepo tu sasa hivi.",
     "enoughForNow": "hiyo inatosha kwa sasa",
-    "done": "Umesema mahali fulani. Hiyo si kitu kidogo.",
+    "done": "Kuungana na wengine kunaweza kuanza na hatua moja ndogo na salama.",
     "howItWorks": "Hatua tatu, moja kwa wakati: andika ungemsemea nini mtu, hata ikiwa hautatuma kamwe; kisha tafuta muunganiko mmoja mdogo katika maisha halisi; kisha zungumza kuhusu hilo na Thera, daima hapa baadaye. Ruka mbele wakati wowote unapohitaji.",
     "stepProgress": "Hatua {{current}} ya {{total}}",
-    "skipStep": "Ruka hatua hii"
+    "skipStep": "Ruka hatua hii",
+    "kicker": "Kujihisi mpweke · Hatua {{count}} fupi"
   },
   "panicky": {
     "headingPlain": "Mwili wako unapiga kengele.",
@@ -770,8 +915,8 @@
     "closingQuote": "Wimbi litapita. Daima linapita.",
     "talkToThera": "Ongea na Thera",
     "needGrounding": "Ninahitaji kutuliza",
-    "done": "Wimbi litapita. Daima linapita.",
-    "howItWorks": "Hofu kubwa ni hali ya mwili, si tatizo la kufikiri. Hizi tatu zinafanya kazi kwenye mwili moja kwa moja: poa, hisi miguu yako sakafuni, kisha punguza kasi ya pumzi yako, kwa mpangilio huo."
+    "done": "Tambua unachohitaji sasa. Hakuna haja ya kulazimisha utulivu.",
+    "howItWorks": "Hisi zisizosumbua na kupumua kwa upole kunaweza kusaidia wakati wa hofu kubwa. Ni za hiari, si mtihani. Tafuta msaada wa haraka wa kitabibu kwa dalili mpya, kali au zisizo za kawaida."
   },
   "newMoments": {
     "skipStep": "Ruka hatua hii",
@@ -780,19 +925,145 @@
     "next": "Inayofuata",
     "somethingElse": "Kitu kingine",
     "talkToThera": "Ongea na Thera",
-    "skip": "Ruka"
+    "skip": "Ruka",
+    "doneNext": "Tayari, inayofuata",
+    "privateNote": "Ikiwa umeunganishwa na mtaalamu, anaweza kuona hili, na unaweza kufanya ingizo lolote kuwa la faragha baadaye. Kama hujaunganishwa, wewe tu ndiye unayeweza kuliona.",
+    "finish": "Maliza Wakati huu",
+    "paused": "Unaweza kuishia hapa. Hakuna haja ya kulazimisha zoezi.",
+    "secondsRemaining": "Sekunde {{count}}",
+    "saveFailed": "Maneno yako bado yapo hapa. Kuhifadhi kumeshindikana; tafadhali jaribu tena.",
+    "notSavedGuest": "Endelea tu. Maneno yako hayahifadhiwi kwa sababu hujaingia kwenye akaunti.",
+    "journalNeedsAccount": "Jarida lako huhifadhiwa kwenye akaunti yako, kwa hiyo utaombwa kuingia kwanza.",
+    "kickerDone": "{{title}} · Imekamilika",
+    "kickerStep": "{{title}} · Hatua ya {{current}} kati ya {{total}}",
+    "kicker": "{{title}} · Hatua {{count}} fupi",
+    "returnDidNotHelp": "Mara ya mwisho hii haikusaidia sana, kwa hiyo leo hatua ni tofauti, pamoja na jinsi unavyotuliza mwili wako.",
+    "returnHelped": "Karibu tena. Mara ya mwisho hii ilisaidia, kwa hiyo sehemu ya kutuliza inabaki ileile na mengine ni mapya.",
+    "returnNew": "Karibu tena. Hatua ni tofauti kidogo leo.",
+    "pickAny": "Chagua zozote zinazofaa.",
+    "inYourWords": "Kwa maneno yako mwenyewe",
+    "ownPlaceholder": "Kwako ni nini?",
+    "seconds": "sekunde",
+    "continue": "Endelea",
+    "youDid": "Ulifanya:",
+    "ratherTalk": "Ungependa kuzungumza badala yake?",
+    "paused2": "Imesimamishwa",
+    "whoSees": "Ikiwa una mtaalamu, ataona hili tu ikiwa ulichagua kushiriki maandishi yako."
   },
   "racing_heart": {
-    "step2Body": "Vuta kwa 4. Toa kwa 8. Rudia hadi wimbi lipite."
+    "step2Body": "Vuta kwa hesabu nne, toa kwa hesabu sita. Usishikilie pumzi. Acha ukihisi kizunguzungu.",
+    "headingPlain": "Moyo wako unakwenda mbio.",
+    "headingEmphasis": "Tupunguze kasi yake pamoja.",
+    "subtitle": "Hatua chache fupi. Kama dakika mbili.",
+    "safety": "Ikiwa una maumivu au kubanwa kifuani, huwezi kupumua vizuri, au unahisi kuzimia, piga simu kwa huduma za dharura sasa.",
+    "safetyLink": "Pata msaada wa haraka",
+    "howItWorks": "Moyo kwenda mbio kunaweza kutokana na msongo, kafeini, mazoezi, kutokula au ugonjwa. Hatua hizi husaidia mwili wako kutulia. Si utambuzi wa ugonjwa wala mbadala wa huduma ya kitabibu.",
+    "step1Label": "Weka mkono kifuani",
+    "step1Body": "Keti ukiwa umeegemea na uhisi kiti. Tambua mapigo ya moyo wako tu ikiwa unaona ni sawa.",
+    "step3Body": "Acha mabega yako yashuke. Achanisha meno yako. Fungua mikono yako.",
+    "finish": "Unapungua kasi",
+    "done": "Tulia kidogo na utambue unavyojisikia, bila kuhitaji moyo wako upunguze kasi."
   },
   "self_doubt": {
-    "finish": "hiyo inatosha kwa sasa"
+    "finish": "hiyo inatosha kwa sasa",
+    "headingPlain": "Unajitilia shaka?",
+    "headingEmphasis": "Tuikague fikra hiyo.",
+    "subtitle": "Iandike, ikague, kisha ijibu kwa upole.",
+    "howItWorks": "Kujitilia shaka kunasikika kama hakika, lakini ni fikra, si ukweli. Kuiandika huweka umbali kidogo kati yako nayo, ili uweze kuikagua kama ambavyo ungefanya kwa mtu unayemjali.",
+    "step1Label": "Shaka hiyo inasema nini?",
+    "step1Body": "Iandike jinsi inavyosikika kichwani mwako.",
+    "step1Placeholder": "Sitoshi kwa…",
+    "step2Label": "Je, huu ni ukweli au hisia?",
+    "step2Body": "Hisia hiyo ni ya kweli. Si uthibitisho.",
+    "step3Label": "Ungemwambia nini rafiki?",
+    "step3Body": "Ungemjibuje rafiki aliyesema hivi?",
+    "step3Placeholder": "Ningemwambia…",
+    "step4Label": "Jambo moja ulilofanya ambalo lina maana",
+    "step4Body": "Jambo uliloliweza au kulipitia, hata liwe dogo kiasi gani.",
+    "step4Placeholder": "Nime…",
+    "done": "Si lazima ukubaliane na shaka hiyo."
   },
   "makeOwn": {
     "getHelp": "Pata msaada sasa",
     "talkToThera": "Ongea na Thera",
     "headingEmphasis": "Wakati",
     "label": "Nini kinaendelea?",
-    "submit": "Tengeneza hatua zangu"
+    "submit": "Tengeneza hatua zangu",
+    "finish": "Maliza Wakati huu",
+    "tileTitle": "Tengeneza yako mwenyewe",
+    "kicker": "Tengeneza yako mwenyewe",
+    "tileBody": "Haipo kwenye orodha? Andika kinachoendelea.",
+    "title": "Haipo kwenye orodha? Tengeneza Wakati wako mwenyewe",
+    "body": "Andika kinachoendelea. Theralink hutengeneza hatua fupi kwa ajili yake.",
+    "placeholder": "mfano, Mwenye nyumba anataka nihame kufikia Ijumaa",
+    "metaTitle": "Tengeneza Wakati wako mwenyewe",
+    "metaDescription": "Andika kinachoendelea na upate hatua fupi za vitendo kwa ajili yake.",
+    "headingPlain": "Tengeneza",
+    "building": "Inaandaa hatua zako…",
+    "unsafeTitle": "Hili linaonekana kuwa zaidi ya kile ambacho Wakati unaweza kubeba",
+    "unsafeBody": "Ikiwa huenda hauko salama, tafadhali zungumza na mtu sasa. Si lazima upitie hili peke yako.",
+    "help": "Sentensi moja au mbili zinatosha. Theralink hutengeneza hatua fupi za vitendo kwa ajili yake.",
+    "done": "Umelipitia, hatua kwa hatua.",
+    "fallback": {
+      "title": "Wakati wako",
+      "s1Label": "Nini kigumu zaidi kuhusu hili sasa hivi?",
+      "s1Body": "Kulitaja hukusaidia kuchagua hatua sahihi inayofuata.",
+      "s1o1": "Sijui la kufanya",
+      "s1o2": "Liko nje ya uwezo wangu",
+      "s1o3": "Jinsi ninavyohisi kuhusu hili",
+      "s1o4": "Mtu mwingine anayehusika",
+      "s2Label": "Sehemu unayoweza kuifanyia kazi",
+      "s2Body": "Hata katika hali ngumu, kwa kawaida kuna sehemu yake unayoweza kuisogeza. Andika sehemu hiyo.",
+      "s2Placeholder": "Sehemu ninayoweza kuifanyia jambo ni…",
+      "s3Label": "Hatua yako ndogo zaidi inayofuata",
+      "s3Body": "Ifanye iwe ndogo kiasi cha kufanyika leo, chini ya dakika kumi.",
+      "s3Placeholder": "Leo nita…",
+      "s4Label": "Weka mengine kando",
+      "s4Body": "Sehemu usizoweza kubadilisha leo zinaweza kusubiri. Chagua wakati wa kuziangalia tena, na uziache hadi hapo."
+    },
+    "topic": {
+      "askBody": "Kulitaja hukusaidia kuchagua hatua sahihi inayofuata."
+    },
+    "finderHelp": "Ikiwa huenda hauko salama, pata msaada sasa",
+    "finderTitle": "Tayari kuna Wakati kwa ajili ya hili"
+  },
+  "settle": {
+    "continue": "Endelea",
+    "after": "Tambua unavyojisikia sasa. Hakuna badiliko maalumu linalohitajika.",
+    "intro": "Kabla hujaondoka, pumzi tatu za polepole pamoja na duara.",
+    "in": "Vuta pumzi…",
+    "out": "na utoe polepole",
+    "count": "Pumzi ya {{n}} kati ya {{total}}",
+    "skip": "Ruka kupumua"
+  },
+  "restless": {
+    "headingPlain": "Huwezi kukaa kwa utulivu?",
+    "headingEmphasis": "Tutumie nguvu hiyo.",
+    "subtitle": "Sogea kwanza, kisha chagua jambo moja dogo la kufanya.",
+    "howItWorks": "Kutotulia ni nguvu isiyo na pa kwenda. Kusogea kidogo kwa makusudi hutumia sehemu yake, na kutaja hatua moja inayofuata huipa iliyobaki mwelekeo.",
+    "step1Label": "Kung'uta mikono yako",
+    "step1Body": "Kung'uta viganja na mikono yako kwa sekunde ishirini. Miendo midogo inatosha.",
+    "step2Label": "Sukuma ukuta",
+    "step2Body": "Bonyeza viganja vyako ukutani kwa sekunde kumi, kisha achia. Hadi mara tatu. Bila maumivu.",
+    "step3Label": "Piga hatua kumi za polepole",
+    "step3Body": "Hisi kila mguu ukigusa sakafu. Au chezesha tu vidole vya miguu.",
+    "step4Label": "Chagua hatua moja ndogo inayofuata",
+    "step4Body": "Kitu unachoweza kuanza ndani ya dakika tano.",
+    "step4Placeholder": "Kinachofuata, nita…",
+    "finish": "Niko tayari",
+    "done": "Je, kusogea kumesaidia? Kama hapana, pumzika au wasiliana na mtu."
+  },
+  "sensory_overload": {
+    "headingPlain": "Kelele nyingi, mwanga mwingi?",
+    "headingEmphasis": "Tupunguze.",
+    "subtitle": "Punguza kinachokufikia, ukianza na kilicho kikali zaidi.",
+    "howItWorks": "Kunapokuwa na sauti, mwanga au mwendo mwingi kuliko ubongo wako unavyoweza kupanga, huuchukulia kama tishio. Kupunguza kinachokufikia, ukianza na kilicho kikali zaidi, huruhusu mfumo wako wa neva utulie.",
+    "step1Body": "Punguza sauti au mwanga wa taa. Vipokea sauti vya kichwani husaidia.",
+    "step2Label": "Tafuta mahali tulivu zaidi",
+    "step2Body": "Chumba kingine, bafuni au nje. Kama huwezi kusogea, tazama ukuta mtupu.",
+    "step3Label": "Pumzisha macho yako",
+    "step3Body": "Yafumbe, au tazama kitu kimoja kilichotulia.",
+    "finish": "Kumetulia zaidi",
+    "done": "Weka mambo yakiwa matulivu kwa muda wowote unaohitaji."
   }
 }

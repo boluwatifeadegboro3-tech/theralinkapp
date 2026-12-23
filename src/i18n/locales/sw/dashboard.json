@@ -168,7 +168,9 @@
     "savedDescription": "Tafakari yako ipo kwenye historia yako.",
     "couldNotSaveTitle": "Haikuweza kuhifadhiwa",
     "couldNotSaveDescription": "Tafadhali jaribu tena.",
-    "defaultTitle": "Tafakari"
+    "defaultTitle": "Tafakari",
+    "unsavedWhat": "tafakari hii",
+    "pageTitle": "Tafakari"
   },
   "memoryPage": {
     "heading": "<1>Kumbukumbu</1> yako",
@@ -335,7 +337,7 @@
     "thera": "Ongea na msaidizi wako wa AI wakati wowote. Thera anasikiliza bila hukumu na kutoa mwongozo laini unapouhitaji.",
     "tracks": "Njia zilizopangwa na wataalamu wa afya ya akili. Shughulikia mada kama wasiwasi, uchovu wa kupindukia, au mahusiano kwa kasi yako mwenyewe.",
     "circles": "Jiunge na vipindi vya kikundi vilivyosimamiwa na wengine wanaopitia changamoto zinazofanana. Shiriki uzoefu na jifunze kutoka kwa wengine mahali salama.",
-    "assessments": "Madodoso yanayotegemea ushahidi (PHQ-9, GAD-7, WHO-5) ya kupima sonona, wasiwasi na ustawi kadiri muda unavyopita.",
+    "assessments": "Madodoso yanayotegemea ushahidi (PHQ-9, GAD-7, WHO-5) ya kupima msongo wa mawazo, wasiwasi na ustawi kadiri muda unavyopita.",
     "skillPractice": "Mazoezi mafupi kama mbinu za kupumua na kutuliza. Mazoezi yanajenga zana zako za afya ya akili.",
     "trends": "Ona jinsi hisia yako na msongo vinavyobadilika kwa muda. Mielekeo inakusaidia kuelewa kinachoathiri ustawi wako.",
     "focusAreas": "Ufahamu uliotengenezwa na AI kuhusu maendeleo yako na maeneo ya kutanguliza kulingana na malengo na kujisajili kwako.",
@@ -654,7 +656,9 @@
         "Ongeza mambo yanayotuliza kila mojawapo ya hisia zako tano.",
         "Tumia chaguo-msingi zilizopendekezwa ukiwa umekwama kwa mawazo.",
         "Hifadhi kifurushi chako ili kiwe tayari wakati wowote unapohitaji kutuliza."
-      ]
+      ],
+      "removeItemAriaLabel": "Ondoa {{item}}",
+      "addItemAriaLabel": "Ongeza kitu cha {{sense}}"
     },
     "safePlace": {
       "title": "Mwonekano wa Mahali Salama",
@@ -838,7 +842,10 @@
       "startHereLabel": "Anza hapa · Dakika 2",
       "startHereTitle": "Jisajili: ukoje leo?",
       "startHereBody": "Maneno machache na mguso mmoja. Hupanga hatua zilizo hapa chini.",
-      "stepAndRest": "Hatua ya {{n}} na zilizobaki"
+      "stepAndRest": "Hatua ya {{n}} na zilizobaki",
+      "restingTitle": "Kupumzika hadi kesho",
+      "restingBody": "Kupumzika kidogo na kuacha mwili wako utulie ni sehemu ya kazi. Tuonane kesho.",
+      "changeMind": "Umebadilisha mawazo? Tengeneza hatua zaidi"
     },
     "checkInPrompt": {
       "title": "Ukoje leo?"
@@ -1043,7 +1050,8 @@
       "whatNext": "Ungependa kufanya nini sasa?",
       "continueWithFocus": "Endelea na lengo langu",
       "getOtherRecommendation": "Pata pendekezo lingine",
-      "comeBackTomorrow": "Rudi kesho"
+      "comeBackTomorrow": "Rudi kesho",
+      "sameWorseAck": "Asante kwa kusema hivyo. Ni sawa kwamba hili halikubadilisha mambo. Siku tofauti zinahitaji mambo tofauti, kwa hiyo tujaribu kitu kingine."
     },
     "noticedLabels": {
       "overall": "Kwa Jumla",
@@ -1336,7 +1344,10 @@
       "seeSection": "Tazama mwezi wako kwa mtazamo",
       "notEnoughData": "Hakuna kujisajili kulikorekodiwa mwezi huu au uliopita bado. Mtazamo wako unajaa mara utakapojisajili.",
       "daysWithEntry": "Siku ulizojisajili",
-      "ofDays": "{{count}} kati ya {{total}}"
+      "ofDays": "{{count}} kati ya {{total}}",
+      "scoreInfoShort": "Kati ya 100, kutokana na alama zako za hisia, usingizi, nguvu na msongo.",
+      "goodDays": "Siku nzuri (hisia 7 au zaidi)",
+      "hardDays": "Siku ngumu (hisia 4 au chini)"
     },
     "weeklyFeedback": {
       "thanks": "Asante. Hilo linatusaidia kufanya Theralink bora zaidi.",
@@ -1903,7 +1914,10 @@
         "title": "Mipangilio",
         "body": "Upatikanaji, maelezo ya akaunti, na jinsi dashibodi yako inavyofanya kazi.",
         "actionLabel": "Fungua mipangilio"
-      }
+      },
+      "clientContinuity": "Fungua mteja ili ukague fomu ya ujio, kujisajili na maandishi aliyoshiriki. Jiandae kwa vipindi, weka maelezo ya faragha na utume kazi za nyumbani zinazofaa kutoka nafasi yake ya kazi. Ni taarifa zilizoridhiwa tu zinazopatikana.",
+      "billingHubTitle": "Malipo na risiti za bima",
+      "billingHubBody": "Unganisha Stripe ili kupokea malipo ya kadi ya vipindi, ongeza sifa zako za risiti na uone au upakue risiti za bima. Wateja hupata risiti zao za vipindi kwenye Mtaalamu wangu. Risiti ya bima si dai la bima wala ahadi ya kurejeshewa pesa."
     }
   },
   "focusGoal": {
@@ -1986,7 +2000,8 @@
       "customDurationBlurb": "Chagua idadi yako ya siku",
       "customDurationHelp": "Kati ya siku 7 na 365",
       "writeYourOwnOutcome": "Andika yako mwenyewe",
-      "customOutcomePlaceholder": "Bora ingeonekanaje kwa kweli kwako?"
+      "customOutcomePlaceholder": "Bora ingeonekanaje kwa kweli kwako?",
+      "unsavedWhat": "lengo uliloanza"
     },
     "active": {
       "title": "Lengo lako",
@@ -2344,7 +2359,8 @@
     "nextTitle": "Jisikie umetulia kidogo zaidi kwa kama dakika mbili",
     "nextDismiss": "Si sasa",
     "minutes_one": "Dakika {{count}}",
-    "minutes_other": "Dakika {{count}}"
+    "minutes_other": "Dakika {{count}}",
+    "badge": "Kujisajili kwa haraka · Sekunde 30"
   },
   "savedWorkCard": {
     "title": "Kazi yako iliyohifadhiwa",
@@ -2354,7 +2370,9 @@
     "done": "Imekamilika",
     "removeAriaLabel": "Ondoa {{label}} kutoka kazi iliyohifadhiwa",
     "removeTitle": "Ondoa kutoka kazi iliyohifadhiwa",
-    "seeAll": "Tazama zote"
+    "seeAll": "Tazama zote",
+    "pickUp": "Endelea ulipoishia",
+    "more": "Tazama zote"
   },
   "savedWorkPage": {
     "backToDashboard": "Rudi dashibodi",
@@ -2374,7 +2392,16 @@
       "title": "Kazi iliyohifadhiwa",
       "description": "Kila kitu ulichoanza na kuhifadhi. Endelea pale ulipoacha."
     },
-    "back": "Rudi"
+    "back": "Rudi",
+    "continue": "Endelea",
+    "started": "Ilianzishwa {{when}}",
+    "markDone": "Weka kuwa imemalizika",
+    "removeShort": "Ondoa",
+    "headingPlain": "Kazi iliyohifadhiwa",
+    "subtitlePlain": "Endelea ulipoishia.",
+    "emptyPlain": "Hakuna kinachoendelea. Chochote unachoanza na kukiacha kitasubiri hapa.",
+    "browseToolkit": "Vinjari Zana",
+    "seeFinished": "Tazama kazi iliyomalizika kwenye Historia"
   },
   "sectionHeader": {
     "showLess": "Onyesha kidogo",
@@ -2473,7 +2500,9 @@
       "better": "Nilijisikia vizuri zaidi baadaye",
       "same": "Nilijisikia sawa kiasi",
       "worse": "Nilijisikia vibaya zaidi"
-    }
+    },
+    "moodValue": "Hisia {{value}}/10",
+    "stressValue": "Msongo {{value}}/10"
   },
   "journalCard": {
     "guidedJournal": "JARIDA LILILOELEKEZWA",
@@ -2481,7 +2510,8 @@
     "journal": "JARIDA",
     "untitledEntry": "Maandishi bila kichwa",
     "wordCount_one": "neno {{count}}",
-    "wordCount_other": "maneno {{count}}"
+    "wordCount_other": "maneno {{count}}",
+    "unsentLetter": "Barua isiyotumwa · haikutumwa kamwe"
   },
   "entryDetailDialog": {
     "logged": "Imerekodiwa",
@@ -2591,7 +2621,12 @@
     "nextWithMinutes": "Inayofuata · Dakika {{count}}",
     "markDone": "Weka {{title}} kuwa imekamilika",
     "completedLabel": "{{title}}: imekamilika",
-    "forArea": "Kwa {{area}}"
+    "forArea": "Kwa {{area}}",
+    "subtitleCount": "Hatua {{count}} fupi, kama dakika {{minutes}} kwa jumla.",
+    "subtitleCountOnly": "Hatua {{count}} fupi za leo.",
+    "for": "Kwa:",
+    "emptyPlain": "Hatua zako za leo zinatengenezwa.",
+    "refresh": "Onyesha upya"
   },
   "activityPage": {
     "title": "Shughuli na Mfululizo",
@@ -2720,7 +2755,9 @@
       "title": "Hisia kwa muda",
       "notEnoughData": "Hakuna kujisajili cha kutosha cha hisia bado kuchora mwelekeo.",
       "tooltip": "Hisia: {{score}}/10",
-      "sessionDay": "Siku zilizowekwa alama zilikuwa na kipindi cha tiba"
+      "sessionDay": "Siku zilizowekwa alama zilikuwa na kipindi cha tiba",
+      "dotLegend": "Siku uliyojisajili",
+      "avgLegend": "Wastani wako ({{avg}})"
     },
     "streak": {
       "none": "Jisajili leo kuanza mfululizo.",
@@ -2746,8 +2783,10 @@
     "dismissCancel": "Ghairi",
     "dismissConfirmAction": "Si muhimu",
     "redesign": {
-      "title": "Maendeleo"
-    }
+      "title": "Maendeleo",
+      "subtitlePlain": "Jinsi ulivyokuwa, kutokana na kujisajili kwako."
+    },
+    "showMore": "Onyesha {{count}} zaidi"
   },
   "historyPage": {
     "eyebrow": "Historia",
@@ -2763,7 +2802,7 @@
       "moments": "Moments",
       "dailyPractice": "Mazoezi ya kila siku",
       "guides": "Tafakari zenye mwongozo",
-      "saved": "Vilivyohifadhiwa",
+      "saved": "Imehifadhiwa",
       "reflections": "Tafakari"
     },
     "gathering": "Inakusanya kujisajili chako…",
@@ -2777,7 +2816,9 @@
       "seeAll": "Tazama zote"
     },
     "tryAgain": "Jaribu tena",
-    "subtitleV2": "Kila ulichoandika, mahali pamoja."
+    "subtitleV2": "Kila ulichoandika, mahali pamoja.",
+    "loadMoreFailed": "Imeshindwa kupakia maandishi zaidi",
+    "loadError": "Imeshindwa kupakia historia yako. Angalia muunganisho wako na ujaribu tena."
   },
   "insightReflectionPage": {
     "defaultTitle": "Tafakari",
@@ -2840,7 +2881,8 @@
       "therapist": "Mtaalamu wako ataona hii kwenye muhtasari wako wa kila wiki.",
       "viewTimeline": "Tazama Historia yako",
       "continueHome": "Endelea nyumbani"
-    }
+    },
+    "unsavedWhat": "majibu yako kwa maswali haya"
   },
   "eveningRitualPage": {
     "steps": {
@@ -2878,7 +2920,9 @@
     "doneTitle": "Hiyo ni ya kutosha kwa usiku huu.",
     "doneBody": "Umefunga siku. Lala utakapoweza.",
     "seeInHistory": "Tazama kwenye historia yako",
-    "backToDashboard": "Rudi dashibodi"
+    "backToDashboard": "Rudi dashibodi",
+    "stepProgress": "Hatua ya {{current}} kati ya {{total}}",
+    "unsavedWhat": "majibu yako kwa maswali ya usiku huu"
   },
   "focusAreasCard": {
     "title": "Maeneo Yako ya Lengo",
@@ -2941,7 +2985,20 @@
     "myDayHint": "Unapoamka, kufanya kazi au kusoma, uliye nao, jioni zako na unapolala. Hatua za leo zimefaa kuzunguka hili.",
     "myDayPlaceholder": "mfano, Ninaamka saa 7, safari ya saa 8 hadi 9, kazi hadi saa 5, mazoezi Jumanne, watoto kitandani saa 8, kulala karibu saa 11",
     "notRightNow": "Napendelea kutosema sasa hivi",
-    "savedShort": "Vilivyohifadhiwa"
+    "savedShort": "Imehifadhiwa",
+    "continue": "Endelea",
+    "detailsTitle": "Tuambie zaidi kidogo",
+    "titlePlain": "Ungependa kusaidiwa na nini?",
+    "detailsSubtitlePlain": "Si lazima. Husaidia hatua zako za kila siku ziendane na maisha yako.",
+    "subtitlePlain": "Chagua mengi kadiri yanavyokufaa. Unaweza kubadilisha hili wakati wowote.",
+    "areasLabel": "Maeneo",
+    "chosenCount": "{{count}} yamechaguliwa",
+    "contextTitle": "Maelezo zaidi kidogo, ukipenda",
+    "contextSubtitle": "Si lazima. Mstari mmoja kuhusu kinachotokea husaidia Lengo la leo kutoa hatua zinazokufaa.",
+    "contextPlaceholder": "Nini kinaendelea sasa hivi kuhusu hili?",
+    "noneChosen": "Chagua angalau eneo moja kwanza.",
+    "chooseOne": "Chagua angalau moja",
+    "showMySteps": "Hifadhi na unionyeshe hatua zangu"
   },
   "dashboardPage": {
     "spiraling": "Unazunguka kimawazo?",
@@ -3018,7 +3075,7 @@
       "momentMessageMyExWrite": "Ujumbe ambao sikuutuma",
       "momentThinkingAboutThemWrite": "Picha nzima",
       "momentGriefLetter": "Kumkosa mtu: ulichoandika",
-      "momentSpirallingCheck": "Kuzama katika mawazo: hatua yako inayofuata",
+      "momentSpirallingCheck": "Kuzunguka kimawazo: hatua yako inayofuata",
       "momentLonelyLetter": "Upweke: kuwafikia wengine"
     },
     "preview": {
@@ -3199,7 +3256,8 @@
       "partner": "mpenzi wako",
       "mentioned": "{{label}} imejitokeza kwenye kujisajili {{count}}.",
       "better": "Kwenye kujisajili {{count}} zilizotaja {{label}}, hisia yako ilikuwa juu zaidi kuliko kawaida yako.",
-      "harder": "Kwenye kujisajili {{count}} zilizotaja {{label}}, hisia yako ilikuwa chini zaidi kuliko kawaida yako."
+      "harder": "Kwenye kujisajili {{count}} zilizotaja {{label}}, hisia yako ilikuwa chini zaidi kuliko kawaida yako.",
+      "helpsOn": "Ilisaidia mara {{count}} siku ulizotaja {{label}}."
     }
   },
   "notices": {
@@ -3588,7 +3646,8 @@
     "age": {
       "question": "Una umri gani?",
       "shortHint": "Humsaidia {{name}} kuandaa vipindi vinavyokufaa.",
-      "short": "Umri"
+      "short": "Umri",
+      "label": "Umri wako"
     },
     "heading": "Fomu yako ya ujio",
     "skipped": "Imerukwa",
@@ -3601,7 +3660,26 @@
     "skip": "Ruka",
     "reviewTitle": "Angalia na utume",
     "consentShort": "Ninakubali kupata tiba na {{name}} kupitia Theralink, na kumshirikisha majibu haya.",
-    "send": "Tuma kwa {{name}}"
+    "send": "Tuma kwa {{name}}",
+    "presentingRequired": "Tafadhali eleza kwanza kinachokuleta kwenye tiba.",
+    "ageInvalid": "Tafadhali weka umri wako kwa namba.",
+    "country": {
+      "label": "Nchi (si lazima)",
+      "placeholder": "Kwa mfano: Uingereza"
+    },
+    "pronouns": {
+      "label": "Viwakilishi (si lazima)",
+      "placeholder": "Kwa mfano: she/her"
+    },
+    "availability": {
+      "label": "Kwa kawaida una nafasi lini? (si lazima)",
+      "placeholder": "Kwa mfano: jioni za siku za wiki, asubuhi za Jumamosi"
+    },
+    "supportPreference": {
+      "label": "Ni msaada wa aina gani ungekufaa? (si lazima)",
+      "placeholder": "Kwa mfano: mtu anayenipa mambo ya vitendo ya kujaribu, au mtu anayesikiliza zaidi."
+    },
+    "unsavedWhat": "majibu uliyobadilisha kwenye fomu hii"
   },
   "intakeFormCard": {
     "title": "Msaidie mtaalamu wako kukufahamu",
@@ -3673,7 +3751,15 @@
     "allSteps": "Tazama hatua zote",
     "homework": "Kazi ya nyumbani",
     "seeAllMoments": "Tazama Nyakati zote",
-    "momentsBody": "Hatua fupi zenye mwongozo kwa wakati mgumu. Chagua unaokaribiana zaidi."
+    "momentsBody": "Hatua fupi zenye mwongozo kwa wakati mgumu. Chagua unaokaribiana zaidi.",
+    "allDoneTitle": "Umemaliza yote ya leo",
+    "restingBody": "Kupumzika ni sehemu ya kazi. Hatua mpya zitakuwa tayari kwa ajili yako kesho asubuhi.",
+    "comeBackTomorrow": "Leo imekamilika. Rudi kesho kwa hatua zako zinazofuata.",
+    "welcomeBack": "Karibu tena. Hakuna mfululizo wa kulinda hapa, ni hatua moja tu ndogo ukiwa tayari.",
+    "resetBody": "Kulingana na kujisajili kwako. Chukua dakika moja au mbili kwa ajili yako sasa hivi.",
+    "allDoneTag": "Yote yamekamilika",
+    "chooseFocusAreas": "Chagua maeneo yako ya lengo",
+    "seeCompleted": "Tazama hatua zilizokamilika"
   },
   "lookBack": {
     "month": "Mwezi wako kwa mtazamo",
@@ -3703,7 +3789,7 @@
       "sleep": "Usingizi na mapumziko yako yamekuwaje?",
       "functioning": "Umeona maisha ya kila siku yanaweza kudhibitiwa kiasi gani?"
     },
-    "savedTitle": "Vilivyohifadhiwa",
+    "savedTitle": "Imehifadhiwa",
     "metaTitle": "Tathmini ya wiki",
     "kicker": "Tathmini ya wiki",
     "metaDescription": "Alama tano za haraka kwa ajili ya Alama yako ya Ustawi ya wiki.",
@@ -3739,7 +3825,17 @@
   "rail": {
     "last7": "Siku 7 zilizopita",
     "quoteSteady": "Hatua ndogo za uthabiti zina maana. Rudi wakati wowote unapohitaji.",
-    "thisWeek": "Wiki hii"
+    "thisWeek": "Wiki hii",
+    "steadiness": "Uthabiti",
+    "steadinessNote": "Kutokana na siku {{count}} ulizojisajili.",
+    "steadinessEmpty": "Jisajili katika siku mbili tofauti na mstari wako wa uthabiti utaanza kuonekana hapa.",
+    "toolkit": "Mazoezi ya Zana",
+    "conversations": "Mazungumzo ya kutia moyo",
+    "library": "Nyenzo za Maktaba",
+    "smallSteps": "Hatua ndogo hujumlika.",
+    "weekCount": "Siku {{count}} za kujisajili hadi sasa",
+    "checkedIn": "umejisajili",
+    "notCheckedIn": "hakuna kujisajili"
   },
   "shareEarlier": {
     "title": "Anachoweza kuona {{name}}",
@@ -3765,7 +3861,19 @@
   "connectSharing": {
     "rows": {
       "optional": "Si lazima",
-      "historyTitle": "Shiriki pia maandishi yangu ya zamani"
+      "historyTitle": "Shiriki pia maandishi yangu ya zamani",
+      "askTitle": "Bado hakuna kilichoshirikiwa",
+      "askBody": "Ukishakubali, tunakuuliza unachotaka kushiriki",
+      "safetyTitle": "Tahadhari za usalama",
+      "safetyBody": "Ikiwa jambo unaloandika linaashiria kwamba huenda uko hatarini, mtaalamu wako anaweza kuarifiwa",
+      "stopTitle": "Acha wakati wowote",
+      "stopBody": "Katisha muunganiko na kushiriki huisha mara moja",
+      "seesTitle": "Anaona shughuli zako",
+      "seesBody": "Kujisajili, maandishi na mazoezi",
+      "privateTitle": "Wewe huchagua kilicho cha faragha",
+      "privateBody": "Zima vitu kwenye Faragha. Mazungumzo na Thera yanabaki faragha.",
+      "heading": "Ukikubali",
+      "historyBody": "Maandishi ya kabla ya Desemba 2026. Badilisha baadaye kwenye Mtaalamu wangu."
     },
     "askSees": "Hakuna mwanzoni. Mkishaunganishwa, tunakuuliza unachotaka kushiriki.",
     "askNever": "Alama zako za hisia na mazungumzo yako na Thera hayaonyeshwi kamwe. Ikiwa jambo unaloandika linaashiria kwamba huenda uko hatarini, mtaalamu wako anaweza kupata tahadhari ya usalama.",
@@ -3785,7 +3893,9 @@
     "back": "Nyumbani",
     "subtitle": "Msaada mfupi wenye mwongozo kwa nyakati ngumu za kawaida. Hauko peke yako katika yoyote kati yazo.",
     "captureTitle": "Nasa wakati",
-    "captureBody": "Hifadhi hisia, wazo au ushindi."
+    "captureBody": "Hifadhi hisia, wazo au ushindi.",
+    "subtitlePlain": "Msaada wa sasa hivi. Chagua kinachofaa.",
+    "urgent": "Unahitaji msaada wa haraka?"
   },
   "stepCheck": {
     "notNow": "Si sasa",

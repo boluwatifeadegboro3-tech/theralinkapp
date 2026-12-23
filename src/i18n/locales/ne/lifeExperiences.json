@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "दैनिक जीवन र आफू", "subtitle": "धेरैजसो दिन तपाईंसँगै रहने कुराहरू" },
-    "relationships": { "title": "सम्बन्धहरू", "subtitle": "तपाईंका दिनहरूलाई आकार दिने मानिसहरू" },
-    "loss_and_change": { "title": "क्षति र परिवर्तन", "subtitle": "छाप छोडेर गएको कुनै कुरा" },
-    "identity_and_meaning": { "title": "पहिचान र आत्म-मूल्य", "subtitle": "तपाईं को हुनुहुन्छ, को बन्दै हुनुहुन्छ" },
-    "work_and_money": { "title": "काम, पढाइ र पैसा", "subtitle": "हप्तामा तपाईंले बोक्ने दबाबहरू" },
-    "trauma_and_past": { "title": "आघात र कठिन अनुभवहरू", "subtitle": "अझै पनि भारी लाग्ने कुराहरू" },
-    "parenthood": { "title": "अभिभावकत्व", "subtitle": "कसैलाई हुर्काउनुको भार" },
-    "big_life_moments": { "title": "जीवनका ठूला क्षणहरू", "subtitle": "बदलिएका अध्यायहरू" },
-    "hidden_struggles": { "title": "लुकेका संघर्षहरू", "subtitle": "तपाईंले मनमै राख्नुभएका कुराहरू" }
+    "daily_life_and_self": {
+      "title": "दैनिक जीवन र आफू",
+      "subtitle": "धेरैजसो दिन तपाईंसँगै रहने कुराहरू"
+    },
+    "relationships": {
+      "title": "सम्बन्धहरू",
+      "subtitle": "तपाईंका दिनहरूलाई आकार दिने मानिसहरू"
+    },
+    "loss_and_change": {
+      "title": "क्षति र परिवर्तन",
+      "subtitle": "छाप छोडेर गएको कुनै कुरा"
+    },
+    "identity_and_meaning": {
+      "title": "पहिचान र आत्म-मूल्य",
+      "subtitle": "तपाईं को हुनुहुन्छ, को बन्दै हुनुहुन्छ"
+    },
+    "work_and_money": {
+      "title": "काम, पढाइ र पैसा",
+      "subtitle": "हप्तामा तपाईंले बोक्ने दबाबहरू"
+    },
+    "trauma_and_past": {
+      "title": "आघात र कठिन अनुभवहरू",
+      "subtitle": "अझै पनि भारी लाग्ने कुराहरू"
+    },
+    "parenthood": {
+      "title": "अभिभावकत्व",
+      "subtitle": "कसैलाई हुर्काउनुको भार"
+    },
+    "big_life_moments": {
+      "title": "जीवनका ठूला क्षणहरू",
+      "subtitle": "बदलिएका अध्यायहरू"
+    },
+    "hidden_struggles": {
+      "title": "लुकेका संघर्षहरू",
+      "subtitle": "तपाईंले मनमै राख्नुभएका कुराहरू"
+    },
+    "anxiety_and_fear": {
+      "title": "चिन्ता र डर",
+      "subtitle": "तपाईंलाई के कुराले चिन्तित बनाइरहेको छ"
+    },
+    "health_and_body": {
+      "title": "स्वास्थ्य र शरीर",
+      "subtitle": "तपाईंको शरीरले तपाईंलाई कसरी असर गरिरहेको छ"
+    },
+    "habits_and_coping": {
+      "title": "बानी र सामना गर्ने तरिका",
+      "subtitle": "सामना गर्ने तपाईंले बदल्न चाहेका तरिकाहरू"
+    },
+    "belonging_and_identity": {
+      "title": "अपनत्व र पहिचान",
+      "subtitle": "यो संसारमा तपाईं को हुनुहुन्छ"
+    }
   },
   "items": {
     "mind_wont_switch_off": "मेरो दिमाग व्यस्त लाग्छ र शान्त हुँदैन",
@@ -102,6 +145,30 @@
     "alone_in_this": "म यसमा एक्लो महसुस गर्छु",
     "pretending_im_fine": "म ठीक छु भनेर नाटक गरिरहेको छु",
     "scared_to_be_judged": "मलाई अरूले मूल्याङ्कन गर्लान् भन्ने डर छ",
-    "thoughts_that_scare_me": "ममा मलाई डराउने विचारहरू आउँछन्"
+    "thoughts_that_scare_me": "ममा मलाई डराउने विचारहरू आउँछन्",
+    "panic_attacks": "मलाई प्यानिक अट्याक आउँछ",
+    "health_worries": "म आफ्नो स्वास्थ्यको धेरै चिन्ता गर्छु",
+    "social_situations_anxious": "मानिसहरूसँगको भेटघाटले मलाई चिन्तित बनाउँछ",
+    "on_edge_most_of_time": "प्रायः मेरो मन सतर्क र तनावमा रहन्छ",
+    "avoid_what_scares_me": "मलाई डर लाग्ने कुराबाट म टाढा रहन्छु",
+    "afraid_something_bad": "केही नराम्रो हुन्छ कि भन्ने डर लाग्छ",
+    "long_term_illness_or_pain": "म लामो समयदेखिको रोग वा दुखाइसँग बाँचिरहेको छु",
+    "body_working_against_me": "मेरो शरीर मेरै विरुद्धमा छ जस्तो लाग्छ",
+    "recovering_from_illness": "म रोग वा चोटबाट निको हुँदैछु",
+    "eating_hard_to_manage": "आफ्नो खानपान सम्हाल्न गाह्रो लाग्छ",
+    "tired_all_the_time": "मलाई सधैं थकाइ लाग्छ",
+    "hormones_affecting_mood": "हर्मोन वा रजोनिवृत्तिले मेरो मुडलाई असर गरिरहेको छ",
+    "drinking_more_than_id_like": "म आफूले चाहेभन्दा बढी मदिरा पिइरहेको छु",
+    "cant_stop_scrolling": "म फोन स्क्रोल गर्न रोक्नै सक्दिनँ",
+    "food_to_cope": "म मन सम्हाल्न खानाको सहारा लिन्छु",
+    "habit_to_break": "मलाई एउटा बानी लागेको छ, जुन म छोड्न चाहन्छु",
+    "keep_putting_off": "म कामहरू पछि सारिरहन्छु",
+    "hurt_myself_when_too_much": "सहनै नसक्ने हुँदा म आफैंलाई चोट पुर्‍याउँछु",
+    "dont_belong_anywhere": "म कतैको पनि होइन जस्तो लाग्छ",
+    "racism_or_discrimination": "मैले जातीय भेदभाव वा अन्य विभेद भोगेको छु",
+    "far_from_home": "म घर वा परिवारबाट टाढा बस्छु",
+    "might_be_neurodivergent": "म न्युरोडाइभर्जेन्ट (ADHD, अटिजम) हुन सक्छु जस्तो लाग्छ",
+    "diagnosed_adhd_or_autism": "मलाई ADHD वा अटिजम भएको निदान भएको छ",
+    "feel_different": "म वरपरका मानिसहरूभन्दा फरक छु जस्तो लाग्छ"
   }
 }

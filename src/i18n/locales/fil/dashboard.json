@@ -168,31 +168,33 @@
     "savedDescription": "Nasa iyong kasaysayan na ang iyong pagninilay.",
     "couldNotSaveTitle": "Hindi ma-save",
     "couldNotSaveDescription": "Pakisubukang muli.",
-    "defaultTitle": "Isang pagninilay"
+    "defaultTitle": "Isang pagninilay",
+    "unsavedWhat": "ang pagninilay na ito",
+    "pageTitle": "Magnilay"
   },
   "memoryPage": {
     "heading": "Ang iyong <1>alaala</1>",
     "backAriaLabel": "Bumalik",
     "intro": "Isang tahimik na tala ng dinadala mo: ang mga temang paulit-ulit mong binabalikan, ang mga bagay na isinulat mo, ang hugis ng nakalipas na ilang linggo.",
     "whereYouAre": "Kung nasaan ka",
-    "thingsCaptured": "Mga bagay na itinala mo",
-    "captureEmpty": "Mapupunta rito ang anumang pinindot mong \"itala\" mula sa dashboard. Walang pressure na magsulat nang marami.",
+    "thingsCaptured": "Mga na-capture",
+    "captureEmpty": "Pindutin ang Capture sa Home para mag-save ng naiisip dito.",
     "empty": "(walang laman)",
     "deleteAriaLabel": "Burahin",
     "couldNotDelete": "Hindi mabura",
-    "whatYoureHereFor": "Kung para saan ka narito",
+    "whatYoureHereFor": "Ang focus mo",
     "update": "I-update",
-    "recurringThemes": "Mga paulit-ulit na tema",
-    "themesEmpty": "Ilang check-in pa at magsisimulang lumitaw dito ang mga pattern.",
-    "thingsWritten": "Mga bagay na isinulat mo",
-    "writtenEmpty": "Wala pa rito. Magtitipon dito ang iyong mga nakasulat na pagninilay habang nagche-check in ka.",
+    "recurringThemes": "Mga Tema",
+    "themesEmpty": "Lalabas pagkatapos ng ilang check-in.",
+    "thingsWritten": "Ang mga salita mo",
+    "writtenEmpty": "Lalabas dito ang mga tala mo sa check-in.",
     "situations": {
       "heading": "Kung paano nangyari ang mga bagay",
       "notRelated": "Hindi parehong sitwasyon"
     },
     "facts": {
-      "heading": "Ang naaalala ng Theralink",
-      "empty": "Wala pang naaalala. Nagtitipon ito habang nagsusulat at nakikipag-usap ka.",
+      "heading": "Mga naalala",
+      "empty": "Wala pa. Nabubuo ito habang nagsusulat at nakikipag-usap ka.",
       "pinAriaLabel": "I-pin bilang mahalaga",
       "unpinAriaLabel": "I-unpin",
       "forgetAriaLabel": "Kalimutan ito",
@@ -203,7 +205,8 @@
       "forgetConfirmBody": "Hindi na ito babanggitin muli ng Theralink maliban kung ikaw mismo ang bumanggit."
     },
     "titlePlain": "Ang memorya mo",
-    "subtitlePlain": "Ang mga naaalala ng Theralink tungkol sa iyo."
+    "subtitlePlain": "Ang mga naaalala ng Theralink tungkol sa iyo.",
+    "editPlain": "I-edit"
   },
   "insightsPage": {
     "pageTitle": "Ang Iyong mga Insight | Theralink",
@@ -334,7 +337,7 @@
     "thera": "Makipag-usap sa iyong AI companion anumang oras. Nakikinig si Thera nang walang paghuhusga at nag-aalok ng banayad na gabay kapag kailangan mo.",
     "tracks": "Mga organisadong landas ng pag-aaral na dinisenyo ng mga eksperto sa mental health. Harapin ang mga paksang tulad ng pagkabalisa, burnout, o relasyon sa sarili mong bilis.",
     "circles": "Sumali sa mga session ng grupo na may moderator kasama ang iba na may katulad na hamon. Magbahagi ng karanasan at matuto sa isa't isa sa ligtas na espasyo.",
-    "assessments": "Mga questionnaire na batay sa ebidensya (PHQ-9, GAD-7, WHO-5) para sukatin ang depresyon, pagkabalisa, at kagalingan sa paglipas ng panahon.",
+    "assessments": "Mga questionnaire na batay sa ebidensya (PHQ-9, GAD-7, WHO-5) para sukatin ang depresyon, pagkabalisa at kagalingan sa paglipas ng panahon.",
     "skillPractice": "Maiikling ehersisyo tulad ng mga technique sa paghinga at grounding. Bumubuo ng iyong toolkit sa mental health ang pagsasanay.",
     "trends": "Tingnan kung paano nagbabago ang iyong mood at stress sa paglipas ng panahon. Tinutulungan ka ng mga pattern na maunawaan kung ano ang nakaaapekto sa iyong kagalingan.",
     "focusAreas": "Mga insight na binuo ng AI tungkol sa iyong progreso at mga bahaging dapat unahin batay sa iyong mga layunin at check-in.",
@@ -653,7 +656,9 @@
         "Magdagdag ng mga bagay na nagpapakalma sa bawat isa sa iyong limang pandama.",
         "Gamitin ang mga iminumungkahing default kung naubusan ka ng ideya.",
         "I-save ang iyong kit para handa ito kahit kailan mo kailangan ng grounding."
-      ]
+      ],
+      "removeItemAriaLabel": "Alisin ang {{item}}",
+      "addItemAriaLabel": "Magdagdag ng item para sa {{sense}}"
     },
     "safePlace": {
       "title": "Visualization ng Ligtas na Lugar",
@@ -826,7 +831,24 @@
       "next": "Susunod",
       "markDoneShort": "Markahang tapos",
       "titleShort": "Focus ngayong araw",
-      "start": "Magsimula"
+      "start": "Magsimula",
+      "edit": "I-edit",
+      "helped": "Nakatulong",
+      "noted": "Nabanggit",
+      "doneOf": "{{done}} sa {{total}} tapos na",
+      "seeAllStepsLong": "Tingnan ang lahat ng {{count}} hakbang",
+      "helpedBefore": "Nakatulong sa iyo noong huli",
+      "markDoneAria": "Markahang tapos: {{title}}",
+      "startHereLabel": "Magsimula rito · 2 min",
+      "startHereTitle": "Mag-check in: kumusta ka ngayong araw?",
+      "startHereBody": "Ilang salita at isang pindot. Hinuhubog nito ang mga hakbang sa ibaba.",
+      "stepAndRest": "Hakbang {{n}} at ang iba pa",
+      "restingTitle": "Nagpapahinga hanggang bukas",
+      "restingBody": "Bahagi ng gawain ang umatras muna at hayaang kumalma ang katawan mo. Magkita tayo bukas.",
+      "changeMind": "Nagbago ang isip mo? Bumuo ng dagdag na hakbang"
+    },
+    "checkInPrompt": {
+      "title": "Kumusta ka ngayong araw?"
     }
   },
   "checkInFlow": {
@@ -1028,7 +1050,8 @@
       "whatNext": "Ano ang gusto mong gawin susunod?",
       "continueWithFocus": "Ituloy ang aking focus",
       "getOtherRecommendation": "Kumuha ng ibang rekomendasyon",
-      "comeBackTomorrow": "Bumalik bukas"
+      "comeBackTomorrow": "Bumalik bukas",
+      "sameWorseAck": "Salamat sa pagsasabi. Ayos lang na hindi ito nakapagpabago. Iba-iba ang kailangan sa iba't ibang araw, kaya sumubok tayo ng iba."
     },
     "noticedLabels": {
       "overall": "Sa kabuuan",
@@ -1092,7 +1115,10 @@
       "change": "Palitan",
       "chooseOne": "Pumili ng isa",
       "noneOfThese": "Wala sa mga ito",
-      "twoQuickOnesLeft": "Dalawang mabilis na tanong pa, pagkatapos ay magmumungkahi ako ng maaaring makatulong ngayon."
+      "twoQuickOnesLeft": "Dalawang mabilis na tanong pa, pagkatapos ay magmumungkahi ako ng maaaring makatulong ngayon.",
+      "feelingQuestion": "Sa kabuuan, kumusta ang pakiramdam mo?",
+      "seeWhatMightHelp": "Tingnan kung ano ang maaaring makatulong",
+      "addMoreDetail": "Magdagdag ng detalye (tulog, stress at iba pa)"
     },
     "nextSteps": {
       "themes": {
@@ -1181,7 +1207,35 @@
       "finish": "Iyan na muna ang lahat"
     },
     "ratings": {
-      "functioningLow": "Hindi makayanan"
+      "functioningLow": "Hindi makayanan",
+      "emotionalLow": "Napakahirap",
+      "copingLow": "Napakahirap",
+      "emotionalHigh": "Napakabuti",
+      "copingHigh": "Napakabuti",
+      "stress": "Gaano ka ka-stressed o nabibigatan?",
+      "stressLow": "Hindi talaga",
+      "stressHigh": "Sobra-sobra",
+      "sleep": "Kumusta ang tulog at pahinga mo?",
+      "sleepLow": "Napakapangit",
+      "sleepHigh": "Nakakapagpanumbalik ng lakas",
+      "functioning": "Gaano kakayanin ang pang-araw-araw na buhay?",
+      "functioningHigh": "Kayang-kaya",
+      "coping": "Sa tingin mo, gaano mo kahusay na nakayanan?",
+      "energy": "Ang enerhiya mo ngayon? (opsyonal)"
+    },
+    "kept": {
+      "title": "Itinabi namin ang isinulat mo kanina.",
+      "startOver": "Magsimula ulit"
+    },
+    "bringToSession": "Gusto mo bang tandaan ito para sa susunod mong session?",
+    "shortOffer": {
+      "title": "Mukhang napakabigat nito sa ngayon.",
+      "body": "Hindi mo na kailangang sumagot pa. Puwede kang huminto rito, at bibigyan ka ng isang maliit na hakbang para sa ngayon.",
+      "stop": "Huminto rito",
+      "keepGoing": "Magkuwento pa"
+    },
+    "detail": {
+      "kicker": "Dagdag na detalye · {{n}} sa {{total}}"
     }
   },
   "progress": {
@@ -1278,7 +1332,7 @@
       "scoreInfo": "Mula sa iyong naitalang mood, tulog, enerhiya at stress ngayong buwan, kinuha ang average at iniskala sa 100.",
       "steadierDays": "Mas matatag na araw",
       "harderDays": "Mas mahihirap na araw",
-      "mostPresent": "Pinakanaroroon ngayong buwan",
+      "mostPresent": "Pinakamadalas ngayong buwan",
       "searchCta": "Hanapin ang theralinkapp.me",
       "downloaded": "Na-download",
       "downloadedDesc": "Na-save sa iyong device ang iyong buwan sa pagbabalik-tanaw.",
@@ -1288,7 +1342,12 @@
       "shareMonth": "Ibahagi ang buwang ito",
       "downloadImage": "I-download bilang larawan",
       "seeSection": "Tingnan ang iyong buwan sa pagbabalik-tanaw",
-      "notEnoughData": "Wala pang naitalang check-in ngayong buwan o noong nakaraang buwan. Mapupuno ang iyong pagbabalik-tanaw sa sandaling mag-check in ka."
+      "notEnoughData": "Wala pang naitalang check-in ngayong buwan o noong nakaraang buwan. Mapupuno ang iyong pagbabalik-tanaw sa sandaling mag-check in ka.",
+      "daysWithEntry": "Mga araw na nag-check in ka",
+      "ofDays": "{{count}} sa {{total}}",
+      "scoreInfoShort": "Sa 100, mula sa mga rating mo sa mood, tulog, enerhiya at stress.",
+      "goodDays": "Magagandang araw (mood 7 pataas)",
+      "hardDays": "Mahihirap na araw (mood 4 pababa)"
     },
     "weeklyFeedback": {
       "thanks": "Salamat. Nakatutulong iyan para mapabuti namin ang Theralink.",
@@ -1676,8 +1735,8 @@
         "actionLabel": "Buksan ang check-in"
       },
       "todaysFocus": {
-        "title": "Focus ngayong araw",
-        "body": "Ang dinadala mo ngayon, at ang mga hakbang para ngayong araw. Nag-a-update ito habang nagche-check in ka.",
+        "title": "Ang mga hakbang mo ngayong araw",
+        "body": "Maliliit na hakbang na pinili mula sa dinadala mo. Hindi sila nagbabago buong araw. Lagyan ng tsek kapag tapos na, at bukas itatanong namin kung nakatulong.",
         "actionLabel": "Ipakita ang aking focus"
       },
       "toolkit": {
@@ -1687,13 +1746,13 @@
       },
       "progress": {
         "title": "Ang iyong progreso",
-        "body": "Kumusta ka, ano ang paulit-ulit na bumabalik, at ano ang sinabi mong nakatutulong. Binuo lamang mula sa na-save mo.",
+        "body": "Kung kumusta ka, ano ang paulit-ulit, at ano ang sinabi mong nakatutulong. Binuo lang mula sa mga na-save mo.",
         "actionLabel": "Tingnan ang aking progreso"
       },
       "youreReady": {
-        "title": "Iyan na",
-        "body": "Habang mas madalas kang mag-check in, mas nauunawaan ng Theralink kung ano ang nakatutulong sa iyo.",
-        "cta": "Gawin ang aking unang check-in"
+        "title": "Iyon na",
+        "body": "Ang dalawang-minutong check-in bawat araw ang pinakamabuting paraan para makakuha ng mga hakbang na angkop sa iyo.",
+        "cta": "Gawin ang una kong check-in"
       },
       "getHelp": {
         "title": "Kailangan ng tulong ngayon?",
@@ -1750,10 +1809,33 @@
         "actionLabel": "Buksan ang aking therapist"
       },
       "alwaysHere": {
-        "cta": "Tapos"
+        "cta": "Tapos",
+        "title": "Laging nandito si Thera at ang Calm now",
+        "body": "Pag-usapan ito kasama si Thera, isulat ito, o gamitin ang Calm now kapag sobra na ang lahat."
       },
       "moments": {
-        "title": "Moments"
+        "title": "Moments",
+        "body": "Maiikling guided na hakbang para sa mahirap na sandali, pinili mula sa sinabi mo sa amin. Wala sa listahan? Gumawa ng sarili mo."
+      },
+      "letItOut": {
+        "title": "Kapag may mabigat",
+        "body": "Pag-usapan ito kasama si Thera, isulat nang pribado, o pindutin ang Calm now para sa dalawang-minutong reset. Nasa bar din sa ibaba si Thera."
+      },
+      "calmNow": {
+        "title": "Kapag sumosobra na",
+        "body": "Binibigyan ka ng Calm now ng 60-segundong reset para sa katawan o sa nagkakarerang isip. Para sa agarang tulong, laging nasa menu ang Humingi ng tulong."
+      },
+      "menu": {
+        "title": "Toolkit at iba pa",
+        "body": "Nasa Menu ang iyong Toolkit (mga ehersisyo at pampakalmang tunog), Progreso, therapist mo at mga setting."
+      },
+      "planToday": {
+        "title": "Ang plano mo ngayong araw",
+        "body": "Magsimula sa 30-segundong check-in. Nasa ilalim ang mga hakbang mo ngayong araw. Lagyan ng tsek habang nagpapatuloy ka."
+      },
+      "whenHard": {
+        "title": "Kapag may mahirap",
+        "body": "Piliin ang pinakamalapit na Moment para sa maiikli at praktikal na hakbang. Nauuna ang mga tugma sa sinabi mo sa amin."
       }
     },
     "therapist": {
@@ -1765,12 +1847,12 @@
       },
       "clients": {
         "title": "Mga Client",
-        "body": "Lahat ng nakakonektang client sa iisang listahan, nakaayos ayon sa kung sino ang pinakanangangailangan sa iyo. Buksan ang isa para sa kanilang timeline, check-in, tala at assignment.",
+        "body": "Lahat ng nakakonektang client sa isang listahan, nakaayos ayon sa kung sino ang pinakanangangailangan sa iyo. Buksan ang isa para sa timeline, mga check-in, tala at assignment niya.",
         "actionLabel": "Buksan ang aking mga client"
       },
       "requests": {
         "title": "Mga Kahilingan",
-        "body": "Dito dumarating ang mga kahilingan sa koneksyon at session. Tanggapin o tanggihan, at sasabihan ang client alinman ang piliin mo.",
+        "body": "Dito dumarating ang mga kahilingan sa koneksyon at session. Tanggapin o tanggihan, at sasabihan ang client alinman doon.",
         "actionLabel": "Buksan ang mga kahilingan"
       },
       "sessions": {
@@ -1780,13 +1862,13 @@
       },
       "publicProfile": {
         "title": "Ang iyong pampublikong profile",
-        "body": "Kung paano ka nagtatrabaho, ang iyong mga espesyalidad, singil at availability. Ito ang nakikita ng mga client kapag naghahanap sila ng therapist.",
-        "actionLabel": "I-edit ang aking profile"
+        "body": "Kung paano ka magtrabaho, ang mga espesyalidad, bayad at availability mo. Ito ang nakikita ng mga client kapag naghahanap sila ng therapist.",
+        "actionLabel": "I-edit ang profile ko"
       },
       "youreSetUp": {
         "title": "Handa ka na",
-        "body": "Tapusin ang iyong profile at itakda ang iyong availability para mahanap at ma-book ka ng mga client.",
-        "cta": "Tapusin ang aking profile"
+        "body": "Tapusin ang profile mo at itakda ang availability mo para mahanap at ma-book ka ng mga client.",
+        "cta": "Tapusin ang profile ko"
       },
       "messages": {
         "title": "Mga Mensahe",
@@ -1804,8 +1886,8 @@
         "actionLabel": "Buksan ang mga gawain"
       },
       "workspace": {
-        "title": "Workspace",
-        "body": "Ang iyong control room para sa bawat client. Pumili ng client, pagkatapos ay maghanda para sa mga session, sumulat ng tala, magtakda ng layunin, at Magtalaga o Magmungkahi ng isang bagay. Bago maipadala ang anuman, makikita mo nang eksakto kung ano ang matatanggap nila. Ang tab na Aktibidad ang kasaysayan ng lahat ng ipinadala mo at ng natapos nila.",
+        "title": "Mga tala at plano",
+        "body": "Buksan ang sinumang client, tapos ang Mga tala at plano: maghanda para sa mga session, sumulat ng tala, magtakda ng mga layunin, at mag-assign o magmungkahi ng gawain. Makikita mo ang eksaktong matatanggap nila bago may maipadala.",
         "actionLabel": "Buksan ang workspace"
       },
       "insights": {
@@ -1832,7 +1914,10 @@
         "title": "Settings",
         "body": "Availability, mga detalye ng account, at kung paano gumagana ang iyong console.",
         "actionLabel": "Buksan ang settings"
-      }
+      },
+      "clientContinuity": "Buksan ang isang client para suriin ang ibinahagi niyang intake, mga check-in at sulat. Maghanda para sa mga session, magtago ng pribadong tala at magpadala ng angkop na homework mula sa workspace niya. Ang impormasyong may pahintulot lang ang makukuha.",
+      "billingHubTitle": "Billing at mga superbill",
+      "billingHubBody": "Ikonekta ang Stripe para tumanggap ng bayad sa session gamit ang card, idagdag ang mga kredensyal mo sa resibo at i-preview o i-download ang mga superbill. Hinahanap ng mga client ang sarili nilang resibo ng session sa Ang therapist ko. Ang superbill ay hindi insurance claim o pangako ng reimbursement."
     }
   },
   "focusGoal": {
@@ -1915,7 +2000,8 @@
       "customDurationBlurb": "Pumili ng sarili mong bilang ng araw",
       "customDurationHelp": "Mula 7 hanggang 365 araw",
       "writeYourOwnOutcome": "Isulat ang sarili mo",
-      "customOutcomePlaceholder": "Ano ang talagang magiging hitsura ng mas mabuti para sa iyo?"
+      "customOutcomePlaceholder": "Ano ang talagang magiging hitsura ng mas mabuti para sa iyo?",
+      "unsavedWhat": "ang layuning sinimulan mo"
     },
     "active": {
       "title": "Ang iyong focus",
@@ -2170,7 +2256,10 @@
       "B",
       "S",
       "L"
-    ]
+    ],
+    "morning": "Magsimula kung nasaan ka man ngayong umaga.",
+    "afternoon": "Mahalaga ang isang tahimik na minuto rito.",
+    "evening": "Kumusta man ang araw mo, puwede mo itong ilapag dito."
   },
   "pushPermissionPrompt": {
     "dismissAriaLabel": "Isara ang prompt ng paalala",
@@ -2270,7 +2359,8 @@
         "title": "Itala ang nakatulong",
         "body": "Isang linya para mabalikan mo ito"
       }
-    }
+    },
+    "badge": "Mabilis na check-in · 30 segundo"
   },
   "savedWorkCard": {
     "title": "Ang iyong naka-save na gawa",
@@ -2280,7 +2370,9 @@
     "done": "Tapos",
     "removeAriaLabel": "Alisin ang {{label}} sa naka-save na gawa",
     "removeTitle": "Alisin sa naka-save na gawa",
-    "seeAll": "Tingnan lahat"
+    "seeAll": "Tingnan lahat",
+    "pickUp": "Ituloy kung saan ka huminto",
+    "more": "Tingnan lahat"
   },
   "savedWorkPage": {
     "backToDashboard": "Bumalik sa dashboard",
@@ -2300,7 +2392,16 @@
       "title": "Naka-save na gawa",
       "description": "Lahat ng sinimulan at na-save mo. Ituloy kung saan ka huminto."
     },
-    "back": "Bumalik"
+    "back": "Bumalik",
+    "continue": "Magpatuloy",
+    "started": "Sinimulan {{when}}",
+    "markDone": "Markahang tapos na",
+    "removeShort": "Alisin",
+    "headingPlain": "Mga na-save na gawa",
+    "subtitlePlain": "Ituloy kung saan ka huminto.",
+    "emptyPlain": "Walang kasalukuyang ginagawa. Maghihintay rito ang anumang sinimulan at iniwan mo.",
+    "browseToolkit": "I-browse ang Toolkit",
+    "seeFinished": "Tingnan ang mga natapos na gawa sa History"
   },
   "sectionHeader": {
     "showLess": "Ipakita ang mas kaunti",
@@ -2399,7 +2500,9 @@
       "better": "Gumaan ang pakiramdam pagkatapos",
       "same": "Halos pareho ang pakiramdam",
       "worse": "Lumala ang pakiramdam"
-    }
+    },
+    "moodValue": "Mood {{value}}/10",
+    "stressValue": "Stress {{value}}/10"
   },
   "journalCard": {
     "guidedJournal": "GUIDED NA JOURNAL",
@@ -2407,7 +2510,8 @@
     "journal": "JOURNAL",
     "untitledEntry": "Entry na walang pamagat",
     "wordCount_one": "{{count}} salita",
-    "wordCount_other": "{{count}} salita"
+    "wordCount_other": "{{count}} salita",
+    "unsentLetter": "Liham na hindi ipinadala · hindi kailanman ipapadala"
   },
   "entryDetailDialog": {
     "logged": "Naitala",
@@ -2509,7 +2613,20 @@
     "seeGoalProgress": "Tingnan ang progreso ng iyong layunin →",
     "donePrefix": "Tapos",
     "next": "Susunod",
-    "subtitleEmpty": "Maiikling hakbang na ginawa para sa iyo bawat araw."
+    "subtitleEmpty": "Maiikling hakbang na ginawa para sa iyo bawat araw.",
+    "edit": "I-edit",
+    "doneOf": "{{done}} sa {{total}} tapos na",
+    "inOrder": "Ayon sa pagkakasunod",
+    "nextWithMinutes": "Susunod · {{count}} min",
+    "minutes": "{{count}} min",
+    "markDone": "Markahang tapos ang {{title}}",
+    "completedLabel": "{{title}}: tapos",
+    "forArea": "Para sa {{area}}",
+    "subtitleCount": "{{count}} maiikling hakbang, mga {{minutes}} minuto lahat.",
+    "subtitleCountOnly": "{{count}} maiikling hakbang para sa ngayong araw.",
+    "for": "Para sa:",
+    "emptyPlain": "Ginagawa ang mga hakbang mo para sa ngayong araw.",
+    "refresh": "I-refresh"
   },
   "activityPage": {
     "title": "Aktibidad at Streak",
@@ -2575,13 +2692,13 @@
     "seeMorePatterns_other": "{{count}} pang bagay ang lumitaw nang hindi bababa sa dalawang beses: {{labels}}",
     "sections": {
       "changesTitle": "Ang nagbabago",
-      "changesSubtitle": "Ang naiiba ngayon kumpara dati: mga totoong sitwasyon, relasyon, alalahanin, desisyon at kung paano ka tumutugon.",
+      "changesSubtitle": "Ano ang naiiba ngayon kumpara noon.",
       "patternsTitle": "Mga Pattern",
-      "patternsSubtitle": "Ano ang paulit-ulit na nangyayari? Ang mga tao, sitwasyon, pangyayari, alalahanin at gawing paulit-ulit na lumilitaw sa isinusulat mo.",
+      "patternsSubtitle": "Mga tao, lugar at sitwasyong paulit-ulit na lumalabas sa isinusulat mo.",
       "goingWellTitle": "Ang naging maayos",
-      "goingWellSubtitle": "Ang naging maayos sa iyong totoong buhay: mga natapos na gawain, mahihirap na usapan, mga nakamit at magagandang pangyayari.",
+      "goingWellSubtitle": "Mga bagay na naging maayos sa buhay mo, gaya ng mga natapos mong gawain o mahihirap na usapang hinarap mo.",
       "helpsTitle": "Ang nakatutulong",
-      "helpsSubtitle": "Ang nakita mong nakatutulong: mga totoong aksyon, usapan, desisyon at karanasan, pati mga tool ng Theralink na sinabi mong nakatulong.",
+      "helpsSubtitle": "Mga bagay na sinabi mong nakatulong, sa buhay mo at sa Theralink.",
       "combinedPatternsTitle": "Ang patuloy na lumilitaw",
       "comparedTitle": "Kumpara sa nakaraang panahon",
       "focusTitle": "Ang iyong focus"
@@ -2632,13 +2749,15 @@
       "title": "Iskor ng kagalingan",
       "notEnoughData": "Hindi pa sapat ang mga check-in sa saklaw na ito para magpakita ng iskor. Kailangan ng hindi bababa sa 3 na may rating ng mood, tulog, stress o enerhiya.",
       "vsPrevious": "kumpara sa nakaraang {{range}}",
-      "description": "Isang 0–100 na pagbasa ng mood, stress, tulog at enerhiya, na-average sa saklaw na ito."
+      "description": "Buod na 0–100 ng kung paano mo ni-rate ang pakiramdam, stress, tulog, pang-araw-araw na buhay at pagharap mo, na in-average sa saklaw na ito."
     },
     "moodTrend": {
       "title": "Mood sa paglipas ng panahon",
       "notEnoughData": "Hindi pa sapat ang mga mood check-in para gumuhit ng trend.",
       "tooltip": "Mood: {{score}}/10",
-      "sessionDay": "May therapy session ang mga minarkahang araw"
+      "sessionDay": "May therapy session ang mga minarkahang araw",
+      "dotLegend": "Araw na nag-check in ka",
+      "avgLegend": "Ang average mo ({{avg}})"
     },
     "streak": {
       "none": "Mag-check in ngayong araw para magsimula ng streak.",
@@ -2664,8 +2783,10 @@
     "dismissCancel": "Kanselahin",
     "dismissConfirmAction": "Hindi kaugnay",
     "redesign": {
-      "title": "Progreso"
-    }
+      "title": "Progreso",
+      "subtitlePlain": "Kung kumusta ka, mula sa mga check-in mo."
+    },
+    "showMore": "Magpakita ng {{count}} pa"
   },
   "historyPage": {
     "eyebrow": "Kasaysayan",
@@ -2678,7 +2799,11 @@
       "journal": "Journal",
       "ritual": "Ritwal sa gabi",
       "toolkit": "Naka-save",
-      "moments": "Moments"
+      "moments": "Moments",
+      "dailyPractice": "Pang-araw-araw na practice",
+      "guides": "Mga guided na pagninilay",
+      "saved": "Na-save",
+      "reflections": "Mga Pagninilay"
     },
     "gathering": "Tinitipon ang iyong mga check-in…",
     "emptyState": "Nagsisimula ang iyong kuwento sa iisang check-in. Maglaan ng sandali kapag handa ka na.",
@@ -2689,7 +2814,11 @@
     "savedFromToolkit": {
       "title": "Na-save mula sa Toolkit",
       "seeAll": "Tingnan lahat"
-    }
+    },
+    "subtitleV2": "Lahat ng isinulat mo, nasa iisang lugar.",
+    "tryAgain": "Subukang muli",
+    "loadMoreFailed": "Hindi ma-load ang dagdag na entry",
+    "loadError": "Hindi ma-load ang history mo. Suriin ang koneksyon mo at subukang muli."
   },
   "insightReflectionPage": {
     "defaultTitle": "Isang pagninilay",
@@ -2752,7 +2881,8 @@
       "therapist": "Makikita ito ng iyong therapist sa iyong lingguhang buod.",
       "viewTimeline": "Tingnan ang iyong Kasaysayan",
       "continueHome": "Magpatuloy sa home"
-    }
+    },
+    "unsavedWhat": "ang mga sagot mo sa mga tanong na ito"
   },
   "eveningRitualPage": {
     "steps": {
@@ -2790,7 +2920,9 @@
     "doneTitle": "Sapat na iyan para ngayong gabi.",
     "doneBody": "Natapos mo ang araw. Matulog kapag kaya mo.",
     "seeInHistory": "Tingnan ito sa iyong kasaysayan",
-    "backToDashboard": "Bumalik sa dashboard"
+    "backToDashboard": "Bumalik sa dashboard",
+    "stepProgress": "Hakbang {{current}} sa {{total}}",
+    "unsavedWhat": "ang mga sagot mo sa mga tanong ngayong gabi"
   },
   "focusAreasCard": {
     "title": "Ang Iyong mga Focus Area",
@@ -2852,7 +2984,21 @@
     "myDayTitle": "Ang iyong karaniwang araw",
     "myDayHint": "Kailan ka gumigising, nagtatrabaho o nag-aaral, sino ang kasama mo, ang iyong mga gabi at kailan ka natutulog. Iniaangkop dito ang mga hakbang ngayong araw.",
     "myDayPlaceholder": "hal. Gising nang 7, biyahe 8 hanggang 9, trabaho hanggang 5, gym tuwing Martes, tulog na ang mga bata nang 8, tulog ako nang mga 11",
-    "notRightNow": "Mas gusto kong huwag munang sabihin"
+    "notRightNow": "Mas gusto kong huwag munang sabihin",
+    "savedShort": "Na-save",
+    "continue": "Magpatuloy",
+    "detailsTitle": "Magkuwento pa nang kaunti",
+    "titlePlain": "Saan mo gustong matulungan?",
+    "detailsSubtitlePlain": "Opsyonal. Nakatutulong ito para umangkop sa buhay mo ang pang-araw-araw mong mga hakbang.",
+    "subtitlePlain": "Piliin ang lahat ng babagay. Puwede mo itong baguhin anumang oras.",
+    "areasLabel": "Mga bahagi",
+    "chosenCount": "{{count}} ang napili",
+    "contextTitle": "Kaunti pa, kung gusto mo",
+    "contextSubtitle": "Opsyonal. Ang isang linya tungkol sa nangyayari ay tumutulong sa Focus ngayong araw na magbigay ng mga hakbang na angkop sa iyo.",
+    "contextPlaceholder": "Ano ang nangyayari ngayon tungkol dito?",
+    "noneChosen": "Pumili muna ng kahit isang bahagi.",
+    "chooseOne": "Pumili ng kahit isa",
+    "showMySteps": "I-save at ipakita ang mga hakbang ko"
   },
   "dashboardPage": {
     "spiraling": "Nagi-spiral?",
@@ -2867,9 +3013,15 @@
     "dangerLead": "Nasa panganib ka ba ngayon?",
     "letItOut": {
       "talk": "Pag-usapan ito",
-      "write": "Isulat mo"
+      "write": "Isulat mo",
+      "title": "May dinadala ka?"
     },
-    "dangerLink": "Humingi ng tulong ngayon"
+    "dangerLink": "Humingi ng tulong ngayon",
+    "checkInPrompt": {
+      "title": "Kumusta ka ngayong araw?",
+      "body": "Dalawang-minutong check-in. Makakakuha ka ng isang maliit na hakbang na angkop sa araw mo.",
+      "cta": "Mag-check in"
+    }
   },
   "savedWork": {
     "categoryPrefix": "Mga therapeutic na tool",
@@ -2899,7 +3051,7 @@
       "safePlace": "Ligtas na lugar",
       "selfSoothing": "Kit para sa pagpapakalma sa sarili",
       "beliefExamination": "Pagsusuri sa paniniwala",
-      "oppositeAction": "Opposite action",
+      "oppositeAction": "Kabaligtarang aksyon",
       "valuesCompass": "Compass ng mga pinahahalagahan",
       "joyMenu": "Menu ng saya",
       "leavesOnStream": "Mga dahon sa batis",
@@ -2918,7 +3070,13 @@
       "momentAshamedWrite": "Ashamed: kind words",
       "momentTearfulWrite": "Tearful: what it is about",
       "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release"
+      "momentGuiltyWrite": "Guilt: repair or release",
+      "momentWorstBestLikelyWrite": "Pinakamalala, pinakamabuti, pinakamalamang",
+      "momentMessageMyExWrite": "Mensaheng hindi ko ipinadala",
+      "momentThinkingAboutThemWrite": "Ang buong larawan",
+      "momentGriefLetter": "May nami-miss: ang isinulat mo",
+      "momentSpirallingCheck": "Umiikot ang isip: ang susunod mong gagawin",
+      "momentLonelyLetter": "Nalulungkot: pakikipag-ugnayan"
     },
     "preview": {
       "moodBetter": "Medyo gumaan ang pakiramdam pagkatapos",
@@ -3039,10 +3197,10 @@
         "evenings": "tuwing gabi",
         "lateAtNight": "sa hatinggabi"
       },
-      "whyEarly": "Nabanggit nang {{count}} beses sa ngayon. Maaga pa, kaya patuloy na magbabantay ang Theralink bago ito tawaging pattern.",
-      "whyEarlyPlural": "Nabanggit nang {{count}} beses sa ngayon. Maaga pa, kaya patuloy na magbabantay ang Theralink bago ito tawaging pattern.",
-      "whyEarlyWhen": "Nabanggit nang {{count}} beses sa ngayon, {{when}}. Maaga pa, kaya patuloy na magbabantay ang Theralink bago ito tawaging pattern.",
-      "whyEarlyWhenPlural": "Nabanggit nang {{count}} beses sa ngayon, {{when}}. Maaga pa, kaya patuloy na magbabantay ang Theralink bago ito tawaging pattern.",
+      "whyEarly": "Nabanggit nang {{count}} beses sa ngayon. Maaga pa, kaya patuloy na magmamasid ang Theralink bago ito tawaging pattern.",
+      "whyEarlyPlural": "Nabanggit nang {{count}} beses sa ngayon. Maaga pa, kaya patuloy na magmamasid ang Theralink bago ito tawaging pattern.",
+      "whyEarlyWhen": "Nabanggit nang {{count}} beses sa ngayon, {{when}}. Maaga pa, kaya patuloy na magmamasid ang Theralink bago ito tawaging pattern.",
+      "whyEarlyWhenPlural": "Nabanggit nang {{count}} beses sa ngayon, {{when}}. Maaga pa, kaya patuloy na magmamasid ang Theralink bago ito tawaging pattern.",
       "whyNoticeHardDay": "Nabanggit sa {{count}} sa iyong {{total}} entry sa panahong ito. At {{hardDay}} sa mga iyon ay minarkahan ding mas mahirap na araw. Kadalasang maagang senyales ito na bumibigat ang isang araw.",
       "whyNoticeStress": "Nabanggit nang {{count}} beses, kadalasang kasabay ng iyong pinakamataas na rating ng stress.",
       "whyNoticeStressPlural": "Nabanggit nang {{count}} beses, kadalasang kasabay ng iyong pinakamataas na rating ng stress.",
@@ -3098,7 +3256,8 @@
       "partner": "ang iyong partner",
       "mentioned": "Lumitaw ang {{label}} sa {{count}} check-in.",
       "better": "Sa {{count}} check-in na bumanggit sa {{label}}, mas mataas ang iyong mood kaysa karaniwan.",
-      "harder": "Sa {{count}} check-in na bumanggit sa {{label}}, mas mababa ang iyong mood kaysa karaniwan."
+      "harder": "Sa {{count}} check-in na bumanggit sa {{label}}, mas mababa ang iyong mood kaysa karaniwan.",
+      "helpsOn": "Nakatulong nang {{count}} beses sa mga araw na binanggit mo ang {{label}}."
     }
   },
   "notices": {
@@ -3439,27 +3598,41 @@
       "label": "Ano ang nagdala sa iyo sa therapy?",
       "hint": "Ang mga alalahanin, sintomas, o sitwasyong gusto mong matulungan.",
       "placeholder": "hal. pagkabalisang ilang buwan nang lumalala, hirap matulog...",
-      "question": "Ano ang nagdala sa iyo sa therapy?"
+      "question": "Ano ang nagdala sa iyo sa therapy?",
+      "shortHint": "Ang mga alalahanin, damdamin o sitwasyong gusto mong matulungan.",
+      "short": "Bakit ka naparito"
     },
     "relevantHistory": {
       "label": "Kaugnay na background",
       "hint": "Nakaraang therapy, diagnosis, malalaking pangyayari sa buhay. Anumang sa tingin mo ay kaugnay.",
-      "placeholder": "hal. nagpatingin sa therapist noong 2022 dahil sa pagdadalamhati, walang naunang diagnosis..."
+      "placeholder": "hal. nagpatingin sa therapist noong 2022 dahil sa pagdadalamhati, walang naunang diagnosis...",
+      "question": "May mahalaga ba rito mula sa nakaraan mo?",
+      "shortHint": "Dating therapy, mga diagnosis o malalaking pangyayari sa buhay.",
+      "short": "Background"
     },
     "medications": {
       "label": "Kasalukuyang mga gamot",
       "hint": "Anumang gamot na kasalukuyan mong iniinom, kung kaugnay.",
-      "placeholder": "hal. wala, o ilista ang mga gamot at dosis"
+      "placeholder": "hal. wala, o ilista ang mga gamot at dosis",
+      "question": "May iniinom ka bang gamot?",
+      "shortHint": "Iwanang blangko kung wala.",
+      "short": "Mga gamot"
     },
     "safety": {
       "label": "Mga konsiderasyon sa kaligtasan",
       "hint": "Anumang dapat malaman ng iyong therapist para mapanatili kang ligtas. Iwanang blangko kung wala.",
-      "placeholder": "hal. wala sa ngayon"
+      "placeholder": "hal. wala sa ngayon",
+      "shortHint": "Iwanang blangko kung wala.",
+      "question": "May dapat bang malaman si {{name}} para mapanatili kang ligtas?",
+      "short": "Kaligtasan"
     },
     "goals": {
       "label": "Ang iyong mga layunin sa therapy",
       "hint": "Ano ang magiging hitsura ng progreso para sa iyo?",
-      "placeholder": "hal. hindi gaanong malula araw-araw, mas maunawaan ang aking mga pattern..."
+      "placeholder": "hal. hindi gaanong malula araw-araw, mas maunawaan ang aking mga pattern...",
+      "question": "Ano ang gusto mong baguhin?",
+      "shortHint": "Ano ang magiging hitsura ng pag-unlad para sa iyo?",
+      "short": "Mga Layunin"
     },
     "consentLabel": "Pumapayag akong tumanggap ng therapy mula kay {{name}} sa pamamagitan ng Theralink at nauunawaan kong ibabahagi sa kanila ang impormasyong ito.",
     "consentRequired": "Pakikumpirma ang iyong pahintulot bago magsumite.",
@@ -3472,9 +3645,41 @@
     "send": "Ipadala kay {{name}}",
     "backStep": "Bumalik",
     "age": {
-      "question": "Ilang taon ka na?"
+      "question": "Ilang taon ka na?",
+      "shortHint": "Nakatutulong kay {{name}} na iangkop ang mga session mo.",
+      "short": "Edad",
+      "label": "Ang edad mo"
     },
-    "heading": "Ang intake form mo"
+    "heading": "Ang intake form mo",
+    "edit": "I-edit",
+    "close": "Isara",
+    "kicker": "Para kay {{name}} · Mga 5 minuto",
+    "questionOf": "Tanong {{n}} sa {{total}}",
+    "optional": "opsyonal",
+    "lastStep": "Huling hakbang",
+    "skip": "Laktawan",
+    "reviewTitle": "Suriin at ipadala",
+    "skipped": "Nilaktawan",
+    "consentShort": "Sumasang-ayon ako sa therapy kasama si {{name}} sa pamamagitan ng Theralink, at sa pagbabahagi ng mga sagot na ito sa kanya.",
+    "presentingRequired": "Pakilarawan muna kung ano ang nagdala sa iyo sa therapy.",
+    "ageInvalid": "Pakilagay ang edad mo bilang numero.",
+    "country": {
+      "label": "Bansa (opsyonal)",
+      "placeholder": "Halimbawa: United Kingdom"
+    },
+    "pronouns": {
+      "label": "Panghalip (opsyonal)",
+      "placeholder": "Halimbawa: she/her"
+    },
+    "availability": {
+      "label": "Kailan ka karaniwang libre? (opsyonal)",
+      "placeholder": "Halimbawa: gabi ng weekday, umaga ng Sabado"
+    },
+    "supportPreference": {
+      "label": "Anong uri ng suporta ang babagay sa iyo? (opsyonal)",
+      "placeholder": "Halimbawa: taong magbibigay ng praktikal na bagay na masusubukan, o taong karaniwang nakikinig."
+    },
+    "unsavedWhat": "ang mga sagot na binago mo sa form na ito"
   },
   "intakeFormCard": {
     "title": "Tulungan ang iyong therapist na makilala ka",
@@ -3537,7 +3742,18 @@
   },
   "rail": {
     "quoteSteady": "Mahalaga ang maliliit at tuloy-tuloy na hakbang. Bumalik kahit kailan mo kailangan.",
-    "last7": "Nakaraang 7 araw"
+    "last7": "Nakaraang 7 araw",
+    "thisWeek": "Ngayong linggo",
+    "steadiness": "Katatagan",
+    "steadinessNote": "Hango sa {{count}} araw na nag-check in ka.",
+    "steadinessEmpty": "Mag-check in sa dalawang magkaibang araw at magsisimulang lumabas dito ang linya ng katatagan mo.",
+    "toolkit": "Mga ehersisyo sa Toolkit",
+    "conversations": "Mga sumusuportang usapan",
+    "library": "Mga resource sa Library",
+    "smallSteps": "Naiipon ang maliliit na hakbang.",
+    "weekCount": "{{count}} araw ng check-in sa ngayon",
+    "checkedIn": "nag-check in",
+    "notCheckedIn": "walang check-in"
   },
   "premiumHome": {
     "focusEyebrow": "Focus ngayong araw",
@@ -3553,31 +3769,182 @@
     "noHomework": "Walang homework sa ngayon. Kapag may ibinahagi ang iyong therapist, lalabas ito rito.",
     "findTherapist": "Maghanap ng therapist",
     "homework": "Homework",
-    "momentsTitle": "Moments"
+    "momentsTitle": "Moments",
+    "seeAllMoments": "Tingnan ang lahat ng Moments",
+    "momentsBody": "Maiikling guided na hakbang para sa mahirap na sandali. Piliin ang pinakamalapit.",
+    "allDoneTitle": "Tapos ka na para sa araw na ito",
+    "restingBody": "Bahagi ng gawain ang pagpapahinga. Handa na bukas ng umaga ang mga bagong hakbang para sa iyo.",
+    "comeBackTomorrow": "Kumpleto na ang araw na ito. Bumalik bukas para sa susunod mong mga hakbang.",
+    "welcomeBack": "Maligayang pagbabalik. Walang streak na kailangang protektahan dito, isang maliit na hakbang lang kapag handa ka na.",
+    "resetBody": "Batay sa check-in mo. Maglaan ng isa o dalawang minuto para sa sarili mo ngayon.",
+    "allDoneTag": "Tapos lahat",
+    "chooseFocusAreas": "Piliin ang mga focus area mo",
+    "seeCompleted": "Tingnan ang mga natapos na hakbang"
   },
   "lookBack": {
-    "month": "Ang iyong buwan sa pagbabalik-tanaw"
+    "month": "Ang iyong buwan sa pagbabalik-tanaw",
+    "title": "Balik-tanaw",
+    "history": "Lahat ng isinulat at ginawa mo",
+    "historyHint": "Mga check-in, sulat, Moments at practice",
+    "saved": "Mga na-save na practice",
+    "savedHint": "Mga ehersisyong natapos at itinabi mo",
+    "memory": "Ang naaalala ni Thera",
+    "memoryHint": "Tingnan, baguhin o burahin",
+    "monthHint": "Kalmadong pagtingin sa nakaraang buwan"
   },
   "weeklyCheckUp": {
     "support": {
-      "emotional": "Makipag-usap kay Thera"
+      "emotional": "Makipag-usap kay Thera",
+      "coping": "Pang-araw-araw na practice",
+      "stress": "Sandaling pag-ground",
+      "sleep": "Mga tunog pantulog",
+      "functioning": "Humanap ng isang panimula"
     },
     "back": "Bumalik",
-    "start": "Magsimula"
+    "start": "Magsimula",
+    "q": {
+      "coping": "Sa tingin mo, gaano mo kahusay na nakayanan?",
+      "emotional": "Sa kabuuan, kumusta ang pakiramdam mo ngayong linggo?",
+      "stress": "Gaano ka na-stress o nabigatan?",
+      "sleep": "Kumusta ang tulog at pahinga mo?",
+      "functioning": "Gaano nakaya ang pang-araw-araw na buhay?"
+    },
+    "savedTitle": "Na-save",
+    "metaTitle": "Lingguhang check-up",
+    "kicker": "Lingguhang check-up",
+    "metaDescription": "Limang mabilis na rating para sa lingguhan mong Wellbeing Score.",
+    "titleA": "Kumusta ang",
+    "titleB": "linggo mo?",
+    "subtitle": "5 mabilis na rating · mga 30 segundo",
+    "youGet": "Makukuha mo",
+    "youGetBody": "Ang Wellbeing Score mo para sa linggo, at ang paghahambing nito sa nakaraan.",
+    "youllRate": "Ire-rate mo ang",
+    "areas": "Pakiramdam · Stress · Tulog · Araw-araw na buhay · Pagharap",
+    "remindTomorrow": "Paalalahanan ako bukas",
+    "stepKicker": "Lingguhang check-up · {{n}} sa {{total}}",
+    "seeScore": "Tingnan ang score ko",
+    "saveFailed": "Hindi ma-save ang check-up mo. Pakisubukang muli.",
+    "thisWeek": "Ngayong linggo",
+    "yourScore": "Ang Wellbeing Score mo",
+    "outOf100": "sa 100",
+    "same": "Kapareho ng nakaraan",
+    "up": "Tumaas ng {{n}} mula noong nakaraan",
+    "down": "Bumaba ng {{n}} mula noong nakaraan",
+    "noScore": "I-rate ang lahat ng lima sa susunod para makakuha ng score. Ang mga nilaktawang sagot ay hindi kailanman binibilang na zero.",
+    "worthKnowing": "Mabuting malaman",
+    "seeProgress": "Tingnan ang progreso mo",
+    "backHome": "Bumalik sa Home",
+    "hardest": {
+      "emotional": "Ang pakiramdam mo ang pinakamababa mong rating ngayong linggo.",
+      "stress": "Ang stress ang pinakamahirap na bahagi mo ngayong linggo.",
+      "sleep": "Ang tulog ang pinakamababa mong rating ngayong linggo.",
+      "functioning": "Ang pang-araw-araw na buhay ang pinakamahirap kayanin ngayong linggo.",
+      "coping": "Ang pagharap ang pinakamababa mong rating ngayong linggo."
+    }
   },
   "shareEarlier": {
-    "title": "Ano ang nakikita ni {{name}}"
+    "title": "Ano ang nakikita ni {{name}}",
+    "body": "Ang mga check-in, sulat at practice na ibinabahagi mo sa Privacy. Mananatiling pribado ang mga entry bago ang Disyembre 2026 maliban kung ibabahagi mo.",
+    "done": "Tapos. Makikita na rin ni {{name}} ang mas luma mong mga entry.",
+    "cta": "Ibahagi ang mas luma kong mga entry",
+    "confirmTitle": "Ibahagi ang mas luma mong mga entry?",
+    "confirmBody": "Makikita ni {{name}} ang mga check-in, sulat at practice mo bago ang Disyembre 2026. Puwede mo pa ring gawing pribado ang isang entry mula sa History, at ang pagdiskonekta ay hinihinto ang lahat ng pagbabahagi.",
+    "cancel": "Panatilihing pribado",
+    "confirm": "Ibahagi",
+    "error": "Hindi gumana. Walang naibahagi. Pakisubukang muli.",
+    "sharedTitle": "Ibinahagi kay {{name}}",
+    "sharedBody": "Ang mga check-in, sulat at practice na ibinabahagi mo sa Privacy.",
+    "sharedBodyNew": "Ang mga check-in, sulat at practice na ibinabahagi mo sa Privacy.",
+    "privateTitle": "Nananatiling pribado",
+    "privateBody": "Anumang in-off mo sa Privacy o ginawang pribado, at mga entry bago ang Disyembre 2026 na hindi mo ibinahagi.",
+    "controlTitle": "Ikaw ang magpapasya",
+    "controlBody": "I-off ang buong uri sa Privacy, o gawing pribado ang isang entry mula sa History.",
+    "openHistory": "Buksan ang History",
+    "nothingEarlier": "Wala kang mas lumang entry na maibabahagi.",
+    "nothingEarlierNew": "Wala kang mas lumang entry na maibabahagi."
   },
   "connectSharing": {
     "rows": {
-      "optional": "Opsyonal"
-    }
+      "optional": "Opsyonal",
+      "historyTitle": "Ibahagi rin ang mas luma kong mga entry",
+      "askTitle": "Wala pang naibabahagi",
+      "askBody": "Pagkatanggap mo, itatanong namin kung ano ang gusto mong ibahagi",
+      "safetyTitle": "Mga alerto sa kaligtasan",
+      "safetyBody": "Kung may isinulat kang nagpapahiwatig na maaaring nasa panganib ka, maaaring sabihan ang therapist mo",
+      "stopTitle": "Huminto anumang oras",
+      "stopBody": "Magdiskonekta at agad na matatapos ang pagbabahagi",
+      "seesTitle": "Nakikita niya ang activity mo",
+      "seesBody": "Mga check-in, sulat at practice",
+      "privateTitle": "Ikaw ang pumipili kung ano ang pribado",
+      "privateBody": "I-off ang mga bagay sa Privacy. Nananatiling pribado ang mga chat kay Thera.",
+      "heading": "Kung tatanggapin mo",
+      "historyBody": "Mga entry bago ang Disyembre 2026. Palitan ito sa ibang pagkakataon sa Ang therapist ko."
+    },
+    "askSees": "Wala sa simula. Kapag nakakonekta ka na, itatanong namin kung ano ang gusto mong ibahagi.",
+    "askNever": "Hindi kailanman ipinapakita ang mga rating mo sa mood at ang mga usapan mo kay Thera. Kung may isinulat kang nagpapahiwatig na maaaring nasa panganib ka, maaaring makatanggap ang therapist mo ng alerto sa kaligtasan.",
+    "title": "Ang makikita ng therapist mo",
+    "sees": "Ang mga check-in, sulat at practice na ibinabahagi mo sa Privacy, kasama ang anumang ibinahagi mo bago kumonekta.",
+    "neverSees": "Anumang in-off mo sa Privacy o ginawang pribado, ang mga numero ng mood mo, at ang mga usapan mo kay Thera.",
+    "stop": "Puwede kang magdiskonekta anumang oras, at agad na hihinto ang pagbabahagi.",
+    "alsoShareHistory": "Ibahagi rin ang mas luma kong mga entry",
+    "alsoShareHistoryHint": "Mananatiling pribado ang mga entry bago ang Disyembre 2026 maliban kung ibabahagi mo. Laging pribado ang mga chat kay Thera."
   },
   "dashboardHeader": {
     "searchSubmit": "Maghanap"
   },
   "momentsAll": {
     "title": "Moments",
-    "titleMoments": "Moments"
+    "titleMoments": "Moments",
+    "back": "Home",
+    "subtitle": "Maikling guided na tulong para sa karaniwang mahihirap na sandali. Hindi ka nag-iisa sa alinman sa mga ito.",
+    "captureTitle": "Mag-capture ng sandali",
+    "captureBody": "Mag-save ng damdamin, naiisip o tagumpay.",
+    "subtitlePlain": "Tulong para sa ngayon mismo. Piliin ang babagay.",
+    "urgent": "Kailangan ng agarang tulong?"
+  },
+  "welcomeFirstStep": {
+    "dismiss": "Isara",
+    "titleNamed": "Maligayang pagdating, {{name}}. Dito ka magsimula.",
+    "title": "Maligayang pagdating. Dito ka magsimula.",
+    "body": "Ginawa namin ang mga hakbang ngayong araw mula sa sinabi mo sa amin. Ilang minuto ang una. Kung may bumibigat sa iyo ngayon, laging nandito ang Pag-usapan ito.",
+    "cta": "Ipakita ang una kong hakbang"
+  },
+  "stepCheck": {
+    "question": "Nakatulong ba ang \"{{title}}\"?",
+    "why": "Hinuhubog ng sagot mo ang susunod mong mga hakbang.",
+    "yes": "Oo, nakatulong",
+    "no": "Hindi masyado",
+    "notNow": "Huwag muna ngayon",
+    "thanks": "Salamat. Isasaalang-alang iyan sa mga hakbang bukas.",
+    "yesShort": "Oo"
+  },
+  "sharingChoice": {
+    "title": "Ano ang makikita ng therapist mo?",
+    "intro": "Nakakonekta ka na, at wala pang naibabahagi. Ang pagbabahagi ay tumutulong sa kanyang maunawaan ang linggo mo. Puwede mo itong baguhin anumang oras sa Privacy.",
+    "legend": "Makikita ng therapist ko ang",
+    "checkIns": "Mga Check-in",
+    "checkInsBody": "Ang naramdaman mo, ang isinulat mo, at ang mga resulta ng check-up mo",
+    "practices": "Mga sulat at practice",
+    "practicesBody": "Ang journal, mga ehersisyo, Moments at mga hakbang na natapos mo",
+    "moments": "Mga na-save na sandali",
+    "momentsBody": "Mga bagay na na-capture mo para maalala",
+    "includeSaved": "Isama ang mga na-save ko na",
+    "includeSavedBody": "Iwanang naka-off para magbahagi lang mula ngayong araw.",
+    "never": "Ang mga rating mo sa mood, stress, tulog at enerhiya at ang mga chat mo kay Thera ay hindi kailanman ipinapakita.",
+    "safety": "Kung may isinulat kang nagpapahiwatig na maaaring nasa panganib ka, maaaring makatanggap ang therapist mo ng alerto sa kaligtasan, kahit pribado ang mga entry mo.",
+    "failed": "Hindi na-save iyon, kaya walang naibabahagi. Pakisubukang muli.",
+    "share": "Ibahagi ang mga tsinek ko",
+    "keepPrivate": "Panatilihing pribado ang lahat",
+    "later": "Mamaya na magpasya",
+    "savedShared": "Na-save ang pinili mo",
+    "savedPrivate": "Mananatiling pribado ang lahat",
+    "savedBody": "Puwede mo itong baguhin anumang oras sa Privacy."
+  },
+  "ratingSteps": {
+    "valueAria": "{{label}}: {{value}} sa 10",
+    "outOfTen": "{{value}} sa 10",
+    "tapToGoOn": "Pindutin ang sagot para magpatuloy",
+    "previous": "Nakaraan",
+    "skip": "Laktawan ito"
   }
 }

@@ -35,6 +35,22 @@
     "hidden_struggles": {
       "title": "Mga nakatagong pakikibaka",
       "subtitle": "Mga bagay na itinago mo sa loob"
+    },
+    "anxiety_and_fear": {
+      "title": "Pagkabalisa at takot",
+      "subtitle": "Ano ang nagpapabalisa sa iyo"
+    },
+    "health_and_body": {
+      "title": "Kalusugan at katawan",
+      "subtitle": "Paano ka naaapektuhan ng katawan mo"
+    },
+    "habits_and_coping": {
+      "title": "Mga gawi at pagharap",
+      "subtitle": "Mga paraan ng pagharap na gusto mong baguhin"
+    },
+    "belonging_and_identity": {
+      "title": "Pagiging kabilang at pagkakakilanlan",
+      "subtitle": "Kung sino ka sa mundo"
     }
   },
   "items": {
@@ -129,6 +145,30 @@
     "alone_in_this": "Pakiramdam ko ay mag-isa ako rito",
     "pretending_im_fine": "Nagkukunwari akong okay lang ako",
     "scared_to_be_judged": "Natatakot akong mahusgahan",
-    "thoughts_that_scare_me": "May mga naiisip akong nakakatakot sa akin"
+    "thoughts_that_scare_me": "May mga naiisip akong nakakatakot sa akin",
+    "panic_attacks": "Nagkaka-panic attack ako",
+    "health_worries": "Masyado akong nag-aalala sa kalusugan ko",
+    "social_situations_anxious": "Nababalisa ako sa mga sitwasyong panlipunan",
+    "on_edge_most_of_time": "Madalas akong hindi mapalagay",
+    "avoid_what_scares_me": "Iniiwasan ko ang mga bagay na kinatatakutan ko",
+    "afraid_something_bad": "Natatakot akong may mangyaring masama",
+    "long_term_illness_or_pain": "May pangmatagalan akong sakit o kirot",
+    "body_working_against_me": "Pakiramdam ko kinakalaban ako ng katawan ko",
+    "recovering_from_illness": "Nagpapagaling ako mula sa sakit o pinsala",
+    "eating_hard_to_manage": "Nahihirapan akong pamahalaan ang pagkain ko",
+    "tired_all_the_time": "Lagi akong pagod",
+    "hormones_affecting_mood": "Naaapektuhan ng hormones o menopause ang mood ko",
+    "drinking_more_than_id_like": "Mas marami ang iniinom kong alak kaysa gusto ko",
+    "cant_stop_scrolling": "Hindi ko matigil ang pag-scroll",
+    "food_to_cope": "Pagkain ang ginagamit ko para makaraos",
+    "habit_to_break": "May nakuha akong gawi na gusto kong itigil",
+    "keep_putting_off": "Lagi kong ipinagpapaliban ang mga bagay",
+    "hurt_myself_when_too_much": "Sinasaktan ko ang sarili ko kapag sobra na ang mga bagay",
+    "dont_belong_anywhere": "Pakiramdam ko wala akong kinabibilangan",
+    "racism_or_discrimination": "Nakaranas ako ng racism o diskriminasyon",
+    "far_from_home": "Malayo ako sa tahanan o pamilya",
+    "might_be_neurodivergent": "Sa tingin ko maaaring neurodivergent ako (ADHD, autism)",
+    "diagnosed_adhd_or_autism": "Na-diagnose ako na may ADHD o autism",
+    "feel_different": "Pakiramdam ko iba ako sa mga tao sa paligid ko"
   }
 }

@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "গাইডেড ট্র্যাক",
+    "title": "আমার প্রোগ্রাম",
     "backToDashboard": "ড্যাশবোর্ড"
   },
   "libraryPage": {
@@ -37,7 +37,9 @@
       "identity-and-meaning": "পরিচয় ও অর্থ",
       "parenting": "পিতৃত্ব/মাতৃত্ব",
       "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating"
+      "body-image-and-eating": "Body image and eating",
+      "neurodivergence": "নিউরোডাইভারজেন্স",
+      "addiction-and-recovery": "আসক্তি ও সেরে ওঠা"
     },
     "themes": {
       "more": "আরও"
@@ -45,7 +47,27 @@
     "commonQuestions": "সাধারণ প্রশ্ন",
     "start": "শুরু",
     "startHere": "এখান থেকে শুরু করুন",
-    "saved": "সংরক্ষিত"
+    "saved": "সংরক্ষিত",
+    "tryAgain": "আবার চেষ্টা করুন",
+    "pickedTitle": "আপনার জন্য বাছাই করা",
+    "pickedChose": "আপনি {{label}} বেছে নিয়েছেন",
+    "pickedSignup": "আপনার সাইন-আপ থেকে",
+    "pickedMoments": "আপনার মুহূর্তগুলো থেকে",
+    "pickedReads": "আপনার জন্য বাছাই করা লেখা",
+    "pickedWrote": "এই সপ্তাহে আপনি {{label}} নিয়ে লিখেছেন",
+    "save": "সংরক্ষণ করুন",
+    "minRead": "পড়তে {{count}} মিনিট",
+    "inShort": "সংক্ষেপে",
+    "lastReviewed": "সর্বশেষ পর্যালোচনা",
+    "tryThisNow": "এখনই চেষ্টা করুন",
+    "couldNotLoad": "এই লেখাটি লোড করা যায়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
+    "relatedReads": "সম্পর্কিত লেখা",
+    "subtitlePlain": "ছোট লেখা ও কোর্স।",
+    "firstWeekKicker": "৭ দিন · ঐচ্ছিক",
+    "weekCourseTitle": "আটকে থাকা থেকে বেরোনোর এক সপ্তাহ",
+    "weekCourseDescription": "সাত দিন ধরে প্রতিদিন একটি প্রশ্ন ও একটি বাস্তব পদক্ষেপ। নিজের গতিতে এগোন।",
+    "searching": "খোঁজা হচ্ছে…",
+    "startHereReads": "শুরু করার মতো লেখা"
   },
   "list": {
     "recommended": "আপনার জন্য প্রস্তাবিত",
@@ -54,7 +76,31 @@
     "modules": "{{count}}টি মডিউল",
     "estimatedTime": "{{minutes}} মিনিট",
     "bug": "সমস্যা জানান",
-    "organisation": "প্রতিষ্ঠান"
+    "organisation": "প্রতিষ্ঠান",
+    "privacySafety": "গোপনীয়তা ও নিরাপত্তা",
+    "helpGroup": "সাহায্য",
+    "therapist": "থেরাপিস্ট",
+    "help": "সাহায্য ও সহায়তা",
+    "dark": "ডার্ক",
+    "system": "স্বয়ংক্রিয়",
+    "light": "লাইট",
+    "large": "বড়",
+    "small": "ছোট",
+    "normal": "স্বাভাবিক",
+    "appearance": "চেহারা ও লেখার আকার",
+    "tone": "Thera কীভাবে কথা বলে",
+    "suggestions": "ব্যক্তিগত পরামর্শ",
+    "privacy": "গোপনীয়তা ও ডেটা",
+    "location": "অবস্থান ও টাইমজোন",
+    "delete": "অ্যাকাউন্ট মুছুন",
+    "subtitle": "Theralink আপনার মতো করে সাজান।",
+    "yourApp": "আপনার অ্যাপ",
+    "appearanceShort": "চেহারা",
+    "textSize": "লেখার আকার",
+    "yourCare": "আপনার যত্ন",
+    "therapistValue": "যুক্ত হোন বা আমন্ত্রণ জানান",
+    "organisationValue": "কোড দিয়ে যোগ দিন",
+    "feedback": "ফিডব্যাক পাঠান"
   },
   "module": {
     "complete": "মডিউল সম্পন্ন করুন",
@@ -148,7 +194,10 @@
     "breatheIn": "শ্বাস নিন...",
     "hold": "ধরে রাখুন...",
     "breatheOut": "শ্বাস ছাড়ুন...",
-    "noPressure": "কোনো চাপ নেই। যেকোনো সময় বন্ধ করুন।"
+    "noPressure": "কোনো চাপ নেই। যেকোনো সময় বন্ধ করুন।",
+    "finish": "শেষ করুন",
+    "stepOf": "{{total}}টির মধ্যে ধাপ {{current}}",
+    "nextStep": "পরের ধাপ"
   },
   "lessonCard": {
     "audioIssueTitle": "অডিও প্লেব্যাক সমস্যা",
@@ -161,7 +210,8 @@
     "ariaPlayAudio": "এই পাঠের জন্য অডিও চালান",
     "exerciseLabel": "অনুশীলন",
     "purposeLabel": "উদ্দেশ্য: {{purpose}}",
-    "instructionsLabel": "নির্দেশনা"
+    "instructionsLabel": "নির্দেশনা",
+    "optionalPractice": "ঐচ্ছিক অনুশীলন"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -189,7 +239,8 @@
     "listen": "শুনুন",
     "ttsWhyThisHappens": "এটি কেন ঘটে।",
     "ttsWhatToDo": "কী করবেন।",
-    "ttsLowEnergyPrefix": "আজ ভারী মনে হলে, এটি এখনও গণনা করে: {{option}}"
+    "ttsLowEnergyPrefix": "আজ ভারী মনে হলে, এটি এখনও গণনা করে: {{option}}",
+    "references": "তথ্যসূত্র ও আরও পড়ার বিষয়"
   },
   "moduleFeedback": {
     "question": "আজ এটি কি সাহায্য করেছে?",
@@ -204,7 +255,9 @@
     "trackLessonProgress": "{{trackName}} · পাঠ {{current}}/{{total}}",
     "practiceWithGuidance": "গাইডেন্সের সাথে অনুশীলন করুন (২ মিনিট)",
     "completed": "সম্পন্ন হয়েছে",
-    "markAsComplete": "সম্পন্ন বলে চিহ্নিত করুন"
+    "markAsComplete": "সম্পন্ন বলে চিহ্নিত করুন",
+    "completeAndContinue": "মডিউল সম্পন্ন করে এগিয়ে যান",
+    "finishLessonsFirst": "এই মডিউল শেষ করতে প্রতিটি পাঠ পড়ুন।"
   },
   "outcomeStatement": {
     "position": {

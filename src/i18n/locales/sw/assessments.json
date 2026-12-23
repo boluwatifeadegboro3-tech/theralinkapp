@@ -52,7 +52,10 @@
     "yourResponses": "Majibu Yako",
     "notAvailable": "Hayupatikani",
     "disclaimerLabel": "Tahadhari:",
-    "disclaimerText": "Zana hii ya uchunguzi si chombo cha utambuzi wa ugonjwa. Matokeo yanapaswa kujadiliwa na mtoa huduma za afya aliyehitimu kwa tathmini sahihi na mapendekezo ya matibabu."
+    "disclaimerText": "Zana hii ya uchunguzi si chombo cha utambuzi wa ugonjwa. Matokeo yanapaswa kujadiliwa na mtoa huduma za afya aliyehitimu kwa tathmini sahihi na mapendekezo ya matibabu.",
+    "selfHarmTitle": "Ulituambia umekuwa na mawazo ya kujiumiza",
+    "selfHarmBody": "Asante kwa kusema ukweli. Unastahili msaada katika hili, haijalishi alama yako inasema nini. Tafadhali zungumza na mtu leo. Ikiwa huenda ukayatekeleza mawazo haya, piga simu kwa huduma za dharura sasa.",
+    "selfHarmPlan": "Fungua msaada wa dharura na mpango wangu wa kukabiliana na dharura"
   },
   "reminder": {
     "title": "Ukumbusho wa Tathmini",
@@ -134,7 +137,11 @@
       "who5": "Kielezo cha Ustawi cha WHO (WHO Wellbeing Index). Ustawi chanya wa kisaikolojia",
       "dass21": "DASS-21. Vipimo vidogo vitatu vilivyothibitishwa katika tathmini moja kamili"
     },
-    "back": "Rudi"
+    "back": "Rudi",
+    "titlePlain": "Tathmini",
+    "introPlain2": "Maswali machache ya kuona unavyoendelea.",
+    "pastResults": "Matokeo ya awali",
+    "lastResult": "Ya mwisho: {{result}}"
   },
   "clinicalInfo": {
     "phq9": {
@@ -154,7 +161,7 @@
     },
     "dass21": {
       "name": "DASS-21",
-      "fullName": "Vipimo vya Sonona, Wasiwasi na Msongo (maswali 21)",
+      "fullName": "Vipimo vya Msongo wa Mawazo, Wasiwasi na Msongo (maswali 21)",
       "description": "Inapima msongo wa mawazo, wasiwasi, na msongo katika vipimo vidogo vitatu vilivyothibitishwa"
     }
   },

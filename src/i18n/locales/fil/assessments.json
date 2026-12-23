@@ -52,7 +52,10 @@
     "yourResponses": "Ang Iyong mga Sagot",
     "notAvailable": "N/A",
     "disclaimerLabel": "Paalala:",
-    "disclaimerText": "Ang screening tool na ito ay hindi instrumento para sa diagnosis. Dapat talakayin ang mga resulta sa isang kwalipikadong healthcare provider para sa wastong pagsusuri at mga rekomendasyon sa paggamot."
+    "disclaimerText": "Ang screening tool na ito ay hindi instrumento para sa diagnosis. Dapat talakayin ang mga resulta sa isang kwalipikadong healthcare provider para sa wastong pagsusuri at mga rekomendasyon sa paggamot.",
+    "selfHarmTitle": "Sinabi mo sa amin na naisip mong saktan ang sarili mo",
+    "selfHarmBody": "Salamat sa pagiging tapat. Karapat-dapat kang suportahan dito, anuman ang sabihin ng score mo. Pakiusap, makipag-usap sa isang tao ngayong araw. Kung maaaring kumilos ka ayon sa mga kaisipang ito, tumawag sa mga serbisyong pang-emergency ngayon.",
+    "selfHarmPlan": "Buksan ang tulong sa krisis at ang plano ko sa pagharap sa krisis"
   },
   "reminder": {
     "title": "Paalala sa Pagtatasa",
@@ -134,7 +137,11 @@
       "who5": "WHO Wellbeing Index. Positibong sikolohikal na kagalingan",
       "dass21": "DASS-21. Tatlong validated na subscale sa iisang komprehensibong pagtatasa"
     },
-    "back": "Bumalik"
+    "back": "Bumalik",
+    "titlePlain": "Mga Check-up",
+    "introPlain2": "Ilang tanong para makita kung kumusta ka.",
+    "pastResults": "Mga nakaraang resulta",
+    "lastResult": "Huli: {{result}}"
   },
   "clinicalInfo": {
     "phq9": {

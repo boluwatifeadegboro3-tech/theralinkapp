@@ -96,7 +96,11 @@
     },
     "noMatch": "இதற்குப் பொருந்தும் திறன் இன்னும் இல்லை.",
     "clearSearch": "தேடலை அழி",
-    "start": "தொடக்கம்"
+    "start": "தொடக்கம்",
+    "progressOf": "{{count}} / {{total}}",
+    "minutes": "{{count}} நிமி.",
+    "learned": "கற்றவை",
+    "practiseToday": "இன்று பயிற்சி செய்"
   },
   "toasts": {
     "practiceLoggedTitle": "பயிற்சி பதிவுசெய்யப்பட்டது!",

@@ -90,7 +90,27 @@
     "section13Intro": "Ikiwa una maswali kuhusu sera hii au data yako:",
     "section13Email": "Barua pepe: <1>info@theralinkapp.me</1>",
     "section13Location": "Eneo: Uingereza",
-    "section8TherapistTitle": "Mtaalamu wako"
+    "section8TherapistTitle": "Mtaalamu wako",
+    "section8Ai": "Watoa huduma za AI, wanaofikiwa kupitia Lovable AI Gateway: Google (Gemini) na OpenAI. Hupokea sehemu za kujisajili kwako, mazungumzo na maandishi mengine zinazohitajika kuandika jibu, tafakari au muhtasari, na rekodi za sauti unapochagua kuzungumza. Theralink haitumii maudhui yako kufundisha AI, na Lovable inaeleza kwamba mikataba yake inawazuia watoa huduma hawa kuyatumia kwa mafunzo au kuyahifadhi",
+    "section2WellbeingTitle": "E. Taarifa za Ustawi na Tiba",
+    "section2WellbeingCheckups": "Majibu na matokeo ya tathmini (madodoso) unazokamilisha",
+    "section2WellbeingVoice": "Unachosema, ukichagua kuzungumza badala ya kuandika, na maandishi yanayotokana nacho",
+    "section2WellbeingPlan": "Mpango wako wa kukabiliana na dharura, pamoja na majina na nambari za watu unaowaongeza humo",
+    "section2WellbeingIntake": "Majibu ya fomu ya ujio unayotuma unapoomba kuunganishwa na mtaalamu",
+    "section2WellbeingTherapy": "Ikiwa una mtaalamu hapa: ujumbe, nyakati za vipindi, mada, mazoezi, malengo na maelezo ambayo mtaalamu wako huweka",
+    "section2WellbeingPayments": "Rekodi za malipo. Maelezo ya kadi hushughulikiwa na Stripe na hayahifadhiwi na Theralink",
+    "section2WellbeingSpecial": "Sehemu kubwa ya hii ni taarifa kuhusu afya yako, ambayo ina ulinzi wa ziada kisheria.",
+    "section8TherapistIntro": "Ukiunganishwa na mtaalamu kwenye Theralink, anaweza kuona yafuatayo. Hakuna mtu anayeyaona kama mtaalamu wako isipokuwa mmeunganishwa.",
+    "section8TherapistShared": "Kujisajili, Nyakati, maandishi na mazoezi unayochagua kushiriki. Baada ya kuunganishwa tunakuuliza cha kushiriki, na hakuna kinachoshirikiwa hadi ujibu. Unaweza kujumuisha ulichohifadhi awali, kubadilisha chaguo lako wakati wowote kwenye mipangilio yako ya faragha, au kufanya ingizo moja kuwa la faragha. Ikiwa mlikuwa mmeunganishwa kabla hatujaanza kuuliza, ushirikishaji wako ulibaki ulivyokuwa",
+    "section8TherapistIntake": "Fomu yako ya ujio, ujumbe, mada za vipindi, na mazoezi na malengo mnayofanyia kazi pamoja",
+    "section8TherapistCheckups": "Matokeo ya tathmini unazokamilisha ikiwa unashiriki kujisajili kwako, na hatua za mpango unazomaliza ikiwa unashiriki mazoezi yako",
+    "section8TherapistSafety": "Tahadhari za usalama, kwa mfano wakati jambo unaloandika linaashiria kwamba huenda uko hatarini. Hizi zinaweza kuonyeshwa kwake hata kama hukushiriki ingizo hilo",
+    "section8TherapistSummary": "Muhtasari wa muda wako tangu kipindi cha mwisho, ulioandikwa kwa AI kutokana na taarifa zilizo hapo juu. Unaweza kuuzima kwenye Mipangilio",
+    "section8TherapistRatings": "Muhtasari wa kipindi haujumuishi kamwe alama zako za hisia, msongo, usingizi au nguvu. Mtaalamu wako anawajibika kwa maelezo anayoweka kukuhusu.",
+    "section8OthersTitle": "Kampuni zinazotusaidia kuendesha Theralink",
+    "section8Payments": "Stripe, kupokea malipo ya usajili na vipindi",
+    "section8Email": "Resend, kutuma barua pepe",
+    "section8Video": "Whereby, kwa vipindi vya video. Ikiwa mtaalamu wako ameunganisha Zoom au Google Calendar, wakati wa kipindi na dokezo lolote aliloongeza kwenye miadi hutumwa huko"
   },
   "terms": {
     "brandName": "Theralink",
@@ -258,7 +278,8 @@
         "likelihood": "Kati",
         "impact": "Kati",
         "mitigation1": "Hakuna mafunzo kwenye data ya mtumiaji",
-        "mitigation2": "Maombi yanapitishwa kupitia Lovable AI Gateway chini ya SCCs"
+        "mitigation2": "Maombi yanapitishwa kupitia Lovable AI Gateway chini ya SCCs",
+        "mitigation3": "Vipengele vya AI vinaweza kuzimwa kwenye Mipangilio na vinaelezwa kwa lugha rahisi"
       },
       "risk5": {
         "risk": "Matumizi mabaya ya jukwaa kwa msaada wa dharura",
@@ -667,7 +688,8 @@
       "intro": "Theralink inatumia aina zifuatazo za wasindikaji wadogo:",
       "bullet1": "Miundombinu ya upangishaji wa wingu (uhifadhi wa data na uchakataji)",
       "bullet2": "Huduma za uthibitisho (uthibitisho wa utambulisho)",
-      "notice": "Mdhibiti atajulishwa kuhusu mabadiliko yoyote kwa wasindikaji wadogo kwa <1>taarifa ya siku 30</1>."
+      "notice": "Mdhibiti atajulishwa kuhusu mabadiliko yoyote kwa wasindikaji wadogo kwa <1>taarifa ya siku 30</1>.",
+      "bullet3": "Watoa huduma za AI, kwa muhtasari wa vipindi na rasimu (Google na OpenAI, kupitia Lovable AI Gateway)"
     },
     "section6": {
       "title": "6. Taarifa ya Uvujaji wa Data",
@@ -740,7 +762,8 @@
       "section10Title": "10. Mawasiliano",
       "section10Line1": "Maswali ya Ulinzi wa Data: info@theralinkapp.me",
       "section10Line2": "Eneo: Uingereza",
-      "footerLine": "Theralink. Mkataba wa Uchakataji wa Data. Ukurasa {{page}} wa {{total}}"
+      "footerLine": "Theralink. Mkataba wa Uchakataji wa Data. Ukurasa {{page}} wa {{total}}",
+      "section5Bullet3": "• Watoa huduma za AI, kwa muhtasari wa vipindi na rasimu (Google na OpenAI, kupitia Lovable AI Gateway)"
     }
   },
   "therapistAgreement": {
@@ -918,7 +941,8 @@
       "a": "Hapana. Hatuwahi kuuza au kukodisha taarifa za kibinafsi, na hatushiriki data na watangazaji au wauzaji wa uundaji wa wasifu."
     },
     "faq5": {
-      "q": "Je, AI inaweza kusoma taarifa yangu?"
+      "q": "Je, AI inaweza kusoma taarifa yangu?",
+      "a": "Vipengele vya AI huchakata tu maudhui yanayohitajika kutengeneza ulichoomba, kama tafakari au muhtasari. Theralink haitumii maudhui yako ya afya ya akili kufundisha AI. Lovable, inayotoa muunganisho wetu wa AI, inaeleza kwamba mikataba yake inawazuia watoa huduma za AI kufanya mafunzo kwa maudhui haya au kuyahifadhi."
     },
     "faq6": {
       "q": "Akaunti yangu inalindwaje?",
@@ -943,7 +967,9 @@
     "headerTitle": "Jinsi Theralink inavyotumia AI",
     "introBanner": "Muhtasari wa lugha rahisi wa mahali AI ipo kwenye Theralink, inafanya nini, haifanyi nini, na maudhui ya mteja yanapoenda hasa.",
     "section1": {
-      "title": "AI inafanya nini"
+      "title": "AI inafanya nini",
+      "item1": "<1>Muhtasari kwa mtaalamu wako kabla ya kipindi.</1> Ikiwa tu utaacha muhtasari wa AI wa mtaalamu ukiwa umewashwa kwenye Mipangilio. Mtaalamu wako anapouomba, AI huelezea muda wako tangu kipindi cha mwisho, siku baada ya siku, kutokana na ulichoshiriki, mada na mazoezi yako, tahadhari zozote za usalama na maelezo ya mtaalamu wako mwenyewe. Alama zako za hisia, msongo, usingizi na nguvu hazitumiwi.",
+      "item2": "<1>Msaada ndani ya programu.</1> Tafakari baada ya kujisajili, mapendekezo, ufahamu, muhtasari wa kila wiki, mazungumzo na mwenzi \"Thera\", na rasimu za maelezo na majibu kwa wataalamu. Vingi hufanya kazi wewe au mtaalamu wako mnapotumia kipengele. Baadhi, kama ufahamu, huandaliwa kwa ajili yako wakati vipengele vya AI vimewashwa."
     },
     "section2": {
       "title": "Uchunguzi wa hatari haufanywi na AI",
@@ -953,7 +979,11 @@
     },
     "section3": {
       "title": "Maudhui ya mteja yanaenda wapi",
-      "item3": "Maudhui ya kujisajili, jarida, na tafakari ya awali yanahifadhiwa kwenye hifadhidata ya Theralink, yamesimbwa yakiwa yamehifadhiwa, na usalama wa kiwango cha safu ili mtumiaji pekee (na mtaalamu wake pale aliunganika wazi) anaweza kuyasoma."
+      "item3": "Maudhui ya kujisajili, jarida, na tafakari ya awali yanahifadhiwa kwenye hifadhidata ya Theralink, yamesimbwa yakiwa yamehifadhiwa, na usalama wa kiwango cha safu ili mtumiaji pekee (na mtaalamu wake pale aliunganika wazi) anaweza kuyasoma.",
+      "item1": "Maombi ya AI hupitia <1>Lovable AI Gateway</1>. Kutoka hapo hutumwa kwa <3>Google (Gemini) au OpenAI</3>. Rekodi za sauti hutumwa kwa OpenAI ili zigeuzwe kuwa maandishi. ElevenLabs husoma masomo kwa sauti na hupokea maandishi ya somo tu, si chochote ulichoandika.",
+      "item2": "Theralink haitumii maudhui yako kufundisha modeli yoyote. Lovable inaeleza kwamba mikataba yake inawazuia watoa huduma wake wa AI kufanya mafunzo kwa maudhui haya au kuyahifadhi.",
+      "item4": "<1>Ujumbe wa moja kwa moja</1> kati ya mteja na mtaalamu huhifadhiwa, hukaguliwa bila AI kwa maneno ya dharura, na huonyeshwa kwa mtaalamu. <3>Hutumwa kwa AI tu mtaalamu anapoomba msaada wa kuandaa rasimu ya jibu</3>.",
+      "item5": "<1>Maandishi ya jarida na mazoezi</1> yanaweza kutumiwa na vipengele vya AI wakati AI imewashwa, kwa mfano kuandaa ufahamu wako. Zima vipengele vya AI kwenye Mipangilio na hayatatumwa."
     },
     "section4": {
       "title": "AI haifanyi nini"
@@ -966,7 +996,8 @@
       "item5": "Kubadilisha huduma za dharura",
       "item6": "Kushiriki taarifa za faragha na watumiaji wengine",
       "item7": "Kutathmini au kupima hatari ya kujiua au kujidhuru",
-      "item8": "Kutuma ujumbe kwa wateja kwa niaba ya mtaalamu"
+      "item8": "Kutuma ujumbe kwa wateja kwa niaba ya mtaalamu",
+      "item9": "Kuweka kumbukumbu kukuhusu ukizima kumbukumbu ya AI kwenye Mipangilio"
     },
     "section5": {
       "title": "Uangalizi wa binadamu",
@@ -1034,7 +1065,7 @@
       "bullet2": "<1>Uthibitisho wa hatua mbili (TOTP):</1> Unapatikana kwa kila akaunti kutoka sehemu ya usalama ya ukurasa wa Wasifu. Inapendekezwa sana kwa akaunti yoyote inayoshikilia data ya mteja.",
       "bullet3": "<1>Hakuna kujisajili bila utambulisho.</1> Barua pepe na nenosiri, au kuingia kwa Google.",
       "bullet4": "<1>Udhibiti wa kipindi:</1> Unaweza kutoka kwenye vifaa vingine vyote wakati wowote kutoka sehemu ya usalama ya ukurasa wako wa Wasifu.",
-      "bullet5": "<1>Kushiriki na mtaalamu:</1> Kila kitu unachoandika ni cha faragha kwako hadi uunganishe mtaalamu. Unapokubali mtaalamu, kujisajili kwako kunaonekana kwa mtaalamu huyo ili wawe na muktadha tangu mwanzo. Maandishi ya jarida na tafakari zinabaki za faragha isipokuwa uzishiriki moja baada ya nyingine, na kusimamisha muunganiko kunasimamisha kushiriki.",
+      "bullet5": "<1>Kushiriki na mtaalamu:</1> Kila unachoandika ni faragha yako hadi uchague kukishiriki. Baada ya kuunganishwa na mtaalamu, tunakuuliza anachoweza kuona, na hakuna kinachoshirikiwa hadi ujibu. Unaweza kubadilisha hili wakati wowote kwenye Faragha, kuweka ingizo moja moja faragha, na kusimamisha ushirikishaji wote kwa kukatisha muunganiko. Ikiwa jambo unaloandika linaashiria kwamba huenda uko hatarini, mtaalamu wako anaweza kupata tahadhari ya usalama.",
       "bullet6": "<1>Uhifadhi wa akaunti isiyo hai:</1> Akaunti zisizo hai kwa miezi 24 zinafutwa kwa upole, na kipindi cha neema cha siku 30 kabla ya kuondolewa kabisa. Wateja wanatumwa barua pepe kabla ya hatua zote mbili."
     },
     "section7": {
@@ -1044,7 +1075,8 @@
     "section8": {
       "title": "Tusiyofanya kamwe",
       "bullet1": "Hatuuzi au kukodisha data yoyote ya kibinafsi.",
-      "bullet3": "Hatushiriki data na watangazaji au wauzaji wa uchambuzi wanaojenga wasifu za mtumiaji."
+      "bullet3": "Hatushiriki data na watangazaji au wauzaji wa uchambuzi wanaojenga wasifu za mtumiaji.",
+      "bullet2": "Theralink haitumii maudhui ya afya ya akili (tafakari, majarida, mazungumzo) kufundisha modeli za AI. Lovable, inayotoa muunganisho wetu wa AI, inaeleza kwamba mikataba yake inawazuia watoa huduma za AI kufanya mafunzo kwa maudhui hayo au kuyahifadhi."
     },
     "section9": {
       "title": "Haki zako",
@@ -1071,7 +1103,23 @@
       "row2Purpose": "Utoaji wa barua pepe za shughuli na uthibitisho",
       "row2Region": "EU / US (SCCs zipo)",
       "row3Name": "Stripe",
-      "row3Region": "EU / US (SCCs zipo)"
+      "row3Region": "EU / US (SCCs zipo)",
+      "row3Purpose": "Malipo ya usajili na vipindi vya tiba, pamoja na barua pepe ya mtu anayelipa",
+      "row4Name": "Lovable AI Gateway (Google Gemini na OpenAI)",
+      "row4Purpose": "Majibu ya AI, tafakari na muhtasari wa vipindi, na kugeuza sauti kuwa maandishi",
+      "row4Region": "EU / Marekani",
+      "row8Region": "EU / Marekani",
+      "row5Name": "Whereby",
+      "row5Purpose": "Vipindi vya video",
+      "row5Region": "EEA",
+      "row6Name": "Zoom na Google Calendar",
+      "row6Purpose": "Ikiwa tu mtaalamu ameziunganisha: wakati wa kipindi na dokezo la miadi",
+      "row6Region": "Marekani",
+      "row7Region": "Marekani",
+      "row7Name": "ElevenLabs",
+      "row7Purpose": "Kusoma masomo kwa sauti. Hupokea maandishi ya somo tu",
+      "row8Name": "Google",
+      "row8Purpose": "Kuingia kwa Google ukichagua hivyo, na fonti ambazo programu hupakia"
     },
     "section11": {
       "title": "Ikiwa jambo litaharibika",
@@ -1102,6 +1150,13 @@
     "dangerLead": "Uko hatarini sasa hivi?",
     "dangerLink": "Pata msaada sasa",
     "privacy": "Sera ya Faragha",
-    "back": "Rudi"
+    "back": "Rudi",
+    "trust": "Kituo cha Uaminifu",
+    "crumb": "Kisheria",
+    "kicker": "Kisheria",
+    "onThisPage": "Kwenye ukurasa huu",
+    "questions": "Una maswali?",
+    "alsoSee": "Tazama pia:",
+    "terms": "Masharti ya Matumizi"
   }
 }

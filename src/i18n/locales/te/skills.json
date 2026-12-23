@@ -95,7 +95,12 @@
       "social": "వ్యక్తులు"
     },
     "noMatch": "దానికి సరిపోయే నైపుణ్యం ఇంకా లేదు.",
-    "clearSearch": "శోధనను క్లియర్ చేయండి"
+    "clearSearch": "శోధనను క్లియర్ చేయండి",
+    "start": "ప్రారంభించండి",
+    "progressOf": "{{total}}లో {{count}}",
+    "minutes": "{{count}} నిమి",
+    "learned": "నేర్చుకున్నవి",
+    "practiseToday": "ఈరోజు సాధన చేయండి"
   },
   "toasts": {
     "practiceLoggedTitle": "సాధన నమోదు చేయబడింది!",
