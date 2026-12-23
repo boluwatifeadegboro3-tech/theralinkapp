@@ -274,7 +274,8 @@
     "upgradeNow": "Gbagoo Ugbu A",
     "needMoreThanSeats": "Ị chọrọ karịa oche {{count}}?",
     "contactEnterpriseTeam": "Kpọtụrụ otu enterprise anyị maka ọnụ ahịa na ngwọta ahaziri",
-    "contactUs": "Kpọtụrụ Anyị"
+    "contactUs": "Kpọtụrụ Anyị",
+    "seatsCountPlain": "Oche {{count}}"
   },
   "orgDashboard": {
     "activeMembers": "Ndị Otu Na-arụ Ọrụ",
@@ -292,7 +293,8 @@
     "modulesCompleted": "Ngalaba emezuru",
     "assessmentCompletion": "Imezu nyocha",
     "privacyNotice": "Nkwuputa Nzuzo",
-    "privacyNoticeBody": "Data niile a na-egosi ebe a ezukọtara ma ezoro aha. Data onye otu nke ọ bụla adịghị egosi ndị nchịkwa otu. Ndị otu na-achịkwa ntọala nzuzo nke ha ma nwere ike ịghara isonye na nyocha ezukọtara mgbe ọ bụla."
+    "privacyNoticeBody": "Data niile a na-egosi ebe a ezukọtara ma ezoro aha. Data onye otu nke ọ bụla adịghị egosi ndị nchịkwa otu. Ndị otu na-achịkwa ntọala nzuzo nke ha ma nwere ike ịghara isonye na nyocha ezukọtara mgbe ọ bụla.",
+    "lessonsFinished": "Nkuzi Emezuru"
   },
   "orgMemberList": {
     "title": "Ndị Otu",
@@ -317,7 +319,8 @@
     "roleUpdatedDesc": "Onye otu bụzi {{role}}.",
     "roleAdmin": "onye nchịkwa",
     "roleMember": "onye otu izugbe",
-    "updateRoleFailedDesc": "Enweghị ike imelite ọrụ."
+    "updateRoleFailedDesc": "Enweghị ike imelite ọrụ.",
+    "joinedShort": "Esonyere {{date}}"
   },
   "enterprisePage": {
     "enterpriseShort": "Enterprise",
@@ -387,7 +390,8 @@
     "failedToStartCheckout": "Enweghị ike ịmalite nlele ụgwọ.",
     "welcomeTitle": "Nnọọ!",
     "joinedOrgDesc": "Ị sonyela n'otu ahụ.",
-    "failedToJoinOrg": "Enweghị ike isonye n'otu."
+    "failedToJoinOrg": "Enweghị ike isonye n'otu.",
+    "forOrganisations": "Maka ụlọ ọrụ"
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "Enwebeghị ndị otu zuru oke maka nghọta otu",
@@ -444,5 +448,10 @@
       "body": "Ntinye aka {{checkIns}} na ngalaba {{modules}} emezuru izu a. na-egosi na ndị ọrụ na-etinye uche n'ahụike uche."
     },
     "footerDisclaimer": "Data niile ezukọtara ma ezoro aha. Ndekọ onye ọ bụla adịghị ekekọrịta ya."
+  },
+  "orgInsights": {
+    "activeThisWeek": "Na-arụ ọrụ izu a",
+    "lessonsThisWeek": "Nkuzi Emezuru",
+    "teamActive": "{{pct}}% na-arụ ọrụ"
   }
 }

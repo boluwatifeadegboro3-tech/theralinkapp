@@ -136,6 +136,9 @@
             "title": "กิจวัตรก่อนนอน",
             "description": "เช็กลิสต์ช่วงเย็นสั้น ๆ ที่ช่วยให้ร่างกายเตรียมพร้อมสำหรับการนอน",
             "time": "3 นาที"
+          },
+          "relapse-plan": {
+            "title": "แผนป้องกันการกลับเป็นซ้ำ"
           }
         }
       },
@@ -351,6 +354,12 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "เสียงดังหรือแสงจ้าเกินไป"
+          },
+          "cant-sleep-settle": {
+            "title": "เตรียมพร้อมเข้านอน"
           }
         }
       },

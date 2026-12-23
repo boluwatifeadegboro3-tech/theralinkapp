@@ -1094,5 +1094,12 @@
     "reasonPlaceholder": "காரணம் (விருப்பத்தேர்வு)",
     "cancel": "ரத்து செய்",
     "removeConfirm": "அகற்று"
+  },
+  "adminConsole": {
+    "intake": "வாடிக்கையாளர் சேர்க்கைச் செயல்முறை",
+    "nav": {
+      "profileChanges": "சுயவிவர மாற்றங்கள்",
+      "supportTickets": "ஆதரவுக் கோரிக்கைகள்"
+    }
   }
 }

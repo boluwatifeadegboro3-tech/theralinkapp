@@ -1094,5 +1094,12 @@
     "reasonPlaceholder": "Årsag (valgfrit)",
     "cancel": "Annullér",
     "removeConfirm": "Fjern"
+  },
+  "adminConsole": {
+    "intake": "Klientindtagspipeline",
+    "nav": {
+      "profileChanges": "Profilændringer",
+      "supportTickets": "Supportsager"
+    }
   }
 }

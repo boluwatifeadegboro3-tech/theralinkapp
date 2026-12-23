@@ -28,7 +28,7 @@ export function SavedWorkCard() {
       <button
         type="button"
         onClick={() => navigate(lead.route)}
-        className="group relative flex h-32 w-full overflow-hidden rounded-3xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2"
+        className="on-photo group relative flex h-32 w-full overflow-hidden rounded-3xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2"
       >
         {img && <img src={img} alt="" width={800} height={400} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />}
         <span className="absolute inset-0 bg-gradient-to-r from-foreground/80 via-foreground/45 to-transparent" aria-hidden="true" />

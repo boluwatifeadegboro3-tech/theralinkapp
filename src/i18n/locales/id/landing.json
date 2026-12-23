@@ -540,7 +540,10 @@
       }
     },
     "finalHeading": "Bawa Theralink ke organisasi Anda",
-    "finalBody": "Theralink bukan layanan darurat. Anggota selalu ditunjukkan jalur bantuan darurat setempat."
+    "finalBody": "Theralink bukan layanan darurat. Anggota selalu ditunjukkan jalur bantuan darurat setempat.",
+    "v2": {
+      "step2Title": "Undang orang-orang Anda"
+    }
   },
   "photoShowcase": {
     "client": {
@@ -581,5 +584,14 @@
         "body": "Profil publik agar klien baru dapat menemukan Anda."
       }
     }
+  },
+  "clientLanding": {
+    "forTherapists": "Saya terapis",
+    "forOrganisations": "Untuk organisasi",
+    "orgsTitle": "Untuk organisasi",
+    "endTitle": "Anda tidak perlu"
+  },
+  "therapistLanding": {
+    "trust1": "Privat dan aman"
   }
 }

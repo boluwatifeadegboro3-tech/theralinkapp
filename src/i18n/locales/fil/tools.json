@@ -136,6 +136,9 @@
             "title": "Paghahanda sa pagtulog",
             "description": "Isang maikling checklist sa gabi para tulungang kumalma ang iyong katawan para matulog",
             "time": "3 min"
+          },
+          "relapse-plan": {
+            "title": "Plano sa pag-iwas sa relapse"
           }
         }
       },

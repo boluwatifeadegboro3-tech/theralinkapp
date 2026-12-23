@@ -29,7 +29,8 @@
     "reflections": "Reflections",
     "progress": "進展",
     "history": "歷史",
-    "getHelpNow": "立即獲取幫助"
+    "getHelpNow": "立即獲取幫助",
+    "talkToThera": "聊一聊"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "切換治療師詳情",
@@ -101,7 +102,12 @@
     "requestReschedule": "請求改期",
     "reschedulingSession": "正在為您 {{date}} 的會談改期——請在下方選擇新時間。",
     "cancelReschedule": "取消",
-    "loadErrorDescription": "載入您與治療師的連線資訊時出現問題。請重試。"
+    "loadErrorDescription": "載入您與治療師的連線資訊時出現問題。請重試。",
+    "cancelSession": "取消療程",
+    "doneHeading": "完成",
+    "requestPanel": {
+      "kicker": "申請療程"
+    }
   },
   "actions": {
     "save": "儲存",
@@ -306,6 +312,12 @@
     "progress": {
       "title": "進展與洞察",
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
+    },
+    "therapistConsole": {
+      "title": "治療師控制檯"
+    },
+    "eveningRitual": {
+      "title": "夜間放鬆"
     }
   },
   "contactPage": {
@@ -317,7 +329,12 @@
       "title": "聯絡我們",
       "description": "對 Theralink 有疑問嗎？聯絡我們的團隊——我們通常會在一個工作日內回覆。"
     },
-    "openTicket": "提交支援工單"
+    "openTicket": "提交支援工單",
+    "dangerLead": "現在有危險嗎？",
+    "quick": {
+      "orgsTitle": "面向機構"
+    },
+    "dangerLink": "立即獲取幫助"
   },
   "unsubscribePage": {
     "title": "取消訂閱 Theralink 郵件",
@@ -430,6 +447,18 @@
     "meta": {
       "title": "應用指南",
       "description": "Theralink 全部功能的完整指南：治療工具、引導式課程、Thera AI、專業支援、進展等。"
+    },
+    "v2": {
+      "crisisPrompt": "現在有危險嗎？",
+      "crisisLink": "立即獲取幫助",
+      "items": {
+        "getHelp": {
+          "title": "立即獲取幫助"
+        },
+        "findTherapist": {
+          "title": "尋找治療師"
+        }
+      }
     }
   },
   "becomeTherapistPage": {
@@ -829,5 +858,12 @@
     "again": "再做一次",
     "disclaimer": "Theralink 不是緊急服務。如果你可能傷害自己或他人，",
     "disclaimerLink": "請立即尋求緊急幫助"
+  },
+  "smartSearch": {
+    "crisisBody": "如果你可能不安全，隨時都有真人可以立即提供協助。",
+    "getHelp": "立即獲取幫助"
+  },
+  "selfHarmHelpNote": {
+    "link": "立即獲取幫助"
   }
 }

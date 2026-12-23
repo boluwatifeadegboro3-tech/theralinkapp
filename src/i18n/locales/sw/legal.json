@@ -89,7 +89,8 @@
     "section13Title": "13. Mawasiliano",
     "section13Intro": "Ikiwa una maswali kuhusu sera hii au data yako:",
     "section13Email": "Barua pepe: <1>info@theralinkapp.me</1>",
-    "section13Location": "Eneo: Uingereza"
+    "section13Location": "Eneo: Uingereza",
+    "section8TherapistTitle": "Mtaalamu wako"
   },
   "terms": {
     "brandName": "Theralink",
@@ -1096,5 +1097,10 @@
       "title": "Unahitaji msaada?",
       "body": "Una maswali kuhusu faragha au usalama? Wasiliana nasi kwa <1>info@theralinkapp.me</1>. Unaweza pia kusoma <2>Maswali ya Usalama</2>."
     }
+  },
+  "legalPage": {
+    "dangerLead": "Uko hatarini sasa hivi?",
+    "dangerLink": "Pata msaada sasa",
+    "privacy": "Sera ya Faragha"
   }
 }

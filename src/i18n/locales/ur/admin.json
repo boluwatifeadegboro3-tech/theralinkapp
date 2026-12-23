@@ -1094,5 +1094,12 @@
     "reasonPlaceholder": "وجہ (ایچھک)",
     "cancel": "منسوخ کریں",
     "removeConfirm": "ہٹائیں"
+  },
+  "adminConsole": {
+    "intake": "کلائنٹ ان ٹیک پائپ لائن",
+    "nav": {
+      "profileChanges": "پروفائل تبدیلیاں",
+      "supportTickets": "سپورٹ ٹکٹس"
+    }
   }
 }

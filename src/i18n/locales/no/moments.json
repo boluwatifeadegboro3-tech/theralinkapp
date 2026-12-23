@@ -93,7 +93,11 @@
       "low": "da jeg følte meg nedfor",
       "lonely": "da jeg følte meg ensom",
       "panicky": "da jeg fikk panikk"
-    }
+    },
+    "notSafe": "Jeg er ikke trygg",
+    "notSafeSub": "Få hjelp nå fra mennesker som kan hjelpe i dag",
+    "sameCard": "Omtrent det samme",
+    "howAreYouNowTitle": "Hvordan har du det nå?"
   },
   "actions": {
     "spiralling": {
@@ -409,6 +413,24 @@
         "label": "Snakk med Thera",
         "body": "Hold ut med noen til det passerer."
       }
+    },
+    "racing_heart": {
+      "coldWater": {
+        "label": "Kaldt vann i ansiktet eller på håndleddene"
+      },
+      "tryGrounding": {
+        "body": "Sanser, én om gangen."
+      }
+    },
+    "restless": {
+      "tryGrounding": {
+        "body": "Sanser, én om gangen."
+      }
+    },
+    "sensory_overload": {
+      "tryGrounding": {
+        "body": "Sanser, én om gangen."
+      }
     }
   },
   "anxious": {
@@ -432,7 +454,9 @@
     "tryGrounding": "Prøv jording",
     "talkToThera": "Snakk med Thera",
     "done": "Du sakket det ned et hakk.",
-    "howItWorks": "Navngi hva som sirkler, avgjør om det trenger deg akkurat nå eller kan vente, pust deretter saktere i noen runder. Angst letter ofte når tanken har et sted å gå."
+    "howItWorks": "Navngi hva som sirkler, avgjør om det trenger deg akkurat nå eller kan vente, pust deretter saktere i noen runder. Angst letter ofte når tanken har et sted å gå.",
+    "privateLine": "Privat for deg.",
+    "tryGroundingInstead": "Prøv jording i stedet"
   },
   "numb": {
     "headingPlain": "Nummenhet er beskyttelse.",
@@ -542,7 +566,8 @@
       "stepDefault": "Drikk et glass vann, gjør deretter den ene tingen som allerede er foran deg.",
       "why": "Lite er nok akkurat nå."
     },
-    "howItWorks": "Et sakte, rolig åndedrett først, i takt med at sirkelen vokser og krymper. Ingen tenking nødvendig. Deretter avlaster du det som tynger deg og vi hjelper deg å velge bare én ting å starte med."
+    "howItWorks": "Et sakte, rolig åndedrett først, i takt med at sirkelen vokser og krymper. Ingen tenking nødvendig. Deretter avlaster du det som tynger deg og vi hjelper deg å velge bare én ting å starte med.",
+    "resumeTitle": "Jeg er overveldet"
   },
   "spiralling": {
     "heading": "La oss sakke dette ned sammen",
@@ -555,7 +580,8 @@
     "talkToThera": "Snakk med Thera",
     "done": "Det er {{target}} runder.",
     "doneBody": "Legg merke til skuldrene dine. Legg merke til kjeven din.",
-    "howItWorks": "Dette er 4-7-8-pusting. Pust inn i 4, hold i 7, pust ut i 8. Det lange utpustet senker hjertefrekvensen din og forteller kroppen din at det er trygt å stoppe å spirale."
+    "howItWorks": "Dette er 4-7-8-pusting. Pust inn i 4, hold i 7, pust ut i 8. Det lange utpustet senker hjertefrekvensen din og forteller kroppen din at det er trygt å stoppe å spirale.",
+    "line": "Ingenting å bestemme. Bare følg sirkelen."
   },
   "grief": {
     "heading": "Sorg kommer i bølger, ikke stadier",
@@ -732,5 +758,21 @@
     "needGrounding": "Jeg trenger jording",
     "done": "Bølgen vil passere. Det gjør den alltid.",
     "howItWorks": "Panikk er en kroppstilstand, ikke et tankeproblem. Disse tre jobber direkte med kroppen: kjøl ned, føl føttene dine på jorden, pust deretter saktere, i den rekkefølgen."
+  },
+  "newMoments": {
+    "skipStep": "Hopp over dette steget",
+    "breatheIn": "Pust inn",
+    "breatheOut": "Pust ut",
+    "next": "Neste",
+    "somethingElse": "Noe annet"
+  },
+  "racing_heart": {
+    "step2Body": "Inn i 4. Ut i 8. Gjenta til bølgen passerer."
+  },
+  "self_doubt": {
+    "finish": "det er nok for nå"
+  },
+  "makeOwn": {
+    "getHelp": "Få hjelp nå"
   }
 }

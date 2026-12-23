@@ -387,6 +387,46 @@
     "progress": {
       "title": "Progress & Insights",
       "description": "View mood trends, check in consistency, and personalised insights from your daily reflections. Your private wellness progress over time."
+    },
+    "memory": {
+      "title": "Your memory",
+      "description": "What Theralink remembers about you."
+    },
+    "myTherapist": {
+      "title": "Your therapist",
+      "description": "Your sessions, messages and care plan."
+    },
+    "focusAreas": {
+      "title": "Focus areas",
+      "description": "Choose what you would like help with."
+    },
+    "focusSteps": {
+      "title": "Today's steps",
+      "description": "Short steps made for you each day."
+    },
+    "reflect": {
+      "title": "Write it out",
+      "description": "A quiet place to write."
+    },
+    "therapistConsole": {
+      "title": "Therapist console",
+      "description": "Your clients, sessions and messages."
+    },
+    "therapistClient": {
+      "title": "Client",
+      "description": "A client record in your therapist console."
+    },
+    "connections": {
+      "title": "Connections",
+      "description": "The people you are connected with."
+    },
+    "eveningRitual": {
+      "title": "Evening wind-down",
+      "description": "A short way to close the day."
+    },
+    "therapistProfile": {
+      "title": "Therapist profile",
+      "description": "Read about a therapist and how they work."
     }
   },
   "contactPage": {

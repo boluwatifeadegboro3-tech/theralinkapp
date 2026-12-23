@@ -237,7 +237,27 @@
       "Suis chaque consigne à mesure qu'elle apparaît, des pieds jusqu'au front.",
       "Remarque et relâche simplement la tension là où on te le dit — rien à écrire ni à toucher.",
       "Ça avance tout seul après chaque court minuteur."
-    ]
+    ],
+    "v2": {
+      "inDanger": "En danger en ce moment ?",
+      "notSafe": "Je ne suis pas en sécurité",
+      "notSafeSub": "Obtenir de l'aide maintenant, auprès de personnes qui peuvent aider aujourd'hui",
+      "howNow": "Comment vous sentez-vous maintenant ?",
+      "calmer": "Plus calme",
+      "same": "À peu près pareil",
+      "stillBad": "Toujours mal",
+      "forFour": "lentement, pendant 4",
+      "forSix": "lentement, pendant 6",
+      "breatheIn": "Inspirez",
+      "breatheOut": "Expirez",
+      "stillBadSub": "En parler avec Thera",
+      "next": "Suivant",
+      "done": "Fait",
+      "pause": "Faire une pause",
+      "resume": "Reprendre",
+      "getHelpNow": "Obtenir de l'aide maintenant"
+    },
+    "stepOf": "Étape {{current}} sur {{total}}"
   },
   "analysis.fallbackOpening": "Je t'entends. Il faut du courage pour partager ce qui se passe à l'intérieur. Travaillons cela ensemble. qu'est-ce qui te semble le plus accablant en ce moment ?",
   "analysis.fallbackReply1": "Ça a l'air vraiment lourd. Quand tu seras prêt(e), j'aimerais en savoir plus.",

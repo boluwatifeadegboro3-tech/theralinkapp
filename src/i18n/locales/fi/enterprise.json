@@ -274,7 +274,8 @@
     "upgradeNow": "Päivitä nyt",
     "needMoreThanSeats": "Tarvitsetko enemmän kuin {{count}} paikkaa?",
     "contactEnterpriseTeam": "Ota yhteyttä yritystiimiimme saadaksesi räätälöityä hinnoittelua ja ratkaisuja",
-    "contactUs": "Ota yhteyttä"
+    "contactUs": "Ota yhteyttä",
+    "seatsCountPlain": "{{count}} paikkaa"
   },
   "orgDashboard": {
     "activeMembers": "Aktiiviset jäsenet",
@@ -292,7 +293,8 @@
     "modulesCompleted": "Suoritetut osiot",
     "assessmentCompletion": "Arviointien suorittaminen",
     "privacyNotice": "Tietosuojailmoitus",
-    "privacyNoticeBody": "Kaikki tässä näkyvät tiedot ovat yhdistettyjä ja anonymisoituja. Yksittäisten jäsenten tiedot eivät koskaan näy organisaation ylläpitäjille. Jäsenet hallitsevat omia tietosuoja-asetuksiaan ja voivat kieltäytyä kokonaisanalytiikasta milloin tahansa."
+    "privacyNoticeBody": "Kaikki tässä näkyvät tiedot ovat yhdistettyjä ja anonymisoituja. Yksittäisten jäsenten tiedot eivät koskaan näy organisaation ylläpitäjille. Jäsenet hallitsevat omia tietosuoja-asetuksiaan ja voivat kieltäytyä kokonaisanalytiikasta milloin tahansa.",
+    "lessonsFinished": "Suoritetut oppitunnit"
   },
   "orgMemberList": {
     "title": "Organisaation jäsenet",
@@ -317,7 +319,8 @@
     "roleUpdatedDesc": "Jäsen on nyt {{role}}.",
     "roleAdmin": "ylläpitäjä",
     "roleMember": "tavallinen jäsen",
-    "updateRoleFailedDesc": "Roolin päivittäminen epäonnistui."
+    "updateRoleFailedDesc": "Roolin päivittäminen epäonnistui.",
+    "joinedShort": "Liittyi {{date}}"
   },
   "enterprisePage": {
     "enterpriseShort": "Enterprise",
@@ -387,7 +390,8 @@
     "failedToStartCheckout": "Kassalle siirtyminen epäonnistui.",
     "welcomeTitle": "Tervetuloa!",
     "joinedOrgDesc": "Olet liittynyt organisaatioon.",
-    "failedToJoinOrg": "Organisaatioon liittyminen epäonnistui."
+    "failedToJoinOrg": "Organisaatioon liittyminen epäonnistui.",
+    "forOrganisations": "Organisaatioille"
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "Ei tarpeeksi jäseniä vielä tiiminäkemyksiä varten",
@@ -444,5 +448,10 @@
       "body": "{{checkIns}} tilannekatsausta ja {{modules}} suoritettua osiota tällä viikolla. osoittaa aktiivista työntekijöiden panostusta mielenterveyteen."
     },
     "footerDisclaimer": "Kaikki tiedot ovat yhdistettyjä ja anonymisoituja. Yksittäisiä tietueita ei jaeta koskaan."
+  },
+  "orgInsights": {
+    "activeThisWeek": "Aktiivisia tällä viikolla",
+    "lessonsThisWeek": "Suoritetut oppitunnit",
+    "teamActive": "{{pct}} % aktiivisia"
   }
 }

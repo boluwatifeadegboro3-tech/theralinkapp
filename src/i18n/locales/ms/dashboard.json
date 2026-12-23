@@ -820,7 +820,8 @@
       "setLongerGoal": "Tetapkan matlamat jangka panjang",
       "forMorning": "Untuk pagi ini",
       "forAfternoon": "Untuk tengah hari ini",
-      "forEvening": "Untuk petang ini"
+      "forEvening": "Untuk petang ini",
+      "next": "Seterusnya"
     }
   },
   "checkInFlow": {
@@ -1173,6 +1174,9 @@
       "thinking": "Sebentar…",
       "placeholder": "Katakan sebanyak atau sesedikit yang anda mahu…",
       "finish": "Itu sahaja buat masa ini"
+    },
+    "ratings": {
+      "functioningLow": "Tidak boleh diurus"
     }
   },
   "progress": {
@@ -1738,6 +1742,9 @@
         "title": "Antara sesi",
         "body": "Kerja rumah yang dikongsi oleh ahli terapi anda dan sesi anda yang seterusnya ditunjukkan di sini, supaya tiada apa-apa yang tercicir antara janji temu.",
         "actionLabel": "Buka ahli terapi saya"
+      },
+      "alwaysHere": {
+        "cta": "Selesai"
       }
     },
     "therapist": {
@@ -2489,7 +2496,9 @@
     "completed": "Selesai",
     "steadySteps": "Langkah yang stabil",
     "yourFocus": "Fokus anda (pelan jangka panjang anda): {{label}}",
-    "seeGoalProgress": "Lihat kemajuan matlamat anda →"
+    "seeGoalProgress": "Lihat kemajuan matlamat anda →",
+    "donePrefix": "Selesai",
+    "next": "Seterusnya"
   },
   "activityPage": {
     "title": "Aktiviti & Rentetan",
@@ -2839,7 +2848,13 @@
     "today": "Hari ini",
     "yourSupport": "Sokongan anda",
     "explore": "Terokai",
-    "crisisTileDesc": "Sokongan segera"
+    "crisisTileDesc": "Sokongan segera",
+    "dangerLead": "Dalam bahaya sekarang?",
+    "notEmergency": "Theralink tidak dipantau dan bukan perkhidmatan kecemasan. Jika anda dalam bahaya, hubungi nombor kecemasan tempatan anda.",
+    "letItOut": {
+      "talk": "Bincangkannya"
+    },
+    "dangerLink": "Dapatkan bantuan sekarang"
   },
   "savedWork": {
     "categoryPrefix": "Alat terapeutik",
@@ -3408,7 +3423,8 @@
     "presentingConcerns": {
       "label": "Apakah yang membawa anda ke terapi?",
       "hint": "Kebimbangan, simptom atau situasi yang anda mahu bantuan.",
-      "placeholder": "cth. kebimbangan yang semakin memuncak sejak beberapa bulan, sukar tidur..."
+      "placeholder": "cth. kebimbangan yang semakin memuncak sejak beberapa bulan, sukar tidur...",
+      "question": "Apakah yang membawa anda ke terapi?"
     },
     "relevantHistory": {
       "label": "Latar belakang berkaitan",
@@ -3436,7 +3452,9 @@
     "saving": "Menghantar…",
     "submittedTitle": "Borang pengambilan dihantar",
     "submittedDesc": "Ahli terapi anda kini boleh melihat ini sebelum sesi anda yang seterusnya.",
-    "saveError": "Tidak dapat menyimpan borang pengambilan anda. Sila cuba lagi."
+    "saveError": "Tidak dapat menyimpan borang pengambilan anda. Sila cuba lagi.",
+    "next": "Seterusnya",
+    "send": "Hantar kepada {{name}}"
   },
   "intakeFormCard": {
     "title": "Bantu ahli terapi anda mengenali anda",
@@ -3514,5 +3532,13 @@
     "noHomework": "Tiada kerja rumah buat masa ini. Apabila ahli terapi anda berkongsi sesuatu, ia akan muncul di sini.",
     "findTherapist": "Cari ahli terapi",
     "homework": "Kerja rumah"
+  },
+  "lookBack": {
+    "month": "Ulasan bulanan anda"
+  },
+  "weeklyCheckUp": {
+    "support": {
+      "emotional": "Bercakap dengan Thera"
+    }
   }
 }

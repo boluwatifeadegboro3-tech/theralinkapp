@@ -1,3 +1,4 @@
+import { toCountryCode } from '@/lib/crisisDirectory';
 import { useState } from 'react';
 import { ExternalLink, ChevronDown, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -226,10 +227,22 @@ export function guessDirectoryRegion(): string {
   return 'global';
 }
 
+const REGION_FOR_COUNTRY: Record<string, string> = {
+  GB: 'uk', US: 'us', CA: 'ca', AU: 'au', NZ: 'au', IE: 'ie',
+  DE: 'eu', FR: 'eu', ES: 'eu', IT: 'eu', NL: 'eu', BE: 'eu', AT: 'eu', PT: 'eu', SE: 'eu', DK: 'eu', FI: 'eu', PL: 'eu', GR: 'eu',
+};
+
+/** The country someone told us beats the browser language: many people in the UK browse in US English. */
+export function directoryRegionFor(country?: string | null): string {
+  const code = toCountryCode(country);
+  return code ? REGION_FOR_COUNTRY[code] ?? 'global' : guessDirectoryRegion();
+}
+
 /** One region's directories as a short list of rows; other regions sit behind "Other countries". */
-export function CompactDirectories() {
+export function CompactDirectories({ country }: { country?: string | null }) {
   const { t } = useTranslation('findSupport');
-  const [region, setRegion] = useState(guessDirectoryRegion);
+  const [picked, setRegion] = useState<string | null>(null);
+  const region = picked ?? directoryRegionFor(country);
   const [showOthers, setShowOthers] = useState(false);
   const current = WORLD_DIRECTORIES.find((r) => r.id === region) ?? WORLD_DIRECTORIES[0];
   return (

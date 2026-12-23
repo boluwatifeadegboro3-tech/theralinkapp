@@ -207,7 +207,8 @@
     "engagementLow": "کم",
     "clientFallback": "کلائنٹ",
     "external": "بیرونی",
-    "assignExercise": "مشق تفویض کریں"
+    "assignExercise": "مشق تفویض کریں",
+    "lastCheckInAgo": "{{time}} چیک ان کیا"
   },
   "clientDetail": {
     "openWorkspace": "ورک اسپیس",
@@ -313,6 +314,10 @@
         "safety": "حفاظتی تحفظات",
         "goals": "تھراپی کے مقاصد"
       }
+    },
+    "notesAndPlan": "ورک اسپیس",
+    "panel": {
+      "assignExercise": "مشق تفویض کریں"
     }
   },
   "invitationsPage": {
@@ -332,7 +337,8 @@
       "declined": "مسترد شدہ",
       "expired": "ختم شدہ",
       "cancelled": "منسوخ شدہ"
-    }
+    },
+    "kicker": "آپ کا معالج"
   },
   "invitationPage": {
     "pageTitle": "معالج کی دعوت · Theralink",
@@ -686,7 +692,10 @@
       "markComplete": "مکمل نشان زد کریں",
       "completeAndNotes": "مکمل کریں اور نوٹس شامل کریں"
     },
-    "exportSummary": "خلاصہ ایکسپورٹ کریں"
+    "exportSummary": "خلاصہ ایکسپورٹ کریں",
+    "sections": {
+      "copingPlanHint": "مشکل لمحات کے لیے"
+    }
   },
   "availability": {
     "title": "ہفتہ وار دستیابی",
@@ -876,7 +885,10 @@
     "subheading": "اپنی پوری کلائنٹ لسٹ میں عکاسی، اسائنمنٹس اور مصروفیت کو ٹریک کریں۔",
     "recentAssignments": "حالیہ اسائنمنٹس",
     "noAssignments": "ابھی تک کوئی اسائنمنٹ نہیں۔",
-    "clientFallback": "کلائنٹ"
+    "clientFallback": "کلائنٹ",
+    "status": {
+      "done": "مکمل"
+    }
   },
   "boundariesCard": {
     "heading": "حدود اور سیشنز کے درمیان کا ماڈل",
@@ -1014,7 +1026,9 @@
     "lastActivityLine": "{{reason}} · آخری سرگرمی {{time}}",
     "view": "دیکھیں",
     "chatAria": "{{name}} کے ساتھ چیٹ کریں",
-    "showLess": "کم دکھائیں"
+    "showLess": "کم دکھائیں",
+    "tagLowEngagement": "کم مصروفیت",
+    "noCheckInsYet": "ابھی تک کوئی چیک ان ڈیٹا دستیاب نہیں۔"
   },
   "credentialReverificationBanner": {
     "title": "اسناد کی دوبارہ تصدیق جاری ہے",
@@ -1252,7 +1266,8 @@
     ],
     "copyLink": "لنک کاپی کریں",
     "linkCopied": "لنک کاپی ہو گیا",
-    "linkCopiedBody": "آپ کا کلائنٹ سائن ان کرنے کے فوراً بعد یہ مشق کھول سکتا ہے۔"
+    "linkCopiedBody": "آپ کا کلائنٹ سائن ان کرنے کے فوراً بعد یہ مشق کھول سکتا ہے۔",
+    "previewFrom": "آپ کے معالج سے"
   },
   "therapistAdminView": {
     "title": "ایڈمن",
@@ -1605,7 +1620,9 @@
       "warm": "گرمجوش",
       "direct": "براہ راست",
       "playful": "خوش طبع"
-    }
+    },
+    "accepting": "نئے کلائنٹس قبول کر رہے ہیں",
+    "notAccepting": "نئے کلائنٹس نہیں لے رہے"
   },
   "therapistRequestsView": {
     "title": "جواب درکار درخواستیں",
@@ -1667,7 +1684,8 @@
     "saveFailedTitle": "خرابی",
     "saveFailedDesc": "پروفائل محفوظ کرنے میں ناکام۔",
     "savedTitle": "محفوظ ہو گیا",
-    "savedDesc": "پروفائل کامیابی سے اپ ڈیٹ ہو گئی۔"
+    "savedDesc": "پروفائل کامیابی سے اپ ڈیٹ ہو گئی۔",
+    "deleteAccount": "اکاؤنٹ حذف کریں"
   },
   "therapistSidebar": {
     "groups": {
@@ -2879,15 +2897,24 @@
   "flagConcernDialog": {
     "eyebrow": "کلینیکل تشویش",
     "title": "{{name}} کے بارے میں تشویش کی نشاندہی کریں",
-    "description": "بیان کریں کہ آپ کو کس بات کی تشویش ہے۔ یہ سسٹم سے دریافت شدہ الرٹس کے ساتھ جائزہ لیا جانے والا ایک خطرے کا نشان بناتا ہے — یہ {{name}} کو براہ راست مطلع نہیں کرتا۔",
+    "description": "یہ آپ کی یاد دہانی کے لیے {{name}} کے ریکارڈ پر ایک حفاظتی نشان لگاتا ہے۔ {{name}} اسے نہیں دیکھ سکتے۔ Theralink میں کوئی اس پر کارروائی نہیں کرے گا، اس لیے اگر کوئی خطرے میں ہو سکتا ہے تو خود قدم اٹھائیں۔",
     "noteLabel": "آپ کو کس بات کی تشویش ہے؟",
     "notePlaceholder": "مثلاً کلائنٹ نے ناامیدی محسوس کرنے کی بات کی اور ان منصوبوں سے پیچھے ہٹ گیا جن کا وہ انتظار کر رہے تھے…",
     "cancel": "منسوخ کریں",
     "submit": "تشویش کی نشاندہی کریں",
     "sending": "نشان زد کیا جا رہا ہے…",
     "successTitle": "تشویش نشان زد کر دی گئی",
-    "successDesc": "{{name}} کے بارے میں آپ کا نوٹ جائزے کے لیے ایک خطرے کے نشان کے طور پر ریکارڈ کر دیا گیا ہے۔",
+    "successDesc": "نشان {{name}} کے ریکارڈ پر لگ گیا ہے۔ Theralink میں کوئی اس پر کارروائی نہیں کرے گا، اس لیے اگلا قدم خود اٹھائیں۔",
     "errorTitle": "تشویش نشان زد نہیں ہو سکی",
     "errorDesc": "براہ کرم دوبارہ کوشش کریں۔ اگر یہ جاری رہے تو معاونت سے رابطہ کریں۔"
+  },
+  "therapistSaved": {
+    "statusDone": "مکمل"
+  },
+  "therapistRow": {
+    "notTaking": "نئے کلائنٹس نہیں لے رہے"
+  },
+  "practiceSuggestions": {
+    "done": "مکمل"
   }
 }

@@ -266,7 +266,9 @@
       "shout": "Shout: Hantar teks HELLO ke 85258",
       "international": "Antarabangsa: lawati /get-help",
       "viewAllResources": "Lihat Semua Sumber Krisis",
-      "continueAnyway": "Teruskan bersembang dengan Thera juga"
+      "continueAnyway": "Teruskan bersembang dengan Thera juga",
+      "notMonitored": "Tiada sesiapa di Theralink memantau perbualan ini, dan tiada sesiapa akan menghubungi anda. Sila hubungi salah satu daripada ini sekarang. Mereka orang yang boleh membantu.",
+      "therapistNote": "Jika anda teruskan, ahli terapi anda akan menerima nota ringkas bahawa anda mungkin sedang bergelut. Mereka mungkin hanya melihatnya selepas beberapa jam atau hari."
     },
     "notCrisisNote": "Thera bukan perkhidmatan krisis.",
     "getHelpLink": "Dapatkan bantuan sekarang"
@@ -279,5 +281,11 @@
       "Saya cuma perlu meluahkan",
       "Temani saya sebentar"
     ]
+  },
+  "crisisWatch": {
+    "body": "Sebahagian daripada yang anda tulis kedengaran sangat berat. Anda tidak perlu menanggungnya seorang diri: seseorang boleh bercakap dengan anda sekarang."
+  },
+  "remembered": {
+    "ask": "Bagaimana ia berjalan?"
   }
 }

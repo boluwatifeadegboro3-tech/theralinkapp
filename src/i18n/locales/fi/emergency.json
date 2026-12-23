@@ -237,7 +237,27 @@
     "takeAMoment": "Ota hetki aikaa. Olet tässä. Olet kunnossa.",
     "tryAnotherExercise": "Kokeile toista harjoitusta",
     "feelingBetter": "Oloni on parempi",
-    "stillStrugglingTalk": "Yhä vaikeaa? Puhu se läpi"
+    "stillStrugglingTalk": "Yhä vaikeaa? Puhu se läpi",
+    "v2": {
+      "inDanger": "Oletko vaarassa juuri nyt?",
+      "notSafe": "En ole turvassa",
+      "notSafeSub": "Hae apua nyt ihmisiltä, jotka voivat auttaa tänään",
+      "howNow": "Miltä sinusta tuntuu nyt?",
+      "calmer": "Rauhallisempi",
+      "same": "Suunnilleen sama",
+      "stillBad": "Yhä paha olo",
+      "forFour": "hitaasti, laske 4",
+      "forSix": "hitaasti, laske 6",
+      "breatheIn": "Hengitä sisään",
+      "breatheOut": "Hengitä ulos",
+      "stillBadSub": "Käy se läpi Theran kanssa",
+      "next": "Seuraava",
+      "done": "Valmis",
+      "pause": "Keskeytä",
+      "resume": "Jatka",
+      "getHelpNow": "Hae apua nyt"
+    },
+    "stepOf": "Vaihe {{current}}/{{total}}"
   },
   "analysis.fallbackOpening": "Kuulen sinua. Vaatii rohkeutta jakaa, mitä sisälläsi tapahtuu. Käydään tätä läpi yhdessä. mikä tuntuu juuri nyt kaikkein kuormittavimmalta?",
   "analysis.fallbackReply1": "Se kuulostaa todella raskaalta. Kun olet valmis, haluaisin kuulla siitä enemmän.",

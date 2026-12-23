@@ -1,3 +1,5 @@
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 import { CarePlanTab } from '@/components/client/CarePlanTab';
 import { readFunctionError } from '@/lib/functionError';
 import { InviteMyTherapistCard } from '@/components/invite/InviteMyTherapistCard';
@@ -81,6 +83,7 @@ interface AvailabilitySlot {
 }
 
 export default function MyTherapist() {
+  usePageMeta(PAGE_META.myTherapist);
   const { user } = useAuth();
   const navigate = useNavigate();
   const { t } = useTranslation('common');

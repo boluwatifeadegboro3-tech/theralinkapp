@@ -492,7 +492,8 @@
       "forAfternoon": "لهذا الظهيرة",
       "forEvening": "لهذا المساء",
       "goalStepsNoteOne": "خطوة واحدة من خطوات اليوم تُحتسب أيضًا لتركيزك: {{label}}. عرض تقدمك ←",
-      "goalStepsNoteOther": "{{count}} من خطوات اليوم تُحتسب أيضًا لتركيزك: {{label}}. عرض تقدمك ←"
+      "goalStepsNoteOther": "{{count}} من خطوات اليوم تُحتسب أيضًا لتركيزك: {{label}}. عرض تقدمك ←",
+      "next": "التالي"
     }
   },
   "checkInFlow": {
@@ -845,6 +846,9 @@
       "thinking": "لحظة واحدة…",
       "placeholder": "قل بقدر ما تشاء…",
       "finish": "هذا كل شيء الآن"
+    },
+    "ratings": {
+      "functioningLow": "غير قابل للتحكم"
     }
   },
   "progress": {
@@ -1407,6 +1411,12 @@
         "title": "Reminders are off",
         "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
         "actionLabel": "Open notification settings"
+      },
+      "betweenSessions": {
+        "actionLabel": "افتح معالجي"
+      },
+      "alwaysHere": {
+        "cta": "اكتملت"
       }
     },
     "therapist": {
@@ -2432,7 +2442,9 @@
     "completed": "مكتمل",
     "steadySteps": "خطوات ثابتة",
     "yourFocus": "تركيزك (خطتك الأطول): {{label}}",
-    "seeGoalProgress": "عرض تقدم هدفك ←"
+    "seeGoalProgress": "عرض تقدم هدفك ←",
+    "donePrefix": "اكتملت",
+    "next": "التالي"
   },
   "activityPage": {
     "title": "النشاط والسلسلة",
@@ -2742,7 +2754,13 @@
     "today": "اليوم",
     "yourSupport": "دعمك",
     "explore": "استكشاف",
-    "crisisTileDesc": "دعم فوري"
+    "crisisTileDesc": "دعم فوري",
+    "dangerLead": "هل أنت في خطر الآن؟",
+    "notEmergency": "لا تخضع Theralink للمراقبة وليست خدمة طوارئ. إذا كنت في خطر، فاتصل برقم الطوارئ المحلي.",
+    "letItOut": {
+      "talk": "التحدث عن الأمر"
+    },
+    "dangerLink": "احصل على المساعدة الآن"
   },
   "savedWork": {
     "categoryPrefix": "الأدوات العلاجية",
@@ -3405,7 +3423,8 @@
     "presentingConcerns": {
       "label": "ما الذي يجلبك إلى العلاج؟",
       "hint": "المخاوف أو الأعراض أو المواقف التي تريد المساعدة فيها.",
-      "placeholder": "مثل: قلق يتزايد منذ بضعة أشهر، صعوبة في النوم..."
+      "placeholder": "مثل: قلق يتزايد منذ بضعة أشهر، صعوبة في النوم...",
+      "question": "ما الذي يجلبك إلى العلاج؟"
     },
     "relevantHistory": {
       "label": "التاريخ ذو الصلة",
@@ -3433,7 +3452,9 @@
     "saving": "جارٍ الإرسال…",
     "submittedTitle": "تم إرسال نموذج الاستقبال",
     "submittedDesc": "يمكن لمعالجك الآن رؤية هذا قبل جلستك التالية.",
-    "saveError": "تعذر حفظ نموذج الاستقبال. حاول مرة أخرى."
+    "saveError": "تعذر حفظ نموذج الاستقبال. حاول مرة أخرى.",
+    "next": "التالي",
+    "send": "إرسال إلى {{name}}"
   },
   "intakeFormCard": {
     "title": "ساعد معالجك على التعرف عليك",
@@ -3496,5 +3517,13 @@
   },
   "rail": {
     "quoteSteady": "الخطوات الصغيرة الثابتة مهمة. عد متى احتجت."
+  },
+  "lookBack": {
+    "month": "مراجعة شهرك"
+  },
+  "weeklyCheckUp": {
+    "support": {
+      "emotional": "تحدث مع Thera"
+    }
   }
 }

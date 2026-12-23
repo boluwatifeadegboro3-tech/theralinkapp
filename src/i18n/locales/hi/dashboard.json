@@ -493,7 +493,8 @@
       "forAfternoon": "आज दोपहर के लिए",
       "forEvening": "आज शाम के लिए",
       "goalStepsNoteOne": "आज का 1 कदम आपके फोकस में भी गिना जाता है: {{label}}। अपनी प्रगति देखें →",
-      "goalStepsNoteOther": "आज के {{count}} कदम आपके फोकस में भी गिने जाते हैं: {{label}}। अपनी प्रगति देखें →"
+      "goalStepsNoteOther": "आज के {{count}} कदम आपके फोकस में भी गिने जाते हैं: {{label}}। अपनी प्रगति देखें →",
+      "next": "अगला"
     }
   },
   "checkInFlow": {
@@ -846,6 +847,9 @@
       "thinking": "एक पल…",
       "placeholder": "जितना चाहें उतना कहें…",
       "finish": "फिलहाल बस इतना ही"
+    },
+    "ratings": {
+      "functioningLow": "संभाला नहीं जा सकता"
     }
   },
   "progress": {
@@ -1408,6 +1412,12 @@
         "title": "Reminders are off",
         "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
         "actionLabel": "Open notification settings"
+      },
+      "betweenSessions": {
+        "actionLabel": "मेरा थेरेपिस्ट खोलें"
+      },
+      "alwaysHere": {
+        "cta": "पूरा हुआ"
       }
     },
     "therapist": {
@@ -1773,7 +1783,13 @@
     "today": "आज",
     "yourSupport": "आपका सहयोग",
     "explore": "एक्सप्लोर करें",
-    "crisisTileDesc": "तुरंत सहायता"
+    "crisisTileDesc": "तुरंत सहायता",
+    "dangerLead": "क्या आप अभी खतरे में हैं?",
+    "notEmergency": "Theralink पर कोई निगरानी नहीं रखता और यह आपातकालीन सेवा नहीं है। अगर आप खतरे में हैं, तो अपने स्थानीय आपातकालीन नंबर पर कॉल करें।",
+    "letItOut": {
+      "talk": "इस बारे में बात करें"
+    },
+    "dangerLink": "अभी मदद लें"
   },
   "day14RecheckModal": {
     "description": "आपके फ़ोकस क्षेत्र पूरे Theralink में आपको दिखने वाली सहायता को आकार देते हैं। 30-सेकंड की फिर से जांच इसे प्रासंगिक बनाए रखती है।",
@@ -1921,7 +1937,9 @@
     "title": "आज के कदम",
     "whatYouToldUs": "आपने हमें क्या बताया",
     "yourFocus": "आपका ध्यान (आपकी लंबी योजना): {{label}}",
-    "seeGoalProgress": "अपने लक्ष्य की प्रगति देखें →"
+    "seeGoalProgress": "अपने लक्ष्य की प्रगति देखें →",
+    "donePrefix": "पूरा हुआ",
+    "next": "अगला"
   },
   "growthPage": {
     "changeStatus": {
@@ -3406,7 +3424,8 @@
     "presentingConcerns": {
       "label": "आपको थेरेपी में क्या लाता है?",
       "hint": "वे चिंताएं, लक्षण, या स्थितियां जिनमें आपको मदद चाहिए।",
-      "placeholder": "जैसे कई महीनों से बढ़ती चिंता, सोने में परेशानी..."
+      "placeholder": "जैसे कई महीनों से बढ़ती चिंता, सोने में परेशानी...",
+      "question": "आपको थेरेपी में क्या लाता है?"
     },
     "relevantHistory": {
       "label": "संबंधित पृष्ठभूमि",
@@ -3434,7 +3453,9 @@
     "saving": "सबमिट हो रहा है…",
     "submittedTitle": "इनटेक फ़ॉर्म सबमिट किया गया",
     "submittedDesc": "आपका थेरापिस्ट अब आपके अगले सेशन से पहले इसे देख सकता है।",
-    "saveError": "आपका इनटेक फ़ॉर्म सहेजा नहीं जा सका। कृपया पुनः प्रयास करें।"
+    "saveError": "आपका इनटेक फ़ॉर्म सहेजा नहीं जा सका। कृपया पुनः प्रयास करें।",
+    "next": "अगला",
+    "send": "{{name}} को भेजें"
   },
   "intakeFormCard": {
     "title": "अपने थेरापिस्ट को आपको जानने में मदद करें",
@@ -3497,5 +3518,16 @@
   },
   "rail": {
     "quoteSteady": "छोटे, स्थिर कदम मायने रखते हैं। जब भी ज़रूरत हो, लौट आइए।"
+  },
+  "premiumHome": {
+    "fromTherapist": "आपके थेरेपिस्ट की ओर से"
+  },
+  "lookBack": {
+    "month": "आपका महीने का सारांश"
+  },
+  "weeklyCheckUp": {
+    "support": {
+      "emotional": "थेरा से बात करें"
+    }
   }
 }

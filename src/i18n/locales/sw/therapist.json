@@ -207,7 +207,8 @@
     "engagementLow": "Chini",
     "clientFallback": "Mteja",
     "external": "Wa Nje",
-    "assignExercise": "Pangia zoezi"
+    "assignExercise": "Pangia zoezi",
+    "lastCheckInAgo": "Alijisajili {{time}}"
   },
   "clientDetail": {
     "openWorkspace": "Nafasi ya Kazi",
@@ -313,6 +314,10 @@
         "safety": "Mazingatio ya usalama",
         "goals": "Malengo ya tiba"
       }
+    },
+    "notesAndPlan": "Nafasi ya kazi",
+    "panel": {
+      "assignExercise": "Pangia zoezi"
     }
   },
   "invitationsPage": {
@@ -332,7 +337,8 @@
       "declined": "Imekataliwa",
       "expired": "Imepitwa na Wakati",
       "cancelled": "Imeghairiwa"
-    }
+    },
+    "kicker": "Mtaalamu wako"
   },
   "invitationPage": {
     "pageTitle": "Mwaliko wa mtaalamu · Theralink",
@@ -686,7 +692,10 @@
       "markComplete": "Weka Alama Imekamilika",
       "completeAndNotes": "Kamilisha na Ongeza Maelezo"
     },
-    "exportSummary": "Hamisha muhtasari"
+    "exportSummary": "Hamisha muhtasari",
+    "sections": {
+      "copingPlanHint": "Kwa wakati mgumu zaidi"
+    }
   },
   "availability": {
     "title": "Upatikanaji wa Kila Wiki",
@@ -876,7 +885,10 @@
     "subheading": "Fuatilia tafakari, kazi, na ushirikiano katika wateja wako wote.",
     "recentAssignments": "Kazi za Hivi Karibuni",
     "noAssignments": "Hakuna kazi bado.",
-    "clientFallback": "Mteja"
+    "clientFallback": "Mteja",
+    "status": {
+      "done": "Imekamilika"
+    }
   },
   "boundariesCard": {
     "heading": "Mipaka na mfumo wa kati ya vipindi",
@@ -1014,7 +1026,9 @@
     "lastActivityLine": "{{reason}} · Shughuli ya mwisho {{time}}",
     "view": "Tazama",
     "chatAria": "Ongea na {{name}}",
-    "showLess": "Onyesha kidogo"
+    "showLess": "Onyesha kidogo",
+    "tagLowEngagement": "Ushirikiano wa chini",
+    "noCheckInsYet": "Hakuna data ya kujisajili inayopatikana bado."
   },
   "credentialReverificationBanner": {
     "title": "Sifa zinathibitishwa upya",
@@ -1252,7 +1266,8 @@
     ],
     "copyLink": "Nakili kiungo",
     "linkCopied": "Kiungo kimenakiliwa",
-    "linkCopiedBody": "Mteja wako anaweza kufungua zoezi hili mara moja baada ya kuingia."
+    "linkCopiedBody": "Mteja wako anaweza kufungua zoezi hili mara moja baada ya kuingia.",
+    "previewFrom": "Kutoka mtaalamu wako"
   },
   "therapistAdminView": {
     "title": "Msimamizi Mkuu",
@@ -1605,7 +1620,9 @@
       "warm": "Wenye Joto",
       "direct": "Wa Moja kwa Moja",
       "playful": "Mchangamfu"
-    }
+    },
+    "accepting": "Anakubali wateja wapya",
+    "notAccepting": "Hakubali wateja wapya"
   },
   "therapistRequestsView": {
     "title": "Maombi yanayohitaji jibu",
@@ -1667,7 +1684,8 @@
     "saveFailedTitle": "Hitilafu",
     "saveFailedDesc": "Imeshindwa kuhifadhi wasifu.",
     "savedTitle": "Imehifadhiwa",
-    "savedDesc": "Wasifu umesasishwa kwa mafanikio."
+    "savedDesc": "Wasifu umesasishwa kwa mafanikio.",
+    "deleteAccount": "Futa akaunti"
   },
   "therapistSidebar": {
     "groups": {
@@ -2879,15 +2897,24 @@
   "flagConcernDialog": {
     "eyebrow": "Wasiwasi wa kliniki",
     "title": "Weka alama wasiwasi kuhusu {{name}}",
-    "description": "Elezea kinachokuhusu. Hii inatengeneza alama ya hatari inayokaguliwa pamoja na arifa zilizogundulika na mfumo — haimjulishi {{name}} moja kwa moja.",
+    "description": "Hii inaweka alama ya usalama kwenye rekodi ya {{name}} kama ukumbusho kwako. {{name}} hawezi kuiona. Hakuna mtu Theralink atakayeifuatilia, kwa hiyo kama mtu anaweza kuwa hatarini, chukua hatua mwenyewe.",
     "noteLabel": "Nini kinachokuhusu?",
     "notePlaceholder": "mfano Mteja alielezea kujihisi hana matumaini na akajitenga na mipango aliyokuwa anaitarajia…",
     "cancel": "Ghairi",
     "submit": "Weka alama wasiwasi",
     "sending": "Inaweka alama…",
     "successTitle": "Wasiwasi umewekwa alama",
-    "successDesc": "Maelezo yako kuhusu {{name}} yamerekodiwa kama alama ya hatari kwa ukaguzi.",
+    "successDesc": "Alama iko kwenye rekodi ya {{name}}. Hakuna mtu Theralink atakayeifuatilia, kwa hiyo chukua hatua inayofuata mwenyewe.",
     "errorTitle": "Imeshindwa kuweka alama wasiwasi",
     "errorDesc": "Tafadhali jaribu tena. Ikiwa hii inaendelea kutokea, wasiliana na msaada."
+  },
+  "therapistSaved": {
+    "statusDone": "Imekamilika"
+  },
+  "therapistRow": {
+    "notTaking": "Hakubali wateja wapya"
+  },
+  "practiceSuggestions": {
+    "done": "Imekamilika"
   }
 }

@@ -136,6 +136,9 @@
             "title": "Rutinitas sebelum tidur",
             "description": "Checklist malam singkat untuk membantu tubuhmu bersiap tidur",
             "time": "3 menit"
+          },
+          "relapse-plan": {
+            "title": "Rencana pencegahan kekambuhan"
           }
         }
       },
@@ -351,6 +354,12 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "Terlalu bising atau silau"
+          },
+          "cant-sleep-settle": {
+            "title": "Bersiap untuk tidur"
           }
         }
       },

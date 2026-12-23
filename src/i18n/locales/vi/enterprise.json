@@ -143,7 +143,8 @@
     "upgradeNow": "Nâng cấp ngay",
     "needMoreThanSeats": "Cần nhiều hơn {{count}} chỗ?",
     "contactEnterpriseTeam": "Liên hệ đội ngũ doanh nghiệp của chúng tôi để có mức giá và giải pháp riêng",
-    "contactUs": "Liên hệ chúng tôi"
+    "contactUs": "Liên hệ chúng tôi",
+    "seatsCountPlain": "{{count}} chỗ"
   },
   "orgDashboard": {
     "activeMembers": "Thành viên đang hoạt động",
@@ -161,7 +162,8 @@
     "modulesCompleted": "Học phần đã hoàn thành",
     "assessmentCompletion": "Hoàn thành đánh giá",
     "privacyNotice": "Thông báo quyền riêng tư",
-    "privacyNoticeBody": "Tất cả dữ liệu hiển thị ở đây đều được tổng hợp và ẩn danh. Dữ liệu của từng thành viên không bao giờ hiển thị với quản trị viên tổ chức. Thành viên tự kiểm soát cài đặt quyền riêng tư của mình và có thể từ chối phân tích tổng hợp bất cứ lúc nào."
+    "privacyNoticeBody": "Tất cả dữ liệu hiển thị ở đây đều được tổng hợp và ẩn danh. Dữ liệu của từng thành viên không bao giờ hiển thị với quản trị viên tổ chức. Thành viên tự kiểm soát cài đặt quyền riêng tư của mình và có thể từ chối phân tích tổng hợp bất cứ lúc nào.",
+    "lessonsFinished": "Bài học đã hoàn thành"
   },
   "orgMemberList": {
     "title": "Thành viên tổ chức",
@@ -186,7 +188,8 @@
     "roleUpdatedDesc": "Thành viên hiện là {{role}}.",
     "roleAdmin": "quản trị viên",
     "roleMember": "thành viên thông thường",
-    "updateRoleFailedDesc": "Không thể cập nhật vai trò."
+    "updateRoleFailedDesc": "Không thể cập nhật vai trò.",
+    "joinedShort": "Tham gia {{date}}"
   },
   "enterprisePage": {
     "enterpriseShort": "Doanh nghiệp",
@@ -256,7 +259,8 @@
     "failedToStartCheckout": "Không thể bắt đầu thanh toán.",
     "welcomeTitle": "Chào mừng!",
     "joinedOrgDesc": "Bạn đã tham gia tổ chức.",
-    "failedToJoinOrg": "Không thể tham gia tổ chức."
+    "failedToJoinOrg": "Không thể tham gia tổ chức.",
+    "forOrganisations": "Dành cho tổ chức"
   },
   "orgInviteManager": {
     "adminOnly": "Chỉ quản trị viên tổ chức mới có thể quản lý mã mời.",
@@ -281,7 +285,8 @@
     "toastCopiedDescription": "Đã sao chép mã mời vào bộ nhớ tạm.",
     "toastDeletedTitle": "Đã xóa mã",
     "toastDeletedDescription": "Mã mời đã bị xóa.",
-    "toastDeleteFailedDescription": "Không thể xóa mã."
+    "toastDeleteFailedDescription": "Không thể xóa mã.",
+    "seatsAvailable_one": "Còn {{count}} chỗ trống"
   },
   "orgSettingsTab": {
     "adminOnly": "Chỉ quản trị viên tổ chức mới có thể quản lý cài đặt.",
@@ -443,5 +448,10 @@
       "body": "{{checkIns}} lượt check-in và {{modules}} lượt hoàn thành học phần trong tuần này, cho thấy sự đầu tư tích cực của nhân viên vào sức khỏe tinh thần."
     },
     "footerDisclaimer": "Tất cả dữ liệu đều được tổng hợp và ẩn danh. Hồ sơ cá nhân không bao giờ được chia sẻ."
+  },
+  "orgInsights": {
+    "activeThisWeek": "Hoạt động trong tuần này",
+    "lessonsThisWeek": "Bài học đã hoàn thành",
+    "teamActive": "{{pct}}% đang hoạt động"
   }
 }

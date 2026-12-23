@@ -493,7 +493,8 @@
       "forAfternoon": "今日下午",
       "forEvening": "今日傍晚",
       "goalStepsNoteOne": "今天的 1 个步骤也计入你的焦点：{{label}}。查看你的进度 →",
-      "goalStepsNoteOther": "今天的 {{count}} 个步骤也计入你的焦点：{{label}}。查看你的进度 →"
+      "goalStepsNoteOther": "今天的 {{count}} 个步骤也计入你的焦点：{{label}}。查看你的进度 →",
+      "next": "下一个"
     }
   },
   "checkInFlow": {
@@ -846,6 +847,9 @@
       "thinking": "请稍等…",
       "placeholder": "想说多少就说多少…",
       "finish": "暂时就这些了"
+    },
+    "ratings": {
+      "functioningLow": "无法应对"
     }
   },
   "progress": {
@@ -1408,6 +1412,12 @@
         "title": "Reminders are off",
         "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
         "actionLabel": "Open notification settings"
+      },
+      "betweenSessions": {
+        "actionLabel": "打开我的治疗师"
+      },
+      "alwaysHere": {
+        "cta": "完成"
       }
     },
     "therapist": {
@@ -2433,7 +2443,9 @@
     "completed": "已完成",
     "steadySteps": "稳步前进",
     "yourFocus": "您的专注点（您的长期计划）：{{label}}",
-    "seeGoalProgress": "查看你的目标进度 →"
+    "seeGoalProgress": "查看你的目标进度 →",
+    "donePrefix": "完成",
+    "next": "下一个"
   },
   "activityPage": {
     "title": "活动与连续记录",
@@ -2743,7 +2755,13 @@
     "today": "今天",
     "yourSupport": "你的支持",
     "explore": "探索",
-    "crisisTileDesc": "即时支持"
+    "crisisTileDesc": "即时支持",
+    "dangerLead": "现在有危险吗？",
+    "notEmergency": "Theralink 无人监控，也不是紧急服务。如果你有危险，请拨打当地的紧急电话。",
+    "letItOut": {
+      "talk": "聊一聊"
+    },
+    "dangerLink": "立即获取帮助"
   },
   "savedWork": {
     "categoryPrefix": "治疗工具",
@@ -3404,7 +3422,8 @@
     "presentingConcerns": {
       "label": "是什么让您来接受治疗？",
       "hint": "您希望获得帮助的担忧、症状或情况。",
-      "placeholder": "例如：几个月来逐渐加重的焦虑、睡眠困难……"
+      "placeholder": "例如：几个月来逐渐加重的焦虑、睡眠困难……",
+      "question": "是什么让您来接受治疗？"
     },
     "relevantHistory": {
       "label": "相关病史",
@@ -3432,7 +3451,9 @@
     "saving": "正在提交…",
     "submittedTitle": "接诊表已提交",
     "submittedDesc": "您的治疗师现在可以在下次会谈前查看此信息。",
-    "saveError": "无法保存您的接诊表，请重试。"
+    "saveError": "无法保存您的接诊表，请重试。",
+    "next": "下一个",
+    "send": "发送给 {{name}}"
   },
   "intakeFormCard": {
     "title": "帮助您的治疗师了解您",
@@ -3495,5 +3516,16 @@
   },
   "rail": {
     "quoteSteady": "小而稳定的每一步都很重要。需要时随时回来。"
+  },
+  "premiumHome": {
+    "findTherapist": "寻找治疗师"
+  },
+  "lookBack": {
+    "month": "你的月度回顾"
+  },
+  "weeklyCheckUp": {
+    "support": {
+      "emotional": "与Thera交谈"
+    }
   }
 }

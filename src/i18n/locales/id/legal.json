@@ -1096,5 +1096,10 @@
       "title": "Butuh bantuan?",
       "body": "Ada pertanyaan tentang privasi atau keamanan? Hubungi kami di <1>info@theralinkapp.me</1>. Anda juga dapat membaca <2>FAQ Keamanan</2>."
     }
+  },
+  "legalPage": {
+    "dangerLead": "Sedang dalam bahaya sekarang?",
+    "dangerLink": "Dapatkan bantuan sekarang",
+    "privacy": "Kebijakan Privasi"
   }
 }

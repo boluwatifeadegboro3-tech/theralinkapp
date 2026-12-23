@@ -274,7 +274,8 @@
     "upgradeNow": "Uppgradera nu",
     "needMoreThanSeats": "Behöver du fler än {{count}} platser?",
     "contactEnterpriseTeam": "Kontakta vårt företagsteam för anpassad prissättning och lösningar",
-    "contactUs": "Kontakta oss"
+    "contactUs": "Kontakta oss",
+    "seatsCountPlain": "{{count}} platser"
   },
   "orgDashboard": {
     "activeMembers": "Aktiva medlemmar",
@@ -292,7 +293,8 @@
     "modulesCompleted": "Genomförda moduler",
     "assessmentCompletion": "Genomförda bedömningar",
     "privacyNotice": "Integritetsmeddelande",
-    "privacyNoticeBody": "All data som visas här är sammanställd och anonymiserad. Individuell medlemsdata är aldrig synlig för organisationsadministratörer. Medlemmar kontrollerar sina egna integritetsinställningar och kan avstå från aggregerad analys när som helst."
+    "privacyNoticeBody": "All data som visas här är sammanställd och anonymiserad. Individuell medlemsdata är aldrig synlig för organisationsadministratörer. Medlemmar kontrollerar sina egna integritetsinställningar och kan avstå från aggregerad analys när som helst.",
+    "lessonsFinished": "Lektioner slutförda"
   },
   "orgMemberList": {
     "title": "Organisationsmedlemmar",
@@ -317,7 +319,8 @@
     "roleUpdatedDesc": "Medlemmen är nu {{role}}.",
     "roleAdmin": "administratör",
     "roleMember": "en vanlig medlem",
-    "updateRoleFailedDesc": "Det gick inte att uppdatera rollen."
+    "updateRoleFailedDesc": "Det gick inte att uppdatera rollen.",
+    "joinedShort": "Gick med {{date}}"
   },
   "enterprisePage": {
     "enterpriseShort": "Enterprise",
@@ -387,7 +390,8 @@
     "failedToStartCheckout": "Det gick inte att starta kassan.",
     "welcomeTitle": "Välkommen!",
     "joinedOrgDesc": "Du har gått med i organisationen.",
-    "failedToJoinOrg": "Det gick inte att gå med i organisationen."
+    "failedToJoinOrg": "Det gick inte att gå med i organisationen.",
+    "forOrganisations": "För organisationer"
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "Inte tillräckligt med medlemmar än för teaminsikter",
@@ -444,5 +448,10 @@
       "body": "{{checkIns}} incheckningar och {{modules}} genomförda moduler denna vecka. visar aktiv anställdinvestering i psykisk hälsa."
     },
     "footerDisclaimer": "All data är sammanställd och anonymiserad. Individuella register delas aldrig."
+  },
+  "orgInsights": {
+    "activeThisWeek": "Aktiva denna vecka",
+    "lessonsThisWeek": "Lektioner slutförda",
+    "teamActive": "{{pct}}% aktiva"
   }
 }

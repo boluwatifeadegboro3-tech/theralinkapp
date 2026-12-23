@@ -182,7 +182,8 @@
     "toastUserBanned": "Gebruiker verbannen",
     "toastUserSuspended_one": "Gebruiker {{count}} dag geschorst",
     "toastUserSuspended_other": "Gebruiker {{count}} dagen geschorst",
-    "toastModerationCleared": "Moderatie gewist"
+    "toastModerationCleared": "Moderatie gewist",
+    "caseloadActiveClients": "Actieve cliënten"
   },
   "applicationFullDetail": {
     "preparingLinks": "Beveiligde links worden voorbereid…",
@@ -1078,5 +1079,12 @@
     "reasonPlaceholder": "Reden (optioneel)",
     "cancel": "Annuleren",
     "removeConfirm": "Verwijderen"
+  },
+  "adminConsole": {
+    "intake": "Intakepijplijn cliënten",
+    "nav": {
+      "profileChanges": "Profielwijzigingen",
+      "supportTickets": "Supporttickets"
+    }
   }
 }

@@ -492,7 +492,8 @@
       "forAfternoon": "На сьогоднішній день",
       "forEvening": "На сьогоднішній вечір",
       "goalStepsNoteOne": "1 із сьогоднішніх кроків також враховується у твоєму фокусі: {{label}}. Переглянь свій прогрес →",
-      "goalStepsNoteOther": "{{count}} із сьогоднішніх кроків також враховуються у твоєму фокусі: {{label}}. Переглянь свій прогрес →"
+      "goalStepsNoteOther": "{{count}} із сьогоднішніх кроків також враховуються у твоєму фокусі: {{label}}. Переглянь свій прогрес →",
+      "next": "Далі"
     }
   },
   "checkInFlow": {
@@ -845,6 +846,9 @@
       "thinking": "Хвилинку…",
       "placeholder": "Скажи стільки, скільки хочеш…",
       "finish": "Це все на зараз"
+    },
+    "ratings": {
+      "functioningLow": "Некеровано"
     }
   },
   "progress": {
@@ -1415,6 +1419,12 @@
         "title": "Reminders are off",
         "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
         "actionLabel": "Open notification settings"
+      },
+      "betweenSessions": {
+        "actionLabel": "Відкрити мого терапевта"
+      },
+      "alwaysHere": {
+        "cta": "Виконано"
       }
     },
     "therapist": {
@@ -2442,7 +2452,9 @@
     "completed": "Завершено",
     "steadySteps": "Стабільні кроки",
     "yourFocus": "Ваш фокус (ваш довгостроковий план): {{label}}",
-    "seeGoalProgress": "Переглянути прогрес своєї цілі →"
+    "seeGoalProgress": "Переглянути прогрес своєї цілі →",
+    "donePrefix": "Виконано",
+    "next": "Далі"
   },
   "activityPage": {
     "title": "Активність і серія",
@@ -2754,7 +2766,13 @@
     "today": "Сьогодні",
     "yourSupport": "Ваша підтримка",
     "explore": "Дослідити",
-    "crisisTileDesc": "Негайна підтримка"
+    "crisisTileDesc": "Негайна підтримка",
+    "dangerLead": "Ви зараз у небезпеці?",
+    "notEmergency": "За Theralink ніхто не стежить, і це не екстрена служба. Якщо ви в небезпеці, зателефонуйте за місцевим номером екстреної допомоги.",
+    "letItOut": {
+      "talk": "Обговорити це"
+    },
+    "dangerLink": "Отримати допомогу зараз"
   },
   "savedWork": {
     "categoryPrefix": "Терапевтичні інструменти",
@@ -3417,7 +3435,8 @@
     "presentingConcerns": {
       "label": "Що привело вас до терапії?",
       "hint": "Проблеми, симптоми або ситуації, у яких вам потрібна допомога.",
-      "placeholder": "напр. тривога, що зростає кілька місяців, проблеми зі сном..."
+      "placeholder": "напр. тривога, що зростає кілька місяців, проблеми зі сном...",
+      "question": "Що привело вас до терапії?"
     },
     "relevantHistory": {
       "label": "Важлива історія",
@@ -3445,7 +3464,9 @@
     "saving": "Надсилання…",
     "submittedTitle": "Анкету надіслано",
     "submittedDesc": "Тепер ваш терапевт може побачити це перед наступною сесією.",
-    "saveError": "Не вдалося зберегти анкету. Спробуйте ще раз."
+    "saveError": "Не вдалося зберегти анкету. Спробуйте ще раз.",
+    "next": "Далі",
+    "send": "Надіслати {{name}}"
   },
   "intakeFormCard": {
     "title": "Допоможіть терапевту пізнати вас",
@@ -3508,5 +3529,16 @@
   },
   "rail": {
     "quoteSteady": "Маленькі, але постійні кроки мають значення. Повертайтеся, коли потрібно."
+  },
+  "premiumHome": {
+    "findTherapist": "Знайти терапевта"
+  },
+  "lookBack": {
+    "month": "Твій місяць у підсумках"
+  },
+  "weeklyCheckUp": {
+    "support": {
+      "emotional": "Поговорити з Thera"
+    }
   }
 }

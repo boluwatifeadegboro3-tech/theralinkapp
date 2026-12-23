@@ -493,7 +493,8 @@
       "forAfternoon": "今日の午後",
       "forEvening": "今日の夕方",
       "goalStepsNoteOne": "今日のステップのうち1つは、あなたの目標にもカウントされます：{{label}}。進捗を見る →",
-      "goalStepsNoteOther": "今日のステップのうち{{count}}個は、あなたの目標にもカウントされます：{{label}}。進捗を見る →"
+      "goalStepsNoteOther": "今日のステップのうち{{count}}個は、あなたの目標にもカウントされます：{{label}}。進捗を見る →",
+      "next": "次へ"
     }
   },
   "checkInFlow": {
@@ -846,6 +847,9 @@
       "thinking": "少々お待ちください…",
       "placeholder": "話したいだけ話してください…",
       "finish": "今はこれで十分です"
+    },
+    "ratings": {
+      "functioningLow": "手に負えない"
     }
   },
   "progress": {
@@ -1408,6 +1412,12 @@
         "title": "Reminders are off",
         "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
         "actionLabel": "Open notification settings"
+      },
+      "betweenSessions": {
+        "actionLabel": "マイセラピストを開く"
+      },
+      "alwaysHere": {
+        "cta": "完了"
       }
     },
     "therapist": {
@@ -2433,7 +2443,9 @@
     "completed": "完了しました",
     "steadySteps": "安定したステップ",
     "yourFocus": "あなたの目標（長期的な計画）：{{label}}",
-    "seeGoalProgress": "目標の進捗を見る →"
+    "seeGoalProgress": "目標の進捗を見る →",
+    "donePrefix": "完了",
+    "next": "次へ"
   },
   "activityPage": {
     "title": "アクティビティと連続記録",
@@ -2743,7 +2755,13 @@
     "today": "今日",
     "yourSupport": "あなたのサポート",
     "explore": "探す",
-    "crisisTileDesc": "すぐに受けられるサポート"
+    "crisisTileDesc": "すぐに受けられるサポート",
+    "dangerLead": "今、危険な状況ですか？",
+    "notEmergency": "Theralinkは見守りを行っておらず、緊急サービスではありません。危険な場合は、お住まいの地域の緊急番号に電話してください。",
+    "letItOut": {
+      "talk": "話してみる"
+    },
+    "dangerLink": "今すぐ助けを求める"
   },
   "savedWork": {
     "categoryPrefix": "セラピーツール",
@@ -3404,7 +3422,8 @@
     "presentingConcerns": {
       "label": "何が原因でセラピーを受けますか？",
       "hint": "助けを求めている悩み、症状、状況。",
-      "placeholder": "例：数か月前から高まっている不安、睡眠の問題…"
+      "placeholder": "例：数か月前から高まっている不安、睡眠の問題…",
+      "question": "何が原因でセラピーを受けますか？"
     },
     "relevantHistory": {
       "label": "関連する経歴",
@@ -3432,7 +3451,9 @@
     "saving": "送信中…",
     "submittedTitle": "インテークフォームを送信しました",
     "submittedDesc": "セラピストは次回のセッション前にこれを確認できます。",
-    "saveError": "インテークフォームを保存できませんでした。もう一度お試しください。"
+    "saveError": "インテークフォームを保存できませんでした。もう一度お試しください。",
+    "next": "次へ",
+    "send": "{{name}}さんに送信"
   },
   "intakeFormCard": {
     "title": "セラピストがあなたを知る手助けをしましょう",
@@ -3535,5 +3556,16 @@
   },
   "rail": {
     "quoteSteady": "小さな一歩の積み重ねが大切です。必要なときにいつでも戻ってきてください。"
+  },
+  "premiumHome": {
+    "findTherapist": "セラピストを探す"
+  },
+  "lookBack": {
+    "month": "今月の振り返り"
+  },
+  "weeklyCheckUp": {
+    "support": {
+      "emotional": "Theraと話す"
+    }
   }
 }

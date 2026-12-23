@@ -540,7 +540,10 @@
       }
     },
     "finalHeading": "Dalhin ang Theralink sa iyong organisasyon",
-    "finalBody": "Hindi serbisyong pang-emergency ang Theralink. Laging ipinapakita sa mga miyembro ang mga lokal na daan para sa agarang tulong."
+    "finalBody": "Hindi serbisyong pang-emergency ang Theralink. Laging ipinapakita sa mga miyembro ang mga lokal na daan para sa agarang tulong.",
+    "v2": {
+      "step2Title": "Imbitahan ang iyong mga tao"
+    }
   },
   "photoShowcase": {
     "client": {
@@ -581,5 +584,14 @@
         "body": "Isang pampublikong profile para mahanap ka ng mga bagong client."
       }
     }
+  },
+  "clientLanding": {
+    "forTherapists": "Isa akong therapist",
+    "forOrganisations": "Para sa mga organisasyon",
+    "orgsTitle": "Para sa mga organisasyon",
+    "endTitle": "Hindi mo kailangang"
+  },
+  "therapistLanding": {
+    "trust1": "Pribado at ligtas"
   }
 }

@@ -136,6 +136,9 @@
             "title": "Uykuya hazırlık rutini",
             "description": "Vücudunun uykuya geçmesine yardımcı olan kısa bir akşam kontrol listesi",
             "time": "3 dk"
+          },
+          "relapse-plan": {
+            "title": "Nüksü önleme planı"
           }
         }
       },
@@ -351,6 +354,12 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "Çok fazla ses ya da ışık var"
+          },
+          "cant-sleep-settle": {
+            "title": "Uykuya hazırlan"
           }
         }
       },

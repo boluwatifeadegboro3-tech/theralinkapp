@@ -29,7 +29,8 @@
     "reflections": "التأملات",
     "progress": "التقدم",
     "history": "السجل",
-    "getHelpNow": "احصل على مساعدة الآن"
+    "getHelpNow": "احصل على مساعدة الآن",
+    "talkToThera": "التحدث عن الأمر"
   },
   "myTherapist": {
     "title": "معالجي",
@@ -101,7 +102,12 @@
     "requestReschedule": "طلب إعادة جدولة",
     "reschedulingSession": "إعادة جدولة جلستك في {{date}} — اختر وقتًا جديدًا أدناه.",
     "cancelReschedule": "إلغاء",
-    "loadErrorDescription": "حدث خطأ أثناء تحميل بيانات معالجك. يرجى المحاولة مرة أخرى."
+    "loadErrorDescription": "حدث خطأ أثناء تحميل بيانات معالجك. يرجى المحاولة مرة أخرى.",
+    "cancelSession": "إلغاء الجلسة",
+    "doneHeading": "اكتملت",
+    "requestPanel": {
+      "kicker": "اطلب جلسة"
+    }
   },
   "actions": {
     "save": "حفظ",
@@ -258,6 +264,15 @@
     "progress": {
       "title": "التقدم والرؤى",
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
+    },
+    "myTherapist": {
+      "title": "معالجك"
+    },
+    "therapistConsole": {
+      "title": "لوحة تحكم المعالج"
+    },
+    "eveningRitual": {
+      "title": "تهدئة المساء"
     }
   },
   "questionnaireQuestions": {
@@ -347,7 +362,12 @@
       "title": "تواصل معنا",
       "description": "لديك سؤال عن Theralink؟ تواصل مع فريقنا — نرد عادةً في غضون يوم عمل واحد."
     },
-    "openTicket": "فتح تذكرة دعم"
+    "openTicket": "فتح تذكرة دعم",
+    "dangerLead": "هل أنت في خطر الآن؟",
+    "quick": {
+      "orgsTitle": "للمؤسسات"
+    },
+    "dangerLink": "احصل على المساعدة الآن"
   },
   "unsubscribePage": {
     "title": "إلغاء الاشتراك في رسائل ثيرالينك",
@@ -460,6 +480,15 @@
     "meta": {
       "title": "دليل المستخدم",
       "description": "دليل كامل لكل ما يقدمه Theralink: الأدوات العلاجية، البرامج الموجهة، Thera AI، الدعم المهني، التقدم والمزيد."
+    },
+    "v2": {
+      "crisisPrompt": "هل أنت في خطر الآن؟",
+      "crisisLink": "احصل على المساعدة الآن",
+      "items": {
+        "getHelp": {
+          "title": "احصل على المساعدة الآن"
+        }
+      }
     }
   },
   "becomeTherapistPage": {
@@ -830,5 +859,12 @@
     "again": "أعد مرة أخرى",
     "disclaimer": "Theralink ليس خدمة طوارئ. إذا كنت قد تؤذي نفسك أو شخصاً آخر،",
     "disclaimerLink": "اطلب مساعدة عاجلة الآن"
+  },
+  "smartSearch": {
+    "crisisBody": "إذا كنت قد لا تكون في أمان، فهناك أشخاص حقيقيون يمكنهم المساعدة الآن وفي أي وقت.",
+    "getHelp": "احصل على المساعدة الآن"
+  },
+  "selfHarmHelpNote": {
+    "link": "احصل على المساعدة الآن"
   }
 }

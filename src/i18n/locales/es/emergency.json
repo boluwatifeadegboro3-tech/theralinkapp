@@ -237,7 +237,27 @@
       "Sigue cada indicación a medida que aparece, desde tus pies hasta tu frente.",
       "Solo nota y libera la tensión donde se te indica — no hay nada que escribir o tocar.",
       "Avanza por sí solo después de cada breve temporizador."
-    ]
+    ],
+    "v2": {
+      "inDanger": "¿En peligro ahora mismo?",
+      "notSafe": "No estoy a salvo",
+      "notSafeSub": "Obtén ayuda ahora de personas que pueden ayudarte hoy",
+      "howNow": "¿Cómo te sientes ahora?",
+      "calmer": "Con más calma",
+      "same": "Más o menos igual",
+      "stillBad": "Sigo mal",
+      "forFour": "despacio, durante 4",
+      "forSix": "despacio, durante 6",
+      "breatheIn": "Inhala",
+      "breatheOut": "Exhala",
+      "stillBadSub": "Hablarlo con Thera",
+      "next": "Siguiente",
+      "done": "Hecho",
+      "pause": "Pausa",
+      "resume": "Reanudar",
+      "getHelpNow": "Obtener ayuda ahora"
+    },
+    "stepOf": "Paso {{current}} de {{total}}"
   },
   "analysis.fallbackOpening": "Te escucho. Hace falta valor para compartir lo que sientes por dentro. Vamos a trabajar en esto juntos. ¿qué es lo que se siente más abrumador ahora mismo?",
   "analysis.fallbackReply1": "Eso suena muy pesado. Cuando estés listo/a, me gustaría escuchar más sobre eso.",

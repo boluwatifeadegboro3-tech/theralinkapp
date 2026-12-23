@@ -95,7 +95,7 @@ describe("Onboarding Page", () => {
     fireEvent.click(screen.getByRole("button", { name: "Not yet" }));
     fireEvent.click(screen.getByRole("button", { name: /continue/i }));
 
-    expect((await screen.findAllByText("Step 4 of 5")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("Step 3 of 4")).length).toBeGreaterThan(0);
   });
 
   it("goes back to the therapist question from step 4 when there is no therapist", async () => {
@@ -103,10 +103,10 @@ describe("Onboarding Page", () => {
     await goPastName();
     fireEvent.click(screen.getByRole("button", { name: "Not yet" }));
     fireEvent.click(screen.getByRole("button", { name: /continue/i }));
-    await screen.findAllByText("Step 4 of 5");
+    await screen.findAllByText("Step 3 of 4");
 
     fireEvent.click(screen.getByRole("button", { name: /back/i }));
-    expect((await screen.findAllByText("Step 2 of 5")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("Step 2 of 4")).length).toBeGreaterThan(0);
   });
 
   it("shows the Theralink loading screen while sign-in is resolving", () => {

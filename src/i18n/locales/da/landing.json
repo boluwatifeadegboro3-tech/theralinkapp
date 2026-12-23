@@ -540,7 +540,10 @@
       }
     },
     "finalHeading": "Bring Theralink til din organisation",
-    "finalBody": "Theralink er ikke en nødtjeneste. Medlemmer vises altid lokale akuthjælpsveje."
+    "finalBody": "Theralink er ikke en nødtjeneste. Medlemmer vises altid lokale akuthjælpsveje.",
+    "v2": {
+      "step2Title": "Invitér dine folk"
+    }
   },
   "photoShowcase": {
     "client": {
@@ -581,5 +584,14 @@
         "body": "En offentlig profil, så nye klienter kan finde dig."
       }
     }
+  },
+  "clientLanding": {
+    "forTherapists": "Jeg er terapeut",
+    "forOrganisations": "Til organisationer",
+    "orgsTitle": "Til organisationer",
+    "endTitle": "Du behøver ikke"
+  },
+  "therapistLanding": {
+    "trust1": "Privat og sikkert"
   }
 }

@@ -29,7 +29,8 @@
     "reflections": "Renungan",
     "progress": "Kemajuan",
     "history": "Sejarah",
-    "getHelpNow": "Dapatkan bantuan sekarang"
+    "getHelpNow": "Dapatkan bantuan sekarang",
+    "talkToThera": "Bincangkannya"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "Togol butiran ahli terapi",
@@ -101,7 +102,12 @@
     "requestReschedule": "Minta penjadualan semula",
     "reschedulingSession": "Menjadualkan semula sesi anda pada {{date}}. Pilih masa baharu di bawah.",
     "cancelReschedule": "Batal",
-    "loadErrorDescription": "Sesuatu telah berlaku semasa memuatkan sambungan ahli terapi anda. Sila cuba lagi."
+    "loadErrorDescription": "Sesuatu telah berlaku semasa memuatkan sambungan ahli terapi anda. Sila cuba lagi.",
+    "cancelSession": "Batalkan sesi",
+    "doneHeading": "Selesai",
+    "requestPanel": {
+      "kicker": "Minta sesi"
+    }
   },
   "actions": {
     "save": "Simpan",
@@ -307,6 +313,15 @@
     "progress": {
       "title": "Kemajuan & Cerapan",
       "description": "Lihat trend mood, konsistensi semakan dan cerapan yang diperibadikan daripada renungan harian anda. Kemajuan kesejahteraan peribadi anda dari semasa ke semasa."
+    },
+    "myTherapist": {
+      "title": "Ahli terapi anda"
+    },
+    "therapistConsole": {
+      "title": "Konsol ahli terapi"
+    },
+    "eveningRitual": {
+      "title": "Bertenang waktu petang"
     }
   },
   "contactPage": {
@@ -318,7 +333,12 @@
       "title": "Hubungi Kami",
       "description": "Ada soalan tentang Theralink? Hubungi pasukan kami. Kami biasanya membalas dalam satu hari bekerja."
     },
-    "openTicket": "Buka tiket sokongan"
+    "openTicket": "Buka tiket sokongan",
+    "dangerLead": "Dalam bahaya sekarang?",
+    "quick": {
+      "orgsTitle": "Untuk organisasi"
+    },
+    "dangerLink": "Dapatkan bantuan sekarang"
   },
   "unsubscribePage": {
     "title": "Berhenti melanggan e-mel Theralink",
@@ -443,6 +463,15 @@
       "point3Body": "Program berpandu, penulisan jurnal dan renungan membantu anda membina kemahiran. Jika anda memilih, anda boleh berhubung dengan ahli terapi dan berkongsi apa yang anda mahu mereka lihat.",
       "safety": "Theralink bukan perkhidmatan kecemasan. Jika anda dalam bahaya atau berfikir untuk mencederakan diri, buka Dapatkan bantuan sekarang.",
       "safetyLink": "Buka Dapatkan bantuan"
+    },
+    "v2": {
+      "crisisPrompt": "Dalam bahaya sekarang?",
+      "crisisLink": "Dapatkan bantuan sekarang",
+      "items": {
+        "getHelp": {
+          "title": "Dapatkan bantuan sekarang"
+        }
+      }
     }
   },
   "becomeTherapistPage": {
@@ -842,5 +871,13 @@
     "again": "Lakukan sekali lagi",
     "disclaimer": "Theralink bukan perkhidmatan kecemasan. Jika anda mungkin mencederakan diri sendiri atau orang lain,",
     "disclaimerLink": "dapatkan bantuan segera sekarang"
+  },
+  "smartSearch": {
+    "crisisBody": "Jika anda mungkin tidak selamat, orang sebenar boleh membantu sekarang, pada bila-bila masa.",
+    "getHelp": "Dapatkan bantuan sekarang",
+    "talkThera": "Bincangkannya dengan Thera"
+  },
+  "selfHarmHelpNote": {
+    "link": "Dapatkan bantuan sekarang"
   }
 }

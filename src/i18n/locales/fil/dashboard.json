@@ -820,7 +820,8 @@
       "setLongerGoal": "Magtakda ng pangmatagalang layunin",
       "forMorning": "Para ngayong umaga",
       "forAfternoon": "Para ngayong hapon",
-      "forEvening": "Para ngayong gabi"
+      "forEvening": "Para ngayong gabi",
+      "next": "Susunod"
     }
   },
   "checkInFlow": {
@@ -1173,6 +1174,9 @@
       "thinking": "Sandali lang…",
       "placeholder": "Magsabi nang marami o kaunti, ayon sa gusto mo…",
       "finish": "Iyan na muna ang lahat"
+    },
+    "ratings": {
+      "functioningLow": "Hindi makayanan"
     }
   },
   "progress": {
@@ -1738,6 +1742,9 @@
         "title": "Sa pagitan ng mga session",
         "body": "Lumalabas dito ang homework na ibinabahagi ng iyong therapist at ang susunod mong session, para walang mawala sa pagitan ng mga appointment.",
         "actionLabel": "Buksan ang aking therapist"
+      },
+      "alwaysHere": {
+        "cta": "Tapos"
       }
     },
     "therapist": {
@@ -2489,7 +2496,9 @@
     "completed": "Tapos na",
     "steadySteps": "Mga matatag na hakbang",
     "yourFocus": "Ang iyong focus (ang mas mahaba mong plano): {{label}}",
-    "seeGoalProgress": "Tingnan ang progreso ng iyong layunin →"
+    "seeGoalProgress": "Tingnan ang progreso ng iyong layunin →",
+    "donePrefix": "Tapos",
+    "next": "Susunod"
   },
   "activityPage": {
     "title": "Aktibidad at Streak",
@@ -2840,7 +2849,12 @@
     "yourSupport": "Ang iyong suporta",
     "explore": "Tuklasin",
     "crisisTileDesc": "Agarang suporta",
-    "notEmergency": "Hindi binabantayan ang Theralink at hindi ito serbisyong pang-emergency. Kung nasa panganib ka, tumawag sa iyong lokal na numerong pang-emergency."
+    "notEmergency": "Hindi binabantayan ang Theralink at hindi ito serbisyong pang-emergency. Kung nasa panganib ka, tumawag sa iyong lokal na numerong pang-emergency.",
+    "dangerLead": "Nasa panganib ka ba ngayon?",
+    "letItOut": {
+      "talk": "Pag-usapan ito"
+    },
+    "dangerLink": "Humingi ng tulong ngayon"
   },
   "savedWork": {
     "categoryPrefix": "Mga therapeutic na tool",
@@ -3409,7 +3423,8 @@
     "presentingConcerns": {
       "label": "Ano ang nagdala sa iyo sa therapy?",
       "hint": "Ang mga alalahanin, sintomas, o sitwasyong gusto mong matulungan.",
-      "placeholder": "hal. pagkabalisang ilang buwan nang lumalala, hirap matulog..."
+      "placeholder": "hal. pagkabalisang ilang buwan nang lumalala, hirap matulog...",
+      "question": "Ano ang nagdala sa iyo sa therapy?"
     },
     "relevantHistory": {
       "label": "Kaugnay na background",
@@ -3437,7 +3452,9 @@
     "saving": "Isinusumite…",
     "submittedTitle": "Naisumite ang intake form",
     "submittedDesc": "Makikita na ito ng iyong therapist bago ang susunod mong session.",
-    "saveError": "Hindi ma-save ang iyong intake form. Pakisubukang muli."
+    "saveError": "Hindi ma-save ang iyong intake form. Pakisubukang muli.",
+    "next": "Susunod",
+    "send": "Ipadala kay {{name}}"
   },
   "intakeFormCard": {
     "title": "Tulungan ang iyong therapist na makilala ka",
@@ -3515,5 +3532,13 @@
     "noHomework": "Walang homework sa ngayon. Kapag may ibinahagi ang iyong therapist, lalabas ito rito.",
     "findTherapist": "Maghanap ng therapist",
     "homework": "Homework"
+  },
+  "lookBack": {
+    "month": "Ang iyong buwan sa pagbabalik-tanaw"
+  },
+  "weeklyCheckUp": {
+    "support": {
+      "emotional": "Makipag-usap kay Thera"
+    }
   }
 }

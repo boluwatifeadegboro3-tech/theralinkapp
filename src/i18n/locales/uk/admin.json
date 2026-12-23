@@ -182,7 +182,8 @@
     "toastUserBanned": "Користувача заблоковано",
     "toastUserSuspended_one": "Користувача призупинено на {{count}} день",
     "toastUserSuspended_other": "Користувача призупинено на {{count}} днів",
-    "toastModerationCleared": "Модерацію знято"
+    "toastModerationCleared": "Модерацію знято",
+    "caseloadActiveClients": "Активні клієнти"
   },
   "applicationFullDetail": {
     "preparingLinks": "Готуємо захищені посилання…",
@@ -1084,5 +1085,12 @@
     "reasonPlaceholder": "Причина (необов'язково)",
     "cancel": "Скасувати",
     "removeConfirm": "Видалити"
+  },
+  "adminConsole": {
+    "intake": "Процес прийому клієнтів",
+    "nav": {
+      "profileChanges": "Зміни профілю",
+      "supportTickets": "Звернення до підтримки"
+    }
   }
 }

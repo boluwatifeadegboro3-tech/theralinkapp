@@ -266,8 +266,11 @@
       "shout": "Shout: Tekstiviesti HELLO numeroon 85258",
       "international": "Kansainvälinen: käy osoitteessa /get-help",
       "viewAllResources": "Näytä kaikki kriisiresurssit",
-      "continueAnyway": "Jatka siitä huolimatta keskustelua Theran kanssa"
-    }
+      "continueAnyway": "Jatka siitä huolimatta keskustelua Theran kanssa",
+      "notMonitored": "Kukaan Theralinkissä ei seuraa tätä keskustelua, eikä kukaan ota sinuun yhteyttä. Ota nyt yhteyttä johonkin näistä. He voivat auttaa.",
+      "therapistNote": "Jos jatkat, terapeuttisi saa lyhyen viestin, että sinulla voi olla vaikeaa. Voi kestää tunteja tai päiviä, ennen kuin hän näkee sen."
+    },
+    "getHelpLink": "Hae apua nyt"
   },
   "checkInPrime": {
     "withTopic": "Kiitos tilannekatsauksesta. Näen tilannekatsauksesi, niin voimme jatkaa siitä. Mikä tuntuu juuri nyt tärkeimmältä puhua?",
@@ -277,5 +280,11 @@
       "Minun täytyy vain purkaa tunteita",
       "Istu kanssani hetki"
     ]
+  },
+  "crisisWatch": {
+    "body": "Osa kirjoittamastasi kuulostaa todella raskaalta. Sinun ei tarvitse kantaa sitä yksin: ihminen voi puhua kanssasi juuri nyt."
+  },
+  "remembered": {
+    "ask": "Miten se sujui?"
   }
 }

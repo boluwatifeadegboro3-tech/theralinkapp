@@ -84,7 +84,9 @@
     "sortAria": "Klienten sortieren nach",
     "sortLastActive": "Zuletzt aktiv",
     "sortRiskSeverity": "Risikoschwere",
-    "sortName": "Name (A–Z)"
+    "sortName": "Name (A–Z)",
+    "filterLowEngagement": "Geringes Engagement",
+    "lastCheckInAgo": "Eingecheckt {{time}}"
   },
   "clientDetail": {
     "openWorkspace": "Arbeitsbereich",
@@ -189,6 +191,11 @@
         "safety": "Sicherheitsaspekte",
         "goals": "Therapieziele"
       }
+    },
+    "flagConcern": "Anliegen melden",
+    "notesAndPlan": "Arbeitsbereich",
+    "panel": {
+      "assignExercise": "Übung zuweisen"
     }
   },
   "invite": {
@@ -320,7 +327,10 @@
     "aiDraftReady": "KI-Entwurf bereit. Bei Bedarf bearbeiten.",
     "draftFailedFallback": "Entwurf konnte nicht erstellt werden",
     "customThemePlaceholder": "Eigenes Thema hinzufügen…",
-    "noDetailsRecorded": "Keine Details erfasst."
+    "noDetailsRecorded": "Keine Details erfasst.",
+    "crisisFlagPrompt": {
+      "flagConcern": "Anliegen melden"
+    }
   },
   "sessionPrep": {
     "title": "KI-Sitzungsvorbereitung",
@@ -455,7 +465,12 @@
       "noteOnly": "Schriftliche Notiz",
       "stress": "Stress {{n}}",
       "sleep": "Schlaf {{n}}/5",
-      "energy": "Energie {{n}}/5"
+      "energy": "Energie {{n}}/5",
+      "noCheckIns": "Bisher keine Check-ins geteilt."
+    },
+    "flagConcern": "Anliegen melden",
+    "sections": {
+      "copingPlanHint": "Für schwierigere Momente"
     }
   },
   "availability": {
@@ -859,7 +874,10 @@
     "subheading": "Verfolgen Sie Reflexionen, Aufgaben und Engagement über Ihre gesamte Klientenliste.",
     "recentAssignments": "Letzte Aufgaben",
     "noAssignments": "Noch keine Aufgaben.",
-    "clientFallback": "Klient"
+    "clientFallback": "Klient",
+    "status": {
+      "done": "Erledigt"
+    }
   },
   "boundariesCard": {
     "heading": "Grenzen & Modell zwischen den Sitzungen",
@@ -1009,7 +1027,10 @@
     "lastActivityNever": "Nie",
     "lastActivityLine": "{{reason}} · Letzte Aktivität {{time}}",
     "view": "Ansehen",
-    "showLess": "Weniger anzeigen"
+    "showLess": "Weniger anzeigen",
+    "chatAria": "Chat mit {{name}}",
+    "tagLowEngagement": "Geringes Engagement",
+    "noCheckInsYet": "Noch keine Check-in-Daten verfügbar."
   },
   "credentialReverificationBanner": {
     "title": "Qualifikationen werden erneut überprüft",
@@ -1608,7 +1629,9 @@
       "warm": "Warmherzig",
       "direct": "Direkt",
       "playful": "Verspielt"
-    }
+    },
+    "accepting": "Nimmt neue Klienten an",
+    "notAccepting": "Nimmt keine neuen Klienten an"
   },
   "therapistRequestsView": {
     "title": "Anfragen, die eine Antwort brauchen",
@@ -1671,7 +1694,8 @@
     "saveFailedTitle": "Fehler",
     "saveFailedDesc": "Das Profil konnte nicht gespeichert werden.",
     "savedTitle": "Gespeichert",
-    "savedDesc": "Profil erfolgreich aktualisiert."
+    "savedDesc": "Profil erfolgreich aktualisiert.",
+    "deleteAccount": "Konto löschen"
   },
   "therapistSidebar": {
     "groups": {
@@ -1821,7 +1845,8 @@
     "moodLabel": "Stimmung",
     "stressLabel": "Stress",
     "searchClientsPlaceholder": "Klienten suchen…",
-    "noClientsFound": "Keine Klienten gefunden."
+    "noClientsFound": "Keine Klienten gefunden.",
+    "selectClientAria": "Klienten auswählen"
   },
   "sessionSavingsCard": {
     "footer": "Diese Zusammenfassung zu lesen = <1>~{{minutes}} Minuten gespart</1> zu Beginn Ihrer Sitzung.",
@@ -2889,14 +2914,14 @@
   "flagConcernDialog": {
     "eyebrow": "Klinisches Anliegen",
     "title": "Ein Anliegen zu {{name}} melden",
-    "description": "Beschreiben Sie, was Sie beunruhigt. Dies erstellt eine Risikomeldung, die zusammen mit systemseitig erkannten Warnungen überprüft wird — {{name}} wird nicht direkt benachrichtigt.",
+    "description": "Dies setzt einen Sicherheitshinweis in die Akte von {{name}}, als Erinnerung für dich. {{name}} kann ihn nicht sehen. Niemand bei Theralink geht ihm nach. Wenn jemand in Gefahr sein könnte, handle bitte selbst.",
     "noteLabel": "Was beunruhigt Sie?",
     "notePlaceholder": "z. B. Der Klient beschrieb ein Gefühl der Hoffnungslosigkeit und zog sich von Plänen zurück, auf die er sich gefreut hatte …",
     "cancel": "Abbrechen",
     "submit": "Anliegen melden",
     "sending": "Wird gemeldet …",
     "successTitle": "Anliegen gemeldet",
-    "successDesc": "Ihre Notiz zu {{name}} wurde als Risikomeldung zur Überprüfung erfasst.",
+    "successDesc": "Der Hinweis steht in der Akte von {{name}}. Niemand bei Theralink geht ihm nach, unternimm weitere Schritte also bitte selbst.",
     "errorTitle": "Anliegen konnte nicht gemeldet werden",
     "errorDesc": "Bitte versuchen Sie es erneut. Wenn dies weiterhin auftritt, wenden Sie sich an den Support."
   },
@@ -2922,6 +2947,13 @@
       "quick": "Kurznotizen",
       "session": "Sitzungsnotizen",
       "homework": "Aufgaben"
-    }
+    },
+    "statusDone": "Erledigt"
+  },
+  "therapistRow": {
+    "notTaking": "Nimmt keine neuen Klienten an"
+  },
+  "practiceSuggestions": {
+    "done": "Erledigt"
   }
 }

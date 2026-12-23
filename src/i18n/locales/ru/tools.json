@@ -136,6 +136,9 @@
             "title": "Вечерний ритуал перед сном",
             "description": "Короткий вечерний чек-лист, помогающий телу настроиться на сон",
             "time": "3 мин"
+          },
+          "relapse-plan": {
+            "title": "План профилактики рецидива"
           }
         }
       },
@@ -351,6 +354,12 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "Слишком много шума или света"
+          },
+          "cant-sleep-settle": {
+            "title": "Настройтесь на сон"
           }
         }
       },

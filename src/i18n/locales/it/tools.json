@@ -136,6 +136,9 @@
             "title": "Routine della sera",
             "description": "Una breve checklist serale per aiutare il tuo corpo a prepararsi al sonno",
             "time": "3 min"
+          },
+          "relapse-plan": {
+            "title": "Piano di prevenzione delle ricadute"
           }
         }
       },
@@ -351,6 +354,12 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "Troppo rumore o troppa luce"
+          },
+          "cant-sleep-settle": {
+            "title": "Preparati a dormire"
           }
         }
       },

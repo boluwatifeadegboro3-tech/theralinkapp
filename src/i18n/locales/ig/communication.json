@@ -62,5 +62,14 @@
   },
   "typingIndicator": {
     "avatarAlt": "Onye enyemaka Thera"
+  },
+  "sessionRoom": {
+    "join": "Sonye na Njem Ịntanetị",
+    "goals": "Ebumnuche maka ọgwụgwọ",
+    "noCheckIns": "Ekekọrịtabeghị ntinye aka ọ bụla.",
+    "status": {
+      "completed": "Emechaala"
+    },
+    "days_other": "ụbọchị {{count}}"
   }
 }

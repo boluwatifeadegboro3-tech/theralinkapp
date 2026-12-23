@@ -1094,5 +1094,12 @@
     "reasonPlaceholder": "Grunn (valgfritt)",
     "cancel": "Avbryt",
     "removeConfirm": "Fjern"
+  },
+  "adminConsole": {
+    "intake": "Klientinntak-pipeline",
+    "nav": {
+      "profileChanges": "Profilendringer",
+      "supportTickets": "Support-saker"
+    }
   }
 }

@@ -1096,5 +1096,10 @@
       "title": "Chọrọ Enyemaka?",
       "body": "O nwere ajụjụ banyere nzuzo ma ọ bụ nchekwa? Kpọtụrụ anyị na <1>info@theralinkapp.me</1>. Ị nwekwara ike gụọ <2>Ajụjụ A Na-ajụkarị Nchekwa</2>."
     }
+  },
+  "legalPage": {
+    "dangerLead": "Ị nọ n'ihe ize ndụ ugbu a?",
+    "dangerLink": "Nweta enyemaka ugbu a",
+    "privacy": "Amụma Nzuzo"
   }
 }

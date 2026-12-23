@@ -182,7 +182,8 @@
     "toastUserBanned": "Utilisateur banni",
     "toastUserSuspended_one": "Utilisateur suspendu pour {{count}} jour",
     "toastUserSuspended_other": "Utilisateur suspendu pour {{count}} jours",
-    "toastModerationCleared": "Modération levée"
+    "toastModerationCleared": "Modération levée",
+    "caseloadActiveClients": "Clients actifs"
   },
   "applicationFullDetail": {
     "preparingLinks": "Préparation des liens sécurisés…",
@@ -1078,5 +1079,12 @@
     "reasonPlaceholder": "Motif (facultatif)",
     "cancel": "Annuler",
     "removeConfirm": "Retirer"
+  },
+  "adminConsole": {
+    "intake": "Pipeline d'intégration des clients",
+    "nav": {
+      "profileChanges": "Modifications de profil",
+      "supportTickets": "Tickets de support"
+    }
   }
 }

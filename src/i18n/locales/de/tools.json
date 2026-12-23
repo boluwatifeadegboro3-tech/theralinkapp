@@ -136,6 +136,9 @@
             "title": "Schlaf-Abendroutine",
             "description": "Eine kurze abendliche Checkliste, die deinem Körper hilft, sich auf den Schlaf einzustellen",
             "time": "3 Min."
+          },
+          "relapse-plan": {
+            "title": "Rückfallpräventionsplan"
           }
         }
       },
@@ -351,6 +354,12 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "Zu viel Lärm oder Licht"
+          },
+          "cant-sleep-settle": {
+            "title": "Zur Ruhe kommen"
           }
         }
       },

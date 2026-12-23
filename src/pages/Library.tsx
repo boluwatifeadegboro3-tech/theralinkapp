@@ -355,7 +355,7 @@ export default function Library() {
       {guide ? (
       <>
       <div className="fixed inset-x-0 top-0 z-40 h-[3px] bg-muted/60" aria-hidden="true"><div className="h-full bg-forest transition-[width] duration-150" style={{ width: `${readProgress}%` }} /></div>
-      <div className="relative h-[330px] w-full overflow-hidden sm:h-[380px]">
+      <div className="on-photo relative h-[330px] w-full overflow-hidden sm:h-[380px]">
         <img src={GUIDE_PHOTOS[guide.id] ?? GUIDE_FALLBACK_PHOTO} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/30 to-foreground/10" aria-hidden="true" />
         <div className="absolute left-3 top-3 rounded-full bg-card/90">
@@ -403,7 +403,7 @@ export default function Library() {
               </div>
             </section>
             {secIndex === 0 && guide.tryIt && (
-              <Link to={guide.tryIt.to} className="relative block h-40 overflow-hidden rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
+              <Link to={guide.tryIt.to} className="on-photo relative block h-40 overflow-hidden rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
                 <img src={momentImageForPath(guide.tryIt.to) ?? GUIDE_FALLBACK_PHOTO} alt="" className="absolute inset-0 h-full w-full object-cover" />
                 <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/35 to-transparent" aria-hidden="true" />
                 <span className="absolute inset-x-4 bottom-4 text-background">
@@ -589,7 +589,7 @@ export default function Library() {
                       .filter((g): g is GuideListing => !!g && !picks.some((p) => p.guide.id === g.id))
                       .map((guide) => ({ guide, reason: '', momentPath: undefined as string | undefined })),
                   ].slice(0, 4).map(({ guide: g, reason, momentPath }, i) => (
-                    <Link key={g.id} to={`/library/${g.id}`} className="relative block h-40 w-[250px] shrink-0 overflow-hidden rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
+                    <Link key={g.id} to={`/library/${g.id}`} className="on-photo relative block h-40 w-[250px] shrink-0 overflow-hidden rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
                       <img src={(momentPath && momentImageForPath(momentPath)) || areaPhoto(reason ? g.category : (['emotional-regulation', 'sleep-rest', 'thought-patterns', 'low-mood'][i] ?? 'hope-rebuilding'))} alt="" width={500} height={320} className="absolute inset-0 h-full w-full object-cover" />
                       <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/30 to-transparent" aria-hidden="true" />
                       {reason && (
@@ -614,7 +614,7 @@ export default function Library() {
                     <h2 id={themeHeadingId(theme.title)} className="mb-3 font-display text-xl text-foreground">{t(`libraryPage.themes.${theme.title}`, theme.title)}</h2>
                     <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                       {areas.map((area) => (
-                        <button key={area.id} type="button" onClick={() => setParams({ area: area.id })} aria-label={area.title} className="relative h-28 overflow-hidden rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
+                        <button key={area.id} type="button" onClick={() => setParams({ area: area.id })} aria-label={area.title} className="on-photo relative h-28 overflow-hidden rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
                           <img src={areaPhoto(area.id)} alt="" loading="lazy" width={400} height={280} className="absolute inset-0 h-full w-full object-cover" />
                           <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/25 to-transparent" aria-hidden="true" />
                           <span aria-hidden="true" className="absolute inset-x-3 bottom-2.5 font-display text-[16px] leading-tight text-background">{AREA_SHORT[area.id] ?? area.title}</span>

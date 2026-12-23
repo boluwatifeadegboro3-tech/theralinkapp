@@ -182,7 +182,8 @@
     "toastUserBanned": "تم حظر المستخدم",
     "toastUserSuspended_one": "تم تعليق المستخدم ليوم واحد",
     "toastUserSuspended_other": "تم تعليق المستخدم لمدة {{count}} أيام",
-    "toastModerationCleared": "تم مسح إجراءات الإشراف"
+    "toastModerationCleared": "تم مسح إجراءات الإشراف",
+    "caseloadActiveClients": "العملاء النشطون"
   },
   "applicationFullDetail": {
     "preparingLinks": "جارٍ تحضير الروابط الآمنة…",
@@ -1078,5 +1079,12 @@
     "reasonPlaceholder": "السبب (اختياري)",
     "cancel": "إلغاء",
     "removeConfirm": "إزالة"
+  },
+  "adminConsole": {
+    "intake": "مسار استقبال العملاء",
+    "nav": {
+      "profileChanges": "تغييرات الملف",
+      "supportTickets": "تذاكر الدعم"
+    }
   }
 }

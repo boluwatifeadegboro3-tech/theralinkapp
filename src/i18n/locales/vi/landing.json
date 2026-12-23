@@ -540,7 +540,10 @@
       }
     },
     "finalHeading": "Mang Theralink đến tổ chức của bạn",
-    "finalBody": "Theralink không phải là dịch vụ khẩn cấp. Thành viên luôn được chỉ dẫn các kênh trợ giúp khẩn cấp tại địa phương."
+    "finalBody": "Theralink không phải là dịch vụ khẩn cấp. Thành viên luôn được chỉ dẫn các kênh trợ giúp khẩn cấp tại địa phương.",
+    "v2": {
+      "step2Title": "Mời mọi người của bạn"
+    }
   },
   "photoShowcase": {
     "client": {
@@ -581,5 +584,14 @@
         "body": "Hồ sơ công khai để khách hàng mới tìm thấy bạn."
       }
     }
+  },
+  "clientLanding": {
+    "forTherapists": "Tôi là nhà trị liệu",
+    "forOrganisations": "Dành cho tổ chức",
+    "orgsTitle": "Dành cho tổ chức",
+    "endTitle": "Bạn không cần phải"
+  },
+  "therapistLanding": {
+    "trust1": "Riêng tư và bảo mật"
   }
 }

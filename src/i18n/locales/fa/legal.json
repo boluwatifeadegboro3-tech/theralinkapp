@@ -89,7 +89,8 @@
     "section13Title": "۱۳. تماس",
     "section13Intro": "اگر دربارهٔ این سیاست یا داده‌های خود پرسشی دارید:",
     "section13Email": "ایمیل: <1>info@theralinkapp.me</1>",
-    "section13Location": "محل: بریتانیا"
+    "section13Location": "محل: بریتانیا",
+    "section8TherapistTitle": "درمانگر شما"
   },
   "terms": {
     "brandName": "Theralink",
@@ -1096,5 +1097,10 @@
       "title": "به کمک نیاز دارید؟",
       "body": "پرسشی دربارهٔ حریم خصوصی یا امنیت دارید؟ با ما به نشانی <1>info@theralinkapp.me</1> تماس بگیرید. همچنین می‌توانید <2>پرسش‌های متداول امنیتی</2> را بخوانید."
     }
+  },
+  "legalPage": {
+    "dangerLead": "همین حالا در خطر هستید؟",
+    "dangerLink": "همین حالا کمک بگیرید",
+    "privacy": "سیاست حفظ حریم خصوصی"
   }
 }

@@ -105,7 +105,11 @@
       "low": "cuando me sentí decaído",
       "lonely": "cuando me sentí solo",
       "panicky": "cuando sentí pánico"
-    }
+    },
+    "notSafe": "No estoy a salvo",
+    "notSafeSub": "Obtén ayuda ahora de personas que pueden ayudarte hoy",
+    "sameCard": "Más o menos igual",
+    "howAreYouNowTitle": "¿Cómo estás ahora?"
   },
   "actions": {
     "spiralling": {
@@ -528,7 +532,10 @@
     "tryGrounding": "Prueba el anclaje",
     "talkToThera": "Habla con Thera",
     "done": "Lo calmaste un poco.",
-    "howItWorks": "Nombra lo que te da vueltas, decide si necesita tu atención ahora o puede esperar, y luego calma tu respiración por unas rondas. La ansiedad suele aliviarse cuando el pensamiento tiene algún lugar adónde ir."
+    "howItWorks": "Nombra lo que te da vueltas, decide si necesita tu atención ahora o puede esperar, y luego calma tu respiración por unas rondas. La ansiedad suele aliviarse cuando el pensamiento tiene algún lugar adónde ir.",
+    "privateLine": "Privado para ti.",
+    "urgentHelp": "Pedir ayuda urgente",
+    "tryGroundingInstead": "Prueba con el anclaje"
   },
   "numb": {
     "headingPlain": "El entumecimiento es protección.",
@@ -638,7 +645,8 @@
       "stepDefault": "Bebe un vaso de agua y luego haz la única cosa que ya tienes delante.",
       "why": "Empezar pequeño es suficiente por ahora."
     },
-    "howItWorks": "Primero una respiración lenta y pausada, al ritmo del círculo creciendo y achicándose — sin necesidad de pensar. Luego soltarás lo que te pesa y te ayudaremos a elegir solo una cosa por donde empezar."
+    "howItWorks": "Primero una respiración lenta y pausada, al ritmo del círculo creciendo y achicándose — sin necesidad de pensar. Luego soltarás lo que te pesa y te ayudaremos a elegir solo una cosa por donde empezar.",
+    "resumeTitle": "Estoy abrumado"
   },
   "spiralling": {
     "heading": "Vamos a calmar esto juntos",
@@ -651,7 +659,8 @@
     "talkToThera": "Habla con Thera",
     "done": "Esas son {{target}} rondas.",
     "doneBody": "Nota tus hombros. Nota tu mandíbula.",
-    "howItWorks": "Esto es la respiración 4-7-8: inhala durante 4, mantén 7, exhala durante 8. La exhalación larga ralentiza tu ritmo cardíaco y le dice a tu cuerpo que es seguro dejar de dar vueltas."
+    "howItWorks": "Esto es la respiración 4-7-8: inhala durante 4, mantén 7, exhala durante 8. La exhalación larga ralentiza tu ritmo cardíaco y le dice a tu cuerpo que es seguro dejar de dar vueltas.",
+    "line": "No hay nada que decidir. Solo sigue el círculo."
   },
   "grief": {
     "heading": "El duelo llega en olas, no en etapas",
@@ -834,7 +843,9 @@
     "skipStep": "Saltar este paso",
     "breatheIn": "Inhala",
     "breatheOut": "Exhala",
-    "privateNote": "Solo tú puedes ver esto, salvo que decidas compartirlo."
+    "privateNote": "Solo tú puedes ver esto, salvo que decidas compartirlo.",
+    "next": "Siguiente",
+    "somethingElse": "Algo más"
   },
   "racing_heart": {
     "headingPlain": "Tu corazón va muy rápido.",
@@ -914,5 +925,8 @@
     "count": "Respiración {{n}} de {{total}}",
     "continue": "Continuar",
     "skip": "Omitir respiración"
+  },
+  "makeOwn": {
+    "getHelp": "Obtener ayuda ahora"
   }
 }

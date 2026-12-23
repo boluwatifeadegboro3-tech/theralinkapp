@@ -273,11 +273,16 @@
       "shout": "Shout：发送 HELLO 至 85258",
       "international": "国际：访问 /get-help",
       "viewAllResources": "查看所有危机资源",
-      "continueAnyway": "仍然继续与 Thera 聊天"
+      "continueAnyway": "仍然继续与 Thera 聊天",
+      "notMonitored": "Theralink 没有人在查看这段对话，也不会有人联系你。请现在联系以下任一渠道，他们能够提供帮助。",
+      "therapistNote": "如果你继续，你的治疗师会收到一条简短提示，说明你可能正处于困难中。他们可能要几小时甚至几天后才会看到。"
     },
     "newChatLabel": "新对话",
     "historyLabel": "历史",
     "notCrisisNote": "Thera 不是危机服务。",
     "getHelpLink": "立即获取帮助"
+  },
+  "crisisWatch": {
+    "body": "你写的一些内容听起来非常沉重。你不必独自承受：现在就有人可以和你谈谈。"
   }
 }

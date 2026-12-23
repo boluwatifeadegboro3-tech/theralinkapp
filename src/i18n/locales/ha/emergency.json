@@ -237,7 +237,26 @@
     "takeAMoment": "Ɗauki ɗan lokaci. Kana nan. Kana lafiya.",
     "tryAnotherExercise": "Gwada Wani Atisaye",
     "feelingBetter": "Ina Jin Daɗi",
-    "stillStrugglingTalk": "Har yanzu kana fama? Yi magana akai"
+    "stillStrugglingTalk": "Har yanzu kana fama? Yi magana akai",
+    "v2": {
+      "inDanger": "Kana cikin haɗari yanzu?",
+      "notSafe": "Ba na cikin aminci",
+      "notSafeSub": "Nemi taimako yanzu daga mutanen da za su iya taimakawa yau",
+      "howNow": "Yaya kake ji yanzu?",
+      "calmer": "Na fi natsuwa",
+      "same": "Kusan haka yake",
+      "stillBad": "Har yanzu da muni",
+      "forFour": "a hankali, ƙidaya 4",
+      "forSix": "a hankali, ƙidaya 6",
+      "breatheIn": "Shaƴa iska",
+      "breatheOut": "Fitar iska",
+      "next": "Na Gaba",
+      "done": "An Kammala",
+      "pause": "Dakata",
+      "resume": "Ci Gaba",
+      "getHelpNow": "Nemi taimako yanzu"
+    },
+    "stepOf": "Mataki {{current}} na {{total}}"
   },
   "analysis.fallbackOpening": "Ina jin ka. Yana buƴatar ƴarfin hali don raba abin da ke faruwa a cikinka. Bari mu yi aiki akan wannan tare. me yake jin yafi mamaye ka yanzu?",
   "analysis.fallbackReply1": "Hakan na jin nauyi sosai. Lokacin da ka shirya, ina son jin ƴari game da hakan.",

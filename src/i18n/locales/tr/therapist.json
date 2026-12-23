@@ -84,7 +84,9 @@
     "sortAria": "Danışanları sırala",
     "sortLastActive": "Son aktif",
     "sortRiskSeverity": "Risk şiddeti",
-    "sortName": "İsim (A–Z)"
+    "sortName": "İsim (A–Z)",
+    "filterLowEngagement": "Düşük katılım",
+    "lastCheckInAgo": "{{time}} giriş yaptı"
   },
   "clientDetail": {
     "openWorkspace": "Çalışma Alanı",
@@ -189,6 +191,11 @@
         "safety": "Güvenlik hususları",
         "goals": "Terapi hedefleri"
       }
+    },
+    "flagConcern": "Endişe bildir",
+    "notesAndPlan": "Çalışma alanı",
+    "panel": {
+      "assignExercise": "Egzersiz ata"
     }
   },
   "invite": {
@@ -320,7 +327,10 @@
     "aiDraftReady": "AI taslağı hazır. Gerekirse düzenle.",
     "draftFailedFallback": "Taslak oluşturulamadı",
     "customThemePlaceholder": "Kendi temanızı ekleyin…",
-    "noDetailsRecorded": "Kayıtlı ayrıntı yok."
+    "noDetailsRecorded": "Kayıtlı ayrıntı yok.",
+    "crisisFlagPrompt": {
+      "flagConcern": "Endişe bildir"
+    }
   },
   "sessionPrep": {
     "title": "Yapay Zeka Seans Hazırlığı",
@@ -455,7 +465,12 @@
       "noteOnly": "Yazılı not",
       "stress": "Stres {{n}}",
       "sleep": "Uyku {{n}}/5",
-      "energy": "Enerji {{n}}/5"
+      "energy": "Enerji {{n}}/5",
+      "noCheckIns": "Henüz paylaşılan durum kaydı yok."
+    },
+    "flagConcern": "Endişe bildir",
+    "sections": {
+      "copingPlanHint": "Daha zor anlar için"
     }
   },
   "availability": {
@@ -760,7 +775,8 @@
       "expired": "Süresi Doldu",
       "cancelled": "İptal Edildi"
     },
-    "back": "Geri"
+    "back": "Geri",
+    "kicker": "Terapistin"
   },
   "invitationPage": {
     "pageTitle": "Terapist daveti · Theralink",
@@ -859,7 +875,10 @@
     "subheading": "Danışan grubunuz genelinde düşünceleri, ödevleri ve katılımı takip edin.",
     "recentAssignments": "Son Ödevler",
     "noAssignments": "Henüz ödev yok.",
-    "clientFallback": "Danışan"
+    "clientFallback": "Danışan",
+    "status": {
+      "done": "Bitti"
+    }
   },
   "boundariesCard": {
     "heading": "Sınırlar ve seanslar arası model",
@@ -1009,7 +1028,9 @@
     "lastActivityNever": "Hiç",
     "lastActivityLine": "{{reason}} · Son etkinlik {{time}}",
     "view": "Görüntüle",
-    "showLess": "Daha az göster"
+    "showLess": "Daha az göster",
+    "tagLowEngagement": "Düşük katılım",
+    "noCheckInsYet": "Henüz kontrol verisi mevcut değil."
   },
   "credentialReverificationBanner": {
     "title": "Belgeler yeniden doğrulanıyor",
@@ -1608,7 +1629,9 @@
       "warm": "Sıcak",
       "direct": "Doğrudan",
       "playful": "Neşeli"
-    }
+    },
+    "accepting": "Yeni danışan kabul ediyor",
+    "notAccepting": "Yeni danışan almıyor"
   },
   "therapistRequestsView": {
     "title": "Yanıt bekleyen istekler",
@@ -1671,7 +1694,8 @@
     "saveFailedTitle": "Hata",
     "saveFailedDesc": "Profil kaydedilemedi.",
     "savedTitle": "Kaydedildi",
-    "savedDesc": "Profil başarıyla güncellendi."
+    "savedDesc": "Profil başarıyla güncellendi.",
+    "deleteAccount": "Hesabı sil"
   },
   "therapistSidebar": {
     "groups": {
@@ -1821,7 +1845,8 @@
     "moodLabel": "Ruh Hali",
     "stressLabel": "Stres",
     "searchClientsPlaceholder": "Danışan ara…",
-    "noClientsFound": "Danışan bulunamadı."
+    "noClientsFound": "Danışan bulunamadı.",
+    "selectClientAria": "Bir danışan seçin"
   },
   "sessionSavingsCard": {
     "footer": "Bu özeti okumak = seansınızın başında <1>~{{minutes}} dakika tasarruf</1> demektir.",
@@ -2889,14 +2914,14 @@
   "flagConcernDialog": {
     "eyebrow": "Klinik endişe",
     "title": "{{name}} hakkında bir endişe bildir",
-    "description": "Sizi neyin endişelendirdiğini açıklayın. Bu, sistem tarafından algılanan uyarılarla birlikte incelenen bir risk işareti oluşturur — {{name}} doğrudan bilgilendirilmez.",
+    "description": "Bu, size hatırlatma olarak {{name}} kaydına bir güvenlik işareti ekler. {{name}} bunu göremez. Theralink'te kimse bunu takip etmeyecek; birisi tehlikede olabilirse lütfen kendiniz harekete geçin.",
     "noteLabel": "Sizi ne endişelendiriyor?",
     "notePlaceholder": "örn. Danışan kendini umutsuz hissettiğini belirtti ve sabırsızlıkla beklediği planlardan geri çekildi…",
     "cancel": "İptal",
     "submit": "Endişe bildir",
     "sending": "Bildiriliyor…",
     "successTitle": "Endişe bildirildi",
-    "successDesc": "{{name}} hakkındaki notunuz inceleme için bir risk işareti olarak kaydedildi.",
+    "successDesc": "İşaret {{name}} kaydına eklendi. Theralink'te kimse bunu takip etmeyecek; sonraki adımı kendiniz atın.",
     "errorTitle": "Endişe bildirilemedi",
     "errorDesc": "Lütfen tekrar deneyin. Bu sorun devam ederse destek ekibiyle iletişime geçin."
   },
@@ -2922,6 +2947,13 @@
       "quick": "Hızlı notlar",
       "session": "Seans notları",
       "homework": "Ödevler"
-    }
+    },
+    "statusDone": "Bitti"
+  },
+  "therapistRow": {
+    "notTaking": "Yeni danışan almıyor"
+  },
+  "practiceSuggestions": {
+    "done": "Bitti"
   }
 }

@@ -62,5 +62,15 @@
   },
   "typingIndicator": {
     "avatarAlt": "Thera اسسٹنٹ"
+  },
+  "sessionRoom": {
+    "join": "براؤزر میں شامل ہوں",
+    "goals": "تھراپی کے مقاصد",
+    "noCheckIns": "ابھی تک کوئی چیک ان شیئر نہیں کیا گیا۔",
+    "status": {
+      "completed": "مکمل"
+    },
+    "therapistFallback": "آپ کا معالج",
+    "days_other": "{{count}} دن"
   }
 }

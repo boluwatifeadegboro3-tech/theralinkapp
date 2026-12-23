@@ -273,11 +273,19 @@
       "shout": "Shout: SMS mit HELLO an 85258",
       "international": "International: besuchen Sie /get-help",
       "viewAllResources": "Alle Krisenressourcen anzeigen",
-      "continueAnyway": "Trotzdem mit Thera weiterchatten"
+      "continueAnyway": "Trotzdem mit Thera weiterchatten",
+      "notMonitored": "Niemand bei Theralink verfolgt dieses Gespräch, und niemand wird sich melden. Bitte wende dich jetzt an eine dieser Stellen. Dort sind Menschen, die helfen können.",
+      "therapistNote": "Wenn du weitermachst, bekommt deine Therapeutin oder dein Therapeut eine kurze Notiz, dass es dir vielleicht schlecht geht. Es kann Stunden oder Tage dauern, bis sie gesehen wird."
     },
     "newChatLabel": "Neuer Chat",
     "historyLabel": "Verlauf",
     "notCrisisNote": "Thera ist kein Krisendienst.",
     "getHelpLink": "Jetzt Hilfe holen"
+  },
+  "crisisWatch": {
+    "body": "Manches, was du geschrieben hast, klingt sehr schwer. Du musst das nicht allein tragen: Ein Mensch kann jetzt mit dir sprechen."
+  },
+  "remembered": {
+    "ask": "Wie ist es gelaufen?"
   }
 }

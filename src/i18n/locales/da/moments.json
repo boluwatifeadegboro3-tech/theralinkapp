@@ -93,7 +93,11 @@
       "low": "da jeg var nedtrykt",
       "lonely": "da jeg var ensom",
       "panicky": "da jeg følte panik"
-    }
+    },
+    "notSafe": "Jeg er ikke i sikkerhed",
+    "notSafeSub": "Få hjælp nu fra mennesker, der kan hjælpe i dag",
+    "sameCard": "Cirka det samme",
+    "howAreYouNowTitle": "Hvordan har du det nu?"
   },
   "actions": {
     "spiralling": {
@@ -409,6 +413,24 @@
         "label": "Tal med Thera",
         "body": "Bliv sammen med nogen, mens det passerer."
       }
+    },
+    "racing_heart": {
+      "coldWater": {
+        "label": "Koldt vand i ansigtet eller på håndledene"
+      },
+      "tryGrounding": {
+        "body": "Sanser, én ad gangen."
+      }
+    },
+    "restless": {
+      "tryGrounding": {
+        "body": "Sanser, én ad gangen."
+      }
+    },
+    "sensory_overload": {
+      "tryGrounding": {
+        "body": "Sanser, én ad gangen."
+      }
     }
   },
   "anxious": {
@@ -432,7 +454,9 @@
     "tryGrounding": "Prøv jordforbindelse",
     "talkToThera": "Tal med Thera",
     "done": "Du sænkede det et hak.",
-    "howItWorks": "Navngiv, hvad der kredser, afgør om det kræver dig lige nu eller kan vente, og sænk derefter din vejrtrækning i et par runder. Angst letter ofte, når tanken har et sted at gå hen."
+    "howItWorks": "Navngiv, hvad der kredser, afgør om det kræver dig lige nu eller kan vente, og sænk derefter din vejrtrækning i et par runder. Angst letter ofte, når tanken har et sted at gå hen.",
+    "privateLine": "Privat for dig.",
+    "tryGroundingInstead": "Prøv jordforbindelse i stedet"
   },
   "numb": {
     "headingPlain": "Følelsesløshed er beskyttelse.",
@@ -542,7 +566,8 @@
       "stepDefault": "Drik et glas vand, og gør så den ene ting, der allerede ligger foran dig.",
       "why": "Lille er nok lige nu."
     },
-    "howItWorks": "Et langsomt tempostyret åndedrag først, i takt med at cirklen vokser og skrumper. Ingen tænkning nødvendig. Derefter aflaster du, hvad der tynger dig, og vi hjælper dig med at vælge bare én ting at starte med."
+    "howItWorks": "Et langsomt tempostyret åndedrag først, i takt med at cirklen vokser og skrumper. Ingen tænkning nødvendig. Derefter aflaster du, hvad der tynger dig, og vi hjælper dig med at vælge bare én ting at starte med.",
+    "resumeTitle": "Jeg er overvældet"
   },
   "spiralling": {
     "heading": "Lad os sænke dette sammen",
@@ -555,7 +580,8 @@
     "talkToThera": "Tal med Thera",
     "done": "Det er {{target}} runder.",
     "doneBody": "Læg mærke til dine skuldre. Læg mærke til din kæbe.",
-    "howItWorks": "Dette er 4-7-8-vejrtrækning. Træk vejret ind i 4, hold i 7, ånd ud i 8. Det lange udåndingspust sænker din hjerterytme og fortæller din krop, at det er sikkert at stoppe spiralen."
+    "howItWorks": "Dette er 4-7-8-vejrtrækning. Træk vejret ind i 4, hold i 7, ånd ud i 8. Det lange udåndingspust sænker din hjerterytme og fortæller din krop, at det er sikkert at stoppe spiralen.",
+    "line": "Intet at beslutte. Følg bare cirklen."
   },
   "grief": {
     "heading": "Sorg kommer i bølger, ikke stadier",
@@ -732,5 +758,21 @@
     "needGrounding": "Jeg har brug for jordforbindelse",
     "done": "Bølgen vil passere. Det gør den altid.",
     "howItWorks": "Panik er en kropslig tilstand, ikke et tænkeproblem. Disse tre arbejder direkte med kroppen: køl ned, mærk dine fødder på jorden, og sænk så din vejrtrækning, i den rækkefølge."
+  },
+  "newMoments": {
+    "skipStep": "Spring dette trin over",
+    "breatheIn": "Træk vejret ind",
+    "breatheOut": "Ånd ud",
+    "next": "Næste",
+    "somethingElse": "Noget andet"
+  },
+  "racing_heart": {
+    "step2Body": "Ind i 4. Ud i 8. Gentag, indtil bølgen passerer."
+  },
+  "self_doubt": {
+    "finish": "det er nok for nu"
+  },
+  "makeOwn": {
+    "getHelp": "Få hjælp nu"
   }
 }

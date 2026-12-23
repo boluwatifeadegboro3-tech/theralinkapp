@@ -237,7 +237,26 @@
     "takeAMoment": "Were ntabi anya. Ị nọ ebe a. Ị dị mma.",
     "tryAnotherExercise": "Nwaa Mmega Ahụ Ọzọ",
     "feelingBetter": "Ana M Enwe Mmetụta Mma",
-    "stillStrugglingTalk": "Ka ị na-ata ahụhụ? Kwuo okwu banyere ya"
+    "stillStrugglingTalk": "Ka ị na-ata ahụhụ? Kwuo okwu banyere ya",
+    "v2": {
+      "inDanger": "Ị nọ n'ihe ize ndụ ugbu a?",
+      "notSafe": "Anọghị m na nchekwa",
+      "notSafeSub": "Nweta enyemaka ugbu a n'aka ndị nwere ike inyere gị aka taa",
+      "howNow": "Kedu ka ọ dị gị ugbu a?",
+      "calmer": "Ahụ eruola m ala karịa",
+      "same": "Ọ fọrọ nke nta ka ọ bụrụ otu ihe ahụ",
+      "stillBad": "Ọ ka njọ",
+      "forFour": "nwayọ, ruo 4",
+      "forSix": "nwayọ, ruo 6",
+      "breatheIn": "Kuru ume",
+      "breatheOut": "Kupụ ume",
+      "stillBadSub": "Kparịta ya na Thera",
+      "next": "Na-esote",
+      "done": "Emechaala",
+      "pause": "Kwụsị Nwa Oge",
+      "resume": "Gaa N'ihu",
+      "getHelpNow": "Nweta enyemaka ugbu a"
+    }
   },
   "analysis.fallbackOpening": "Ana m anụ gị. Ọ chọrọ obi ike ikekọrịta ihe na-eme n'ime gị. Ka anyị rụọ ọrụ gafere nke a ọnụ. gịnị dị gị ka ọ na-eju gị karịa ugbu a?",
   "analysis.fallbackReply1": "Nke ahụ dị ka ihe dị arọ nke ukwuu. Mgbe ị dị njikere, ọ ga-amasị m ịnụ ihe ọzọ banyere ya.",

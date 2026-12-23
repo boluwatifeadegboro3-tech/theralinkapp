@@ -136,6 +136,9 @@
             "title": "Søvnavrunding",
             "description": "En kort kveldssjekkliste for å hjelpe kroppen din å roe seg til søvn",
             "time": "3 min"
+          },
+          "relapse-plan": {
+            "title": "Tilbakefallsforebyggingsplan"
           }
         }
       },

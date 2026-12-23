@@ -627,7 +627,10 @@
       }
     },
     "finalHeading": "Apportez Theralink à votre organisation",
-    "finalBody": "Theralink n'est pas un service d'urgence. Les membres se voient toujours proposer les ressources d'aide urgente locales."
+    "finalBody": "Theralink n'est pas un service d'urgence. Les membres se voient toujours proposer les ressources d'aide urgente locales.",
+    "v2": {
+      "step2Title": "Invitez vos membres"
+    }
   },
   "photoShowcase": {
     "client": {
@@ -668,5 +671,14 @@
         "body": "Un profil public pour que de nouveaux clients vous trouvent."
       }
     }
+  },
+  "clientLanding": {
+    "forTherapists": "Je suis thérapeute",
+    "forOrganisations": "Pour les organisations",
+    "orgsTitle": "Pour les organisations",
+    "endTitle": "Vous n'avez pas à"
+  },
+  "therapistLanding": {
+    "trust1": "Privé et sécurisé"
   }
 }

@@ -1,3 +1,5 @@
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 import { SelfHarmHelpNote } from '@/components/onboarding/SelfHarmHelpNote';
 import { SELF_HARM_ITEM_ID } from '@/lib/lifeExperiences';
 import { BrandLoader } from '@/components/BrandLoader';
@@ -75,6 +77,7 @@ function scheduleRegenerate(language: string, lifeIds: string[], customs: string
 }
 
 export default function FocusAreas() {
+  usePageMeta(PAGE_META.focusAreas);
   const { t, i18n } = useTranslation('dashboard');
   const { user, refreshProfile } = useAuth();
   const { toast } = useToast();

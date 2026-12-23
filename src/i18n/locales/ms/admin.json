@@ -1094,5 +1094,12 @@
     "reasonPlaceholder": "Sebab (pilihan)",
     "cancel": "Batal",
     "removeConfirm": "Alih keluar"
+  },
+  "adminConsole": {
+    "intake": "Saluran pengambilan klien",
+    "nav": {
+      "profileChanges": "Perubahan profil",
+      "supportTickets": "Tiket sokongan"
+    }
   }
 }

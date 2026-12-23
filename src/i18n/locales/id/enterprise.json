@@ -143,7 +143,8 @@
     "upgradeNow": "Tingkatkan Sekarang",
     "needMoreThanSeats": "Butuh lebih dari {{count}} kursi?",
     "contactEnterpriseTeam": "Hubungi tim enterprise kami untuk harga dan solusi khusus",
-    "contactUs": "Hubungi Kami"
+    "contactUs": "Hubungi Kami",
+    "seatsCountPlain": "{{count}} kursi"
   },
   "orgDashboard": {
     "activeMembers": "Anggota Aktif",
@@ -161,7 +162,8 @@
     "modulesCompleted": "Modul diselesaikan",
     "assessmentCompletion": "Penyelesaian penilaian",
     "privacyNotice": "Pemberitahuan Privasi",
-    "privacyNoticeBody": "Semua data yang ditampilkan di sini teragregasi dan dianonimkan. Data anggota individu tidak pernah terlihat oleh admin organisasi. Anggota mengontrol pengaturan privasi mereka sendiri dan dapat memilih keluar dari analitik agregat kapan saja."
+    "privacyNoticeBody": "Semua data yang ditampilkan di sini teragregasi dan dianonimkan. Data anggota individu tidak pernah terlihat oleh admin organisasi. Anggota mengontrol pengaturan privasi mereka sendiri dan dapat memilih keluar dari analitik agregat kapan saja.",
+    "lessonsFinished": "Pelajaran diselesaikan"
   },
   "orgMemberList": {
     "title": "Anggota Organisasi",
@@ -186,7 +188,8 @@
     "roleUpdatedDesc": "Anggota kini menjadi {{role}}.",
     "roleAdmin": "seorang admin",
     "roleMember": "anggota biasa",
-    "updateRoleFailedDesc": "Gagal memperbarui peran."
+    "updateRoleFailedDesc": "Gagal memperbarui peran.",
+    "joinedShort": "Bergabung {{date}}"
   },
   "enterprisePage": {
     "enterpriseShort": "Enterprise",
@@ -256,7 +259,8 @@
     "failedToStartCheckout": "Gagal memulai pembayaran.",
     "welcomeTitle": "Selamat Datang!",
     "joinedOrgDesc": "Anda telah bergabung dengan organisasi.",
-    "failedToJoinOrg": "Gagal bergabung dengan organisasi."
+    "failedToJoinOrg": "Gagal bergabung dengan organisasi.",
+    "forOrganisations": "Untuk organisasi"
   },
   "orgInviteManager": {
     "adminOnly": "Hanya admin organisasi yang dapat mengelola kode undangan.",
@@ -281,7 +285,8 @@
     "toastCopiedDescription": "Kode undangan disalin ke clipboard.",
     "toastDeletedTitle": "Kode dihapus",
     "toastDeletedDescription": "Kode undangan telah dihapus.",
-    "toastDeleteFailedDescription": "Gagal menghapus kode."
+    "toastDeleteFailedDescription": "Gagal menghapus kode.",
+    "seatsAvailable_one": "{{count}} kursi tersedia"
   },
   "orgSettingsTab": {
     "adminOnly": "Hanya admin organisasi yang dapat mengelola pengaturan.",
@@ -443,5 +448,10 @@
       "body": "{{checkIns}} check-in dan {{modules}} penyelesaian modul minggu ini, menunjukkan investasi aktif karyawan dalam kesejahteraan mental."
     },
     "footerDisclaimer": "Semua data digabungkan dan dianonimkan. Data individu tidak pernah dibagikan."
+  },
+  "orgInsights": {
+    "activeThisWeek": "Aktif minggu ini",
+    "lessonsThisWeek": "Pelajaran diselesaikan",
+    "teamActive": "{{pct}}% aktif"
   }
 }

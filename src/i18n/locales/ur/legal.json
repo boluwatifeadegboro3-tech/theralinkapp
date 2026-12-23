@@ -89,7 +89,8 @@
     "section13Title": "13۔ رابطہ",
     "section13Intro": "اگر آپ کے اس پالیسی یا آپ کے ڈیٹا کے بارے میں سوالات ہیں:",
     "section13Email": "ای میل: <1>info@theralinkapp.me</1>",
-    "section13Location": "مقام: برطانیہ"
+    "section13Location": "مقام: برطانیہ",
+    "section8TherapistTitle": "آپ کا معالج"
   },
   "terms": {
     "brandName": "Theralink",
@@ -1096,5 +1097,9 @@
       "title": "مدد کی ضرورت ہے؟",
       "body": "رازداری یا سیکیورٹی کے بارے میں سوالات؟ ہم سے <1>info@theralinkapp.me</1> پر رابطہ کریں۔ آپ <2>سیکیورٹی سوالات و جوابات</2> بھی پڑھ سکتے ہیں۔"
     }
+  },
+  "legalPage": {
+    "dangerLead": "کیا آپ ابھی خطرے میں ہیں؟",
+    "dangerLink": "ابھی مدد حاصل کریں"
   }
 }

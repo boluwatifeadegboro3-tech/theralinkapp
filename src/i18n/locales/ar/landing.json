@@ -627,7 +627,10 @@
       }
     },
     "finalHeading": "اجلب Theralink إلى مؤسستك",
-    "finalBody": "Theralink ليست خدمة طوارئ. يُعرض على الأعضاء دائمًا طرق المساعدة العاجلة المحلية."
+    "finalBody": "Theralink ليست خدمة طوارئ. يُعرض على الأعضاء دائمًا طرق المساعدة العاجلة المحلية.",
+    "v2": {
+      "step2Title": "ادعُ أفرادك"
+    }
   },
   "photoShowcase": {
     "client": {
@@ -668,5 +671,14 @@
         "body": "ملف شخصي عام ليجدك عملاء جدد."
       }
     }
+  },
+  "clientLanding": {
+    "forTherapists": "أنا معالج",
+    "forOrganisations": "للمؤسسات",
+    "orgsTitle": "للمؤسسات",
+    "endTitle": "لست مضطراً"
+  },
+  "therapistLanding": {
+    "trust1": "خاص وآمن"
   }
 }

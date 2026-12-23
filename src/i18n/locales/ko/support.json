@@ -273,11 +273,19 @@
       "shout": "Shout: 85258로 HELLO 문자 보내기",
       "international": "해외: /get-help 방문",
       "viewAllResources": "모든 위기 지원 정보 보기",
-      "continueAnyway": "그래도 Thera와 계속 대화하기"
+      "continueAnyway": "그래도 Thera와 계속 대화하기",
+      "notMonitored": "Theralink에서는 아무도 이 대화를 지켜보고 있지 않으며, 아무도 연락하지 않습니다. 지금 아래 중 한 곳에 연락하세요. 도와줄 수 있는 사람들입니다.",
+      "therapistNote": "계속하면 힘든 상황일 수 있다는 짧은 메모가 치료사에게 전달됩니다. 확인하기까지 몇 시간 또는 며칠이 걸릴 수 있습니다."
     },
     "newChatLabel": "새 채팅",
     "historyLabel": "기록",
     "notCrisisNote": "Thera는 위기 대응 서비스가 아닙니다.",
     "getHelpLink": "지금 도움 받기"
+  },
+  "crisisWatch": {
+    "body": "적어 주신 내용 중 일부가 무척 힘겹게 느껴집니다. 혼자 감당하지 않아도 됩니다. 지금 바로 사람과 이야기할 수 있습니다."
+  },
+  "remembered": {
+    "ask": "어땠나요?"
   }
 }

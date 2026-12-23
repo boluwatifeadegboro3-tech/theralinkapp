@@ -820,7 +820,8 @@
       "setLongerGoal": "Aseta pidemmän aikavälin tavoite",
       "forMorning": "Tälle aamulle",
       "forAfternoon": "Tälle iltapäivälle",
-      "forEvening": "Tälle illalle"
+      "forEvening": "Tälle illalle",
+      "next": "Seuraava"
     }
   },
   "checkInFlow": {
@@ -1173,6 +1174,9 @@
       "thinking": "Hetki…",
       "placeholder": "Sano niin paljon tai vähän kuin haluat…",
       "finish": "Siinä kaikki tältä erää"
+    },
+    "ratings": {
+      "functioningLow": "Ei hallittavissa"
     }
   },
   "progress": {
@@ -1733,6 +1737,12 @@
         "title": "Muistutukset ovat pois päältä",
         "body": "Tilannekatsausmuistutukset ovat aluksi pois päältä. Jos haluat lempeän päivittäisen muistutuksen, avaa ilmoitusasetukset ja ota muistutukset käyttöön sinulle sopivaan aikaan.",
         "actionLabel": "Avaa ilmoitusasetukset"
+      },
+      "betweenSessions": {
+        "actionLabel": "Avaa terapeuttini"
+      },
+      "alwaysHere": {
+        "cta": "Valmis"
       }
     },
     "therapist": {
@@ -2209,7 +2219,12 @@
     "loggedToast": "Kirjattu. Kiitos tilannekatsauksesta.",
     "sessionExpiredToast": "Istuntosi täytyy päivittää. Kirjaudu uudelleen sisään.",
     "saveFailedToast": "Tallennus ei onnistunut. Vastauksesi ovat yhä tallessa. Yritä uudelleen.",
-    "collapse": "Pienennä"
+    "collapse": "Pienennä",
+    "steps": {
+      "lonely": {
+        "title": "Tuntea oloni vähemmän yksinäiseksi"
+      }
+    }
   },
   "savedWorkCard": {
     "title": "Tallennetut työsi",
@@ -2444,7 +2459,9 @@
     "completed": "Suoritettu",
     "steadySteps": "Vakauttavat askeleet",
     "yourFocus": "Painopisteesi (pidempi suunnitelmasi): {{label}}",
-    "seeGoalProgress": "Katso tavoitteesi edistyminen →"
+    "seeGoalProgress": "Katso tavoitteesi edistyminen →",
+    "donePrefix": "Valmis",
+    "next": "Seuraava"
   },
   "activityPage": {
     "title": "Toiminta ja putki",
@@ -2794,7 +2811,13 @@
     "today": "Tänään",
     "yourSupport": "Tukesi",
     "explore": "Tutustu",
-    "crisisTileDesc": "Välitöntä tukea"
+    "crisisTileDesc": "Välitöntä tukea",
+    "dangerLead": "Oletko vaarassa juuri nyt?",
+    "notEmergency": "Theralinkiä ei valvota, eikä se ole hätäpalvelu. Jos olet vaarassa, soita paikalliseen hätänumeroon.",
+    "letItOut": {
+      "talk": "Käy se läpi"
+    },
+    "dangerLink": "Hae apua nyt"
   },
   "savedWork": {
     "categoryPrefix": "Terapeuttiset työkalut",
@@ -3359,7 +3382,8 @@
     "presentingConcerns": {
       "label": "Mikä tuo sinut terapiaan?",
       "hint": "Huolet, oireet tai tilanteet, joihin haluat apua.",
-      "placeholder": "esim. ahdistus, joka on kasvanut muutaman kuukauden ajan, univaikeudet..."
+      "placeholder": "esim. ahdistus, joka on kasvanut muutaman kuukauden ajan, univaikeudet...",
+      "question": "Mikä tuo sinut terapiaan?"
     },
     "relevantHistory": {
       "label": "Olennainen tausta",
@@ -3387,7 +3411,8 @@
     "saving": "Lähetetään…",
     "submittedTitle": "Alkuhaastattelulomake lähetetty",
     "submittedDesc": "Terapeuttisi näkee tämän nyt ennen seuraavaa istuntoasi.",
-    "saveError": "Alkuhaastattelulomaketta ei voitu tallentaa. Yritä uudelleen."
+    "saveError": "Alkuhaastattelulomaketta ei voitu tallentaa. Yritä uudelleen.",
+    "next": "Seuraava"
   },
   "intakeFormCard": {
     "title": "Auta terapeuttiasi tutustumaan sinuun",
@@ -3447,5 +3472,16 @@
     "tracks": "Ohjatut polut",
     "pickUp": "Jatka siitä, mihin jäit",
     "resumeBtn": "Jatka"
+  },
+  "premiumHome": {
+    "fromTherapist": "Terapeutiltasi"
+  },
+  "lookBack": {
+    "month": "Kuukautesi katsaus"
+  },
+  "weeklyCheckUp": {
+    "support": {
+      "emotional": "Keskustele Theran kanssa"
+    }
   }
 }

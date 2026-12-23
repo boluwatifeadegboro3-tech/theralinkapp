@@ -540,7 +540,10 @@
       }
     },
     "finalHeading": "Wprowadź Theralink do swojej organizacji",
-    "finalBody": "Theralink nie jest usługą ratunkową. Członkom zawsze pokazywane są lokalne ścieżki pilnej pomocy."
+    "finalBody": "Theralink nie jest usługą ratunkową. Członkom zawsze pokazywane są lokalne ścieżki pilnej pomocy.",
+    "v2": {
+      "step2Title": "Zaproś swoich ludzi"
+    }
   },
   "photoShowcase": {
     "client": {
@@ -581,5 +584,14 @@
         "body": "Publiczny profil, dzięki któremu znajdą Cię nowi klienci."
       }
     }
+  },
+  "clientLanding": {
+    "forTherapists": "Jestem terapeutą",
+    "forOrganisations": "Dla organizacji",
+    "orgsTitle": "Dla organizacji",
+    "endTitle": "Nie musisz"
+  },
+  "therapistLanding": {
+    "trust1": "Prywatne i bezpieczne"
   }
 }

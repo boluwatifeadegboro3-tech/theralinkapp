@@ -1,3 +1,5 @@
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 import { SessionClientBrief } from '@/components/session/SessionClientBrief';
 import { parseSessionBrief } from '@/lib/sessionBrief';
 import { SessionBriefView } from '@/components/therapist/SessionBriefView';
@@ -305,6 +307,7 @@ function ClientAssessmentsSection({ clientId }: { clientId: string }) {
 }
 
 export default function TherapistClient() {
+  usePageMeta(PAGE_META.therapistClient);
   const { t } = useTranslation('therapist');
   const { clientId } = useParams<{ clientId: string }>();
   // Opened from "Read the brief" on the console: land on the pre-session view.

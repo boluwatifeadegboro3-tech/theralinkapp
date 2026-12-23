@@ -136,6 +136,9 @@
             "title": "Slaap-afbouwroutine",
             "description": "Een korte avondchecklist om je lichaam te helpen tot rust komen voor het slapen",
             "time": "3 min"
+          },
+          "relapse-plan": {
+            "title": "Terugvalpreventieplan"
           }
         }
       },
@@ -351,6 +354,12 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "Te veel geluid of licht"
+          },
+          "cant-sleep-settle": {
+            "title": "Klaarmaken voor de nacht"
           }
         }
       },

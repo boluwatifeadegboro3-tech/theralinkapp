@@ -105,7 +105,11 @@
       "low": "quand je me sentais abattu",
       "lonely": "quand je me sentais seul",
       "panicky": "quand je paniquais"
-    }
+    },
+    "notSafe": "Je ne suis pas en sécurité",
+    "notSafeSub": "Obtenir de l'aide maintenant, auprès de personnes qui peuvent aider aujourd'hui",
+    "sameCard": "À peu près pareil",
+    "howAreYouNowTitle": "Comment te sens-tu maintenant ?"
   },
   "actions": {
     "spiralling": {
@@ -528,7 +532,9 @@
     "tryGrounding": "Essayer l'ancrage",
     "talkToThera": "Parle à Thera",
     "done": "Tu l'as un peu ralentie.",
-    "howItWorks": "Nomme ce qui tourne en boucle, décide si ça a besoin de ton attention maintenant ou si ça peut attendre, puis ralentis ta respiration pendant quelques cycles. L'anxiété s'apaise souvent dès que la pensée a un endroit où aller."
+    "howItWorks": "Nomme ce qui tourne en boucle, décide si ça a besoin de ton attention maintenant ou si ça peut attendre, puis ralentis ta respiration pendant quelques cycles. L'anxiété s'apaise souvent dès que la pensée a un endroit où aller.",
+    "privateLine": "Privé, rien que pour vous.",
+    "urgentHelp": "Obtenir de l'aide urgente"
   },
   "numb": {
     "headingPlain": "L'engourdissement est une protection.",
@@ -638,7 +644,8 @@
       "stepDefault": "Buvez un verre d’eau, puis faites la seule chose déjà devant vous.",
       "why": "Commencer petit suffit pour l’instant."
     },
-    "howItWorks": "D'abord une respiration lente et posée, au rythme du cercle qui grossit et rétrécit — aucune réflexion nécessaire. Ensuite tu déposeras ce qui te pèse et on t'aidera à choisir une seule chose par où commencer."
+    "howItWorks": "D'abord une respiration lente et posée, au rythme du cercle qui grossit et rétrécit — aucune réflexion nécessaire. Ensuite tu déposeras ce qui te pèse et on t'aidera à choisir une seule chose par où commencer.",
+    "resumeTitle": "Je suis débordé"
   },
   "spiralling": {
     "heading": "Ralentissons ça ensemble",
@@ -651,7 +658,8 @@
     "talkToThera": "Parle à Thera",
     "done": "Ça fait {{target}} cycles.",
     "doneBody": "Remarque tes épaules. Remarque ta mâchoire.",
-    "howItWorks": "C'est la respiration 4-7-8 : inspire pendant 4, retiens pendant 7, expire pendant 8. La longue expiration ralentit ton rythme cardiaque et dit à ton corps qu'il est en sécurité pour arrêter de s'emballer."
+    "howItWorks": "C'est la respiration 4-7-8 : inspire pendant 4, retiens pendant 7, expire pendant 8. La longue expiration ralentit ton rythme cardiaque et dit à ton corps qu'il est en sécurité pour arrêter de s'emballer.",
+    "line": "Rien à décider. Suis juste le cercle."
   },
   "grief": {
     "heading": "Le deuil vient par vagues, pas par étapes",
@@ -834,7 +842,9 @@
     "skipStep": "Passer cette étape",
     "breatheIn": "Inspirez",
     "breatheOut": "Expirez",
-    "privateNote": "Vous seul pouvez voir ceci, sauf si vous choisissez de le partager."
+    "privateNote": "Vous seul pouvez voir ceci, sauf si vous choisissez de le partager.",
+    "next": "Suivant",
+    "somethingElse": "Autre chose"
   },
   "racing_heart": {
     "headingPlain": "Votre cœur s'emballe.",
@@ -914,5 +924,8 @@
     "count": "Respiration {{n}} sur {{total}}",
     "continue": "Continuer",
     "skip": "Passer la respiration"
+  },
+  "makeOwn": {
+    "getHelp": "Obtenir de l'aide maintenant"
   }
 }

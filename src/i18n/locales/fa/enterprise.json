@@ -274,7 +274,8 @@
     "upgradeNow": "همین حالا ارتقا دهید",
     "needMoreThanSeats": "به بیش از {{count}} صندلی نیاز دارید؟",
     "contactEnterpriseTeam": "برای قیمت‌گذاری و راهکارهای سفارشی با تیم سازمانی ما تماس بگیرید",
-    "contactUs": "تماس با ما"
+    "contactUs": "تماس با ما",
+    "seatsCountPlain": "{{count}} صندلی"
   },
   "orgDashboard": {
     "activeMembers": "اعضای فعال",
@@ -292,7 +293,8 @@
     "modulesCompleted": "بخش‌های تکمیل‌شده",
     "assessmentCompletion": "تکمیل ارزیابی",
     "privacyNotice": "اطلاعیهٔ حریم خصوصی",
-    "privacyNoticeBody": "همهٔ داده‌های نمایش‌داده‌شده در اینجا تجمیعی و ناشناس هستند. داده‌های فردی اعضا هرگز برای مدیران سازمان قابل مشاهده نیست. اعضا تنظیمات حریم خصوصی خود را کنترل می‌کنند و هر زمان می‌توانند از تحلیل‌های تجمیعی انصراف دهند."
+    "privacyNoticeBody": "همهٔ داده‌های نمایش‌داده‌شده در اینجا تجمیعی و ناشناس هستند. داده‌های فردی اعضا هرگز برای مدیران سازمان قابل مشاهده نیست. اعضا تنظیمات حریم خصوصی خود را کنترل می‌کنند و هر زمان می‌توانند از تحلیل‌های تجمیعی انصراف دهند.",
+    "lessonsFinished": "درس‌های تمام‌شده"
   },
   "orgMemberList": {
     "title": "اعضای سازمان",
@@ -317,7 +319,8 @@
     "roleUpdatedDesc": "این عضو اکنون {{role}} است.",
     "roleAdmin": "مدیر",
     "roleMember": "عضو عادی",
-    "updateRoleFailedDesc": "به‌روزرسانی نقش ناموفق بود."
+    "updateRoleFailedDesc": "به‌روزرسانی نقش ناموفق بود.",
+    "joinedShort": "پیوسته در {{date}}"
   },
   "enterprisePage": {
     "enterpriseShort": "سازمانی",
@@ -387,7 +390,8 @@
     "failedToStartCheckout": "شروع پرداخت ناموفق بود.",
     "welcomeTitle": "خوش آمدید!",
     "joinedOrgDesc": "به سازمان پیوستید.",
-    "failedToJoinOrg": "پیوستن به سازمان ناموفق بود."
+    "failedToJoinOrg": "پیوستن به سازمان ناموفق بود.",
+    "forOrganisations": "برای سازمان‌ها"
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "هنوز اعضای کافی برای بینش‌های تیمی وجود ندارد",
@@ -444,5 +448,10 @@
       "body": "{{checkIns}} ثبت حال و {{modules}} بخش تکمیل‌شده در این هفته. نشان‌دهندهٔ سرمایه‌گذاری فعال کارکنان در سلامت روان."
     },
     "footerDisclaimer": "همهٔ داده‌ها تجمیعی و ناشناس هستند. پرونده‌های فردی هرگز به اشتراک گذاشته نمی‌شوند."
+  },
+  "orgInsights": {
+    "activeThisWeek": "فعال در این هفته",
+    "lessonsThisWeek": "درس‌های تمام‌شده",
+    "teamActive": "{{pct}}% فعال"
   }
 }

@@ -62,5 +62,14 @@
   },
   "typingIndicator": {
     "avatarAlt": "Mataimakin Thera"
+  },
+  "sessionRoom": {
+    "join": "Shiga Ta Burauza",
+    "goals": "Manufofin jiyya",
+    "noCheckIns": "Babu rajistocin da aka raba tukuna.",
+    "status": {
+      "completed": "An Kammala"
+    },
+    "therapistFallback": "mai ba ka shawarwarin kwantar da hankali"
   }
 }

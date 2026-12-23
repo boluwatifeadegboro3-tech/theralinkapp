@@ -143,7 +143,8 @@
     "upgradeNow": "Jetzt upgraden",
     "needMoreThanSeats": "Brauchen Sie mehr als {{count}} Plätze?",
     "contactEnterpriseTeam": "Kontaktieren Sie unser Enterprise-Team für individuelle Preise und Lösungen",
-    "contactUs": "Kontaktieren Sie uns"
+    "contactUs": "Kontaktieren Sie uns",
+    "seatsCountPlain": "{{count}} Plätze"
   },
   "orgDashboard": {
     "activeMembers": "Aktive Mitglieder",
@@ -161,7 +162,8 @@
     "modulesCompleted": "Abgeschlossene Module",
     "assessmentCompletion": "Abgeschlossene Assessments",
     "privacyNotice": "Datenschutzhinweis",
-    "privacyNoticeBody": "Alle hier gezeigten Daten sind aggregiert und anonymisiert. Individuelle Mitgliederdaten sind für Organisationsadministratoren niemals sichtbar. Mitglieder steuern ihre eigenen Datenschutzeinstellungen und können jederzeit aus aggregierten Analysen aussteigen."
+    "privacyNoticeBody": "Alle hier gezeigten Daten sind aggregiert und anonymisiert. Individuelle Mitgliederdaten sind für Organisationsadministratoren niemals sichtbar. Mitglieder steuern ihre eigenen Datenschutzeinstellungen und können jederzeit aus aggregierten Analysen aussteigen.",
+    "lessonsFinished": "Abgeschlossene Lektionen"
   },
   "orgMemberList": {
     "title": "Organisationsmitglieder",
@@ -186,7 +188,8 @@
     "roleUpdatedDesc": "Das Mitglied ist jetzt {{role}}.",
     "roleAdmin": "ein Admin",
     "roleMember": "ein reguläres Mitglied",
-    "updateRoleFailedDesc": "Rolle konnte nicht aktualisiert werden."
+    "updateRoleFailedDesc": "Rolle konnte nicht aktualisiert werden.",
+    "joinedShort": "Beigetreten am {{date}}"
   },
   "enterprisePage": {
     "enterpriseShort": "Unternehmen",
@@ -256,7 +259,8 @@
     "failedToStartCheckout": "Checkout konnte nicht gestartet werden.",
     "welcomeTitle": "Willkommen!",
     "joinedOrgDesc": "Sie sind der Organisation beigetreten.",
-    "failedToJoinOrg": "Organisation konnte nicht beigetreten werden."
+    "failedToJoinOrg": "Organisation konnte nicht beigetreten werden.",
+    "forOrganisations": "Für Organisationen"
   },
   "orgInviteManager": {
     "adminOnly": "Nur Organisationsadministratoren können Einladungscodes verwalten.",
@@ -444,5 +448,9 @@
       "body": "{{checkIns}} Check-ins und {{modules}} abgeschlossene Module diese Woche. zeigt aktives Engagement der Mitarbeiter für ihr mentales Wohlbefinden."
     },
     "footerDisclaimer": "Alle Daten werden aggregiert und anonymisiert. Individuelle Daten werden niemals geteilt."
+  },
+  "orgInsights": {
+    "lessonsThisWeek": "Abgeschlossene Lektionen",
+    "teamActive": "{{pct}}% aktiv"
   }
 }

@@ -266,8 +266,11 @@
       "shout": "Shout: SMS HELLO till 85258",
       "international": "Internationellt: besök /get-help",
       "viewAllResources": "Visa alla krisresurser",
-      "continueAnyway": "Fortsätt chatta med Thera trots allt"
-    }
+      "continueAnyway": "Fortsätt chatta med Thera trots allt",
+      "notMonitored": "Ingen på Theralink följer det här samtalet, och ingen kommer att höra av sig. Kontakta någon av dessa nu. Det är människor som kan hjälpa.",
+      "therapistNote": "Om du fortsätter får din terapeut ett kort meddelande om att du kanske har det svårt. Det kan dröja timmar eller dagar innan det blir läst."
+    },
+    "getHelpLink": "Få hjälp nu"
   },
   "checkInPrime": {
     "withTopic": "Tack för att du checkade in. Jag kan se din incheckning, så vi kan fortsätta därifrån. Vad känns mest värt att prata om just nu?",
@@ -277,5 +280,11 @@
       "Jag behöver bara ventilera",
       "Sitt med mig en stund"
     ]
+  },
+  "crisisWatch": {
+    "body": "En del av det du skrev låter väldigt tungt. Du behöver inte bära det ensam: en människa kan prata med dig just nu."
+  },
+  "remembered": {
+    "ask": "Hur gick det?"
   }
 }

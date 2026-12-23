@@ -136,6 +136,9 @@
             "title": "Kupumzisha kabla ya kulala",
             "description": "Orodha fupi ya jioni kusaidia mwili wako kutuliza kwa usingizi",
             "time": "dakika 3"
+          },
+          "relapse-plan": {
+            "title": "Mpango wa kinga ya kurudi nyuma"
           }
         }
       },

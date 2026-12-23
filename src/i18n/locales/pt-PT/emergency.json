@@ -237,7 +237,26 @@
       "Siga cada indicação conforme aparece, dos pés até a testa.",
       "Apenas perceba e libere a tensão onde for indicado — nada para digitar ou tocar.",
       "Avança por conta própria após cada breve cronômetro."
-    ]
+    ],
+    "v2": {
+      "inDanger": "Em perigo neste momento?",
+      "notSafe": "Não estou em segurança",
+      "notSafeSub": "Obtenha ajuda agora de pessoas que podem ajudar hoje",
+      "howNow": "Como se sente agora?",
+      "calmer": "Com mais calma",
+      "same": "Mais ou menos igual",
+      "stillBad": "Ainda mal",
+      "forFour": "devagar, durante 4",
+      "forSix": "devagar, durante 6",
+      "breatheIn": "Inspira",
+      "breatheOut": "Expira",
+      "next": "Avançar",
+      "done": "Concluído",
+      "pause": "Pausar",
+      "resume": "Continuar",
+      "getHelpNow": "Obter ajuda agora"
+    },
+    "stepOf": "Passo {{current}} de {{total}}"
   },
   "analysis.fallbackOpening": "Estou ouvindo você. É preciso coragem para compartilhar o que está sentindo por dentro. Vamos trabalhar nisso juntos. o que parece mais avassalador agora?",
   "analysis.fallbackReply1": "Isso parece muito pesado. Quando estiver pronto(a), eu gostaria de ouvir mais sobre isso.",

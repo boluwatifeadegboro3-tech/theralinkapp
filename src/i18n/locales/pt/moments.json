@@ -105,7 +105,11 @@
       "low": "quando me senti para baixo",
       "lonely": "quando me senti sozinho",
       "panicky": "quando fiquei em pânico"
-    }
+    },
+    "notSafe": "Não estou em segurança",
+    "notSafeSub": "Obtenha ajuda agora de pessoas que podem ajudar hoje",
+    "sameCard": "Mais ou menos igual",
+    "howAreYouNowTitle": "Como você está agora?"
   },
   "actions": {
     "spiralling": {
@@ -528,7 +532,10 @@
     "tryGrounding": "Experimente o aterramento",
     "talkToThera": "Falar com a Thera",
     "done": "Você desacelerou um pouco.",
-    "howItWorks": "Nomeie o que está girando, decida se precisa da sua atenção agora ou pode esperar, e depois desacelere sua respiração por algumas rodadas. A ansiedade costuma diminuir quando o pensamento tem um lugar para onde ir."
+    "howItWorks": "Nomeie o que está girando, decida se precisa da sua atenção agora ou pode esperar, e depois desacelere sua respiração por algumas rodadas. A ansiedade costuma diminuir quando o pensamento tem um lugar para onde ir.",
+    "privateLine": "Privado, só seu.",
+    "urgentHelp": "Buscar ajuda urgente",
+    "tryGroundingInstead": "Experimente o aterramento"
   },
   "numb": {
     "headingPlain": "O entorpecimento é proteção.",
@@ -638,7 +645,8 @@
       "stepDefault": "Beba um copo de água e depois faça a única coisa que já está à sua frente.",
       "why": "Começar pequeno já é suficiente por agora."
     },
-    "howItWorks": "Primeiro uma respiração lenta e cadenciada, no ritmo do círculo crescendo e encolhendo — sem precisar pensar. Depois você vai despejar o que está pesando e vamos ajudar você a escolher apenas uma coisa para começar."
+    "howItWorks": "Primeiro uma respiração lenta e cadenciada, no ritmo do círculo crescendo e encolhendo — sem precisar pensar. Depois você vai despejar o que está pesando e vamos ajudar você a escolher apenas uma coisa para começar.",
+    "resumeTitle": "Estou sobrecarregado"
   },
   "spiralling": {
     "heading": "Vamos desacelerar isso juntos",
@@ -651,7 +659,8 @@
     "talkToThera": "Falar com a Thera",
     "done": "Foram {{target}} rodadas.",
     "doneBody": "Note seus ombros. Note sua mandíbula.",
-    "howItWorks": "Esta é a respiração 4-7-8: inspire por 4, segure por 7, expire por 8. A expiração longa desacelera seu ritmo cardíaco e diz ao seu corpo que é seguro parar de espiralar."
+    "howItWorks": "Esta é a respiração 4-7-8: inspire por 4, segure por 7, expire por 8. A expiração longa desacelera seu ritmo cardíaco e diz ao seu corpo que é seguro parar de espiralar.",
+    "line": "Nada para decidir. Apenas siga o círculo."
   },
   "grief": {
     "heading": "O luto vem em ondas, não em estágios",
@@ -834,7 +843,9 @@
     "skipStep": "Pular este passo",
     "breatheIn": "Puxe o ar",
     "breatheOut": "Solte o ar",
-    "privateNote": "Só você pode ver isso, a menos que decida compartilhar."
+    "privateNote": "Só você pode ver isso, a menos que decida compartilhar.",
+    "next": "Avançar",
+    "somethingElse": "Outra coisa"
   },
   "racing_heart": {
     "headingPlain": "Seu coração está acelerado.",
@@ -914,5 +925,8 @@
     "count": "Respiração {{n}} de {{total}}",
     "continue": "Continuar",
     "skip": "Pular respiração"
+  },
+  "makeOwn": {
+    "getHelp": "Obter ajuda agora"
   }
 }

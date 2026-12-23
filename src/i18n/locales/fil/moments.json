@@ -105,7 +105,11 @@
       "low": "noong malungkot ako",
       "lonely": "noong nag-iisa ako",
       "panicky": "noong nagpa-panic ako"
-    }
+    },
+    "notSafe": "Hindi ako ligtas",
+    "notSafeSub": "Humingi ng tulong ngayon sa mga taong makakatulong ngayong araw",
+    "sameCard": "Halos pareho",
+    "howAreYouNowTitle": "Kumusta ka na ngayon?"
   },
   "actions": {
     "spiralling": {
@@ -528,7 +532,10 @@
     "tryGrounding": "Subukan ang grounding",
     "talkToThera": "Makipag-usap kay Thera",
     "done": "Napabagal mo ito nang kaunti.",
-    "howItWorks": "Pangalanan kung ano ang umiikot, pagpasyahan kung kailangan ka nito ngayon o maaaring maghintay, pagkatapos ay pabagalin ang iyong paghinga nang ilang round. Madalas humuhupa ang pagkabalisa kapag may mapupuntahan na ang iniisip."
+    "howItWorks": "Pangalanan kung ano ang umiikot, pagpasyahan kung kailangan ka nito ngayon o maaaring maghintay, pagkatapos ay pabagalin ang iyong paghinga nang ilang round. Madalas humuhupa ang pagkabalisa kapag may mapupuntahan na ang iniisip.",
+    "privateLine": "Pribado sa iyo.",
+    "urgentHelp": "Humingi ng agarang tulong",
+    "tryGroundingInstead": "Subukan na lang ang grounding"
   },
   "numb": {
     "headingPlain": "Proteksyon ang pamamanhid.",
@@ -638,7 +645,8 @@
       "stepDefault": "Uminom ng isang basong tubig, pagkatapos ay gawin ang isang bagay na nasa harap mo na.",
       "why": "Sapat na ang maliit sa ngayon."
     },
-    "howItWorks": "Isang mabagal na paghinga muna, kasabay ng paglaki at pagliit ng bilog. Walang kailangang isipin. Pagkatapos ay ilalabas mo ang bumibigat sa iyo at tutulungan ka naming pumili ng isang bagay lang na sisimulan."
+    "howItWorks": "Isang mabagal na paghinga muna, kasabay ng paglaki at pagliit ng bilog. Walang kailangang isipin. Pagkatapos ay ilalabas mo ang bumibigat sa iyo at tutulungan ka naming pumili ng isang bagay lang na sisimulan.",
+    "resumeTitle": "Nalulula ako"
   },
   "spiralling": {
     "heading": "Bagalan natin ito nang magkasama",
@@ -651,7 +659,8 @@
     "talkToThera": "Makipag-usap kay Thera",
     "done": "Iyan ang {{target}} na round.",
     "doneBody": "Pansinin ang iyong mga balikat. Pansinin ang iyong panga.",
-    "howItWorks": "Ito ang 4-7-8 na paghinga. Lumanghap nang 4, pigilan nang 7, bumuga nang 8. Pinababagal ng mahabang pagbuga ang tibok ng iyong puso at sinasabi sa iyong katawan na ligtas nang tumigil sa pag-spiral."
+    "howItWorks": "Ito ang 4-7-8 na paghinga. Lumanghap nang 4, pigilan nang 7, bumuga nang 8. Pinababagal ng mahabang pagbuga ang tibok ng iyong puso at sinasabi sa iyong katawan na ligtas nang tumigil sa pag-spiral.",
+    "line": "Walang kailangang pagpasyahan. Sundan lang ang bilog."
   },
   "grief": {
     "heading": "Dumarating ang pagdadalamhati nang paalon-alon, hindi nang paisa-isang yugto",
@@ -834,7 +843,9 @@
     "skipStep": "Laktawan ang hakbang na ito",
     "breatheIn": "Lumanghap",
     "breatheOut": "Bumuga",
-    "privateNote": "Ikaw lamang ang makakakita nito maliban kung piliin mong ibahagi ito."
+    "privateNote": "Ikaw lamang ang makakakita nito maliban kung piliin mong ibahagi ito.",
+    "next": "Susunod",
+    "somethingElse": "Iba pa"
   },
   "racing_heart": {
     "headingPlain": "Mabilis ang tibok ng iyong puso.",
@@ -914,5 +925,8 @@
     "count": "Paghinga {{n}} sa {{total}}",
     "continue": "Magpatuloy",
     "skip": "Laktawan ang paghinga"
+  },
+  "makeOwn": {
+    "getHelp": "Humingi ng tulong ngayon"
   }
 }

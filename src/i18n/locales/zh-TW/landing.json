@@ -540,6 +540,18 @@
       }
     },
     "finalHeading": "將 Theralink 帶入您的機構",
-    "finalBody": "Theralink 不是緊急服務。成員始終會看到當地的緊急求助途徑。"
+    "finalBody": "Theralink 不是緊急服務。成員始終會看到當地的緊急求助途徑。",
+    "v2": {
+      "step2Title": "邀請您的成員"
+    }
+  },
+  "clientLanding": {
+    "forTherapists": "我是治療師",
+    "forOrganisations": "面向機構",
+    "orgsTitle": "面向機構",
+    "endTitle": "你不必"
+  },
+  "therapistLanding": {
+    "trust1": "私密且安全"
   }
 }

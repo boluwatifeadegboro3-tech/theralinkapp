@@ -29,7 +29,8 @@
     "applyTherapist": "申请成为治疗师",
     "reflections": "Reflections",
     "history": "历史",
-    "getHelpNow": "立即获取帮助"
+    "getHelpNow": "立即获取帮助",
+    "talkToThera": "聊一聊"
   },
   "actions": {
     "save": "保存",
@@ -186,6 +187,12 @@
     "progress": {
       "title": "进展与洞察",
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
+    },
+    "therapistConsole": {
+      "title": "治疗师控制台"
+    },
+    "eveningRitual": {
+      "title": "夜间放松"
     }
   },
   "questionnaireQuestions": {
@@ -309,7 +316,12 @@
     "requestReschedule": "请求改期",
     "reschedulingSession": "正在为您 {{date}} 的会谈改期——请在下方选择新时间。",
     "cancelReschedule": "取消",
-    "loadErrorDescription": "加载您与治疗师的连接信息时出现问题。请重试。"
+    "loadErrorDescription": "加载您与治疗师的连接信息时出现问题。请重试。",
+    "cancelSession": "取消疗程",
+    "doneHeading": "完成",
+    "requestPanel": {
+      "kicker": "申请疗程"
+    }
   },
   "footer": {
     "brandTagline": "疗程之间的支持",
@@ -347,7 +359,12 @@
       "title": "联系我们",
       "description": "对 Theralink 有疑问吗？联系我们的团队——我们通常会在一个工作日内回复。"
     },
-    "openTicket": "提交支持工单"
+    "openTicket": "提交支持工单",
+    "dangerLead": "现在有危险吗？",
+    "quick": {
+      "orgsTitle": "面向机构"
+    },
+    "dangerLink": "立即获取帮助"
   },
   "unsubscribePage": {
     "title": "取消订阅 Theralink 邮件",
@@ -460,6 +477,18 @@
     "meta": {
       "title": "用户指南",
       "description": "Theralink 全部功能的完整指南：治疗工具、引导式课程、Thera AI、专业支持、进展等。"
+    },
+    "v2": {
+      "crisisPrompt": "现在有危险吗？",
+      "crisisLink": "立即获取帮助",
+      "items": {
+        "getHelp": {
+          "title": "立即获取帮助"
+        },
+        "findTherapist": {
+          "title": "寻找治疗师"
+        }
+      }
     }
   },
   "becomeTherapistPage": {
@@ -830,5 +859,12 @@
     "again": "再做一次",
     "disclaimer": "Theralink 不是紧急服务。如果你可能伤害自己或他人,",
     "disclaimerLink": "请立即寻求紧急帮助"
+  },
+  "smartSearch": {
+    "crisisBody": "如果你可能不安全，随时都有真人可以立即提供帮助。",
+    "getHelp": "立即获取帮助"
+  },
+  "selfHarmHelpNote": {
+    "link": "立即获取帮助"
   }
 }

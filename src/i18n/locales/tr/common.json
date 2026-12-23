@@ -29,7 +29,8 @@
     "reflections": "Yansımalar",
     "progress": "İlerleme",
     "history": "Geçmiş",
-    "getHelpNow": "Şimdi yardım al"
+    "getHelpNow": "Şimdi yardım al",
+    "talkToThera": "Konuş"
   },
   "myTherapist": {
     "title": "Terapistim",
@@ -101,7 +102,12 @@
     "requestReschedule": "Yeniden planlama talep et",
     "reschedulingSession": "{{date}} tarihli seansınız yeniden planlanıyor — aşağıdan yeni bir zaman seçin.",
     "cancelReschedule": "İptal",
-    "loadErrorDescription": "Terapist bağlantınız yüklenirken bir şeyler ters gitti. Lütfen tekrar deneyin."
+    "loadErrorDescription": "Terapist bağlantınız yüklenirken bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "cancelSession": "Seansı iptal et",
+    "doneHeading": "Bitti",
+    "requestPanel": {
+      "kicker": "Seans talep edin"
+    }
   },
   "actions": {
     "save": "Kaydet",
@@ -258,6 +264,15 @@
     "progress": {
       "title": "İlerleme ve İçgörüler",
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
+    },
+    "myTherapist": {
+      "title": "Terapistin"
+    },
+    "therapistConsole": {
+      "title": "Terapist konsolu"
+    },
+    "eveningRitual": {
+      "title": "Akşam yavaşlaması"
     }
   },
   "questionnaireQuestions": {
@@ -347,7 +362,12 @@
       "title": "Bize Ulaşın",
       "description": "Theralink hakkında bir sorunuz mu var? Ekibimizle iletişime geçin — genellikle bir iş günü içinde yanıt veriyoruz."
     },
-    "openTicket": "Destek talebi aç"
+    "openTicket": "Destek talebi aç",
+    "dangerLead": "Şu anda tehlikede misiniz?",
+    "quick": {
+      "orgsTitle": "Kurumlar için"
+    },
+    "dangerLink": "Şimdi yardım al"
   },
   "unsubscribePage": {
     "title": "Theralink e-postalarından abonelikten çık",
@@ -460,6 +480,15 @@
     "meta": {
       "title": "Kullanıcı kılavuzu",
       "description": "Theralink'in sunduğu her şeyin tam rehberi: terapötik araçlar, rehberli programlar, Thera AI, profesyonel destek, ilerleme ve daha fazlası."
+    },
+    "v2": {
+      "crisisPrompt": "Şu anda tehlikede misiniz?",
+      "crisisLink": "Şimdi yardım al",
+      "items": {
+        "getHelp": {
+          "title": "Şimdi yardım al"
+        }
+      }
     }
   },
   "becomeTherapistPage": {
@@ -830,5 +859,12 @@
     "again": "Tekrar yap",
     "disclaimer": "Theralink bir acil durum hizmeti değildir. Kendine ya da başkasına zarar verebileceksen,",
     "disclaimerLink": "şimdi acil yardım bul"
+  },
+  "smartSearch": {
+    "crisisBody": "Güvende olmayabilirseniz gerçek insanlar şu anda, her saat yardım edebilir.",
+    "getHelp": "Şimdi yardım al"
+  },
+  "selfHarmHelpNote": {
+    "link": "Şimdi yardım al"
   }
 }

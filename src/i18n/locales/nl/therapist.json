@@ -84,7 +84,9 @@
     "sortAria": "Cliënten sorteren op",
     "sortLastActive": "Laatst actief",
     "sortRiskSeverity": "Risico-ernst",
-    "sortName": "Naam (A–Z)"
+    "sortName": "Naam (A–Z)",
+    "filterLowEngagement": "Lage betrokkenheid",
+    "lastCheckInAgo": "Ingeschreven {{time}}"
   },
   "clientDetail": {
     "openWorkspace": "Werkruimte",
@@ -189,6 +191,11 @@
         "safety": "Veiligheidsoverwegingen",
         "goals": "Doelen voor therapie"
       }
+    },
+    "flagConcern": "Zorg melden",
+    "notesAndPlan": "Werkruimte",
+    "panel": {
+      "assignExercise": "Oefening toewijzen"
     }
   },
   "invite": {
@@ -320,7 +327,10 @@
     "aiDraftReady": "AI-concept klaar. Bewerk indien nodig.",
     "draftFailedFallback": "Kan concept niet genereren",
     "customThemePlaceholder": "Voeg je eigen thema toe…",
-    "noDetailsRecorded": "Geen details vastgelegd."
+    "noDetailsRecorded": "Geen details vastgelegd.",
+    "crisisFlagPrompt": {
+      "flagConcern": "Zorg melden"
+    }
   },
   "sessionPrep": {
     "title": "AI Sessie Voorbereiding",
@@ -455,7 +465,12 @@
       "noteOnly": "Geschreven notitie",
       "stress": "Stress {{n}}",
       "sleep": "Slaap {{n}}/5",
-      "energy": "Energie {{n}}/5"
+      "energy": "Energie {{n}}/5",
+      "noCheckIns": "Nog geen check-ins gedeeld."
+    },
+    "flagConcern": "Zorg melden",
+    "sections": {
+      "copingPlanHint": "Voor zwaardere momenten"
     }
   },
   "availability": {
@@ -1385,7 +1400,9 @@
       "warm": "Warm",
       "direct": "Direct",
       "playful": "Speels"
-    }
+    },
+    "accepting": "Accepteert nieuwe cliënten",
+    "notAccepting": "Neemt geen nieuwe cliënten aan"
   },
   "profilePage": {
     "back": "Terug",
@@ -1648,7 +1665,8 @@
     "moodLabel": "Stemming",
     "stressLabel": "Stress",
     "searchClientsPlaceholder": "Cliënten zoeken…",
-    "noClientsFound": "Geen cliënten gevonden."
+    "noClientsFound": "Geen cliënten gevonden.",
+    "selectClientAria": "Selecteer een cliënt"
   },
   "invitationPage": {
     "pageTitle": "Therapeutuitnodiging · Theralink",
@@ -1883,7 +1901,8 @@
     "saveFailedTitle": "Fout",
     "saveFailedDesc": "Opslaan van profiel is mislukt.",
     "savedTitle": "Opgeslagen",
-    "savedDesc": "Profiel succesvol bijgewerkt."
+    "savedDesc": "Profiel succesvol bijgewerkt.",
+    "deleteAccount": "Account verwijderen"
   },
   "therapistSubscriptionCard": {
     "unlimited": "Onbeperkt",
@@ -2394,7 +2413,10 @@
     "lastActivityNever": "Nooit",
     "lastActivityLine": "{{reason}} · Laatste activiteit {{time}}",
     "view": "Bekijken",
-    "showLess": "Minder weergeven"
+    "showLess": "Minder weergeven",
+    "chatAria": "Chatten met {{name}}",
+    "tagLowEngagement": "Lage betrokkenheid",
+    "noCheckInsYet": "Nog geen check-in gegevens beschikbaar."
   },
   "firstClientGuide": {
     "eyebrow": "Eén stap om te beginnen",
@@ -2601,7 +2623,10 @@
     "subheading": "Volg reflecties, opdrachten en betrokkenheid binnen uw caseload.",
     "recentAssignments": "Recente opdrachten",
     "noAssignments": "Nog geen opdrachten.",
-    "clientFallback": "Cliënt"
+    "clientFallback": "Cliënt",
+    "status": {
+      "done": "Afgerond"
+    }
   },
   "caseloadHealth": {
     "heading": "Gezondheid caseload",
@@ -2889,14 +2914,14 @@
   "flagConcernDialog": {
     "eyebrow": "Klinische zorg",
     "title": "Een zorg melden over {{name}}",
-    "description": "Beschrijf wat je zorgen baart. Dit maakt een risicomelding aan die samen met systeemgegenereerde waarschuwingen wordt beoordeeld — {{name}} wordt hier niet rechtstreeks over geïnformeerd.",
+    "description": "Dit zet een veiligheidsmarkering in het dossier van {{name}} als geheugensteun voor jou. {{name}} kan die niet zien. Niemand bij Theralink doet er iets mee, dus als iemand in gevaar kan zijn, onderneem dan zelf actie.",
     "noteLabel": "Wat baart je zorgen?",
     "notePlaceholder": "bijv. Cliënt beschreef zich hopeloos te voelen en trok zich terug uit plannen waar hij/zij naar had uitgekeken…",
     "cancel": "Annuleren",
     "submit": "Zorg melden",
     "sending": "Bezig met melden…",
     "successTitle": "Zorg gemeld",
-    "successDesc": "Je notitie over {{name}} is vastgelegd als risicomelding ter beoordeling.",
+    "successDesc": "De markering staat in het dossier van {{name}}. Niemand bij Theralink doet er iets mee, dus zet zelf de volgende stap.",
     "errorTitle": "Kon de zorg niet melden",
     "errorDesc": "Probeer het opnieuw. Als dit blijft gebeuren, neem contact op met support."
   },
@@ -2922,6 +2947,13 @@
       "quick": "Snelle notities",
       "session": "Sessienotities",
       "homework": "Opdrachten"
-    }
+    },
+    "statusDone": "Afgerond"
+  },
+  "therapistRow": {
+    "notTaking": "Neemt geen nieuwe cliënten aan"
+  },
+  "practiceSuggestions": {
+    "done": "Afgerond"
   }
 }

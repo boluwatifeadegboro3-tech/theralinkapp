@@ -149,7 +149,8 @@
     "upgradeDowngradePlan": "योजना अपग्रेड / डाउनग्रेड करें",
     "upgradeGrowingTeam": "अपनी बढ़ती टीम के लिए अपग्रेड करें",
     "upgradeNow": "अभी अपग्रेड करें",
-    "viewInvoices": "इनवॉइस देखें"
+    "viewInvoices": "इनवॉइस देखें",
+    "seatsCountPlain": "{{count}} सीटें"
   },
   "orgDashboard": {
     "activeMembers": "सक्रिय सदस्य",
@@ -167,7 +168,8 @@
     "privacyNoticeBody": "यहां दिखाया गया सभी डेटा समग्र और गुमनाम है। व्यक्तिगत सदस्य डेटा संगठन प्रशासकों को कभी दिखाई नहीं देता। सदस्य अपनी गोपनीयता सेटिंग्स को स्वयं नियंत्रित करते हैं और किसी भी समय समग्र एनालिटिक्स से बाहर निकल सकते हैं।",
     "teamWellbeingDistribution": "टीम कल्याण वितरण",
     "teamWellbeingDistributionDesc": "आपके संगठन में कल्याण का गुमनाम समग्र दृश्य",
-    "thisWeeksActivity": "इस सप्ताह की गतिविधि"
+    "thisWeeksActivity": "इस सप्ताह की गतिविधि",
+    "lessonsFinished": "पूरे किए गए पाठ"
   },
   "orgMemberList": {
     "admin": "एडमिन",
@@ -192,7 +194,8 @@
     "roleUpdatedDesc": "सदस्य अब {{role}} है।",
     "roleUpdatedTitle": "भूमिका अपडेट की गई",
     "title": "संगठन के सदस्य",
-    "updateRoleFailedDesc": "भूमिका अपडेट करने में विफल।"
+    "updateRoleFailedDesc": "भूमिका अपडेट करने में विफल।",
+    "joinedShort": "{{date}} को जुड़े"
   },
   "setupPage": {
     "adminCanCreateFree": "एक एडमिन के रूप में, आप निःशुल्क संगठन बना सकते हैं।",
@@ -256,7 +259,8 @@
     "settingUpOrg": "आपका संगठन सेट अप किया जा रहा है...",
     "tellUsAboutOrg": "हमें अपने संगठन के बारे में बताएं।",
     "verificationErrorTitle": "सत्यापन त्रुटि",
-    "welcomeTitle": "स्वागत है!"
+    "welcomeTitle": "स्वागत है!",
+    "forOrganisations": "संगठनों के लिए"
   },
   "orgInviteManager": {
     "adminOnly": "केवल संगठन व्यवस्थापक ही आमंत्रण कोड प्रबंधित कर सकते हैं।",
@@ -444,5 +448,10 @@
       "body": "इस सप्ताह {{checkIns}} चेक-इन और {{modules}} मॉड्यूल पूर्ण हुए। यह मानसिक स्वास्थ्य में कर्मचारियों के सक्रिय निवेश को दर्शाता है।"
     },
     "footerDisclaimer": "सभी डेटा एकत्रित और अनाम है। व्यक्तिगत रिकॉर्ड कभी साझा नहीं किए जाते।"
+  },
+  "orgInsights": {
+    "activeThisWeek": "इस सप्ताह सक्रिय",
+    "lessonsThisWeek": "पूरे किए गए पाठ",
+    "teamActive": "{{pct}}% सक्रिय"
   }
 }

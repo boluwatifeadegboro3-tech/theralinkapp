@@ -104,7 +104,7 @@ export default function BecomeTherapist() {
   return (
     <div className="min-h-screen bg-background">
       {/* Photo hero */}
-      <header className="relative isolate overflow-hidden text-background">
+      <header className="on-photo relative isolate overflow-hidden text-background">
         <img src={therapistWorkspacePhoto} alt="" width={900} height={600} className="absolute inset-0 -z-10 h-full w-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-foreground/60 via-foreground/50 to-forest" aria-hidden="true" />
         <nav className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">

@@ -12,6 +12,7 @@ import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/lib/auth';
+import { useCrisisCountry } from '@/hooks/useCrisisCountry';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 import type { DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
@@ -215,7 +216,8 @@ export default function FindSupport() {
     };
   }, [attempt]);
 
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
+  const { country: chosenCountry } = useCrisisCountry();
   const navigateTo = useNavigate();
 
   return (
@@ -260,7 +262,7 @@ export default function FindSupport() {
           )}
         </section>
 
-        <CompactDirectories />
+        <CompactDirectories country={chosenCountry ?? profile?.country} />
 
         <Link to="/get-help" className="mt-6 flex items-center justify-between rounded-2xl border border-destructive/20 bg-destructive/[0.06] px-4 py-3.5 text-[15px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive">
           {t('findSupportPage.inCrisisShort', 'In crisis right now?')}

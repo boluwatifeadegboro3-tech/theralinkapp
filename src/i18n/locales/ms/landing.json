@@ -540,7 +540,10 @@
       }
     },
     "finalHeading": "Bawa Theralink ke organisasi anda",
-    "finalBody": "Theralink bukan perkhidmatan kecemasan. Ahli sentiasa ditunjukkan laluan bantuan segera tempatan."
+    "finalBody": "Theralink bukan perkhidmatan kecemasan. Ahli sentiasa ditunjukkan laluan bantuan segera tempatan.",
+    "v2": {
+      "step2Title": "Jemput warga anda"
+    }
   },
   "photoShowcase": {
     "client": {
@@ -581,5 +584,14 @@
         "body": "Profil awam supaya klien baharu dapat menemui anda."
       }
     }
+  },
+  "clientLanding": {
+    "forTherapists": "Saya seorang ahli terapi",
+    "forOrganisations": "Untuk organisasi",
+    "orgsTitle": "Untuk organisasi",
+    "endTitle": "Anda tidak perlu"
+  },
+  "therapistLanding": {
+    "trust1": "Peribadi dan selamat"
   }
 }

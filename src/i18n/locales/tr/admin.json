@@ -182,7 +182,8 @@
     "suspend7d": "7g",
     "suspend30d": "30g",
     "deleting": "Siliniyor...",
-    "toastModerationCleared": "Denetim temizlendi"
+    "toastModerationCleared": "Denetim temizlendi",
+    "caseloadActiveClients": "Aktif danışanlar"
   },
   "applicationFullDetail": {
     "preparingLinks": "Güvenli bağlantılar hazırlanıyor…",
@@ -1078,5 +1079,12 @@
     "reasonPlaceholder": "Neden (isteğe bağlı)",
     "cancel": "İptal",
     "removeConfirm": "Kaldır"
+  },
+  "adminConsole": {
+    "intake": "Danışan kabul süreci",
+    "nav": {
+      "profileChanges": "Profil değişiklikleri",
+      "supportTickets": "Destek talepleri"
+    }
   }
 }

@@ -182,7 +182,8 @@
     "toastUserBanned": "사용자가 차단되었습니다",
     "toastUserSuspended_one": "사용자가 {{count}}일 동안 정지되었습니다",
     "toastUserSuspended_other": "사용자가 {{count}}일 동안 정지되었습니다",
-    "toastModerationCleared": "중재 조치가 해제되었습니다"
+    "toastModerationCleared": "중재 조치가 해제되었습니다",
+    "caseloadActiveClients": "활성 내담자"
   },
   "applicationFullDetail": {
     "preparingLinks": "안전한 링크를 준비하는 중…",
@@ -1078,5 +1079,12 @@
     "reasonPlaceholder": "이유 (선택 사항)",
     "cancel": "취소",
     "removeConfirm": "제거"
+  },
+  "adminConsole": {
+    "intake": "클라이언트 인테이크 파이프라인",
+    "nav": {
+      "profileChanges": "프로필 변경",
+      "supportTickets": "지원 티켓"
+    }
   }
 }

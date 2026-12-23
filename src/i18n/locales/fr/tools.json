@@ -136,6 +136,9 @@
             "title": "Rituel du soir",
             "description": "Une courte liste du soir pour aider ton corps à se préparer au sommeil",
             "time": "3 min"
+          },
+          "relapse-plan": {
+            "title": "Plan de prévention des rechutes"
           }
         }
       },
@@ -351,6 +354,12 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "Trop de bruit ou de lumière"
+          },
+          "cant-sleep-settle": {
+            "title": "Se préparer au sommeil"
           }
         }
       },

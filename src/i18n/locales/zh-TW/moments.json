@@ -93,7 +93,11 @@
       "low": "情緒低落的時候",
       "lonely": "感到孤獨的時候",
       "panicky": "感到驚慌的時候"
-    }
+    },
+    "notSafe": "我不安全",
+    "notSafeSub": "立即向今天就能幫忙的人求助",
+    "sameCard": "差不多",
+    "howAreYouNowTitle": "你現在感覺怎麼樣？"
   },
   "actions": {
     "spiralling": {
@@ -409,6 +413,24 @@
         "label": "和Thera聊聊",
         "body": "有人陪著你，直到它過去。"
       }
+    },
+    "racing_heart": {
+      "coldWater": {
+        "label": "冷水潑在臉上或手腕上"
+      },
+      "tryGrounding": {
+        "body": "一次一種感官。"
+      }
+    },
+    "restless": {
+      "tryGrounding": {
+        "body": "一次一種感官。"
+      }
+    },
+    "sensory_overload": {
+      "tryGrounding": {
+        "body": "一次一種感官。"
+      }
     }
   },
   "anxious": {
@@ -432,7 +454,9 @@
     "tryGrounding": "試試穩定練習",
     "talkToThera": "和Thera聊聊",
     "done": "你把它稍微慢下來了。",
-    "howItWorks": "說出腦中盤旋的東西，決定它是需要你現在關注還是可以等等，然後放慢呼吸幾輪。焦慮往往在唸頭有地方可去之後就會緩解。"
+    "howItWorks": "說出腦中盤旋的東西，決定它是需要你現在關注還是可以等等，然後放慢呼吸幾輪。焦慮往往在唸頭有地方可去之後就會緩解。",
+    "privateLine": "僅對您可見。",
+    "tryGroundingInstead": "試試穩定練習"
   },
   "numb": {
     "headingPlain": "麻木是一種保護。",
@@ -542,7 +566,8 @@
       "stepDefault": "喝一杯水，然後做眼前唯一的一件事。",
       "why": "現在從小事做起就夠了。"
     },
-    "howItWorks": "先隨著圓圈的擴大和縮小，進行緩慢而有節奏的呼吸——不需要思考。然後你會把壓在心頭的事情傾倒出來，我們會幫你選出一件事作為開始。"
+    "howItWorks": "先隨著圓圈的擴大和縮小，進行緩慢而有節奏的呼吸——不需要思考。然後你會把壓在心頭的事情傾倒出來，我們會幫你選出一件事作為開始。",
+    "resumeTitle": "我不堪重負"
   },
   "spiralling": {
     "heading": "讓我們一起慢慢來",
@@ -555,7 +580,8 @@
     "talkToThera": "和Thera聊聊",
     "done": "已經完成 {{target}} 輪了。",
     "doneBody": "留意你的肩膀，留意你的下頜。",
-    "howItWorks": "這是4-7-8呼吸法：吸氣4秒，屏息7秒，呼氣8秒。長長的呼氣能放慢心跳，告訴身體停止打轉是安全的。"
+    "howItWorks": "這是4-7-8呼吸法：吸氣4秒，屏息7秒，呼氣8秒。長長的呼氣能放慢心跳，告訴身體停止打轉是安全的。",
+    "line": "不用做任何決定，只需跟著圓圈走。"
   },
   "grief": {
     "heading": "悲傷是一波一波的，不是分階段的",
@@ -732,5 +758,20 @@
     "needGrounding": "我需要穩定練習",
     "done": "這波情緒會過去，它一直都會過去。",
     "howItWorks": "恐慌是一種身體狀態，不是思維問題——這三件事直接作用於身體：先降溫，感受腳踩在地上，然後放慢呼吸，按這個順序。"
+  },
+  "newMoments": {
+    "skipStep": "跳過此步驟",
+    "breatheIn": "吸氣",
+    "breatheOut": "呼氣",
+    "next": "下一個"
+  },
+  "racing_heart": {
+    "step2Body": "吸氣4秒，呼氣8秒，重複直到這波情緒過去。"
+  },
+  "self_doubt": {
+    "finish": "現在這樣就夠了"
+  },
+  "makeOwn": {
+    "getHelp": "立即獲取幫助"
   }
 }

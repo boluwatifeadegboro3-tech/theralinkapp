@@ -540,6 +540,18 @@
       }
     },
     "finalHeading": "Leta Theralink kwenye shirika lako",
-    "finalBody": "Theralink si huduma ya dharura. Wanachama wanaonyeshwa kila wakati njia za msaada wa haraka za eneo lao."
+    "finalBody": "Theralink si huduma ya dharura. Wanachama wanaonyeshwa kila wakati njia za msaada wa haraka za eneo lao.",
+    "v2": {
+      "step2Title": "Karibisha watu wako"
+    }
+  },
+  "clientLanding": {
+    "forTherapists": "Mimi ni mtaalamu wa tiba",
+    "forOrganisations": "Kwa mashirika",
+    "orgsTitle": "Kwa mashirika",
+    "endTitle": "Hauhitaji"
+  },
+  "therapistLanding": {
+    "trust1": "Faragha na salama"
   }
 }

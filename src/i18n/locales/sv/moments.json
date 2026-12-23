@@ -93,7 +93,11 @@
       "low": "när jag kände mig nedstämd",
       "lonely": "när jag kände mig ensam",
       "panicky": "när jag kände panik"
-    }
+    },
+    "notSafe": "Jag är inte trygg",
+    "notSafeSub": "Få hjälp nu av människor som kan hjälpa i dag",
+    "sameCard": "Ungefär samma",
+    "howAreYouNowTitle": "Hur mår du nu?"
   },
   "actions": {
     "spiralling": {
@@ -409,6 +413,24 @@
         "label": "Prata med Thera",
         "body": "Stanna med någon medan det passerar."
       }
+    },
+    "racing_heart": {
+      "coldWater": {
+        "label": "Kallt vatten i ansiktet eller på handlederna"
+      },
+      "tryGrounding": {
+        "body": "Sinnen, ett i taget."
+      }
+    },
+    "restless": {
+      "tryGrounding": {
+        "body": "Sinnen, ett i taget."
+      }
+    },
+    "sensory_overload": {
+      "tryGrounding": {
+        "body": "Sinnen, ett i taget."
+      }
     }
   },
   "anxious": {
@@ -432,7 +454,9 @@
     "tryGrounding": "Prova jordning",
     "talkToThera": "Prata med Thera",
     "done": "Du saktade ner det ett snäpp.",
-    "howItWorks": "Namnge vad som snurrar, bestäm om det behöver dig just nu eller kan vänta, sakta sedan ner din andning för några omgångar. Ångest avtar ofta när tanken har någonstans att ta vägen."
+    "howItWorks": "Namnge vad som snurrar, bestäm om det behöver dig just nu eller kan vänta, sakta sedan ner din andning för några omgångar. Ångest avtar ofta när tanken har någonstans att ta vägen.",
+    "privateLine": "Privat för dig.",
+    "tryGroundingInstead": "Prova jordning istället"
   },
   "numb": {
     "headingPlain": "Avstängdhet är skydd.",
@@ -542,7 +566,8 @@
       "stepDefault": "Drick ett glas vatten, gör sedan den enda sak som redan ligger framför dig.",
       "why": "Litet räcker just nu."
     },
-    "howItWorks": "En lugn, taktfylld andning först, i takt med att cirkeln växer och krymper. Inget tänkande krävs. Sedan avlastar du det som tynger dig och vi hjälper dig välja bara en sak att börja med."
+    "howItWorks": "En lugn, taktfylld andning först, i takt med att cirkeln växer och krymper. Inget tänkande krävs. Sedan avlastar du det som tynger dig och vi hjälper dig välja bara en sak att börja med.",
+    "resumeTitle": "Jag är överväldigad"
   },
   "spiralling": {
     "heading": "Låt oss sakta ner detta tillsammans",
@@ -555,7 +580,8 @@
     "talkToThera": "Prata med Thera",
     "done": "Det var {{target}} omgångar.",
     "doneBody": "Lägg märke till dina axlar. Lägg märke till din käke.",
-    "howItWorks": "Detta är 4-7-8-andning. Andas in i 4, håll i 7, andas ut i 8. Den långa utandningen saktar ner din hjärtfrekvens och talar om för kroppen att det är tryggt att sluta spirala."
+    "howItWorks": "Detta är 4-7-8-andning. Andas in i 4, håll i 7, andas ut i 8. Den långa utandningen saktar ner din hjärtfrekvens och talar om för kroppen att det är tryggt att sluta spirala.",
+    "line": "Inget att bestämma. Följ bara cirkeln."
   },
   "grief": {
     "heading": "Sorg kommer i vågor, inte stadier",
@@ -732,5 +758,21 @@
     "needGrounding": "Jag behöver jordning",
     "done": "Vågen kommer att passera. Det gör den alltid.",
     "howItWorks": "Panik är ett kroppstillstånd, inte ett tankeproblem. Dessa tre arbetar direkt med kroppen: kyl ner, känn fötterna på marken, sakta sedan ner andningen, i den ordningen."
+  },
+  "newMoments": {
+    "skipStep": "Hoppa över detta steg",
+    "breatheIn": "Andas in",
+    "breatheOut": "Andas ut",
+    "next": "Nästa",
+    "somethingElse": "Något annat"
+  },
+  "racing_heart": {
+    "step2Body": "In i 4. Ut i 8. Upprepa tills vågen passerar."
+  },
+  "self_doubt": {
+    "finish": "det räcker för nu"
+  },
+  "makeOwn": {
+    "getHelp": "Få hjälp nu"
   }
 }

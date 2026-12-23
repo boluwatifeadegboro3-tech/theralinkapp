@@ -1094,5 +1094,11 @@
     "reasonPlaceholder": "Ihe kpatara (nke ọ bụla)",
     "cancel": "Kagbuo",
     "removeConfirm": "Wepụ"
+  },
+  "adminConsole": {
+    "intake": "Usoro Nnabata Onye Ahịa",
+    "nav": {
+      "profileChanges": "Mgbanwe Profaịlụ"
+    }
   }
 }

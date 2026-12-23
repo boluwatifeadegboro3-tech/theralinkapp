@@ -1,3 +1,5 @@
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 import { useState, useEffect } from 'react';
 import { useApproxLocalPrice, RATES_CREDIT_URL } from '@/lib/localCurrency';
 import { safeHttpUrl } from '@/lib/safeUrl';
@@ -119,6 +121,7 @@ function IntroVideo({ url }: { url?: string | null }) {
 }
 
 export default function TherapistProfilePage() {
+  usePageMeta(PAGE_META.therapistProfile);
   const { t: tr } = useTranslation('therapist');
   const { id } = useParams<{ id: string }>();
   const { user, loading: authLoading } = useAuth();
