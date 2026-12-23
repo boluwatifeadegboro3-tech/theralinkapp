@@ -73,7 +73,7 @@
     "explainer": "Les cercles sont des sessions de groupe en direct, animées par un modérateur. Un modérateur formé démarre et guide chaque rencontre. Vous verrez le lien de participation une fois que vous serez membre.",
     "riskFlagNotice": "L'accès aux cercles est temporairement limité. Veuillez consulter la <link>page Obtenir de l'aide</link>.",
     "couldNotLoadCircles": "Nous n'avons pas pu charger les cercles pour le moment. Il pourrait y avoir un problème de connexion, de votre côté ou du nôtre.",
-    "noCirclesAvailable": "Il n'y a aucun cercle ouvert à rejoindre pour le moment. Reviens vérifier bientôt.",
+    "noCirclesAvailable": "Aucun cercle n'est ouvert pour le moment. De nouveaux ouvrent régulièrement, revenez bientôt.",
     "tryAgain": "Réessayer",
     "allSessionsFull": "Toutes les sessions sont complètes",
     "allCirclesFullNotice": "Tous les cercles pour ce sujet sont actuellement complets. Rejoignez la liste d'attente pour être averti quand une place se libère ou qu'un nouveau cercle est créé.",
@@ -110,7 +110,38 @@
       "inviteDeclinedDesc": "Vous avez été retiré de la liste d'attente.",
       "reportSubmittedTitle": "Signalement envoyé",
       "reportSubmittedDesc": "Merci de nous aider à préserver la sécurité de notre communauté."
-    }
+    },
+    "back": "Retour",
+    "heroA": "Vous n'êtes pas",
+    "heroB": "la seule personne à vivre cela.",
+    "heroSub": "Des petits groupes, animés par une personne formée à la modération.",
+    "noneJoined": "Vous n'avez pas encore rejoint de cercle.",
+    "howItWorks": "Comment fonctionnent les cercles",
+    "how": [
+      {
+        "title": "Rejoindre un cercle",
+        "body": "Un petit groupe de personnes au vécu proche du vôtre."
+      },
+      {
+        "title": "Se retrouver en direct",
+        "body": "Un modérateur lance et guide chaque séance."
+      },
+      {
+        "title": "Partagez seulement ce que vous voulez",
+        "body": "Écouter suffit toujours."
+      }
+    ],
+    "yourCircle": "Votre cercle",
+    "findACircle": "Trouver un cercle",
+    "topicFilter": "Thèmes",
+    "allTopics": "Tous",
+    "zoneYours": "Les horaires sont dans votre fuseau horaire.",
+    "zoneOther": "Les horaires sont à l'heure de {{zone}}.",
+    "weekly": "Se réunit chaque semaine",
+    "whatYouCover": "Ce que vous aborderez",
+    "youreIn": "Vous en faites partie",
+    "tryAnotherTime": "Essayer un autre horaire",
+    "reportProblem": "Signaler un problème"
   },
   "communityRulesCard": {
     "title": "Règles de la Communauté",
@@ -121,7 +152,8 @@
       "Aucun démarchage, spam ou recrutement en dehors de la plateforme.",
       "Respectez les programmes de session et les limites de temps.",
       "Respectez la vie privée. Ne partagez pas de détails personnels."
-    ]
+    ],
+    "summary": "{{n}} règles acceptées par chaque membre"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Programme de la session : {{title}}",
@@ -140,13 +172,16 @@
     "remainingMinutes": "{{minutes}}min restantes"
   },
   "myCirclesSection": {
-    "heading": "Mon Cercle",
+    "heading": "Votre cercle",
     "activeMember": "Membre Actif",
     "scheduleTBC": "Horaire à confirmer",
     "dayPlural": "{{day}}s",
     "joinSession": "Rejoindre la Session",
-    "noLinkYet": "Pas encore de lien",
-    "leave": "Quitter"
+    "noLinkYet": "Le lien n'est pas encore prêt",
+    "leave": "Quitter",
+    "nextSession": "Prochaine séance : {{when}}",
+    "people_one": "{{count}} personne",
+    "people_other": "{{count}} personnes"
   },
   "circleCard": {
     "full": "Complet",
@@ -162,13 +197,13 @@
     "selectIssueTypePlaceholder": "Sélectionner le type de problème",
     "issueHarassment": "Harcèlement",
     "issueInappropriateContent": "Contenu inapproprié",
-    "issueCrisisBehavior": "Comportement de crise",
-    "issueRuleViolation": "Violation des règles",
+    "issueCrisisBehavior": "Comportement de crise / propos évoquant l'automutilation",
+    "issueRuleViolation": "Non-respect d'une règle ou d'une limite",
     "issueOther": "Autre",
     "additionalNotesLabel": "Notes supplémentaires (facultatif)",
     "additionalNotesPlaceholder": "Fournis des informations supplémentaires...",
     "submitReport": "Envoyer le signalement",
-    "onWaitlist": "Sur liste d'attente",
+    "onWaitlist": "Sur la liste d'attente",
     "fullTryAnother": "Complet. essaie une autre session",
     "joinWaitlist": "Rejoindre la liste d'attente",
     "join": "Rejoindre",

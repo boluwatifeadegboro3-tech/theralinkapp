@@ -329,7 +329,8 @@
     "brand": "Theralink",
     "roleLabel": "ایڈمن",
     "dashboard": "ڈیش بورڈ",
-    "refreshAriaLabel": "ریفریش کریں"
+    "refreshAriaLabel": "ریفریش کریں",
+    "back": "واپس"
   },
   "statsGrid": {
     "totalUsers": "کل صارفین",
@@ -361,7 +362,13 @@
     "activeFlag": "فعال نشان",
     "user": "صارف",
     "resolve": "حل کریں",
-    "noFlags": "کوئی خطرے کا نشان نہیں ملا۔"
+    "noFlags": "کوئی خطرے کا نشان نہیں ملا۔",
+    "countsOnlyDescription": "صرف گنتی۔ Theralink کی نگرانی کوئی شخص نہیں کرتا، اس لیے انفرادی نشانیاں یہاں درج نہیں ہوتیں۔ منسلک معالج اپنے کلائنٹ کی نشانیاں دیکھتا ہے۔",
+    "last7Days": "پچھلے 7 دن",
+    "last30Days": "پچھلے 30 دن",
+    "bySourceCaption": "پچھلے 30 دنوں کی نشانیاں، ان کے ماخذ کے لحاظ سے",
+    "source": "ماخذ",
+    "count": "تعداد"
   },
   "userCard": {
     "noNickname": "کوئی عرفیت نہیں",
@@ -535,7 +542,15 @@
     "heading": "صارف فیڈبیک ({{count}})",
     "noFeedback": "ابھی تک کوئی فیڈبیک جمع نہیں ہوا۔",
     "from": "سے: {{email}}",
-    "page": "صفحہ: {{url}}"
+    "page": "صفحہ: {{url}}",
+    "typeHelpfulness": "مددگار ہونا",
+    "typeProgramme": "پروگرام پر رائے",
+    "typeTool": "ٹول پر رائے",
+    "typeNote": "بہتری کا نوٹ",
+    "typeMoment": "لمحے پر رائے",
+    "typeCheckin": "چیک ان پر رائے",
+    "typeFocus": "عمل پر رائے",
+    "typeWeekly": "ہفتہ وار رائے"
   },
   "funnelAnalyticsDashboard": {
     "retry": "دوبارہ کوشش کریں",
@@ -1099,7 +1114,46 @@
     "intake": "کلائنٹ ان ٹیک پائپ لائن",
     "nav": {
       "profileChanges": "پروفائل تبدیلیاں",
-      "supportTickets": "سپورٹ ٹکٹس"
-    }
+      "supportTickets": "سپورٹ ٹکٹس",
+      "today": "آج",
+      "overview": "جائزہ",
+      "growth": "ترقی",
+      "funnel": "سائن اپ کے مراحل",
+      "whoUses": "کون استعمال کرتا ہے",
+      "people": "لوگ",
+      "users": "صارفین",
+      "applications": "درخواستیں",
+      "verifications": "تصدیقات",
+      "pilot": "پائلٹ رسائی",
+      "waitlist": "انتظار کی فہرست",
+      "earlyAccess": "ابتدائی رسائی",
+      "safety": "حفاظت اور معاونت",
+      "riskFlags": "خطرے کی نشانیاں",
+      "feedback": "رائے",
+      "errors": "خرابیاں",
+      "moderators": "ماڈریٹرز",
+      "content": "مواد",
+      "circles": "سرکلز",
+      "tracks": "ٹریکس",
+      "agendas": "ایجنڈے",
+      "listings": "فہرستیں",
+      "system": "سسٹم",
+      "featureSwitches": "فیچر سوئچز",
+      "access": "رسائی اور دعوتیں",
+      "settings": "مواد اور سیٹنگز"
+    },
+    "menuLabel": "ایڈمن کے حصے",
+    "todayTitle": "آج",
+    "needsYou": "آپ کی توجہ درکار",
+    "comingBack": "کیا لوگ واپس آ رہے ہیں؟",
+    "needs": {
+      "applications": "جائزے کی منتظر درخواستیں",
+      "verification": "تصدیق کے منتظر لائسنس",
+      "supportTickets": "کھلے سپورٹ ٹکٹس",
+      "flags": "کھلی خطرے کی نشانیاں",
+      "errors": "آج کی نئی خرابیاں",
+      "feedback": "اس ہفتے کی رائے"
+    },
+    "allTime": "اب تک کے کل اعداد"
   }
 }

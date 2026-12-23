@@ -34,7 +34,8 @@
     "timeoutDesc": "Henüz yanıt yok. Lütfen tekrar deneyin.",
     "retryHint": "O mesaj gönderilemedi. Lütfen tekrar deneyin.",
     "connectionIssue": "Bağlantı sorunu",
-    "deleteError": "Konuşma silinirken hata oluştu"
+    "deleteError": "Konuşma silinirken hata oluştu",
+    "upgradePlus": "Ücretsiz yanıtların yarın yeniden başlar; ya da günde en fazla 1.000 yanıt için Thera Plus'ı al."
   },
   "suggestions": {
     "title": "Önerilen Konular",
@@ -49,7 +50,7 @@
   },
   "disclaimer": {
     "title": "Yapay Zeka Destek Bildirimi",
-    "text": "Thera destekleyici bir sohbet sunar ancak profesyonel ruh sağlığı bakımının yerini almaz. Kriz durumundaysanız, lütfen bir ruh sağlığı uzmanı veya acil servislerle iletişime geçin."
+    "text": "Thera destekleyici sohbet sunar ancak profesyonel ruh sağlığı bakımının yerini tutmaz. Krizdeysen lütfen bir ruh sağlığı uzmanına veya acil servislere ulaş."
   },
   "feedback": {
     "helpful": "Bu yardımcı oldu mu?",
@@ -106,7 +107,7 @@
         "description": "Sesli konuşmak fazla geliyorsa, yazarak alabileceğin destek."
       },
       "nhs111": {
-        "description": "Hayati tehlike oluşturmayan ama acil olan tıbbi ve ruh sağlığı yardımı."
+        "description": "Hayati tehlike oluşturmayan acil yardım. Aradığında ruh sağlığı seçeneğini seç."
       }
     }
   },
@@ -230,11 +231,19 @@
         "Bir şey değişti",
         "Baştan başlayalım"
       ]
-    }
+    },
+    "pausedMoment": "{{title}} bölümünden \"{{step}}\" adımında çıktın. Neler oluyor? Yerin kayıtlı, hazır olduğunda geri dönebiliriz.",
+    "pausedMomentWithRef": "{{title}} bölümünden \"{{step}}\" adımında çıktın. Şimdiye kadar şunu paylaştın: \"{{ref}}\". Neler oluyor? Yerin kayıtlı, hazır olduğunda geri dönebiliriz.",
+    "pausedMomentChips": [
+      "Çok fazla geliyor",
+      "Açıklamak istiyorum",
+      "Nasıl yanıtlayacağımı bilmiyorum"
+    ],
+    "pickUp": "Şunu paylaştın: \"{{text}}\". Tekrarlamana gerek yok, tam oradan devam edebiliriz."
   },
   "checkInPrime": {
-    "withTopic": "Tam buradayım. {{topic}} hakkında paylaştıklarını zaten biliyorum, yeniden anlatmana gerek yok. İstediğin kadar konuş — dinliyorum.",
-    "noTopic": "Tam buradayım. Paylaştıklarını zaten biliyorum, yeniden anlatmana gerek yok. İstediğin kadar konuş — dinliyorum.",
+    "withTopic": "Check-in yaptığın için teşekkürler. Check-in'ini görebiliyorum, oradan devam edebiliriz. Şu anda en çok neyi konuşmaya değer buluyorsun?",
+    "noTopic": "Check-in yaptığın için teşekkürler. Check-in'ini görebiliyorum, oradan devam edebiliriz. Şu anda en çok neyi konuşmaya değer buluyorsun?",
     "chips": [
       "Bunun arkasında daha fazlası var",
       "Sadece içimi dökmem gerek",
@@ -252,7 +261,11 @@
     },
     "transcribing": "Yazıya dökülüyor...",
     "listeningSpeakNow": "Dinleniyor... şimdi konuş",
-    "aiDisclaimer": "Theralink hata yapabilir. Profesyonel bakımın yerini tutmaz."
+    "aiDisclaimer": "Theralink hata yapabilir. Profesyonel bakımın yerini tutmaz.",
+    "messageLabel": "Mesaj gönder",
+    "stopVoice": "Sesli girişi durdur",
+    "startVoice": "Yazmak yerine konuş",
+    "send": "Mesajı gönder"
   },
   "chatContainer": {
     "brandName": "Thera",
@@ -267,7 +280,7 @@
     },
     "crisisDialog": {
       "title": "Senin güvenliğin en önemlisi",
-      "description": "Ciddi bir şey yaşıyor gibisin. Thera kriz desteği için tasarlanmadı. Lütfen acil profesyonel yardım almak için harekete geç.",
+      "description": "Ciddi bir şey yaşıyor olabilirsin gibi görünüyor. Thera kriz durumunda yardımcı olamaz.",
       "resourcesLabel": "Kriz kaynakları:",
       "samaritans": "🇬🇧 Samaritans: 116 123 (ücretsiz, 7/24)",
       "shout": "Shout: 85258'e HELLO yaz",
@@ -280,12 +293,55 @@
     "newChatLabel": "Yeni sohbet",
     "historyLabel": "Geçmiş",
     "notCrisisNote": "Thera bir kriz hizmeti değildir.",
-    "getHelpLink": "Şimdi yardım al"
+    "getHelpLink": "Şimdi yardım al",
+    "pausedMoment": "{{title}} içindeki yerin kayıtlı",
+    "backToMoment": "Geri dön",
+    "newChatShort": "Yeni sohbet",
+    "toneShort": "Ton",
+    "pageTitle": "Thera ile konuş"
   },
   "crisisWatch": {
-    "body": "Yazdıklarınızın bir kısmı çok ağır görünüyor. Bunu tek başınıza taşımak zorunda değilsiniz: biri şu anda sizinle konuşabilir."
+    "body": "Yazdıklarınızın bir kısmı çok ağır görünüyor. Bunu tek başınıza taşımak zorunda değilsiniz: biri şu anda sizinle konuşabilir.",
+    "title": "Yazdıkların kaydedildi"
   },
   "remembered": {
-    "ask": "Nasıl geçti?"
+    "ask": "Nasıl geçti?",
+    "today": "Bugün",
+    "todayPlain": "yayında",
+    "yesterday": "Dün",
+    "intro": "{{day}} bir An yaptın. Sıradaki adımı şöyle planlamıştın:",
+    "did": "Yaptım",
+    "notYet": "Henüz değil",
+    "else": "Aklımda başka bir şey var",
+    "message": "{{day}} yaptığım \"{{title}}\" Anı hakkında: sıradaki adımım \"{{step}}\" idi. {{reply}}",
+    "note": "Thera, Anlarını bir hafta hatırlar.",
+    "change": "Ayarlar'dan değiştir",
+    "helpedBefore": "Daha önce sana iyi geldi · Aç",
+    "yesterdayPlain": "dün",
+    "onDay": "{{day}} günü"
+  },
+  "theraDown": {
+    "write": "Yazıya dök",
+    "moments": "Anlar",
+    "title": "Thera şu anda yanıt veremiyor",
+    "body": "Bu bizim tarafımızdaki bir sorun, senin yaptığın bir şey değil. Mesajın hâlâ aşağıdaki kutuda. Bunlar Thera olmadan da çalışır:",
+    "therapist": "Terapistime mesaj gönder",
+    "help": "Hemen yardım al"
+  },
+  "modes": {
+    "question": "Nasıl yardımcı olmamı istersin?",
+    "listen": "Sadece dinle",
+    "listenHint": "Seni dinlerim. Sen istemedikçe tavsiye vermem.",
+    "sort": "Çözmeme yardım et",
+    "sortHint": "Birlikte düğümü çözüp sıradaki tek adımı bulalım.",
+    "calm": "Beni sakinleştir",
+    "calmHint": "Kısa bir sıfırlamada sana adım adım eşlik ederim.",
+    "optional": "İsteğe bağlı. Doğrudan yazmaya da başlayabilirsin."
+  },
+  "theraPlus": {
+    "onTitle": "Thera Plus açık",
+    "onBody": "Artık günde en fazla 1.000 Thera yanıtı alabilirsin. Başlaması bir dakika sürebilir. Planını Ayarlar'da görebilirsin.",
+    "cancelledTitle": "Ödeme alınmadı",
+    "cancelledBody": "Thera Plus'ı istediğin zaman Ayarlar'dan alabilirsin."
   }
 }

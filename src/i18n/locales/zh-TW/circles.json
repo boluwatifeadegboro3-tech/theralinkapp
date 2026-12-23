@@ -64,7 +64,7 @@
     "explainer": "圈子是實時的、由管理員主持的小組會話。經過培訓的管理員會開啟並引導每一次會面。成為成員後，您將看到加入連結。",
     "riskFlagNotice": "圈子的訪問許可權暫時受限，請前往<link>獲取幫助頁面</link>。",
     "couldNotLoadCircles": "我們暫時無法載入圈子，可能是您的網路連線或我們這邊出現了小問題。",
-    "noCirclesAvailable": "目前沒有可加入的圈子。請稍後再檢視。",
+    "noCirclesAvailable": "目前沒有開放中的圈子。我們會定期開設新圈子，請過一陣子再來看看。",
     "tryAgain": "重試",
     "allSessionsFull": "所有場次已滿",
     "allCirclesFullNotice": "該主題下的所有圈子目前都已滿員。加入等候名單，當有空位或新圈子建立時，我們會通知您。",
@@ -101,7 +101,38 @@
       "inviteDeclinedDesc": "您已從等候名單中移除。",
       "reportSubmittedTitle": "舉報已提交",
       "reportSubmittedDesc": "感謝您幫助維護社群安全。"
-    }
+    },
+    "back": "返回",
+    "heroA": "你",
+    "heroB": "並不是唯一一個。",
+    "heroSub": "小型團體，由受過訓練的版主帶領。",
+    "noneJoined": "你還沒有加入任何圈子。",
+    "howItWorks": "圈子如何運作",
+    "how": [
+      {
+        "title": "加入圈子",
+        "body": "一群經歷相似的人組成的小團體。"
+      },
+      {
+        "title": "即時聚會",
+        "body": "由版主開場並引導每次聚會。"
+      },
+      {
+        "title": "只分享你想說的",
+        "body": "只是聆聽，永遠都可以。"
+      }
+    ],
+    "yourCircle": "你的圈子",
+    "findACircle": "尋找圈子",
+    "topicFilter": "主題",
+    "allTopics": "全部",
+    "zoneYours": "時間以你的時區顯示。",
+    "zoneOther": "時間為 {{zone}} 時間。",
+    "weekly": "每週聚會",
+    "whatYouCover": "你會談到的內容",
+    "youreIn": "你已加入",
+    "tryAnotherTime": "換個時間試試",
+    "reportProblem": "回報問題"
   },
   "days": {
     "sunday": "星期日",
@@ -115,13 +146,14 @@
   "communityRulesCard": {
     "title": "社群規則",
     "rules": [
-      "No self-harm instructions or graphic descriptions.",
-      "No diagnosis or medical advice.",
-      "Be respectful: no harassment, threats, hate, or coercion.",
-      "No solicitation, spam, or off-platform recruiting.",
-      "Follow session agendas and time limits.",
-      "Respect privacy. do not share personal details."
-    ]
+      "不得提供自我傷害的方法或露骨描述。",
+      "不得提供診斷或醫療建議。",
+      "互相尊重：不得騷擾、威脅、仇恨言論或脅迫。",
+      "不得招攬、發送垃圾訊息或招募他人到平台外。",
+      "遵守聚會議程和時間限制。",
+      "尊重隱私，不要分享個人資料。"
+    ],
+    "summary": "每位成員都同意遵守的 {{n}} 條規則"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "會話議程：{{title}}",
@@ -153,26 +185,29 @@
     "selectIssueTypePlaceholder": "選擇問題型別",
     "issueHarassment": "騷擾",
     "issueInappropriateContent": "不當內容",
-    "issueCrisisBehavior": "危機行為",
+    "issueCrisisBehavior": "危機行為／自我傷害言論",
     "issueMedicalAdvice": "不安全或不專業的醫療建議",
-    "issueRuleViolation": "違反規則",
+    "issueRuleViolation": "違反規則或界線",
     "issueSpam": "垃圾資訊",
     "issueOther": "其他",
     "additionalNotesLabel": "補充說明（可選）",
     "additionalNotesPlaceholder": "提供任何補充資訊...",
     "submitReport": "提交舉報",
-    "onWaitlist": "已加入候補名單",
+    "onWaitlist": "在候補名單上",
     "fullTryAnother": "已滿，試試其他場次",
     "joinWaitlist": "加入候補名單",
     "join": "加入"
   },
   "myCirclesSection": {
-    "heading": "我的圈子",
+    "heading": "你的圈子",
     "activeMember": "活躍成員",
     "scheduleTBC": "日程待定",
     "dayPlural": "{{day}}",
     "joinSession": "加入會話",
-    "noLinkYet": "暫無連結",
-    "leave": "離開"
+    "noLinkYet": "連結尚未準備好",
+    "leave": "離開",
+    "nextSession": "下次聚會：{{when}}",
+    "people_one": "{{count}} 人",
+    "people_other": "{{count}} 人"
   }
 }

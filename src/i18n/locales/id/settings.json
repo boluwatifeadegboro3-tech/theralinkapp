@@ -174,7 +174,7 @@
       },
       "personalization": {
         "title": "Saran personal",
-        "description": "Memungkinkan Thera menggunakan check-in dan refleksi Anda untuk membentuk Fokus Hari Ini dan wawasan."
+        "description": "Mengizinkan Theralink memakai check-in, refleksi, dan fokus pilihan Anda untuk membentuk Fokus Hari Ini, wawasan, dan rekomendasi privat."
       },
       "memory": {
         "title": "Ingat hal-hal di antara sesi",
@@ -232,7 +232,8 @@
       "leaveFailed": "Tidak dapat keluar dari lingkaran. Silakan coba lagi.",
       "leftTitle": "Keluar dari lingkaran",
       "leftDescription": "Anda telah keluar dari \"{{title}}\""
-    }
+    },
+    "leaveCircleAria": "Keluar dari {{title}}"
   },
   "connectTherapistCard": {
     "title": "Terhubung dengan terapis",
@@ -338,7 +339,9 @@
       "profileDeletedTitle": "Profil publik dihapus",
       "profileDeletedDescription": "Anda tidak lagi tercantum di Temukan Terapis.",
       "savedTitle": "Perubahan disimpan",
-      "savedDescription": "Profil publik Anda telah diperbarui."
+      "savedDescription": "Profil publik Anda telah diperbarui.",
+      "pendingTitle": "Dikirim untuk ditinjau",
+      "pendingDescription": "Tim kami meninjau profil baru sebelum muncul di direktori."
     },
     "saved": "Tersimpan"
   },
@@ -346,8 +349,8 @@
     "title": "Notifikasi",
     "description": "Pilih pembaruan apa yang ingin Anda terima.",
     "dailyQuote": {
-      "label": "Kutipan Inspiratif Harian",
-      "description": "Terima kutipan motivasi personal setiap hari"
+      "label": "Momen untuk hari ini",
+      "description": "Refleksi singkat dan ajakan lembut untuk check-in, pada waktu yang Anda pilih di bawah"
     },
     "circleReminders": {
       "label": "Pengingat Sesi Lingkaran",
@@ -355,7 +358,7 @@
     },
     "weeklySummary": {
       "label": "Ringkasan Kemajuan Mingguan",
-      "description": "Terima ringkasan mingguan perjalanan kesejahteraan Anda"
+      "description": "Ringkasan mingguan perjalanan kesejahteraan Anda, setiap Minggu pada waktu yang Anda pilih di bawah"
     },
     "milestones": {
       "label": "Pencapaian Tonggak",
@@ -363,13 +366,13 @@
     },
     "checkinReminder": {
       "label": "Pengingat Check-in Harian",
-      "description": "Dorongan lembut untuk menyelesaikan check-in harian Anda"
+      "description": "Pengingat lembut untuk mengisi check-in harian, pada waktu yang Anda pilih di bawah"
     }
   },
   "nudgeTimeCard": {
-    "title": "Waktu dorongan pilihan",
-    "description": "Kapan kami sebaiknya mengingatkan Anda? Hambatan menurunkan tingkat check-in, jadi kami membatasinya menjadi satu dorongan lembut per hari.",
-    "sendLabel": "Kirim dorongan harian saya pada…",
+    "title": "Kapan kami sebaiknya menghubungi Anda?",
+    "description": "Pilih waktu persis untuk pengingat check-in harian, momen harian, dan ringkasan kemajuan mingguan. Pengingat lembut, sesuai jadwal Anda, bukan jadwal kami.",
+    "sendLabel": "Kirim pengingat saya pada",
     "placeholder": "Pilih waktu",
     "options": {
       "morning": "Pagi (sekitar pukul 09.00)",
@@ -534,7 +537,9 @@
     "toastPasswordsDontMatchDescription": "Pastikan kedua kata sandi cocok.",
     "toastPasswordUpdatedTitle": "Kata sandi diperbarui",
     "toastPasswordUpdatedDescription": "Kata sandi Anda telah berhasil diubah.",
-    "toastUpdateFailedDescription": "Tidak dapat memperbarui kata sandi. Silakan coba lagi."
+    "toastUpdateFailedDescription": "Tidak dapat memperbarui kata sandi. Silakan coba lagi.",
+    "showPasswordAria": "Tampilkan kata sandi",
+    "hidePasswordAria": "Sembunyikan kata sandi"
   },
   "appearanceSettings": {
     "themeCardTitle": "Tema",
@@ -583,5 +588,52 @@
       "title": "Data Theralink Kamu"
     },
     "preparing": "Sedang menyiapkan..."
+  },
+  "privacyPage": {
+    "title": "Privasi",
+    "checkIns": "Check-in",
+    "practices": "Tulisan dan latihan",
+    "moments": "Momen tersimpan",
+    "momentsBody": "Hal yang Anda tangkap untuk diingat",
+    "tryAgain": "Coba lagi",
+    "metaDescription": "Pilih apa yang dilihat terapis Anda.",
+    "subtitleChoose": "Anda memilih apa yang dilihat terapis Anda. Aktifkan yang ingin Anda bagikan, dan matikan apa pun yang lebih ingin Anda simpan sendiri.",
+    "heading": "Terapis Anda bisa melihat",
+    "checkInsBody": "Perasaan Anda, yang Anda tulis, dan hasil pemeriksaan berkala Anda",
+    "practicesBody": "Jurnal, Perangkat, dan Momen",
+    "note": "Mematikan salah satu juga menyembunyikan yang sudah Anda simpan dari jenis itu. Untuk menjaga satu entri tetap privat, bukalah di",
+    "history": "Riwayat",
+    "never": "Angka suasana hati, stres, tidur, dan energi Anda serta percakapan Anda dengan Thera tidak pernah ditampilkan.",
+    "couldNotSave": "Tidak tersimpan. Silakan coba lagi.",
+    "couldNotLoad": "Pilihan privasi Anda tidak dapat dimuat. Tidak ada yang berubah."
+  },
+  "theraPlus": {
+    "notNow": "Pertahankan",
+    "yourPlan": "Rencana Anda",
+    "name": "Thera Plus",
+    "rowValue": "Paket dan penagihan",
+    "free": "Gratis",
+    "freeBody": "100 balasan Thera per hari. Semua yang lain di Theralink sudah termasuk.",
+    "perMonth": "per bulan",
+    "point1": "Hingga 1.000 balasan Thera per hari",
+    "point2": "Thera yang sama, privasi yang sama",
+    "point3": "Batalkan kapan saja, di sini di Pengaturan",
+    "get": "Dapatkan Thera Plus",
+    "opening": "Membuka…",
+    "plusBody": "Hingga 1.000 balasan Thera per hari.",
+    "endsOn": "Berakhir pada {{date}}. Thera Plus tetap milik Anda sampai saat itu.",
+    "renewsOn": "Diperpanjang pada {{date}} seharga £4.99.",
+    "receipts": "Tanda terima dan kartu pembayaran",
+    "keep": "Pertahankan Thera Plus",
+    "cancel": "Batalkan Thera Plus",
+    "saving": "Menyimpan…",
+    "confirmTitle": "Batalkan Thera Plus?",
+    "confirmBody": "Anda tetap memilikinya sampai {{date}}. Setelah itu Anda kembali ke 100 balasan Thera gratis per hari. Anda tidak akan ditagih lagi.",
+    "confirmCancel": "Ya, batalkan",
+    "cancelledToast": "Thera Plus akan berakhir pada {{date}}",
+    "keptToast": "Thera Plus akan tetap berjalan",
+    "failed": "Tidak berhasil. Silakan coba lagi.",
+    "loadFailed": "Paket Anda tidak dapat dimuat.",
+    "retry": "Coba lagi"
   }
 }

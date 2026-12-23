@@ -95,7 +95,12 @@
       "social": "Ndị Mmadụ"
     },
     "noMatch": "Ọ nweghị nka dabara na nke a ugbu a.",
-    "clearSearch": "Hichapụ ọchụchọ"
+    "clearSearch": "Hichapụ ọchụchọ",
+    "start": "Malite",
+    "progressOf": "{{count}} n'ime {{total}}",
+    "minutes": "Nkeji {{count}}",
+    "learned": "Amụtala ya",
+    "practiseToday": "Mee ya taa"
   },
   "toasts": {
     "practiceLoggedTitle": "Edekọla omume!",

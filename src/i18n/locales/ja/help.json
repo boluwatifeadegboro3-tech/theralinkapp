@@ -18,7 +18,10 @@
     "worksInEU": "EUおよびその他多くの国で機能",
     "policeFireMedical": "警察、消防、医療",
     "emergencyServices": "緊急サービス",
-    "tapToCall": "電話をかけるには番号をタップしてください。どれを使えばよいかわからない場合は、112を試してください（多くの国で機能します）。"
+    "tapToCall": "電話をかけるには番号をタップしてください。どれを使えばよいかわからない場合は、112を試してください（多くの国で機能します）。",
+    "callNumber": "{{number}}に電話",
+    "inCountry": "緊急通報サービス（{{country}}）",
+    "elsewhere": "今、別の場所にいますか？"
   },
   "crisis": {
     "title": "危機サポート",
@@ -26,7 +29,8 @@
     "hotlines": "危機ホットライン",
     "text": "テキストサポート",
     "chat": "オンラインチャット",
-    "emergencyNotice": "危険を感じたり、自傷行為を考えていたり、他人を傷つける可能性がある場合は、直ちに地域の緊急電話番号に連絡してください。Theralinkは緊急サービスを提供することはできません。"
+    "emergencyNotice": "危険を感じたり、自傷行為を考えていたり、他人を傷つける可能性がある場合は、直ちに地域の緊急電話番号に連絡してください。Theralinkは緊急サービスを提供することはできません。",
+    "emergencyNoticeShort": "今、危険な状況ですか？地域の緊急通報番号に電話してください。"
   },
   "grounding": {
     "title": "グラウンディングテクニック",
@@ -58,7 +62,9 @@
     "searchTip": "「[あなたの国] 危機ホットライン」または「メンタルヘルスヘルプライン」を検索",
     "hospitalTip": "緊急の精神保健サポートについては、地域の病院または医療サービスに連絡してください",
     "generalEmergencyTip": "多くの国では、一般的な緊急サービス（例：911、999、112）が役立ちます",
-    "findHelpline": "ヘルプラインを探す (findahelpline.com)"
+    "findHelpline": "ヘルプラインを探す (findahelpline.com)",
+    "helplinesNearYou": "お近くの相談窓口",
+    "callTitle": "{{title}}に電話する：{{phone}}"
   },
   "calm": {
     "title": "今すぐ落ち着く",
@@ -78,5 +84,11 @@
     "warningSigns": "警告サイン",
     "copingStrategies": "対処戦略",
     "supportContacts": "サポート連絡先"
+  },
+  "orgSupport": {
+    "title": "組織からのサポート",
+    "titleNamed": "{{org}}からのサポート",
+    "line": "従業員支援窓口",
+    "contact": "ウェルビーイング担当者"
   }
 }

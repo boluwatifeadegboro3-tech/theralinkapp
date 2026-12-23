@@ -174,7 +174,7 @@
       },
       "personalization": {
         "title": "Gợi ý cá nhân hóa",
-        "description": "Cho phép Thera sử dụng các lượt điểm danh và suy ngẫm của bạn để định hình Trọng tâm Hôm nay và thông tin chi tiết."
+        "description": "Cho phép Theralink dùng check-in, suy ngẫm và các trọng tâm bạn chọn để định hình Trọng tâm hôm nay, thông tin chi tiết và gợi ý riêng."
       },
       "memory": {
         "title": "Ghi nhớ mọi thứ giữa các buổi",
@@ -232,7 +232,8 @@
       "leaveFailed": "Không thể rời vòng kết nối. Vui lòng thử lại.",
       "leftTitle": "Đã rời vòng kết nối",
       "leftDescription": "Bạn đã rời khỏi \"{{title}}\""
-    }
+    },
+    "leaveCircleAria": "Rời {{title}}"
   },
   "connectTherapistCard": {
     "title": "Kết nối với chuyên gia trị liệu",
@@ -338,7 +339,9 @@
       "profileDeletedTitle": "Đã xóa hồ sơ công khai",
       "profileDeletedDescription": "Bạn không còn được niêm yết trên trang Tìm chuyên gia trị liệu.",
       "savedTitle": "Đã lưu thay đổi",
-      "savedDescription": "Hồ sơ công khai của bạn đã được cập nhật."
+      "savedDescription": "Hồ sơ công khai của bạn đã được cập nhật.",
+      "pendingTitle": "Đã gửi để xét duyệt",
+      "pendingDescription": "Đội ngũ của chúng tôi xét duyệt hồ sơ mới trước khi chúng xuất hiện trong danh bạ."
     },
     "saved": "Đã lưu"
   },
@@ -346,8 +349,8 @@
     "title": "Thông báo",
     "description": "Chọn những cập nhật bạn muốn nhận.",
     "dailyQuote": {
-      "label": "Trích dẫn truyền cảm hứng hàng ngày",
-      "description": "Nhận một trích dẫn động lực cá nhân hóa mỗi ngày"
+      "label": "Một khoảnh khắc cho hôm nay",
+      "description": "Một suy ngẫm ngắn và lời mời check-in nhẹ nhàng, vào giờ bạn chọn bên dưới"
     },
     "circleReminders": {
       "label": "Nhắc nhở buổi vòng kết nối",
@@ -355,7 +358,7 @@
     },
     "weeklySummary": {
       "label": "Tóm tắt tiến trình hàng tuần",
-      "description": "Nhận bản tóm tắt hàng tuần về hành trình sức khỏe tinh thần của bạn"
+      "description": "Bản tóm tắt hằng tuần về hành trình sức khỏe tinh thần của bạn, Chủ nhật vào giờ bạn chọn bên dưới"
     },
     "milestones": {
       "label": "Thành tựu cột mốc",
@@ -363,13 +366,13 @@
     },
     "checkinReminder": {
       "label": "Nhắc nhở điểm danh hàng ngày",
-      "description": "Một lời nhắc nhẹ nhàng để hoàn thành điểm danh hàng ngày của bạn"
+      "description": "Một lời nhắc nhẹ để hoàn thành check-in hằng ngày, vào giờ bạn chọn bên dưới"
     }
   },
   "nudgeTimeCard": {
-    "title": "Thời gian nhắc nhở ưu tiên",
-    "description": "Khi nào chúng tôi nên nhắc nhở bạn? Sự bất tiện làm giảm tỷ lệ điểm danh, vì vậy chúng tôi chỉ gửi một lời nhắc nhẹ nhàng mỗi ngày.",
-    "sendLabel": "Gửi lời nhắc hàng ngày của tôi vào…",
+    "title": "Chúng tôi nên nhắc bạn lúc nào?",
+    "description": "Chọn giờ chính xác cho lời nhắc check-in hằng ngày, khoảnh khắc hằng ngày và tổng kết tiến trình hằng tuần. Một lời nhắc nhẹ, theo lịch của bạn, không phải của chúng tôi.",
+    "sendLabel": "Gửi lời nhắc lúc",
     "placeholder": "Chọn thời gian",
     "options": {
       "morning": "Buổi sáng (khoảng 9 giờ sáng)",
@@ -534,7 +537,9 @@
     "toastPasswordsDontMatchDescription": "Vui lòng đảm bảo cả hai mật khẩu khớp nhau.",
     "toastPasswordUpdatedTitle": "Đã cập nhật mật khẩu",
     "toastPasswordUpdatedDescription": "Mật khẩu của bạn đã được thay đổi thành công.",
-    "toastUpdateFailedDescription": "Không thể cập nhật mật khẩu. Vui lòng thử lại."
+    "toastUpdateFailedDescription": "Không thể cập nhật mật khẩu. Vui lòng thử lại.",
+    "showPasswordAria": "Hiện mật khẩu",
+    "hidePasswordAria": "Ẩn mật khẩu"
   },
   "appearanceSettings": {
     "themeCardTitle": "Giao diện",
@@ -583,5 +588,52 @@
       "title": "Dữ liệu Theralink của bạn"
     },
     "preparing": "Đang chuẩn bị..."
+  },
+  "privacyPage": {
+    "title": "Quyền riêng tư",
+    "checkIns": "Check-in",
+    "practices": "Bài viết và bài thực hành",
+    "moments": "Khoảnh khắc đã lưu",
+    "momentsBody": "Những điều bạn ghi lại để nhớ",
+    "tryAgain": "Thử lại",
+    "metaDescription": "Chọn những gì chuyên gia trị liệu của bạn thấy.",
+    "subtitleChoose": "Bạn chọn chuyên gia trị liệu của mình thấy gì. Bật những gì bạn muốn chia sẻ, và tắt những gì bạn muốn giữ riêng.",
+    "heading": "Chuyên gia trị liệu của bạn có thể xem",
+    "checkInsBody": "Bạn cảm thấy thế nào, bạn đã viết gì và kết quả đánh giá định kỳ",
+    "practicesBody": "Nhật ký, Bộ công cụ và Khoảnh khắc",
+    "note": "Tắt một loại cũng ẩn những gì bạn đã lưu thuộc loại đó. Để giữ riêng một bài, hãy mở bài đó trong",
+    "history": "Lịch sử",
+    "never": "Các con số tâm trạng, căng thẳng, giấc ngủ, năng lượng và các cuộc trò chuyện với Thera không bao giờ được hiển thị.",
+    "couldNotSave": "Chưa lưu được. Vui lòng thử lại.",
+    "couldNotLoad": "Không tải được lựa chọn quyền riêng tư của bạn. Không có gì thay đổi."
+  },
+  "theraPlus": {
+    "notNow": "Giữ lại",
+    "yourPlan": "Kế hoạch của bạn",
+    "name": "Thera Plus",
+    "rowValue": "Gói và thanh toán",
+    "free": "Miễn phí",
+    "freeBody": "100 câu trả lời của Thera mỗi ngày. Mọi thứ khác trong Theralink đều được bao gồm.",
+    "perMonth": "mỗi tháng",
+    "point1": "Tối đa 1.000 câu trả lời của Thera mỗi ngày",
+    "point2": "Vẫn là Thera, vẫn quyền riêng tư đó",
+    "point3": "Hủy bất cứ lúc nào, ngay trong Cài đặt",
+    "get": "Mua Thera Plus",
+    "opening": "Đang mở…",
+    "plusBody": "Tối đa 1.000 câu trả lời của Thera mỗi ngày.",
+    "endsOn": "Kết thúc vào {{date}}. Bạn vẫn có Thera Plus đến lúc đó.",
+    "renewsOn": "Gia hạn vào {{date}} với giá £4.99.",
+    "receipts": "Biên lai và thẻ thanh toán",
+    "keep": "Giữ Thera Plus",
+    "cancel": "Hủy Thera Plus",
+    "saving": "Đang lưu…",
+    "confirmTitle": "Hủy Thera Plus?",
+    "confirmBody": "Bạn vẫn giữ gói đến {{date}}. Sau đó bạn quay lại 100 câu trả lời miễn phí của Thera mỗi ngày. Bạn sẽ không bị tính phí nữa.",
+    "confirmCancel": "Có, hủy",
+    "cancelledToast": "Thera Plus sẽ kết thúc vào {{date}}",
+    "keptToast": "Thera Plus sẽ tiếp tục",
+    "failed": "Chưa thực hiện được. Vui lòng thử lại.",
+    "loadFailed": "Không tải được gói của bạn.",
+    "retry": "Thử lại"
   }
 }

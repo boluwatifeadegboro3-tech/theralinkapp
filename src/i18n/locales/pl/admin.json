@@ -95,7 +95,9 @@
   "adminHeader": {
     "roleLabel": "Administrator",
     "dashboard": "Panel",
-    "brand": "Theralink"
+    "brand": "Theralink",
+    "refreshAriaLabel": "Odśwież",
+    "back": "Wstecz"
   },
   "statsGrid": {
     "totalUsers": "Łączna liczba użytkowników",
@@ -127,7 +129,13 @@
     "activeFlag": "Aktywne zgłoszenie",
     "user": "Użytkownik",
     "resolve": "Rozwiąż",
-    "noFlags": "Nie znaleziono zgłoszeń ryzyka."
+    "noFlags": "Nie znaleziono zgłoszeń ryzyka.",
+    "countsOnlyDescription": "Tylko liczby. Theralink nie jest monitorowany przez człowieka, więc poszczególne flagi nie są tu wymienione. Połączony terapeuta widzi flagi swojego klienta.",
+    "last7Days": "Ostatnie 7 dni",
+    "last30Days": "Ostatnie 30 dni",
+    "bySourceCaption": "Flagi z ostatnich 30 dni według źródła pochodzenia",
+    "source": "Źródło",
+    "count": "Liczba"
   },
   "userCard": {
     "noNickname": "Brak pseudonimu",
@@ -183,7 +191,17 @@
     "rolePartner": "partner",
     "selectRoleModerator": "Moderator",
     "selectRolePartner": "Partner",
-    "caseloadActiveClients": "Aktywni klienci"
+    "caseloadActiveClients": "Aktywni klienci",
+    "roleSelectAriaLabel": "Rola",
+    "viewCaseload": "Zobacz listę podopiecznych",
+    "caseloadLoading": "Wczytywanie podsumowania podopiecznych...",
+    "caseloadOpenRiskFlags": "Otwarte flagi ryzyka",
+    "caseloadQuiet7d": "Cisza od 7+ dni",
+    "caseloadQuiet14d": "Cisza od 14+ dni",
+    "strikeCount_few": "{{count}} ostrzeżenia",
+    "strikeCount_many": "{{count}} ostrzeżeń",
+    "toastUserSuspended_few": "Konto użytkownika zawieszone na {{count}} dni",
+    "toastUserSuspended_many": "Konto użytkownika zawieszone na {{count}} dni"
   },
   "applicationFullDetail": {
     "preparingLinks": "Przygotowywanie bezpiecznych linków…",
@@ -237,7 +255,9 @@
     "toastPromoted": "Przeniesiono",
     "toastPromotedDescription": "Członek został przeniesiony do aktywnego kręgu.",
     "toastRemoveFailed": "Nie udało się usunąć",
-    "toastRemoved": "Usunięto z listy oczekujących"
+    "toastRemoved": "Usunięto z listy oczekujących",
+    "seatsAvailable_few": "{{count}} wolne miejsca. „Awansuj” przenosi od razu na miejsce.",
+    "seatsAvailable_many": "{{count}} wolnych miejsc. „Awansuj” przenosi od razu na miejsce."
   },
   "demographicInsightsTab": {
     "range7": "Ostatnie 7 dni",
@@ -295,7 +315,15 @@
     "heading": "Opinie użytkowników ({{count}})",
     "noFeedback": "Brak jeszcze zgłoszonych opinii.",
     "from": "Od: {{email}}",
-    "page": "Strona: {{url}}"
+    "page": "Strona: {{url}}",
+    "typeHelpfulness": "Przydatność",
+    "typeProgramme": "Opinia o programie",
+    "typeTool": "Opinia o narzędziu",
+    "typeNote": "Uwaga z propozycją poprawy",
+    "typeMoment": "Opinia o Chwili",
+    "typeCheckin": "Opinia o check-inie",
+    "typeFocus": "Opinia o działaniu",
+    "typeWeekly": "Opinia tygodniowa"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Ponów",
@@ -314,7 +342,11 @@
     "outOf100Finished": "Na każde 100 osób, tyle ukończyło",
     "stepByStep": "Rezygnacje krok po kroku",
     "activityHeading": "Aktywność dzień po dniu",
-    "activityDescription": "Ile działań rejestracyjnych miało miejsce każdego dnia w tym okresie."
+    "activityDescription": "Ile działań rejestracyjnych miało miejsce każdego dnia w tym okresie.",
+    "refreshAriaLabel": "Odśwież",
+    "dateRangeAriaLabel": "Zakres dat",
+    "conversionInsight_few": "Rejestrację ukończyło {{completed}} z {{total}} osób, które ją zaczęły. To {{pct}} na każde 100.",
+    "conversionInsight_many": "Rejestrację ukończyło {{completed}} z {{total}} osób, które ją zaczęły. To {{pct}} na każde 100."
   },
   "profileChangesTab": {
     "title": "Zmiany profilu terapeuty",
@@ -346,7 +378,9 @@
       "culturalExpertise": "Specjalizacja kulturowa",
       "publicAvailability": "Publiczna dostępność"
     },
-    "emptyValue": "—"
+    "emptyValue": "—",
+    "changesPending_few": "{{count}} zmiany oczekują",
+    "changesPending_many": "{{count}} zmian oczekuje"
   },
   "analyticsDashboard": {
     "retry": "Ponów",
@@ -381,7 +415,8 @@
     "topCampaigns": "Najlepsze kampanie",
     "signUps": "Rejestracje",
     "advancedToggle": "Zaawansowane (szczegóły kliniczne i zaangażowania)",
-    "utmCampaign": "utm_campaign"
+    "utmCampaign": "utm_campaign",
+    "dateRangeAriaLabel": "Zakres dat"
   },
   "userGrowthChart": {
     "chartLabelNewUsers": "Nowi użytkownicy",
@@ -392,7 +427,9 @@
     "trendDown": "w dół",
     "trendFlat": "bez zmian",
     "totalPeople": "Łączna liczba osób w Theralink",
-    "newThisWeek": "{{count}} nowych w tym tygodniu"
+    "newThisWeek": "{{count}} nowych w tym tygodniu",
+    "insight_few": "W tym tygodniu zarejestrowały się {{count}} osoby. W porównaniu z poprzednim tygodniem: {{trend}} {{percent}}%.",
+    "insight_many": "W tym tygodniu zarejestrowało się {{count}} osób. W porównaniu z poprzednim tygodniem: {{trend}} {{percent}}%."
   },
   "engagementMetrics": {
     "chartLabelCheckIns": "Check-iny",
@@ -405,7 +442,9 @@
     "activeToday": "Aktywni dzisiaj",
     "activeThisWeek": "Aktywni w tym tygodniu",
     "vsLastWeek": "w porównaniu z zeszłym tygodniem",
-    "averageCheckIns": "Średnio każda osoba robi check-in {{avg}} razy."
+    "averageCheckIns": "Średnio każda osoba robi check-in {{avg}} razy.",
+    "insight_few": "Dziś z Theralink korzystały {{count}} osoby, w tym tygodniu: {{weekly}}. Check-iny względem zeszłego tygodnia: {{trend}} {{percent}}%.",
+    "insight_many": "Dziś z Theralink korzystało {{count}} osób, w tym tygodniu: {{weekly}}. Check-iny względem zeszłego tygodnia: {{trend}} {{percent}}%."
   },
   "riskFlagTrends": {
     "chartLabelFlags": "Zgłoszenia",
@@ -415,7 +454,9 @@
     "title": "Osoby, które mogą potrzebować dodatkowego wsparcia",
     "stillOpen": "Wciąż otwarte",
     "raisedThisWeek": "Zgłoszone w tym tygodniu",
-    "handled": "Obsłużone"
+    "handled": "Obsłużone",
+    "unresolvedInsight_few": "{{count}} flagi bezpieczeństwa wymagają uwagi. Obsłużone z tego tygodnia: {{resolved}} z {{total}}.",
+    "unresolvedInsight_many": "{{count}} flag bezpieczeństwa wymaga uwagi. Obsłużone z tego tygodnia: {{resolved}} z {{total}}."
   },
   "trackPopularityChart": {
     "chartLabelEnrollments": "Zapisy",
@@ -439,7 +480,11 @@
     "noData": "Brak danych",
     "total": "Łącznie",
     "topCircles": "Najlepsze kręgi",
-    "noCirclesYet": "Brak jeszcze kręgów"
+    "noCirclesYet": "Brak jeszcze kręgów",
+    "insightActivePart_few": "W aktywnym kręgu jest {{active}} z {{total}} osób.",
+    "insightActivePart_many": "W aktywnym kręgu jest {{active}} z {{total}} osób.",
+    "insightWaitlistPart_few": "Na miejsce wciąż czekają {{waitlist}} osoby.",
+    "insightWaitlistPart_many": "Na miejsce wciąż czeka {{waitlist}} osób."
   },
   "founderCopilot": {
     "todaysBriefing": "Dzisiejszy przegląd",
@@ -703,7 +748,12 @@
     "toastSessionApprovedTitle": "Sesja zatwierdzona",
     "toastSessionApprovedDescription": "Sesja została zatwierdzona do płatności.",
     "toastSessionRejectedTitle": "Sesja odrzucona",
-    "toastPayoutMarkedPaidTitle": "Wypłata oznaczona jako zakończona"
+    "toastPayoutMarkedPaidTitle": "Wypłata oznaczona jako zakończona",
+    "pauseAssignmentAria": "Wstrzymaj przydział",
+    "resumeAssignmentAria": "Wznów przydział",
+    "terminateAssignmentAria": "Zakończ przydział",
+    "approveSessionAria": "Zatwierdź sesję",
+    "rejectSessionAria": "Odrzuć sesję"
   },
   "therapistApplications": {
     "error": "Błąd",
@@ -1090,7 +1140,46 @@
     "intake": "Proces przyjmowania klientów",
     "nav": {
       "profileChanges": "Zmiany profilu",
-      "supportTickets": "Zgłoszenia pomocy technicznej"
-    }
+      "supportTickets": "Zgłoszenia pomocy technicznej",
+      "today": "Dzisiaj",
+      "overview": "Przegląd",
+      "growth": "Wzrost",
+      "funnel": "Ścieżka rejestracji",
+      "whoUses": "Kto korzysta",
+      "people": "Ludzie",
+      "users": "Użytkownicy",
+      "applications": "Zgłoszenia",
+      "verifications": "Weryfikacje",
+      "pilot": "Dostęp pilotażowy",
+      "waitlist": "Lista oczekujących",
+      "earlyAccess": "Wczesny dostęp",
+      "safety": "Bezpieczeństwo i pomoc",
+      "riskFlags": "Flagi ryzyka",
+      "feedback": "Opinie",
+      "errors": "Błędy",
+      "moderators": "Moderatorzy",
+      "content": "Treści",
+      "circles": "Kręgi",
+      "tracks": "Ścieżki",
+      "agendas": "Agendy",
+      "listings": "Ogłoszenia",
+      "system": "System",
+      "featureSwitches": "Przełączniki funkcji",
+      "access": "Dostęp i zaproszenia",
+      "settings": "Treści i ustawienia"
+    },
+    "menuLabel": "Sekcje administracyjne",
+    "todayTitle": "Dzisiaj",
+    "needsYou": "Wymaga Twojej uwagi",
+    "comingBack": "Czy ludzie wracają?",
+    "needs": {
+      "applications": "Zgłoszenia do rozpatrzenia",
+      "verification": "Licencje do weryfikacji",
+      "supportTickets": "Otwarte zgłoszenia do pomocy",
+      "flags": "Otwarte flagi ryzyka",
+      "errors": "Nowe błędy dzisiaj",
+      "feedback": "Opinie w tym tygodniu"
+    },
+    "allTime": "Sumy od początku"
   }
 }

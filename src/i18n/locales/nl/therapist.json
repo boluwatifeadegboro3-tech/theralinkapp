@@ -86,7 +86,18 @@
     "sortRiskSeverity": "Risico-ernst",
     "sortName": "Naam (A–Z)",
     "filterLowEngagement": "Lage betrokkenheid",
-    "lastCheckInAgo": "Ingeschreven {{time}}"
+    "lastCheckInAgo": "Ingeschreven {{time}}",
+    "moreActionsAria": "Meer acties",
+    "clearSearchAria": "Zoekopdracht wissen",
+    "filterNeedsAttention": "Vraagt aandacht",
+    "needsAttention": "vraagt aandacht",
+    "activeAgoLine": "Actief {{time}}",
+    "connectedOn": "Verbonden op {{date}}",
+    "connected": "Verbonden",
+    "activeAgo": "actief {{time}}",
+    "openClientAria": "{{name}} openen",
+    "openWorkspace": "Werkruimte openen",
+    "filterQuiet": "Stil"
   },
   "clientDetail": {
     "openWorkspace": "Werkruimte",
@@ -130,7 +141,7 @@
       "modulesDone": "Modules voltooid",
       "pendingTasks": "Openstaande taken"
     },
-    "externalBanner": "Dit is een externe cliënt die niet geregistreerd is bij Theralink. Sessienotities, opdrachten en planning zijn volledig beschikbaar. Check-ingegevens, stemmingsregistratie en berichten in de app vereisen een Theralink-account.",
+    "externalBanner": "Dit is een externe cliënt die niet bij Theralink is geregistreerd. Sessienotities, opdrachten en planning zijn volledig beschikbaar. Check-ingegevens, welzijnsactiviteit en berichten in de app vereisen een Theralink-account.",
     "tabs": {
       "overview": "Overzicht",
       "assessments": "Beoordelingen",
@@ -138,7 +149,8 @@
       "checkins": "Check-ins",
       "assignments": "Opdrachten",
       "notes": "Sessienotities",
-      "progress": "Voortgang"
+      "progress": "Voortgang",
+      "beforeSession": "Vóór de volgende sessie"
     },
     "theraNoticed": "Thera heeft iets opgemerkt",
     "theraNoticedDesc": "Recente patronen die uit de activiteit van deze cliënt naar voren zijn gekomen.",
@@ -190,13 +202,30 @@
         "medications": "Huidige medicatie",
         "safety": "Veiligheidsoverwegingen",
         "goals": "Doelen voor therapie"
-      }
+      },
+      "age": "Leeftijd",
+      "notAnswered": "Niet beantwoord"
     },
     "flagConcern": "Zorg melden",
     "notesAndPlan": "Werkruimte",
     "panel": {
-      "assignExercise": "Oefening toewijzen"
-    }
+      "assignExercise": "Oefening toewijzen",
+      "more": "Meer",
+      "nextSession": "Volgende sessie",
+      "copingPlan": "Copingplan",
+      "exercisesDone": "{{done}} van {{total}} gedaan",
+      "lastCheckIn": "Laatste check-in {{ago}}",
+      "noSession": "Niets geboekt",
+      "exercises": "Oefeningen",
+      "noExercises": "Nog niets verstuurd",
+      "exercisesDue": "{{done}} van {{total}} gedaan · eerstvolgende uiterlijk {{day}}",
+      "copingWritten": "Geschreven",
+      "copingNotYet": "Nog niet geschreven",
+      "openWorkspace": "Volledige werkruimte openen",
+      "workspaceHint": "Intake, notities, check-ins en betalingen staan in de werkruimte."
+    },
+    "flagsMissing": "Veiligheidssignalen konden niet worden geladen. Lees dit niet als alles in orde.",
+    "detailsMissing": "Een deel van de informatie over deze cliënt kon niet worden geladen, mogelijk ook veiligheidssignalen. Lees deze pagina niet als alles in orde."
   },
   "invite": {
     "title": "Cliënt Uitnodigen",
@@ -249,7 +278,7 @@
     "deselectAll": "Alles deselecteren",
     "noActiveClients": "Geen actieve cliënten.",
     "clientFallback": "Cliënt",
-    "assignmentType": "Type opdracht",
+    "assignmentType": "Wat te delen",
     "selectTypePlaceholder": "Selecteer type",
     "typeTrack": "Traject",
     "typeModule": "Module",
@@ -265,10 +294,37 @@
     "titleLabel": "Titel",
     "titlePlaceholder": "Titel van de opdracht",
     "instructionsLabel": "Instructies (optioneel)",
-    "instructionsPlaceholder": "Voeg eventuele specifieke instructies voor uw cliënt toe...",
+    "instructionsPlaceholder": "Alles wat u de cliënt wilt laten weten of doen",
     "dueDateOptional": "Deadline (optioneel)",
     "cancel": "Annuleren",
-    "creating": "Bezig met aanmaken…"
+    "creating": "Bezig met aanmaken…",
+    "previewDue": "Uiterlijk {{date}}",
+    "edit": "Bewerken",
+    "send": "Versturen",
+    "shareTitleNone": "Iets delen",
+    "shareTitleNamed": "Delen met {{names}}",
+    "shareDescription": "Een oefening, leesstuk, link of iets in uw eigen woorden. De cliënt krijgt direct een melding en een herinnering vóór de einddatum.",
+    "reviewIntroNamed": "Dit is wat {{names}} zal zien. Er wordt niets verzonden totdat u op Versturen drukt.",
+    "previewFrom": "Van je therapeut",
+    "previewRead": "Het leesstuk · {{minutes}} min",
+    "openToCheck": "Open het om precies te zien wat de cliënt gaat doen",
+    "previewRecipients": "Verzenden naar",
+    "whoGetsIt": "Wie het krijgt",
+    "typeTool": "Oefening uit de Toolkit",
+    "typeMoment": "Nu meteen-moment",
+    "typeAssessment": "Check-upvragenlijst",
+    "typeLibraryGuide": "Leesstuk uit de bibliotheek",
+    "typeExternalLink": "Externe link (video, artikel, podcast)",
+    "chooseTool": "Kies een oefening",
+    "chooseItemPlaceholder": "Kies er een",
+    "chooseItem": "Kies wat u wilt toewijzen",
+    "linkLabel": "Weblink",
+    "linkOptionalLabel": "Weblink toevoegen (optioneel)",
+    "linkInvalid": "Voer een volledig webadres in, zoals https://example.com",
+    "dueReminderHint": "Met een einddatum krijgt uw cliënt de dag ervoor één herinnering.",
+    "preview": "Voorbeeld",
+    "sentToNames": "Verstuurd naar {{names}}",
+    "sentWhere": "Het staat in het Zorgplan van de cliënt."
   },
   "sessionNotes": {
     "title": "Sessie Notities",
@@ -329,8 +385,46 @@
     "customThemePlaceholder": "Voeg je eigen thema toe…",
     "noDetailsRecorded": "Geen details vastgelegd.",
     "crisisFlagPrompt": {
-      "flagConcern": "Zorg melden"
-    }
+      "flagConcern": "Zorg melden",
+      "title": "Ook een zorg melden voor deze cliënt?",
+      "description": "Deze notitie over {{name}} is gemarkeerd als Crisissessie. U kunt daarnaast een risicosignaal afgeven, zodat het samen met de andere risicomeldingen wordt beoordeeld, of de notitie gewoon met dit label opslaan.",
+      "notNow": "Alleen de notitie opslaan"
+    },
+    "typeShort": "Type",
+    "addCustomThemeAria": "Eigen thema toevoegen",
+    "addActionItemAria": "Actiepunt toevoegen",
+    "noteCount_one": "{{count}} notitie",
+    "noteCount_other": "{{count}} notities",
+    "itemsCount_one": "{{count}} toegevoegd",
+    "itemsCount_other": "{{count}} toegevoegd",
+    "todayLead": "Vandaag geplande",
+    "soap": {
+      "s": "Wat de cliënt zei",
+      "sHint": "Eigen woorden, hoe de week voelde…",
+      "o": "Wat u opviel",
+      "oHint": "Presentatie, affect, betrokkenheid…",
+      "a": "Uw beoordeling",
+      "aHint": "Voortgang, risico, formulering…",
+      "p": "Plan",
+      "pHint": "Volgende stappen, interventies…",
+      "aShort": "Beoordeling"
+    },
+    "todayTail": "notitie",
+    "drafting": "Concept wordt gemaakt…",
+    "redraft": "Opnieuw opstellen met AI",
+    "draftWithAi": "Opstellen met AI",
+    "draftHint": "Opgesteld op basis van de check-ins en doelen. Bewerk voor u opslaat.",
+    "dateShort": "Datum",
+    "freeText": "Vrije tekst",
+    "themesShort": "Thema's",
+    "addShort": "+ Toevoegen",
+    "practiceFor": "Oefening voor {{name}}",
+    "removeItemAria": "{{item}} verwijderen",
+    "focusNextTime": "Focus voor de volgende keer",
+    "saveNote": "Notitie opslaan",
+    "pastLead": "Eerdere",
+    "pastTail": "notities",
+    "practiceHeading": "Oefening voor de cliënt"
   },
   "sessionPrep": {
     "title": "AI Sessie Voorbereiding",
@@ -368,7 +462,12 @@
       "areasOfConcern": "Aandachtspunten",
       "notes": "Notities",
       "generalSummary": "Algemene samenvatting"
-    }
+    },
+    "kicker": "AI-briefing · laatste 7 dagen",
+    "descriptionShort": "Kort om te lezen voordat u elkaar spreekt.",
+    "titleBeforeSession": "Vóór de sessie",
+    "generateBtnPrepare": "Briefing voorbereiden",
+    "sourceNote": "Met AI geschreven op basis van wat uw cliënt deelde en wat u vastlegde. Het stelt nooit een diagnose; controleer het aan de hand van uw eigen notities."
   },
   "insights": {
     "title": "Cliënt Inzichten",
@@ -385,7 +484,7 @@
     "commonTags": "Meest Voorkomende Emotionele Tags",
     "recurringFeelings": "Terugkerende gevoelens vastgelegd door deze cliënt",
     "recentCheckIns": "Recente Check-ins",
-    "noCheckInData": "Nog geen check-in gegevens beschikbaar.",
+    "noCheckInData": "Nog geen check-ins",
     "mood": "Stemming",
     "stress": "Stress",
     "generateReport": "Maandelijks Rapport",
@@ -419,7 +518,14 @@
       "sessions": "Videosessies",
       "availability": "Beschikbaarheid",
       "prep": "Sessievoorbereiding",
-      "activity": "Activiteit"
+      "activity": "Activiteit",
+      "nextSession": "Volgende sessie",
+      "sharedShort": "Gedeeld",
+      "notesShort": "Notities",
+      "nextShort": "Volgende",
+      "planShort": "Plan",
+      "payments": "Betalingen",
+      "payShort": "Betaling"
     },
     "goals": {
       "title": "Behandelings Doelen",
@@ -429,7 +535,7 @@
       "done": "Klaar"
     },
     "milestones": {
-      "title": "Therapie Mijpalen",
+      "title": "Mijlpalen",
       "placeholder": "Noteer een bereikte mijlpaal...",
       "noMilestones": "Nog geen mijlpalen vastgelegd.",
       "delete": "Mijlpaal Verwijderen"
@@ -439,7 +545,10 @@
       "description": "Privé notities over patronen, gedragingen en observaties van voortgang. Niet gedeeld met de cliënt.",
       "placeholder": "Noteer hier uw privé klinische observaties...",
       "save": "Observaties Opslaan",
-      "saved": "Observaties opgeslagen."
+      "saved": "Observaties opgeslagen.",
+      "titlePrivate": "Privénotities",
+      "descriptionShort": "Alleen u kunt deze zien.",
+      "saveShort": "Notities opslaan"
     },
     "sessions": {
       "title": "Sessies voor {{name}}",
@@ -466,12 +575,45 @@
       "stress": "Stress {{n}}",
       "sleep": "Slaap {{n}}/5",
       "energy": "Energie {{n}}/5",
-      "noCheckIns": "Nog geen check-ins gedeeld."
+      "noCheckIns": "Nog geen check-ins gedeeld.",
+      "title": "Klinische context",
+      "description": "Recente check-ins, trend in vragenlijsten en geschiedenis van risicosignalen voor {{name}} (alleen lezen).",
+      "riskFlags": "Geschiedenis van risicosignalen",
+      "openFlag": "Open",
+      "resolvedFlag": "Afgehandeld",
+      "loading": "Klinische context laden…",
+      "pastFlags": "Eerdere veiligheidssignalen",
+      "kicker": "Sinds de laatste sessie · alleen lezen",
+      "safetyTitle": "Veiligheidssignalen",
+      "aboutTitle": "Over {{name}}"
     },
     "flagConcern": "Zorg melden",
     "sections": {
-      "copingPlanHint": "Voor zwaardere momenten"
-    }
+      "copingPlanHint": "Voor zwaardere momenten",
+      "copingPlan": "Copingplan",
+      "youShared": "U deelde",
+      "paymentsFrom": "Betalingen van {{name}}"
+    },
+    "message": "Bericht",
+    "newCount": "{{count}} nieuw",
+    "intake": {
+      "title": "Over {{name}}",
+      "none": "Nog geen intakeformulier",
+      "notAnswered": "Niet beantwoord"
+    },
+    "bookAnother": "Nog een sessie boeken",
+    "joinNow": "Deelnemen aan video",
+    "book": "Boeken",
+    "shareSomething": "Iets delen",
+    "nextSessionLine": "Volgende sessie {{when}}",
+    "thisPerson": "deze persoon",
+    "breadcrumbAria": "Broodkruimelpad",
+    "privateLine": "Alleen voor u",
+    "suggestResource": "Een bron voorstellen",
+    "sinceLine": "Sinds {{month}}",
+    "noSessionLine": "Geen sessie geboekt",
+    "share": "Delen",
+    "sectionsAria": "Onderdelen van de werkruimte"
   },
   "availability": {
     "title": "Wekelijkse Beschikbaarheid",
@@ -517,7 +659,7 @@
   "moderation": {
     "loading": "Moderatie opdrachten laden…",
     "noAssignmentsTitle": "Geen Circle Opdrachten",
-    "noAssignmentsDesc": "U bent nog niet toegewezen om peer support circles te modereren. Neem contact op met de beheerder als u geïnteresseerd bent om een betaalde moderator te worden.",
+    "noAssignmentsDesc": "U bent nog niet aangewezen om een lotgenotencirkel te modereren. Neem contact op met <1>de beheerder</1> als u interesse hebt om betaald moderator te worden.",
     "myCircles": "Mijn Circles",
     "myCirclesDesc": "Peer support circles waaraan u bent toegewezen om te modereren.",
     "unknownCircle": "Onbekende Circle",
@@ -576,7 +718,8 @@
     "reportedBy": "Gemeld door {{name}}",
     "sessionsLower": "sessies",
     "viewMembers": "Leden",
-    "viewReports": "Meldingen"
+    "viewReports": "Meldingen",
+    "submitNoteAria": "Notitie indienen"
   },
   "engagement": {
     "title": "Betrokkenheid Score",
@@ -627,7 +770,8 @@
     "acceptErrorAlreadyHandled": "Op dit voorstel is al gereageerd.",
     "acceptErrorExpired": "Dit voorstel is verlopen. Vraag je therapeut om een nieuwe tijd te sturen.",
     "acceptErrorNotFound": "Dit voorstel bestaat niet meer.",
-    "alreadyHandled": "Dit voorstel is al afgehandeld — bezig met vernieuwen."
+    "alreadyHandled": "Dit voorstel is al afgehandeld — bezig met vernieuwen.",
+    "cancellationPolicy": "Gratis annuleren tot 24 uur van tevoren. Latere annuleringen of gemiste sessies worden niet terugbetaald. Als je therapeut annuleert, krijg je het volledige bedrag terug."
   },
   "verification": {
     "title": "Verificatie Status",
@@ -780,7 +924,8 @@
       "body": "Ons team beoordeelt uw kwalificaties, meestal binnen enkele minuten, uiterlijk binnen 24 uur. Houd uw inbox in de gaten — we laten het u weten zodra er een beslissing is genomen.",
       "body2": "Terwijl u wacht, bent u van harte welkom om Theralink te gebruiken zoals cliënten dat doen — probeer een check-in, verken de tools, ervaar het platform vanuit hun perspectief.",
       "viewStatus": "Aanvraagstatus bekijken",
-      "exploreWhileWait": "Verken Theralink terwijl u wacht"
+      "exploreWhileWait": "Verken Theralink terwijl u wacht",
+      "message": "Welkom bij Theralink."
     },
     "step1": {
       "title": "Maak uw account aan",
@@ -903,7 +1048,7 @@
         "availabilityWindowsHelper": "Tik op de tijden waarop u over het algemeen beschikbaar bent voor cliënten. Wordt getoond op uw openbare profiel — u kunt dit altijd aanpassen."
       },
       "sub6": {
-        "intro": "Alles hier is optioneel. Velden die u invult, verschijnen op uw openbare profiel en helpen cliënten beslissen of u bij hen past.",
+        "intro": "Alles hieronder is optioneel. Ingevulde velden verschijnen op uw openbare profiel en helpen cliënten beslissen of u bij hen past.",
         "professionalExtras": "Professionele extra's",
         "introVideoLabel": "URL introductievideo",
         "introVideoPlaceholder": "https://youtube.com/…",
@@ -1084,7 +1229,12 @@
       "challengeLabel": "Grootste uitdaging tussen sessies door",
       "challengeHint": "Optioneel. Kies er één of meer.",
       "challengeOtherPlaceholder": "Vertel ons meer",
-      "referralLabel": "Hoe heeft u van Theralink gehoord? *"
+      "referralLabel": "Hoe heeft u van Theralink gehoord? *",
+      "clientsNowLabel": "Cliënten die je nu ziet",
+      "loseTimeLabel": "Waar verlies je de meeste tijd aan?",
+      "mainApproachLabel": "Belangrijkste aanpak",
+      "nameRowLabel": "Naam",
+      "titleShort": "Titel"
     },
     "step2": {
       "accreditationBodyLabel": "Accreditatie-instantie *",
@@ -1135,7 +1285,14 @@
       "feePlaceholder": "bijv. 60",
       "slidingScaleLabel": "Variabel tarief beschikbaar",
       "availabilityLabel": "Gebruikelijke beschikbaarheid *",
-      "acceptingClientsLabel": "Momenteel nieuwe cliënten accepteren"
+      "acceptingClientsLabel": "Momenteel nieuwe cliënten accepteren",
+      "lead": "Door te verbinden kan je therapeut zien hoe de tijd tussen de sessies gaat en je dingen sturen om te oefenen. Jij kiest wat je therapeut ziet.",
+      "chooseHow": "Hoe wil je verbinden?",
+      "inviteAfterSetup": "Er wordt nog niets verzonden. Als je instellen klaar is, laten we je precies zien wat je therapeut kan zien, en de uitnodiging gaat alleen de deur uit als jij akkoord gaat.",
+      "skipNote": "Nog niet klaar? Laat dit leeg en ga verder. Je kunt later verbinden via Mijn therapeut.",
+      "howIWorkLabel": "Hoe therapie bij jou voelt",
+      "howIWorkHintRequired": "Hoe sessies bij jou voelen en waar jullie samen aan werken.",
+      "howIWorkPlaceholder": "Bijvoorbeeld: we ontwarren samen terugkerende gedachten en oefenen één klein hulpmiddel dat je tussen de sessies kunt gebruiken."
     },
     "step4": {
       "educationLabel": "Opleiding & training",
@@ -1188,7 +1345,7 @@
       "welcomeMessagePlaceholder": "bijv. Bedankt dat u de eerste stap zet. Contact opnemen is niet makkelijk — fijn dat u er bent.",
       "firstSessionLabel": "Wat te verwachten in de eerste sessie",
       "firstSessionPlaceholder": "bijv. We besteden het grootste deel van het uur aan een beeld van wat u hierheen heeft gebracht, en ik beantwoord graag vragen over hoe ik werk.",
-      "philosophyLabel": "Behandelfilosofie",
+      "philosophyLabel": "Behandelfilosofie (optioneel, u kunt dit later toevoegen)",
       "philosophyPlaceholder": "bijv. Ik geloof dat therapie het best werkt wanneer die samenwerkend, nieuwsgierig en zowel op het lichaam als de geest gericht is."
     },
     "step8": {
@@ -1239,7 +1396,20 @@
       "clients": "Hoe je werkt",
       "review": "Controleren"
     },
-    "stagesAria": "Aanmeldfasen"
+    "stagesAria": "Aanmeldfasen",
+    "lifeExperience": {
+      "detailLabel": "Iets meer over “{{label}}” (optioneel)",
+      "detailPlaceholder": "Wat er speelt en wanneer het meestal opkomt"
+    },
+    "leftToAddCount": "Nog {{count}} dingen toe te voegen",
+    "leftToAdd": "Nog {{count}} over: {{items}}",
+    "savedOnPhone": "Op dit apparaat bewaard tot je je aanmeldt",
+    "logIn": "Inloggen",
+    "stageOf": "Stap {{n}} van {{total}}",
+    "sections": {
+      "you": "Jij",
+      "howYouWork": "Hoe je werkt"
+    }
   },
   "therapistProfileView": {
     "title": "Professioneel profiel",
@@ -1402,7 +1572,36 @@
       "playful": "Speels"
     },
     "accepting": "Accepteert nieuwe cliënten",
-    "notAccepting": "Neemt geen nieuwe cliënten aan"
+    "notAccepting": "Neemt geen nieuwe cliënten aan",
+    "groups": {
+      "clientsSee": "Wat cliënten zien",
+      "sessions": "Sessies",
+      "account": "Account"
+    },
+    "summaries": {
+      "availability": "Uw wekelijkse tijden voor sessies",
+      "delete": "Uw profiel en account verwijderen"
+    },
+    "billingRow": "Facturering en plan",
+    "clientView": "Cliëntweergave",
+    "strength": "Profielsterkte",
+    "strengthHint": "Voeg {{items}} toe, zodat cliënten met vertrouwen kunnen kiezen.",
+    "strengthDone": "Uw profiel is compleet.",
+    "and": " en ",
+    "missing": "Er ontbreekt iets",
+    "need": {
+      "photo": "een foto",
+      "bio": "een korte bio",
+      "clinical": "hoe u werkt",
+      "fit": "met wie u werkt",
+      "fees": "uw tarieven",
+      "formats": "uw sessievormen",
+      "credentials": "uw opleiding"
+    },
+    "billingSummary_one": "{{count}} actieve cliënt · abonnementen, facturen en declaratienota's",
+    "billingSummary_other": "{{count}} actieve cliënten · abonnementen, facturen en declaratienota's",
+    "yearsShort_one": "{{count}} jaar",
+    "yearsShort_other": "{{count}} jaar"
   },
   "profilePage": {
     "back": "Terug",
@@ -1527,7 +1726,12 @@
     "yearsLicensedLabel": "Jaren erkend",
     "awardsLabel": "Prijzen",
     "publicationsLabel": "Publicaties",
-    "feeRangeLabel": "Tariefbereik"
+    "feeRangeLabel": "Tariefbereik",
+    "memoryLinkTitle": "Wat Thera onthoudt",
+    "memoryLinkDescription": "Bekijk en beheer de dingen die Thera over je heeft onthouden.",
+    "feeApproxFrom": "Vanaf ongeveer {{approx}} in jouw valuta",
+    "ratesCredit": "Wisselkoersen: ExchangeRate-API",
+    "feeApprox": "Ongeveer {{approx}} in jouw valuta"
   },
   "sessionRequestsCard": {
     "filterAll": "Alle",
@@ -1594,7 +1798,24 @@
     "cancelSession": "Sessie annuleren",
     "message": "Bericht",
     "copyLink": "Link kopiëren",
-    "cancelProposal": "Voorstel annuleren"
+    "cancelProposal": "Voorstel annuleren",
+    "peopleTab": "Mensen",
+    "age": "Leeftijd",
+    "waitingForYou": "Wacht op u",
+    "sessionsTab": "Sessies",
+    "new": "Nieuw",
+    "freeIntro": "Gratis kennismaking",
+    "declinedRefunded": "Uw cliënt is volledig terugbetaald.",
+    "timeTakenDesc": "Uw cliënt is volledig terugbetaald.",
+    "declinedRefundFailed": "De terugbetaling is niet gelukt. Betaal terug via Facturering, Betalingen.",
+    "timeTakenTitle": "Die tijd is niet meer vrij",
+    "youInvited": "U hebt uitgenodigd",
+    "youOffered": "Tijden die u aanbood",
+    "sentAgo": "Verzonden {{when}}",
+    "wantsToWork": "Wil met u werken",
+    "statusWaiting": "Wacht",
+    "lookingFor": "Zoekt hulp bij",
+    "readIntake": "Intake lezen"
   },
   "homeView": {
     "greeting": {
@@ -1602,8 +1823,8 @@
       "afternoon": "Goedemiddag",
       "evening": "Goedenavond"
     },
-    "demoBanner": "U verkent de app met een paar voorbeeldcliënten.",
-    "removeDemoClients": "Voorbeeldcliënten verwijderen",
+    "demoBanner": "U hebt een voorbeeldcliënt. Die is verzonnen en krijgt nooit e-mail.",
+    "removeDemoClients": "Voorbeeldcliënt verwijderen",
     "removingDemoClients": "Verwijderen…",
     "requestWaiting_one": "{{count}} cliëntverzoek wacht op uw reactie",
     "requestWaiting_other": "{{count}} cliëntverzoeken wachten op uw reactie",
@@ -1666,7 +1887,36 @@
     "stressLabel": "Stress",
     "searchClientsPlaceholder": "Cliënten zoeken…",
     "noClientsFound": "Geen cliënten gevonden.",
-    "selectClientAria": "Selecteer een cliënt"
+    "selectClientAria": "Selecteer een cliënt",
+    "unreadSr": "ongelezen",
+    "review": "Beoordeling",
+    "clientView": "Cliëntweergave",
+    "quick.clients": "Cliënten",
+    "readBrief": "Briefing lezen",
+    "joinVideo": "Deelnemen aan video",
+    "quick.messages": "Berichten",
+    "quick.book": "Boeken",
+    "todayWord": "Vandaag geplande",
+    "sessionsWord": "sessies",
+    "allSessions": "Alle sessies",
+    "nextSessionLine": "Volgende: {{when}} met {{name}}",
+    "bookSession": "Een sessie boeken",
+    "videoCheckIns": "Video · {{count}} check-ins",
+    "joinOpensShort": "Deelnemen kan 10 minuten voor aanvang.",
+    "quickNoteShort": "Snelle notitie",
+    "newRequests_one": "{{count}} nieuw verzoek wacht op u",
+    "newRequests_other": "{{count}} nieuwe verzoeken wachten op u",
+    "bookAddClient": "Een cliënt toevoegen",
+    "exampleTitle": "Oefen met een voorbeeldcliënt",
+    "addExample": "Voorbeeldcliënt toevoegen",
+    "quick": {
+      "workspace": "Werkruimte"
+    },
+    "exampleHint": "Bekijk uitnodigingen, uw lijst en een cliëntpagina. Er wordt geen e-mail verzonden.",
+    "nothingToday": "Vandaag niets geboekt",
+    "bookFor": "Voor wie is de sessie?",
+    "bookForBody": "Kies een cliënt en daarna de datum en tijd.",
+    "bookNoClients": "U hebt een cliënt op uw lijst nodig voordat u een sessie kunt boeken."
   },
   "invitationPage": {
     "pageTitle": "Therapeutuitnodiging · Theralink",
@@ -1685,8 +1935,8 @@
     "alreadyDeclinedBody": "Als u van gedachten bent veranderd, vraag dan <1>{{name}}</1> om een nieuwe te sturen.",
     "cancelledTitle": "Deze uitnodiging is geannuleerd",
     "cancelledBody": "De therapeut heeft de uitnodiging ingetrokken voordat deze werd geaccepteerd.",
-    "signInPrompt": "Log in of maak een gratis Theralink-account aan met <1>{{email}}</1> om te accepteren.",
-    "signInPromptNoEmail": "Log in of maak een gratis Theralink-account aan om te accepteren.",
+    "signInPrompt": "Nieuw bij Theralink? Maak je gratis account aan met <1>{{email}}</1>. Je beantwoordt een paar korte vragen en bent verbonden zodra je account is aangemaakt. Al geregistreerd? Log in met dat adres en accepteer.",
+    "signInPromptNoEmail": "Maak je gratis account aan of log in, en bekijk en accepteer dan deze uitnodiging.",
     "createAccountOrSignIn": "Account aanmaken of inloggen",
     "senderViewSentTo": "Dit is de uitnodiging die u heeft verstuurd aan",
     "senderViewAwaiting": "Wacht op hun reactie",
@@ -1720,7 +1970,11 @@
     "errorUnauthenticated": "Log in om deze uitnodiging te accepteren.",
     "connectedToastTitle": "Verbonden",
     "connectedToastDescription": "U bent nu verbonden met uw therapeut.",
-    "yourTherapistLower": "uw therapeut"
+    "yourTherapistLower": "uw therapeut",
+    "back": "Terug",
+    "signIn": "Inloggen",
+    "openDashboard": "Theralink openen",
+    "signUp": "Aanmelden"
   },
   "connectionsPage": {
     "metaTitle": "Verbindingen · Theralink",
@@ -1810,7 +2064,15 @@
     "footerDisclaimer": "Theralink biedt geen crisisondersteuning of noodinterventie. De hierboven vermelde registers hanteren hun eigen verificatienormen. Wij aanvaarden geen aansprakelijkheid voor therapeuten die via externe registers zijn gevonden.",
     "requiredField": "Verplicht",
     "enterValidEmail": "Voer een geldig e-mailadres in",
-    "back": "Terug"
+    "back": "Terug",
+    "titlePlain": "Zoek een therapeut",
+    "tryAgain": "Opnieuw proberen",
+    "getHelpNow": "Krijg nu hulp",
+    "subtitlePlain": "Je hoeft dit niet alleen te doen.",
+    "haveCode": "Heb je een code van je therapeut?",
+    "listCouldNotLoad": "De lijst kon niet worden geladen. Controleer je verbinding en probeer het opnieuw, of gebruik de gidsen hieronder.",
+    "inCrisisShort": "Nu in crisis?",
+    "footerShort": "Gidsen controleren hun eigen leden. Theralink is geen crisisdienst."
   },
   "console": {
     "welcomeBack": "Welkom terug",
@@ -1868,7 +2130,12 @@
       "errorDesc": "Genereren van sessievoorbereiding is mislukt."
     },
     "loadErrorTitle": "Je dashboard kon niet worden geladen",
-    "loadErrorDesc": "Er is iets misgegaan bij het laden van je cliënten. Probeer het opnieuw."
+    "loadErrorDesc": "Er is iets misgegaan bij het laden van je cliënten. Probeer het opnieuw.",
+    "previewAsClient": {
+      "title": "Bekijken als cliënt",
+      "description": "Bekijk uw profiel precies zoals cliënten het zien."
+    },
+    "detailsMissing": "Sommige cliëntinformatie kon niet worden geladen, mogelijk ook veiligheidssignalen. Lees deze pagina niet als alles in orde."
   },
   "therapistSettingsView": {
     "title": "Instellingen",
@@ -1884,7 +2151,8 @@
       "tour": "Productrondleiding",
       "support": "Hulp en support",
       "bug": "Bug melden",
-      "danger": "Gevarenzone"
+      "danger": "Gevarenzone",
+      "integrationsLong": "Agenda en betalingen"
     },
     "availabilityDesc": "Stel vanuit uw profiel de tijden in waarop u beschikbaar bent voor nieuwe sessies.",
     "manageAvailabilityInProfile": "Beschikbaarheid beheren in Profiel",
@@ -1902,7 +2170,20 @@
     "saveFailedDesc": "Opslaan van profiel is mislukt.",
     "savedTitle": "Opgeslagen",
     "savedDesc": "Profiel succesvol bijgewerkt.",
-    "deleteAccount": "Account verwijderen"
+    "deleteAccount": "Account verwijderen",
+    "subtitleShort": "Laat de console werken zoals u wilt.",
+    "valueOn": "Aan",
+    "valueOff": "Uit",
+    "groups": {
+      "practice": "Uw praktijk",
+      "app": "App",
+      "privacy": "Privacy en veiligheid",
+      "help": "Help"
+    },
+    "messagingIntro": "Hoe cliënten u kunnen bereiken en wat ze kunnen verwachten.",
+    "allowMessagingShort": "Berichten tussen sessies toestaan",
+    "allowMessagingDescShort": "Meldingen bij crisistaal bereiken u altijd. Deze schakelaar wordt direct opgeslagen.",
+    "yourNotifications": "Uw meldingen"
   },
   "therapistSubscriptionCard": {
     "unlimited": "Onbeperkt",
@@ -1931,10 +2212,27 @@
     "getStarted": "Aan de slag",
     "pro": "Pro",
     "proDesc": "Geen cliëntlimiet",
-    "bestValue": "Beste waarde"
+    "bestValue": "Beste waarde",
+    "yourPlan": "Jouw plan",
+    "freeLimit": "Tot 3 cliënten",
+    "starterLimit": "Tot 10 cliënten",
+    "pilotUntil": "Gratis als onderdeel van de Theralink-pilot tot {{date}}. Er worden geen kosten in rekening gebracht.",
+    "perMonth": "/mnd",
+    "perYear": "/jr",
+    "clientsUnlimited": "{{current}} cliënten · geen limiet",
+    "clientsOf": "{{current}} van {{limit}} cliënten",
+    "nearLimitShort": "U zit dicht bij uw cliëntlimiet.",
+    "billingPeriod": "Factureringsperiode",
+    "annualSave": "Jaarlijks · bespaar 30%",
+    "comparePlans": "Plannen vergelijken",
+    "bestValueShort": "Beste keuze",
+    "current": "Huidig",
+    "chooseAria": "{{plan}} kiezen",
+    "choose": "Kiezen",
+    "everyPlan": "Elk plan bevat het volledige dashboard, hulpmiddelen, voortgang volgen en AI-sessievoorbereiding. Met Pro kunt u ook deelnemen aan het betaalde moderatorprogramma."
   },
   "therapistDiscoveryPanel": {
-    "searchPlaceholder": "Zoek op naam, probleem, type therapie of taal…",
+    "searchPlaceholder": "Zoek op naam of op wat u nodig hebt",
     "searchAriaLabel": "Therapeuten zoeken",
     "locationAriaLabel": "Locatie",
     "anywhereWorldwide": "Overal ter wereld",
@@ -1960,7 +2258,10 @@
       "relationships": "Relaties",
       "grief": "Rouw",
       "stressBurnout": "Stress & burn-out"
-    }
+    },
+    "onlineChip": "Online",
+    "where": "Waar",
+    "noMatchesShort": "Nog niemand die nieuwe cliënten aanneemt. Probeer de gidsen hieronder."
   },
   "suggestResourceDialog": {
     "eyebrow": "Persoonlijke suggestie",
@@ -2065,12 +2366,13 @@
     }
   },
   "therapistInsightsView": {
-    "title": "Thera-inzichten",
+    "title": "Inzichten",
     "subtitle": "Signalen die Thera heeft opgemerkt bij uw actieve caseload. Leg er met één tik een privénotitie over vast.",
     "filters": {
       "all": "Alle",
-      "high": "Hoge prioriteit",
-      "unread": "Nog niet opgevolgd"
+      "high": "Vraagt aandacht",
+      "unread": "Nog niet opgevolgd",
+      "well": "Gaat goed"
     },
     "loading": "Laden…",
     "insightCount_one": "{{count}} inzicht",
@@ -2089,7 +2391,17 @@
     "dismissFailedTitle": "Kon niet sluiten",
     "filing": "Vastleggen…",
     "applyAsNote": "Als notitie toepassen",
-    "dismissAria": "Inzicht sluiten"
+    "dismissAria": "Inzicht sluiten",
+    "saved": "Opgeslagen",
+    "retry": "Opnieuw proberen",
+    "open": "Open",
+    "sectionWell": "Gaat goed",
+    "loadFailed": "Inzichten konden niet worden geladen. Probeer het opnieuw.",
+    "filterAria": "Tonen",
+    "sectionAttention": "Vraagt aandacht",
+    "emptyShort": "Niets valt nu op.",
+    "openClientAria": "Cliënt {{name}} openen",
+    "saveAsNote": "Opslaan als notitie"
   },
   "therapistDataExportCard": {
     "downloadMyData": "Mijn gegevens downloaden",
@@ -2160,7 +2472,12 @@
     "share": "Delen",
     "generateNewLink": "Nieuwe link genereren",
     "toggleAria": "Uitnodigingslink in-/uitklappen",
-    "cardTitle": "Uw cliëntuitnodigingslink"
+    "cardTitle": "Uw cliëntuitnodigingslink",
+    "copy": "Kopiëren",
+    "bodyShort": "Iedereen die de link opent, maakt verbinding met u.",
+    "orCode": "Of geef een code",
+    "shareLink": "Link delen",
+    "makeNewLink": "Nieuwe link maken"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -2185,7 +2502,15 @@
     "markComplete": "Markeren als voltooid",
     "completeAndAddNotes": "Voltooien & notities toevoegen",
     "markNoShow": "Niet verschenen",
-    "markedNoShowTitle": "Sessie gemarkeerd als niet verschenen"
+    "markedNoShowTitle": "Sessie gemarkeerd als niet verschenen",
+    "today": "Vandaag",
+    "tomorrow": "Morgen",
+    "yesterday": "Gisteren",
+    "headerToday": "{{count}} vandaag · volgende {{when}}",
+    "headerNext": "Volgende {{when}}",
+    "headerNone": "Nog niets geboekt",
+    "availability": "Beschikbaarheid",
+    "tabsLabel": "Welke sessies"
   },
   "quietModeCard": {
     "loading": "Stille modus laden…",
@@ -2213,7 +2538,16 @@
       "Do",
       "Vr",
       "Za"
-    ]
+    ],
+    "dayOfWeekAria": "Dag van de week",
+    "startTimeAria": "Begintijd",
+    "endTimeAria": "Eindtijd",
+    "suppressShort": "Alle meldingen pauzeren",
+    "suppressDescShort": "Geen push of e-mail. Signalen verschijnen wanneer u Theralink opent.",
+    "safetyShort": "Veiligheidssignalen bereiken mij altijd",
+    "safetyDescShort": "Aanbevolen.",
+    "addWindow": "Beschikbaarheidsvenster toevoegen",
+    "savesInstantly": "Deze worden direct opgeslagen."
   },
   "pending": {
     "signOut": "Uitloggen",
@@ -2257,6 +2591,24 @@
       "title": "Aanvraagstatus kon niet worden geladen",
       "description": "Er ging iets mis bij het controleren van je aanvraag. Dit kan aan je verbinding of aan onze kant liggen.",
       "retry": "Opnieuw proberen"
+    },
+    "v2": {
+      "kicker": "Aanmelding als therapeut",
+      "pendingTitle": "We controleren uw gegevens",
+      "pendingSub": "Meestal binnen 24 uur. We sturen u een e-mail.",
+      "progressLabel": "Voortgang van uw aanmelding",
+      "stepSent": "Aanmelding verzonden",
+      "stepChecking": "Uw kwalificaties controleren",
+      "stepCheckingBody": "Uw licentie en documenten",
+      "stepUnlock": "Console wordt geopend",
+      "stepUnlockBody": "De volgende keer dat u inlogt, komt u er direct in",
+      "whileYouWait": "Terwijl u wacht",
+      "tryTitle": "Probeer het als cliënt",
+      "tryBody": "Check in en open een Moment, zoals uw cliënten dat zullen doen",
+      "profileTitle": "Uw profiel is opgeslagen",
+      "profileBody": "Het verschijnt in Zoek een therapeut zodra u bent goedgekeurd",
+      "question": "Vraag over uw aanmelding?",
+      "clientDashboard": "Naar het cliëntdashboard"
     }
   },
   "joinTherapistInvitePage": {
@@ -2274,7 +2626,7 @@
     "notNow": "Niet nu",
     "connectedToastTitle": "Verbonden",
     "connectedToastDescription": "Ze verschijnen nu in uw cliëntenlijst.",
-    "errorNotVerifiedTherapist": "Uw account is nog geen goedgekeurd therapeutaccount. Zodra uw aanvraag is goedgekeurd, kunt u deze uitnodiging accepteren.",
+    "errorNotVerifiedTherapist": "We hebben deze uitnodiging voor u bewaard. Zodra uw aanmelding als therapeut is goedgekeurd, wordt u automatisch met deze cliënt verbonden.",
     "errorNotFound": "We konden die uitnodiging niet vinden. Vraag uw cliënt om een nieuwe te versturen.",
     "errorGeneric": "Die uitnodiging is niet meer actief. Vraag uw cliënt om een nieuwe te versturen."
   },
@@ -2321,7 +2673,11 @@
   "therapistSidebar": {
     "groups": {
       "main": "Hoofdmenu",
-      "manage": "Beheren"
+      "manage": "Beheren",
+      "today": "Vandaag",
+      "insights": "Inzichten",
+      "yourPractice": "Uw praktijk",
+      "clientWork": "Cliënten"
     },
     "items": {
       "dashboard": "Dashboard",
@@ -2360,7 +2716,17 @@
       "expired": "Verlopen",
       "cancelled": "Geannuleerd"
     },
-    "back": "Terug"
+    "back": "Terug",
+    "kicker": "Jouw therapeut",
+    "title": "Uitnodigingen",
+    "sentTo": "Verzonden naar {{email}}",
+    "waiting": "Wacht op u",
+    "earlier": "Eerder",
+    "sentShort": "Verzonden {{time}}",
+    "openFor_one": "Nog {{count}} dag geldig",
+    "openFor_other": "Nog {{count}} dagen geldig",
+    "reviewInvitation": "Uitnodiging bekijken",
+    "privacyNote": "Er wordt niets gedeeld totdat je accepteert. Eerdere notities blijven privé."
   },
   "therapistNotificationsView": {
     "groups": {
@@ -2379,7 +2745,10 @@
     "emptyTitle": "Niets nieuws",
     "emptyDesc": "Cliëntsignalen en platformupdates verschijnen hier.",
     "markRead": "Markeren als gelezen",
-    "dismiss": "Sluiten"
+    "dismiss": "Sluiten",
+    "newCount": "{{count}} nieuw",
+    "caughtUpShort": "Helemaal bij",
+    "settings": "Instellingen"
   },
   "therapistDeleteAccountCard": {
     "notAuthenticated": "Niet geauthenticeerd",
@@ -2416,7 +2785,12 @@
     "showLess": "Minder weergeven",
     "chatAria": "Chatten met {{name}}",
     "tagLowEngagement": "Lage betrokkenheid",
-    "noCheckInsYet": "Nog geen check-in gegevens beschikbaar."
+    "noCheckInsYet": "Nog geen check-in gegevens beschikbaar.",
+    "tagSafety": "Veiligheidssignaal",
+    "headingShort1": "Aandacht",
+    "headingShort2": "nodig",
+    "lastActiveLine": "Laatst actief {{time}}",
+    "openAria": "{{name}} openen"
   },
   "firstClientGuide": {
     "eyebrow": "Eén stap om te beginnen",
@@ -2473,11 +2847,20 @@
     "emailPlaceholder": "client@voorbeeld.nl",
     "emailHint": "Verplicht. zo bereiken we hen.",
     "noteLabel": "Een korte notitie (optioneel)",
-    "notePlaceholder": "Een korte regel die ze in de uitnodiging zien.",
+    "notePlaceholder": "Een korte notitie die de cliënt privé in Theralink ziet.",
     "shareLinkLabel": "Of deel uw uitnodigingslink",
     "cancel": "Annuleren",
     "sending": "Versturen…",
-    "sendInvitation": "Uitnodiging versturen"
+    "sendInvitation": "Uitnodiging versturen",
+    "nameShort": "Naam",
+    "emailShort": "E-mail",
+    "titleEmail": "Uitnodigen per e-mail",
+    "descriptionShort": "De cliënt krijgt een privé-uitnodiging van u.",
+    "limitShort": "Uw plan is vol.",
+    "upgrade": "Upgraden",
+    "noteShort": "Notitie",
+    "addNote": "Korte notitie toevoegen",
+    "freeLine": "Verbinden is gratis voor de cliënt. Sessies worden apart betaald."
   },
   "marketplace": {
     "therapistFallback": "Therapeut",
@@ -2556,7 +2939,31 @@
       "from": "Van",
       "to": "Tot",
       "timezoneNote": "Gebaseerd op uw tijdzone ({{timezone}})."
-    }
+    },
+    "short": {
+      "weekly": "Wekelijks",
+      "reflectionOnly": "Alleen reflectie",
+      "reflectionOnlyDesc": "Ik bekijk alleen wat in onze sessies aan bod komt.",
+      "reviewsSummaries": "Samenvattingen vóór afspraken",
+      "reviewsSummariesDesc": "Ik lees de briefing vóór elke sessie, niet elke notitie.",
+      "occasional": "Af en toe kijken",
+      "occasionalDesc": "Ik kijk soms tussen sessies naar gedeelde notities.",
+      "perClient": "Per cliënt beslissen",
+      "perClientDesc": "Ik spreek dit met elke cliënt af.",
+      "beforeAppointments": "Vóór afspraken",
+      "onDemand": "Wanneer ik kies",
+      "never": "Nooit"
+    },
+    "saveChanges": "Wijzigingen opslaan",
+    "sections": {
+      "messages": "Berichten van cliënten",
+      "model": "Hoe u tussen sessies werkt",
+      "cadence": "Hoe vaak u kijkt",
+      "preview": "Wat uw cliënten zien"
+    },
+    "previewKicker": "Op uw profiel en in de chat",
+    "previewQuiet": "Berichten zijn gepauzeerd van {{from}} tot {{to}}.",
+    "previewHelp": "Gebruik in een noodgeval Krijg nu hulp."
   },
   "clientNudgeCard": {
     "title": "Aanmoediging versturen",
@@ -2584,7 +2991,9 @@
     "theirNote": "Hun notitie",
     "decline": "Afwijzen",
     "accept": "Accepteren",
-    "statusLabel": "Status: {{status}}"
+    "statusLabel": "Status: {{status}}",
+    "nameLabel": "Naam",
+    "countryLabel": "Land"
   },
   "therapistAnalyticsView": {
     "title": "Analyses",
@@ -2622,18 +3031,26 @@
     "heading": "Activiteit tussen sessies",
     "subheading": "Volg reflecties, opdrachten en betrokkenheid binnen uw caseload.",
     "recentAssignments": "Recente opdrachten",
-    "noAssignments": "Nog geen opdrachten.",
+    "noAssignments": "Nog niets gedeeld.",
     "clientFallback": "Cliënt",
     "status": {
-      "done": "Afgerond"
-    }
+      "done": "Afgerond",
+      "overdue": "Te laat",
+      "started": "Begonnen",
+      "notStarted": "Niet begonnen"
+    },
+    "review": "Beoordeling",
+    "historyTitle": "Geschiedenis van alles wat u hebt verstuurd",
+    "sentOn": "Verzonden op {{date}}",
+    "reviewAria": "Bekijk wat u stuurde: {{title}}"
   },
   "caseloadHealth": {
     "heading": "Gezondheid caseload",
     "active": "Actief",
     "improving": "Verbetert",
     "atRisk": "Risico",
-    "disengaged": "Afgehaakt"
+    "disengaged": "Afgehaakt",
+    "viewDisengagedAria": "{{count}} afgehaakte cliënten bekijken"
   },
   "clientOverviewInsights": {
     "title": "Cliëntoverzicht",
@@ -2690,7 +3107,7 @@
   },
   "perClientMessagingToggle": {
     "title": "Berichten tussen sessies toestaan",
-    "description": "Overschrijft uw algemene instelling alleen voor deze cliënt. Crisismeldingen komen nog steeds door.",
+    "description": "Overschrijft uw gebruikelijke instelling alleen voor deze persoon. Crisismeldingen komen nog steeds door.",
     "updateError": "Kon niet bijwerken",
     "disabledTitle": "Berichten uitgeschakeld voor deze cliënt",
     "disabledDesc": "Deze cliënt ziet een melding dat u alleen tijdens sessies communiceert.",
@@ -2723,7 +3140,8 @@
     "paymentFailed": "Betaling mislukt. {{tier}} gepauzeerd",
     "accessLimited": "Toegang beperkt tot 3 van uw {{count}} cliënten. Alle cliëntgegevens zijn veilig.",
     "updateBilling": "Facturering bijwerken",
-    "upgrade": "Upgraden"
+    "upgrade": "Upgraden",
+    "usageAria": "Cliëntgebruik"
   },
   "therapistAdminView": {
     "title": "Beheer",
@@ -2753,7 +3171,14 @@
     "heading": "Voeg uw eerste cliënt toe om <1>Theralink</1> in actie te zien.",
     "subtitle": "Uw dashboard vult zich zodra een cliënt incheckt. Eén stap.",
     "addFirstClient": "Voeg uw eerste cliënt toe",
-    "browseAnyway": "Toch de console bekijken"
+    "browseAnyway": "Toch de console bekijken",
+    "headingShort": "Voeg uw eerste cliënt toe",
+    "subtitleShort": "Daarna vult uw dashboard zich.",
+    "addClient": "Een cliënt toevoegen",
+    "exampleTitle": "Oefen met een voorbeeldcliënt",
+    "exampleHint": "Er wordt geen e-mail verzonden",
+    "addExample": "Voorbeeldcliënt toevoegen",
+    "browseConsole": "De console verkennen"
   },
   "therapistFeatureGate": {
     "tiers": {
@@ -2781,12 +3206,29 @@
     "defaultClientName": "Cliënt",
     "noMessagesYet": "Nog geen berichten",
     "backAria": "Terug naar gesprekken",
-    "selectConversation": "Selecteer een gesprek om berichten te bekijken."
+    "selectConversation": "Selecteer een gesprek om berichten te bekijken.",
+    "all": "Alle",
+    "unread": "Ongelezen",
+    "yesterday": "Gisteren",
+    "filterLabel": "Tonen",
+    "waitingOnYou": "Wacht op u · {{count}}",
+    "upToDate": "Helemaal bij",
+    "waiting": "Wacht {{time}}",
+    "question": "Vraag · {{time}}",
+    "you": "U: ",
+    "sayHello": "Nog geen berichten · Zeg hallo",
+    "searchLabel": "Cliënten of berichten zoeken",
+    "loadFailed": "Nieuwe berichten konden niet worden geladen. Mogelijk wacht iemand op antwoord.",
+    "noMatches": "Geen gesprekken gevonden.",
+    "nextSession": "Volgende sessie {{when}}",
+    "workspace": "Werkruimte"
   },
   "therapistRequestsView": {
-    "title": "Verzoeken die een reactie vragen",
+    "title": "Verzoeken",
     "subtitle": "Eén postvak voor elk verbindings- en sessieverzoek — ontvangen of verstuurd.",
-    "addClient": "Cliënt toevoegen"
+    "addClient": "Cliënt toevoegen",
+    "waitingCount": "{{count}} wachten op u",
+    "nothingWaiting": "Er wacht nu niets"
   },
   "sessionSavingsCard": {
     "footer": "Deze samenvatting lezen = <1>~{{minutes}} minuten bespaard</1> aan het begin van uw sessie.",
@@ -2871,7 +3313,18 @@
     "suggestionMoodDeclining": "Bekijk {{name}}. stemming daalt",
     "suggestionReply": "Reageer op {{name}}",
     "completedCount": "Voltooid ({{count}})",
-    "empty": "Nog geen taken. Voeg er hierboven een toe of klik op een suggestie."
+    "empty": "Nog geen taken. Voeg er hierboven een toe of klik op een suggestie.",
+    "removeTaskAria": "Taak verwijderen: {{text}}",
+    "suggestCheckOn": "Kijk hoe het met {{name}} gaat",
+    "suggestReply": "Antwoord {{name}}",
+    "reasonRisk": "Gemarkeerd voor aandacht",
+    "reasonReply": "Stuurde u een bericht",
+    "headerSummary": "{{count}} te doen",
+    "headerSummarySuggested": "{{count}} te doen · {{suggested}} voorgesteld",
+    "addSuggestionAria": "Taak toevoegen: {{text}}",
+    "toDo": "Te doen",
+    "emptyShort": "Niets te doen. Voeg hierboven een taak toe.",
+    "doneTitle": "Gedaan · {{count}}"
   },
   "clientsTab": {
     "pendingInvitationsCount_one": "{{count}} uitnodiging wacht op een reactie",
@@ -2882,7 +3335,11 @@
     "inviteButton": "Cliënt uitnodigen",
     "needsAttentionTitle": "Vraagt aandacht",
     "needsAttentionCount_one": "{{count}} cliënt met een actueel veiligheidssignaal om te beoordelen",
-    "needsAttentionCount_other": "{{count}} cliënten met een actueel veiligheidssignaal om te beoordelen"
+    "needsAttentionCount_other": "{{count}} cliënten met een actueel veiligheidssignaal om te beoordelen",
+    "noClientsYet": "Nog geen cliënten",
+    "headerSummaryAttention": "{{count}} actief · {{attention}} vragen aandacht",
+    "headerSummary": "{{count}} actief",
+    "addShort": "Toevoegen"
   },
   "sessionCharges": {
     "heading": "Sessiekosten",
@@ -2904,12 +3361,18 @@
     "markPaid": "Markeren als betaald",
     "markUnpaid": "Markeren als onbetaald",
     "fetchError": "Kosten konden niet worden geladen. Probeer het opnieuw.",
-    "updateError": "Kosten konden niet worden bijgewerkt. Probeer het opnieuw."
+    "updateError": "Kosten konden niet worden bijgewerkt. Probeer het opnieuw.",
+    "refundConfirm": "Deze betaling volledig aan uw cliënt terugbetalen? Dit kan niet ongedaan worden gemaakt.",
+    "refundError": "Deze betaling kon niet worden terugbetaald.",
+    "refunded": "Volledig terugbetaald",
+    "lateCancel": "Late annulering: kosten behouden",
+    "issueRefund": "Volledig terugbetalen"
   },
   "clientDetailPanel": {
     "overview": "Overzicht",
     "chat": "Chat",
-    "chatUnavailableExternal": "Chat is niet beschikbaar voor externe (niet-Theralink) cliënten."
+    "chatUnavailableExternal": "Chat is niet beschikbaar voor externe (niet-Theralink) cliënten.",
+    "backAria": "Terug"
   },
   "flagConcernDialog": {
     "eyebrow": "Klinische zorg",
@@ -2940,20 +3403,194 @@
     "statusOpen": "Nog niet gedaan",
     "kinds": {
       "quick": "Snelle notitie",
-      "session": "Sessienotitie"
+      "session": "Sessienotitie",
+      "sessionNotes": "Sessienotities",
+      "practice": "Oefening"
     },
     "tabs": {
       "all": "Alles",
       "quick": "Snelle notities",
       "session": "Sessienotities",
-      "homework": "Opdrachten"
+      "homework": "Opdrachten",
+      "sessions": "Sessies",
+      "notes": "Notities",
+      "practices": "Oefeningen"
     },
-    "statusDone": "Afgerond"
+    "statusDone": "Afgerond",
+    "groupWeek": "Deze week",
+    "detail": {
+      "type": "Type",
+      "link": "Link",
+      "sessionType": "Soort sessie",
+      "sessionDate": "Sessiedatum",
+      "due": "Uiterlijk",
+      "completed": "Afgerond",
+      "clientNotes": "Reflectie van de cliënt"
+    },
+    "groupEarlier": "Eerder",
+    "headerSummary": "{{notes}} notities · {{practices}} oefeningen verstuurd",
+    "practiceSent": "oefening verstuurd",
+    "emptyShort": "Nog niets opgeslagen. Notities en oefeningen die u verstuurt, verschijnen hier.",
+    "copied": "Gekopieerd",
+    "noText": "Bij dit item is geen geschreven tekst opgeslagen.",
+    "copy": "Tekst kopiëren"
   },
   "therapistRow": {
-    "notTaking": "Neemt geen nieuwe cliënten aan"
+    "notTaking": "Neemt geen nieuwe cliënten aan",
+    "years_one": "{{count}} jaar",
+    "years_other": "{{count}} jaar",
+    "therapist": "Therapeut",
+    "video": "Video",
+    "inPerson": "Op locatie",
+    "both": "Video of op locatie"
   },
   "practiceSuggestions": {
-    "done": "Afgerond"
+    "done": "Afgerond",
+    "moment": "Moment",
+    "exercise": "Oefening",
+    "notNow": "Niet nu",
+    "title": "Iets voor tussen de sessies?",
+    "body": "Afgestemd op wat u net schreef. Er wordt niets verstuurd totdat u kiest.",
+    "instructions": "Probeer dit vóór onze volgende sessie. Een paar minuten is genoeg.",
+    "sentToast": "Verstuurd naar {{name}}",
+    "yourClient": "uw cliënt",
+    "failed": "Dat kon niet worden verstuurd. Probeer het opnieuw.",
+    "fits": "past bij \"{{words}}\"",
+    "sentLabel": "{{title}} verstuurd",
+    "sendLabel": "{{title}} versturen",
+    "sent": "Verstuurd",
+    "send": "Versturen"
+  },
+  "matching": {
+    "back": "Terug",
+    "again": "Opnieuw beginnen",
+    "skip": "Overslaan",
+    "therapist": "Therapeut",
+    "foldedHint": "Drie korte vragen om een goede match te vinden.",
+    "concern": "Waarbij wil je ondersteuning?",
+    "style": "Welke aanpak heeft je voorkeur?",
+    "language": "Welke taal heeft je voorkeur?",
+    "title": "Help me kiezen",
+    "stepOf": "Vraag {{current}} van {{total}}",
+    "see": "Mogelijke matches bekijken",
+    "next": "Volgende",
+    "note": "Alleen gebaseerd op hun openbare profiel. Geen klinisch advies.",
+    "view": "Bekijken",
+    "none": "Nog geen goede matches. Bekijk hieronder iedereen."
+  },
+  "sharedEntries": {
+    "filterAll": "Alle",
+    "typeCheckin": "Check-in",
+    "typeMoment": "Moment",
+    "filterCheckins": "Check-ins",
+    "filterAria": "Tonen",
+    "typePractice": "Oefening",
+    "filterPractices": "Oefeningen",
+    "title": "Met u gedeeld",
+    "subtitle": "Wat {{name}} koos te delen. Nieuwste eerst.",
+    "error": "We konden niet laden wat er gedeeld is. Probeer het later opnieuw.",
+    "empty": "{{name}} heeft nog niets gedeeld. Nieuwe check-ins, teksten en oefeningen verschijnen hier zodra ze gedeeld zijn.",
+    "filterAllCount": "Alles · {{count}}",
+    "filterWriting": "Teksten",
+    "typeCapture": "Teksten",
+    "noneOfType": "Nog niets van deze soort.",
+    "showOlder": "Oudere tonen",
+    "beforeConnecting": "Van vóór de verbinding",
+    "checkinNoWords": "Ingecheckt zonder notitie.",
+    "feelingWords": "Gevoelswoorden",
+    "thisPerson": "Deze persoon",
+    "new": "Nieuw"
+  },
+  "assignmentReview": {
+    "due": "Uiterlijk {{date}}",
+    "types": {
+      "moment": "Moment",
+      "custom": "Oefening",
+      "library_guide": "Gids uit de bibliotheek",
+      "track": "Programma",
+      "module": "Programmamodule",
+      "assessment": "Vragenlijst",
+      "skill": "Vaardigheid",
+      "journal_prompt": "Schrijfopdracht",
+      "external_link": "Link"
+    },
+    "meta": "{{kind}} · Verzonden {{sent}}",
+    "yourNote": "Uw notitie aan {{name}}",
+    "noNote": "U hebt geen notitie toegevoegd.",
+    "readGuide": "De gids lezen",
+    "openLink": "De link openen",
+    "whereTheyAre": "Waar {{name}} nu is",
+    "notDoneYet": "Wat {{name}} schreef ziet u hier zodra het af is."
+  },
+  "sharedEntryDetail": {
+    "helpedAnswer": {
+      "yes": "Ja, het hielp",
+      "no": "Niet echt",
+      "somewhat": "Een beetje"
+    },
+    "checkinTitle": "Check-in van {{name}}",
+    "writingTitle": "Iets dat {{name}} schreef",
+    "beforeConnecting": "Van vóór jullie verbonden waren. {{name}} koos ervoor dit te delen.",
+    "error": "We konden dit niet openen. Probeer het later opnieuw.",
+    "missing": "{{name}} deelt dit niet meer.",
+    "conversation": "Het gesprek",
+    "inTheirWords": "In eigen woorden",
+    "carrying": "Wat er meegedragen wordt",
+    "body": "Waar het gevoeld werd",
+    "plan": "Het gemaakte plan",
+    "helped": "Heeft het geholpen?",
+    "noWriting": "Afgerond zonder iets te schrijven.",
+    "afterwards": "Na afloop"
+  },
+  "therapistInsightsHub": {
+    "title": "Inzichten",
+    "subtitle": "Afgelopen 2 weken, op basis van wat uw cliënten delen",
+    "tabsAria": "Onderdelen van inzichten",
+    "patterns": "Patronen",
+    "numbers": "Cijfers"
+  },
+  "sessionBrief": {
+    "patterns": "Patronen",
+    "inTheirWords": "In eigen woorden",
+    "overview": "Snel overzicht",
+    "theirWeekDays": "De week, dag voor dag",
+    "triggers": "Triggers",
+    "helping": "Wat helpt",
+    "progress": "Voortgang sinds de vorige sessie",
+    "discuss": "Om te bespreken",
+    "quietDay": "Niets gedeeld",
+    "dayFelt": "Gekozen gevoelens",
+    "safetyTitle": "Veiligheid eerst",
+    "noSafety": "Geen open veiligheidssignalen of meldingen.",
+    "goingOn": "Wat de cliënt doormaakt",
+    "mayNotSay": "Wat misschien niet ter sprake komt",
+    "wantToTalk": "De cliënt wil praten over",
+    "fromThem": "Van de cliënt",
+    "fromYou": "Van u",
+    "startWith": "Focus voor deze sessie",
+    "youCouldAsk": "U zou kunnen vragen",
+    "earlierNotes": "Uit uw eerdere notities",
+    "thingsToPickUp_one": "{{count}} ding om op te pakken",
+    "thingsToPickUp_other": "{{count}} dingen om op te pakken",
+    "planGoals": "Plan en doelen",
+    "lines_one": "{{count}} regel",
+    "lines_other": "{{count}} regels",
+    "basedOn": "Gebaseerd op",
+    "footer": "Met AI geschreven, uitsluitend op basis van wat uw cliënt deelde en wat u vastlegde. Nooit scores, nooit een diagnose."
+  },
+  "replyDraft": {
+    "title": "Voorgesteld antwoord",
+    "kicker": "Voorgesteld antwoord · bewerk voor verzending",
+    "loading": "Antwoord wordt opgesteld…",
+    "use": "Gebruiken",
+    "shorter": "Korter",
+    "shortening": "Inkorten…",
+    "dismiss": "Sluiten",
+    "crisis": "Het bericht van {{name}} kan uw veiligheidsstappen vragen. Voor dit bericht is er geen voorgesteld antwoord."
+  },
+  "sharingPending": {
+    "title": "Deze cliënt heeft nog niet gekozen wat er gedeeld wordt",
+    "body": "Theralink vraagt dit bij het openen van de app, en hier verschijnt niets totdat er geantwoord is. Delen is de keuze van de cliënt, dus het kan helpen er samen over te praten.",
+    "briefBody": "Deze briefing kan alleen uw eigen notities gebruiken totdat de vraag in de app is beantwoord. Delen is de keuze van de cliënt, dus het kan helpen er samen over te praten."
   }
 }

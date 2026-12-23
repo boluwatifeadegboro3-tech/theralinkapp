@@ -95,7 +95,12 @@
       "social": "Personas"
     },
     "noMatch": "Ninguna habilidad coincide todavía.",
-    "clearSearch": "Borrar búsqueda"
+    "clearSearch": "Borrar búsqueda",
+    "start": "Empieza",
+    "progressOf": "{{count}} de {{total}}",
+    "minutes": "{{count}} min",
+    "learned": "Aprendido",
+    "practiseToday": "Practica hoy"
   },
   "toasts": {
     "practiceLoggedTitle": "¡Práctica registrada!",

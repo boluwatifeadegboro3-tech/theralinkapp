@@ -95,7 +95,9 @@
   "adminHeader": {
     "roleLabel": "Yönetici",
     "brand": "Theralink",
-    "dashboard": "Kontrol Paneli"
+    "dashboard": "Kontrol Paneli",
+    "refreshAriaLabel": "Yenile",
+    "back": "Geri"
   },
   "statsGrid": {
     "totalUsers": "Toplam Kullanıcı",
@@ -127,7 +129,13 @@
     "activeFlag": "Aktif İşaret",
     "user": "Kullanıcı",
     "resolve": "Çöz",
-    "noFlags": "Risk işareti bulunamadı."
+    "noFlags": "Risk işareti bulunamadı.",
+    "countsOnlyDescription": "Yalnızca sayılar. Theralink bir kişi tarafından izlenmiyor, bu yüzden tek tek uyarılar burada listelenmiyor. Bağlı bir terapist kendi danışanının uyarılarını görür.",
+    "last7Days": "Son 7 gün",
+    "last30Days": "Son 30 gün",
+    "bySourceCaption": "Son 30 gündeki uyarılar, geldikleri yere göre",
+    "source": "Kaynak",
+    "count": "Sayı"
   },
   "userCard": {
     "noNickname": "Takma ad yok",
@@ -183,7 +191,13 @@
     "suspend30d": "30g",
     "deleting": "Siliniyor...",
     "toastModerationCleared": "Denetim temizlendi",
-    "caseloadActiveClients": "Aktif danışanlar"
+    "caseloadActiveClients": "Aktif danışanlar",
+    "roleSelectAriaLabel": "Rol",
+    "viewCaseload": "Danışan listesini görüntüle",
+    "caseloadLoading": "Danışan listesi özeti yükleniyor...",
+    "caseloadOpenRiskFlags": "Açık risk uyarıları",
+    "caseloadQuiet7d": "7+ gündür sessiz",
+    "caseloadQuiet14d": "14+ gündür sessiz"
   },
   "applicationFullDetail": {
     "preparingLinks": "Güvenli bağlantılar hazırlanıyor…",
@@ -295,7 +309,15 @@
     "noFeedback": "Henüz geri bildirim gönderimi yok.",
     "typeBug": "Hata Raporu",
     "from": "Kimden: {{email}}",
-    "page": "Sayfa: {{url}}"
+    "page": "Sayfa: {{url}}",
+    "typeHelpfulness": "İşe yararlılık",
+    "typeProgramme": "Program geri bildirimi",
+    "typeTool": "Araç geri bildirimi",
+    "typeNote": "İyileştirme notu",
+    "typeMoment": "An geri bildirimi",
+    "typeCheckin": "Check-in geri bildirimi",
+    "typeFocus": "Eylem geri bildirimi",
+    "typeWeekly": "Haftalık geri bildirim"
   },
   "funnelAnalyticsDashboard": {
     "noVisitors": "Bu pencerede henüz kimse kayıt akışını ziyaret etmedi.",
@@ -314,7 +336,9 @@
     "stepByStep": "Adım adım kayıp",
     "activityHeading": "Gün gün etkinlik",
     "activityDescription": "Bu pencerede her gün kaç kayıt eylemi gerçekleşti.",
-    "retry": "Tekrar dene"
+    "retry": "Tekrar dene",
+    "refreshAriaLabel": "Yenile",
+    "dateRangeAriaLabel": "Tarih aralığı"
   },
   "profileChangesTab": {
     "title": "Terapist profil değişiklikleri",
@@ -381,7 +405,8 @@
     "kpiTotalUsersHint": "Kaydolan herkes.",
     "kpiTherapistsSignedUp": "Kaydolan terapistler",
     "refreshAriaLabel": "Yenile",
-    "utmCampaign": "utm_campaign"
+    "utmCampaign": "utm_campaign",
+    "dateRangeAriaLabel": "Tarih aralığı"
   },
   "userGrowthChart": {
     "chartLabelNewUsers": "Yeni Kullanıcılar",
@@ -703,7 +728,12 @@
     "toastSessionApprovedTitle": "Seans onaylandı",
     "toastSessionApprovedDescription": "Seans ödeme için onaylandı.",
     "toastSessionRejectedTitle": "Seans reddedildi",
-    "toastPayoutMarkedPaidTitle": "Ödeme tamamlandı olarak işaretlendi"
+    "toastPayoutMarkedPaidTitle": "Ödeme tamamlandı olarak işaretlendi",
+    "pauseAssignmentAria": "Görevlendirmeyi duraklat",
+    "resumeAssignmentAria": "Görevlendirmeyi sürdür",
+    "terminateAssignmentAria": "Görevlendirmeyi sonlandır",
+    "approveSessionAria": "Seansı onayla",
+    "rejectSessionAria": "Seansı reddet"
   },
   "therapistApplications": {
     "error": "Hata",
@@ -1084,7 +1114,46 @@
     "intake": "Danışan kabul süreci",
     "nav": {
       "profileChanges": "Profil değişiklikleri",
-      "supportTickets": "Destek talepleri"
-    }
+      "supportTickets": "Destek talepleri",
+      "today": "Bugün",
+      "overview": "Genel bakış",
+      "growth": "Büyüme",
+      "funnel": "Kayıt hunisi",
+      "whoUses": "Kimler kullanıyor",
+      "people": "Kişiler",
+      "users": "Kullanıcılar",
+      "applications": "Başvurular",
+      "verifications": "Doğrulamalar",
+      "pilot": "Pilot erişim",
+      "waitlist": "Bekleme listesi",
+      "earlyAccess": "Erken erişim",
+      "safety": "Güvenlik ve destek",
+      "riskFlags": "Risk uyarıları",
+      "feedback": "Geri bildirim",
+      "errors": "Hatalar",
+      "moderators": "Moderatörler",
+      "content": "İçerik",
+      "circles": "Çemberler",
+      "tracks": "Parkurlar",
+      "agendas": "Gündemler",
+      "listings": "İlanlar",
+      "system": "Sistem",
+      "featureSwitches": "Özellik anahtarları",
+      "access": "Erişim ve davetler",
+      "settings": "İçerik ve ayarlar"
+    },
+    "menuLabel": "Yönetim bölümleri",
+    "todayTitle": "Bugün",
+    "needsYou": "Sizi bekleyenler",
+    "comingBack": "İnsanlar geri geliyor mu?",
+    "needs": {
+      "applications": "İncelenecek başvurular",
+      "verification": "Doğrulanacak lisanslar",
+      "supportTickets": "Açık destek talepleri",
+      "flags": "Açık risk uyarıları",
+      "errors": "Bugünkü yeni hatalar",
+      "feedback": "Bu haftaki geri bildirimler"
+    },
+    "allTime": "Tüm zamanların toplamları"
   }
 }

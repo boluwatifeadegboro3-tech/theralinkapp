@@ -20,16 +20,16 @@
     },
     "emotionally-overwhelmed": {
       "title": "Babu laifi a ji haka.",
-      "regulation": "Bazai zama dole ka fahimci komai yanzu ba. Sai ka bari ya kasance a nan. Yi numfashi. Wannan tashin hankali zai kai matuƴa kuma ya wuce."
+      "regulation": "Bazai zama dole ka fahimci komai yanzu ba. Sai ka bari ya kasance a nan. Yi numfashi. Wannan tashin hankali zai kai matuƙa kuma ya wuce."
     },
     "panicky-body": {
-      "title": "Jikinka yana magana da ƴarfi.",
-      "regulation": "Matsa ƴafafunka zuwa ƴasa. Matsa. Ji matsin lamba. Yanzu, fitar da numfashi dogo guda. Ba jikinka sani kana cikin aminci.",
+      "title": "Jikinka yana magana da ƙarfi.",
+      "regulation": "Matsa ƙafafunka zuwa ƙasa. Matsa. Ji matsin lamba. Yanzu, fitar da numfashi dogo guda. Ba jikinka sani kana cikin aminci.",
       "cue": "Fitar numfashi a hankali yanzu..."
     },
     "numb-detached": {
       "title": "Har yanzu kana nan.",
-      "regulation": "Taɴa wani abu kusa dakai. Lura da yanayinsa. Zafinsa. Kana dawowa. A hankali. Babu gaggawa."
+      "regulation": "Taɓa wani abu kusa dakai. Lura da yanayinsa. Zafinsa. Kana dawowa. A hankali. Babu gaggawa."
     },
     "everything-wrong": {
       "title": "Babu laifi.",
@@ -39,17 +39,17 @@
   },
   "orientation": {
     "title": "Me ke faruwa yanzu?",
-    "subtitle": "Ba sai ka bayyana komai ba. Zaɴi abin da yake jin kusa."
+    "subtitle": "Ba sai ka bayyana komai ba. Zaɓi abin da yake jin kusa."
   },
   "deceleration": {
-    "breatheIn": "Shaƴa iska...",
-    "holdBreath": "Riƴe...",
+    "breatheIn": "Shaƙa iska...",
+    "holdBreath": "Riƙe...",
     "breatheOut": "Sake ta...",
     "instruction": "Bi numfashin. Babu wani abu dabam da yake da mahimmanci yanzu."
   },
   "stabilization": {
     "title": "Ka tsira dashi.",
-    "message": "Hakan na buƴatar ƴarfin hali. Duk abin da kake ji na gaskiya ne, kuma ka tsaya dashi.",
+    "message": "Hakan na buƙatar ƙarfin hali. Duk abin da kake ji na gaskiya ne, kuma ka tsaya dashi.",
     "talkToThera": "Yi magana da Thera",
     "returnToDashboard": "Koma zuwa Dashboard",
     "practiceSkill": "Yi Atisaye da Fasaha"
@@ -58,18 +58,18 @@
   "calmNow.personalizedGuide": "Jagorarku na Musamman",
   "calmNow.dailyLimit": "An Kai Iyakar Yau da Kullum",
   "calmNow.remainingUses": "Amfani {{count}} ya rage yau",
-  "calmNow.tapFeeling": "Taɴa yadda kake ji, ko bayyana shi a ƴasa:",
+  "calmNow.tapFeeling": "Taɓa yadda kake ji, ko bayyana shi a ƙasa:",
   "calmNow.orDescribe": "ko bayyana shi",
   "calmNow.placeholder": "misali, Ba zan iya tsaida damuwa game da gobe ba...",
   "calmNow.getHelp": "Samu Taimako Na Musamman",
   "calmNow.findingTechnique": "Ana neman dabarar da ta dace dakai...",
   "calmNow.tryDifferent": "Gwada Wani Dabam",
   "calmNow.startExercise": "Fara Atisaye Da Jagora",
-  "calmNow.unableToProcess": "An kasa sarrafa buƴatarka. Don Allah a sake gwadawa.",
+  "calmNow.unableToProcess": "An kasa sarrafa buƙatarka. Don Allah a sake gwadawa.",
   "calmNow.panicking": "Ina Firgita",
   "calmNow.overwhelmed": "An Mamaye Ni",
   "calmNow.anxious": "Damuwa",
-  "calmNow.sad": "Baƴin Ciki",
+  "calmNow.sad": "Baƙin Ciki",
   "calmNow.angry": "Fushi",
   "calmNow.cantFocus": "Ba Zan Iya Mayar Hankali Ba",
   "cognitive.stuckOn": "Me hankalinka ya makale akai?",
@@ -78,19 +78,19 @@
   "cognitive.charsLeft": "Haruffa {{count}} sun rage",
   "cognitive.shareWithAI": "Raba da AI",
   "cognitive.skipStep": "Tsallake wannan mataki",
-  "cognitive.justForYou": "Wannan naka ne kawai. Yana taimaka wa ƴwaƴwalwarka ta sakin shi.",
+  "cognitive.justForYou": "Wannan naka ne kawai. Yana taimaka wa ƙwaƙwalwarka ta sakin shi.",
   "spiraling.button": "Ina Faɗawa Cikin Zagayowa",
   "dump.writeDown": "Rubuta abin da ya faru.",
-  "dump.getItOut": "Fitar dashi daga hankalinka. Riƴe shi na sirri, ko raba shi da Thera don yin magana akai.",
+  "dump.getItOut": "Fitar dashi daga hankalinka. Riƙe shi na sirri, ko raba shi da Thera don yin magana akai.",
   "dump.contained": "An Sarrafa",
   "dump.justStartTyping": "Kawai fara rubutawa...",
   "dump.lockAway": "Kulle shi",
   "dump.shareWithThera": "Raba da Thera",
   "dump.nothingToSay": "Babu abin faɗi",
   "analysis.talkWithThera": "Yi magana da Thera",
-  "analysis.connectionIssues": "Matsalolin haɗi. amsoshi na iya kasancewa ƴasa",
+  "analysis.connectionIssues": "Matsalolin haɗi. amsoshi na iya kasancewa ƙasa",
   "analysis.feelingBetter": "Ina jin daɗi yanzu",
-  "analysis.typePlaceholder": "Rubuta saƴo...",
+  "analysis.typePlaceholder": "Rubuta saƙo...",
   "situational.whatsHappening": "Me ke faruwa yanzu?",
   "situational.helpsGuide": "Wannan na taimaka mana jagorantar ka ta matakai daidai.",
   "situational.describePlaceholder": "Bayyana me ke faruwa...",
@@ -98,13 +98,13 @@
   "situational.continue": "Ci gaba",
   "situational.describeOwn": "Bayyana yanayinka da kalmominka",
   "tagExit.whatTriggered": "Me ya haifar da wannan?",
-  "tagExit.selectAny": "Zaɴi duk wanda ya shafi, ko bayyana da kalmominka.",
+  "tagExit.selectAny": "Zaɓi duk wanda ya shafi, ko bayyana da kalmominka.",
   "tagExit.describeTrigger": "Ko bayyana abin da ya haifar da wannan...",
   "tagExit.continue": "Ci gaba",
   "spiralChat.okayForNow": "Ina lafiya a yanzu",
   "spiralChat.shareMind": "Raba abin da ke zuga hankalinka...",
   "crisisEscalation": {
-    "notAlone": "Ba kai kaɴai ba",
+    "notAlone": "Ba kai kaɗai ba",
     "message": "Abin da kake ji yana da mahimmanci. Don Allah ka yi magana da wani wanda zai iya taimakawa. yanzu haka.",
     "viewAllResources": "Duba dukkan albarkatun gaggawa",
     "continueWithTools": "Ci gaba da kayan aikin tallafi",
@@ -131,7 +131,7 @@
     "hereIsWhatISee": "Ga abin da nake gani",
     "talkToThera": "Yi magana akai yanzu",
     "continue": "Ci gaba",
-    "fallbackAnalysis": "Zan iya ganin kana fuskantar wani abu mai wahala. Ga abin da zai taimaka yanzu:\n\n1. **Natsu da kanka**. Sa ƴafafunka biyu a bene a kwance, ɗauki numfashi uku a hankali\n2. **Ambaci abin da kake ji**. Faɗi shi da ƴarfi: \"Ina jin...\"\n3. **Ƴanana aiki guda**. Sha ruwa, fita waje, ko aika saƴo zuwa wanda kake amincewa dashi\n\nBa sai ka gane komai yanzu ba."
+    "fallbackAnalysis": "Zan iya ganin kana fuskantar wani abu mai wahala. Ga abin da zai taimaka yanzu:\n\n1. **Natsu da kanka**. Sa ƙafafunka biyu a bene a kwance, ɗauki numfashi uku a hankali\n2. **Ambaci abin da kake ji**. Faɗi shi da ƙarfi: \"Ina jin...\"\n3. **Ƙanana aiki guda**. Sha ruwa, fita waje, ko aika saƙo zuwa wanda kake amincewa dashi\n\nBa sai ka gane komai yanzu ba."
   },
   "followUpScheduler": {
     "checkInLater": "Yi rajista daga baya?",
@@ -152,8 +152,8 @@
     "whatHelpedMost": "Me ya taimaka fiye?",
     "learningOptions": {
       "handle": "Zan iya sarrafa shi",
-      "support": "Ina buƴatar tallafi",
-      "rest": "Ina buƴatar hutawa",
+      "support": "Ina buƙatar tallafi",
+      "rest": "Ina buƙatar hutawa",
       "pass": "Zai wuce"
     },
     "helpfulOptions": {
@@ -165,8 +165,8 @@
     }
   },
   "regulatePhase": {
-    "breatheIn": "Shaƴa iska",
-    "hold": "Riƴe",
+    "breatheIn": "Shaƙa iska",
+    "hold": "Riƙe",
     "breatheOut": "Fitar iska"
   },
   "situationProtocol": {
@@ -180,56 +180,56 @@
   },
   "sequencePage": {
     "breathing": {
-      "breatheIn": "Shaƴa iska a hankali...",
-      "hold": "Riƴe...",
+      "breatheIn": "Shaƙa iska a hankali...",
+      "hold": "Riƙe...",
       "breatheOut": "Fitar iska a hankali...",
       "safeHere": "Kana cikin aminci. Kana nan."
     },
     "grounding": {
       "see": "Duba kewaye dakai. Ambaci abubuwa 5 da kake gani.",
-      "touch": "Taɴa wani abu kusa dakai. Lura da yanayi 4.",
+      "touch": "Taɓa wani abu kusa dakai. Lura da yanayi 4.",
       "listen": "Saurara. Lura da sautuka 3 kewaye dakai.",
-      "smell": "Lura da abubuwa 2 da zaka iya jin ƴamshinsu.",
+      "smell": "Lura da abubuwa 2 da zaka iya jin ƙamshinsu.",
       "taste": "Lura da abu 1 da za ka iya ɗandanawa.",
       "groundedPresent": "Kana natsu. Kana nan."
     },
     "bodyScan": {
-      "feet": "Ji ƴafafunka a ƴasa.",
-      "legs": "Shakata ƴafafunka. Bar su su yi nauyi.",
-      "belly": "Sauƴaƴa cikinka. Saki matsin lamba.",
-      "shoulders": "Saki kafaɗunka ƴasa.",
-      "jaw": "Saki haƴoranka.",
+      "feet": "Ji ƙafafunka a ƙasa.",
+      "legs": "Shakata ƙafafunka. Bar su su yi nauyi.",
+      "belly": "Sauƙaƙa cikinka. Saki matsin lamba.",
+      "shoulders": "Saki kafaɗunka ƙasa.",
+      "jaw": "Saki haƙoranka.",
       "forehead": "Shakata goshinka.",
       "settling": "Jikinka yana natsuwa."
     },
     "exitCalmingExercise": "Fita daga atisayen kwantar da hankali",
     "safeHereTitle": "Kana cikin aminci a nan",
-    "chooseWhatFeelsRight": "Zaɴi abin da yake jin daidai dakai yanzu.",
-    "startBreathingAria": "Fara Sake Saita Numfashi: daƴiƴoƴi 60 na numfashi mai saurin da aka tsara",
+    "chooseWhatFeelsRight": "Zaɓi abin da yake jin daidai dakai yanzu.",
+    "startBreathingAria": "Fara Sake Saita Numfashi: daƙiƙoƙi 60 na numfashi mai saurin da aka tsara",
     "breathingResetTitle": "Sake Saita Numfashi",
-    "breathingResetDesc": "Daƴiƴoƴi 60 na numfashi mai saurin da aka tsara",
+    "breathingResetDesc": "Daƙiƙoƙi 60 na numfashi mai saurin da aka tsara",
     "startGroundingAria": "Fara Kwantar da Hankali 5-4-3-2-1: atisayen sanin azanci",
     "groundingTitle": "Kwantar da Hankali 5-4-3-2-1",
     "groundingDesc": "Atisayen sanin azanci",
-    "startBodyScanAria": "Fara Bincikar Jiki Cikin Sauri: saki matsin lamba a daƴiƴoƴi 45",
+    "startBodyScanAria": "Fara Bincikar Jiki Cikin Sauri: saki matsin lamba a daƙiƙoƙi 45",
     "bodyScanTitle": "Bincikar Jiki Cikin Sauri",
-    "bodyScanDesc": "Saki matsin lamba a daƴiƴoƴi 45",
-    "breathingHowToSummary": "Alamar numfashi mai saurin da aka tsara wanda yake rage saurin bugun zuciyarka: shaƴa iska, riƴe, fitar iska, maimaita har zagaye uku.",
+    "bodyScanDesc": "Saki matsin lamba a daƙiƙoƙi 45",
+    "breathingHowToSummary": "Alamar numfashi mai saurin da aka tsara wanda yake rage saurin bugun zuciyarka: shaƙa iska, riƙe, fitar iska, maimaita har zagaye uku.",
     "breathingHowToSteps": [
-      "Bi da'irar da umarnin a allo: shaƴa iska, riƴe, sannan fitar iska.",
-      "Maimaita har zagaye uku. Yana ci gaba da kansa, babu buƴatar taɴawa komai.",
-      "Atisayen zai ƴare da kansa bayan zagaye na ƴarshe."
+      "Bi da'irar da umarnin a allo: shaƙa iska, riƙe, sannan fitar iska.",
+      "Maimaita har zagaye uku. Yana ci gaba da kansa, babu buƙatar taɓawa komai.",
+      "Atisayen zai ƙare da kansa bayan zagaye na ƙarshe."
     ],
     "groundingHowToSummary": "Dabarar 5-4-3-2-1: lura da wani abu ta hanyar kowanne daga cikin azancinka a jere don mayar da hankalinka zuwa ɗakin.",
     "groundingHowToSteps": [
-      "Bi kowanne umarni yayin da yake bayyana. Gani, taɴawa, saurara, jin ƴamshi, sannan ɗandanawa.",
-      "Kawai lura da abin da yake nan da gaske; babu abin rubutawa ko taɴawa.",
+      "Bi kowanne umarni yayin da yake bayyana. Gani, taɓawa, saurara, jin ƙamshi, sannan ɗandanawa.",
+      "Kawai lura da abin da yake nan da gaske; babu abin rubutawa ko taɓawa.",
       "Yana komawa zuwa azancin gaba da kansa bayan agogon lokaci gajere na kowanne umarni."
     ],
     "bodyScanHowToSummary": "Bincikar jiki cikin sauri: matsar da hankalinka ta kowane sashe na jikinka a jere, kana saki matsin lamba yayin da kake tafiya.",
     "bodyScanHowToSteps": [
-      "Bi kowanne umarni yayin da yake bayyana, daga ƴafafunka zuwa goshinka.",
-      "Kawai lura kuma saki matsin lamba inda aka gaya maka. Babu abin rubutawa ko taɴawa.",
+      "Bi kowanne umarni yayin da yake bayyana, daga ƙafafunka zuwa goshinka.",
+      "Kawai lura kuma saki matsin lamba inda aka gaya maka. Babu abin rubutawa ko taɓawa.",
       "Yana ci gaba da kansa bayan kowane agogon lokaci gajere."
     ],
     "wantToTalkInstead": "Kana son yin magana akai maimakon?",
@@ -248,7 +248,7 @@
       "stillBad": "Har yanzu da muni",
       "forFour": "a hankali, ƙidaya 4",
       "forSix": "a hankali, ƙidaya 6",
-      "breatheIn": "Shaƴa iska",
+      "breatheIn": "Shaƙa iska",
       "breatheOut": "Fitar iska",
       "next": "Na Gaba",
       "done": "An Kammala",
@@ -276,17 +276,17 @@
     "stepOf": "Mataki {{current}} na {{total}}",
     "roundOf": "Zagaye na {{current}} cikin {{total}}"
   },
-  "analysis.fallbackOpening": "Ina jin ka. Yana buƴatar ƴarfin hali don raba abin da ke faruwa a cikinka. Bari mu yi aiki akan wannan tare. me yake jin yafi mamaye ka yanzu?",
-  "analysis.fallbackReply1": "Hakan na jin nauyi sosai. Lokacin da ka shirya, ina son jin ƴari game da hakan.",
+  "analysis.fallbackOpening": "Ina jin ka. Yana buƙatar ƙarfin hali don raba abin da ke faruwa a cikinka. Bari mu yi aiki akan wannan tare. me yake jin yafi mamaye ka yanzu?",
+  "analysis.fallbackReply1": "Hakan na jin nauyi sosai. Lokacin da ka shirya, ina son jin ƙari game da hakan.",
   "analysis.fallbackReply2": "Ina jin ka. Wane sashi na hakan yake jin fiye da wahala yanzu?",
   "analysis.fallbackReply3": "Na gode da raba hakan. Me zai yi jin taimako fiye. kawai ana ji ka, ko wasu ra'ayoyi?",
-  "analysis.fallbackReply4": "Hakan na buƴatar ƴarfin hali don faɗi da ƴarfi. Me yake zama tare dakai fiye yanzu?",
+  "analysis.fallbackReply4": "Hakan na buƙatar ƙarfin hali don faɗi da ƙarfi. Me yake zama tare dakai fiye yanzu?",
   "situations": {
     "panic": {
       "label": "Harin firgita"
     },
     "relationship": {
-      "label": "Damuwar alaƴa"
+      "label": "Damuwar alaƙa"
     },
     "work": {
       "label": "Damuwar aiki"
@@ -304,7 +304,7 @@
       "label": "Kaɗaici / Rabuwa"
     },
     "grief": {
-      "label": "Baƴin Ciki na Rashi / Rashi"
+      "label": "Baƙin Ciki na Rashi / Rashi"
     },
     "health": {
       "label": "Damuwar lafiya"
@@ -321,7 +321,7 @@
   },
   "triggerTags": {
     "failure": "Kasawa",
-    "rejection": "Ƴi",
+    "rejection": "Ƙi",
     "control": "Iko",
     "uncertainty": "Rashin Tabbas",
     "shame": "Kunya",
@@ -334,21 +334,21 @@
     },
     "water": {
       "label": "Ruwa",
-      "affirmation": "Shan ruwa aiki ƴanana ne na kula da kanka. Ka cancanci hakan."
+      "affirmation": "Shan ruwa aiki ƙanana ne na kula da kanka. Ka cancanci hakan."
     },
     "pause": {
       "label": "Dakata",
-      "affirmation": "Baiwa kanka izinin dakatawa yana buƴatar ƴarfi na gaskiya."
+      "affirmation": "Baiwa kanka izinin dakatawa yana buƙatar ƙarfi na gaskiya."
     },
     "message": {
-      "label": "Aika Saƴo Zuwa Wani",
-      "affirmation": "Tuntuɴar wani yana daga cikin abubuwa mafi ƴarfin hali da za ka iya yi."
+      "label": "Aika Saƙo Zuwa Wani",
+      "affirmation": "Tuntuɓar wani yana daga cikin abubuwa mafi ƙarfin hali da za ka iya yi."
     }
   },
   "timeHorizonPhase": {
     "next10Minutes": "Minti 10 na gaba.",
     "whatCanYouDo": "Mene ne abu ɗaya da za ka iya yi yanzu?",
-    "defaultAffirmation": "Wannan zaɴi mai kyau ne. Za ka iya yi shi."
+    "defaultAffirmation": "Wannan zaɓi mai kyau ne. Za ka iya yi shi."
   },
   "situationProtocols": {
     "panic": {
@@ -356,7 +356,7 @@
       "stages": [
         {
           "title": "Natsu Jiki",
-          "instruction": "Sa hannayenka biyu a ƴarƴashin ruwan sanyi ko riƴe wani abu mai sanyi. Mayar da hankali kan zafin da yake taɴawa fatarka."
+          "instruction": "Sa hannayenka biyu a ƙarƙashin ruwan sanyi ko riƙe wani abu mai sanyi. Mayar da hankali kan zafin da yake taɓawa fatarka."
         },
         {
           "title": "Ambaci Motsin Rai",
@@ -364,11 +364,11 @@
         },
         {
           "title": "Sake Fasalin Tunani",
-          "instruction": "5-4-3-2-1: Ambaci abubuwa 5 da kake gani, 4 da kake ji da kunne, 3 da za ka iya taɴawa, 2 da kake jin ƴamshinsu, 1 da za ka ɗandana."
+          "instruction": "5-4-3-2-1: Ambaci abubuwa 5 da kake gani, 4 da kake ji da kunne, 3 da za ka iya taɓawa, 2 da kake jin ƙamshinsu, 1 da za ka ɗandana."
         },
         {
           "title": "Aiki Na Nan Take",
-          "instruction": "Sha gilashin ruwan sanyi a hankali. Ji kowane kwalƴi."
+          "instruction": "Sha gilashin ruwan sanyi a hankali. Ji kowane kwalƙi."
         },
         {
           "title": "Bibiya",
@@ -381,7 +381,7 @@
       "stages": [
         {
           "title": "Natsu Jiki",
-          "instruction": "Sa hannu guda akan ƴirjinka. Yi numfashi a hankali. Ji bugun zuciyarka yana natsuwa."
+          "instruction": "Sa hannu guda akan ƙirjinka. Yi numfashi a hankali. Ji bugun zuciyarka yana natsuwa."
         },
         {
           "title": "Ambaci Motsin Rai",
@@ -397,7 +397,7 @@
         },
         {
           "title": "Bibiya",
-          "instruction": "Ka rarraba gaskiya daga tsoro. Hakan na buƴatar ƴarfin hali. Yi rajista da kanka daga baya."
+          "instruction": "Ka rarraba gaskiya daga tsoro. Hakan na buƙatar ƙarfin hali. Yi rajista da kanka daga baya."
         }
       ]
     },
@@ -406,7 +406,7 @@
       "stages": [
         {
           "title": "Natsu Jiki",
-          "instruction": "Saki kafaɗunka daga kunnuwanka. Saki haƴoranka. Shakata hannayenka."
+          "instruction": "Saki kafaɗunka daga kunnuwanka. Saki haƙoranka. Shakata hannayenka."
         },
         {
           "title": "Ambaci Motsin Rai",
@@ -414,11 +414,11 @@
         },
         {
           "title": "Sake Fasalin Tunani",
-          "instruction": "Me yake ƴarƴashin ikonka yanzu? Me ba yake ba? Bar abin da ba yake ƴarƴashin ikonka ba."
+          "instruction": "Me yake ƙarƙashin ikonka yanzu? Me ba yake ba? Bar abin da ba yake ƙarƙashin ikonka ba."
         },
         {
           "title": "Aiki Na Nan Take",
-          "instruction": "Zaɴi mafi ƴasan mataki na gaba mai yiwuwa. Guda kawai. Rubuta shi ko faɗi shi da ƴarfi."
+          "instruction": "Zaɓi mafi ƙasan mataki na gaba mai yiwuwa. Guda kawai. Rubuta shi ko faɗi shi da ƙarfi."
         },
         {
           "title": "Bibiya",
@@ -431,11 +431,11 @@
       "stages": [
         {
           "title": "Natsu Jiki",
-          "instruction": "Kana nan. Kana yin numfashi. Sa ƴafafunka biyu a bene a kwance kuma ji ƴasa."
+          "instruction": "Kana nan. Kana yin numfashi. Sa ƙafafunka biyu a bene a kwance kuma ji ƙasa."
         },
         {
           "title": "Ambaci Motsin Rai",
-          "instruction": "Abin da kake ji na gaskiya ne kuma yana da mahimmanci. Ba sai ka fuskanci wannan kaɴai ba."
+          "instruction": "Abin da kake ji na gaskiya ne kuma yana da mahimmanci. Ba sai ka fuskanci wannan kaɗai ba."
         },
         {
           "title": "Sake Fasalin Tunani",
@@ -443,11 +443,11 @@
         },
         {
           "title": "Aiki Na Nan Take",
-          "instruction": "Don Allah ka tuntuɴi wani yanzu. kira Samaritans (116 123), aika rubutu SHOUT zuwa 85258, ko kira 999."
+          "instruction": "Don Allah ka tuntuɓi wani yanzu. kira Samaritans (116 123), aika rubutu SHOUT zuwa 85258, ko kira 999."
         },
         {
           "title": "Bibiya",
-          "instruction": "Kana da mahimmanci. Tuntuɴi wani ƴarfi ne, ba rauni ba."
+          "instruction": "Kana da mahimmanci. Tuntuɓi wani ƙarfi ne, ba rauni ba."
         }
       ]
     },
@@ -460,7 +460,7 @@
         },
         {
           "title": "Ambaci Motsin Rai",
-          "instruction": "Lura da zagayowar tunani. Ambace ta: \"Ina samun tunanin cewa...\" Kada ka yaƴe ta."
+          "instruction": "Lura da zagayowar tunani. Ambace ta: \"Ina samun tunanin cewa...\" Kada ka yaƙe ta."
         },
         {
           "title": "Sake Fasalin Tunani",
@@ -472,7 +472,7 @@
         },
         {
           "title": "Bibiya",
-          "instruction": "Ka karya zagayowar. Hakan yana da ƴarfi. Yi rajista da kanka cikin wasu sa'o'i."
+          "instruction": "Ka karya zagayowar. Hakan yana da ƙarfi. Yi rajista da kanka cikin wasu sa'o'i."
         }
       ]
     },
@@ -481,7 +481,7 @@
       "stages": [
         {
           "title": "Natsu Jiki",
-          "instruction": "Naɴe hannayenka kewaye dakai a hankali. Wannan ana kiran shi \"riƴe kanka.\" Yi numfashi."
+          "instruction": "Naɓe hannayenka kewaye dakai a hankali. Wannan ana kiran shi \"riƙe kanka.\" Yi numfashi."
         },
         {
           "title": "Ambaci Motsin Rai",
@@ -493,11 +493,11 @@
         },
         {
           "title": "Aiki Na Nan Take",
-          "instruction": "Rubuta abu ɗaya da ka yi da kyau yau. ko da ƴarami ne. Karɴi shi."
+          "instruction": "Rubuta abu ɗaya da ka yi da kyau yau. ko da ƙarami ne. Karɓi shi."
         },
         {
           "title": "Bibiya",
-          "instruction": "Kunya na rasa ƴarfinta lokacin da ka ambace ta. Ka yi wani abu mai ƴarfin hali."
+          "instruction": "Kunya na rasa ƙarfinta lokacin da ka ambace ta. Ka yi wani abu mai ƙarfin hali."
         }
       ]
     },
@@ -506,23 +506,23 @@
       "stages": [
         {
           "title": "Natsu Jiki",
-          "instruction": "Tauraye dukkan tsokoki na jikinka na daƴiƴoƴi 5. Sannan sake su gaba ɗaya. Maimaita sau biyu."
+          "instruction": "Tauraye dukkan tsokoki na jikinka na daƙiƙoƙi 5. Sannan sake su gaba ɗaya. Maimaita sau biyu."
         },
         {
           "title": "Ambaci Motsin Rai",
-          "instruction": "Me ke ƴarƴashin fushin? Ciwo? Tsoro? Takaici? Ambaci abin da yake nan da gaske."
+          "instruction": "Me ke ƙarƙashin fushin? Ciwo? Tsoro? Takaici? Ambaci abin da yake nan da gaske."
         },
         {
           "title": "Sake Fasalin Tunani",
-          "instruction": "Ƴidaya baya daga 10. Da kowace lamba, yi tunanin ƴarfin yana faɗuwa da 10%."
+          "instruction": "Ƙidaya baya daga 10. Da kowace lamba, yi tunanin ƙarfin yana faɗuwa da 10%."
         },
         {
           "title": "Aiki Na Nan Take",
-          "instruction": "Motsa jikinka. yi tafiya, shakata, ko girgiza hannayenka. Saki ƴarfin ta hanyar jiki."
+          "instruction": "Motsa jikinka. yi tafiya, shakata, ko girgiza hannayenka. Saki ƙarfin ta hanyar jiki."
         },
         {
           "title": "Bibiya",
-          "instruction": "Ka zaɴi dakatawa maimakon amsawa. Hakan ƴarfi na gaskiya ne. Yi rajista daga baya."
+          "instruction": "Ka zaɓi dakatawa maimakon amsawa. Hakan ƙarfi na gaskiya ne. Yi rajista daga baya."
         }
       ]
     },
@@ -535,7 +535,7 @@
         },
         {
           "title": "Ambaci Motsin Rai",
-          "instruction": "Faɗi shi: \"Ina jin kaɗaici yanzu.\" Ambace shi yana cire wasu ƴarfinsa."
+          "instruction": "Faɗi shi: \"Ina jin kaɗaici yanzu.\" Ambace shi yana cire wasu ƙarfinsa."
         },
         {
           "title": "Sake Fasalin Tunani",
@@ -543,16 +543,16 @@
         },
         {
           "title": "Aiki Na Nan Take",
-          "instruction": "Aika sauƴin saƴo zuwa wani. ko da \"Sannu, ina tunaninka.\" Haɗi na farawa ƴanana."
+          "instruction": "Aika sauƙin saƙo zuwa wani. ko da \"Sannu, ina tunaninka.\" Haɗi na farawa ƙanana."
         },
         {
           "title": "Bibiya",
-          "instruction": "Ka tuntuɴi wani. Hakan na buƴatar ƴarfin hali. Yi rajista da kanka daga baya."
+          "instruction": "Ka tuntuɓi wani. Hakan na buƙatar ƙarfin hali. Yi rajista da kanka daga baya."
         }
       ]
     },
     "grief": {
-      "name": "Riƴe Baƴin Ciki na Rashi",
+      "name": "Riƙe Baƙin Ciki na Rashi",
       "stages": [
         {
           "title": "Natsu Jiki",
@@ -560,11 +560,11 @@
         },
         {
           "title": "Ambaci Motsin Rai",
-          "instruction": "Me kake baƴin ciki akai yanzu? Ambace shi a hankali. mutum, lokaci, sigar kanka."
+          "instruction": "Me kake baƙin ciki akai yanzu? Ambace shi a hankali. mutum, lokaci, sigar kanka."
         },
         {
           "title": "Sake Fasalin Tunani",
-          "instruction": "Baƴin ciki na rashi ƴauna ne babu inda zai je. Yana nufin wani abu yana da mahimmanci sosai a gare ka."
+          "instruction": "Baƙin ciki na rashi ƙauna ne babu inda zai je. Yana nufin wani abu yana da mahimmanci sosai a gare ka."
         },
         {
           "title": "Aiki Na Nan Take",
@@ -581,7 +581,7 @@
       "stages": [
         {
           "title": "Natsu Jiki",
-          "instruction": "Sa ƴafafunka a bene a kwance. Ji ƴarfi ƴarƴashinka. Jikinka na nan, yanzu haka."
+          "instruction": "Sa ƙafafunka a bene a kwance. Ji ƙarfi ƙarƙashinka. Jikinka na nan, yanzu haka."
         },
         {
           "title": "Ambaci Motsin Rai",
@@ -589,7 +589,7 @@
         },
         {
           "title": "Sake Fasalin Tunani",
-          "instruction": "Damuwa na ƴara jin abin da yake faruwa. Tambaya: \"Me na sani da gaske yanzu da abin da nake tunani ne kawai?\""
+          "instruction": "Damuwa na ƙara jin abin da yake faruwa. Tambaya: \"Me na sani da gaske yanzu da abin da nake tunani ne kawai?\""
         },
         {
           "title": "Aiki Na Nan Take",
@@ -597,7 +597,7 @@
         },
         {
           "title": "Bibiya",
-          "instruction": "Ka rarraba tsoro daga gaskiya. Wannan fahimta na da ƴarfi. Yi rajista daga baya."
+          "instruction": "Ka rarraba tsoro daga gaskiya. Wannan fahimta na da ƙarfi. Yi rajista daga baya."
         }
       ]
     },
@@ -614,11 +614,11 @@
         },
         {
           "title": "Sake Fasalin Tunani",
-          "instruction": "Me yake ƴarƴashin ikonka yau? Me ba yake ba? Mayar hankali kawai akan abin da za ka shafa yanzu."
+          "instruction": "Me yake ƙarƙashin ikonka yau? Me ba yake ba? Mayar hankali kawai akan abin da za ka shafa yanzu."
         },
         {
           "title": "Aiki Na Nan Take",
-          "instruction": "Gano mafi ƴasan mataki na gaba. duba ma'auni, yi kira guda, rubuta lamba guda."
+          "instruction": "Gano mafi ƙasan mataki na gaba. duba ma'auni, yi kira guda, rubuta lamba guda."
         },
         {
           "title": "Bibiya",
@@ -631,7 +631,7 @@
       "stages": [
         {
           "title": "Natsu Jiki",
-          "instruction": "Dakata. Sa ƴafafunka biyu a bene. Ɗauki numfashi uku mai zurfi. ta hanci, fitar ta baki."
+          "instruction": "Dakata. Sa ƙafafunka biyu a bene. Ɗauki numfashi uku mai zurfi. ta hanci, fitar ta baki."
         },
         {
           "title": "Ambaci Motsin Rai",
@@ -643,11 +643,11 @@
         },
         {
           "title": "Aiki Na Nan Take",
-          "instruction": "Zaɴi abu ɗaya ƴanana da za ka yi yanzu don kula da kanka. motsa, sha ruwa, fita waje."
+          "instruction": "Zaɓi abu ɗaya ƙanana da za ka yi yanzu don kula da kanka. motsa, sha ruwa, fita waje."
         },
         {
           "title": "Bibiya",
-          "instruction": "Ka dakata kuma ka zaɴi kanka. Hakan yana da mahimmanci. Yi rajista da kanka cikin wasu sa'o'i."
+          "instruction": "Ka dakata kuma ka zaɓi kanka. Hakan yana da mahimmanci. Yi rajista da kanka cikin wasu sa'o'i."
         }
       ]
     }

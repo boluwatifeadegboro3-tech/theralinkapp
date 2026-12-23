@@ -90,7 +90,27 @@
     "section13Intro": "Jos sinulla on kysymyksiä tästä käytännöstä tai tiedoistasi:",
     "section13Email": "Sähköposti: <1>info@theralinkapp.me</1>",
     "section13Location": "Sijainti: Yhdistynyt kuningaskunta",
-    "section8TherapistTitle": "Terapeuttisi"
+    "section8TherapistTitle": "Terapeuttisi",
+    "section8Ai": "Tekoälypalvelujen tarjoajat, joihin yhteys kulkee Lovable AI Gatewayn kautta: Google (Gemini) ja OpenAI. Ne saavat tilannekatsaustesi, keskustelujesi ja muiden merkintöjesi ne osat, joita tarvitaan vastauksen, pohdinnan tai yhteenvedon kirjoittamiseen, sekä äänitykset, kun päätät puhua. Theralink ei käytä sisältöäsi tekoälyn kouluttamiseen, ja Lovable ilmoittaa, että sen sopimukset kieltävät näitä tarjoajia käyttämästä sitä koulutukseen tai säilyttämästä sitä",
+    "section2WellbeingTitle": "E. Hyvinvointiin ja terapiaan liittyvät tiedot",
+    "section2WellbeingCheckups": "Täyttämiesi hyvinvointikartoitusten (kyselyjen) vastaukset ja tulokset",
+    "section2WellbeingVoice": "Sanomasi, jos päätät puhua kirjoittamisen sijaan, sekä siitä muunnettu teksti",
+    "section2WellbeingPlan": "Kriisin selviytymissuunnitelmasi, mukaan lukien siihen lisäämiesi ihmisten nimet ja numerot",
+    "section2WellbeingIntake": "Vastaukset alkuhaastattelulomakkeeseen, jonka lähetät pyytäessäsi yhteyttä terapeuttiin",
+    "section2WellbeingTherapy": "Jos sinulla on terapeutti täällä: viestit, istuntojen ajat, aiheet, harjoitukset, tavoitteet ja terapeuttisi pitämät muistiinpanot",
+    "section2WellbeingPayments": "Maksutiedot. Korttitiedot käsittelee Stripe, eikä Theralink tallenna niitä",
+    "section2WellbeingSpecial": "Suuri osa tästä on terveyttäsi koskevaa tietoa, jolla on laissa erityinen suoja.",
+    "section8TherapistIntro": "Jos yhdistät Theralinkissa terapeuttiin, hän voi nähdä seuraavat tiedot. Kukaan ei näe niitä terapeuttinasi, ellei teitä ole yhdistetty.",
+    "section8TherapistShared": "Tilannekatsaukset, Hetket, kirjoitukset ja harjoitukset, jotka päätät jakaa. Yhdistämisen jälkeen kysymme, mitä jaetaan, eikä mitään jaeta ennen kuin vastaat. Voit ottaa mukaan aiemmin tallentamasi, muuttaa valintaasi milloin tahansa tietosuoja-asetuksissa tai tehdä yksittäisen merkinnän yksityiseksi. Jos yhteytenne oli olemassa ennen kuin aloimme kysyä, jakamisesi pysyi ennallaan",
+    "section8TherapistIntake": "Alkuhaastattelulomakkeesi, viestit, istuntojen aiheet sekä harjoitukset ja tavoitteet, joiden parissa työskentelette yhdessä",
+    "section8TherapistCheckups": "Täyttämiesi hyvinvointikartoitusten tulokset, jos jaat tilannekatsauksesi, sekä loppuun tekemäsi ohjelman askeleet, jos jaat harjoituksesi",
+    "section8TherapistSafety": "Turvallisuushälytykset, esimerkiksi kun jokin kirjoittamasi viittaa siihen, että saatat olla vaarassa. Ne voidaan näyttää hänelle, vaikka et olisi jakanut merkintää",
+    "section8TherapistSummary": "Yhteenveto ajastasi edellisen istunnon jälkeen, kirjoitettu tekoälyn avulla yllä olevista tiedoista. Voit kytkeä tämän pois Asetukset-kohdassa",
+    "section8TherapistRatings": "Istunnon yhteenveto ei koskaan sisällä mielialan, stressin, unen tai energian arvioitasi. Terapeuttisi vastaa sinusta pitämistään muistiinpanoista.",
+    "section8OthersTitle": "Yritykset, jotka auttavat meitä pyörittämään Theralinkiä",
+    "section8Payments": "Stripe, tilausten ja istuntojen maksujen vastaanottamiseen",
+    "section8Email": "Resend, sähköpostien lähettämiseen",
+    "section8Video": "Whereby, videoistuntoihin. Jos terapeuttisi yhdistää Zoomin tai Google Kalenterin, istunnon aika ja mahdollinen varaukseen lisäämäsi viesti lähetetään sinne"
   },
   "terms": {
     "brandName": "Theralink",
@@ -258,7 +278,8 @@
         "likelihood": "Keskitaso",
         "impact": "Keskitaso",
         "mitigation1": "Ei koulutusta käyttäjätiedoilla",
-        "mitigation2": "Pyynnöt reititetään Lovable AI Gatewayn kautta vakiosopimuslausekkeiden alla"
+        "mitigation2": "Pyynnöt reititetään Lovable AI Gatewayn kautta vakiosopimuslausekkeiden alla",
+        "mitigation3": "Tekoälytoiminnot voi kytkeä pois Asetukset-kohdassa, ja ne on kuvattu selkokielellä"
       },
       "risk5": {
         "risk": "Alustan väärinkäyttö kriisitukena",
@@ -667,7 +688,8 @@
       "intro": "Theralink käyttää seuraavia alikäsittelijöiden luokkia:",
       "bullet1": "Pilvi-isännöintiinfrastruktuuri (tietojen tallennus ja laskenta)",
       "bullet2": "Todennuspalvelut (henkilöllisyyden vahvistus)",
-      "notice": "Rekisterinpitäjälle ilmoitetaan kaikista alikäsittelijöiden muutoksista <1>30 päivän ilmoitusajalla</1>."
+      "notice": "Rekisterinpitäjälle ilmoitetaan kaikista alikäsittelijöiden muutoksista <1>30 päivän ilmoitusajalla</1>.",
+      "bullet3": "Tekoälypalvelujen tarjoajat istuntoyhteenvetoja ja luonnoksia varten (Google ja OpenAI, Lovable AI Gatewayn kautta)"
     },
     "section6": {
       "title": "6. Tietoturvaloukkauksista ilmoittaminen",
@@ -740,7 +762,8 @@
       "section10Title": "10. Yhteystiedot",
       "section10Line1": "Tietosuojaa koskevat pyynnöt: info@theralinkapp.me",
       "section10Line2": "Sijainti: Yhdistynyt kuningaskunta",
-      "footerLine": "Theralink. Tietojenkäsittelysopimus. Sivu {{page}}/{{total}}"
+      "footerLine": "Theralink. Tietojenkäsittelysopimus. Sivu {{page}}/{{total}}",
+      "section5Bullet3": "• Tekoälypalvelujen tarjoajat istuntoyhteenvetoja ja luonnoksia varten (Google ja OpenAI, Lovable AI Gatewayn kautta)"
     }
   },
   "therapistAgreement": {
@@ -918,7 +941,8 @@
       "a": "Ei. Emme koskaan myy tai vuokraa henkilötietoja, eikä jaa tietoja mainostajille tai profilointipalveluntarjoajille."
     },
     "faq5": {
-      "q": "Voiko tekoäly lukea tietojani?"
+      "q": "Voiko tekoäly lukea tietojani?",
+      "a": "Tekoälytoiminnot käsittelevät vain sen sisällön, jota tarvitaan pyytämäsi tuottamiseen, kuten pohdinnan tai yhteenvedon. Theralink ei käytä mielenterveyteen liittyvää sisältöäsi tekoälyn kouluttamiseen. Tekoälyyhteytemme tarjoava Lovable ilmoittaa, että sen sopimukset kieltävät tekoälypalvelujen tarjoajia käyttämästä tätä sisältöä koulutukseen tai säilyttämästä sitä."
     },
     "faq6": {
       "q": "Miten tilini on suojattu?",
@@ -943,7 +967,9 @@
     "headerTitle": "Miten Theralink käyttää tekoälyä",
     "introBanner": "Selkeä yhteenveto siitä, missä tekoäly sijaitsee Theralinkissa, mitä se tekee, mitä se ei tee, ja minne asiakastieto todella menee.",
     "section1": {
-      "title": "Mitä tekoäly tekee"
+      "title": "Mitä tekoäly tekee",
+      "item1": "<1>Yhteenveto terapeutillesi ennen istuntoa.</1> Vain jos jätät terapeutin tekoälyyhteenvedot päälle Asetukset-kohdassa. Kun terapeuttisi pyytää sitä, tekoäly kuvaa aikasi edellisen istunnon jälkeen päivä päivältä sen perusteella, mitä olet jakanut, aiheidesi ja harjoitustesi, mahdollisten turvallisuushälytysten sekä terapeuttisi omien muistiinpanojen pohjalta. Mielialan, stressin, unen ja energian arvioitasi ei käytetä.",
+      "item2": "<1>Apu sovelluksen sisällä.</1> Pohdinnat tilannekatsauksen jälkeen, ehdotukset, havainnot, viikkokoosteet, keskustelukumppani \"Thera\" sekä muistiinpanojen ja vastausten luonnokset terapeuteille. Useimmat toimivat, kun sinä tai terapeuttisi käytätte toimintoa. Joitakin, kuten havaintoja, valmistellaan sinulle, kun tekoälytoiminnot ovat päällä."
     },
     "section2": {
       "title": "Riskiseulontaa ei tee tekoäly",
@@ -953,7 +979,11 @@
     },
     "section3": {
       "title": "Minne asiakastieto menee",
-      "item3": "Alkuperäinen tilannekatsaus-, päiväkirja- ja pohdintasisältö säilytetään Theralinkin tietokannassa, salattuna levossa, rivitason tietoturvalla, niin että vain käyttäjä (ja hänen terapeuttinsa, jos nimenomaisesti yhdistetty) voi lukea sitä."
+      "item3": "Alkuperäinen tilannekatsaus-, päiväkirja- ja pohdintasisältö säilytetään Theralinkin tietokannassa, salattuna levossa, rivitason tietoturvalla, niin että vain käyttäjä (ja hänen terapeuttinsa, jos nimenomaisesti yhdistetty) voi lukea sitä.",
+      "item1": "Tekoälypyynnöt kulkevat <1>Lovable AI Gatewayn</1> kautta. Sieltä ne lähetetään palveluun <3>Google (Gemini) tai OpenAI</3>. Äänitykset lähetetään OpenAI:lle tekstiksi muuntamista varten. ElevenLabs lukee oppitunnit ääneen ja saa vain oppitunnin tekstin, ei mitään kirjoittamaasi.",
+      "item2": "Theralink ei käytä sisältöäsi minkään mallin kouluttamiseen. Lovable ilmoittaa, että sen sopimukset kieltävät sen tekoälypalvelujen tarjoajia käyttämästä tätä sisältöä koulutukseen tai säilyttämästä sitä.",
+      "item4": "Asiakkaan ja terapeutin väliset <1>suorat viestit</1> tallennetaan, niistä tarkistetaan kriisisanat ilman tekoälyä, ja ne näytetään terapeutille. Ne <3>lähetetään tekoälylle vain, kun terapeutti pyytää apua vastauksen luonnosteluun</3>.",
+      "item5": "<1>Päiväkirjamerkintöjä ja harjoituksia</1> voidaan käyttää tekoälytoiminnoissa, kun tekoäly on päällä, esimerkiksi havaintojesi valmisteluun. Kytke tekoälytoiminnot pois Asetukset-kohdassa, niin niitä ei lähetetä."
     },
     "section4": {
       "title": "Mitä tekoäly ei tee"
@@ -966,7 +996,8 @@
       "item5": "Korvaa hätäpalveluita",
       "item6": "Jaa yksityisiä tietoja muille käyttäjille",
       "item7": "Arvioi tai pisteytä itsemurha- tai itsensä vahingoittamisriskiä",
-      "item8": "Viesti asiakkaille terapeutin puolesta"
+      "item8": "Viesti asiakkaille terapeutin puolesta",
+      "item9": "Säilytä muistitietoja sinusta, jos kytket tekoälyn muistin pois Asetukset-kohdassa"
     },
     "section5": {
       "title": "Ihmisvalvonta",
@@ -1034,7 +1065,7 @@
       "bullet2": "<1>Kaksivaiheinen todennus (TOTP):</1> Saatavilla joka tilille profiilisivun turvallisuusosiosta. Vahvasti suositeltu kaikille tileille, joissa on asiakastietoja.",
       "bullet3": "<1>Ei anonyymejä rekisteröitymisiä.</1> Sähköposti ja salasana, tai Google-kirjautuminen.",
       "bullet4": "<1>Istunnon hallinta:</1> Voit kirjautua ulos kaikista muista laitteista milloin tahansa profiilisivusi turvallisuusosiosta.",
-      "bullet5": "<1>Jakaminen terapeutin kanssa:</1> Kaikki kirjoittamasi on yksityistä sinulle, kunnes yhdistät terapeutin. Kun hyväksyt terapeutin, tilannekatsauksesi tulevat näkyviin hänelle, jotta hänellä on konteksti alusta alkaen. Päiväkirjamerkinnät ja pohdinnat pysyvät yksityisinä, ellet jaa niitä yksitellen, ja yhteyden lopettaminen pysäyttää jakamisen.",
+      "bullet5": "<1>Jakaminen terapeutin kanssa:</1> Kaikki kirjoittamasi on yksityistä, kunnes päätät jakaa sen. Kun olet yhdistänyt terapeutin, kysymme, mitä hän saa nähdä, eikä mitään jaeta ennen kuin vastaat. Voit muuttaa tätä milloin tahansa Tietosuoja-kohdassa, pitää yksittäisiä merkintöjä yksityisinä ja lopettaa kaiken jakamisen päättämällä yhteyden. Jos jokin kirjoittamasi viittaa siihen, että saatat olla vaarassa, terapeuttisi voi saada turvallisuushälytyksen.",
       "bullet6": "<1>Passiivisten tilien säilytys:</1> Tilit, jotka ovat passiivisia 24 kuukautta, poistetaan pehmeästi 30 päivän siirtymäajalla ennen pysyvää poistoa. Asiakkaille lähetetään sähköpostia ennen molempia vaiheita."
     },
     "section7": {
@@ -1044,7 +1075,8 @@
     "section8": {
       "title": "Mitä emme koskaan tee",
       "bullet1": "Emme myy tai vuokraa mitään henkilötietoja.",
-      "bullet3": "Emme jaa tietoja mainostajien tai analytiikkapalveluntarjoajien kanssa, jotka rakentavat käyttäjäprofiileja."
+      "bullet3": "Emme jaa tietoja mainostajien tai analytiikkapalveluntarjoajien kanssa, jotka rakentavat käyttäjäprofiileja.",
+      "bullet2": "Theralink ei käytä mielenterveyteen liittyvää sisältöä (pohdinnat, päiväkirjat, keskustelut) tekoälymallien kouluttamiseen. Tekoälyyhteytemme tarjoava Lovable ilmoittaa, että sen sopimukset kieltävät tekoälypalvelujen tarjoajia käyttämästä sitä koulutukseen tai säilyttämästä sitä."
     },
     "section9": {
       "title": "Oikeutesi",
@@ -1071,7 +1103,23 @@
       "row2Purpose": "Transaktio- ja todennussähköpostien toimitus",
       "row2Region": "EU / Yhdysvallat (vakiosopimuslausekkeet käytössä)",
       "row3Name": "Stripe",
-      "row3Region": "EU / Yhdysvallat (vakiosopimuslausekkeet käytössä)"
+      "row3Region": "EU / Yhdysvallat (vakiosopimuslausekkeet käytössä)",
+      "row3Purpose": "Tilausten ja terapiaistuntojen maksut, mukaan lukien maksajan sähköpostiosoite",
+      "row4Name": "Lovable AI Gateway (Google Gemini ja OpenAI)",
+      "row4Purpose": "Tekoälyn vastaukset, pohdinnat ja istuntoyhteenvedot sekä puheen muuntaminen tekstiksi",
+      "row4Region": "EU / USA",
+      "row8Region": "EU / USA",
+      "row5Name": "Whereby",
+      "row5Purpose": "Videoistunnot",
+      "row5Region": "ETA",
+      "row6Name": "Zoom ja Google Kalenteri",
+      "row6Purpose": "Vain jos terapeutti yhdistää ne: istunnon aika ja varauksen viesti",
+      "row6Region": "USA",
+      "row7Region": "USA",
+      "row7Name": "ElevenLabs",
+      "row7Purpose": "Oppituntien lukeminen ääneen. Saa vain oppitunnin tekstin",
+      "row8Name": "Google",
+      "row8Purpose": "Google-kirjautuminen, jos valitset sen, sekä sovelluksen lataamat fontit"
     },
     "section11": {
       "title": "Jos jokin menee pieleen",
@@ -1101,6 +1149,14 @@
   "legalPage": {
     "dangerLead": "Oletko vaarassa juuri nyt?",
     "dangerLink": "Hae apua nyt",
-    "privacy": "Tietosuojakäytäntö"
+    "privacy": "Tietosuojakäytäntö",
+    "back": "Takaisin",
+    "trust": "Luottamuskeskus",
+    "crumb": "Oikeudelliset tiedot",
+    "kicker": "Oikeudelliset tiedot",
+    "onThisPage": "Tällä sivulla",
+    "questions": "Kysyttävää?",
+    "alsoSee": "Katso myös:",
+    "terms": "Käyttöehdot"
   }
 }

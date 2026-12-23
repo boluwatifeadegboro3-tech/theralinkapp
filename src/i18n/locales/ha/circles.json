@@ -59,21 +59,21 @@
   },
   "circlesPage": {
     "title": "Circles na Takwarori",
-    "subtitle": "Zaman tallafin ƴan ƴuwa da aka kula dasu. Babu saƙon sirri. Iyakoki masu aminci.",
-    "pagePurpose": "Bincika gogewa kama da naka a cikin ƴan ƴuwa ƴan kaɗan, da aka kula dasu.",
+    "subtitle": "Zaman tallafin ƴan ƙuwa da aka kula dasu. Babu saƙon sirri. Iyakoki masu aminci.",
+    "pagePurpose": "Bincika gogewa kama da naka a cikin ƴan ƙuwa ƴan kaɗan, da aka kula dasu.",
     "explainer": "Circles sune zaman rukuni kai-tsaye wanda mai kulawa yake jagoranta. Mai kulawa da aka horar yana fara da jagoranta kowane taro. Za ka ga hanyar shiga sa'an nan kai memba ne.",
     "riskFlagNotice": "An iyakance samun damar shiga circles na wani lokaci. Don Allah ziyarci <link>shafin Nemi Taimako</link>.",
     "couldNotLoadCircles": "Ba mu iya loda circles a yanzu ba. Haɗin internet naka ko namu na iya samun matsala.",
-    "noCirclesAvailable": "Babu circles da suke buɗe don shiga a yanzu. Duba kuma nan ba da jimawa.",
+    "noCirclesAvailable": "Babu circle da ke buɗe yanzu. Ana buɗe sababbi akai-akai, don haka ka sake dubawa nan ba da daɗewa ba.",
     "tryAgain": "Sake gwadawa",
     "allSessionsFull": "Dukkan zamuna sun cika",
-    "allCirclesFullNotice": "Dukkan circles na wannan batu sun cika a yanzu. Shiga jerin jira don a sanar da kai lokacin da wuri ya buɗe ko an ƴara sabon circle.",
+    "allCirclesFullNotice": "Dukkan circles na wannan batu sun cika a yanzu. Shiga jerin jira don a sanar da kai lokacin da wuri ya buɗe ko an ƙara sabon circle.",
     "anotherCircle": "wani circle",
     "premiumGate": {
       "title": "Circles na Takwarori Fasalin Premium ne",
       "description": "Haɗu da wasu akan tafiya kamanta da naka a cikin zaman rukuni mai aminci, da aka kula dasu.",
       "features": [
-        "Ƴungiyoyin tallafi 11 bisa batu",
+        "Ƙungiyoyin tallafi 11 bisa batu",
         "Zaman kai tsaye na mako-mako",
         "Kulawa ta ƙwararru",
         "Tsare-tsaren shirin da aka tsara"
@@ -99,9 +99,40 @@
       "welcomeToCircleDesc": "Yanzu kai memba ne mai aiki. Duba jadawalin don zamuna masu zuwa.",
       "inviteDeclinedTitle": "An ƙi gayyata",
       "inviteDeclinedDesc": "An cire ka daga jerin jira.",
-      "reportSubmittedTitle": "An miƴa rahoto",
+      "reportSubmittedTitle": "An miƙa rahoto",
       "reportSubmittedDesc": "Na gode da taimakawa kiyaye al'ummar mu cikin aminci."
-    }
+    },
+    "back": "Koma baya",
+    "heroA": "Ba kai",
+    "heroB": "kaɗai ba ne.",
+    "heroSub": "Ƙananan ƙungiyoyi, ƙarƙashin jagorancin mai kulawa da ya sami horo.",
+    "noneJoined": "Ba ka shiga wani circle ba tukuna.",
+    "howItWorks": "Yadda circles ke aiki",
+    "how": [
+      {
+        "title": "Shiga circle",
+        "body": "Ƙaramar ƙungiya mai irin wannan yanayi."
+      },
+      {
+        "title": "Ku haɗu kai tsaye",
+        "body": "Mai kulawa ne ke fara kowane zama kuma yake jagorantarsa."
+      },
+      {
+        "title": "Raba abin da kake so kawai",
+        "body": "Saurare kawai ya isa koyaushe."
+      }
+    ],
+    "yourCircle": "Circle ɗinka",
+    "findACircle": "Nemo circle",
+    "topicFilter": "Batutuwa",
+    "allTopics": "Duka",
+    "zoneYours": "Lokutan bisa agogon yankinka ne.",
+    "zoneOther": "Lokutan bisa agogon {{zone}} ne.",
+    "weekly": "Ana haɗuwa kowane mako",
+    "whatYouCover": "Abin da za ku tattauna",
+    "youreIn": "Ka shiga",
+    "tryAnotherTime": "Gwada wani lokaci",
+    "reportProblem": "Kai rahoton matsala"
   },
   "days": {
     "sunday": "Lahadi",
@@ -121,7 +152,8 @@
       "Babu neman kuɗi, shara, ko neman mutane zuwa wata dandali.",
       "Bi tsarin zaman da iyakokin lokaci.",
       "Girmama sirri. kada ka raba bayanan sirri."
-    ]
+    ],
+    "summary": "Dokoki {{n}} da kowane memba ya amince da su"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Tsarin Zaman: {{title}}",
@@ -153,26 +185,29 @@
     "selectIssueTypePlaceholder": "Zaɓi nau'in matsala",
     "issueHarassment": "Cin Zarafi",
     "issueInappropriateContent": "Abun Ciki Mara Dacewa",
-    "issueCrisisBehavior": "Halin matsala / magana ta cutar kai",
+    "issueCrisisBehavior": "Halin matsala mai tsanani / maganar cutar kai",
     "issueMedicalAdvice": "Shawarar likitanci mai haɗari ko mara cancanta",
     "issueRuleViolation": "Keta doka ko iyaka",
     "issueSpam": "Shara",
     "issueOther": "Wani",
-    "additionalNotesLabel": "Ƴarin Bayanai (Na Zaɓi)",
-    "additionalNotesPlaceholder": "Bayar da duk wani ƴarin bayani...",
-    "submitReport": "Miƴa Rahoto",
-    "onWaitlist": "A Jerin Jira",
+    "additionalNotesLabel": "Ƙarin Bayanai (Na Zaɓi)",
+    "additionalNotesPlaceholder": "Bayar da duk wani ƙarin bayani...",
+    "submitReport": "Miƙa Rahoto",
+    "onWaitlist": "A jerin jira",
     "fullTryAnother": "Cike. gwada wani zaman",
     "joinWaitlist": "Shiga Jerin Jira",
     "join": "Shiga"
   },
   "myCirclesSection": {
-    "heading": "Circle Na",
+    "heading": "Circle ɗinka",
     "activeMember": "Memba Mai Aiki",
     "scheduleTBC": "Jadawali Ba a Tantance Ba Tukuna",
     "dayPlural": "{{day}} daban-daban",
     "joinSession": "Shiga Zaman",
-    "noLinkYet": "Babu hanyar haɗi tukuna",
-    "leave": "Bar"
+    "noLinkYet": "Hanyar shiga ba ta shirya ba tukuna",
+    "leave": "Bar",
+    "nextSession": "Zama na gaba: {{when}}",
+    "people_one": "Mutum {{count}}",
+    "people_other": "Mutane {{count}}"
   }
 }

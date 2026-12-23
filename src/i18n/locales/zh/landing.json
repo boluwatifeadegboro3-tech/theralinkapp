@@ -92,7 +92,20 @@
   "founder": {
     "title": "我为什么创建 Theralink",
     "text": "在看到治疗工作在治疗室之外发生得如此之多后，我创建了 Theralink。我的目标很简单：帮助治疗师在不增加工作量的情况下支持会话之间的客户。",
-    "attribution": "Sam Tife，创始人"
+    "attribution": "Sam Tife，创始人",
+    "thisWeek": "本周",
+    "failed": "无法加载本周数据。请尝试刷新。",
+    "refunds": "已退款 {{count}} 笔",
+    "sessionsPaid": "{{count}} 次付费会话",
+    "newClients": "新客户",
+    "newTherapists": "新治疗师",
+    "active": "活跃人数",
+    "connections": "建立的连接",
+    "sessions": "已预约会话",
+    "paid": "通过 Theralink 支付的金额",
+    "failedPayments": "{{count}} 笔银行卡结账在一天多以前发起，但从未付款。",
+    "justHappened": "刚刚发生",
+    "quiet": "本周暂无新动态。"
   },
   "nav": {
     "howItWorks": "使用方式",
@@ -155,7 +168,7 @@
     },
     "q6": {
       "question": "Theralink 是危机服务吗？",
-      "answer": "不是。Theralink 在疗程之间为客户提供支持，但不能替代治疗或紧急护理。如果您或您的客户正处于危机中，请使用<help>当地紧急资源</help>。"
+      "answer": "不能。Theralink 在两次会话之间为客户提供支持，但不能替代治疗或紧急护理，也没有人监看客户所写的内容。如果已连接的客户使用了危机相关的言语，您会收到一条提示，但这并非实时警报。如果您或客户正处于危机中，请使用<help>当地的紧急资源</help>。"
     },
     "client": {
       "subheading": "在你开始之前，你可能想知道的一切。",
@@ -165,19 +178,19 @@
       },
       "q2": {
         "question": "真的是免费的吗?",
-        "answer": "是的。Theralink 对你来说是免费的——为平台付费的是治疗师,而不是客户。"
+        "answer": "是的。Theralink 中的一切都是免费的，其中包括 AI 伙伴 Thera 每天最多 100 条回复。如果你想要更多，可以选择 Thera Plus：每月 £4.99，每天最多 1,000 条。治疗师可能会对其会话收费。"
       },
       "q3": {
         "question": "我的信息是私密的吗?",
-        "answer": "你的签到记录和日记条目默认是加密且私密的。你可以选择与已连接的治疗师分享（或不分享）什么内容。阅读我们完整的<privacy>隐私政策</privacy>了解详情。"
+        "answer": "你的签到和日记都经过加密。如果你连接了治疗师，他们能看到你的活动，而你可以关闭任何想保持私密的内容。详情请阅读完整的<privacy>隐私政策</privacy>。"
       },
       "q4": {
         "question": "我可以与自己的治疗师建立连接吗?",
-        "answer": "如果你的治疗师使用 Theralink,你们可以连接账户,这样他们就能看到你选择分享的内容。如果没有,你仍然可以完全独立地使用 Theralink。"
+        "answer": "如果你的治疗师使用 Theralink，你们可以连接账户，让他们看到你的签到、书写和练习。你可以关闭任何想保持私密的内容。如果没有，你仍然可以完全独立使用 Theralink。"
       },
       "q5": {
         "question": "如果我现在就需要找人倾诉怎么办?",
-        "answer": "Theralink 不是危机服务。如果你或他人正处于紧急危险中,请使用<help>当地紧急资源</help>——Theralink 可以帮助你找到你所在国家的相应资源。"
+        "answer": "Theralink 不是危机服务，也没有人对其进行监看。如果你或其他人面临紧迫危险，请使用<help>当地的紧急资源</help>。Theralink 可以帮你查找你所在国家/地区的资源。"
       },
       "q6": {
         "question": "我可以删除我的数据吗?",
@@ -396,20 +409,20 @@
     "quote": "“如果你有治疗师，可以与他们连接；如果没有，也完全没关系。”",
     "bullets": {
       "daysStopBlurring": {
-        "title": "日子不再模糊成一片",
-        "body": "情绪涌起的那一刻，就能私密签到，看清究竟发生了什么。"
+        "title": "应对真实时刻的实用工具",
+        "body": "源自 CBT、ACT 和 DBT 的引导练习，帮助应对焦虑、不堪重负、情绪低落和压力。"
       },
       "noticePatterns": {
-        "title": "你开始察觉自己的规律",
-        "body": "什么让艰难的日子更艰难，什么又真正地、悄悄地有帮助。"
+        "title": "引导式课程与资源",
+        "body": "结构化的课程和阅读材料，按你自己的节奏一步步培养技能。"
       },
       "hardMomentsSomewhere": {
         "title": "艰难的时刻有处可去",
         "body": "针对情绪螺旋、不堪重负、愤怒、悲伤、麻木或需要扎根时刻的小型引导式练习。"
       },
       "notAlone": {
-        "title": "你不是一个人在面对",
-        "body": "Thera 会记住你告诉过它的事，你永远不必重新解释，也不用从零开始。"
+        "title": "需要时可获得专业支持",
+        "body": "寻找治疗师，或连接你正在看的那一位，让照护在两次会话之间持续下去。"
       },
       "startToFeelBetter": {
         "title": "你开始感觉好一些",
@@ -463,16 +476,49 @@
       "terms": "使用条款"
     },
     "questionsPrefix": "对隐私或安全有疑问？请发邮件至",
-    "disclaimer": "本页面由 Theralink 团队维护，用于解答关于本平台的常见安全与隐私问题。它描述的是我们自身的实践，并非独立认证或审计结果。"
+    "disclaimer": "本页面由 Theralink 团队维护，用于解答关于本平台的常见安全与隐私问题。它描述的是我们自身的实践，并非独立认证或审计结果。",
+    "emailUs": "给我们发邮件",
+    "promises": {
+      "encrypted": "传输中和存储时均加密",
+      "noTraining": "绝不用于训练 AI",
+      "youChoose": "由你决定谁能看到",
+      "delete": "随时可删除"
+    },
+    "learn": {
+      "security": {
+        "title": "安全与隐私",
+        "body": "你的数据如何受到保护。"
+      },
+      "clinical": {
+        "title": "临床依据",
+        "body": "这些工具背后的研究。"
+      },
+      "ai": {
+        "title": "AI 如何被使用",
+        "body": "它做什么，以及绝不做什么。"
+      },
+      "compliance": {
+        "title": "隐私与合规",
+        "body": "GDPR 及各地区细则。"
+      }
+    },
+    "kicker": "信任中心",
+    "title1": "你的隐私，",
+    "title2": "用大白话讲清楚。",
+    "subtitle": "我们如何保护你分享的最私人的内容。",
+    "learnTitle": "了解更多",
+    "docsTitle": "文件",
+    "askTitle": "对你的数据有疑问？",
+    "askBody": "给我们发邮件，我们会回复你。"
   },
   "editorialHero": {
     "sectionHeading": "现代心理健康服务的操作系统",
     "audienceAriaLabel": "选择身份，点击标签切换",
     "audienceTherapist": "我是治疗师",
     "audienceClient": "我想改善我的身心健康",
-    "headlineClient": "了解你的<1>身心健康</1>。",
+    "headlineClient": "心理健康支持，<1>触手可及</1>。",
     "headlineTherapist": "<1>支持</1>你的来访者。<2>简化</2>你的工作。<3>拓展</3>你的影响力。",
-    "sublineClient": "追踪你的情绪状态，了解影响身心健康的因素，并采取切实的行动，让自己感觉更好。",
+    "sublineClient": "实用的治疗工具、引导式课程、自助资源和专业支持渠道，汇集在一个私密的地方。",
     "sublineTherapist": "在疗程之间与来访者保持联系，减少行政事务，让新来访者更容易找到你。",
     "ctaTherapist": "创建治疗师账户 →",
     "ctaClient": "开始我的身心健康之旅 →",
@@ -480,7 +526,9 @@
     "signInToAccount": "登录你的账户",
     "trustPrivate": "私密且安全",
     "trustFree": "免费，无需信用卡",
-    "trustAvailable": "全球可用"
+    "trustAvailable": "全球可用",
+    "chooseOne": "选一个开始",
+    "audienceOrganisation": "机构"
   },
   "organisationsPage": {
     "metaTitle": "面向机构的 Theralink",
@@ -543,7 +591,53 @@
     "finalHeading": "将 Theralink 带入您的机构",
     "finalBody": "Theralink 不是紧急服务。成员始终会看到当地的紧急求助途径。",
     "v2": {
-      "step2Title": "邀请您的成员"
+      "step2Title": "邀请您的成员",
+      "privacyLabel": "隐私",
+      "howLabel": "运作方式",
+      "priceLabel": "价格",
+      "privacyLink": "安全与隐私概述",
+      "ctaJoin": "我有邀请码",
+      "whoUniversities": "高校",
+      "whoWorkplaces": "职场",
+      "whoPublic": "NHS 和公共部门",
+      "getMomentTitle": "当下的帮助",
+      "getMomentBody": "陪你度过最艰难几分钟的引导步骤。",
+      "getTrendsTitle": "团队趋势",
+      "getTrendsBody": "仅显示总数。小型群体会隐藏。",
+      "getCareTitle": "真正的照护",
+      "getCareBody": "通往持证治疗师的途径。",
+      "getSeatsTitle": "简单的席位管理",
+      "getSeatsBody": "用邀请码邀请。可随时增加席位。",
+      "step1Title": "设置",
+      "step1Body": "名称、类型和席位。约 2 分钟。",
+      "step2Body": "分享一个邀请码。每个人私下加入。",
+      "step3Title": "了解什么有帮助",
+      "step3Body": "每周的团队趋势，绝不显示个人记录。",
+      "privacy1": "管理层只能看到总数，绝看不到记录",
+      "privacy2": "加密保存。绝不用于训练 AI。",
+      "privacy3": "数据处理协议和数据保护影响评估（DPIA）均已备妥",
+      "navLabel": "主导航",
+      "signIn": "登录",
+      "headingA": "身心健康支持，",
+      "headingB": "让您的成员真正用得上。",
+      "trust": "几分钟即可就绪 · 每月 £99 起 · 随时取消",
+      "whoTitle": "专为",
+      "whoAccent": "您的社群打造",
+      "getLabel": "您将获得",
+      "getTitle": "一切尽在",
+      "getAccent": "一个私密之处",
+      "howTitle": "上线",
+      "howAccent": "就在今天",
+      "priceUnit": "10 人每月",
+      "priceMore": "最多 250 人，每人 £5.20 起。更大的团队每人 £5.50。",
+      "seePlans": "查看所有套餐",
+      "privacyTitle": "他们的身心健康状况，",
+      "privacyAccent": "只属于他们自己。",
+      "finalA": "让 Theralink 走进",
+      "finalB": "您的机构",
+      "notEmergency": "Theralink 不是紧急服务。成员随时可以看到当地的危机热线。",
+      "sub": "艰难时刻的快速帮助、日常工具，以及通往真正照护的途径。您看到的是团队趋势，绝不会看到任何人的记录。",
+      "whoLabel": "适用对象"
     }
   },
   "photoShowcase": {
@@ -590,9 +684,136 @@
     "forTherapists": "我是治疗师",
     "forOrganisations": "面向机构",
     "orgsTitle": "面向机构",
-    "endTitle": "你不必"
+    "endTitle": "你不必",
+    "therapistsTitle": "治疗师专区",
+    "howItWorks": "运作方式",
+    "hw4Title": "和 Thera 说说看",
+    "p1": "加密保存。绝不用于训练 AI。",
+    "tileAnxiety": "焦虑",
+    "tileSleep": "睡眠",
+    "tileLowMood": "情绪低落",
+    "tileStress": "压力",
+    "p2": "由你决定谁能看到。",
+    "p3": "随时可删除。",
+    "forMe": "适合我",
+    "chooseOne": "选一个开始",
+    "title1": "心理健康支持，",
+    "title2": "触手可及。",
+    "subtitle": "为了凌晨 2 点的思绪打转、周日的莫名恐慌，以及那些说不清道不明的日子。两分钟内获得帮助，学会能一直陪伴你的技能。",
+    "startFree": "免费开始",
+    "mind1": "无论你正承受着",
+    "mind2": "什么。",
+    "crisisLead": "现在就需要帮助？",
+    "crisisLink": "获取危机支持",
+    "private1": "你的想法属于你。",
+    "private2": "毋庸置疑。",
+    "protect": "我们如何保护你",
+    "therapistsBody": "了解客户在两次会话之间的状态。",
+    "orgsBody": "为员工和学生提供切实的支持。",
+    "seeMore": "查看更多",
+    "endTitle2": "独自承受。",
+    "w1Short": "应对惊恐、思绪打转、愤怒或失眠之夜的实用步骤。",
+    "w2Short": "一次 30 秒的签到，外加一个围绕你想改善之处设计的步骤。",
+    "w3Short": "他们发送练习，且只能看到你选择分享的内容。",
+    "freeSmall": "无需银行卡。没有广告。",
+    "hw4BodyCbt": "Thera 是了解你所做选择的 AI 伙伴。它帮你想清楚该说什么、接下来做什么，以及哪个 CBT、ACT 或 DBT 练习适合你。",
+    "endFree": "对你免费。不是试用。",
+    "whatLeadSteps": "贴近现实生活、帮你感觉好一些的步骤，无论是分手、焦虑、压力，还是你正在经历的任何事。可以单独使用，也可以配合治疗。",
+    "w1When": "在艰难时刻",
+    "w1Title": "两分钟就能用上的帮助",
+    "w2When": "日常",
+    "w2Title": "一个为今天挑选的小步骤",
+    "w3When": "和你的治疗师一起",
+    "w3Title": "两次会话之间保持联系",
+    "hw1Title": "告诉它发生了什么",
+    "hw1Body": "选择你正在面对的事，从分手到倦怠，或用自己的话写下来。之后的一切都围绕它展开。",
+    "hw5Title": "看看什么真正有帮助",
+    "hw5Body": "一次 30 秒的签到。几周下来，你会用自己的话看到什么让你振作、什么会触发你。",
+    "hw6Title": "请你的治疗师加入",
+    "hw6Body": "如果你有治疗师，邀请他们。他们能看到你选择分享的内容、给你发送练习，并从你当下的真实状态开始每次会话。",
+    "eyebrow": "一款免费、私密的心理健康应用",
+    "subtitleClear": "Theralink 帮你照顾自己的内心：艰难时刻两分钟的帮助，每天一个小步骤；如果你有治疗师，还能在两次会话之间保持联系。",
+    "what1": "Theralink",
+    "what2": "能帮你做什么。",
+    "hwTitle1": "从一个艰难时刻",
+    "hwTitle2": "到更好的一周。",
+    "hwLead": "下面一步步说明你使用 Theralink 时会发生什么。"
   },
   "therapistLanding": {
-    "trust1": "私密且安全"
+    "trust1": "私密且安全",
+    "f2Title": "被人找到",
+    "f2Body": "寻求帮助的人可以找到您。",
+    "title1": "他们这一周过得如何，",
+    "title2": "落座之前您就知道。",
+    "get1": "行政事务更少，",
+    "get2": "而不是更多。",
+    "w2When": "两次会话之间",
+    "trustLink": "信任中心",
+    "p1": "加密保存。绝不用于训练 AI。",
+    "pc1Title": "走进会话前就已心中有数",
+    "pc1Body": "为您总结他们这一周。无需再花时间补叙。",
+    "pc2Title": "设置一次即可",
+    "pc2Body": "发送一项练习。提醒由 Theralink 来做，无需您操心。",
+    "f1Title": "一处搞定，不用五处",
+    "f1Body": "笔记、会话、消息。",
+    "f3Title": "提醒自动代您发送",
+    "f3Body": "减少缺席的会话。",
+    "f4Title": "默认安全",
+    "f4Body": "加密保存。符合 GDPR 要求。",
+    "p2": "AI 只做总结。它从不诊断，也从不做决定。",
+    "p3": "你只能看到来访者选择分享的内容。",
+    "subtitle": "客户在两次会话之间签到。您会收到一份两分钟即可读完的摘要。无需您额外填写任何内容。",
+    "create": "创建免费账户",
+    "trust2": "免费起步",
+    "trust3": "全球可用",
+    "trustTitle1": "您的专业判断。",
+    "trustTitle2": "我们的安全保障。",
+    "selfTitle": "您自己也需要支持吗？",
+    "selfBody": "Theralink 适合每一个人。",
+    "orgsBody": "团体执业机构和诊所。",
+    "endTitle1": "把时间花在治疗上，",
+    "endTitle2": "而不是文书上。",
+    "endNote": "免费起步 · 无需银行卡",
+    "planFree": "免费版",
+    "perMonth": "每月",
+    "w1When": "您的执业",
+    "what1": "Theralink",
+    "w1Title": "一切尽在一处",
+    "w1Body": "会话笔记、治疗计划、视频会话、您的日历，以及在会话预约前收取的款项。",
+    "w2Title": "看到整整一周，而不只是那一小时",
+    "hw3Title": "看到整整一周，而不只是那一小时",
+    "w2Body": "客户签到并完成您发送的练习。每次会话前，您阅读一份根据他们分享内容撰写的简短简报。",
+    "w3When": "您的客户",
+    "w3Title": "对他们免费，加入简单",
+    "w3Body": "导入名单或发送一个链接。他们用任何手机即可加入，永远无需为 Theralink 付费。",
+    "hw1Title": "约五分钟完成设置",
+    "hw1Body": "您的资料、会话费用和可预约时间。无需安装任何东西。",
+    "hw2Title": "把您的客户带过来",
+    "hw2Body": "从电子表格导入名单或发送一个链接。客户用任何手机即可加入，且无需任何费用。",
+    "hw3Body": "客户签到并完成您发送的练习。Theralink 会提醒他们，您无需追着催。",
+    "hw4Title": "每次会话前读一份简报",
+    "hw4Body": "安全优先、此前会话需要延续的内容、发生了哪些变化、他们想提出什么，以及计划进展到哪里。",
+    "hw5Title": "在一处完成会话",
+    "hw5Body": "视频、通话旁的笔记、治疗计划和目标。无需在五个工具之间来回切换。",
+    "hw6Title": "见面前就收款",
+    "hw6Body": "客户在预约时付款，款项进入您自己的账户。缺席更少，也不用追发票。",
+    "planFreeBody": "最多 3 位客户，包含全部功能。无需银行卡。",
+    "planStarter": "Starter",
+    "planStarterBody": "最多 10 位客户。",
+    "planPro": "Pro",
+    "planProBody": "客户数量不限。",
+    "eyebrow": "治疗师执业管理软件",
+    "subtitleClear": "Theralink 让您在此管理执业，并在两次会话之间与客户保持联系：笔记、计划、视频会话和收款集于一处，见面前还有每位客户的简短简报。",
+    "what2": "能为您做什么。",
+    "whatLead": "一套系统处理治疗之外的工作，外加一款供客户使用的免费应用，让您看到两次会话之间的这一周。",
+    "whatNote": "最多三位客户免费。临床决定始终由您做出。",
+    "hwTitle1": "从注册",
+    "hwTitle2": "到一场准备充分的会话。",
+    "hwLead": "了解使用 Theralink 的样子：从第一天到客户到来前的几分钟。",
+    "priceTitle1": "价格简单。",
+    "priceTitle2": "您的客户免费使用。",
+    "priceClientsTitle": "Theralink 对客户免费",
+    "priceClientsBody": "您的客户加入、签到、完成您发送的练习或给您发消息都无需付费，您也绝不会因他们的使用而被收费。您的套餐是唯一费用。",
+    "priceLink": "查看各套餐包含的全部内容"
   }
 }

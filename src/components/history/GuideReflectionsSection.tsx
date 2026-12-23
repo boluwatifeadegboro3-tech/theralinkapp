@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { dateLanguage } from '@/lib/dateFormat';
 
 interface Answer { question: string; answer: string }
 interface Entry { guide_title?: string; answers?: Answer[] }
@@ -41,7 +42,7 @@ export function GuideReflectionsSection() {
               <div className="flex items-baseline justify-between gap-3">
                 <p className="font-medium text-foreground">{e.guide_title || 'Guide'}</p>
                 <time className="text-xs text-muted-foreground" dateTime={row.created_at}>
-                  {new Date(row.created_at).toLocaleDateString()}
+                  {new Date(row.created_at).toLocaleDateString(dateLanguage())}
                 </time>
               </div>
               <dl className="mt-2 space-y-2 text-sm">

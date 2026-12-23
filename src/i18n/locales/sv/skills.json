@@ -95,7 +95,12 @@
       "social": "Människor"
     },
     "noMatch": "Ingen övning matchar det ännu.",
-    "clearSearch": "Rensa sökning"
+    "clearSearch": "Rensa sökning",
+    "start": "Börja",
+    "progressOf": "{{count}} av {{total}}",
+    "minutes": "{{count}} min",
+    "learned": "Inlärd",
+    "practiseToday": "Öva i dag"
   },
   "toasts": {
     "practiceLoggedTitle": "Övning loggad!",

@@ -7,6 +7,7 @@ import { Progress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
 import { THERAPIST_PRICING } from '@/lib/therapistSubscription';
+import { dateLanguage } from '@/lib/dateFormat';
 
 interface TherapistSubscriptionCardProps {
   compact?: boolean;
@@ -107,9 +108,9 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
         {isPaid && (
           <p className="mt-1 text-[13px] opacity-85">
             {status.pilotUntil
-              ? t('therapistSubscriptionCard.pilotUntil', 'Free as part of the Theralink pilot until {{date}}. You will not be charged.', { date: new Date(status.pilotUntil).toLocaleDateString() })
+              ? t('therapistSubscriptionCard.pilotUntil', 'Free as part of the Theralink pilot until {{date}}. You will not be charged.', { date: new Date(status.pilotUntil).toLocaleDateString(dateLanguage()) })
               : status.subscriptionEnd
-                ? t('therapistSubscriptionCard.renews', { date: new Date(status.subscriptionEnd).toLocaleDateString() })
+                ? t('therapistSubscriptionCard.renews', { date: new Date(status.subscriptionEnd).toLocaleDateString(dateLanguage()) })
                 : t('therapistSubscriptionCard.activeSubscription')}
           </p>
         )}

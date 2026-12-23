@@ -95,7 +95,9 @@
   "adminHeader": {
     "brand": "Theralink",
     "roleLabel": "ผู้ดูแลระบบ",
-    "dashboard": "แดชบอร์ด"
+    "dashboard": "แดชบอร์ด",
+    "refreshAriaLabel": "รีเฟรช",
+    "back": "ย้อนกลับ"
   },
   "statsGrid": {
     "totalUsers": "ผู้ใช้ทั้งหมด",
@@ -127,7 +129,13 @@
     "activeFlag": "การแจ้งเตือนที่ใช้งานอยู่",
     "user": "ผู้ใช้",
     "resolve": "จัดการ",
-    "noFlags": "ไม่พบการแจ้งเตือนความเสี่ยง"
+    "noFlags": "ไม่พบการแจ้งเตือนความเสี่ยง",
+    "countsOnlyDescription": "แสดงเฉพาะจำนวน ไม่มีบุคคลคอยเฝ้าดู Theralink จึงไม่แสดงสัญญาณแจ้งเตือนรายรายการไว้ที่นี่ นักบำบัดที่เชื่อมต่อแล้วจะเห็นสัญญาณแจ้งเตือนของผู้รับบริการของตน",
+    "last7Days": "7 วันล่าสุด",
+    "last30Days": "30 วันล่าสุด",
+    "bySourceCaption": "สัญญาณแจ้งเตือนใน 30 วันล่าสุด แยกตามแหล่งที่มา",
+    "source": "แหล่งที่มา",
+    "count": "จำนวน"
   },
   "userCard": {
     "noNickname": "ไม่มีชื่อเล่น",
@@ -183,7 +191,13 @@
     "toastUserSuspended_one": "ระงับผู้ใช้เป็นเวลา {{count}} วัน",
     "toastUserSuspended_other": "ระงับผู้ใช้เป็นเวลา {{count}} วัน",
     "toastModerationCleared": "ล้างการกำกับดูแลแล้ว",
-    "caseloadActiveClients": "ผู้รับบริการที่ดูแลอยู่"
+    "caseloadActiveClients": "ผู้รับบริการที่ดูแลอยู่",
+    "roleSelectAriaLabel": "บทบาท",
+    "viewCaseload": "ดูรายชื่อผู้รับบริการ",
+    "caseloadLoading": "กำลังโหลดสรุปผู้รับบริการ...",
+    "caseloadOpenRiskFlags": "สัญญาณความเสี่ยงที่ยังเปิดอยู่",
+    "caseloadQuiet7d": "เงียบไป 7 วันขึ้นไป",
+    "caseloadQuiet14d": "เงียบไป 14 วันขึ้นไป"
   },
   "applicationFullDetail": {
     "preparingLinks": "กำลังเตรียมลิงก์ที่ปลอดภัย…",
@@ -295,7 +309,15 @@
     "heading": "ความคิดเห็นของผู้ใช้ ({{count}})",
     "noFeedback": "ยังไม่มีการส่งความคิดเห็น",
     "from": "จาก: {{email}}",
-    "page": "หน้า: {{url}}"
+    "page": "หน้า: {{url}}",
+    "typeHelpfulness": "ความเป็นประโยชน์",
+    "typeProgramme": "ความคิดเห็นเรื่องโปรแกรม",
+    "typeTool": "ความคิดเห็นเรื่องเครื่องมือ",
+    "typeNote": "ข้อเสนอแนะเพื่อปรับปรุง",
+    "typeMoment": "ความคิดเห็นเรื่องโมเมนต์",
+    "typeCheckin": "ความคิดเห็นเรื่องเช็กอิน",
+    "typeFocus": "ความคิดเห็นเรื่องสิ่งที่ให้ทำ",
+    "typeWeekly": "ความคิดเห็นประจำสัปดาห์"
   },
   "funnelAnalyticsDashboard": {
     "retry": "ลองใหม่",
@@ -314,7 +336,9 @@
     "outOf100Finished": "ใน 100 คน มีจำนวนนี้ที่ทำสำเร็จ",
     "stepByStep": "จุดที่คนออกไปในแต่ละขั้นตอน",
     "activityHeading": "กิจกรรมรายวัน",
-    "activityDescription": "จำนวนการดำเนินการสมัครสมาชิกที่เกิดขึ้นในแต่ละวันของช่วงเวลานี้"
+    "activityDescription": "จำนวนการดำเนินการสมัครสมาชิกที่เกิดขึ้นในแต่ละวันของช่วงเวลานี้",
+    "refreshAriaLabel": "รีเฟรช",
+    "dateRangeAriaLabel": "ช่วงวันที่"
   },
   "profileChangesTab": {
     "emptyValue": "—",
@@ -381,7 +405,8 @@
     "topCampaigns": "แคมเปญยอดนิยม",
     "utmCampaign": "utm_campaign",
     "signUps": "การสมัครสมาชิก",
-    "advancedToggle": "ขั้นสูง (รายละเอียดทางคลินิกและการมีส่วนร่วม)"
+    "advancedToggle": "ขั้นสูง (รายละเอียดทางคลินิกและการมีส่วนร่วม)",
+    "dateRangeAriaLabel": "ช่วงวันที่"
   },
   "userGrowthChart": {
     "chartLabelNewUsers": "ผู้ใช้ใหม่",
@@ -703,7 +728,12 @@
     "toastSessionApprovedTitle": "อนุมัติเซสชันแล้ว",
     "toastSessionApprovedDescription": "เซสชันได้รับการอนุมัติสำหรับการจ่ายเงินแล้ว",
     "toastSessionRejectedTitle": "ปฏิเสธเซสชันแล้ว",
-    "toastPayoutMarkedPaidTitle": "ทำเครื่องหมายการจ่ายเงินว่าเสร็จสมบูรณ์แล้ว"
+    "toastPayoutMarkedPaidTitle": "ทำเครื่องหมายการจ่ายเงินว่าเสร็จสมบูรณ์แล้ว",
+    "pauseAssignmentAria": "หยุดการมอบหมายชั่วคราว",
+    "resumeAssignmentAria": "กลับมาดำเนินการมอบหมายต่อ",
+    "terminateAssignmentAria": "ยุติการมอบหมาย",
+    "approveSessionAria": "อนุมัติเซสชัน",
+    "rejectSessionAria": "ปฏิเสธเซสชัน"
   },
   "therapistApplications": {
     "error": "ข้อผิดพลาด",
@@ -1084,7 +1114,46 @@
     "intake": "กระบวนการรับลูกค้า",
     "nav": {
       "profileChanges": "การเปลี่ยนแปลงโปรไฟล์",
-      "supportTickets": "ตั๋วสนับสนุน"
-    }
+      "supportTickets": "ตั๋วสนับสนุน",
+      "today": "วันนี้",
+      "overview": "ภาพรวม",
+      "growth": "การเติบโต",
+      "funnel": "เส้นทางการสมัคร",
+      "whoUses": "ใครใช้งาน",
+      "people": "ผู้คน",
+      "users": "ผู้ใช้",
+      "applications": "ใบสมัคร",
+      "verifications": "การตรวจสอบยืนยัน",
+      "pilot": "สิทธิ์ช่วงทดลองนำร่อง",
+      "waitlist": "รายชื่อรอ",
+      "earlyAccess": "การเข้าใช้ก่อนใคร",
+      "safety": "ความปลอดภัยและการช่วยเหลือ",
+      "riskFlags": "สัญญาณความเสี่ยง",
+      "feedback": "ความคิดเห็น",
+      "errors": "ข้อผิดพลาด",
+      "moderators": "ผู้ดูแลกลุ่ม",
+      "content": "เนื้อหา",
+      "circles": "กลุ่ม",
+      "tracks": "Track",
+      "agendas": "วาระการประชุม",
+      "listings": "รายการนักบำบัด",
+      "system": "ระบบ",
+      "featureSwitches": "สวิตช์ฟีเจอร์",
+      "access": "การเข้าถึงและคำเชิญ",
+      "settings": "เนื้อหาและการตั้งค่า"
+    },
+    "menuLabel": "หมวดของผู้ดูแลระบบ",
+    "todayTitle": "วันนี้",
+    "needsYou": "รอคุณดำเนินการ",
+    "comingBack": "ผู้คนกลับมาใช้อีกไหม",
+    "needs": {
+      "applications": "ใบสมัครที่รอตรวจ",
+      "verification": "ใบอนุญาตที่รอตรวจสอบ",
+      "supportTickets": "ตั๋วสนับสนุนที่เปิดอยู่",
+      "flags": "สัญญาณความเสี่ยงที่เปิดอยู่",
+      "errors": "ข้อผิดพลาดใหม่วันนี้",
+      "feedback": "ความคิดเห็นสัปดาห์นี้"
+    },
+    "allTime": "ยอดรวมตลอดเวลา"
   }
 }

@@ -89,7 +89,28 @@
     "section13Title": "13. Contact",
     "section13Intro": "Als u vragen heeft over dit beleid of uw gegevens:",
     "section13Email": "E-mail: <1>info@theralinkapp.me</1>",
-    "section13Location": "Locatie: Verenigd Koninkrijk"
+    "section13Location": "Locatie: Verenigd Koninkrijk",
+    "section8TherapistTitle": "Jouw therapeut",
+    "section8Ai": "AI-aanbieders, bereikt via de Lovable AI Gateway: Google (Gemini) en OpenAI. Zij ontvangen de delen van je check-ins, chats en andere notities die nodig zijn om een antwoord, reflectie of samenvatting te schrijven, en opnames wanneer je ervoor kiest te spreken. Theralink gebruikt je inhoud niet om AI te trainen, en Lovable verklaart dat zijn contracten deze aanbieders beperken in het erop trainen of het bewaren ervan",
+    "section2WellbeingTitle": "E. Informatie over welzijn en therapie",
+    "section2WellbeingCheckups": "Antwoorden op en resultaten van de check-ups (vragenlijsten) die je invult",
+    "section2WellbeingVoice": "Wat je zegt, als je ervoor kiest te spreken in plaats van te typen, en de tekst waarin het wordt omgezet",
+    "section2WellbeingPlan": "Je veiligheidsplan, inclusief de namen en nummers van mensen die je eraan toevoegt",
+    "section2WellbeingIntake": "Antwoorden op het intakeformulier dat je verstuurt wanneer je vraagt om verbinding met een therapeut",
+    "section2WellbeingTherapy": "Als je hier een therapeut hebt: berichten, sessietijden, onderwerpen, oefeningen, doelen en de notities die je therapeut bijhoudt",
+    "section2WellbeingPayments": "Betaalgegevens. Kaartgegevens worden door Stripe verwerkt en niet door Theralink opgeslagen",
+    "section2WellbeingSpecial": "Veel hiervan is informatie over je gezondheid, die wettelijk extra bescherming heeft.",
+    "section8TherapistIntro": "Als je op Theralink verbinding maakt met een therapeut, kan die het volgende zien. Niemand ziet het als jouw therapeut, tenzij jullie verbonden zijn.",
+    "section8TherapistShared": "De check-ins, Momenten, teksten en oefeningen die je kiest te delen. Nadat je verbinding hebt gemaakt, vragen we wat je wilt delen, en er wordt niets gedeeld totdat je antwoordt. Je kunt ook meenemen wat je eerder hebt bewaard, je keuze altijd wijzigen in je privacy-instellingen, of een losse notitie privé maken. Als je al verbonden was voordat we dit gingen vragen, is je delen gebleven zoals het was",
+    "section8TherapistIntake": "Je intakeformulier, berichten, sessieonderwerpen en de oefeningen en doelen waar jullie samen aan werken",
+    "section8TherapistCheckups": "De resultaten van check-ups die je invult als je je check-ins deelt, en de programmastappen die je afrondt als je je oefeningen deelt",
+    "section8TherapistSafety": "Veiligheidsmeldingen, bijvoorbeeld wanneer iets wat je schrijft erop wijst dat je mogelijk risico loopt. Deze kunnen aan de therapeut worden getoond, ook als je de notitie niet hebt gedeeld",
+    "section8TherapistSummary": "Een samenvatting van je periode sinds de laatste sessie, met AI geschreven op basis van de bovenstaande informatie. Je kunt dit uitzetten in Instellingen",
+    "section8TherapistRatings": "De sessiesamenvatting bevat nooit je scores voor stemming, stress, slaap of energie. Je therapeut is verantwoordelijk voor de notities die over jou worden bijgehouden.",
+    "section8OthersTitle": "Bedrijven die ons helpen Theralink te laten werken",
+    "section8Payments": "Stripe, om betalingen voor abonnementen en sessies te innen",
+    "section8Email": "Resend, om e-mails te versturen",
+    "section8Video": "Whereby, voor videosessies. Als je therapeut Zoom of Google Calendar koppelt, worden de sessietijd en een eventuele notitie die de therapeut aan de boeking toevoegde daarheen gestuurd"
   },
   "terms": {
     "brandName": "Theralink",
@@ -257,7 +278,8 @@
         "likelihood": "Gemiddeld",
         "impact": "Gemiddeld",
         "mitigation1": "Geen training op gebruikersgegevens",
-        "mitigation2": "Verzoeken worden gerouteerd via de Lovable AI Gateway onder standaardcontractbepalingen"
+        "mitigation2": "Verzoeken worden gerouteerd via de Lovable AI Gateway onder standaardcontractbepalingen",
+        "mitigation3": "AI-functies kunnen worden uitgezet in Instellingen en zijn in begrijpelijke taal beschreven"
       },
       "risk5": {
         "risk": "Misbruik van het platform voor crisisondersteuning",
@@ -666,7 +688,8 @@
       "intro": "Theralink maakt gebruik van de volgende categorieën subverwerkers:",
       "bullet1": "Cloudhostinginfrastructuur (gegevensopslag en rekenkracht)",
       "bullet2": "Authenticatiediensten (identiteitsverificatie)",
-      "notice": "De Verwerkingsverantwoordelijke wordt op de hoogte gesteld van eventuele wijzigingen in subverwerkers met een opzegtermijn van <1>30 dagen</1>."
+      "notice": "De Verwerkingsverantwoordelijke wordt op de hoogte gesteld van eventuele wijzigingen in subverwerkers met een opzegtermijn van <1>30 dagen</1>.",
+      "bullet3": "AI-aanbieders, voor sessiebriefings en concepten (Google en OpenAI, via de Lovable AI Gateway)"
     },
     "section6": {
       "title": "6. Melding van datalekken",
@@ -739,7 +762,8 @@
       "section10Title": "10. Contact",
       "section10Line1": "Vragen over gegevensbescherming: info@theralinkapp.me",
       "section10Line2": "Locatie: Verenigd Koninkrijk",
-      "footerLine": "Theralink. Verwerkersovereenkomst. Pagina {{page}} van {{total}}"
+      "footerLine": "Theralink. Verwerkersovereenkomst. Pagina {{page}} van {{total}}",
+      "section5Bullet3": "• AI-aanbieders, voor sessiebriefings en concepten (Google en OpenAI, via de Lovable AI Gateway)"
     }
   },
   "therapistAgreement": {
@@ -917,7 +941,8 @@
       "a": "Nee. Wij verkopen of verhuren nooit persoonlijke informatie, en wij delen geen gegevens met adverteerders of profileringsaanbieders."
     },
     "faq5": {
-      "q": "Kan AI mijn informatie lezen?"
+      "q": "Kan AI mijn informatie lezen?",
+      "a": "AI-functies verwerken alleen de inhoud die nodig is om te maken wat je hebt gevraagd, zoals een reflectie of samenvatting. Theralink gebruikt je inhoud over mentale gezondheid niet om AI te trainen. Lovable, dat onze AI-verbinding levert, verklaart dat zijn contracten AI-aanbieders beperken in het trainen op deze inhoud of het bewaren ervan."
     },
     "faq6": {
       "q": "Hoe wordt mijn account beschermd?",
@@ -942,7 +967,9 @@
     "headerTitle": "Hoe Theralink AI gebruikt",
     "introBanner": "Samenvatting in eenvoudige taal van waar AI wordt ingezet binnen Theralink, wat het wel en niet doet, en waar cliëntteksten daadwerkelijk naartoe gaan.",
     "section1": {
-      "title": "Wat de AI doet"
+      "title": "Wat de AI doet",
+      "item1": "<1>Een briefing voor je therapeut vóór een sessie.</1> Alleen als je AI-samenvattingen voor de therapeut aan laat staan in Instellingen. Wanneer je therapeut erom vraagt, beschrijft AI je periode sinds de laatste sessie, dag voor dag, op basis van wat je deelde, je onderwerpen en oefeningen, eventuele veiligheidsmeldingen en de eigen notities van je therapeut. Je scores voor stemming, stress, slaap en energie worden niet gebruikt.",
+      "item2": "<1>Hulp in de app.</1> Reflecties na een check-in, suggesties, inzichten, weekoverzichten, de chat met metgezel \"Thera\" en concepten van notities en antwoorden voor therapeuten. De meeste werken wanneer jij of je therapeut een functie gebruikt. Sommige, zoals inzichten, worden voor je voorbereid zolang AI-functies aan staan."
     },
     "section2": {
       "title": "Risicoscreening gebeurt niet door AI",
@@ -952,7 +979,11 @@
     },
     "section3": {
       "title": "Waar cliëntteksten naartoe gaan",
-      "item3": "De oorspronkelijke check-in-, dagboek- en reflectie-inhoud wordt opgeslagen in de database van Theralink, versleuteld in rust, met beveiliging op rijniveau, zodat alleen de gebruiker (en diens therapeut, indien expliciet gekoppeld) deze kan lezen."
+      "item3": "De oorspronkelijke check-in-, dagboek- en reflectie-inhoud wordt opgeslagen in de database van Theralink, versleuteld in rust, met beveiliging op rijniveau, zodat alleen de gebruiker (en diens therapeut, indien expliciet gekoppeld) deze kan lezen.",
+      "item1": "AI-verzoeken gaan via de <1>Lovable AI Gateway</1>. Van daaruit worden ze naar <3>Google (Gemini) of OpenAI</3> gestuurd. Opnames worden naar OpenAI gestuurd om in tekst te worden omgezet. ElevenLabs leest lessen voor en ontvangt alleen de lestekst, niets wat jij schreef.",
+      "item2": "Theralink gebruikt je inhoud niet om een model te trainen. Lovable verklaart dat zijn contracten zijn AI-aanbieders beperken in het trainen op deze inhoud of het bewaren ervan.",
+      "item4": "<1>Directe berichten</1> tussen cliënt en therapeut worden opgeslagen, zonder AI gecontroleerd op crisiswoorden en aan de therapeut getoond. Ze worden <3>alleen naar de AI gestuurd wanneer een therapeut hulp vraagt bij het opstellen van een antwoord</3>.",
+      "item5": "<1>Journalnotities en oefeningen</1> kunnen door AI-functies worden gebruikt zolang AI aan staat, bijvoorbeeld om je inzichten voor te bereiden. Zet AI-functies uit in Instellingen en ze worden niet verzonden."
     },
     "section4": {
       "title": "Wat AI niet doet"
@@ -965,7 +996,8 @@
       "item5": "hulpdiensten vervangen",
       "item6": "privé-informatie delen met andere gebruikers",
       "item7": "suïcide- of zelfbeschadigingsrisico beoordelen of inschatten",
-      "item8": "namens een therapeut berichten sturen naar cliënten"
+      "item8": "namens een therapeut berichten sturen naar cliënten",
+      "item9": "Herinneringen over je bewaren als je AI-geheugen uitzet in Instellingen"
     },
     "section5": {
       "title": "Menselijk toezicht",
@@ -1033,7 +1065,7 @@
       "bullet2": "<1>Tweestapsverificatie (TOTP):</1> Beschikbaar voor elk account vanuit de beveiligingssectie van de Profielpagina. Sterk aanbevolen voor elk account dat cliëntgegevens bevat.",
       "bullet3": "<1>Geen anonieme registraties.</1> E-mail en wachtwoord, of aanmelden met Google.",
       "bullet4": "<1>Sessiecontrole:</1> U kunt zich op elk moment afmelden bij alle andere apparaten vanuit de beveiligingssectie van uw Profielpagina.",
-      "bullet5": "<1>Delen met een therapeut:</1> Alles wat u schrijft is privé voor u totdat u een therapeut koppelt. Wanneer u een therapeut accepteert, worden uw check-ins zichtbaar voor die therapeut, zodat deze vanaf het begin over context beschikt. Dagboekvermeldingen en reflecties blijven privé tenzij u ze afzonderlijk deelt, en het beëindigen van de koppeling stopt het delen.",
+      "bullet5": "<1>Delen met een therapeut:</1> Alles wat u schrijft is privé totdat u ervoor kiest het te delen. Nadat u een therapeut hebt gekoppeld, vragen we wat die mag zien, en er wordt niets gedeeld totdat u antwoordt. U kunt dit altijd wijzigen bij Privacy, losse notities privé houden en al het delen stoppen door de koppeling te beëindigen. Als iets wat u schrijft erop wijst dat u mogelijk in gevaar bent, kan uw therapeut een veiligheidsmelding krijgen.",
       "bullet6": "<1>Bewaring van inactieve accounts:</1> Accounts die 24 maanden inactief zijn, worden soft-deleted, met een respijtperiode van 30 dagen voorafgaand aan permanente verwijdering. Cliënten ontvangen voorafgaand aan beide stappen een e-mail."
     },
     "section7": {
@@ -1043,7 +1075,8 @@
     "section8": {
       "title": "Wat wij nooit doen",
       "bullet1": "Wij verkopen of verhuren geen persoonsgegevens.",
-      "bullet3": "Wij delen geen gegevens met adverteerders of analyseaanbieders die gebruikersprofielen opbouwen."
+      "bullet3": "Wij delen geen gegevens met adverteerders of analyseaanbieders die gebruikersprofielen opbouwen.",
+      "bullet2": "Theralink gebruikt inhoud over mentale gezondheid (reflecties, journals, chat) niet om AI-modellen te trainen. Lovable, dat onze AI-verbinding levert, verklaart dat zijn contracten AI-aanbieders beperken in het erop trainen of het bewaren ervan."
     },
     "section9": {
       "title": "Uw rechten",
@@ -1070,7 +1103,23 @@
       "row2Purpose": "Levering van transactionele en authenticatie-e-mail",
       "row2Region": "EU / VS (SCC's van toepassing)",
       "row3Name": "Stripe",
-      "row3Region": "EU / VS (SCC's van toepassing)"
+      "row3Region": "EU / VS (SCC's van toepassing)",
+      "row3Purpose": "Betalingen voor abonnementen en therapiesessies, inclusief het e-mailadres van de persoon die betaalt",
+      "row4Name": "Lovable AI Gateway (Google Gemini en OpenAI)",
+      "row4Purpose": "AI-antwoorden, reflecties en sessiesamenvattingen, en spraak omzetten in tekst",
+      "row4Region": "EU / VS",
+      "row8Region": "EU / VS",
+      "row5Name": "Whereby",
+      "row5Purpose": "Videosessies",
+      "row5Region": "EER",
+      "row6Name": "Zoom en Google Calendar",
+      "row6Purpose": "Alleen als een therapeut deze koppelt: sessietijd en boekingsnotitie",
+      "row6Region": "VS",
+      "row7Region": "VS",
+      "row7Name": "ElevenLabs",
+      "row7Purpose": "Lessen voorlezen. Ontvangt alleen de lestekst",
+      "row8Name": "Google",
+      "row8Purpose": "Inloggen met Google als je daarvoor kiest, en de lettertypen die de app laadt"
     },
     "section11": {
       "title": "Als er iets misgaat",
@@ -1100,6 +1149,14 @@
   "legalPage": {
     "dangerLead": "Nu in gevaar?",
     "dangerLink": "Nu hulp krijgen",
-    "privacy": "Privacybeleid"
+    "privacy": "Privacybeleid",
+    "back": "Terug",
+    "trust": "Vertrouwenscentrum",
+    "crumb": "Juridisch",
+    "kicker": "Juridisch",
+    "onThisPage": "Op deze pagina",
+    "questions": "Vragen?",
+    "alsoSee": "Zie ook:",
+    "terms": "Gebruiksvoorwaarden"
   }
 }

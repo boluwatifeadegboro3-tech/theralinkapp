@@ -3,19 +3,19 @@
   "subtitle": "Bincikar lafiyar hankali da aka tabbatar da shaida",
   "backToDashboard": "Dashboard",
   "types": {
-    "phq9": "PHQ-9 Baƴin Ciki",
+    "phq9": "PHQ-9 Baƙin Ciki",
     "gad7": "GAD-7 Damuwa",
     "burnout": "Bincike na Gajiyar Kai"
   },
   "start": "Fara Bincike",
   "continue": "Ci gaba da Bincike",
   "retake": "Sake Yin Bincike",
-  "lastTaken": "An yi na ƴarshe {{date}}",
+  "lastTaken": "An yi na ƙarshe {{date}}",
   "questions": {
     "instructions": "A cikin makonni 2 da suka gabata, sau nawa waɗannan abubuwa suka dame ka?",
     "previous": "Na baya",
     "next": "Na gaba",
-    "submit": "Miƴa",
+    "submit": "Miƙa",
     "questionOf": "Tambaya {{current}} na {{total}}"
   },
   "options": {
@@ -28,8 +28,8 @@
     "title": "Sakamakonka",
     "score": "Maki",
     "severity": "Matakin Tsanani",
-    "minimal": "Mafi Ƴasa",
-    "mild": "Sauƴi",
+    "minimal": "Mafi Ƙasa",
+    "mild": "Sauƙi",
     "moderate": "Matsakaici",
     "moderatelySevere": "Matsakaicin Tsanani",
     "severe": "Mai Tsanani",
@@ -42,28 +42,31 @@
     "yourScore": "Makin Ka",
     "zoneHealthy": "Mai Lafiya",
     "trendImproving": "Yana Ci Gaba",
-    "trendNeedsAttention": "Yana Buƴatar Kulawa",
+    "trendNeedsAttention": "Yana Buƙatar Kulawa",
     "trendStable": "Mai Daidaito",
     "subscaleScores": "Makin Ƴan-Sikeli",
     "dass21Norm": "An ninka makin biyu domin dacewa da ma'aunin DASS-42 (an ninka shi ×2)",
-    "subscaleDepression": "Baƴin Ciki",
+    "subscaleDepression": "Baƙin Ciki",
     "subscaleAnxiety": "Damuwa",
     "subscaleStress": "Matsin Lamba",
     "yourResponses": "Amsoshinka",
     "notAvailable": "Babu",
     "disclaimerLabel": "Sanarwa:",
-    "disclaimerText": "Wannan kayan aikin bincike ba kayan aikin gano cuta ba ne. Ya kamata a tattauna sakamako da ƴwararren likitan lafiya mai cancanta domin kimantawa da shawarwarin magani daidai."
+    "disclaimerText": "Wannan kayan aikin bincike ba kayan aikin gano cuta ba ne. Ya kamata a tattauna sakamako da ƙwararren likitan lafiya mai cancanta domin kimantawa da shawarwarin magani daidai.",
+    "selfHarmTitle": "Ka gaya mana cewa ka yi tunanin cutar da kanka",
+    "selfHarmBody": "Na gode da faɗin gaskiya. Ka cancanci samun tallafi a kan wannan, ko mene ne makinka. Don Allah ka yi magana da wani yau. Idan kana iya aikata waɗannan tunanin, kira hidimomin gaggawa yanzu.",
+    "selfHarmPlan": "Buɗe taimakon gaggawa da shirin amincina"
   },
   "reminder": {
     "title": "Tunatarwar Bincike",
-    "message": "Kwanaki {{days}} sun shude tun bincikenka na ƴarshe",
+    "message": "Kwanaki {{days}} sun shude tun bincikenka na ƙarshe",
     "takeNow": "Yi Shi Yanzu",
     "later": "Tunatar Ni Daga Baya",
     "disable": "Kashe Tunatarwa"
   },
   "disclaimer": {
     "title": "Sanarwa Mai Mahimmanci",
-    "text": "Waɗannan binciken don gwaji ne kawai kuma ba su zama gano cuta ta likitanci ba. Don Allah a tuntuɴi ƴwararren likitan lafiya don kimantawa daidai."
+    "text": "Waɗannan binciken don gwaji ne kawai kuma ba su zama gano cuta ta likitanci ba. Don Allah a tuntuɓi ƙwararren likitan lafiya don kimantawa daidai."
   },
   "history": {
     "cardTitle": "Tarihin Bincike",
@@ -74,13 +77,13 @@
   },
   "questionnaire": {
     "introWho5": "A cikin makonni 2 da suka gabata, sau nawa a lokacin da...",
-    "introDass21": "A cikin mako da ya gabata, don Allah ka ƴimanta yadda kowace magana ta shafi ka:",
+    "introDass21": "A cikin mako da ya gabata, don Allah ka ƙimanta yadda kowace magana ta shafi ka:",
     "introDefault": "A cikin makonni 2 da suka gabata, sau nawa waɗannan abubuwa suka dame ka:",
     "importantQuestion": "Tambaya Mai Mahimmanci",
-    "selfHarmNotice": "Idan kana da tunanin cutar kai, don Allah ka nemi taimako yanzu. Taɴa ƴasa don neman albarkatun gaggawa na ƴasarka, ko tuntuɴi hidimomin gaggawa na yankinka.",
+    "selfHarmNotice": "Idan kana da tunanin cutar kai, don Allah ka nemi taimako yanzu. Taɓa ƙasa don neman albarkatun gaggawa na ƙasarka, ko tuntuɓi hidimomin gaggawa na yankinka.",
     "point_one": "Maki {{count}}",
     "point_other": "Maki {{count}}",
-    "submitting": "Ana miƴawa...",
+    "submitting": "Ana miƙawa...",
     "completeAssessment": "Kammala Bincike",
     "saveErrorTitle": "An kasa ajiye amsoshinka",
     "saveErrorDescription": "Wani abu bai yi daidai ba yayin ajiye wannan bincike. Don Allah a sake gwadawa.",
@@ -92,17 +95,17 @@
   },
   "trend": {
     "trendTitle": "Yanayin {{name}}",
-    "needMoreData": "Kammala aƴalla bincike 2 domin ganin yanayinka",
+    "needMoreData": "Kammala aƙalla bincike 2 domin ganin yanayinka",
     "notEnoughData": "Babu isashen bayani don nuna yanayi",
     "scoresOverTime": "Makin {{name}} naka a cikin lokaci",
     "pointsChange": "{{arrow}} maki {{amount}}",
     "scoreTooltip": "Maki: {{score}} / {{max}}",
-    "zoneMinimal": "Mafi Ƴasa",
-    "zoneMild": "Sauƴi",
+    "zoneMinimal": "Mafi Ƙasa",
+    "zoneMild": "Sauƙi",
     "zoneModerate": "Matsakaici",
     "zoneModSevere": "Matsakaicin Tsanani",
     "zoneSevere": "Mai Tsanani",
-    "zoneLow": "Ƴasa",
+    "zoneLow": "Ƙasa",
     "zoneGood": "Mai Kyau"
   },
   "assessmentsPage": {
@@ -110,7 +113,7 @@
     "assessmentMetaTitle": "Bincikar {{name}}",
     "metaDescription": "Bi diddigin lafiyar hankalinka da kayan aikin bincike na asibiti da aka tabbatar",
     "intro": "Kayan aikin bincike da aka tabbatar da shaida. Sakamakon na sirri ne kuma ana raba shi kawai da mai ba ka shawarwarin kwantar da hankali da aka haɗa da kai.",
-    "lastScore": "Maki na ƴarshe:",
+    "lastScore": "Maki na ƙarshe:",
     "viewAllHistory": "Duba dukkan tarihi",
     "viewAllHistoryDesc": "Bitar binciken da ya gabata da bin diddigin ci gabanka a cikin lokaci",
     "viewHistory": "Duba Tarihi",
@@ -118,28 +121,33 @@
     "questionsCount": "Tambayoyi {{count}}",
     "scoredRange": "kowanne an ba shi maki 0–{{max}}, mafi girma {{maxScore}}.",
     "higherScoresBetter": "Maki mai girma yana nuna lafiya mafi kyau.",
-    "threeSubscales": "Ƴan-sikeli uku: Baƴin Ciki, Damuwa, da Matsin Lamba.",
+    "threeSubscales": "Ƴan-sikeli uku: Baƙin Ciki, Damuwa, da Matsin Lamba.",
     "privacyNote": "Amsoshinka na sirri ne kuma ana ganin su ne kawai dakai da duk mai ba ka shawarwarin kwantar da hankali da aka haɗa dashi.",
     "previousResult": "Sakamako na baya",
     "cancel": "Soke",
     "badges": {
-      "depression": "Baƴin Ciki",
+      "depression": "Baƙin Ciki",
       "anxiety": "Damuwa",
       "wellbeing": "Lafiyar Rai",
-      "dass21": "Baƴin Ciki · Damuwa · Matsin Lamba"
+      "dass21": "Baƙin Ciki · Damuwa · Matsin Lamba"
     },
     "descriptions": {
-      "phq9": "Tambayoyin Lafiyar Mara Lafiya-9. Bincike na zinariya na baƴin ciki",
+      "phq9": "Tambayoyin Lafiyar Mara Lafiya-9. Bincike na zinariya na baƙin ciki",
       "gad7": "Rashin Lafiyar Damuwa Gaba Ɗaya-7. Ma'aunin tsananin damuwa da aka tabbatar",
       "who5": "Ma'aunin Lafiyar Rai na WHO. Lafiyar hankali mai kyau",
       "dass21": "DASS-21. Ƴan-sikeli uku da aka tabbatar a cikin bincike guda mai cikakke"
-    }
+    },
+    "back": "Koma baya",
+    "titlePlain": "Bincike",
+    "introPlain2": "Ƴan tambayoyi don ganin yadda kake.",
+    "pastResults": "Sakamakon baya",
+    "lastResult": "Na ƙarshe: {{result}}"
   },
   "clinicalInfo": {
     "phq9": {
       "name": "PHQ-9",
       "fullName": "Tambayoyin Lafiyar Mara Lafiya-9",
-      "description": "Kayan aikin bincike da aka tabbatar don tsananin baƴin ciki"
+      "description": "Kayan aikin bincike da aka tabbatar don tsananin baƙin ciki"
     },
     "gad7": {
       "name": "GAD-7",
@@ -153,16 +161,16 @@
     },
     "dass21": {
       "name": "DASS-21",
-      "fullName": "Sikeli na Baƴin Ciki, Damuwa, da Matsin Lamba (abu 21)",
-      "description": "Yana auna baƴin ciki, damuwa, da matsin lamba a cikin ƴan-sikeli uku da aka tabbatar"
+      "fullName": "Sikeli na Baƙin Ciki, Damuwa, da Matsin Lamba (abu 21)",
+      "description": "Yana auna baƙin ciki, damuwa, da matsin lamba a cikin ƴan-sikeli uku da aka tabbatar"
     }
   },
   "clinicalQuestions": {
     "phq9": {
       "1": "Ƴan sha'awa ko jin daɗi wajen yin abubuwa",
-      "2": "Jin ƴasƴanci, baƴin ciki, ko rashin bege",
+      "2": "Jin ƙasƙanci, baƙin ciki, ko rashin bege",
       "3": "Wahalar yin barci ko kwana a barci, ko yin barci da yawa",
-      "4": "Jin gajiya ko rashin ƴarfi",
+      "4": "Jin gajiya ko rashin ƙarfi",
       "5": "Rashin so na abinci ko cin abinci da yawa",
       "6": "Jin mugunta game da kanka. ko cewa kai mai kasawa ne ko ka bata wa kanka ko iyalinka rai",
       "7": "Wahalar mayar hankali akan abubuwa, kamar karanta jarida ko kallon talabijin",
@@ -181,30 +189,30 @@
     "who5": {
       "1": "Ina jin farin ciki kuma a yanayin kirki",
       "2": "Ina jin natsuwa da shakatawa",
-      "3": "Ina jin ƴarfi da ƴwazo",
+      "3": "Ina jin ƙarfi da ƙwazo",
       "4": "Ina tashi daga barci ina jin sabo kuma hutawa",
       "5": "Rayuwata ta yau da kullum ta cika da abubuwan da suke ba ni sha'awa"
     },
     "dass21": {
       "1": "Na ga wahala wajen natsuwa",
-      "2": "Na lura da ƴeƴen bakina",
+      "2": "Na lura da ƙeƙen bakina",
       "3": "Ban iya samun wani ji mai kyau ko kaɗan ba",
-      "4": "Na fuskanci wahalar numfashi (misali, numfashi mai sauri sosai, ƴarancin numfashi ba tare da ƴwazin jiki ba)",
+      "4": "Na fuskanci wahalar numfashi (misali, numfashi mai sauri sosai, ƙarancin numfashi ba tare da ƙwazin jiki ba)",
       "5": "Na ga wahala wajen samun himma don yin abubuwa",
       "6": "Na kasance mai saurin yin wuce gona da iri a halin da nake ciki",
       "7": "Na fuskanci rawar jiki (misali, a hannaye)",
-      "8": "Na ji kamar ina amfani da ƴarfin jijiya mai yawa",
-      "9": "Na damu game da yanayin da zan iya firgita a ciki kuma na wulaƴanta kaina",
+      "8": "Na ji kamar ina amfani da ƙarfin jijiya mai yawa",
+      "9": "Na damu game da yanayin da zan iya firgita a ciki kuma na wulaƙanta kaina",
       "10": "Na ji kamar ba ni da wani abu da nake jira da marmari",
       "11": "Na sami kaina ina fushi",
       "12": "Na ga wahala wajen shakatawa",
-      "13": "Na ji baƴin ciki da ƴasƴanci",
-      "14": "Ban yi haƴuri da duk abin da ya hana ni ci gaba da abin da nake yi ba",
+      "13": "Na ji baƙin ciki da ƙasƙanci",
+      "14": "Ban yi haƙuri da duk abin da ya hana ni ci gaba da abin da nake yi ba",
       "15": "Na ji kamar ina kusa da firgita",
       "16": "Ban iya samun sha'awa game da komai ba",
       "17": "Na ji kamar ba ni da daraja sosai a matsayin mutum",
       "18": "Na ji kamar na kasance mai saurin fushi",
-      "19": "Na lura da bugun zuciyata ba tare da ƴwazin jiki ba (misali, jin ƴarin saurin bugun zuciya, ko zuciya tana rasa bugawa)",
+      "19": "Na lura da bugun zuciyata ba tare da ƙwazin jiki ba (misali, jin ƙarin saurin bugun zuciya, ko zuciya tana rasa bugawa)",
       "20": "Na ji tsoro ba tare da wani dalili mai kyau ba",
       "21": "Na ji kamar rayuwa bata da ma'ana"
     }
@@ -213,7 +221,7 @@
     "who5": {
       "atNoTime": "Ba a kowane lokaci ba",
       "someOfTime": "Wani lokaci",
-      "lessThanHalf": "Ƴasa da rabin lokaci",
+      "lessThanHalf": "Ƙasa da rabin lokaci",
       "moreThanHalf": "Fiye da rabin lokaci",
       "mostOfTime": "Mafi yawan lokaci",
       "allOfTime": "A duk lokaci"
@@ -222,16 +230,16 @@
       "didNotApply": "Bai shafe ni kwata-kwata ba",
       "someDegree": "Ya shafe ni ƴan kaɗan, ko wani lokaci",
       "considerableDegree": "Ya shafe ni sosai, ko yawancin lokaci",
-      "veryMuch": "Ya shafe ni sosai ƴwarai, ko mafi yawan lokaci"
+      "veryMuch": "Ya shafe ni sosai ƙwarai, ko mafi yawan lokaci"
     }
   },
   "clinicalSeverity": {
     "who5": {
       "minimal": "Mai Kyau",
       "mild": "Matsakaici",
-      "moderate": "Ƴasa",
-      "moderately_severe": "Ƴasa",
-      "severe": "Ƴasa Sosai"
+      "moderate": "Ƙasa",
+      "moderately_severe": "Ƙasa",
+      "severe": "Ƙasa Sosai"
     }
   },
   "toasts": {
@@ -240,20 +248,20 @@
   },
   "recommendations": {
     "who5Good": "Lafiyar rayuwarka tana da kyau! Ci gaba da halaye masu kyau da kula da kanka.",
-    "who5ModerateA": "Ka yi la'akari da ƴara wasu ayyuka da suke baka farin ciki da gamsuwa.",
-    "who5ModerateB": "Mayar da hankali akan kyawun barci da riƴe alaƴoƴin zamantakewa.",
-    "who5LowA": "An gano lafiyar rayuwa mara ƴasa. Ka yi la'akari da yin bincike na PHQ-9 don baƴin ciki.",
-    "who5LowB": "Yin magana da ƴwararren lafiyar hankali na iya zama mai amfani.",
-    "dass21DepressionElevated": "Ƴan-sikelin baƴin ciki yana {{severity}}. Ka yi la'akari da tattauna wannan da mai ba ka shawarwarin kwantar da hankali ko ƴwararre.",
+    "who5ModerateA": "Ka yi la'akari da ƙara wasu ayyuka da suke baka farin ciki da gamsuwa.",
+    "who5ModerateB": "Mayar da hankali akan kyawun barci da riƙe alaƙoƙin zamantakewa.",
+    "who5LowA": "An gano lafiyar rayuwa mara ƙasa. Ka yi la'akari da yin bincike na PHQ-9 don baƙin ciki.",
+    "who5LowB": "Yin magana da ƙwararren lafiyar hankali na iya zama mai amfani.",
+    "dass21DepressionElevated": "Ƴan-sikelin baƙin ciki yana {{severity}}. Ka yi la'akari da tattauna wannan da mai ba ka shawarwarin kwantar da hankali ko ƙwararre.",
     "dass21AnxietyElevated": "Ƴan-sikelin damuwa yana {{severity}}. Kayan aikin numfashi da kwantar da hankali na iya taimakawa sarrafa alamu.",
-    "dass21StressElevated": "Ƴan-sikelin matsin lamba yana {{severity}}. Gwada kayan aikin bincikar ƴarfi da gina iyaka.",
+    "dass21StressElevated": "Ƴan-sikelin matsin lamba yana {{severity}}. Gwada kayan aikin bincikar ƙarfi da gina iyaka.",
     "dass21AllNormal": "Dukkan ƴan-sikeli uku suna cikin matakin daidai. Ci gaba da duba cikin lokaci.",
     "crisisLineNotice": "Idan kana da tunanin cutar kai, don Allah ka nemi layin gaggawa nan take.",
-    "phqGadMinimal": "Alamunka ƴanana ne. Ci gaba da halaye na kula da kanka na yanzu.",
+    "phqGadMinimal": "Alamunka ƙanana ne. Ci gaba da halaye na kula da kanka na yanzu.",
     "phqGadMildA": "Ka yi la'akari da yin atisayen sanin hankali ko shakatawa kowace rana.",
     "phqGadMildB": "Motsa jiki na yau da kullum da tsarin barci mai kyau na iya taimakawa sarrafa alamu.",
-    "phqGadModerateA": "Ka yi la'akari da yin magana da ƴwararren lafiyar hankali.",
+    "phqGadModerateA": "Ka yi la'akari da yin magana da ƙwararren lafiyar hankali.",
     "phqGadModerateB": "Ci gaba da hanyoyin jiyya da circles na tallafin takwarori.",
-    "phqGadSevereA": "Muna ba da shawara sosai da ka tuntuɴi ƴwararren lafiyar hankali."
+    "phqGadSevereA": "Muna ba da shawara sosai da ka tuntuɓi ƙwararren lafiyar hankali."
   }
 }

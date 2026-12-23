@@ -95,7 +95,9 @@
   "adminHeader": {
     "brand": "Theralink",
     "dashboard": "डैशबोर्ड",
-    "roleLabel": "एडमिन"
+    "roleLabel": "एडमिन",
+    "refreshAriaLabel": "रीफ़्रेश करें",
+    "back": "वापस"
   },
   "adminPage": {
     "noModeratorAssigned": "कोई मॉडरेटर नियुक्त नहीं",
@@ -194,7 +196,8 @@
     "subheading": "ऐप कैसा कर रहा है, इसकी सरल भाषा में झलक।",
     "topCampaigns": "शीर्ष कैंपेन",
     "utmCampaign": "utm_campaign",
-    "whereUsersComeFrom": "उपयोगकर्ता कहां से आते हैं"
+    "whereUsersComeFrom": "उपयोगकर्ता कहां से आते हैं",
+    "dateRangeAriaLabel": "तारीख की सीमा"
   },
   "applicationFullDetail": {
     "accreditationBody": "मान्यता निकाय",
@@ -333,7 +336,15 @@
     "typeBug": "बग रिपोर्ट",
     "typeFeature": "सुविधा सुझाव",
     "typeOther": "अन्य",
-    "unknownUser": "अज्ञात उपयोगकर्ता"
+    "unknownUser": "अज्ञात उपयोगकर्ता",
+    "typeHelpfulness": "कितना मददगार रहा",
+    "typeProgramme": "प्रोग्राम पर फ़ीडबैक",
+    "typeTool": "टूल पर फ़ीडबैक",
+    "typeNote": "सुधार का नोट",
+    "typeMoment": "मोमेंट पर फ़ीडबैक",
+    "typeCheckin": "चेक-इन पर फ़ीडबैक",
+    "typeFocus": "एक्शन पर फ़ीडबैक",
+    "typeWeekly": "साप्ताहिक फ़ीडबैक"
   },
   "founderCopilot": {
     "ask": "पूछें",
@@ -444,7 +455,9 @@
     "range90": "पिछले 90 दिन",
     "retry": "फिर से प्रयास करें",
     "stepByStep": "चरण-दर-चरण गिरावट",
-    "stepInsight": "ज़्यादातर लोग \"{{step}}\" पर छोड़ देते हैं। हर 100 में से {{pct}} वहां रुक जाते हैं। यह सबसे पहले ठीक करने लायक चरण है।"
+    "stepInsight": "ज़्यादातर लोग \"{{step}}\" पर छोड़ देते हैं। हर 100 में से {{pct}} वहां रुक जाते हैं। यह सबसे पहले ठीक करने लायक चरण है।",
+    "refreshAriaLabel": "रीफ़्रेश करें",
+    "dateRangeAriaLabel": "तारीख की सीमा"
   },
   "moderationPage": {
     "accreditation": "मान्यता",
@@ -534,7 +547,13 @@
     "resolve": "हल करें",
     "resolved": "हल हो गया",
     "title": "जोखिम फ़्लैग",
-    "user": "उपयोगकर्ता"
+    "user": "उपयोगकर्ता",
+    "countsOnlyDescription": "सिर्फ़ गिनती। Theralink की निगरानी कोई व्यक्ति नहीं करता, इसलिए अलग-अलग फ़्लैग यहाँ नहीं दिखाए जाते। जुड़े हुए थेरेपिस्ट को अपने क्लाइंट के फ़्लैग दिखते हैं।",
+    "last7Days": "पिछले 7 दिन",
+    "last30Days": "पिछले 30 दिन",
+    "bySourceCaption": "पिछले 30 दिनों के फ़्लैग, कहाँ से आए उसके अनुसार",
+    "source": "स्रोत",
+    "count": "गिनती"
   },
   "roleFilterBar": {
     "admins": "एडमिन ({{count}})",
@@ -615,7 +634,13 @@
     "toastUserBanned": "उपयोगकर्ता बैन किया गया",
     "toastUserSuspended_one": "उपयोगकर्ता को {{count}} दिन के लिए निलंबित किया गया",
     "toastUserSuspended_other": "उपयोगकर्ता को {{count}} दिनों के लिए निलंबित किया गया",
-    "caseloadActiveClients": "सक्रिय क्लाइंट"
+    "caseloadActiveClients": "सक्रिय क्लाइंट",
+    "roleSelectAriaLabel": "भूमिका",
+    "viewCaseload": "केसलोड देखें",
+    "caseloadLoading": "केसलोड का सारांश लोड हो रहा है...",
+    "caseloadOpenRiskFlags": "खुले जोखिम फ़्लैग",
+    "caseloadQuiet7d": "7+ दिन से शांत",
+    "caseloadQuiet14d": "14+ दिन से शांत"
   },
   "userGrowthChart": {
     "chartLabelNewUsers": "नए उपयोगकर्ता",
@@ -703,7 +728,12 @@
     "toastSessionApprovedTitle": "सत्र अनुमोदित",
     "toastSessionApprovedDescription": "सत्र को भुगतान के लिए अनुमोदित किया गया है।",
     "toastSessionRejectedTitle": "सत्र अस्वीकृत",
-    "toastPayoutMarkedPaidTitle": "भुगतान पूर्ण के रूप में चिह्नित किया गया"
+    "toastPayoutMarkedPaidTitle": "भुगतान पूर्ण के रूप में चिह्नित किया गया",
+    "pauseAssignmentAria": "असाइनमेंट रोकें",
+    "resumeAssignmentAria": "असाइनमेंट फिर शुरू करें",
+    "terminateAssignmentAria": "असाइनमेंट समाप्त करें",
+    "approveSessionAria": "सेशन मंज़ूर करें",
+    "rejectSessionAria": "सेशन अस्वीकार करें"
   },
   "therapistApplications": {
     "error": "त्रुटि",
@@ -1084,7 +1114,46 @@
     "intake": "क्लाइंट इंटेक पाइपलाइन",
     "nav": {
       "profileChanges": "प्रोफ़ाइल बदलाव",
-      "supportTickets": "सपोर्ट टिकट"
-    }
+      "supportTickets": "सपोर्ट टिकट",
+      "today": "आज",
+      "overview": "अवलोकन",
+      "growth": "बढ़त",
+      "funnel": "साइन-अप फ़नल",
+      "whoUses": "कौन इस्तेमाल करता है",
+      "people": "लोग",
+      "users": "उपयोगकर्ता",
+      "applications": "आवेदन",
+      "verifications": "सत्यापन",
+      "pilot": "पायलट एक्सेस",
+      "waitlist": "प्रतीक्षा सूची",
+      "earlyAccess": "अर्ली एक्सेस",
+      "safety": "सुरक्षा और सहायता",
+      "riskFlags": "जोखिम फ़्लैग",
+      "feedback": "फ़ीडबैक",
+      "errors": "त्रुटियाँ",
+      "moderators": "मॉडरेटर",
+      "content": "सामग्री",
+      "circles": "सर्कल",
+      "tracks": "ट्रैक",
+      "agendas": "एजेंडा",
+      "listings": "लिस्टिंग",
+      "system": "सिस्टम",
+      "featureSwitches": "फ़ीचर स्विच",
+      "access": "एक्सेस और आमंत्रण",
+      "settings": "सामग्री और सेटिंग्स"
+    },
+    "menuLabel": "एडमिन सेक्शन",
+    "todayTitle": "आज",
+    "needsYou": "आपका ध्यान चाहिए",
+    "comingBack": "क्या लोग वापस आ रहे हैं?",
+    "needs": {
+      "applications": "समीक्षा के लिए आवेदन",
+      "verification": "सत्यापित करने के लिए लाइसेंस",
+      "supportTickets": "खुले सपोर्ट टिकट",
+      "flags": "खुले जोखिम फ़्लैग",
+      "errors": "आज की नई त्रुटियाँ",
+      "feedback": "इस हफ़्ते का फ़ीडबैक"
+    },
+    "allTime": "अब तक के कुल आँकड़े"
   }
 }

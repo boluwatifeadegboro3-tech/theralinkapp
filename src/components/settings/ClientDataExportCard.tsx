@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { dateLanguage } from '@/lib/dateFormat';
 
 /**
  * Lets a client exercise the data-portability right the Privacy Policy
@@ -91,7 +92,7 @@ export function ClientDataExportCard() {
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
       doc.setTextColor(120);
-      doc.text(t('clientDataExportCard.pdf.exported', { date: new Date().toLocaleString() }), margin, y);
+      doc.text(t('clientDataExportCard.pdf.exported', { date: new Date().toLocaleString(dateLanguage()) }), margin, y);
       y += 4;
       doc.text(t('clientDataExportCard.pdf.account', { account: user.email ?? user.id }), margin, y);
       y += 8;

@@ -30,7 +30,29 @@
     "progress": "İlerleme",
     "history": "Geçmiş",
     "getHelpNow": "Şimdi yardım al",
-    "talkToThera": "Konuş"
+    "talkToThera": "Konuş",
+    "menu": "Menü",
+    "getSupportNow": "Hemen destek al",
+    "support": "Destek",
+    "more": "Daha fazla",
+    "talk": "Konuş",
+    "writeItOut": "Yazıya dök",
+    "exercises": "Araç kiti",
+    "myTherapist": "Terapistim",
+    "myProgramme": "Programım",
+    "library": "Kütüphane",
+    "focusAreas": "Odak alanları",
+    "settings": "Ayarlar",
+    "group": {
+      "rightNow": "Şu an için",
+      "progress": "İlerlemen",
+      "learnOnly": "Öğren",
+      "support": "Profesyonel destek",
+      "personalise": "Kişiselleştir",
+      "account": "Hesap"
+    },
+    "privacy": "Gizlilik",
+    "therapistConsole": "Terapist konsolu"
   },
   "myTherapist": {
     "title": "Terapistim",
@@ -106,8 +128,84 @@
     "cancelSession": "Seansı iptal et",
     "doneHeading": "Bitti",
     "requestPanel": {
-      "kicker": "Seans talep edin"
-    }
+      "kicker": "Seans talep edin",
+      "kickerMove": "Seansını taşı",
+      "title": "Bu saat uygun mu?",
+      "meta": "{{month}} · Görüntülü · 50 dk",
+      "change": "Değiştir",
+      "noteLabel": "Belirtmek istediğin bir şey var mı?",
+      "optional": "İsteğe bağlı",
+      "notePlaceholder": "örn. Uyku hakkında konuşmak istiyorum",
+      "whatNext": "{{name}} onaylayacak ve sana bildirim gelecek.",
+      "send": "İstek gönder"
+    },
+    "care": {
+      "more": "Daha fazla",
+      "privacyGroup": "Gizlilik",
+      "notShared": "Henüz paylaşılmadı",
+      "updated": "Güncellenme: {{date}}",
+      "treatment": "Tedavi planı",
+      "coping": "Başa çıkma planı",
+      "privacy": "{{name}} neleri görebilir",
+      "receipts": "Makbuzlar",
+      "rate": "{{name}} için puan ver",
+      "intakeTitle": "Ön görüşme formun",
+      "intakeSent": "Gönderildi: {{date}} · Düzenle",
+      "planGroup": "Planın",
+      "privacyDetail": "{{date}} tarihinden itibaren yazdıkların",
+      "privacyDetailNew": "Bağlandığın andan itibaren yazdıkların",
+      "payGroup": "Ödemeler ve geri bildirim",
+      "receiptCount_one": "{{count}} makbuz",
+      "receiptCount_other": "{{count}} makbuz",
+      "noReceipts": "Henüz yok",
+      "rateDetail": "Adın asla gösterilmez",
+      "moreHint": "Gizlilik, makbuzlar, puanlama, bağlantıyı kesme"
+    },
+    "therapistSince": "{{month}} ayından beri terapistin",
+    "message": "Mesaj gönder",
+    "unread": "okunmamış",
+    "profile": "Profil",
+    "nextSession": "Sonraki seans",
+    "nextSessionMeta": "Görüntülü · {{minutes}} dakika · {{when}}",
+    "joinNow": "Seansa katıl",
+    "joinOpens": "Katılım 10 dk önce açılır",
+    "cancelSessionConfirmTitle": "Bu seans iptal edilsin mi?",
+    "cancelSessionConfirmDesc": "{{name}} bilgilendirilecek. Başlangıca 24 saatten az kala iptal edilen ücretli seansın ücreti iade edilmez.",
+    "keepSession": "Kalsın",
+    "carePlanShort": "Bakım planı",
+    "noTimesShort": "Henüz açık saat yok. Bir saat bulmak için {{name}} ile mesajlaş.",
+    "dueOn": "Son tarih: {{date}}",
+    "fromName": "Gönderen: {{name}}",
+    "fromNameHeading": "Gönderen: {{name}}",
+    "markDone": "Tamamlandı olarak işaretle",
+    "bookASession": "Seans ayarla",
+    "noSessionBooked": "Ayarlanmış seans yok",
+    "paidRequestSentTitle": "Ödendi. İsteğin yolda",
+    "paidRequestSentShort": "Yanıtlandığında bildirim alacaksın. Reddedilirse ücretin hemen iade edilir.",
+    "paidRequestRefundedTitle": "O saat az önce doldu",
+    "paidRequestRefundedDesc": "Ücretin tamamı iade edildi. Lütfen başka bir saat seç.",
+    "requestRefunded": "Ücretin tamamı iade edildi.",
+    "cancelRefunded": "Ödemenin tamamı iade edilecek.",
+    "cancelFeeKept": "Seansa 24 saatten az kalmıştı, bu yüzden ücret iade edilmiyor. Terapistine mesaj gönderebilirsin.",
+    "alreadyPaidSentTitle": "Bu saat için zaten ödeme yaptın",
+    "alreadyPaidSentDesc": "İsteğin {{name}} adlı kişiye gönderildi. Reddederse ücretin hemen iade edilir.",
+    "requestsAndHistory": "İstekler ve geçmiş",
+    "noSessionFreeIntro": "{{name}} ile ilk seansın ücretsiz tanışma görüşmesidir.",
+    "freeIntroBanner": "{{name}} ile ilk seansın ücretsiz tanışma görüşmesidir.",
+    "noSessionBookedHint": "{{name}} adlı kişiden sana uygun bir saat iste.",
+    "requestASession": "Seans iste",
+    "pastSessionsCount": "Geçmiş seanslar ({{count}})",
+    "feeNotice": "{{name}} ile seansların ücreti {{fee}}. İstek gönderirken kartla ödersin ve ödeme doğrudan {{name}} adlı kişiye gider.",
+    "feeApproxShort": "Yaklaşık {{approx}}",
+    "ratesCredit": "Kurlar ExchangeRate-API'den",
+    "nothingFromName": "Şu anda {{name}} tarafından gönderilen bir şey yok.",
+    "doneCount": "Tamamlanan ({{count}})",
+    "freeIntroNote": "{{name}} ile ilk seansın ücretsiz tanışma görüşmesidir. Ödenecek bir şey yok.",
+    "payFirst": "Şimdi ödersin ve isteğin {{name}} adlı kişiye ulaşır.",
+    "payApprox": "Senin para biriminde yaklaşık {{approx}}. Bankan dönüştürür, böylece {{name}} ücretin tamamını alır.",
+    "refundIfDeclined": "{{name}} reddederse ücretin hemen iade edilir. Ayarlanmış bir seans {{name}} tarafından ya da en az 24 saat önceden senin tarafından iptal edilirse ücretin yine iade edilir.",
+    "sendFreeIntro": "Ücretsiz tanışma isteği gönder",
+    "payAndSend": "{{fee}} öde ve isteği gönder"
   },
   "actions": {
     "save": "Kaydet",
@@ -178,8 +276,8 @@
   },
   "seo": {
     "landing": {
-      "title": "Theralink - modern terapi için işletim sistemi",
-      "description": "Bireyler için özel bir sığınak ve terapistler için yüksek performanslı bir danışan yönetim sistemi, tek bir güçlü platformda birleşti."
+      "title": "Modern ruh sağlığı bakımının işletim sistemi",
+      "description": "Herkes için ruhsal iyi oluş desteği. Bireyler için ücretsiz sakinleştirici araçlar ve yönlendirmeli programlar, terapistler için seanslar arası bakım, kurumlar için yapılandırılmış destek."
     },
     "auth": {
       "title": "Giriş Yapın veya Hesap Oluşturun",
@@ -266,13 +364,44 @@
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
     },
     "myTherapist": {
-      "title": "Terapistin"
+      "title": "Terapistin",
+      "description": "Seansların, mesajların ve bakım planın."
     },
     "therapistConsole": {
-      "title": "Terapist konsolu"
+      "title": "Terapist konsolu",
+      "description": "Danışanlarınız, seanslarınız ve mesajlarınız."
     },
     "eveningRitual": {
-      "title": "Akşam yavaşlaması"
+      "title": "Akşam yavaşlaması",
+      "description": "Günü kapatmanın kısa bir yolu."
+    },
+    "reflect": {
+      "title": "Yazıya dök",
+      "description": "Yazmak için sessiz bir yer."
+    },
+    "focusAreas": {
+      "title": "Odak alanları",
+      "description": "Hangi konuda yardım istediğini seç."
+    },
+    "memory": {
+      "title": "Hafızan",
+      "description": "Theralink'in seninle ilgili hatırladıkları."
+    },
+    "focusSteps": {
+      "title": "Bugünün adımları",
+      "description": "Her gün sana özel hazırlanan kısa adımlar."
+    },
+    "therapistClient": {
+      "title": "Danışan",
+      "description": "Terapist konsolunuzdaki bir danışan kaydı."
+    },
+    "connections": {
+      "title": "Bağlantılar",
+      "description": "Bağlantıda olduğun kişiler."
+    },
+    "therapistProfile": {
+      "title": "Terapist profili",
+      "description": "Bir terapisti ve nasıl çalıştığını öğren."
     }
   },
   "questionnaireQuestions": {
@@ -327,7 +456,7 @@
     }
   },
   "footer": {
-    "brandTagline": "Seanslar arasında destek",
+    "brandTagline": "Daha dengeli günler için küçük adımlar",
     "colClients": "Danışanlar İçin",
     "colTherapists": "Terapistler İçin",
     "linkHowItWorks": "Nasıl çalışır",
@@ -351,7 +480,10 @@
     "linkAiTransparency": "Yapay Zeka Şeffaflığı",
     "linkDpia": "DPIA",
     "linkIncidentResponse": "Olay Müdahalesi",
-    "linkMentalHealthApp": "Uygulama hakkında"
+    "linkMentalHealthApp": "Uygulama hakkında",
+    "linkMentalHealthGuides": "Ruh sağlığı rehberleri",
+    "linkGuide": "Kullanım kılavuzu",
+    "linkGetHelp": "Kriz desteği"
   },
   "contactPage": {
     "title": "Bizimle iletişime geçin",
@@ -365,9 +497,20 @@
     "openTicket": "Destek talebi aç",
     "dangerLead": "Şu anda tehlikede misiniz?",
     "quick": {
-      "orgsTitle": "Kurumlar için"
+      "orgsTitle": "Kurumlar için",
+      "faqTitle": "Sık sorulan sorular",
+      "faqBody": "Theralink nasıl çalışır.",
+      "trustTitle": "Gizlilik ve güvenlik",
+      "trustBody": "Güven Merkezi.",
+      "orgsBody": "Ekipler ve okullar için planlar."
     },
-    "dangerLink": "Şimdi yardım al"
+    "dangerLink": "Şimdi yardım al",
+    "kicker": "İletişim",
+    "title1": "Yardım için",
+    "title2": "buradayız.",
+    "emailBody": "Sorular, geri bildirim veya iş birlikleri.",
+    "emailUs": "Bize e-posta gönder",
+    "quickTitle": "Hızlı yanıtlar"
   },
   "unsubscribePage": {
     "title": "Theralink e-postalarından abonelikten çık",
@@ -451,8 +594,8 @@
         "title": "Terapist Bulun"
       },
       "stabilitySprint": {
-        "title": "İstikrar Sprinti",
-        "description": "İstikrarı ve sağlıklı günlük alışkanlıkları yeniden inşa etmek için odaklanmış, 7 günlük bir program."
+        "title": "Takıldığın yerden çıkmak için bir hafta",
+        "description": "İsteğe bağlı 7 günlük bir program: her gün bir soru ve bir pratik adım."
       },
       "getHelp": {
         "title": "Yardım Al",
@@ -486,9 +629,68 @@
       "crisisLink": "Şimdi yardım al",
       "items": {
         "getHelp": {
-          "title": "Şimdi yardım al"
+          "title": "Şimdi yardım al",
+          "body": "Ülkendeki kriz hatları"
+        },
+        "toolkit": {
+          "title": "Araç kiti",
+          "body": "BDT, ACT ve DDT egzersizleri"
+        },
+        "checkIn": {
+          "title": "Check-in",
+          "body": "Aklındakileri yaz. Yaklaşık bir dakika."
+        },
+        "focus": {
+          "title": "Bugünün odağı",
+          "body": "Senin için seçilen iki üç küçük adım"
+        },
+        "thera": {
+          "title": "Thera ile konuş",
+          "body": "İstediğin zaman üzerine düşün"
+        },
+        "moments": {
+          "title": "Anlar",
+          "body": "Karşılaştığın durum için kısa, pratik adımlar"
+        },
+        "library": {
+          "title": "Kütüphane ve kurslar",
+          "body": "Kısa okumalar ve adım adım kurslar"
+        },
+        "findTherapist": {
+          "title": "Terapist bul",
+          "body": "Yalnızca istersen, doğrulanmış terapistler"
+        },
+        "circles": {
+          "title": "Akran çemberleri",
+          "body": "Küçük, moderatörlü gruplar"
+        },
+        "progress": {
+          "title": "İlerleme",
+          "body": "Neler değişiyor, neler iyi geliyor"
         }
+      },
+      "kicker": "Uygulama rehberi",
+      "title": "Theralink nasıl çalışır",
+      "subtitle": "Ücretsiz ve gizli. Terapistle veya terapistsiz.",
+      "feelHeading": "Şu anda nasıl hissediyorsun?",
+      "allHeading": "Uygulamadaki her şey",
+      "feelings": {
+        "anxious": "Kaygılı",
+        "overwhelmed": "Bunalmış",
+        "low": "Keyifsiz",
+        "lonely": "Yalnız",
+        "overthinking": "Fazla düşünüyorum",
+        "hardOnMyself": "Kendime yükleniyorum"
+      },
+      "groups": {
+        "everyDay": "Her gün",
+        "hardMoments": "Zor anlar",
+        "learn": "Öğren ve pratik yap",
+        "people": "İnsanlar ve ilerleme"
       }
+    },
+    "intro": {
+      "safety": "Theralink bir acil yardım hizmeti değildir. Tehlikedeysen veya kendine zarar vermeyi düşünüyorsan Hemen yardım al bölümünü aç."
     }
   },
   "becomeTherapistPage": {
@@ -577,7 +779,79 @@
     "accessRemovedTitle": "Terapist erişimin kaldırıldı",
     "accessRemovedExplanation": "Terapist konsolu erişimin kaldırıldı. Theralink'i hâlâ bir danışan olarak kullanabilirsin, sorularınla bize ulaşabilirsin.",
     "statusCheckFailed": "Başvurunu kontrol ederken bir şeyler ters gitti. Bağlantından veya bizim tarafımızdan kaynaklanıyor olabilir.",
-    "tryAgain": "Tekrar dene"
+    "tryAgain": "Tekrar dene",
+    "v2": {
+      "why": {
+        "prepared": {
+          "title": "Seansa hazırlıklı girin",
+          "body": "Her seanstan önce danışanın haftasının özeti."
+        },
+        "found": {
+          "title": "Bulunabilir olun",
+          "body": "Yardım arayanlar sizi bulabilir."
+        },
+        "rates": {
+          "title": "Ücretiniz ve saatleriniz size ait",
+          "body": "Ücretinizi ve programınızı belirleyin. Kazancınız sizde kalsın."
+        },
+        "verified": {
+          "title": "Doğrulanmış ağ",
+          "body": "Her terapistin yeterlilik belgeleri kontrol edilir."
+        }
+      },
+      "how": {
+        "apply": {
+          "title": "Başvurun",
+          "body": "Yeterlilikleriniz ve geçmişiniz. Yaklaşık 10 dakika."
+        },
+        "review": {
+          "title": "İnceleme",
+          "body": "Başvurunuzu genellikle 24 saat içinde inceliyoruz."
+        },
+        "verify": {
+          "title": "Doğrulama",
+          "body": "Yeterlilikler için kısa bir görüşme."
+        },
+        "start": {
+          "title": "Başlayın",
+          "body": "Konsolunuzu açın ve danışanlarınızı davet edin."
+        }
+      },
+      "needs": {
+        "licensed": "Lisanslı terapist, danışman veya psikolog",
+        "credentials": "Tanınmış bir kurumdan alınmış yeterlilikler",
+        "experience": "En az 2 yıl klinik deneyim",
+        "remote": "Uzaktan seans verebilmek"
+      },
+      "plans": {
+        "free": "En fazla 3 danışan",
+        "starter": "En fazla 10 danışan",
+        "pro": "Sınırsız danışan, moderatör programı"
+      },
+      "kicker": "Terapistler için",
+      "heroLead": "Haftasının nasıl geçtiğini bilin,",
+      "heroEm": "daha karşınıza oturmadan.",
+      "heroSub": "Danışanlar seanslar arasında check-in yapar. Siz iki dakikalık bir özet alırsınız. Fazladan doldurulacak bir şey yok.",
+      "heroNote": "Başvuru ücretsiz · Yaklaşık 10 dakika",
+      "whyKicker": "Neden katılmalı",
+      "whyLead": "Daha az evrak işi,",
+      "whyEm": "fazlası değil.",
+      "howKicker": "Nasıl işler",
+      "howLead": "Başvurudan",
+      "howEm": "ilk danışana",
+      "needsKicker": "Kimler başvurabilir",
+      "needsLead": "Neler",
+      "needsEm": "gerekiyor",
+      "pricingKicker": "Fiyatlandırma",
+      "pricingLead": "Ücretsiz başlayın.",
+      "pricingEm": "Büyüdükçe yükseltin.",
+      "everyPlan": "Her planda: tam konsol, araçlar, ilerleme takibi ve yapay zekâ ile seans hazırlığı.",
+      "endTitle": "Zamanınızı evrak işine değil terapiye ayırın.",
+      "cta": "Başvurunuza başlayın",
+      "perMonth": "/ay",
+      "gbp": "Fiyatlar GBP cinsindendir. İstediğiniz zaman iptal edin.",
+      "clientsFree": "Danışanlar size katılmak, check-in yapmak, uygulamalarınızı tamamlamak veya size mesaj göndermek için asla ödeme yapmaz. Seans ücretlerini siz belirlersiniz."
+    }
   },
   "lensToggle": {
     "ariaLabel": "Odaklandığınız şeye göre filtrele",
@@ -586,7 +860,8 @@
   },
   "privacyNote": {
     "short": "Size özel.",
-    "full": "Theralink size özeldir."
+    "full": "Theralink size özeldir.",
+    "withTherapist": "Terapistin yalnızca gizlilik ayarlarında paylaştıklarını görür."
   },
   "onboarding": {
     "lifeExperience": {
@@ -600,7 +875,12 @@
   "notFound": {
     "message": "Hop! Sayfa bulunamadı",
     "returnHome": "Ana Sayfaya Dön",
-    "title": "404"
+    "title": "404",
+    "linkHelp": "Kriz desteği al",
+    "linkReset": "60 saniyede sakinleş",
+    "linkGuides": "Kısa bir rehber oku",
+    "heading": "Bu sayfa burada değil",
+    "body": "Bağlantı eski veya yanlış yazılmış olabilir. Kaydettiğin hiçbir şey kaybolmadı."
   },
   "notificationsPage": {
     "pageDescription": "Dikkatinizi gerektiren her şey, tek bir yerde.",
@@ -616,7 +896,17 @@
     "pageTitle": "Bildirimler · Theralink",
     "back": "Geri",
     "heading": "Bildirimler",
-    "dismiss": "Kapat"
+    "dismiss": "Kapat",
+    "actions": {
+      "review": "İnceleme",
+      "start": "Başlayın",
+      "reply": "Yanıtla",
+      "viewSession": "Seansı görüntüle"
+    },
+    "newCount": "{{count}} yeni",
+    "noneNew": "Yeni bir şey yok",
+    "unread": "Okunmamış",
+    "swipeHint": "Birini temizlemek için sola kaydır"
   },
   "oauthCallback": {
     "completing": "Bağlantı tamamlanıyor…",
@@ -777,7 +1067,11 @@
     "adminConsoleAriaLabel": "Yönetici konsolu",
     "openMenuAriaLabel": "Menüyü aç",
     "settings": "Ayarlar",
-    "signOut": "Çıkış yap"
+    "signOut": "Çıkış yap",
+    "searchOpen": "Ara",
+    "searchClear": "Temizle",
+    "searchLabel": "Araçlarda ve kaynaklarda ara",
+    "searchPlaceholder": "Kaynak, araç veya herhangi bir şey ara..."
   },
   "installPrompt": {
     "inlineTitle": "Uygulamayı telefonuna yükle",
@@ -862,9 +1156,298 @@
   },
   "smartSearch": {
     "crisisBody": "Güvende olmayabilirseniz gerçek insanlar şu anda, her saat yardım edebilir.",
-    "getHelp": "Şimdi yardım al"
+    "getHelp": "Şimdi yardım al",
+    "kindRead": "Kütüphane",
+    "start": "Başlayın",
+    "metaTitle": "Arama | Theralink",
+    "metaDescription": "Yaşadığın şey için doğru yardımı bul.",
+    "kindMoment": "An",
+    "kindExercise": "Egzersiz",
+    "theraDefault": "Bir şeyi konuşabilir miyiz?",
+    "label": "Neler oluyor?",
+    "placeholder": "Neler oluyor?",
+    "clear": "Temizle",
+    "emptyTitle": "Neler olduğunu anlat",
+    "emptyBody": "Kendi sözlerinle yaz. Başlamak için en iyi yeri biz buluruz.",
+    "try1": "Eski sevgilim bana mesaj attı",
+    "try2": "Sınavdan önce uyuyamıyorum",
+    "try3": "Patronum bana bağırdı",
+    "try4": "Kendimi yalnız hissediyorum",
+    "crisisKicker": "Bununla tek başına uğraşmak zorunda değilsin",
+    "crisisTitle": "Lütfen şimdi bir insanla konuş",
+    "whenSafe": "Güvende olduğunda",
+    "reachOne": "Bir kişiye ulaş",
+    "reachOneWhy": "Birini yanına almak için kısa adımlar.",
+    "talkThera": "Thera ile konuş",
+    "startHere": "Buradan başla",
+    "alsoFits": "Bunlar da uygun",
+    "noneTitle": "Henüz tam uyan bir şey yok",
+    "noneBody": "Bunun için bir An oluştur: neler olduğunu yaz, kısa ve pratik adımlar al.",
+    "makeMoment": "Adımlarımı oluştur",
+    "thinking": "En uygun olan aranıyor…",
+    "notQuite": "Tam olarak bu değil mi? Kendi Anını oluştur",
+    "footnote": "Birebir kelimelere göre değil, anlama göre eşleştirilir. Yazdığın hiçbir şey kaydedilmez."
   },
   "selfHarmHelpNote": {
-    "link": "Şimdi yardım al"
-  }
+    "link": "Şimdi yardım al",
+    "body": "Bize söylediğin için teşekkürler. Bu konuda desteği hak ediyorsun."
+  },
+  "profileOverview": {
+    "back": "Geri",
+    "focusAreas": "Odak alanları",
+    "settings": "Ayarlar",
+    "subscriptionDetail": "Planın",
+    "checkIns": "Check-in'ler",
+    "name": "Ad",
+    "app": "Uygulama",
+    "practices": "Pratikler",
+    "you": "Sen",
+    "focusNone": "Henüz seçilmedi",
+    "focusMany": "{{first}} +{{count}} tane daha",
+    "nameFailed": "Adın kaydedilemedi",
+    "daysWith": "Bizimle geçen günler",
+    "since": "{{date}} tarihinden beri Theralink'te",
+    "addName": "Ad ekle",
+    "email": "E-posta",
+    "settingsDetail": "Bildirimler, gizlilik, dil",
+    "subscription": "Abonelik",
+    "help": "Yardım ve destek",
+    "signOut": "Çıkış yap",
+    "editName": "Adın",
+    "cancel": "İptal",
+    "save": "Kaydet"
+  },
+  "back": "Geri",
+  "free": {
+    "back": "Geri",
+    "yourPlan": "Planın",
+    "shareText": "Theralink ruh sağlığıma bakmama yardımcı oluyor. Ücretsiz.",
+    "copied": "Bağlantı kopyalandı",
+    "theraDaily": "Thera, günde en fazla 100 yanıt",
+    "moments": "Tüm Anlar ve Araç kiti",
+    "checkins": "Günlük check-in'ler ve İlerleme",
+    "library": "Kütüphane ve kurslar",
+    "therapist": "Kendi terapistinle bağlanma",
+    "title": "Theralink ücretsiz",
+    "subtitle": "Aşağıdaki her şey senin, hiçbir ücret ödemeden.",
+    "planDetails": "Plan ayrıntıları",
+    "included": "Neler dahil",
+    "shareTitle": "Theralink'i paylaş",
+    "shareBody": "İşine yarayabilecek birini tanıyor musun? Ona bağlantını gönder.",
+    "shareButton": "Bağlantımı paylaş",
+    "plusNote": "Thera ile daha fazla konuşmak ister misin? Thera Plus isteğe bağlı: ayda £4.99 karşılığında günde en fazla 1.000 yanıt.",
+    "plusLink": "Thera Plus'a bak",
+    "sessions": "Terapist seanslarının ödemesi kendi randevu sayfalarında yapılır."
+  },
+  "therapistSessionCard": {
+    "cancelTitle": "Bu seans iptal edilsin mi?",
+    "minutes": "{{count}} dk",
+    "join": "Görüntülüye katıl",
+    "video": "Görüntülü",
+    "completed": "Tamamlandı",
+    "cancelled": "İptal edildi",
+    "noShow": "Gelmedi",
+    "startingSoon": "Birazdan başlıyor",
+    "liveNow": "Şu anda canlı",
+    "startsIn": "Başlangıç: {{when}}",
+    "brief": "Özet",
+    "moreActions": "Bu seans için diğer işlemler",
+    "addGoogle": "Google Takvim'e ekle",
+    "addOther": "Apple, Outlook veya başka bir takvime ekle",
+    "cancelSession": "Seansı iptal et",
+    "joinNote": "Katılım 10 dakika önce açılır · Tarayıcıda çalışır, uygulama gerekmez",
+    "cancelDescription": "{{name}} adlı kişiye seansın iptal edildiği bildirilecek.",
+    "keep": "Seansı koru"
+  },
+  "invitationLink": {
+    "review": "İnceleme",
+    "many": "{{count}} terapist daveti bekliyor",
+    "one": "{{name}} seni bağlanmaya davet etti",
+    "oneNoName": "Bir terapist seni bağlanmaya davet etti"
+  },
+  "concept": {
+    "navPricing": "Fiyatlandırma",
+    "f": {
+      "c1t": "O anda destek",
+      "c1b": "Panik, fazla düşünme, keyifsizlik ve uykusuz geceler için yönlendirmeli \"Şu an için\" egzersizleri.",
+      "c2t": "Özel ve güvenli",
+      "c2b": "Saklamada ve aktarımda şifreli. Sözlerin asla yapay zekâ eğitiminde kullanılmaz.",
+      "c3t": "Kendi sözlerinle ilerleme",
+      "c3b": "Yalnızca gerçekten yazdıklarından ve kaydettiklerinden yola çıkarak neyin iyi geldiğini gör.",
+      "c4t": "İhtiyacın olduğunda gerçek insanlar",
+      "c4bNoCircles": "Bir terapist bul, zaten görüştüğün terapisti bağla veya aile hekiminle bir özet paylaş.",
+      "t1t": "Danışan yönetimi",
+      "t1b": "Danışanlarınızın, seanslarınızın, notlarınızın ve seanslar arası çalışmaların tek bir görünümü.",
+      "t2t": "Güvenli ve uyumlu",
+      "t2b": "AES-256 şifreleme, sıkı erişim kuralları ve GDPR ile uyumlu veri işleme.",
+      "t3t": "Harekete dönüştürülebilir içgörüler",
+      "t3b": "Danışanların gerçekten kaydettiklerinden oluşturulan seans öncesi özetler.",
+      "t4t": "Her ortama uyum sağlar",
+      "t4b": "Bağımsız çalışanlar, grup uygulamaları ve kurumlar için tasarlandı."
+    },
+    "featuresEyebrow": "Daha insani bir yol",
+    "featuresTitle": "Daha iyi bir ruh sağlığı bakımı için ihtiyacınız olan her şey",
+    "featuresSub": "Entegre araçlar. Anlamlı içgörüler. Herkes için daha bağlantılı bir deneyim.",
+    "forProviders": "Sağlayıcılar için",
+    "navProviders": "Sağlayıcılar için",
+    "forOrganisations": "Kurumlar için",
+    "navOrganisations": "Kurumlar için",
+    "previewNoteFeatures": "Theralink'ten örnek ekranlar.",
+    "cardBreathing": "Nefes egzersizi",
+    "breatheIn": "Nefes al",
+    "resetStep1": "Nefesini yavaşlat",
+    "resetStep2": "Görebildiğin 5 şeyi say",
+    "resetStep3": "Sıradaki küçük bir adımı seç",
+    "cardReset": "60 saniyelik sıfırlama",
+    "cardReflection": "Seans arası notu",
+    "cardReflectionText": "Bugün neyin iyi geldiği ve bir sonraki seansıma ne getirmek istediğim.",
+    "cardReflectionNote": "Sana özel. Yalnızca istersen paylaş.",
+    "navResources": "Kaynaklar",
+    "getStarted": "Başla"
+  },
+  "safetyPlan": {
+    "edit": "Düzenle",
+    "makeTitle": "Güvenlik planı oluştur",
+    "makeBody": "En iyisi sakin bir günde yapmak. Sonra ihtiyacın olduğunda hep burada olur.",
+    "helps": "Bana iyi gelenler",
+    "around": "Yakınında olabileceğim insanlar ve yerler",
+    "safer": "Ortamımı daha güvenli tutmak",
+    "reasons": "Benim için önemli olanlar",
+    "title": "Güvenlik planım",
+    "people": "Arayabileceğim kişiler",
+    "call": "{{name}} adlı kişiyi ara"
+  },
+  "getBack": {
+    "edit": "Düzenle",
+    "thisWeek": "Bu hafta",
+    "worthKnowing": "Bilmeye değer",
+    "copy": "Kopyala",
+    "reading": "Yazdıkların okunuyor…",
+    "title": "Sana geri dönen",
+    "standsOut": "Öne çıkanlar",
+    "copied": "Kopyalandı",
+    "doneEditing": "Tamam"
+  },
+  "savedNotice": {
+    "title": "Kaydedilenler",
+    "open": "Açık",
+    "where": "Kaydettiğin çalışmalara eklendi."
+  },
+  "copingPlan": {
+    "close": "Kapat",
+    "saving": "Kaydediliyor…",
+    "clientHeading": "Başa çıkma planın",
+    "clientNote": "Terapistinle birlikte yazıldı. Güncellenme: {{date}}.",
+    "emergency": "O anda tehlikedeysen Yardım al sayfasını kullan veya yerel acil yardım numaranı ara.",
+    "saveFailed": "Başa çıkma planı kaydedilemedi",
+    "saved": "Başa çıkma planı danışanınızla paylaşıldı",
+    "heading": "Kişisel başa çıkma planı",
+    "sharedNote": "Danışanınız bu planı Terapistim bölümünden açabilir.",
+    "emptyNote": "Zor anlar için birlikte bir plan yazın. Danışanınız kaydettiğinizde görür.",
+    "edit": "Planı görüntüle veya düzenle",
+    "create": "Başa çıkma planı oluştur",
+    "save": "Kaydet ve paylaş"
+  },
+  "homeRail": {
+    "helpTitle": "Hemen yardım al",
+    "prompt1": "Aklımda çok şey var",
+    "prompt2": "Kaygılı hissediyorum",
+    "prompt3": "Biraz farklı bir bakış iyi gelebilir",
+    "theraSub": "Her zaman destekleyici bir alan.",
+    "hiName": "Merhaba {{name}}, bugün nasıl hissediyorsun?",
+    "hi": "Merhaba, bugün nasıl hissediyorsun?",
+    "message": "Thera'ya yaz…",
+    "helpSub": "Krizdeysen veya hemen desteğe ihtiyacın varsa yalnız değilsin.",
+    "viewResources": "Kaynakları görüntüle"
+  },
+  "languagePicker": {
+    "label": "Dil: {{language}}"
+  },
+  "unsaved": {
+    "title": "Kaydetmeden çıkılsın mı?",
+    "bodyWith": "{{what}} kaybolacak. Bu geri alınamaz.",
+    "body": "Burada yazdıkların kaybolacak. Bu geri alınamaz.",
+    "keepEditing": "Düzenlemeye devam et",
+    "discard": "Sil ve çık"
+  },
+  "evening": {
+    "eyebrow": "Akşam gevşemesi",
+    "doneTitleName": "Bugünlük yeterince yaptın. İyi geceler, {{name}}.",
+    "doneTitle": "Bugünlük yeterince yaptın. İyi geceler.",
+    "doneBody": "Artık telefonunu bırakabilirsin. Yarın yeni bir başlangıç.",
+    "title": "Günü nazikçe kapat",
+    "focusClosure": "Seçtiğin alanlar etrafında sakin bir kapanış; bu gece onlar üzerinde daha fazla çalışma yok.",
+    "oneIsEnough": "Sadece birini seç. Bu gece için bu yeterli."
+  },
+  "quoteBand": {
+    "text": "\"Seanslar arasında danışana daha iyi destek. Terapiste daha az zihinsel yük.\"",
+    "attr": "Theralink'in sözü"
+  },
+  "emailAllNotifications": {
+    "saveFailed": "Bu ayar kaydedilemedi",
+    "label": "Bildirimlerimi e-postayla gönder",
+    "desc": "Bildirimlerinde yeni bir şey göründüğünde e-posta al."
+  },
+  "chatConcept": {
+    "welcome": "Merhaba, ben Thera.",
+    "introductionShort": "Seni dinlemek ve aklındaki her ne ise yardımcı olmak için buradayım.",
+    "urgentTitle": "Acil desteğe mi ihtiyacın var?",
+    "urgentDescription": "Krizdeysen veya kendini güvende hissetmiyorsan lütfen hemen yardım için birine ulaş.",
+    "getHelp": "Hemen Yardım Al",
+    "placeholder": "Aklındakileri paylaş..."
+  },
+  "addClients": {
+    "byEmail": "E-postayla davet et",
+    "shareLink": "Davet bağlantınızı paylaşın",
+    "import": "Liste içe aktar",
+    "title": "Danışan ekle",
+    "linkTitle": "Davet bağlantınız",
+    "linkDesc": "Birini sizinle bağlayan bir bağlantı veya kod paylaşın."
+  },
+  "assignmentOutcome": {
+    "completedOn": "{{date}} tarihinde tamamlandı",
+    "score": "Puan {{score}} · {{severity}}",
+    "noScore": "Bu görev verildiğinden beri kaydedilen anket yanıtı yok.",
+    "noNote": "Danışan not bırakmadı."
+  },
+  "calendarFeedCard": {
+    "addGoogle": "Google Takvim'e ekle",
+    "failed": "İşlem gerçekleşmedi",
+    "failedDesc": "Hiçbir şey değişmedi. Lütfen tekrar deneyin.",
+    "replaced": "Yeni bağlantı oluşturuldu. Eskisi artık çalışmıyor.",
+    "turnedOff": "Takvim bağlantısı kapatıldı.",
+    "addApple": "Apple Takvim'e ekle",
+    "addOutlook": "Outlook'a ekle",
+    "copied": "Takvim bağlantısı kopyalandı",
+    "copyFailed": "Kopyalanamadı. Bağlantıyı seçip elle kopyalayın.",
+    "title": "Takvim bağlantısı",
+    "intro": "Theralink seanslarınızı Google, Apple veya Outlook takviminizde diğer her şeyin yanında görün. Seanslar, danışan adı olmadan \"Theralink session\" olarak görünür.",
+    "loadFailed": "Takvim bağlantınız şu anda yüklenemedi. Tekrar denemek için bu bölümü yeniden açın.",
+    "create": "Takvim bağlantımı oluştur",
+    "linkLabel": "Özel takvim bağlantınız",
+    "copy": "Bağlantıyı kopyala",
+    "howTitle": "Nasıl eklenir",
+    "howGoogle": "Google Takvim: yukarıdaki düğme, bağlantı doldurulmuş halde açar. Elle yapmak için bir bilgisayardan calendar.google.com adresinde: Diğer takvimler, artı işareti, ardından \"URL'den\". Google Takvim telefon uygulaması bağlantı ekleyemez.",
+    "howApple": "Apple Takvim: Dosya, ardından \"Yeni Takvim Aboneliği\". Bağlantıyı yapıştırın.",
+    "howOutlook": "Outlook: Takvim ekle, ardından \"Web'den abone ol\". Bağlantıyı yapıştırın.",
+    "delay": "Takvim uygulamaları kendi zamanlamasıyla yenilenir, bu yüzden yeni bir randevunun orada görünmesi birkaç saat sürebilir. Theralink'in kendisi her zaman günceldir.",
+    "secret": "Bu bağlantıya sahip herkes seans saatlerinizi görebilir, bu yüzden kendinize saklayın. Yanlışlıkla paylaşılırsa değiştirin.",
+    "replace": "Bağlantıyı değiştir",
+    "turnOff": "Kapat"
+  },
+  "guide": {
+    "readMore": "Kütüphane rehberini oku: {{title}}"
+  },
+  "changeFailed": {
+    "body": "Bu değişiklik kaydedilmedi. Lütfen tekrar dene."
+  },
+  "saveFailed": {
+    "title": "Henüz kaydedilmedi",
+    "body": "Yazdıkların hâlâ burada. Bağlantını kontrol edip tekrar dene."
+  },
+  "loading": "Lütfen bekle...",
+  "journalNewEntry": {
+    "pageTitle": "Yeni günlük yazısı"
+  },
+  "skipToContent": "Ana içeriğe geç"
 }

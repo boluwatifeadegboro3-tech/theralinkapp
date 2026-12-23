@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "Kehidupan sehari-hari dan diri sendiri", "subtitle": "Apa yang menyertaimu di sebagian besar hari" },
-    "relationships": { "title": "Hubungan", "subtitle": "Orang-orang yang membentuk hari-harimu" },
-    "loss_and_change": { "title": "Kehilangan dan perubahan", "subtitle": "Sesuatu yang meninggalkan bekas" },
-    "identity_and_meaning": { "title": "Identitas dan harga diri", "subtitle": "Siapa dirimu, sedang menjadi siapa" },
-    "work_and_money": { "title": "Pekerjaan, studi, dan uang", "subtitle": "Tekanan yang kamu bawa sepanjang minggu" },
-    "trauma_and_past": { "title": "Trauma dan pengalaman sulit", "subtitle": "Hal-hal yang masih terasa berat" },
-    "parenthood": { "title": "Menjadi orang tua", "subtitle": "Beban membesarkan seseorang" },
-    "big_life_moments": { "title": "Momen besar kehidupan", "subtitle": "Babak yang telah berubah" },
-    "hidden_struggles": { "title": "Perjuangan tersembunyi", "subtitle": "Hal-hal yang kamu simpan sendiri" }
+    "daily_life_and_self": {
+      "title": "Kehidupan sehari-hari dan diri sendiri",
+      "subtitle": "Apa yang menyertaimu di sebagian besar hari"
+    },
+    "relationships": {
+      "title": "Hubungan",
+      "subtitle": "Orang-orang yang membentuk hari-harimu"
+    },
+    "loss_and_change": {
+      "title": "Kehilangan dan perubahan",
+      "subtitle": "Sesuatu yang meninggalkan bekas"
+    },
+    "identity_and_meaning": {
+      "title": "Identitas dan harga diri",
+      "subtitle": "Siapa dirimu, sedang menjadi siapa"
+    },
+    "work_and_money": {
+      "title": "Pekerjaan, studi, dan uang",
+      "subtitle": "Tekanan yang kamu bawa sepanjang minggu"
+    },
+    "trauma_and_past": {
+      "title": "Trauma dan pengalaman sulit",
+      "subtitle": "Hal-hal yang masih terasa berat"
+    },
+    "parenthood": {
+      "title": "Menjadi orang tua",
+      "subtitle": "Beban membesarkan seseorang"
+    },
+    "big_life_moments": {
+      "title": "Momen besar kehidupan",
+      "subtitle": "Babak yang telah berubah"
+    },
+    "hidden_struggles": {
+      "title": "Perjuangan tersembunyi",
+      "subtitle": "Hal-hal yang kamu simpan sendiri"
+    },
+    "anxiety_and_fear": {
+      "title": "Kecemasan dan ketakutan",
+      "subtitle": "Apa yang membuat Anda cemas"
+    },
+    "health_and_body": {
+      "title": "Kesehatan dan tubuh",
+      "subtitle": "Bagaimana tubuh Anda memengaruhi Anda"
+    },
+    "habits_and_coping": {
+      "title": "Kebiasaan dan cara menghadapi",
+      "subtitle": "Cara menghadapi masalah yang ingin Anda ubah"
+    },
+    "belonging_and_identity": {
+      "title": "Rasa memiliki dan identitas",
+      "subtitle": "Siapa diri Anda di dunia"
+    }
   },
   "items": {
     "mind_wont_switch_off": "Pikiran saya sibuk dan tidak bisa berhenti",
@@ -102,6 +145,30 @@
     "alone_in_this": "Saya merasa sendirian dalam hal ini",
     "pretending_im_fine": "Saya berpura-pura baik-baik saja",
     "scared_to_be_judged": "Saya takut dihakimi",
-    "thoughts_that_scare_me": "Saya punya pikiran-pikiran yang menakutkan saya"
+    "thoughts_that_scare_me": "Saya punya pikiran-pikiran yang menakutkan saya",
+    "panic_attacks": "Saya mengalami serangan panik",
+    "health_worries": "Saya sering khawatir tentang kesehatan saya",
+    "social_situations_anxious": "Situasi sosial membuat saya cemas",
+    "on_edge_most_of_time": "Saya hampir selalu merasa tegang",
+    "avoid_what_scares_me": "Saya menghindari hal yang menakutkan bagi saya",
+    "afraid_something_bad": "Saya takut sesuatu yang buruk akan terjadi",
+    "long_term_illness_or_pain": "Saya hidup dengan penyakit atau nyeri jangka panjang",
+    "body_working_against_me": "Tubuh saya terasa seperti melawan saya",
+    "recovering_from_illness": "Saya sedang memulihkan diri dari penyakit atau cedera",
+    "eating_hard_to_manage": "Pola makan saya terasa sulit diatur",
+    "tired_all_the_time": "Saya selalu lelah",
+    "hormones_affecting_mood": "Hormon atau menopause memengaruhi suasana hati saya",
+    "drinking_more_than_id_like": "Saya minum alkohol lebih banyak dari yang saya inginkan",
+    "cant_stop_scrolling": "Saya tidak bisa berhenti menggulir layar",
+    "food_to_cope": "Saya memakai makanan untuk mengatasi perasaan",
+    "habit_to_break": "Saya punya kebiasaan yang ingin saya hentikan",
+    "keep_putting_off": "Saya terus menunda-nunda",
+    "hurt_myself_when_too_much": "Saya menyakiti diri sendiri saat semuanya terasa terlalu berat",
+    "dont_belong_anywhere": "Saya merasa tidak punya tempat di mana pun",
+    "racism_or_discrimination": "Saya pernah mengalami rasisme atau diskriminasi",
+    "far_from_home": "Saya tinggal jauh dari rumah atau keluarga",
+    "might_be_neurodivergent": "Saya rasa saya mungkin neurodivergen (ADHD, autisme)",
+    "diagnosed_adhd_or_autism": "Saya sudah didiagnosis ADHD atau autisme",
+    "feel_different": "Saya merasa berbeda dari orang-orang di sekitar saya"
   }
 }

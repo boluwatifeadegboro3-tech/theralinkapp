@@ -95,7 +95,12 @@
       "social": "Relations"
     },
     "noMatch": "Aucune compétence ne correspond pour l'instant.",
-    "clearSearch": "Effacer la recherche"
+    "clearSearch": "Effacer la recherche",
+    "start": "Démarrer",
+    "progressOf": "{{count}} sur {{total}}",
+    "minutes": "{{count}} min",
+    "learned": "Appris",
+    "practiseToday": "Pratiquer aujourd'hui"
   },
   "toasts": {
     "practiceLoggedTitle": "Pratique enregistrée !",

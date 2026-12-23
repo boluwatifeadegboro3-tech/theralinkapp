@@ -73,7 +73,7 @@
     "explainer": "서클은 중재자가 진행하는 실시간 그룹 세션입니다. 훈련받은 중재자가 매 모임을 시작하고 이끕니다. 회원이 되면 참여 링크가 표시됩니다.",
     "riskFlagNotice": "서클 이용이 일시적으로 제한되었습니다. <link>도움 받기 페이지</link>를 방문해 주세요.",
     "couldNotLoadCircles": "지금 서클을 불러오지 못했습니다. 연결 문제이거나 저희 쪽 오류일 수 있습니다.",
-    "noCirclesAvailable": "현재 가입할 수 있는 서클이 없습니다. 곧 다시 확인해 주세요.",
+    "noCirclesAvailable": "지금 열려 있는 서클이 없어요. 새 서클이 정기적으로 열리니 곧 다시 확인해 주세요.",
     "tryAgain": "다시 시도",
     "allSessionsFull": "모든 세션 정원 마감",
     "allCirclesFullNotice": "이 주제의 모든 서클이 현재 정원 마감 상태입니다. 자리가 나거나 새 서클이 만들어지면 알림을 받으려면 대기자 명단에 등록하세요.",
@@ -110,7 +110,38 @@
       "inviteDeclinedDesc": "대기자 명단에서 제외되었습니다.",
       "reportSubmittedTitle": "신고가 접수되었습니다",
       "reportSubmittedDesc": "커뮤니티를 안전하게 지켜주셔서 감사합니다."
-    }
+    },
+    "back": "뒤로",
+    "heroA": "당신만",
+    "heroB": "그런 게 아니에요.",
+    "heroSub": "훈련받은 중재자가 이끄는 소규모 그룹이에요.",
+    "noneJoined": "아직 참여한 서클이 없어요.",
+    "howItWorks": "서클 이용 방법",
+    "how": [
+      {
+        "title": "서클 참여하기",
+        "body": "비슷한 경험을 가진 소규모 그룹이에요."
+      },
+      {
+        "title": "실시간으로 만나기",
+        "body": "중재자가 각 세션을 시작하고 안내해요."
+      },
+      {
+        "title": "원하는 것만 나누기",
+        "body": "듣기만 해도 언제나 충분해요."
+      }
+    ],
+    "yourCircle": "나의 서클",
+    "findACircle": "서클 찾기",
+    "topicFilter": "주제",
+    "allTopics": "전체",
+    "zoneYours": "시간은 내 시간대 기준이에요.",
+    "zoneOther": "시간은 {{zone}} 기준이에요.",
+    "weekly": "매주 모임",
+    "whatYouCover": "다루게 될 내용",
+    "youreIn": "참여 중이에요",
+    "tryAnotherTime": "다른 시간 선택하기",
+    "reportProblem": "문제 신고"
   },
   "communityRulesCard": {
     "title": "커뮤니티 규칙",
@@ -121,7 +152,8 @@
       "권유, 스팸, 플랫폼 외부로의 유인을 금지합니다.",
       "세션 안건과 시간 제한을 지켜 주세요.",
       "개인정보를 존중해 주세요. 개인적인 세부 사항을 공유하지 마세요."
-    ]
+    ],
+    "summary": "모든 회원이 동의하는 {{n}}가지 규칙"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "세션 진행 안건: {{title}}",
@@ -140,13 +172,16 @@
     "remainingMinutes": "{{minutes}}분 남음"
   },
   "myCirclesSection": {
-    "heading": "내 서클",
+    "heading": "나의 서클",
     "activeMember": "활성 회원",
     "scheduleTBC": "일정 미정",
     "dayPlural": "매주 {{day}}",
     "joinSession": "세션 참여",
-    "noLinkYet": "아직 링크가 없습니다",
-    "leave": "탈퇴"
+    "noLinkYet": "링크가 아직 준비되지 않았어요",
+    "leave": "탈퇴",
+    "nextSession": "다음 세션: {{when}}",
+    "people_one": "{{count}}명",
+    "people_other": "{{count}}명"
   },
   "circleCard": {
     "full": "정원 마감",
@@ -162,13 +197,13 @@
     "selectIssueTypePlaceholder": "문제 유형 선택",
     "issueHarassment": "괴롭힘",
     "issueInappropriateContent": "부적절한 콘텐츠",
-    "issueCrisisBehavior": "위기 행동",
-    "issueRuleViolation": "규칙 위반",
+    "issueCrisisBehavior": "위기 행동 / 자해 관련 표현",
+    "issueRuleViolation": "규칙 또는 경계 위반",
     "issueOther": "기타",
     "additionalNotesLabel": "추가 메모 (선택 사항)",
     "additionalNotesPlaceholder": "추가로 알려주실 내용이 있다면 입력해 주세요...",
     "submitReport": "신고 제출",
-    "onWaitlist": "대기 중",
+    "onWaitlist": "대기자 명단에 있음",
     "fullTryAnother": "정원이 찼습니다. 다른 세션을 이용해 보세요",
     "joinWaitlist": "대기 목록 등록",
     "join": "참여하기",

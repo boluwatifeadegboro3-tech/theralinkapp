@@ -174,7 +174,7 @@
       },
       "personalization": {
         "title": "Suggestions personnalisées",
-        "description": "Permet à Thera d'utiliser vos bilans et réflexions pour façonner le Focus du Jour et les analyses."
+        "description": "Permet à Theralink d'utiliser vos check-ins, réflexions et priorités choisies pour façonner la priorité du jour, les observations et des recommandations privées."
       },
       "memory": {
         "title": "Se souvenir des choses entre les sessions",
@@ -232,7 +232,8 @@
       "leaveFailed": "Impossible de quitter le cercle. Veuillez réessayer.",
       "leftTitle": "Cercle quitté",
       "leftDescription": "Vous avez quitté « {{title}} »"
-    }
+    },
+    "leaveCircleAria": "Quitter {{title}}"
   },
   "connectTherapistCard": {
     "title": "Se connecter à un thérapeute",
@@ -338,7 +339,9 @@
       "profileDeletedTitle": "Profil public supprimé",
       "profileDeletedDescription": "Vous n'êtes plus répertorié sur Trouver un Thérapeute.",
       "savedTitle": "Modifications enregistrées",
-      "savedDescription": "Votre profil public a été mis à jour."
+      "savedDescription": "Votre profil public a été mis à jour.",
+      "pendingTitle": "Envoyé pour examen",
+      "pendingDescription": "Notre équipe examine les nouveaux profils avant qu'ils apparaissent dans l'annuaire."
     },
     "saved": "Enregistré"
   },
@@ -346,8 +349,8 @@
     "title": "Notifications",
     "description": "Choisissez les mises à jour que vous souhaitez recevoir.",
     "dailyQuote": {
-      "label": "Citation Inspirante Quotidienne",
-      "description": "Recevez une citation motivante personnalisée chaque jour"
+      "label": "Un moment pour aujourd'hui",
+      "description": "Une courte réflexion et une douce invitation à faire un check-in, à l'heure choisie ci-dessous"
     },
     "circleReminders": {
       "label": "Rappels de Session de Cercle",
@@ -355,7 +358,7 @@
     },
     "weeklySummary": {
       "label": "Résumé Hebdomadaire de Progrès",
-      "description": "Recevez un résumé hebdomadaire de votre parcours de bien-être"
+      "description": "Un résumé hebdomadaire de votre parcours de bien-être, le dimanche à l'heure choisie ci-dessous"
     },
     "milestones": {
       "label": "Réussite d'Étapes Clés",
@@ -363,13 +366,13 @@
     },
     "checkinReminder": {
       "label": "Rappel de Bilan Quotidien",
-      "description": "Une incitation douce pour compléter votre bilan quotidien"
+      "description": "Un petit rappel pour faire votre check-in quotidien, à l'heure choisie ci-dessous"
     }
   },
   "nudgeTimeCard": {
-    "title": "Heure de rappel préférée",
-    "description": "Quand devrions-nous vous taper doucement sur l'épaule ? Trop de friction fait baisser les taux de bilan, donc nous nous limitons à une incitation douce par jour.",
-    "sendLabel": "Envoyer mon rappel quotidien le…",
+    "title": "Quand devons-nous vous écrire ?",
+    "description": "Choisissez l'heure exacte de votre rappel de check-in quotidien, de votre moment du jour et de votre résumé hebdomadaire. Un petit rappel, à votre rythme, pas au nôtre.",
+    "sendLabel": "Envoyer mes rappels à",
     "placeholder": "Choisir une heure",
     "options": {
       "morning": "Matin (vers 9h00)",
@@ -534,7 +537,9 @@
     "toastPasswordsDontMatchDescription": "Assure-toi que les deux mots de passe correspondent.",
     "toastPasswordUpdatedTitle": "Mot de passe mis à jour",
     "toastPasswordUpdatedDescription": "Ton mot de passe a été changé avec succès.",
-    "toastUpdateFailedDescription": "Impossible de mettre à jour le mot de passe. Réessaie."
+    "toastUpdateFailedDescription": "Impossible de mettre à jour le mot de passe. Réessaie.",
+    "showPasswordAria": "Afficher le mot de passe",
+    "hidePasswordAria": "Masquer le mot de passe"
   },
   "appearanceSettings": {
     "themeCardTitle": "Thème",
@@ -583,5 +588,52 @@
       "title": "Vos données Theralink"
     },
     "preparing": "Préparation en cours..."
+  },
+  "privacyPage": {
+    "title": "Confidentialité",
+    "checkIns": "Check-ins",
+    "practices": "Écrits et pratiques",
+    "moments": "Moments enregistrés",
+    "momentsBody": "Ce que vous avez noté pour vous en souvenir",
+    "tryAgain": "Réessayer",
+    "metaDescription": "Choisissez ce que voit votre thérapeute.",
+    "subtitleChoose": "Vous choisissez ce que voit votre thérapeute. Activez ce que vous voulez partager et désactivez ce que vous préférez garder pour vous.",
+    "heading": "Votre thérapeute peut voir",
+    "checkInsBody": "Votre ressenti, ce que vous avez écrit et les résultats de vos bilans",
+    "practicesBody": "Journal, boîte à outils et Moments",
+    "note": "Désactiver une catégorie masque aussi ce que vous avez déjà enregistré de ce type. Pour garder une seule entrée privée, ouvrez-la dans",
+    "history": "Historique",
+    "never": "Vos notes d'humeur, de stress, de sommeil et d'énergie et vos conversations avec Thera ne sont jamais montrées.",
+    "couldNotSave": "L'enregistrement a échoué. Veuillez réessayer.",
+    "couldNotLoad": "Vos choix de confidentialité n'ont pas pu se charger. Rien n'a changé."
+  },
+  "theraPlus": {
+    "notNow": "La garder",
+    "yourPlan": "Votre plan",
+    "name": "Thera Plus",
+    "rowValue": "Offre et facturation",
+    "free": "Gratuit",
+    "freeBody": "100 réponses de Thera par jour. Tout le reste de Theralink est inclus.",
+    "perMonth": "par mois",
+    "point1": "Jusqu'à 1 000 réponses de Thera par jour",
+    "point2": "La même Thera, la même confidentialité",
+    "point3": "Résiliable à tout moment, ici dans les Paramètres",
+    "get": "Obtenir Thera Plus",
+    "opening": "Ouverture…",
+    "plusBody": "Jusqu'à 1 000 réponses de Thera par jour.",
+    "endsOn": "Se termine le {{date}}. Vous gardez Thera Plus jusque-là.",
+    "renewsOn": "Renouvellement le {{date}} pour £4.99.",
+    "receipts": "Reçus et carte de paiement",
+    "keep": "Garder Thera Plus",
+    "cancel": "Résilier Thera Plus",
+    "saving": "Enregistrement…",
+    "confirmTitle": "Résilier Thera Plus ?",
+    "confirmBody": "Vous le gardez jusqu'au {{date}}. Ensuite, vous revenez à 100 réponses gratuites de Thera par jour. Vous ne serez plus débité.",
+    "confirmCancel": "Oui, résilier",
+    "cancelledToast": "Thera Plus se terminera le {{date}}",
+    "keptToast": "Thera Plus continue",
+    "failed": "Cela n'a pas fonctionné. Veuillez réessayer.",
+    "loadFailed": "Votre offre n'a pas pu être chargée.",
+    "retry": "Réessayer"
   }
 }

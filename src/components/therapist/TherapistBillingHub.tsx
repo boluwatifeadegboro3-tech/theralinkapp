@@ -18,6 +18,7 @@ import { generateSuperbillPdf } from '@/lib/generateSuperbillPdf';
 import { useToast } from '@/hooks/use-toast';
 import type { Database } from '@/integrations/supabase/types';
 import { readFunctionError } from '@/lib/functionError';
+import { dateLanguage } from '@/lib/dateFormat';
 
 type Charge = Pick<Database['public']['Tables']['session_charges']['Row'], 'id' | 'client_id' | 'session_date' | 'amount' | 'currency' | 'paid_status' | 'cpt_code' | 'diagnosis_code' | 'paid_via' | 'paid_at' | 'stripe_checkout_session_id'>;
 
@@ -134,7 +135,7 @@ export function TherapistBillingHub({ planExtras, planPill }: { planExtras?: Rea
   };
   const niceDate = (value: string) => {
     const d = new Date(`${value}T12:00:00`);
-    return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+    return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString(dateLanguage(), { weekday: 'short', day: 'numeric', month: 'short' });
   };
   const monthKey = new Date().toISOString().slice(0, 7);
   const currencyOf = charges[0]?.currency || 'gbp';
@@ -197,7 +198,7 @@ export function TherapistBillingHub({ planExtras, planPill }: { planExtras?: Rea
       <TabsContent value="payments" forceMount hidden={tab !== 'payments'} className="mt-0 space-y-4">
         {!loading && !failed && charges.length > 0 && sameCurrency && (
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-border/70 bg-card px-4 py-3"><p className="font-display text-[26px] text-foreground">{money(receivedThisMonth, currencyOf)}</p><p className="text-[12.5px] text-muted-foreground">Received in {new Date().toLocaleDateString(undefined, { month: 'long' })}</p></div>
+            <div className="rounded-2xl border border-border/70 bg-card px-4 py-3"><p className="font-display text-[26px] text-foreground">{money(receivedThisMonth, currencyOf)}</p><p className="text-[12.5px] text-muted-foreground">Received in {new Date().toLocaleDateString(dateLanguage(), { month: 'long' })}</p></div>
             <div className="rounded-2xl border border-border/70 bg-card px-4 py-3"><p className="font-display text-[26px] text-foreground">{money(waitingTotal, currencyOf)}</p><p className="text-[12.5px] text-muted-foreground">Waiting · {waiting.length} {waiting.length === 1 ? 'session' : 'sessions'}</p></div>
           </div>
         )}

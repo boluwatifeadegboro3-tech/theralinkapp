@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "Günlük yaşam ve sen", "subtitle": "Günlerinin çoğunda seninle olan şey" },
-    "relationships": { "title": "İlişkiler", "subtitle": "Günlerini şekillendiren insanlar" },
-    "loss_and_change": { "title": "Kayıp ve değişim", "subtitle": "İz bırakan bir şey" },
-    "identity_and_meaning": { "title": "Kimlik ve öz-değer", "subtitle": "Kim olduğun, kim olmakta olduğun" },
-    "work_and_money": { "title": "İş, okul ve para", "subtitle": "Hafta boyunca taşıdığın baskılar" },
-    "trauma_and_past": { "title": "Travma ve zor deneyimler", "subtitle": "Hâlâ ağırlığı olan şeyler" },
-    "parenthood": { "title": "Ebeveynlik", "subtitle": "Birini büyütmenin ağırlığı" },
-    "big_life_moments": { "title": "Büyük yaşam anları", "subtitle": "Değişen bölümler" },
-    "hidden_struggles": { "title": "Gizli mücadeleler", "subtitle": "İçinde sakladığın şeyler" }
+    "daily_life_and_self": {
+      "title": "Günlük yaşam ve sen",
+      "subtitle": "Günlerinin çoğunda seninle olan şey"
+    },
+    "relationships": {
+      "title": "İlişkiler",
+      "subtitle": "Günlerini şekillendiren insanlar"
+    },
+    "loss_and_change": {
+      "title": "Kayıp ve değişim",
+      "subtitle": "İz bırakan bir şey"
+    },
+    "identity_and_meaning": {
+      "title": "Kimlik ve öz-değer",
+      "subtitle": "Kim olduğun, kim olmakta olduğun"
+    },
+    "work_and_money": {
+      "title": "İş, okul ve para",
+      "subtitle": "Hafta boyunca taşıdığın baskılar"
+    },
+    "trauma_and_past": {
+      "title": "Travma ve zor deneyimler",
+      "subtitle": "Hâlâ ağırlığı olan şeyler"
+    },
+    "parenthood": {
+      "title": "Ebeveynlik",
+      "subtitle": "Birini büyütmenin ağırlığı"
+    },
+    "big_life_moments": {
+      "title": "Büyük yaşam anları",
+      "subtitle": "Değişen bölümler"
+    },
+    "hidden_struggles": {
+      "title": "Gizli mücadeleler",
+      "subtitle": "İçinde sakladığın şeyler"
+    },
+    "anxiety_and_fear": {
+      "title": "Kaygı ve korku",
+      "subtitle": "Seni kaygılandıran şeyler"
+    },
+    "health_and_body": {
+      "title": "Sağlık ve beden",
+      "subtitle": "Bedenin seni nasıl etkiliyor"
+    },
+    "habits_and_coping": {
+      "title": "Alışkanlıklar ve başa çıkma",
+      "subtitle": "Değiştirmek istediğin başa çıkma yolları"
+    },
+    "belonging_and_identity": {
+      "title": "Aidiyet ve kimlik",
+      "subtitle": "Dünyada kim olduğun"
+    }
   },
   "items": {
     "mind_wont_switch_off": "Zihnim meşgul ve bir türlü durmuyor",
@@ -102,6 +145,30 @@
     "alone_in_this": "Bu konuda yalnız hissediyorum",
     "pretending_im_fine": "İyiymişim gibi davranıyorum",
     "scared_to_be_judged": "Yargılanmaktan korkuyorum",
-    "thoughts_that_scare_me": "Beni korkutan düşüncelerim var"
+    "thoughts_that_scare_me": "Beni korkutan düşüncelerim var",
+    "panic_attacks": "Panik atak geçiriyorum",
+    "health_worries": "Sağlığım için çok endişeleniyorum",
+    "social_situations_anxious": "Sosyal ortamlar beni kaygılandırıyor",
+    "on_edge_most_of_time": "Çoğu zaman diken üstünde hissediyorum",
+    "avoid_what_scares_me": "Beni korkutan şeylerden kaçınıyorum",
+    "afraid_something_bad": "Kötü bir şey olacağından korkuyorum",
+    "long_term_illness_or_pain": "Uzun süreli bir hastalık veya ağrıyla yaşıyorum",
+    "body_working_against_me": "Bedenim bana karşı çalışıyor gibi",
+    "recovering_from_illness": "Bir hastalıktan veya yaralanmadan iyileşiyorum",
+    "eating_hard_to_manage": "Yeme düzenimi yönetmek zor geliyor",
+    "tired_all_the_time": "Sürekli yorgunum",
+    "hormones_affecting_mood": "Hormonlar veya menopoz ruh halimi etkiliyor",
+    "drinking_more_than_id_like": "İstediğimden fazla içki içiyorum",
+    "cant_stop_scrolling": "Ekranı kaydırmayı bırakamıyorum",
+    "food_to_cope": "Başa çıkmak için yemeğe sığınıyorum",
+    "habit_to_break": "Bırakmak istediğim bir alışkanlık edindim",
+    "keep_putting_off": "İşleri sürekli erteliyorum",
+    "hurt_myself_when_too_much": "Her şey fazla geldiğinde kendime zarar veriyorum",
+    "dont_belong_anywhere": "Hiçbir yere ait hissetmiyorum",
+    "racism_or_discrimination": "Irkçılık veya ayrımcılık yaşadım",
+    "far_from_home": "Evimden veya ailemden uzakta yaşıyorum",
+    "might_be_neurodivergent": "Nöroçeşitli olabileceğimi düşünüyorum (DEHB, otizm)",
+    "diagnosed_adhd_or_autism": "DEHB veya otizm tanısı aldım",
+    "feel_different": "Çevremdeki insanlardan farklı hissediyorum"
   }
 }

@@ -16,7 +16,24 @@
     "racing_heart": "心跳加速",
     "restless": "坐立不安",
     "self_doubt": "自我怀疑",
-    "sensory_overload": "感官过载"
+    "sensory_overload": "感官过载",
+    "fear-of-failure": "害怕失败",
+    "saying-no": "开口拒绝",
+    "rest-guilt": "休息愧疚",
+    "feeling-stuck": "感觉停滞不前",
+    "starting-again": "重新开始",
+    "not-enough": "做得不够",
+    "disappointing-people": "害怕让人失望",
+    "all-or-nothing": "非黑即白的思维",
+    "too-hard-on-yourself": "对自己太苛刻",
+    "overthinking-exhaustion": "想太多带来的疲惫",
+    "control-everything": "试图掌控一切",
+    "asking-for-help": "开口求助",
+    "life-figured-out": "人生时间表的压力",
+    "ashamed": "感到羞愧",
+    "tearful": "想哭",
+    "dreading": "害怕某件事到来",
+    "guilty": "感到内疚"
   },
   "grid": {
     "eyebrow": "此刻",
@@ -51,12 +68,44 @@
       "racing-heart": "缓慢深长地呼气，让心跳慢下来",
       "restless": "释放躁动的能量，然后选一小步接着做",
       "self-doubt": "把怀疑写下来，再更温柔地看看它",
-      "sensory-overload": "调低周围的刺激，让感官休息一下"
+      "sensory-overload": "调低周围的刺激，让感官休息一下",
+      "fear-of-failure": "安抚恐惧，迈出小小的勇敢一步",
+      "saying-no": "找到温和的话语，守护自己的时间",
+      "rest-guilt": "允许自己好好休息",
+      "feeling-stuck": "稍微动一动，找到下一步",
+      "starting-again": "受挫之后，温柔地重新站起来",
+      "not-enough": "看看你做到了什么，为今天定下“足够”的标准",
+      "disappointing-people": "安抚担忧，选出哪些是你该承担的",
+      "all-or-nothing": "在完美与毫无意义之间找到中间地带",
+      "too-hard-on-yourself": "像回应朋友一样回应内心的批评声",
+      "overthinking-exhaustion": "给忙乱的思绪找个安放之处",
+      "control-everything": "分清哪些你能掌控，哪些可以顺其自然",
+      "asking-for-help": "选好向谁求助，以及怎么开口",
+      "life-figured-out": "缓解时间表的压力，找到你的下一步",
+      "heartbreak": "稳住心痛，选一件善待自己的事",
+      "message-my-ex": "暂停一下，写在一个不会发出去的地方",
+      "thinking-about-them": "看清事情的全貌，再回到今天"
     },
     "tileRacingHeart": "我的心跳好快",
     "tileRestless": "我静不下来",
     "tileSelfDoubt": "我在怀疑自己",
-    "tileSensoryOverload": "太吵或太刺眼了"
+    "tileSensoryOverload": "太吵或太刺眼了",
+    "tileFearOfFailure": "我害怕失败",
+    "tileSayingNo": "我需要拒绝",
+    "tileRestGuilt": "一休息我就内疚",
+    "tileFeelingStuck": "我感觉卡住了",
+    "tileStartingAgain": "我需要重新开始",
+    "tileNotEnough": "我做得不够",
+    "tileDisappointingPeople": "我害怕让别人失望",
+    "tileAllOrNothing": "不是全部，就是一无所有",
+    "tileTooHardOnYourself": "我对自己太苛刻了",
+    "tileOverthinkingExhaustion": "想太多让我精疲力尽",
+    "tileControlEverything": "我必须掌控一切",
+    "tileAskingForHelp": "我很难开口求助",
+    "tileLifeFiguredOut": "我早该把人生想明白了",
+    "tileHeartbreak": "我心碎了",
+    "tileMessageMyEx": "我想给前任发消息",
+    "tileThinkingAboutThem": "我忍不住一直想着对方"
   },
   "chrome": {
     "label": "此刻",
@@ -80,13 +129,13 @@
     "notSomethingToClick": "这是需要去做的事，而不是点一下就好",
     "toolkitRecommendationBody": "一个与你写的内容相符的工具。",
     "libraryGuideBody": "一篇与你写的内容相符的简短阅读。",
-    "betterTitle": "很好，这值得被注意到。",
-    "betterBody": "微小的进步会留在神经系统里。要记录下来吗？",
+    "betterTitle": "很好。这个变化值得留意。",
+    "betterBody": "留意一下对你来说有什么不同。可以就停在这里，需要支持时随时回来。",
     "saveAsReflection": "保存为反思",
     "saving": "保存中…",
     "backToDashboard": "返回仪表板",
-    "worseTitle": "谢谢你说出真实的感受。",
-    "sameTitle": "没关系，有时需要不止一次尝试。",
+    "worseTitle": "你不必硬撑过去。",
+    "sameTitle": "没有变化，也是一个有效的回答。",
     "reflectionSaved": "已保存到你的记录",
     "view": "查看",
     "reflectionSaveFailed": "无法保存这条反思",
@@ -109,13 +158,18 @@
     "notSafe": "我不安全",
     "notSafeSub": "立即向今天就能帮忙的人求助",
     "sameCard": "差不多",
-    "howAreYouNowTitle": "你现在感觉怎么样？"
+    "howAreYouNowTitle": "你现在感觉怎么样？",
+    "movingOn": "已保存。正在打开你的下一步…",
+    "betterSub": "回到你的一天",
+    "sameSub": "接下来换个方式试试",
+    "worseSub": "更多支持，一步一步来",
+    "noWrongAnswer": "没有错误答案。"
   },
   "actions": {
     "spiralling": {
       "coldWater": {
-        "label": "用冷水泼脸",
-        "body": "让神经系统从循环中猛然清醒。10秒就够了。"
+        "label": "试试舒适的凉水",
+        "body": "如果适合你，可以用凉水冲冲手。如感到不适或因健康原因不宜，请不要用冷水。"
       },
       "stepOutside": {
         "label": "出门待一分钟",
@@ -167,7 +221,7 @@
     "ground": {
       "holdCold": {
         "label": "握住一件冰凉的东西",
-        "body": "冰块、冷饮，或者让冷水流过手腕。"
+        "body": "试试喝点凉饮，或摸摸熟悉的、有质感的物品，不要用会造成疼痛或极冷的东西。"
       },
       "pressFeet": {
         "label": "把脚踩实在地板上",
@@ -179,7 +233,7 @@
       },
       "coldWaterTool": {
         "label": "冷水",
-        "body": "泼一下脸，比大多数方法重置得更快。"
+        "body": "一个可选的舒适感官调整。它不一定要改变你的感受。"
       },
       "slowerBreathing": {
         "label": "试试放慢呼吸节奏",
@@ -218,7 +272,7 @@
     },
     "anger": {
       "shakeHands": {
-        "label": "用力甩甩双手",
+        "label": "轻轻放松双手",
         "body": "15秒，让紧绷从手上释放出去。"
       },
       "stepOutside": {
@@ -227,7 +281,7 @@
       },
       "moveBody": {
         "label": "让身体动起来把它释放掉",
-        "body": "90秒的握拳、呼吸、动作。"
+        "body": "轻柔的活动和舒适的呼吸，不要用力过度或带攻击性。"
       },
       "drinkWater": {
         "label": "喝点冷水",
@@ -235,7 +289,7 @@
       },
       "writeCantSay": {
         "label": "写下你说不出口的话",
-        "body": "私密的，没有人会看到，让它在纸上宣泄出来。"
+        "body": "写下发生了什么，以及你当时需要什么。是否保存和分享由你决定。"
       },
       "talkToThera": {
         "label": "和Thera聊聊",
@@ -257,7 +311,7 @@
       },
       "writeToThem": {
         "label": "写一些话给TA",
-        "body": "一封不寄出的信，只属于你自己。"
+        "body": "一封可选择写、不寄出的信。是否保存和分享由你决定。"
       },
       "callSomeone": {
         "label": "打给一个认识TA的人",
@@ -282,8 +336,8 @@
         "body": "昏暗的灯光，不看屏幕，然后再回到床上。"
       },
       "breathe478": {
-        "label": "用4-7-8呼吸法做六轮",
-        "body": "这个节奏在告诉身体：可以休息了。"
+        "label": "再试一次轻柔呼吸",
+        "body": "轻松吸气，呼气稍长一些，不要屏气或勉强。"
       },
       "talkToThera": {
         "label": "和Thera聊聊",
@@ -319,15 +373,15 @@
       },
       "fourBreaths": {
         "label": "四次缓慢呼吸，呼气比吸气长",
-        "body": "向身体发出安全的信号。"
+        "body": "试试舒适的节奏，不必强迫自己深呼吸或屏气。"
       },
       "writeWorry": {
         "label": "用一句话写下这份担忧",
-        "body": "写在纸上，它就不再继续膨胀。"
+        "body": "写一句话，也许能让这个担忧更容易面对；它不需要立刻解决。"
       },
       "stepOutside": {
         "label": "出门或打开一扇窗",
-        "body": "更凉的空气比思考更快地改变状态。"
+        "body": "如果安全且舒适，换个环境待一会儿。"
       },
       "tryGrounding": {
         "label": "试试稳定练习",
@@ -353,7 +407,7 @@
       },
       "doTask": {
         "label": "做一件小小的实际的事",
-        "body": "洗碗、整理房间、散个小步，身体能打破循环。"
+        "body": "如果有帮助，选一个做得到的活动或日常小事。休息也是一种选择。"
       },
       "talkToThera": {
         "label": "和Thera聊聊",
@@ -402,20 +456,24 @@
       "talkToThera": {
         "label": "和Thera聊聊",
         "body": "不能替代真实的联结，但此刻可以是一种陪伴。"
+      },
+      "reachOutTool": {
+        "label": "联系一个人",
+        "body": "选一个人，发一条简短的消息。“主动联系”工具可以帮你措辞。"
       }
     },
     "panicky": {
       "coldWater": {
         "label": "冷水泼在脸上或手腕上",
-        "body": "激活潜水反射，是最快的身体重置方式。"
+        "body": "一块舒适的凉毛巾也许能帮助转移注意力。避免极冷，如不适合请跳过。"
       },
       "pressFeet": {
         "label": "用力把脚踩在地板上",
-        "body": "感受地面，你现在的身体是安全的。"
+        "body": "感受地面，看看周围环境。如果你处于危险中，请优先寻求帮助。"
       },
       "breatheOut": {
         "label": "呼气比吸气更长",
-        "body": "吸气4秒，呼气8秒，直到这波情绪过去。"
+        "body": "如果舒适，试试吸气数四下、呼气数六下。如果头晕或更难受，请停止这个节奏。"
       },
       "tryGrounding": {
         "label": "试试稳定练习",
@@ -433,7 +491,7 @@
       },
       "coldWater": {
         "label": "用冷水拍脸或敷手腕",
-        "body": "降温有助于心跳减缓。"
+        "body": "一块舒适的凉毛巾可以帮助转移注意力。它不是针对心脏症状的治疗。"
       },
       "sitDown": {
         "label": "坐下并往后靠",
@@ -531,11 +589,12 @@
     "thatsEnough": "这样就够了",
     "tryGrounding": "试试稳定练习",
     "talkToThera": "和Thera聊聊",
-    "done": "你把它稍微慢下来了。",
+    "done": "花点时间留意你现在的感受。",
     "howItWorks": "说出脑中盘旋的东西，决定它是需要你现在关注还是可以等等，然后放慢呼吸几轮。焦虑往往在念头有地方可去之后就会缓解。",
     "privateLine": "仅对您可见。",
     "urgentHelp": "获取紧急帮助",
-    "tryGroundingInstead": "试试稳定练习"
+    "tryGroundingInstead": "试试稳定练习",
+    "kicker": "我很焦虑 · 3 个简短步骤"
   },
   "numb": {
     "headingPlain": "麻木是一种保护。",
@@ -553,8 +612,9 @@
     "notePlaceholder": "不必有压力，一个词也可以。",
     "talkToThera": "和Thera聊聊",
     "thatsEnough": "这样就够了",
-    "done": "你陪着它待了一会儿，这很重要。",
-    "howItWorks": "麻木是一种保护，不是需要快速解决的问题。这些是重新开始感受的小小、无压力的推动——留意一件事，不要强迫任何事。"
+    "done": "不必强迫自己产生感受。如果麻木感持续，请和你的治疗师或医生谈谈。",
+    "howItWorks": "麻木是一种保护，不是需要快速解决的问题。这些是重新开始感受的小小、无压力的推动——留意一件事，不要强迫任何事。",
+    "kicker": "感到麻木 · 4 个简短步骤"
   },
   "low": {
     "headingPlain": "低落是被允许的。",
@@ -582,12 +642,13 @@
     "savedNote": "已保存到你的日记，这一天会成为Theralink为你记录的一部分。",
     "twoMinuteReset": "两分钟重置",
     "seeJournal": "查看你的日记",
-    "howItWorks": "说出沉重感，选一个小小的照顾自己的行动，并记下以前有帮助的东西——不是为了立刻提升心情，只是为了今天见证自己。"
+    "howItWorks": "说出沉重感，选一个小小的照顾自己的行动，并记下以前有帮助的东西——不是为了立刻提升心情，只是为了今天见证自己。",
+    "kicker": "情绪低落 · 3 个简短步骤"
   },
   "overthinking": {
     "headingPlain": "你的大脑在打转。",
     "headingEmphasis": "让我们打断这个循环。",
-    "subtitle": "先把想法说出来，然后我们再打破循环。",
+    "subtitle": "把这个念头写下来。然后让身体做点事。",
     "quote": "一直回来的那个念头是什么？写在这里，把它从脑子里搬到纸上。",
     "placeholder": "我一直在想…",
     "circuitBreak": "打断循环——60秒",
@@ -601,7 +662,7 @@
     "breakStep5": "深深吐一口气，坐回去。",
     "circuitBreakLabel": "打断循环",
     "thatsEnough": "这样就够了",
-    "done": "循环暂时被打破了。",
+    "done": "留意这个念头是否有任何不同。",
     "doneBody": "如果它又开始了，那很正常，你已经知道怎么打断它。",
     "writtenLabel": "你写下的内容",
     "saveForLater": "只保存这个",
@@ -611,42 +672,54 @@
     "underneathHeading": "谢谢你愿意深入探索。",
     "underneathBody": "无论你发现了什么，它都已保存。你可以随时回来继续。",
     "tryExerciseNow": "试试平静练习",
-    "howItWorks": "写下来，把它从脑中取出——然后，如果你愿意，60秒的断路练习会给身体一件实际可做的事，而不是在脑中打转。写字和这个练习都可以用；用其中一个不代表排除另一个。"
+    "howItWorks": "写下来，把它从脑中取出——然后，如果你愿意，60秒的断路练习会给身体一件实际可做的事，而不是在脑中打转。写字和这个练习都可以用；用其中一个不代表排除另一个。",
+    "kicker": "想太多 · 3 个简短步骤"
   },
   "overwhelmed": {
     "settleHeading": "先让呼吸慢下来。",
-    "offloadHeadingPlain": "把一些",
-    "offloadHeadingEmphasis": "事情",
+    "offloadHeadingPlain": "最放不下的事，",
+    "offloadHeadingEmphasis": "就在此刻",
     "offloadHeadingTail": "放在这里",
     "planHeading": "从这里开始。",
     "parkedHeading": "已经放下了。",
     "settleSubtitle": "不用做任何决定，只需跟着圆圈走。",
-    "offloadSubtitle": "把压在你心上的事打出来，Theralink会帮你选出从哪里开始。",
+    "offloadSubtitle": "先写下最强烈的那件事，再写心里的其他事。",
     "breatheInLabel": "吸气…",
     "hold": "屏住",
     "breatheOutLabel": "呼气…",
     "skipAhead": "跳过",
     "placeholder": "一件事单独写一行…",
     "addAnother": "再添加一件…",
-    "tellMeWhereToStart": "告诉我从哪里开始",
-    "orLeaveItDone": "或者就放在这里，到此为止",
+    "tellMeWhereToStart": "帮我选一个",
+    "orLeaveItDone": "写到这里，就此停下",
     "thinkingLabel": "正在想清楚今天最重要的一件事…",
-    "theOneToHold": "今天要握住的那一件事",
-    "yourNextStep": "你的下一步",
-    "okayStartThere": "好的，我就从那里开始",
+    "theOneToHold": "先从这个开始",
+    "yourNextStep": "第一个小步骤",
+    "okayStartThere": "我就从这里开始",
     "somethingElseWrite": "换成别的事，写一写",
     "backToList": "回到清单",
-    "parkedBody": "你今晚不必把这些事再重新拿起来。",
+    "parkedBody": "不紧急的事可以暂时放在这里。选你做得到的，包括休息或寻求支持。",
     "pageMeta": {
       "title": "先放下一些事情。Theralink"
     },
     "fallback": {
-      "stepWithPick": "花五分钟处理\"{{pick}}\"最开始的一小部分。今天不做别的了。",
+      "stepWithPick": "如果有帮助，试着花两分钟做“{{pick}}”中最小的一部分。你可以随时停下或寻求帮助。",
       "stepDefault": "喝一杯水，然后做眼前唯一的一件事。",
       "why": "现在从小事做起就够了。"
     },
     "howItWorks": "先随着圆圈的扩大和缩小，进行缓慢而有节奏的呼吸——不需要思考。然后你会把压在心头的事情倾倒出来，我们会帮你选出一件事作为开始。",
-    "resumeTitle": "我不堪重负"
+    "resumeTitle": "我不堪重负",
+    "kicker": "我不堪重负 · 3 个简短步骤",
+    "restLine": "其他事都可以等一等。休息也算数。",
+    "kickerTwo": "我不堪重负 · 2 个简短步骤",
+    "loudestLabel": "最强烈的那件事",
+    "alsoLabel": "心里还想着",
+    "loudestPlaceholder": "什么最需要你？",
+    "alsoPlaceholder": "还有别的…",
+    "ratherAnother": "想先从另一件开始？",
+    "writeItOut": "改为写出来",
+    "offloadStepName": "此刻什么最让你放不下？",
+    "notSaved": "没能保存，不过你可以继续。"
   },
   "spiralling": {
     "heading": "让我们一起慢慢来",
@@ -657,10 +730,12 @@
     "roundLabel": "第 {{round}} 轮，共 {{target}} 轮，点击圆圈可以继续",
     "tryGrounding": "试试稳定练习",
     "talkToThera": "和Thera聊聊",
-    "done": "已经完成 {{target}} 轮了。",
+    "done": "暂停一下，留意你的感受。",
     "doneBody": "留意你的肩膀，留意你的下颌。",
     "howItWorks": "这是4-7-8呼吸法：吸气4秒，屏息7秒，呼气8秒。长长的呼气能放慢心跳，告诉身体停止打转是安全的。",
-    "line": "不用做任何决定，只需跟着圆圈走。"
+    "line": "不用做任何决定，只需跟着圆圈走。",
+    "kicker": "我思绪失控了 · 1 分钟",
+    "finish": "完成"
   },
   "grief": {
     "heading": "悲伤是一波一波的，不是分阶段的",
@@ -673,9 +748,10 @@
     "breatheTitle": "呼吸，度过这一波情绪",
     "breatheBody": "90秒缓慢的、被见证的呼吸。",
     "talkToThera": "和Thera聊聊",
-    "footer": "或者就坐在这里，这支蜡烛就足够了。",
+    "footer": "或者就在这里静静坐一会儿。",
     "howItWorks": "悲伤无法被修复，只能被穿越。选一个此刻感觉可行的方式——陪着一段记忆坐一会儿，写下没能说出的话，或者只是呼吸一分钟。",
-    "checkInCta": "我现在感觉如何？"
+    "checkInCta": "我现在感觉如何？",
+    "kicker": "哀伤 · 3 件小事"
   },
   "cant_sleep": {
     "headingPlain": "这个夜晚正变得漫长。",
@@ -715,7 +791,8 @@
     "scanPart9": "你的双脚",
     "done": "今晚这样就够了。",
     "doneBody": "让你的眼睛想闭上就闭上。",
-    "howItWorks": "三个舒缓的方法，给一个停不下来的大脑：有节奏的呼吸、写下反复出现的想法，或是让注意力依次扫过身体每个部位，直到它足够沉重可以休息的身体扫描。"
+    "howItWorks": "三个舒缓的方法，给一个停不下来的大脑：有节奏的呼吸、写下反复出现的想法，或是让注意力依次扫过身体每个部位，直到它足够沉重可以休息的身体扫描。",
+    "kicker": "睡不着 · 3 个简短步骤"
   },
   "ground": {
     "sense5Name": "你能看到的东西",
@@ -736,7 +813,8 @@
     "done": "你回来了。",
     "coldWater": "冷水",
     "talkToThera": "和Thera聊聊",
-    "howItWorks": "5-4-3-2-1技巧：按顺序说出你能看到的5件东西、能触摸到的4件、能听到的3件、能闻到的2件、能品尝到的1件。依次过一遍感官，能把注意力从脑中拉回房间。"
+    "howItWorks": "5-4-3-2-1技巧：按顺序说出你能看到的5件东西、能触摸到的4件、能听到的3件、能闻到的2件、能品尝到的1件。依次过一遍感官，能把注意力从脑中拉回房间。",
+    "kicker": "稳定身心 · 5 种感官"
   },
   "faraway": {
     "heading": "让我们慢慢找到回来的路",
@@ -756,7 +834,8 @@
     "anchor02Placeholder": "你注意到了什么？",
     "stepProgress": "第 {{current}} 步，共 {{total}} 步",
     "skipStep": "跳过此步骤",
-    "continueStep": "继续"
+    "continueStep": "继续",
+    "kicker": "感觉抽离 · {{count}} 个简短步骤"
   },
   "anger": {
     "menuHeadingPlain": "愤怒是",
@@ -765,7 +844,7 @@
     "menuSubtitle": "你不必平静下来，你需要的是安全。",
     "menuQuote": "有些事情越过了界限，你的身体在告诉你，这件事很重要。",
     "moveTitle": "让身体动起来把它释放掉",
-    "moveBody": "90秒。握拳、呼吸、动作。",
+    "moveBody": "90 秒轻柔活动、轻松呼吸，给自己一点空间。",
     "writeTitle": "写下你说不出口的话",
     "writeBody": "私密的，没有人会看到这些。",
     "underneathTitle": "底下藏着什么？",
@@ -794,12 +873,13 @@
     "howItWorks": "愤怒在能说出来之前需要一个去处。动一动身体90秒，不加筛选地写下来，或说出它底下藏着什么——此刻最真实的那个。",
     "imDone": "我完成了",
     "stepProgress": "第 {{current}} 步，共 {{total}} 步",
-    "skipStep": "跳过此步骤"
+    "skipStep": "跳过此步骤",
+    "kicker": "我很生气 · {{count}} 个简短步骤"
   },
   "lonely": {
     "headingPlain": "孤独是一种真实的痛。",
     "headingEmphasis": "让我们不要假装它不存在。",
-    "subtitle": "想念一个人，说明这段联结曾经很重要。",
+    "subtitle": "即使身边有人，也可能感到孤单。你可以选择一种自己做得到的联结方式。",
     "quote": "你不需要满屋子的人，只需要一句诚实的话，说出口。",
     "writeLetterTitle": "写一封不寄出的信",
     "writeLetterBody": "写给你真正想念的那个人，它永远都不必被寄出。",
@@ -812,10 +892,11 @@
     "talkToThera": "和Thera聊聊",
     "talkToTheraBody": "不能替代真实的联结，但此刻可以是一种陪伴。",
     "enoughForNow": "现在这样就够了",
-    "done": "你把它说了出来，这不是没有意义的。",
+    "done": "联结可以从安全的一小步开始。",
     "howItWorks": "三个步骤，一次一个：写下你想对某人说的话，哪怕永远不会发出去；接着在现实生活中尝试一次小小的联系；然后和 Thera 聊聊，她一直都在。需要时随时可以跳过某个步骤。",
     "stepProgress": "第 {{current}} 步，共 {{total}} 步",
-    "skipStep": "跳过此步骤"
+    "skipStep": "跳过此步骤",
+    "kicker": "感到孤单 · {{count}} 个简短步骤"
   },
   "panicky": {
     "headingPlain": "你的身体正在拉响警报。",
@@ -835,89 +916,113 @@
     "closingQuote": "这波情绪会过去，它一直都会过去。",
     "talkToThera": "和Thera聊聊",
     "needGrounding": "我需要稳定练习",
-    "done": "这波情绪会过去，它一直都会过去。",
-    "howItWorks": "恐慌是一种身体状态，不是思维问题——这三件事直接作用于身体：先降温，感受脚踩在地上，然后放慢呼吸，按这个顺序。"
+    "done": "留意你现在需要什么。不必强迫自己平静。",
+    "howItWorks": "惊恐时，舒适的感官刺激和轻柔呼吸可能有帮助。它们是可选的，不是考验。如出现新的、严重的或异常的症状，请立即就医。"
   },
   "newMoments": {
     "doneNext": "完成了，下一步",
     "skipStep": "跳过这步",
     "breatheIn": "吸气",
     "breatheOut": "呼气",
-    "privateNote": "只有你能看到这些，除非你选择分享。",
-    "next": "下一个"
+    "privateNote": "如果你已与治疗师建立连接，他们可以看到这些内容，你之后可以将任何记录设为私密。如果没有连接，只有你能看到。",
+    "next": "下一个",
+    "talkToThera": "和Thera聊聊",
+    "skip": "跳过",
+    "finish": "完成这个瞬间",
+    "paused": "你可以停在这里。不必强迫自己做练习。",
+    "secondsRemaining": "{{count}} 秒",
+    "saveFailed": "你写的内容还在。保存失败，请重试。",
+    "notSavedGuest": "继续吧。由于你尚未登录，你写的内容不会被保存。",
+    "journalNeedsAccount": "你的日记保存在账户中，因此需要先登录。",
+    "kickerDone": "{{title}} · 已完成",
+    "kickerStep": "{{title}} · 第 {{current}} 步，共 {{total}} 步",
+    "kicker": "{{title}} · {{count}} 个简短步骤",
+    "returnDidNotHelp": "上次这个方法帮助不大，所以今天的步骤不同，包括安抚身体的方式。",
+    "returnHelped": "欢迎回来。上次这个有帮助，所以舒缓部分保持不变，其余是新的。",
+    "returnNew": "欢迎回来。今天的步骤略有不同。",
+    "pickAny": "选出任何符合你的选项。",
+    "inYourWords": "用你自己的话",
+    "ownPlaceholder": "对你来说是什么？",
+    "somethingElse": "其他",
+    "seconds": "秒",
+    "continue": "继续",
+    "youDid": "你做到了：",
+    "ratherTalk": "想聊一聊吗？",
+    "paused2": "已暂停",
+    "whoSees": "如果你有治疗师，只有在你选择分享自己写的内容时，对方才能看到。"
   },
   "racing_heart": {
     "headingPlain": "心跳有点快。",
     "headingEmphasis": "我们一起来让它慢下来。",
-    "subtitle": "简单的四个小步骤，大约两分钟。",
+    "subtitle": "几个简短步骤。大约两分钟。",
     "safety": "如果你感到胸痛、胸闷、呼吸困难或头晕虚脱，请立刻拨打急救电话。",
     "safetyLink": "获取紧急帮助",
-    "howItWorks": "心跳加速是面对压力时的常见反应。呼气时间长于吸气时间，能告诉身体现在是安全的，心跳通常会在几分钟内慢下来。",
+    "howItWorks": "心跳加快可能源于压力、咖啡因、运动、没吃东西或疾病。这些步骤帮助身体平复下来。它们不是诊断，也不能替代医疗护理。",
     "step1Label": "把手放在胸口",
-    "step1Body": "感受它的跳动。现在还不需要去改变它，只要留意就好。",
+    "step1Body": "靠着支撑坐好，感受椅子。只有在觉得可以接受时，才去留意心跳。",
     "step2Label": "像通过吸管一样，慢慢呼气",
-    "step2Body": "用鼻子吸气数 4 秒，微抿嘴唇呼气数 6 秒。跟着圆圈做几轮。",
+    "step2Body": "吸气数四下，呼气数六下。不要屏气。如果头晕请停止。",
     "step3Label": "沉下肩膀，放松下巴",
     "step3Body": "让肩膀自然下沉。咬紧的牙关松开，手心自然张开。",
     "step4Label": "感受心跳渐渐平稳",
     "step4Body": "心跳不需要立刻平静，只要慢一点点就好。按你的节奏，继续慢慢呼气。",
     "finish": "心跳慢下来了",
-    "done": "身体正在平静下来。很棒，你一直陪着自己。"
+    "done": "暂停一下，留意自己的感受，不必要求心跳变慢。"
   },
   "restless": {
-    "headingPlain": "感觉静不下来。",
-    "headingEmphasis": "给这股能量找个出口吧。",
+    "headingPlain": "坐不住？",
+    "headingEmphasis": "那就用掉这股劲。",
     "subtitle": "先动一动，然后选一件小小的事去做。",
     "howItWorks": "坐立不安，是身体里多余的能量无处安放。适度活动可以释放一部分，再定下一个小步骤，能让剩下的能量有个去处。",
-    "step1Label": "甩甩双手和手臂",
-    "step1Body": "放松地甩动大约 20 秒。看起来有点滑稽也没关系。",
+    "step1Label": "甩一甩手",
+    "step1Body": "甩动手和手臂二十秒。小幅度动作也可以。",
     "step2Label": "用力推墙",
-    "step2Body": "双手手掌贴紧墙面，用尽全力推 10 秒，然后放松。重复三次。",
+    "step2Body": "双手掌心抵住墙按十秒，然后松开。最多三次。不应感到疼痛。",
     "step3Label": "慢慢走十步",
-    "step3Body": "放慢脚步，专注地走。每一步都去感受脚跟落地，再到脚趾。",
-    "step4Label": "选一件接下来要做的小事",
-    "step4Body": "在接下来五分钟里就能开始做的事。越小越好。",
+    "step3Body": "感受每只脚踩在地板上。或者动动脚趾就好。",
+    "step4Label": "选一个下一小步",
+    "step4Body": "一件五分钟内就能开始的事。",
     "step4Placeholder": "接下来，我要去…",
     "finish": "我准备好了",
-    "done": "多余的能量现在有了去处。"
+    "done": "动一动有帮助吗？如果没有，休息一下或联系他人。"
   },
   "self_doubt": {
-    "headingPlain": "你在怀疑自己。",
-    "headingEmphasis": "我们来仔细看看这个念头。",
+    "headingPlain": "在怀疑自己？",
+    "headingEmphasis": "一起检视这个念头。",
     "subtitle": "写下来，检验它，再温柔地回应它。",
     "howItWorks": "自我怀疑听起来很笃定，但它只是一个念头，并不是事实。把它写下来，能让你和它拉开一点距离，好让你像对待在乎的人那样去客观看待它。",
     "step1Label": "内心的怀疑在说什么？",
-    "step1Body": "脑海里怎么想的，就原原本本地写下来。",
+    "step1Body": "按它在你脑中的原话写下来。",
     "step1Placeholder": "我不够好，无法…",
     "step2Label": "这是事实，还是一种感觉？",
-    "step2Body": "觉得自己不够好的感觉很真实，也很让人难受。但感觉并不等于事实。重新读一遍你写的话，试着把它只看作一种感受。",
+    "step2Body": "这种感受是真实的。但它不是证据。",
     "step3Label": "如果是朋友，你会怎么对他说？",
-    "step3Body": "如果朋友这样评价自己，你会如何回应他们？",
+    "step3Body": "如果朋友这样说，你会怎么回应？",
     "step3Placeholder": "我会告诉他们…",
     "step4Label": "一件你做过而且算数的事",
-    "step4Body": "一件你搞定过、学会过或熬过去的事，再小也算。",
+    "step4Body": "一件你做到或熬过来的事，哪怕很小。",
     "step4Placeholder": "我曾经…",
     "finish": "现在这样就够了",
-    "done": "怀疑依然只是个念头，而你已经回应了它。"
+    "done": "你不必认同这份怀疑。"
   },
   "sensory_overload": {
-    "headingPlain": "周围太吵、太刺眼了。",
-    "headingEmphasis": "我们把刺激调低一点。",
-    "subtitle": "减少外界干扰，让身体慢慢平复。",
-    "howItWorks": "当声音、光线或动静超出大脑负荷时，它会把这当作一种威胁。减少外界刺激，再慢慢呼吸，你的神经系统就会平静下来。",
+    "headingPlain": "太吵、太亮？",
+    "headingEmphasis": "我们把它调低。",
+    "subtitle": "减少涌入的刺激，从最强烈的开始。",
+    "howItWorks": "当声音、光线或动静超出大脑能处理的量时，大脑会把它当作威胁。从最强烈的开始减少涌入的刺激，能让神经系统平静下来。",
     "step1Label": "把外界声音和光线调小",
-    "step1Body": "调低音量，调暗屏幕或灯光，或者戴上耳机。",
+    "step1Body": "调低声音或调暗灯光。戴上耳机会有帮助。",
     "step2Label": "找个更安静的地方",
-    "step2Body": "去另一个房间、洗手间或者室外。如果没法走开，就面朝墙壁或平整的物体表面。",
+    "step2Body": "换个房间、去洗手间或到户外。如果走不开，就面向一面素净的墙。",
     "step3Label": "让眼睛休息一下",
-    "step3Body": "闭上眼睛，或者注视一个静止的物体，让其他东西都模糊开。",
+    "step3Body": "闭上眼睛，或注视一个静止的东西。",
     "step4Label": "安静、缓慢地呼吸",
     "step4Body": "吸气 4 秒，呼气 6 秒。跟着圆圈呼吸，直到感觉不那么紧绷刺眼。",
     "finish": "感觉安静多了",
-    "done": "外界干扰变少了，多了一点喘息的空间。"
+    "done": "需要多久，就保持安静多久。"
   },
   "settle": {
-    "after": "体会此刻的感受。你的身体已经平静了许多。",
+    "after": "留意你现在的感受。不要求一定有什么变化。",
     "intro": "在离开之前，跟随圆圈做三次缓慢的深呼吸。",
     "in": "吸气……",
     "out": "然后缓缓呼气",
@@ -926,6 +1031,47 @@
     "skip": "跳过呼吸练习"
   },
   "makeOwn": {
-    "getHelp": "立即获取帮助"
+    "getHelp": "立即获取帮助",
+    "talkToThera": "和Thera聊聊",
+    "headingEmphasis": "瞬间",
+    "label": "发生了什么？",
+    "submit": "生成我的步骤",
+    "finish": "完成这个瞬间",
+    "tileTitle": "自己创建",
+    "kicker": "自己创建",
+    "tileBody": "没有你要的？写下正在发生的事。",
+    "title": "没有你要的？创建你自己的瞬间",
+    "body": "写下正在发生的事。Theralink 会为此生成简短的步骤。",
+    "placeholder": "例如：房东要我周五前搬走",
+    "metaTitle": "创建你自己的瞬间",
+    "metaDescription": "写下正在发生的事，获得简短实用的步骤。",
+    "headingPlain": "你的",
+    "building": "正在整理你的步骤…",
+    "unsafeTitle": "这听起来超出了一个瞬间能承载的范围",
+    "unsafeBody": "如果你可能不安全，请现在就和一个人说说。你不必独自经历这些。",
+    "help": "一两句话就够了。Theralink 会为此生成简短实用的步骤。",
+    "done": "你一步一步地走过来了。",
+    "fallback": {
+      "title": "你的瞬间",
+      "s1Label": "现在最难的是什么？",
+      "s1Body": "说出它，有助于你选对下一步。",
+      "s1o1": "我不知道该怎么办",
+      "s1o2": "这超出了我的控制",
+      "s1o3": "我对这件事的感受",
+      "s1o4": "涉及到的其他人",
+      "s2Label": "你能着手的部分",
+      "s2Body": "即使处境艰难，通常也有一部分是你能推动的。写下那一部分。",
+      "s2Placeholder": "我能做点什么的部分是…",
+      "s3Label": "你最小的下一步",
+      "s3Body": "让它小到今天就能完成，用时不到十分钟。",
+      "s3Placeholder": "今天我会…",
+      "s4Label": "其余的先放下",
+      "s4Body": "今天无法改变的部分可以等一等。选一个时间再来看它们，在那之前先放着。"
+    },
+    "topic": {
+      "askBody": "说出它，有助于你选对下一步。"
+    },
+    "finderHelp": "如果你可能不安全，请立即获取帮助",
+    "finderTitle": "已有针对此情况的瞬间"
   }
 }

@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "Vardagen och jag", "subtitle": "Det som finns i rummet med dig mest dagar" },
-    "relationships": { "title": "Relationer", "subtitle": "Människorna som formar dina dagar" },
-    "loss_and_change": { "title": "Förlust och förändring", "subtitle": "Något som lämnat ett avtryck" },
-    "identity_and_meaning": { "title": "Identitet och självvärde", "subtitle": "Vem du är, vem du håller på att bli" },
-    "work_and_money": { "title": "Arbete, studier och pengar", "subtitle": "Pressen du bär med dig in i veckan" },
-    "trauma_and_past": { "title": "Trauma och svåra upplevelser", "subtitle": "Saker som fortfarande väger tungt" },
-    "parenthood": { "title": "Föräldraskap", "subtitle": "Tyngden av att uppfostra någon" },
-    "big_life_moments": { "title": "Stora livshändelser", "subtitle": "Kapitel som har förändrats" },
-    "hidden_struggles": { "title": "Dolda kamper", "subtitle": "Saker du har hållit inom dig" }
+    "daily_life_and_self": {
+      "title": "Vardagen och jag",
+      "subtitle": "Det som finns i rummet med dig mest dagar"
+    },
+    "relationships": {
+      "title": "Relationer",
+      "subtitle": "Människorna som formar dina dagar"
+    },
+    "loss_and_change": {
+      "title": "Förlust och förändring",
+      "subtitle": "Något som lämnat ett avtryck"
+    },
+    "identity_and_meaning": {
+      "title": "Identitet och självvärde",
+      "subtitle": "Vem du är, vem du håller på att bli"
+    },
+    "work_and_money": {
+      "title": "Arbete, studier och pengar",
+      "subtitle": "Pressen du bär med dig in i veckan"
+    },
+    "trauma_and_past": {
+      "title": "Trauma och svåra upplevelser",
+      "subtitle": "Saker som fortfarande väger tungt"
+    },
+    "parenthood": {
+      "title": "Föräldraskap",
+      "subtitle": "Tyngden av att uppfostra någon"
+    },
+    "big_life_moments": {
+      "title": "Stora livshändelser",
+      "subtitle": "Kapitel som har förändrats"
+    },
+    "hidden_struggles": {
+      "title": "Dolda kamper",
+      "subtitle": "Saker du har hållit inom dig"
+    },
+    "anxiety_and_fear": {
+      "title": "Ångest och rädsla",
+      "subtitle": "Vad som gör dig ängslig"
+    },
+    "health_and_body": {
+      "title": "Hälsa och kropp",
+      "subtitle": "Hur din kropp påverkar dig"
+    },
+    "habits_and_coping": {
+      "title": "Vanor och hantering",
+      "subtitle": "Sätt att hantera som du vill förändra"
+    },
+    "belonging_and_identity": {
+      "title": "Tillhörighet och identitet",
+      "subtitle": "Vem du är i världen"
+    }
   },
   "items": {
     "mind_wont_switch_off": "Mina tankar känns rastlösa och går inte att stänga av",
@@ -102,6 +145,30 @@
     "alone_in_this": "Jag känner mig ensam i detta",
     "pretending_im_fine": "Jag låtsas att jag mår bra",
     "scared_to_be_judged": "Jag är rädd för att bli bedömd",
-    "thoughts_that_scare_me": "Jag har tankar som skrämmer mig"
+    "thoughts_that_scare_me": "Jag har tankar som skrämmer mig",
+    "panic_attacks": "Jag får panikattacker",
+    "health_worries": "Jag oroar mig mycket för min hälsa",
+    "social_situations_anxious": "Sociala situationer ger mig ångest",
+    "on_edge_most_of_time": "Jag känner mig på helspänn för det mesta",
+    "avoid_what_scares_me": "Jag undviker saker som skrämmer mig",
+    "afraid_something_bad": "Jag är rädd att något dåligt ska hända",
+    "long_term_illness_or_pain": "Jag lever med en långvarig sjukdom eller smärta",
+    "body_working_against_me": "Det känns som att kroppen motarbetar mig",
+    "recovering_from_illness": "Jag återhämtar mig från en sjukdom eller skada",
+    "eating_hard_to_manage": "Mitt ätande känns svårt att hantera",
+    "tired_all_the_time": "Jag är trött hela tiden",
+    "hormones_affecting_mood": "Hormoner eller klimakteriet påverkar mitt humör",
+    "drinking_more_than_id_like": "Jag dricker mer än jag skulle vilja",
+    "cant_stop_scrolling": "Jag kan inte sluta scrolla",
+    "food_to_cope": "Jag använder mat för att hantera saker",
+    "habit_to_break": "Jag har fått en vana som jag vill bryta",
+    "keep_putting_off": "Jag skjuter hela tiden upp saker",
+    "hurt_myself_when_too_much": "Jag skadar mig själv när det blir för mycket",
+    "dont_belong_anywhere": "Det känns som att jag inte hör hemma någonstans",
+    "racism_or_discrimination": "Jag har upplevt rasism eller diskriminering",
+    "far_from_home": "Jag bor långt från hemmet eller familjen",
+    "might_be_neurodivergent": "Jag tror att jag kanske är neurodivergent (ADHD, autism)",
+    "diagnosed_adhd_or_autism": "Jag har fått diagnosen ADHD eller autism",
+    "feel_different": "Jag känner mig annorlunda än människorna omkring mig"
   }
 }

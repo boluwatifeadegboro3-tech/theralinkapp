@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "வழிகாட்டப்பட்ட தடங்கள்",
+    "title": "என் திட்டம்",
     "backToDashboard": "டாஷ்போர்டு"
   },
   "libraryPage": {
@@ -37,15 +37,70 @@
       "identity-and-meaning": "அடையாளமும் அர்த்தமும்",
       "parenting": "பிள்ளை வளர்ப்பு",
       "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating"
-    }
+      "body-image-and-eating": "Body image and eating",
+      "neurodivergence": "நரம்பியல் பன்முகத்தன்மை",
+      "addiction-and-recovery": "அடிமைப் பழக்கமும் மீட்சியும்"
+    },
+    "commonQuestions": "பொதுவான கேள்விகள்",
+    "start": "தொடக்கம்",
+    "startHere": "இங்கே தொடங்குங்கள்",
+    "saved": "சேமிக்கப்பட்டது",
+    "tryAgain": "மீண்டும் முயற்சிக்கவும்",
+    "themes": {
+      "more": "மேலும்"
+    },
+    "pickedTitle": "உங்களுக்காகத் தேர்ந்தெடுக்கப்பட்டவை",
+    "pickedChose": "நீங்கள் {{label}} என்பதைத் தேர்ந்தெடுத்தீர்கள்",
+    "pickedSignup": "உங்கள் பதிவுசெய்தலிலிருந்து",
+    "pickedMoments": "உங்கள் தருணங்களிலிருந்து",
+    "pickedReads": "உங்களுக்காகத் தேர்ந்தெடுத்த வாசிப்புகள்",
+    "pickedWrote": "இந்த வாரம் {{label}} பற்றி எழுதினீர்கள்",
+    "save": "சேமி",
+    "minRead": "{{count}} நிமிட வாசிப்பு",
+    "inShort": "சுருக்கமாக",
+    "lastReviewed": "கடைசியாக மதிப்பாய்வு செய்யப்பட்டது",
+    "tryThisNow": "இப்போதே இதை முயலுங்கள்",
+    "couldNotLoad": "இந்த வாசிப்பை ஏற்ற முடியவில்லை. உங்கள் இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
+    "relatedReads": "தொடர்புடைய வாசிப்புகள்",
+    "subtitlePlain": "சிறிய வாசிப்புகளும் பாடத்திட்டங்களும்.",
+    "firstWeekKicker": "7 நாட்கள் · விருப்பத்தேர்வு",
+    "weekCourseTitle": "தேக்கத்திலிருந்து விடுபட ஒரு வாரம்",
+    "weekCourseDescription": "ஏழு நாட்களுக்கு, ஒரு நாளைக்கு ஒரு கேள்வியும் ஒரு நடைமுறைப் படியும். உங்கள் சொந்த வேகத்தில் செல்லுங்கள்.",
+    "searching": "தேடுகிறது…",
+    "startHereReads": "தொடக்கத்துக்கான வாசிப்புகள்"
   },
   "list": {
     "recommended": "உங்களுக்காகப் பரிந்துரைக்கப்பட்டவை",
     "allTracks": "அனைத்துத் தடங்களும்",
     "progress": "{{percent}}% முடிந்தது",
     "modules": "{{count}} தொகுதிகள்",
-    "estimatedTime": "{{minutes}} நிமி"
+    "estimatedTime": "{{minutes}} நிமி",
+    "bug": "ஒரு சிக்கலைப் புகாரளி",
+    "organisation": "நிறுவனம்",
+    "privacySafety": "தனியுரிமையும் பாதுகாப்பும்",
+    "helpGroup": "உதவி",
+    "therapist": "சிகிச்சையாளர்",
+    "help": "உதவியும் ஆதரவும்",
+    "dark": "இருள்",
+    "system": "தானியங்கி",
+    "light": "ஒளி",
+    "large": "பெரியது",
+    "small": "சிறியது",
+    "normal": "இயல்பு",
+    "appearance": "தோற்றமும் எழுத்தளவும்",
+    "tone": "Thera பேசும் விதம்",
+    "suggestions": "தனிப்பயனாக்கப்பட்ட பரிந்துரைகள்",
+    "privacy": "தனியுரிமையும் தரவும்",
+    "location": "இருப்பிடமும் நேர மண்டலமும்",
+    "delete": "கணக்கை நீக்கு",
+    "subtitle": "Theralink-ஐ உங்கள் விருப்பப்படி அமைத்துக்கொள்ளுங்கள்.",
+    "yourApp": "உங்கள் செயலி",
+    "appearanceShort": "தோற்றம்",
+    "textSize": "எழுத்தளவு",
+    "yourCare": "உங்கள் பராமரிப்பு",
+    "therapistValue": "இணையுங்கள் அல்லது அழையுங்கள்",
+    "organisationValue": "குறியீட்டால் சேருங்கள்",
+    "feedback": "கருத்தை அனுப்பு"
   },
   "module": {
     "complete": "தொகுதியை முடி",
@@ -139,7 +194,10 @@
     "breatheIn": "மூச்சை உள்ளிழுங்கள்...",
     "hold": "நிறுத்துங்கள்...",
     "breatheOut": "மூச்சை வெளிவிடுங்கள்...",
-    "noPressure": "அழுத்தம் இல்லை. எப்போது வேண்டுமானாலும் மூடலாம்."
+    "noPressure": "அழுத்தம் இல்லை. எப்போது வேண்டுமானாலும் மூடலாம்.",
+    "finish": "முடி",
+    "stepOf": "படி {{current}} / {{total}}",
+    "nextStep": "அடுத்த படி"
   },
   "lessonCard": {
     "audioIssueTitle": "ஒலி இயக்கச் சிக்கல்",
@@ -152,7 +210,8 @@
     "ariaPlayAudio": "இந்தப் பாடத்திற்கான ஒலியை இயக்கு",
     "exerciseLabel": "பயிற்சி",
     "purposeLabel": "நோக்கம்: {{purpose}}",
-    "instructionsLabel": "வழிமுறைகள்"
+    "instructionsLabel": "வழிமுறைகள்",
+    "optionalPractice": "விருப்பத்தேர்வுப் பயிற்சி"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -180,7 +239,8 @@
     "listen": "கேளுங்கள்",
     "ttsWhyThisHappens": "இது ஏன் நடக்கிறது.",
     "ttsWhatToDo": "என்ன செய்வது.",
-    "ttsLowEnergyPrefix": "இன்று பாரமாக உணர்ந்தால், இதுவும் கணக்கில் சேரும்: {{option}}"
+    "ttsLowEnergyPrefix": "இன்று பாரமாக உணர்ந்தால், இதுவும் கணக்கில் சேரும்: {{option}}",
+    "references": "மேற்கோள்களும் கூடுதல் வாசிப்பும்"
   },
   "moduleFeedback": {
     "question": "இன்று இது உதவியதா?",
@@ -195,7 +255,9 @@
     "trackLessonProgress": "{{trackName}} · பாடம் {{current}} / {{total}}",
     "practiceWithGuidance": "வழிகாட்டுதலுடன் பயிற்சி செய்யுங்கள் (2 நிமி)",
     "completed": "முடிந்தது",
-    "markAsComplete": "முடிந்ததாகக் குறி"
+    "markAsComplete": "முடிந்ததாகக் குறி",
+    "completeAndContinue": "தொகுதியை முடித்துத் தொடரவும்",
+    "finishLessonsFirst": "இந்தத் தொகுதியை முடிக்க ஒவ்வொரு பாடத்தையும் படியுங்கள்."
   },
   "outcomeStatement": {
     "position": {

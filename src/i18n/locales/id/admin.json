@@ -95,7 +95,9 @@
   "adminHeader": {
     "brand": "Theralink",
     "roleLabel": "Admin",
-    "dashboard": "Dasbor"
+    "dashboard": "Dasbor",
+    "refreshAriaLabel": "Segarkan",
+    "back": "Kembali"
   },
   "statsGrid": {
     "totalUsers": "Total Pengguna",
@@ -127,7 +129,13 @@
     "activeFlag": "Tanda Aktif",
     "user": "Pengguna",
     "resolve": "Selesaikan",
-    "noFlags": "Tidak ada tanda risiko yang ditemukan."
+    "noFlags": "Tidak ada tanda risiko yang ditemukan.",
+    "countsOnlyDescription": "Hanya jumlah. Theralink tidak dipantau oleh manusia, jadi penanda satu per satu tidak dicantumkan di sini. Terapis yang terhubung melihat penanda kliennya sendiri.",
+    "last7Days": "7 hari terakhir",
+    "last30Days": "30 hari terakhir",
+    "bySourceCaption": "Penanda dalam 30 hari terakhir menurut asalnya",
+    "source": "Sumber",
+    "count": "Jumlah"
   },
   "userCard": {
     "noNickname": "Tidak ada nama panggilan",
@@ -183,7 +191,13 @@
     "toastUserSuspended_one": "Pengguna ditangguhkan selama {{count}} hari",
     "toastUserSuspended_other": "Pengguna ditangguhkan selama {{count}} hari",
     "toastModerationCleared": "Moderasi dihapus",
-    "caseloadActiveClients": "Klien aktif"
+    "caseloadActiveClients": "Klien aktif",
+    "roleSelectAriaLabel": "Peran",
+    "viewCaseload": "Lihat daftar klien",
+    "caseloadLoading": "Memuat ringkasan daftar klien...",
+    "caseloadOpenRiskFlags": "Penanda risiko terbuka",
+    "caseloadQuiet7d": "Tidak aktif 7+ hari",
+    "caseloadQuiet14d": "Tidak aktif 14+ hari"
   },
   "applicationFullDetail": {
     "preparingLinks": "Menyiapkan tautan aman…",
@@ -295,7 +309,15 @@
     "heading": "Umpan Balik Pengguna ({{count}})",
     "noFeedback": "Belum ada kiriman umpan balik.",
     "from": "Dari: {{email}}",
-    "page": "Halaman: {{url}}"
+    "page": "Halaman: {{url}}",
+    "typeHelpfulness": "Kebermanfaatan",
+    "typeProgramme": "Masukan program",
+    "typeTool": "Masukan alat",
+    "typeNote": "Catatan perbaikan",
+    "typeMoment": "Masukan Momen",
+    "typeCheckin": "Masukan check-in",
+    "typeFocus": "Masukan tindakan",
+    "typeWeekly": "Masukan mingguan"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Coba lagi",
@@ -314,7 +336,9 @@
     "outOf100Finished": "Dari setiap 100 orang, sebanyak ini yang menyelesaikan",
     "stepByStep": "Kehilangan langkah demi langkah",
     "activityHeading": "Aktivitas hari demi hari",
-    "activityDescription": "Berapa banyak tindakan pendaftaran yang terjadi setiap hari dalam jangka waktu ini."
+    "activityDescription": "Berapa banyak tindakan pendaftaran yang terjadi setiap hari dalam jangka waktu ini.",
+    "refreshAriaLabel": "Segarkan",
+    "dateRangeAriaLabel": "Rentang tanggal"
   },
   "profileChangesTab": {
     "emptyValue": "—",
@@ -381,7 +405,8 @@
     "topCampaigns": "Kampanye teratas",
     "utmCampaign": "utm_campaign",
     "signUps": "Pendaftaran",
-    "advancedToggle": "Lanjutan (detail klinis & keterlibatan)"
+    "advancedToggle": "Lanjutan (detail klinis & keterlibatan)",
+    "dateRangeAriaLabel": "Rentang tanggal"
   },
   "userGrowthChart": {
     "chartLabelNewUsers": "Pengguna Baru",
@@ -703,7 +728,12 @@
     "toastSessionApprovedTitle": "Sesi disetujui",
     "toastSessionApprovedDescription": "Sesi telah disetujui untuk pembayaran.",
     "toastSessionRejectedTitle": "Sesi ditolak",
-    "toastPayoutMarkedPaidTitle": "Pembayaran ditandai selesai"
+    "toastPayoutMarkedPaidTitle": "Pembayaran ditandai selesai",
+    "pauseAssignmentAria": "Jeda penugasan",
+    "resumeAssignmentAria": "Lanjutkan penugasan",
+    "terminateAssignmentAria": "Akhiri penugasan",
+    "approveSessionAria": "Setujui sesi",
+    "rejectSessionAria": "Tolak sesi"
   },
   "therapistApplications": {
     "error": "Kesalahan",
@@ -1028,7 +1058,7 @@
     "allRequiredPresent": "Semua item wajib sudah ada. Tetap periksa lisensi di registri resmi.",
     "missingRequired_one": "{{count}} item wajib hilang. Persetujuan tetap nonaktif sampai ditambahkan.",
     "missingRequired_other": "{{count}} item wajib hilang. Persetujuan tetap nonaktif sampai ditambahkan.",
-    "milestoneLabel": "Milestone {{number}} · {{title}}",
+    "milestoneLabel": "Tonggak {{number}} · {{title}}",
     "required": "Wajib",
     "advised": "Disarankan",
     "reviewAssistant": "Asisten peninjauan",
@@ -1084,7 +1114,46 @@
     "intake": "Alur penerimaan klien",
     "nav": {
       "profileChanges": "Perubahan profil",
-      "supportTickets": "Tiket dukungan"
-    }
+      "supportTickets": "Tiket dukungan",
+      "today": "Hari ini",
+      "overview": "Ikhtisar",
+      "growth": "Pertumbuhan",
+      "funnel": "Corong pendaftaran",
+      "whoUses": "Siapa penggunanya",
+      "people": "Orang",
+      "users": "Pengguna",
+      "applications": "Lamaran",
+      "verifications": "Verifikasi",
+      "pilot": "Akses uji coba",
+      "waitlist": "Daftar tunggu",
+      "earlyAccess": "Akses awal",
+      "safety": "Keselamatan dan dukungan",
+      "riskFlags": "Penanda risiko",
+      "feedback": "Masukan",
+      "errors": "Galat",
+      "moderators": "Moderator",
+      "content": "Konten",
+      "circles": "Lingkaran",
+      "tracks": "Jalur",
+      "agendas": "Agenda",
+      "listings": "Daftar profil",
+      "system": "Sistem",
+      "featureSwitches": "Sakelar fitur",
+      "access": "Akses dan undangan",
+      "settings": "Konten dan pengaturan"
+    },
+    "menuLabel": "Bagian admin",
+    "todayTitle": "Hari ini",
+    "needsYou": "Perlu Anda",
+    "comingBack": "Apakah orang-orang kembali lagi?",
+    "needs": {
+      "applications": "Lamaran untuk ditinjau",
+      "verification": "Lisensi untuk diverifikasi",
+      "supportTickets": "Tiket dukungan terbuka",
+      "flags": "Penanda risiko terbuka",
+      "errors": "Galat baru hari ini",
+      "feedback": "Masukan minggu ini"
+    },
+    "allTime": "Total sepanjang waktu"
   }
 }

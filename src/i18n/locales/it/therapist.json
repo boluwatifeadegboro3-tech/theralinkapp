@@ -86,7 +86,18 @@
     "sortRiskSeverity": "Gravità del rischio",
     "sortName": "Nome (A–Z)",
     "filterLowEngagement": "Basso coinvolgimento",
-    "lastCheckInAgo": "Registrato alle {{time}}"
+    "lastCheckInAgo": "Registrato alle {{time}}",
+    "moreActionsAria": "Altre azioni",
+    "clearSearchAria": "Cancella ricerca",
+    "filterNeedsAttention": "Richiede attenzione",
+    "needsAttention": "richiede attenzione",
+    "activeAgoLine": "Attività {{time}}",
+    "connectedOn": "Collegamento del {{date}}",
+    "connected": "In collegamento",
+    "activeAgo": "attività {{time}}",
+    "openClientAria": "Apri {{name}}",
+    "openWorkspace": "Apri spazio di lavoro",
+    "filterQuiet": "Senza attività"
   },
   "clientDetail": {
     "openWorkspace": "Area di Lavoro",
@@ -130,7 +141,7 @@
       "modulesDone": "Moduli Completati",
       "pendingTasks": "Compiti in Sospeso"
     },
-    "externalBanner": "Questo è un cliente esterno non registrato su Theralink. Note di sessione, compiti e programmazione sono pienamente disponibili. I dati dei check-in, il monitoraggio dell'umore e la messaggistica nell'app richiedono un account Theralink.",
+    "externalBanner": "Questo è un cliente esterno non registrato su Theralink. Note delle sessioni, compiti e pianificazione sono pienamente disponibili. Dati dei check-in, attività di benessere e messaggi nell'app richiedono un account Theralink.",
     "tabs": {
       "overview": "Panoramica",
       "assessments": "Valutazioni",
@@ -138,7 +149,8 @@
       "checkins": "Check-in",
       "assignments": "Compiti",
       "notes": "Note di Sessione",
-      "progress": "Progressi"
+      "progress": "Progressi",
+      "beforeSession": "Prima della prossima sessione"
     },
     "theraNoticed": "Thera ha notato",
     "theraNoticedDesc": "Schemi recenti emersi dall'attività di questo cliente.",
@@ -190,13 +202,30 @@
         "medications": "Farmaci attuali",
         "safety": "Considerazioni sulla sicurezza",
         "goals": "Obiettivi della terapia"
-      }
+      },
+      "age": "Età",
+      "notAnswered": "Senza risposta"
     },
     "flagConcern": "Segnala una preoccupazione",
     "notesAndPlan": "Area di lavoro",
     "panel": {
-      "assignExercise": "Assegna esercizio"
-    }
+      "assignExercise": "Assegna esercizio",
+      "more": "Altro",
+      "nextSession": "Prossima sessione",
+      "copingPlan": "Piano per affrontare le difficoltà",
+      "exercisesDone": "{{done}} di {{total}} completati",
+      "lastCheckIn": "Ultimo check-in {{ago}}",
+      "noSession": "Nessuna prenotazione",
+      "exercises": "Esercizi",
+      "noExercises": "Ancora nessuno inviato",
+      "exercisesDue": "{{done}} di {{total}} completati · prossima scadenza {{day}}",
+      "copingWritten": "Scritto",
+      "copingNotYet": "Non ancora scritto",
+      "openWorkspace": "Apri lo spazio di lavoro completo",
+      "workspaceHint": "Ammissione, note, check-in e pagamenti sono nello spazio di lavoro."
+    },
+    "flagsMissing": "Non è stato possibile caricare le segnalazioni di sicurezza. Non considerarlo un via libera.",
+    "detailsMissing": "Alcune informazioni di questo cliente non sono state caricate e potrebbero includere segnalazioni di sicurezza. Non considerare questa pagina un via libera."
   },
   "invite": {
     "title": "Invita Cliente",
@@ -249,7 +278,7 @@
     "deselectAll": "Deseleziona tutti",
     "noActiveClients": "Nessun cliente attivo.",
     "clientFallback": "Cliente",
-    "assignmentType": "Tipo di Compito",
+    "assignmentType": "Cosa condividere",
     "selectTypePlaceholder": "Seleziona il tipo",
     "typeTrack": "Percorso",
     "typeModule": "Modulo",
@@ -265,10 +294,37 @@
     "titleLabel": "Titolo",
     "titlePlaceholder": "Titolo del compito",
     "instructionsLabel": "Istruzioni (opzionale)",
-    "instructionsPlaceholder": "Aggiungi eventuali istruzioni specifiche per il tuo cliente...",
+    "instructionsPlaceholder": "Tutto ciò che vuoi che sappia o faccia",
     "dueDateOptional": "Data di scadenza (opzionale)",
     "cancel": "Annulla",
-    "creating": "Creazione in corso…"
+    "creating": "Creazione in corso…",
+    "previewDue": "Scadenza {{date}}",
+    "edit": "Modifica",
+    "send": "Invia",
+    "shareTitleNone": "Condividi qualcosa",
+    "shareTitleNamed": "Condividi con {{names}}",
+    "shareDescription": "Un esercizio, una lettura, un link o qualsiasi cosa con parole tue. La notifica arriva subito, con un promemoria prima della scadenza.",
+    "reviewIntroNamed": "Questo è ciò che vedrà {{names}}. Nulla viene inviato finché non premi Invia.",
+    "previewFrom": "Dal tuo terapeuta",
+    "previewRead": "La lettura · {{minutes}} min",
+    "openToCheck": "Aprilo per vedere esattamente cosa farà il cliente",
+    "previewRecipients": "Destinatari",
+    "whoGetsIt": "Chi lo riceve",
+    "typeTool": "Esercizio degli Strumenti",
+    "typeMoment": "Momento Adesso",
+    "typeAssessment": "Questionario di controllo",
+    "typeLibraryGuide": "Lettura della biblioteca",
+    "typeExternalLink": "Link esterno (video, articolo, podcast)",
+    "chooseTool": "Scegli un esercizio",
+    "chooseItemPlaceholder": "Scegline uno",
+    "chooseItem": "Scegli cosa assegnare",
+    "linkLabel": "Link web",
+    "linkOptionalLabel": "Aggiungi un link web (facoltativo)",
+    "linkInvalid": "Inserisci un indirizzo web completo, come https://example.com",
+    "dueReminderHint": "Con una data di scadenza, il cliente riceve un promemoria il giorno prima.",
+    "preview": "Anteprima",
+    "sentToNames": "Inviato a {{names}}",
+    "sentWhere": "Compare nel loro Piano di cura."
   },
   "sessionNotes": {
     "title": "Note Sessione",
@@ -329,8 +385,46 @@
     "customThemePlaceholder": "Aggiungi un tuo tema…",
     "noDetailsRecorded": "Nessun dettaglio registrato.",
     "crisisFlagPrompt": {
-      "flagConcern": "Segnala una preoccupazione"
-    }
+      "flagConcern": "Segnala una preoccupazione",
+      "title": "Segnalare anche una preoccupazione per questo cliente?",
+      "description": "Questa nota su {{name}} è contrassegnata come Sessione di crisi. Puoi anche creare una segnalazione di rischio, così viene esaminata insieme agli altri avvisi di rischio del cliente, oppure salvare solo la nota con la sua etichetta.",
+      "notNow": "Salva solo la nota"
+    },
+    "typeShort": "Tipo",
+    "addCustomThemeAria": "Aggiungi tema personalizzato",
+    "addActionItemAria": "Aggiungi azione da fare",
+    "noteCount_one": "{{count}} nota",
+    "noteCount_other": "{{count}} note",
+    "itemsCount_one": "{{count}} aggiunto",
+    "itemsCount_other": "{{count}} aggiunto",
+    "todayLead": "Oggi:",
+    "soap": {
+      "s": "Cosa ha detto",
+      "sHint": "Le sue parole, com'è andata la settimana…",
+      "o": "Cosa hai notato",
+      "oHint": "Presentazione, affettività, coinvolgimento…",
+      "a": "La tua valutazione",
+      "aHint": "Progressi, rischio, formulazione…",
+      "p": "Piano",
+      "pHint": "Prossimi passi, interventi…",
+      "aShort": "Valutazione"
+    },
+    "todayTail": "nota",
+    "drafting": "Preparo la bozza…",
+    "redraft": "Nuova bozza con l'IA",
+    "draftWithAi": "Bozza con l'IA",
+    "draftHint": "Bozza basata sui check-in e sugli obiettivi del cliente. Modificala prima di salvare.",
+    "dateShort": "Data",
+    "freeText": "Testo libero",
+    "themesShort": "Temi",
+    "addShort": "+ Aggiungi",
+    "practiceFor": "Pratica per {{name}}",
+    "removeItemAria": "Rimuovi {{item}}",
+    "focusNextTime": "Focus per la prossima volta",
+    "saveNote": "Salva nota",
+    "pastLead": "Note",
+    "pastTail": "precedenti",
+    "practiceHeading": "Pratica per il cliente"
   },
   "sessionPrep": {
     "title": "Preparazione Sessione AI",
@@ -368,7 +462,12 @@
       "areasOfConcern": "Aree di preoccupazione",
       "notes": "Note",
       "generalSummary": "Riepilogo generale"
-    }
+    },
+    "kicker": "Riepilogo IA · ultimi 7 giorni",
+    "descriptionShort": "Una breve lettura prima di vedervi.",
+    "titleBeforeSession": "Prima della sessione",
+    "generateBtnPrepare": "Prepara il riepilogo",
+    "sourceNote": "Scritto con l'IA a partire da ciò che il cliente ha condiviso e da ciò che hai registrato. Non fa mai diagnosi; confrontalo con le tue note."
   },
   "insights": {
     "title": "Insights Cliente",
@@ -385,7 +484,7 @@
     "commonTags": "Tag Emotivi Più Comuni",
     "recurringFeelings": "Sentimenti ricorrenti registrati da questo cliente",
     "recentCheckIns": "Check-in Recenti",
-    "noCheckInData": "Nessun dato di check-in disponibile ancora.",
+    "noCheckInData": "Ancora nessun check-in",
     "mood": "Umore",
     "stress": "Stress",
     "generateReport": "Report Mensile",
@@ -419,7 +518,14 @@
       "sessions": "Sessioni Video",
       "availability": "Disponibilità",
       "prep": "Preparazione sessione",
-      "activity": "Attività"
+      "activity": "Attività",
+      "nextSession": "Prossima sessione",
+      "sharedShort": "Condivisi",
+      "notesShort": "Note",
+      "nextShort": "Avanti",
+      "planShort": "Piano",
+      "payments": "Pagamenti",
+      "payShort": "Paga"
     },
     "goals": {
       "title": "Obiettivi Terapeutici",
@@ -429,7 +535,7 @@
       "done": "Fatto"
     },
     "milestones": {
-      "title": "Tappe Fondamentali della Terapia",
+      "title": "Traguardi",
       "placeholder": "Registra una tappa fondamentale raggiunta...",
       "noMilestones": "Nessuna tappa fondamentale registrata ancora.",
       "delete": "Elimina tappa fondamentale"
@@ -439,7 +545,10 @@
       "description": "Note private su schemi, comportamenti e osservazioni sui progressi. Non condivise con il cliente.",
       "placeholder": "Registra qui le tue osservazioni cliniche private...",
       "save": "Salva Osservazioni",
-      "saved": "Osservazioni salvate."
+      "saved": "Osservazioni salvate.",
+      "titlePrivate": "Note private",
+      "descriptionShort": "Solo tu puoi vederle.",
+      "saveShort": "Salva note"
     },
     "sessions": {
       "title": "Sessioni per {{name}}",
@@ -466,12 +575,45 @@
       "stress": "Stress {{n}}",
       "sleep": "Sonno {{n}}/5",
       "energy": "Energia {{n}}/5",
-      "noCheckIns": "Nessun check-in condiviso finora."
+      "noCheckIns": "Nessun check-in condiviso finora.",
+      "title": "Contesto clinico",
+      "description": "Check-in recenti, andamento delle valutazioni e cronologia delle segnalazioni di rischio di {{name}}, in sola lettura.",
+      "riskFlags": "Cronologia segnalazioni di rischio",
+      "openFlag": "Aperta",
+      "resolvedFlag": "Risolta",
+      "loading": "Caricamento del contesto clinico…",
+      "pastFlags": "Segnalazioni di sicurezza passate",
+      "kicker": "Dall'ultima sessione · sola lettura",
+      "safetyTitle": "Segnalazioni di sicurezza",
+      "aboutTitle": "Informazioni su {{name}}"
     },
     "flagConcern": "Segnala una preoccupazione",
     "sections": {
-      "copingPlanHint": "Per i momenti più difficili"
-    }
+      "copingPlanHint": "Per i momenti più difficili",
+      "copingPlan": "Piano per affrontare le difficoltà",
+      "youShared": "Hai condiviso",
+      "paymentsFrom": "Pagamenti da {{name}}"
+    },
+    "message": "Messaggio",
+    "newCount": "{{count}} nuove",
+    "intake": {
+      "title": "Informazioni su {{name}}",
+      "none": "Ancora nessun modulo di ammissione",
+      "notAnswered": "Senza risposta"
+    },
+    "bookAnother": "Prenota un'altra sessione",
+    "joinNow": "Entra in video",
+    "book": "Prenota",
+    "shareSomething": "Condividi qualcosa",
+    "nextSessionLine": "Prossima sessione {{when}}",
+    "thisPerson": "questa persona",
+    "breadcrumbAria": "Percorso di navigazione",
+    "privateLine": "Privato, solo per te",
+    "suggestResource": "Suggerisci una risorsa",
+    "sinceLine": "Da {{month}}",
+    "noSessionLine": "Nessuna sessione prenotata",
+    "share": "Condividi",
+    "sectionsAria": "Sezioni dello spazio di lavoro"
   },
   "availability": {
     "title": "Disponibilità Settimanale",
@@ -517,7 +659,7 @@
   "moderation": {
     "loading": "Caricamento assegnazioni di moderazione…",
     "noAssignmentsTitle": "Nessuna Assegnazione Cerchio",
-    "noAssignmentsDesc": "Non ti sono stati assegnati cerchi di supporto tra pari da moderare. Contatta l'amministratore se sei interessato a diventare un moderatore retribuito.",
+    "noAssignmentsDesc": "Non ti è ancora stato assegnato nessun cerchio di supporto tra pari da moderare. Contatta <1>l'amministratore</1> se ti interessa moderare a pagamento.",
     "myCircles": "I miei Cerchi",
     "myCirclesDesc": "Cerchi di supporto tra pari assegnati alla tua moderazione.",
     "unknownCircle": "Cerchio Sconosciuto",
@@ -576,7 +718,8 @@
     "reportedBy": "Segnalato da {{name}}",
     "sessionsLower": "sessioni",
     "viewMembers": "Membri",
-    "viewReports": "Segnalazioni"
+    "viewReports": "Segnalazioni",
+    "submitNoteAria": "Invia nota"
   },
   "engagement": {
     "title": "Punteggio di Coinvolgimento",
@@ -627,7 +770,8 @@
     "acceptErrorAlreadyHandled": "Si è già risposto a questa proposta.",
     "acceptErrorExpired": "Questa proposta è scaduta. Chiedi al tuo terapeuta di inviarne una nuova.",
     "acceptErrorNotFound": "Questa proposta non esiste più.",
-    "alreadyHandled": "Questa proposta è già stata gestita — aggiornamento in corso."
+    "alreadyHandled": "Questa proposta è già stata gestita — aggiornamento in corso.",
+    "cancellationPolicy": "Annullamento gratuito fino a 24 ore prima. Gli annullamenti successivi e le sessioni saltate non vengono rimborsati. Se annulla il terapeuta, ricevi un rimborso completo."
   },
   "verification": {
     "title": "Stato Verifica",
@@ -724,7 +868,15 @@
     "footerDisclaimer": "Theralink non fornisce supporto per le crisi o interventi di emergenza. Gli elenchi sopra riportati mantengono i propri standard di verifica. Non accettiamo responsabilità per i terapeuti trovati tramite elenchi esterni.",
     "requiredField": "Obbligatorio",
     "enterValidEmail": "Inserisci un'email valida",
-    "back": "Indietro"
+    "back": "Indietro",
+    "titlePlain": "Trova un terapeuta",
+    "tryAgain": "Riprova",
+    "getHelpNow": "Chiedi aiuto ora",
+    "subtitlePlain": "Non devi farcela senza aiuto.",
+    "haveCode": "Hai un codice dal tuo terapeuta?",
+    "listCouldNotLoad": "Non è stato possibile caricare l'elenco. Controlla la connessione e riprova, oppure usa gli elenchi qui sotto.",
+    "inCrisisShort": "Sei in crisi in questo momento?",
+    "footerShort": "Gli elenchi controllano i propri iscritti. Theralink non è un servizio per le crisi."
   },
   "dashboard": {
     "greeting": {
@@ -776,7 +928,16 @@
       "cancelled": "Annullato"
     },
     "back": "Indietro",
-    "kicker": "Il tuo terapeuta"
+    "kicker": "Il tuo terapeuta",
+    "title": "Inviti",
+    "sentTo": "Inviato a {{email}}",
+    "waiting": "In attesa di te",
+    "earlier": "Precedenti",
+    "sentShort": "Inviato {{time}}",
+    "openFor_one": "Valido ancora per {{count}} giorno",
+    "openFor_other": "Valido ancora per {{count}} giorni",
+    "reviewInvitation": "Esamina l'invito",
+    "privacyNote": "Nulla viene condiviso finché non accetti. Le voci precedenti restano private."
   },
   "invitationPage": {
     "pageTitle": "Invito del terapeuta · Theralink",
@@ -795,8 +956,8 @@
     "alreadyDeclinedBody": "Se hai cambiato idea, chiedi a <1>{{name}}</1> di inviarne uno nuovo.",
     "cancelledTitle": "Questo invito è stato annullato",
     "cancelledBody": "Il terapeuta ha annullato l'invito prima che venisse accettato.",
-    "signInPrompt": "Accedi o crea un account Theralink gratuito con <1>{{email}}</1> per accettare.",
-    "signInPromptNoEmail": "Accedi o crea un account Theralink gratuito per accettare.",
+    "signInPrompt": "Non hai mai usato Theralink? Crea il tuo account gratuito con <1>{{email}}</1>. Rispondi a poche brevi domande e il collegamento avviene appena l'account è creato. Hai già un account? Accedi con quell'indirizzo e accetta.",
+    "signInPromptNoEmail": "Crea il tuo account gratuito o accedi, poi esamina e accetta questo invito.",
     "createAccountOrSignIn": "Crea un account o accedi",
     "senderViewSentTo": "Questo è l'invito che hai inviato a",
     "senderViewAwaiting": "In attesa della loro risposta",
@@ -830,7 +991,11 @@
     "errorUnauthenticated": "Accedi per accettare questo invito.",
     "connectedToastTitle": "Connesso",
     "connectedToastDescription": "Ora sei connesso con il tuo terapeuta.",
-    "yourTherapistLower": "il tuo terapeuta"
+    "yourTherapistLower": "il tuo terapeuta",
+    "back": "Indietro",
+    "signIn": "Accedi",
+    "openDashboard": "Apri Theralink",
+    "signUp": "Iscriviti"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "Un cliente",
@@ -847,7 +1012,7 @@
     "notNow": "Non ora",
     "connectedToastTitle": "Connesso",
     "connectedToastDescription": "Ora appare nel tuo elenco clienti.",
-    "errorNotVerifiedTherapist": "Il tuo account non è ancora un account terapeuta approvato. Una volta approvata la tua candidatura potrai accettare questo invito.",
+    "errorNotVerifiedTherapist": "Abbiamo salvato questo invito per te. Quando la tua candidatura come terapeuta sarà approvata, il collegamento con questo cliente avverrà automaticamente.",
     "errorNotFound": "Non siamo riusciti a trovare quell'invito. Chiedi al tuo cliente di inviartene uno nuovo.",
     "errorGeneric": "Quell'invito non è più attivo. Chiedi al tuo cliente di inviartene uno nuovo."
   },
@@ -860,11 +1025,20 @@
     "emailPlaceholder": "cliente@esempio.com",
     "emailHint": "Obbligatorio. è così che lo raggiungiamo.",
     "noteLabel": "Una breve nota (facoltativa)",
-    "notePlaceholder": "Una riga che vedrà nell'invito.",
+    "notePlaceholder": "Una breve nota che vedrà in privato dentro Theralink.",
     "shareLinkLabel": "Oppure condividi il tuo link di invito",
     "cancel": "Annulla",
     "sending": "Invio in corso…",
-    "sendInvitation": "Invia invito"
+    "sendInvitation": "Invia invito",
+    "nameShort": "Nome",
+    "emailShort": "Email",
+    "titleEmail": "Invita via email",
+    "descriptionShort": "Riceverà un invito privato da parte tua.",
+    "limitShort": "Il tuo piano è al completo.",
+    "upgrade": "Passa a un piano superiore",
+    "noteShort": "Nota",
+    "addNote": "Aggiungi una breve nota",
+    "freeLine": "Il collegamento è gratuito per il cliente. Le sessioni si pagano a parte."
   },
   "betweenSessionActivity": {
     "statAssigned": "Assegnati",
@@ -874,11 +1048,18 @@
     "heading": "Attività tra le sessioni",
     "subheading": "Monitora riflessioni, compiti e coinvolgimento su tutto il tuo carico di clienti.",
     "recentAssignments": "Compiti Recenti",
-    "noAssignments": "Ancora nessun compito.",
+    "noAssignments": "Ancora niente di condiviso.",
     "clientFallback": "Cliente",
     "status": {
-      "done": "Completato"
-    }
+      "done": "Completato",
+      "overdue": "In ritardo",
+      "started": "Iniziato",
+      "notStarted": "Non iniziato"
+    },
+    "review": "Esame",
+    "historyTitle": "Cronologia di tutto ciò che hai inviato",
+    "sentOn": "Inviato il {{date}}",
+    "reviewAria": "Rivedi ciò che hai inviato: {{title}}"
   },
   "boundariesCard": {
     "heading": "Confini e modello tra le sessioni",
@@ -935,14 +1116,39 @@
       "from": "Da",
       "to": "A",
       "timezoneNote": "In base al tuo fuso orario ({{timezone}})."
-    }
+    },
+    "short": {
+      "weekly": "Settimanale",
+      "reflectionOnly": "Solo riflessione",
+      "reflectionOnlyDesc": "Esamino solo ciò che emerge nelle nostre sessioni.",
+      "reviewsSummaries": "Riepiloghi prima degli appuntamenti",
+      "reviewsSummariesDesc": "Leggo il riepilogo prima di ogni sessione, non ogni voce.",
+      "occasional": "Controlli occasionali",
+      "occasionalDesc": "Potrei guardare le voci condivise tra una sessione e l'altra.",
+      "perClient": "Decido per ogni cliente",
+      "perClientDesc": "Lo concordo con ciascun cliente.",
+      "beforeAppointments": "Prima degli appuntamenti",
+      "onDemand": "Quando scelgo io",
+      "never": "Mai"
+    },
+    "saveChanges": "Salva modifiche",
+    "sections": {
+      "messages": "Messaggi dei clienti",
+      "model": "Come lavori tra una sessione e l'altra",
+      "cadence": "Ogni quanto controlli",
+      "preview": "Cosa vedono i tuoi clienti"
+    },
+    "previewKicker": "Sul tuo profilo e in chat",
+    "previewQuiet": "I messaggi sono in pausa dalle {{from}} alle {{to}}.",
+    "previewHelp": "In caso di emergenza, usa Chiedi aiuto ora."
   },
   "caseloadHealth": {
     "heading": "Salute del Carico Clienti",
     "active": "Attivi",
     "improving": "In miglioramento",
     "atRisk": "A Rischio",
-    "disengaged": "Disimpegnati"
+    "disengaged": "Disimpegnati",
+    "viewDisengagedAria": "Vedi {{count}} clienti non più attivi"
   },
   "clientNudgeCard": {
     "title": "Invia un sollecito",
@@ -1007,7 +1213,9 @@
     "theirNote": "La loro nota",
     "decline": "Rifiuta",
     "accept": "Accetta",
-    "statusLabel": "Stato: {{status}}"
+    "statusLabel": "Stato: {{status}}",
+    "nameLabel": "Nome",
+    "countryLabel": "Paese"
   },
   "clientTimeline": {
     "title": "Cronologia del Cliente",
@@ -1031,7 +1239,12 @@
     "showLess": "Mostra meno",
     "chatAria": "Chatta con {{name}}",
     "tagLowEngagement": "Basso coinvolgimento",
-    "noCheckInsYet": "Nessun dato di check-in disponibile ancora."
+    "noCheckInsYet": "Nessun dato di check-in disponibile ancora.",
+    "tagSafety": "Segnalazione di sicurezza",
+    "headingShort1": "Richiede",
+    "headingShort2": "attenzione",
+    "lastActiveLine": "Ultima attività {{time}}",
+    "openAria": "Apri {{name}}"
   },
   "credentialReverificationBanner": {
     "title": "Credenziali in fase di ri-verifica",
@@ -1085,7 +1298,7 @@
   },
   "perClientMessagingToggle": {
     "title": "Consenti messaggistica tra le sessioni",
-    "description": "Sostituisce la tua impostazione globale solo per questo cliente. Gli avvisi di crisi continuano comunque ad arrivare.",
+    "description": "Sostituisce la tua impostazione abituale solo per questa persona. Gli avvisi di crisi arrivano comunque.",
     "updateError": "Impossibile aggiornare",
     "disabledTitle": "Messaggistica disattivata per questo cliente",
     "disabledDesc": "Questo cliente vedrà un avviso che comunichi solo all'interno delle sessioni.",
@@ -1136,7 +1349,16 @@
       "Thu",
       "Fri",
       "Sat"
-    ]
+    ],
+    "dayOfWeekAria": "Giorno della settimana",
+    "startTimeAria": "Ora di inizio",
+    "endTimeAria": "Ora di fine",
+    "suppressShort": "Sospendi tutte le notifiche",
+    "suppressDescShort": "Niente push né email. I segnali compaiono quando apri Theralink.",
+    "safetyShort": "Le segnalazioni di sicurezza mi arrivano sempre",
+    "safetyDescShort": "Consigliato.",
+    "addWindow": "Aggiungi fascia di disponibilità",
+    "savesInstantly": "Queste impostazioni si salvano subito."
   },
   "riskFlagClientCard": {
     "clientFallback": "Cliente",
@@ -1208,7 +1430,24 @@
     "cancelSession": "Annulla sessione",
     "message": "Messaggio",
     "copyLink": "Copia link",
-    "cancelProposal": "Annulla proposta"
+    "cancelProposal": "Annulla proposta",
+    "peopleTab": "Persone",
+    "age": "Età",
+    "waitingForYou": "In attesa di te",
+    "sessionsTab": "Sessioni",
+    "new": "Nuovo",
+    "freeIntro": "Primo colloquio gratuito",
+    "declinedRefunded": "Il cliente è stato rimborsato per intero.",
+    "timeTakenDesc": "Il cliente è stato rimborsato per intero.",
+    "declinedRefundFailed": "Il rimborso non è andato a buon fine. Effettualo da Fatturazione, Pagamenti.",
+    "timeTakenTitle": "Quell'orario non è più libero",
+    "youInvited": "Hai invitato",
+    "youOffered": "Orari che hai proposto",
+    "sentAgo": "Inviato {{when}}",
+    "wantsToWork": "Vuole lavorare con te",
+    "statusWaiting": "In attesa",
+    "lookingFor": "Cerca aiuto per",
+    "readIntake": "Leggi l'ammissione"
   },
   "sessionSnapshotStrip": {
     "avgMood": "Umore Medio",
@@ -1231,7 +1470,8 @@
     "paymentFailed": "Pagamento non riuscito. {{tier}} in pausa",
     "accessLimited": "Accesso limitato a 3 dei tuoi {{count}} clienti. Tutti i dati dei clienti sono al sicuro.",
     "updateBilling": "Aggiorna fatturazione",
-    "upgrade": "Aggiorna piano"
+    "upgrade": "Aggiorna piano",
+    "usageAria": "Utilizzo dei clienti"
   },
   "suggestResourceDialog": {
     "eyebrow": "Suggerimento personale",
@@ -1319,7 +1559,7 @@
     "anonymous": "Anonimo"
   },
   "therapistDiscoveryPanel": {
-    "searchPlaceholder": "Cerca per nome, problema, tipo di terapia o lingua…",
+    "searchPlaceholder": "Cerca per nome o per ciò che ti serve",
     "searchAriaLabel": "Cerca terapeuti",
     "locationAriaLabel": "Posizione",
     "anywhereWorldwide": "Ovunque nel mondo",
@@ -1345,7 +1585,10 @@
       "relationships": "Relazioni",
       "grief": "Lutto",
       "stressBurnout": "Stress e burnout"
-    }
+    },
+    "onlineChip": "Online",
+    "where": "Dove",
+    "noMatchesShort": "Nessuno accetta ancora nuovi clienti. Prova gli elenchi qui sotto."
   },
   "therapistBottomNav": {
     "items": {
@@ -1373,7 +1616,14 @@
     "heading": "Aggiungi il tuo primo cliente per vedere <1>Theralink</1> in azione.",
     "subtitle": "La tua dashboard si riempie nel momento in cui un cliente fa il check-in. Un solo passo.",
     "addFirstClient": "Aggiungi il tuo primo cliente",
-    "browseAnyway": "Sfoglia comunque la console"
+    "browseAnyway": "Sfoglia comunque la console",
+    "headingShort": "Aggiungi il tuo primo cliente",
+    "subtitleShort": "La tua dashboard si riempie da lì.",
+    "addClient": "Aggiungi un cliente",
+    "exampleTitle": "Esercitati con un cliente di esempio",
+    "exampleHint": "Non viene inviata nessuna email",
+    "addExample": "Aggiungi cliente di esempio",
+    "browseConsole": "Esplora la console"
   },
   "therapistFeatureGate": {
     "tiers": {
@@ -1388,12 +1638,13 @@
     "upgradeBody": "Sei sul piano <strong>{{current}}</strong>. Passa a <strong>{{target}}</strong> per sbloccare questa funzionalità."
   },
   "therapistInsightsView": {
-    "title": "Approfondimenti Thera",
+    "title": "Statistiche",
     "subtitle": "Segnali che Thera ha notato in tutto il tuo carico di clienti attivi. Archivia qualsiasi cosa come nota privata con un tocco.",
     "filters": {
       "all": "Tutti",
-      "high": "Alta priorità",
-      "unread": "Non gestiti"
+      "high": "Richiede attenzione",
+      "unread": "Non gestiti",
+      "well": "Va bene"
     },
     "loading": "Caricamento…",
     "insightCount_one": "{{count}} approfondimento",
@@ -1412,7 +1663,17 @@
     "dismissFailedTitle": "Impossibile ignorare",
     "filing": "Archiviazione in corso…",
     "applyAsNote": "Applica come nota",
-    "dismissAria": "Ignora approfondimento"
+    "dismissAria": "Ignora approfondimento",
+    "saved": "Salvati",
+    "retry": "Riprova",
+    "open": "Aperta",
+    "sectionWell": "Va bene",
+    "loadFailed": "Non è stato possibile caricare le statistiche. Riprova.",
+    "filterAria": "Mostra",
+    "sectionAttention": "Richiede attenzione",
+    "emptyShort": "Al momento non spicca nulla.",
+    "openClientAria": "Apri il cliente {{name}}",
+    "saveAsNote": "Salva come nota"
   },
   "therapistInviteLinkCard": {
     "loadFailedTitle": "Impossibile caricare il tuo link di invito",
@@ -1434,7 +1695,12 @@
     "share": "Condividi",
     "generateNewLink": "Genera nuovo link",
     "toggleAria": "Attiva/disattiva link di invito",
-    "cardTitle": "Il tuo link di invito per i clienti"
+    "cardTitle": "Il tuo link di invito per i clienti",
+    "copy": "Copia",
+    "bodyShort": "Chiunque lo apra si collega a te.",
+    "orCode": "Oppure dai un codice",
+    "shareLink": "Condividi link",
+    "makeNewLink": "Crea un nuovo link"
   },
   "therapistLayout": {
     "clientDashboardAria": "Apri la dashboard del cliente",
@@ -1450,7 +1716,22 @@
     "defaultClientName": "Cliente",
     "noMessagesYet": "Ancora nessun messaggio",
     "backAria": "Torna alle conversazioni",
-    "selectConversation": "Seleziona una conversazione per vedere i messaggi."
+    "selectConversation": "Seleziona una conversazione per vedere i messaggi.",
+    "all": "Tutti",
+    "unread": "Non lette",
+    "yesterday": "Ieri",
+    "filterLabel": "Mostra",
+    "waitingOnYou": "In attesa di te · {{count}}",
+    "upToDate": "Tutto aggiornato",
+    "waiting": "In attesa {{time}}",
+    "question": "Domanda · {{time}}",
+    "you": "Tu:",
+    "sayHello": "Ancora nessun messaggio · Saluta",
+    "searchLabel": "Cerca clienti o messaggi",
+    "loadFailed": "Non è stato possibile caricare i nuovi messaggi. Qualcuno potrebbe attendere una risposta.",
+    "noMatches": "Nessuna conversazione corrisponde.",
+    "nextSession": "Prossima sessione {{when}}",
+    "workspace": "Spazio di lavoro"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1469,7 +1750,10 @@
     "emptyTitle": "Niente di nuovo",
     "emptyDesc": "I segnali dei clienti e gli aggiornamenti della piattaforma appaiono qui.",
     "markRead": "Segna come letta",
-    "dismiss": "Ignora"
+    "dismiss": "Ignora",
+    "newCount": "Nuove: {{count}}",
+    "caughtUpShort": "Tutto letto",
+    "settings": "Impostazioni"
   },
   "therapistProfileView": {
     "title": "Profilo professionale",
@@ -1632,12 +1916,43 @@
       "playful": "Giocoso"
     },
     "accepting": "Accetta nuovi clienti",
-    "notAccepting": "Non accetta nuovi clienti"
+    "notAccepting": "Non accetta nuovi clienti",
+    "groups": {
+      "clientsSee": "Cosa vedono i clienti",
+      "sessions": "Sessioni",
+      "account": "Account"
+    },
+    "summaries": {
+      "availability": "I tuoi orari settimanali per le sessioni",
+      "delete": "Rimuovi il tuo profilo e account"
+    },
+    "billingRow": "Fatturazione e piano",
+    "clientView": "Vista cliente",
+    "strength": "Completezza del profilo",
+    "strengthHint": "Aggiungi {{items}} così i clienti possono scegliere con fiducia.",
+    "strengthDone": "Il tuo profilo è completo.",
+    "and": " e",
+    "missing": "Manca qualcosa",
+    "need": {
+      "photo": "una foto",
+      "bio": "una breve biografia",
+      "clinical": "il tuo modo di lavorare",
+      "fit": "con chi lavori",
+      "fees": "i tuoi compensi",
+      "formats": "i formati delle sessioni",
+      "credentials": "la tua formazione"
+    },
+    "billingSummary_one": "{{count}} cliente attivo · piani, fatture e superbill",
+    "billingSummary_other": "{{count}} clienti attivi · piani, fatture e superbill",
+    "yearsShort_one": "{{count}} anno",
+    "yearsShort_other": "{{count}} anni"
   },
   "therapistRequestsView": {
-    "title": "Richieste che necessitano di una risposta",
+    "title": "Richieste",
     "subtitle": "Una sola casella per ogni richiesta di connessione e sessione — ricevuta o inviata.",
-    "addClient": "Aggiungi cliente"
+    "addClient": "Aggiungi cliente",
+    "waitingCount": "{{count}} in attesa di te",
+    "nothingWaiting": "Al momento niente in attesa"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1662,7 +1977,15 @@
     "markComplete": "Segna come completata",
     "completeAndAddNotes": "Completa e aggiungi note",
     "markNoShow": "Non presentato",
-    "markedNoShowTitle": "Sessione contrassegnata come non presentata"
+    "markedNoShowTitle": "Sessione contrassegnata come non presentata",
+    "today": "Oggi",
+    "tomorrow": "Domani",
+    "yesterday": "Ieri",
+    "headerToday": "{{count}} oggi · prossima {{when}}",
+    "headerNext": "Prossima {{when}}",
+    "headerNone": "Ancora nessuna prenotazione",
+    "availability": "Disponibilità",
+    "tabsLabel": "Quali sessioni"
   },
   "therapistSettingsView": {
     "title": "Impostazioni",
@@ -1678,7 +2001,8 @@
       "tour": "Tour del prodotto",
       "support": "Aiuto e assistenza",
       "bug": "Segnala un problema",
-      "danger": "Zona pericolosa"
+      "danger": "Zona pericolosa",
+      "integrationsLong": "Calendario e pagamenti"
     },
     "availabilityDesc": "Imposta gli orari in cui sei disponibile per nuove sessioni dal tuo profilo.",
     "manageAvailabilityInProfile": "Gestisci la disponibilità nel Profilo",
@@ -1696,12 +2020,29 @@
     "saveFailedDesc": "Impossibile salvare il profilo.",
     "savedTitle": "Salvato",
     "savedDesc": "Profilo aggiornato con successo.",
-    "deleteAccount": "Elimina account"
+    "deleteAccount": "Elimina account",
+    "subtitleShort": "Fai funzionare la console a modo tuo.",
+    "valueOn": "Attivo",
+    "valueOff": "Disattivo",
+    "groups": {
+      "practice": "La tua attività",
+      "app": "App",
+      "privacy": "Privacy e sicurezza",
+      "help": "Aiuto"
+    },
+    "messagingIntro": "Come i clienti possono contattarti e cosa possono aspettarsi.",
+    "allowMessagingShort": "Consenti messaggi tra una sessione e l'altra",
+    "allowMessagingDescShort": "Gli avvisi sul linguaggio di crisi ti arrivano sempre. Questo interruttore si salva subito.",
+    "yourNotifications": "Le tue notifiche"
   },
   "therapistSidebar": {
     "groups": {
       "main": "Principale",
-      "manage": "Gestisci"
+      "manage": "Gestisci",
+      "today": "Oggi",
+      "insights": "Statistiche",
+      "yourPractice": "La tua attività",
+      "clientWork": "Clienti"
     },
     "items": {
       "dashboard": "Dashboard",
@@ -1749,7 +2090,24 @@
     "getStarted": "Inizia",
     "pro": "Pro",
     "proDesc": "Nessun limite di clienti",
-    "bestValue": "Miglior Valore"
+    "bestValue": "Miglior Valore",
+    "yourPlan": "Il tuo piano",
+    "freeLimit": "Fino a 3 clienti",
+    "starterLimit": "Fino a 10 clienti",
+    "pilotUntil": "Gratuito nell'ambito del programma pilota Theralink fino al {{date}}. Non ti verrà addebitato nulla.",
+    "perMonth": "/mese",
+    "perYear": "/anno",
+    "clientsUnlimited": "{{current}} clienti · nessun limite",
+    "clientsOf": "{{current}} di {{limit}} clienti",
+    "nearLimitShort": "Stai per raggiungere il limite di clienti.",
+    "billingPeriod": "Periodo di fatturazione",
+    "annualSave": "Annuale · risparmi il 30%",
+    "comparePlans": "Confronta i piani",
+    "bestValueShort": "Più conveniente",
+    "current": "Attuale",
+    "chooseAria": "Scegli {{plan}}",
+    "choose": "Scegli",
+    "everyPlan": "Ogni piano include la dashboard completa, gli strumenti, il monitoraggio dei progressi e la preparazione delle sessioni con l'IA. Pro permette anche di entrare nel programma di moderazione retribuito."
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "Limite Clienti Raggiunto",
@@ -1783,8 +2141,8 @@
       "afternoon": "Buon pomeriggio",
       "evening": "Buonasera"
     },
-    "demoBanner": "Stai esplorando con alcuni clienti di esempio.",
-    "removeDemoClients": "Rimuovi clienti demo",
+    "demoBanner": "Hai un cliente di esempio. È immaginario e non riceve mai email.",
+    "removeDemoClients": "Rimuovi cliente di esempio",
     "removingDemoClients": "Rimozione in corso…",
     "requestWaiting_one": "{{count}} richiesta cliente in attesa della tua risposta",
     "requestWaiting_other": "{{count}} richieste clienti in attesa della tua risposta",
@@ -1847,7 +2205,36 @@
     "stressLabel": "Stress",
     "searchClientsPlaceholder": "Cerca clienti…",
     "noClientsFound": "Nessun cliente trovato.",
-    "selectClientAria": "Seleziona un cliente"
+    "selectClientAria": "Seleziona un cliente",
+    "unreadSr": "non letti",
+    "review": "Esame",
+    "clientView": "Vista cliente",
+    "quick.clients": "Clienti",
+    "readBrief": "Leggi il riepilogo",
+    "joinVideo": "Entra in video",
+    "quick.messages": "Messaggi",
+    "quick.book": "Prenota",
+    "todayWord": "Oggi:",
+    "sessionsWord": "sessioni",
+    "allSessions": "Tutte le sessioni",
+    "nextSessionLine": "Prossima: {{when}} con {{name}}",
+    "bookSession": "Prenota una sessione",
+    "videoCheckIns": "Video · {{count}} check-in",
+    "joinOpensShort": "Puoi entrare 10 minuti prima dell'inizio.",
+    "quickNoteShort": "Nota rapida",
+    "newRequests_one": "{{count}} nuova richiesta in attesa",
+    "newRequests_other": "{{count}} nuove richieste in attesa",
+    "bookAddClient": "Aggiungi un cliente",
+    "exampleTitle": "Esercitati con un cliente di esempio",
+    "addExample": "Aggiungi cliente di esempio",
+    "quick": {
+      "workspace": "Spazio di lavoro"
+    },
+    "exampleHint": "Vedi gli inviti, il tuo elenco e la pagina di un cliente. Non viene inviata nessuna email.",
+    "nothingToday": "Niente in programma oggi",
+    "bookFor": "Per chi è la sessione?",
+    "bookForBody": "Scegli un cliente, poi data e ora.",
+    "bookNoClients": "Ti serve un cliente nel tuo elenco prima di poter prenotare una sessione."
   },
   "sessionSavingsCard": {
     "footer": "Leggere questo digest = <1>~{{minutes}} minuti risparmiati</1> all'inizio della tua sessione.",
@@ -2005,7 +2392,12 @@
       "errorDesc": "Impossibile generare la preparazione della sessione."
     },
     "loadErrorTitle": "Impossibile caricare la dashboard",
-    "loadErrorDesc": "Si è verificato un errore durante il caricamento dei tuoi clienti. Riprova."
+    "loadErrorDesc": "Si è verificato un errore durante il caricamento dei tuoi clienti. Riprova.",
+    "previewAsClient": {
+      "title": "Anteprima come cliente",
+      "description": "Vedi il tuo profilo esattamente come lo vedono i clienti."
+    },
+    "detailsMissing": "Alcune informazioni sui clienti non sono state caricate e potrebbero includere segnalazioni di sicurezza. Non considerare questa pagina un via libera."
   },
   "welcome": {
     "meta": {
@@ -2081,6 +2473,24 @@
       "title": "Impossibile caricare lo stato della domanda",
       "description": "Qualcosa è andato storto nel controllo della tua domanda. Potrebbe essere la tua connessione o un problema nostro.",
       "retry": "Riprova"
+    },
+    "v2": {
+      "kicker": "Candidatura come terapeuta",
+      "pendingTitle": "Stiamo controllando i tuoi dati",
+      "pendingSub": "Di solito entro 24 ore. Ti scriveremo via email.",
+      "progressLabel": "Avanzamento della candidatura",
+      "stepSent": "Candidatura inviata",
+      "stepChecking": "Verifica delle tue qualifiche",
+      "stepCheckingBody": "La tua abilitazione e i documenti",
+      "stepUnlock": "La console si sblocca",
+      "stepUnlockBody": "La prossima volta che accedi ci entrerai direttamente",
+      "whileYouWait": "Nel frattempo",
+      "tryTitle": "Provalo come cliente",
+      "tryBody": "Fai il check-in e apri un Momento, come faranno i tuoi clienti",
+      "profileTitle": "Il tuo profilo è salvato",
+      "profileBody": "Compare nella pagina Trova un terapeuta dopo l'approvazione",
+      "question": "Domande sulla tua candidatura?",
+      "clientDashboard": "Vai alla dashboard cliente"
     }
   },
   "profilePage": {
@@ -2206,7 +2616,12 @@
     "yearsLicensedLabel": "Anni di abilitazione",
     "awardsLabel": "Premi",
     "publicationsLabel": "Pubblicazioni",
-    "feeRangeLabel": "Fascia tariffaria"
+    "feeRangeLabel": "Fascia tariffaria",
+    "memoryLinkTitle": "Cosa ricorda Thera",
+    "memoryLinkDescription": "Vedi e gestisci le cose che Thera ha ricordato di te.",
+    "feeApproxFrom": "Da circa {{approx}} nella tua valuta",
+    "ratesCredit": "Tassi di cambio: ExchangeRate-API",
+    "feeApprox": "Circa {{approx}} nella tua valuta"
   },
   "onboarding": {
     "meta": {
@@ -2309,7 +2724,12 @@
       "challengeLabel": "Sfida più grande tra le sessioni",
       "challengeHint": "Facoltativo. Scegline una o più.",
       "challengeOtherPlaceholder": "Dicci di più",
-      "referralLabel": "Come hai saputo di Theralink? *"
+      "referralLabel": "Come hai saputo di Theralink? *",
+      "clientsNowLabel": "Clienti che segui ora",
+      "loseTimeLabel": "Dove perdi più tempo?",
+      "mainApproachLabel": "Approccio principale",
+      "nameRowLabel": "Nome",
+      "titleShort": "Titolo"
     },
     "step2": {
       "accreditationBodyLabel": "Ente di accreditamento *",
@@ -2360,7 +2780,14 @@
       "feePlaceholder": "es. 60",
       "slidingScaleLabel": "Scala mobile disponibile",
       "availabilityLabel": "Disponibilità tipica *",
-      "acceptingClientsLabel": "Attualmente accetto nuovi clienti"
+      "acceptingClientsLabel": "Attualmente accetto nuovi clienti",
+      "lead": "Il collegamento permette al tuo terapeuta di vedere come va il tempo tra le sessioni e di inviarti cose da mettere in pratica. Scegli tu cosa vede.",
+      "chooseHow": "Come vorresti collegarti?",
+      "inviteAfterSetup": "Non viene ancora inviato nulla. Quando avrai finito la configurazione ti mostreremo esattamente cosa potrà vedere il tuo terapeuta, e l'invito parte solo se acconsenti.",
+      "skipNote": "Non te la senti ancora? Lascia vuoto e vai avanti. Puoi collegarti più tardi dalla sezione Il mio terapeuta.",
+      "howIWorkLabel": "Com'è fare terapia con te",
+      "howIWorkHintRequired": "Come sono le sedute con te e su cosa lavorate insieme.",
+      "howIWorkPlaceholder": "Per esempio: scioglieremo insieme i pensieri che si ripetono e proveremo un piccolo strumento da usare tra una seduta e l'altra."
     },
     "step4": {
       "educationLabel": "Istruzione e formazione",
@@ -2413,7 +2840,7 @@
       "welcomeMessagePlaceholder": "es. Grazie per aver fatto il primo passo. Farsi avanti non è facile — sono contento/a che tu sia qui.",
       "firstSessionLabel": "Cosa aspettarsi nella prima sessione",
       "firstSessionPlaceholder": "es. Passeremo la maggior parte dell'ora a farci un quadro di cosa ti ha portato qui, e risponderò a qualsiasi domanda su come lavoro.",
-      "philosophyLabel": "Filosofia di trattamento",
+      "philosophyLabel": "Filosofia di trattamento (facoltativo, puoi aggiungerla più avanti)",
       "philosophyPlaceholder": "es. Credo che la terapia funzioni meglio quando è collaborativa, curiosa e radicata nel corpo oltre che nella mente."
     },
     "step8": {
@@ -2464,7 +2891,20 @@
       "clients": "Come lavori",
       "review": "Revisione"
     },
-    "stagesAria": "Fasi della candidatura"
+    "stagesAria": "Fasi della candidatura",
+    "lifeExperience": {
+      "detailLabel": "Qualcosa in più su “{{label}}” (facoltativo)",
+      "detailPlaceholder": "Cosa sta succedendo e quando tende a presentarsi"
+    },
+    "leftToAddCount": "Ancora {{count}} cose da aggiungere",
+    "leftToAdd": "Ne mancano {{count}}: {{items}}",
+    "savedOnPhone": "Salvato su questo dispositivo fino alla registrazione",
+    "logIn": "Accedi",
+    "stageOf": "Passo {{n}} di {{total}}",
+    "sections": {
+      "you": "Tu",
+      "howYouWork": "Come lavori"
+    }
   },
   "signup": {
     "arrays": {
@@ -2610,7 +3050,8 @@
       "body": "Il nostro team esaminerà le tue credenziali, di solito entro pochi minuti, fino a 24 ore. Tieni d'occhio la tua casella email — ti avviseremo non appena verrà presa una decisione.",
       "body2": "Nell'attesa, sei il benvenuto a usare Theralink come farebbero i clienti — prova un check-in, esplora gli strumenti, guarda l'esperienza dal loro punto di vista.",
       "viewStatus": "Vedi lo stato della candidatura",
-      "exploreWhileWait": "Esplora Theralink nell'attesa"
+      "exploreWhileWait": "Esplora Theralink nell'attesa",
+      "message": "Ti diamo il benvenuto in Theralink."
     },
     "step1": {
       "title": "Crea il Tuo Account",
@@ -2733,7 +3174,7 @@
         "availabilityWindowsHelper": "Tocca gli orari in cui sei generalmente disponibile per vedere i clienti. Mostrato sul tuo profilo pubblico — puoi aggiornarlo in qualsiasi momento."
       },
       "sub6": {
-        "intro": "Tutto qui è facoltativo. I campi che compili appariranno sul tuo profilo pubblico e aiuteranno i clienti a decidere se sei la persona giusta.",
+        "intro": "Tutto ciò che segue è facoltativo. I campi che compili compariranno sul tuo profilo pubblico e aiuteranno i clienti a capire se sei la scelta giusta.",
         "professionalExtras": "Extra professionali",
         "introVideoLabel": "URL video di presentazione",
         "introVideoPlaceholder": "https://youtube.com/…",
@@ -2872,7 +3313,18 @@
     "suggestionMoodDeclining": "Rivedi {{name}}. umore in calo",
     "suggestionReply": "Rispondi a {{name}}",
     "completedCount": "Completate ({{count}})",
-    "empty": "Nessuna attività ancora. Aggiungine una sopra o clicca su un suggerimento."
+    "empty": "Nessuna attività ancora. Aggiungine una sopra o clicca su un suggerimento.",
+    "removeTaskAria": "Rimuovi attività: {{text}}",
+    "suggestCheckOn": "Senti come sta {{name}}",
+    "suggestReply": "Rispondi a {{name}}",
+    "reasonRisk": "Segnalato per attenzione",
+    "reasonReply": "Ti ha inviato un messaggio",
+    "headerSummary": "{{count}} da fare",
+    "headerSummarySuggested": "{{count}} da fare · {{suggested}} suggerite",
+    "addSuggestionAria": "Aggiungi attività: {{text}}",
+    "toDo": "Da fare",
+    "emptyShort": "Niente da fare. Aggiungi un'attività qui sopra.",
+    "doneTitle": "Fatte · {{count}}"
   },
   "clientsTab": {
     "pendingInvitationsCount_one": "{{count}} invito in attesa di risposta",
@@ -2883,7 +3335,11 @@
     "inviteButton": "Invita un cliente",
     "needsAttentionTitle": "Richiede attenzione",
     "needsAttentionCount_one": "{{count}} cliente con un segnale di sicurezza attuale da rivedere",
-    "needsAttentionCount_other": "{{count}} clienti con un segnale di sicurezza attuale da rivedere"
+    "needsAttentionCount_other": "{{count}} clienti con un segnale di sicurezza attuale da rivedere",
+    "noClientsYet": "Ancora nessun cliente",
+    "headerSummaryAttention": "{{count}} attivi · {{attention}} richiedono attenzione",
+    "headerSummary": "{{count}} attivi",
+    "addShort": "Aggiungi"
   },
   "sessionCharges": {
     "heading": "Spese della sessione",
@@ -2905,12 +3361,18 @@
     "markPaid": "Segna come pagato",
     "markUnpaid": "Segna come non pagato",
     "fetchError": "Impossibile caricare gli addebiti. Riprova.",
-    "updateError": "Impossibile aggiornare l'addebito. Riprova."
+    "updateError": "Impossibile aggiornare l'addebito. Riprova.",
+    "refundConfirm": "Rimborsare per intero questo pagamento al cliente? Non si può annullare.",
+    "refundError": "Non è stato possibile rimborsare questo pagamento.",
+    "refunded": "Rimborsato per intero",
+    "lateCancel": "Annullamento tardivo: importo trattenuto",
+    "issueRefund": "Rimborsa per intero"
   },
   "clientDetailPanel": {
     "overview": "Panoramica",
     "chat": "Chat",
-    "chatUnavailableExternal": "La chat non è disponibile per i clienti esterni (non Theralink)."
+    "chatUnavailableExternal": "La chat non è disponibile per i clienti esterni (non Theralink).",
+    "backAria": "Indietro"
   },
   "flagConcernDialog": {
     "eyebrow": "Preoccupazione clinica",
@@ -2941,20 +3403,194 @@
     "statusOpen": "Non ancora fatto",
     "kinds": {
       "quick": "Nota rapida",
-      "session": "Nota di seduta"
+      "session": "Nota di seduta",
+      "sessionNotes": "Note delle sessioni",
+      "practice": "Pratica"
     },
     "tabs": {
       "all": "Tutti",
       "quick": "Note rapide",
       "session": "Note di seduta",
-      "homework": "Compiti"
+      "homework": "Compiti",
+      "sessions": "Sessioni",
+      "notes": "Note",
+      "practices": "Pratiche"
     },
-    "statusDone": "Completato"
+    "statusDone": "Completato",
+    "groupWeek": "Questa settimana",
+    "detail": {
+      "type": "Tipo",
+      "link": "Link",
+      "sessionType": "Tipo di sessione",
+      "sessionDate": "Data della sessione",
+      "due": "Scadenza",
+      "completed": "Completato",
+      "clientNotes": "Riflessione del cliente"
+    },
+    "groupEarlier": "Precedenti",
+    "headerSummary": "{{notes}} note · {{practices}} pratiche inviate",
+    "practiceSent": "pratica inviata",
+    "emptyShort": "Ancora niente di salvato. Le note e le pratiche che invii compariranno qui.",
+    "copied": "Copiato",
+    "noText": "Nessun testo scritto è stato salvato con questo elemento.",
+    "copy": "Copia testo"
   },
   "therapistRow": {
-    "notTaking": "Non accetta nuovi clienti"
+    "notTaking": "Non accetta nuovi clienti",
+    "years_one": "{{count}} anno",
+    "years_other": "{{count}} anni",
+    "therapist": "Terapeuta",
+    "video": "Video",
+    "inPerson": "Di persona",
+    "both": "Video o di persona"
   },
   "practiceSuggestions": {
-    "done": "Completato"
+    "done": "Completato",
+    "moment": "Momento",
+    "exercise": "Esercizio",
+    "notNow": "Non ora",
+    "title": "Qualcosa per il tempo tra una sessione e l'altra?",
+    "body": "In base a ciò che hai appena scritto. Nulla viene inviato finché non scegli.",
+    "instructions": "Prova questo prima della nostra prossima sessione. Bastano pochi minuti.",
+    "sentToast": "Inviato a {{name}}",
+    "yourClient": "il tuo cliente",
+    "failed": "Impossibile inviarlo. Riprova.",
+    "fits": "adatto a \"{{words}}\"",
+    "sentLabel": "{{title}} inviato",
+    "sendLabel": "Invia {{title}}",
+    "sent": "Inviato",
+    "send": "Invia"
+  },
+  "matching": {
+    "back": "Indietro",
+    "again": "Ricomincia",
+    "skip": "Salta",
+    "therapist": "Terapeuta",
+    "foldedHint": "Tre domande rapide per trovare la persona giusta.",
+    "concern": "Per cosa vorresti supporto?",
+    "style": "Quale approccio preferiresti?",
+    "language": "Quale lingua preferiresti?",
+    "title": "Aiutami a scegliere",
+    "stepOf": "Domanda {{current}} di {{total}}",
+    "see": "Vedi chi potrebbe fare per te",
+    "next": "Avanti",
+    "note": "Basato solo sul profilo pubblico. Non è una raccomandazione clinica.",
+    "view": "Vedi",
+    "none": "Ancora nessuna corrispondenza vicina. Sfoglia tutti qui sotto."
+  },
+  "sharedEntries": {
+    "filterAll": "Tutti",
+    "typeCheckin": "Check-in",
+    "typeMoment": "Momento",
+    "filterCheckins": "Check-in",
+    "filterAria": "Mostra",
+    "typePractice": "Pratica",
+    "filterPractices": "Pratiche",
+    "title": "Condiviso con te",
+    "subtitle": "Ciò che {{name}} ha scelto di condividere. Prima i più recenti.",
+    "error": "Non è stato possibile caricare i contenuti condivisi. Riprova più tardi.",
+    "empty": "{{name}} non ha ancora condiviso nulla. Nuovi check-in, scritti e pratiche compaiono qui una volta condivisi.",
+    "filterAllCount": "Tutto · {{count}}",
+    "filterWriting": "Scritti",
+    "typeCapture": "Scritti",
+    "noneOfType": "Ancora niente di questo tipo.",
+    "showOlder": "Mostra meno recenti",
+    "beforeConnecting": "Prima del collegamento",
+    "checkinNoWords": "Check-in senza nota.",
+    "feelingWords": "Parole sulle emozioni",
+    "thisPerson": "Questa persona",
+    "new": "Nuovo"
+  },
+  "assignmentReview": {
+    "due": "Scadenza {{date}}",
+    "types": {
+      "moment": "Momento",
+      "custom": "Pratica",
+      "library_guide": "Guida della biblioteca",
+      "track": "Programma",
+      "module": "Modulo del programma",
+      "assessment": "Questionario",
+      "skill": "Abilità",
+      "journal_prompt": "Spunto di scrittura",
+      "external_link": "Link"
+    },
+    "meta": "{{kind}} · Inviato {{sent}}",
+    "yourNote": "La tua nota per {{name}}",
+    "noNote": "Non hai aggiunto una nota.",
+    "readGuide": "Leggi la guida",
+    "openLink": "Apri il link",
+    "whereTheyAre": "A che punto è {{name}}",
+    "notDoneYet": "Qui vedrai cosa ha scritto {{name}} quando avrà finito."
+  },
+  "sharedEntryDetail": {
+    "helpedAnswer": {
+      "yes": "Sì, ha aiutato",
+      "no": "Non molto",
+      "somewhat": "In parte"
+    },
+    "checkinTitle": "Check-in di {{name}}",
+    "writingTitle": "Qualcosa che {{name}} ha scritto",
+    "beforeConnecting": "Risale a prima del vostro collegamento. {{name}} ha scelto di condividerlo.",
+    "error": "Non è stato possibile aprirlo. Riprova più tardi.",
+    "missing": "{{name}} non condivide più questo contenuto.",
+    "conversation": "La conversazione",
+    "inTheirWords": "Con le sue parole",
+    "carrying": "Ciò che pesa",
+    "body": "Dove l'ha sentito",
+    "plan": "Il piano che ha fatto",
+    "helped": "Ha aiutato?",
+    "noWriting": "Completato senza scrivere nulla.",
+    "afterwards": "Dopo"
+  },
+  "therapistInsightsHub": {
+    "title": "Statistiche",
+    "subtitle": "Ultime 2 settimane, da ciò che i tuoi clienti condividono",
+    "tabsAria": "Sezioni delle statistiche",
+    "patterns": "Schemi",
+    "numbers": "Numeri"
+  },
+  "sessionBrief": {
+    "patterns": "Schemi",
+    "inTheirWords": "Con le sue parole",
+    "overview": "Panoramica rapida",
+    "theirWeekDays": "La sua settimana, giorno per giorno",
+    "triggers": "Fattori scatenanti",
+    "helping": "Cosa sta aiutando",
+    "progress": "Progressi dall'ultima sessione",
+    "discuss": "Da affrontare insieme",
+    "quietDay": "Niente di condiviso",
+    "dayFelt": "Emozioni che ha scelto",
+    "safetyTitle": "Prima la sicurezza",
+    "noSafety": "Nessuna segnalazione o avviso di sicurezza aperto.",
+    "goingOn": "Cosa sta attraversando",
+    "mayNotSay": "Cose che potrebbe non tirare fuori",
+    "wantToTalk": "Vuole parlare di",
+    "fromThem": "Dal cliente",
+    "fromYou": "Da te",
+    "startWith": "Focus di questa sessione",
+    "youCouldAsk": "Potresti chiedere",
+    "earlierNotes": "Dalle tue note precedenti",
+    "thingsToPickUp_one": "{{count}} cosa da riprendere",
+    "thingsToPickUp_other": "{{count}} cose da riprendere",
+    "planGoals": "Piano e obiettivi",
+    "lines_one": "{{count}} riga",
+    "lines_other": "{{count}} righe",
+    "basedOn": "Basato su",
+    "footer": "Scritto con l'IA solo a partire da ciò che il cliente ha condiviso e da ciò che hai registrato. Mai valutazioni numeriche, mai una diagnosi."
+  },
+  "replyDraft": {
+    "title": "Risposta suggerita",
+    "kicker": "Risposta suggerita · modificala prima di inviare",
+    "loading": "Preparo una bozza di risposta…",
+    "use": "Usa questa",
+    "shorter": "Più breve",
+    "shortening": "Accorcio…",
+    "dismiss": "Ignora",
+    "crisis": "Il messaggio di {{name}} potrebbe richiedere le tue procedure di sicurezza. Nessuna risposta suggerita per questo."
+  },
+  "sharingPending": {
+    "title": "Questo cliente non ha ancora scelto cosa condividere",
+    "body": "Theralink glielo chiede quando apre l'app, e qui non compare nulla finché non risponde. Condividere è una sua scelta, quindi può essere utile parlarne insieme.",
+    "briefBody": "Questo riepilogo può usare solo le tue note finché il cliente non risponde alla domanda nell'app. Condividere è una sua scelta, quindi può essere utile parlarne insieme."
   }
 }

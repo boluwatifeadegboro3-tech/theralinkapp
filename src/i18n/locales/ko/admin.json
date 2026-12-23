@@ -95,7 +95,9 @@
   "adminHeader": {
     "roleLabel": "관리자",
     "dashboard": "대시보드",
-    "brand": "Theralink"
+    "brand": "Theralink",
+    "refreshAriaLabel": "새로 고침",
+    "back": "뒤로"
   },
   "statsGrid": {
     "totalUsers": "전체 사용자",
@@ -127,7 +129,13 @@
     "activeFlag": "활성 플래그",
     "user": "사용자",
     "resolve": "해결",
-    "noFlags": "위험 플래그가 없습니다."
+    "noFlags": "위험 플래그가 없습니다.",
+    "countsOnlyDescription": "개수만 표시됩니다. Theralink는 사람이 모니터링하지 않으므로 개별 플래그는 여기에 나열되지 않습니다. 연결된 치료사는 자신의 내담자 플래그를 볼 수 있습니다.",
+    "last7Days": "지난 7일",
+    "last30Days": "지난 30일",
+    "bySourceCaption": "지난 30일간 출처별 플래그",
+    "source": "출처",
+    "count": "개수"
   },
   "userCard": {
     "noNickname": "별명 없음",
@@ -183,7 +191,13 @@
     "toastUserSuspended_one": "사용자가 {{count}}일 동안 정지되었습니다",
     "toastUserSuspended_other": "사용자가 {{count}}일 동안 정지되었습니다",
     "toastModerationCleared": "중재 조치가 해제되었습니다",
-    "caseloadActiveClients": "활성 내담자"
+    "caseloadActiveClients": "활성 내담자",
+    "roleSelectAriaLabel": "역할",
+    "viewCaseload": "담당 내담자 보기",
+    "caseloadLoading": "담당 내담자 요약 불러오는 중...",
+    "caseloadOpenRiskFlags": "미해결 위험 플래그",
+    "caseloadQuiet7d": "7일 이상 활동 없음",
+    "caseloadQuiet14d": "14일 이상 활동 없음"
   },
   "applicationFullDetail": {
     "preparingLinks": "안전한 링크를 준비하는 중…",
@@ -295,7 +309,15 @@
     "heading": "사용자 피드백 ({{count}})",
     "noFeedback": "아직 제출된 피드백이 없습니다.",
     "from": "보낸 사람: {{email}}",
-    "page": "페이지: {{url}}"
+    "page": "페이지: {{url}}",
+    "typeHelpfulness": "도움 정도",
+    "typeProgramme": "프로그램 피드백",
+    "typeTool": "도구 피드백",
+    "typeNote": "개선 의견",
+    "typeMoment": "모먼트 피드백",
+    "typeCheckin": "체크인 피드백",
+    "typeFocus": "실천 피드백",
+    "typeWeekly": "주간 피드백"
   },
   "funnelAnalyticsDashboard": {
     "retry": "재시도",
@@ -314,7 +336,9 @@
     "outOf100Finished": "100명 중 완료한 수",
     "stepByStep": "단계별 이탈",
     "activityHeading": "일별 활동",
-    "activityDescription": "이 기간 동안 매일 발생한 가입 관련 행동 수입니다."
+    "activityDescription": "이 기간 동안 매일 발생한 가입 관련 행동 수입니다.",
+    "refreshAriaLabel": "새로 고침",
+    "dateRangeAriaLabel": "날짜 범위"
   },
   "profileChangesTab": {
     "title": "치료사 프로필 변경 사항",
@@ -381,7 +405,8 @@
     "topCampaigns": "상위 캠페인",
     "signUps": "가입 수",
     "advancedToggle": "고급 (임상 및 참여 세부 정보)",
-    "utmCampaign": "utm_campaign"
+    "utmCampaign": "utm_campaign",
+    "dateRangeAriaLabel": "날짜 범위"
   },
   "userGrowthChart": {
     "chartLabelNewUsers": "신규 사용자",
@@ -703,7 +728,12 @@
     "toastSessionApprovedTitle": "세션이 승인되었습니다",
     "toastSessionApprovedDescription": "세션이 지급을 위해 승인되었습니다.",
     "toastSessionRejectedTitle": "세션이 거부되었습니다",
-    "toastPayoutMarkedPaidTitle": "지급이 완료로 표시되었습니다"
+    "toastPayoutMarkedPaidTitle": "지급이 완료로 표시되었습니다",
+    "pauseAssignmentAria": "배정 일시 중지",
+    "resumeAssignmentAria": "배정 재개",
+    "terminateAssignmentAria": "배정 종료",
+    "approveSessionAria": "세션 승인",
+    "rejectSessionAria": "세션 거절"
   },
   "therapistApplications": {
     "error": "오류",
@@ -1084,7 +1114,46 @@
     "intake": "클라이언트 인테이크 파이프라인",
     "nav": {
       "profileChanges": "프로필 변경",
-      "supportTickets": "지원 티켓"
-    }
+      "supportTickets": "지원 티켓",
+      "today": "오늘",
+      "overview": "개요",
+      "growth": "성장",
+      "funnel": "가입 퍼널",
+      "whoUses": "이용자 현황",
+      "people": "사람",
+      "users": "사용자",
+      "applications": "지원서",
+      "verifications": "자격 확인",
+      "pilot": "파일럿 이용 권한",
+      "waitlist": "대기자 명단",
+      "earlyAccess": "얼리 액세스",
+      "safety": "안전 및 지원",
+      "riskFlags": "위험 플래그",
+      "feedback": "피드백",
+      "errors": "오류",
+      "moderators": "중재자",
+      "content": "콘텐츠",
+      "circles": "서클",
+      "tracks": "트랙",
+      "agendas": "안건",
+      "listings": "등록 정보",
+      "system": "시스템",
+      "featureSwitches": "기능 스위치",
+      "access": "접근 권한 및 초대",
+      "settings": "콘텐츠 및 설정"
+    },
+    "menuLabel": "관리자 섹션",
+    "todayTitle": "오늘",
+    "needsYou": "확인이 필요한 항목",
+    "comingBack": "사람들이 다시 찾아오고 있나요?",
+    "needs": {
+      "applications": "검토할 지원서",
+      "verification": "확인할 면허",
+      "supportTickets": "열린 지원 티켓",
+      "flags": "미해결 위험 플래그",
+      "errors": "오늘 발생한 새 오류",
+      "feedback": "이번 주 피드백"
+    },
+    "allTime": "전체 기간 합계"
   }
 }

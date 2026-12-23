@@ -16,6 +16,7 @@ import { isLowMoodForTopic } from '@/lib/sessionTopics';
 import { acknowledgeCheckIn, SESSION_LINE } from '@/lib/checkInAcknowledgement';
 import { useSharesCheckIns } from '@/hooks/useSharesCheckIns';
 import { nextStepsAfterCheckIn, readNextSteps, writeNextSteps, markNextStepStarted, type NextStep } from '@/lib/checkInNextSteps';
+import { dateLanguage } from '@/lib/dateFormat';
 
 const FOREST = 'hsl(var(--sage))';
 const INK = 'hsl(var(--ink))';
@@ -413,7 +414,7 @@ export function QuickCheckInCard() {
               className="mt-5"
               prompt="Want to remember this for your next session?"
               source="check_in"
-              text={`Hard day on ${new Date().toLocaleDateString(undefined, { weekday: 'long' })}, mood ${todayMood}/10${lowDayTags ? ` (${lowDayTags})` : ''}`}
+              text={`Hard day on ${new Date().toLocaleDateString(dateLanguage(), { weekday: 'long' })}, mood ${todayMood}/10${lowDayTags ? ` (${lowDayTags})` : ''}`}
             />
           )}
         </motion.section>

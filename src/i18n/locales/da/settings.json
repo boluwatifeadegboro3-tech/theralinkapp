@@ -255,7 +255,7 @@
       },
       "personalization": {
         "title": "Personlige forslag",
-        "description": "Lader Thera bruge dine tjek-ind og reflektioner til at forme Dagens Fokus og indsigter."
+        "description": "Lader Theralink bruge dine tjek-ind, reflektioner og valgte fokusområder til at forme Dagens fokus, indsigter og private anbefalinger."
       },
       "memory": {
         "title": "Husk ting mellem sessioner",
@@ -420,7 +420,9 @@
       "profileDeletedTitle": "Offentlig profil slettet",
       "profileDeletedDescription": "Du er ikke længere opført på Find en terapeut.",
       "savedTitle": "Ændringer gemt",
-      "savedDescription": "Din offentlige profil er blevet opdateret."
+      "savedDescription": "Din offentlige profil er blevet opdateret.",
+      "pendingTitle": "Sendt til gennemgang",
+      "pendingDescription": "Vores team gennemgår nye opslag, før de vises i oversigten."
     },
     "saved": "Gemt"
   },
@@ -429,7 +431,7 @@
     "description": "Vælg hvilke opdateringer, du vil modtage.",
     "dailyQuote": {
       "label": "Et øjeblik til i dag",
-      "description": "En kort reflektion og en mild invitation til at tjekke ind, på det tidspunkt, du vælger nedenfor"
+      "description": "En kort reflektion og en blid invitation til at tjekke ind, på det tidspunkt du vælger herunder"
     },
     "circleReminders": {
       "label": "Påmindelser om circle-sessioner",
@@ -437,7 +439,7 @@
     },
     "weeklySummary": {
       "label": "Ugentligt fremskridtsresumé",
-      "description": "Et ugentligt resumé af din velværerejse, søndage på det tidspunkt, du vælger nedenfor"
+      "description": "Et ugentligt resumé af din trivselsrejse, søndage på det tidspunkt du vælger herunder"
     },
     "milestones": {
       "label": "Milepælsbedrifter",
@@ -445,12 +447,12 @@
     },
     "checkinReminder": {
       "label": "Daglig påmindelse om tjek-ind",
-      "description": "Et mildt skub til at gennemføre dit daglige tjek-ind, på det tidspunkt, du vælger nedenfor"
+      "description": "Et blidt skub til at lave dit daglige tjek-ind, på det tidspunkt du vælger herunder"
     }
   },
   "nudgeTimeCard": {
     "title": "Hvornår skal vi kontakte dig?",
-    "description": "Vælg det nøjagtige tidspunkt for din daglige tjek-ind-påmindelse, dagens øjeblik og ugentlige fremskridtsresumé. Et mildt skub, på din tidsplan, ikke vores.",
+    "description": "Vælg det præcise tidspunkt for din daglige påmindelse om tjek-ind, dagens øjeblik og den ugentlige oversigt over fremskridt. Et blidt skub, efter din tidsplan, ikke vores.",
     "sendLabel": "Send mine påmindelser kl.",
     "helperText": "I din lokale tid ({{timezone}}). Slå individuelle påmindelser til eller fra ovenfor.",
     "toasts": {
@@ -579,5 +581,52 @@
       "disableFailedTitle": "Kunne ikke deaktivere",
       "disabledTitle": "Totrinsbekræftelse slået fra"
     }
+  },
+  "privacyPage": {
+    "title": "Privatliv",
+    "tryAgain": "Prøv igen",
+    "checkIns": "Tjek-ind",
+    "practices": "Tekster og øvelser",
+    "moments": "Gemte øjeblikke",
+    "momentsBody": "Ting, du har fanget for at huske dem",
+    "metaDescription": "Vælg, hvad din terapeut kan se.",
+    "subtitleChoose": "Du vælger, hvad din terapeut kan se. Slå det til, du vil dele, og slå alt fra, du hellere vil holde for dig selv.",
+    "heading": "Din terapeut kan se",
+    "checkInsBody": "Hvordan du havde det, hvad du skrev, og resultaterne af dine tjek",
+    "practicesBody": "Dagbog, Værktøjskasse og Øjeblikke",
+    "note": "Hvis du slår en fra, skjules også det, du allerede har gemt af den slags. For at holde et enkelt indlæg privat skal du åbne det i",
+    "history": "Historik",
+    "never": "Dine tal for humør, stress, søvn og energi og dine samtaler med Thera vises aldrig.",
+    "couldNotSave": "Det blev ikke gemt. Prøv igen.",
+    "couldNotLoad": "Dine privatlivsvalg kunne ikke indlæses. Intet er ændret."
+  },
+  "theraPlus": {
+    "notNow": "Behold den",
+    "yourPlan": "Din plan",
+    "saving": "Gemmer…",
+    "retry": "Prøv igen",
+    "name": "Thera Plus",
+    "rowValue": "Abonnement og fakturering",
+    "free": "Gratis",
+    "freeBody": "100 svar fra Thera om dagen. Alt andet i Theralink er inkluderet.",
+    "perMonth": "om måneden",
+    "point1": "Op til 1.000 svar fra Thera om dagen",
+    "point2": "Samme Thera, samme privatliv",
+    "point3": "Opsig når som helst her i Indstillinger",
+    "get": "Få Thera Plus",
+    "opening": "Åbner…",
+    "plusBody": "Op til 1.000 svar fra Thera om dagen.",
+    "endsOn": "Slutter {{date}}. Du beholder Thera Plus indtil da.",
+    "renewsOn": "Fornyes {{date}} for £4.99.",
+    "receipts": "Kvitteringer og betalingskort",
+    "keep": "Behold Thera Plus",
+    "cancel": "Opsig Thera Plus",
+    "confirmTitle": "Vil du opsige Thera Plus?",
+    "confirmBody": "Du beholder det indtil {{date}}. Derefter går du tilbage til 100 gratis svar fra Thera om dagen. Du bliver ikke opkrævet igen.",
+    "confirmCancel": "Ja, opsig",
+    "cancelledToast": "Thera Plus slutter {{date}}",
+    "keptToast": "Thera Plus fortsætter",
+    "failed": "Det virkede ikke. Prøv igen.",
+    "loadFailed": "Dit abonnement kunne ikke indlæses."
   }
 }

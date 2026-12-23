@@ -48,6 +48,9 @@
         "psychologyTodayWorldwide": "英国、美国、加拿大、澳大利亚、爱尔兰等地区选择器。",
         "findAHelpline": "130多个国家的免费保密支持热线。"
       }
-    }
+    },
+    "compactHeading": "名录：{{place}}",
+    "opensNewTab": "（在新标签页中打开）",
+    "otherCountries": "其他国家/地区"
   }
 }

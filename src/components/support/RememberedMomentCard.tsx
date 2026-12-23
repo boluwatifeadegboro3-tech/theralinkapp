@@ -5,6 +5,7 @@ import { useAuth } from '@/lib/auth';
 import { useAiConsent } from '@/hooks/useAiConsent';
 import { momentImageForPath } from '@/lib/momentImages';
 import { markMomentNextStepAnswered, readMomentNextStep, type MomentNextStep } from '@/lib/rememberedMoment';
+import { dateLanguage } from '@/lib/dateFormat';
 
 /** How long ago, for the card ("On Monday") and for the message ("Monday"). */
 function when(at: number, t: (k: string, d: string, o?: Record<string, string>) => string, now = new Date()): { lead: string; plain: string } {
@@ -12,7 +13,7 @@ function when(at: number, t: (k: string, d: string, o?: Record<string, string>) 
   const days = Math.round((startOf(now) - startOf(new Date(at))) / 86_400_000);
   if (days <= 0) return { lead: t('remembered.today', 'Today'), plain: t('remembered.todayPlain', 'today') };
   if (days === 1) return { lead: t('remembered.yesterday', 'Yesterday'), plain: t('remembered.yesterdayPlain', 'yesterday') };
-  const day = new Date(at).toLocaleDateString(undefined, { weekday: 'long' });
+  const day = new Date(at).toLocaleDateString(dateLanguage(), { weekday: 'long' });
   return { lead: t('remembered.onDay', 'On {{day}}', { day }), plain: day };
 }
 

@@ -4,7 +4,7 @@
     "pageDescription": "Otu esi akwado na ị na-eji webụsaịtị Theralink nkeonwe ma na-akpọtụrụ adreesị Theralink dị n'ezie.",
     "trustCentre": "← Ebe Ntụkwasị Obi",
     "heading": "Theralink Nkeonwe",
-    "intro": "Theralink bụ ngwaahịa ahụike uche n'etiti nnọkọ. Ndị mmadụ nwere ike iji ya n'onwe ha itinye aka, tụgharịa uche na ịmata usoro, ma nwee ike ịhọrọ ikekọrịta ozi ụfọdụ na ọgụgụ isi ebe njikọ dị.",
+    "intro": "Theralink bụ ngwaahịa ahụike uche n'etiti nnọkọ. Ndị mmadụ nwere ike iji ya n'onwe ha itinye aka, tụgharịa uche na ịmata usoro, ma nwee ike ịhọrọ ikekọrịta ozi ụfọdụ na onye nduzi ebe njikọ dị.",
     "officialDomainTitle": "Ngalaba nkeonwe",
     "officialDomainBody": "Naanị webụsaịtị nkeonwe anyị bụ <1>{{domain}}</1> (gụnyere <3>www.{{domain}}</3>). Lelee ahịrị adreesị tupu ị banye ma ọ bụ kesaa ihe ọ bụla banyere onwe gị.",
     "confirmedEmailsTitle": "Adreesị email akwadoro",
@@ -31,7 +31,11 @@
     },
     "transcribing": "Na-edeghachi ya n'ederede...",
     "listeningSpeakNow": "Na-ege ntị... kwuo okwu ugbu a",
-    "aiDisclaimer": "Theralink nwere ike ịmehie. Ọ bụghị ihe na-anọchi anya nlekọta ọkachamara."
+    "aiDisclaimer": "Theralink nwere ike ịmehie. Ọ bụghị ihe na-anọchi anya nlekọta ọkachamara.",
+    "messageLabel": "Ozi",
+    "stopVoice": "Kwụsị iji olu",
+    "startVoice": "Kwuo okwu kama ịpịnye",
+    "send": "Zipu ozi"
   },
   "chat": {
     "placeholder": "Zipu ozi na Thera...",
@@ -64,7 +68,8 @@
     "timeoutDesc": "Enwebeghị nzaghachi. Biko nwaa ọzọ.",
     "retryHint": "Ozi ahụ agabigaghị. Biko nwaa ọzọ.",
     "connectionIssue": "Nsogbu njikọ",
-    "deleteError": "Njehie ihichapụ mkparịta ụka"
+    "deleteError": "Njehie ihichapụ mkparịta ụka",
+    "upgradePlus": "Nzaghachi gị n'efu ga-amaliteghachi echi, ma ọ bụ nweta Thera Plus maka ihe ruru 1,000 kwa ụbọchị."
   },
   "suggestions": {
     "title": "Isiokwu A Tụrụ Aro",
@@ -79,7 +84,7 @@
   },
   "disclaimer": {
     "title": "Nkwuputa Nkwado AI",
-    "text": "Thera na-enye mkparịta ụka na-akwado mana ọ bụghị ihe na-anọchi anya nlekọta ahụike uche ọkachamara. Ọ bụrụ na ị nọ n'ihe mberede, biko kpọtụrụ ọkachamara ahụike uche ma ọ bụ ọrụ mberede."
+    "text": "Thera na-enye mkparịta ụka nkwado mana ọ naghị anọchi nlekọta ahụike uche nke ọkachamara. Ọ bụrụ na ị nọ n'ọnọdụ mberede, biko kpọtụrụ ọkachamara ahụike uche ma ọ bụ ọrụ mberede."
   },
   "feedback": {
     "helpful": "Nke a baara gị uru?",
@@ -119,7 +124,7 @@
         "description": "Nkwado dabere na text ma ọ bụrụ na ikwu okwu dara ụda yiri ka ọ dị oke ukwuu."
       },
       "nhs111": {
-        "description": "Enyemaka dọkịta na ahụike uche mberede nke na-abụghị ihe yiri ndụ n'ihe egwu."
+        "description": "Enyemaka ngwa ngwa maka ihe na-adịghị etinye ndụ n'ihe egwu. Họrọ nhọrọ ahụike uche mgbe ị kpọrọ."
       }
     }
   },
@@ -243,7 +248,15 @@
         "Otu ihe gbanwere",
         "Malitegharịa ọzọ kama"
       ]
-    }
+    },
+    "pausedMoment": "Ị pụrụ na {{title}} mgbe ị nọ na \"{{step}}\". Gịnị na-eme? Echekwala ebe i ruru, ka anyị nwee ike ịlaghachi mgbe ọ bụla ị dị njikere.",
+    "pausedMomentWithRef": "Ị pụrụ na {{title}} mgbe ị nọ na \"{{step}}\". Ruo ugbu a i kekọrịtara: \"{{ref}}\". Gịnị na-eme? Echekwala ebe i ruru, ka anyị nwee ike ịlaghachi mgbe ọ bụla ị dị njikere.",
+    "pausedMomentChips": [
+      "Ọ dị ka ihe a karịrị m",
+      "Achọrọ m ịkọwa",
+      "Amachaghị m otú m ga-esi zaa"
+    ],
+    "pickUp": "I kekọrịtara: \"{{text}}\". Anyị nwere ike isi ebe ahụ gaa n'ihu, ọ dịghị mkpa ikwughachi ya."
   },
   "chatContainer": {
     "brandName": "Thera",
@@ -260,7 +273,7 @@
     },
     "crisisDialog": {
       "title": "Nchekwa gị kacha mkpa",
-      "description": "Ọ dị ka ị na-agafe ihe siri ike. Thera ekwadoghị maka nkwado mberede. biko kpọtụrụ enyemaka ọkachamara ngwa ngwa.",
+      "description": "O yiri ka ị na-agabiga ihe siri ike. Thera enweghị ike inye aka n'ọnọdụ mberede.",
       "resourcesLabel": "Akụrụngwa mberede:",
       "samaritans": "🇬🇧 Samaritans: 116 123 (n'efu, awa 24/7)",
       "shout": "Shout: Zipu text HELLO na 85258",
@@ -270,11 +283,16 @@
       "notMonitored": "Ọ nweghị onye nọ na Theralink na-ele mkparịta ụka a, ọ nweghịkwa onye ga-akpọtụrụ gị. Biko kpọtụrụ otu n'ime ndị a ugbu a. Ha bụ ndị nwere ike inye aka.",
       "therapistNote": "Ọ bụrụ na ị gaa n'ihu, onye na-agwọ gị ga-enweta obere ozi na ọ nwere ike ịbụ na ihe na-esiri gị ike. Ọ nwere ike were ọtụtụ awa ma ọ bụ ụbọchị tupu ọ hụ ya."
     },
-    "getHelpLink": "Nweta enyemaka ugbu a"
+    "getHelpLink": "Nweta enyemaka ugbu a",
+    "pausedMoment": "Echekwala ebe i ruru na {{title}}",
+    "backToMoment": "Laghachi",
+    "newChatShort": "Mkparịta ụka ọhụrụ",
+    "toneShort": "Ụda okwu",
+    "pageTitle": "Gị na Thera kwurịta okwu"
   },
   "checkInPrime": {
-    "withTopic": "Daalụ maka ịtinye aka. Ana m ahụ ntinye aka gị, ya mere anyị nwere ike malite ebe ahụ. Gịnị dị mkpa karịa ikwu okwu banyere ya ugbu a?",
-    "noTopic": "Daalụ maka ịtinye aka. Ana m ahụ ntinye aka gị, ya mere anyị nwere ike malite ebe ahụ. Gịnị dị mkpa karịa ikwu okwu banyere ya ugbu a?",
+    "withTopic": "Daalụ maka ime nnyocha. Ana m ahụ nnyocha gị, ya mere anyị nwere ike isi ebe ahụ malite. Gịnị ka ọ kacha dị gị mkpa ka anyị kwurịta ugbu a?",
+    "noTopic": "Daalụ maka ime nnyocha. Ana m ahụ nnyocha gị, ya mere anyị nwere ike isi ebe ahụ malite. Gịnị ka ọ kacha dị gị mkpa ka anyị kwurịta ugbu a?",
     "chips": [
       "Enwere ihe ọzọ na ya",
       "Achọrọ m naanị ikwupụta obi m",
@@ -282,9 +300,47 @@
     ]
   },
   "crisisWatch": {
-    "body": "Ụfọdụ n'ime ihe i dere dị arọ nke ukwuu. I kwesịghị iburu ya naanị gị: mmadụ nwere ike ịgwa gị okwu ugbu a."
+    "body": "Ụfọdụ n'ime ihe i dere dị arọ nke ukwuu. I kwesịghị iburu ya naanị gị: mmadụ nwere ike ịgwa gị okwu ugbu a.",
+    "title": "Echekwala okwu gị"
   },
   "remembered": {
-    "ask": "Kedu ka ọ gara?"
+    "ask": "Kedu ka ọ gara?",
+    "today": "Taa",
+    "todayPlain": "taa",
+    "yesterday": "Ụnyaahụ",
+    "intro": "{{day}} i mere Oge. I zubere nzọụkwụ ọzọ:",
+    "did": "Emere m ya",
+    "notYet": "Emebeghị m ya",
+    "else": "Ihe ọzọ dị m n'uche",
+    "message": "Banyere Oge m \"{{title}}\" nke {{day}}: nzọụkwụ m ọzọ bụ \"{{step}}\". {{reply}}",
+    "note": "Thera na-echeta Oge gị ruo otu izu.",
+    "change": "Gbanwee na Ntọala",
+    "helpedBefore": "Nyeere gị aka na mbụ · Mepee ya",
+    "yesterdayPlain": "ụnyaahụ",
+    "onDay": "Na {{day}}"
+  },
+  "theraDown": {
+    "write": "Dee ya ede",
+    "moments": "Oge",
+    "title": "Thera enweghị ike ịzaghachi ugbu a",
+    "body": "Nke a bụ nsogbu si n'aka anyị, ọ bụghị ihe i mere. Ozi gị ka dị n'igbe dị n'okpuru. Ndị a na-arụ ọrụ n'enweghị Thera:",
+    "therapist": "Zigara onye nduzi m ozi",
+    "help": "Nweta enyemaka ugbu a"
+  },
+  "modes": {
+    "question": "Kedu ka ị ga-achọ ka m si nyere gị aka?",
+    "listen": "Naanị gee m ntị",
+    "listenHint": "M ga-ege gị ntị ruo ọgwụgwụ. Ndụmọdụ adịghị ma ọ bụrụ na ị jụghị.",
+    "sort": "Nyere m aka ịhazi ya",
+    "sortHint": "Anyị ga-atọpụ ya ma chọta otu nzọụkwụ ọzọ.",
+    "calm": "Mee ka obi m dajụọ",
+    "calmHint": "M ga-eduzi gị na mweghachi dị mkpụmkpụ, nzọụkwụ site na nzọụkwụ.",
+    "optional": "Ọ bụghị iwu. I nwekwara ike ịmalite naanị ịpịnye."
+  },
+  "theraPlus": {
+    "onTitle": "Agbanyela Thera Plus",
+    "onBody": "Ugbu a, i nwere ike inweta ihe ruru nzaghachi Thera 1,000 kwa ụbọchị. O nwere ike iwe otu nkeji ịmalite. Lee atụmatụ gị na Ntọala.",
+    "cancelledTitle": "Anaraghị ụgwọ ọ bụla",
+    "cancelledBody": "I nwere ike inweta Thera Plus oge ọ bụla site na Ntọala."
   }
 }

@@ -329,7 +329,8 @@
     "brand": "Theralink",
     "roleLabel": "Pentadbir",
     "dashboard": "Papan Pemuka",
-    "refreshAriaLabel": "Muat semula"
+    "refreshAriaLabel": "Muat semula",
+    "back": "Kembali"
   },
   "statsGrid": {
     "totalUsers": "Jumlah Pengguna",
@@ -361,7 +362,13 @@
     "activeFlag": "Bendera Aktif",
     "user": "Pengguna",
     "resolve": "Selesaikan",
-    "noFlags": "Tiada bendera risiko ditemui."
+    "noFlags": "Tiada bendera risiko ditemui.",
+    "countsOnlyDescription": "Jumlah sahaja. Theralink tidak dipantau oleh sesiapa, jadi bendera individu tidak disenaraikan di sini. Ahli terapi yang dihubungkan melihat bendera klien mereka sendiri.",
+    "last7Days": "7 hari terakhir",
+    "last30Days": "30 hari terakhir",
+    "bySourceCaption": "Bendera dalam 30 hari terakhir mengikut asalnya",
+    "source": "Sumber",
+    "count": "Jumlah"
   },
   "userCard": {
     "noNickname": "Tiada nama panggilan",
@@ -535,7 +542,15 @@
     "heading": "Maklum Balas Pengguna ({{count}})",
     "noFeedback": "Belum ada maklum balas dihantar.",
     "from": "Daripada: {{email}}",
-    "page": "Halaman: {{url}}"
+    "page": "Halaman: {{url}}",
+    "typeHelpfulness": "Kebergunaan",
+    "typeProgramme": "Maklum balas program",
+    "typeTool": "Maklum balas alat",
+    "typeNote": "Nota penambahbaikan",
+    "typeMoment": "Maklum balas Detik",
+    "typeCheckin": "Maklum balas semakan",
+    "typeFocus": "Maklum balas tindakan",
+    "typeWeekly": "Maklum balas mingguan"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Cuba semula",
@@ -1099,7 +1114,46 @@
     "intake": "Saluran pengambilan klien",
     "nav": {
       "profileChanges": "Perubahan profil",
-      "supportTickets": "Tiket sokongan"
-    }
+      "supportTickets": "Tiket sokongan",
+      "today": "Hari ini",
+      "overview": "Gambaran keseluruhan",
+      "growth": "Pertumbuhan",
+      "funnel": "Corong pendaftaran",
+      "whoUses": "Siapa yang menggunakannya",
+      "people": "Orang",
+      "users": "Pengguna",
+      "applications": "Permohonan",
+      "verifications": "Pengesahan",
+      "pilot": "Akses perintis",
+      "waitlist": "Senarai menunggu",
+      "earlyAccess": "Akses awal",
+      "safety": "Keselamatan dan sokongan",
+      "riskFlags": "Bendera risiko",
+      "feedback": "Maklum balas",
+      "errors": "Ralat",
+      "moderators": "Moderator",
+      "content": "Kandungan",
+      "circles": "Bulatan",
+      "tracks": "Trek",
+      "agendas": "Agenda",
+      "listings": "Penyenaraian",
+      "system": "Sistem",
+      "featureSwitches": "Suis ciri",
+      "access": "Akses dan jemputan",
+      "settings": "Kandungan dan tetapan"
+    },
+    "menuLabel": "Bahagian pentadbir",
+    "todayTitle": "Hari ini",
+    "needsYou": "Perlukan anda",
+    "comingBack": "Adakah orang kembali semula?",
+    "needs": {
+      "applications": "Permohonan untuk disemak",
+      "verification": "Lesen untuk disahkan",
+      "supportTickets": "Tiket sokongan terbuka",
+      "flags": "Bendera risiko terbuka",
+      "errors": "Ralat baharu hari ini",
+      "feedback": "Maklum balas minggu ini"
+    },
+    "allTime": "Jumlah sepanjang masa"
   }
 }

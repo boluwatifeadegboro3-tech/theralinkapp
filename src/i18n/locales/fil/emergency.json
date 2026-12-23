@@ -79,7 +79,7 @@
   "cognitive.shareWithAI": "Ibahagi sa AI",
   "cognitive.skipStep": "Laktawan ang hakbang na ito",
   "cognitive.justForYou": "Para sa iyo lamang ito. Tinutulungan nito ang iyong utak na bumitaw.",
-  "spiraling.button": "Nagi-spiral Ako",
+  "spiraling.button": "Umiikot ang isip ko",
   "dump.writeDown": "Isulat ang nangyari.",
   "dump.getItOut": "Ilabas ito sa iyong isip. Panatilihin itong pribado, o ibahagi kay Thera para pag-usapan.",
   "dump.contained": "Naitabi na",
@@ -176,7 +176,7 @@
     "continue": "Magpatuloy"
   },
   "spiralSessionModal": {
-    "dialogTitle": "Spiral Interruption"
+    "dialogTitle": "Pagputol sa pag-ikot ng isip"
   },
   "sequencePage": {
     "breathing": {
@@ -452,7 +452,7 @@
       ]
     },
     "overthinking": {
-      "name": "Thought Defusion",
+      "name": "Pagkalas sa mga iniisip",
       "stages": [
         {
           "title": "Pabagalin ang Katawan",

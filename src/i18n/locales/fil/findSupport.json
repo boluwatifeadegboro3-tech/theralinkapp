@@ -48,6 +48,9 @@
         "psychologyTodayWorldwide": "Mga pagpipilian ng rehiyon para sa UK, US, Canada, Australia, Ireland, at iba pa.",
         "findAHelpline": "Libre at kumpidensyal na mga hotline ng suporta sa 130+ na bansa."
       }
-    }
+    },
+    "compactHeading": "Mga Direktoryo: {{place}}",
+    "opensNewTab": "(bubukas sa bagong tab)",
+    "otherCountries": "Ibang mga bansa"
   }
 }

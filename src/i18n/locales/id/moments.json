@@ -16,7 +16,24 @@
     "racing_heart": "Jantung berdebar",
     "restless": "Gelisah",
     "self_doubt": "Ragu pada diri sendiri",
-    "sensory_overload": "Kewalahan sensori"
+    "sensory_overload": "Kewalahan sensori",
+    "fear-of-failure": "Takut gagal",
+    "saying-no": "Berkata tidak",
+    "rest-guilt": "Rasa bersalah saat istirahat",
+    "feeling-stuck": "Merasa mandek",
+    "starting-again": "Memulai lagi",
+    "not-enough": "Merasa kurang berbuat",
+    "disappointing-people": "Takut mengecewakan orang",
+    "all-or-nothing": "Pikiran serba hitam-putih",
+    "too-hard-on-yourself": "Keras pada diri sendiri",
+    "overthinking-exhaustion": "Lelah karena terlalu banyak pikiran",
+    "control-everything": "Mencoba mengendalikan semuanya",
+    "asking-for-help": "Meminta bantuan",
+    "life-figured-out": "Tekanan target hidup",
+    "ashamed": "Merasa malu",
+    "tearful": "Ingin menangis",
+    "dreading": "Mencemaskan sesuatu",
+    "guilty": "Merasa bersalah"
   },
   "grid": {
     "eyebrow": "Saat ini",
@@ -51,12 +68,44 @@
       "racing-heart": "Tenangkan detak jantung dengan hembusan napas panjang dan perlahan",
       "restless": "Salurkan energi gelisahmu, lalu pilih satu langkah berikutnya",
       "self-doubt": "Tuliskan keraguan itu, lalu pandanglah dengan lebih lembut",
-      "sensory-overload": "Redakan suasana dan istirahatkan pancaindramu"
+      "sensory-overload": "Redakan suasana dan istirahatkan pancaindramu",
+      "fear-of-failure": "Tenangkan rasa takut dan ambil satu langkah berani yang kecil",
+      "saying-no": "Temukan kata-kata yang baik untuk menjaga waktu Anda",
+      "rest-guilt": "Izinkan diri Anda beristirahat dengan sungguh-sungguh",
+      "feeling-stuck": "Bergerak sedikit dan temukan satu langkah berikutnya",
+      "starting-again": "Bangkit lagi setelah kemunduran, dengan lembut pada diri sendiri",
+      "not-enough": "Hitung yang sudah Anda lakukan dan tentukan cukup untuk hari ini",
+      "disappointing-people": "Redakan kekhawatiran dan pilih mana yang memang tanggungan Anda",
+      "all-or-nothing": "Temukan jalan tengah antara sempurna dan sia-sia",
+      "too-hard-on-yourself": "Jawab pengkritik dalam diri seperti Anda menjawab seorang teman",
+      "overthinking-exhaustion": "Beri pikiran yang sibuk tempat untuk meletakkan beban",
+      "control-everything": "Pilah mana yang bisa Anda kendalikan dan mana yang bisa dibiarkan",
+      "asking-for-help": "Pilih kepada siapa meminta dan kata-kata yang akan dipakai",
+      "life-figured-out": "Ringankan tekanan target hidup dan temukan langkah berikutnya",
+      "heartbreak": "Redakan rasa pedih dan pilih satu hal baik untuk diri sendiri",
+      "message-my-ex": "Berhenti sejenak, dan tulis di tempat yang tidak akan terkirim",
+      "thinking-about-them": "Lihat gambaran utuhnya, lalu kembali ke hari ini"
     },
     "tileRacingHeart": "Jantungku berdebar kencang",
     "tileRestless": "Aku tidak bisa diam",
     "tileSelfDoubt": "Aku meragukan diriku",
-    "tileSensoryOverload": "Terlalu bising atau silau"
+    "tileSensoryOverload": "Terlalu bising atau silau",
+    "tileFearOfFailure": "Saya takut gagal",
+    "tileSayingNo": "Saya perlu berkata tidak",
+    "tileRestGuilt": "Saya merasa bersalah saat istirahat",
+    "tileFeelingStuck": "Saya merasa mandek",
+    "tileStartingAgain": "Saya perlu memulai lagi",
+    "tileNotEnough": "Saya kurang berbuat",
+    "tileDisappointingPeople": "Saya takut mengecewakan orang",
+    "tileAllOrNothing": "Semuanya atau tidak sama sekali",
+    "tileTooHardOnYourself": "Saya keras pada diri sendiri",
+    "tileOverthinkingExhaustion": "Saya lelah karena terlalu banyak pikiran",
+    "tileControlEverything": "Saya perlu mengendalikan semuanya",
+    "tileAskingForHelp": "Saya sulit meminta bantuan",
+    "tileLifeFiguredOut": "Harusnya hidup saya sudah tertata",
+    "tileHeartbreak": "Saya patah hati",
+    "tileMessageMyEx": "Saya ingin mengirim pesan ke mantan",
+    "tileThinkingAboutThem": "Saya tidak bisa berhenti memikirkannya"
   },
   "chrome": {
     "label": "Saat ini",
@@ -80,13 +129,13 @@
     "notSomethingToClick": "sesuatu untuk dilakukan, bukan untuk diklik",
     "toolkitRecommendationBody": "Alat yang sesuai dengan apa yang Anda tulis.",
     "libraryGuideBody": "Bacaan singkat yang sesuai dengan apa yang Anda tulis.",
-    "betterTitle": "Bagus. itu layak diperhatikan.",
-    "betterBody": "Kemenangan kecil sampai ke sistem saraf. Ingin menyimpannya?",
+    "betterTitle": "Bagus. Perubahan itu layak diperhatikan.",
+    "betterBody": "Perhatikan apa yang terasa berbeda bagi Anda. Anda bisa berhenti di sini atau kembali kapan pun dukungan akan membantu.",
     "saveAsReflection": "Simpan sebagai refleksi",
     "saving": "Menyimpan…",
     "backToDashboard": "Kembali ke dasbor",
-    "worseTitle": "Terima kasih sudah jujur.",
-    "sameTitle": "Tidak apa-apa. terkadang butuh lebih dari satu kali percobaan.",
+    "worseTitle": "Anda tidak perlu memaksakan diri melewati ini.",
+    "sameTitle": "Tidak ada perubahan juga jawaban yang sah.",
     "reflectionSaved": "Tersimpan di riwayat Anda",
     "view": "Lihat",
     "reflectionSaveFailed": "Tidak dapat menyimpan refleksi ini",
@@ -109,13 +158,18 @@
     "notSafe": "Saya tidak aman",
     "notSafeSub": "Dapatkan bantuan sekarang dari orang yang bisa membantu hari ini",
     "sameCard": "Kurang lebih sama",
-    "howAreYouNowTitle": "Bagaimana perasaanmu sekarang?"
+    "howAreYouNowTitle": "Bagaimana perasaanmu sekarang?",
+    "movingOn": "Tersimpan. Membuka langkah berikutnya…",
+    "betterSub": "Kembali ke hari Anda",
+    "sameSub": "Coba hal lain berikutnya",
+    "worseSub": "Lebih banyak dukungan, selangkah demi selangkah",
+    "noWrongAnswer": "Tidak ada jawaban yang salah."
   },
   "actions": {
     "spiralling": {
       "coldWater": {
-        "label": "Percikkan air dingin ke wajah",
-        "body": "Mengeluarkan sistem saraf dari lingkaran. 10 detik sudah cukup."
+        "label": "Coba air sejuk yang nyaman",
+        "body": "Jika cocok untuk Anda, bilas tangan dengan air sejuk. Lewati air dingin jika tidak nyaman atau tidak sesuai secara medis."
       },
       "stepOutside": {
         "label": "Keluar sebentar",
@@ -167,7 +221,7 @@
     "ground": {
       "holdCold": {
         "label": "Pegang sesuatu yang dingin",
-        "body": "Es, minuman dingin, air dingin di pergelangan tangan."
+        "body": "Coba minuman sejuk atau benda bertekstur yang akrab, tanpa dingin yang menyakitkan atau ekstrem."
       },
       "pressFeet": {
         "label": "Tekan kaki Anda ke lantai",
@@ -179,7 +233,7 @@
       },
       "coldWaterTool": {
         "label": "Air dingin",
-        "body": "Percikan ke wajah mereset lebih cepat dari kebanyakan cara lain."
+        "body": "Penyegaran indra yang nyaman dan opsional. Ini tidak harus mengubah perasaan Anda."
       },
       "slowerBreathing": {
         "label": "Coba pola napas yang lebih lambat",
@@ -218,7 +272,7 @@
     },
     "anger": {
       "shakeHands": {
-        "label": "Kibaskan tangan Anda dengan keras",
+        "label": "Lemaskan tangan dengan lembut",
         "body": "15 detik. Biarkan ketegangan keluar melalui tangan Anda."
       },
       "stepOutside": {
@@ -227,7 +281,7 @@
       },
       "moveBody": {
         "label": "Gerakkan melalui tubuh Anda",
-        "body": "90 detik dengan mengepal, bernapas, bergerak."
+        "body": "Gerakan lembut dan napas yang nyaman, tanpa memaksakan diri atau agresif."
       },
       "drinkWater": {
         "label": "Minum sedikit air dingin",
@@ -235,7 +289,7 @@
       },
       "writeCantSay": {
         "label": "Tulis apa yang tidak bisa Anda katakan",
-        "body": "Pribadi. Tidak ada yang melihatnya. Biarkan keluar di atas kertas."
+        "body": "Tulis apa yang terjadi dan apa yang Anda butuhkan. Menyimpan dan membagikan tetap di bawah kendali Anda."
       },
       "talkToThera": {
         "label": "Bicara dengan Thera",
@@ -257,7 +311,7 @@
       },
       "writeToThem": {
         "label": "Tulis sesuatu untuk mereka",
-        "body": "Surat yang tidak dikirim. Tetap pribadi untuk Anda."
+        "body": "Surat opsional yang tidak dikirim. Pilih apakah akan disimpan dan dibagikan."
       },
       "callSomeone": {
         "label": "Telepon seseorang yang mengenal mereka",
@@ -282,8 +336,8 @@
         "body": "Cahaya redup, tanpa layar. Lalu kembali ke tempat tidur."
       },
       "breathe478": {
-        "label": "Bernapas 4-7-8 selama enam putaran",
-        "body": "Irama yang menandakan istirahat."
+        "label": "Coba lagi napas lembut",
+        "body": "Tarik napas dengan santai dan embuskan sedikit lebih panjang, tanpa menahan atau memaksa."
       },
       "talkToThera": {
         "label": "Bicara dengan Thera",
@@ -319,15 +373,15 @@
       },
       "fourBreaths": {
         "label": "Empat napas perlahan, hembusan lebih panjang dari tarikan",
-        "body": "Memberi sinyal aman ke tubuh."
+        "body": "Coba irama yang nyaman, tanpa memaksa napas dalam atau menahan napas."
       },
       "writeWorry": {
         "label": "Tulis kekhawatiran dalam satu kalimat",
-        "body": "Di atas kertas, itu berhenti berkembang."
+        "body": "Satu kalimat mungkin membuat kekhawatiran lebih mudah dipertimbangkan; tidak perlu solusi segera."
       },
       "stepOutside": {
         "label": "Keluar atau buka jendela",
-        "body": "Udara yang lebih sejuk mengubah keadaan lebih cepat daripada berpikir."
+        "body": "Jika aman dan nyaman, ganti suasana sekitar sejenak."
       },
       "tryGrounding": {
         "label": "Coba grounding sebagai gantinya",
@@ -353,7 +407,7 @@
       },
       "doTask": {
         "label": "Lakukan satu tugas fisik kecil",
-        "body": "Mencuci piring, membereskan, jalan kaki singkat. Tubuh memutus lingkaran itu."
+        "body": "Pilih gerakan atau tugas sehari-hari yang sanggup dilakukan, jika berguna. Istirahat juga pilihan."
       },
       "talkToThera": {
         "label": "Bicara dengan Thera",
@@ -402,20 +456,24 @@
       "talkToThera": {
         "label": "Bicara dengan Thera",
         "body": "Bukan pengganti koneksi nyata. Hanya kehadiran sekarang."
+      },
+      "reachOutTool": {
+        "label": "Hubungi satu orang",
+        "body": "Pilih seseorang dan kirim pesan singkat. Alat Hubungi membantu menyusun kata-katanya."
       }
     },
     "panicky": {
       "coldWater": {
         "label": "Air dingin di wajah atau pergelangan tangan",
-        "body": "Mengaktifkan refleks menyelam. Reset tubuh tercepat yang ada."
+        "body": "Kain sejuk yang nyaman mungkin membantu mengalihkan perhatian. Hindari dingin ekstrem dan lewati jika tidak sesuai."
       },
       "pressFeet": {
         "label": "Tekan kaki Anda kuat-kuat ke lantai",
-        "body": "Rasakan tanahnya. Anda secara fisik aman sekarang."
+        "body": "Rasakan lantai dan perhatikan sekitar Anda. Jika Anda dalam bahaya, utamakan mencari bantuan."
       },
       "breatheOut": {
         "label": "Hembuskan napas lebih lama dari tarikan",
-        "body": "Tarik napas 4 hitungan. Hembuskan 8 hitungan. Sampai gelombangnya berlalu."
+        "body": "Coba tarik napas empat hitungan, embuskan enam, jika nyaman. Hentikan irama ini jika pusing atau makin tertekan."
       },
       "tryGrounding": {
         "label": "Coba grounding sebagai gantinya",
@@ -433,7 +491,7 @@
       },
       "coldWater": {
         "label": "Air dingin di wajah atau pergelangan tangan",
-        "body": "Sensasi sejuk membantu memperlambat detak jantung."
+        "body": "Kain sejuk yang nyaman dapat mengalihkan perhatian. Ini bukan pengobatan untuk gejala jantung."
       },
       "sitDown": {
         "label": "Duduk dan bersandarlah",
@@ -531,11 +589,12 @@
     "thatsEnough": "itu sudah cukup",
     "tryGrounding": "Coba grounding",
     "talkToThera": "Bicara dengan Thera",
-    "done": "Anda sudah memperlambatnya sedikit.",
+    "done": "Luangkan sejenak untuk memperhatikan perasaan Anda sekarang.",
     "howItWorks": "Sebutkan apa yang berputar di pikiranmu, tentukan apakah itu butuh perhatianmu sekarang atau bisa menunggu, lalu perlambat napasmu selama beberapa putaran. Kecemasan sering berkurang begitu pikiran punya tempat untuk pergi.",
     "privateLine": "Privat untuk Anda.",
     "urgentHelp": "Cari bantuan darurat",
-    "tryGroundingInstead": "Coba grounding sebagai gantinya"
+    "tryGroundingInstead": "Coba grounding sebagai gantinya",
+    "kicker": "Saya cemas · 3 langkah singkat"
   },
   "numb": {
     "headingPlain": "Mati rasa adalah perlindungan.",
@@ -553,8 +612,9 @@
     "notePlaceholder": "Tidak ada tekanan. Satu kata pun cukup.",
     "talkToThera": "Bicara dengan Thera",
     "thatsEnough": "Itu sudah cukup",
-    "done": "Anda tetap bersamanya. Itu berarti.",
-    "howItWorks": "Rasa hampa bersifat melindungi, bukan masalah yang harus cepat diperbaiki. Ini dorongan kecil tanpa tekanan untuk kembali merasakan sesuatu — perhatikan satu hal, jangan memaksakan apa pun."
+    "done": "Tidak perlu memaksakan perasaan. Jika mati rasa berlanjut, bicaralah dengan terapis atau dokter Anda.",
+    "howItWorks": "Rasa hampa bersifat melindungi, bukan masalah yang harus cepat diperbaiki. Ini dorongan kecil tanpa tekanan untuk kembali merasakan sesuatu — perhatikan satu hal, jangan memaksakan apa pun.",
+    "kicker": "Merasa mati rasa · 4 langkah singkat"
   },
   "low": {
     "headingPlain": "Merasa murung itu diperbolehkan.",
@@ -582,12 +642,13 @@
     "savedNote": "Tersimpan di jurnal Anda, jadi hari ini menjadi bagian dari apa yang dilacak Theralink untuk Anda.",
     "twoMinuteReset": "Reset dua menit",
     "seeJournal": "Lihat jurnal Anda",
-    "howItWorks": "Menyebutkan beban, memilih satu tindakan kecil untuk merawat diri, dan mencatat apa yang pernah membantu — bukan untuk langsung mengangkat moodmu, hanya agar kamu sendiri menjadi saksi hari ini."
+    "howItWorks": "Menyebutkan beban, memilih satu tindakan kecil untuk merawat diri, dan mencatat apa yang pernah membantu — bukan untuk langsung mengangkat moodmu, hanya agar kamu sendiri menjadi saksi hari ini.",
+    "kicker": "Merasa murung · 3 langkah singkat"
   },
   "overthinking": {
     "headingPlain": "Otak Anda sedang berputar-putar.",
     "headingEmphasis": "Mari hentikan siklus ini.",
-    "subtitle": "Keluarkan pikiran-pikiran itu. Lalu kita memutus lingkarannya.",
+    "subtitle": "Tulis pikirannya. Lalu beri tubuh Anda sesuatu untuk dilakukan.",
     "quote": "Pikiran apa yang terus kembali? Tuliskan di sini. Keluarkan dari kepala Anda dan letakkan di atas kertas.",
     "placeholder": "Saya terus memikirkan…",
     "circuitBreak": "Putuskan sirkuit — 60 detik",
@@ -601,7 +662,7 @@
     "breakStep5": "Satu hembusan napas panjang. Duduk kembali.",
     "circuitBreakLabel": "putuskan sirkuit",
     "thatsEnough": "itu sudah cukup",
-    "done": "Lingkaran itu terputus untuk sekarang.",
+    "done": "Perhatikan apakah pikiran itu terasa berbeda.",
     "doneBody": "Jika mulai lagi, itu normal. Anda sudah tahu cara menghentikannya.",
     "writtenLabel": "Apa yang kamu tulis",
     "saveForLater": "Simpan saja ini",
@@ -611,42 +672,54 @@
     "underneathHeading": "Terima kasih sudah menggali lebih dalam.",
     "underneathBody": "Apa pun yang kamu temukan, itu sudah tersimpan. Kamu bisa melanjutkannya kapan saja.",
     "tryExerciseNow": "Coba latihan menenangkan",
-    "howItWorks": "Tuliskan untuk mengeluarkannya dari kepalamu — lalu, jika kamu mau, circuit break 60 detik memberi tubuhmu sesuatu yang nyata untuk dilakukan selain berputar-putar. Menulis dan latihan ini tetap tersedia; satu tidak meniadakan yang lain."
+    "howItWorks": "Tuliskan untuk mengeluarkannya dari kepalamu — lalu, jika kamu mau, circuit break 60 detik memberi tubuhmu sesuatu yang nyata untuk dilakukan selain berputar-putar. Menulis dan latihan ini tetap tersedia; satu tidak meniadakan yang lain.",
+    "kicker": "Terlalu banyak pikiran · 3 langkah singkat"
   },
   "overwhelmed": {
     "settleHeading": "Mari perlambat napas dulu.",
-    "offloadHeadingPlain": "Letakkan beberapa",
-    "offloadHeadingEmphasis": "hal",
+    "offloadHeadingPlain": "Yang paling mendesak",
+    "offloadHeadingEmphasis": "saat ini",
     "offloadHeadingTail": "di sini",
     "planHeading": "Mulai di sini.",
     "parkedHeading": "Sudah diletakkan.",
     "settleSubtitle": "Tidak ada yang perlu diputuskan. Cukup ikuti lingkarannya.",
-    "offloadSubtitle": "Ketik apa yang membebani Anda. Theralink akan memilih dari mana memulai.",
+    "offloadSubtitle": "Tulis dulu hal yang paling mendesak, lalu hal lain yang ada di pikiran Anda.",
     "breatheInLabel": "Tarik napas…",
     "hold": "Tahan",
     "breatheOutLabel": "Hembuskan napas…",
     "skipAhead": "Lewati",
     "placeholder": "satu hal per baris…",
     "addAnother": "Tambah satu lagi…",
-    "tellMeWhereToStart": "Beri tahu saya harus mulai dari mana",
-    "orLeaveItDone": "Atau tinggalkan saja di sini dan selesai",
+    "tellMeWhereToStart": "Bantu saya memilih satu",
+    "orLeaveItDone": "Tinggalkan di sini dan berhenti",
     "thinkingLabel": "Sedang menentukan satu hal terpenting…",
-    "theOneToHold": "Hal yang perlu dipegang hari ini",
-    "yourNextStep": "Langkah Anda berikutnya",
-    "okayStartThere": "Baiklah, saya akan mulai dari situ",
+    "theOneToHold": "Mulai dari",
+    "yourNextStep": "Langkah kecil pertama",
+    "okayStartThere": "Saya mulai dari situ",
     "somethingElseWrite": "Sesuatu yang lain saja. tuliskan tentang itu",
     "backToList": "Kembali ke daftar",
-    "parkedBody": "Anda tidak perlu mengambil kembali semua ini malam ini.",
+    "parkedBody": "Anda bisa meninggalkan hal yang tidak mendesak di sini untuk sementara. Pilih yang sanggup Anda lakukan, termasuk istirahat atau mencari dukungan.",
     "pageMeta": {
       "title": "Letakkan beberapa hal sejenak. Theralink"
     },
     "fallback": {
-      "stepWithPick": "Luangkan lima menit untuk bagian kecil pertama dari \"{{pick}}\". Tidak ada lagi hari ini.",
+      "stepWithPick": "Jika terasa berguna, coba bagian terkecil dari “{{pick}}” selama dua menit. Anda boleh berhenti atau meminta bantuan.",
       "stepDefault": "Minum segelas air, lalu lakukan satu hal yang sudah ada di depanmu.",
       "why": "Memulai dari yang kecil sudah cukup untuk saat ini."
     },
     "howItWorks": "Pertama, napas pelan dan teratur, mengikuti lingkaran yang membesar dan mengecil — tanpa perlu berpikir. Lalu kamu akan menuangkan apa yang membebanimu dan kami akan membantumu memilih satu hal untuk mulai.",
-    "resumeTitle": "Saya merasa kewalahan"
+    "resumeTitle": "Saya merasa kewalahan",
+    "kicker": "Saya kewalahan · 3 langkah singkat",
+    "restLine": "Yang lain bisa menunggu. Istirahat juga berarti.",
+    "kickerTwo": "Saya kewalahan · 2 langkah singkat",
+    "loudestLabel": "Hal yang paling mendesak",
+    "alsoLabel": "Juga ada di pikiran saya",
+    "loudestPlaceholder": "Apa yang paling membutuhkan Anda?",
+    "alsoPlaceholder": "Hal lain…",
+    "ratherAnother": "Mau mulai dari yang lain?",
+    "writeItOut": "Tuliskan saja",
+    "offloadStepName": "Apa yang paling mendesak saat ini?",
+    "notSaved": "Kami tidak dapat menyimpan ini, tetapi Anda bisa melanjutkan."
   },
   "spiralling": {
     "heading": "Mari perlambat ini bersama-sama",
@@ -657,10 +730,12 @@
     "roundLabel": "putaran {{round}} dari {{target}}. ketuk lingkaran untuk lebih banyak",
     "tryGrounding": "Coba grounding sebagai gantinya",
     "talkToThera": "Bicara dengan Thera",
-    "done": "Itu {{target}} putaran.",
+    "done": "Berhenti sejenak dan perhatikan perasaan Anda.",
     "doneBody": "Perhatikan bahu Anda. Perhatikan rahang Anda.",
     "howItWorks": "Ini pernapasan 4-7-8: tarik napas selama 4, tahan selama 7, hembuskan selama 8. Embusan panjang memperlambat detak jantungmu dan memberi tahu tubuhmu bahwa aman untuk berhenti berputar-putar.",
-    "line": "Tidak ada yang perlu diputuskan. Cukup ikuti lingkarannya."
+    "line": "Tidak ada yang perlu diputuskan. Cukup ikuti lingkarannya.",
+    "kicker": "Pikiran saya berputar · 1 menit",
+    "finish": "Selesai"
   },
   "grief": {
     "heading": "Duka datang bergelombang, bukan bertahap",
@@ -673,9 +748,10 @@
     "breatheTitle": "Bernapaslah melewati gelombang ini",
     "breatheBody": "90 detik napas perlahan yang disaksikan.",
     "talkToThera": "Bicara dengan Thera",
-    "footer": "atau duduk saja di sini. lilinnya sudah cukup.",
+    "footer": "Atau duduk saja di sini sebentar.",
     "howItWorks": "Duka tidak bisa diperbaiki, hanya dilalui. Pilih apa yang terasa mungkin sekarang — duduk bersama kenangan, menulis apa yang tak sempat terkatakan, atau sekadar bernapas selama satu menit.",
-    "checkInCta": "Bagaimana perasaan saya sekarang?"
+    "checkInCta": "Bagaimana perasaan saya sekarang?",
+    "kicker": "Duka · 3 hal kecil"
   },
   "cant_sleep": {
     "headingPlain": "Malam ini terasa panjang.",
@@ -715,7 +791,8 @@
     "scanPart9": "telapak kaki Anda",
     "done": "Itu sudah cukup untuk malam ini.",
     "doneBody": "Biarkan mata Anda menutup kapan pun mereka mau.",
-    "howItWorks": "Tiga alat pelan untuk pikiran yang tak bisa berhenti: napas teratur, menulis apa yang berputar, atau pemindaian tubuh yang membawa perhatianmu melalui setiap bagian dirimu sampai cukup berat untuk istirahat."
+    "howItWorks": "Tiga alat pelan untuk pikiran yang tak bisa berhenti: napas teratur, menulis apa yang berputar, atau pemindaian tubuh yang membawa perhatianmu melalui setiap bagian dirimu sampai cukup berat untuk istirahat.",
+    "kicker": "Tidak bisa tidur · 3 langkah singkat"
   },
   "ground": {
     "sense5Name": "hal-hal yang bisa Anda lihat",
@@ -736,7 +813,8 @@
     "done": "Anda di sini.",
     "coldWater": "Air dingin",
     "talkToThera": "Bicara dengan Thera",
-    "howItWorks": "Teknik 5-4-3-2-1: sebutkan 5 hal yang bisa kamu lihat, 4 yang bisa disentuh, 3 yang bisa didengar, 2 yang bisa dicium, 1 yang bisa dirasakan — dalam urutan itu. Melewati indera menarik perhatianmu keluar dari kepala dan kembali ke ruangan."
+    "howItWorks": "Teknik 5-4-3-2-1: sebutkan 5 hal yang bisa kamu lihat, 4 yang bisa disentuh, 3 yang bisa didengar, 2 yang bisa dicium, 1 yang bisa dirasakan — dalam urutan itu. Melewati indera menarik perhatianmu keluar dari kepala dan kembali ke ruangan.",
+    "kicker": "Grounding · 5 indra"
   },
   "faraway": {
     "heading": "Mari temukan jalan kembali, perlahan-lahan",
@@ -756,7 +834,8 @@
     "anchor02Placeholder": "Apa yang kamu rasakan?",
     "stepProgress": "Langkah {{current}} dari {{total}}",
     "skipStep": "Lewati langkah ini",
-    "continueStep": "Lanjutkan"
+    "continueStep": "Lanjutkan",
+    "kicker": "Merasa jauh · {{count}} langkah singkat"
   },
   "anger": {
     "menuHeadingPlain": "Amarah adalah",
@@ -765,7 +844,7 @@
     "menuSubtitle": "Anda tidak perlu tenang. Anda perlu aman.",
     "menuQuote": "Sesuatu melewati batas. Tubuh Anda memberi tahu bahwa itu penting.",
     "moveTitle": "Gerakkan melalui tubuh Anda",
-    "moveBody": "90 detik. mengepal, bernapas, bergerak.",
+    "moveBody": "90 detik gerakan lembut, napas santai, dan ruang.",
     "writeTitle": "Tulis apa yang tidak bisa Anda katakan",
     "writeBody": "pribadi. tidak ada yang melihat ini.",
     "underneathTitle": "Apa yang ada di baliknya?",
@@ -794,12 +873,13 @@
     "howItWorks": "Amarah butuh tempat untuk pergi sebelum bisa bicara. Gerakkan tubuhmu selama 90 detik, tulis tanpa menyaring, atau sebutkan apa yang ada di baliknya — mana yang terasa paling benar sekarang.",
     "imDone": "Saya sudah selesai",
     "stepProgress": "Langkah {{current}} dari {{total}}",
-    "skipStep": "Lewati langkah ini"
+    "skipStep": "Lewati langkah ini",
+    "kicker": "Saya marah · {{count}} langkah singkat"
   },
   "lonely": {
     "headingPlain": "Kesepian adalah rasa sakit yang nyata.",
     "headingEmphasis": "Mari tidak berpura-pura itu tidak ada.",
-    "subtitle": "Merindukan seseorang berarti hubungan itu bermakna.",
+    "subtitle": "Kesepian bisa muncul bahkan di tengah orang lain. Anda dapat memilih bentuk koneksi yang sanggup Anda jalani.",
     "quote": "Anda tidak butuh ruangan penuh orang. Cukup satu hal jujur yang diucapkan dengan keras.",
     "writeLetterTitle": "Tulis surat yang tidak dikirim",
     "writeLetterBody": "Kepada siapa pun yang benar-benar Anda rindukan. Tidak perlu pernah dikirim.",
@@ -812,10 +892,11 @@
     "talkToThera": "Bicara dengan Thera",
     "talkToTheraBody": "Bukan pengganti koneksi nyata. Hanya kehadiran sekarang.",
     "enoughForNow": "itu sudah cukup untuk sekarang",
-    "done": "Anda sudah mengatakannya di suatu tempat. Itu bukan hal yang kecil.",
+    "done": "Koneksi bisa dimulai dengan satu langkah kecil yang aman.",
     "howItWorks": "Tiga langkah, satu per satu: tulis apa yang akan kamu katakan pada seseorang, meski tak pernah dikirim; lalu coba satu koneksi kecil di dunia nyata; kemudian bicarakan dengan Thera, yang selalu ada setelahnya. Lewati langkah kapan pun kamu perlu.",
     "stepProgress": "Langkah {{current}} dari {{total}}",
-    "skipStep": "Lewati langkah ini"
+    "skipStep": "Lewati langkah ini",
+    "kicker": "Merasa kesepian · {{count}} langkah singkat"
   },
   "panicky": {
     "headingPlain": "Tubuh Anda sedang berbunyi alarm.",
@@ -835,89 +916,113 @@
     "closingQuote": "Gelombangnya akan berlalu. Selalu begitu.",
     "talkToThera": "Bicara dengan Thera",
     "needGrounding": "Saya butuh grounding",
-    "done": "Gelombangnya akan berlalu. Selalu begitu.",
-    "howItWorks": "Panik adalah keadaan tubuh, bukan masalah berpikir — tiga hal ini bekerja langsung pada tubuh: dinginkan diri, rasakan kakimu di tanah, lalu perlambat napasmu, dalam urutan itu."
+    "done": "Perhatikan apa yang Anda butuhkan sekarang. Tidak perlu memaksa diri tenang.",
+    "howItWorks": "Sensasi yang nyaman dan napas lembut mungkin membantu saat panik. Keduanya opsional, bukan ujian. Cari bantuan medis segera untuk gejala yang baru, berat, atau tidak biasa."
   },
   "newMoments": {
     "doneNext": "Selesai, lanjut",
     "skipStep": "Lewati langkah ini",
     "breatheIn": "Tarik napas",
     "breatheOut": "Hembuskan napas",
-    "privateNote": "Hanya kamu yang bisa melihat ini, kecuali kamu memilih untuk membagikannya.",
-    "next": "Berikutnya"
+    "privateNote": "Jika Anda terhubung dengan terapis, ia bisa melihat ini, dan Anda bisa menjadikan entri apa pun privat nanti. Jika tidak, hanya Anda yang bisa melihatnya.",
+    "next": "Berikutnya",
+    "talkToThera": "Bicara dengan Thera",
+    "skip": "Lewati",
+    "finish": "Selesaikan Momen ini",
+    "paused": "Anda bisa berhenti di sini. Tidak perlu memaksakan latihan.",
+    "secondsRemaining": "{{count}} detik",
+    "saveFailed": "Kata-kata Anda masih ada di sini. Gagal menyimpan; silakan coba lagi.",
+    "notSavedGuest": "Lanjutkan saja. Kata-kata Anda tidak disimpan karena Anda belum masuk.",
+    "journalNeedsAccount": "Jurnal Anda disimpan di akun Anda, jadi Anda akan diminta masuk terlebih dahulu.",
+    "kickerDone": "{{title}} · Selesai",
+    "kickerStep": "{{title}} · Langkah {{current}} dari {{total}}",
+    "kicker": "{{title}} · {{count}} langkah singkat",
+    "returnDidNotHelp": "Terakhir kali ini tidak banyak membantu, jadi hari ini langkahnya berbeda, termasuk cara menenangkan tubuh Anda.",
+    "returnHelped": "Selamat datang kembali. Terakhir kali ini membantu, jadi bagian penenangnya tetap sama dan sisanya baru.",
+    "returnNew": "Selamat datang kembali. Langkahnya sedikit berbeda hari ini.",
+    "pickAny": "Pilih mana saja yang sesuai.",
+    "inYourWords": "Dengan kata-kata Anda sendiri",
+    "ownPlaceholder": "Apa artinya bagi Anda?",
+    "somethingElse": "Hal lain",
+    "seconds": "detik",
+    "continue": "Lanjutkan",
+    "youDid": "Anda sudah melakukan:",
+    "ratherTalk": "Lebih suka membicarakannya?",
+    "paused2": "Dijeda",
+    "whoSees": "Jika Anda punya terapis, ia hanya melihat ini jika Anda memilih untuk membagikan tulisan Anda."
   },
   "racing_heart": {
     "headingPlain": "Jantungmu berdebar kencang.",
     "headingEmphasis": "Mari kita tenangkan bersama.",
-    "subtitle": "Empat langkah singkat. Sekitar dua menit.",
+    "subtitle": "Beberapa langkah singkat. Sekitar dua menit.",
     "safety": "Jika dada terasa nyeri atau tertekan, sesak napas berat, atau merasa ingin pingsan, hubungi layanan darurat sekarang.",
     "safetyLink": "Cari bantuan darurat",
-    "howItWorks": "Jantung berdebar adalah respon stres yang wajar. Menghembuskan napas lebih panjang dari tarikan napas memberi tahu tubuh bahwa kamu aman, dan detak jantung biasanya melambat dalam beberapa menit.",
-    "step1Label": "Letakkan tangan di dada",
-    "step1Body": "Rasakan detaknya. Belum perlu mengubah apa pun, cukup rasakan saja.",
+    "howItWorks": "Jantung berdebar bisa berasal dari stres, kafein, olahraga, belum makan, atau sakit. Langkah ini membantu tubuh Anda tenang. Ini bukan diagnosis atau pengganti perawatan medis.",
+    "step1Label": "Tangan di dada",
+    "step1Body": "Duduk dengan sandaran dan rasakan kursinya. Perhatikan detak jantung hanya jika terasa nyaman.",
     "step2Label": "Hembuskan napas perlahan, seolah lewat sedotan",
-    "step2Body": "Tarik dari hidung hitungan 4. Hembuskan lewat bibir hitungan 6. Ikuti lingkaran ini beberapa kali.",
+    "step2Body": "Tarik napas empat hitungan, embuskan enam. Tanpa menahan. Berhenti jika Anda merasa pusing.",
     "step3Label": "Turunkan bahu dan lemaskan rahang",
     "step3Body": "Biarkan bahumu turun rileks. Lepaskan ketegangan gigi. Buka kepalan tanganmu.",
     "step4Label": "Rasakan mulai mereda",
     "step4Body": "Jantungmu tidak harus langsung tenang, cukup sedikit melambat. Terus hembuskan napas panjang selama yang kamu butuhkan.",
     "finish": "Sudah mulai melambat",
-    "done": "Tubuhmu mulai tenang. Terima kasih sudah bertahan melaluinya."
+    "done": "Berhenti sejenak dan perhatikan perasaan Anda, tanpa harus membuat jantung berdetak lebih lambat."
   },
   "restless": {
-    "headingPlain": "Kamu tidak bisa diam.",
-    "headingEmphasis": "Mari kita salurkan energi itu.",
+    "headingPlain": "Tidak bisa diam?",
+    "headingEmphasis": "Mari pakai energi itu.",
     "subtitle": "Bergerak dulu, lalu pilih satu hal kecil untuk dilakukan.",
     "howItWorks": "Kegelisahan adalah energi yang belum terarah. Sedikit gerakan yang disengaja membantu melepaskannya, dan menentukan satu langkah berikutnya memberi arah pada sisanya.",
-    "step1Label": "Kibaskan tangan dan lenganmu",
-    "step1Body": "Kibaskan dengan santai selama sekitar 20 detik. Memang terasa sedikit konyol, tidak apa-apa.",
+    "step1Label": "Kibaskan tangan Anda",
+    "step1Body": "Kibaskan tangan dan lengan selama dua puluh detik. Gerakan kecil juga boleh.",
     "step2Label": "Dorong dinding",
-    "step2Body": "Tekan kedua telapak tangan ke dinding sekuat tenaga selama 10 detik, lalu lepaskan. Lakukan tiga kali.",
+    "step2Body": "Tekan telapak tangan ke dinding selama sepuluh detik, lalu lepaskan. Maksimal tiga kali. Tanpa rasa sakit.",
     "step3Label": "Ambil sepuluh langkah perlahan",
-    "step3Body": "Berjalanlah pelan dengan sadar. Rasakan tumit, lalu jari kakimu di setiap langkah.",
-    "step4Label": "Pilih satu hal kecil berikutnya",
-    "step4Body": "Sesuatu yang bisa kamu mulai dalam lima menit ke depan. Cukup hal kecil saja.",
+    "step3Body": "Rasakan setiap kaki menyentuh lantai. Atau cukup gerakkan jari kaki.",
+    "step4Label": "Pilih satu langkah kecil berikutnya",
+    "step4Body": "Sesuatu yang bisa Anda mulai dalam lima menit.",
     "step4Placeholder": "Berikutnya, aku akan…",
     "finish": "Aku siap",
-    "done": "Sebagian energi itu kini sudah tersalurkan."
+    "done": "Apakah bergerak membantu? Jika tidak, istirahatlah atau hubungi seseorang."
   },
   "self_doubt": {
-    "headingPlain": "Kamu sedang meragukan dirimu.",
-    "headingEmphasis": "Mari kita lihat pikiran itu lebih dekat.",
+    "headingPlain": "Meragukan diri sendiri?",
+    "headingEmphasis": "Mari periksa pikiran itu.",
     "subtitle": "Tuliskan, periksa, lalu tanggapi dengan lembut.",
     "howItWorks": "Keraguan diri terdengar begitu meyakinkan, padahal itu sekadar pikiran, bukan fakta. Menuliskannya memberi sedikit jarak, sehingga kamu bisa memeriksanya seperti saat menenangkan orang tersayang.",
     "step1Label": "Apa yang dikatakan keraguan itu?",
-    "step1Body": "Tuliskan persis seperti yang terdengar di kepalamu.",
+    "step1Body": "Tulis persis seperti bunyinya di kepala Anda.",
     "step1Placeholder": "Aku tidak cukup baik untuk…",
     "step2Label": "Apakah ini fakta atau perasaan?",
-    "step2Body": "Merasa tidak cukup baik itu nyata dan menyakitkan. Tapi perasaan itu bukan bukti bahwa kamu memang tidak mampu. Baca kembali kata-katamu sebagai sebuah perasaan.",
+    "step2Body": "Perasaannya nyata. Itu bukan bukti.",
     "step3Label": "Apa yang akan kamu katakan pada teman?",
-    "step3Body": "Jika seorang teman mengatakan hal ini tentang dirinya, bagaimana kamu akan menjawabnya?",
+    "step3Body": "Bagaimana Anda menjawab teman yang mengatakan ini?",
     "step3Placeholder": "Aku akan bilang padanya…",
     "step4Label": "Satu hal bermakna yang pernah kamu lakukan",
-    "step4Body": "Sesuatu yang berhasil kamu lalui, pelajari, atau selesaikan, sekecil apa pun itu.",
+    "step4Body": "Sesuatu yang berhasil Anda lakukan atau lalui, sekecil apa pun.",
     "step4Placeholder": "Aku sudah…",
     "finish": "Cukup untuk saat ini",
-    "done": "Keraguan itu tetaplah sebatas pikiran. Kamu sudah menanggapinya."
+    "done": "Anda tidak harus setuju dengan keraguan itu."
   },
   "sensory_overload": {
-    "headingPlain": "Semuanya terasa terlalu bising dan silau.",
-    "headingEmphasis": "Mari kita redakan sejenak.",
-    "subtitle": "Kurangi apa yang masuk, lalu biarkan tubuhmu tenang.",
-    "howItWorks": "Saat suara, cahaya, atau gerakan melebihi batas yang bisa diolah otak, otak menganggapnya sebagai ancaman. Mengurangi rangsangan dari luar dan bernapas perlahan akan membantu sistem sarafmu tenang kembali.",
+    "headingPlain": "Terlalu bising, terlalu terang?",
+    "headingEmphasis": "Mari kita redakan.",
+    "subtitle": "Kurangi hal yang masuk, mulai dari yang paling kuat.",
+    "howItWorks": "Saat suara, cahaya, atau gerakan lebih banyak daripada yang bisa dipilah otak, otak menganggapnya ancaman. Mengurangi apa yang masuk, mulai dari yang paling kuat, membantu sistem saraf menjadi tenang.",
     "step1Label": "Redakan suasana",
-    "step1Body": "Kecilkan suara, redupkan layar atau lampu, atau gunakan headphone jika ada.",
+    "step1Body": "Kecilkan suara atau redupkan lampu. Headphone membantu.",
     "step2Label": "Cari tempat yang lebih tenang",
-    "step2Body": "Pindah ke ruangan lain, toilet, atau ke luar. Jika tidak bisa pindah, tatap dinding atau permukaan yang polos.",
+    "step2Body": "Ruangan lain, kamar mandi, atau di luar. Jika tidak bisa berpindah, menghadaplah ke dinding polos.",
     "step3Label": "Istirahatkan matamu",
-    "step3Body": "Pejamkan mata, atau pandang satu benda yang diam. Biarkan hal lain memudar.",
+    "step3Body": "Pejamkan mata, atau pandang satu benda yang diam.",
     "step4Label": "Napas pelan dan tenang",
     "step4Body": "Tarik 4, hembuskan 6. Ikuti lingkaran sampai segalanya terasa sedikit lebih teduh.",
     "finish": "Terasa lebih tenang",
-    "done": "Beban berkurang. Ada sedikit ruang untuk bernapas lega."
+    "done": "Jaga suasana tetap tenang selama yang Anda butuhkan."
   },
   "settle": {
-    "after": "Rasakan perubahan itu. Tubuh Anda kini terasa lebih tenang.",
+    "after": "Perhatikan perasaan Anda sekarang. Tidak harus ada perubahan tertentu.",
     "intro": "Sebelum lanjut, ambil tiga napas perlahan mengikuti lingkaran.",
     "in": "Tarik napas…",
     "out": "dan hembuskan perlahan",
@@ -926,6 +1031,47 @@
     "skip": "Lewati latihan napas"
   },
   "makeOwn": {
-    "getHelp": "Dapatkan bantuan sekarang"
+    "getHelp": "Dapatkan bantuan sekarang",
+    "talkToThera": "Bicara dengan Thera",
+    "headingEmphasis": "Momen",
+    "label": "Apa yang sedang terjadi?",
+    "submit": "Buat langkah saya",
+    "finish": "Selesaikan Momen ini",
+    "tileTitle": "Buat sendiri",
+    "kicker": "Buat sendiri",
+    "tileBody": "Tidak ada di daftar? Tulis apa yang sedang terjadi.",
+    "title": "Tidak ada di daftar? Buat Momen Anda sendiri",
+    "body": "Tulis apa yang sedang terjadi. Theralink akan membuat langkah singkat untuk itu.",
+    "placeholder": "mis. Pemilik kontrakan ingin saya keluar paling lambat Jumat",
+    "metaTitle": "Buat Momen Anda sendiri",
+    "metaDescription": "Tulis apa yang sedang terjadi dan dapatkan langkah singkat yang praktis untuk itu.",
+    "headingPlain": "Buat",
+    "building": "Menyusun langkah Anda…",
+    "unsafeTitle": "Ini tampaknya lebih dari yang bisa ditampung sebuah Momen",
+    "unsafeBody": "Jika Anda mungkin tidak aman, tolong bicara dengan seseorang sekarang. Anda tidak harus melalui ini sendirian.",
+    "help": "Satu atau dua kalimat sudah cukup. Theralink menyusun langkah singkat yang praktis untuk itu.",
+    "done": "Anda sudah menjalaninya, selangkah demi selangkah.",
+    "fallback": {
+      "title": "Momen Anda",
+      "s1Label": "Apa yang paling sulit saat ini?",
+      "s1Body": "Menyebutkannya membantu Anda memilih langkah berikutnya yang tepat.",
+      "s1o1": "Saya tidak tahu harus berbuat apa",
+      "s1o2": "Ini di luar kendali saya",
+      "s1o3": "Perasaan saya tentang hal ini",
+      "s1o4": "Ada orang lain yang terlibat",
+      "s2Label": "Bagian yang bisa Anda tindaki",
+      "s2Body": "Bahkan dalam situasi sulit, biasanya ada bagian yang bisa Anda gerakkan. Tulis bagian itu.",
+      "s2Placeholder": "Bagian yang bisa saya lakukan sesuatu adalah…",
+      "s3Label": "Langkah terkecil berikutnya",
+      "s3Body": "Buat cukup kecil agar bisa dilakukan hari ini, kurang dari sepuluh menit.",
+      "s3Placeholder": "Hari ini saya akan…",
+      "s4Label": "Sisihkan selebihnya",
+      "s4Body": "Bagian yang tidak bisa Anda ubah hari ini bisa menunggu. Pilih waktu untuk melihatnya lagi, dan biarkan sampai saat itu."
+    },
+    "topic": {
+      "askBody": "Menyebutkannya membantu Anda memilih langkah berikutnya yang tepat."
+    },
+    "finderHelp": "Jika Anda mungkin tidak aman, dapatkan bantuan sekarang",
+    "finderTitle": "Sudah ada Momen untuk ini"
   }
 }

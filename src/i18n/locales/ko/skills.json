@@ -95,7 +95,12 @@
       "social": "관계"
     },
     "noMatch": "일치하는 기술이 아직 없어요.",
-    "clearSearch": "검색 지우기"
+    "clearSearch": "검색 지우기",
+    "start": "시작",
+    "progressOf": "{{total}} 중 {{count}}",
+    "minutes": "{{count}}분",
+    "learned": "배운 기술",
+    "practiseToday": "오늘 연습하기"
   },
   "toasts": {
     "practiceLoggedTitle": "연습이 기록되었습니다!",

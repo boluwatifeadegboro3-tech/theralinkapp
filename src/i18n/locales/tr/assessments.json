@@ -52,7 +52,10 @@
     "yourResponses": "Yanıtlarınız",
     "notAvailable": "Yok",
     "disclaimerLabel": "Sorumluluk Reddi:",
-    "disclaimerText": "Bu tarama aracı tanı koyucu bir araç değildir. Sonuçlar, uygun değerlendirme ve tedavi önerileri için kalifiye bir sağlık uzmanıyla görüşülmelidir."
+    "disclaimerText": "Bu tarama aracı tanı koyucu bir araç değildir. Sonuçlar, uygun değerlendirme ve tedavi önerileri için kalifiye bir sağlık uzmanıyla görüşülmelidir.",
+    "selfHarmTitle": "Kendine zarar verme düşüncelerin olduğunu söyledin",
+    "selfHarmBody": "Dürüst olduğun için teşekkürler. Puanın ne olursa olsun bu konuda desteği hak ediyorsun. Lütfen bugün biriyle konuş. Bu düşünceleri eyleme dökebileceğini düşünüyorsan hemen acil servisleri ara.",
+    "selfHarmPlan": "Kriz yardımını ve güvenlik planımı aç"
   },
   "reminder": {
     "title": "Değerlendirme Hatırlatıcısı",
@@ -133,7 +136,12 @@
       "dass21": "DASS-21. Kapsamlı tek bir değerlendirmede üç doğrulanmış alt ölçek"
     },
     "lastScore": "Son puan:",
-    "questionsCount": "{{count}} soru"
+    "questionsCount": "{{count}} soru",
+    "back": "Geri",
+    "titlePlain": "Değerlendirmeler",
+    "introPlain2": "Nasıl olduğunu görmek için birkaç soru.",
+    "pastResults": "Geçmiş sonuçlar",
+    "lastResult": "Son: {{result}}"
   },
   "clinicalInfo": {
     "phq9": {

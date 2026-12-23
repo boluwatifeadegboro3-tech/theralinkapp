@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Керовані треки",
+    "title": "Моя програма",
     "backToDashboard": "Панель"
   },
   "list": {
@@ -8,7 +8,33 @@
     "allTracks": "Усі треки",
     "progress": "{{percent}}% виконано",
     "modules": "{{count}} модулів",
-    "estimatedTime": "{{minutes}} хв"
+    "estimatedTime": "{{minutes}} хв",
+    "bug": "Повідомити про проблему",
+    "organisation": "Організація",
+    "privacySafety": "Конфіденційність і безпека",
+    "helpGroup": "Допомога",
+    "therapist": "Терапевт",
+    "help": "Довідка та підтримка",
+    "dark": "Темна",
+    "system": "Автоматично",
+    "light": "Світла",
+    "large": "Великий",
+    "small": "Малий",
+    "normal": "Звичайний",
+    "appearance": "Вигляд і розмір тексту",
+    "tone": "Як говорить Thera",
+    "suggestions": "Персоналізовані пропозиції",
+    "privacy": "Конфіденційність і дані",
+    "location": "Місцезнаходження та часовий пояс",
+    "delete": "Видалити обліковий запис",
+    "subtitle": "Налаштуйте Theralink під себе.",
+    "yourApp": "Ваш застосунок",
+    "appearanceShort": "Вигляд",
+    "textSize": "Розмір тексту",
+    "yourCare": "Ваша допомога",
+    "therapistValue": "Підключити або запросити",
+    "organisationValue": "Приєднатися за кодом",
+    "feedback": "Надіслати відгук"
   },
   "module": {
     "complete": "Завершити модуль",
@@ -90,8 +116,45 @@
       "self-esteem": "Самооцінка",
       "boundaries": "Межі",
       "grief": "Горе",
-      "healthy-habits": "Здорові звички"
-    }
+      "healthy-habits": "Здорові звички",
+      "trauma-informed": "Підтримка з урахуванням травми",
+      "loneliness": "Самотність",
+      "life-transitions": "Життєві зміни",
+      "work-and-money": "Робота та гроші",
+      "identity-and-meaning": "Ідентичність і сенс",
+      "parenting": "Батьківство",
+      "pressure-and-overload": "Тиск і перевантаження",
+      "body-image-and-eating": "Образ тіла та харчування",
+      "neurodivergence": "Нейровідмінність",
+      "addiction-and-recovery": "Залежність і відновлення"
+    },
+    "themes": {
+      "more": "Більше"
+    },
+    "commonQuestions": "Поширені запитання",
+    "start": "Початок",
+    "startHere": "Почніть тут",
+    "saved": "Збережено",
+    "tryAgain": "Спробувати ще раз",
+    "pickedTitle": "Підібрано для вас",
+    "pickedChose": "Ви обираєте: {{label}}",
+    "pickedSignup": "З вашої реєстрації",
+    "pickedMoments": "З ваших Моментів",
+    "pickedReads": "Матеріали, підібрані для вас",
+    "pickedWrote": "Цього тижня ви пишете про: {{label}}",
+    "save": "Зберегти",
+    "minRead": "{{count}} хв читання",
+    "inShort": "Коротко",
+    "lastReviewed": "Останній перегляд",
+    "tryThisNow": "Спробуйте це зараз",
+    "couldNotLoad": "Не вдалося завантажити цей матеріал. Перевірте з'єднання та спробуйте знову.",
+    "relatedReads": "Пов'язані матеріали",
+    "subtitlePlain": "Короткі матеріали та курси.",
+    "firstWeekKicker": "7 днів · Необов'язково",
+    "weekCourseTitle": "Тиждень, щоб зрушити з місця",
+    "weekCourseDescription": "Одне запитання та один практичний крок щодня протягом семи днів. У своєму темпі.",
+    "searching": "Пошук…",
+    "startHereReads": "Матеріали для початку"
   },
   "bookmarkButton": {
     "removedToast": "Видалено з улюблених",
@@ -118,7 +181,10 @@
     "breatheIn": "Вдихніть...",
     "hold": "Затримайте...",
     "breatheOut": "Видихніть...",
-    "noPressure": "Без тиску. Закрийте будь-коли."
+    "noPressure": "Без тиску. Закрийте будь-коли.",
+    "finish": "Завершити",
+    "stepOf": "Крок {{current}} з {{total}}",
+    "nextStep": "Наступний крок"
   },
   "lessonCard": {
     "audioIssueTitle": "Проблема з відтворенням аудіо",
@@ -131,7 +197,8 @@
     "ariaPlayAudio": "Відтворити аудіо для цього уроку",
     "exerciseLabel": "Вправа",
     "purposeLabel": "Мета: {{purpose}}",
-    "instructionsLabel": "Інструкції"
+    "instructionsLabel": "Інструкції",
+    "optionalPractice": "Необов'язкова практика"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -159,7 +226,8 @@
     "listen": "Слухати",
     "ttsWhyThisHappens": "Чому це відбувається.",
     "ttsWhatToDo": "Що робити.",
-    "ttsLowEnergyPrefix": "Якщо сьогодні важко, це все одно рахується: {{option}}"
+    "ttsLowEnergyPrefix": "Якщо сьогодні важко, це все одно рахується: {{option}}",
+    "references": "Джерела та додаткове читання"
   },
   "moduleFeedback": {
     "question": "Це допомогло вам сьогодні?",
@@ -174,7 +242,9 @@
     "trackLessonProgress": "{{trackName}} · Урок {{current}} з {{total}}",
     "practiceWithGuidance": "Практика з підказками (2 хв)",
     "completed": "Завершено",
-    "markAsComplete": "Позначити як завершене"
+    "markAsComplete": "Позначити як завершене",
+    "completeAndContinue": "Завершити модуль і продовжити",
+    "finishLessonsFirst": "Прочитайте всі уроки, щоб завершити цей модуль."
   },
   "outcomeStatement": {
     "position": {
@@ -217,7 +287,9 @@
       "thursday": "Четвер",
       "friday": "П'ятниця",
       "saturday": "Субота"
-    }
+    },
+    "spotsAvailable_few": "Доступно {{count}} місця",
+    "spotsAvailable_many": "Доступно {{count}} місць"
   },
   "trackFinder": {
     "heading": "Розкажіть нам, що з вами відбувається прямо зараз",

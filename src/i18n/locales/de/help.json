@@ -18,7 +18,10 @@
     "worksInEU": "Funktioniert in der EU, vielen anderen Ländern",
     "policeFireMedical": "Polizei, Feuerwehr, Ärztliche Hilfe",
     "emergencyServices": "Notdienste",
-    "tapToCall": "Tippen Sie auf eine Nummer, um anzurufen. Wenn Sie sich unsicher sind, welche Sie verwenden sollen, versuchen Sie 112 (funktioniert in vielen Ländern)."
+    "tapToCall": "Tippen Sie auf eine Nummer, um anzurufen. Wenn Sie sich unsicher sind, welche Sie verwenden sollen, versuchen Sie 112 (funktioniert in vielen Ländern).",
+    "callNumber": "{{number}} anrufen",
+    "inCountry": "Notdienste, {{country}}",
+    "elsewhere": "Gerade woanders?"
   },
   "crisis": {
     "title": "Krisenunterstützung",
@@ -26,7 +29,8 @@
     "hotlines": "Krisenhotlines",
     "text": "Text-Unterstützung",
     "chat": "Online-Chat",
-    "emergencyNotice": "Wenn Sie sich unsicher fühlen, über Selbstverletzung nachdenken oder jemand anderem Schaden zufügen könnten, kontaktieren Sie sofort Ihre lokale Notrufnummer. Theralink kann keine Notdienste bereitstellen."
+    "emergencyNotice": "Wenn Sie sich unsicher fühlen, über Selbstverletzung nachdenken oder jemand anderem Schaden zufügen könnten, kontaktieren Sie sofort Ihre lokale Notrufnummer. Theralink kann keine Notdienste bereitstellen.",
+    "emergencyNoticeShort": "Gerade in Gefahr? Rufen Sie die örtliche Notrufnummer an."
   },
   "grounding": {
     "title": "Erdungstechniken",
@@ -58,7 +62,9 @@
     "searchTip": "Suchen Sie nach „[Ihr Land] Krisenhotline“ oder „Psychische Gesundheit Helpline“",
     "hospitalTip": "Kontaktieren Sie lokale Krankenhäuser oder Gesundheitsdienste für Notfallhilfe bei psychischen Problemen.",
     "generalEmergencyTip": "In vielen Ländern können allgemeine Notdienste (wie 911, 999 oder 112) helfen",
-    "findHelpline": "Eine Helpline finden (findahelpline.com)"
+    "findHelpline": "Eine Helpline finden (findahelpline.com)",
+    "helplinesNearYou": "Hilfetelefone in Ihrer Nähe",
+    "callTitle": "{{title}} unter {{phone}} anrufen"
   },
   "calm": {
     "title": "Jetzt beruhigen",
@@ -78,5 +84,11 @@
     "warningSigns": "Warnsignale",
     "copingStrategies": "Bewältigungsstrategien",
     "supportContacts": "Unterstützungskontakte"
+  },
+  "orgSupport": {
+    "title": "Unterstützung durch Ihre Organisation",
+    "titleNamed": "Unterstützung von {{org}}",
+    "line": "Mitarbeiterberatung",
+    "contact": "Ansprechperson für Wohlbefinden"
   }
 }

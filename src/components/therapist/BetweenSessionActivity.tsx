@@ -5,6 +5,7 @@ import { EmptyState } from '@/components/common/EmptyState';
 import type { Assignment } from './types';
 import { AssignmentOutcome } from './AssignmentOutcome';
 import { AssignmentReviewDialog } from './AssignmentReviewDialog';
+import { dateLanguage } from '@/lib/dateFormat';
 
 interface BetweenSessionActivityProps {
   assignments: Assignment[];
@@ -78,7 +79,7 @@ export function BetweenSessionActivity({ assignments, compact = false }: Between
                   <div className="flex-1 min-w-0">
                     <p className={compact ? 'truncate text-[15px] font-medium' : 'text-sm font-medium truncate'}>{a.title}</p>
                     <p className="text-[11px] text-muted-foreground">
-                      {a.client?.nickname || t('betweenSessionActivity.clientFallback')} · {a.assignment_type.replace(/_/g, ' ')} · {t('betweenSessionActivity.sentOn', 'Sent {{date}}', { date: new Date(a.created_at).toLocaleDateString() })}
+                      {a.client?.nickname || t('betweenSessionActivity.clientFallback')} · {a.assignment_type.replace(/_/g, ' ')} · {t('betweenSessionActivity.sentOn', 'Sent {{date}}', { date: new Date(a.created_at).toLocaleDateString(dateLanguage()) })}
                     </p>
                     {a.instructions && <p className="text-xs text-foreground/70 mt-1 line-clamp-3">{a.instructions}</p>}
                   </div>

@@ -329,7 +329,8 @@
     "brand": "Theralink",
     "roleLabel": "Msimamizi Mkuu",
     "dashboard": "Dashibodi",
-    "refreshAriaLabel": "Onyesha Upya"
+    "refreshAriaLabel": "Onyesha Upya",
+    "back": "Rudi"
   },
   "statsGrid": {
     "totalUsers": "Jumla ya Watumiaji",
@@ -361,7 +362,13 @@
     "activeFlag": "Alama Hai",
     "user": "Mtumiaji",
     "resolve": "Tatua",
-    "noFlags": "Hakuna alama za hatari zilizopatikana."
+    "noFlags": "Hakuna alama za hatari zilizopatikana.",
+    "countsOnlyDescription": "Idadi tu. Theralink haifuatiliwi na mtu, kwa hiyo alama moja moja hazijaorodheshwa hapa. Mtaalamu aliyeunganishwa huona alama za mteja wake mwenyewe.",
+    "last7Days": "Siku 7 zilizopita",
+    "last30Days": "Siku 30 zilizopita",
+    "bySourceCaption": "Alama za siku 30 zilizopita kulingana na zilikotoka",
+    "source": "Chanzo",
+    "count": "Idadi"
   },
   "userCard": {
     "noNickname": "Hakuna jina la utani",
@@ -535,7 +542,15 @@
     "heading": "Maoni ya Watumiaji ({{count}})",
     "noFeedback": "Hakuna maoni yaliyowasilishwa bado.",
     "from": "Kutoka: {{email}}",
-    "page": "Ukurasa: {{url}}"
+    "page": "Ukurasa: {{url}}",
+    "typeHelpfulness": "Kama ilisaidia",
+    "typeProgramme": "Maoni kuhusu mpango",
+    "typeTool": "Maoni kuhusu zana",
+    "typeNote": "Dokezo la uboreshaji",
+    "typeMoment": "Maoni kuhusu Wakati",
+    "typeCheckin": "Maoni kuhusu kujisajili",
+    "typeFocus": "Maoni kuhusu hatua",
+    "typeWeekly": "Maoni ya kila wiki"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Jaribu Tena",
@@ -1098,7 +1113,47 @@
   "adminConsole": {
     "intake": "Mtiririko wa Uandikishaji wa Mteja",
     "nav": {
-      "profileChanges": "Mabadiliko ya wasifu"
-    }
+      "profileChanges": "Mabadiliko ya wasifu",
+      "today": "Leo",
+      "overview": "Muhtasari",
+      "growth": "Ukuaji",
+      "funnel": "Hatua za kufungua akaunti",
+      "whoUses": "Nani anaitumia",
+      "people": "Watu",
+      "users": "Watumiaji",
+      "applications": "Maombi",
+      "verifications": "Uthibitishaji",
+      "pilot": "Ufikiaji wa majaribio",
+      "waitlist": "Orodha ya kusubiri",
+      "earlyAccess": "Ufikiaji wa mapema",
+      "safety": "Usalama na msaada",
+      "riskFlags": "Alama za hatari",
+      "supportTickets": "Tiketi za msaada",
+      "feedback": "Maoni",
+      "errors": "Hitilafu",
+      "moderators": "Wasimamizi",
+      "content": "Maudhui",
+      "circles": "Vikundi",
+      "tracks": "Njia",
+      "agendas": "Ajenda",
+      "listings": "Orodha za wataalamu",
+      "system": "Mfumo",
+      "featureSwitches": "Swichi za vipengele",
+      "access": "Ufikiaji na mialiko",
+      "settings": "Maudhui na mipangilio"
+    },
+    "menuLabel": "Sehemu za usimamizi",
+    "todayTitle": "Leo",
+    "needsYou": "Yanakuhitaji",
+    "comingBack": "Je, watu wanarudi?",
+    "needs": {
+      "applications": "Maombi ya kukagua",
+      "verification": "Leseni za kuthibitisha",
+      "supportTickets": "Tiketi za msaada zilizo wazi",
+      "flags": "Alama za hatari zilizo wazi",
+      "errors": "Hitilafu mpya leo",
+      "feedback": "Maoni ya wiki hii"
+    },
+    "allTime": "Jumla za wakati wote"
   }
 }

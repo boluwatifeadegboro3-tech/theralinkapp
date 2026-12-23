@@ -2,6 +2,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import type { ModerationLog } from './types';
 import { useTranslation } from 'react-i18next';
+import { dateLanguage } from '@/lib/dateFormat';
 
 interface ModerationLogsTabProps {
   logs: ModerationLog[];
@@ -34,7 +35,7 @@ export function ModerationLogsTab({ logs }: ModerationLogsTabProps) {
                   <p className="text-sm text-muted-foreground">{log.notes}</p>
                 )}
                 <p className="text-xs text-muted-foreground mt-2">
-                  {new Date(log.created_at).toLocaleString()}
+                  {new Date(log.created_at).toLocaleString(dateLanguage())}
                 </p>
               </div>
             </div>

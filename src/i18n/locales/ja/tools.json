@@ -20,22 +20,22 @@
         "tools": {
           "thought-challenge": {
             "title": "思考の検証",
-            "description": "ネガティブな思考パターンに気づき、見直します",
+            "description": "役立たない考えに気づき、より公平な考えを見つける",
             "time": "3〜5分"
           },
           "belief-examination": {
             "title": "信念の検証",
-            "description": "厳しい自己批判と中核的な信念を見直します",
+            "description": "厳しい内なる声に、もっとやさしく答える",
             "time": "5分"
           },
           "worry-tree": {
             "title": "ワリー・ツリー",
-            "description": "心配事が対処できるものか、手放すべきものかを見極めます",
+            "description": "心配ごとに対して行動するか、手放すかを決める",
             "time": "3分"
           },
           "exposure-ladder": {
             "title": "エクスポージャー・ラダー",
-            "description": "記録を取りながら、少しずつ段階的に恐れに向き合います",
+            "description": "小さく安全な段階で、恐れに向き合う",
             "time": "10分"
           },
           "leaves-stream": {
@@ -47,6 +47,76 @@
             "title": "拒絶の捉え直し",
             "description": "起きたことと、自分に語っている物語を分けて考える",
             "time": "5分"
+          },
+          "park-the-worry": {
+            "title": "心配を一旦置いておく",
+            "description": "書き出して、後で向き合う時間を決めます",
+            "time": "3分"
+          },
+          "test-a-worry": {
+            "title": "心配を試してみる",
+            "description": "心配を小さな実験にして、何が起きるか確かめます",
+            "time": "6分"
+          },
+          "ride-out-a-compulsion": {
+            "time": "6分",
+            "title": "強迫的な衝動をやり過ごす",
+            "description": "強迫行為を遅らせるかやめてみて、何が起きるか確かめます"
+          },
+          "performance-prep": {
+            "time": "6分",
+            "title": "本番の準備",
+            "description": "発表、面接、試験に備えます"
+          },
+          "looking-back": {
+            "time": "6分",
+            "title": "新しい目で振り返る",
+            "description": "今の自分が知っていることをもとに、過去を見つめます"
+          },
+          "identity-reflection": {
+            "time": "6分",
+            "title": "自分のペースで、自分らしく",
+            "description": "期限を決めずに、自分が何者かを探ります"
+          },
+          "faith-values": {
+            "time": "6分",
+            "title": "信仰と価値観",
+            "description": "疑い、問い、それでも大切なもの"
+          },
+          "living-with-illness": {
+            "time": "6分",
+            "title": "病気とともに生きる",
+            "description": "大切なものを持ち続けます"
+          },
+          "comparison-check": {
+            "title": "比較の確認",
+            "description": "ほかの人が先を行っているように見えるときに",
+            "time": "4分"
+          },
+          "rejection-check": {
+            "time": "4分",
+            "title": "本当に拒絶されたのでしょうか？",
+            "description": "拒絶がつらいときに、事実を確かめます"
+          },
+          "panic-record": {
+            "title": "パニックの記録",
+            "description": "パニック発作を理解する",
+            "time": "5分"
+          },
+          "health-worry-check": {
+            "time": "5分",
+            "title": "健康の心配チェック",
+            "description": "確認行為をせずに、健康の心配に向き合います"
+          },
+          "after-social-event": {
+            "time": "5分",
+            "title": "人と会った後に",
+            "description": "何度も思い返す代わりに、公平に振り返ります"
+          },
+          "body-checking": {
+            "time": "5分",
+            "title": "体のチェックをやめる",
+            "description": "確認、比較、隠すことを減らします"
           }
         }
       },
@@ -57,32 +127,32 @@
         "tools": {
           "breathing": {
             "title": "呼吸調整",
-            "description": "神経系を落ち着かせるガイド付き呼吸法です",
+            "description": "ゆっくり呼吸して体を落ち着ける",
             "time": "2〜5分"
           },
           "grounding": {
             "title": "グラウンディング",
-            "description": "5-4-3-2-1感覚グラウンディング法です",
+            "description": "五感を使って、今いる場所に戻る",
             "time": "3分"
           },
           "tipp": {
             "title": "TIPPスキル",
-            "description": "DBTの身体的テクニックです。強い感情を素早く和らげます",
+            "description": "強い気持ちをすばやく和らげる4つの方法",
             "time": "5分"
           },
           "urge-surfing": {
             "title": "アージ・サーフィン",
-            "description": "衝動に行動を起こさず、波が過ぎるのを待ちます",
+            "description": "衝動に従わず、やり過ごす",
             "time": "15分"
           },
           "safe-place": {
-            "title": "安全な場所のイメージ法",
-            "description": "圧倒されそうな瞬間のために、心の中の安全な場所を作ります",
+            "title": "安心できる場所",
+            "description": "いつでも戻れる穏やかな場所を思い浮かべる",
             "time": "5分"
           },
           "self-soothing": {
             "title": "セルフ・ソージングキット",
-            "description": "苦痛に対応する、自分だけの5感覚コーピングメニューです",
+            "description": "五感ごとの、自分の安らぎのリスト",
             "time": "5分"
           },
           "opposite-action": {
@@ -92,8 +162,93 @@
           },
           "vagus-reset": {
             "title": "身体のリセット",
-            "description": "ゆっくり吐く息、ハミング、周りを見回して神経系を落ち着ける",
+            "description": "ゆっくりした呼吸、ハミング、周りを見渡すことで体を落ち着ける",
             "time": "3分"
+          },
+          "needs-you-missed": {
+            "time": "6分",
+            "title": "あのとき必要だったもの",
+            "description": "強い反応を、育つ中で必要だったものと結びつけます"
+          },
+          "know-your-window": {
+            "time": "6分",
+            "title": "自分の「耐性の窓」を知る",
+            "description": "圧倒される状態と、心が閉じる状態のサインを整理します"
+          },
+          "fertility-care-plan": {
+            "time": "6分",
+            "title": "妊活の中で自分を守る",
+            "description": "妊娠を目指す中のつらい瞬間に備えます"
+          },
+          "grief-and-life": {
+            "time": "6分",
+            "title": "喪失の悲しみと、ともにある暮らし",
+            "description": "思い出す時間と、立て直す時間"
+          },
+          "contact-decision": {
+            "time": "6分",
+            "title": "連絡するかを決める",
+            "description": "家族との、どんな関わり方が自分に合うか"
+          },
+          "between-cultures": {
+            "time": "6分",
+            "title": "二つの文化の間で",
+            "description": "それぞれから大切にしたいもの"
+          },
+          "after-racism": {
+            "time": "6分",
+            "title": "人種差別を経験した後に",
+            "description": "何があったか、何が必要か"
+          },
+          "kind-to-yourself": {
+            "time": "4分",
+            "title": "自分にやさしくする",
+            "description": "友達に話すように、自分に話しかけます"
+          },
+          "repair-with-child": {
+            "time": "4分",
+            "title": "子どもとの関係を修復する",
+            "description": "つらい出来事のあとに、もう一度つながります"
+          },
+          "under-the-anger": {
+            "time": "5分",
+            "title": "怒りの下にあるもの",
+            "description": "より静かな気持ちと、必要なものを見つけます"
+          },
+          "coming-back-to-now": {
+            "time": "5分",
+            "title": "今に戻る",
+            "description": "現実が遠い、非現実的だと感じるときのプラン"
+          },
+          "co-parenting-message": {
+            "time": "5分",
+            "title": "共同養育の相手へのメッセージ",
+            "description": "共同養育の相手に送る、落ち着いた明確なメッセージ"
+          },
+          "butterfly-tap": {
+            "title": "バタフライタップ",
+            "description": "左右交互にゆっくりたたいて、不安な体を落ち着けます",
+            "time": "2分"
+          },
+          "after-betrayal": {
+            "title": "裏切られたあとに",
+            "description": "わかっていること、必要なこと、今は置いておけることを整理します",
+            "time": "7分"
+          },
+          "before-goodbye": {
+            "time": "7分",
+            "title": "お別れの前に",
+            "description": "大切な人が重い病気のときに、何を言い、何をするか"
+          },
+          "coming-out-plan": {
+            "time": "7分",
+            "title": "自分が何者かを誰かに伝える",
+            "description": "伝えるかどうか、誰に、どうやって。安全に考えます"
+          },
+          "carrying-what-happened": {
+            "title": "起きたことを抱えて",
+            "description": "罪悪感、責任、そして修復への一歩",
+            "time": "8分"
           }
         }
       },
@@ -104,27 +259,27 @@
         "tools": {
           "behaviour-log": {
             "title": "行動記録",
-            "description": "喜びや達成感をもたらす活動を計画します",
+            "description": "気分が上がる小さな活動を計画する",
             "time": "5分"
           },
           "rumination-timer": {
-            "title": "反すうタイマー",
-            "description": "考えすぎを決まった時間内に収め、その後気持ちを切り替えます",
+            "title": "考えすぎタイマー",
+            "description": "考えすぎる時間を短く区切って、次に進みます",
             "time": "10分"
           },
           "trigger-tracker": {
             "title": "トリガー・トラッカー",
-            "description": "トリガー、感情、反応を記録し、時間をかけてパターンに気づきます",
+            "description": "きっかけを記録して、傾向に気づく",
             "time": "3分"
           },
           "energy-audit": {
             "title": "エネルギー・オーディット",
-            "description": "毎日、何がエネルギーを消耗させ、何が回復させるかを把握します",
+            "description": "何に消耗し、何で回復するかを知る",
             "time": "5分"
           },
           "boundary-builder": {
             "title": "バウンダリー・ビルダー",
-            "description": "自分の境界線を定義し、練習し、記録します",
+            "description": "境界線を決めて、伝える練習をする",
             "time": "8分"
           },
           "joy-menu": {
@@ -138,7 +293,119 @@
             "time": "3分"
           },
           "relapse-plan": {
-            "title": "再発予防プラン"
+            "title": "再発予防プラン",
+            "time": "8分",
+            "description": "続けている変化を守る"
+          },
+          "three-good-things": {
+            "time": "3分",
+            "title": "よかったこと3つ",
+            "description": "うまくいったことに目を向けて、一日を終えます"
+          },
+          "cycle-mood-diary": {
+            "time": "3分",
+            "title": "周期と気分の日記",
+            "description": "傾向を見つけて、医師に伝えます"
+          },
+          "energy-and-masking": {
+            "time": "6分",
+            "title": "エネルギーとマスキングのマップ",
+            "description": "何がエネルギーを奪い、何が満たすかを知ります"
+          },
+          "prepare-for-appointment": {
+            "time": "6分",
+            "title": "受診の準備",
+            "description": "医療を受ける前に、落ち着いて臨めるようにします"
+          },
+          "after-job-loss": {
+            "time": "6分",
+            "title": "仕事を失った後に",
+            "description": "気持ち、お金、生活リズム、次の一歩"
+          },
+          "sensory-profile": {
+            "time": "6分",
+            "title": "私の感覚プロフィール",
+            "description": "何に消耗し、何が助けになるか"
+          },
+          "adjustments-plan": {
+            "time": "6分",
+            "title": "必要な配慮",
+            "description": "仕事や学校で助けになること、その頼み方"
+          },
+          "gambling-barriers": {
+            "time": "6分",
+            "title": "ギャンブルへの歯止め",
+            "description": "衝動と賭けの間に、時間と距離を置きます"
+          },
+          "ed-support-plan": {
+            "time": "6分",
+            "title": "摂食障害のサポートプラン",
+            "description": "誰に伝え、どう助けを得るか"
+          },
+          "regular-eating": {
+            "time": "6分",
+            "title": "規則正しい食事プラン",
+            "description": "量ではなく時間を決めて、過食の繰り返しを断ちます"
+          },
+          "pacing-plan": {
+            "time": "6分",
+            "title": "エネルギーを配分する",
+            "description": "頑張りすぎと寝込みの繰り返しではなく、安定した毎日を"
+          },
+          "reach-out": {
+            "time": "4分",
+            "title": "誰かに連絡する",
+            "description": "気軽な短いメッセージを下書きします"
+          },
+          "new-parent-check": {
+            "time": "4分",
+            "title": "新米の親のチェックイン",
+            "description": "赤ちゃんが生まれてから、本当はどう過ごしているか"
+          },
+          "one-small-win": {
+            "time": "5分",
+            "title": "小さな成功をひとつ",
+            "description": "動けない一日を、5分のタスクひとつにします"
+          },
+          "adhd-day-setup": {
+            "time": "5分",
+            "title": "自分に合った一日を組み立てる",
+            "description": "注意の特性に合った一日を計画します"
+          },
+          "carer-load": {
+            "time": "5分",
+            "title": "私が抱えているもの",
+            "description": "ケアする人としてしていることを整理し、一部を分担します"
+          },
+          "screen-reset": {
+            "time": "5分",
+            "title": "画面との付き合いを見直す",
+            "description": "スマホを置きやすくします"
+          },
+          "new-food-steps": {
+            "time": "5分",
+            "title": "新しい食べ物を試す",
+            "description": "安心して食べられるものから、小さな一歩ずつ"
+          },
+          "drinking-check": {
+            "time": "7分",
+            "title": "飲酒を見直す",
+            "description": "目標を決めて、危ない場面に備えます"
+          },
+          "loved-one-uses": {
+            "time": "7分",
+            "title": "大切な人が依存しているとき",
+            "description": "境界線、セルフケア、伝え方"
+          },
+          "solve-one-problem": {
+            "time": "8分",
+            "title": "問題をひとつ解決する",
+            "description": "選択肢を出して、今日の最初の一歩を決めます"
+          },
+          "letter-someone-you-miss": {
+            "title": "恋しい人への手紙",
+            "description": "言えなかったことを言葉にします。送ることはありません。",
+            "time": "10分"
           }
         }
       },
@@ -149,27 +416,27 @@
         "tools": {
           "anxiety-cycle": {
             "title": "不安のサイクル",
-            "description": "トリガー → 回避 → 強化というループを理解します",
+            "description": "恐れを避けることが、不安を長引かせる仕組み",
             "time": "3分"
           },
           "cognitive-distortions": {
             "title": "認知のゆがみ",
-            "description": "よくある10種類の思考の罠を例と対処法つきで紹介します",
+            "description": "よくある10の思考のわなと、その見つけ方",
             "time": "5分"
           },
           "stress-response": {
             "title": "ストレス反応",
-            "description": "闘争、逃走、凍りつき、迎合反応について解説します",
+            "description": "闘う、逃げる、固まる、迎合する反応をやさしく解説",
             "time": "3分"
           },
           "attachment-styles": {
             "title": "愛着スタイル",
-            "description": "安定型、不安型、回避型、混乱型のパターンです",
+            "description": "幼い頃の絆が、今の人との関わり方をどう形づくるか",
             "time": "4分"
           },
           "window-of-tolerance": {
             "title": "耐性の窓",
-            "description": "過覚醒・低覚醒のゾーンと、安定を保つ方法です",
+            "description": "高ぶりすぎや、心が閉じた状態に気づく",
             "time": "3分"
           }
         }
@@ -181,12 +448,12 @@
         "tools": {
           "habit-tracker": {
             "title": "習慣トラッカー",
-            "description": "週間の達成グリッドで日々の習慣を記録します",
+            "description": "小さな毎日の習慣を1週間分チェックする",
             "time": "2分"
           },
           "micro-goals": {
-            "title": "マイクロタスク目標",
-            "description": "目標を小さなステップに分け、進捗を記録します",
+            "title": "小さなステップ",
+            "description": "目標を小さなステップに分ける",
             "time": "5分"
           },
           "values-compass": {
@@ -207,14 +474,29 @@
         "info": "危機的な瞬間や再発予防のための構造化された安全プランです。理想的にはセラピストと一緒に作成してください。",
         "tools": {
           "crisis-plan": {
-            "title": "危機対処プラン",
-            "description": "スタンレー・ブラウン式の安全プランです。構造化された危機支援を提供します",
+            "title": "安全プラン",
+            "description": "とてもつらくなったときの、自分の行動と頼れる人",
             "time": "15分"
           },
           "relapse-prevention": {
             "title": "再発予防プラン",
-            "description": "トリガー、警告サイン、対処法を明らかにします",
+            "description": "注意サインと役立つことを知る",
             "time": "10分"
+          },
+          "urge-plan": {
+            "time": "6分",
+            "title": "衝動が来たら",
+            "description": "何を試し、誰に連絡するか"
+          },
+          "ask-someone": {
+            "time": "5分",
+            "title": "大丈夫かと誰かに聞く",
+            "description": "声をかける準備をして、相手がサポートにつながるのを助けます"
+          },
+          "early-warning-signs": {
+            "time": "7分",
+            "title": "私の早めのサイン",
+            "description": "変化に早く気づき、どうするかを知ります"
           }
         }
       },
@@ -225,33 +507,38 @@
         "tools": {
           "session-prep": {
             "title": "セッション準備",
-            "description": "次のセラピーセッションに向けてメモを準備します。セラピストが閲覧できます",
+            "description": "次のセッションのためのメモ。セラピストも見られます",
             "time": "5分"
           },
           "weekly-reflection": {
             "title": "週間振り返り",
-            "description": "意図を持って一週間を締めくくるための3つの問いです",
+            "description": "1週間を締めくくる3つの質問",
             "time": "5分"
           },
           "worry-time": {
-            "title": "心配タイム・スケジューラー",
-            "description": "心配事を決まった時間内に収め、生活を支配させないようにします",
+            "title": "心配の時間",
+            "description": "毎日、心配するための短い時間を決める",
             "time": "5分"
           },
           "change-readiness": {
             "title": "変化への準備度",
-            "description": "自分の変化の段階と、前に進むために必要なものを見極めます",
+            "description": "変化の今の段階と、次に役立つことを確認する",
             "time": "10分"
           },
           "communication-templates": {
             "title": "コミュニケーション・スクリプト",
-            "description": "難しい会話のための、すぐに使える台本です",
+            "description": "難しい会話のための言葉",
             "time": "5分"
           },
           "social-confidence": {
-            "title": "社交自信トラッカー",
-            "description": "小さな社交的チャレンジを設定し、記録します",
+            "title": "人付き合いの自信",
+            "description": "自信を育てる、人と関わる小さな挑戦",
             "time": "5分"
+          },
+          "ask-for-what-you-need": {
+            "time": "6分",
+            "title": "必要なことを頼む",
+            "description": "明確で思いやりのある依頼や断りを組み立てます"
           }
         }
       },
@@ -262,17 +549,17 @@
         "tools": {
           "reset": {
             "title": "2分間リセット",
-            "description": "呼吸とグラウンディングを組み合わせた、素早い落ち着きの実践です",
+            "description": "2分間の呼吸とグラウンディング",
             "time": "2分"
           },
           "focus-block": {
             "title": "フォーカス・ブロック",
-            "description": "気が散った記録も取れる、ポモドーロ式の集中作業です",
-            "time": "ポモドーロ"
+            "description": "短い休憩をはさむ、時間を区切った作業",
+            "time": "25分"
           },
           "burnout-check": {
-            "title": "燃え尽き度診断",
-            "description": "3つの臨床的な側面から燃え尽き度を測定します",
+            "title": "燃え尽きチェック",
+            "description": "3つの面から、どのくらい消耗しているかを確認する",
             "time": "5分"
           },
           "overwhelm-reset": {
@@ -356,10 +643,109 @@
             "time": "3 min"
           },
           "sensory-reset": {
-            "title": "音や光がつらい"
+            "title": "音や光がつらい",
+            "time": "3分",
+            "description": "すべてがうるさく感じるときに、刺激を減らして落ち着きます"
           },
           "cant-sleep-settle": {
-            "title": "眠る準備をととのえる"
+            "title": "眠る準備をととのえる",
+            "time": "5分",
+            "description": "眠れないときに、忙しい頭を静めます"
+          },
+          "pressure-feeling-stuck": {
+            "title": "行き詰まり感",
+            "description": "少し体を動かして、次の一歩をひとつ見つける",
+            "time": "3分"
+          },
+          "pressure-starting-again": {
+            "title": "やり直すこと",
+            "description": "つまずいたあと、自分にやさしく立ち上がる",
+            "time": "3分"
+          },
+          "pressure-not-enough": {
+            "title": "十分できていない",
+            "description": "できたことを数えて、今日はこれで十分と決める",
+            "time": "3分"
+          },
+          "pressure-all-or-nothing": {
+            "title": "白か黒かの考え方",
+            "description": "完璧と無意味の間の、ちょうどいいところを見つける",
+            "time": "3分"
+          },
+          "pressure-control-everything": {
+            "title": "すべてをコントロールしようとする",
+            "description": "コントロールできることと、そのままにできることを分ける",
+            "time": "3分"
+          },
+          "pressure-fear-of-failure": {
+            "description": "恐れを落ち着かせて、小さな勇気の一歩を踏み出す",
+            "time": "3分",
+            "title": "失敗が怖い"
+          },
+          "pressure-rest-guilt": {
+            "description": "しっかり休むことを自分に許す",
+            "time": "3分",
+            "title": "罪悪感なく休む"
+          },
+          "pressure-disappointing-people": {
+            "description": "心配を落ち着かせて、自分が抱えるべきことを選ぶ",
+            "time": "3分",
+            "title": "人をがっかりさせるのが怖い"
+          },
+          "pressure-too-hard-on-yourself": {
+            "description": "内なる批判の声に、友人に接するように答える",
+            "time": "3分",
+            "title": "自分に厳しすぎる"
+          },
+          "pressure-overthinking-exhaustion": {
+            "description": "忙しい頭の中のものを、置ける場所をつくる",
+            "time": "3分",
+            "title": "考えすぎて疲れきった"
+          },
+          "pressure-asking-for-help": {
+            "description": "誰に頼むか、どんな言葉で伝えるかを選ぶ",
+            "time": "3分",
+            "title": "助けを求めるのが苦手"
+          },
+          "pressure-life-figured-out": {
+            "description": "節目への焦りを和らげて、次の一歩を見つける",
+            "time": "3分",
+            "title": "人生を見通していなければという焦り"
+          },
+          "panic-reset": {
+            "time": "3分",
+            "title": "パニックのリセット",
+            "description": "ペースを整えた呼吸と落ち着いた言葉で、パニックの波をゆるめます"
+          },
+          "racing-heart-reset": {
+            "time": "3分",
+            "title": "動悸のリセット",
+            "description": "激しい鼓動を一歩ずつ落ち着けます"
+          },
+          "restless-release": {
+            "time": "3分",
+            "title": "落ち着かない体をほぐす",
+            "description": "落ち着かないエネルギーを、安全に体の外へ"
+          },
+          "pressure-saying-no": {
+            "time": "3分",
+            "title": "やさしく断る",
+            "description": "自分の時間を守る言葉を見つける"
+          },
+          "message-ex-pause": {
+            "time": "4分",
+            "title": "元恋人にメッセージを送る前に",
+            "description": "衝動を一旦止めて、どこにも送られない場所に書きます"
+          },
+          "ex-on-my-mind": {
+            "time": "4分",
+            "title": "あの人が頭から離れないとき",
+            "description": "考える時間を決めて、そのあと今日に戻ります"
+          },
+          "anger-cool-down": {
+            "title": "怒りを冷ます",
+            "description": "行動に移す前に、こみ上げる怒りをやり過ごします",
+            "time": "90秒"
           }
         }
       },
@@ -370,27 +756,27 @@
         "tools": {
           "phq9": {
             "title": "PHQ-9。うつ病",
-            "description": "9項目からなる、うつ症状の重症度を測るゴールドスタンダードのスクリーニングです",
+            "description": "直近2週間の気分の落ち込み、疲れ、興味の低下を確認します。つらい時期が和らいでいるかを見るのに使えます。",
             "time": "2〜3分"
           },
           "gad7": {
             "title": "GAD-7。不安",
-            "description": "検証済みの7項目からなる不安の重症度測定です",
+            "description": "直近2週間の心配、緊張、気が張る感じを確認します。不安の変化を追うのに使えます。",
             "time": "2分"
           },
           "who5": {
             "title": "WHO-5。ウェルビーイング",
-            "description": "ポジティブなウェルビーイング指数です。スコアが高いほど良好を示します",
+            "description": "日常の落ち着き、元気、興味についての簡単な5つの質問です。定期的な確認に適しています。点数が高いほど良好です。",
             "time": "2分"
           },
           "dass21": {
             "title": "DASS-21。うつ・不安・ストレス",
-            "description": "3つのサブスケールを含む総合的なアセスメントです",
+            "description": "ストレス、落ち込み、緊張が入り混じっているときに、より詳しく調べます。それぞれ別の結果が出ます。",
             "time": "5分"
           },
           "assessment-history": {
             "title": "アセスメント履歴を見る",
-            "description": "過去のスコアを確認し、時間をかけて進捗を記録します",
+            "description": "過去の結果を並べて、どう変化したかを確認できます。",
             "time": ""
           }
         }
@@ -434,8 +820,8 @@
       },
       "check-in-self": {
         "label": "自分自身を確認する",
-        "subtitle": "短く信頼性のある評価",
-        "info": "PHQ-9やGAD-7などの簡単な臨床評価で、経過を追跡する。"
+        "subtitle": "時間とともに自分の状態を追うための、短い質問セット",
+        "info": "これらは標準的な質問票であり、診断ではありません。見守りたいものに合うものを選び、2週間ごとに繰り返すと変化がわかります。"
       },
       "sleep-difficulties": {
         "label": "眠れないとき",
@@ -443,11 +829,22 @@
         "info": "不眠に対する最も効果的な非薬物療法の背景にある習慣に基づいた、短い夜のチェックリストです。"
       },
       "rejection": {
-        "label": "拒絶と向き合う",
+        "label": "拒絶と失恋",
         "subtitle": "痛みは本物。でも、その物語がいつも真実とは限らない",
         "info": "実際に起きたことと、それが何を意味するかについて心が語る物語を分けて考えます。"
       }
-    }
+    },
+    "assignmentKind": {
+      "moment": "モーメント",
+      "practice": "練習",
+      "writing": "書いた内容",
+      "link": "リンク",
+      "read": "読む",
+      "checkup": "チェック",
+      "course": "コース"
+    },
+    "backTo": "{{section}}に戻る",
+    "unsavedWhat": "このエクササイズで書いた内容"
   },
   "habitTracker": {
     "title": "習慣トラッカー",
@@ -458,13 +855,16 @@
     "habitAdded": "習慣を追加しました",
     "habitRemoved": "習慣を削除しました",
     "toastSaveFailedTitle": "その変更を保存できませんでした",
-    "howToSummary": "小さな日々の習慣を記録し、一週間を通して継続が積み上がっていく様子を見ましょう — グリッドで連続記録が見えるので続けやすくなります。",
+    "howToSummary": "小さな毎日の習慣をチェックします。表で1週間がひと目でわかります。",
     "howToSteps": [
       "築きたい習慣を追加しましょう — 小さく具体的にしてください。",
       "行った日は今日のボックスをタップしましょう。",
       "今日だけでなく一週間全体を振り返ってパターンを見ましょう。",
       "必要に合わなくなったらいつでも習慣を削除してください。"
-    ]
+    ],
+    "addHabitAriaLabel": "習慣を追加",
+    "removeHabitAriaLabel": "{{name}}を削除",
+    "toggleDayAriaLabel": "{{day}}の{{habit}}"
   },
   "microTaskGoals": {
     "title": "マイクロタスク目標",
@@ -473,13 +873,17 @@
     "taskPlaceholder": "マイクロタスクを追加...",
     "emptyState": "最初の目標を作成して始めましょう",
     "goalCompleted": "目標達成！",
-    "howToSummary": "大きな目標を実際にチェックできる小さなタスクに分けましょう — 勢いは目標の大きさからではなく、小さなことを終えることから生まれます。",
+    "howToSummary": "目標を、チェックできる小さなタスクに分けます。小さなことをやり終えると弾みがつきます。",
     "howToSteps": [
       "取り組んでいる目標に名前をつけましょう。",
       "いくつかの小さく具体的なタスクに分けましょう — 一回で終えられる程度の小ささにしてください。",
       "完了したらタスクにチェックを入れ、進捗バーが満ちていくのを見ましょう。",
       "目標が進化するにつれてタスクを追加しましょう。途中で調整しても構いません。"
-    ]
+    ],
+    "addGoalAriaLabel": "目標を追加",
+    "goalProgressAriaLabel": "{{goal}}の進み具合",
+    "deleteGoalAriaLabel": "{{goal}}を削除",
+    "addTaskAriaLabel": "タスクを追加"
   },
   "exposureLadder": {
     "title": "エクスポージャー・ラダー",
@@ -504,7 +908,7 @@
     "added": "ラダーに追加しました",
     "greatProgress": "素晴らしい進歩です！",
     "everyAttempt": "一回一回の挑戦が強さを積み上げます",
-    "cancel": "Cancel",
+    "cancel": "戻る",
     "toastAddFailedTitle": "項目の追加に失敗しました",
     "toastRecordFailedTitle": "試行の記録に失敗しました",
     "toastDeleteFailedTitle": "削除に失敗しました"
@@ -525,7 +929,7 @@
     "saveComplete": "保存して完了",
     "howItWorks": "使い方",
     "toastSaveFailedTitle": "保存に失敗しました",
-    "howToSummary": "不安な考えが重くのしかかるとき、このツールはそれを客観的に検証する手助けをします——賛成と反対の根拠を見つけることで——よりバランスの取れた視点を育てます。",
+    "howToSummary": "ある考えを支持する根拠と反する根拠を見て、よりバランスの取れた考えを見つけます。",
     "howToSteps": [
       "状況と自動思考を、浮かんできたとおりに書き出します。",
       "感情とその強さに名前をつけます。",
@@ -545,8 +949,8 @@
     "thoughtLabel": "思考：",
     "balancedLabel": "バランスの取れた思考：",
     "back": "戻る",
-    "cancel": "キャンセル",
-    "cancelConfirmDescription": "これまでに書いた内容（状況、考え、根拠）は失われます。この操作は取り消せません。",
+    "cancel": "戻る",
+    "cancelConfirmDescription": "これまで書いた内容は失われます。元に戻すことはできません。",
     "cancelConfirmDiscard": "破棄する",
     "cancelConfirmKeepGoing": "続ける",
     "cancelConfirmTitle": "この思考チャレンジを破棄しますか？",
@@ -587,7 +991,8 @@
       "恥ずかしい",
       "孤独",
       "怖い"
-    ]
+    ],
+    "startOver": "最初からやり直す"
   },
   "worryTimeScheduler": {
     "title": "心配事タイムスケジューラー",
@@ -606,7 +1011,7 @@
     "processTitle": "この心配事を整理する",
     "whatDecided": "何を決めた/気づきましたか？",
     "markProcessed": "整理済みにする",
-    "cancel": "キャンセル",
+    "cancel": "戻る",
     "parkWorryBtn": "心配事を保留にする",
     "pendingCount": "保留中（{{count}}）",
     "addedOn": "{{date}}に追加",
@@ -621,7 +1026,7 @@
     "revisitAt": "{{date}}に振り返る",
     "notUntil": "{{date}}まで待ちます — 必要なら早めに処理しても構いません。",
     "toastSaveFailedTitle": "保存できませんでした",
-    "howToSummary": "心配事を押し流したりそこに囚われたりする代わりに、特定の時間まで保留しましょう。これは、戻ってくることを知っているので、今は止めてよいと心に許可を与えます。",
+    "howToSummary": "心配を、後の決めた時間まで置いておきます。後で向き合うとわかっていれば、今は考えるのをやめられます。",
     "howToSteps": [
       "心配事を書き、いつ再検討するかを選びましょう。",
       "その時が来るまで放っておきましょう — もう予定を立てています。",
@@ -648,7 +1053,12 @@
       "今日の記録を保存してエネルギーバランスを確認します。",
       "毎日戻ってきて、何がエネルギーを消耗させたり助けたりするかのパターンに気づきましょう。"
     ],
-    "energyBalance": "エネルギーバランス"
+    "energyBalance": "エネルギーバランス",
+    "balanceDescLow": "今日は消耗が回復を大きく上回っています。タスクの合間の静かな時間だけでなく、しっかりした回復が必要な日のようです。",
+    "balanceDescDeficit": "今日は少し消耗が上回っています。小さな回復をあと少し増やせば、明日までにバランスを取り戻せるかもしれません。",
+    "balanceDescGood": "今日は回復が消耗と同じか上回っています。このペースは無理なく続けられそうです。",
+    "addDrainAriaLabel": "消耗するものを追加",
+    "addGainAriaLabel": "回復するものを追加"
   },
   "behavioralActivation": {
     "title": "行動活性化ログ",
@@ -689,11 +1099,11 @@
     "pleasureHint": "どのくらい楽しめましたか？",
     "masteryHint": "どのくらい達成感を感じましたか？",
     "toastSaveFailedTitle": "保存できませんでした",
-    "howToSummary": "行動活性化は、やる気を感じる前でも楽しさや達成感をもたらす活動を計画することで、気分の低下に対処します。",
+    "howToSummary": "楽しさや達成感につながる小さな活動を計画しましょう。やる気が出るのを待たずに始めます。",
     "howToSteps": [
       "クイックピックから活動を選ぶか、自分で追加してください — 小さなことでも構いません。",
       "やる気がなくても活動を行いましょう — 行動は通常やる気より先に来ます。",
-      "その後、どれくらい楽しさと達成感を感じたかを評価しましょう — これが何が助けになるかの実証になります。",
+      "終わったら、どのくらい役立ったかを評価してください。続けるうちに、自分に効くものが見えてきます。",
       "アイデアに迷ったら、完了したリストを確認しましょう。"
     ]
   },
@@ -711,14 +1121,15 @@
     "distractions": "Distractions",
     "toastSavedTitle": "フォーカスブロックを保存しました",
     "toastSaveFailedTitle": "保存できませんでした",
-    "howToSummary": "一つのタスクと時間枠を選び、その時間を守りましょう。気を散らすものは記録されるだけで対処されないので、フローから引き離されません。",
+    "howToSummary": "タスクをひとつと時間枠を選びます。気が散ることは、行動せずに書き留めます。",
     "howToSteps": [
       "集中する唯一のタスクを名付け、時間を選びましょう。",
       "ブロックを開始し、そのタスクだけに取り組みましょう。",
       "何かが気を散らしたら、対処のために止まるのではなくキャッチャーに記録しましょう。",
       "最後に集中度を評価し、できたことを書き留めましょう。"
     ],
-    "durationLabel": "長さ"
+    "durationLabel": "長さ",
+    "logDistractionAriaLabel": "気が散ったことを記録"
   },
   "ruminationTimer": {
     "title": "反芻思考タイマー",
@@ -731,10 +1142,10 @@
     "sessionSavedDesc": "より健やかな思考パターンを築いています。",
     "insightPlaceholder": "何か気づきはありましたか？この心配事は行動に移せるものですか？",
     "thoughtPlaceholder": "今心にあることを書いてください...",
-    "howToSummary": "心配事を考える許可を自分に与えましょう — ただし決めた時間だけ。これは反芻思考を一日中続けさせるのではなく、範囲を限定します。",
+    "howToSummary": "心配する時間を決めます。タイマーが終わったら、一日の続きに戻ります。",
     "howToSteps": [
       "集中したい具体的な考えや心配事を名付けましょう。",
-      "タイマーを始め、完全に考え抜きましょう — 判断も解決もせず、ただ考えるだけです。",
+      "タイマーを始めて、じっくり考えます。判断も解決もしなくて大丈夫です。",
       "時間になったら止め、次に進む前に気づいたことを書き留めましょう。",
       "後でその心配が戻ってきたら、すでに時間を与えたことを思い出しましょう。"
     ],
@@ -790,7 +1201,7 @@
         "description": "この心配事に戻る特定の時間を設定する"
       }
     },
-    "howToSummary": "古典的な「心配の木」の方法を使って、心配事を対処できることと手放す必要があることに分けます。",
+    "howToSummary": "心配を、行動できるものと手放すものに分けます。",
     "howToSteps": [
       "行き詰まっている心配事に名前をつけます。",
       "自分に問いかけます：これについて本当に何かできることがあるか？",
@@ -801,7 +1212,7 @@
   },
   "anxietyCycle": {
     "title": "不安のサイクル",
-    "description": "不安はループを通じて自分自身を維持し続けます。このサイクルを理解することが、それを断ち切る第一歩です。",
+    "description": "不安は悪循環によって自らを強めます。その循環が見えると、断ち切りやすくなります。",
     "steps": {
       "trigger": {
         "label": "トリガー",
@@ -828,13 +1239,13 @@
     "tryTool": "ツールを試す",
     "cycleRepeatsNote": "↻ このサイクルは時間とともに繰り返され、強くなっていきます",
     "keyTakeawayLabel": "重要なポイント",
-    "keyTakeawayText": "回避は短期的には安心をもたらしますが、長期的には悪影響を及ぼします。サイクルを断ち切るとは、恐れを避けるのではなく、少しずつ向き合っていくことです。これがエクスポージャー療法の基本です。",
+    "keyTakeawayText": "恐れを避けるとすぐに楽になりますが、不安は続きます。少しずつ向き合うことで悪循環が断ち切れます。",
     "tryThoughtChallengerBtn": "思考チャレンジャーを試す →",
-    "howToSummary": "不安はループを通じて自分自身を増幅させます。各段階をタップして、何が起きているのか、なぜ続くのかを見てみましょう。",
+    "howToSummary": "各段階をタップすると、何が起きるのか、なぜ循環が続くのかがわかります。",
     "howToSteps": [
       "サイクルの各段階をタップして、その時点で何が起きているかを読みましょう。",
       "自分が普段ループのどこで引っかかるかに注目しましょう。",
-      "その段階でループを断ち切る練習をするために、下の関連ツールを使いましょう。"
+      "下の関連ツールを使って、循環を止める練習をしましょう。"
     ]
   },
   "cognitiveDistortions": {
@@ -887,7 +1298,7 @@
         "fix": "自己非難だけでなく、あらゆる可能性を考えてみましょう。"
       }
     ],
-    "howToSummary": "思考の罠は、状況を実際より悪く感じさせます。それぞれをタップして例と対処法を見てみましょう。",
+    "howToSummary": "思考のわなは、物事を実際より悪く感じさせます。タップすると例と抜け出し方が見られます。",
     "howToSteps": [
       "思考のゆがみをタップして、頭の中でどう聞こえるかの実例を見てみましょう。",
       "横にある提案されたリフレームを読みましょう。",
@@ -946,7 +1357,7 @@
       "physical": "身体",
       "digital": "デジタル"
     },
-    "howToSummary": "境界線は、必要になる前に言葉を準備しておかないと機能しません。落ち着いている今、境界線と返答のスクリプトを書きましょう。",
+    "howToSummary": "落ち着いている今のうちに、境界線と使う言葉を書いておきましょう。",
     "howToSteps": [
       "境界線が必要な生活の領域を選びましょう。",
       "境界線そのものを簡潔でわかりやすい言葉で書きましょう。",
@@ -1035,7 +1446,7 @@
     ],
     "toastCopiedTitle": "コピーしました！",
     "toastCopiedDescription": "スクリプトをクリップボードにコピーしました。",
-    "howToSummary": "難しい会話のための既成のスクリプトです — 1つ選んで、自分の状況に合わせて空欄を埋め、そのまま使うか出発点として使いましょう。",
+    "howToSummary": "難しい会話のための定型の言葉です。ひとつ選んで空欄を埋め、そのまま使うか、出発点にしてください。",
     "howToSteps": [
       "カテゴリー別に見るか、必要な会話のためにすべてのテンプレートを見てみましょう。",
       "テンプレートをタップして開き、括弧の部分を自分の詳細で埋めましょう。",
@@ -1056,7 +1467,8 @@
     "saveButtonLabel": "保存",
     "savedButtonLabel": "保存済み",
     "copiedButtonLabel": "コピーしました!",
-    "copyToClipboardButtonLabel": "クリップボードにコピー"
+    "copyToClipboardButtonLabel": "クリップボードにコピー",
+    "closeTemplate": "テンプレートを閉じる"
   },
   "crisisCopingPlan": {
     "title": "危機対処プラン",
@@ -1074,7 +1486,7 @@
     "reasonsPlaceholder": "あなたにとって最も大切なもの。人、目標、価値観など...",
     "saved": "プランを保存しました！",
     "savedDesc": "危機対処プランを更新しました。",
-    "introText": "スタンリー・ブラウンモデルに基づく構造化された安全計画です。セラピストと一緒に、または一人で完成させてください。",
+    "introText": "一歩ずつ作る安全プランです。ひとりで、またはセラピストと一緒に記入してください。",
     "supportContactsTitle": "5. 助けを求めて連絡できる人",
     "supportContactsSubtitle": "サポートが必要なときに頼れる人たち",
     "professionalsTitle": "6. 専門家と危機ホットライン",
@@ -1111,7 +1523,15 @@
       "気をそらしたり、心を落ち着けたりするのに役立つ人や場所を追加しましょう。",
       "サポートの連絡先と専門家をリストにして、すでに一箇所に番号を集めておきましょう。",
       "保存して、状況が変わったときはいつでも戻って更新してください。"
-    ]
+    ],
+    "savedOnDevice": "この端末に保存しました",
+    "savedOnDeviceBody": "ここでいつでも開けます。次にオンラインで開いたときに、アカウントに追加されます。",
+    "removeItem": "「{{item}}」を削除",
+    "addItem": "{{title}}に追加",
+    "removeContact": "「{{name}}」を削除",
+    "removeProfessional": "「{{name}}」を削除",
+    "addSupportContact": "サポートしてくれる人を追加",
+    "addProfessional": "専門家を追加"
   },
   "innerCriticTranslator": {
     "title": "インナークリティック・トランスレーター",
@@ -1143,7 +1563,7 @@
     "compassionateTranslationLabel": "思いやりのある言い換え：",
     "tryThis": "これを試してみて：",
     "nextTip": "次のヒント",
-    "saveToLibrary": "ライブラリに保存",
+    "saveToLibrary": "翻訳を保存",
     "needInspiration": "インスピレーションが必要？例を試してみて：",
     "yourKinderVocabulary": "あなたの優しい言葉集",
     "backToTranslator": "翻訳ツールに戻る",
@@ -1153,7 +1573,7 @@
     "toastSavedDescription": "あなたの優しい言葉集に追加されました。",
     "toastDeletedTitle": "削除しました",
     "toastDeletedDescription": "言い換えを削除しました。",
-    "howToSummary": "内なる批判者の声が大きくなったとき、このツールはその厳しい考えに気づき、より優しく誠実な声で書き直す手助けをします。",
+    "howToSummary": "厳しい考えに気づいたら、もっとやさしく公平な言い方に書き直します。",
     "howToSteps": [
       "内なる批判者が言っていることをそのまま書き出します。",
       "どう答えればいいか分からないときは、ガイドプロンプトを使います。",
@@ -1190,7 +1610,7 @@
     "toastSavedTitle": "セッション準備を保存しました",
     "toastSavedDescription": "次のセッションに向けてメモの準備ができました。",
     "toastSaveFailedTitle": "メモを保存できませんでした",
-    "howToSummary": "今週起きたことと話したいことをメモしておきましょう。そうすれば次のセッションにその場で全部思い出そうとするのではなく、準備ができた状態で臨めます。",
+    "howToSummary": "今週あったことと話したいことをメモして、準備してセッションに臨みましょう。",
     "howToSteps": [
       "まだ新鮮なうちに、今週の出来事とその時の気持ちを記録しましょう。",
       "一番話したいことを一つ書きましょう。",
@@ -1236,13 +1656,14 @@
     "entryIntensity": "{{emotion}}・強度{{intensity}}/10",
     "emptyTitle": "まだトリガーが記録されていません。",
     "emptySubtitle": "パターンを記録することは、あなたとセラピストの助けになります。",
-    "howToSummary": "強い感情を引き起こすもの、その強さ、そしてどう反応したかを記録しましょう — いくつかの記録を比べるとパターンが見えてきます。",
+    "howToSummary": "強い気持ちのきっかけと、どう反応したかを記録します。何回か記録すると傾向が見えてきます。",
     "howToSteps": [
       "できるだけ早く、詳細が新鮮なうちに状況を記録しましょう。",
       "引き起こされた感情を選び、その強さを評価しましょう。",
       "実際にどう反応したかを記録しましょう — こうすればよかった、ではなく。",
       "時々過去の記録を見返して、繰り返すきっかけや有効な対応を見つけましょう。"
-    ]
+    ],
+    "deleteEntryAriaLabel": "記録を削除"
   },
   "weeklyReflection": {
     "title": "週間振り返り",
@@ -1266,7 +1687,7 @@
     "habitHint": "5分の週習慣が早く積み重なります。",
     "toastSavedTitle": "振り返りを保存しました",
     "toastSavedDescription": "今週を振り返る良い取り組みでした。",
-    "howToSummary": "自分との短い週次チェックイン — うまくいったこと、難しかったこと、次に変えたいこと — が時間をかけて自己認識を築きます。",
+    "howToSummary": "うまくいったこと、大変だったこと、次はどうしたいか。短い週の振り返りです。",
     "howToSteps": [
       "今週うまくいったことを1つか2つ書きましょう。",
       "難しかったことや大変だったことを記録しましょう。",
@@ -1287,7 +1708,7 @@
     "toastAddedTitle": "チャレンジを追加しました",
     "toastAddFailedTitle": "チャレンジを保存できませんでした",
     "toastRemovedTitle": "チャレンジを削除しました",
-    "howToSummary": "小さな社会的チャレンジを設定し、試みを記録し、一歩ずつ自信を築きましょう — 目標は完璧さではなく練習です。",
+    "howToSummary": "人と関わる小さな挑戦を決めて、記録します。完璧ではなく、練習です。",
     "howToSteps": [
       "小さな社会的チャレンジを追加しましょう — 例を選ぶか自分で書きましょう。",
       "試す前にどれくらい難しく感じるか評価しましょう。",
@@ -1306,7 +1727,7 @@
     "difficultyMedium": "普通",
     "difficultyHigh": "高い",
     "saving": "保存中…",
-    "cancel": "キャンセル",
+    "cancel": "戻る",
     "orPickExample": "または例を選ぶ：",
     "loadingChallenges": "チャレンジを読み込み中…",
     "difficultyShort": "難易度 {{value}}/10",
@@ -1348,7 +1769,7 @@
     "history": "History",
     "toastSavedTitle": "ワークシートを保存しました",
     "toastSaveFailedTitle": "保存できませんでした",
-    "howToSummary": "変化のステージモデルに基づき、このワークシートは移行において自分が実際にどこにいるかを正確に把握するのを助けます。遠すぎる次の段階を目指すのではなく、現実的な次の一歩を踏み出せます。",
+    "howToSummary": "変化の今の段階を知ると、先に進みすぎず、自分に合った次の一歩を選べます。",
     "howToSteps": [
       "取り組んでいる具体的な変化や移行を記述しましょう。",
       "今自分が本当にいる段階を選びましょう — なりたいと思う段階ではなく。",
@@ -1357,7 +1778,7 @@
     ]
   },
   "common": {
-    "cancel": "Cancel",
+    "cancel": "戻る",
     "save": "Save",
     "back": "Back",
     "next": "Next",
@@ -1438,7 +1859,7 @@
       "lowDesc": "回答を見る限り、今のところ概ね対処できる範囲のようです。",
       "moderateDesc": "実際の負担が表れています。これ以上大きくなる前に、小さな変化を取り入れる価値があります。",
       "highDesc": "かなりの負担を抱えています。以下のステップは読むだけでなく、実践する価値があります。",
-      "criticalDesc": "回答からは、維持するのが難しいレベルの負担がうかがえます。セラピストや他の専門家にも相談することを検討してください。"
+      "criticalDesc": "この負担のレベルを抱え続けるのは大変です。セラピストか他の専門家に相談してください。"
     },
     "recommendations": {
       "overload": [
@@ -1461,7 +1882,7 @@
         "これは大きな変化が必要なサインです。ひとりで無理に乗り越えようとしないでください"
       ]
     },
-    "howToSummary": "この評価は、ただ疲れていると感じるだけでなく、実際に何が原因かを見られるように、3つの側面で燃え尽きを測定します。",
+    "howToSummary": "3つの面から燃え尽きを確認し、何が原因かを探ります。",
     "howToSteps": [
       "どう感じるべきかではなく、最近どう感じているかに基づいて正直に答えましょう。",
       "9つの質問すべてに答えましょう — 各質問は下の3つの側面のいずれかにつながります。",
@@ -1469,32 +1890,33 @@
       "定期的に再度行い、履歴を確認して状況が改善しているかを見てみましょう。"
     ],
     "recommendationsBasedOn": "主に{{dimension}}のスコアに基づいています — そこで最も効果を発揮します。",
-    "recommendationsBalanced": "3つの領域はかなりバランスが取れているため、これらは全体を少しずつカバーしています。"
+    "recommendationsBalanced": "3つの領域はかなりバランスが取れているため、これらは全体を少しずつカバーしています。",
+    "savedTitle": "評価を保存しました"
   },
   "tippSkillTool": {
-    "title": "TIPPスキル。DBTによる感情調整",
-    "description": "TIPPは体の生理反応に働きかけ、圧倒される感情を素早く和らげます。テクニックを選んでください。",
+    "title": "TIPPスキル",
+    "description": "体を使って強い気持ちを和らげる、4つのすばやい方法です。ひとつ選んでください。",
     "techniques": {
       "temperature": {
         "label": "温度刺激",
-        "tagline": "自律神経を素早く落ち着かせる",
+        "tagline": "冷たい水でペースをゆるめる",
         "steps": [
-          "ボウルに冷たい水を入れるか、保冷剤を用意します。",
-          "深く息を吸って止めます（無理のない範囲で）。",
-          "冷たい水に30秒間顔をつけるか、保冷剤を顔や手首に当てます。",
-          "その身体感覚に意識を向けます。冷たさが感情の強さを上回ります。",
-          "必要に応じて2〜3回繰り返します。"
+          "はじめに：心臓の病気、低血圧、摂食障害、または冷たさの影響を受ける持病がある場合は、医師が安全だと言わない限り、これは飛ばしてください。",
+          "ボウルに冷たい水を入れるか、冷たくした湿った布、または布で包んだ保冷剤を使ってください。",
+          "前かがみになり、冷たい水か布を顔に15〜30秒当ててください。呼吸は普通に続けます。",
+          "冷たい感覚に意識を向けてください。多くの人は心拍がゆっくりになり、つらさが和らぎます。",
+          "休んでから、役立つようならもう1〜2回繰り返してください。"
         ]
       },
       "intense-exercise": {
         "label": "激しい運動",
         "tagline": "感情のエネルギーを発散する",
         "steps": [
-          "ジャンピングジャック、その場ランニング、腕立て伏せ、階段の駆け上がりなど、激しい動きを選びます。",
-          "できる限り全力で20分間続けます。難しければ、最低5分でも構いません。",
+          "体にとって安全な動きを選んでください。早歩き、階段の上り下り、ダンス、その場での駆け足などです。",
+          "心拍が上がるくらいのきびきびした動きを、数分間、無理がなければ最大20分間続けてください。",
           "感情ではなく、呼吸と体に意識を向けます。",
-          "終わったら：徐々にペースを落とし、ストレッチをし、水を飲みます。",
-          "感情の強さがどう変わったか意識してみましょう。"
+          "終わったら、少しずつペースを落とし、ストレッチをして水を飲んでください。",
+          "胸の痛み、気が遠くなる感じ、いつもと違う息切れがあれば、すぐに中止してください。おさまらない場合は医療機関を受診してください。"
         ]
       },
       "paced-breathing": {
@@ -1540,19 +1962,22 @@
     "useAnotherTechnique": "別のテクニックを試す",
     "toastSaved": "TIPPセッションを保存しました",
     "toastSaveFailed": "保存できませんでした。もう一度お試しください",
-    "howToSummary": "TIPPは身体の生理反応を利用して、圧倒的な感情を素早く落ち着かせます——1つのテクニックを選んで最後まで実践しましょう。",
+    "howToSummary": "方法をひとつ選んで、最後までやってみてください。",
     "howToSteps": [
       "今使えるものに合ったテクニックを選びます。",
       "始める前に気持ちの強さを評価します。",
       "そのテクニックの手順に従います。",
       "終わった後にもう一度強さを評価して、何が変わったか見てみます。"
-    ]
+    ],
+    "breatheIn": "息を吸う",
+    "breatheHold": "止める",
+    "breatheOut": "息を吐く"
   },
   "attachmentStylesGuide": {
     "title": "愛着スタイル",
-    "description": "幼少期にどのようにつながりを学んだかは、今の人間関係のパターンを形づくります。気づくことが、変化への第一歩です。",
+    "description": "幼い頃に身につけた人とのつながり方が、今の人間関係を形づくります。",
     "keyTakeawayLabel": "大切なポイント",
-    "keyTakeaway": "愛着スタイルは固定されたものではありません。気づきと練習 ── しばしばセラピーを通して ── によって、時間をかけて「獲得された安定型」の愛着を育むことができます。多くの人は、状況によって複数のスタイルが混ざり合っています。",
+    "keyTakeaway": "スタイルは固定されたものではありません。気づきと練習、多くの場合セラピーを通じて、より安定した形に育っていけます。多くの人はいくつかが混ざっています。",
     "styles": {
       "secure": {
         "name": "安定型",
@@ -1595,19 +2020,19 @@
         ]
       }
     },
-    "howToSummary": "人生の早い時期にどう結びつきを学んだかが、今の関係パターンを形作ります。各タイプをタップして特徴を見てみましょう。",
+    "howToSummary": "各スタイルをタップすると特徴が見られます。",
     "howToSteps": [
       "各愛着タイプをタップして、その中心的なパターンと特徴を読みましょう。",
-      "どのタイプ(複数の場合も)が自分に最も当てはまるかに注目しましょう — ほとんどの人は関係によって混在しています。",
+      "どのスタイルが自分に近いか、目を向けてみてください。多くの人はいくつかが混ざっています。",
       "これを固定したレッテルではなく、自己理解の出発点として使いましょう。"
     ]
   },
   "stressResponseExplainer": {
     "title": "ストレス反応",
-    "description": "自律神経系は、脅威を感じたときに4つの自動的な反応を示します。どれも「間違っている」わけではなく、生き延びるための戦略です。",
+    "description": "体には、脅威に対する4つの自動的な反応があります。どれも間違いではありません。生き延びるための方法です。",
     "signsOf": "{{name}}反応のサイン：",
     "keyTakeawayLabel": "大切なポイント",
-    "keyTakeaway": "これらの反応は自動的なものです。あなたの体は、あなたを守ろうとしています。自分がどの反応にデフォルトで向かうかを知ることで、より意図的な対応を選べるようになります。",
+    "keyTakeaway": "これらの反応は自動的なもので、体があなたを守っています。自分に多い反応を知ると、次にどうするかを選びやすくなります。",
     "tryTipp": "感情を調整するためにTIPPスキルを試す →",
     "responses": {
       "fight": {
@@ -1651,7 +2076,7 @@
         ]
       }
     },
-    "howToSummary": "あなたの神経系には、知覚した脅威に対する4つの自動反応があります。それぞれをタップして兆候を見て、自分がどれを使いがちかを知りましょう。",
+    "howToSummary": "各反応をタップしてサインを確認し、自分に多いものを見つけましょう。",
     "howToSteps": [
       "各反応をタップして兆候を見てみましょう。",
       "ストレス下で最も自分に当てはまるものに注目しましょう。",
@@ -1660,9 +2085,9 @@
   },
   "windowOfToleranceExplainer": {
     "title": "耐性の窓",
-    "description": "自律神経系には、ストレスに対処できる「窓」の範囲があります。この窓の外に出ると、調整がうまくいかなくなります。",
+    "description": "ストレスに対処できる範囲があります。その外に出ると、高ぶりすぎたり、心が閉じたりします。",
     "keyTakeawayLabel": "大切なポイント",
-    "keyTakeaway": "トラウマ、ストレス、睡眠不足はいずれも、この窓を狭めます。セラピー、調整スキル、セルフケアはこの窓を広げます。目標は窓から出ないことではなく、より早く戻ってこられるようになることです。",
+    "keyTakeaway": "ストレス、トラウマ、睡眠不足はこの範囲を狭めます。休息、セラピー、落ち着くスキルは広げます。目標は、決して外れないことではなく、より早く戻れることです。",
     "tryBreathing": "呼吸法やグラウンディングエクササイズを試す →",
     "zones": {
       "hyperarousal": {
@@ -1702,7 +2127,7 @@
         "regulation": "体を動かす、感覚への刺激、温度の変化"
       }
     },
-    "howToSummary": "あなたの神経系には、ストレスにうまく対処できるゾーンがあります。各ゾーンを読んで、それを出たときや戻るために役立つことを認識しましょう。",
+    "howToSummary": "各ゾーンを読んで、範囲から外れたときに気づき、何が戻る助けになるかを知りましょう。",
     "howToSteps": [
       "3つのゾーンすべてを読んで全体の範囲を理解しましょう。",
       "今自分がどのゾーンにいるかに注目しましょう。",
@@ -1712,14 +2137,14 @@
   "urgeSurfingTimer": {
     "title": "衝動サーフィンタイマー",
     "activeTitle": "衝動サーフィン",
-    "description": "衝動は15〜20分でピークを迎え、そして過ぎ去ります。このツールは、その波に行動で応えるのではなく、乗りこなすことをガイドします。",
+    "description": "衝動は高まり、15〜20分ほどで過ぎていきます。従わずに、波に乗ってやり過ごしましょう。",
     "whatUrge": "どんな衝動を感じていますか？",
     "urgePlaceholder": "例：飲みたい衝動、スマホを見続けたい衝動、孤立したい衝動…",
     "howIntenseNow": "今、どのくらいの強さですか？（{{intensity}}/10）",
     "barelyNoticeable": "0。ほとんど感じない",
     "overwhelming": "10。圧倒されるほど強い",
     "howItWorksLabel": "衝動サーフィンの仕組み：",
-    "howItWorksDesc": "衝動を波のように観察します。それと戦うことも、負けることもありません。3分ごとにガイドの言葉が表示され、今この瞬間にとどまる助けになります。ほとんどの衝動は15分以内にピークを過ぎます。",
+    "howItWorksDesc": "戦ったり屈したりせず、衝動を波のように観察してください。3分ごとに案内が表示されます。多くの衝動は15分以内に和らぎます。",
     "startSurf": "15分間の衝動サーフィンを始める",
     "pause": "一時停止",
     "resume": "再開",
@@ -1731,7 +2156,7 @@
     "saveFinish": "保存して終了",
     "saving": "保存しています…",
     "surfedTheWave": "波を乗りこなしました。",
-    "intensityDropped": "衝動の強さが{{points}}ポイント下がりました。それは、あなたの心がそれを乗り越えられるという証です。",
+    "intensityDropped": "衝動は{{points}}ポイント下がりました。やり過ごせましたね。",
     "stayedWithDiscomfort": "行動に移すことなく、その不快感とともにいられました。それこそが練習です。",
     "startNewSession": "新しいセッションを始める",
     "toastSaved": "セッションを保存しました。よくできました",
@@ -1742,7 +2167,7 @@
       "p2": "衝動は波のようなものです。高まり、ピークに達し、そして過ぎていきます。あなたは波ではなく、岸です。",
       "p3": "判断せずに、その衝動を観察してください。それは命令ではなく、ただの情報です。",
       "p4": "折り返し地点を過ぎました。多くの衝動は5〜10分でピークを迎えます。変化があるか意識してみてください。",
-      "p5": "あなたはあなたの衝動そのものではありません。感情と行動の間には隙間があります。あなたは今、その隙間にいます。"
+      "p5": "あなたは衝動そのものではありません。気持ちと行動の間には余白があります。"
     },
     "howToSteps": [
       "行動に出さずに衝動に気づきます。",
@@ -1752,7 +2177,7 @@
   },
   "relapsePreventionPlan": {
     "title": "再発予防プラン",
-    "description": "自分のリスクを見極め、軌道を保つためのプランを立てましょう。セラピストと定期的に見直してください。",
+    "description": "自分のリスクを知り、順調に進むための計画を持ちましょう。セラピストと一緒に見直してください。",
     "commitmentsLabel": "私の決意",
     "commitmentsSubtitle": "何を約束しますか？自分の言葉で書いてください。",
     "commitmentsPlaceholder": "例：状況が悪化する前に、誰かに助けを求めることを約束します...",
@@ -1781,13 +2206,15 @@
         "placeholder": "例：私のセラピスト、親友のサラ..."
       }
     },
-    "howToSummary": "リスクが後退につながる前に特定し、必要な瞬間のためにプランを準備しておきましょう。",
+    "howToSummary": "リスクに早めに気づき、計画を用意しておきましょう。",
     "howToSteps": [
       "トリガーと早期警告の兆候を、小さなものでも正直にリストアップしましょう。",
       "理論上だけでなく、その場で実際に使える対処戦略を書きましょう。",
       "連絡できる人を追加し、状況が悪化する前にそうすることを約束しましょう。",
       "このプランをセラピストと定期的に見直し、自分についてより学ぶにつれて更新しましょう。"
-    ]
+    ],
+    "removeItem": "「{{item}}」を削除",
+    "addItem": "{{title}}に追加"
   },
   "needFinder": {
     "showMe": "見せて",
@@ -1797,8 +2224,8 @@
   },
   "stabilitySprint": {
     "meta": {
-      "title": "7日間スタビリティ・スプリント",
-      "description": "7日間で心の健康の土台を築きましょう"
+      "title": "行き詰まりを抜け出す1週間",
+      "description": "任意の7日間コースです。1日に1つの質問と、1つの実践的なステップに取り組みます。"
     },
     "dashboard": "ダッシュボード",
     "back": "戻る",
@@ -1831,7 +2258,7 @@
       },
       "2": {
         "title": "プレッシャー下での呼吸コントロール",
-        "subtitle": "タイマー付きガイド4-7-8呼吸法"
+        "subtitle": "ゆっくり呼吸：4で吸って、6で吐く"
       },
       "3": {
         "title": "考えを捉える",
@@ -1853,6 +2280,34 @@
         "title": "進捗の振り返り",
         "subtitle": "一週間を振り返り、お祝いしましょう"
       }
+    },
+    "plain": {
+      "backHome": "ホームに戻る",
+      "doneLabel": "完了",
+      "courseTitle": "行き詰まりを抜け出す1週間",
+      "toastDone": "「毎日の練習」でこのスキルを続けましょう。",
+      "subtitlePractical": "今向き合っていることのために、1日ひとつの実践的なステップ。",
+      "builtAround": "選んだ内容に合わせています",
+      "changeAreas": "これを変更",
+      "noAreasTitle": "助けてほしいことを教えてください",
+      "noAreasBody": "気になっていることを選ぶと、毎日の内容がそれに合わせて作られます。選ばずに始めることもできます。",
+      "chooseAreas": "フォーカスエリアを選ぶ",
+      "forArea": "対象：{{area}}",
+      "doneTitle": "最初の1週間を終えました",
+      "doneBodyPractical": "今起きていることを言葉にし、いちばんつらい瞬間に備え、それを長引かせていた考えを確かめ、きっかけを整理し、より公平な声を練習しました。ここからは「今日のフォーカス」が、毎日ひとつの小さな一歩で続きます。",
+      "toFocus": "「今日のフォーカス」へ",
+      "toPractice": "「毎日の練習」へ",
+      "youWrote": "今週書いたこと",
+      "introPractical": "7日間、1日約5分です。毎日、今実際に向き合っていることについて質問をひとつし、セラピストのように、それに対してできる実践的なことをひとつお伝えします。ひとつ取り組んだら、次は翌日また来てください。",
+      "start": "1日目を始める",
+      "dayDone": "{{day}}日目が完了",
+      "comeBackFor": "明日、{{day}}日目：{{title}}",
+      "tomorrowFor": "明日のテーマ：{{area}}",
+      "tomorrowQuestion": "明日の質問",
+      "untilThenLabel": "それまでの間に",
+      "comeBackHint": "各日は、前の日から24時間後に開きます。",
+      "todayFor": "今日のテーマ：{{area}}",
+      "weekFor": "今週のテーマ：{{areas}}"
     }
   },
   "toolkitPage": {
@@ -1862,7 +2317,7 @@
     },
     "backAriaLabel": "戻る",
     "heading": "ツールキット",
-    "intro": "実践的なものをすべて1か所に。今の状況を教えていただければ、ぴったりのものを開きます。",
+    "intro": "実用的なものを一か所に、必要な場面ごとに整理しています。",
     "finder": {
       "heading": "今どんな状況か教えてください",
       "placeholder": "例：仕事のことが頭から離れません",
@@ -1879,22 +2334,28 @@
     "skillsHeading": "スキル",
     "skillsIntro": "何度も繰り返し練習するものです。一度きりではなく、繰り返しが必要で、戻ってくるたびに少しずつ楽になります。",
     "mainAriaLabel": "ツールキット",
-    "skillMeta": "{{duration}}分 · また練習する"
+    "skillMeta": "{{duration}}分 · また練習する",
+    "titlePlain": "ツールキット",
+    "tabExercises": "エクササイズ",
+    "tabExercisesHint": "テーマ別のスキル",
+    "subtitleSkills": "つらい瞬間の合間に身につけるスキル。"
   },
   "coldReset": {
     "toastLoggedTitle": "記録しました",
     "toastLogFailedTitle": "これを記録できませんでした — リセットはカウントされますが、保存できませんでした",
-    "howToSummary": "冷たさは体の潜水反射を引き起こし、数秒で心拍数を下げます。3つのステップを順番に行うか、準備ができたら「Next step」で先に進んでください。",
+    "howToSummary": "肌に冷たいものを当てると、心拍がゆっくりになり、つらさが和らぐことがあります。3つのステップです。「次のステップ」をタップすると先に進めます。",
     "howToSteps": [
       "そのステップの時間いっぱい、顔や手首に冷たいものを当ててください。",
       "早めに進みたいときは「Next step」を、そうでなければタイマーが終わるのを待ってください——どちらでも次に進みます。",
       "最後のステップの後、「I'm done」を押す前に自分の呼吸に意識を向けてください。"
-    ]
+    ],
+    "caution": "心臓の病気、低血圧、摂食障害、または冷たさの影響を受ける持病がある場合は、医師が安全だと言わない限り、冷たさを使うステップは飛ばしてください。ステップ3は誰でもできます。",
+    "intro": "冷たい水は心拍をゆっくりにし、つらさを和らげることがあります。3つのステップで、約2分です。"
   },
   "nameIt": {
     "toastSaveFailedTitle": "これを保存できませんでした — カウントはされますが、記録できませんでした",
     "oneWordPlaceholder": "一言で",
-    "howToSummary": "気持ちにひとつの言葉をつけることで、それを引き起こしている脳の部分が落ち着きます。言葉を選び、少しの間そのままでいて、それからどう感じるか言ってみましょう。",
+    "howToSummary": "気持ちに名前をつけると、落ち着きやすくなります。言葉をひとつ選び、ひと呼吸おいて、どんな感じかを言ってみましょう。",
     "howToSteps": [
       "提案された言葉の一つをタップするか、自分の言葉を入力してください。",
       "その文を自分に言って、言葉を直そうとせずそのままにしておいてください。",
@@ -1912,11 +2373,11 @@
     "whatHappenedHeading": "何が起きましたか?",
     "whatHappenedSubheading": "まだ意味づけをせず、事実だけを。",
     "whatHappenedPlaceholder": "例: メッセージに返信がなかった / 仕事が決まらなかった / 誘ったら断られた",
-    "howToSummary": "拒絶には、事実を超えた物語がついてくることがよくあります——「誰にも必要とされていない」「自分はずっと一人だ」。ここでは起きたことをその物語から分け、検証します。",
+    "howToSummary": "拒絶には「誰も自分を必要としていない」のような物語がついてくることがよくあります。起きたことと物語を分けてから、物語を確かめます。",
     "howToSteps": [
       "まだ解釈せず、実際に何が起きたかを書いてみましょう。",
       "その出来事の意味について、心が語っている物語に気づきましょう。",
-      "その物語を検証しましょう。この状況にある友人に何と言いますか? それが真実ではなかった時はありますか?"
+      "物語を確かめてみましょう。友達なら何と言ってあげますか？それが本当ではなかったことはありますか？"
     ],
     "continueBtn": "続ける",
     "back": "戻る",
@@ -1924,18 +2385,18 @@
     "theStorySubheading": "これは、あなた自身や未来について、心の中で何を意味していますか?",
     "theStoryPlaceholder": "例: 自分は十分ではないということ / もう誰にも必要とされない / いつもこれを間違える",
     "whatsTrueHeading": "実際に本当のことは何ですか?",
-    "whatsTrueSubheading": "まさにこの状況にある友人に何と言いますか? この物語が当たらなかった時はありますか?",
-    "whatsTruePlaceholder": "例: 一度の拒絶が未来のすべてを予言するわけではない。これは痛いけれど、それで物語が真実になるわけではない。",
+    "whatsTrueSubheading": "同じ状況の友達には、何と言ってあげますか？",
+    "whatsTruePlaceholder": "例：一度の拒絶が、次もそうなるとは限らない。",
     "complete": "完了",
     "wellDone": "それには勇気が必要でしたね。",
-    "completeMessage": "拒絶が痛むのは、それがあなたにとって大切だからです。物語が真実だからではありません。今、大切な人に対するのと同じくらい、自分に優しくしてください。",
+    "completeMessage": "拒絶がつらいのは大切なことだからで、その物語が本当だからではありません。今は自分にやさしくしてください。",
     "workThroughAnother": "もう一度取り組む",
     "toastSavedTitle": "捉え直しを保存しました"
   },
   "sleepWindDown": {
     "title": "就寝前のルーティン",
-    "description": "不眠に対する最も効果的な非薬物療法の背景にある習慣に基づいた、短い夜のチェックリストです。",
-    "howToSummary": "これらのステップだけで一晩の不調が解決するわけではありませんが、ほとんどの夜に続けることが、体がいつリラックスすべきかを学ぶ助けになります。",
+    "description": "実証された睡眠習慣に基づく、夜の短いチェックリストです。",
+    "howToSummary": "一晩で睡眠は改善しません。ほとんどの夜に続けることで、体がくつろぐタイミングを覚えます。",
     "howToSteps": [
       "眠ろうとする前に、今夜のチェックリストに取り組みましょう。",
       "実際にできたことにチェックを入れましょう——一部でもカウントされます。",
@@ -1943,7 +2404,7 @@
     ],
     "lastNightLabel": "昨夜",
     "stepsFollowed": "つ実行しました",
-    "stillAwakeTip": "20分くらい経ってもまだ眠れませんか? 起き上がって、薄暗い光の中で何か落ち着くことをし、眠くなったら戻りましょう。横になって眠りを無理に呼び込もうとすると、逆効果になりがちです。",
+    "stillAwakeTip": "20分ほど眠れずにいますか？一度起きて、薄暗い明かりの中で静かなことをし、眠くなったら戻りましょう。",
     "doneRatio": "今夜 {{done}}/{{total}}",
     "saveBtn": "今夜分を保存",
     "toastSavedTitle": "保存しました",
@@ -1972,12 +2433,12 @@
   },
   "newExercises": {
     "vagusReset": {
-      "summary": "神経系に安全を伝える短い身体のワーク:ゆっくり吐く息、ハミング、部屋を見回す、首のやさしいストレッチ。",
+      "summary": "ゆっくり息を吐く、ハミングする、周りを見る、首をやさしく伸ばすことで、体が安心できるようにします。",
       "howTo": [
-        "鼻から吸い、もう少し吸い足してから、口からゆっくり吐きます。3回繰り返します。",
+        "鼻から息を吸い、もうひと口小さく吸い足してから、ゆっくり吐きます。3回繰り返します。",
         "長い吐く息に合わせて、低く安定した音でハミングします。胸や喉の響きを感じましょう。",
-        "ゆっくり頭を回し、周りの5つのものに目を留めます。今ここにいることに気づきましょう。",
-        "頭の後ろで指を組み、目だけで片側を30秒見て、次に反対側を見ます。"
+        "ゆっくり頭を動かし、周りの5つのものに目を留めてください。",
+        "頭の後ろで指を組みます。目だけを片側に向けて30秒、次に反対側も行います。"
       ],
       "fields": {
         "before": {
@@ -2013,7 +2474,7 @@
       }
     },
     "taskDeescalator": {
-      "summary": "始めるには大きすぎると感じる作業を、最初の一歩が2分以内になるまで小さくします。ADHD、気分の落ち込み、圧倒されているときに役立ちます。",
+      "summary": "最初の一歩が2分以内でできるまで、タスクを小さくします。",
       "howTo": [
         "避け続けている作業を書き出します。",
         "始めにくい理由に気づきます。",
@@ -2064,6 +2525,7 @@
       "grief": "悲しみと喪失",
       "sleep": "睡眠",
       "burnout": "仕事の燃え尽き"
-    }
+    },
+    "all": "すべて"
   }
 }

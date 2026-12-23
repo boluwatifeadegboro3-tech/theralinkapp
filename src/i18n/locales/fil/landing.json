@@ -4,9 +4,9 @@
     "audienceAriaLabel": "Piliin ang audience. Pindutin ang isang tab para lumipat",
     "audienceTherapist": "Isa akong therapist",
     "audienceClient": "Gusto kong mapabuti ang aking kagalingan",
-    "headlineClient": "Suporta sa mental na kagalingan, <1>laging abot-kamay</1>.",
+    "headlineClient": "Suporta sa kagalingang pangkaisipan, <1>laging abot-kamay</1>.",
     "headlineTherapist": "<1>Suportahan</1> ang iyong mga client. <2>Pasimplehin</2> ang iyong practice. <3>Palawakin</3> ang iyong naaabot.",
-    "sublineClient": "Mga praktikal na therapeutic na tool, guided na programa, resource para sa pagtulong sa sarili at access sa propesyonal na suporta, magkakaugnay sa iisang pribadong lugar.",
+    "sublineClient": "Mga praktikal na therapeutic na tool, guided programme, self-help resource at access sa propesyonal na suporta, magkakakonekta sa iisang pribadong lugar.",
     "sublineTherapist": "Manatiling konektado sa iyong mga client sa pagitan ng mga session, bawasan ang admin, at gawing mas madali para sa mga bagong client na mahanap ka.",
     "ctaTherapist": "Gumawa ng iyong therapist account →",
     "ctaClient": "Simulan ang aking paglalakbay sa kagalingan →",
@@ -14,7 +14,9 @@
     "signInToAccount": "Mag-sign in sa iyong account",
     "trustPrivate": "Pribado at ligtas",
     "trustFree": "Libre, walang credit card",
-    "trustAvailable": "Available sa buong mundo"
+    "trustAvailable": "Available sa buong mundo",
+    "chooseOne": "Pumili ng isa para magsimula",
+    "audienceOrganisation": "Para sa mga organisasyon"
   },
   "nav": {
     "howItWorks": "Paano ito gumagana",
@@ -137,7 +139,20 @@
   "founder": {
     "title": "Bakit ko binuo ang Theralink",
     "text": "Binuo ko ang Theralink matapos makita kung gaano karaming therapeutic na gawain ang nangyayari sa labas ng therapy room. Simple lang ang layunin ko: tulungan ang mga therapist na suportahan ang mga client sa pagitan ng mga session nang hindi nadaragdagan ang trabaho.",
-    "attribution": "Sam Tife, Founder"
+    "attribution": "Sam Tife, Founder",
+    "thisWeek": "Ngayong linggo",
+    "failed": "Hindi ma-load ang mga numero ngayong linggo. Subukang i-refresh.",
+    "refunds": "{{count}} na-refund",
+    "sessionsPaid": "{{count}} bayad na session",
+    "newClients": "Mga bagong client",
+    "newTherapists": "Mga bagong therapist",
+    "active": "Mga aktibong tao",
+    "connections": "Mga nabuong koneksyon",
+    "sessions": "Mga na-book na session",
+    "paid": "Nabayaran sa Theralink",
+    "failedPayments": "{{count}} card checkout ang sinimulan mahigit isang araw na ang nakalipas at hindi kailanman nabayaran.",
+    "justHappened": "Kakanangyari lang",
+    "quiet": "Wala pang bago ngayong linggo."
   },
   "emailCapture": {
     "placeholder": "Ang iyong email address",
@@ -171,7 +186,7 @@
     },
     "q6": {
       "question": "Serbisyo ba para sa krisis ang Theralink?",
-      "answer": "Hindi. Sinusuportahan ng Theralink ang mga client sa pagitan ng mga session pero hindi ito kapalit ng therapy o emergency na pangangalaga. Kung ikaw o ang isang client ay nasa krisis, pakigamit ang <help>mga lokal na resource para sa emergency</help>."
+      "answer": "Hindi. Sinusuportahan ng Theralink ang mga client sa pagitan ng mga session pero hindi ito kapalit ng therapy o emergency care, at walang nagbabantay sa isinusulat ng mga client. Kung gumamit ng pananalitang pang-krisis ang isang nakakonektang client, makakatanggap ka ng paalala, pero hindi ito real-time na alerto. Kung ikaw o ang isang client ay nasa krisis, gamitin ang <help>lokal na mga mapagkukunang pang-emergency</help>."
     },
     "client": {
       "subheading": "Lahat ng maaaring iniisip mo bago ka magsimula.",
@@ -181,19 +196,19 @@
       },
       "q2": {
         "question": "Talaga bang libre ito?",
-        "answer": "Oo. Libre para sa iyo ang paggamit ng Theralink. Ang mga therapist ang nagbabayad para sa platform, hindi ang mga client."
+        "answer": "Oo. Libre ang lahat sa Theralink, na may hanggang 100 sagot kada araw mula kay Thera, ang aming AI companion. Kung gusto mo ng higit pa, opsyonal ang Thera Plus at nagbibigay ng hanggang 1,000 kada araw sa halagang £4.99 bawat buwan. Maaaring maningil ang therapist para sa kanilang mga session."
       },
       "q3": {
         "question": "Pribado ba ang aking impormasyon?",
-        "answer": "Naka-encrypt at pribado bilang default ang iyong mga check-in at journal entry. Ikaw ang pipili kung ano, kung mayroon man, ang ibabahagi sa isang nakakonektang therapist. Basahin ang aming buong <privacy>patakaran sa privacy</privacy> para sa mga detalye."
+        "answer": "Naka-encrypt ang iyong mga check-in at journal entry. Kung magkokonekta ka ng therapist, makikita niya ang activity mo, at puwede mong i-off ang anumang gusto mong manatiling pribado. Basahin ang buo naming <privacy>patakaran sa privacy</privacy> para sa mga detalye."
       },
       "q4": {
         "question": "Maaari ba akong kumonekta sa sarili kong therapist?",
-        "answer": "Kung gumagamit ng Theralink ang iyong therapist, maaari mong ikonekta ang inyong mga account para makita nila ang pipiliin mong ibahagi. Kung hindi, magagamit mo pa rin ang Theralink nang mag-isa."
+        "answer": "Kung gumagamit ng Theralink ang therapist mo, puwede ninyong ikonekta ang mga account ninyo para makita niya ang iyong mga check-in, sulat at practice. Puwede mong i-off ang anumang gusto mong manatiling pribado. Kung hindi, magagamit mo pa rin ang Theralink nang mag-isa."
       },
       "q5": {
         "question": "Paano kung kailangan kong makipag-usap sa isang tao ngayon din?",
-        "answer": "Hindi serbisyo para sa krisis ang Theralink. Kung ikaw o ibang tao ay nasa agarang panganib, pakigamit ang <help>mga lokal na resource para sa emergency</help>. Matutulungan ka ng Theralink na mahanap ang mga ito para sa iyong bansa."
+        "answer": "Ang Theralink ay hindi serbisyong pang-krisis, at walang nagbabantay rito. Kung ikaw o ibang tao ay nasa agarang panganib, gamitin ang <help>lokal na mga mapagkukunang pang-emergency</help>. Matutulungan ka ng Theralink na hanapin ang mga ito para sa bansa mo."
       },
       "q6": {
         "question": "Maaari ko bang burahin ang aking data?",
@@ -413,11 +428,11 @@
     "bullets": {
       "daysStopBlurring": {
         "title": "Mga praktikal na tool para sa totoong mga sandali",
-        "body": "mga guided na ehersisyo mula sa CBT, ACT at DBT para sa pagkabalisa, pagkalula, malungkot na mood at stress."
+        "body": "mga guided na ehersisyo mula sa CBT, ACT at DBT para sa pagkabalisa, pagkabigat ng loob, mababang mood at stress."
       },
       "noticePatterns": {
-        "title": "Mga guided na programa at resource",
-        "body": "mga organisadong track at babasahin na bumubuo ng kasanayan nang hakbang-hakbang, sa sarili mong bilis."
+        "title": "Mga guided programme at resource",
+        "body": "mga nakaayos na track at babasahin na unti-unting nagpapahusay ng kasanayan, sa sarili mong bilis."
       },
       "hardMomentsSomewhere": {
         "title": "May mapupuntahan ang mahihirap na sandali",
@@ -425,7 +440,7 @@
       },
       "notAlone": {
         "title": "Propesyonal na suporta kapag gusto mo",
-        "body": "maghanap ng therapist, o ikonekta ang therapist mo na, para magpatuloy ang pangangalaga sa pagitan ng mga session."
+        "body": "maghanap ng therapist, o ikonekta ang pinupuntahan mo na, para magpatuloy ang pangangalaga sa pagitan ng mga session."
       },
       "startToFeelBetter": {
         "title": "Nagsisimula kang gumaan ang pakiramdam",
@@ -479,7 +494,40 @@
       "terms": "Mga Tuntunin ng Paggamit"
     },
     "questionsPrefix": "May mga tanong tungkol sa privacy o seguridad? Mag-email sa",
-    "disclaimer": "Pinapanatili ng Theralink team ang pahinang ito para sagutin ang mga karaniwang tanong tungkol sa seguridad at privacy ng platform. Inilalarawan nito ang sarili naming mga gawi at hindi ito independiyenteng sertipikasyon o audit."
+    "disclaimer": "Pinapanatili ng Theralink team ang pahinang ito para sagutin ang mga karaniwang tanong tungkol sa seguridad at privacy ng platform. Inilalarawan nito ang sarili naming mga gawi at hindi ito independiyenteng sertipikasyon o audit.",
+    "emailUs": "I-email kami",
+    "promises": {
+      "encrypted": "Naka-encrypt, habang ipinapadala at habang nakaimbak",
+      "noTraining": "Hindi kailanman ginagamit para sanayin ang AI",
+      "youChoose": "Ikaw ang pumipili kung sino ang makakakita",
+      "delete": "Burahin anumang oras"
+    },
+    "learn": {
+      "security": {
+        "title": "Seguridad at privacy",
+        "body": "Paano pinoprotektahan ang data mo."
+      },
+      "clinical": {
+        "title": "Klinikal na ebidensya",
+        "body": "Ang pananaliksik sa likod ng mga tool."
+      },
+      "ai": {
+        "title": "Paano ginagamit ang AI",
+        "body": "Ang ginagawa nito, at ang hindi kailanman ginagawa."
+      },
+      "compliance": {
+        "title": "Privacy at pagsunod",
+        "body": "GDPR at mga detalye ayon sa rehiyon."
+      }
+    },
+    "kicker": "Trust Centre",
+    "title1": "Ang privacy mo,",
+    "title2": "sa simpleng salita.",
+    "subtitle": "Paano namin pinananatiling ligtas ang pinakapersonal na bagay na ibinabahagi mo.",
+    "learnTitle": "Matuto pa",
+    "docsTitle": "Mga Dokumento",
+    "askTitle": "May tanong tungkol sa data mo?",
+    "askBody": "I-email kami at babalikan ka namin."
   },
   "organisationsPage": {
     "metaTitle": "Theralink para sa mga organisasyon",
@@ -542,7 +590,53 @@
     "finalHeading": "Dalhin ang Theralink sa iyong organisasyon",
     "finalBody": "Hindi serbisyong pang-emergency ang Theralink. Laging ipinapakita sa mga miyembro ang mga lokal na daan para sa agarang tulong.",
     "v2": {
-      "step2Title": "Imbitahan ang iyong mga tao"
+      "step2Title": "Imbitahan ang iyong mga tao",
+      "privacyLabel": "Privacy",
+      "howLabel": "Paano ito gumagana",
+      "priceLabel": "Presyo",
+      "privacyLink": "Pangkalahatang-tanaw sa seguridad at privacy",
+      "ctaJoin": "May invite code ako",
+      "whoUniversities": "Mga unibersidad",
+      "whoWorkplaces": "Mga lugar ng trabaho",
+      "whoPublic": "NHS at pampublikong sektor",
+      "getMomentTitle": "Tulong sa mismong sandali",
+      "getMomentBody": "Guided na hakbang para sa pinakamahihirap na minuto.",
+      "getTrendsTitle": "Mga trend ng team",
+      "getTrendsBody": "Kabuuan lang. Nakatago ang maliliit na grupo.",
+      "getCareTitle": "Totoong pangangalaga",
+      "getCareBody": "Daan patungo sa lisensyadong therapist.",
+      "getSeatsTitle": "Simpleng mga seat",
+      "getSeatsBody": "Mag-imbita gamit ang code. Magdagdag ng seat anumang oras.",
+      "step1Title": "Mag-set up",
+      "step1Body": "Pangalan, uri at mga seat. Mga 2 minuto.",
+      "step2Body": "Magbahagi ng isang code. Pribadong sumasali ang bawat tao.",
+      "step3Title": "Tingnan ang nakatutulong",
+      "step3Body": "Mga trend ng team bawat linggo, hindi kailanman ang indibidwal na entry.",
+      "privacy1": "Kabuuan lang ang nakikita ng mga lider, hindi kailanman ang mga entry",
+      "privacy2": "Naka-encrypt. Hindi kailanman ginagamit para sanayin ang AI.",
+      "privacy3": "Handa ang kasunduan sa pagproseso ng data at DPIA",
+      "navLabel": "Pangunahin",
+      "signIn": "Mag-sign in",
+      "headingA": "Suporta sa wellbeing na talagang",
+      "headingB": "gagamitin ng mga tao mo.",
+      "trust": "Handa sa loob ng ilang minuto · Mula £99 bawat buwan · Magkansela anumang oras",
+      "whoTitle": "Ginawa para sa",
+      "whoAccent": "komunidad mo",
+      "getLabel": "Ang makukuha mo",
+      "getTitle": "Lahat sa",
+      "getAccent": "iisang pribadong lugar",
+      "howTitle": "Gumagana",
+      "howAccent": "ngayong araw",
+      "priceUnit": "bawat buwan para sa 10 tao",
+      "priceMore": "Hanggang 250 tao mula £5.20 bawat isa. Mas malalaking team £5.50 bawat isa.",
+      "seePlans": "Tingnan ang lahat ng plano",
+      "privacyTitle": "Ang wellbeing nila ay",
+      "privacyAccent": "sa kanila pa rin.",
+      "finalA": "Dalhin ang Theralink sa",
+      "finalB": "organisasyon mo",
+      "notEmergency": "Ang Theralink ay hindi serbisyong pang-emergency. Laging nakikita ng mga miyembro ang mga lokal na crisis line.",
+      "sub": "Mabilis na tulong sa mahihirap na sandali, pang-araw-araw na tool at daan patungo sa totoong pangangalaga. Mga trend ng team ang nakikita mo, hindi kailanman ang mga entry ng sinuman.",
+      "whoLabel": "Para kanino ito"
     }
   },
   "photoShowcase": {
@@ -589,9 +683,136 @@
     "forTherapists": "Isa akong therapist",
     "forOrganisations": "Para sa mga organisasyon",
     "orgsTitle": "Para sa mga organisasyon",
-    "endTitle": "Hindi mo kailangang"
+    "endTitle": "Hindi mo kailangang",
+    "therapistsTitle": "Para sa mga therapist",
+    "howItWorks": "Paano ito gumagana",
+    "p1": "Naka-encrypt. Hindi kailanman ginagamit para sanayin ang AI.",
+    "tileAnxiety": "Pagkabalisa",
+    "tileSleep": "Tulog",
+    "tileLowMood": "Mababang mood",
+    "tileStress": "Stress",
+    "p2": "Ikaw ang pumipili kung sino ang makakakita.",
+    "p3": "Burahin anumang oras.",
+    "forMe": "Para sa akin",
+    "chooseOne": "Pumili ng isa para magsimula",
+    "title1": "Suporta sa kagalingang pangkaisipan,",
+    "title2": "laging abot-kamay.",
+    "subtitle": "Para sa pag-ikot ng isip nang alas-2 ng madaling-araw, sa kaba tuwing Linggo, at sa mga araw na hindi mo mapangalanan. Tulong sa loob ng dalawang minuto, at mga kasanayang mananatili sa iyo.",
+    "startFree": "Magsimula nang libre",
+    "mind1": "Anuman ang",
+    "mind2": "dinadala mo.",
+    "crisisLead": "Kailangan ng tulong ngayon?",
+    "crisisLink": "Kumuha ng suporta sa krisis",
+    "private1": "Sa iyo ang iyong mga iniisip.",
+    "private2": "Tapos ang usapan.",
+    "protect": "Paano ka namin pinoprotektahan",
+    "therapistsBody": "Tingnan ang lagay ng mga client sa pagitan ng mga session.",
+    "orgsBody": "Totoong suporta para sa staff at mga estudyante.",
+    "seeMore": "Tumingin pa",
+    "endTitle2": "pasanin ito nang mag-isa.",
+    "w1Short": "Mga praktikal na hakbang para sa panic, umiikot na isip, galit o gabing walang tulog.",
+    "w2Short": "30-segundong check-in at isang hakbang na nakabatay sa gusto mong matulungan.",
+    "w3Short": "Nagpapadala sila ng mga practice at nakikita lang ang pipiliin mong ibahagi.",
+    "freeSmall": "Walang card. Walang ads.",
+    "hw4BodyCbt": "Si Thera ang AI companion na alam ang pinili mo. Tinutulungan ka nitong pag-isipan ang sasabihin, ang susunod na gagawin at kung aling ehersisyo sa CBT, ACT o DBT ang bagay.",
+    "endFree": "Libre para sa iyo. Hindi trial.",
+    "whatLeadSteps": "Mga hakbang sa totoong buhay na tumutulong gumaan ang pakiramdam mo, hiwalayan man, pagkabalisa, stress o anumang pinagdaraanan mo. Gamitin nang mag-isa, o kasabay ng therapy.",
+    "w1When": "Sa mahirap na sandali",
+    "w1Title": "Tulong na dalawang minuto lang",
+    "w2When": "Araw-araw",
+    "w2Title": "Isang maliit na hakbang, pinili para sa ngayon",
+    "w3When": "Kasama ang therapist mo",
+    "w3Title": "Manatiling konektado sa pagitan ng mga session",
+    "hw1Title": "Sabihin dito ang nangyayari",
+    "hw1Body": "Piliin ang hinaharap mo, mula hiwalayan hanggang burnout, o isulat ito sa sarili mong salita. Nakabatay rito ang lahat ng susunod.",
+    "hw4Title": "Pag-usapan ito kasama si Thera",
+    "hw5Title": "Tingnan kung ano talaga ang nakatutulong",
+    "hw5Body": "30-segundong check-in. Sa paglipas ng mga linggo, makikita mo ang nagpapagaan sa iyo at ang nagpapasimula ng mga bagay, sa sarili mong salita.",
+    "hw6Title": "Isama ang therapist mo",
+    "hw6Body": "Kung may therapist ka, imbitahan siya. Makikita niya ang pipiliin mong ibahagi, padadalhan ka ng mga practice at sisimulan ang bawat session kung nasaan ka talaga.",
+    "eyebrow": "Libre at pribadong app para sa kagalingang pangkaisipan",
+    "subtitleClear": "Tinutulungan ka ng Theralink na alagaan ang isip mo: dalawang-minutong tulong sa mahirap na sandali, isang maliit na hakbang bawat araw, at paraan para manatiling malapit sa therapist mo sa pagitan ng mga session kung mayroon ka.",
+    "what1": "Ang Theralink",
+    "what2": "at ang silbi nito.",
+    "hwTitle1": "Mula sa mahirap na sandali",
+    "hwTitle2": "tungo sa mas magandang linggo.",
+    "hwLead": "Narito ang nangyayari kapag gumamit ka ng Theralink, hakbang-hakbang."
   },
   "therapistLanding": {
-    "trust1": "Pribado at ligtas"
+    "trust1": "Pribado at ligtas",
+    "f2Title": "Mahanap ka",
+    "f2Body": "Matatagpuan ka ng mga naghahanap ng tulong.",
+    "title1": "Alamin kung kumusta ang linggo nila,",
+    "title2": "bago pa sila umupo.",
+    "get1": "Mas kaunting admin,",
+    "get2": "hindi mas marami.",
+    "trustLink": "Trust Centre",
+    "p1": "Naka-encrypt. Hindi kailanman ginagamit para sanayin ang AI.",
+    "pc1Title": "Pumasok na alam na",
+    "pc1Body": "Buod ng linggo nila para sa iyo. Hindi na kailangang maghabol.",
+    "pc2Title": "Isang beses lang itakda",
+    "pc2Body": "Magpadala ng practice. Theralink ang magpapaalala sa kanila, hindi ikaw.",
+    "f1Title": "Isang lugar, hindi lima",
+    "f1Body": "Mga tala, session, mensahe.",
+    "f3Title": "Mga paalalang ipinapadala para sa iyo",
+    "f3Body": "Mas kaunting nakakaligtaang session.",
+    "f4Title": "Secure bilang default",
+    "f4Body": "Naka-encrypt. Alinsunod sa GDPR.",
+    "p2": "Nagbubuod ang AI. Hindi ito kailanman nagda-diagnose o nagpapasya.",
+    "p3": "Ang pinipili lang ibahagi ng mga client ang nakikita mo.",
+    "subtitle": "Nagche-check in ang mga client mo sa pagitan ng mga session. May dalawang-minutong buod ka. Wala kang kailangang dagdag na sagutan.",
+    "create": "Gumawa ng libreng account",
+    "trust2": "Libreng magsimula",
+    "trust3": "Sa buong mundo",
+    "trustTitle1": "Ang paghusga mo.",
+    "trustTitle2": "Ang mga pananggalang namin.",
+    "selfTitle": "Kailangan mo rin ba ng suporta?",
+    "selfBody": "Ang Theralink ay para sa lahat.",
+    "orgsBody": "Mga group practice at klinika.",
+    "endTitle1": "Ilaan ang oras mo sa therapy,",
+    "endTitle2": "hindi sa papeles.",
+    "endNote": "Libreng magsimula · Walang card",
+    "planFree": "Libre",
+    "perMonth": "bawat buwan",
+    "w1When": "Ang practice mo",
+    "what1": "Ang Theralink",
+    "w1Title": "Lahat sa iisang lugar",
+    "w1Body": "Mga tala ng session, plano ng paggamot, video session, kalendaryo mo at bayad na kinukuha bago ma-book ang session.",
+    "w2When": "Sa pagitan ng mga session",
+    "w2Title": "Makita ang buong linggo, hindi lang ang oras",
+    "hw3Title": "Makita ang buong linggo, hindi lang ang oras",
+    "w2Body": "Nagche-check in ang mga client at ginagawa ang mga practice na ipinapadala mo. Bago ang bawat session, may mababasa kang maikling brief mula sa ibinahagi nila.",
+    "w3When": "Ang mga client mo",
+    "w3Title": "Libre para sa kanila, madaling salihan",
+    "w3Body": "I-import ang listahan mo o magpadala ng isang link. Sumasali sila gamit ang anumang telepono at hindi kailanman nagbabayad para sa Theralink.",
+    "hw1Title": "Mag-set up sa loob ng mga limang minuto",
+    "hw1Body": "Ang profile mo, bayad sa session at mga oras mo. Walang kailangang i-install.",
+    "hw2Title": "Isama ang mga client mo",
+    "hw2Body": "I-import ang listahan mo mula sa spreadsheet o magpadala ng isang link. Sumasali ang mga client gamit ang anumang telepono at wala silang babayaran.",
+    "hw3Body": "Nagche-check in ang mga client at ginagawa ang mga practice na ipinapadala mo. Theralink ang nagpapaalala sa kanila, kaya hindi mo na kailangang habulin.",
+    "hw4Title": "Magbasa ng isang brief bago ang bawat session",
+    "hw4Body": "Kaligtasan muna, ang dadalhin mula sa mga naunang session, ang nagbago, ang gusto nilang pag-usapan at kung nasaan na ang plano.",
+    "hw5Title": "Patakbuhin ang session sa iisang lugar",
+    "hw5Body": "Video, mga tala sa tabi ng tawag, plano ng paggamot at mga layunin. Hindi na palipat-lipat sa limang tool.",
+    "hw6Title": "Mabayaran bago kayo magkita",
+    "hw6Body": "Nagbabayad ang mga client pag-book at napupunta ang pera sa sarili mong account. Mas kaunting hindi sumisipot, walang invoice na hahabulin.",
+    "planFreeBody": "Hanggang 3 client, kasama ang bawat feature. Hindi kailangan ng card.",
+    "planStarter": "Starter",
+    "planStarterBody": "Hanggang 10 client.",
+    "planPro": "Pro",
+    "planProBody": "Walang limitasyong client.",
+    "eyebrow": "Software sa practice para sa mga therapist",
+    "subtitleClear": "Sa Theralink mo pinatatakbo ang practice mo at nananatiling konektado sa mga client sa pagitan ng mga session: mga tala, plano, video session at bayad sa iisang lugar, na may maikling brief sa bawat client bago kayo magkita.",
+    "what2": "at ang magagawa nito para sa iyo.",
+    "whatLead": "Isang system para sa mga gawain sa paligid ng therapy, at libreng app para sa mga client mo na nagpapakita sa iyo ng linggo sa pagitan ng mga session.",
+    "whatNote": "Libre hanggang tatlong client. Ang mga klinikal na desisyon ay laging sa iyo.",
+    "hwTitle1": "Mula sa pag-sign up",
+    "hwTitle2": "hanggang handang session.",
+    "hwLead": "Kung ano ang itsura ng paggamit ng Theralink, mula sa unang araw mo hanggang sa mga minuto bago dumating ang client.",
+    "priceTitle1": "Simpleng presyo.",
+    "priceTitle2": "Libre para sa mga client mo.",
+    "priceClientsTitle": "Libre ang Theralink para sa mga client",
+    "priceClientsBody": "Hindi kailanman nagbabayad ang mga client mo para sumali sa iyo, mag-check in, gawin ang mga practice na ipinapadala mo o mag-message sa iyo, at hindi ka kailanman sinisingil sa ginagamit nila. Ang plano mo lang ang gastos.",
+    "priceLink": "Tingnan ang lahat ng nasa bawat plano"
   }
 }

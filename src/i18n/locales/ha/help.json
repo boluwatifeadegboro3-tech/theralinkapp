@@ -18,7 +18,10 @@
     "worksInEU": "Yana aiki a EU, da sauran ƙasashe da yawa",
     "policeFireMedical": "Ƴan sanda, Kashe gobara, Lafiya",
     "emergencyServices": "Hidimomin gaggawa",
-    "tapToCall": "Taɓa lamba don kira. Idan ba ka tabbata wacce za a yi amfani da ita ba, gwada 112 (yana aiki a ƙasashe da yawa)."
+    "tapToCall": "Taɓa lamba don kira. Idan ba ka tabbata wacce za a yi amfani da ita ba, gwada 112 (yana aiki a ƙasashe da yawa).",
+    "callNumber": "Kira {{number}}",
+    "inCountry": "Hidimomin gaggawa, {{country}}",
+    "elsewhere": "Kana wani wuri dabam yanzu?"
   },
   "crisis": {
     "title": "Tallafin Gaggawa",
@@ -26,7 +29,8 @@
     "hotlines": "Layukan Waya na Gaggawa",
     "text": "Tallafin Rubutu",
     "chat": "Hira Ta Kan Layi",
-    "emergencyNotice": "Idan kana jin ba lafiya, kana tunanin cutar kai, ko kana iya cutar wani, tuntuɓi lambar gaggawa ta yankinka nan take. Theralink ba zai iya ba da hidimomin gaggawa ba."
+    "emergencyNotice": "Idan kana jin ba lafiya, kana tunanin cutar kai, ko kana iya cutar wani, tuntuɓi lambar gaggawa ta yankinka nan take. Theralink ba zai iya ba da hidimomin gaggawa ba.",
+    "emergencyNoticeShort": "Kana cikin haɗari yanzu? Kira lambar gaggawa ta yankinku."
   },
   "grounding": {
     "title": "Dabarun Kwantar da Hankali",
@@ -57,7 +61,9 @@
     "searchTip": "Bincika \"layin gaggawa na [ƙasarka]\" ko \"layin tallafin lafiyar hankali\"",
     "hospitalTip": "Tuntuɓi asibitoci ko hidimomin lafiya na gida don tallafin lafiyar hankali na gaggawa",
     "generalEmergencyTip": "A ƙasashe da yawa, hidimomin gaggawa na gaba ɗaya (kamar 911, 999, ko 112) na iya taimakawa",
-    "findHelpline": "Nemo Layin Taimako (findahelpline.com)"
+    "findHelpline": "Nemo Layin Taimako (findahelpline.com)",
+    "helplinesNearYou": "Layukan taimako kusa da kai",
+    "callTitle": "Kira {{title}} a {{phone}}"
   },
   "calm": {
     "title": "Kwantar da Hankali Yanzu",
@@ -77,5 +83,11 @@
     "warningSigns": "Alamomin Gargaɗi",
     "copingStrategies": "Dabarun Jurewa",
     "supportContacts": "Masu Tuntuɓa na Tallafi"
+  },
+  "orgSupport": {
+    "title": "Tallafi daga ƙungiyarka",
+    "titleNamed": "Tallafi daga {{org}}",
+    "line": "Layin taimakon ma'aikata",
+    "contact": "Mai tuntuɓa kan lafiyar rai"
   }
 }

@@ -18,7 +18,10 @@
     "worksInEU": "Fungerar i EU och många andra länder",
     "policeFireMedical": "Polis, brandkår, sjukvård",
     "emergencyServices": "Räddningstjänst",
-    "tapToCall": "Tryck på ett nummer för att ringa. Om du är osäker på vilket du ska använda, försök med 112 (fungerar i många länder)."
+    "tapToCall": "Tryck på ett nummer för att ringa. Om du är osäker på vilket du ska använda, försök med 112 (fungerar i många länder).",
+    "callNumber": "Ring {{number}}",
+    "inCountry": "Räddningstjänst, {{country}}",
+    "elsewhere": "Någon annanstans just nu?"
   },
   "crisis": {
     "title": "Krisstöd",
@@ -26,7 +29,8 @@
     "hotlines": "Krislinjer",
     "text": "SMS-stöd",
     "chat": "Onlinechatt",
-    "emergencyNotice": "Om du känner dig otrygg, tänker på att skada dig själv eller kan komma att skada någon annan, kontakta ditt lokala larmnummer omedelbart. Theralink kan inte tillhandahålla akut räddningstjänst."
+    "emergencyNotice": "Om du känner dig otrygg, tänker på att skada dig själv eller kan komma att skada någon annan, kontakta ditt lokala larmnummer omedelbart. Theralink kan inte tillhandahålla akut räddningstjänst.",
+    "emergencyNoticeShort": "I fara just nu? Ring ditt lokala nödnummer."
   },
   "grounding": {
     "title": "Jordningstekniker",
@@ -57,7 +61,9 @@
     "searchTip": "Sök på \"[ditt land] krislinje\" eller \"stödlinje för psykisk hälsa\"",
     "hospitalTip": "Kontakta lokala sjukhus eller vårdtjänster för akut stöd vid psykisk ohälsa",
     "generalEmergencyTip": "I många länder kan allmän räddningstjänst (som 911, 999 eller 112) hjälpa",
-    "findHelpline": "Hitta en hjälplinje (findahelpline.com)"
+    "findHelpline": "Hitta en hjälplinje (findahelpline.com)",
+    "helplinesNearYou": "Hjälplinjer nära dig",
+    "callTitle": "Ring {{title}} på {{phone}}"
   },
   "calm": {
     "title": "Lugna dig nu",
@@ -77,5 +83,11 @@
     "warningSigns": "Varningstecken",
     "copingStrategies": "Hanteringsstrategier",
     "supportContacts": "Stödkontakter"
+  },
+  "orgSupport": {
+    "title": "Stöd från din organisation",
+    "titleNamed": "Stöd från {{org}}",
+    "line": "Personalstödslinje",
+    "contact": "Kontaktperson för välmående"
   }
 }

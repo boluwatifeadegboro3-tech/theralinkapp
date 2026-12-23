@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Направляющие треки",
+    "title": "Моя программа",
     "backToDashboard": "Панель управления"
   },
   "list": {
@@ -8,7 +8,33 @@
     "allTracks": "Все треки",
     "progress": "{{percent}}% завершено",
     "modules": "{{count}} модулей",
-    "estimatedTime": "{{minutes}} мин"
+    "estimatedTime": "{{minutes}} мин",
+    "bug": "Сообщить о проблеме",
+    "organisation": "Организация",
+    "privacySafety": "Конфиденциальность и безопасность",
+    "helpGroup": "Помощь",
+    "therapist": "Терапевт",
+    "help": "Помощь и поддержка",
+    "dark": "Тёмная",
+    "system": "Автоматически",
+    "light": "Светлая",
+    "large": "Крупный",
+    "small": "Мелкий",
+    "normal": "Обычный",
+    "appearance": "Внешний вид и размер текста",
+    "tone": "Как говорит Thera",
+    "suggestions": "Персональные предложения",
+    "privacy": "Конфиденциальность и данные",
+    "location": "Местоположение и часовой пояс",
+    "delete": "Удалить аккаунт",
+    "subtitle": "Настройте Theralink под себя.",
+    "yourApp": "Ваше приложение",
+    "appearanceShort": "Внешний вид",
+    "textSize": "Размер текста",
+    "yourCare": "Ваша поддержка",
+    "therapistValue": "Подключить или пригласить",
+    "organisationValue": "Присоединиться по коду",
+    "feedback": "Отправить отзыв"
   },
   "module": {
     "complete": "Завершить модуль",
@@ -90,8 +116,45 @@
       "self-esteem": "Самооценка",
       "boundaries": "Границы",
       "grief": "Горе",
-      "healthy-habits": "Здоровые привычки"
-    }
+      "healthy-habits": "Здоровые привычки",
+      "trauma-informed": "Поддержка с учётом травматического опыта",
+      "loneliness": "Одиночество",
+      "life-transitions": "Перемены в жизни",
+      "work-and-money": "Работа и деньги",
+      "identity-and-meaning": "Идентичность и смысл",
+      "parenting": "Родительство",
+      "pressure-and-overload": "Давление и перегрузка",
+      "body-image-and-eating": "Образ тела и питание",
+      "neurodivergence": "Нейроотличия",
+      "addiction-and-recovery": "Зависимость и восстановление"
+    },
+    "themes": {
+      "more": "Ещё"
+    },
+    "commonQuestions": "Частые вопросы",
+    "start": "Начало",
+    "startHere": "Начните здесь",
+    "saved": "Сохранённое",
+    "tryAgain": "Попробовать снова",
+    "pickedTitle": "Подобрано для вас",
+    "pickedChose": "Вы выбрали: {{label}}",
+    "pickedSignup": "По вашей регистрации",
+    "pickedMoments": "По вашим Моментам",
+    "pickedReads": "Тексты, подобранные для вас",
+    "pickedWrote": "На этой неделе вы писали о теме «{{label}}»",
+    "save": "Сохранить",
+    "minRead": "{{count}} мин чтения",
+    "inShort": "Коротко",
+    "lastReviewed": "Последняя проверка",
+    "tryThisNow": "Попробуйте прямо сейчас",
+    "couldNotLoad": "Не удалось загрузить этот текст. Проверьте подключение и попробуйте снова.",
+    "relatedReads": "Что ещё почитать",
+    "subtitlePlain": "Короткие тексты и курсы.",
+    "firstWeekKicker": "7 дней · Необязательно",
+    "weekCourseTitle": "Неделя, чтобы сдвинуться с места",
+    "weekCourseDescription": "Один вопрос и один практический шаг в день в течение семи дней. Идите в своём темпе.",
+    "searching": "Поиск…",
+    "startHereReads": "Тексты для начала"
   },
   "bookmarkButton": {
     "removedToast": "Удалено из избранного",
@@ -118,7 +181,10 @@
     "breatheIn": "Вдох...",
     "hold": "Задержка...",
     "breatheOut": "Выдох...",
-    "noPressure": "Никакого давления. Закройте в любой момент."
+    "noPressure": "Никакого давления. Закройте в любой момент.",
+    "finish": "Готово",
+    "stepOf": "Шаг {{current}} из {{total}}",
+    "nextStep": "Следующий шаг"
   },
   "lessonCard": {
     "audioIssueTitle": "Проблема с воспроизведением аудио",
@@ -131,7 +197,8 @@
     "ariaPlayAudio": "Воспроизвести аудио для этого урока",
     "exerciseLabel": "Упражнение",
     "purposeLabel": "Цель: {{purpose}}",
-    "instructionsLabel": "Инструкции"
+    "instructionsLabel": "Инструкции",
+    "optionalPractice": "Необязательная практика"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -159,7 +226,8 @@
     "listen": "Слушать",
     "ttsWhyThisHappens": "Почему так происходит.",
     "ttsWhatToDo": "Что делать.",
-    "ttsLowEnergyPrefix": "Если сегодня тяжело, это всё равно засчитывается: {{option}}"
+    "ttsLowEnergyPrefix": "Если сегодня тяжело, это всё равно засчитывается: {{option}}",
+    "references": "Источники и дополнительное чтение"
   },
   "moduleFeedback": {
     "question": "Это помогло вам сегодня?",
@@ -174,7 +242,9 @@
     "trackLessonProgress": "{{trackName}} · Урок {{current}} из {{total}}",
     "practiceWithGuidance": "Практика с направлением (2 мин)",
     "completed": "Завершено",
-    "markAsComplete": "Отметить выполненным"
+    "markAsComplete": "Отметить выполненным",
+    "completeAndContinue": "Завершить модуль и продолжить",
+    "finishLessonsFirst": "Прочитайте все уроки, чтобы завершить этот модуль."
   },
   "outcomeStatement": {
     "position": {
@@ -217,7 +287,9 @@
       "thursday": "Четверг",
       "friday": "Пятница",
       "saturday": "Суббота"
-    }
+    },
+    "spotsAvailable_few": "Доступно {{count}} места",
+    "spotsAvailable_many": "Доступно {{count}} мест"
   },
   "trackFinder": {
     "heading": "Расскажите нам, через что вы сейчас проходите",

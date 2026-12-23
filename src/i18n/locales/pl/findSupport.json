@@ -48,6 +48,9 @@
         "psychologyTodayWorldwide": "Wybór regionu dla Wielkiej Brytanii, USA, Kanady, Australii, Irlandii i innych.",
         "findAHelpline": "Bezpłatne, poufne linie wsparcia w ponad 130 krajach."
       }
-    }
+    },
+    "compactHeading": "Katalogi: {{place}}",
+    "opensNewTab": "(otwiera się w nowej karcie)",
+    "otherCountries": "Inne kraje"
   }
 }

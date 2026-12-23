@@ -48,6 +48,9 @@
         "psychologyTodayWorldwide": "Vichaguzi vya eneo kwa Uingereza, Marekani, Kanada, Australia, Ayalandi, na zaidi.",
         "findAHelpline": "Simu za msaada za bure na za siri katika nchi zaidi ya 130."
       }
-    }
+    },
+    "compactHeading": "Orodha za wataalamu: {{place}}",
+    "opensNewTab": "(hufunguka kwenye kichupo kipya)",
+    "otherCountries": "Nchi nyingine"
   }
 }

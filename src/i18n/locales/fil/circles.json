@@ -64,7 +64,7 @@
     "explainer": "Ang mga Circle ay mga live na session ng grupo na pinamumunuan ng moderator. Isang sinanay na moderator ang nagsisimula at gumagabay sa bawat pagpupulong. Makikita mo ang link para sumali kapag miyembro ka na.",
     "riskFlagNotice": "Pansamantalang limitado ang access sa mga circle. Pakibisita ang <link>pahina ng Humingi ng Tulong</link>.",
     "couldNotLoadCircles": "Hindi namin ma-load ang mga circle sa ngayon. Maaaring nagkaproblema ang iyong koneksyon o ang sa amin.",
-    "noCirclesAvailable": "Walang bukas na circle na masasalihan sa ngayon. Bumalik ulit sa lalong madaling panahon.",
+    "noCirclesAvailable": "Walang bukas na circle sa ngayon. Regular na may nagbubukas na bago, kaya bumalik ka sa lalong madaling panahon.",
     "tryAgain": "Subukang muli",
     "allSessionsFull": "Puno na ang lahat ng session",
     "allCirclesFullNotice": "Puno na ang lahat ng circle para sa paksang ito. Sumali sa waitlist para maabisuhan kapag may nabakanteng puwesto o may nalikhang bagong circle.",
@@ -101,7 +101,38 @@
       "inviteDeclinedDesc": "Inalis ka na sa waitlist.",
       "reportSubmittedTitle": "Naipadala ang ulat",
       "reportSubmittedDesc": "Salamat sa pagtulong na panatilihing ligtas ang aming komunidad."
-    }
+    },
+    "back": "Bumalik",
+    "heroA": "Hindi ka",
+    "heroB": "nag-iisa.",
+    "heroSub": "Maliliit na grupo, pinangungunahan ng sinanay na moderator.",
+    "noneJoined": "Hindi ka pa sumasali sa isang circle.",
+    "howItWorks": "Paano gumagana ang mga circle",
+    "how": [
+      {
+        "title": "Sumali sa circle",
+        "body": "Maliit na grupong may magkakatulad na karanasan."
+      },
+      {
+        "title": "Magkita nang live",
+        "body": "Isang moderator ang nagsisimula at gumagabay sa bawat session."
+      },
+      {
+        "title": "Ibahagi lang ang gusto mo",
+        "body": "Sapat na palagi ang pakikinig."
+      }
+    ],
+    "yourCircle": "Ang circle mo",
+    "findACircle": "Maghanap ng circle",
+    "topicFilter": "Mga Paksa",
+    "allTopics": "Lahat",
+    "zoneYours": "Ang mga oras ay nasa time zone mo.",
+    "zoneOther": "Ang mga oras ay sa {{zone}}.",
+    "weekly": "Nagkikita linggo-linggo",
+    "whatYouCover": "Ang mga tatalakayin ninyo",
+    "youreIn": "Kasali ka na",
+    "tryAnotherTime": "Sumubok ng ibang oras",
+    "reportProblem": "Mag-ulat ng problema"
   },
   "days": {
     "sunday": "Linggo",
@@ -121,7 +152,8 @@
       "Bawal ang panghihingi, spam, o pag-recruit sa labas ng platform.",
       "Sundin ang mga agenda ng session at mga limitasyon sa oras.",
       "Igalang ang privacy. Huwag magbahagi ng mga personal na detalye."
-    ]
+    ],
+    "summary": "{{n}} patakarang sinasang-ayunan ng bawat miyembro"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Agenda ng Session: {{title}}",
@@ -153,7 +185,7 @@
     "selectIssueTypePlaceholder": "Pumili ng uri ng isyu",
     "issueHarassment": "Panliligalig",
     "issueInappropriateContent": "Hindi Angkop na Nilalaman",
-    "issueCrisisBehavior": "Asal ng krisis / pananalita tungkol sa pananakit sa sarili",
+    "issueCrisisBehavior": "Asal na may krisis / pananalitang tungkol sa pananakit sa sarili",
     "issueMedicalAdvice": "Hindi ligtas o hindi kwalipikadong medikal na payo",
     "issueRuleViolation": "Paglabag sa patakaran o hangganan",
     "issueSpam": "Spam",
@@ -161,18 +193,21 @@
     "additionalNotesLabel": "Karagdagang Tala (Opsyonal)",
     "additionalNotesPlaceholder": "Magbigay ng anumang karagdagang konteksto...",
     "submitReport": "Ipadala ang Ulat",
-    "onWaitlist": "Nasa Waitlist",
+    "onWaitlist": "Nasa waitlist",
     "fullTryAnother": "Puno na. Sumubok ng ibang session",
     "joinWaitlist": "Sumali sa Waitlist",
     "join": "Sumali"
   },
   "myCirclesSection": {
-    "heading": "Aking Circle",
+    "heading": "Ang circle mo",
     "activeMember": "Aktibong Miyembro",
     "scheduleTBC": "Iskedyul: kukumpirmahin pa",
     "dayPlural": "Tuwing {{day}}",
     "joinSession": "Sumali sa Session",
-    "noLinkYet": "Wala pang link",
-    "leave": "Umalis"
+    "noLinkYet": "Hindi pa handa ang link",
+    "leave": "Umalis",
+    "nextSession": "Susunod na session: {{when}}",
+    "people_one": "{{count}} tao",
+    "people_other": "{{count}} tao"
   }
 }

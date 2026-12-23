@@ -95,7 +95,12 @@
       "social": "الناس"
     },
     "noMatch": "لا توجد مهارة مطابقة حتى الآن.",
-    "clearSearch": "مسح البحث"
+    "clearSearch": "مسح البحث",
+    "start": "البدء",
+    "progressOf": "{{count}} من {{total}}",
+    "minutes": "{{count}} دقيقة",
+    "learned": "تم تعلّمها",
+    "practiseToday": "تمرّن اليوم"
   },
   "toasts": {
     "practiceLoggedTitle": "تم تسجيل التمرين!",

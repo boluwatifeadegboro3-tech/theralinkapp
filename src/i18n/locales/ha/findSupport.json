@@ -48,6 +48,9 @@
         "psychologyTodayWorldwide": "Zaɓin yankuna na Birtaniya, Amurka, Kanada, Ostareliya, Ireland, da sauransu.",
         "findAHelpline": "Layukan tallafi na kyauta da na sirri a fiye da ƙasashe 130."
       }
-    }
+    },
+    "compactHeading": "Kundayen adireshi: {{place}}",
+    "opensNewTab": "(yana buɗewa a sabon shafi)",
+    "otherCountries": "Sauran ƙasashe"
   }
 }

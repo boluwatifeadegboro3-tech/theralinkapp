@@ -95,7 +95,12 @@
       "social": "Orang"
     },
     "noMatch": "Belum ada keterampilan yang cocok.",
-    "clearSearch": "Hapus pencarian"
+    "clearSearch": "Hapus pencarian",
+    "start": "Mulai",
+    "progressOf": "{{count}} dari {{total}}",
+    "minutes": "{{count}} mnt",
+    "learned": "Sudah dipelajari",
+    "practiseToday": "Latih hari ini"
   },
   "toasts": {
     "practiceLoggedTitle": "Latihan tercatat!",

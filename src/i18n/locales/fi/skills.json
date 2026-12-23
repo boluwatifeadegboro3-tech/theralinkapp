@@ -95,7 +95,12 @@
       "social": "Ihmiset"
     },
     "noMatch": "Hakuasi vastaavaa taitoa ei löytynyt.",
-    "clearSearch": "Tyhjennä haku"
+    "clearSearch": "Tyhjennä haku",
+    "start": "Aloitus",
+    "progressOf": "{{count}}/{{total}}",
+    "minutes": "{{count}} min",
+    "learned": "Opittu",
+    "practiseToday": "Harjoittele tänään"
   },
   "toasts": {
     "practiceLoggedTitle": "Harjoitus kirjattu!",

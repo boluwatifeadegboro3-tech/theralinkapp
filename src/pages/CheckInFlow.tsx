@@ -41,6 +41,7 @@ import { ShortCheckInOffer } from './check-in-flow/components/ShortCheckInOffer'
 import { BringToSessionButton } from '@/components/session/BringToSessionButton';
 import { isLowMoodForTopic } from '@/lib/sessionTopics';
 import { checkInFocusRows } from '@/lib/checkin/addToFocus';
+import { dateLanguage } from '@/lib/dateFormat';
 
 type Phase = 'chat' | 'closing' | 'scale' | 'result';
 type Concern = { id: string; label: string; evidence: string; covered: boolean };
@@ -1149,7 +1150,7 @@ export default function CheckInFlow() {
                   className="mt-6"
                   prompt={t('checkInFlow.bringToSession', 'Want to remember this for your next session?')}
                   source="check_in"
-                  text={`Hard day on ${new Date().toLocaleDateString(undefined, { weekday: 'long' })}, feeling ${wellbeing}/10`}
+                  text={`Hard day on ${new Date().toLocaleDateString(dateLanguage(), { weekday: 'long' })}, feeling ${wellbeing}/10`}
                 />
               )}
             </motion.div>

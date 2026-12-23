@@ -73,7 +73,7 @@
     "explainer": "Cirkels zijn live, door een moderator geleide groepssessies. Een getrainde moderator start en begeleidt elke bijeenkomst. Je ziet de deelnamelink zodra je lid bent.",
     "riskFlagNotice": "Toegang tot cirkels is tijdelijk beperkt. Bezoek de <link>pagina Hulp krijgen</link>.",
     "couldNotLoadCircles": "We konden de cirkels nu niet laden. Mogelijk haperde je verbinding of de onze.",
-    "noCirclesAvailable": "Er zijn momenteel geen kringen om bij aan te sluiten. Kom snel terug.",
+    "noCirclesAvailable": "Er zijn nu geen cirkels open. Er gaan regelmatig nieuwe open, dus kom snel nog eens kijken.",
     "tryAgain": "Probeer opnieuw",
     "allSessionsFull": "Alle sessies vol",
     "allCirclesFullNotice": "Alle cirkels voor dit onderwerp zitten momenteel vol. Meld je aan voor de wachtlijst om een melding te krijgen zodra er een plek vrijkomt of een nieuwe cirkel wordt gestart.",
@@ -110,7 +110,38 @@
       "inviteDeclinedDesc": "Je bent van de wachtlijst verwijderd.",
       "reportSubmittedTitle": "Melding verzonden",
       "reportSubmittedDesc": "Bedankt dat je helpt onze community veilig te houden."
-    }
+    },
+    "back": "Terug",
+    "heroA": "Je bent",
+    "heroB": "niet de enige.",
+    "heroSub": "Kleine groepen, begeleid door een getrainde moderator.",
+    "noneJoined": "Je zit nog niet in een cirkel.",
+    "howItWorks": "Hoe cirkels werken",
+    "how": [
+      {
+        "title": "Sluit je aan bij een cirkel",
+        "body": "Een kleine groep met een vergelijkbare ervaring."
+      },
+      {
+        "title": "Kom live samen",
+        "body": "Een moderator start en begeleidt elke sessie."
+      },
+      {
+        "title": "Deel alleen wat je wilt",
+        "body": "Luisteren is altijd genoeg."
+      }
+    ],
+    "yourCircle": "Jouw cirkel",
+    "findACircle": "Zoek een cirkel",
+    "topicFilter": "Onderwerpen",
+    "allTopics": "Alle",
+    "zoneYours": "Tijden staan in jouw tijdzone.",
+    "zoneOther": "Tijden staan in {{zone}}-tijd.",
+    "weekly": "Komt elke week samen",
+    "whatYouCover": "Wat aan bod komt",
+    "youreIn": "Je doet mee",
+    "tryAnotherTime": "Probeer een andere tijd",
+    "reportProblem": "Meld een probleem"
   },
   "communityRulesCard": {
     "title": "Community-regels",
@@ -121,7 +152,8 @@
       "Geen werving, spam of ronselen buiten het platform om.",
       "Houd je aan de sessieagenda's en tijdslimieten.",
       "Respecteer privacy. Deel geen persoonlijke gegevens."
-    ]
+    ],
+    "summary": "{{n}} regels waar elk lid mee instemt"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Sessieagenda: {{title}}",
@@ -140,13 +172,16 @@
     "remainingMinutes": "{{minutes}}m resterend"
   },
   "myCirclesSection": {
-    "heading": "Mijn cirkel",
+    "heading": "Jouw cirkel",
     "activeMember": "Actief lid",
     "scheduleTBC": "Schema nog te bepalen",
     "dayPlural": "{{day}}'en",
     "joinSession": "Deelnemen aan sessie",
-    "noLinkYet": "Nog geen link",
-    "leave": "Verlaten"
+    "noLinkYet": "Link nog niet klaar",
+    "leave": "Verlaten",
+    "nextSession": "Volgende sessie: {{when}}",
+    "people_one": "{{count}} persoon",
+    "people_other": "{{count}} personen"
   },
   "circleCard": {
     "full": "Vol",
@@ -162,13 +197,13 @@
     "selectIssueTypePlaceholder": "Selecteer type probleem",
     "issueHarassment": "Intimidatie",
     "issueInappropriateContent": "Ongepaste Inhoud",
-    "issueCrisisBehavior": "Crisisgedrag",
-    "issueRuleViolation": "Regelovertreding",
+    "issueCrisisBehavior": "Crisisgedrag / taal over zelfbeschadiging",
+    "issueRuleViolation": "Regel of grens overtreden",
     "issueOther": "Anders",
     "additionalNotesLabel": "Aanvullende Notities (Optioneel)",
     "additionalNotesPlaceholder": "Geef extra context...",
     "submitReport": "Melding Versturen",
-    "onWaitlist": "Op Wachtlijst",
+    "onWaitlist": "Op de wachtlijst",
     "fullTryAnother": "Vol. probeer een andere sessie",
     "joinWaitlist": "Aanmelden voor Wachtlijst",
     "join": "Deelnemen",

@@ -726,7 +726,7 @@
         "tools": {
           "phq9": {
             "title": "PHQ-9. Depression",
-            "description": "Checks low mood, tiredness and loss of interest over the last two weeks. Use it to see if heavy periods are lifting.",
+            "description": "Checks low mood, tiredness and loss of interest over the last two weeks. Use it to see if a hard spell is lifting.",
             "time": "2–3 min"
           },
           "gad7": {

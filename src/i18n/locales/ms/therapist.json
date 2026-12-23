@@ -87,7 +87,15 @@
     "footerDisclaimer": "Theralink tidak menyediakan sokongan krisis atau intervensi kecemasan. Direktori yang disenaraikan di atas mengekalkan piawaian pengesahan mereka sendiri. Kami tidak menerima liabiliti bagi ahli terapi yang ditemui melalui direktori luar.",
     "requiredField": "Wajib",
     "enterValidEmail": "Masukkan e-mel yang sah",
-    "back": "Kembali"
+    "back": "Kembali",
+    "titlePlain": "Cari ahli terapi",
+    "tryAgain": "Cuba lagi",
+    "getHelpNow": "Dapatkan bantuan sekarang",
+    "subtitlePlain": "Anda tidak perlu melalui ini seorang diri.",
+    "haveCode": "Ada kod daripada ahli terapi anda?",
+    "listCouldNotLoad": "Senarai tidak dapat dimuatkan. Periksa sambungan anda dan cuba lagi, atau gunakan direktori di bawah.",
+    "inCrisisShort": "Dalam krisis sekarang?",
+    "footerShort": "Direktori memeriksa ahli mereka sendiri. Theralink bukan perkhidmatan krisis."
   },
   "header": {
     "title": "Portal Ahli Terapi",
@@ -209,7 +217,16 @@
     "clientFallback": "Klien",
     "external": "Luar",
     "assignExercise": "Tugaskan latihan",
-    "lastCheckInAgo": "Membuat semakan {{time}}"
+    "lastCheckInAgo": "Membuat semakan {{time}}",
+    "filterNeedsAttention": "Perlukan perhatian",
+    "needsAttention": "perlukan perhatian",
+    "activeAgoLine": "Aktif {{time}}",
+    "connectedOn": "Berhubung pada {{date}}",
+    "connected": "Berhubung",
+    "activeAgo": "aktif {{time}}",
+    "openClientAria": "Buka {{name}}",
+    "openWorkspace": "Buka ruang kerja",
+    "filterQuiet": "Senyap"
   },
   "clientDetail": {
     "openWorkspace": "Ruang Kerja",
@@ -262,7 +279,8 @@
       "checkins": "Semakan",
       "assignments": "Tugasan",
       "notes": "Nota Sesi",
-      "progress": "Kemajuan"
+      "progress": "Kemajuan",
+      "beforeSession": "Sebelum sesi seterusnya"
     },
     "theraNoticed": "Thera perasan",
     "theraNoticedDesc": "Corak terkini yang dikesan daripada aktiviti klien ini.",
@@ -314,12 +332,29 @@
         "medications": "Ubat-ubatan semasa",
         "safety": "Pertimbangan keselamatan",
         "goals": "Matlamat terapi"
-      }
+      },
+      "age": "Umur",
+      "notAnswered": "Tidak dijawab"
     },
     "notesAndPlan": "Ruang Kerja",
     "panel": {
-      "assignExercise": "Tugaskan latihan"
-    }
+      "assignExercise": "Tugaskan latihan",
+      "more": "Lagi",
+      "nextSession": "Sesi seterusnya",
+      "copingPlan": "Pelan daya tindak",
+      "exercisesDone": "{{done}} daripada {{total}} selesai",
+      "lastCheckIn": "Semakan terakhir {{ago}}",
+      "noSession": "Tiada tempahan",
+      "exercises": "Latihan",
+      "noExercises": "Belum ada dihantar",
+      "exercisesDue": "{{done}} daripada {{total}} selesai · seterusnya perlu siap {{day}}",
+      "copingWritten": "Sudah ditulis",
+      "copingNotYet": "Belum ditulis",
+      "openWorkspace": "Buka ruang kerja penuh",
+      "workspaceHint": "Pengambilan, nota, semakan dan bayaran ada dalam ruang kerja."
+    },
+    "flagsMissing": "Bendera keselamatan tidak dapat dimuatkan. Jangan anggap ini bermakna semuanya selamat.",
+    "detailsMissing": "Sesetengah maklumat klien ini tidak dapat dimuatkan, mungkin termasuk bendera keselamatan. Jangan anggap halaman ini bermakna semuanya selamat."
   },
   "invitationsPage": {
     "pageTitle": "Jemputan saya · Theralink",
@@ -340,7 +375,16 @@
       "cancelled": "Dibatalkan"
     },
     "back": "Kembali",
-    "kicker": "Ahli terapi anda"
+    "kicker": "Ahli terapi anda",
+    "title": "Jemputan",
+    "sentTo": "Dihantar kepada {{email}}",
+    "waiting": "Menunggu anda",
+    "earlier": "Terdahulu",
+    "sentShort": "Dihantar {{time}}",
+    "openFor_one": "Terbuka untuk {{count}} hari lagi",
+    "openFor_other": "Terbuka untuk {{count}} hari lagi",
+    "reviewInvitation": "Semak jemputan",
+    "privacyNote": "Tiada apa-apa dikongsi sehingga anda menerima. Catatan terdahulu kekal peribadi."
   },
   "invitationPage": {
     "pageTitle": "Jemputan ahli terapi · Theralink",
@@ -359,8 +403,8 @@
     "alreadyDeclinedBody": "Jika anda berubah fikiran, minta <1>{{name}}</1> menghantar jemputan baharu.",
     "cancelledTitle": "Jemputan ini telah dibatalkan",
     "cancelledBody": "Ahli terapi telah membatalkan jemputan sebelum ia diterima.",
-    "signInPrompt": "Log masuk atau cipta akaun Theralink percuma dengan <1>{{email}}</1> untuk menerima.",
-    "signInPromptNoEmail": "Log masuk atau cipta akaun Theralink percuma untuk menerima.",
+    "signInPrompt": "Baharu di Theralink? Cipta akaun percuma anda dengan <1>{{email}}</1>. Anda menjawab beberapa soalan ringkas dan akan dihubungkan sebaik sahaja akaun anda dicipta. Sudah berdaftar? Log masuk dengan alamat itu dan terima.",
+    "signInPromptNoEmail": "Cipta akaun percuma anda atau log masuk, kemudian semak dan terima jemputan ini.",
     "createAccountOrSignIn": "Cipta akaun atau log masuk",
     "senderViewSentTo": "Ini ialah jemputan yang anda hantar kepada",
     "senderViewAwaiting": "Menunggu jawapan mereka",
@@ -394,7 +438,11 @@
     "errorUnauthenticated": "Sila log masuk untuk menerima jemputan ini.",
     "connectedToastTitle": "Berhubung",
     "connectedToastDescription": "Anda kini berhubung dengan ahli terapi anda.",
-    "yourTherapistLower": "ahli terapi anda"
+    "yourTherapistLower": "ahli terapi anda",
+    "back": "Kembali",
+    "signIn": "Log masuk",
+    "openDashboard": "Buka Theralink",
+    "signUp": "Daftar"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "Seorang klien",
@@ -411,7 +459,7 @@
     "notNow": "Bukan sekarang",
     "connectedToastTitle": "Berhubung",
     "connectedToastDescription": "Mereka kini muncul dalam senarai klien anda.",
-    "errorNotVerifiedTherapist": "Akaun anda belum lagi akaun ahli terapi yang diluluskan. Sebaik sahaja permohonan anda diluluskan, anda boleh menerima jemputan ini.",
+    "errorNotVerifiedTherapist": "Kami telah menyimpan jemputan ini untuk anda. Sebaik sahaja permohonan ahli terapi anda diluluskan, anda akan dihubungkan dengan klien ini secara automatik.",
     "errorNotFound": "Kami tidak dapat menemui jemputan itu. Minta klien anda menghantar yang baharu.",
     "errorGeneric": "Jemputan itu tidak lagi aktif. Minta klien anda menghantar yang baharu."
   },
@@ -466,7 +514,7 @@
     "deselectAll": "Nyahpilih semua",
     "noActiveClients": "Tiada klien aktif.",
     "clientFallback": "Klien",
-    "assignmentType": "Jenis Tugasan",
+    "assignmentType": "Apa yang hendak dikongsi",
     "selectTypePlaceholder": "Pilih jenis",
     "typeTrack": "Laluan",
     "typeModule": "Modul",
@@ -482,10 +530,37 @@
     "titleLabel": "Tajuk",
     "titlePlaceholder": "Tajuk tugasan",
     "instructionsLabel": "Arahan (pilihan)",
-    "instructionsPlaceholder": "Tambah sebarang arahan khusus untuk klien anda...",
+    "instructionsPlaceholder": "Apa-apa yang anda mahu mereka tahu atau buat",
     "dueDateOptional": "Tarikh Akhir (pilihan)",
     "cancel": "Batal",
-    "creating": "Sedang mencipta…"
+    "creating": "Sedang mencipta…",
+    "previewDue": "Perlu siap {{date}}",
+    "edit": "Edit",
+    "send": "Hantar",
+    "shareTitleNone": "Kongsi sesuatu",
+    "shareTitleNamed": "Kongsi dengan {{names}}",
+    "shareDescription": "Latihan, bacaan, pautan atau apa-apa dengan kata-kata anda sendiri. Mereka dimaklumkan serta-merta dan diingatkan sebelum tarikh akhir.",
+    "reviewIntroNamed": "Inilah yang akan dilihat oleh {{names}}. Tiada apa-apa dihantar sehingga anda menekan Hantar.",
+    "previewFrom": "Daripada ahli terapi anda",
+    "previewRead": "Bacaan · {{minutes}} min",
+    "openToCheck": "Bukanya untuk melihat dengan tepat apa yang akan mereka lakukan",
+    "previewRecipients": "Dihantar kepada",
+    "whoGetsIt": "Siapa yang menerimanya",
+    "typeTool": "Latihan Kit Alat",
+    "typeMoment": "Detik Saat Ini",
+    "typeAssessment": "Soal selidik pemeriksaan",
+    "typeLibraryGuide": "Bacaan Perpustakaan",
+    "typeExternalLink": "Pautan luar (video, artikel, podcast)",
+    "chooseTool": "Pilih latihan",
+    "chooseItemPlaceholder": "Pilih satu",
+    "chooseItem": "Pilih apa yang hendak ditugaskan",
+    "linkLabel": "Pautan web",
+    "linkOptionalLabel": "Tambah pautan web (pilihan)",
+    "linkInvalid": "Masukkan alamat web penuh, seperti https://example.com",
+    "dueReminderHint": "Dengan tarikh akhir, klien anda menerima satu peringatan sehari sebelumnya.",
+    "preview": "Pratonton",
+    "sentToNames": "Dihantar kepada {{names}}",
+    "sentWhere": "Ia dipaparkan dalam Pelan penjagaan mereka."
   },
   "sessionNotes": {
     "title": "Nota Sesi",
@@ -552,7 +627,40 @@
       "description": "Nota tentang {{name}} ini ditandakan sebagai Sesi Krisis. Anda juga boleh membangkitkan bendera risiko supaya ia disemak bersama amaran risiko mereka yang lain — atau hanya simpan nota seperti yang dilabelkan.",
       "notNow": "Simpan nota sahaja",
       "flagConcern": "Benderakan kebimbangan"
-    }
+    },
+    "typeShort": "Jenis",
+    "noteCount_one": "{{count}} nota",
+    "noteCount_other": "{{count}} nota",
+    "itemsCount_one": "{{count}} ditambah",
+    "itemsCount_other": "{{count}} ditambah",
+    "todayLead": "Hari ini:",
+    "soap": {
+      "s": "Apa yang mereka katakan",
+      "sHint": "Kata-kata mereka, bagaimana minggu itu terasa…",
+      "o": "Apa yang anda perhatikan",
+      "oHint": "Penampilan, afek, penglibatan…",
+      "a": "Penilaian anda",
+      "aHint": "Kemajuan, risiko, formulasi…",
+      "p": "Pelan",
+      "pHint": "Langkah seterusnya, intervensi…",
+      "aShort": "Penilaian"
+    },
+    "todayTail": "nota",
+    "drafting": "Merangka…",
+    "redraft": "Rangka semula dengan AI",
+    "draftWithAi": "Rangka dengan AI",
+    "draftHint": "Dirangka daripada semakan dan matlamat mereka. Edit sebelum menyimpan.",
+    "dateShort": "Tarikh",
+    "freeText": "Teks bebas",
+    "themesShort": "Tema",
+    "addShort": "+ Tambah",
+    "practiceFor": "Amalan untuk {{name}}",
+    "removeItemAria": "Buang {{item}}",
+    "focusNextTime": "Fokus kali depan",
+    "saveNote": "Simpan nota",
+    "pastLead": "Nota",
+    "pastTail": "terdahulu",
+    "practiceHeading": "Amalan untuk klien"
   },
   "sessionPrep": {
     "title": "Persediaan Sesi AI",
@@ -590,7 +698,12 @@
       "areasOfConcern": "Bidang Kebimbangan",
       "notes": "Nota",
       "generalSummary": "Ringkasan Umum"
-    }
+    },
+    "kicker": "Taklimat AI · 7 hari terakhir",
+    "descriptionShort": "Bacaan pendek sebelum anda bertemu.",
+    "titleBeforeSession": "Sebelum sesi",
+    "generateBtnPrepare": "Sediakan taklimat",
+    "sourceNote": "Ditulis dengan AI daripada apa yang klien anda kongsi dan apa yang anda rekodkan. Ia tidak pernah mendiagnosis; semak dengan nota anda sendiri."
   },
   "insights": {
     "title": "Cerapan Klien",
@@ -607,7 +720,7 @@
     "commonTags": "Tag Emosi Paling Biasa",
     "recurringFeelings": "Perasaan berulang yang direkodkan oleh klien ini",
     "recentCheckIns": "Semakan Terkini",
-    "noCheckInData": "Belum ada data semakan.",
+    "noCheckInData": "Belum ada semakan",
     "mood": "Mood",
     "stress": "Tekanan",
     "generateReport": "Laporan Bulanan",
@@ -655,7 +768,11 @@
       "noteOnly": "Nota bertulis",
       "stress": "Tekanan {{n}}",
       "sleep": "Tidur {{n}}/5",
-      "energy": "Tenaga {{n}}/5"
+      "energy": "Tenaga {{n}}/5",
+      "pastFlags": "Bendera keselamatan lalu",
+      "kicker": "Sejak sesi lepas · baca sahaja",
+      "safetyTitle": "Bendera keselamatan",
+      "aboutTitle": "Tentang {{name}}"
     },
     "tabs": {
       "notes": "Nota Sesi",
@@ -664,7 +781,14 @@
       "sessions": "Sesi Video",
       "availability": "Ketersediaan",
       "prep": "Persediaan Sesi",
-      "activity": "Aktiviti"
+      "activity": "Aktiviti",
+      "nextSession": "Sesi seterusnya",
+      "sharedShort": "Dikongsi",
+      "notesShort": "Nota",
+      "nextShort": "Seterusnya",
+      "planShort": "Pelan",
+      "payments": "Pembayaran",
+      "payShort": "Bayar"
     },
     "goals": {
       "title": "Matlamat Rawatan",
@@ -675,7 +799,7 @@
       "done": "Selesai"
     },
     "milestones": {
-      "title": "Pencapaian Penting Terapi",
+      "title": "Pencapaian",
       "placeholder": "Rekod pencapaian penting yang dicapai...",
       "addAria": "Tambah pencapaian penting",
       "noMilestones": "Belum ada pencapaian penting direkodkan.",
@@ -686,7 +810,10 @@
       "description": "Nota peribadi tentang corak, tingkah laku dan pemerhatian kemajuan. Tidak dikongsi dengan klien.",
       "placeholder": "Rekod pemerhatian klinikal peribadi anda di sini...",
       "save": "Simpan Pemerhatian",
-      "saved": "Pemerhatian disimpan."
+      "saved": "Pemerhatian disimpan.",
+      "titlePrivate": "Nota peribadi",
+      "descriptionShort": "Hanya anda boleh melihatnya.",
+      "saveShort": "Simpan nota"
     },
     "sessions": {
       "title": "Sesi untuk {{name}}",
@@ -704,8 +831,31 @@
     "schedule": "Jadualkan",
     "more": "Lagi",
     "sections": {
-      "copingPlanHint": "Untuk detik-detik yang lebih sukar"
-    }
+      "copingPlanHint": "Untuk detik-detik yang lebih sukar",
+      "copingPlan": "Pelan daya tindak",
+      "youShared": "Anda berkongsi",
+      "paymentsFrom": "Pembayaran daripada {{name}}"
+    },
+    "message": "Mesej",
+    "newCount": "{{count}} baharu",
+    "intake": {
+      "title": "Tentang {{name}}",
+      "none": "Belum ada borang pengambilan",
+      "notAnswered": "Tidak dijawab"
+    },
+    "bookAnother": "Tempah satu lagi sesi",
+    "joinNow": "Sertai video",
+    "book": "Tempah",
+    "shareSomething": "Kongsi sesuatu",
+    "nextSessionLine": "Sesi seterusnya {{when}}",
+    "thisPerson": "orang ini",
+    "breadcrumbAria": "Jejak navigasi",
+    "privateLine": "Peribadi untuk anda",
+    "suggestResource": "Cadangkan sumber",
+    "sinceLine": "Sejak {{month}}",
+    "noSessionLine": "Tiada sesi ditempah",
+    "share": "Kongsi",
+    "sectionsAria": "Bahagian ruang kerja"
   },
   "availability": {
     "title": "Ketersediaan Mingguan",
@@ -862,7 +1012,8 @@
     "proposedOn": "Dicadangkan pada",
     "acceptErrorNotFound": "Cadangan ini tidak lagi wujud.",
     "acceptErrorAlreadyHandled": "Cadangan ini telah pun dijawab.",
-    "acceptErrorExpired": "Cadangan ini telah tamat tempoh. Minta ahli terapi anda menghantar masa baharu."
+    "acceptErrorExpired": "Cadangan ini telah tamat tempoh. Minta ahli terapi anda menghantar masa baharu.",
+    "cancellationPolicy": "Pembatalan percuma sehingga 24 jam sebelumnya. Pembatalan lewat atau sesi yang terlepas tidak dibayar balik. Jika ahli terapi anda membatalkan, anda menerima bayaran balik penuh."
   },
   "verification": {
     "title": "Status Pengesahan",
@@ -880,11 +1031,20 @@
     "emailPlaceholder": "client@example.com",
     "emailHint": "Wajib. Inilah cara kami menghubungi mereka.",
     "noteLabel": "Nota ringkas (pilihan)",
-    "notePlaceholder": "Satu baris yang akan mereka lihat dalam jemputan.",
+    "notePlaceholder": "Nota ringkas yang akan mereka lihat secara peribadi di dalam Theralink.",
     "shareLinkLabel": "Atau kongsi pautan jemputan anda",
     "cancel": "Batal",
     "sending": "Menghantar…",
-    "sendInvitation": "Hantar jemputan"
+    "sendInvitation": "Hantar jemputan",
+    "nameShort": "Nama",
+    "emailShort": "E-mel",
+    "titleEmail": "Jemput melalui e-mel",
+    "descriptionShort": "Mereka akan menerima jemputan peribadi daripada anda.",
+    "limitShort": "Pelan anda sudah penuh.",
+    "upgrade": "Naik taraf",
+    "noteShort": "Nota",
+    "addNote": "Tambah nota ringkas",
+    "freeLine": "Berhubung adalah percuma untuk mereka. Sesi dibayar berasingan."
   },
   "betweenSessionActivity": {
     "statAssigned": "Ditugaskan",
@@ -894,11 +1054,18 @@
     "heading": "Aktiviti Antara Sesi",
     "subheading": "Jejaki renungan, tugasan dan penglibatan merentasi beban kes anda.",
     "recentAssignments": "Tugasan Terkini",
-    "noAssignments": "Belum ada tugasan.",
+    "noAssignments": "Belum ada apa-apa dikongsi.",
     "clientFallback": "Klien",
     "status": {
-      "done": "Selesai"
-    }
+      "done": "Selesai",
+      "overdue": "Lewat",
+      "started": "Sudah dimulakan",
+      "notStarted": "Belum dimulakan"
+    },
+    "review": "Semakan",
+    "historyTitle": "Sejarah semua yang anda hantar",
+    "sentOn": "Dihantar {{date}}",
+    "reviewAria": "Semak apa yang anda hantar: {{title}}"
   },
   "boundariesCard": {
     "heading": "Batasan & model antara sesi",
@@ -955,7 +1122,31 @@
       "from": "Dari",
       "to": "Hingga",
       "timezoneNote": "Berdasarkan zon waktu anda ({{timezone}})."
-    }
+    },
+    "short": {
+      "weekly": "Mingguan",
+      "reflectionOnly": "Renungan sahaja",
+      "reflectionOnlyDesc": "Saya menyemak hanya apa yang timbul dalam sesi kita.",
+      "reviewsSummaries": "Ringkasan sebelum temu janji",
+      "reviewsSummariesDesc": "Saya membaca taklimat sebelum setiap sesi, bukan setiap catatan.",
+      "occasional": "Semakan sekali-sekala",
+      "occasionalDesc": "Saya mungkin melihat catatan yang dikongsi antara sesi.",
+      "perClient": "Tentukan bagi setiap klien",
+      "perClientDesc": "Saya persetujui perkara ini dengan setiap klien.",
+      "beforeAppointments": "Sebelum temu janji",
+      "onDemand": "Apabila saya pilih",
+      "never": "Tidak pernah"
+    },
+    "saveChanges": "Simpan perubahan",
+    "sections": {
+      "messages": "Mesej daripada klien",
+      "model": "Cara anda bekerja antara sesi",
+      "cadence": "Kekerapan anda menyemak",
+      "preview": "Apa yang klien anda lihat"
+    },
+    "previewKicker": "Pada profil anda dan dalam sembang",
+    "previewQuiet": "Mesej dijeda dari {{from}} hingga {{to}}.",
+    "previewHelp": "Dalam kecemasan, gunakan Dapatkan bantuan sekarang."
   },
   "caseloadHealth": {
     "heading": "Kesihatan Beban Kes",
@@ -1028,7 +1219,9 @@
     "theirNote": "Nota mereka",
     "decline": "Tolak",
     "accept": "Terima",
-    "statusLabel": "Status: {{status}}"
+    "statusLabel": "Status: {{status}}",
+    "nameLabel": "Nama",
+    "countryLabel": "Negara"
   },
   "clientTimeline": {
     "title": "Garis Masa Klien",
@@ -1052,7 +1245,12 @@
     "chatAria": "Bersembang dengan {{name}}",
     "showLess": "Tunjukkan kurang",
     "tagLowEngagement": "Penglibatan rendah",
-    "noCheckInsYet": "Belum ada data semakan."
+    "noCheckInsYet": "Belum ada data semakan.",
+    "tagSafety": "Bendera keselamatan",
+    "headingShort1": "Perlukan",
+    "headingShort2": "perhatian",
+    "lastActiveLine": "Terakhir aktif {{time}}",
+    "openAria": "Buka {{name}}"
   },
   "credentialReverificationBanner": {
     "title": "Kelayakan sedang disahkan semula",
@@ -1106,7 +1304,7 @@
   },
   "perClientMessagingToggle": {
     "title": "Benarkan pemesejan antara sesi",
-    "description": "Mengatasi tetapan global anda untuk klien ini sahaja. Amaran krisis masih akan diterima.",
+    "description": "Mengatasi tetapan biasa anda untuk orang ini sahaja. Amaran krisis tetap akan sampai.",
     "updateError": "Tidak dapat mengemas kini",
     "disabledTitle": "Pemesejan dilumpuhkan untuk klien ini",
     "disabledDesc": "Klien ini akan melihat notis bahawa anda berkomunikasi dalam sesi sahaja.",
@@ -1160,7 +1358,13 @@
       "Kha",
       "Jum",
       "Sab"
-    ]
+    ],
+    "suppressShort": "Jeda semua pemberitahuan",
+    "suppressDescShort": "Tiada push atau e-mel. Isyarat dipaparkan apabila anda membuka Theralink.",
+    "safetyShort": "Bendera keselamatan sentiasa sampai kepada saya",
+    "safetyDescShort": "Disyorkan.",
+    "addWindow": "Tambah tetingkap ketersediaan",
+    "savesInstantly": "Ini disimpan serta-merta."
   },
   "riskFlagClientCard": {
     "clientFallback": "Klien",
@@ -1232,7 +1436,24 @@
     "cancelSession": "Batalkan sesi",
     "message": "Mesej",
     "copyLink": "Salin pautan",
-    "cancelProposal": "Batalkan cadangan"
+    "cancelProposal": "Batalkan cadangan",
+    "peopleTab": "Orang",
+    "age": "Umur",
+    "waitingForYou": "Menunggu anda",
+    "sessionsTab": "Sesi",
+    "new": "Baharu",
+    "freeIntro": "Pengenalan percuma",
+    "declinedRefunded": "Klien anda telah dibayar balik sepenuhnya.",
+    "timeTakenDesc": "Klien anda telah dibayar balik sepenuhnya.",
+    "declinedRefundFailed": "Bayaran balik tidak berjaya. Bayar balik dari Pengebilan, Pembayaran.",
+    "timeTakenTitle": "Masa itu tidak lagi kosong",
+    "youInvited": "Anda menjemput",
+    "youOffered": "Masa yang anda tawarkan",
+    "sentAgo": "Dihantar {{when}}",
+    "wantsToWork": "Mahu bekerja dengan anda",
+    "statusWaiting": "Menunggu",
+    "lookingFor": "Mencari bantuan untuk",
+    "readIntake": "Baca pengambilan"
   },
   "sessionSnapshotStrip": {
     "avgMood": "Purata Mood",
@@ -1344,7 +1565,7 @@
     "anonymous": "Tanpa nama"
   },
   "therapistDiscoveryPanel": {
-    "searchPlaceholder": "Cari mengikut nama, isu, jenis terapi atau bahasa…",
+    "searchPlaceholder": "Cari mengikut nama atau apa yang anda perlukan",
     "searchAriaLabel": "Cari ahli terapi",
     "locationAriaLabel": "Lokasi",
     "anywhereWorldwide": "Di mana-mana di seluruh dunia",
@@ -1370,7 +1591,10 @@
       "relationships": "Hubungan",
       "grief": "Kedukaan",
       "stressBurnout": "Tekanan & keletihan melampau"
-    }
+    },
+    "onlineChip": "Dalam talian",
+    "where": "Di mana",
+    "noMatchesShort": "Belum ada yang menerima klien baharu. Cuba direktori di bawah."
   },
   "therapistBottomNav": {
     "items": {
@@ -1398,7 +1622,14 @@
     "heading": "Tambah klien pertama anda untuk melihat <1>Theralink</1> berfungsi.",
     "subtitle": "Papan pemuka anda terisi sebaik sahaja klien membuat semakan. Satu langkah.",
     "addFirstClient": "Tambah klien pertama anda",
-    "browseAnyway": "Semak imbas konsol juga"
+    "browseAnyway": "Semak imbas konsol juga",
+    "headingShort": "Tambah klien pertama anda",
+    "subtitleShort": "Papan pemuka anda akan terisi dari situ.",
+    "addClient": "Tambah klien",
+    "exampleTitle": "Berlatih dengan klien contoh",
+    "exampleHint": "Tiada e-mel dihantar",
+    "addExample": "Tambah klien contoh",
+    "browseConsole": "Layari konsol"
   },
   "therapistFeatureGate": {
     "tiers": {
@@ -1413,12 +1644,13 @@
     "upgradeBody": "Anda menggunakan pelan <strong>{{current}}</strong>. Naik taraf ke <strong>{{target}}</strong> untuk membuka ciri ini."
   },
   "therapistInsightsView": {
-    "title": "Cerapan Thera",
+    "title": "Cerapan",
     "subtitle": "Isyarat yang dikesan oleh Thera merentasi beban kes aktif anda. Failkan mana-mana sebagai nota peribadi dengan satu ketikan.",
     "filters": {
       "all": "Semua",
-      "high": "Keutamaan tinggi",
-      "unread": "Belum diambil tindakan"
+      "high": "Perlukan perhatian",
+      "unread": "Belum diambil tindakan",
+      "well": "Berjalan baik"
     },
     "loading": "Memuatkan…",
     "insightCount_one": "{{count}} cerapan",
@@ -1437,7 +1669,17 @@
     "dismissFailedTitle": "Tidak dapat menolak",
     "filing": "Sedang memfailkan…",
     "applyAsNote": "Gunakan sebagai nota",
-    "dismissAria": "Tolak cerapan"
+    "dismissAria": "Tolak cerapan",
+    "saved": "Disimpan",
+    "retry": "Cuba lagi",
+    "sectionWell": "Berjalan baik",
+    "loadFailed": "Cerapan tidak dapat dimuatkan. Sila cuba lagi.",
+    "filterAria": "Papar",
+    "sectionAttention": "Perlukan perhatian",
+    "emptyShort": "Tiada apa yang menonjol buat masa ini.",
+    "open": "Buka",
+    "openClientAria": "Buka klien {{name}}",
+    "saveAsNote": "Simpan sebagai nota"
   },
   "therapistInviteLinkCard": {
     "loadFailedTitle": "Tidak dapat memuatkan pautan jemputan anda",
@@ -1459,7 +1701,12 @@
     "share": "Kongsi",
     "generateNewLink": "Jana pautan baharu",
     "toggleAria": "Togol pautan jemputan",
-    "cardTitle": "Pautan jemputan klien anda"
+    "cardTitle": "Pautan jemputan klien anda",
+    "copy": "Salin",
+    "bodyShort": "Sesiapa yang membukanya akan berhubung dengan anda.",
+    "orCode": "Atau berikan mereka kod",
+    "shareLink": "Kongsi pautan",
+    "makeNewLink": "Buat pautan baharu"
   },
   "therapistLayout": {
     "clientDashboardAria": "Buka papan pemuka klien",
@@ -1475,7 +1722,22 @@
     "defaultClientName": "Klien",
     "noMessagesYet": "Belum ada mesej",
     "backAria": "Kembali ke perbualan",
-    "selectConversation": "Pilih perbualan untuk melihat mesej."
+    "selectConversation": "Pilih perbualan untuk melihat mesej.",
+    "all": "Semua",
+    "unread": "Belum dibaca",
+    "yesterday": "Semalam",
+    "filterLabel": "Papar",
+    "waitingOnYou": "Menunggu anda · {{count}}",
+    "upToDate": "Terkini",
+    "waiting": "Menunggu {{time}}",
+    "question": "Soalan · {{time}}",
+    "you": "Anda: ",
+    "sayHello": "Belum ada mesej · Ucapkan hai",
+    "searchLabel": "Cari klien atau mesej",
+    "loadFailed": "Mesej baharu tidak dapat dimuatkan. Mungkin ada yang sedang menunggu balasan.",
+    "noMatches": "Tiada perbualan yang sepadan.",
+    "nextSession": "Sesi seterusnya {{when}}",
+    "workspace": "Ruang kerja"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1494,7 +1756,10 @@
     "emptyTitle": "Tiada yang baharu",
     "emptyDesc": "Isyarat klien dan kemas kini platform dipaparkan di sini.",
     "markRead": "Tandakan dibaca",
-    "dismiss": "Tolak"
+    "dismiss": "Tolak",
+    "newCount": "{{count}} baharu",
+    "caughtUpShort": "Semua sudah dilihat",
+    "settings": "Tetapan"
   },
   "therapistProfileView": {
     "title": "Profil profesional",
@@ -1657,12 +1922,43 @@
       "playful": "Ceria"
     },
     "accepting": "Menerima klien baharu",
-    "notAccepting": "Tidak menerima klien baharu"
+    "notAccepting": "Tidak menerima klien baharu",
+    "groups": {
+      "clientsSee": "Apa yang klien lihat",
+      "sessions": "Sesi",
+      "account": "Akaun"
+    },
+    "summaries": {
+      "availability": "Masa mingguan anda untuk sesi",
+      "delete": "Buang profil dan akaun anda"
+    },
+    "billingRow": "Pengebilan dan pelan",
+    "clientView": "Paparan klien",
+    "strength": "Kekuatan profil",
+    "strengthHint": "Tambah {{items}} supaya klien boleh memilih dengan yakin.",
+    "strengthDone": "Profil anda sudah lengkap.",
+    "and": " dan ",
+    "missing": "Ada yang kurang",
+    "need": {
+      "photo": "gambar",
+      "bio": "biodata ringkas",
+      "clinical": "cara anda bekerja",
+      "fit": "siapa yang anda bantu",
+      "fees": "yuran anda",
+      "formats": "format sesi anda",
+      "credentials": "latihan anda"
+    },
+    "billingSummary_one": "{{count}} klien aktif · pelan, invois dan superbil",
+    "billingSummary_other": "{{count}} klien aktif · pelan, invois dan superbil",
+    "yearsShort_one": "{{count}} tahun",
+    "yearsShort_other": "{{count}} tahun"
   },
   "therapistRequestsView": {
-    "title": "Permintaan yang memerlukan jawapan",
+    "title": "Permintaan",
     "subtitle": "Satu peti masuk untuk setiap permintaan sambungan dan sesi. Diterima atau dihantar.",
-    "addClient": "Tambah klien"
+    "addClient": "Tambah klien",
+    "waitingCount": "{{count}} menunggu anda",
+    "nothingWaiting": "Tiada yang menunggu sekarang"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1687,7 +1983,15 @@
     "markComplete": "Tandakan selesai",
     "completeAndAddNotes": "Selesai & tambah nota",
     "markNoShow": "Tidak hadir",
-    "markedNoShowTitle": "Sesi ditandakan sebagai tidak hadir"
+    "markedNoShowTitle": "Sesi ditandakan sebagai tidak hadir",
+    "today": "Hari ini",
+    "tomorrow": "Esok",
+    "yesterday": "Semalam",
+    "headerToday": "{{count}} hari ini · seterusnya {{when}}",
+    "headerNext": "Seterusnya {{when}}",
+    "headerNone": "Belum ada tempahan",
+    "availability": "Ketersediaan",
+    "tabsLabel": "Sesi yang mana"
   },
   "therapistSettingsView": {
     "title": "Tetapan",
@@ -1703,7 +2007,8 @@
       "tour": "Lawatan produk",
       "support": "Bantuan dan sokongan",
       "bug": "Laporkan pepijat",
-      "danger": "Zon bahaya"
+      "danger": "Zon bahaya",
+      "integrationsLong": "Kalendar dan pembayaran"
     },
     "availabilityDesc": "Tetapkan masa anda tersedia untuk sesi baharu daripada profil anda.",
     "manageAvailabilityInProfile": "Urus ketersediaan dalam Profil",
@@ -1721,12 +2026,29 @@
     "saveFailedDesc": "Gagal menyimpan profil.",
     "savedTitle": "Disimpan",
     "savedDesc": "Profil berjaya dikemas kini.",
-    "deleteAccount": "Padam akaun"
+    "deleteAccount": "Padam akaun",
+    "subtitleShort": "Jadikan konsol berfungsi mengikut cara anda.",
+    "valueOn": "Hidup",
+    "valueOff": "Mati",
+    "groups": {
+      "practice": "Amalan anda",
+      "app": "Aplikasi",
+      "privacy": "Privasi dan keselamatan",
+      "help": "Bantuan"
+    },
+    "messagingIntro": "Cara klien boleh menghubungi anda, dan apa yang boleh mereka jangkakan.",
+    "allowMessagingShort": "Benarkan mesej antara sesi",
+    "allowMessagingDescShort": "Amaran bahasa krisis sentiasa sampai kepada anda. Suis ini disimpan serta-merta.",
+    "yourNotifications": "Pemberitahuan anda"
   },
   "therapistSidebar": {
     "groups": {
       "main": "Utama",
-      "manage": "Urus"
+      "manage": "Urus",
+      "today": "Hari ini",
+      "insights": "Cerapan",
+      "yourPractice": "Amalan anda",
+      "clientWork": "Klien"
     },
     "items": {
       "dashboard": "Papan Pemuka",
@@ -1774,7 +2096,24 @@
     "getStarted": "Mulakan",
     "pro": "Pro",
     "proDesc": "Tiada had klien",
-    "bestValue": "Nilai Terbaik"
+    "bestValue": "Nilai Terbaik",
+    "yourPlan": "Pelan anda",
+    "freeLimit": "Sehingga 3 klien",
+    "starterLimit": "Sehingga 10 klien",
+    "pilotUntil": "Percuma sebagai sebahagian daripada program perintis Theralink sehingga {{date}}. Anda tidak akan dikenakan bayaran.",
+    "perMonth": "/bln",
+    "perYear": "/thn",
+    "clientsUnlimited": "{{current}} klien · tiada had",
+    "clientsOf": "{{current}} daripada {{limit}} klien",
+    "nearLimitShort": "Anda hampir mencapai had klien anda.",
+    "billingPeriod": "Tempoh pengebilan",
+    "annualSave": "Tahunan · jimat 30%",
+    "comparePlans": "Bandingkan pelan",
+    "bestValueShort": "Nilai terbaik",
+    "current": "Semasa",
+    "chooseAria": "Pilih {{plan}}",
+    "choose": "Pilih",
+    "everyPlan": "Setiap pelan termasuk papan pemuka penuh, alat, penjejakan kemajuan dan persediaan sesi AI. Pro juga membolehkan anda menyertai program moderator berbayar."
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "Had Klien Dicapai",
@@ -1808,8 +2147,8 @@
       "afternoon": "Selamat petang",
       "evening": "Selamat malam"
     },
-    "demoBanner": "Anda sedang meneroka dengan beberapa klien contoh.",
-    "removeDemoClients": "Alih keluar klien demo",
+    "demoBanner": "Anda mempunyai klien contoh. Ia rekaan dan tidak pernah dihantar e-mel.",
+    "removeDemoClients": "Buang klien contoh",
     "removingDemoClients": "Sedang mengalih keluar…",
     "requestWaiting_one": "{{count}} permintaan klien menunggu jawapan anda",
     "requestWaiting_other": "{{count}} permintaan klien menunggu jawapan anda",
@@ -1872,7 +2211,36 @@
     "openWorkspaceDesc": "Nota sesi, agenda, kerja rumah dan alat klinikal di satu tempat.",
     "defaultClientName": "Klien",
     "moodLabel": "Mood",
-    "stressLabel": "Tekanan"
+    "stressLabel": "Tekanan",
+    "unreadSr": "belum dibaca",
+    "review": "Semakan",
+    "clientView": "Paparan klien",
+    "quick.clients": "Klien",
+    "readBrief": "Baca taklimat",
+    "joinVideo": "Sertai video",
+    "quick.messages": "Mesej",
+    "quick.book": "Tempah",
+    "todayWord": "Hari ini:",
+    "sessionsWord": "sesi",
+    "allSessions": "Semua sesi",
+    "nextSessionLine": "Seterusnya: {{when}} dengan {{name}}",
+    "bookSession": "Tempah sesi",
+    "videoCheckIns": "Video · {{count}} semakan",
+    "joinOpensShort": "Boleh disertai 10 minit sebelum bermula.",
+    "quickNoteShort": "Nota pantas",
+    "newRequests_one": "{{count}} permintaan baharu menunggu anda",
+    "newRequests_other": "{{count}} permintaan baharu menunggu anda",
+    "bookAddClient": "Tambah klien",
+    "exampleTitle": "Berlatih dengan klien contoh",
+    "addExample": "Tambah klien contoh",
+    "quick": {
+      "workspace": "Ruang kerja"
+    },
+    "exampleHint": "Lihat jemputan, senarai anda dan halaman klien. Tiada e-mel dihantar.",
+    "nothingToday": "Tiada tempahan hari ini",
+    "bookFor": "Sesi ini untuk siapa?",
+    "bookForBody": "Pilih klien, kemudian pilih tarikh dan masa.",
+    "bookNoClients": "Anda perlukan klien dalam senarai anda sebelum boleh menempah sesi."
   },
   "sessionSavingsCard": {
     "footer": "Membaca intisari ini = <1>~{{minutes}} minit dijimatkan</1> pada permulaan sesi anda.",
@@ -2030,7 +2398,12 @@
       "errorDesc": "Gagal menjana persediaan sesi."
     },
     "loadErrorTitle": "Tidak dapat memuatkan papan pemuka anda",
-    "loadErrorDesc": "Sesuatu telah berlaku semasa memuatkan klien anda. Sila cuba lagi."
+    "loadErrorDesc": "Sesuatu telah berlaku semasa memuatkan klien anda. Sila cuba lagi.",
+    "previewAsClient": {
+      "title": "Pratonton sebagai klien",
+      "description": "Lihat profil anda tepat seperti yang klien lihat."
+    },
+    "detailsMissing": "Sesetengah maklumat klien tidak dapat dimuatkan, mungkin termasuk bendera keselamatan. Jangan anggap halaman ini bermakna semuanya selamat."
   },
   "welcome": {
     "meta": {
@@ -2107,6 +2480,24 @@
     "publicListing": {
       "title": "Belum disenaraikan secara awam",
       "body": "Profil anda (termasuk sama ada anda menerima klien baharu) telah disimpan, tetapi tidak akan muncul dalam Cari Ahli Terapi sehingga permohonan anda diluluskan."
+    },
+    "v2": {
+      "kicker": "Permohonan ahli terapi",
+      "pendingTitle": "Kami sedang menyemak butiran anda",
+      "pendingSub": "Biasanya dalam 24 jam. Kami akan menghantar e-mel kepada anda.",
+      "progressLabel": "Kemajuan permohonan",
+      "stepSent": "Permohonan dihantar",
+      "stepChecking": "Menyemak kelayakan anda",
+      "stepCheckingBody": "Lesen dan dokumen anda",
+      "stepUnlock": "Konsol dibuka",
+      "stepUnlockBody": "Anda akan terus masuk pada kali seterusnya anda log masuk",
+      "whileYouWait": "Sementara anda menunggu",
+      "tryTitle": "Cuba sebagai klien",
+      "tryBody": "Buat semakan dan buka satu Detik, seperti yang akan dibuat oleh klien anda",
+      "profileTitle": "Profil anda disimpan",
+      "profileBody": "Ia muncul dalam Cari ahli terapi sebaik sahaja anda diluluskan",
+      "question": "Ada soalan tentang permohonan anda?",
+      "clientDashboard": "Pergi ke papan pemuka klien"
     }
   },
   "profilePage": {
@@ -2232,7 +2623,12 @@
     "yearsLicensedLabel": "Tahun berlesen",
     "awardsLabel": "Anugerah",
     "publicationsLabel": "Penerbitan",
-    "feeRangeLabel": "Julat yuran"
+    "feeRangeLabel": "Julat yuran",
+    "memoryLinkTitle": "Apa yang Thera ingat",
+    "memoryLinkDescription": "Lihat dan urus perkara yang Thera ingat tentang anda.",
+    "feeApproxFrom": "Daripada kira-kira {{approx}} dalam mata wang anda",
+    "ratesCredit": "Kadar pertukaran: ExchangeRate-API",
+    "feeApprox": "Kira-kira {{approx}} dalam mata wang anda"
   },
   "onboarding": {
     "meta": {
@@ -2335,7 +2731,12 @@
       "challengeLabel": "Cabaran terbesar antara sesi",
       "challengeHint": "Pilihan. Pilih satu atau lebih.",
       "challengeOtherPlaceholder": "Ceritakan lebih lanjut",
-      "referralLabel": "Bagaimanakah anda mengetahui tentang Theralink? *"
+      "referralLabel": "Bagaimanakah anda mengetahui tentang Theralink? *",
+      "clientsNowLabel": "Klien yang anda temui sekarang",
+      "loseTimeLabel": "Di manakah anda paling banyak kehilangan masa?",
+      "mainApproachLabel": "Pendekatan utama",
+      "nameRowLabel": "Nama",
+      "titleShort": "Gelaran"
     },
     "step2": {
       "accreditationBodyLabel": "Badan akreditasi *",
@@ -2386,7 +2787,14 @@
       "feePlaceholder": "cth. 60",
       "slidingScaleLabel": "Skala gelongsor tersedia",
       "availabilityLabel": "Ketersediaan biasa *",
-      "acceptingClientsLabel": "Kini menerima klien baharu"
+      "acceptingClientsLabel": "Kini menerima klien baharu",
+      "lead": "Berhubung membolehkan ahli terapi anda melihat keadaan anda antara sesi dan menghantar perkara untuk anda amalkan. Anda pilih apa yang mereka lihat.",
+      "chooseHow": "Bagaimana anda mahu berhubung?",
+      "inviteAfterSetup": "Belum ada apa-apa dihantar. Apabila persediaan anda selesai, kami akan menunjukkan dengan tepat apa yang ahli terapi anda boleh lihat, dan jemputan dihantar hanya apabila anda bersetuju.",
+      "skipNote": "Belum bersedia? Biarkan kosong dan teruskan. Anda boleh berhubung kemudian di Ahli terapi saya.",
+      "howIWorkLabel": "Bagaimana rasanya terapi bersama anda",
+      "howIWorkHintRequired": "Bagaimana rasanya sesi bersama anda dan apa yang anda usahakan bersama.",
+      "howIWorkPlaceholder": "Contohnya: kita akan menghuraikan fikiran yang berulang bersama-sama dan berlatih satu alat kecil yang boleh anda gunakan antara sesi."
     },
     "step4": {
       "educationLabel": "Pendidikan & latihan",
@@ -2439,7 +2847,7 @@
       "welcomeMessagePlaceholder": "cth. Terima kasih kerana mengambil langkah pertama. Menghubungi seseorang bukan mudah. Saya gembira anda berada di sini.",
       "firstSessionLabel": "Apa yang boleh dijangka dalam sesi pertama (wajib)",
       "firstSessionPlaceholder": "cth. Kita akan meluangkan kebanyakan masa untuk memahami apa yang membawa anda ke sini, dan saya akan menjawab sebarang soalan tentang cara saya bekerja.",
-      "philosophyLabel": "Falsafah rawatan (wajib)",
+      "philosophyLabel": "Falsafah rawatan (pilihan, anda boleh menambahnya kemudian)",
       "philosophyPlaceholder": "cth. Saya percaya terapi paling berkesan apabila ia bersifat kolaboratif, ingin tahu, dan berasaskan badan serta minda."
     },
     "step8": {
@@ -2490,7 +2898,20 @@
       "clients": "Cara anda bekerja",
       "review": "Semakan"
     },
-    "stagesAria": "Peringkat permohonan"
+    "stagesAria": "Peringkat permohonan",
+    "lifeExperience": {
+      "detailLabel": "Sedikit lagi tentang “{{label}}” (pilihan)",
+      "detailPlaceholder": "Apa yang berlaku, dan bila ia cenderung muncul"
+    },
+    "leftToAddCount": "{{count}} perkara lagi untuk ditambah",
+    "leftToAdd": "Tinggal {{count}}: {{items}}",
+    "savedOnPhone": "Disimpan pada peranti ini sehingga anda mendaftar",
+    "logIn": "Log masuk",
+    "stageOf": "Langkah {{n}} daripada {{total}}",
+    "sections": {
+      "you": "Anda",
+      "howYouWork": "Cara anda bekerja"
+    }
   },
   "signup": {
     "arrays": {
@@ -2636,7 +3057,8 @@
       "body": "Pasukan kami akan menyemak kelayakan anda, biasanya dalam beberapa minit, sehingga 24 jam. Sentiasa semak peti masuk anda. Kami akan memaklumkan anda sebaik sahaja keputusan dibuat.",
       "body2": "Sementara menunggu, anda dialu-alukan untuk menggunakan Theralink seperti yang dilakukan oleh klien. Cuba semakan, terokai alat, lihat pengalaman dari sudut mereka.",
       "viewStatus": "Lihat status permohonan",
-      "exploreWhileWait": "Terokai Theralink sementara menunggu"
+      "exploreWhileWait": "Terokai Theralink sementara menunggu",
+      "message": "Selamat datang ke Theralink."
     },
     "step1": {
       "title": "Cipta Akaun Anda",
@@ -2759,7 +3181,7 @@
         "availabilityWindowsHelper": "Ketik masa anda biasanya lapang untuk berjumpa klien. Ditunjukkan pada profil awam anda. Anda boleh memperhalusinya bila-bila masa."
       },
       "sub6": {
-        "intro": "Semua di bawah adalah pilihan. Medan yang anda isi akan muncul pada profil awam anda dan membantu klien memutuskan sama ada anda sesuai.",
+        "intro": "Semua di bawah adalah pilihan. Medan yang anda isi akan dipaparkan pada profil awam anda dan membantu klien memutuskan sama ada anda sesuai untuk mereka.",
         "professionalExtras": "Maklumat profesional tambahan",
         "introVideoLabel": "URL video pengenalan",
         "introVideoPlaceholder": "https://youtube.com/…",
@@ -2899,7 +3321,17 @@
     "suggestionReply": "Balas kepada {{name}}",
     "completedCount": "Selesai ({{count}})",
     "empty": "Belum ada tugas. Tambah satu di atas atau klik cadangan.",
-    "removeTaskAria": "Alih keluar tugas: {{text}}"
+    "removeTaskAria": "Alih keluar tugas: {{text}}",
+    "suggestCheckOn": "Periksa keadaan {{name}}",
+    "suggestReply": "Balas {{name}}",
+    "reasonRisk": "Ditandai untuk perhatian",
+    "reasonReply": "Menghantar mesej kepada anda",
+    "headerSummary": "{{count}} untuk dibuat",
+    "headerSummarySuggested": "{{count}} untuk dibuat · {{suggested}} dicadangkan",
+    "addSuggestionAria": "Tambah tugas: {{text}}",
+    "toDo": "Untuk dibuat",
+    "emptyShort": "Tiada apa-apa untuk dibuat. Tambah tugas di atas.",
+    "doneTitle": "Selesai · {{count}}"
   },
   "clientsTab": {
     "pendingInvitationsCount_one": "{{count}} jemputan menunggu jawapan",
@@ -2910,7 +3342,11 @@
     "inviteButton": "Jemput klien",
     "needsAttentionTitle": "Memerlukan perhatian",
     "needsAttentionCount_one": "{{count}} klien dengan isyarat keselamatan semasa untuk disemak",
-    "needsAttentionCount_other": "{{count}} klien dengan isyarat keselamatan semasa untuk disemak"
+    "needsAttentionCount_other": "{{count}} klien dengan isyarat keselamatan semasa untuk disemak",
+    "noClientsYet": "Belum ada klien",
+    "headerSummaryAttention": "{{count}} aktif · {{attention}} perlukan perhatian",
+    "headerSummary": "{{count}} aktif",
+    "addShort": "Tambah"
   },
   "sessionCharges": {
     "heading": "Caj sesi",
@@ -2932,7 +3368,12 @@
     "markPaid": "Tandakan dibayar",
     "markUnpaid": "Tandakan belum dibayar",
     "fetchError": "Tidak dapat memuatkan caj. Sila cuba lagi.",
-    "updateError": "Tidak dapat mengemas kini caj. Sila cuba lagi."
+    "updateError": "Tidak dapat mengemas kini caj. Sila cuba lagi.",
+    "refundConfirm": "Bayar balik sepenuhnya pembayaran ini kepada klien anda? Ini tidak boleh dibuat asal.",
+    "refundError": "Pembayaran ini tidak dapat dibayar balik.",
+    "refunded": "Dibayar balik sepenuhnya",
+    "lateCancel": "Pembatalan lewat: yuran disimpan",
+    "issueRefund": "Keluarkan bayaran balik penuh"
   },
   "clientDetailPanel": {
     "backAria": "Kembali",
@@ -2969,20 +3410,194 @@
     "statusOpen": "Belum selesai",
     "kinds": {
       "quick": "Nota pantas",
-      "session": "Nota sesi"
+      "session": "Nota sesi",
+      "sessionNotes": "Nota sesi",
+      "practice": "Amalan"
     },
     "tabs": {
       "all": "Semua",
       "quick": "Nota pantas",
       "session": "Nota sesi",
-      "homework": "Kerja rumah"
+      "homework": "Kerja rumah",
+      "sessions": "Sesi",
+      "notes": "Nota",
+      "practices": "Amalan"
     },
-    "statusDone": "Selesai"
+    "statusDone": "Selesai",
+    "groupWeek": "Minggu ini",
+    "detail": {
+      "type": "Jenis",
+      "link": "Pautan",
+      "sessionType": "Jenis sesi",
+      "sessionDate": "Tarikh sesi",
+      "due": "Perlu siap",
+      "completed": "Selesai",
+      "clientNotes": "Renungan klien"
+    },
+    "groupEarlier": "Terdahulu",
+    "headerSummary": "{{notes}} nota · {{practices}} amalan dihantar",
+    "practiceSent": "amalan dihantar",
+    "emptyShort": "Belum ada apa-apa disimpan. Nota dan amalan yang anda hantar akan dipaparkan di sini.",
+    "copied": "Disalin",
+    "noText": "Tiada teks bertulis disimpan dengan item ini.",
+    "copy": "Salin teks"
   },
   "therapistRow": {
-    "notTaking": "Tidak menerima klien baharu"
+    "notTaking": "Tidak menerima klien baharu",
+    "years_one": "{{count}} tahun",
+    "years_other": "{{count}} tahun",
+    "therapist": "Ahli terapi",
+    "video": "Video",
+    "inPerson": "Bersemuka",
+    "both": "Video atau bersemuka"
   },
   "practiceSuggestions": {
-    "done": "Selesai"
+    "done": "Selesai",
+    "moment": "Detik",
+    "exercise": "Latihan",
+    "notNow": "Bukan sekarang",
+    "title": "Sesuatu untuk antara sesi?",
+    "body": "Dipadankan dengan apa yang baru anda tulis. Tiada apa-apa dihantar sehingga anda memilih.",
+    "instructions": "Cuba ini sebelum sesi kita yang seterusnya. Beberapa minit sudah cukup.",
+    "sentToast": "Dihantar kepada {{name}}",
+    "yourClient": "klien anda",
+    "failed": "Itu tidak dapat dihantar. Sila cuba lagi.",
+    "fits": "sesuai dengan \"{{words}}\"",
+    "sentLabel": "{{title}} dihantar",
+    "sendLabel": "Hantar {{title}}",
+    "sent": "Dihantar",
+    "send": "Hantar"
+  },
+  "matching": {
+    "back": "Kembali",
+    "again": "Mula semula",
+    "skip": "Langkau",
+    "therapist": "Ahli terapi",
+    "foldedHint": "Tiga soalan ringkas untuk mencari padanan yang sesuai.",
+    "concern": "Apakah yang anda mahu sokongan untuknya?",
+    "style": "Pendekatan apa yang anda lebih suka?",
+    "language": "Bahasa apa yang anda lebih suka?",
+    "title": "Bantu saya memilih",
+    "stepOf": "Soalan {{current}} daripada {{total}}",
+    "see": "Lihat padanan yang mungkin",
+    "next": "Seterusnya",
+    "note": "Berdasarkan profil awam mereka sahaja. Bukan cadangan klinikal.",
+    "view": "Lihat",
+    "none": "Belum ada padanan yang hampir. Layari semua di bawah."
+  },
+  "sharedEntries": {
+    "filterAll": "Semua",
+    "typeCheckin": "Semakan",
+    "typeMoment": "Detik",
+    "filterCheckins": "Semakan",
+    "filterAria": "Papar",
+    "typePractice": "Amalan",
+    "filterPractices": "Amalan",
+    "title": "Dikongsi dengan anda",
+    "subtitle": "Apa yang {{name}} pilih untuk dikongsi. Yang terbaharu dahulu.",
+    "error": "Kami tidak dapat memuatkan apa yang dikongsi. Sila cuba lagi nanti.",
+    "empty": "{{name}} belum berkongsi apa-apa. Semakan, penulisan dan amalan baharu muncul di sini sebaik sahaja dikongsi.",
+    "filterAllCount": "Semua · {{count}}",
+    "filterWriting": "Penulisan",
+    "typeCapture": "Penulisan",
+    "noneOfType": "Belum ada apa-apa daripada jenis ini.",
+    "showOlder": "Tunjuk yang lebih lama",
+    "beforeConnecting": "Sebelum berhubung",
+    "checkinNoWords": "Membuat semakan tanpa nota.",
+    "feelingWords": "Perkataan perasaan",
+    "thisPerson": "Orang ini",
+    "new": "Baharu"
+  },
+  "assignmentReview": {
+    "due": "Perlu siap {{date}}",
+    "types": {
+      "moment": "Detik",
+      "custom": "Amalan",
+      "library_guide": "Panduan perpustakaan",
+      "track": "Program",
+      "module": "Modul program",
+      "assessment": "Soal selidik",
+      "skill": "Kemahiran",
+      "journal_prompt": "Gesaan penulisan",
+      "external_link": "Pautan"
+    },
+    "meta": "{{kind}} · Dihantar {{sent}}",
+    "yourNote": "Nota anda kepada {{name}}",
+    "noNote": "Anda tidak menambah nota.",
+    "readGuide": "Baca panduan",
+    "openLink": "Buka pautan",
+    "whereTheyAre": "Kedudukan {{name}}",
+    "notDoneYet": "Anda akan melihat apa yang {{name}} tulis di sini sebaik sahaja mereka selesai."
+  },
+  "sharedEntryDetail": {
+    "helpedAnswer": {
+      "yes": "Ya, ia membantu",
+      "no": "Tidak sangat",
+      "somewhat": "Agak membantu"
+    },
+    "checkinTitle": "Semakan {{name}}",
+    "writingTitle": "Sesuatu yang {{name}} tulis",
+    "beforeConnecting": "Dari sebelum anda berhubung. {{name}} memilih untuk berkongsinya.",
+    "error": "Kami tidak dapat membuka ini. Sila cuba lagi nanti.",
+    "missing": "{{name}} tidak lagi berkongsi ini.",
+    "conversation": "Perbualan",
+    "inTheirWords": "Dengan kata-kata mereka",
+    "carrying": "Apa yang ditanggung",
+    "body": "Di mana mereka merasakannya",
+    "plan": "Pelan yang mereka buat",
+    "helped": "Adakah ia membantu?",
+    "noWriting": "Dibuat tanpa sebarang penulisan.",
+    "afterwards": "Selepas itu"
+  },
+  "therapistInsightsHub": {
+    "title": "Cerapan",
+    "subtitle": "2 minggu terakhir, daripada apa yang klien anda kongsi",
+    "tabsAria": "Bahagian cerapan",
+    "patterns": "Corak",
+    "numbers": "Angka"
+  },
+  "sessionBrief": {
+    "patterns": "Corak",
+    "inTheirWords": "Dengan kata-kata mereka",
+    "overview": "Gambaran ringkas",
+    "theirWeekDays": "Minggu mereka, hari demi hari",
+    "triggers": "Pencetus",
+    "helping": "Apa yang membantu",
+    "progress": "Kemajuan sejak sesi lepas",
+    "discuss": "Untuk dibincangkan",
+    "quietDay": "Tiada apa-apa dikongsi",
+    "dayFelt": "Perasaan yang mereka pilih",
+    "safetyTitle": "Keselamatan dahulu",
+    "noSafety": "Tiada bendera atau amaran keselamatan yang terbuka.",
+    "goingOn": "Apa yang mereka sedang lalui",
+    "mayNotSay": "Mereka mungkin tidak membangkitkan",
+    "wantToTalk": "Mereka mahu bercakap tentang",
+    "fromThem": "Daripada mereka",
+    "fromYou": "Daripada anda",
+    "startWith": "Fokus untuk sesi ini",
+    "youCouldAsk": "Anda boleh bertanya",
+    "earlierNotes": "Daripada nota terdahulu anda",
+    "thingsToPickUp_one": "{{count}} perkara untuk disambung",
+    "thingsToPickUp_other": "{{count}} perkara untuk disambung",
+    "planGoals": "Pelan dan matlamat",
+    "lines_one": "{{count}} baris",
+    "lines_other": "{{count}} baris",
+    "basedOn": "Berdasarkan",
+    "footer": "Ditulis dengan AI hanya daripada apa yang klien anda kongsi dan apa yang anda rekodkan. Tidak sekali-kali penilaian, tidak sekali-kali diagnosis."
+  },
+  "replyDraft": {
+    "title": "Balasan yang dicadangkan",
+    "kicker": "Balasan yang dicadangkan · edit sebelum menghantar",
+    "loading": "Merangka balasan…",
+    "use": "Guna ini",
+    "shorter": "Lebih pendek",
+    "shortening": "Memendekkan…",
+    "dismiss": "Ketepikan",
+    "crisis": "Mesej {{name}} mungkin memerlukan langkah keselamatan anda. Tiada balasan dicadangkan untuk mesej ini."
+  },
+  "sharingPending": {
+    "title": "Klien ini belum memilih apa yang hendak dikongsi",
+    "body": "Theralink bertanya kepada mereka apabila mereka membuka aplikasi, dan tiada apa-apa muncul di sini sehingga mereka menjawab. Perkongsian ialah pilihan mereka, jadi mungkin baik untuk membincangkannya bersama.",
+    "briefBody": "Taklimat ini hanya boleh menggunakan nota anda sendiri sehingga mereka menjawab soalan dalam aplikasi. Perkongsian ialah pilihan mereka, jadi mungkin baik untuk membincangkannya bersama."
   }
 }

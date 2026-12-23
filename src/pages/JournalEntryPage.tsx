@@ -26,6 +26,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { useLoadAttempt } from '@/hooks/useLoadAttempt';
+import { dateLanguage } from '@/lib/dateFormat';
 
 interface Turn { question: string; answer: string }
 interface PromptAnswer { question: string; answer: string }
@@ -87,8 +88,8 @@ export default function JournalEntryPage() {
   }, [user, id, attempt, setLoadFailed]);
 
   const kind = entry ? historyEntryKind(entry) : 'journal';
-  const date = entry ? new Date(entry.created_at).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
-  const time = entry ? new Date(entry.created_at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toLowerCase() : '';
+  const date = entry ? new Date(entry.created_at).toLocaleDateString(dateLanguage(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const time = entry ? new Date(entry.created_at).toLocaleTimeString(dateLanguage(), { hour: 'numeric', minute: '2-digit' }).toLowerCase() : '';
   const body = cleanAiText(entry?.reflection_text || entry?.free_text || '');
   const tags = visibleTags(t, entry?.feeling_tags);
   const tagGroups = useMemo(() => splitVisibleTags(t, entry?.feeling_tags), [entry, t]);

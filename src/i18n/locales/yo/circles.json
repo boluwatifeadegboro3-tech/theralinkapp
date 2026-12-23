@@ -64,7 +64,7 @@
     "explainer": "Àwọn Àyíká jẹ́ ìpàdé ẹgbẹ́ tí ó ń lọ lọ́wọ́, tí alábòójútó ń darí. Alábòójútó tí a ti kọ́ ló ń bẹ̀rẹ̀ tí ó sì ń darí ìpàdé kọ̀ọ̀kan. Ìwọ yóò rí ọ̀nà ìjápọ̀ dídara pọ̀ ní kété tí o bá di ọmọ ẹgbẹ́.",
     "riskFlagNotice": "Ààyè sí àwọn àyíká wà ní ìdínà fún ìgbà díẹ̀. Jọ̀wọ́ ṣàbẹ̀wò sí <link>ojú-ìwé Gba Ìrànlọ́wọ́</link>.",
     "couldNotLoadCircles": "A kò lè kó àwọn àyíká jọ ní àsìkò yìí. Ìsopọ̀ rẹ tàbí tiwa lè ti ní ìṣòro.",
-    "noCirclesAvailable": "Kò sí àyíká tí ó ṣí sílẹ̀ láti dara pọ̀ mọ́ báyìí. Wo padà láìpẹ́.",
+    "noCirclesAvailable": "Kò sí àwùjọ tó ṣí sílẹ̀ báyìí. Àwọn tuntun máa ń ṣí déédéé, nítorí náà padà wá wò láìpẹ́.",
     "tryAgain": "Gbìyànjú padà",
     "allSessionsFull": "Gbogbo ìpàdé ti kún",
     "allCirclesFullNotice": "Gbogbo àyíká fún kókó-ẹ̀kọ́ yìí ti kún báyìí. Dara pọ̀ mọ́ àkójọ ìdúró láti gbà ìfitónilétí nígbà tí ààyè bá ṣí sílẹ̀ tàbí tí a bá dá àyíká tuntun.",
@@ -101,7 +101,38 @@
       "inviteDeclinedDesc": "A ti mú ọ kúrò nínú àkójọ ìdúró.",
       "reportSubmittedTitle": "Ìròyìn ti fi ránṣẹ́",
       "reportSubmittedDesc": "A dúpẹ́ fún ìrànlọ́wọ́ rẹ láti pa àwùjọ wa mọ́ láàbò."
-    }
+    },
+    "back": "Padà",
+    "heroA": "Ìwọ",
+    "heroB": "nìkan kọ́ ló rí bẹ́ẹ̀.",
+    "heroSub": "Àwọn ẹgbẹ́ kékeré tí olùdarí tó gba ìdánilẹ́kọ̀ọ́ ń darí.",
+    "noneJoined": "O kò tí ì darapọ̀ mọ́ àwùjọ kankan.",
+    "howItWorks": "Bí àwọn àwùjọ ṣe ń ṣiṣẹ́",
+    "how": [
+      {
+        "title": "Darapọ̀ mọ́ àwùjọ kan",
+        "body": "Ẹgbẹ́ kékeré tí ó ní irú ìrírí kan náà."
+      },
+      {
+        "title": "Pàdé ní àkókò gidi",
+        "body": "Olùdarí ni ó ń bẹ̀rẹ̀ tí ó sì ń tọ́ ìpàdé kọ̀ọ̀kan sọ́nà."
+      },
+      {
+        "title": "Pín ohun tí o bá fẹ́ nìkan",
+        "body": "Fífetísílẹ̀ nìkan ti tó nígbà gbogbo."
+      }
+    ],
+    "yourCircle": "Àwùjọ rẹ",
+    "findACircle": "Wá àwùjọ kan",
+    "topicFilter": "Àwọn kókó ọ̀rọ̀",
+    "allTopics": "Gbogbo rẹ̀",
+    "zoneYours": "Àwọn àkókò wà ní ìbámu pẹ̀lú àkókò agbègbè rẹ.",
+    "zoneOther": "Àkókò {{zone}} ni a lò.",
+    "weekly": "Ó ń pàdé ní gbogbo ọ̀sẹ̀",
+    "whatYouCover": "Ohun tí ẹ óò sọ̀rọ̀ lé lórí",
+    "youreIn": "O ti wọlé",
+    "tryAnotherTime": "Gbìyànjú àkókò mìíràn",
+    "reportProblem": "Fi ìṣòro kan tó wa létí"
   },
   "days": {
     "sunday": "Sunday",
@@ -121,7 +152,8 @@
       "Kò sí ìpòǹbélé, ìránṣẹ́ àìwúlò, tàbí ìwàásù lóde pèpéle.",
       "Tẹ̀lé àwọn ètò ìpàdé àti ìdíwọ́n àkókò.",
       "Ní ọ̀wọ̀ fún ìpamọ́. má ṣe pín àwọn àlàyé ara ẹni."
-    ]
+    ],
+    "summary": "Àwọn òfin {{n}} tí gbogbo ọmọ ẹgbẹ́ fọwọ́ sí"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Ètò Ìpàdé: {{title}}",
@@ -153,26 +185,29 @@
     "selectIssueTypePlaceholder": "Yan irú ìṣòro",
     "issueHarassment": "Ìyọnu",
     "issueInappropriateContent": "Àkóónú Tí Kò Yẹ",
-    "issueCrisisBehavior": "Ìwà ìdààmú / ọ̀rọ̀ ìpalára-ara-ẹni",
+    "issueCrisisBehavior": "Ìwà ìdààmú líle / ọ̀rọ̀ nípa ìpalára-ara-ẹni",
     "issueMedicalAdvice": "Ìmọ̀ràn ìṣègùn tí kò láàbò tàbí tí kò bá ẹ̀kọ́ mu",
-    "issueRuleViolation": "Ìrúfin òfin tàbí ààlà",
+    "issueRuleViolation": "Rírú òfin tàbí ààlà",
     "issueSpam": "Ìránṣẹ́ Àìwúlò",
     "issueOther": "Mìíràn",
     "additionalNotesLabel": "Àwọn Àkọsílẹ̀ Síi (Kò Pọndandan)",
     "additionalNotesPlaceholder": "Pèsè àlàyé síi tí ó bá wà...",
     "submitReport": "Fi Ìròyìn Ránṣẹ́",
-    "onWaitlist": "Lórí Àkójọ Ìdúró",
+    "onWaitlist": "O wà lórí àtòkọ ìdúró",
     "fullTryAnother": "Ti Kún. gbìyànjú ìpàdé mìíràn",
     "joinWaitlist": "Dara Pọ̀ Mọ́ Àkójọ Ìdúró",
     "join": "Dara Pọ̀"
   },
   "myCirclesSection": {
-    "heading": "Àyíká Mi",
+    "heading": "Àwùjọ rẹ",
     "activeMember": "Ọmọ Ẹgbẹ́ Tí Ń Ṣiṣẹ́",
     "scheduleTBC": "Ìgbà Kò Tí Ì Dá",
     "dayPlural": "{{day}}",
     "joinSession": "Dara Pọ̀ Mọ́ Ìpàdé",
-    "noLinkYet": "Kò sí ọ̀nà ìjápọ̀ síbẹ̀",
-    "leave": "Kúrò"
+    "noLinkYet": "Ọ̀nà ìjápọ̀ kò tí ì ṣetán",
+    "leave": "Kúrò",
+    "nextSession": "Ìpàdé tókàn: {{when}}",
+    "people_one": "Ènìyàn {{count}}",
+    "people_other": "Àwọn ènìyàn {{count}}"
   }
 }

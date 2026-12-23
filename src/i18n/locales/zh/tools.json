@@ -20,22 +20,22 @@
         "tools": {
           "thought-challenge": {
             "title": "思维挑战",
-            "description": "识别并重新构建消极思维模式",
+            "description": "抓住一个无益的念头，找一个更公允的",
             "time": "3–5分钟"
           },
           "belief-examination": {
             "title": "信念审视",
-            "description": "质疑苛刻的自我批评和核心信念",
+            "description": "更温和地回应内心严厉的声音",
             "time": "5分钟"
           },
           "worry-tree": {
             "title": "担忧决策树",
-            "description": "判断某个担忧是否需要行动，还是应该放下",
+            "description": "决定对担忧采取行动还是放下",
             "time": "3分钟"
           },
           "exposure-ladder": {
             "title": "暴露阶梯",
-            "description": "循序渐进地面对恐惧，并追踪进展",
+            "description": "用安全的小步骤面对恐惧",
             "time": "10分钟"
           },
           "leaves-stream": {
@@ -47,6 +47,76 @@
             "title": "拒绝重构",
             "description": "把发生的事和你告诉自己的那个故事分开来看",
             "time": "5分钟"
+          },
+          "park-the-worry": {
+            "title": "暂存担忧",
+            "description": "写下来，选个时间再回头处理",
+            "time": "3 分钟"
+          },
+          "test-a-worry": {
+            "title": "检验担忧",
+            "description": "把担忧变成一个小测试，看看会发生什么",
+            "time": "6 分钟"
+          },
+          "ride-out-a-compulsion": {
+            "time": "6 分钟",
+            "title": "扛过强迫冲动",
+            "description": "推迟或放弃一个强迫行为，看看会发生什么"
+          },
+          "performance-prep": {
+            "time": "6 分钟",
+            "title": "上场准备",
+            "description": "为演讲、面试或考试做好准备"
+          },
+          "looking-back": {
+            "time": "6 分钟",
+            "title": "换一种眼光回顾过去",
+            "description": "用现在的认知看待过去"
+          },
+          "identity-reflection": {
+            "time": "6 分钟",
+            "title": "按自己的节奏认识我是谁",
+            "description": "探索你是谁，没有期限"
+          },
+          "faith-values": {
+            "time": "6 分钟",
+            "title": "信仰与价值观",
+            "description": "怀疑、疑问，以及依然重要的东西"
+          },
+          "living-with-illness": {
+            "time": "6 分钟",
+            "title": "与疾病共处",
+            "description": "守住重要的东西"
+          },
+          "comparison-check": {
+            "title": "比较心检视",
+            "description": "当别人似乎走在你前面时",
+            "time": "4 分钟"
+          },
+          "rejection-check": {
+            "time": "4 分钟",
+            "title": "他们真的拒绝我了吗？",
+            "description": "当被拒绝的感受很强烈时，核对一下事实"
+          },
+          "panic-record": {
+            "title": "惊恐记录",
+            "description": "理清一次惊恐发作",
+            "time": "5 分钟"
+          },
+          "health-worry-check": {
+            "time": "5 分钟",
+            "title": "健康担忧检视",
+            "description": "不靠反复检查，处理健康担忧"
+          },
+          "after-social-event": {
+            "time": "5 分钟",
+            "title": "社交活动之后",
+            "description": "公允地回顾，而不是反复重播"
+          },
+          "body-checking": {
+            "time": "5 分钟",
+            "title": "打破身体检查习惯",
+            "description": "减少检查、比较和遮掩"
           }
         }
       },
@@ -57,32 +127,32 @@
         "tools": {
           "breathing": {
             "title": "呼吸调节",
-            "description": "引导式呼吸，安抚神经系统",
+            "description": "缓慢呼吸，让身体平静",
             "time": "2–5分钟"
           },
           "grounding": {
             "title": "着陆练习",
-            "description": "5-4-3-2-1感官着陆法",
+            "description": "用五种感官回到当下这个房间",
             "time": "3分钟"
           },
           "tipp": {
             "title": "TIPP技巧",
-            "description": "DBT生理调节技术，快速缓解强烈情绪",
+            "description": "四个快速方法，迅速让强烈情绪降下来",
             "time": "5分钟"
           },
           "urge-surfing": {
             "title": "冲动冲浪",
-            "description": "顺其自然地度过渴望，而不付诸行动",
+            "description": "扛过冲动而不付诸行动",
             "time": "15分钟"
           },
           "safe-place": {
-            "title": "安全空间想象",
-            "description": "为不堪重负的时刻构建一个心理上的安全空间",
+            "title": "安全之地",
+            "description": "想象一个可以随时回去的平静地方",
             "time": "5分钟"
           },
           "self-soothing": {
             "title": "自我安抚工具包",
-            "description": "个性化的五感应对清单，用于缓解痛苦",
+            "description": "你为每种感官准备的专属安慰清单",
             "time": "5分钟"
           },
           "opposite-action": {
@@ -92,8 +162,93 @@
           },
           "vagus-reset": {
             "title": "身体重启",
-            "description": "缓慢呼气、哼鸣和环顾四周,让神经系统平静下来",
+            "description": "缓慢呼吸、哼鸣和环顾四周，让身体平静",
             "time": "3 分钟"
+          },
+          "needs-you-missed": {
+            "time": "6 分钟",
+            "title": "我那时需要什么",
+            "description": "把强烈的反应与成长中的某种需要联系起来"
+          },
+          "know-your-window": {
+            "time": "6 分钟",
+            "title": "认识你的承受窗口",
+            "description": "梳理你不堪重负和停摆时的信号"
+          },
+          "fertility-care-plan": {
+            "time": "6 分钟",
+            "title": "备孕路上保护自己",
+            "description": "为备孕期间的艰难时刻做计划"
+          },
+          "grief-and-life": {
+            "time": "6 分钟",
+            "title": "哀伤与生活并行",
+            "description": "留时间怀念，也留时间重建"
+          },
+          "contact-decision": {
+            "time": "6 分钟",
+            "title": "决定是否联系",
+            "description": "与家人怎样联系让你觉得合适"
+          },
+          "between-cultures": {
+            "time": "6 分钟",
+            "title": "在两种文化之间",
+            "description": "你想从每一种文化中保留什么"
+          },
+          "after-racism": {
+            "time": "6 分钟",
+            "title": "经历种族歧视之后",
+            "description": "发生了什么，你需要什么"
+          },
+          "kind-to-yourself": {
+            "time": "4 分钟",
+            "title": "善待自己",
+            "description": "像对朋友一样对自己说话"
+          },
+          "repair-with-child": {
+            "time": "4 分钟",
+            "title": "修复与孩子的关系",
+            "description": "在艰难时刻之后重新靠近"
+          },
+          "under-the-anger": {
+            "time": "5 分钟",
+            "title": "愤怒之下是什么",
+            "description": "找到更深层的感受和你的需要"
+          },
+          "coming-back-to-now": {
+            "time": "5 分钟",
+            "title": "回到当下",
+            "description": "应对抽离感或不真实感的计划"
+          },
+          "co-parenting-message": {
+            "time": "5 分钟",
+            "title": "共同育儿消息",
+            "description": "给共同育儿方一条平和、清晰的消息"
+          },
+          "butterfly-tap": {
+            "title": "蝴蝶拍",
+            "description": "缓慢交替轻拍，安抚焦虑的身体",
+            "time": "2 分钟"
+          },
+          "after-betrayal": {
+            "title": "遭遇背叛之后",
+            "description": "理清你知道什么、需要什么、哪些可以暂时放下",
+            "time": "7 分钟"
+          },
+          "before-goodbye": {
+            "time": "7 分钟",
+            "title": "告别之前",
+            "description": "当有人病重时，可以说什么、做什么"
+          },
+          "coming-out-plan": {
+            "time": "7 分钟",
+            "title": "告诉别人我是谁",
+            "description": "要不要说、对谁说、怎么安全地说"
+          },
+          "carrying-what-happened": {
+            "title": "背负着发生过的事",
+            "description": "内疚、责任，以及迈向弥补的一步",
+            "time": "8 分钟"
           }
         }
       },
@@ -104,27 +259,27 @@
         "tools": {
           "behaviour-log": {
             "title": "行为日志",
-            "description": "安排能带来愉悦感和成就感的活动",
+            "description": "安排能提振心情的小活动",
             "time": "5分钟"
           },
           "rumination-timer": {
-            "title": "反刍思维计时器",
-            "description": "将过度思考限制在一个固定时段内，之后转移注意力",
+            "title": "过度思考计时器",
+            "description": "给过度思考设一个短时限，然后翻篇",
             "time": "10分钟"
           },
           "trigger-tracker": {
             "title": "触发因素追踪器",
-            "description": "记录触发因素、情绪和反应，发现长期的规律",
+            "description": "记下触发你的事，发现规律",
             "time": "3分钟"
           },
           "energy-audit": {
             "title": "精力审查",
-            "description": "找出每天消耗和恢复你精力的因素",
+            "description": "看看什么在消耗你、什么让你回血",
             "time": "5分钟"
           },
           "boundary-builder": {
             "title": "边界建立",
-            "description": "定义、练习并追踪你的个人边界",
+            "description": "确定一条界限，练习说出口",
             "time": "8分钟"
           },
           "joy-menu": {
@@ -138,7 +293,119 @@
             "time": "3分钟"
           },
           "relapse-plan": {
-            "title": "复发预防计划"
+            "title": "复发预防计划",
+            "time": "8 分钟",
+            "description": "守住你正在做出的改变"
+          },
+          "three-good-things": {
+            "time": "3 分钟",
+            "title": "三件好事",
+            "description": "留意今天顺利的事，为一天收尾"
+          },
+          "cycle-mood-diary": {
+            "time": "3 分钟",
+            "title": "周期与心情日记",
+            "description": "发现规律，分享给医生"
+          },
+          "energy-and-masking": {
+            "time": "6 分钟",
+            "title": "精力与掩饰地图",
+            "description": "看看什么消耗和补充你的精力"
+          },
+          "prepare-for-appointment": {
+            "time": "6 分钟",
+            "title": "为就诊做准备",
+            "description": "在就医前更有掌控感"
+          },
+          "after-job-loss": {
+            "time": "6 分钟",
+            "title": "失业之后",
+            "description": "感受、金钱、作息和下一步"
+          },
+          "sensory-profile": {
+            "time": "6 分钟",
+            "title": "我的感官特征",
+            "description": "什么消耗你，什么有帮助"
+          },
+          "adjustments-plan": {
+            "time": "6 分钟",
+            "title": "我需要的调整",
+            "description": "工作或学习中什么能帮到你，以及如何提出"
+          },
+          "gambling-barriers": {
+            "time": "6 分钟",
+            "title": "赌博防线",
+            "description": "在冲动和下注之间拉开时间和距离"
+          },
+          "ed-support-plan": {
+            "time": "6 分钟",
+            "title": "进食障碍支持计划",
+            "description": "告诉谁，如何获得帮助"
+          },
+          "regular-eating": {
+            "time": "6 分钟",
+            "title": "规律进食计划",
+            "description": "定时间而非定分量，打破暴食循环"
+          },
+          "pacing-plan": {
+            "time": "6 分钟",
+            "title": "调节我的精力节奏",
+            "description": "让日子平稳，而不是透支后崩溃"
+          },
+          "reach-out": {
+            "time": "4 分钟",
+            "title": "主动联系",
+            "description": "起草一条简短、没有压力的消息给某人"
+          },
+          "new-parent-check": {
+            "time": "4 分钟",
+            "title": "新手父母签到",
+            "description": "有了宝宝以后，你实际过得怎么样"
+          },
+          "one-small-win": {
+            "time": "5 分钟",
+            "title": "一个小胜利",
+            "description": "把卡住的一天缩小成一个五分钟任务"
+          },
+          "adhd-day-setup": {
+            "time": "5 分钟",
+            "title": "按你的方式安排一天",
+            "description": "规划一个适合你注意力特点的一天"
+          },
+          "carer-load": {
+            "time": "5 分钟",
+            "title": "我肩上的担子",
+            "description": "看看作为照护者你做了些什么，并分担一部分"
+          },
+          "screen-reset": {
+            "time": "5 分钟",
+            "title": "屏幕重置",
+            "description": "让放下手机更容易"
+          },
+          "new-food-steps": {
+            "time": "5 分钟",
+            "title": "尝试一种新食物",
+            "description": "从让你安心的食物出发，一小步一小步"
+          },
+          "drinking-check": {
+            "time": "7 分钟",
+            "title": "审视你的饮酒",
+            "description": "设定目标，并为容易失控的时刻做好计划"
+          },
+          "loved-one-uses": {
+            "time": "7 分钟",
+            "title": "当我爱的人有成瘾使用时",
+            "description": "界限、自我照顾，以及该说什么"
+          },
+          "solve-one-problem": {
+            "time": "8 分钟",
+            "title": "解决一个问题",
+            "description": "列出选项，再定今天的第一步"
+          },
+          "letter-someone-you-miss": {
+            "title": "写给想念之人的信",
+            "description": "说出未说的话。绝不寄出。",
+            "time": "10 分钟"
           }
         }
       },
@@ -149,27 +416,27 @@
         "tools": {
           "anxiety-cycle": {
             "title": "焦虑循环",
-            "description": "理解触发→回避→强化的循环",
+            "description": "回避恐惧如何让焦虑持续下去",
             "time": "3分钟"
           },
           "cognitive-distortions": {
             "title": "认知扭曲",
-            "description": "10种常见思维陷阱，附举例和纠正方法",
+            "description": "10 种常见思维陷阱以及如何识别",
             "time": "5分钟"
           },
           "stress-response": {
             "title": "压力反应",
-            "description": "战斗、逃跑、僵住与讨好反应解析",
+            "description": "简明解释战斗、逃跑、僵住和讨好反应",
             "time": "3分钟"
           },
           "attachment-styles": {
             "title": "依恋类型",
-            "description": "安全型、焦虑型、回避型与混乱型模式",
+            "description": "早年的情感联结如何影响你现在与人的相处",
             "time": "4分钟"
           },
           "window-of-tolerance": {
             "title": "耐受窗口",
-            "description": "过度和低度唤起区域，以及如何保持调节状态",
+            "description": "留意自己何时过于紧绷或停摆",
             "time": "3分钟"
           }
         }
@@ -181,12 +448,12 @@
         "tools": {
           "habit-tracker": {
             "title": "习惯追踪器",
-            "description": "用每周完成情况表追踪日常习惯",
+            "description": "勾掉一周内每天的小习惯",
             "time": "2分钟"
           },
           "micro-goals": {
-            "title": "微任务目标",
-            "description": "将目标拆解为小步骤，追踪你的进展",
+            "title": "小步骤",
+            "description": "把目标拆成小步骤",
             "time": "5分钟"
           },
           "values-compass": {
@@ -207,14 +474,29 @@
         "info": "为危机时刻和复发预防制定的结构化安全计划，最好与你的治疗师一起完成。",
         "tools": {
           "crisis-plan": {
-            "title": "危机应对计划",
-            "description": "Stanley-Brown安全计划，提供结构化的危机支持",
+            "title": "安全计划",
+            "description": "当处境非常艰难时，你可以采取的步骤和联系的人",
             "time": "15分钟"
           },
           "relapse-prevention": {
             "title": "复发预防计划",
-            "description": "识别触发因素、预警信号和应对策略",
+            "description": "了解你的预警信号和什么有帮助",
             "time": "10分钟"
+          },
+          "urge-plan": {
+            "time": "6 分钟",
+            "title": "当冲动来袭时",
+            "description": "可以尝试什么、可以联系谁"
+          },
+          "ask-someone": {
+            "time": "5 分钟",
+            "title": "问别人是否还好",
+            "description": "准备好怎么问，并帮他们获得支持"
+          },
+          "early-warning-signs": {
+            "time": "7 分钟",
+            "title": "我的早期预警信号",
+            "description": "及早察觉变化，知道该怎么做"
           }
         }
       },
@@ -225,33 +507,38 @@
         "tools": {
           "session-prep": {
             "title": "咨询准备",
-            "description": "为下一次咨询准备笔记，治疗师可以看到这些内容",
+            "description": "为下次会话记的笔记。你的治疗师可以看到",
             "time": "5分钟"
           },
           "weekly-reflection": {
             "title": "每周反思",
-            "description": "三个问题，带着意图结束这一周",
+            "description": "用三个问题为这一周收尾",
             "time": "5分钟"
           },
           "worry-time": {
-            "title": "担忧时间安排",
-            "description": "将担忧限制在一个固定时段内，避免它占据你的一天",
+            "title": "担忧时间",
+            "description": "每天设一段简短时间专门用来担忧",
             "time": "5分钟"
           },
           "change-readiness": {
             "title": "改变准备度",
-            "description": "识别你所处的改变阶段，以及推动你前进的因素",
+            "description": "看看你在某项改变中处于哪一步，接下来什么有帮助",
             "time": "10分钟"
           },
           "communication-templates": {
             "title": "沟通话术模板",
-            "description": "现成的话术模板，用于应对困难对话",
+            "description": "应对艰难对话的话语",
             "time": "5分钟"
           },
           "social-confidence": {
-            "title": "社交自信追踪器",
-            "description": "设定并追踪小型社交暴露挑战",
+            "title": "社交自信",
+            "description": "通过小型社交挑战建立自信",
             "time": "5分钟"
+          },
+          "ask-for-what-you-need": {
+            "time": "6 分钟",
+            "title": "开口说出你的需要",
+            "description": "组织一个清晰、友善的请求或拒绝"
           }
         }
       },
@@ -262,17 +549,17 @@
         "tools": {
           "reset": {
             "title": "2分钟重置",
-            "description": "快速平静，呼吸与着陆相结合",
+            "description": "两分钟呼吸与稳定身心",
             "time": "2分钟"
           },
           "focus-block": {
             "title": "专注时段",
-            "description": "番茄工作法式的深度工作，并记录分心情况",
-            "time": "番茄钟"
+            "description": "带短暂休息的限时专注时段",
+            "time": "25 分钟"
           },
           "burnout-check": {
-            "title": "倦怠自评",
-            "description": "从3个临床维度衡量职业倦怠程度",
+            "title": "倦怠自查",
+            "description": "从三个方面看看你有多疲惫",
             "time": "5分钟"
           },
           "overwhelm-reset": {
@@ -356,10 +643,109 @@
             "time": "3 min"
           },
           "sensory-reset": {
-            "title": "太吵或太刺眼了"
+            "title": "太吵或太刺眼了",
+            "time": "3 分钟",
+            "description": "当一切都太吵时，减少刺激，安定下来"
           },
           "cant-sleep-settle": {
-            "title": "安心入睡"
+            "title": "安心入睡",
+            "time": "5 分钟",
+            "description": "睡不着时，让忙乱的大脑安静下来"
+          },
+          "pressure-feeling-stuck": {
+            "title": "感觉停滞不前",
+            "description": "稍微动一动，找到下一步",
+            "time": "3 分钟"
+          },
+          "pressure-starting-again": {
+            "title": "重新开始",
+            "description": "受挫之后，温柔地重新站起来",
+            "time": "3 分钟"
+          },
+          "pressure-not-enough": {
+            "title": "做得不够",
+            "description": "看看你做到了什么，为今天定下“足够”的标准",
+            "time": "3 分钟"
+          },
+          "pressure-all-or-nothing": {
+            "title": "非黑即白的思维",
+            "description": "在完美与毫无意义之间找到中间地带",
+            "time": "3 分钟"
+          },
+          "pressure-control-everything": {
+            "title": "试图掌控一切",
+            "description": "分清哪些你能掌控，哪些可以顺其自然",
+            "time": "3 分钟"
+          },
+          "pressure-fear-of-failure": {
+            "description": "安抚恐惧，迈出小小的勇敢一步",
+            "time": "3 分钟",
+            "title": "害怕失败"
+          },
+          "pressure-rest-guilt": {
+            "description": "允许自己好好休息",
+            "time": "3 分钟",
+            "title": "安心休息，不愧疚"
+          },
+          "pressure-disappointing-people": {
+            "description": "安抚担忧，选出哪些是你该承担的",
+            "time": "3 分钟",
+            "title": "害怕让人失望"
+          },
+          "pressure-too-hard-on-yourself": {
+            "description": "像回应朋友一样回应内心的批评声",
+            "time": "3 分钟",
+            "title": "对自己太苛刻"
+          },
+          "pressure-overthinking-exhaustion": {
+            "description": "给忙乱的思绪找个安放之处",
+            "time": "3 分钟",
+            "title": "想太多让人精疲力尽"
+          },
+          "pressure-asking-for-help": {
+            "description": "选好向谁求助，以及怎么开口",
+            "time": "3 分钟",
+            "title": "难以开口求助"
+          },
+          "pressure-life-figured-out": {
+            "description": "缓解时间表的压力，找到你的下一步",
+            "time": "3 分钟",
+            "title": "必须想明白人生的压力"
+          },
+          "panic-reset": {
+            "time": "3 分钟",
+            "title": "惊恐平复",
+            "description": "用有节奏的呼吸和安定的话语缓和惊恐浪潮"
+          },
+          "racing-heart-reset": {
+            "time": "3 分钟",
+            "title": "心跳加快平复",
+            "description": "让狂跳的心一步步慢下来"
+          },
+          "restless-release": {
+            "time": "3 分钟",
+            "title": "释放身体的躁动",
+            "description": "安全地把躁动的能量排出身体"
+          },
+          "pressure-saying-no": {
+            "time": "3 分钟",
+            "title": "温和地拒绝",
+            "description": "找到话语，守护自己的时间"
+          },
+          "message-ex-pause": {
+            "time": "4 分钟",
+            "title": "给前任发消息之前",
+            "description": "暂停冲动，写在一个不会发出去的地方"
+          },
+          "ex-on-my-mind": {
+            "time": "4 分钟",
+            "title": "当你总想起对方时",
+            "description": "给这些念头留一段时间，然后回到今天"
+          },
+          "anger-cool-down": {
+            "title": "给怒火降温",
+            "description": "先让涌上来的怒气过去，再行动",
+            "time": "90 秒"
           }
         }
       },
@@ -370,27 +756,27 @@
         "tools": {
           "phq9": {
             "title": "PHQ-9。抑郁症",
-            "description": "9项黄金标准抑郁严重程度筛查量表",
+            "description": "检查过去两周的情绪低落、疲倦和兴趣丧失。用它看看低落时期是否在好转。",
             "time": "2–3分钟"
           },
           "gad7": {
             "title": "GAD-7。焦虑症",
-            "description": "经验证的7项焦虑严重程度测量量表",
+            "description": "检查过去两周的担忧、紧张和坐立不安。用它长期追踪焦虑。",
             "time": "2分钟"
           },
           "who5": {
             "title": "WHO-5。幸福感",
-            "description": "积极幸福感指数，分数越高越好",
+            "description": "关于平静、活力和日常生活兴趣的五个简短问题。适合定期检查。分数越高越好。",
             "time": "2分钟"
           },
           "dass21": {
             "title": "DASS-21。抑郁、焦虑与压力",
-            "description": "一份综合评估中包含三个子量表",
+            "description": "当压力、情绪低落和紧张混在一起时做更深入的了解。分别给出每一项的结果。",
             "time": "5分钟"
           },
           "assessment-history": {
             "title": "查看评估历史",
-            "description": "回顾过往分数，长期追踪你的进展",
+            "description": "并排查看过往结果，留意情况发生了哪些变化。",
             "time": ""
           }
         }
@@ -434,8 +820,8 @@
       },
       "check-in-self": {
         "label": "检查自己的状态",
-        "subtitle": "简短且经过验证的评估",
-        "info": "PHQ-9和GAD-7等快速临床评估，用于随时间追踪你的状态。"
+        "subtitle": "简短的问题组，长期追踪你的状况",
+        "info": "这些是标准问卷，并非诊断。选一个与你想关注的方面相符的，每隔几周重做一次，看看变化。"
       },
       "sleep-difficulties": {
         "label": "睡眠困难",
@@ -443,11 +829,22 @@
         "info": "一份简短的晚间清单，基于针对睡眠问题最有效的非药物方法背后的习惯。"
       },
       "rejection": {
-        "label": "应对被拒绝",
+        "label": "拒绝与心碎",
         "subtitle": "伤痛是真实的，但故事未必是真的",
         "info": "把实际发生的事和你脑海中关于它意味着什么的那个故事分开来看。"
       }
-    }
+    },
+    "assignmentKind": {
+      "moment": "瞬间",
+      "practice": "练习",
+      "writing": "书写",
+      "link": "链接",
+      "read": "阅读",
+      "checkup": "测评",
+      "course": "课程"
+    },
+    "backTo": "返回{{section}}",
+    "unsavedWhat": "你在这个练习中写下的内容"
   },
   "habitTracker": {
     "title": "习惯追踪器",
@@ -458,13 +855,16 @@
     "habitAdded": "已添加习惯",
     "habitRemoved": "已移除习惯",
     "toastSaveFailedTitle": "无法保存该更改",
-    "howToSummary": "追踪小的日常习惯,看看你的一致性在一周内逐渐积累起来——表格让你的连续记录变得可见,这样更容易坚持下去。",
+    "howToSummary": "勾掉每天的小习惯。表格让你一眼看到这一周。",
     "howToSteps": [
       "添加一个你想养成的习惯——让它小而具体。",
       "每次做到时就点击今天的方格。",
       "回顾整周以看到你的模式,而不只是今天。",
       "当某个习惯不再符合你的需要时,随时都可以删除。"
-    ]
+    ],
+    "addHabitAriaLabel": "添加习惯",
+    "removeHabitAriaLabel": "移除 {{name}}",
+    "toggleDayAriaLabel": "{{day}}的{{habit}}"
   },
   "microTaskGoals": {
     "title": "微任务目标",
@@ -473,13 +873,17 @@
     "taskPlaceholder": "添加一个微任务...",
     "emptyState": "创建你的第一个目标，开始行动",
     "goalCompleted": "目标已完成！",
-    "howToSummary": "把一个更大的目标拆分成你真正能勾选完成的小任务——动力来自完成小事,而不是目标的大小。",
+    "howToSummary": "把目标拆成可以勾掉的小任务。完成小事能积蓄动力。",
     "howToSteps": [
       "为你正在努力的目标命名。",
       "把它拆分成几个小而具体的任务——小到可以在一次坐下来就完成。",
       "完成任务时勾选它们,看着进度条逐渐填满。",
       "随着目标的发展添加更多任务;中途调整也没关系。"
-    ]
+    ],
+    "addGoalAriaLabel": "添加目标",
+    "goalProgressAriaLabel": "{{goal}} 的进度",
+    "deleteGoalAriaLabel": "删除 {{goal}}",
+    "addTaskAriaLabel": "添加任务"
   },
   "exposureLadder": {
     "title": "暴露阶梯",
@@ -504,7 +908,7 @@
     "added": "已添加到你的阶梯",
     "greatProgress": "很棒的进展！",
     "everyAttempt": "每一次尝试都在积累力量",
-    "cancel": "Cancel",
+    "cancel": "返回",
     "toastAddFailedTitle": "添加项目失败",
     "toastRecordFailedTitle": "记录尝试失败",
     "toastDeleteFailedTitle": "删除失败"
@@ -525,7 +929,7 @@
     "saveComplete": "保存并完成",
     "howItWorks": "使用原理",
     "toastSaveFailedTitle": "保存失败",
-    "howToSummary": "当一个焦虑的想法让你感到不堪重负时，这个工具会引导你客观地审视它——寻找支持和反对的证据——以形成更平衡的看法。",
+    "howToSummary": "查看支持和反对某个念头的证据，再找一个更平衡的想法。",
     "howToSteps": [
       "把情境和自动出现的想法原样写下来。",
       "给情绪命名，并说明它有多强烈。",
@@ -545,8 +949,8 @@
     "thoughtLabel": "想法：",
     "balancedLabel": "平衡想法：",
     "back": "返回",
-    "cancel": "取消",
-    "cancelConfirmDescription": "你目前写下的内容——情境、想法以及任何证据——都将丢失，且无法撤销。",
+    "cancel": "返回",
+    "cancelConfirmDescription": "你目前写下的内容将会丢失。此操作无法撤销。",
     "cancelConfirmDiscard": "放弃",
     "cancelConfirmKeepGoing": "继续",
     "cancelConfirmTitle": "要放弃这次思维挑战吗？",
@@ -587,7 +991,8 @@
       "羞愧",
       "孤独",
       "害怕"
-    ]
+    ],
+    "startOver": "重新开始"
   },
   "worryTimeScheduler": {
     "title": "忧虑时间安排器",
@@ -606,7 +1011,7 @@
     "processTitle": "处理这个担忧",
     "whatDecided": "你决定了什么/意识到了什么？",
     "markProcessed": "标记为已处理",
-    "cancel": "取消",
+    "cancel": "返回",
     "parkWorryBtn": "先搁置",
     "pendingCount": "待处理（{{count}}）",
     "addedOn": "添加于 {{date}}",
@@ -621,7 +1026,7 @@
     "revisitAt": "于{{date}}重新查看",
     "notUntil": "要到{{date}}才到时间——如果需要，您仍可以提前处理。",
     "toastSaveFailedTitle": "无法保存",
-    "howToSummary": "与其把担忧推开或陷在其中,不如把它留到specific的时间再处理。这让你的大脑可以安心地现在停下来,因为你知道自己会回头再想它。",
+    "howToSummary": "把担忧暂存到稍后某个固定时间。知道自己会回来处理，大脑就可以先停下。",
     "howToSteps": [
       "写下担忧,选择你将在何时重新审视它。",
       "放下它,直到那个时刻到来——你已经安排好了。",
@@ -648,7 +1053,12 @@
       "保存今天的记录以查看你的精力平衡。",
       "每天回来，留意哪些事情消耗或帮助你的精力的规律。"
     ],
-    "energyBalance": "能量平衡"
+    "energyBalance": "能量平衡",
+    "balanceDescLow": "今天的消耗明显超过补充，看起来今天需要真正的恢复，而不只是任务之间安静一小时。",
+    "balanceDescDeficit": "今天略有亏空，再增加几项小小的补充，就能在明天之前恢复平衡。",
+    "balanceDescGood": "今天的补充与消耗持平或更多，说明这个节奏可以持续。",
+    "addDrainAriaLabel": "添加消耗精力的项目",
+    "addGainAriaLabel": "添加补充精力的项目"
   },
   "behavioralActivation": {
     "title": "行为激活记录",
@@ -689,11 +1099,11 @@
     "pleasureHint": "这件事有多让你感到愉悦？",
     "masteryHint": "你觉得自己有多大的成就感？",
     "toastSaveFailedTitle": "无法保存",
-    "howToSummary": "行为激活通过安排带来愉悦感或成就感的活动来对抗低落情绪——即使在你感到有动力去做之前也可以开始。",
+    "howToSummary": "安排能带来愉悦或成就感的小活动。不必等有动力了再做。",
     "howToSteps": [
       "从快速选项中选择一项活动,或添加你自己的——小事也算数。",
       "即使没有动力也去做这项活动——行动通常先于动力出现,而不是之后。",
-      "之后,评估它带给你多少愉悦感和成就感——这能建立关于什么真正有帮助的真实证据。",
+      "之后，评价它帮了多大忙。时间久了，你会看到什么对你有效。",
       "当你想不出点子时,查看你的已完成列表。"
     ]
   },
@@ -711,14 +1121,15 @@
     "distractions": "Distractions",
     "toastSavedTitle": "专注时段已保存",
     "toastSaveFailedTitle": "无法保存",
-    "howToSummary": "选择一项任务和一个时间段,然后保护好这段时间。干扰会被记录下来而不是立即处理,这样它们就不会把你拉出专注状态。",
+    "howToSummary": "选一项任务和一个时间段。分心的念头先写下来，而不是马上行动。",
     "howToSteps": [
       "为你将专注的唯一任务命名,并选择一个时长。",
       "开始这个时间段,只专注于那项任务。",
       "当有事情让你分心时,把它记在捕捉器里,而不是停下来处理。",
       "最后,给你的专注度打分,并记下你完成了什么。"
     ],
-    "durationLabel": "时长"
+    "durationLabel": "时长",
+    "logDistractionAriaLabel": "记录分心事项"
   },
   "ruminationTimer": {
     "title": "反刍思维计时器",
@@ -731,10 +1142,10 @@
     "sessionSavedDesc": "你正在建立更健康的思维模式。",
     "insightPlaceholder": "你有什么新的领悟吗？这个担忧是可以采取行动的吗？",
     "thoughtPlaceholder": "写下你心中所想...",
-    "howToSummary": "允许自己思考一个担忧——但只在设定的时间内。这样可以把反复思虑限制在一定范围内,而不是让它占据你一整天。",
+    "howToSummary": "给担忧设定固定时间。计时结束后，继续过你的一天。",
     "howToSteps": [
       "明确你想要专注思考的具体想法或担忧。",
-      "启动计时器,让自己充分地想清楚——不judge、不解决,只是思考。",
+      "开始计时，把它想一想。不评判，不解决。",
       "时间到了就停下来,在继续之前写下任何领悟。",
       "如果这个担忧之后又出现,提醒自己你已经给过它应有的时间了。"
     ],
@@ -790,7 +1201,7 @@
         "description": "设定一个特定时间来重新面对这个担忧"
       }
     },
-    "howToSummary": "使用经典的忧虑树方法，把一个担忧分类为你可以采取行动的事，或者你需要放下的事。",
+    "howToSummary": "把担忧分成可以采取行动的和需要放下的。",
     "howToSteps": [
       "给让你困住的担忧起个名字。",
       "问问自己：我真的能对此做些什么吗？",
@@ -801,7 +1212,7 @@
   },
   "anxietyCycle": {
     "title": "焦虑循环",
-    "description": "焦虑通过一个循环自我维持。理解这个循环是打破它的第一步。",
+    "description": "焦虑通过一个循环自我强化。看清这个循环有助于打破它。",
     "steps": {
       "trigger": {
         "label": "触发因素",
@@ -828,13 +1239,13 @@
     "tryTool": "尝试一个工具",
     "cycleRepeatsNote": "↻ 这个循环会随着时间不断重复并加剧",
     "keyTakeawayLabel": "关键要点",
-    "keyTakeawayText": "回避带来的是短期缓解，却会造成长期伤害。打破这个循环意味着逐步面对恐惧，而不是回避它。这正是暴露疗法的基础。",
+    "keyTakeawayText": "回避恐惧会带来短暂的轻松，却让焦虑持续。逐步面对它才能打破循环。",
     "tryThoughtChallengerBtn": "试试思维挑战工具 →",
-    "howToSummary": "焦虑通过一个循环不断自我强化。点击每个阶段,了解发生了什么以及为什么会持续下去。",
+    "howToSummary": "点按每个阶段，看看发生了什么以及循环为何持续。",
     "howToSteps": [
       "点击循环中的每个阶段,阅读那个时刻发生了什么。",
       "注意你通常会在循环的哪个环节卡住。",
-      "使用下方相关的工具练习在该阶段打破这个循环。"
+      "使用下方的相关工具，练习打断这个循环。"
     ]
   },
   "cognitiveDistortions": {
@@ -887,7 +1298,7 @@
         "fix": "考虑所有可能的解释，而不只是自责。"
       }
     ],
-    "howToSummary": "思维陷阱会让情况感觉比实际更糟。点击每一项,查看例子和应对方式。",
+    "howToSummary": "思维陷阱让事情感觉比实际更糟。点按任意一个，查看例子和走出来的办法。",
     "howToSteps": [
       "点击一种思维扭曲,看看它在你脑海中听起来像什么样的真实例子。",
       "阅读旁边建议的重新框定方式。",
@@ -946,7 +1357,7 @@
       "physical": "身体",
       "digital": "数字生活"
     },
-    "howToSummary": "一个界限只有在你需要之前就准备好话语时才有效。现在,在你平静的时候,写下这个界限和一段回应话术。",
+    "howToSummary": "趁现在平静，写下你的界限和你会用的话语。",
     "howToSteps": [
       "选择你需要设立界限的生活领域。",
       "用简单明了的语言写下这个界限本身。",
@@ -1035,7 +1446,7 @@
     ],
     "toastCopiedTitle": "已复制！",
     "toastCopiedDescription": "脚本已复制到剪贴板。",
-    "howToSummary": "为困难对话预先写好的话术——选一个,根据你的情况填空,然后原样使用或作为起点。",
+    "howToSummary": "应对艰难对话的现成话术。选一个，填空，可以直接使用或以它为起点。",
     "howToSteps": [
       "按类别浏览,或查看所有模板来找到你需要的对话。",
       "点击一个模板打开它,用你自己的细节填入括号部分。",
@@ -1056,7 +1467,8 @@
     "saveButtonLabel": "保存",
     "savedButtonLabel": "已保存",
     "copiedButtonLabel": "已复制!",
-    "copyToClipboardButtonLabel": "复制到剪贴板"
+    "copyToClipboardButtonLabel": "复制到剪贴板",
+    "closeTemplate": "关闭模板"
   },
   "crisisCopingPlan": {
     "title": "危机应对计划",
@@ -1074,7 +1486,7 @@
     "reasonsPlaceholder": "对你来说最重要的东西。人、目标、价值观...",
     "saved": "计划已保存！",
     "savedDesc": "你的危机应对计划已更新。",
-    "introText": "基于斯坦利-布朗模型的结构化安全计划。请与你的治疗师一起完成，或自行完成。",
+    "introText": "一份分步安全计划。可以自己填写，也可以和治疗师一起填写。",
     "supportContactsTitle": "5. 我可以联系求助的人",
     "supportContactsSubtitle": "在需要支持时可以联系的人",
     "professionalsTitle": "6. 专业人士与危机热线",
@@ -1111,7 +1523,15 @@
       "添加能帮助你感到分心或踏实的人和地方。",
       "列出支持联系人和专业人士,让号码都集中在一处。",
       "保存它,并在你的情况发生变化时随时回来更新。"
-    ]
+    ],
+    "savedOnDevice": "已保存在此设备上",
+    "savedOnDeviceBody": "你随时可以在这里打开。下次联网打开时，它会添加到你的账户中。",
+    "removeItem": "移除“{{item}}”",
+    "addItem": "添加到{{title}}",
+    "removeContact": "移除“{{name}}”",
+    "removeProfessional": "移除“{{name}}”",
+    "addSupportContact": "添加支持联系人",
+    "addProfessional": "添加专业人士"
   },
   "innerCriticTranslator": {
     "title": "内在批评者转译器",
@@ -1143,7 +1563,7 @@
     "compassionateTranslationLabel": "慈悲的转译：",
     "tryThis": "试试这个：",
     "nextTip": "下一个提示",
-    "saveToLibrary": "保存到词库",
+    "saveToLibrary": "保存转译",
     "needInspiration": "需要灵感？试试一个例子：",
     "yourKinderVocabulary": "你的温柔词汇库",
     "backToTranslator": "返回翻译工具",
@@ -1153,7 +1573,7 @@
     "toastSavedDescription": "已添加到你的温柔词汇库。",
     "toastDeletedTitle": "已删除",
     "toastDeletedDescription": "转译已移除。",
-    "howToSummary": "当你的内在批评者变得强烈时，这个工具会帮助你察觉那个苛刻的想法，并用更温和、更真实的声音重新表达它。",
+    "howToSummary": "抓住一个严厉的念头，用更温和、更公允的语气改写。",
     "howToSteps": [
       "准确写下你内在批评者说的话。",
       "如果不知道如何回应，可以使用引导提示。",
@@ -1190,7 +1610,7 @@
     "toastSavedTitle": "会前准备已保存",
     "toastSavedDescription": "你的笔记已为下次会话做好准备。",
     "toastSaveFailedTitle": "无法保存您的笔记",
-    "howToSummary": "记下本周发生的事情以及你想提出的话题,这样你进入下一次治疗时是有准备的,而不是当场努力回忆一切。",
+    "howToSummary": "记下这周发生了什么、你想提出什么，让自己有备而来。",
     "howToSteps": [
       "趁记忆还新鲜时,记下这一周发生的事以及当时的感受。",
       "写下你最想提出的那一件事。",
@@ -1236,13 +1656,14 @@
     "entryIntensity": "{{emotion}} · 强度 {{intensity}}/10",
     "emptyTitle": "还没有记录任何触发因素。",
     "emptySubtitle": "追踪规律有助于你和你的治疗师。",
-    "howToSummary": "记录是什么引发了强烈情绪、强度如何、以及你是如何反应的——比较几条记录后,模式就会变得清晰。",
+    "howToSummary": "记下是什么引发了强烈情绪以及你的反应。记录几次后规律就会显现。",
     "howToSteps": [
       "尽可能在事情发生后立即记录情况,这样细节还很清晰。",
       "选择它引发的感受,并评估其强度。",
       "记录你实际上是如何反应的——而不是你希望自己怎样反应。",
       "时常回顾过去的记录,找出反复出现的触发因素或有用的应对方式。"
-    ]
+    ],
+    "deleteEntryAriaLabel": "删除记录"
   },
   "weeklyReflection": {
     "title": "每周反思",
@@ -1266,7 +1687,7 @@
     "habitHint": "一个每周5分钟的习惯，效果会迅速累积。",
     "toastSavedTitle": "反思已保存",
     "toastSavedDescription": "很棒，你反思了这一周。",
-    "howToSummary": "每周与自己进行一次简短的回顾——什么顺利、什么困难、下次会怎么做不同——随着时间推移建立自我意识。",
+    "howToSummary": "什么顺利、什么艰难，以及你会做哪些不同的选择。每周简短回顾。",
     "howToSteps": [
       "写下这周顺利的一两件事。",
       "记下感觉有挑战或困难的地方。",
@@ -1287,7 +1708,7 @@
     "toastAddedTitle": "挑战已添加",
     "toastAddFailedTitle": "无法保存挑战",
     "toastRemovedTitle": "挑战已移除",
-    "howToSummary": "设定小的社交挑战,追踪你的尝试,一步步建立自信——目标是练习,不是完美。",
+    "howToSummary": "设定小型社交挑战并记录。重在练习，不求完美。",
     "howToSteps": [
       "添加一个小的社交挑战——选一个例子或写下你自己的。",
       "在尝试之前评估它感觉有多难。",
@@ -1306,7 +1727,7 @@
     "difficultyMedium": "中",
     "difficultyHigh": "高",
     "saving": "保存中…",
-    "cancel": "取消",
+    "cancel": "返回",
     "orPickExample": "或选择一个示例：",
     "loadingChallenges": "正在加载您的挑战…",
     "difficultyShort": "难度 {{value}}/10",
@@ -1348,7 +1769,7 @@
     "history": "History",
     "toastSavedTitle": "工作表已保存",
     "toastSaveFailedTitle": "无法保存",
-    "howToSummary": "基于改变阶段模型,这份工作表帮助你准确了解自己在某个转变中的实际位置,这样你就能迈出切合实际的下一步,而不是强行迈向一个太遥远的阶段。",
+    "howToSummary": "找到你在某项改变中所处的位置，让下一步恰到好处，而不是迈得太远。",
     "howToSteps": [
       "描述你正在经历的具体变化或转变。",
       "诚实地选择符合你当前实际状况的阶段——而不是你希望自己所处的阶段。",
@@ -1357,7 +1778,7 @@
     ]
   },
   "common": {
-    "cancel": "Cancel",
+    "cancel": "返回",
     "save": "Save",
     "back": "Back",
     "next": "Next",
@@ -1438,7 +1859,7 @@
       "lowDesc": "你的回答表明目前情况大体上是可控的。",
       "moderateDesc": "已经显现出真实的压力。在它进一步加重之前，值得做一些小的调整。",
       "highDesc": "这是不小的负担。下面的步骤值得付诸行动，而不只是阅读。",
-      "criticalDesc": "你的回答描述了一种难以长期承受的压力水平。也请考虑就此与你的治疗师或其他专业人士谈谈。"
+      "criticalDesc": "这种程度的压力很难长期承受。请与你的治疗师或其他专业人士谈谈。"
     },
     "recommendations": {
       "overload": [
@@ -1461,7 +1882,7 @@
         "这是需要做出重大改变的信号——不要独自硬撑"
       ]
     },
-    "howToSummary": "这项评估从三个维度衡量职业倦怠,让你看到真正导致它的原因,而不仅仅是感觉倦怠。",
+    "howToSummary": "从三个方面检查倦怠，看看是什么在驱动它。",
     "howToSteps": [
       "根据你最近实际的感受诚实回答,而不是你认为自己应该有的感受。",
       "完成全部九个问题——每个问题都对应下面三个维度中的一个。",
@@ -1469,32 +1890,33 @@
       "定期重新进行测评,并查看你的历史记录,看看情况是否在改善。"
     ],
     "recommendationsBasedOn": "主要基于你的{{dimension}}得分——那是这些建议最能帮上忙的地方。",
-    "recommendationsBalanced": "你的三个方面相当均衡，因此这些建议各方面都有涉及。"
+    "recommendationsBalanced": "你的三个方面相当均衡，因此这些建议各方面都有涉及。",
+    "savedTitle": "评估已保存"
   },
   "tippSkillTool": {
-    "title": "TIPP 技能 · DBT 情绪调节",
-    "description": "TIPP 通过作用于身体生理机制，快速缓解难以承受的情绪。请选择一种技巧。",
+    "title": "TIPP 技能",
+    "description": "四个基于身体的快速方法，让强烈情绪降下来。选一个。",
     "techniques": {
       "temperature": {
         "label": "温度调节",
-        "tagline": "快速冷却你的神经系统",
+        "tagline": "用凉水让节奏慢下来",
         "steps": [
-          "在碗中装满冷水，或拿一个冰袋。",
-          "深吸一口气并屏住（如果感觉舒适的话）。",
-          "将脸浸入冷水中 30 秒，或将冰袋敷在脸部/手腕上。",
-          "专注于这种身体上的感觉——寒冷能盖过情绪强度。",
-          "根据需要重复 2-3 次。"
+          "首先：如果你有心脏病、低血压、进食障碍或会受寒冷影响的疾病，请跳过此项，除非医生说是安全的。",
+          "在碗里装凉水，或使用凉的湿毛巾，或用布包好的冰袋。",
+          "身体前倾，将凉水或毛巾敷在脸上 15 到 30 秒。保持正常呼吸。",
+          "留意这股凉意。对很多人来说，它会减慢心率并缓和情绪。",
+          "休息一下，如果有帮助，再重复一两次。"
         ]
       },
       "intense-exercise": {
         "label": "剧烈运动",
         "tagline": "燃烧掉情绪能量",
         "steps": [
-          "选择一项剧烈运动：开合跳、原地跑步、俯卧撑，或快速爬楼梯。",
-          "尽全力坚持 20 分钟，如果做不到 20 分钟，至少坚持 5 分钟。",
+          "选一种对你身体安全的运动：快走、爬楼梯、跳舞或原地跑。",
+          "活动要足够快，让心率上升，持续几分钟；如感觉舒适，最长可到 20 分钟。",
           "专注于你的呼吸和身体，而不是情绪本身。",
-          "结束后：逐渐放慢速度，做拉伸，喝点水。",
-          "留意你的情绪强度发生了怎样的变化。"
+          "之后逐渐放慢，拉伸并喝些水。",
+          "如果感到胸痛、头晕欲倒或异常气短，请立即停止。若不缓解，请就医。"
         ]
       },
       "paced-breathing": {
@@ -1540,19 +1962,22 @@
     "useAnotherTechnique": "尝试另一种技巧",
     "toastSaved": "TIPP 练习记录已保存",
     "toastSaveFailed": "保存失败，请重试",
-    "howToSummary": "TIPP利用你身体的生理反应快速平息压倒性的情绪——选择一种技巧并坚持完成。",
+    "howToSummary": "选一个技巧，跟着做完。",
     "howToSteps": [
       "选择一种适合你现在条件的技巧。",
       "开始之前评估这种感觉有多强烈。",
       "按照该技巧的步骤进行。",
       "之后再次评估强度，看看有什么变化。"
-    ]
+    ],
+    "breatheIn": "吸气",
+    "breatheHold": "屏住",
+    "breatheOut": "呼气"
   },
   "attachmentStylesGuide": {
     "title": "依恋类型",
-    "description": "你在早期生活中学会的连接方式，塑造了你今天的人际关系模式。觉察是改变的第一步。",
+    "description": "你早年学会的与人联结的方式，影响着现在的人际关系。",
     "keyTakeawayLabel": "关键要点",
-    "keyTakeaway": "依恋类型并非一成不变。通过觉察和练习——往往在治疗中——你可以逐渐发展出“后天习得的安全型依恋”。大多数人会根据不同情境表现出多种依恋类型的混合。",
+    "keyTakeaway": "类型并非一成不变。通过觉察和练习（通常在治疗中），你可以变得更有安全感。大多数人是几种类型的混合。",
     "styles": {
       "secure": {
         "name": "安全型",
@@ -1595,19 +2020,19 @@
         ]
       }
     },
-    "howToSummary": "你在生命早期学会建立联系的方式塑造了你现在的关系模式。点击每种类型,查看它的特征。",
+    "howToSummary": "点按每种类型查看其特征。",
     "howToSteps": [
       "点击每种依恋类型,阅读其核心模式和特征。",
-      "注意哪种(或哪些)类型最像你——大多数人是根据关系不同而混合存在的。",
+      "留意哪些类型听起来像你。大多数人是几种类型的混合。",
       "将此作为自我理解的起点,而不是一个固定的标签。"
     ]
   },
   "stressResponseExplainer": {
     "title": "压力反应",
-    "description": "你的神经系统对感知到的威胁有四种自动反应，它们都不是“错误的”——都是求生策略。",
+    "description": "面对威胁，身体有四种自动反应。没有哪种是错的。它们都是求生方式。",
     "signsOf": "「{{name}}」反应的表现：",
     "keyTakeawayLabel": "关键要点",
-    "keyTakeaway": "这些反应是自动产生的——你的身体正在努力保护你。学会识别自己默认的反应类型，有助于你做出更有意识的选择。",
+    "keyTakeaway": "这些反应是自动的：你的身体在保护你。了解自己常见的那一种，有助于选择接下来怎么做。",
     "tryTipp": "尝试 TIPP 技能进行调节 →",
     "responses": {
       "fight": {
@@ -1651,7 +2076,7 @@
         ]
       }
     },
-    "howToSummary": "你的神经系统对感知到的威胁有四种自动反应。点击每一种,了解它的表现并知道你通常默认使用哪一种。",
+    "howToSummary": "点按每种反应查看它的迹象，找出你常见的那一种。",
     "howToSteps": [
       "点击每种反应,查看它的表现。",
       "注意在压力下哪种反应对你来说最熟悉。",
@@ -1660,9 +2085,9 @@
   },
   "windowOfToleranceExplainer": {
     "title": "耐受窗口",
-    "description": "你的神经系统有一个可以应对压力的“窗口”。超出这个窗口，你就会进入失调状态。",
+    "description": "有一个区间，你在其中能够应对压力。超出这个区间，你会感觉过于紧绷或停摆。",
     "keyTakeawayLabel": "关键要点",
-    "keyTakeaway": "创伤、压力和睡眠不足都会缩小你的耐受窗口，而治疗、调节技巧和自我照顾则能拓宽它。目标不是永远不离开这个窗口，而是能更快地回到其中。",
+    "keyTakeaway": "压力、创伤和睡眠不足会让窗口变窄。休息、治疗和平复技能会让它变宽。目标是更快回来，而不是永远不离开。",
     "tryBreathing": "尝试呼吸与扎根练习 →",
     "zones": {
       "hyperarousal": {
@@ -1702,7 +2127,7 @@
         "regulation": "运动、感官刺激、改变体温"
       }
     },
-    "howToSummary": "你的神经系统有一个你能很好应对压力的区域。阅读每个区域,识别你何时离开了它,以及什么能帮你回来。",
+    "howToSummary": "阅读每个区域，留意自己何时离开了窗口，以及什么能帮你回来。",
     "howToSteps": [
       "阅读所有三个区域以了解整个范围。",
       "注意你现在正处于哪个区域。",
@@ -1712,14 +2137,14 @@
   "urgeSurfingTimer": {
     "title": "冲动冲浪计时器",
     "activeTitle": "冲动冲浪中",
-    "description": "冲动通常会在 15-20 分钟内达到顶峰并逐渐消退。这个工具引导你“冲浪”渡过这股冲动，而不是付诸行动。",
+    "description": "冲动会升起，大约 15 到 20 分钟内过去。顺着这波浪潮，而不是照着它行动。",
     "whatUrge": "你正在经历什么样的冲动？",
     "urgePlaceholder": "例如：想喝酒的冲动、想刷手机的冲动、想自我隔离的冲动……",
     "howIntenseNow": "它现在有多强烈？（{{intensity}}/10）",
     "barelyNoticeable": "0：几乎察觉不到",
     "overwhelming": "10：难以承受",
     "howItWorksLabel": "冲动冲浪的原理：",
-    "howItWorksDesc": "你像观察一道波浪一样观察这股冲动——不去对抗它，也不向它屈服。每隔 3 分钟会出现引导提示，帮助你保持专注于当下。大多数冲动会在 15 分钟内失去其巅峰强度。",
+    "howItWorksDesc": "像看海浪一样观察冲动，不对抗也不屈服。每 3 分钟会出现一条提示。大多数冲动会在 15 分钟内减弱。",
     "startSurf": "开始 15 分钟的冲动冲浪",
     "pause": "暂停",
     "resume": "继续",
@@ -1731,7 +2156,7 @@
     "saveFinish": "保存并完成",
     "saving": "正在保存…",
     "surfedTheWave": "你成功渡过了这股浪潮。",
-    "intensityDropped": "冲动强度下降了 {{points}} 分——这证明你的神经系统能够安然渡过它。",
+    "intensityDropped": "冲动下降了 {{points}} 分。你扛过来了。",
     "stayedWithDiscomfort": "你与这份不适共处，而没有付诸行动，这正是这项练习的核心。",
     "startNewSession": "开始新的练习",
     "toastSaved": "练习已保存，做得很好",
@@ -1742,7 +2167,7 @@
       "p2": "冲动就像波浪——它们会累积、达到顶峰，然后消退。你是海岸，而不是波浪本身。",
       "p3": "不加评判地观察这股冲动，它只是一条信息，不是一道命令。",
       "p4": "你已经过了一半时间。许多冲动会在 5-10 分钟之间达到顶峰，留意它是否正在发生变化。",
-      "p5": "你不等于你的冲动。感受与行动之间存在空间，而你正处在这个空间之中。"
+      "p5": "你不等于你的冲动。感受和行动之间有空间。"
     },
     "howToSteps": [
       "留意这种冲动，而不对它采取行动。",
@@ -1752,7 +2177,7 @@
   },
   "relapsePreventionPlan": {
     "title": "复发预防计划",
-    "description": "识别你的风险因素，制定计划以保持在正轨上。请定期与你的治疗师一起回顾这份计划。",
+    "description": "了解你的风险，并制定保持正轨的计划。和你的治疗师一起回顾。",
     "commitmentsLabel": "我的承诺",
     "commitmentsSubtitle": "你要承诺做到什么？用你自己的话写下来。",
     "commitmentsPlaceholder": "例如：我承诺在情况恶化之前主动寻求帮助……",
@@ -1781,13 +2206,15 @@
         "placeholder": "例如：我的治疗师、我最好的朋友 Sarah……"
       }
     },
-    "howToSummary": "在风险演变成倒退之前识别出它们,并在需要的时刻准备好计划。",
+    "howToSummary": "及早发现风险，提前备好计划。",
     "howToSteps": [
       "诚实地列出你的触发因素和早期预警信号,即使是很小的那些。",
       "写下你在那一刻真正能用上的应对策略,而不只是理论上的。",
       "添加你可以联系的人,并承诺在事情恶化之前就去联系他们。",
       "定期与你的治疗师一起回顾这个计划,并随着你对自己的了解增多而更新它。"
-    ]
+    ],
+    "removeItem": "移除“{{item}}”",
+    "addItem": "添加到{{title}}"
   },
   "needFinder": {
     "showMe": "为我展示",
@@ -1797,8 +2224,8 @@
   },
   "stabilitySprint": {
     "meta": {
-      "title": "7 天稳定冲刺计划",
-      "description": "用 7 天时间打好你的心理健康基础"
+      "title": "用一周走出停滞",
+      "description": "可选的 7 天课程：每天一个问题、一个实际步骤。"
     },
     "dashboard": "仪表板",
     "back": "返回",
@@ -1831,7 +2258,7 @@
       },
       "2": {
         "title": "压力下的呼吸控制",
-        "subtitle": "带计时器的引导式4-7-8呼吸法"
+        "subtitle": "缓慢呼吸：吸气数四下，呼气数六下"
       },
       "3": {
         "title": "捕捉想法",
@@ -1853,6 +2280,34 @@
         "title": "进展反思",
         "subtitle": "回顾这一周并庆祝成果"
       }
+    },
+    "plain": {
+      "backHome": "返回首页",
+      "doneLabel": "完成",
+      "courseTitle": "用一周走出停滞",
+      "toastDone": "在“每日练习”中继续保持这些技能。",
+      "subtitlePractical": "针对你正在面对的事，每天一个实际步骤。",
+      "builtAround": "围绕你的选择打造",
+      "changeAreas": "更改这些",
+      "noAreasTitle": "告诉我们你希望在哪方面获得帮助",
+      "noAreasBody": "选择你心里挂念的事，每一天都会围绕它设计。你也可以不选直接开始。",
+      "chooseAreas": "选择关注领域",
+      "forArea": "针对：{{area}}",
+      "doneTitle": "你完成了第一周",
+      "doneBodyPractical": "你说出了正在发生的事，为最艰难的时刻做了计划，检验了让它持续的念头，梳理了诱发因素，并练习了更公允的声音。接下来由“今日重点”延续，每天一小步。",
+      "toFocus": "前往“今日重点”",
+      "toPractice": "前往“每日练习”",
+      "youWrote": "你这周写下的内容",
+      "introPractical": "七天，每天约五分钟。每天针对你实际面对的事问一个问题，并像治疗师那样给你一件可以实际去做的事。做完一件，明天再回来做下一件。",
+      "start": "开始第 1 天",
+      "dayDone": "第 {{day}} 天已完成",
+      "comeBackFor": "明天是第 {{day}} 天：{{title}}",
+      "tomorrowFor": "明天针对：{{area}}",
+      "tomorrowQuestion": "明天的问题",
+      "untilThenLabel": "在那之前",
+      "comeBackHint": "每一天在上一天完成 24 小时后开放。",
+      "todayFor": "今天针对：{{area}}",
+      "weekFor": "本周针对：{{areas}}"
     }
   },
   "toolkitPage": {
@@ -1862,7 +2317,7 @@
     },
     "backAriaLabel": "返回",
     "heading": "工具箱",
-    "intro": "所有实用工具尽在一处。描述你正在经历的事情，我们会为你打开合适的工具。",
+    "intro": "所有实用内容集中在一处，按你需要的时机分类。",
     "finder": {
       "heading": "告诉我们你正在经历什么",
       "placeholder": "例如：我总是忍不住想工作的事",
@@ -1879,22 +2334,28 @@
     "skillsHeading": "技能",
     "skillsIntro": "需要反复练习的内容，它们不是一次就能掌握的，而是每次回顾都会变得更容易。",
     "mainAriaLabel": "工具箱",
-    "skillMeta": "{{duration}} 分钟 · 可反复练习"
+    "skillMeta": "{{duration}} 分钟 · 可反复练习",
+    "titlePlain": "工具箱",
+    "tabExercises": "练习",
+    "tabExercisesHint": "按主题分类的技能",
+    "subtitleSkills": "在艰难时刻之间培养的技能。"
   },
   "coldReset": {
     "toastLoggedTitle": "已记录",
     "toastLogFailedTitle": "无法记录此内容——你的重置仍然计数，但我们无法保存它",
-    "howToSummary": "寒冷会在几秒内通过触发身体的潜水反射来减慢你的心率。按顺序完成这三个步骤，或准备好后点击\"Next step\"直接跳到下一步。",
+    "howToSummary": "皮肤接触冰凉的东西可以减慢心率、缓和情绪。共三步；点按“下一步”可提前进入下一步。",
     "howToSteps": [
       "在整个步骤时间内，把冷水或冷的东西敷在脸上或手腕上。",
       "点击\"Next step\"提前进入下一步，或等计时器结束——两种方式都会让你继续。",
       "完成最后一步后，先留意一下呼吸，再点击\"I'm done\"。"
-    ]
+    ],
+    "caution": "如果你有心脏病、低血压、进食障碍或会受寒冷影响的疾病，请跳过冷刺激步骤，除非医生说是安全的。第 3 步适合所有人。",
+    "intro": "凉水可以减慢心率、缓和情绪。三个步骤，约两分钟。"
   },
   "nameIt": {
     "toastSaveFailedTitle": "无法保存此内容——仍然计数，但我们无法记录它",
     "oneWordPlaceholder": "一个词",
-    "howToSummary": "给一种感觉起一个名字，能安抚大脑中驱动这种感觉的部分。选一个词，静静感受片刻，然后说出感觉如何。",
+    "howToSummary": "说出一种感受有助于让它平复。选一个词，停一停，再说说感觉如何。",
     "howToSteps": [
       "点按一个建议的词，或输入你自己的词。",
       "对自己说出那句话，让这个词就在那里，不必去改变它。",
@@ -1912,11 +2373,11 @@
     "whatHappenedHeading": "发生了什么？",
     "whatHappenedSubheading": "只说事实，先不加上你给它的意义。",
     "whatHappenedPlaceholder": "例如：他们没有回复我的消息 / 我没有得到那份工作 / 我问的时候他们说不",
-    "howToSummary": "被拒绝常常伴随着超出事实本身的故事——\"没有人想要我\"\"我会永远孤单一人\"。这个练习把发生的事从那个故事中分开，然后检验它。",
+    "howToSummary": "被拒绝时常会附带一个故事，比如“没人要我”。把发生的事和这个故事分开，再检验它。",
     "howToSteps": [
       "描述实际发生的事，先不要解读它。",
       "注意你脑海中关于这件事意味着什么的那个故事。",
-      "检验那个故事：在这种情况下你会对朋友说什么？有没有一次它并不是真的？"
+      "检验这个故事：你会对朋友说什么？它有没有被证明不是真的？"
     ],
     "continueBtn": "继续",
     "back": "返回",
@@ -1924,18 +2385,18 @@
     "theStorySubheading": "在你脑海中，这对你或你的未来意味着什么？",
     "theStoryPlaceholder": "例如：这意味着我不够好 / 永远不会有人想要我 / 我总是把这件事做错",
     "whatsTrueHeading": "什么才是真正的事实？",
-    "whatsTrueSubheading": "在完全相同的情况下你会对朋友说什么？有没有一次这个故事并不成立？",
-    "whatsTruePlaceholder": "例如：一次拒绝不能预测未来的每一次拒绝。这很痛，但这不代表那个故事是真的。",
+    "whatsTrueSubheading": "在这种情况下，你会对朋友说什么？",
+    "whatsTruePlaceholder": "例如：一次被拒绝并不能预测下一次。",
     "complete": "完成",
     "wellDone": "这需要勇气。",
-    "completeMessage": "被拒绝之所以痛，是因为这件事对你很重要，不是因为那个故事是真的。现在请像对待你爱的人一样，善待自己。",
+    "completeMessage": "被拒绝会痛，是因为它重要，而不是因为那个故事是真的。此刻请善待自己。",
     "workThroughAnother": "再做一次",
     "toastSavedTitle": "重构内容已保存"
   },
   "sleepWindDown": {
     "title": "睡前放松",
-    "description": "一份简短的晚间清单，基于针对睡眠问题最有效的非药物方法背后的习惯。",
-    "howToSummary": "这些步骤本身不会解决某一个糟糕的夜晚，但在大多数晚上坚持做，才是真正帮助你的身体学会何时该放松下来的方法。",
+    "description": "基于经过验证的睡眠习惯的简短睡前清单。",
+    "howToSummary": "一个晚上改变不了睡眠。大多数晚上都这样做，身体才会学会何时放松下来。",
     "howToSteps": [
       "在尝试入睡之前，完成今晚的清单。",
       "勾选你真正做到的事项——部分完成也算。",
@@ -1943,7 +2404,7 @@
     ],
     "lastNightLabel": "昨晚",
     "stepsFollowed": "项步骤已完成",
-    "stillAwakeTip": "感觉过了20分钟还醒着吗？起身，在昏暗的灯光下做些平静的事，感到困了再回去。躺着强迫自己入睡往往会适得其反。",
+    "stillAwakeTip": "躺了约 20 分钟还醒着？起床，在昏暗的光线下做点平静的事，困了再回去。",
     "doneRatio": "今晚 {{done}}/{{total}}",
     "saveBtn": "保存今晚",
     "toastSavedTitle": "已保存",
@@ -1972,12 +2433,12 @@
   },
   "newExercises": {
     "vagusReset": {
-      "summary": "一段简短的身体练习,向神经系统传递安全信号:缓慢呼气、哼鸣、环顾房间和轻柔的颈部伸展。",
+      "summary": "缓慢呼气、哼鸣、环顾四周和轻柔拉伸颈部，帮助身体感到安全。",
       "howTo": [
-        "用鼻子吸气,再短短吸一口,然后用嘴慢慢呼气。重复三次。",
+        "用鼻子吸气，再小吸一口气，然后缓慢呼出。做三次。",
         "在一次长呼气中哼一个低沉平稳的音。感受胸口和喉咙的震动。",
-        "慢慢转动头部,让目光停在身边的五样东西上。留意你此刻就在这里。",
-        "双手十指交叉放在脑后,只用眼睛看向一侧 30 秒,再看向另一侧。"
+        "慢慢转动头部，让目光停在周围的五样东西上。",
+        "双手手指交叉放在脑后。只转动眼睛看向一侧 30 秒，再看另一侧。"
       ],
       "fields": {
         "before": {
@@ -2013,7 +2474,7 @@
       }
     },
     "taskDeescalator": {
-      "summary": "当一件事大到难以开始时,把它缩小,直到第一步只需两分钟或更少。适合 ADHD、情绪低落和不堪重负时使用。",
+      "summary": "把任务缩小，直到第一步只需两分钟或更短。",
       "howTo": [
         "说出你一直在回避的事。",
         "留意是什么让它难以开始。",
@@ -2064,6 +2525,7 @@
       "grief": "悲伤与失去",
       "sleep": "睡眠",
       "burnout": "工作倦怠"
-    }
+    },
+    "all": "全部"
   }
 }

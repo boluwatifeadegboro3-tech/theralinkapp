@@ -48,6 +48,9 @@
         "psychologyTodayWorldwide": "Seletores de região para Reino Unido, EUA, Canadá, Austrália, Irlanda e mais.",
         "findAHelpline": "Linhas de apoio gratuitas e confidenciais em mais de 130 países."
       }
-    }
+    },
+    "compactHeading": "Diretórios: {{place}}",
+    "opensNewTab": "(abre num novo separador)",
+    "otherCountries": "Outros países"
   }
 }

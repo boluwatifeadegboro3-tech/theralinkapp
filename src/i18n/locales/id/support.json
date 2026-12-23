@@ -51,7 +51,8 @@
     "timeoutDesc": "Belum ada respons. Silakan coba lagi.",
     "retryHint": "Pesan itu tidak terkirim. Silakan coba lagi.",
     "connectionIssue": "Masalah koneksi",
-    "deleteError": "Gagal menghapus percakapan"
+    "deleteError": "Gagal menghapus percakapan",
+    "upgradePlus": "Balasan gratis Anda mulai lagi besok, atau dapatkan Thera Plus untuk hingga 1.000 balasan per hari."
   },
   "suggestions": {
     "title": "Topik yang Disarankan",
@@ -66,7 +67,7 @@
   },
   "disclaimer": {
     "title": "Penafian Dukungan AI",
-    "text": "Thera memberikan dukungan percakapan tetapi bukan pengganti perawatan kesehatan mental profesional. Jika Anda dalam krisis, silakan hubungi profesional kesehatan mental atau layanan darurat."
+    "text": "Thera memberikan percakapan yang suportif tetapi bukan pengganti perawatan kesehatan mental profesional. Jika Anda sedang dalam krisis, silakan hubungi profesional kesehatan mental atau layanan darurat."
   },
   "feedback": {
     "helpful": "Apakah ini membantu?",
@@ -106,7 +107,7 @@
         "description": "Dukungan melalui teks jika berbicara langsung terasa terlalu berat."
       },
       "nhs111": {
-        "description": "Bantuan medis dan kesehatan mental mendesak yang tidak mengancam jiwa."
+        "description": "Bantuan mendesak yang tidak mengancam jiwa. Pilih opsi kesehatan mental saat Anda menelepon."
       }
     }
   },
@@ -230,11 +231,19 @@
         "Ada yang berubah",
         "Mulai dari awal saja"
       ]
-    }
+    },
+    "pausedMoment": "Anda keluar dari {{title}} di \"{{step}}\". Apa yang sedang terjadi? Posisi Anda tersimpan, jadi kita bisa kembali kapan pun Anda siap.",
+    "pausedMomentWithRef": "Anda keluar dari {{title}} di \"{{step}}\". Sejauh ini Anda bercerita: \"{{ref}}\". Apa yang sedang terjadi? Posisi Anda tersimpan, jadi kita bisa kembali kapan pun Anda siap.",
+    "pausedMomentChips": [
+      "Rasanya terlalu banyak",
+      "Saya ingin menjelaskan",
+      "Bingung mau jawab apa"
+    ],
+    "pickUp": "Anda bercerita: \"{{text}}\". Kita bisa melanjutkan dari situ, tidak perlu mengulanginya."
   },
   "checkInPrime": {
-    "withTopic": "Aku ada di sini bersamamu. Aku sudah tahu apa yang kamu bagikan tentang {{topic}}, jadi tidak perlu menjelaskan lagi. Katakan sebanyak atau sesedikit yang kamu mau — aku mendengarkan.",
-    "noTopic": "Aku ada di sini bersamamu. Aku sudah tahu apa yang kamu bagikan, jadi tidak perlu menjelaskan lagi. Katakan sebanyak atau sesedikit yang kamu mau — aku mendengarkan.",
+    "withTopic": "Terima kasih sudah check-in. Saya bisa melihat check-in Anda, jadi kita bisa melanjutkan dari situ. Apa yang paling penting dibicarakan saat ini?",
+    "noTopic": "Terima kasih sudah check-in. Saya bisa melihat check-in Anda, jadi kita bisa melanjutkan dari situ. Apa yang paling penting dibicarakan saat ini?",
     "chips": [
       "Ada lebih banyak di baliknya",
       "Aku hanya perlu meluapkan perasaan",
@@ -252,7 +261,11 @@
     },
     "transcribing": "Mentranskripsi...",
     "listeningSpeakNow": "Mendengarkan... bicara sekarang",
-    "aiDisclaimer": "Theralink bisa membuat kesalahan. Bukan pengganti perawatan profesional."
+    "aiDisclaimer": "Theralink bisa membuat kesalahan. Bukan pengganti perawatan profesional.",
+    "messageLabel": "Pesan",
+    "stopVoice": "Hentikan input suara",
+    "startVoice": "Bicara alih-alih mengetik",
+    "send": "Kirim pesan"
   },
   "chatContainer": {
     "brandName": "Thera",
@@ -267,7 +280,7 @@
     },
     "crisisDialog": {
       "title": "Keselamatan Anda adalah yang terpenting",
-      "description": "Sepertinya Anda sedang mengalami sesuatu yang serius. Thera tidak dilengkapi untuk dukungan krisis. Mohon segera hubungi bantuan profesional.",
+      "description": "Sepertinya Anda sedang mengalami sesuatu yang serius. Thera tidak bisa membantu dalam krisis.",
       "resourcesLabel": "Sumber daya krisis:",
       "samaritans": "🇬🇧 Samaritans: 116 123 (gratis, 24/7)",
       "shout": "Shout: Kirim SMS HELLO ke 85258",
@@ -280,12 +293,55 @@
     "newChatLabel": "Obrolan baru",
     "historyLabel": "Riwayat",
     "notCrisisNote": "Thera bukan layanan krisis.",
-    "getHelpLink": "Dapatkan bantuan sekarang"
+    "getHelpLink": "Dapatkan bantuan sekarang",
+    "pausedMoment": "Posisi Anda di {{title}} tersimpan",
+    "backToMoment": "Kembali",
+    "newChatShort": "Obrolan baru",
+    "toneShort": "Nada",
+    "pageTitle": "Bicara dengan Thera"
   },
   "crisisWatch": {
-    "body": "Sebagian dari yang Anda tulis terdengar sangat berat. Anda tidak harus menanggungnya sendirian: seseorang bisa berbicara dengan Anda sekarang."
+    "body": "Sebagian dari yang Anda tulis terdengar sangat berat. Anda tidak harus menanggungnya sendirian: seseorang bisa berbicara dengan Anda sekarang.",
+    "title": "Kata-kata Anda tersimpan"
   },
   "remembered": {
-    "ask": "Bagaimana hasilnya?"
+    "ask": "Bagaimana hasilnya?",
+    "today": "Hari ini",
+    "todayPlain": "hari ini",
+    "yesterday": "Kemarin",
+    "intro": "{{day}} Anda menjalani sebuah Momen. Anda merencanakan langkah berikutnya:",
+    "did": "Sudah saya lakukan",
+    "notYet": "Belum",
+    "else": "Ada hal lain di pikiran saya",
+    "message": "Tentang Momen \"{{title}}\" saya {{day}}: langkah saya berikutnya adalah \"{{step}}\". {{reply}}",
+    "note": "Thera mengingat Momen Anda selama seminggu.",
+    "change": "Ubah di Pengaturan",
+    "helpedBefore": "Pernah membantu Anda · Buka",
+    "yesterdayPlain": "kemarin",
+    "onDay": "Pada hari {{day}}"
+  },
+  "theraDown": {
+    "write": "Tuliskan",
+    "moments": "Momen",
+    "title": "Thera tidak bisa membalas saat ini",
+    "body": "Ini masalah di pihak kami, bukan karena sesuatu yang Anda lakukan. Pesan Anda masih ada di kotak di bawah. Yang berikut ini bisa dipakai tanpa Thera:",
+    "therapist": "Kirim pesan ke terapis saya",
+    "help": "Dapatkan bantuan sekarang"
+  },
+  "modes": {
+    "question": "Anda ingin saya bantu bagaimana?",
+    "listen": "Dengarkan saja",
+    "listenHint": "Saya akan mendengarkan Anda. Tanpa nasihat kecuali Anda memintanya.",
+    "sort": "Bantu saya mengurainya",
+    "sortHint": "Kita akan mengurainya dan menemukan satu langkah berikutnya.",
+    "calm": "Tenangkan saya",
+    "calmHint": "Saya akan memandu Anda menenangkan diri sebentar, selangkah demi selangkah.",
+    "optional": "Opsional. Anda juga bisa langsung mengetik."
+  },
+  "theraPlus": {
+    "onTitle": "Thera Plus aktif",
+    "onBody": "Sekarang Anda bisa mendapat hingga 1.000 balasan Thera per hari. Mungkin perlu satu menit untuk mulai. Lihat paket Anda di Pengaturan.",
+    "cancelledTitle": "Tidak ada pembayaran yang diambil",
+    "cancelledBody": "Anda bisa mendapatkan Thera Plus kapan saja dari Pengaturan."
   }
 }

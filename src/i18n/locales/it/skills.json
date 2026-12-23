@@ -95,7 +95,12 @@
       "social": "Persone"
     },
     "noMatch": "Nessuna abilità corrisponde ancora.",
-    "clearSearch": "Cancella ricerca"
+    "clearSearch": "Cancella ricerca",
+    "start": "Inizia",
+    "progressOf": "{{count}} di {{total}}",
+    "minutes": "{{count}} min",
+    "learned": "Imparata",
+    "practiseToday": "Esercitati oggi"
   },
   "toasts": {
     "practiceLoggedTitle": "Pratica registrata!",

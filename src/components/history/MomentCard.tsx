@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
+import { dateLanguage } from '@/lib/dateFormat';
 
 interface Entry {
   id: string;
@@ -18,7 +19,7 @@ const MUTED = 'hsl(var(--ink-muted))';
 const SOFT_BORDER = 'hsl(var(--sage) / 0.18)';
 
 function fmtTime(iso: string): string {
-  return new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toLowerCase().replace(' ', '');
+  return new Date(iso).toLocaleTimeString(dateLanguage(), { hour: 'numeric', minute: '2-digit' }).toLowerCase().replace(' ', '');
 }
 
 /**

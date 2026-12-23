@@ -32,6 +32,7 @@ import { LIBRARY_GUIDES } from '@/config/libraryGuides';
 import { assignmentRoute } from '@/lib/assignmentRoutes';
 import { normaliseResourceUrl } from './SuggestResourceDialog';
 import { ArrowLeft } from 'lucide-react';
+import { dateLanguage } from '@/lib/dateFormat';
 
 /** The little this dialog needs to know about a client. */
 export interface AssignableClient { client_user_id: string; profile: { nickname?: string | null } }
@@ -191,7 +192,7 @@ export function CreateAssignmentDialog({
               <p className="font-display text-lg leading-snug text-foreground">{title.trim()}</p>
               {instructions.trim() && <p className="whitespace-pre-line text-sm text-foreground/80">{instructions.trim()}</p>}
               {safeHttpUrl(resourceUrl) && <a href={safeHttpUrl(resourceUrl)!} target="_blank" rel="noopener noreferrer" className="block truncate text-sm text-primary underline underline-offset-4">{resourceUrl}</a>}
-              {dueDate && <p className="text-xs text-muted-foreground">{t('assignments.previewDue', 'Due {{date}}', { date: new Date(dueDate + 'T00:00:00').toLocaleDateString() })}</p>}
+              {dueDate && <p className="text-xs text-muted-foreground">{t('assignments.previewDue', 'Due {{date}}', { date: new Date(dueDate + 'T00:00:00').toLocaleDateString(dateLanguage()) })}</p>}
             </div>
             {guide && (
               <article aria-label={guide.title} className="space-y-3 rounded-2xl border border-border bg-card p-4">

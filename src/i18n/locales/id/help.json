@@ -18,7 +18,10 @@
     "worksInEU": "Berfungsi di UE, banyak negara lain",
     "policeFireMedical": "Polisi, Pemadam Kebakaran, Medis",
     "emergencyServices": "Layanan darurat",
-    "tapToCall": "Ketuk nomor untuk menelepon. Jika Anda tidak yakin mana yang harus digunakan, coba 112 (berfungsi di banyak negara)."
+    "tapToCall": "Ketuk nomor untuk menelepon. Jika Anda tidak yakin mana yang harus digunakan, coba 112 (berfungsi di banyak negara).",
+    "callNumber": "Hubungi {{number}}",
+    "inCountry": "Layanan darurat, {{country}}",
+    "elsewhere": "Sedang berada di tempat lain?"
   },
   "crisis": {
     "title": "Dukungan Krisis",
@@ -26,7 +29,8 @@
     "hotlines": "Saluran Krisis",
     "text": "Dukungan Teks",
     "chat": "Obrolan Daring",
-    "emergencyNotice": "Jika Anda merasa tidak aman, berpikir untuk menyakiti diri sendiri, atau mungkin menyakiti orang lain, segera hubungi nomor darurat setempat Anda. Theralink tidak dapat menyediakan layanan darurat."
+    "emergencyNotice": "Jika Anda merasa tidak aman, berpikir untuk menyakiti diri sendiri, atau mungkin menyakiti orang lain, segera hubungi nomor darurat setempat Anda. Theralink tidak dapat menyediakan layanan darurat.",
+    "emergencyNoticeShort": "Dalam bahaya saat ini? Hubungi nomor darurat setempat."
   },
   "grounding": {
     "title": "Teknik Menenangkan Diri",
@@ -58,7 +62,9 @@
     "searchTip": "Cari \"[negara Anda] saluran krisis\" atau \"layanan bantuan kesehatan mental\"",
     "hospitalTip": "Hubungi rumah sakit atau layanan kesehatan setempat untuk dukungan kesehatan mental darurat",
     "generalEmergencyTip": "Di banyak negara, layanan darurat umum (seperti 911, 999, atau 112) dapat membantu",
-    "findHelpline": "Temukan Saluran Bantuan (findahelpline.com)"
+    "findHelpline": "Temukan Saluran Bantuan (findahelpline.com)",
+    "helplinesNearYou": "Saluran bantuan di dekat Anda",
+    "callTitle": "Hubungi {{title}} di {{phone}}"
   },
   "calm": {
     "title": "Tenang Sekarang",
@@ -78,5 +84,11 @@
     "warningSigns": "Tanda Peringatan",
     "copingStrategies": "Strategi Mengatasi",
     "supportContacts": "Kontak Pendukung"
+  },
+  "orgSupport": {
+    "title": "Dukungan dari organisasi Anda",
+    "titleNamed": "Dukungan dari {{org}}",
+    "line": "Saluran bantuan karyawan",
+    "contact": "Kontak kesejahteraan"
   }
 }

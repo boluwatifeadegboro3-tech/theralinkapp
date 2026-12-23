@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Njia Zilizoelekezwa",
+    "title": "Mpango wangu",
     "backToDashboard": "Dashibodi"
   },
   "libraryPage": {
@@ -37,15 +37,70 @@
       "identity-and-meaning": "Utambulisho na Maana",
       "parenting": "Ulezi",
       "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating"
-    }
+      "body-image-and-eating": "Body image and eating",
+      "neurodivergence": "Tofauti za ubongo (kama ADHD na usonji)",
+      "addiction-and-recovery": "Uraibu na kupona"
+    },
+    "themes": {
+      "more": "Zaidi"
+    },
+    "commonQuestions": "Maswali ya kawaida",
+    "start": "Anza",
+    "startHere": "Anza hapa",
+    "tryAgain": "Jaribu tena",
+    "saved": "Imehifadhiwa",
+    "pickedTitle": "Umechaguliwa kwa ajili yako",
+    "pickedChose": "Ulichagua {{label}}",
+    "pickedSignup": "Kutoka ulipofungua akaunti",
+    "pickedMoments": "Kutoka Nyakati zako",
+    "pickedReads": "Makala zilizochaguliwa kwa ajili yako",
+    "pickedWrote": "Uliandika kuhusu {{label}} wiki hii",
+    "save": "Hifadhi",
+    "minRead": "Dakika {{count}} za kusoma",
+    "inShort": "Kwa ufupi",
+    "lastReviewed": "Ilikaguliwa mwisho",
+    "tryThisNow": "Jaribu hili sasa",
+    "couldNotLoad": "Makala hii haikuweza kupakiwa. Angalia muunganisho wako na ujaribu tena.",
+    "relatedReads": "Makala zinazohusiana",
+    "subtitlePlain": "Makala fupi na kozi.",
+    "firstWeekKicker": "Siku 7 · Si lazima",
+    "weekCourseTitle": "Wiki moja ya kujikwamua",
+    "weekCourseDescription": "Swali moja na hatua moja ya vitendo kwa siku, kwa siku saba. Nenda kwa kasi yako mwenyewe.",
+    "searching": "Inatafuta…",
+    "startHereReads": "Makala za kuanzia"
   },
   "list": {
     "recommended": "Inayopendekezwa kwako",
     "allTracks": "Njia Zote",
     "progress": "{{percent}}% imekamilika",
     "modules": "moduli {{count}}",
-    "estimatedTime": "dakika {{minutes}}"
+    "estimatedTime": "dakika {{minutes}}",
+    "bug": "Ripoti tatizo",
+    "organisation": "Shirika",
+    "privacySafety": "Faragha na usalama",
+    "helpGroup": "Msaada",
+    "therapist": "Mtaalamu wa tiba",
+    "help": "Msaada na usaidizi",
+    "dark": "Nyeusi",
+    "system": "Kiotomatiki",
+    "light": "Nyeupe",
+    "large": "Kubwa",
+    "small": "Ndogo",
+    "normal": "Kawaida",
+    "appearance": "Mwonekano na ukubwa wa maandishi",
+    "tone": "Jinsi Thera anavyozungumza",
+    "suggestions": "Mapendekezo yanayokufaa wewe",
+    "privacy": "Faragha na data",
+    "location": "Mahali na saa za eneo",
+    "delete": "Futa akaunti",
+    "subtitle": "Fanya Theralink ifanye kazi upendavyo.",
+    "yourApp": "Programu yako",
+    "appearanceShort": "Mwonekano",
+    "textSize": "Ukubwa wa maandishi",
+    "yourCare": "Huduma yako",
+    "therapistValue": "Unganisha au karibisha",
+    "organisationValue": "Jiunge kwa msimbo",
+    "feedback": "Tuma maoni"
   },
   "module": {
     "complete": "Kamilisha Moduli",
@@ -139,7 +194,10 @@
     "breatheIn": "Vuta pumzi...",
     "hold": "Shikilia...",
     "breatheOut": "Toa pumzi...",
-    "noPressure": "Hakuna shinikizo. Funga wakati wowote."
+    "noPressure": "Hakuna shinikizo. Funga wakati wowote.",
+    "finish": "Maliza",
+    "stepOf": "Hatua ya {{current}} kati ya {{total}}",
+    "nextStep": "Hatua inayofuata"
   },
   "lessonCard": {
     "audioIssueTitle": "Tatizo la kucheza sauti",
@@ -152,7 +210,8 @@
     "ariaPlayAudio": "Cheza sauti kwa somo hili",
     "exerciseLabel": "Zoezi",
     "purposeLabel": "Lengo: {{purpose}}",
-    "instructionsLabel": "Maelekezo"
+    "instructionsLabel": "Maelekezo",
+    "optionalPractice": "Zoezi la hiari"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -180,7 +239,8 @@
     "listen": "Sikiliza",
     "ttsWhyThisHappens": "Kwa nini hii hutokea.",
     "ttsWhatToDo": "Nini cha kufanya.",
-    "ttsLowEnergyPrefix": "Ikiwa leo inahisi nzito, hii bado inahesabika: {{option}}"
+    "ttsLowEnergyPrefix": "Ikiwa leo inahisi nzito, hii bado inahesabika: {{option}}",
+    "references": "Marejeo na usomaji zaidi"
   },
   "moduleFeedback": {
     "question": "Je, hii ilisaidia leo?",
@@ -195,7 +255,9 @@
     "trackLessonProgress": "{{trackName}} · Somo {{current}} la {{total}}",
     "practiceWithGuidance": "Fanya Mazoezi na Mwongozo (dakika 2)",
     "completed": "Imekamilika",
-    "markAsComplete": "Weka Alama Imekamilika"
+    "markAsComplete": "Weka Alama Imekamilika",
+    "completeAndContinue": "Kamilisha moduli na uendelee",
+    "finishLessonsFirst": "Soma kila somo ili kumaliza moduli hii."
   },
   "outcomeStatement": {
     "position": {

@@ -255,7 +255,7 @@
       },
       "personalization": {
         "title": "Henkilökohtaiset ehdotukset",
-        "description": "Antaa Theran käyttää tilannekatsauksiasi ja pohdintojasi muokkaamaan Tämän päivän painopistettä ja näkemyksiä."
+        "description": "Sallii Theralinkin käyttää tilannekatsauksiasi, pohdintojasi ja valitsemiasi painopisteitä päivän painopisteen, koosteiden ja yksityisten suositusten muotoiluun."
       },
       "memory": {
         "title": "Muista asioita istuntojen välillä",
@@ -420,7 +420,9 @@
       "profileDeletedTitle": "Julkinen profiili poistettu",
       "profileDeletedDescription": "Et ole enää listattuna Löydä terapeutti -sivulla.",
       "savedTitle": "Muutokset tallennettu",
-      "savedDescription": "Julkinen profiilisi on päivitetty."
+      "savedDescription": "Julkinen profiilisi on päivitetty.",
+      "pendingTitle": "Lähetetty tarkistettavaksi",
+      "pendingDescription": "Tiimimme tarkistaa uudet ilmoitukset ennen kuin ne näkyvät hakemistossa."
     },
     "saved": "Tallennettu"
   },
@@ -429,7 +431,7 @@
     "description": "Valitse, mitä päivityksiä haluat vastaanottaa.",
     "dailyQuote": {
       "label": "Hetki tälle päivälle",
-      "description": "Lyhyt pohdinta ja lempeä kutsu tehdä tilannekatsaus, alla valitsemaanasi ajankohtana"
+      "description": "Lyhyt pohdinta ja lempeä kutsu tilannekatsaukseen alla valitsemaasi aikaan"
     },
     "circleReminders": {
       "label": "Piiri-istuntojen muistutukset",
@@ -437,7 +439,7 @@
     },
     "weeklySummary": {
       "label": "Viikoittainen edistymisyhteenveto",
-      "description": "Viikoittainen yhteenveto hyvinvointimatkastasi, sunnuntaisin alla valitsemanasi ajankohtana"
+      "description": "Viikkokooste hyvinvointimatkastasi sunnuntaisin alla valitsemaasi aikaan"
     },
     "milestones": {
       "label": "Virstanpylväiden saavutukset",
@@ -445,12 +447,12 @@
     },
     "checkinReminder": {
       "label": "Päivittäinen tilannekatsausmuistutus",
-      "description": "Lempeä kannustus tehdä päivittäinen tilannekatsaus, alla valitsemanasi ajankohtana"
+      "description": "Lempeä muistutus päivittäisestä tilannekatsauksesta alla valitsemaasi aikaan"
     }
   },
   "nudgeTimeCard": {
-    "title": "Milloin meidän pitäisi tavoittaa sinut?",
-    "description": "Valitse tarkka ajankohta päivittäiselle tilannekatsausmuistutukselle, päivittäiselle hetkelle ja viikoittaiselle edistymisyhteenvedolle. Lempeä kannustus, sinun aikataulullasi, ei meidän.",
+    "title": "Milloin tavoitamme sinut?",
+    "description": "Valitse tarkka aika päivittäiselle tilannekatsausmuistutukselle, päivän hetkelle ja viikoittaiselle edistymiskoosteelle. Lempeä muistutus sinun aikataulusi mukaan, ei meidän.",
     "sendLabel": "Lähetä muistutukseni klo",
     "helperText": "Paikallisessa ajassasi ({{timezone}}). Ota yksittäiset muistutukset käyttöön tai pois käytöstä yllä.",
     "toasts": {
@@ -579,5 +581,52 @@
       "disableFailedTitle": "Käytöstä poistaminen epäonnistui",
       "disabledTitle": "Kaksivaiheinen todennus poistettu käytöstä"
     }
+  },
+  "privacyPage": {
+    "title": "Tietosuoja",
+    "tryAgain": "Yritä uudelleen",
+    "checkIns": "Tilannekatsaukset",
+    "practices": "Kirjoitukset ja harjoitukset",
+    "moments": "Tallennetut hetket",
+    "momentsBody": "Asiat, jotka tallensit muistettaviksi",
+    "metaDescription": "Valitse, mitä terapeuttisi näkee.",
+    "subtitleChoose": "Sinä valitset, mitä terapeuttisi näkee. Kytke päälle se, mitä haluat jakaa, ja pois kaikki, minkä haluat pitää itselläsi.",
+    "heading": "Terapeuttisi voi nähdä",
+    "checkInsBody": "Miltä sinusta tuntui, mitä kirjoitit ja hyvinvointikartoitustesi tulokset",
+    "practicesBody": "Päiväkirja, Työkalupakki ja Hetket",
+    "note": "Kun kytket yhden pois, myös jo tallentamasi sen tyyppiset tiedot piilotetaan. Jos haluat pitää yksittäisen merkinnän yksityisenä, avaa se kohdassa",
+    "history": "Historia",
+    "never": "Mielialan, stressin, unen ja energian lukujasi sekä keskustelujasi Theran kanssa ei koskaan näytetä.",
+    "couldNotSave": "Tallennus ei onnistunut. Yritä uudelleen.",
+    "couldNotLoad": "Tietosuojavalintojasi ei voitu ladata. Mikään ei ole muuttunut."
+  },
+  "theraPlus": {
+    "notNow": "Pidä se",
+    "yourPlan": "Suunnitelmasi",
+    "saving": "Tallennetaan…",
+    "retry": "Yritä uudelleen",
+    "name": "Thera Plus",
+    "rowValue": "Paketti ja laskutus",
+    "free": "Maksuton",
+    "freeBody": "100 Theran vastausta päivässä. Kaikki muu Theralinkissä sisältyy.",
+    "perMonth": "kuukaudessa",
+    "point1": "Enintään 1 000 Theran vastausta päivässä",
+    "point2": "Sama Thera, sama tietosuoja",
+    "point3": "Peru milloin tahansa täällä Asetukset-kohdassa",
+    "get": "Hanki Thera Plus",
+    "opening": "Avataan…",
+    "plusBody": "Enintään 1 000 Theran vastausta päivässä.",
+    "endsOn": "Päättyy {{date}}. Thera Plus on käytössäsi siihen asti.",
+    "renewsOn": "Uusiutuu {{date}} hintaan £4.99.",
+    "receipts": "Kuitit ja maksukortti",
+    "keep": "Pidä Thera Plus",
+    "cancel": "Peru Thera Plus",
+    "confirmTitle": "Perutaanko Thera Plus?",
+    "confirmBody": "Se on käytössäsi {{date}} asti. Sen jälkeen palaat 100 maksuttomaan Theran vastaukseen päivässä. Sinua ei veloiteta uudelleen.",
+    "confirmCancel": "Kyllä, peru",
+    "cancelledToast": "Thera Plus päättyy {{date}}",
+    "keptToast": "Thera Plus jatkuu",
+    "failed": "Se ei onnistunut. Yritä uudelleen.",
+    "loadFailed": "Pakettiasi ei voitu ladata."
   }
 }

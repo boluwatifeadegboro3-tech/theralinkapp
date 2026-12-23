@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "گائیڈڈ ٹریکس",
+    "title": "میرا پروگرام",
     "backToDashboard": "ڈیش بورڈ"
   },
   "libraryPage": {
@@ -37,15 +37,70 @@
       "identity-and-meaning": "شناخت اور معنی",
       "parenting": "والدینیت",
       "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating"
-    }
+      "body-image-and-eating": "Body image and eating",
+      "neurodivergence": "نیورو ڈائیورجنس",
+      "addiction-and-recovery": "لت اور بحالی"
+    },
+    "themes": {
+      "more": "مزید"
+    },
+    "commonQuestions": "عام سوالات",
+    "start": "آغاز",
+    "startHere": "یہاں سے شروع کریں",
+    "tryAgain": "دوبارہ کوشش کریں",
+    "saved": "محفوظ شدہ",
+    "pickedTitle": "آپ کے لیے چنا گیا",
+    "pickedChose": "آپ نے {{label}} چنا",
+    "pickedSignup": "آپ کے سائن اپ سے",
+    "pickedMoments": "آپ کے لمحات سے",
+    "pickedReads": "آپ کے لیے چنے گئے مطالعے",
+    "pickedWrote": "آپ نے اس ہفتے {{label}} کے بارے میں لکھا",
+    "save": "محفوظ کریں",
+    "minRead": "{{count}} منٹ کا مطالعہ",
+    "inShort": "مختصراً",
+    "lastReviewed": "آخری جائزہ",
+    "tryThisNow": "اسے ابھی آزمائیں",
+    "couldNotLoad": "یہ مطالعہ لوڈ نہیں ہو سکا۔ اپنا کنکشن دیکھیں اور دوبارہ کوشش کریں۔",
+    "relatedReads": "متعلقہ مطالعے",
+    "subtitlePlain": "مختصر مطالعے اور کورسز۔",
+    "firstWeekKicker": "7 دن · اختیاری",
+    "weekCourseTitle": "اٹکاؤ سے نکلنے کا ایک ہفتہ",
+    "weekCourseDescription": "سات دن تک روزانہ ایک سوال اور ایک عملی قدم۔ اپنی رفتار سے چلیں۔",
+    "searching": "تلاش جاری ہے…",
+    "startHereReads": "شروعات کے مطالعے"
   },
   "list": {
     "recommended": "آپ کے لیے تجویز کردہ",
     "allTracks": "تمام ٹریکس",
     "progress": "{{percent}}% مکمل",
     "modules": "{{count}} ماڈیولز",
-    "estimatedTime": "{{minutes}} منٹ"
+    "estimatedTime": "{{minutes}} منٹ",
+    "bug": "مسئلے کی اطلاع دیں",
+    "organisation": "تنظیم",
+    "privacySafety": "رازداری اور حفاظت",
+    "helpGroup": "مدد",
+    "therapist": "معالج",
+    "help": "مدد اور معاونت",
+    "dark": "گہرا",
+    "system": "خود کار",
+    "light": "ہلکا",
+    "large": "بڑا",
+    "small": "چھوٹا",
+    "normal": "عام",
+    "appearance": "ظاہری انداز اور متن کا سائز",
+    "tone": "Thera کیسے بات کرتا ہے",
+    "suggestions": "ذاتی نوعیت کی تجاویز",
+    "privacy": "رازداری اور ڈیٹا",
+    "location": "مقام اور ٹائم زون",
+    "delete": "اکاؤنٹ حذف کریں",
+    "subtitle": "Theralink کو اپنے طریقے سے چلائیں۔",
+    "yourApp": "آپ کی ایپ",
+    "appearanceShort": "ظاہری انداز",
+    "textSize": "متن کا سائز",
+    "yourCare": "آپ کی دیکھ بھال",
+    "therapistValue": "منسلک ہوں یا مدعو کریں",
+    "organisationValue": "کوڈ سے شامل ہوں",
+    "feedback": "رائے بھیجیں"
   },
   "module": {
     "complete": "ماڈیول مکمل کریں",
@@ -139,7 +194,10 @@
     "breatheIn": "سانس اندر لیں...",
     "hold": "روکیں...",
     "breatheOut": "سانس باہر نکالیں...",
-    "noPressure": "کوئی دباؤ نہیں۔ کسی بھی وقت بند کریں۔"
+    "noPressure": "کوئی دباؤ نہیں۔ کسی بھی وقت بند کریں۔",
+    "finish": "ختم کریں",
+    "stepOf": "{{total}} میں سے مرحلہ {{current}}",
+    "nextStep": "اگلا قدم"
   },
   "lessonCard": {
     "audioIssueTitle": "آڈیو پلے بیک کا مسئلہ",
@@ -152,7 +210,8 @@
     "ariaPlayAudio": "اس سبق کے لیے آڈیو چلائیں",
     "exerciseLabel": "مشق",
     "purposeLabel": "مقصد: {{purpose}}",
-    "instructionsLabel": "ہدایات"
+    "instructionsLabel": "ہدایات",
+    "optionalPractice": "اختیاری مشق"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -180,7 +239,8 @@
     "listen": "سنیں",
     "ttsWhyThisHappens": "یہ کیوں ہوتا ہے۔",
     "ttsWhatToDo": "کیا کریں۔",
-    "ttsLowEnergyPrefix": "اگر آج بھاری لگ رہا ہے، تو یہ پھر بھی شمار ہوتا ہے: {{option}}"
+    "ttsLowEnergyPrefix": "اگر آج بھاری لگ رہا ہے، تو یہ پھر بھی شمار ہوتا ہے: {{option}}",
+    "references": "حوالہ جات اور مزید مطالعہ"
   },
   "moduleFeedback": {
     "question": "کیا آج اس نے مدد کی؟",
@@ -195,7 +255,9 @@
     "trackLessonProgress": "{{trackName}} · سبق {{current}} از {{total}}",
     "practiceWithGuidance": "رہنمائی کے ساتھ مشق کریں (2 منٹ)",
     "completed": "مکمل",
-    "markAsComplete": "مکمل کے طور پر نشان زد کریں"
+    "markAsComplete": "مکمل کے طور پر نشان زد کریں",
+    "completeAndContinue": "ماڈیول مکمل کریں اور جاری رکھیں",
+    "finishLessonsFirst": "یہ ماڈیول مکمل کرنے کے لیے ہر سبق پڑھیں۔"
   },
   "outcomeStatement": {
     "position": {

@@ -95,7 +95,9 @@
   "adminHeader": {
     "brand": "Theralink",
     "roleLabel": "مسؤول",
-    "dashboard": "لوحة التحكم"
+    "dashboard": "لوحة التحكم",
+    "refreshAriaLabel": "تحديث",
+    "back": "رجوع"
   },
   "statsGrid": {
     "totalUsers": "إجمالي المستخدمين",
@@ -127,7 +129,13 @@
     "activeFlag": "تنبيه نشط",
     "user": "المستخدم",
     "resolve": "حل",
-    "noFlags": "لم يتم العثور على تنبيهات مخاطر."
+    "noFlags": "لم يتم العثور على تنبيهات مخاطر.",
+    "countsOnlyDescription": "أعداد فقط. لا يراقب أي شخص Theralink، لذا لا تُعرض العلامات الفردية هنا. المعالج المرتبط يرى علامات عملائه.",
+    "last7Days": "آخر 7 أيام",
+    "last30Days": "آخر 30 يومًا",
+    "bySourceCaption": "العلامات خلال آخر 30 يومًا حسب مصدرها",
+    "source": "المصدر",
+    "count": "العدد"
   },
   "userCard": {
     "noNickname": "لا يوجد اسم مستعار",
@@ -183,7 +191,21 @@
     "toastUserSuspended_one": "تم تعليق المستخدم ليوم واحد",
     "toastUserSuspended_other": "تم تعليق المستخدم لمدة {{count}} أيام",
     "toastModerationCleared": "تم مسح إجراءات الإشراف",
-    "caseloadActiveClients": "العملاء النشطون"
+    "caseloadActiveClients": "العملاء النشطون",
+    "roleSelectAriaLabel": "الدور",
+    "viewCaseload": "عرض قائمة الحالات",
+    "caseloadLoading": "جارٍ تحميل ملخص قائمة الحالات...",
+    "caseloadOpenRiskFlags": "علامات الخطر المفتوحة",
+    "caseloadQuiet7d": "بلا نشاط منذ 7 أيام أو أكثر",
+    "caseloadQuiet14d": "بلا نشاط منذ 14 يومًا أو أكثر",
+    "strikeCount_zero": "{{count}} مخالفة",
+    "strikeCount_two": "مخالفتان",
+    "strikeCount_few": "{{count}} مخالفات",
+    "strikeCount_many": "{{count}} مخالفة",
+    "toastUserSuspended_zero": "تم تعليق المستخدم لمدة {{count}} يوم",
+    "toastUserSuspended_two": "تم تعليق المستخدم لمدة يومين",
+    "toastUserSuspended_few": "تم تعليق المستخدم لمدة {{count}} أيام",
+    "toastUserSuspended_many": "تم تعليق المستخدم لمدة {{count}} يومًا"
   },
   "applicationFullDetail": {
     "preparingLinks": "جارٍ تحضير الروابط الآمنة…",
@@ -237,7 +259,11 @@
     "toastPromoted": "تمت الترقية",
     "toastPromotedDescription": "انتقل العضو إلى الدائرة النشطة.",
     "toastRemoveFailed": "تعذّرت الإزالة",
-    "toastRemoved": "تمت الإزالة من قائمة الانتظار"
+    "toastRemoved": "تمت الإزالة من قائمة الانتظار",
+    "seatsAvailable_zero": "المقاعد المتاحة: {{count}}. الترقية تنقلهم مباشرة إلى الدائرة.",
+    "seatsAvailable_two": "يتوفر مقعدان. الترقية تنقلهم مباشرة إلى الدائرة.",
+    "seatsAvailable_few": "تتوفر {{count}} مقاعد. الترقية تنقلهم مباشرة إلى الدائرة.",
+    "seatsAvailable_many": "يتوفر {{count}} مقعدًا. الترقية تنقلهم مباشرة إلى الدائرة."
   },
   "demographicInsightsTab": {
     "range7": "آخر 7 أيام",
@@ -295,7 +321,15 @@
     "heading": "ملاحظات المستخدمين ({{count}})",
     "noFeedback": "لا توجد ملاحظات مقدَّمة بعد.",
     "from": "من: {{email}}",
-    "page": "الصفحة: {{url}}"
+    "page": "الصفحة: {{url}}",
+    "typeHelpfulness": "مدى الإفادة",
+    "typeProgramme": "ملاحظات البرنامج",
+    "typeTool": "ملاحظات الأداة",
+    "typeNote": "ملاحظة للتحسين",
+    "typeMoment": "ملاحظات اللحظة",
+    "typeCheckin": "ملاحظات التسجيل",
+    "typeFocus": "ملاحظات الإجراء",
+    "typeWeekly": "ملاحظات أسبوعية"
   },
   "funnelAnalyticsDashboard": {
     "retry": "إعادة المحاولة",
@@ -314,7 +348,13 @@
     "outOf100Finished": "من كل 100، هذا العدد أنهى التسجيل",
     "stepByStep": "التسرّب خطوة بخطوة",
     "activityHeading": "النشاط يوماً بيوم",
-    "activityDescription": "عدد إجراءات التسجيل التي حدثت كل يوم في هذه الفترة."
+    "activityDescription": "عدد إجراءات التسجيل التي حدثت كل يوم في هذه الفترة.",
+    "refreshAriaLabel": "تحديث",
+    "dateRangeAriaLabel": "النطاق الزمني",
+    "conversionInsight_zero": "أكمل التسجيل {{completed}} من أصل {{total}} ممن بدؤوه. أي {{pct}} من كل 100.",
+    "conversionInsight_two": "أكمل التسجيل {{completed}} من أصل {{total}} ممن بدؤوه. أي {{pct}} من كل 100.",
+    "conversionInsight_few": "أكمل التسجيل {{completed}} من أصل {{total}} ممن بدؤوه. أي {{pct}} من كل 100.",
+    "conversionInsight_many": "أكمل التسجيل {{completed}} من أصل {{total}} ممن بدؤوه. أي {{pct}} من كل 100."
   },
   "profileChangesTab": {
     "emptyValue": "—",
@@ -346,7 +386,11 @@
       "treatmentPhilosophy": "فلسفة العلاج",
       "culturalExpertise": "الخبرة الثقافية",
       "publicAvailability": "الأوقات المتاحة العامة"
-    }
+    },
+    "changesPending_zero": "{{count}} تغيير معلّق",
+    "changesPending_two": "تغييران معلّقان",
+    "changesPending_few": "{{count}} تغييرات معلّقة",
+    "changesPending_many": "{{count}} تغييرًا معلّقًا"
   },
   "analyticsDashboard": {
     "retry": "إعادة المحاولة",
@@ -381,7 +425,8 @@
     "topCampaigns": "أفضل الحملات",
     "utmCampaign": "utm_campaign",
     "signUps": "التسجيلات",
-    "advancedToggle": "متقدم (تفاصيل سريرية ومشاركة)"
+    "advancedToggle": "متقدم (تفاصيل سريرية ومشاركة)",
+    "dateRangeAriaLabel": "النطاق الزمني"
   },
   "userGrowthChart": {
     "chartLabelNewUsers": "مستخدمون جدد",
@@ -392,7 +437,11 @@
     "trendDown": "انخفاض",
     "trendFlat": "ثابت",
     "totalPeople": "إجمالي الأشخاص على ثيرالينك",
-    "newThisWeek": "{{count}} جديد هذا الأسبوع"
+    "newThisWeek": "{{count}} جديد هذا الأسبوع",
+    "insight_zero": "سجّل {{count}} شخص هذا الأسبوع. وذلك {{trend}} {{percent}}% مقارنة بالأسبوع السابق.",
+    "insight_two": "سجّل شخصان هذا الأسبوع. وذلك {{trend}} {{percent}}% مقارنة بالأسبوع السابق.",
+    "insight_few": "سجّل {{count}} أشخاص هذا الأسبوع. وذلك {{trend}} {{percent}}% مقارنة بالأسبوع السابق.",
+    "insight_many": "سجّل {{count}} شخصًا هذا الأسبوع. وذلك {{trend}} {{percent}}% مقارنة بالأسبوع السابق."
   },
   "engagementMetrics": {
     "chartLabelCheckIns": "التسجيلات",
@@ -405,7 +454,11 @@
     "activeToday": "نشط اليوم",
     "activeThisWeek": "نشط هذا الأسبوع",
     "vsLastWeek": "مقارنة بالأسبوع الماضي",
-    "averageCheckIns": "في المتوسط، يسجّل كل شخص {{avg}} مرات."
+    "averageCheckIns": "في المتوسط، يسجّل كل شخص {{avg}} مرات.",
+    "insight_zero": "استخدم Theralink اليوم {{count}} شخص، و{{weekly}} هذا الأسبوع. تسجيلات الحالة {{trend}} {{percent}}% مقارنة بالأسبوع الماضي.",
+    "insight_two": "استخدم Theralink اليوم شخصان، و{{weekly}} هذا الأسبوع. تسجيلات الحالة {{trend}} {{percent}}% مقارنة بالأسبوع الماضي.",
+    "insight_few": "استخدم Theralink اليوم {{count}} أشخاص، و{{weekly}} هذا الأسبوع. تسجيلات الحالة {{trend}} {{percent}}% مقارنة بالأسبوع الماضي.",
+    "insight_many": "استخدم Theralink اليوم {{count}} شخصًا، و{{weekly}} هذا الأسبوع. تسجيلات الحالة {{trend}} {{percent}}% مقارنة بالأسبوع الماضي."
   },
   "riskFlagTrends": {
     "chartLabelFlags": "التنبيهات",
@@ -415,7 +468,11 @@
     "title": "أشخاص قد يحتاجون دعماً إضافياً",
     "stillOpen": "لا تزال مفتوحة",
     "raisedThisWeek": "أُثيرت هذا الأسبوع",
-    "handled": "تمت معالجتها"
+    "handled": "تمت معالجتها",
+    "unresolvedInsight_zero": "علامات السلامة التي تحتاج إلى انتباه: {{count}}. تمت معالجة {{resolved}} من {{total}} رُفعت هذا الأسبوع.",
+    "unresolvedInsight_two": "علامتا سلامة تحتاجان إلى انتباه. تمت معالجة {{resolved}} من {{total}} رُفعت هذا الأسبوع.",
+    "unresolvedInsight_few": "{{count}} علامات سلامة تحتاج إلى انتباه. تمت معالجة {{resolved}} من {{total}} رُفعت هذا الأسبوع.",
+    "unresolvedInsight_many": "{{count}} علامة سلامة تحتاج إلى انتباه. تمت معالجة {{resolved}} من {{total}} رُفعت هذا الأسبوع."
   },
   "trackPopularityChart": {
     "chartLabelEnrollments": "التسجيلات",
@@ -439,7 +496,15 @@
     "noData": "لا توجد بيانات",
     "total": "الإجمالي",
     "topCircles": "أفضل الدوائر",
-    "noCirclesYet": "لا توجد دوائر بعد"
+    "noCirclesYet": "لا توجد دوائر بعد",
+    "insightActivePart_zero": "{{active}} من {{total}} من الأشخاص في دائرة نشطة.",
+    "insightActivePart_two": "{{active}} من {{total}} من الأشخاص في دائرة نشطة.",
+    "insightActivePart_few": "{{active}} من {{total}} من الأشخاص في دائرة نشطة.",
+    "insightActivePart_many": "{{active}} من {{total}} من الأشخاص في دائرة نشطة.",
+    "insightWaitlistPart_zero": "المنتظرون لمكان: {{waitlist}}.",
+    "insightWaitlistPart_two": "المنتظرون لمكان: {{waitlist}}.",
+    "insightWaitlistPart_few": "المنتظرون لمكان: {{waitlist}}.",
+    "insightWaitlistPart_many": "المنتظرون لمكان: {{waitlist}}."
   },
   "founderCopilot": {
     "todaysBriefing": "إحاطة اليوم",
@@ -703,7 +768,12 @@
     "toastSessionApprovedTitle": "تمت الموافقة على الجلسة",
     "toastSessionApprovedDescription": "تمت الموافقة على الجلسة للدفع.",
     "toastSessionRejectedTitle": "تم رفض الجلسة",
-    "toastPayoutMarkedPaidTitle": "تم وضع علامة على الدفع كمكتمل"
+    "toastPayoutMarkedPaidTitle": "تم وضع علامة على الدفع كمكتمل",
+    "pauseAssignmentAria": "إيقاف التكليف مؤقتًا",
+    "resumeAssignmentAria": "استئناف التكليف",
+    "terminateAssignmentAria": "إنهاء التكليف",
+    "approveSessionAria": "الموافقة على الجلسة",
+    "rejectSessionAria": "رفض الجلسة"
   },
   "therapistApplications": {
     "error": "خطأ",
@@ -1045,7 +1115,15 @@
     "askTheApplicant": "اسأل المتقدم",
     "suggestionOnly": "هذا اقتراح فقط. القرار النهائي يعود إليك.",
     "stillMissing_one": "لا يزال هناك عنصر مطلوب واحد مفقود، لذا سيقترح المساعد تغييرات بدلًا من الموافقة.",
-    "stillMissing_other": "لا يزال هناك {{count}} من العناصر المطلوبة مفقودة، لذا سيقترح المساعد تغييرات بدلًا من الموافقة."
+    "stillMissing_other": "لا يزال هناك {{count}} من العناصر المطلوبة مفقودة، لذا سيقترح المساعد تغييرات بدلًا من الموافقة.",
+    "missingRequired_zero": "العناصر المطلوبة الناقصة: {{count}}. يبقى زر الموافقة متوقفًا حتى تُضاف.",
+    "missingRequired_two": "ينقص عنصران مطلوبان. يبقى زر الموافقة متوقفًا حتى يُضافا.",
+    "missingRequired_few": "تنقص {{count}} عناصر مطلوبة. يبقى زر الموافقة متوقفًا حتى تُضاف.",
+    "missingRequired_many": "ينقص {{count}} عنصرًا مطلوبًا. يبقى زر الموافقة متوقفًا حتى تُضاف.",
+    "stillMissing_zero": "العناصر المطلوبة التي ما زالت ناقصة: {{count}}، لذا سيقترح المساعد تغييرات بدلًا من الموافقة.",
+    "stillMissing_two": "ما زال عنصران مطلوبان ناقصين، لذا سيقترح المساعد تغييرات بدلًا من الموافقة.",
+    "stillMissing_few": "ما زالت {{count}} عناصر مطلوبة ناقصة، لذا سيقترح المساعد تغييرات بدلًا من الموافقة.",
+    "stillMissing_many": "ما زال {{count}} عنصرًا مطلوبًا ناقصًا، لذا سيقترح المساعد تغييرات بدلًا من الموافقة."
   },
   "intakePipelineCard": {
     "title": "مسار استقبال العملاء",
@@ -1058,7 +1136,11 @@
     "requestsPending": "طلبات في الانتظار",
     "oldestWaiting_one": "الأقدم ينتظر منذ {{count}} يوم",
     "oldestWaiting_other": "الأقدم ينتظر منذ {{count}} يومًا",
-    "acceptedSoFar": "{{count}} مقبول حتى الآن"
+    "acceptedSoFar": "{{count}} مقبول حتى الآن",
+    "oldestWaiting_zero": "أقدم انتظار: {{count}} يوم",
+    "oldestWaiting_two": "أقدم انتظار: يومان",
+    "oldestWaiting_few": "أقدم انتظار: {{count}} أيام",
+    "oldestWaiting_many": "أقدم انتظار: {{count}} يومًا"
   },
   "marketplaceTab": {
     "title": "قوائم \"ابحث عن معالج\"",
@@ -1084,7 +1166,46 @@
     "intake": "مسار استقبال العملاء",
     "nav": {
       "profileChanges": "تغييرات الملف",
-      "supportTickets": "تذاكر الدعم"
-    }
+      "supportTickets": "تذاكر الدعم",
+      "today": "اليوم",
+      "overview": "نظرة عامة",
+      "growth": "النمو",
+      "funnel": "مسار التسجيل",
+      "whoUses": "من يستخدمه",
+      "people": "الأشخاص",
+      "users": "المستخدمون",
+      "applications": "الطلبات",
+      "verifications": "عمليات التحقق",
+      "pilot": "الوصول التجريبي",
+      "waitlist": "قائمة الانتظار",
+      "earlyAccess": "الوصول المبكر",
+      "safety": "السلامة والدعم",
+      "riskFlags": "علامات الخطر",
+      "feedback": "الملاحظات",
+      "errors": "الأخطاء",
+      "moderators": "المشرفون",
+      "content": "المحتوى",
+      "circles": "الدوائر",
+      "tracks": "المسارات",
+      "agendas": "جداول الأعمال",
+      "listings": "القوائم المنشورة",
+      "system": "النظام",
+      "featureSwitches": "مفاتيح الميزات",
+      "access": "الوصول والدعوات",
+      "settings": "المحتوى والإعدادات"
+    },
+    "menuLabel": "أقسام الإدارة",
+    "todayTitle": "اليوم",
+    "needsYou": "بانتظارك",
+    "comingBack": "هل يعود الناس؟",
+    "needs": {
+      "applications": "طلبات للمراجعة",
+      "verification": "تراخيص للتحقق منها",
+      "supportTickets": "تذاكر دعم مفتوحة",
+      "flags": "علامات خطر مفتوحة",
+      "errors": "أخطاء جديدة اليوم",
+      "feedback": "ملاحظات هذا الأسبوع"
+    },
+    "allTime": "الإجماليات منذ البداية"
   }
 }

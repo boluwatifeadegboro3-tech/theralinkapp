@@ -86,7 +86,16 @@
     "call999": "Ring 999",
     "footerDisclaimer": "Theralink tilbyr ikke krisestøtte eller akutt intervensjon. Registrene som er oppført over har sine egne verifiseringsstandarder. Vi tar ikke ansvar for terapeuter som er funnet gjennom eksterne registre.",
     "requiredField": "Obligatorisk",
-    "enterValidEmail": "Skriv inn en gyldig e-postadresse"
+    "enterValidEmail": "Skriv inn en gyldig e-postadresse",
+    "back": "Tilbake",
+    "titlePlain": "Finn en terapeut",
+    "tryAgain": "Prøv igjen",
+    "getHelpNow": "Få hjelp nå",
+    "subtitlePlain": "Du trenger ikke å gjøre dette alene.",
+    "haveCode": "Har du en kode fra terapeuten din?",
+    "listCouldNotLoad": "Listen kunne ikke lastes. Sjekk tilkoblingen og prøv igjen, eller bruk katalogene nedenfor.",
+    "inCrisisShort": "I krise akkurat nå?",
+    "footerShort": "Katalogene sjekker sine egne medlemmer. Theralink er ikke en krisetjeneste."
   },
   "header": {
     "title": "Terapeutportal",
@@ -208,7 +217,16 @@
     "clientFallback": "Klient",
     "external": "Ekstern",
     "assignExercise": "Tildel øvelse",
-    "lastCheckInAgo": "Sjekket inn {{time}}"
+    "lastCheckInAgo": "Sjekket inn {{time}}",
+    "filterNeedsAttention": "Trenger oppfølging",
+    "needsAttention": "trenger oppfølging",
+    "activeAgoLine": "Aktiv {{time}}",
+    "connectedOn": "Koblet til {{date}}",
+    "connected": "Koblet til",
+    "activeAgo": "aktiv {{time}}",
+    "openClientAria": "Åpne {{name}}",
+    "openWorkspace": "Åpne arbeidsområdet",
+    "filterQuiet": "Stille"
   },
   "clientDetail": {
     "openWorkspace": "Arbeidsområde",
@@ -253,7 +271,7 @@
       "modulesDone": "Moduler fullført",
       "pendingTasks": "Ventende oppgaver"
     },
-    "externalBanner": "Dette er en ekstern klient som ikke er registrert på Theralink. Samtalenotater, oppgaver og planlegging er fullt tilgjengelig. Innsjekkingsdata, velværeaktivitet og meldinger i appen krever en Theralink-konto.",
+    "externalBanner": "Dette er en ekstern klient som ikke er registrert på Theralink. Samtalenotater, oppgaver og timeplanlegging er fullt tilgjengelig. Innsjekkingsdata, velværeaktivitet og meldinger i appen krever en Theralink-konto.",
     "tabs": {
       "overview": "Oversikt",
       "assessments": "Vurderinger",
@@ -261,7 +279,8 @@
       "checkins": "Innsjekkinger",
       "assignments": "Oppgaver",
       "notes": "Samtalenotater",
-      "progress": "Fremgang"
+      "progress": "Fremgang",
+      "beforeSession": "Før neste samtale"
     },
     "theraNoticed": "Thera la merke til",
     "theraNoticedDesc": "Nylige mønstre hentet fra denne klientens aktivitet.",
@@ -313,12 +332,29 @@
         "medications": "Nåværende medisiner",
         "safety": "Sikkerhetshensyn",
         "goals": "Mål for terapien"
-      }
+      },
+      "age": "Alder",
+      "notAnswered": "Ikke besvart"
     },
     "notesAndPlan": "Arbeidsområde",
     "panel": {
-      "assignExercise": "Tildel øvelse"
-    }
+      "assignExercise": "Tildel øvelse",
+      "more": "Mer",
+      "nextSession": "Neste samtale",
+      "copingPlan": "Mestringsplan",
+      "exercisesDone": "{{done}} av {{total}} fullført",
+      "lastCheckIn": "Siste innsjekking {{ago}}",
+      "noSession": "Ingenting bestilt",
+      "exercises": "Øvelser",
+      "noExercises": "Ingen sendt ennå",
+      "exercisesDue": "{{done}} av {{total}} fullført · neste frist {{day}}",
+      "copingWritten": "Skrevet",
+      "copingNotYet": "Ikke skrevet ennå",
+      "openWorkspace": "Åpne hele arbeidsområdet",
+      "workspaceHint": "Kartlegging, notater, innsjekkinger og betalinger ligger i arbeidsområdet."
+    },
+    "flagsMissing": "Sikkerhetsflagg kunne ikke lastes. Ikke tolk dette som at alt er i orden.",
+    "detailsMissing": "Noe av informasjonen om denne klienten kunne ikke lastes, og det kan gjelde sikkerhetsflagg. Ikke tolk denne siden som at alt er i orden."
   },
   "invitationsPage": {
     "pageTitle": "Mine invitasjoner · Theralink",
@@ -338,7 +374,17 @@
       "expired": "Utløpt",
       "cancelled": "Avbrutt"
     },
-    "kicker": "Terapeuten din"
+    "kicker": "Terapeuten din",
+    "back": "Tilbake",
+    "title": "Invitasjoner",
+    "sentTo": "Sendt til {{email}}",
+    "waiting": "Venter på deg",
+    "earlier": "Tidligere",
+    "sentShort": "Sendt {{time}}",
+    "openFor_one": "Åpen i {{count}} dag til",
+    "openFor_other": "Åpen i {{count}} dager til",
+    "reviewInvitation": "Se gjennom invitasjonen",
+    "privacyNote": "Ingenting deles før du godtar. Tidligere innlegg forblir private."
   },
   "invitationPage": {
     "pageTitle": "Terapeutinvitasjon · Theralink",
@@ -357,8 +403,8 @@
     "alreadyDeclinedBody": "Hvis du har ombestemt deg, be <1>{{name}}</1> om å sende en ny.",
     "cancelledTitle": "Denne invitasjonen ble avbrutt",
     "cancelledBody": "Terapeuten avbrøt invitasjonen før den ble godtatt.",
-    "signInPrompt": "Logg inn eller opprett en gratis Theralink-konto med <1>{{email}}</1> for å godta.",
-    "signInPromptNoEmail": "Logg inn eller opprett en gratis Theralink-konto for å godta.",
+    "signInPrompt": "Ny på Theralink? Opprett en gratis konto med <1>{{email}}</1>. Du svarer på noen korte spørsmål og blir koblet til så snart kontoen er opprettet. Allerede registrert? Logg inn med den adressen og godta.",
+    "signInPromptNoEmail": "Opprett en gratis konto eller logg inn, og se så gjennom og godta denne invitasjonen.",
     "createAccountOrSignIn": "Opprett konto eller logg inn",
     "senderViewSentTo": "Dette er invitasjonen du sendte til",
     "senderViewAwaiting": "Venter på svaret deres",
@@ -392,7 +438,11 @@
     "errorUnauthenticated": "Vennligst logg inn for å godta denne invitasjonen.",
     "connectedToastTitle": "Tilkoblet",
     "connectedToastDescription": "Du er nå koblet til terapeuten din.",
-    "yourTherapistLower": "terapeuten din"
+    "yourTherapistLower": "terapeuten din",
+    "back": "Tilbake",
+    "signIn": "Logg inn",
+    "openDashboard": "Åpne Theralink",
+    "signUp": "Registrer deg"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "En klient",
@@ -409,7 +459,7 @@
     "notNow": "Ikke nå",
     "connectedToastTitle": "Tilkoblet",
     "connectedToastDescription": "De vises nå i klientlisten din.",
-    "errorNotVerifiedTherapist": "Kontoen din er ikke en godkjent terapeutkonto ennå. Når søknaden din er godkjent, kan du godta denne invitasjonen.",
+    "errorNotVerifiedTherapist": "Vi har lagret denne invitasjonen til deg. Når terapeutsøknaden din er godkjent, blir du automatisk koblet til denne klienten.",
     "errorNotFound": "Vi fant ikke den invitasjonen. Be klienten din om å sende en ny.",
     "errorGeneric": "Den invitasjonen er ikke lenger aktiv. Be klienten din om å sende en ny."
   },
@@ -464,7 +514,7 @@
     "deselectAll": "Fjern alle valg",
     "noActiveClients": "Ingen aktive klienter.",
     "clientFallback": "Klient",
-    "assignmentType": "Oppgavetype",
+    "assignmentType": "Hva som skal deles",
     "selectTypePlaceholder": "Velg type",
     "typeTrack": "Løp",
     "typeModule": "Modul",
@@ -480,10 +530,37 @@
     "titleLabel": "Tittel",
     "titlePlaceholder": "Oppgavetittel",
     "instructionsLabel": "Instruksjoner (valgfritt)",
-    "instructionsPlaceholder": "Legg til eventuelle spesifikke instruksjoner for klienten din...",
+    "instructionsPlaceholder": "Alt du vil at klienten skal vite eller gjøre",
     "dueDateOptional": "Frist (valgfritt)",
     "cancel": "Avbryt",
-    "creating": "Oppretter…"
+    "creating": "Oppretter…",
+    "previewDue": "Frist {{date}}",
+    "edit": "Rediger",
+    "send": "Send",
+    "shareTitleNone": "Del noe",
+    "shareTitleNamed": "Del med {{names}}",
+    "shareDescription": "En øvelse, noe å lese, en lenke eller noe med egne ord. Klienten får beskjed med en gang og en påminnelse før fristen.",
+    "reviewIntroNamed": "Dette får {{names}} se. Ingenting sendes før du trykker Send.",
+    "previewFrom": "Fra terapeuten din",
+    "previewRead": "Lesestoffet · {{minutes}} min",
+    "openToCheck": "Åpne den for å se nøyaktig hva de skal gjøre",
+    "previewRecipients": "Sendes til",
+    "whoGetsIt": "Hvem får det",
+    "typeTool": "Øvelse fra verktøykassen",
+    "typeMoment": "Akkurat nå-øyeblikk",
+    "typeAssessment": "Spørreskjema for sjekk",
+    "typeLibraryGuide": "Lesestoff fra biblioteket",
+    "typeExternalLink": "Ekstern lenke (video, artikkel, podkast)",
+    "chooseTool": "Velg en øvelse",
+    "chooseItemPlaceholder": "Velg én",
+    "chooseItem": "Velg hva du vil tildele",
+    "linkLabel": "Nettlenke",
+    "linkOptionalLabel": "Legg til en nettlenke (valgfritt)",
+    "linkInvalid": "Skriv inn en full nettadresse, som https://example.com",
+    "dueReminderHint": "Med en frist får klienten én påminnelse dagen før.",
+    "preview": "Forhåndsvis",
+    "sentToNames": "Sendt til {{names}}",
+    "sentWhere": "Det vises i oppfølgingsplanen deres."
   },
   "sessionNotes": {
     "title": "Samtalenotater",
@@ -550,7 +627,40 @@
       "description": "Dette notatet om {{name}} er merket som en krisesamtale. Du kan i tillegg opprette et risikoflagg slik at det gjennomgås sammen med klientens andre risikovarsler — eller bare lagre notatet med merkingen.",
       "notNow": "Bare lagre notatet",
       "flagConcern": "Flagg en bekymring"
-    }
+    },
+    "saveNote": "Lagre notat",
+    "typeShort": "Type",
+    "noteCount_one": "{{count}} notat",
+    "noteCount_other": "{{count}} notater",
+    "itemsCount_one": "{{count}} lagt til",
+    "itemsCount_other": "{{count}} lagt til",
+    "todayLead": "Dagens",
+    "soap": {
+      "s": "Det klienten sa",
+      "sHint": "Klientens ord, hvordan uken føltes…",
+      "o": "Det du la merke til",
+      "oHint": "Fremtoning, affekt, engasjement…",
+      "a": "Din vurdering",
+      "aHint": "Fremgang, risiko, formulering…",
+      "p": "Plan",
+      "pHint": "Neste steg, intervensjoner…",
+      "aShort": "Vurdering"
+    },
+    "todayTail": "notat",
+    "drafting": "Lager utkast…",
+    "redraft": "Lag nytt utkast med KI",
+    "draftWithAi": "Lag utkast med KI",
+    "draftHint": "Utkast basert på klientens innsjekkinger og mål. Rediger før du lagrer.",
+    "dateShort": "Dato",
+    "freeText": "Fritekst",
+    "themesShort": "Temaer",
+    "addShort": "+ Legg til",
+    "practiceFor": "Øvelse for {{name}}",
+    "removeItemAria": "Fjern {{item}}",
+    "focusNextTime": "Fokus neste gang",
+    "pastLead": "Tidligere",
+    "pastTail": "notater",
+    "practiceHeading": "Øvelse for klienten"
   },
   "sessionPrep": {
     "title": "AI-samtaleforberedelse",
@@ -588,7 +698,12 @@
       "areasOfConcern": "Bekymringsområder",
       "notes": "Notater",
       "generalSummary": "Generelt sammendrag"
-    }
+    },
+    "kicker": "KI-oppsummering · siste 7 dager",
+    "descriptionShort": "En kort lesning før dere møtes.",
+    "titleBeforeSession": "Før samtalen",
+    "generateBtnPrepare": "Lag oppsummeringen",
+    "sourceNote": "Skrevet med KI ut fra det klienten har delt og det du har registrert. Den stiller aldri diagnoser. Sjekk den mot dine egne notater."
   },
   "insights": {
     "title": "Klientinnsikter",
@@ -605,7 +720,7 @@
     "commonTags": "Vanligste emosjonelle tagger",
     "recurringFeelings": "Gjentakende følelser registrert av denne klienten",
     "recentCheckIns": "Nylige innsjekkinger",
-    "noCheckInData": "Ingen innsjekkingsdata tilgjengelig ennå.",
+    "noCheckInData": "Ingen innsjekkinger ennå",
     "mood": "Humør",
     "stress": "Stress",
     "generateReport": "Månedsrapport",
@@ -649,7 +764,14 @@
       "noRiskFlags": "Ingen risikoflagg registrert.",
       "openFlag": "Åpen",
       "resolvedFlag": "Løst",
-      "loading": "Laster klinisk kontekst…"
+      "loading": "Laster klinisk kontekst…",
+      "stress": "Stress {{n}}",
+      "sleep": "Søvn {{n}}/5",
+      "energy": "Energi {{n}}/5",
+      "pastFlags": "Tidligere sikkerhetsflagg",
+      "kicker": "Siden forrige samtale · kun lesing",
+      "safetyTitle": "Sikkerhetsflagg",
+      "aboutTitle": "Om {{name}}"
     },
     "tabs": {
       "notes": "Samtalenotater",
@@ -658,7 +780,14 @@
       "sessions": "Videosamtaler",
       "availability": "Tilgjengelighet",
       "prep": "Samtaleforberedelse",
-      "activity": "Aktivitet"
+      "activity": "Aktivitet",
+      "nextSession": "Neste samtale",
+      "sharedShort": "Delt",
+      "notesShort": "Notater",
+      "nextShort": "Neste",
+      "planShort": "Plan",
+      "payments": "Betalinger",
+      "payShort": "Betaling"
     },
     "goals": {
       "title": "Behandlingsmål",
@@ -669,7 +798,7 @@
       "done": "Ferdig"
     },
     "milestones": {
-      "title": "Milepæler i terapien",
+      "title": "Milepæler",
       "placeholder": "Registrer en oppnådd milepæl...",
       "addAria": "Legg til milepæl",
       "noMilestones": "Ingen milepæler registrert ennå.",
@@ -680,7 +809,10 @@
       "description": "Private notater om mønstre, atferd og observasjoner av fremgang. Deles ikke med klienten.",
       "placeholder": "Registrer dine private kliniske observasjoner her...",
       "save": "Lagre observasjoner",
-      "saved": "Observasjoner lagret."
+      "saved": "Observasjoner lagret.",
+      "titlePrivate": "Private notater",
+      "descriptionShort": "Bare du kan se disse.",
+      "saveShort": "Lagre notater"
     },
     "sessions": {
       "title": "Samtaler for {{name}}",
@@ -694,8 +826,34 @@
     },
     "exportSummary": "Eksporter sammendrag",
     "sections": {
-      "copingPlanHint": "For vanskeligere øyeblikk"
-    }
+      "copingPlanHint": "For vanskeligere øyeblikk",
+      "copingPlan": "Mestringsplan",
+      "youShared": "Du delte",
+      "paymentsFrom": "Betalinger fra {{name}}"
+    },
+    "more": "Mer",
+    "message": "Melding",
+    "newCount": "{{count}} nye",
+    "intake": {
+      "title": "Om {{name}}",
+      "none": "Ikke noe kartleggingsskjema ennå",
+      "notAnswered": "Ikke besvart"
+    },
+    "suggest": "Foreslå",
+    "schedule": "Planlegg",
+    "bookAnother": "Bestill en ny samtale",
+    "joinNow": "Bli med på video",
+    "book": "Bestill",
+    "shareSomething": "Del noe",
+    "nextSessionLine": "Neste samtale {{when}}",
+    "thisPerson": "denne personen",
+    "breadcrumbAria": "Navigasjonssti",
+    "privateLine": "Privat for deg",
+    "suggestResource": "Foreslå en ressurs",
+    "sinceLine": "Siden {{month}}",
+    "noSessionLine": "Ingen samtale bestilt",
+    "share": "Del",
+    "sectionsAria": "Deler av arbeidsområdet"
   },
   "availability": {
     "title": "Ukentlig tilgjengelighet",
@@ -741,7 +899,7 @@
   "moderation": {
     "loading": "Laster moderasjonstildelinger…",
     "noAssignmentsTitle": "Ingen sirkeltildelinger",
-    "noAssignmentsDesc": "Du har ikke blitt tildelt å moderere noen likepersonsstøttesirkler ennå. Kontakt <1>administratoren</1> hvis du er interessert i å bli betalt moderator.",
+    "noAssignmentsDesc": "Du er ikke satt opp til å moderere noen likemannssirkler ennå. Kontakt <1>administratoren</1> hvis du er interessert i å bli betalt moderator.",
     "myCircles": "Mine sirkler",
     "myCirclesDesc": "Likepersonsstøttesirkler du er tildelt å moderere.",
     "unknownCircle": "Ukjent sirkel",
@@ -852,7 +1010,8 @@
     "proposedOn": "Foreslått",
     "acceptErrorNotFound": "Dette forslaget finnes ikke lenger.",
     "acceptErrorAlreadyHandled": "Dette forslaget er allerede besvart.",
-    "acceptErrorExpired": "Dette forslaget har utløpt. Be terapeuten din om å sende et nytt tidspunkt."
+    "acceptErrorExpired": "Dette forslaget har utløpt. Be terapeuten din om å sende et nytt tidspunkt.",
+    "cancellationPolicy": "Gratis avbestilling inntil 24 timer før. Senere avbestillinger eller uteblitte samtaler refunderes ikke. Hvis terapeuten din avlyser, får du hele beløpet tilbake."
   },
   "verification": {
     "title": "Verifiseringsstatus",
@@ -870,11 +1029,20 @@
     "emailPlaceholder": "klient@example.com",
     "emailHint": "Obligatorisk. det er slik vi når dem.",
     "noteLabel": "Et kort notat (valgfritt)",
-    "notePlaceholder": "En kort linje de vil se i invitasjonen.",
+    "notePlaceholder": "Et kort notat som vedkommende ser privat inne i Theralink.",
     "shareLinkLabel": "Eller del invitasjonslenken din",
     "cancel": "Avbryt",
     "sending": "Sender…",
-    "sendInvitation": "Send invitasjon"
+    "sendInvitation": "Send invitasjon",
+    "nameShort": "Navn",
+    "emailShort": "E-post",
+    "titleEmail": "Inviter på e-post",
+    "descriptionShort": "De får en privat invitasjon fra deg.",
+    "limitShort": "Abonnementet ditt er fullt.",
+    "upgrade": "Oppgrader",
+    "noteShort": "Notat",
+    "addNote": "Legg til et kort notat",
+    "freeLine": "Det er gratis for dem å koble seg til. Samtaler betales separat."
   },
   "betweenSessionActivity": {
     "statAssigned": "Tildelt",
@@ -884,11 +1052,18 @@
     "heading": "Aktivitet mellom samtalene",
     "subheading": "Følg reflektasjoner, oppgaver og engasjement på tvers av klientporteføljen din.",
     "recentAssignments": "Nylige oppgaver",
-    "noAssignments": "Ingen oppgaver ennå.",
+    "noAssignments": "Ingenting delt ennå.",
     "clientFallback": "Klient",
     "status": {
-      "done": "Ferdig"
-    }
+      "done": "Ferdig",
+      "notStarted": "Ikke påbegynt",
+      "started": "Påbegynt",
+      "overdue": "Over fristen"
+    },
+    "review": "Vurdering",
+    "historyTitle": "Historikk over alt du har sendt",
+    "sentOn": "Sendt {{date}}",
+    "reviewAria": "Se over det du sendte: {{title}}"
   },
   "boundariesCard": {
     "heading": "Grenser og modell mellom samtaler",
@@ -945,7 +1120,31 @@
       "from": "Fra",
       "to": "Til",
       "timezoneNote": "Basert på tidssonen din ({{timezone}})."
-    }
+    },
+    "short": {
+      "weekly": "Ukentlig",
+      "reflectionOnly": "Bare refleksjon",
+      "reflectionOnlyDesc": "Jeg går bare gjennom det som kommer opp i samtalene våre.",
+      "reviewsSummaries": "Oppsummeringer før avtaler",
+      "reviewsSummariesDesc": "Jeg leser oppsummeringen før hver samtale, ikke hvert innlegg.",
+      "occasional": "Sjekk av og til",
+      "occasionalDesc": "Jeg kan se på delte innlegg mellom samtalene.",
+      "perClient": "Bestem per klient",
+      "perClientDesc": "Jeg avtaler dette med hver klient.",
+      "beforeAppointments": "Før avtaler",
+      "onDemand": "Når jeg velger det",
+      "never": "Aldri"
+    },
+    "saveChanges": "Lagre endringer",
+    "sections": {
+      "messages": "Meldinger fra klienter",
+      "model": "Hvordan du jobber mellom samtalene",
+      "cadence": "Hvor ofte du går gjennom",
+      "preview": "Det klientene dine ser"
+    },
+    "previewKicker": "På profilen din og i chatten",
+    "previewQuiet": "Meldinger er satt på pause fra {{from}} til {{to}}.",
+    "previewHelp": "I en nødssituasjon, bruk Få hjelp nå."
   },
   "caseloadHealth": {
     "heading": "Helse i klientporteføljen",
@@ -990,7 +1189,9 @@
     "noPatterns": "Ingen betydelige mønstre oppdaget ennå.",
     "preferredTimePrefix": "Sjekker vanligvis inn på",
     "recurringFeelings": "Gjentakende følelser",
-    "highStressTriggers": "Utløsere for høyt stress"
+    "highStressTriggers": "Utløsere for høyt stress",
+    "lowMood": "Humøret var 3/10 eller lavere i {{count}} av {{of}} innsjekkinger.",
+    "days": "Lavest på {{worst}}er (snitt {{worstAvg}}), høyest på {{best}}er (snitt {{bestAvg}})."
   },
   "clientRequestPreviewDialog": {
     "defaultTitle": "Tilkoblingsforespørsel",
@@ -1004,7 +1205,9 @@
     "theirNote": "Notatet deres",
     "decline": "Avslå",
     "accept": "Godta",
-    "statusLabel": "Status: {{status}}"
+    "statusLabel": "Status: {{status}}",
+    "nameLabel": "Navn",
+    "countryLabel": "Land"
   },
   "clientTimeline": {
     "title": "Klienttidslinje",
@@ -1028,7 +1231,12 @@
     "chatAria": "Chat med {{name}}",
     "showLess": "Vis mindre",
     "tagLowEngagement": "Lavt engasjement",
-    "noCheckInsYet": "Ingen innsjekkingsdata tilgjengelig ennå."
+    "noCheckInsYet": "Ingen innsjekkingsdata tilgjengelig ennå.",
+    "tagSafety": "Sikkerhetsflagg",
+    "headingShort1": "Trenger",
+    "headingShort2": "oppfølging",
+    "lastActiveLine": "Sist aktiv {{time}}",
+    "openAria": "Åpne {{name}}"
   },
   "credentialReverificationBanner": {
     "title": "Kvalifikasjoner under ny verifisering",
@@ -1082,7 +1290,7 @@
   },
   "perClientMessagingToggle": {
     "title": "Tillat meldinger mellom samtaler",
-    "description": "Overstyrer den globale innstillingen din bare for denne klienten. Krisevarsler kommer fortsatt gjennom.",
+    "description": "Overstyrer den vanlige innstillingen din bare for denne personen. Krisevarsler kommer fortsatt gjennom.",
     "updateError": "Kunne ikke oppdatere",
     "disabledTitle": "Meldinger deaktivert for denne klienten",
     "disabledDesc": "Denne klienten vil se en melding om at du bare kommuniserer i samtalene.",
@@ -1136,7 +1344,13 @@
       "tor",
       "fre",
       "lør"
-    ]
+    ],
+    "suppressShort": "Sett alle varsler på pause",
+    "suppressDescShort": "Ingen push eller e-post. Signaler vises når du åpner Theralink.",
+    "safetyShort": "Sikkerhetsflagg når meg alltid",
+    "safetyDescShort": "Anbefalt.",
+    "addWindow": "Legg til tilgjengelighetsvindu",
+    "savesInstantly": "Disse lagres med en gang."
   },
   "riskFlagClientCard": {
     "clientFallback": "Klient",
@@ -1208,7 +1422,24 @@
     "cancelSession": "Avlys samtale",
     "message": "Melding",
     "copyLink": "Kopier lenke",
-    "cancelProposal": "Avbryt forslag"
+    "cancelProposal": "Avbryt forslag",
+    "peopleTab": "Personer",
+    "age": "Alder",
+    "waitingForYou": "Venter på deg",
+    "sessionsTab": "Samtaler",
+    "new": "Ny",
+    "freeIntro": "Gratis introsamtale",
+    "declinedRefunded": "Klienten har fått hele beløpet refundert.",
+    "timeTakenDesc": "Klienten har fått hele beløpet refundert.",
+    "declinedRefundFailed": "Refusjonen gikk ikke gjennom. Refunder den fra Fakturering, Betalinger.",
+    "timeTakenTitle": "Det tidspunktet er ikke lenger ledig",
+    "youInvited": "Du inviterte",
+    "youOffered": "Tidspunkter du foreslo",
+    "sentAgo": "Sendt {{when}}",
+    "wantsToWork": "Vil jobbe med deg",
+    "statusWaiting": "Venter",
+    "lookingFor": "Søker hjelp med",
+    "readIntake": "Les kartleggingen"
   },
   "sessionSnapshotStrip": {
     "avgMood": "Gj.sn. humør",
@@ -1267,7 +1498,9 @@
     "copyLink": "Kopier lenke",
     "linkCopied": "Lenke kopiert",
     "linkCopiedBody": "Klienten din kan åpne denne øvelsen med en gang etter å ha logget inn.",
-    "previewFrom": "Fra terapeuten din"
+    "previewFrom": "Fra terapeuten din",
+    "edit": "Rediger",
+    "review": "Se over før sending"
   },
   "therapistAdminView": {
     "title": "Administrasjon",
@@ -1310,7 +1543,7 @@
     "anonymous": "Anonym"
   },
   "therapistDiscoveryPanel": {
-    "searchPlaceholder": "Søk etter navn, problem, terapiform eller språk…",
+    "searchPlaceholder": "Søk på navn eller det du trenger",
     "searchAriaLabel": "Søk etter terapeuter",
     "locationAriaLabel": "Sted",
     "anywhereWorldwide": "Hvor som helst i verden",
@@ -1336,7 +1569,10 @@
       "relationships": "Relasjoner",
       "grief": "Sorg",
       "stressBurnout": "Stress og utbrenthet"
-    }
+    },
+    "onlineChip": "På nett",
+    "where": "Hvor",
+    "noMatchesShort": "Ingen tar imot nye klienter ennå. Prøv katalogene nedenfor."
   },
   "therapistBottomNav": {
     "items": {
@@ -1352,7 +1588,8 @@
       "tasks": "Oppgaver",
       "workspace": "Arbeidsområde",
       "admin": "Fakturering og plan",
-      "settings": "Innstillinger"
+      "settings": "Innstillinger",
+      "saved": "Lagret"
     },
     "navAriaLabel": "Terapeutnavigasjon",
     "more": "Mer",
@@ -1363,7 +1600,14 @@
     "heading": "Legg til din første klient for å se <1>Theralink</1> i aksjon.",
     "subtitle": "Oversikten din fylles ut i det øyeblikket en klient sjekker inn. Ett steg.",
     "addFirstClient": "Legg til din første klient",
-    "browseAnyway": "Bla gjennom konsollen likevel"
+    "browseAnyway": "Bla gjennom konsollen likevel",
+    "headingShort": "Legg til din første klient",
+    "subtitleShort": "Oversikten din fylles ut derfra.",
+    "addClient": "Legg til en klient",
+    "exampleTitle": "Øv med en eksempelklient",
+    "exampleHint": "Ingen e-post sendes",
+    "addExample": "Legg til eksempelklient",
+    "browseConsole": "Se deg om i konsollen"
   },
   "therapistFeatureGate": {
     "tiers": {
@@ -1378,12 +1622,13 @@
     "upgradeBody": "Du er på <strong>{{current}}</strong>-planen. Oppgrader til <strong>{{target}}</strong> for å låse opp denne funksjonen."
   },
   "therapistInsightsView": {
-    "title": "Thera-innsikter",
+    "title": "Innsikt",
     "subtitle": "Signaler Thera har lagt merke til på tvers av den aktive klientporteføljen din. Arkiver hvilket som helst som et privat notat med ett trykk.",
     "filters": {
       "all": "Alle",
-      "high": "Høy prioritet",
-      "unread": "Ikke fulgt opp"
+      "high": "Trenger oppfølging",
+      "unread": "Ikke fulgt opp",
+      "well": "Går bra"
     },
     "loading": "Laster…",
     "insightCount_one": "{{count}} innsikt",
@@ -1402,7 +1647,17 @@
     "dismissFailedTitle": "Kunne ikke avvise",
     "filing": "Arkiverer…",
     "applyAsNote": "Bruk som notat",
-    "dismissAria": "Avvis innsikt"
+    "dismissAria": "Avvis innsikt",
+    "retry": "Prøv igjen",
+    "saved": "Lagret",
+    "sectionWell": "Går bra",
+    "loadFailed": "Innsikten kunne ikke lastes. Prøv igjen.",
+    "filterAria": "Vis",
+    "sectionAttention": "Trenger oppfølging",
+    "emptyShort": "Ingenting skiller seg ut akkurat nå.",
+    "open": "Åpne",
+    "openClientAria": "Åpne klienten {{name}}",
+    "saveAsNote": "Lagre som notat"
   },
   "therapistInviteLinkCard": {
     "loadFailedTitle": "Kunne ikke laste invitasjonslenken din",
@@ -1424,7 +1679,12 @@
     "share": "Del",
     "generateNewLink": "Generer ny lenke",
     "toggleAria": "Vis/skjul invitasjonslenke",
-    "cardTitle": "Invitasjonslenken din for klienter"
+    "cardTitle": "Invitasjonslenken din for klienter",
+    "copy": "Kopier",
+    "bodyShort": "Alle som åpner den, kobles til deg.",
+    "orCode": "Eller gi dem en kode",
+    "shareLink": "Del lenken",
+    "makeNewLink": "Lag en ny lenke"
   },
   "therapistLayout": {
     "clientDashboardAria": "Åpne klientoversikten",
@@ -1440,7 +1700,22 @@
     "defaultClientName": "Klient",
     "noMessagesYet": "Ingen meldinger ennå",
     "backAria": "Tilbake til samtalene",
-    "selectConversation": "Velg en samtale for å se meldinger."
+    "selectConversation": "Velg en samtale for å se meldinger.",
+    "all": "Alle",
+    "unread": "Ulest",
+    "yesterday": "I går",
+    "filterLabel": "Vis",
+    "waitingOnYou": "Venter på deg · {{count}}",
+    "upToDate": "Alt er besvart",
+    "waiting": "Har ventet {{time}}",
+    "question": "Spørsmål · {{time}}",
+    "you": "Du:",
+    "sayHello": "Ingen meldinger ennå · Si hei",
+    "searchLabel": "Søk i klienter eller meldinger",
+    "loadFailed": "Nye meldinger kunne ikke lastes. Noen kan vente på svar.",
+    "noMatches": "Ingen samtaler samsvarer.",
+    "nextSession": "Neste samtale {{when}}",
+    "workspace": "Arbeidsområde"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1459,7 +1734,10 @@
     "emptyTitle": "Ingenting nytt",
     "emptyDesc": "Klientsignaler og plattformoppdateringer vises her.",
     "markRead": "Marker som lest",
-    "dismiss": "Avvis"
+    "dismiss": "Avvis",
+    "newCount": "{{count}} nye",
+    "caughtUpShort": "Du er à jour",
+    "settings": "Innstillinger"
   },
   "therapistProfileView": {
     "title": "Profesjonell profil",
@@ -1622,11 +1900,43 @@
       "playful": "Leken"
     },
     "accepting": "Tar imot nye klienter",
-    "notAccepting": "Tar ikke imot nye klienter"
+    "notAccepting": "Tar ikke imot nye klienter",
+    "groups": {
+      "clientsSee": "Det klientene ser",
+      "sessions": "Samtaler",
+      "account": "Konto"
+    },
+    "summaries": {
+      "availability": "Dine ukentlige tider for samtaler",
+      "delete": "Fjern profilen og kontoen din"
+    },
+    "billingRow": "Fakturering og abonnement",
+    "clientView": "Klientvisning",
+    "strength": "Profilstyrke",
+    "strengthHint": "Legg til {{items}} så klienter kan velge trygt.",
+    "strengthDone": "Profilen din er komplett.",
+    "and": " og",
+    "missing": "Noe mangler",
+    "need": {
+      "photo": "et bilde",
+      "bio": "en kort biografi",
+      "clinical": "hvordan du jobber",
+      "fit": "hvem du jobber med",
+      "fees": "prisene dine",
+      "formats": "samtaleformatene dine",
+      "credentials": "utdanningen din"
+    },
+    "billingSummary_one": "{{count}} aktiv klient · abonnement, fakturaer og superbills",
+    "billingSummary_other": "{{count}} aktive klienter · abonnement, fakturaer og superbills",
+    "yearsShort_one": "{{count}} år",
+    "yearsShort_other": "{{count}} år"
   },
   "therapistRequestsView": {
-    "title": "Forespørsler som trenger svar",
-    "subtitle": "Én innboks for alle tilkoblings- og samtaleforespørsler. Mottatte eller sendte."
+    "title": "Forespørsler",
+    "subtitle": "Én innboks for alle tilkoblings- og samtaleforespørsler. Mottatte eller sendte.",
+    "addClient": "Legg til klient",
+    "waitingCount": "{{count}} venter på deg",
+    "nothingWaiting": "Ingenting venter akkurat nå"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1651,7 +1961,15 @@
     "markComplete": "Marker som fullført",
     "completeAndAddNotes": "Fullfør og legg til notater",
     "markNoShow": "Uteblitt",
-    "markedNoShowTitle": "Samtale markert som uteblitt"
+    "markedNoShowTitle": "Samtale markert som uteblitt",
+    "today": "I dag",
+    "tomorrow": "I morgen",
+    "yesterday": "I går",
+    "headerToday": "{{count}} i dag · neste {{when}}",
+    "headerNext": "Neste {{when}}",
+    "headerNone": "Ingenting bestilt ennå",
+    "availability": "Tilgjengelighet",
+    "tabsLabel": "Hvilke samtaler"
   },
   "therapistSettingsView": {
     "title": "Innstillinger",
@@ -1667,7 +1985,8 @@
       "tour": "Produktomvisning",
       "support": "Hjelp og støtte",
       "bug": "Rapporter en feil",
-      "danger": "Faresone"
+      "danger": "Faresone",
+      "integrationsLong": "Kalender og betaling"
     },
     "availabilityDesc": "Angi tidspunktene du er tilgjengelig for nye samtaler fra profilen din.",
     "manageAvailabilityInProfile": "Administrer tilgjengelighet i Profil",
@@ -1685,12 +2004,29 @@
     "saveFailedDesc": "Kunne ikke lagre profilen.",
     "savedTitle": "Lagret",
     "savedDesc": "Profilen er oppdatert.",
-    "deleteAccount": "Slett konto"
+    "deleteAccount": "Slett konto",
+    "subtitleShort": "Få konsollen til å fungere slik du vil.",
+    "valueOn": "På",
+    "valueOff": "Av",
+    "groups": {
+      "practice": "Din praksis",
+      "app": "App",
+      "privacy": "Personvern og sikkerhet",
+      "help": "Hjelp"
+    },
+    "messagingIntro": "Hvordan klienter kan nå deg, og hva de kan forvente.",
+    "allowMessagingShort": "Tillat meldinger mellom samtalene",
+    "allowMessagingDescShort": "Varsler om krisespråk når deg alltid. Denne bryteren lagres med en gang.",
+    "yourNotifications": "Varslene dine"
   },
   "therapistSidebar": {
     "groups": {
       "main": "Hoved",
-      "manage": "Administrer"
+      "manage": "Administrer",
+      "today": "I dag",
+      "insights": "Innsikt",
+      "yourPractice": "Din praksis",
+      "clientWork": "Klienter"
     },
     "items": {
       "dashboard": "Oversikt",
@@ -1705,7 +2041,8 @@
       "analytics": "Analyse",
       "profile": "Profil",
       "admin": "Fakturering og plan",
-      "settings": "Innstillinger"
+      "settings": "Innstillinger",
+      "saved": "Lagret"
     },
     "ariaNeedsAttention": "{{label}}, {{count}} trenger oppmerksomhet",
     "note": "Bedre omsorg gir lysere dager."
@@ -1737,7 +2074,24 @@
     "getStarted": "Kom i gang",
     "pro": "Pro",
     "proDesc": "Ingen klientgrenser",
-    "bestValue": "Best verdi"
+    "bestValue": "Best verdi",
+    "yourPlan": "Din plan",
+    "freeLimit": "Opptil 3 klienter",
+    "starterLimit": "Opptil 10 klienter",
+    "pilotUntil": "Gratis som del av Theralink-piloten til {{date}}. Du blir ikke belastet.",
+    "perMonth": "/md.",
+    "perYear": "/år",
+    "clientsUnlimited": "{{current}} klienter · ingen grense",
+    "clientsOf": "{{current}} av {{limit}} klienter",
+    "nearLimitShort": "Du nærmer deg grensen for antall klienter.",
+    "billingPeriod": "Faktureringsperiode",
+    "annualSave": "Årlig · spar 30 %",
+    "comparePlans": "Sammenlign abonnementer",
+    "bestValueShort": "Mest for pengene",
+    "current": "Nåværende",
+    "chooseAria": "Velg {{plan}}",
+    "choose": "Velg",
+    "everyPlan": "Alle abonnementer inkluderer hele oversikten, verktøyene, fremgangssporing og KI-forberedelse til samtaler. Pro lar deg også bli med i det betalte moderatorprogrammet."
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "Klientgrensen er nådd",
@@ -1771,8 +2125,8 @@
       "afternoon": "God ettermiddag",
       "evening": "God kveld"
     },
-    "demoBanner": "Du utforsker med noen eksempelklienter.",
-    "removeDemoClients": "Fjern demoklienter",
+    "demoBanner": "Du har en eksempelklient. Klienten er oppdiktet og får aldri e-post.",
+    "removeDemoClients": "Fjern eksempelklienten",
     "removingDemoClients": "Fjerner…",
     "requestWaiting_one": "{{count}} klientforespørsel venter på svaret ditt",
     "requestWaiting_other": "{{count}} klientforespørsler venter på svaret ditt",
@@ -1835,7 +2189,36 @@
     "openWorkspaceDesc": "Samtalenotater, agendaer, hjemmeoppgaver og kliniske verktøy på ett sted.",
     "defaultClientName": "Klient",
     "moodLabel": "Humør",
-    "stressLabel": "Stress"
+    "stressLabel": "Stress",
+    "unreadSr": "ulest",
+    "review": "Vurdering",
+    "quickNoteShort": "Kort notat",
+    "clientView": "Klientvisning",
+    "quick.clients": "Klienter",
+    "readBrief": "Les oppsummeringen",
+    "joinVideo": "Bli med på video",
+    "quick.messages": "Meldinger",
+    "quick.book": "Bestill",
+    "todayWord": "Dagens",
+    "sessionsWord": "samtaler",
+    "allSessions": "Alle samtaler",
+    "nextSessionLine": "Neste: {{when}} med {{name}}",
+    "bookSession": "Bestill en samtale",
+    "videoCheckIns": "Video · {{count}} innsjekkinger",
+    "joinOpensShort": "Du kan bli med 10 minutter før start.",
+    "newRequests_one": "{{count}} ny forespørsel venter på deg",
+    "newRequests_other": "{{count}} nye forespørsler venter på deg",
+    "bookAddClient": "Legg til en klient",
+    "exampleTitle": "Øv med en eksempelklient",
+    "addExample": "Legg til eksempelklient",
+    "quick": {
+      "workspace": "Arbeidsområde"
+    },
+    "exampleHint": "Se invitasjoner, listen din og en klientside. Ingen e-post sendes.",
+    "nothingToday": "Ingenting bestilt i dag",
+    "bookFor": "Hvem er samtalen for?",
+    "bookForBody": "Velg en klient, og velg så dato og klokkeslett.",
+    "bookNoClients": "Du må ha en klient på listen før du kan bestille en samtale."
   },
   "sessionSavingsCard": {
     "footer": "Å lese dette sammendraget = <1>~{{minutes}} minutter spart</1> i starten av samtalen din.",
@@ -1993,7 +2376,12 @@
       "errorDesc": "Kunne ikke generere samtaleforberedelse."
     },
     "loadErrorTitle": "Kunne ikke laste oversikten din",
-    "loadErrorDesc": "Noe gikk galt under lasting av klientene dine. Vennligst prøv igjen."
+    "loadErrorDesc": "Noe gikk galt under lasting av klientene dine. Vennligst prøv igjen.",
+    "previewAsClient": {
+      "title": "Forhåndsvis som klient",
+      "description": "Se profilen din nøyaktig slik klienter ser den."
+    },
+    "detailsMissing": "Noe klientinformasjon kunne ikke lastes, og det kan gjelde sikkerhetsflagg. Ikke tolk denne siden som at alt er i orden."
   },
   "welcome": {
     "meta": {
@@ -2070,6 +2458,24 @@
     "publicListing": {
       "title": "Ikke offentlig oppført ennå",
       "body": "Profilen din (inkludert om du tar imot nye klienter) er lagret, men vil ikke vises i Finn en terapeut før søknaden din er godkjent."
+    },
+    "v2": {
+      "kicker": "Terapeutsøknad",
+      "pendingTitle": "Vi sjekker opplysningene dine",
+      "pendingSub": "Vanligvis innen 24 timer. Vi sender deg en e-post.",
+      "progressLabel": "Fremdrift i søknaden",
+      "stepSent": "Søknad sendt",
+      "stepChecking": "Sjekker kvalifikasjonene dine",
+      "stepCheckingBody": "Lisensen og dokumentene dine",
+      "stepUnlock": "Konsollen låses opp",
+      "stepUnlockBody": "Du kommer rett inn neste gang du logger inn",
+      "whileYouWait": "Mens du venter",
+      "tryTitle": "Prøv den som klient",
+      "tryBody": "Sjekk inn og åpne et Øyeblikk, slik klientene dine vil gjøre",
+      "profileTitle": "Profilen din er lagret",
+      "profileBody": "Den vises i Finn en terapeut når du er godkjent",
+      "question": "Spørsmål om søknaden din?",
+      "clientDashboard": "Gå til klientoversikten"
     }
   },
   "profilePage": {
@@ -2195,7 +2601,12 @@
     "yearsLicensedLabel": "Antall år med lisens",
     "awardsLabel": "Priser",
     "publicationsLabel": "Publikasjoner",
-    "feeRangeLabel": "Honorarspenn"
+    "feeRangeLabel": "Honorarspenn",
+    "memoryLinkTitle": "Det Thera husker",
+    "memoryLinkDescription": "Se og administrer det Thera har husket om deg.",
+    "feeApproxFrom": "Fra omtrent {{approx}} i din valuta",
+    "ratesCredit": "Valutakurser: ExchangeRate-API",
+    "feeApprox": "Omtrent {{approx}} i din valuta"
   },
   "onboarding": {
     "meta": {
@@ -2298,7 +2709,12 @@
       "challengeLabel": "Største utfordring mellom samtalene",
       "challengeHint": "Valgfritt. Velg én eller flere.",
       "challengeOtherPlaceholder": "Fortell oss mer",
-      "referralLabel": "Hvordan hørte du om Theralink? *"
+      "referralLabel": "Hvordan hørte du om Theralink? *",
+      "clientsNowLabel": "Klienter du har nå",
+      "loseTimeLabel": "Hvor mister du mest tid?",
+      "mainApproachLabel": "Hovedtilnærming",
+      "nameRowLabel": "Navn",
+      "titleShort": "Tittel"
     },
     "step2": {
       "accreditationBodyLabel": "Akkrediteringsorgan *",
@@ -2349,7 +2765,14 @@
       "feePlaceholder": "f.eks. 60",
       "slidingScaleLabel": "Glidende skala tilgjengelig",
       "availabilityLabel": "Typisk tilgjengelighet *",
-      "acceptingClientsLabel": "Tar for øyeblikket imot nye klienter"
+      "acceptingClientsLabel": "Tar for øyeblikket imot nye klienter",
+      "lead": "Når dere kobles sammen, kan terapeuten din se hvordan tiden mellom samtalene går, og sende deg ting å øve på. Du velger hva terapeuten ser.",
+      "chooseHow": "Hvordan vil du koble dere sammen?",
+      "inviteAfterSetup": "Ingenting er sendt ennå. Når oppsettet er ferdig, viser vi deg nøyaktig hva terapeuten din vil kunne se, og invitasjonen sendes først når du godtar.",
+      "skipNote": "Ikke klar? La dette stå tomt og fortsett. Du kan koble til senere fra Min terapeut.",
+      "howIWorkLabel": "Hvordan terapien hos deg oppleves",
+      "howIWorkHintRequired": "Hvordan samtalene med deg oppleves, og hva dere jobber med sammen.",
+      "howIWorkPlaceholder": "For eksempel: vi nøster opp i tanker som gjentar seg, og øver på ett lite verktøy du kan bruke mellom samtalene."
     },
     "step4": {
       "educationLabel": "Utdanning og opplæring",
@@ -2402,7 +2825,7 @@
       "welcomeMessagePlaceholder": "f.eks. Takk for at du tar det første steget. Det er ikke lett å ta kontakt. Jeg er glad du er her.",
       "firstSessionLabel": "Hva man kan forvente i første samtale (obligatorisk)",
       "firstSessionPlaceholder": "f.eks. Vi bruker mesteparten av timen på å få et bilde av hva som har ført deg hit, og jeg svarer på spørsmål om hvordan jeg jobber.",
-      "philosophyLabel": "Behandlingsfilosofi (obligatorisk)",
+      "philosophyLabel": "Behandlingsfilosofi (valgfritt, du kan legge til dette senere)",
       "philosophyPlaceholder": "f.eks. Jeg tror terapi fungerer best når den er samarbeidende, nysgjerrig og forankret i kroppen så vel som sinnet."
     },
     "step8": {
@@ -2444,6 +2867,27 @@
       "continue": "Fortsett",
       "submitting": "Sender inn…",
       "submitForReview": "Send inn til gjennomgang"
+    },
+    "stages": {
+      "review": "Vurdering",
+      "practice": "Din praksis",
+      "about": "Om deg",
+      "credentials": "Kvalifikasjoner",
+      "clients": "Hvordan du jobber"
+    },
+    "progressSaved": "Fremdriften din er lagret",
+    "lifeExperience": {
+      "detailLabel": "Litt mer om «{{label}}» (valgfritt)",
+      "detailPlaceholder": "Hva som skjer, og når det pleier å dukke opp"
+    },
+    "leftToAddCount": "{{count}} ting igjen å legge til",
+    "leftToAdd": "{{count}} igjen: {{items}}",
+    "savedOnPhone": "Lagret på denne enheten til du registrerer deg",
+    "logIn": "Logg inn",
+    "stageOf": "Steg {{n}} av {{total}}",
+    "sections": {
+      "you": "Deg",
+      "howYouWork": "Hvordan du jobber"
     }
   },
   "signup": {
@@ -2590,7 +3034,8 @@
       "body": "Teamet vårt vil gjennomgå kvalifikasjonene dine, vanligvis innen minutter, opptil 24 timer. Følg med på innboksen din. Vi gir deg beskjed så snart en avgjørelse er tatt.",
       "body2": "Mens du venter, er du velkommen til å bruke Theralink slik klienter gjør. Prøv en innsjekking, utforsk verktøyene, se opplevelsen fra deres side.",
       "viewStatus": "Se søknadsstatus",
-      "exploreWhileWait": "Utforsk Theralink mens du venter"
+      "exploreWhileWait": "Utforsk Theralink mens du venter",
+      "message": "Velkommen til Theralink."
     },
     "step1": {
       "title": "Opprett kontoen din",
@@ -2713,7 +3158,7 @@
         "availabilityWindowsHelper": "Trykk på tidspunktene du vanligvis er ledig for klienter. Vises på den offentlige profilen din. Du kan justere det når som helst."
       },
       "sub6": {
-        "intro": "Alt nedenfor er valgfritt. Feltene du fyller ut vil vises på den offentlige profilen din og hjelpe klienter med å avgjøre om du passer for dem.",
+        "intro": "Alt nedenfor er valgfritt. Feltene du fyller ut, vises på den offentlige profilen din og hjelper klienter å avgjøre om du passer for dem.",
         "professionalExtras": "Profesjonelle tillegg",
         "introVideoLabel": "URL til introduksjonsvideo",
         "introVideoPlaceholder": "https://youtube.com/…",
@@ -2853,7 +3298,17 @@
     "suggestionReply": "Svar {{name}}",
     "completedCount": "Fullført ({{count}})",
     "empty": "Ingen oppgaver ennå. Legg til en over eller klikk på et forslag.",
-    "removeTaskAria": "Fjern oppgave: {{text}}"
+    "removeTaskAria": "Fjern oppgave: {{text}}",
+    "suggestCheckOn": "Hør hvordan det går med {{name}}",
+    "suggestReply": "Svar {{name}}",
+    "reasonRisk": "Flagget for oppfølging",
+    "reasonReply": "Har sendt deg en melding",
+    "headerSummary": "{{count}} å gjøre",
+    "headerSummarySuggested": "{{count}} å gjøre · {{suggested}} foreslått",
+    "addSuggestionAria": "Legg til oppgave: {{text}}",
+    "toDo": "Å gjøre",
+    "emptyShort": "Ingenting å gjøre. Legg til en oppgave ovenfor.",
+    "doneTitle": "Ferdig · {{count}}"
   },
   "clientsTab": {
     "pendingInvitationsCount_one": "{{count}} invitasjon venter på svar",
@@ -2864,7 +3319,11 @@
     "inviteButton": "Inviter en klient",
     "needsAttentionTitle": "Trenger oppmerksomhet",
     "needsAttentionCount_one": "{{count}} klient med et aktuelt sikkerhetssignal som bør gjennomgås",
-    "needsAttentionCount_other": "{{count}} klienter med et aktuelt sikkerhetssignal som bør gjennomgås"
+    "needsAttentionCount_other": "{{count}} klienter med et aktuelt sikkerhetssignal som bør gjennomgås",
+    "noClientsYet": "Ingen klienter ennå",
+    "headerSummaryAttention": "{{count}} aktive · {{attention}} trenger oppfølging",
+    "headerSummary": "{{count}} aktive",
+    "addShort": "Legg til"
   },
   "sessionCharges": {
     "heading": "Samtalegebyrer",
@@ -2886,7 +3345,12 @@
     "markPaid": "Marker som betalt",
     "markUnpaid": "Marker som ubetalt",
     "fetchError": "Kunne ikke laste gebyrer. Vennligst prøv igjen.",
-    "updateError": "Kunne ikke oppdatere gebyret. Vennligst prøv igjen."
+    "updateError": "Kunne ikke oppdatere gebyret. Vennligst prøv igjen.",
+    "refundConfirm": "Refundere hele denne betalingen til klienten? Dette kan ikke angres.",
+    "refundError": "Denne betalingen kunne ikke refunderes.",
+    "refunded": "Refundert i sin helhet",
+    "lateCancel": "Sen avlysning: gebyret er beholdt",
+    "issueRefund": "Refunder hele beløpet"
   },
   "clientDetailPanel": {
     "backAria": "Tilbake",
@@ -2909,12 +3373,208 @@
     "errorDesc": "Vennligst prøv igjen. Hvis dette fortsetter å skje, kontakt support."
   },
   "therapistSaved": {
-    "statusDone": "Ferdig"
+    "statusDone": "Ferdig",
+    "tabs": {
+      "all": "Alle",
+      "homework": "Hjemmeoppgaver",
+      "sessions": "Samtaler",
+      "session": "Samtalenotater",
+      "quick": "Korte notater",
+      "notes": "Notater",
+      "practices": "Øvelser"
+    },
+    "unknownClient": "Klient",
+    "kinds": {
+      "quick": "Kort notat",
+      "session": "Samtalenotat",
+      "sessionNotes": "Samtalenotater",
+      "practice": "Øvelse"
+    },
+    "retry": "Prøv igjen",
+    "title": "Lagret",
+    "groupWeek": "Denne uken",
+    "detail": {
+      "type": "Type",
+      "completed": "Fullført",
+      "link": "Lenke",
+      "sessionType": "Type samtale",
+      "sessionDate": "Dato for samtalen",
+      "due": "Frist",
+      "clientNotes": "Klientens refleksjon"
+    },
+    "groupEarlier": "Tidligere",
+    "filterLabel": "Vis",
+    "subtitle": "Alt du har lagret: korte notater, samtalenotater og hjemmeoppgaver du har sendt.",
+    "searchPlaceholder": "Søk på klient eller tekst",
+    "loadError": "Vi kunne ikke laste det du har lagret.",
+    "empty": "Ingenting lagret ennå. Notater og hjemmeoppgaver du lagrer, vises her.",
+    "noResults": "Ingen treff på søket ditt.",
+    "openClient": "Åpne i arbeidsområdet",
+    "statusCompleted": "Fullført",
+    "statusOpen": "Ikke gjort ennå",
+    "headerSummary": "{{notes}} notater · {{practices}} øvelser sendt",
+    "practiceSent": "øvelse sendt",
+    "emptyShort": "Ingenting lagret ennå. Notater og øvelser du sender, vises her.",
+    "copied": "Kopiert",
+    "noText": "Ingen skrevet tekst ble lagret med dette.",
+    "copy": "Kopier teksten"
   },
   "therapistRow": {
-    "notTaking": "Tar ikke imot nye klienter"
+    "notTaking": "Tar ikke imot nye klienter",
+    "years_one": "{{count}} år",
+    "years_other": "{{count}} år",
+    "therapist": "Terapeut",
+    "video": "Video",
+    "inPerson": "Fysisk",
+    "both": "Video eller fysisk"
   },
   "practiceSuggestions": {
-    "done": "Ferdig"
+    "done": "Ferdig",
+    "moment": "Øyeblikk",
+    "exercise": "Øvelse",
+    "notNow": "Ikke nå",
+    "title": "Noe til tiden mellom samtalene?",
+    "body": "Tilpasset det du nettopp skrev. Ingenting sendes før du velger det.",
+    "instructions": "Prøv dette før neste samtale. Noen minutter er nok.",
+    "sentToast": "Sendt til {{name}}",
+    "yourClient": "klienten din",
+    "failed": "Det kunne ikke sendes. Prøv igjen.",
+    "fits": "passer til «{{words}}»",
+    "sentLabel": "{{title}} er sendt",
+    "sendLabel": "Send {{title}}",
+    "sent": "Sendt",
+    "send": "Send"
+  },
+  "matching": {
+    "back": "Tilbake",
+    "again": "Start på nytt",
+    "skip": "Hopp over",
+    "therapist": "Terapeut",
+    "foldedHint": "Tre raske spørsmål for å finne en som passer.",
+    "concern": "Hva vil du ha støtte til?",
+    "style": "Hvilken tilnærming foretrekker du?",
+    "language": "Hvilket språk foretrekker du?",
+    "title": "Hjelp meg å velge",
+    "stepOf": "Spørsmål {{current}} av {{total}}",
+    "see": "Se mulige treff",
+    "next": "Neste",
+    "note": "Bare basert på den offentlige profilen deres. Ikke en klinisk anbefaling.",
+    "view": "Se",
+    "none": "Ingen gode treff ennå. Bla gjennom alle nedenfor."
+  },
+  "sharedEntries": {
+    "filterAll": "Alle",
+    "typeCheckin": "Innsjekking",
+    "typeMoment": "Øyeblikk",
+    "filterCheckins": "Innsjekkinger",
+    "filterAria": "Vis",
+    "typePractice": "Øvelse",
+    "filterPractices": "Øvelser",
+    "title": "Delt med deg",
+    "subtitle": "Det {{name}} har valgt å dele. Nyeste først.",
+    "error": "Vi kunne ikke laste det som er delt. Prøv igjen senere.",
+    "empty": "{{name}} har ikke delt noe ennå. Nye innsjekkinger, tekster og øvelser vises her når de deles.",
+    "filterAllCount": "Alle · {{count}}",
+    "filterWriting": "Skriving",
+    "typeCapture": "Skriving",
+    "noneOfType": "Ingenting av denne typen ennå.",
+    "showOlder": "Vis eldre",
+    "beforeConnecting": "Før dere ble koblet sammen",
+    "checkinNoWords": "Sjekket inn uten notat.",
+    "feelingWords": "Følelsesord",
+    "thisPerson": "Denne personen",
+    "new": "Ny"
+  },
+  "assignmentReview": {
+    "due": "Frist {{date}}",
+    "types": {
+      "moment": "Øyeblikk",
+      "custom": "Øvelse",
+      "library_guide": "Veiledning fra biblioteket",
+      "track": "Program",
+      "module": "Programmodul",
+      "assessment": "Spørreskjema",
+      "skill": "Ferdighet",
+      "journal_prompt": "Skriveoppgave",
+      "external_link": "Lenke"
+    },
+    "meta": "{{kind}} · Sendt {{sent}}",
+    "yourNote": "Notatet ditt til {{name}}",
+    "noNote": "Du la ikke til noe notat.",
+    "readGuide": "Les veiledningen",
+    "openLink": "Åpne lenken",
+    "whereTheyAre": "Hvor langt {{name}} har kommet",
+    "notDoneYet": "Du ser hva {{name}} har skrevet her når det er fullført."
+  },
+  "sharedEntryDetail": {
+    "helpedAnswer": {
+      "yes": "Ja, det hjalp",
+      "no": "Ikke egentlig",
+      "somewhat": "Litt"
+    },
+    "checkinTitle": "Innsjekking fra {{name}}",
+    "writingTitle": "Noe {{name}} har skrevet",
+    "beforeConnecting": "Fra før dere ble koblet sammen. {{name}} har valgt å dele det.",
+    "error": "Vi kunne ikke åpne dette. Prøv igjen senere.",
+    "missing": "{{name}} deler ikke dette lenger.",
+    "conversation": "Samtalen",
+    "inTheirWords": "Med klientens egne ord",
+    "carrying": "Bærer på",
+    "body": "Hvor det kjentes i kroppen",
+    "plan": "Planen klienten laget",
+    "helped": "Hjalp det?",
+    "noWriting": "Fullført uten å skrive noe.",
+    "afterwards": "Etterpå"
+  },
+  "therapistInsightsHub": {
+    "title": "Innsikt",
+    "subtitle": "Siste 2 uker, ut fra det klientene dine deler",
+    "tabsAria": "Deler av innsikten",
+    "patterns": "Mønstre",
+    "numbers": "Tall"
+  },
+  "sessionBrief": {
+    "patterns": "Mønstre",
+    "inTheirWords": "Med klientens egne ord",
+    "overview": "Rask oversikt",
+    "theirWeekDays": "Klientens uke, dag for dag",
+    "triggers": "Utløsere",
+    "helping": "Det som hjelper",
+    "progress": "Fremgang siden forrige samtale",
+    "discuss": "Å snakke gjennom",
+    "quietDay": "Ingenting delt",
+    "dayFelt": "Følelser klienten valgte",
+    "safetyTitle": "Sikkerhet først",
+    "noSafety": "Ingen åpne sikkerhetsflagg eller varsler.",
+    "goingOn": "Det klienten går gjennom",
+    "mayNotSay": "Klienten tar kanskje ikke opp",
+    "wantToTalk": "Klienten vil snakke om",
+    "fromThem": "Fra klienten",
+    "fromYou": "Fra deg",
+    "startWith": "Fokus for denne samtalen",
+    "youCouldAsk": "Du kan spørre",
+    "earlierNotes": "Fra dine tidligere notater",
+    "thingsToPickUp_one": "{{count}} ting å følge opp",
+    "thingsToPickUp_other": "{{count}} ting å følge opp",
+    "planGoals": "Plan og mål",
+    "lines_one": "{{count}} linje",
+    "lines_other": "{{count}} linjer",
+    "basedOn": "Basert på",
+    "footer": "Skrevet med KI bare ut fra det klienten har delt og det du har registrert. Aldri vurderinger, aldri en diagnose."
+  },
+  "replyDraft": {
+    "title": "Foreslått svar",
+    "kicker": "Foreslått svar · rediger før sending",
+    "loading": "Lager utkast til svar…",
+    "use": "Bruk dette",
+    "shorter": "Kortere",
+    "shortening": "Forkorter…",
+    "dismiss": "Avvis",
+    "crisis": "Meldingen fra {{name}} kan kreve at du følger sikkerhetsrutinene dine. Ikke noe svarforslag til denne."
+  },
+  "sharingPending": {
+    "title": "Denne klienten har ikke valgt hva som skal deles ennå",
+    "body": "Theralink spør klienten når appen åpnes, og ingenting vises her før klienten har svart. Deling er klientens valg, så det kan være lurt å snakke om det sammen.",
+    "briefBody": "Denne oppsummeringen kan bare bruke dine egne notater til klienten har svart på spørsmålet i appen. Deling er klientens valg, så det kan være lurt å snakke om det sammen."
   }
 }

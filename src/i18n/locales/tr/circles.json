@@ -73,7 +73,7 @@
     "explainer": "Çevreler, moderatör yönetimindeki canlı grup oturumlarıdır. Eğitimli bir moderatör her toplantıyı başlatır ve yönlendirir. Üye olduğunuzda katılma bağlantısını göreceksiniz.",
     "riskFlagNotice": "Çevrelere erişim geçici olarak sınırlandırıldı. Lütfen <link>Yardım Al sayfasını</link> ziyaret edin.",
     "couldNotLoadCircles": "Çevreleri şu anda yükleyemedik. Bağlantınızda ya da bizim tarafımızda bir aksaklık olabilir.",
-    "noCirclesAvailable": "Şu anda katılabileceğin bir çevre yok. Yakında tekrar kontrol et.",
+    "noCirclesAvailable": "Şu anda açık çember yok. Düzenli olarak yenileri açılıyor, yakında tekrar bak.",
     "allSessionsFull": "Tüm oturumlar dolu",
     "allCirclesFullNotice": "Bu konudaki tüm çevreler şu anda dolu. Bir yer açıldığında veya yeni bir çevre oluşturulduğunda haber almak için bekleme listesine katılın.",
     "anotherCircle": "başka bir çevre",
@@ -110,7 +110,38 @@
       "onWaitlistTitle": "Bekleme listesindesiniz",
       "inviteDeclinedTitle": "Davet reddedildi"
     },
-    "tryAgain": "Tekrar dene"
+    "tryAgain": "Tekrar dene",
+    "back": "Geri",
+    "heroA": "Sen tek",
+    "heroB": "değilsin.",
+    "heroSub": "Eğitimli bir moderatörün yönettiği küçük gruplar.",
+    "noneJoined": "Henüz bir çembere katılmadın.",
+    "howItWorks": "Çemberler nasıl işler",
+    "how": [
+      {
+        "title": "Bir çembere katıl",
+        "body": "Benzer deneyimler yaşayan küçük bir grup."
+      },
+      {
+        "title": "Canlı buluşun",
+        "body": "Her seansı bir moderatör başlatır ve yönlendirir."
+      },
+      {
+        "title": "Yalnızca istediğini paylaş",
+        "body": "Dinlemek her zaman yeterli."
+      }
+    ],
+    "yourCircle": "Çemberin",
+    "findACircle": "Çember bul",
+    "topicFilter": "Konular",
+    "allTopics": "Tümü",
+    "zoneYours": "Saatler senin saat dilimine göredir.",
+    "zoneOther": "Saatler {{zone}} saatine göredir.",
+    "weekly": "Her hafta buluşur",
+    "whatYouCover": "Neleri konuşacaksınız",
+    "youreIn": "Çemberdesin",
+    "tryAnotherTime": "Başka bir saat dene",
+    "reportProblem": "Sorun bildir"
   },
   "communityRulesCard": {
     "title": "Topluluk Kuralları",
@@ -121,7 +152,8 @@
       "Reklam, spam veya platform dışına yönlendirme yasaktır.",
       "Görüşme gündemlerine ve süre sınırlarına uyun.",
       "Gizliliğe saygı gösterin. kişisel bilgileri paylaşmayın."
-    ]
+    ],
+    "summary": "Her üyenin kabul ettiği {{n}} kural"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Oturum Gündemi: {{title}}",
@@ -140,13 +172,16 @@
     "decline": "Reddet"
   },
   "myCirclesSection": {
-    "heading": "Çevrem",
+    "heading": "Çemberin",
     "activeMember": "Aktif Üye",
     "dayPlural": "{{day}} günleri",
     "joinSession": "Oturuma Katıl",
-    "noLinkYet": "Henüz bağlantı yok",
+    "noLinkYet": "Bağlantı henüz hazır değil",
     "leave": "Ayrıl",
-    "scheduleTBC": "Program belirlenecek"
+    "scheduleTBC": "Program belirlenecek",
+    "nextSession": "Sonraki seans: {{when}}",
+    "people_one": "{{count}} kişi",
+    "people_other": "{{count}} kişi"
   },
   "circleCard": {
     "full": "Dolu",
@@ -162,13 +197,13 @@
     "selectIssueTypePlaceholder": "Sorun türünü seç",
     "issueHarassment": "Taciz",
     "issueInappropriateContent": "Uygunsuz İçerik",
-    "issueCrisisBehavior": "Kriz Davranışı",
-    "issueRuleViolation": "Kural İhlali",
+    "issueCrisisBehavior": "Kriz davranışı / kendine zarar verme ifadeleri",
+    "issueRuleViolation": "Kural veya sınır ihlali",
     "issueOther": "Diğer",
     "additionalNotesLabel": "Ek Notlar (İsteğe Bağlı)",
     "additionalNotesPlaceholder": "Ek bir bağlam varsa belirt...",
     "submitReport": "Bildirimi Gönder",
-    "onWaitlist": "Bekleme Listesinde",
+    "onWaitlist": "Bekleme listesinde",
     "fullTryAnother": "Dolu. başka bir seans dene",
     "joinWaitlist": "Bekleme Listesine Katıl",
     "join": "Katıl",

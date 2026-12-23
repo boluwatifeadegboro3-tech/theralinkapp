@@ -95,7 +95,12 @@
       "social": "Menschen"
     },
     "noMatch": "Keine passende Fähigkeit gefunden.",
-    "clearSearch": "Suche löschen"
+    "clearSearch": "Suche löschen",
+    "start": "Start",
+    "progressOf": "{{count}} von {{total}}",
+    "minutes": "{{count}} Min.",
+    "learned": "Gelernt",
+    "practiseToday": "Heute üben"
   },
   "toasts": {
     "practiceLoggedTitle": "Übung protokolliert!",

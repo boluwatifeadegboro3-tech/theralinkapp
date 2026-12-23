@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "দৈনন্দিন জীবন ও নিজে", "subtitle": "বেশিরভাগ দিনে আপনার সাথে যা থাকে" },
-    "relationships": { "title": "সম্পর্ক", "subtitle": "যারা আপনার দিনগুলো গড়ে তোলে" },
-    "loss_and_change": { "title": "ক্ষতি ও পরিবর্তন", "subtitle": "যা একটি ছাপ রেখে গেছে" },
-    "identity_and_meaning": { "title": "পরিচয় ও আত্মমূল্য", "subtitle": "আপনি কে, আপনি কী হয়ে উঠছেন" },
-    "work_and_money": { "title": "কাজ, পড়াশোনা ও অর্থ", "subtitle": "সপ্তাহজুড়ে যে চাপ আপনি বহন করেন" },
-    "trauma_and_past": { "title": "ট্রমা ও কঠিন অভিজ্ঞতা", "subtitle": "যা এখনও ভার বহন করে" },
-    "parenthood": { "title": "পিতৃত্ব/মাতৃত্ব", "subtitle": "কাউকে বড় করার ভার" },
-    "big_life_moments": { "title": "জীবনের বড় মুহূর্ত", "subtitle": "অধ্যায় যা বদলে গেছে" },
-    "hidden_struggles": { "title": "লুকানো সংগ্রাম", "subtitle": "যা আপনি মনের মধ্যে রেখেছেন" }
+    "daily_life_and_self": {
+      "title": "দৈনন্দিন জীবন ও নিজে",
+      "subtitle": "বেশিরভাগ দিনে আপনার সাথে যা থাকে"
+    },
+    "relationships": {
+      "title": "সম্পর্ক",
+      "subtitle": "যারা আপনার দিনগুলো গড়ে তোলে"
+    },
+    "loss_and_change": {
+      "title": "ক্ষতি ও পরিবর্তন",
+      "subtitle": "যা একটি ছাপ রেখে গেছে"
+    },
+    "identity_and_meaning": {
+      "title": "পরিচয় ও আত্মমূল্য",
+      "subtitle": "আপনি কে, আপনি কী হয়ে উঠছেন"
+    },
+    "work_and_money": {
+      "title": "কাজ, পড়াশোনা ও অর্থ",
+      "subtitle": "সপ্তাহজুড়ে যে চাপ আপনি বহন করেন"
+    },
+    "trauma_and_past": {
+      "title": "ট্রমা ও কঠিন অভিজ্ঞতা",
+      "subtitle": "যা এখনও ভার বহন করে"
+    },
+    "parenthood": {
+      "title": "পিতৃত্ব/মাতৃত্ব",
+      "subtitle": "কাউকে বড় করার ভার"
+    },
+    "big_life_moments": {
+      "title": "জীবনের বড় মুহূর্ত",
+      "subtitle": "অধ্যায় যা বদলে গেছে"
+    },
+    "hidden_struggles": {
+      "title": "লুকানো সংগ্রাম",
+      "subtitle": "যা আপনি মনের মধ্যে রেখেছেন"
+    },
+    "anxiety_and_fear": {
+      "title": "উদ্বেগ ও ভয়",
+      "subtitle": "যা আপনাকে উদ্বিগ্ন করছে"
+    },
+    "health_and_body": {
+      "title": "স্বাস্থ্য ও শরীর",
+      "subtitle": "আপনার শরীর আপনার ওপর কী প্রভাব ফেলছে"
+    },
+    "habits_and_coping": {
+      "title": "অভ্যাস ও সামলানো",
+      "subtitle": "সামলানোর যেসব উপায় আপনি বদলাতে চান"
+    },
+    "belonging_and_identity": {
+      "title": "আপনত্ব ও পরিচয়",
+      "subtitle": "এই পৃথিবীতে আপনি কে"
+    }
   },
   "items": {
     "mind_wont_switch_off": "আমার মন সবসময় ব্যস্ত থাকে, থামতে চায় না",
@@ -102,6 +145,30 @@
     "alone_in_this": "এই বিষয়ে আমি একা বোধ করছি",
     "pretending_im_fine": "আমি ঠিক আছি বলে ভান করছি",
     "scared_to_be_judged": "আমি বিচারিত হতে ভয় পাচ্ছি",
-    "thoughts_that_scare_me": "আমার এমন চিন্তা আছে যা আমাকে ভয় দেখায়"
+    "thoughts_that_scare_me": "আমার এমন চিন্তা আছে যা আমাকে ভয় দেখায়",
+    "panic_attacks": "আমার প্যানিক অ্যাটাক হয়",
+    "health_worries": "নিজের স্বাস্থ্য নিয়ে আমার খুব দুশ্চিন্তা হয়",
+    "social_situations_anxious": "সামাজিক পরিস্থিতিতে আমার উদ্বেগ হয়",
+    "on_edge_most_of_time": "বেশিরভাগ সময় আমি অস্থির ও টানটান বোধ করি",
+    "avoid_what_scares_me": "যা ভয় পাই তা আমি এড়িয়ে চলি",
+    "afraid_something_bad": "আমার ভয় হয় খারাপ কিছু ঘটবে",
+    "long_term_illness_or_pain": "আমি দীর্ঘমেয়াদি অসুস্থতা বা ব্যথা নিয়ে থাকি",
+    "body_working_against_me": "মনে হয় আমার শরীর আমার বিরুদ্ধে কাজ করছে",
+    "recovering_from_illness": "আমি অসুস্থতা বা আঘাত থেকে সেরে উঠছি",
+    "eating_hard_to_manage": "আমার খাওয়াদাওয়া সামলানো কঠিন লাগে",
+    "tired_all_the_time": "আমি সবসময় ক্লান্ত থাকি",
+    "hormones_affecting_mood": "হরমোন বা মেনোপজ আমার মুডে প্রভাব ফেলছে",
+    "drinking_more_than_id_like": "আমি যতটা চাই তার চেয়ে বেশি মদ্যপান করছি",
+    "cant_stop_scrolling": "আমি স্ক্রল করা থামাতে পারি না",
+    "food_to_cope": "সামলাতে আমি খাবারের আশ্রয় নিই",
+    "habit_to_break": "আমার একটি অভ্যাস হয়েছে যা আমি ছাড়তে চাই",
+    "keep_putting_off": "আমি কাজ ফেলে রাখতেই থাকি",
+    "hurt_myself_when_too_much": "সব অসহ্য হয়ে উঠলে আমি নিজেকে আঘাত করি",
+    "dont_belong_anywhere": "আমার মনে হয় না আমি কোথাও খাপ খাই",
+    "racism_or_discrimination": "আমি বর্ণবাদ বা বৈষম্যের শিকার হয়েছি",
+    "far_from_home": "আমি বাড়ি বা পরিবার থেকে দূরে থাকি",
+    "might_be_neurodivergent": "মনে হয় আমি হয়তো নিউরোডাইভারজেন্ট (ADHD, অটিজম)",
+    "diagnosed_adhd_or_autism": "আমার ADHD বা অটিজম ধরা পড়েছে",
+    "feel_different": "আমি আশেপাশের মানুষদের থেকে নিজেকে আলাদা মনে করি"
   }
 }

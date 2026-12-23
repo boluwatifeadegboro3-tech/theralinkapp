@@ -141,7 +141,11 @@
     "confirmDescription": "هل أنت متأكد أنك تريد إضافة إنذار إلى {{name}}؟ لديه حالياً {{count}} إنذار(ات).",
     "defaultUserLower": "هذا المستخدم",
     "cancel": "إلغاء",
-    "adding": "جارٍ الإضافة..."
+    "adding": "جارٍ الإضافة...",
+    "strikeCount_zero": "{{count}} مخالفة",
+    "strikeCount_two": "مخالفتان",
+    "strikeCount_few": "{{count}} مخالفات",
+    "strikeCount_many": "{{count}} مخالفة"
   },
   "strikesTab": {
     "noStrikes": "لا يوجد مستخدمون لديهم إنذارات."

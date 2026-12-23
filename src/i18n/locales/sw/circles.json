@@ -64,7 +64,7 @@
     "explainer": "Vikundi ni vipindi vya moja kwa moja vinavyosimamiwa na msimamizi. Msimamizi aliyefunzwa anaanzisha na kuongoza kila mkutano. Utaona kiungo cha kujiunga pindi unapokuwa mwanachama.",
     "riskFlagNotice": "Ufikiaji wa vikundi umezuiwa kwa muda. Tafadhali tembelea <link>ukurasa wa Pata Msaada</link>.",
     "couldNotLoadCircles": "Hatukuweza kupakia vikundi kwa sasa. Muunganisho wako au upande wetu huenda umekuwa na hitilafu.",
-    "noCirclesAvailable": "Hakuna vikundi vyovyote vilivyo wazi kujiunga kwa sasa. Angalia tena hivi karibuni.",
+    "noCirclesAvailable": "Hakuna vikundi vilivyo wazi kwa sasa. Vipya hufunguliwa mara kwa mara, kwa hiyo angalia tena hivi karibuni.",
     "tryAgain": "Jaribu tena",
     "allSessionsFull": "Vipindi vyote vimejaa",
     "allCirclesFullNotice": "Vikundi vyote vya mada hii vimejaa kwa sasa. Jiunge na orodha ya kusubiri ili kujulishwa wakati nafasi inapatikana au kikundi kipya kinapoundwa.",
@@ -101,7 +101,38 @@
       "inviteDeclinedDesc": "Umeondolewa kwenye orodha ya kusubiri.",
       "reportSubmittedTitle": "Taarifa imewasilishwa",
       "reportSubmittedDesc": "Asante kwa kusaidia kulinda usalama wa jamii yetu."
-    }
+    },
+    "back": "Rudi",
+    "heroA": "Hauko",
+    "heroB": "peke yako.",
+    "heroSub": "Vikundi vidogo, vinavyoongozwa na msimamizi aliyefunzwa.",
+    "noneJoined": "Bado hujajiunga na kikundi.",
+    "howItWorks": "Jinsi vikundi vinavyofanya kazi",
+    "how": [
+      {
+        "title": "Jiunge na kikundi",
+        "body": "Kikundi kidogo cha watu wenye hali inayofanana na yako."
+      },
+      {
+        "title": "Kutaneni moja kwa moja",
+        "body": "Msimamizi huanzisha na kuongoza kila kipindi."
+      },
+      {
+        "title": "Shiriki unachotaka tu",
+        "body": "Kusikiliza kunatosha daima."
+      }
+    ],
+    "yourCircle": "Kikundi chako",
+    "findACircle": "Tafuta kikundi",
+    "topicFilter": "Mada",
+    "allTopics": "Zote",
+    "zoneYours": "Saa ni za eneo lako.",
+    "zoneOther": "Saa ni za {{zone}}.",
+    "weekly": "Hukutana kila wiki",
+    "whatYouCover": "Mtakayozungumzia",
+    "youreIn": "Umeingia",
+    "tryAnotherTime": "Jaribu wakati mwingine",
+    "reportProblem": "Ripoti tatizo"
   },
   "days": {
     "sunday": "Jumapili",
@@ -121,7 +152,8 @@
       "Hakuna uombaji, taka, au kuhamasisha nje ya jukwaa.",
       "Fuata ratiba za vipindi na vikomo vya muda.",
       "Heshimu faragha. usishiriki maelezo ya kibinafsi."
-    ]
+    ],
+    "summary": "Kanuni {{n}} ambazo kila mwanachama anakubali"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Ratiba ya Kipindi: {{title}}",
@@ -153,7 +185,7 @@
     "selectIssueTypePlaceholder": "Chagua aina ya tatizo",
     "issueHarassment": "Unyanyasaji",
     "issueInappropriateContent": "Maudhui Yasiyofaa",
-    "issueCrisisBehavior": "Tabia ya dharura / lugha ya kujidhuru",
+    "issueCrisisBehavior": "Tabia ya dharura / maneno ya kujidhuru",
     "issueMedicalAdvice": "Ushauri wa kitiba usio salama au usio na ujuzi",
     "issueRuleViolation": "Ukiukaji wa kanuni au mipaka",
     "issueSpam": "Taka",
@@ -161,18 +193,21 @@
     "additionalNotesLabel": "Maelezo Zaidi (Si Lazima)",
     "additionalNotesPlaceholder": "Toa muktadha wowote zaidi...",
     "submitReport": "Wasilisha Ripoti",
-    "onWaitlist": "Kwenye Orodha ya Kusubiri",
+    "onWaitlist": "Kwenye orodha ya kusubiri",
     "fullTryAnother": "Imejaa. jaribu kipindi kingine",
     "joinWaitlist": "Jiunge na Orodha ya Kusubiri",
     "join": "Jiunge"
   },
   "myCirclesSection": {
-    "heading": "Kikundi Changu",
+    "heading": "Kikundi chako",
     "activeMember": "Mwanachama Hai",
     "scheduleTBC": "Ratiba Haijathibitishwa",
     "dayPlural": "{{day}}",
     "joinSession": "Jiunge na Kipindi",
-    "noLinkYet": "Hakuna kiungo bado",
-    "leave": "Ondoka"
+    "noLinkYet": "Kiungo bado hakijawa tayari",
+    "leave": "Ondoka",
+    "nextSession": "Kipindi kijacho: {{when}}",
+    "people_one": "Mtu {{count}}",
+    "people_other": "Watu {{count}}"
   }
 }

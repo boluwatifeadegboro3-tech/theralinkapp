@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { SESSION_TOPICS_CHANGED } from '@/lib/sessionTopics';
+import { dateLanguage } from '@/lib/dateFormat';
 
 /** "Your week": the client's own last 7 days, built only from what they logged, plus a link to session topics. */
 export function WeekSnapshotCard({ connectionId, onOpenTopics }: { connectionId?: string; onOpenTopics?: () => void } = {}) {
@@ -62,7 +63,7 @@ export function WeekSnapshotCard({ connectionId, onOpenTopics }: { connectionId?
       {sub && <dd className="truncate text-[11px] text-muted-foreground">{sub}</dd>}
     </div>
   );
-  const shortDay = (iso: string) => new Date(iso).toLocaleDateString(undefined, { weekday: 'short' });
+  const shortDay = (iso: string) => new Date(iso).toLocaleDateString(dateLanguage(), { weekday: 'short' });
 
   return (
     <div className="space-y-3">

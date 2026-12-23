@@ -4,7 +4,7 @@
     "thera": "Porozmawiaj ze swoim towarzyszem AI w każdej chwili. Thera słucha bez oceniania i oferuje łagodne wskazówki, gdy ich potrzebujesz.",
     "tracks": "Uporządkowane ścieżki nauki zaprojektowane przez specjalistów zdrowia psychicznego. Przechodź przez tematy takie jak lęk, wypalenie czy relacje we własnym tempie.",
     "circles": "Dołącz do moderowanych sesji grupowych z innymi mierzącymi się z podobnymi wyzwaniami. Dziel się doświadczeniami i ucz się od siebie nawzajem w bezpiecznej przestrzeni.",
-    "assessments": "Kwestionariusze oparte na dowodach (PHQ-9, GAD-7, WHO-5) do mierzenia depresji, lęku i dobrostanu w czasie.",
+    "assessments": "Kwestionariusze oparte na badaniach (PHQ-9, GAD-7, WHO-5) do mierzenia depresji, lęku i dobrostanu w czasie.",
     "skillPractice": "Krótkie ćwiczenia, takie jak techniki oddechowe i uziemienie. Praktyka buduje Twój zestaw narzędzi dla zdrowia psychicznego.",
     "trends": "Zobacz, jak Twój nastrój i stres zmieniają się w czasie. Wzorce pomagają zrozumieć, co wpływa na Twój dobrostan.",
     "focusAreas": "Spostrzeżenia generowane przez AI dotyczące Twoich postępów i obszarów do priorytetowego potraktowania na podstawie Twoich celów i check-inów.",
@@ -323,7 +323,9 @@
         "Dodaj rzeczy, które koją każdy z Twoich pięciu zmysłów.",
         "Skorzystaj z podanych domyślnych propozycji, jeśli brakuje Ci pomysłów.",
         "Zapisz swój zestaw, aby był gotowy, gdy potrzebujesz ugruntowania."
-      ]
+      ],
+      "removeItemAriaLabel": "Usuń {{item}}",
+      "addItemAriaLabel": "Dodaj element: {{sense}}"
     },
     "safePlace": {
       "title": "Wizualizacja bezpiecznego miejsca",
@@ -493,7 +495,27 @@
       "forEvening": "Na ten wieczór",
       "goalStepsNoteOne": "1 z dzisiejszych kroków liczy się też do Twojego fokusu: {{label}}. Zobacz swój postęp →",
       "goalStepsNoteOther": "{{count}} z dzisiejszych kroków liczy się też do Twojego fokusu: {{label}}. Zobacz swój postęp →",
-      "next": "Dalej"
+      "next": "Dalej",
+      "markDoneShort": "Oznacz jako zrobione",
+      "titleShort": "Na dziś",
+      "start": "Start",
+      "edit": "Edytuj",
+      "helped": "Pomogło",
+      "noted": "Zanotowano",
+      "doneOf": "Zrobione: {{done}} z {{total}}",
+      "seeAllStepsLong": "Zobacz wszystkie kroki ({{count}})",
+      "helpedBefore": "Pomogło ostatnim razem",
+      "markDoneAria": "Oznacz jako zrobione: {{title}}",
+      "startHereLabel": "Zacznij tutaj · 2 min",
+      "startHereTitle": "Check-in: jak się dziś masz?",
+      "startHereBody": "Kilka słów i jedno stuknięcie. To kształtuje kroki poniżej.",
+      "stepAndRest": "Krok {{n}} i kolejne",
+      "restingTitle": "Przerwa do jutra",
+      "restingBody": "Odejście na chwilę i danie ciału czasu na uspokojenie to część pracy. Do jutra.",
+      "changeMind": "Zmiana zdania? Ułóż więcej kroków"
+    },
+    "checkInPrompt": {
+      "title": "Jak się dziś masz?"
     }
   },
   "checkInFlow": {
@@ -695,7 +717,8 @@
       "whatNext": "Co chciałbyś zrobić dalej?",
       "continueWithFocus": "Kontynuuj z moim focusem",
       "getOtherRecommendation": "Uzyskaj inną rekomendację",
-      "comeBackTomorrow": "Wróć jutro"
+      "comeBackTomorrow": "Wróć jutro",
+      "sameWorseAck": "Dziękujemy, że to mówisz. To w porządku, że tym razem nic się nie zmieniło. Różne dni wymagają różnych rzeczy, więc spróbujmy czegoś innego."
     },
     "noticedLabels": {
       "overall": "Ogólnie",
@@ -759,7 +782,10 @@
       "change": "Zmień",
       "chooseOne": "Wybierz jedno",
       "noneOfThese": "Żadne z powyższych",
-      "twoQuickOnesLeft": "Zostały jeszcze dwa szybkie pytania, a potem zaproponuję, co może teraz pomóc."
+      "twoQuickOnesLeft": "Zostały jeszcze dwa szybkie pytania, a potem zaproponuję, co może teraz pomóc.",
+      "feelingQuestion": "Ogólnie, jak się czujesz?",
+      "seeWhatMightHelp": "Zobacz, co może pomóc",
+      "addMoreDetail": "Dodaj więcej szczegółów (sen, stres i inne)"
     },
     "nextSteps": {
       "themes": {
@@ -848,7 +874,35 @@
       "finish": "To na razie wszystko"
     },
     "ratings": {
-      "functioningLow": "Niemożliwe do opanowania"
+      "functioningLow": "Niemożliwe do opanowania",
+      "emotionalLow": "Bardzo trudno",
+      "copingLow": "Bardzo trudno",
+      "emotionalHigh": "Bardzo dobrze",
+      "copingHigh": "Bardzo dobrze",
+      "stress": "Jak bardzo odczuwasz stres lub przytłoczenie?",
+      "stressLow": "Wcale",
+      "stressHigh": "Skrajnie",
+      "sleep": "Jak było ze snem i odpoczynkiem?",
+      "sleepLow": "Bardzo słabo",
+      "sleepHigh": "Bardzo regenerująco",
+      "functioning": "Na ile codzienne życie wydaje się do ogarnięcia?",
+      "functioningHigh": "Zupełnie do ogarnięcia",
+      "coping": "Jak oceniasz to, jak udaje Ci się radzić sobie?",
+      "energy": "Ile masz teraz energii? (opcjonalnie)"
+    },
+    "kept": {
+      "title": "Zachowaliśmy to, co udało Ci się wcześniej napisać.",
+      "startOver": "Zacznij od nowa"
+    },
+    "bringToSession": "Chcesz o tym pamiętać na następnej sesji?",
+    "shortOffer": {
+      "title": "Wygląda na to, że to teraz bardzo dużo.",
+      "body": "Nie musisz odpowiadać na więcej pytań. Możesz tu skończyć i dostaniesz jeden mały krok na teraz.",
+      "stop": "Zakończ tutaj",
+      "keepGoing": "Rozmawiaj dalej"
+    },
+    "detail": {
+      "kicker": "Więcej szczegółów · {{n}} z {{total}}"
     }
   },
   "progress": {
@@ -955,7 +1009,12 @@
       "shareMonth": "Udostępnij ten miesiąc",
       "downloadImage": "Pobierz jako obraz",
       "seeSection": "Zobacz podsumowanie miesiąca",
-      "notEnoughData": "Za mało check-inów z zeszłego miesiąca, by przygotować podsumowanie — wróć, gdy zapiszesz ich kilka więcej."
+      "notEnoughData": "Za mało check-inów z zeszłego miesiąca, by przygotować podsumowanie — wróć, gdy zapiszesz ich kilka więcej.",
+      "daysWithEntry": "Dni z check-inem",
+      "ofDays": "{{count}} z {{total}}",
+      "scoreInfoShort": "W skali do 100, z Twoich ocen nastroju, snu, energii i stresu.",
+      "goodDays": "Dobre dni (nastrój 7 lub więcej)",
+      "hardDays": "Trudne dni (nastrój 4 lub mniej)"
     },
     "weeklyFeedback": {
       "thanks": "Dziękujemy — to pomaga nam ulepszać Theralink.",
@@ -1337,7 +1396,8 @@
       "previousStep": "Poprzedni krok",
       "continueTour": "Kontynuuj oprowadzenie",
       "skipTour": "Pomiń oprowadzenie",
-      "newStep": "Nowość"
+      "newStep": "Nowość",
+      "back": "Wstecz"
     },
     "client": {
       "next": "Dalej",
@@ -1352,8 +1412,8 @@
         "actionLabel": "Otwórz check-in"
       },
       "todaysFocus": {
-        "title": "Dzisiejsze skupienie",
-        "body": "To, co teraz niesiesz, i kroki na dziś. Aktualizuje się wraz z każdym check-inem.",
+        "title": "Twoje kroki na dziś",
+        "body": "Małe kroki dobrane do tego, z czym się teraz mierzysz. Przez cały dzień są takie same. Odhacz krok, gdy będzie zrobiony, a jutro zapytamy, czy pomógł.",
         "actionLabel": "Pokaż moje skupienie"
       },
       "toolkit": {
@@ -1363,12 +1423,12 @@
       },
       "progress": {
         "title": "Twoje postępy",
-        "body": "Jak się czułeś/aś, co wraca, i co Twoim zdaniem pomaga. Zbudowane wyłącznie na tym, co zapisałeś/aś.",
+        "body": "Jak się ostatnio masz, co ciągle wraca i co według Ciebie pomaga. Powstaje tylko z tego, co masz zapisane.",
         "actionLabel": "Zobacz moje postępy"
       },
       "youreReady": {
         "title": "To wszystko",
-        "body": "Im częściej robisz check-in, tym lepiej Theralink rozumie, co Ci pomaga.",
+        "body": "Dwuminutowy check-in każdego dnia to najlepszy sposób na kroki dopasowane do Ciebie.",
         "cta": "Zrób mój pierwszy check-in"
       },
       "getHelp": {
@@ -1421,10 +1481,38 @@
         "actionLabel": "Open notification settings"
       },
       "betweenSessions": {
-        "actionLabel": "Otwórz mojego terapeutę"
+        "actionLabel": "Otwórz mojego terapeutę",
+        "title": "Między sesjami",
+        "body": "Tu widać zadania od terapeuty i następną sesję, więc nic nie zginie między spotkaniami."
       },
       "alwaysHere": {
-        "cta": "Gotowe"
+        "cta": "Gotowe",
+        "title": "Thera i „Uspokój się teraz” są zawsze pod ręką",
+        "body": "Omów to z Therą, wypisz to albo użyj „Uspokój się teraz”, gdy wszystkiego jest za dużo."
+      },
+      "moments": {
+        "title": "Chwile",
+        "body": "Krótkie kroki z przewodnikiem na trudną chwilę, dobrane na podstawie tego, co nam mówisz. Brakuje Twojej? Stwórz własną."
+      },
+      "letItOut": {
+        "title": "Gdy coś Ci ciąży",
+        "body": "Omów to z Therą, zapisz prywatnie albo stuknij „Uspokój się teraz”, aby zrobić dwuminutowy reset. Thera jest też na pasku na dole."
+      },
+      "calmNow": {
+        "title": "Gdy robi się zbyt ciężko",
+        "body": "„Uspokój się teraz” daje 60-sekundowy reset dla ciała lub pędzących myśli. Jeśli potrzebujesz pilnej pomocy, „Uzyskaj pomoc” jest zawsze w menu."
+      },
+      "menu": {
+        "title": "Zestaw narzędzi i więcej",
+        "body": "W menu znajdziesz zestaw narzędzi (ćwiczenia i kojące dźwięki), postępy, swojego terapeutę i ustawienia."
+      },
+      "planToday": {
+        "title": "Twój plan na dziś",
+        "body": "Zacznij od 30-sekundowego check-inu. Pod nim są Twoje kroki na dziś. Odhaczaj je po kolei."
+      },
+      "whenHard": {
+        "title": "Gdy coś jest trudne",
+        "body": "Wybierz najbliższą Chwilę, aby dostać krótkie, praktyczne kroki. Te pasujące do tego, co nam mówisz, są na początku."
       }
     },
     "therapist": {
@@ -1436,12 +1524,12 @@
       },
       "clients": {
         "title": "Klienci",
-        "body": "Każdy połączony klient na jednej liście, uporządkowany według tego, kto najbardziej Cię potrzebuje. Otwórz jednego, by zobaczyć jego oś czasu, check-iny, notatki i zadania.",
+        "body": "Wszyscy połączeni klienci na jednej liście, ułożonej według tego, kto najbardziej Cię potrzebuje. Otwórz klienta, aby zobaczyć oś czasu, check-iny, notatki i zadania.",
         "actionLabel": "Otwórz moich klientów"
       },
       "requests": {
         "title": "Prośby",
-        "body": "Tu trafiają prośby o połączenie i sesje. Zaakceptuj lub odrzuć, a klient zostanie powiadomiony w obu przypadkach.",
+        "body": "Tu trafiają prośby o połączenie i o sesję. Przyjmij lub odrzuć, a klient dostanie informację w obu przypadkach.",
         "actionLabel": "Otwórz prośby"
       },
       "sessions": {
@@ -1451,12 +1539,12 @@
       },
       "publicProfile": {
         "title": "Twój profil publiczny",
-        "body": "Jak pracujesz, Twoje specjalizacje, opłaty i dostępność. To widzą klienci, gdy szukają terapeuty.",
+        "body": "Twój sposób pracy, specjalizacje, stawki i dostępność. To widzą klienci, gdy szukają terapeuty.",
         "actionLabel": "Edytuj mój profil"
       },
       "youreSetUp": {
         "title": "Wszystko skonfigurowane",
-        "body": "Dokończ swój profil i ustaw dostępność, by klienci mogli Cię znaleźć i zarezerwować termin.",
+        "body": "Uzupełnij profil i ustaw dostępność, aby klienci mogli Cię znaleźć i umówić się na sesję.",
         "cta": "Dokończ mój profil"
       },
       "messages": {
@@ -1475,8 +1563,8 @@
         "actionLabel": "Otwórz zadania"
       },
       "workspace": {
-        "title": "Przestrzeń robocza",
-        "body": "Twórz notatki z sesji, przygotowuj się do nadchodzących sesji i przechowuj własne dokumenty robocze.",
+        "title": "Notatki i plan",
+        "body": "Otwórz klienta, a potem „Notatki i plan”: przygotuj się do sesji, pisz notatki, ustalaj cele oraz przydzielaj lub proponuj zadania. Przed wysłaniem widzisz dokładnie, co dostanie klient.",
         "actionLabel": "Otwórz przestrzeń roboczą"
       },
       "insights": {
@@ -1503,7 +1591,10 @@
         "title": "Ustawienia",
         "body": "Dostępność, dane konta i sposób działania twojego pulpitu.",
         "actionLabel": "Otwórz ustawienia"
-      }
+      },
+      "clientContinuity": "Otwórz klienta, aby przejrzeć udostępniony formularz wstępny, check-iny i teksty. Przygotowuj się do sesji, prowadź prywatne notatki i wysyłaj odpowiednie zadania z przestrzeni klienta. Dostępne są tylko informacje objęte zgodą.",
+      "billingHubTitle": "Płatności i superbills",
+      "billingHubBody": "Połącz Stripe, aby przyjmować płatności kartą za sesje, dodaj swoje dane do potwierdzeń i przeglądaj lub pobieraj superbills. Klienci znajdują swoje potwierdzenia sesji w „Mój terapeuta”. Superbill to nie roszczenie ubezpieczeniowe ani obietnica zwrotu kosztów."
     }
   },
   "focusGoal": {
@@ -1586,7 +1677,8 @@
       "customDurationBlurb": "Wybierz własną liczbę dni",
       "customDurationHelp": "Od 7 do 365 dni",
       "writeYourOwnOutcome": "Napisz własną",
-      "customOutcomePlaceholder": "Jak naprawdę wyglądałoby dla Ciebie \"lepiej\"?"
+      "customOutcomePlaceholder": "Jak naprawdę wyglądałoby dla Ciebie \"lepiej\"?",
+      "unsavedWhat": "rozpoczęty cel"
     },
     "active": {
       "title": "Twoje skupienie",
@@ -1664,7 +1756,11 @@
       },
       "fallbackStepsNote": "To sugestie, podczas gdy ładuje się Twój śledzony plan — nie da się ich tutaj odhaczyć.",
       "markDone": "Oznacz jako wykonane",
-      "stepsAlsoOnDashboard": "Zobacz wszystkie dzisiejsze kroki w sekcji Dzisiejszy fokus →"
+      "stepsAlsoOnDashboard": "Zobacz wszystkie dzisiejsze kroki w sekcji Dzisiejszy fokus →",
+      "sinceStartedCount_few": "Na podstawie {{count}} check-inów od rozpoczęcia.",
+      "sinceStartedCount_many": "Na podstawie {{count}} check-inów od rozpoczęcia.",
+      "earlierFocusesCount_few": "Wcześniejsze cele ({{count}})",
+      "earlierFocusesCount_many": "Wcześniejsze cele ({{count}})"
     }
   },
   "journalNewEntryPage": {
@@ -1782,31 +1878,33 @@
     "savedDescription": "Twoja refleksja jest w Twojej historii.",
     "couldNotSaveTitle": "Nie udało się zapisać",
     "couldNotSaveDescription": "Spróbuj ponownie.",
-    "defaultTitle": "Refleksja"
+    "defaultTitle": "Refleksja",
+    "unsavedWhat": "ta refleksja",
+    "pageTitle": "Refleksja"
   },
   "memoryPage": {
     "heading": "Twoja <1>pamięć</1>",
     "backAriaLabel": "Wstecz",
     "intro": "Cichy zapis tego, co ze sobą nosisz — motywy, do których ciągle wracasz, rzeczy, które zapisałeś/aś, kształt ostatnich kilku tygodni.",
     "whereYouAre": "Gdzie teraz jesteś",
-    "thingsCaptured": "Rzeczy, które zapisałeś/aś",
-    "captureEmpty": "Wszystko, co dotkniesz „zapisz” z panelu, wyląduje tutaj. Nie musisz pisać dużo.",
+    "thingsCaptured": "Zapisane myśli",
+    "captureEmpty": "Stuknij „Zapisz” na ekranie głównym, aby zachować tu myśl.",
     "empty": "(puste)",
     "deleteAriaLabel": "Usuń",
     "couldNotDelete": "Nie udało się usunąć",
-    "whatYoureHereFor": "Po co tu jesteś",
+    "whatYoureHereFor": "Twój cel",
     "update": "Zaktualizuj",
-    "recurringThemes": "Powtarzające się motywy",
-    "themesEmpty": "Po kilku kolejnych check-inach zaczną się tu pojawiać wzorce.",
-    "thingsWritten": "Rzeczy, które napisałeś/aś",
-    "writtenEmpty": "Nic tu jeszcze nie ma. Twoje pisemne refleksje będą się tu gromadzić w miarę robienia check-inów.",
+    "recurringThemes": "Motywy",
+    "themesEmpty": "Pojawią się po kilku check-inach.",
+    "thingsWritten": "Twoje słowa",
+    "writtenEmpty": "Tu pojawią się Twoje notatki z check-inów.",
     "situations": {
       "heading": "Jak potoczyły się sprawy",
       "notRelated": "To nie ta sama sytuacja"
     },
     "facts": {
-      "heading": "Co Theralink pamięta",
-      "empty": "Nic jeszcze nie zapamiętano — to się gromadzi, gdy piszesz i rozmawiasz.",
+      "heading": "Zapamiętane",
+      "empty": "Na razie nic. Przybywa w miarę tego, jak piszesz i rozmawiasz.",
       "pinAriaLabel": "Przypnij jako ważne",
       "unpinAriaLabel": "Odepnij",
       "forgetAriaLabel": "Zapomnij to",
@@ -1815,7 +1913,10 @@
       "cancelEdit": "Anuluj",
       "forgetConfirmTitle": "Zapomnieć to?",
       "forgetConfirmBody": "Theralink nie wspomni o tym ponownie, chyba że sam/sama o tym wspomnisz."
-    }
+    },
+    "titlePlain": "Twoja pamięć",
+    "subtitlePlain": "Co Theralink pamięta o Tobie.",
+    "editPlain": "Edytuj"
   },
   "insightsPage": {
     "pageTitle": "Twoje analizy | Theralink",
@@ -1954,7 +2055,9 @@
     "defaultTherapistName": "Terapeuta",
     "invitedYouToConnect": "Zaprosił/a Cię do połączenia",
     "expires": "Wygasa {{time}}",
-    "review": "Przejrzyj"
+    "review": "Przejrzyj",
+    "title_few": "{{count}} zaproszenia od terapeutów",
+    "title_many": "{{count}} zaproszeń od terapeutów"
   },
   "rateTherapistCard": {
     "saveErrorTitle": "Nie udało się zapisać Twojej oceny",
@@ -1970,7 +2073,9 @@
     "anonymousNote": "Twoje imię nigdy nie jest wyświetlane przy Twojej ocenie.",
     "saving": "Zapisywanie…",
     "updateRating": "Zaktualizuj ocenę",
-    "submitRating": "Wyślij ocenę"
+    "submitRating": "Wyślij ocenę",
+    "star_few": "{{count}} gwiazdki",
+    "star_many": "{{count}} gwiazdek"
   },
   "therapistNudgeCard": {
     "noteFrom": "Notatka od {{name}}",
@@ -2048,7 +2153,11 @@
     "waitingOn_one": "Oczekiwanie na terapeutę",
     "waitingOn_other": "Oczekiwanie na terapeutów",
     "requestsSent_one": "Wysłałeś/aś 1 prośbę, na którą jeszcze nie odpowiedziano.",
-    "requestsSent_other": "Wysłałeś/aś {{count}} próśb, na które jeszcze nie odpowiedziano."
+    "requestsSent_other": "Wysłałeś/aś {{count}} próśb, na które jeszcze nie odpowiedziano.",
+    "waitingOn_few": "Oczekiwanie na terapeutów",
+    "waitingOn_many": "Oczekiwanie na terapeutów",
+    "requestsSent_few": "Masz {{count}} wysłane prośby, które czekają jeszcze na odpowiedź.",
+    "requestsSent_many": "Masz {{count}} wysłanych próśb, które czekają jeszcze na odpowiedź."
   },
   "day14RecheckModal": {
     "eyebrow": "Minęły dwa tygodnie",
@@ -2117,7 +2226,10 @@
       "Pt",
       "So",
       "Nd"
-    ]
+    ],
+    "morning": "Zacznij ten poranek z miejsca, w którym jesteś.",
+    "afternoon": "Spokojna minuta tutaj też się liczy.",
+    "evening": "Jakikolwiek był ten dzień, możesz go tu odłożyć."
   },
   "pushPermissionPrompt": {
     "dismissAriaLabel": "Odrzuć prośbę o przypomnienia",
@@ -2217,7 +2329,10 @@
         "title": "Zanotuj, co pomogło",
         "body": "Jedno zdanie, do którego możesz wrócić"
       }
-    }
+    },
+    "badge": "Szybki check-in · 30 s",
+    "minutes_few": "{{count}} min",
+    "minutes_many": "{{count}} min"
   },
   "savedWorkCard": {
     "title": "Twoje zapisane prace",
@@ -2227,7 +2342,9 @@
     "removeAriaLabel": "Usuń {{label}} z zapisanych prac",
     "removeTitle": "Usuń z zapisanych prac",
     "seeAll": "Zobacz wszystko",
-    "mostRecent": "Najnowsze: {{label}}"
+    "mostRecent": "Najnowsze: {{label}}",
+    "pickUp": "Wróć tam, gdzie zostało przerwane",
+    "more": "Zobacz wszystko"
   },
   "savedWorkPage": {
     "backToDashboard": "Powrót do panelu",
@@ -2246,7 +2363,17 @@
       "exercises": "Ćwiczenia",
       "guidedTracks": "Ścieżki prowadzone",
       "writing": "Pisanie"
-    }
+    },
+    "back": "Wstecz",
+    "continue": "Dalej",
+    "started": "Rozpoczęto {{when}}",
+    "markDone": "Oznacz jako ukończone",
+    "removeShort": "Usuń",
+    "headingPlain": "Zapisane prace",
+    "subtitlePlain": "Wróć tam, gdzie zostało przerwane.",
+    "emptyPlain": "Nic nie jest w toku. Wszystko, co zaczniesz i zostawisz, będzie tu czekać.",
+    "browseToolkit": "Przejrzyj zestaw narzędzi",
+    "seeFinished": "Ukończone prace znajdziesz w Historii"
   },
   "sectionHeader": {
     "showLess": "Pokaż mniej",
@@ -2345,7 +2472,11 @@
       "better": "Poczuł się lepiej później",
       "same": "Poczuł się podobnie",
       "worse": "Poczuł się gorzej"
-    }
+    },
+    "moodValue": "Nastrój {{value}}/10",
+    "stressValue": "Stres {{value}}/10",
+    "moreAnswers_few": "Jeszcze {{count}} odpowiedzi",
+    "moreAnswers_many": "Jeszcze {{count}} odpowiedzi"
   },
   "journalCard": {
     "guidedJournal": "PROWADZONY DZIENNIK",
@@ -2353,7 +2484,10 @@
     "journal": "DZIENNIK",
     "untitledEntry": "Wpis bez tytułu",
     "wordCount_one": "{{count}} słowo",
-    "wordCount_other": "{{count}} słów"
+    "wordCount_other": "{{count}} słów",
+    "unsentLetter": "Niewysłany list · nigdy nie zostanie wysłany",
+    "wordCount_few": "{{count}} słowa",
+    "wordCount_many": "{{count}} słów"
   },
   "entryDetailDialog": {
     "logged": "Zapisano",
@@ -2454,7 +2588,21 @@
     "yourFocus": "Twój cel (Twój dłuższy plan): {{label}}",
     "seeGoalProgress": "Zobacz postęp swojego celu →",
     "donePrefix": "Gotowe",
-    "next": "Dalej"
+    "next": "Dalej",
+    "refresh": "Odśwież",
+    "subtitleEmpty": "Krótkie kroki przygotowane dla Ciebie każdego dnia.",
+    "edit": "Edytuj",
+    "doneOf": "Zrobione: {{done}} z {{total}}",
+    "inOrder": "Po kolei",
+    "nextWithMinutes": "Dalej · {{count}} min",
+    "minutes": "{{count}} min",
+    "markDone": "Oznacz „{{title}}” jako zrobione",
+    "completedLabel": "{{title}}: zrobione",
+    "forArea": "Obszar: {{area}}",
+    "subtitleCount": "Krótkie kroki: {{count}}, łącznie około {{minutes}} min.",
+    "subtitleCountOnly": "Krótkie kroki na dziś: {{count}}.",
+    "for": "Dla:",
+    "emptyPlain": "Twoje kroki na dziś są przygotowywane."
   },
   "activityPage": {
     "title": "Aktywność i seria",
@@ -2519,13 +2667,13 @@
     "seeMorePatterns_other": "Jeszcze {{count}} rzeczy pojawiły się co najmniej dwa razy: {{labels}}",
     "sections": {
       "changesTitle": "Co się zmienia",
-      "changesSubtitle": "Ten okres porównywany jest wyłącznie z Twoim własnym poprzednim okresem.",
+      "changesSubtitle": "Co jest teraz inaczej niż wcześniej.",
       "patternsTitle": "Wzorce",
-      "patternsSubtitle": "Co ciągle się pojawia podczas Twoich check-inów — w tym to, co zwykle pojawia się tuż przed trudniejszym dniem.",
+      "patternsSubtitle": "Ludzie, miejsca i sytuacje, które wciąż wracają w tym, co piszesz.",
       "goingWellTitle": "Co idzie dobrze",
-      "goingWellSubtitle": "Spokojniejsze, bardziej stabilne rzeczy, które też wciąż się powtarzają.",
+      "goingWellSubtitle": "Rzeczy, które poszły dobrze w Twoim życiu, na przykład ukończone zadania albo trudne rozmowy.",
       "helpsTitle": "Co pomaga",
-      "helpsSubtitle": "Tylko to, co potwierdza Twoja własna opinia — nigdy ogólna sugestia.",
+      "helpsSubtitle": "To, co według Ciebie pomogło, w życiu i w Theralink.",
       "combinedPatternsTitle": "Co wciąż się powtarza",
       "comparedTitle": "W porównaniu z poprzednim okresem",
       "focusTitle": "Twój cel"
@@ -2571,13 +2719,15 @@
       "title": "Wskaźnik dobrostanu",
       "notEnoughData": "Za mało check-inów w tym okresie, by pokazać wynik — potrzeba co najmniej 3 z oceną nastroju, snu, stresu lub energii.",
       "vsPrevious": "względem poprzednich {{range}}",
-      "description": "Wynik 0–100 na podstawie nastroju, stresu, snu i energii, uśredniony w tym okresie."
+      "description": "Wynik w skali 0–100 z Twoich ocen uczuć, stresu, snu, codziennego życia i radzenia sobie, uśredniony dla tego okresu."
     },
     "moodTrend": {
       "title": "Nastrój w czasie",
       "notEnoughData": "Za mało zapisów nastroju, by pokazać trend.",
       "tooltip": "Nastrój: {{score}}/10",
-      "sessionDay": "Zaznaczone dni miały sesję terapeutyczną"
+      "sessionDay": "Zaznaczone dni miały sesję terapeutyczną",
+      "dotLegend": "Dzień z check-inem",
+      "avgLegend": "Twoja średnia ({{avg}})"
     },
     "streak": {
       "none": "Zarejestruj się dziś, aby zacząć serię.",
@@ -2609,7 +2759,12 @@
     "dismissConfirmTitle": "Nieistotne?",
     "dismissConfirmBody": "Theralink nie wspomni o tym ponownie, chyba że sam/sama o tym wspomnisz.",
     "dismissCancel": "Anuluj",
-    "dismissConfirmAction": "Nieistotne"
+    "dismissConfirmAction": "Nieistotne",
+    "redesign": {
+      "title": "Postępy",
+      "subtitlePlain": "Jak się masz, na podstawie Twoich check-inów."
+    },
+    "showMore": "Pokaż więcej: {{count}}"
   },
   "historyPage": {
     "eyebrow": "Historia",
@@ -2622,7 +2777,11 @@
       "journal": "Dziennik",
       "ritual": "Rytuał wieczorny",
       "toolkit": "Zapisane",
-      "moments": "Momenty"
+      "moments": "Momenty",
+      "dailyPractice": "Codzienna praktyka",
+      "guides": "Refleksje z przewodnikiem",
+      "saved": "Zapisane",
+      "reflections": "Refleksje"
     },
     "gathering": "Zbieranie Twoich check-inów…",
     "emptyState": "Twoja historia zaczyna się od jednego check-inu. Poświęć chwilę, kiedy będziesz gotowy/a.",
@@ -2633,7 +2792,11 @@
     "savedFromToolkit": {
       "title": "Zapisane z Narzędzi",
       "seeAll": "Zobacz wszystko"
-    }
+    },
+    "subtitleV2": "Wszystko, co napisane przez Ciebie, w jednym miejscu.",
+    "tryAgain": "Spróbuj ponownie",
+    "loadMoreFailed": "Nie udało się wczytać więcej wpisów",
+    "loadError": "Nie udało się wczytać historii. Sprawdź połączenie i spróbuj ponownie."
   },
   "insightReflectionPage": {
     "defaultTitle": "Refleksja",
@@ -2696,7 +2859,8 @@
       "therapist": "Twój terapeuta zobaczy to w cotygodniowym podsumowaniu.",
       "viewTimeline": "Zobacz swoją Historię",
       "continueHome": "Wróć do strony głównej"
-    }
+    },
+    "unsavedWhat": "odpowiedzi na te pytania"
   },
   "eveningRitualPage": {
     "steps": {
@@ -2734,7 +2898,9 @@
     "doneTitle": "To wystarczy na dziś wieczór.",
     "doneBody": "Zamknąłeś/aś dzień. Śpij, kiedy możesz.",
     "backToDashboard": "Powrót do panelu",
-    "seeInHistory": "Zobacz to w swojej historii"
+    "seeInHistory": "Zobacz to w swojej historii",
+    "stepProgress": "Krok {{current}} z {{total}}",
+    "unsavedWhat": "odpowiedzi na dzisiejsze wieczorne pytania"
   },
   "focusAreasPage": {
     "back": "Wstecz",
@@ -2756,7 +2922,21 @@
     "myDayTitle": "Twój typowy dzień",
     "myDayHint": "Kiedy się budzisz, pracujesz lub uczysz, z kim przebywasz, Twoje wieczory i kiedy śpisz. Dzisiejsze kroki są dopasowane do tego planu.",
     "myDayPlaceholder": "np. Wstaję o 7, dojazdy 8-9, praca do 17, siłownia we wtorki, dzieci śpią o 20, ja zasypiam około 23",
-    "notRightNow": "Wolę teraz nie mówić"
+    "notRightNow": "Wolę teraz nie mówić",
+    "savedShort": "Zapisane",
+    "continue": "Dalej",
+    "detailsTitle": "Powiedz nam nieco więcej",
+    "titlePlain": "W czym chcesz uzyskać pomoc?",
+    "detailsSubtitlePlain": "Opcjonalnie. Pomaga dopasować codzienne kroki do Twojego życia.",
+    "subtitlePlain": "Wybierz tyle, ile pasuje. Możesz to zmienić w każdej chwili.",
+    "areasLabel": "Obszary",
+    "chosenCount": "Wybrane: {{count}}",
+    "contextTitle": "Jeszcze trochę, jeśli chcesz",
+    "contextSubtitle": "Opcjonalnie. Zdanie o tym, co się dzieje, pomaga sekcji „Na dziś” dać pasujące kroki.",
+    "contextPlaceholder": "Co się z tym teraz dzieje?",
+    "noneChosen": "Najpierw wybierz co najmniej jeden obszar.",
+    "chooseOne": "Wybierz co najmniej jeden",
+    "showMySteps": "Zapisz i pokaż moje kroki"
   },
   "dashboardPage": {
     "spiraling": "Wpadasz w spiralę?",
@@ -2770,9 +2950,18 @@
     "dangerLead": "Grozi Ci teraz niebezpieczeństwo?",
     "notEmergency": "Theralink nie jest monitorowany i nie jest służbą ratunkową. Jeśli grozi Ci niebezpieczeństwo, zadzwoń pod lokalny numer alarmowy.",
     "letItOut": {
-      "talk": "Porozmawiaj o tym"
+      "talk": "Porozmawiaj o tym",
+      "write": "Wypisz to",
+      "title": "Coś Ci ciąży?"
     },
-    "dangerLink": "Uzyskaj pomoc teraz"
+    "dangerLink": "Uzyskaj pomoc teraz",
+    "checkInPrompt": {
+      "title": "Jak się dziś masz?",
+      "body": "Dwuminutowy check-in. Dostajesz jeden mały krok dopasowany do Twojego dnia.",
+      "cta": "Zrób check-in"
+    },
+    "myTherapistLink": "Mój terapeuta",
+    "findTherapistLink": "Znajdź terapeutę"
   },
   "savedWork": {
     "categoryPrefix": "Narzędzia terapeutyczne",
@@ -2821,7 +3010,13 @@
       "momentAshamedWrite": "Ashamed: kind words",
       "momentTearfulWrite": "Tearful: what it is about",
       "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release"
+      "momentGuiltyWrite": "Guilt: repair or release",
+      "momentWorstBestLikelyWrite": "Najgorsze, najlepsze, najbardziej prawdopodobne",
+      "momentMessageMyExWrite": "Wiadomość, której nie wysyłam",
+      "momentThinkingAboutThemWrite": "Pełny obraz",
+      "momentGriefLetter": "Tęsknota za kimś: Twój tekst",
+      "momentSpirallingCheck": "Spirala myśli: Twój następny ruch",
+      "momentLonelyLetter": "Samotność: wyciągnięcie ręki"
     },
     "preview": {
       "moodBetter": "Czuł(a) się nieco lepiej później",
@@ -2942,10 +3137,10 @@
         "evenings": "wieczory",
         "lateAtNight": "późna noc"
       },
-      "whyEarly": "Wspomniane {{count}} raz jak dotąd. Wciąż za mało, by nazwać to wzorcem — Theralink będzie dalej obserwować.",
-      "whyEarlyPlural": "Wspomniane {{count}} razy jak dotąd. Wciąż za mało, by nazwać to wzorcem — Theralink będzie dalej obserwować.",
-      "whyEarlyWhen": "Wspomniane {{count}} raz jak dotąd, {{when}}. Wciąż za mało, by nazwać to wzorcem — Theralink będzie dalej obserwować.",
-      "whyEarlyWhenPlural": "Wspomniane {{count}} razy jak dotąd, {{when}}. Wciąż za mało, by nazwać to wzorcem — Theralink będzie dalej obserwować.",
+      "whyEarly": "Liczba wzmianek do tej pory: {{count}}. To wciąż wcześnie, więc Theralink będzie dalej obserwować, zanim nazwie to wzorcem.",
+      "whyEarlyPlural": "Liczba wzmianek do tej pory: {{count}}. To wciąż wcześnie, więc Theralink będzie dalej obserwować, zanim nazwie to wzorcem.",
+      "whyEarlyWhen": "Liczba wzmianek do tej pory: {{count}}, {{when}}. To wciąż wcześnie, więc Theralink będzie dalej obserwować, zanim nazwie to wzorcem.",
+      "whyEarlyWhenPlural": "Liczba wzmianek do tej pory: {{count}}, {{when}}. To wciąż wcześnie, więc Theralink będzie dalej obserwować, zanim nazwie to wzorcem.",
       "whyNoticeHardDay": "Wspomniane w {{count}} z {{total}} Twoich wpisów w tym okresie — a {{hardDay}} z nich zostało też oznaczonych jako trudny dzień. Często wczesny sygnał, że dzień się pogarsza.",
       "whyNoticeStress": "Wspomniane {{count}} raz, najczęściej razem z najwyższym poziomem stresu.",
       "whyNoticeStressPlural": "Wspomniane {{count}} razy, najczęściej razem z najwyższym poziomem stresu.",
@@ -2991,7 +3186,8 @@
       "partner": "Twój partner/partnerka",
       "mentioned": "{{label}} pojawiło się w {{count}} raportach.",
       "better": "W {{count}} raportach, które wspominały o {{label}}, Twój nastrój był lepszy niż zazwyczaj.",
-      "harder": "W {{count}} raportach, które wspominały o {{label}}, Twój nastrój był gorszy niż zazwyczaj."
+      "harder": "W {{count}} raportach, które wspominały o {{label}}, Twój nastrój był gorszy niż zazwyczaj.",
+      "helpsOn": "Pomogło w dni ze wzmianką o „{{label}}”. Liczba razy: {{count}}."
     },
     "carrying": {
       "sentenceCount": "{{count}} check-inów zapisanych dla „{{label}}” w tym okresie.",
@@ -3436,27 +3632,41 @@
       "label": "Co sprowadza cię na terapię?",
       "hint": "Obawy, symptomy lub sytuacje, w których chcesz pomocy.",
       "placeholder": "np. narastający od kilku miesięcy niepokój, problemy ze snem...",
-      "question": "Co sprowadza cię na terapię?"
+      "question": "Co sprowadza cię na terapię?",
+      "shortHint": "Zmartwienia, uczucia lub sytuacje, w których chcesz pomocy.",
+      "short": "Co Cię sprowadza"
     },
     "relevantHistory": {
       "label": "Istotna historia",
       "hint": "Wcześniejsza terapia, diagnozy, ważne wydarzenia życiowe — to, co wydaje się istotne.",
-      "placeholder": "np. terapia w 2022 z powodu żalu, brak wcześniejszych diagnoz..."
+      "placeholder": "np. terapia w 2022 z powodu żalu, brak wcześniejszych diagnoz...",
+      "question": "Czy coś z Twojej przeszłości ma tu znaczenie?",
+      "shortHint": "Wcześniejsza terapia, diagnozy lub ważne wydarzenia życiowe.",
+      "short": "Historia"
     },
     "medications": {
       "label": "Obecne leki",
       "hint": "Leki, które obecnie przyjmujesz, jeśli istotne.",
-      "placeholder": "np. brak, lub wypisz leki i dawki"
+      "placeholder": "np. brak, lub wypisz leki i dawki",
+      "question": "Czy przyjmujesz jakieś leki?",
+      "shortHint": "Jeśli żadnych, zostaw puste.",
+      "short": "Leki"
     },
     "safety": {
       "label": "Kwestie bezpieczeństwa",
       "hint": "Wszystko, co twój terapeuta powinien wiedzieć, by zapewnić ci bezpieczeństwo. Zostaw puste, jeśli nic nie dotyczy.",
-      "placeholder": "np. obecnie nic"
+      "placeholder": "np. obecnie nic",
+      "shortHint": "Jeśli żadnych, zostaw puste.",
+      "question": "Czy {{name}} powinno o czymś wiedzieć, aby dbać o Twoje bezpieczeństwo?",
+      "short": "Bezpieczeństwo"
     },
     "goals": {
       "label": "Twoje cele terapii",
       "hint": "Jak wyglądałby dla ciebie postęp?",
-      "placeholder": "np. czuć się mniej przytłoczonym/ą codziennie, lepiej rozumieć swoje wzorce..."
+      "placeholder": "np. czuć się mniej przytłoczonym/ą codziennie, lepiej rozumieć swoje wzorce...",
+      "question": "Co chcesz zmienić?",
+      "shortHint": "Jak wyglądałby dla Ciebie postęp?",
+      "short": "Cele"
     },
     "consentLabel": "Wyrażam zgodę na terapię prowadzoną przez {{name}} za pośrednictwem Theralink i rozumiem, że te informacje zostaną z nim/nią udostępnione.",
     "consentRequired": "Potwierdź zgodę przed wysłaniem.",
@@ -3466,7 +3676,44 @@
     "submittedDesc": "Twój terapeuta może teraz go zobaczyć przed następną sesją.",
     "saveError": "Nie udało się zapisać formularza wstępnego. Spróbuj ponownie.",
     "next": "Dalej",
-    "send": "Wyślij do: {{name}}"
+    "send": "Wyślij do: {{name}}",
+    "backStep": "Wstecz",
+    "age": {
+      "question": "Ile masz lat?",
+      "shortHint": "Pomaga {{name}} dopasować Twoje sesje.",
+      "short": "Wiek",
+      "label": "Twój wiek"
+    },
+    "heading": "Twój formularz wstępny",
+    "edit": "Edytuj",
+    "close": "Zamknij",
+    "kicker": "Dla: {{name}} · Około 5 minut",
+    "questionOf": "Pytanie {{n}} z {{total}}",
+    "optional": "opcjonalnie",
+    "lastStep": "Ostatni krok",
+    "skip": "Pomiń",
+    "reviewTitle": "Sprawdź i wyślij",
+    "skipped": "Pominięte",
+    "consentShort": "Wyrażam zgodę na terapię z {{name}} przez Theralink oraz na udostępnienie tej osobie moich odpowiedzi.",
+    "presentingRequired": "Najpierw opisz, co sprowadza Cię na terapię.",
+    "ageInvalid": "Podaj wiek jako liczbę.",
+    "country": {
+      "label": "Kraj (opcjonalnie)",
+      "placeholder": "Na przykład: Wielka Brytania"
+    },
+    "pronouns": {
+      "label": "Zaimki (opcjonalnie)",
+      "placeholder": "Na przykład: ona/jej"
+    },
+    "availability": {
+      "label": "Kiedy zwykle masz czas? (opcjonalnie)",
+      "placeholder": "Na przykład: wieczory w tygodniu, sobotnie poranki"
+    },
+    "supportPreference": {
+      "label": "Jakie wsparcie będzie Ci odpowiadać? (opcjonalnie)",
+      "placeholder": "Na przykład: ktoś, kto daje praktyczne rzeczy do wypróbowania, albo ktoś, kto przede wszystkim słucha."
+    },
+    "unsavedWhat": "odpowiedzi zmienione w tym formularzu"
   },
   "intakeFormCard": {
     "title": "Pomóż swojemu terapeucie cię poznać",
@@ -3528,17 +3775,205 @@
     "resumeBtn": "Wznów"
   },
   "rail": {
-    "quoteSteady": "Małe, stałe kroki się liczą. Wracaj, kiedy tylko potrzebujesz."
+    "quoteSteady": "Małe, stałe kroki się liczą. Wracaj, kiedy tylko potrzebujesz.",
+    "last7": "Ostatnie 7 dni",
+    "thisWeek": "Ten tydzień",
+    "steadiness": "Równowaga",
+    "steadinessNote": "Na podstawie liczby dni z check-inem: {{count}}.",
+    "steadinessEmpty": "Zrób check-in w dwa różne dni, a zacznie się tu pojawiać linia Twojej równowagi.",
+    "toolkit": "Ćwiczenia z zestawu narzędzi",
+    "conversations": "Wspierające rozmowy",
+    "library": "Materiały z biblioteki",
+    "smallSteps": "Małe kroki się sumują.",
+    "weekCount": "Dni z check-inem do tej pory: {{count}}",
+    "checkedIn": "z check-inem",
+    "notCheckedIn": "bez check-inu"
   },
   "premiumHome": {
-    "fromTherapist": "Od Twojego terapeuty"
+    "fromTherapist": "Od Twojego terapeuty",
+    "focusEyebrow": "Na dziś",
+    "momentsTitle": "Chwile",
+    "findTherapist": "Znajdź terapeutę",
+    "start": "Start",
+    "focusEmptyTitle": "Jeden mały krok na dziś",
+    "focusEmptyBody": "Powiedz nam, z czym się zmagasz, a Theralink zaproponuje kilka łagodnych kroków.",
+    "allSteps": "Zobacz wszystkie kroki",
+    "homework": "Zadanie domowe",
+    "seeAllMoments": "Zobacz wszystkie Chwile",
+    "momentsBody": "Krótkie kroki z przewodnikiem na trudną chwilę. Wybierz najbliższą.",
+    "allDoneTitle": "Na dziś wszystko zrobione",
+    "restingBody": "Odpoczynek to część pracy. Jutro rano będą na Ciebie czekać nowe kroki.",
+    "comeBackTomorrow": "Dzisiejszy dzień ukończony. Wróć jutro po następne kroki.",
+    "welcomeBack": "Witaj ponownie. Nie ma tu żadnej serii do utrzymania, tylko jeden mały krok, kiedy zechcesz.",
+    "resetBody": "Na podstawie Twojego check-inu. Poświęć sobie teraz minutę lub dwie.",
+    "allDoneTag": "Wszystko zrobione",
+    "chooseFocusAreas": "Wybierz obszary pracy",
+    "seeCompleted": "Zobacz ukończone kroki"
   },
   "lookBack": {
-    "month": "Twój miesiąc w przeglądzie"
+    "month": "Twój miesiąc w przeglądzie",
+    "title": "Spojrzenie wstecz",
+    "history": "Wszystko, co napisane i zrobione",
+    "historyHint": "Check-iny, teksty, Chwile i ćwiczenia",
+    "saved": "Zapisane ćwiczenia",
+    "savedHint": "Ćwiczenia ukończone i zachowane",
+    "memory": "Co pamięta Thera",
+    "memoryHint": "Zobacz, zmień lub usuń",
+    "monthHint": "Spokojne spojrzenie na ostatni miesiąc"
   },
   "weeklyCheckUp": {
     "support": {
-      "emotional": "Porozmawiaj z Therą"
+      "emotional": "Porozmawiaj z Therą",
+      "coping": "Codzienna praktyka",
+      "stress": "Chwila na uziemienie",
+      "sleep": "Dźwięki do snu",
+      "functioning": "Znajdź jeden punkt zaczepienia"
+    },
+    "back": "Wstecz",
+    "start": "Start",
+    "q": {
+      "coping": "Jak oceniasz to, jak udaje Ci się radzić sobie?",
+      "emotional": "Ogólnie, jak się czujesz w tym tygodniu?",
+      "stress": "Jak bardzo odczuwasz ostatnio stres lub przytłoczenie?",
+      "sleep": "Jak było ze snem i odpoczynkiem?",
+      "functioning": "Na ile codzienne życie wydawało się do ogarnięcia?"
+    },
+    "savedTitle": "Zapisane",
+    "metaTitle": "Cotygodniowy przegląd",
+    "kicker": "Cotygodniowy przegląd",
+    "metaDescription": "Pięć szybkich ocen do Twojego tygodniowego wskaźnika dobrostanu.",
+    "titleA": "Jak minął",
+    "titleB": "Twój tydzień?",
+    "subtitle": "5 szybkich ocen · około 30 sekund",
+    "youGet": "Otrzymasz",
+    "youGetBody": "Twój wskaźnik dobrostanu za ten tydzień i porównanie z poprzednim razem.",
+    "youllRate": "Ocenisz",
+    "areas": "Samopoczucie · Stres · Sen · Codzienne życie · Radzenie sobie",
+    "remindTomorrow": "Przypomnij mi jutro",
+    "stepKicker": "Cotygodniowy przegląd · {{n}} z {{total}}",
+    "seeScore": "Zobacz mój wynik",
+    "saveFailed": "Nie udało się zapisać przeglądu. Spróbuj ponownie.",
+    "thisWeek": "Ten tydzień",
+    "yourScore": "Twój wskaźnik dobrostanu",
+    "outOf100": "na 100",
+    "same": "Tak samo jak poprzednio",
+    "up": "Więcej o {{n}} niż poprzednio",
+    "down": "Mniej o {{n}} niż poprzednio",
+    "noScore": "Następnym razem oceń wszystkie pięć, aby otrzymać wynik. Pominięte odpowiedzi nigdy nie liczą się jako zero.",
+    "worthKnowing": "Warto wiedzieć",
+    "seeProgress": "Zobacz swoje postępy",
+    "backHome": "Wróć na ekran główny",
+    "hardest": {
+      "emotional": "Samopoczucie to Twoja najniższa ocena w tym tygodniu.",
+      "stress": "Stres był w tym tygodniu najtrudniejszym obszarem.",
+      "sleep": "Sen to Twoja najniższa ocena w tym tygodniu.",
+      "functioning": "W tym tygodniu najtrudniej było ogarnąć codzienne życie.",
+      "coping": "Radzenie sobie to Twoja najniższa ocena w tym tygodniu."
     }
+  },
+  "shareEarlier": {
+    "title": "Co widzi {{name}}",
+    "body": "Check-iny, teksty i ćwiczenia, które udostępniasz w „Prywatności”. Wpisy sprzed grudnia 2026 pozostają prywatne, chyba że je udostępnisz.",
+    "done": "Gotowe. {{name}} widzi teraz także Twoje starsze wpisy.",
+    "cta": "Udostępnij moje starsze wpisy",
+    "confirmTitle": "Udostępnić starsze wpisy?",
+    "confirmBody": "{{name}} uzyska wgląd w Twoje check-iny, teksty i ćwiczenia sprzed grudnia 2026. Nadal możesz ustawić pojedynczy wpis jako prywatny w Historii, a rozłączenie zatrzymuje całe udostępnianie.",
+    "cancel": "Zostaw jako prywatne",
+    "confirm": "Udostępnij",
+    "error": "Nie udało się. Nic nie zostało udostępnione. Spróbuj ponownie.",
+    "sharedTitle": "Udostępnione: {{name}}",
+    "sharedBody": "Check-iny, teksty i ćwiczenia, które udostępniasz w „Prywatności”.",
+    "sharedBodyNew": "Check-iny, teksty i ćwiczenia, które udostępniasz w „Prywatności”.",
+    "privateTitle": "Pozostaje prywatne",
+    "privateBody": "Wszystko, co wyłączysz w „Prywatności” lub ustawisz jako prywatne, oraz nieudostępnione wpisy sprzed grudnia 2026.",
+    "controlTitle": "Ty decydujesz",
+    "controlBody": "Wyłącz całe rodzaje wpisów w „Prywatności” albo ustaw pojedynczy wpis jako prywatny w Historii.",
+    "openHistory": "Otwórz Historię",
+    "nothingEarlier": "Nie masz starszych wpisów do udostępnienia.",
+    "nothingEarlierNew": "Nie masz starszych wpisów do udostępnienia."
+  },
+  "connectSharing": {
+    "rows": {
+      "optional": "Opcjonalnie",
+      "historyTitle": "Udostępnij też moje starsze wpisy",
+      "askTitle": "Nic nie jest jeszcze udostępnione",
+      "askBody": "Po przyjęciu zapytamy, co chcesz udostępnić",
+      "safetyTitle": "Alerty bezpieczeństwa",
+      "safetyBody": "Jeśli coś, co napiszesz, wskazuje, że możesz być w niebezpieczeństwie, Twój terapeuta może dostać informację",
+      "stopTitle": "Przerwij w każdej chwili",
+      "stopBody": "Po rozłączeniu udostępnianie kończy się od razu",
+      "seesTitle": "Widzi Twoją aktywność",
+      "seesBody": "Check-iny, teksty i ćwiczenia",
+      "privateTitle": "Ty wybierasz, co jest prywatne",
+      "privateBody": "Wyłączaj rzeczy w „Prywatności”. Rozmowy z Therą pozostają prywatne.",
+      "heading": "Jeśli przyjmiesz",
+      "historyBody": "Wpisy sprzed grudnia 2026. Możesz to później zmienić w „Mój terapeuta”."
+    },
+    "askSees": "Na początku nic. Po połączeniu zapytamy, co chcesz udostępnić.",
+    "askNever": "Twoje oceny nastroju i rozmowy z Therą nigdy nie są pokazywane. Jeśli coś, co napiszesz, wskazuje, że możesz być w niebezpieczeństwie, Twój terapeuta może dostać alert bezpieczeństwa.",
+    "title": "Co zobaczy Twój terapeuta",
+    "sees": "Check-iny, teksty i ćwiczenia, które udostępniasz w „Prywatności”, w tym udostępnione przed połączeniem.",
+    "neverSees": "Wszystko, co wyłączysz w „Prywatności” lub ustawisz jako prywatne, Twoje oceny nastroju oraz rozmowy z Therą.",
+    "stop": "Możesz się rozłączyć w każdej chwili, a udostępnianie od razu się zatrzyma.",
+    "alsoShareHistory": "Udostępnij też moje starsze wpisy",
+    "alsoShareHistoryHint": "Wpisy sprzed grudnia 2026 pozostają prywatne, chyba że je udostępnisz. Rozmowy z Therą zawsze pozostają prywatne."
+  },
+  "dashboardHeader": {
+    "searchSubmit": "Szukaj"
+  },
+  "momentsAll": {
+    "title": "Chwile",
+    "titleMoments": "Chwile",
+    "back": "Ekran główny",
+    "subtitle": "Krótka pomoc z przewodnikiem na częste trudne chwile. W żadnej z nich nie jest tak, że tylko Ty to przeżywasz.",
+    "captureTitle": "Zapisz chwilę",
+    "captureBody": "Zachowaj uczucie, myśl lub mały sukces.",
+    "subtitlePlain": "Pomoc na teraz. Wybierz to, co pasuje.",
+    "urgent": "Potrzebujesz pilnej pomocy?"
+  },
+  "welcomeFirstStep": {
+    "dismiss": "Zamknij",
+    "titleNamed": "Witaj, {{name}}. Oto od czego zacząć.",
+    "title": "Witaj. Oto od czego zacząć.",
+    "body": "Dzisiejsze kroki powstały z tego, co nam mówisz. Pierwszy zajmuje kilka minut. Jeśli coś Ci teraz ciąży, „Porozmawiajmy o tym” jest zawsze pod ręką.",
+    "cta": "Pokaż mój pierwszy krok"
+  },
+  "stepCheck": {
+    "question": "Czy „{{title}}” pomogło?",
+    "why": "Twoja odpowiedź kształtuje kolejne kroki.",
+    "yes": "Tak, pomogło",
+    "no": "Raczej nie",
+    "notNow": "Nie teraz",
+    "thanks": "Dziękujemy. Uwzględnimy to w jutrzejszych krokach.",
+    "yesShort": "Tak"
+  },
+  "sharingChoice": {
+    "title": "Co widzi Twój terapeuta?",
+    "intro": "Jesteście połączeni i nic nie jest jeszcze udostępnione. Udostępnianie pomaga terapeucie zrozumieć Twój tydzień. Możesz to zmienić w każdej chwili w „Prywatności”.",
+    "legend": "Mój terapeuta może widzieć",
+    "checkIns": "Check-iny",
+    "checkInsBody": "Jak się czujesz, co piszesz i wyniki Twoich przeglądów",
+    "practices": "Teksty i ćwiczenia",
+    "practicesBody": "Twój dziennik, ćwiczenia, Chwile i ukończone kroki",
+    "moments": "Zapisane chwile",
+    "momentsBody": "Rzeczy zapisane, aby o nich pamiętać",
+    "includeSaved": "Uwzględnij to, co już mam zapisane",
+    "includeSavedBody": "Zostaw wyłączone, aby udostępniać tylko od dzisiaj.",
+    "never": "Twoje oceny nastroju, stresu, snu i energii oraz rozmowy z Therą nigdy nie są pokazywane.",
+    "safety": "Jeśli coś, co napiszesz, wskazuje, że możesz być w niebezpieczeństwie, Twój terapeuta może dostać alert bezpieczeństwa, nawet jeśli Twoje wpisy pozostają prywatne.",
+    "failed": "Nie udało się zapisać, więc nic nie jest udostępnione. Spróbuj ponownie.",
+    "share": "Udostępnij zaznaczone",
+    "keepPrivate": "Zachowaj wszystko jako prywatne",
+    "later": "Zdecyduj później",
+    "savedShared": "Twój wybór został zapisany",
+    "savedPrivate": "Wszystko pozostaje prywatne",
+    "savedBody": "Możesz to zmienić w każdej chwili w „Prywatności”."
+  },
+  "ratingSteps": {
+    "valueAria": "{{label}}: {{value}} na 10",
+    "outOfTen": "{{value}} na 10",
+    "tapToGoOn": "Stuknij odpowiedź, aby przejść dalej",
+    "previous": "Wstecz",
+    "skip": "Pomiń to pytanie"
   }
 }

@@ -30,7 +30,29 @@
     "progress": "Edistyminen",
     "history": "Historia",
     "getHelpNow": "Hae apua nyt",
-    "talkToThera": "Käy se läpi"
+    "talkToThera": "Käy se läpi",
+    "menu": "Valikko",
+    "getSupportNow": "Hae tukea nyt",
+    "support": "Tuki",
+    "more": "Lisää",
+    "talk": "Puhu",
+    "writeItOut": "Kirjoita se ulos",
+    "exercises": "Työkalupakki",
+    "myTherapist": "Oma terapeutti",
+    "myProgramme": "Oma ohjelma",
+    "library": "Kirjasto",
+    "focusAreas": "Painopistealueet",
+    "settings": "Asetukset",
+    "group": {
+      "rightNow": "Juuri nyt",
+      "progress": "Edistymisesi",
+      "learnOnly": "Opi",
+      "support": "Ammattilaisen tuki",
+      "personalise": "Mukauta",
+      "account": "Tili"
+    },
+    "privacy": "Tietosuoja",
+    "therapistConsole": "Terapeutin konsoli"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "Näytä/piilota terapeutin tiedot",
@@ -106,8 +128,84 @@
     "cancelSession": "Peruuta istunto",
     "doneHeading": "Valmis",
     "requestPanel": {
-      "kicker": "Pyydä istuntoa"
-    }
+      "kicker": "Pyydä istuntoa",
+      "kickerMove": "Siirrä istuntoa",
+      "title": "Sopiiko tämä aika?",
+      "meta": "{{month}} · Video · 50 min",
+      "change": "Vaihda",
+      "noteLabel": "Haluatko mainita jotain?",
+      "optional": "Valinnainen",
+      "notePlaceholder": "esim. Haluaisin puhua unesta",
+      "whatNext": "{{name}} vahvistaa, ja saat ilmoituksen.",
+      "send": "Lähetä pyyntö"
+    },
+    "care": {
+      "more": "Lisää",
+      "privacyGroup": "Tietosuoja",
+      "notShared": "Ei vielä jaettu",
+      "updated": "Päivitetty {{date}}",
+      "treatment": "Hoitosuunnitelma",
+      "coping": "Selviytymissuunnitelma",
+      "privacy": "Mitä {{name}} voi nähdä",
+      "receipts": "Kuitit",
+      "rate": "Arvioi: {{name}}",
+      "intakeTitle": "Alkuhaastattelulomakkeesi",
+      "intakeSent": "Lähetetty {{date}} · Muokkaa",
+      "planGroup": "Suunnitelmasi",
+      "privacyDetail": "Merkinnät {{date}} alkaen",
+      "privacyDetailNew": "Merkinnät yhdistämisestä alkaen",
+      "payGroup": "Maksut ja palaute",
+      "receiptCount_one": "{{count}} kuitti",
+      "receiptCount_other": "{{count}} kuittia",
+      "noReceipts": "Ei vielä yhtään",
+      "rateDetail": "Nimeäsi ei koskaan näytetä",
+      "moreHint": "Tietosuoja, kuitit, arviointi, yhteyden katkaisu"
+    },
+    "therapistSince": "Terapeuttisi {{month}} alkaen",
+    "message": "Viesti",
+    "unread": "lukematta",
+    "profile": "Profiili",
+    "nextSession": "Seuraava istunto",
+    "nextSessionMeta": "Video · {{minutes}} minuuttia · {{when}}",
+    "joinNow": "Liity istuntoon",
+    "joinOpens": "Liittyminen avautuu 10 min ennen",
+    "cancelSessionConfirmTitle": "Perutaanko tämä istunto?",
+    "cancelSessionConfirmDesc": "{{name}} saa tiedon. Jos alkuun on alle 24 tuntia, maksettua istuntoa ei hyvitetä.",
+    "keepSession": "Pidä se",
+    "carePlanShort": "Hoitosuunnitelma",
+    "noTimesShort": "Vapaita aikoja ei vielä ole. Sopikaa aika viestillä: {{name}}.",
+    "dueOn": "Määräaika {{date}}",
+    "fromName": "Lähettäjä: {{name}}",
+    "fromNameHeading": "Lähettäjä: {{name}}",
+    "markDone": "Merkitse tehdyksi",
+    "bookASession": "Varaa istunto",
+    "noSessionBooked": "Ei varattua istuntoa",
+    "paidRequestSentTitle": "Maksettu. Pyyntösi on matkalla",
+    "paidRequestSentShort": "Saat ilmoituksen, kun siihen vastataan. Jos se hylätään, saat hyvityksen heti.",
+    "paidRequestRefundedTitle": "Tuo aika varattiin juuri",
+    "paidRequestRefundedDesc": "Sinulle on hyvitetty koko summa. Valitse toinen aika.",
+    "requestRefunded": "Sinulle on hyvitetty koko summa.",
+    "cancelRefunded": "Maksusi hyvitetään kokonaan.",
+    "cancelFeeKept": "Istuntoon oli alle 24 tuntia, joten maksua ei hyvitetä. Voit lähettää viestin terapeutillesi.",
+    "alreadyPaidSentTitle": "Olet jo maksanut tämän ajan",
+    "alreadyPaidSentDesc": "Pyyntösi on lähetetty (vastaanottaja: {{name}}). Jos pyyntö hylätään, saat hyvityksen heti.",
+    "requestsAndHistory": "Pyynnöt ja historia",
+    "noSessionFreeIntro": "Ensimmäinen istuntosi on maksuton tutustumiskäynti. Terapeutti: {{name}}.",
+    "freeIntroBanner": "Ensimmäinen istuntosi on maksuton tutustumiskäynti. Terapeutti: {{name}}.",
+    "noSessionBookedHint": "Pyydä sinulle sopivaa aikaa: {{name}}.",
+    "requestASession": "Pyydä istuntoa",
+    "pastSessionsCount": "Menneet istunnot ({{count}})",
+    "feeNotice": "Istunto maksaa {{fee}} (terapeutti: {{name}}). Maksat kortilla, kun lähetät pyynnön, ja maksu menee suoraan vastaanottajalle: {{name}}.",
+    "feeApproxShort": "Noin {{approx}}",
+    "ratesCredit": "Valuuttakurssit: ExchangeRate-API",
+    "nothingFromName": "Ei mitään juuri nyt. Lähettäjä: {{name}}.",
+    "doneCount": "Tehdyt ({{count}})",
+    "freeIntroNote": "Ensimmäinen istuntosi on maksuton tutustumiskäynti (terapeutti: {{name}}). Ei maksettavaa.",
+    "payFirst": "Maksat nyt, ja pyyntösi lähtee perille. Vastaanottaja: {{name}}.",
+    "payApprox": "Noin {{approx}} omassa valuutassasi. Pankkisi muuntaa summan, joten terapeutti ({{name}}) saa koko maksun.",
+    "refundIfDeclined": "Jos pyyntö hylätään (terapeutti: {{name}}), saat hyvityksen heti. Saat hyvityksen myös, jos varatun istunnon peruu {{name}} tai jos peruut sen itse vähintään 24 tuntia ennen.",
+    "sendFreeIntro": "Lähetä pyyntö maksuttomasta tutustumiskäynnistä",
+    "payAndSend": "Maksa {{fee}} ja lähetä pyyntö"
   },
   "actions": {
     "save": "Tallenna",
@@ -141,7 +239,7 @@
     "text": "Theralink ei korvaa ammatillista mielenterveyshoitoa. Jos olet kriisissä, hae välittömästi apua."
   },
   "footer": {
-    "brandTagline": "Tukea istuntojen välillä",
+    "brandTagline": "Pieniä askelia kohti vakaampia päiviä",
     "colClients": "Asiakkaille",
     "colTherapists": "Terapeuteille",
     "colLegal": "Lakiasiat",
@@ -164,7 +262,11 @@
     "linkIncidentResponse": "Häiriötilanteiden hallinta",
     "builtFor": "Rakennettu terapeuteille ja heidän asiakkailleen · Yhdistynyt kuningaskunta",
     "badgeGdpr": "GDPR",
-    "badgeUk": "UK"
+    "badgeUk": "UK",
+    "linkMentalHealthApp": "Tietoa sovelluksesta",
+    "linkMentalHealthGuides": "Mielenterveysoppaat",
+    "linkGuide": "Käyttöopas",
+    "linkGetHelp": "Kriisituki"
   },
   "questionnaire": {
     "somethingElse": "Jokin muu...",
@@ -213,7 +315,11 @@
     "adminConsoleAriaLabel": "Ylläpitäjän konsoli",
     "openMenuAriaLabel": "Avaa valikko",
     "settings": "Asetukset",
-    "signOut": "Kirjaudu ulos"
+    "signOut": "Kirjaudu ulos",
+    "searchOpen": "Haku",
+    "searchClear": "Tyhjennä",
+    "searchLabel": "Hae työkaluja ja materiaaleja",
+    "searchPlaceholder": "Hae materiaaleja, työkaluja tai mitä tahansa..."
   },
   "installPrompt": {
     "inlineTitle": "Asenna sovellus puhelimeesi",
@@ -226,8 +332,8 @@
   },
   "seo": {
     "landing": {
-      "title": "Käyttöjärjestelmä nykyaikaiselle mielenterveydenhuollolle",
-      "description": "Yksityinen turvapaikka yksityishenkilöille ja tehokas asiakashallintajärjestelmä terapeuteille, yhdistettynä yhdelle tehokkaalle alustalle."
+      "title": "Nykyaikaisen mielenterveydenhoidon käyttöjärjestelmä",
+      "description": "Henkisen hyvinvoinnin tukea kaikille. Maksuttomia rauhoittumisen työkaluja ja ohjattuja ohjelmia yksityishenkilöille, istuntojen välistä hoitoa terapeuteille ja jäsenneltyä tukea organisaatioille."
     },
     "auth": {
       "title": "Kirjaudu sisään tai luo tili",
@@ -314,13 +420,44 @@
       "description": "Katso mielialatrendejä, tilannekatsausten säännöllisyyttä ja henkilökohtaisia näkemyksiä päivittäisistä pohdinnoistasi. yksityinen hyvinvointisi edistyminen ajan myötä."
     },
     "myTherapist": {
-      "title": "Terapeuttisi"
+      "title": "Terapeuttisi",
+      "description": "Istuntosi, viestisi ja hoitosuunnitelmasi."
     },
     "therapistConsole": {
-      "title": "Terapeutin konsoli"
+      "title": "Terapeutin konsoli",
+      "description": "Asiakkaasi, istuntosi ja viestisi."
     },
     "eveningRitual": {
-      "title": "Illan rauhoittuminen"
+      "title": "Illan rauhoittuminen",
+      "description": "Lyhyt tapa päättää päivä."
+    },
+    "reflect": {
+      "title": "Kirjoita se ulos",
+      "description": "Rauhallinen paikka kirjoittaa."
+    },
+    "focusAreas": {
+      "title": "Painopistealueet",
+      "description": "Valitse, mihin haluat apua."
+    },
+    "memory": {
+      "title": "Muistisi",
+      "description": "Mitä Theralink muistaa sinusta."
+    },
+    "focusSteps": {
+      "title": "Tämän päivän askeleet",
+      "description": "Lyhyitä askelia, jotka on tehty sinulle joka päivä."
+    },
+    "therapistClient": {
+      "title": "Asiakas",
+      "description": "Asiakkaan tiedot terapeutin konsolissasi."
+    },
+    "connections": {
+      "title": "Yhteydet",
+      "description": "Ihmiset, joihin olet yhteydessä."
+    },
+    "therapistProfile": {
+      "title": "Terapeutin profiili",
+      "description": "Lue terapeutista ja hänen työtavoistaan."
     }
   },
   "contactPage": {
@@ -335,9 +472,20 @@
     "openTicket": "Avaa tukipyyntö",
     "dangerLead": "Oletko vaarassa juuri nyt?",
     "quick": {
-      "orgsTitle": "Organisaatioille"
+      "orgsTitle": "Organisaatioille",
+      "faqTitle": "Yleiset kysymykset",
+      "faqBody": "Näin Theralink toimii.",
+      "trustTitle": "Tietosuoja ja turvallisuus",
+      "trustBody": "Luottamuskeskus.",
+      "orgsBody": "Paketit tiimeille ja kouluille."
     },
-    "dangerLink": "Hae apua nyt"
+    "dangerLink": "Hae apua nyt",
+    "kicker": "Yhteystiedot",
+    "title1": "Olemme täällä",
+    "title2": "auttamassa.",
+    "emailBody": "Kysymykset, palaute tai yhteistyö.",
+    "emailUs": "Lähetä sähköpostia",
+    "quickTitle": "Nopeat vastaukset"
   },
   "unsubscribePage": {
     "title": "Peru Theralink-sähköpostien tilaus",
@@ -421,8 +569,8 @@
         "description": "Ole yhteydessä vahvistettuun terapeuttiin ammatillista, jatkuvaa tukea varten."
       },
       "stabilitySprint": {
-        "title": "Vakauden pikajakso",
-        "description": "Keskitetty 7 päivän ohjelma vakauden ja terveellisten päivittäisten tapojen rakentamiseen."
+        "title": "Viikko, jolla pääset liikkeelle",
+        "description": "Valinnainen 7 päivän kurssi: yksi kysymys ja yksi käytännön askel päivässä."
       },
       "getHelp": {
         "title": "Hae apua",
@@ -456,9 +604,68 @@
       "crisisLink": "Hae apua nyt",
       "items": {
         "getHelp": {
-          "title": "Hae apua nyt"
+          "title": "Hae apua nyt",
+          "body": "Kriisipuhelimet maassasi"
+        },
+        "toolkit": {
+          "title": "Työkalupakki",
+          "body": "Harjoituksia KBT:stä, HOT:sta ja DKT:stä"
+        },
+        "checkIn": {
+          "title": "Tilannekatsaus",
+          "body": "Kirjoita, mitä mielessäsi on. Noin minuutti."
+        },
+        "focus": {
+          "title": "Päivän painopiste",
+          "body": "Kaksi tai kolme pientä askelta, jotka on valittu sinulle"
+        },
+        "thera": {
+          "title": "Keskustele Theran kanssa",
+          "body": "Mieti asiaa läpi, milloin vain"
+        },
+        "moments": {
+          "title": "Hetket",
+          "body": "Lyhyitä, käytännöllisiä askelia siihen, mitä kohtaat"
+        },
+        "library": {
+          "title": "Kirjasto ja kurssit",
+          "body": "Lyhyitä tekstejä ja vaiheittaisia kursseja"
+        },
+        "findTherapist": {
+          "title": "Löydä terapeutti",
+          "body": "Vahvistettuja terapeutteja, vain jos haluat"
+        },
+        "circles": {
+          "title": "Vertaispiirit",
+          "body": "Pieniä, ohjattuja ryhmiä"
+        },
+        "progress": {
+          "title": "Edistyminen",
+          "body": "Mikä muuttuu ja mikä auttaa"
         }
+      },
+      "kicker": "Sovellusopas",
+      "title": "Näin Theralink toimii",
+      "subtitle": "Maksuton ja yksityinen. Terapeutin kanssa tai ilman.",
+      "feelHeading": "Miltä sinusta tuntuu juuri nyt?",
+      "allHeading": "Kaikki sovelluksessa",
+      "feelings": {
+        "anxious": "Ahdistaa",
+        "overwhelmed": "Kuormittaa liikaa",
+        "low": "Mieli maassa",
+        "lonely": "Yksinäinen olo",
+        "overthinking": "Liikaa ajatuksia",
+        "hardOnMyself": "Ankaruus itseä kohtaan"
+      },
+      "groups": {
+        "everyDay": "Joka päivä",
+        "hardMoments": "Vaikeat hetket",
+        "learn": "Opi ja harjoittele",
+        "people": "Ihmiset ja edistyminen"
       }
+    },
+    "intro": {
+      "safety": "Theralink ei ole hätäpalvelu. Jos olet vaarassa tai ajattelet vahingoittaa itseäsi, avaa Hae apua nyt."
     }
   },
   "becomeTherapistPage": {
@@ -547,6 +754,78 @@
     "meta": {
       "title": "Terapeuteille",
       "description": "Liity Theralinkin terapeuttiverkostoon. Tue asiakkaita istuntojen välillä tekoälyavusteisella istuntojen valmistelulla, osoitettavilla työkaluilla ja reaaliaikaisilla näkemyksillä. Maksuton hakea."
+    },
+    "v2": {
+      "why": {
+        "prepared": {
+          "title": "Tule valmistautuneena",
+          "body": "Asiakkaan viikko tiivistettynä ennen jokaista istuntoa."
+        },
+        "found": {
+          "title": "Tule löydetyksi",
+          "body": "Apua etsivät voivat löytää sinut."
+        },
+        "rates": {
+          "title": "Sinun hintasi, sinun aikasi",
+          "body": "Päätä palkkiosi ja aikataulusi. Pidä ansiosi."
+        },
+        "verified": {
+          "title": "Vahvistettu verkosto",
+          "body": "Jokaisen terapeutin pätevyys tarkistetaan."
+        }
+      },
+      "how": {
+        "apply": {
+          "title": "Hae",
+          "body": "Pätevyytesi ja taustasi. Noin 10 minuuttia."
+        },
+        "review": {
+          "title": "Tarkistus",
+          "body": "Tarkistamme hakemuksesi, yleensä 24 tunnin kuluessa."
+        },
+        "verify": {
+          "title": "Vahvistus",
+          "body": "Lyhyt puhelu pätevyydestäsi."
+        },
+        "start": {
+          "title": "Aloitus",
+          "body": "Avaa konsolisi ja kutsu asiakkaita."
+        }
+      },
+      "needs": {
+        "licensed": "Laillistettu terapeutti, ohjaaja tai psykologi",
+        "credentials": "Tunnustetun oppilaitoksen antama pätevyys",
+        "experience": "Vähintään 2 vuoden kliininen kokemus",
+        "remote": "Mahdollisuus tarjota etäistuntoja"
+      },
+      "plans": {
+        "free": "Enintään 3 asiakasta",
+        "starter": "Enintään 10 asiakasta",
+        "pro": "Rajaton määrä asiakkaita, moderaattoriohjelma"
+      },
+      "kicker": "Terapeuteille",
+      "heroLead": "Tiedä, miten asiakkaan viikko meni,",
+      "heroEm": "ennen kuin hän istuu alas.",
+      "heroSub": "Asiakkaat tekevät tilannekatsauksia istuntojen välillä. Saat kahden minuutin yhteenvedon. Ei mitään ylimääräistä täytettävää.",
+      "heroNote": "Hakeminen on maksutonta · Noin 10 minuuttia",
+      "whyKicker": "Miksi liittyä",
+      "whyLead": "Vähemmän paperitöitä,",
+      "whyEm": "ei enempää.",
+      "howKicker": "Näin se toimii",
+      "howLead": "Hakemuksesta",
+      "howEm": "ensimmäiseen asiakkaaseen",
+      "needsKicker": "Ketkä voivat hakea",
+      "needsLead": "Mitä",
+      "needsEm": "tarvitset",
+      "pricingKicker": "Hinnoittelu",
+      "pricingLead": "Aloita maksutta.",
+      "pricingEm": "Päivitä, kun toimintasi kasvaa.",
+      "everyPlan": "Kaikissa paketeissa: koko konsoli, työkalut, edistymisen seuranta ja tekoälyavusteinen istuntoon valmistautuminen.",
+      "endTitle": "Käytä aikasi terapiaan, älä paperitöihin.",
+      "cta": "Aloita hakemus",
+      "perMonth": "/kk",
+      "gbp": "Hinnat Englannin punnissa (GBP). Voit perua milloin tahansa.",
+      "clientsFree": "Asiakkaat eivät koskaan maksa liittymisestä, tilannekatsauksista, harjoituksistasi tai viesteistä sinulle. Istuntomaksut päätät sinä."
     }
   },
   "questionnaireQuestions": {
@@ -607,7 +886,8 @@
   },
   "privacyNote": {
     "short": "Yksityinen sinulle.",
-    "full": "Theralink on yksityinen sinulle."
+    "full": "Theralink on yksityinen sinulle.",
+    "withTherapist": "Terapeuttisi näkee vain sen, minkä jaat Tietosuoja-asetuksissa."
   },
   "onboarding": {
     "lifeExperience": {
@@ -621,13 +901,18 @@
   "notFound": {
     "title": "404",
     "message": "Hups! Sivua ei löytynyt",
-    "returnHome": "Palaa etusivulle"
+    "returnHome": "Palaa etusivulle",
+    "linkHelp": "Hae kriisitukea",
+    "linkReset": "Rauhoitu 60 sekunnissa",
+    "linkGuides": "Lue lyhyt opas",
+    "heading": "Tätä sivua ei löydy",
+    "body": "Linkki voi olla vanha tai väärin kirjoitettu. Mitään tallentamaasi ei ole kadonnut."
   },
   "notificationsPage": {
     "pageTitle": "Ilmoitukset · Theralink",
     "pageDescription": "Kaikki, mikä vaatii huomiotasi, yhdessä paikassa.",
     "back": "Takaisin",
-    "markAllRead": "Merkitse kaikki luetuksi",
+    "markAllRead": "Merkitse kaikki luetuiksi",
     "heading": "Ilmoitukset",
     "subheading": "Vain todellisia tapahtumia. Emme koskaan viesti sinulle poissaolosta.",
     "catchingUp": "Päivitetään tietojasi…",
@@ -637,7 +922,17 @@
     "thisWeek": "Tällä viikolla",
     "earlier": "Aiemmin",
     "dismiss": "Hylkää",
-    "notificationSettings": "Ilmoitusasetukset"
+    "notificationSettings": "Ilmoitusasetukset",
+    "actions": {
+      "review": "Tarkistus",
+      "start": "Aloitus",
+      "reply": "Vastaa",
+      "viewSession": "Näytä istunto"
+    },
+    "newCount": "{{count}} uutta",
+    "noneNew": "Ei uutta",
+    "unread": "Lukematta",
+    "swipeHint": "Poista yksi pyyhkäisemällä vasemmalle"
   },
   "oauthCallback": {
     "completing": "Viimeistellään yhteyttä…",
@@ -862,9 +1157,297 @@
   "smartSearch": {
     "crisisBody": "Jos et ehkä ole turvassa, oikeat ihmiset voivat auttaa juuri nyt, milloin tahansa.",
     "getHelp": "Hae apua nyt",
-    "talkThera": "Käy se läpi Theran kanssa"
+    "talkThera": "Käy se läpi Theran kanssa",
+    "kindRead": "Kirjasto",
+    "start": "Aloitus",
+    "metaTitle": "Haku | Theralink",
+    "metaDescription": "Löydä oikea apu siihen, mitä käyt läpi.",
+    "kindMoment": "Hetki",
+    "kindExercise": "Harjoitus",
+    "theraDefault": "Voisimmeko käydä yhtä asiaa läpi?",
+    "label": "Mitä on meneillään?",
+    "placeholder": "Mitä on meneillään?",
+    "clear": "Tyhjennä",
+    "emptyTitle": "Kerro meille, mitä on meneillään",
+    "emptyBody": "Käytä omia sanojasi. Me etsimme parhaan aloituskohdan.",
+    "try1": "Eksäni lähetti minulle viestin",
+    "try2": "En saa unta ennen tenttiä",
+    "try3": "Pomoni huusi minulle",
+    "try4": "Tunnen olevani yksin",
+    "crisisKicker": "Sinun ei tarvitse selvitä tästä yksin",
+    "crisisTitle": "Puhu nyt ihmiselle",
+    "whenSafe": "Kun olet turvassa",
+    "reachOne": "Ota yhteys yhteen ihmiseen",
+    "reachOneWhy": "Lyhyet askeleet, joilla päästät jonkun lähelle.",
+    "startHere": "Aloita tästä",
+    "alsoFits": "Sopii myös",
+    "noneTitle": "Mikään ei vielä sovi täysin",
+    "noneBody": "Tee siitä Hetki: kirjoita, mitä on meneillään, ja saat lyhyitä, käytännöllisiä askelia.",
+    "makeMoment": "Tee minulle askeleet",
+    "thinking": "Etsitään sopivinta…",
+    "notQuite": "Eikö ihan osunut? Tee oma Hetki",
+    "footnote": "Haku perustuu merkitykseen, ei tarkkoihin sanoihin. Kirjoittamaasi ei tallenneta."
   },
   "selfHarmHelpNote": {
-    "link": "Hae apua nyt"
-  }
+    "link": "Hae apua nyt",
+    "body": "Kiitos, että kerroit meille. Ansaitset tukea tähän."
+  },
+  "profileOverview": {
+    "back": "Takaisin",
+    "focusAreas": "Painopistealueet",
+    "settings": "Asetukset",
+    "subscriptionDetail": "Suunnitelmasi",
+    "checkIns": "Tilannekatsaukset",
+    "name": "Nimi",
+    "app": "Sovellus",
+    "practices": "Harjoitukset",
+    "you": "Sinä",
+    "focusNone": "Ei vielä valittu",
+    "focusMany": "{{first}} +{{count}} muuta",
+    "nameFailed": "Nimeäsi ei voitu tallentaa",
+    "daysWith": "Päivät kanssamme",
+    "since": "Theralinkissä {{date}} alkaen",
+    "addName": "Lisää nimi",
+    "email": "Sähköposti",
+    "settingsDetail": "Ilmoitukset, tietosuoja, kieli",
+    "subscription": "Tilaus",
+    "help": "Apu ja tuki",
+    "signOut": "Kirjaudu ulos",
+    "editName": "Nimesi",
+    "cancel": "Peruuta",
+    "save": "Tallenna"
+  },
+  "back": "Takaisin",
+  "free": {
+    "back": "Takaisin",
+    "yourPlan": "Suunnitelmasi",
+    "shareText": "Theralink auttaa minua huolehtimaan mielenterveydestäni. Se on maksuton.",
+    "copied": "Linkki kopioitu",
+    "theraDaily": "Thera, enintään 100 vastausta päivässä",
+    "moments": "Kaikki Hetket ja Työkalupakki",
+    "checkins": "Päivittäiset tilannekatsaukset ja Edistyminen",
+    "library": "Kirjasto ja kurssit",
+    "therapist": "Yhdistäminen omaan terapeuttiisi",
+    "title": "Theralink on maksuton",
+    "subtitle": "Kaikki alla oleva on sinun, maksutta.",
+    "planDetails": "Paketin tiedot",
+    "included": "Mitä sisältyy",
+    "shareTitle": "Jaa Theralink",
+    "shareBody": "Tunnetko jonkun, jota se voisi auttaa? Lähetä hänelle linkkisi.",
+    "shareButton": "Jaa linkkini",
+    "plusNote": "Haluatko puhua Theralle enemmän? Thera Plus on valinnainen: enintään 1 000 vastausta päivässä hintaan £4.99 kuukaudessa.",
+    "plusLink": "Katso Thera Plus",
+    "sessions": "Terapeutin istunnot maksetaan hänen ajanvaraussivullaan."
+  },
+  "therapistSessionCard": {
+    "cancelTitle": "Perutaanko tämä istunto?",
+    "minutes": "{{count}} min",
+    "join": "Liity videoon",
+    "completed": "Valmis",
+    "video": "Video",
+    "cancelled": "Peruttu",
+    "noShow": "Ei saapunut",
+    "startingSoon": "Alkaa pian",
+    "liveNow": "Käynnissä nyt",
+    "startsIn": "Alkaa {{when}}",
+    "brief": "Yhteenveto",
+    "moreActions": "Lisää toimintoja tälle istunnolle",
+    "addGoogle": "Lisää Google Kalenteriin",
+    "addOther": "Lisää Appleen, Outlookiin tai muuhun",
+    "cancelSession": "Peru istunto",
+    "joinNote": "Liittyminen avautuu 10 minuuttia ennen · Toimii selaimessa, sovellusta ei tarvita",
+    "cancelDescription": "{{name}} saa tiedon, että istunto on peruttu.",
+    "keep": "Pidä istunto"
+  },
+  "invitationLink": {
+    "review": "Tarkistus",
+    "many": "{{count}} terapeutin kutsua odottaa",
+    "one": "{{name}} kutsui sinut yhdistämään",
+    "oneNoName": "Terapeutti kutsui sinut yhdistämään"
+  },
+  "concept": {
+    "navPricing": "Hinnoittelu",
+    "resetStep1": "Hidasta hengitystä",
+    "f": {
+      "c1t": "Tukea juuri sillä hetkellä",
+      "c1b": "Ohjattuja Juuri nyt -harjoituksia paniikkiin, liikaan ajatteluun, alakuloon ja unettomiin öihin.",
+      "c2t": "Yksityinen ja turvallinen",
+      "c2b": "Salattu tallennettuna ja siirrettäessä. Sanojasi ei koskaan käytetä tekoälyn kouluttamiseen.",
+      "c3t": "Edistyminen omin sanoin",
+      "c3b": "Näe, mikä auttaa, vain siitä, mitä olet itse kirjoittanut ja kirjannut.",
+      "c4t": "Oikeita ihmisiä, kun tarvitset",
+      "c4bNoCircles": "Löydä terapeutti, yhdistä se, jolla jo käyt, tai jaa yhteenveto lääkärillesi.",
+      "t1t": "Asiakkaiden hallinta",
+      "t1b": "Yhtenäinen näkymä asiakkaisiisi, istuntoihin, muistiinpanoihin ja istuntojen väliseen työskentelyyn.",
+      "t2t": "Turvallinen ja vaatimustenmukainen",
+      "t2b": "AES-256-salaus, tiukat käyttöoikeussäännöt ja GDPR:n mukainen tietojen käsittely.",
+      "t3t": "Hyödyllisiä havaintoja",
+      "t3b": "Istuntoa edeltävät yhteenvedot siitä, mitä asiakkaat ovat oikeasti kirjanneet.",
+      "t4t": "Joustava kaikkiin ympäristöihin",
+      "t4b": "Suunniteltu yksinyrittäjille, ryhmävastaanotoille ja organisaatioille."
+    },
+    "featuresEyebrow": "Inhimillisempi tapa edetä",
+    "featuresTitle": "Kaikki, mitä parempaan mielenterveydenhoitoon tarvitaan",
+    "featuresSub": "Yhteen sovitetut työkalut. Merkityksellisiä havaintoja. Kaikille yhtenäisempi kokemus.",
+    "forProviders": "Ammattilaisille",
+    "navProviders": "Ammattilaisille",
+    "forOrganisations": "Organisaatioille",
+    "navOrganisations": "Organisaatioille",
+    "previewNoteFeatures": "Esimerkkinäkymiä Theralinkistä.",
+    "cardBreathing": "Hengitysharjoitus",
+    "breatheIn": "Hengitä sisään",
+    "resetStep2": "Nimeä 5 asiaa, jotka näet",
+    "resetStep3": "Valitse yksi pieni seuraava askel",
+    "cardReset": "60 sekunnin palautus",
+    "cardReflection": "Muistiinpano istuntojen väliltä",
+    "cardReflectionText": "Mikä auttoi tänään ja mitä haluan ottaa puheeksi seuraavassa istunnossa.",
+    "cardReflectionNote": "Vain sinun. Jaa vain, jos haluat.",
+    "navResources": "Materiaalit",
+    "getStarted": "Aloita"
+  },
+  "copingPlan": {
+    "saving": "Tallennetaan…",
+    "close": "Sulje",
+    "clientHeading": "Selviytymissuunnitelmasi",
+    "clientNote": "Kirjoitettu yhdessä terapeuttisi kanssa. Päivitetty {{date}}.",
+    "emergency": "Jos olet välittömässä vaarassa, käytä Hae apua -sivua tai soita paikalliseen hätänumeroon.",
+    "saveFailed": "Selviytymissuunnitelmaa ei voitu tallentaa",
+    "saved": "Selviytymissuunnitelma jaettu asiakkaasi kanssa",
+    "heading": "Henkilökohtainen selviytymissuunnitelma",
+    "sharedNote": "Asiakkaasi voi avata tämän suunnitelman kohdasta Oma terapeutti.",
+    "emptyNote": "Kirjoittakaa yhdessä suunnitelma vaikeampia hetkiä varten. Asiakkaasi näkee sen, kun tallennat.",
+    "edit": "Näytä tai muokkaa suunnitelmaa",
+    "create": "Luo selviytymissuunnitelma",
+    "save": "Tallenna ja jaa"
+  },
+  "safetyPlan": {
+    "edit": "Muokkaa",
+    "makeTitle": "Tee kriisin selviytymissuunnitelma",
+    "makeBody": "Kannattaa tehdä rauhallisempana päivänä. Sitten se on täällä aina, kun tarvitset sitä.",
+    "helps": "Mikä auttaa minua",
+    "around": "Ihmiset ja paikat, joiden luona olla",
+    "safer": "Ympäristöni pitäminen turvallisempana",
+    "reasons": "Mikä on minulle tärkeää",
+    "title": "Kriisin selviytymissuunnitelmani",
+    "people": "Ihmiset, joille voin soittaa",
+    "call": "Soita: {{name}}"
+  },
+  "getBack": {
+    "edit": "Muokkaa",
+    "thisWeek": "Tämä viikko",
+    "worthKnowing": "Hyvä tietää",
+    "copy": "Kopioi",
+    "reading": "Luetaan kirjoittamaasi…",
+    "title": "Mitä saat takaisin",
+    "standsOut": "Mikä erottuu",
+    "copied": "Kopioitu",
+    "doneEditing": "Valmis"
+  },
+  "savedNotice": {
+    "title": "Tallennetut",
+    "open": "Avaa",
+    "where": "Tallennettu kohtaan Tallennetut työsi."
+  },
+  "homeRail": {
+    "helpTitle": "Hae apua nyt",
+    "prompt1": "Mielessäni on paljon",
+    "prompt2": "Minua ahdistaa",
+    "prompt3": "Kaipaisin vähän näkökulmaa",
+    "theraSub": "Tukea antava tila, milloin vain.",
+    "hiName": "Hei {{name}}, miten voit tänään?",
+    "hi": "Hei, miten voit tänään?",
+    "message": "Viesti Theralle…",
+    "helpSub": "Jos olet kriisissä tai tarvitset välitöntä tukea, et ole yksin.",
+    "viewResources": "Näytä tukipalvelut"
+  },
+  "languagePicker": {
+    "label": "Kieli: {{language}}"
+  },
+  "unsaved": {
+    "title": "Poistutaanko tallentamatta?",
+    "bodyWith": "Menetät seuraavat: {{what}}. Tätä ei voi kumota.",
+    "body": "Menetät tähän kirjoittamasi. Tätä ei voi kumota.",
+    "keepEditing": "Jatka muokkaamista",
+    "discard": "Hylkää ja poistu"
+  },
+  "evening": {
+    "eyebrow": "Illan rauhoittuminen",
+    "doneTitleName": "Olet tehnyt tarpeeksi tälle päivälle. Hyvää yötä, {{name}}.",
+    "doneTitle": "Olet tehnyt tarpeeksi tälle päivälle. Hyvää yötä.",
+    "doneBody": "Voit nyt laskea puhelimen. Huominen alkaa puhtaalta pöydältä.",
+    "title": "Päätä päivä lempeästi",
+    "focusClosure": "Rauhallinen lopetus valitsemiesi alueiden ympärillä, ilman että teet niiden eteen enempää työtä tänä iltana.",
+    "oneIsEnough": "Valitse vain yksi. Se riittää täksi illaksi."
+  },
+  "quoteBand": {
+    "text": "\"Parempaa tukea asiakkaalle istuntojen välillä. Vähemmän henkistä kuormaa terapeutille.\"",
+    "attr": "Theralinkin lupaus"
+  },
+  "emailAllNotifications": {
+    "saveFailed": "Asetusta ei voitu tallentaa",
+    "label": "Lähetä ilmoitukset minulle sähköpostitse",
+    "desc": "Saat sähköpostin aina, kun ilmoituksiisi tulee jotain uutta."
+  },
+  "chatConcept": {
+    "welcome": "Hei, olen Thera.",
+    "introductionShort": "Olen täällä kuuntelemassa ja auttamassa kaikessa, mitä mielessäsi on.",
+    "urgentTitle": "Tarvitsetko kiireellistä tukea?",
+    "urgentDescription": "Jos olet kriisissä tai tunnet olosi turvattomaksi, hae apua välittömästi.",
+    "getHelp": "Hae apua nyt",
+    "placeholder": "Kerro, mitä mielessäsi on..."
+  },
+  "addClients": {
+    "byEmail": "Kutsu sähköpostilla",
+    "shareLink": "Jaa kutsulinkkisi",
+    "import": "Tuo luettelo",
+    "title": "Lisää asiakkaita",
+    "linkTitle": "Kutsulinkkisi",
+    "linkDesc": "Jaa linkki tai koodi, joka yhdistää jonkun sinuun."
+  },
+  "assignmentOutcome": {
+    "completedOn": "Suoritettu {{date}}",
+    "score": "Pisteet {{score}} · {{severity}}",
+    "noScore": "Kyselyvastauksia ei ole tallennettu tehtävän antamisen jälkeen.",
+    "noNote": "Asiakas ei jättänyt viestiä."
+  },
+  "calendarFeedCard": {
+    "addGoogle": "Lisää Google Kalenteriin",
+    "failed": "Se ei mennyt läpi",
+    "failedDesc": "Mitään ei muutettu. Yritä uudelleen.",
+    "replaced": "Uusi linkki luotu. Vanha ei enää toimi.",
+    "turnedOff": "Kalenterilinkki kytketty pois.",
+    "addApple": "Lisää Apple-kalenteriin",
+    "addOutlook": "Lisää Outlookiin",
+    "copied": "Kalenterilinkki kopioitu",
+    "copyFailed": "Kopiointi epäonnistui. Valitse linkki ja kopioi se käsin.",
+    "title": "Kalenterilinkki",
+    "intro": "Näe Theralink-istuntosi Google-, Apple- tai Outlook-kalenterissa kaiken muun vieressä. Istunnot näkyvät nimellä \"Theralink session\" ilman asiakkaiden nimiä.",
+    "loadFailed": "Kalenterilinkkiäsi ei voitu ladata juuri nyt. Avaa tämä osio uudelleen ja yritä taas.",
+    "create": "Luo kalenterilinkkini",
+    "linkLabel": "Yksityinen kalenterilinkkisi",
+    "copy": "Kopioi linkki",
+    "howTitle": "Näin lisäät sen",
+    "howGoogle": "Google Kalenteri: yllä oleva painike avaa sen linkki valmiiksi täytettynä. Käsin lisätäksesi käytä tietokonetta osoitteessa calendar.google.com: Muut kalenterit, plusmerkki ja sitten \"URL-osoitteesta\". Google Kalenterin puhelinsovelluksella ei voi lisätä linkkejä.",
+    "howApple": "Apple-kalenteri: Tiedosto ja sitten \"Uusi kalenteritilaus\". Liitä linkki.",
+    "howOutlook": "Outlook: Lisää kalenteri ja sitten \"Tilaa verkosta\". Liitä linkki.",
+    "delay": "Kalenterisovellukset päivittyvät omassa tahdissaan, joten uuden varauksen näkyminen niissä voi kestää muutaman tunnin. Theralink itse on aina ajan tasalla.",
+    "secret": "Kuka tahansa, jolla on tämä linkki, näkee istuntoaikasi, joten pidä se omana tietonasi. Jos se jaetaan vahingossa, vaihda se.",
+    "replace": "Vaihda linkki",
+    "turnOff": "Kytke pois"
+  },
+  "guide": {
+    "readMore": "Lue Kirjaston opas: {{title}}"
+  },
+  "changeFailed": {
+    "body": "Muutosta ei tallennettu. Yritä uudelleen."
+  },
+  "saveFailed": {
+    "title": "Ei vielä tallennettu",
+    "body": "Sanasi ovat yhä tässä. Tarkista yhteytesi ja yritä uudelleen."
+  },
+  "loading": "Odota hetki...",
+  "journalNewEntry": {
+    "pageTitle": "Uusi päiväkirjamerkintä"
+  },
+  "skipToContent": "Siirry pääsisältöön"
 }

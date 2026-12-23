@@ -4,9 +4,9 @@
     "audienceAriaLabel": "Vælg målgruppe. tryk på en fane for at skifte",
     "audienceTherapist": "Jeg er terapeut",
     "audienceClient": "Jeg vil forbedre min velvære",
-    "headlineClient": "Støtte til psykisk velvære, <1>altid inden for rækkevidde</1>.",
+    "headlineClient": "Støtte til mental trivsel, <1>altid inden for rækkevidde</1>.",
     "headlineTherapist": "<1>Støt</1> dine klienter. <2>Forenkl</2> din praksis. <3>Udvid</3> din rækkevidde.",
-    "sublineClient": "Praktiske terapeutiske værktøjer, guidede programmer, selvhjælpsressourcer og adgang til professionel støtte, samlet på ét privat sted.",
+    "sublineClient": "Praktiske terapeutiske værktøjer, guidede programmer, selvhjælpsressourcer og adgang til professionel støtte, samlet ét privat sted.",
     "sublineTherapist": "Bevar kontakten med dine klienter mellem sessioner, reducér administration, og gør det nemmere for nye klienter at finde dig.",
     "ctaTherapist": "Opret din terapeutkonto →",
     "ctaClient": "Start min velværerejse →",
@@ -14,7 +14,9 @@
     "signInToAccount": "Log ind på din konto",
     "trustPrivate": "Privat og sikkert",
     "trustFree": "Gratis, intet kreditkort",
-    "trustAvailable": "Tilgængelig verden over"
+    "trustAvailable": "Tilgængelig verden over",
+    "chooseOne": "Vælg én for at starte",
+    "audienceOrganisation": "For organisationer"
   },
   "nav": {
     "howItWorks": "Sådan fungerer det",
@@ -137,7 +139,20 @@
   "founder": {
     "title": "Hvorfor jeg byggede Theralink",
     "text": "Jeg byggede Theralink, efter at have set hvor meget terapeutisk arbejde der sker uden for terapirummet. Mit mål er enkelt: hjælpe terapeuter med at støtte klienter mellem sessioner uden at øge arbejdsbyrden.",
-    "attribution": "Sam Tife, grundlægger"
+    "attribution": "Sam Tife, grundlægger",
+    "thisWeek": "Denne uge",
+    "failed": "Denne uges tal kunne ikke indlæses. Prøv at opdatere.",
+    "refunds": "{{count}} refunderet",
+    "sessionsPaid": "{{count}} betalte sessioner",
+    "newClients": "Nye klienter",
+    "newTherapists": "Nye terapeuter",
+    "active": "Aktive personer",
+    "connections": "Oprettede forbindelser",
+    "sessions": "Bookede sessioner",
+    "paid": "Betalt gennem Theralink",
+    "failedPayments": "{{count}} kortbetalinger blev startet for over et døgn siden og aldrig gennemført.",
+    "justHappened": "Lige sket",
+    "quiet": "Intet nyt endnu i denne uge."
   },
   "emailCapture": {
     "placeholder": "Din e-mailadresse",
@@ -171,7 +186,7 @@
     },
     "q6": {
       "question": "Er Theralink en krisetjeneste?",
-      "answer": "Nej. Theralink støtter klienter mellem sessioner, men er ikke en erstatning for terapi eller akuthjælp. Hvis du eller en klient er i krise, brug venligst <help>lokale alarmressourcer</help>."
+      "answer": "Nej. Theralink støtter klienter mellem sessionerne, men erstatter ikke terapi eller akut hjælp, og ingen overvåger, hvad klienter skriver. Hvis en tilknyttet klient bruger ord, der tyder på krise, får du en besked, men det er ikke en alarm i realtid. Hvis du eller en klient er i krise, så brug <help>de lokale nødtjenester</help>."
     },
     "client": {
       "subheading": "Alt, du måske spekulerer over, før du starter.",
@@ -181,19 +196,19 @@
       },
       "q2": {
         "question": "Er det virkelig gratis?",
-        "answer": "Ja. Theralink er gratis for dig at bruge. Terapeuter betaler for platformen, ikke klienter."
+        "answer": "Ja. Alt i Theralink er gratis, med op til 100 svar om dagen fra Thera, vores AI-ledsager. Vil du have mere, er Thera Plus valgfrit og giver op til 1.000 om dagen for £4.99 om måneden. En terapeut kan tage betaling for sine sessioner."
       },
       "q3": {
         "question": "Er mine oplysninger private?",
-        "answer": "Dine tjek-ind og dagbogsnotater er krypterede og private som standard. Du vælger, hvad, om noget, du vil dele med en forbundet terapeut. Læs vores fulde <privacy>privatlivspolitik</privacy> for detaljer."
+        "answer": "Dine tjek-ind og dagbogsindlæg er krypterede. Hvis du forbinder med en terapeut, kan terapeuten se din aktivitet, og du kan slå alt fra, du hellere vil holde privat. Læs hele vores <privacy>privatlivspolitik</privacy> for detaljer."
       },
       "q4": {
         "question": "Kan jeg forbinde mig med min egen terapeut?",
-        "answer": "Hvis din terapeut bruger Theralink, kan du forbinde jeres konti, så de kan se, hvad du vælger at dele. Hvis ikke, kan du stadig bruge Theralink helt på egen hånd."
+        "answer": "Hvis din terapeut bruger Theralink, kan I forbinde jeres konti, så terapeuten kan se dine tjek-ind, tekster og øvelser. Du kan slå alt fra, du hellere vil holde privat. Hvis ikke, kan du stadig bruge Theralink helt på egen hånd."
       },
       "q5": {
         "question": "Hvad hvis jeg har brug for at tale med nogen lige nu?",
-        "answer": "Theralink er ikke en krisetjeneste. Hvis du eller en anden er i overhængende fare, brug venligst <help>lokale alarmressourcer</help>. Theralink kan hjælpe dig med at finde dem for dit land."
+        "answer": "Theralink er ikke en krisetjeneste, og ingen overvåger det. Hvis du eller en anden er i umiddelbar fare, så brug <help>de lokale nødtjenester</help>. Theralink kan hjælpe dig med at finde dem i dit land."
       },
       "q6": {
         "question": "Kan jeg slette mine data?",
@@ -413,19 +428,19 @@
     "bullets": {
       "daysStopBlurring": {
         "title": "Praktiske værktøjer til virkelige øjeblikke",
-        "body": "guidede øvelser baseret på KAT, ACT og DBT til angst, overvældelse, nedtrykthed og stress."
+        "body": "guidede øvelser fra KAT, ACT og DAT mod angst, overvældelse, nedtrykthed og stress."
       },
       "noticePatterns": {
         "title": "Guidede programmer og ressourcer",
-        "body": "strukturerede forløb og læsestof, der opbygger færdigheder trin for trin, i dit eget tempo."
+        "body": "strukturerede forløb og tekster, der opbygger færdigheder skridt for skridt i dit eget tempo."
       },
       "hardMomentsSomewhere": {
         "title": "Svære øjeblikke har et sted at gå hen",
         "body": "små guidede nulstillinger til spiraler, overvældelse, vrede, sorg, følelsesløshed, eller behovet for at finde jordforbindelse."
       },
       "notAlone": {
-        "title": "Professionel støtte, når du vil have det",
-        "body": "find en terapeut, eller forbind den, du allerede ser, så behandlingen fortsætter mellem sessioner."
+        "title": "Professionel støtte, når du vil have den",
+        "body": "find en terapeut, eller forbind med den, du allerede går hos, så støtten fortsætter mellem sessionerne."
       },
       "startToFeelBetter": {
         "title": "Du begynder at få det bedre",
@@ -479,7 +494,40 @@
       "terms": "Brugsbetingelser"
     },
     "questionsPrefix": "Spørgsmål om privatliv eller sikkerhed? Send en e-mail til",
-    "disclaimer": "Denne side opdateres af Theralink-teamet for at besvare almindelige spørgsmål om sikkerhed og privatliv angående platformen. Den beskriver vores egen praksis og er ikke en uafhængig certificering eller revision."
+    "disclaimer": "Denne side opdateres af Theralink-teamet for at besvare almindelige spørgsmål om sikkerhed og privatliv angående platformen. Den beskriver vores egen praksis og er ikke en uafhængig certificering eller revision.",
+    "emailUs": "Send os en e-mail",
+    "promises": {
+      "encrypted": "Krypteret, både under overførsel og opbevaring",
+      "noTraining": "Bruges aldrig til at træne AI",
+      "youChoose": "Du vælger, hvem der ser det",
+      "delete": "Slet det når som helst"
+    },
+    "learn": {
+      "security": {
+        "title": "Sikkerhed og privatliv",
+        "body": "Hvordan dine data beskyttes."
+      },
+      "clinical": {
+        "title": "Klinisk evidens",
+        "body": "Forskningen bag værktøjerne."
+      },
+      "ai": {
+        "title": "Hvordan AI bruges",
+        "body": "Hvad den gør, og aldrig gør."
+      },
+      "compliance": {
+        "title": "Privatliv og compliance",
+        "body": "GDPR og regionale oplysninger."
+      }
+    },
+    "kicker": "Tillidscenter",
+    "title1": "Dit privatliv,",
+    "title2": "i klare ord.",
+    "subtitle": "Sådan passer vi på det mest personlige, du deler.",
+    "learnTitle": "Læs mere",
+    "docsTitle": "Dokumenter",
+    "askTitle": "Spørgsmål om dine data?",
+    "askBody": "Send os en e-mail, så vender vi tilbage til dig."
   },
   "organisationsPage": {
     "metaTitle": "Theralink til organisationer",
@@ -542,7 +590,53 @@
     "finalHeading": "Bring Theralink til din organisation",
     "finalBody": "Theralink er ikke en nødtjeneste. Medlemmer vises altid lokale akuthjælpsveje.",
     "v2": {
-      "step2Title": "Invitér dine folk"
+      "step2Title": "Invitér dine folk",
+      "privacyLabel": "Privatliv",
+      "howLabel": "Sådan fungerer det",
+      "priceLabel": "Priser",
+      "privacyLink": "Oversigt over sikkerhed og privatliv",
+      "ctaJoin": "Jeg har en invitationskode",
+      "whoUniversities": "Universiteter",
+      "whoWorkplaces": "Arbejdspladser",
+      "whoPublic": "NHS og den offentlige sektor",
+      "getMomentTitle": "Hjælp i øjeblikket",
+      "getMomentBody": "Guidede skridt til de sværeste minutter.",
+      "getTrendsTitle": "Tendenser i teamet",
+      "getTrendsBody": "Kun totaler. Små grupper skjules.",
+      "getCareTitle": "Rigtig hjælp",
+      "getCareBody": "En vej til en autoriseret terapeut.",
+      "getSeatsTitle": "Enkle pladser",
+      "getSeatsBody": "Invitér med en kode. Tilføj pladser når som helst.",
+      "step1Title": "Opsætning",
+      "step1Body": "Navn, type og pladser. Cirka 2 minutter.",
+      "step2Body": "Del én kode. Hver person tilmelder sig privat.",
+      "step3Title": "Se, hvad der hjælper",
+      "step3Body": "Teamets tendenser hver uge, aldrig enkelte indlæg.",
+      "privacy1": "Ledere ser kun totaler, aldrig indlæg",
+      "privacy2": "Krypteret. Bruges aldrig til at træne AI.",
+      "privacy3": "Databehandleraftale og DPIA klar",
+      "navLabel": "Hovedmenu",
+      "signIn": "Log ind",
+      "headingA": "Trivselsstøtte, som jeres medarbejdere",
+      "headingB": "rent faktisk vil bruge.",
+      "trust": "Klar på få minutter · Fra £99 om måneden · Opsig når som helst",
+      "whoTitle": "Skabt til",
+      "whoAccent": "jeres fællesskab",
+      "getLabel": "Det får I",
+      "getTitle": "Det hele på",
+      "getAccent": "ét privat sted",
+      "howTitle": "Klar",
+      "howAccent": "i dag",
+      "priceUnit": "om måneden for 10 personer",
+      "priceMore": "Op til 250 personer fra £5.20 pr. person. Større teams £5.50 pr. person.",
+      "seePlans": "Se alle abonnementer",
+      "privacyTitle": "Deres trivsel forbliver",
+      "privacyAccent": "deres egen.",
+      "finalA": "Få Theralink ind i",
+      "finalB": "jeres organisation",
+      "notEmergency": "Theralink er ikke en nødtjeneste. Medlemmer kan altid se lokale krisetelefoner.",
+      "sub": "Hurtig hjælp til svære øjeblikke, daglige værktøjer og en vej til rigtig behandling. I ser tendenser i teamet, aldrig nogens indlæg.",
+      "whoLabel": "Hvem det er til"
     }
   },
   "photoShowcase": {
@@ -589,9 +683,136 @@
     "forTherapists": "Jeg er terapeut",
     "forOrganisations": "Til organisationer",
     "orgsTitle": "Til organisationer",
-    "endTitle": "Du behøver ikke"
+    "endTitle": "Du behøver ikke",
+    "therapistsTitle": "For terapeuter",
+    "howItWorks": "Sådan fungerer det",
+    "tileStress": "Stress",
+    "tileSleep": "Søvn",
+    "p1": "Krypteret. Bruges aldrig til at træne AI.",
+    "tileAnxiety": "Angst",
+    "tileLowMood": "Nedtrykthed",
+    "p2": "Du vælger, hvem der ser det.",
+    "p3": "Slet det når som helst.",
+    "forMe": "Til mig",
+    "chooseOne": "Vælg én for at starte",
+    "title1": "Støtte til mental trivsel,",
+    "title2": "altid inden for rækkevidde.",
+    "subtitle": "Til tankemylderet klokken 2 om natten, søndagsuroen og de dage, du ikke kan sætte ord på. Hjælp på to minutter og færdigheder, der bliver hos dig.",
+    "startFree": "Start gratis",
+    "mind1": "Hvad end du",
+    "mind2": "bærer på.",
+    "crisisLead": "Brug for hjælp nu?",
+    "crisisLink": "Få krisestøtte",
+    "private1": "Dine tanker er dine.",
+    "private2": "Punktum.",
+    "protect": "Sådan beskytter vi dig",
+    "therapistsBody": "Se, hvordan klienter har det mellem sessionerne.",
+    "orgsBody": "Rigtig støtte til ansatte og studerende.",
+    "seeMore": "Se mere",
+    "endTitle2": "bære det alene.",
+    "w1Short": "Praktiske skridt mod panik, tankemylder, vrede eller en søvnløs nat.",
+    "w2Short": "Et tjek-ind på 30 sekunder og ét skridt, bygget op om det, du vil have hjælp til.",
+    "w3Short": "Terapeuten sender øvelser og ser kun det, du vælger at dele.",
+    "freeSmall": "Intet betalingskort. Ingen reklamer.",
+    "hw4BodyCbt": "Thera er AI-ledsageren, der ved, hvad du har valgt. Den hjælper dig med at finde ud af, hvad du skal sige, hvad du skal gøre nu, og hvilken KAT-, ACT- eller DAT-øvelse der passer.",
+    "endFree": "Gratis for dig. Ikke en prøveperiode.",
+    "whatLeadSteps": "Skridt i det virkelige liv, der hjælper dig til at få det bedre, uanset om det er et brud, angst, stress eller noget andet, du går igennem. Brug det alene eller sideløbende med terapi.",
+    "w1When": "I et svært øjeblik",
+    "w1Title": "Hjælp, der tager to minutter",
+    "w2When": "Fra dag til dag",
+    "w2Title": "Ét lille skridt, valgt til i dag",
+    "w3When": "Med din terapeut",
+    "w3Title": "Bevar forbindelsen mellem sessionerne",
+    "hw1Title": "Fortæl, hvad der sker",
+    "hw1Body": "Vælg, hvad du kæmper med, fra et brud til udbrændthed, eller skriv det med dine egne ord. Alt derefter bygges op omkring det.",
+    "hw4Title": "Tal det igennem med Thera",
+    "hw5Title": "Se, hvad der faktisk hjælper",
+    "hw5Body": "Et tjek-ind på 30 sekunder. Over ugerne ser du, hvad der løfter dig, og hvad der sætter ting i gang, med dine egne ord.",
+    "hw6Title": "Få din terapeut med",
+    "hw6Body": "Hvis du har en, så invitér terapeuten. Terapeuten ser det, du vælger at dele, sender dig øvelser og starter hver session der, hvor du virkelig er.",
+    "eyebrow": "En gratis, privat app til mental trivsel",
+    "subtitleClear": "Theralink hjælper dig med at passe på dit sind: hjælp på to minutter, når et øjeblik er svært, ét lille skridt hver dag og en måde at holde kontakten med din terapeut mellem sessionerne, hvis du har en.",
+    "what1": "Det kan Theralink",
+    "what2": "bruges til.",
+    "hwTitle1": "Fra et svært øjeblik",
+    "hwTitle2": "til en bedre uge.",
+    "hwLead": "Her er, hvad der sker, når du bruger Theralink, trin for trin."
   },
   "therapistLanding": {
-    "trust1": "Privat og sikkert"
+    "trust1": "Privat og sikkert",
+    "f2Title": "Bliv fundet",
+    "f2Body": "Folk, der søger hjælp, kan finde dig.",
+    "title1": "Vid, hvordan deres uge gik,",
+    "title2": "før de sætter sig ned.",
+    "get1": "Mindre administration,",
+    "get2": "ikke mere.",
+    "w2When": "Mellem sessionerne",
+    "trustLink": "Tillidscenter",
+    "p1": "Krypteret. Bruges aldrig til at træne AI.",
+    "pc1Title": "Vid det, før du går ind",
+    "pc1Body": "Klientens uge, opsummeret for dig. Ingen grund til at indhente.",
+    "pc2Title": "Indstil det én gang",
+    "pc2Body": "Send en øvelse. Theralink minder klienten om den, så du slipper.",
+    "f1Title": "Ét sted, ikke fem",
+    "f1Body": "Noter, sessioner, beskeder.",
+    "f3Title": "Påmindelser sendes for dig",
+    "f3Body": "Færre udeblivelser.",
+    "f4Title": "Sikkert som udgangspunkt",
+    "f4Body": "Krypteret. I overensstemmelse med GDPR.",
+    "p2": "AI opsummerer. Den stiller aldrig diagnoser og træffer aldrig beslutninger.",
+    "p3": "Du ser kun det, klienter vælger at dele.",
+    "subtitle": "Dine klienter tjekker ind mellem sessionerne. Du får et resumé på to minutter. Intet ekstra for dig at udfylde.",
+    "create": "Opret gratis konto",
+    "trust2": "Gratis at starte",
+    "trust3": "I hele verden",
+    "trustTitle1": "Dit skøn.",
+    "trustTitle2": "Vores sikkerhedsforanstaltninger.",
+    "selfTitle": "Brug for støtte selv?",
+    "selfBody": "Theralink er for alle.",
+    "orgsBody": "Gruppepraksisser og klinikker.",
+    "endTitle1": "Brug din tid på terapi,",
+    "endTitle2": "ikke papirarbejde.",
+    "endNote": "Gratis at starte · Intet betalingskort",
+    "planFree": "Gratis",
+    "perMonth": "om måneden",
+    "w1When": "Din praksis",
+    "what1": "Det kan Theralink",
+    "w1Title": "Alt samlet ét sted",
+    "w1Body": "Sessionsnotater, behandlingsplaner, videosessioner, din kalender og betaling, der modtages, før en session bookes.",
+    "w2Title": "Se hele ugen, ikke kun timen",
+    "hw3Title": "Se hele ugen, ikke kun timen",
+    "w2Body": "Klienter tjekker ind og laver de øvelser, du sender. Før hver session læser du et kort oplæg, skrevet ud fra det, de har delt.",
+    "w3When": "Dine klienter",
+    "w3Title": "Gratis for dem, nemt at være med",
+    "w3Body": "Importér din liste, eller send ét link. De tilmelder sig på enhver telefon og betaler aldrig for Theralink.",
+    "hw1Title": "Sæt det op på cirka fem minutter",
+    "hw1Body": "Din profil, dit sessionshonorar og dine tider. Intet at installere.",
+    "hw2Title": "Tag dine klienter med",
+    "hw2Body": "Importér din liste fra et regneark, eller send ét link. Klienter tilmelder sig på enhver telefon, og det koster dem ingenting.",
+    "hw3Body": "Klienter tjekker ind og laver de øvelser, du sender. Theralink minder dem om det, så du ikke behøver at rykke.",
+    "hw4Title": "Læs ét oplæg før hver session",
+    "hw4Body": "Sikkerhed først, hvad der skal tages med fra tidligere sessioner, hvad der har ændret sig, hvad klienten vil tage op, og hvor planen står.",
+    "hw5Title": "Hold sessionen ét sted",
+    "hw5Body": "Video, noter ved siden af opkaldet, behandlingsplanen og målene. Intet skift mellem fem værktøjer.",
+    "hw6Title": "Få betaling, før I mødes",
+    "hw6Body": "Klienter betaler, når de booker, og pengene går til din egen konto. Færre udeblivelser, ingen fakturaer at rykke for.",
+    "planFreeBody": "Op til 3 klienter med alle funktioner. Intet betalingskort nødvendigt.",
+    "planStarter": "Starter",
+    "planStarterBody": "Op til 10 klienter.",
+    "planPro": "Pro",
+    "planProBody": "Ubegrænset antal klienter.",
+    "eyebrow": "Praksissoftware til terapeuter",
+    "subtitleClear": "Theralink er stedet, hvor du driver din praksis og holder forbindelsen til klienterne mellem sessionerne: noter, planer, videosessioner og betalinger samlet ét sted, med et kort oplæg om hver klient, før I mødes.",
+    "what2": "gør for dig.",
+    "whatLead": "Ét system til arbejdet omkring terapien og en gratis app til dine klienter, der viser dig ugen mellem sessionerne.",
+    "whatNote": "Gratis for op til tre klienter. Kliniske beslutninger ligger altid hos dig.",
+    "hwTitle1": "Fra tilmelding",
+    "hwTitle2": "til en forberedt session.",
+    "hwLead": "Sådan ser det ud at bruge Theralink, fra din første dag til minutterne før en klient ankommer.",
+    "priceTitle1": "Enkle priser.",
+    "priceTitle2": "Gratis for dine klienter.",
+    "priceClientsTitle": "Theralink er gratis for klienter",
+    "priceClientsBody": "Dine klienter betaler aldrig for at tilslutte sig dig, tjekke ind, lave de øvelser, du sender, eller skrive til dig, og du bliver aldrig opkrævet for det, de bruger. Dit abonnement er den eneste udgift.",
+    "priceLink": "Se alt i hvert abonnement"
   }
 }

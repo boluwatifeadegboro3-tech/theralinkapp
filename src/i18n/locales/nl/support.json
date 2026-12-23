@@ -34,7 +34,8 @@
     "timeoutDesc": "Nog geen reactie. Probeer het opnieuw.",
     "retryHint": "Dat bericht is niet verzonden. Probeer het opnieuw.",
     "connectionIssue": "Verbindingsprobleem",
-    "deleteError": "Fout bij het verwijderen van het gesprek"
+    "deleteError": "Fout bij het verwijderen van het gesprek",
+    "upgradePlus": "Je gratis antwoorden beginnen morgen weer, of neem Thera Plus voor tot 1.000 per dag."
   },
   "suggestions": {
     "title": "Voorgestelde onderwerpen",
@@ -49,7 +50,7 @@
   },
   "disclaimer": {
     "title": "AI Ondersteuning Disclaimer",
-    "text": "Thera biedt ondersteunende gesprekken maar is geen vervanging voor professionele geestelijke gezondheidszorg. Als je in crisis bent, neem dan contact op met een professional in de geestelijke gezondheidszorg of hulpdiensten."
+    "text": "Thera biedt ondersteunende gesprekken, maar vervangt geen professionele geestelijke gezondheidszorg. Ben je in crisis, neem dan contact op met een zorgverlener in de geestelijke gezondheidszorg of met de hulpdiensten."
   },
   "feedback": {
     "helpful": "Was dit nuttig?",
@@ -106,7 +107,7 @@
         "description": "Ondersteuning via tekstberichten, als praten te veel voelt."
       },
       "nhs111": {
-        "description": "Urgente medische en psychische hulp die niet levensbedreigend is."
+        "description": "Dringende hulp die niet levensbedreigend is. Kies bij het bellen de optie voor geestelijke gezondheid."
       }
     }
   },
@@ -230,11 +231,19 @@
         "Er is iets veranderd",
         "Liever opnieuw beginnen"
       ]
-    }
+    },
+    "pausedMoment": "Je stapte uit {{title}} bij \"{{step}}\". Wat is er aan de hand? Je plek is bewaard, dus we kunnen terug wanneer je er klaar voor bent.",
+    "pausedMomentWithRef": "Je stapte uit {{title}} bij \"{{step}}\". Tot nu toe deelde je: \"{{ref}}\". Wat is er aan de hand? Je plek is bewaard, dus we kunnen terug wanneer je er klaar voor bent.",
+    "pausedMomentChips": [
+      "Het voelt als veel",
+      "Ik wil het uitleggen",
+      "Weet niet hoe ik moet antwoorden"
+    ],
+    "pickUp": "Je deelde: \"{{text}}\". We kunnen daar meteen verdergaan, je hoeft het niet te herhalen."
   },
   "checkInPrime": {
-    "withTopic": "Ik ben hier bij je. Ik weet al wat je hebt gedeeld over {{topic}}, dus je hoeft niets dubbel uit te leggen. Zeg zo veel of zo weinig als je wilt — ik luister.",
-    "noTopic": "Ik ben hier bij je. Ik weet al wat je hebt gedeeld, dus je hoeft niets dubbel uit te leggen. Zeg zo veel of zo weinig als je wilt — ik luister.",
+    "withTopic": "Dank je voor je check-in. Ik kan die zien, dus we kunnen daar verdergaan. Waar wil je nu het liefst over praten?",
+    "noTopic": "Dank je voor je check-in. Ik kan die zien, dus we kunnen daar verdergaan. Waar wil je nu het liefst over praten?",
     "chips": [
       "Er zit meer achter",
       "Ik moet gewoon even mijn hart luchten",
@@ -252,7 +261,11 @@
     },
     "transcribing": "Transcriberen...",
     "listeningSpeakNow": "Luistert... spreek nu",
-    "aiDisclaimer": "Theralink kan fouten maken. Geen vervanging voor professionele zorg."
+    "aiDisclaimer": "Theralink kan fouten maken. Geen vervanging voor professionele zorg.",
+    "messageLabel": "Bericht",
+    "stopVoice": "Spraakinvoer stoppen",
+    "startVoice": "Spreek in plaats van typen",
+    "send": "Bericht versturen"
   },
   "chatContainer": {
     "brandName": "Thera",
@@ -267,7 +280,7 @@
     },
     "crisisDialog": {
       "title": "Jouw veiligheid staat voorop",
-      "description": "Het klinkt alsof je iets serieus doormaakt. Thera is niet uitgerust voor crisisondersteuning. zoek alsjeblieft direct professionele hulp.",
+      "description": "Het klinkt alsof je misschien iets ernstigs doormaakt. Thera kan niet helpen in een crisis.",
       "resourcesLabel": "Crisishulp:",
       "samaritans": "🇬🇧 Samaritans: 116 123 (gratis, 24/7)",
       "shout": "Shout: sms HELLO naar 85258",
@@ -280,12 +293,55 @@
     "newChatLabel": "Nieuwe chat",
     "historyLabel": "Geschiedenis",
     "notCrisisNote": "Thera is geen crisisdienst.",
-    "getHelpLink": "Nu hulp krijgen"
+    "getHelpLink": "Nu hulp krijgen",
+    "pausedMoment": "Je plek in {{title}} is bewaard",
+    "backToMoment": "Ga terug",
+    "newChatShort": "Nieuwe chat",
+    "toneShort": "Toon",
+    "pageTitle": "Praat met Thera"
   },
   "crisisWatch": {
-    "body": "Een deel van wat je schreef klinkt heel zwaar. Je hoeft het niet alleen te dragen: iemand kan nu met je praten."
+    "body": "Een deel van wat je schreef klinkt heel zwaar. Je hoeft het niet alleen te dragen: iemand kan nu met je praten.",
+    "title": "Je woorden zijn bewaard"
   },
   "remembered": {
-    "ask": "Hoe ging het?"
+    "ask": "Hoe ging het?",
+    "today": "Vandaag",
+    "todayPlain": "live",
+    "yesterday": "Gisteren",
+    "intro": "{{day}} deed je een Moment. Je plande een volgende stap:",
+    "did": "Ik heb het gedaan",
+    "notYet": "Nog niet",
+    "else": "Ik heb iets anders aan mijn hoofd",
+    "message": "Over mijn Moment \"{{title}}\" van {{day}}: mijn volgende stap was \"{{step}}\". {{reply}}",
+    "note": "Thera onthoudt je Momenten een week lang.",
+    "change": "Wijzig in Instellingen",
+    "helpedBefore": "Hielp je eerder · Open het",
+    "yesterdayPlain": "gisteren",
+    "onDay": "Op {{day}}"
+  },
+  "theraDown": {
+    "write": "Schrijf het van je af",
+    "moments": "Momenten",
+    "title": "Thera kan nu niet antwoorden",
+    "body": "Dit is een probleem aan onze kant, niet iets wat jij deed. Je bericht staat nog in het vak hieronder. Deze werken zonder Thera:",
+    "therapist": "Bericht aan mijn therapeut",
+    "help": "Krijg nu hulp"
+  },
+  "modes": {
+    "question": "Hoe wil je dat ik help?",
+    "listen": "Alleen luisteren",
+    "listenHint": "Ik luister naar je. Geen advies tenzij je erom vraagt.",
+    "sort": "Help me het uit te zoeken",
+    "sortHint": "We ontwarren het en vinden één volgende stap.",
+    "calm": "Kalmeer me",
+    "calmHint": "Ik begeleid je stap voor stap door een korte reset.",
+    "optional": "Optioneel. Je kunt ook gewoon beginnen met typen."
+  },
+  "theraPlus": {
+    "onTitle": "Thera Plus staat aan",
+    "onBody": "Je kunt nu tot 1.000 antwoorden van Thera per dag krijgen. Het kan een minuut duren voor het start. Bekijk je plan in Instellingen.",
+    "cancelledTitle": "Er is niets betaald",
+    "cancelledBody": "Je kunt Thera Plus altijd nemen via Instellingen."
   }
 }

@@ -95,7 +95,12 @@
       "social": "Άνθρωποι"
     },
     "noMatch": "Καμία δεξιότητα δεν ταιριάζει ακόμη.",
-    "clearSearch": "Καθαρισμός αναζήτησης"
+    "clearSearch": "Καθαρισμός αναζήτησης",
+    "start": "Έναρξη",
+    "progressOf": "{{count}} από {{total}}",
+    "minutes": "{{count}} λεπτό",
+    "learned": "Αποκτήθηκε",
+    "practiseToday": "Εξασκηθείτε σήμερα"
   },
   "toasts": {
     "practiceLoggedTitle": "Η εξάσκηση καταγράφηκε!",

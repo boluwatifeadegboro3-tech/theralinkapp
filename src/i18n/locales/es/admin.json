@@ -95,7 +95,9 @@
   "adminHeader": {
     "brand": "Theralink",
     "roleLabel": "Admin",
-    "dashboard": "Panel"
+    "dashboard": "Panel",
+    "refreshAriaLabel": "Actualizar",
+    "back": "Atrás"
   },
   "statsGrid": {
     "totalUsers": "Usuarios Totales",
@@ -127,7 +129,13 @@
     "activeFlag": "Alerta Activa",
     "user": "Usuario",
     "resolve": "Resolver",
-    "noFlags": "No se encontraron alertas de riesgo."
+    "noFlags": "No se encontraron alertas de riesgo.",
+    "countsOnlyDescription": "Solo cifras. Ninguna persona vigila Theralink, así que aquí no se listan los avisos uno por uno. Un terapeuta conectado ve los avisos de sus propios clientes.",
+    "last7Days": "Últimos 7 días",
+    "last30Days": "Últimos 30 días",
+    "bySourceCaption": "Avisos de los últimos 30 días según su origen",
+    "source": "Origen",
+    "count": "Cantidad"
   },
   "userCard": {
     "noNickname": "Sin apodo",
@@ -183,7 +191,13 @@
     "toastUserSuspended_one": "Usuario suspendido por {{count}} día",
     "toastUserSuspended_other": "Usuario suspendido por {{count}} días",
     "toastModerationCleared": "Moderación eliminada",
-    "caseloadActiveClients": "Clientes activos"
+    "caseloadActiveClients": "Clientes activos",
+    "roleSelectAriaLabel": "Rol",
+    "viewCaseload": "Ver cartera de clientes",
+    "caseloadLoading": "Cargando resumen de la cartera...",
+    "caseloadOpenRiskFlags": "Avisos de riesgo abiertos",
+    "caseloadQuiet7d": "Sin actividad 7+ días",
+    "caseloadQuiet14d": "Sin actividad 14+ días"
   },
   "applicationFullDetail": {
     "preparingLinks": "Preparando enlaces seguros…",
@@ -295,7 +309,15 @@
     "heading": "Comentarios de Usuarios ({{count}})",
     "noFeedback": "Aún no hay comentarios enviados.",
     "from": "De: {{email}}",
-    "page": "Página: {{url}}"
+    "page": "Página: {{url}}",
+    "typeHelpfulness": "Utilidad",
+    "typeProgramme": "Comentarios sobre programas",
+    "typeTool": "Comentarios sobre herramientas",
+    "typeNote": "Nota de mejora",
+    "typeMoment": "Comentarios sobre Momentos",
+    "typeCheckin": "Comentarios sobre check-ins",
+    "typeFocus": "Comentarios sobre acciones",
+    "typeWeekly": "Comentarios semanales"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Reintentar",
@@ -314,7 +336,9 @@
     "outOf100Finished": "De cada 100, este número terminó",
     "stepByStep": "Abandono paso a paso",
     "activityHeading": "Actividad día a día",
-    "activityDescription": "Cuántas acciones de registro ocurrieron cada día en esta ventana."
+    "activityDescription": "Cuántas acciones de registro ocurrieron cada día en esta ventana.",
+    "refreshAriaLabel": "Actualizar",
+    "dateRangeAriaLabel": "Intervalo de fechas"
   },
   "profileChangesTab": {
     "emptyValue": "—",
@@ -381,7 +405,8 @@
     "topCampaigns": "Campañas principales",
     "utmCampaign": "utm_campaign",
     "signUps": "Registros",
-    "advancedToggle": "Avanzado (detalle clínico y de participación)"
+    "advancedToggle": "Avanzado (detalle clínico y de participación)",
+    "dateRangeAriaLabel": "Intervalo de fechas"
   },
   "userGrowthChart": {
     "chartLabelNewUsers": "Usuarios Nuevos",
@@ -703,7 +728,12 @@
     "toastSessionApprovedTitle": "Sesión aprobada",
     "toastSessionApprovedDescription": "La sesión ha sido aprobada para el pago.",
     "toastSessionRejectedTitle": "Sesión rechazada",
-    "toastPayoutMarkedPaidTitle": "Pago marcado como completado"
+    "toastPayoutMarkedPaidTitle": "Pago marcado como completado",
+    "pauseAssignmentAria": "Pausar la asignación",
+    "resumeAssignmentAria": "Reanudar la asignación",
+    "terminateAssignmentAria": "Finalizar la asignación",
+    "approveSessionAria": "Aprobar la sesión",
+    "rejectSessionAria": "Rechazar la sesión"
   },
   "therapistApplications": {
     "error": "Error",
@@ -1084,7 +1114,46 @@
     "intake": "Flujo de admisión de clientes",
     "nav": {
       "profileChanges": "Cambios de perfil",
-      "supportTickets": "Tickets de soporte"
-    }
+      "supportTickets": "Tickets de soporte",
+      "today": "Hoy",
+      "overview": "Resumen",
+      "growth": "Crecimiento",
+      "funnel": "Embudo de registro",
+      "whoUses": "Quién lo usa",
+      "people": "Personas",
+      "users": "Usuarios",
+      "applications": "Solicitudes",
+      "verifications": "Verificaciones",
+      "pilot": "Acceso piloto",
+      "waitlist": "Lista de espera",
+      "earlyAccess": "Acceso anticipado",
+      "safety": "Seguridad y soporte",
+      "riskFlags": "Avisos de riesgo",
+      "feedback": "Comentarios",
+      "errors": "Errores",
+      "moderators": "Moderadores",
+      "content": "Contenido",
+      "circles": "Círculos",
+      "tracks": "Guías",
+      "agendas": "Agendas",
+      "listings": "Fichas",
+      "system": "Sistema",
+      "featureSwitches": "Interruptores de funciones",
+      "access": "Acceso e invitaciones",
+      "settings": "Contenido y ajustes"
+    },
+    "menuLabel": "Secciones de administración",
+    "todayTitle": "Hoy",
+    "needsYou": "Requiere tu atención",
+    "comingBack": "¿La gente está volviendo?",
+    "needs": {
+      "applications": "Solicitudes por revisar",
+      "verification": "Licencias por verificar",
+      "supportTickets": "Tickets de soporte abiertos",
+      "flags": "Avisos de riesgo abiertos",
+      "errors": "Errores nuevos hoy",
+      "feedback": "Comentarios esta semana"
+    },
+    "allTime": "Totales históricos"
   }
 }

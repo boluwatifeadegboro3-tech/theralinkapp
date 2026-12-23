@@ -1,4 +1,5 @@
 import { forwardRef, type MouseEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
 /** The page's own content, whichever way that page marks it. */
 function findMainContent(): HTMLElement | null {
@@ -12,6 +13,7 @@ function findMainContent(): HTMLElement | null {
  * Most pages have no #main-content id, so the target is looked up on use.
  */
 export const SkipLink = forwardRef<HTMLAnchorElement>(function SkipLink(_props, ref) {
+  const { t } = useTranslation('common');
   const skip = (event: MouseEvent<HTMLAnchorElement>) => {
     const target = findMainContent();
     if (!target) return;
@@ -22,7 +24,7 @@ export const SkipLink = forwardRef<HTMLAnchorElement>(function SkipLink(_props, 
   };
   return (
     <a ref={ref} href="#route-content" onClick={skip} className="skip-link">
-      Skip to main content
+      {t('skipToContent', 'Skip to main content')}
     </a>
   );
 });

@@ -120,7 +120,20 @@
   "founder": {
     "title": "Mengapa saya membangun Theralink",
     "text": "Saya membangun Theralink setelah melihat betapa banyaknya pekerjaan terapeutik yang terjadi di luar ruang terapi. Tujuan saya sederhana: membantu terapis mendukung klien di antara sesi tanpa menambah beban kerja.",
-    "attribution": "Sam Tife, Pendiri"
+    "attribution": "Sam Tife, Pendiri",
+    "thisWeek": "Minggu ini",
+    "failed": "Angka minggu ini tidak dapat dimuat. Coba segarkan.",
+    "refunds": "{{count}} dikembalikan dananya",
+    "sessionsPaid": "{{count}} sesi berbayar",
+    "newClients": "Klien baru",
+    "newTherapists": "Terapis baru",
+    "active": "Orang aktif",
+    "connections": "Koneksi terjalin",
+    "sessions": "Sesi dipesan",
+    "paid": "Dibayar lewat Theralink",
+    "failedPayments": "{{count}} pembayaran kartu dimulai lebih dari sehari lalu dan tidak pernah dibayar.",
+    "justHappened": "Baru saja terjadi",
+    "quiet": "Belum ada yang baru minggu ini."
   },
   "emailCapture": {
     "placeholder": "Alamat email Anda",
@@ -154,7 +167,7 @@
     },
     "q6": {
       "question": "Apakah Theralink adalah layanan krisis?",
-      "answer": "Tidak. Theralink mendukung klien di antara sesi tetapi bukan pengganti terapi atau perawatan darurat. Jika Anda atau klien Anda dalam keadaan krisis, silakan gunakan <help>sumber daya darurat setempat</help>."
+      "answer": "Tidak. Theralink mendukung klien di antara sesi tetapi bukan pengganti terapi atau perawatan darurat, dan tidak ada yang memantau apa yang ditulis klien. Jika klien yang terhubung menggunakan bahasa krisis, Anda mendapat pemberitahuan, tetapi itu bukan peringatan waktu nyata. Jika Anda atau klien sedang dalam krisis, silakan gunakan <help>sumber daya darurat setempat</help>."
     },
     "client": {
       "subheading": "Semua yang mungkin ingin kamu tanyakan sebelum memulai.",
@@ -164,19 +177,19 @@
       },
       "q2": {
         "question": "Apakah benar-benar gratis?",
-        "answer": "Ya. Theralink gratis untuk kamu gunakan — terapis yang membayar untuk platform ini, bukan klien."
+        "answer": "Ya. Semua di Theralink gratis, dengan hingga 100 balasan per hari dari Thera, pendamping AI kami. Jika Anda ingin lebih, Thera Plus bersifat opsional dan memberikan hingga 1.000 balasan per hari seharga £4.99 per bulan. Terapis mungkin mengenakan biaya untuk sesinya."
       },
       "q3": {
         "question": "Apakah informasi saya privat?",
-        "answer": "Check-in dan entri jurnal kamu dienkripsi dan bersifat privat secara default. Kamu memilih apa, jika ada, yang ingin dibagikan dengan terapis yang terhubung. Baca <privacy>kebijakan privasi</privacy> lengkap kami untuk detailnya."
+        "answer": "Check-in dan entri jurnal Anda terenkripsi. Jika Anda menghubungkan terapis, ia melihat aktivitas Anda, dan Anda bisa mematikan apa pun yang ingin Anda jaga tetap privat. Baca <privacy>kebijakan privasi</privacy> lengkap kami untuk detailnya."
       },
       "q4": {
         "question": "Bisakah saya terhubung dengan terapis saya sendiri?",
-        "answer": "Jika terapismu menggunakan Theralink, kamu bisa menghubungkan akun kalian agar mereka bisa melihat apa yang kamu pilih untuk dibagikan. Jika tidak, kamu tetap bisa menggunakan Theralink sepenuhnya sendiri."
+        "answer": "Jika terapis Anda memakai Theralink, Anda bisa menghubungkan akun agar ia melihat check-in, tulisan, dan latihan Anda. Anda bisa mematikan apa pun yang ingin Anda jaga tetap privat. Jika tidak, Anda tetap bisa memakai Theralink sepenuhnya sendiri."
       },
       "q5": {
         "question": "Bagaimana jika saya perlu berbicara dengan seseorang sekarang juga?",
-        "answer": "Theralink bukan layanan krisis. Jika kamu atau orang lain dalam bahaya langsung, silakan gunakan <help>sumber daya darurat lokal</help> — Theralink dapat membantumu menemukannya untuk negaramu."
+        "answer": "Theralink bukan layanan krisis, dan tidak ada yang memantaunya. Jika Anda atau orang lain dalam bahaya langsung, silakan gunakan <help>sumber daya darurat setempat</help>. Theralink dapat membantu Anda menemukannya untuk negara Anda."
       },
       "q6": {
         "question": "Bisakah saya menghapus data saya?",
@@ -395,20 +408,20 @@
     "quote": "“Jika Anda punya terapis, Anda bisa menghubungkannya. Jika tidak, tidak apa-apa juga.”",
     "bullets": {
       "daysStopBlurring": {
-        "title": "Hari-hari berhenti terasa sama semua",
-        "body": "check-in privat saat sesuatu muncul, sehingga Anda dapat melihat apa yang sebenarnya terjadi."
+        "title": "Alat praktis untuk momen nyata",
+        "body": "latihan terpandu yang diambil dari CBT, ACT, dan DBT untuk kecemasan, kewalahan, suasana hati yang murung, dan stres."
       },
       "noticePatterns": {
-        "title": "Anda mulai menyadari pola Anda sendiri",
-        "body": "apa yang membuat hari-hari sulit menjadi lebih sulit, dan apa yang sebenarnya, dengan tenang, membantu."
+        "title": "Program terpandu dan sumber bacaan",
+        "body": "jalur dan bacaan terstruktur yang membangun keterampilan selangkah demi selangkah, sesuai kecepatan Anda."
       },
       "hardMomentsSomewhere": {
         "title": "Momen sulit punya tempat untuk dituju",
         "body": "reset terpandu kecil untuk kalut, kewalahan, marah, duka, mati rasa, atau butuh membumi."
       },
       "notAlone": {
-        "title": "Anda tidak menjalani ini sendirian",
-        "body": "Thera mengingat apa yang telah Anda ceritakan, sehingga Anda tidak pernah harus menjelaskan ulang atau memulai dari nol."
+        "title": "Dukungan profesional saat Anda menginginkannya",
+        "body": "temukan terapis, atau hubungkan terapis yang sudah Anda temui, agar perawatan berlanjut di antara sesi."
       },
       "startToFeelBetter": {
         "title": "Anda mulai merasa lebih baik",
@@ -462,16 +475,49 @@
       "terms": "Ketentuan Penggunaan"
     },
     "questionsPrefix": "Pertanyaan tentang privasi atau keamanan? Kirim email ke",
-    "disclaimer": "Halaman ini dikelola oleh tim Theralink untuk menjawab pertanyaan umum tentang keamanan dan privasi platform. Halaman ini menjelaskan praktik kami sendiri dan bukan merupakan sertifikasi atau audit independen."
+    "disclaimer": "Halaman ini dikelola oleh tim Theralink untuk menjawab pertanyaan umum tentang keamanan dan privasi platform. Halaman ini menjelaskan praktik kami sendiri dan bukan merupakan sertifikasi atau audit independen.",
+    "emailUs": "Kirimi kami email",
+    "promises": {
+      "encrypted": "Terenkripsi, saat dikirim maupun disimpan",
+      "noTraining": "Tidak pernah dipakai untuk melatih AI",
+      "youChoose": "Anda memilih siapa yang melihatnya",
+      "delete": "Hapus kapan saja"
+    },
+    "learn": {
+      "security": {
+        "title": "Keamanan dan privasi",
+        "body": "Cara data Anda dilindungi."
+      },
+      "clinical": {
+        "title": "Bukti klinis",
+        "body": "Riset di balik alat-alatnya."
+      },
+      "ai": {
+        "title": "Cara AI digunakan",
+        "body": "Apa yang dilakukannya, dan tidak pernah dilakukannya."
+      },
+      "compliance": {
+        "title": "Privasi dan kepatuhan",
+        "body": "Detail GDPR dan per wilayah."
+      }
+    },
+    "kicker": "Pusat Kepercayaan",
+    "title1": "Privasi Anda,",
+    "title2": "dalam bahasa sederhana.",
+    "subtitle": "Cara kami menjaga keamanan hal-hal paling pribadi yang Anda bagikan.",
+    "learnTitle": "Pelajari lebih lanjut",
+    "docsTitle": "Dokumen",
+    "askTitle": "Ada pertanyaan tentang data Anda?",
+    "askBody": "Kirimi kami email dan kami akan membalas."
   },
   "editorialHero": {
     "sectionHeading": "Sistem operasi untuk layanan kesehatan mental modern",
     "audienceAriaLabel": "Pilih audiens. ketuk salah satu tab untuk beralih",
     "audienceTherapist": "Saya terapis",
     "audienceClient": "Saya ingin meningkatkan kesejahteraan saya",
-    "headlineClient": "Pahami <1>kesejahteraan</1> mental Anda.",
+    "headlineClient": "Dukungan kesejahteraan mental, <1>selalu dalam jangkauan</1>.",
     "headlineTherapist": "<1>Dukung</1> klien Anda. <2>Sederhanakan</2> praktik Anda. <3>Perluas</3> jangkauan Anda.",
-    "sublineClient": "Lacak perasaan Anda, pahami apa yang memengaruhi kesejahteraan Anda, dan ambil langkah-langkah berarti untuk merasa lebih baik.",
+    "sublineClient": "Alat terapi praktis, program terpandu, sumber bantuan mandiri, dan akses ke dukungan profesional, terhubung dalam satu tempat privat.",
     "sublineTherapist": "Tetap terhubung dengan klien Anda di antara sesi, kurangi pekerjaan administratif, dan permudah klien baru menemukan Anda.",
     "ctaTherapist": "Buat akun terapis Anda →",
     "ctaClient": "Mulai perjalanan kesejahteraan saya →",
@@ -479,7 +525,9 @@
     "signInToAccount": "Masuk ke akun Anda",
     "trustPrivate": "Privat dan aman",
     "trustFree": "Gratis, tanpa kartu kredit",
-    "trustAvailable": "Tersedia di seluruh dunia"
+    "trustAvailable": "Tersedia di seluruh dunia",
+    "chooseOne": "Pilih satu untuk memulai",
+    "audienceOrganisation": "Untuk organisasi"
   },
   "organisationsPage": {
     "metaTitle": "Theralink untuk organisasi",
@@ -542,7 +590,53 @@
     "finalHeading": "Bawa Theralink ke organisasi Anda",
     "finalBody": "Theralink bukan layanan darurat. Anggota selalu ditunjukkan jalur bantuan darurat setempat.",
     "v2": {
-      "step2Title": "Undang orang-orang Anda"
+      "step2Title": "Undang orang-orang Anda",
+      "privacyLabel": "Privasi",
+      "howLabel": "Cara kerjanya",
+      "priceLabel": "Harga",
+      "privacyLink": "Ikhtisar keamanan dan privasi",
+      "ctaJoin": "Saya punya kode undangan",
+      "whoUniversities": "Universitas",
+      "whoWorkplaces": "Tempat kerja",
+      "whoPublic": "NHS dan sektor publik",
+      "getMomentTitle": "Bantuan saat itu juga",
+      "getMomentBody": "Langkah terpandu untuk menit-menit tersulit.",
+      "getTrendsTitle": "Tren tim",
+      "getTrendsBody": "Hanya total. Kelompok kecil disembunyikan.",
+      "getCareTitle": "Perawatan nyata",
+      "getCareBody": "Jalan menuju terapis berlisensi.",
+      "getSeatsTitle": "Kursi yang mudah",
+      "getSeatsBody": "Undang dengan kode. Tambah kursi kapan saja.",
+      "step1Title": "Siapkan",
+      "step1Body": "Nama, jenis, dan kursi. Sekitar 2 menit.",
+      "step2Body": "Bagikan satu kode. Setiap orang bergabung secara privat.",
+      "step3Title": "Lihat apa yang membantu",
+      "step3Body": "Tren tim setiap minggu, tidak pernah entri perorangan.",
+      "privacy1": "Pimpinan hanya melihat total, tidak pernah entri",
+      "privacy2": "Terenkripsi. Tidak pernah dipakai untuk melatih AI.",
+      "privacy3": "Perjanjian pemrosesan data dan DPIA tersedia",
+      "navLabel": "Utama",
+      "signIn": "Masuk",
+      "headingA": "Dukungan kesejahteraan yang benar-benar",
+      "headingB": "akan dipakai orang-orang Anda.",
+      "trust": "Siap dalam hitungan menit · Mulai £99 per bulan · Batalkan kapan saja",
+      "whoTitle": "Dibuat untuk",
+      "whoAccent": "komunitas Anda",
+      "getLabel": "Yang Anda dapatkan",
+      "getTitle": "Semuanya dalam",
+      "getAccent": "satu tempat privat",
+      "howTitle": "Aktif",
+      "howAccent": "hari ini",
+      "priceUnit": "per bulan untuk 10 orang",
+      "priceMore": "Hingga 250 orang mulai £5.20 per orang. Tim lebih besar £5.50 per orang.",
+      "seePlans": "Lihat semua paket",
+      "privacyTitle": "Kesejahteraan mereka tetap",
+      "privacyAccent": "milik mereka.",
+      "finalA": "Hadirkan Theralink di",
+      "finalB": "organisasi Anda",
+      "notEmergency": "Theralink bukan layanan darurat. Anggota selalu melihat saluran krisis setempat.",
+      "sub": "Bantuan cepat untuk saat sulit, alat harian, dan jalan menuju perawatan nyata. Anda melihat tren tim, tidak pernah entri siapa pun.",
+      "whoLabel": "Untuk siapa"
     }
   },
   "photoShowcase": {
@@ -589,9 +683,136 @@
     "forTherapists": "Saya terapis",
     "forOrganisations": "Untuk organisasi",
     "orgsTitle": "Untuk organisasi",
-    "endTitle": "Anda tidak perlu"
+    "endTitle": "Anda tidak perlu",
+    "therapistsTitle": "Untuk terapis",
+    "howItWorks": "Cara kerjanya",
+    "p1": "Terenkripsi. Tidak pernah dipakai untuk melatih AI.",
+    "tileAnxiety": "Kecemasan",
+    "tileSleep": "Tidur",
+    "tileLowMood": "Suasana hati murung",
+    "tileStress": "Stres",
+    "p2": "Anda memilih siapa yang melihatnya.",
+    "p3": "Hapus kapan saja.",
+    "forMe": "Untuk saya",
+    "chooseOne": "Pilih satu untuk memulai",
+    "title1": "Dukungan kesejahteraan mental,",
+    "title2": "selalu dalam jangkauan.",
+    "subtitle": "Untuk pikiran berputar jam 2 pagi, rasa waswas di hari Minggu, dan hari-hari yang sulit Anda jelaskan. Bantuan dalam dua menit, dan keterampilan yang tetap bersama Anda.",
+    "startFree": "Mulai gratis",
+    "mind1": "Apa pun yang Anda",
+    "mind2": "tanggung.",
+    "crisisLead": "Butuh bantuan sekarang?",
+    "crisisLink": "Dapatkan dukungan krisis",
+    "private1": "Pikiran Anda milik Anda.",
+    "private2": "Titik.",
+    "protect": "Cara kami melindungi Anda",
+    "therapistsBody": "Lihat keadaan klien di antara sesi.",
+    "orgsBody": "Dukungan nyata untuk staf dan pelajar.",
+    "seeMore": "Lihat lainnya",
+    "endTitle2": "menanggungnya sendirian.",
+    "w1Short": "Langkah praktis untuk panik, pikiran yang berputar, amarah, atau malam tanpa tidur.",
+    "w2Short": "Check-in 30 detik dan satu langkah yang disusun sesuai hal yang ingin Anda dapatkan bantuannya.",
+    "w3Short": "Mereka mengirim latihan dan hanya melihat apa yang Anda pilih untuk dibagikan.",
+    "freeSmall": "Tanpa kartu. Tanpa iklan.",
+    "hw4BodyCbt": "Thera adalah pendamping AI yang tahu apa yang Anda pilih. Ia membantu Anda memikirkan apa yang akan dikatakan, apa yang dilakukan berikutnya, dan latihan CBT, ACT, atau DBT mana yang cocok.",
+    "endFree": "Gratis untuk Anda. Bukan uji coba.",
+    "whatLeadSteps": "Langkah nyata dalam hidup yang membantu Anda merasa lebih baik, entah itu putus cinta, kecemasan, stres, atau apa pun yang sedang Anda alami. Gunakan sendiri, atau bersama terapi.",
+    "w1When": "Saat momen sulit",
+    "w1Title": "Bantuan yang butuh dua menit",
+    "w2When": "Sehari-hari",
+    "w2Title": "Satu langkah kecil, dipilih untuk hari ini",
+    "w3When": "Bersama terapis Anda",
+    "w3Title": "Tetap terhubung di antara sesi",
+    "hw1Title": "Ceritakan apa yang sedang terjadi",
+    "hw1Body": "Pilih apa yang sedang Anda hadapi, dari putus cinta hingga burnout, atau tulis dengan kata-kata sendiri. Semua setelahnya disusun berdasarkan itu.",
+    "hw4Title": "Bicarakan dengan Thera",
+    "hw5Title": "Lihat apa yang benar-benar membantu",
+    "hw5Body": "Check-in 30 detik. Dari minggu ke minggu Anda melihat apa yang mengangkat semangat dan apa yang memicu, dengan kata-kata Anda sendiri.",
+    "hw6Title": "Ajak terapis Anda",
+    "hw6Body": "Jika Anda punya terapis, undanglah. Ia melihat apa yang Anda pilih untuk dibagikan, mengirimi Anda latihan, dan memulai setiap sesi dari keadaan Anda yang sebenarnya.",
+    "eyebrow": "Aplikasi kesejahteraan mental yang gratis dan privat",
+    "subtitleClear": "Theralink membantu Anda merawat pikiran: bantuan dua menit saat momen terasa sulit, satu langkah kecil setiap hari, dan cara untuk tetap dekat dengan terapis di antara sesi jika Anda punya.",
+    "what1": "Apa yang Theralink",
+    "what2": "tawarkan.",
+    "hwTitle1": "Dari momen sulit",
+    "hwTitle2": "menuju minggu yang lebih baik.",
+    "hwLead": "Inilah yang terjadi saat Anda menggunakan Theralink, selangkah demi selangkah."
   },
   "therapistLanding": {
-    "trust1": "Privat dan aman"
+    "trust1": "Privat dan aman",
+    "f2Title": "Mudah ditemukan",
+    "f2Body": "Orang yang mencari bantuan dapat menemukan Anda.",
+    "title1": "Ketahui bagaimana minggu mereka,",
+    "title2": "sebelum mereka duduk.",
+    "get1": "Lebih sedikit administrasi,",
+    "get2": "bukan lebih banyak.",
+    "w2When": "Di antara sesi",
+    "trustLink": "Pusat Kepercayaan",
+    "p1": "Terenkripsi. Tidak pernah dipakai untuk melatih AI.",
+    "pc1Title": "Masuk sudah tahu duluan",
+    "pc1Body": "Rangkuman minggu mereka untuk Anda. Tidak perlu mengejar ketertinggalan.",
+    "pc2Title": "Atur sekali saja",
+    "pc2Body": "Kirim latihan. Theralink yang mengingatkan mereka, bukan Anda.",
+    "f1Title": "Satu tempat, bukan lima",
+    "f1Body": "Catatan, sesi, pesan.",
+    "f3Title": "Pengingat dikirimkan atas nama Anda",
+    "f3Body": "Lebih sedikit sesi terlewat.",
+    "f4Title": "Aman secara bawaan",
+    "f4Body": "Terenkripsi. Selaras dengan GDPR.",
+    "p2": "AI merangkum. Ia tidak pernah mendiagnosis atau memutuskan.",
+    "p3": "Anda hanya melihat apa yang dipilih klien untuk dibagikan.",
+    "subtitle": "Klien Anda melakukan check-in di antara sesi. Anda mendapat rangkuman dua menit. Tidak ada tambahan yang perlu Anda isi.",
+    "create": "Buat akun gratis",
+    "trust2": "Gratis untuk memulai",
+    "trust3": "Di seluruh dunia",
+    "trustTitle1": "Penilaian Anda.",
+    "trustTitle2": "Pengaman kami.",
+    "selfTitle": "Butuh dukungan untuk diri sendiri?",
+    "selfBody": "Theralink untuk semua orang.",
+    "orgsBody": "Praktik bersama dan klinik.",
+    "endTitle1": "Gunakan waktu Anda untuk terapi,",
+    "endTitle2": "bukan urusan berkas.",
+    "endNote": "Gratis untuk memulai · Tanpa kartu",
+    "planFree": "Gratis",
+    "perMonth": "per bulan",
+    "w1When": "Praktik Anda",
+    "what1": "Apa yang Theralink",
+    "w1Title": "Semuanya di satu tempat",
+    "w1Body": "Catatan sesi, rencana terapi, sesi video, kalender Anda, dan pembayaran yang diterima sebelum sesi dipesan.",
+    "w2Title": "Lihat seluruh minggu, bukan hanya satu jam",
+    "hw3Title": "Lihat seluruh minggu, bukan hanya satu jam",
+    "w2Body": "Klien melakukan check-in dan mengerjakan latihan yang Anda kirim. Sebelum setiap sesi, Anda membaca ringkasan singkat yang ditulis dari apa yang mereka bagikan.",
+    "w3When": "Klien Anda",
+    "w3Title": "Gratis bagi mereka, mudah bergabung",
+    "w3Body": "Impor daftar Anda atau kirim satu tautan. Mereka bergabung lewat ponsel apa saja dan tidak pernah membayar untuk Theralink.",
+    "hw1Title": "Siap dalam sekitar lima menit",
+    "hw1Body": "Profil, biaya sesi, dan jam Anda. Tidak perlu memasang apa pun.",
+    "hw2Title": "Ajak klien Anda bersama Anda",
+    "hw2Body": "Impor daftar dari lembar sebar atau kirim satu tautan. Klien bergabung lewat ponsel apa saja tanpa biaya.",
+    "hw3Body": "Klien melakukan check-in dan mengerjakan latihan yang Anda kirim. Theralink mengingatkan mereka, jadi Anda tidak perlu mengejar.",
+    "hw4Title": "Baca satu ringkasan sebelum setiap sesi",
+    "hw4Body": "Keselamatan dulu, apa yang perlu dilanjutkan dari sesi sebelumnya, apa yang berubah, apa yang ingin mereka bawa, dan posisi rencana saat ini.",
+    "hw5Title": "Jalankan sesi di satu tempat",
+    "hw5Body": "Video, catatan di samping panggilan, rencana terapi dan tujuan. Tidak perlu berpindah antara lima alat.",
+    "hw6Title": "Dibayar sebelum bertemu",
+    "hw6Body": "Klien membayar saat memesan dan uangnya masuk ke akun Anda sendiri. Lebih sedikit yang tidak hadir, tidak ada faktur yang perlu dikejar.",
+    "planFreeBody": "Hingga 3 klien, dengan semua fitur. Tanpa kartu.",
+    "planStarter": "Starter",
+    "planStarterBody": "Hingga 10 klien.",
+    "planPro": "Pro",
+    "planProBody": "Klien tak terbatas.",
+    "eyebrow": "Perangkat lunak praktik untuk terapis",
+    "subtitleClear": "Theralink adalah tempat Anda menjalankan praktik dan tetap terhubung dengan klien di antara sesi: catatan, rencana, sesi video, dan pembayaran di satu tempat, dengan ringkasan singkat tentang setiap klien sebelum bertemu.",
+    "what2": "lakukan untuk Anda.",
+    "whatLead": "Satu sistem untuk pekerjaan di seputar terapi, dan aplikasi gratis untuk klien Anda yang menunjukkan minggu di antara sesi.",
+    "whatNote": "Gratis hingga tiga klien. Keputusan klinis selalu ada di tangan Anda.",
+    "hwTitle1": "Dari pendaftaran",
+    "hwTitle2": "hingga sesi yang siap.",
+    "hwLead": "Gambaran penggunaan Theralink, dari hari pertama hingga menit-menit sebelum klien datang.",
+    "priceTitle1": "Harga sederhana.",
+    "priceTitle2": "Gratis untuk klien Anda.",
+    "priceClientsTitle": "Theralink gratis untuk klien",
+    "priceClientsBody": "Klien Anda tidak pernah membayar untuk bergabung dengan Anda, check-in, mengerjakan latihan yang Anda kirim, atau mengirim pesan kepada Anda, dan Anda tidak pernah ditagih atas apa yang mereka pakai. Paket Anda adalah satu-satunya biaya.",
+    "priceLink": "Lihat semua isi tiap paket"
   }
 }

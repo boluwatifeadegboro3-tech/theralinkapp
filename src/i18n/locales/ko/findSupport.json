@@ -48,6 +48,9 @@
         "psychologyTodayWorldwide": "영국, 미국, 캐나다, 호주, 아일랜드 등 지역 선택기.",
         "findAHelpline": "130개국 이상의 무료 기밀 지원 핫라인."
       }
-    }
+    },
+    "compactHeading": "안내 목록: {{place}}",
+    "opensNewTab": "(새 탭에서 열림)",
+    "otherCountries": "다른 국가"
   }
 }

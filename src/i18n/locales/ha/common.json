@@ -18,7 +18,7 @@
     "enterprise": "Kamfani",
     "checkIn": "Rajista",
     "clients": "Abokan Ciniki",
-    "org": "Ƴungiya",
+    "org": "Ƙungiya",
     "moderate": "Kula",
     "back": "Baya",
     "crisis": "Gaggawa",
@@ -30,34 +30,56 @@
     "progress": "Ci Gaba",
     "history": "Tarihi",
     "getHelpNow": "Nemi taimako yanzu",
-    "talkToThera": "Yi Magana Akai"
+    "talkToThera": "Yi Magana Akai",
+    "menu": "Menu",
+    "getSupportNow": "Samu tallafi yanzu",
+    "support": "Tallafi",
+    "more": "Ƙari",
+    "talk": "Yi magana",
+    "writeItOut": "Rubuta shi",
+    "exercises": "Kayan Aiki",
+    "myTherapist": "Mai ba ni shawarwarin kwantar da hankali",
+    "myProgramme": "Shirina",
+    "library": "Laburare",
+    "focusAreas": "Wuraren mayar da hankali",
+    "settings": "Saituna",
+    "group": {
+      "rightNow": "Don yanzu",
+      "progress": "Ci gabanka",
+      "learnOnly": "Koyo",
+      "support": "Tallafin ƙwararru",
+      "personalise": "Daidaita yadda kake so",
+      "account": "Asusu"
+    },
+    "privacy": "Sirri",
+    "therapistConsole": "Shafin aikin mai ba da shawarwarin kwantar da hankali"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "Canza bayanin mai ba da shawarwarin kwantar da hankali",
     "title": "Mai Ba Ni Shawarwarin Kwantar da Hankali",
     "connected": "An Haɗu",
     "invitePending": "Gayyata A Jira",
-    "connectionRequest": "Buƴatar Haɗi na Mai Ba da Shawarwarin Kwantar da Hankali",
+    "connectionRequest": "Buƙatar Haɗi na Mai Ba da Shawarwarin Kwantar da Hankali",
     "wantsToConnect": "{{name}} na son haɗuwa dakai",
     "aTherapist": "Mai ba da shawarwarin kwantar da hankali",
-    "accept": "Karɴa",
-    "decline": "Ƴi",
-    "acceptInvite": "Karɴi Gayyata",
-    "connectionAccepted": "An karɴi haɗin mai ba da shawarwarin kwantar da hankali!",
-    "inviteDeclined": "An ƴi gayyata",
-    "acceptFailedDescription": "An kasa karɴar gayyata.",
-    "declineFailedDescription": "An kasa ƴin gayyata.",
-    "inviteReceived": "An karɴi gayyatar mai ba da shawarwarin kwantar da hankali",
-    "inviteDesc": "{{name}} ya gayyace ka don haɗuwa. Karɴa don fara tafiyar jiyya naka.",
+    "accept": "Karɓa",
+    "decline": "Ƙi",
+    "acceptInvite": "Karɓi Gayyata",
+    "connectionAccepted": "An karɓi haɗin mai ba da shawarwarin kwantar da hankali!",
+    "inviteDeclined": "An ƙi gayyata",
+    "acceptFailedDescription": "An kasa karɓar gayyata.",
+    "declineFailedDescription": "An kasa ƙin gayyata.",
+    "inviteReceived": "An karɓi gayyatar mai ba da shawarwarin kwantar da hankali",
+    "inviteDesc": "{{name}} ya gayyace ka don haɗuwa. Karɓa don fara tafiyar jiyya naka.",
     "viewDashboard": "Duba Dashboard na Mai Ba da Shawarwarin Kwantar da Hankali",
-    "messageBtn": "Aika Saƴo Zuwa Mai Ba da Shawarwarin Kwantar da Hankali",
+    "messageBtn": "Aika Saƙo Zuwa Mai Ba da Shawarwarin Kwantar da Hankali",
     "exercises": "Atisayena",
     "sessions": "Zamuna",
     "noExercises": "Babu atisayen da aka bawa tukuna",
     "noSessions": "Babu zaman bidiyo da aka tsara",
     "backToDashboard": "Koma zuwa Dashboard",
     "noConnection": "Babu Mai Ba da Shawarwarin Kwantar da Hankali Da Aka Haɗa",
-    "noConnectionDesc": "Ba ka da haɗi mai aiki da mai ba da shawarwarin kwantar da hankali. Karɴi gayyata daga dashboard ɴinka.",
+    "noConnectionDesc": "Ba ka da haɗi mai aiki da mai ba da shawarwarin kwantar da hankali. Karɓi gayyata daga dashboard ɓinka.",
     "defaultName": "Mai Ba Ka Shawarwarin Kwantar da Hankali",
     "connectedSince": "An haɗu tun {{date}}",
     "dueDate": "Dole kafin {{date}}",
@@ -65,49 +87,125 @@
     "statusInProgress": "Ana Ci Gaba",
     "statusPending": "A Jira",
     "invitationPending": "Gayyata a jira",
-    "invitationPendingDesc": "Buƴatarka don haɗuwa da {{name}} na jiran amincewarsu. Za ka iya aika saƴo da yin rijistar zamuna a nan da zarar sun karɴa.",
+    "invitationPendingDesc": "Buƙatarka don haɗuwa da {{name}} na jiran amincewarsu. Za ka iya aika saƙo da yin rijistar zamuna a nan da zarar sun karɓa.",
     "myTherapists": "Masu ba ni shawarwarin kwantar da hankali",
     "disconnect": "Katse Haɗi",
     "disconnecting": "Ana katse haɗi…",
     "disconnectConfirmTitle": "Katse haɗi da {{name}}?",
-    "disconnectConfirmDesc": "Ba za ka ƴara raba rajistoci, ayyuka, ko saƴonni da wannan mai ba da shawarwarin kwantar da hankali ba. Za ka iya sake haɗuwa daga baya ta gayyata. Wannan bazai share asusunka ko bayaninka ba.",
-    "keepConnection": "Riƴe haɗi",
+    "disconnectConfirmDesc": "Ba za ka ƙara raba rajistoci, ayyuka, ko saƙonni da wannan mai ba da shawarwarin kwantar da hankali ba. Za ka iya sake haɗuwa daga baya ta gayyata. Wannan bazai share asusunka ko bayaninka ba.",
+    "keepConnection": "Riƙe haɗi",
     "couldNotDisconnect": "Ba a iya katse haɗi ba",
     "disconnected": "An Katse Haɗi",
     "disconnectedDesc": "Ba ka haɗe da wannan mai ba da shawarwarin kwantar da hankali ba kuma.",
-    "yourPendingRequests": "Buƴatunka da ke jira",
+    "yourPendingRequests": "Buƙatunka da ke jira",
     "awaitingTherapist": "Ana jiran mai ba da shawarwarin kwantar da hankali",
     "cancelling": "Ana soke…",
-    "requestCancelled": "An soke buƴata",
-    "couldNotCancelRequest": "Ba a iya soke buƴata ba.",
+    "requestCancelled": "An soke buƙata",
+    "couldNotCancelRequest": "Ba a iya soke buƙata ba.",
     "availability": "Samuwa",
     "start": "Fara",
     "markComplete": "Yiwa Alama An Kammala",
-    "useAvailabilityTab": "Yi amfani da tab na Samuwa don buƴatar zaman.",
-    "selectSlotDesc": "Zaɴi wuri mai samuwa a ƴasa don buƴatar zaman da {{name}}.",
+    "useAvailabilityTab": "Yi amfani da tab na Samuwa don buƙatar zaman.",
+    "selectSlotDesc": "Zaɓi wuri mai samuwa a ƙasa don buƙatar zaman da {{name}}.",
     "noAvailability": "Babu samuwa da aka saita tukuna. Tambayi mai ba ka shawarwarin kwantar da hankali ya sabunta jadawalinsa.",
-    "request": "Buƴata",
-    "requestSession": "Buƴatar Zaman",
+    "request": "Buƙata",
+    "requestSession": "Buƙatar Zaman",
     "proposedTime": "Lokacin da aka shawarta:",
-    "addNotePlaceholder": "Ƴara bayani ga mai ba ka shawarwarin kwantar da hankali (na zaɴi)…",
-    "sendRequest": "Aika Buƴata",
+    "addNotePlaceholder": "Ƙara bayani ga mai ba ka shawarwarin kwantar da hankali (na zaɓi)…",
+    "sendRequest": "Aika Buƙata",
     "completeAssignment": "Kammala Aiki",
-    "completionNotePlaceholder": "Raba duk tunani ko bayani (na zaɴi)…",
+    "completionNotePlaceholder": "Raba duk tunani ko bayani (na zaɓi)…",
     "requestConfirmSoon": "Mai ba ka shawarwarin kwantar da hankali zai tabbatar ba da jimawa.",
     "assignmentCompleted": "An kammala aiki!",
     "couldNotCompleteAssignment": "Ba a iya kammala aiki ba.",
-    "couldNotSubmitRequest": "Ba a iya miƴa buƴata ba.",
+    "couldNotSubmitRequest": "Ba a iya miƙa buƙata ba.",
     "genericError": "Kuskure",
-    "messageTherapist": "Aika saƴo zuwa mai ba ka shawarwarin kwantar da hankali",
-    "requestReschedule": "Buƴatar sake tsara lokaci",
-    "reschedulingSession": "Ana sake tsara zamanka na {{date}}. Zaɴi sabon lokaci a ƴasa.",
+    "messageTherapist": "Aika saƙo zuwa mai ba ka shawarwarin kwantar da hankali",
+    "requestReschedule": "Buƙatar sake tsara lokaci",
+    "reschedulingSession": "Ana sake tsara zamanka na {{date}}. Zaɓi sabon lokaci a ƙasa.",
     "cancelReschedule": "Soke",
     "loadErrorDescription": "Wani abu bai yi daidai ba yayin loda haɗin mai ba ka shawarwarin kwantar da hankali. Don Allah a sake gwadawa.",
     "cancelSession": "Soke zaman",
     "doneHeading": "An Kammala",
     "requestPanel": {
-      "kicker": "Buƴatar zaman"
-    }
+      "kicker": "Buƙatar zaman",
+      "kickerMove": "Canja lokacin zamanka",
+      "title": "Wannan lokacin ya dace?",
+      "meta": "{{month}} · Bidiyo · Minti 50",
+      "change": "Canja",
+      "noteLabel": "Akwai abin da kake so ka faɗa?",
+      "optional": "Na zaɓi",
+      "notePlaceholder": "misali: Ina so in yi magana kan barci",
+      "whatNext": "{{name}} zai tabbatar, kuma za ka samu sanarwa.",
+      "send": "Aika buƙata"
+    },
+    "care": {
+      "more": "Ƙari",
+      "privacyGroup": "Sirri",
+      "notShared": "Ba a raba ba tukuna",
+      "updated": "An sabunta {{date}}",
+      "treatment": "Tsarin jiyya",
+      "coping": "Shirin jurewa",
+      "privacy": "Abin da {{name}} zai iya gani",
+      "receipts": "Rasit",
+      "rate": "Ba {{name}} maki",
+      "intakeTitle": "Fom ɗinka na shiga",
+      "intakeSent": "An aika {{date}} · Gyara",
+      "planGroup": "Tsarinka",
+      "privacyDetail": "Shigarwa daga {{date}} zuwa gaba",
+      "privacyDetailNew": "Shigarwa daga lokacin da kuka haɗu",
+      "payGroup": "Biyan kuɗi da ra'ayi",
+      "receiptCount_one": "Rasit {{count}}",
+      "receiptCount_other": "Rasit {{count}}",
+      "noReceipts": "Babu tukuna",
+      "rateDetail": "Ba a taɓa nuna sunanka",
+      "moreHint": "Sirri, rasit, ba da maki, katse haɗi"
+    },
+    "therapistSince": "Mai ba ka shawarwarin kwantar da hankali tun {{month}}",
+    "message": "Saƙo",
+    "unread": "ba a karanta ba",
+    "profile": "Bayanin martaba",
+    "nextSession": "Zama na gaba",
+    "nextSessionMeta": "Bidiyo · Minti {{minutes}} · {{when}}",
+    "joinNow": "Shiga zama",
+    "joinOpens": "Ana buɗe shiga minti 10 kafin lokaci",
+    "cancelSessionConfirmTitle": "A soke wannan zama?",
+    "cancelSessionConfirmDesc": "Za a sanar da {{name}}. Idan saura ƙasa da awa 24 kafin farawa, ba a mayar da kuɗin zaman da aka biya.",
+    "keepSession": "Kada a soke",
+    "carePlanShort": "Tsarin kulawa",
+    "noTimesShort": "Babu lokutan da ke buɗe tukuna. Aika wa {{name}} saƙo don samun ɗaya.",
+    "dueOn": "Ya kamata zuwa {{date}}",
+    "fromName": "Daga {{name}}",
+    "fromNameHeading": "Daga {{name}}",
+    "markDone": "Nuna an gama",
+    "bookASession": "Ajiye zama",
+    "noSessionBooked": "Babu zaman da aka ajiye",
+    "paidRequestSentTitle": "An biya. Buƙatarka tana kan hanya",
+    "paidRequestSentShort": "Za ka samu sanarwa idan an amsa ta. Idan aka ƙi ta, za a mayar maka da kuɗinka nan take.",
+    "paidRequestRefundedTitle": "An riga an ɗauki wannan lokacin yanzu-yanzu",
+    "paidRequestRefundedDesc": "An mayar maka da kuɗinka gaba ɗaya. Don Allah ka zaɓi wani lokaci.",
+    "requestRefunded": "An mayar maka da kuɗinka gaba ɗaya.",
+    "cancelRefunded": "Za a mayar maka da kuɗinka gaba ɗaya.",
+    "cancelFeeKept": "Saura ƙasa da awa 24 kafin zaman, don haka ba a mayar da kuɗin. Za ka iya aika wa mai ba ka shawarwarin kwantar da hankali saƙo.",
+    "alreadyPaidSentTitle": "Ka riga ka biya wannan lokacin",
+    "alreadyPaidSentDesc": "An aika buƙatarka ga {{name}}. Idan ya ƙi, za a mayar maka da kuɗinka nan take.",
+    "requestsAndHistory": "Buƙatu da tarihi",
+    "noSessionFreeIntro": "Zamanka na farko da {{name}} gabatarwa ce kyauta.",
+    "freeIntroBanner": "Zamanka na farko da {{name}} gabatarwa ce kyauta.",
+    "noSessionBookedHint": "Tambayi {{name}} lokacin da ya dace da kai.",
+    "requestASession": "Nemi zama",
+    "pastSessionsCount": "Zaman baya ({{count}})",
+    "feeNotice": "Zama da {{name}} kuɗinsa {{fee}}. Za ka biya da kati lokacin da ka aika buƙata, kuma kuɗin yana zuwa kai tsaye ga {{name}}.",
+    "feeApproxShort": "Kusan {{approx}}",
+    "ratesCredit": "Farashin canji daga ExchangeRate-API",
+    "nothingFromName": "Babu komai daga {{name}} a yanzu.",
+    "doneCount": "An gama ({{count}})",
+    "freeIntroNote": "Zamanka na farko da {{name}} gabatarwa ce kyauta. Babu abin da za ka biya.",
+    "payFirst": "Za ka biya yanzu, {{name}} zai samu buƙatarka.",
+    "payApprox": "Kusan {{approx}} a kuɗin ƙasarka. Bankinka ne ke canja shi, don haka {{name}} zai samu cikakken kuɗin.",
+    "refundIfDeclined": "Idan {{name}} ya ƙi, za a mayar maka da kuɗinka nan take. Idan {{name}} ya soke zaman da aka ajiye, ko kai ka soke shi aƙalla awa 24 kafin lokaci, za a mayar maka da kuɗinka ma.",
+    "sendFreeIntro": "Aika buƙatar gabatarwa kyauta",
+    "payAndSend": "Biya {{fee}} ka aika buƙata"
   },
   "actions": {
     "save": "Ajiye",
@@ -115,7 +213,7 @@
     "continue": "Ci gaba",
     "back": "Baya",
     "next": "Na Gaba",
-    "submit": "Miƴa",
+    "submit": "Miƙa",
     "close": "Rufe",
     "edit": "Gyara",
     "delete": "Share",
@@ -138,10 +236,10 @@
   },
   "disclaimer": {
     "title": "Sanarwa Mai Mahimmanci",
-    "text": "Theralink ba maimakon maganin lafiyar hankali na ƴwararru ba ne. Idan kana cikin matsala mai tsanani, don Allah ka nemi taimako nan take."
+    "text": "Theralink ba maimakon maganin lafiyar hankali na ƙwararru ba ne. Idan kana cikin matsala mai tsanani, don Allah ka nemi taimako nan take."
   },
   "footer": {
-    "brandTagline": "Tallafi tsakanin zamuna",
+    "brandTagline": "Ƙananan matakai don kwanaki masu natsuwa",
     "colClients": "Don Abokan Ciniki",
     "colTherapists": "Don Masu Ba da Shawarwarin Kwantar da Hankali",
     "colLegal": "Shari'a",
@@ -164,18 +262,22 @@
     "linkIncidentResponse": "Amsa Lamuran Gaggawa",
     "builtFor": "An gina shi don masu ba da shawarwarin kwantar da hankali da abokan cinikinsu · Birtaniya",
     "badgeGdpr": "GDPR",
-    "badgeUk": "UK"
+    "badgeUk": "UK",
+    "linkMentalHealthApp": "Game da manhajar",
+    "linkMentalHealthGuides": "Jagororin lafiyar hankali",
+    "linkGuide": "Jagorar mai amfani",
+    "linkGetHelp": "Tallafin gaggawa"
   },
   "questionnaire": {
     "somethingElse": "Wani abu dabam...",
-    "tellUsMore": "Gaya mana ƴari...",
-    "selectAllThatApply": "Zaɴi duk wanda ya shafi",
+    "tellUsMore": "Gaya mana ƙari...",
+    "selectAllThatApply": "Zaɓi duk wanda ya shafi",
     "continueToSignUp": "Ci gaba zuwa Rajista",
     "applyAsTherapist": "Nemi Zama Mai Ba da Shawarwarin Kwantar da Hankali",
     "continue": "Ci gaba",
     "skip": "Tsallake",
     "stepOf": "{{current}} na {{total}}",
-    "professionalPath": "Kana kan hanyar ƴwararru. za mu saita ka a matsayin mai ba da shawarwarin kwantar da hankali",
+    "professionalPath": "Kana kan hanyar ƙwararru. za mu saita ka a matsayin mai ba da shawarwarin kwantar da hankali",
     "alreadyHaveAccount": "Kana da asusu tuni? Shiga",
     "charCount": "{{current}}/{{max}}",
     "previousStep": "Mataki na baya"
@@ -205,7 +307,7 @@
   "pagination": {
     "previous": "Na Baya",
     "next": "Na Gaba",
-    "morePages": "Ƴarin shafuka"
+    "morePages": "Ƙarin shafuka"
   },
   "dashboardHeader": {
     "notOkayRightNow": "Ba lafiya yanzu?",
@@ -213,29 +315,33 @@
     "adminConsoleAriaLabel": "Taron admin",
     "openMenuAriaLabel": "Buɗe menu",
     "settings": "Saituna",
-    "signOut": "Fita"
+    "signOut": "Fita",
+    "searchOpen": "Bincika",
+    "searchClear": "Share",
+    "searchLabel": "Bincika kayan aiki da albarkatu",
+    "searchPlaceholder": "Bincika albarkatu, kayan aiki, ko komai..."
   },
   "installPrompt": {
     "inlineTitle": "Ɗora manhajar akan wayarka",
-    "iosInstructions": "Taɴa <1>Share</1> sannan <2>\"Add to Home Screen\"</2> don samu sauri, ko da ba tare da internet ba.",
+    "iosInstructions": "Taɓa <1>Share</1> sannan <2>\"Add to Home Screen\"</2> don samu sauri, ko da ba tare da internet ba.",
     "androidInstruction": "Ɗora manhajar akan na'urarka don samu sauri. Yana aiki ba tare da internet ba ma.",
-    "floatingTitle": "Ƴara Theralink zuwa wayarka",
+    "floatingTitle": "Ƙara Theralink zuwa wayarka",
     "floatingDescription": "Ɗora manhajar akan shafin gidanka don samu sauri. Yana aiki ba tare da internet ba ma.",
     "install": "Ɗora",
     "notNow": "Ba yanzu ba"
   },
   "seo": {
     "landing": {
-      "title": "Tsarin aiki na kula da lafiyar hankali na zamani",
-      "description": "Mafaka ta sirri don mutane da tsarin sarrafa abokan ciniki mai inganci don masu ba da shawarwarin kwantar da hankali, duka a dandali guda mai ƴarfi."
+      "title": "Tsarin da ke tafiyar da kulawar lafiyar hankali ta zamani",
+      "description": "Tallafin lafiyar rai ga kowa. Kayan aikin natsuwa kyauta da shirye-shirye da aka ja-goranta ga mutane, kulawa tsakanin zamani ga masu ba da shawarwarin kwantar da hankali, da tsararren tallafi ga ƙungiyoyi."
     },
     "auth": {
-      "title": "Shiga ko Ƴirƴiri Asusu",
-      "description": "Shiga asusun Theralink naka ko ƴirƴiri sabo don fara tafiyarka zuwa daidaita motsin rai da bayyanar hankali."
+      "title": "Shiga ko Ƙirƙiri Asusu",
+      "description": "Shiga asusun Theralink naka ko ƙirƙiri sabo don fara tafiyarka zuwa daidaita motsin rai da bayyanar hankali."
     },
     "dashboard": {
       "title": "Dashboard Naka",
-      "description": "Gidanka don kayan aikin jiyya, shirye-shirye da aka ja-goranta, tallafin ƴwararru da matakai na gaba na musamman."
+      "description": "Gidanka don kayan aikin jiyya, shirye-shirye da aka ja-goranta, tallafin ƙwararru da matakai na gaba na musamman."
     },
     "checkIn": {
       "title": "Rajista Ta Yau da Kullum",
@@ -243,11 +349,11 @@
     },
     "tracks": {
       "title": "Hanyoyi Da Aka Ja-Goranta",
-      "description": "Bincika hanyoyin taimakon kai 12 da aka tsara waɗanda suka shafi damuwa, baƴin ciki, gajiyar kai, alaƴoƴi, da daidaita motsin rai."
+      "description": "Bincika hanyoyin taimakon kai 12 da aka tsara waɗanda suka shafi damuwa, baƙin ciki, gajiyar kai, alaƙoƙi, da daidaita motsin rai."
     },
     "circles": {
       "title": "Circles na Tallafin Takwarori",
-      "description": "Shiga ƴungiyoyin tallafin takwarori da aka kula dasu don haɗuwa da wasu akan tafiya kamanta. Mai aminci, mai tsari, kuma mai tallafi."
+      "description": "Shiga ƙungiyoyin tallafin takwarori da aka kula dasu don haɗuwa da wasu akan tafiya kamanta. Mai aminci, mai tsari, kuma mai tallafi."
     },
     "skillLibrary": {
       "title": "Laburaren Fasahohi",
@@ -255,7 +361,7 @@
     },
     "getHelp": {
       "title": "Nemi Taimako Yanzu",
-      "description": "Samu albarkatun gaggawa, masu tuntuɴa na gaggawa, da dabarun kwantar da hankali na nan take lokacin da kake buƴatar tallafi yanzu haka."
+      "description": "Samu albarkatun gaggawa, masu tuntuɓa na gaggawa, da dabarun kwantar da hankali na nan take lokacin da kake buƙatar tallafi yanzu haka."
     },
     "emergencyCalm": {
       "title": "Kwantar da Hankali na Gaggawa",
@@ -267,18 +373,18 @@
     },
     "profile": {
       "title": "Bayanin Kanka & Saituna",
-      "description": "Sarrafa saitunan asusunka, zaɴukanka, manufofinka, da zaɴuƴan sirri."
+      "description": "Sarrafa saitunan asusunka, zaɓukanka, manufofinka, da zaɓukan sirri."
     },
     "questionnaire": {
       "title": "Sanin Ka",
-      "description": "Amsa ƴan tambayoyi don taimaka mana mu keɴance gogewar Theralink naka."
+      "description": "Amsa ƴan tambayoyi don taimaka mana mu keɓance gogewar Theralink naka."
     },
     "onboarding": {
       "title": "Barka da Zuwa Theralink",
       "description": "Kammala saitinka don fara tafiyar lafiyar motsin rai naka na musamman."
     },
     "journal": {
-      "title": "Diary ɴinka",
+      "title": "Diary ɓinka",
       "description": "Wuri na sirri don bayanai da tunani na kai waɗanda suke tallafawa aikinka na lafiyar rai gaba ɗaya."
     },
     "reflections": {
@@ -287,7 +393,7 @@
     },
     "activity": {
       "title": "Ayyuka & Jeri",
-      "description": "Duba cikakken tarihin ayyukanka kuma bi diddigin jerin ka na yau da kullum a cikin rajistoci, fasahohi, tunani, da ƴari."
+      "description": "Duba cikakken tarihin ayyukanka kuma bi diddigin jerin ka na yau da kullum a cikin rajistoci, fasahohi, tunani, da ƙari."
     },
     "notFound": {
       "title": "Ba A Samu Shafi Ba",
@@ -299,11 +405,11 @@
     },
     "safeguarding": {
       "title": "Manufar Kariya",
-      "description": "Hanyar Theralink don kiyaye masu amfani da suke cikin haɗarin cutarwa, wanda ya haɗa da gano matsala, matakan ƴaukaka, da hakkin kulawa."
+      "description": "Hanyar Theralink don kiyaye masu amfani da suke cikin haɗarin cutarwa, wanda ya haɗa da gano matsala, matakan ƙaukaka, da hakkin kulawa."
     },
     "therapistAgreement": {
       "title": "Yarjejeniyar Mai Ba da Shawarwarin Kwantar da Hankali",
-      "description": "Sharuɗɗan da suke tafiyar da alaƴar ƴwararru tsakanin masu ba da shawarwarin kwantar da hankali da dandalin Theralink."
+      "description": "Sharuɗɗan da suke tafiyar da alaƙar ƙwararru tsakanin masu ba da shawarwarin kwantar da hankali da dandalin Theralink."
     },
     "acceptableUse": {
       "title": "Manufar Amfani Mai Dacewa",
@@ -314,41 +420,86 @@
       "description": "Duba yanayin yanayin rai, daidaiton rajista, da fahimta na musamman daga tunaninka na yau da kullum. ci gaban lafiyarka na sirri a cikin lokaci."
     },
     "therapistConsole": {
-      "title": "Taron mai ba da shawarwarin kwantar da hankali"
+      "title": "Taron mai ba da shawarwarin kwantar da hankali",
+      "description": "Abokan cinikinka, zamanka da saƙonninka."
     },
     "eveningRitual": {
-      "title": "Shakatawar yamma"
+      "title": "Shakatawar yamma",
+      "description": "Gajeriyar hanya ta rufe rana."
+    },
+    "reflect": {
+      "title": "Rubuta shi",
+      "description": "Wuri mai natsuwa don rubutu."
+    },
+    "focusAreas": {
+      "title": "Wuraren mayar da hankali",
+      "description": "Zaɓi abin da kake so a taimaka maka da shi."
+    },
+    "memory": {
+      "title": "Abubuwan da aka tuna game da kai",
+      "description": "Abin da Theralink yake tunawa game da kai."
+    },
+    "myTherapist": {
+      "title": "Mai ba ka shawarwarin kwantar da hankali",
+      "description": "Zamanka, saƙonninka da tsarin kulawarka."
+    },
+    "focusSteps": {
+      "title": "Matakan yau",
+      "description": "Gajerun matakai da ake shirya maka kowace rana."
+    },
+    "therapistClient": {
+      "title": "Abokin ciniki",
+      "description": "Bayanan abokin ciniki a shafin aikinka na mai ba da shawarwarin kwantar da hankali."
+    },
+    "connections": {
+      "title": "Haɗin kai",
+      "description": "Mutanen da kake haɗe da su."
+    },
+    "therapistProfile": {
+      "title": "Bayanin mai ba da shawarwarin kwantar da hankali",
+      "description": "Karanta game da mai ba da shawarwarin kwantar da hankali da yadda yake aiki."
     }
   },
   "contactPage": {
-    "title": "Tuntuɴe mu",
-    "subtitle": "Kana da tambaya ko kana son ƴara koyo? Tuntuɴi ƴungiyarmu.",
+    "title": "Tuntuɓe mu",
+    "subtitle": "Kana da tambaya ko kana son ƙara koyo? Tuntuɓi ƙungiyarmu.",
     "sendEmail": "Aika mana imel",
     "backToHome": "Koma gida",
     "meta": {
-      "title": "Tuntuɴe Mu",
-      "description": "Kana da tambaya game da Theralink? Tuntuɴi ƴungiyarmu. Yawanci muna amsawa cikin yini ɗaya na kasuwanci."
+      "title": "Tuntuɓe Mu",
+      "description": "Kana da tambaya game da Theralink? Tuntuɓi ƙungiyarmu. Yawanci muna amsawa cikin yini ɗaya na kasuwanci."
     },
     "openTicket": "Buɗe takardar tallafi",
     "dangerLead": "Kana cikin haɗari yanzu?",
     "quick": {
-      "orgsTitle": "Don ƴungiyoyi"
+      "orgsTitle": "Don ƙungiyoyi",
+      "faqTitle": "Tambayoyin da aka fi yi",
+      "faqBody": "Yadda Theralink ke aiki.",
+      "trustTitle": "Sirri da tsaro",
+      "trustBody": "Cibiyar Aminci.",
+      "orgsBody": "Tsare-tsare don ma'aikata da makarantu."
     },
-    "dangerLink": "Nemi taimako yanzu"
+    "dangerLink": "Nemi taimako yanzu",
+    "kicker": "Tuntuɓa",
+    "title1": "Muna nan",
+    "title2": "don taimaka maka.",
+    "emailBody": "Tambayoyi, ra'ayoyi ko haɗin gwiwa.",
+    "emailUs": "Aika mana imel",
+    "quickTitle": "Amsoshi masu sauri"
   },
   "unsubscribePage": {
     "title": "Fita daga imel na Theralink",
-    "subtitle": "Sarrafa zaɴukan imel ɗinka",
+    "subtitle": "Sarrafa zaɓukan imel ɗinka",
     "noToken": "Babu alamar fita da aka bayar.",
     "invalidToken": "Alama mara inganci.",
-    "invalidOrExpired": "Hanya mara inganci ko ta ƴare.",
+    "invalidOrExpired": "Hanya mara inganci ko ta ƙare.",
     "couldNotValidate": "Ba a iya tabbatar da hanya ba.",
     "somethingWentWrong": "Wani abu bai yi daidai ba.",
     "validatingLink": "Ana tabbatar da hanya…",
-    "confirmPrompt": "Danna ƴasa don tabbatar kada ka ƴara karɴar waɗannan imel.",
+    "confirmPrompt": "Danna ƙasa don tabbatar kada ka ƙara karɓar waɗannan imel.",
     "confirmButton": "Tabbatar fita",
     "processing": "Ana sarrafawa…",
-    "successMessage": "An fita ka. Ba za mu ƴara aika maka imel ba.",
+    "successMessage": "An fita ka. Ba za mu ƙara aika maka imel ba.",
     "alreadyMessage": "Ka fita tuni."
   },
   "appGuidePage": {
@@ -357,13 +508,13 @@
     "everythingAvailable": "Duk Abin Da Ake Da Shi Gare Ka",
     "notSureWhereToStart": "Ba ka tabbata ina za ka fara ba?",
     "goByHowYouFeel": "Je bisa yadda kake ji yanzu.",
-    "tailoredForGoals": "An Keɴance Don Manufofinka",
+    "tailoredForGoals": "An Keɓance Don Manufofinka",
     "tipsTitle": "Shawarwari Don Tafiyarka",
     "tips": {
-      "consistency": "<strong>Dagewa fiye da ƴarfi</strong>. Rajistar minti 2 ta yau da kullum tana da ƴima fiye da sa'a guda sau ɗaya a wata.",
-      "startSmall": "<strong>Fara ƴanana</strong>. Zaɴi hanya guda ko fasaha guda kuma ka gwada ta da gaske kafin bincikar wasu.",
+      "consistency": "<strong>Dagewa fiye da ƙarfi</strong>. Rajistar minti 2 ta yau da kullum tana da ƙima fiye da sa'a guda sau ɗaya a wata.",
+      "startSmall": "<strong>Fara ƙanana</strong>. Zaɓi hanya guda ko fasaha guda kuma ka gwada ta da gaske kafin bincikar wasu.",
       "beHonest": "<strong>Ka kasance mai gaskiya</strong>. Rajistocinka na sirri ne. Yadda bayaninka yake na gaskiya, haka fahimtar da zaka samu zata fi kyau.",
-      "askForHelp": "<strong>Nemi taimako</strong>. Yi amfani da kayan aikin kwantar da hankali na gaggawa a duk lokacin da kake buƴatarsu. Babu iyaka don \"munin isashe.\""
+      "askForHelp": "<strong>Nemi taimako</strong>. Yi amfani da kayan aikin kwantar da hankali na gaggawa a duk lokacin da kake buƙatarsu. Babu iyaka don \"munin isashe.\""
     },
     "tags": {
       "core": "Na Asali",
@@ -373,13 +524,13 @@
       "crisis": "Gaggawa",
       "reflect": "Tunani",
       "insights": "Fahimta",
-      "professional": "Ƴwararru",
+      "professional": "Ƙwararru",
       "programme": "Shirin"
     },
     "features": {
       "dailyCheckIn": {
         "title": "Rajista Ta Yau da Kullum",
-        "description": "Rubuta yanayin raini da matsin lambarka cikin ƴasa da minti ɗaya. Bi diddigin alamun motsin raini a cikin lokaci."
+        "description": "Rubuta yanayin raini da matsin lambarka cikin ƙasa da minti ɗaya. Bi diddigin alamun motsin raini a cikin lokaci."
       },
       "talkToThera": {
         "title": "Yi Magana da Thera",
@@ -391,11 +542,11 @@
       },
       "guidedTracks": {
         "title": "Hanyoyi Da Aka Ja-Goranta",
-        "description": "Sassan jiyya mataki-mataki akan damuwa, gajiyar kai, ƴancin kai, da ƴari."
+        "description": "Sassan jiyya mataki-mataki akan damuwa, gajiyar kai, ƴancin kai, da ƙari."
       },
       "peerCircles": {
         "title": "Circles na Takwarori",
-        "description": "Shiga ƴananan ƴungiyoyin tallafi da aka kula dasu tare da wasu akan tafiya kamanta."
+        "description": "Shiga ƙananan ƙungiyoyin tallafi da aka kula dasu tare da wasu akan tafiya kamanta."
       },
       "emergencyCalm": {
         "title": "Kwantar da Hankali na Gaggawa",
@@ -415,15 +566,15 @@
       },
       "findTherapist": {
         "title": "Nemo Mai Ba da Shawarwarin Kwantar da Hankali",
-        "description": "Haɗu da mai ba da shawarwarin kwantar da hankali da aka tabbatar don tallafi na ƴwararru, mai ci gaba."
+        "description": "Haɗu da mai ba da shawarwarin kwantar da hankali da aka tabbatar don tallafi na ƙwararru, mai ci gaba."
       },
       "stabilitySprint": {
-        "title": "Gudun Natsuwa",
-        "description": "Shirin kwanaki 7 mai mayar hankali don sake gina natsuwa da halaye masu lafiya na yau da kullum."
+        "title": "Mako guda don fita daga makalewa",
+        "description": "Darasi na kwanaki 7 na zaɓi: tambaya ɗaya da mataki ɗaya mai amfani kowace rana."
       },
       "getHelp": {
         "title": "Nemi Taimako",
-        "description": "Albarkatun gaggawa, layukan taimako, da masu tuntuɴa na gaggawa da ake dasu a duk duniya."
+        "description": "Albarkatun gaggawa, layukan taimako, da masu tuntuɓa na gaggawa da ake dasu a duk duniya."
       },
       "breathingExercises": {
         "title": "Atisayen Numfashi",
@@ -435,74 +586,130 @@
       }
     },
     "goals": {
-      "manageAnxiety": "Yi aiki akan abubuwan da suke haifar da damuwa, gina fasahohin kwantar da hankali, kuma ƴara faɗin yankin jin daɗinka a hankali.",
+      "manageAnxiety": "Yi aiki akan abubuwan da suke haifar da damuwa, gina fasahohin kwantar da hankali, kuma ƙara faɗin yankin jin daɗinka a hankali.",
       "reduceStress": "Koyi gano alamun matsin lamba da wuri kuma kirkiro ayyukan dawowa masu ɗorewa.",
       "improveMood": "Bi diddigin alamun motsin rai, gina halaye masu kyau, kuma kirkiro lokutan lafiyar rai na yau da kullum.",
-      "buildResilience": "Ƴarfafa ikonka na dawowa daga matsaloli da dabarun da aka tabbatar da shaida.",
+      "buildResilience": "Ƙarfafa ikonka na dawowa daga matsaloli da dabarun da aka tabbatar da shaida.",
       "betterSleep": "Kirkiro ayyukan kwantar da hankali kuma magance tunani da suke kiyaye ka a farke da dare.",
-      "handleBurnout": "Gano alamun gajiyar kai, kiyaye ƴarfinka, kuma sake gina shigowa mai ma'ana.",
-      "processEmotions": "Koyi zama da jin wahala, ambace su, kuma ci gaba ta cikinsu da sauƴi fiye.",
-      "connectWithOthers": "Nemo zama cikin al'umma mai aminci inda rauni ƴarfi ne."
+      "handleBurnout": "Gano alamun gajiyar kai, kiyaye ƙarfinka, kuma sake gina shigowa mai ma'ana.",
+      "processEmotions": "Koyi zama da jin wahala, ambace su, kuma ci gaba ta cikinsu da sauƙi fiye.",
+      "connectWithOthers": "Nemo zama cikin al'umma mai aminci inda rauni ƙarfi ne."
     },
     "meta": {
       "title": "Jagorar Manhaja",
-      "description": "Cikakken bitar duk abin da Theralink take bayarwa. Kayan aikin jiyya, shirye-shirye da aka ja-goranta, Thera AI, tallafin ƴwararru, ci gaba da ƴari."
+      "description": "Cikakken bitar duk abin da Theralink take bayarwa. Kayan aikin jiyya, shirye-shirye da aka ja-goranta, Thera AI, tallafin ƙwararru, ci gaba da ƙari."
     },
     "v2": {
       "crisisPrompt": "Kana cikin haɗari yanzu?",
       "crisisLink": "Nemi taimako yanzu",
       "items": {
         "getHelp": {
-          "title": "Nemi taimako yanzu"
+          "title": "Nemi taimako yanzu",
+          "body": "Layukan gaggawa na ƙasarka"
         },
         "findTherapist": {
-          "title": "Nemo mai ba da shawarwarin kwantar da hankali"
+          "title": "Nemo mai ba da shawarwarin kwantar da hankali",
+          "body": "Masu ba da shawarwarin kwantar da hankali da aka tabbatar, idan kana so kawai"
+        },
+        "toolkit": {
+          "title": "Kayan Aiki",
+          "body": "Atisaye daga CBT, ACT da DBT"
+        },
+        "checkIn": {
+          "title": "Rajista",
+          "body": "Rubuta abin da ke ranka. Kusan minti ɗaya."
+        },
+        "focus": {
+          "title": "Abin mayar da hankali na yau",
+          "body": "Ƙananan matakai biyu ko uku da aka zaɓa maka"
+        },
+        "thera": {
+          "title": "Yi magana da Thera",
+          "body": "Yi tunani a kansa tare, a kowane lokaci"
+        },
+        "moments": {
+          "title": "Moments",
+          "body": "Gajerun matakai masu amfani don abin da kake fuskanta"
+        },
+        "library": {
+          "title": "Laburare da darussa",
+          "body": "Gajerun karatu da darussa mataki-mataki"
+        },
+        "circles": {
+          "title": "Circles na takwarori",
+          "body": "Ƙananan ƙungiyoyi masu mai kulawa"
+        },
+        "progress": {
+          "title": "Ci gaba",
+          "body": "Abin da ke canjawa, da abin da ke taimakawa"
         }
+      },
+      "kicker": "Jagorar manhaja",
+      "title": "Yadda Theralink ke aiki",
+      "subtitle": "Kyauta kuma sirri. Tare da mai ba da shawarwarin kwantar da hankali ko babu.",
+      "feelHeading": "Yaya kake ji yanzu?",
+      "allHeading": "Duk abin da ke cikin manhajar",
+      "feelings": {
+        "anxious": "Damuwa",
+        "overwhelmed": "Abubuwa sun yi yawa",
+        "low": "Rashin daɗin rai",
+        "lonely": "Kaɗaici",
+        "overthinking": "Tunani mai yawa",
+        "hardOnMyself": "Tsananta wa kaina"
+      },
+      "groups": {
+        "everyDay": "Kowace rana",
+        "hardMoments": "Lokuta masu wuya",
+        "learn": "Koyi ka gwada",
+        "people": "Mutane da ci gaba"
       }
+    },
+    "intro": {
+      "safety": "Theralink ba hidimar gaggawa ba ne. Idan kana cikin haɗari ko kana tunanin cutar da kanka, buɗe Nemi taimako yanzu."
     }
   },
   "becomeTherapistPage": {
     "signIn": "Shiga",
     "dashboard": "Dashboard",
-    "heroBadge": "Shiga Ƴungiyar Mu Ta Masu Ba da Shawarwarin Kwantar da Hankali Da Aka Tabbatar",
+    "heroBadge": "Shiga Ƙungiyar Mu Ta Masu Ba da Shawarwarin Kwantar da Hankali Da Aka Tabbatar",
     "heroTitle": "Taimaka wa mutane su warke. bisa sharuɗɗanku.",
-    "heroSubtitle": "Shiga ƴungiyar ƴwararru na Theralink kuma taimaka wa abokan ciniki tsakanin zamuna da kayan aiki da aka tabbatar da shaida, shirin zaman da AI take taimakawa, da fahimtar motsin rai a lokaci na gaskiya.",
-    "joinedByTherapists": "Masu ba da shawarwarin kwantar da hankali daga ƴasashe 30+ sun shiga",
-    "applicationUnderReview": "Ana Bitar Buƴatarku",
-    "reviewingCredentials": "Muna bitar takardun shaidarku. Za ku ji daga wurinmu yawanci cikin daƴiƴoƴi, har zuwa awa 24 ta imel.",
-    "keepEyeOnInbox": "Ku lura da akwatin saƴonkanku. za mu sanar da ku da zarar an yanke shawara.",
+    "heroSubtitle": "Shiga ƙungiyar ƙwararru na Theralink kuma taimaka wa abokan ciniki tsakanin zamuna da kayan aiki da aka tabbatar da shaida, shirin zaman da AI take taimakawa, da fahimtar motsin rai a lokaci na gaskiya.",
+    "joinedByTherapists": "Masu ba da shawarwarin kwantar da hankali daga ƙasashe 30+ sun shiga",
+    "applicationUnderReview": "Ana Bitar Buƙatarku",
+    "reviewingCredentials": "Muna bitar takardun shaidarku. Za ku ji daga wurinmu yawanci cikin daƙiƙoƙi, har zuwa awa 24 ta imel.",
+    "keepEyeOnInbox": "Ku lura da akwatin saƙonkanku. za mu sanar da ku da zarar an yanke shawara.",
     "continueAsUser": "Ci gaba da amfani da Theralink a matsayin mai amfani",
-    "applicationApproved": "An Amince Da Buƴatarku",
-    "welcomeToNetwork": "Barka da zuwa ƴungiyar!",
+    "applicationApproved": "An Amince Da Buƙatarku",
+    "welcomeToNetwork": "Barka da zuwa ƙungiyar!",
     "consoleReady": "Taron mai ba da shawarwarin kwantar da hankali naku a shirye yake. Fara gayyatar abokan ciniki, shirya zamuna, da bin diddigin ci gaba.",
     "openConsole": "Buɗe Taron Mai Ba da Shawarwarin Kwantar da Hankali",
-    "applicationNotApproved": "Ba a amince da buƴatarku ba",
-    "thankYouForApplying": "Na gode da yin buƴata ga Theralink.",
-    "notApprovedExplanation": "Bayan bitar buƴatarku, ba mu iya amincewa da ita a yanzu ba. Wannan na iya kasancewa saboda rashin bayani, buƴatun tabbatarwa, ko ƴa'idojin cancanta namu na yanzu.",
+    "applicationNotApproved": "Ba a amince da buƙatarku ba",
+    "thankYouForApplying": "Na gode da yin buƙata ga Theralink.",
+    "notApprovedExplanation": "Bayan bitar buƙatarku, ba mu iya amincewa da ita a yanzu ba. Wannan na iya kasancewa saboda rashin bayani, buƙatun tabbatarwa, ko ƙa'idojin cancanta namu na yanzu.",
     "feedback": "Ra'ayi",
-    "updateAndReapply": "Sabunta buƴata & sake nema",
-    "believeErrorContact": "Idan kana ganin an yanke wannan shawarar bisa kuskure, <link>tuntuɴi ƴungiyar Theralink</link>.",
-    "contactTheralinkTeam": "tuntuɴi ƴungiyar Theralink",
+    "updateAndReapply": "Sabunta buƙata & sake nema",
+    "believeErrorContact": "Idan kana ganin an yanke wannan shawarar bisa kuskure, <link>tuntuɓi ƙungiyar Theralink</link>.",
+    "contactTheralinkTeam": "tuntuɓi ƙungiyar Theralink",
     "applicationRevoked": "An cire samun damar mai ba da shawarwarin kwantar da hankali",
     "accessRemovedTitle": "An cire samun damarku na mai ba da shawarwarin kwantar da hankali",
-    "accessRemovedExplanation": "An cire samun damarku zuwa taron mai ba da shawarwarin kwantar da hankali. Har yanzu za ku iya amfani da Theralink a matsayin abokin ciniki, ko tuntuɴe mu idan kuna da tambayoyi.",
-    "statusCheckFailed": "Wani abu bai yi daidai ba yayin dubawa akan buƴatarku. Haɗin internet ɗinku ko namu na iya samun matsala.",
+    "accessRemovedExplanation": "An cire samun damarku zuwa taron mai ba da shawarwarin kwantar da hankali. Har yanzu za ku iya amfani da Theralink a matsayin abokin ciniki, ko tuntuɓe mu idan kuna da tambayoyi.",
+    "statusCheckFailed": "Wani abu bai yi daidai ba yayin dubawa akan buƙatarku. Haɗin internet ɗinku ko namu na iya samun matsala.",
     "tryAgain": "Sake gwadawa",
-    "startApplication": "Fara Buƴatarku",
-    "freeToApply": "Kyauta don nema · Babu alƴawari",
+    "startApplication": "Fara Buƙatarku",
+    "freeToApply": "Kyauta don nema · Babu alƙawari",
     "whyJoinTitle": "Me ya sa za ku shiga Theralink?",
     "benefits": {
       "reachClients": {
-        "title": "Kai Ga Ƴarin Abokan Ciniki",
+        "title": "Kai Ga Ƙarin Abokan Ciniki",
         "description": "Haɗu da mutanen da suke neman tallafin lafiyar hankali sosai."
       },
       "flexiblePractice": {
         "title": "Aiki Mai Saurin Canzawa",
-        "description": "Yi aiki bisa jadawalinku da zaɴuƴan zaman na nesa."
+        "description": "Yi aiki bisa jadawalinku da zaɓukan zaman na nesa."
       },
       "competitiveRates": {
         "title": "Farashi Mai Dacewa",
-        "description": "Saita farashinku kuma riƴe dukkan kuɗin da kuka samu."
+        "description": "Saita farashinku kuma riƙe dukkan kuɗin da kuka samu."
       },
       "verifiedPlatform": {
         "title": "Dandali Da Aka Tabbatar",
@@ -510,15 +717,15 @@
       }
     },
     "howItWorksTitle": "Yadda yake aiki",
-    "howItWorksSubtitle": "Matakai hudu daga buƴata zuwa abokin cinikinku na farko.",
+    "howItWorksSubtitle": "Matakai hudu daga buƙata zuwa abokin cinikinku na farko.",
     "steps": {
       "apply": {
         "title": "Nema",
-        "description": "Miƴa takardun shaidarku da tarihin ƴwararrunku"
+        "description": "Miƙa takardun shaidarku da tarihin ƙwararrunku"
       },
       "review": {
         "title": "Bita",
-        "description": "Ƴungiyarmu na bitar buƴatarku (yawanci cikin daƴiƴoƴi, har zuwa awa 24)"
+        "description": "Ƙungiyarmu na bitar buƙatarku (yawanci cikin daƙiƙoƙi, har zuwa awa 24)"
       },
       "verify": {
         "title": "Tabbatar",
@@ -529,24 +736,96 @@
         "description": "Samu damar taronku kuma fara haɗuwa da abokan ciniki"
       }
     },
-    "requirementsTitle": "Buƴatu",
+    "requirementsTitle": "Buƙatu",
     "requirements": [
-      "Ƴwararren lafiyar hankali mai lasisi (Mai Ba da Shawarwarin Kwantar da Hankali, Mai Shawarwari, Masanin Ilimin Hankali)",
+      "Ƙwararren lafiyar hankali mai lasisi (Mai Ba da Shawarwarin Kwantar da Hankali, Mai Shawarwari, Masanin Ilimin Hankali)",
       "Takardun shaida masu inganci daga wata hukuma da aka sani",
-      "Aƴalla shekaru 2 na gogewar asibiti",
-      "Alƴawarin bin ɗabi'a da aminci na abokin ciniki",
+      "Aƙalla shekaru 2 na gogewar asibiti",
+      "Alƙawarin bin ɗabi'a da aminci na abokin ciniki",
       "Ikon bayar da zamuna na nesa"
     ],
     "readyToMakeDifference": "A shirye don yin canji?",
-    "joinNetworkDesc": "Shiga ƴungiyarmu ta masu ba da shawarwarin kwantar da hankali da aka tabbatar kuma taimaka wa mutane a tafiyarsu zuwa lafiyar motsin rai.",
+    "joinNetworkDesc": "Shiga ƙungiyarmu ta masu ba da shawarwarin kwantar da hankali da aka tabbatar kuma taimaka wa mutane a tafiyarsu zuwa lafiyar motsin rai.",
     "applyNow": "Nema Yanzu",
-    "pricingTitle": "Farashi mai sauƴi, mai bayyana",
-    "pricingSubtitle": "Fara kyauta. Haɴaka ne kawai lokacin da ka wuce iyakar abokan cinikinka.",
+    "pricingTitle": "Farashi mai sauƙi, mai bayyana",
+    "pricingSubtitle": "Fara kyauta. Haɓaka ne kawai lokacin da ka wuce iyakar abokan cinikinka.",
     "billedAnnually": "an biya kowace shekara",
-    "pricingFootnote": "Farashi a GBP. Abokan ciniki kullum suna amfani da Theralink kyauta. Ba a taɴa biyan ku bisa madadinsu ba. Soke a kowane lokaci.",
+    "pricingFootnote": "Farashi a GBP. Abokan ciniki kullum suna amfani da Theralink kyauta. Ba a taɓa biyan ku bisa madadinsu ba. Soke a kowane lokaci.",
     "meta": {
       "title": "Don Masu Ba da Shawarwarin Kwantar da Hankali",
-      "description": "Shiga ƴungiyar masu ba da shawarwarin kwantar da hankali na Theralink. Taimaka wa abokan ciniki tsakanin zamuna da shirin zaman da AI take taimakawa, kayan aiki da za a bayar, da fahimta a lokaci na gaskiya. Kyauta don nema."
+      "description": "Shiga ƙungiyar masu ba da shawarwarin kwantar da hankali na Theralink. Taimaka wa abokan ciniki tsakanin zamuna da shirin zaman da AI take taimakawa, kayan aiki da za a bayar, da fahimta a lokaci na gaskiya. Kyauta don nema."
+    },
+    "v2": {
+      "why": {
+        "prepared": {
+          "title": "Shiga zama a shirye",
+          "body": "Makonsu a taƙaice kafin kowane zama."
+        },
+        "found": {
+          "title": "A same ka",
+          "body": "Mutanen da ke neman taimako za su iya samunka."
+        },
+        "rates": {
+          "title": "Farashinka, lokutanka",
+          "body": "Saita kuɗinka da jadawalinka. Riƙe abin da ka samu."
+        },
+        "verified": {
+          "title": "Al'umma da aka tabbatar",
+          "body": "Ana duba takardun shaidar kowane mai ba da shawarwarin kwantar da hankali."
+        }
+      },
+      "how": {
+        "apply": {
+          "title": "Nemi shiga",
+          "body": "Takardun shaidarka da tarihin aikinka. Kusan minti 10."
+        },
+        "review": {
+          "title": "Dubawa",
+          "body": "Muna duba buƙatarka, yawanci cikin awa 24."
+        },
+        "verify": {
+          "title": "Tabbatarwa",
+          "body": "Gajeren kira don duba takardun shaida."
+        },
+        "start": {
+          "title": "Fara",
+          "body": "Buɗe shafin aikinka ka gayyaci abokan ciniki."
+        }
+      },
+      "needs": {
+        "licensed": "Mai ba da shawarwarin kwantar da hankali, mai ba da shawara ko masanin ilimin hankali mai lasisi",
+        "credentials": "Takardun shaida daga cibiyar da aka sani",
+        "experience": "Aƙalla shekaru 2 na aikin jiyya",
+        "remote": "Iya yin zama daga nesa"
+      },
+      "plans": {
+        "free": "Har abokan ciniki 3",
+        "starter": "Har abokan ciniki 10",
+        "pro": "Abokan ciniki mara iyaka, shirin masu kulawa"
+      },
+      "kicker": "Ga masu ba da shawarwarin kwantar da hankali",
+      "heroLead": "San yadda makonsu ya kasance,",
+      "heroEm": "kafin su zauna.",
+      "heroSub": "Abokan ciniki suna yin rajista tsakanin zamani. Kana samun taƙaitawa ta minti biyu. Babu ƙarin abin cikewa.",
+      "heroNote": "Neman shiga kyauta ne · Kusan minti 10",
+      "whyKicker": "Me ya sa za ka shiga",
+      "whyLead": "Rage aikin takardu,",
+      "whyEm": "ba ƙara shi ba.",
+      "howKicker": "Yadda yake aiki",
+      "howLead": "Daga neman shiga",
+      "howEm": "zuwa abokin ciniki na farko",
+      "needsKicker": "Wa zai iya neman shiga",
+      "needsLead": "Abin da",
+      "needsEm": "kake buƙata",
+      "pricingKicker": "Farashi",
+      "pricingLead": "Fara kyauta.",
+      "pricingEm": "Haɓaka tsarinka yayin da kake girma.",
+      "everyPlan": "Kowane tsari: cikakken shafin aiki, kayan aiki, bin diddigin ci gaba da shirin zama na AI.",
+      "endTitle": "Yi amfani da lokacinka wajen jiyya, ba takardu ba.",
+      "cta": "Fara buƙatar shiga",
+      "perMonth": "/wata",
+      "gbp": "Farashi a GBP. Soke a kowane lokaci.",
+      "clientsFree": "Abokan hulɗa ba sa biyan kuɗi don haɗuwa da kai, yin rajistar yanayinsu, yin ayyukan da ka ba su ko aika maka saƙo. Kai ne kake sanya kuɗin zama."
     }
   },
   "questionnaireQuestions": {
@@ -554,17 +833,17 @@
       "question": "Me yafi bayyana ka?",
       "therapist": "Ni mai ba da shawarwarin kwantar da hankali ne ko likita",
       "counsellor": "Ni mai shawarwari ne ko masanin ilimin hankali",
-      "coach": "Ni koci ne ko ƴwararren lafiyar rai",
+      "coach": "Ni koci ne ko ƙwararren lafiyar rai",
       "client": "Ni abokin ciniki ne mai neman tallafi",
-      "organisation": "Ina wakiltar asibiti ko ƴungiya",
+      "organisation": "Ina wakiltar asibiti ko ƙungiya",
       "exploring": "Ina bincikar Theralink ne kawai"
     },
     "clientGoals": {
       "question": "Me ya kawo ka zuwa Theralink?",
       "anxiety": "Damuwa & tsoro",
       "stress": "Matsin lamba & gajiyar kai",
-      "depression": "Yanayin raini mara kyau ko baƴin ciki",
-      "relationships": "Ƴalubalen alaƴa",
+      "depression": "Yanayin raini mara kyau ko baƙin ciki",
+      "relationships": "Ƙalubalen alaƙa",
       "self_worth": "Darajar kai & ƴancin kai",
       "trauma": "Rauni & abubuwan da suka gabata",
       "life_change": "Canje-canjen rayuwa",
@@ -591,13 +870,13 @@
       "question": "Ta yaya kake aiki galibi?",
       "solo": "Aiki na kaina na sirri",
       "clinic": "Asibiti ko aiki na rukuni",
-      "organisation": "Ƴungiya ko lafiyar ma'aikata",
+      "organisation": "Ƙungiya ko lafiyar ma'aikata",
       "remote": "Gaba ɗaya na nesa / telehealth"
     },
     "context": {
       "question": "Akwai wani abu da kake son mu sani kafin ka fara?",
-      "placeholder": "Na zaɴi. raba duk abin da zai taimaka mana mu keɴance gogewarka.",
-      "therapistPlaceholder": "Na zaɴi. gaya mana game da aikinka, abokan cinikinka, ko manufofinka."
+      "placeholder": "Na zaɓi. raba duk abin da zai taimaka mana mu keɓance gogewarka.",
+      "therapistPlaceholder": "Na zaɓi. gaya mana game da aikinka, abokan cinikinka, ko manufofinka."
     }
   },
   "lensToggle": {
@@ -607,37 +886,53 @@
   },
   "privacyNote": {
     "short": "Na sirri gare ka.",
-    "full": "Theralink na sirri gare ka."
+    "full": "Theralink na sirri gare ka.",
+    "withTherapist": "Mai ba ka shawarwarin kwantar da hankali yana ganin abin da ka raba a saitunan sirri kawai."
   },
   "onboarding": {
     "lifeExperience": {
       "headingLead": "Me ya kasance",
       "headingEmphasis": "a zuga hankalinka?",
-      "subtitle": "Zaɴi aƴalla abu guda wanda yake jin gaskiya yanzu. Wannan yana tsara mayar hankalinka ta yau da kullum, kuma za ka iya canza shi a kowane lokaci.",
-      "customPlaceholder": "Ƴara naka…",
-      "addButton": "Ƴara"
+      "subtitle": "Zaɓi aƙalla abu guda wanda yake jin gaskiya yanzu. Wannan yana tsara mayar hankalinka ta yau da kullum, kuma za ka iya canza shi a kowane lokaci.",
+      "customPlaceholder": "Ƙara naka…",
+      "addButton": "Ƙara"
     }
   },
   "notFound": {
     "title": "404",
     "message": "Kash! Ba a samu shafi ba",
-    "returnHome": "Koma Gida"
+    "returnHome": "Koma Gida",
+    "linkHelp": "Samu tallafin gaggawa",
+    "linkReset": "Natsu cikin daƙiƙa 60",
+    "linkGuides": "Karanta gajeriyar jagora",
+    "heading": "Wannan shafin ba ya nan",
+    "body": "Wataƙila hanyar tsohuwa ce ko an yi kuskuren rubuta ta. Babu abin da ka ajiye da ya ɓace."
   },
   "notificationsPage": {
     "pageTitle": "Sanarwa · Theralink",
-    "pageDescription": "Duk abin da ke buƴatar kulawarka, a wuri guda.",
+    "pageDescription": "Duk abin da ke buƙatar kulawarka, a wuri guda.",
     "back": "Baya",
-    "markAllRead": "Yiwa duka alama an karanta",
+    "markAllRead": "Nuna an karanta duka",
     "heading": "Sanarwa",
-    "subheading": "Abubuwan da suka faru na gaskiya kawai. Ba mu taɴa aika maka saƴo game da rashi ba.",
+    "subheading": "Abubuwan da suka faru na gaskiya kawai. Ba mu taɓa aika maka saƙo game da rashi ba.",
     "catchingUp": "Ana cika ka da bayani…",
     "allCaughtUp": "Ka cika da bayani duka.",
-    "willLetYouKnow": "Za mu sanar da kai nan take idan wani abu yana buƴatarka.",
+    "willLetYouKnow": "Za mu sanar da kai nan take idan wani abu yana buƙatarka.",
     "today": "Yau",
     "thisWeek": "Wannan mako",
     "earlier": "Baya",
     "dismiss": "Kashe",
-    "notificationSettings": "Saitunan sanarwa"
+    "notificationSettings": "Saitunan sanarwa",
+    "actions": {
+      "review": "Dubawa",
+      "start": "Fara",
+      "reply": "Amsa",
+      "viewSession": "Duba zama"
+    },
+    "newCount": "Sababbi {{count}}",
+    "noneNew": "Babu sabon abu",
+    "unread": "Ba a karanta ba",
+    "swipeHint": "Shafa zuwa hagu don share ɗaya"
   },
   "oauthCallback": {
     "completing": "Ana kammala haɗi…",
@@ -654,14 +949,14 @@
     "processingTitle": "Ana sarrafawa...",
     "processingBody": "Ɗan jira kawai.",
     "successTitle": "An fita ka",
-    "successBody": "Ba za ka ƴara karɴar imel na tunatarwa daga Theralink ba. Za ka iya dawowa duk lokacin da ka shirya.",
+    "successBody": "Ba za ka ƙara karɓar imel na tunatarwa daga Theralink ba. Za ka iya dawowa duk lokacin da ka shirya.",
     "goToTheralink": "Je zuwa Theralink",
     "errorTitle": "Hanya mara inganci",
-    "errorBody": "Wannan hanyar fita mara inganci ce ko ta ƴare. Don Allah tuntuɴi mu a info@theralinkapp.me idan kana buƴatar taimako."
+    "errorBody": "Wannan hanyar fita mara inganci ce ko ta ƙare. Don Allah tuntuɓi mu a info@theralinkapp.me idan kana buƙatar taimako."
   },
   "feelingPathways": {
     "heading": "Ina Jin...",
-    "subheading": "Ba ka tabbata ina za ka fara ba? Zaɴi abin da ya dace da yadda kake ji yanzu.",
+    "subheading": "Ba ka tabbata ina za ka fara ba? Zaɓi abin da ya dace da yadda kake ji yanzu.",
     "thenExplore": "Sannan bincika: {{action}}",
     "anxious": {
       "feeling": "Damuwa ko tsoro",
@@ -674,9 +969,9 @@
       "secondaryAction": "Hanyar Dawowa Daga Gajiyar Kai"
     },
     "sad": {
-      "feeling": "Baƴin Ciki ko Ƴasa",
+      "feeling": "Baƙin Ciki ko Ƙasa",
       "primaryAction": "Yi hira da Thera",
-      "secondaryAction": "Hanyar Yanayin Rai & Baƴin Ciki"
+      "secondaryAction": "Hanyar Yanayin Rai & Baƙin Ciki"
     },
     "lonely": {
       "feeling": "Kaɗaici ko Rabuwa",
@@ -705,23 +1000,23 @@
     "defaultTherapistName": "mai ba ka shawarwarin kwantar da hankali",
     "tryAgain": "Sake gwadawa",
     "reasons": {
-      "expired": "Wannan gayyatar ta ƴare. Tambayi mai ba ka shawarwarin kwantar da hankali ya aika sabo.",
+      "expired": "Wannan gayyatar ta ƙare. Tambayi mai ba ka shawarwarin kwantar da hankali ya aika sabo.",
       "email_mismatch": "An aika wannan gayyatar zuwa wani adireshin imel dabam. Tambayi mai ba ka shawarwarin kwantar da hankali ya sake aikawa zuwa wannan.",
       "accepted": "An yi amfani da wannan gayyatar tuni. Idan baka haɗu tukuna ba, nemi sabo.",
-      "declined": "An ƴi wannan gayyatar. Tambayi mai ba ka shawarwarin kwantar da hankali ya aika sabo.",
+      "declined": "An ƙi wannan gayyatar. Tambayi mai ba ka shawarwarin kwantar da hankali ya aika sabo.",
       "cancelled": "An cire wannan gayyatar. Tambayi mai ba ka shawarwarin kwantar da hankali ya aika sabo.",
       "revoked": "An cire wannan gayyatar. Tambayi mai ba ka shawarwarin kwantar da hankali ya aika sabo.",
       "inviter_not_verified_therapist": "Har yanzu ana bitar wannan mai ba da shawarwarin kwantar da hankali. Za ka iya haɗuwa da zarar an amince da asusunsa.",
-      "unauthenticated": "Don Allah a sake shiga, sannan a ƴara lambar.",
-      "empty": "Ƴara lambar ko hanyar tukuna.",
+      "unauthenticated": "Don Allah a sake shiga, sannan a ƙara lambar.",
+      "empty": "Ƙara lambar ko hanyar tukuna.",
       "already_used": "An yi amfani da wannan lambar tuni daga wani. Tambayi mai ba ka shawarwarin kwantar da hankali ya raba sabo."
     },
-    "fallbackError": "Wannan lamba bata dace ba. Duba ta, ko tambayi mai ba ka shawarwarin kwantar da hankali ya sake aikawa. Za ka iya ƴara shi daga baya ma a Saituna."
+    "fallbackError": "Wannan lamba bata dace ba. Duba ta, ko tambayi mai ba ka shawarwarin kwantar da hankali ya sake aikawa. Za ka iya ƙara shi daga baya ma a Saituna."
   },
   "lifeExperiencesSheet": {
     "title": "Abin da kake ɗauke dashi",
-    "pickAnything": "Zaɴi duk abin da yake jin gaskiya. Za ka iya canza wannan a kowane lokaci.",
-    "selectedCount": "{{count}} an zaɴa",
+    "pickAnything": "Zaɓi duk abin da yake jin gaskiya. Za ka iya canza wannan a kowane lokaci.",
+    "selectedCount": "{{count}} an zaɓa",
     "clearAll": "Share duka",
     "cancel": "Soke",
     "saving": "Ana ajiyewa…",
@@ -731,22 +1026,22 @@
     "savedDescription": "Ana sabunta mayar hankalin yau don dacewa da abin da kake ɗauke dashi."
   },
   "addToHomeBanner": {
-    "ariaLabel": "Ƴara Theralink zuwa shafin gidanka",
-    "title": "Ƴara Theralink zuwa shafin gidanka",
-    "iosHintBefore": "Taɴa",
+    "ariaLabel": "Ƙara Theralink zuwa shafin gidanka",
+    "title": "Ƙara Theralink zuwa shafin gidanka",
+    "iosHintBefore": "Taɓa",
     "iosHintAfter": "sannan \"Add to Home Screen\" don cikakken gogewa.",
     "tagline": "Samu sauri. Yana jin kamar manhaja ta gaskiya.",
-    "addToHomeScreen": "Ƴara zuwa Shafin Gida",
+    "addToHomeScreen": "Ƙara zuwa Shafin Gida",
     "dismiss": "Kashe",
-    "tapToAdd": "Taɴa a nan don ƴara Theralink zuwa Shafin Gidanka don gogewa mafi kyau.",
-    "iosSteps": "Taɴa Share, sannan Add to Home Screen."
+    "tapToAdd": "Taɓa a nan don ƙara Theralink zuwa Shafin Gidanka don gogewa mafi kyau.",
+    "iosSteps": "Taɓa Share, sannan Add to Home Screen."
   },
   "errorUi": {
     "fallback": {
       "goToDashboard": "Je zuwa Dashboard",
       "goToHome": "Je zuwa Gida",
       "title": "Wani abu bai yi daidai ba",
-      "body": "Yi haƴuri, wani abu wanda ba a tsammani ba ya faru. Gwada wannan shafin kuma ko koma gida.",
+      "body": "Yi haƙuri, wani abu wanda ba a tsammani ba ya faru. Gwada wannan shafin kuma ko koma gida.",
       "tryAgain": "Sake Gwadawa"
     },
     "pageBoundary": {
@@ -767,24 +1062,24 @@
       "make_sense": "Fahimtar tunanina",
       "be_heard": "Son a ji ni",
       "overwhelmed": "Jin an mamaye ni",
-      "relationships": "Damuwar alaƴa",
+      "relationships": "Damuwar alaƙa",
       "self_worth": "Darajar kai",
       "work": "Damuwar aiki",
       "sleep": "Gwagwarmayar barci",
       "anxious": "Damuwa",
       "anger": "Fushi",
-      "grief": "Baƴin ciki na rashi & rashi",
+      "grief": "Baƙin ciki na rashi & rashi",
       "hopeful": "Fatan Alheri",
       "grateful": "Godiya",
       "lonely": "Kaɗaici",
       "numb": "Rashin Jin Kome / Rabuwa",
       "evening_ritual": "Aikin yamma",
       "head": "Kai",
-      "throat_chest": "Maƴogwaro / Ƴirji",
+      "throat_chest": "Maƙogwaro / Ƙirji",
       "stomach": "Ciki",
       "shoulders": "Kafaɗu / Bayan sama",
       "hands": "Hannaye",
-      "legs": "Ƴafafu / Tafin ƴafafu"
+      "legs": "Ƙafafu / Tafin ƙafafu"
     }
   },
   "pwa": {
@@ -794,7 +1089,7 @@
   },
   "idleLogout": {
     "warningTitle": "Har yanzu kana nan?",
-    "warningBody": "Ba ka yi aiki ba na wani lokaci. Don sirrinka, za mu fita daka cikin daƴiƴoƴi {{count}}.",
+    "warningBody": "Ba ka yi aiki ba na wani lokaci. Don sirrinka, za mu fita daka cikin daƙiƙoƙi {{count}}.",
     "stayButton": "Ci gaba da zama a ciki",
     "signOutButton": "Fita yanzu",
     "signedOutToast": "An fita ka bayan lokacin rashin aiki."
@@ -806,10 +1101,10 @@
     "subjectLabel": "Batu",
     "categoryLabel": "Rukuni",
     "messageLabel": "Bayyana matsalar",
-    "creating": "Ana ƴirƴirawa…",
-    "create": "Ƴirƴiri takarda",
-    "createdTitle": "An ƴirƴiri takarda",
-    "createError": "Ba a iya ƴirƴirar takarda ba. Don Allah a sake gwadawa.",
+    "creating": "Ana ƙirƙirawa…",
+    "create": "Ƙirƙiri takarda",
+    "createdTitle": "An ƙirƙiri takarda",
+    "createError": "Ba a iya ƙirƙirar takarda ba. Don Allah a sake gwadawa.",
     "empty": "Ba ka buɗe wata takardar tallafi tukuna ba.",
     "backToList": "Koma zuwa takardu",
     "supportTeam": "Tallafi",
@@ -837,33 +1132,322 @@
     "introBody": "Minti ɗaya. Numfashi uku a hankali don natsar da jikinka, sannan ɗan matakin kwantar da hankali gajere. Kyauta, babu rajista.",
     "start": "Fara sake saita",
     "breathCount": "Numfashi {{current}} na {{total}}",
-    "breatheIn": "Shaƴa iska ta hanci",
+    "breatheIn": "Shaƙa iska ta hanci",
     "secondSip": "Ƴan iska na biyu, gajere",
     "breatheOut": "Numfashi dogo, a hankali ta baki",
     "skip": "Tsallake zuwa kwantar da hankali",
     "stepCount": "Mataki {{current}} na {{total}}",
     "groundSteps": [
       "Ambaci abubuwa 5 da za ka gani",
-      "Lura da abubuwa 4 da za ka ji, kamar ƴafafunka a bene",
+      "Lura da abubuwa 4 da za ka ji, kamar ƙafafunka a bene",
       "Saurara don abubuwa 3 da za ka ji da kunne",
-      "Nemo abubuwa 2 da za ka iya jin ƴamshinsu",
+      "Nemo abubuwa 2 da za ka iya jin ƙamshinsu",
       "Lura da abu 1 da za ka ɗandana"
     ],
-    "takeTime": "Ɗauki lokacinka. Taɴa idan a shirye.",
+    "takeTime": "Ɗauki lokacinka. Taɓa idan a shirye.",
     "next": "Na Gaba",
     "done": "An Kammala",
     "afterTitle": "Kyakkyawan aiki na dakatawa",
-    "afterBody": "Theralink kyauta ne ga mutane. Ajiye yadda kake ji, riƴe kayan aiki irin wannan kusa, kuma duba abin da yake taimaka maka a cikin lokaci.",
-    "createAccount": "Ƴirƴiri asusunka kyauta",
+    "afterBody": "Theralink kyauta ne ga mutane. Ajiye yadda kake ji, riƙe kayan aiki irin wannan kusa, kuma duba abin da yake taimaka maka a cikin lokaci.",
+    "createAccount": "Ƙirƙiri asusunka kyauta",
     "again": "Sake yi",
     "disclaimer": "Theralink ba hidimar gaggawa ba ne. Idan za ka iya cutar kanka ko wani,",
     "disclaimerLink": "nemi taimako na gaggawa yanzu"
   },
   "smartSearch": {
     "crisisBody": "Idan mai yiwuwa ba ka cikin aminci, akwai mutane na gaske da za su iya taimakawa yanzu, a kowane lokaci.",
-    "getHelp": "Nemi taimako yanzu"
+    "getHelp": "Nemi taimako yanzu",
+    "kindRead": "Laburare",
+    "start": "Fara",
+    "metaTitle": "Bincike | Theralink",
+    "metaDescription": "Nemo taimakon da ya dace da abin da kake ciki.",
+    "kindMoment": "Moment",
+    "kindExercise": "Atisaye",
+    "theraDefault": "Za mu iya tattauna wani abu?",
+    "label": "Me ke faruwa?",
+    "placeholder": "Me ke faruwa?",
+    "clear": "Share",
+    "emptyTitle": "Gaya mana abin da ke faruwa",
+    "emptyBody": "Yi amfani da kalmominka. Mu za mu nemo wurin da ya fi dacewa a fara.",
+    "try1": "Tsohon masoyi ya aiko mini saƙo",
+    "try2": "Ba na iya barci kafin jarabawata",
+    "try3": "Shugabana a aiki ya yi mini tsawa",
+    "try4": "Ina jin kaɗaici",
+    "crisisKicker": "Ba sai ka fuskanci wannan kai kaɗai ba",
+    "crisisTitle": "Don Allah ka yi magana da mutum yanzu",
+    "whenSafe": "Idan ka tsira daga haɗari",
+    "reachOne": "Tuntuɓi mutum ɗaya",
+    "reachOneWhy": "Gajerun matakai don barin wani ya shigo.",
+    "talkThera": "Tattauna shi da Thera",
+    "startHere": "Fara a nan",
+    "alsoFits": "Wannan ma ya dace",
+    "noneTitle": "Babu abin da ya dace daidai tukuna",
+    "noneBody": "Yi masa Moment: rubuta abin da ke faruwa ka samu gajerun matakai masu amfani.",
+    "makeMoment": "Shirya matakaina",
+    "thinking": "Ana nemo abin da ya fi dacewa…",
+    "notQuite": "Ba shi ba ne daidai? Yi naka Moment",
+    "footnote": "An daidaita bisa ma'ana, ba kalmomi daidai ba. Ba a ajiye abin da ka rubuta."
   },
   "selfHarmHelpNote": {
-    "link": "Nemi taimako yanzu"
-  }
+    "link": "Nemi taimako yanzu",
+    "body": "Na gode da ka gaya mana. Ka cancanci samun tallafi a kan wannan."
+  },
+  "profileOverview": {
+    "back": "Koma baya",
+    "focusAreas": "Wuraren mayar da hankali",
+    "settings": "Saituna",
+    "subscriptionDetail": "Tsarinka",
+    "checkIns": "Rajistoci",
+    "name": "Suna",
+    "app": "Manhaja",
+    "practices": "Atisaye",
+    "you": "Kai",
+    "focusNone": "Ba a zaɓa ba tukuna",
+    "focusMany": "{{first}} da ƙarin {{count}}",
+    "nameFailed": "Ba a iya ajiye sunanka ba",
+    "daysWith": "Kwanaki tare da mu",
+    "since": "Tare da Theralink tun {{date}}",
+    "addName": "Ƙara suna",
+    "email": "Imel",
+    "settingsDetail": "Sanarwa, sirri, harshe",
+    "subscription": "Biyan rajista",
+    "help": "Taimako da tallafi",
+    "signOut": "Fita",
+    "editName": "Sunanka",
+    "cancel": "Soke",
+    "save": "Ajiye"
+  },
+  "back": "Koma baya",
+  "free": {
+    "back": "Koma baya",
+    "yourPlan": "Tsarinka",
+    "shareText": "Theralink yana taimaka mini kula da lafiyar hankalina. Kyauta ne.",
+    "copied": "An kwafi hanya",
+    "theraDaily": "Thera, har amsoshi 100 a rana",
+    "moments": "Dukkan Moments da Kayan Aiki",
+    "checkins": "Rajistar yau da kullum da Ci gaba",
+    "library": "Laburare da darussa",
+    "therapist": "Haɗuwa da mai ba ka shawarwarin kwantar da hankali",
+    "title": "Theralink kyauta ne",
+    "subtitle": "Duk abin da ke ƙasa naka ne, ba tare da biyan kuɗi ba.",
+    "planDetails": "Bayanan tsari",
+    "included": "Abin da aka haɗa",
+    "shareTitle": "Raba Theralink",
+    "shareBody": "Ka san wanda zai iya taimaka wa? Aika masa hanyarka.",
+    "shareButton": "Raba hanyata",
+    "plusNote": "Kana so ka ƙara yin magana da Thera? Thera Plus na zaɓi ne: har amsoshi 1,000 a rana kan £4.99 a wata.",
+    "plusLink": "Duba Thera Plus",
+    "sessions": "Ana biyan kuɗin zama da mai ba da shawarwarin kwantar da hankali a shafinsa na ajiyar zama."
+  },
+  "therapistSessionCard": {
+    "cancelTitle": "A soke wannan zama?",
+    "minutes": "Minti {{count}}",
+    "join": "Shiga bidiyo",
+    "completed": "An kammala",
+    "video": "Bidiyo",
+    "cancelled": "An soke",
+    "noShow": "Bai zo ba",
+    "startingSoon": "Zai fara nan ba da daɗewa ba",
+    "liveNow": "Ana yi yanzu",
+    "startsIn": "Zai fara {{when}}",
+    "brief": "Taƙaitawa",
+    "moreActions": "Ƙarin ayyuka don wannan zama",
+    "addGoogle": "Ƙara a Google Calendar",
+    "addOther": "Ƙara a Apple, Outlook ko wani",
+    "cancelSession": "Soke zama",
+    "joinNote": "Ana buɗe shiga minti 10 kafin lokaci · Yana aiki a burauza, ba a buƙatar manhaja",
+    "cancelDescription": "Za a sanar da {{name}} cewa an soke zaman.",
+    "keep": "Riƙe zaman"
+  },
+  "invitationLink": {
+    "review": "Dubawa",
+    "many": "Gayyata {{count}} daga masu ba da shawarwarin kwantar da hankali suna jira",
+    "one": "{{name}} ya gayyace ka ku haɗu",
+    "oneNoName": "Mai ba da shawarwarin kwantar da hankali ya gayyace ka ku haɗu"
+  },
+  "concept": {
+    "navPricing": "Farashi",
+    "resetStep1": "Rage saurin numfashinka",
+    "f": {
+      "c1t": "Tallafi a daidai lokacin",
+      "c1b": "Atisayen Yanzu da aka ja-goranta don firgita, tunani mai yawa, yanayin rai mara kyau da darare babu barci.",
+      "c2t": "Sirri da tsaro",
+      "c2b": "An rufe da rufuffin shaida yayin ajiyewa da yayin tafiya. Ba a taɓa amfani da kalmominka don horar da AI.",
+      "c3t": "Ci gaba da kalmominka",
+      "c3b": "Duba abin da ke taimakawa, an ɗauko shi daga abin da ka rubuta da gaske kawai.",
+      "c4t": "Mutane na gaske idan kana buƙatarsu",
+      "c4bNoCircles": "Nemo mai ba da shawarwarin kwantar da hankali, haɗa wanda kake gani yanzu, ko raba taƙaitawa da likitanka (GP).",
+      "t1t": "Kula da abokan ciniki",
+      "t1b": "Ganin abokan cinikinka, zamani, bayanai da aikin tsakanin zamani duk a wuri ɗaya.",
+      "t2t": "Tsaro da bin doka",
+      "t2b": "Rufuffin shaida na AES-256, tsauraran dokokin shiga da sarrafa bayanai da ya dace da GDPR.",
+      "t3t": "Fahimta mai amfani",
+      "t3b": "Taƙaitawa kafin zama da aka gina daga abin da abokan ciniki suka rubuta da gaske.",
+      "t4t": "Ya dace da kowane wurin aiki",
+      "t4b": "An tsara shi don masu aiki su kaɗai, ƙungiyoyin masu jiyya da ƙungiyoyi."
+    },
+    "featuresEyebrow": "Hanyar gaba mai ƙarin tausayin ɗan Adam",
+    "featuresTitle": "Duk abin da kake buƙata don kulawar lafiyar hankali mafi kyau",
+    "featuresSub": "Kayan aiki a haɗe. Fahimta mai ma'ana. Ƙarin kusanci ga kowa.",
+    "forProviders": "Don masu ba da kulawa",
+    "navProviders": "Don masu ba da kulawa",
+    "forOrganisations": "Don ƙungiyoyi",
+    "navOrganisations": "Don ƙungiyoyi",
+    "previewNoteFeatures": "Misalan shafuka daga Theralink.",
+    "cardBreathing": "Atisayen numfashi",
+    "breatheIn": "Shaƙa iska",
+    "resetStep2": "Faɗi abubuwa 5 da kake iya gani",
+    "resetStep3": "Zaɓi ƙaramin mataki ɗaya na gaba",
+    "cardReset": "Hutun daƙiƙa 60",
+    "cardReflection": "Bayanin tsakanin zamani",
+    "cardReflectionText": "Abin da ya taimaka yau, da abin da nake so in kawo zamana na gaba.",
+    "cardReflectionNote": "Sirrinka ne. Raba shi idan ka zaɓa kawai.",
+    "navResources": "Albarkatu",
+    "getStarted": "Fara"
+  },
+  "copingPlan": {
+    "saving": "Ana ajiyewa…",
+    "close": "Rufe",
+    "clientHeading": "Shirin jurewarka",
+    "clientNote": "An rubuta tare da mai ba ka shawarwarin kwantar da hankali. An sabunta {{date}}.",
+    "emergency": "Idan kana cikin haɗari na nan take, yi amfani da shafin Nemi taimako ko ka kira lambar gaggawa ta yankinku.",
+    "saveFailed": "Ba a iya ajiye shirin jurewa ba",
+    "saved": "An raba shirin jurewa da abokin cinikinka",
+    "heading": "Shirin jurewa na kai",
+    "sharedNote": "Abokin cinikinka zai iya buɗe wannan shiri daga Mai ba ni shawarwarin kwantar da hankali.",
+    "emptyNote": "Ku rubuta shiri tare don lokuta mafi wuya. Abokin cinikinka zai gan shi da zarar ka ajiye.",
+    "edit": "Duba ko gyara shiri",
+    "create": "Ƙirƙiri shirin jurewa",
+    "save": "Ajiye ka raba"
+  },
+  "safetyPlan": {
+    "edit": "Gyara",
+    "makeTitle": "Yi shirin aminci",
+    "makeBody": "Ya fi kyau a yi shi a ranar da kake cikin natsuwa. Sannan zai kasance a nan duk lokacin da kake buƙatar sa.",
+    "helps": "Abin da ke taimaka mini",
+    "around": "Mutane da wuraren da zan kasance tare da su",
+    "safer": "Ƙara tsaron wurin da nake",
+    "reasons": "Abin da yake da muhimmanci a gare ni",
+    "title": "Shirin amincina",
+    "people": "Mutanen da zan iya kira",
+    "call": "Kira {{name}}"
+  },
+  "getBack": {
+    "edit": "Gyara",
+    "thisWeek": "Wannan mako",
+    "worthKnowing": "Yana da kyau ka sani",
+    "copy": "Kwafi",
+    "reading": "Ana karanta abin da ka rubuta…",
+    "title": "Abin da za ka samu",
+    "standsOut": "Abin da ya fito fili",
+    "copied": "An kwafi",
+    "doneEditing": "An gama"
+  },
+  "savedNotice": {
+    "title": "An ajiye",
+    "open": "Buɗe",
+    "where": "An ajiye a Aikinka da aka ajiye."
+  },
+  "homeRail": {
+    "helpTitle": "Nemi taimako yanzu",
+    "prompt1": "Ina da abubuwa da yawa a raina",
+    "prompt2": "Ina jin damuwa",
+    "prompt3": "Ina son wani ya taimaka mini in ga abin ta wata fuska",
+    "theraSub": "Wurin tallafi, a kowane lokaci.",
+    "hiName": "Sannu {{name}}, yaya kake ji yau?",
+    "hi": "Sannu, yaya kake ji yau?",
+    "message": "Aika wa Thera saƙo…",
+    "helpSub": "Idan kana cikin yanayin gaggawa ko kana buƙatar tallafi nan take, ba kai kaɗai ba ne.",
+    "viewResources": "Duba albarkatu"
+  },
+  "languagePicker": {
+    "label": "Harshe: {{language}}"
+  },
+  "unsaved": {
+    "title": "A fita ba tare da ajiyewa ba?",
+    "bodyWith": "Za ka rasa {{what}}. Ba za a iya dawo da shi ba.",
+    "body": "Za ka rasa abin da ka rubuta a nan. Ba za a iya dawo da shi ba.",
+    "keepEditing": "Ci gaba da gyarawa",
+    "discard": "Zubar ka fita"
+  },
+  "evening": {
+    "eyebrow": "Natsuwar yamma",
+    "doneTitleName": "Ka yi abin da ya isa yau. Mu kwana lafiya, {{name}}.",
+    "doneTitle": "Ka yi abin da ya isa yau. Mu kwana lafiya.",
+    "doneBody": "Za ka iya ajiye wayarka yanzu. Gobe sabuwar farawa ce.",
+    "title": "Rufe ranar a hankali",
+    "focusClosure": "Ƙarshe mai natsuwa game da wuraren da ka zaɓa, ba tare da ƙarin aiki a kansu a daren nan ba.",
+    "oneIsEnough": "Zaɓi ɗaya kawai. Ya isa a daren nan."
+  },
+  "quoteBand": {
+    "text": "\"Tallafi mafi kyau ga abokin ciniki tsakanin zamani. Rage nauyin tunani ga mai ba da shawarwarin kwantar da hankali.\"",
+    "attr": "Alƙawarin Theralink"
+  },
+  "emailAllNotifications": {
+    "saveFailed": "Ba a iya ajiye wannan saitin ba",
+    "label": "Aiko mini sanarwata ta imel",
+    "desc": "Samu imel duk lokacin da sabon abu ya bayyana a sanarwarka."
+  },
+  "chatConcept": {
+    "welcome": "Sannu, ni ce Thera.",
+    "introductionShort": "Ina nan don in saurara in taimaka da duk abin da ke ranka.",
+    "urgentTitle": "Kana buƙatar tallafin gaggawa?",
+    "urgentDescription": "Idan kana cikin yanayin gaggawa ko kana jin ba ka cikin aminci, don Allah ka nemi taimako nan take.",
+    "getHelp": "Nemi Taimako Yanzu",
+    "placeholder": "Faɗi abin da ke ranka..."
+  },
+  "addClients": {
+    "byEmail": "Gayyata ta imel",
+    "shareLink": "Raba hanyar gayyatarka",
+    "import": "Shigo da jeri",
+    "title": "Ƙara abokan ciniki",
+    "linkTitle": "Hanyar gayyatarka",
+    "linkDesc": "Raba hanya ko lamba da ke haɗa wani da kai."
+  },
+  "assignmentOutcome": {
+    "completedOn": "An kammala {{date}}",
+    "score": "Maki {{score}} · {{severity}}",
+    "noScore": "Babu amsoshin takardar tambayoyi da aka ajiye tun lokacin da aka ba da wannan.",
+    "noNote": "Abokin ciniki bai bar bayani ba."
+  },
+  "calendarFeedCard": {
+    "addGoogle": "Ƙara a Google Calendar",
+    "failed": "Hakan bai yi nasara ba",
+    "failedDesc": "Ba a canja komai ba. Don Allah a sake gwadawa.",
+    "replaced": "An ƙirƙiri sabuwar hanya. Tsohuwar ta daina aiki.",
+    "turnedOff": "An kashe hanyar kalanda.",
+    "addApple": "Ƙara a Apple Calendar",
+    "addOutlook": "Ƙara a Outlook",
+    "copied": "An kwafi hanyar kalanda",
+    "copyFailed": "Ba a iya kwafa ba. Zaɓi hanyar ka kwafa ta da hannu.",
+    "title": "Hanyar kalanda",
+    "intro": "Duba zamanka na Theralink a kalandar Google, Apple ko Outlook, tare da sauran komai. Zamani suna bayyana a matsayin \"Theralink session\" ba tare da sunayen abokan ciniki ba.",
+    "loadFailed": "Ba a iya loda hanyar kalandarka ba a yanzu. Sake buɗe wannan sashe don sake gwadawa.",
+    "create": "Ƙirƙiri hanyar kalandata",
+    "linkLabel": "Hanyar kalandarka ta sirri",
+    "copy": "Kwafi hanya",
+    "howTitle": "Yadda za a ƙara ta",
+    "howGoogle": "Google Calendar: maɓallin da ke sama yana buɗe shi da hanyar an riga an cike ta. Don yin ta da hannu, yi amfani da kwamfuta a calendar.google.com: Other calendars, alamar ƙari, sannan \"From URL\". Manhajar Google Calendar ta waya ba za ta iya ƙara hanyoyi ba.",
+    "howApple": "Apple Calendar: File, sannan \"New Calendar Subscription\". Manna hanyar.",
+    "howOutlook": "Outlook: Add calendar, sannan \"Subscribe from web\". Manna hanyar.",
+    "delay": "Manhajojin kalanda suna sabuntawa bisa jadawalinsu, don haka sabon zama na iya ɗaukar ƴan awanni kafin ya bayyana a can. Theralink kanta tana da sabon bayani koyaushe.",
+    "secret": "Duk wanda yake da wannan hanyar zai iya ganin lokutan zamanka, don haka ka riƙe ta a wurinka kaɗai. Idan aka raba ta bisa kuskure, sauya ta.",
+    "replace": "Sauya hanya",
+    "turnOff": "Kashe"
+  },
+  "guide": {
+    "readMore": "Karanta jagorar Laburare: {{title}}"
+  },
+  "changeFailed": {
+    "body": "Ba a ajiye wannan canjin ba. Don Allah a sake gwadawa."
+  },
+  "saveFailed": {
+    "title": "Ba a ajiye ba tukuna",
+    "body": "Kalmominka suna nan har yanzu. Duba haɗin yanar gizonka ka sake gwadawa."
+  },
+  "loading": "Don Allah jira...",
+  "journalNewEntry": {
+    "pageTitle": "Sabuwar shigarwar diary"
+  },
+  "skipToContent": "Tsallaka zuwa babban abun ciki"
 }

@@ -95,7 +95,9 @@
   "adminHeader": {
     "brand": "Theralink",
     "roleLabel": "管理者",
-    "dashboard": "ダッシュボード"
+    "dashboard": "ダッシュボード",
+    "refreshAriaLabel": "更新",
+    "back": "戻る"
   },
   "statsGrid": {
     "totalUsers": "ユーザー総数",
@@ -127,7 +129,13 @@
     "activeFlag": "アクティブなフラグ",
     "user": "ユーザー",
     "resolve": "解決する",
-    "noFlags": "リスクフラグが見つかりません。"
+    "noFlags": "リスクフラグが見つかりません。",
+    "countsOnlyDescription": "件数のみの表示です。Theralinkは人が監視していないため、個々のフラグはここに表示されません。つながっているセラピストは、自分のクライアントのフラグを確認できます。",
+    "last7Days": "直近7日間",
+    "last30Days": "直近30日間",
+    "bySourceCaption": "直近30日間のフラグ（発生元別）",
+    "source": "発生元",
+    "count": "件数"
   },
   "userCard": {
     "noNickname": "ニックネームなし",
@@ -183,7 +191,13 @@
     "toastUserSuspended_one": "ユーザーを{{count}}日間停止しました",
     "toastUserSuspended_other": "ユーザーを{{count}}日間停止しました",
     "toastModerationCleared": "モデレーション対応を解除しました",
-    "caseloadActiveClients": "アクティブなクライアント"
+    "caseloadActiveClients": "アクティブなクライアント",
+    "roleSelectAriaLabel": "役割",
+    "viewCaseload": "担当状況を表示",
+    "caseloadLoading": "担当状況の概要を読み込み中...",
+    "caseloadOpenRiskFlags": "未対応のリスクフラグ",
+    "caseloadQuiet7d": "7日以上利用なし",
+    "caseloadQuiet14d": "14日以上利用なし"
   },
   "applicationFullDetail": {
     "preparingLinks": "安全なリンクを準備しています…",
@@ -295,7 +309,15 @@
     "heading": "ユーザーフィードバック（{{count}}件）",
     "noFeedback": "まだフィードバックの投稿はありません。",
     "from": "送信元：{{email}}",
-    "page": "ページ：{{url}}"
+    "page": "ページ：{{url}}",
+    "typeHelpfulness": "役立ち度",
+    "typeProgramme": "プログラムへのフィードバック",
+    "typeTool": "ツールへのフィードバック",
+    "typeNote": "改善のためのメモ",
+    "typeMoment": "モーメントへのフィードバック",
+    "typeCheckin": "チェックインへのフィードバック",
+    "typeFocus": "アクションへのフィードバック",
+    "typeWeekly": "週間フィードバック"
   },
   "funnelAnalyticsDashboard": {
     "retry": "再試行",
@@ -314,7 +336,9 @@
     "outOf100Finished": "100人あたりの完了人数",
     "stepByStep": "ステップごとの離脱",
     "activityHeading": "日別のアクティビティ",
-    "activityDescription": "この期間、1日あたりに発生したサインアップ関連の操作の件数です。"
+    "activityDescription": "この期間、1日あたりに発生したサインアップ関連の操作の件数です。",
+    "refreshAriaLabel": "更新",
+    "dateRangeAriaLabel": "期間"
   },
   "profileChangesTab": {
     "emptyValue": "—",
@@ -381,7 +405,8 @@
     "topCampaigns": "上位キャンペーン",
     "utmCampaign": "utm_campaign",
     "signUps": "登録数",
-    "advancedToggle": "詳細（臨床・エンゲージメント情報）"
+    "advancedToggle": "詳細（臨床・エンゲージメント情報）",
+    "dateRangeAriaLabel": "期間"
   },
   "userGrowthChart": {
     "chartLabelNewUsers": "新規ユーザー",
@@ -703,7 +728,12 @@
     "toastSessionApprovedTitle": "セッションが承認されました",
     "toastSessionApprovedDescription": "セッションが支払いのために承認されました。",
     "toastSessionRejectedTitle": "セッションが拒否されました",
-    "toastPayoutMarkedPaidTitle": "支払いが完了としてマークされました"
+    "toastPayoutMarkedPaidTitle": "支払いが完了としてマークされました",
+    "pauseAssignmentAria": "担当割り当てを一時停止",
+    "resumeAssignmentAria": "担当割り当てを再開",
+    "terminateAssignmentAria": "担当割り当てを終了",
+    "approveSessionAria": "セッションを承認",
+    "rejectSessionAria": "セッションを却下"
   },
   "therapistApplications": {
     "error": "エラー",
@@ -1084,7 +1114,46 @@
     "intake": "クライアント受け入れパイプライン",
     "nav": {
       "profileChanges": "プロフィール変更",
-      "supportTickets": "サポートチケット"
-    }
+      "supportTickets": "サポートチケット",
+      "today": "今日",
+      "overview": "概要",
+      "growth": "成長",
+      "funnel": "登録ファネル",
+      "whoUses": "利用者の傾向",
+      "people": "人",
+      "users": "ユーザー",
+      "applications": "応募",
+      "verifications": "資格確認",
+      "pilot": "パイロット利用",
+      "waitlist": "順番待ちリスト",
+      "earlyAccess": "早期アクセス",
+      "safety": "安全とサポート",
+      "riskFlags": "リスクフラグ",
+      "feedback": "フィードバック",
+      "errors": "エラー",
+      "moderators": "モデレーター",
+      "content": "コンテンツ",
+      "circles": "サークル",
+      "tracks": "トラック",
+      "agendas": "アジェンダ",
+      "listings": "掲載情報",
+      "system": "システム",
+      "featureSwitches": "機能の切り替え",
+      "access": "アクセスと招待",
+      "settings": "コンテンツと設定"
+    },
+    "menuLabel": "管理メニュー",
+    "todayTitle": "今日",
+    "needsYou": "対応が必要",
+    "comingBack": "利用者は戻ってきていますか？",
+    "needs": {
+      "applications": "審査待ちの応募",
+      "verification": "確認待ちの免許",
+      "supportTickets": "未解決のサポート依頼",
+      "flags": "未対応のリスクフラグ",
+      "errors": "今日の新しいエラー",
+      "feedback": "今週のフィードバック"
+    },
+    "allTime": "これまでの合計"
   }
 }

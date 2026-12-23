@@ -18,7 +18,10 @@
     "worksInEU": "Virker i EU og mange andre lande",
     "policeFireMedical": "Politi, brand, sundhed",
     "emergencyServices": "Alarmtjenester",
-    "tapToCall": "Tryk på et nummer for at ringe. Hvis du er i tvivl om hvilket, kan du prøve 112 (virker i mange lande)."
+    "tapToCall": "Tryk på et nummer for at ringe. Hvis du er i tvivl om hvilket, kan du prøve 112 (virker i mange lande).",
+    "callNumber": "Ring {{number}}",
+    "inCountry": "Alarmtjenester, {{country}}",
+    "elsewhere": "Er du et andet sted lige nu?"
   },
   "crisis": {
     "title": "Krisehjælp",
@@ -26,7 +29,8 @@
     "hotlines": "Krisetelefoner",
     "text": "SMS-støtte",
     "chat": "Onlinechat",
-    "emergencyNotice": "Hvis du føler dig utryg, tænker på selvskade eller frygter at skade andre, skal du kontakte dit lokale alarmnummer med det samme. Theralink kan ikke levere akuthjælp."
+    "emergencyNotice": "Hvis du føler dig utryg, tænker på selvskade eller frygter at skade andre, skal du kontakte dit lokale alarmnummer med det samme. Theralink kan ikke levere akuthjælp.",
+    "emergencyNoticeShort": "I fare lige nu? Ring til dit lokale alarmnummer."
   },
   "grounding": {
     "title": "Jordforbindelsesteknikker",
@@ -57,7 +61,9 @@
     "searchTip": "Søg på \"[dit land] krisetelefon\" eller \"psykisk sundhed hjælpelinje\"",
     "hospitalTip": "Kontakt lokale hospitaler eller sundhedstjenester for akut psykisk hjælp",
     "generalEmergencyTip": "I mange lande kan de generelle alarmtjenester (f.eks. 911, 999 eller 112) hjælpe",
-    "findHelpline": "Find en hjælpelinje (findahelpline.com)"
+    "findHelpline": "Find en hjælpelinje (findahelpline.com)",
+    "helplinesNearYou": "Hjælpelinjer nær dig",
+    "callTitle": "Ring til {{title}} på {{phone}}"
   },
   "calm": {
     "title": "Find ro nu",
@@ -77,5 +83,11 @@
     "warningSigns": "Advarselstegn",
     "copingStrategies": "Mestringsstrategier",
     "supportContacts": "Støttekontakter"
+  },
+  "orgSupport": {
+    "title": "Støtte fra din organisation",
+    "titleNamed": "Støtte fra {{org}}",
+    "line": "Medarbejderrådgivning",
+    "contact": "Kontaktperson for trivsel"
   }
 }

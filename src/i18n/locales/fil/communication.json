@@ -7,9 +7,9 @@
     "dateYesterday": "Kahapon",
     "noMessagesYet": "Wala pang mensahe.",
     "safeguardingFlag": "Safeguarding flag",
-    "crisisWarningWithCall": "Hindi para sa agarang suporta ang Theralink. Kung ikaw ay nasa krisis, makipag-ugnayan sa <call>{{lineName}} {{lineNumber}}</call> o <emergency>{{emergencyNumber}}</emergency>. Maaaring hindi makita ng iyong therapist ang iyong mensahe hanggang sa susunod mong session.",
-    "crisisWarningNoCall": "Hindi para sa agarang suporta ang Theralink. Kung ikaw ay nasa krisis, makipag-ugnayan sa <emergency>{{emergencyNumber}}</emergency>. Maaaring hindi makita ng iyong therapist ang iyong mensahe hanggang sa susunod mong session.",
-    "crisisWarningNoCountry": "Hindi para sa agarang suporta ang Theralink. Kung ikaw ay nasa krisis, tingnan ang <helpLink>suporta sa krisis para sa iyong bansa</helpLink>. Maaaring hindi makita ng iyong therapist ang iyong mensahe hanggang sa susunod mong session.",
+    "crisisWarningWithCall": "Hindi para sa mga emergency, at maaaring abutin ng isang araw ang sagot. Kung may krisis, tumawag sa <call>{{lineName}} {{lineNumber}}</call> o <emergency>{{emergencyNumber}}</emergency>.",
+    "crisisWarningNoCall": "Hindi para sa mga emergency, at maaaring abutin ng isang araw ang sagot. Kung may krisis, tumawag sa <emergency>{{emergencyNumber}}</emergency>.",
+    "crisisWarningNoCountry": "Hindi para sa mga emergency, at maaaring abutin ng isang araw ang sagot. Kung may krisis, <helpLink>humingi ng tulong ngayon</helpLink>.",
     "messagingPaused": "Naka-pause ang pagmemensahe",
     "messagingPausedBodyWithNumber": "Naka-hold ang account ng iyong therapist. Makikita pa rin ang dating kasaysayan ng chat. Para sa agarang suporta, tingnan ang <helpLink>Humingi ng tulong</helpLink> o tumawag sa <emergency>{{emergencyNumber}}</emergency>.",
     "messagingPausedBodyNoNumber": "Naka-hold ang account ng iyong therapist. Makikita pa rin ang dating kasaysayan ng chat. Para sa agarang suporta, tingnan ang <helpLink>Humingi ng tulong</helpLink>.",
@@ -34,7 +34,8 @@
     "emergencyLabel": "Mga serbisyong pang-emergency",
     "quietHoursTitle": "Hindi available ang iyong therapist sa ngayon",
     "quietHoursBody": "Hindi tumatanggap ng mga mensahe ang iyong therapist mula {{start}} hanggang {{end}}. Makikita pa rin ang dating kasaysayan ng chat. Banggitin ito sa susunod mong session kung gusto mo itong gamitin.",
-    "quietHoursNotice": "Hindi tumatanggap ng mga mensahe ang iyong therapist mula {{start}} hanggang {{end}}."
+    "quietHoursNotice": "Hindi tumatanggap ng mga mensahe ang iyong therapist mula {{start}} hanggang {{end}}.",
+    "messageName": "I-message si {{name}}"
   },
   "videoSessionCard": {
     "cancelled": "Kinansela",
@@ -47,7 +48,7 @@
     "durationMinutes": "({{count}} min)",
     "startsIn": "Magsisimula {{time}}",
     "zoomReady": "Handa na ang link ng Zoom meeting",
-    "jitsiNote": "Nagbubukas ng pribadong video room sa iyong browser. Hindi kailangan ng app o account.",
+    "jitsiNote": "Nagbubukas ng pribadong video room sa browser mo. Hindi kailangan ng app o account.",
     "joinInBrowser": "Sumali sa video call",
     "cancelSessionTitle": "Kanselahin ang Session?",
     "cancelSessionDescription": "Sigurado ka bang gusto mong kanselahin ang video session na ito? Hindi na ito maaaring bawiin.",
@@ -61,7 +62,7 @@
     "cancelFailedToastDescription": "May nangyaring mali. Pakisubukang muli."
   },
   "typingIndicator": {
-    "avatarAlt": "Thera assistant"
+    "avatarAlt": "Assistant na si Thera"
   },
   "sessionRoom": {
     "clientFallback": "Client",
@@ -119,6 +120,35 @@
     "linkError": "The call couldn’t be opened just now.",
     "tryAgain": "Try again",
     "therapistFallback": "ang iyong therapist",
-    "days_other": "{{count}} araw"
+    "days_other": "{{count}} araw",
+    "message": "I-message si {{name}}",
+    "days_one": "{{count}} araw",
+    "toGo": "pa",
+    "tomorrow": "Bukas",
+    "now": "Ngayon na",
+    "kicker": "Session sa video · {{count}} min",
+    "joinLabel": "Sumali",
+    "meta": "Video · {{count}} minuto · Magsisimula {{time}}",
+    "opensWindow": "Bubukas sa sarili nitong window. Panatilihing bukas ang page na ito.",
+    "opensBefore": "Bubukas 10 minuto bago magsimula",
+    "beforeJoin": "Bago ka sumali",
+    "tipSpace": "Tahimik at pribadong lugar",
+    "tipHeadphones": "Headphones",
+    "tipCamera": "Naka-on ang camera at mic",
+    "forSession": "Para sa session na ito",
+    "topics": "Mga paksang pag-uusapan",
+    "topicsDetail": "Tingnan o magdagdag ng paksa",
+    "calendar": "Idagdag sa kalendaryo",
+    "calendarDetail": "Google, Apple o Outlook",
+    "calendarOther": "Apple, Outlook o iba pa",
+    "messageDetail": "Kung mahuhuli ka",
+    "briefMissing": "May ilang hindi na-load dito, na maaaring kasama ang mga flag sa kaligtasan. Huwag itong basahin na ayos ang lahat.",
+    "endFailed": "Hindi matapos ang session sa ngayon",
+    "tryAgainShort": "Pakisubukang muli.",
+    "end": "Tapusin ang session",
+    "endConfirm": "Tapusin ang session",
+    "endTitle": "Tapusin ang session para sa inyong dalawa?",
+    "endBody": "Magsasara ang tawag para sa iyo at kay {{name}}, at mamarkahang tapos ang session.",
+    "keepGoing": "Magpatuloy"
   }
 }

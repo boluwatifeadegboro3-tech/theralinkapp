@@ -52,7 +52,10 @@
     "yourResponses": "Câu trả lời của bạn",
     "notAvailable": "Không có",
     "disclaimerLabel": "Tuyên bố miễn trừ:",
-    "disclaimerText": "Công cụ sàng lọc này không phải là công cụ chẩn đoán. Kết quả nên được thảo luận với một chuyên gia y tế có trình độ để được đánh giá đúng cách và có khuyến nghị điều trị phù hợp."
+    "disclaimerText": "Công cụ sàng lọc này không phải là công cụ chẩn đoán. Kết quả nên được thảo luận với một chuyên gia y tế có trình độ để được đánh giá đúng cách và có khuyến nghị điều trị phù hợp.",
+    "selfHarmTitle": "Bạn cho chúng tôi biết bạn đã có suy nghĩ muốn làm đau bản thân",
+    "selfHarmBody": "Cảm ơn bạn đã thành thật. Bạn xứng đáng được hỗ trợ trong chuyện này, dù điểm số của bạn thế nào. Vui lòng nói chuyện với ai đó ngay hôm nay. Nếu bạn có thể hành động theo những suy nghĩ này, hãy gọi dịch vụ cấp cứu ngay.",
+    "selfHarmPlan": "Mở trợ giúp khủng hoảng và kế hoạch an toàn của tôi"
   },
   "reminder": {
     "title": "Nhắc nhở đánh giá",
@@ -133,7 +136,12 @@
       "gad7": "Rối loạn Lo âu Lan tỏa-7 (GAD-7). Thước đo mức độ lo âu đã được kiểm chứng",
       "who5": "Chỉ số Sức khỏe tinh thần WHO (WHO-5). Đo lường sức khỏe tâm lý tích cực",
       "dass21": "DASS-21. Ba thang đo phụ đã được kiểm chứng trong một đánh giá toàn diện"
-    }
+    },
+    "back": "Quay lại",
+    "titlePlain": "Đánh giá định kỳ",
+    "introPlain2": "Vài câu hỏi để xem bạn đang thế nào.",
+    "pastResults": "Kết quả trước đây",
+    "lastResult": "Gần nhất: {{result}}"
   },
   "clinicalInfo": {
     "phq9": {

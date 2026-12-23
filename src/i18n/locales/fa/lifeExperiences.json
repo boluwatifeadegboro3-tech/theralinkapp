@@ -35,6 +35,22 @@
     "hidden_struggles": {
       "title": "دشواری‌های پنهان",
       "subtitle": "چیزهایی که در دل نگه داشته‌اید"
+    },
+    "anxiety_and_fear": {
+      "title": "اضطراب و ترس",
+      "subtitle": "آنچه شما را مضطرب می‌کند"
+    },
+    "health_and_body": {
+      "title": "سلامت و بدن",
+      "subtitle": "تأثیر بدنتان بر شما"
+    },
+    "habits_and_coping": {
+      "title": "عادت‌ها و راه‌های کنار آمدن",
+      "subtitle": "شیوه‌های کنار آمدنی که می‌خواهید تغییر دهید"
+    },
+    "belonging_and_identity": {
+      "title": "تعلق و هویت",
+      "subtitle": "کیستی شما در جهان"
     }
   },
   "items": {
@@ -129,6 +145,30 @@
     "alone_in_this": "در این موضوع احساس تنهایی می‌کنم",
     "pretending_im_fine": "وانمود می‌کنم که حالم خوب است",
     "scared_to_be_judged": "از قضاوت شدن می‌ترسم",
-    "thoughts_that_scare_me": "افکاری دارم که مرا می‌ترسانند"
+    "thoughts_that_scare_me": "افکاری دارم که مرا می‌ترسانند",
+    "panic_attacks": "دچار حملهٔ هراس می‌شوم",
+    "health_worries": "خیلی نگران سلامتی‌ام هستم",
+    "social_situations_anxious": "موقعیت‌های اجتماعی مضطربم می‌کنند",
+    "on_edge_most_of_time": "بیشتر وقت‌ها بی‌قرار و گوش‌به‌زنگم",
+    "avoid_what_scares_me": "از چیزهایی که مرا می‌ترسانند دوری می‌کنم",
+    "afraid_something_bad": "می‌ترسم اتفاق بدی بیفتد",
+    "long_term_illness_or_pain": "با یک بیماری یا درد طولانی‌مدت زندگی می‌کنم",
+    "body_working_against_me": "حس می‌کنم بدنم علیه من کار می‌کند",
+    "recovering_from_illness": "در حال بهبود از یک بیماری یا آسیب هستم",
+    "eating_hard_to_manage": "کنترل غذا خوردن برایم سخت شده است",
+    "tired_all_the_time": "همیشه خسته‌ام",
+    "hormones_affecting_mood": "هورمون‌ها یا یائسگی روی خلقم اثر می‌گذارند",
+    "drinking_more_than_id_like": "بیشتر از آنچه دوست دارم الکل می‌نوشم",
+    "cant_stop_scrolling": "نمی‌توانم از گشتن بی‌وقفه در گوشی دست بکشم",
+    "food_to_cope": "برای کنار آمدن به غذا پناه می‌برم",
+    "habit_to_break": "عادتی پیدا کرده‌ام که می‌خواهم ترکش کنم",
+    "keep_putting_off": "کارها را مدام عقب می‌اندازم",
+    "hurt_myself_when_too_much": "وقتی اوضاع بیش از حد می‌شود به خودم آسیب می‌زنم",
+    "dont_belong_anywhere": "حس می‌کنم به هیچ‌جا تعلق ندارم",
+    "racism_or_discrimination": "نژادپرستی یا تبعیض را تجربه کرده‌ام",
+    "far_from_home": "دور از خانه یا خانواده زندگی می‌کنم",
+    "might_be_neurodivergent": "فکر می‌کنم شاید از نظر عصبی متفاوت باشم (ADHD، اوتیسم)",
+    "diagnosed_adhd_or_autism": "برایم ADHD یا اوتیسم تشخیص داده شده است",
+    "feel_different": "حس می‌کنم با اطرافیانم فرق دارم"
   }
 }

@@ -16,6 +16,7 @@ import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { MemoryJournalPrompts } from '@/components/journal/MemoryJournalPrompts';
 import { TheraWritingSuggestion } from '@/components/journal/TheraWritingSuggestion';
 import { noticeWriting } from '@/lib/crisisWatch';
+import { dateLanguage } from '@/lib/dateFormat';
 
 // No character limit on journal body — write as much as you want.
 const CREAM = 'hsl(var(--cream))';
@@ -77,7 +78,7 @@ export default function JournalNewEntry() {
     ta.style.height = `${ta.scrollHeight}px`;
   }, [title]);
 
-  const today = new Date().toLocaleDateString(undefined, {
+  const today = new Date().toLocaleDateString(dateLanguage(), {
     weekday: 'long',
     day: 'numeric',
     month: 'long',

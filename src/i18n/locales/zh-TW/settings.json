@@ -255,7 +255,7 @@
       },
       "personalization": {
         "title": "個人化建議",
-        "description": "讓 Thera 使用你的簽到和反思內容，為「今日關注」和洞察提供依據。"
+        "description": "讓 Theralink 使用你的簽到、反思和選擇的關注重點，來調整今日重點、洞察和私人建議。"
       },
       "memory": {
         "title": "在會話之間記住資訊",
@@ -420,7 +420,9 @@
       "profileDeletedTitle": "公開檔案已刪除",
       "profileDeletedDescription": "您不再列示於「尋找治療師」頁面上。",
       "savedTitle": "更改已儲存",
-      "savedDescription": "您的公開資料已更新。"
+      "savedDescription": "您的公開資料已更新。",
+      "pendingTitle": "已送出審查",
+      "pendingDescription": "我們的團隊會在新的刊登資料出現在名錄前先行審查。"
     },
     "saved": "已儲存"
   },
@@ -428,8 +430,8 @@
     "title": "通知",
     "description": "選擇您希望接收哪些更新。",
     "dailyQuote": {
-      "label": "每日勵志語錄",
-      "description": "每天接收一條為您個人化定製的勵志語錄"
+      "label": "留給今天的一刻",
+      "description": "在你於下方選擇的時間，送上一段簡短反思和溫和的簽到邀請"
     },
     "circleReminders": {
       "label": "圈子會話提醒",
@@ -437,7 +439,7 @@
     },
     "weeklySummary": {
       "label": "每週進展摘要",
-      "description": "接收您健康旅程的每週摘要"
+      "description": "每週身心歷程摘要，週日在你於下方選擇的時間送出"
     },
     "milestones": {
       "label": "里程碑成就",
@@ -445,13 +447,13 @@
     },
     "checkinReminder": {
       "label": "每日簽到提醒",
-      "description": "溫和地提醒您完成每日簽到"
+      "description": "在你於下方選擇的時間，溫和提醒你完成每日簽到"
     }
   },
   "nudgeTimeCard": {
-    "title": "首選提醒時間",
-    "description": "我們應該在什麼時候輕輕提醒您？過多打擾會降低簽到率，所以我們每天只傳送一次溫和的提醒。",
-    "sendLabel": "在以下時段傳送我的每日提醒…",
+    "title": "我們該什麼時候聯絡你？",
+    "description": "為每日簽到提醒、每日一刻和每週進展摘要選擇確切時間。溫和的提醒，依你的時間表，而不是我們的。",
+    "sendLabel": "提醒傳送時間",
     "helperText": "按你的當地時間（{{timezone}}）。可在上方開啟或關閉各項提醒。",
     "toasts": {
       "saveFailedTitle": "無法儲存",
@@ -579,5 +581,52 @@
       "disableFailedTitle": "無法關閉",
       "disabledTitle": "兩步驗證已關閉"
     }
+  },
+  "privacyPage": {
+    "title": "隱私",
+    "tryAgain": "再試一次",
+    "checkIns": "簽到",
+    "practices": "書寫與練習",
+    "moments": "已儲存的瞬間",
+    "momentsBody": "你特地記下來想記住的事",
+    "metaDescription": "選擇你的治療師可以看到什麼。",
+    "subtitleChoose": "由你決定治療師可以看到什麼。開啟你想分享的，關閉你想自己保留的。",
+    "heading": "你的治療師可以看到",
+    "checkInsBody": "你的感受、你寫下的內容和每週檢視結果",
+    "practicesBody": "日記、工具箱和「時刻」",
+    "note": "關閉某一項也會隱藏你已儲存的同類內容。若要將單一記錄設為私密，請在以下位置開啟它：",
+    "history": "歷史紀錄",
+    "never": "你的心情、壓力、睡眠和精力數值，以及你與 Thera 的對話，絕不會顯示給對方。",
+    "couldNotSave": "沒有儲存成功。請再試一次。",
+    "couldNotLoad": "無法載入你的隱私選擇。沒有任何變更。"
+  },
+  "theraPlus": {
+    "notNow": "保留療程",
+    "yourPlan": "你的計畫",
+    "saving": "儲存中…",
+    "retry": "再試一次",
+    "name": "Thera Plus",
+    "rowValue": "方案與帳單",
+    "free": "免費",
+    "freeBody": "每天 100 則 Thera 回覆。Theralink 的其他功能全部包含。",
+    "perMonth": "每月",
+    "point1": "每天最多 1,000 則 Thera 回覆",
+    "point2": "同樣的 Thera，同樣的隱私",
+    "point3": "可隨時在「設定」中取消",
+    "get": "取得 Thera Plus",
+    "opening": "正在開啟…",
+    "plusBody": "每天最多 1,000 則 Thera 回覆。",
+    "endsOn": "將於 {{date}} 結束。在那之前你仍可使用 Thera Plus。",
+    "renewsOn": "將於 {{date}} 以 £4.99 續訂。",
+    "receipts": "收據與付款卡",
+    "keep": "保留 Thera Plus",
+    "cancel": "取消 Thera Plus",
+    "confirmTitle": "要取消 Thera Plus 嗎？",
+    "confirmBody": "你可以使用到 {{date}}。之後會回到每天 100 則免費的 Thera 回覆。不會再向你收費。",
+    "confirmCancel": "是，取消",
+    "cancelledToast": "Thera Plus 將於 {{date}} 結束",
+    "keptToast": "Thera Plus 會繼續使用",
+    "failed": "沒有成功。請再試一次。",
+    "loadFailed": "無法載入你的方案。"
   }
 }

@@ -90,7 +90,27 @@
     "section13Intro": "Kung may mga tanong ka tungkol sa patakarang ito o sa iyong data:",
     "section13Email": "Email: <1>info@theralinkapp.me</1>",
     "section13Location": "Lokasyon: United Kingdom",
-    "section8TherapistTitle": "Ang iyong therapist"
+    "section8TherapistTitle": "Ang iyong therapist",
+    "section8Ai": "Mga AI provider, na naaabot sa pamamagitan ng Lovable AI Gateway: Google (Gemini) at OpenAI. Natatanggap nila ang mga bahagi ng iyong mga check-in, chat at iba pang entry na kailangan para makasulat ng sagot, pagninilay o buod, at mga recording kapag pinili mong magsalita. Hindi ginagamit ng Theralink ang content mo para sanayin ang AI, at isinasaad ng Lovable na ipinagbabawal ng mga kontrata nito sa mga provider na ito ang pagsasanay gamit ito o ang pagtatago nito",
+    "section2WellbeingTitle": "E. Impormasyon sa Wellbeing at Therapy",
+    "section2WellbeingCheckups": "Mga sagot at resulta ng mga check-up (questionnaire) na sinagutan mo",
+    "section2WellbeingVoice": "Ang sinasabi mo, kung pinili mong magsalita sa halip na mag-type, at ang tekstong pinagsalinan nito",
+    "section2WellbeingPlan": "Ang plano mo sa pagharap sa krisis, kasama ang mga pangalan at numero ng mga taong idinagdag mo rito",
+    "section2WellbeingIntake": "Mga sagot sa intake form na ipinapadala mo kapag humihiling kang kumonekta sa therapist",
+    "section2WellbeingTherapy": "Kung may therapist ka rito: mga mensahe, oras ng session, paksa, practice, layunin at mga talang itinatago ng therapist mo",
+    "section2WellbeingPayments": "Mga rekord ng pagbabayad. Ang mga detalye ng card ay pinangangasiwaan ng Stripe at hindi iniimbak ng Theralink",
+    "section2WellbeingSpecial": "Karamihan nito ay impormasyon tungkol sa kalusugan mo, na may karagdagang proteksyon sa batas.",
+    "section8TherapistIntro": "Kung kokonekta ka sa therapist sa Theralink, makikita niya ang mga sumusunod. Walang nakakakita nito bilang therapist mo maliban kung nakakonekta ka.",
+    "section8TherapistShared": "Ang mga check-in, Moments, sulat at ehersisyong pinili mong ibahagi. Pagkatapos mong kumonekta, itatanong namin kung ano ang ibabahagi, at walang naibabahagi hanggang sumagot ka. Puwede mong isama ang na-save mo dati, baguhin ang pinili mo anumang oras sa privacy settings mo, o gawing pribado ang isang entry. Kung nakakonekta ka na bago kami nagsimulang magtanong, nanatiling ganoon pa rin ang pagbabahagi mo",
+    "section8TherapistIntake": "Ang intake form mo, mga mensahe, paksa ng session, at ang mga practice at layuning pinagtutulungan ninyo",
+    "section8TherapistCheckups": "Ang mga resulta ng check-up na sinagutan mo kung ibinabahagi mo ang iyong mga check-in, at ang mga hakbang ng programme na natapos mo kung ibinabahagi mo ang iyong mga practice",
+    "section8TherapistSafety": "Mga alerto sa kaligtasan, halimbawa kapag may isinulat kang nagpapahiwatig na maaaring nasa panganib ka. Maaaring ipakita sa kanya ang mga ito kahit hindi mo ibinahagi ang entry",
+    "section8TherapistSummary": "Buod ng panahon mo mula noong huling session, na isinulat ng AI mula sa impormasyon sa itaas. Puwede mo itong i-off sa Mga Setting",
+    "section8TherapistRatings": "Hindi kailanman kasama sa buod ng session ang mga rating mo sa mood, stress, tulog o enerhiya. Ang therapist mo ang responsable sa mga talang itinatago niya tungkol sa iyo.",
+    "section8OthersTitle": "Mga kumpanyang tumutulong sa aming patakbuhin ang Theralink",
+    "section8Payments": "Stripe, para tumanggap ng bayad para sa mga subscription at session",
+    "section8Email": "Resend, para magpadala ng mga email",
+    "section8Video": "Whereby, para sa mga video session. Kung ikinonekta ng therapist mo ang Zoom o Google Calendar, ipinapadala roon ang oras ng session at anumang talang idinagdag niya sa booking"
   },
   "terms": {
     "brandName": "Theralink",
@@ -181,10 +201,10 @@
     }
   },
   "dpia": {
-    "pageTitle": "Data Protection Impact Assessment",
+    "pageTitle": "Pagtatasa ng Epekto sa Proteksyon ng Data",
     "pageDescription": "Theralink DPIA. Imbentaryo ng data, legal na batayan, mga panganib, at mga mitigasyon para sa pagproseso ng data ng suporta sa mental health sa ilalim ng UK GDPR.",
     "backToTrust": "Bumalik sa Tiwala at Seguridad",
-    "title": "Data Protection Impact Assessment",
+    "title": "Pagtatasa ng Epekto sa Proteksyon ng Data",
     "lastReviewed": "Huling nasuri: {{date}}",
     "intro": "Dahil nagpoproseso ang Theralink ng impormasyong may kaugnayan sa suporta sa mental health, nagpapanatili kami ng Data Protection Impact Assessment alinsunod sa gabay ng ICO sa Artikulo 35 ng UK GDPR. Ang pahinang ito ay isang pampublikong buod; sinusuri ang buong internal na dokumento nang hindi bababa sa isang beses kada taon.",
     "section1": {
@@ -258,7 +278,8 @@
         "likelihood": "Katamtaman",
         "impact": "Katamtaman",
         "mitigation1": "Walang training gamit ang data ng user",
-        "mitigation2": "Dinadaan ang mga kahilingan sa Lovable AI Gateway sa ilalim ng mga SCC"
+        "mitigation2": "Dinadaan ang mga kahilingan sa Lovable AI Gateway sa ilalim ng mga SCC",
+        "mitigation3": "Maaaring i-off ang mga AI feature sa Mga Setting at inilalarawan ang mga ito sa simpleng salita"
       },
       "risk5": {
         "risk": "Maling paggamit ng platform para sa suporta sa krisis",
@@ -667,7 +688,8 @@
       "intro": "Ginagamit ng Theralink ang mga sumusunod na kategorya ng sub-processor:",
       "bullet1": "Cloud hosting na imprastraktura (pag-iimbak ng data at compute)",
       "bullet2": "Mga serbisyo sa authentication (verification ng pagkakakilanlan)",
-      "notice": "Aabisuhan ang Controller sa anumang pagbabago sa mga sub-processor nang may <1>30 araw na paunawa</1>."
+      "notice": "Aabisuhan ang Controller sa anumang pagbabago sa mga sub-processor nang may <1>30 araw na paunawa</1>.",
+      "bullet3": "Mga AI provider, para sa mga buod at draft ng session (Google at OpenAI, sa pamamagitan ng Lovable AI Gateway)"
     },
     "section6": {
       "title": "6. Abiso sa Paglabag sa Data",
@@ -740,7 +762,8 @@
       "section10Title": "10. Makipag-ugnayan",
       "section10Line1": "Mga tanong tungkol sa Proteksyon ng Data: info@theralinkapp.me",
       "section10Line2": "Lokasyon: United Kingdom",
-      "footerLine": "Theralink. Kasunduan sa Pagproseso ng Data. Pahina {{page}} sa {{total}}"
+      "footerLine": "Theralink. Kasunduan sa Pagproseso ng Data. Pahina {{page}} sa {{total}}",
+      "section5Bullet3": "• Mga AI provider, para sa mga buod at draft ng session (Google at OpenAI, sa pamamagitan ng Lovable AI Gateway)"
     }
   },
   "therapistAgreement": {
@@ -918,7 +941,8 @@
       "a": "Hindi. Hindi kami kailanman nagbebenta o nagpapaupa ng personal na impormasyon, at hindi kami nagbabahagi ng data sa mga advertiser o vendor ng profiling."
     },
     "faq5": {
-      "q": "Mababasa ba ng AI ang aking impormasyon?"
+      "q": "Mababasa ba ng AI ang aking impormasyon?",
+      "a": "Ang content lang na kailangan para mabuo ang hiniling mo, gaya ng pagninilay o buod, ang pinoproseso ng mga AI feature. Hindi ginagamit ng Theralink ang content mo tungkol sa kalusugang pangkaisipan para sanayin ang AI. Ang Lovable, na nagbibigay ng aming koneksyon sa AI, ay nagsasaad na ipinagbabawal ng mga kontrata nito sa mga AI provider ang pagsasanay gamit ang content na ito o ang pagtatago nito."
     },
     "faq6": {
       "q": "Paano pinoprotektahan ang aking account?",
@@ -943,7 +967,9 @@
     "headerTitle": "Paano ginagamit ng Theralink ang AI",
     "introBanner": "Simpleng buod kung saan nakalagay ang AI sa Theralink, kung ano ang ginagawa nito, kung ano ang hindi nito ginagawa, at kung saan talaga napupunta ang teksto ng client.",
     "section1": {
-      "title": "Ang ginagawa ng AI"
+      "title": "Ang ginagawa ng AI",
+      "item1": "<1>Buod para sa therapist mo bago ang session.</1> Kapag iniwan mo lang na naka-on sa Mga Setting ang mga AI summary para sa therapist. Kapag hiniling ito ng therapist mo, inilalarawan ng AI ang panahon mo mula noong huling session, araw-araw, mula sa ibinahagi mo, sa iyong mga paksa at practice, anumang alerto sa kaligtasan at sa sariling mga tala ng therapist mo. Hindi ginagamit ang mga rating mo sa mood, stress, tulog at enerhiya.",
+      "item2": "<1>Tulong sa loob ng app.</1> Mga pagninilay pagkatapos ng check-in, mungkahi, insight, lingguhang buod, ang chat sa companion na si \"Thera\", at mga draft ng tala at sagot para sa mga therapist. Karamihan ay tumatakbo kapag ikaw o ang therapist mo ay gumagamit ng feature. Ang ilan, gaya ng mga insight, ay inihahanda para sa iyo habang naka-on ang mga AI feature."
     },
     "section2": {
       "title": "Hindi AI ang gumagawa ng risk screening",
@@ -953,7 +979,11 @@
     },
     "section3": {
       "title": "Kung saan napupunta ang teksto ng client",
-      "item3": "Iniimbak ang orihinal na nilalaman ng check-in, journal, at pagninilay sa database ng Theralink, naka-encrypt habang naka-imbak, na may row-level security kaya ang user lamang (at ang kanilang therapist kung tahasang nakakonekta) ang makababasa nito."
+      "item3": "Iniimbak ang orihinal na nilalaman ng check-in, journal, at pagninilay sa database ng Theralink, naka-encrypt habang naka-imbak, na may row-level security kaya ang user lamang (at ang kanilang therapist kung tahasang nakakonekta) ang makababasa nito.",
+      "item1": "Ang mga AI request ay dumadaan sa <1>Lovable AI Gateway</1>. Mula roon, ipinapadala ang mga ito sa <3>Google (Gemini) o OpenAI</3>. Ang mga recording ay ipinapadala sa OpenAI para gawing teksto. Binabasa nang malakas ng ElevenLabs ang mga aralin at ang teksto lang ng aralin ang natatanggap nito, hindi ang anumang isinulat mo.",
+      "item2": "Hindi ginagamit ng Theralink ang content mo para sanayin ang anumang model. Isinasaad ng Lovable na ipinagbabawal ng mga kontrata nito sa mga AI provider nito ang pagsasanay gamit ang content na ito o ang pagtatago nito.",
+      "item4": "<1>Ang mga direktang mensahe</1> sa pagitan ng client at therapist ay iniimbak, sinusuri para sa mga salitang pang-krisis nang walang AI, at ipinapakita sa therapist. <3>Ipinapadala lang ang mga ito sa AI kapag humingi ng tulong ang therapist sa pag-draft ng sagot</3>.",
+      "item5": "<1>Ang mga journal entry at ehersisyo</1> ay maaaring gamitin ng mga AI feature habang naka-on ang AI, halimbawa para ihanda ang iyong mga insight. I-off ang mga AI feature sa Mga Setting at hindi na ipapadala ang mga ito."
     },
     "section4": {
       "title": "Ang hindi ginagawa ng AI"
@@ -966,7 +996,8 @@
       "item5": "Palitan ang mga serbisyong pang-emergency",
       "item6": "Magbahagi ng pribadong impormasyon sa ibang mga user",
       "item7": "Tasahin o markahan ang panganib ng pagpapakamatay o pananakit sa sarili",
-      "item8": "Mag-message sa mga client sa ngalan ng isang therapist"
+      "item8": "Mag-message sa mga client sa ngalan ng isang therapist",
+      "item9": "Magtago ng mga memorya tungkol sa iyo kung in-off mo ang AI memory sa Mga Setting"
     },
     "section5": {
       "title": "Pangangasiwa ng tao",
@@ -1034,7 +1065,7 @@
       "bullet2": "<1>Two-step verification (TOTP):</1> Available sa bawat account mula sa seksyon ng seguridad ng pahina ng Profile. Mariing inirerekomenda para sa anumang account na may hawak na data ng client.",
       "bullet3": "<1>Walang anonymous na pag-sign up.</1> Email at password, o pag-sign in gamit ang Google.",
       "bullet4": "<1>Kontrol sa session:</1> Maaari kang mag-sign out sa lahat ng iba pang device anumang oras mula sa seksyon ng seguridad ng iyong pahina ng Profile.",
-      "bullet5": "<1>Pagbabahagi sa isang therapist:</1> Pribado sa iyo ang lahat ng isinusulat mo hanggang ikonekta mo ang isang therapist. Kapag tinanggap mo ang isang therapist, makikita ng therapist na iyon ang iyong mga check-in para magkaroon sila ng konteksto mula sa simula. Nananatiling pribado ang mga journal entry at pagninilay maliban kung ibahagi mo ang mga ito isa-isa, at humihinto ang pagbabahagi kapag tinapos ang koneksyon.",
+      "bullet5": "<1>Pagbabahagi sa therapist:</1> Pribado sa iyo ang lahat ng isinusulat mo hanggang piliin mong ibahagi ito. Pagkatapos mong kumonekta sa therapist, itatanong namin kung ano ang maaari niyang makita, at walang naibabahagi hanggang sumagot ka. Puwede mo itong baguhin anumang oras sa Privacy, panatilihing pribado ang ilang entry, at ihinto ang lahat ng pagbabahagi sa pamamagitan ng pagtapos ng koneksyon. Kung may isinulat kang nagpapahiwatig na maaaring nasa panganib ka, maaaring makatanggap ang therapist mo ng alerto sa kaligtasan.",
       "bullet6": "<1>Pagpapanatili ng hindi aktibong account:</1> Ang mga account na hindi aktibo nang 24 na buwan ay soft-deleted, na may 30-araw na palugit bago ang permanenteng pag-alis. Pinapadalhan ng email ang mga client bago ang alinmang hakbang."
     },
     "section7": {
@@ -1044,7 +1075,8 @@
     "section8": {
       "title": "Ang hindi namin kailanman ginagawa",
       "bullet1": "Hindi kami nagbebenta o nagpapaupa ng anumang personal na data.",
-      "bullet3": "Hindi kami nagbabahagi ng data sa mga advertiser o vendor ng analytics na bumubuo ng mga profile ng user."
+      "bullet3": "Hindi kami nagbabahagi ng data sa mga advertiser o vendor ng analytics na bumubuo ng mga profile ng user.",
+      "bullet2": "Hindi ginagamit ng Theralink ang content tungkol sa kalusugang pangkaisipan (mga pagninilay, journal, chat) para sanayin ang mga AI model. Ang Lovable, na nagbibigay ng aming koneksyon sa AI, ay nagsasaad na ipinagbabawal ng mga kontrata nito sa mga AI provider ang pagsasanay gamit ito o ang pagtatago nito."
     },
     "section9": {
       "title": "Ang iyong mga karapatan",
@@ -1071,7 +1103,23 @@
       "row2Purpose": "Paghahatid ng transactional at authentication na email",
       "row2Region": "EU / US (may SCC)",
       "row3Name": "Stripe",
-      "row3Region": "EU / US (may SCC)"
+      "row3Region": "EU / US (may SCC)",
+      "row3Purpose": "Mga bayad para sa mga subscription at therapy session, kasama ang email address ng nagbabayad",
+      "row4Name": "Lovable AI Gateway (Google Gemini at OpenAI)",
+      "row4Purpose": "Mga sagot ng AI, pagninilay at buod ng session, at pagsasalin ng pananalita sa teksto",
+      "row4Region": "EU / US",
+      "row8Region": "EU / US",
+      "row5Name": "Whereby",
+      "row5Purpose": "Mga video session",
+      "row5Region": "EEA",
+      "row6Name": "Zoom at Google Calendar",
+      "row6Purpose": "Kapag ikinonekta lang ng therapist: oras ng session at tala sa booking",
+      "row6Region": "US",
+      "row7Region": "US",
+      "row7Name": "ElevenLabs",
+      "row7Purpose": "Pagbasa nang malakas ng mga aralin. Teksto lang ng aralin ang natatanggap",
+      "row8Name": "Google",
+      "row8Purpose": "Google sign-in kung pipiliin mo ito, at ang mga font na nilo-load ng app"
     },
     "section11": {
       "title": "Kung may magkamali",
@@ -1082,7 +1130,7 @@
       "title": "Pagsunod at dokumentasyon",
       "linkPrivacyPolicy": "Patakaran sa Privacy",
       "linkDpa": "Kasunduan sa Pagproseso ng Data",
-      "linkDpia": "Data Protection Impact Assessment (DPIA)",
+      "linkDpia": "Pagtatasa ng Epekto sa Proteksyon ng Data (DPIA)",
       "linkSafeguarding": "Patakaran sa Safeguarding",
       "linkAcceptableUse": "Patakaran sa Katanggap-tanggap na Paggamit",
       "linkTerms": "Mga Tuntunin ng Paggamit",
@@ -1101,6 +1149,14 @@
   "legalPage": {
     "dangerLead": "Nasa panganib ka ba ngayon?",
     "dangerLink": "Humingi ng tulong ngayon",
-    "privacy": "Patakaran sa Privacy"
+    "privacy": "Patakaran sa Privacy",
+    "back": "Bumalik",
+    "trust": "Trust Centre",
+    "crumb": "Legal",
+    "kicker": "Legal",
+    "onThisPage": "Sa page na ito",
+    "questions": "May tanong?",
+    "alsoSee": "Tingnan din:",
+    "terms": "Mga Tuntunin sa Paggamit"
   }
 }

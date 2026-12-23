@@ -30,7 +30,29 @@
     "progress": "Framsteg",
     "history": "Historik",
     "getHelpNow": "Få hjälp nu",
-    "talkToThera": "Prata igenom det"
+    "talkToThera": "Prata igenom det",
+    "menu": "Meny",
+    "getSupportNow": "Få stöd nu",
+    "support": "Stöd",
+    "more": "Mer",
+    "talk": "Prata",
+    "writeItOut": "Skriv av dig",
+    "exercises": "Verktygslåda",
+    "myTherapist": "Min terapeut",
+    "myProgramme": "Mitt program",
+    "library": "Bibliotek",
+    "focusAreas": "Fokusområden",
+    "settings": "Inställningar",
+    "group": {
+      "rightNow": "För just nu",
+      "progress": "Dina framsteg",
+      "learnOnly": "Lär dig",
+      "support": "Professionellt stöd",
+      "personalise": "Anpassa",
+      "account": "Konto"
+    },
+    "privacy": "Integritet",
+    "therapistConsole": "Terapeutkonsol"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "Växla terapeutdetaljer",
@@ -106,8 +128,84 @@
     "cancelSession": "Avboka session",
     "doneHeading": "Klar",
     "requestPanel": {
-      "kicker": "Begär en session"
-    }
+      "kicker": "Begär en session",
+      "kickerMove": "Flytta din session",
+      "title": "Passar den här tiden?",
+      "meta": "{{month}} · Video · 50 min",
+      "change": "Ändra",
+      "noteLabel": "Något du vill nämna?",
+      "optional": "Valfritt",
+      "notePlaceholder": "t.ex. Jag vill prata om sömn",
+      "whatNext": "{{name}} bekräftar, och du får en avisering.",
+      "send": "Skicka förfrågan"
+    },
+    "care": {
+      "more": "Mer",
+      "privacyGroup": "Integritet",
+      "notShared": "Inte delad än",
+      "updated": "Uppdaterad {{date}}",
+      "treatment": "Behandlingsplan",
+      "coping": "Plan för att hantera svåra stunder",
+      "privacy": "Vad {{name}} kan se",
+      "receipts": "Kvitton",
+      "rate": "Betygsätt {{name}}",
+      "intakeTitle": "Ditt intagsformulär",
+      "intakeSent": "Skickat {{date}} · Redigera",
+      "planGroup": "Din plan",
+      "privacyDetail": "Inlägg från {{date}} och framåt",
+      "privacyDetailNew": "Inlägg från det att ni anslöts",
+      "payGroup": "Betalningar och feedback",
+      "receiptCount_one": "{{count}} kvitto",
+      "receiptCount_other": "{{count}} kvitton",
+      "noReceipts": "Inga än",
+      "rateDetail": "Ditt namn visas aldrig",
+      "moreHint": "Integritet, kvitton, betyg, koppla bort"
+    },
+    "therapistSince": "Din terapeut sedan {{month}}",
+    "message": "Meddelande",
+    "unread": "olästa",
+    "profile": "Profil",
+    "nextSession": "Nästa session",
+    "nextSessionMeta": "Video · {{minutes}} minuter · {{when}}",
+    "joinNow": "Gå med i sessionen",
+    "joinOpens": "Du kan gå med 10 min före",
+    "cancelSessionConfirmTitle": "Avboka den här sessionen?",
+    "cancelSessionConfirmDesc": "{{name}} får besked. Om det är mindre än 24 timmar till start återbetalas inte en betald session.",
+    "keepSession": "Behåll den",
+    "carePlanShort": "Vårdplan",
+    "noTimesShort": "Inga lediga tider än. Skicka ett meddelande till {{name}} för att hitta en.",
+    "dueOn": "Ska göras senast {{date}}",
+    "fromName": "Från {{name}}",
+    "fromNameHeading": "Från {{name}}",
+    "markDone": "Markera som klar",
+    "bookASession": "Boka en session",
+    "noSessionBooked": "Ingen session bokad",
+    "paidRequestSentTitle": "Betalt. Din förfrågan är på väg",
+    "paidRequestSentShort": "Du får en avisering när den har besvarats. Om den avböjs får du pengarna tillbaka direkt.",
+    "paidRequestRefundedTitle": "Den tiden togs precis",
+    "paidRequestRefundedDesc": "Du har fått hela beloppet återbetalt. Välj en annan tid.",
+    "requestRefunded": "Du har fått hela beloppet återbetalt.",
+    "cancelRefunded": "Hela din betalning återbetalas.",
+    "cancelFeeKept": "Det var mindre än 24 timmar före sessionen, så avgiften återbetalas inte. Du kan skriva till din terapeut.",
+    "alreadyPaidSentTitle": "Du har redan betalat för den här tiden",
+    "alreadyPaidSentDesc": "Din förfrågan har skickats till {{name}}. Om den avböjs får du pengarna tillbaka direkt.",
+    "requestsAndHistory": "Förfrågningar och historik",
+    "noSessionFreeIntro": "Din första session med {{name}} är en gratis introduktion.",
+    "freeIntroBanner": "Din första session med {{name}} är en gratis introduktion.",
+    "noSessionBookedHint": "Be {{name}} om en tid som passar dig.",
+    "requestASession": "Be om en session",
+    "pastSessionsCount": "Tidigare sessioner ({{count}})",
+    "feeNotice": "Sessioner med {{name}} kostar {{fee}}. Du betalar med kort när du skickar en förfrågan, och betalningen går direkt till {{name}}.",
+    "feeApproxShort": "Ungefär {{approx}}",
+    "ratesCredit": "Växelkurser från ExchangeRate-API",
+    "nothingFromName": "Inget från {{name}} just nu.",
+    "doneCount": "Klart ({{count}})",
+    "freeIntroNote": "Din första session med {{name}} är en gratis introduktion. Inget att betala.",
+    "payFirst": "Du betalar nu och {{name}} får din förfrågan.",
+    "payApprox": "Ungefär {{approx}} i din valuta. Din bank växlar beloppet, så {{name}} får hela avgiften.",
+    "refundIfDeclined": "Om {{name}} avböjer får du pengarna tillbaka direkt. Om en bokad session avbokas av {{name}}, eller av dig minst 24 timmar före, får du också pengarna tillbaka.",
+    "sendFreeIntro": "Skicka förfrågan om gratis introduktion",
+    "payAndSend": "Betala {{fee}} och skicka förfrågan"
   },
   "actions": {
     "save": "Spara",
@@ -141,7 +239,7 @@
     "text": "Theralink är inte en ersättning för professionell vård för psykisk hälsa. Om du befinner dig i en krissituation, sök omedelbar hjälp."
   },
   "footer": {
-    "brandTagline": "Stöd mellan sessioner",
+    "brandTagline": "Små steg mot stadigare dagar",
     "colClients": "För klienter",
     "colTherapists": "För terapeuter",
     "colLegal": "Juridiskt",
@@ -164,7 +262,11 @@
     "linkIncidentResponse": "Incidenthantering",
     "builtFor": "Byggt för terapeuter och deras klienter · Storbritannien",
     "badgeGdpr": "GDPR",
-    "badgeUk": "UK"
+    "badgeUk": "UK",
+    "linkMentalHealthApp": "Om appen",
+    "linkMentalHealthGuides": "Guider om psykisk hälsa",
+    "linkGuide": "Användarguide",
+    "linkGetHelp": "Krisstöd"
   },
   "questionnaire": {
     "somethingElse": "Något annat...",
@@ -213,7 +315,11 @@
     "adminConsoleAriaLabel": "Administratörskonsol",
     "openMenuAriaLabel": "Öppna meny",
     "settings": "Inställningar",
-    "signOut": "Logga ut"
+    "signOut": "Logga ut",
+    "searchOpen": "Sök",
+    "searchClear": "Rensa",
+    "searchLabel": "Sök bland verktyg och resurser",
+    "searchPlaceholder": "Sök resurser, verktyg eller vad som helst..."
   },
   "installPrompt": {
     "inlineTitle": "Installera appen på din telefon",
@@ -227,7 +333,7 @@
   "seo": {
     "landing": {
       "title": "Operativsystemet för modern psykisk hälsovård",
-      "description": "En privat tillflyktsort för individer och ett högpresterande klienthanteringssystem för terapeuter, förenat i en kraftfull plattform."
+      "description": "Stöd för psykiskt välmående för alla. Gratis lugnande verktyg och vägledda program för privatpersoner, stöd mellan sessionerna för terapeuter och strukturerat stöd för organisationer."
     },
     "auth": {
       "title": "Logga in eller skapa konto",
@@ -314,13 +420,44 @@
       "description": "Visa humörtrender, incheckningskonsistens och personliga insikter från dina dagliga reflektioner. dina privata välmåendeframsteg över tid."
     },
     "myTherapist": {
-      "title": "Din terapeut"
+      "title": "Din terapeut",
+      "description": "Dina sessioner, meddelanden och din vårdplan."
     },
     "therapistConsole": {
-      "title": "Terapeutkonsol"
+      "title": "Terapeutkonsol",
+      "description": "Dina klienter, sessioner och meddelanden."
     },
     "eveningRitual": {
-      "title": "Nedvarvning på kvällen"
+      "title": "Nedvarvning på kvällen",
+      "description": "Ett kort sätt att avsluta dagen."
+    },
+    "reflect": {
+      "title": "Skriv av dig",
+      "description": "En lugn plats att skriva på."
+    },
+    "focusAreas": {
+      "title": "Fokusområden",
+      "description": "Välj vad du vill ha hjälp med."
+    },
+    "memory": {
+      "title": "Ditt minne",
+      "description": "Vad Theralink kommer ihåg om dig."
+    },
+    "focusSteps": {
+      "title": "Dagens steg",
+      "description": "Korta steg som tas fram för dig varje dag."
+    },
+    "therapistClient": {
+      "title": "Klient",
+      "description": "En klientjournal i din terapeutkonsol."
+    },
+    "connections": {
+      "title": "Anslutningar",
+      "description": "Personerna du är ansluten till."
+    },
+    "therapistProfile": {
+      "title": "Terapeutprofil",
+      "description": "Läs om en terapeut och hur hen arbetar."
     }
   },
   "contactPage": {
@@ -335,9 +472,20 @@
     "openTicket": "Öppna ett supportärende",
     "dangerLead": "I fara just nu?",
     "quick": {
-      "orgsTitle": "För organisationer"
+      "orgsTitle": "För organisationer",
+      "faqTitle": "Vanliga frågor",
+      "faqBody": "Så fungerar Theralink.",
+      "trustTitle": "Integritet och säkerhet",
+      "trustBody": "Förtroendecenter.",
+      "orgsBody": "Planer för team och skolor."
     },
-    "dangerLink": "Få hjälp nu"
+    "dangerLink": "Få hjälp nu",
+    "kicker": "Kontakt",
+    "title1": "Vi finns här",
+    "title2": "för att hjälpa.",
+    "emailBody": "Frågor, feedback eller samarbeten.",
+    "emailUs": "Mejla oss",
+    "quickTitle": "Snabba svar"
   },
   "unsubscribePage": {
     "title": "Avprenumerera på Theralink-e-post",
@@ -421,8 +569,8 @@
         "description": "Få kontakt med en verifierad terapeut för professionellt, löpande stöd."
       },
       "stabilitySprint": {
-        "title": "Stabilitetssprint",
-        "description": "Ett fokuserat 7-dagarsprogram för att återbygga stabilitet och dagliga hälsosamma vanor."
+        "title": "En vecka för att komma loss",
+        "description": "En valfri 7-dagarskurs: en fråga och ett praktiskt steg om dagen."
       },
       "getHelp": {
         "title": "Få hjälp",
@@ -456,12 +604,68 @@
       "crisisLink": "Få hjälp nu",
       "items": {
         "getHelp": {
-          "title": "Få hjälp nu"
+          "title": "Få hjälp nu",
+          "body": "Krislinjer i ditt land"
         },
         "findTherapist": {
-          "title": "Hitta en terapeut"
+          "title": "Hitta en terapeut",
+          "body": "Verifierade terapeuter, bara om du vill ha en"
+        },
+        "toolkit": {
+          "title": "Verktygslåda",
+          "body": "Övningar från KBT, ACT och DBT"
+        },
+        "checkIn": {
+          "title": "Incheckning",
+          "body": "Skriv vad du har på hjärtat. Ungefär en minut."
+        },
+        "focus": {
+          "title": "Dagens fokus",
+          "body": "Två eller tre små steg valda för dig"
+        },
+        "thera": {
+          "title": "Prata med Thera",
+          "body": "Tänk igenom det, när som helst"
+        },
+        "moments": {
+          "title": "Stunder",
+          "body": "Korta, praktiska steg för det du står inför"
+        },
+        "library": {
+          "title": "Bibliotek och kurser",
+          "body": "Korta texter och kurser steg för steg"
+        },
+        "circles": {
+          "title": "Stödcirklar",
+          "body": "Små grupper med moderator"
+        },
+        "progress": {
+          "title": "Framsteg",
+          "body": "Vad som förändras och vad som hjälper"
         }
+      },
+      "kicker": "Appguide",
+      "title": "Så fungerar Theralink",
+      "subtitle": "Gratis och privat. Med eller utan terapeut.",
+      "feelHeading": "Hur mår du just nu?",
+      "allHeading": "Allt i appen",
+      "feelings": {
+        "anxious": "Ängslig",
+        "overwhelmed": "Överväldigad",
+        "low": "Nedstämd",
+        "lonely": "Ensam",
+        "overthinking": "Grubblar",
+        "hardOnMyself": "Hård mot mig själv"
+      },
+      "groups": {
+        "everyDay": "Varje dag",
+        "hardMoments": "Svåra stunder",
+        "learn": "Lär dig och öva",
+        "people": "Människor och framsteg"
       }
+    },
+    "intro": {
+      "safety": "Theralink är ingen räddningstjänst. Om du är i fara eller tänker på att skada dig själv, öppna Få hjälp nu."
     }
   },
   "becomeTherapistPage": {
@@ -550,6 +754,78 @@
     "meta": {
       "title": "För terapeuter",
       "description": "Gå med i Theralinks terapeutnätverk. Stöd klienter mellan sessioner med AI-driven sessionsförberedelse, tilldelningsbara verktyg och realtidsinsikter. Gratis att ansöka."
+    },
+    "v2": {
+      "why": {
+        "prepared": {
+          "title": "Kom förberedd",
+          "body": "Deras vecka, sammanfattad före varje session."
+        },
+        "found": {
+          "title": "Bli hittad",
+          "body": "Människor som söker hjälp kan hitta dig."
+        },
+        "rates": {
+          "title": "Dina priser, dina tider",
+          "body": "Ange ditt arvode och schema. Behåll det du tjänar."
+        },
+        "verified": {
+          "title": "Verifierat nätverk",
+          "body": "Varje terapeuts meriter kontrolleras."
+        }
+      },
+      "how": {
+        "apply": {
+          "title": "Ansök",
+          "body": "Dina meriter och din bakgrund. Ungefär 10 minuter."
+        },
+        "review": {
+          "title": "Granskning",
+          "body": "Vi granskar din ansökan, oftast inom 24 timmar."
+        },
+        "verify": {
+          "title": "Verifiera",
+          "body": "Ett kort samtal om dina meriter."
+        },
+        "start": {
+          "title": "Börja",
+          "body": "Öppna din konsol och bjud in klienter."
+        }
+      },
+      "needs": {
+        "licensed": "Legitimerad terapeut, samtalsterapeut eller psykolog",
+        "credentials": "Meriter från en erkänd institution",
+        "experience": "Minst 2 års klinisk erfarenhet",
+        "remote": "Kan erbjuda sessioner på distans"
+      },
+      "plans": {
+        "free": "Upp till 3 klienter",
+        "starter": "Upp till 10 klienter",
+        "pro": "Obegränsat antal klienter, moderatorprogram"
+      },
+      "kicker": "För terapeuter",
+      "heroLead": "Vet hur deras vecka varit,",
+      "heroEm": "innan de ens satt sig.",
+      "heroSub": "Klienter checkar in mellan sessionerna. Du får en sammanfattning på två minuter. Inget extra att fylla i.",
+      "heroNote": "Gratis att ansöka · Ungefär 10 minuter",
+      "whyKicker": "Varför gå med",
+      "whyLead": "Mindre administration,",
+      "whyEm": "inte mer.",
+      "howKicker": "Så fungerar det",
+      "howLead": "Från ansökan",
+      "howEm": "till första klienten",
+      "needsKicker": "Vem kan ansöka",
+      "needsLead": "Det här",
+      "needsEm": "behöver du",
+      "pricingKicker": "Priser",
+      "pricingLead": "Börja gratis.",
+      "pricingEm": "Uppgradera när du växer.",
+      "everyPlan": "Alla planer: full konsol, verktyg, uppföljning av framsteg och AI-förberedelse inför sessioner.",
+      "endTitle": "Lägg tiden på terapi, inte pappersarbete.",
+      "cta": "Starta din ansökan",
+      "perMonth": "/månad",
+      "gbp": "Priser i GBP. Avsluta när du vill.",
+      "clientsFree": "Klienter betalar aldrig för att ansluta till dig, checka in, göra dina övningar eller skriva till dig. Sessionsarvodet bestämmer du."
     }
   },
   "questionnaireQuestions": {
@@ -610,7 +886,8 @@
   },
   "privacyNote": {
     "short": "Privat för dig.",
-    "full": "Theralink är privat för dig."
+    "full": "Theralink är privat för dig.",
+    "withTherapist": "Din terapeut ser bara det du delar i integritetsinställningarna."
   },
   "onboarding": {
     "lifeExperience": {
@@ -624,7 +901,12 @@
   "notFound": {
     "title": "404",
     "message": "Hoppsan! Sidan hittades inte",
-    "returnHome": "Gå tillbaka till startsidan"
+    "returnHome": "Gå tillbaka till startsidan",
+    "linkHelp": "Få krisstöd",
+    "linkReset": "Lugna ner dig på 60 sekunder",
+    "linkGuides": "Läs en kort guide",
+    "heading": "Den här sidan finns inte",
+    "body": "Länken kan vara gammal eller felskriven. Inget du har sparat har gått förlorat."
   },
   "notificationsPage": {
     "pageTitle": "Aviseringar · Theralink",
@@ -640,7 +922,17 @@
     "thisWeek": "Denna vecka",
     "earlier": "Tidigare",
     "dismiss": "Avvisa",
-    "notificationSettings": "Aviseringsinställningar"
+    "notificationSettings": "Aviseringsinställningar",
+    "actions": {
+      "review": "Granskning",
+      "start": "Börja",
+      "reply": "Svara",
+      "viewSession": "Visa session"
+    },
+    "newCount": "{{count}} nya",
+    "noneNew": "Inget nytt",
+    "unread": "Olästa",
+    "swipeHint": "Svep åt vänster för att ta bort en"
   },
   "oauthCallback": {
     "completing": "Slutför anslutning…",
@@ -865,9 +1157,297 @@
   "smartSearch": {
     "crisisBody": "Om du kanske inte är trygg kan riktiga människor hjälpa just nu, när som helst.",
     "getHelp": "Få hjälp nu",
-    "talkThera": "Prata igenom det med Thera"
+    "talkThera": "Prata igenom det med Thera",
+    "kindRead": "Bibliotek",
+    "start": "Börja",
+    "metaTitle": "Sök | Theralink",
+    "metaDescription": "Hitta rätt hjälp för det du går igenom.",
+    "kindMoment": "Stund",
+    "kindExercise": "Övning",
+    "theraDefault": "Kan vi prata igenom en sak?",
+    "label": "Vad händer?",
+    "placeholder": "Vad händer?",
+    "clear": "Rensa",
+    "emptyTitle": "Berätta vad som händer",
+    "emptyBody": "Använd dina egna ord. Vi hittar det bästa stället att börja.",
+    "try1": "Mitt ex skickade ett meddelande till mig",
+    "try2": "Jag kan inte sova inför tentan",
+    "try3": "Min chef skrek åt mig",
+    "try4": "Jag känner mig ensam",
+    "crisisKicker": "Du behöver inte hantera det här ensam",
+    "crisisTitle": "Prata med en människa nu",
+    "whenSafe": "När du är i säkerhet",
+    "reachOne": "Hör av dig till en person",
+    "reachOneWhy": "Korta steg för att släppa in någon.",
+    "startHere": "Börja här",
+    "alsoFits": "Passar också",
+    "noneTitle": "Inget passar exakt än",
+    "noneBody": "Gör en Stund för det: skriv vad som händer och få korta, praktiska steg.",
+    "makeMoment": "Skapa mina steg",
+    "thinking": "Letar efter det som passar bäst…",
+    "notQuite": "Inte riktigt det? Skapa en egen Stund",
+    "footnote": "Matchat efter betydelse, inte exakta ord. Inget du skriver sparas."
   },
   "selfHarmHelpNote": {
-    "link": "Få hjälp nu"
-  }
+    "link": "Få hjälp nu",
+    "body": "Tack för att du berättar. Du förtjänar stöd med det här."
+  },
+  "profileOverview": {
+    "back": "Tillbaka",
+    "focusAreas": "Fokusområden",
+    "settings": "Inställningar",
+    "subscriptionDetail": "Din plan",
+    "checkIns": "Incheckningar",
+    "name": "Namn",
+    "app": "Appen",
+    "practices": "Övningar",
+    "you": "Du",
+    "focusNone": "Inte valt än",
+    "focusMany": "{{first}} +{{count}} till",
+    "nameFailed": "Det gick inte att spara ditt namn",
+    "daysWith": "Dagar hos oss",
+    "since": "Med Theralink sedan {{date}}",
+    "addName": "Lägg till ett namn",
+    "email": "E-post",
+    "settingsDetail": "Aviseringar, integritet, språk",
+    "subscription": "Prenumeration",
+    "help": "Hjälp och support",
+    "signOut": "Logga ut",
+    "editName": "Ditt namn",
+    "cancel": "Avbryt",
+    "save": "Spara"
+  },
+  "back": "Tillbaka",
+  "free": {
+    "back": "Tillbaka",
+    "yourPlan": "Din plan",
+    "shareText": "Theralink hjälper mig att ta hand om min psykiska hälsa. Det är gratis.",
+    "copied": "Länken kopierad",
+    "theraDaily": "Thera, upp till 100 svar om dagen",
+    "moments": "Alla Stunder och Verktygslådan",
+    "checkins": "Dagliga incheckningar och Framsteg",
+    "library": "Biblioteket och kurser",
+    "therapist": "Anslutning till din egen terapeut",
+    "title": "Theralink är gratis",
+    "subtitle": "Allt nedan är ditt, utan kostnad.",
+    "planDetails": "Detaljer om planen",
+    "included": "Det här ingår",
+    "shareTitle": "Dela Theralink",
+    "shareBody": "Känner du någon som det kan hjälpa? Skicka din länk.",
+    "shareButton": "Dela min länk",
+    "plusNote": "Vill du prata mer med Thera? Thera Plus är ett tillval: upp till 1 000 svar om dagen för £4.99 i månaden.",
+    "plusLink": "Se Thera Plus",
+    "sessions": "Betalning för sessioner med en terapeut sker på terapeutens bokningssida."
+  },
+  "therapistSessionCard": {
+    "cancelTitle": "Avboka den här sessionen?",
+    "minutes": "{{count}} min",
+    "join": "Gå med i video",
+    "completed": "Slutförd",
+    "video": "Video",
+    "cancelled": "Avbokad",
+    "noShow": "Uteblev",
+    "startingSoon": "Börjar snart",
+    "liveNow": "Pågår nu",
+    "startsIn": "Börjar {{when}}",
+    "brief": "Underlag",
+    "moreActions": "Fler åtgärder för den här sessionen",
+    "addGoogle": "Lägg till i Google Kalender",
+    "addOther": "Lägg till i Apple, Outlook eller annan",
+    "cancelSession": "Avboka sessionen",
+    "joinNote": "Du kan gå med 10 minuter före · Fungerar i webbläsaren, ingen app behövs",
+    "cancelDescription": "{{name}} får besked om att sessionen är avbokad.",
+    "keep": "Behåll sessionen"
+  },
+  "invitationLink": {
+    "review": "Granskning",
+    "many": "{{count}} terapeutinbjudningar väntar",
+    "one": "{{name}} har bjudit in dig att ansluta",
+    "oneNoName": "En terapeut har bjudit in dig att ansluta"
+  },
+  "concept": {
+    "navPricing": "Priser",
+    "resetStep1": "Sakta ner andningen",
+    "f": {
+      "c1t": "Stöd i stunden",
+      "c1b": "Vägledda övningar för just nu vid panik, grubblerier, nedstämdhet och sömnlösa nätter.",
+      "c2t": "Privat och säkert",
+      "c2b": "Krypterat vid lagring och överföring. Dina ord används aldrig för att träna AI.",
+      "c3t": "Framsteg med dina egna ord",
+      "c3b": "Se vad som hjälper, enbart utifrån det du faktiskt har skrivit och registrerat.",
+      "c4t": "Riktiga människor när du behöver dem",
+      "c4bNoCircles": "Hitta en terapeut, anslut den du redan går hos eller dela en sammanfattning med din husläkare.",
+      "t1t": "Klienthantering",
+      "t1b": "En samlad bild av dina klienter, sessioner, anteckningar och arbetet mellan sessionerna.",
+      "t2t": "Säkert och regelenligt",
+      "t2b": "AES-256-kryptering, strikta åtkomstregler och datahantering anpassad efter GDPR.",
+      "t3t": "Användbara insikter",
+      "t3b": "Sammanfattningar inför sessionen, byggda på det klienterna faktiskt loggat.",
+      "t4t": "Flexibelt för alla sammanhang",
+      "t4b": "Utformat för enskilda behandlare, gruppmottagningar och organisationer."
+    },
+    "featuresEyebrow": "En mer mänsklig väg framåt",
+    "featuresTitle": "Allt du behöver för bättre psykisk hälsovård",
+    "featuresSub": "Integrerade verktyg. Meningsfulla insikter. En mer sammanhängande upplevelse för alla.",
+    "forProviders": "För vårdgivare",
+    "navProviders": "För vårdgivare",
+    "forOrganisations": "För organisationer",
+    "navOrganisations": "För organisationer",
+    "previewNoteFeatures": "Exempelskärmar från Theralink.",
+    "cardBreathing": "Andningsövning",
+    "breatheIn": "Andas in",
+    "resetStep2": "Nämn 5 saker du kan se",
+    "resetStep3": "Välj ett litet nästa steg",
+    "cardReset": "Återställning på 60 sekunder",
+    "cardReflection": "Anteckning mellan sessionerna",
+    "cardReflectionText": "Vad som hjälpte i dag och vad jag vill ta med till nästa session.",
+    "cardReflectionNote": "Privat för dig. Dela bara om du vill.",
+    "navResources": "Resurser",
+    "getStarted": "Kom igång"
+  },
+  "copingPlan": {
+    "saving": "Sparar…",
+    "close": "Stäng",
+    "clientHeading": "Din plan för svåra stunder",
+    "clientNote": "Skriven tillsammans med din terapeut. Uppdaterad {{date}}.",
+    "emergency": "Om du är i omedelbar fara, använd sidan Få hjälp eller ring ditt lokala nödnummer.",
+    "saveFailed": "Det gick inte att spara planen för svåra stunder",
+    "saved": "Planen för svåra stunder delad med din klient",
+    "heading": "Personlig plan för svåra stunder",
+    "sharedNote": "Din klient kan öppna den här planen från Min terapeut.",
+    "emptyNote": "Skriv en plan tillsammans för svårare stunder. Din klient ser den när du har sparat.",
+    "edit": "Visa eller redigera planen",
+    "create": "Skapa en plan för svåra stunder",
+    "save": "Spara och dela"
+  },
+  "safetyPlan": {
+    "edit": "Redigera",
+    "makeTitle": "Gör en krishanteringsplan",
+    "makeBody": "Görs helst en lugnare dag. Sedan finns den här när du behöver den.",
+    "helps": "Det som hjälper mig",
+    "around": "Personer och platser att vara nära",
+    "safer": "Göra min omgivning säkrare",
+    "reasons": "Det som är viktigt för mig",
+    "title": "Min krishanteringsplan",
+    "people": "Personer jag kan ringa",
+    "call": "Ring {{name}}"
+  },
+  "getBack": {
+    "edit": "Redigera",
+    "thisWeek": "Denna vecka",
+    "worthKnowing": "Bra att veta",
+    "copy": "Kopiera",
+    "reading": "Läser det du skrivit…",
+    "title": "Vad du får tillbaka",
+    "standsOut": "Det som sticker ut",
+    "copied": "Kopierat",
+    "doneEditing": "Klar"
+  },
+  "savedNotice": {
+    "title": "Sparat",
+    "open": "Öppna",
+    "where": "Sparat under Ditt sparade arbete."
+  },
+  "homeRail": {
+    "helpTitle": "Få hjälp nu",
+    "prompt1": "Jag har mycket i tankarna",
+    "prompt2": "Jag känner mig ängslig",
+    "prompt3": "Jag skulle behöva lite perspektiv",
+    "theraSub": "En stödjande plats, när som helst.",
+    "hiName": "Hej {{name}}, hur mår du i dag?",
+    "hi": "Hej, hur mår du i dag?",
+    "message": "Skriv till Thera…",
+    "helpSub": "Om du är i kris eller behöver stöd omedelbart är du inte ensam.",
+    "viewResources": "Visa resurser"
+  },
+  "languagePicker": {
+    "label": "Språk: {{language}}"
+  },
+  "unsaved": {
+    "title": "Lämna utan att spara?",
+    "bodyWith": "Du förlorar {{what}}. Det går inte att ångra.",
+    "body": "Du förlorar det du har skrivit här. Det går inte att ångra.",
+    "keepEditing": "Fortsätt redigera",
+    "discard": "Släng och lämna"
+  },
+  "evening": {
+    "eyebrow": "Kvällsnedvarvning",
+    "doneTitleName": "Du har gjort nog för i dag. God natt, {{name}}.",
+    "doneTitle": "Du har gjort nog för i dag. God natt.",
+    "doneBody": "Du kan lägga ifrån dig telefonen nu. I morgon börjar på nytt.",
+    "title": "Avsluta dagen varsamt",
+    "focusClosure": "Ett lugnt avslut kring områdena du valde, utan mer arbete med dem i kväll.",
+    "oneIsEnough": "Välj bara en. Det räcker för i kväll."
+  },
+  "quoteBand": {
+    "text": "”Bättre stöd för klienten mellan sessionerna. Mindre att hålla i huvudet för terapeuten.”",
+    "attr": "Theralinks löfte"
+  },
+  "emailAllNotifications": {
+    "saveFailed": "Det gick inte att spara den inställningen",
+    "label": "Mejla mig mina aviseringar",
+    "desc": "Få ett mejl när något nytt dyker upp bland dina aviseringar."
+  },
+  "chatConcept": {
+    "welcome": "Hej, jag är Thera.",
+    "introductionShort": "Jag finns här för att lyssna och hjälpa till med det du har på hjärtat.",
+    "urgentTitle": "Behöver du akut stöd?",
+    "urgentDescription": "Om du är i kris eller känner dig otrygg, sök hjälp omedelbart.",
+    "getHelp": "Få hjälp nu",
+    "placeholder": "Berätta vad du har på hjärtat..."
+  },
+  "addClients": {
+    "byEmail": "Bjud in via e-post",
+    "shareLink": "Dela din inbjudningslänk",
+    "import": "Importera en lista",
+    "title": "Lägg till klienter",
+    "linkTitle": "Din inbjudningslänk",
+    "linkDesc": "Dela en länk eller kod som ansluter någon till dig."
+  },
+  "assignmentOutcome": {
+    "completedOn": "Slutförd {{date}}",
+    "score": "Poäng {{score}} · {{severity}}",
+    "noScore": "Inga svar på frågeformulär har sparats sedan det här tilldelades.",
+    "noNote": "Klienten lämnade ingen anteckning."
+  },
+  "calendarFeedCard": {
+    "addGoogle": "Lägg till i Google Kalender",
+    "failed": "Det gick inte igenom",
+    "failedDesc": "Inget ändrades. Försök igen.",
+    "replaced": "Ny länk skapad. Den gamla har slutat fungera.",
+    "turnedOff": "Kalenderlänken avstängd.",
+    "addApple": "Lägg till i Apple Kalender",
+    "addOutlook": "Lägg till i Outlook",
+    "copied": "Kalenderlänken kopierad",
+    "copyFailed": "Det gick inte att kopiera. Markera länken och kopiera den för hand.",
+    "title": "Kalenderlänk",
+    "intro": "Se dina Theralink-sessioner i Google, Apple eller Outlook Kalender, bredvid allt annat. Sessionerna visas som ”Theralink session” utan klientnamn.",
+    "loadFailed": "Din kalenderlänk kunde inte läsas in just nu. Öppna det här avsnittet igen för att försöka på nytt.",
+    "create": "Skapa min kalenderlänk",
+    "linkLabel": "Din privata kalenderlänk",
+    "copy": "Kopiera länken",
+    "howTitle": "Så lägger du till den",
+    "howGoogle": "Google Kalender: knappen ovan öppnar den med länken ifylld. Vill du göra det för hand, använd en dator på calendar.google.com: Andra kalendrar, plustecknet och sedan ”Från webbadress”. Google Kalenders mobilapp kan inte lägga till länkar.",
+    "howApple": "Apple Kalender: Arkiv och sedan ”Ny kalenderprenumeration”. Klistra in länken.",
+    "howOutlook": "Outlook: Lägg till kalender och sedan ”Prenumerera från webben”. Klistra in länken.",
+    "delay": "Kalenderappar uppdateras enligt sitt eget schema, så en ny bokning kan ta några timmar att dyka upp där. Theralink i sig är alltid uppdaterat.",
+    "secret": "Alla med den här länken kan se dina sessionstider, så håll den för dig själv. Om den delas av misstag, byt ut den.",
+    "replace": "Byt länk",
+    "turnOff": "Stäng av"
+  },
+  "guide": {
+    "readMore": "Läs guiden i biblioteket: {{title}}"
+  },
+  "changeFailed": {
+    "body": "Ändringen sparades inte. Försök igen."
+  },
+  "saveFailed": {
+    "title": "Inte sparat än",
+    "body": "Dina ord finns kvar här. Kontrollera anslutningen och försök igen."
+  },
+  "loading": "Vänta...",
+  "journalNewEntry": {
+    "pageTitle": "Nytt dagboksinlägg"
+  },
+  "skipToContent": "Hoppa till huvudinnehållet"
 }

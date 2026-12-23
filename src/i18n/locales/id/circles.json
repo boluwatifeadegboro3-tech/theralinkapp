@@ -64,7 +64,7 @@
     "explainer": "Lingkaran adalah sesi kelompok langsung yang dipandu moderator. Moderator terlatih memulai dan memandu setiap pertemuan. Anda akan melihat tautan bergabung setelah menjadi anggota.",
     "riskFlagNotice": "Akses ke lingkaran sementara dibatasi. Silakan kunjungi <link>halaman Dapatkan Bantuan</link>.",
     "couldNotLoadCircles": "Kami tidak dapat memuat lingkaran saat ini. Koneksi Anda atau sistem kami mungkin bermasalah.",
-    "noCirclesAvailable": "Saat ini tidak ada circle yang bisa diikuti. Periksa lagi nanti.",
+    "noCirclesAvailable": "Saat ini tidak ada lingkaran yang dibuka. Lingkaran baru dibuka secara berkala, jadi cek lagi nanti.",
     "tryAgain": "Coba lagi",
     "allSessionsFull": "Semua sesi penuh",
     "allCirclesFullNotice": "Semua lingkaran untuk topik ini sedang penuh. Bergabunglah dengan daftar tunggu untuk diberi tahu saat ada tempat kosong atau lingkaran baru dibuat.",
@@ -101,7 +101,38 @@
       "inviteDeclinedDesc": "Anda telah dikeluarkan dari daftar tunggu.",
       "reportSubmittedTitle": "Laporan terkirim",
       "reportSubmittedDesc": "Terima kasih telah membantu menjaga keamanan komunitas kami."
-    }
+    },
+    "back": "Kembali",
+    "heroA": "Anda",
+    "heroB": "tidak sendirian.",
+    "heroSub": "Kelompok kecil, dipimpin oleh moderator terlatih.",
+    "noneJoined": "Anda belum bergabung dengan lingkaran.",
+    "howItWorks": "Cara kerja lingkaran",
+    "how": [
+      {
+        "title": "Gabung lingkaran",
+        "body": "Kelompok kecil dengan pengalaman serupa."
+      },
+      {
+        "title": "Bertemu langsung",
+        "body": "Moderator membuka dan memandu setiap sesi."
+      },
+      {
+        "title": "Bagikan hanya yang Anda mau",
+        "body": "Mendengarkan saja selalu cukup."
+      }
+    ],
+    "yourCircle": "Lingkaran Anda",
+    "findACircle": "Cari lingkaran",
+    "topicFilter": "Topik",
+    "allTopics": "Semua",
+    "zoneYours": "Waktu ditampilkan dalam zona waktu Anda.",
+    "zoneOther": "Waktu ditampilkan dalam waktu {{zone}}.",
+    "weekly": "Bertemu setiap minggu",
+    "whatYouCover": "Yang akan dibahas",
+    "youreIn": "Anda sudah bergabung",
+    "tryAnotherTime": "Coba waktu lain",
+    "reportProblem": "Laporkan masalah"
   },
   "days": {
     "sunday": "Minggu",
@@ -121,7 +152,8 @@
       "Tidak ada solisitasi, spam, atau perekrutan di luar platform.",
       "Ikuti agenda sesi dan batas waktu.",
       "Hormati privasi. jangan bagikan detail pribadi."
-    ]
+    ],
+    "summary": "{{n}} aturan yang disetujui setiap anggota"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Agenda Sesi: {{title}}",
@@ -140,13 +172,16 @@
     "remainingMinutes": "{{minutes}}m tersisa"
   },
   "myCirclesSection": {
-    "heading": "Lingkaran Saya",
+    "heading": "Lingkaran Anda",
     "activeMember": "Anggota Aktif",
     "scheduleTBC": "Jadwal Belum Ditentukan",
     "dayPlural": "{{day}}",
     "joinSession": "Gabung Sesi",
-    "noLinkYet": "Belum ada tautan",
-    "leave": "Keluar"
+    "noLinkYet": "Tautan belum siap",
+    "leave": "Keluar",
+    "nextSession": "Sesi berikutnya: {{when}}",
+    "people_one": "{{count}} orang",
+    "people_other": "{{count}} orang"
   },
   "circleCard": {
     "full": "Penuh",
@@ -162,13 +197,13 @@
     "selectIssueTypePlaceholder": "Pilih jenis masalah",
     "issueHarassment": "Pelecehan",
     "issueInappropriateContent": "Konten Tidak Pantas",
-    "issueCrisisBehavior": "Perilaku Krisis",
-    "issueRuleViolation": "Pelanggaran Aturan",
+    "issueCrisisBehavior": "Perilaku krisis / ungkapan menyakiti diri",
+    "issueRuleViolation": "Pelanggaran aturan atau batasan",
     "issueOther": "Lainnya",
     "additionalNotesLabel": "Catatan Tambahan (Opsional)",
     "additionalNotesPlaceholder": "Berikan konteks tambahan...",
     "submitReport": "Kirim Laporan",
-    "onWaitlist": "Di Daftar Tunggu",
+    "onWaitlist": "Dalam daftar tunggu",
     "fullTryAnother": "Penuh. coba sesi lain",
     "joinWaitlist": "Gabung Daftar Tunggu",
     "join": "Gabung",

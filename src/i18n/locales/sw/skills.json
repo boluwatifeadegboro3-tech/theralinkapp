@@ -95,7 +95,12 @@
       "social": "Watu"
     },
     "noMatch": "Hakuna ujuzi unaolingana bado.",
-    "clearSearch": "Futa utafutaji"
+    "clearSearch": "Futa utafutaji",
+    "start": "Anza",
+    "progressOf": "{{count}} kati ya {{total}}",
+    "minutes": "Dakika {{count}}",
+    "learned": "Umejifunza",
+    "practiseToday": "Fanya mazoezi leo"
   },
   "toasts": {
     "practiceLoggedTitle": "Mazoezi yamerekodiwa!",

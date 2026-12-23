@@ -15,6 +15,7 @@ import { toast } from '@/hooks/use-toast';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { dateLanguage } from '@/lib/dateFormat';
 
 interface Assessment {
   id: string;
@@ -237,7 +238,7 @@ export function BurnoutDiagnostic() {
                   <div key={assessment.id} ref={register(assessment.id)} className="p-4 rounded-lg border bg-card">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-sm text-muted-foreground">
-                        {new Date(assessment.created_at).toLocaleDateString()}
+                        {new Date(assessment.created_at).toLocaleDateString(dateLanguage())}
                       </span>
                       <Badge variant="outline" className={level.color}>
                         {level.label} ({assessment.total_score}%)

@@ -174,7 +174,7 @@
       },
       "personalization": {
         "title": "个性化建议",
-        "description": "让 Thera 使用你的签到和反思内容，为“今日关注”和洞察提供依据。"
+        "description": "允许 Theralink 使用你的签到、反思和所选关注点，来生成今日重点、洞察和私密建议。"
       },
       "memory": {
         "title": "在会话之间记住信息",
@@ -232,7 +232,8 @@
       "leaveFailed": "无法离开该圈子，请重试。",
       "leftTitle": "已离开圈子",
       "leftDescription": "您已离开“{{title}}”"
-    }
+    },
+    "leaveCircleAria": "离开 {{title}}"
   },
   "connectTherapistCard": {
     "title": "连接治疗师",
@@ -338,7 +339,9 @@
       "profileDeletedTitle": "公开档案已删除",
       "profileDeletedDescription": "您不再列示于“寻找治疗师”页面上。",
       "savedTitle": "更改已保存",
-      "savedDescription": "您的公开资料已更新。"
+      "savedDescription": "您的公开资料已更新。",
+      "pendingTitle": "已提交审核",
+      "pendingDescription": "我们的团队会在新条目出现在名录之前进行审核。"
     },
     "saved": "已保存"
   },
@@ -346,8 +349,8 @@
     "title": "通知",
     "description": "选择您希望接收哪些更新。",
     "dailyQuote": {
-      "label": "每日励志语录",
-      "description": "每天接收一条为您个性化定制的励志语录"
+      "label": "给今天的一刻",
+      "description": "在你下面选择的时间，送上一段简短的反思和一个温和的签到邀请"
     },
     "circleReminders": {
       "label": "圈子会话提醒",
@@ -355,7 +358,7 @@
     },
     "weeklySummary": {
       "label": "每周进展摘要",
-      "description": "接收您健康旅程的每周摘要"
+      "description": "每周身心健康历程总结，周日在你下面选择的时间发送"
     },
     "milestones": {
       "label": "里程碑成就",
@@ -363,13 +366,13 @@
     },
     "checkinReminder": {
       "label": "每日签到提醒",
-      "description": "温和地提醒您完成每日签到"
+      "description": "在你下面选择的时间，温和提醒你完成每日签到"
     }
   },
   "nudgeTimeCard": {
-    "title": "首选提醒时间",
-    "description": "我们应该在什么时候轻轻提醒您？过多打扰会降低签到率，所以我们每天只发送一次温和的提醒。",
-    "sendLabel": "在以下时段发送我的每日提醒…",
+    "title": "我们什么时候联系你合适？",
+    "description": "为每日签到提醒、每日一刻和每周进展总结选择确切时间。温和的提醒，按你的时间表，而不是我们的。",
+    "sendLabel": "发送提醒的时间",
     "placeholder": "选择时间",
     "options": {
       "morning": "早晨（约上午 9 点）",
@@ -534,7 +537,9 @@
     "toastPasswordsDontMatchDescription": "请确保两次输入的密码一致。",
     "toastPasswordUpdatedTitle": "密码已更新",
     "toastPasswordUpdatedDescription": "你的密码已成功更改。",
-    "toastUpdateFailedDescription": "无法更新密码，请重试。"
+    "toastUpdateFailedDescription": "无法更新密码，请重试。",
+    "showPasswordAria": "显示密码",
+    "hidePasswordAria": "隐藏密码"
   },
   "appearanceSettings": {
     "themeCardTitle": "主题",
@@ -583,5 +588,52 @@
       "title": "你的 Theralink 数据"
     },
     "preparing": "准备中..."
+  },
+  "privacyPage": {
+    "title": "隐私",
+    "checkIns": "签到",
+    "practices": "书写和练习",
+    "moments": "保存的瞬间",
+    "momentsBody": "你记下来想记住的事",
+    "tryAgain": "重试",
+    "metaDescription": "选择你的治疗师能看到什么。",
+    "subtitleChoose": "由你决定治疗师能看到什么。打开你想分享的内容，关闭你想自己保留的内容。",
+    "heading": "你的治疗师可以看到",
+    "checkInsBody": "你的感受、你写下的内容和你的测评结果",
+    "practicesBody": "日记、工具箱和瞬间",
+    "note": "关闭某一项也会隐藏你已保存的同类内容。要将单条记录设为私密，请在这里打开它：",
+    "history": "历史记录",
+    "never": "你的心情、压力、睡眠和精力数值，以及你与 Thera 的对话，绝不会显示。",
+    "couldNotSave": "保存未成功。请重试。",
+    "couldNotLoad": "你的隐私选项未能加载。没有任何更改。"
+  },
+  "theraPlus": {
+    "notNow": "保留",
+    "yourPlan": "你的计划",
+    "name": "Thera Plus",
+    "rowValue": "套餐与账单",
+    "free": "免费版",
+    "freeBody": "Thera 每天 100 条回复。Theralink 的其他所有功能都包含在内。",
+    "perMonth": "每月",
+    "point1": "Thera 每天最多 1,000 条回复",
+    "point2": "同一个 Thera，同样的隐私保护",
+    "point3": "随时可在“设置”中取消",
+    "get": "获取 Thera Plus",
+    "opening": "正在打开…",
+    "plusBody": "Thera 每天最多 1,000 条回复。",
+    "endsOn": "将于 {{date}} 结束。在此之前你仍可使用 Thera Plus。",
+    "renewsOn": "将于 {{date}} 以 £4.99 续订。",
+    "receipts": "收据和支付卡",
+    "keep": "保留 Thera Plus",
+    "cancel": "取消 Thera Plus",
+    "saving": "正在保存…",
+    "confirmTitle": "取消 Thera Plus？",
+    "confirmBody": "{{date}} 之前你仍可使用。之后恢复为 Thera 每天 100 条免费回复。不会再向你收费。",
+    "confirmCancel": "是的，取消",
+    "cancelledToast": "Thera Plus 将于 {{date}} 结束",
+    "keptToast": "Thera Plus 将继续有效",
+    "failed": "操作未成功。请重试。",
+    "loadFailed": "无法加载你的套餐。",
+    "retry": "重试"
   }
 }

@@ -64,7 +64,7 @@
     "explainer": "מעגלים הם מפגשים קבוצתיים חיים בהובלת מנחה. מנחה מיומן/ת פותח/ת ומנחה כל מפגש. תראו את קישור ההצטרפות ברגע שתהיו חברים.",
     "riskFlagNotice": "הגישה למעגלים מוגבלת באופן זמני. אנא בקרו ב<link>דף קבלת העזרה</link>.",
     "couldNotLoadCircles": "לא הצלחנו לטעון את המעגלים כרגע. ייתכן שהייתה תקלה בחיבור שלכם או אצלנו.",
-    "noCirclesAvailable": "אין כרגע מעגלים פתוחים להצטרפות. בדקו שוב בקרוב.",
+    "noCirclesAvailable": "אין כרגע מעגלים פתוחים. מעגלים חדשים נפתחים באופן קבוע, אז בדקו שוב בקרוב.",
     "tryAgain": "נסו שוב",
     "allSessionsFull": "כל המפגשים מלאים",
     "allCirclesFullNotice": "כל המעגלים בנושא זה מלאים כרגע. הצטרפו לרשימת ההמתנה כדי לקבל הודעה כשיתפנה מקום או כשייפתח מעגל חדש.",
@@ -101,7 +101,38 @@
       "inviteDeclinedDesc": "הוסרתם מרשימת ההמתנה.",
       "reportSubmittedTitle": "הדיווח נשלח",
       "reportSubmittedDesc": "תודה שאתם עוזרים לשמור על בטיחות הקהילה שלנו."
-    }
+    },
+    "back": "חזרה",
+    "heroA": "אתם",
+    "heroB": "לא היחידים.",
+    "heroSub": "קבוצות קטנות בהנחיית מנחים שעברו הכשרה.",
+    "noneJoined": "עדיין לא הצטרפתם למעגל.",
+    "howItWorks": "איך המעגלים עובדים",
+    "how": [
+      {
+        "title": "מצטרפים למעגל",
+        "body": "קבוצה קטנה של אנשים עם חוויה דומה."
+      },
+      {
+        "title": "נפגשים בשידור חי",
+        "body": "מנחה פותח/ת ומוביל/ה כל מפגש."
+      },
+      {
+        "title": "משתפים רק מה שרוצים",
+        "body": "תמיד מספיק רק להקשיב."
+      }
+    ],
+    "yourCircle": "המעגל שלכם",
+    "findACircle": "מציאת מעגל",
+    "topicFilter": "נושאים",
+    "allTopics": "הכול",
+    "zoneYours": "השעות מוצגות לפי אזור הזמן שלכם.",
+    "zoneOther": "השעות מוצגות לפי שעון {{zone}}.",
+    "weekly": "נפגשים כל שבוע",
+    "whatYouCover": "על מה תעבדו",
+    "youreIn": "אתם בפנים",
+    "tryAnotherTime": "נסו מועד אחר",
+    "reportProblem": "דיווח על בעיה"
   },
   "days": {
     "sunday": "יום ראשון",
@@ -121,7 +152,8 @@
       "ללא שידול, ספאם או גיוס מחוץ לפלטפורמה.",
       "עקבו אחר סדר היום ומגבלות הזמן של המפגש.",
       "כבדו את הפרטיות. אל תשתפו פרטים אישיים."
-    ]
+    ],
+    "summary": "{{n}} כללים שכל החברים מסכימים להם"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "סדר היום של המפגש: {{title}}",
@@ -153,9 +185,9 @@
     "selectIssueTypePlaceholder": "בחרו סוג בעיה",
     "issueHarassment": "הטרדה",
     "issueInappropriateContent": "תוכן לא הולם",
-    "issueCrisisBehavior": "התנהגות משברית / שפה של פגיעה עצמית",
+    "issueCrisisBehavior": "התנהגות משברית / ביטויים של פגיעה עצמית",
     "issueMedicalAdvice": "ייעוץ רפואי לא בטוח או לא מוסמך",
-    "issueRuleViolation": "הפרת כללים או גבולות",
+    "issueRuleViolation": "הפרת כלל או גבול",
     "issueSpam": "ספאם",
     "issueOther": "אחר",
     "additionalNotesLabel": "הערות נוספות (אופציונלי)",
@@ -164,15 +196,20 @@
     "onWaitlist": "ברשימת ההמתנה",
     "fullTryAnother": "מלא. נסו מפגש אחר",
     "joinWaitlist": "הצטרפות לרשימת ההמתנה",
-    "join": "הצטרפות"
+    "join": "הצטרפות",
+    "spotsLeft_two": "נותרו {{count}} מקומות"
   },
   "myCirclesSection": {
-    "heading": "המעגל שלי",
+    "heading": "המעגל שלכם",
     "activeMember": "חבר/ה פעיל/ה",
     "scheduleTBC": "לוח הזמנים ייקבע בהמשך",
     "dayPlural": "כל {{day}}",
     "joinSession": "הצטרפות למפגש",
-    "noLinkYet": "עדיין אין קישור",
-    "leave": "עזיבה"
+    "noLinkYet": "הקישור עוד לא מוכן",
+    "leave": "עזיבה",
+    "nextSession": "המפגש הבא: {{when}}",
+    "people_one": "אדם אחד ({{count}})",
+    "people_other": "{{count}} אנשים",
+    "people_two": "{{count}} אנשים"
   }
 }

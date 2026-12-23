@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Ohjatut polut",
+    "title": "Oma ohjelma",
     "backToDashboard": "Kojelauta"
   },
   "libraryPage": {
@@ -37,15 +37,70 @@
       "identity-and-meaning": "Identiteetti ja merkitys",
       "parenting": "Vanhemmuus",
       "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating"
-    }
+      "body-image-and-eating": "Body image and eating",
+      "neurodivergence": "Neurokirjo",
+      "addiction-and-recovery": "Riippuvuus ja toipuminen"
+    },
+    "themes": {
+      "more": "Lisää"
+    },
+    "commonQuestions": "Yleiset kysymykset",
+    "start": "Aloitus",
+    "startHere": "Aloita tästä",
+    "tryAgain": "Yritä uudelleen",
+    "saved": "Tallennetut",
+    "pickedTitle": "Valittu sinulle",
+    "pickedChose": "Valitsit: {{label}}",
+    "pickedSignup": "Rekisteröitymisestäsi",
+    "pickedMoments": "Hetkistäsi",
+    "pickedReads": "Sinulle valittua luettavaa",
+    "pickedWrote": "Kirjoitit tällä viikolla aiheesta {{label}}",
+    "save": "Tallenna",
+    "minRead": "{{count}} min lukuaika",
+    "inShort": "Lyhyesti",
+    "lastReviewed": "Viimeksi tarkistettu",
+    "tryThisNow": "Kokeile tätä nyt",
+    "couldNotLoad": "Tätä tekstiä ei voitu ladata. Tarkista yhteytesi ja yritä uudelleen.",
+    "relatedReads": "Aiheeseen liittyvää luettavaa",
+    "subtitlePlain": "Lyhyitä tekstejä ja kursseja.",
+    "firstWeekKicker": "7 päivää · Valinnainen",
+    "weekCourseTitle": "Viikko, jolla pääset liikkeelle",
+    "weekCourseDescription": "Yksi kysymys ja yksi käytännön askel päivässä, seitsemän päivän ajan. Etene omaan tahtiisi.",
+    "searching": "Haetaan…",
+    "startHereReads": "Aloita näistä teksteistä"
   },
   "list": {
     "recommended": "Suositeltu sinulle",
     "allTracks": "Kaikki polut",
     "progress": "{{percent}} % valmis",
     "modules": "{{count}} osiota",
-    "estimatedTime": "{{minutes}} min"
+    "estimatedTime": "{{minutes}} min",
+    "bug": "Ilmoita ongelmasta",
+    "organisation": "Organisaatio",
+    "privacySafety": "Tietosuoja ja turvallisuus",
+    "helpGroup": "Ohje",
+    "therapist": "Terapeutti",
+    "help": "Apu ja tuki",
+    "dark": "Tumma",
+    "system": "Automaattinen",
+    "light": "Vaalea",
+    "large": "Suuri",
+    "small": "Pieni",
+    "normal": "Normaali",
+    "appearance": "Ulkoasu ja tekstin koko",
+    "tone": "Theran puhetapa",
+    "suggestions": "Yksilölliset ehdotukset",
+    "privacy": "Tietosuoja ja tiedot",
+    "location": "Sijainti ja aikavyöhyke",
+    "delete": "Poista tili",
+    "subtitle": "Muokkaa Theralink toimimaan omalla tavallasi.",
+    "yourApp": "Sovelluksesi",
+    "appearanceShort": "Ulkoasu",
+    "textSize": "Tekstin koko",
+    "yourCare": "Hoitosi",
+    "therapistValue": "Yhdistä tai kutsu",
+    "organisationValue": "Liity koodilla",
+    "feedback": "Lähetä palautetta"
   },
   "module": {
     "complete": "Suorita osio",
@@ -139,7 +194,10 @@
     "breatheIn": "Hengitä sisään...",
     "hold": "Pidätä...",
     "breatheOut": "Hengitä ulos...",
-    "noPressure": "Ei painetta. Sulje milloin tahansa."
+    "noPressure": "Ei painetta. Sulje milloin tahansa.",
+    "finish": "Lopeta",
+    "stepOf": "Vaihe {{current}}/{{total}}",
+    "nextStep": "Seuraava vaihe"
   },
   "lessonCard": {
     "audioIssueTitle": "Äänentoisto-ongelma",
@@ -152,7 +210,8 @@
     "ariaPlayAudio": "Toista tämän oppitunnin äänitys",
     "exerciseLabel": "Harjoitus",
     "purposeLabel": "Tarkoitus: {{purpose}}",
-    "instructionsLabel": "Ohjeet"
+    "instructionsLabel": "Ohjeet",
+    "optionalPractice": "Valinnainen harjoitus"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -180,7 +239,8 @@
     "listen": "Kuuntele",
     "ttsWhyThisHappens": "Miksi näin tapahtuu.",
     "ttsWhatToDo": "Mitä tehdä.",
-    "ttsLowEnergyPrefix": "Jos tämä päivä tuntuu raskaalta, tämäkin lasketaan: {{option}}"
+    "ttsLowEnergyPrefix": "Jos tämä päivä tuntuu raskaalta, tämäkin lasketaan: {{option}}",
+    "references": "Lähteet ja lisälukemista"
   },
   "moduleFeedback": {
     "question": "Auttoiko tämä tänään?",
@@ -195,7 +255,9 @@
     "trackLessonProgress": "{{trackName}} · Oppitunti {{current}}/{{total}}",
     "practiceWithGuidance": "Harjoittele ohjatusti (2 min)",
     "completed": "Suoritettu",
-    "markAsComplete": "Merkitse valmiiksi"
+    "markAsComplete": "Merkitse valmiiksi",
+    "completeAndContinue": "Suorita osio ja jatka",
+    "finishLessonsFirst": "Lue kaikki oppitunnit, niin saat tämän osion valmiiksi."
   },
   "outcomeStatement": {
     "position": {

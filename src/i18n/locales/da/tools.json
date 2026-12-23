@@ -20,22 +20,22 @@
         "tools": {
           "thought-challenge": {
             "title": "Tankeudfordring",
-            "description": "Identificér og omfortolk negative tankemønstre",
+            "description": "Fang en uhjælpsom tanke, og find en mere rimelig",
             "time": "3-5 min"
           },
           "belief-examination": {
             "title": "Overbevisningsundersøgelse",
-            "description": "Udfordr hård indre kritik og kerneoverbevisninger",
+            "description": "Svar en hård indre stemme mere venligt",
             "time": "5 min"
           },
           "worry-tree": {
             "title": "Bekymringstræet",
-            "description": "Afgør, om en bekymring kan handles på, eller skal slippes",
+            "description": "Beslut, om du skal handle på en bekymring eller slippe den",
             "time": "3 min"
           },
           "exposure-ladder": {
             "title": "Eksponeringsstige",
-            "description": "Konfrontér frygt gradvist, trin for trin, med sporing",
+            "description": "Mød en frygt i små, trygge skridt",
             "time": "10 min"
           },
           "leaves-stream": {
@@ -47,6 +47,76 @@
             "title": "Afvisningsomfortolkning",
             "description": "Skil, hvad der skete, fra den historie du fortæller dig selv",
             "time": "5 min"
+          },
+          "park-the-worry": {
+            "title": "Parkér bekymringen",
+            "description": "Skriv den ned, og vælg et tidspunkt at vende tilbage til den",
+            "time": "3 min."
+          },
+          "test-a-worry": {
+            "title": "Test en bekymring",
+            "description": "Gør en bekymring til en lille test, og se, hvad der sker",
+            "time": "6 min."
+          },
+          "ride-out-a-compulsion": {
+            "time": "6 min.",
+            "title": "Rid en tvangsimpuls af",
+            "description": "Udskyd eller drop en tvangshandling, og se, hvad der sker"
+          },
+          "performance-prep": {
+            "time": "6 min.",
+            "title": "Forbered din præstation",
+            "description": "Gør dig klar til en præsentation, samtale eller eksamen"
+          },
+          "looking-back": {
+            "time": "6 min.",
+            "title": "Se tilbage med nye øjne",
+            "description": "Se din fortid med det, du ved nu"
+          },
+          "identity-reflection": {
+            "time": "6 min.",
+            "title": "Hvem jeg er, i mit tempo",
+            "description": "Udforsk, hvem du er, uden nogen frist"
+          },
+          "faith-values": {
+            "time": "6 min.",
+            "title": "Tro og værdier",
+            "description": "Tvivl, spørgsmål og det, der stadig betyder noget"
+          },
+          "living-with-illness": {
+            "time": "6 min.",
+            "title": "Et liv med sygdom",
+            "description": "Hold fast i det, der betyder noget"
+          },
+          "comparison-check": {
+            "title": "Sammenligningstjek",
+            "description": "Når en anden virker længere fremme end dig",
+            "time": "4 min."
+          },
+          "rejection-check": {
+            "time": "4 min.",
+            "title": "Blev jeg virkelig afvist?",
+            "description": "Tjek fakta, når en afvisning rammer hårdt"
+          },
+          "panic-record": {
+            "title": "Panikregistrering",
+            "description": "Få styr på, hvad der sker ved et panikanfald",
+            "time": "5 min."
+          },
+          "health-worry-check": {
+            "time": "5 min.",
+            "title": "Tjek af helbredsbekymring",
+            "description": "Arbejd med en helbredsbekymring uden at tjekke"
+          },
+          "after-social-event": {
+            "time": "5 min.",
+            "title": "Efter et socialt arrangement",
+            "description": "Et rimeligt tilbageblik i stedet for at afspille det igen"
+          },
+          "body-checking": {
+            "time": "5 min.",
+            "title": "Bryd kropstjekket",
+            "description": "Mindre tjek, sammenligning og skjul"
           }
         }
       },
@@ -57,32 +127,32 @@
         "tools": {
           "breathing": {
             "title": "Vejrtrækningsregulering",
-            "description": "Guidet vejrtrækning til at berolige nervesystemet",
+            "description": "Langsom vejrtrækning, der beroliger kroppen",
             "time": "2-5 min"
           },
           "grounding": {
             "title": "Jordforbindelsesøvelse",
-            "description": "5-4-3-2-1 sensorisk jordforbindelsesmetode",
+            "description": "Brug dine fem sanser til at vende tilbage til rummet",
             "time": "3 min"
           },
           "tipp": {
             "title": "TIPP-færdigheden",
-            "description": "DBT-fysiologisk teknik. reducér intense følelser hurtigt",
+            "description": "Fire hurtige måder at dæmpe en stærk følelse på",
             "time": "5 min"
           },
           "urge-surfing": {
             "title": "Trangsurfing",
-            "description": "Ride lysten ud uden at handle på den",
+            "description": "Rid en trang af uden at handle på den",
             "time": "15 min"
           },
           "safe-place": {
-            "title": "Tryg plads-visualisering",
-            "description": "Byg et mentalt trygt sted til øjeblikke med overvældelse",
+            "title": "Trygt sted",
+            "description": "Forestil dig et roligt sted, du kan vende tilbage til",
             "time": "5 min"
           },
           "self-soothing": {
             "title": "Selvberoligelsessæt",
-            "description": "Personlig 5-sanse-mestringsmenu til belastning",
+            "description": "Din egen liste med trøst til hver sans",
             "time": "5 min"
           },
           "opposite-action": {
@@ -92,8 +162,93 @@
           },
           "vagus-reset": {
             "title": "Kropsnulstilling",
-            "description": "Langsomme udåndinger, summen og orientering for at berolige dit nervesystem",
+            "description": "Langsomme åndedrag, nynnen og blik rundt i rummet, der beroliger kroppen",
             "time": "3 min"
+          },
+          "needs-you-missed": {
+            "time": "6 min.",
+            "title": "Det, jeg havde brug for dengang",
+            "description": "Forbind en stærk reaktion med et behov fra din opvækst"
+          },
+          "know-your-window": {
+            "time": "6 min.",
+            "title": "Kend dit vindue",
+            "description": "Kortlæg dine tegn på overvældelse og nedlukning"
+          },
+          "fertility-care-plan": {
+            "time": "6 min.",
+            "title": "Pas på mig selv under fertilitetsforløbet",
+            "description": "Planlæg for svære øjeblikke, mens I prøver at blive gravide"
+          },
+          "grief-and-life": {
+            "time": "6 min.",
+            "title": "Sorg og livet ved siden af",
+            "description": "Tid til at mindes og tid til at bygge op igen"
+          },
+          "contact-decision": {
+            "time": "6 min.",
+            "title": "Beslutning om kontakt",
+            "description": "Hvilken kontakt med familien føles rigtig"
+          },
+          "between-cultures": {
+            "time": "6 min.",
+            "title": "Mellem to kulturer",
+            "description": "Hvad du vil tage med fra hver"
+          },
+          "after-racism": {
+            "time": "6 min.",
+            "title": "Efter en racistisk oplevelse",
+            "description": "Hvad der skete, og hvad du har brug for"
+          },
+          "kind-to-yourself": {
+            "time": "4 min.",
+            "title": "Vær god ved dig selv",
+            "description": "Tal til dig selv, som du ville tale til en ven"
+          },
+          "repair-with-child": {
+            "time": "4 min.",
+            "title": "Reparér med mit barn",
+            "description": "Find hinanden igen efter et svært øjeblik"
+          },
+          "under-the-anger": {
+            "time": "5 min.",
+            "title": "Hvad ligger under vreden",
+            "description": "Find den mere stille følelse og det, du har brug for"
+          },
+          "coming-back-to-now": {
+            "time": "5 min.",
+            "title": "Tilbage til nuet",
+            "description": "En plan for, når du føler dig langt væk eller uvirkelig"
+          },
+          "co-parenting-message": {
+            "time": "5 min.",
+            "title": "Besked om forældresamarbejde",
+            "description": "En rolig, klar besked til den anden forælder"
+          },
+          "butterfly-tap": {
+            "title": "Sommerfuglebank",
+            "description": "Langsomme, skiftevise bank, der giver ro i en urolig krop",
+            "time": "2 min."
+          },
+          "after-betrayal": {
+            "title": "Efter et svigt",
+            "description": "Sortér det, du ved, har brug for og kan lade ligge",
+            "time": "7 min."
+          },
+          "before-goodbye": {
+            "time": "7 min.",
+            "title": "Før farvel",
+            "description": "Hvad man kan sige og gøre, når en person er meget syg"
+          },
+          "coming-out-plan": {
+            "time": "7 min.",
+            "title": "At fortælle nogen, hvem jeg er",
+            "description": "Om, til hvem og hvordan, på en sikker måde"
+          },
+          "carrying-what-happened": {
+            "title": "At bære det, der skete",
+            "description": "Skyld, ansvar og ét skridt til at gøre det godt igen",
+            "time": "8 min."
           }
         }
       },
@@ -104,27 +259,27 @@
         "tools": {
           "behaviour-log": {
             "title": "Adfærdslog",
-            "description": "Planlæg aktiviteter, der giver glæde og følelse af mestring",
+            "description": "Planlæg små aktiviteter, der løfter dit humør",
             "time": "5 min"
           },
           "rumination-timer": {
-            "title": "Grublerier-timer",
-            "description": "Afgræns overtænkning til et fokuseret vindue, og omdiriger derefter",
+            "title": "Timer til overtænkning",
+            "description": "Giv overtænkningen en kort tidsgrænse, og gå så videre",
             "time": "10 min"
           },
           "trigger-tracker": {
             "title": "Udløser-tracker",
-            "description": "Log udløsere, følelser og reaktioner. find mønstre over tid",
+            "description": "Notér, hvad der udløste det, og få øje på mønstre",
             "time": "3 min"
           },
           "energy-audit": {
             "title": "Energirevision",
-            "description": "Kortlæg, hvad der dræner og genopbygger din energi hver dag",
+            "description": "Se, hvad der dræner dig, og hvad der fylder dig op igen",
             "time": "5 min"
           },
           "boundary-builder": {
             "title": "Grænsebyggeren",
-            "description": "Definér, øv og følg dine personlige grænser",
+            "description": "Beslut en grænse, og øv dig i at sige den",
             "time": "8 min"
           },
           "joy-menu": {
@@ -138,7 +293,119 @@
             "time": "3 min"
           },
           "relapse-plan": {
-            "title": "Tilbagefaldsforebyggelsesplan"
+            "title": "Tilbagefaldsforebyggelsesplan",
+            "time": "8 min.",
+            "description": "Beskyt de forandringer, du er i gang med"
+          },
+          "three-good-things": {
+            "time": "3 min.",
+            "title": "Tre gode ting",
+            "description": "Slut dagen med at lægge mærke til, hvad der gik godt"
+          },
+          "cycle-mood-diary": {
+            "time": "3 min.",
+            "title": "Dagbog over cyklus og humør",
+            "description": "Få øje på mønstre, du kan dele med din læge"
+          },
+          "energy-and-masking": {
+            "time": "6 min.",
+            "title": "Kort over energi og maskering",
+            "description": "Se, hvad der dræner og genopfylder din energi"
+          },
+          "prepare-for-appointment": {
+            "time": "6 min.",
+            "title": "Forbered dig til en aftale",
+            "description": "Få mere kontrol, før du skal i behandling"
+          },
+          "after-job-loss": {
+            "time": "6 min.",
+            "title": "Efter et mistet job",
+            "description": "Følelser, penge, rutiner og næste skridt"
+          },
+          "sensory-profile": {
+            "time": "6 min.",
+            "title": "Min sanseprofil",
+            "description": "Hvad der dræner dig, og hvad der hjælper"
+          },
+          "adjustments-plan": {
+            "time": "6 min.",
+            "title": "Tilpasninger, jeg har brug for",
+            "description": "Hvad der ville hjælpe på arbejde eller studie, og hvordan du beder om det"
+          },
+          "gambling-barriers": {
+            "time": "6 min.",
+            "title": "Barrierer mod spil",
+            "description": "Læg tid og afstand mellem trangen og indsatsen"
+          },
+          "ed-support-plan": {
+            "time": "6 min.",
+            "title": "Støtteplan ved spiseforstyrrelse",
+            "description": "Hvem du kan fortælle det til, og hvordan du får hjælp"
+          },
+          "regular-eating": {
+            "time": "6 min.",
+            "title": "Plan for regelmæssige måltider",
+            "description": "Tidspunkter, ikke mængder, der bryder overspisningens onde cirkel"
+          },
+          "pacing-plan": {
+            "time": "6 min.",
+            "title": "Dosér min energi",
+            "description": "Jævne dage i stedet for op- og nedture"
+          },
+          "reach-out": {
+            "time": "4 min.",
+            "title": "Tag kontakt",
+            "description": "Skriv et udkast til en kort, uforpligtende besked til nogen"
+          },
+          "new-parent-check": {
+            "time": "4 min.",
+            "title": "Tjek-ind for nye forældre",
+            "description": "Hvordan du egentlig har det, siden barnet kom"
+          },
+          "one-small-win": {
+            "time": "5 min.",
+            "title": "Én lille sejr",
+            "description": "Skrump en fastlåst dag ned til én opgave på fem minutter"
+          },
+          "adhd-day-setup": {
+            "time": "5 min.",
+            "title": "Indret dagen på din måde",
+            "description": "Planlæg en dag, der passer til, hvordan din opmærksomhed virker"
+          },
+          "carer-load": {
+            "time": "5 min.",
+            "title": "Det, jeg bærer",
+            "description": "Se, hvad du gør som pårørende, og del noget af det"
+          },
+          "screen-reset": {
+            "time": "5 min.",
+            "title": "Skærmpause",
+            "description": "Gør det nemmere at lægge telefonen fra dig"
+          },
+          "new-food-steps": {
+            "time": "5 min.",
+            "title": "Prøv en ny madvare",
+            "description": "Små skridt ud fra mad, der føles tryg"
+          },
+          "drinking-check": {
+            "time": "7 min.",
+            "title": "Se på dit alkoholforbrug",
+            "description": "Sæt et mål, og læg en plan for risikofyldte øjeblikke"
+          },
+          "loved-one-uses": {
+            "time": "7 min.",
+            "title": "Når en, jeg elsker, har et misbrug",
+            "description": "Grænser, egenomsorg og hvad du kan sige"
+          },
+          "solve-one-problem": {
+            "time": "8 min.",
+            "title": "Løs ét problem",
+            "description": "Muligheder og så ét første skridt i dag"
+          },
+          "letter-someone-you-miss": {
+            "title": "Brev til en, du savner",
+            "description": "Sig det, der aldrig blev sagt. Sendes aldrig.",
+            "time": "10 min."
           }
         }
       },
@@ -149,27 +416,27 @@
         "tools": {
           "anxiety-cycle": {
             "title": "Angstcyklussen",
-            "description": "Forstå løkken udløser → undgåelse → forstærkning",
+            "description": "Hvordan undgåelse af en frygt holder angsten i gang",
             "time": "3 min"
           },
           "cognitive-distortions": {
             "title": "Kognitive fordrejninger",
-            "description": "10 almindelige tankefælder med eksempler og løsninger",
+            "description": "10 almindelige tankefælder, og hvordan du spotter dem",
             "time": "5 min"
           },
           "stress-response": {
             "title": "Stressreaktionen",
-            "description": "Kæmp, flygt, frys og underkast dig forklaret",
+            "description": "Kamp, flugt, frys og føjelighed, forklaret enkelt",
             "time": "3 min"
           },
           "attachment-styles": {
             "title": "Tilknytningsstile",
-            "description": "Trygge, anspændte, undgående og desorganiserede mønstre",
+            "description": "Hvordan tidlige bånd former den måde, du knytter dig til andre på nu",
             "time": "4 min"
           },
           "window-of-tolerance": {
             "title": "Tolerancevinduet",
-            "description": "Hyper-/hypoaktiveringszoner, og hvordan du bliver reguleret",
+            "description": "Læg mærke til, når du er for anspændt eller lukker ned",
             "time": "3 min"
           }
         }
@@ -181,12 +448,12 @@
         "tools": {
           "habit-tracker": {
             "title": "Vanetracker",
-            "description": "Følg daglige vaner med et ugentligt gennemførelsesgitter",
+            "description": "Sæt flueben ved små daglige vaner i løbet af ugen",
             "time": "2 min"
           },
           "micro-goals": {
-            "title": "Mikroopgave-mål",
-            "description": "Del mål op i små skridt. følg dine fremskridt",
+            "title": "Små skridt",
+            "description": "Del et mål op i små skridt",
             "time": "5 min"
           },
           "values-compass": {
@@ -208,13 +475,28 @@
         "tools": {
           "crisis-plan": {
             "title": "Krisemestringsplan",
-            "description": "Stanley-Brown-sikkerhedsplan. struktureret krisestøtte",
+            "description": "Dine skridt og personer til, når det bliver meget svært",
             "time": "15 min"
           },
           "relapse-prevention": {
             "title": "Tilbagefaldsforebyggelsesplan",
-            "description": "Identificér udløsere, advarselstegn og mestringsstrategier",
+            "description": "Kend dine advarselstegn og det, der hjælper",
             "time": "10 min"
+          },
+          "urge-plan": {
+            "time": "6 min.",
+            "title": "Når trangen kommer",
+            "description": "Hvad du kan prøve, og hvem du kan kontakte"
+          },
+          "ask-someone": {
+            "time": "5 min.",
+            "title": "At spørge, om nogen er okay",
+            "description": "Forbered dig på at spørge, og hjælp personen med at få støtte"
+          },
+          "early-warning-signs": {
+            "time": "7 min.",
+            "title": "Mine tidlige advarselstegn",
+            "description": "Opdag forandringer tidligt, og vid, hvad du skal gøre"
           }
         }
       },
@@ -225,33 +507,38 @@
         "tools": {
           "session-prep": {
             "title": "Sessionsforberedelse",
-            "description": "Forbered noter til din næste terapisession. terapeuten kan se disse",
+            "description": "Noter til din næste session. Din terapeut kan se dem",
             "time": "5 min"
           },
           "weekly-reflection": {
             "title": "Ugentlig reflektion",
-            "description": "Tre spørgsmål til at afslutte ugen med intention",
+            "description": "Tre spørgsmål til at afslutte ugen",
             "time": "5 min"
           },
           "worry-time": {
-            "title": "Bekymringstid-planlægger",
-            "description": "Afgræns bekymring til et fast tidsrum, så det ikke overtager",
+            "title": "Bekymringstid",
+            "description": "Sæt en kort, fast tid af hver dag til at bekymre dig",
             "time": "5 min"
           },
           "change-readiness": {
             "title": "Forandringsberedskab",
-            "description": "Identificér dit forandringsstadie, og hvad der skubber dig videre",
+            "description": "Se, hvor du står med en forandring, og hvad der hjælper nu",
             "time": "10 min"
           },
           "communication-templates": {
             "title": "Kommunikationsscripts",
-            "description": "Færdige scripts til svære samtaler",
+            "description": "Ord til svære samtaler",
             "time": "5 min"
           },
           "social-confidence": {
-            "title": "Social selvtillid-tracker",
-            "description": "Sæt og følg små sociale udfordringer",
+            "title": "Social selvtillid",
+            "description": "Små sociale udfordringer, der opbygger selvtillid",
             "time": "5 min"
+          },
+          "ask-for-what-you-need": {
+            "time": "6 min.",
+            "title": "Bed om det, du har brug for",
+            "description": "Formulér et klart, venligt ønske eller et nej"
           }
         }
       },
@@ -262,17 +549,17 @@
         "tools": {
           "reset": {
             "title": "2-minutters nulstilling",
-            "description": "Hurtig ro. vejrtrækning og jordforbindelse kombineret",
+            "description": "Vejrtrækning og jordforbindelse på to minutter",
             "time": "2 min"
           },
           "focus-block": {
             "title": "Fokusblok",
-            "description": "Pomodoro-stil dybt arbejde med en distraktionslog",
-            "time": "Pomodoro"
+            "description": "En arbejdsblok på tid med korte pauser",
+            "time": "25 min."
           },
           "burnout-check": {
-            "title": "Udbrændthedsdiagnostik",
-            "description": "Mål udbrændthed på tværs af 3 kliniske dimensioner",
+            "title": "Udbrændthedstjek",
+            "description": "Tjek, hvor slidt du er på tre områder",
             "time": "5 min"
           },
           "shame-ease": {
@@ -319,6 +606,146 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "come-back-to-now": {
+            "title": "Vend tilbage til rummet",
+            "time": "3 min.",
+            "description": "Bliv nærværende igen, når alt virker langt væk"
+          },
+          "low-mood-lift": {
+            "title": "Let et tungt humør",
+            "time": "3 min.",
+            "description": "Ét lille, venligt skridt, når alt føles tungt"
+          },
+          "cant-sleep-settle": {
+            "title": "Fald til ro før søvnen",
+            "time": "5 min.",
+            "description": "Få ro på tankerne, når du ikke kan falde i søvn"
+          },
+          "pressure-feeling-stuck": {
+            "title": "Føler sig fastlåst",
+            "description": "Bevæg dig lidt, og find ét næste skridt",
+            "time": "3 min."
+          },
+          "pressure-starting-again": {
+            "title": "At starte forfra",
+            "description": "Kom op igen efter et tilbageslag, med venlighed",
+            "time": "3 min."
+          },
+          "pressure-not-enough": {
+            "title": "Gør ikke nok",
+            "description": "Tæl det, du har gjort, og sæt grænsen for, hvad der er nok i dag",
+            "time": "3 min."
+          },
+          "pressure-all-or-nothing": {
+            "title": "Alt eller intet-tænkning",
+            "description": "Find en mellemvej mellem perfekt og meningsløst",
+            "time": "3 min."
+          },
+          "pressure-control-everything": {
+            "title": "At prøve at styre alt",
+            "description": "Sortér det, du kan styre, fra det, du kan lade være",
+            "time": "3 min."
+          },
+          "pressure-fear-of-failure": {
+            "description": "Dæmp frygten, og tag ét lillebitte, modigt skridt",
+            "time": "3 min.",
+            "title": "Bange for at fejle"
+          },
+          "pressure-rest-guilt": {
+            "description": "Giv dig selv lov til at hvile ordentligt",
+            "time": "3 min.",
+            "title": "Hvil uden skyldfølelse"
+          },
+          "pressure-disappointing-people": {
+            "description": "Få ro på bekymringen, og vælg, hvad der er dit at bære",
+            "time": "3 min.",
+            "title": "Bange for at skuffe andre"
+          },
+          "pressure-too-hard-on-yourself": {
+            "description": "Svar din indre kritiker, som du ville svare en ven",
+            "time": "3 min.",
+            "title": "At være for hård ved sig selv"
+          },
+          "pressure-overthinking-exhaustion": {
+            "description": "Giv dit travle sind et sted at lægge tingene",
+            "time": "3 min.",
+            "title": "Slidt op af overtænkning"
+          },
+          "pressure-asking-for-help": {
+            "description": "Vælg, hvem du vil spørge, og hvilke ord du vil bruge",
+            "time": "3 min.",
+            "title": "Svært ved at bede om hjælp"
+          },
+          "pressure-life-figured-out": {
+            "description": "Let presset fra tidslinjen, og find dit næste skridt",
+            "time": "3 min.",
+            "title": "Pres om at have styr på livet"
+          },
+          "sensory-reset": {
+            "title": "For meget larm eller lys",
+            "time": "3 min.",
+            "description": "Skru ned for indtrykkene, og fald til ro, når alt føles højt"
+          },
+          "panic-reset": {
+            "time": "3 min.",
+            "title": "Panikpause",
+            "description": "Dæmp en panikbølge med rytmisk vejrtrækning og rolige ord"
+          },
+          "racing-heart-reset": {
+            "time": "3 min.",
+            "title": "Nulstilling ved hjertebanken",
+            "description": "Få et hamrende hjerte ned igen, skridt for skridt"
+          },
+          "restless-release": {
+            "time": "3 min.",
+            "title": "Slip uroen i kroppen",
+            "description": "Få den rastløse energi ud af kroppen på en sikker måde"
+          },
+          "overwhelm-reset": {
+            "time": "3 min.",
+            "title": "For meget på én gang",
+            "description": "Skrump en bunke af pres ned til ét næste skridt"
+          },
+          "numb-reconnect": {
+            "time": "3 min.",
+            "title": "Føler ingenting",
+            "description": "Væk blidt dine sanser, når du føler dig flad eller følelsesløs"
+          },
+          "thought-loop-break": {
+            "time": "3 min.",
+            "title": "Bryd tankemylderet",
+            "description": "Træd ud af overtænkningen og tilbage i din dag"
+          },
+          "self-doubt-steady": {
+            "time": "3 min.",
+            "title": "Rolig selvtvivl",
+            "description": "Svar den hårde indre stemme med noget mere rimeligt"
+          },
+          "lonely-ease": {
+            "time": "3 min.",
+            "title": "Let ensomheden",
+            "description": "En blid måde at føle dig forbundet igen"
+          },
+          "pressure-saying-no": {
+            "time": "3 min.",
+            "title": "Sig nej på en venlig måde",
+            "description": "Find ordene, der beskytter din tid"
+          },
+          "message-ex-pause": {
+            "time": "4 min.",
+            "title": "Før du skriver til din eks",
+            "description": "Sæt trangen på pause, og skriv det et sted, hvor intet bliver sendt"
+          },
+          "ex-on-my-mind": {
+            "time": "4 min.",
+            "title": "Når en bestemt person fylder",
+            "description": "Giv tankerne et tidspunkt, og vend så tilbage til i dag"
+          },
+          "anger-cool-down": {
+            "title": "Køl vreden ned",
+            "description": "Lad en bølge af vrede gå over, før du handler på den",
+            "time": "90 sek."
           }
         }
       },
@@ -329,27 +756,27 @@
         "tools": {
           "phq9": {
             "title": "PHQ-9. Depression",
-            "description": "Tjekker nedtrykthed, træthed og tab af interesse over de sidste to uger. Brug den til at se, om tunge perioder letter.",
+            "description": "Tjekker nedtrykthed, træthed og manglende interesse over de seneste to uger. Brug den til at se, om en svær periode er ved at lette.",
             "time": "2-3 min"
           },
           "gad7": {
             "title": "GAD-7. Angst",
-            "description": "Tjekker bekymring, spænding og at være på kanten over de sidste to uger. Brug den til at følge angst over tid.",
+            "description": "Tjekker bekymring, anspændthed og uro over de seneste to uger. Brug den til at følge angsten over tid.",
             "time": "2 min"
           },
           "who5": {
             "title": "WHO-5. Velvære",
-            "description": "Fem hurtige spørgsmål om ro, energi og interesse i dagligdagen. Et godt regelmæssigt tjek. Højere er bedre.",
+            "description": "Fem hurtige spørgsmål om ro, energi og interesse i hverdagen. Et godt fast tjek. Højere er bedre.",
             "time": "2 min"
           },
           "dass21": {
             "title": "DASS-21. Depression, angst og stress",
-            "description": "Et dybere kig, når stress, nedtrykthed og spænding alle er blandet sammen. Giver et separat resultat for hver.",
+            "description": "Et dybere blik, når stress, nedtrykthed og anspændthed er blandet sammen. Giver et separat resultat for hver.",
             "time": "5 min"
           },
           "assessment-history": {
             "title": "Se vurderingshistorik",
-            "description": "Se dine tidligere resultater side om side for at bemærke, hvordan ting har skiftet.",
+            "description": "Se dine tidligere resultater side om side, og læg mærke til, hvordan tingene har flyttet sig.",
             "time": ""
           }
         }
@@ -393,8 +820,8 @@
       },
       "check-in-self": {
         "label": "Tjekker ind med dig selv",
-        "subtitle": "Korte spørgesæt brugt bredt inden for psykisk sundhedsbehandling. Hver enkelt sætter et tal på en del af, hvordan du har det, så du kan sammenligne over tid. Resultater forbliver private for dig, og din terapeut, hvis du er forbundet.",
-        "info": "Dette er standardskemaer, ikke en diagnose. Vælg den, der matcher det, du vil holde øje med, og gentag det hver anden uge for at se forandring."
+        "subtitle": "Korte sæt spørgsmål til at følge, hvordan du har det over tid",
+        "info": "Det er standardspørgeskemaer, ikke en diagnose. Vælg det, der passer til det, du vil holde øje med, og gentag det hver anden uge for at se forandringer."
       },
       "sleep-difficulties": {
         "label": "Problemer med at sove",
@@ -402,11 +829,22 @@
         "info": "En kort aftentjekliste baseret på vanerne bag den mest effektive ikke-medicinske tilgang til dårlig søvn."
       },
       "rejection": {
-        "label": "At håndtere afvisning",
+        "label": "Afvisning og hjertesorg",
         "subtitle": "Smerten er ægte, historien er ikke altid sand",
         "info": "Skil, hvad der faktisk skete, fra historien dit sind fortæller dig om, hvad det betyder."
       }
-    }
+    },
+    "assignmentKind": {
+      "moment": "Øjeblik",
+      "practice": "Øvelse",
+      "writing": "Tekster",
+      "link": "Link",
+      "read": "Læsning",
+      "checkup": "Tjek",
+      "course": "Kursus"
+    },
+    "backTo": "Tilbage til {{section}}",
+    "unsavedWhat": "det, du har skrevet i denne øvelse"
   },
   "habitTracker": {
     "title": "Vanetracker",
@@ -417,13 +855,16 @@
     "habitAdded": "Vane tilføjet",
     "habitRemoved": "Vane fjernet",
     "toastSaveFailedTitle": "Kunne ikke gemme den ændring",
-    "howToSummary": "Følg små daglige vaner, og se din konsistens opbygges over ugen. Gitteret gør din serie synlig, så det er lettere at fortsætte.",
+    "howToSummary": "Sæt flueben ved små daglige vaner. Skemaet viser din uge med et blik.",
     "howToSteps": [
       "Tilføj en vane, du vil opbygge. Hold den lille og specifik.",
       "Tryk på boksen for i dag, hver gang du gør det.",
       "Kig tilbage på ugen for at se dit mønster, ikke kun i dag.",
       "Fjern en vane, når den ikke længere passer til dine behov."
-    ]
+    ],
+    "addHabitAriaLabel": "Tilføj vane",
+    "removeHabitAriaLabel": "Fjern {{name}}",
+    "toggleDayAriaLabel": "{{habit}} {{day}}"
   },
   "microTaskGoals": {
     "title": "Mikroopgave-mål",
@@ -432,13 +873,17 @@
     "taskPlaceholder": "Tilføj en mikroopgave...",
     "emptyState": "Opret dit første mål for at komme i gang",
     "goalCompleted": "Mål gennemført!",
-    "howToSummary": "Del et større mål op i små opgaver, du rent faktisk kan tjekke af. Momentum kommer fra at afslutte små ting, ikke fra målets størrelse.",
+    "howToSummary": "Del et mål op i små opgaver, du kan krydse af. At afslutte små ting skaber fremdrift.",
     "howToSteps": [
       "Navngiv et mål, du arbejder mod.",
       "Del det op i nogle få små, konkrete opgaver. Små nok til at afslutte i én omgang.",
       "Tjek opgaver af, når du afslutter dem, og se fremskridtslinjen fylde op.",
       "Tilføj flere opgaver, mens målet udvikler sig; det er okay at justere undervejs."
-    ]
+    ],
+    "addGoalAriaLabel": "Tilføj mål",
+    "goalProgressAriaLabel": "Fremskridt for {{goal}}",
+    "deleteGoalAriaLabel": "Slet {{goal}}",
+    "addTaskAriaLabel": "Tilføj opgave"
   },
   "exposureLadder": {
     "title": "Eksponeringsstige",
@@ -463,7 +908,7 @@
     "added": "Tilføjet til din stige",
     "greatProgress": "Flotte fremskridt!",
     "everyAttempt": "Hvert forsøg opbygger styrke",
-    "cancel": "Annullér",
+    "cancel": "Gå tilbage",
     "toastAddFailedTitle": "Kunne ikke tilføje elementet",
     "toastRecordFailedTitle": "Kunne ikke registrere forsøget",
     "toastDeleteFailedTitle": "Kunne ikke slette"
@@ -479,9 +924,9 @@
     "prev": "Forrige",
     "next": "Næste",
     "back": "Tilbage",
-    "cancel": "Annullér",
+    "cancel": "Gå tilbage",
     "cancelConfirmTitle": "Kassér denne tankeudfordring?",
-    "cancelConfirmDescription": "Hvad du har skrevet indtil nu (situationen, tanken, eventuelle beviser) vil gå tabt. Dette kan ikke fortrydes.",
+    "cancelConfirmDescription": "Det, du har skrevet indtil nu, går tabt. Det kan ikke fortrydes.",
     "cancelConfirmKeepGoing": "Fortsæt",
     "cancelConfirmDiscard": "Kassér",
     "history": "Tidligere udfordringer",
@@ -490,7 +935,7 @@
     "newChallenge": "Ny udfordring",
     "saveComplete": "Gem og afslut",
     "howItWorks": "Sådan fungerer det",
-    "howToSummary": "Når en anspændt tanke føles overvældende, guider dette værktøj dig gennem at undersøge den objektivt (finde beviser for og imod den) for at udvikle et mere balanceret perspektiv.",
+    "howToSummary": "Se på det, der taler for og imod en tanke, og find så en mere afbalanceret.",
     "howToSteps": [
       "Skriv situationen og den automatiske tanke ned, præcis som den kom til dig.",
       "Navngiv følelsen, og hvor intens den var.",
@@ -546,7 +991,8 @@
       "Skamfuld",
       "Ensom",
       "Skræmt"
-    ]
+    ],
+    "startOver": "Start forfra"
   },
   "worryTimeScheduler": {
     "title": "Bekymringstid-planlægger",
@@ -565,7 +1011,7 @@
     "processTitle": "Behandl denne bekymring",
     "whatDecided": "Hvad besluttede/indså du?",
     "markProcessed": "Markér som behandlet",
-    "cancel": "Annullér",
+    "cancel": "Gå tilbage",
     "parkWorryBtn": "Parkér bekymring",
     "pendingCount": "Afventer ({{count}})",
     "addedOn": "Tilføjet {{date}}",
@@ -580,7 +1026,7 @@
     "revisitAt": "Vend tilbage {{date}}",
     "notUntil": "Ikke før {{date}}. Du kan stadig behandle det tidligere, hvis du har brug for det.",
     "toastSaveFailedTitle": "Kunne ikke gemme det",
-    "howToSummary": "I stedet for at skubbe en bekymring væk eller sidde fast i den, parkér den til et bestemt tidspunkt. Dette giver dit sind tilladelse til at stoppe lige nu, vel vidende at du vil vende tilbage til den.",
+    "howToSummary": "Parkér en bekymring til et fast tidspunkt senere. Dit sind kan slippe den nu, fordi du ved, at du vender tilbage til den.",
     "howToSteps": [
       "Skriv bekymringen ned, og vælg hvornår du vil vende tilbage til den.",
       "Lad den gå, indtil tiden kommer. Du har allerede planlagt det.",
@@ -607,7 +1053,12 @@
       "Gem dagens revision for at se din energibalance.",
       "Kom tilbage dagligt for at bemærke mønstre i, hvad der dræner eller hjælper dig."
     ],
-    "energyBalance": "Energibalance"
+    "energyBalance": "Energibalance",
+    "balanceDescLow": "Det, der dræner dig i dag, vejer klart tungere end det, der giver dig noget. Det ser ud til at være en dag, der kræver rigtig restitution, ikke bare en mere stille time mellem opgaverne.",
+    "balanceDescDeficit": "Du har et mindre underskud i dag. Et par små ting, der giver energi, kan bringe balancen tilbage inden i morgen.",
+    "balanceDescGood": "Det, der giver dig energi, opvejer eller overstiger det, der dræner dig i dag. Et tegn på, at tempoet er holdbart.",
+    "addDrainAriaLabel": "Tilføj energidræner",
+    "addGainAriaLabel": "Tilføj energigiver"
   },
   "behavioralActivation": {
     "title": "Adfærdsaktiveringslog",
@@ -648,11 +1099,11 @@
     "pleasureHint": "Hvor behageligt var det?",
     "masteryHint": "Hvor opnået føler du dig?",
     "toastSaveFailedTitle": "Kunne ikke gemme det",
-    "howToSummary": "Adfærdsaktivering bekæmper nedtrykthed ved at planlægge aktiviteter, der giver glæde eller en følelse af mestring. Selv før du føler dig motiveret til at gøre dem.",
+    "howToSummary": "Planlæg små aktiviteter, der giver glæde eller en følelse af at have udrettet noget. Gør dem, før motivationen kommer.",
     "howToSteps": [
       "Vælg en aktivitet fra de hurtige valg, eller tilføj din egen. Noget småt tæller stadig.",
       "Udfør aktiviteten, selv uden motivation. Handling kommer normalt før motivation, ikke efter.",
-      "Bagefter vurderer du, hvor meget glæde og mestring den gav dig. Dette opbygger reelle beviser for, hvad der hjælper.",
+      "Vurdér bagefter, hvor meget det hjalp. Med tiden ser du, hvad der virker for dig.",
       "Tjek din gennemførte liste, når du er i tvivl om, hvad du skal prøve næste gang."
     ]
   },
@@ -670,14 +1121,15 @@
     "distractions": "Distraktioner",
     "toastSavedTitle": "Fokusblok gemt",
     "toastSaveFailedTitle": "Kunne ikke gemme",
-    "howToSummary": "Vælg én opgave og en tidsblok, og beskyt derefter den tid. Distraktioner logges i stedet for at blive handlet på, så de ikke trækker dig ud af flow.",
+    "howToSummary": "Vælg én opgave og en tidsblok. Skriv forstyrrelser ned i stedet for at reagere på dem.",
     "howToSteps": [
       "Navngiv den enkelte opgave, du vil fokusere på, og vælg en varighed.",
       "Start blokken, og arbejd kun på den opgave.",
       "Når noget distraherer dig, log det i opsamleren i stedet for at stoppe for at håndtere det.",
       "Til sidst vurderer du dit fokus og noterer, hvad du fik gjort."
     ],
-    "durationLabel": "Varighed"
+    "durationLabel": "Varighed",
+    "logDistractionAriaLabel": "Notér forstyrrelse"
   },
   "ruminationTimer": {
     "title": "Grublerier-timer",
@@ -690,10 +1142,10 @@
     "sessionSavedDesc": "Du opbygger sundere tankemønstre.",
     "insightPlaceholder": "Fik du nogen indsigter? Kan der handles på denne bekymring?",
     "thoughtPlaceholder": "Skriv ned, hvad der fylder dine tanker...",
-    "howToSummary": "Giv dig selv tilladelse til at tænke en bekymring igennem. Men kun for et fastsat tidsrum. Dette afgrænser grublerier i stedet for at lade det overtage hele din dag.",
+    "howToSummary": "Giv en bekymring en fast tid. Når timeren ringer, går du videre med din dag.",
     "howToSteps": [
       "Navngiv den specifikke tanke eller bekymring, du vil fokusere på.",
-      "Start timeren, og lad dig selv tænke den helt igennem. Ingen dømmen, ingen løsning, bare tænkning.",
+      "Start timeren, og tænk det igennem. Ingen dom, ingen løsninger.",
       "Når tiden er gået, stop og notér eventuel indsigt, inden du går videre.",
       "Hvis bekymringen kommer tilbage senere, mind dig selv om, at du allerede gav den dens tid."
     ],
@@ -749,7 +1201,7 @@
     "workThroughAnother": "Arbejd dig gennem en anden bekymring",
     "toastSavedTitle": "Session gemt",
     "toastSavedDescription": "Din bekymringstræ-reflektion er blevet gemt.",
-    "howToSummary": "Sortér en bekymring i noget, du kan handle på, eller noget, du har brug for at give slip på, ved brug af den klassiske bekymringstræ-metode.",
+    "howToSummary": "Sortér en bekymring: noget, du kan handle på, eller noget, du skal slippe.",
     "howToSteps": [
       "Navngiv den bekymring, du er fastlåst i.",
       "Spørg dig selv: er der noget, jeg faktisk kan gøre ved dette?",
@@ -764,11 +1216,11 @@
     "whatHappenedHeading": "Hvad skete der?",
     "whatHappenedSubheading": "Kun fakta, uden den mening du allerede giver det.",
     "whatHappenedPlaceholder": "fx de svarede ikke på min besked / jeg fik ikke jobbet / de sagde nej, da jeg spurgte",
-    "howToSummary": "Afvisning kommer ofte med en historie, der går videre end fakta. \"ingen vil have mig\", \"jeg vil altid være alene\". Dette skiller, hvad der skete, fra den historie, og tester den så.",
+    "howToSummary": "Afvisning kommer ofte med en historie, som \"ingen vil have mig\". Skil det, der skete, fra historien, og test den så.",
     "howToSteps": [
       "Beskriv, hvad der faktisk skete, uden at tolke det endnu.",
       "Læg mærke til den historie, dit sind fortæller dig om, hvad dette betyder.",
-      "Test den historie: hvad ville du sige til en ven i denne position? Er der en gang, det ikke viste sig at være sandt?"
+      "Test historien: hvad ville du sige til en ven? Har den nogensinde vist sig at være forkert?"
     ],
     "continueBtn": "Fortsæt",
     "back": "Tilbage",
@@ -776,18 +1228,18 @@
     "theStorySubheading": "Hvad betyder dette, i dit sind, om dig eller din fremtid?",
     "theStoryPlaceholder": "fx dette betyder, at jeg ikke er god nok / ingen vil nogensinde ville have mig / jeg gør altid dette forkert",
     "whatsTrueHeading": "Hvad er faktisk sandt?",
-    "whatsTrueSubheading": "Hvad ville du sige til en ven i præcis denne situation? Er der en gang, denne historie ikke holdt?",
-    "whatsTruePlaceholder": "fx én afvisning forudsiger ikke hver fremtidig en. Dette gør ondt, og det gør ikke historien sand.",
+    "whatsTrueSubheading": "Hvad ville du sige til en ven i den situation?",
+    "whatsTruePlaceholder": "f.eks. Én afvisning forudsiger ikke den næste.",
     "complete": "Færdig",
     "wellDone": "Det krævede mod.",
-    "completeMessage": "Afvisning gør ondt, fordi det betyder noget for dig, ikke fordi historien er sand. Vær så venlig ved dig selv lige nu, som du ville være ved en, du elsker.",
+    "completeMessage": "Afvisning gør ondt, fordi det betyder noget, ikke fordi historien er sand. Vær god ved dig selv lige nu.",
     "workThroughAnother": "Arbejd dig gennem en anden",
     "toastSavedTitle": "Omfortolkning gemt"
   },
   "sleepWindDown": {
     "title": "Aftennedtrapning",
-    "description": "En kort aftentjekliste baseret på vanerne bag den mest effektive ikke-medicinske tilgang til dårlig søvn.",
-    "howToSummary": "Disse trin løser ikke en dårlig nat på egen hånd, men at gøre dem konsekvent, de fleste nætter, er det, der faktisk hjælper din krop med at lære, hvornår den skal falde til ro.",
+    "description": "En kort tjekliste til aftenen, bygget på velafprøvede søvnvaner.",
+    "howToSummary": "Én nat løser ikke søvnen. Gør du det her de fleste aftener, lærer din krop, hvornår den skal geare ned.",
     "howToSteps": [
       "Arbejd dig igennem aftenens tjekliste, inden du forsøger at sove.",
       "Tjek af, hvad du faktisk formåede. Delvist tæller.",
@@ -795,7 +1247,7 @@
     ],
     "lastNightLabel": "I går aftes",
     "stepsFollowed": "trin følgt",
-    "stillAwakeTip": "Stadig vågen efter hvad der føles som 20 minutter? Stå op, gør noget roligt i dæmpet lys, og kom tilbage, når du føler dig søvnig. At ligge der og ville søvnen komme har tendens til at give bagslag.",
+    "stillAwakeTip": "Har du ligget vågen i cirka 20 minutter? Stå op, gør noget roligt i dæmpet lys, og gå i seng igen, når du bliver søvnig.",
     "doneRatio": "{{done}}/{{total}} i aften",
     "saveBtn": "Gem i aften",
     "toastSavedTitle": "Gemt",
@@ -824,7 +1276,7 @@
   },
   "anxietyCycle": {
     "title": "Angstcyklussen",
-    "description": "Angst fodrer sig selv gennem en løkke. At forstå denne cyklus er det første skridt til at bryde den.",
+    "description": "Angst nærer sig selv gennem en ond cirkel. Når du ser cirklen, bliver det lettere at bryde den.",
     "steps": {
       "trigger": {
         "label": "Udløser",
@@ -851,13 +1303,13 @@
     "tryTool": "Prøv et værktøj",
     "cycleRepeatsNote": "↻ Cyklussen gentages og intensiveres over tid",
     "keyTakeawayLabel": "Vigtig pointe",
-    "keyTakeawayText": "Undgåelse giver kortvarig lettelse, men langvarig skade. At bryde cyklussen betyder at konfrontere frygt gradvist i stedet for at undgå den. dette er grundlaget for eksponeringsterapi.",
+    "keyTakeawayText": "At undgå en frygt giver hurtig lettelse, men holder angsten i gang. At møde den gradvist bryder cirklen.",
     "tryThoughtChallengerBtn": "Prøv tankeudfordreren →",
-    "howToSummary": "Angst fodrer sig selv gennem en løkke. Tryk på hvert trin for at se, hvad der sker, og hvorfor det fortsætter.",
+    "howToSummary": "Tryk på hvert trin for at se, hvad der sker, og hvorfor cirklen fortsætter.",
     "howToSteps": [
       "Tryk på hvert trin af cyklussen for at læse, hvad der sker på det tidspunkt.",
       "Læg mærke til, hvor i løkken du normalt bliver fanget.",
-      "Brug det relaterede værktøj nedenfor til at øve dig i at afbryde cyklussen."
+      "Brug det tilhørende værktøj herunder til at øve dig i at bryde cirklen."
     ]
   },
   "cognitiveDistortions": {
@@ -910,7 +1362,7 @@
         "fix": "Overvej alle mulige forklaringer, ikke kun selvbebrejdelse."
       }
     ],
-    "howToSummary": "Tankefælder gør situationer til at føles værre, end de faktisk er. Tryk på hver enkelt for at se et eksempel og en måde at modvirke den.",
+    "howToSummary": "Tankefælder får tingene til at føles værre, end de er. Tryk på en for at se et eksempel og en vej ud.",
     "howToSteps": [
       "Tryk på en fordrejning for at se et eksempel fra det virkelige liv på, hvordan den lyder i dit hoved.",
       "Læs den foreslåede omfortolkning ved siden af den.",
@@ -969,7 +1421,7 @@
       "physical": "Fysisk",
       "digital": "Digital"
     },
-    "howToSummary": "En grænse virker kun, hvis du har ordene klar, inden du har brug for dem. Skriv grænsen og et svarscript nu, mens du er rolig.",
+    "howToSummary": "Skriv din grænse og de ord, du vil bruge, nu mens du er rolig.",
     "howToSteps": [
       "Vælg det livsområde, hvor du har brug for en grænse.",
       "Skriv selve grænsen i enkle, klare ord.",
@@ -1058,7 +1510,7 @@
         ]
       }
     ],
-    "howToSummary": "Færdigskrevne scripts til svære samtaler. Vælg en, udfyld det, der passer til din situation, og brug den som den er eller som et udgangspunkt.",
+    "howToSummary": "Færdige formuleringer til svære samtaler. Vælg en, udfyld felterne, og brug den, som den er, eller som udgangspunkt.",
     "howToSteps": [
       "Gennemse efter kategori, eller gennemse alle skabeloner for den samtale, du har brug for.",
       "Tryk på en skabelon for at åbne den, og udfyld de markerede dele med dine egne detaljer.",
@@ -1079,12 +1531,13 @@
     "saveButtonLabel": "Gem",
     "savedButtonLabel": "Gemt",
     "copiedButtonLabel": "Kopieret!",
-    "copyToClipboardButtonLabel": "Kopiér til udklipsholder"
+    "copyToClipboardButtonLabel": "Kopiér til udklipsholder",
+    "closeTemplate": "Luk skabelonen"
   },
   "crisisCopingPlan": {
     "title": "Krisemestringsplan",
     "description": "Opret en personlig sikkerhedsplan til svære øjeblikke.",
-    "introText": "En struktureret sikkerhedsplan baseret på Stanley-Brown-modellen. Gennemfør denne med din terapeut eller på egen hånd.",
+    "introText": "En krisemestringsplan trin for trin. Udfyld den selv eller sammen med din terapeut.",
     "warningSigns": "Advarselstegn",
     "copingStrategies": "Mestringsstrategier",
     "trustedContacts": "Betroede kontakter",
@@ -1134,7 +1587,15 @@
       "Tilføj mennesker og steder, der hjælper dig med at føle dig distraheret eller forbundet til jorden.",
       "List støttekontakter og fagpersoner, så numrene allerede er på ét sted.",
       "Gem den, og kom tilbage for at opdatere den, når din situation ændrer sig."
-    ]
+    ],
+    "savedOnDevice": "Gemt på denne enhed",
+    "savedOnDeviceBody": "Du kan altid åbne den her. Den føjes til din konto, næste gang du åbner den online.",
+    "removeItem": "Fjern \"{{item}}\"",
+    "addItem": "Føj til {{title}}",
+    "removeContact": "Fjern \"{{name}}\"",
+    "removeProfessional": "Fjern \"{{name}}\"",
+    "addSupportContact": "Tilføj støtteperson",
+    "addProfessional": "Tilføj fagperson"
   },
   "innerCriticTranslator": {
     "title": "Oversætter af den indre kritiker",
@@ -1166,7 +1627,7 @@
     "compassionateTranslationLabel": "Medfølende oversættelse:",
     "tryThis": "Prøv dette:",
     "nextTip": "Næste tip",
-    "saveToLibrary": "Gem i biblioteket",
+    "saveToLibrary": "Gem oversættelsen",
     "needInspiration": "Brug for inspiration? Prøv et eksempel:",
     "yourKinderVocabulary": "Dit mildere ordforråd",
     "backToTranslator": "Tilbage til oversætteren",
@@ -1176,7 +1637,7 @@
     "toastSavedDescription": "Tilføjet til dit mildere ordforrådsbibliotek.",
     "toastDeletedTitle": "Slettet",
     "toastDeletedDescription": "Oversættelse fjernet.",
-    "howToSummary": "Når din indre kritiker bliver højlydt, hjælper dette værktøj dig med at fange den hårde tanke og omskrive den i en mildere, mere ærlig stemme.",
+    "howToSummary": "Fang en hård tanke, og skriv den om med en venligere og mere rimelig stemme.",
     "howToSteps": [
       "Skriv præcis det ned, din indre kritiker siger.",
       "Brug et vejledende spørgsmål, hvis du sidder fast i, hvordan du skal svare.",
@@ -1213,7 +1674,7 @@
     "toastSavedTitle": "Sessionsforberedelse gemt",
     "toastSavedDescription": "Dine noter er klar til din næste session.",
     "toastSaveFailedTitle": "Kunne ikke gemme dine noter",
-    "howToSummary": "Notér, hvad der skete denne uge, og hvad du vil bringe op, så du går ind i din næste session klar i stedet for at forsøge at huske det hele på stedet.",
+    "howToSummary": "Notér, hvad der er sket i denne uge, og hvad du vil tage op, så du møder forberedt op.",
     "howToSteps": [
       "Notér ugens begivenheder, og hvordan de føltes, mens de stadig er friske.",
       "Skriv den ene ting ned, du mest vil bringe op.",
@@ -1259,13 +1720,14 @@
     "entryIntensity": "{{emotion}} · Intensitet {{intensity}}/10",
     "emptyTitle": "Ingen udløsere logget endnu.",
     "emptySubtitle": "At følge mønstre hjælper dig og din terapeut.",
-    "howToSummary": "Følg hvad der udløser stærke følelser, hvor intense de var, og hvordan du reagerede. Mønstre bliver synlige, når du sammenligner nogle notater.",
+    "howToSummary": "Notér, hvad der udløste en stærk følelse, og hvordan du reagerede. Mønstrene viser sig efter nogle få indlæg.",
     "howToSteps": [
       "Log situationen så hurtigt du kan bagefter, mens detaljerne er friske.",
       "Vælg den følelse, det bragte op, og vurdér, hvor intens den var.",
       "Notér, hvordan du faktisk reagerede. Ikke hvordan du ville ønske, du havde.",
       "Gennemgå tidligere notater en gang i mens for at opdage tilbagevendende udløsere eller nyttige reaktioner."
-    ]
+    ],
+    "deleteEntryAriaLabel": "Slet indlæg"
   },
   "weeklyReflection": {
     "title": "Ugentlig reflektion",
@@ -1289,7 +1751,7 @@
     "habitHint": "En 5-minutters ugentlig vane, der vokser hurtigt.",
     "toastSavedTitle": "Reflektion gemt",
     "toastSavedDescription": "Flot arbejde med at reflektere over din uge.",
-    "howToSummary": "Et kort ugentligt tjek-ind med dig selv (hvad gik godt, hvad var svært, og hvad du ville gøre anderledes) opbygger selvbevidsthed over tid.",
+    "howToSummary": "Hvad gik godt, hvad var svært, og hvad ville du gøre anderledes. Et kort ugentligt tilbageblik.",
     "howToSteps": [
       "Skriv en eller to ting, der gik godt denne uge.",
       "Notér, hvad der føltes udfordrende eller svært.",
@@ -1310,7 +1772,7 @@
     "toastAddedTitle": "Udfordring tilføjet",
     "toastAddFailedTitle": "Kunne ikke gemme udfordringen",
     "toastRemovedTitle": "Udfordring fjernet",
-    "howToSummary": "Sæt små sociale udfordringer, følg dine forsøg, og opbyg selvtillid trin for trin. Målet er øvelse, ikke perfektion.",
+    "howToSummary": "Sæt dig små sociale udfordringer, og følg dem. Øvelse, ikke perfektion.",
     "howToSteps": [
       "Tilføj en lille social udfordring. Vælg et eksempel, eller skriv din egen.",
       "Vurdér, hvor svært det føles, inden du forsøger det.",
@@ -1329,7 +1791,7 @@
     "difficultyMedium": "Mellem",
     "difficultyHigh": "Høj",
     "saving": "Gemmer…",
-    "cancel": "Annullér",
+    "cancel": "Gå tilbage",
     "orPickExample": "Eller vælg et eksempel:",
     "loadingChallenges": "Indlæser dine udfordringer…",
     "difficultyShort": "Sværhedsgrad {{value}}/10",
@@ -1344,17 +1806,19 @@
   "coldReset": {
     "toastLoggedTitle": "Logget",
     "toastLogFailedTitle": "Kunne ikke logge dette. Din nulstilling tæller stadig, men vi kunne ikke gemme den",
-    "howToSummary": "Kulde sænker din hjerterytme på få sekunder ved at udløse kroppens dykkerrefleks. Arbejd dig gennem alle tre trin i rækkefølge, eller spring videre med \"Næste trin\", når du er klar til at gå videre.",
+    "howToSummary": "Noget koldt mod huden kan få pulsen ned og tage toppen af det. Tre trin; tryk på \"Næste trin\" for at gå videre før tid.",
     "howToSteps": [
       "Sprøjt eller hold noget koldt mod dit ansigt eller håndled i trinnets fulde tid.",
       "Brug \"Næste trin\" for at gå videre tidligt, eller lad timeren løbe ud. Begge dele fører dig videre.",
       "Efter det sidste trin, læg mærke til din vejrtrækning, inden du trykker \"Jeg er færdig\"."
-    ]
+    ],
+    "caution": "Spring de kolde trin over, hvis du har en hjertesygdom, lavt blodtryk, en spiseforstyrrelse eller en tilstand, der påvirkes af kulde, medmindre din læge siger, det er sikkert. Trin 3 virker for alle.",
+    "intro": "Køligt vand kan få pulsen ned og tage toppen af det. Tre trin, cirka to minutter."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Kunne ikke gemme dette. Det tæller stadig, men vi kunne ikke registrere det",
     "oneWordPlaceholder": "Ét ord",
-    "howToSummary": "At sætte et enkelt ord på en følelse falder den del af hjernen, der driver den. Vælg et ord, sid med det en kort pause, og sig så, hvordan det føles.",
+    "howToSummary": "At sætte navn på en følelse hjælper den til at falde til ro. Vælg et ord, hold en pause, og sig så, hvordan det føles.",
     "howToSteps": [
       "Tryk på et af de foreslåede ord, eller skriv dit eget.",
       "Sig sætningen til dig selv, og lad ordet være der uden at forsøge at fikse det.",
@@ -1392,7 +1856,7 @@
     "save": "Gem",
     "saved": "Arbejdsark gemt!",
     "history": "Historik",
-    "howToSummary": "Baseret på Stages of Change-modellen hjælper dette arbejdsark dig med at finde ud af præcis, hvor du er med en overgang, så du kan tage det næste realistiske skridt i stedet for at skubbe mod et, der er for langt fremme.",
+    "howToSummary": "Find ud af, hvor du står med en forandring, så du tager det næste skridt, der passer, i stedet for et, der er for langt fremme.",
     "howToSteps": [
       "Beskriv den specifikke forandring eller overgang, du navigerer.",
       "Vælg det stadie, der ærligt matcher, hvor du er lige nu. Ikke hvor du ville ønske, du var.",
@@ -1401,7 +1865,7 @@
     ]
   },
   "common": {
-    "cancel": "Annullér",
+    "cancel": "Gå tilbage",
     "save": "Gem",
     "back": "Tilbage",
     "next": "Næste",
@@ -1482,7 +1946,7 @@
       "lowDesc": "Dine svar antyder, at tingene mest er overkommelige lige nu.",
       "moderateDesc": "Noget reel belastning viser sig. Værd nogle små ændringer, før det bygger sig yderligere op.",
       "highDesc": "Dette er meget at bære. Trinnene nedenfor er værd at handle på, ikke kun læse.",
-      "criticalDesc": "Dine svar beskriver et niveau af belastning, der er svært at holde ud. Overvej også at tale med din terapeut eller en anden fagperson om dette."
+      "criticalDesc": "Så stor en belastning er svær at holde til. Tal med din terapeut eller en anden fagperson om det."
     },
     "recommendations": {
       "overload": [
@@ -1505,7 +1969,7 @@
         "Dette er et signal til at gøre betydelige ændringer. gennemfør ikke dette alene"
       ]
     },
-    "howToSummary": "Denne vurdering måler udbrændthed på tværs af tre dimensioner, så du kan se, hvad der faktisk driver den, ikke bare at du føler dig udbrændt.",
+    "howToSummary": "Tjek udbrændthed på tre områder for at se, hvad der driver den.",
     "howToSteps": [
       "Svar ærligt baseret på, hvordan du har følt dig for nylig, ikke hvordan du tror, du bør føle dig.",
       "Gå igennem alle ni spørgsmål. Hvert enkelt fodrer en af de tre dimensioner nedenfor.",
@@ -1513,32 +1977,33 @@
       "Tag den igen periodisk, og tjek din historik for at se, om tingene forbedres."
     ],
     "recommendationsBasedOn": "Baseret primært på din {{dimension}}-score. Det er der, disse vil hjælpe mest.",
-    "recommendationsBalanced": "Dine tre områder er ganske balancerede, så disse dækker lidt af det hele."
+    "recommendationsBalanced": "Dine tre områder er ganske balancerede, så disse dækker lidt af det hele.",
+    "savedTitle": "Vurderingen er gemt"
   },
   "tippSkillTool": {
-    "title": "TIPP-færdigheden. DBT-regulering",
-    "description": "TIPP målretter din krops fysiologi for hurtigt at reducere overvældende følelser. Vælg en teknik.",
+    "title": "TIPP-færdigheden",
+    "description": "Fire hurtige, kropsbaserede måder at dæmpe en stærk følelse på. Vælg en.",
     "techniques": {
       "temperature": {
         "label": "Temperatur",
-        "tagline": "Afkøl dit nervesystem hurtigt",
+        "tagline": "Køligt vand, der sætter tempoet ned",
         "steps": [
-          "Fyld en skål med koldt vand, eller hold en ispose.",
-          "Tag en dyb vejrtrækning, og hold den (hvis behageligt).",
-          "Dyp dit ansigt i koldt vand i 30 sekunder, ELLER hold isposen mod dit ansigt/håndled.",
-          "Fokusér på den fysiske sansning. kulde overtrumfer følelsesmæssig intensitet.",
-          "Gentag 2-3 gange efter behov."
+          "Først: spring dette over, hvis du har en hjertesygdom, lavt blodtryk, en spiseforstyrrelse eller en tilstand, der påvirkes af kulde, medmindre din læge siger, det er sikkert.",
+          "Fyld en skål med køligt vand, eller brug en kølig, fugtig klud eller en kølepose pakket ind i en klud.",
+          "Læn dig forover, og hold køligt vand eller en klud mod ansigtet i 15 til 30 sekunder. Træk vejret normalt imens.",
+          "Læg mærke til den kølige fornemmelse. Hos mange sænker den pulsen og dæmper følelsen.",
+          "Hvil, og gentag en eller to gange, hvis det hjælper."
         ]
       },
       "intense-exercise": {
         "label": "Intens motion",
         "tagline": "Brænd følelsesmæssig energi af",
         "steps": [
-          "Vælg en intens bevægelse: jumping jacks, løb på stedet, armstrækninger eller hurtig trappegang.",
-          "Gå så hårdt, du kan, i 20 minutter. eller mindst 5 minutter, hvis 20 ikke er muligt.",
+          "Vælg en bevægelse, der er sikker for din krop: rask gang, trapper, dans eller løb på stedet.",
+          "Bevæg dig så rask, at pulsen stiger, i et par minutter eller op til 20, hvis det er behageligt.",
           "Fokusér på din vejrtrækning og krop, ikke følelsen.",
-          "Bagefter: sænk gradvist tempoet, stræk, drik vand.",
-          "Læg mærke til, hvordan din følelsesmæssige intensitet har skiftet."
+          "Sænk bagefter tempoet gradvist, stræk ud, og drik lidt vand.",
+          "Stop med det samme, hvis du får brystsmerter, føler dig ved at besvime eller bliver usædvanligt forpustet. Søg lægehjælp, hvis det ikke går over."
         ]
       },
       "paced-breathing": {
@@ -1584,19 +2049,22 @@
     "useAnotherTechnique": "Brug en anden teknik",
     "toastSaved": "TIPP-session gemt",
     "toastSaveFailed": "Kunne ikke gemme. prøv igen",
-    "howToSummary": "TIPP bruger din krops fysiologi til hurtigt at nedbringe overvældende følelser. Vælg en teknik, og følg den igennem.",
+    "howToSummary": "Vælg én teknik, og gennemfør den.",
     "howToSteps": [
       "Vælg den teknik, der passer til, hvad du har til rådighed lige nu.",
       "Vurdér, hvor intens følelsen er, inden du starter.",
       "Følg trinnene for den teknik.",
       "Vurdér intensiteten igen bagefter for at se, hvad der skiftede."
-    ]
+    ],
+    "breatheIn": "Træk vejret ind",
+    "breatheHold": "Hold",
+    "breatheOut": "Pust ud"
   },
   "attachmentStylesGuide": {
     "title": "Tilknytningsstile",
-    "description": "Hvordan du lærte at forbinde dig i tidlige år, former dine relationsmønstre i dag. Bevidsthed er det første skridt til forandring.",
+    "description": "Den måde, du lærte at knytte dig til andre på tidligt i livet, former dine relationer nu.",
     "keyTakeawayLabel": "Vigtig pointe",
-    "keyTakeaway": "Tilknytningsstile er ikke fastlåste. Med bevidsthed og øvelse. ofte i terapi. kan du udvikle \"tillært tryg\" tilknytning over tid. De fleste mennesker viser en blanding af stile afhængigt af konteksten.",
+    "keyTakeaway": "Tilknytningsstile ligger ikke fast. Med bevidsthed og øvelse, ofte i terapi, kan du blive mere tryg. De fleste er en blanding.",
     "styles": {
       "secure": {
         "name": "Tryg",
@@ -1639,19 +2107,19 @@
         ]
       }
     },
-    "howToSummary": "Hvordan du lærte at forbinde dig tidligt i livet, former dine relationsmønstre nu. Tryk på hver stil for at se dens egenskaber.",
+    "howToSummary": "Tryk på hver stil for at se dens kendetegn.",
     "howToSteps": [
       "Tryk på hver tilknytningsstil for at læse dens kernemønster og egenskaber.",
-      "Læg mærke til, hvilken stil (eller stile), der lyder mest som dig. De fleste mennesker er en blanding afhængigt af relationen.",
+      "Læg mærke til, hvilke stile der lyder som dig. De fleste er en blanding.",
       "Brug dette som et udgangspunkt for selvforståelse, ikke et fastlåst mærkat."
     ]
   },
   "stressResponseExplainer": {
     "title": "Stressreaktionen",
-    "description": "Dit nervesystem har fire automatiske reaktioner på opfattet fare. Ingen er \"forkerte\". de er overlevelsesstrategier.",
+    "description": "Din krop har fire automatiske reaktioner på trusler. Ingen af dem er forkerte. De er måder at overleve på.",
     "signsOf": "Tegn på {{name}}-reaktionen:",
     "keyTakeawayLabel": "Vigtig pointe",
-    "keyTakeaway": "Disse reaktioner er automatiske. din krop forsøger at beskytte dig. At lære at genkende, hvilken reaktion du som standard går til, hjælper dig med at vælge en mere bevidst reaktion.",
+    "keyTakeaway": "Disse reaktioner er automatiske: din krop beskytter dig. Når du kender din sædvanlige, er det lettere at vælge, hvad du så gør.",
     "tryTipp": "Prøv TIPP-færdigheden til regulering →",
     "responses": {
       "fight": {
@@ -1695,7 +2163,7 @@
         ]
       }
     },
-    "howToSummary": "Dit nervesystem har fire automatiske reaktioner på opfattet fare. Tryk på hver enkelt for at se dens tegn, og lær hvilken du som standard går til.",
+    "howToSummary": "Tryk på hver reaktion for at se dens tegn og finde din sædvanlige.",
     "howToSteps": [
       "Tryk på hver reaktion for at se dens tegn.",
       "Læg mærke til, hvilken der føles mest velkendt for dig under stress.",
@@ -1704,9 +2172,9 @@
   },
   "windowOfToleranceExplainer": {
     "title": "Tolerancevinduet",
-    "description": "Dit nervesystem har et \"vindue\", hvor du kan håndtere stress. Uden for dette vindue bliver du dysreguleret.",
+    "description": "Der er en zone, hvor du kan håndtere stress. Uden for den føler du dig for anspændt eller lukket ned.",
     "keyTakeawayLabel": "Vigtig pointe",
-    "keyTakeaway": "Traume, stress og søvnmangel gør alle dit vindue mindre. Terapi, reguleringsfærdigheder og egenomsorg gør det bredere. Målet er ikke aldrig at forlade dit vindue. det er at komme hurtigere tilbage.",
+    "keyTakeaway": "Stress, traumer og dårlig søvn gør vinduet smallere. Hvile, terapi og beroligende færdigheder gør det bredere. Målet er at komme hurtigere tilbage, ikke aldrig at komme ud.",
     "tryBreathing": "Prøv vejrtrækning- og jordforbindelsesøvelser →",
     "zones": {
       "hyperarousal": {
@@ -1746,7 +2214,7 @@
         "regulation": "Bevægelse, sensorisk stimulering, temperaturændring"
       }
     },
-    "howToSummary": "Dit nervesystem har en zone, hvor du kan håndtere stress godt. Læs hver zone for at genkende, når du har forladt den, og hvad der hjælper dig med at vende tilbage.",
+    "howToSummary": "Læs om hver zone, så du mærker, når du har forladt vinduet, og ved, hvad der hjælper dig tilbage.",
     "howToSteps": [
       "Læs igennem alle tre zoner for at forstå det fulde spektrum.",
       "Læg mærke til, hvilken zone du er i lige nu.",
@@ -1756,14 +2224,14 @@
   "urgeSurfingTimer": {
     "title": "Trangsurfing-timer",
     "activeTitle": "Trangsurfing",
-    "description": "Trang topper og aftager inden for 15-20 minutter. Dette værktøj guider dig gennem at surfe bølgen i stedet for at handle på den.",
+    "description": "Trang stiger og går over på cirka 15 til 20 minutter. Rid bølgen af i stedet for at handle på den.",
     "whatUrge": "Hvilken trang oplever du?",
     "urgePlaceholder": "fx trang til at drikke, trang til at scrolle, trang til at isolere sig…",
     "howIntenseNow": "Hvor intens er det lige nu? ({{intensity}}/10)",
     "barelyNoticeable": "0. Næsten umærkeligt",
     "overwhelming": "10. Overvældende",
     "howItWorksLabel": "Sådan virker trangsurfing:",
-    "howItWorksDesc": "Du observerer trangen som en bølge. uden at kæmpe mod den eller give efter. Guidede impulser dukker op hvert 3. minut for at hjælpe dig med at forblive til stede. De fleste trange taber deres topintensitet inden for 15 minutter.",
+    "howItWorksDesc": "Betragt trangen som en bølge uden at kæmpe imod eller give efter. Der kommer en påmindelse hvert 3. minut. Det meste trang aftager inden for 15 minutter.",
     "startSurf": "Start 15-minutters trangsurfing",
     "pause": "Pause",
     "resume": "Genoptag",
@@ -1775,7 +2243,7 @@
     "saveFinish": "Gem og afslut",
     "saving": "Gemmer…",
     "surfedTheWave": "Du surfede bølgen.",
-    "intensityDropped": "Trangsintensitet faldt {{points}} point. Det er dit nervesystem, der beviser, at det kan ride den ud.",
+    "intensityDropped": "Trangen faldt {{points}} point. Du red den af.",
     "stayedWithDiscomfort": "Du blev med ubehaget uden at handle på det. Det er øvelsen.",
     "startNewSession": "Start en ny session",
     "toastSaved": "Session gemt. flot gjort",
@@ -1786,7 +2254,7 @@
       "p2": "Trange er som bølger. de bygger op, topper og passerer. Du er kysten, ikke bølgen.",
       "p3": "Observér trangen uden at dømme den. Det er information, ikke en kommando.",
       "p4": "Du er forbi halvvejspunktet. Mange trange topper mellem 5-10 minutter. Læg mærke til, om den skifter.",
-      "p5": "Du er ikke din trang. Der er plads mellem følelsen og handlingen. Du er i det rum."
+      "p5": "Du er ikke din trang. Der er et rum mellem følelsen og handlingen."
     },
     "howToSteps": [
       "Læg mærke til trangen uden at handle på den.",
@@ -1796,7 +2264,7 @@
   },
   "relapsePreventionPlan": {
     "title": "Tilbagefaldsforebyggelsesplan",
-    "description": "Identificér dine risici, og opbyg en plan til at forblive på rette spor. Gennemgå dette regelmæssigt med din terapeut.",
+    "description": "Kend dine risici, og hav en plan for at holde kursen. Gennemgå den med din terapeut.",
     "commitmentsLabel": "Mine forpligtelser",
     "commitmentsSubtitle": "Hvad forpligter du dig til? Skriv det med dine egne ord.",
     "commitmentsPlaceholder": "fx jeg forpligter mig til at nå ud, før tingene bliver værre...",
@@ -1825,13 +2293,15 @@
         "placeholder": "fx min terapeut, min bedste ven Sarah..."
       }
     },
-    "howToSummary": "Identificér dine risici, inden de bliver et tilbagefald, og hav en plan klar til det øjeblik, du har brug for den.",
+    "howToSummary": "Få øje på dine risici tidligt, og hav en plan klar.",
     "howToSteps": [
       "List dine udløsere og tidlige advarselstegn ærligt, selv de små.",
       "Skriv mestringsstrategier, du faktisk kan bruge i øjeblikket, ikke bare i teorien.",
       "Tilføj mennesker, du kan nå ud til, og forpligt dig til at gøre det, før tingene bliver værre.",
       "Gennemgå denne plan regelmæssigt med din terapeut, og opdater den, mens du lærer mere om dig selv."
-    ]
+    ],
+    "removeItem": "Fjern \"{{item}}\"",
+    "addItem": "Føj til {{title}}"
   },
   "needFinder": {
     "showMe": "Vis mig",
@@ -1841,8 +2311,8 @@
   },
   "stabilitySprint": {
     "meta": {
-      "title": "7-dages stabilitetssprint",
-      "description": "Byg dit fundament for psykisk sundhed på 7 dage"
+      "title": "En uge til at komme videre",
+      "description": "Et valgfrit 7-dages kursus: ét spørgsmål og ét praktisk skridt om dagen."
     },
     "dashboard": "Dashboard",
     "back": "Tilbage",
@@ -1875,7 +2345,7 @@
       },
       "2": {
         "title": "Vejrtrækningskontrol under pres",
-        "subtitle": "Guidet 4-7-8-vejrtrækning med timer"
+        "subtitle": "Langsom vejrtrækning: ind, mens du tæller til fire, ud til seks"
       },
       "3": {
         "title": "Fang tanken",
@@ -1897,6 +2367,34 @@
         "title": "Fremskridtsreflektion",
         "subtitle": "Gennemgå din uge, og fejr"
       }
+    },
+    "plain": {
+      "backHome": "Tilbage til Hjem",
+      "doneLabel": "Færdig",
+      "courseTitle": "En uge til at komme videre",
+      "toastDone": "Hold disse færdigheder i gang under Daglig øvelse.",
+      "subtitlePractical": "Ét praktisk skridt om dagen til det, du står med.",
+      "builtAround": "Bygget op om det, du har valgt",
+      "changeAreas": "Skift disse",
+      "noAreasTitle": "Fortæl os, hvad du vil have hjælp til",
+      "noAreasBody": "Vælg, hvad du har på hjerte, så formes hver dag omkring det. Du kan også starte uden at vælge.",
+      "chooseAreas": "Vælg fokusområder",
+      "forArea": "Til: {{area}}",
+      "doneTitle": "Du har gennemført din første uge",
+      "doneBodyPractical": "Du har sat ord på, hvad der sker, planlagt det sværeste øjeblik, testet den tanke, der holdt det i gang, kortlagt, hvad der udløser det, og øvet en mere rimelig stemme. Dagens fokus fortsætter herfra med ét lille skridt om dagen.",
+      "toFocus": "Gå til Dagens fokus",
+      "toPractice": "Gå til Daglig øvelse",
+      "youWrote": "Det, du skrev i denne uge",
+      "introPractical": "Syv dage, cirka fem minutter hver. Hver dag stiller ét spørgsmål om det, du faktisk står med, og giver dig én praktisk ting at gøre ved det, ligesom en terapeut ville. Du gør den ene ting og vender tilbage i morgen til den næste.",
+      "start": "Start dag 1",
+      "dayDone": "Dag {{day}} er gennemført",
+      "comeBackFor": "I morgen, dag {{day}}: {{title}}",
+      "tomorrowFor": "I morgen handler om: {{area}}",
+      "tomorrowQuestion": "Morgendagens spørgsmål",
+      "untilThenLabel": "Indtil da",
+      "comeBackHint": "Hver dag åbner 24 timer efter den forrige.",
+      "todayFor": "I dag handler om: {{area}}",
+      "weekFor": "Denne uge handlede om: {{areas}}"
     }
   },
   "toolkitPage": {
@@ -1906,7 +2404,7 @@
     },
     "backAriaLabel": "Tilbage",
     "heading": "Værktøjskasse",
-    "intro": "Alt praktisk på ét sted. Beskriv, hvad du går igennem, og vi åbner det rette.",
+    "intro": "Alt det praktiske samlet ét sted, sorteret efter hvornår du har brug for det.",
     "finder": {
       "heading": "Fortæl os kort, hvad du går igennem",
       "placeholder": "En eller to sætninger er nok, fx kappeløbende tanker før sengetid, eller frygt for arbejdet i morgen",
@@ -1923,7 +2421,11 @@
     "skillsHeading": "Færdigheder",
     "skillsIntro": "Ting, du øver mere end én gang. De kræver gentagelse frem for en enkelt omgang, og de bliver nemmere, hver gang du kommer tilbage.",
     "mainAriaLabel": "Værktøjskasse",
-    "skillMeta": "{{duration}} min · øv igen"
+    "skillMeta": "{{duration}} min · øv igen",
+    "titlePlain": "Værktøjskasse",
+    "tabExercises": "Øvelser",
+    "tabExercisesHint": "Færdigheder efter emne",
+    "subtitleSkills": "Færdigheder, du kan bygge op mellem de svære øjeblikke."
   },
   "saveAsMoment": {
     "button": "Gør til en Moment-reflektion",
@@ -1931,12 +2433,12 @@
   },
   "newExercises": {
     "vagusReset": {
-      "summary": "En kort kropsbaseret sekvens, der signalerer sikkerhed til dit nervesystem: langsomme udåndinger, summen, at kigge rundt i rummet og en mild halsstrækning.",
+      "summary": "Langsomme udåndinger, nynnen, blik rundt i rummet og et blidt stræk af nakken, der hjælper kroppen til at føle sig tryg.",
       "howTo": [
-        "Træk vejret ind gennem næsen, tag så endnu en lille mundfuld luft, og ånd så langsomt ud gennem munden. Gentag tre gange.",
+        "Træk vejret ind gennem næsen, tag en lille ekstra mundfuld luft, og pust så langsomt ud. Tre gange.",
         "Summen en lav, stabil tone i et langt udåndingspust. Mærk summen i dit bryst og din hals.",
-        "Vend langsomt dit hoved, og lad dine øjne hvile på fem ting omkring dig. Læg mærke til, at du er her, nu.",
-        "Flet dine fingre bag dit hoved, og kig til en side med kun dine øjne i 30 sekunder, derefter den anden side."
+        "Drej langsomt hovedet, og lad blikket hvile på fem ting omkring dig.",
+        "Flet fingrene bag hovedet. Se til den ene side kun med øjnene i 30 sekunder, og så til den anden."
       ],
       "fields": {
         "before": {
@@ -1972,7 +2474,7 @@
       }
     },
     "taskDeescalator": {
-      "summary": "Når en opgave føles for stor til at starte, formindsk den, til det første skridt tager to minutter eller mindre. Nyttigt ved ADHD, nedtrykthed og overvældelse.",
+      "summary": "Gør en opgave mindre, indtil det første skridt tager to minutter eller derunder.",
       "howTo": [
         "Navngiv den opgave, du bliver ved med at undgå.",
         "Læg mærke til, hvad der gør det svært at starte.",
@@ -2023,6 +2525,7 @@
       "grief": "Sorg og tab",
       "sleep": "Søvn",
       "burnout": "Arbejdsudbrændthed"
-    }
+    },
+    "all": "Alle"
   }
 }

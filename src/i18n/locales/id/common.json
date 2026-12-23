@@ -30,7 +30,29 @@
     "progress": "Kemajuan",
     "history": "Riwayat",
     "getHelpNow": "Dapatkan bantuan sekarang",
-    "talkToThera": "Membicarakannya"
+    "talkToThera": "Membicarakannya",
+    "menu": "Menu",
+    "getSupportNow": "Dapatkan dukungan sekarang",
+    "support": "Dukungan",
+    "more": "Lainnya",
+    "talk": "Bicara",
+    "writeItOut": "Tuliskan",
+    "exercises": "Perangkat",
+    "myTherapist": "Terapis saya",
+    "myProgramme": "Program saya",
+    "library": "Perpustakaan",
+    "focusAreas": "Area fokus",
+    "settings": "Pengaturan",
+    "group": {
+      "rightNow": "Untuk saat ini",
+      "progress": "Kemajuan Anda",
+      "learnOnly": "Belajar",
+      "support": "Dukungan profesional",
+      "personalise": "Personalisasi",
+      "account": "Akun"
+    },
+    "privacy": "Privasi",
+    "therapistConsole": "Konsol terapis"
   },
   "myTherapist": {
     "title": "Terapis Saya",
@@ -106,8 +128,84 @@
     "cancelSession": "Batalkan sesi",
     "doneHeading": "Selesai",
     "requestPanel": {
-      "kicker": "Minta sesi"
-    }
+      "kicker": "Minta sesi",
+      "kickerMove": "Pindahkan sesi Anda",
+      "title": "Apakah waktu ini cocok?",
+      "meta": "{{month}} · Video · 50 mnt",
+      "change": "Ubah",
+      "noteLabel": "Ada yang ingin disampaikan?",
+      "optional": "Opsional",
+      "notePlaceholder": "mis. Saya ingin membicarakan soal tidur",
+      "whatNext": "{{name}} akan mengonfirmasi, dan Anda akan mendapat notifikasi.",
+      "send": "Kirim permintaan"
+    },
+    "care": {
+      "more": "Lainnya",
+      "privacyGroup": "Privasi",
+      "notShared": "Belum dibagikan",
+      "updated": "Diperbarui {{date}}",
+      "treatment": "Rencana terapi",
+      "coping": "Rencana koping",
+      "privacy": "Apa yang bisa dilihat {{name}}",
+      "receipts": "Tanda terima",
+      "rate": "Beri penilaian untuk {{name}}",
+      "intakeTitle": "Formulir asesmen awal Anda",
+      "intakeSent": "Dikirim {{date}} · Ubah",
+      "planGroup": "Rencana Anda",
+      "privacyDetail": "Entri mulai {{date}} dan seterusnya",
+      "privacyDetailNew": "Entri sejak Anda terhubung",
+      "payGroup": "Pembayaran dan masukan",
+      "receiptCount_one": "{{count}} tanda terima",
+      "receiptCount_other": "{{count}} tanda terima",
+      "noReceipts": "Belum ada",
+      "rateDetail": "Nama Anda tidak pernah ditampilkan",
+      "moreHint": "Privasi, tanda terima, penilaian, putuskan koneksi"
+    },
+    "therapistSince": "Terapis Anda sejak {{month}}",
+    "message": "Pesan",
+    "unread": "belum dibaca",
+    "profile": "Profil",
+    "nextSession": "Sesi berikutnya",
+    "nextSessionMeta": "Video · {{minutes}} menit · {{when}}",
+    "joinNow": "Gabung sesi",
+    "joinOpens": "Bisa bergabung 10 menit sebelumnya",
+    "cancelSessionConfirmTitle": "Batalkan sesi ini?",
+    "cancelSessionConfirmDesc": "{{name}} akan diberi tahu. Jika kurang dari 24 jam sebelum dimulai, sesi berbayar tidak dikembalikan dananya.",
+    "keepSession": "Pertahankan",
+    "carePlanShort": "Rencana perawatan",
+    "noTimesShort": "Belum ada waktu yang tersedia. Kirim pesan ke {{name}} untuk mencari waktu.",
+    "dueOn": "Tenggat {{date}}",
+    "fromName": "Dari {{name}}",
+    "fromNameHeading": "Dari {{name}}",
+    "markDone": "Tandai selesai",
+    "bookASession": "Pesan sebuah sesi",
+    "noSessionBooked": "Belum ada sesi dipesan",
+    "paidRequestSentTitle": "Sudah dibayar. Permintaan Anda sedang dikirim",
+    "paidRequestSentShort": "Anda akan mendapat notifikasi saat dijawab. Jika ditolak, dana Anda langsung dikembalikan.",
+    "paidRequestRefundedTitle": "Waktu itu baru saja diambil",
+    "paidRequestRefundedDesc": "Dana Anda sudah dikembalikan penuh. Silakan pilih waktu lain.",
+    "requestRefunded": "Dana Anda sudah dikembalikan penuh.",
+    "cancelRefunded": "Pembayaran Anda akan dikembalikan penuh.",
+    "cancelFeeKept": "Ini kurang dari 24 jam sebelum sesi, jadi biaya tidak dikembalikan. Anda bisa mengirim pesan ke terapis Anda.",
+    "alreadyPaidSentTitle": "Anda sudah membayar untuk waktu ini",
+    "alreadyPaidSentDesc": "Permintaan Anda sudah dikirim ke {{name}}. Jika ditolak, dana Anda langsung dikembalikan.",
+    "requestsAndHistory": "Permintaan dan riwayat",
+    "noSessionFreeIntro": "Sesi pertama Anda dengan {{name}} adalah perkenalan gratis.",
+    "freeIntroBanner": "Sesi pertama Anda dengan {{name}} adalah perkenalan gratis.",
+    "noSessionBookedHint": "Minta {{name}} waktu yang cocok untuk Anda.",
+    "requestASession": "Minta sesi",
+    "pastSessionsCount": "Sesi sebelumnya ({{count}})",
+    "feeNotice": "Sesi dengan {{name}} berbiaya {{fee}}. Anda membayar dengan kartu saat mengirim permintaan, dan pembayaran langsung masuk ke {{name}}.",
+    "feeApproxShort": "Sekitar {{approx}}",
+    "ratesCredit": "Kurs oleh ExchangeRate-API",
+    "nothingFromName": "Belum ada apa pun dari {{name}} saat ini.",
+    "doneCount": "Selesai ({{count}})",
+    "freeIntroNote": "Sesi pertama Anda dengan {{name}} adalah perkenalan gratis. Tidak ada yang perlu dibayar.",
+    "payFirst": "Anda membayar sekarang dan {{name}} menerima permintaan Anda.",
+    "payApprox": "Sekitar {{approx}} dalam mata uang Anda. Bank Anda mengonversinya, sehingga {{name}} menerima biaya penuh.",
+    "refundIfDeclined": "Jika {{name}} menolak, dana Anda langsung dikembalikan. Jika sesi yang sudah dipesan dibatalkan oleh {{name}}, atau oleh Anda setidaknya 24 jam sebelumnya, dana Anda juga dikembalikan.",
+    "sendFreeIntro": "Kirim permintaan perkenalan gratis",
+    "payAndSend": "Bayar {{fee}} dan kirim permintaan"
   },
   "actions": {
     "save": "Simpan",
@@ -141,7 +239,7 @@
     "text": "Theralink bukan pengganti perawatan kesehatan mental profesional. Jika Anda dalam krisis, segera cari bantuan."
   },
   "footer": {
-    "brandTagline": "Dukungan di antara sesi",
+    "brandTagline": "Langkah kecil untuk hari yang lebih tenang",
     "colClients": "Untuk Klien",
     "colTherapists": "Untuk Terapis",
     "colLegal": "Legal",
@@ -165,7 +263,10 @@
     "linkAiTransparency": "Transparansi AI",
     "linkDpia": "DPIA",
     "linkIncidentResponse": "Respons Insiden",
-    "linkMentalHealthApp": "Tentang aplikasi"
+    "linkMentalHealthApp": "Tentang aplikasi",
+    "linkMentalHealthGuides": "Panduan kesehatan mental",
+    "linkGuide": "Panduan pengguna",
+    "linkGetHelp": "Dukungan krisis"
   },
   "questionnaire": {
     "somethingElse": "Hal lainnya...",
@@ -205,8 +306,8 @@
   },
   "seo": {
     "landing": {
-      "title": "Theralink - sistem operasi untuk terapi modern",
-      "description": "Tempat perlindungan pribadi bagi individu dan sistem manajemen klien berkinerja tinggi bagi terapis, disatukan dalam satu platform yang kuat."
+      "title": "Sistem operasi untuk layanan kesehatan mental modern",
+      "description": "Dukungan kesejahteraan mental untuk semua orang. Alat penenang dan program terpandu gratis bagi individu, perawatan antarsesi bagi terapis, dan dukungan terstruktur bagi organisasi."
     },
     "auth": {
       "title": "Masuk atau Buat Akun",
@@ -293,10 +394,44 @@
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
     },
     "therapistConsole": {
-      "title": "Konsol terapis"
+      "title": "Konsol terapis",
+      "description": "Klien, sesi, dan pesan Anda."
     },
     "eveningRitual": {
-      "title": "Penenang malam"
+      "title": "Penenang malam",
+      "description": "Cara singkat untuk menutup hari."
+    },
+    "reflect": {
+      "title": "Tuliskan",
+      "description": "Tempat yang tenang untuk menulis."
+    },
+    "focusAreas": {
+      "title": "Area fokus",
+      "description": "Pilih hal yang ingin Anda dapatkan bantuannya."
+    },
+    "memory": {
+      "title": "Memori Anda",
+      "description": "Apa yang diingat Theralink tentang Anda."
+    },
+    "myTherapist": {
+      "title": "Terapis Anda",
+      "description": "Sesi, pesan, dan rencana perawatan Anda."
+    },
+    "focusSteps": {
+      "title": "Langkah hari ini",
+      "description": "Langkah singkat yang dibuat untuk Anda setiap hari."
+    },
+    "therapistClient": {
+      "title": "Klien",
+      "description": "Catatan klien di konsol terapis Anda."
+    },
+    "connections": {
+      "title": "Koneksi",
+      "description": "Orang-orang yang terhubung dengan Anda."
+    },
+    "therapistProfile": {
+      "title": "Profil terapis",
+      "description": "Baca tentang seorang terapis dan cara kerjanya."
     }
   },
   "contactPage": {
@@ -311,9 +446,20 @@
     "openTicket": "Buka tiket dukungan",
     "dangerLead": "Sedang dalam bahaya sekarang?",
     "quick": {
-      "orgsTitle": "Untuk organisasi"
+      "orgsTitle": "Untuk organisasi",
+      "faqTitle": "Pertanyaan umum",
+      "faqBody": "Cara kerja Theralink.",
+      "trustTitle": "Privasi dan keamanan",
+      "trustBody": "Pusat Kepercayaan.",
+      "orgsBody": "Paket untuk tim dan sekolah."
     },
-    "dangerLink": "Dapatkan bantuan sekarang"
+    "dangerLink": "Dapatkan bantuan sekarang",
+    "kicker": "Kontak",
+    "title1": "Kami di sini",
+    "title2": "untuk membantu.",
+    "emailBody": "Pertanyaan, masukan, atau kemitraan.",
+    "emailUs": "Kirimi kami email",
+    "quickTitle": "Jawaban cepat"
   },
   "unsubscribePage": {
     "title": "Berhenti berlangganan email Theralink",
@@ -397,8 +543,8 @@
         "description": "Terhubung dengan terapis terverifikasi untuk dukungan profesional yang berkelanjutan."
       },
       "stabilitySprint": {
-        "title": "Sprint Stabilitas",
-        "description": "Program terfokus 7 hari untuk membangun kembali stabilitas dan kebiasaan sehat sehari-hari."
+        "title": "Seminggu untuk keluar dari kebuntuan",
+        "description": "Kursus opsional 7 hari: satu pertanyaan dan satu langkah praktis setiap hari."
       },
       "getHelp": {
         "title": "Dapatkan Bantuan",
@@ -432,9 +578,68 @@
       "crisisLink": "Dapatkan bantuan sekarang",
       "items": {
         "getHelp": {
-          "title": "Dapatkan bantuan sekarang"
+          "title": "Dapatkan bantuan sekarang",
+          "body": "Saluran krisis untuk negara Anda"
+        },
+        "toolkit": {
+          "title": "Perangkat",
+          "body": "Latihan dari CBT, ACT, dan DBT"
+        },
+        "checkIn": {
+          "title": "Check-in",
+          "body": "Tulis apa yang ada di pikiran Anda. Sekitar satu menit."
+        },
+        "focus": {
+          "title": "Fokus hari ini",
+          "body": "Dua atau tiga langkah kecil yang dipilih untuk Anda"
+        },
+        "thera": {
+          "title": "Bicara dengan Thera",
+          "body": "Pikirkan bersama, kapan saja"
+        },
+        "moments": {
+          "title": "Momen",
+          "body": "Langkah singkat dan praktis untuk yang sedang Anda hadapi"
+        },
+        "library": {
+          "title": "Perpustakaan dan kursus",
+          "body": "Bacaan singkat dan kursus langkah demi langkah"
+        },
+        "findTherapist": {
+          "title": "Temukan terapis",
+          "body": "Terapis terverifikasi, hanya jika Anda menginginkannya"
+        },
+        "circles": {
+          "title": "Lingkaran sebaya",
+          "body": "Kelompok kecil bermoderator"
+        },
+        "progress": {
+          "title": "Kemajuan",
+          "body": "Apa yang berubah, dan apa yang membantu"
         }
+      },
+      "kicker": "Panduan aplikasi",
+      "title": "Cara kerja Theralink",
+      "subtitle": "Gratis dan privat. Dengan atau tanpa terapis.",
+      "feelHeading": "Bagaimana perasaan Anda saat ini?",
+      "allHeading": "Semua yang ada di aplikasi",
+      "feelings": {
+        "anxious": "Cemas",
+        "overwhelmed": "Kewalahan",
+        "low": "Murung",
+        "lonely": "Kesepian",
+        "overthinking": "Terlalu banyak pikiran",
+        "hardOnMyself": "Keras pada diri sendiri"
+      },
+      "groups": {
+        "everyDay": "Setiap hari",
+        "hardMoments": "Saat-saat sulit",
+        "learn": "Belajar dan berlatih",
+        "people": "Orang dan kemajuan"
       }
+    },
+    "intro": {
+      "safety": "Theralink bukan layanan darurat. Jika Anda dalam bahaya atau berpikir untuk menyakiti diri sendiri, buka Dapatkan bantuan sekarang."
     }
   },
   "becomeTherapistPage": {
@@ -523,7 +728,79 @@
     "accessRemovedTitle": "Akses terapis kamu telah dicabut",
     "accessRemovedExplanation": "Akses konsol terapis kamu telah dicabut. Kamu tetap bisa menggunakan Theralink sebagai klien, atau hubungi kami jika ada pertanyaan.",
     "statusCheckFailed": "Terjadi kesalahan saat memeriksa pengajuan kamu. Ini bisa karena koneksi kamu atau masalah di pihak kami.",
-    "tryAgain": "Coba lagi"
+    "tryAgain": "Coba lagi",
+    "v2": {
+      "why": {
+        "prepared": {
+          "title": "Datang dengan persiapan",
+          "body": "Rangkuman minggu mereka, sebelum setiap sesi."
+        },
+        "found": {
+          "title": "Mudah ditemukan",
+          "body": "Orang yang mencari bantuan dapat menemukan Anda."
+        },
+        "rates": {
+          "title": "Tarif Anda, jam Anda",
+          "body": "Tentukan biaya dan jadwal Anda. Simpan penghasilan Anda."
+        },
+        "verified": {
+          "title": "Jaringan terverifikasi",
+          "body": "Kredensial setiap terapis diperiksa."
+        }
+      },
+      "how": {
+        "apply": {
+          "title": "Daftar",
+          "body": "Kredensial dan latar belakang Anda. Sekitar 10 menit."
+        },
+        "review": {
+          "title": "Tinjauan",
+          "body": "Kami memeriksa lamaran Anda, biasanya dalam 24 jam."
+        },
+        "verify": {
+          "title": "Verifikasi",
+          "body": "Panggilan singkat untuk memeriksa kredensial."
+        },
+        "start": {
+          "title": "Mulai",
+          "body": "Buka konsol Anda dan undang klien."
+        }
+      },
+      "needs": {
+        "licensed": "Terapis, konselor, atau psikolog berlisensi",
+        "credentials": "Kredensial dari institusi yang diakui",
+        "experience": "Pengalaman klinis minimal 2 tahun",
+        "remote": "Mampu menawarkan sesi jarak jauh"
+      },
+      "plans": {
+        "free": "Hingga 3 klien",
+        "starter": "Hingga 10 klien",
+        "pro": "Klien tak terbatas, program moderator"
+      },
+      "kicker": "Untuk terapis",
+      "heroLead": "Ketahui bagaimana minggu mereka,",
+      "heroEm": "sebelum mereka duduk.",
+      "heroSub": "Klien melakukan check-in di antara sesi. Anda mendapat rangkuman dua menit. Tidak ada tambahan yang perlu diisi.",
+      "heroNote": "Gratis mendaftar · Sekitar 10 menit",
+      "whyKicker": "Mengapa bergabung",
+      "whyLead": "Lebih sedikit administrasi,",
+      "whyEm": "bukan lebih banyak.",
+      "howKicker": "Cara kerjanya",
+      "howLead": "Dari lamaran",
+      "howEm": "hingga klien pertama",
+      "needsKicker": "Siapa yang bisa mendaftar",
+      "needsLead": "Apa yang",
+      "needsEm": "Anda perlukan",
+      "pricingKicker": "Harga",
+      "pricingLead": "Mulai gratis.",
+      "pricingEm": "Tingkatkan seiring Anda berkembang.",
+      "everyPlan": "Semua paket: konsol lengkap, alat, pelacakan kemajuan, dan persiapan sesi dengan AI.",
+      "endTitle": "Gunakan waktu Anda untuk terapi, bukan urusan berkas.",
+      "cta": "Mulai lamaran Anda",
+      "perMonth": "/bulan",
+      "gbp": "Harga dalam GBP. Batalkan kapan saja.",
+      "clientsFree": "Klien tidak pernah membayar untuk bergabung dengan Anda, check-in, mengerjakan latihan Anda, atau mengirim pesan kepada Anda. Biaya sesi Anda yang tentukan."
+    }
   },
   "questionnaireQuestions": {
     "intent": {
@@ -583,7 +860,8 @@
   },
   "privacyNote": {
     "short": "Privat untuk Anda.",
-    "full": "Theralink bersifat privat untuk Anda."
+    "full": "Theralink bersifat privat untuk Anda.",
+    "withTherapist": "Terapis Anda hanya melihat apa yang Anda bagikan di pengaturan Privasi."
   },
   "onboarding": {
     "lifeExperience": {
@@ -597,13 +875,18 @@
   "notFound": {
     "title": "404",
     "message": "Ups! Halaman tidak ditemukan",
-    "returnHome": "Kembali ke Beranda"
+    "returnHome": "Kembali ke Beranda",
+    "linkHelp": "Dapatkan dukungan krisis",
+    "linkReset": "Tenangkan diri dalam 60 detik",
+    "linkGuides": "Baca panduan singkat",
+    "heading": "Halaman ini tidak ada",
+    "body": "Tautannya mungkin sudah lama atau salah ketik. Tidak ada yang Anda simpan yang hilang."
   },
   "notificationsPage": {
     "pageTitle": "Notifikasi · Theralink",
     "pageDescription": "Semua yang perlu perhatian Anda, dalam satu tempat.",
     "back": "Kembali",
-    "markAllRead": "Tandai semua sudah dibaca",
+    "markAllRead": "Tandai semua dibaca",
     "heading": "Notifikasi",
     "subheading": "Hanya peristiwa nyata. Kami tidak pernah mengirim pesan kepada Anda tentang ketidakhadiran.",
     "catchingUp": "Memuat kabar terbaru…",
@@ -613,7 +896,17 @@
     "thisWeek": "Minggu ini",
     "earlier": "Sebelumnya",
     "dismiss": "Tutup",
-    "notificationSettings": "Pengaturan notifikasi"
+    "notificationSettings": "Pengaturan notifikasi",
+    "actions": {
+      "review": "Tinjauan",
+      "start": "Mulai",
+      "reply": "Balas",
+      "viewSession": "Lihat sesi"
+    },
+    "newCount": "{{count}} baru",
+    "noneNew": "Tidak ada yang baru",
+    "unread": "Belum dibaca",
+    "swipeHint": "Geser ke kiri untuk menghapus satu"
   },
   "oauthCallback": {
     "completing": "Menyelesaikan koneksi…",
@@ -774,7 +1067,11 @@
     "adminConsoleAriaLabel": "Konsol admin",
     "openMenuAriaLabel": "Buka menu",
     "settings": "Pengaturan",
-    "signOut": "Keluar"
+    "signOut": "Keluar",
+    "searchOpen": "Cari",
+    "searchClear": "Hapus",
+    "searchLabel": "Cari alat dan sumber bacaan",
+    "searchPlaceholder": "Cari sumber bacaan, alat, atau apa saja..."
   },
   "installPrompt": {
     "inlineTitle": "Pasang aplikasi di ponsel Anda",
@@ -860,9 +1157,297 @@
   "smartSearch": {
     "crisisBody": "Jika Anda mungkin tidak aman, orang sungguhan bisa membantu sekarang, kapan saja.",
     "getHelp": "Dapatkan bantuan sekarang",
-    "talkThera": "Bicarakan dengan Thera"
+    "talkThera": "Bicarakan dengan Thera",
+    "kindRead": "Perpustakaan",
+    "start": "Mulai",
+    "metaTitle": "Cari | Theralink",
+    "metaDescription": "Temukan bantuan yang tepat untuk apa yang sedang Anda alami.",
+    "kindMoment": "Momen",
+    "kindExercise": "Latihan",
+    "theraDefault": "Bisakah kita membicarakan sesuatu?",
+    "label": "Apa yang sedang terjadi?",
+    "placeholder": "Apa yang sedang terjadi?",
+    "clear": "Hapus",
+    "emptyTitle": "Ceritakan apa yang sedang terjadi",
+    "emptyBody": "Gunakan kata-kata Anda sendiri. Kami akan mencarikan tempat terbaik untuk memulai.",
+    "try1": "Mantan saya mengirim pesan",
+    "try2": "Saya tidak bisa tidur sebelum ujian",
+    "try3": "Atasan saya membentak saya",
+    "try4": "Saya merasa sendirian",
+    "crisisKicker": "Anda tidak harus menghadapi ini sendirian",
+    "crisisTitle": "Tolong bicara dengan seseorang sekarang",
+    "whenSafe": "Saat Anda sudah aman",
+    "reachOne": "Hubungi satu orang",
+    "reachOneWhy": "Langkah singkat untuk membiarkan seseorang menemani Anda.",
+    "startHere": "Mulai di sini",
+    "alsoFits": "Juga cocok",
+    "noneTitle": "Belum ada yang benar-benar cocok",
+    "noneBody": "Buat Momen untuk ini: tulis apa yang sedang terjadi dan dapatkan langkah singkat yang praktis.",
+    "makeMoment": "Buat langkah saya",
+    "thinking": "Mencari yang paling cocok…",
+    "notQuite": "Kurang pas? Buat Momen Anda sendiri",
+    "footnote": "Dicocokkan berdasarkan makna, bukan kata yang persis. Apa pun yang Anda ketik tidak disimpan."
   },
   "selfHarmHelpNote": {
-    "link": "Dapatkan bantuan sekarang"
-  }
+    "link": "Dapatkan bantuan sekarang",
+    "body": "Terima kasih sudah memberi tahu kami. Anda berhak mendapat dukungan untuk ini."
+  },
+  "profileOverview": {
+    "back": "Kembali",
+    "focusAreas": "Area fokus",
+    "settings": "Pengaturan",
+    "subscriptionDetail": "Rencana Anda",
+    "checkIns": "Check-in",
+    "name": "Nama",
+    "app": "Aplikasi",
+    "practices": "Latihan",
+    "you": "Anda",
+    "focusNone": "Belum dipilih",
+    "focusMany": "{{first}} +{{count}} lagi",
+    "nameFailed": "Nama Anda tidak dapat disimpan",
+    "daysWith": "Hari bersama kami",
+    "since": "Bersama Theralink sejak {{date}}",
+    "addName": "Tambahkan nama",
+    "email": "Email",
+    "settingsDetail": "Notifikasi, privasi, bahasa",
+    "subscription": "Langganan",
+    "help": "Bantuan dan dukungan",
+    "signOut": "Keluar",
+    "editName": "Nama Anda",
+    "cancel": "Batal",
+    "save": "Simpan"
+  },
+  "back": "Kembali",
+  "free": {
+    "back": "Kembali",
+    "yourPlan": "Rencana Anda",
+    "shareText": "Theralink membantu saya merawat kesehatan mental. Gratis.",
+    "copied": "Tautan disalin",
+    "theraDaily": "Thera, hingga 100 balasan per hari",
+    "moments": "Semua Momen dan Perangkat",
+    "checkins": "Check-in harian dan Kemajuan",
+    "library": "Perpustakaan dan kursus",
+    "therapist": "Terhubung dengan terapis Anda sendiri",
+    "title": "Theralink gratis",
+    "subtitle": "Semua di bawah ini milik Anda, tanpa biaya.",
+    "planDetails": "Detail paket",
+    "included": "Yang termasuk",
+    "shareTitle": "Bagikan Theralink",
+    "shareBody": "Kenal seseorang yang bisa terbantu? Kirimi mereka tautan Anda.",
+    "shareButton": "Bagikan tautan saya",
+    "plusNote": "Ingin lebih banyak bicara dengan Thera? Thera Plus bersifat opsional: hingga 1.000 balasan per hari seharga £4.99 per bulan.",
+    "plusLink": "Lihat Thera Plus",
+    "sessions": "Pembayaran sesi dengan terapis dilakukan di halaman pemesanan mereka."
+  },
+  "therapistSessionCard": {
+    "cancelTitle": "Batalkan sesi ini?",
+    "minutes": "{{count}} mnt",
+    "join": "Gabung video",
+    "video": "Video",
+    "completed": "Selesai",
+    "cancelled": "Dibatalkan",
+    "noShow": "Tidak hadir",
+    "startingSoon": "Segera dimulai",
+    "liveNow": "Sedang berlangsung",
+    "startsIn": "Mulai {{when}}",
+    "brief": "Ringkasan",
+    "moreActions": "Tindakan lain untuk sesi ini",
+    "addGoogle": "Tambahkan ke Google Calendar",
+    "addOther": "Tambahkan ke Apple, Outlook, atau lainnya",
+    "cancelSession": "Batalkan sesi",
+    "joinNote": "Bisa bergabung 10 menit sebelumnya · Berjalan di peramban, tanpa aplikasi",
+    "cancelDescription": "{{name}} akan diberi tahu bahwa sesi dibatalkan.",
+    "keep": "Pertahankan sesi"
+  },
+  "invitationLink": {
+    "review": "Tinjauan",
+    "many": "{{count}} undangan terapis menunggu",
+    "one": "{{name}} mengundang Anda untuk terhubung",
+    "oneNoName": "Seorang terapis mengundang Anda untuk terhubung"
+  },
+  "concept": {
+    "navPricing": "Harga",
+    "f": {
+      "c1t": "Dukungan saat itu juga",
+      "c1b": "Latihan Saat Ini yang terpandu untuk panik, terlalu banyak pikiran, suasana hati murung, dan malam tanpa tidur.",
+      "c2t": "Privat dan aman",
+      "c2b": "Terenkripsi saat disimpan maupun dikirim. Kata-kata Anda tidak pernah dipakai untuk melatih AI.",
+      "c3t": "Kemajuan dengan kata-kata Anda sendiri",
+      "c3b": "Lihat apa yang membantu, diambil hanya dari apa yang benar-benar Anda tulis dan catat.",
+      "c4t": "Orang nyata saat Anda membutuhkannya",
+      "c4bNoCircles": "Temukan terapis, hubungkan terapis yang sudah Anda temui, atau bagikan ringkasan dengan dokter umum Anda.",
+      "t1t": "Pengelolaan klien",
+      "t1b": "Tampilan terpadu untuk klien, sesi, catatan, dan pekerjaan di antara sesi.",
+      "t2t": "Aman dan patuh",
+      "t2b": "Enkripsi AES-256, aturan akses yang ketat, dan penanganan data yang selaras dengan GDPR.",
+      "t3t": "Wawasan yang bisa ditindaklanjuti",
+      "t3b": "Ringkasan pra-sesi yang disusun dari apa yang benar-benar dicatat klien.",
+      "t4t": "Fleksibel untuk setiap situasi",
+      "t4b": "Dirancang untuk praktisi mandiri, praktik bersama, dan organisasi."
+    },
+    "featuresEyebrow": "Cara maju yang lebih manusiawi",
+    "featuresTitle": "Semua yang Anda butuhkan untuk perawatan kesehatan mental yang lebih baik",
+    "featuresSub": "Alat terintegrasi. Wawasan bermakna. Pengalaman yang lebih terhubung bagi semua.",
+    "forProviders": "Untuk penyedia layanan",
+    "navProviders": "Untuk penyedia layanan",
+    "forOrganisations": "Untuk organisasi",
+    "navOrganisations": "Untuk organisasi",
+    "previewNoteFeatures": "Contoh layar dari Theralink.",
+    "cardBreathing": "Latihan pernapasan",
+    "breatheIn": "Tarik napas",
+    "resetStep1": "Perlambat napas Anda",
+    "resetStep2": "Sebutkan 5 hal yang bisa Anda lihat",
+    "resetStep3": "Pilih satu langkah kecil berikutnya",
+    "cardReset": "Penenang 60 detik",
+    "cardReflection": "Catatan antarsesi",
+    "cardReflectionText": "Apa yang membantu hari ini, dan apa yang ingin saya bawa ke sesi berikutnya.",
+    "cardReflectionNote": "Privat untuk Anda. Bagikan hanya jika Anda memilih.",
+    "navResources": "Sumber bacaan",
+    "getStarted": "Mulai"
+  },
+  "safetyPlan": {
+    "edit": "Ubah",
+    "makeTitle": "Buat rencana koping krisis",
+    "makeBody": "Sebaiknya dibuat saat hari lebih tenang. Setelah itu, rencana ini ada kapan pun Anda membutuhkannya.",
+    "helps": "Yang membantu saya",
+    "around": "Orang dan tempat untuk didatangi",
+    "safer": "Menjaga ruang saya lebih aman",
+    "reasons": "Yang penting bagi saya",
+    "title": "Rencana koping krisis saya",
+    "people": "Orang yang bisa saya hubungi",
+    "call": "Telepon {{name}}"
+  },
+  "getBack": {
+    "edit": "Ubah",
+    "thisWeek": "Minggu ini",
+    "worthKnowing": "Perlu diketahui",
+    "copy": "Salin",
+    "reading": "Membaca yang Anda tulis…",
+    "title": "Yang Anda dapatkan",
+    "standsOut": "Yang menonjol",
+    "copied": "Disalin",
+    "doneEditing": "Selesai"
+  },
+  "savedNotice": {
+    "title": "Tersimpan",
+    "open": "Terbuka",
+    "where": "Tersimpan di Pekerjaan tersimpan Anda."
+  },
+  "copingPlan": {
+    "close": "Tutup",
+    "saving": "Menyimpan…",
+    "clientHeading": "Rencana koping Anda",
+    "clientNote": "Ditulis bersama terapis Anda. Diperbarui {{date}}.",
+    "emergency": "Jika Anda dalam bahaya langsung, gunakan halaman Dapatkan bantuan atau hubungi nomor darurat setempat.",
+    "saveFailed": "Tidak dapat menyimpan rencana koping",
+    "saved": "Rencana koping dibagikan kepada klien Anda",
+    "heading": "Rencana koping pribadi",
+    "sharedNote": "Klien Anda dapat membuka rencana ini dari Terapis saya.",
+    "emptyNote": "Susun rencana bersama untuk saat-saat yang lebih sulit. Klien Anda melihatnya setelah Anda menyimpan.",
+    "edit": "Lihat atau ubah rencana",
+    "create": "Buat rencana koping",
+    "save": "Simpan dan bagikan"
+  },
+  "homeRail": {
+    "helpTitle": "Dapatkan bantuan sekarang",
+    "prompt1": "Banyak yang saya pikirkan",
+    "prompt2": "Saya merasa cemas",
+    "prompt3": "Saya butuh sudut pandang lain",
+    "theraSub": "Ruang yang suportif, kapan saja.",
+    "hiName": "Hai {{name}}, bagaimana perasaan Anda hari ini?",
+    "hi": "Hai, bagaimana perasaan Anda hari ini?",
+    "message": "Kirim pesan ke Thera…",
+    "helpSub": "Jika Anda sedang dalam krisis atau butuh dukungan segera, Anda tidak sendirian.",
+    "viewResources": "Lihat sumber bantuan"
+  },
+  "languagePicker": {
+    "label": "Bahasa: {{language}}"
+  },
+  "unsaved": {
+    "title": "Keluar tanpa menyimpan?",
+    "bodyWith": "Anda akan kehilangan {{what}}. Ini tidak bisa dibatalkan.",
+    "body": "Anda akan kehilangan yang sudah ditulis di sini. Ini tidak bisa dibatalkan.",
+    "keepEditing": "Lanjut mengedit",
+    "discard": "Buang dan keluar"
+  },
+  "evening": {
+    "eyebrow": "Menenangkan diri di malam hari",
+    "doneTitleName": "Sudah cukup yang Anda lakukan hari ini. Selamat malam, {{name}}.",
+    "doneTitle": "Sudah cukup yang Anda lakukan hari ini. Selamat malam.",
+    "doneBody": "Anda boleh meletakkan ponsel sekarang. Besok mulai dari awal lagi.",
+    "title": "Tutup hari dengan lembut",
+    "focusClosure": "Penutup yang tenang seputar area yang Anda pilih, tanpa mengerjakannya lagi malam ini.",
+    "oneIsEnough": "Pilih satu saja. Itu cukup untuk malam ini."
+  },
+  "quoteBand": {
+    "text": "\"Dukungan yang lebih baik bagi klien di antara sesi. Beban pikiran yang lebih ringan bagi terapis.\"",
+    "attr": "Janji Theralink"
+  },
+  "emailAllNotifications": {
+    "saveFailed": "Pengaturan itu tidak dapat disimpan",
+    "label": "Kirim notifikasi saya lewat email",
+    "desc": "Dapatkan email setiap kali ada yang baru di notifikasi Anda."
+  },
+  "chatConcept": {
+    "welcome": "Hai, saya Thera.",
+    "introductionShort": "Saya di sini untuk mendengarkan dan membantu apa pun yang ada di pikiran Anda.",
+    "urgentTitle": "Butuh dukungan mendesak?",
+    "urgentDescription": "Jika Anda sedang dalam krisis atau merasa tidak aman, silakan cari bantuan segera.",
+    "getHelp": "Dapatkan Bantuan Sekarang",
+    "placeholder": "Bagikan apa yang ada di pikiran Anda..."
+  },
+  "addClients": {
+    "byEmail": "Undang lewat email",
+    "shareLink": "Bagikan tautan undangan Anda",
+    "import": "Impor daftar",
+    "title": "Tambah klien",
+    "linkTitle": "Tautan undangan Anda",
+    "linkDesc": "Bagikan tautan atau kode yang menghubungkan seseorang dengan Anda."
+  },
+  "assignmentOutcome": {
+    "completedOn": "Diselesaikan {{date}}",
+    "score": "Skor {{score}} · {{severity}}",
+    "noScore": "Tidak ada jawaban kuesioner yang disimpan sejak ini ditugaskan.",
+    "noNote": "Klien tidak meninggalkan catatan."
+  },
+  "calendarFeedCard": {
+    "addGoogle": "Tambahkan ke Google Calendar",
+    "failed": "Tidak berhasil",
+    "failedDesc": "Tidak ada yang berubah. Silakan coba lagi.",
+    "replaced": "Tautan baru dibuat. Tautan lama sudah tidak berfungsi.",
+    "turnedOff": "Tautan kalender dimatikan.",
+    "addApple": "Tambahkan ke Apple Calendar",
+    "addOutlook": "Tambahkan ke Outlook",
+    "copied": "Tautan kalender disalin",
+    "copyFailed": "Tidak dapat menyalin. Pilih tautannya dan salin secara manual.",
+    "title": "Tautan kalender",
+    "intro": "Lihat sesi Theralink Anda di kalender Google, Apple, atau Outlook, bersama yang lainnya. Sesi ditampilkan sebagai \"Theralink session\" tanpa nama klien.",
+    "loadFailed": "Tautan kalender Anda tidak dapat dimuat saat ini. Buka lagi bagian ini untuk mencoba kembali.",
+    "create": "Buat tautan kalender saya",
+    "linkLabel": "Tautan kalender privat Anda",
+    "copy": "Salin tautan",
+    "howTitle": "Cara menambahkannya",
+    "howGoogle": "Google Calendar: tombol di atas membukanya dengan tautan sudah terisi. Untuk melakukannya secara manual, gunakan komputer di calendar.google.com: Kalender lain, tanda plus, lalu \"Dari URL\". Aplikasi Google Calendar di ponsel tidak bisa menambahkan tautan.",
+    "howApple": "Apple Calendar: File, lalu \"Langganan Kalender Baru\". Tempel tautannya.",
+    "howOutlook": "Outlook: Tambah kalender, lalu \"Berlangganan dari web\". Tempel tautannya.",
+    "delay": "Aplikasi kalender menyegarkan sesuai jadwalnya sendiri, jadi pemesanan baru bisa butuh beberapa jam untuk muncul di sana. Theralink sendiri selalu terkini.",
+    "secret": "Siapa pun yang punya tautan ini bisa melihat waktu sesi Anda, jadi simpan untuk diri sendiri. Jika tidak sengaja tersebar, ganti tautannya.",
+    "replace": "Ganti tautan",
+    "turnOff": "Matikan"
+  },
+  "guide": {
+    "readMore": "Baca panduan Perpustakaan: {{title}}"
+  },
+  "changeFailed": {
+    "body": "Perubahan itu tidak tersimpan. Silakan coba lagi."
+  },
+  "saveFailed": {
+    "title": "Belum tersimpan",
+    "body": "Kata-kata Anda masih ada di sini. Periksa koneksi Anda dan coba lagi."
+  },
+  "loading": "Mohon tunggu...",
+  "journalNewEntry": {
+    "pageTitle": "Entri jurnal baru"
+  },
+  "skipToContent": "Lewati ke konten utama"
 }

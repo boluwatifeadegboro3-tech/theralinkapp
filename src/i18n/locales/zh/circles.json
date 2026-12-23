@@ -73,7 +73,7 @@
     "explainer": "圈子是实时的、由管理员主持的小组会话。经过培训的管理员会开启并引导每一次会面。成为成员后，您将看到加入链接。",
     "riskFlagNotice": "圈子的访问权限暂时受限，请前往<link>获取帮助页面</link>。",
     "couldNotLoadCircles": "我们暂时无法加载圈子，可能是您的网络连接或我们这边出现了小问题。",
-    "noCirclesAvailable": "目前没有可加入的圈子。请稍后再查看。",
+    "noCirclesAvailable": "目前没有开放的圈子。我们会定期开设新圈子，请过阵子再来看看。",
     "tryAgain": "重试",
     "allSessionsFull": "所有场次已满",
     "allCirclesFullNotice": "该主题下的所有圈子目前都已满员。加入等候名单，当有空位或新圈子建立时，我们会通知您。",
@@ -110,7 +110,38 @@
       "inviteDeclinedDesc": "您已从等候名单中移除。",
       "reportSubmittedTitle": "举报已提交",
       "reportSubmittedDesc": "感谢您帮助维护社区安全。"
-    }
+    },
+    "back": "返回",
+    "heroA": "你",
+    "heroB": "并不是一个人。",
+    "heroSub": "小型小组，由受过培训的主持人带领。",
+    "noneJoined": "你还没有加入任何圈子。",
+    "howItWorks": "圈子如何运作",
+    "how": [
+      {
+        "title": "加入圈子",
+        "body": "一个由经历相似的人组成的小组。"
+      },
+      {
+        "title": "实时见面",
+        "body": "每次活动都由主持人开场并引导。"
+      },
+      {
+        "title": "只分享你愿意分享的",
+        "body": "只是倾听，就已经足够。"
+      }
+    ],
+    "yourCircle": "你的圈子",
+    "findACircle": "寻找圈子",
+    "topicFilter": "话题",
+    "allTopics": "全部",
+    "zoneYours": "时间按你所在时区显示。",
+    "zoneOther": "时间为 {{zone}} 时间。",
+    "weekly": "每周一次",
+    "whatYouCover": "你们会聊什么",
+    "youreIn": "你已加入",
+    "tryAnotherTime": "换个时间试试",
+    "reportProblem": "报告问题"
   },
   "communityRulesCard": {
     "title": "社区规则",
@@ -121,7 +152,8 @@
       "禁止拉客、发送垃圾信息或平台外招募。",
       "请遵守会话议程和时间限制。",
       "尊重隐私，请勿分享个人信息。"
-    ]
+    ],
+    "summary": "每位成员都同意遵守的 {{n}} 条规则"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "会话议程：{{title}}",
@@ -140,13 +172,16 @@
     "remainingMinutes": "剩余 {{minutes}} 分钟"
   },
   "myCirclesSection": {
-    "heading": "我的圈子",
+    "heading": "你的圈子",
     "activeMember": "活跃成员",
     "scheduleTBC": "日程待定",
     "dayPlural": "{{day}}",
     "joinSession": "加入会话",
-    "noLinkYet": "暂无链接",
-    "leave": "离开"
+    "noLinkYet": "链接尚未就绪",
+    "leave": "离开",
+    "nextSession": "下次活动：{{when}}",
+    "people_one": "{{count}} 人",
+    "people_other": "{{count}} 人"
   },
   "circleCard": {
     "full": "已满",
@@ -162,13 +197,13 @@
     "selectIssueTypePlaceholder": "选择问题类型",
     "issueHarassment": "骚扰",
     "issueInappropriateContent": "不当内容",
-    "issueCrisisBehavior": "危机行为",
-    "issueRuleViolation": "违反规则",
+    "issueCrisisBehavior": "危机行为 / 涉及自我伤害的言语",
+    "issueRuleViolation": "违反规则或越界",
     "issueOther": "其他",
     "additionalNotesLabel": "补充说明（可选）",
     "additionalNotesPlaceholder": "提供任何补充信息...",
     "submitReport": "提交举报",
-    "onWaitlist": "已加入候补名单",
+    "onWaitlist": "在候补名单中",
     "fullTryAnother": "已满，试试其他场次",
     "joinWaitlist": "加入候补名单",
     "join": "加入",

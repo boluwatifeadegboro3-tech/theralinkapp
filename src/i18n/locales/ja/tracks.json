@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "ガイド付きトラック",
+    "title": "マイプログラム",
     "backToDashboard": "ダッシュボード"
   },
   "list": {
@@ -8,7 +8,33 @@
     "allTracks": "すべてのトラック",
     "progress": "{{percent}}%完了",
     "modules": "{{count}}モジュール",
-    "estimatedTime": "{{minutes}}分"
+    "estimatedTime": "{{minutes}}分",
+    "bug": "問題を報告",
+    "organisation": "組織",
+    "privacySafety": "プライバシーと安全",
+    "helpGroup": "ヘルプ",
+    "therapist": "セラピスト",
+    "help": "ヘルプとサポート",
+    "dark": "ダーク",
+    "system": "自動",
+    "light": "ライト",
+    "large": "大",
+    "small": "小",
+    "normal": "標準",
+    "appearance": "外観と文字の大きさ",
+    "tone": "Theraの話し方",
+    "suggestions": "あなた向けの提案",
+    "privacy": "プライバシーとデータ",
+    "location": "所在地とタイムゾーン",
+    "delete": "アカウントを削除",
+    "subtitle": "Theralinkを自分のやり方に合わせましょう。",
+    "yourApp": "アプリ",
+    "appearanceShort": "外観",
+    "textSize": "文字の大きさ",
+    "yourCare": "あなたのケア",
+    "therapistValue": "つながる・招待する",
+    "organisationValue": "コードで参加",
+    "feedback": "フィードバックを送る"
   },
   "module": {
     "complete": "モジュールを完了する",
@@ -90,8 +116,45 @@
       "self-esteem": "自尊心",
       "boundaries": "境界線",
       "grief": "悲しみ",
-      "healthy-habits": "健康的な習慣"
-    }
+      "healthy-habits": "健康的な習慣",
+      "trauma-informed": "トラウマに配慮したサポート",
+      "loneliness": "孤独",
+      "life-transitions": "人生の変化",
+      "work-and-money": "仕事とお金",
+      "identity-and-meaning": "アイデンティティと生きる意味",
+      "parenting": "子育て",
+      "pressure-and-overload": "プレッシャーと負担",
+      "body-image-and-eating": "ボディイメージと食事",
+      "neurodivergence": "ニューロダイバージェンス",
+      "addiction-and-recovery": "依存と回復"
+    },
+    "themes": {
+      "more": "その他"
+    },
+    "commonQuestions": "よくある質問",
+    "start": "開始",
+    "startHere": "ここから始める",
+    "saved": "保存済み",
+    "tryAgain": "再試行",
+    "pickedTitle": "あなた向け",
+    "pickedChose": "{{label}}を選びました",
+    "pickedSignup": "登録時の内容から",
+    "pickedMoments": "あなたのモーメントから",
+    "pickedReads": "あなた向けの読み物",
+    "pickedWrote": "今週、{{label}}について書きました",
+    "save": "保存",
+    "minRead": "{{count}}分で読めます",
+    "inShort": "要点",
+    "lastReviewed": "最終確認日",
+    "tryThisNow": "今すぐ試す",
+    "couldNotLoad": "この読み物を読み込めませんでした。接続を確認して、もう一度お試しください。",
+    "relatedReads": "関連する読み物",
+    "subtitlePlain": "短い読み物とコース。",
+    "firstWeekKicker": "7日間 · 任意",
+    "weekCourseTitle": "行き詰まりを抜け出す1週間",
+    "weekCourseDescription": "7日間、1日に1つの質問と1つの実践的なステップ。自分のペースで進めてください。",
+    "searching": "検索中…",
+    "startHereReads": "はじめに読むもの"
   },
   "bookmarkButton": {
     "removedToast": "お気に入りから削除しました",
@@ -118,7 +181,10 @@
     "breatheIn": "息を吸って...",
     "hold": "止めて...",
     "breatheOut": "息を吐いて...",
-    "noPressure": "プレッシャーは不要です。いつでも閉じて構いません。"
+    "noPressure": "プレッシャーは不要です。いつでも閉じて構いません。",
+    "finish": "終える",
+    "stepOf": "ステップ{{current}}/{{total}}",
+    "nextStep": "次のステップ"
   },
   "lessonCard": {
     "audioIssueTitle": "音声再生の問題",
@@ -131,7 +197,8 @@
     "ariaPlayAudio": "このレッスンの音声を再生",
     "exerciseLabel": "エクササイズ",
     "purposeLabel": "目的：{{purpose}}",
-    "instructionsLabel": "手順"
+    "instructionsLabel": "手順",
+    "optionalPractice": "任意の練習"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -159,7 +226,8 @@
     "listen": "聞く",
     "ttsWhyThisHappens": "なぜこれが起きるのか。",
     "ttsWhatToDo": "どうすればいいか。",
-    "ttsLowEnergyPrefix": "今日がつらく感じるときも、これは十分に意味があります：{{option}}"
+    "ttsLowEnergyPrefix": "今日がつらく感じるときも、これは十分に意味があります：{{option}}",
+    "references": "参考文献と関連資料"
   },
   "moduleFeedback": {
     "question": "今日、これは役に立ちましたか？",
@@ -174,7 +242,9 @@
     "trackLessonProgress": "{{trackName}} · レッスン{{current}}/{{total}}",
     "practiceWithGuidance": "ガイド付き練習（2分）",
     "completed": "完了",
-    "markAsComplete": "完了にする"
+    "markAsComplete": "完了にする",
+    "completeAndContinue": "モジュールを完了して次へ",
+    "finishLessonsFirst": "このモジュールを完了するには、すべてのレッスンを読んでください。"
   },
   "outcomeStatement": {
     "position": {

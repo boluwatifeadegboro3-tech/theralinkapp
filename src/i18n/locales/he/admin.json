@@ -329,7 +329,8 @@
     "brand": "Theralink",
     "roleLabel": "ניהול",
     "dashboard": "לוח הבקרה",
-    "refreshAriaLabel": "רענון"
+    "refreshAriaLabel": "רענון",
+    "back": "חזרה"
   },
   "statsGrid": {
     "totalUsers": "סך המשתמשים",
@@ -361,7 +362,13 @@
     "activeFlag": "סימון פעיל",
     "user": "משתמש/ת",
     "resolve": "טיפול",
-    "noFlags": "לא נמצאו סימוני סיכון."
+    "noFlags": "לא נמצאו סימוני סיכון.",
+    "countsOnlyDescription": "ספירות בלבד. אף אדם לא מנטר את Theralink, ולכן סימונים בודדים לא מוצגים כאן. מטפל/ת שמחובר/ת רואה את הסימונים של הלקוחות שלו/ה.",
+    "last7Days": "7 הימים האחרונים",
+    "last30Days": "30 הימים האחרונים",
+    "bySourceCaption": "סימונים ב-30 הימים האחרונים לפי המקור שלהם",
+    "source": "מקור",
+    "count": "כמות"
   },
   "userCard": {
     "noNickname": "ללא כינוי",
@@ -423,7 +430,9 @@
     "caseloadActiveClients": "לקוחות פעילים",
     "caseloadOpenRiskFlags": "סימוני סיכון פתוחים",
     "caseloadQuiet7d": "שקטים 7+ ימים",
-    "caseloadQuiet14d": "שקטים 14+ ימים"
+    "caseloadQuiet14d": "שקטים 14+ ימים",
+    "strikeCount_two": "{{count}} אזהרות",
+    "toastUserSuspended_two": "המשתמש הושעה למשך {{count}} ימים"
   },
   "applicationFullDetail": {
     "preparingLinks": "מכין קישורים מאובטחים…",
@@ -477,7 +486,8 @@
     "toastPromoted": "קודם/ה",
     "toastPromotedDescription": "החבר/ה הועברו למעגל הפעיל.",
     "toastRemoveFailed": "לא ניתן היה להסיר",
-    "toastRemoved": "הוסר/ה מרשימת ההמתנה"
+    "toastRemoved": "הוסר/ה מרשימת ההמתנה",
+    "seatsAvailable_two": "{{count}} מקומות פנויים. קידום מעביר אותם ישר פנימה."
   },
   "demographicInsightsTab": {
     "range7": "7 הימים האחרונים",
@@ -535,7 +545,15 @@
     "heading": "משוב משתמשים ({{count}})",
     "noFeedback": "עדיין לא התקבל משוב.",
     "from": "מאת: {{email}}",
-    "page": "דף: {{url}}"
+    "page": "דף: {{url}}",
+    "typeHelpfulness": "מידת התועלת",
+    "typeProgramme": "משוב על תוכניות",
+    "typeTool": "משוב על כלים",
+    "typeNote": "הערה לשיפור",
+    "typeMoment": "משוב על Moments",
+    "typeCheckin": "משוב על צ'ק-אין",
+    "typeFocus": "משוב על פעולות",
+    "typeWeekly": "משוב שבועי"
   },
   "funnelAnalyticsDashboard": {
     "retry": "ניסיון חוזר",
@@ -556,7 +574,8 @@
     "outOf100Finished": "מכל 100, כמה סיימו",
     "stepByStep": "נשירה שלב אחר שלב",
     "activityHeading": "פעילות יום אחר יום",
-    "activityDescription": "כמה פעולות הרשמה התרחשו בכל יום בחלון הזמן הזה."
+    "activityDescription": "כמה פעולות הרשמה התרחשו בכל יום בחלון הזמן הזה.",
+    "conversionInsight_two": "{{completed}} מתוך {{total}} אנשים שהתחילו להירשם אכן סיימו. אלה {{pct}} מכל 100."
   },
   "profileChangesTab": {
     "emptyValue": "—",
@@ -588,7 +607,8 @@
       "treatmentPhilosophy": "פילוסופיה טיפולית",
       "culturalExpertise": "מומחיות תרבותית",
       "publicAvailability": "זמינות ציבורית"
-    }
+    },
+    "changesPending_two": "{{count}} שינויים ממתינים"
   },
   "analyticsDashboard": {
     "retry": "ניסיון חוזר",
@@ -635,7 +655,8 @@
     "trendDown": "ירידה של",
     "trendFlat": "ללא שינוי,",
     "totalPeople": "סך האנשים ב-Theralink",
-    "newThisWeek": "{{count}} חדשים השבוע"
+    "newThisWeek": "{{count}} חדשים השבוע",
+    "insight_two": "{{count}} אנשים נרשמו השבוע. זו {{trend}} של {{percent}}% לעומת השבוע הקודם."
   },
   "engagementMetrics": {
     "chartLabelCheckIns": "צ'ק-אינים",
@@ -648,7 +669,8 @@
     "activeToday": "פעילים היום",
     "activeThisWeek": "פעילים השבוע",
     "vsLastWeek": "לעומת השבוע שעבר",
-    "averageCheckIns": "בממוצע, כל אדם מבצע {{avg}} צ'ק-אינים."
+    "averageCheckIns": "בממוצע, כל אדם מבצע {{avg}} צ'ק-אינים.",
+    "insight_two": "{{count}} אנשים השתמשו ב-Theralink היום, {{weekly}} השבוע. בצ'ק-אינים יש {{trend}} של {{percent}}% לעומת השבוע שעבר."
   },
   "riskFlagTrends": {
     "chartLabelFlags": "סימונים",
@@ -658,7 +680,8 @@
     "title": "אנשים שאולי זקוקים לתמיכה נוספת",
     "stillOpen": "עדיין פתוחים",
     "raisedThisWeek": "הועלו השבוע",
-    "handled": "טופלו"
+    "handled": "טופלו",
+    "unresolvedInsight_two": "{{count}} סימוני בטיחות דורשים תשומת לב. {{resolved}} מתוך {{total}} שעלו השבוע טופלו."
   },
   "trackPopularityChart": {
     "chartLabelEnrollments": "הרשמות",
@@ -682,7 +705,9 @@
     "noData": "אין נתונים",
     "total": "סך הכול",
     "topCircles": "המעגלים המובילים",
-    "noCirclesYet": "עדיין אין מעגלים"
+    "noCirclesYet": "עדיין אין מעגלים",
+    "insightActivePart_two": "{{active}} מתוך {{total}} אנשים נמצאים במעגל פעיל.",
+    "insightWaitlistPart_two": "{{waitlist}} עדיין ממתינים למקום."
   },
   "founderCopilot": {
     "todaysBriefing": "התדריך של היום",
@@ -1060,7 +1085,9 @@
     "askTheApplicant": "שאלו את המגיש/ה",
     "suggestionOnly": "זו המלצה בלבד. ההחלטה הסופית היא שלכם.",
     "stillMissing_one": "עדיין חסר {{count}} פריט חובה, ולכן העוזר ימליץ על שינויים ולא על אישור.",
-    "stillMissing_other": "עדיין חסרים {{count}} פריטי חובה, ולכן העוזר ימליץ על שינויים ולא על אישור."
+    "stillMissing_other": "עדיין חסרים {{count}} פריטי חובה, ולכן העוזר ימליץ על שינויים ולא על אישור.",
+    "missingRequired_two": "חסרים {{count}} פריטי חובה. האישור נשאר כבוי עד שיתווספו.",
+    "stillMissing_two": "עדיין חסרים {{count}} פריטי חובה, ולכן העוזר יציע שינויים ולא אישור."
   },
   "intakePipelineCard": {
     "title": "צינור קליטת לקוחות",
@@ -1073,7 +1100,8 @@
     "requestsPending": "בקשות ממתינות",
     "oldestWaiting_one": "הוותיקה ממתינה {{count}} יום",
     "oldestWaiting_other": "הוותיקה ממתינה {{count}} ימים",
-    "acceptedSoFar": "{{count}} התקבלו עד כה"
+    "acceptedSoFar": "{{count}} התקבלו עד כה",
+    "oldestWaiting_two": "ההמתנה הארוכה ביותר: {{count}} ימים"
   },
   "marketplaceTab": {
     "title": "רישומים ב'מצאו מטפל/ת'",
@@ -1099,7 +1127,46 @@
     "intake": "צינור קליטת לקוחות",
     "nav": {
       "profileChanges": "שינויי פרופיל",
-      "supportTickets": "קריאות תמיכה"
-    }
+      "supportTickets": "קריאות תמיכה",
+      "today": "היום",
+      "overview": "סקירה",
+      "growth": "צמיחה",
+      "funnel": "משפך ההרשמה",
+      "whoUses": "מי משתמש בזה",
+      "people": "אנשים",
+      "users": "משתמשים",
+      "applications": "בקשות הצטרפות",
+      "verifications": "אימותים",
+      "pilot": "גישת פיילוט",
+      "waitlist": "רשימת המתנה",
+      "earlyAccess": "גישה מוקדמת",
+      "safety": "בטיחות ותמיכה",
+      "riskFlags": "סימוני סיכון",
+      "feedback": "משוב",
+      "errors": "שגיאות",
+      "moderators": "מנחים",
+      "content": "תוכן",
+      "circles": "מעגלים",
+      "tracks": "מסלולים",
+      "agendas": "סדרי יום",
+      "listings": "רישומים",
+      "system": "מערכת",
+      "featureSwitches": "מתגי תכונות",
+      "access": "גישה והזמנות",
+      "settings": "תוכן והגדרות"
+    },
+    "menuLabel": "אזורי ניהול",
+    "todayTitle": "היום",
+    "needsYou": "מחכה לכם",
+    "comingBack": "אנשים חוזרים?",
+    "needs": {
+      "applications": "בקשות לבדיקה",
+      "verification": "רישיונות לאימות",
+      "supportTickets": "קריאות תמיכה פתוחות",
+      "flags": "סימוני סיכון פתוחים",
+      "errors": "שגיאות חדשות היום",
+      "feedback": "משוב השבוע"
+    },
+    "allTime": "סיכומים מתחילת הדרך"
   }
 }

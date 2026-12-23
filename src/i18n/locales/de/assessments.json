@@ -52,7 +52,10 @@
     "yourResponses": "Deine Antworten",
     "notAvailable": "N/V",
     "disclaimerLabel": "Haftungsausschluss:",
-    "disclaimerText": "Dieses Screening-Instrument ist kein diagnostisches Instrument. Ergebnisse sollten mit einer qualifizierten medizinischen Fachkraft für eine ordnungsgemäße Bewertung und Behandlungsempfehlungen besprochen werden."
+    "disclaimerText": "Dieses Screening-Instrument ist kein diagnostisches Instrument. Ergebnisse sollten mit einer qualifizierten medizinischen Fachkraft für eine ordnungsgemäße Bewertung und Behandlungsempfehlungen besprochen werden.",
+    "selfHarmTitle": "Sie haben uns gesagt, dass Sie daran gedacht haben, sich selbst zu verletzen",
+    "selfHarmBody": "Danke für Ihre Ehrlichkeit. Sie verdienen dabei Unterstützung, was auch immer Ihr Ergebnis sagt. Bitte sprechen Sie noch heute mit jemandem. Wenn Sie diesen Gedanken folgen könnten, rufen Sie jetzt den Notdienst.",
+    "selfHarmPlan": "Krisenhilfe und meinen Sicherheitsplan öffnen"
   },
   "reminder": {
     "title": "Bewertungserinnerung",
@@ -133,7 +136,12 @@
       "gad7": "Generalized Anxiety Disorder-7. Validiertes Maß für den Schweregrad von Angst",
       "who5": "WHO-Wohlbefindensindex. Positives psychisches Wohlbefinden",
       "dass21": "DASS-21. Drei validierte Unterskalen in einem umfassenden Assessment"
-    }
+    },
+    "back": "Zurück",
+    "titlePlain": "Kurzchecks",
+    "introPlain2": "Ein paar Fragen, um zu sehen, wie es Ihnen geht.",
+    "pastResults": "Frühere Ergebnisse",
+    "lastResult": "Zuletzt: {{result}}"
   },
   "clinicalInfo": {
     "phq9": {

@@ -64,7 +64,7 @@
     "explainer": "Piirit ovat suoria, valvojan johtamia ryhmäistuntoja. Koulutettu valvoja aloittaa ja ohjaa kutakin tapaamista. Näet liittymislinkin, kun olet jäsen.",
     "riskFlagNotice": "Pääsy piireihin on tilapäisesti rajoitettu. Käy <link>Hae apua -sivulla</link>.",
     "couldNotLoadCircles": "Piirejä ei voitu ladata juuri nyt. Yhteydessäsi tai palvelussamme saattoi olla tilapäinen häiriö.",
-    "noCirclesAvailable": "Tällä hetkellä ei ole piirejä, joihin voisi liittyä. Tarkista tilanne pian uudelleen.",
+    "noCirclesAvailable": "Yhtään piiriä ei ole juuri nyt avoinna. Uusia avataan säännöllisesti, joten katso pian uudelleen.",
     "tryAgain": "Yritä uudelleen",
     "allSessionsFull": "Kaikki istunnot täynnä",
     "allCirclesFullNotice": "Kaikki tämän aiheen piirit ovat täynnä juuri nyt. Liity jonotuslistalle saadaksesi ilmoituksen, kun paikka avautuu tai uusi piiri perustetaan.",
@@ -101,7 +101,38 @@
       "inviteDeclinedDesc": "Sinut on poistettu jonotuslistalta.",
       "reportSubmittedTitle": "Ilmoitus lähetetty",
       "reportSubmittedDesc": "Kiitos, että autat pitämään yhteisömme turvallisena."
-    }
+    },
+    "back": "Takaisin",
+    "heroA": "Et ole",
+    "heroB": "ainoa.",
+    "heroSub": "Pieniä ryhmiä, joita ohjaa koulutettu moderaattori.",
+    "noneJoined": "Et ole vielä liittynyt piiriin.",
+    "howItWorks": "Näin piirit toimivat",
+    "how": [
+      {
+        "title": "Liity piiriin",
+        "body": "Pieni ryhmä, jolla on samankaltaisia kokemuksia."
+      },
+      {
+        "title": "Tavatkaa livenä",
+        "body": "Moderaattori aloittaa ja ohjaa jokaisen istunnon."
+      },
+      {
+        "title": "Jaa vain se, mitä haluat",
+        "body": "Kuunteleminen riittää aina."
+      }
+    ],
+    "yourCircle": "Oma piirisi",
+    "findACircle": "Etsi piiri",
+    "topicFilter": "Aiheet",
+    "allTopics": "Kaikki",
+    "zoneYours": "Ajat ovat omalla aikavyöhykkeelläsi.",
+    "zoneOther": "Ajat ovat vyöhykkeen {{zone}} aikaa.",
+    "weekly": "Kokoontuu joka viikko",
+    "whatYouCover": "Käsiteltävät aiheet",
+    "youreIn": "Olet mukana",
+    "tryAnotherTime": "Kokeile toista aikaa",
+    "reportProblem": "Ilmoita ongelmasta"
   },
   "days": {
     "sunday": "Sunnuntai",
@@ -121,7 +152,8 @@
       "Ei tyrkyttämistä, roskapostia tai alustan ulkopuolelle rekrytointia.",
       "Noudata istuntojen asialistoja ja aikarajoja.",
       "Kunnioita yksityisyyttä. älä jaa henkilökohtaisia tietoja."
-    ]
+    ],
+    "summary": "{{n}} sääntöä, jotka jokainen jäsen hyväksyy"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Istunnon asialista: {{title}}",
@@ -153,9 +185,9 @@
     "selectIssueTypePlaceholder": "Valitse ongelman tyyppi",
     "issueHarassment": "Häirintä",
     "issueInappropriateContent": "Sopimaton sisältö",
-    "issueCrisisBehavior": "Kriisikäyttäytyminen / itsensä vahingoittamiseen viittaava kielenkäyttö",
+    "issueCrisisBehavior": "Kriisikäyttäytyminen / itsensä vahingoittamiseen viittaava puhe",
     "issueMedicalAdvice": "Turvattomia tai epäpäteviä lääketieteellisiä neuvoja",
-    "issueRuleViolation": "Sääntö- tai rajarikkomus",
+    "issueRuleViolation": "Sääntöjen tai rajojen rikkominen",
     "issueSpam": "Roskaposti",
     "issueOther": "Muu",
     "additionalNotesLabel": "Lisätiedot (valinnainen)",
@@ -167,12 +199,15 @@
     "join": "Liity"
   },
   "myCirclesSection": {
-    "heading": "Oma piirini",
+    "heading": "Oma piirisi",
     "activeMember": "Aktiivinen jäsen",
     "scheduleTBC": "Aikataulu avoinna",
     "dayPlural": "{{day}}isin",
     "joinSession": "Liity istuntoon",
-    "noLinkYet": "Ei linkkiä vielä",
-    "leave": "Poistu"
+    "noLinkYet": "Linkki ei ole vielä valmis",
+    "leave": "Poistu",
+    "nextSession": "Seuraava istunto: {{when}}",
+    "people_one": "{{count}} henkilö",
+    "people_other": "{{count}} henkilöä"
   }
 }

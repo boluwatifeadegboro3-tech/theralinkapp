@@ -79,7 +79,7 @@
   "cognitive.shareWithAI": "與AI分享",
   "cognitive.skipStep": "跳過此步驟",
   "cognitive.justForYou": "這隻屬於你自己。它能幫助你的大腦放下。",
-  "spiraling.button": "我在情緒漩渦中",
+  "spiraling.button": "我的思緒失控打轉",
   "dump.writeDown": "把發生的事情寫下來。",
   "dump.getItOut": "把它從腦海中傾訴出來。可以只留給自己，也可以與Thera分享，一起談談。",
   "dump.contained": "Contained",
@@ -356,23 +356,23 @@
       "stages": [
         {
           "title": "Slow Body",
-          "instruction": "Place both hands under cold water or hold something cold. Focus on the temperature against your skin."
+          "instruction": "把雙手放在冷水下，或握住冰涼的東西。專注感受皮膚上的溫度。"
         },
         {
           "title": "Name Emotion",
-          "instruction": "Say to yourself: \"I am having a panic attack. It will pass. My body is safe.\""
+          "instruction": "對自己說：「我正在恐慌發作。它會過去。我的身體是安全的。」"
         },
         {
-          "title": "Cognitive Reframe",
-          "instruction": "5-4-3-2-1: Name 5 things you see, 4 you hear, 3 you can touch, 2 you smell, 1 you taste."
+          "title": "認知重塑",
+          "instruction": "5-4-3-2-1：說出 5 樣你看到的東西、4 樣你聽到的、3 樣你能觸摸的、2 樣你聞到的、1 樣你嚐到的。"
         },
         {
-          "title": "Immediate Action",
-          "instruction": "Drink a glass of cold water slowly. Feel each sip."
+          "title": "立即行動",
+          "instruction": "慢慢喝一杯冷水，感受每一口。"
         },
         {
           "title": "Follow-Up",
-          "instruction": "You made it through. Your body is calming down. Schedule a check in for later."
+          "instruction": "你撐過來了。你的身體正在平靜下來。安排稍後做一次簽到。"
         }
       ]
     },
@@ -381,23 +381,23 @@
       "stages": [
         {
           "title": "Slow Body",
-          "instruction": "Place one hand on your chest. Breathe slowly. Feel your heartbeat settling."
+          "instruction": "把一隻手放在胸口。慢慢呼吸。感受心跳逐漸平穩。"
         },
         {
           "title": "Name Emotion",
-          "instruction": "What story is your mind telling you? Name it: \"The story I'm telling myself is...\""
+          "instruction": "你的腦袋正在告訴你什麼故事？說出來：「我告訴自己的故事是……」"
         },
         {
-          "title": "Cognitive Reframe",
-          "instruction": "What would a friend say about this situation? Is there another way to read what happened?"
+          "title": "認知重塑",
+          "instruction": "朋友會怎麼看這個情況？對發生的事，有沒有另一種解讀？"
         },
         {
-          "title": "Immediate Action",
-          "instruction": "Write one sentence about what you actually know vs. what you're assuming."
+          "title": "立即行動",
+          "instruction": "寫一句話，分清你實際知道的和你在猜測的。"
         },
         {
           "title": "Follow-Up",
-          "instruction": "You separated fact from fear. That takes courage. Check in with yourself later."
+          "instruction": "你把事實和恐懼分開了。這需要勇氣。稍後再關心一下自己。"
         }
       ]
     },
@@ -406,23 +406,23 @@
       "stages": [
         {
           "title": "Slow Body",
-          "instruction": "Drop your shoulders away from your ears. Unclench your jaw. Relax your hands."
+          "instruction": "讓肩膀下沉，遠離耳朵。鬆開下顎。放鬆雙手。"
         },
         {
           "title": "Name Emotion",
           "instruction": "What specifically is overwhelming you? Name just one thing. not everything."
         },
         {
-          "title": "Cognitive Reframe",
-          "instruction": "What is in your control right now? What is not? Let go of what isn't."
+          "title": "認知重塑",
+          "instruction": "此刻什麼在你的掌控中？什麼不在？放下掌控不了的。"
         },
         {
-          "title": "Immediate Action",
-          "instruction": "Choose the smallest possible next step. Just one. Write it down or say it aloud."
+          "title": "立即行動",
+          "instruction": "選一個最小的下一步。只要一個。寫下來或大聲說出來。"
         },
         {
           "title": "Follow-Up",
-          "instruction": "You don't have to solve it all. One step is enough. Check in later."
+          "instruction": "你不必一次解決所有事。一步就夠了。稍後再關心一下自己。"
         }
       ]
     },
@@ -431,23 +431,23 @@
       "stages": [
         {
           "title": "Slow Body",
-          "instruction": "You are here. You are breathing. Place both feet flat on the floor and feel the ground."
+          "instruction": "你在這裡。你正在呼吸。雙腳平放在地上，感受地面。"
         },
         {
           "title": "Name Emotion",
-          "instruction": "What you're feeling is real and it matters. You don't have to face this alone."
+          "instruction": "你的感受是真實的，也很重要。你不必獨自面對。"
         },
         {
-          "title": "Cognitive Reframe",
-          "instruction": "This moment of pain is not permanent. You have survived hard moments before."
+          "title": "認知重塑",
+          "instruction": "這一刻的痛苦不會永遠持續。你以前也撐過艱難的時刻。"
         },
         {
-          "title": "Immediate Action",
+          "title": "立即行動",
           "instruction": "Please reach out now. call Samaritans (116 123), text SHOUT to 85258, or call 999."
         },
         {
           "title": "Follow-Up",
-          "instruction": "You matter. Reaching out is strength, not weakness."
+          "instruction": "你很重要。向外求助是力量，不是軟弱。"
         }
       ]
     },
@@ -456,23 +456,23 @@
       "stages": [
         {
           "title": "Slow Body",
-          "instruction": "Close your eyes. Take three slow breaths. Feel the weight of your body in the chair."
+          "instruction": "閉上眼睛。慢慢呼吸三次。感受身體在椅子上的重量。"
         },
         {
           "title": "Name Emotion",
-          "instruction": "Notice the thought loop. Label it: \"I'm having the thought that...\" Don't fight it."
+          "instruction": "留意那個念頭迴圈。幫它貼上標籤：「我現在有個念頭是……」不要和它對抗。"
         },
         {
-          "title": "Cognitive Reframe",
-          "instruction": "Imagine placing each thought on a leaf floating down a stream. Watch them drift away."
+          "title": "認知重塑",
+          "instruction": "想像把每個念頭放在一片順著溪流漂走的葉子上。看著它們飄遠。"
         },
         {
-          "title": "Immediate Action",
+          "title": "立即行動",
           "instruction": "Set a 10-minute timer. Give yourself permission to think about it later. not now."
         },
         {
           "title": "Follow-Up",
-          "instruction": "You broke the loop. That's powerful. Check in with yourself in a couple of hours."
+          "instruction": "你打破了迴圈。這很有力量。幾個小時後再關心一下自己。"
         }
       ]
     },
@@ -481,23 +481,23 @@
       "stages": [
         {
           "title": "Slow Body",
-          "instruction": "Wrap your arms around yourself gently. This is called a \"self-hold.\" Breathe."
+          "instruction": "用雙臂輕輕環抱自己。這叫做「自我擁抱」。呼吸。"
         },
         {
           "title": "Name Emotion",
-          "instruction": "Whose voice is shaming you? Is it yours, or someone else's? Name it."
+          "instruction": "是誰的聲音在讓你感到羞愧？是你自己的，還是別人的？把它說出來。"
         },
         {
-          "title": "Cognitive Reframe",
-          "instruction": "Would you say this to someone you love? Speak to yourself the way you'd speak to them."
+          "title": "認知重塑",
+          "instruction": "你會對你愛的人說這種話嗎？用你對那個人說話的方式對自己說話。"
         },
         {
-          "title": "Immediate Action",
+          "title": "立即行動",
           "instruction": "Write one thing you did well today. however small. Own it."
         },
         {
           "title": "Follow-Up",
-          "instruction": "Shame loses power when you name it. You just did something brave."
+          "instruction": "當你把羞愧說出來，它就失去力量。你剛剛做了一件勇敢的事。"
         }
       ]
     },
@@ -506,23 +506,23 @@
       "stages": [
         {
           "title": "Slow Body",
-          "instruction": "Tense every muscle in your body for 5 seconds. Then release completely. Repeat twice."
+          "instruction": "繃緊全身每一塊肌肉 5 秒鐘，然後完全放鬆。再重複兩次。"
         },
         {
           "title": "Name Emotion",
-          "instruction": "What's underneath the anger? Hurt? Fear? Frustration? Name what's really there."
+          "instruction": "憤怒底下藏著什麼？受傷？害怕？挫折？說出真正在那裡的感受。"
         },
         {
-          "title": "Cognitive Reframe",
-          "instruction": "Count backwards from 10. With each number, imagine the intensity dropping by 10%."
+          "title": "認知重塑",
+          "instruction": "從 10 倒數。每數一個數字，想像強度降低 10%。"
         },
         {
-          "title": "Immediate Action",
+          "title": "立即行動",
           "instruction": "Move your body. walk, stretch, or shake your hands out. Release the energy physically."
         },
         {
           "title": "Follow-Up",
-          "instruction": "You chose to pause instead of react. That's real strength. Check in later."
+          "instruction": "你選擇先暫停，而不是立刻反應。這是真正的力量。稍後再關心一下自己。"
         }
       ]
     },
@@ -531,23 +531,23 @@
       "stages": [
         {
           "title": "Slow Body",
-          "instruction": "Place a hand on your heart. Feel its warmth. You are here, and you matter."
+          "instruction": "把一隻手放在心口。感受它的溫暖。你在這裡，而且你很重要。"
         },
         {
           "title": "Name Emotion",
-          "instruction": "Say it: \"I feel lonely right now.\" Naming it takes away some of its power."
+          "instruction": "說出來：「我現在覺得很孤單。」把它說出口，能削弱它的一些力量。"
         },
         {
-          "title": "Cognitive Reframe",
-          "instruction": "Loneliness is a feeling, not a fact. Think of one person who would be glad to hear from you."
+          "title": "認知重塑",
+          "instruction": "孤單是一種感受，不是事實。想一個會很高興收到你消息的人。"
         },
         {
-          "title": "Immediate Action",
+          "title": "立即行動",
           "instruction": "Send a simple message to someone. even just \"Hey, thinking of you.\" Connection starts small."
         },
         {
           "title": "Follow-Up",
-          "instruction": "You reached out. That takes courage. Check in with yourself later."
+          "instruction": "你主動聯繫了。這需要勇氣。稍後再關心一下自己。"
         }
       ]
     },
@@ -556,23 +556,23 @@
       "stages": [
         {
           "title": "Slow Body",
-          "instruction": "Let your body be still. Place both hands on your lap. There is no rush here."
+          "instruction": "讓身體靜下來。雙手放在大腿上。這裡一點都不用急。"
         },
         {
           "title": "Name Emotion",
           "instruction": "What are you grieving right now? Name it gently. a person, a time, a version of yourself."
         },
         {
-          "title": "Cognitive Reframe",
-          "instruction": "Grief is love with nowhere to go. It means something mattered deeply to you."
+          "title": "認知重塑",
+          "instruction": "悲傷是無處安放的愛。它代表某件事對你意義深重。"
         },
         {
-          "title": "Immediate Action",
+          "title": "立即行動",
           "instruction": "Do one gentle thing for yourself right now. a warm drink, a blanket, a moment of stillness."
         },
         {
           "title": "Follow-Up",
-          "instruction": "You honoured what you feel. That is enough for now. Be gentle with yourself today."
+          "instruction": "你尊重了自己的感受。現在這樣就夠了。今天對自己溫柔一點。"
         }
       ]
     },
@@ -581,23 +581,23 @@
       "stages": [
         {
           "title": "Slow Body",
-          "instruction": "Place your feet flat on the ground. Feel the solidity beneath you. Your body is here, right now."
+          "instruction": "雙腳平放在地上。感受腳下的踏實。你的身體就在這裡，就在此刻。"
         },
         {
           "title": "Name Emotion",
-          "instruction": "What symptom or fear is your mind fixating on? Name the worry, not the diagnosis."
+          "instruction": "你的腦海一直盯著哪個症狀或恐懼？說出那個擔心，而不是診斷。"
         },
         {
-          "title": "Cognitive Reframe",
-          "instruction": "Anxiety amplifies sensation. Ask: \"What do I actually know right now vs. what am I imagining?\""
+          "title": "認知重塑",
+          "instruction": "焦慮會放大身體的感覺。問自己：「我現在實際知道什麼？又是在想像什麼？」"
         },
         {
-          "title": "Immediate Action",
-          "instruction": "Write down one fact about your health that is true right now. Ground yourself in what is real."
+          "title": "立即行動",
+          "instruction": "寫下一個此刻關於你健康狀況的事實。讓自己穩穩扎根在真實的事物上。"
         },
         {
           "title": "Follow-Up",
-          "instruction": "You separated fear from fact. That clarity is powerful. Check in later."
+          "instruction": "你把恐懼和事實分開了。這份清明很有力量。稍後再關心一下自己。"
         }
       ]
     },
@@ -606,23 +606,23 @@
       "stages": [
         {
           "title": "Slow Body",
-          "instruction": "Unclench your hands. Drop your shoulders. Take three slow breaths. Money stress lives in the body too."
+          "instruction": "鬆開雙手。放下肩膀。慢慢呼吸三次。金錢壓力也會停留在身體裡。"
         },
         {
           "title": "Name Emotion",
           "instruction": "What exactly is the fear? Name the specific worry. not \"everything,\" just one thing."
         },
         {
-          "title": "Cognitive Reframe",
-          "instruction": "What is in your control today? What is not? Focus only on what you can influence right now."
+          "title": "認知重塑",
+          "instruction": "今天什麼在你的掌控中？什麼不在？只專注在你此刻能影響的事。"
         },
         {
-          "title": "Immediate Action",
+          "title": "立即行動",
           "instruction": "Identify the smallest next step. check a balance, make one call, write one number down."
         },
         {
           "title": "Follow-Up",
-          "instruction": "You faced it instead of avoiding it. That's real progress. One step at a time."
+          "instruction": "你選擇面對，而不是逃避。這是實實在在的進步。一步一步來。"
         }
       ]
     },
@@ -635,19 +635,19 @@
         },
         {
           "title": "Name Emotion",
-          "instruction": "What are you feeling right now? Try to name it in one word. There's no wrong answer."
+          "instruction": "你現在感覺如何？試著用一個詞說出來。沒有錯誤的答案。"
         },
         {
-          "title": "Cognitive Reframe",
-          "instruction": "This feeling is temporary. What would you tell a close friend going through the same thing?"
+          "title": "認知重塑",
+          "instruction": "這種感受是暫時的。如果好朋友正經歷同樣的事，你會對對方說什麼？"
         },
         {
-          "title": "Immediate Action",
+          "title": "立即行動",
           "instruction": "Choose one small thing you can do right now to care for yourself. move, drink water, step outside."
         },
         {
           "title": "Follow-Up",
-          "instruction": "You paused and chose yourself. That matters. Check in with yourself in a couple of hours."
+          "instruction": "你停下來，選擇照顧自己。這很重要。幾個小時後再關心一下自己。"
         }
       ]
     }

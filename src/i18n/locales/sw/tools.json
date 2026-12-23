@@ -20,22 +20,22 @@
         "tools": {
           "thought-challenge": {
             "title": "Mchunguzi wa mawazo",
-            "description": "Tambua na urekebishe mifumo ya mawazo hasi",
+            "description": "Tambua fikra isiyosaidia na upate iliyo ya haki zaidi",
             "time": "dakika 3-5"
           },
           "belief-examination": {
             "title": "Uchunguzi wa imani",
-            "description": "Pinga ukosoaji mkali wa ndani na imani za msingi",
+            "description": "Ijibu sauti kali ya ndani kwa upole zaidi",
             "time": "dakika 5"
           },
           "worry-tree": {
             "title": "Mti wa wasiwasi",
-            "description": "Amua kama wasiwasi unaweza kutekelezwa au unahitaji kuachwa",
+            "description": "Amua kama utashughulikia wasiwasi au utauachilia",
             "time": "dakika 3"
           },
           "exposure-ladder": {
             "title": "Ngazi ya kukabiliana",
-            "description": "Kabiliana na hofu hatua kwa hatua na ufuatiliaji",
+            "description": "Kabili hofu kwa hatua ndogo na salama",
             "time": "dakika 10"
           },
           "leaves-stream": {
@@ -47,6 +47,76 @@
             "title": "Kurekebisha kukataliwa",
             "description": "Tenganisha kilichotokea na hadithi unayojiambia",
             "time": "dakika 5"
+          },
+          "park-the-worry": {
+            "title": "Weka wasiwasi kando",
+            "description": "Uandike na uchague wakati wa kuurudia",
+            "time": "Dakika 3"
+          },
+          "test-a-worry": {
+            "title": "Jaribu wasiwasi",
+            "description": "Geuza wasiwasi kuwa jaribio dogo na uone kinachotokea",
+            "time": "Dakika 6"
+          },
+          "ride-out-a-compulsion": {
+            "time": "Dakika 6",
+            "title": "Vumilia msukumo wa kurudia hadi upite",
+            "description": "Chelewesha au acha msukumo wa kurudia na uone kinachotokea"
+          },
+          "performance-prep": {
+            "time": "Dakika 6",
+            "title": "Maandalizi ya kufanya mbele ya watu",
+            "description": "Jiandae kwa wasilisho, usaili au mtihani"
+          },
+          "looking-back": {
+            "time": "Dakika 6",
+            "title": "Kutazama nyuma kwa macho mapya",
+            "description": "Ona zamani yako kwa unachokijua sasa"
+          },
+          "identity-reflection": {
+            "time": "Dakika 6",
+            "title": "Mimi ni nani, kwa kasi yangu",
+            "description": "Chunguza wewe ni nani, bila tarehe ya mwisho"
+          },
+          "faith-values": {
+            "time": "Dakika 6",
+            "title": "Imani na maadili",
+            "description": "Shaka, maswali na kilicho bado muhimu"
+          },
+          "living-with-illness": {
+            "time": "Dakika 6",
+            "title": "Kuishi pamoja na ugonjwa",
+            "description": "Shikilia kilicho muhimu"
+          },
+          "comparison-check": {
+            "title": "Ukaguzi wa kujilinganisha",
+            "description": "Mtu mwingine anapoonekana kukutangulia",
+            "time": "Dakika 4"
+          },
+          "rejection-check": {
+            "time": "Dakika 4",
+            "title": "Je, walinikataa kweli?",
+            "description": "Kagua ukweli kukataliwa kunapouma sana"
+          },
+          "panic-record": {
+            "title": "Rekodi ya hofu kubwa",
+            "description": "Elewa shambulio la hofu kubwa",
+            "time": "Dakika 5"
+          },
+          "health-worry-check": {
+            "time": "Dakika 5",
+            "title": "Ukaguzi wa wasiwasi wa afya",
+            "description": "Shughulikia wasiwasi wa afya bila kujikagua"
+          },
+          "after-social-event": {
+            "time": "Dakika 5",
+            "title": "Baada ya tukio la kijamii",
+            "description": "Tathmini ya haki badala ya kulirudia akilini"
+          },
+          "body-checking": {
+            "time": "Dakika 5",
+            "title": "Kuacha kukagua mwili",
+            "description": "Kukagua, kujilinganisha na kujificha kidogo zaidi"
           }
         }
       },
@@ -57,32 +127,32 @@
         "tools": {
           "breathing": {
             "title": "Udhibiti wa kupumua",
-            "description": "Kupumua kulikoelekezwa kutuliza mfumo wa neva",
+            "description": "Kupumua polepole kutuliza mwili wako",
             "time": "dakika 2-5"
           },
           "grounding": {
             "title": "Zoezi la kutuliza",
-            "description": "Mbinu ya kutuliza ya hisia 5-4-3-2-1",
+            "description": "Tumia hisi zako tano kurudi hapa chumbani",
             "time": "dakika 3"
           },
           "tipp": {
             "title": "Ujuzi wa TIPP",
-            "description": "Mbinu ya kifiziolojia ya DBT. punguza hisia kali kwa haraka",
+            "description": "Njia nne za haraka za kushusha hisia kali upesi",
             "time": "dakika 5"
           },
           "urge-surfing": {
             "title": "Kuelea na hamu",
-            "description": "Pita hamu kali bila kutenda juu yake",
+            "description": "Vumilia hamu hadi ipite bila kuitenda",
             "time": "dakika 15"
           },
           "safe-place": {
-            "title": "Mwonekano wa mahali salama",
-            "description": "Jenga mahali salama la akili kwa wakati wa kuzidiwa",
+            "title": "Mahali salama",
+            "description": "Fikiria mahali tulivu unapoweza kurudi",
             "time": "dakika 5"
           },
           "self-soothing": {
             "title": "Kifurushi cha kujituliza",
-            "description": "Menyu ya kukabiliana ya kibinafsi ya hisia 5 kwa dhiki",
+            "description": "Orodha yako mwenyewe ya vitu vya kufariji kwa kila hisi",
             "time": "dakika 5"
           },
           "opposite-action": {
@@ -92,8 +162,93 @@
           },
           "vagus-reset": {
             "title": "Urejeshaji wa mwili",
-            "description": "Pumzi za polepole za kutoa, kuvuma na kuelekeza kutuliza mfumo wako wa neva",
+            "description": "Pumzi za polepole, kuvuma kwa sauti na kutazama kote ili kutuliza mwili wako",
             "time": "dakika 3"
+          },
+          "needs-you-missed": {
+            "time": "Dakika 6",
+            "title": "Nilichohitaji wakati ule",
+            "description": "Unganisha mwitikio mkali na hitaji la wakati wa kukua kwako"
+          },
+          "know-your-window": {
+            "time": "Dakika 6",
+            "title": "Jua dirisha lako",
+            "description": "Chora ramani ya dalili zako za kuzidiwa na kujifunga"
+          },
+          "fertility-care-plan": {
+            "time": "Dakika 6",
+            "title": "Kujilinda katika safari ya uzazi",
+            "description": "Panga kwa nyakati ngumu unapojaribu kupata ujauzito"
+          },
+          "grief-and-life": {
+            "time": "Dakika 6",
+            "title": "Majonzi na maisha pamoja",
+            "description": "Muda wa kukumbuka, na muda wa kujenga upya"
+          },
+          "contact-decision": {
+            "time": "Dakika 6",
+            "title": "Kuamua kuhusu mawasiliano",
+            "description": "Mawasiliano gani na familia yanakufaa"
+          },
+          "between-cultures": {
+            "time": "Dakika 6",
+            "title": "Kati ya tamaduni mbili",
+            "description": "Unachotaka kubaki nacho kutoka kila moja"
+          },
+          "after-racism": {
+            "time": "Dakika 6",
+            "title": "Baada ya kukumbana na ubaguzi wa rangi",
+            "description": "Kilichotokea na unachohitaji"
+          },
+          "kind-to-yourself": {
+            "time": "Dakika 4",
+            "title": "Jitendee kwa upole",
+            "description": "Zungumza na nafsi yako kama rafiki"
+          },
+          "repair-with-child": {
+            "time": "Dakika 4",
+            "title": "Kupatana na mtoto wangu",
+            "description": "Rudianeni baada ya wakati mgumu"
+          },
+          "under-the-anger": {
+            "time": "Dakika 5",
+            "title": "Kilicho chini ya hasira",
+            "description": "Pata hisia tulivu zaidi na unachohitaji"
+          },
+          "coming-back-to-now": {
+            "time": "Dakika 5",
+            "title": "Kurudi kwenye sasa",
+            "description": "Mpango wa unapojihisi mbali au kama si halisi"
+          },
+          "co-parenting-message": {
+            "time": "Dakika 5",
+            "title": "Ujumbe wa malezi ya pamoja",
+            "description": "Ujumbe mtulivu na wazi kwa mzazi mwenzako"
+          },
+          "butterfly-tap": {
+            "title": "Mguso wa kipepeo",
+            "description": "Migusio ya polepole ya kupokezana ya kutuliza mwili wenye wasiwasi",
+            "time": "Dakika 2"
+          },
+          "after-betrayal": {
+            "title": "Baada ya usaliti",
+            "description": "Panga unachojua, unachohitaji na unachoweza kuacha kwa sasa",
+            "time": "Dakika 7"
+          },
+          "before-goodbye": {
+            "time": "Dakika 7",
+            "title": "Kabla ya kuagana",
+            "description": "La kusema na kufanya mtu anapokuwa mgonjwa sana"
+          },
+          "coming-out-plan": {
+            "time": "Dakika 7",
+            "title": "Kumwambia mtu mimi ni nani",
+            "description": "Kama useme, umwambie nani na jinsi gani, kwa usalama"
+          },
+          "carrying-what-happened": {
+            "title": "Kubeba kilichotokea",
+            "description": "Hatia, uwajibikaji na hatua moja ya kurekebisha",
+            "time": "Dakika 8"
           }
         }
       },
@@ -104,27 +259,27 @@
         "tools": {
           "behaviour-log": {
             "title": "Rekodi ya tabia",
-            "description": "Panga shughuli zinazoleta furaha na umilisi",
+            "description": "Panga shughuli ndogo zinazoinua hisia zako",
             "time": "dakika 5"
           },
           "rumination-timer": {
-            "title": "Kipima muda cha kuwazawaza",
-            "description": "Weka kufikiria kupita kiasi kwenye kipindi maalum, kisha ubadilishe mwelekeo",
+            "title": "Kipima muda cha kufikiria kupita kiasi",
+            "description": "Weka muda mfupi wa kufikiria kupita kiasi, kisha uendelee",
             "time": "dakika 10"
           },
           "trigger-tracker": {
             "title": "Kifuatiliaji cha visababishi",
-            "description": "Rekodi visababishi, hisia na majibu. gundua mielekeo kwa muda",
+            "description": "Andika kilichokuchochea na utambue mielekeo",
             "time": "dakika 3"
           },
           "energy-audit": {
             "title": "Ukaguzi wa nguvu",
-            "description": "Ramani kinachokunyonya na kinachorejesha nguvu zako kila siku",
+            "description": "Ona kinachokuchosha na kinachokurudishia nguvu",
             "time": "dakika 5"
           },
           "boundary-builder": {
             "title": "Mjenzi wa mipaka",
-            "description": "Fafanua, fanya mazoezi, na fuatilia mipaka yako ya kibinafsi",
+            "description": "Amua mpaka na ufanye mazoezi ya kuusema",
             "time": "dakika 8"
           },
           "joy-menu": {
@@ -138,7 +293,119 @@
             "time": "dakika 3"
           },
           "relapse-plan": {
-            "title": "Mpango wa kinga ya kurudi nyuma"
+            "title": "Mpango wa kinga ya kurudi nyuma",
+            "time": "Dakika 8",
+            "description": "Linda mabadiliko unayofanya"
+          },
+          "three-good-things": {
+            "time": "Dakika 3",
+            "title": "Mambo matatu mazuri",
+            "description": "Maliza siku ukitambua kilichokwenda vizuri"
+          },
+          "cycle-mood-diary": {
+            "time": "Dakika 3",
+            "title": "Shajara ya mzunguko wa hedhi na hisia",
+            "description": "Tambua mielekeo ya kumshirikisha daktari wako"
+          },
+          "energy-and-masking": {
+            "time": "Dakika 6",
+            "title": "Ramani ya nguvu na kujificha ulivyo",
+            "description": "Ona kinachomaliza na kinachorejesha nguvu zako"
+          },
+          "prepare-for-appointment": {
+            "time": "Dakika 6",
+            "title": "Jiandae kwa miadi",
+            "description": "Jisikie una udhibiti zaidi kabla ya huduma ya kitabibu"
+          },
+          "after-job-loss": {
+            "time": "Dakika 6",
+            "title": "Baada ya kupoteza kazi",
+            "description": "Hisia, pesa, ratiba na hatua zinazofuata"
+          },
+          "sensory-profile": {
+            "time": "Dakika 6",
+            "title": "Wasifu wangu wa hisi",
+            "description": "Kinachokuchosha na kinachosaidia"
+          },
+          "adjustments-plan": {
+            "time": "Dakika 6",
+            "title": "Marekebisho ninayohitaji",
+            "description": "Kingesaidia nini kazini au masomoni, na jinsi ya kuomba"
+          },
+          "gambling-barriers": {
+            "time": "Dakika 6",
+            "title": "Vizuizi vya kamari",
+            "description": "Weka muda na umbali kati ya hamu na dau"
+          },
+          "ed-support-plan": {
+            "time": "Dakika 6",
+            "title": "Mpango wa msaada wa matatizo ya ulaji",
+            "description": "Wa kumwambia na jinsi ya kupata msaada"
+          },
+          "regular-eating": {
+            "time": "Dakika 6",
+            "title": "Mpango wa kula kwa utaratibu",
+            "description": "Nyakati, si kiasi, ili kuvunja mzunguko wa kula kupita kiasi"
+          },
+          "pacing-plan": {
+            "time": "Dakika 6",
+            "title": "Kupangilia nguvu zangu",
+            "description": "Siku za uthabiti badala ya kupanda na kuporomoka"
+          },
+          "reach-out": {
+            "time": "Dakika 4",
+            "title": "Wasiliana",
+            "description": "Andaa ujumbe mfupi usio na shinikizo kwa mtu"
+          },
+          "new-parent-check": {
+            "time": "Dakika 4",
+            "title": "Kujisajili kwa mzazi mpya",
+            "description": "Unaendeleaje kweli tangu mtoto azaliwe"
+          },
+          "one-small-win": {
+            "time": "Dakika 5",
+            "title": "Ushindi mmoja mdogo",
+            "description": "Punguza siku iliyokwama hadi kazi moja ya dakika tano"
+          },
+          "adhd-day-setup": {
+            "time": "Dakika 5",
+            "title": "Panga siku yako kwa njia yako",
+            "description": "Panga siku inayolingana na jinsi umakini wako unavyofanya kazi"
+          },
+          "carer-load": {
+            "time": "Dakika 5",
+            "title": "Ninachobeba",
+            "description": "Ona unachofanya kama mlezi na ushirikishe wengine baadhi"
+          },
+          "screen-reset": {
+            "time": "Dakika 5",
+            "title": "Kupumzika kutoka skrini",
+            "description": "Rahisisha kuiweka simu yako chini"
+          },
+          "new-food-steps": {
+            "time": "Dakika 5",
+            "title": "Kujaribu chakula kipya",
+            "description": "Hatua ndogo kutoka vyakula unavyohisi ni salama"
+          },
+          "drinking-check": {
+            "time": "Dakika 7",
+            "title": "Angalia unywaji wako wa pombe",
+            "description": "Weka lengo na upange kwa nyakati za hatari"
+          },
+          "loved-one-uses": {
+            "time": "Dakika 7",
+            "title": "Mtu ninayempenda anapotumia vilevi",
+            "description": "Mipaka, kujitunza na la kusema"
+          },
+          "solve-one-problem": {
+            "time": "Dakika 8",
+            "title": "Tatua tatizo moja",
+            "description": "Chaguo mbalimbali, kisha hatua moja ya kwanza ya leo"
+          },
+          "letter-someone-you-miss": {
+            "title": "Barua kwa mtu unayemkosa",
+            "description": "Sema yaliyobaki bila kusemwa. Haitumwi kamwe.",
+            "time": "Dakika 10"
           }
         }
       },
@@ -149,27 +416,27 @@
         "tools": {
           "anxiety-cycle": {
             "title": "Mzunguko wa wasiwasi",
-            "description": "Elewa mzunguko wa kisababishi → kukwepa → kuimarisha",
+            "description": "Jinsi kuepuka hofu kunavyoendeleza wasiwasi",
             "time": "dakika 3"
           },
           "cognitive-distortions": {
             "title": "Upotoshaji wa kifikra",
-            "description": "Mitego 10 ya kawaida ya kufikiri na mifano na marekebisho",
+            "description": "Mitego 10 ya kawaida ya fikra na jinsi ya kuitambua",
             "time": "dakika 5"
           },
           "stress-response": {
             "title": "Jibu la msongo",
-            "description": "Pigana, kimbia, gandama, na jipendekeze vimefafanuliwa",
+            "description": "Kupigana, kukimbia, kuganda na kuridhisha wengine, kwa maelezo rahisi",
             "time": "dakika 3"
           },
           "attachment-styles": {
             "title": "Mitindo ya kuunganika",
-            "description": "Mifumo salama, wasiwasi, kukwepa, na isiyopangwa",
+            "description": "Jinsi mahusiano ya utotoni yanavyoathiri unavyoungana na watu sasa",
             "time": "dakika 4"
           },
           "window-of-tolerance": {
             "title": "Dirisha la uvumilivu",
-            "description": "Maeneo ya msisimko wa juu/chini na jinsi ya kudumu kudhibitiwa",
+            "description": "Tambua unapokuwa umesisimka mno au umejifunga",
             "time": "dakika 3"
           }
         }
@@ -181,12 +448,12 @@
         "tools": {
           "habit-tracker": {
             "title": "Kifuatiliaji cha tabia",
-            "description": "Fuatilia tabia za kila siku kwa gridi ya ukamilishaji wa wiki",
+            "description": "Wekea alama mazoea madogo ya kila siku ya wiki",
             "time": "dakika 2"
           },
           "micro-goals": {
-            "title": "Malengo ya kazi ndogo",
-            "description": "Gawanya malengo kwa hatua ndogo. fuatilia maendeleo yako",
+            "title": "Hatua ndogo",
+            "description": "Gawanya lengo katika hatua ndogo",
             "time": "dakika 5"
           },
           "values-compass": {
@@ -208,13 +475,28 @@
         "tools": {
           "crisis-plan": {
             "title": "Mpango wa kukabiliana na dharura",
-            "description": "Mpango wa usalama wa Stanley-Brown. msaada wa dharura uliopangwa",
+            "description": "Hatua na watu wako kwa wakati mambo yanapokuwa magumu sana",
             "time": "dakika 15"
           },
           "relapse-prevention": {
             "title": "Mpango wa kinga ya kurudi nyuma",
-            "description": "Tambua visababishi, dalili za onyo, na mbinu za kukabiliana",
+            "description": "Jua dalili zako za onyo na kinachosaidia",
             "time": "dakika 10"
+          },
+          "urge-plan": {
+            "time": "Dakika 6",
+            "title": "Hamu inapokuja",
+            "description": "Cha kujaribu na wa kuwasiliana naye"
+          },
+          "ask-someone": {
+            "time": "Dakika 5",
+            "title": "Kumuuliza mtu kama yuko sawa",
+            "description": "Jiandae kuuliza, na umsaidie kufikia msaada"
+          },
+          "early-warning-signs": {
+            "time": "Dakika 7",
+            "title": "Dalili zangu za mapema za onyo",
+            "description": "Tambua mabadiliko mapema na ujue la kufanya"
           }
         }
       },
@@ -225,33 +507,38 @@
         "tools": {
           "session-prep": {
             "title": "Maandalizi ya kipindi",
-            "description": "Andaa maelezo kwa kipindi chako kijacho cha tiba. mtaalamu anaweza kuyaona",
+            "description": "Maelezo ya kipindi chako kijacho. Mtaalamu wako anaweza kuyaona",
             "time": "dakika 5"
           },
           "weekly-reflection": {
             "title": "Tafakari ya wiki",
-            "description": "Maswali matatu kufunga wiki kwa nia",
+            "description": "Maswali matatu ya kufunga wiki yako",
             "time": "dakika 5"
           },
           "worry-time": {
-            "title": "Mratibu wa muda wa wasiwasi",
-            "description": "Weka wasiwasi kwenye kipindi maalum ili usidhibiti",
+            "title": "Wakati wa wasiwasi",
+            "description": "Weka muda mfupi wa kila siku wa kuwa na wasiwasi",
             "time": "dakika 5"
           },
           "change-readiness": {
             "title": "Utayari wa mabadiliko",
-            "description": "Tambua hatua yako ya mabadiliko na kinachokusogeza mbele",
+            "description": "Ona ulipo kuhusu badiliko na kinachosaidia baadaye",
             "time": "dakika 10"
           },
           "communication-templates": {
             "title": "Mifano ya mawasiliano",
-            "description": "Maandishi yaliyotayarishwa kwa mazungumzo magumu",
+            "description": "Maneno kwa mazungumzo magumu",
             "time": "dakika 5"
           },
           "social-confidence": {
-            "title": "Kifuatiliaji cha kujiamini kijamii",
-            "description": "Weka na fuatilia changamoto ndogo za kijamii",
+            "title": "Kujiamini mbele ya watu",
+            "description": "Changamoto ndogo za kijamii za kujenga kujiamini",
             "time": "dakika 5"
+          },
+          "ask-for-what-you-need": {
+            "time": "Dakika 6",
+            "title": "Omba unachohitaji",
+            "description": "Andaa ombi lililo wazi na la upole, au hapana"
           }
         }
       },
@@ -262,17 +549,17 @@
         "tools": {
           "reset": {
             "title": "Urejeshaji wa dakika 2",
-            "description": "Utulivu wa haraka. kupumua na kutuliza vikiwa pamoja",
+            "description": "Kupumua na kutuliza kwa dakika mbili",
             "time": "dakika 2"
           },
           "focus-block": {
             "title": "Kipindi cha umakini",
-            "description": "Kazi ya kina ya mtindo wa Pomodoro na rekodi ya usumbufu",
-            "time": "Pomodoro"
+            "description": "Kipindi cha kazi chenye muda maalumu na mapumziko mafupi",
+            "time": "Dakika 25"
           },
           "burnout-check": {
-            "title": "Uchunguzi wa uchovu wa kupindukia",
-            "description": "Pima uchovu wa kupindukia kwa vipimo 3 vya kliniki",
+            "title": "Ukaguzi wa uchovu wa kupindukia",
+            "description": "Angalia ulivyochoka katika maeneo matatu",
             "time": "dakika 5"
           },
           "shame-ease": {
@@ -319,6 +606,146 @@
             "title": "After an argument",
             "description": "Cool down and choose a calm next step after conflict",
             "time": "3 min"
+          },
+          "come-back-to-now": {
+            "title": "Rudi hapa chumbani",
+            "time": "Dakika 3",
+            "description": "Jisikie upo hapa tena kila kitu kinapoonekana kuwa mbali"
+          },
+          "low-mood-lift": {
+            "title": "Inua hisia nzito",
+            "time": "Dakika 3",
+            "description": "Hatua moja ndogo ya upole kila kitu kinapohisi kizito"
+          },
+          "cant-sleep-settle": {
+            "title": "Tulia kwa ajili ya usingizi",
+            "time": "Dakika 5",
+            "description": "Tuliza akili yenye mawazo mengi unaposhindwa kupata usingizi"
+          },
+          "pressure-feeling-stuck": {
+            "title": "Kuhisi umekwama",
+            "description": "Sogea kidogo na utafute hatua moja inayofuata",
+            "time": "Dakika 3"
+          },
+          "pressure-starting-again": {
+            "title": "Kuanza tena",
+            "description": "Inuka tena baada ya kurudi nyuma, kwa upole",
+            "time": "Dakika 3"
+          },
+          "pressure-not-enough": {
+            "title": "Kutofanya vya kutosha",
+            "description": "Hesabu ulichofanya na uamue kinachotosha leo",
+            "time": "Dakika 3"
+          },
+          "pressure-all-or-nothing": {
+            "title": "Fikra za yote au hakuna",
+            "description": "Tafuta njia ya kati kati ya ukamilifu na kutokuwa na maana",
+            "time": "Dakika 3"
+          },
+          "pressure-control-everything": {
+            "title": "Kujaribu kudhibiti kila kitu",
+            "description": "Tenganisha unachoweza kudhibiti na unachoweza kuacha kiwe",
+            "time": "Dakika 3"
+          },
+          "pressure-fear-of-failure": {
+            "description": "Tuliza hofu na uchukue hatua moja ndogo sana ya ujasiri",
+            "time": "Dakika 3",
+            "title": "Kuogopa kushindwa"
+          },
+          "pressure-rest-guilt": {
+            "description": "Jipe ruhusa ya kupumzika ipasavyo",
+            "time": "Dakika 3",
+            "title": "Kupumzika bila hatia"
+          },
+          "pressure-disappointing-people": {
+            "description": "Tuliza wasiwasi na uchague kilicho chako kubeba",
+            "time": "Dakika 3",
+            "title": "Kuogopa kuwavunja watu moyo"
+          },
+          "pressure-too-hard-on-yourself": {
+            "description": "Mjibu mkosoaji wako wa ndani kama ambavyo ungemjibu rafiki",
+            "time": "Dakika 3",
+            "title": "Kujilaumu kupita kiasi"
+          },
+          "pressure-overthinking-exhaustion": {
+            "description": "Ipe akili yako yenye shughuli nyingi mahali pa kutua mambo",
+            "time": "Dakika 3",
+            "title": "Kuchoshwa na kufikiria kupita kiasi"
+          },
+          "pressure-asking-for-help": {
+            "description": "Chagua wa kumwomba na maneno ya kutumia",
+            "time": "Dakika 3",
+            "title": "Kupata shida kuomba msaada"
+          },
+          "pressure-life-figured-out": {
+            "description": "Punguza shinikizo la ratiba ya maisha na upate hatua yako inayofuata",
+            "time": "Dakika 3",
+            "title": "Shinikizo la kuwa umeshapanga maisha"
+          },
+          "sensory-reset": {
+            "title": "Kelele au mwanga mwingi mno",
+            "time": "Dakika 3",
+            "description": "Punguza kinachokufikia na utulie kila kitu kinapoonekana kupiga kelele"
+          },
+          "panic-reset": {
+            "time": "Dakika 3",
+            "title": "Kutuliza hofu kubwa",
+            "description": "Punguza wimbi la hofu kubwa kwa kupumua kwa mpangilio na maneno ya kutuliza"
+          },
+          "racing-heart-reset": {
+            "time": "Dakika 3",
+            "title": "Kutuliza moyo unaokwenda mbio",
+            "description": "Tuliza moyo unaodunda kwa nguvu hatua kwa hatua"
+          },
+          "restless-release": {
+            "time": "Dakika 3",
+            "title": "Kuachilia mwili usiotulia",
+            "description": "Toa nguvu ya kutotulia mwilini mwako kwa usalama"
+          },
+          "overwhelm-reset": {
+            "time": "Dakika 3",
+            "title": "Mengi mno kwa wakati mmoja",
+            "description": "Punguza mrundikano wa shinikizo hadi hatua moja inayofuata"
+          },
+          "numb-reconnect": {
+            "time": "Dakika 3",
+            "title": "Kutohisi chochote",
+            "description": "Amsha hisi zako kwa upole unapojihisi mtupu au huna hisia"
+          },
+          "thought-loop-break": {
+            "time": "Dakika 3",
+            "title": "Vunja mzunguko wa mawazo",
+            "description": "Toka kwenye kufikiria kupita kiasi na urudi kwenye siku yako"
+          },
+          "self-doubt-steady": {
+            "time": "Dakika 3",
+            "title": "Tuliza kujitilia shaka",
+            "description": "Ijibu sauti kali ya ndani kwa jambo la haki zaidi"
+          },
+          "lonely-ease": {
+            "time": "Dakika 3",
+            "title": "Punguza upweke",
+            "description": "Njia ya upole ya kuhisi umeungana na wengine tena"
+          },
+          "pressure-saying-no": {
+            "time": "Dakika 3",
+            "title": "Kusema hapana kwa upole",
+            "description": "Tafuta maneno ya kulinda muda wako"
+          },
+          "message-ex-pause": {
+            "time": "Dakika 4",
+            "title": "Kabla hujamtumia ujumbe mpenzi wako wa zamani",
+            "description": "Tuliza hamu hiyo na uandike mahali ambapo hakuna kinachotumwa"
+          },
+          "ex-on-my-mind": {
+            "time": "Dakika 4",
+            "title": "Anapokuwa akilini mwako",
+            "description": "Yape mawazo muda wake, kisha urudi kwenye leo"
+          },
+          "anger-cool-down": {
+            "title": "Tuliza hasira",
+            "description": "Acha wimbi la hasira lipite kabla ya kulitendea kazi",
+            "time": "Sekunde 90"
           }
         }
       },
@@ -329,27 +756,27 @@
         "tools": {
           "phq9": {
             "title": "PHQ-9. Msongo wa Mawazo",
-            "description": "Inakagua hisia ya chini, uchovu na kupoteza hamu katika wiki mbili zilizopita. Itumie kuona kama vipindi vigumu vinapungua.",
+            "description": "Hukagua hisia za chini, uchovu na kukosa hamu ya mambo katika wiki mbili zilizopita. Itumie kuona kama kipindi kigumu kinapungua.",
             "time": "dakika 2-3"
           },
           "gad7": {
             "title": "GAD-7. Wasiwasi",
-            "description": "Inakagua wasiwasi, mkazo na kujihisi mkazo katika wiki mbili zilizopita. Itumie kufuatilia wasiwasi kwa muda.",
+            "description": "Hukagua wasiwasi, mkazo na kuwa katika hali ya tahadhari katika wiki mbili zilizopita. Itumie kufuatilia wasiwasi kadiri muda unavyopita.",
             "time": "dakika 2"
           },
           "who5": {
             "title": "WHO-5. Ustawi",
-            "description": "Maswali matano ya haraka kuhusu utulivu, nguvu na hamu katika maisha ya kila siku. Ukaguzi mzuri wa mara kwa mara. Juu zaidi ni bora.",
+            "description": "Maswali matano ya haraka kuhusu utulivu, nguvu na hamu ya maisha ya kila siku. Ni ukaguzi mzuri wa mara kwa mara. Juu zaidi ni bora zaidi.",
             "time": "dakika 2"
           },
           "dass21": {
             "title": "DASS-21. Msongo wa Mawazo, Wasiwasi na Msongo",
-            "description": "Mtazamo wa kina zaidi wakati msongo, hisia ya chini na mkazo vimechanganyika. Inatoa matokeo tofauti kwa kila kimoja.",
+            "description": "Mtazamo wa kina zaidi wakati msongo, hisia za chini na mkazo vimechanganyika pamoja. Hutoa matokeo tofauti kwa kila kimoja.",
             "time": "dakika 5"
           },
           "assessment-history": {
             "title": "Tazama historia ya tathmini",
-            "description": "Tazama matokeo yako ya zamani kando kwa kando kutambua jinsi mambo yamebadilika.",
+            "description": "Tazama matokeo yako ya awali bega kwa bega ili utambue jinsi mambo yalivyobadilika.",
             "time": ""
           }
         }
@@ -393,8 +820,8 @@
       },
       "check-in-self": {
         "label": "Kujisajili na nafsi yako",
-        "subtitle": "Seti za maswali mafupi zinazotumika katika huduma za afya ya akili. Kila moja inaweka namba kwenye sehemu moja ya jinsi unavyokwenda, ili uweze kulinganisha kwa muda. Matokeo yanabaki ya faragha kwako, na mtaalamu wako ikiwa umeunganika.",
-        "info": "Hizi ni dodoso za kawaida, si utambuzi wa ugonjwa. Chagua lile linalolingana na unachotaka kuangalia, na lirudie kila wiki mbili kuona mabadiliko."
+        "subtitle": "Seti fupi za maswali za kufuatilia unavyoendelea kadiri muda unavyopita",
+        "info": "Haya ni madodoso ya kawaida, si utambuzi wa ugonjwa. Chagua linalolingana na unachotaka kufuatilia, na ulirudie kila baada ya wiki mbili hivi ili kuona mabadiliko."
       },
       "sleep-difficulties": {
         "label": "Shida ya kulala",
@@ -402,11 +829,22 @@
         "info": "Orodha fupi ya kupumzisha kulingana na tabia nyuma ya mbinu yenye ufanisi zaidi isiyo ya dawa kwa usingizi mbaya."
       },
       "rejection": {
-        "label": "Kukabiliana na kukataliwa",
+        "label": "Kukataliwa na kuvunjika moyo",
         "subtitle": "Maumivu ni ya kweli, hadithi si ya kweli kila wakati",
         "info": "Tenganisha kilichotokea kwa kweli na hadithi akili yako inakwambia kuhusu maana yake."
       }
-    }
+    },
+    "assignmentKind": {
+      "moment": "Wakati",
+      "practice": "Zoezi",
+      "writing": "Maandishi",
+      "link": "Kiungo",
+      "read": "Somo",
+      "checkup": "Tathmini",
+      "course": "Kozi"
+    },
+    "backTo": "Rudi kwenye {{section}}",
+    "unsavedWhat": "ulichoandika kwenye zoezi hili"
   },
   "habitTracker": {
     "title": "Kifuatiliaji cha Tabia",
@@ -417,13 +855,16 @@
     "habitAdded": "Tabia imeongezwa",
     "habitRemoved": "Tabia imeondolewa",
     "toastSaveFailedTitle": "Imeshindwa kuhifadhi mabadiliko hayo",
-    "howToSummary": "Fuatilia tabia ndogo za kila siku na utazame uthabiti wako ukijengwa kwa wiki. Gridi inafanya mfululizo wako uonekane ili iwe rahisi kuendelea.",
+    "howToSummary": "Wekea alama mazoea madogo ya kila siku. Gridi inaonyesha wiki yako kwa mtazamo mmoja.",
     "howToSteps": [
       "Ongeza tabia unayotaka kujenga. Iweke ndogo na maalum.",
       "Gusa sanduku la leo kila wakati unapoifanya.",
       "Rudi kuangalia wiki kuona mielekeo yako, si leo tu.",
       "Ondoa tabia wakati wowote haifai tena unachohitaji."
-    ]
+    ],
+    "addHabitAriaLabel": "Ongeza mazoea",
+    "removeHabitAriaLabel": "Ondoa {{name}}",
+    "toggleDayAriaLabel": "{{habit}} siku ya {{day}}"
   },
   "microTaskGoals": {
     "title": "Malengo ya Kazi Ndogo",
@@ -432,13 +873,17 @@
     "taskPlaceholder": "Ongeza kazi ndogo...",
     "emptyState": "Tengeneza lengo lako la kwanza kuanza",
     "goalCompleted": "Lengo limekamilika!",
-    "howToSummary": "Gawanya lengo kubwa kuwa kazi ndogo unazoweza kuziweka alama kwa kweli. Kasi inatoka kukamilisha mambo madogo, si ukubwa wa lengo.",
+    "howToSummary": "Gawanya lengo katika kazi ndogo unazoweza kuziwekea alama. Kumaliza mambo madogo hujenga kasi.",
     "howToSteps": [
       "Taja lengo unalolifanyia kazi.",
       "Ligawanye kwa kazi chache ndogo, thabiti. Ndogo vya kutosha kukamilisha kwa kukaa mara moja.",
       "Weka alama kwenye kazi unapozikamilisha na uitazame upau wa maendeleo ukijaa.",
       "Ongeza kazi zaidi lengo linapobadilika; ni sawa kurekebisha unapoendelea."
-    ]
+    ],
+    "addGoalAriaLabel": "Ongeza lengo",
+    "goalProgressAriaLabel": "Maendeleo ya {{goal}}",
+    "deleteGoalAriaLabel": "Futa {{goal}}",
+    "addTaskAriaLabel": "Ongeza kazi"
   },
   "exposureLadder": {
     "title": "Ngazi ya Kukabiliana",
@@ -463,7 +908,7 @@
     "added": "Imeongezwa kwenye ngazi yako",
     "greatProgress": "Maendeleo mazuri!",
     "everyAttempt": "Kila jaribio linajenga nguvu",
-    "cancel": "Ghairi",
+    "cancel": "Rudi nyuma",
     "toastAddFailedTitle": "Imeshindwa kuongeza kipengele",
     "toastRecordFailedTitle": "Imeshindwa kurekodi jaribio",
     "toastDeleteFailedTitle": "Imeshindwa kufuta"
@@ -479,9 +924,9 @@
     "prev": "Iliyotangulia",
     "next": "Inayofuata",
     "back": "Rudi",
-    "cancel": "Ghairi",
+    "cancel": "Rudi nyuma",
     "cancelConfirmTitle": "Futa mchunguzi huu wa mawazo?",
-    "cancelConfirmDescription": "Ulichokiandika hadi sasa (hali, wazo, ushahidi wowote) kitapotea. Hii haiwezi kutenduliwa.",
+    "cancelConfirmDescription": "Ulichoandika hadi sasa kitapotea. Hili haliwezi kutenduliwa.",
     "cancelConfirmKeepGoing": "Endelea",
     "cancelConfirmDiscard": "Futa",
     "history": "Michunguzi Iliyopita",
@@ -490,7 +935,7 @@
     "newChallenge": "Mchunguzi Mpya",
     "saveComplete": "Hifadhi na Kamilisha",
     "howItWorks": "Jinsi inavyofanya kazi",
-    "howToSummary": "Wazo la wasiwasi linapohisi kuzidi, zana hii inakuongoza kulichunguza kwa usawa (kutafuta ushahidi unaosaidia na unaopinga) kujenga mtazamo uliosawazishwa zaidi.",
+    "howToSummary": "Angalia ushahidi unaounga mkono na unaopinga fikra, kisha upate iliyo na mizani zaidi.",
     "howToSteps": [
       "Andika hali na wazo la kiotomatiki hasa jinsi lilivyokujia.",
       "Taja hisia na jinsi ilihisi kali.",
@@ -546,7 +991,8 @@
       "Aibu",
       "Mpweke",
       "Hofu"
-    ]
+    ],
+    "startOver": "Anza upya"
   },
   "worryTimeScheduler": {
     "title": "Mratibu wa Muda wa Wasiwasi",
@@ -565,7 +1011,7 @@
     "processTitle": "Shughulikia Wasiwasi Huu",
     "whatDecided": "Uliamua/kugundua nini?",
     "markProcessed": "Weka Alama Umeshughulikiwa",
-    "cancel": "Ghairi",
+    "cancel": "Rudi nyuma",
     "parkWorryBtn": "Weka Wasiwasi",
     "pendingCount": "Zinasubiri ({{count}})",
     "addedOn": "Imeongezwa {{date}}",
@@ -580,7 +1026,7 @@
     "revisitAt": "Rudia {{date}}",
     "notUntil": "Si hadi {{date}}. Unaweza bado kuishughulikia mapema ikiwa unahitaji.",
     "toastSaveFailedTitle": "Imeshindwa kuhifadhi hilo",
-    "howToSummary": "Badala ya kuusukuma wasiwasi mbali au kukwama ndani yake, uweke kwa muda maalum. Hii inaipatia akili yako ruhusa ya kusimama sasa hivi, ikijua utarudi kwake.",
+    "howToSummary": "Weka wasiwasi kando hadi wakati maalumu baadaye. Akili yako inaweza kupumzika sasa, ikijua utaurudia.",
     "howToSteps": [
       "Andika wasiwasi na uchague utakaporudi kwake.",
       "Uache hadi wakati huo ufike. Umeshaupanga.",
@@ -607,7 +1053,12 @@
       "Hifadhi ukaguzi wa leo kuona uwiano wako wa nguvu.",
       "Rudi kila siku kugundua mielekeo ya kinachokunyonya au kinachokusaidia."
     ],
-    "energyBalance": "Uwiano wa Nguvu"
+    "energyBalance": "Uwiano wa Nguvu",
+    "balanceDescLow": "Vinavyomaliza nguvu zako leo vinazidi wazi vinavyozirejesha. Hii inaonekana kuwa siku inayohitaji mapumziko ya kweli, si saa moja tu ya utulivu kati ya kazi.",
+    "balanceDescDeficit": "Leo una upungufu mdogo wa nguvu. Vitu vichache vidogo zaidi vya kurejesha nguvu vinaweza kurudisha mizani kabla ya kesho.",
+    "balanceDescGood": "Vinavyorejesha nguvu zako leo vinalingana na vinavyozimaliza au vinavizidi. Ni ishara kwamba kasi hii inaweza kuendelea.",
+    "addDrainAriaLabel": "Ongeza kinachomaliza nguvu",
+    "addGainAriaLabel": "Ongeza kinachorejesha nguvu"
   },
   "behavioralActivation": {
     "title": "Rekodi ya Uamsho wa Tabia",
@@ -648,11 +1099,11 @@
     "pleasureHint": "Ilikuwa ya kufurahisha kiasi gani?",
     "masteryHint": "Unajihisi umefanikiwa kiasi gani?",
     "toastSaveFailedTitle": "Imeshindwa kuhifadhi hilo",
-    "howToSummary": "Uamsho wa tabia unapambana na hisia ya chini kwa kupanga shughuli zinazoleta furaha au hisia ya mafanikio. Hata kabla ya kuwa na hamasa ya kuzifanya.",
+    "howToSummary": "Panga shughuli ndogo zinazoleta furaha au hisia ya mafanikio. Zifanye kabla motisha haijaja.",
     "howToSteps": [
       "Chagua shughuli kutoka chaguo za haraka, au ongeza yako mwenyewe. Kitu kidogo bado kinahesabika.",
       "Fanya shughuli hata bila hamasa. Kitendo kwa kawaida kinakuja kabla ya hamasa, si baada.",
-      "Baadaye, pima furaha na umilisi kilichokupatia. Hii inajenga ushahidi halisi wa kinachosaidia.",
+      "Baadaye, pima ilisaidia kiasi gani. Kadiri muda unavyopita utaona kinachokufaa.",
       "Kagua orodha yako iliyokamilika unapokwama kuhusu nini kujaribu baadaye."
     ]
   },
@@ -670,14 +1121,15 @@
     "distractions": "Vikengeushi",
     "toastSavedTitle": "Kipindi cha umakini kimehifadhiwa",
     "toastSaveFailedTitle": "Imeshindwa kuhifadhi",
-    "howToSummary": "Chagua kazi moja na kipindi cha muda, kisha ulinde muda huo. Vikengeushi vinarekodiwa badala ya kutendwa, ili visikutoe kwenye mtiririko.",
+    "howToSummary": "Chagua kazi moja na kipindi cha muda. Andika vinavyokuvuruga badala ya kuvitendea kazi.",
     "howToSteps": [
       "Taja kazi moja utakayozingatia na uchague muda.",
       "Anza kipindi na ufanye kazi hiyo pekee.",
       "Kitu kinapokukengeusha, kirekodi kwenye mkamata badala ya kusimama kukishughulikia.",
       "Mwishoni, pima umakini wako na uandike ulichokamilisha."
     ],
-    "durationLabel": "Muda"
+    "durationLabel": "Muda",
+    "logDistractionAriaLabel": "Rekodi kilichokuvuruga"
   },
   "ruminationTimer": {
     "title": "Kipima Muda cha Kuwazawaza",
@@ -690,10 +1142,10 @@
     "sessionSavedDesc": "Unajenga mifumo ya kufikiri yenye afya zaidi.",
     "insightPlaceholder": "Je, ulipata ufahamu wowote? Je, wasiwasi huu unaweza kutekelezwa?",
     "thoughtPlaceholder": "Andika kilicho akilini mwako...",
-    "howToSummary": "Jipatie ruhusa ya kufikiria kupitia wasiwasi. Lakini kwa muda maalum tu. Hii inazuia kuwazawaza badala ya kuiruhusu idhibiti siku yako yote.",
+    "howToSummary": "Upe wasiwasi muda maalumu. Kipima muda kikiisha, endelea na siku yako.",
     "howToSteps": [
       "Taja wazo au wasiwasi maalum unaotaka kuzingatia.",
-      "Anza kipima muda na ujiruhusu kulifikiria kikamilifu. Hakuna kuhukumu, hakuna kutatua, kufikiria tu.",
+      "Anzisha kipima muda na ulifikirie. Bila kuhukumu, bila kutatua.",
       "Muda unapoisha, simama na uandike ufahamu wowote kabla ya kuendelea.",
       "Ikiwa wasiwasi unarudi baadaye, jikumbushe tayari ulipatia muda wake."
     ],
@@ -749,7 +1201,7 @@
     "workThroughAnother": "Shughulikia wasiwasi mwingine",
     "toastSavedTitle": "Kipindi kimehifadhiwa",
     "toastSavedDescription": "Tafakari yako ya mti wa wasiwasi imehifadhiwa.",
-    "howToSummary": "Panga wasiwasi kuwa kitu unachoweza kutenda au kitu unachohitaji kuachilia, kwa kutumia mbinu ya kawaida ya mti wa wasiwasi.",
+    "howToSummary": "Panga wasiwasi kuwa jambo unaloweza kulishughulikia au jambo la kuliachilia.",
     "howToSteps": [
       "Taja wasiwasi uliokwama ndani yake.",
       "Jiulize: kuna chochote ninachoweza kufanya kwa kweli kuhusu hili?",
@@ -764,11 +1216,11 @@
     "whatHappenedHeading": "Nini kilitokea?",
     "whatHappenedSubheading": "Ukweli tu, bila maana unayokipatia bado.",
     "whatHappenedPlaceholder": "mfano Hawakujibu ujumbe wangu / Sikupata kazi / Walisema hapana nilipoomba",
-    "howToSummary": "Kukataliwa mara nyingi kunakuja na hadithi inayozidi ukweli. \"hakuna anayenitaka,\" \"nitakuwa peke yangu daima.\" Hii inatenganisha kilichotokea na hadithi hiyo, kisha kuijaribu.",
+    "howToSummary": "Kukataliwa mara nyingi huja na simulizi, kama \"hakuna anayenitaka\". Tenganisha kilichotokea na simulizi hiyo, kisha uijaribu.",
     "howToSteps": [
       "Elezea kilichotokea kwa kweli, bila kukitafsiri bado.",
       "Tambua hadithi akili yako inakwambia kuhusu maana ya hili.",
-      "Jaribu hadithi hiyo: ungemwambia nini rafiki katika hali hii? Kuna wakati haikutokea kuwa kweli?"
+      "Jaribu simulizi hiyo: ungemwambia nini rafiki? Je, imewahi kuonekana si kweli?"
     ],
     "continueBtn": "Endelea",
     "back": "Rudi",
@@ -776,18 +1228,18 @@
     "theStorySubheading": "Hii inamaanisha nini, akilini mwako, kuhusu wewe au maisha yako ya baadaye?",
     "theStoryPlaceholder": "mfano Hii inamaanisha sifai vya kutosha / Hakuna atakayenitaka kamwe / Nafanya hili vibaya kila wakati",
     "whatsTrueHeading": "Nini kweli hasa?",
-    "whatsTrueSubheading": "Ungemwambia nini rafiki katika hali hii hasa? Kuna wakati hadithi hii haikushikilia?",
-    "whatsTruePlaceholder": "mfano Kukataliwa mara moja hakutabiri yote yajayo. Hili linaumiza, na hilo halifanyi hadithi kuwa kweli.",
+    "whatsTrueSubheading": "Ungemwambia nini rafiki aliye katika hali hii?",
+    "whatsTruePlaceholder": "mfano, Kukataliwa mara moja hakutabiri kutakakofuata.",
     "complete": "Imekamilika",
     "wellDone": "Hilo lilihitaji ujasiri.",
-    "completeMessage": "Kukataliwa kunaumiza kwa sababu kuna maana kwako, si kwa sababu hadithi ni kweli. Kuwa laini na nafsi yako sasa kama ungekuwa na mtu unayempenda.",
+    "completeMessage": "Kukataliwa kunauma kwa sababu kuna maana kwako, si kwa sababu simulizi hiyo ni ya kweli. Jitendee kwa upole sasa hivi.",
     "workThroughAnother": "Shughulikia lingine",
     "toastSavedTitle": "Urekebishaji umehifadhiwa"
   },
   "sleepWindDown": {
     "title": "Kupumzisha Kabla ya Kulala",
-    "description": "Orodha fupi ya jioni kulingana na tabia nyuma ya mbinu yenye ufanisi zaidi isiyo ya dawa kwa usingizi mbaya.",
-    "howToSummary": "Hatua hizi hazitarekebisha usiku mbaya peke yake, lakini kuzifanya mara kwa mara, usiku mwingi, ndiyo inayosaidia kwa kweli mwili wako kujifunza wakati wa kupumzisha.",
+    "description": "Orodha fupi ya jioni inayotokana na mazoea ya usingizi yaliyothibitishwa.",
+    "howToSummary": "Usiku mmoja hautarekebisha usingizi. Kufanya haya usiku mwingi hufundisha mwili wako wakati wa kutulia.",
     "howToSteps": [
       "Shughulikia orodha ya leo kabla ya kujaribu kulala.",
       "Weka alama kile ulichofanikisha kwa kweli. Sehemu inahesabika.",
@@ -795,7 +1247,7 @@
     ],
     "lastNightLabel": "Usiku uliopita",
     "stepsFollowed": "hatua zilizofuatwa",
-    "stillAwakeTip": "Bado upo macho baada ya kama dakika 20? Simama, fanya kitu tulivu kwenye mwanga hafifu, na urudi unapojihisi usingizi. Kulala tu ukisubiri usingizi mara nyingi hakufanyi kazi.",
+    "stillAwakeTip": "Uko macho kwa kama dakika 20? Inuka, fanya jambo tulivu kwenye mwanga hafifu, na urudi kitandani usingizi ukija.",
     "doneRatio": "{{done}}/{{total}} usiku huu",
     "saveBtn": "Hifadhi usiku huu",
     "toastSavedTitle": "Imehifadhiwa",
@@ -824,7 +1276,7 @@
   },
   "anxietyCycle": {
     "title": "Mzunguko wa Wasiwasi",
-    "description": "Wasiwasi unajijaza kupitia mzunguko. Kuelewa mzunguko huu ni hatua ya kwanza kuuvunja.",
+    "description": "Wasiwasi hujilisha wenyewe kupitia mzunguko. Kuuona mzunguko huo hukusaidia kuuvunja.",
     "steps": {
       "trigger": {
         "label": "Kisababishi",
@@ -851,13 +1303,13 @@
     "tryTool": "Jaribu zana",
     "cycleRepeatsNote": "↻ Mzunguko unajirudia na kuongezeka kwa muda",
     "keyTakeawayLabel": "Jambo muhimu",
-    "keyTakeawayText": "Kukwepa kunatoa utulivu wa muda mfupi lakini madhara ya muda mrefu. Kuvunja mzunguko kunamaanisha kukabiliana na hofu hatua kwa hatua badala ya kuzikwepa. hii ni msingi wa tiba ya kukabiliana.",
+    "keyTakeawayText": "Kuepuka hofu huleta nafuu ya haraka lakini huendeleza wasiwasi. Kuikabili polepole huvunja mzunguko.",
     "tryThoughtChallengerBtn": "Jaribu Mchunguzi wa Mawazo →",
-    "howToSummary": "Wasiwasi unajijaza kupitia mzunguko. Gusa hatua kila moja kuona kinachoendelea na kwa nini unaendelea.",
+    "howToSummary": "Gusa kila hatua ili uone kinachotokea na kwa nini mzunguko unaendelea.",
     "howToSteps": [
       "Gusa hatua kila moja ya mzunguko kusoma kinachotokea wakati huo.",
       "Tambua mahali kwenye mzunguko ambapo kwa kawaida unakwama.",
-      "Tumia zana inayohusiana hapa chini kufanya mazoezi ya kuvunja mzunguko."
+      "Tumia zana inayohusiana hapa chini kufanya mazoezi ya kukatiza mzunguko."
     ]
   },
   "cognitiveDistortions": {
@@ -910,7 +1362,7 @@
         "fix": "Zingatia maelezo yote yanayowezekana, si kujilaumu tu."
       }
     ],
-    "howToSummary": "Mitego ya kufikiri inafanya hali zihisi vibaya zaidi kuliko zilivyo kwa kweli. Gusa kila moja kuona mfano na njia ya kukipinga.",
+    "howToSummary": "Mitego ya fikra hufanya mambo yahisi mabaya kuliko yalivyo. Gusa mmoja ili uone mfano na njia ya kutoka.",
     "howToSteps": [
       "Gusa upotoshaji kuona mfano wa halisi wa jinsi unavyosikika kichwani mwako.",
       "Soma urekebishaji unaopendekezwa karibu nao.",
@@ -969,7 +1421,7 @@
       "physical": "Kimwili",
       "digital": "Kidijitali"
     },
-    "howToSummary": "Mpaka unafanya kazi tu ikiwa una maneno tayari kabla ya kuyahitaji. Andika mpaka na maandishi ya jibu sasa, wakati umetulia.",
+    "howToSummary": "Andika mpaka wako na maneno utakayotumia sasa, ukiwa umetulia.",
     "howToSteps": [
       "Chagua eneo la maisha ambapo unahitaji mpaka.",
       "Andika mpaka wenyewe kwa maneno wazi, rahisi.",
@@ -1058,7 +1510,7 @@
         ]
       }
     ],
-    "howToSummary": "Maandishi yaliyoandikwa kabla kwa mazungumzo magumu. Chagua moja, jaza nafasi tupu kwa hali yako, na litumie kama lilivyo au kama mwanzo.",
+    "howToSummary": "Maneno yaliyo tayari kwa mazungumzo magumu. Chagua moja, jaza nafasi zilizo wazi, na uyatumie yalivyo au kama mwanzo.",
     "howToSteps": [
       "Vinjari kwa aina au tazama mifano yote kwa mazungumzo unayohitaji.",
       "Gusa mfano kuufungua na kujaza sehemu zilizo kwenye mabano kwa maelezo yako mwenyewe.",
@@ -1079,12 +1531,13 @@
     "saveButtonLabel": "Hifadhi",
     "savedButtonLabel": "Imehifadhiwa",
     "copiedButtonLabel": "Imenakiliwa!",
-    "copyToClipboardButtonLabel": "Nakili kwenye Ubao wa Kunakili"
+    "copyToClipboardButtonLabel": "Nakili kwenye Ubao wa Kunakili",
+    "closeTemplate": "Funga kiolezo"
   },
   "crisisCopingPlan": {
     "title": "Mpango wa Kukabiliana na Dharura",
     "description": "Tengeneza mpango wa usalama wa kibinafsi kwa wakati mgumu.",
-    "introText": "Mpango wa usalama uliopangwa kulingana na muundo wa Stanley-Brown. Ukamilishe na mtaalamu wako au peke yako.",
+    "introText": "Mpango wa hatua kwa hatua wa kukabiliana na dharura. Ujaze peke yako au pamoja na mtaalamu wako.",
     "warningSigns": "Dalili za Onyo",
     "copingStrategies": "Mbinu za Kukabiliana",
     "trustedContacts": "Mawasiliano ya Kuaminika",
@@ -1134,7 +1587,15 @@
       "Ongeza watu na mahali yanayokusaidia kujihisi umekengeushwa au umetulia.",
       "Orodhesha mawasiliano ya msaada na wataalamu ili namba ziwe mahali pamoja tayari.",
       "Uhifadhi, na urudi kuusasisha wakati wowote hali yako inabadilika."
-    ]
+    ],
+    "savedOnDevice": "Imehifadhiwa kwenye kifaa hiki",
+    "savedOnDeviceBody": "Unaweza kuufungua hapa wakati wowote. Utaongezwa kwenye akaunti yako utakapoufungua tena ukiwa mtandaoni.",
+    "removeItem": "Ondoa \"{{item}}\"",
+    "addItem": "Ongeza kwenye {{title}}",
+    "removeContact": "Ondoa \"{{name}}\"",
+    "removeProfessional": "Ondoa \"{{name}}\"",
+    "addSupportContact": "Ongeza mtu wa kukusaidia",
+    "addProfessional": "Ongeza mtaalamu"
   },
   "innerCriticTranslator": {
     "title": "Mtafsiri wa Mkosoaji wa Ndani",
@@ -1166,7 +1627,7 @@
     "compassionateTranslationLabel": "Tafsiri ya huruma:",
     "tryThis": "Jaribu hii:",
     "nextTip": "Dokezo linalofuata",
-    "saveToLibrary": "Hifadhi kwenye Maktaba",
+    "saveToLibrary": "Hifadhi tafsiri",
     "needInspiration": "Unahitaji hamasa? Jaribu mfano:",
     "yourKinderVocabulary": "Msamiati Wako wa Upole",
     "backToTranslator": "Rudi kwa mtafsiri",
@@ -1176,7 +1637,7 @@
     "toastSavedDescription": "Imeongezwa kwenye maktaba yako ya msamiati wa upole.",
     "toastDeletedTitle": "Imefutwa",
     "toastDeletedDescription": "Tafsiri imeondolewa.",
-    "howToSummary": "Mkosoaji wako wa ndani anapopaza sauti, zana hii inakusaidia kukamata wazo kali na kuliandika tena kwa sauti ya upole zaidi, ya kweli zaidi.",
+    "howToSummary": "Tambua fikra kali na uiandike upya kwa sauti ya upole na haki zaidi.",
     "howToSteps": [
       "Andika hasa kinachosemwa na mkosoaji wako wa ndani.",
       "Tumia dokezo la mwongozo ikiwa umekwama kuhusu jinsi ya kujibu.",
@@ -1213,7 +1674,7 @@
     "toastSavedTitle": "Maandalizi ya kipindi yamehifadhiwa",
     "toastSavedDescription": "Maelezo yako yako tayari kwa kipindi chako kijacho.",
     "toastSaveFailedTitle": "Imeshindwa kuhifadhi maelezo yako",
-    "howToSummary": "Andika kilichotokea wiki hii na unachotaka kuleta, ili uingie kwenye kipindi chako kijacho ukiwa tayari badala ya kujaribu kukumbuka yote papo kwa papo.",
+    "howToSummary": "Andika kilichotokea wiki hii na unachotaka kuzungumzia, ili ufike ukiwa tayari.",
     "howToSteps": [
       "Andika matukio ya wiki na jinsi yalihisi yakiwa bado mapya.",
       "Andika kitu kimoja unachotaka zaidi kuleta.",
@@ -1259,13 +1720,14 @@
     "entryIntensity": "{{emotion}} · Ukali {{intensity}}/10",
     "emptyTitle": "Hakuna visababishi vilivyorekodiwa bado.",
     "emptySubtitle": "Kufuatilia mielekeo kunakusaidia wewe na mtaalamu wako.",
-    "howToSummary": "Fuatilia kinachosababisha hisia kali, jinsi zilivyokali, na jinsi ulijibu. Mielekeo inaonekana pindi unapolinganisha maingizo kadhaa.",
+    "howToSummary": "Andika kilichochochea hisia kali na jinsi ulivyoitikia. Mielekeo huonekana baada ya maandishi machache.",
     "howToSteps": [
       "Rekodi hali mara unavyoweza baadaye, maelezo yakiwa bado mapya.",
       "Chagua hisia iliyosababishwa na upime jinsi ilivyokuwa kali.",
       "Andika jinsi ulijibu kwa kweli. Si jinsi ungependa ungejibu.",
       "Kagua maingizo yaliyopita mara kwa mara kugundua visababishi vinavyojirudia au majibu ya msaada."
-    ]
+    ],
+    "deleteEntryAriaLabel": "Futa ingizo"
   },
   "weeklyReflection": {
     "title": "Tafakari ya Wiki",
@@ -1289,7 +1751,7 @@
     "habitHint": "Tabia ya dakika 5 ya kila wiki inayokua kwa haraka.",
     "toastSavedTitle": "Tafakari imehifadhiwa",
     "toastSavedDescription": "Kazi nzuri kutafakari juu ya wiki yako.",
-    "howToSummary": "Kujisajili kifupi cha kila wiki na nafsi yako (nini kilichokwenda vizuri, nini kilichokuwa kigumu, na ungefanya nini kingine) kinajenga ufahamu wa nafsi kwa muda.",
+    "howToSummary": "Kilichokwenda vizuri, kilichokuwa kigumu, na ambacho ungefanya tofauti. Mtazamo mfupi wa wiki iliyopita.",
     "howToSteps": [
       "Andika kitu kimoja au viwili vilichokwenda vizuri wiki hii.",
       "Andika kilichohisi kuwa kigumu au changamoto.",
@@ -1310,7 +1772,7 @@
     "toastAddedTitle": "Changamoto imeongezwa",
     "toastAddFailedTitle": "Imeshindwa kuhifadhi changamoto",
     "toastRemovedTitle": "Changamoto imeondolewa",
-    "howToSummary": "Weka changamoto ndogo za kijamii, fuatilia majaribio yako, na jenga kujiamini hatua kwa hatua. Lengo ni mazoezi, si ukamilifu.",
+    "howToSummary": "Weka changamoto ndogo za kijamii na uzifuatilie. Mazoezi, si ukamilifu.",
     "howToSteps": [
       "Ongeza changamoto ndogo ya kijamii. Chagua mfano au andika yako mwenyewe.",
       "Pima jinsi inahisi kuwa ngumu kabla ya kuijaribu.",
@@ -1329,7 +1791,7 @@
     "difficultyMedium": "Kati",
     "difficultyHigh": "Juu",
     "saving": "Inahifadhi…",
-    "cancel": "Ghairi",
+    "cancel": "Rudi nyuma",
     "orPickExample": "Au chagua mfano:",
     "loadingChallenges": "Inapakia changamoto zako…",
     "difficultyShort": "Ugumu {{value}}/10",
@@ -1344,17 +1806,19 @@
   "coldReset": {
     "toastLoggedTitle": "Imerekodiwa",
     "toastLogFailedTitle": "Imeshindwa kurekodi hili. Urejeshaji wako bado unahesabika, lakini hatukuweza kuhifadhi",
-    "howToSummary": "Baridi inapunguza mapigo ya moyo wako ndani ya sekunde kwa kuamsha mwitikio wa kupiga mbizi wa mwili wako. Fanya hatua zote tatu kwa mpangilio, au ruka mbele na \"Hatua inayofuata\" ukiwa tayari kuendelea.",
+    "howToSummary": "Kitu cha baridi kwenye ngozi yako kinaweza kupunguza mapigo ya moyo wako na kupunguza makali. Hatua tatu; gusa \"Hatua inayofuata\" ili kuendelea mapema.",
     "howToSteps": [
       "Mwagia au shikilia kitu baridi usoni au kwenye kifundo cha mkono kwa muda wote wa hatua.",
       "Tumia \"Hatua inayofuata\" kuendelea mapema, au acha kipima muda kiishe. Vyote viwili vinakusogeza mbele.",
       "Baada ya hatua ya mwisho, tambua pumzi yako kabla ya kugusa \"Nimekamilisha\"."
-    ]
+    ],
+    "caution": "Ruka hatua za baridi ikiwa una ugonjwa wa moyo, shinikizo la chini la damu, tatizo la ulaji au hali inayoathiriwa na baridi, isipokuwa daktari wako aseme ni salama. Hatua ya 3 inamfaa kila mtu.",
+    "intro": "Maji ya baridi kiasi yanaweza kupunguza mapigo ya moyo wako na kupunguza makali. Hatua tatu, kama dakika mbili."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Imeshindwa kuhifadhi hili. Bado linahesabika, lakini hatukuweza kulirekodi",
     "oneWordPlaceholder": "Neno moja",
-    "howToSummary": "Kuweka neno moja kwa hisia kunatuliza sehemu ya ubongo inayoisababisha. Chagua neno, kaa nalo kwa pumziko fupi, kisha sema jinsi linavyohisi.",
+    "howToSummary": "Kutaja hisia huisaidia kutulia. Chagua neno, tulia kidogo, kisha useme linahisi vipi.",
     "howToSteps": [
       "Gusa moja ya maneno yaliyopendekezwa, au andika yako mwenyewe.",
       "Jisemee sentensi na uruhusu neno kuwepo bila kujaribu kulirekebisha.",
@@ -1392,7 +1856,7 @@
     "save": "Hifadhi",
     "saved": "Karatasi imehifadhiwa!",
     "history": "Historia",
-    "howToSummary": "Kulingana na muundo wa Hatua za Mabadiliko, karatasi hii inakusaidia kubaini hasa uko wapi na mpito, ili uchukue hatua inayowezekana inayofuata badala ya kusukuma kuelekea moja iliyo mbali sana.",
+    "howToSummary": "Tambua ulipo kuhusu badiliko, ili uchukue hatua inayofuata inayokufaa badala ya iliyo mbali mno.",
     "howToSteps": [
       "Elezea mabadiliko au mpito maalum unaopitia.",
       "Chagua hatua inayolingana kwa ukweli na mahali ulipo sasa hivi. Si mahali ungependa kuwa.",
@@ -1401,7 +1865,7 @@
     ]
   },
   "common": {
-    "cancel": "Ghairi",
+    "cancel": "Rudi nyuma",
     "save": "Hifadhi",
     "back": "Rudi",
     "next": "Inayofuata",
@@ -1482,7 +1946,7 @@
       "lowDesc": "Majibu yako yanaonyesha mambo yanadhibitiwa kwa kiasi kikubwa sasa hivi.",
       "moderateDesc": "Mkazo halisi fulani unaonekana. Unastahili mabadiliko machache madogo kabla hauongezeke zaidi.",
       "highDesc": "Hii ni mengi kubeba. Hatua hapa chini zinastahili kutekelezwa, si kusomwa tu.",
-      "criticalDesc": "Majibu yako yanaelezea kiwango cha mkazo kigumu kudumisha. Tafadhali pia zingatia kuzungumza na mtaalamu wako au mtaalamu mwingine kuhusu hili."
+      "criticalDesc": "Kiwango hiki cha mkazo ni kigumu kukiendeleza. Tafadhali zungumza na mtaalamu wako au mtaalamu mwingine kuhusu hilo."
     },
     "recommendations": {
       "overload": [
@@ -1505,7 +1969,7 @@
         "Hii ni ishara ya kufanya mabadiliko makubwa. usijisukume peke yako"
       ]
     },
-    "howToSummary": "Tathmini hii inapima uchovu wa kupindukia katika vipimo vitatu ili uweze kuona kinachosababisha kwa kweli, si tu kwamba unajihisi umechoka kupindukia.",
+    "howToSummary": "Kagua uchovu wa kupindukia katika maeneo matatu ili uone unasababishwa na nini.",
     "howToSteps": [
       "Jibu kwa ukweli kulingana na jinsi ulivyojihisi hivi karibuni, si jinsi unavyofikiri unapaswa kujihisi.",
       "Pitia maswali yote tisa. Kila moja linachangia kwenye mojawapo ya vipimo vitatu hapa chini.",
@@ -1513,32 +1977,33 @@
       "Fanya tena mara kwa mara na ukague historia yako kuona kama mambo yanaboreka."
     ],
     "recommendationsBasedOn": "Kulingana zaidi na alama yako ya {{dimension}}. Hapo ndipo hizi zitasaidia zaidi.",
-    "recommendationsBalanced": "Maeneo yako matatu yamesawazishwa kwa kiasi kikubwa, hivyo hizi zinagusa kidogo kila kitu."
+    "recommendationsBalanced": "Maeneo yako matatu yamesawazishwa kwa kiasi kikubwa, hivyo hizi zinagusa kidogo kila kitu.",
+    "savedTitle": "Tathmini imehifadhiwa"
   },
   "tippSkillTool": {
-    "title": "Ujuzi wa TIPP. Udhibiti wa DBT",
-    "description": "TIPP inazingatia fiziolojia ya mwili wako kupunguza hisia zinazozidi kwa haraka. Chagua mbinu.",
+    "title": "Ujuzi wa TIPP",
+    "description": "Njia nne za haraka za kutumia mwili ili kushusha hisia kali. Chagua moja.",
     "techniques": {
       "temperature": {
         "label": "Joto",
-        "tagline": "Poza mfumo wako wa neva haraka",
+        "tagline": "Maji ya baridi kiasi ya kupunguza kasi",
         "steps": [
-          "Jaza bakuli na maji baridi au shikilia pakiti ya barafu.",
-          "Vuta pumzi ndefu na uishikilie (ikiwa unastarehe).",
-          "Zamisha uso wako kwenye maji baridi kwa sekunde 30, AU shikilia pakiti ya barafu usoni/vifundo vya mkono wako.",
-          "Zingatia hisia ya kimwili. baridi inashinda ukali wa kihisia.",
-          "Rudia mara 2-3 kama inahitajika."
+          "Kwanza: ruka hii ikiwa una ugonjwa wa moyo, shinikizo la chini la damu, tatizo la ulaji au hali inayoathiriwa na baridi, isipokuwa daktari wako aseme ni salama.",
+          "Jaza bakuli maji ya baridi kiasi, au tumia kitambaa cha baridi kiasi chenye unyevu au pakiti ya baridi iliyofungwa kwa kitambaa.",
+          "Inama mbele na uweke maji ya baridi kiasi au kitambaa usoni kwa sekunde 15 hadi 30. Endelea kupumua kawaida.",
+          "Tambua hisia ya ubaridi. Kwa watu wengi hupunguza mapigo ya moyo na kutuliza hisia.",
+          "Pumzika, kisha rudia mara moja au mbili ikiwa inasaidia."
         ]
       },
       "intense-exercise": {
         "label": "Mazoezi Makali",
         "tagline": "Teketeza nguvu za kihisia",
         "steps": [
-          "Chagua mwendo mkali: kurukaruka, kukimbia mahali, push-ups, au kupanda ngazi kwa haraka.",
-          "Fanya kwa nguvu uwezavyo kwa dakika 20. au angalau dakika 5 ikiwa 20 haiwezekani.",
+          "Chagua mwendo ulio salama kwa mwili wako: kutembea haraka, kupanda ngazi, kucheza dansi au kukimbia papo hapo.",
+          "Sogea kwa kasi ya kutosha ili mapigo ya moyo wako yapande, kwa dakika chache au hadi 20 ikiwa huna shida.",
           "Zingatia pumzi na mwili wako, si hisia.",
-          "Baada ya: punguza kasi hatua kwa hatua, nyoosha, kunywa maji.",
-          "Tambua jinsi ukali wako wa kihisia umebadilika."
+          "Baadaye, punguza kasi taratibu, jinyooshe na unywe maji kidogo.",
+          "Acha mara moja ukihisi maumivu ya kifua, kuzimia au kukosa pumzi kusiko kwa kawaida. Pata msaada wa kitabibu kama hali haitulii."
         ]
       },
       "paced-breathing": {
@@ -1584,19 +2049,22 @@
     "useAnotherTechnique": "Tumia mbinu nyingine",
     "toastSaved": "Kipindi cha TIPP kimehifadhiwa",
     "toastSaveFailed": "Imeshindwa kuhifadhi. jaribu tena",
-    "howToSummary": "TIPP inatumia fiziolojia ya mwili wako kupunguza hisia zinazozidi kwa haraka. Chagua mbinu moja na uifuate.",
+    "howToSummary": "Chagua mbinu moja na uifuate hadi mwisho.",
     "howToSteps": [
       "Chagua mbinu inayolingana na unachopata sasa hivi.",
       "Pima jinsi hisia ilivyokali kabla ya kuanza.",
       "Fuata hatua za mbinu hiyo.",
       "Pima ukali tena baadaye kuona kilichobadilika."
-    ]
+    ],
+    "breatheIn": "Vuta pumzi",
+    "breatheHold": "Shikilia",
+    "breatheOut": "Toa pumzi"
   },
   "attachmentStylesGuide": {
     "title": "Mitindo ya Kuunganika",
-    "description": "Jinsi ulivyojifunza kuunganika mapema maishani kunaunda mifumo yako ya mahusiano leo. Ufahamu ni hatua ya kwanza kwa mabadiliko.",
+    "description": "Jinsi ulivyojifunza kuungana na watu mapema maishani huathiri mahusiano yako sasa.",
     "keyTakeawayLabel": "Jambo muhimu",
-    "keyTakeaway": "Mitindo ya kuunganika si ya kudumu. Kwa ufahamu na mazoezi. mara nyingi kwenye tiba. unaweza kujenga mtindo wa \"kuunganika salama kilichopatikana\" kwa muda. Watu wengi wanaonyesha mchanganyiko wa mitindo kulingana na muktadha.",
+    "keyTakeaway": "Mitindo haijafungwa. Kwa kujitambua na mazoezi, mara nyingi katika tiba, unaweza kujenga usalama zaidi. Watu wengi ni mchanganyiko.",
     "styles": {
       "secure": {
         "name": "Salama",
@@ -1639,19 +2107,19 @@
         ]
       }
     },
-    "howToSummary": "Jinsi ulivyojifunza kuunganika mapema maishani kunaunda mifumo yako ya mahusiano sasa. Gusa mtindo kila moja kuona sifa zake.",
+    "howToSummary": "Gusa kila mtindo ili uone sifa zake.",
     "howToSteps": [
       "Gusa mtindo wa kuunganika kila moja kusoma mfumo wake wa msingi na sifa.",
-      "Tambua mtindo gani (au ngapi) unasikika kama wewe zaidi. Watu wengi ni mchanganyiko kulingana na uhusiano.",
+      "Tambua ni mitindo gani inafanana nawe. Watu wengi ni mchanganyiko.",
       "Itumie kama mahali pa kuanzia kwa kujielewa, si lebo ya kudumu."
     ]
   },
   "stressResponseExplainer": {
     "title": "Jibu la Msongo",
-    "description": "Mfumo wako wa neva una majibu manne ya kiotomatiki kwa tishio linaloonekana. Hakuna lililo \"vibaya\". ni mbinu za kuishi.",
+    "description": "Mwili wako una miitikio minne ya kiotomatiki kwa tishio. Hakuna ulio na kosa. Ni njia za kuendelea kuishi.",
     "signsOf": "Dalili za jibu la {{name}}:",
     "keyTakeawayLabel": "Jambo muhimu",
-    "keyTakeaway": "Majibu haya ni ya kiotomatiki. mwili wako unajaribu kukulinda. Kujifunza kutambua jibu gani ndio chaguo lako la kawaida kunakusaidia kuchagua mwitikio wa makusudi zaidi.",
+    "keyTakeaway": "Miitikio hii ni ya kiotomatiki: mwili wako unakulinda. Kujua wako wa kawaida hukusaidia kuchagua cha kufanya baadaye.",
     "tryTipp": "Jaribu Ujuzi wa TIPP kwa udhibiti →",
     "responses": {
       "fight": {
@@ -1695,7 +2163,7 @@
         ]
       }
     },
-    "howToSummary": "Mfumo wako wa neva una majibu manne ya kiotomatiki kwa tishio linaloonekana. Gusa kila moja kuona dalili zake na ujifunze ni lipi ndio chaguo lako la kawaida.",
+    "howToSummary": "Gusa kila mwitikio ili uone dalili zake na utambue wako wa kawaida.",
     "howToSteps": [
       "Gusa jibu kila moja kuona dalili zake.",
       "Tambua lile linalohisi kuwa la kawaida zaidi kwako chini ya msongo.",
@@ -1704,9 +2172,9 @@
   },
   "windowOfToleranceExplainer": {
     "title": "Dirisha la Uvumilivu",
-    "description": "Mfumo wako wa neva una \"dirisha\" ambapo unaweza kukabiliana na msongo. Nje ya dirisha hili, unapoteza udhibiti.",
+    "description": "Kuna eneo ambalo unaweza kukabiliana na msongo. Nje yake, unajihisi umesisimka mno au umejifunga.",
     "keyTakeawayLabel": "Jambo muhimu",
-    "keyTakeaway": "Majeraha, msongo, na ukosefu wa usingizi vyote vinapunguza dirisha lako. Tiba, ujuzi wa udhibiti, na kujitunza vinalipanua. Lengo si kutowahi kutoka dirisha lako. ni kurudi kwa haraka zaidi.",
+    "keyTakeaway": "Msongo, kiwewe na usingizi mbaya hupunguza dirisha. Mapumziko, tiba na ujuzi wa kutuliza hulipanua. Lengo ni kurudi haraka zaidi, si kutotoka kamwe.",
     "tryBreathing": "Jaribu mazoezi ya kupumua na kutuliza →",
     "zones": {
       "hyperarousal": {
@@ -1746,7 +2214,7 @@
         "regulation": "Mwendo, msisimko wa hisia, mabadiliko ya joto"
       }
     },
-    "howToSummary": "Mfumo wako wa neva una eneo ambapo unaweza kukabiliana vizuri na msongo. Soma eneo kila moja kutambua wakati umeondoka na kinachokusaidia kurudi.",
+    "howToSummary": "Soma kila eneo ili utambue unapokuwa umetoka kwenye dirisha na kinachokusaidia kurudi.",
     "howToSteps": [
       "Soma kupitia maeneo yote matatu kuelewa wigo kamili.",
       "Tambua eneo gani upo sasa hivi.",
@@ -1756,14 +2224,14 @@
   "urgeSurfingTimer": {
     "title": "Kipima Muda cha Kuelea na Hamu",
     "activeTitle": "Kuelea na Hamu",
-    "description": "Hamu kali hufikia kilele na kupita katika dakika 15-20. Zana hii inakuongoza kuelea kwenye wimbi badala ya kutenda juu yake.",
+    "description": "Hamu hupanda na kupita kwa kama dakika 15 hadi 20. Lipande wimbi badala ya kuitenda.",
     "whatUrge": "Hamu gani unayopata?",
     "urgePlaceholder": "mfano Hamu ya kunywa, hamu ya kuvinjari, hamu ya kujitenga…",
     "howIntenseNow": "Ni kali kiasi gani sasa hivi? ({{intensity}}/10)",
     "barelyNoticeable": "0. Haionekani kabisa",
     "overwhelming": "10. Inazidi",
     "howItWorksLabel": "Jinsi kuelea na hamu inavyofanya kazi:",
-    "howItWorksDesc": "Unatazama hamu kama wimbi. bila kupigana nayo au kuikubali. Maelekezo yaliyoelekezwa yanaonekana kila dakika 3 kukusaidia kubaki hapa. Hamu nyingi zinapoteza kilele chake cha ukali ndani ya dakika 15.",
+    "howItWorksDesc": "Itazame hamu kama wimbi, bila kupigana nayo wala kuikubali. Kidokezo huonekana kila dakika 3. Hamu nyingi hupungua ndani ya dakika 15.",
     "startSurf": "Anza kuelea kwa dakika 15",
     "pause": "Simamisha",
     "resume": "Endelea",
@@ -1775,7 +2243,7 @@
     "saveFinish": "Hifadhi na kamilisha",
     "saving": "Inahifadhi…",
     "surfedTheWave": "Umeelea kwenye wimbi.",
-    "intensityDropped": "Ukali wa hamu umeshuka kwa alama {{points}}. Hiyo ni mfumo wako wa neva ukithibitisha kuwa unaweza kuvumilia.",
+    "intensityDropped": "Hamu imeshuka kwa pointi {{points}}. Umeivumilia hadi ikapita.",
     "stayedWithDiscomfort": "Umekaa na usumbufu bila kutenda juu yake. Hiyo ndiyo mazoezi.",
     "startNewSession": "Anza kipindi kipya",
     "toastSaved": "Kipindi kimehifadhiwa. vizuri sana",
@@ -1786,7 +2254,7 @@
       "p2": "Hamu ni kama mawimbi. yanakua, yanafikia kilele, na kupita. Wewe ni ufukwe, si wimbi.",
       "p3": "Tazama hamu bila kuihukumu. Ni taarifa, si amri.",
       "p4": "Umepita nusu. Hamu nyingi zinafikia kilele kati ya dakika 5-10. Tambua ikiwa inabadilika.",
-      "p5": "Wewe si hamu yako. Kuna nafasi kati ya hisia na kitendo. Upo kwenye nafasi hiyo."
+      "p5": "Wewe si hamu yako. Kuna nafasi kati ya hisia na kitendo."
     },
     "howToSteps": [
       "Tambua hamu bila kutenda juu yake.",
@@ -1796,7 +2264,7 @@
   },
   "relapsePreventionPlan": {
     "title": "Mpango wa Kinga ya Kurudi Nyuma",
-    "description": "Tambua hatari zako na jenge mpango wa kubaki kwenye njia. Ukague hii mara kwa mara na mtaalamu wako.",
+    "description": "Jua hatari zako na uwe na mpango wa kubaki kwenye njia. Upitie pamoja na mtaalamu wako.",
     "commitmentsLabel": "Ahadi zangu",
     "commitmentsSubtitle": "Unajitolea nini? Liandike kwa maneno yako mwenyewe.",
     "commitmentsPlaceholder": "mfano, Ninajitolea kuwasiliana kabla mambo kuwa mabaya zaidi...",
@@ -1825,13 +2293,15 @@
         "placeholder": "mfano, Mtaalamu wangu, rafiki yangu wa karibu Sarah..."
       }
     },
-    "howToSummary": "Tambua hatari zako kabla zinageuka kuwa kurudi nyuma, na uwe na mpango tayari kwa wakati unaouhitaji.",
+    "howToSummary": "Tambua hatari zako mapema na uwe na mpango tayari.",
     "howToSteps": [
       "Orodhesha visababishi vyako na dalili za onyo mapema kwa ukweli, hata vidogo.",
       "Andika mbinu za kukabiliana unazoweza kutumia kwa kweli wakati huo, si kwa nadharia tu.",
       "Ongeza watu unaoweza kuwafikia, na ujitolee kufanya hivyo kabla mambo kuwa mabaya zaidi.",
       "Kagua mpango huu mara kwa mara na mtaalamu wako na usasishe unavyojifunza zaidi kuhusu nafsi yako."
-    ]
+    ],
+    "removeItem": "Ondoa \"{{item}}\"",
+    "addItem": "Ongeza kwenye {{title}}"
   },
   "needFinder": {
     "showMe": "Nionyeshe",
@@ -1841,8 +2311,8 @@
   },
   "stabilitySprint": {
     "meta": {
-      "title": "Mbio za Uthabiti za Siku 7",
-      "description": "Jenga msingi wa afya yako ya akili katika siku 7"
+      "title": "Wiki moja ya kujikwamua",
+      "description": "Kozi ya hiari ya siku 7: swali moja na hatua moja ya vitendo kwa siku."
     },
     "dashboard": "Dashibodi",
     "back": "Rudi",
@@ -1875,7 +2345,7 @@
       },
       "2": {
         "title": "Udhibiti wa kupumua chini ya shinikizo",
-        "subtitle": "Kupumua kwa 4-7-8 kulikoelekezwa na kipima muda"
+        "subtitle": "Kupumua polepole: vuta kwa nne, toa kwa sita"
       },
       "3": {
         "title": "Kamata wazo",
@@ -1897,6 +2367,34 @@
         "title": "Tafakari ya maendeleo",
         "subtitle": "Kagua wiki yako na usherehekee"
       }
+    },
+    "plain": {
+      "backHome": "Rudi Nyumbani",
+      "doneLabel": "Imekamilika",
+      "courseTitle": "Wiki moja ya kujikwamua",
+      "toastDone": "Endeleza ujuzi huu kwenye Mazoezi ya kila siku.",
+      "subtitlePractical": "Hatua moja ya vitendo kwa siku, kwa unachokabiliana nacho.",
+      "builtAround": "Imejengwa kuzunguka ulichochagua",
+      "changeAreas": "Badilisha haya",
+      "noAreasTitle": "Tuambie unachotaka kusaidiwa",
+      "noAreasBody": "Chagua kilicho akilini mwako na kila siku itaandaliwa kuzunguka hilo. Unaweza pia kuanza bila kuchagua.",
+      "chooseAreas": "Chagua maeneo ya lengo",
+      "forArea": "Kwa: {{area}}",
+      "doneTitle": "Umemaliza wiki yako ya kwanza",
+      "doneBodyPractical": "Umetaja kinachoendelea, umepanga kwa ajili ya wakati mgumu zaidi, umejaribu fikra iliyokuwa ikiendeleza hali hiyo, umeonyesha kinachoichochea na umefanya mazoezi ya sauti ya haki zaidi. Lengo la leo linaendelea kutoka hapa, hatua moja ndogo kila siku.",
+      "toFocus": "Nenda kwenye Lengo la leo",
+      "toPractice": "Nenda kwenye Mazoezi ya kila siku",
+      "youWrote": "Ulichoandika wiki hii",
+      "introPractical": "Siku saba, kama dakika tano kila moja. Kila siku huuliza swali moja kuhusu unachokabiliana nacho hasa na hukupa jambo moja la vitendo la kufanya kulihusu, kama ambavyo mtaalamu wa tiba angefanya. Unafanya moja, kisha unarudi kesho kwa inayofuata.",
+      "start": "Anza siku ya 1",
+      "dayDone": "Siku ya {{day}} imekamilika",
+      "comeBackFor": "Kesho, siku ya {{day}}: {{title}}",
+      "tomorrowFor": "Kesho ni kwa: {{area}}",
+      "tomorrowQuestion": "Swali la kesho",
+      "untilThenLabel": "Kati ya sasa na wakati huo",
+      "comeBackHint": "Kila siku hufunguka saa 24 baada ya iliyotangulia.",
+      "todayFor": "Leo ni kwa: {{area}}",
+      "weekFor": "Wiki hii ilikuwa kwa: {{areas}}"
     }
   },
   "toolkitPage": {
@@ -1906,7 +2404,7 @@
     },
     "backAriaLabel": "Rudi",
     "heading": "Zana",
-    "intro": "Kila kitu cha vitendo mahali pamoja. Elezea unachopitia na tutafungua sahihi.",
+    "intro": "Kila kitu cha vitendo mahali pamoja, kimepangwa kulingana na wakati unapokihitaji.",
     "finder": {
       "heading": "Tuambie kwa ufupi unachopitia",
       "placeholder": "Sentensi moja au mbili zinatosha, mfano mawazo yanayokimbia kabla ya kulala, au kuogopa kazi kesho",
@@ -1923,7 +2421,11 @@
     "skillsHeading": "Ujuzi",
     "skillsIntro": "Mambo unayoyafanyia mazoezi zaidi ya mara moja. Yanahitaji kurudia badala ya mara moja, na yanakuwa rahisi zaidi kila wakati unaporudi.",
     "mainAriaLabel": "Zana",
-    "skillMeta": "dakika {{duration}} · fanya mazoezi tena"
+    "skillMeta": "dakika {{duration}} · fanya mazoezi tena",
+    "titlePlain": "Zana",
+    "tabExercises": "Mazoezi",
+    "tabExercisesHint": "Ujuzi kwa mada",
+    "subtitleSkills": "Ujuzi wa kujenga kati ya nyakati ngumu."
   },
   "saveAsMoment": {
     "button": "Badilisha kuwa tafakari ya Momenti",
@@ -1931,12 +2433,12 @@
   },
   "newExercises": {
     "vagusReset": {
-      "summary": "Mfuatano mfupi wa mwili unaoashiria usalama kwa mfumo wako wa neva: pumzi za polepole za kutoa, kuvuma, kutazama kote chumbani na unyoofu laini wa shingo.",
+      "summary": "Kutoa pumzi polepole, kuvuma kwa sauti, kutazama kote na kunyoosha shingo kwa upole ili kuusaidia mwili wako kuhisi salama.",
       "howTo": [
-        "Vuta pumzi kupitia pua yako, kisha vuta funda la pili dogo la hewa, kisha toa pumzi pole pole kupitia mdomo wako. Rudia mara tatu.",
+        "Vuta pumzi kupitia pua, ongeza hewa kidogo tena, kisha toa pumzi polepole. Mara tatu.",
         "Vuma sauti ya chini, thabiti kwa pumzi moja ndefu ya kutoa. Hisi mdundo kifuani na kooni mwako.",
-        "Zungusha kichwa chako pole pole na uruhusu macho yako kupumzika kwenye vitu vitano kuzunguka. Tambua upo hapa, sasa.",
-        "Fungamanisha vidole vyako nyuma ya kichwa chako na utazame upande mmoja kwa macho yako pekee kwa sekunde 30, kisha upande mwingine."
+        "Geuza kichwa chako polepole na utulize macho yako kwenye vitu vitano vinavyokuzunguka.",
+        "Pishanisha vidole vyako nyuma ya kichwa. Tazama upande mmoja kwa macho tu kwa sekunde 30, kisha upande mwingine."
       ],
       "fields": {
         "before": {
@@ -1972,7 +2474,7 @@
       }
     },
     "taskDeescalator": {
-      "summary": "Wakati kazi inahisi kubwa sana kuanza, ipunguze hadi hatua ya kwanza inachukua dakika mbili au chini. Inasaidia kwa ADHD, hisia ya chini na kuzidiwa.",
+      "summary": "Punguza kazi hadi hatua ya kwanza ichukue dakika mbili au chini.",
       "howTo": [
         "Taja kazi unayoendelea kuikwepa.",
         "Tambua kinachoifanya ihisi ngumu kuanza.",
@@ -2023,6 +2525,7 @@
       "grief": "Majonzi na hasara",
       "sleep": "Usingizi",
       "burnout": "Uchovu wa kazi"
-    }
+    },
+    "all": "Zote"
   }
 }

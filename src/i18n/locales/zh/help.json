@@ -18,7 +18,10 @@
     "worksInEU": "适用于欧盟及许多其他国家",
     "policeFireMedical": "警察、消防、医疗",
     "emergencyServices": "紧急服务",
-    "tapToCall": "点击号码拨打电话。如果您不确定要使用哪个，请尝试拨打112（在许多国家/地区适用）。"
+    "tapToCall": "点击号码拨打电话。如果您不确定要使用哪个，请尝试拨打112（在许多国家/地区适用）。",
+    "callNumber": "拨打 {{number}}",
+    "inCountry": "{{country}}紧急服务",
+    "elsewhere": "现在身在别处？"
   },
   "crisis": {
     "title": "危机支持",
@@ -26,7 +29,8 @@
     "hotlines": "危机热线",
     "text": "短信支持",
     "chat": "在线聊天",
-    "emergencyNotice": "如果您感到不安全、有自残念头或可能伤害他人，请立即联系当地紧急电话。Theralink 无法提供紧急服务。"
+    "emergencyNotice": "如果您感到不安全、有自残念头或可能伤害他人，请立即联系当地紧急电话。Theralink 无法提供紧急服务。",
+    "emergencyNoticeShort": "现在正处于危险中？请拨打当地紧急电话。"
   },
   "grounding": {
     "title": "稳定情绪技巧",
@@ -58,7 +62,9 @@
     "searchTip": "搜索“【您的国家】危机热线”或“心理健康热线”",
     "hospitalTip": "联系当地医院或医疗服务机构获取紧急心理健康支持",
     "generalEmergencyTip": "在许多国家/地区，通用紧急服务（如911、999或112）可以提供帮助",
-    "findHelpline": "查找热线 (findahelpline.com)"
+    "findHelpline": "查找热线 (findahelpline.com)",
+    "helplinesNearYou": "你附近的求助热线",
+    "callTitle": "拨打 {{title}}：{{phone}}"
   },
   "calm": {
     "title": "立即平静",
@@ -78,5 +84,11 @@
     "warningSigns": "警示迹象",
     "copingStrategies": "应对策略",
     "supportContacts": "支持联系人"
+  },
+  "orgSupport": {
+    "title": "来自你所在机构的支持",
+    "titleNamed": "来自 {{org}} 的支持",
+    "line": "员工援助热线",
+    "contact": "身心健康联系人"
   }
 }

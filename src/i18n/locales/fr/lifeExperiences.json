@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "La vie quotidienne et vous", "subtitle": "Ce qui vous accompagne la plupart des jours" },
-    "relationships": { "title": "Relations", "subtitle": "Les personnes qui façonnent vos journées" },
-    "loss_and_change": { "title": "Perte et changement", "subtitle": "Quelque chose qui a laissé une trace" },
-    "identity_and_meaning": { "title": "Identité et estime de soi", "subtitle": "Qui vous êtes, qui vous devenez" },
-    "work_and_money": { "title": "Travail, études et argent", "subtitle": "Les pressions que vous portez durant la semaine" },
-    "trauma_and_past": { "title": "Traumatismes et expériences difficiles", "subtitle": "Des choses qui pèsent encore" },
-    "parenthood": { "title": "Parentalité", "subtitle": "Le poids d'élever quelqu'un" },
-    "big_life_moments": { "title": "Grands moments de vie", "subtitle": "Des chapitres qui ont basculé" },
-    "hidden_struggles": { "title": "Luttes cachées", "subtitle": "Des choses que vous avez gardées pour vous" }
+    "daily_life_and_self": {
+      "title": "La vie quotidienne et vous",
+      "subtitle": "Ce qui vous accompagne la plupart des jours"
+    },
+    "relationships": {
+      "title": "Relations",
+      "subtitle": "Les personnes qui façonnent vos journées"
+    },
+    "loss_and_change": {
+      "title": "Perte et changement",
+      "subtitle": "Quelque chose qui a laissé une trace"
+    },
+    "identity_and_meaning": {
+      "title": "Identité et estime de soi",
+      "subtitle": "Qui vous êtes, qui vous devenez"
+    },
+    "work_and_money": {
+      "title": "Travail, études et argent",
+      "subtitle": "Les pressions que vous portez durant la semaine"
+    },
+    "trauma_and_past": {
+      "title": "Traumatismes et expériences difficiles",
+      "subtitle": "Des choses qui pèsent encore"
+    },
+    "parenthood": {
+      "title": "Parentalité",
+      "subtitle": "Le poids d'élever quelqu'un"
+    },
+    "big_life_moments": {
+      "title": "Grands moments de vie",
+      "subtitle": "Des chapitres qui ont basculé"
+    },
+    "hidden_struggles": {
+      "title": "Luttes cachées",
+      "subtitle": "Des choses que vous avez gardées pour vous"
+    },
+    "anxiety_and_fear": {
+      "title": "Anxiété et peur",
+      "subtitle": "Ce qui vous rend anxieux"
+    },
+    "health_and_body": {
+      "title": "Santé et corps",
+      "subtitle": "Comment votre corps vous affecte"
+    },
+    "habits_and_coping": {
+      "title": "Habitudes et façons de faire face",
+      "subtitle": "Des façons de faire face que vous voulez changer"
+    },
+    "belonging_and_identity": {
+      "title": "Appartenance et identité",
+      "subtitle": "Qui vous êtes dans le monde"
+    }
   },
   "items": {
     "mind_wont_switch_off": "Mon esprit est agité et ne s'arrête jamais",
@@ -102,6 +145,30 @@
     "alone_in_this": "Je me sens seul(e) face à ça",
     "pretending_im_fine": "Je fais semblant d'aller bien",
     "scared_to_be_judged": "J'ai peur d'être jugé(e)",
-    "thoughts_that_scare_me": "J'ai des pensées qui me font peur"
+    "thoughts_that_scare_me": "J'ai des pensées qui me font peur",
+    "panic_attacks": "J'ai des attaques de panique",
+    "health_worries": "Je m'inquiète beaucoup pour ma santé",
+    "social_situations_anxious": "Les situations sociales me donnent de l'anxiété",
+    "on_edge_most_of_time": "Je me sens à cran la plupart du temps",
+    "avoid_what_scares_me": "J'évite ce qui me fait peur",
+    "afraid_something_bad": "J'ai peur qu'il arrive quelque chose de grave",
+    "long_term_illness_or_pain": "Je vis avec une maladie ou une douleur de longue durée",
+    "body_working_against_me": "J'ai l'impression que mon corps se retourne contre moi",
+    "recovering_from_illness": "Je me remets d'une maladie ou d'une blessure",
+    "eating_hard_to_manage": "J'ai du mal à gérer mon alimentation",
+    "tired_all_the_time": "J'ai tout le temps de la fatigue",
+    "hormones_affecting_mood": "Les hormones ou la ménopause affectent mon humeur",
+    "drinking_more_than_id_like": "Je bois plus que je ne le voudrais",
+    "cant_stop_scrolling": "Je n'arrive pas à arrêter de faire défiler l'écran",
+    "food_to_cope": "Je mange pour tenir le coup",
+    "habit_to_break": "J'ai pris une habitude dont je veux me défaire",
+    "keep_putting_off": "Je remets sans cesse les choses à plus tard",
+    "hurt_myself_when_too_much": "Je me fais du mal quand c'est trop",
+    "dont_belong_anywhere": "J'ai l'impression de n'être à ma place nulle part",
+    "racism_or_discrimination": "J'ai vécu du racisme ou de la discrimination",
+    "far_from_home": "Je vis loin de chez moi ou de ma famille",
+    "might_be_neurodivergent": "Je pense avoir un fonctionnement neurodivergent (TDAH, autisme)",
+    "diagnosed_adhd_or_autism": "J'ai reçu un diagnostic de TDAH ou d'autisme",
+    "feel_different": "Je sens une différence entre moi et les gens autour de moi"
   }
 }

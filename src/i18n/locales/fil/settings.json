@@ -255,7 +255,7 @@
       },
       "personalization": {
         "title": "Mga personalized na mungkahi",
-        "description": "Pinapayagan si Thera na gamitin ang iyong mga check-in at pagninilay para hubugin ang Today's Focus at mga insight."
+        "description": "Hinahayaan ang Theralink na gamitin ang iyong mga check-in, pagninilay at piniling focus para hubugin ang Focus ngayong araw, mga insight at pribadong rekomendasyon."
       },
       "memory": {
         "title": "Tandaan ang mga bagay sa pagitan ng mga session",
@@ -359,9 +359,9 @@
     "bioLabel": "Pampublikong bio (2 pangungusap, hanggang 280 character)",
     "bioCounter": "{{count}}/280",
     "languagesLabel": "Mga wikang sinasalita",
-    "accreditationBodyLabel": "Accreditation body",
+    "accreditationBodyLabel": "Ahensya ng akreditasyon",
     "accreditationBodyPlaceholder": "hal. BACP",
-    "accreditationNumberLabel": "Registration number",
+    "accreditationNumberLabel": "Numero ng rehistrasyon",
     "showAccreditationLabel": "Ipakita ang aking accreditation sa publiko",
     "focusAreasLabel": "Ang mga natutulungan ko",
     "focusAreasPlaceholder": "Magdagdag ng sarili mo (hal. Postnatal anxiety). Pindutin ang Enter",
@@ -420,7 +420,9 @@
       "profileDeletedTitle": "Nabura ang pampublikong profile",
       "profileDeletedDescription": "Hindi ka na nakalista sa Maghanap ng Therapist.",
       "savedTitle": "Na-save ang mga pagbabago",
-      "savedDescription": "Na-update ang iyong pampublikong profile."
+      "savedDescription": "Na-update ang iyong pampublikong profile.",
+      "pendingTitle": "Ipinadala para suriin",
+      "pendingDescription": "Sinusuri ng team namin ang mga bagong listing bago lumabas sa direktoryo."
     },
     "saved": "Na-save"
   },
@@ -428,8 +430,8 @@
     "title": "Mga Notification",
     "description": "Piliin kung anong mga update ang gusto mong matanggap.",
     "dailyQuote": {
-      "label": "Isang sandali para ngayong araw",
-      "description": "Isang maikling pagninilay at banayad na paanyaya na mag-check in, sa oras na pipiliin mo sa ibaba"
+      "label": "Isang sandali para sa araw na ito",
+      "description": "Maikling pagninilay at banayad na paanyayang mag-check in, sa oras na pipiliin mo sa ibaba"
     },
     "circleReminders": {
       "label": "Mga Paalala sa Circle Session",
@@ -437,7 +439,7 @@
     },
     "weeklySummary": {
       "label": "Lingguhang Buod ng Progreso",
-      "description": "Isang lingguhang buod ng iyong paglalakbay sa kagalingan, tuwing Linggo sa oras na pipiliin mo sa ibaba"
+      "description": "Lingguhang buod ng wellness journey mo, tuwing Linggo sa oras na pipiliin mo sa ibaba"
     },
     "milestones": {
       "label": "Mga Nakamit na Milestone",
@@ -445,13 +447,13 @@
     },
     "checkinReminder": {
       "label": "Pang-araw-araw na Paalala sa Check-in",
-      "description": "Isang banayad na paalala na kumpletuhin ang iyong pang-araw-araw na check-in, sa oras na pipiliin mo sa ibaba"
+      "description": "Banayad na paalala para kumpletuhin ang pang-araw-araw mong check-in, sa oras na pipiliin mo sa ibaba"
     }
   },
   "nudgeTimeCard": {
     "title": "Kailan ka namin dapat abutin?",
-    "description": "Piliin ang eksaktong oras para sa iyong pang-araw-araw na paalala sa check-in, pang-araw-araw na sandali, at lingguhang buod ng progreso. Isang banayad na paalala, ayon sa iskedyul mo, hindi sa amin.",
-    "sendLabel": "Ipadala ang aking mga paalala nang",
+    "description": "Piliin ang eksaktong oras para sa paalala sa pang-araw-araw na check-in, pang-araw-araw na sandali at lingguhang buod ng progreso. Banayad na paalala, sa iskedyul mo, hindi sa amin.",
+    "sendLabel": "Ipadala ang mga paalala ko nang",
     "helperText": "Sa iyong lokal na oras ({{timezone}}). I-on o i-off ang bawat paalala sa itaas.",
     "toasts": {
       "saveFailedTitle": "Hindi ma-save",
@@ -552,7 +554,7 @@
     "cta": "Ulitin ang tour"
   },
   "twoStepVerificationCard": {
-    "title": "Two-step verification",
+    "title": "Dalawang-hakbang na beripikasyon",
     "description": "Magdagdag ng karagdagang code mula sa isang authenticator app sa bawat pag-sign in. Mariing inirerekomenda para sa mga therapist account.",
     "checking": "Sinusuri…",
     "enabledLabel": "Naka-enable",
@@ -579,5 +581,52 @@
       "disableFailedTitle": "Hindi ma-disable",
       "disabledTitle": "Na-off ang two-step verification"
     }
+  },
+  "privacyPage": {
+    "title": "Privacy",
+    "checkIns": "Mga Check-in",
+    "practices": "Mga sulat at practice",
+    "moments": "Mga na-save na sandali",
+    "momentsBody": "Mga bagay na na-capture mo para maalala",
+    "tryAgain": "Subukang muli",
+    "metaDescription": "Piliin kung ano ang makikita ng therapist mo.",
+    "subtitleChoose": "Ikaw ang pumipili kung ano ang makikita ng therapist mo. I-on ang gusto mong ibahagi, at i-off ang anumang gusto mong sarilinin.",
+    "heading": "Makikita ng therapist mo ang",
+    "checkInsBody": "Ang naramdaman mo, ang isinulat mo at ang mga resulta ng check-up mo",
+    "practicesBody": "Journal, Toolkit at Moments",
+    "note": "Ang pag-off ng isa ay itinatago rin ang mga na-save mo na sa uring iyon. Para gawing pribado ang isang entry, buksan ito sa",
+    "history": "History",
+    "never": "Hindi kailanman ipinapakita ang mga numero mo sa mood, stress, tulog at enerhiya at ang mga usapan mo kay Thera.",
+    "couldNotSave": "Hindi na-save iyon. Pakisubukang muli.",
+    "couldNotLoad": "Hindi na-load ang mga pinili mo sa privacy. Walang nabago."
+  },
+  "theraPlus": {
+    "notNow": "Ituloy ito",
+    "yourPlan": "Ang plano mo",
+    "name": "Thera Plus",
+    "rowValue": "Plano at billing",
+    "free": "Libre",
+    "freeBody": "100 sagot ni Thera kada araw. Kasama ang lahat ng iba pa sa Theralink.",
+    "perMonth": "bawat buwan",
+    "point1": "Hanggang 1,000 sagot ni Thera kada araw",
+    "point2": "Parehong Thera, parehong privacy",
+    "point3": "Magkansela anumang oras, dito sa Mga Setting",
+    "get": "Kunin ang Thera Plus",
+    "opening": "Binubuksan…",
+    "plusBody": "Hanggang 1,000 sagot ni Thera kada araw.",
+    "endsOn": "Magtatapos sa {{date}}. Sa iyo pa rin ang Thera Plus hanggang noon.",
+    "renewsOn": "Magre-renew sa {{date}} sa halagang £4.99.",
+    "receipts": "Mga resibo at payment card",
+    "keep": "Panatilihin ang Thera Plus",
+    "cancel": "Kanselahin ang Thera Plus",
+    "saving": "Sine-save…",
+    "confirmTitle": "Kanselahin ang Thera Plus?",
+    "confirmBody": "Sa iyo pa rin ito hanggang {{date}}. Pagkatapos noon, babalik ka sa 100 libreng sagot ni Thera kada araw. Hindi ka na sisingilin ulit.",
+    "confirmCancel": "Oo, kanselahin",
+    "cancelledToast": "Magtatapos ang Thera Plus sa {{date}}",
+    "keptToast": "Magpapatuloy ang Thera Plus",
+    "failed": "Hindi gumana. Pakisubukang muli.",
+    "loadFailed": "Hindi ma-load ang plano mo.",
+    "retry": "Subukang muli"
   }
 }

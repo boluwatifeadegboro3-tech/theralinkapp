@@ -64,7 +64,7 @@
     "explainer": "Sirkler er direkte, moderatorledede gruppesamlinger. En opplært moderator starter og leder hver samling. Du ser møtelenken når du er medlem.",
     "riskFlagNotice": "Tilgang til sirkler er midlertidig begrenset. Besøk <link>Få hjelp-siden</link>.",
     "couldNotLoadCircles": "Vi kunne ikke laste sirklene akkurat nå. Tilkoblingen din eller noe på vår side kan ha hikket.",
-    "noCirclesAvailable": "Det er ingen sirkler åpne for å bli med i akkurat nå. Sjekk igjen snart.",
+    "noCirclesAvailable": "Ingen sirkler er åpne akkurat nå. Nye åpnes jevnlig, så kom gjerne tilbake snart.",
     "tryAgain": "Prøv igjen",
     "allSessionsFull": "Alle samlinger er fulle",
     "allCirclesFullNotice": "Alle sirkler for dette temaet er for øyeblikket fulle. Bli med på ventelisten for å bli varslet når en plass åpner seg eller en ny sirkel opprettes.",
@@ -101,7 +101,38 @@
       "inviteDeclinedDesc": "Du har blitt fjernet fra ventelisten.",
       "reportSubmittedTitle": "Rapport sendt",
       "reportSubmittedDesc": "Takk for at du hjelper med å holde fellesskapet vårt trygt."
-    }
+    },
+    "back": "Tilbake",
+    "heroA": "Du er",
+    "heroB": "ikke den eneste.",
+    "heroSub": "Små grupper ledet av en opplært moderator.",
+    "noneJoined": "Du har ikke blitt med i en sirkel ennå.",
+    "howItWorks": "Slik fungerer sirkler",
+    "how": [
+      {
+        "title": "Bli med i en sirkel",
+        "body": "En liten gruppe med lignende erfaringer."
+      },
+      {
+        "title": "Møtes direkte",
+        "body": "En moderator starter og leder hver samling."
+      },
+      {
+        "title": "Del bare det du vil",
+        "body": "Å lytte er alltid nok."
+      }
+    ],
+    "yourCircle": "Din sirkel",
+    "findACircle": "Finn en sirkel",
+    "topicFilter": "Temaer",
+    "allTopics": "Alle",
+    "zoneYours": "Tidene vises i din tidssone.",
+    "zoneOther": "Tidene vises i {{zone}}-tid.",
+    "weekly": "Møtes hver uke",
+    "whatYouCover": "Dette går dere gjennom",
+    "youreIn": "Du er med",
+    "tryAnotherTime": "Prøv et annet tidspunkt",
+    "reportProblem": "Rapporter et problem"
   },
   "days": {
     "sunday": "Søndag",
@@ -121,7 +152,8 @@
       "Ingen oppfordring, spam eller rekruttering utenfor plattformen.",
       "Følg samlingsagendaer og tidsgrenser.",
       "Respekter personvernet. ikke del personlige detaljer."
-    ]
+    ],
+    "summary": "{{n}} regler som alle medlemmer godtar"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Samlingsagenda: {{title}}",
@@ -153,7 +185,7 @@
     "selectIssueTypePlaceholder": "Velg problemtype",
     "issueHarassment": "Trakassering",
     "issueInappropriateContent": "Upassende innhold",
-    "issueCrisisBehavior": "Krisepreget oppførsel / språk om selvskading",
+    "issueCrisisBehavior": "Kriseatferd / språk om selvskading",
     "issueMedicalAdvice": "Utrygge eller ukvalifiserte medisinske råd",
     "issueRuleViolation": "Brudd på regler eller grenser",
     "issueSpam": "Spam",
@@ -167,12 +199,15 @@
     "join": "Bli med"
   },
   "myCirclesSection": {
-    "heading": "Min sirkel",
+    "heading": "Din sirkel",
     "activeMember": "Aktivt medlem",
     "scheduleTBC": "Tidsplan ikke fastsatt",
     "dayPlural": "{{day}}er",
     "joinSession": "Bli med i samlingen",
-    "noLinkYet": "Ingen lenke ennå",
-    "leave": "Forlat"
+    "noLinkYet": "Lenken er ikke klar ennå",
+    "leave": "Forlat",
+    "nextSession": "Neste samling: {{when}}",
+    "people_one": "{{count}} person",
+    "people_other": "{{count}} personer"
   }
 }

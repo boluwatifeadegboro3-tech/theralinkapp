@@ -58,7 +58,7 @@ export function TherapistLanding({ onAudienceChange, faq }: { onAudienceChange: 
   const trust = [
     t('therapistLanding.p1', 'Encrypted. Never used to train AI.'),
     t('therapistLanding.p2', 'AI summarises. It never diagnoses or decides.'),
-    t('therapistLanding.p3', 'Clients see only what they choose to share.'),
+    t('therapistLanding.p3', 'You see only what clients choose to share.'),
   ];
   const audiences: { key: string; label: string; active?: boolean; onClick?: () => void; to?: string }[] = [
     { key: 'client', label: t('clientLanding.forMe', 'For me'), onClick: () => onAudienceChange('client') },

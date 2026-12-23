@@ -88,7 +88,9 @@
     "monthly": "Ежемесячно",
     "annual": "Ежегодно",
     "perYear": "/год",
-    "maybeLater": "Может быть позже"
+    "maybeLater": "Может быть позже",
+    "resetsIn_few": "Обновится через {{count}} часа",
+    "resetsIn_many": "Обновится через {{count}} часов"
   },
   "subscriptionCard": {
     "checkoutErrorTitle": "Ошибка",
@@ -129,7 +131,9 @@
     "upgradeToPremium": "Перейти на Premium",
     "messagesLeft_one": "Осталось {{count}} сообщение на сегодня",
     "messagesLeft_other": "Осталось {{count}} сообщений на сегодня",
-    "upgrade": "Улучшить"
+    "upgrade": "Улучшить",
+    "messagesLeft_few": "Сегодня осталось {{count}} сообщения",
+    "messagesLeft_many": "Сегодня осталось {{count}} сообщений"
   },
   "page": {
     "meta": {

@@ -31,7 +31,11 @@
     },
     "transcribing": "轉錄中...",
     "listeningSpeakNow": "正在聆聽……現在說話",
-    "aiDisclaimer": "Theralink 可能會出錯，不能替代專業護理。"
+    "aiDisclaimer": "Theralink 可能會出錯，不能替代專業護理。",
+    "messageLabel": "傳訊息",
+    "stopVoice": "停止語音輸入",
+    "startVoice": "用說的代替打字",
+    "send": "傳送訊息"
   },
   "chat": {
     "placeholder": "給Thera發訊息...",
@@ -64,7 +68,8 @@
     "timeoutDesc": "尚未收到回覆，請重試。",
     "retryHint": "該訊息未能傳送，請重試。",
     "connectionIssue": "連線出現問題",
-    "deleteError": "刪除對話失敗"
+    "deleteError": "刪除對話失敗",
+    "upgradePlus": "免費回覆明天會重新開始，或取得 Thera Plus，每天最多 1,000 則。"
   },
   "suggestions": {
     "title": "建議的主題",
@@ -79,7 +84,7 @@
   },
   "disclaimer": {
     "title": "AI支援免責宣告",
-    "text": "Thera提供支援性對話，但不能替代專業的心理健康護理。如果您遇到危機，請聯絡心理健康專業人士或緊急服務機構。"
+    "text": "Thera 提供支持性的對話，但不能取代專業的心理健康照護。如果你正處於危機中，請聯絡心理健康專業人員或緊急服務。"
   },
   "feedback": {
     "helpful": "這有幫助嗎？",
@@ -119,7 +124,7 @@
         "description": "如果大聲說出來讓你覺得太難，可以透過簡訊獲得支援。"
       },
       "nhs111": {
-        "description": "針對非致命但緊急的醫療和心理健康問題的幫助。"
+        "description": "不危及生命的緊急協助。撥打時請選擇心理健康選項。"
       }
     }
   },
@@ -134,15 +139,15 @@
     "carryingUpdate": {
       "content": "我注意到你更新了正在承受的事情。多告訴我一些最近發生了什麼。",
       "chips": [
-        "Where do I start?",
-        "Something changed",
+        "我該從哪裡開始？",
+        "有些事變了",
         "Sit with me"
       ]
     },
     "todaysFocus": {
       "content": "你開啟了今天的重點。現在什麼對你來說最重要？",
       "chips": [
-        "Talk it through",
+        "聊聊這件事",
         "I feel stuck",
         "Help me start"
       ]
@@ -150,17 +155,17 @@
     "rightNow": {
       "content": "你是從「此刻」過來的。此刻你的身體或內心正在發生什麼？",
       "chips": [
-        "I need to calm down",
-        "I feel overwhelmed",
-        "Let's slow down"
+        "我需要冷靜下來",
+        "我覺得不堪負荷",
+        "我們慢下來吧"
       ]
     },
     "laterToday": {
       "content": "你開啟了「稍後」。你希望這一天剩下的時間是什麼感覺？",
       "chips": [
         "I need a plan",
-        "I'm anxious about later",
-        "Help me pace myself"
+        "我為晚點的事感到焦慮",
+        "幫我調整步調"
       ]
     },
     "tonight": {
@@ -168,7 +173,7 @@
       "chips": [
         "Wind me down",
         "I can't sleep",
-        "Reflect with me"
+        "陪我反思"
       ]
     },
     "reflection": {
@@ -176,14 +181,14 @@
       "chips": [
         "Just listen",
         "Help me unpack",
-        "Name what I feel"
+        "說出我的感受"
       ]
     },
     "journalPrompt": {
       "content": "你是從日記提示過來的。想在寫之前先聊聊心裡浮現的想法嗎？",
       "chips": [
-        "Let's talk it out",
-        "Help me find words",
+        "我們聊出來吧",
+        "幫我找到合適的詞",
         "Skip and write"
       ]
     },
@@ -191,8 +196,8 @@
       "content": "你是從一條通知過來的。是什麼讓你點進來的？",
       "chips": [
         "A feeling",
-        "Something happened",
-        "Just checking in"
+        "發生了一些事",
+        "只是來簽到一下"
       ]
     },
     "moodInsight": {
@@ -207,7 +212,7 @@
       "content": "你剛從「{{label}}」過來。你想繼續停留在這種感覺裡，還是想深入看看背後是什麼？",
       "chips": [
         "Stay with it",
-        "What's underneath?",
+        "底下藏著什麼？",
         "Ground me"
       ]
     },
@@ -216,22 +221,22 @@
       "chips": [
         "Lighter",
         "Still heavy",
-        "Somewhere in between"
+        "介於兩者之間"
       ]
     },
     "pulse": {
       "content": "你剛剛做了一次快速脈搏簽到。現在這背後真正的感受是什麼？",
       "chips": [
-        "Talk it through",
+        "聊聊這件事",
         "I need a hand",
-        "Just checking in"
+        "只是來簽到一下"
       ]
     },
     "emergencyCalm": {
       "content": "你是從一個著地練習過來的。不管它有沒有幫助，我都在這裡，告訴我發生了什麼。",
       "chips": [
-        "Still struggling",
-        "It helped a little",
+        "還是很掙扎",
+        "有一點幫助",
         "I need to talk"
       ]
     },
@@ -240,10 +245,18 @@
       "content": "我看到你剛才在處理的事情：「{{ref}}」。我們從那裡繼續吧。",
       "chips": [
         "Let's continue",
-        "Something's changed",
-        "Start fresh instead"
+        "有些事改變了",
+        "改為重新開始"
       ]
-    }
+    },
+    "pausedMoment": "你在「{{step}}」離開了{{title}}。怎麼了嗎？你的進度已儲存，準備好時隨時可以回去。",
+    "pausedMomentWithRef": "你在「{{step}}」離開了{{title}}。目前你分享了：「{{ref}}」。怎麼了嗎？你的進度已儲存，準備好時隨時可以回去。",
+    "pausedMomentChips": [
+      "感覺很多",
+      "我想解釋一下",
+      "不確定怎麼回答"
+    ],
+    "pickUp": "你分享了：「{{text}}」。我們可以直接從那裡接著聊，不用再重複。"
   },
   "chatContainer": {
     "brandName": "Thera",
@@ -260,7 +273,7 @@
     },
     "crisisDialog": {
       "title": "您的安全最重要",
-      "description": "聽起來您可能正在經歷一些嚴重的事情。Thera 並不具備危機干預的能力，請立即尋求專業幫助。",
+      "description": "聽起來你可能正在經歷嚴重的事情。Thera 無法在危機中提供協助。",
       "resourcesLabel": "危機資源：",
       "samaritans": "🇬🇧 Samaritans: 116 123（免費，24/7）",
       "shout": "Shout：傳送 HELLO 至 85258",
@@ -270,18 +283,64 @@
       "notMonitored": "Theralink 沒有人在查看這段對話，也不會有人聯絡你。請現在聯絡以下任一管道，他們能夠提供協助。",
       "therapistNote": "如果你繼續，你的治療師會收到一則簡短通知，說明你可能正處於困難中。他們可能要幾小時甚至幾天後才會看到。"
     },
-    "getHelpLink": "立即獲取幫助"
+    "getHelpLink": "立即獲取幫助",
+    "pausedMoment": "你在{{title}}的進度已儲存",
+    "backToMoment": "返回",
+    "newChatShort": "新對話",
+    "toneShort": "語氣",
+    "pageTitle": "和 Thera 聊聊"
   },
   "checkInPrime": {
-    "withTopic": "我就在這裡。我已經知道你分享過的關於{{topic}}的事，所以不用再解釋一遍。想說多少就說多少——我在聽。",
-    "noTopic": "我就在這裡。我已經知道你分享過的事，所以不用再解釋一遍。想說多少就說多少——我在聽。",
+    "withTopic": "謝謝你簽到。我看得到你的簽到，可以從那裡接著聊。現在最值得聊的是什麼？",
+    "noTopic": "謝謝你簽到。我看得到你的簽到，可以從那裡接著聊。現在最值得聊的是什麼？",
     "chips": [
-      "There's more to it",
-      "I just need to vent",
-      "Sit with me for a bit"
+      "還有更多想說的",
+      "我只是需要發洩",
+      "陪我坐一會兒"
     ]
   },
   "crisisWatch": {
-    "body": "你寫的一些內容聽起來非常沉重。你不必獨自承受：現在就有人可以和你談談。"
+    "body": "你寫的一些內容聽起來非常沉重。你不必獨自承受：現在就有人可以和你談談。",
+    "title": "你寫的內容已儲存"
+  },
+  "remembered": {
+    "today": "今天",
+    "todayPlain": "上線",
+    "yesterday": "昨天",
+    "intro": "{{day}}你做了一個「時刻」，並計畫了下一步：",
+    "ask": "進行得如何？",
+    "did": "我做到了",
+    "notYet": "還沒",
+    "else": "我心裡在想別的事",
+    "message": "關於我{{day}}的「{{title}}」時刻：我的下一步是「{{step}}」。{{reply}}",
+    "note": "Thera 會記住你的「時刻」一週。",
+    "change": "在「設定」中更改",
+    "helpedBefore": "之前對你有幫助 · 開啟",
+    "yesterdayPlain": "昨天",
+    "onDay": "{{day}}"
+  },
+  "theraDown": {
+    "write": "寫下來",
+    "moments": "時刻",
+    "title": "Thera 目前無法回覆",
+    "body": "這是我們這邊的問題，不是你做了什麼。你的訊息仍在下方的方框中。以下功能不需要 Thera 也能使用：",
+    "therapist": "傳訊息給我的治療師",
+    "help": "立即取得協助"
+  },
+  "modes": {
+    "question": "你希望我怎麼幫你？",
+    "listen": "只要聽我說",
+    "listenHint": "我會好好聽你說完。除非你問，否則不給建議。",
+    "sort": "幫我理清楚",
+    "sortHint": "我們一起解開它，找出一個下一步。",
+    "calm": "幫我冷靜下來",
+    "calmHint": "我會一步一步帶你做一個簡短的重置。",
+    "optional": "選填。你也可以直接開始打字。"
+  },
+  "theraPlus": {
+    "onTitle": "Thera Plus 已啟用",
+    "onBody": "你現在每天最多可有 1,000 則 Thera 回覆。啟用可能需要一分鐘。可在「設定」中查看你的方案。",
+    "cancelledTitle": "未收取任何款項",
+    "cancelledBody": "你可以隨時在「設定」中取得 Thera Plus。"
   }
 }

@@ -12,13 +12,16 @@
     "fire": "Iná",
     "crisis": "Ìlà Ìdààmú",
     "international": "Àgbáyé",
-    "usCanada": "United States & Canada",
+    "usCanada": "Orílẹ̀-èdè Amẹ́ríkà àti Kánádà",
     "uk": "United Kingdom",
     "australia": "Australia",
     "worksInEU": "Ó ń ṣiṣẹ́ ní EU, àti ní ọ̀pọ̀lọpọ̀ orílẹ̀-èdè mìíràn",
     "policeFireMedical": "Ọlọ́pàá, Iná, Ìṣègùn",
     "emergencyServices": "Iṣẹ́ pàjáwìrì",
-    "tapToCall": "Tẹ nọ́mbà kan láti pè. Tí o kò bá dá ọ lójú èyí tí o óò lò, gbìyànjú 112 (ó ń ṣiṣẹ́ ní ọ̀pọ̀lọpọ̀ orílẹ̀-èdè)."
+    "tapToCall": "Tẹ nọ́mbà kan láti pè. Tí o kò bá dá ọ lójú èyí tí o óò lò, gbìyànjú 112 (ó ń ṣiṣẹ́ ní ọ̀pọ̀lọpọ̀ orílẹ̀-èdè).",
+    "callNumber": "Pe {{number}}",
+    "inCountry": "Àwọn iṣẹ́ pàjáwìrì, {{country}}",
+    "elsewhere": "Ṣé o wà ní ibòmíràn báyìí?"
   },
   "crisis": {
     "title": "Ìrànlọ́wọ́ Ìdààmú",
@@ -26,7 +29,8 @@
     "hotlines": "Àwọn Ìlà Ìdààmú",
     "text": "Ìrànlọ́wọ́ Ọ̀rọ̀",
     "chat": "Ìfọ̀rọ̀wérọ̀ Lórí Ẹ̀rọ",
-    "emergencyNotice": "Tí o bá nímọ̀lára pé o kò lábòbò, tí o ń rò nípa ìpalára ara rẹ, tàbí tí o lè ṣe ìpalára ẹlòmíràn, kàn sí nọ́mbà pàjáwìrì ní agbègbè rẹ lẹ́sẹ̀kẹsẹ̀. Theralink kò lè pèsè iṣẹ́ pàjáwìrì."
+    "emergencyNotice": "Tí o bá nímọ̀lára pé o kò lábòbò, tí o ń rò nípa ìpalára ara rẹ, tàbí tí o lè ṣe ìpalára ẹlòmíràn, kàn sí nọ́mbà pàjáwìrì ní agbègbè rẹ lẹ́sẹ̀kẹsẹ̀. Theralink kò lè pèsè iṣẹ́ pàjáwìrì.",
+    "emergencyNoticeShort": "Ṣé o wà nínú ewu báyìí? Pe nọ́ńbà pàjáwìrì agbègbè rẹ."
   },
   "grounding": {
     "title": "Àwọn Ìlànà Ìdúróṣinṣin",
@@ -57,7 +61,9 @@
     "searchTip": "Wá \"ìlà ìdààmú [orílẹ̀-èdè rẹ]\" tàbí \"ìlà ìrànlọ́wọ́ ìlera ọpọlọ\"",
     "hospitalTip": "Kàn sí àwọn ilé-ìwòsàn tàbí iṣẹ́ ìlera ní agbègbè rẹ fún ìrànlọ́wọ́ pàjáwìrì ti ìlera ọpọlọ",
     "generalEmergencyTip": "Ní ọ̀pọ̀lọpọ̀ orílẹ̀-èdè, iṣẹ́ pàjáwìrì gbogbogbò (bí 911, 999, tàbí 112) lè ràn ọ́ lọ́wọ́",
-    "findHelpline": "Wá Ìlà Ìrànlọ́wọ́ (findahelpline.com)"
+    "findHelpline": "Wá Ìlà Ìrànlọ́wọ́ (findahelpline.com)",
+    "helplinesNearYou": "Àwọn nọ́ńbà ìrànlọ́wọ́ nítòsí rẹ",
+    "callTitle": "Pe {{title}} lórí {{phone}}"
   },
   "calm": {
     "title": "Balẹ̀ Báyìí",
@@ -77,5 +83,11 @@
     "warningSigns": "Àwọn Àmì Ìkìlọ̀",
     "copingStrategies": "Àwọn Ọgbọ́n Ìdojúkọ",
     "supportContacts": "Àwọn Olùbánisọ̀rọ̀ Ìrànlọ́wọ́"
+  },
+  "orgSupport": {
+    "title": "Ìtìlẹ́yìn láti ọ̀dọ̀ àjọ rẹ",
+    "titleNamed": "Ìtìlẹ́yìn láti ọ̀dọ̀ {{org}}",
+    "line": "Ìlà ìrànlọ́wọ́ òṣìṣẹ́",
+    "contact": "Ẹni tí a lè kàn sí nípa àlàáfíà"
   }
 }

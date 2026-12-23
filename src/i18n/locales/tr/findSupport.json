@@ -48,6 +48,9 @@
         "psychologyTodayWorldwide": "Birleşik Krallık, ABD, Kanada, Avustralya, İrlanda ve daha fazlası için bölge seçiciler.",
         "findAHelpline": "130'dan fazla ülkede ücretsiz, gizli destek hatları."
       }
-    }
+    },
+    "compactHeading": "Dizinler: {{place}}",
+    "opensNewTab": "(yeni sekmede açılır)",
+    "otherCountries": "Diğer ülkeler"
   }
 }

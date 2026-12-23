@@ -174,7 +174,7 @@
       },
       "personalization": {
         "title": "Sugerencias personalizadas",
-        "description": "Permite que Thera use tus registros y reflexiones para dar forma a Tu Enfoque de Hoy y las perspectivas."
+        "description": "Permite que Theralink use tus check-ins, reflexiones y enfoques elegidos para dar forma al Enfoque de hoy, las observaciones y las recomendaciones privadas."
       },
       "memory": {
         "title": "Recordar cosas entre sesiones",
@@ -232,7 +232,8 @@
       "leaveFailed": "No se pudo salir del círculo. Por favor inténtalo de nuevo.",
       "leftTitle": "Saliste del círculo",
       "leftDescription": "Has salido de \"{{title}}\""
-    }
+    },
+    "leaveCircleAria": "Salir de {{title}}"
   },
   "connectTherapistCard": {
     "title": "Conectar con un terapeuta",
@@ -338,7 +339,9 @@
       "profileDeletedTitle": "Perfil público eliminado",
       "profileDeletedDescription": "Ya no apareces en Encontrar un Terapeuta.",
       "savedTitle": "Cambios guardados",
-      "savedDescription": "Tu perfil público se ha actualizado."
+      "savedDescription": "Tu perfil público se ha actualizado.",
+      "pendingTitle": "Enviado a revisión",
+      "pendingDescription": "Nuestro equipo revisa las fichas nuevas antes de que aparezcan en el directorio."
     },
     "saved": "Guardado"
   },
@@ -346,8 +349,8 @@
     "title": "Notificaciones",
     "description": "Elige qué actualizaciones quieres recibir.",
     "dailyQuote": {
-      "label": "Frase Inspiradora Diaria",
-      "description": "Recibe una frase motivacional personalizada cada día"
+      "label": "Un momento para hoy",
+      "description": "Una reflexión breve y una invitación amable a hacer check-in, a la hora que elijas abajo"
     },
     "circleReminders": {
       "label": "Recordatorios de Sesión de Círculo",
@@ -355,7 +358,7 @@
     },
     "weeklySummary": {
       "label": "Resumen Semanal de Progreso",
-      "description": "Recibe un resumen semanal de tu camino de bienestar"
+      "description": "Un resumen semanal de tu camino de bienestar, los domingos a la hora que elijas abajo"
     },
     "milestones": {
       "label": "Logros de Hitos",
@@ -363,13 +366,13 @@
     },
     "checkinReminder": {
       "label": "Recordatorio de Registro Diario",
-      "description": "Un aviso suave para completar tu registro diario"
+      "description": "Un recordatorio amable para hacer tu check-in diario, a la hora que elijas abajo"
     }
   },
   "nudgeTimeCard": {
-    "title": "Hora preferida del recordatorio",
-    "description": "¿Cuándo deberíamos avisarte suavemente? La fricción reduce las tasas de registro, así que lo mantenemos en un solo aviso suave al día.",
-    "sendLabel": "Enviar mi recordatorio diario en la…",
+    "title": "¿Cuándo te avisamos?",
+    "description": "Elige la hora exacta para el recordatorio de check-in diario, el momento del día y el resumen semanal de progreso. Un aviso amable, a tu ritmo, no al nuestro.",
+    "sendLabel": "Enviar mis recordatorios a las",
     "placeholder": "Elige una hora",
     "options": {
       "morning": "Mañana (alrededor de las 9 AM)",
@@ -534,7 +537,9 @@
     "toastPasswordsDontMatchDescription": "Asegúrate de que ambas contraseñas coincidan.",
     "toastPasswordUpdatedTitle": "Contraseña actualizada",
     "toastPasswordUpdatedDescription": "Tu contraseña se ha cambiado correctamente.",
-    "toastUpdateFailedDescription": "No se pudo actualizar la contraseña. Inténtalo de nuevo."
+    "toastUpdateFailedDescription": "No se pudo actualizar la contraseña. Inténtalo de nuevo.",
+    "showPasswordAria": "Mostrar contraseña",
+    "hidePasswordAria": "Ocultar contraseña"
   },
   "appearanceSettings": {
     "themeCardTitle": "Tema",
@@ -583,5 +588,52 @@
       "title": "Tus datos de Theralink"
     },
     "preparing": "Preparando..."
+  },
+  "privacyPage": {
+    "title": "Privacidad",
+    "checkIns": "Check-ins",
+    "practices": "Escritos y prácticas",
+    "moments": "Momentos guardados",
+    "momentsBody": "Cosas que capturaste para recordar",
+    "tryAgain": "Reintentar",
+    "metaDescription": "Elige lo que ve tu terapeuta.",
+    "subtitleChoose": "Tú eliges lo que ve tu terapeuta. Activa lo que quieras compartir y desactiva lo que prefieras guardarte.",
+    "heading": "Tu terapeuta puede ver",
+    "checkInsBody": "Cómo te sentiste, lo que escribiste y los resultados de tus revisiones",
+    "practicesBody": "Diario, Herramientas y Momentos",
+    "note": "Desactivar uno también oculta lo que ya hayas guardado de ese tipo. Para mantener privada una sola entrada, ábrela en",
+    "history": "Historial",
+    "never": "Tus cifras de ánimo, estrés, sueño y energía y tus conversaciones con Thera nunca se muestran.",
+    "couldNotSave": "No se guardó. Inténtalo de nuevo.",
+    "couldNotLoad": "No se cargaron tus opciones de privacidad. Nada ha cambiado."
+  },
+  "theraPlus": {
+    "notNow": "Mantenerla",
+    "yourPlan": "Tu plan",
+    "name": "Thera Plus",
+    "rowValue": "Plan y facturación",
+    "free": "Gratis",
+    "freeBody": "100 respuestas de Thera al día. Todo lo demás de Theralink está incluido.",
+    "perMonth": "al mes",
+    "point1": "Hasta 1,000 respuestas de Thera al día",
+    "point2": "La misma Thera, la misma privacidad",
+    "point3": "Cancela cuando quieras, aquí en Ajustes",
+    "get": "Obtener Thera Plus",
+    "opening": "Abriendo…",
+    "plusBody": "Hasta 1,000 respuestas de Thera al día.",
+    "endsOn": "Termina el {{date}}. Conservas Thera Plus hasta entonces.",
+    "renewsOn": "Se renueva el {{date}} por £4.99.",
+    "receipts": "Recibos y tarjeta de pago",
+    "keep": "Conservar Thera Plus",
+    "cancel": "Cancelar Thera Plus",
+    "saving": "Guardando…",
+    "confirmTitle": "¿Cancelar Thera Plus?",
+    "confirmBody": "Lo conservas hasta el {{date}}. Después vuelves a las 100 respuestas gratis de Thera al día. No se te volverá a cobrar.",
+    "confirmCancel": "Sí, cancelar",
+    "cancelledToast": "Thera Plus terminará el {{date}}",
+    "keptToast": "Thera Plus seguirá activo",
+    "failed": "No ha funcionado. Inténtalo de nuevo.",
+    "loadFailed": "No se pudo cargar tu plan.",
+    "retry": "Reintentar"
   }
 }

@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "روزمرہ زندگی اور خود", "subtitle": "جو زیادہ تر دنوں آپ کے ساتھ ہوتا ہے" },
-    "relationships": { "title": "تعلقات", "subtitle": "وہ لوگ جو آپ کے دنوں کو شکل دیتے ہیں" },
-    "loss_and_change": { "title": "نقصان اور تبدیلی", "subtitle": "ایسی چیز جس نے نشان چھوڑا" },
-    "identity_and_meaning": { "title": "شناخت اور خود اعتمادی", "subtitle": "آپ کون ہیں، آپ کیا بن رہے ہیں" },
-    "work_and_money": { "title": "کام، تعلیم اور پیسہ", "subtitle": "وہ دباؤ جو آپ ہفتے میں اٹھاتے ہیں" },
-    "trauma_and_past": { "title": "صدمہ اور مشکل تجربات", "subtitle": "ایسی چیزیں جن کا وزن ابھی بھی باقی ہے" },
-    "parenthood": { "title": "والدین بننا", "subtitle": "کسی کی پرورش کا وزن" },
-    "big_life_moments": { "title": "زندگی کے بڑے لحظات", "subtitle": "ایسے باب جو بدل گئے" },
-    "hidden_struggles": { "title": "پوشیدہ مشکلات", "subtitle": "وہ چیزیں جو آپ نے اندر رکھی ہیں" }
+    "daily_life_and_self": {
+      "title": "روزمرہ زندگی اور خود",
+      "subtitle": "جو زیادہ تر دنوں آپ کے ساتھ ہوتا ہے"
+    },
+    "relationships": {
+      "title": "تعلقات",
+      "subtitle": "وہ لوگ جو آپ کے دنوں کو شکل دیتے ہیں"
+    },
+    "loss_and_change": {
+      "title": "نقصان اور تبدیلی",
+      "subtitle": "ایسی چیز جس نے نشان چھوڑا"
+    },
+    "identity_and_meaning": {
+      "title": "شناخت اور خود اعتمادی",
+      "subtitle": "آپ کون ہیں، آپ کیا بن رہے ہیں"
+    },
+    "work_and_money": {
+      "title": "کام، تعلیم اور پیسہ",
+      "subtitle": "وہ دباؤ جو آپ ہفتے میں اٹھاتے ہیں"
+    },
+    "trauma_and_past": {
+      "title": "صدمہ اور مشکل تجربات",
+      "subtitle": "ایسی چیزیں جن کا وزن ابھی بھی باقی ہے"
+    },
+    "parenthood": {
+      "title": "والدین بننا",
+      "subtitle": "کسی کی پرورش کا وزن"
+    },
+    "big_life_moments": {
+      "title": "زندگی کے بڑے لحظات",
+      "subtitle": "ایسے باب جو بدل گئے"
+    },
+    "hidden_struggles": {
+      "title": "پوشیدہ مشکلات",
+      "subtitle": "وہ چیزیں جو آپ نے اندر رکھی ہیں"
+    },
+    "anxiety_and_fear": {
+      "title": "بے چینی اور خوف",
+      "subtitle": "کس چیز سے آپ کو بے چینی ہو رہی ہے"
+    },
+    "health_and_body": {
+      "title": "صحت اور جسم",
+      "subtitle": "آپ کا جسم آپ پر کیسے اثر ڈال رہا ہے"
+    },
+    "habits_and_coping": {
+      "title": "عادتیں اور نمٹنا",
+      "subtitle": "نمٹنے کے وہ طریقے جنہیں آپ بدلنا چاہتے ہیں"
+    },
+    "belonging_and_identity": {
+      "title": "اپنائیت اور شناخت",
+      "subtitle": "دنیا میں آپ کون ہیں"
+    }
   },
   "items": {
     "mind_wont_switch_off": "میرا ذہن مشغول رہتا ہے اور بند نہیں ہوتا",
@@ -102,6 +145,30 @@
     "alone_in_this": "میں اس میں تنہا محسوس کرتا ہوں",
     "pretending_im_fine": "میں ظاہر کر رہا ہوں کہ میں ٹھیک ہوں",
     "scared_to_be_judged": "مجھے فیصلہ کیے جانے کا خوف ہے",
-    "thoughts_that_scare_me": "میرے پاس ایسے خیالات ہیں جو مجھے ڈراتے ہیں"
+    "thoughts_that_scare_me": "میرے پاس ایسے خیالات ہیں جو مجھے ڈراتے ہیں",
+    "panic_attacks": "مجھے گھبراہٹ کے دورے پڑتے ہیں",
+    "health_worries": "مجھے اپنی صحت کی بہت فکر رہتی ہے",
+    "social_situations_anxious": "سماجی مواقع سے مجھے بے چینی ہوتی ہے",
+    "on_edge_most_of_time": "مجھے زیادہ تر وقت بے قراری محسوس ہوتی ہے",
+    "avoid_what_scares_me": "میرا ڈرانے والی چیزوں سے بچنے کا رجحان ہے",
+    "afraid_something_bad": "مجھے ڈر ہے کہ کچھ برا ہوگا",
+    "long_term_illness_or_pain": "مجھے لمبی بیماری یا درد ہے",
+    "body_working_against_me": "لگتا ہے میرا جسم میرے خلاف کام کر رہا ہے",
+    "recovering_from_illness": "میری کسی بیماری یا چوٹ سے صحت یابی جاری ہے",
+    "eating_hard_to_manage": "مجھے کھانے پینے کو سنبھالنا مشکل لگتا ہے",
+    "tired_all_the_time": "مجھے ہر وقت تھکن رہتی ہے",
+    "hormones_affecting_mood": "ہارمونز یا سنِ یاس کا میرے موڈ پر اثر پڑ رہا ہے",
+    "drinking_more_than_id_like": "میرا شراب پینا میری پسند سے زیادہ ہو گیا ہے",
+    "cant_stop_scrolling": "مجھ سے اسکرولنگ رکتی نہیں",
+    "food_to_cope": "مشکل سے نمٹنے کے لیے کھانا میرا سہارا بن جاتا ہے",
+    "habit_to_break": "مجھے ایک ایسی عادت پڑ گئی ہے جس سے مجھے چھٹکارا چاہیے",
+    "keep_putting_off": "مجھ سے کام ٹلتے رہتے ہیں",
+    "hurt_myself_when_too_much": "سب کچھ حد سے بڑھ جانے پر خود کو چوٹ پہنچانا میرا طریقہ بن جاتا ہے",
+    "dont_belong_anywhere": "مجھے کہیں بھی اپنا پن محسوس نہیں ہوتا",
+    "racism_or_discrimination": "مجھے نسل پرستی یا امتیازی سلوک کا سامنا ہوا ہے",
+    "far_from_home": "میرا رہنا گھر یا خاندان سے دور ہے",
+    "might_be_neurodivergent": "شاید میں نیورو ڈائیورجنٹ ہوں (ADHD، آٹزم)",
+    "diagnosed_adhd_or_autism": "مجھ میں ADHD یا آٹزم کی تشخیص ہوئی ہے",
+    "feel_different": "مجھے اپنے آس پاس کے لوگوں سے مختلف محسوس ہوتا ہے"
   }
 }

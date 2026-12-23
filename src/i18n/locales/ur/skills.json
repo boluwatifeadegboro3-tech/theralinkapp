@@ -95,7 +95,12 @@
       "social": "لوگ"
     },
     "noMatch": "ابھی تک کوئی مہارت میل نہیں کرتی۔",
-    "clearSearch": "تلاش صاف کریں"
+    "clearSearch": "تلاش صاف کریں",
+    "start": "آغاز",
+    "progressOf": "{{total}} میں سے {{count}}",
+    "minutes": "{{count}} منٹ",
+    "learned": "سیکھا",
+    "practiseToday": "آج مشق کریں"
   },
   "toasts": {
     "practiceLoggedTitle": "مشق لاگ ہو گئی!",

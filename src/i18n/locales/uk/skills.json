@@ -95,7 +95,12 @@
       "social": "Люди"
     },
     "noMatch": "Поки що немає навичок, які відповідають запиту.",
-    "clearSearch": "Очистити пошук"
+    "clearSearch": "Очистити пошук",
+    "start": "Початок",
+    "progressOf": "{{count}} з {{total}}",
+    "minutes": "{{count}} хв",
+    "learned": "Вивчено",
+    "practiseToday": "Потренуватися сьогодні"
   },
   "toasts": {
     "practiceLoggedTitle": "Практику зафіксовано!",

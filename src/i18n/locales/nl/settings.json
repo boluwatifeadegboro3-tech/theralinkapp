@@ -84,7 +84,7 @@
     "title": "Console Toegang",
     "description": "U heeft professionele toegang op dit platform.",
     "therapistPortal": "Therapeut Portaal",
-    "moderatorConsole": "Moderator Console",
+    "moderatorConsole": "Moderatorconsole",
     "adminConsole": "Admin Console"
   },
   "dangerZone": {
@@ -174,7 +174,7 @@
       },
       "personalization": {
         "title": "Gepersonaliseerde suggesties",
-        "description": "Laat Thera uw check-ins en reflecties gebruiken om Focus van Vandaag en inzichten vorm te geven."
+        "description": "Laat Theralink je check-ins, reflecties en gekozen aandachtspunten gebruiken om Focus van vandaag, inzichten en privé-aanbevelingen vorm te geven."
       },
       "memory": {
         "title": "Dingen onthouden tussen sessies",
@@ -232,7 +232,8 @@
       "leaveFailed": "De cirkel kon niet worden verlaten. Probeer het opnieuw.",
       "leftTitle": "Cirkel verlaten",
       "leftDescription": "U heeft \"{{title}}\" verlaten"
-    }
+    },
+    "leaveCircleAria": "{{title}} verlaten"
   },
   "connectTherapistCard": {
     "title": "Verbind met een therapeut",
@@ -315,7 +316,9 @@
       "profileDeletedTitle": "Openbaar profiel verwijderd",
       "profileDeletedDescription": "U staat niet meer vermeld op Vind een therapeut.",
       "savedTitle": "Wijzigingen opgeslagen",
-      "savedDescription": "Je openbare profiel is bijgewerkt."
+      "savedDescription": "Je openbare profiel is bijgewerkt.",
+      "pendingTitle": "Verzonden ter beoordeling",
+      "pendingDescription": "Ons team beoordeelt nieuwe vermeldingen voordat ze in de gids verschijnen."
     },
     "modalitySuggestions": [
       "Integratief",
@@ -346,8 +349,8 @@
     "title": "Meldingen",
     "description": "Kies welke updates u wilt ontvangen.",
     "dailyQuote": {
-      "label": "Dagelijks inspirerend citaat",
-      "description": "Ontvang elke dag een gepersonaliseerd motiverend citaat"
+      "label": "Een moment voor vandaag",
+      "description": "Een korte reflectie en een vriendelijke uitnodiging om in te checken, op de tijd die je hieronder kiest"
     },
     "circleReminders": {
       "label": "Herinneringen voor cirkelsessies",
@@ -355,7 +358,7 @@
     },
     "weeklySummary": {
       "label": "Wekelijkse voortgangssamenvatting",
-      "description": "Ontvang een wekelijkse samenvatting van uw welzijnstraject"
+      "description": "Een weekoverzicht van je welzijnsreis, op zondag op de tijd die je hieronder kiest"
     },
     "milestones": {
       "label": "Behaalde mijlpalen",
@@ -363,13 +366,13 @@
     },
     "checkinReminder": {
       "label": "Dagelijkse check-in herinnering",
-      "description": "Een zacht duwtje om uw dagelijkse check-in te voltooien"
+      "description": "Een zacht duwtje om je dagelijkse check-in te doen, op de tijd die je hieronder kiest"
     }
   },
   "nudgeTimeCard": {
-    "title": "Voorkeurstijd voor duwtje",
-    "description": "Wanneer moeten we u een zacht duwtje geven? Wrijving verlaagt het aantal check-ins, dus we beperken het tot één zacht duwtje per dag.",
-    "sendLabel": "Stuur mijn dagelijkse duwtje in de…",
+    "title": "Wanneer mogen we je bereiken?",
+    "description": "Kies de exacte tijd voor je dagelijkse check-inherinnering, je moment van de dag en je wekelijkse voortgangsoverzicht. Een zacht duwtje, volgens jouw schema, niet het onze.",
+    "sendLabel": "Stuur mijn herinneringen om",
     "placeholder": "Kies een tijd",
     "options": {
       "morning": "Ochtend (rond 9:00)",
@@ -534,7 +537,9 @@
     "toastPasswordsDontMatchDescription": "Zorg ervoor dat beide wachtwoorden overeenkomen.",
     "toastPasswordUpdatedTitle": "Wachtwoord bijgewerkt",
     "toastPasswordUpdatedDescription": "Je wachtwoord is succesvol gewijzigd.",
-    "toastUpdateFailedDescription": "Kan wachtwoord niet bijwerken. Probeer het opnieuw."
+    "toastUpdateFailedDescription": "Kan wachtwoord niet bijwerken. Probeer het opnieuw.",
+    "showPasswordAria": "Wachtwoord tonen",
+    "hidePasswordAria": "Wachtwoord verbergen"
   },
   "appearanceSettings": {
     "themeCardTitle": "Thema",
@@ -583,5 +588,52 @@
         "toolEntries": "Toolinvoer"
       }
     }
+  },
+  "privacyPage": {
+    "title": "Privacy",
+    "checkIns": "Check-ins",
+    "practices": "Teksten en oefeningen",
+    "moments": "Opgeslagen momenten",
+    "momentsBody": "Dingen die je hebt vastgelegd om te onthouden",
+    "tryAgain": "Opnieuw proberen",
+    "metaDescription": "Kies wat je therapeut ziet.",
+    "subtitleChoose": "Jij kiest wat je therapeut ziet. Zet aan wat je wilt delen en zet uit wat je liever voor jezelf houdt.",
+    "heading": "Je therapeut kan zien",
+    "checkInsBody": "Hoe je je voelde, wat je schreef en de resultaten van je check-up",
+    "practicesBody": "Journal, Toolkit en Momenten",
+    "note": "Iets uitzetten verbergt ook wat je van die soort al hebt bewaard. Wil je een losse notitie privé houden, open die dan in",
+    "history": "Geschiedenis",
+    "never": "Je cijfers voor stemming, stress, slaap en energie en je gesprekken met Thera worden nooit getoond.",
+    "couldNotSave": "Dat is niet opgeslagen. Probeer het opnieuw.",
+    "couldNotLoad": "Je privacykeuzes zijn niet geladen. Er is niets veranderd."
+  },
+  "theraPlus": {
+    "notNow": "Behouden",
+    "yourPlan": "Jouw plan",
+    "name": "Thera Plus",
+    "rowValue": "Plan en facturering",
+    "free": "Gratis",
+    "freeBody": "100 antwoorden van Thera per dag. Al het andere in Theralink is inbegrepen.",
+    "perMonth": "per maand",
+    "point1": "Tot 1.000 antwoorden van Thera per dag",
+    "point2": "Dezelfde Thera, dezelfde privacy",
+    "point3": "Altijd opzegbaar, hier in Instellingen",
+    "get": "Neem Thera Plus",
+    "opening": "Openen…",
+    "plusBody": "Tot 1.000 antwoorden van Thera per dag.",
+    "endsOn": "Eindigt op {{date}}. Tot die tijd houd je Thera Plus.",
+    "renewsOn": "Wordt op {{date}} verlengd voor £4.99.",
+    "receipts": "Betaalbewijzen en betaalkaart",
+    "keep": "Thera Plus houden",
+    "cancel": "Thera Plus opzeggen",
+    "saving": "Opslaan…",
+    "confirmTitle": "Thera Plus opzeggen?",
+    "confirmBody": "Je houdt het tot {{date}}. Daarna ga je terug naar 100 gratis antwoorden van Thera per dag. Er wordt niets meer afgeschreven.",
+    "confirmCancel": "Ja, opzeggen",
+    "cancelledToast": "Thera Plus eindigt op {{date}}",
+    "keptToast": "Thera Plus loopt door",
+    "failed": "Dat lukte niet. Probeer het opnieuw.",
+    "loadFailed": "Je plan kon niet worden geladen.",
+    "retry": "Opnieuw proberen"
   }
 }

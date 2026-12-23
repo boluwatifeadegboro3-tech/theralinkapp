@@ -73,7 +73,7 @@
     "explainer": "Os círculos são sessões de grupo ao vivo, conduzidas por um moderador. Um moderador treinado inicia e conduz cada encontro. Você verá o link de acesso assim que se tornar membro.",
     "riskFlagNotice": "O acesso aos círculos está temporariamente limitado. Visite a <link>página Obter Ajuda</link>.",
     "couldNotLoadCircles": "Não conseguimos carregar os círculos agora. Pode ter havido um problema na sua conexão ou do nosso lado.",
-    "noCirclesAvailable": "Não há círculos abertos para participar agora. Volte a verificar em breve.",
+    "noCirclesAvailable": "Não há Círculos abertos no momento. Novos são abertos regularmente, então volte em breve.",
     "tryAgain": "Tentar novamente",
     "allSessionsFull": "Todas as sessões cheias",
     "allCirclesFullNotice": "Todos os círculos deste tópico estão cheios no momento. Entre na lista de espera para ser avisado quando uma vaga abrir ou um novo círculo for criado.",
@@ -110,7 +110,38 @@
       "inviteDeclinedDesc": "Você foi removido da lista de espera.",
       "reportSubmittedTitle": "Denúncia enviada",
       "reportSubmittedDesc": "Obrigado por ajudar a manter nossa comunidade segura."
-    }
+    },
+    "back": "Voltar",
+    "heroA": "Você",
+    "heroB": "não é a única pessoa.",
+    "heroSub": "Grupos pequenos, conduzidos por um moderador treinado.",
+    "noneJoined": "Você ainda não entrou em um Círculo.",
+    "howItWorks": "Como funcionam os Círculos",
+    "how": [
+      {
+        "title": "Entre em um Círculo",
+        "body": "Um grupo pequeno com uma experiência parecida."
+      },
+      {
+        "title": "Encontros ao vivo",
+        "body": "Um moderador inicia e conduz cada sessão."
+      },
+      {
+        "title": "Compartilhe só o que quiser",
+        "body": "Ouvir é sempre suficiente."
+      }
+    ],
+    "yourCircle": "Seu Círculo",
+    "findACircle": "Encontrar um Círculo",
+    "topicFilter": "Temas",
+    "allTopics": "Todos",
+    "zoneYours": "Os horários estão no seu fuso horário.",
+    "zoneOther": "Os horários estão no fuso de {{zone}}.",
+    "weekly": "Encontros toda semana",
+    "whatYouCover": "O que será abordado",
+    "youreIn": "Você está no grupo",
+    "tryAnotherTime": "Tentar outro horário",
+    "reportProblem": "Relatar um problema"
   },
   "communityRulesCard": {
     "title": "Regras da Comunidade",
@@ -121,7 +152,8 @@
       "Sem solicitações, spam ou recrutamento fora da plataforma.",
       "Siga as pautas da sessão e os limites de tempo.",
       "Respeite a privacidade. não compartilhe detalhes pessoais."
-    ]
+    ],
+    "summary": "{{n}} regras que todos os membros aceitam"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Pauta da Sessão: {{title}}",
@@ -140,13 +172,16 @@
     "remainingMinutes": "{{minutes}}min restantes"
   },
   "myCirclesSection": {
-    "heading": "Meu Círculo",
+    "heading": "Seu Círculo",
     "activeMember": "Membro Ativo",
     "scheduleTBC": "Programação a definir",
     "dayPlural": "{{day}}s",
     "joinSession": "Entrar na Sessão",
-    "noLinkYet": "Ainda sem link",
-    "leave": "Sair"
+    "noLinkYet": "O link ainda não está pronto",
+    "leave": "Sair",
+    "nextSession": "Próxima sessão: {{when}}",
+    "people_one": "{{count}} pessoa",
+    "people_other": "{{count}} pessoas"
   },
   "circleCard": {
     "full": "Cheio",
@@ -162,13 +197,13 @@
     "selectIssueTypePlaceholder": "Selecione o tipo de problema",
     "issueHarassment": "Assédio",
     "issueInappropriateContent": "Conteúdo Inapropriado",
-    "issueCrisisBehavior": "Comportamento de Crise",
-    "issueRuleViolation": "Violação de Regras",
+    "issueCrisisBehavior": "Comportamento de crise / linguagem de automutilação",
+    "issueRuleViolation": "Violação de regra ou limite",
     "issueOther": "Outro",
     "additionalNotesLabel": "Notas Adicionais (Opcional)",
     "additionalNotesPlaceholder": "Forneça qualquer contexto adicional...",
     "submitReport": "Enviar Relato",
-    "onWaitlist": "Na Lista de Espera",
+    "onWaitlist": "Na lista de espera",
     "fullTryAnother": "Cheio. tente outra sessão",
     "joinWaitlist": "Entrar na Lista de Espera",
     "join": "Participar",

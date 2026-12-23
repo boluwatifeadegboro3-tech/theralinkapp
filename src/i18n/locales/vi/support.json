@@ -34,7 +34,8 @@
     "timeoutDesc": "Chưa có phản hồi. Vui lòng thử lại.",
     "retryHint": "Tin nhắn đó chưa được gửi đi. Vui lòng thử lại.",
     "connectionIssue": "Sự cố kết nối",
-    "deleteError": "Lỗi khi xóa cuộc trò chuyện"
+    "deleteError": "Lỗi khi xóa cuộc trò chuyện",
+    "upgradePlus": "Các câu trả lời miễn phí sẽ bắt đầu lại vào ngày mai, hoặc mua Thera Plus để có tối đa 1.000 câu mỗi ngày."
   },
   "suggestions": {
     "title": "Chủ đề gợi ý",
@@ -49,7 +50,7 @@
   },
   "disclaimer": {
     "title": "Tuyên bố miễn trừ trách nhiệm hỗ trợ AI",
-    "text": "Thera cung cấp cuộc trò chuyện hỗ trợ nhưng không thay thế cho chăm sóc sức khỏe tâm thần chuyên nghiệp. Nếu bạn đang gặp khủng hoảng, vui lòng liên hệ chuyên gia sức khỏe tâm thần hoặc dịch vụ khẩn cấp."
+    "text": "Thera trò chuyện để hỗ trợ bạn nhưng không thay thế chăm sóc sức khỏe tinh thần chuyên môn. Nếu bạn đang khủng hoảng, vui lòng liên hệ chuyên gia sức khỏe tinh thần hoặc dịch vụ cấp cứu."
   },
   "feedback": {
     "helpful": "Điều này có hữu ích không?",
@@ -106,7 +107,7 @@
         "description": "Hỗ trợ qua tin nhắn nếu việc nói ra cảm thấy quá khó khăn."
       },
       "nhs111": {
-        "description": "Hỗ trợ y tế và sức khỏe tâm thần khẩn cấp không đe dọa đến tính mạng."
+        "description": "Trợ giúp khẩn cấp cho trường hợp không đe dọa tính mạng. Khi gọi, hãy chọn mục sức khỏe tinh thần."
       }
     }
   },
@@ -230,11 +231,19 @@
         "Có điều gì đó đã thay đổi",
         "Bắt đầu lại từ đầu"
       ]
-    }
+    },
+    "pausedMoment": "Bạn đã rời {{title}} ở \"{{step}}\". Có chuyện gì vậy? Vị trí của bạn đã được lưu, nên mình có thể quay lại bất cứ khi nào bạn sẵn sàng.",
+    "pausedMomentWithRef": "Bạn đã rời {{title}} ở \"{{step}}\". Đến giờ bạn đã chia sẻ: \"{{ref}}\". Có chuyện gì vậy? Vị trí của bạn đã được lưu, nên mình có thể quay lại bất cứ khi nào bạn sẵn sàng.",
+    "pausedMomentChips": [
+      "Thấy nhiều quá",
+      "Tôi muốn giải thích",
+      "Chưa biết trả lời thế nào"
+    ],
+    "pickUp": "Bạn đã chia sẻ: \"{{text}}\". Mình có thể tiếp tục từ đó, không cần nhắc lại."
   },
   "checkInPrime": {
-    "withTopic": "Mình ở ngay đây với bạn. Mình đã biết những gì bạn chia sẻ về {{topic}}, nên không cần giải thích lại. Hãy nói bao nhiêu tùy bạn — mình đang lắng nghe.",
-    "noTopic": "Mình ở ngay đây với bạn. Mình đã biết những gì bạn chia sẻ, nên không cần giải thích lại. Hãy nói bao nhiêu tùy bạn — mình đang lắng nghe.",
+    "withTopic": "Cảm ơn bạn đã check-in. Mình thấy lượt check-in của bạn, nên mình có thể bắt đầu từ đó. Lúc này điều gì đáng nói nhất?",
+    "noTopic": "Cảm ơn bạn đã check-in. Mình thấy lượt check-in của bạn, nên mình có thể bắt đầu từ đó. Lúc này điều gì đáng nói nhất?",
     "chips": [
       "Còn nhiều điều đằng sau điều này",
       "Mình chỉ cần trút bầu tâm sự",
@@ -252,7 +261,11 @@
     },
     "transcribing": "Đang phiên âm...",
     "listeningSpeakNow": "Đang lắng nghe... hãy nói ngay bây giờ",
-    "aiDisclaimer": "Theralink có thể mắc lỗi. Không thay thế cho chăm sóc chuyên nghiệp."
+    "aiDisclaimer": "Theralink có thể mắc lỗi. Không thay thế cho chăm sóc chuyên nghiệp.",
+    "messageLabel": "Nhắn tin",
+    "stopVoice": "Dừng nhập bằng giọng nói",
+    "startVoice": "Nói thay vì gõ",
+    "send": "Gửi tin nhắn"
   },
   "chatContainer": {
     "brandName": "Thera",
@@ -267,7 +280,7 @@
     },
     "crisisDialog": {
       "title": "An toàn của bạn là quan trọng nhất",
-      "description": "Có vẻ như bạn đang trải qua điều gì đó nghiêm trọng. Thera không được trang bị để hỗ trợ khủng hoảng. Vui lòng tìm đến sự trợ giúp chuyên nghiệp ngay lập tức.",
+      "description": "Nghe có vẻ bạn đang trải qua điều nghiêm trọng. Thera không thể giúp trong khủng hoảng.",
       "resourcesLabel": "Nguồn hỗ trợ khủng hoảng:",
       "samaritans": "🇬🇧 Samaritans: 116 123 (miễn phí, 24/7)",
       "shout": "Shout: Nhắn tin HELLO đến 85258",
@@ -280,9 +293,55 @@
     "newChatLabel": "Cuộc trò chuyện mới",
     "historyLabel": "Lịch sử",
     "notCrisisNote": "Thera không phải là dịch vụ khủng hoảng.",
-    "getHelpLink": "Nhận trợ giúp ngay"
+    "getHelpLink": "Nhận trợ giúp ngay",
+    "pausedMoment": "Vị trí của bạn trong {{title}} đã được lưu",
+    "backToMoment": "Quay lại",
+    "newChatShort": "Trò chuyện mới",
+    "toneShort": "Giọng điệu",
+    "pageTitle": "Trò chuyện cùng Thera"
   },
   "crisisWatch": {
-    "body": "Một số điều bạn viết nghe rất nặng nề. Bạn không phải gánh chịu một mình: có người có thể nói chuyện với bạn ngay bây giờ."
+    "body": "Một số điều bạn viết nghe rất nặng nề. Bạn không phải gánh chịu một mình: có người có thể nói chuyện với bạn ngay bây giờ.",
+    "title": "Lời của bạn đã được lưu"
+  },
+  "remembered": {
+    "today": "Hôm nay",
+    "todayPlain": "ngay hôm nay",
+    "yesterday": "Hôm qua",
+    "intro": "{{day}} bạn đã làm một Khoảnh khắc. Bạn đã lên một bước tiếp theo:",
+    "ask": "Chuyện đó thế nào rồi?",
+    "did": "Tôi đã làm",
+    "notYet": "Chưa",
+    "else": "Tôi đang nghĩ chuyện khác",
+    "message": "Về Khoảnh khắc \"{{title}}\" của tôi từ {{day}}: bước tiếp theo của tôi là \"{{step}}\". {{reply}}",
+    "note": "Thera nhớ các Khoảnh khắc của bạn trong một tuần.",
+    "change": "Đổi trong Cài đặt",
+    "helpedBefore": "Đã giúp bạn trước đây · Mở",
+    "yesterdayPlain": "hôm qua",
+    "onDay": "Vào {{day}}"
+  },
+  "theraDown": {
+    "write": "Viết ra",
+    "moments": "Khoảnh khắc",
+    "title": "Thera chưa thể trả lời lúc này",
+    "body": "Đây là lỗi từ phía chúng tôi, không phải do bạn. Tin nhắn của bạn vẫn còn trong ô bên dưới. Những mục này hoạt động không cần Thera:",
+    "therapist": "Nhắn cho chuyên gia trị liệu của tôi",
+    "help": "Nhận trợ giúp ngay"
+  },
+  "modes": {
+    "question": "Bạn muốn mình giúp thế nào?",
+    "listen": "Chỉ lắng nghe",
+    "listenHint": "Mình sẽ nghe bạn. Không khuyên gì trừ khi bạn hỏi.",
+    "sort": "Giúp tôi gỡ rối",
+    "sortHint": "Mình cùng gỡ và tìm một bước tiếp theo.",
+    "calm": "Giúp tôi bình tĩnh",
+    "calmHint": "Mình sẽ hướng dẫn bạn lấy lại nhịp ngắn, từng bước một.",
+    "optional": "Không bắt buộc. Bạn cũng có thể cứ bắt đầu gõ."
+  },
+  "theraPlus": {
+    "onTitle": "Thera Plus đã bật",
+    "onBody": "Giờ bạn có thể nhận tối đa 1.000 câu trả lời của Thera mỗi ngày. Có thể mất một phút để bắt đầu. Xem gói của bạn trong Cài đặt.",
+    "cancelledTitle": "Chưa có khoản thanh toán nào",
+    "cancelledBody": "Bạn có thể mua Thera Plus bất cứ lúc nào trong Cài đặt."
   }
 }

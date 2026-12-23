@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Àwọn Ìtọ́nisọ́nà Tí A Darí",
+    "title": "Ètò ìtọ́sọ́nà mi",
     "backToDashboard": "Dáṣíbodù"
   },
   "libraryPage": {
@@ -37,15 +37,70 @@
       "identity-and-meaning": "Ìdánimọ̀ àti Ìtumọ̀",
       "parenting": "Ipò Òbí",
       "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating"
-    }
+      "body-image-and-eating": "Body image and eating",
+      "neurodivergence": "Ìyàtọ̀ nínú bí ọpọlọ ṣe ń ṣiṣẹ́",
+      "addiction-and-recovery": "Bárakú àti ìmúbọ̀sípò"
+    },
+    "themes": {
+      "more": "Síi"
+    },
+    "commonQuestions": "Àwọn ìbéèrè tó wọ́pọ̀",
+    "start": "Bẹ̀rẹ̀",
+    "startHere": "Bẹ̀rẹ̀ níhìn-ín",
+    "tryAgain": "Gbìyànjú padà",
+    "saved": "Ti pamọ́",
+    "pickedTitle": "A yàn án fún ọ",
+    "pickedChose": "O yan {{label}}",
+    "pickedSignup": "Láti inú ìforúkọsílẹ̀ rẹ",
+    "pickedMoments": "Láti inú àwọn Àsìkò rẹ",
+    "pickedReads": "Àwọn àròkọ tí a yàn fún ọ",
+    "pickedWrote": "O kọ nípa {{label}} ní ọ̀sẹ̀ yìí",
+    "save": "Fi pamọ́",
+    "minRead": "Kíkà ìṣẹ́jú {{count}}",
+    "inShort": "Ní kúkúrú",
+    "lastReviewed": "Àtúnyẹ̀wò tó kẹ́yìn",
+    "tryThisNow": "Gbìyànjú èyí báyìí",
+    "couldNotLoad": "Ohun kíkà yìí kò lè ṣí. Yẹ ìsopọ̀ ayélujára rẹ wò kí o sì gbìyànjú padà.",
+    "relatedReads": "Àwọn ohun kíkà tó jọ mọ́ ọn",
+    "subtitlePlain": "Àwọn ohun kíkà kúkúrú àti ẹ̀kọ́.",
+    "firstWeekKicker": "Ọjọ́ 7 · Kò pọn dandan",
+    "weekCourseTitle": "Ọ̀sẹ̀ kan láti tún bẹ̀rẹ̀ sí tẹ̀síwájú",
+    "weekCourseDescription": "Ìbéèrè kan àti ìgbésẹ̀ kan tó ṣeé ṣe lójúmọ́, fún ọjọ́ méje. Ṣe é bó ṣe rọrùn fún ọ.",
+    "searching": "Ń wá a…",
+    "startHereReads": "Àwọn ohun kíkà láti fi bẹ̀rẹ̀"
   },
   "list": {
     "recommended": "Tí A Dámọ̀ràn Fún Ọ",
     "allTracks": "Gbogbo Ìtọ́nisọ́nà",
     "progress": "{{percent}}% ti parí",
     "modules": "Ẹ̀kọ́ {{count}}",
-    "estimatedTime": "{{minutes}} ìṣẹ́jú"
+    "estimatedTime": "{{minutes}} ìṣẹ́jú",
+    "bug": "Fi ìṣòro kan tó wa létí",
+    "organisation": "Àjọ",
+    "privacySafety": "Ìpamọ́ àṣírí àti ààbò",
+    "helpGroup": "Ìrànlọ́wọ́",
+    "therapist": "Onímọ̀-ìtọ́jú",
+    "help": "Ìrànlọ́wọ́ àti ìtìlẹ́yìn",
+    "dark": "Dúdú",
+    "system": "Fúnra rẹ̀",
+    "light": "Fífẹ́lẹ́",
+    "large": "Ńlá",
+    "small": "Kékeré",
+    "normal": "Déédéé",
+    "appearance": "Ìrísí àti ìwọ̀n ọ̀rọ̀",
+    "tone": "Bí Thera ṣe ń sọ̀rọ̀",
+    "suggestions": "Àwọn àbá tí a ṣe fún ọ",
+    "privacy": "Ìpamọ́ àṣírí àti dátà",
+    "location": "Ibi tí o wà àti àkókò agbègbè",
+    "delete": "Pa àkáǹtì rẹ́",
+    "subtitle": "Mú kí Theralink ṣiṣẹ́ bí o ṣe fẹ́.",
+    "yourApp": "Áàpù rẹ",
+    "appearanceShort": "Ìrísí",
+    "textSize": "Ìwọ̀n ọ̀rọ̀",
+    "yourCare": "Ìtọ́jú rẹ",
+    "therapistValue": "Sopọ̀ tàbí pè",
+    "organisationValue": "Fi kóòdù darapọ̀",
+    "feedback": "Fi èrò ránṣẹ́"
   },
   "module": {
     "complete": "Parí Ẹ̀kọ́",
@@ -139,7 +194,10 @@
     "breatheIn": "Mí sí inú...",
     "hold": "Dúró...",
     "breatheOut": "Mí jáde...",
-    "noPressure": "Kò sí ìkánjú. Tì nígbàkigbà."
+    "noPressure": "Kò sí ìkánjú. Tì nígbàkigbà.",
+    "finish": "Parí",
+    "stepOf": "Ìgbésẹ̀ {{current}} nínú {{total}}",
+    "nextStep": "Ìgbésẹ̀ tókàn"
   },
   "lessonCard": {
     "audioIssueTitle": "Ìṣòro ìkọ̀wé ohùn",
@@ -152,7 +210,8 @@
     "ariaPlayAudio": "Ṣe ohùn fún ẹ̀kọ́ yìí",
     "exerciseLabel": "Eré Ìdárayá",
     "purposeLabel": "Góńgó: {{purpose}}",
-    "instructionsLabel": "Àwọn Ìtọ́nisọ́nà"
+    "instructionsLabel": "Àwọn Ìtọ́nisọ́nà",
+    "optionalPractice": "Ìdánrawò tí kò pọn dandan"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -180,7 +239,8 @@
     "listen": "Gbọ́",
     "ttsWhyThisHappens": "Kí nìdí tí èyí fi ń ṣẹlẹ̀.",
     "ttsWhatToDo": "Ohun tí o óò ṣe.",
-    "ttsLowEnergyPrefix": "Tí òní bá wúwo, èyí ṣì ka: {{option}}"
+    "ttsLowEnergyPrefix": "Tí òní bá wúwo, èyí ṣì ka: {{option}}",
+    "references": "Àwọn ìtọ́kasí àti ìwé síi láti kà"
   },
   "moduleFeedback": {
     "question": "Ṣé èyí ṣe ìrànlọ́wọ́ lónìí?",
@@ -195,7 +255,9 @@
     "trackLessonProgress": "{{trackName}} · Ẹ̀kọ́ {{current}} nínú {{total}}",
     "practiceWithGuidance": "Ṣe Àṣà Pẹ̀lú Ìdarí (ìṣẹ́jú 2)",
     "completed": "Ti Parí",
-    "markAsComplete": "Ṣàmì Rẹ̀ Bí Tí Ó Parí"
+    "markAsComplete": "Ṣàmì Rẹ̀ Bí Tí Ó Parí",
+    "completeAndContinue": "Parí module kí o sì tẹ̀síwájú",
+    "finishLessonsFirst": "Ka gbogbo ẹ̀kọ́ láti parí module yìí."
   },
   "outcomeStatement": {
     "position": {

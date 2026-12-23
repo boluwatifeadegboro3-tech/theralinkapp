@@ -329,7 +329,8 @@
     "brand": "Theralink",
     "roleLabel": "管理員",
     "dashboard": "儀表板",
-    "refreshAriaLabel": "重新整理"
+    "refreshAriaLabel": "重新整理",
+    "back": "返回"
   },
   "statsGrid": {
     "totalUsers": "使用者總數",
@@ -361,7 +362,13 @@
     "activeFlag": "活躍標記",
     "user": "使用者",
     "resolve": "處理",
-    "noFlags": "未找到風險標記。"
+    "noFlags": "未找到風險標記。",
+    "countsOnlyDescription": "僅顯示數量。Theralink 沒有真人監看，因此這裡不會列出個別標記。已連結的治療師可以看到自己客戶的標記。",
+    "last7Days": "最近 7 天",
+    "last30Days": "最近 30 天",
+    "bySourceCaption": "最近 30 天的標記（依來源分類）",
+    "source": "來源",
+    "count": "數量"
   },
   "userCard": {
     "noNickname": "無暱稱",
@@ -535,7 +542,15 @@
     "heading": "使用者反饋（{{count}}）",
     "noFeedback": "暫無反饋提交。",
     "from": "來自：{{email}}",
-    "page": "頁面：{{url}}"
+    "page": "頁面：{{url}}",
+    "typeHelpfulness": "實用程度",
+    "typeProgramme": "方案意見",
+    "typeTool": "工具意見",
+    "typeNote": "改進建議",
+    "typeMoment": "「時刻」意見",
+    "typeCheckin": "簽到意見",
+    "typeFocus": "行動意見",
+    "typeWeekly": "每週意見"
   },
   "funnelAnalyticsDashboard": {
     "retry": "重試",
@@ -1099,7 +1114,46 @@
     "intake": "客戶接入流程",
     "nav": {
       "profileChanges": "檔案變更",
-      "supportTickets": "支援工單"
-    }
+      "supportTickets": "支援工單",
+      "today": "今天",
+      "overview": "總覽",
+      "growth": "成長",
+      "funnel": "註冊漏斗",
+      "whoUses": "使用者分布",
+      "people": "人員",
+      "users": "使用者",
+      "applications": "申請",
+      "verifications": "資格驗證",
+      "pilot": "試行存取權",
+      "waitlist": "候補名單",
+      "earlyAccess": "搶先體驗",
+      "safety": "安全與支援",
+      "riskFlags": "風險標記",
+      "feedback": "意見回饋",
+      "errors": "錯誤",
+      "moderators": "版主",
+      "content": "內容",
+      "circles": "圈子",
+      "tracks": "課程路線",
+      "agendas": "議程",
+      "listings": "刊登資料",
+      "system": "系統",
+      "featureSwitches": "功能開關",
+      "access": "存取權與邀請",
+      "settings": "內容與設定"
+    },
+    "menuLabel": "管理區段",
+    "todayTitle": "今天",
+    "needsYou": "需要你處理",
+    "comingBack": "大家有回來嗎？",
+    "needs": {
+      "applications": "待審查的申請",
+      "verification": "待驗證的執照",
+      "supportTickets": "未結案的支援工單",
+      "flags": "未處理的風險標記",
+      "errors": "今天的新錯誤",
+      "feedback": "本週意見回饋"
+    },
+    "allTime": "累計總數"
   }
 }

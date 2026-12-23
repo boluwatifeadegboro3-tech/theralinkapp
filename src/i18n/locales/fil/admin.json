@@ -19,7 +19,7 @@
     "degree": "Degree",
     "institution": "Institusyon",
     "graduationYear": "Taon ng Pagtatapos",
-    "malpracticeInsurance": "Malpractice Insurance",
+    "malpracticeInsurance": "Insurance sa malpractice",
     "additionalCertifications": "Karagdagang Sertipikasyon",
     "uploadedDocuments": "Mga Na-upload na Dokumento",
     "securedAccess": "Sinisiguro gamit ang access na may limitasyon sa oras",
@@ -229,7 +229,7 @@
     "therapist": "Therapist",
     "moderator": "Moderator",
     "admin": "Admin",
-    "enterprise_admin": "Enterprise Admin"
+    "enterprise_admin": "Admin ng enterprise"
   },
   "circles": {
     "title": "Pamamahala ng Circle",
@@ -242,7 +242,7 @@
   "circlesTab": {
     "title": "Pamamahala ng Circle",
     "description": "Magtalaga ng mga agenda template at moderator, at pamahalaan kung sino ang nasa bawat circle.",
-    "agendaTemplateLabel": "Agenda Template",
+    "agendaTemplateLabel": "Template ng agenda",
     "selectAgendaPlaceholder": "Pumili ng agenda",
     "noAgenda": "Walang agenda",
     "moderatorLabel": "Moderator",
@@ -329,7 +329,8 @@
     "brand": "Theralink",
     "roleLabel": "Admin",
     "dashboard": "Dashboard",
-    "refreshAriaLabel": "I-refresh"
+    "refreshAriaLabel": "I-refresh",
+    "back": "Bumalik"
   },
   "statsGrid": {
     "totalUsers": "Kabuuang User",
@@ -361,7 +362,13 @@
     "activeFlag": "Aktibong Flag",
     "user": "User",
     "resolve": "Resolbahin",
-    "noFlags": "Walang nahanap na risk flag."
+    "noFlags": "Walang nahanap na risk flag.",
+    "countsOnlyDescription": "Bilang lang. Hindi binabantayan ng tao ang Theralink, kaya hindi nakalista rito ang bawat flag. Nakikita ng nakakonektang therapist ang mga flag ng sarili niyang client.",
+    "last7Days": "Nakaraang 7 araw",
+    "last30Days": "Nakaraang 30 araw",
+    "bySourceCaption": "Mga flag sa nakalipas na 30 araw ayon sa pinanggalingan",
+    "source": "Pinagmulan",
+    "count": "Bilang"
   },
   "userCard": {
     "noNickname": "Walang palayaw",
@@ -381,7 +388,7 @@
     "selectRoleUser": "User",
     "selectRoleModerator": "Moderator",
     "selectRoleTherapist": "Therapist",
-    "selectRoleEnterpriseAdmin": "Enterprise Admin",
+    "selectRoleEnterpriseAdmin": "Admin ng enterprise",
     "selectRolePartner": "Partner",
     "selectRoleAdmin": "Admin",
     "addStrike": "+Strike",
@@ -429,11 +436,11 @@
     "preparingLinks": "Inihahanda ang mga ligtas na link…",
     "documentFallback": "Dokumento {{index}}",
     "registrationSection": "Rehistrasyon at akreditasyon",
-    "registrationBody": "Registration body",
-    "registrationNumber": "Registration number",
+    "registrationBody": "Ahensya ng rehistrasyon",
+    "registrationNumber": "Numero ng rehistrasyon",
     "yearsRegistered": "Mga taong nakarehistro",
-    "accreditationBody": "Accreditation body",
-    "accreditationNumber": "Accreditation number",
+    "accreditationBody": "Ahensya ng akreditasyon",
+    "accreditationNumber": "Numero ng akreditasyon",
     "howTheyWorkSection": "Paano sila nagtatrabaho",
     "languages": "Mga wika",
     "feesSection": "Mga singil",
@@ -535,7 +542,15 @@
     "heading": "Feedback ng User ({{count}})",
     "noFeedback": "Wala pang isinumiteng feedback.",
     "from": "Mula kay: {{email}}",
-    "page": "Pahina: {{url}}"
+    "page": "Pahina: {{url}}",
+    "typeHelpfulness": "Pagiging nakatulong",
+    "typeProgramme": "Feedback sa programme",
+    "typeTool": "Feedback sa tool",
+    "typeNote": "Tala para sa pagpapabuti",
+    "typeMoment": "Feedback sa Moment",
+    "typeCheckin": "Feedback sa check-in",
+    "typeFocus": "Feedback sa aksyon",
+    "typeWeekly": "Lingguhang feedback"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Subukang muli",
@@ -1046,7 +1061,7 @@
     "milestoneLabel": "Milestone {{number}} · {{title}}",
     "required": "Kinakailangan",
     "advised": "Ipinapayo",
-    "reviewAssistant": "Review assistant",
+    "reviewAssistant": "Assistant sa pagsusuri",
     "checkAgain": "Suriin muli",
     "checkThisApplication": "Suriin ang aplikasyong ito",
     "couldNotReview": "Hindi masuri ng assistant ang aplikasyong ito.",
@@ -1099,7 +1114,46 @@
     "intake": "Pipeline ng intake ng client",
     "nav": {
       "profileChanges": "Mga pagbabago sa profile",
-      "supportTickets": "Mga support ticket"
-    }
+      "supportTickets": "Mga support ticket",
+      "today": "Ngayong araw",
+      "overview": "Pangkalahatang-tanaw",
+      "growth": "Paglago",
+      "funnel": "Funnel ng pag-sign up",
+      "whoUses": "Sino ang gumagamit",
+      "people": "Mga Tao",
+      "users": "Mga User",
+      "applications": "Mga Aplikasyon",
+      "verifications": "Mga Beripikasyon",
+      "pilot": "Access sa pilot",
+      "waitlist": "Waitlist",
+      "earlyAccess": "Maagang access",
+      "safety": "Kaligtasan at suporta",
+      "riskFlags": "Mga risk flag",
+      "feedback": "Feedback",
+      "errors": "Mga Error",
+      "moderators": "Mga Moderator",
+      "content": "Content",
+      "circles": "Mga Circle",
+      "tracks": "Mga Track",
+      "agendas": "Mga Agenda",
+      "listings": "Mga Listing",
+      "system": "System",
+      "featureSwitches": "Mga switch ng feature",
+      "access": "Access at mga imbitasyon",
+      "settings": "Content at mga setting"
+    },
+    "menuLabel": "Mga seksyon ng admin",
+    "todayTitle": "Ngayong araw",
+    "needsYou": "Kailangan ka",
+    "comingBack": "Bumabalik ba ang mga tao?",
+    "needs": {
+      "applications": "Mga aplikasyong susuriin",
+      "verification": "Mga lisensyang beberipikahin",
+      "supportTickets": "Mga bukas na support ticket",
+      "flags": "Mga bukas na risk flag",
+      "errors": "Mga bagong error ngayong araw",
+      "feedback": "Feedback ngayong linggo"
+    },
+    "allTime": "Kabuuan mula sa simula"
   }
 }

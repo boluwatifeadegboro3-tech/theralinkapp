@@ -21,6 +21,7 @@ import type { TFunction } from 'i18next';
 import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
+import { dateLanguage } from '@/lib/dateFormat';
 
 interface ThoughtChallenge {
   id: string;
@@ -310,7 +311,7 @@ export function ThoughtChallenger() {
               {history.map((challenge) => (
                 <div key={challenge.id} ref={register(challenge.id)} className="p-4 rounded-lg border bg-card space-y-2">
                   <p className="text-sm text-muted-foreground">
-                    {new Date(challenge.created_at).toLocaleDateString()}
+                    {new Date(challenge.created_at).toLocaleDateString(dateLanguage())}
                   </p>
                   <p className="font-medium">Situation: {challenge.situation}</p>
                   <p className="text-sm"><span className="text-muted-foreground">{t('thoughtChallenger.thoughtLabel')}</span> {challenge.automatic_thought}</p>

@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "Ndụ kwa ụbọchị na onwe gị", "subtitle": "Ihe na-anọnyere gị n'ime ụbọchị ka ọtụtụ ụbọchị" },
-    "relationships": { "title": "Mmekọrịta", "subtitle": "Ndị mmadụ na-akpụzi ụbọchị gị" },
-    "loss_and_change": { "title": "Mfu na mgbanwe", "subtitle": "Ihe hapụrụ akara n'ime gị" },
-    "identity_and_meaning": { "title": "Njirimara na uru onwe gị", "subtitle": "Onye ị bụ, onye ị na-aghọ" },
-    "work_and_money": { "title": "Ọrụ, ọmụmụ na ego", "subtitle": "Nrụgide ị na-ebu baa n'izu" },
-    "trauma_and_past": { "title": "Mmerụ ahụ́ na ahụhụ gara aga", "subtitle": "Ihe ka na-adị arọ" },
-    "parenthood": { "title": "Ọrụ nne na nna", "subtitle": "Ibu nke ịzụ mmadụ" },
-    "big_life_moments": { "title": "Oge ndụ dị ukwuu", "subtitle": "Isiakwụkwọ ndị gbanwere" },
-    "hidden_struggles": { "title": "Mgba agha ezoro ezo", "subtitle": "Ihe ị na-edebe n'ime gị" }
+    "daily_life_and_self": {
+      "title": "Ndụ kwa ụbọchị na onwe gị",
+      "subtitle": "Ihe na-anọnyere gị n'ime ụbọchị ka ọtụtụ ụbọchị"
+    },
+    "relationships": {
+      "title": "Mmekọrịta",
+      "subtitle": "Ndị mmadụ na-akpụzi ụbọchị gị"
+    },
+    "loss_and_change": {
+      "title": "Mfu na mgbanwe",
+      "subtitle": "Ihe hapụrụ akara n'ime gị"
+    },
+    "identity_and_meaning": {
+      "title": "Njirimara na uru onwe gị",
+      "subtitle": "Onye ị bụ, onye ị na-aghọ"
+    },
+    "work_and_money": {
+      "title": "Ọrụ, ọmụmụ na ego",
+      "subtitle": "Nrụgide ị na-ebu baa n'izu"
+    },
+    "trauma_and_past": {
+      "title": "Mmerụ ahụ́ na ahụhụ gara aga",
+      "subtitle": "Ihe ka na-adị arọ"
+    },
+    "parenthood": {
+      "title": "Ọrụ nne na nna",
+      "subtitle": "Ibu nke ịzụ mmadụ"
+    },
+    "big_life_moments": {
+      "title": "Oge ndụ dị ukwuu",
+      "subtitle": "Isiakwụkwọ ndị gbanwere"
+    },
+    "hidden_struggles": {
+      "title": "Mgba agha ezoro ezo",
+      "subtitle": "Ihe ị na-edebe n'ime gị"
+    },
+    "anxiety_and_fear": {
+      "title": "Nchegbu na ụjọ",
+      "subtitle": "Ihe na-eme ka i chegbuo onwe gị"
+    },
+    "health_and_body": {
+      "title": "Ahụike na ahụ",
+      "subtitle": "Otú ahụ gị si emetụta gị"
+    },
+    "habits_and_coping": {
+      "title": "Àgwà na idi ihe",
+      "subtitle": "Ụzọ idi ihe ị chọrọ ịgbanwe"
+    },
+    "belonging_and_identity": {
+      "title": "Ịbụ onye otu na onye ị bụ",
+      "subtitle": "Onye ị bụ n'ụwa"
+    }
   },
   "items": {
     "mind_wont_switch_off": "Obi m na-eche echiche ọtụtụ, ọ gaghị akwụsị",
@@ -102,6 +145,30 @@
     "alone_in_this": "Ọ na-adị m ka naanị m nọ n'ihe a",
     "pretending_im_fine": "Ana m eme ka a ga-asị na adị m mma",
     "scared_to_be_judged": "Egwu na-atụ m na ndị mmadụ ga-ekpe m ikpe",
-    "thoughts_that_scare_me": "Enwere m echiche ndị na-eyi m egwu"
+    "thoughts_that_scare_me": "Enwere m echiche ndị na-eyi m egwu",
+    "panic_attacks": "Oké ụjọ na-atụ m na mberede",
+    "health_worries": "Ana m echegbu onwe m nke ukwuu banyere ahụike m",
+    "social_situations_anxious": "Ịnọ n'etiti ndị mmadụ na-eme ka m chegbuo onwe m",
+    "on_edge_most_of_time": "Ahụ na-adị m n'elu elu ọtụtụ oge",
+    "avoid_what_scares_me": "Ana m ezere ihe ndị na-atụ m ụjọ",
+    "afraid_something_bad": "Ụjọ na-atụ m na ihe ọjọọ ga-eme",
+    "long_term_illness_or_pain": "Ana m ebi na ọrịa ma ọ bụ mgbu na-adị ogologo oge",
+    "body_working_against_me": "Ọ dị m ka ahụ m ọ̀ na-alụso m ọgụ",
+    "recovering_from_illness": "Ana m agbake site n'ọrịa ma ọ bụ mmerụ ahụ",
+    "eating_hard_to_manage": "Iri nri na-esiri m ike njikwa",
+    "tired_all_the_time": "Ike na-agwụ m mgbe niile",
+    "hormones_affecting_mood": "Homonụ ma ọ bụ nkwụsị nsọ nwaanyị na-emetụta mmetụta m",
+    "drinking_more_than_id_like": "Ana m aṅụ mmanya karịa otú m chọrọ",
+    "cant_stop_scrolling": "Enweghị m ike ịkwụsị ịpịgharị ekwentị m",
+    "food_to_cope": "Ana m eji nri edi ihe",
+    "habit_to_break": "Amụtala m àgwà m chọrọ ịkwụsị",
+    "keep_putting_off": "Ana m ayigharị ihe mgbe niile",
+    "hurt_myself_when_too_much": "Ana m emerụ onwe m ahụ mgbe ihe karịrị m",
+    "dont_belong_anywhere": "Ọ dịghị m ka e nwere ebe m bụ onye nke ebe ahụ",
+    "racism_or_discrimination": "Ahụtụla m ịkpa ókè agbụrụ ma ọ bụ ịkpa ókè ọzọ",
+    "far_from_home": "Ebi m n'ebe dị anya site n'ụlọ ma ọ bụ ezinụlọ",
+    "might_be_neurodivergent": "Echere m na uche m nwere ike ịrụ ọrụ n'ụzọ dị iche (ADHD, autism)",
+    "diagnosed_adhd_or_autism": "Achọpụtala na enwere m ADHD ma ọ bụ autism",
+    "feel_different": "Ọ dị m ka m dị iche na ndị gbara m gburugburu"
   }
 }

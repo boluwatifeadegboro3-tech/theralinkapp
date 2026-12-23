@@ -95,7 +95,12 @@
       "social": "मानिसहरू"
     },
     "noMatch": "अहिलेसम्म त्यससँग मिल्ने कुनै सीप छैन।",
-    "clearSearch": "खोज हटाउनुहोस्"
+    "clearSearch": "खोज हटाउनुहोस्",
+    "start": "सुरुवात",
+    "progressOf": "{{total}} मध्ये {{count}}",
+    "minutes": "{{count}} मिनेट",
+    "learned": "सिकियो",
+    "practiseToday": "आज अभ्यास गर्नुहोस्"
   },
   "toasts": {
     "practiceLoggedTitle": "अभ्यास रेकर्ड भयो!",

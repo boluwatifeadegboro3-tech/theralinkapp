@@ -86,7 +86,18 @@
     "sortRiskSeverity": "风险程度",
     "sortName": "姓名（A–Z）",
     "filterLowEngagement": "参与度较低",
-    "lastCheckInAgo": "签到于 {{time}}"
+    "lastCheckInAgo": "签到于 {{time}}",
+    "moreActionsAria": "更多操作",
+    "clearSearchAria": "清除搜索",
+    "filterNeedsAttention": "需要关注",
+    "needsAttention": "需要关注",
+    "activeAgoLine": "{{time}}活跃",
+    "connectedOn": "{{date}} 建立连接",
+    "connected": "已连接",
+    "activeAgo": "{{time}}活跃",
+    "openClientAria": "打开 {{name}}",
+    "openWorkspace": "打开工作区",
+    "filterQuiet": "无动态"
   },
   "clientDetail": {
     "openWorkspace": "工作区",
@@ -130,7 +141,7 @@
       "modulesDone": "已完成模块",
       "pendingTasks": "待处理任务"
     },
-    "externalBanner": "这是一位尚未在 Theralink 注册的外部客户。疗程笔记、任务分配和日程安排均可正常使用。签到数据、心情追踪和应用内消息则需要 Theralink 账户。",
+    "externalBanner": "这是一位未在 Theralink 注册的外部客户。会话笔记、任务和日程安排均可完整使用。签到数据、身心健康活动和应用内消息需要 Theralink 账户。",
     "tabs": {
       "overview": "概览",
       "assessments": "评估",
@@ -138,7 +149,8 @@
       "checkins": "签到",
       "assignments": "任务",
       "notes": "疗程笔记",
-      "progress": "进展"
+      "progress": "进展",
+      "beforeSession": "下次会话前"
     },
     "theraNoticed": "Thera 注意到",
     "theraNoticedDesc": "从该客户近期活动中浮现出的模式。",
@@ -190,13 +202,30 @@
         "medications": "目前用药",
         "safety": "安全注意事项",
         "goals": "治疗目标"
-      }
+      },
+      "age": "年龄",
+      "notAnswered": "未回答"
     },
     "flagConcern": "标记担忧",
     "notesAndPlan": "工作区",
     "panel": {
-      "assignExercise": "分配练习"
-    }
+      "assignExercise": "分配练习",
+      "more": "更多",
+      "nextSession": "下次会话",
+      "copingPlan": "应对计划",
+      "exercisesDone": "已完成 {{done}}/{{total}}",
+      "lastCheckIn": "上次签到：{{ago}}",
+      "noSession": "暂无预约",
+      "exercises": "练习",
+      "noExercises": "尚未发送",
+      "exercisesDue": "已完成 {{done}}/{{total}} · 下一项截止 {{day}}",
+      "copingWritten": "已撰写",
+      "copingNotYet": "尚未撰写",
+      "openWorkspace": "打开完整工作区",
+      "workspaceHint": "接诊表、笔记、签到和付款记录都在工作区中。"
+    },
+    "flagsMissing": "无法加载安全标记。请勿将此理解为一切正常。",
+    "detailsMissing": "这位客户的部分信息无法加载，其中可能包括安全标记。请勿将本页理解为一切正常。"
   },
   "invite": {
     "title": "邀请客户",
@@ -249,7 +278,7 @@
     "deselectAll": "取消全选",
     "noActiveClients": "没有活跃客户。",
     "clientFallback": "客户",
-    "assignmentType": "作业类型",
+    "assignmentType": "分享什么",
     "selectTypePlaceholder": "选择类型",
     "typeTrack": "课程",
     "typeModule": "模块",
@@ -265,10 +294,37 @@
     "titleLabel": "标题",
     "titlePlaceholder": "作业标题",
     "instructionsLabel": "说明（可选）",
-    "instructionsPlaceholder": "为您的客户添加具体说明…",
+    "instructionsPlaceholder": "任何您希望他们知道或去做的事",
     "dueDateOptional": "截止日期（可选）",
     "cancel": "取消",
-    "creating": "正在创建…"
+    "creating": "正在创建…",
+    "previewDue": "{{date}} 截止",
+    "edit": "编辑",
+    "send": "发送",
+    "shareTitleNone": "分享内容",
+    "shareTitleNamed": "分享给 {{names}}",
+    "shareDescription": "练习、读物、链接或任何用您自己的话写的内容。对方会立即收到通知，并在截止日期前收到提醒。",
+    "reviewIntroNamed": "这是 {{names}} 将看到的内容。在您点按“发送”之前不会发送任何内容。",
+    "previewFrom": "来自你的治疗师",
+    "previewRead": "读物 · {{minutes}} 分钟",
+    "openToCheck": "打开查看对方将做什么",
+    "previewRecipients": "发送对象",
+    "whoGetsIt": "接收人",
+    "typeTool": "工具箱练习",
+    "typeMoment": "“此刻”瞬间",
+    "typeAssessment": "测评问卷",
+    "typeLibraryGuide": "资料库读物",
+    "typeExternalLink": "外部链接（视频、文章、播客）",
+    "chooseTool": "选择练习",
+    "chooseItemPlaceholder": "选一个",
+    "chooseItem": "选择要布置的内容",
+    "linkLabel": "网页链接",
+    "linkOptionalLabel": "添加网页链接（选填）",
+    "linkInvalid": "请输入完整网址，例如 https://example.com",
+    "dueReminderHint": "设置截止日期后，您的客户会在前一天收到一次提醒。",
+    "preview": "预览",
+    "sentToNames": "已发送给 {{names}}",
+    "sentWhere": "它会显示在对方的护理计划中。"
   },
   "sessionNotes": {
     "title": "会话笔记",
@@ -329,8 +385,46 @@
     "customThemePlaceholder": "添加自定义主题…",
     "noDetailsRecorded": "未记录任何详情。",
     "crisisFlagPrompt": {
-      "flagConcern": "标记担忧"
-    }
+      "flagConcern": "标记担忧",
+      "title": "是否同时标记对该客户的担忧？",
+      "description": "这条关于 {{name}} 的笔记被标记为“危机会话”。您可以另外提出一个风险标记，使其与该客户的其他风险提醒一并审查；也可以仅按当前标签保存笔记。",
+      "notNow": "仅保存笔记"
+    },
+    "typeShort": "类型",
+    "addCustomThemeAria": "添加自定义主题",
+    "addActionItemAria": "添加行动事项",
+    "noteCount_one": "{{count}} 条笔记",
+    "noteCount_other": "{{count}} 条笔记",
+    "itemsCount_one": "已添加 {{count}} 项",
+    "itemsCount_other": "已添加 {{count}} 项",
+    "todayLead": "今日",
+    "soap": {
+      "s": "对方所说",
+      "sHint": "对方的原话、这一周的感受…",
+      "o": "您观察到的",
+      "oHint": "外在表现、情感、投入程度…",
+      "a": "您的评估",
+      "aHint": "进展、风险、个案概念化…",
+      "p": "计划",
+      "pHint": "下一步、干预措施…",
+      "aShort": "评估"
+    },
+    "todayTail": "笔记",
+    "drafting": "正在起草…",
+    "redraft": "用 AI 重新起草",
+    "draftWithAi": "用 AI 起草",
+    "draftHint": "根据对方的签到和目标起草。保存前请编辑。",
+    "dateShort": "日期",
+    "freeText": "自由文本",
+    "themesShort": "主题",
+    "addShort": "+ 添加",
+    "practiceFor": "给 {{name}} 的练习",
+    "removeItemAria": "移除 {{item}}",
+    "focusNextTime": "下次重点",
+    "saveNote": "保存笔记",
+    "pastLead": "过往",
+    "pastTail": "笔记",
+    "practiceHeading": "给客户的练习"
   },
   "sessionPrep": {
     "title": "AI 会话准备",
@@ -368,7 +462,12 @@
       "areasOfConcern": "需关注的方面",
       "notes": "备注",
       "generalSummary": "总体概述"
-    }
+    },
+    "kicker": "AI 简报 · 最近 7 天",
+    "descriptionShort": "见面前的简短阅读。",
+    "titleBeforeSession": "会话之前",
+    "generateBtnPrepare": "准备简报",
+    "sourceNote": "由 AI 根据客户分享的内容和您记录的内容撰写。它从不做诊断；请对照您自己的笔记核实。"
   },
   "insights": {
     "title": "客户洞察",
@@ -385,7 +484,7 @@
     "commonTags": "最常见情绪标签",
     "recurringFeelings": "此客户记录的重复情绪",
     "recentCheckIns": "近期签到",
-    "noCheckInData": "暂无签到数据。",
+    "noCheckInData": "还没有签到",
     "mood": "情绪",
     "stress": "压力",
     "generateReport": "月度报告",
@@ -419,7 +518,14 @@
       "sessions": "视频会话",
       "availability": "可用性",
       "prep": "会谈准备",
-      "activity": "活动"
+      "activity": "活动",
+      "nextSession": "下次会话",
+      "sharedShort": "已分享",
+      "notesShort": "笔记",
+      "nextShort": "下一步",
+      "planShort": "计划",
+      "payments": "付款记录",
+      "payShort": "付款"
     },
     "goals": {
       "title": "治疗目标",
@@ -429,7 +535,7 @@
       "done": "完成"
     },
     "milestones": {
-      "title": "治疗里程碑",
+      "title": "里程碑",
       "placeholder": "记录一个已达成的里程碑...",
       "noMilestones": "尚未记录里程碑。",
       "delete": "删除里程碑"
@@ -439,7 +545,10 @@
       "description": "关于模式、行为和进展观察的私人笔记。不与客户共享。",
       "placeholder": "在此记录您的私人临床观察...",
       "save": "保存观察",
-      "saved": "观察已保存。"
+      "saved": "观察已保存。",
+      "titlePrivate": "私人笔记",
+      "descriptionShort": "仅您可见。",
+      "saveShort": "保存笔记"
     },
     "sessions": {
       "title": "{{name}} 的会话",
@@ -466,12 +575,45 @@
       "stress": "压力 {{n}}",
       "sleep": "睡眠 {{n}}/5",
       "energy": "精力 {{n}}/5",
-      "noCheckIns": "暂无分享的记录。"
+      "noCheckIns": "暂无分享的记录。",
+      "title": "临床背景",
+      "description": "{{name}} 的近期签到、评估趋势和风险标记历史（只读）。",
+      "riskFlags": "风险标记历史",
+      "openFlag": "未处理",
+      "resolvedFlag": "已处理",
+      "loading": "正在加载临床背景…",
+      "pastFlags": "过往安全标记",
+      "kicker": "自上次会话以来 · 只读",
+      "safetyTitle": "安全标记",
+      "aboutTitle": "关于 {{name}}"
     },
     "flagConcern": "标记担忧",
     "sections": {
-      "copingPlanHint": "应对更艰难的时刻"
-    }
+      "copingPlanHint": "应对更艰难的时刻",
+      "copingPlan": "应对计划",
+      "youShared": "您分享的内容",
+      "paymentsFrom": "来自 {{name}} 的付款"
+    },
+    "message": "发消息",
+    "newCount": "{{count}} 条新消息",
+    "intake": {
+      "title": "关于 {{name}}",
+      "none": "还没有接诊表",
+      "notAnswered": "未回答"
+    },
+    "bookAnother": "再预约一次会话",
+    "joinNow": "加入视频",
+    "book": "预约",
+    "shareSomething": "分享内容",
+    "nextSessionLine": "下次会话 {{when}}",
+    "thisPerson": "此人",
+    "breadcrumbAria": "面包屑导航",
+    "privateLine": "仅您可见",
+    "suggestResource": "推荐资源",
+    "sinceLine": "自{{month}}起",
+    "noSessionLine": "暂无预约会话",
+    "share": "分享",
+    "sectionsAria": "工作区栏目"
   },
   "availability": {
     "title": "每周可用时间",
@@ -517,7 +659,7 @@
   "moderation": {
     "loading": "正在加载审核作业…",
     "noAssignmentsTitle": "无圈子作业",
-    "noAssignmentsDesc": "您尚未被分配审核任何同伴支持圈子。如果您有兴趣成为付费审核员，请联系管理员。",
+    "noAssignmentsDesc": "您尚未被指派主持任何同伴支持圈子。如果有兴趣成为付费主持人，请联系<1>管理员</1>。",
     "myCircles": "我的圈子",
     "myCirclesDesc": "您被分配审核的同伴支持圈子。",
     "unknownCircle": "未知圈子",
@@ -576,7 +718,8 @@
     "reportedBy": "由 {{name}} 举报",
     "sessionsLower": "次会话",
     "viewMembers": "成员",
-    "viewReports": "举报"
+    "viewReports": "举报",
+    "submitNoteAria": "提交笔记"
   },
   "engagement": {
     "title": "参与度评分",
@@ -627,7 +770,8 @@
     "acceptErrorAlreadyHandled": "此提议已被回复。",
     "acceptErrorExpired": "此提议已过期。请让您的治疗师发送新的时间。",
     "acceptErrorNotFound": "此提议已不存在。",
-    "alreadyHandled": "此提议已被处理——正在刷新。"
+    "alreadyHandled": "此提议已被处理——正在刷新。",
+    "cancellationPolicy": "提前 24 小时以上取消免费。更晚取消或缺席的会话不予退款。如果你的治疗师取消，你将获得全额退款。"
   },
   "verification": {
     "title": "验证状态",
@@ -724,7 +868,15 @@
     "footerDisclaimer": "Theralink 不提供危机支持或紧急干预。以上列出的名录由各自机构维护自己的验证标准，我们对通过外部名录找到的治疗师不承担责任。",
     "requiredField": "必填项",
     "enterValidEmail": "请输入有效的电子邮箱",
-    "back": "返回"
+    "back": "返回",
+    "tryAgain": "重试",
+    "getHelpNow": "立即获取帮助",
+    "titlePlain": "寻找治疗师",
+    "subtitlePlain": "你不必独自面对这些。",
+    "haveCode": "有治疗师给你的代码吗？",
+    "listCouldNotLoad": "无法加载列表。请检查网络连接后重试，或使用下面的名录。",
+    "inCrisisShort": "现在正处于危机中？",
+    "footerShort": "各名录自行审核其成员。Theralink 不是危机服务。"
   },
   "dashboard": {
     "greeting": {
@@ -775,7 +927,17 @@
       "expired": "已过期",
       "cancelled": "已取消"
     },
-    "back": "返回"
+    "back": "返回",
+    "kicker": "你的治疗师",
+    "title": "邀请",
+    "sentTo": "已发送至 {{email}}",
+    "waiting": "等待您处理",
+    "earlier": "更早",
+    "sentShort": "{{time}}发送",
+    "openFor_one": "还可接受 {{count}} 天",
+    "openFor_other": "还可接受 {{count}} 天",
+    "reviewInvitation": "查看邀请",
+    "privacyNote": "在您接受之前不会分享任何内容。更早的记录保持私密。"
   },
   "invitationPage": {
     "pageTitle": "治疗师邀请 · Theralink",
@@ -794,8 +956,8 @@
     "alreadyDeclinedBody": "如果您改变主意，请让 <1>{{name}}</1> 发送一份新的邀请。",
     "cancelledTitle": "此邀请已被取消",
     "cancelledBody": "该治疗师在邀请被接受前取消了邀请。",
-    "signInPrompt": "请使用 <1>{{email}}</1> 登录或创建一个免费的 Theralink 账户以接受邀请。",
-    "signInPromptNoEmail": "请登录或创建一个免费的 Theralink 账户以接受邀请。",
+    "signInPrompt": "初次使用 Theralink？用 <1>{{email}}</1> 创建免费账户。回答几个简短问题，账户创建后即刻建立连接。已经注册？请用该邮箱登录并接受邀请。",
+    "signInPromptNoEmail": "创建免费账户或登录，然后查看并接受此邀请。",
     "createAccountOrSignIn": "创建账户或登录",
     "senderViewSentTo": "这是您发送给以下地址的邀请",
     "senderViewAwaiting": "等待对方回应",
@@ -829,7 +991,11 @@
     "errorUnauthenticated": "请登录以接受此邀请。",
     "connectedToastTitle": "已连接",
     "connectedToastDescription": "您现在已与您的治疗师建立连接。",
-    "yourTherapistLower": "您的治疗师"
+    "yourTherapistLower": "您的治疗师",
+    "back": "返回",
+    "signIn": "登录",
+    "openDashboard": "打开 Theralink",
+    "signUp": "注册"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "一位客户",
@@ -846,7 +1012,7 @@
     "notNow": "暂时不用",
     "connectedToastTitle": "已连接",
     "connectedToastDescription": "对方现已出现在您的客户列表中。",
-    "errorNotVerifiedTherapist": "您的账户尚未通过治疗师审核。一旦申请获批，您就可以接受此邀请。",
+    "errorNotVerifiedTherapist": "我们已为您保存此邀请。您的治疗师申请获批后，将自动与该客户建立连接。",
     "errorNotFound": "我们找不到该邀请，请让您的客户发送一份新的邀请。",
     "errorGeneric": "该邀请已不再有效，请让您的客户发送一份新的邀请。"
   },
@@ -859,11 +1025,20 @@
     "emailPlaceholder": "client@example.com",
     "emailHint": "必填——我们将通过此邮箱联系对方。",
     "noteLabel": "简短留言（可选）",
-    "notePlaceholder": "对方将在邀请中看到的一句话。",
+    "notePlaceholder": "一段简短的留言，对方会在 Theralink 内私下看到。",
     "shareLinkLabel": "或分享您的邀请链接",
     "cancel": "取消",
     "sending": "正在发送…",
-    "sendInvitation": "发送邀请"
+    "sendInvitation": "发送邀请",
+    "nameShort": "名称",
+    "emailShort": "电子邮箱",
+    "titleEmail": "通过邮件邀请",
+    "descriptionShort": "他们会收到来自您的私密邀请。",
+    "limitShort": "您的套餐名额已满。",
+    "upgrade": "升级",
+    "noteShort": "备注",
+    "addNote": "添加简短备注",
+    "freeLine": "他们建立连接是免费的。会话费用另行支付。"
   },
   "betweenSessionActivity": {
     "statAssigned": "已分配",
@@ -873,11 +1048,18 @@
     "heading": "疗程间活动",
     "subheading": "追踪您所有客户的反思、任务和参与情况。",
     "recentAssignments": "近期任务",
-    "noAssignments": "暂无任务。",
+    "noAssignments": "还没有分享任何内容。",
     "clientFallback": "客户",
     "status": {
-      "done": "完成"
-    }
+      "done": "完成",
+      "overdue": "已逾期",
+      "started": "已开始",
+      "notStarted": "未开始"
+    },
+    "review": "审核",
+    "historyTitle": "您发送过的所有内容记录",
+    "sentOn": "{{date}} 发送",
+    "reviewAria": "查看您发送的内容：{{title}}"
   },
   "boundariesCard": {
     "heading": "边界与疗程间模式",
@@ -934,14 +1116,39 @@
       "from": "从",
       "to": "到",
       "timezoneNote": "基于您的时区（{{timezone}}）。"
-    }
+    },
+    "short": {
+      "weekly": "每周",
+      "reflectionOnly": "仅会话内反思",
+      "reflectionOnlyDesc": "我只查看会话中谈到的内容。",
+      "reviewsSummaries": "会话前看摘要",
+      "reviewsSummariesDesc": "我在每次会话前阅读简报，而不是每一条记录。",
+      "occasional": "偶尔查看",
+      "occasionalDesc": "我可能会在两次会话之间查看分享的记录。",
+      "perClient": "按客户决定",
+      "perClientDesc": "我与每位客户分别商定。",
+      "beforeAppointments": "预约之前",
+      "onDemand": "由我选择时",
+      "never": "从不"
+    },
+    "saveChanges": "保存更改",
+    "sections": {
+      "messages": "客户消息",
+      "model": "您在两次会话之间的工作方式",
+      "cadence": "您查看的频率",
+      "preview": "客户看到的内容"
+    },
+    "previewKicker": "显示在您的资料和聊天中",
+    "previewQuiet": "{{from}} 至 {{to}} 暂停消息。",
+    "previewHelp": "遇到紧急情况，请使用“立即获取帮助”。"
   },
   "caseloadHealth": {
     "heading": "客户负荷健康度",
     "active": "活跃",
     "improving": "正在改善",
     "atRisk": "存在风险",
-    "disengaged": "参与度低"
+    "disengaged": "参与度低",
+    "viewDisengagedAria": "查看 {{count}} 位参与度下降的客户"
   },
   "clientNudgeCard": {
     "title": "发送提醒",
@@ -1006,7 +1213,9 @@
     "theirNote": "对方的留言",
     "decline": "拒绝",
     "accept": "接受",
-    "statusLabel": "状态：{{status}}"
+    "statusLabel": "状态：{{status}}",
+    "nameLabel": "名称",
+    "countryLabel": "国家/地区"
   },
   "clientTimeline": {
     "title": "客户时间线",
@@ -1029,7 +1238,12 @@
     "view": "查看",
     "showLess": "收起",
     "tagLowEngagement": "参与度较低",
-    "noCheckInsYet": "暂无签到数据。"
+    "noCheckInsYet": "暂无签到数据。",
+    "tagSafety": "安全标记",
+    "headingShort1": "需要",
+    "headingShort2": "关注",
+    "lastActiveLine": "{{time}}活跃过",
+    "openAria": "打开 {{name}}"
   },
   "credentialReverificationBanner": {
     "title": "资质正在重新验证中",
@@ -1083,7 +1297,7 @@
   },
   "perClientMessagingToggle": {
     "title": "允许疗程间消息",
-    "description": "仅针对此客户覆盖您的全局设置。危机警报仍会正常发送。",
+    "description": "仅针对此人覆盖您的常规设置。危机提醒仍会送达。",
     "updateError": "无法更新",
     "disabledTitle": "已为该客户禁用消息功能",
     "disabledDesc": "该客户会看到通知，说明您仅在疗程内沟通。",
@@ -1134,7 +1348,16 @@
       "周四",
       "周五",
       "周六"
-    ]
+    ],
+    "dayOfWeekAria": "星期几",
+    "startTimeAria": "开始时间",
+    "endTimeAria": "结束时间",
+    "suppressShort": "暂停所有通知",
+    "suppressDescShort": "不发送推送或邮件。打开 Theralink 时会显示提示信号。",
+    "safetyShort": "安全标记始终通知我",
+    "safetyDescShort": "建议开启。",
+    "addWindow": "添加可联系时段",
+    "savesInstantly": "这些设置会立即保存。"
   },
   "riskFlagClientCard": {
     "clientFallback": "客户",
@@ -1206,7 +1429,24 @@
     "cancelSession": "取消疗程",
     "message": "消息",
     "copyLink": "复制链接",
-    "cancelProposal": "取消提议"
+    "cancelProposal": "取消提议",
+    "peopleTab": "人员",
+    "age": "年龄",
+    "waitingForYou": "等待您处理",
+    "sessionsTab": "会话",
+    "new": "新",
+    "freeIntro": "免费初次会谈",
+    "declinedRefunded": "已向您的客户全额退款。",
+    "timeTakenDesc": "已向您的客户全额退款。",
+    "declinedRefundFailed": "退款未成功。请在“账单”的“付款”中退款。",
+    "timeTakenTitle": "该时间已不再空闲",
+    "youInvited": "您邀请了",
+    "youOffered": "您提供的时间",
+    "sentAgo": "{{when}}发送",
+    "wantsToWork": "希望与您合作",
+    "statusWaiting": "等待中",
+    "lookingFor": "希望获得帮助的方面",
+    "readIntake": "阅读接诊表"
   },
   "sessionSnapshotStrip": {
     "avgMood": "平均心情",
@@ -1229,7 +1469,8 @@
     "paymentFailed": "付款失败，{{tier}} 已暂停",
     "accessLimited": "访问权限已限制为您 {{count}} 位客户中的 3 位。所有客户数据均安全无虞。",
     "updateBilling": "更新账单信息",
-    "upgrade": "升级"
+    "upgrade": "升级",
+    "usageAria": "客户用量"
   },
   "suggestResourceDialog": {
     "eyebrow": "个人建议",
@@ -1317,7 +1558,7 @@
     "anonymous": "匿名"
   },
   "therapistDiscoveryPanel": {
-    "searchPlaceholder": "按姓名、问题、治疗方式或语言搜索…",
+    "searchPlaceholder": "按姓名或您的需求搜索",
     "searchAriaLabel": "搜索治疗师",
     "locationAriaLabel": "地区",
     "anywhereWorldwide": "全球任意地区",
@@ -1343,7 +1584,10 @@
       "relationships": "人际关系",
       "grief": "哀伤",
       "stressBurnout": "压力与职业倦怠"
-    }
+    },
+    "onlineChip": "在线",
+    "where": "地点",
+    "noMatchesShort": "暂时没有接收新客户的治疗师。请试试下面的名录。"
   },
   "therapistBottomNav": {
     "items": {
@@ -1371,7 +1615,14 @@
     "heading": "添加您的第一位客户，见证 <1>Theralink</1> 的效果。",
     "subtitle": "客户一签到，您的仪表板就会立即充实起来。只需一步。",
     "addFirstClient": "添加您的第一位客户",
-    "browseAnyway": "仍然浏览控制台"
+    "browseAnyway": "仍然浏览控制台",
+    "headingShort": "添加您的第一位客户",
+    "subtitleShort": "您的主页会从这里逐渐充实起来。",
+    "addClient": "添加客户",
+    "exampleTitle": "用示例客户练习",
+    "exampleHint": "不会发送任何邮件",
+    "addExample": "添加示例客户",
+    "browseConsole": "浏览控制台"
   },
   "therapistFeatureGate": {
     "tiers": {
@@ -1386,12 +1637,13 @@
     "upgradeBody": "您当前使用的是 <strong>{{current}}</strong> 方案。升级到 <strong>{{target}}</strong> 即可解锁此功能。"
   },
   "therapistInsightsView": {
-    "title": "Thera 洞察",
+    "title": "洞察",
     "subtitle": "Thera 在您活跃客户中发现的信号。轻轻一点即可将其存为私密笔记。",
     "filters": {
       "all": "全部",
-      "high": "高优先级",
-      "unread": "尚未处理"
+      "high": "需要关注",
+      "unread": "尚未处理",
+      "well": "进展顺利"
     },
     "loading": "正在加载…",
     "insightCount_one": "{{count}} 条洞察",
@@ -1410,7 +1662,17 @@
     "dismissFailedTitle": "无法关闭",
     "filing": "正在存档…",
     "applyAsNote": "存为笔记",
-    "dismissAria": "关闭洞察"
+    "dismissAria": "关闭洞察",
+    "saved": "已保存",
+    "retry": "重试",
+    "open": "未处理",
+    "sectionWell": "进展顺利",
+    "loadFailed": "无法加载洞察。请重试。",
+    "filterAria": "显示",
+    "sectionAttention": "需要关注",
+    "emptyShort": "目前没有特别突出的情况。",
+    "openClientAria": "打开客户 {{name}}",
+    "saveAsNote": "保存为笔记"
   },
   "therapistInviteLinkCard": {
     "loadFailedTitle": "无法加载您的邀请链接",
@@ -1432,7 +1694,12 @@
     "share": "分享",
     "generateNewLink": "生成新链接",
     "toggleAria": "切换邀请链接",
-    "cardTitle": "您的客户邀请链接"
+    "cardTitle": "您的客户邀请链接",
+    "copy": "复制",
+    "bodyShort": "任何打开它的人都会与您建立连接。",
+    "orCode": "或给对方一个代码",
+    "shareLink": "分享链接",
+    "makeNewLink": "生成新链接"
   },
   "therapistLayout": {
     "clientDashboardAria": "打开客户仪表板",
@@ -1448,7 +1715,22 @@
     "defaultClientName": "客户",
     "noMessagesYet": "暂无消息",
     "backAria": "返回对话列表",
-    "selectConversation": "选择一段对话以查看消息。"
+    "selectConversation": "选择一段对话以查看消息。",
+    "all": "全部",
+    "unread": "未读",
+    "yesterday": "昨天",
+    "filterLabel": "显示",
+    "waitingOnYou": "等待您回复 · {{count}}",
+    "upToDate": "已全部处理",
+    "waiting": "已等待 {{time}}",
+    "question": "提问 · {{time}}",
+    "you": "您：",
+    "sayHello": "还没有消息 · 打个招呼吧",
+    "searchLabel": "搜索客户或消息",
+    "loadFailed": "无法加载新消息。可能有人正在等待回复。",
+    "noMatches": "没有匹配的对话。",
+    "nextSession": "下次会话 {{when}}",
+    "workspace": "工作区"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1467,7 +1749,10 @@
     "emptyTitle": "暂无新内容",
     "emptyDesc": "客户信号和平台更新会显示在这里。",
     "markRead": "标记为已读",
-    "dismiss": "关闭"
+    "dismiss": "关闭",
+    "newCount": "{{count}} 条新通知",
+    "caughtUpShort": "已全部查看",
+    "settings": "设置"
   },
   "therapistProfileView": {
     "title": "专业档案",
@@ -1630,12 +1915,43 @@
       "playful": "轻松幽默"
     },
     "accepting": "正在接受新客户",
-    "notAccepting": "暂不接受新客户"
+    "notAccepting": "暂不接受新客户",
+    "groups": {
+      "clientsSee": "客户看到的内容",
+      "sessions": "会话",
+      "account": "账户"
+    },
+    "summaries": {
+      "availability": "您每周可进行会话的时间",
+      "delete": "删除您的资料和账户"
+    },
+    "billingRow": "账单与套餐",
+    "clientView": "客户视图",
+    "strength": "资料完整度",
+    "strengthHint": "添加{{items}}，让客户能放心选择。",
+    "strengthDone": "您的资料已完善。",
+    "and": "和",
+    "missing": "缺少内容",
+    "need": {
+      "photo": "一张照片",
+      "bio": "一段简短介绍",
+      "clinical": "您的工作方式",
+      "fit": "您的服务对象",
+      "fees": "您的收费标准",
+      "formats": "您的会话形式",
+      "credentials": "您的受训经历"
+    },
+    "billingSummary_one": "{{count}} 位活跃客户 · 套餐、发票和 superbill（保险报销收据）",
+    "billingSummary_other": "{{count}} 位活跃客户 · 套餐、发票和 superbill（保险报销收据）",
+    "yearsShort_one": "{{count}} 年",
+    "yearsShort_other": "{{count}} 年"
   },
   "therapistRequestsView": {
-    "title": "需要回应的请求",
+    "title": "请求",
     "subtitle": "一个收件箱管理所有连接请求和疗程请求——无论是收到的还是发出的。",
-    "addClient": "添加来访者"
+    "addClient": "添加来访者",
+    "waitingCount": "{{count}} 项等待您处理",
+    "nothingWaiting": "目前没有待处理事项"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1660,7 +1976,15 @@
     "markComplete": "标记为完成",
     "completeAndAddNotes": "完成并添加笔记",
     "markNoShow": "未出席",
-    "markedNoShowTitle": "会话已标记为未出席"
+    "markedNoShowTitle": "会话已标记为未出席",
+    "today": "今天",
+    "tomorrow": "明天",
+    "yesterday": "昨天",
+    "headerToday": "今天 {{count}} 场 · 下一场 {{when}}",
+    "headerNext": "下一场 {{when}}",
+    "headerNone": "暂无预约",
+    "availability": "可预约时间",
+    "tabsLabel": "查看哪些会话"
   },
   "therapistSettingsView": {
     "title": "设置",
@@ -1676,7 +2000,8 @@
       "tour": "产品导览",
       "support": "帮助与支持",
       "bug": "反馈问题",
-      "danger": "危险操作区"
+      "danger": "危险操作区",
+      "integrationsLong": "日历与付款"
     },
     "availabilityDesc": "在您的档案中设置可接受新疗程预约的时间。",
     "manageAvailabilityInProfile": "在档案中管理可预约时间",
@@ -1694,12 +2019,29 @@
     "saveFailedDesc": "保存档案失败。",
     "savedTitle": "已保存",
     "savedDesc": "档案更新成功。",
-    "deleteAccount": "删除账户"
+    "deleteAccount": "删除账户",
+    "subtitleShort": "让控制台按您的方式运作。",
+    "valueOn": "开",
+    "valueOff": "关",
+    "groups": {
+      "practice": "您的执业",
+      "app": "应用",
+      "privacy": "隐私与安全",
+      "help": "帮助"
+    },
+    "messagingIntro": "客户如何联系您，以及他们可以期待什么。",
+    "allowMessagingShort": "允许在两次会话之间发消息",
+    "allowMessagingDescShort": "危机言语提醒始终会送达您。此开关会立即保存。",
+    "yourNotifications": "您的通知"
   },
   "therapistSidebar": {
     "groups": {
       "main": "主要",
-      "manage": "管理"
+      "manage": "管理",
+      "today": "今天",
+      "insights": "洞察",
+      "yourPractice": "您的执业",
+      "clientWork": "客户"
     },
     "items": {
       "dashboard": "仪表板",
@@ -1747,7 +2089,24 @@
     "getStarted": "开始使用",
     "pro": "Pro",
     "proDesc": "无客户数量限制",
-    "bestValue": "最超值"
+    "bestValue": "最超值",
+    "yourPlan": "你的计划",
+    "freeLimit": "最多 3 位客户",
+    "starterLimit": "最多 10 位客户",
+    "pilotUntil": "作为 Theralink 试点的一部分，{{date}} 之前免费。不会向您收费。",
+    "perMonth": "/月",
+    "perYear": "/年",
+    "clientsUnlimited": "{{current}} 位客户 · 无上限",
+    "clientsOf": "{{current}}/{{limit}} 位客户",
+    "nearLimitShort": "您即将达到客户数量上限。",
+    "billingPeriod": "计费周期",
+    "annualSave": "按年 · 节省 30%",
+    "comparePlans": "比较套餐",
+    "bestValueShort": "最超值",
+    "current": "当前",
+    "chooseAria": "选择 {{plan}}",
+    "choose": "选择",
+    "everyPlan": "所有套餐均包含完整主页、工具、进展追踪和 AI 会话准备。Pro 还可让您加入付费主持人项目。"
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "已达客户数量上限",
@@ -1781,7 +2140,7 @@
       "afternoon": "下午好",
       "evening": "晚上好"
     },
-    "demoBanner": "您正在使用几个示例客户进行体验。",
+    "demoBanner": "您有一位示例客户。此客户是虚构的，绝不会收到任何电子邮件。",
     "removeDemoClients": "移除示例客户",
     "removingDemoClients": "正在移除…",
     "requestWaiting_one": "{{count}} 位客户请求正在等待您的回应",
@@ -1845,7 +2204,36 @@
     "stressLabel": "压力",
     "searchClientsPlaceholder": "搜索客户…",
     "noClientsFound": "未找到客户。",
-    "selectClientAria": "选择一位客户"
+    "selectClientAria": "选择一位客户",
+    "unreadSr": "未读",
+    "review": "审核",
+    "clientView": "客户视图",
+    "quick.clients": "客户",
+    "readBrief": "阅读简报",
+    "joinVideo": "加入视频",
+    "quick.messages": "消息",
+    "quick.book": "预约",
+    "todayWord": "今日",
+    "sessionsWord": "会话",
+    "allSessions": "全部会话",
+    "nextSessionLine": "下一场：{{when}}，与 {{name}}",
+    "bookSession": "预约会话",
+    "videoCheckIns": "视频 · {{count}} 次签到",
+    "joinOpensShort": "开始前 10 分钟可加入。",
+    "quickNoteShort": "快速笔记",
+    "newRequests_one": "{{count}} 个新请求等待您处理",
+    "newRequests_other": "{{count}} 个新请求等待您处理",
+    "bookAddClient": "添加客户",
+    "exampleTitle": "用示例客户练习",
+    "addExample": "添加示例客户",
+    "quick": {
+      "workspace": "工作区"
+    },
+    "exampleHint": "查看邀请、客户列表和客户页面。不会发送任何邮件。",
+    "nothingToday": "今天暂无预约",
+    "bookFor": "这次会话是为谁预约的？",
+    "bookForBody": "先选择客户，再选择日期和时间。",
+    "bookNoClients": "需要先在名单中有客户，才能预约会话。"
   },
   "sessionSavingsCard": {
     "footer": "阅读这份摘要 = 在疗程开始时<1>节省约 {{minutes}} 分钟</1>。",
@@ -2003,7 +2391,12 @@
       "errorDesc": "生成疗程准备失败。"
     },
     "loadErrorTitle": "无法加载您的仪表板",
-    "loadErrorDesc": "加载您的客户时出现问题。请重试。"
+    "loadErrorDesc": "加载您的客户时出现问题。请重试。",
+    "previewAsClient": {
+      "title": "以客户视角预览",
+      "description": "按客户看到的样子查看您的资料。"
+    },
+    "detailsMissing": "部分客户信息无法加载，其中可能包括安全标记。请勿将本页理解为一切正常。"
   },
   "welcome": {
     "meta": {
@@ -2079,6 +2472,24 @@
       "title": "无法加载你的申请状态",
       "description": "检查你的申请时出了点问题。可能是你的网络连接，也可能是我们这边的问题。",
       "retry": "重试"
+    },
+    "v2": {
+      "kicker": "治疗师申请",
+      "pendingTitle": "我们正在核实您的信息",
+      "pendingSub": "通常在 24 小时内完成。我们会给您发邮件。",
+      "progressLabel": "申请进度",
+      "stepSent": "申请已提交",
+      "stepChecking": "正在核验您的资质",
+      "stepCheckingBody": "您的执照和文件",
+      "stepUnlock": "控制台解锁",
+      "stepUnlockBody": "下次登录时即可直接进入",
+      "whileYouWait": "等待期间",
+      "tryTitle": "以客户身份体验",
+      "tryBody": "像您的客户那样签到并打开一个瞬间",
+      "profileTitle": "您的资料已保存",
+      "profileBody": "获批后，它会出现在“寻找治疗师”中",
+      "question": "对您的申请有疑问？",
+      "clientDashboard": "前往客户主页"
     }
   },
   "profilePage": {
@@ -2204,7 +2615,12 @@
     "yearsLicensedLabel": "持证年数",
     "awardsLabel": "奖项",
     "publicationsLabel": "出版物",
-    "feeRangeLabel": "费用范围"
+    "feeRangeLabel": "费用范围",
+    "memoryLinkTitle": "Thera 记得什么",
+    "memoryLinkDescription": "查看和管理 Thera 记住的关于你的事情。",
+    "feeApproxFrom": "按你的货币约 {{approx}} 起",
+    "ratesCredit": "汇率：ExchangeRate-API",
+    "feeApprox": "按你的货币约 {{approx}}"
   },
   "onboarding": {
     "meta": {
@@ -2307,7 +2723,12 @@
       "challengeLabel": "疗程之间最大的挑战",
       "challengeHint": "可选，可多选。",
       "challengeOtherPlaceholder": "详细说明",
-      "referralLabel": "您是从哪里了解到 Theralink 的？*"
+      "referralLabel": "您是从哪里了解到 Theralink 的？*",
+      "clientsNowLabel": "你目前接待的来访者",
+      "loseTimeLabel": "哪里最耗费你的时间？",
+      "mainApproachLabel": "主要流派",
+      "nameRowLabel": "名称",
+      "titleShort": "头衔"
     },
     "step2": {
       "accreditationBodyLabel": "认证机构 *",
@@ -2358,7 +2779,14 @@
       "feePlaceholder": "例如：60",
       "slidingScaleLabel": "提供浮动收费",
       "availabilityLabel": "常规可预约时段 *",
-      "acceptingClientsLabel": "目前正在接受新客户"
+      "acceptingClientsLabel": "目前正在接受新客户",
+      "lead": "建立连接后，你的治疗师可以了解两次会话之间的情况，并给你发送可练习的内容。他们能看到什么由你决定。",
+      "chooseHow": "你想如何建立连接？",
+      "inviteAfterSetup": "目前还不会发送任何内容。设置完成后，我们会向你展示治疗师将能看到的确切内容，只有你同意后邀请才会发出。",
+      "skipNote": "还没准备好？这里留空继续就好。之后可以在“我的治疗师”中建立连接。",
+      "howIWorkLabel": "与你一起做治疗是什么感觉",
+      "howIWorkHintRequired": "你的咨询是怎样的感受，以及你们一起探讨什么。",
+      "howIWorkPlaceholder": "例如：我们会一起理清反复出现的想法，并练习一个可以在两次咨询之间使用的小方法。"
     },
     "step4": {
       "educationLabel": "教育与培训",
@@ -2411,7 +2839,7 @@
       "welcomeMessagePlaceholder": "例如：感谢你迈出第一步。主动求助并不容易——很高兴你来到这里。",
       "firstSessionLabel": "首次疗程会是什么样",
       "firstSessionPlaceholder": "例如：我们会用大部分时间了解是什么带你来到这里，我也会解答你对我工作方式的任何疑问。",
-      "philosophyLabel": "治疗理念",
+      "philosophyLabel": "治疗理念（选填，可稍后添加）",
       "philosophyPlaceholder": "例如：我相信当治疗具有协作性、充满好奇心，并同时立足于身体与心灵时，效果最好。"
     },
     "step8": {
@@ -2462,7 +2890,20 @@
       "clients": "你的工作方式",
       "review": "检查"
     },
-    "stagesAria": "申请阶段"
+    "stagesAria": "申请阶段",
+    "lifeExperience": {
+      "detailLabel": "关于“{{label}}”再多说一点（选填）",
+      "detailPlaceholder": "发生了什么，以及通常在什么时候出现"
+    },
+    "leftToAddCount": "还有 {{count}} 项需要添加",
+    "leftToAdd": "还剩 {{count}} 项：{{items}}",
+    "savedOnPhone": "注册前保存在此设备上",
+    "logIn": "登录",
+    "stageOf": "第 {{n}} 步，共 {{total}} 步",
+    "sections": {
+      "you": "您",
+      "howYouWork": "你的工作方式"
+    }
   },
   "signup": {
     "arrays": {
@@ -2608,7 +3049,8 @@
       "body": "我们的团队将审核您的资质，通常在几分钟内完成，最长不超过 24 小时。请留意您的收件箱——一旦做出决定，我们会立即通知您。",
       "body2": "在等待期间，欢迎您以客户的视角体验 Theralink——试试签到、探索各种工具，从客户的角度感受这段体验。",
       "viewStatus": "查看申请状态",
-      "exploreWhileWait": "在等待期间探索 Theralink"
+      "exploreWhileWait": "在等待期间探索 Theralink",
+      "message": "欢迎来到 Theralink。"
     },
     "step1": {
       "title": "创建您的账户",
@@ -2731,7 +3173,7 @@
         "availabilityWindowsHelper": "点击您通常有空接待来访者的时间。将显示在您的公开资料中——您可以随时更新。"
       },
       "sub6": {
-        "intro": "以下所有内容均为可选。您填写的字段将显示在您的公开档案上，帮助客户判断您是否合适。",
+        "intro": "以下内容均为选填。您填写的字段会显示在公开资料上，帮助客户判断您是否适合他们。",
         "professionalExtras": "额外的专业信息",
         "introVideoLabel": "介绍视频链接",
         "introVideoPlaceholder": "https://youtube.com/…",
@@ -2870,7 +3312,18 @@
     "suggestionMoodDeclining": "查看 {{name}}。情绪下滑",
     "suggestionReply": "回复 {{name}}",
     "completedCount": "已完成（{{count}}）",
-    "empty": "暂无任务。在上方添加一个，或点击某条建议。"
+    "empty": "暂无任务。在上方添加一个，或点击某条建议。",
+    "removeTaskAria": "移除任务：{{text}}",
+    "suggestCheckOn": "关心一下 {{name}}",
+    "suggestReply": "回复 {{name}}",
+    "reasonRisk": "已标记需关注",
+    "reasonReply": "给您发了消息",
+    "headerSummary": "{{count}} 项待办",
+    "headerSummarySuggested": "{{count}} 项待办 · {{suggested}} 项建议",
+    "addSuggestionAria": "添加任务：{{text}}",
+    "toDo": "待办",
+    "emptyShort": "没有待办事项。在上方添加任务。",
+    "doneTitle": "已完成 · {{count}}"
   },
   "clientsTab": {
     "pendingInvitationsCount_one": "{{count}} 个邀请等待回复",
@@ -2881,7 +3334,11 @@
     "inviteButton": "邀请客户",
     "needsAttentionTitle": "需要关注",
     "needsAttentionCount_one": "{{count}} 位客户存在当前需要审查的安全信号",
-    "needsAttentionCount_other": "{{count}} 位客户存在当前需要审查的安全信号"
+    "needsAttentionCount_other": "{{count}} 位客户存在当前需要审查的安全信号",
+    "noClientsYet": "还没有客户",
+    "headerSummaryAttention": "{{count}} 位活跃 · {{attention}} 位需要关注",
+    "headerSummary": "{{count}} 位活跃",
+    "addShort": "添加"
   },
   "sessionCharges": {
     "heading": "会谈费用",
@@ -2903,12 +3360,18 @@
     "markPaid": "标记为已付款",
     "markUnpaid": "标记为未付款",
     "fetchError": "无法加载费用记录，请重试。",
-    "updateError": "无法更新该费用记录，请重试。"
+    "updateError": "无法更新该费用记录，请重试。",
+    "refundConfirm": "将此笔款项全额退给客户？此操作无法撤销。",
+    "refundError": "无法退还此笔款项。",
+    "refunded": "已全额退款",
+    "lateCancel": "临时取消：费用保留",
+    "issueRefund": "全额退款"
   },
   "clientDetailPanel": {
     "overview": "概览",
     "chat": "聊天",
-    "chatUnavailableExternal": "外部（非 Theralink）客户无法使用聊天功能。"
+    "chatUnavailableExternal": "外部（非 Theralink）客户无法使用聊天功能。",
+    "backAria": "返回"
   },
   "flagConcernDialog": {
     "eyebrow": "临床关注事项",
@@ -2939,20 +3402,194 @@
     "statusOpen": "尚未完成",
     "kinds": {
       "quick": "快速笔记",
-      "session": "会谈笔记"
+      "session": "会谈笔记",
+      "sessionNotes": "会话笔记",
+      "practice": "练习"
     },
     "tabs": {
       "all": "全部",
       "quick": "快速笔记",
       "session": "会谈笔记",
-      "homework": "作业"
+      "homework": "作业",
+      "sessions": "会话",
+      "notes": "笔记",
+      "practices": "练习"
     },
-    "statusDone": "完成"
+    "statusDone": "完成",
+    "groupWeek": "本周",
+    "detail": {
+      "type": "类型",
+      "link": "链接",
+      "sessionType": "会话类型",
+      "sessionDate": "会话日期",
+      "due": "截止",
+      "completed": "已完成",
+      "clientNotes": "客户的反思"
+    },
+    "groupEarlier": "更早",
+    "headerSummary": "{{notes}} 条笔记 · 已发送 {{practices}} 项练习",
+    "practiceSent": "已发送的练习",
+    "emptyShort": "还没有保存任何内容。您发送的笔记和练习会显示在这里。",
+    "copied": "已复制",
+    "noText": "此条目未保存任何文字内容。",
+    "copy": "复制文字"
   },
   "therapistRow": {
-    "notTaking": "暂不接受新客户"
+    "notTaking": "暂不接受新客户",
+    "years_one": "{{count}} 年",
+    "years_other": "{{count}} 年",
+    "therapist": "治疗师",
+    "video": "视频",
+    "inPerson": "面对面",
+    "both": "视频或面对面"
   },
   "practiceSuggestions": {
-    "done": "完成"
+    "done": "完成",
+    "moment": "瞬间",
+    "exercise": "练习",
+    "notNow": "暂时不",
+    "title": "两次会话之间做点什么？",
+    "body": "根据您刚写的内容匹配。在您选择之前不会发送任何内容。",
+    "instructions": "请在下次会话前试试这个。几分钟就够。",
+    "sentToast": "已发送给 {{name}}",
+    "yourClient": "您的客户",
+    "failed": "发送失败。请重试。",
+    "fits": "符合“{{words}}”",
+    "sentLabel": "已发送 {{title}}",
+    "sendLabel": "发送 {{title}}",
+    "sent": "已发送",
+    "send": "发送"
+  },
+  "matching": {
+    "back": "返回",
+    "again": "重新开始",
+    "skip": "跳过",
+    "therapist": "治疗师",
+    "foldedHint": "三个简短问题，帮你找到合适的人选。",
+    "concern": "你希望在哪方面获得支持？",
+    "style": "你更喜欢哪种方式？",
+    "language": "你更希望使用哪种语言？",
+    "title": "帮我选择",
+    "stepOf": "第 {{current}} 题，共 {{total}} 题",
+    "see": "查看可能合适的人选",
+    "next": "下一步",
+    "note": "仅根据其公开资料。并非临床推荐。",
+    "view": "查看",
+    "none": "暂时没有很匹配的。浏览下面的所有人。"
+  },
+  "sharedEntries": {
+    "filterAll": "全部",
+    "typeCheckin": "签到",
+    "typeMoment": "瞬间",
+    "filterCheckins": "签到",
+    "filterAria": "显示",
+    "typePractice": "练习",
+    "filterPractices": "练习",
+    "title": "分享给您的内容",
+    "subtitle": "{{name}} 选择分享的内容。最新的在前。",
+    "error": "无法加载分享的内容。请稍后重试。",
+    "empty": "{{name}} 还没有分享任何内容。新的签到、书写和练习在分享后会显示在这里。",
+    "filterAllCount": "全部 · {{count}}",
+    "filterWriting": "书写",
+    "typeCapture": "书写",
+    "noneOfType": "还没有这类内容。",
+    "showOlder": "显示更早的内容",
+    "beforeConnecting": "建立连接之前",
+    "checkinNoWords": "签到时未写备注。",
+    "feelingWords": "感受词",
+    "thisPerson": "此人",
+    "new": "新"
+  },
+  "assignmentReview": {
+    "due": "{{date}} 截止",
+    "types": {
+      "moment": "瞬间",
+      "custom": "练习",
+      "library_guide": "资料库指南",
+      "track": "课程",
+      "module": "课程模块",
+      "assessment": "问卷",
+      "skill": "技能",
+      "journal_prompt": "书写提示",
+      "external_link": "链接"
+    },
+    "meta": "{{kind}} · 发送于 {{sent}}",
+    "yourNote": "您给 {{name}} 的留言",
+    "noNote": "您没有添加留言。",
+    "readGuide": "阅读指南",
+    "openLink": "打开链接",
+    "whereTheyAre": "{{name}} 的进展",
+    "notDoneYet": "{{name}} 完成后，您会在这里看到所写的内容。"
+  },
+  "sharedEntryDetail": {
+    "helpedAnswer": {
+      "yes": "有，帮到我了",
+      "no": "不太有",
+      "somewhat": "有一些"
+    },
+    "checkinTitle": "{{name}} 的签到",
+    "writingTitle": "{{name}} 写的内容",
+    "beforeConnecting": "来自您与对方建立连接之前。{{name}} 选择将其分享。",
+    "error": "无法打开。请稍后重试。",
+    "missing": "{{name}} 已不再分享此内容。",
+    "conversation": "对话",
+    "inTheirWords": "对方的原话",
+    "carrying": "正在承受的",
+    "body": "身体哪里有感觉",
+    "plan": "对方制定的计划",
+    "helped": "有帮助吗？",
+    "noWriting": "完成时没有写任何内容。",
+    "afterwards": "之后"
+  },
+  "therapistInsightsHub": {
+    "title": "洞察",
+    "subtitle": "最近 2 周，基于客户分享的内容",
+    "tabsAria": "洞察栏目",
+    "patterns": "规律",
+    "numbers": "数据"
+  },
+  "sessionBrief": {
+    "patterns": "规律",
+    "inTheirWords": "对方的原话",
+    "overview": "快速概览",
+    "theirWeekDays": "对方这一周，逐日查看",
+    "triggers": "诱发因素",
+    "helping": "什么有帮助",
+    "progress": "自上次会话以来的进展",
+    "discuss": "待讨论",
+    "quietDay": "没有分享内容",
+    "dayFelt": "对方选择的感受",
+    "safetyTitle": "安全第一",
+    "noSafety": "没有未处理的安全标记或提醒。",
+    "goingOn": "对方正在经历什么",
+    "mayNotSay": "对方可能不会主动提起",
+    "wantToTalk": "对方想聊的",
+    "fromThem": "来自对方",
+    "fromYou": "来自您",
+    "startWith": "本次会话重点",
+    "youCouldAsk": "您可以问",
+    "earlierNotes": "来自您此前的笔记",
+    "thingsToPickUp_one": "{{count}} 件需要跟进的事",
+    "thingsToPickUp_other": "{{count}} 件需要跟进的事",
+    "planGoals": "计划与目标",
+    "lines_one": "{{count}} 行",
+    "lines_other": "{{count}} 行",
+    "basedOn": "依据",
+    "footer": "由 AI 仅根据客户分享的内容和您记录的内容撰写。绝不含评分，绝不含诊断。"
+  },
+  "replyDraft": {
+    "title": "建议回复",
+    "kicker": "建议回复 · 发送前可编辑",
+    "loading": "正在起草回复…",
+    "use": "使用这条",
+    "shorter": "更短一些",
+    "shortening": "正在缩短…",
+    "dismiss": "忽略",
+    "crisis": "{{name}} 的消息可能需要您启动安全处理步骤。此消息不提供建议回复。"
+  },
+  "sharingPending": {
+    "title": "这位客户还没有选择要分享什么",
+    "body": "Theralink 会在对方打开应用时询问，在对方回答之前这里不会显示任何内容。是否分享由对方决定，一起聊聊这件事也许会有帮助。",
+    "briefBody": "在对方于应用中回答该问题之前，这份简报只能使用您自己的笔记。是否分享由对方决定，一起聊聊这件事也许会有帮助。"
   }
 }

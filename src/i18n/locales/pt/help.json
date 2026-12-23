@@ -18,7 +18,10 @@
     "worksInEU": "Funciona na UE, em muitos outros países",
     "policeFireMedical": "Polícia, Bombeiros, Médico",
     "emergencyServices": "Serviços de emergência",
-    "tapToCall": "Toque em um número para ligar. Se não tiver certeza de qual usar, tente o 112 (funciona em muitos países)."
+    "tapToCall": "Toque em um número para ligar. Se não tiver certeza de qual usar, tente o 112 (funciona em muitos países).",
+    "callNumber": "Ligar para {{number}}",
+    "inCountry": "Serviços de emergência, {{country}}",
+    "elsewhere": "Está em outro lugar agora?"
   },
   "crisis": {
     "title": "Apoio em Crise",
@@ -26,7 +29,8 @@
     "hotlines": "Linhas Diretas de Crise",
     "text": "Suporte por Texto",
     "chat": "Bate-papo Online",
-    "emergencyNotice": "Se você se sentir inseguro, estiver pensando em se automutilar ou puder machucar outra pessoa, entre em contato com o número de emergência local imediatamente. Theralink não pode fornecer serviços de emergência."
+    "emergencyNotice": "Se você se sentir inseguro, estiver pensando em se automutilar ou puder machucar outra pessoa, entre em contato com o número de emergência local imediatamente. Theralink não pode fornecer serviços de emergência.",
+    "emergencyNoticeShort": "Em perigo agora? Ligue para o número de emergência local."
   },
   "grounding": {
     "title": "Técnicas de Aterramento",
@@ -58,7 +62,9 @@
     "searchTip": "Pesquise \"[seu país] linha direta de crise\" ou \"linha de ajuda de saúde mental\"",
     "hospitalTip": "Entre em contato com hospitais ou serviços de saúde locais para obter suporte de emergência em saúde mental",
     "generalEmergencyTip": "Em muitos países, serviços de emergência geral (como 911, 999 ou 112) podem ajudar",
-    "findHelpline": "Encontre uma Linha de Ajuda (findahelpline.com)"
+    "findHelpline": "Encontre uma Linha de Ajuda (findahelpline.com)",
+    "helplinesNearYou": "Linhas de apoio perto de você",
+    "callTitle": "Ligar para {{title}} no {{phone}}"
   },
   "calm": {
     "title": "Acalme-se Agora",
@@ -78,5 +84,11 @@
     "warningSigns": "Sinais de Alerta",
     "copingStrategies": "Estratégias de Enfrentamento",
     "supportContacts": "Contatos de Apoio"
+  },
+  "orgSupport": {
+    "title": "Apoio da sua organização",
+    "titleNamed": "Apoio de {{org}}",
+    "line": "Linha de assistência ao colaborador",
+    "contact": "Contato de bem-estar"
   }
 }

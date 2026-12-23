@@ -18,7 +18,10 @@
     "worksInEU": "Werkt in de EU, veel andere landen",
     "policeFireMedical": "Politie, Brandweer, Medisch",
     "emergencyServices": "Nooddiensten",
-    "tapToCall": "Tik op een nummer om te bellen. Als u niet zeker weet welke u moet gebruiken, probeer dan 112 (werkt in veel landen)."
+    "tapToCall": "Tik op een nummer om te bellen. Als u niet zeker weet welke u moet gebruiken, probeer dan 112 (werkt in veel landen).",
+    "callNumber": "Bel {{number}}",
+    "inCountry": "Hulpdiensten, {{country}}",
+    "elsewhere": "Ben je nu ergens anders?"
   },
   "crisis": {
     "title": "Crisisondersteuning",
@@ -26,7 +29,8 @@
     "hotlines": "Crisis Hulpdiensten",
     "text": "Tekst Ondersteuning",
     "chat": "Onlinechat",
-    "emergencyNotice": "Als u zich onveilig voelt, aan zelfbeschadiging denkt, of iemand anders zou kunnen schaden, neem dan onmiddellijk contact op met uw lokale noodnummer. Theralink kan geen noodhulpdiensten verlenen."
+    "emergencyNotice": "Als u zich onveilig voelt, aan zelfbeschadiging denkt, of iemand anders zou kunnen schaden, neem dan onmiddellijk contact op met uw lokale noodnummer. Theralink kan geen noodhulpdiensten verlenen.",
+    "emergencyNoticeShort": "Nu in gevaar? Bel je lokale noodnummer."
   },
   "grounding": {
     "title": "Grounding Technieken",
@@ -58,7 +62,9 @@
     "searchTip": "Zoek \"[uw land] crisis hulplijn\" of \"mentale gezondheid hulplijn\"",
     "hospitalTip": "Neem contact op met lokale ziekenhuizen of gezondheidsdiensten voor noodhulp op het gebied van geestelijke gezondheid",
     "generalEmergencyTip": "In veel landen kunnen algemene noodhulpdiensten (zoals 911, 999 of 112) helpen",
-    "findHelpline": "Vind een Hulplijn (findahelpline.com)"
+    "findHelpline": "Vind een Hulplijn (findahelpline.com)",
+    "helplinesNearYou": "Hulplijnen bij jou in de buurt",
+    "callTitle": "Bel {{title}} op {{phone}}"
   },
   "calm": {
     "title": "Kalmeer Nu",
@@ -78,5 +84,11 @@
     "warningSigns": "Waarschuwingssignalen",
     "copingStrategies": "Coping Strategieën",
     "supportContacts": "Ondersteuningscontacten"
+  },
+  "orgSupport": {
+    "title": "Ondersteuning vanuit je organisatie",
+    "titleNamed": "Ondersteuning van {{org}}",
+    "line": "Hulplijn voor medewerkers",
+    "contact": "Contactpersoon welzijn"
   }
 }

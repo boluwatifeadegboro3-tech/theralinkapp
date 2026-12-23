@@ -52,7 +52,10 @@
     "yourResponses": "Vastauksesi",
     "notAvailable": "Ei saatavilla",
     "disclaimerLabel": "Vastuuvapauslauseke:",
-    "disclaimerText": "Tämä seulontatyökalu ei ole diagnostinen välinen. Tuloksista kannattaa keskustella pätevän terveydenhuollon ammattilaisen kanssa asianmukaista arviointia ja hoitosuosituksia varten."
+    "disclaimerText": "Tämä seulontatyökalu ei ole diagnostinen välinen. Tuloksista kannattaa keskustella pätevän terveydenhuollon ammattilaisen kanssa asianmukaista arviointia ja hoitosuosituksia varten.",
+    "selfHarmTitle": "Kerroit, että sinulla on ollut ajatuksia itsesi vahingoittamisesta",
+    "selfHarmBody": "Kiitos rehellisyydestäsi. Ansaitset tukea tähän, sanoi pistemääräsi mitä tahansa. Puhu jollekulle tänään. Jos saatat toimia näiden ajatusten mukaan, soita hätänumeroon nyt.",
+    "selfHarmPlan": "Avaa kriisiapu ja selviytymissuunnitelmani"
   },
   "reminder": {
     "title": "Arviointimuistutus",
@@ -133,7 +136,12 @@
       "gad7": "Generalized Anxiety Disorder-7. Validoitu ahdistuksen vakavuuden mittari",
       "who5": "WHO:n hyvinvointi-indeksi. Positiivinen psykologinen hyvinvointi",
       "dass21": "DASS-21. Kolme validoitua osa-asteikkoa yhdessä kattavassa arvioinnissa"
-    }
+    },
+    "back": "Takaisin",
+    "titlePlain": "Hyvinvointikartoitukset",
+    "introPlain2": "Muutama kysymys siitä, miten sinulla menee.",
+    "pastResults": "Aiemmat tulokset",
+    "lastResult": "Viimeisin: {{result}}"
   },
   "clinicalInfo": {
     "phq9": {

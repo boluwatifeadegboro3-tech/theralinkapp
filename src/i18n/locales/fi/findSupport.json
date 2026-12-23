@@ -48,6 +48,9 @@
         "psychologyTodayWorldwide": "Aluevalitsimet Yhdistyneelle kuningaskunnalle, Yhdysvalloille, Kanadalle, Australialle, Irlannille ja muille.",
         "findAHelpline": "Maksuttomia, luottamuksellisia tukipuhelimia yli 130 maassa."
       }
-    }
+    },
+    "compactHeading": "Hakemistot: {{place}}",
+    "opensNewTab": "(avautuu uuteen välilehteen)",
+    "otherCountries": "Muut maat"
   }
 }

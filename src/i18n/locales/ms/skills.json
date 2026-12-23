@@ -95,7 +95,12 @@
       "social": "Orang lain"
     },
     "noMatch": "Belum ada kemahiran yang sepadan.",
-    "clearSearch": "Kosongkan carian"
+    "clearSearch": "Kosongkan carian",
+    "start": "Mula",
+    "progressOf": "{{count}} daripada {{total}}",
+    "minutes": "{{count}} min",
+    "learned": "Dipelajari",
+    "practiseToday": "Berlatih hari ini"
   },
   "toasts": {
     "practiceLoggedTitle": "Latihan direkodkan!",

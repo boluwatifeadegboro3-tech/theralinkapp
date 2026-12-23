@@ -103,7 +103,11 @@
     "monthly": "شهري",
     "annual": "سنوي",
     "perYear": "/سنة",
-    "maybeLater": "ربما لاحقاً"
+    "maybeLater": "ربما لاحقاً",
+    "resetsIn_zero": "تتجدد بعد {{count}} ساعة",
+    "resetsIn_two": "تتجدد بعد ساعتين",
+    "resetsIn_few": "تتجدد بعد {{count}} ساعات",
+    "resetsIn_many": "تتجدد بعد {{count}} ساعة"
   },
   "subscriptionCard": {
     "checkoutErrorTitle": "خطأ",
@@ -144,7 +148,11 @@
     "upgradeToPremium": "الترقية إلى بريميوم",
     "messagesLeft_one": "بقيت لك {{count}} رسالة اليوم",
     "messagesLeft_other": "بقيت لك {{count}} رسائل اليوم",
-    "upgrade": "ترقية"
+    "upgrade": "ترقية",
+    "messagesLeft_zero": "الرسائل المتبقية اليوم: {{count}}",
+    "messagesLeft_two": "بقيت رسالتان اليوم",
+    "messagesLeft_few": "بقيت {{count}} رسائل اليوم",
+    "messagesLeft_many": "بقيت {{count}} رسالة اليوم"
   },
   "page": {
     "meta": {

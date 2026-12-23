@@ -48,6 +48,9 @@
         "psychologyTodayWorldwide": "Pemilih wilayah untuk Inggris Raya, AS, Kanada, Australia, Irlandia, dan lainnya.",
         "findAHelpline": "Saluran bantuan gratis dan rahasia di lebih dari 130 negara."
       }
-    }
+    },
+    "compactHeading": "Direktori: {{place}}",
+    "opensNewTab": "(terbuka di tab baru)",
+    "otherCountries": "Negara lain"
   }
 }

@@ -90,7 +90,27 @@
     "section13Intro": "Bu politika veya verileriniz hakkında sorularınız varsa:",
     "section13Email": "E-posta: <1>info@theralinkapp.me</1>",
     "section13Location": "Konum: Birleşik Krallık",
-    "section8TherapistTitle": "Terapistin"
+    "section8TherapistTitle": "Terapistin",
+    "section8Ai": "Lovable AI Gateway üzerinden ulaşılan yapay zekâ sağlayıcıları: Google (Gemini) ve OpenAI. Bir yanıt, düşünme veya özet yazmak için gereken check-in, sohbet ve diğer kayıt bölümlerinizi, ayrıca konuşmayı seçtiğinizde ses kayıtlarını alırlar. Theralink, içeriğinizi yapay zekâ eğitmek için kullanmaz; Lovable, sözleşmelerinin bu sağlayıcıların içeriğiniz üzerinde eğitim yapmasını veya onu saklamasını kısıtladığını belirtir",
+    "section2WellbeingTitle": "E. İyi Oluş ve Terapi Bilgileri",
+    "section2WellbeingCheckups": "Tamamladığınız değerlendirmelere (anketlere) verdiğiniz yanıtlar ve sonuçları",
+    "section2WellbeingVoice": "Yazmak yerine konuşmayı seçerseniz söyledikleriniz ve bunların dönüştürüldüğü metin",
+    "section2WellbeingPlan": "Güvenlik planınız; plana eklediğiniz kişilerin adları ve numaraları dahil",
+    "section2WellbeingIntake": "Bir terapiste bağlanmayı istediğinizde gönderdiğiniz ön görüşme formuna verdiğiniz yanıtlar",
+    "section2WellbeingTherapy": "Burada bir terapistiniz varsa: mesajlar, seans saatleri, konular, pratikler, hedefler ve terapistinizin tuttuğu notlar",
+    "section2WellbeingPayments": "Ödeme kayıtları. Kart bilgileri Stripe tarafından işlenir ve Theralink tarafından saklanmaz",
+    "section2WellbeingSpecial": "Bunların çoğu, yasada ek korumaya sahip olan sağlığınızla ilgili bilgilerdir.",
+    "section8TherapistIntro": "Theralink'te bir terapiste bağlanırsanız aşağıdakileri görebilir. Bağlı olmadığınız sürece kimse bunları terapistiniz sıfatıyla görmez.",
+    "section8TherapistShared": "Paylaşmayı seçtiğiniz check-in'ler, Anlar, yazılar ve egzersizler. Bağlandıktan sonra neyi paylaşacağınızı sorarız ve siz yanıtlayana kadar hiçbir şey paylaşılmaz. Daha önce kaydettiklerinizi dahil edebilir, seçiminizi istediğiniz zaman gizlilik ayarlarınızdan değiştirebilir veya tek bir kaydı gizli yapabilirsiniz. Biz sormaya başlamadan önce bağlandıysanız paylaşımınız olduğu gibi kalmıştır",
+    "section8TherapistIntake": "Ön görüşme formunuz, mesajlar, seans konuları ve birlikte üzerinde çalıştığınız pratikler ve hedefler",
+    "section8TherapistCheckups": "Check-in'lerinizi paylaşıyorsanız tamamladığınız değerlendirmelerin sonuçları; pratiklerinizi paylaşıyorsanız bitirdiğiniz program adımları",
+    "section8TherapistSafety": "Güvenlik uyarıları; örneğin yazdığınız bir şey risk altında olabileceğinizi düşündürdüğünde. Kaydı paylaşmamış olsanız bile bunlar terapistinize gösterilebilir",
+    "section8TherapistSummary": "Son seanstan bu yana geçen sürenin, yukarıdaki bilgilerden yapay zekâ ile yazılan özeti. Bunu Ayarlar'dan kapatabilirsiniz",
+    "section8TherapistRatings": "Seans özeti ruh hali, stres, uyku veya enerji puanlarınızı asla içermez. Terapistiniz, hakkınızda tuttuğu notlardan sorumludur.",
+    "section8OthersTitle": "Theralink'i işletmemize yardımcı olan şirketler",
+    "section8Payments": "Stripe: abonelik ve seans ödemelerini almak için",
+    "section8Email": "Resend: e-posta göndermek için",
+    "section8Video": "Whereby: görüntülü seanslar için. Terapistiniz Zoom veya Google Takvim bağlarsa seans saati ve randevuya eklediği notlar oraya gönderilir"
   },
   "terms": {
     "brandName": "Theralink",
@@ -258,7 +278,8 @@
         "likelihood": "Orta",
         "impact": "Orta",
         "mitigation1": "Kullanıcı verileri üzerinde eğitim yapılmaz",
-        "mitigation2": "Talepler SCC'ler kapsamında Lovable AI Gateway üzerinden yönlendirilir"
+        "mitigation2": "Talepler SCC'ler kapsamında Lovable AI Gateway üzerinden yönlendirilir",
+        "mitigation3": "Yapay zekâ özellikleri Ayarlar'dan kapatılabilir ve sade bir dille açıklanır"
       },
       "risk5": {
         "risk": "Platformun kriz desteği için kötüye kullanımı",
@@ -667,7 +688,8 @@
       "intro": "Theralink aşağıdaki alt işleyen kategorilerini kullanır:",
       "bullet1": "Bulut barındırma altyapısı (veri depolama ve işlem)",
       "bullet2": "Kimlik doğrulama hizmetleri (kimlik doğrulama)",
-      "notice": "Veri Sorumlusu, alt işleyenlerdeki herhangi bir değişiklik konusunda <1>30 gün önceden</1> bilgilendirilecektir."
+      "notice": "Veri Sorumlusu, alt işleyenlerdeki herhangi bir değişiklik konusunda <1>30 gün önceden</1> bilgilendirilecektir.",
+      "bullet3": "Seans özetleri ve taslaklar için yapay zekâ sağlayıcıları (Lovable AI Gateway üzerinden Google ve OpenAI)"
     },
     "section6": {
       "title": "6. Veri İhlali Bildirimi",
@@ -740,7 +762,8 @@
       "section10Title": "10. İletişim",
       "section10Line1": "Veri Koruma talepleri: info@theralinkapp.me",
       "section10Line2": "Konum: Birleşik Krallık",
-      "footerLine": "Theralink. Veri İşleme Sözleşmesi. Sayfa {{page}} / {{total}}"
+      "footerLine": "Theralink. Veri İşleme Sözleşmesi. Sayfa {{page}} / {{total}}",
+      "section5Bullet3": "• Seans özetleri ve taslaklar için yapay zekâ sağlayıcıları (Lovable AI Gateway üzerinden Google ve OpenAI)"
     }
   },
   "therapistAgreement": {
@@ -918,7 +941,8 @@
       "a": "Hayır. Kişisel bilgileri asla satmıyor veya kiralamıyoruz ve verileri reklamverenlerle veya profil oluşturma tedarikçileriyle paylaşmıyoruz."
     },
     "faq5": {
-      "q": "Yapay zeka bilgilerimi okuyabilir mi?"
+      "q": "Yapay zeka bilgilerimi okuyabilir mi?",
+      "a": "Yapay zekâ özellikleri yalnızca istediğiniz şeyi (örneğin bir düşünme veya özet) üretmek için gereken içeriği işler. Theralink, ruh sağlığı içeriğinizi yapay zekâ eğitmek için kullanmaz. Yapay zekâ bağlantımızı sağlayan Lovable, sözleşmelerinin yapay zekâ sağlayıcılarının bu içerik üzerinde eğitim yapmasını veya onu saklamasını kısıtladığını belirtir."
     },
     "faq6": {
       "q": "Hesabım nasıl korunuyor?",
@@ -943,7 +967,9 @@
     "headerTitle": "Theralink Yapay Zekayı Nasıl Kullanıyor",
     "introBanner": "Yapay zekanın Theralink'teki yerine, ne yaptığına, ne yapmadığına ve danışan metninin gerçekte nereye gittiğine ilişkin sade bir özet.",
     "section1": {
-      "title": "Yapay Zekanın Yaptıkları"
+      "title": "Yapay Zekanın Yaptıkları",
+      "item1": "<1>Seans öncesinde terapistiniz için bir özet.</1> Yalnızca Ayarlar'da terapist yapay zekâ özetlerini açık bırakırsanız. Terapistiniz istediğinde yapay zekâ; paylaştıklarınızdan, konularınızdan ve pratiklerinizden, varsa güvenlik uyarılarından ve terapistinizin kendi notlarından yararlanarak son seanstan bu yana geçen süreyi gün gün anlatır. Ruh hali, stres, uyku ve enerji puanlarınız kullanılmaz.",
+      "item2": "<1>Uygulama içinde yardım.</1> Check-in sonrası düşünmeler, öneriler, içgörüler, haftalık özetler, \"Thera\" yol arkadaşı sohbeti ve terapistler için not ve yanıt taslakları. Çoğu, siz veya terapistiniz bir özelliği kullandığında çalışır. İçgörüler gibi bazıları ise yapay zekâ özellikleri açıkken sizin için hazırlanır."
     },
     "section2": {
       "title": "Risk Taraması Yapay Zeka Tarafından Yapılmaz",
@@ -953,7 +979,11 @@
     },
     "section3": {
       "title": "Danışan Metni Nereye Gidiyor",
-      "item3": "Orijinal check-in, günlük ve yansıma içeriği, yalnızca kullanıcının (ve açıkça bağlandıklarında terapistinin) okuyabilmesi için satır düzeyinde güvenlikle, bekleme durumunda şifrelenmiş olarak Theralink'in veritabanında saklanır."
+      "item3": "Orijinal check-in, günlük ve yansıma içeriği, yalnızca kullanıcının (ve açıkça bağlandıklarında terapistinin) okuyabilmesi için satır düzeyinde güvenlikle, bekleme durumunda şifrelenmiş olarak Theralink'in veritabanında saklanır.",
+      "item1": "Yapay zekâ istekleri <1>Lovable AI Gateway</1> üzerinden geçer. Oradan <3>Google (Gemini) veya OpenAI</3> hizmetine gönderilir. Ses kayıtları, metne dönüştürülmek üzere OpenAI'ye gönderilir. ElevenLabs dersleri sesli okur ve yalnızca ders metnini alır, sizin yazdığınız hiçbir şeyi almaz.",
+      "item2": "Theralink, içeriğinizi herhangi bir modeli eğitmek için kullanmaz. Lovable, sözleşmelerinin yapay zekâ sağlayıcılarının bu içerik üzerinde eğitim yapmasını veya onu saklamasını kısıtladığını belirtir.",
+      "item4": "Danışan ile terapist arasındaki <1>doğrudan mesajlar</1> saklanır, yapay zekâ kullanılmadan kriz sözcükleri için kontrol edilir ve terapiste gösterilir. <3>Yalnızca terapist yanıt taslağı için yardım istediğinde yapay zekâya gönderilir</3>.",
+      "item5": "Yapay zekâ açıkken <1>günlük yazıları ve egzersizler</1>, örneğin içgörülerinizi hazırlamak için yapay zekâ özelliklerince kullanılabilir. Yapay zekâ özelliklerini Ayarlar'dan kapatırsanız gönderilmezler."
     },
     "section4": {
       "title": "Yapay Zekanın Yapmadıkları"
@@ -966,7 +996,8 @@
       "item5": "Acil servislerin yerini almak",
       "item6": "Diğer kullanıcılarla özel bilgi paylaşmak",
       "item7": "İntihar veya kendine zarar verme riskini değerlendirmek veya puanlamak",
-      "item8": "Terapist adına danışanlara mesaj göndermek"
+      "item8": "Terapist adına danışanlara mesaj göndermek",
+      "item9": "Ayarlar'da yapay zekâ hafızasını kapatırsanız hakkınızda hafıza tutmak"
     },
     "section5": {
       "title": "İnsan Gözetimi",
@@ -1034,7 +1065,7 @@
       "bullet2": "<1>İki adımlı doğrulama (TOTP):</1> Her hesap için Profil sayfasının güvenlik bölümünden kullanılabilir. Danışan verisi tutan herhangi bir hesap için şiddetle tavsiye edilir.",
       "bullet3": "<1>Anonim kayıt yok.</1> E-posta ve şifre veya Google ile giriş.",
       "bullet4": "<1>Oturum kontrolü:</1> Profil sayfanızın güvenlik bölümünden istediğiniz zaman diğer tüm cihazlardan çıkış yapabilirsiniz.",
-      "bullet5": "<1>Bir terapistle paylaşım:</1> Bir terapiste bağlanana kadar yazdığınız her şey sizin için özeldir. Bir terapisti kabul ettiğinizde, check-in'leriniz o terapiste görünür hale gelir, böylece baştan itibaren bağlama sahip olurlar. Günlük girişleri ve yansımalar, bunları tek tek paylaşmadıkça özel kalır ve bağlantıyı sonlandırmak paylaşımı durdurur.",
+      "bullet5": "<1>Bir terapistle paylaşım:</1> Yazdığınız her şey, paylaşmayı seçene kadar size özeldir. Bir terapiste bağlandıktan sonra neleri görebileceğini sorarız ve siz yanıtlayana kadar hiçbir şey paylaşılmaz. Bunu istediğiniz zaman Gizlilik bölümünden değiştirebilir, tek tek kayıtları gizli tutabilir ve bağlantıyı sonlandırarak tüm paylaşımı durdurabilirsiniz. Yazdığınız bir şey tehlikede olabileceğinizi düşündürürse terapistiniz bir güvenlik uyarısı alabilir.",
       "bullet6": "<1>Etkin olmayan hesap saklama:</1> 24 ay boyunca etkin olmayan hesaplar, kalıcı olarak kaldırılmadan önce 30 günlük bir ek süreyle yumuşak olarak silinir. Danışanlara her iki adımdan önce e-posta gönderilir."
     },
     "section7": {
@@ -1044,7 +1075,8 @@
     "section8": {
       "title": "Asla Yapmadıklarımız",
       "bullet1": "Herhangi bir kişisel veriyi satmıyor veya kiralamıyoruz.",
-      "bullet3": "Kullanıcı profili oluşturan reklamverenlerle veya analitik tedarikçileriyle veri paylaşmıyoruz."
+      "bullet3": "Kullanıcı profili oluşturan reklamverenlerle veya analitik tedarikçileriyle veri paylaşmıyoruz.",
+      "bullet2": "Theralink, ruh sağlığı içeriğini (düşünmeler, günlükler, sohbet) yapay zekâ modellerini eğitmek için kullanmaz. Yapay zekâ bağlantımızı sağlayan Lovable, sözleşmelerinin yapay zekâ sağlayıcılarının bu içerik üzerinde eğitim yapmasını veya onu saklamasını kısıtladığını belirtir."
     },
     "section9": {
       "title": "Haklarınız",
@@ -1071,7 +1103,23 @@
       "row2Purpose": "İşlemsel ve kimlik doğrulama e-posta teslimatı",
       "row2Region": "AB / ABD (SCC'ler mevcut)",
       "row3Name": "Stripe",
-      "row3Region": "AB / ABD (SCC'ler mevcut)"
+      "row3Region": "AB / ABD (SCC'ler mevcut)",
+      "row3Purpose": "Abonelik ve terapi seansı ödemeleri; ödeyen kişinin e-posta adresi dahil",
+      "row4Name": "Lovable AI Gateway (Google Gemini ve OpenAI)",
+      "row4Purpose": "Yapay zekâ yanıtları, düşünmeler ve seans özetleri ile konuşmanın metne dönüştürülmesi",
+      "row4Region": "AB / ABD",
+      "row8Region": "AB / ABD",
+      "row5Name": "Whereby",
+      "row5Purpose": "Görüntülü seanslar",
+      "row5Region": "AEA",
+      "row6Name": "Zoom ve Google Takvim",
+      "row6Purpose": "Yalnızca bir terapist bunları bağlarsa: seans saati ve randevu notu",
+      "row6Region": "ABD",
+      "row7Region": "ABD",
+      "row7Name": "ElevenLabs",
+      "row7Purpose": "Dersleri sesli okuma. Yalnızca ders metnini alır",
+      "row8Name": "Google",
+      "row8Purpose": "Seçerseniz Google ile giriş ve uygulamanın yüklediği yazı tipleri"
     },
     "section11": {
       "title": "Bir Şeyler Yanlış Giderse",
@@ -1101,6 +1149,14 @@
   "legalPage": {
     "dangerLead": "Şu anda tehlikede misiniz?",
     "dangerLink": "Şimdi yardım al",
-    "privacy": "Gizlilik Politikası"
+    "privacy": "Gizlilik Politikası",
+    "back": "Geri",
+    "trust": "Güven Merkezi",
+    "crumb": "Yasal",
+    "kicker": "Yasal",
+    "onThisPage": "Bu sayfada",
+    "questions": "Sorularınız mı var?",
+    "alsoSee": "Ayrıca bakın:",
+    "terms": "Kullanım Koşulları"
   }
 }

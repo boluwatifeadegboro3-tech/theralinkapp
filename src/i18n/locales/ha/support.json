@@ -4,13 +4,13 @@
     "pageDescription": "Yadda za ka tabbatar kana amfani da shafin yanar gizo na hukuma na Theralink kuma kana tuntuɓar adireshin Theralink na gaskiya.",
     "trustCentre": "← Cibiyar Amincewa",
     "heading": "Theralink na Hukuma",
-    "intro": "Theralink samfurin lafiyar hankali ne don tsakanin zamuna. Mutane za su iya amfani dashi da kansu don yin rajista, yin tunani da lura da alamu, kuma za su iya zaɴar raba zaɴaɴɴen bayani da mai ba da shawarwarin kwantar da hankali inda akwai haɗi.",
+    "intro": "Theralink samfurin lafiyar hankali ne don tsakanin zamuna. Mutane za su iya amfani dashi da kansu don yin rajista, yin tunani da lura da alamu, kuma za su iya zaɓar raba zaɓaɓɓen bayani da mai ba da shawarwarin kwantar da hankali inda akwai haɗi.",
     "officialDomainTitle": "Yankin hukuma",
     "officialDomainBody": "Shafin yanar gizo namu na hukuma kawai shine <1>{{domain}}</1> (haɗe da <3>www.{{domain}}</3>). Duba layin adireshi kafin shiga ko raba wani abu na kanka.",
     "confirmedEmailsTitle": "Adireshin imel da aka tabbatar",
-    "notFromUs": "Duk imel da bata ƴare da <1>@{{domain}}</1> ba daga wurinmu ba ne.",
-    "neverAskTitle": "Abin da ba za mu taɴa tambaya akai ba",
-    "neverAskBody": "Theralink ba zai taɴa tambayar kalmar sirrinka ko lambar tabbatarwa ta ɗaya lokaci ta imel, saƴo, ko waya ba. Idan ka samu buƴatuwa irin wannan, kada ka amsa, kuma ka bayar da rahoto zuwa <1>{{email}}</1>.",
+    "notFromUs": "Duk imel da bata ƙare da <1>@{{domain}}</1> ba daga wurinmu ba ne.",
+    "neverAskTitle": "Abin da ba za mu taɓa tambaya akai ba",
+    "neverAskBody": "Theralink ba zai taɓa tambayar kalmar sirrinka ko lambar tabbatarwa ta ɗaya lokaci ta imel, saƙo, ko waya ba. Idan ka samu buƙatuwa irin wannan, kada ka amsa, kuma ka bayar da rahoto zuwa <1>{{email}}</1>.",
     "beforeSharingTitle": "Kafin ka raba wani abu mai mahimmanci",
     "beforeSharingBody": "Tabbatar da yankin, tabbatar da adireshin mai aikawa, kuma buɗe Theralink kai tsaye maimakon ta hanyar wata hanya da aka aika maka. Asusun zamantakewa na hukuma za su jera a nan da zarar an tabbatar dasu.",
     "footerDisclaimer": "Theralink ba hidimar gaggawa ko matsala ba ne kuma ba a kula dashi kai tsaye koyaushe.",
@@ -31,11 +31,15 @@
     },
     "transcribing": "Ana rubutawa...",
     "listeningSpeakNow": "Ana saurara... yi magana yanzu",
-    "aiDisclaimer": "Theralink na iya yin kuskure. Ba maimakon kula ta ƴwararru ba."
+    "aiDisclaimer": "Theralink na iya yin kuskure. Ba maimakon kula ta ƙwararru ba.",
+    "messageLabel": "Saƙo",
+    "stopVoice": "Dakatar da shigar da murya",
+    "startVoice": "Yi magana maimakon rubutu",
+    "send": "Aika saƙo"
   },
   "chat": {
-    "placeholder": "Aika saƴo zuwa Thera...",
-    "limitReachedPlaceholder": "An kai iyakar yau da kullum - haɴaka don ci gaba",
+    "placeholder": "Aika saƙo zuwa Thera...",
+    "limitReachedPlaceholder": "An kai iyakar yau da kullum - haɓaka don ci gaba",
     "send": "Aika",
     "typing": "Thera yana rubutawa...",
     "newConversation": "Sabon Tattaunawa",
@@ -47,24 +51,25 @@
   },
   "messages": {
     "welcome": "Sannu! Ni Thera ne, kuma ina nan domin kai. Yaya kake ji yau?",
-    "error": "Yi haƴuri, wani abu bai yi daidai ba. Don Allah a sake gwadawa.",
-    "limit": "Ka kai iyakar saƴonnin yau da kullum.",
+    "error": "Yi haƙuri, wani abu bai yi daidai ba. Don Allah a sake gwadawa.",
+    "limit": "Ka kai iyakar saƙonnin yau da kullum.",
     "limitReached": "An kai iyakar yau da kullum",
-    "upgradePrompt": "Haɴaka zuwa Premium don tattaunawa mara iyaka tare dani.",
+    "upgradePrompt": "Haɓaka zuwa Premium don tattaunawa mara iyaka tare dani.",
     "loadError": "Kuskure wajen loda tattaunawa",
     "tryAgain": "Don Allah a sake gwadawa",
     "signInRequired": "Shiga don yin hira da Thera",
     "signInRequiredDesc": "Tattaunawowinka na sirri ne ga asusunka kawai.",
-    "rateLimited": "Yawan buƴatuwa da yawa. Don Allah a jira ƴan lokaci kuma a sake gwadawa.",
+    "rateLimited": "Yawan buƙatuwa da yawa. Don Allah a jira ƴan lokaci kuma a sake gwadawa.",
     "paymentRequired": "Hidimar bata samuwa na wani lokaci ba. Don Allah a sake gwadawa daga baya.",
     "serviceUnavailable": "Thera bata samuwa na wani lokaci ba. Don Allah a sake gwadawa a ƴan lokaci.",
     "connectionFailed": "An kasa haɗawa",
     "emptyResponse": "Thera tana ɗaukar ƴan lokaci. Don Allah a sake aika wannan.",
     "timeoutTitle": "Thera tana ɗaukar ƴan lokaci",
     "timeoutDesc": "Babu amsa tukuna. Don Allah a sake gwadawa.",
-    "retryHint": "Wannan saƴo bai wuce ba. Don Allah a sake gwadawa.",
+    "retryHint": "Wannan saƙo bai wuce ba. Don Allah a sake gwadawa.",
     "connectionIssue": "Matsalar haɗi",
-    "deleteError": "Kuskure wajen share tattaunawa"
+    "deleteError": "Kuskure wajen share tattaunawa",
+    "upgradePlus": "Amsoshinka na kyauta za su sake farawa gobe, ko ka samu Thera Plus don har 1,000 a rana."
   },
   "suggestions": {
     "title": "Batutuwan Da Aka Shawarta",
@@ -74,12 +79,12 @@
     "stressManagement": "Yaya zan iya sarrafa damuwa da kyau?",
     "stress": "Ina damuwa game da aiki",
     "sleep": "Ba na iya barci sosai",
-    "mood": "Yanayin raina ya yi ƴasa",
-    "relationships": "Ina da matsalolin alaƴa"
+    "mood": "Yanayin raina ya yi ƙasa",
+    "relationships": "Ina da matsalolin alaƙa"
   },
   "disclaimer": {
     "title": "Sanarwa Game da Tallafin AI",
-    "text": "Thera na baka tattaunawa mai tallafi amma ba maimakon kula ta lafiyar hankali ta ƴwararru ba. Idan kana cikin matsala mai tsanani, don Allah ka tuntuɴi ƴwararren lafiyar hankali ko hidimomin gaggawa."
+    "text": "Thera tana ba da tattaunawar tallafi amma ba ta maye gurbin kulawar lafiyar hankali ta ƙwararru. Idan kana cikin yanayin gaggawa, don Allah ka tuntuɓi ƙwararren lafiyar hankali ko hidimomin gaggawa."
   },
   "feedback": {
     "helpful": "Wannan yana da amfani?",
@@ -88,11 +93,11 @@
     "thankYou": "Na gode da ra'ayinka"
   },
   "crisisSupport": {
-    "disclaimer": "Theralink ba hidimar gaggawa ko matsala ba ne kuma ba a kula dashi kai tsaye koyaushe. Idan kana iya kasancewa cikin haɗari na nan take, tuntuɴi hidimomin gaggawa na yankinka yanzu.",
+    "disclaimer": "Theralink ba hidimar gaggawa ko matsala ba ne kuma ba a kula dashi kai tsaye koyaushe. Idan kana iya kasancewa cikin haɗari na nan take, tuntuɓi hidimomin gaggawa na yankinka yanzu.",
     "ariaLabel": "Tallafin gaggawa",
-    "chooseCountry": "Zaɴi ƴasarka don ganin tallafi mai dacewa",
-    "searchCountries": "Bincika ƴasashe",
-    "noCountryFound": "Ba a samu ƴasa ba.",
+    "chooseCountry": "Zaɓi ƙasarka don ganin tallafi mai dacewa",
+    "searchCountries": "Bincika ƙasashe",
+    "noCountryFound": "Ba a samu ƙasa ba.",
     "showingSupportFor": "Ana nuna tallafi don {{country}}.",
     "browserSuggests": "Burauzarka na ba da shawarar {{country}}.",
     "useCountry": "Yi amfani da {{country}}",
@@ -101,11 +106,11 @@
     "callLine": "Kira {{number}}",
     "textLine": "Aika rubutu zuwa {{number}}",
     "chatOnline": "Yi hira kan layi (yana buɗe {{hostname}})",
-    "sourceLine": "Tushe: {{source}} · An tabbatar na ƴarshe {{lastVerified}} · Bincike na gaba {{nextReview}}",
+    "sourceLine": "Tushe: {{source}} · An tabbatar na ƙarshe {{lastVerified}} · Bincike na gaba {{nextReview}}",
     "verifiedElsewhere": "Layukan taimako da aka tabbatar don {{country}} suna cikin kundin abokan hulɗarmu.",
-    "contactLocalEmergency": "Tuntuɴi lambar gaggawa ta yankinka idan kana iya kasancewa cikin haɗari na nan take, ko buɗe kundin da ke ƴasa don layukan taimako a {{country}}.",
+    "contactLocalEmergency": "Tuntuɓi lambar gaggawa ta yankinka idan kana iya kasancewa cikin haɗari na nan take, ko buɗe kundin da ke ƙasa don layukan taimako a {{country}}.",
     "openDirectory": "Buɗe {{name}} (yana barin Theralink)",
-    "directoryDescription": "Kundin kyauta na layukan taimako da aka tabbatar a fiye da ƴasashe 130.",
+    "directoryDescription": "Kundin kyauta na layukan taimako da aka tabbatar a fiye da ƙasashe 130.",
     "emergencyLabel": "Hidimomin gaggawa",
     "hours24_7": "Awa 24, kowace rana",
     "lines": {
@@ -116,23 +121,23 @@
         "description": "Wani don yin magana dashi, duk abin da kake fuskanta."
       },
       "shout": {
-        "description": "Tallafi ta hanyar rubutu idan magana da ƴarfi tana jin yawa."
+        "description": "Tallafi ta hanyar rubutu idan magana da ƙarfi tana jin yawa."
       },
       "nhs111": {
-        "description": "Taimakon likitanci da lafiyar hankali na gaggawa amma ba mai haɗarin rai ba."
+        "description": "Taimakon gaggawa da ba na barazana ga rai ba. Zaɓi zaɓin lafiyar hankali idan ka kira."
       }
     }
   },
   "crisisSupportLink": {
-    "defaultLabel": "Kana buƴatar taimako na gaggawa?",
+    "defaultLabel": "Kana buƙatar taimako na gaggawa?",
     "dialogTitle": "Tallafi na gaggawa"
   },
   "supportLink": {
-    "defaultLabel": "tuntuɴi ƴungiyar Theralink"
+    "defaultLabel": "tuntuɓi ƙungiyar Theralink"
   },
   "contextualOpenings": {
     "carryingUpdate": {
-      "content": "Na lura ka sabunta abin da kake ɗauke dashi. Gaya mani ƴari game da abin da ke faruwa.",
+      "content": "Na lura ka sabunta abin da kake ɗauke dashi. Gaya mani ƙari game da abin da ke faruwa.",
       "chips": [
         "Ina zan fara?",
         "Wani abu ya canza",
@@ -150,7 +155,7 @@
     "rightNow": {
       "content": "Ka zo nan daga Right Now. Me ke faruwa a jikinka ko hankalinka a wannan lokacin?",
       "chips": [
-        "Ina buƴatar kwantar da hankali",
+        "Ina buƙatar kwantar da hankali",
         "Ina jin an mamaye ni",
         "Bari mu ragewa saurin"
       ]
@@ -158,7 +163,7 @@
     "laterToday": {
       "content": "Ka buɗe Later Today. Yaya kake son sauran ranar ta kasance?",
       "chips": [
-        "Ina buƴatar shiri",
+        "Ina buƙatar shiri",
         "Ina damuwa game da baya",
         "Taimaka mani yin tafiya a hankali"
       ]
@@ -196,7 +201,7 @@
       ]
     },
     "moodInsight": {
-      "content": "Ka buɗe wannan daga fahimtar yanayin rai. Akwai wani abu da ya canza tun rajistarka na ƴarshe?",
+      "content": "Ka buɗe wannan daga fahimtar yanayin rai. Akwai wani abu da ya canza tun rajistarka na ƙarshe?",
       "chips": [
         "Eh, da yawa",
         "Kaɗan",
@@ -204,26 +209,26 @@
       ]
     },
     "moment": {
-      "content": "Ka zo yanzu daga: “{{label}}”. Kana son zama dashi, ko ci gaba zuwa abin da yake ƴarƴashinsa?",
+      "content": "Ka zo yanzu daga: “{{label}}”. Kana son zama dashi, ko ci gaba zuwa abin da yake ƙarƙashinsa?",
       "chips": [
         "Zauna dashi",
-        "Me yake ƴarƴashinsa?",
+        "Me yake ƙarƙashinsa?",
         "Kwantar da hankalina"
       ]
     },
     "focusComplete": {
-      "content": "Ka yi aiki da shirin yau. Yaya kake ji da gaske yanzu da ya ƴare?",
+      "content": "Ka yi aiki da shirin yau. Yaya kake ji da gaske yanzu da ya ƙare?",
       "chips": [
-        "Mai sauƴi",
+        "Mai sauƙi",
         "Har yanzu mai nauyi",
         "A tsakanin"
       ]
     },
     "pulse": {
-      "content": "Ka yi rajista yanzu da ɗanyen bugun zuciya. Me yake ƴarƴashin hakan yanzu?",
+      "content": "Ka yi rajista yanzu da ɗanyen bugun zuciya. Me yake ƙarƙashin hakan yanzu?",
       "chips": [
         "Yi magana akai",
-        "Ina buƴatar taimako",
+        "Ina buƙatar taimako",
         "Ina rajista ne kawai"
       ]
     },
@@ -232,10 +237,10 @@
       "chips": [
         "Har yanzu ina fama",
         "Ya taimaka kaɗan",
-        "Ina buƴatar yin magana"
+        "Ina buƙatar yin magana"
       ]
     },
-    "carryingUpdateWithLabel": "Na kawai ambaci \"{{label}}\" a matsayin abin da ya fi ƴarfi. Ina son yin magana akai.",
+    "carryingUpdateWithLabel": "Na kawai ambaci \"{{label}}\" a matsayin abin da ya fi ƙarfi. Ina son yin magana akai.",
     "withRef": {
       "content": "Zan iya ganin abin da kake aiki dashi yanzu: \"{{ref}}\". Bari mu ci gaba daga nan.",
       "chips": [
@@ -243,7 +248,15 @@
         "Wani abu ya canza",
         "Fara sabo maimakon"
       ]
-    }
+    },
+    "pausedMoment": "Ka fita daga {{title}} a \"{{step}}\". Me ke faruwa? An ajiye wurin da ka tsaya, don haka za mu iya komawa duk lokacin da ka shirya.",
+    "pausedMomentWithRef": "Ka fita daga {{title}} a \"{{step}}\". Zuwa yanzu ka raba: \"{{ref}}\". Me ke faruwa? An ajiye wurin da ka tsaya, don haka za mu iya komawa duk lokacin da ka shirya.",
+    "pausedMomentChips": [
+      "Da alama ya yi yawa",
+      "Ina so in bayyana",
+      "Ban tabbata yadda zan amsa ba"
+    ],
+    "pickUp": "Ka raba: \"{{text}}\". Za mu iya ci gaba daga nan, ba sai ka maimaita ba."
   },
   "chatContainer": {
     "brandName": "Thera",
@@ -260,31 +273,74 @@
     },
     "crisisDialog": {
       "title": "Aminci naka ya fi mahimmanci",
-      "description": "Da alama kana iya fuskantar wani abu mai tsanani. Thera bata da kayan aikin tallafin gaggawa. don Allah ka nemi taimakon ƴwararru na nan take.",
+      "description": "Da alama kana iya fuskantar wani abu mai tsanani. Thera ba za ta iya taimakawa a yanayin gaggawa ba.",
       "resourcesLabel": "Albarkatun gaggawa:",
       "samaritans": "🇬🇧 Samaritans: 116 123 (kyauta, awa 24/7)",
       "shout": "Shout: Aika rubutu HELLO zuwa 85258",
-      "international": "Na ƴasa da ƴasa: ziyarci /get-help",
+      "international": "Na ƙasa da ƙasa: ziyarci /get-help",
       "viewAllResources": "Duba Dukkan Albarkatun Gaggawa",
       "continueAnyway": "Ci gaba da hira da Thera duk da haka",
       "notMonitored": "Babu wani a Theralink da ke lura da wannan tattaunawa, kuma babu wanda zai tuntuɓe ka. Da fatan ka tuntuɓi ɗaya daga cikin waɗannan yanzu. Mutane ne da za su iya taimakawa.",
       "therapistNote": "Idan ka ci gaba, likitan kwantar da hankalinka zai sami gajeren saƙo cewa mai yiwuwa kana shan wahala. Yana iya ɗaukar sa'o'i ko kwanaki kafin ya gani."
     },
-    "getHelpLink": "Nemi taimako yanzu"
+    "getHelpLink": "Nemi taimako yanzu",
+    "pausedMoment": "An ajiye wurin da ka tsaya a {{title}}",
+    "backToMoment": "Koma baya",
+    "newChatShort": "Sabuwar hira",
+    "toneShort": "Salon magana",
+    "pageTitle": "Yi magana da Thera"
   },
   "checkInPrime": {
-    "withTopic": "Na gode da yin rajista. Zan iya ganin rajistarka, don haka za mu iya ci gaba daga nan. Me yafi cancanta a yi magana akai yanzu?",
-    "noTopic": "Na gode da yin rajista. Zan iya ganin rajistarka, don haka za mu iya ci gaba daga nan. Me yafi cancanta a yi magana akai yanzu?",
+    "withTopic": "Na gode da yin rajista. Ina iya ganin rajistarka, don haka za mu iya ci gaba daga nan. Me ka fi so mu tattauna a yanzu?",
+    "noTopic": "Na gode da yin rajista. Ina iya ganin rajistarka, don haka za mu iya ci gaba daga nan. Me ka fi so mu tattauna a yanzu?",
     "chips": [
-      "Akwai ƴari a ciki",
-      "Ina buƴatar fitar da ciki kawai",
+      "Akwai ƙari a ciki",
+      "Ina buƙatar fitar da ciki kawai",
       "Zauna tare dani na ƴan lokaci"
     ]
   },
   "crisisWatch": {
-    "body": "Wasu abubuwan da ka rubuta suna da nauyi sosai. Ba sai ka ɗauke su kai kaɗai ba: akwai wanda zai iya magana da kai yanzu."
+    "body": "Wasu abubuwan da ka rubuta suna da nauyi sosai. Ba sai ka ɗauke su kai kaɗai ba: akwai wanda zai iya magana da kai yanzu.",
+    "title": "An ajiye kalmominka"
   },
   "remembered": {
-    "ask": "Yaya ya tafi?"
+    "ask": "Yaya ya tafi?",
+    "today": "Yau",
+    "todayPlain": "yau",
+    "yesterday": "Jiya",
+    "intro": "{{day}} ka yi Moment. Ka tsara mataki na gaba:",
+    "did": "Na yi shi",
+    "notYet": "Ba tukuna ba",
+    "else": "Wani abu dabam yana raina",
+    "message": "Game da Moment ɗina \"{{title}}\" na {{day}}: matakina na gaba shi ne \"{{step}}\". {{reply}}",
+    "note": "Thera tana tuna Moments ɗinka na mako guda.",
+    "change": "Canja a Saituna",
+    "helpedBefore": "Ya taimaka maka a baya · Buɗe shi",
+    "yesterdayPlain": "jiya",
+    "onDay": "Ranar {{day}}"
+  },
+  "theraDown": {
+    "write": "Rubuta shi",
+    "moments": "Moments",
+    "title": "Thera ba ta iya amsawa yanzu",
+    "body": "Matsala ce daga wajenmu, ba wani abu da ka yi ba. Saƙonka yana nan a akwatin da ke ƙasa. Waɗannan suna aiki ba tare da Thera ba:",
+    "therapist": "Aika saƙo ga mai ba ni shawarwarin kwantar da hankali",
+    "help": "Nemi taimako yanzu"
+  },
+  "modes": {
+    "question": "Yaya kake so in taimaka?",
+    "listen": "Saurare ni kawai",
+    "listenHint": "Zan saurare ka har ƙarshe. Babu shawara sai ka nema.",
+    "sort": "Taimaka mini in warware shi",
+    "sortHint": "Za mu warware shi mu nemo mataki ɗaya na gaba.",
+    "calm": "Kwantar mini da hankali",
+    "calmHint": "Zan jagorance ka ta ɗan gajeren hutu, mataki-mataki.",
+    "optional": "Na zaɓi ne. Za ka iya fara rubutu kawai."
+  },
+  "theraPlus": {
+    "onTitle": "Thera Plus yana kunne",
+    "onBody": "Yanzu za ka iya samun har amsoshin Thera 1,000 a rana. Yana iya ɗaukar minti ɗaya kafin ya fara. Duba tsarinka a Saituna.",
+    "cancelledTitle": "Ba a cire kuɗi ba",
+    "cancelledBody": "Za ka iya samun Thera Plus a kowane lokaci daga Saituna."
   }
 }

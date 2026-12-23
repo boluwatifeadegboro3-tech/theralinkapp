@@ -113,7 +113,20 @@
   "founder": {
     "title": "Vì sao tôi xây dựng Theralink",
     "text": "Tôi xây dựng Theralink sau khi chứng kiến có bao nhiêu công việc trị liệu diễn ra bên ngoài phòng trị liệu. Mục tiêu của tôi rất đơn giản: giúp nhà trị liệu hỗ trợ khách hàng giữa các buổi trị liệu mà không làm tăng khối lượng công việc.",
-    "attribution": "Sam Tife, Nhà sáng lập"
+    "attribution": "Sam Tife, Nhà sáng lập",
+    "thisWeek": "Tuần này",
+    "failed": "Không tải được số liệu tuần này. Hãy thử làm mới.",
+    "refunds": "{{count}} đã hoàn tiền",
+    "sessionsPaid": "{{count}} buổi đã thanh toán",
+    "newClients": "Khách hàng mới",
+    "newTherapists": "Chuyên gia trị liệu mới",
+    "active": "Người đang hoạt động",
+    "connections": "Kết nối đã tạo",
+    "sessions": "Buổi đã đặt",
+    "paid": "Thanh toán qua Theralink",
+    "failedPayments": "{{count}} lượt thanh toán bằng thẻ đã bắt đầu hơn một ngày trước và chưa bao giờ được trả.",
+    "justHappened": "Vừa xảy ra",
+    "quiet": "Tuần này chưa có gì mới."
   },
   "emailCapture": {
     "placeholder": "Địa chỉ email của bạn",
@@ -147,7 +160,7 @@
     },
     "q6": {
       "question": "Theralink có phải là dịch vụ khủng hoảng không?",
-      "answer": "Không. Theralink hỗ trợ khách hàng giữa các buổi trị liệu nhưng không thay thế cho trị liệu hoặc chăm sóc khẩn cấp. Nếu bạn hoặc khách hàng đang gặp khủng hoảng, vui lòng sử dụng <help>các nguồn hỗ trợ khẩn cấp tại địa phương</help>."
+      "answer": "Không. Theralink hỗ trợ khách hàng giữa các buổi nhưng không thay thế trị liệu hay chăm sóc cấp cứu, và không có ai giám sát những gì khách hàng viết. Nếu một khách hàng đã kết nối dùng ngôn từ khủng hoảng, bạn sẽ nhận được ghi chú, nhưng đó không phải cảnh báo tức thời. Nếu bạn hoặc khách hàng đang khủng hoảng, vui lòng sử dụng <help>các nguồn lực cấp cứu tại địa phương</help>."
     },
     "client": {
       "subheading": "Mọi điều bạn có thể thắc mắc trước khi bắt đầu.",
@@ -157,19 +170,19 @@
       },
       "q2": {
         "question": "Có thực sự miễn phí không?",
-        "answer": "Có. Theralink miễn phí cho bạn sử dụng — nhà trị liệu trả phí cho nền tảng, không phải khách hàng."
+        "answer": "Có. Mọi thứ trong Theralink đều miễn phí, với tối đa 100 câu trả lời mỗi ngày từ Thera, bạn đồng hành AI của chúng tôi. Nếu muốn nhiều hơn, Thera Plus là tùy chọn và cho tối đa 1.000 câu mỗi ngày với £4.99 một tháng. Chuyên gia trị liệu có thể tính phí cho các buổi của họ."
       },
       "q3": {
         "question": "Thông tin của tôi có được bảo mật không?",
-        "answer": "Các lần check-in và nhật ký của bạn được mã hóa và bảo mật theo mặc định. Bạn chọn những gì, nếu có, muốn chia sẻ với nhà trị liệu được kết nối. Đọc <privacy>chính sách bảo mật</privacy> đầy đủ của chúng tôi để biết chi tiết."
+        "answer": "Các lượt check-in và bài nhật ký của bạn được mã hóa. Nếu bạn kết nối với chuyên gia trị liệu, họ sẽ thấy hoạt động của bạn, và bạn có thể tắt bất cứ điều gì bạn muốn giữ riêng. Đọc toàn bộ <privacy>chính sách quyền riêng tư</privacy> để biết chi tiết."
       },
       "q4": {
         "question": "Tôi có thể kết nối với nhà trị liệu của riêng mình không?",
-        "answer": "Nếu nhà trị liệu của bạn dùng Theralink, bạn có thể kết nối tài khoản của hai người để họ thấy những gì bạn chọn chia sẻ. Nếu không, bạn vẫn có thể dùng Theralink hoàn toàn độc lập."
+        "answer": "Nếu chuyên gia trị liệu của bạn dùng Theralink, bạn có thể kết nối tài khoản để họ thấy check-in, bài viết và bài thực hành của bạn. Bạn có thể tắt bất cứ điều gì bạn muốn giữ riêng. Nếu không, bạn vẫn có thể dùng Theralink hoàn toàn một mình."
       },
       "q5": {
         "question": "Nếu tôi cần nói chuyện với ai đó ngay bây giờ thì sao?",
-        "answer": "Theralink không phải là dịch vụ khủng hoảng. Nếu bạn hoặc ai đó đang gặp nguy hiểm tức thời, vui lòng sử dụng <help>nguồn hỗ trợ khẩn cấp tại địa phương</help> — Theralink có thể giúp bạn tìm nguồn hỗ trợ cho quốc gia của mình."
+        "answer": "Theralink không phải dịch vụ khủng hoảng và không có ai giám sát. Nếu bạn hoặc người khác đang gặp nguy hiểm trước mắt, vui lòng sử dụng <help>các nguồn lực cấp cứu tại địa phương</help>. Theralink có thể giúp bạn tìm chúng ở quốc gia của bạn."
       },
       "q6": {
         "question": "Tôi có thể xóa dữ liệu của mình không?",
@@ -395,20 +408,20 @@
     "quote": "\"Nếu bạn có chuyên gia trị liệu, bạn có thể kết nối với họ. Nếu không, cũng không sao cả.\"",
     "bullets": {
       "daysStopBlurring": {
-        "title": "Những ngày không còn hòa lẫn vào nhau",
-        "body": "một lượt điểm danh riêng tư ngay khi có điều gì đó nảy sinh, để bạn thấy rõ điều gì thực sự đang diễn ra."
+        "title": "Công cụ thiết thực cho những lúc thật",
+        "body": "bài tập có hướng dẫn từ CBT, ACT và DBT cho lo âu, quá tải, tâm trạng chùng xuống và căng thẳng."
       },
       "noticePatterns": {
-        "title": "Bạn bắt đầu nhận ra những khuôn mẫu của chính mình",
-        "body": "điều gì khiến những ngày khó khăn trở nên khó khăn hơn, và điều gì thực sự, âm thầm giúp ích."
+        "title": "Chương trình hướng dẫn và tài liệu",
+        "body": "lộ trình và bài đọc có cấu trúc giúp xây dựng kỹ năng từng bước, theo nhịp của bạn."
       },
       "hardMomentsSomewhere": {
         "title": "Những khoảnh khắc khó khăn có nơi để đi",
         "body": "những bài tập tái lập ngắn, có hướng dẫn cho vòng xoáy cảm xúc, choáng ngợp, giận dữ, đau buồn, tê liệt cảm xúc, hoặc khi cần kết nối lại với thực tại."
       },
       "notAlone": {
-        "title": "Bạn không đơn độc trong việc này",
-        "body": "Thera ghi nhớ những gì bạn đã chia sẻ, để bạn không bao giờ phải giải thích lại hay bắt đầu lại từ đầu."
+        "title": "Hỗ trợ chuyên môn khi bạn muốn",
+        "body": "tìm chuyên gia trị liệu, hoặc kết nối với người bạn đang gặp, để việc chăm sóc tiếp nối giữa các buổi."
       },
       "startToFeelBetter": {
         "title": "Bạn bắt đầu cảm thấy tốt hơn",
@@ -462,16 +475,49 @@
       "terms": "Điều khoản sử dụng"
     },
     "questionsPrefix": "Có câu hỏi về quyền riêng tư hoặc bảo mật? Gửi email",
-    "disclaimer": "Trang này được đội ngũ Theralink duy trì để trả lời các câu hỏi thường gặp về bảo mật và quyền riêng tư của nền tảng. Nó mô tả các thực hành của chính chúng tôi và không phải là một chứng nhận hay kiểm toán độc lập."
+    "disclaimer": "Trang này được đội ngũ Theralink duy trì để trả lời các câu hỏi thường gặp về bảo mật và quyền riêng tư của nền tảng. Nó mô tả các thực hành của chính chúng tôi và không phải là một chứng nhận hay kiểm toán độc lập.",
+    "emailUs": "Gửi email cho chúng tôi",
+    "promises": {
+      "encrypted": "Được mã hóa, khi truyền và khi lưu trữ",
+      "noTraining": "Không bao giờ dùng để huấn luyện AI",
+      "youChoose": "Bạn chọn ai được xem",
+      "delete": "Xóa bất cứ lúc nào"
+    },
+    "learn": {
+      "security": {
+        "title": "Bảo mật và quyền riêng tư",
+        "body": "Dữ liệu của bạn được bảo vệ thế nào."
+      },
+      "clinical": {
+        "title": "Bằng chứng lâm sàng",
+        "body": "Nghiên cứu đằng sau các công cụ."
+      },
+      "ai": {
+        "title": "AI được dùng thế nào",
+        "body": "AI làm gì và không bao giờ làm gì."
+      },
+      "compliance": {
+        "title": "Quyền riêng tư và tuân thủ",
+        "body": "GDPR và chi tiết theo khu vực."
+      }
+    },
+    "kicker": "Trung tâm Tin cậy",
+    "title1": "Quyền riêng tư của bạn,",
+    "title2": "bằng lời lẽ dễ hiểu.",
+    "subtitle": "Cách chúng tôi giữ an toàn những điều riêng tư nhất bạn chia sẻ.",
+    "learnTitle": "Tìm hiểu thêm",
+    "docsTitle": "Tài liệu",
+    "askTitle": "Có câu hỏi về dữ liệu của bạn?",
+    "askBody": "Gửi email cho chúng tôi, chúng tôi sẽ phản hồi."
   },
   "editorialHero": {
     "sectionHeading": "Hệ điều hành cho chăm sóc sức khỏe tâm thần hiện đại",
     "audienceAriaLabel": "Chọn đối tượng. nhấn vào một thẻ để chuyển đổi",
     "audienceTherapist": "Tôi là nhà trị liệu",
     "audienceClient": "Tôi muốn cải thiện sức khỏe tinh thần của mình",
-    "headlineClient": "Hiểu rõ <1>sức khỏe tinh thần</1> của bạn.",
+    "headlineClient": "Hỗ trợ sức khỏe tinh thần, <1>luôn trong tầm tay</1>.",
     "headlineTherapist": "<1>Hỗ trợ</1> khách hàng của bạn. <2>Đơn giản hóa</2> hoạt động hành nghề. <3>Mở rộng</3> phạm vi tiếp cận.",
-    "sublineClient": "Theo dõi cảm xúc của bạn, hiểu điều gì ảnh hưởng đến sức khỏe tinh thần, và thực hiện những bước đi ý nghĩa để cảm thấy tốt hơn.",
+    "sublineClient": "Công cụ trị liệu thiết thực, chương trình hướng dẫn, tài liệu tự giúp và hỗ trợ chuyên môn, kết nối trong một nơi riêng tư.",
     "sublineTherapist": "Luôn kết nối với khách hàng giữa các buổi trị liệu, giảm bớt việc giấy tờ, và giúp khách hàng mới dễ dàng tìm thấy bạn hơn.",
     "ctaTherapist": "Tạo tài khoản nhà trị liệu →",
     "ctaClient": "Bắt đầu hành trình sức khỏe tinh thần của tôi →",
@@ -479,7 +525,9 @@
     "signInToAccount": "Đăng nhập vào tài khoản của bạn",
     "trustPrivate": "Riêng tư và bảo mật",
     "trustFree": "Miễn phí, không cần thẻ tín dụng",
-    "trustAvailable": "Có sẵn trên toàn thế giới"
+    "trustAvailable": "Có sẵn trên toàn thế giới",
+    "chooseOne": "Chọn một để bắt đầu",
+    "audienceOrganisation": "Dành cho tổ chức"
   },
   "organisationsPage": {
     "metaTitle": "Theralink dành cho tổ chức",
@@ -542,7 +590,53 @@
     "finalHeading": "Mang Theralink đến tổ chức của bạn",
     "finalBody": "Theralink không phải là dịch vụ khẩn cấp. Thành viên luôn được chỉ dẫn các kênh trợ giúp khẩn cấp tại địa phương.",
     "v2": {
-      "step2Title": "Mời mọi người của bạn"
+      "step2Title": "Mời mọi người của bạn",
+      "privacyLabel": "Quyền riêng tư",
+      "howLabel": "Cách hoạt động",
+      "priceLabel": "Bảng giá",
+      "privacyLink": "Tổng quan về bảo mật và quyền riêng tư",
+      "ctaJoin": "Tôi có mã mời",
+      "whoUniversities": "Trường đại học",
+      "whoWorkplaces": "Nơi làm việc",
+      "whoPublic": "NHS và khu vực công",
+      "getMomentTitle": "Giúp ngay lúc cần",
+      "getMomentBody": "Các bước hướng dẫn cho những phút khó khăn nhất.",
+      "getTrendsTitle": "Xu hướng của đội",
+      "getTrendsBody": "Chỉ số tổng. Nhóm nhỏ được ẩn.",
+      "getCareTitle": "Chăm sóc thật sự",
+      "getCareBody": "Con đường đến chuyên gia trị liệu có giấy phép.",
+      "getSeatsTitle": "Số chỗ đơn giản",
+      "getSeatsBody": "Mời bằng mã. Thêm chỗ bất cứ lúc nào.",
+      "step1Title": "Thiết lập",
+      "step1Body": "Tên, loại và số chỗ. Khoảng 2 phút.",
+      "step2Body": "Chia sẻ một mã. Mỗi người tham gia một cách riêng tư.",
+      "step3Title": "Xem điều gì giúp ích",
+      "step3Body": "Xu hướng của đội mỗi tuần, không bao giờ có bài viết cá nhân.",
+      "privacy1": "Lãnh đạo chỉ thấy số tổng, không bao giờ thấy bài viết",
+      "privacy2": "Được mã hóa. Không bao giờ dùng để huấn luyện AI.",
+      "privacy3": "Sẵn có thỏa thuận xử lý dữ liệu và DPIA",
+      "navLabel": "Chính",
+      "signIn": "Đăng nhập",
+      "headingA": "Hỗ trợ sức khỏe tinh thần mà người của bạn",
+      "headingB": "sẽ thật sự dùng.",
+      "trust": "Sẵn sàng sau vài phút · Từ £99 mỗi tháng · Hủy bất cứ lúc nào",
+      "whoTitle": "Được xây dựng cho",
+      "whoAccent": "cộng đồng của bạn",
+      "getLabel": "Bạn nhận được gì",
+      "getTitle": "Mọi thứ trong",
+      "getAccent": "một nơi riêng tư",
+      "howTitle": "Triển khai",
+      "howAccent": "ngay hôm nay",
+      "priceUnit": "mỗi tháng cho 10 người",
+      "priceMore": "Đến 250 người từ £5.20 mỗi người. Đội lớn hơn £5.50 mỗi người.",
+      "seePlans": "Xem tất cả các gói",
+      "privacyTitle": "Sức khỏe tinh thần của họ vẫn là",
+      "privacyAccent": "của riêng họ.",
+      "finalA": "Đưa Theralink đến",
+      "finalB": "tổ chức của bạn",
+      "notEmergency": "Theralink không phải dịch vụ cấp cứu. Thành viên luôn thấy các đường dây khủng hoảng tại địa phương.",
+      "sub": "Giúp nhanh cho lúc khó khăn, công cụ hằng ngày và con đường đến chăm sóc thật sự. Bạn thấy xu hướng của đội, không bao giờ thấy bài viết của ai.",
+      "whoLabel": "Dành cho ai"
     }
   },
   "photoShowcase": {
@@ -589,9 +683,136 @@
     "forTherapists": "Tôi là nhà trị liệu",
     "forOrganisations": "Dành cho tổ chức",
     "orgsTitle": "Dành cho tổ chức",
-    "endTitle": "Bạn không cần phải"
+    "endTitle": "Bạn không cần phải",
+    "therapistsTitle": "Dành cho chuyên gia trị liệu",
+    "howItWorks": "Cách hoạt động",
+    "hw4Title": "Trò chuyện cùng Thera",
+    "p1": "Được mã hóa. Không bao giờ dùng để huấn luyện AI.",
+    "tileAnxiety": "Lo âu",
+    "tileSleep": "Giấc ngủ",
+    "tileLowMood": "Tâm trạng chùng",
+    "tileStress": "Căng thẳng",
+    "p2": "Bạn chọn ai được xem.",
+    "p3": "Xóa bất cứ lúc nào.",
+    "forMe": "Cho tôi",
+    "chooseOne": "Chọn một để bắt đầu",
+    "title1": "Hỗ trợ sức khỏe tinh thần,",
+    "title2": "luôn trong tầm tay.",
+    "subtitle": "Cho vòng xoáy suy nghĩ lúc 2 giờ sáng, nỗi ngại ngày Chủ nhật, và những ngày không gọi tên được. Giúp đỡ trong hai phút, và kỹ năng ở lại với bạn.",
+    "startFree": "Bắt đầu miễn phí",
+    "mind1": "Dù bạn đang mang",
+    "mind2": "điều gì.",
+    "crisisLead": "Cần giúp ngay?",
+    "crisisLink": "Nhận hỗ trợ khủng hoảng",
+    "private1": "Suy nghĩ của bạn là của bạn.",
+    "private2": "Chỉ vậy thôi.",
+    "protect": "Cách chúng tôi bảo vệ bạn",
+    "therapistsBody": "Xem khách hàng ra sao giữa các buổi.",
+    "orgsBody": "Hỗ trợ thật sự cho nhân viên và sinh viên.",
+    "seeMore": "Xem thêm",
+    "endTitle2": "gánh điều đó một mình.",
+    "w1Short": "Các bước thiết thực khi hoảng loạn, suy nghĩ cuộn xoáy, tức giận hoặc một đêm mất ngủ.",
+    "w2Short": "Check-in 30 giây và một bước được xây dựng quanh điều bạn muốn được giúp.",
+    "w3Short": "Họ gửi bài thực hành và chỉ thấy những gì bạn chọn chia sẻ.",
+    "freeSmall": "Không cần thẻ. Không quảng cáo.",
+    "hw4BodyCbt": "Thera là bạn đồng hành AI biết bạn đã chọn gì. Thera giúp bạn nghĩ ra nên nói gì, làm gì tiếp theo và bài tập CBT, ACT hoặc DBT nào phù hợp.",
+    "endFree": "Miễn phí cho bạn. Không phải bản dùng thử.",
+    "whatLeadSteps": "Các bước trong đời thực giúp bạn thấy khá hơn, dù là chia tay, lo âu, căng thẳng hay bất cứ điều gì bạn đang trải qua. Dùng một mình, hoặc song song với trị liệu.",
+    "w1When": "Trong lúc khó khăn",
+    "w1Title": "Trợ giúp chỉ mất hai phút",
+    "w2When": "Hằng ngày",
+    "w2Title": "Một bước nhỏ, chọn cho hôm nay",
+    "w3When": "Cùng chuyên gia trị liệu",
+    "w3Title": "Giữ kết nối giữa các buổi",
+    "hw1Title": "Kể chuyện đang xảy ra",
+    "hw1Body": "Chọn điều bạn đang đối mặt, từ chia tay đến kiệt sức, hoặc viết bằng lời của bạn. Mọi thứ sau đó được xây dựng quanh điều đó.",
+    "hw5Title": "Xem điều gì thật sự giúp ích",
+    "hw5Body": "Check-in 30 giây. Qua nhiều tuần, bạn thấy điều gì nâng mình lên và điều gì khơi mọi chuyện, bằng chính lời của bạn.",
+    "hw6Title": "Mời chuyên gia trị liệu tham gia",
+    "hw6Body": "Nếu bạn đã có, hãy mời họ. Họ thấy những gì bạn chọn chia sẻ, gửi cho bạn bài thực hành và bắt đầu mỗi buổi từ đúng nơi bạn đang ở.",
+    "eyebrow": "Ứng dụng sức khỏe tinh thần miễn phí, riêng tư",
+    "subtitleClear": "Theralink giúp bạn chăm sóc tâm trí: trợ giúp hai phút khi gặp lúc khó khăn, một bước nhỏ mỗi ngày, và cách để gần gũi với chuyên gia trị liệu giữa các buổi nếu bạn có.",
+    "what1": "Theralink",
+    "what2": "dùng để làm gì.",
+    "hwTitle1": "Từ một lúc khó khăn",
+    "hwTitle2": "đến một tuần tốt hơn.",
+    "hwLead": "Đây là những gì diễn ra khi bạn dùng Theralink, từng bước một."
   },
   "therapistLanding": {
-    "trust1": "Riêng tư và bảo mật"
+    "trust1": "Riêng tư và bảo mật",
+    "f2Title": "Được tìm thấy",
+    "f2Body": "Người đang tìm sự giúp đỡ có thể tìm thấy bạn.",
+    "title1": "Biết tuần của họ diễn ra thế nào,",
+    "title2": "trước khi họ ngồi xuống.",
+    "get1": "Ít việc hành chính hơn,",
+    "get2": "chứ không phải nhiều hơn.",
+    "w2When": "Giữa các buổi",
+    "trustLink": "Trung tâm Tin cậy",
+    "p1": "Được mã hóa. Không bao giờ dùng để huấn luyện AI.",
+    "pc1Title": "Bước vào đã nắm rõ",
+    "pc1Body": "Tuần của họ, được tóm tắt cho bạn. Không cần hỏi lại từ đầu.",
+    "pc2Title": "Thiết lập một lần",
+    "pc2Body": "Gửi một bài thực hành. Theralink nhắc họ, bạn không cần nhắc.",
+    "f1Title": "Một nơi, không phải năm",
+    "f1Body": "Ghi chú, buổi trị liệu, tin nhắn.",
+    "f3Title": "Lời nhắc được gửi thay bạn",
+    "f3Body": "Ít buổi bị lỡ hơn.",
+    "f4Title": "Bảo mật theo mặc định",
+    "f4Body": "Được mã hóa. Phù hợp với GDPR.",
+    "p2": "AI tóm tắt. AI không bao giờ chẩn đoán hay quyết định.",
+    "p3": "Bạn chỉ thấy những gì thân chủ chọn chia sẻ.",
+    "subtitle": "Khách hàng của bạn check-in giữa các buổi. Bạn nhận bản tóm tắt đọc trong hai phút. Bạn không phải điền thêm gì.",
+    "create": "Tạo tài khoản miễn phí",
+    "trust2": "Bắt đầu miễn phí",
+    "trust3": "Trên toàn thế giới",
+    "trustTitle1": "Phán đoán của bạn.",
+    "trustTitle2": "Biện pháp bảo vệ của chúng tôi.",
+    "selfTitle": "Chính bạn cần hỗ trợ?",
+    "selfBody": "Theralink dành cho mọi người.",
+    "orgsBody": "Phòng khám và nhóm hành nghề.",
+    "endTitle1": "Dành thời gian cho trị liệu,",
+    "endTitle2": "không phải giấy tờ.",
+    "endNote": "Bắt đầu miễn phí · Không cần thẻ",
+    "planFree": "Miễn phí",
+    "perMonth": "mỗi tháng",
+    "w1When": "Hoạt động hành nghề của bạn",
+    "what1": "Theralink",
+    "w1Title": "Mọi thứ ở một nơi",
+    "w1Body": "Ghi chú buổi trị liệu, kế hoạch trị liệu, buổi video, lịch của bạn và thu phí trước khi buổi được đặt.",
+    "w2Title": "Thấy cả tuần, không chỉ một giờ",
+    "hw3Title": "Thấy cả tuần, không chỉ một giờ",
+    "w2Body": "Khách hàng check-in và làm các bài thực hành bạn gửi. Trước mỗi buổi, bạn đọc bản tóm lược ngắn viết từ những gì họ chia sẻ.",
+    "w3When": "Khách hàng của bạn",
+    "w3Title": "Miễn phí cho họ, tham gia dễ dàng",
+    "w3Body": "Nhập danh sách của bạn hoặc gửi một liên kết. Họ tham gia trên bất kỳ điện thoại nào và không bao giờ phải trả tiền cho Theralink.",
+    "hw1Title": "Thiết lập trong khoảng năm phút",
+    "hw1Body": "Hồ sơ, phí buổi trị liệu và giờ làm việc của bạn. Không cần cài đặt gì.",
+    "hw2Title": "Đưa khách hàng của bạn theo",
+    "hw2Body": "Nhập danh sách từ bảng tính hoặc gửi một liên kết. Khách hàng tham gia trên bất kỳ điện thoại nào và không tốn gì.",
+    "hw3Body": "Khách hàng check-in và làm các bài thực hành bạn gửi. Theralink nhắc họ, nên bạn không phải đuổi theo.",
+    "hw4Title": "Đọc một bản tóm lược trước mỗi buổi",
+    "hw4Body": "An toàn trước tiên, điều cần tiếp nối từ các buổi trước, điều đã thay đổi, điều họ muốn nêu và kế hoạch đang đến đâu.",
+    "hw5Title": "Tiến hành buổi trị liệu ở một nơi",
+    "hw5Body": "Video, ghi chú bên cạnh cuộc gọi, kế hoạch trị liệu và mục tiêu. Không phải chuyển qua lại giữa năm công cụ.",
+    "hw6Title": "Nhận thanh toán trước khi gặp",
+    "hw6Body": "Khách hàng trả tiền khi đặt lịch và tiền vào thẳng tài khoản của bạn. Ít người vắng hẹn hơn, không phải đòi hóa đơn.",
+    "planFreeBody": "Tối đa 3 khách hàng, đủ mọi tính năng. Không cần thẻ.",
+    "planStarter": "Starter",
+    "planStarterBody": "Tối đa 10 khách hàng.",
+    "planPro": "Pro",
+    "planProBody": "Không giới hạn khách hàng.",
+    "eyebrow": "Phần mềm hành nghề cho chuyên gia trị liệu",
+    "subtitleClear": "Theralink là nơi bạn điều hành hoạt động hành nghề và giữ kết nối với khách hàng giữa các buổi: ghi chú, kế hoạch, buổi video và thanh toán ở một nơi, cùng bản tóm lược ngắn về mỗi khách hàng trước khi gặp.",
+    "what2": "làm được gì cho bạn.",
+    "whatLead": "Một hệ thống cho công việc xoay quanh trị liệu, và một ứng dụng miễn phí cho khách hàng, giúp bạn thấy tuần giữa các buổi.",
+    "whatNote": "Miễn phí cho tối đa ba khách hàng. Quyết định lâm sàng luôn thuộc về bạn.",
+    "hwTitle1": "Từ lúc đăng ký",
+    "hwTitle2": "đến một buổi đã chuẩn bị kỹ.",
+    "hwLead": "Dùng Theralink trông thế nào, từ ngày đầu tiên đến những phút trước khi khách hàng đến.",
+    "priceTitle1": "Giá đơn giản.",
+    "priceTitle2": "Miễn phí cho khách hàng của bạn.",
+    "priceClientsTitle": "Theralink miễn phí cho khách hàng",
+    "priceClientsBody": "Khách hàng của bạn không bao giờ phải trả tiền để kết nối với bạn, check-in, làm bài thực hành bạn gửi hay nhắn tin cho bạn, và bạn không bao giờ bị tính phí cho những gì họ dùng. Gói của bạn là chi phí duy nhất.",
+    "priceLink": "Xem mọi thứ trong từng gói"
   }
 }

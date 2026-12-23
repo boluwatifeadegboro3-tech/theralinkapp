@@ -168,31 +168,33 @@
     "savedDescription": "Din reflektion finns i din historik.",
     "couldNotSaveTitle": "Det gick inte att spara",
     "couldNotSaveDescription": "Försök igen.",
-    "defaultTitle": "En reflektion"
+    "defaultTitle": "En reflektion",
+    "unsavedWhat": "den här reflektionen",
+    "pageTitle": "Reflektera"
   },
   "memoryPage": {
     "heading": "Ditt <1>minne</1>",
     "backAriaLabel": "Tillbaka",
     "intro": "Ett tyst register över vad du har burit på: teman du fortsätter återvända till, saker du skrivit ner, formen på de senaste veckorna.",
     "whereYouAre": "Var du är",
-    "thingsCaptured": "Saker du har fångat",
-    "captureEmpty": "Allt du trycker \"fånga\" på från instrumentpanelen hamnar här. Ingen press att skriva mycket.",
+    "thingsCaptured": "Fångat",
+    "captureEmpty": "Tryck på Fånga på Hem för att spara en tanke här.",
     "empty": "(tomt)",
     "deleteAriaLabel": "Radera",
     "couldNotDelete": "Det gick inte att radera",
-    "whatYoureHereFor": "Vad du är här för",
+    "whatYoureHereFor": "Ditt fokus",
     "update": "Uppdatera",
-    "recurringThemes": "Återkommande teman",
-    "themesEmpty": "Några fler incheckningar och mönster börjar visas här.",
-    "thingsWritten": "Saker du har skrivit",
-    "writtenEmpty": "Inget här än. Dina skrivna reflektioner samlas här när du checkar in.",
+    "recurringThemes": "Teman",
+    "themesEmpty": "Visas efter några incheckningar.",
+    "thingsWritten": "Dina ord",
+    "writtenEmpty": "Dina anteckningar från incheckningar visas här.",
     "situations": {
       "heading": "Hur saker utvecklades",
       "notRelated": "Inte samma situation"
     },
     "facts": {
-      "heading": "Vad Theralink minns",
-      "empty": "Inget ihågkommet än. Det samlas när du skriver och pratar.",
+      "heading": "Ihågkommet",
+      "empty": "Inget än. Det byggs upp medan du skriver och pratar.",
       "pinAriaLabel": "Fäst som viktigt",
       "unpinAriaLabel": "Lossa",
       "forgetAriaLabel": "Glöm detta",
@@ -201,7 +203,10 @@
       "cancelEdit": "Avbryt",
       "forgetConfirmTitle": "Glöm detta?",
       "forgetConfirmBody": "Theralink tar inte upp detta igen om du inte nämner det själv."
-    }
+    },
+    "titlePlain": "Ditt minne",
+    "subtitlePlain": "Vad Theralink kommer ihåg om dig.",
+    "editPlain": "Redigera"
   },
   "insightsPage": {
     "pageTitle": "Dina insikter | Theralink",
@@ -651,7 +656,9 @@
         "Lägg till saker som lugnar varje av dina fem sinnen.",
         "Använd de föreslagna standarderna om du inte har idéer.",
         "Spara ditt kit så att det är redo när du behöver jordning."
-      ]
+      ],
+      "removeItemAriaLabel": "Ta bort {{item}}",
+      "addItemAriaLabel": "Lägg till något för {{sense}}"
     },
     "safePlace": {
       "title": "Visualisering av trygg plats",
@@ -821,7 +828,27 @@
       "forMorning": "För denna morgon",
       "forAfternoon": "För denna eftermiddag",
       "forEvening": "För denna kväll",
-      "next": "Nästa"
+      "next": "Nästa",
+      "markDoneShort": "Markera som klar",
+      "titleShort": "Dagens fokus",
+      "start": "Börja",
+      "edit": "Redigera",
+      "helped": "Hjälpte",
+      "noted": "Noterat",
+      "doneOf": "{{done}} av {{total}} klara",
+      "seeAllStepsLong": "Se alla {{count}} steg",
+      "helpedBefore": "Hjälpte dig förra gången",
+      "markDoneAria": "Markera som klar: {{title}}",
+      "startHereLabel": "Börja här · 2 min",
+      "startHereTitle": "Checka in: hur mår du i dag?",
+      "startHereBody": "Några ord och ett tryck. Det formar stegen nedan.",
+      "stepAndRest": "Steg {{n}} och resten",
+      "restingTitle": "Vilar till i morgon",
+      "restingBody": "Att kliva undan och låta kroppen komma till ro är en del av arbetet. Vi ses i morgon.",
+      "changeMind": "Ändrat dig? Forma fler steg"
+    },
+    "checkInPrompt": {
+      "title": "Hur mår du i dag?"
     }
   },
   "checkInFlow": {
@@ -1023,7 +1050,8 @@
       "whatNext": "Vad vill du göra härnäst?",
       "continueWithFocus": "Fortsätt med mitt fokus",
       "getOtherRecommendation": "Få en annan rekommendation",
-      "comeBackTomorrow": "Kom tillbaka imorgon"
+      "comeBackTomorrow": "Kom tillbaka imorgon",
+      "sameWorseAck": "Tack för att du säger det. Det är okej att det här inte förändrade något. Olika dagar kräver olika saker, så vi provar något annat."
     },
     "noticedLabels": {
       "overall": "Överlag",
@@ -1087,7 +1115,10 @@
       "change": "Ändra",
       "chooseOne": "Välj en",
       "noneOfThese": "Inget av dessa",
-      "twoQuickOnesLeft": "Två snabba kvar, sedan föreslår jag vad som kan hjälpa just nu."
+      "twoQuickOnesLeft": "Två snabba kvar, sedan föreslår jag vad som kan hjälpa just nu.",
+      "feelingQuestion": "Hur mår du på det hela taget?",
+      "seeWhatMightHelp": "Se vad som kan hjälpa",
+      "addMoreDetail": "Lägg till fler detaljer (sömn, stress och mer)"
     },
     "nextSteps": {
       "themes": {
@@ -1176,7 +1207,35 @@
       "finish": "Det är allt för nu"
     },
     "ratings": {
-      "functioningLow": "Inte hanterbart"
+      "functioningLow": "Inte hanterbart",
+      "emotionalLow": "Mycket svårt",
+      "copingLow": "Mycket svårt",
+      "emotionalHigh": "Mycket bra",
+      "copingHigh": "Mycket bra",
+      "stress": "Hur stressad eller överväldigad känner du dig?",
+      "stressLow": "Inte alls",
+      "stressHigh": "Extremt",
+      "sleep": "Hur har din sömn och vila varit?",
+      "sleepLow": "Mycket dålig",
+      "sleepHigh": "Mycket återhämtande",
+      "functioning": "Hur hanterbar känns vardagen?",
+      "functioningHigh": "Mycket hanterbar",
+      "coping": "Hur väl tycker du att du har klarat dig?",
+      "energy": "Din energi just nu? (valfritt)"
+    },
+    "kept": {
+      "title": "Vi har sparat det du skrev tidigare.",
+      "startOver": "Börja om"
+    },
+    "bringToSession": "Vill du komma ihåg det här till nästa session?",
+    "shortOffer": {
+      "title": "Det låter som att det är mycket just nu.",
+      "body": "Du behöver inte svara på mer. Du kan sluta här, så får du ett litet steg för just nu.",
+      "stop": "Sluta här",
+      "keepGoing": "Fortsätt prata"
+    },
+    "detail": {
+      "kicker": "Fler detaljer · {{n}} av {{total}}"
     }
   },
   "progress": {
@@ -1265,7 +1324,7 @@
     "monthInReview": {
       "title": "Din månad i granskning",
       "subtitle": "Din att se tillbaka på. Inget här lämnar appen om du inte väljer att dela det.",
-      "checkIns": "Incheckningar sparade",
+      "checkIns": "Sparade incheckningar",
       "longestStreak": "Längsta serie",
       "day": "{{count}} dag",
       "days": "{{count}} dagar",
@@ -1283,7 +1342,12 @@
       "shareMonth": "Dela denna månad",
       "downloadImage": "Ladda ner som bild",
       "seeSection": "Se din månad i granskning",
-      "notEnoughData": "Inga incheckningar loggade denna månad eller förra än. Din granskning fylls i så snart du checkar in."
+      "notEnoughData": "Inga incheckningar loggade denna månad eller förra än. Din granskning fylls i så snart du checkar in.",
+      "daysWithEntry": "Dagar du checkat in",
+      "ofDays": "{{count}} av {{total}}",
+      "scoreInfoShort": "Av 100, utifrån dina skattningar av humör, sömn, energi och stress.",
+      "goodDays": "Bra dagar (humör 7 eller högre)",
+      "hardDays": "Tunga dagar (humör 4 eller lägre)"
     },
     "weeklyFeedback": {
       "thanks": "Tack. Det hjälper oss göra Theralink bättre.",
@@ -1655,7 +1719,8 @@
       "previousStep": "Föregående steg",
       "continueTour": "Fortsätt rundturen",
       "skipTour": "Hoppa över rundturen",
-      "newStep": "Nytt"
+      "newStep": "Nytt",
+      "back": "Tillbaka"
     },
     "client": {
       "next": "Nästa",
@@ -1670,8 +1735,8 @@
         "actionLabel": "Öppna incheckningen"
       },
       "todaysFocus": {
-        "title": "Dagens fokus",
-        "body": "Vad du bär på just nu, och stegen för idag. Det uppdateras när du checkar in.",
+        "title": "Dina steg för i dag",
+        "body": "Små steg valda utifrån det du bär på. De är desamma hela dagen. Bocka av ett när det är klart, så frågar vi i morgon om det hjälpte.",
         "actionLabel": "Visa mig mitt fokus"
       },
       "toolkit": {
@@ -1681,12 +1746,12 @@
       },
       "progress": {
         "title": "Dina framsteg",
-        "body": "Hur du har mått, vad som fortsätter komma tillbaka, och vad du har sagt hjälper. Byggt endast från vad du har sparat.",
+        "body": "Hur du har mått, vad som återkommer och vad du sagt hjälper. Byggt enbart på det du har sparat.",
         "actionLabel": "Se mina framsteg"
       },
       "youreReady": {
-        "title": "Det är allt",
-        "body": "Ju mer du checkar in, desto bättre förstår Theralink vad som hjälper dig.",
+        "title": "Det var allt",
+        "body": "En incheckning på två minuter varje dag är det bästa sättet att få steg som passar dig.",
         "cta": "Gör min första incheckning"
       },
       "getHelp": {
@@ -1739,10 +1804,38 @@
         "actionLabel": "Öppna aviseringsinställningar"
       },
       "betweenSessions": {
-        "actionLabel": "Öppna min terapeut"
+        "actionLabel": "Öppna min terapeut",
+        "title": "Mellan sessionerna",
+        "body": "Hemuppgifter som din terapeut delar och din nästa session visas här, så att inget tappas bort mellan träffarna."
       },
       "alwaysHere": {
-        "cta": "Klar"
+        "cta": "Klar",
+        "title": "Thera och Lugn nu finns alltid här",
+        "body": "Prata igenom det med Thera, skriv av dig eller använd Lugn nu när allt känns för mycket."
+      },
+      "moments": {
+        "title": "Stunder",
+        "body": "Korta vägledda steg för en svår stund, valda utifrån det du berättat. Finns den inte med? Skapa en egen."
+      },
+      "letItOut": {
+        "title": "När något är tungt",
+        "body": "Prata igenom det med Thera, skriv ner det privat eller tryck på Lugn nu för en återställning på två minuter. Thera finns också i fältet längst ner."
+      },
+      "calmNow": {
+        "title": "När det blir för mycket",
+        "body": "Lugn nu ger dig en återställning på 60 sekunder för kroppen eller rusande tankar. Vid akut behov av hjälp finns Få hjälp alltid i menyn."
+      },
+      "menu": {
+        "title": "Verktygslåda och mer",
+        "body": "I menyn finns din Verktygslåda (övningar och lugnande ljud), Framsteg, din terapeut och inställningar."
+      },
+      "planToday": {
+        "title": "Din plan för i dag",
+        "body": "Börja med en incheckning på 30 sekunder. Dina steg för i dag finns nedanför. Bocka av dem efter hand."
+      },
+      "whenHard": {
+        "title": "När något är svårt",
+        "body": "Välj den närmaste Stunden för korta, praktiska steg. De som passar det du berättat kommer först."
       }
     },
     "therapist": {
@@ -1754,12 +1847,12 @@
       },
       "clients": {
         "title": "Klienter",
-        "body": "Varje ansluten klient i en lista, ordnad efter vem som behöver dig mest. Öppna en för deras tidslinje, incheckningar, anteckningar och uppgifter.",
+        "body": "Alla anslutna klienter i en lista, ordnade efter vem som behöver dig mest. Öppna en för att se tidslinje, incheckningar, anteckningar och uppgifter.",
         "actionLabel": "Öppna mina klienter"
       },
       "requests": {
         "title": "Förfrågningar",
-        "body": "Anslutnings- och sessionsförfrågningar hamnar här. Acceptera eller avböj, och klienten meddelas oavsett.",
+        "body": "Förfrågningar om anslutning och sessioner hamnar här. Acceptera eller avböj, så får klienten besked oavsett.",
         "actionLabel": "Öppna förfrågningar"
       },
       "sessions": {
@@ -1769,13 +1862,13 @@
       },
       "publicProfile": {
         "title": "Din publika profil",
-        "body": "Hur du arbetar, dina specialiteter, avgifter och tillgänglighet. Detta är vad klienter ser när de letar efter en terapeut.",
+        "body": "Hur du arbetar, dina specialiteter, arvoden och tillgänglighet. Det är detta klienter ser när de söker en terapeut.",
         "actionLabel": "Redigera min profil"
       },
       "youreSetUp": {
         "title": "Du är klar",
-        "body": "Slutför din profil och ställ in din tillgänglighet så att klienter kan hitta och boka dig.",
-        "cta": "Slutför min profil"
+        "body": "Gör klart din profil och ange din tillgänglighet så att klienter kan hitta och boka dig.",
+        "cta": "Gör klart min profil"
       },
       "messages": {
         "title": "Meddelanden",
@@ -1793,8 +1886,8 @@
         "actionLabel": "Öppna uppgifter"
       },
       "workspace": {
-        "title": "Arbetsyta",
-        "body": "Skriv utkast till sessionsanteckningar, förbered dig för kommande sessioner, och håll dina egna arbetsdokument.",
+        "title": "Anteckningar och plan",
+        "body": "Öppna en klient och sedan Anteckningar och plan: förbered sessioner, skriv anteckningar, sätt mål och tilldela eller föreslå något. Du ser exakt vad klienten får innan något skickas.",
         "actionLabel": "Öppna arbetsyta"
       },
       "insights": {
@@ -1821,7 +1914,10 @@
         "title": "Inställningar",
         "body": "Tillgänglighet, kontodetaljer, och hur din konsol fungerar.",
         "actionLabel": "Öppna inställningar"
-      }
+      },
+      "clientContinuity": "Öppna en klient för att gå igenom delat intag, incheckningar och texter. Förbered sessioner, för privata anteckningar och skicka relevanta hemuppgifter från klientens arbetsyta. Bara information med samtycke är tillgänglig.",
+      "billingHubTitle": "Fakturering och superbills",
+      "billingHubBody": "Koppla Stripe för att ta emot kortbetalningar för sessioner, lägg till dina kvittouppgifter och förhandsgranska eller ladda ner superbills. Klienterna hittar sina egna sessionskvitton under Min terapeut. En superbill är inte ett försäkringsanspråk eller ett löfte om ersättning."
     }
   },
   "focusGoal": {
@@ -1904,7 +2000,8 @@
       "customDurationBlurb": "Välj ditt eget antal dagar",
       "customDurationHelp": "Mellan 7 och 365 dagar",
       "writeYourOwnOutcome": "Skriv din egen",
-      "customOutcomePlaceholder": "Hur skulle bättre faktiskt se ut för dig?"
+      "customOutcomePlaceholder": "Hur skulle bättre faktiskt se ut för dig?",
+      "unsavedWhat": "målet du påbörjade"
     },
     "active": {
       "title": "Ditt fokus",
@@ -2159,7 +2256,10 @@
       "F",
       "L",
       "S"
-    ]
+    ],
+    "morning": "Börja där du är den här morgonen.",
+    "afternoon": "En lugn minut här räknas.",
+    "evening": "Hur dagen än har varit kan du lägga den ifrån dig här."
   },
   "pushPermissionPrompt": {
     "dismissAriaLabel": "Avvisa påminnelseuppmaning",
@@ -2222,9 +2322,45 @@
     "collapse": "Komprimera",
     "steps": {
       "lonely": {
-        "title": "Känna mig mindre ensam"
+        "title": "Känna mig mindre ensam",
+        "body": "Ett varsamt sätt att söka kontakt"
+      },
+      "breathe": {
+        "title": "Sakta ner andningen",
+        "body": "Två korta inandningar, en lång utandning"
+      },
+      "ground": {
+        "title": "Kom tillbaka till rummet",
+        "body": "Benämn vad du kan se, höra och känna"
+      },
+      "low": {
+        "title": "Lätta på ett tungt humör",
+        "body": "Ett litet, snällt steg för just nu"
+      },
+      "sleep": {
+        "title": "Kom till ro inför sömnen",
+        "body": "Tysta ett upptaget huvud före läggdags"
+      },
+      "overwhelmed": {
+        "title": "Krymp högen",
+        "body": "Välj en sak och lägg resten åt sidan"
+      },
+      "body": {
+        "title": "Känn efter i kroppen",
+        "body": "Lägg märke till var du spänner dig och mjuka upp"
+      },
+      "savour": {
+        "title": "Notera vad som hjälpte",
+        "body": "En rad så att du kan komma tillbaka till det"
       }
-    }
+    },
+    "addSleepEnergy": "Lägg till sömn och energi (valfritt)",
+    "nextEyebrow": "Loggat. Nu en stund för dig",
+    "nextTitle": "Känn dig lite stadigare på ungefär två minuter",
+    "nextDismiss": "Inte nu",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "badge": "Snabb incheckning · 30 sek"
   },
   "savedWorkCard": {
     "title": "Ditt sparade arbete",
@@ -2234,7 +2370,9 @@
     "done": "Klar",
     "removeAriaLabel": "Ta bort {{label}} från sparat arbete",
     "removeTitle": "Ta bort från sparat arbete",
-    "seeAll": "Se alla"
+    "seeAll": "Se alla",
+    "pickUp": "Fortsätt där du slutade",
+    "more": "Se alla"
   },
   "savedWorkPage": {
     "backToDashboard": "Tillbaka till instrumentpanelen",
@@ -2253,7 +2391,17 @@
     "meta": {
       "title": "Sparat arbete",
       "description": "Allt du började och sparade. Fortsätt där du slutade."
-    }
+    },
+    "back": "Tillbaka",
+    "continue": "Fortsätt",
+    "started": "Påbörjad {{when}}",
+    "markDone": "Markera som klar",
+    "removeShort": "Ta bort",
+    "headingPlain": "Sparat arbete",
+    "subtitlePlain": "Fortsätt där du slutade.",
+    "emptyPlain": "Inget pågår. Allt du påbörjar och lämnar väntar här.",
+    "browseToolkit": "Utforska Verktygslådan",
+    "seeFinished": "Se avslutat arbete i Historik"
   },
   "sectionHeader": {
     "showLess": "Visa mindre",
@@ -2352,7 +2500,9 @@
       "better": "Kände sig bättre efteråt",
       "same": "Kände sig ungefär samma",
       "worse": "Kände sig sämre"
-    }
+    },
+    "moodValue": "Humör {{value}}/10",
+    "stressValue": "Stress {{value}}/10"
   },
   "journalCard": {
     "guidedJournal": "GUIDAD DAGBOK",
@@ -2360,7 +2510,8 @@
     "journal": "DAGBOK",
     "untitledEntry": "Namnlöst inlägg",
     "wordCount_one": "{{count}} ord",
-    "wordCount_other": "{{count}} ord"
+    "wordCount_other": "{{count}} ord",
+    "unsentLetter": "Brev som inte skickats · skickas aldrig"
   },
   "entryDetailDialog": {
     "logged": "Loggat",
@@ -2461,7 +2612,21 @@
     "yourFocus": "Ditt fokus (din längre plan): {{label}}",
     "seeGoalProgress": "Se ditt måls framsteg →",
     "donePrefix": "Klar",
-    "next": "Nästa"
+    "next": "Nästa",
+    "subtitleEmpty": "Korta steg som tas fram för dig varje dag.",
+    "edit": "Redigera",
+    "doneOf": "{{done}} av {{total}} klara",
+    "minutes": "{{count}} min",
+    "inOrder": "I ordning",
+    "nextWithMinutes": "Nästa · {{count}} min",
+    "markDone": "Markera {{title}} som klar",
+    "completedLabel": "{{title}}: klar",
+    "forArea": "För {{area}}",
+    "subtitleCount": "{{count}} korta steg, ungefär {{minutes}} minuter totalt.",
+    "subtitleCountOnly": "{{count}} korta steg för i dag.",
+    "for": "För:",
+    "emptyPlain": "Dina steg för i dag håller på att tas fram.",
+    "refresh": "Uppdatera"
   },
   "activityPage": {
     "title": "Aktivitet och serie",
@@ -2527,13 +2692,13 @@
     "seeMorePatterns_other": "{{count}} till saker kom upp minst två gånger: {{labels}}",
     "sections": {
       "changesTitle": "Vad som förändras",
-      "changesSubtitle": "Vad som är annorlunda nu jämfört med innan: verkliga situationer, relationer, bekymmer, beslut och hur du svarar.",
+      "changesSubtitle": "Vad som är annorlunda nu jämfört med tidigare.",
       "patternsTitle": "Mönster",
-      "patternsSubtitle": "Vad fortsätter hända? Människorna, situationerna, händelserna, bekymren och vanorna som fortsätter dyka upp i vad du skriver.",
+      "patternsSubtitle": "Personer, platser och situationer som återkommer i det du skriver.",
       "goingWellTitle": "Vad som går bra",
-      "goingWellSubtitle": "Vad som har gått bra i ditt verkliga liv: uppgifter du slutfört, svåra samtal, prestationer och bra utvecklingar.",
+      "goingWellSubtitle": "Saker som gått bra i ditt liv, som uppgifter du gjort klart eller svåra samtal du haft.",
       "helpsTitle": "Vad som hjälper",
-      "helpsSubtitle": "Vad du har funnit hjälpsamt: verkliga åtgärder, samtal, beslut och upplevelser, plus Theralink-verktyg du sa hjälpte.",
+      "helpsSubtitle": "Saker du sagt hjälpte, i ditt liv och i Theralink.",
       "combinedPatternsTitle": "Vad som fortsätter dyka upp",
       "comparedTitle": "Jämfört med förra perioden",
       "focusTitle": "Ditt fokus"
@@ -2584,13 +2749,15 @@
       "title": "Välmåendepoäng",
       "notEnoughData": "Inte tillräckligt med incheckningar i detta intervall än för att visa en poäng. Det kräver minst 3 med en humör-, sömn-, stress- eller energigradering.",
       "vsPrevious": "jämfört med föregående {{range}}",
-      "description": "En 0–100-läsning av humör, stress, sömn och energi, i genomsnitt över detta intervall."
+      "description": "Ett värde från 0 till 100 på hur du skattat dina känslor, stress, sömn, vardag och förmåga att klara det, i genomsnitt för perioden."
     },
     "moodTrend": {
       "title": "Humör över tid",
       "notEnoughData": "Inte tillräckligt med humörincheckningar än för att rita en trend.",
       "tooltip": "Humör: {{score}}/10",
-      "sessionDay": "Markerade dagar hade en terapisession"
+      "sessionDay": "Markerade dagar hade en terapisession",
+      "dotLegend": "En dag då du checkat in",
+      "avgLegend": "Ditt genomsnitt ({{avg}})"
     },
     "streak": {
       "none": "Checka in idag för att starta en serie.",
@@ -2614,7 +2781,12 @@
     "dismissConfirmTitle": "Inte relevant?",
     "dismissConfirmBody": "Theralink tar inte upp detta igen om du inte nämner det själv.",
     "dismissCancel": "Avbryt",
-    "dismissConfirmAction": "Inte relevant"
+    "dismissConfirmAction": "Inte relevant",
+    "redesign": {
+      "title": "Framsteg",
+      "subtitlePlain": "Hur du har mått, utifrån dina incheckningar."
+    },
+    "showMore": "Visa {{count}} till"
   },
   "historyPage": {
     "eyebrow": "Historik",
@@ -2627,7 +2799,11 @@
       "journal": "Dagbok",
       "ritual": "Kvällsritual",
       "toolkit": "Sparade",
-      "moments": "Moments"
+      "moments": "Moments",
+      "dailyPractice": "Daglig övning",
+      "guides": "Vägledda reflektioner",
+      "saved": "Sparat",
+      "reflections": "Reflektioner"
     },
     "gathering": "Samlar dina incheckningar…",
     "emptyState": "Din berättelse börjar med en enda incheckning. Ta ett ögonblick när du är redo.",
@@ -2638,7 +2814,11 @@
     "savedFromToolkit": {
       "title": "Sparat från Verktygslåda",
       "seeAll": "Se alla"
-    }
+    },
+    "tryAgain": "Försök igen",
+    "subtitleV2": "Allt du har skrivit, på ett ställe.",
+    "loadMoreFailed": "Det gick inte att läsa in fler inlägg",
+    "loadError": "Det gick inte att läsa in din historik. Kontrollera anslutningen och försök igen."
   },
   "insightReflectionPage": {
     "defaultTitle": "En reflektion",
@@ -2701,7 +2881,8 @@
       "therapist": "Din terapeut ser detta i din veckovisa sammanfattning.",
       "viewTimeline": "Visa din historik",
       "continueHome": "Fortsätt hem"
-    }
+    },
+    "unsavedWhat": "dina svar på de här frågorna"
   },
   "eveningRitualPage": {
     "steps": {
@@ -2739,7 +2920,9 @@
     "doneTitle": "Det räcker för ikväll.",
     "doneBody": "Du avslutade dagen. Sov när du kan.",
     "seeInHistory": "Se det i din historik",
-    "backToDashboard": "Tillbaka till instrumentpanelen"
+    "backToDashboard": "Tillbaka till instrumentpanelen",
+    "stepProgress": "Steg {{current}} av {{total}}",
+    "unsavedWhat": "dina svar på kvällens frågor"
   },
   "focusAreasCard": {
     "title": "Dina fokusområden",
@@ -2801,7 +2984,21 @@
     "myDayTitle": "Din vanliga dag",
     "myDayHint": "När du vaknar, arbetar eller studerar, vem du är med, dina kvällar och när du sover. Dagens steg anpassas runt detta.",
     "myDayPlaceholder": "t.ex. Upp kl 7, pendling 8 till 9, arbetar till 17, gym på tisdagar, barnen i säng kl 20, sover runt 23",
-    "notRightNow": "Jag vill hellre inte säga just nu"
+    "notRightNow": "Jag vill hellre inte säga just nu",
+    "savedShort": "Sparat",
+    "continue": "Fortsätt",
+    "detailsTitle": "Berätta lite mer",
+    "titlePlain": "Vad vill du ha hjälp med?",
+    "detailsSubtitlePlain": "Valfritt. Det hjälper dina dagliga steg att passa ditt liv.",
+    "subtitlePlain": "Välj så många som passar. Du kan ändra det när som helst.",
+    "areasLabel": "Områden",
+    "chosenCount": "{{count}} valda",
+    "contextTitle": "Lite mer, om du vill",
+    "contextSubtitle": "Valfritt. En rad om vad som händer hjälper Dagens fokus att ge steg som passar dig.",
+    "contextPlaceholder": "Vad händer just nu kring det här?",
+    "noneChosen": "Välj minst ett område först.",
+    "chooseOne": "Välj minst ett",
+    "showMySteps": "Spara och visa mina steg"
   },
   "dashboardPage": {
     "spiraling": "Spiralerar du?",
@@ -2815,9 +3012,18 @@
     "dangerLead": "I fara just nu?",
     "notEmergency": "Theralink övervakas inte och är ingen nödtjänst. Om du är i fara, ring ditt lokala nödnummer.",
     "letItOut": {
-      "talk": "Prata igenom det"
+      "talk": "Prata igenom det",
+      "write": "Skriv av dig",
+      "title": "Bär du på något?"
     },
-    "dangerLink": "Få hjälp nu"
+    "dangerLink": "Få hjälp nu",
+    "checkInPrompt": {
+      "title": "Hur mår du i dag?",
+      "body": "En incheckning på två minuter. Du får ett litet steg som passar din dag.",
+      "cta": "Checka in"
+    },
+    "myTherapistLink": "Min terapeut",
+    "findTherapistLink": "Hitta en terapeut"
   },
   "savedWork": {
     "categoryPrefix": "Terapeutiska verktyg",
@@ -2862,7 +3068,17 @@
       "momentAshamedWrite": "Ashamed: kind words",
       "momentTearfulWrite": "Tearful: what it is about",
       "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release"
+      "momentGuiltyWrite": "Guilt: repair or release",
+      "momentRestlessWrite": "Rastlös: nästa steg",
+      "momentCustomWrite": "Din egen Stund",
+      "momentSelfDoubtWrite": "Självtvivel: nedskrivet",
+      "libraryGuideReflection": "Reflektion från biblioteket",
+      "momentWorstBestLikelyWrite": "Värst, bäst, mest troligt",
+      "momentMessageMyExWrite": "Ett meddelande jag inte skickade",
+      "momentThinkingAboutThemWrite": "Helhetsbilden",
+      "momentGriefLetter": "Saknar någon: det du skrev",
+      "momentSpirallingCheck": "Tankespiral: ditt nästa drag",
+      "momentLonelyLetter": "Ensam: att höra av sig"
     },
     "preview": {
       "moodBetter": "Kände sig lite bättre efteråt",
@@ -2983,10 +3199,10 @@
         "evenings": "kvällar",
         "lateAtNight": "sent på natten"
       },
-      "whyEarly": "Nämnt {{count}} gång hittills. Fortfarande tidigt, så Theralink fortsätter bevaka innan det kallas ett mönster.",
-      "whyEarlyPlural": "Nämnt {{count}} gånger hittills. Fortfarande tidigt, så Theralink fortsätter bevaka innan det kallas ett mönster.",
-      "whyEarlyWhen": "Nämnt {{count}} gång hittills, {{when}}. Fortfarande tidigt, så Theralink fortsätter bevaka innan det kallas ett mönster.",
-      "whyEarlyWhenPlural": "Nämnt {{count}} gånger hittills, {{when}}. Fortfarande tidigt, så Theralink fortsätter bevaka innan det kallas ett mönster.",
+      "whyEarly": "Nämnt {{count}} gång hittills. Det är fortfarande tidigt, så Theralink fortsätter att följa det innan det kallas ett mönster.",
+      "whyEarlyPlural": "Nämnt {{count}} gånger hittills. Det är fortfarande tidigt, så Theralink fortsätter att följa det innan det kallas ett mönster.",
+      "whyEarlyWhen": "Nämnt {{count}} gång hittills, {{when}}. Det är fortfarande tidigt, så Theralink fortsätter att följa det innan det kallas ett mönster.",
+      "whyEarlyWhenPlural": "Nämnt {{count}} gånger hittills, {{when}}. Det är fortfarande tidigt, så Theralink fortsätter att följa det innan det kallas ett mönster.",
       "whyNoticeHardDay": "Nämnt i {{count}} av dina {{total}} inlägg denna period. Och {{hardDay}} av dem markerades också som en svårare dag. Ofta ett tidigt tecken på att en dag vänder.",
       "whyNoticeStress": "Nämnt {{count}} gång, oftast tillsammans med dina högsta stressgraderingar.",
       "whyNoticeStressPlural": "Nämnt {{count}} gånger, oftast tillsammans med dina högsta stressgraderingar.",
@@ -3042,7 +3258,8 @@
       "partner": "din partner",
       "mentioned": "{{label}} kom upp i {{count}} incheckningar.",
       "better": "På de {{count}} incheckningarna som nämnde {{label}} var ditt humör högre än ditt vanliga.",
-      "harder": "På de {{count}} incheckningarna som nämnde {{label}} var ditt humör lägre än ditt vanliga."
+      "harder": "På de {{count}} incheckningarna som nämnde {{label}} var ditt humör lägre än ditt vanliga.",
+      "helpsOn": "Hjälpte {{count}} gånger på dagar då du nämnde {{label}}."
     }
   },
   "notices": {
@@ -3383,27 +3600,41 @@
       "label": "Vad för dig till terapi?",
       "hint": "Bekymren, symtomen, eller situationerna du vill ha hjälp med.",
       "placeholder": "t.ex. ångest som har byggts upp i några månader, sömnsvårigheter...",
-      "question": "Vad för dig till terapi?"
+      "question": "Vad för dig till terapi?",
+      "shortHint": "De bekymmer, känslor eller situationer du vill ha hjälp med.",
+      "short": "Varför du söker hjälp"
     },
     "relevantHistory": {
       "label": "Relevant bakgrund",
       "hint": "Tidigare terapi, diagnoser, stora livshändelser. Vad som känns relevant.",
-      "placeholder": "t.ex. sågs en terapeut 2022 för sorg, inga tidigare diagnoser..."
+      "placeholder": "t.ex. sågs en terapeut 2022 för sorg, inga tidigare diagnoser...",
+      "question": "Något från ditt förflutna som spelar roll här?",
+      "shortHint": "Tidigare terapi, diagnoser eller stora livshändelser.",
+      "short": "Bakgrund"
     },
     "medications": {
       "label": "Nuvarande medicinering",
       "hint": "Eventuell medicinering du för närvarande tar, om relevant.",
-      "placeholder": "t.ex. inget, eller lista mediciner och doser"
+      "placeholder": "t.ex. inget, eller lista mediciner och doser",
+      "question": "Tar du några läkemedel?",
+      "shortHint": "Lämna tomt om inga.",
+      "short": "Läkemedel"
     },
     "safety": {
       "label": "Säkerhetsöverväganden",
       "hint": "Något din terapeut bör veta för att hålla dig säker. Lämna tomt om inget.",
-      "placeholder": "t.ex. inget just nu"
+      "placeholder": "t.ex. inget just nu",
+      "shortHint": "Lämna tomt om inga.",
+      "question": "Något {{name}} bör veta för att du ska vara trygg?",
+      "short": "Säkerhet"
     },
     "goals": {
       "label": "Dina mål för terapin",
       "hint": "Hur skulle framsteg se ut för dig?",
-      "placeholder": "t.ex. känna mig mindre överväldigad dag för dag, förstå mina mönster bättre..."
+      "placeholder": "t.ex. känna mig mindre överväldigad dag för dag, förstå mina mönster bättre...",
+      "question": "Vad skulle du vilja förändra?",
+      "shortHint": "Hur skulle framsteg se ut för dig?",
+      "short": "Mål"
     },
     "consentLabel": "Jag samtycker till att ta emot terapi från {{name}} genom Theralink och förstår att denna information kommer att delas med dem.",
     "consentRequired": "Bekräfta ditt samtycke innan du skickar in.",
@@ -3412,7 +3643,45 @@
     "submittedTitle": "Intagsformulär inskickat",
     "submittedDesc": "Din terapeut kan nu se detta innan din nästa session.",
     "saveError": "Det gick inte att spara ditt intagsformulär. Försök igen.",
-    "next": "Nästa"
+    "next": "Nästa",
+    "backStep": "Tillbaka",
+    "age": {
+      "question": "Hur gammal är du?",
+      "shortHint": "Hjälper {{name}} att anpassa sessionerna efter dig.",
+      "short": "Ålder",
+      "label": "Din ålder"
+    },
+    "heading": "Ditt intagsformulär",
+    "skipped": "Överhoppad",
+    "edit": "Redigera",
+    "close": "Stäng",
+    "kicker": "Till {{name}} · Ungefär 5 minuter",
+    "questionOf": "Fråga {{n}} av {{total}}",
+    "optional": "valfritt",
+    "lastStep": "Sista steget",
+    "skip": "Hoppa över",
+    "reviewTitle": "Kontrollera och skicka",
+    "consentShort": "Jag samtycker till terapi med {{name}} via Theralink och till att dela de här svaren med hen.",
+    "send": "Skicka till {{name}}",
+    "presentingRequired": "Beskriv först vad som gör att du söker terapi.",
+    "ageInvalid": "Ange din ålder med siffror.",
+    "country": {
+      "label": "Land (valfritt)",
+      "placeholder": "Till exempel: Sverige"
+    },
+    "pronouns": {
+      "label": "Pronomen (valfritt)",
+      "placeholder": "Till exempel: hon/henne"
+    },
+    "availability": {
+      "label": "När brukar du vara ledig? (valfritt)",
+      "placeholder": "Till exempel: vardagskvällar, lördagsförmiddagar"
+    },
+    "supportPreference": {
+      "label": "Vilken sorts stöd skulle passa dig? (valfritt)",
+      "placeholder": "Till exempel: någon som ger mig praktiska saker att prova, eller någon som mest lyssnar."
+    },
+    "unsavedWhat": "svaren du ändrade i det här formuläret"
   },
   "intakeFormCard": {
     "title": "Hjälp din terapeut lära känna dig",
@@ -3475,14 +3744,204 @@
   },
   "premiumHome": {
     "fromTherapist": "Från din terapeut",
-    "findTherapist": "Hitta en terapeut"
+    "findTherapist": "Hitta en terapeut",
+    "focusEyebrow": "Dagens fokus",
+    "momentsTitle": "Stunder",
+    "start": "Börja",
+    "focusEmptyTitle": "Ett litet steg i dag",
+    "focusEmptyBody": "Berätta vad du bär på så föreslår Theralink några varsamma steg.",
+    "allSteps": "Se alla steg",
+    "homework": "Hemuppgifter",
+    "seeAllMoments": "Se alla Stunder",
+    "momentsBody": "Korta vägledda steg för en svår stund. Välj den närmaste.",
+    "allDoneTitle": "Du är klar för i dag",
+    "restingBody": "Att vila är en del av arbetet. Nya steg väntar på dig i morgon bitti.",
+    "comeBackTomorrow": "Dagen är klar. Kom tillbaka i morgon för dina nästa steg.",
+    "welcomeBack": "Välkommen tillbaka. Ingen svit att skydda här, bara ett litet steg när du är redo.",
+    "resetBody": "Baserat på din incheckning. Ta en minut eller två för dig själv just nu.",
+    "allDoneTag": "Allt klart",
+    "chooseFocusAreas": "Välj dina fokusområden",
+    "seeCompleted": "Se avklarade steg"
   },
   "lookBack": {
-    "month": "Din månad i granskning"
+    "month": "Din månad i granskning",
+    "title": "Se tillbaka",
+    "history": "Allt du har skrivit och gjort",
+    "historyHint": "Incheckningar, skrivande, Stunder och övningar",
+    "saved": "Sparade övningar",
+    "savedHint": "Övningar du gjort klart och behållit",
+    "memory": "Vad Thera minns",
+    "memoryHint": "Se, ändra eller radera det",
+    "monthHint": "En lugn titt på den senaste månaden"
   },
   "weeklyCheckUp": {
     "support": {
-      "emotional": "Prata med Thera"
+      "emotional": "Prata med Thera",
+      "coping": "Daglig övning",
+      "stress": "En jordningspaus",
+      "sleep": "Sömnljud",
+      "functioning": "Hitta en startpunkt"
+    },
+    "back": "Tillbaka",
+    "start": "Börja",
+    "q": {
+      "coping": "Hur väl tycker du att du har klarat dig?",
+      "emotional": "Hur har du på det hela taget mått den här veckan?",
+      "stress": "Hur stressad eller överväldigad har du känt dig?",
+      "sleep": "Hur har din sömn och vila varit?",
+      "functioning": "Hur hanterbar har vardagen känts?"
+    },
+    "savedTitle": "Sparat",
+    "metaTitle": "Veckokontroll",
+    "kicker": "Veckokontroll",
+    "metaDescription": "Fem snabba skattningar för din veckovisa välmåendepoäng.",
+    "titleA": "Hur har",
+    "titleB": "din vecka varit?",
+    "subtitle": "5 snabba skattningar · ungefär 30 sekunder",
+    "youGet": "Du får",
+    "youGetBody": "Din välmåendepoäng för veckan och hur den står sig mot förra gången.",
+    "youllRate": "Du skattar",
+    "areas": "Känslor · Stress · Sömn · Vardagen · Hantering",
+    "remindTomorrow": "Påminn mig i morgon",
+    "stepKicker": "Veckokontroll · {{n}} av {{total}}",
+    "seeScore": "Se min poäng",
+    "saveFailed": "Det gick inte att spara din veckokontroll. Försök igen.",
+    "thisWeek": "Denna vecka",
+    "yourScore": "Din välmåendepoäng",
+    "outOf100": "av 100",
+    "same": "Samma som förra gången",
+    "up": "{{n}} högre än förra gången",
+    "down": "{{n}} lägre än förra gången",
+    "noScore": "Skatta alla fem nästa gång för att få en poäng. Överhoppade svar räknas aldrig som noll.",
+    "worthKnowing": "Bra att veta",
+    "seeProgress": "Se dina framsteg",
+    "backHome": "Tillbaka till Hem",
+    "hardest": {
+      "emotional": "Hur du har mått var det du skattade lägst den här veckan.",
+      "stress": "Stress var ditt tuffaste område den här veckan.",
+      "sleep": "Sömn var det du skattade lägst den här veckan.",
+      "functioning": "Vardagen kändes svårast att hantera den här veckan.",
+      "coping": "Förmågan att klara det var det du skattade lägst den här veckan."
     }
+  },
+  "rail": {
+    "last7": "Senaste 7 dagarna",
+    "quoteSteady": "Små, stadiga steg räknas. Kom tillbaka närhelst du behöver.",
+    "thisWeek": "Denna vecka",
+    "steadiness": "Stadighet",
+    "steadinessNote": "Baserat på {{count}} dagar då du checkat in.",
+    "steadinessEmpty": "Checka in två olika dagar så börjar din stadighetslinje visas här.",
+    "toolkit": "Övningar i Verktygslådan",
+    "conversations": "Stödjande samtal",
+    "library": "Resurser i biblioteket",
+    "smallSteps": "Små steg blir till något större.",
+    "weekCount": "{{count}} dagar med incheckning hittills",
+    "checkedIn": "incheckad",
+    "notCheckedIn": "ingen incheckning"
+  },
+  "shareEarlier": {
+    "title": "Vad {{name}} kan se",
+    "body": "De incheckningar, texter och övningar du delar i Integritet. Inlägg från före december 2026 förblir privata om du inte delar dem.",
+    "done": "Klart. {{name}} kan nu se även dina äldre inlägg.",
+    "cta": "Dela mina äldre inlägg",
+    "confirmTitle": "Dela dina äldre inlägg?",
+    "confirmBody": "{{name}} kommer att kunna se dina incheckningar, texter och övningar från före december 2026. Du kan fortfarande göra ett enskilt inlägg privat från Historik, och om du kopplar bort upphör all delning.",
+    "cancel": "Håll dem privata",
+    "confirm": "Dela dem",
+    "error": "Det fungerade inte. Inget delades. Försök igen.",
+    "sharedTitle": "Delas med {{name}}",
+    "sharedBody": "De incheckningar, texter och övningar du delar i Integritet.",
+    "sharedBodyNew": "De incheckningar, texter och övningar du delar i Integritet.",
+    "privateTitle": "Förblir privat",
+    "privateBody": "Allt du stänger av i Integritet eller gör privat, och inlägg från före december 2026 som du inte har delat.",
+    "controlTitle": "Du bestämmer",
+    "controlBody": "Stäng av hela typer i Integritet eller gör ett enskilt inlägg privat från Historik.",
+    "openHistory": "Öppna Historik",
+    "nothingEarlier": "Du har inga äldre inlägg att dela.",
+    "nothingEarlierNew": "Du har inga äldre inlägg att dela."
+  },
+  "connectSharing": {
+    "rows": {
+      "optional": "Valfritt",
+      "historyTitle": "Dela även mina äldre inlägg",
+      "askTitle": "Inget delas än",
+      "askBody": "När du har accepterat frågar vi vad du vill dela",
+      "safetyTitle": "Säkerhetsvarningar",
+      "safetyBody": "Om något du skriver tyder på att du kan vara i fara kan din terapeut få veta det",
+      "stopTitle": "Sluta när som helst",
+      "stopBody": "Koppla bort, så upphör delningen direkt",
+      "seesTitle": "Terapeuten ser din aktivitet",
+      "seesBody": "Incheckningar, texter och övningar",
+      "privateTitle": "Du väljer vad som är privat",
+      "privateBody": "Stäng av saker i Integritet. Chattar med Thera förblir privata.",
+      "heading": "Om du accepterar",
+      "historyBody": "Inlägg från före december 2026. Ändra det senare under Min terapeut."
+    },
+    "askSees": "Inget till en början. När ni är anslutna frågar vi vad du vill dela.",
+    "askNever": "Dina humörskattningar och dina samtal med Thera visas aldrig. Om något du skriver tyder på att du kan vara i fara kan din terapeut få en säkerhetsvarning.",
+    "title": "Det här kommer din terapeut att se",
+    "sees": "De incheckningar, texter och övningar du delar i Integritet, även sådant du delade innan ni anslöts.",
+    "neverSees": "Allt du stänger av i Integritet eller gör privat, dina humörsiffror och dina samtal med Thera.",
+    "stop": "Du kan koppla bort när som helst, och delningen upphör direkt.",
+    "alsoShareHistory": "Dela även mina äldre inlägg",
+    "alsoShareHistoryHint": "Inlägg från före december 2026 förblir privata om du inte delar dem. Chattar med Thera förblir alltid privata."
+  },
+  "dashboardHeader": {
+    "searchSubmit": "Sök"
+  },
+  "momentsAll": {
+    "title": "Stunder",
+    "titleMoments": "Stunder",
+    "back": "Hem",
+    "subtitle": "Kort vägledd hjälp för vanliga svåra stunder. Du är inte ensam i någon av dem.",
+    "captureTitle": "Fånga en stund",
+    "captureBody": "Spara en känsla, en tanke eller en framgång.",
+    "subtitlePlain": "Hjälp för just nu. Välj det som passar.",
+    "urgent": "Behöver du akut hjälp?"
+  },
+  "stepCheck": {
+    "notNow": "Inte nu",
+    "question": "Hjälpte \"{{title}}\"?",
+    "why": "Ditt svar formar stegen du får härnäst.",
+    "yes": "Ja, det hjälpte",
+    "no": "Inte direkt",
+    "thanks": "Tack. Morgondagens steg tar hänsyn till det.",
+    "yesShort": "Ja"
+  },
+  "welcomeFirstStep": {
+    "dismiss": "Stäng",
+    "titleNamed": "Välkommen, {{name}}. Här kan du börja.",
+    "title": "Välkommen. Här kan du börja.",
+    "body": "Vi har skapat dagens steg utifrån det du berättat. Det första tar några minuter. Om något tynger dig just nu finns Prata igenom det alltid här.",
+    "cta": "Visa mitt första steg"
+  },
+  "sharingChoice": {
+    "title": "Vad kan din terapeut se?",
+    "intro": "Ni är anslutna och inget delas än. Delning hjälper terapeuten att förstå din vecka. Du kan ändra detta när som helst i Integritet.",
+    "legend": "Min terapeut kan se",
+    "checkIns": "Incheckningar",
+    "checkInsBody": "Hur du mådde, vad du skrev och dina resultat från veckokontroller",
+    "practices": "Skrivande och övningar",
+    "practicesBody": "Din dagbok, övningar, Stunder och stegen du gör klart",
+    "moments": "Sparade stunder",
+    "momentsBody": "Saker du fångat för att komma ihåg",
+    "includeSaved": "Ta med det jag redan har sparat",
+    "includeSavedBody": "Lämna avstängt för att bara dela från och med i dag.",
+    "never": "Dina skattningar av humör, stress, sömn och energi och dina chattar med Thera visas aldrig.",
+    "safety": "Om något du skriver tyder på att du kan vara i fara kan din terapeut få en säkerhetsvarning, även om du håller dina inlägg privata.",
+    "failed": "Det sparades inte, så inget delas. Försök igen.",
+    "share": "Dela det jag markerat",
+    "keepPrivate": "Håll allt privat",
+    "later": "Bestäm senare",
+    "savedShared": "Ditt val är sparat",
+    "savedPrivate": "Allt förblir privat",
+    "savedBody": "Du kan ändra detta när som helst i Integritet."
+  },
+  "ratingSteps": {
+    "valueAria": "{{label}}: {{value}} av 10",
+    "outOfTen": "{{value}} av 10",
+    "tapToGoOn": "Tryck på ett svar för att gå vidare",
+    "previous": "Föregående",
+    "skip": "Hoppa över den här"
   }
 }

@@ -92,7 +92,20 @@
   "founder": {
     "title": "Theralink'i neden yarattım",
     "text": "Theralink'i, terapötik çalışmanın ne kadarının terapi odası dışında gerçekleştiğini gördükten sonra yarattım. Amacım basit: terapistlerin iş yüklerini artırmadan seanslar arasında danışanları desteklemelerine yardımcı olmak.",
-    "attribution": "Sam Tife, Kurucu"
+    "attribution": "Sam Tife, Kurucu",
+    "thisWeek": "Bu hafta",
+    "failed": "Bu haftanın sayıları yüklenemedi. Yenilemeyi deneyin.",
+    "refunds": "{{count}} iade edildi",
+    "sessionsPaid": "{{count}} ücretli seans",
+    "newClients": "Yeni danışanlar",
+    "newTherapists": "Yeni terapistler",
+    "active": "Aktif kişiler",
+    "connections": "Kurulan bağlantılar",
+    "sessions": "Ayarlanan seanslar",
+    "paid": "Theralink üzerinden ödenen",
+    "failedPayments": "{{count}} kartlı ödeme işlemi bir günden uzun süre önce başlatıldı ve hiç ödenmedi.",
+    "justHappened": "Az önce olanlar",
+    "quiet": "Bu hafta henüz yeni bir şey yok."
   },
   "nav": {
     "howItWorks": "Nasıl çalışır",
@@ -155,7 +168,7 @@
     },
     "q6": {
       "question": "Theralink bir kriz hizmeti mi?",
-      "answer": "Hayır. Theralink, danışanları seanslar arasında destekler ancak terapi veya acil bakımın yerini tutmaz. Siz veya bir danışanınız kriz yaşıyorsa lütfen <help>yerel acil durum kaynaklarını</help> kullanın."
+      "answer": "Hayır. Theralink danışanları seanslar arasında destekler ancak terapinin veya acil bakımın yerini tutmaz ve danışanların yazdıklarını kimse izlemez. Bağlı bir danışan kriz ifadeleri kullanırsa size bir not gelir, ancak bu gerçek zamanlı bir uyarı değildir. Siz veya bir danışanınız krizdeyse lütfen <help>yerel acil yardım kaynaklarını</help> kullanın."
     },
     "client": {
       "subheading": "Başlamadan önce merak edebileceğin her şey.",
@@ -165,19 +178,19 @@
       },
       "q2": {
         "question": "Gerçekten ücretsiz mi?",
-        "answer": "Evet. Theralink senin için ücretsizdir — platform için terapistler öder, danışanlar değil."
+        "answer": "Evet. Theralink'teki her şey ücretsiz; yapay zekâ yol arkadaşımız Thera'dan günde en fazla 100 yanıt alabilirsin. Daha fazlasını istersen Thera Plus isteğe bağlı ve ayda £4.99 karşılığında günde en fazla 1.000 yanıt verir. Terapistler seansları için ücret alabilir."
       },
       "q3": {
         "question": "Bilgilerim gizli mi?",
-        "answer": "Check-in'lerin ve günlük girişlerin varsayılan olarak şifrelenir ve gizli tutulur. Bağlı bir terapistle neyi, eğer varsa, paylaşacağını sen seçersin. Ayrıntılar için tam <privacy>gizlilik politikamızı</privacy> oku."
+        "answer": "Check-in'lerin ve günlük yazıların şifrelenir. Bir terapiste bağlanırsan hareketlerini görür; gizli kalmasını istediğin her şeyi kapatabilirsin. Ayrıntılar için <privacy>gizlilik politikamızın</privacy> tamamını oku."
       },
       "q4": {
         "question": "Kendi terapistimle bağlantı kurabilir miyim?",
-        "answer": "Terapistin Theralink kullanıyorsa, hesaplarınızı bağlayarak paylaşmayı seçtiğin şeyleri görmesini sağlayabilirsin. Kullanmıyorsa bile Theralink'i tamamen kendi başına kullanmaya devam edebilirsin."
+        "answer": "Terapistin Theralink kullanıyorsa hesaplarınızı bağlayabilirsin; böylece check-in'lerini, yazılarını ve pratiklerini görür. Gizli kalmasını istediğin her şeyi kapatabilirsin. Kullanmıyorsa Theralink'i yine de tamamen tek başına kullanabilirsin."
       },
       "q5": {
         "question": "Şu anda biriyle konuşmam gerekirse ne olur?",
-        "answer": "Theralink bir kriz hizmeti değildir. Sen veya başka biri acil tehlikedeyse lütfen <help>yerel acil durum kaynaklarını</help> kullan — Theralink, ülken için bunları bulmanı yardımcı olabilir."
+        "answer": "Theralink bir kriz hizmeti değildir ve kimse onu izlemez. Sen veya bir başkası o anda tehlikedeyse lütfen <help>yerel acil yardım kaynaklarını</help> kullan. Theralink, ülkendeki kaynakları bulmana yardımcı olabilir."
       },
       "q6": {
         "question": "Verilerimi silebilir miyim?",
@@ -395,20 +408,20 @@
     "quote": "“Bir terapistiniz varsa onu bağlayabilirsiniz. Yoksa, bu da sorun değil.”",
     "bullets": {
       "daysStopBlurring": {
-        "title": "Günler birbirine karışmayı bırakır",
-        "body": "bir şey yükseldiği anda özel bir check-in, böylece gerçekte neler olduğunu görebilirsiniz."
+        "title": "Gerçek anlar için pratik araçlar",
+        "body": "kaygı, bunalma, keyifsizlik ve stres için BDT, ACT ve DDT'den yararlanan yönlendirmeli egzersizler."
       },
       "noticePatterns": {
-        "title": "Kendi kalıplarınızı fark etmeye başlarsınız",
-        "body": "zor günleri neyin daha da zorlaştırdığını ve gerçekte, sessizce neyin yardımcı olduğunu."
+        "title": "Yönlendirmeli programlar ve kaynaklar",
+        "body": "kendi hızında, adım adım beceri kazandıran yapılandırılmış parkurlar ve okumalar."
       },
       "hardMomentsSomewhere": {
         "title": "Zor anların gidecek bir yeri olur",
         "body": "sarmal, bunalma, öfke, keder, uyuşukluk için ya da topraklanmaya ihtiyaç duyduğunuzda küçük, rehberli sıfırlamalar."
       },
       "notAlone": {
-        "title": "Bunu tek başınıza yapmıyorsunuz",
-        "body": "Thera size söylediklerinizi hatırlar, böylece asla yeniden anlatmak ya da sıfırdan başlamak zorunda kalmazsınız."
+        "title": "İstediğinde profesyonel destek",
+        "body": "bir terapist bul veya zaten görüştüğün terapisti bağla; böylece bakım seanslar arasında da sürsün."
       },
       "startToFeelBetter": {
         "title": "Daha iyi hissetmeye başlarsınız",
@@ -463,16 +476,49 @@
       "officialTheralink": "Resmi Theralink"
     },
     "questionsPrefix": "Gizlilik veya güvenlik hakkında sorularınız mı var? E-posta:",
-    "disclaimer": "Bu sayfa, platformla ilgili yaygın güvenlik ve gizlilik sorularını yanıtlamak için Theralink ekibi tarafından yürütülmektedir. Kendi uygulamalarımızı açıklar ve bağımsız bir sertifikasyon veya denetim niteliği taşımaz."
+    "disclaimer": "Bu sayfa, platformla ilgili yaygın güvenlik ve gizlilik sorularını yanıtlamak için Theralink ekibi tarafından yürütülmektedir. Kendi uygulamalarımızı açıklar ve bağımsız bir sertifikasyon veya denetim niteliği taşımaz.",
+    "emailUs": "Bize e-posta gönder",
+    "promises": {
+      "encrypted": "Aktarımda ve saklamada şifreli",
+      "noTraining": "Yapay zekâ eğitiminde asla kullanılmaz",
+      "youChoose": "Kimin göreceğini sen seçersin",
+      "delete": "İstediğin zaman sil"
+    },
+    "learn": {
+      "security": {
+        "title": "Güvenlik ve gizlilik",
+        "body": "Verilerin nasıl korunuyor."
+      },
+      "clinical": {
+        "title": "Klinik kanıtlar",
+        "body": "Araçların arkasındaki araştırmalar."
+      },
+      "ai": {
+        "title": "Yapay zekâ nasıl kullanılıyor",
+        "body": "Ne yapar, neyi asla yapmaz."
+      },
+      "compliance": {
+        "title": "Gizlilik ve uyumluluk",
+        "body": "GDPR ve bölgesel ayrıntılar."
+      }
+    },
+    "kicker": "Güven Merkezi",
+    "title1": "Gizliliğin,",
+    "title2": "sade bir dille.",
+    "subtitle": "Paylaştığın en kişisel şeyleri nasıl güvende tutuyoruz.",
+    "learnTitle": "Daha fazla bilgi",
+    "docsTitle": "Belgeler",
+    "askTitle": "Verilerinle ilgili soruların mı var?",
+    "askBody": "Bize e-posta gönder, sana dönüş yapalım."
   },
   "editorialHero": {
     "sectionHeading": "Modern ruh sağlığı hizmetleri için işletim sistemi",
     "audienceAriaLabel": "Kitle seç. Geçiş yapmak için bir sekmeye dokun",
     "audienceTherapist": "Ben bir terapistim",
     "audienceClient": "Ruh sağlığımı iyileştirmek istiyorum",
-    "headlineClient": "Ruhsal <1>iyi oluşunu</1> anla.",
+    "headlineClient": "Ruhsal iyi oluş desteği, <1>her zaman elinin altında</1>.",
     "headlineTherapist": "Danışanlarını <1>destekle</1>. Uygulamanı <2>sadeleştir</2>. Erişimini <3>büyüt</3>.",
-    "sublineClient": "Nasıl hissettiğini takip et, ruh sağlığını neyin etkilediğini anla ve daha iyi hissetmek için anlamlı adımlar at.",
+    "sublineClient": "Pratik terapötik araçlar, yönlendirmeli programlar, kendi kendine yardım kaynakları ve profesyonel desteğe erişim, tek ve özel bir yerde bir arada.",
     "sublineTherapist": "Seanslar arasında danışanlarınla bağlantıda kal, idari işleri azalt ve yeni danışanların seni bulmasını kolaylaştır.",
     "ctaTherapist": "Terapist hesabını oluştur →",
     "ctaClient": "Ruh sağlığı yolculuğuma başla →",
@@ -480,7 +526,9 @@
     "signInToAccount": "Hesabına giriş yap",
     "trustPrivate": "Gizli ve güvenli",
     "trustFree": "Ücretsiz, kredi kartı gerekmez",
-    "trustAvailable": "Dünya genelinde kullanılabilir"
+    "trustAvailable": "Dünya genelinde kullanılabilir",
+    "chooseOne": "Başlamak için birini seç",
+    "audienceOrganisation": "Kurumlar için"
   },
   "organisationsPage": {
     "metaTitle": "Kurumlar için Theralink",
@@ -543,7 +591,53 @@
     "finalHeading": "Theralink'i kurumunuza getirin",
     "finalBody": "Theralink bir acil durum hizmeti değildir. Üyelere her zaman yerel acil yardım yolları gösterilir.",
     "v2": {
-      "step2Title": "İnsanlarınızı davet edin"
+      "step2Title": "İnsanlarınızı davet edin",
+      "privacyLabel": "Gizlilik",
+      "howLabel": "Nasıl işler",
+      "priceLabel": "Fiyatlandırma",
+      "privacyLink": "Güvenlik ve gizlilik özeti",
+      "ctaJoin": "Davet kodum var",
+      "whoUniversities": "Üniversiteler",
+      "whoWorkplaces": "İş yerleri",
+      "whoPublic": "NHS ve kamu sektörü",
+      "getMomentTitle": "O anda yardım",
+      "getMomentBody": "En zor dakikalar için yönlendirmeli adımlar.",
+      "getTrendsTitle": "Ekip eğilimleri",
+      "getTrendsBody": "Yalnızca toplamlar. Küçük gruplar gizlenir.",
+      "getCareTitle": "Gerçek bakım",
+      "getCareBody": "Lisanslı bir terapiste giden bir yol.",
+      "getSeatsTitle": "Basit yer yönetimi",
+      "getSeatsBody": "Kodla davet edin. İstediğiniz zaman yer ekleyin.",
+      "step1Title": "Kurulum",
+      "step1Body": "Ad, tür ve yer sayısı. Yaklaşık 2 dakika.",
+      "step2Body": "Tek bir kod paylaşın. Herkes özel olarak katılır.",
+      "step3Title": "Neyin iyi geldiğini görün",
+      "step3Body": "Her hafta ekip eğilimleri; tek tek kayıtlar asla.",
+      "privacy1": "Yöneticiler yalnızca toplamları görür, kayıtları asla",
+      "privacy2": "Şifreli. Yapay zekâ eğitiminde asla kullanılmaz.",
+      "privacy3": "Veri işleme sözleşmesi ve DPIA hazır",
+      "navLabel": "Ana",
+      "signIn": "Giriş yap",
+      "headingA": "Çalışanlarınızın gerçekten",
+      "headingB": "kullanacağı iyi oluş desteği.",
+      "trust": "Dakikalar içinde hazır · Ayda £99'dan başlayan fiyatlarla · İstediğiniz zaman iptal edin",
+      "whoTitle": "Topluluğunuz",
+      "whoAccent": "için tasarlandı",
+      "getLabel": "Neler alırsınız",
+      "getTitle": "Her şey",
+      "getAccent": "tek ve özel bir yerde",
+      "howTitle": "Hemen",
+      "howAccent": "yayında",
+      "priceUnit": "10 kişi için aylık",
+      "priceMore": "250 kişiye kadar kişi başı £5.20'den başlar. Daha büyük ekipler için kişi başı £5.50.",
+      "seePlans": "Tüm planları gör",
+      "privacyTitle": "İyi oluşları",
+      "privacyAccent": "kendilerine kalır.",
+      "finalA": "Theralink'i taşıyın",
+      "finalB": "kurumunuza",
+      "notEmergency": "Theralink bir acil yardım hizmeti değildir. Üyeler her zaman yerel kriz hatlarını görür.",
+      "sub": "Zor anlar için hızlı yardım, günlük araçlar ve gerçek bakıma giden bir yol. Siz ekip eğilimlerini görürsünüz, kimsenin kayıtlarını asla görmezsiniz.",
+      "whoLabel": "Kimler için"
     }
   },
   "photoShowcase": {
@@ -589,9 +683,137 @@
   "clientLanding": {
     "forTherapists": "Ben bir terapistim",
     "forOrganisations": "Kurumlar için",
-    "orgsTitle": "Kurumlar için"
+    "orgsTitle": "Kurumlar için",
+    "therapistsTitle": "Terapistler için",
+    "howItWorks": "Nasıl işler",
+    "hw4Title": "Thera ile konuş",
+    "p1": "Şifreli. Yapay zekâ eğitiminde asla kullanılmaz.",
+    "tileAnxiety": "Kaygı",
+    "tileSleep": "Uyku",
+    "tileLowMood": "Keyifsizlik",
+    "tileStress": "Stres",
+    "p2": "Kimin göreceğini sen seçersin.",
+    "p3": "İstediğin zaman sil.",
+    "forMe": "Kendim için",
+    "chooseOne": "Başlamak için birini seç",
+    "title1": "Ruhsal iyi oluş desteği,",
+    "title2": "her zaman elinin altında.",
+    "subtitle": "Gece 2'deki düşünce sarmalı, pazar akşamı sıkıntısı ve adını koyamadığın günler için. İki dakikada yardım ve sende kalan beceriler.",
+    "startFree": "Ücretsiz başla",
+    "mind1": "Taşıdığın",
+    "mind2": "ne olursa olsun.",
+    "crisisLead": "Şimdi yardıma mı ihtiyacın var?",
+    "crisisLink": "Kriz desteği al",
+    "private1": "Düşüncelerin sana ait.",
+    "private2": "Nokta.",
+    "protect": "Seni nasıl koruyoruz",
+    "therapistsBody": "Danışanların seanslar arasında nasıl olduğunu görün.",
+    "orgsBody": "Çalışanlar ve öğrenciler için gerçek destek.",
+    "seeMore": "Daha fazlasını gör",
+    "endTitle": "Bunu tek başına",
+    "endTitle2": "taşımak zorunda değilsin.",
+    "w1Short": "Panik, düşünce sarmalı, öfke veya uykusuz bir gece için pratik adımlar.",
+    "w2Short": "30 saniyelik bir check-in ve yardım istediğin konuya göre hazırlanan bir adım.",
+    "w3Short": "Pratik gönderirler ve yalnızca paylaşmayı seçtiklerini görürler.",
+    "freeSmall": "Kart yok. Reklam yok.",
+    "hw4BodyCbt": "Thera, neyi seçtiğini bilen yapay zekâ yol arkadaşıdır. Ne söyleyeceğini, sırada ne yapacağını ve hangi BDT, ACT veya DDT egzersizinin uyduğunu bulmana yardımcı olur.",
+    "endFree": "Senin için ücretsiz. Deneme sürümü değil.",
+    "whatLeadSteps": "Ayrılık, kaygı, stres ya da yaşadığın her ne olursa olsun, kendini daha iyi hissetmene yardımcı olan gerçek hayattan adımlar. Tek başına veya terapiyle birlikte kullan.",
+    "w1When": "Zor bir anda",
+    "w1Title": "İki dakikalık yardım",
+    "w2When": "Günden güne",
+    "w2Title": "Bugün için seçilmiş tek bir küçük adım",
+    "w3When": "Terapistinle",
+    "w3Title": "Seanslar arasında bağlantıda kal",
+    "hw1Title": "Neler olduğunu anlat",
+    "hw1Body": "Ayrılıktan tükenmişliğe, neyle uğraşıyorsan seç veya kendi sözlerinle yaz. Sonrasındaki her şey buna göre oluşturulur.",
+    "hw5Title": "Gerçekte neyin iyi geldiğini gör",
+    "hw5Body": "30 saniyelik bir check-in. Haftalar geçtikçe seni neyin yükselttiğini ve neyin tetiklediğini kendi sözlerinle görürsün.",
+    "hw6Title": "Terapistini de dahil et",
+    "hw6Body": "Bir terapistin varsa onu davet et. Paylaşmayı seçtiklerini görür, sana pratikler gönderir ve her seansa gerçekten bulunduğun yerden başlar.",
+    "eyebrow": "Ücretsiz, gizli bir ruhsal iyi oluş uygulaması",
+    "subtitleClear": "Theralink zihnine bakmana yardımcı olur: zor bir anda iki dakikalık yardım, her gün küçük bir adım ve terapistin varsa seanslar arasında ona yakın kalmanın bir yolu.",
+    "what1": "Theralink ne",
+    "what2": "işe yarar.",
+    "hwTitle1": "Zor bir andan",
+    "hwTitle2": "daha iyi bir haftaya.",
+    "hwLead": "Theralink'i kullandığında neler olduğu, adım adım burada."
   },
   "therapistLanding": {
-    "trust1": "Gizli ve güvenli"
+    "trust1": "Gizli ve güvenli",
+    "f2Title": "Bulunabilir olun",
+    "f2Body": "Yardım arayanlar sizi bulabilir.",
+    "title1": "Haftasının nasıl geçtiğini bilin,",
+    "title2": "daha karşınıza oturmadan.",
+    "get1": "Daha az evrak işi,",
+    "get2": "fazlası değil.",
+    "w2When": "Seanslar arasında",
+    "trustLink": "Güven Merkezi",
+    "p1": "Şifreli. Yapay zekâ eğitiminde asla kullanılmaz.",
+    "pc1Title": "Seansa zaten bilerek girin",
+    "pc1Body": "Haftalarının özeti sizin için hazır. Arayı kapatmaya gerek yok.",
+    "pc2Title": "Bir kez ayarlayın",
+    "pc2Body": "Bir pratik gönderin. Onlara siz değil, Theralink hatırlatır.",
+    "f1Title": "Beş yer değil, tek yer",
+    "f1Body": "Notlar, seanslar, mesajlar.",
+    "f3Title": "Hatırlatmalar sizin yerinize gönderilir",
+    "f3Body": "Daha az kaçırılan seans.",
+    "f4Title": "Varsayılan olarak güvenli",
+    "f4Body": "Şifreli. GDPR ile uyumlu.",
+    "p2": "Yapay zekâ özetler. Asla tanı koymaz veya karar vermez.",
+    "p3": "Yalnızca danışanların paylaşmayı seçtiklerini görürsünüz.",
+    "subtitle": "Danışanlarınız seanslar arasında check-in yapar. Siz iki dakikalık bir özet alırsınız. Fazladan dolduracağınız bir şey yok.",
+    "create": "Ücretsiz hesap oluştur",
+    "trust2": "Başlamak ücretsiz",
+    "trust3": "Dünya genelinde",
+    "trustTitle1": "Sizin değerlendirmeniz.",
+    "trustTitle2": "Bizim güvencelerimiz.",
+    "selfTitle": "Sizin de desteğe mi ihtiyacınız var?",
+    "selfBody": "Theralink herkes içindir.",
+    "orgsBody": "Grup uygulamaları ve klinikler.",
+    "endTitle1": "Zamanınızı evrak işine değil,",
+    "endTitle2": "terapiye ayırın.",
+    "endNote": "Başlamak ücretsiz · Kart gerekmez",
+    "planFree": "Ücretsiz",
+    "perMonth": "aylık",
+    "w1When": "Uygulamanız",
+    "what1": "Theralink ne",
+    "w1Title": "Her şey tek yerde",
+    "w1Body": "Seans notları, tedavi planları, görüntülü seanslar, takviminiz ve seans ayarlanmadan önce alınan ödeme.",
+    "w2Title": "Yalnızca o saati değil, haftayı görün",
+    "hw3Title": "Yalnızca o saati değil, haftayı görün",
+    "w2Body": "Danışanlar check-in yapar ve gönderdiğiniz pratikleri uygular. Her seanstan önce paylaştıklarından yazılmış kısa bir özet okursunuz.",
+    "w3When": "Danışanlarınız",
+    "w3Title": "Onlar için ücretsiz, katılması kolay",
+    "w3Body": "Listenizi içe aktarın veya tek bir bağlantı gönderin. Herhangi bir telefondan katılırlar ve Theralink için asla ödeme yapmazlar.",
+    "hw1Title": "Yaklaşık beş dakikada kurun",
+    "hw1Body": "Profiliniz, seans ücretiniz ve saatleriniz. Kurulacak bir şey yok.",
+    "hw2Title": "Danışanlarınızı da getirin",
+    "hw2Body": "Listenizi bir hesap tablosundan içe aktarın veya tek bir bağlantı gönderin. Danışanlar herhangi bir telefondan katılır ve onlara hiçbir maliyeti olmaz.",
+    "hw3Body": "Danışanlar check-in yapar ve gönderdiğiniz pratikleri uygular. Theralink onlara hatırlatır, sizin peşlerinden koşmanız gerekmez.",
+    "hw4Title": "Her seanstan önce tek bir özet okuyun",
+    "hw4Body": "Önce güvenlik, önceki seanslardan devredilecekler, nelerin değiştiği, neyi getirmek istedikleri ve planın durumu.",
+    "hw5Title": "Seansı tek yerden yürütün",
+    "hw5Body": "Görüntülü görüşme, görüşmenin yanında notlar, tedavi planı ve hedefler. Beş araç arasında geçiş yok.",
+    "hw6Title": "Görüşmeden önce ödemenizi alın",
+    "hw6Body": "Danışanlar randevu alırken öder ve para kendi hesabınıza geçer. Daha az gelmeyen danışan, peşinden koşulacak fatura yok.",
+    "planFreeBody": "Tüm özelliklerle en fazla 3 danışan. Kart gerekmez.",
+    "planStarter": "Starter",
+    "planStarterBody": "En fazla 10 danışan.",
+    "planPro": "Pro",
+    "planProBody": "Sınırsız danışan.",
+    "eyebrow": "Terapistler için uygulama yönetim yazılımı",
+    "subtitleClear": "Theralink, uygulamanızı yürüttüğünüz ve seanslar arasında danışanlarınızla bağlantıda kaldığınız yerdir: notlar, planlar, görüntülü seanslar ve ödemeler tek yerde, görüşmeden önce her danışan için kısa bir özetle.",
+    "what2": "sunar.",
+    "whatLead": "Terapi etrafındaki işler için tek bir sistem ve danışanlarınız için size seanslar arasındaki haftayı gösteren ücretsiz bir uygulama.",
+    "whatNote": "Üç danışana kadar ücretsiz. Klinik kararlar her zaman sizde kalır.",
+    "hwTitle1": "Kayıttan",
+    "hwTitle2": "hazırlıklı bir seansa.",
+    "hwLead": "İlk gününüzden danışan gelmeden önceki dakikalara kadar Theralink kullanmak nasıl görünür.",
+    "priceTitle1": "Basit fiyatlandırma.",
+    "priceTitle2": "Danışanlarınız için ücretsiz.",
+    "priceClientsTitle": "Theralink danışanlar için ücretsizdir",
+    "priceClientsBody": "Danışanlarınız size katılmak, check-in yapmak, gönderdiğiniz pratikleri uygulamak veya size mesaj göndermek için asla ödeme yapmaz; sizden de onların kullandıkları için asla ücret alınmaz. Tek maliyet planınızdır.",
+    "priceLink": "Her planda neler olduğunu görün"
   }
 }

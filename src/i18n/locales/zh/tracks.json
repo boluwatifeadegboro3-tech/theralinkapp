@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "引导式课程",
+    "title": "我的计划",
     "backToDashboard": "仪表盘"
   },
   "list": {
@@ -8,7 +8,33 @@
     "allTracks": "所有课程",
     "progress": "{{percent}}% 完成",
     "modules": "{{count}} 个单元",
-    "estimatedTime": "{{minutes}} 分钟"
+    "estimatedTime": "{{minutes}} 分钟",
+    "bug": "报告问题",
+    "organisation": "机构",
+    "privacySafety": "隐私与安全",
+    "helpGroup": "帮助",
+    "therapist": "治疗师",
+    "help": "帮助与支持",
+    "dark": "深色",
+    "system": "自动",
+    "light": "浅色",
+    "large": "大",
+    "small": "小",
+    "normal": "标准",
+    "appearance": "外观与文字大小",
+    "tone": "Thera 的说话方式",
+    "suggestions": "个性化建议",
+    "privacy": "隐私与数据",
+    "location": "位置和时区",
+    "delete": "删除账户",
+    "subtitle": "让 Theralink 按你的方式运作。",
+    "yourApp": "你的应用",
+    "appearanceShort": "外观",
+    "textSize": "文字大小",
+    "yourCare": "你的照护",
+    "therapistValue": "连接或邀请",
+    "organisationValue": "用邀请码加入",
+    "feedback": "发送反馈"
   },
   "module": {
     "complete": "完成单元",
@@ -90,8 +116,45 @@
       "self-esteem": "自尊",
       "boundaries": "界限",
       "grief": "悲伤",
-      "healthy-habits": "健康习惯"
-    }
+      "healthy-habits": "健康习惯",
+      "trauma-informed": "创伤知情支持",
+      "loneliness": "孤独",
+      "life-transitions": "人生转变",
+      "work-and-money": "工作与金钱",
+      "identity-and-meaning": "身份与意义",
+      "parenting": "育儿",
+      "pressure-and-overload": "压力与超负荷",
+      "body-image-and-eating": "身体意象与饮食",
+      "neurodivergence": "神经多样性",
+      "addiction-and-recovery": "成瘾与康复"
+    },
+    "themes": {
+      "more": "更多"
+    },
+    "commonQuestions": "常见问题",
+    "start": "开始",
+    "startHere": "从这里开始",
+    "saved": "已保存",
+    "tryAgain": "重试",
+    "pickedTitle": "为你挑选",
+    "pickedChose": "你选择了{{label}}",
+    "pickedSignup": "来自你的注册信息",
+    "pickedMoments": "来自你的瞬间",
+    "pickedReads": "为你挑选的读物",
+    "pickedWrote": "你这周写到了{{label}}",
+    "save": "保存",
+    "minRead": "阅读约 {{count}} 分钟",
+    "inShort": "简而言之",
+    "lastReviewed": "最近审核",
+    "tryThisNow": "现在试试",
+    "couldNotLoad": "无法加载这篇读物。请检查网络连接后重试。",
+    "relatedReads": "相关读物",
+    "subtitlePlain": "短篇读物和课程。",
+    "firstWeekKicker": "7 天 · 可选",
+    "weekCourseTitle": "用一周走出停滞",
+    "weekCourseDescription": "连续七天，每天一个问题、一个实际步骤。按自己的节奏进行。",
+    "searching": "正在搜索…",
+    "startHereReads": "入门读物"
   },
   "bookmarkButton": {
     "removedToast": "已从收藏中移除",
@@ -118,7 +181,10 @@
     "breatheIn": "吸气...",
     "hold": "屏息...",
     "breatheOut": "呼气...",
-    "noPressure": "没有压力，随时可以关闭。"
+    "noPressure": "没有压力，随时可以关闭。",
+    "finish": "完成",
+    "stepOf": "第 {{current}} 步，共 {{total}} 步",
+    "nextStep": "下一步"
   },
   "lessonCard": {
     "audioIssueTitle": "音频播放出现问题",
@@ -131,7 +197,8 @@
     "ariaPlayAudio": "播放本课音频",
     "exerciseLabel": "练习",
     "purposeLabel": "目的：{{purpose}}",
-    "instructionsLabel": "操作说明"
+    "instructionsLabel": "操作说明",
+    "optionalPractice": "可选练习"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -159,7 +226,8 @@
     "listen": "收听",
     "ttsWhyThisHappens": "为什么会这样。",
     "ttsWhatToDo": "该怎么做。",
-    "ttsLowEnergyPrefix": "如果今天感觉特别沉重，做到这一点也算数：{{option}}"
+    "ttsLowEnergyPrefix": "如果今天感觉特别沉重，做到这一点也算数：{{option}}",
+    "references": "参考文献与延伸阅读"
   },
   "moduleFeedback": {
     "question": "今天这个对你有帮助吗？",
@@ -174,7 +242,9 @@
     "trackLessonProgress": "{{trackName}} · 第 {{current}} 课，共 {{total}} 课",
     "practiceWithGuidance": "引导练习（2 分钟）",
     "completed": "已完成",
-    "markAsComplete": "标记为完成"
+    "markAsComplete": "标记为完成",
+    "completeAndContinue": "完成模块并继续",
+    "finishLessonsFirst": "阅读全部课文即可完成此模块。"
   },
   "outcomeStatement": {
     "position": {

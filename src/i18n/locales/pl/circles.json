@@ -73,7 +73,7 @@
     "explainer": "Kręgi to sesje grupowe na żywo, prowadzone przez moderatora. Przeszkolony moderator rozpoczyna i prowadzi każde spotkanie. Link do dołączenia zobaczysz po zostaniu członkiem.",
     "riskFlagNotice": "Dostęp do kręgów jest tymczasowo ograniczony. Odwiedź <link>stronę Uzyskaj pomoc</link>.",
     "couldNotLoadCircles": "Nie udało się teraz wczytać kręgów. Mogło wystąpić chwilowe zakłócenie połączenia po Twojej lub naszej stronie.",
-    "noCirclesAvailable": "Obecnie nie ma żadnych kręgów, do których można się przyłączyć. Sprawdź wkrótce ponownie.",
+    "noCirclesAvailable": "Żaden krąg nie jest teraz otwarty. Nowe otwierają się regularnie, więc zajrzyj wkrótce.",
     "tryAgain": "Spróbuj ponownie",
     "allSessionsFull": "Wszystkie sesje pełne",
     "allCirclesFullNotice": "Wszystkie kręgi na ten temat są obecnie pełne. Dołącz do listy oczekujących, aby otrzymać powiadomienie, gdy zwolni się miejsce lub powstanie nowy krąg.",
@@ -110,7 +110,38 @@
       "inviteDeclinedDesc": "Zostałeś/aś usunięty/a z listy oczekujących.",
       "reportSubmittedTitle": "Zgłoszenie wysłane",
       "reportSubmittedDesc": "Dziękujemy za pomoc w dbaniu o bezpieczeństwo naszej społeczności."
-    }
+    },
+    "back": "Wstecz",
+    "heroA": "Nie tylko Ty",
+    "heroB": "tak masz.",
+    "heroSub": "Małe grupy prowadzone przez przeszkolonego moderatora.",
+    "noneJoined": "Nie należysz jeszcze do żadnego kręgu.",
+    "howItWorks": "Jak działają kręgi",
+    "how": [
+      {
+        "title": "Dołącz do kręgu",
+        "body": "Mała grupa osób o podobnych doświadczeniach."
+      },
+      {
+        "title": "Spotkania na żywo",
+        "body": "Moderator rozpoczyna i prowadzi każdą sesję."
+      },
+      {
+        "title": "Dziel się tylko tym, czym chcesz",
+        "body": "Samo słuchanie zawsze wystarczy."
+      }
+    ],
+    "yourCircle": "Twój krąg",
+    "findACircle": "Znajdź krąg",
+    "topicFilter": "Tematy",
+    "allTopics": "Wszystkie",
+    "zoneYours": "Godziny są podane w Twojej strefie czasowej.",
+    "zoneOther": "Godziny są podane według czasu {{zone}}.",
+    "weekly": "Spotkania co tydzień",
+    "whatYouCover": "O czym będzie mowa",
+    "youreIn": "Jesteś w kręgu",
+    "tryAnotherTime": "Spróbuj innego terminu",
+    "reportProblem": "Zgłoś problem"
   },
   "communityRulesCard": {
     "title": "Zasady społeczności",
@@ -121,7 +152,8 @@
       "Bez nagabywania, spamu ani rekrutacji poza platformą.",
       "Przestrzegaj planu sesji i limitów czasowych.",
       "Szanuj prywatność. Nie udostępniaj danych osobowych."
-    ]
+    ],
+    "summary": "Zasady, na które zgadza się każdy członek: {{n}}"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Plan sesji: {{title}}",
@@ -140,13 +172,18 @@
     "remainingMinutes": "Pozostało {{minutes}} min"
   },
   "myCirclesSection": {
-    "heading": "Mój krąg",
+    "heading": "Twój krąg",
     "activeMember": "Aktywny członek",
     "scheduleTBC": "Harmonogram do ustalenia",
     "dayPlural": "{{day}}",
     "joinSession": "Dołącz do sesji",
-    "noLinkYet": "Brak linku",
-    "leave": "Opuść"
+    "noLinkYet": "Link nie jest jeszcze gotowy",
+    "leave": "Opuść",
+    "nextSession": "Następna sesja: {{when}}",
+    "people_one": "{{count}} osoba",
+    "people_other": "Osoby: {{count}}",
+    "people_few": "{{count}} osoby",
+    "people_many": "{{count}} osób"
   },
   "circleCard": {
     "full": "Komplet",
@@ -164,8 +201,8 @@
     "selectIssueTypePlaceholder": "Wybierz rodzaj problemu",
     "issueHarassment": "Nękanie",
     "issueInappropriateContent": "Niestosowne treści",
-    "issueCrisisBehavior": "Zachowanie kryzysowe",
-    "issueRuleViolation": "Naruszenie zasad",
+    "issueCrisisBehavior": "Zachowania kryzysowe / słowa o samookaleczaniu",
+    "issueRuleViolation": "Naruszenie zasad lub granic",
     "issueOther": "Inne",
     "additionalNotesLabel": "Dodatkowe uwagi (opcjonalnie)",
     "additionalNotesPlaceholder": "Podaj dodatkowy kontekst...",

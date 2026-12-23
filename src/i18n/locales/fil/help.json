@@ -18,7 +18,10 @@
     "worksInEU": "Gumagana sa EU at sa maraming iba pang bansa",
     "policeFireMedical": "Pulis, Bumbero, Medikal",
     "emergencyServices": "Mga serbisyong pang-emergency",
-    "tapToCall": "Pindutin ang isang numero para tumawag. Kung hindi ka sigurado kung alin ang gagamitin, subukan ang 112 (gumagana sa maraming bansa)."
+    "tapToCall": "Pindutin ang isang numero para tumawag. Kung hindi ka sigurado kung alin ang gagamitin, subukan ang 112 (gumagana sa maraming bansa).",
+    "callNumber": "Tumawag sa {{number}}",
+    "inCountry": "Mga serbisyong pang-emergency, {{country}}",
+    "elsewhere": "Nasa ibang lugar ka ngayon?"
   },
   "crisis": {
     "title": "Suporta sa Krisis",
@@ -26,7 +29,8 @@
     "hotlines": "Mga Crisis Hotline",
     "text": "Suporta sa Text",
     "chat": "Online na Chat",
-    "emergencyNotice": "Kung pakiramdam mo ay hindi ka ligtas, iniisip mong saktan ang iyong sarili, o maaari kang makasakit ng ibang tao, makipag-ugnayan kaagad sa iyong lokal na emergency number. Hindi makapagbibigay ang Theralink ng mga serbisyong pang-emergency."
+    "emergencyNotice": "Kung pakiramdam mo ay hindi ka ligtas, iniisip mong saktan ang iyong sarili, o maaari kang makasakit ng ibang tao, makipag-ugnayan kaagad sa iyong lokal na emergency number. Hindi makapagbibigay ang Theralink ng mga serbisyong pang-emergency.",
+    "emergencyNoticeShort": "Nasa panganib ngayon mismo? Tumawag sa lokal mong emergency number."
   },
   "grounding": {
     "title": "Mga Grounding Technique",
@@ -58,7 +62,9 @@
     "searchTip": "Hanapin ang \"[iyong bansa] crisis hotline\" o \"mental health helpline\"",
     "hospitalTip": "Makipag-ugnayan sa mga lokal na ospital o serbisyong pangkalusugan para sa emergency na suporta sa mental health",
     "generalEmergencyTip": "Sa maraming bansa, makatutulong ang mga pangkalahatang serbisyong pang-emergency (gaya ng 911, 999, o 112)",
-    "findHelpline": "Maghanap ng Helpline (findahelpline.com)"
+    "findHelpline": "Maghanap ng Helpline (findahelpline.com)",
+    "helplinesNearYou": "Mga helpline na malapit sa iyo",
+    "callTitle": "Tumawag sa {{title}} sa {{phone}}"
   },
   "calm": {
     "title": "Kumalma Ngayon",
@@ -78,5 +84,11 @@
     "warningSigns": "Mga Babalang Senyales",
     "copingStrategies": "Mga Estratehiya sa Pagharap",
     "supportContacts": "Mga Contact para sa Suporta"
+  },
+  "orgSupport": {
+    "title": "Suporta mula sa organisasyon mo",
+    "titleNamed": "Suporta mula sa {{org}}",
+    "line": "Linya ng tulong para sa empleyado",
+    "contact": "Kontak sa wellbeing"
   }
 }

@@ -95,7 +95,12 @@
       "social": "Люди"
     },
     "noMatch": "Пока нет подходящих навыков.",
-    "clearSearch": "Очистить поиск"
+    "clearSearch": "Очистить поиск",
+    "start": "Начало",
+    "progressOf": "{{count}} из {{total}}",
+    "minutes": "{{count}} мин",
+    "learned": "Освоено",
+    "practiseToday": "Потренироваться сегодня"
   },
   "toasts": {
     "practiceLoggedTitle": "Практика зафиксирована!",

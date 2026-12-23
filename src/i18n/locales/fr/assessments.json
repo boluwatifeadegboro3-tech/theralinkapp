@@ -52,7 +52,10 @@
     "yourResponses": "Vos réponses",
     "notAvailable": "N/D",
     "disclaimerLabel": "Avertissement :",
-    "disclaimerText": "Cet outil de dépistage n'est pas un instrument diagnostique. Les résultats doivent être discutés avec un professionnel de santé qualifié pour une évaluation appropriée et des recommandations de traitement."
+    "disclaimerText": "Cet outil de dépistage n'est pas un instrument diagnostique. Les résultats doivent être discutés avec un professionnel de santé qualifié pour une évaluation appropriée et des recommandations de traitement.",
+    "selfHarmTitle": "Vous nous avez dit avoir eu des pensées de vous faire du mal",
+    "selfHarmBody": "Merci pour votre honnêteté. Vous méritez du soutien face à cela, quel que soit votre score. Veuillez en parler à quelqu'un aujourd'hui. Si vous risquez de passer à l'acte, appelez les services d'urgence maintenant.",
+    "selfHarmPlan": "Ouvrir l'aide de crise et mon plan de sécurité"
   },
   "reminder": {
     "title": "Rappel d'Évaluation",
@@ -133,7 +136,12 @@
       "gad7": "Trouble Anxieux Généralisé-7. Mesure validée de la sévérité de l'anxiété",
       "who5": "Indice de Bien-être de l'OMS. Bien-être psychologique positif",
       "dass21": "DASS-21. Trois sous-échelles validées en une évaluation complète"
-    }
+    },
+    "back": "Retour",
+    "titlePlain": "Bilans",
+    "introPlain2": "Quelques questions pour voir comment vous allez.",
+    "pastResults": "Résultats passés",
+    "lastResult": "Dernier : {{result}}"
   },
   "clinicalInfo": {
     "phq9": {

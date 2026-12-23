@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "日常生活与自我", "subtitle": "大多数日子里伴随着你的事" },
-    "relationships": { "title": "人际关系", "subtitle": "塑造你日常生活的人" },
-    "loss_and_change": { "title": "失去与改变", "subtitle": "留下印记的事" },
-    "identity_and_meaning": { "title": "身份与自我价值", "subtitle": "你是谁，你正在成为谁" },
-    "work_and_money": { "title": "工作、学业与金钱", "subtitle": "你在一周中承受的压力" },
-    "trauma_and_past": { "title": "创伤与艰难经历", "subtitle": "仍然沉重的事" },
-    "parenthood": { "title": "为人父母", "subtitle": "抚养孩子的重担" },
-    "big_life_moments": { "title": "人生重大时刻", "subtitle": "已经转变的篇章" },
-    "hidden_struggles": { "title": "隐藏的挣扎", "subtitle": "你一直埋藏在心底的事" }
+    "daily_life_and_self": {
+      "title": "日常生活与自我",
+      "subtitle": "大多数日子里伴随着你的事"
+    },
+    "relationships": {
+      "title": "人际关系",
+      "subtitle": "塑造你日常生活的人"
+    },
+    "loss_and_change": {
+      "title": "失去与改变",
+      "subtitle": "留下印记的事"
+    },
+    "identity_and_meaning": {
+      "title": "身份与自我价值",
+      "subtitle": "你是谁，你正在成为谁"
+    },
+    "work_and_money": {
+      "title": "工作、学业与金钱",
+      "subtitle": "你在一周中承受的压力"
+    },
+    "trauma_and_past": {
+      "title": "创伤与艰难经历",
+      "subtitle": "仍然沉重的事"
+    },
+    "parenthood": {
+      "title": "为人父母",
+      "subtitle": "抚养孩子的重担"
+    },
+    "big_life_moments": {
+      "title": "人生重大时刻",
+      "subtitle": "已经转变的篇章"
+    },
+    "hidden_struggles": {
+      "title": "隐藏的挣扎",
+      "subtitle": "你一直埋藏在心底的事"
+    },
+    "anxiety_and_fear": {
+      "title": "焦虑与恐惧",
+      "subtitle": "让你焦虑的事"
+    },
+    "health_and_body": {
+      "title": "健康与身体",
+      "subtitle": "身体状况对你的影响"
+    },
+    "habits_and_coping": {
+      "title": "习惯与应对",
+      "subtitle": "你想改变的应对方式"
+    },
+    "belonging_and_identity": {
+      "title": "归属与身份认同",
+      "subtitle": "你在这个世界上是谁"
+    }
   },
   "items": {
     "mind_wont_switch_off": "我的大脑一直很忙，停不下来",
@@ -102,6 +145,30 @@
     "alone_in_this": "我在这件事上感到孤单",
     "pretending_im_fine": "我在假装自己没事",
     "scared_to_be_judged": "我害怕被评判",
-    "thoughts_that_scare_me": "我有一些让我害怕的想法"
+    "thoughts_that_scare_me": "我有一些让我害怕的想法",
+    "panic_attacks": "我会惊恐发作",
+    "health_worries": "我很担心自己的健康",
+    "social_situations_anxious": "社交场合让我焦虑",
+    "on_edge_most_of_time": "我大部分时间都很紧绷",
+    "avoid_what_scares_me": "我会回避让我害怕的事",
+    "afraid_something_bad": "我害怕会发生不好的事",
+    "long_term_illness_or_pain": "我长期患病或忍受疼痛",
+    "body_working_against_me": "我感觉身体在和我作对",
+    "recovering_from_illness": "我正在从疾病或伤病中恢复",
+    "eating_hard_to_manage": "我觉得饮食很难控制",
+    "tired_all_the_time": "我总是很累",
+    "hormones_affecting_mood": "激素或更年期正在影响我的情绪",
+    "drinking_more_than_id_like": "我喝酒比自己希望的要多",
+    "cant_stop_scrolling": "我刷手机停不下来",
+    "food_to_cope": "我靠食物来应对情绪",
+    "habit_to_break": "我养成了一个想戒掉的习惯",
+    "keep_putting_off": "我总是拖延",
+    "hurt_myself_when_too_much": "当一切让我承受不住时，我会伤害自己",
+    "dont_belong_anywhere": "我觉得自己哪里都融不进去",
+    "racism_or_discrimination": "我经历过种族主义或歧视",
+    "far_from_home": "我远离家乡或家人生活",
+    "might_be_neurodivergent": "我觉得自己可能是神经多样性人士（ADHD、自闭症）",
+    "diagnosed_adhd_or_autism": "我被诊断出 ADHD 或自闭症",
+    "feel_different": "我觉得自己和身边的人不一样"
   }
 }

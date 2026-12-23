@@ -89,7 +89,28 @@
     "section13Title": "13. Liên hệ",
     "section13Intro": "Nếu bạn có câu hỏi về chính sách này hoặc dữ liệu của mình:",
     "section13Email": "Email: <1>info@theralinkapp.me</1>",
-    "section13Location": "Địa điểm: Vương quốc Anh"
+    "section13Location": "Địa điểm: Vương quốc Anh",
+    "section8TherapistTitle": "Chuyên gia trị liệu của bạn",
+    "section8Ai": "Các nhà cung cấp AI, được kết nối qua Lovable AI Gateway: Google (Gemini) và OpenAI. Họ nhận các phần trong check-in, cuộc trò chuyện và các bài khác cần thiết để viết câu trả lời, suy ngẫm hoặc bản tóm tắt, và bản ghi âm khi bạn chọn nói. Theralink không dùng nội dung của bạn để huấn luyện AI, và Lovable cho biết hợp đồng của họ hạn chế các nhà cung cấp này huấn luyện trên nội dung đó hoặc lưu giữ nó",
+    "section2WellbeingTitle": "E. Thông tin về sức khỏe tinh thần và trị liệu",
+    "section2WellbeingCheckups": "Câu trả lời và kết quả của các bài đánh giá (bảng câu hỏi) bạn hoàn thành",
+    "section2WellbeingVoice": "Điều bạn nói, nếu bạn chọn nói thay vì gõ, và văn bản được chuyển từ lời nói đó",
+    "section2WellbeingPlan": "Kế hoạch an toàn của bạn, gồm tên và số điện thoại của những người bạn thêm vào",
+    "section2WellbeingIntake": "Câu trả lời trong mẫu tiếp nhận bạn gửi khi yêu cầu kết nối với chuyên gia trị liệu",
+    "section2WellbeingTherapy": "Nếu bạn có chuyên gia trị liệu ở đây: tin nhắn, thời gian các buổi, chủ đề, bài thực hành, mục tiêu và ghi chú mà chuyên gia lưu giữ",
+    "section2WellbeingPayments": "Hồ sơ thanh toán. Thông tin thẻ do Stripe xử lý và Theralink không lưu trữ",
+    "section2WellbeingSpecial": "Phần lớn trong số này là thông tin về sức khỏe của bạn, loại được pháp luật bảo vệ thêm.",
+    "section8TherapistIntro": "Nếu bạn kết nối với chuyên gia trị liệu trên Theralink, họ có thể xem những nội dung sau. Không ai xem với tư cách chuyên gia trị liệu của bạn trừ khi bạn đã kết nối.",
+    "section8TherapistShared": "Các lượt check-in, Khoảnh khắc, bài viết và bài tập bạn chọn chia sẻ. Sau khi bạn kết nối, chúng tôi hỏi bạn muốn chia sẻ gì, và không gì được chia sẻ cho đến khi bạn trả lời. Bạn có thể gồm cả những gì đã lưu trước đó, thay đổi lựa chọn bất cứ lúc nào trong cài đặt quyền riêng tư, hoặc đặt riêng tư cho từng bài. Nếu bạn đã kết nối trước khi chúng tôi bắt đầu hỏi, việc chia sẻ của bạn giữ nguyên như cũ",
+    "section8TherapistIntake": "Mẫu tiếp nhận, tin nhắn, chủ đề buổi trị liệu, và các bài thực hành, mục tiêu hai bên cùng thực hiện",
+    "section8TherapistCheckups": "Kết quả các bài đánh giá bạn hoàn thành nếu bạn chia sẻ check-in, và các bước chương trình bạn hoàn thành nếu bạn chia sẻ bài thực hành",
+    "section8TherapistSafety": "Cảnh báo an toàn, ví dụ khi điều bạn viết cho thấy bạn có thể đang gặp rủi ro. Những cảnh báo này có thể được hiển thị cho họ kể cả khi bạn không chia sẻ bài đó",
+    "section8TherapistSummary": "Bản tóm tắt khoảng thời gian của bạn kể từ buổi trước, do AI viết từ thông tin ở trên. Bạn có thể tắt mục này trong Cài đặt",
+    "section8TherapistRatings": "Bản tóm tắt buổi trị liệu không bao giờ gồm điểm tâm trạng, căng thẳng, giấc ngủ hay năng lượng của bạn. Chuyên gia trị liệu chịu trách nhiệm về các ghi chú họ lưu về bạn.",
+    "section8OthersTitle": "Các công ty giúp chúng tôi vận hành Theralink",
+    "section8Payments": "Stripe, để nhận thanh toán cho gói đăng ký và buổi trị liệu",
+    "section8Email": "Resend, để gửi email",
+    "section8Video": "Whereby, cho các buổi video. Nếu chuyên gia trị liệu của bạn kết nối Zoom hoặc Google Calendar, thời gian buổi trị liệu và mọi ghi chú họ thêm vào lịch hẹn sẽ được gửi đến đó"
   },
   "terms": {
     "brandName": "Theralink",
@@ -257,7 +278,8 @@
         "likelihood": "Trung bình",
         "impact": "Trung bình",
         "mitigation1": "Không đào tạo trên dữ liệu người dùng",
-        "mitigation2": "Các yêu cầu được định tuyến qua Lovable AI Gateway theo SCC"
+        "mitigation2": "Các yêu cầu được định tuyến qua Lovable AI Gateway theo SCC",
+        "mitigation3": "Có thể tắt các tính năng AI trong Cài đặt và chúng được mô tả bằng ngôn ngữ dễ hiểu"
       },
       "risk5": {
         "risk": "Lạm dụng nền tảng cho hỗ trợ khủng hoảng",
@@ -666,7 +688,8 @@
       "intro": "Theralink sử dụng các danh mục bên xử lý phụ sau:",
       "bullet1": "Hạ tầng lưu trữ đám mây (lưu trữ dữ liệu và tính toán)",
       "bullet2": "Dịch vụ xác thực (xác minh danh tính)",
-      "notice": "Bên Kiểm soát sẽ được thông báo về bất kỳ thay đổi nào đối với bên xử lý phụ với <1>thông báo trước 30 ngày</1>."
+      "notice": "Bên Kiểm soát sẽ được thông báo về bất kỳ thay đổi nào đối với bên xử lý phụ với <1>thông báo trước 30 ngày</1>.",
+      "bullet3": "Các nhà cung cấp AI, cho bản tóm lược buổi trị liệu và bản nháp (Google và OpenAI, qua Lovable AI Gateway)"
     },
     "section6": {
       "title": "6. Thông báo Vi phạm Dữ liệu",
@@ -739,7 +762,8 @@
       "section10Title": "10. Liên hệ",
       "section10Line1": "Yêu cầu về Bảo vệ Dữ liệu: info@theralinkapp.me",
       "section10Line2": "Địa điểm: Vương quốc Anh",
-      "footerLine": "Theralink. Thỏa thuận Xử lý Dữ liệu. Trang {{page}} / {{total}}"
+      "footerLine": "Theralink. Thỏa thuận Xử lý Dữ liệu. Trang {{page}} / {{total}}",
+      "section5Bullet3": "• Các nhà cung cấp AI, cho bản tóm lược buổi trị liệu và bản nháp (Google và OpenAI, qua Lovable AI Gateway)"
     }
   },
   "therapistAgreement": {
@@ -917,7 +941,8 @@
       "a": "Không. Chúng tôi không bao giờ bán hoặc cho thuê thông tin cá nhân, và chúng tôi không chia sẻ dữ liệu với các nhà quảng cáo hoặc nhà cung cấp hồ sơ người dùng."
     },
     "faq5": {
-      "q": "AI có thể đọc thông tin của tôi không?"
+      "q": "AI có thể đọc thông tin của tôi không?",
+      "a": "Các tính năng AI chỉ xử lý nội dung cần thiết để tạo ra điều bạn yêu cầu, như một suy ngẫm hoặc bản tóm tắt. Theralink không dùng nội dung sức khỏe tinh thần của bạn để huấn luyện AI. Lovable, đơn vị cung cấp kết nối AI cho chúng tôi, cho biết hợp đồng của họ hạn chế các nhà cung cấp AI huấn luyện trên nội dung này hoặc lưu giữ nó."
     },
     "faq6": {
       "q": "Tài khoản của tôi được bảo vệ như thế nào?",
@@ -942,7 +967,9 @@
     "headerTitle": "Cách Theralink sử dụng AI",
     "introBanner": "Tóm tắt bằng ngôn ngữ đơn giản về vị trí của AI trong Theralink, những gì nó làm, những gì nó không làm và nội dung văn bản của khách hàng thực sự đi đến đâu.",
     "section1": {
-      "title": "AI làm gì"
+      "title": "AI làm gì",
+      "item1": "<1>Bản tóm lược cho chuyên gia trị liệu trước buổi.</1> Chỉ khi bạn để bật bản tóm tắt AI cho chuyên gia trị liệu trong Cài đặt. Khi chuyên gia yêu cầu, AI mô tả khoảng thời gian của bạn kể từ buổi trước, theo từng ngày, từ những gì bạn chia sẻ, các chủ đề và bài thực hành, mọi cảnh báo an toàn và ghi chú riêng của chuyên gia. Điểm tâm trạng, căng thẳng, giấc ngủ và năng lượng của bạn không được dùng.",
+      "item2": "<1>Trợ giúp trong ứng dụng.</1> Suy ngẫm sau check-in, gợi ý, thông tin chi tiết, tổng kết tuần, trò chuyện với bạn đồng hành \"Thera\", và bản nháp ghi chú, câu trả lời cho chuyên gia trị liệu. Phần lớn chạy khi bạn hoặc chuyên gia của bạn dùng một tính năng. Một số, như thông tin chi tiết, được chuẩn bị sẵn cho bạn khi các tính năng AI đang bật."
     },
     "section2": {
       "title": "Sàng lọc Rủi ro Không được Thực hiện bởi AI",
@@ -952,7 +979,11 @@
     },
     "section3": {
       "title": "Văn bản của Khách hàng đi đến đâu",
-      "item3": "Nội dung check-in, nhật ký và suy ngẫm gốc được lưu trữ trong cơ sở dữ liệu của Theralink, được mã hóa khi lưu trữ, với bảo mật cấp hàng để chỉ người dùng (và nhà trị liệu của họ khi được kết nối rõ ràng) mới có thể đọc được."
+      "item3": "Nội dung check-in, nhật ký và suy ngẫm gốc được lưu trữ trong cơ sở dữ liệu của Theralink, được mã hóa khi lưu trữ, với bảo mật cấp hàng để chỉ người dùng (và nhà trị liệu của họ khi được kết nối rõ ràng) mới có thể đọc được.",
+      "item1": "Yêu cầu AI đi qua <1>Lovable AI Gateway</1>. Từ đó chúng được gửi đến <3>Google (Gemini) hoặc OpenAI</3>. Bản ghi âm được gửi đến OpenAI để chuyển thành văn bản. ElevenLabs đọc to các bài học và chỉ nhận văn bản bài học, không nhận bất cứ điều gì bạn viết.",
+      "item2": "Theralink không dùng nội dung của bạn để huấn luyện bất kỳ mô hình nào. Lovable cho biết hợp đồng của họ hạn chế các nhà cung cấp AI của họ huấn luyện trên nội dung này hoặc lưu giữ nó.",
+      "item4": "<1>Tin nhắn trực tiếp</1> giữa khách hàng và chuyên gia trị liệu được lưu, được kiểm tra từ ngữ khủng hoảng mà không dùng AI, và hiển thị cho chuyên gia. Chúng <3>chỉ được gửi đến AI khi chuyên gia yêu cầu giúp soạn câu trả lời</3>.",
+      "item5": "<1>Bài nhật ký và bài tập</1> có thể được các tính năng AI sử dụng khi AI đang bật, ví dụ để chuẩn bị thông tin chi tiết cho bạn. Tắt các tính năng AI trong Cài đặt thì chúng sẽ không được gửi đi."
     },
     "section4": {
       "title": "Những gì AI không làm"
@@ -965,7 +996,8 @@
       "item5": "Thay thế dịch vụ khẩn cấp",
       "item6": "Chia sẻ thông tin riêng tư với người dùng khác",
       "item7": "Đánh giá hoặc chấm điểm nguy cơ tự tử hoặc tự làm hại bản thân",
-      "item8": "Nhắn tin cho khách hàng thay mặt nhà trị liệu"
+      "item8": "Nhắn tin cho khách hàng thay mặt nhà trị liệu",
+      "item9": "Lưu ký ức về bạn nếu bạn tắt trí nhớ AI trong Cài đặt"
     },
     "section5": {
       "title": "Giám sát của Con người",
@@ -1033,7 +1065,7 @@
       "bullet2": "<1>Xác thực hai bước (TOTP):</1> Có sẵn cho mọi tài khoản từ phần bảo mật của trang Hồ sơ. Được khuyến nghị mạnh mẽ cho bất kỳ tài khoản nào nắm giữ dữ liệu khách hàng.",
       "bullet3": "<1>Không có đăng ký ẩn danh.</1> Email và mật khẩu, hoặc đăng nhập bằng Google.",
       "bullet4": "<1>Kiểm soát phiên:</1> Bạn có thể đăng xuất khỏi tất cả các thiết bị khác bất cứ lúc nào từ phần bảo mật trên trang Hồ sơ của bạn.",
-      "bullet5": "<1>Chia sẻ với nhà trị liệu:</1> Mọi thứ bạn viết đều riêng tư đối với bạn cho đến khi bạn kết nối với một nhà trị liệu. Khi bạn chấp nhận một nhà trị liệu, check-in của bạn trở nên hiển thị với nhà trị liệu đó để họ có bối cảnh ngay từ đầu. Nhật ký và bài suy ngẫm vẫn riêng tư trừ khi bạn chia sẻ chúng từng cái một, và việc kết thúc kết nối sẽ dừng việc chia sẻ.",
+      "bullet5": "<1>Chia sẻ với chuyên gia trị liệu:</1> Mọi thứ bạn viết đều riêng tư cho đến khi bạn chọn chia sẻ. Sau khi bạn kết nối với chuyên gia trị liệu, chúng tôi hỏi họ được xem những gì, và không có gì được chia sẻ cho đến khi bạn trả lời. Bạn có thể thay đổi bất cứ lúc nào trong mục Quyền riêng tư, giữ riêng tư từng bài viết và ngừng mọi chia sẻ bằng cách kết thúc kết nối. Nếu điều gì bạn viết cho thấy bạn có thể đang gặp nguy hiểm, chuyên gia trị liệu của bạn có thể nhận được cảnh báo an toàn.",
       "bullet6": "<1>Lưu giữ tài khoản không hoạt động:</1> Các tài khoản không hoạt động trong 24 tháng sẽ bị xóa mềm, với thời gian ân hạn 30 ngày trước khi bị xóa vĩnh viễn. Khách hàng được gửi email trước cả hai bước."
     },
     "section7": {
@@ -1043,7 +1075,8 @@
     "section8": {
       "title": "Những gì chúng tôi không bao giờ làm",
       "bullet1": "Chúng tôi không bán hoặc cho thuê bất kỳ dữ liệu cá nhân nào.",
-      "bullet3": "Chúng tôi không chia sẻ dữ liệu với các nhà quảng cáo hoặc nhà cung cấp phân tích xây dựng hồ sơ người dùng."
+      "bullet3": "Chúng tôi không chia sẻ dữ liệu với các nhà quảng cáo hoặc nhà cung cấp phân tích xây dựng hồ sơ người dùng.",
+      "bullet2": "Theralink không dùng nội dung sức khỏe tinh thần (suy ngẫm, nhật ký, trò chuyện) để huấn luyện mô hình AI. Lovable, đơn vị cung cấp kết nối AI cho chúng tôi, cho biết hợp đồng của họ hạn chế các nhà cung cấp AI huấn luyện trên nội dung đó hoặc lưu giữ nó."
     },
     "section9": {
       "title": "Quyền của Bạn",
@@ -1070,7 +1103,23 @@
       "row2Purpose": "Gửi email giao dịch và xác thực",
       "row2Region": "EU / Mỹ (có SCC)",
       "row3Name": "Stripe",
-      "row3Region": "EU / Mỹ (có SCC)"
+      "row3Region": "EU / Mỹ (có SCC)",
+      "row3Purpose": "Thanh toán cho gói đăng ký và buổi trị liệu, gồm địa chỉ email của người trả tiền",
+      "row4Name": "Lovable AI Gateway (Google Gemini và OpenAI)",
+      "row4Purpose": "Câu trả lời, suy ngẫm và tóm tắt buổi trị liệu bằng AI, và chuyển lời nói thành văn bản",
+      "row4Region": "EU / Mỹ",
+      "row8Region": "EU / Mỹ",
+      "row5Name": "Whereby",
+      "row5Purpose": "Các buổi video",
+      "row5Region": "EEA",
+      "row6Name": "Zoom và Google Calendar",
+      "row6Purpose": "Chỉ khi chuyên gia trị liệu kết nối: thời gian buổi trị liệu và ghi chú đặt lịch",
+      "row6Region": "Mỹ",
+      "row7Region": "Mỹ",
+      "row7Name": "ElevenLabs",
+      "row7Purpose": "Đọc to các bài học. Chỉ nhận văn bản bài học",
+      "row8Name": "Google",
+      "row8Purpose": "Đăng nhập bằng Google nếu bạn chọn, và phông chữ ứng dụng tải về"
     },
     "section11": {
       "title": "Nếu có điều gì đó sai sót",
@@ -1099,6 +1148,15 @@
   },
   "legalPage": {
     "dangerLead": "Đang gặp nguy hiểm?",
-    "dangerLink": "Nhận trợ giúp ngay"
+    "dangerLink": "Nhận trợ giúp ngay",
+    "back": "Quay lại",
+    "trust": "Trung tâm Tin cậy",
+    "crumb": "Pháp lý",
+    "kicker": "Pháp lý",
+    "onThisPage": "Trên trang này",
+    "questions": "Có câu hỏi?",
+    "alsoSee": "Xem thêm:",
+    "privacy": "Chính sách quyền riêng tư",
+    "terms": "Điều khoản sử dụng"
   }
 }

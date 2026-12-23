@@ -52,7 +52,10 @@
     "yourResponses": "Le tue risposte",
     "notAvailable": "N/D",
     "disclaimerLabel": "Avvertenza:",
-    "disclaimerText": "Questo strumento di screening non è uno strumento diagnostico. I risultati dovrebbero essere discussi con un operatore sanitario qualificato per una corretta valutazione e raccomandazioni terapeutiche."
+    "disclaimerText": "Questo strumento di screening non è uno strumento diagnostico. I risultati dovrebbero essere discussi con un operatore sanitario qualificato per una corretta valutazione e raccomandazioni terapeutiche.",
+    "selfHarmTitle": "Ci hai detto di aver avuto pensieri di farti del male",
+    "selfHarmBody": "Grazie per la sincerità. Meriti supporto per questo, qualunque sia il tuo punteggio. Parla con qualcuno oggi. Se potresti agire in base a questi pensieri, chiama subito i servizi di emergenza.",
+    "selfHarmPlan": "Apri l'aiuto per la crisi e il mio piano di sicurezza"
   },
   "reminder": {
     "title": "Promemoria Valutazione",
@@ -133,7 +136,12 @@
       "gad7": "Generalized Anxiety Disorder-7. Misura validata della gravità dell'ansia",
       "who5": "Indice di Benessere WHO. Benessere psicologico positivo",
       "dass21": "DASS-21. Tre sottoscale validate in un'unica valutazione completa"
-    }
+    },
+    "back": "Indietro",
+    "titlePlain": "Controlli",
+    "introPlain2": "Alcune domande per vedere come stai.",
+    "pastResults": "Risultati passati",
+    "lastResult": "Ultimo: {{result}}"
   },
   "clinicalInfo": {
     "phq9": {

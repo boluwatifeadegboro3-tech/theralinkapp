@@ -329,7 +329,8 @@
     "brand": "Theralink",
     "roleLabel": "Administrator",
     "dashboard": "Oversikt",
-    "refreshAriaLabel": "Oppdater"
+    "refreshAriaLabel": "Oppdater",
+    "back": "Tilbake"
   },
   "statsGrid": {
     "totalUsers": "Totalt antall brukere",
@@ -361,7 +362,13 @@
     "activeFlag": "Aktivt flagg",
     "user": "Bruker",
     "resolve": "Løs",
-    "noFlags": "Ingen risikoflagg funnet."
+    "noFlags": "Ingen risikoflagg funnet.",
+    "countsOnlyDescription": "Kun antall. Theralink overvåkes ikke av noe menneske, så enkeltflagg vises ikke her. En tilknyttet terapeut ser flaggene til sine egne klienter.",
+    "last7Days": "Siste 7 dager",
+    "last30Days": "Siste 30 dager",
+    "bySourceCaption": "Flagg de siste 30 dagene etter hvor de kom fra",
+    "source": "Kilde",
+    "count": "Antall"
   },
   "userCard": {
     "noNickname": "Ingen kallenavn",
@@ -535,7 +542,15 @@
     "heading": "Brukertilbakemeldinger ({{count}})",
     "noFeedback": "Ingen tilbakemeldinger sendt inn ennå.",
     "from": "Fra: {{email}}",
-    "page": "Side: {{url}}"
+    "page": "Side: {{url}}",
+    "typeHelpfulness": "Nytte",
+    "typeProgramme": "Tilbakemelding om programmet",
+    "typeTool": "Tilbakemelding om verktøy",
+    "typeNote": "Forbedringsforslag",
+    "typeMoment": "Tilbakemelding om Øyeblikk",
+    "typeCheckin": "Tilbakemelding om innsjekking",
+    "typeFocus": "Tilbakemelding om handlinger",
+    "typeWeekly": "Ukentlig tilbakemelding"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Prøv igjen",
@@ -567,7 +582,7 @@
     "unknown": "Ukjent",
     "changesPending_one": "{{count}} endring venter",
     "changesPending_other": "{{count}} endringer venter",
-    "live": "Live · {{label}}",
+    "live": "Direkte · {{label}}",
     "pending": "Venter · {{label}}",
     "rejectionReasonPlaceholder": "Valgfri grunn hvis avslått (deles med terapeuten)…",
     "approve": "Godkjenn",
@@ -1099,7 +1114,46 @@
     "intake": "Klientinntak-pipeline",
     "nav": {
       "profileChanges": "Profilendringer",
-      "supportTickets": "Support-saker"
-    }
+      "supportTickets": "Support-saker",
+      "today": "I dag",
+      "overview": "Oversikt",
+      "growth": "Vekst",
+      "funnel": "Registreringstrakt",
+      "whoUses": "Hvem bruker appen",
+      "people": "Personer",
+      "users": "Brukere",
+      "applications": "Søknader",
+      "verifications": "Verifiseringer",
+      "pilot": "Pilottilgang",
+      "waitlist": "Venteliste",
+      "earlyAccess": "Tidlig tilgang",
+      "safety": "Sikkerhet og støtte",
+      "riskFlags": "Risikoflagg",
+      "feedback": "Tilbakemeldinger",
+      "errors": "Feil",
+      "moderators": "Moderatorer",
+      "content": "Innhold",
+      "circles": "Sirkler",
+      "tracks": "Løp",
+      "agendas": "Møteplaner",
+      "listings": "Oppføringer",
+      "system": "System",
+      "featureSwitches": "Funksjonsbrytere",
+      "access": "Tilgang og invitasjoner",
+      "settings": "Innhold og innstillinger"
+    },
+    "menuLabel": "Admindeler",
+    "todayTitle": "I dag",
+    "needsYou": "Venter på deg",
+    "comingBack": "Kommer folk tilbake?",
+    "needs": {
+      "applications": "Søknader til vurdering",
+      "verification": "Lisenser som skal verifiseres",
+      "supportTickets": "Åpne support-saker",
+      "flags": "Åpne risikoflagg",
+      "errors": "Nye feil i dag",
+      "feedback": "Tilbakemeldinger denne uken"
+    },
+    "allTime": "Totaler for hele perioden"
   }
 }

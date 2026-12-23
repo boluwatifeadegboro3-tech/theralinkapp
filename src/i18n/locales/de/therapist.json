@@ -86,7 +86,18 @@
     "sortRiskSeverity": "Risikoschwere",
     "sortName": "Name (A–Z)",
     "filterLowEngagement": "Geringes Engagement",
-    "lastCheckInAgo": "Eingecheckt {{time}}"
+    "lastCheckInAgo": "Eingecheckt {{time}}",
+    "moreActionsAria": "Weitere Aktionen",
+    "clearSearchAria": "Suche leeren",
+    "filterNeedsAttention": "Braucht Aufmerksamkeit",
+    "needsAttention": "braucht Aufmerksamkeit",
+    "activeAgoLine": "Aktiv {{time}}",
+    "connectedOn": "Verbunden am {{date}}",
+    "connected": "Verbunden",
+    "activeAgo": "aktiv {{time}}",
+    "openClientAria": "{{name}} öffnen",
+    "openWorkspace": "Arbeitsbereich öffnen",
+    "filterQuiet": "Still"
   },
   "clientDetail": {
     "openWorkspace": "Arbeitsbereich",
@@ -130,7 +141,7 @@
       "modulesDone": "Abgeschlossene Module",
       "pendingTasks": "Ausstehende Aufgaben"
     },
-    "externalBanner": "Dies ist ein externer Klient, der nicht bei Theralink registriert ist. Sitzungsnotizen, Aufgaben und Terminplanung sind vollständig verfügbar. Check-in-Daten, Stimmungsverfolgung und In-App-Nachrichten erfordern ein Theralink-Konto.",
+    "externalBanner": "Dies ist ein externer Klient, der nicht bei Theralink registriert ist. Sitzungsnotizen, Aufgaben und Terminplanung sind vollständig verfügbar. Check-in-Daten, Wohlbefindensaktivität und Nachrichten in der App erfordern ein Theralink-Konto.",
     "tabs": {
       "overview": "Übersicht",
       "assessments": "Assessments",
@@ -138,7 +149,8 @@
       "checkins": "Check-ins",
       "assignments": "Aufgaben",
       "notes": "Sitzungsnotizen",
-      "progress": "Fortschritt"
+      "progress": "Fortschritt",
+      "beforeSession": "Vor der nächsten Sitzung"
     },
     "theraNoticed": "Thera hat bemerkt",
     "theraNoticedDesc": "Aktuelle Muster aus der Aktivität dieses Klienten.",
@@ -190,13 +202,30 @@
         "medications": "Aktuelle Medikamente",
         "safety": "Sicherheitsaspekte",
         "goals": "Therapieziele"
-      }
+      },
+      "age": "Alter",
+      "notAnswered": "Nicht beantwortet"
     },
     "flagConcern": "Anliegen melden",
     "notesAndPlan": "Arbeitsbereich",
     "panel": {
-      "assignExercise": "Übung zuweisen"
-    }
+      "assignExercise": "Übung zuweisen",
+      "more": "Mehr",
+      "nextSession": "Nächste Sitzung",
+      "copingPlan": "Bewältigungsplan",
+      "exercisesDone": "{{done}} von {{total}} erledigt",
+      "lastCheckIn": "Letzter Check-in {{ago}}",
+      "noSession": "Nichts gebucht",
+      "exercises": "Übungen",
+      "noExercises": "Noch keine gesendet",
+      "exercisesDue": "{{done}} von {{total}} erledigt · nächste fällig {{day}}",
+      "copingWritten": "Geschrieben",
+      "copingNotYet": "Noch nicht geschrieben",
+      "openWorkspace": "Ganzen Arbeitsbereich öffnen",
+      "workspaceHint": "Aufnahmeformular, Notizen, Check-ins und Zahlungen finden Sie im Arbeitsbereich."
+    },
+    "flagsMissing": "Sicherheitsmarkierungen konnten nicht geladen werden. Lesen Sie das nicht als Entwarnung.",
+    "detailsMissing": "Einige Daten dieses Klienten konnten nicht geladen werden, möglicherweise auch Sicherheitsmarkierungen. Lesen Sie diese Seite nicht als Entwarnung."
   },
   "invite": {
     "title": "Klienten einladen",
@@ -249,7 +278,7 @@
     "deselectAll": "Alle abwählen",
     "noActiveClients": "Keine aktiven Klienten.",
     "clientFallback": "Klient",
-    "assignmentType": "Aufgabentyp",
+    "assignmentType": "Was geteilt werden soll",
     "selectTypePlaceholder": "Typ auswählen",
     "typeTrack": "Kurs",
     "typeModule": "Modul",
@@ -265,10 +294,37 @@
     "titleLabel": "Titel",
     "titlePlaceholder": "Aufgabentitel",
     "instructionsLabel": "Anweisungen (optional)",
-    "instructionsPlaceholder": "Fügen Sie spezifische Anweisungen für Ihren Klienten hinzu...",
+    "instructionsPlaceholder": "Alles, was die Person wissen oder tun soll",
     "dueDateOptional": "Fälligkeitsdatum (optional)",
     "cancel": "Abbrechen",
-    "creating": "Wird erstellt…"
+    "creating": "Wird erstellt…",
+    "previewDue": "Fällig am {{date}}",
+    "edit": "Bearbeiten",
+    "send": "Senden",
+    "shareTitleNone": "Etwas teilen",
+    "shareTitleNamed": "Mit {{names}} teilen",
+    "shareDescription": "Eine Übung, ein Text, ein Link oder etwas in Ihren eigenen Worten. Die Benachrichtigung geht sofort raus, und vor dem Fälligkeitsdatum wird erinnert.",
+    "reviewIntroNamed": "Das wird {{names}} sehen. Nichts wird gesendet, bis Sie auf „Senden“ tippen.",
+    "previewFrom": "Von Ihrem Therapeuten",
+    "previewRead": "Der Text · {{minutes}} Min.",
+    "openToCheck": "Öffnen Sie es, um genau zu sehen, was zu tun ist",
+    "previewRecipients": "Wird gesendet an",
+    "whoGetsIt": "Wer es bekommt",
+    "typeTool": "Übung aus dem Toolkit",
+    "typeMoment": "Moment für jetzt gerade",
+    "typeAssessment": "Fragebogen zum Kurzcheck",
+    "typeLibraryGuide": "Text aus der Bibliothek",
+    "typeExternalLink": "Externer Link (Video, Artikel, Podcast)",
+    "chooseTool": "Übung wählen",
+    "chooseItemPlaceholder": "Eines auswählen",
+    "chooseItem": "Wählen Sie, was Sie zuweisen",
+    "linkLabel": "Weblink",
+    "linkOptionalLabel": "Weblink hinzufügen (optional)",
+    "linkInvalid": "Geben Sie eine vollständige Webadresse ein, z. B. https://example.com",
+    "dueReminderHint": "Mit Fälligkeitsdatum bekommt Ihr Klient am Vortag eine Erinnerung.",
+    "preview": "Vorschau",
+    "sentToNames": "An {{names}} gesendet",
+    "sentWhere": "Es erscheint im Versorgungsplan."
   },
   "sessionNotes": {
     "title": "Sitzungsnotizen",
@@ -329,8 +385,46 @@
     "customThemePlaceholder": "Eigenes Thema hinzufügen…",
     "noDetailsRecorded": "Keine Details erfasst.",
     "crisisFlagPrompt": {
-      "flagConcern": "Anliegen melden"
-    }
+      "flagConcern": "Anliegen melden",
+      "title": "Auch ein Anliegen zu diesem Klienten markieren?",
+      "description": "Diese Notiz zu {{name}} ist als Krisensitzung gekennzeichnet. Sie können zusätzlich eine Risikomarkierung setzen, damit sie zusammen mit den anderen Risikowarnungen dieser Person geprüft wird, oder die Notiz einfach so gekennzeichnet speichern.",
+      "notNow": "Nur Notiz speichern"
+    },
+    "typeShort": "Art",
+    "addCustomThemeAria": "Eigenes Thema hinzufügen",
+    "addActionItemAria": "Aufgabe hinzufügen",
+    "noteCount_one": "{{count}} Notiz",
+    "noteCount_other": "{{count}} Notizen",
+    "itemsCount_one": "{{count}} hinzugefügt",
+    "itemsCount_other": "{{count}} hinzugefügt",
+    "todayLead": "Heutige",
+    "soap": {
+      "s": "Gesagtes",
+      "sHint": "Eigene Worte, wie sich die Woche anfühlte…",
+      "o": "Ihre Beobachtungen",
+      "oHint": "Auftreten, Affekt, Mitarbeit…",
+      "a": "Ihre Einschätzung",
+      "aHint": "Fortschritt, Risiko, Fallverständnis…",
+      "p": "Plan",
+      "pHint": "Nächste Schritte, Interventionen…",
+      "aShort": "Einschätzung"
+    },
+    "todayTail": "Notiz",
+    "drafting": "Wird entworfen…",
+    "redraft": "Mit KI neu entwerfen",
+    "draftWithAi": "Mit KI entwerfen",
+    "draftHint": "Entworfen aus Check-ins und Zielen. Vor dem Speichern bearbeiten.",
+    "dateShort": "Datum",
+    "freeText": "Freitext",
+    "themesShort": "Themen",
+    "addShort": "+ Hinzufügen",
+    "practiceFor": "Übung für {{name}}",
+    "removeItemAria": "{{item}} entfernen",
+    "focusNextTime": "Fokus fürs nächste Mal",
+    "saveNote": "Notiz speichern",
+    "pastLead": "Frühere",
+    "pastTail": "Notizen",
+    "practiceHeading": "Übung für den Klienten"
   },
   "sessionPrep": {
     "title": "KI-Sitzungsvorbereitung",
@@ -368,7 +462,12 @@
       "areasOfConcern": "Bereiche mit Bedenken",
       "notes": "Notizen",
       "generalSummary": "Allgemeine Zusammenfassung"
-    }
+    },
+    "kicker": "KI-Briefing · letzte 7 Tage",
+    "descriptionShort": "Kurz lesen vor dem Treffen.",
+    "titleBeforeSession": "Vor der Sitzung",
+    "generateBtnPrepare": "Briefing vorbereiten",
+    "sourceNote": "Mit KI aus dem geschrieben, was Ihr Klient geteilt hat und was Sie festgehalten haben. Sie stellt nie Diagnosen; gleichen Sie es mit Ihren eigenen Notizen ab."
   },
   "insights": {
     "title": "Klienten-Einblicke",
@@ -385,7 +484,7 @@
     "commonTags": "Häufigste emotionale Tags",
     "recurringFeelings": "Wiederkehrende Gefühle, die von diesem Klienten protokolliert wurden",
     "recentCheckIns": "Kürzliche Check-ins",
-    "noCheckInData": "Noch keine Check-in-Daten verfügbar.",
+    "noCheckInData": "Noch keine Check-ins",
     "mood": "Stimmung",
     "stress": "Stress",
     "generateReport": "Monatsbericht",
@@ -419,7 +518,14 @@
       "sessions": "Videositzungen",
       "availability": "Verfügbarkeit",
       "prep": "Sitzungsvorbereitung",
-      "activity": "Aktivität"
+      "activity": "Aktivität",
+      "nextSession": "Nächste Sitzung",
+      "sharedShort": "Geteilt",
+      "notesShort": "Notizen",
+      "nextShort": "Weiter",
+      "planShort": "Plan",
+      "payments": "Zahlungen",
+      "payShort": "Zahlen"
     },
     "goals": {
       "title": "Behandlungsziele",
@@ -429,7 +535,7 @@
       "done": "Fertig"
     },
     "milestones": {
-      "title": "Therapiemeilensteine",
+      "title": "Meilensteine",
       "placeholder": "Einen erreichten Meilenstein aufzeichnen...",
       "noMilestones": "Noch keine Meilensteine aufgezeichnet.",
       "delete": "Meilenstein löschen"
@@ -439,7 +545,10 @@
       "description": "Private Notizen zu Mustern, Verhaltensweisen und Fortschrittsbeobachtungen. Nicht mit dem Klienten geteilt.",
       "placeholder": "Hier Ihre privaten klinischen Beobachtungen aufzeichnen...",
       "save": "Beobachtungen speichern",
-      "saved": "Beobachtungen gespeichert."
+      "saved": "Beobachtungen gespeichert.",
+      "titlePrivate": "Private Notizen",
+      "descriptionShort": "Nur Sie können diese sehen.",
+      "saveShort": "Notizen speichern"
     },
     "sessions": {
       "title": "Sitzungen für {{name}}",
@@ -466,12 +575,45 @@
       "stress": "Stress {{n}}",
       "sleep": "Schlaf {{n}}/5",
       "energy": "Energie {{n}}/5",
-      "noCheckIns": "Bisher keine Check-ins geteilt."
+      "noCheckIns": "Bisher keine Check-ins geteilt.",
+      "title": "Klinischer Kontext",
+      "description": "Aktuelle Check-ins, Bewertungstrend und Verlauf der Risikomarkierungen für {{name}}, nur lesbar.",
+      "riskFlags": "Verlauf der Risikomarkierungen",
+      "openFlag": "Offen",
+      "resolvedFlag": "Erledigt",
+      "loading": "Klinischer Kontext wird geladen…",
+      "pastFlags": "Frühere Sicherheitsmarkierungen",
+      "kicker": "Seit der letzten Sitzung · nur lesen",
+      "safetyTitle": "Sicherheitsmarkierungen",
+      "aboutTitle": "Über {{name}}"
     },
     "flagConcern": "Anliegen melden",
     "sections": {
-      "copingPlanHint": "Für schwierigere Momente"
-    }
+      "copingPlanHint": "Für schwierigere Momente",
+      "copingPlan": "Bewältigungsplan",
+      "youShared": "Von Ihnen geteilt",
+      "paymentsFrom": "Zahlungen von {{name}}"
+    },
+    "message": "Nachricht",
+    "newCount": "{{count}} neu",
+    "intake": {
+      "title": "Über {{name}}",
+      "none": "Noch kein Aufnahmeformular",
+      "notAnswered": "Nicht beantwortet"
+    },
+    "bookAnother": "Weitere Sitzung buchen",
+    "joinNow": "Video beitreten",
+    "book": "Buchen",
+    "shareSomething": "Etwas teilen",
+    "nextSessionLine": "Nächste Sitzung {{when}}",
+    "thisPerson": "dieser Person",
+    "breadcrumbAria": "Brotkrumennavigation",
+    "privateLine": "Nur für Sie sichtbar",
+    "suggestResource": "Material vorschlagen",
+    "sinceLine": "Seit {{month}}",
+    "noSessionLine": "Keine Sitzung gebucht",
+    "share": "Teilen",
+    "sectionsAria": "Bereiche des Arbeitsbereichs"
   },
   "availability": {
     "title": "Wöchentliche Verfügbarkeit",
@@ -517,7 +659,7 @@
   "moderation": {
     "loading": "Moderationsaufgaben werden geladen…",
     "noAssignmentsTitle": "Keine Zirkelzuweisungen",
-    "noAssignmentsDesc": "Ihnen wurden noch keine Peer-Support-Zirkel zur Moderation zugewiesen. Kontaktieren Sie den Administrator, wenn Sie Interesse an einer bezahlten Moderatorentätigkeit haben.",
+    "noAssignmentsDesc": "Ihnen wurden noch keine Peer-Support-Kreise zur Moderation zugewiesen. Kontaktieren Sie <1>den Admin</1>, wenn Sie Interesse an einer bezahlten Moderatorentätigkeit haben.",
     "myCircles": "Meine Zirkel",
     "myCirclesDesc": "Peer-Support-Zirkel, deren Moderation Ihnen zugewiesen ist.",
     "unknownCircle": "Unbekannter Zirkel",
@@ -576,7 +718,8 @@
     "reportedBy": "Gemeldet von {{name}}",
     "sessionsLower": "Sitzungen",
     "viewMembers": "Mitglieder",
-    "viewReports": "Meldungen"
+    "viewReports": "Meldungen",
+    "submitNoteAria": "Notiz absenden"
   },
   "engagement": {
     "title": "Engagement-Score",
@@ -627,7 +770,8 @@
     "acceptErrorAlreadyHandled": "Auf diesen Vorschlag wurde bereits reagiert.",
     "acceptErrorExpired": "Dieser Vorschlag ist abgelaufen. Bitte deinen Therapeuten, einen neuen Termin zu senden.",
     "acceptErrorNotFound": "Dieser Vorschlag existiert nicht mehr.",
-    "alreadyHandled": "Dieser Vorschlag wurde bereits bearbeitet — wird aktualisiert."
+    "alreadyHandled": "Dieser Vorschlag wurde bereits bearbeitet — wird aktualisiert.",
+    "cancellationPolicy": "Kostenlose Absage bis 24 Stunden vorher. Spätere Absagen oder verpasste Sitzungen werden nicht erstattet. Wenn Ihr Therapeut absagt, erhalten Sie den vollen Betrag zurück."
   },
   "verification": {
     "title": "Verifizierungsstatus",
@@ -724,7 +868,15 @@
     "footerDisclaimer": "Theralink bietet keine Krisenhilfe oder Notfallintervention. Die oben aufgeführten Verzeichnisse haben ihre eigenen Verifizierungsstandards. Wir übernehmen keine Haftung für Therapeuten, die über externe Verzeichnisse gefunden werden.",
     "requiredField": "Erforderlich",
     "enterValidEmail": "Gib eine gültige E-Mail-Adresse ein",
-    "back": "Zurück"
+    "back": "Zurück",
+    "titlePlain": "Therapeuten finden",
+    "tryAgain": "Erneut versuchen",
+    "getHelpNow": "Jetzt Hilfe holen",
+    "subtitlePlain": "Sie müssen das nicht allein schaffen.",
+    "haveCode": "Haben Sie einen Code von Ihrem Therapeuten?",
+    "listCouldNotLoad": "Die Liste konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut, oder nutzen Sie die Verzeichnisse unten.",
+    "inCrisisShort": "Gerade in einer Krise?",
+    "footerShort": "Verzeichnisse prüfen ihre eigenen Mitglieder. Theralink ist kein Krisendienst."
   },
   "dashboard": {
     "greeting": {
@@ -775,7 +927,17 @@
       "expired": "Abgelaufen",
       "cancelled": "Storniert"
     },
-    "back": "Zurück"
+    "back": "Zurück",
+    "kicker": "Ihr Therapeut",
+    "title": "Einladungen",
+    "sentTo": "An {{email}} gesendet",
+    "waiting": "Wartet auf Sie",
+    "earlier": "Früher",
+    "sentShort": "Gesendet {{time}}",
+    "openFor_one": "Noch {{count}} Tag offen",
+    "openFor_other": "Noch {{count}} Tage offen",
+    "reviewInvitation": "Einladung ansehen",
+    "privacyNote": "Nichts wird geteilt, bis Sie annehmen. Frühere Einträge bleiben privat."
   },
   "invitationPage": {
     "pageTitle": "Therapeuten-Einladung · Theralink",
@@ -794,8 +956,8 @@
     "alreadyDeclinedBody": "Wenn Sie Ihre Meinung geändert haben, bitten Sie <1>{{name}}</1>, eine neue zu senden.",
     "cancelledTitle": "Diese Einladung wurde storniert",
     "cancelledBody": "Der Therapeut hat die Einladung storniert, bevor sie angenommen wurde.",
-    "signInPrompt": "Melden Sie sich an oder erstellen Sie ein kostenloses Theralink-Konto mit <1>{{email}}</1>, um anzunehmen.",
-    "signInPromptNoEmail": "Melden Sie sich an oder erstellen Sie ein kostenloses Theralink-Konto, um anzunehmen.",
+    "signInPrompt": "Neu bei Theralink? Erstellen Sie Ihr kostenloses Konto mit <1>{{email}}</1>. Sie beantworten ein paar kurze Fragen und sind verbunden, sobald Ihr Konto erstellt ist. Schon registriert? Melden Sie sich mit dieser Adresse an und nehmen Sie an.",
+    "signInPromptNoEmail": "Erstellen Sie Ihr kostenloses Konto oder melden Sie sich an, dann prüfen und akzeptieren Sie diese Einladung.",
     "createAccountOrSignIn": "Konto erstellen oder anmelden",
     "senderViewSentTo": "Dies ist die Einladung, die Sie gesendet haben an",
     "senderViewAwaiting": "Wartet auf Antwort",
@@ -829,7 +991,11 @@
     "errorUnauthenticated": "Bitte melden Sie sich an, um diese Einladung anzunehmen.",
     "connectedToastTitle": "Verbunden",
     "connectedToastDescription": "Sie sind jetzt mit Ihrem Therapeuten verbunden.",
-    "yourTherapistLower": "Ihrem Therapeuten"
+    "yourTherapistLower": "Ihrem Therapeuten",
+    "back": "Zurück",
+    "signIn": "Anmelden",
+    "openDashboard": "Theralink öffnen",
+    "signUp": "Registrieren"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "Ein Klient",
@@ -846,7 +1012,7 @@
     "notNow": "Jetzt nicht",
     "connectedToastTitle": "Verbunden",
     "connectedToastDescription": "Die Person erscheint jetzt in Ihrer Klientenliste.",
-    "errorNotVerifiedTherapist": "Ihr Konto ist noch kein genehmigtes Therapeutenkonto. Sobald Ihre Bewerbung genehmigt ist, können Sie diese Einladung annehmen.",
+    "errorNotVerifiedTherapist": "Wir haben diese Einladung für Sie gespeichert. Sobald Ihre Bewerbung als Therapeut genehmigt ist, werden Sie automatisch mit diesem Klienten verbunden.",
     "errorNotFound": "Wir konnten diese Einladung nicht finden. Bitten Sie Ihren Klienten, eine neue zu senden.",
     "errorGeneric": "Diese Einladung ist nicht mehr aktiv. Bitten Sie Ihren Klienten, eine neue zu senden."
   },
@@ -859,11 +1025,20 @@
     "emailPlaceholder": "klient@beispiel.de",
     "emailHint": "Erforderlich. so erreichen wir ihn.",
     "noteLabel": "Eine kurze Notiz (optional)",
-    "notePlaceholder": "Ein kurzer Satz, den er in der Einladung sieht.",
+    "notePlaceholder": "Eine kurze Notiz, die die Person privat in Theralink sieht.",
     "shareLinkLabel": "Oder teilen Sie Ihren Einladungslink",
     "cancel": "Abbrechen",
     "sending": "Wird gesendet…",
-    "sendInvitation": "Einladung senden"
+    "sendInvitation": "Einladung senden",
+    "nameShort": "Name",
+    "emailShort": "E-Mail",
+    "titleEmail": "Per E-Mail einladen",
+    "descriptionShort": "Die Person bekommt eine private Einladung von Ihnen.",
+    "limitShort": "Ihr Tarif ist ausgeschöpft.",
+    "upgrade": "Upgraden",
+    "noteShort": "Notiz",
+    "addNote": "Kurze Notiz hinzufügen",
+    "freeLine": "Das Verbinden ist für Klienten kostenlos. Sitzungen werden separat bezahlt."
   },
   "betweenSessionActivity": {
     "statAssigned": "Zugewiesen",
@@ -873,11 +1048,18 @@
     "heading": "Aktivität zwischen den Sitzungen",
     "subheading": "Verfolgen Sie Reflexionen, Aufgaben und Engagement über Ihre gesamte Klientenliste.",
     "recentAssignments": "Letzte Aufgaben",
-    "noAssignments": "Noch keine Aufgaben.",
+    "noAssignments": "Noch nichts geteilt.",
     "clientFallback": "Klient",
     "status": {
-      "done": "Erledigt"
-    }
+      "done": "Erledigt",
+      "overdue": "Überfällig",
+      "started": "Begonnen",
+      "notStarted": "Nicht begonnen"
+    },
+    "review": "Prüfung",
+    "historyTitle": "Verlauf von allem, was Sie gesendet haben",
+    "sentOn": "Gesendet am {{date}}",
+    "reviewAria": "Gesendetes ansehen: {{title}}"
   },
   "boundariesCard": {
     "heading": "Grenzen & Modell zwischen den Sitzungen",
@@ -934,14 +1116,39 @@
       "from": "Von",
       "to": "Bis",
       "timezoneNote": "Basierend auf Ihrer Zeitzone ({{timezone}})."
-    }
+    },
+    "short": {
+      "weekly": "Wöchentlich",
+      "reflectionOnly": "Nur Reflexion",
+      "reflectionOnlyDesc": "Ich sehe nur an, was in unseren Sitzungen aufkommt.",
+      "reviewsSummaries": "Zusammenfassungen vor Terminen",
+      "reviewsSummariesDesc": "Ich lese vor jeder Sitzung das Briefing, nicht jeden Eintrag.",
+      "occasional": "Gelegentliche Blicke",
+      "occasionalDesc": "Ich schaue mir vielleicht zwischen den Sitzungen geteilte Einträge an.",
+      "perClient": "Je Klient entscheiden",
+      "perClientDesc": "Ich vereinbare das mit jedem Klienten.",
+      "beforeAppointments": "Vor Terminen",
+      "onDemand": "Wenn ich möchte",
+      "never": "Nie"
+    },
+    "saveChanges": "Änderungen speichern",
+    "sections": {
+      "messages": "Nachrichten von Klienten",
+      "model": "Wie Sie zwischen den Sitzungen arbeiten",
+      "cadence": "Wie oft Sie nachsehen",
+      "preview": "Was Ihre Klienten sehen"
+    },
+    "previewKicker": "In Ihrem Profil und im Chat",
+    "previewQuiet": "Nachrichten pausieren von {{from}} bis {{to}}.",
+    "previewHelp": "Im Notfall „Jetzt Hilfe holen“ nutzen."
   },
   "caseloadHealth": {
     "heading": "Zustand der Klientenliste",
     "active": "Aktiv",
     "improving": "Verbessert sich",
     "atRisk": "Gefährdet",
-    "disengaged": "Nicht engagiert"
+    "disengaged": "Nicht engagiert",
+    "viewDisengagedAria": "{{count}} inaktive Klienten ansehen"
   },
   "clientNudgeCard": {
     "title": "Eine Erinnerung senden",
@@ -1006,7 +1213,9 @@
     "theirNote": "Notiz der Person",
     "decline": "Ablehnen",
     "accept": "Annehmen",
-    "statusLabel": "Status: {{status}}"
+    "statusLabel": "Status: {{status}}",
+    "nameLabel": "Name",
+    "countryLabel": "Land"
   },
   "clientTimeline": {
     "title": "Klienten-Zeitleiste",
@@ -1030,7 +1239,12 @@
     "showLess": "Weniger anzeigen",
     "chatAria": "Chat mit {{name}}",
     "tagLowEngagement": "Geringes Engagement",
-    "noCheckInsYet": "Noch keine Check-in-Daten verfügbar."
+    "noCheckInsYet": "Noch keine Check-in-Daten verfügbar.",
+    "tagSafety": "Sicherheitsmarkierung",
+    "headingShort1": "Braucht",
+    "headingShort2": "Aufmerksamkeit",
+    "lastActiveLine": "Zuletzt aktiv {{time}}",
+    "openAria": "{{name}} öffnen"
   },
   "credentialReverificationBanner": {
     "title": "Qualifikationen werden erneut überprüft",
@@ -1084,7 +1298,7 @@
   },
   "perClientMessagingToggle": {
     "title": "Nachrichten zwischen den Sitzungen erlauben",
-    "description": "Überschreibt Ihre globale Einstellung nur für diesen Klienten. Krisenwarnungen kommen weiterhin durch.",
+    "description": "Ersetzt Ihre übliche Einstellung nur für diese Person. Krisenwarnungen kommen trotzdem durch.",
     "updateError": "Konnte nicht aktualisiert werden",
     "disabledTitle": "Nachrichten für diesen Klienten deaktiviert",
     "disabledDesc": "Dieser Klient sieht einen Hinweis, dass Sie nur innerhalb der Sitzungen kommunizieren.",
@@ -1135,7 +1349,16 @@
       "Do",
       "Fr",
       "Sa"
-    ]
+    ],
+    "dayOfWeekAria": "Wochentag",
+    "startTimeAria": "Startzeit",
+    "endTimeAria": "Endzeit",
+    "suppressShort": "Alle Benachrichtigungen pausieren",
+    "suppressDescShort": "Kein Push, keine E-Mail. Signale erscheinen, wenn Sie Theralink öffnen.",
+    "safetyShort": "Sicherheitsmarkierungen erreichen mich immer",
+    "safetyDescShort": "Empfohlen.",
+    "addWindow": "Zeitfenster für Verfügbarkeit hinzufügen",
+    "savesInstantly": "Diese werden sofort gespeichert."
   },
   "riskFlagClientCard": {
     "clientFallback": "Klient",
@@ -1207,7 +1430,24 @@
     "cancelSession": "Sitzung stornieren",
     "message": "Nachricht",
     "copyLink": "Link kopieren",
-    "cancelProposal": "Vorschlag stornieren"
+    "cancelProposal": "Vorschlag stornieren",
+    "peopleTab": "Personen",
+    "age": "Alter",
+    "waitingForYou": "Wartet auf Sie",
+    "sessionsTab": "Sitzungen",
+    "new": "Neu",
+    "freeIntro": "Kostenloses Erstgespräch",
+    "declinedRefunded": "Ihr Klient hat den vollen Betrag zurückerstattet bekommen.",
+    "timeTakenDesc": "Ihr Klient hat den vollen Betrag zurückerstattet bekommen.",
+    "declinedRefundFailed": "Die Erstattung ist nicht durchgegangen. Erstatten Sie den Betrag unter „Abrechnung“, „Zahlungen“.",
+    "timeTakenTitle": "Diese Zeit ist nicht mehr frei",
+    "youInvited": "Sie haben eingeladen",
+    "youOffered": "Von Ihnen angebotene Zeiten",
+    "sentAgo": "Gesendet {{when}}",
+    "wantsToWork": "Möchte mit Ihnen arbeiten",
+    "statusWaiting": "Wartet",
+    "lookingFor": "Sucht Hilfe bei",
+    "readIntake": "Aufnahmeformular lesen"
   },
   "sessionSnapshotStrip": {
     "avgMood": "Ø Stimmung",
@@ -1230,7 +1470,8 @@
     "paymentFailed": "Zahlung fehlgeschlagen. {{tier}} pausiert",
     "accessLimited": "Zugriff auf 3 von {{count}} Ihrer Klienten beschränkt. Alle Klientendaten sind sicher.",
     "updateBilling": "Abrechnung aktualisieren",
-    "upgrade": "Upgraden"
+    "upgrade": "Upgraden",
+    "usageAria": "Klientennutzung"
   },
   "suggestResourceDialog": {
     "eyebrow": "Persönlicher Vorschlag",
@@ -1318,7 +1559,7 @@
     "anonymous": "Anonym"
   },
   "therapistDiscoveryPanel": {
-    "searchPlaceholder": "Nach Name, Thema, Therapieart oder Sprache suchen…",
+    "searchPlaceholder": "Nach Name oder Anliegen suchen",
     "searchAriaLabel": "Therapeuten suchen",
     "locationAriaLabel": "Standort",
     "anywhereWorldwide": "Überall weltweit",
@@ -1344,7 +1585,10 @@
       "relationships": "Beziehungen",
       "grief": "Trauer",
       "stressBurnout": "Stress & Burnout"
-    }
+    },
+    "onlineChip": "Online",
+    "where": "Wo",
+    "noMatchesShort": "Noch niemand nimmt neue Klienten an. Versuchen Sie die Verzeichnisse unten."
   },
   "therapistBottomNav": {
     "items": {
@@ -1372,7 +1616,14 @@
     "heading": "Fügen Sie Ihren ersten Klienten hinzu, um <1>Theralink</1> in Aktion zu sehen.",
     "subtitle": "Ihr Dashboard füllt sich in dem Moment, in dem ein Klient eincheckt. Ein Schritt.",
     "addFirstClient": "Ihren ersten Klienten hinzufügen",
-    "browseAnyway": "Konsole trotzdem durchsehen"
+    "browseAnyway": "Konsole trotzdem durchsehen",
+    "headingShort": "Fügen Sie Ihren ersten Klienten hinzu",
+    "subtitleShort": "Von dort an füllt sich Ihr Dashboard.",
+    "addClient": "Klient hinzufügen",
+    "exampleTitle": "Mit einem Beispielklienten üben",
+    "exampleHint": "Es wird keine E-Mail gesendet",
+    "addExample": "Beispielklienten hinzufügen",
+    "browseConsole": "Konsole erkunden"
   },
   "therapistFeatureGate": {
     "tiers": {
@@ -1387,12 +1638,13 @@
     "upgradeBody": "Sie sind im <strong>{{current}}</strong>-Plan. Upgraden Sie auf <strong>{{target}}</strong>, um diese Funktion freizuschalten."
   },
   "therapistInsightsView": {
-    "title": "Thera-Einblicke",
+    "title": "Einblicke",
     "subtitle": "Signale, die Thera über Ihre aktive Klientenliste hinweg bemerkt hat. Mit einem Antippen als private Notiz ablegen.",
     "filters": {
       "all": "Alle",
-      "high": "Hohe Priorität",
-      "unread": "Nicht bearbeitet"
+      "high": "Braucht Aufmerksamkeit",
+      "unread": "Nicht bearbeitet",
+      "well": "Läuft gut"
     },
     "loading": "Wird geladen…",
     "insightCount_one": "{{count}} Einblick",
@@ -1411,7 +1663,17 @@
     "dismissFailedTitle": "Konnte nicht verworfen werden",
     "filing": "Wird abgelegt…",
     "applyAsNote": "Als Notiz übernehmen",
-    "dismissAria": "Einblick verwerfen"
+    "dismissAria": "Einblick verwerfen",
+    "saved": "Gespeichert",
+    "retry": "Erneut versuchen",
+    "open": "Offen",
+    "sectionWell": "Läuft gut",
+    "loadFailed": "Einblicke konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "filterAria": "Anzeigen",
+    "sectionAttention": "Braucht Aufmerksamkeit",
+    "emptyShort": "Gerade fällt nichts auf.",
+    "openClientAria": "Klient {{name}} öffnen",
+    "saveAsNote": "Als Notiz speichern"
   },
   "therapistInviteLinkCard": {
     "loadFailedTitle": "Ihr Einladungslink konnte nicht geladen werden",
@@ -1433,7 +1695,12 @@
     "share": "Teilen",
     "generateNewLink": "Neuen Link erstellen",
     "toggleAria": "Einladungslink umschalten",
-    "cardTitle": "Ihr Klienten-Einladungslink"
+    "cardTitle": "Ihr Klienten-Einladungslink",
+    "copy": "Kopieren",
+    "bodyShort": "Wer ihn öffnet, verbindet sich mit Ihnen.",
+    "orCode": "Oder geben Sie einen Code weiter",
+    "shareLink": "Link teilen",
+    "makeNewLink": "Neuen Link erstellen"
   },
   "therapistLayout": {
     "clientDashboardAria": "Klienten-Dashboard öffnen",
@@ -1449,7 +1716,22 @@
     "defaultClientName": "Klient",
     "noMessagesYet": "Noch keine Nachrichten",
     "backAria": "Zurück zu den Gesprächen",
-    "selectConversation": "Wählen Sie ein Gespräch, um Nachrichten anzuzeigen."
+    "selectConversation": "Wählen Sie ein Gespräch, um Nachrichten anzuzeigen.",
+    "all": "Alle",
+    "unread": "Ungelesen",
+    "yesterday": "Gestern",
+    "filterLabel": "Anzeigen",
+    "waitingOnYou": "Wartet auf Sie · {{count}}",
+    "upToDate": "Alles beantwortet",
+    "waiting": "Wartet {{time}}",
+    "question": "Frage · {{time}}",
+    "you": "Sie:",
+    "sayHello": "Noch keine Nachrichten · Sagen Sie Hallo",
+    "searchLabel": "Klienten oder Nachrichten suchen",
+    "loadFailed": "Neue Nachrichten konnten nicht geladen werden. Vielleicht wartet jemand auf eine Antwort.",
+    "noMatches": "Keine passenden Unterhaltungen.",
+    "nextSession": "Nächste Sitzung {{when}}",
+    "workspace": "Arbeitsbereich"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1468,7 +1750,10 @@
     "emptyTitle": "Nichts Neues",
     "emptyDesc": "Klientensignale und Plattform-Updates erscheinen hier.",
     "markRead": "Als gelesen markieren",
-    "dismiss": "Verwerfen"
+    "dismiss": "Verwerfen",
+    "newCount": "{{count}} neu",
+    "caughtUpShort": "Alles gelesen",
+    "settings": "Einstellungen"
   },
   "therapistProfileView": {
     "title": "Berufliches Profil",
@@ -1631,12 +1916,43 @@
       "playful": "Verspielt"
     },
     "accepting": "Nimmt neue Klienten an",
-    "notAccepting": "Nimmt keine neuen Klienten an"
+    "notAccepting": "Nimmt keine neuen Klienten an",
+    "groups": {
+      "clientsSee": "Was Klienten sehen",
+      "sessions": "Sitzungen",
+      "account": "Konto"
+    },
+    "summaries": {
+      "availability": "Ihre wöchentlichen Sitzungszeiten",
+      "delete": "Profil und Konto entfernen"
+    },
+    "billingRow": "Abrechnung und Tarif",
+    "clientView": "Klientenansicht",
+    "strength": "Profilstärke",
+    "strengthHint": "Ergänzen Sie {{items}}, damit Klienten mit gutem Gefühl wählen können.",
+    "strengthDone": "Ihr Profil ist vollständig.",
+    "and": " und",
+    "missing": "Etwas fehlt",
+    "need": {
+      "photo": "ein Foto",
+      "bio": "eine kurze Vorstellung",
+      "clinical": "Ihre Arbeitsweise",
+      "fit": "Ihre Zielgruppe",
+      "fees": "Ihre Honorare",
+      "formats": "Ihre Sitzungsformate",
+      "credentials": "Ihre Ausbildung"
+    },
+    "billingSummary_one": "{{count}} aktiver Klient · Tarife, Rechnungen und Erstattungsbelege",
+    "billingSummary_other": "{{count}} aktive Klienten · Tarife, Rechnungen und Erstattungsbelege",
+    "yearsShort_one": "{{count}} Jahr",
+    "yearsShort_other": "{{count}} Jahre"
   },
   "therapistRequestsView": {
-    "title": "Anfragen, die eine Antwort brauchen",
+    "title": "Anfragen",
     "subtitle": "Ein Posteingang für jede Verbindungs- und Sitzungsanfrage — erhalten oder gesendet.",
-    "addClient": "Klient hinzufügen"
+    "addClient": "Klient hinzufügen",
+    "waitingCount": "{{count}} warten auf Sie",
+    "nothingWaiting": "Gerade wartet nichts"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1661,7 +1977,15 @@
     "markComplete": "Als abgeschlossen markieren",
     "completeAndAddNotes": "Abschließen & Notizen hinzufügen",
     "markNoShow": "Nicht erschienen",
-    "markedNoShowTitle": "Sitzung als nicht erschienen markiert"
+    "markedNoShowTitle": "Sitzung als nicht erschienen markiert",
+    "today": "Heute",
+    "tomorrow": "Morgen",
+    "yesterday": "Gestern",
+    "headerToday": "{{count}} heute · nächste {{when}}",
+    "headerNext": "Nächste {{when}}",
+    "headerNone": "Noch nichts gebucht",
+    "availability": "Verfügbarkeit",
+    "tabsLabel": "Welche Sitzungen"
   },
   "therapistSettingsView": {
     "title": "Einstellungen",
@@ -1677,7 +2001,8 @@
       "tour": "Produkttour",
       "support": "Hilfe und Support",
       "bug": "Fehler melden",
-      "danger": "Gefahrenzone"
+      "danger": "Gefahrenzone",
+      "integrationsLong": "Kalender und Zahlungen"
     },
     "availabilityDesc": "Legen Sie in Ihrem Profil die Zeiten fest, zu denen Sie für neue Sitzungen verfügbar sind.",
     "manageAvailabilityInProfile": "Verfügbarkeit im Profil verwalten",
@@ -1695,12 +2020,29 @@
     "saveFailedDesc": "Das Profil konnte nicht gespeichert werden.",
     "savedTitle": "Gespeichert",
     "savedDesc": "Profil erfolgreich aktualisiert.",
-    "deleteAccount": "Konto löschen"
+    "deleteAccount": "Konto löschen",
+    "subtitleShort": "Richten Sie die Konsole so ein, wie Sie arbeiten.",
+    "valueOn": "An",
+    "valueOff": "Aus",
+    "groups": {
+      "practice": "Ihre Praxis",
+      "app": "App",
+      "privacy": "Datenschutz und Sicherheit",
+      "help": "Hilfe"
+    },
+    "messagingIntro": "Wie Klienten Sie erreichen können und was sie erwarten dürfen.",
+    "allowMessagingShort": "Nachrichten zwischen den Sitzungen erlauben",
+    "allowMessagingDescShort": "Warnungen bei Krisensprache erreichen Sie immer. Dieser Schalter wird sofort gespeichert.",
+    "yourNotifications": "Ihre Benachrichtigungen"
   },
   "therapistSidebar": {
     "groups": {
       "main": "Hauptmenü",
-      "manage": "Verwalten"
+      "manage": "Verwalten",
+      "today": "Heute",
+      "insights": "Auswertungen",
+      "yourPractice": "Ihre Praxis",
+      "clientWork": "Klienten"
     },
     "items": {
       "dashboard": "Dashboard",
@@ -1748,7 +2090,24 @@
     "getStarted": "Loslegen",
     "pro": "Pro",
     "proDesc": "Keine Klientenlimits",
-    "bestValue": "Bestes Preis-Leistungs-Verhältnis"
+    "bestValue": "Bestes Preis-Leistungs-Verhältnis",
+    "yourPlan": "Ihr Plan",
+    "freeLimit": "Bis zu 3 Klienten",
+    "starterLimit": "Bis zu 10 Klienten",
+    "pilotUntil": "Kostenlos im Rahmen des Theralink-Pilotprojekts bis {{date}}. Es wird nichts abgebucht.",
+    "perMonth": "/Mon.",
+    "perYear": "/Jahr",
+    "clientsUnlimited": "{{current}} Klienten · kein Limit",
+    "clientsOf": "{{current}} von {{limit}} Klienten",
+    "nearLimitShort": "Sie sind nah an Ihrem Klientenlimit.",
+    "billingPeriod": "Abrechnungszeitraum",
+    "annualSave": "Jährlich · 30 % sparen",
+    "comparePlans": "Tarife vergleichen",
+    "bestValueShort": "Bester Preis",
+    "current": "Aktuell",
+    "chooseAria": "{{plan}} wählen",
+    "choose": "Wählen",
+    "everyPlan": "Jeder Tarif enthält das volle Dashboard, Werkzeuge, Verlaufsverfolgung und KI-Sitzungsvorbereitung. Mit Pro können Sie außerdem am bezahlten Moderatorenprogramm teilnehmen."
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "Klientenlimit erreicht",
@@ -1782,8 +2141,8 @@
       "afternoon": "Guten Tag",
       "evening": "Guten Abend"
     },
-    "demoBanner": "Sie erkunden mit ein paar Beispielklienten.",
-    "removeDemoClients": "Demo-Klienten entfernen",
+    "demoBanner": "Sie haben einen Beispielklienten. Er ist erfunden und erhält nie E-Mails.",
+    "removeDemoClients": "Beispielklienten entfernen",
     "removingDemoClients": "Wird entfernt…",
     "requestWaiting_one": "{{count}} Klientenanfrage wartet auf Ihre Antwort",
     "requestWaiting_other": "{{count}} Klientenanfragen warten auf Ihre Antwort",
@@ -1846,7 +2205,36 @@
     "stressLabel": "Stress",
     "searchClientsPlaceholder": "Klienten suchen…",
     "noClientsFound": "Keine Klienten gefunden.",
-    "selectClientAria": "Klienten auswählen"
+    "selectClientAria": "Klienten auswählen",
+    "unreadSr": "ungelesen",
+    "review": "Prüfung",
+    "clientView": "Klientenansicht",
+    "quick.clients": "Klienten",
+    "readBrief": "Briefing lesen",
+    "joinVideo": "Video beitreten",
+    "quick.messages": "Nachrichten",
+    "quick.book": "Buchen",
+    "todayWord": "Heutige",
+    "sessionsWord": "Sitzungen",
+    "allSessions": "Alle Sitzungen",
+    "nextSessionLine": "Als Nächstes: {{when}} mit {{name}}",
+    "bookSession": "Sitzung buchen",
+    "videoCheckIns": "Video · {{count}} Check-ins",
+    "joinOpensShort": "Beitritt ab 10 Minuten vor Beginn möglich.",
+    "quickNoteShort": "Kurznotiz",
+    "newRequests_one": "{{count}} neue Anfrage wartet auf Sie",
+    "newRequests_other": "{{count}} neue Anfragen warten auf Sie",
+    "bookAddClient": "Klient hinzufügen",
+    "exampleTitle": "Mit einem Beispielklienten üben",
+    "addExample": "Beispielklienten hinzufügen",
+    "quick": {
+      "workspace": "Arbeitsbereich"
+    },
+    "exampleHint": "Sehen Sie Einladungen, Ihre Liste und eine Klientenseite. Es wird keine E-Mail gesendet.",
+    "nothingToday": "Heute nichts gebucht",
+    "bookFor": "Für wen ist die Sitzung?",
+    "bookForBody": "Wählen Sie einen Klienten und dann Datum und Uhrzeit.",
+    "bookNoClients": "Sie brauchen einen Klienten auf Ihrer Liste, bevor Sie eine Sitzung buchen können."
   },
   "sessionSavingsCard": {
     "footer": "Diese Zusammenfassung zu lesen = <1>~{{minutes}} Minuten gespart</1> zu Beginn Ihrer Sitzung.",
@@ -2004,7 +2392,12 @@
       "errorDesc": "Die Sitzungsvorbereitung konnte nicht erstellt werden."
     },
     "loadErrorTitle": "Dashboard konnte nicht geladen werden",
-    "loadErrorDesc": "Beim Laden deiner Klienten ist ein Fehler aufgetreten. Bitte versuche es erneut."
+    "loadErrorDesc": "Beim Laden deiner Klienten ist ein Fehler aufgetreten. Bitte versuche es erneut.",
+    "previewAsClient": {
+      "title": "Vorschau als Klient",
+      "description": "Sehen Sie Ihr Profil genau so, wie Klienten es sehen."
+    },
+    "detailsMissing": "Einige Klientendaten konnten nicht geladen werden, möglicherweise auch Sicherheitsmarkierungen. Lesen Sie diese Seite nicht als Entwarnung."
   },
   "welcome": {
     "meta": {
@@ -2080,6 +2473,24 @@
       "title": "Bewerbungsstatus konnte nicht geladen werden",
       "description": "Beim Überprüfen deiner Bewerbung ist etwas schiefgelaufen. Das kann an deiner Verbindung oder an uns liegen.",
       "retry": "Erneut versuchen"
+    },
+    "v2": {
+      "kicker": "Bewerbung als Therapeut",
+      "pendingTitle": "Wir prüfen Ihre Angaben",
+      "pendingSub": "Meist innerhalb von 24 Stunden. Wir schreiben Ihnen eine E-Mail.",
+      "progressLabel": "Stand der Bewerbung",
+      "stepSent": "Bewerbung gesendet",
+      "stepChecking": "Ihre Qualifikationen werden geprüft",
+      "stepCheckingBody": "Ihre Zulassung und Dokumente",
+      "stepUnlock": "Konsole wird freigeschaltet",
+      "stepUnlockBody": "Bei der nächsten Anmeldung gelangen Sie direkt hinein",
+      "whileYouWait": "Während Sie warten",
+      "tryTitle": "Als Klient ausprobieren",
+      "tryBody": "Checken Sie ein und öffnen Sie einen Moment, so wie Ihre Klienten",
+      "profileTitle": "Ihr Profil ist gespeichert",
+      "profileBody": "Nach der Freigabe erscheint es unter „Therapeuten finden“",
+      "question": "Fragen zu Ihrer Bewerbung?",
+      "clientDashboard": "Zum Klienten-Dashboard"
     }
   },
   "profilePage": {
@@ -2205,7 +2616,12 @@
     "yearsLicensedLabel": "Jahre zugelassen",
     "awardsLabel": "Auszeichnungen",
     "publicationsLabel": "Publikationen",
-    "feeRangeLabel": "Honorarspanne"
+    "feeRangeLabel": "Honorarspanne",
+    "memoryLinkTitle": "Was Thera sich merkt",
+    "memoryLinkDescription": "Sehen und verwalten Sie, was Thera sich über Sie gemerkt hat.",
+    "feeApproxFrom": "Ab etwa {{approx}} in Ihrer Währung",
+    "ratesCredit": "Wechselkurse: ExchangeRate-API",
+    "feeApprox": "Etwa {{approx}} in Ihrer Währung"
   },
   "onboarding": {
     "meta": {
@@ -2308,7 +2724,12 @@
       "challengeLabel": "Größte Herausforderung zwischen den Sitzungen",
       "challengeHint": "Optional. Wählen Sie eine oder mehrere.",
       "challengeOtherPlaceholder": "Erzählen Sie mehr",
-      "referralLabel": "Wie haben Sie von Theralink erfahren? *"
+      "referralLabel": "Wie haben Sie von Theralink erfahren? *",
+      "clientsNowLabel": "Aktuelle Klienten",
+      "loseTimeLabel": "Wo verlieren Sie die meiste Zeit?",
+      "mainApproachLabel": "Hauptansatz",
+      "nameRowLabel": "Name",
+      "titleShort": "Titel"
     },
     "step2": {
       "accreditationBodyLabel": "Akkreditierungsstelle *",
@@ -2359,7 +2780,14 @@
       "feePlaceholder": "z. B. 60",
       "slidingScaleLabel": "Gestaffelte Preise verfügbar",
       "availabilityLabel": "Übliche Verfügbarkeit *",
-      "acceptingClientsLabel": "Nimmt derzeit neue Klienten an"
+      "acceptingClientsLabel": "Nimmt derzeit neue Klienten an",
+      "lead": "Durch die Verbindung kann Ihr Therapeut sehen, wie es zwischen den Sitzungen läuft, und Ihnen Übungen schicken. Sie wählen, was sichtbar ist.",
+      "chooseHow": "Wie möchten Sie sich verbinden?",
+      "inviteAfterSetup": "Noch wird nichts gesendet. Wenn Ihre Einrichtung abgeschlossen ist, zeigen wir Ihnen genau, was Ihr Therapeut sehen kann, und die Einladung geht erst raus, wenn Sie zustimmen.",
+      "skipNote": "Noch nicht bereit? Lassen Sie das Feld leer und machen Sie weiter. Sie können sich später unter „Mein Therapeut“ verbinden.",
+      "howIWorkLabel": "Wie sich Therapie bei Ihnen anfühlt",
+      "howIWorkHintRequired": "Wie sich Sitzungen bei Ihnen anfühlen und woran Sie gemeinsam arbeiten.",
+      "howIWorkPlaceholder": "Zum Beispiel: Wir entwirren gemeinsam wiederkehrende Gedanken und üben ein kleines Werkzeug, das Sie zwischen den Sitzungen nutzen können."
     },
     "step4": {
       "educationLabel": "Ausbildung & Weiterbildung",
@@ -2412,7 +2840,7 @@
       "welcomeMessagePlaceholder": "z. B. Danke, dass Sie den ersten Schritt gemacht haben. Sich zu melden ist nicht einfach — schön, dass Sie hier sind.",
       "firstSessionLabel": "Was Sie in der ersten Sitzung erwartet",
       "firstSessionPlaceholder": "z. B. Wir verbringen den Großteil der Stunde damit, ein Bild davon zu bekommen, was Sie hierher geführt hat, und ich beantworte alle Fragen dazu, wie ich arbeite.",
-      "philosophyLabel": "Behandlungsphilosophie",
+      "philosophyLabel": "Behandlungsphilosophie (optional, können Sie später ergänzen)",
       "philosophyPlaceholder": "z. B. Ich glaube, Therapie funktioniert am besten, wenn sie kooperativ, neugierig und sowohl im Körper als auch im Geist verankert ist."
     },
     "step8": {
@@ -2463,7 +2891,20 @@
       "clients": "Ihre Arbeitsweise",
       "review": "Überprüfen"
     },
-    "stagesAria": "Bewerbungsphasen"
+    "stagesAria": "Bewerbungsphasen",
+    "lifeExperience": {
+      "detailLabel": "Etwas mehr zu „{{label}}“ (optional)",
+      "detailPlaceholder": "Was passiert und wann es meist auftritt"
+    },
+    "leftToAddCount": "Noch {{count}} Angaben offen",
+    "leftToAdd": "Noch {{count}} offen: {{items}}",
+    "savedOnPhone": "Bis zur Registrierung auf diesem Gerät gespeichert",
+    "logIn": "Anmelden",
+    "stageOf": "Schritt {{n}} von {{total}}",
+    "sections": {
+      "you": "Sie",
+      "howYouWork": "Ihre Arbeitsweise"
+    }
   },
   "signup": {
     "arrays": {
@@ -2609,7 +3050,8 @@
       "body": "Unser Team prüft Ihre Qualifikationen, meist innerhalb von Minuten, spätestens nach 24 Stunden. Behalten Sie Ihren Posteingang im Blick — wir benachrichtigen Sie, sobald eine Entscheidung getroffen wurde.",
       "body2": "Während Sie warten, können Sie Theralink gerne so nutzen, wie es Klienten tun — probieren Sie einen Check-in aus, erkunden Sie die Werkzeuge, sehen Sie die Erfahrung von ihrer Seite.",
       "viewStatus": "Bewerbungsstatus ansehen",
-      "exploreWhileWait": "Theralink erkunden, während Sie warten"
+      "exploreWhileWait": "Theralink erkunden, während Sie warten",
+      "message": "Willkommen bei Theralink."
     },
     "step1": {
       "title": "Erstellen Sie Ihr Konto",
@@ -2732,7 +3174,7 @@
         "availabilityWindowsHelper": "Tippen Sie auf die Zeiten, zu denen Sie generell für Klient:innen verfügbar sind. Wird in Ihrem öffentlichen Profil angezeigt – Sie können es jederzeit anpassen."
       },
       "sub6": {
-        "intro": "Alles hier ist optional. Ausgefüllte Felder erscheinen auf Ihrem öffentlichen Profil und helfen Klienten zu entscheiden, ob Sie die richtige Wahl sind.",
+        "intro": "Alles Folgende ist optional. Ausgefüllte Felder erscheinen in Ihrem öffentlichen Profil und helfen Klienten zu entscheiden, ob Sie zu ihnen passen.",
         "professionalExtras": "Berufliche Extras",
         "introVideoLabel": "URL des Vorstellungsvideos",
         "introVideoPlaceholder": "https://youtube.com/…",
@@ -2871,7 +3313,18 @@
     "suggestionMoodDeclining": "{{name}} überprüfen. Stimmung sinkt",
     "suggestionReply": "{{name}} antworten",
     "completedCount": "Erledigt ({{count}})",
-    "empty": "Noch keine Aufgaben. Fügen Sie oben eine hinzu oder klicken Sie auf einen Vorschlag."
+    "empty": "Noch keine Aufgaben. Fügen Sie oben eine hinzu oder klicken Sie auf einen Vorschlag.",
+    "removeTaskAria": "Aufgabe entfernen: {{text}}",
+    "suggestCheckOn": "Nach {{name}} sehen",
+    "suggestReply": "{{name}} antworten",
+    "reasonRisk": "Zur Beachtung markiert",
+    "reasonReply": "Hat Ihnen eine Nachricht geschickt",
+    "headerSummary": "{{count}} zu erledigen",
+    "headerSummarySuggested": "{{count}} zu erledigen · {{suggested}} vorgeschlagen",
+    "addSuggestionAria": "Aufgabe hinzufügen: {{text}}",
+    "toDo": "Zu erledigen",
+    "emptyShort": "Nichts zu tun. Fügen Sie oben eine Aufgabe hinzu.",
+    "doneTitle": "Erledigt · {{count}}"
   },
   "clientsTab": {
     "pendingInvitationsCount_one": "{{count}} Einladung wartet auf Antwort",
@@ -2882,7 +3335,11 @@
     "inviteButton": "Klienten einladen",
     "needsAttentionTitle": "Erfordert Aufmerksamkeit",
     "needsAttentionCount_one": "{{count}} Klient mit einem aktuellen Sicherheitssignal zur Überprüfung",
-    "needsAttentionCount_other": "{{count}} Klienten mit einem aktuellen Sicherheitssignal zur Überprüfung"
+    "needsAttentionCount_other": "{{count}} Klienten mit einem aktuellen Sicherheitssignal zur Überprüfung",
+    "noClientsYet": "Noch keine Klienten",
+    "headerSummaryAttention": "{{count}} aktiv · {{attention}} brauchen Aufmerksamkeit",
+    "headerSummary": "{{count}} aktiv",
+    "addShort": "Hinzufügen"
   },
   "sessionCharges": {
     "heading": "Sitzungsgebühren",
@@ -2904,12 +3361,18 @@
     "markPaid": "Als bezahlt markieren",
     "markUnpaid": "Als unbezahlt markieren",
     "fetchError": "Die Gebühren konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
-    "updateError": "Die Gebühr konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut."
+    "updateError": "Die Gebühr konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut.",
+    "refundConfirm": "Diese Zahlung vollständig an Ihren Klienten erstatten? Das lässt sich nicht rückgängig machen.",
+    "refundError": "Diese Zahlung konnte nicht erstattet werden.",
+    "refunded": "Vollständig erstattet",
+    "lateCancel": "Späte Absage: Honorar einbehalten",
+    "issueRefund": "Vollständig erstatten"
   },
   "clientDetailPanel": {
     "overview": "Übersicht",
     "chat": "Chat",
-    "chatUnavailableExternal": "Chat ist für externe (Nicht-Theralink-)Klienten nicht verfügbar."
+    "chatUnavailableExternal": "Chat ist für externe (Nicht-Theralink-)Klienten nicht verfügbar.",
+    "backAria": "Zurück"
   },
   "flagConcernDialog": {
     "eyebrow": "Klinisches Anliegen",
@@ -2940,20 +3403,194 @@
     "statusOpen": "Noch offen",
     "kinds": {
       "quick": "Kurznotiz",
-      "session": "Sitzungsnotiz"
+      "session": "Sitzungsnotiz",
+      "sessionNotes": "Sitzungsnotizen",
+      "practice": "Übung"
     },
     "tabs": {
       "all": "Alle",
       "quick": "Kurznotizen",
       "session": "Sitzungsnotizen",
-      "homework": "Aufgaben"
+      "homework": "Aufgaben",
+      "sessions": "Sitzungen",
+      "notes": "Notizen",
+      "practices": "Übungen"
     },
-    "statusDone": "Erledigt"
+    "statusDone": "Erledigt",
+    "groupWeek": "Diese Woche",
+    "detail": {
+      "type": "Art",
+      "link": "Link",
+      "sessionType": "Sitzungsart",
+      "sessionDate": "Sitzungsdatum",
+      "due": "Fällig",
+      "completed": "Abgeschlossen",
+      "clientNotes": "Reflexion des Klienten"
+    },
+    "groupEarlier": "Früher",
+    "headerSummary": "{{notes}} Notizen · {{practices}} Übungen gesendet",
+    "practiceSent": "Übung gesendet",
+    "emptyShort": "Noch nichts gespeichert. Notizen und gesendete Übungen erscheinen hier.",
+    "copied": "Kopiert",
+    "noText": "Zu diesem Eintrag wurde kein Text gespeichert.",
+    "copy": "Text kopieren"
   },
   "therapistRow": {
-    "notTaking": "Nimmt keine neuen Klienten an"
+    "notTaking": "Nimmt keine neuen Klienten an",
+    "years_one": "{{count}} Jahr",
+    "years_other": "{{count}} Jahre",
+    "therapist": "Therapeut",
+    "video": "Video",
+    "inPerson": "Vor Ort",
+    "both": "Video oder vor Ort"
   },
   "practiceSuggestions": {
-    "done": "Erledigt"
+    "done": "Erledigt",
+    "moment": "Moment",
+    "exercise": "Übung",
+    "notNow": "Jetzt nicht",
+    "title": "Etwas für die Zeit zwischen den Sitzungen?",
+    "body": "Passend zu dem, was Sie gerade geschrieben haben. Nichts wird gesendet, bevor Sie wählen.",
+    "instructions": "Probieren Sie das vor unserer nächsten Sitzung. Ein paar Minuten reichen.",
+    "sentToast": "An {{name}} gesendet",
+    "yourClient": "Ihren Klienten",
+    "failed": "Das konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+    "fits": "passt zu „{{words}}“",
+    "sentLabel": "{{title}} gesendet",
+    "sendLabel": "{{title}} senden",
+    "sent": "Gesendet",
+    "send": "Senden"
+  },
+  "matching": {
+    "back": "Zurück",
+    "again": "Neu anfangen",
+    "skip": "Überspringen",
+    "therapist": "Therapeut",
+    "foldedHint": "Drei kurze Fragen, um gut zueinander zu finden.",
+    "concern": "Wobei möchten Sie Unterstützung?",
+    "style": "Welchen Ansatz bevorzugen Sie?",
+    "language": "Welche Sprache bevorzugen Sie?",
+    "title": "Hilfe bei der Wahl",
+    "stepOf": "Frage {{current}} von {{total}}",
+    "see": "Passende Vorschläge ansehen",
+    "next": "Weiter",
+    "note": "Beruht nur auf den öffentlichen Profilen. Keine klinische Empfehlung.",
+    "view": "Ansehen",
+    "none": "Noch nichts genau Passendes. Sehen Sie sich unten alle an."
+  },
+  "sharedEntries": {
+    "filterAll": "Alle",
+    "typeCheckin": "Check-in",
+    "typeMoment": "Moment",
+    "filterCheckins": "Check-ins",
+    "filterAria": "Anzeigen",
+    "typePractice": "Übung",
+    "filterPractices": "Übungen",
+    "title": "Mit Ihnen geteilt",
+    "subtitle": "Was {{name}} teilen wollte. Neueste zuerst.",
+    "error": "Die geteilten Inhalte konnten nicht geladen werden. Bitte versuchen Sie es später erneut.",
+    "empty": "{{name}} hat noch nichts geteilt. Neue Check-ins, Texte und Übungen erscheinen hier, sobald sie geteilt werden.",
+    "filterAllCount": "Alle · {{count}}",
+    "filterWriting": "Texte",
+    "typeCapture": "Texte",
+    "noneOfType": "Noch nichts dieser Art.",
+    "showOlder": "Ältere anzeigen",
+    "beforeConnecting": "Vor der Verbindung",
+    "checkinNoWords": "Check-in ohne Notiz.",
+    "feelingWords": "Gefühlswörter",
+    "thisPerson": "Diese Person",
+    "new": "Neu"
+  },
+  "assignmentReview": {
+    "due": "Fällig am {{date}}",
+    "types": {
+      "moment": "Moment",
+      "custom": "Übung",
+      "library_guide": "Ratgeber aus der Bibliothek",
+      "track": "Programm",
+      "module": "Programmmodul",
+      "assessment": "Fragebogen",
+      "skill": "Fähigkeit",
+      "journal_prompt": "Schreibimpuls",
+      "external_link": "Link"
+    },
+    "meta": "{{kind}} · Gesendet {{sent}}",
+    "yourNote": "Ihre Notiz an {{name}}",
+    "noNote": "Sie haben keine Notiz hinzugefügt.",
+    "readGuide": "Ratgeber lesen",
+    "openLink": "Link öffnen",
+    "whereTheyAre": "Wo {{name}} steht",
+    "notDoneYet": "Was {{name}} geschrieben hat, sehen Sie hier, sobald die Aufgabe abgeschlossen ist."
+  },
+  "sharedEntryDetail": {
+    "helpedAnswer": {
+      "yes": "Ja, hat geholfen",
+      "no": "Nicht wirklich",
+      "somewhat": "Etwas"
+    },
+    "checkinTitle": "Check-in von {{name}}",
+    "writingTitle": "Etwas, das {{name}} geschrieben hat",
+    "beforeConnecting": "Aus der Zeit vor Ihrer Verbindung. {{name}} wollte es teilen.",
+    "error": "Das konnte nicht geöffnet werden. Bitte versuchen Sie es später erneut.",
+    "missing": "{{name}} teilt das nicht mehr.",
+    "conversation": "Das Gespräch",
+    "inTheirWords": "In eigenen Worten",
+    "carrying": "Trägt mit sich",
+    "body": "Wo es im Körper zu spüren war",
+    "plan": "Der erstellte Plan",
+    "helped": "Hat es geholfen?",
+    "noWriting": "Ohne Geschriebenes erledigt.",
+    "afterwards": "Danach"
+  },
+  "therapistInsightsHub": {
+    "title": "Auswertungen",
+    "subtitle": "Letzte 2 Wochen, aus dem, was Ihre Klienten teilen",
+    "tabsAria": "Bereiche der Einblicke",
+    "patterns": "Muster",
+    "numbers": "Zahlen"
+  },
+  "sessionBrief": {
+    "patterns": "Muster",
+    "inTheirWords": "In eigenen Worten",
+    "overview": "Kurzüberblick",
+    "theirWeekDays": "Die Woche, Tag für Tag",
+    "triggers": "Auslöser",
+    "helping": "Was hilft",
+    "progress": "Fortschritt seit der letzten Sitzung",
+    "discuss": "Zu besprechen",
+    "quietDay": "Nichts geteilt",
+    "dayFelt": "Gewählte Gefühle",
+    "safetyTitle": "Sicherheit zuerst",
+    "noSafety": "Keine offenen Sicherheitsmarkierungen oder Warnungen.",
+    "goingOn": "Was die Person gerade durchmacht",
+    "mayNotSay": "Wird vielleicht nicht angesprochen",
+    "wantToTalk": "Möchte sprechen über",
+    "fromThem": "Von der Person",
+    "fromYou": "Von Ihnen",
+    "startWith": "Fokus für diese Sitzung",
+    "youCouldAsk": "Sie könnten fragen",
+    "earlierNotes": "Aus Ihren früheren Notizen",
+    "thingsToPickUp_one": "{{count}} Punkt zum Aufgreifen",
+    "thingsToPickUp_other": "{{count}} Punkte zum Aufgreifen",
+    "planGoals": "Plan und Ziele",
+    "lines_one": "{{count}} Zeile",
+    "lines_other": "{{count}} Zeilen",
+    "basedOn": "Grundlage",
+    "footer": "Mit KI nur aus dem geschrieben, was Ihr Klient geteilt hat und was Sie festgehalten haben. Nie Bewertungen, nie eine Diagnose."
+  },
+  "replyDraft": {
+    "title": "Antwortvorschlag",
+    "kicker": "Antwortvorschlag · vor dem Senden bearbeiten",
+    "loading": "Antwort wird entworfen…",
+    "use": "Übernehmen",
+    "shorter": "Kürzer",
+    "shortening": "Wird gekürzt…",
+    "dismiss": "Verwerfen",
+    "crisis": "Die Nachricht von {{name}} erfordert möglicherweise Ihre Sicherheitsschritte. Dafür gibt es keinen Antwortvorschlag."
+  },
+  "sharingPending": {
+    "title": "Dieser Klient hat noch nicht gewählt, was geteilt wird",
+    "body": "Theralink fragt beim Öffnen der App nach, und bis zur Antwort erscheint hier nichts. Teilen ist eine eigene Entscheidung, daher kann es helfen, gemeinsam darüber zu sprechen.",
+    "briefBody": "Dieses Briefing kann nur Ihre eigenen Notizen nutzen, bis die Frage in der App beantwortet ist. Teilen ist eine eigene Entscheidung, daher kann es helfen, gemeinsam darüber zu sprechen."
   }
 }

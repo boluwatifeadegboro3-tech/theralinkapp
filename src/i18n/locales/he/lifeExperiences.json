@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "חיי היומיום והעצמי", "subtitle": "מה שנמצא איתכם ברוב הימים" },
-    "relationships": { "title": "מערכות יחסים", "subtitle": "האנשים שמעצבים את הימים שלכם" },
-    "loss_and_change": { "title": "אובדן ושינוי", "subtitle": "משהו שהשאיר חותם" },
-    "identity_and_meaning": { "title": "זהות וערך עצמי", "subtitle": "מי שאתם, ומי שאתם הופכים להיות" },
-    "work_and_money": { "title": "עבודה, לימודים וכסף", "subtitle": "הלחצים שאתם נושאים איתכם לתוך השבוע" },
-    "trauma_and_past": { "title": "טראומה וחוויות קשות", "subtitle": "דברים שעדיין מכבידים" },
-    "parenthood": { "title": "הורות", "subtitle": "המשקל של לגדל מישהו" },
-    "big_life_moments": { "title": "רגעים גדולים בחיים", "subtitle": "פרקים שהשתנו" },
-    "hidden_struggles": { "title": "מאבקים נסתרים", "subtitle": "דברים ששמרתם בפנים" }
+    "daily_life_and_self": {
+      "title": "חיי היומיום והעצמי",
+      "subtitle": "מה שנמצא איתכם ברוב הימים"
+    },
+    "relationships": {
+      "title": "מערכות יחסים",
+      "subtitle": "האנשים שמעצבים את הימים שלכם"
+    },
+    "loss_and_change": {
+      "title": "אובדן ושינוי",
+      "subtitle": "משהו שהשאיר חותם"
+    },
+    "identity_and_meaning": {
+      "title": "זהות וערך עצמי",
+      "subtitle": "מי שאתם, ומי שאתם הופכים להיות"
+    },
+    "work_and_money": {
+      "title": "עבודה, לימודים וכסף",
+      "subtitle": "הלחצים שאתם נושאים איתכם לתוך השבוע"
+    },
+    "trauma_and_past": {
+      "title": "טראומה וחוויות קשות",
+      "subtitle": "דברים שעדיין מכבידים"
+    },
+    "parenthood": {
+      "title": "הורות",
+      "subtitle": "המשקל של לגדל מישהו"
+    },
+    "big_life_moments": {
+      "title": "רגעים גדולים בחיים",
+      "subtitle": "פרקים שהשתנו"
+    },
+    "hidden_struggles": {
+      "title": "מאבקים נסתרים",
+      "subtitle": "דברים ששמרתם בפנים"
+    },
+    "anxiety_and_fear": {
+      "title": "חרדה ופחד",
+      "subtitle": "מה מעורר אצלכם חרדה"
+    },
+    "health_and_body": {
+      "title": "בריאות וגוף",
+      "subtitle": "איך הגוף שלכם משפיע עליכם"
+    },
+    "habits_and_coping": {
+      "title": "הרגלים והתמודדות",
+      "subtitle": "דרכי התמודדות שתרצו לשנות"
+    },
+    "belonging_and_identity": {
+      "title": "שייכות וזהות",
+      "subtitle": "מי אתם בעולם"
+    }
   },
   "items": {
     "mind_wont_switch_off": "הראש שלי עמוס ולא מצליח לכבות",
@@ -102,6 +145,30 @@
     "alone_in_this": "אני מרגיש/ה לבד בזה",
     "pretending_im_fine": "אני מעמיד/ה פנים שהכול בסדר",
     "scared_to_be_judged": "אני מפחד/ת שישפטו אותי",
-    "thoughts_that_scare_me": "יש לי מחשבות שמפחידות אותי"
+    "thoughts_that_scare_me": "יש לי מחשבות שמפחידות אותי",
+    "panic_attacks": "יש לי התקפי פאניקה",
+    "health_worries": "הבריאות שלי מדאיגה אותי מאוד",
+    "social_situations_anxious": "מצבים חברתיים מעוררים בי חרדה",
+    "on_edge_most_of_time": "רוב הזמן אני על הקצה",
+    "avoid_what_scares_me": "אני נמנע/ת מדברים שמפחידים אותי",
+    "afraid_something_bad": "אני חושש/ת שמשהו רע יקרה",
+    "long_term_illness_or_pain": "אני חי/ה עם מחלה ממושכת או כאב",
+    "body_working_against_me": "מרגיש לי שהגוף שלי פועל נגדי",
+    "recovering_from_illness": "אני מחלים/ה ממחלה או מפציעה",
+    "eating_hard_to_manage": "קשה לי להתנהל עם אכילה",
+    "tired_all_the_time": "אני עייף/ה כל הזמן",
+    "hormones_affecting_mood": "הורמונים או גיל המעבר משפיעים על מצב הרוח שלי",
+    "drinking_more_than_id_like": "אני שותה אלכוהול יותר ממה שהייתי רוצה",
+    "cant_stop_scrolling": "אני לא מצליח/ה להפסיק לגלול",
+    "food_to_cope": "אני משתמש/ת באוכל כדי להתמודד",
+    "habit_to_break": "סיגלתי הרגל שאני רוצה להפסיק",
+    "keep_putting_off": "אני דוחה דברים שוב ושוב",
+    "hurt_myself_when_too_much": "אני פוגע/ת בעצמי כשהדברים נהיים יותר מדי",
+    "dont_belong_anywhere": "אני מרגיש/ה שאין לי מקום שאני שייך/ת אליו",
+    "racism_or_discrimination": "חוויתי גזענות או אפליה",
+    "far_from_home": "אני חי/ה רחוק מהבית או מהמשפחה",
+    "might_be_neurodivergent": "אולי אני נוירו-מגוון/ת (ADHD, אוטיזם)",
+    "diagnosed_adhd_or_autism": "אובחנתי עם ADHD או אוטיזם",
+    "feel_different": "אני מרגיש/ה שונה מהאנשים שסביבי"
   }
 }

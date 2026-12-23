@@ -86,7 +86,16 @@
     "call999": "999 پر کال کریں",
     "footerDisclaimer": "Theralink بحرانی معاونت یا ایمرجنسی مداخلت فراہم نہیں کرتا۔ اوپر دی گئی ڈائریکٹریز اپنے تصدیقی معیارات خود برقرار رکھتی ہیں۔ ہم بیرونی ڈائریکٹریز کے ذریعے ملنے والے معالجین کی ذمہ داری قبول نہیں کرتے۔",
     "requiredField": "لازمی",
-    "enterValidEmail": "ایک درست ای میل درج کریں"
+    "enterValidEmail": "ایک درست ای میل درج کریں",
+    "titlePlain": "معالج تلاش کریں",
+    "back": "واپس",
+    "tryAgain": "دوبارہ کوشش کریں",
+    "getHelpNow": "ابھی مدد حاصل کریں",
+    "subtitlePlain": "آپ کو یہ اکیلے کرنے کی ضرورت نہیں۔",
+    "haveCode": "کیا آپ کے پاس اپنے معالج کا کوڈ ہے؟",
+    "listCouldNotLoad": "فہرست لوڈ نہیں ہو سکی۔ اپنا کنکشن دیکھیں اور دوبارہ کوشش کریں، یا نیچے دی گئی ڈائریکٹریز استعمال کریں۔",
+    "inCrisisShort": "ابھی بحران میں ہیں؟",
+    "footerShort": "ڈائریکٹریز اپنے اراکین کی خود جانچ کرتی ہیں۔ Theralink بحرانی سروس نہیں ہے۔"
   },
   "header": {
     "title": "معالج پورٹل",
@@ -208,7 +217,16 @@
     "clientFallback": "کلائنٹ",
     "external": "بیرونی",
     "assignExercise": "مشق تفویض کریں",
-    "lastCheckInAgo": "{{time}} چیک ان کیا"
+    "lastCheckInAgo": "{{time}} چیک ان کیا",
+    "filterNeedsAttention": "توجہ درکار",
+    "needsAttention": "توجہ درکار",
+    "activeAgoLine": "فعال {{time}}",
+    "connectedOn": "{{date}} کو منسلک",
+    "connected": "منسلک",
+    "activeAgo": "فعال {{time}}",
+    "openClientAria": "{{name}} کھولیں",
+    "openWorkspace": "ورک اسپیس کھولیں",
+    "filterQuiet": "خاموش"
   },
   "clientDetail": {
     "openWorkspace": "ورک اسپیس",
@@ -253,7 +271,7 @@
       "modulesDone": "مکمل شدہ ماڈیولز",
       "pendingTasks": "زیر التوا کام"
     },
-    "externalBanner": "یہ ایک بیرونی کلائنٹ ہے جو Theralink پر رجسٹرڈ نہیں ہے۔ سیشن نوٹس، اسائنمنٹس اور شیڈولنگ مکمل طور پر دستیاب ہیں۔ چیک ان ڈیٹا، بہبود کی سرگرمی اور ایپ کے اندر پیغام رسانی کے لیے Theralink اکاؤنٹ ضروری ہے۔",
+    "externalBanner": "یہ ایک بیرونی کلائنٹ ہے جو Theralink پر رجسٹرڈ نہیں۔ سیشن نوٹس، تفویضات اور شیڈولنگ مکمل طور پر دستیاب ہیں۔ چیک ان ڈیٹا، بہبود کی سرگرمی اور ایپ کے اندر پیغام رسانی کے لیے Theralink اکاؤنٹ ضروری ہے۔",
     "tabs": {
       "overview": "جائزہ",
       "assessments": "اسیسمنٹس",
@@ -261,7 +279,8 @@
       "checkins": "چیک ان",
       "assignments": "اسائنمنٹس",
       "notes": "سیشن نوٹس",
-      "progress": "پیش رفت"
+      "progress": "پیش رفت",
+      "beforeSession": "اگلے سیشن سے پہلے"
     },
     "theraNoticed": "Thera نے محسوس کیا",
     "theraNoticedDesc": "اس کلائنٹ کی سرگرمی سے سامنے آنے والے حالیہ رجحانات۔",
@@ -313,12 +332,29 @@
         "medications": "موجودہ ادویات",
         "safety": "حفاظتی تحفظات",
         "goals": "تھراپی کے مقاصد"
-      }
+      },
+      "age": "عمر",
+      "notAnswered": "جواب نہیں دیا گیا"
     },
     "notesAndPlan": "ورک اسپیس",
     "panel": {
-      "assignExercise": "مشق تفویض کریں"
-    }
+      "assignExercise": "مشق تفویض کریں",
+      "more": "مزید",
+      "nextSession": "اگلا سیشن",
+      "copingPlan": "مشکل سے نمٹنے کا منصوبہ",
+      "exercisesDone": "{{total}} میں سے {{done}} مکمل",
+      "lastCheckIn": "آخری چیک ان {{ago}}",
+      "noSession": "کچھ بک نہیں",
+      "exercises": "مشقیں",
+      "noExercises": "ابھی کوئی نہیں بھیجی",
+      "exercisesDue": "{{total}} میں سے {{done}} مکمل · اگلی آخری تاریخ {{day}}",
+      "copingWritten": "لکھا ہوا",
+      "copingNotYet": "ابھی نہیں لکھا",
+      "openWorkspace": "مکمل ورک اسپیس کھولیں",
+      "workspaceHint": "انٹیک، نوٹس، چیک ان اور ادائیگیاں ورک اسپیس میں ہیں۔"
+    },
+    "flagsMissing": "حفاظتی نشانیاں لوڈ نہیں ہو سکیں۔ اسے سب ٹھیک نہ سمجھیں۔",
+    "detailsMissing": "اس کلائنٹ کی کچھ معلومات لوڈ نہیں ہو سکیں، جن میں حفاظتی نشانیاں بھی ہو سکتی ہیں۔ اس صفحے کو سب ٹھیک نہ سمجھیں۔"
   },
   "invitationsPage": {
     "pageTitle": "میری دعوتیں · Theralink",
@@ -338,7 +374,17 @@
       "expired": "ختم شدہ",
       "cancelled": "منسوخ شدہ"
     },
-    "kicker": "آپ کا معالج"
+    "kicker": "آپ کا معالج",
+    "back": "واپس",
+    "title": "دعوت نامے",
+    "sentTo": "{{email}} کو بھیجا گیا",
+    "waiting": "آپ کے منتظر",
+    "earlier": "پہلے کے",
+    "sentShort": "{{time}} بھیجا گیا",
+    "openFor_one": "مزید {{count}} دن کھلا",
+    "openFor_other": "مزید {{count}} دن کھلا",
+    "reviewInvitation": "دعوت دیکھیں",
+    "privacyNote": "آپ کے قبول کرنے تک کچھ شیئر نہیں ہوتا۔ پہلے کی تحریریں نجی رہتی ہیں۔"
   },
   "invitationPage": {
     "pageTitle": "معالج کی دعوت · Theralink",
@@ -357,8 +403,8 @@
     "alreadyDeclinedBody": "اگر آپ نے اپنا ارادہ بدل لیا ہے تو <1>{{name}}</1> سے نئی دعوت بھیجنے کے لیے کہیں۔",
     "cancelledTitle": "یہ دعوت منسوخ کر دی گئی تھی",
     "cancelledBody": "معالج نے قبول کیے جانے سے پہلے دعوت منسوخ کر دی۔",
-    "signInPrompt": "قبول کرنے کے لیے <1>{{email}}</1> کے ساتھ سائن ان کریں یا ایک مفت Theralink اکاؤنٹ بنائیں۔",
-    "signInPromptNoEmail": "قبول کرنے کے لیے سائن ان کریں یا ایک مفت Theralink اکاؤنٹ بنائیں۔",
+    "signInPrompt": "Theralink پر نئے ہیں؟ <1>{{email}}</1> سے اپنا مفت اکاؤنٹ بنائیں۔ آپ چند مختصر سوالوں کے جواب دیتے ہیں اور اکاؤنٹ بنتے ہی منسلک ہو جاتے ہیں۔ پہلے سے رجسٹرڈ ہیں؟ اسی پتے سے سائن ان کریں اور قبول کریں۔",
+    "signInPromptNoEmail": "اپنا مفت اکاؤنٹ بنائیں یا سائن ان کریں، پھر اس دعوت کو دیکھ کر قبول کریں۔",
     "createAccountOrSignIn": "اکاؤنٹ بنائیں یا سائن ان کریں",
     "senderViewSentTo": "یہ وہ دعوت ہے جو آپ نے بھیجی تھی",
     "senderViewAwaiting": "ان کے جواب کا انتظار",
@@ -392,7 +438,11 @@
     "errorUnauthenticated": "یہ دعوت قبول کرنے کے لیے براہ کرم سائن ان کریں۔",
     "connectedToastTitle": "منسلک",
     "connectedToastDescription": "اب آپ اپنے معالج کے ساتھ منسلک ہیں۔",
-    "yourTherapistLower": "آپ کا معالج"
+    "yourTherapistLower": "آپ کا معالج",
+    "back": "واپس",
+    "signIn": "سائن ان کریں",
+    "openDashboard": "Theralink کھولیں",
+    "signUp": "سائن اپ کریں"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "ایک کلائنٹ",
@@ -409,7 +459,7 @@
     "notNow": "ابھی نہیں",
     "connectedToastTitle": "منسلک",
     "connectedToastDescription": "وہ اب آپ کی کلائنٹ لسٹ میں ظاہر ہوتے ہیں۔",
-    "errorNotVerifiedTherapist": "آپ کا اکاؤنٹ ابھی تک ایک منظور شدہ معالج اکاؤنٹ نہیں ہے۔ آپ کی درخواست منظور ہونے کے بعد آپ یہ دعوت قبول کر سکتے ہیں۔",
+    "errorNotVerifiedTherapist": "ہم نے یہ دعوت آپ کے لیے محفوظ کر لی ہے۔ آپ کی معالج کی درخواست منظور ہوتے ہی آپ خود بخود اس کلائنٹ سے منسلک ہو جائیں گے۔",
     "errorNotFound": "ہمیں وہ دعوت نہیں ملی۔ اپنے کلائنٹ سے نئی دعوت بھیجنے کے لیے کہیں۔",
     "errorGeneric": "وہ دعوت مزید فعال نہیں ہے۔ اپنے کلائنٹ سے نئی دعوت بھیجنے کے لیے کہیں۔"
   },
@@ -464,7 +514,7 @@
     "deselectAll": "سب غیر منتخب کریں",
     "noActiveClients": "کوئی فعال کلائنٹ نہیں۔",
     "clientFallback": "کلائنٹ",
-    "assignmentType": "اسائنمنٹ کی قسم",
+    "assignmentType": "کیا شیئر کرنا ہے",
     "selectTypePlaceholder": "قسم منتخب کریں",
     "typeTrack": "ٹریک",
     "typeModule": "ماڈیول",
@@ -480,10 +530,37 @@
     "titleLabel": "عنوان",
     "titlePlaceholder": "اسائنمنٹ کا عنوان",
     "instructionsLabel": "ہدایات (اختیاری)",
-    "instructionsPlaceholder": "اپنے کلائنٹ کے لیے کوئی مخصوص ہدایات شامل کریں...",
+    "instructionsPlaceholder": "کوئی بھی بات جو آپ چاہیں کہ انہیں معلوم ہو یا وہ کریں",
     "dueDateOptional": "آخری تاریخ (اختیاری)",
     "cancel": "منسوخ کریں",
-    "creating": "بنایا جا رہا ہے…"
+    "creating": "بنایا جا رہا ہے…",
+    "previewDue": "آخری تاریخ {{date}}",
+    "edit": "ترمیم کریں",
+    "send": "بھیجیں",
+    "shareTitleNone": "کچھ شیئر کریں",
+    "shareTitleNamed": "{{names}} کے ساتھ شیئر کریں",
+    "shareDescription": "کوئی مشق، مطالعہ، لنک یا اپنے الفاظ میں کچھ بھی۔ انہیں فوراً اطلاع دی جاتی ہے اور آخری تاریخ سے پہلے یاد دلایا جاتا ہے۔",
+    "reviewIntroNamed": "{{names}} یہ دیکھیں گے۔ آپ کے بھیجیں دبانے تک کچھ نہیں بھیجا جاتا۔",
+    "previewFrom": "آپ کے معالج کی طرف سے",
+    "previewRead": "مطالعہ · {{minutes}} منٹ",
+    "openToCheck": "اسے کھول کر دیکھیں کہ وہ بالکل کیا کریں گے",
+    "previewRecipients": "کسے بھیجا جا رہا ہے",
+    "whoGetsIt": "کسے ملتا ہے",
+    "typeTool": "ٹول کٹ کی مشق",
+    "typeMoment": "ابھی کا لمحہ",
+    "typeAssessment": "چیک اپ سوالنامہ",
+    "typeLibraryGuide": "لائبریری کا مطالعہ",
+    "typeExternalLink": "بیرونی لنک (ویڈیو، مضمون، پوڈکاسٹ)",
+    "chooseTool": "کوئی مشق چنیں",
+    "chooseItemPlaceholder": "ایک چنیں",
+    "chooseItem": "چنیں کہ کیا تفویض کرنا ہے",
+    "linkLabel": "ویب لنک",
+    "linkOptionalLabel": "ویب لنک شامل کریں (اختیاری)",
+    "linkInvalid": "مکمل ویب پتہ درج کریں، جیسے https://example.com",
+    "dueReminderHint": "آخری تاریخ ہو تو آپ کے کلائنٹ کو ایک دن پہلے ایک یاد دہانی ملتی ہے۔",
+    "preview": "پیش منظر",
+    "sentToNames": "{{names}} کو بھیجا گیا",
+    "sentWhere": "یہ ان کے دیکھ بھال کے منصوبے میں نظر آتا ہے۔"
   },
   "sessionNotes": {
     "title": "سیشن نوٹس",
@@ -550,7 +627,40 @@
       "description": "{{name}} کے بارے میں یہ نوٹ بحرانی سیشن کے طور پر ٹیگ کیا گیا ہے۔ آپ اضافی طور پر خطرے کا نشان بھی اٹھا سکتے ہیں تاکہ اسے ان کے دیگر خطرے کے الرٹس کے ساتھ جائزہ لیا جائے — یا صرف نوٹ کو لیبل کے ساتھ محفوظ کریں۔",
       "notNow": "صرف نوٹ محفوظ کریں",
       "flagConcern": "تشویش کی نشاندہی کریں"
-    }
+    },
+    "saveNote": "نوٹ محفوظ کریں",
+    "typeShort": "قسم",
+    "noteCount_one": "{{count}} نوٹ",
+    "noteCount_other": "{{count}} نوٹس",
+    "itemsCount_one": "{{count}} شامل",
+    "itemsCount_other": "{{count}} شامل",
+    "todayLead": "آج کے",
+    "soap": {
+      "s": "انہوں نے کیا کہا",
+      "sHint": "ان کے الفاظ، ہفتہ کیسا لگا…",
+      "o": "آپ نے کیا دیکھا",
+      "oHint": "ظاہری حالت، جذباتی اظہار، مشغولیت…",
+      "a": "آپ کا اندازہ",
+      "aHint": "پیش رفت، خطرہ، تشکیل…",
+      "p": "منصوبہ",
+      "pHint": "اگلے قدم، مداخلتیں…",
+      "aShort": "اندازہ"
+    },
+    "todayTail": "نوٹ",
+    "drafting": "مسودہ بن رہا ہے…",
+    "redraft": "AI سے دوبارہ مسودہ بنائیں",
+    "draftWithAi": "AI سے مسودہ بنائیں",
+    "draftHint": "ان کے چیک ان اور اہداف سے مسودہ بنایا گیا۔ محفوظ کرنے سے پہلے ترمیم کریں۔",
+    "dateShort": "تاریخ",
+    "freeText": "آزاد متن",
+    "themesShort": "موضوعات",
+    "addShort": "+ شامل کریں",
+    "practiceFor": "{{name}} کے لیے مشق",
+    "removeItemAria": "{{item}} ہٹائیں",
+    "focusNextTime": "اگلی بار توجہ",
+    "pastLead": "پچھلے",
+    "pastTail": "نوٹس",
+    "practiceHeading": "کلائنٹ کے لیے مشق"
   },
   "sessionPrep": {
     "title": "AI سیشن کی تیاری",
@@ -588,7 +698,12 @@
       "areasOfConcern": "تشویش کے شعبے",
       "notes": "نوٹس",
       "generalSummary": "عمومی خلاصہ"
-    }
+    },
+    "kicker": "AI خلاصہ · پچھلے 7 دن",
+    "descriptionShort": "ملنے سے پہلے ایک مختصر مطالعہ۔",
+    "titleBeforeSession": "سیشن سے پہلے",
+    "generateBtnPrepare": "خلاصہ تیار کریں",
+    "sourceNote": "AI سے آپ کے کلائنٹ کی شیئر کی ہوئی اور آپ کی ریکارڈ کی ہوئی باتوں سے لکھا گیا۔ یہ کبھی تشخیص نہیں کرتا؛ اسے اپنے نوٹس سے ملا کر دیکھیں۔"
   },
   "insights": {
     "title": "کلائنٹ بصیرت",
@@ -605,7 +720,7 @@
     "commonTags": "سب سے عام جذباتی ٹیگز",
     "recurringFeelings": "اس کلائنٹ کی طرف سے درج کردہ بار بار آنے والے جذبات",
     "recentCheckIns": "حالیہ چیک ان",
-    "noCheckInData": "ابھی تک کوئی چیک ان ڈیٹا دستیاب نہیں۔",
+    "noCheckInData": "ابھی کوئی چیک ان نہیں",
     "mood": "موڈ",
     "stress": "تناؤ",
     "generateReport": "ماہانہ رپورٹ",
@@ -649,7 +764,14 @@
       "noRiskFlags": "ریکارڈ میں کوئی خطرے کا نشان نہیں۔",
       "openFlag": "کھلا",
       "resolvedFlag": "حل شدہ",
-      "loading": "کلینیکل سیاق و سباق لوڈ ہو رہا ہے…"
+      "loading": "کلینیکل سیاق و سباق لوڈ ہو رہا ہے…",
+      "stress": "تناؤ {{n}}",
+      "sleep": "نیند {{n}}/5",
+      "energy": "توانائی {{n}}/5",
+      "pastFlags": "ماضی کی حفاظتی نشانیاں",
+      "kicker": "پچھلے سیشن کے بعد سے · صرف پڑھنے کے لیے",
+      "safetyTitle": "حفاظتی نشانیاں",
+      "aboutTitle": "{{name}} کے بارے میں"
     },
     "tabs": {
       "notes": "سیشن نوٹس",
@@ -658,7 +780,14 @@
       "sessions": "ویڈیو سیشنز",
       "availability": "دستیابی",
       "prep": "سیشن کی تیاری",
-      "activity": "سرگرمی"
+      "activity": "سرگرمی",
+      "nextSession": "اگلا سیشن",
+      "sharedShort": "شیئر کیا گیا",
+      "notesShort": "نوٹس",
+      "nextShort": "اگلا",
+      "planShort": "منصوبہ",
+      "payments": "ادائیگیاں",
+      "payShort": "ادا کریں"
     },
     "goals": {
       "title": "علاج کے مقاصد",
@@ -669,7 +798,7 @@
       "done": "مکمل"
     },
     "milestones": {
-      "title": "تھراپی کے سنگ میل",
+      "title": "سنگ میل",
       "placeholder": "حاصل کردہ سنگ میل ریکارڈ کریں...",
       "addAria": "سنگ میل شامل کریں",
       "noMilestones": "ابھی تک کوئی سنگ میل ریکارڈ نہیں کیا گیا۔",
@@ -680,7 +809,10 @@
       "description": "رویوں، طرز عمل اور پیش رفت کے مشاہدات پر نجی نوٹس۔ کلائنٹ کے ساتھ شیئر نہیں کیے جاتے۔",
       "placeholder": "اپنے نجی کلینیکل مشاہدات یہاں ریکارڈ کریں...",
       "save": "مشاہدات محفوظ کریں",
-      "saved": "مشاہدات محفوظ ہو گئے۔"
+      "saved": "مشاہدات محفوظ ہو گئے۔",
+      "titlePrivate": "نجی نوٹس",
+      "descriptionShort": "صرف آپ انہیں دیکھ سکتے ہیں۔",
+      "saveShort": "نوٹس محفوظ کریں"
     },
     "sessions": {
       "title": "{{name}} کے لیے سیشنز",
@@ -694,8 +826,34 @@
     },
     "exportSummary": "خلاصہ ایکسپورٹ کریں",
     "sections": {
-      "copingPlanHint": "مشکل لمحات کے لیے"
-    }
+      "copingPlanHint": "مشکل لمحات کے لیے",
+      "copingPlan": "مشکل سے نمٹنے کا منصوبہ",
+      "youShared": "آپ نے شیئر کیا",
+      "paymentsFrom": "{{name}} کی ادائیگیاں"
+    },
+    "more": "مزید",
+    "message": "پیغام بھیجیں",
+    "newCount": "{{count}} نئے",
+    "intake": {
+      "title": "{{name}} کے بارے میں",
+      "none": "ابھی کوئی انٹیک فارم نہیں",
+      "notAnswered": "جواب نہیں دیا گیا"
+    },
+    "suggest": "تجویز کریں",
+    "schedule": "شیڈول کریں",
+    "bookAnother": "ایک اور سیشن بک کریں",
+    "joinNow": "ویڈیو میں شامل ہوں",
+    "book": "بک کریں",
+    "shareSomething": "کچھ شیئر کریں",
+    "nextSessionLine": "اگلا سیشن {{when}}",
+    "thisPerson": "یہ فرد",
+    "breadcrumbAria": "بریڈ کرمب",
+    "privateLine": "صرف آپ کا نجی",
+    "suggestResource": "کوئی وسیلہ تجویز کریں",
+    "sinceLine": "{{month}} سے",
+    "noSessionLine": "کوئی سیشن بک نہیں",
+    "share": "شیئر کریں",
+    "sectionsAria": "ورک اسپیس کے حصے"
   },
   "availability": {
     "title": "ہفتہ وار دستیابی",
@@ -741,7 +899,7 @@
   "moderation": {
     "loading": "نگرانی کی تفویضات لوڈ ہو رہی ہیں…",
     "noAssignmentsTitle": "کوئی سرکل تفویض نہیں",
-    "noAssignmentsDesc": "آپ کو ابھی تک کسی پیئر سپورٹ سرکل کی نگرانی کے لیے تفویض نہیں کیا گیا۔ اگر آپ معاوضہ لینے والے نگران بننے میں دلچسپی رکھتے ہیں تو <1>ایڈمن</1> سے رابطہ کریں۔",
+    "noAssignmentsDesc": "آپ کو ابھی تک کسی ہم عمر تجربے والے سپورٹ سرکل کی ماڈریشن تفویض نہیں ہوئی۔ اگر آپ معاوضہ یافتہ ماڈریٹر بننا چاہتے ہیں تو <1>ایڈمن</1> سے رابطہ کریں۔",
     "myCircles": "میرے سرکلز",
     "myCirclesDesc": "پیئر سپورٹ سرکلز جن کی نگرانی کے لیے آپ کو تفویض کیا گیا ہے۔",
     "unknownCircle": "نامعلوم سرکل",
@@ -852,7 +1010,8 @@
     "proposedOn": "تجویز کی تاریخ",
     "acceptErrorNotFound": "یہ تجویز مزید موجود نہیں ہے۔",
     "acceptErrorAlreadyHandled": "اس تجویز کا پہلے ہی جواب دیا جا چکا ہے۔",
-    "acceptErrorExpired": "یہ تجویز ختم ہو گئی ہے۔ اپنے معالج سے نیا وقت بھیجنے کے لیے کہیں۔"
+    "acceptErrorExpired": "یہ تجویز ختم ہو گئی ہے۔ اپنے معالج سے نیا وقت بھیجنے کے لیے کہیں۔",
+    "cancellationPolicy": "24 گھنٹے پہلے تک منسوخی مفت۔ بعد کی منسوخی یا غیر حاضری پر رقم واپس نہیں ہوتی۔ اگر آپ کا معالج منسوخ کرے تو آپ کو پوری رقم واپس ملتی ہے۔"
   },
   "verification": {
     "title": "تصدیق کی حیثیت",
@@ -870,11 +1029,20 @@
     "emailPlaceholder": "client@example.com",
     "emailHint": "لازمی۔ یہ ہم ان تک پہنچنے کا طریقہ ہے۔",
     "noteLabel": "ایک مختصر نوٹ (اختیاری)",
-    "notePlaceholder": "ایک سطر جو وہ دعوت میں دیکھیں گے۔",
+    "notePlaceholder": "ایک مختصر نوٹ جو وہ Theralink کے اندر نجی طور پر دیکھیں گے۔",
     "shareLinkLabel": "یا اپنا دعوت لنک شیئر کریں",
     "cancel": "منسوخ کریں",
     "sending": "بھیجا جا رہا ہے…",
-    "sendInvitation": "دعوت بھیجیں"
+    "sendInvitation": "دعوت بھیجیں",
+    "nameShort": "نام",
+    "emailShort": "ای میل",
+    "titleEmail": "ای میل سے مدعو کریں",
+    "descriptionShort": "انہیں آپ کی طرف سے ایک نجی دعوت ملے گی۔",
+    "limitShort": "آپ کا پلان بھر چکا ہے۔",
+    "upgrade": "اپ گریڈ کریں",
+    "noteShort": "نوٹ",
+    "addNote": "مختصر نوٹ شامل کریں",
+    "freeLine": "منسلک ہونا ان کے لیے مفت ہے۔ سیشنز کی ادائیگی الگ ہوتی ہے۔"
   },
   "betweenSessionActivity": {
     "statAssigned": "تفویض شدہ",
@@ -884,11 +1052,18 @@
     "heading": "سیشنز کے درمیان سرگرمی",
     "subheading": "اپنی پوری کلائنٹ لسٹ میں عکاسی، اسائنمنٹس اور مصروفیت کو ٹریک کریں۔",
     "recentAssignments": "حالیہ اسائنمنٹس",
-    "noAssignments": "ابھی تک کوئی اسائنمنٹ نہیں۔",
+    "noAssignments": "ابھی کچھ شیئر نہیں کیا گیا۔",
     "clientFallback": "کلائنٹ",
     "status": {
-      "done": "مکمل"
-    }
+      "done": "مکمل",
+      "notStarted": "شروع نہیں ہوا",
+      "started": "شروع ہو گیا",
+      "overdue": "تاخیر شدہ"
+    },
+    "review": "جائزہ",
+    "historyTitle": "آپ کی بھیجی ہوئی ہر چیز کی ہسٹری",
+    "sentOn": "{{date}} کو بھیجا گیا",
+    "reviewAria": "آپ نے جو بھیجا وہ دیکھیں: {{title}}"
   },
   "boundariesCard": {
     "heading": "حدود اور سیشنز کے درمیان کا ماڈل",
@@ -945,7 +1120,31 @@
       "from": "سے",
       "to": "تک",
       "timezoneNote": "آپ کے ٹائم زون ({{timezone}}) کی بنیاد پر۔"
-    }
+    },
+    "short": {
+      "weekly": "ہفتہ وار",
+      "reflectionOnly": "صرف عکاسی",
+      "reflectionOnlyDesc": "میں صرف وہی دیکھتا ہوں جو ہمارے سیشنز میں سامنے آئے۔",
+      "reviewsSummaries": "ملاقاتوں سے پہلے خلاصے",
+      "reviewsSummariesDesc": "میں ہر سیشن سے پہلے خلاصہ پڑھتا ہوں، ہر تحریر نہیں۔",
+      "occasional": "کبھی کبھار جانچ",
+      "occasionalDesc": "میں سیشنز کے درمیان شیئر کی گئی تحریریں دیکھ سکتا ہوں۔",
+      "perClient": "ہر کلائنٹ کے لیے الگ طے کریں",
+      "perClientDesc": "میں یہ ہر کلائنٹ کے ساتھ طے کرتا ہوں۔",
+      "beforeAppointments": "ملاقاتوں سے پہلے",
+      "onDemand": "جب میں چاہوں",
+      "never": "کبھی نہیں"
+    },
+    "saveChanges": "تبدیلیاں محفوظ کریں",
+    "sections": {
+      "messages": "کلائنٹس کے پیغامات",
+      "model": "آپ سیشنز کے درمیان کیسے کام کرتے ہیں",
+      "cadence": "آپ کتنی بار دیکھتے ہیں",
+      "preview": "آپ کے کلائنٹس کیا دیکھتے ہیں"
+    },
+    "previewKicker": "آپ کے پروفائل پر اور چیٹ میں",
+    "previewQuiet": "پیغامات {{from}} سے {{to}} تک رکے ہوئے ہیں۔",
+    "previewHelp": "ہنگامی صورت میں ابھی مدد حاصل کریں استعمال کریں۔"
   },
   "caseloadHealth": {
     "heading": "کلائنٹ لسٹ کی صحت",
@@ -990,7 +1189,9 @@
     "noPatterns": "ابھی تک کوئی قابلِ ذکر رویہ دریافت نہیں ہوا۔",
     "preferredTimePrefix": "عام طور پر اس دوران چیک ان کرتے ہیں",
     "recurringFeelings": "بار بار آنے والے جذبات",
-    "highStressTriggers": "زیادہ تناؤ کے محرکات"
+    "highStressTriggers": "زیادہ تناؤ کے محرکات",
+    "lowMood": "{{of}} میں سے {{count}} چیک ان میں موڈ 10 میں سے 3 یا اس سے کم تھا۔",
+    "days": "سب سے کم {{worst}} کو (اوسط {{worstAvg}})، سب سے زیادہ {{best}} کو (اوسط {{bestAvg}})۔"
   },
   "clientRequestPreviewDialog": {
     "defaultTitle": "رابطے کی درخواست",
@@ -1004,7 +1205,9 @@
     "theirNote": "ان کا نوٹ",
     "decline": "مسترد کریں",
     "accept": "قبول کریں",
-    "statusLabel": "حیثیت: {{status}}"
+    "statusLabel": "حیثیت: {{status}}",
+    "nameLabel": "نام",
+    "countryLabel": "ملک"
   },
   "clientTimeline": {
     "title": "کلائنٹ ٹائم لائن",
@@ -1028,7 +1231,12 @@
     "chatAria": "{{name}} کے ساتھ چیٹ کریں",
     "showLess": "کم دکھائیں",
     "tagLowEngagement": "کم مصروفیت",
-    "noCheckInsYet": "ابھی تک کوئی چیک ان ڈیٹا دستیاب نہیں۔"
+    "noCheckInsYet": "ابھی تک کوئی چیک ان ڈیٹا دستیاب نہیں۔",
+    "tagSafety": "حفاظتی نشانی",
+    "headingShort1": "توجہ",
+    "headingShort2": "درکار",
+    "lastActiveLine": "آخری بار فعال {{time}}",
+    "openAria": "{{name}} کھولیں"
   },
   "credentialReverificationBanner": {
     "title": "اسناد کی دوبارہ تصدیق جاری ہے",
@@ -1082,7 +1290,7 @@
   },
   "perClientMessagingToggle": {
     "title": "سیشنز کے درمیان پیغام رسانی کی اجازت دیں",
-    "description": "صرف اس کلائنٹ کے لیے آپ کی عمومی سیٹنگ کو اوورراइड کرتا ہے۔ بحرانی الرٹس بہرحال آتے رہیں گے۔",
+    "description": "صرف اس شخص کے لیے آپ کی عام سیٹنگ کی جگہ لیتا ہے۔ بحرانی الرٹس پھر بھی آتے ہیں۔",
     "updateError": "اپ ڈیٹ نہیں ہو سکا",
     "disabledTitle": "اس کلائنٹ کے لیے پیغام رسانی غیر فعال",
     "disabledDesc": "اس کلائنٹ کو ایک اطلاع نظر آئے گی کہ آپ صرف سیشنز کے اندر رابطہ کرتے ہیں۔",
@@ -1136,7 +1344,13 @@
       "جمعرات",
       "جمعہ",
       "ہفتہ"
-    ]
+    ],
+    "suppressShort": "تمام نوٹیفیکیشنز روک دیں",
+    "suppressDescShort": "کوئی پش یا ای میل نہیں۔ اشارے Theralink کھولنے پر نظر آتے ہیں۔",
+    "safetyShort": "حفاظتی نشانیاں مجھ تک ہمیشہ پہنچیں",
+    "safetyDescShort": "تجویز کردہ۔",
+    "addWindow": "دستیابی کا وقت شامل کریں",
+    "savesInstantly": "یہ فوراً محفوظ ہو جاتے ہیں۔"
   },
   "riskFlagClientCard": {
     "clientFallback": "کلائنٹ",
@@ -1208,7 +1422,24 @@
     "cancelSession": "سیشن منسوخ کریں",
     "message": "پیغام",
     "copyLink": "لنک کاپی کریں",
-    "cancelProposal": "تجویز منسوخ کریں"
+    "cancelProposal": "تجویز منسوخ کریں",
+    "peopleTab": "لوگ",
+    "age": "عمر",
+    "waitingForYou": "آپ کے منتظر",
+    "sessionsTab": "سیشنز",
+    "new": "نیا",
+    "freeIntro": "مفت تعارف",
+    "declinedRefunded": "آپ کے کلائنٹ کو پوری رقم واپس کر دی گئی ہے۔",
+    "timeTakenDesc": "آپ کے کلائنٹ کو پوری رقم واپس کر دی گئی ہے۔",
+    "declinedRefundFailed": "رقم واپس نہیں ہو سکی۔ اسے بلنگ، ادائیگیاں سے واپس کریں۔",
+    "timeTakenTitle": "وہ وقت اب دستیاب نہیں",
+    "youInvited": "آپ نے مدعو کیا",
+    "youOffered": "آپ کے پیش کیے گئے اوقات",
+    "sentAgo": "{{when}} بھیجا گیا",
+    "wantsToWork": "آپ کے ساتھ کام کرنا چاہتے ہیں",
+    "statusWaiting": "منتظر",
+    "lookingFor": "کس چیز میں مدد چاہیے",
+    "readIntake": "انٹیک پڑھیں"
   },
   "sessionSnapshotStrip": {
     "avgMood": "اوسط موڈ",
@@ -1267,7 +1498,9 @@
     "copyLink": "لنک کاپی کریں",
     "linkCopied": "لنک کاپی ہو گیا",
     "linkCopiedBody": "آپ کا کلائنٹ سائن ان کرنے کے فوراً بعد یہ مشق کھول سکتا ہے۔",
-    "previewFrom": "آپ کے معالج سے"
+    "previewFrom": "آپ کے معالج سے",
+    "edit": "ترمیم کریں",
+    "review": "بھیجنے سے پہلے دیکھیں"
   },
   "therapistAdminView": {
     "title": "ایڈمن",
@@ -1310,7 +1543,7 @@
     "anonymous": "گمنام"
   },
   "therapistDiscoveryPanel": {
-    "searchPlaceholder": "نام، مسئلے، تھراپی کی قسم، یا زبان سے تلاش کریں…",
+    "searchPlaceholder": "نام یا اپنی ضرورت سے تلاش کریں",
     "searchAriaLabel": "معالجین تلاش کریں",
     "locationAriaLabel": "مقام",
     "anywhereWorldwide": "دنیا میں کہیں بھی",
@@ -1336,7 +1569,10 @@
       "relationships": "تعلقات",
       "grief": "غم",
       "stressBurnout": "تناؤ اور تھکن"
-    }
+    },
+    "onlineChip": "آن لائن",
+    "where": "کہاں",
+    "noMatchesShort": "ابھی نئے کلائنٹس کے لیے کوئی دستیاب نہیں۔ نیچے دی گئی ڈائریکٹریز آزمائیں۔"
   },
   "therapistBottomNav": {
     "items": {
@@ -1352,7 +1588,8 @@
       "tasks": "کام",
       "workspace": "ورک اسپیس",
       "admin": "بلنگ اور پلان",
-      "settings": "سیٹنگز"
+      "settings": "سیٹنگز",
+      "saved": "محفوظ شدہ"
     },
     "navAriaLabel": "معالج نیویگیشن",
     "more": "مزید",
@@ -1363,7 +1600,14 @@
     "heading": "<1>Theralink</1> کو کام کرتے دیکھنے کے لیے اپنا پہلا کلائنٹ شامل کریں۔",
     "subtitle": "آپ کا ڈیش بورڈ اسی لمحے بھر جاتا ہے جب کوئی کلائنٹ چیک ان کرتا ہے۔ صرف ایک قدم۔",
     "addFirstClient": "اپنا پہلا کلائنٹ شامل کریں",
-    "browseAnyway": "بہرحال کنسول دیکھیں"
+    "browseAnyway": "بہرحال کنسول دیکھیں",
+    "headingShort": "اپنا پہلا کلائنٹ شامل کریں",
+    "subtitleShort": "آپ کا ڈیش بورڈ وہیں سے بھرتا جاتا ہے۔",
+    "addClient": "کلائنٹ شامل کریں",
+    "exampleTitle": "مثالی کلائنٹ کے ساتھ مشق کریں",
+    "exampleHint": "کوئی ای میل نہیں بھیجی جاتی",
+    "addExample": "مثالی کلائنٹ شامل کریں",
+    "browseConsole": "کنسول دیکھیں"
   },
   "therapistFeatureGate": {
     "tiers": {
@@ -1378,12 +1622,13 @@
     "upgradeBody": "آپ <strong>{{current}}</strong> پلان پر ہیں۔ اس خصوصیت کو کھولنے کے لیے <strong>{{target}}</strong> میں اپ گریڈ کریں۔"
   },
   "therapistInsightsView": {
-    "title": "Thera بصیرت",
+    "title": "بصیرتیں",
     "subtitle": "وہ اشارے جو Thera نے آپ کی فعال کلائنٹ لسٹ میں محسوس کیے ہیں۔ ایک ٹیپ میں کسی کو نجی نوٹ کے طور پر فائل کریں۔",
     "filters": {
       "all": "تمام",
-      "high": "اعلیٰ ترجیح",
-      "unread": "عمل نہیں کیا گیا"
+      "high": "توجہ درکار",
+      "unread": "عمل نہیں کیا گیا",
+      "well": "اچھا چل رہا ہے"
     },
     "loading": "لوڈ ہو رہا ہے…",
     "insightCount_one": "{{count}} بصیرت",
@@ -1402,7 +1647,17 @@
     "dismissFailedTitle": "مسترد نہیں ہو سکا",
     "filing": "فائل ہو رہا ہے…",
     "applyAsNote": "نوٹ کے طور پر لاگو کریں",
-    "dismissAria": "بصیرت مسترد کریں"
+    "dismissAria": "بصیرت مسترد کریں",
+    "retry": "دوبارہ کوشش کریں",
+    "saved": "محفوظ شدہ",
+    "sectionWell": "اچھا چل رہا ہے",
+    "loadFailed": "بصیرتیں لوڈ نہیں ہو سکیں۔ براہ کرم دوبارہ کوشش کریں۔",
+    "filterAria": "دکھائیں",
+    "sectionAttention": "توجہ درکار",
+    "emptyShort": "ابھی کوئی خاص بات نظر نہیں آتی۔",
+    "open": "کھولیں",
+    "openClientAria": "کلائنٹ {{name}} کھولیں",
+    "saveAsNote": "نوٹ کے طور پر محفوظ کریں"
   },
   "therapistInviteLinkCard": {
     "loadFailedTitle": "آپ کا دعوت لنک لوڈ نہیں ہو سکا",
@@ -1424,7 +1679,12 @@
     "share": "شیئر کریں",
     "generateNewLink": "نیا لنک بنائیں",
     "toggleAria": "دعوت لنک ٹوگل کریں",
-    "cardTitle": "آپ کا کلائنٹ دعوت لنک"
+    "cardTitle": "آپ کا کلائنٹ دعوت لنک",
+    "copy": "کاپی کریں",
+    "bodyShort": "جو بھی اسے کھولے گا آپ سے منسلک ہو جائے گا۔",
+    "orCode": "یا انہیں کوڈ دیں",
+    "shareLink": "لنک شیئر کریں",
+    "makeNewLink": "نیا لنک بنائیں"
   },
   "therapistLayout": {
     "clientDashboardAria": "کلائنٹ ڈیش بورڈ کھولیں",
@@ -1440,7 +1700,22 @@
     "defaultClientName": "کلائنٹ",
     "noMessagesYet": "ابھی تک کوئی پیغام نہیں",
     "backAria": "گفتگو پر واپس",
-    "selectConversation": "پیغامات دیکھنے کے لیے ایک گفتگو منتخب کریں۔"
+    "selectConversation": "پیغامات دیکھنے کے لیے ایک گفتگو منتخب کریں۔",
+    "all": "سب",
+    "unread": "غیر پڑھے",
+    "yesterday": "گزشتہ کل",
+    "filterLabel": "دکھائیں",
+    "waitingOnYou": "آپ کے منتظر · {{count}}",
+    "upToDate": "سب تازہ ترین",
+    "waiting": "{{time}} سے منتظر",
+    "question": "سوال · {{time}}",
+    "you": "آپ: ",
+    "sayHello": "ابھی کوئی پیغام نہیں · سلام کہیں",
+    "searchLabel": "کلائنٹس یا پیغامات تلاش کریں",
+    "loadFailed": "نئے پیغامات لوڈ نہیں ہو سکے۔ ہو سکتا ہے کوئی جواب کا منتظر ہو۔",
+    "noMatches": "کوئی گفتگو نہیں ملی۔",
+    "nextSession": "اگلا سیشن {{when}}",
+    "workspace": "ورک اسپیس"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1459,7 +1734,10 @@
     "emptyTitle": "کچھ نیا نہیں",
     "emptyDesc": "کلائنٹ کے اشارے اور پلیٹ فارم کی اپ ڈیٹس یہاں ظاہر ہوتی ہیں۔",
     "markRead": "پڑھا ہوا نشان زد کریں",
-    "dismiss": "مسترد کریں"
+    "dismiss": "مسترد کریں",
+    "newCount": "{{count}} نئے",
+    "caughtUpShort": "سب دیکھ لیا",
+    "settings": "سیٹنگز"
   },
   "therapistProfileView": {
     "title": "پیشہ ورانہ پروفائل",
@@ -1622,11 +1900,43 @@
       "playful": "خوش طبع"
     },
     "accepting": "نئے کلائنٹس قبول کر رہے ہیں",
-    "notAccepting": "نئے کلائنٹس نہیں لے رہے"
+    "notAccepting": "نئے کلائنٹس نہیں لے رہے",
+    "groups": {
+      "clientsSee": "کلائنٹس کیا دیکھتے ہیں",
+      "sessions": "سیشنز",
+      "account": "اکاؤنٹ"
+    },
+    "summaries": {
+      "availability": "سیشنز کے لیے آپ کے ہفتہ وار اوقات",
+      "delete": "اپنا پروفائل اور اکاؤنٹ ہٹائیں"
+    },
+    "billingRow": "بلنگ اور پلان",
+    "clientView": "کلائنٹ کا منظر",
+    "strength": "پروفائل کی مضبوطی",
+    "strengthHint": "{{items}} شامل کریں تاکہ کلائنٹس اعتماد سے انتخاب کر سکیں۔",
+    "strengthDone": "آپ کا پروفائل مکمل ہے۔",
+    "and": " اور ",
+    "missing": "کچھ کمی ہے",
+    "need": {
+      "photo": "ایک تصویر",
+      "bio": "ایک مختصر تعارف",
+      "clinical": "آپ کے کام کرنے کا طریقہ",
+      "fit": "آپ کن کے ساتھ کام کرتے ہیں",
+      "fees": "آپ کی فیس",
+      "formats": "آپ کے سیشن کے طریقے",
+      "credentials": "آپ کی تربیت"
+    },
+    "billingSummary_one": "{{count}} فعال کلائنٹ · منصوبے، انوائسز اور سپر بلز",
+    "billingSummary_other": "{{count}} فعال کلائنٹس · منصوبے، انوائسز اور سپر بلز",
+    "yearsShort_one": "{{count}} سال",
+    "yearsShort_other": "{{count}} سال"
   },
   "therapistRequestsView": {
-    "title": "جواب درکار درخواستیں",
-    "subtitle": "ہر رابطے اور سیشن درخواست کے لیے ایک ان باکس۔ موصول ہوا یا بھیجا گیا۔"
+    "title": "درخواستیں",
+    "subtitle": "ہر رابطے اور سیشن درخواست کے لیے ایک ان باکس۔ موصول ہوا یا بھیجا گیا۔",
+    "addClient": "کلائنٹ شامل کریں",
+    "waitingCount": "{{count}} آپ کے منتظر",
+    "nothingWaiting": "ابھی کچھ منتظر نہیں"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1651,7 +1961,15 @@
     "markComplete": "مکمل نشان زد کریں",
     "completeAndAddNotes": "مکمل کریں اور نوٹس شامل کریں",
     "markNoShow": "عدم حاضری",
-    "markedNoShowTitle": "سیشن کو عدم حاضری کے طور پر نشان زد کیا گیا"
+    "markedNoShowTitle": "سیشن کو عدم حاضری کے طور پر نشان زد کیا گیا",
+    "today": "آج",
+    "tomorrow": "کل",
+    "yesterday": "گزشتہ کل",
+    "headerToday": "آج {{count}} · اگلا {{when}}",
+    "headerNext": "اگلا {{when}}",
+    "headerNone": "ابھی کچھ بک نہیں",
+    "availability": "دستیابی",
+    "tabsLabel": "کون سے سیشنز"
   },
   "therapistSettingsView": {
     "title": "سیٹنگز",
@@ -1667,7 +1985,8 @@
       "tour": "پروڈکٹ ٹور",
       "support": "مدد اور معاونت",
       "bug": "خرابی کی اطلاع دیں",
-      "danger": "خطرناک زون"
+      "danger": "خطرناک زون",
+      "integrationsLong": "کیلنڈر اور ادائیگیاں"
     },
     "availabilityDesc": "اپنی پروفائل سے نئے سیشنز کے لیے دستیاب اوقات مقرر کریں۔",
     "manageAvailabilityInProfile": "پروفائل میں دستیابی کا نظم کریں",
@@ -1685,12 +2004,29 @@
     "saveFailedDesc": "پروفائل محفوظ کرنے میں ناکام۔",
     "savedTitle": "محفوظ ہو گیا",
     "savedDesc": "پروفائل کامیابی سے اپ ڈیٹ ہو گئی۔",
-    "deleteAccount": "اکاؤنٹ حذف کریں"
+    "deleteAccount": "اکاؤنٹ حذف کریں",
+    "subtitleShort": "کنسول کو اپنے طریقے سے چلائیں۔",
+    "valueOn": "آن",
+    "valueOff": "آف",
+    "groups": {
+      "practice": "آپ کی پریکٹس",
+      "app": "ایپ",
+      "privacy": "رازداری اور حفاظت",
+      "help": "مدد"
+    },
+    "messagingIntro": "کلائنٹس آپ تک کیسے پہنچ سکتے ہیں، اور کیا توقع رکھ سکتے ہیں۔",
+    "allowMessagingShort": "سیشنز کے درمیان پیغامات کی اجازت دیں",
+    "allowMessagingDescShort": "بحرانی الفاظ کے الرٹس آپ تک ہمیشہ پہنچتے ہیں۔ یہ سوئچ فوراً محفوظ ہو جاتا ہے۔",
+    "yourNotifications": "آپ کی نوٹیفیکیشنز"
   },
   "therapistSidebar": {
     "groups": {
       "main": "مین",
-      "manage": "انتظام"
+      "manage": "انتظام",
+      "today": "آج",
+      "insights": "بصیرتیں",
+      "yourPractice": "آپ کی پریکٹس",
+      "clientWork": "کلائنٹس"
     },
     "items": {
       "dashboard": "ڈیش بورڈ",
@@ -1705,7 +2041,8 @@
       "analytics": "تجزیات",
       "profile": "پروفائل",
       "admin": "بلنگ اور پلان",
-      "settings": "سیٹنگز"
+      "settings": "سیٹنگز",
+      "saved": "محفوظ شدہ"
     },
     "ariaNeedsAttention": "{{label}}، {{count}} کو توجہ درکار ہے",
     "note": "بہتر دیکھ بھال روشن تر دن لاتی ہے۔"
@@ -1737,7 +2074,24 @@
     "getStarted": "شروع کریں",
     "pro": "پرو",
     "proDesc": "کوئی کلائنٹ کی حد نہیں",
-    "bestValue": "بہترین قدر"
+    "bestValue": "بہترین قدر",
+    "yourPlan": "آپ کا منصوبہ",
+    "freeLimit": "3 کلائنٹس تک",
+    "starterLimit": "10 کلائنٹس تک",
+    "pilotUntil": "Theralink پائلٹ کے حصے کے طور پر {{date}} تک مفت۔ آپ سے رقم نہیں لی جائے گی۔",
+    "perMonth": "/ماہ",
+    "perYear": "/سال",
+    "clientsUnlimited": "{{current}} کلائنٹس · کوئی حد نہیں",
+    "clientsOf": "{{limit}} میں سے {{current}} کلائنٹس",
+    "nearLimitShort": "آپ اپنی کلائنٹ حد کے قریب ہیں۔",
+    "billingPeriod": "بلنگ کی مدت",
+    "annualSave": "سالانہ · 30% بچت",
+    "comparePlans": "پلانز کا موازنہ کریں",
+    "bestValueShort": "بہترین قیمت",
+    "current": "موجودہ",
+    "chooseAria": "{{plan}} چنیں",
+    "choose": "چنیں",
+    "everyPlan": "ہر پلان میں مکمل ڈیش بورڈ، ٹولز، پیش رفت کی ٹریکنگ اور AI سے سیشن کی تیاری شامل ہے۔ Pro آپ کو معاوضہ والے ماڈریٹر پروگرام میں شامل ہونے دیتا ہے۔"
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "کلائنٹ کی حد پوری ہو گئی",
@@ -1771,8 +2125,8 @@
       "afternoon": "دوپہر بخیر",
       "evening": "شام بخیر"
     },
-    "demoBanner": "آپ چند نمونہ کلائنٹس کے ساتھ تجربہ کر رہے ہیں۔",
-    "removeDemoClients": "نمونہ کلائنٹس ہٹائیں",
+    "demoBanner": "آپ کے پاس ایک مثالی کلائنٹ ہے۔ یہ فرضی ہے اور اسے کبھی ای میل نہیں بھیجی جاتی۔",
+    "removeDemoClients": "مثالی کلائنٹ ہٹائیں",
     "removingDemoClients": "ہٹایا جا رہا ہے…",
     "requestWaiting_one": "{{count}} کلائنٹ درخواست آپ کے جواب کا انتظار کر رہی ہے",
     "requestWaiting_other": "{{count}} کلائنٹ درخواستیں آپ کے جواب کا انتظار کر رہی ہیں",
@@ -1835,7 +2189,36 @@
     "openWorkspaceDesc": "سیشن نوٹس، ایجنڈے، گھریلو کام اور کلینیکل آلات ایک ہی جگہ پر۔",
     "defaultClientName": "کلائنٹ",
     "moodLabel": "موڈ",
-    "stressLabel": "تناؤ"
+    "stressLabel": "تناؤ",
+    "unreadSr": "غیر پڑھا",
+    "review": "جائزہ",
+    "quickNoteShort": "فوری نوٹ",
+    "clientView": "کلائنٹ کا منظر",
+    "quick.clients": "کلائنٹس",
+    "readBrief": "خلاصہ پڑھیں",
+    "joinVideo": "ویڈیو میں شامل ہوں",
+    "quick.messages": "پیغامات",
+    "quick.book": "بک کریں",
+    "todayWord": "آج کے",
+    "sessionsWord": "سیشنز",
+    "allSessions": "تمام سیشنز",
+    "nextSessionLine": "اگلا: {{when}} {{name}} کے ساتھ",
+    "bookSession": "سیشن بک کریں",
+    "videoCheckIns": "ویڈیو · {{count}} چیک ان",
+    "joinOpensShort": "شمولیت آغاز سے 10 منٹ پہلے کھلتی ہے۔",
+    "newRequests_one": "{{count}} نئی درخواست آپ کی منتظر ہے",
+    "newRequests_other": "{{count}} نئی درخواستیں آپ کی منتظر ہیں",
+    "bookAddClient": "کلائنٹ شامل کریں",
+    "exampleTitle": "مثالی کلائنٹ کے ساتھ مشق کریں",
+    "addExample": "مثالی کلائنٹ شامل کریں",
+    "quick": {
+      "workspace": "ورک اسپیس"
+    },
+    "exampleHint": "دعوتیں، اپنی فہرست اور کلائنٹ کا صفحہ دیکھیں۔ کوئی ای میل نہیں بھیجی جاتی۔",
+    "nothingToday": "آج کچھ بک نہیں",
+    "bookFor": "سیشن کس کے لیے ہے؟",
+    "bookForBody": "کلائنٹ چنیں، پھر تاریخ اور وقت چنیں۔",
+    "bookNoClients": "سیشن بک کرنے سے پہلے آپ کی فہرست میں کلائنٹ ہونا ضروری ہے۔"
   },
   "sessionSavingsCard": {
     "footer": "اس خلاصے کو پڑھنا = آپ کے سیشن کے آغاز میں <1>~{{minutes}} منٹ کی بچت</1>۔",
@@ -1993,7 +2376,12 @@
       "errorDesc": "سیشن کی تیاری تیار کرنے میں ناکام۔"
     },
     "loadErrorTitle": "آپ کا ڈیش بورڈ لوڈ نہیں ہو سکا",
-    "loadErrorDesc": "آپ کے کلائنٹس لوڈ کرنے میں کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔"
+    "loadErrorDesc": "آپ کے کلائنٹس لوڈ کرنے میں کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔",
+    "previewAsClient": {
+      "title": "کلائنٹ کی طرح پیش منظر دیکھیں",
+      "description": "اپنا پروفائل بالکل ویسے دیکھیں جیسے کلائنٹس دیکھتے ہیں۔"
+    },
+    "detailsMissing": "کلائنٹ کی کچھ معلومات لوڈ نہیں ہو سکیں، جن میں حفاظتی نشانیاں بھی ہو سکتی ہیں۔ اس صفحے کو سب ٹھیک نہ سمجھیں۔"
   },
   "welcome": {
     "meta": {
@@ -2070,6 +2458,24 @@
     "publicListing": {
       "title": "ابھی عوامی طور پر درج نہیں",
       "body": "آپ کی پروفائل (بشمول آپ نئے کلائنٹس قبول کر رہے ہیں یا نہیں) محفوظ ہو گئی ہے، مگر جب تک آپ کی درخواست منظور نہیں ہوتی یہ 'معالج تلاش کریں' میں ظاہر نہیں ہوگی۔"
+    },
+    "v2": {
+      "kicker": "معالج کی درخواست",
+      "pendingTitle": "ہم آپ کی تفصیلات جانچ رہے ہیں",
+      "pendingSub": "عموماً 24 گھنٹوں کے اندر۔ ہم آپ کو ای میل کریں گے۔",
+      "progressLabel": "درخواست کی پیش رفت",
+      "stepSent": "درخواست بھیج دی گئی",
+      "stepChecking": "آپ کی اسناد کی جانچ",
+      "stepCheckingBody": "آپ کا لائسنس اور دستاویزات",
+      "stepUnlock": "کنسول کھل جاتا ہے",
+      "stepUnlockBody": "اگلی بار سائن ان کرنے پر آپ سیدھے اندر جائیں گے",
+      "whileYouWait": "انتظار کے دوران",
+      "tryTitle": "کلائنٹ کے طور پر آزمائیں",
+      "tryBody": "چیک ان کریں اور ایک لمحہ کھولیں، جیسے آپ کے کلائنٹس کریں گے",
+      "profileTitle": "آپ کا پروفائل محفوظ ہو گیا",
+      "profileBody": "منظوری کے بعد یہ معالج تلاش کریں میں ظاہر ہوتا ہے",
+      "question": "اپنی درخواست کے بارے میں سوال؟",
+      "clientDashboard": "کلائنٹ ڈیش بورڈ پر جائیں"
     }
   },
   "profilePage": {
@@ -2195,7 +2601,12 @@
     "yearsLicensedLabel": "لائسنس کے سال",
     "awardsLabel": "ایوارڈز",
     "publicationsLabel": "اشاعتیں",
-    "feeRangeLabel": "فیس کی حد"
+    "feeRangeLabel": "فیس کی حد",
+    "memoryLinkTitle": "Thera کو کیا یاد ہے",
+    "memoryLinkDescription": "Thera نے آپ کے بارے میں جو یاد رکھا ہے اسے دیکھیں اور سنبھالیں۔",
+    "feeApproxFrom": "آپ کی کرنسی میں تقریباً {{approx}} سے",
+    "ratesCredit": "شرح تبادلہ: ExchangeRate-API",
+    "feeApprox": "آپ کی کرنسی میں تقریباً {{approx}}"
   },
   "onboarding": {
     "meta": {
@@ -2298,7 +2709,12 @@
       "challengeLabel": "سیشنز کے درمیان سب سے بڑا چیلنج",
       "challengeHint": "اختیاری۔ ایک یا زیادہ منتخب کریں۔",
       "challengeOtherPlaceholder": "ہمیں مزید بتائیں",
-      "referralLabel": "آپ نے Theralink کے بارے میں کیسے سنا؟ *"
+      "referralLabel": "آپ نے Theralink کے بارے میں کیسے سنا؟ *",
+      "clientsNowLabel": "کلائنٹس جنہیں آپ ابھی دیکھتے ہیں",
+      "loseTimeLabel": "آپ کا سب سے زیادہ وقت کہاں ضائع ہوتا ہے؟",
+      "mainApproachLabel": "بنیادی طریقہ کار",
+      "nameRowLabel": "نام",
+      "titleShort": "عنوان"
     },
     "step2": {
       "accreditationBodyLabel": "منظوری دینے والا ادارہ *",
@@ -2349,7 +2765,14 @@
       "feePlaceholder": "مثلاً 60",
       "slidingScaleLabel": "سلائیڈنگ اسکیل دستیاب",
       "availabilityLabel": "عام دستیابی *",
-      "acceptingClientsLabel": "فی الحال نئے کلائنٹس قبول کر رہے ہیں"
+      "acceptingClientsLabel": "فی الحال نئے کلائنٹس قبول کر رہے ہیں",
+      "lead": "منسلک ہونے سے آپ کے معالج دیکھ سکتے ہیں کہ سیشنز کے درمیان کا وقت کیسا گزر رہا ہے اور آپ کو مشق کے لیے چیزیں بھیج سکتے ہیں۔ آپ چنتے ہیں کہ وہ کیا دیکھیں۔",
+      "chooseHow": "آپ کیسے منسلک ہونا چاہیں گے؟",
+      "inviteAfterSetup": "ابھی کچھ نہیں بھیجا گیا۔ آپ کا سیٹ اپ مکمل ہونے پر ہم بالکل دکھاتے ہیں کہ آپ کے معالج کیا دیکھ سکیں گے، اور دعوت صرف آپ کی رضامندی پر جاتی ہے۔",
+      "skipNote": "تیار نہیں؟ اسے خالی چھوڑ کر آگے بڑھیں۔ آپ بعد میں میرے معالج سے منسلک ہو سکتے ہیں۔",
+      "howIWorkLabel": "آپ کے ساتھ تھراپی کیسی محسوس ہوتی ہے",
+      "howIWorkHintRequired": "آپ کے ساتھ سیشنز کیسے محسوس ہوتے ہیں اور آپ مل کر کن چیزوں پر کام کرتے ہیں۔",
+      "howIWorkPlaceholder": "مثلاً: ہم مل کر بار بار آنے والے خیالات کو سلجھائیں گے اور ایک چھوٹے ٹول کی مشق کریں گے جسے آپ سیشنز کے درمیان استعمال کر سکیں۔"
     },
     "step4": {
       "educationLabel": "تعلیم اور تربیت",
@@ -2373,7 +2796,7 @@
       "socialLinksLabel": "سوشل لنکس",
       "linkedinPlaceholder": "LinkedIn URL",
       "instagramPlaceholder": "Instagram URL",
-      "twitterPlaceholder": "X / Twitter URL"
+      "twitterPlaceholder": "X / Twitter کا URL"
     },
     "step6": {
       "officeAddressLabel": "دفتر کا پتہ",
@@ -2402,7 +2825,7 @@
       "welcomeMessagePlaceholder": "مثلاً پہلا قدم اٹھانے کا شکریہ۔ رابطہ کرنا آسان نہیں ہوتا۔ مجھے خوشی ہے آپ یہاں ہیں۔",
       "firstSessionLabel": "پہلے سیشن میں کیا توقع رکھیں (لازمی)",
       "firstSessionPlaceholder": "مثلاً ہم گھنٹے کا زیادہ تر حصہ یہ سمجھنے میں گزاریں گے کہ آپ کو یہاں کیا لایا، اور میں آپ کے کام کرنے کے طریقے سے متعلق کسی بھی سوال کا جواب دوں گا۔",
-      "philosophyLabel": "علاج کا فلسفہ (لازمی)",
+      "philosophyLabel": "علاج کا فلسفہ (اختیاری، آپ اسے بعد میں شامل کر سکتے ہیں)",
       "philosophyPlaceholder": "مثلاً میرا ماننا ہے کہ تھراپی بہترین کام کرتی ہے جب یہ باہمی، تجسس پر مبنی، اور جسم کے ساتھ ساتھ ذہن میں بھی بنیاد رکھتی ہے۔"
     },
     "step8": {
@@ -2444,6 +2867,27 @@
       "continue": "جاری رکھیں",
       "submitting": "جمع ہو رہا ہے…",
       "submitForReview": "جائزے کے لیے جمع کریں"
+    },
+    "stages": {
+      "review": "جائزہ",
+      "practice": "آپ کی پریکٹس",
+      "about": "آپ کے بارے میں",
+      "credentials": "اسناد",
+      "clients": "آپ کیسے کام کرتے ہیں"
+    },
+    "progressSaved": "آپ کی پیش رفت محفوظ ہو گئی",
+    "lifeExperience": {
+      "detailLabel": "“{{label}}” کے بارے میں تھوڑا اور (اختیاری)",
+      "detailPlaceholder": "کیا ہو رہا ہے، اور یہ کب سامنے آتا ہے"
+    },
+    "leftToAddCount": "{{count}} چیزیں شامل کرنا باقی ہیں",
+    "leftToAdd": "{{count}} باقی: {{items}}",
+    "savedOnPhone": "سائن اپ کرنے تک اس ڈیوائس پر محفوظ",
+    "logIn": "لاگ ان کریں",
+    "stageOf": "قدم {{n}} از {{total}}",
+    "sections": {
+      "you": "آپ",
+      "howYouWork": "آپ کیسے کام کرتے ہیں"
     }
   },
   "signup": {
@@ -2590,7 +3034,8 @@
       "body": "ہماری ٹیم آپ کی اسناد کا جائزہ لے گی، عام طور پر چند منٹوں میں، زیادہ سے زیادہ 24 گھنٹے میں۔ اپنے ان باکس پر نظر رکھیں۔ فیصلہ ہونے پر ہم آپ کو فوراً مطلع کریں گے۔",
       "body2": "انتظار کرتے ہوئے، آپ Theralink اسی طرح استعمال کر سکتے ہیں جیسے کلائنٹس کرتے ہیں۔ ایک چیک ان آزمائیں، آلات دریافت کریں، ان کی طرف سے تجربہ دیکھیں۔",
       "viewStatus": "درخواست کی حیثیت دیکھیں",
-      "exploreWhileWait": "انتظار کرتے ہوئے Theralink دریافت کریں"
+      "exploreWhileWait": "انتظار کرتے ہوئے Theralink دریافت کریں",
+      "message": "Theralink میں خوش آمدید۔"
     },
     "step1": {
       "title": "اپنا اکاؤنٹ بنائیں",
@@ -2713,7 +3158,7 @@
         "availabilityWindowsHelper": "ان اوقات پر ٹیپ کریں جب آپ عام طور پر کلائنٹس دیکھنے کے لیے فارغ ہوں۔ آپ کی عوامی پروفائل پر دکھایا جاتا ہے۔ آپ اسے کسی بھی وقت بہتر کر سکتے ہیں۔"
       },
       "sub6": {
-        "intro": "ذیل میں سب کچھ اختیاری ہے۔ آپ کی بھری ہوئی فیلڈز آپ کی عوامی پروفائل پر ظاہر ہوں گی اور کلائنٹس کو فیصلہ کرنے میں مدد دیں گی کہ آیا آپ موزوں ہیں۔",
+        "intro": "نیچے دی گئی ہر چیز اختیاری ہے۔ آپ جو خانے بھریں گے وہ آپ کے عوامی پروفائل پر ظاہر ہوں گے اور کلائنٹس کو یہ طے کرنے میں مدد دیں گے کہ آپ موزوں ہیں یا نہیں۔",
         "professionalExtras": "پیشہ ورانہ اضافے",
         "introVideoLabel": "تعارفی ویڈیو کا URL",
         "introVideoPlaceholder": "https://youtube.com/…",
@@ -2853,7 +3298,17 @@
     "suggestionReply": "{{name}} کو جواب دیں",
     "completedCount": "مکمل ({{count}})",
     "empty": "ابھی تک کوئی کام نہیں۔ اوپر ایک شامل کریں یا کسی تجویز پر کلک کریں۔",
-    "removeTaskAria": "کام ہٹائیں: {{text}}"
+    "removeTaskAria": "کام ہٹائیں: {{text}}",
+    "suggestCheckOn": "{{name}} کا حال دیکھیں",
+    "suggestReply": "{{name}} کو جواب دیں",
+    "reasonRisk": "توجہ کے لیے نشان زد",
+    "reasonReply": "آپ کو پیغام بھیجا",
+    "headerSummary": "کرنے کے {{count}} کام",
+    "headerSummarySuggested": "کرنے کے {{count}} کام · {{suggested}} تجویز کردہ",
+    "addSuggestionAria": "کام شامل کریں: {{text}}",
+    "toDo": "کرنے کے کام",
+    "emptyShort": "کرنے کو کچھ نہیں۔ اوپر کوئی کام شامل کریں۔",
+    "doneTitle": "مکمل · {{count}}"
   },
   "clientsTab": {
     "pendingInvitationsCount_one": "{{count}} دعوت جواب کا انتظار کر رہی ہے",
@@ -2864,7 +3319,11 @@
     "inviteButton": "کلائنٹ کو دعوت دیں",
     "needsAttentionTitle": "توجہ درکار",
     "needsAttentionCount_one": "{{count}} کلائنٹ جس کے موجودہ حفاظتی اشارے کا جائزہ لینا ہے",
-    "needsAttentionCount_other": "{{count}} کلائنٹس جن کے موجودہ حفاظتی اشارے کا جائزہ لینا ہے"
+    "needsAttentionCount_other": "{{count}} کلائنٹس جن کے موجودہ حفاظتی اشارے کا جائزہ لینا ہے",
+    "noClientsYet": "ابھی کوئی کلائنٹ نہیں",
+    "headerSummaryAttention": "{{count}} فعال · {{attention}} کو توجہ درکار",
+    "headerSummary": "{{count}} فعال",
+    "addShort": "شامل کریں"
   },
   "sessionCharges": {
     "heading": "سیشن کے معاوضے",
@@ -2886,7 +3345,12 @@
     "markPaid": "ادا شدہ نشان زد کریں",
     "markUnpaid": "غیر ادا شدہ نشان زد کریں",
     "fetchError": "معاوضے لوڈ نہیں ہو سکے۔ براہ کرم دوبارہ کوشش کریں۔",
-    "updateError": "معاوضہ اپ ڈیٹ نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔"
+    "updateError": "معاوضہ اپ ڈیٹ نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔",
+    "refundConfirm": "یہ ادائیگی اپنے کلائنٹ کو پوری واپس کریں؟ اسے واپس نہیں کیا جا سکتا۔",
+    "refundError": "یہ ادائیگی واپس نہیں کی جا سکی۔",
+    "refunded": "پوری رقم واپس کر دی گئی",
+    "lateCancel": "تاخیر سے منسوخی: فیس رکھ لی گئی",
+    "issueRefund": "پوری رقم واپس کریں"
   },
   "clientDetailPanel": {
     "backAria": "واپس",
@@ -2909,12 +3373,208 @@
     "errorDesc": "براہ کرم دوبارہ کوشش کریں۔ اگر یہ جاری رہے تو معاونت سے رابطہ کریں۔"
   },
   "therapistSaved": {
-    "statusDone": "مکمل"
+    "statusDone": "مکمل",
+    "tabs": {
+      "all": "سب",
+      "homework": "ہوم ورک",
+      "sessions": "سیشنز",
+      "session": "سیشن نوٹس",
+      "quick": "فوری نوٹس",
+      "notes": "نوٹس",
+      "practices": "مشقیں"
+    },
+    "unknownClient": "کلائنٹ",
+    "kinds": {
+      "quick": "فوری نوٹ",
+      "session": "سیشن نوٹ",
+      "sessionNotes": "سیشن نوٹس",
+      "practice": "مشق"
+    },
+    "retry": "دوبارہ کوشش کریں",
+    "title": "محفوظ شدہ",
+    "groupWeek": "اس ہفتے",
+    "detail": {
+      "type": "قسم",
+      "completed": "مکمل",
+      "link": "لنک",
+      "sessionType": "سیشن کی قسم",
+      "sessionDate": "سیشن کی تاریخ",
+      "due": "آخری تاریخ",
+      "clientNotes": "کلائنٹ کی عکاسی"
+    },
+    "groupEarlier": "پہلے کے",
+    "filterLabel": "دکھائیں",
+    "subtitle": "آپ کی محفوظ کی ہوئی ہر چیز: فوری نوٹس، سیشن نوٹس اور آپ کا بھیجا ہوا ہوم ورک۔",
+    "searchPlaceholder": "کلائنٹ یا متن سے تلاش کریں",
+    "loadError": "ہم آپ کی محفوظ چیزیں لوڈ نہیں کر سکے۔",
+    "empty": "ابھی کچھ محفوظ نہیں۔ آپ کے محفوظ کیے گئے نوٹس اور ہوم ورک یہاں ظاہر ہوں گے۔",
+    "noResults": "آپ کی تلاش سے کچھ نہیں ملا۔",
+    "openClient": "ورک اسپیس میں کھولیں",
+    "statusCompleted": "مکمل",
+    "statusOpen": "ابھی مکمل نہیں",
+    "headerSummary": "{{notes}} نوٹس · {{practices}} مشقیں بھیجی گئیں",
+    "practiceSent": "مشق بھیجی گئی",
+    "emptyShort": "ابھی کچھ محفوظ نہیں۔ آپ کے بھیجے ہوئے نوٹس اور مشقیں یہاں ظاہر ہوں گی۔",
+    "copied": "کاپی ہو گیا",
+    "noText": "اس چیز کے ساتھ کوئی تحریری متن محفوظ نہیں ہوا۔",
+    "copy": "متن کاپی کریں"
   },
   "therapistRow": {
-    "notTaking": "نئے کلائنٹس نہیں لے رہے"
+    "notTaking": "نئے کلائنٹس نہیں لے رہے",
+    "years_one": "{{count}} سال",
+    "years_other": "{{count}} سال",
+    "therapist": "معالج",
+    "video": "ویڈیو",
+    "inPerson": "بالمشافہ",
+    "both": "ویڈیو یا بالمشافہ"
   },
   "practiceSuggestions": {
-    "done": "مکمل"
+    "done": "مکمل",
+    "moment": "لمحہ",
+    "exercise": "مشق",
+    "notNow": "ابھی نہیں",
+    "title": "سیشنز کے درمیان کے لیے کچھ؟",
+    "body": "آپ کے ابھی لکھے ہوئے کے مطابق۔ آپ کے چننے تک کچھ نہیں بھیجا جاتا۔",
+    "instructions": "ہمارے اگلے سیشن سے پہلے یہ آزمائیں۔ چند منٹ کافی ہیں۔",
+    "sentToast": "{{name}} کو بھیجا گیا",
+    "yourClient": "آپ کا کلائنٹ",
+    "failed": "یہ نہیں بھیجا جا سکا۔ براہ کرم دوبارہ کوشش کریں۔",
+    "fits": "\"{{words}}\" کے لیے موزوں",
+    "sentLabel": "{{title}} بھیج دیا گیا",
+    "sendLabel": "{{title}} بھیجیں",
+    "sent": "بھیج دیا",
+    "send": "بھیجیں"
+  },
+  "sharedEntries": {
+    "filterAll": "سب",
+    "typeCheckin": "چیک ان",
+    "typeMoment": "لمحہ",
+    "filterCheckins": "چیک ان",
+    "filterAria": "دکھائیں",
+    "typePractice": "مشق",
+    "filterPractices": "مشقیں",
+    "title": "آپ کے ساتھ شیئر کیا گیا",
+    "subtitle": "{{name}} نے جو شیئر کرنا چاہا۔ نئے پہلے۔",
+    "error": "ہم شیئر کی گئی چیزیں لوڈ نہیں کر سکے۔ براہ کرم بعد میں دوبارہ کوشش کریں۔",
+    "empty": "{{name}} نے ابھی کچھ شیئر نہیں کیا۔ نئے چیک ان، تحریر اور مشقیں شیئر ہونے پر یہاں ظاہر ہوتی ہیں۔",
+    "filterAllCount": "سب · {{count}}",
+    "filterWriting": "تحریر",
+    "typeCapture": "تحریر",
+    "noneOfType": "ابھی اس قسم کا کچھ نہیں۔",
+    "showOlder": "پرانے دکھائیں",
+    "beforeConnecting": "منسلک ہونے سے پہلے",
+    "checkinNoWords": "بغیر نوٹ کے چیک ان کیا۔",
+    "feelingWords": "احساسات کے الفاظ",
+    "thisPerson": "یہ فرد",
+    "new": "نیا"
+  },
+  "assignmentReview": {
+    "due": "آخری تاریخ {{date}}",
+    "types": {
+      "moment": "لمحہ",
+      "custom": "مشق",
+      "library_guide": "لائبریری گائیڈ",
+      "track": "پروگرام",
+      "module": "پروگرام ماڈیول",
+      "assessment": "سوالنامہ",
+      "skill": "مہارت",
+      "journal_prompt": "لکھنے کا اشارہ",
+      "external_link": "لنک"
+    },
+    "meta": "{{kind}} · {{sent}} کو بھیجا گیا",
+    "yourNote": "{{name}} کے نام آپ کا نوٹ",
+    "noNote": "آپ نے کوئی نوٹ شامل نہیں کیا۔",
+    "readGuide": "گائیڈ پڑھیں",
+    "openLink": "لنک کھولیں",
+    "whereTheyAre": "{{name}} کہاں تک پہنچے",
+    "notDoneYet": "{{name}} کے مکمل کرنے پر ان کی لکھی ہوئی بات آپ کو یہاں نظر آئے گی۔"
+  },
+  "matching": {
+    "back": "واپس",
+    "again": "دوبارہ شروع کریں",
+    "skip": "چھوڑ دیں",
+    "therapist": "معالج",
+    "foldedHint": "مناسب انتخاب تلاش کرنے کے لیے تین فوری سوالات۔",
+    "concern": "آپ کو کس چیز میں معاونت چاہیے؟",
+    "style": "آپ کون سا طریقہ پسند کریں گے؟",
+    "language": "آپ کون سی زبان پسند کریں گے؟",
+    "title": "چننے میں میری مدد کریں",
+    "stepOf": "سوال {{total}} میں سے {{current}}",
+    "see": "ممکنہ موزوں انتخاب دیکھیں",
+    "next": "اگلا",
+    "note": "صرف ان کے عوامی پروفائل کی بنیاد پر۔ یہ طبی سفارش نہیں ہے۔",
+    "view": "دیکھیں",
+    "none": "ابھی کوئی قریبی مطابقت نہیں۔ نیچے سب کو دیکھیں۔"
+  },
+  "sharedEntryDetail": {
+    "helpedAnswer": {
+      "yes": "جی ہاں، مدد ملی",
+      "no": "زیادہ نہیں",
+      "somewhat": "کچھ حد تک"
+    },
+    "checkinTitle": "{{name}} کا چیک ان",
+    "writingTitle": "{{name}} کی لکھی ہوئی کوئی بات",
+    "beforeConnecting": "آپ کے منسلک ہونے سے پہلے کا۔ {{name}} نے اسے شیئر کرنا چاہا۔",
+    "error": "ہم اسے نہیں کھول سکے۔ براہ کرم بعد میں دوبارہ کوشش کریں۔",
+    "missing": "{{name}} اب اسے شیئر نہیں کر رہے۔",
+    "conversation": "گفتگو",
+    "inTheirWords": "ان کے الفاظ میں",
+    "carrying": "کیا بوجھ ہے",
+    "body": "انہیں یہ کہاں محسوس ہوا",
+    "plan": "انہوں نے جو منصوبہ بنایا",
+    "helped": "کیا اس سے مدد ملی؟",
+    "noWriting": "کچھ لکھے بغیر کیا۔",
+    "afterwards": "بعد میں"
+  },
+  "therapistInsightsHub": {
+    "title": "بصیرتیں",
+    "subtitle": "پچھلے 2 ہفتے، آپ کے کلائنٹس کی شیئر کی ہوئی چیزوں سے",
+    "tabsAria": "بصیرتوں کے حصے",
+    "patterns": "رویے",
+    "numbers": "اعداد"
+  },
+  "sessionBrief": {
+    "patterns": "رویے",
+    "inTheirWords": "ان کے الفاظ میں",
+    "overview": "فوری جائزہ",
+    "theirWeekDays": "ان کا ہفتہ، دن بہ دن",
+    "triggers": "محرکات",
+    "helping": "کیا مدد کر رہا ہے",
+    "progress": "پچھلے سیشن کے بعد کی پیش رفت",
+    "discuss": "بات کرنے کے لیے",
+    "quietDay": "کچھ شیئر نہیں کیا گیا",
+    "dayFelt": "ان کے چنے ہوئے احساسات",
+    "safetyTitle": "حفاظت پہلے",
+    "noSafety": "کوئی کھلی حفاظتی نشانی یا الرٹ نہیں۔",
+    "goingOn": "وہ کس حال سے گزر رہے ہیں",
+    "mayNotSay": "شاید وہ خود ذکر نہ کریں",
+    "wantToTalk": "وہ اس بارے میں بات کرنا چاہتے ہیں",
+    "fromThem": "ان کی طرف سے",
+    "fromYou": "آپ کی طرف سے",
+    "startWith": "اس سیشن کی توجہ",
+    "youCouldAsk": "آپ پوچھ سکتے ہیں",
+    "earlierNotes": "آپ کے پہلے کے نوٹس سے",
+    "thingsToPickUp_one": "آگے بڑھانے کی {{count}} بات",
+    "thingsToPickUp_other": "آگے بڑھانے کی {{count}} باتیں",
+    "planGoals": "منصوبہ اور اہداف",
+    "lines_one": "{{count}} سطر",
+    "lines_other": "{{count}} سطریں",
+    "basedOn": "بنیاد",
+    "footer": "AI سے صرف آپ کے کلائنٹ کی شیئر کی ہوئی اور آپ کی ریکارڈ کی ہوئی باتوں سے لکھا گیا۔ کبھی ریٹنگز نہیں، کبھی تشخیص نہیں۔"
+  },
+  "replyDraft": {
+    "title": "تجویز کردہ جواب",
+    "kicker": "تجویز کردہ جواب · بھیجنے سے پہلے ترمیم کریں",
+    "loading": "جواب کا مسودہ تیار ہو رہا ہے…",
+    "use": "یہ استعمال کریں",
+    "shorter": "مختصر",
+    "shortening": "مختصر کیا جا رہا ہے…",
+    "dismiss": "ہٹا دیں",
+    "crisis": "{{name}} کے پیغام پر آپ کے حفاظتی اقدامات کی ضرورت ہو سکتی ہے۔ اس کے لیے کوئی تجویز کردہ جواب نہیں۔"
+  },
+  "sharingPending": {
+    "title": "اس کلائنٹ نے ابھی نہیں چنا کہ کیا شیئر کرنا ہے",
+    "body": "Theralink ان کے ایپ کھولنے پر پوچھتا ہے، اور جواب دینے تک یہاں کچھ ظاہر نہیں ہوتا۔ شیئر کرنا ان کا اختیار ہے، اس لیے اس پر مل کر بات کرنا مددگار ہو سکتا ہے۔",
+    "briefBody": "جب تک وہ ایپ میں سوال کا جواب نہ دیں، یہ خلاصہ صرف آپ کے اپنے نوٹس استعمال کر سکتا ہے۔ شیئر کرنا ان کا اختیار ہے، اس لیے اس پر مل کر بات کرنا مددگار ہو سکتا ہے۔"
   }
 }

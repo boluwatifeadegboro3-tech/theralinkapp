@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Lagu Terpandu",
+    "title": "Program saya",
     "backToDashboard": "Dasbor"
   },
   "libraryPage": {
@@ -29,15 +29,78 @@
       "self-esteem": "Harga diri",
       "boundaries": "Batasan",
       "grief": "Duka",
-      "healthy-habits": "Kebiasaan sehat"
-    }
+      "healthy-habits": "Kebiasaan sehat",
+      "trauma-informed": "Dukungan berbasis pemahaman trauma",
+      "loneliness": "Kesepian",
+      "life-transitions": "Peralihan hidup",
+      "work-and-money": "Pekerjaan dan uang",
+      "identity-and-meaning": "Identitas dan makna",
+      "parenting": "Pengasuhan",
+      "pressure-and-overload": "Tekanan dan beban berlebih",
+      "body-image-and-eating": "Citra tubuh dan makan",
+      "neurodivergence": "Neurodivergensi",
+      "addiction-and-recovery": "Kecanduan dan pemulihan"
+    },
+    "themes": {
+      "more": "Lainnya"
+    },
+    "commonQuestions": "Pertanyaan umum",
+    "start": "Mulai",
+    "startHere": "Mulai di sini",
+    "saved": "Tersimpan",
+    "tryAgain": "Coba lagi",
+    "pickedTitle": "Dipilih untuk Anda",
+    "pickedChose": "Anda memilih {{label}}",
+    "pickedSignup": "Dari pendaftaran Anda",
+    "pickedMoments": "Dari Momen Anda",
+    "pickedReads": "Bacaan yang dipilih untuk Anda",
+    "pickedWrote": "Anda menulis tentang {{label}} minggu ini",
+    "save": "Simpan",
+    "minRead": "{{count}} mnt baca",
+    "inShort": "Singkatnya",
+    "lastReviewed": "Terakhir ditinjau",
+    "tryThisNow": "Coba ini sekarang",
+    "couldNotLoad": "Bacaan ini tidak dapat dimuat. Periksa koneksi Anda dan coba lagi.",
+    "relatedReads": "Bacaan terkait",
+    "subtitlePlain": "Bacaan singkat dan kursus.",
+    "firstWeekKicker": "7 hari · Opsional",
+    "weekCourseTitle": "Seminggu untuk keluar dari kebuntuan",
+    "weekCourseDescription": "Satu pertanyaan dan satu langkah praktis setiap hari, selama tujuh hari. Jalani sesuai kecepatan Anda.",
+    "searching": "Mencari…",
+    "startHereReads": "Bacaan untuk memulai"
   },
   "list": {
     "recommended": "Direkomendasikan untuk Anda",
     "allTracks": "Semua Lagu",
     "progress": "{{percent}}% selesai",
     "modules": "{{count}} modul",
-    "estimatedTime": "{{minutes}} mnt"
+    "estimatedTime": "{{minutes}} mnt",
+    "bug": "Laporkan masalah",
+    "organisation": "Organisasi",
+    "privacySafety": "Privasi dan keselamatan",
+    "helpGroup": "Bantuan",
+    "therapist": "Terapis",
+    "help": "Bantuan dan dukungan",
+    "dark": "Gelap",
+    "system": "Otomatis",
+    "light": "Terang",
+    "large": "Besar",
+    "small": "Kecil",
+    "normal": "Normal",
+    "appearance": "Tampilan dan ukuran teks",
+    "tone": "Cara Thera berbicara",
+    "suggestions": "Saran yang dipersonalisasi",
+    "privacy": "Privasi dan data",
+    "location": "Lokasi dan zona waktu",
+    "delete": "Hapus akun",
+    "subtitle": "Atur Theralink sesuai cara Anda.",
+    "yourApp": "Aplikasi Anda",
+    "appearanceShort": "Tampilan",
+    "textSize": "Ukuran teks",
+    "yourCare": "Perawatan Anda",
+    "therapistValue": "Hubungkan atau undang",
+    "organisationValue": "Gabung dengan kode",
+    "feedback": "Kirim masukan"
   },
   "module": {
     "complete": "Selesaikan Modul",
@@ -118,7 +181,10 @@
     "breatheIn": "Tarik napas...",
     "hold": "Tahan...",
     "breatheOut": "Hembuskan napas...",
-    "noPressure": "Tanpa tekanan. Tutup kapan saja."
+    "noPressure": "Tanpa tekanan. Tutup kapan saja.",
+    "finish": "Selesai",
+    "stepOf": "Langkah {{current}} dari {{total}}",
+    "nextStep": "Langkah berikutnya"
   },
   "lessonCard": {
     "audioIssueTitle": "Masalah pemutaran audio",
@@ -131,7 +197,8 @@
     "ariaPlayAudio": "Putar audio untuk pelajaran ini",
     "exerciseLabel": "Latihan",
     "purposeLabel": "Tujuan: {{purpose}}",
-    "instructionsLabel": "Petunjuk"
+    "instructionsLabel": "Petunjuk",
+    "optionalPractice": "Latihan opsional"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -159,7 +226,8 @@
     "listen": "Dengarkan",
     "ttsWhyThisHappens": "Mengapa ini terjadi.",
     "ttsWhatToDo": "Apa yang harus dilakukan.",
-    "ttsLowEnergyPrefix": "Jika hari ini terasa berat, ini tetap dihitung: {{option}}"
+    "ttsLowEnergyPrefix": "Jika hari ini terasa berat, ini tetap dihitung: {{option}}",
+    "references": "Referensi dan bacaan lanjutan"
   },
   "moduleFeedback": {
     "question": "Apakah ini membantu hari ini?",
@@ -174,7 +242,9 @@
     "trackLessonProgress": "{{trackName}} · Pelajaran {{current}} dari {{total}}",
     "practiceWithGuidance": "Berlatih dengan Panduan (2 mnt)",
     "completed": "Selesai",
-    "markAsComplete": "Tandai Selesai"
+    "markAsComplete": "Tandai Selesai",
+    "completeAndContinue": "Selesaikan modul dan lanjutkan",
+    "finishLessonsFirst": "Baca semua pelajaran untuk menyelesaikan modul ini."
   },
   "outcomeStatement": {
     "position": {

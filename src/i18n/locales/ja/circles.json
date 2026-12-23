@@ -73,7 +73,7 @@
     "explainer": "サークルは、モデレーターが進行するライブのグループセッションです。訓練を受けたモデレーターが各回を開始し、進行します。メンバーになると参加リンクが表示されます。",
     "riskFlagNotice": "現在、サークルへのアクセスが一時的に制限されています。<link>ヘルプページ</link>をご覧ください。",
     "couldNotLoadCircles": "サークルを読み込めませんでした。通信環境か、私たちのサーバー側に一時的な問題があるかもしれません。",
-    "noCirclesAvailable": "現在参加できるサークルはありません。しばらくしてからまた確認してください。",
+    "noCirclesAvailable": "現在参加を受け付けているサークルはありません。新しいサークルは定期的に始まるので、またのぞいてみてください。",
     "tryAgain": "もう一度試す",
     "allSessionsFull": "すべてのセッションが満員です",
     "allCirclesFullNotice": "このトピックのサークルは現在すべて満員です。ウェイトリストに登録すると、空きが出たときや新しいサークルが作成されたときにお知らせします。",
@@ -110,7 +110,38 @@
       "inviteDeclinedDesc": "ウェイトリストから削除されました。",
       "reportSubmittedTitle": "報告を送信しました",
       "reportSubmittedDesc": "コミュニティを安全に保つためにご協力いただきありがとうございます。"
-    }
+    },
+    "back": "戻る",
+    "heroA": "あなたは",
+    "heroB": "ひとりではありません。",
+    "heroSub": "研修を受けたモデレーターが進める、少人数のグループです。",
+    "noneJoined": "まだサークルに参加していません。",
+    "howItWorks": "サークルの仕組み",
+    "how": [
+      {
+        "title": "サークルに参加する",
+        "body": "似た経験を持つ人たちの少人数グループです。"
+      },
+      {
+        "title": "ライブで集まる",
+        "body": "毎回モデレーターが始めて、進行します。"
+      },
+      {
+        "title": "話したいことだけ話す",
+        "body": "聞くだけでも十分です。"
+      }
+    ],
+    "yourCircle": "あなたのサークル",
+    "findACircle": "サークルを探す",
+    "topicFilter": "テーマ",
+    "allTopics": "すべて",
+    "zoneYours": "時刻はあなたのタイムゾーンで表示しています。",
+    "zoneOther": "時刻は{{zone}}時間です。",
+    "weekly": "毎週開催",
+    "whatYouCover": "取り上げる内容",
+    "youreIn": "参加中です",
+    "tryAnotherTime": "別の時間を試す",
+    "reportProblem": "問題を報告"
   },
   "communityRulesCard": {
     "title": "コミュニティルール",
@@ -121,7 +152,8 @@
       "勧誘、スパム、プラットフォーム外への誘導は禁止です。",
       "セッションのアジェンダと時間制限を守ってください。",
       "プライバシーを尊重してください。個人を特定できる情報は共有しないでください。"
-    ]
+    ],
+    "summary": "全メンバーが同意する{{n}}つのルール"
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "セッションアジェンダ：{{title}}",
@@ -140,13 +172,16 @@
     "remainingMinutes": "残り{{minutes}}分"
   },
   "myCirclesSection": {
-    "heading": "マイサークル",
+    "heading": "あなたのサークル",
     "activeMember": "アクティブメンバー",
     "scheduleTBC": "スケジュール未定",
     "dayPlural": "毎週{{day}}曜日",
     "joinSession": "セッションに参加",
-    "noLinkYet": "リンクはまだありません",
-    "leave": "退会する"
+    "noLinkYet": "リンクはまだ準備中です",
+    "leave": "退会する",
+    "nextSession": "次回のセッション：{{when}}",
+    "people_one": "{{count}}人",
+    "people_other": "{{count}}人"
   },
   "circleCard": {
     "full": "満席",
@@ -162,13 +197,13 @@
     "selectIssueTypePlaceholder": "問題の種類を選択",
     "issueHarassment": "ハラスメント",
     "issueInappropriateContent": "不適切なコンテンツ",
-    "issueCrisisBehavior": "危機的な言動",
-    "issueRuleViolation": "ルール違反",
+    "issueCrisisBehavior": "危機的な言動・自傷に関する発言",
+    "issueRuleViolation": "ルールや境界線の違反",
     "issueOther": "その他",
     "additionalNotesLabel": "追加メモ（任意）",
     "additionalNotesPlaceholder": "追加の状況があれば入力してください...",
     "submitReport": "報告を送信",
-    "onWaitlist": "キャンセル待ち中",
+    "onWaitlist": "順番待ち中",
     "fullTryAnother": "満席です。別のセッションをお試しください",
     "joinWaitlist": "キャンセル待ちに登録",
     "join": "参加する",

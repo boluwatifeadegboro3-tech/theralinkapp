@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "निर्देशित ट्र्याकहरू",
+    "title": "मेरो कार्यक्रम",
     "backToDashboard": "ड्यासबोर्ड"
   },
   "libraryPage": {
@@ -37,15 +37,70 @@
       "identity-and-meaning": "पहिचान र अर्थ",
       "parenting": "अभिभावकत्व",
       "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating"
-    }
+      "body-image-and-eating": "Body image and eating",
+      "neurodivergence": "न्युरोडाइभर्सिटी",
+      "addiction-and-recovery": "लत र त्यसबाट निको हुने यात्रा"
+    },
+    "commonQuestions": "धेरै सोधिने प्रश्नहरू",
+    "start": "सुरुवात",
+    "startHere": "यहाँबाट सुरु गर्नुहोस्",
+    "saved": "सुरक्षित गरिएका",
+    "tryAgain": "फेरि प्रयास गर्नुहोस्",
+    "themes": {
+      "more": "थप"
+    },
+    "pickedTitle": "तपाईंका लागि छानिएको",
+    "pickedChose": "तपाईंले {{label}} छान्नुभयो",
+    "pickedSignup": "तपाईंको साइन अपबाट",
+    "pickedMoments": "तपाईंका क्षणहरूबाट",
+    "pickedReads": "तपाईंका लागि छानिएका पाठ्यसामग्री",
+    "pickedWrote": "तपाईंले यो हप्ता {{label}} बारे लेख्नुभयो",
+    "save": "सुरक्षित गर्नुहोस्",
+    "minRead": "{{count}} मिनेटको पढाइ",
+    "inShort": "छोटकरीमा",
+    "lastReviewed": "पछिल्लो समीक्षा",
+    "tryThisNow": "अहिले नै यो प्रयास गर्नुहोस्",
+    "couldNotLoad": "यो पाठ्यसामग्री लोड हुन सकेन। आफ्नो इन्टरनेट जडान जाँचेर फेरि प्रयास गर्नुहोस्।",
+    "relatedReads": "सम्बन्धित पाठ्यसामग्री",
+    "subtitlePlain": "छोटा लेख र पाठ्यक्रमहरू।",
+    "firstWeekKicker": "7 दिन · ऐच्छिक",
+    "weekCourseTitle": "अड्किएको अवस्थाबाट निस्कने एक हप्ता",
+    "weekCourseDescription": "सात दिनसम्म, दिनमा एउटा प्रश्न र एउटा व्यावहारिक चरण। आफ्नै गतिमा गर्नुहोस्।",
+    "searching": "खोज्दै…",
+    "startHereReads": "यहाँबाट सुरु गर्ने पाठ्यसामग्री"
   },
   "list": {
     "recommended": "तपाईंका लागि सिफारिस गरिएका",
     "allTracks": "सबै ट्र्याकहरू",
     "progress": "{{percent}}% पूरा",
     "modules": "{{count}} मोड्युलहरू",
-    "estimatedTime": "{{minutes}} मिनेट"
+    "estimatedTime": "{{minutes}} मिनेट",
+    "bug": "समस्या रिपोर्ट गर्नुहोस्",
+    "organisation": "संस्था",
+    "privacySafety": "गोपनीयता र सुरक्षा",
+    "helpGroup": "मद्दत",
+    "therapist": "थेरापिस्ट",
+    "help": "मद्दत र सहयोग",
+    "dark": "गाढा",
+    "system": "स्वचालित",
+    "light": "उज्यालो",
+    "large": "ठूलो",
+    "small": "सानो",
+    "normal": "सामान्य",
+    "appearance": "रूप र अक्षरको आकार",
+    "tone": "Thera कसरी बोल्छ",
+    "suggestions": "तपाईंअनुकूल सुझावहरू",
+    "privacy": "गोपनीयता र डेटा",
+    "location": "स्थान र समय क्षेत्र",
+    "delete": "खाता मेटाउनुहोस्",
+    "subtitle": "Theralink लाई आफ्नै तरिकाले चल्ने बनाउनुहोस्।",
+    "yourApp": "तपाईंको एप",
+    "appearanceShort": "रूप",
+    "textSize": "अक्षरको आकार",
+    "yourCare": "तपाईंको हेरचाह",
+    "therapistValue": "जोड्नुहोस् वा निम्तो दिनुहोस्",
+    "organisationValue": "कोडबाट सामेल हुनुहोस्",
+    "feedback": "प्रतिक्रिया पठाउनुहोस्"
   },
   "module": {
     "complete": "मोड्युल पूरा गर्नुहोस्",
@@ -139,7 +194,10 @@
     "breatheIn": "सास लिनुहोस्...",
     "hold": "रोक्नुहोस्...",
     "breatheOut": "सास छोड्नुहोस्...",
-    "noPressure": "कुनै दबाब छैन। जुनसुकै बेला बन्द गर्नुहोस्।"
+    "noPressure": "कुनै दबाब छैन। जुनसुकै बेला बन्द गर्नुहोस्।",
+    "finish": "समाप्त गर्नुहोस्",
+    "stepOf": "{{total}} मध्ये चरण {{current}}",
+    "nextStep": "अर्को चरण"
   },
   "lessonCard": {
     "audioIssueTitle": "अडियो बजाउन समस्या",
@@ -152,7 +210,8 @@
     "ariaPlayAudio": "यो पाठको अडियो बजाउनुहोस्",
     "exerciseLabel": "अभ्यास",
     "purposeLabel": "उद्देश्य: {{purpose}}",
-    "instructionsLabel": "निर्देशनहरू"
+    "instructionsLabel": "निर्देशनहरू",
+    "optionalPractice": "ऐच्छिक अभ्यास"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -180,7 +239,8 @@
     "listen": "सुन्नुहोस्",
     "ttsWhyThisHappens": "यस्तो किन हुन्छ।",
     "ttsWhatToDo": "के गर्ने।",
-    "ttsLowEnergyPrefix": "यदि आज भारी लागिरहेको छ भने, यो पनि गनिन्छ: {{option}}"
+    "ttsLowEnergyPrefix": "यदि आज भारी लागिरहेको छ भने, यो पनि गनिन्छ: {{option}}",
+    "references": "सन्दर्भ र थप पाठ्यसामग्री"
   },
   "moduleFeedback": {
     "question": "के यसले आज मद्दत गर्‍यो?",
@@ -195,7 +255,9 @@
     "trackLessonProgress": "{{trackName}} · पाठ {{current}} / {{total}}",
     "practiceWithGuidance": "मार्गदर्शनसहित अभ्यास गर्नुहोस् (2 मिनेट)",
     "completed": "पूरा भयो",
-    "markAsComplete": "पूरा भएको चिन्ह लगाउनुहोस्"
+    "markAsComplete": "पूरा भएको चिन्ह लगाउनुहोस्",
+    "completeAndContinue": "मोड्युल पूरा गरी जारी राख्नुहोस्",
+    "finishLessonsFirst": "यो मोड्युल पूरा गर्न सबै पाठ पढ्नुहोस्।"
   },
   "outcomeStatement": {
     "position": {

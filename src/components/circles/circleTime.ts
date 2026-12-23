@@ -1,4 +1,5 @@
 import type { Circle } from './types';
+import { dateLanguage } from '@/lib/dateFormat';
 
 /** "7:00 PM" in the reader's locale from a "19:00" style time. */
 export function formatCircleTime(start: string | null): string | null {
@@ -6,7 +7,7 @@ export function formatCircleTime(start: string | null): string | null {
   const [h, m] = start.split(':').map((n) => parseInt(n, 10));
   if (Number.isNaN(h)) return start;
   const d = new Date(2026, 0, 1, h, Number.isNaN(m) ? 0 : m);
-  return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  return d.toLocaleTimeString(dateLanguage(), { hour: 'numeric', minute: '2-digit' });
 }
 
 /** The next date this circle meets, from its weekday and start time. */

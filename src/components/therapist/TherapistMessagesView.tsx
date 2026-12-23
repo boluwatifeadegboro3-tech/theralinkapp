@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { channelId } from '@/lib/realtime';
 import { ArrowLeft, Search } from 'lucide-react';
 import { isToday, isYesterday } from 'date-fns';
-import { format as formatDate } from '@/lib/dateFormat';
+import { format as formatDate, dateLanguage } from '@/lib/dateFormat';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import inboxPhoto from '@/assets/home-valley.webp';
 import { supabase } from '@/integrations/supabase/client';
@@ -32,7 +32,7 @@ const AVATAR_TONES = ['bg-forest', 'bg-[#8a6fc7]', 'bg-[#c4623a]', 'bg-[#3a7bd5]
 
 function shortTime(iso: string, yesterday: string): string {
   const d = new Date(iso);
-  if (isToday(d)) return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  if (isToday(d)) return d.toLocaleTimeString(dateLanguage(), { hour: '2-digit', minute: '2-digit' });
   if (isYesterday(d)) return yesterday;
   return formatDate(d, 'd MMM');
 }

@@ -22,6 +22,7 @@ import { GuideReflectionsSection } from '@/components/history/GuideReflectionsSe
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import HISTORY_HERO from '@/assets/circle-hills.webp';
 import { historyEntryKind } from '@/lib/historyEntry';
+import { dateLanguage } from '@/lib/dateFormat';
 
 interface Row extends JournalEntryRow {
   entry_type: 'journal' | 'check_in' | 'moment';
@@ -80,7 +81,7 @@ function dayLabel(d: Date, now: Date, t: TFunction): string {
   if (diff === 1) return t('historyPage.yesterday');
   const opts: Intl.DateTimeFormatOptions = { weekday: 'long', day: 'numeric', month: 'long' };
   if (d.getFullYear() !== now.getFullYear()) opts.year = 'numeric';
-  return d.toLocaleDateString(undefined, opts).toUpperCase();
+  return d.toLocaleDateString(dateLanguage(), opts).toUpperCase();
 }
 
 function groupByDay(rows: Row[], t: TFunction) {

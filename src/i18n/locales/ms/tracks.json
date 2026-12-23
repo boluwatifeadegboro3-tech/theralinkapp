@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Laluan Berpandu",
+    "title": "Program saya",
     "backToDashboard": "Papan Pemuka"
   },
   "libraryPage": {
@@ -37,15 +37,70 @@
       "identity-and-meaning": "Identiti dan makna",
       "parenting": "Keibubapaan",
       "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating"
-    }
+      "body-image-and-eating": "Body image and eating",
+      "neurodivergence": "Neurokepelbagaian",
+      "addiction-and-recovery": "Ketagihan dan pemulihan"
+    },
+    "themes": {
+      "more": "Lagi"
+    },
+    "commonQuestions": "Soalan lazim",
+    "start": "Mula",
+    "startHere": "Mula di sini",
+    "saved": "Disimpan",
+    "tryAgain": "Cuba lagi",
+    "pickedTitle": "Dipilih untuk anda",
+    "pickedChose": "Anda memilih {{label}}",
+    "pickedSignup": "Daripada pendaftaran anda",
+    "pickedMoments": "Daripada Detik anda",
+    "pickedReads": "Bacaan dipilih untuk anda",
+    "pickedWrote": "Anda menulis tentang {{label}} minggu ini",
+    "save": "Simpan",
+    "minRead": "bacaan {{count}} min",
+    "inShort": "Secara ringkas",
+    "lastReviewed": "Kali terakhir disemak",
+    "tryThisNow": "Cuba ini sekarang",
+    "couldNotLoad": "Bacaan ini tidak dapat dimuatkan. Periksa sambungan anda dan cuba lagi.",
+    "relatedReads": "Bacaan berkaitan",
+    "subtitlePlain": "Bacaan pendek dan kursus.",
+    "firstWeekKicker": "7 hari · Pilihan",
+    "weekCourseTitle": "Seminggu untuk keluar daripada kebuntuan",
+    "weekCourseDescription": "Satu soalan dan satu langkah praktikal sehari, selama tujuh hari. Ikut rentak anda sendiri.",
+    "searching": "Mencari…",
+    "startHereReads": "Bacaan Mula di sini"
   },
   "list": {
     "recommended": "Disyorkan untuk anda",
     "allTracks": "Semua Laluan",
     "progress": "{{percent}}% selesai",
     "modules": "{{count}} modul",
-    "estimatedTime": "{{minutes}} min"
+    "estimatedTime": "{{minutes}} min",
+    "bug": "Laporkan masalah",
+    "organisation": "Organisasi",
+    "privacySafety": "Privasi dan keselamatan",
+    "helpGroup": "Bantuan",
+    "therapist": "Ahli terapi",
+    "help": "Bantuan dan sokongan",
+    "dark": "Gelap",
+    "system": "Automatik",
+    "light": "Cerah",
+    "large": "Besar",
+    "small": "Kecil",
+    "normal": "Biasa",
+    "appearance": "Penampilan dan saiz teks",
+    "tone": "Cara Thera bercakap",
+    "suggestions": "Cadangan diperibadikan",
+    "privacy": "Privasi dan data",
+    "location": "Lokasi dan zon waktu",
+    "delete": "Padam akaun",
+    "subtitle": "Jadikan Theralink berfungsi mengikut cara anda.",
+    "yourApp": "Aplikasi anda",
+    "appearanceShort": "Penampilan",
+    "textSize": "Saiz teks",
+    "yourCare": "Penjagaan anda",
+    "therapistValue": "Berhubung atau jemput",
+    "organisationValue": "Sertai dengan kod",
+    "feedback": "Hantar maklum balas"
   },
   "module": {
     "complete": "Lengkapkan Modul",
@@ -139,7 +194,10 @@
     "breatheIn": "Tarik nafas...",
     "hold": "Tahan...",
     "breatheOut": "Hembus nafas...",
-    "noPressure": "Tiada tekanan. Tutup bila-bila masa."
+    "noPressure": "Tiada tekanan. Tutup bila-bila masa.",
+    "finish": "Tamat",
+    "stepOf": "Langkah {{current}} daripada {{total}}",
+    "nextStep": "Langkah seterusnya"
   },
   "lessonCard": {
     "audioIssueTitle": "Masalah main balik audio",
@@ -152,7 +210,8 @@
     "ariaPlayAudio": "Mainkan audio untuk pelajaran ini",
     "exerciseLabel": "Latihan",
     "purposeLabel": "Tujuan: {{purpose}}",
-    "instructionsLabel": "Arahan"
+    "instructionsLabel": "Arahan",
+    "optionalPractice": "Amalan pilihan"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -180,7 +239,8 @@
     "listen": "Dengar",
     "ttsWhyThisHappens": "Mengapa ini berlaku.",
     "ttsWhatToDo": "Apa yang perlu dilakukan.",
-    "ttsLowEnergyPrefix": "Jika hari ini terasa berat, ini tetap dikira: {{option}}"
+    "ttsLowEnergyPrefix": "Jika hari ini terasa berat, ini tetap dikira: {{option}}",
+    "references": "Rujukan dan bacaan lanjut"
   },
   "moduleFeedback": {
     "question": "Adakah ini membantu hari ini?",
@@ -195,7 +255,9 @@
     "trackLessonProgress": "{{trackName}} · Pelajaran {{current}} daripada {{total}}",
     "practiceWithGuidance": "Berlatih dengan Panduan (2 min)",
     "completed": "Selesai",
-    "markAsComplete": "Tandakan sebagai Selesai"
+    "markAsComplete": "Tandakan sebagai Selesai",
+    "completeAndContinue": "Selesaikan modul dan teruskan",
+    "finishLessonsFirst": "Baca setiap pelajaran untuk menyelesaikan modul ini."
   },
   "outcomeStatement": {
     "position": {

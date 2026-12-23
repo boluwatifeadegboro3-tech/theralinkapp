@@ -95,7 +95,12 @@
       "social": "אנשים"
     },
     "noMatch": "עדיין אין מיומנות שמתאימה לזה.",
-    "clearSearch": "ניקוי החיפוש"
+    "clearSearch": "ניקוי החיפוש",
+    "start": "התחלה",
+    "progressOf": "{{count}} מתוך {{total}}",
+    "minutes": "{{count}} דק'",
+    "learned": "נלמד",
+    "practiseToday": "לתרגל היום"
   },
   "toasts": {
     "practiceLoggedTitle": "התרגול תועד!",

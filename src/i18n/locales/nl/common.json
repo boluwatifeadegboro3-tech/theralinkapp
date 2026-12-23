@@ -30,7 +30,29 @@
     "progress": "Vooruitgang",
     "history": "Geschiedenis",
     "getHelpNow": "Nu hulp krijgen",
-    "talkToThera": "Erover praten"
+    "talkToThera": "Erover praten",
+    "menu": "Menu",
+    "getSupportNow": "Krijg nu hulp",
+    "support": "Hulp",
+    "more": "Meer",
+    "talk": "Praten",
+    "writeItOut": "Schrijf het van je af",
+    "exercises": "Toolkit",
+    "myTherapist": "Mijn therapeut",
+    "myProgramme": "Mijn programma",
+    "library": "Bibliotheek",
+    "focusAreas": "Focusgebieden",
+    "settings": "Instellingen",
+    "group": {
+      "rightNow": "Voor dit moment",
+      "progress": "Jouw voortgang",
+      "learnOnly": "Leren",
+      "support": "Professionele ondersteuning",
+      "personalise": "Personaliseren",
+      "account": "Account"
+    },
+    "privacy": "Privacy",
+    "therapistConsole": "Therapeutenconsole"
   },
   "myTherapist": {
     "title": "Mijn Therapeut",
@@ -106,8 +128,84 @@
     "cancelSession": "Sessie annuleren",
     "doneHeading": "Afgerond",
     "requestPanel": {
-      "kicker": "Sessie aanvragen"
-    }
+      "kicker": "Sessie aanvragen",
+      "kickerMove": "Verplaats je sessie",
+      "title": "Klopt deze tijd?",
+      "meta": "{{month}} · Video · 50 min",
+      "change": "Wijzigen",
+      "noteLabel": "Wil je iets laten weten?",
+      "optional": "Optioneel",
+      "notePlaceholder": "bijv. Ik wil graag over slaap praten",
+      "whatNext": "{{name}} bevestigt het en je krijgt een melding.",
+      "send": "Verzoek versturen"
+    },
+    "care": {
+      "more": "Meer",
+      "privacyGroup": "Privacy",
+      "notShared": "Nog niet gedeeld",
+      "updated": "Bijgewerkt op {{date}}",
+      "treatment": "Behandelplan",
+      "coping": "Copingplan",
+      "privacy": "Wat {{name}} kan zien",
+      "receipts": "Betaalbewijzen",
+      "rate": "Beoordeel {{name}}",
+      "intakeTitle": "Je intakeformulier",
+      "intakeSent": "Verzonden op {{date}} · Bewerken",
+      "planGroup": "Jouw plan",
+      "privacyDetail": "Notities vanaf {{date}}",
+      "privacyDetailNew": "Notities vanaf het moment dat je verbinding maakte",
+      "payGroup": "Betalingen en feedback",
+      "receiptCount_one": "{{count}} betaalbewijs",
+      "receiptCount_other": "{{count}} betaalbewijzen",
+      "noReceipts": "Nog geen",
+      "rateDetail": "Je naam wordt nooit getoond",
+      "moreHint": "Privacy, betaalbewijzen, beoordelen, verbinding verbreken"
+    },
+    "therapistSince": "Jouw therapeut sinds {{month}}",
+    "message": "Bericht",
+    "unread": "ongelezen",
+    "profile": "Profiel",
+    "nextSession": "Volgende sessie",
+    "nextSessionMeta": "Video · {{minutes}} minuten · {{when}}",
+    "joinNow": "Deelnemen aan sessie",
+    "joinOpens": "Deelnemen kan 10 min van tevoren",
+    "cancelSessionConfirmTitle": "Deze sessie annuleren?",
+    "cancelSessionConfirmDesc": "{{name}} krijgt hiervan bericht. Minder dan 24 uur voor aanvang wordt een betaalde sessie niet terugbetaald.",
+    "keepSession": "Behouden",
+    "carePlanShort": "Zorgplan",
+    "noTimesShort": "Nog geen vrije tijden. Stuur {{name}} een bericht om er een te vinden.",
+    "dueOn": "Uiterlijk {{date}}",
+    "fromName": "Van {{name}}",
+    "fromNameHeading": "Van {{name}}",
+    "markDone": "Markeer als gedaan",
+    "bookASession": "Een sessie boeken",
+    "noSessionBooked": "Geen sessie geboekt",
+    "paidRequestSentTitle": "Betaald. Je verzoek is onderweg",
+    "paidRequestSentShort": "Je krijgt een melding wanneer erop is gereageerd. Wordt het afgewezen, dan krijg je direct je geld terug.",
+    "paidRequestRefundedTitle": "Die tijd is net bezet",
+    "paidRequestRefundedDesc": "Je hebt het volledige bedrag terug. Kies een andere tijd.",
+    "requestRefunded": "Je hebt het volledige bedrag terug.",
+    "cancelRefunded": "Je betaling wordt volledig terugbetaald.",
+    "cancelFeeKept": "Dit was minder dan 24 uur voor de sessie, dus de kosten worden niet terugbetaald. Je kunt je therapeut een bericht sturen.",
+    "alreadyPaidSentTitle": "Je hebt al voor deze tijd betaald",
+    "alreadyPaidSentDesc": "Je verzoek is naar {{name}} gestuurd. Bij afwijzing krijg je direct je geld terug.",
+    "requestsAndHistory": "Verzoeken en geschiedenis",
+    "noSessionFreeIntro": "Je eerste sessie met {{name}} is een gratis kennismaking.",
+    "freeIntroBanner": "Je eerste sessie met {{name}} is een gratis kennismaking.",
+    "noSessionBookedHint": "Vraag {{name}} om een tijd die jou past.",
+    "requestASession": "Sessie aanvragen",
+    "pastSessionsCount": "Eerdere sessies ({{count}})",
+    "feeNotice": "Sessies met {{name}} kosten {{fee}}. Je betaalt met je kaart wanneer je een verzoek stuurt, en de betaling gaat rechtstreeks naar {{name}}.",
+    "feeApproxShort": "Ongeveer {{approx}}",
+    "ratesCredit": "Wisselkoersen van ExchangeRate-API",
+    "nothingFromName": "Nu niets van {{name}}.",
+    "doneCount": "Gedaan ({{count}})",
+    "freeIntroNote": "Je eerste sessie met {{name}} is een gratis kennismaking. Niets te betalen.",
+    "payFirst": "Je betaalt nu en {{name}} ontvangt je verzoek.",
+    "payApprox": "Ongeveer {{approx}} in jouw valuta. Je bank rekent het om, zodat {{name}} het volledige bedrag krijgt.",
+    "refundIfDeclined": "Wijst {{name}} het af, dan krijg je direct je geld terug. Wordt een geboekte sessie geannuleerd door {{name}}, of door jou minstens 24 uur van tevoren, dan krijg je ook je geld terug.",
+    "sendFreeIntro": "Verzoek voor gratis kennismaking versturen",
+    "payAndSend": "{{fee}} betalen en verzoek versturen"
   },
   "actions": {
     "save": "Opslaan",
@@ -178,8 +276,8 @@
   },
   "seo": {
     "landing": {
-      "title": "Theralink - het besturingssysteem voor moderne therapie",
-      "description": "Een privétoevluchtsoord voor individuen en een krachtig cliëntbeheersysteem voor therapeuten, verenigd in één krachtig platform."
+      "title": "Het besturingssysteem voor moderne mentale zorg",
+      "description": "Ondersteuning van mentaal welzijn voor iedereen. Gratis kalmerende hulpmiddelen en begeleide programma's voor individuen, zorg tussen sessies voor therapeuten en gestructureerde ondersteuning voor organisaties."
     },
     "auth": {
       "title": "Inloggen of Account Aanmaken",
@@ -266,10 +364,44 @@
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
     },
     "therapistConsole": {
-      "title": "Therapeutenconsole"
+      "title": "Therapeutenconsole",
+      "description": "Uw cliënten, sessies en berichten."
     },
     "eveningRitual": {
-      "title": "Avondafsluiting"
+      "title": "Avondafsluiting",
+      "description": "Een korte manier om de dag af te sluiten."
+    },
+    "reflect": {
+      "title": "Schrijf het van je af",
+      "description": "Een rustige plek om te schrijven."
+    },
+    "focusAreas": {
+      "title": "Focusgebieden",
+      "description": "Kies waar je hulp bij wilt."
+    },
+    "memory": {
+      "title": "Jouw geheugen",
+      "description": "Wat Theralink over je onthoudt."
+    },
+    "myTherapist": {
+      "title": "Jouw therapeut",
+      "description": "Je sessies, berichten en zorgplan."
+    },
+    "focusSteps": {
+      "title": "Stappen van vandaag",
+      "description": "Korte stappen, elke dag voor jou gemaakt."
+    },
+    "therapistClient": {
+      "title": "Cliënt",
+      "description": "Een cliëntdossier in uw therapeutenconsole."
+    },
+    "connections": {
+      "title": "Connecties",
+      "description": "De mensen met wie je verbonden bent."
+    },
+    "therapistProfile": {
+      "title": "Therapeutprofiel",
+      "description": "Lees over een therapeut en hoe die werkt."
     }
   },
   "questionnaireQuestions": {
@@ -324,7 +456,7 @@
     }
   },
   "footer": {
-    "brandTagline": "Ondersteuning tussen sessies door",
+    "brandTagline": "Kleine stappen voor stabielere dagen",
     "colClients": "Voor cliënten",
     "colTherapists": "Voor therapeuten",
     "colLegal": "Juridisch",
@@ -348,7 +480,10 @@
     "linkAiTransparency": "AI-transparantie",
     "linkDpia": "DPIA",
     "linkIncidentResponse": "Incidentrespons",
-    "linkMentalHealthApp": "Over de app"
+    "linkMentalHealthApp": "Over de app",
+    "linkMentalHealthGuides": "Gidsen over mentale gezondheid",
+    "linkGuide": "Gebruikersgids",
+    "linkGetHelp": "Crisisondersteuning"
   },
   "contactPage": {
     "title": "Neem contact op",
@@ -362,9 +497,20 @@
     "openTicket": "Een supportticket openen",
     "dangerLead": "Nu in gevaar?",
     "quick": {
-      "orgsTitle": "Voor organisaties"
+      "orgsTitle": "Voor organisaties",
+      "faqTitle": "Veelgestelde vragen",
+      "faqBody": "Hoe Theralink werkt.",
+      "trustTitle": "Privacy en beveiliging",
+      "trustBody": "Vertrouwenscentrum.",
+      "orgsBody": "Plannen voor teams en scholen."
     },
-    "dangerLink": "Nu hulp krijgen"
+    "dangerLink": "Nu hulp krijgen",
+    "kicker": "Contact",
+    "title1": "We zijn er",
+    "title2": "om te helpen.",
+    "emailBody": "Vragen, feedback of samenwerkingen.",
+    "emailUs": "E-mail ons",
+    "quickTitle": "Snelle antwoorden"
   },
   "unsubscribePage": {
     "title": "Afmelden voor Theralink-e-mails",
@@ -448,8 +594,8 @@
         "description": "Maak contact met een geverifieerde therapeut voor professionele, doorlopende ondersteuning."
       },
       "stabilitySprint": {
-        "title": "Stabiliteitssprint",
-        "description": "Een gericht programma van 7 dagen om stabiliteit en gezonde dagelijkse gewoontes op te bouwen."
+        "title": "Een week om weer in beweging te komen",
+        "description": "Een optionele cursus van 7 dagen: één vraag en één praktische stap per dag."
       },
       "getHelp": {
         "title": "Hulp krijgen",
@@ -483,9 +629,68 @@
       "crisisLink": "Nu hulp krijgen",
       "items": {
         "getHelp": {
-          "title": "Nu hulp krijgen"
+          "title": "Nu hulp krijgen",
+          "body": "Crisislijnen voor jouw land"
+        },
+        "toolkit": {
+          "title": "Toolkit",
+          "body": "Oefeningen uit CGT, ACT en DGT"
+        },
+        "checkIn": {
+          "title": "Check-in",
+          "body": "Schrijf op wat je bezighoudt. Ongeveer een minuut."
+        },
+        "focus": {
+          "title": "Focus van vandaag",
+          "body": "Twee of drie kleine stappen, voor jou gekozen"
+        },
+        "thera": {
+          "title": "Praat met Thera",
+          "body": "Denk het door, wanneer je maar wilt"
+        },
+        "moments": {
+          "title": "Momenten",
+          "body": "Korte, praktische stappen voor wat je nu meemaakt"
+        },
+        "library": {
+          "title": "Bibliotheek en cursussen",
+          "body": "Korte teksten en cursussen in stappen"
+        },
+        "findTherapist": {
+          "title": "Zoek een therapeut",
+          "body": "Geverifieerde therapeuten, alleen als je dat wilt"
+        },
+        "circles": {
+          "title": "Lotgenotencirkels",
+          "body": "Kleine groepen met een moderator"
+        },
+        "progress": {
+          "title": "Voortgang",
+          "body": "Wat er verandert en wat helpt"
         }
+      },
+      "kicker": "App-gids",
+      "title": "Hoe Theralink werkt",
+      "subtitle": "Gratis en privé. Met of zonder therapeut.",
+      "feelHeading": "Hoe voel je je nu?",
+      "allHeading": "Alles in de app",
+      "feelings": {
+        "anxious": "Angstig",
+        "overwhelmed": "Overweldigd",
+        "low": "Somber",
+        "lonely": "Eenzaam",
+        "overthinking": "Piekeren",
+        "hardOnMyself": "Streng voor mezelf"
+      },
+      "groups": {
+        "everyDay": "Elke dag",
+        "hardMoments": "Moeilijke momenten",
+        "learn": "Leren en oefenen",
+        "people": "Mensen en voortgang"
       }
+    },
+    "intro": {
+      "safety": "Theralink is geen hulpdienst voor noodgevallen. Ben je in gevaar of denk je eraan jezelf iets aan te doen, open dan Krijg nu hulp."
     }
   },
   "becomeTherapistPage": {
@@ -574,7 +779,79 @@
     "accessRemovedTitle": "Je therapeuttoegang is verwijderd",
     "accessRemovedExplanation": "Je toegang tot de therapeutconsole is verwijderd. Je kunt Theralink nog steeds als client gebruiken, of contact met ons opnemen bij vragen.",
     "statusCheckFailed": "Er ging iets mis bij het controleren van je aanvraag. Dit kan aan je verbinding of aan onze kant liggen.",
-    "tryAgain": "Opnieuw proberen"
+    "tryAgain": "Opnieuw proberen",
+    "v2": {
+      "why": {
+        "prepared": {
+          "title": "Voorbereid binnenkomen",
+          "body": "Hun week, samengevat vóór elke sessie."
+        },
+        "found": {
+          "title": "Word gevonden",
+          "body": "Mensen die hulp zoeken, kunnen u vinden."
+        },
+        "rates": {
+          "title": "Uw tarieven, uw uren",
+          "body": "Bepaal uw tarief en rooster. Houd uw inkomsten."
+        },
+        "verified": {
+          "title": "Geverifieerd netwerk",
+          "body": "De kwalificaties van elke therapeut worden gecontroleerd."
+        }
+      },
+      "how": {
+        "apply": {
+          "title": "Aanmelden",
+          "body": "Uw kwalificaties en achtergrond. Ongeveer 10 minuten."
+        },
+        "review": {
+          "title": "Beoordeling",
+          "body": "We bekijken uw aanmelding, meestal binnen 24 uur."
+        },
+        "verify": {
+          "title": "Verificatie",
+          "body": "Een kort gesprek over uw kwalificaties."
+        },
+        "start": {
+          "title": "Starten",
+          "body": "Open uw console en nodig cliënten uit."
+        }
+      },
+      "needs": {
+        "licensed": "Gediplomeerd therapeut, counselor of psycholoog",
+        "credentials": "Kwalificaties van een erkende instelling",
+        "experience": "Minstens 2 jaar klinische ervaring",
+        "remote": "In staat om sessies op afstand aan te bieden"
+      },
+      "plans": {
+        "free": "Tot 3 cliënten",
+        "starter": "Tot 10 cliënten",
+        "pro": "Onbeperkt cliënten, moderatorprogramma"
+      },
+      "kicker": "Voor therapeuten",
+      "heroLead": "Weet hoe hun week was,",
+      "heroEm": "nog voor ze gaan zitten.",
+      "heroSub": "Cliënten checken tussen sessies in. U krijgt een samenvatting van twee minuten. Niets extra's in te vullen.",
+      "heroNote": "Gratis aanmelden · Ongeveer 10 minuten",
+      "whyKicker": "Waarom meedoen",
+      "whyLead": "Minder administratie,",
+      "whyEm": "niet meer.",
+      "howKicker": "Hoe het werkt",
+      "howLead": "Van aanmelding",
+      "howEm": "tot eerste cliënt",
+      "needsKicker": "Wie kan zich aanmelden",
+      "needsLead": "Wat",
+      "needsEm": "u nodig hebt",
+      "pricingKicker": "Prijzen",
+      "pricingLead": "Begin gratis.",
+      "pricingEm": "Upgrade als u groeit.",
+      "everyPlan": "Elk abonnement: volledige console, hulpmiddelen, voortgang volgen en AI-sessievoorbereiding.",
+      "endTitle": "Besteed uw tijd aan therapie, niet aan papierwerk.",
+      "cta": "Start uw aanmelding",
+      "perMonth": "/maand",
+      "gbp": "Prijzen in GBP. Altijd opzegbaar.",
+      "clientsFree": "Cliënten betalen nooit om zich bij je aan te sluiten, in te checken, je oefeningen te doen of je te berichten. De prijs van je sessies bepaal je zelf."
+    }
   },
   "lensToggle": {
     "ariaLabel": "Filteren op waar je je op richt",
@@ -583,7 +860,8 @@
   },
   "privacyNote": {
     "short": "Alleen van jou.",
-    "full": "Theralink is alleen van jou."
+    "full": "Theralink is alleen van jou.",
+    "withTherapist": "Je therapeut ziet alleen wat je deelt in je privacy-instellingen."
   },
   "onboarding": {
     "lifeExperience": {
@@ -597,7 +875,12 @@
   "notFound": {
     "title": "404",
     "message": "Oeps! Pagina niet gevonden",
-    "returnHome": "Terug naar home"
+    "returnHome": "Terug naar home",
+    "linkHelp": "Krijg crisishulp",
+    "linkReset": "Kom in 60 seconden tot rust",
+    "linkGuides": "Lees een korte gids",
+    "heading": "Deze pagina is er niet",
+    "body": "De link is mogelijk oud of verkeerd getypt. Niets wat je hebt opgeslagen is verloren."
   },
   "notificationsPage": {
     "pageTitle": "Meldingen · Theralink",
@@ -613,7 +896,17 @@
     "thisWeek": "Deze week",
     "earlier": "Eerder",
     "dismiss": "Sluiten",
-    "notificationSettings": "Meldingsinstellingen"
+    "notificationSettings": "Meldingsinstellingen",
+    "actions": {
+      "review": "Beoordeling",
+      "start": "Starten",
+      "reply": "Beantwoorden",
+      "viewSession": "Sessie bekijken"
+    },
+    "newCount": "{{count}} nieuw",
+    "noneNew": "Niets nieuws",
+    "unread": "Ongelezen",
+    "swipeHint": "Veeg naar links om er een te wissen"
   },
   "oauthCallback": {
     "completing": "Verbinding wordt voltooid…",
@@ -769,7 +1062,11 @@
     "adminConsoleAriaLabel": "Beheerdersconsole",
     "openMenuAriaLabel": "Menu openen",
     "settings": "Instellingen",
-    "signOut": "Uitloggen"
+    "signOut": "Uitloggen",
+    "searchOpen": "Zoeken",
+    "searchClear": "Wissen",
+    "searchLabel": "Hulpmiddelen en bronnen zoeken",
+    "searchPlaceholder": "Zoek bronnen, hulpmiddelen of wat dan ook..."
   },
   "installPrompt": {
     "inlineTitle": "Installeer de app op je telefoon",
@@ -859,9 +1156,298 @@
   },
   "smartSearch": {
     "crisisBody": "Als je misschien niet veilig bent, kunnen echte mensen nu helpen, op elk moment.",
-    "getHelp": "Nu hulp krijgen"
+    "getHelp": "Nu hulp krijgen",
+    "kindRead": "Bibliotheek",
+    "start": "Starten",
+    "metaTitle": "Zoeken | Theralink",
+    "metaDescription": "Vind de juiste hulp voor wat je doormaakt.",
+    "kindMoment": "Moment",
+    "kindExercise": "Oefening",
+    "theraDefault": "Kunnen we ergens over praten?",
+    "label": "Wat is er aan de hand?",
+    "placeholder": "Wat is er aan de hand?",
+    "clear": "Wissen",
+    "emptyTitle": "Vertel ons wat er speelt",
+    "emptyBody": "Gebruik je eigen woorden. Wij vinden de beste plek om te beginnen.",
+    "try1": "Mijn ex stuurde me een bericht",
+    "try2": "Ik kan niet slapen vóór mijn examen",
+    "try3": "Mijn baas schreeuwde tegen me",
+    "try4": "Ik voel me alleen",
+    "crisisKicker": "Je hoeft dit niet alleen te dragen",
+    "crisisTitle": "Praat nu alsjeblieft met een mens",
+    "whenSafe": "Als je veilig bent",
+    "reachOne": "Neem contact op met één persoon",
+    "reachOneWhy": "Korte stappen om iemand toe te laten.",
+    "talkThera": "Praat erover met Thera",
+    "startHere": "Begin hier",
+    "alsoFits": "Past ook",
+    "noneTitle": "Nog niets past precies",
+    "noneBody": "Maak er een Moment voor: schrijf op wat er speelt en krijg korte, praktische stappen.",
+    "makeMoment": "Maak mijn stappen",
+    "thinking": "We zoeken de beste match…",
+    "notQuite": "Niet helemaal? Maak je eigen Moment",
+    "footnote": "Gekoppeld op betekenis, niet op exacte woorden. Niets wat je typt wordt bewaard."
   },
   "selfHarmHelpNote": {
-    "link": "Nu hulp krijgen"
-  }
+    "link": "Nu hulp krijgen",
+    "body": "Dank je dat je het ons vertelt. Je verdient hierbij steun."
+  },
+  "profileOverview": {
+    "back": "Terug",
+    "focusAreas": "Focusgebieden",
+    "settings": "Instellingen",
+    "subscriptionDetail": "Jouw plan",
+    "checkIns": "Check-ins",
+    "name": "Naam",
+    "app": "App",
+    "practices": "Oefeningen",
+    "you": "Jij",
+    "focusNone": "Nog niet gekozen",
+    "focusMany": "{{first}} +{{count}} meer",
+    "nameFailed": "Kon je naam niet opslaan",
+    "daysWith": "Dagen bij ons",
+    "since": "Bij Theralink sinds {{date}}",
+    "addName": "Naam toevoegen",
+    "email": "E-mail",
+    "settingsDetail": "Meldingen, privacy, taal",
+    "subscription": "Abonnement",
+    "help": "Hulp en ondersteuning",
+    "signOut": "Uitloggen",
+    "editName": "Je naam",
+    "cancel": "Annuleren",
+    "save": "Opslaan"
+  },
+  "back": "Terug",
+  "free": {
+    "back": "Terug",
+    "yourPlan": "Jouw plan",
+    "shareText": "Theralink helpt me voor mijn mentale gezondheid te zorgen. Het is gratis.",
+    "copied": "Link gekopieerd",
+    "theraDaily": "Thera, tot 100 antwoorden per dag",
+    "moments": "Alle Momenten en de Toolkit",
+    "checkins": "Dagelijkse check-ins en Voortgang",
+    "library": "De Bibliotheek en cursussen",
+    "therapist": "Verbinden met je eigen therapeut",
+    "title": "Theralink is gratis",
+    "subtitle": "Alles hieronder is van jou, zonder kosten.",
+    "planDetails": "Details van je plan",
+    "included": "Wat is inbegrepen",
+    "shareTitle": "Theralink delen",
+    "shareBody": "Ken je iemand die er iets aan kan hebben? Stuur je link.",
+    "shareButton": "Mijn link delen",
+    "plusNote": "Wil je meer met Thera praten? Thera Plus is optioneel: tot 1.000 antwoorden per dag voor £4.99 per maand.",
+    "plusLink": "Bekijk Thera Plus",
+    "sessions": "Sessies met een therapeut betaal je op de boekingspagina."
+  },
+  "therapistSessionCard": {
+    "cancelTitle": "Deze sessie annuleren?",
+    "minutes": "{{count}} min",
+    "join": "Deelnemen aan video",
+    "video": "Video",
+    "completed": "Afgerond",
+    "cancelled": "Geannuleerd",
+    "noShow": "Niet verschenen",
+    "startingSoon": "Begint zo",
+    "liveNow": "Nu bezig",
+    "startsIn": "Begint {{when}}",
+    "brief": "Briefing",
+    "moreActions": "Meer acties voor deze sessie",
+    "addGoogle": "Toevoegen aan Google Calendar",
+    "addOther": "Toevoegen aan Apple, Outlook of andere",
+    "cancelSession": "Sessie annuleren",
+    "joinNote": "Deelnemen kan 10 minuten van tevoren · Werkt in de browser, geen app nodig",
+    "cancelDescription": "{{name}} krijgt bericht dat de sessie is geannuleerd.",
+    "keep": "Sessie behouden"
+  },
+  "invitationLink": {
+    "review": "Beoordeling",
+    "many": "Er wachten {{count}} uitnodigingen van therapeuten",
+    "one": "{{name}} heeft je uitgenodigd om te verbinden",
+    "oneNoName": "Een therapeut heeft je uitgenodigd om te verbinden"
+  },
+  "concept": {
+    "navPricing": "Prijzen",
+    "f": {
+      "c1t": "Ondersteuning op het moment zelf",
+      "c1b": "Begeleide Nu meteen-oefeningen bij paniek, piekeren, somberheid en slapeloze nachten.",
+      "c2t": "Privé en veilig",
+      "c2b": "Versleuteld bij opslag en verzending. Je woorden worden nooit gebruikt om AI te trainen.",
+      "c3t": "Voortgang in je eigen woorden",
+      "c3b": "Zie wat helpt, uitsluitend gebaseerd op wat je echt hebt geschreven en vastgelegd.",
+      "c4t": "Echte mensen wanneer je ze nodig hebt",
+      "c4bNoCircles": "Zoek een therapeut, koppel de therapeut die je al ziet of deel een samenvatting met je huisarts.",
+      "t1t": "Cliëntbeheer",
+      "t1b": "Eén overzicht van uw cliënten, sessies, notities en werk tussen de sessies.",
+      "t2t": "Veilig en conform de regels",
+      "t2b": "AES-256-versleuteling, strikte toegangsregels en gegevensverwerking conform de AVG.",
+      "t3t": "Bruikbare inzichten",
+      "t3b": "Samenvattingen vóór de sessie, opgebouwd uit wat cliënten echt hebben vastgelegd.",
+      "t4t": "Flexibel voor elke setting",
+      "t4b": "Ontworpen voor zelfstandige behandelaars, groepspraktijken en organisaties."
+    },
+    "featuresEyebrow": "Een menselijkere weg vooruit",
+    "featuresTitle": "Alles wat u nodig hebt voor betere geestelijke zorg",
+    "featuresSub": "Geïntegreerde hulpmiddelen. Zinvolle inzichten. Een meer verbonden ervaring voor iedereen.",
+    "forProviders": "Voor zorgverleners",
+    "navProviders": "Voor zorgverleners",
+    "forOrganisations": "Voor organisaties",
+    "navOrganisations": "Voor organisaties",
+    "previewNoteFeatures": "Voorbeeldschermen uit Theralink.",
+    "cardBreathing": "Ademhalingsoefening",
+    "breatheIn": "Adem in",
+    "resetStep1": "Vertraag je ademhaling",
+    "resetStep2": "Noem 5 dingen die je kunt zien",
+    "resetStep3": "Kies één kleine volgende stap",
+    "cardReset": "Reset van 60 seconden",
+    "cardReflection": "Notitie tussen sessies",
+    "cardReflectionText": "Wat vandaag hielp en wat ik wil meenemen naar mijn volgende sessie.",
+    "cardReflectionNote": "Alleen voor jou. Delen alleen als jij dat kiest.",
+    "navResources": "Bronnen",
+    "getStarted": "Aan de slag"
+  },
+  "safetyPlan": {
+    "edit": "Bewerken",
+    "makeTitle": "Maak een veiligheidsplan",
+    "makeBody": "Dit kun je het beste op een rustigere dag doen. Daarna staat het hier wanneer je het nodig hebt.",
+    "helps": "Wat mij helpt",
+    "around": "Mensen en plekken om bij te zijn",
+    "safer": "Mijn omgeving veiliger maken",
+    "reasons": "Wat voor mij belangrijk is",
+    "title": "Mijn veiligheidsplan",
+    "people": "Mensen die ik kan bellen",
+    "call": "Bel {{name}}"
+  },
+  "getBack": {
+    "edit": "Bewerken",
+    "thisWeek": "Deze week",
+    "worthKnowing": "Goed om te weten",
+    "copy": "Kopiëren",
+    "reading": "Lezen wat je schreef…",
+    "title": "Wat je terugkrijgt",
+    "standsOut": "Wat opvalt",
+    "copied": "Gekopieerd",
+    "doneEditing": "Klaar"
+  },
+  "savedNotice": {
+    "title": "Opgeslagen",
+    "open": "Open",
+    "where": "Opgeslagen bij Je opgeslagen werk."
+  },
+  "copingPlan": {
+    "close": "Sluiten",
+    "saving": "Opslaan…",
+    "clientHeading": "Jouw copingplan",
+    "clientNote": "Geschreven met je therapeut. Bijgewerkt op {{date}}.",
+    "emergency": "Ben je in direct gevaar, gebruik dan de pagina Hulp krijgen of bel je lokale noodnummer.",
+    "saveFailed": "Kon het copingplan niet opslaan",
+    "saved": "Copingplan gedeeld met uw cliënt",
+    "heading": "Persoonlijk copingplan",
+    "sharedNote": "Uw cliënt kan dit plan openen via Mijn therapeut.",
+    "emptyNote": "Schrijf samen een plan voor moeilijkere momenten. Uw cliënt ziet het zodra u opslaat.",
+    "edit": "Plan bekijken of bewerken",
+    "create": "Copingplan maken",
+    "save": "Opslaan en delen"
+  },
+  "homeRail": {
+    "helpTitle": "Krijg nu hulp",
+    "prompt1": "Er speelt veel in mijn hoofd",
+    "prompt2": "Ik voel me angstig",
+    "prompt3": "Ik kan wel wat perspectief gebruiken",
+    "theraSub": "Een steunende plek, altijd.",
+    "hiName": "Hoi {{name}}, hoe voel je je vandaag?",
+    "hi": "Hoi, hoe voel je je vandaag?",
+    "message": "Stuur Thera een bericht…",
+    "helpSub": "Ben je in crisis of heb je direct steun nodig, dan sta je er niet alleen voor.",
+    "viewResources": "Bronnen bekijken"
+  },
+  "languagePicker": {
+    "label": "Taal: {{language}}"
+  },
+  "unsaved": {
+    "title": "Weggaan zonder op te slaan?",
+    "bodyWith": "Je raakt {{what}} kwijt. Dit kan niet ongedaan worden gemaakt.",
+    "body": "Je raakt kwijt wat je hier hebt geschreven. Dit kan niet ongedaan worden gemaakt.",
+    "keepEditing": "Verder bewerken",
+    "discard": "Verwerpen en weggaan"
+  },
+  "evening": {
+    "eyebrow": "Afbouwen in de avond",
+    "doneTitleName": "Je hebt genoeg gedaan voor vandaag. Welterusten, {{name}}.",
+    "doneTitle": "Je hebt genoeg gedaan voor vandaag. Welterusten.",
+    "doneBody": "Je kunt je telefoon nu wegleggen. Morgen begint fris.",
+    "title": "Sluit de dag zachtjes af",
+    "focusClosure": "Een rustige afsluiting rond de gebieden die je koos, zonder er vanavond verder aan te werken.",
+    "oneIsEnough": "Kies er maar één. Dat is genoeg voor vanavond."
+  },
+  "quoteBand": {
+    "text": "\"Betere ondersteuning voor de cliënt tussen sessies. Minder mentale belasting voor de therapeut.\"",
+    "attr": "De belofte van Theralink"
+  },
+  "emailAllNotifications": {
+    "saveFailed": "Kon die instelling niet opslaan",
+    "label": "Mail mij mijn meldingen",
+    "desc": "Ontvang een e-mail wanneer er iets nieuws in je meldingen verschijnt."
+  },
+  "chatConcept": {
+    "welcome": "Hoi, ik ben Thera.",
+    "introductionShort": "Ik ben er om te luisteren en te helpen met wat je ook bezighoudt.",
+    "urgentTitle": "Dringend hulp nodig?",
+    "urgentDescription": "Ben je in crisis of voel je je onveilig, zoek dan direct hulp.",
+    "getHelp": "Krijg nu hulp",
+    "placeholder": "Deel wat je bezighoudt..."
+  },
+  "addClients": {
+    "byEmail": "Uitnodigen per e-mail",
+    "shareLink": "Deel uw uitnodigingslink",
+    "import": "Een lijst importeren",
+    "title": "Cliënten toevoegen",
+    "linkTitle": "Uw uitnodigingslink",
+    "linkDesc": "Deel een link of code die iemand met u verbindt."
+  },
+  "assignmentOutcome": {
+    "completedOn": "Afgerond op {{date}}",
+    "score": "Score {{score}} · {{severity}}",
+    "noScore": "Sinds deze opdracht zijn er geen antwoorden op vragenlijsten opgeslagen.",
+    "noNote": "De cliënt heeft geen notitie achtergelaten."
+  },
+  "calendarFeedCard": {
+    "addGoogle": "Toevoegen aan Google Calendar",
+    "failed": "Dat is niet gelukt",
+    "failedDesc": "Er is niets gewijzigd. Probeer het opnieuw.",
+    "replaced": "Nieuwe link gemaakt. De oude werkt niet meer.",
+    "turnedOff": "Agendalink uitgezet.",
+    "addApple": "Toevoegen aan Apple Agenda",
+    "addOutlook": "Toevoegen aan Outlook",
+    "copied": "Agendalink gekopieerd",
+    "copyFailed": "Kopiëren lukte niet. Selecteer de link en kopieer die handmatig.",
+    "title": "Agendalink",
+    "intro": "Zie je Theralink-sessies in de agenda van Google, Apple of Outlook, naast al het andere. Sessies staan er als \"Theralink session\", zonder namen van cliënten.",
+    "loadFailed": "Je agendalink kon nu niet worden geladen. Open dit onderdeel opnieuw om het nog eens te proberen.",
+    "create": "Mijn agendalink maken",
+    "linkLabel": "Je privé-agendalink",
+    "copy": "Link kopiëren",
+    "howTitle": "Zo voeg je hem toe",
+    "howGoogle": "Google Calendar: de knop hierboven opent die met de link al ingevuld. Handmatig: ga op een computer naar calendar.google.com: Andere agenda's, het plusteken, dan \"Via URL\". De Google Calendar-app op de telefoon kan geen links toevoegen.",
+    "howApple": "Apple Agenda: Archief, dan \"Nieuw agenda-abonnement\". Plak de link.",
+    "howOutlook": "Outlook: Agenda toevoegen, dan \"Abonneren via internet\". Plak de link.",
+    "delay": "Agenda-apps vernieuwen op hun eigen schema, dus het kan een paar uur duren voordat een nieuwe boeking daar verschijnt. Theralink zelf is altijd actueel.",
+    "secret": "Iedereen met deze link kan je sessietijden zien, dus houd hem voor jezelf. Wordt hij per ongeluk gedeeld, vervang hem dan.",
+    "replace": "Link vervangen",
+    "turnOff": "Uitzetten"
+  },
+  "guide": {
+    "readMore": "Lees de gids in de Bibliotheek: {{title}}"
+  },
+  "changeFailed": {
+    "body": "Die wijziging is niet opgeslagen. Probeer het opnieuw."
+  },
+  "saveFailed": {
+    "title": "Nog niet opgeslagen",
+    "body": "Je woorden staan er nog. Controleer je verbinding en probeer het opnieuw."
+  },
+  "loading": "Even geduld...",
+  "journalNewEntry": {
+    "pageTitle": "Nieuwe journalnotitie"
+  },
+  "skipToContent": "Naar de hoofdinhoud"
 }

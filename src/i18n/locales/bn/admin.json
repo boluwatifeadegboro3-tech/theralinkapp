@@ -329,7 +329,8 @@
     "brand": "Theralink",
     "roleLabel": "অ্যাডমিন",
     "dashboard": "ড্যাশবোর্ড",
-    "refreshAriaLabel": "রিফ্রেশ করুন"
+    "refreshAriaLabel": "রিফ্রেশ করুন",
+    "back": "ফিরে যান"
   },
   "statsGrid": {
     "totalUsers": "মোট ব্যবহারকারী",
@@ -361,7 +362,13 @@
     "activeFlag": "সক্রিয় ফ্ল্যাগ",
     "user": "ব্যবহারকারী",
     "resolve": "সমাধান করুন",
-    "noFlags": "কোনো ঝুঁকি ফ্ল্যাগ পাওয়া যায়নি।"
+    "noFlags": "কোনো ঝুঁকি ফ্ল্যাগ পাওয়া যায়নি।",
+    "countsOnlyDescription": "শুধু সংখ্যা। কোনো ব্যক্তি Theralink পর্যবেক্ষণ করেন না, তাই আলাদা আলাদা ফ্ল্যাগ এখানে তালিকাভুক্ত করা হয় না। যুক্ত থাকা থেরাপিস্ট তাঁর নিজের ক্লায়েন্টের ফ্ল্যাগ দেখতে পান।",
+    "last7Days": "গত ৭ দিন",
+    "last30Days": "গত ৩০ দিন",
+    "bySourceCaption": "গত ৩০ দিনের ফ্ল্যাগ, উৎস অনুযায়ী",
+    "source": "উৎস",
+    "count": "সংখ্যা"
   },
   "userCard": {
     "noNickname": "কোনো ডাকনাম নেই",
@@ -535,7 +542,15 @@
     "heading": "ব্যবহারকারীর মতামত ({{count}})",
     "noFeedback": "এখনও কোনো মতামত জমা নেই।",
     "from": "থেকে: {{email}}",
-    "page": "পেজ: {{url}}"
+    "page": "পেজ: {{url}}",
+    "typeHelpfulness": "সহায়কতা",
+    "typeProgramme": "প্রোগ্রাম ফিডব্যাক",
+    "typeTool": "টুল ফিডব্যাক",
+    "typeNote": "উন্নতির নোট",
+    "typeMoment": "মুহূর্ত ফিডব্যাক",
+    "typeCheckin": "চেক-ইন ফিডব্যাক",
+    "typeFocus": "কার্যক্রম ফিডব্যাক",
+    "typeWeekly": "সাপ্তাহিক ফিডব্যাক"
   },
   "funnelAnalyticsDashboard": {
     "retry": "পুনরায় চেষ্টা করুন",
@@ -1099,7 +1114,46 @@
     "intake": "ক্লায়েন্ট ইনটেক পাইপলাইন",
     "nav": {
       "profileChanges": "প্রোফাইল পরিবর্তন",
-      "supportTickets": "সহায়তা টিকিট"
-    }
+      "supportTickets": "সহায়তা টিকিট",
+      "today": "আজ",
+      "overview": "সারসংক্ষেপ",
+      "growth": "বৃদ্ধি",
+      "funnel": "সাইন-আপ ফানেল",
+      "whoUses": "কারা ব্যবহার করেন",
+      "people": "মানুষ",
+      "users": "ব্যবহারকারী",
+      "applications": "আবেদন",
+      "verifications": "যাচাইকরণ",
+      "pilot": "পাইলট অ্যাক্সেস",
+      "waitlist": "ওয়েটলিস্ট",
+      "earlyAccess": "আগাম অ্যাক্সেস",
+      "safety": "নিরাপত্তা ও সহায়তা",
+      "riskFlags": "ঝুঁকি-ফ্ল্যাগ",
+      "feedback": "ফিডব্যাক",
+      "errors": "ত্রুটি",
+      "moderators": "মডারেটর",
+      "content": "কনটেন্ট",
+      "circles": "সার্কেল",
+      "tracks": "ট্র্যাক",
+      "agendas": "এজেন্ডা",
+      "listings": "তালিকাভুক্তি",
+      "system": "সিস্টেম",
+      "featureSwitches": "ফিচার সুইচ",
+      "access": "অ্যাক্সেস ও আমন্ত্রণ",
+      "settings": "কনটেন্ট ও সেটিংস"
+    },
+    "menuLabel": "অ্যাডমিন বিভাগ",
+    "todayTitle": "আজ",
+    "needsYou": "আপনার মনোযোগ দরকার",
+    "comingBack": "মানুষ কি ফিরে আসছেন?",
+    "needs": {
+      "applications": "পর্যালোচনার আবেদন",
+      "verification": "যাচাইয়ের লাইসেন্স",
+      "supportTickets": "খোলা সাপোর্ট টিকিট",
+      "flags": "খোলা ঝুঁকি-ফ্ল্যাগ",
+      "errors": "আজকের নতুন ত্রুটি",
+      "feedback": "এই সপ্তাহের ফিডব্যাক"
+    },
+    "allTime": "সর্বকালের মোট"
   }
 }
