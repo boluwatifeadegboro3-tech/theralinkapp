@@ -715,6 +715,20 @@
       "when": 1797930237692,
       "tag": "0101_messaging_switch_and_client_boundaries",
       "breakpoints": true
+    },
+    {
+      "idx": 102,
+      "version": "7",
+      "when": 1797988028417,
+      "tag": "0102_ten_new_daily_practices",
+      "breakpoints": true
+    },
+    {
+      "idx": 103,
+      "version": "7",
+      "when": 1797989652886,
+      "tag": "0103_read_only_shared_check_ins_and_privacy_hygiene",
+      "breakpoints": true
     }
   ]
 }

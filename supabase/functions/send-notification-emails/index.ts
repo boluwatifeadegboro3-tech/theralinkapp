@@ -32,6 +32,8 @@ const ALWAYS_EMAIL = new Set([
   'payment_refunded',
 ])
 
+const MONEY = new Set(['payment_received', 'payment_refunded'])
+
 const SITE = 'https://theralinkapp.me'
 
 Deno.serve(async (req) => {
@@ -84,6 +86,8 @@ Deno.serve(async (req) => {
             templateName: 'app-notification',
             recipientEmail: prof.email,
             idempotencyKey: `app-notification-${n.id}`,
+            // A paused therapist still gets safety flags (unless they turned that off) and money news.
+            pauseExempt: n.kind === 'risk_flag' ? 'safety' as const : MONEY.has(n.kind) ? 'always' as const : undefined,
             templateData: { title: String(n.title ?? '').slice(0, 140), body: String(n.body ?? '').slice(0, 500), url: `${SITE}${route}` },
           },
     })

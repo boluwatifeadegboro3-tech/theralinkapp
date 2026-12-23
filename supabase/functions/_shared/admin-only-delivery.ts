@@ -4,6 +4,8 @@
 // don't retry). Sign-in/sign-up auth emails are not affected.
 // Default: everyone receives emails and alerts.
 import { createClient } from 'npm:@supabase/supabase-js@2'
+// Every sender imports this file, so the notification pause rides along with it.
+import './quiet-mode.ts'
 
 const ENABLED = (Deno.env.get('ADMIN_ONLY_DELIVERY') ?? 'off').toLowerCase() !== 'off'
 const FALLBACK_ADMIN = 'info@theralinkapp.me'

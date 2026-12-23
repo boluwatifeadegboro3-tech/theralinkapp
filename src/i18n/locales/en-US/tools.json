@@ -102,6 +102,21 @@
             "title": "Breaking body checking",
             "description": "Less checking, comparing and hiding",
             "time": "5 min"
+          },
+          "identity-reflection": {
+            "title": "Who I am, at my pace",
+            "description": "Explore who you are, with no deadline",
+            "time": "6 min"
+          },
+          "faith-values": {
+            "title": "Faith and values",
+            "description": "Doubts, questions and what still matters",
+            "time": "6 min"
+          },
+          "living-with-illness": {
+            "title": "Living alongside illness",
+            "description": "Keep hold of what matters",
+            "time": "6 min"
           }
         }
       },
@@ -219,6 +234,21 @@
             "title": "Repair with my child",
             "description": "Come back together after a hard moment",
             "time": "4 min"
+          },
+          "coming-out-plan": {
+            "title": "Telling someone who I am",
+            "description": "Whether, who and how, safely",
+            "time": "7 min"
+          },
+          "between-cultures": {
+            "title": "Between two cultures",
+            "description": "What you want to keep from each",
+            "time": "6 min"
+          },
+          "after-racism": {
+            "title": "After a racist experience",
+            "description": "What happened and what you need",
+            "time": "6 min"
           }
         }
       },
@@ -366,6 +396,16 @@
             "title": "Trying a new food",
             "description": "Small steps from foods that feel safe",
             "time": "5 min"
+          },
+          "pacing-plan": {
+            "title": "Pacing my energy",
+            "description": "Steady days instead of boom and bust",
+            "time": "6 min"
+          },
+          "cycle-mood-diary": {
+            "title": "Cycle and mood diary",
+            "description": "Spot patterns to share with your doctor",
+            "time": "3 min"
           }
         }
       },

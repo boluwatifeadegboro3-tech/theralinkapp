@@ -36,6 +36,8 @@ export const TOOLKIT_TOOL_IDS = [
   'sensory-profile', 'rejection-check', 'adjustments-plan', 'looking-back',
   'relapse-plan', 'gambling-barriers', 'screen-reset', 'loved-one-uses',
   'ed-support-plan', 'regular-eating', 'new-food-steps', 'body-checking',
+  'identity-reflection', 'coming-out-plan', 'faith-values', 'between-cultures', 'after-racism',
+  'pacing-plan', 'living-with-illness', 'cycle-mood-diary',
   // patterns
   'behaviour-log', 'rumination-timer', 'trigger-tracker', 'energy-audit', 'boundary-builder', 'joy-menu', 'sleep-wind-down',
   // psychoeducation
