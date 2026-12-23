@@ -98,7 +98,9 @@
     "clearSearch": "Xóa tìm kiếm",
     "start": "Bắt đầu",
     "progressOf": "{{count}}/{{total}}",
-    "minutes": "{{count}} phút"
+    "minutes": "{{count}} phút",
+    "learned": "Đã học",
+    "practiseToday": "Thực hành hôm nay"
   },
   "toasts": {
     "practiceLoggedTitle": "Đã ghi nhận buổi luyện tập!",

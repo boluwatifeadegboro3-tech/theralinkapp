@@ -420,7 +420,9 @@
       "profileDeletedTitle": "公開檔案已刪除",
       "profileDeletedDescription": "您不再列示於「尋找治療師」頁面上。",
       "savedTitle": "更改已儲存",
-      "savedDescription": "您的公開資料已更新。"
+      "savedDescription": "您的公開資料已更新。",
+      "pendingTitle": "已送出審查",
+      "pendingDescription": "我們的團隊會在新的刊登資料出現在名錄前先行審查。"
     },
     "saved": "已儲存"
   },
@@ -595,7 +597,8 @@
     "note": "關閉某一項也會隱藏你已儲存的同類內容。若要將單一記錄設為私密，請在以下位置開啟它：",
     "history": "歷史紀錄",
     "never": "你的心情、壓力、睡眠和精力數值，以及你與 Thera 的對話，絕不會顯示給對方。",
-    "couldNotSave": "沒有儲存成功。請再試一次。"
+    "couldNotSave": "沒有儲存成功。請再試一次。",
+    "couldNotLoad": "無法載入你的隱私選擇。沒有任何變更。"
   },
   "theraPlus": {
     "notNow": "保留療程",

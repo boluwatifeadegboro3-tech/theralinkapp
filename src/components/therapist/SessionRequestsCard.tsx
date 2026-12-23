@@ -12,7 +12,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
-import { formatDistanceToNow } from '@/lib/dateFormat';
+import { formatDistanceToNow, dateLanguage } from '@/lib/dateFormat';
 import { loadAllClientPrivateDetails, withPrivateDetails } from '@/lib/clientPrivateDetails';
 /** Unified request-inbox model. Every stream flattens into this shape. */
 type RequestKind = 'connection' | 'session';
@@ -231,7 +231,7 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
         direction: 'received',
         status: (r.status === 'pending' ? 'pending' : r.status) as Status,
         displayName: r.clientName,
-        meta: [r.is_free_consultation ? t('sessionRequestsCard.freeIntro', 'Free intro') : null, new Date(r.proposed_time).toLocaleString([], {
+        meta: [r.is_free_consultation ? t('sessionRequestsCard.freeIntro', 'Free intro') : null, new Date(r.proposed_time).toLocaleString(dateLanguage(), {
           weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
         })].filter(Boolean).join(' · '),
         note: r.client_note,
@@ -259,7 +259,7 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
         status: isExpired ? 'expired' : (r.status === 'pending' ? 'pending' : r.status) as Status,
         displayName: r.clientName,
         meta: acceptedTime
-          ? new Date(acceptedTime).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+          ? new Date(acceptedTime).toLocaleString(dateLanguage(), { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
           : t('sessionRequestsCard.timesProposed', { count: slotCount }),
         note: r.message,
         createdAt: r.created_at,

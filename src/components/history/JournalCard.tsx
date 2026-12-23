@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
+import { dateLanguage } from '@/lib/dateFormat';
 
 interface Entry {
   id: string;
@@ -36,7 +37,7 @@ function eyebrow(e: Entry, t: TFunction): string {
 
 function fmtCorner(iso: string): string {
   const d = new Date(iso);
-  const time = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toLowerCase().replace(' ', '');
+  const time = d.toLocaleTimeString(dateLanguage(), { hour: 'numeric', minute: '2-digit' }).toLowerCase().replace(' ', '');
   return time;
 }
 

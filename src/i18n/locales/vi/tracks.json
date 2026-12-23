@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Lộ trình hướng dẫn",
+    "title": "Chương trình của tôi",
     "backToDashboard": "Bảng điều khiển"
   },
   "list": {
@@ -13,7 +13,28 @@
     "organisation": "Tổ chức",
     "privacySafety": "Quyền riêng tư và an toàn",
     "helpGroup": "Trợ giúp",
-    "therapist": "Chuyên gia trị liệu"
+    "therapist": "Chuyên gia trị liệu",
+    "help": "Trợ giúp và hỗ trợ",
+    "dark": "Tối",
+    "system": "Tự động",
+    "light": "Sáng",
+    "large": "Lớn",
+    "small": "Nhỏ",
+    "normal": "Bình thường",
+    "appearance": "Giao diện và cỡ chữ",
+    "tone": "Cách Thera nói chuyện",
+    "suggestions": "Gợi ý cá nhân hóa",
+    "privacy": "Quyền riêng tư và dữ liệu",
+    "location": "Vị trí và múi giờ",
+    "delete": "Xóa tài khoản",
+    "subtitle": "Để Theralink hoạt động theo cách của bạn.",
+    "yourApp": "Ứng dụng của bạn",
+    "appearanceShort": "Giao diện",
+    "textSize": "Cỡ chữ",
+    "yourCare": "Việc chăm sóc của bạn",
+    "therapistValue": "Kết nối hoặc mời",
+    "organisationValue": "Tham gia bằng mã",
+    "feedback": "Gửi phản hồi"
   },
   "module": {
     "complete": "Hoàn thành bài học",
@@ -95,7 +116,17 @@
       "self-esteem": "Tự trọng",
       "boundaries": "Ranh giới",
       "grief": "Đau buồn",
-      "healthy-habits": "Thói quen lành mạnh"
+      "healthy-habits": "Thói quen lành mạnh",
+      "trauma-informed": "Hỗ trợ có hiểu biết về sang chấn",
+      "loneliness": "Cô đơn",
+      "life-transitions": "Bước ngoặt cuộc sống",
+      "work-and-money": "Công việc và tiền bạc",
+      "identity-and-meaning": "Bản sắc và ý nghĩa",
+      "parenting": "Làm cha mẹ",
+      "pressure-and-overload": "Áp lực và quá tải",
+      "body-image-and-eating": "Hình ảnh cơ thể và ăn uống",
+      "neurodivergence": "Đa dạng thần kinh",
+      "addiction-and-recovery": "Nghiện và phục hồi"
     },
     "themes": {
       "more": "Thêm"
@@ -104,7 +135,26 @@
     "start": "Bắt đầu",
     "startHere": "Bắt đầu từ đây",
     "saved": "Đã lưu",
-    "tryAgain": "Thử lại"
+    "tryAgain": "Thử lại",
+    "pickedTitle": "Chọn cho bạn",
+    "pickedChose": "Bạn đã chọn {{label}}",
+    "pickedSignup": "Từ lúc bạn đăng ký",
+    "pickedMoments": "Từ các Khoảnh khắc của bạn",
+    "pickedReads": "Bài đọc chọn cho bạn",
+    "pickedWrote": "Tuần này bạn đã viết về {{label}}",
+    "save": "Lưu",
+    "minRead": "{{count}} phút đọc",
+    "inShort": "Tóm lại",
+    "lastReviewed": "Rà soát lần cuối",
+    "tryThisNow": "Thử ngay bây giờ",
+    "couldNotLoad": "Không tải được bài đọc này. Hãy kiểm tra kết nối và thử lại.",
+    "relatedReads": "Bài đọc liên quan",
+    "subtitlePlain": "Bài đọc ngắn và khóa học.",
+    "firstWeekKicker": "7 ngày · Không bắt buộc",
+    "weekCourseTitle": "Một tuần để gỡ bế tắc",
+    "weekCourseDescription": "Mỗi ngày một câu hỏi và một bước thiết thực, trong bảy ngày. Cứ đi theo nhịp của bạn.",
+    "searching": "Đang tìm…",
+    "startHereReads": "Bài đọc nên bắt đầu"
   },
   "bookmarkButton": {
     "removedToast": "Đã xóa khỏi mục yêu thích",
@@ -132,7 +182,9 @@
     "hold": "Giữ hơi...",
     "breatheOut": "Thở ra...",
     "noPressure": "Không áp lực. Đóng lại bất cứ lúc nào.",
-    "finish": "Hoàn tất"
+    "finish": "Hoàn tất",
+    "stepOf": "Bước {{current}}/{{total}}",
+    "nextStep": "Bước tiếp theo"
   },
   "lessonCard": {
     "audioIssueTitle": "Sự cố phát âm thanh",
@@ -145,7 +197,8 @@
     "ariaPlayAudio": "Phát âm thanh cho bài học này",
     "exerciseLabel": "Bài tập",
     "purposeLabel": "Mục đích: {{purpose}}",
-    "instructionsLabel": "Hướng dẫn"
+    "instructionsLabel": "Hướng dẫn",
+    "optionalPractice": "Bài thực hành không bắt buộc"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -173,7 +226,8 @@
     "listen": "Nghe",
     "ttsWhyThisHappens": "Vì sao điều này xảy ra.",
     "ttsWhatToDo": "Nên làm gì.",
-    "ttsLowEnergyPrefix": "Nếu hôm nay cảm thấy nặng nề, điều này vẫn có giá trị: {{option}}"
+    "ttsLowEnergyPrefix": "Nếu hôm nay cảm thấy nặng nề, điều này vẫn có giá trị: {{option}}",
+    "references": "Tài liệu tham khảo và đọc thêm"
   },
   "moduleFeedback": {
     "question": "Điều này có giúp ích hôm nay không?",
@@ -188,7 +242,9 @@
     "trackLessonProgress": "{{trackName}} · Bài {{current}}/{{total}}",
     "practiceWithGuidance": "Luyện tập có hướng dẫn (2 phút)",
     "completed": "Đã hoàn thành",
-    "markAsComplete": "Đánh dấu đã hoàn thành"
+    "markAsComplete": "Đánh dấu đã hoàn thành",
+    "completeAndContinue": "Hoàn thành học phần và tiếp tục",
+    "finishLessonsFirst": "Đọc hết các bài học để hoàn thành học phần này."
   },
   "outcomeStatement": {
     "position": {

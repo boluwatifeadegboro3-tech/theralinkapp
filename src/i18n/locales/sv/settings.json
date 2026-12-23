@@ -420,7 +420,9 @@
       "profileDeletedTitle": "Publik profil raderad",
       "profileDeletedDescription": "Du är inte längre listad på Hitta en terapeut.",
       "savedTitle": "Ändringar sparade",
-      "savedDescription": "Din publika profil har uppdaterats."
+      "savedDescription": "Din publika profil har uppdaterats.",
+      "pendingTitle": "Skickad för granskning",
+      "pendingDescription": "Vårt team granskar nya profiler innan de visas i katalogen."
     },
     "saved": "Sparad"
   },
@@ -595,7 +597,8 @@
     "note": "Att stänga av något döljer även det du redan har sparat av den typen. Vill du hålla ett enskilt inlägg privat, öppna det i",
     "history": "Historik",
     "never": "Dina siffror för humör, stress, sömn och energi och dina samtal med Thera visas aldrig.",
-    "couldNotSave": "Det sparades inte. Försök igen."
+    "couldNotSave": "Det sparades inte. Försök igen.",
+    "couldNotLoad": "Dina integritetsval kunde inte läsas in. Inget har ändrats."
   },
   "theraPlus": {
     "notNow": "Behåll den",

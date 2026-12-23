@@ -141,7 +141,9 @@
     "confirmDescription": "Ви впевнені, що хочете додати попередження користувачу {{name}}? Наразі у нього/неї {{count}} попередження(нь).",
     "defaultUserLower": "цей користувач",
     "cancel": "Скасувати",
-    "adding": "Додавання..."
+    "adding": "Додавання...",
+    "strikeCount_few": "{{count}} страйки",
+    "strikeCount_many": "{{count}} страйків"
   },
   "strikesTab": {
     "noStrikes": "Немає користувачів із попередженнями."

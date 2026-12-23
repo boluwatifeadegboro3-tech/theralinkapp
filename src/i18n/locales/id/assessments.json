@@ -52,7 +52,10 @@
     "yourResponses": "Jawaban Anda",
     "notAvailable": "T/A",
     "disclaimerLabel": "Penafian:",
-    "disclaimerText": "Alat skrining ini bukan instrumen diagnostik. Hasil harus didiskusikan dengan penyedia layanan kesehatan yang berkualifikasi untuk evaluasi yang tepat dan rekomendasi pengobatan."
+    "disclaimerText": "Alat skrining ini bukan instrumen diagnostik. Hasil harus didiskusikan dengan penyedia layanan kesehatan yang berkualifikasi untuk evaluasi yang tepat dan rekomendasi pengobatan.",
+    "selfHarmTitle": "Anda memberi tahu kami bahwa Anda pernah berpikir untuk menyakiti diri sendiri",
+    "selfHarmBody": "Terima kasih sudah jujur. Anda berhak mendapat dukungan untuk ini, apa pun hasil skornya. Silakan bicara dengan seseorang hari ini. Jika Anda mungkin bertindak atas pikiran ini, hubungi layanan darurat sekarang.",
+    "selfHarmPlan": "Buka bantuan krisis dan rencana koping krisis saya"
   },
   "reminder": {
     "title": "Pengingat Penilaian",
@@ -134,7 +137,11 @@
       "who5": "Indeks Kesejahteraan WHO. Kesejahteraan psikologis positif",
       "dass21": "DASS-21. Tiga subskala tervalidasi dalam satu penilaian komprehensif"
     },
-    "back": "Kembali"
+    "back": "Kembali",
+    "titlePlain": "Pemeriksaan",
+    "introPlain2": "Beberapa pertanyaan untuk melihat keadaan Anda.",
+    "pastResults": "Hasil sebelumnya",
+    "lastResult": "Terakhir: {{result}}"
   },
   "clinicalInfo": {
     "phq9": {

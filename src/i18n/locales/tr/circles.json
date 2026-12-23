@@ -73,7 +73,7 @@
     "explainer": "Çevreler, moderatör yönetimindeki canlı grup oturumlarıdır. Eğitimli bir moderatör her toplantıyı başlatır ve yönlendirir. Üye olduğunuzda katılma bağlantısını göreceksiniz.",
     "riskFlagNotice": "Çevrelere erişim geçici olarak sınırlandırıldı. Lütfen <link>Yardım Al sayfasını</link> ziyaret edin.",
     "couldNotLoadCircles": "Çevreleri şu anda yükleyemedik. Bağlantınızda ya da bizim tarafımızda bir aksaklık olabilir.",
-    "noCirclesAvailable": "Şu anda açık grup yok. Düzenli olarak yenileri açılıyor, yakında tekrar bak.",
+    "noCirclesAvailable": "Şu anda açık çember yok. Düzenli olarak yenileri açılıyor, yakında tekrar bak.",
     "allSessionsFull": "Tüm oturumlar dolu",
     "allCirclesFullNotice": "Bu konudaki tüm çevreler şu anda dolu. Bir yer açıldığında veya yeni bir çevre oluşturulduğunda haber almak için bekleme listesine katılın.",
     "anotherCircle": "başka bir çevre",
@@ -115,11 +115,11 @@
     "heroA": "Sen tek",
     "heroB": "değilsin.",
     "heroSub": "Eğitimli bir moderatörün yönettiği küçük gruplar.",
-    "noneJoined": "Henüz bir gruba katılmadın.",
-    "howItWorks": "Gruplar nasıl işler",
+    "noneJoined": "Henüz bir çembere katılmadın.",
+    "howItWorks": "Çemberler nasıl işler",
     "how": [
       {
-        "title": "Bir gruba katıl",
+        "title": "Bir çembere katıl",
         "body": "Benzer deneyimler yaşayan küçük bir grup."
       },
       {
@@ -131,15 +131,15 @@
         "body": "Dinlemek her zaman yeterli."
       }
     ],
-    "yourCircle": "Grubun",
-    "findACircle": "Grup bul",
+    "yourCircle": "Çemberin",
+    "findACircle": "Çember bul",
     "topicFilter": "Konular",
     "allTopics": "Tümü",
     "zoneYours": "Saatler senin saat dilimine göredir.",
     "zoneOther": "Saatler {{zone}} saatine göredir.",
     "weekly": "Her hafta buluşur",
     "whatYouCover": "Neleri konuşacaksınız",
-    "youreIn": "Gruptasın",
+    "youreIn": "Çemberdesin",
     "tryAnotherTime": "Başka bir saat dene",
     "reportProblem": "Sorun bildir"
   },
@@ -172,7 +172,7 @@
     "decline": "Reddet"
   },
   "myCirclesSection": {
-    "heading": "Grubun",
+    "heading": "Çemberin",
     "activeMember": "Aktif Üye",
     "dayPlural": "{{day}} günleri",
     "joinSession": "Oturuma Katıl",

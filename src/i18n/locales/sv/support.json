@@ -32,7 +32,10 @@
     "transcribing": "Transkriberar...",
     "listeningSpeakNow": "Lyssnar... prata nu",
     "aiDisclaimer": "Theralink kan göra fel. Inte ett substitut för professionell vård.",
-    "messageLabel": "Meddelande"
+    "messageLabel": "Meddelande",
+    "stopVoice": "Stoppa röstinmatning",
+    "startVoice": "Tala i stället för att skriva",
+    "send": "Skicka meddelande"
   },
   "chat": {
     "placeholder": "Meddelande till Thera...",
@@ -252,7 +255,8 @@
       "Det känns mycket",
       "Jag vill förklara",
       "Vet inte riktigt hur jag ska svara"
-    ]
+    ],
+    "pickUp": "Du delade: ”{{text}}”. Vi kan fortsätta direkt därifrån, du behöver inte upprepa det."
   },
   "chatContainer": {
     "brandName": "Thera",
@@ -281,7 +285,10 @@
     },
     "getHelpLink": "Få hjälp nu",
     "pausedMoment": "Din plats i {{title}} är sparad",
-    "backToMoment": "Gå tillbaka"
+    "backToMoment": "Gå tillbaka",
+    "newChatShort": "Ny chatt",
+    "toneShort": "Ton",
+    "pageTitle": "Prata med Thera"
   },
   "checkInPrime": {
     "withTopic": "Tack för att du checkade in. Jag kan se din incheckning, så vi kan fortsätta därifrån. Vad känns mest värt att prata om just nu?",
@@ -327,7 +334,8 @@
     "sort": "Hjälp mig reda ut det",
     "sortHint": "Vi nystar upp det och hittar ett nästa steg.",
     "calm": "Lugna ner mig",
-    "calmHint": "Jag guidar dig genom en kort återställning, steg för steg."
+    "calmHint": "Jag guidar dig genom en kort återställning, steg för steg.",
+    "optional": "Valfritt. Du kan också bara börja skriva."
   },
   "theraPlus": {
     "onTitle": "Thera Plus är på",

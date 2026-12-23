@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { dateLanguage } from '@/lib/dateFormat';
 
 export function TherapistDataExportCard() {
   const { t } = useTranslation('therapist');
@@ -95,7 +96,7 @@ export function TherapistDataExportCard() {
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
       doc.setTextColor(120);
-      doc.text(t('therapistDataExportCard.pdf.exported', { date: new Date().toLocaleString() }), margin, y);
+      doc.text(t('therapistDataExportCard.pdf.exported', { date: new Date().toLocaleString(dateLanguage()) }), margin, y);
       y += 4;
       doc.text(t('therapistDataExportCard.pdf.account', { account: user.email ?? user.id }), margin, y);
       y += 8;

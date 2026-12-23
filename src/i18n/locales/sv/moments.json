@@ -717,7 +717,8 @@
     "alsoPlaceholder": "Något annat…",
     "ratherAnother": "Vill du hellre börja med något annat?",
     "writeItOut": "Skriv av dig istället",
-    "offloadStepName": "Vad låter högst just nu?"
+    "offloadStepName": "Vad låter högst just nu?",
+    "notSaved": "Det gick inte att spara det här, men du kan fortsätta."
   },
   "spiralling": {
     "heading": "Låt oss sakta ner detta tillsammans",
@@ -945,7 +946,9 @@
     "seconds": "sekunder",
     "continue": "Fortsätt",
     "youDid": "Du gjorde:",
-    "ratherTalk": "Vill du hellre prata igenom det?"
+    "ratherTalk": "Vill du hellre prata igenom det?",
+    "paused2": "Pausad",
+    "whoSees": "Om du har en terapeut ser hen det här bara om du har valt att dela det du skriver."
   },
   "racing_heart": {
     "step2Body": "In på fyra, ut på sex. Håll inte andan. Sluta om du blir yr.",
@@ -1020,7 +1023,9 @@
     },
     "topic": {
       "askBody": "Att benämna det hjälper dig välja rätt nästa steg."
-    }
+    },
+    "finderHelp": "Om du kanske inte är trygg, få hjälp nu",
+    "finderTitle": "Det finns redan en Stund för det här"
   },
   "settle": {
     "continue": "Fortsätt",

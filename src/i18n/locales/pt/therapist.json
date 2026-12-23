@@ -1750,7 +1750,10 @@
     "emptyTitle": "Nada de novo",
     "emptyDesc": "Sinais de clientes e atualizações da plataforma aparecem aqui.",
     "markRead": "Marcar como lida",
-    "dismiss": "Dispensar"
+    "dismiss": "Dispensar",
+    "newCount": "Novas: {{count}}",
+    "caughtUpShort": "Tudo em dia",
+    "settings": "Configurações"
   },
   "therapistProfileView": {
     "title": "Perfil profissional",
@@ -2773,7 +2776,10 @@
       "lead": "A conexão permite que seu terapeuta veja como está o tempo entre as sessões e envie coisas para você praticar. Você escolhe o que ele vê.",
       "chooseHow": "Como você quer se conectar?",
       "inviteAfterSetup": "Nada é enviado ainda. Quando sua configuração terminar, mostramos exatamente o que seu terapeuta poderá ver, e o convite só é enviado quando você concordar.",
-      "skipNote": "Ainda não é a hora? Deixe em branco e continue. Você pode se conectar depois em Meu terapeuta."
+      "skipNote": "Ainda não é a hora? Deixe em branco e continue. Você pode se conectar depois em Meu terapeuta.",
+      "howIWorkLabel": "Como é fazer terapia com você",
+      "howIWorkHintRequired": "Como são as sessões com você e no que vocês trabalham juntos.",
+      "howIWorkPlaceholder": "Por exemplo: vamos desembaraçar juntos os pensamentos que se repetem e praticar uma pequena ferramenta para usar entre as sessões."
     },
     "step4": {
       "educationLabel": "Formação e treinamento",

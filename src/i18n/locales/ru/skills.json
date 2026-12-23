@@ -98,7 +98,9 @@
     "clearSearch": "Очистить поиск",
     "start": "Начало",
     "progressOf": "{{count}} из {{total}}",
-    "minutes": "{{count}} мин"
+    "minutes": "{{count}} мин",
+    "learned": "Освоено",
+    "practiseToday": "Потренироваться сегодня"
   },
   "toasts": {
     "practiceLoggedTitle": "Практика зафиксирована!",

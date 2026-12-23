@@ -339,7 +339,9 @@
       "profileDeletedTitle": "Đã xóa hồ sơ công khai",
       "profileDeletedDescription": "Bạn không còn được niêm yết trên trang Tìm chuyên gia trị liệu.",
       "savedTitle": "Đã lưu thay đổi",
-      "savedDescription": "Hồ sơ công khai của bạn đã được cập nhật."
+      "savedDescription": "Hồ sơ công khai của bạn đã được cập nhật.",
+      "pendingTitle": "Đã gửi để xét duyệt",
+      "pendingDescription": "Đội ngũ của chúng tôi xét duyệt hồ sơ mới trước khi chúng xuất hiện trong danh bạ."
     },
     "saved": "Đã lưu"
   },
@@ -602,7 +604,8 @@
     "note": "Tắt một loại cũng ẩn những gì bạn đã lưu thuộc loại đó. Để giữ riêng một bài, hãy mở bài đó trong",
     "history": "Lịch sử",
     "never": "Các con số tâm trạng, căng thẳng, giấc ngủ, năng lượng và các cuộc trò chuyện với Thera không bao giờ được hiển thị.",
-    "couldNotSave": "Chưa lưu được. Vui lòng thử lại."
+    "couldNotSave": "Chưa lưu được. Vui lòng thử lại.",
+    "couldNotLoad": "Không tải được lựa chọn quyền riêng tư của bạn. Không có gì thay đổi."
   },
   "theraPlus": {
     "notNow": "Giữ lại",

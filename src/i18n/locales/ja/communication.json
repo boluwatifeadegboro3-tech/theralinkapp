@@ -142,6 +142,13 @@
     "calendarDetail": "Google、Apple、またはOutlook",
     "calendarOther": "Apple、Outlookなど",
     "messageDetail": "遅れそうなときは",
-    "briefMissing": "一部を読み込めませんでした。安全フラグが含まれている可能性があります。問題なしと判断しないでください。"
+    "briefMissing": "一部を読み込めませんでした。安全フラグが含まれている可能性があります。問題なしと判断しないでください。",
+    "endFailed": "今はセッションを終了できませんでした",
+    "tryAgainShort": "もう一度お試しください。",
+    "end": "セッションを終了",
+    "endConfirm": "セッションを終了",
+    "endTitle": "お二人のセッションを終了しますか？",
+    "endBody": "あなたと{{name}}さんの通話が終了し、セッションは完了になります。",
+    "keepGoing": "続ける"
   }
 }

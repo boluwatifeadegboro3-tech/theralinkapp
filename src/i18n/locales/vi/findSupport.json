@@ -48,6 +48,9 @@
         "psychologyTodayWorldwide": "Bộ chọn khu vực cho Vương quốc Anh, Hoa Kỳ, Canada, Úc, Ireland và hơn thế nữa.",
         "findAHelpline": "Đường dây hỗ trợ miễn phí, bảo mật tại hơn 130 quốc gia."
       }
-    }
+    },
+    "compactHeading": "Danh bạ: {{place}}",
+    "opensNewTab": "(mở trong tab mới)",
+    "otherCountries": "Quốc gia khác"
   }
 }

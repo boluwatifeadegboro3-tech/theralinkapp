@@ -88,7 +88,14 @@
     "requiredField": "שדה חובה",
     "enterValidEmail": "הזינו כתובת דוא\"ל תקינה",
     "back": "חזרה",
-    "titlePlain": "מציאת מטפל/ת"
+    "titlePlain": "מציאת מטפל/ת",
+    "tryAgain": "נסו שוב",
+    "getHelpNow": "קבלו עזרה עכשיו",
+    "subtitlePlain": "אתם לא צריכים לעשות את זה לבד.",
+    "haveCode": "יש לכם קוד מהמטפל/ת?",
+    "listCouldNotLoad": "לא ניתן היה לטעון את הרשימה. בדקו את החיבור ונסו שוב, או השתמשו במדריכים שלמטה.",
+    "inCrisisShort": "במשבר ממש עכשיו?",
+    "footerShort": "מדריכי אנשי המקצוע בודקים את החברים שלהם. Theralink אינה שירות משברים."
   },
   "header": {
     "title": "פורטל מטפלים",
@@ -210,7 +217,16 @@
     "clientFallback": "לקוח/ה",
     "external": "חיצוני",
     "assignExercise": "הקצאת תרגיל",
-    "lastCheckInAgo": "ביצע/ה צ'ק-אין {{time}}"
+    "lastCheckInAgo": "ביצע/ה צ'ק-אין {{time}}",
+    "filterNeedsAttention": "דורשים תשומת לב",
+    "needsAttention": "דורש תשומת לב",
+    "activeAgoLine": "פעילות {{time}}",
+    "connectedOn": "מחוברים מאז {{date}}",
+    "connected": "מחוברים",
+    "activeAgo": "פעילות {{time}}",
+    "openClientAria": "פתיחת {{name}}",
+    "openWorkspace": "פתיחת סביבת העבודה",
+    "filterQuiet": "שקט"
   },
   "clientDetail": {
     "openWorkspace": "סביבת עבודה",
@@ -255,7 +271,7 @@
       "modulesDone": "יחידות שהושלמו",
       "pendingTasks": "משימות ממתינות"
     },
-    "externalBanner": "זהו לקוח/ה חיצוני/ת שאינו/ה רשום/ה ב-Theralink. הערות פגישה, משימות ותזמון זמינים במלואם. נתוני צ'ק-אין, פעילות רווחה והודעות באפליקציה דורשים חשבון Theralink.",
+    "externalBanner": "זהו לקוח חיצוני שלא רשום ב-Theralink. הערות פגישה, משימות ותיאום זמינים במלואם. נתוני צ'ק-אין, פעילות רווחה והודעות בתוך האפליקציה דורשים חשבון Theralink.",
     "tabs": {
       "overview": "סקירה",
       "assessments": "הערכות",
@@ -263,7 +279,8 @@
       "checkins": "צ'ק-אינים",
       "assignments": "משימות",
       "notes": "הערות פגישה",
-      "progress": "התקדמות"
+      "progress": "התקדמות",
+      "beforeSession": "לפני הפגישה הבאה"
     },
     "theraNoticed": "Thera שמה לב",
     "theraNoticedDesc": "דפוסים אחרונים שעלו מהפעילות של הלקוח/ה.",
@@ -316,7 +333,8 @@
         "safety": "שיקולי בטיחות",
         "goals": "מטרות לטיפול"
       },
-      "age": "גיל"
+      "age": "גיל",
+      "notAnswered": "לא נענה"
     },
     "notesAndPlan": "סביבת עבודה",
     "panel": {
@@ -324,8 +342,19 @@
       "more": "עוד",
       "nextSession": "הפגישה הבאה",
       "copingPlan": "תוכנית התמודדות",
-      "exercisesDone": "{{done}} מתוך {{total}} בוצעו"
-    }
+      "exercisesDone": "{{done}} מתוך {{total}} בוצעו",
+      "lastCheckIn": "צ'ק-אין אחרון {{ago}}",
+      "noSession": "לא נקבע כלום",
+      "exercises": "תרגילים",
+      "noExercises": "עדיין לא נשלחו",
+      "exercisesDue": "{{done}} מתוך {{total}} בוצעו · הבא להגשה {{day}}",
+      "copingWritten": "נכתבה",
+      "copingNotYet": "עדיין לא נכתבה",
+      "openWorkspace": "פתיחת סביבת העבודה המלאה",
+      "workspaceHint": "טופס הקליטה, ההערות, הצ'ק-אינים והתשלומים נמצאים בסביבת העבודה."
+    },
+    "flagsMissing": "לא ניתן היה לטעון סימוני בטיחות. אל תסיקו מזה שהכול תקין.",
+    "detailsMissing": "חלק מהמידע של הלקוח הזה לא נטען, ואולי זה כולל סימוני בטיחות. אל תסיקו מהדף הזה שהכול תקין."
   },
   "invitationsPage": {
     "pageTitle": "ההזמנות שלי · Theralink",
@@ -346,7 +375,17 @@
       "cancelled": "בוטלה"
     },
     "back": "חזרה",
-    "kicker": "המטפל/ת שלכם"
+    "kicker": "המטפל/ת שלכם",
+    "title": "הזמנות",
+    "sentTo": "נשלחה אל {{email}}",
+    "waiting": "מחכות לכם",
+    "earlier": "קודם",
+    "sentShort": "נשלחה {{time}}",
+    "openFor_one": "פתוחה עוד {{count}} יום",
+    "openFor_other": "פתוחה עוד {{count}} ימים",
+    "reviewInvitation": "בדיקת ההזמנה",
+    "privacyNote": "שום דבר לא משותף עד שתאשרו. רשומות קודמות נשארות פרטיות.",
+    "openFor_two": "פתוחה עוד {{count}} ימים"
   },
   "invitationPage": {
     "pageTitle": "הזמנה ממטפל/ת · Theralink",
@@ -365,8 +404,8 @@
     "alreadyDeclinedBody": "אם שיניתם את דעתכם, בקשו מ<1>{{name}}</1> לשלוח הזמנה חדשה.",
     "cancelledTitle": "ההזמנה הזו בוטלה",
     "cancelledBody": "המטפל/ת ביטלו את ההזמנה לפני שאושרה.",
-    "signInPrompt": "התחברו או צרו חשבון Theralink חינמי עם <1>{{email}}</1> כדי לאשר.",
-    "signInPromptNoEmail": "התחברו או צרו חשבון Theralink חינמי כדי לאשר.",
+    "signInPrompt": "חדשים ב-Theralink? צרו חשבון בחינם עם <1>{{email}}</1>. עונים על כמה שאלות קצרות ומתחברים ברגע שהחשבון נוצר. כבר רשומים? התחברו עם הכתובת הזו ואשרו.",
+    "signInPromptNoEmail": "צרו חשבון בחינם או התחברו, ואז בדקו ואשרו את ההזמנה הזו.",
     "createAccountOrSignIn": "יצירת חשבון או התחברות",
     "senderViewSentTo": "זו ההזמנה ששלחתם אל",
     "senderViewAwaiting": "ממתינה לתגובתם",
@@ -401,7 +440,10 @@
     "connectedToastTitle": "מחוברים",
     "connectedToastDescription": "כעת אתם מחוברים למטפל/ת שלכם.",
     "yourTherapistLower": "המטפל/ת שלכם",
-    "back": "חזרה"
+    "back": "חזרה",
+    "signIn": "כניסה",
+    "openDashboard": "פתיחת Theralink",
+    "signUp": "הרשמה"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "לקוח/ה",
@@ -418,7 +460,7 @@
     "notNow": "לא עכשיו",
     "connectedToastTitle": "מחוברים",
     "connectedToastDescription": "הם מופיעים כעת ברשימת הלקוחות שלכם.",
-    "errorNotVerifiedTherapist": "החשבון שלכם עדיין אינו חשבון מטפל/ת מאושר. לאחר שהבקשה שלכם תאושר תוכלו לאשר את ההזמנה הזו.",
+    "errorNotVerifiedTherapist": "שמרנו עבורכם את ההזמנה. אחרי שבקשתכם כמטפלים תאושר, תחוברו ללקוח הזה אוטומטית.",
     "errorNotFound": "לא מצאנו את ההזמנה הזו. בקשו מהלקוח/ה שלכם לשלוח הזמנה חדשה.",
     "errorGeneric": "ההזמנה הזו כבר אינה פעילה. בקשו מהלקוח/ה שלכם לשלוח הזמנה חדשה."
   },
@@ -473,7 +515,7 @@
     "deselectAll": "ביטול בחירת הכול",
     "noActiveClients": "אין לקוחות פעילים.",
     "clientFallback": "לקוח/ה",
-    "assignmentType": "סוג המשימה",
+    "assignmentType": "מה לשתף",
     "selectTypePlaceholder": "בחרו סוג",
     "typeTrack": "מסלול",
     "typeModule": "יחידה",
@@ -489,12 +531,37 @@
     "titleLabel": "כותרת",
     "titlePlaceholder": "כותרת המשימה",
     "instructionsLabel": "הוראות (אופציונלי)",
-    "instructionsPlaceholder": "הוסיפו הוראות ספציפיות ללקוח/ה שלכם...",
+    "instructionsPlaceholder": "כל מה שתרצו שידעו או יעשו",
     "dueDateOptional": "תאריך יעד (אופציונלי)",
     "cancel": "ביטול",
     "creating": "יוצר…",
     "previewDue": "להגשה עד {{date}}",
-    "edit": "עריכה"
+    "edit": "עריכה",
+    "send": "שליחה",
+    "shareTitleNone": "לשתף משהו",
+    "shareTitleNamed": "שיתוף עם {{names}}",
+    "shareDescription": "תרגיל, קריאה, קישור או כל דבר במילים שלכם. הם מקבלים התראה מיד ותזכורת לפני מועד ההגשה.",
+    "reviewIntroNamed": "זה מה ש{{names}} יראו. שום דבר לא נשלח עד שתקישו על שליחה.",
+    "previewFrom": "מהמטפל/ת שלכם",
+    "previewRead": "קריאה · {{minutes}} דק'",
+    "openToCheck": "פתחו כדי לראות בדיוק מה הם יעשו",
+    "previewRecipients": "שליחה אל",
+    "whoGetsIt": "מי מקבלים",
+    "typeTool": "תרגיל מתוך ערכת הכלים",
+    "typeMoment": "Moment של \"עכשיו\"",
+    "typeAssessment": "שאלון בדיקה",
+    "typeLibraryGuide": "קריאה מהספרייה",
+    "typeExternalLink": "קישור חיצוני (סרטון, מאמר, פודקאסט)",
+    "chooseTool": "בחירת תרגיל",
+    "chooseItemPlaceholder": "בחרו אחד",
+    "chooseItem": "בחרו מה להקצות",
+    "linkLabel": "קישור לאתר",
+    "linkOptionalLabel": "הוספת קישור (לא חובה)",
+    "linkInvalid": "הזינו כתובת אתר מלאה, כמו https://example.com",
+    "dueReminderHint": "כשיש מועד הגשה, הלקוח מקבל תזכורת אחת יום לפני.",
+    "preview": "תצוגה מקדימה",
+    "sentToNames": "נשלח אל {{names}}",
+    "sentWhere": "זה מופיע בתוכנית הטיפול שלהם."
   },
   "sessionNotes": {
     "title": "הערות פגישה",
@@ -562,7 +629,41 @@
       "notNow": "רק לשמור את ההערה",
       "flagConcern": "סימון חשש"
     },
-    "typeShort": "סוג"
+    "typeShort": "סוג",
+    "noteCount_one": "הערה אחת ({{count}})",
+    "noteCount_other": "{{count}} הערות",
+    "itemsCount_one": "נוספו {{count}}",
+    "itemsCount_other": "נוספו {{count}}",
+    "todayLead": "היום",
+    "soap": {
+      "s": "מה אמרו",
+      "sHint": "המילים שלהם, איך הרגיש השבוע…",
+      "o": "מה שמתם לב אליו",
+      "oHint": "הופעה, אפקט, מעורבות…",
+      "a": "ההערכה שלכם",
+      "aHint": "התקדמות, סיכון, פורמולציה…",
+      "p": "תוכנית",
+      "pHint": "הצעדים הבאים, התערבויות…",
+      "aShort": "הערכה"
+    },
+    "todayTail": "הערה",
+    "drafting": "מנסחים…",
+    "redraft": "ניסוח מחדש עם AI",
+    "draftWithAi": "ניסוח עם AI",
+    "draftHint": "נוסח לפי הצ'ק-אינים והמטרות שלהם. ערכו לפני השמירה.",
+    "dateShort": "תאריך",
+    "freeText": "טקסט חופשי",
+    "themesShort": "נושאים",
+    "addShort": "+ הוספה",
+    "practiceFor": "תרגול עבור {{name}}",
+    "removeItemAria": "הסרת {{item}}",
+    "focusNextTime": "מיקוד לפעם הבאה",
+    "saveNote": "שמירת ההערה",
+    "pastLead": "עבר",
+    "pastTail": "הערות",
+    "practiceHeading": "תרגול ללקוח",
+    "noteCount_two": "{{count}} הערות",
+    "itemsCount_two": "נוספו {{count}}"
   },
   "sessionPrep": {
     "title": "הכנה לפגישה בעזרת AI",
@@ -600,7 +701,12 @@
       "areasOfConcern": "תחומים מדאיגים",
       "notes": "הערות",
       "generalSummary": "סיכום כללי"
-    }
+    },
+    "kicker": "תקציר AI · 7 הימים האחרונים",
+    "descriptionShort": "קריאה קצרה לפני הפגישה.",
+    "titleBeforeSession": "לפני הפגישה",
+    "generateBtnPrepare": "הכנת התקציר",
+    "sourceNote": "נכתב בעזרת AI ממה שהלקוח שיתף וממה שתיעדתם. הוא לעולם לא מאבחן; בדקו אותו מול ההערות שלכם."
   },
   "insights": {
     "title": "תובנות לקוחות",
@@ -617,7 +723,7 @@
     "commonTags": "התגיות הרגשיות הנפוצות ביותר",
     "recurringFeelings": "רגשות חוזרים שתועדו על ידי הלקוח/ה",
     "recentCheckIns": "צ'ק-אינים אחרונים",
-    "noCheckInData": "עדיין אין נתוני צ'ק-אין זמינים.",
+    "noCheckInData": "עדיין אין צ'ק-אינים",
     "mood": "מצב רוח",
     "stress": "לחץ",
     "generateReport": "דוח חודשי",
@@ -665,7 +771,11 @@
       "noteOnly": "הערה כתובה",
       "stress": "לחץ {{n}}",
       "sleep": "שינה {{n}}/5",
-      "energy": "אנרגיה {{n}}/5"
+      "energy": "אנרגיה {{n}}/5",
+      "pastFlags": "סימוני בטיחות קודמים",
+      "kicker": "מאז הפגישה האחרונה · לקריאה בלבד",
+      "safetyTitle": "סימוני בטיחות",
+      "aboutTitle": "על {{name}}"
     },
     "tabs": {
       "notes": "הערות פגישה",
@@ -675,7 +785,13 @@
       "availability": "זמינות",
       "prep": "הכנה לפגישה",
       "activity": "פעילות",
-      "nextSession": "הפגישה הבאה"
+      "nextSession": "הפגישה הבאה",
+      "sharedShort": "משותף",
+      "notesShort": "הערות",
+      "nextShort": "הבא",
+      "planShort": "תוכנית",
+      "payments": "תשלומים",
+      "payShort": "תשלום"
     },
     "goals": {
       "title": "מטרות טיפול",
@@ -686,7 +802,7 @@
       "done": "בוצע"
     },
     "milestones": {
-      "title": "אבני דרך בטיפול",
+      "title": "אבני דרך",
       "placeholder": "תעדו אבן דרך שהושגה...",
       "addAria": "הוספת אבן דרך",
       "noMilestones": "עדיין לא תועדו אבני דרך.",
@@ -697,7 +813,10 @@
       "description": "הערות פרטיות על דפוסים, התנהגויות ותצפיות התקדמות. לא משותפות עם הלקוח/ה.",
       "placeholder": "תעדו כאן את התצפיות הקליניות הפרטיות שלכם...",
       "save": "שמירת התצפיות",
-      "saved": "התצפיות נשמרו."
+      "saved": "התצפיות נשמרו.",
+      "titlePrivate": "הערות פרטיות",
+      "descriptionShort": "רק אתם יכולים לראות אותן.",
+      "saveShort": "שמירת ההערות"
     },
     "sessions": {
       "title": "פגישות עבור {{name}}",
@@ -716,10 +835,30 @@
     "more": "עוד",
     "sections": {
       "copingPlanHint": "לרגעים הקשים יותר",
-      "copingPlan": "תוכנית התמודדות"
+      "copingPlan": "תוכנית התמודדות",
+      "youShared": "שיתפתם",
+      "paymentsFrom": "תשלומים מאת {{name}}"
     },
     "message": "הודעה",
-    "newCount": "{{count}} חדשות"
+    "newCount": "{{count}} חדשות",
+    "intake": {
+      "title": "על {{name}}",
+      "none": "עדיין אין טופס קליטה",
+      "notAnswered": "לא נענה"
+    },
+    "bookAnother": "קביעת פגישה נוספת",
+    "joinNow": "הצטרפות לווידאו",
+    "book": "קביעה",
+    "shareSomething": "לשתף משהו",
+    "nextSessionLine": "הפגישה הבאה {{when}}",
+    "thisPerson": "האדם הזה",
+    "breadcrumbAria": "נתיב ניווט",
+    "privateLine": "פרטי ושלכם",
+    "suggestResource": "הצעת משאב",
+    "sinceLine": "מאז {{month}}",
+    "noSessionLine": "לא נקבעה פגישה",
+    "share": "שיתוף",
+    "sectionsAria": "חלקי סביבת העבודה"
   },
   "availability": {
     "title": "זמינות שבועית",
@@ -765,7 +904,7 @@
   "moderation": {
     "loading": "טוען שיבוצי מודרציה…",
     "noAssignmentsTitle": "אין שיבוצים למעגלים",
-    "noAssignmentsDesc": "עדיין לא שובצתם להנחות אף מעגל תמיכת עמיתים. פנו אל <1>המנהל/ת</1> אם אתם מעוניינים להיות מנחים בתשלום.",
+    "noAssignmentsDesc": "עדיין לא שובצתם להנחות מעגלי תמיכת עמיתים. פנו <1>למנהל המערכת</1> אם אתם מעוניינים להיות מנחים בתשלום.",
     "myCircles": "המעגלים שלי",
     "myCirclesDesc": "מעגלי תמיכת עמיתים ששובצתם להנחות.",
     "unknownCircle": "מעגל לא ידוע",
@@ -876,7 +1015,8 @@
     "proposedOn": "הוצע בתאריך",
     "acceptErrorNotFound": "ההצעה הזו כבר אינה קיימת.",
     "acceptErrorAlreadyHandled": "כבר הגיבו להצעה הזו.",
-    "acceptErrorExpired": "תוקף ההצעה הזו פג. בקשו מהמטפל/ת שלכם לשלוח מועד חדש."
+    "acceptErrorExpired": "תוקף ההצעה הזו פג. בקשו מהמטפל/ת שלכם לשלוח מועד חדש.",
+    "cancellationPolicy": "ביטול ללא עלות עד 24 שעות לפני. על ביטול מאוחר יותר או פגישה שהוחמצה אין החזר. אם המטפל/ת מבטלים, תקבלו החזר מלא."
   },
   "verification": {
     "title": "סטטוס אימות",
@@ -894,12 +1034,20 @@
     "emailPlaceholder": "client@example.com",
     "emailHint": "חובה. כך ניצור איתם קשר.",
     "noteLabel": "הערה קצרה (אופציונלי)",
-    "notePlaceholder": "שורה אחת שהם יראו בהזמנה.",
+    "notePlaceholder": "הערה קצרה שיראו בפרטיות בתוך Theralink.",
     "shareLinkLabel": "או שתפו את קישור ההזמנה שלכם",
     "cancel": "ביטול",
     "sending": "שולח…",
     "sendInvitation": "שליחת הזמנה",
-    "nameShort": "שם"
+    "nameShort": "שם",
+    "emailShort": "אימייל",
+    "titleEmail": "הזמנה באימייל",
+    "descriptionShort": "הם יקבלו מכם הזמנה פרטית.",
+    "limitShort": "התוכנית שלכם מלאה.",
+    "upgrade": "שדרוג",
+    "noteShort": "הערה",
+    "addNote": "הוסיפו הערה קצרה",
+    "freeLine": "החיבור בחינם להם. פגישות משולמות בנפרד."
   },
   "betweenSessionActivity": {
     "statAssigned": "הוקצו",
@@ -909,12 +1057,18 @@
     "heading": "פעילות בין הפגישות",
     "subheading": "עקבו אחר התבוננויות, משימות ומעורבות בכל רשימת הלקוחות שלכם.",
     "recentAssignments": "משימות אחרונות",
-    "noAssignments": "עדיין אין משימות.",
+    "noAssignments": "עדיין לא שותף כלום.",
     "clientFallback": "לקוח/ה",
     "status": {
-      "done": "בוצע"
+      "done": "בוצע",
+      "overdue": "באיחור",
+      "started": "התחיל",
+      "notStarted": "לא התחיל"
     },
-    "review": "בדיקה"
+    "review": "בדיקה",
+    "historyTitle": "היסטוריה של כל מה ששלחתם",
+    "sentOn": "נשלח ב-{{date}}",
+    "reviewAria": "בדיקה של מה ששלחתם: {{title}}"
   },
   "boundariesCard": {
     "heading": "גבולות ומודל העבודה בין הפגישות",
@@ -973,9 +1127,29 @@
       "timezoneNote": "לפי אזור הזמן שלכם ({{timezone}})."
     },
     "short": {
-      "weekly": "שבועי"
+      "weekly": "שבועי",
+      "reflectionOnly": "התבוננות בלבד",
+      "reflectionOnlyDesc": "אני עובר/ת רק על מה שעולה בפגישות שלנו.",
+      "reviewsSummaries": "סיכומים לפני פגישות",
+      "reviewsSummariesDesc": "אני קורא/ת את התקציר לפני כל פגישה, לא כל רשומה.",
+      "occasional": "בדיקות מדי פעם",
+      "occasionalDesc": "ייתכן שאסתכל על רשומות משותפות בין הפגישות.",
+      "perClient": "להחליט לפי לקוח",
+      "perClientDesc": "אני מסכם/ת את זה עם כל לקוח.",
+      "beforeAppointments": "לפני פגישות",
+      "onDemand": "כשאבחר",
+      "never": "אף פעם"
     },
-    "saveChanges": "שמירת השינויים"
+    "saveChanges": "שמירת השינויים",
+    "sections": {
+      "messages": "הודעות מלקוחות",
+      "model": "איך אתם עובדים בין הפגישות",
+      "cadence": "באיזו תדירות אתם עוברים על הדברים",
+      "preview": "מה הלקוחות שלכם רואים"
+    },
+    "previewKicker": "בפרופיל שלכם ובצ'אט",
+    "previewQuiet": "ההודעות מושהות מ-{{from}} עד {{to}}.",
+    "previewHelp": "במקרה חירום, היעזרו באפשרות \"קבלו עזרה עכשיו\"."
   },
   "caseloadHealth": {
     "heading": "מצב רשימת הלקוחות",
@@ -1012,7 +1186,8 @@
     "protectiveFactors": "גורמי הגנה",
     "basedOn": "מבוסס על {{count}} צ'ק-אינים משותפים ב-{{range}} הימים האחרונים.",
     "basedOn_one": "מבוסס על {{count}} צ'ק-אין משותף ב-{{range}} הימים האחרונים.",
-    "basedOn_other": "מבוסס על {{count}} צ'ק-אינים משותפים ב-{{range}} הימים האחרונים."
+    "basedOn_other": "מבוסס על {{count}} צ'ק-אינים משותפים ב-{{range}} הימים האחרונים.",
+    "basedOn_two": "לפי {{count}} צ'ק-אינים ששותפו ב-{{range}} הימים האחרונים."
   },
   "clientPatternDetection": {
     "title": "דפוסים שזוהו",
@@ -1049,7 +1224,8 @@
     "decline": "דחייה",
     "accept": "אישור",
     "statusLabel": "סטטוס: {{status}}",
-    "nameLabel": "שם"
+    "nameLabel": "שם",
+    "countryLabel": "מדינה"
   },
   "clientTimeline": {
     "title": "ציר הזמן של הלקוח/ה",
@@ -1073,7 +1249,12 @@
     "chatAria": "צ'אט עם {{name}}",
     "showLess": "הצגת פחות",
     "tagLowEngagement": "מעורבות נמוכה",
-    "noCheckInsYet": "עדיין אין נתוני צ'ק-אין זמינים."
+    "noCheckInsYet": "עדיין אין נתוני צ'ק-אין זמינים.",
+    "tagSafety": "סימון בטיחות",
+    "headingShort1": "דורש",
+    "headingShort2": "תשומת לב",
+    "lastActiveLine": "פעילות אחרונה {{time}}",
+    "openAria": "פתיחת {{name}}"
   },
   "credentialReverificationBanner": {
     "title": "ההסמכות באימות מחדש",
@@ -1127,7 +1308,7 @@
   },
   "perClientMessagingToggle": {
     "title": "אפשור הודעות בין הפגישות",
-    "description": "גובר על ההגדרה הכללית שלכם עבור הלקוח/ה הזה/זו בלבד. התראות משבר עדיין מגיעות.",
+    "description": "גובר על ההגדרה הרגילה שלכם עבור האדם הזה בלבד. התראות משבר עדיין יגיעו.",
     "updateError": "לא ניתן היה לעדכן",
     "disabledTitle": "ההודעות הושבתו עבור הלקוח/ה",
     "disabledDesc": "הלקוח/ה יראו הודעה שאתם מתקשרים רק בתוך הפגישות.",
@@ -1181,7 +1362,13 @@
       "ה'",
       "ו'",
       "ש'"
-    ]
+    ],
+    "suppressShort": "השהיית כל ההתראות",
+    "suppressDescShort": "בלי התראות פוש או אימייל. הסימנים יופיעו כשתפתחו את Theralink.",
+    "safetyShort": "סימוני בטיחות תמיד מגיעים אליי",
+    "safetyDescShort": "מומלץ.",
+    "addWindow": "הוספת חלון זמינות",
+    "savesInstantly": "אלה נשמרים מיד."
   },
   "riskFlagClientCard": {
     "clientFallback": "לקוח/ה",
@@ -1255,7 +1442,23 @@
     "copyLink": "העתקת קישור",
     "cancelProposal": "ביטול ההצעה",
     "peopleTab": "אנשים",
-    "age": "גיל"
+    "age": "גיל",
+    "waitingForYou": "מחכות לכם",
+    "sessionsTab": "פגישות",
+    "new": "חדש",
+    "freeIntro": "היכרות חינם",
+    "declinedRefunded": "הלקוח קיבל החזר מלא.",
+    "timeTakenDesc": "הלקוח קיבל החזר מלא.",
+    "declinedRefundFailed": "ההחזר לא עבר. בצעו אותו מתוך חיוב, תשלומים.",
+    "timeTakenTitle": "המועד הזה כבר לא פנוי",
+    "youInvited": "הזמנתם",
+    "youOffered": "מועדים שהצעתם",
+    "sentAgo": "נשלחה {{when}}",
+    "wantsToWork": "רוצים לעבוד איתכם",
+    "statusWaiting": "ממתין",
+    "lookingFor": "מחפשים עזרה עם",
+    "readIntake": "לקריאת טופס הקליטה",
+    "timesProposed_two": "{{count}} מועדים הוצעו"
   },
   "sessionSnapshotStrip": {
     "avgMood": "מצב רוח ממוצע",
@@ -1364,10 +1567,11 @@
     "noReviews": "עדיין אין ביקורות.",
     "review_one": "({{count}} ביקורת)",
     "review_other": "({{count}} ביקורות)",
-    "anonymous": "אנונימי"
+    "anonymous": "אנונימי",
+    "review_two": "({{count}} ביקורות)"
   },
   "therapistDiscoveryPanel": {
-    "searchPlaceholder": "חיפוש לפי שם, נושא, סוג טיפול או שפה…",
+    "searchPlaceholder": "חיפוש לפי שם או לפי מה שאתם צריכים",
     "searchAriaLabel": "חיפוש מטפלים",
     "locationAriaLabel": "מיקום",
     "anywhereWorldwide": "בכל מקום בעולם",
@@ -1393,7 +1597,10 @@
       "relationships": "מערכות יחסים",
       "grief": "אבל",
       "stressBurnout": "לחץ ושחיקה"
-    }
+    },
+    "onlineChip": "אונליין",
+    "where": "איפה",
+    "noMatchesShort": "עדיין אין מטפלים שמקבלים לקוחות חדשים. נסו את המדריכים שלמטה."
   },
   "therapistBottomNav": {
     "items": {
@@ -1421,7 +1628,14 @@
     "heading": "הוסיפו את הלקוח/ה הראשון/ה שלכם כדי לראות את <1>Theralink</1> בפעולה.",
     "subtitle": "לוח הבקרה שלכם מתמלא ברגע שלקוח/ה מבצעים צ'ק-אין. צעד אחד.",
     "addFirstClient": "הוספת הלקוח/ה הראשון/ה",
-    "browseAnyway": "לעיין במסוף בכל זאת"
+    "browseAnyway": "לעיין במסוף בכל זאת",
+    "headingShort": "הוסיפו את הלקוח הראשון",
+    "subtitleShort": "לוח הבקרה שלכם יתמלא משם.",
+    "addClient": "הוספת לקוח",
+    "exampleTitle": "לתרגל עם לקוח לדוגמה",
+    "exampleHint": "לא נשלח אימייל",
+    "addExample": "הוספת לקוח לדוגמה",
+    "browseConsole": "לעיין במסוף"
   },
   "therapistFeatureGate": {
     "tiers": {
@@ -1436,12 +1650,13 @@
     "upgradeBody": "אתם בתוכנית <strong>{{current}}</strong>. שדרגו ל-<strong>{{target}}</strong> כדי לפתוח את התכונה הזו."
   },
   "therapistInsightsView": {
-    "title": "תובנות Thera",
+    "title": "תובנות",
     "subtitle": "אותות ש-Thera שמה לב אליהם בכל רשימת הלקוחות הפעילה שלכם. תייקו כל אחד כהערה פרטית בהקשה אחת.",
     "filters": {
       "all": "הכול",
-      "high": "עדיפות גבוהה",
-      "unread": "לא טופלו"
+      "high": "דורשים תשומת לב",
+      "unread": "לא טופלו",
+      "well": "מתקדם טוב"
     },
     "loading": "טוען…",
     "insightCount_one": "{{count}} תובנה",
@@ -1461,7 +1676,16 @@
     "filing": "מתייק…",
     "applyAsNote": "תיוק כהערה",
     "dismissAria": "סגירת התובנה",
-    "saved": "נשמרו"
+    "saved": "נשמרו",
+    "retry": "נסו שוב",
+    "sectionWell": "מתקדם טוב",
+    "loadFailed": "לא ניתן היה לטעון תובנות. נסו שוב.",
+    "filterAria": "הצגה",
+    "sectionAttention": "דורשים תשומת לב",
+    "emptyShort": "שום דבר לא בולט כרגע.",
+    "open": "פתיחה",
+    "openClientAria": "פתיחת הלקוח/ה {{name}}",
+    "saveAsNote": "שמירה כהערה"
   },
   "therapistInviteLinkCard": {
     "loadFailedTitle": "לא ניתן היה לטעון את קישור ההזמנה שלכם",
@@ -1484,7 +1708,11 @@
     "generateNewLink": "יצירת קישור חדש",
     "toggleAria": "הצגה/הסתרה של קישור ההזמנה",
     "cardTitle": "קישור ההזמנה שלכם ללקוחות",
-    "copy": "העתקה"
+    "copy": "העתקה",
+    "bodyShort": "כל מי שפותח אותו מתחבר אליכם.",
+    "orCode": "או תנו להם קוד",
+    "shareLink": "שיתוף הקישור",
+    "makeNewLink": "יצירת קישור חדש"
   },
   "therapistLayout": {
     "clientDashboardAria": "פתיחת לוח הבקרה ללקוחות",
@@ -1502,7 +1730,20 @@
     "backAria": "חזרה לשיחות",
     "selectConversation": "בחרו שיחה כדי לצפות בהודעות.",
     "all": "הכול",
-    "unread": "לא נקראו"
+    "unread": "לא נקראו",
+    "yesterday": "אתמול",
+    "filterLabel": "הצגה",
+    "waitingOnYou": "מחכים לכם · {{count}}",
+    "upToDate": "מעודכן",
+    "waiting": "ממתין {{time}}",
+    "question": "שאלה · {{time}}",
+    "you": "אתם:",
+    "sayHello": "עדיין אין הודעות · אמרו שלום",
+    "searchLabel": "חיפוש לקוחות או הודעות",
+    "loadFailed": "לא ניתן היה לטעון הודעות חדשות. ייתכן שמישהו מחכה לתשובה.",
+    "noMatches": "אין שיחות תואמות.",
+    "nextSession": "הפגישה הבאה {{when}}",
+    "workspace": "סביבת עבודה"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1521,7 +1762,10 @@
     "emptyTitle": "אין חדש",
     "emptyDesc": "אותות מלקוחות ועדכוני פלטפורמה מופיעים כאן.",
     "markRead": "סימון כנקרא",
-    "dismiss": "סגירה"
+    "dismiss": "סגירה",
+    "newCount": "{{count}} חדשות",
+    "caughtUpShort": "התעדכנתם בהכול",
+    "settings": "הגדרות"
   },
   "therapistProfileView": {
     "title": "פרופיל מקצועי",
@@ -1683,12 +1927,46 @@
       "direct": "ישיר",
       "playful": "שובב"
     },
-    "notAccepting": "לא מקבל/ת לקוחות חדשים"
+    "notAccepting": "לא מקבל/ת לקוחות חדשים",
+    "groups": {
+      "clientsSee": "מה לקוחות רואים",
+      "sessions": "פגישות",
+      "account": "חשבון"
+    },
+    "summaries": {
+      "availability": "השעות השבועיות שלכם לפגישות",
+      "delete": "הסרת הפרופיל והחשבון שלכם"
+    },
+    "billingRow": "חיוב ותוכנית",
+    "clientView": "תצוגת לקוח",
+    "accepting": "מקבלים לקוחות חדשים",
+    "strength": "חוזק הפרופיל",
+    "strengthHint": "הוסיפו {{items}} כדי שלקוחות יוכלו לבחור בביטחון.",
+    "strengthDone": "הפרופיל שלכם מלא.",
+    "and": " וגם",
+    "missing": "משהו חסר",
+    "need": {
+      "photo": "תמונה",
+      "bio": "ביוגרפיה קצרה",
+      "clinical": "דרך העבודה שלכם",
+      "fit": "עם מי אתם עובדים",
+      "fees": "התעריפים שלכם",
+      "formats": "תבניות הפגישה שלכם",
+      "credentials": "ההכשרה שלכם"
+    },
+    "billingSummary_one": "לקוח פעיל אחד ({{count}}) · תוכניות, חשבוניות ו-superbills",
+    "billingSummary_other": "{{count}} לקוחות פעילים · תוכניות, חשבוניות ו-superbills",
+    "yearsShort_one": "שנה ({{count}})",
+    "yearsShort_other": "{{count}} שנים",
+    "billingSummary_two": "{{count}} לקוחות פעילים · תוכניות, חשבוניות ו-superbills",
+    "yearsShort_two": "{{count}} שנים"
   },
   "therapistRequestsView": {
-    "title": "בקשות שדורשות תגובה",
+    "title": "בקשות",
     "subtitle": "תיבה אחת לכל בקשת חיבור ופגישה. שהתקבלו או שנשלחו.",
-    "addClient": "הוספת לקוח/ה"
+    "addClient": "הוספת לקוח/ה",
+    "waitingCount": "{{count}} מחכים לכם",
+    "nothingWaiting": "שום דבר לא מחכה כרגע"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1715,7 +1993,13 @@
     "markNoShow": "אי-הגעה",
     "markedNoShowTitle": "הפגישה סומנה כאי-הגעה",
     "today": "היום",
-    "tomorrow": "מחר"
+    "tomorrow": "מחר",
+    "yesterday": "אתמול",
+    "headerToday": "{{count}} היום · הבאה {{when}}",
+    "headerNext": "הבאה {{when}}",
+    "headerNone": "עדיין לא נקבע כלום",
+    "availability": "זמינות",
+    "tabsLabel": "אילו פגישות"
   },
   "therapistSettingsView": {
     "title": "הגדרות",
@@ -1731,7 +2015,8 @@
       "tour": "סיור במוצר",
       "support": "עזרה ותמיכה",
       "bug": "דיווח על באג",
-      "danger": "אזור מסוכן"
+      "danger": "אזור מסוכן",
+      "integrationsLong": "יומן פגישות ותשלומים"
     },
     "availabilityDesc": "הגדירו מהפרופיל שלכם את השעות שבהן אתם זמינים לפגישות חדשות.",
     "manageAvailabilityInProfile": "ניהול הזמינות בפרופיל",
@@ -1749,14 +2034,29 @@
     "saveFailedDesc": "שמירת הפרופיל נכשלה.",
     "savedTitle": "נשמר",
     "savedDesc": "הפרופיל עודכן בהצלחה.",
-    "deleteAccount": "מחיקת החשבון"
+    "deleteAccount": "מחיקת החשבון",
+    "subtitleShort": "התאימו את המסוף לדרך העבודה שלכם.",
+    "valueOn": "פועל",
+    "valueOff": "כבוי",
+    "groups": {
+      "practice": "הפרקטיקה שלכם",
+      "app": "אפליקציה",
+      "privacy": "פרטיות ובטיחות",
+      "help": "עזרה"
+    },
+    "messagingIntro": "איך לקוחות יכולים להגיע אליכם, ולמה לצפות.",
+    "allowMessagingShort": "לאפשר הודעות בין פגישות",
+    "allowMessagingDescShort": "התראות על שפה של משבר תמיד מגיעות אליכם. המתג הזה נשמר מיד.",
+    "yourNotifications": "ההתראות שלכם"
   },
   "therapistSidebar": {
     "groups": {
       "main": "ראשי",
       "manage": "ניהול",
       "today": "היום",
-      "insights": "תובנות"
+      "insights": "תובנות",
+      "yourPractice": "הפרקטיקה שלכם",
+      "clientWork": "לקוחות"
     },
     "items": {
       "dashboard": "לוח הבקרה",
@@ -1807,7 +2107,21 @@
     "bestValue": "התמורה הטובה ביותר",
     "yourPlan": "התוכנית שלכם",
     "freeLimit": "עד 3 לקוחות",
-    "starterLimit": "עד 10 לקוחות"
+    "starterLimit": "עד 10 לקוחות",
+    "pilotUntil": "בחינם כחלק מהפיילוט של Theralink עד {{date}}. לא תחויבו.",
+    "perMonth": "/חודש",
+    "perYear": "/שנה",
+    "clientsUnlimited": "{{current}} לקוחות · ללא הגבלה",
+    "clientsOf": "{{current}} מתוך {{limit}} לקוחות",
+    "nearLimitShort": "אתם קרובים למגבלת הלקוחות.",
+    "billingPeriod": "תקופת חיוב",
+    "annualSave": "שנתי · חיסכון של 30%",
+    "comparePlans": "השוואת תוכניות",
+    "bestValueShort": "המשתלמת ביותר",
+    "current": "נוכחית",
+    "chooseAria": "בחירת {{plan}}",
+    "choose": "בחירה",
+    "everyPlan": "כל תוכנית כוללת את לוח הבקרה המלא, כלים, מעקב התקדמות והכנה לפגישות בעזרת AI. ב-Pro אפשר גם להצטרף לתוכנית המנחים בתשלום."
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "הגעתם למגבלת הלקוחות",
@@ -1841,8 +2155,8 @@
       "afternoon": "צהריים טובים",
       "evening": "ערב טוב"
     },
-    "demoBanner": "אתם מתנסים עם כמה לקוחות לדוגמה.",
-    "removeDemoClients": "הסרת לקוחות הדוגמה",
+    "demoBanner": "יש לכם לקוח לדוגמה. הוא דמיוני ולעולם לא נשלח אליו אימייל.",
+    "removeDemoClients": "הסרת לקוח הדוגמה",
     "removingDemoClients": "מסיר…",
     "requestWaiting_one": "{{count}} בקשת לקוח/ה ממתינה לתגובתכם",
     "requestWaiting_other": "{{count}} בקשות לקוחות ממתינות לתגובתכם",
@@ -1907,7 +2221,35 @@
     "moodLabel": "מצב רוח",
     "stressLabel": "לחץ",
     "unreadSr": "לא נקראו",
-    "review": "בדיקה"
+    "review": "בדיקה",
+    "clientView": "תצוגת לקוח",
+    "quick.clients": "לקוחות",
+    "readBrief": "לקריאת התקציר",
+    "joinVideo": "הצטרפות לווידאו",
+    "quick.messages": "הודעות",
+    "quick.book": "קביעה",
+    "todayWord": "היום",
+    "sessionsWord": "פגישות",
+    "allSessions": "כל הפגישות",
+    "nextSessionLine": "הבאה: {{when}} עם {{name}}",
+    "bookSession": "קביעת פגישה",
+    "videoCheckIns": "וידאו · {{count}} צ'ק-אינים",
+    "joinOpensShort": "אפשר להצטרף 10 דקות לפני ההתחלה.",
+    "quickNoteShort": "הערה מהירה",
+    "newRequests_one": "בקשה חדשה מחכה לכם ({{count}})",
+    "newRequests_other": "{{count}} בקשות חדשות מחכות לכם",
+    "bookAddClient": "הוספת לקוח",
+    "exampleTitle": "לתרגל עם לקוח לדוגמה",
+    "addExample": "הוספת לקוח לדוגמה",
+    "quick": {
+      "workspace": "סביבת עבודה"
+    },
+    "exampleHint": "ראו הזמנות, את הרשימה שלכם ודף לקוח. לא נשלח אימייל.",
+    "nothingToday": "לא נקבע כלום להיום",
+    "bookFor": "למי הפגישה?",
+    "bookForBody": "בחרו לקוח, ואז בחרו תאריך ושעה.",
+    "bookNoClients": "צריך לקוח ברשימה לפני שאפשר לקבוע פגישה.",
+    "newRequests_two": "{{count}} בקשות חדשות מחכות לכם"
   },
   "sessionSavingsCard": {
     "footer": "קריאת התקציר הזה = <1>~{{minutes}} דקות שנחסכות</1> בתחילת הפגישה שלכם.",
@@ -2065,7 +2407,12 @@
       "errorDesc": "יצירת ההכנה לפגישה נכשלה."
     },
     "loadErrorTitle": "לא ניתן היה לטעון את לוח הבקרה שלכם",
-    "loadErrorDesc": "משהו השתבש בטעינת הלקוחות שלכם. נסו שוב."
+    "loadErrorDesc": "משהו השתבש בטעינת הלקוחות שלכם. נסו שוב.",
+    "previewAsClient": {
+      "title": "תצוגה מקדימה כלקוח",
+      "description": "ראו את הפרופיל שלכם בדיוק כפי שלקוחות רואים אותו."
+    },
+    "detailsMissing": "חלק ממידע הלקוחות לא נטען, ואולי זה כולל סימוני בטיחות. אל תסיקו מהדף הזה שהכול תקין."
   },
   "welcome": {
     "meta": {
@@ -2142,6 +2489,24 @@
     "publicListing": {
       "title": "עדיין לא מוצגים בפומבי",
       "body": "הפרופיל שלכם (כולל האם אתם מקבלים לקוחות חדשים) נשמר, אך לא יופיע ב'מצאו מטפל/ת' עד שהבקשה שלכם תאושר."
+    },
+    "v2": {
+      "kicker": "בקשת הצטרפות כמטפל/ת",
+      "pendingTitle": "אנחנו בודקים את הפרטים שלכם",
+      "pendingSub": "בדרך כלל תוך 24 שעות. נשלח לכם אימייל.",
+      "progressLabel": "התקדמות הבקשה",
+      "stepSent": "הבקשה נשלחה",
+      "stepChecking": "בדיקת ההסמכות שלכם",
+      "stepCheckingBody": "הרישיון והמסמכים שלכם",
+      "stepUnlock": "המסוף נפתח",
+      "stepUnlockBody": "בכניסה הבאה תגיעו אליו ישר",
+      "whileYouWait": "בזמן שאתם מחכים",
+      "tryTitle": "נסו את זה כלקוח",
+      "tryBody": "עשו צ'ק-אין ופתחו Moment, כפי שהלקוחות שלכם יעשו",
+      "profileTitle": "הפרופיל שלכם נשמר",
+      "profileBody": "הוא יופיע במציאת מטפל/ת אחרי שתאושרו",
+      "question": "שאלה על הבקשה?",
+      "clientDashboard": "למסך הלקוח"
     }
   },
   "profilePage": {
@@ -2268,7 +2633,8 @@
     "awardsLabel": "פרסים",
     "publicationsLabel": "פרסומים",
     "feeRangeLabel": "טווח תעריפים",
-    "memoryLinkTitle": "מה Thera זוכרת"
+    "memoryLinkTitle": "מה Thera זוכרת",
+    "memoryLinkDescription": "ראו ונהלו את הדברים ש-Thera זוכרת עליכם."
   },
   "onboarding": {
     "meta": {
@@ -2422,7 +2788,14 @@
       "feePlaceholder": "לדוגמה: 60",
       "slidingScaleLabel": "תעריף מדורג זמין",
       "availabilityLabel": "זמינות אופיינית *",
-      "acceptingClientsLabel": "מקבל/ת כעת לקוחות חדשים"
+      "acceptingClientsLabel": "מקבל/ת כעת לקוחות חדשים",
+      "lead": "החיבור מאפשר למטפל/ת לראות איך עובר הזמן שבין הפגישות ולשלוח לכם דברים לתרגל. אתם בוחרים מה הם רואים.",
+      "chooseHow": "איך תרצו להתחבר?",
+      "inviteAfterSetup": "עדיין לא נשלח כלום. כשההגדרה תסתיים נראה לכם בדיוק מה המטפל/ת יוכלו לראות, וההזמנה תישלח רק כשתאשרו.",
+      "skipNote": "לא מוכנים? השאירו ריק והמשיכו. אפשר להתחבר מאוחר יותר מתוך המטפל/ת שלי.",
+      "howIWorkLabel": "איך מרגיש טיפול אצלכם",
+      "howIWorkHintRequired": "איך מרגישות הפגישות איתכם ועל מה אתם עובדים יחד.",
+      "howIWorkPlaceholder": "לדוגמה: נפרום יחד מחשבות שחוזרות ונתרגל כלי קטן אחד שאפשר להשתמש בו בין הפגישות."
     },
     "step4": {
       "educationLabel": "השכלה והכשרה",
@@ -2475,7 +2848,7 @@
       "welcomeMessagePlaceholder": "לדוגמה: תודה שעשיתם את הצעד הראשון. לפנות זה לא קל. אני שמח/ה שאתם כאן.",
       "firstSessionLabel": "למה לצפות בפגישה הראשונה (חובה)",
       "firstSessionPlaceholder": "לדוגמה: נקדיש את רוב השעה כדי לקבל תמונה של מה שהביא אתכם לכאן, ואענה על כל שאלה לגבי האופן שבו אני עובד/ת.",
-      "philosophyLabel": "פילוסופיה טיפולית (חובה)",
+      "philosophyLabel": "תפיסה טיפולית (לא חובה, אפשר להוסיף בהמשך)",
       "philosophyPlaceholder": "לדוגמה: אני מאמין/ה שטיפול עובד הכי טוב כשהוא שיתופי, סקרן ומעוגן בגוף כמו גם בנפש."
     },
     "step8": {
@@ -2526,7 +2899,11 @@
       "clients": "איך אתם עובדים",
       "review": "סקירה"
     },
-    "stagesAria": "שלבי הבקשה"
+    "stagesAria": "שלבי הבקשה",
+    "lifeExperience": {
+      "detailLabel": "עוד קצת על \"{{label}}\" (לא חובה)",
+      "detailPlaceholder": "מה קורה, ומתי זה בדרך כלל מופיע"
+    }
   },
   "signup": {
     "arrays": {
@@ -2672,7 +3049,8 @@
       "body": "הצוות שלנו יבדוק את ההסמכות שלכם, בדרך כלל תוך דקות ועד 24 שעות. עקבו אחר תיבת הדואר שלכם. נודיע לכם ברגע שתתקבל החלטה.",
       "body2": "בזמן ההמתנה, אתם מוזמנים להשתמש ב-Theralink כמו שלקוחות משתמשים בה. נסו צ'ק-אין, גלו את הכלים, ראו את החוויה מהצד שלהם.",
       "viewStatus": "צפייה בסטטוס הבקשה",
-      "exploreWhileWait": "גלו את Theralink בזמן ההמתנה"
+      "exploreWhileWait": "גלו את Theralink בזמן ההמתנה",
+      "message": "ברוכים הבאים ל-Theralink."
     },
     "step1": {
       "title": "צרו את החשבון שלכם",
@@ -2795,7 +3173,7 @@
         "availabilityWindowsHelper": "הקישו על המועדים שבהם אתם בדרך כלל פנויים לראות לקוחות. מוצג בפרופיל הציבורי שלכם. תוכלו לדייק את זה בכל עת."
       },
       "sub6": {
-        "intro": "כל מה שלמטה אופציונלי. שדות שתמלאו יופיעו בפרופיל הציבורי שלכם ויעזרו ללקוחות להחליט אם אתם ההתאמה הנכונה.",
+        "intro": "כל מה שלמטה אינו חובה. שדות שתמלאו יופיעו בפרופיל הציבורי שלכם ויעזרו ללקוחות להחליט אם אתם מתאימים להם.",
         "professionalExtras": "תוספות מקצועיות",
         "introVideoLabel": "כתובת URL של סרטון היכרות",
         "introVideoPlaceholder": "https://youtube.com/…",
@@ -2935,7 +3313,17 @@
     "suggestionReply": "השיבו ל{{name}}",
     "completedCount": "הושלמו ({{count}})",
     "empty": "עדיין אין משימות. הוסיפו אחת למעלה או לחצו על הצעה.",
-    "removeTaskAria": "הסרת המשימה: {{text}}"
+    "removeTaskAria": "הסרת המשימה: {{text}}",
+    "suggestCheckOn": "לבדוק מה שלום {{name}}",
+    "suggestReply": "תשובה ל{{name}}",
+    "reasonRisk": "סומן לתשומת לב",
+    "reasonReply": "נשלחה אליכם הודעה",
+    "headerSummary": "{{count}} לביצוע",
+    "headerSummarySuggested": "{{count}} לביצוע · {{suggested}} מוצעים",
+    "addSuggestionAria": "הוספת משימה: {{text}}",
+    "toDo": "לביצוע",
+    "emptyShort": "אין מה לעשות. הוסיפו משימה למעלה.",
+    "doneTitle": "בוצעו · {{count}}"
   },
   "clientsTab": {
     "pendingInvitationsCount_one": "{{count}} הזמנה ממתינה לתגובה",
@@ -2946,7 +3334,12 @@
     "inviteButton": "הזמנת לקוח/ה",
     "needsAttentionTitle": "דורש תשומת לב",
     "needsAttentionCount_one": "{{count}} לקוח/ה עם אות בטיחות נוכחי לבדיקה",
-    "needsAttentionCount_other": "{{count}} לקוחות עם אות בטיחות נוכחי לבדיקה"
+    "needsAttentionCount_other": "{{count}} לקוחות עם אות בטיחות נוכחי לבדיקה",
+    "noClientsYet": "עדיין אין לקוחות",
+    "headerSummaryAttention": "{{count}} פעילים · {{attention}} דורשים תשומת לב",
+    "headerSummary": "{{count}} פעילים",
+    "addShort": "הוספה",
+    "pendingInvitationsCount_two": "{{count}} הזמנות ממתינות לתגובה"
   },
   "sessionCharges": {
     "heading": "חיובי פגישות",
@@ -2968,7 +3361,12 @@
     "markPaid": "סימון כשולם",
     "markUnpaid": "סימון כלא שולם",
     "fetchError": "לא ניתן היה לטעון חיובים. נסו שוב.",
-    "updateError": "לא ניתן היה לעדכן את החיוב. נסו שוב."
+    "updateError": "לא ניתן היה לעדכן את החיוב. נסו שוב.",
+    "refundConfirm": "להחזיר ללקוח את התשלום הזה במלואו? אי אפשר לבטל את זה.",
+    "refundError": "לא ניתן היה להחזיר את התשלום.",
+    "refunded": "הוחזר במלואו",
+    "lateCancel": "ביטול מאוחר: התשלום לא הוחזר",
+    "issueRefund": "ביצוע החזר מלא"
   },
   "clientDetailPanel": {
     "backAria": "חזרה",
@@ -3005,53 +3403,197 @@
     "statusOpen": "עדיין לא בוצע",
     "kinds": {
       "quick": "הערה מהירה",
-      "session": "הערת פגישה"
+      "session": "הערת פגישה",
+      "sessionNotes": "הערות פגישה",
+      "practice": "תרגול"
     },
     "tabs": {
       "all": "הכול",
       "quick": "הערות מהירות",
       "session": "הערות פגישה",
-      "homework": "משימות בית"
+      "homework": "משימות בית",
+      "sessions": "פגישות",
+      "notes": "הערות",
+      "practices": "תרגולים"
     },
     "statusDone": "בוצע",
     "groupWeek": "השבוע",
     "detail": {
-      "type": "סוג"
-    }
+      "type": "סוג",
+      "link": "קישור",
+      "sessionType": "סוג הפגישה",
+      "sessionDate": "תאריך הפגישה",
+      "due": "להגשה",
+      "completed": "הושלם",
+      "clientNotes": "ההתבוננות של הלקוח"
+    },
+    "groupEarlier": "קודם",
+    "headerSummary": "{{notes}} הערות · {{practices}} תרגולים נשלחו",
+    "practiceSent": "תרגול נשלח",
+    "emptyShort": "עדיין לא נשמר כלום. הערות ותרגולים שתשלחו יופיעו כאן.",
+    "copied": "הועתק",
+    "noText": "לא נשמר טקסט כתוב עם הפריט הזה.",
+    "copy": "העתקת הטקסט"
   },
   "therapistRow": {
-    "notTaking": "לא מקבל/ת לקוחות חדשים"
+    "notTaking": "לא מקבל/ת לקוחות חדשים",
+    "years_one": "שנה ({{count}})",
+    "years_other": "{{count}} שנים",
+    "therapist": "מטפל/ת",
+    "video": "וידאו",
+    "inPerson": "פנים אל פנים",
+    "both": "וידאו או פנים אל פנים",
+    "years_two": "{{count}} שנים"
   },
   "practiceSuggestions": {
     "done": "בוצע",
     "moment": "Moment",
     "exercise": "תרגיל",
-    "notNow": "לא עכשיו"
+    "notNow": "לא עכשיו",
+    "title": "משהו לזמן שבין הפגישות?",
+    "body": "הותאם למה שכתבתם עכשיו. שום דבר לא נשלח עד שתבחרו.",
+    "instructions": "נסו את זה לפני הפגישה הבאה שלנו. כמה דקות מספיקות.",
+    "sentToast": "נשלח ל{{name}}",
+    "yourClient": "הלקוח/ה שלכם",
+    "failed": "לא ניתן היה לשלוח את זה. נסו שוב.",
+    "fits": "מתאים ל\"{{words}}\"",
+    "sentLabel": "{{title}} נשלח",
+    "sendLabel": "שליחת {{title}}",
+    "sent": "נשלח",
+    "send": "שליחה"
   },
   "matching": {
     "back": "חזרה",
     "again": "להתחיל מחדש",
-    "skip": "דילוג"
+    "skip": "דילוג",
+    "therapist": "מטפל/ת",
+    "foldedHint": "שלוש שאלות קצרות כדי למצוא התאמה טובה.",
+    "concern": "במה תרצו תמיכה?",
+    "style": "איזו גישה תעדיפו?",
+    "language": "באיזו שפה תעדיפו?",
+    "title": "עזרו לי לבחור",
+    "stepOf": "שאלה {{current}} מתוך {{total}}",
+    "see": "הצגת התאמות אפשריות",
+    "next": "הבא",
+    "note": "מבוסס רק על הפרופיל הציבורי שלהם. זו לא המלצה קלינית.",
+    "view": "צפייה",
+    "none": "עדיין אין התאמות קרובות. עיינו בכולם למטה."
   },
   "sharedEntries": {
     "filterAll": "הכול",
     "typeCheckin": "צ'ק-אין",
     "typeMoment": "Moment",
-    "filterCheckins": "צ'ק-אינים"
+    "filterCheckins": "צ'ק-אינים",
+    "filterAria": "הצגה",
+    "typePractice": "תרגול",
+    "filterPractices": "תרגולים",
+    "title": "שותף איתכם",
+    "subtitle": "מה ש{{name}} בחרו לשתף. החדשים ראשונים.",
+    "error": "לא הצלחנו לטעון את מה ששותף. נסו שוב מאוחר יותר.",
+    "empty": "{{name}} עדיין לא שיתפו כלום. צ'ק-אינים, כתיבה ותרגולים חדשים יופיעו כאן אחרי שישותפו.",
+    "filterAllCount": "הכול · {{count}}",
+    "filterWriting": "כתיבה",
+    "typeCapture": "כתיבה",
+    "noneOfType": "עדיין אין כלום מהסוג הזה.",
+    "showOlder": "הצגת ישנים יותר",
+    "beforeConnecting": "לפני החיבור",
+    "checkinNoWords": "צ'ק-אין בלי הערה.",
+    "feelingWords": "מילות רגש",
+    "thisPerson": "האדם הזה",
+    "new": "חדש"
   },
   "assignmentReview": {
     "due": "להגשה עד {{date}}",
     "types": {
-      "moment": "Moment"
-    }
+      "moment": "Moment",
+      "custom": "תרגול",
+      "library_guide": "מדריך מהספרייה",
+      "track": "תוכנית",
+      "module": "יחידה בתוכנית",
+      "assessment": "שאלון",
+      "skill": "מיומנות",
+      "journal_prompt": "הנחיית כתיבה",
+      "external_link": "קישור"
+    },
+    "meta": "{{kind}} · נשלח {{sent}}",
+    "yourNote": "ההערה שלכם ל{{name}}",
+    "noNote": "לא הוספתם הערה.",
+    "readGuide": "לקריאת המדריך",
+    "openLink": "פתיחת הקישור",
+    "whereTheyAre": "איפה {{name}} נמצאים",
+    "notDoneYet": "מה ש{{name}} כתבו יופיע כאן אחרי הסיום."
   },
   "sharedEntryDetail": {
     "helpedAnswer": {
       "yes": "כן, זה עזר",
-      "no": "לא ממש"
-    }
+      "no": "לא ממש",
+      "somewhat": "במידה מסוימת"
+    },
+    "checkinTitle": "הצ'ק-אין של {{name}}",
+    "writingTitle": "משהו ש{{name}} כתבו",
+    "beforeConnecting": "מלפני שהתחברתם. {{name}} בחרו לשתף את זה.",
+    "error": "לא הצלחנו לפתוח את זה. נסו שוב מאוחר יותר.",
+    "missing": "{{name}} כבר לא משתפים את זה.",
+    "conversation": "השיחה",
+    "inTheirWords": "במילים שלהם",
+    "carrying": "מה נושאים",
+    "body": "איפה זה הורגש",
+    "plan": "התוכנית שהכינו",
+    "helped": "זה עזר?",
+    "noWriting": "בוצע בלי כתיבה.",
+    "afterwards": "אחרי כן"
   },
   "therapistInsightsHub": {
-    "title": "תובנות"
+    "title": "תובנות",
+    "subtitle": "השבועיים האחרונים, לפי מה שהלקוחות שלכם משתפים",
+    "tabsAria": "חלקי התובנות",
+    "patterns": "דפוסים",
+    "numbers": "מספרים"
+  },
+  "sessionBrief": {
+    "patterns": "דפוסים",
+    "inTheirWords": "במילים שלהם",
+    "overview": "סקירה מהירה",
+    "theirWeekDays": "השבוע שלהם, יום אחר יום",
+    "triggers": "טריגרים",
+    "helping": "מה עוזר",
+    "progress": "התקדמות מאז הפגישה האחרונה",
+    "discuss": "לדבר על",
+    "quietDay": "לא שותף כלום",
+    "dayFelt": "הרגשות שבחרו",
+    "safetyTitle": "בטיחות קודמת לכול",
+    "noSafety": "אין סימוני בטיחות או התראות פתוחים.",
+    "goingOn": "מה עובר עליהם",
+    "mayNotSay": "אולי לא יעלו מעצמם",
+    "wantToTalk": "רוצים לדבר על",
+    "fromThem": "מהם",
+    "fromYou": "מכם",
+    "startWith": "מיקוד לפגישה הזו",
+    "youCouldAsk": "אפשר לשאול",
+    "earlierNotes": "מההערות הקודמות שלכם",
+    "thingsToPickUp_one": "דבר אחד להמשיך ממנו ({{count}})",
+    "thingsToPickUp_other": "{{count}} דברים להמשיך מהם",
+    "planGoals": "תוכנית ומטרות",
+    "lines_one": "שורה אחת ({{count}})",
+    "lines_other": "{{count}} שורות",
+    "basedOn": "מבוסס על",
+    "footer": "נכתב בעזרת AI רק ממה שהלקוח שלכם שיתף וממה שתיעדתם. לעולם לא דירוגים, לעולם לא אבחנה.",
+    "thingsToPickUp_two": "{{count}} דברים להמשיך מהם",
+    "lines_two": "{{count}} שורות"
+  },
+  "replyDraft": {
+    "title": "תשובה מוצעת",
+    "kicker": "תשובה מוצעת · ערכו לפני השליחה",
+    "loading": "מנסחים תשובה…",
+    "use": "להשתמש בזה",
+    "shorter": "קצר יותר",
+    "shortening": "מקצרים…",
+    "dismiss": "סגירה",
+    "crisis": "ייתכן שההודעה של {{name}} מחייבת את צעדי הבטיחות שלכם. אין תשובה מוצעת להודעה הזו."
+  },
+  "sharingPending": {
+    "title": "הלקוח הזה עדיין לא בחר מה לשתף",
+    "body": "Theralink שואלת אותם כשהם פותחים את האפליקציה, ושום דבר לא מופיע כאן עד שיענו. השיתוף הוא בחירה שלהם, אז אולי כדאי לדבר על זה יחד.",
+    "briefBody": "עד שיענו על השאלה באפליקציה, התקציר הזה יכול להשתמש רק בהערות שלכם. השיתוף הוא בחירה שלהם, אז אולי כדאי לדבר על זה יחד."
   }
 }

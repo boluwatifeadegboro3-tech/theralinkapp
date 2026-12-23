@@ -364,9 +364,9 @@
     "resolve": "Selesaikan",
     "noFlags": "Tiada bendera risiko ditemui.",
     "countsOnlyDescription": "Jumlah sahaja. Theralink tidak dipantau oleh sesiapa, jadi bendera individu tidak disenaraikan di sini. Ahli terapi yang dihubungkan melihat bendera klien mereka sendiri.",
-    "last7Days": "7 hari lalu",
-    "last30Days": "30 hari lalu",
-    "bySourceCaption": "Bendera dalam 30 hari lalu mengikut asalnya",
+    "last7Days": "7 hari terakhir",
+    "last30Days": "30 hari terakhir",
+    "bySourceCaption": "Bendera dalam 30 hari terakhir mengikut asalnya",
     "source": "Sumber",
     "count": "Jumlah"
   },
@@ -542,7 +542,15 @@
     "heading": "Maklum Balas Pengguna ({{count}})",
     "noFeedback": "Belum ada maklum balas dihantar.",
     "from": "Daripada: {{email}}",
-    "page": "Halaman: {{url}}"
+    "page": "Halaman: {{url}}",
+    "typeHelpfulness": "Kebergunaan",
+    "typeProgramme": "Maklum balas program",
+    "typeTool": "Maklum balas alat",
+    "typeNote": "Nota penambahbaikan",
+    "typeMoment": "Maklum balas Detik",
+    "typeCheckin": "Maklum balas semakan",
+    "typeFocus": "Maklum balas tindakan",
+    "typeWeekly": "Maklum balas mingguan"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Cuba semula",
@@ -1130,7 +1138,9 @@
       "agendas": "Agenda",
       "listings": "Penyenaraian",
       "system": "Sistem",
-      "featureSwitches": "Suis ciri"
+      "featureSwitches": "Suis ciri",
+      "access": "Akses dan jemputan",
+      "settings": "Kandungan dan tetapan"
     },
     "menuLabel": "Bahagian pentadbir",
     "todayTitle": "Hari ini",
@@ -1143,6 +1153,7 @@
       "flags": "Bendera risiko terbuka",
       "errors": "Ralat baharu hari ini",
       "feedback": "Maklum balas minggu ini"
-    }
+    },
+    "allTime": "Jumlah sepanjang masa"
   }
 }

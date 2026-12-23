@@ -771,7 +771,7 @@
         },
         "verified": {
           "title": "Netwọk akwadoro",
-          "body": "A na-enyocha akwụkwọ ikike nke onye nduzi ahụike uche ọ bụla."
+          "body": "A na-enyocha asambodo onye nduzi ọ bụla."
         }
       },
       "how": {
@@ -825,7 +825,7 @@
       "cta": "Malite itinye akwụkwọ gị",
       "perMonth": "/ọnwa",
       "gbp": "Ọnụ ahịa dị na GBP. Kagbuo oge ọ bụla.",
-      "clientsFree": "Ndị ahịa anaghị akwụ ụgwọ ma ọlị iji soro gị, mee nnyocha, mee mmega gị ma ọ bụ zigara gị ozi. Ọ bụ gị ga-atọ ụgwọ nnọkọ."
+      "clientsFree": "Ndị ahịa anaghị akwụ ụgwọ iji sonyere gị, dekọọ otu ha dị, mee omume ị nyere ha ma ọ bụ zitere gị ozi. Ọ bụ gị na-ekpebi ego nnọkọ."
     }
   },
   "questionnaireQuestions": {
@@ -886,7 +886,8 @@
   },
   "privacyNote": {
     "short": "Nzuzo nye gị.",
-    "full": "Theralink bụ nzuzo nye gị."
+    "full": "Theralink bụ nzuzo nye gị.",
+    "withTherapist": "Onye nduzi gị na-ahụ naanị ihe ị kekọrịtara na ntọala nzuzo."
   },
   "onboarding": {
     "lifeExperience": {

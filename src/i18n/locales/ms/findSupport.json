@@ -48,6 +48,9 @@
         "psychologyTodayWorldwide": "Pemilih rantau untuk UK, AS, Kanada, Australia, Ireland dan banyak lagi.",
         "findAHelpline": "Talian bantuan sokongan percuma dan sulit di lebih 130 negara."
       }
-    }
+    },
+    "compactHeading": "Direktori: {{place}}",
+    "opensNewTab": "(dibuka dalam tab baharu)",
+    "otherCountries": "Negara lain"
   }
 }

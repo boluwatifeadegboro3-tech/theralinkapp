@@ -850,7 +850,7 @@
       "cta": "Commencer votre candidature",
       "perMonth": "/mois",
       "gbp": "Prix en GBP. Résiliez à tout moment.",
-      "clientsFree": "Les clients ne paient jamais pour vous rejoindre, faire un check-in, réaliser vos pratiques ou vous écrire. C'est vous qui fixez les honoraires des séances."
+      "clientsFree": "Les clients ne paient jamais pour vous rejoindre, faire leurs bilans, suivre vos exercices ou vous écrire. Vous fixez vous-même le tarif de vos séances."
     }
   },
   "lensToggle": {
@@ -860,7 +860,8 @@
   },
   "privacyNote": {
     "short": "Privé, rien que pour vous.",
-    "full": "Theralink vous est privé."
+    "full": "Theralink vous est privé.",
+    "withTherapist": "Votre thérapeute voit seulement ce que vous partagez dans les réglages de confidentialité."
   },
   "onboarding": {
     "lifeExperience": {

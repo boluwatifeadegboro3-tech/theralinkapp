@@ -659,7 +659,7 @@
   "moderation": {
     "loading": "Moderatörlük atamaları yükleniyor…",
     "noAssignmentsTitle": "Çember Ataması Yok",
-    "noAssignmentsDesc": "Henüz herhangi bir akran destek grubunu yönetmek üzere görevlendirilmediniz. Ücretli moderatör olmak istiyorsanız <1>yöneticiyle</1> iletişime geçin.",
+    "noAssignmentsDesc": "Henüz herhangi bir akran destek çemberini yönetmek üzere görevlendirilmediniz. Ücretli moderatör olmak istiyorsanız <1>yöneticiyle</1> iletişime geçin.",
     "myCircles": "Çemberlerim",
     "myCirclesDesc": "Yönetmekle görevlendirildiğiniz akran destek çemberleri.",
     "unknownCircle": "Bilinmeyen Çember",
@@ -1749,7 +1749,10 @@
     "emptyTitle": "Yeni bir şey yok",
     "emptyDesc": "Danışan sinyalleri ve platform güncellemeleri burada görünür.",
     "markRead": "Okundu işaretle",
-    "dismiss": "Kapat"
+    "dismiss": "Kapat",
+    "newCount": "{{count}} yeni",
+    "caughtUpShort": "Hepsi okundu",
+    "settings": "Ayarlar"
   },
   "therapistProfileView": {
     "title": "Profesyonel profil",
@@ -2772,7 +2775,10 @@
       "lead": "Bağlanmak, terapistinin seanslar arasındaki zamanın nasıl geçtiğini görmesini ve sana pratik yapacağın şeyler göndermesini sağlar. Neyi göreceğini sen seçersin.",
       "chooseHow": "Nasıl bağlanmak istersin?",
       "inviteAfterSetup": "Henüz hiçbir şey gönderilmedi. Kurulumun bittiğinde terapistinin tam olarak neleri görebileceğini gösteririz ve davet yalnızca sen kabul edince gider.",
-      "skipNote": "Hazır değil misin? Burayı boş bırakıp devam et. Daha sonra Terapistim bölümünden bağlanabilirsin."
+      "skipNote": "Hazır değil misin? Burayı boş bırakıp devam et. Daha sonra Terapistim bölümünden bağlanabilirsin.",
+      "howIWorkLabel": "Sizinle terapi nasıl hissettirir",
+      "howIWorkHintRequired": "Sizinle seansların nasıl hissettirdiği ve birlikte ne üzerinde çalıştığınız.",
+      "howIWorkPlaceholder": "Örneğin: Tekrarlayan düşünceleri birlikte çözecek ve seanslar arasında kullanabileceğiniz küçük bir araç üzerinde pratik yapacağız."
     },
     "step4": {
       "educationLabel": "Eğitim ve öğretim",

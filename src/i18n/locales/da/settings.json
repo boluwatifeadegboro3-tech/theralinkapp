@@ -420,7 +420,9 @@
       "profileDeletedTitle": "Offentlig profil slettet",
       "profileDeletedDescription": "Du er ikke længere opført på Find en terapeut.",
       "savedTitle": "Ændringer gemt",
-      "savedDescription": "Din offentlige profil er blevet opdateret."
+      "savedDescription": "Din offentlige profil er blevet opdateret.",
+      "pendingTitle": "Sendt til gennemgang",
+      "pendingDescription": "Vores team gennemgår nye opslag, før de vises i oversigten."
     },
     "saved": "Gemt"
   },
@@ -595,7 +597,8 @@
     "note": "Hvis du slår en fra, skjules også det, du allerede har gemt af den slags. For at holde et enkelt indlæg privat skal du åbne det i",
     "history": "Historik",
     "never": "Dine tal for humør, stress, søvn og energi og dine samtaler med Thera vises aldrig.",
-    "couldNotSave": "Det blev ikke gemt. Prøv igen."
+    "couldNotSave": "Det blev ikke gemt. Prøv igen.",
+    "couldNotLoad": "Dine privatlivsvalg kunne ikke indlæses. Intet er ændret."
   },
   "theraPlus": {
     "notNow": "Behold den",

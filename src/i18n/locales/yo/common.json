@@ -771,7 +771,7 @@
         },
         "verified": {
           "title": "Àwùjọ onímọ̀-ìtọ́jú tí a fìdí múlẹ̀",
-          "body": "A ń yẹ ìwé-ẹ̀rí gbogbo onímọ̀-ìtọ́jú wò."
+          "body": "A máa ń yẹ ìwé-ẹ̀rí gbogbo onímọ̀-ìtọ́jú wò."
         }
       },
       "how": {
@@ -825,7 +825,7 @@
       "cta": "Bẹ̀rẹ̀ ìbéèrè rẹ",
       "perMonth": "/oṣù",
       "gbp": "Iye owó wà ní GBP. Fagilé nígbàkigbà.",
-      "clientsFree": "Àwọn alábàárà kì í san owó láé láti darapọ̀ mọ́ ọ, ṣe ìyẹ̀wò-ìpò, ṣe àwọn ìdánrawò rẹ tàbí fi ìránṣẹ́ ránṣẹ́ sí ọ. Ìwọ lo máa pinnu owó ìpàdé."
+      "clientsFree": "Àwọn oníbàárà kì í sanwó láti darapọ̀ mọ́ ọ, láti ṣe ìyẹ̀wò-ìpò, láti ṣe àwọn ìdánrawò rẹ tàbí láti fi ìfiránṣẹ́ sí ọ. Ìwọ ni o ń pinnu owó ìpàdé."
     }
   },
   "questionnaireQuestions": {
@@ -886,7 +886,8 @@
   },
   "privacyNote": {
     "short": "Ìkọ̀kọ̀ sí ọ.",
-    "full": "Theralink jẹ́ ìkọ̀kọ̀ sí ọ."
+    "full": "Theralink jẹ́ ìkọ̀kọ̀ sí ọ.",
+    "withTherapist": "Ohun tí o bá pín nínú ètò ìkọ̀kọ̀ nìkan ni onímọ̀-ìtọ́jú rẹ ń rí."
   },
   "onboarding": {
     "lifeExperience": {

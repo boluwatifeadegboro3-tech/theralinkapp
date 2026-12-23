@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Veiledede løp",
+    "title": "Mitt program",
     "backToDashboard": "Oversikt"
   },
   "libraryPage": {
@@ -37,7 +37,9 @@
       "identity-and-meaning": "Identitet og mening",
       "parenting": "Foreldreskap",
       "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating"
+      "body-image-and-eating": "Body image and eating",
+      "neurodivergence": "Nevrodivergens",
+      "addiction-and-recovery": "Avhengighet og bedring"
     },
     "themes": {
       "more": "Mer"
@@ -46,7 +48,26 @@
     "start": "Kom i gang",
     "startHere": "Start her",
     "tryAgain": "Prøv igjen",
-    "saved": "Lagret"
+    "saved": "Lagret",
+    "pickedTitle": "Valgt for deg",
+    "pickedChose": "Du valgte {{label}}",
+    "pickedSignup": "Fra registreringen din",
+    "pickedMoments": "Fra Øyeblikkene dine",
+    "pickedReads": "Lesestoff valgt for deg",
+    "pickedWrote": "Du skrev om {{label}} denne uken",
+    "save": "Lagre",
+    "minRead": "{{count}} min lesing",
+    "inShort": "Kort fortalt",
+    "lastReviewed": "Sist gjennomgått",
+    "tryThisNow": "Prøv dette nå",
+    "couldNotLoad": "Denne teksten kunne ikke lastes. Sjekk tilkoblingen og prøv igjen.",
+    "relatedReads": "Relatert lesestoff",
+    "subtitlePlain": "Korte tekster og kurs.",
+    "firstWeekKicker": "7 dager · Valgfritt",
+    "weekCourseTitle": "En uke for å komme videre",
+    "weekCourseDescription": "Ett spørsmål og ett praktisk steg om dagen, i sju dager. Gå i ditt eget tempo.",
+    "searching": "Søker…",
+    "startHereReads": "Lesestoff å starte med"
   },
   "list": {
     "recommended": "Anbefalt for deg",
@@ -58,7 +79,28 @@
     "organisation": "Organisasjon",
     "privacySafety": "Personvern og sikkerhet",
     "helpGroup": "Hjelp",
-    "therapist": "Terapeut"
+    "therapist": "Terapeut",
+    "help": "Hjelp og støtte",
+    "dark": "Mørk",
+    "system": "Automatisk",
+    "light": "Lys",
+    "large": "Stor",
+    "small": "Liten",
+    "normal": "Normal",
+    "appearance": "Utseende og tekststørrelse",
+    "tone": "Hvordan Thera snakker",
+    "suggestions": "Tilpassede forslag",
+    "privacy": "Personvern og data",
+    "location": "Sted og tidssone",
+    "delete": "Slett konto",
+    "subtitle": "Få Theralink til å fungere slik du vil.",
+    "yourApp": "Din app",
+    "appearanceShort": "Utseende",
+    "textSize": "Tekststørrelse",
+    "yourCare": "Din oppfølging",
+    "therapistValue": "Koble til eller inviter",
+    "organisationValue": "Bli med med en kode",
+    "feedback": "Send tilbakemelding"
   },
   "module": {
     "complete": "Fullfør modul",
@@ -153,7 +195,9 @@
     "hold": "Hold...",
     "breatheOut": "Pust ut...",
     "noPressure": "Ikke noe press. Avslutt når som helst.",
-    "finish": "Avslutt"
+    "finish": "Avslutt",
+    "stepOf": "Steg {{current}} av {{total}}",
+    "nextStep": "Neste steg"
   },
   "lessonCard": {
     "audioIssueTitle": "Problem med lydavspilling",
@@ -166,7 +210,8 @@
     "ariaPlayAudio": "Spill lyd for denne leksen",
     "exerciseLabel": "Øvelse",
     "purposeLabel": "Formål: {{purpose}}",
-    "instructionsLabel": "Instruksjoner"
+    "instructionsLabel": "Instruksjoner",
+    "optionalPractice": "Valgfri øvelse"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -194,7 +239,8 @@
     "listen": "Hør",
     "ttsWhyThisHappens": "Hvorfor dette skjer.",
     "ttsWhatToDo": "Hva du skal gjøre.",
-    "ttsLowEnergyPrefix": "Hvis dagen i dag føles tung, teller dette fortsatt: {{option}}"
+    "ttsLowEnergyPrefix": "Hvis dagen i dag føles tung, teller dette fortsatt: {{option}}",
+    "references": "Referanser og videre lesning"
   },
   "moduleFeedback": {
     "question": "Hjalp dette i dag?",
@@ -209,7 +255,9 @@
     "trackLessonProgress": "{{trackName}} · Lekse {{current}} av {{total}}",
     "practiceWithGuidance": "Øv med veiledning (2 min)",
     "completed": "Fullført",
-    "markAsComplete": "Marker som fullført"
+    "markAsComplete": "Marker som fullført",
+    "completeAndContinue": "Fullfør modulen og fortsett",
+    "finishLessonsFirst": "Les alle leksjonene for å fullføre denne modulen."
   },
   "outcomeStatement": {
     "position": {

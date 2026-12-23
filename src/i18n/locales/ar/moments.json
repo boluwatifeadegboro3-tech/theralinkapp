@@ -718,7 +718,8 @@
     "alsoPlaceholder": "شيء آخر…",
     "ratherAnother": "تفضّل البدء بغيره؟",
     "writeItOut": "اكتبه بدلًا من ذلك",
-    "offloadStepName": "ما الأعلى صوتًا الآن؟"
+    "offloadStepName": "ما الأعلى صوتًا الآن؟",
+    "notSaved": "لم نتمكن من حفظ هذا، لكن يمكنك المتابعة."
   },
   "spiralling": {
     "heading": "لنُبطئ هذا معاً",
@@ -947,7 +948,8 @@
     "continue": "متابعة",
     "youDid": "ما قمت به:",
     "ratherTalk": "تفضّل الحديث عنه؟",
-    "paused2": "متوقف مؤقتًا"
+    "paused2": "متوقف مؤقتًا",
+    "whoSees": "إذا كان لديك معالج، فلن يرى هذا إلا إذا اخترت مشاركة كتاباتك."
   },
   "racing_heart": {
     "headingPlain": "قلبك ينبض بسرعة.",

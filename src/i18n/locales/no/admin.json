@@ -542,7 +542,15 @@
     "heading": "Brukertilbakemeldinger ({{count}})",
     "noFeedback": "Ingen tilbakemeldinger sendt inn ennå.",
     "from": "Fra: {{email}}",
-    "page": "Side: {{url}}"
+    "page": "Side: {{url}}",
+    "typeHelpfulness": "Nytte",
+    "typeProgramme": "Tilbakemelding om programmet",
+    "typeTool": "Tilbakemelding om verktøy",
+    "typeNote": "Forbedringsforslag",
+    "typeMoment": "Tilbakemelding om Øyeblikk",
+    "typeCheckin": "Tilbakemelding om innsjekking",
+    "typeFocus": "Tilbakemelding om handlinger",
+    "typeWeekly": "Ukentlig tilbakemelding"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Prøv igjen",
@@ -1130,7 +1138,9 @@
       "agendas": "Møteplaner",
       "listings": "Oppføringer",
       "system": "System",
-      "featureSwitches": "Funksjonsbrytere"
+      "featureSwitches": "Funksjonsbrytere",
+      "access": "Tilgang og invitasjoner",
+      "settings": "Innhold og innstillinger"
     },
     "menuLabel": "Admindeler",
     "todayTitle": "I dag",
@@ -1143,6 +1153,7 @@
       "flags": "Åpne risikoflagg",
       "errors": "Nye feil i dag",
       "feedback": "Tilbakemeldinger denne uken"
-    }
+    },
+    "allTime": "Totaler for hele perioden"
   }
 }

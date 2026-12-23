@@ -98,7 +98,9 @@
     "clearSearch": "Rensa sökning",
     "start": "Börja",
     "progressOf": "{{count}} av {{total}}",
-    "minutes": "{{count}} min"
+    "minutes": "{{count}} min",
+    "learned": "Inlärd",
+    "practiseToday": "Öva i dag"
   },
   "toasts": {
     "practiceLoggedTitle": "Övning loggad!",

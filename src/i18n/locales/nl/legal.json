@@ -1065,7 +1065,7 @@
       "bullet2": "<1>Tweestapsverificatie (TOTP):</1> Beschikbaar voor elk account vanuit de beveiligingssectie van de Profielpagina. Sterk aanbevolen voor elk account dat cliëntgegevens bevat.",
       "bullet3": "<1>Geen anonieme registraties.</1> E-mail en wachtwoord, of aanmelden met Google.",
       "bullet4": "<1>Sessiecontrole:</1> U kunt zich op elk moment afmelden bij alle andere apparaten vanuit de beveiligingssectie van uw Profielpagina.",
-      "bullet5": "<1>Delen met een therapeut:</1> Alles wat u schrijft is privé voor u totdat u een therapeut koppelt. Wanneer u een therapeut accepteert, worden uw check-ins zichtbaar voor die therapeut, zodat deze vanaf het begin over context beschikt. Dagboekvermeldingen en reflecties blijven privé tenzij u ze afzonderlijk deelt, en het beëindigen van de koppeling stopt het delen.",
+      "bullet5": "<1>Delen met een therapeut:</1> Alles wat u schrijft is privé totdat u ervoor kiest het te delen. Nadat u een therapeut hebt gekoppeld, vragen we wat die mag zien, en er wordt niets gedeeld totdat u antwoordt. U kunt dit altijd wijzigen bij Privacy, losse notities privé houden en al het delen stoppen door de koppeling te beëindigen. Als iets wat u schrijft erop wijst dat u mogelijk in gevaar bent, kan uw therapeut een veiligheidsmelding krijgen.",
       "bullet6": "<1>Bewaring van inactieve accounts:</1> Accounts die 24 maanden inactief zijn, worden soft-deleted, met een respijtperiode van 30 dagen voorafgaand aan permanente verwijdering. Cliënten ontvangen voorafgaand aan beide stappen een e-mail."
     },
     "section7": {

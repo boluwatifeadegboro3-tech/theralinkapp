@@ -1626,7 +1626,10 @@
       "lead": "Połączenie pozwala terapeucie widzieć, jak mija czas między sesjami, i wysyłać Ci ćwiczenia. Ty wybierasz, co widzi.",
       "chooseHow": "Jak chcesz się połączyć?",
       "inviteAfterSetup": "Na razie nic nie jest wysyłane. Po zakończeniu konfiguracji pokażemy dokładnie, co zobaczy Twój terapeuta, a zaproszenie zostanie wysłane dopiero za Twoją zgodą.",
-      "skipNote": "Jeszcze nie teraz? Zostaw puste i przejdź dalej. Możesz połączyć się później w „Mój terapeuta”."
+      "skipNote": "Jeszcze nie teraz? Zostaw puste i przejdź dalej. Możesz połączyć się później w „Mój terapeuta”.",
+      "howIWorkLabel": "Jak wygląda terapia z Tobą",
+      "howIWorkHintRequired": "Jak wyglądają sesje z Tobą i nad czym wspólnie pracujecie.",
+      "howIWorkPlaceholder": "Na przykład: wspólnie rozplączemy powracające myśli i przećwiczymy jedno małe narzędzie do użycia między sesjami."
     },
     "step4": {
       "educationLabel": "Wykształcenie i szkolenia",
@@ -2216,7 +2219,10 @@
     "emptyTitle": "Nic nowego",
     "emptyDesc": "Tu pojawiają się sygnały od klientów i aktualizacje platformy.",
     "markRead": "Oznacz jako przeczytane",
-    "dismiss": "Odrzuć"
+    "dismiss": "Odrzuć",
+    "newCount": "Nowe: {{count}}",
+    "caughtUpShort": "Wszystko przeczytane",
+    "settings": "Ustawienia"
   },
   "therapistProfileView": {
     "title": "Profil zawodowy",

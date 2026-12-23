@@ -89,7 +89,13 @@
     "enterValidEmail": "Ange en giltig e-postadress",
     "back": "Tillbaka",
     "tryAgain": "Försök igen",
-    "getHelpNow": "Få hjälp nu"
+    "getHelpNow": "Få hjälp nu",
+    "titlePlain": "Hitta en terapeut",
+    "subtitlePlain": "Du behöver inte göra det här ensam.",
+    "haveCode": "Har du en kod från din terapeut?",
+    "listCouldNotLoad": "Listan kunde inte läsas in. Kontrollera anslutningen och försök igen, eller använd katalogerna nedan.",
+    "inCrisisShort": "I kris just nu?",
+    "footerShort": "Katalogerna kontrollerar sina egna medlemmar. Theralink är ingen kristjänst."
   },
   "header": {
     "title": "Terapeutportal",
@@ -212,7 +218,15 @@
     "external": "Extern",
     "assignExercise": "Tilldela övning",
     "lastCheckInAgo": "Checkade in {{time}}",
-    "filterNeedsAttention": "Kräver uppmärksamhet"
+    "filterNeedsAttention": "Kräver uppmärksamhet",
+    "needsAttention": "kräver uppmärksamhet",
+    "activeAgoLine": "Aktiv {{time}}",
+    "connectedOn": "Ansluten {{date}}",
+    "connected": "Ansluten",
+    "activeAgo": "aktiv {{time}}",
+    "openClientAria": "Öppna {{name}}",
+    "openWorkspace": "Öppna arbetsytan",
+    "filterQuiet": "Stilla"
   },
   "clientDetail": {
     "openWorkspace": "Arbetsyta",
@@ -338,7 +352,9 @@
       "copingNotYet": "Inte skriven än",
       "openWorkspace": "Öppna hela arbetsytan",
       "workspaceHint": "Intag, anteckningar, incheckningar och betalningar finns i arbetsytan."
-    }
+    },
+    "flagsMissing": "Säkerhetsflaggorna kunde inte läsas in. Tolka det inte som att allt är lugnt.",
+    "detailsMissing": "Vissa av den här klientens uppgifter kunde inte läsas in, vilket kan omfatta säkerhetsflaggor. Tolka inte den här sidan som att allt är lugnt."
   },
   "invitationsPage": {
     "pageTitle": "Mina inbjudningar · Theralink",
@@ -424,7 +440,9 @@
     "connectedToastDescription": "Du är nu ansluten till din terapeut.",
     "yourTherapistLower": "din terapeut",
     "back": "Tillbaka",
-    "signIn": "Logga in"
+    "signIn": "Logga in",
+    "openDashboard": "Öppna Theralink",
+    "signUp": "Registrera dig"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "En klient",
@@ -518,7 +536,31 @@
     "creating": "Skapar…",
     "previewDue": "Ska göras senast {{date}}",
     "edit": "Redigera",
-    "send": "Skicka"
+    "send": "Skicka",
+    "shareTitleNone": "Dela något",
+    "shareTitleNamed": "Dela med {{names}}",
+    "shareDescription": "En övning, en text, en länk eller något med egna ord. Mottagaren får besked direkt och en påminnelse före förfallodagen.",
+    "reviewIntroNamed": "Det här kommer {{names}} att se. Inget skickas förrän du trycker på Skicka.",
+    "previewFrom": "Från din terapeut",
+    "previewRead": "Läsningen · {{minutes}} min",
+    "openToCheck": "Öppna för att se exakt vad klienten ska göra",
+    "previewRecipients": "Skickas till",
+    "whoGetsIt": "Vem som får det",
+    "typeTool": "Övning från Verktygslådan",
+    "typeMoment": "Stund för just nu",
+    "typeAssessment": "Frågeformulär för kontroll",
+    "typeLibraryGuide": "Text från biblioteket",
+    "typeExternalLink": "Extern länk (video, artikel, podd)",
+    "chooseTool": "Välj en övning",
+    "chooseItemPlaceholder": "Välj en",
+    "chooseItem": "Välj vad som ska tilldelas",
+    "linkLabel": "Webblänk",
+    "linkOptionalLabel": "Lägg till en webblänk (valfritt)",
+    "linkInvalid": "Ange en fullständig webbadress, till exempel https://example.com",
+    "dueReminderHint": "Med en förfallodag får din klient en påminnelse dagen före.",
+    "preview": "Förhandsgranska",
+    "sentToNames": "Skickat till {{names}}",
+    "sentWhere": "Det visas i mottagarens Vårdplan."
   },
   "sessionNotes": {
     "title": "Sessionsanteckningar",
@@ -592,7 +634,33 @@
     "noteCount_other": "{{count}} anteckningar",
     "itemsCount_one": "{{count}} tillagd",
     "itemsCount_other": "{{count}} tillagd",
-    "todayLead": "Dagens"
+    "todayLead": "Dagens",
+    "soap": {
+      "s": "Vad klienten sa",
+      "sHint": "Klientens ord, hur veckan kändes…",
+      "o": "Vad du lade märke till",
+      "oHint": "Framtoning, affekt, engagemang…",
+      "a": "Din bedömning",
+      "aHint": "Framsteg, risk, formulering…",
+      "p": "Plan",
+      "pHint": "Nästa steg, interventioner…",
+      "aShort": "Bedömning"
+    },
+    "todayTail": "anteckning",
+    "drafting": "Skriver utkast…",
+    "redraft": "Gör nytt utkast med AI",
+    "draftWithAi": "Skriv utkast med AI",
+    "draftHint": "Utkastet bygger på klientens incheckningar och mål. Redigera innan du sparar.",
+    "dateShort": "Datum",
+    "freeText": "Fritext",
+    "themesShort": "Teman",
+    "addShort": "+ Lägg till",
+    "practiceFor": "Övning för {{name}}",
+    "removeItemAria": "Ta bort {{item}}",
+    "focusNextTime": "Fokus nästa gång",
+    "pastLead": "Tidigare",
+    "pastTail": "anteckningar",
+    "practiceHeading": "Övning för klienten"
   },
   "sessionPrep": {
     "title": "AI-sessionsförberedelse",
@@ -632,7 +700,10 @@
       "generalSummary": "Allmän sammanfattning"
     },
     "kicker": "AI-underlag · senaste 7 dagarna",
-    "descriptionShort": "En kort läsning innan ni ses."
+    "descriptionShort": "En kort läsning innan ni ses.",
+    "titleBeforeSession": "Före sessionen",
+    "generateBtnPrepare": "Förbered underlaget",
+    "sourceNote": "Skrivet med AI utifrån det din klient delat och det du antecknat. Det ställer aldrig diagnos; jämför med dina egna anteckningar."
   },
   "insights": {
     "title": "Klientinsikter",
@@ -712,7 +783,11 @@
       "activity": "Aktivitet",
       "nextSession": "Nästa session",
       "sharedShort": "Delat",
-      "notesShort": "Anteckningar"
+      "notesShort": "Anteckningar",
+      "nextShort": "Nästa",
+      "planShort": "Plan",
+      "payments": "Betalningar",
+      "payShort": "Betala"
     },
     "goals": {
       "title": "Behandlingsmål",
@@ -734,7 +809,10 @@
       "description": "Privata anteckningar om mönster, beteenden och framstegsobservationer. Delas inte med klienten.",
       "placeholder": "Registrera dina privata kliniska observationer här...",
       "save": "Spara observationer",
-      "saved": "Observationer sparade."
+      "saved": "Observationer sparade.",
+      "titlePrivate": "Privata anteckningar",
+      "descriptionShort": "Bara du kan se dessa.",
+      "saveShort": "Spara anteckningar"
     },
     "sessions": {
       "title": "Sessioner för {{name}}",
@@ -749,7 +827,9 @@
     "exportSummary": "Exportera sammanfattning",
     "sections": {
       "copingPlanHint": "För svårare stunder",
-      "copingPlan": "Plan för att hantera svåra stunder"
+      "copingPlan": "Plan för att hantera svåra stunder",
+      "youShared": "Du har delat",
+      "paymentsFrom": "Betalningar från {{name}}"
     },
     "more": "Mer",
     "message": "Meddelande",
@@ -763,7 +843,17 @@
     "schedule": "Schemalägg",
     "bookAnother": "Boka en session till",
     "joinNow": "Gå med i video",
-    "book": "Boka"
+    "book": "Boka",
+    "shareSomething": "Dela något",
+    "nextSessionLine": "Nästa session {{when}}",
+    "thisPerson": "den här personen",
+    "breadcrumbAria": "Brödsmulor",
+    "privateLine": "Privat för dig",
+    "suggestResource": "Föreslå en resurs",
+    "sinceLine": "Sedan {{month}}",
+    "noSessionLine": "Ingen session bokad",
+    "share": "Dela",
+    "sectionsAria": "Avsnitt i arbetsytan"
   },
   "availability": {
     "title": "Veckovis tillgänglighet",
@@ -920,7 +1010,8 @@
     "proposedOn": "Föreslaget den",
     "acceptErrorNotFound": "Detta förslag finns inte längre.",
     "acceptErrorAlreadyHandled": "Detta förslag har redan besvarats.",
-    "acceptErrorExpired": "Detta förslag har upphört. Be din terapeut skicka en ny tid."
+    "acceptErrorExpired": "Detta förslag har upphört. Be din terapeut skicka en ny tid.",
+    "cancellationPolicy": "Gratis avbokning fram till 24 timmar före. Senare avbokningar eller missade sessioner återbetalas inte. Om din terapeut avbokar får du full återbetalning."
   },
   "verification": {
     "title": "Verifieringsstatus",
@@ -943,7 +1034,15 @@
     "cancel": "Avbryt",
     "sending": "Skickar…",
     "sendInvitation": "Skicka inbjudan",
-    "nameShort": "Namn"
+    "nameShort": "Namn",
+    "emailShort": "E-post",
+    "titleEmail": "Bjud in via e-post",
+    "descriptionShort": "Personen får en privat inbjudan från dig.",
+    "limitShort": "Din plan är full.",
+    "upgrade": "Uppgradera",
+    "noteShort": "Notis",
+    "addNote": "Lägg till en kort notis",
+    "freeLine": "Att ansluta är gratis för klienten. Sessioner betalas separat."
   },
   "betweenSessionActivity": {
     "statAssigned": "Tilldelad",
@@ -961,7 +1060,10 @@
       "started": "Påbörjad",
       "overdue": "Försenad"
     },
-    "review": "Granskning"
+    "review": "Granskning",
+    "historyTitle": "Historik över allt du har skickat",
+    "sentOn": "Skickat {{date}}",
+    "reviewAria": "Granska det du skickade: {{title}}"
   },
   "boundariesCard": {
     "heading": "Gränser och modell mellan sessioner",
@@ -1020,9 +1122,29 @@
       "timezoneNote": "Baserat på din tidszon ({{timezone}})."
     },
     "short": {
-      "weekly": "Varje vecka"
+      "weekly": "Varje vecka",
+      "reflectionOnly": "Endast reflektion",
+      "reflectionOnlyDesc": "Jag går bara igenom det som kommer upp på våra sessioner.",
+      "reviewsSummaries": "Sammanfattningar före möten",
+      "reviewsSummariesDesc": "Jag läser underlaget före varje session, inte varje inlägg.",
+      "occasional": "Kontroller då och då",
+      "occasionalDesc": "Jag kan titta på delade inlägg mellan sessionerna.",
+      "perClient": "Bestäm per klient",
+      "perClientDesc": "Jag kommer överens om detta med varje klient.",
+      "beforeAppointments": "Före möten",
+      "onDemand": "När jag väljer",
+      "never": "Aldrig"
     },
-    "saveChanges": "Spara ändringar"
+    "saveChanges": "Spara ändringar",
+    "sections": {
+      "messages": "Meddelanden från klienter",
+      "model": "Hur du arbetar mellan sessionerna",
+      "cadence": "Hur ofta du går igenom",
+      "preview": "Vad dina klienter ser"
+    },
+    "previewKicker": "På din profil och i chatten",
+    "previewQuiet": "Meddelanden är pausade {{from}} till {{to}}.",
+    "previewHelp": "I en nödsituation, använd Få hjälp nu."
   },
   "caseloadHealth": {
     "heading": "Klientlistans hälsa",
@@ -1084,7 +1206,8 @@
     "decline": "Avböj",
     "accept": "Acceptera",
     "statusLabel": "Status: {{status}}",
-    "nameLabel": "Namn"
+    "nameLabel": "Namn",
+    "countryLabel": "Land"
   },
   "clientTimeline": {
     "title": "Klienttidslinje",
@@ -1112,7 +1235,8 @@
     "tagSafety": "Säkerhetsflagga",
     "headingShort1": "Kräver",
     "headingShort2": "uppmärksamhet",
-    "lastActiveLine": "Senast aktiv {{time}}"
+    "lastActiveLine": "Senast aktiv {{time}}",
+    "openAria": "Öppna {{name}}"
   },
   "credentialReverificationBanner": {
     "title": "Referenser under omverifiering",
@@ -1220,7 +1344,13 @@
       "Tor",
       "Fre",
       "Lör"
-    ]
+    ],
+    "suppressShort": "Pausa alla aviseringar",
+    "suppressDescShort": "Inga pushnotiser eller mejl. Signaler visas när du öppnar Theralink.",
+    "safetyShort": "Säkerhetsflaggor når mig alltid",
+    "safetyDescShort": "Rekommenderas.",
+    "addWindow": "Lägg till tillgänglighetstid",
+    "savesInstantly": "Dessa sparas direkt."
   },
   "riskFlagClientCard": {
     "clientFallback": "Klient",
@@ -1296,7 +1426,20 @@
     "peopleTab": "Personer",
     "age": "Ålder",
     "waitingForYou": "Väntar på dig",
-    "sessionsTab": "Sessioner"
+    "sessionsTab": "Sessioner",
+    "new": "Ny",
+    "freeIntro": "Gratis introduktion",
+    "declinedRefunded": "Din klient har fått hela beloppet återbetalt.",
+    "timeTakenDesc": "Din klient har fått hela beloppet återbetalt.",
+    "declinedRefundFailed": "Återbetalningen gick inte igenom. Gör den från Fakturering, Betalningar.",
+    "timeTakenTitle": "Den tiden är inte längre ledig",
+    "youInvited": "Du bjöd in",
+    "youOffered": "Tider du erbjudit",
+    "sentAgo": "Skickad {{when}}",
+    "wantsToWork": "Vill arbeta med dig",
+    "statusWaiting": "Väntar",
+    "lookingFor": "Söker hjälp med",
+    "readIntake": "Läs intaget"
   },
   "sessionSnapshotStrip": {
     "avgMood": "Genomsnittligt humör",
@@ -1426,7 +1569,10 @@
       "relationships": "Relationer",
       "grief": "Sorg",
       "stressBurnout": "Stress och utbrändhet"
-    }
+    },
+    "onlineChip": "Online",
+    "where": "Var",
+    "noMatchesShort": "Ingen tar emot nya klienter än. Prova katalogerna nedan."
   },
   "therapistBottomNav": {
     "items": {
@@ -1454,7 +1600,14 @@
     "heading": "Lägg till din första klient för att se <1>Theralink</1> i aktion.",
     "subtitle": "Din instrumentpanel fylls i det ögonblick en klient checkar in. Ett steg.",
     "addFirstClient": "Lägg till din första klient",
-    "browseAnyway": "Bläddra i konsolen ändå"
+    "browseAnyway": "Bläddra i konsolen ändå",
+    "headingShort": "Lägg till din första klient",
+    "subtitleShort": "Din översikt fylls på därifrån.",
+    "addClient": "Lägg till en klient",
+    "exampleTitle": "Öva med en exempelklient",
+    "exampleHint": "Inget mejl skickas",
+    "addExample": "Lägg till exempelklient",
+    "browseConsole": "Titta runt i konsolen"
   },
   "therapistFeatureGate": {
     "tiers": {
@@ -1527,7 +1680,11 @@
     "generateNewLink": "Generera ny länk",
     "toggleAria": "Växla inbjudningslänk",
     "cardTitle": "Din klientinbjudningslänk",
-    "copy": "Kopiera"
+    "copy": "Kopiera",
+    "bodyShort": "Alla som öppnar den ansluts till dig.",
+    "orCode": "Eller ge dem en kod",
+    "shareLink": "Dela länken",
+    "makeNewLink": "Skapa en ny länk"
   },
   "therapistLayout": {
     "clientDashboardAria": "Öppna klientinstrumentpanel",
@@ -1551,7 +1708,14 @@
     "waitingOnYou": "Väntar på dig · {{count}}",
     "upToDate": "Allt besvarat",
     "waiting": "Har väntat {{time}}",
-    "question": "Fråga · {{time}}"
+    "question": "Fråga · {{time}}",
+    "you": "Du:",
+    "sayHello": "Inga meddelanden än · Säg hej",
+    "searchLabel": "Sök klienter eller meddelanden",
+    "loadFailed": "Nya meddelanden kunde inte läsas in. Någon kanske väntar på svar.",
+    "noMatches": "Inga konversationer matchar.",
+    "nextSession": "Nästa session {{when}}",
+    "workspace": "Arbetsyta"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1570,7 +1734,10 @@
     "emptyTitle": "Inget nytt",
     "emptyDesc": "Klientsignaler och plattformsuppdateringar visas här.",
     "markRead": "Markera som läst",
-    "dismiss": "Avvisa"
+    "dismiss": "Avvisa",
+    "newCount": "{{count}} nya",
+    "caughtUpShort": "Allt är genomgånget",
+    "settings": "Inställningar"
   },
   "therapistProfileView": {
     "title": "Professionell profil",
@@ -1767,7 +1934,9 @@
   "therapistRequestsView": {
     "title": "Förfrågningar",
     "subtitle": "En inkorg för varje anslutnings- och sessionsförfrågan. Mottagna eller skickade.",
-    "addClient": "Lägg till klient"
+    "addClient": "Lägg till klient",
+    "waitingCount": "{{count}} väntar på dig",
+    "nothingWaiting": "Inget väntar just nu"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1795,7 +1964,12 @@
     "markedNoShowTitle": "Session markerad som uteblivande",
     "today": "I dag",
     "tomorrow": "I morgon",
-    "yesterday": "I går"
+    "yesterday": "I går",
+    "headerToday": "{{count}} i dag · nästa {{when}}",
+    "headerNext": "Nästa {{when}}",
+    "headerNone": "Inget bokat än",
+    "availability": "Tillgänglighet",
+    "tabsLabel": "Vilka sessioner"
   },
   "therapistSettingsView": {
     "title": "Inställningar",
@@ -1839,7 +2013,11 @@
       "app": "Appen",
       "privacy": "Integritet och säkerhet",
       "help": "Hjälp"
-    }
+    },
+    "messagingIntro": "Hur klienter kan nå dig och vad de kan förvänta sig.",
+    "allowMessagingShort": "Tillåt meddelanden mellan sessionerna",
+    "allowMessagingDescShort": "Varningar om krisspråk når dig alltid. Det här reglaget sparas direkt.",
+    "yourNotifications": "Dina aviseringar"
   },
   "therapistSidebar": {
     "groups": {
@@ -1900,7 +2078,20 @@
     "yourPlan": "Din plan",
     "freeLimit": "Upp till 3 klienter",
     "starterLimit": "Upp till 10 klienter",
-    "pilotUntil": "Gratis som del av Theralinks pilotprojekt till {{date}}. Du debiteras inte."
+    "pilotUntil": "Gratis som del av Theralinks pilotprojekt till {{date}}. Du debiteras inte.",
+    "perMonth": "/mån",
+    "perYear": "/år",
+    "clientsUnlimited": "{{current}} klienter · ingen gräns",
+    "clientsOf": "{{current}} av {{limit}} klienter",
+    "nearLimitShort": "Du närmar dig din gräns för antal klienter.",
+    "billingPeriod": "Faktureringsperiod",
+    "annualSave": "Årsvis · spara 30 %",
+    "comparePlans": "Jämför planer",
+    "bestValueShort": "Mest för pengarna",
+    "current": "Nuvarande",
+    "chooseAria": "Välj {{plan}}",
+    "choose": "Välj",
+    "everyPlan": "Alla planer innehåller hela översikten, verktyg, uppföljning av framsteg och AI-förberedelse inför sessioner. Med Pro kan du även gå med i det betalda moderatorprogrammet."
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "Klientgräns nådd",
@@ -2016,7 +2207,18 @@
     "videoCheckIns": "Video · {{count}} incheckningar",
     "joinOpensShort": "Du kan gå med 10 minuter före start.",
     "newRequests_one": "{{count}} ny förfrågan väntar på dig",
-    "newRequests_other": "{{count}} nya förfrågningar väntar på dig"
+    "newRequests_other": "{{count}} nya förfrågningar väntar på dig",
+    "bookAddClient": "Lägg till en klient",
+    "exampleTitle": "Öva med en exempelklient",
+    "addExample": "Lägg till exempelklient",
+    "quick": {
+      "workspace": "Arbetsyta"
+    },
+    "exampleHint": "Se inbjudningar, din lista och en klientsida. Inget mejl skickas.",
+    "nothingToday": "Inget bokat i dag",
+    "bookFor": "Vem är sessionen för?",
+    "bookForBody": "Välj en klient och sedan datum och tid.",
+    "bookNoClients": "Du behöver en klient på din lista innan du kan boka en session."
   },
   "sessionSavingsCard": {
     "footer": "Att läsa denna sammanfattning = <1>~{{minutes}} minuter sparade</1> i början av din session.",
@@ -2178,7 +2380,8 @@
     "previewAsClient": {
       "title": "Förhandsgranska som klient",
       "description": "Se din profil precis som klienter ser den."
-    }
+    },
+    "detailsMissing": "Vissa klientuppgifter kunde inte läsas in, vilket kan omfatta säkerhetsflaggor. Tolka inte den här sidan som att allt är lugnt."
   },
   "welcome": {
     "meta": {
@@ -2399,7 +2602,8 @@
     "awardsLabel": "Utmärkelser",
     "publicationsLabel": "Publikationer",
     "feeRangeLabel": "Avgiftsintervall",
-    "memoryLinkTitle": "Vad Thera minns"
+    "memoryLinkTitle": "Vad Thera minns",
+    "memoryLinkDescription": "Se och hantera det Thera har kommit ihåg om dig."
   },
   "onboarding": {
     "meta": {
@@ -2553,7 +2757,14 @@
       "feePlaceholder": "t.ex. 600",
       "slidingScaleLabel": "Rörlig skala tillgänglig",
       "availabilityLabel": "Typisk tillgänglighet *",
-      "acceptingClientsLabel": "Tar för närvarande emot nya klienter"
+      "acceptingClientsLabel": "Tar för närvarande emot nya klienter",
+      "lead": "När ni ansluter kan din terapeut se hur tiden mellan sessionerna går och skicka saker till dig att öva på. Du väljer vad terapeuten ser.",
+      "chooseHow": "Hur vill du ansluta?",
+      "inviteAfterSetup": "Inget skickas än. När du är klar med registreringen visar vi exakt vad din terapeut kommer att kunna se, och inbjudan skickas först när du godkänner.",
+      "skipNote": "Inte redo? Lämna detta tomt och fortsätt. Du kan ansluta senare från Min terapeut.",
+      "howIWorkLabel": "Hur det känns att gå i terapi hos dig",
+      "howIWorkHintRequired": "Hur sessionerna med dig känns och vad ni arbetar med tillsammans.",
+      "howIWorkPlaceholder": "Till exempel: vi reder ut återkommande tankar tillsammans och övar på ett litet verktyg som du kan använda mellan sessionerna."
     },
     "step4": {
       "educationLabel": "Utbildning och träning",
@@ -2656,7 +2867,11 @@
       "credentials": "Meriter",
       "clients": "Hur du arbetar"
     },
-    "progressSaved": "Dina framsteg är sparade"
+    "progressSaved": "Dina framsteg är sparade",
+    "lifeExperience": {
+      "detailLabel": "Lite mer om ”{{label}}” (valfritt)",
+      "detailPlaceholder": "Vad som händer och när det brukar visa sig"
+    }
   },
   "signup": {
     "arrays": {
@@ -2802,7 +3017,8 @@
       "body": "Vårt team granskar dina referenser, vanligtvis inom minuter, upp till 24 timmar. Håll ett öga på din inkorg. Vi meddelar dig så snart ett beslut har fattats.",
       "body2": "Medan du väntar är du välkommen att använda Theralink på det sätt klienter gör. Prova en incheckning, utforska verktygen, se upplevelsen från deras sida.",
       "viewStatus": "Visa ansökningsstatus",
-      "exploreWhileWait": "Utforska Theralink medan du väntar"
+      "exploreWhileWait": "Utforska Theralink medan du väntar",
+      "message": "Välkommen till Theralink."
     },
     "step1": {
       "title": "Skapa ditt konto",
@@ -3086,7 +3302,11 @@
     "inviteButton": "Bjud in en klient",
     "needsAttentionTitle": "Behöver uppmärksamhet",
     "needsAttentionCount_one": "{{count}} klient med en aktuell säkerhetssignal att granska",
-    "needsAttentionCount_other": "{{count}} klienter med en aktuell säkerhetssignal att granska"
+    "needsAttentionCount_other": "{{count}} klienter med en aktuell säkerhetssignal att granska",
+    "noClientsYet": "Inga klienter än",
+    "headerSummaryAttention": "{{count}} aktiva · {{attention}} kräver uppmärksamhet",
+    "headerSummary": "{{count}} aktiva",
+    "addShort": "Lägg till"
   },
   "sessionCharges": {
     "heading": "Sessionsavgifter",
@@ -3108,7 +3328,12 @@
     "markPaid": "Markera som betald",
     "markUnpaid": "Markera som obetald",
     "fetchError": "Det gick inte att läsa in avgifter. Försök igen.",
-    "updateError": "Det gick inte att uppdatera avgiften. Försök igen."
+    "updateError": "Det gick inte att uppdatera avgiften. Försök igen.",
+    "refundConfirm": "Återbetala hela betalningen till din klient? Det går inte att ångra.",
+    "refundError": "Betalningen kunde inte återbetalas.",
+    "refunded": "Återbetald i sin helhet",
+    "lateCancel": "Sen avbokning: avgiften behålls",
+    "issueRefund": "Gör full återbetalning"
   },
   "clientDetailPanel": {
     "backAria": "Tillbaka",
@@ -3154,7 +3379,11 @@
     "detail": {
       "type": "Typ",
       "completed": "Slutförd",
-      "link": "Länk"
+      "link": "Länk",
+      "sessionType": "Typ av session",
+      "sessionDate": "Sessionsdatum",
+      "due": "Ska vara klart",
+      "clientNotes": "Klientens reflektion"
     },
     "groupEarlier": "Tidigare",
     "filterLabel": "Visa",
@@ -3168,7 +3397,10 @@
     "statusOpen": "Inte klar än",
     "headerSummary": "{{notes}} anteckningar · {{practices}} skickade övningar",
     "practiceSent": "övning skickad",
-    "emptyShort": "Inget sparat än. Anteckningar och övningar du skickar visas här."
+    "emptyShort": "Inget sparat än. Anteckningar och övningar du skickar visas här.",
+    "copied": "Kopierat",
+    "noText": "Ingen text sparades med det här objektet.",
+    "copy": "Kopiera texten"
   },
   "therapistRow": {
     "notTaking": "Tar inte emot nya klienter",
@@ -3201,7 +3433,17 @@
     "again": "Börja om",
     "skip": "Hoppa över",
     "therapist": "Terapeut",
-    "foldedHint": "Tre snabba frågor för att hitta rätt person."
+    "foldedHint": "Tre snabba frågor för att hitta rätt person.",
+    "concern": "Vad vill du ha stöd med?",
+    "style": "Vilket arbetssätt föredrar du?",
+    "language": "Vilket språk föredrar du?",
+    "title": "Hjälp mig välja",
+    "stepOf": "Fråga {{current}} av {{total}}",
+    "see": "Se möjliga matchningar",
+    "next": "Nästa",
+    "note": "Baserat enbart på deras offentliga profil. Inte en klinisk rekommendation.",
+    "view": "Visa",
+    "none": "Inga nära matchningar än. Bläddra bland alla nedan."
   },
   "sharedEntries": {
     "filterAll": "Alla",
@@ -3222,7 +3464,9 @@
     "showOlder": "Visa äldre",
     "beforeConnecting": "Före anslutningen",
     "checkinNoWords": "Checkade in utan anteckning.",
-    "feelingWords": "Känsloord"
+    "feelingWords": "Känsloord",
+    "thisPerson": "Den här personen",
+    "new": "Ny"
   },
   "assignmentReview": {
     "due": "Ska göras senast {{date}}",

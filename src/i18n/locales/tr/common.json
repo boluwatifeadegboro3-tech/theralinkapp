@@ -661,7 +661,7 @@
           "body": "Yalnızca istersen, doğrulanmış terapistler"
         },
         "circles": {
-          "title": "Akran grupları",
+          "title": "Akran çemberleri",
           "body": "Küçük, moderatörlü gruplar"
         },
         "progress": {
@@ -796,7 +796,7 @@
         },
         "verified": {
           "title": "Doğrulanmış ağ",
-          "body": "Her terapistin yeterlilikleri kontrol edilir."
+          "body": "Her terapistin yeterlilik belgeleri kontrol edilir."
         }
       },
       "how": {
@@ -850,7 +850,7 @@
       "cta": "Başvurunuza başlayın",
       "perMonth": "/ay",
       "gbp": "Fiyatlar GBP cinsindendir. İstediğiniz zaman iptal edin.",
-      "clientsFree": "Danışanlar size katılmak, check-in yapmak, pratiklerinizi uygulamak veya size mesaj göndermek için asla ödeme yapmaz. Seans ücretlerini siz belirlersiniz."
+      "clientsFree": "Danışanlar size katılmak, check-in yapmak, uygulamalarınızı tamamlamak veya size mesaj göndermek için asla ödeme yapmaz. Seans ücretlerini siz belirlersiniz."
     }
   },
   "lensToggle": {
@@ -860,7 +860,8 @@
   },
   "privacyNote": {
     "short": "Size özel.",
-    "full": "Theralink size özeldir."
+    "full": "Theralink size özeldir.",
+    "withTherapist": "Terapistin yalnızca gizlilik ayarlarında paylaştıklarını görür."
   },
   "onboarding": {
     "lifeExperience": {

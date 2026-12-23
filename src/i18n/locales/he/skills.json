@@ -98,7 +98,9 @@
     "clearSearch": "ניקוי החיפוש",
     "start": "התחלה",
     "progressOf": "{{count}} מתוך {{total}}",
-    "minutes": "{{count}} דק'"
+    "minutes": "{{count}} דק'",
+    "learned": "נלמד",
+    "practiseToday": "לתרגל היום"
   },
   "toasts": {
     "practiceLoggedTitle": "התרגול תועד!",

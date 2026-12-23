@@ -798,7 +798,7 @@
         },
         "verified": {
           "title": "Zweryfikowana sieć",
-          "body": "Kwalifikacje każdego terapeuty są sprawdzane."
+          "body": "Sprawdzamy kwalifikacje każdego terapeuty."
         }
       },
       "how": {
@@ -852,7 +852,7 @@
       "cta": "Rozpocznij zgłoszenie",
       "perMonth": "/mies.",
       "gbp": "Ceny w GBP. Możesz zrezygnować w każdej chwili.",
-      "clientsFree": "Klienci nigdy nie płacą za dołączenie do Ciebie, check-iny, Twoje ćwiczenia ani wiadomości do Ciebie. Opłaty za sesje ustalasz Ty."
+      "clientsFree": "Klienci nigdy nie płacą za dołączenie do Ciebie, zapisywanie samopoczucia, wykonywanie Twoich ćwiczeń ani pisanie do Ciebie. Ceny sesji ustalasz samodzielnie."
     }
   },
   "lensToggle": {
@@ -862,7 +862,8 @@
   },
   "privacyNote": {
     "short": "Prywatne dla Ciebie.",
-    "full": "Theralink jest prywatny tylko dla Ciebie."
+    "full": "Theralink jest prywatny tylko dla Ciebie.",
+    "withTherapist": "Twój terapeuta widzi tylko to, co udostępniasz w ustawieniach prywatności."
   },
   "onboarding": {
     "lifeExperience": {

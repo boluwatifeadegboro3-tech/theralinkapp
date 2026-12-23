@@ -718,7 +718,8 @@
     "alsoPlaceholder": "その他…",
     "ratherAnother": "別のものから始めますか？",
     "writeItOut": "代わりに書き出す",
-    "offloadStepName": "今、いちばん大きいのは何ですか？"
+    "offloadStepName": "今、いちばん大きいのは何ですか？",
+    "notSaved": "保存できませんでしたが、このまま続けられます。"
   },
   "spiralling": {
     "heading": "一緒にこれをゆっくりにしましょう",
@@ -947,7 +948,8 @@
     "continue": "続ける",
     "youDid": "やったこと：",
     "ratherTalk": "話して整理しますか？",
-    "paused2": "一時停止中"
+    "paused2": "一時停止中",
+    "whoSees": "セラピストがいる場合も、書いたものを共有すると選んだときだけ見えます。"
   },
   "racing_heart": {
     "headingPlain": "胸がドキドキしていますね。",

@@ -95,7 +95,7 @@
     "section2WellbeingTitle": "E. Velværeopplysninger og terapiopplysninger",
     "section2WellbeingCheckups": "Svar på og resultater fra sjekkene (spørreskjemaene) du fullfører",
     "section2WellbeingVoice": "Det du sier, hvis du velger å snakke i stedet for å skrive, og teksten det gjøres om til",
-    "section2WellbeingPlan": "Krisemesttringsplanen din, inkludert navn og numre til personer du legger inn i den",
+    "section2WellbeingPlan": "Krisemestringsplanen din, inkludert navn og numre til personer du legger inn i den",
     "section2WellbeingIntake": "Svar på kartleggingsskjemaet du sender når du ber om å bli koblet til en terapeut",
     "section2WellbeingTherapy": "Hvis du har en terapeut her: meldinger, samtaletidspunkter, temaer, øvelser, mål og notatene terapeuten din fører",
     "section2WellbeingPayments": "Betalingsopplysninger. Kortopplysninger behandles av Stripe og lagres ikke av Theralink",
@@ -1065,7 +1065,7 @@
       "bullet2": "<1>Tostegsverifisering (TOTP):</1> Tilgjengelig for hver konto fra sikkerhetsdelen av profilsiden. Sterkt anbefalt for enhver konto som holder klientdata.",
       "bullet3": "<1>Ingen anonyme registreringer.</1> E-post og passord, eller Google-innlogging.",
       "bullet4": "<1>Sesjonskontroll:</1> Du kan logge ut av alle andre enheter når som helst fra sikkerhetsdelen av profilsiden din.",
-      "bullet5": "<1>Deling med en terapeut:</1> Alt du skriver er privat for deg til du kobler til en terapeut. Når du godtar en terapeut, blir innsjekkingene dine synlige for den terapeuten slik at de har kontekst fra starten. Dagbokinnlegg og reflektasjoner forblir private med unntak av at du deler dem én etter én, og å avslutte tilkoblingen stopper delingen.",
+      "bullet5": "<1>Deling med en terapeut:</1> Alt du skriver er privat for deg til du velger å dele det. Etter at du har koblet til en terapeut, spør vi hva terapeuten får se, og ingenting deles før du svarer. Du kan endre dette når som helst i Personvern, holde enkeltinnlegg private og stoppe all deling ved å avslutte tilknytningen. Hvis noe du skriver tyder på at du kan være i fare, kan terapeuten din få et sikkerhetsvarsel.",
       "bullet6": "<1>Oppbevaring av inaktive kontoer:</1> Kontoer som er inaktive i 24 måneder blir mykt slettet, med en 30-dagers nådeperiode før permanent fjerning. Klienter får e-post før begge stegene."
     },
     "section7": {

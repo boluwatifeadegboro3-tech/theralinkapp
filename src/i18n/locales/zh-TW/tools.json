@@ -842,7 +842,9 @@
       "read": "閱讀",
       "checkup": "檢視",
       "course": "課程"
-    }
+    },
+    "backTo": "返回{{section}}",
+    "unsavedWhat": "你在此練習中寫下的內容"
   },
   "habitTracker": {
     "title": "習慣追蹤器",
@@ -859,7 +861,10 @@
       "每次做到時，點一下今天的方格。",
       "回看整週以看出你的模式，而不只是今天。",
       "當某個習慣不再符合你的需要時，隨時可以移除。"
-    ]
+    ],
+    "addHabitAriaLabel": "新增習慣",
+    "removeHabitAriaLabel": "移除 {{name}}",
+    "toggleDayAriaLabel": "{{day}}的{{habit}}"
   },
   "microTaskGoals": {
     "title": "微任務目標",
@@ -874,7 +879,11 @@
       "拆成幾個小而具體的任務。小到一次就能完成。",
       "完成任務就打勾，看著進度條逐漸填滿。",
       "隨著目標演變再新增任務；邊做邊調整沒有關係。"
-    ]
+    ],
+    "addGoalAriaLabel": "新增目標",
+    "goalProgressAriaLabel": "{{goal}}進度",
+    "deleteGoalAriaLabel": "刪除 {{goal}}",
+    "addTaskAriaLabel": "新增任務"
   },
   "exposureLadder": {
     "title": "暴露階梯",
@@ -936,7 +945,7 @@
     ],
     "intensityLabel": "強度",
     "guidingQuestionsList": [
-      "朋友遇到這種情況，我會對他說什麼？",
+      "朋友遇到這種情況，我會對對方說什麼？",
       "我以前處理過類似的情況嗎？",
       "我是不是用非黑即白的方式在想？",
       "實際上最壞可能發生什麼？"
@@ -982,7 +991,8 @@
       "Ashamed",
       "Lonely",
       "Scared"
-    ]
+    ],
+    "startOver": "重新開始"
   },
   "worryTimeScheduler": {
     "title": "憂慮時間安排器",
@@ -1043,7 +1053,12 @@
       "儲存今天的盤點，看看你的精力平衡。",
       "每天回來看看，留意什麼消耗你、什麼幫助你的模式。"
     ],
-    "energyBalance": "能量平衡"
+    "energyBalance": "能量平衡",
+    "balanceDescLow": "今天的消耗明顯大於補充，看起來今天需要真正的恢復，而不只是任務之間安靜一小時。",
+    "balanceDescDeficit": "今天有些微的透支，明天之前再多幾個小小的補充，就能恢復平衡。",
+    "balanceDescGood": "今天的補充與消耗相當或更多，代表這個步調可以持續。",
+    "addDrainAriaLabel": "新增消耗精力的事",
+    "addGainAriaLabel": "新增補充精力的事"
   },
   "behavioralActivation": {
     "title": "行為啟用記錄",
@@ -1113,7 +1128,8 @@
       "當有事讓你分心，記在收集欄裡，不要停下來處理。",
       "結束時，為專注度評分，並記下完成了什麼。"
     ],
-    "durationLabel": "時長"
+    "durationLabel": "時長",
+    "logDistractionAriaLabel": "記下分心事項"
   },
   "ruminationTimer": {
     "title": "反芻思維計時器",
@@ -1212,7 +1228,7 @@
     "theStorySubheading": "在你腦海中，這對你或你的未來意味著什麼？",
     "theStoryPlaceholder": "例如：這意味著我不夠好 / 永遠不會有人想要我 / 我總是把這件事做錯",
     "whatsTrueHeading": "什麼才是真正的事實？",
-    "whatsTrueSubheading": "朋友遇到這種情況，你會對他說什麼？",
+    "whatsTrueSubheading": "朋友遇到這種情況，你會對對方說什麼？",
     "whatsTruePlaceholder": "例如：一次被拒絕無法預測下一次。",
     "complete": "完成",
     "wellDone": "這需要勇氣。",
@@ -1515,7 +1531,8 @@
     "saveButtonLabel": "儲存",
     "savedButtonLabel": "已儲存",
     "copiedButtonLabel": "已複製！",
-    "copyToClipboardButtonLabel": "複製到剪貼簿"
+    "copyToClipboardButtonLabel": "複製到剪貼簿",
+    "closeTemplate": "關閉範本"
   },
   "crisisCopingPlan": {
     "title": "危機應對計畫",
@@ -1570,7 +1587,15 @@
       "加入能幫你轉移注意力或穩定下來的人和地方。",
       "列出支持聯絡人和專業人員，讓電話號碼都集中在一處。",
       "儲存下來，情況改變時隨時回來更新。"
-    ]
+    ],
+    "savedOnDevice": "已儲存在這部裝置上",
+    "savedOnDeviceBody": "你隨時可以在這裡開啟。下次連線開啟時，它會加入你的帳戶。",
+    "removeItem": "移除「{{item}}」",
+    "addItem": "新增到{{title}}",
+    "removeContact": "移除「{{name}}」",
+    "removeProfessional": "移除「{{name}}」",
+    "addSupportContact": "新增支持聯絡人",
+    "addProfessional": "新增專業人員"
   },
   "innerCriticTranslator": {
     "title": "內在批評者轉譯器",
@@ -1578,7 +1603,7 @@
     "criticPlaceholder": "寫下你對自己說的苛刻的話...",
     "compassionatePlaceholder": "用善意和理解重新表達...",
     "guidingPrompts": [
-      "朋友遇到這種情況，你會對他說什麼？",
+      "朋友遇到這種情況，你會對對方說什麼？",
       "這個批評背後的恐懼或需要是什麼？",
       "你能加上背景，或承認其中的困難嗎？"
     ],
@@ -1701,7 +1726,8 @@
       "選擇它引發的感受，並評估強度。",
       "記下你實際上如何回應，而不是你希望自己怎麼回應。",
       "不時回顧過去的記錄，找出反覆出現的觸發因素或有用的回應。"
-    ]
+    ],
+    "deleteEntryAriaLabel": "刪除記錄"
   },
   "weeklyReflection": {
     "title": "每週反思",
@@ -1951,7 +1977,8 @@
       "定期重測，並查看歷史紀錄看看是否有改善。"
     ],
     "recommendationsBasedOn": "主要基於你的{{dimension}}得分——那是這些建議最能幫上忙的地方。",
-    "recommendationsBalanced": "你的三個方面相當均衡，因此這些建議各方面都有涉及。"
+    "recommendationsBalanced": "你的三個方面相當均衡，因此這些建議各方面都有涉及。",
+    "savedTitle": "評估已儲存"
   },
   "tippSkillTool": {
     "title": "TIPP 技巧",
@@ -2028,7 +2055,10 @@
       "開始前評估感受的強度。",
       "依照該技巧的步驟進行。",
       "結束後再次評估強度，看看有什麼改變。"
-    ]
+    ],
+    "breatheIn": "吸氣",
+    "breatheHold": "憋住",
+    "breatheOut": "吐氣"
   },
   "attachmentStylesGuide": {
     "title": "依戀型別",
@@ -2269,7 +2299,9 @@
       "寫下當下真的用得上的因應策略，不只是理論上的。",
       "加入可以聯絡的人，並承諾在情況惡化前就聯絡。",
       "定期和治療師檢視這份計畫，隨著更了解自己而更新。"
-    ]
+    ],
+    "removeItem": "移除「{{item}}」",
+    "addItem": "新增到{{title}}"
   },
   "needFinder": {
     "showMe": "為我展示",
@@ -2337,7 +2369,32 @@
       }
     },
     "plain": {
-      "backHome": "回到首頁"
+      "backHome": "回到首頁",
+      "doneLabel": "完成",
+      "courseTitle": "用一週走出卡關",
+      "toastDone": "在「每日練習」中繼續培養這些技能。",
+      "subtitlePractical": "每天一個實際步驟，針對你正在面對的事。",
+      "builtAround": "依你的選擇打造",
+      "changeAreas": "變更",
+      "noAreasTitle": "告訴我們你希望在哪方面得到協助",
+      "noAreasBody": "選擇你心裡在想的事，每一天都會圍繞它安排。也可以不選直接開始。",
+      "chooseAreas": "選擇關注領域",
+      "forArea": "針對：{{area}}",
+      "doneTitle": "你完成了第一週",
+      "doneBodyPractical": "你已經說出正在發生的事、為最艱難的時刻做了計畫、檢驗了讓它持續的想法、找出了引發它的因素，也練習了更公允的聲音。「今日重點」會從這裡接續，每天一個小步驟。",
+      "toFocus": "前往「今日重點」",
+      "toPractice": "前往「每日練習」",
+      "youWrote": "你這週寫下的內容",
+      "introPractical": "七天，每天約五分鐘。每天針對你實際面對的事問一個問題，並像治療師那樣給你一件可以實際去做的事。做完一件，明天再回來做下一件。",
+      "start": "開始第 1 天",
+      "dayDone": "第 {{day}} 天完成",
+      "comeBackFor": "明天是第 {{day}} 天：{{title}}",
+      "tomorrowFor": "明天的主題：{{area}}",
+      "tomorrowQuestion": "明天的問題",
+      "untilThenLabel": "在那之前",
+      "comeBackHint": "每一天會在前一天之後 24 小時開放。",
+      "todayFor": "今天的主題：{{area}}",
+      "weekFor": "本週的主題：{{areas}}"
     }
   },
   "toolkitPage": {

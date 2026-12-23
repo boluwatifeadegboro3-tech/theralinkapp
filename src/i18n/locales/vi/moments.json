@@ -718,7 +718,8 @@
     "alsoPlaceholder": "Điều khác…",
     "ratherAnother": "Muốn bắt đầu với điều khác?",
     "writeItOut": "Viết ra thay vì vậy",
-    "offloadStepName": "Điều gì đang ồn ào nhất lúc này?"
+    "offloadStepName": "Điều gì đang ồn ào nhất lúc này?",
+    "notSaved": "Chúng tôi chưa lưu được, nhưng bạn vẫn có thể tiếp tục."
   },
   "spiralling": {
     "heading": "Hãy cùng làm chậm điều này lại",
@@ -946,7 +947,9 @@
     "seconds": "giây",
     "continue": "Tiếp tục",
     "youDid": "Bạn đã làm:",
-    "ratherTalk": "Muốn trò chuyện về điều đó hơn?"
+    "ratherTalk": "Muốn trò chuyện về điều đó hơn?",
+    "whoSees": "Nếu bạn có chuyên gia trị liệu, họ chỉ thấy điều này khi bạn đã chọn chia sẻ bài viết của mình.",
+    "paused2": "Đã tạm dừng"
   },
   "racing_heart": {
     "headingPlain": "Tim bạn đang đập nhanh.",
@@ -1067,6 +1070,8 @@
     },
     "topic": {
       "askBody": "Gọi tên nó giúp bạn chọn đúng bước tiếp theo."
-    }
+    },
+    "finderHelp": "Nếu bạn có thể không an toàn, hãy nhận trợ giúp ngay",
+    "finderTitle": "Đã có Khoảnh khắc cho việc này"
   }
 }

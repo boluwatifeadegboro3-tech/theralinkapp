@@ -24,7 +24,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { formatDistanceToNow, format } from '@/lib/dateFormat';
+import { formatDistanceToNow, format, dateLanguage } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
@@ -191,7 +191,7 @@ export const ClientCard = memo(function ClientCard({
                       : <span>{t('clients.activeAgoLine', 'Active {{time}}', { time: lastCheckInRelative })}</span>
                   ) : (
                     <span>{(client as unknown as { connected_at?: string | null }).connected_at
-                      ? t('clients.connectedOn', { date: new Date((client as unknown as { connected_at: string }).connected_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }), defaultValue: 'Connected {{date}}' })
+                      ? t('clients.connectedOn', { date: new Date((client as unknown as { connected_at: string }).connected_at).toLocaleDateString(dateLanguage(), { day: 'numeric', month: 'short' }), defaultValue: 'Connected {{date}}' })
                       : t('clients.connected', 'Connected')}</span>
                   )}
                   {hasHighRisk && lastCheckInRelative && <span> · {t('clients.activeAgo', 'active {{time}}', { time: lastCheckInRelative })}</span>}

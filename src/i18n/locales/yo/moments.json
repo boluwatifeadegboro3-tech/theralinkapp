@@ -717,7 +717,8 @@
     "alsoPlaceholder": "Nǹkan mìíràn…",
     "ratherAnother": "Ṣé wàá fẹ́ bẹ̀rẹ̀ pẹ̀lú òmíràn?",
     "writeItOut": "Kọ ọ́ jáde dípò rẹ̀",
-    "offloadStepName": "Kí ló ń pariwo jù báyìí?"
+    "offloadStepName": "Kí ló ń pariwo jù báyìí?",
+    "notSaved": "A kò lè fi èyí pamọ́, ṣùgbọ́n o lè máa bá a lọ."
   },
   "spiralling": {
     "heading": "Jẹ́ ká dẹ̀dẹ̀ èyí papọ̀",
@@ -946,7 +947,8 @@
     "continue": "Tẹ̀síwájú",
     "youDid": "Ohun tí o ṣe:",
     "ratherTalk": "Ṣé wàá fẹ́ sọ̀rọ̀ nípa rẹ̀ dípò?",
-    "paused2": "Ó dúró díẹ̀"
+    "paused2": "Ó dúró díẹ̀",
+    "whoSees": "Bí o bá ní onímọ̀-ìtọ́jú, yóò rí èyí kìkì bí o bá yàn láti pín ohun tí o kọ."
   },
   "racing_heart": {
     "step2Body": "Sínú fún mẹ́rin, síta fún mẹ́fà. Má ṣe dá mímí dúró. Dúró bí òòyì bá ń kọ́ ọ.",

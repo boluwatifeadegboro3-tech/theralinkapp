@@ -796,7 +796,7 @@
         },
         "verified": {
           "title": "Rete verificata",
-          "body": "Le qualifiche di ogni terapeuta vengono verificate."
+          "body": "Le credenziali di ogni terapeuta vengono verificate."
         }
       },
       "how": {
@@ -850,7 +850,7 @@
       "cta": "Avvia la tua candidatura",
       "perMonth": "/mese",
       "gbp": "Prezzi in GBP. Disdici quando vuoi.",
-      "clientsFree": "I clienti non pagano mai per collegarsi a te, fare il check-in, svolgere le tue pratiche o scriverti. I compensi delle sessioni li decidi tu."
+      "clientsFree": "I clienti non pagano mai per unirsi a te, fare il check-in, svolgere le tue pratiche o scriverti. Il prezzo delle sedute lo decidi tu."
     }
   },
   "lensToggle": {
@@ -860,7 +860,8 @@
   },
   "privacyNote": {
     "short": "Privato solo per te.",
-    "full": "Theralink è privato solo per te."
+    "full": "Theralink è privato solo per te.",
+    "withTherapist": "Il tuo terapeuta vede solo ciò che condividi nelle impostazioni sulla privacy."
   },
   "onboarding": {
     "lifeExperience": {

@@ -717,7 +717,8 @@
     "alsoPlaceholder": "Jotain muuta…",
     "ratherAnother": "Aloittaisitko mieluummin toisesta?",
     "writeItOut": "Kirjoita se ulos sen sijaan",
-    "offloadStepName": "Mikä huutaa kovimmin juuri nyt?"
+    "offloadStepName": "Mikä huutaa kovimmin juuri nyt?",
+    "notSaved": "Tätä ei voitu tallentaa, mutta voit jatkaa."
   },
   "spiralling": {
     "heading": "Hidastetaan tätä yhdessä",
@@ -945,7 +946,9 @@
     "seconds": "sekuntia",
     "continue": "Jatka",
     "youDid": "Teit nämä:",
-    "ratherTalk": "Puhuisitko sen mieluummin läpi?"
+    "ratherTalk": "Puhuisitko sen mieluummin läpi?",
+    "paused2": "Tauolla",
+    "whoSees": "Jos sinulla on terapeutti, hän näkee tämän vain, jos olet päättänyt jakaa kirjoituksesi."
   },
   "racing_heart": {
     "step2Body": "Sisään neljään, ulos kuuteen. Älä pidätä hengitystä. Lopeta, jos sinua huimaa.",
@@ -1020,7 +1023,9 @@
     },
     "topic": {
       "askBody": "Sen nimeäminen auttaa valitsemaan oikean seuraavan askelen."
-    }
+    },
+    "finderHelp": "Jos et ehkä ole turvassa, hae apua nyt",
+    "finderTitle": "Tähän on jo Hetki"
   },
   "settle": {
     "continue": "Jatka",

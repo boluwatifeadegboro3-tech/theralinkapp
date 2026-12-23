@@ -111,7 +111,7 @@
     "contactEmail": "身心健康聯絡人：電子郵件",
     "supportNote": "會顯示在成員的「取得協助」頁面上。",
     "optOut": "允許成員不納入洞察統計",
-    "optOutHint": "他們的簽到不會計入總數",
+    "optOutHint": "這些成員的簽到不會計入總數",
     "promise": "主管只能看到總計。任何人的個人簽到或書寫內容都絕不會顯示。",
     "freqQuestion": "建議簽到的頻率",
     "freqWeekly": "每週",

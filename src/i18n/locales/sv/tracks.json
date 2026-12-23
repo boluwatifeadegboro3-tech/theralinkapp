@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Guidade spår",
+    "title": "Mitt program",
     "backToDashboard": "Instrumentpanel"
   },
   "libraryPage": {
@@ -37,7 +37,9 @@
       "identity-and-meaning": "Identitet och mening",
       "parenting": "Föräldraskap",
       "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating"
+      "body-image-and-eating": "Body image and eating",
+      "neurodivergence": "Neurodivergens",
+      "addiction-and-recovery": "Beroende och återhämtning"
     },
     "themes": {
       "more": "Mer"
@@ -46,7 +48,26 @@
     "start": "Börja",
     "startHere": "Börja här",
     "tryAgain": "Försök igen",
-    "saved": "Sparat"
+    "saved": "Sparat",
+    "pickedTitle": "Utvalt för dig",
+    "pickedChose": "Du valde {{label}}",
+    "pickedSignup": "Från din registrering",
+    "pickedMoments": "Från dina Stunder",
+    "pickedReads": "Läsning utvald för dig",
+    "pickedWrote": "Du skrev om {{label}} den här veckan",
+    "save": "Spara",
+    "minRead": "{{count}} min läsning",
+    "inShort": "Kort sagt",
+    "lastReviewed": "Senast granskad",
+    "tryThisNow": "Prova det här nu",
+    "couldNotLoad": "Texten kunde inte läsas in. Kontrollera anslutningen och försök igen.",
+    "relatedReads": "Relaterad läsning",
+    "subtitlePlain": "Korta texter och kurser.",
+    "firstWeekKicker": "7 dagar · Valfritt",
+    "weekCourseTitle": "En vecka för att komma loss",
+    "weekCourseDescription": "En fråga och ett praktiskt steg om dagen, i sju dagar. Gå fram i din egen takt.",
+    "searching": "Söker…",
+    "startHereReads": "Texter att börja med"
   },
   "list": {
     "recommended": "Rekommenderat för dig",
@@ -58,7 +79,28 @@
     "organisation": "Organisation",
     "privacySafety": "Integritet och säkerhet",
     "helpGroup": "Hjälp",
-    "therapist": "Terapeut"
+    "therapist": "Terapeut",
+    "help": "Hjälp och support",
+    "dark": "Mörkt",
+    "system": "Automatiskt",
+    "light": "Ljust",
+    "large": "Stor",
+    "small": "Liten",
+    "normal": "Normal",
+    "appearance": "Utseende och textstorlek",
+    "tone": "Hur Thera pratar",
+    "suggestions": "Personliga förslag",
+    "privacy": "Integritet och data",
+    "location": "Plats och tidszon",
+    "delete": "Radera konto",
+    "subtitle": "Få Theralink att fungera på ditt sätt.",
+    "yourApp": "Din app",
+    "appearanceShort": "Utseende",
+    "textSize": "Textstorlek",
+    "yourCare": "Din vård",
+    "therapistValue": "Anslut eller bjud in",
+    "organisationValue": "Gå med med en kod",
+    "feedback": "Skicka feedback"
   },
   "module": {
     "complete": "Slutför modul",
@@ -153,7 +195,9 @@
     "hold": "Håll...",
     "breatheOut": "Andas ut...",
     "noPressure": "Ingen press. Stäng när som helst.",
-    "finish": "Avsluta"
+    "finish": "Avsluta",
+    "stepOf": "Steg {{current}} av {{total}}",
+    "nextStep": "Nästa steg"
   },
   "lessonCard": {
     "audioIssueTitle": "Problem med ljuduppspelning",
@@ -166,7 +210,8 @@
     "ariaPlayAudio": "Spela ljud för denna lektion",
     "exerciseLabel": "Övning",
     "purposeLabel": "Syfte: {{purpose}}",
-    "instructionsLabel": "Instruktioner"
+    "instructionsLabel": "Instruktioner",
+    "optionalPractice": "Valfri övning"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -194,7 +239,8 @@
     "listen": "Lyssna",
     "ttsWhyThisHappens": "Varför detta händer.",
     "ttsWhatToDo": "Vad du ska göra.",
-    "ttsLowEnergyPrefix": "Om idag känns tungt räknas detta fortfarande: {{option}}"
+    "ttsLowEnergyPrefix": "Om idag känns tungt räknas detta fortfarande: {{option}}",
+    "references": "Referenser och vidare läsning"
   },
   "moduleFeedback": {
     "question": "Hjälpte detta idag?",
@@ -209,7 +255,9 @@
     "trackLessonProgress": "{{trackName}} · Lektion {{current}} av {{total}}",
     "practiceWithGuidance": "Öva med vägledning (2 min)",
     "completed": "Slutförd",
-    "markAsComplete": "Markera som klar"
+    "markAsComplete": "Markera som klar",
+    "completeAndContinue": "Slutför modulen och fortsätt",
+    "finishLessonsFirst": "Läs alla lektioner för att slutföra den här modulen."
   },
   "outcomeStatement": {
     "position": {

@@ -137,6 +137,14 @@
     "calendar": "加到行事曆",
     "calendarDetail": "Google、Apple 或 Outlook",
     "calendarOther": "Apple、Outlook 或其他",
-    "messageDetail": "如果你會遲到"
+    "messageDetail": "如果你會遲到",
+    "briefMissing": "部分內容無法載入，其中可能包括安全標記。請勿視為一切正常。",
+    "endFailed": "目前無法結束療程",
+    "tryAgainShort": "請再試一次。",
+    "end": "結束療程",
+    "endConfirm": "結束療程",
+    "endTitle": "要為雙方結束療程嗎？",
+    "endBody": "你和 {{name}} 的通話都會關閉，療程會標記為已完成。",
+    "keepGoing": "繼續進行"
   }
 }

@@ -542,7 +542,15 @@
     "heading": "Användarfeedback ({{count}})",
     "noFeedback": "Inga feedbackinlägg än.",
     "from": "Från: {{email}}",
-    "page": "Sida: {{url}}"
+    "page": "Sida: {{url}}",
+    "typeHelpfulness": "Hur hjälpsamt det var",
+    "typeProgramme": "Feedback på program",
+    "typeTool": "Feedback på verktyg",
+    "typeNote": "Förbättringsförslag",
+    "typeMoment": "Feedback på Stunder",
+    "typeCheckin": "Feedback på incheckningar",
+    "typeFocus": "Feedback på åtgärder",
+    "typeWeekly": "Veckovis feedback"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Försök igen",
@@ -1130,7 +1138,9 @@
       "agendas": "Dagordningar",
       "listings": "Listningar",
       "system": "System",
-      "featureSwitches": "Funktionsreglage"
+      "featureSwitches": "Funktionsreglage",
+      "access": "Åtkomst och inbjudningar",
+      "settings": "Innehåll och inställningar"
     },
     "menuLabel": "Adminavdelningar",
     "todayTitle": "I dag",
@@ -1143,6 +1153,7 @@
       "flags": "Öppna riskflaggor",
       "errors": "Nya fel i dag",
       "feedback": "Feedback denna vecka"
-    }
+    },
+    "allTime": "Totalt sedan start"
   }
 }

@@ -18,7 +18,10 @@
     "worksInEU": "Berfungsi di EU dan banyak negara lain",
     "policeFireMedical": "Polis, Bomba, Perubatan",
     "emergencyServices": "Perkhidmatan kecemasan",
-    "tapToCall": "Ketik nombor untuk membuat panggilan. Jika anda tidak pasti nombor mana yang hendak digunakan, cuba 112 (berfungsi di banyak negara)."
+    "tapToCall": "Ketik nombor untuk membuat panggilan. Jika anda tidak pasti nombor mana yang hendak digunakan, cuba 112 (berfungsi di banyak negara).",
+    "callNumber": "Hubungi {{number}}",
+    "inCountry": "Perkhidmatan kecemasan, {{country}}",
+    "elsewhere": "Berada di tempat lain sekarang?"
   },
   "crisis": {
     "title": "Sokongan Krisis",
@@ -26,7 +29,8 @@
     "hotlines": "Talian Hotline Krisis",
     "text": "Sokongan Melalui Teks",
     "chat": "Sembang Dalam Talian",
-    "emergencyNotice": "Jika anda berasa tidak selamat, sedang berfikir untuk mencederakan diri, atau mungkin mencederakan orang lain, hubungi nombor kecemasan tempatan anda dengan segera. Theralink tidak dapat menyediakan perkhidmatan kecemasan."
+    "emergencyNotice": "Jika anda berasa tidak selamat, sedang berfikir untuk mencederakan diri, atau mungkin mencederakan orang lain, hubungi nombor kecemasan tempatan anda dengan segera. Theralink tidak dapat menyediakan perkhidmatan kecemasan.",
+    "emergencyNoticeShort": "Dalam bahaya sekarang? Hubungi nombor kecemasan tempatan anda."
   },
   "grounding": {
     "title": "Teknik Membumikan Diri",
@@ -58,7 +62,9 @@
     "searchTip": "Cari \"talian hotline krisis [negara anda]\" atau \"talian bantuan kesihatan mental\"",
     "hospitalTip": "Hubungi hospital atau perkhidmatan kesihatan tempatan untuk sokongan kesihatan mental kecemasan",
     "generalEmergencyTip": "Di banyak negara, perkhidmatan kecemasan umum (seperti 911, 999 atau 112) boleh membantu",
-    "findHelpline": "Cari Talian Bantuan (findahelpline.com)"
+    "findHelpline": "Cari Talian Bantuan (findahelpline.com)",
+    "helplinesNearYou": "Talian bantuan berdekatan anda",
+    "callTitle": "Hubungi {{title}} di {{phone}}"
   },
   "calm": {
     "title": "Tenang Sekarang",

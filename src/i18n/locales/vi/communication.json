@@ -141,6 +141,14 @@
     "calendar": "Thêm vào lịch",
     "calendarDetail": "Google, Apple hoặc Outlook",
     "calendarOther": "Apple, Outlook hoặc khác",
-    "messageDetail": "Nếu bạn sẽ đến trễ"
+    "messageDetail": "Nếu bạn sẽ đến trễ",
+    "briefMissing": "Một số nội dung chưa tải được, có thể gồm cả cảnh báo an toàn. Đừng hiểu là mọi thứ đều ổn.",
+    "endFailed": "Hiện chưa thể kết thúc buổi trị liệu",
+    "tryAgainShort": "Vui lòng thử lại.",
+    "end": "Kết thúc buổi",
+    "endConfirm": "Kết thúc buổi",
+    "endTitle": "Kết thúc buổi cho cả hai?",
+    "endBody": "Cuộc gọi sẽ đóng với bạn và {{name}}, và buổi được đánh dấu là đã hoàn thành.",
+    "keepGoing": "Tiếp tục"
   }
 }

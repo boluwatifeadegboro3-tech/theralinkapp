@@ -717,7 +717,8 @@
     "alsoPlaceholder": "Noget andet…",
     "ratherAnother": "Vil du hellere starte med noget andet?",
     "writeItOut": "Skriv det ud i stedet",
-    "offloadStepName": "Hvad fylder mest lige nu?"
+    "offloadStepName": "Hvad fylder mest lige nu?",
+    "notSaved": "Vi kunne ikke gemme dette, men du kan godt fortsætte."
   },
   "spiralling": {
     "heading": "Lad os sænke dette sammen",
@@ -945,7 +946,9 @@
     "seconds": "sekunder",
     "continue": "Fortsæt",
     "youDid": "Du gjorde:",
-    "ratherTalk": "Vil du hellere tale det igennem?"
+    "ratherTalk": "Vil du hellere tale det igennem?",
+    "paused2": "Sat på pause",
+    "whoSees": "Hvis du har en terapeut, kan terapeuten kun se dette, hvis du har valgt at dele dine tekster."
   },
   "racing_heart": {
     "step2Body": "Ind, mens du tæller til fire, ud til seks. Hold ikke vejret. Stop, hvis du bliver svimmel.",
@@ -1020,7 +1023,9 @@
     },
     "topic": {
       "askBody": "At sætte ord på det hjælper dig med at vælge det rigtige næste skridt."
-    }
+    },
+    "finderHelp": "Hvis du måske ikke er i sikkerhed, så få hjælp nu",
+    "finderTitle": "Der findes allerede et Øjeblik til det"
   },
   "settle": {
     "continue": "Fortsæt",

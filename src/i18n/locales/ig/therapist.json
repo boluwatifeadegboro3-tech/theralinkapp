@@ -1734,7 +1734,10 @@
     "emptyTitle": "Ọ nweghị ihe ọhụrụ",
     "emptyDesc": "Ngosi onye ahịa na mmelite platform na-apụta ebe a.",
     "markRead": "Kaa dịka agụrụ",
-    "dismiss": "Wụlie"
+    "dismiss": "Wụlie",
+    "newCount": "Ọhụrụ: {{count}}",
+    "caughtUpShort": "Ị hụla ha niile",
+    "settings": "Ntọala"
   },
   "therapistProfileView": {
     "title": "Profaịlụ Ọkachamara",
@@ -2758,7 +2761,10 @@
       "lead": "Ijikọ na-eme ka onye nduzi gị hụ otú oge dị n'etiti nnọkọ si aga ma zitere gị ihe ị ga-eme. Ọ bụ gị na-ahọrọ ihe ọ na-ahụ.",
       "chooseHow": "Kedu ka ị ga-achọ isi jikọọ?",
       "inviteAfterSetup": "Ezigabeghị ihe ọ bụla. Mgbe i mechara nhazi gị, anyị ga-egosi gị kpọmkwem ihe onye nduzi gị ga-enwe ike ịhụ, a na-ezipụkwa ọkpụkpọ òkù ahụ naanị mgbe i kwetara.",
-      "skipNote": "Ị dịbeghị njikere? Hapụ nke a oghe ma gaa n'ihu. I nwere ike ijikọ ma e mechaa site na Onye nduzi m."
+      "skipNote": "Ị dịbeghị njikere? Hapụ nke a oghe ma gaa n'ihu. I nwere ike ijikọ ma e mechaa site na Onye nduzi m.",
+      "howIWorkLabel": "Otú ọgwụgwọ gị na onye ọzọ si adị",
+      "howIWorkHintRequired": "Otú nnọkọ gị si adị na ihe unu na-arụkọ ọrụ na ya.",
+      "howIWorkPlaceholder": "Dịka ọmụmaatụ: anyị ga-atọghekọ echiche ndị na-alọghachi alọghachi, meekwa omume otu obere ngwá ọrụ ị ga-eji n'etiti nnọkọ."
     },
     "step4": {
       "educationLabel": "Mmụta & Ọzụzụ",

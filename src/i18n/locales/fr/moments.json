@@ -717,7 +717,8 @@
     "alsoPlaceholder": "Autre chose…",
     "ratherAnother": "Plutôt commencer par un autre ?",
     "writeItOut": "L'écrire à la place",
-    "offloadStepName": "Qu'est-ce qui prend le plus de place en ce moment ?"
+    "offloadStepName": "Qu'est-ce qui prend le plus de place en ce moment ?",
+    "notSaved": "Nous n'avons pas pu enregistrer ceci, mais vous pouvez continuer."
   },
   "spiralling": {
     "heading": "Ralentissons ça ensemble",
@@ -946,7 +947,8 @@
     "continue": "Continuer",
     "youDid": "Vous avez fait :",
     "ratherTalk": "Plutôt en parler ?",
-    "paused2": "En pause"
+    "paused2": "En pause",
+    "whoSees": "Si vous avez un thérapeute, il voit ceci seulement si vous avez choisi de partager vos écrits."
   },
   "racing_heart": {
     "headingPlain": "Votre cœur s'emballe.",

@@ -718,7 +718,8 @@
     "alsoPlaceholder": "Mais alguma coisa…",
     "ratherAnother": "Prefere começar por outra?",
     "writeItOut": "Escrever em vez disso",
-    "offloadStepName": "O que mais grita agora?"
+    "offloadStepName": "O que mais grita agora?",
+    "notSaved": "Não conseguimos salvar isto, mas você pode continuar."
   },
   "spiralling": {
     "heading": "Vamos desacelerar isso juntos",
@@ -947,7 +948,8 @@
     "continue": "Continuar",
     "youDid": "Você fez:",
     "ratherTalk": "Prefere conversar sobre isso?",
-    "paused2": "Em pausa"
+    "paused2": "Em pausa",
+    "whoSees": "Se você tem um terapeuta, ele só vê isto se você escolheu compartilhar o que escreve."
   },
   "racing_heart": {
     "headingPlain": "Seu coração está acelerado.",

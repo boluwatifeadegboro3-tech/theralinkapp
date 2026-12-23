@@ -224,7 +224,8 @@
       "openWorkspace": "ワークスペース全体を開く",
       "workspaceHint": "インテーク、メモ、チェックイン、支払いはワークスペースにあります。"
     },
-    "flagsMissing": "安全フラグを読み込めませんでした。問題なしと判断しないでください。"
+    "flagsMissing": "安全フラグを読み込めませんでした。問題なしと判断しないでください。",
+    "detailsMissing": "このクライアントの一部の情報を読み込めませんでした。安全フラグが含まれている可能性があります。このページを問題なしと判断しないでください。"
   },
   "invite": {
     "title": "クライアントを招待",
@@ -321,7 +322,9 @@
     "linkOptionalLabel": "ウェブリンクを追加（任意）",
     "linkInvalid": "https://example.com のような完全なウェブアドレスを入力してください",
     "dueReminderHint": "期限を設定すると、クライアントに前日に1回リマインドが届きます。",
-    "preview": "プレビュー"
+    "preview": "プレビュー",
+    "sentToNames": "{{names}}さんに送信しました",
+    "sentWhere": "相手の「ケアプラン」に表示されます。"
   },
   "sessionNotes": {
     "title": "セッションノート",
@@ -1746,7 +1749,10 @@
     "emptyTitle": "新しい通知はありません",
     "emptyDesc": "クライアントからのシグナルやプラットフォームの更新情報がここに表示されます。",
     "markRead": "既読にする",
-    "dismiss": "閉じる"
+    "dismiss": "閉じる",
+    "newCount": "新着{{count}}件",
+    "caughtUpShort": "すべて確認済み",
+    "settings": "設定"
   },
   "therapistProfileView": {
     "title": "プロフェッショナルプロフィール",
@@ -2389,7 +2395,8 @@
     "previewAsClient": {
       "title": "クライアントとしてプレビュー",
       "description": "クライアントに見えるとおりにプロフィールを確認できます。"
-    }
+    },
+    "detailsMissing": "一部のクライアント情報を読み込めませんでした。安全フラグが含まれている可能性があります。このページを問題なしと判断しないでください。"
   },
   "welcome": {
     "meta": {
@@ -2609,7 +2616,8 @@
     "awardsLabel": "受賞歴",
     "publicationsLabel": "出版物",
     "feeRangeLabel": "料金範囲",
-    "memoryLinkTitle": "Theraが覚えていること"
+    "memoryLinkTitle": "Theraが覚えていること",
+    "memoryLinkDescription": "Theraがあなたについて覚えたことを確認・管理します。"
   },
   "onboarding": {
     "meta": {
@@ -2763,7 +2771,14 @@
       "feePlaceholder": "例：60",
       "slidingScaleLabel": "応相談可能",
       "availabilityLabel": "通常の空き状況 *",
-      "acceptingClientsLabel": "現在、新規クライアントを受け入れています"
+      "acceptingClientsLabel": "現在、新規クライアントを受け入れています",
+      "lead": "つながると、セラピストはセッションの合間の様子を確認し、練習を送ることができます。何を見せるかはあなたが決めます。",
+      "chooseHow": "どのようにつながりますか？",
+      "inviteAfterSetup": "まだ何も送られていません。設定が終わると、セラピストが見られる内容をそのままお見せします。招待は、あなたが同意してから送られます。",
+      "skipNote": "まだ準備ができていませんか？空欄のまま進んでください。後で「担当セラピスト」からつながれます。",
+      "howIWorkLabel": "あなたとのセラピーはどんな感じですか",
+      "howIWorkHintRequired": "セッションの雰囲気と、一緒に取り組む内容。",
+      "howIWorkPlaceholder": "例:繰り返し浮かぶ考えを一緒にほどき、セッションの合間に使える小さな方法をひとつ練習します。"
     },
     "step4": {
       "educationLabel": "学歴・研修",

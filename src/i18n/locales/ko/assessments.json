@@ -137,7 +137,11 @@
       "who5": "WHO 웰빙 지수. 긍정적인 심리적 웰빙을 측정합니다",
       "dass21": "DASS-21. 세 가지 검증된 하위 척도를 포함한 종합 평가입니다"
     },
-    "back": "뒤로"
+    "back": "뒤로",
+    "titlePlain": "점검",
+    "introPlain2": "어떻게 지내는지 알아보는 질문 몇 가지예요.",
+    "pastResults": "지난 결과",
+    "lastResult": "최근: {{result}}"
   },
   "clinicalInfo": {
     "phq9": {

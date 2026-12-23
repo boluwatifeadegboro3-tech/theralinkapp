@@ -141,7 +141,8 @@
     "confirmDescription": "האם אתם בטוחים שברצונכם להוסיף אזהרה ל{{name}}? כרגע יש להם {{count}} אזהרות.",
     "defaultUserLower": "משתמש/ת זה/ו",
     "cancel": "ביטול",
-    "adding": "מוסיף..."
+    "adding": "מוסיף...",
+    "strikeCount_two": "{{count}} אזהרות"
   },
   "strikesTab": {
     "noStrikes": "אין משתמשים עם אזהרות."

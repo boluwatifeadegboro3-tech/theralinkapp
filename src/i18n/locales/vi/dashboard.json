@@ -323,7 +323,9 @@
         "Thêm những thứ làm dịu từng giác quan trong năm giác quan của bạn.",
         "Sử dụng các gợi ý mặc định nếu bạn không có ý tưởng.",
         "Lưu bộ công cụ của bạn để nó sẵn sàng bất cứ khi nào bạn cần sự neo giữ."
-      ]
+      ],
+      "removeItemAriaLabel": "Xóa {{item}}",
+      "addItemAriaLabel": "Thêm mục cho {{sense}}"
     },
     "safePlace": {
       "title": "Hình dung nơi an toàn",
@@ -507,7 +509,10 @@
       "startHereLabel": "Bắt đầu từ đây · 2 phút",
       "startHereTitle": "Check-in: hôm nay bạn thế nào?",
       "startHereBody": "Vài chữ và một lần chạm. Nó sẽ định hình các bước bên dưới.",
-      "stepAndRest": "Bước {{n}} và các bước còn lại"
+      "stepAndRest": "Bước {{n}} và các bước còn lại",
+      "restingTitle": "Nghỉ đến ngày mai",
+      "restingBody": "Tạm rời đi và để cơ thể lắng lại cũng là một phần của quá trình. Hẹn gặp bạn ngày mai.",
+      "changeMind": "Đổi ý? Tạo thêm các bước"
     },
     "checkInPrompt": {
       "title": "Hôm nay bạn thế nào?"
@@ -712,7 +717,8 @@
       "whatNext": "Bạn muốn làm gì tiếp theo?",
       "continueWithFocus": "Tiếp tục với trọng tâm của tôi",
       "getOtherRecommendation": "Nhận đề xuất khác",
-      "comeBackTomorrow": "Quay lại vào ngày mai"
+      "comeBackTomorrow": "Quay lại vào ngày mai",
+      "sameWorseAck": "Cảm ơn bạn đã nói ra. Lần này chưa thay đổi được gì cũng không sao. Những ngày khác nhau cần những điều khác nhau, nên mình hãy thử cách khác."
     },
     "noticedLabels": {
       "overall": "Nhìn chung",
@@ -1005,7 +1011,10 @@
       "seeSection": "Xem tổng kết tháng của bạn",
       "notEnoughData": "Chưa đủ lượt điểm danh trong tháng trước để tổng hợp đánh giá — hãy quay lại khi bạn đã ghi thêm vài lần.",
       "daysWithEntry": "Số ngày bạn check-in",
-      "ofDays": "{{count}}/{{total}}"
+      "ofDays": "{{count}}/{{total}}",
+      "scoreInfoShort": "Trên thang 100, từ điểm tâm trạng, giấc ngủ, năng lượng và căng thẳng của bạn.",
+      "goodDays": "Ngày tốt (tâm trạng từ 7 trở lên)",
+      "hardDays": "Ngày khó (tâm trạng từ 4 trở xuống)"
     },
     "weeklyFeedback": {
       "thanks": "Cảm ơn bạn — điều đó giúp chúng tôi cải thiện Theralink.",
@@ -1572,7 +1581,10 @@
         "title": "Cài đặt",
         "body": "Thời gian rảnh, chi tiết tài khoản, và cách bảng điều khiển của bạn hoạt động.",
         "actionLabel": "Mở cài đặt"
-      }
+      },
+      "clientContinuity": "Mở một khách hàng để xem mẫu tiếp nhận, check-in và bài viết họ đã chia sẻ. Chuẩn bị buổi trị liệu, giữ ghi chú riêng và gửi bài tập về nhà phù hợp từ không gian làm việc của họ. Chỉ có thông tin đã được đồng ý chia sẻ.",
+      "billingHubTitle": "Thanh toán & superbill",
+      "billingHubBody": "Liên kết Stripe để nhận thanh toán bằng thẻ cho buổi trị liệu, thêm thông tin chứng nhận cho biên lai và xem trước hoặc tải superbill. Khách hàng tìm biên lai buổi của mình trong Chuyên gia trị liệu của tôi. Superbill không phải yêu cầu bảo hiểm hay lời hứa hoàn tiền."
     }
   },
   "focusGoal": {
@@ -1655,7 +1667,8 @@
       "customDurationBlurb": "Tự chọn số ngày của bạn",
       "customDurationHelp": "Từ 7 đến 365 ngày",
       "writeYourOwnOutcome": "Tự viết của bạn",
-      "customOutcomePlaceholder": "\"Tốt hơn\" thực sự trông như thế nào đối với bạn?"
+      "customOutcomePlaceholder": "\"Tốt hơn\" thực sự trông như thế nào đối với bạn?",
+      "unsavedWhat": "mục tiêu bạn đã bắt đầu"
     },
     "active": {
       "title": "Trọng tâm của bạn",
@@ -1849,7 +1862,9 @@
     "savedDescription": "Suy ngẫm của bạn đã có trong lịch sử.",
     "couldNotSaveTitle": "Không thể lưu",
     "couldNotSaveDescription": "Vui lòng thử lại.",
-    "defaultTitle": "Một suy ngẫm"
+    "defaultTitle": "Một suy ngẫm",
+    "unsavedWhat": "bài suy ngẫm này",
+    "pageTitle": "Suy ngẫm"
   },
   "memoryPage": {
     "heading": "<1>Bộ nhớ</1> của bạn",
@@ -2290,7 +2305,8 @@
         "title": "Ghi lại điều đã giúp ích",
         "body": "Chỉ một dòng để bạn có thể xem lại sau này"
       }
-    }
+    },
+    "badge": "Check-in nhanh · 30 giây"
   },
   "savedWorkCard": {
     "title": "Công việc đã lưu của bạn",
@@ -2300,7 +2316,9 @@
     "removeAriaLabel": "Xóa {{label}} khỏi công việc đã lưu",
     "removeTitle": "Xóa khỏi công việc đã lưu",
     "seeAll": "Xem tất cả",
-    "mostRecent": "Gần đây nhất: {{label}}"
+    "mostRecent": "Gần đây nhất: {{label}}",
+    "pickUp": "Tiếp tục từ chỗ đang dở",
+    "more": "Xem tất cả"
   },
   "savedWorkPage": {
     "backToDashboard": "Quay lại bảng điều khiển",
@@ -2321,7 +2339,15 @@
       "writing": "Viết"
     },
     "back": "Quay lại",
-    "continue": "Tiếp tục"
+    "continue": "Tiếp tục",
+    "started": "Bắt đầu {{when}}",
+    "markDone": "Đánh dấu đã xong",
+    "removeShort": "Xóa",
+    "headingPlain": "Những gì đã lưu",
+    "subtitlePlain": "Tiếp tục từ chỗ bạn đang dở.",
+    "emptyPlain": "Không có gì đang dở. Bất cứ điều gì bạn bắt đầu rồi để đó sẽ chờ ở đây.",
+    "browseToolkit": "Xem Bộ công cụ",
+    "seeFinished": "Xem việc đã xong trong Lịch sử"
   },
   "sectionHeader": {
     "showLess": "Thu gọn",
@@ -2420,7 +2446,9 @@
       "better": "Cảm thấy tốt hơn sau đó",
       "same": "Cảm thấy gần như vẫn vậy",
       "worse": "Cảm thấy tệ hơn"
-    }
+    },
+    "moodValue": "Tâm trạng {{value}}/10",
+    "stressValue": "Căng thẳng {{value}}/10"
   },
   "journalCard": {
     "guidedJournal": "NHẬT KÝ CÓ HƯỚNG DẪN",
@@ -2428,7 +2456,8 @@
     "journal": "NHẬT KÝ",
     "untitledEntry": "Bài viết chưa đặt tên",
     "wordCount_one": "{{count}} từ",
-    "wordCount_other": "{{count}} từ"
+    "wordCount_other": "{{count}} từ",
+    "unsentLetter": "Thư không gửi · không bao giờ gửi đi"
   },
   "entryDetailDialog": {
     "logged": "Đã ghi lại",
@@ -2539,7 +2568,11 @@
     "minutes": "{{count}} phút",
     "markDone": "Đánh dấu hoàn thành {{title}}",
     "completedLabel": "{{title}}: xong",
-    "forArea": "Dành cho {{area}}"
+    "forArea": "Dành cho {{area}}",
+    "subtitleCount": "{{count}} bước ngắn, tổng khoảng {{minutes}} phút.",
+    "subtitleCountOnly": "{{count}} bước ngắn cho hôm nay.",
+    "for": "Dành cho:",
+    "emptyPlain": "Các bước hôm nay của bạn đang được tạo."
   },
   "activityPage": {
     "title": "Hoạt động & Chuỗi ngày",
@@ -2662,7 +2695,9 @@
       "title": "Tâm trạng theo thời gian",
       "notEnoughData": "Chưa đủ lượt ghi tâm trạng để hiển thị xu hướng.",
       "tooltip": "Tâm trạng: {{score}}/10",
-      "sessionDay": "Những ngày được đánh dấu có buổi trị liệu"
+      "sessionDay": "Những ngày được đánh dấu có buổi trị liệu",
+      "dotLegend": "Một ngày bạn đã check-in",
+      "avgLegend": "Mức trung bình của bạn ({{avg}})"
     },
     "streak": {
       "none": "Hãy check-in hôm nay để bắt đầu chuỗi ngày.",
@@ -2694,8 +2729,10 @@
     "dismissCancel": "Hủy",
     "dismissConfirmAction": "Không liên quan",
     "redesign": {
-      "title": "Tiến trình"
-    }
+      "title": "Tiến trình",
+      "subtitlePlain": "Bạn đã thế nào, qua các lượt check-in của bạn."
+    },
+    "showMore": "Hiện thêm {{count}}"
   },
   "historyPage": {
     "eyebrow": "Lịch sử",
@@ -2725,7 +2762,9 @@
       "seeAll": "Xem tất cả"
     },
     "subtitleV2": "Mọi điều bạn đã viết, ở một nơi.",
-    "tryAgain": "Thử lại"
+    "tryAgain": "Thử lại",
+    "loadMoreFailed": "Không tải thêm được mục",
+    "loadError": "Không tải được lịch sử của bạn. Hãy kiểm tra kết nối và thử lại."
   },
   "insightReflectionPage": {
     "defaultTitle": "Một suy ngẫm",
@@ -2788,7 +2827,8 @@
       "therapist": "Chuyên gia trị liệu của bạn sẽ thấy điều này trong bản tóm tắt hàng tuần của bạn.",
       "viewTimeline": "Xem Lịch sử của bạn",
       "continueHome": "Tiếp tục về trang chính"
-    }
+    },
+    "unsavedWhat": "câu trả lời của bạn cho các câu hỏi này"
   },
   "eveningRitualPage": {
     "steps": {
@@ -2826,7 +2866,9 @@
     "doneTitle": "Vậy là đủ cho tối nay rồi.",
     "doneBody": "Bạn đã khép lại ngày. Hãy ngủ khi bạn có thể.",
     "backToDashboard": "Quay lại trang chính",
-    "seeInHistory": "Xem trong lịch sử của bạn"
+    "seeInHistory": "Xem trong lịch sử của bạn",
+    "stepProgress": "Bước {{current}}/{{total}}",
+    "unsavedWhat": "câu trả lời của bạn cho các câu hỏi tối nay"
   },
   "focusAreasPage": {
     "back": "Quay lại",
@@ -2850,7 +2892,19 @@
     "myDayPlaceholder": "ví dụ: Dậy lúc 7 giờ, đi làm từ 8 đến 9 giờ, làm việc đến 5 giờ, tập gym vào thứ Ba, cho trẻ đi ngủ trước 8 giờ, ngủ khoảng 11 giờ",
     "notRightNow": "Tôi thà không nói lúc này",
     "savedShort": "Đã lưu",
-    "continue": "Tiếp tục"
+    "continue": "Tiếp tục",
+    "detailsTitle": "Kể thêm một chút cho chúng tôi",
+    "titlePlain": "Bạn muốn được giúp về điều gì?",
+    "detailsSubtitlePlain": "Không bắt buộc. Điều này giúp các bước hằng ngày hợp với cuộc sống của bạn.",
+    "subtitlePlain": "Chọn bao nhiêu mục phù hợp cũng được. Bạn có thể thay đổi bất cứ lúc nào.",
+    "areasLabel": "Lĩnh vực",
+    "chosenCount": "Đã chọn {{count}}",
+    "contextTitle": "Thêm một chút, nếu bạn muốn",
+    "contextSubtitle": "Không bắt buộc. Một dòng về điều đang xảy ra giúp Trọng tâm hôm nay đưa ra các bước hợp với bạn.",
+    "contextPlaceholder": "Lúc này điều gì đang xảy ra với chuyện này?",
+    "noneChosen": "Trước hết hãy chọn ít nhất một lĩnh vực.",
+    "chooseOne": "Chọn ít nhất một",
+    "showMySteps": "Lưu và xem các bước của tôi"
   },
   "dashboardPage": {
     "spiraling": "Đang trong vòng xoáy?",
@@ -3098,7 +3152,8 @@
       "partner": "người bạn đời của bạn",
       "mentioned": "{{label}} đã xuất hiện trong {{count}} lần kiểm tra.",
       "better": "Trong {{count}} lần kiểm tra có đề cập đến {{label}}, tâm trạng của bạn tốt hơn bình thường.",
-      "harder": "Trong {{count}} lần kiểm tra có đề cập đến {{label}}, tâm trạng của bạn kém hơn bình thường."
+      "harder": "Trong {{count}} lần kiểm tra có đề cập đến {{label}}, tâm trạng của bạn kém hơn bình thường.",
+      "helpsOn": "Đã giúp ích {{count}} lần vào những ngày bạn nhắc đến {{label}}."
     },
     "carrying": {
       "sentenceCount": "{{count}} lượt điểm danh đã ghi cho \"{{label}}\" trong giai đoạn này.",
@@ -3590,7 +3645,8 @@
     "age": {
       "question": "Bạn bao nhiêu tuổi?",
       "shortHint": "Giúp {{name}} điều chỉnh buổi trị liệu cho bạn.",
-      "short": "Tuổi"
+      "short": "Tuổi",
+      "label": "Tuổi của bạn"
     },
     "heading": "Mẫu tiếp nhận của bạn",
     "edit": "Sửa",
@@ -3602,7 +3658,26 @@
     "skip": "Bỏ qua",
     "reviewTitle": "Kiểm tra và gửi",
     "skipped": "Đã bỏ qua",
-    "consentShort": "Tôi đồng ý trị liệu với {{name}} qua Theralink, và chia sẻ các câu trả lời này với họ."
+    "consentShort": "Tôi đồng ý trị liệu với {{name}} qua Theralink, và chia sẻ các câu trả lời này với họ.",
+    "presentingRequired": "Vui lòng mô tả trước điều đưa bạn đến trị liệu.",
+    "ageInvalid": "Vui lòng nhập tuổi bằng số.",
+    "country": {
+      "label": "Quốc gia (không bắt buộc)",
+      "placeholder": "Ví dụ: Vương quốc Anh"
+    },
+    "pronouns": {
+      "label": "Đại từ nhân xưng (không bắt buộc)",
+      "placeholder": "Ví dụ: cô ấy"
+    },
+    "availability": {
+      "label": "Bạn thường rảnh lúc nào? (không bắt buộc)",
+      "placeholder": "Ví dụ: tối các ngày trong tuần, sáng thứ Bảy"
+    },
+    "supportPreference": {
+      "label": "Kiểu hỗ trợ nào sẽ phù hợp với bạn? (không bắt buộc)",
+      "placeholder": "Ví dụ: người đưa cho tôi những việc thiết thực để thử, hoặc người chủ yếu lắng nghe."
+    },
+    "unsavedWhat": "các câu trả lời bạn đã đổi trong mẫu này"
   },
   "intakeFormCard": {
     "title": "Giúp nhà trị liệu hiểu bạn hơn",
@@ -3666,7 +3741,17 @@
   "rail": {
     "quoteSteady": "Những bước nhỏ, đều đặn đều có ý nghĩa. Hãy quay lại bất cứ khi nào bạn cần.",
     "last7": "7 ngày qua",
-    "thisWeek": "Tuần này"
+    "thisWeek": "Tuần này",
+    "steadiness": "Độ vững vàng",
+    "steadinessNote": "Tính từ {{count}} ngày bạn đã check-in.",
+    "steadinessEmpty": "Check-in vào hai ngày khác nhau, đường biểu thị độ vững vàng của bạn sẽ bắt đầu hiện ở đây.",
+    "toolkit": "Bài tập trong Bộ công cụ",
+    "conversations": "Trò chuyện hỗ trợ",
+    "library": "Tài liệu Thư viện",
+    "smallSteps": "Những bước nhỏ cộng lại.",
+    "weekCount": "Đến nay có {{count}} ngày check-in",
+    "checkedIn": "đã check-in",
+    "notCheckedIn": "không check-in"
   },
   "lookBack": {
     "month": "Tháng của bạn nhìn lại",
@@ -3753,7 +3838,19 @@
   "connectSharing": {
     "rows": {
       "optional": "Không bắt buộc",
-      "historyTitle": "Chia sẻ cả các bài cũ"
+      "historyTitle": "Chia sẻ cả các bài cũ",
+      "askTitle": "Chưa có gì được chia sẻ",
+      "askBody": "Sau khi bạn chấp nhận, chúng tôi hỏi bạn muốn chia sẻ gì",
+      "safetyTitle": "Cảnh báo an toàn",
+      "safetyBody": "Nếu điều bạn viết cho thấy bạn có thể đang gặp nguy hiểm, chuyên gia trị liệu của bạn có thể được thông báo",
+      "stopTitle": "Dừng bất cứ lúc nào",
+      "stopBody": "Ngắt kết nối là việc chia sẻ kết thúc ngay",
+      "seesTitle": "Họ thấy hoạt động của bạn",
+      "seesBody": "Check-in, bài viết và bài thực hành",
+      "privateTitle": "Bạn chọn điều gì là riêng tư",
+      "privateBody": "Tắt những mục đó trong Quyền riêng tư. Trò chuyện với Thera luôn riêng tư.",
+      "heading": "Nếu bạn chấp nhận",
+      "historyBody": "Các bài trước tháng 12 năm 2026. Có thể đổi sau trong Chuyên gia trị liệu của tôi."
     },
     "askSees": "Ban đầu không có gì. Khi đã kết nối, chúng tôi sẽ hỏi bạn muốn chia sẻ gì.",
     "askNever": "Điểm tâm trạng và các cuộc trò chuyện với Thera không bao giờ được hiển thị. Nếu điều bạn viết cho thấy bạn có thể đang gặp nguy hiểm, chuyên gia trị liệu của bạn có thể nhận được cảnh báo an toàn.",
@@ -3777,7 +3874,15 @@
     "allSteps": "Xem tất cả các bước",
     "homework": "Bài tập về nhà",
     "seeAllMoments": "Xem tất cả Khoảnh khắc",
-    "momentsBody": "Các bước hướng dẫn ngắn cho lúc khó khăn. Chọn mục gần nhất."
+    "momentsBody": "Các bước hướng dẫn ngắn cho lúc khó khăn. Chọn mục gần nhất.",
+    "allDoneTitle": "Hôm nay bạn đã xong hết rồi",
+    "restingBody": "Nghỉ ngơi cũng là một phần của quá trình. Sáng mai sẽ có sẵn các bước mới cho bạn.",
+    "comeBackTomorrow": "Hôm nay đã hoàn tất. Ngày mai quay lại để nhận các bước tiếp theo.",
+    "welcomeBack": "Chào mừng bạn trở lại. Ở đây không có chuỗi ngày nào phải giữ, chỉ một bước nhỏ khi bạn sẵn sàng.",
+    "resetBody": "Dựa trên lượt check-in của bạn. Hãy dành một hai phút cho mình ngay lúc này.",
+    "allDoneTag": "Xong hết",
+    "chooseFocusAreas": "Chọn lĩnh vực trọng tâm của bạn",
+    "seeCompleted": "Xem các bước đã hoàn thành"
   },
   "momentsAll": {
     "title": "Khoảnh khắc",
@@ -3785,7 +3890,9 @@
     "back": "Trang chủ",
     "subtitle": "Trợ giúp hướng dẫn ngắn cho những lúc khó khăn thường gặp. Bạn không đơn độc trong bất kỳ lúc nào.",
     "captureTitle": "Ghi lại một khoảnh khắc",
-    "captureBody": "Lưu một cảm xúc, một suy nghĩ hoặc một thành công."
+    "captureBody": "Lưu một cảm xúc, một suy nghĩ hoặc một thành công.",
+    "subtitlePlain": "Trợ giúp cho ngay lúc này. Chọn mục phù hợp.",
+    "urgent": "Cần giúp khẩn cấp?"
   },
   "welcomeFirstStep": {
     "dismiss": "Đóng",

@@ -52,7 +52,10 @@
     "yourResponses": "Jawapan Anda",
     "notAvailable": "T/B",
     "disclaimerLabel": "Penafian:",
-    "disclaimerText": "Alat saringan ini bukan instrumen diagnostik. Keputusan hendaklah dibincangkan dengan penyedia penjagaan kesihatan yang bertauliah untuk penilaian dan cadangan rawatan yang sewajarnya."
+    "disclaimerText": "Alat saringan ini bukan instrumen diagnostik. Keputusan hendaklah dibincangkan dengan penyedia penjagaan kesihatan yang bertauliah untuk penilaian dan cadangan rawatan yang sewajarnya.",
+    "selfHarmTitle": "Anda memberitahu kami bahawa anda pernah terfikir untuk mencederakan diri",
+    "selfHarmBody": "Terima kasih kerana berterus terang. Anda berhak mendapat sokongan untuk perkara ini, walau apa pun skor anda. Sila bercakap dengan seseorang hari ini. Jika anda mungkin bertindak mengikut fikiran ini, hubungi perkhidmatan kecemasan sekarang.",
+    "selfHarmPlan": "Buka bantuan krisis dan pelan mengatasi krisis saya"
   },
   "reminder": {
     "title": "Peringatan Penilaian",
@@ -134,7 +137,11 @@
       "who5": "Indeks Kesejahteraan WHO. Kesejahteraan psikologi yang positif",
       "dass21": "DASS-21. Tiga subskala yang disahkan dalam satu penilaian menyeluruh"
     },
-    "back": "Kembali"
+    "back": "Kembali",
+    "titlePlain": "Pemeriksaan",
+    "introPlain2": "Beberapa soalan untuk melihat keadaan anda.",
+    "pastResults": "Keputusan lalu",
+    "lastResult": "Terakhir: {{result}}"
   },
   "clinicalInfo": {
     "phq9": {

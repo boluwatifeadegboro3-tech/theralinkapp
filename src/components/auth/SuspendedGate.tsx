@@ -1,5 +1,6 @@
 import { ShieldOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { dateLanguage } from '@/lib/dateFormat';
 
 /**
  * Full-screen lock shown whenever the signed-in account is banned or
@@ -34,7 +35,7 @@ export function SuspendedGate({
           </h1>
           {!isBanned && suspendedUntil && (
             <p className="text-sm text-muted-foreground">
-              You'll be able to sign back in after {new Date(suspendedUntil).toLocaleString()}.
+              You'll be able to sign back in after {new Date(suspendedUntil).toLocaleString(dateLanguage())}.
             </p>
           )}
           {reason && (

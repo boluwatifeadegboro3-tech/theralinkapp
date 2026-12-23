@@ -255,7 +255,8 @@
       "openWorkspace": "Відкрити повний робочий простір",
       "workspaceHint": "Анкета, нотатки, чек-іни та платежі в робочому просторі."
     },
-    "flagsMissing": "Не вдалося завантажити позначки безпеки. Не вважайте, що все гаразд."
+    "flagsMissing": "Не вдалося завантажити позначки безпеки. Не вважайте, що все гаразд.",
+    "detailsMissing": "Частина інформації про цього клієнта не завантажилася, можливо, і позначки безпеки. Не вважайте, що на цій сторінці все гаразд."
   },
   "invite": {
     "title": "Запросити клієнта",
@@ -352,7 +353,9 @@
     "linkOptionalLabel": "Додати веб-посилання (необов'язково)",
     "linkInvalid": "Введіть повну веб-адресу, як-от https://example.com",
     "dueReminderHint": "Якщо є термін, клієнт отримає одне нагадування напередодні.",
-    "preview": "Попередній перегляд"
+    "preview": "Попередній перегляд",
+    "sentToNames": "Надіслано: {{names}}",
+    "sentWhere": "Це видно в розділі «План допомоги» клієнта."
   },
   "sessionNotes": {
     "title": "Нотатки сесії",
@@ -452,7 +455,11 @@
     "saveNote": "Зберегти нотатку",
     "pastLead": "Минулі",
     "pastTail": "нотатки",
-    "practiceHeading": "Практика для клієнта"
+    "practiceHeading": "Практика для клієнта",
+    "noteCount_few": "{{count}} нотатки",
+    "noteCount_many": "{{count}} нотаток",
+    "itemsCount_few": "{{count}} додано",
+    "itemsCount_many": "{{count}} додано"
   },
   "sessionPrep": {
     "title": "AI-підготовка до сесії",
@@ -934,7 +941,9 @@
     "openFor_one": "Діє ще {{count}} день",
     "openFor_other": "Діє ще {{count}} днів",
     "reviewInvitation": "Переглянути запрошення",
-    "privacyNote": "Нічим не ділимося, доки ви не приймете запрошення. Давніші записи лишаються приватними."
+    "privacyNote": "Нічим не ділимося, доки ви не приймете запрошення. Давніші записи лишаються приватними.",
+    "openFor_few": "Діє ще {{count}} дні",
+    "openFor_many": "Діє ще {{count}} днів"
   },
   "invitationPage": {
     "pageTitle": "Запрошення терапевта · Theralink",
@@ -1155,7 +1164,9 @@
     "protectiveFactors": "Захисні фактори",
     "basedOn": "На основі {{count}} поширених чек-інів за останні {{range}} днів.",
     "basedOn_one": "На основі {{count}} поширеного чек-іну за останні {{range}} днів.",
-    "basedOn_other": "На основі {{count}} поширених чек-інів за останні {{range}} днів."
+    "basedOn_other": "На основі {{count}} поширених чек-інів за останні {{range}} днів.",
+    "basedOn_few": "На основі {{count}} наданих чек-інів за останні {{range}} днів.",
+    "basedOn_many": "На основі {{count}} наданих чек-інів за останні {{range}} днів."
   },
   "clientPatternDetection": {
     "title": "Виявлені патерни",
@@ -1348,7 +1359,9 @@
     "nothingToday": "На сьогодні нічого не заброньовано",
     "bookFor": "Для кого сесія?",
     "bookForBody": "Оберіть клієнта, а потім дату й час.",
-    "bookNoClients": "Щоб забронювати сесію, у вашому списку має бути клієнт."
+    "bookNoClients": "Щоб забронювати сесію, у вашому списку має бути клієнт.",
+    "newRequests_few": "{{count}} нові запити чекають на вас",
+    "newRequests_many": "{{count}} нових запитів чекають на вас"
   },
   "console": {
     "welcomeBack": "З поверненням",
@@ -1410,7 +1423,8 @@
     "previewAsClient": {
       "title": "Переглянути як клієнт",
       "description": "Побачте свій профіль саме так, як його бачать клієнти."
-    }
+    },
+    "detailsMissing": "Частина інформації про клієнтів не завантажилася, можливо, і позначки безпеки. Не вважайте, що на цій сторінці все гаразд."
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "Клієнт",
@@ -1607,7 +1621,9 @@
     "wantsToWork": "Хоче працювати з вами",
     "statusWaiting": "Очікування",
     "lookingFor": "Шукає допомогу з",
-    "readIntake": "Прочитати анкету"
+    "readIntake": "Прочитати анкету",
+    "timesProposed_few": "{{count}} запропоновані часи",
+    "timesProposed_many": "{{count}} запропонованих часів"
   },
   "sessionSnapshotStrip": {
     "avgMood": "Сер. настрій",
@@ -1716,7 +1732,9 @@
     "noReviews": "Поки що немає відгуків.",
     "review_one": "({{count}} відгук)",
     "review_other": "({{count}} відгуків)",
-    "anonymous": "Анонімно"
+    "anonymous": "Анонімно",
+    "review_few": "({{count}} відгуки)",
+    "review_many": "({{count}} відгуків)"
   },
   "therapistDiscoveryPanel": {
     "searchPlaceholder": "Пошук за іменем або потребою",
@@ -1824,7 +1842,7 @@
     "filing": "Збереження…",
     "applyAsNote": "Зберегти як нотатку",
     "dismissAria": "Відхилити інсайт",
-    "saved": "Збережене",
+    "saved": "Збережено",
     "retry": "Спробувати ще раз",
     "open": "Відкрита",
     "sectionWell": "Усе йде добре",
@@ -1910,7 +1928,10 @@
     "emptyTitle": "Нічого нового",
     "emptyDesc": "Тут з'являтимуться сигнали клієнтів та оновлення платформи.",
     "markRead": "Позначити прочитаним",
-    "dismiss": "Приховати"
+    "dismiss": "Приховати",
+    "newCount": "Нові: {{count}}",
+    "caughtUpShort": "Усе переглянуто",
+    "settings": "Налаштування"
   },
   "therapistProfileView": {
     "title": "Професійний профіль",
@@ -2102,7 +2123,11 @@
     "billingSummary_one": "{{count}} активний клієнт · плани, рахунки та superbill",
     "billingSummary_other": "Активних клієнтів: {{count}} · плани, рахунки та superbill",
     "yearsShort_one": "{{count}} рік",
-    "yearsShort_other": "{{count}} років"
+    "yearsShort_other": "{{count}} років",
+    "billingSummary_few": "{{count}} активні клієнти · плани, рахунки та superbill",
+    "billingSummary_many": "{{count}} активних клієнтів · плани, рахунки та superbill",
+    "yearsShort_few": "{{count}} роки",
+    "yearsShort_many": "{{count}} років"
   },
   "therapistRequestsView": {
     "title": "Запити",
@@ -2610,7 +2635,8 @@
     "awardsLabel": "Нагороди",
     "publicationsLabel": "Публікації",
     "feeRangeLabel": "Діапазон вартості",
-    "memoryLinkTitle": "Що пам'ятає Thera"
+    "memoryLinkTitle": "Що пам'ятає Thera",
+    "memoryLinkDescription": "Переглядайте те, що Thera пам'ятає про вас, і керуйте цим."
   },
   "onboarding": {
     "meta": {
@@ -2726,7 +2752,14 @@
       "feePlaceholder": "напр. 60",
       "slidingScaleLabel": "Доступна гнучка оплата",
       "availabilityLabel": "Типова доступність *",
-      "acceptingClientsLabel": "Наразі приймаю нових клієнтів"
+      "acceptingClientsLabel": "Наразі приймаю нових клієнтів",
+      "lead": "Підключення дає терапевту змогу бачити, як минає час між сесіями, і надсилати вам вправи для практики. Ви обираєте, що він бачить.",
+      "chooseHow": "Як ви хочете підключитися?",
+      "inviteAfterSetup": "Поки нічого не надсилається. Коли налаштування буде завершено, ми покажемо, що саме зможе бачити ваш терапевт, і запрошення піде лише з вашої згоди.",
+      "skipNote": "Ще не готові? Залиште порожнім і продовжуйте. Підключитися можна згодом у розділі «Мій терапевт».",
+      "howIWorkLabel": "Якою є терапія з вами",
+      "howIWorkHintRequired": "Як проходять сесії з вами та над чим ви працюєте разом.",
+      "howIWorkPlaceholder": "Наприклад: ми разом розплутаємо думки, що повторюються, і відпрацюємо один невеликий інструмент для використання між сесіями."
     },
     "milestones": [
       {
@@ -3414,7 +3447,9 @@
     "therapist": "Терапевт",
     "video": "Відео",
     "inPerson": "Особисто",
-    "both": "Відео або особисто"
+    "both": "Відео або особисто",
+    "years_few": "{{count}} роки",
+    "years_many": "{{count}} років"
   },
   "practiceSuggestions": {
     "done": "Виконано",
@@ -3548,7 +3583,11 @@
     "lines_one": "{{count}} рядок",
     "lines_other": "{{count}} рядків",
     "basedOn": "На основі",
-    "footer": "Написано за допомогою ШІ лише з того, чим поділився ваш клієнт, і того, що записали ви. Жодних оцінок і жодних діагнозів."
+    "footer": "Написано за допомогою ШІ лише з того, чим поділився ваш клієнт, і того, що записали ви. Жодних оцінок і жодних діагнозів.",
+    "thingsToPickUp_few": "{{count}} теми, до яких повернутися",
+    "thingsToPickUp_many": "{{count}} тем, до яких повернутися",
+    "lines_few": "{{count}} рядки",
+    "lines_many": "{{count}} рядків"
   },
   "replyDraft": {
     "title": "Пропонована відповідь",

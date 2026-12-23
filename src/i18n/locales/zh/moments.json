@@ -718,7 +718,8 @@
     "alsoPlaceholder": "还有别的…",
     "ratherAnother": "想先从另一件开始？",
     "writeItOut": "改为写出来",
-    "offloadStepName": "此刻什么最让你放不下？"
+    "offloadStepName": "此刻什么最让你放不下？",
+    "notSaved": "没能保存，不过你可以继续。"
   },
   "spiralling": {
     "heading": "让我们一起慢慢来",
@@ -947,7 +948,8 @@
     "continue": "继续",
     "youDid": "你做到了：",
     "ratherTalk": "想聊一聊吗？",
-    "paused2": "已暂停"
+    "paused2": "已暂停",
+    "whoSees": "如果你有治疗师，只有在你选择分享自己写的内容时，对方才能看到。"
   },
   "racing_heart": {
     "headingPlain": "心跳有点快。",

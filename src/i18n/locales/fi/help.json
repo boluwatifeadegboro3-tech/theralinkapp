@@ -18,7 +18,10 @@
     "worksInEU": "Toimii EU:ssa ja monissa muissa maissa",
     "policeFireMedical": "Poliisi, palokunta, ensihoito",
     "emergencyServices": "Hätäpalvelut",
-    "tapToCall": "Napauta numeroa soittaaksesi. Jos et ole varma, mitä käyttää, kokeile numeroa 112 (toimii monissa maissa)."
+    "tapToCall": "Napauta numeroa soittaaksesi. Jos et ole varma, mitä käyttää, kokeile numeroa 112 (toimii monissa maissa).",
+    "callNumber": "Soita {{number}}",
+    "inCountry": "Hätäpalvelut, {{country}}",
+    "elsewhere": "Oletko juuri nyt muualla?"
   },
   "crisis": {
     "title": "Kriisituki",
@@ -26,7 +29,8 @@
     "hotlines": "Kriisipuhelimet",
     "text": "Tekstitukipalvelu",
     "chat": "Verkkochat",
-    "emergencyNotice": "Jos tunnet olosi turvattomaksi, harkitset itsensä vahingoittamista tai voisit vahingoittaa muita, ota välittömästi yhteyttä paikalliseen hätänumeroon. Theralink ei voi tarjota hätäpalveluita."
+    "emergencyNotice": "Jos tunnet olosi turvattomaksi, harkitset itsensä vahingoittamista tai voisit vahingoittaa muita, ota välittömästi yhteyttä paikalliseen hätänumeroon. Theralink ei voi tarjota hätäpalveluita.",
+    "emergencyNoticeShort": "Vaarassa juuri nyt? Soita paikalliseen hätänumeroon."
   },
   "grounding": {
     "title": "Maadoitustekniikat",
@@ -57,7 +61,9 @@
     "searchTip": "Hae \"[maasi] kriisipuhelin\" tai \"mielenterveyden auttava puhelin\"",
     "hospitalTip": "Ota yhteyttä paikallisiin sairaaloihin tai terveyspalveluihin kiireellistä mielenterveystukea varten",
     "generalEmergencyTip": "Monissa maissa yleiset hätäpalvelut (kuten 911, 999 tai 112) voivat auttaa",
-    "findHelpline": "Löydä auttava puhelin (findahelpline.com)"
+    "findHelpline": "Löydä auttava puhelin (findahelpline.com)",
+    "helplinesNearYou": "Auttavat puhelimet lähelläsi",
+    "callTitle": "Soita: {{title}}, {{phone}}"
   },
   "calm": {
     "title": "Rauhoitu nyt",

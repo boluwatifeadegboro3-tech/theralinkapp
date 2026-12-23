@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Guidede forløb",
+    "title": "Mit program",
     "backToDashboard": "Dashboard"
   },
   "libraryPage": {
@@ -37,7 +37,9 @@
       "identity-and-meaning": "Identitet og mening",
       "parenting": "Forældreskab",
       "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating"
+      "body-image-and-eating": "Body image and eating",
+      "neurodivergence": "Neurodivergens",
+      "addiction-and-recovery": "Afhængighed og bedring"
     },
     "themes": {
       "more": "Mere"
@@ -46,7 +48,26 @@
     "start": "Start",
     "startHere": "Start her",
     "tryAgain": "Prøv igen",
-    "saved": "Gemt"
+    "saved": "Gemt",
+    "pickedTitle": "Valgt til dig",
+    "pickedChose": "Du valgte {{label}}",
+    "pickedSignup": "Fra din tilmelding",
+    "pickedMoments": "Fra dine Øjeblikke",
+    "pickedReads": "Læsestof valgt til dig",
+    "pickedWrote": "Du skrev om {{label}} i denne uge",
+    "save": "Gem",
+    "minRead": "{{count}} min. læsning",
+    "inShort": "Kort sagt",
+    "lastReviewed": "Senest gennemgået",
+    "tryThisNow": "Prøv det nu",
+    "couldNotLoad": "Teksten kunne ikke indlæses. Tjek din forbindelse, og prøv igen.",
+    "relatedReads": "Relateret læsning",
+    "subtitlePlain": "Korte tekster og kurser.",
+    "firstWeekKicker": "7 dage · Valgfrit",
+    "weekCourseTitle": "En uge til at komme videre",
+    "weekCourseDescription": "Ét spørgsmål og ét praktisk skridt om dagen i syv dage. Gå i dit eget tempo.",
+    "searching": "Søger…",
+    "startHereReads": "Læsning til at starte med"
   },
   "list": {
     "recommended": "Anbefalet til dig",
@@ -58,7 +79,28 @@
     "organisation": "Organisation",
     "privacySafety": "Privatliv og sikkerhed",
     "helpGroup": "Hjælp",
-    "therapist": "Terapeut"
+    "therapist": "Terapeut",
+    "help": "Hjælp og support",
+    "dark": "Mørk",
+    "system": "Automatisk",
+    "light": "Lys",
+    "large": "Stor",
+    "small": "Lille",
+    "normal": "Normal",
+    "appearance": "Udseende og tekststørrelse",
+    "tone": "Hvordan Thera taler",
+    "suggestions": "Personlige forslag",
+    "privacy": "Privatliv og data",
+    "location": "Placering og tidszone",
+    "delete": "Slet konto",
+    "subtitle": "Få Theralink til at arbejde på din måde.",
+    "yourApp": "Din app",
+    "appearanceShort": "Udseende",
+    "textSize": "Tekststørrelse",
+    "yourCare": "Din støtte",
+    "therapistValue": "Forbind eller invitér",
+    "organisationValue": "Tilmeld dig med en kode",
+    "feedback": "Send feedback"
   },
   "module": {
     "complete": "Afslut modul",
@@ -153,7 +195,9 @@
     "hold": "Hold...",
     "breatheOut": "Ånd ud...",
     "noPressure": "Intet pres. Luk når som helst.",
-    "finish": "Afslut"
+    "finish": "Afslut",
+    "stepOf": "Trin {{current}} af {{total}}",
+    "nextStep": "Næste trin"
   },
   "lessonCard": {
     "audioIssueTitle": "Problem med lydafspilning",
@@ -166,7 +210,8 @@
     "ariaPlayAudio": "Afspil lyd for denne lektion",
     "exerciseLabel": "Øvelse",
     "purposeLabel": "Formål: {{purpose}}",
-    "instructionsLabel": "Vejledning"
+    "instructionsLabel": "Vejledning",
+    "optionalPractice": "Valgfri øvelse"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -194,7 +239,8 @@
     "listen": "Lyt",
     "ttsWhyThisHappens": "Hvorfor dette sker.",
     "ttsWhatToDo": "Hvad du kan gøre.",
-    "ttsLowEnergyPrefix": "Hvis i dag føles tungt, tæller dette stadig: {{option}}"
+    "ttsLowEnergyPrefix": "Hvis i dag føles tungt, tæller dette stadig: {{option}}",
+    "references": "Referencer og videre læsning"
   },
   "moduleFeedback": {
     "question": "Hjalp dette i dag?",
@@ -209,7 +255,9 @@
     "trackLessonProgress": "{{trackName}} · Lektion {{current}} af {{total}}",
     "practiceWithGuidance": "Øv med vejledning (2 min)",
     "completed": "Afsluttet",
-    "markAsComplete": "Markér som afsluttet"
+    "markAsComplete": "Markér som afsluttet",
+    "completeAndContinue": "Gennemfør modulet, og fortsæt",
+    "finishLessonsFirst": "Læs alle lektioner for at afslutte modulet."
   },
   "outcomeStatement": {
     "position": {
@@ -236,7 +284,7 @@
     "startNext": "Start: {{trackName}}",
     "recommendedNextStep": "Anbefalet næste skridt",
     "joinCircle": "Deltag i {{circleName}}",
-    "circleLabel": "Circle {{label}}",
+    "circleLabel": "Cirklen {{label}}",
     "circleTime": "{{day}} kl. {{time}}",
     "spotsAvailable_one": "{{count}} plads tilgængelig",
     "spotsAvailable_other": "{{count}} pladser tilgængelige",

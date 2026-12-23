@@ -141,6 +141,14 @@
     "calendar": "Tambahkan ke kalender",
     "calendarDetail": "Google, Apple, atau Outlook",
     "calendarOther": "Apple, Outlook, atau lainnya",
-    "messageDetail": "Jika Anda akan terlambat"
+    "messageDetail": "Jika Anda akan terlambat",
+    "briefMissing": "Sebagian informasi ini tidak dapat dimuat, mungkin termasuk penanda keselamatan. Jangan anggap ini berarti semuanya aman.",
+    "endFailed": "Sesi tidak dapat diakhiri saat ini",
+    "tryAgainShort": "Silakan coba lagi.",
+    "end": "Akhiri sesi",
+    "endConfirm": "Akhiri sesi",
+    "endTitle": "Akhiri sesi untuk Anda berdua?",
+    "endBody": "Panggilan ditutup untuk Anda dan {{name}}, dan sesi ditandai selesai.",
+    "keepGoing": "Teruskan"
   }
 }

@@ -14,7 +14,27 @@
     "privacySafety": "개인정보 보호 및 안전",
     "helpGroup": "도움말",
     "therapist": "치료사",
-    "help": "도움말 및 지원"
+    "help": "도움말 및 지원",
+    "dark": "어둡게",
+    "system": "자동",
+    "light": "밝게",
+    "large": "크게",
+    "small": "작게",
+    "normal": "보통",
+    "appearance": "화면 스타일 및 글자 크기",
+    "tone": "Thera의 말투",
+    "suggestions": "맞춤 제안",
+    "privacy": "개인정보 및 데이터",
+    "location": "위치 및 시간대",
+    "delete": "계정 삭제",
+    "subtitle": "Theralink를 내 방식에 맞게 설정하세요.",
+    "yourApp": "나의 앱",
+    "appearanceShort": "화면 스타일",
+    "textSize": "글자 크기",
+    "yourCare": "나의 케어",
+    "therapistValue": "연결 또는 초대",
+    "organisationValue": "코드로 참여",
+    "feedback": "의견 보내기"
   },
   "module": {
     "complete": "모듈 완료",
@@ -122,7 +142,19 @@
     "pickedMoments": "나의 모먼트에서",
     "pickedReads": "당신을 위해 고른 읽을거리",
     "pickedWrote": "이번 주에 {{label}}에 대해 썼어요",
-    "save": "저장"
+    "save": "저장",
+    "minRead": "{{count}}분 분량",
+    "inShort": "요약",
+    "lastReviewed": "마지막 검토",
+    "tryThisNow": "지금 해 보기",
+    "couldNotLoad": "이 읽을거리를 불러오지 못했어요. 연결 상태를 확인하고 다시 시도해 주세요.",
+    "relatedReads": "관련 읽을거리",
+    "subtitlePlain": "짧은 읽을거리와 과정.",
+    "firstWeekKicker": "7일 · 선택 사항",
+    "weekCourseTitle": "막막함에서 벗어나는 일주일",
+    "weekCourseDescription": "7일 동안 하루에 질문 하나와 실천 단계 하나. 자신의 속도로 하세요.",
+    "searching": "검색 중…",
+    "startHereReads": "처음 읽기 좋은 글"
   },
   "bookmarkButton": {
     "removedToast": "즐겨찾기에서 제거되었습니다",
@@ -150,7 +182,9 @@
     "hold": "멈추세요...",
     "breatheOut": "내쉬세요...",
     "noPressure": "부담 갖지 마세요. 언제든 닫아도 괜찮아요.",
-    "finish": "마치기"
+    "finish": "마치기",
+    "stepOf": "{{total}}단계 중 {{current}}단계",
+    "nextStep": "다음 단계"
   },
   "lessonCard": {
     "audioIssueTitle": "오디오 재생 문제",
@@ -163,7 +197,8 @@
     "ariaPlayAudio": "이 레슨의 오디오 재생",
     "exerciseLabel": "실습",
     "purposeLabel": "목적: {{purpose}}",
-    "instructionsLabel": "안내"
+    "instructionsLabel": "안내",
+    "optionalPractice": "선택 연습"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -191,7 +226,8 @@
     "listen": "듣기",
     "ttsWhyThisHappens": "왜 이런 일이 일어날까요.",
     "ttsWhatToDo": "어떻게 하면 좋을까요.",
-    "ttsLowEnergyPrefix": "오늘이 힘겹게 느껴진다면, 이것만 해도 충분해요: {{option}}"
+    "ttsLowEnergyPrefix": "오늘이 힘겹게 느껴진다면, 이것만 해도 충분해요: {{option}}",
+    "references": "참고 자료 및 더 읽을거리"
   },
   "moduleFeedback": {
     "question": "오늘 도움이 되었나요?",
@@ -206,7 +242,9 @@
     "trackLessonProgress": "{{trackName}} · {{total}}개 중 {{current}}번째 레슨",
     "practiceWithGuidance": "가이드와 함께 연습하기 (2분)",
     "completed": "완료됨",
-    "markAsComplete": "완료로 표시"
+    "markAsComplete": "완료로 표시",
+    "completeAndContinue": "모듈 완료하고 계속하기",
+    "finishLessonsFirst": "이 모듈을 마치려면 모든 수업을 읽어 주세요."
   },
   "outcomeStatement": {
     "position": {

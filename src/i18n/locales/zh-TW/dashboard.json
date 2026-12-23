@@ -168,7 +168,9 @@
     "savedDescription": "您的反思已加入您的歷史記錄。",
     "couldNotSaveTitle": "儲存失敗",
     "couldNotSaveDescription": "請重試。",
-    "defaultTitle": "一篇反思"
+    "defaultTitle": "一篇反思",
+    "unsavedWhat": "這則反思",
+    "pageTitle": "反思"
   },
   "memoryPage": {
     "heading": "你的<1>記憶</1>",
@@ -654,7 +656,9 @@
         "為五種感官分別加入能安撫你的事物。",
         "如果想不出來，可以使用建議的預設項目。",
         "儲存你的安撫工具包，需要讓自己穩定下來時隨時可用。"
-      ]
+      ],
+      "removeItemAriaLabel": "移除 {{item}}",
+      "addItemAriaLabel": "新增{{sense}}項目"
     },
     "safePlace": {
       "title": "安全空間視覺化",
@@ -1046,7 +1050,8 @@
       "whatNext": "接下來你想做什麼？",
       "continueWithFocus": "繼續我的重點",
       "getOtherRecommendation": "獲取其他建議",
-      "comeBackTomorrow": "明天再來"
+      "comeBackTomorrow": "明天再來",
+      "sameWorseAck": "謝謝你說出來。這次沒有帶來改變也沒關係。不同的日子需要不同的東西，我們試試別的。"
     },
     "noticedLabels": {
       "overall": "總體",
@@ -1909,7 +1914,10 @@
         "title": "設定",
         "body": "可用時間、帳戶資訊，以及你的控制檯如何運作。",
         "actionLabel": "開啟設定"
-      }
+      },
+      "clientContinuity": "開啟客戶以查看對方分享的接診資料、簽到和書寫。在對方的工作區中準備療程、保存私人筆記並傳送相關作業。僅提供經同意的資訊。",
+      "billingHubTitle": "帳單與 superbill 收據",
+      "billingHubBody": "連結 Stripe 以接收療程的信用卡付款，新增您的收據資格資料，並預覽或下載 superbill 收據。客戶可在「我的治療師」中找到自己的療程收據。superbill 收據不是保險理賠申請，也不保證會獲得給付。"
     }
   },
   "focusGoal": {
@@ -1992,7 +2000,8 @@
       "customDurationBlurb": "自行選擇天數",
       "customDurationHelp": "7天到365天之間",
       "writeYourOwnOutcome": "自己填寫",
-      "customOutcomePlaceholder": "對你來說，「變好」實際上是什麼樣子？"
+      "customOutcomePlaceholder": "對你來說，「變好」實際上是什麼樣子？",
+      "unsavedWhat": "你開始設定的目標"
     },
     "active": {
       "title": "你的重點目標",
@@ -2385,7 +2394,14 @@
     },
     "back": "返回",
     "continue": "繼續",
-    "started": "{{when}} 開始"
+    "started": "{{when}} 開始",
+    "markDone": "標記為完成",
+    "removeShort": "移除",
+    "headingPlain": "已儲存的內容",
+    "subtitlePlain": "從上次中斷處繼續。",
+    "emptyPlain": "沒有進行中的項目。你開始後暫離的內容會在這裡等你。",
+    "browseToolkit": "瀏覽工具箱",
+    "seeFinished": "在「歷史紀錄」查看已完成的內容"
   },
   "sectionHeader": {
     "showLess": "收起",
@@ -2605,7 +2621,12 @@
     "nextWithMinutes": "下一步 · {{count}} 分鐘",
     "markDone": "將「{{title}}」標記為完成",
     "completedLabel": "{{title}}：已完成",
-    "forArea": "針對「{{area}}」"
+    "forArea": "針對「{{area}}」",
+    "subtitleCount": "{{count}} 個簡短步驟，總共約 {{minutes}} 分鐘。",
+    "subtitleCountOnly": "今天的 {{count}} 個簡短步驟。",
+    "for": "針對：",
+    "emptyPlain": "正在產生你今天的步驟。",
+    "refresh": "重新整理"
   },
   "activityPage": {
     "title": "活動與連續記錄",
@@ -2762,7 +2783,8 @@
     "dismissCancel": "取消",
     "dismissConfirmAction": "不相關",
     "redesign": {
-      "title": "進展"
+      "title": "進展",
+      "subtitlePlain": "根據你的簽到，你過得如何。"
     },
     "showMore": "再顯示 {{count}} 項"
   },
@@ -2794,7 +2816,9 @@
       "seeAll": "檢視全部"
     },
     "tryAgain": "再試一次",
-    "subtitleV2": "你寫過的一切，都在這裡。"
+    "subtitleV2": "你寫過的一切，都在這裡。",
+    "loadMoreFailed": "無法載入更多記錄",
+    "loadError": "無法載入你的歷史紀錄。請檢查網路連線後再試一次。"
   },
   "insightReflectionPage": {
     "defaultTitle": "一篇反思",
@@ -2857,7 +2881,8 @@
       "therapist": "您的治療師會在每週摘要中看到這條內容。",
       "viewTimeline": "檢視你的歷史記錄",
       "continueHome": "繼續回到主頁"
-    }
+    },
+    "unsavedWhat": "你對這些問題的回答"
   },
   "eveningRitualPage": {
     "steps": {
@@ -2895,7 +2920,9 @@
     "doneTitle": "今晚做到這些就夠了。",
     "doneBody": "你已結束這一天，有機會就好好休息吧。",
     "seeInHistory": "在歷史記錄中檢視",
-    "backToDashboard": "返回主頁"
+    "backToDashboard": "返回主頁",
+    "stepProgress": "第 {{current}} 步，共 {{total}} 步",
+    "unsavedWhat": "你對今晚問題的回答"
   },
   "focusAreasCard": {
     "title": "您的重點關注領域",
@@ -2959,7 +2986,19 @@
     "myDayPlaceholder": "例如：早上7點起床，8點到9點通勤，工作到5點，週二健身，晚上8點前孩子入睡，晚上11點左右睡覺",
     "notRightNow": "我現在不想說",
     "savedShort": "已儲存",
-    "continue": "繼續"
+    "continue": "繼續",
+    "detailsTitle": "再多告訴我們一點",
+    "titlePlain": "你希望在哪方面得到協助？",
+    "detailsSubtitlePlain": "選填。幫助你的每日步驟貼近你的生活。",
+    "subtitlePlain": "符合的都可以選。你可以隨時更改。",
+    "areasLabel": "領域",
+    "chosenCount": "已選 {{count}} 項",
+    "contextTitle": "願意的話，再多說一點",
+    "contextSubtitle": "選填。簡單寫一行目前的狀況，能幫助「今日重點」提供適合你的步驟。",
+    "contextPlaceholder": "這件事現在的狀況是什麼？",
+    "noneChosen": "請先至少選擇一個領域。",
+    "chooseOne": "至少選一項",
+    "showMySteps": "儲存並顯示我的步驟"
   },
   "dashboardPage": {
     "spiraling": "情緒失控了嗎？",
@@ -3217,7 +3256,8 @@
       "partner": "您的伴侶",
       "mentioned": "在{{count}}次打卡中提到了{{label}}。",
       "better": "在提到{{label}}的{{count}}次打卡中，您的心情高於您的平時水平。",
-      "harder": "在提到{{label}}的{{count}}次打卡中，您的心情低於您的平時水平。"
+      "harder": "在提到{{label}}的{{count}}次打卡中，您的心情低於您的平時水平。",
+      "helpsOn": "在你提到{{label}}的日子裡，幫助過 {{count}} 次。"
     }
   },
   "notices": {
@@ -3628,7 +3668,7 @@
       "placeholder": "例如：英國"
     },
     "pronouns": {
-      "label": "代稱（選填）",
+      "label": "人稱代名詞（選填）",
       "placeholder": "例如：she/her"
     },
     "availability": {
@@ -3638,7 +3678,8 @@
     "supportPreference": {
       "label": "什麼樣的支持適合你？（選填）",
       "placeholder": "例如：給我實際可以嘗試的方法的人，或主要傾聽的人。"
-    }
+    },
+    "unsavedWhat": "你在這份表單上修改的回答"
   },
   "intakeFormCard": {
     "title": "幫助您的治療師瞭解您",
@@ -3852,7 +3893,9 @@
     "back": "首頁",
     "subtitle": "針對常見難熬時刻的簡短引導協助。在任何一種時刻，你都不孤單。",
     "captureTitle": "記下一個瞬間",
-    "captureBody": "儲存一種感受、一個想法或一件小成就。"
+    "captureBody": "儲存一種感受、一個想法或一件小成就。",
+    "subtitlePlain": "此刻可以用的協助。選適合的。",
+    "urgent": "需要緊急協助嗎？"
   },
   "stepCheck": {
     "notNow": "暫時不要",

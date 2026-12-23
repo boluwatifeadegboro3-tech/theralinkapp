@@ -717,7 +717,8 @@
       "whatNext": "次に何をしたいですか？",
       "continueWithFocus": "このフォーカスを続ける",
       "getOtherRecommendation": "別のおすすめを見る",
-      "comeBackTomorrow": "明日また来る"
+      "comeBackTomorrow": "明日また来る",
+      "sameWorseAck": "話してくれてありがとうございます。今回は変化がなくても大丈夫です。日によって必要なことは違うので、別のことを試してみましょう。"
     },
     "noticedLabels": {
       "overall": "全体的に",
@@ -1669,7 +1670,8 @@
       "customDurationBlurb": "日数を自分で選ぶ",
       "customDurationHelp": "7日から365日の間",
       "writeYourOwnOutcome": "自分で入力する",
-      "customOutcomePlaceholder": "あなたにとって「より良い」とは実際どんな状態ですか?"
+      "customOutcomePlaceholder": "あなたにとって「より良い」とは実際どんな状態ですか?",
+      "unsavedWhat": "始めた目標"
     },
     "active": {
       "title": "あなたのフォーカス",
@@ -1863,7 +1865,9 @@
     "savedDescription": "あなたの振り返りが履歴に保存されました。",
     "couldNotSaveTitle": "保存できませんでした",
     "couldNotSaveDescription": "もう一度お試しください。",
-    "defaultTitle": "振り返り"
+    "defaultTitle": "振り返り",
+    "unsavedWhat": "この振り返り",
+    "pageTitle": "振り返る"
   },
   "memoryPage": {
     "heading": "あなたの<1>記憶</1>",
@@ -2339,7 +2343,14 @@
     },
     "back": "戻る",
     "continue": "続ける",
-    "started": "{{when}}に開始"
+    "started": "{{when}}に開始",
+    "markDone": "完了にする",
+    "removeShort": "削除",
+    "headingPlain": "保存した取り組み",
+    "subtitlePlain": "続きから再開できます。",
+    "emptyPlain": "進行中のものはありません。始めて途中でやめたものは、ここに残ります。",
+    "browseToolkit": "ツールキットを見る",
+    "seeFinished": "完了したものは「履歴」で見る"
   },
   "sectionHeader": {
     "showLess": "表示を減らす",
@@ -3923,7 +3934,8 @@
     "subtitle": "よくあるつらい瞬間のための、短いガイド付きサポートです。どれも、あなただけではありません。",
     "captureTitle": "この瞬間を記録",
     "captureBody": "気持ち、考え、できたことを保存しましょう。",
-    "subtitlePlain": "今すぐの助けです。合うものを選んでください。"
+    "subtitlePlain": "今すぐの助けです。合うものを選んでください。",
+    "urgent": "緊急の助けが必要ですか？"
   },
   "welcomeFirstStep": {
     "dismiss": "閉じる",

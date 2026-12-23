@@ -842,7 +842,9 @@
       "read": "Đọc",
       "checkup": "Đánh giá",
       "course": "Khóa học"
-    }
+    },
+    "backTo": "Quay lại {{section}}",
+    "unsavedWhat": "những gì bạn đã viết trong bài tập này"
   },
   "habitTracker": {
     "title": "Theo dõi thói quen",
@@ -859,7 +861,10 @@
       "Chạm vào ô của hôm nay mỗi khi bạn thực hiện nó.",
       "Nhìn lại cả tuần để thấy mô hình của bạn, không chỉ hôm nay.",
       "Xóa một thói quen bất cứ khi nào nó không còn phù hợp với nhu cầu của bạn."
-    ]
+    ],
+    "addHabitAriaLabel": "Thêm thói quen",
+    "removeHabitAriaLabel": "Xóa {{name}}",
+    "toggleDayAriaLabel": "{{habit}} vào {{day}}"
   },
   "microTaskGoals": {
     "title": "Mục tiêu nhiệm vụ nhỏ",
@@ -874,7 +879,11 @@
       "Chia nó thành vài nhiệm vụ nhỏ, cụ thể — đủ nhỏ để hoàn thành trong một lần.",
       "Đánh dấu các nhiệm vụ khi bạn hoàn thành chúng và xem thanh tiến trình được lấp đầy.",
       "Thêm nhiều nhiệm vụ hơn khi mục tiêu phát triển; việc điều chỉnh dọc đường là bình thường."
-    ]
+    ],
+    "addGoalAriaLabel": "Thêm mục tiêu",
+    "goalProgressAriaLabel": "Tiến độ {{goal}}",
+    "deleteGoalAriaLabel": "Xóa {{goal}}",
+    "addTaskAriaLabel": "Thêm việc"
   },
   "exposureLadder": {
     "title": "Thang phơi nhiễm",
@@ -982,7 +991,8 @@
       "Xấu hổ",
       "Cô đơn",
       "Sợ hãi"
-    ]
+    ],
+    "startOver": "Làm lại từ đầu"
   },
   "worryTimeScheduler": {
     "title": "Lên lịch thời gian lo lắng",
@@ -1043,7 +1053,12 @@
       "Lưu bản kiểm tra hôm nay để xem sự cân bằng năng lượng của bạn.",
       "Trở lại hàng ngày để nhận ra các mô hình về những gì làm cạn kiệt hoặc giúp năng lượng của bạn."
     ],
-    "energyBalance": "Cân bằng năng lượng"
+    "energyBalance": "Cân bằng năng lượng",
+    "balanceDescLow": "Những điều làm cạn sức hôm nay rõ ràng nhiều hơn những điều bù lại. Có vẻ đây là ngày cần hồi phục thật sự, không chỉ một giờ yên tĩnh hơn giữa các việc.",
+    "balanceDescDeficit": "Hôm nay bạn đang hơi thiếu hụt. Thêm một hai điều nhỏ bù lại có thể giúp cân bằng trước ngày mai.",
+    "balanceDescGood": "Những điều bù lại đang bằng hoặc nhiều hơn những điều làm cạn hôm nay, dấu hiệu cho thấy nhịp này duy trì được.",
+    "addDrainAriaLabel": "Thêm điều làm cạn năng lượng",
+    "addGainAriaLabel": "Thêm điều nạp năng lượng"
   },
   "behavioralActivation": {
     "title": "Nhật ký kích hoạt hành vi",
@@ -1113,7 +1128,8 @@
       "Khi điều gì đó làm bạn xao nhãng, ghi lại vào bộ bắt thay vì ngừng lại để xử lý nó.",
       "Cuối cùng, đánh giá sự tập trung của bạn và ghi chú lại những gì bạn đã hoàn thành."
     ],
-    "durationLabel": "Thời gian"
+    "durationLabel": "Thời gian",
+    "logDistractionAriaLabel": "Ghi lại điều gây xao nhãng"
   },
   "ruminationTimer": {
     "title": "Bộ đếm giờ suy nghĩ lặp lại",
@@ -1451,7 +1467,8 @@
     "saveButtonLabel": "Lưu",
     "savedButtonLabel": "Đã lưu",
     "copiedButtonLabel": "Đã sao chép!",
-    "copyToClipboardButtonLabel": "Sao chép vào khay nhớ tạm"
+    "copyToClipboardButtonLabel": "Sao chép vào khay nhớ tạm",
+    "closeTemplate": "Đóng mẫu"
   },
   "crisisCopingPlan": {
     "title": "Kế hoạch ứng phó khủng hoảng",
@@ -1506,7 +1523,15 @@
       "Thêm những người và địa điểm giúp bạn cảm thấy được phân tâm hoặc vững vàng.",
       "Liệt kê các liên hệ hỗ trợ và chuyên gia để các số điện thoại đã ở cùng một nơi.",
       "Lưu nó lại, và quay lại cập nhật bất cứ khi nào tình huống của bạn thay đổi."
-    ]
+    ],
+    "savedOnDevice": "Đã lưu trên thiết bị này",
+    "savedOnDeviceBody": "Bạn có thể mở ở đây bất cứ lúc nào. Nó sẽ được thêm vào tài khoản khi bạn mở lại lúc có mạng.",
+    "removeItem": "Xóa \"{{item}}\"",
+    "addItem": "Thêm vào {{title}}",
+    "removeContact": "Xóa \"{{name}}\"",
+    "removeProfessional": "Xóa \"{{name}}\"",
+    "addSupportContact": "Thêm người hỗ trợ",
+    "addProfessional": "Thêm chuyên gia"
   },
   "innerCriticTranslator": {
     "title": "Bộ chuyển đổi lời tự phê phán",
@@ -1637,7 +1662,8 @@
       "Chọn cảm xúc mà nó gây ra và đánh giá mức độ dữ dội của nó.",
       "Ghi lại cách bạn thực sự phản ứng — không phải cách bạn muốn mình phản ứng.",
       "Xem lại các mục ghi chép trước đó theo thời gian để phát hiện các yếu tố kích hoạt lặp lại hoặc phản ứng hữu ích."
-    ]
+    ],
+    "deleteEntryAriaLabel": "Xóa mục"
   },
   "weeklyReflection": {
     "title": "Chiêm nghiệm hằng tuần",
@@ -1864,7 +1890,8 @@
       "Làm lại định kỳ và kiểm tra lịch sử của bạn để xem liệu mọi thứ có đang cải thiện không."
     ],
     "recommendationsBasedOn": "Chủ yếu dựa trên điểm {{dimension}} của bạn — đó là nơi chúng sẽ giúp ích nhiều nhất.",
-    "recommendationsBalanced": "Ba lĩnh vực của bạn khá cân bằng, vì vậy những điều này bao quát một chút của tất cả."
+    "recommendationsBalanced": "Ba lĩnh vực của bạn khá cân bằng, vì vậy những điều này bao quát một chút của tất cả.",
+    "savedTitle": "Đã lưu bài đánh giá"
   },
   "tippSkillTool": {
     "title": "Kỹ năng TIPP",
@@ -1886,10 +1913,10 @@
         "tagline": "Đốt cháy năng lượng cảm xúc",
         "steps": [
           "Chọn một động tác an toàn cho cơ thể bạn: đi bộ nhanh, leo cầu thang, nhảy múa hoặc chạy tại chỗ.",
-          "Vận động hết sức trong 20 phút, hoặc ít nhất 5 phút nếu 20 phút không khả thi.",
+          "Vận động đủ nhanh để nhịp tim tăng lên, trong vài phút hoặc đến 20 phút nếu thấy thoải mái.",
           "Tập trung vào hơi thở và cơ thể, không phải cảm xúc.",
-          "Sau đó: chậm lại dần dần, giãn cơ, uống nước.",
-          "Hãy chú ý xem cường độ cảm xúc của bạn đã thay đổi như thế nào."
+          "Sau đó, chậm lại dần dần, giãn cơ và uống chút nước.",
+          "Dừng ngay nếu bạn thấy đau ngực, choáng váng hoặc khó thở bất thường. Hãy tìm trợ giúp y tế nếu tình trạng không dịu đi."
         ]
       },
       "paced-breathing": {
@@ -1935,19 +1962,22 @@
     "useAnotherTechnique": "Dùng kỹ thuật khác",
     "toastSaved": "Đã lưu buổi TIPP",
     "toastSaveFailed": "Không thể lưu. Hãy thử lại",
-    "howToSummary": "TIPP sử dụng sinh lý cơ thể của bạn để giảm nhanh cảm xúc quá tải — chọn một kỹ thuật và thực hiện đến cùng.",
+    "howToSummary": "Chọn một kỹ thuật và làm theo đến cùng.",
     "howToSteps": [
       "Chọn kỹ thuật phù hợp với những gì bạn có sẵn ngay bây giờ.",
       "Đánh giá mức độ mạnh của cảm giác trước khi bạn bắt đầu.",
       "Làm theo các bước của kỹ thuật đó.",
       "Đánh giá lại mức độ mạnh sau đó để xem điều gì đã thay đổi."
-    ]
+    ],
+    "breatheIn": "Hít vào",
+    "breatheHold": "Giữ",
+    "breatheOut": "Thở ra"
   },
   "attachmentStylesGuide": {
     "title": "Kiểu gắn bó",
-    "description": "Cách bạn học kết nối từ thuở nhỏ định hình các khuôn mẫu mối quan hệ của bạn ngày nay. Nhận thức là bước đầu tiên để thay đổi.",
+    "description": "Cách bạn học kết nối từ thuở nhỏ định hình các mối quan hệ của bạn bây giờ.",
     "keyTakeawayLabel": "Điểm chính",
-    "keyTakeaway": "Kiểu gắn bó không cố định. Với nhận thức và luyện tập, thường là trong trị liệu, bạn có thể phát triển sự gắn bó \"an toàn có được\" theo thời gian. Hầu hết mọi người thể hiện sự pha trộn các kiểu tùy theo bối cảnh.",
+    "keyTakeaway": "Kiểu gắn bó không cố định. Với sự nhận biết và luyện tập, thường là trong trị liệu, bạn có thể trở nên an toàn hơn. Hầu hết mọi người là sự pha trộn.",
     "styles": {
       "secure": {
         "name": "An toàn",
@@ -1990,19 +2020,19 @@
         ]
       }
     },
-    "howToSummary": "Cách bạn học cách kết nối từ đầu đời định hình các mô hình quan hệ hiện tại của bạn. Nhấn vào từng kiểu để xem đặc điểm của nó.",
+    "howToSummary": "Chạm vào từng kiểu để xem đặc điểm.",
     "howToSteps": [
       "Nhấn vào từng kiểu gắn bó để đọc mô hình cốt lõi và đặc điểm của nó.",
-      "Chú ý xem kiểu (hoặc các kiểu) nào giống bạn nhất — hầu hết mọi người là sự kết hợp tùy theo mối quan hệ.",
+      "Để ý những kiểu nào giống bạn. Hầu hết mọi người là sự pha trộn.",
       "Sử dụng điều này như một điểm khởi đầu để tự hiểu mình, không phải là một nhãn cố định."
     ]
   },
   "stressResponseExplainer": {
     "title": "Phản ứng căng thẳng",
-    "description": "Hệ thần kinh của bạn có bốn phản ứng tự động trước mối đe dọa được cảm nhận. Không có phản ứng nào là \"sai\". Đó đều là chiến lược sinh tồn.",
+    "description": "Cơ thể bạn có bốn phản ứng tự động trước mối đe dọa. Không phản ứng nào sai. Đó là những cách để sống sót.",
     "signsOf": "Dấu hiệu của phản ứng {{name}}:",
     "keyTakeawayLabel": "Điểm chính",
-    "keyTakeaway": "Những phản ứng này là tự động. Cơ thể bạn đang cố gắng bảo vệ bạn. Học cách nhận ra phản ứng mặc định của mình giúp bạn lựa chọn một phản ứng có chủ đích hơn.",
+    "keyTakeaway": "Những phản ứng này là tự động: cơ thể đang bảo vệ bạn. Biết phản ứng thường gặp của mình giúp bạn chọn việc làm tiếp theo.",
     "tryTipp": "Thử Kỹ năng TIPP để điều hòa →",
     "responses": {
       "fight": {
@@ -2046,7 +2076,7 @@
         ]
       }
     },
-    "howToSummary": "Hệ thần kinh của bạn có bốn phản ứng tự động đối với mối đe dọa được nhận thức. Nhấn vào từng phản ứng để xem các dấu hiệu và biết bạn thường dùng phản ứng nào.",
+    "howToSummary": "Chạm vào từng phản ứng để xem dấu hiệu và nhận ra phản ứng thường gặp của bạn.",
     "howToSteps": [
       "Nhấn vào từng phản ứng để xem các dấu hiệu của nó.",
       "Chú ý xem phản ứng nào cảm thấy quen thuộc nhất với bạn khi bị căng thẳng.",
@@ -2055,9 +2085,9 @@
   },
   "windowOfToleranceExplainer": {
     "title": "Cửa sổ Chịu đựng",
-    "description": "Hệ thần kinh của bạn có một \"cửa sổ\" nơi bạn có thể ứng phó với căng thẳng. Ngoài cửa sổ này, bạn trở nên mất điều hòa.",
+    "description": "Có một vùng mà bạn có thể ứng phó với căng thẳng. Ngoài vùng đó, bạn thấy quá căng hoặc tê liệt.",
     "keyTakeawayLabel": "Điểm chính",
-    "keyTakeaway": "Sang chấn, căng thẳng và thiếu ngủ đều làm hẹp cửa sổ của bạn. Trị liệu, kỹ năng điều hòa và tự chăm sóc giúp mở rộng nó. Mục tiêu không phải là không bao giờ rời khỏi cửa sổ của bạn, mà là quay lại nhanh hơn.",
+    "keyTakeaway": "Căng thẳng, sang chấn và ngủ kém làm vùng này hẹp lại. Nghỉ ngơi, trị liệu và kỹ năng làm dịu giúp nó rộng ra. Mục tiêu là trở lại nhanh hơn, không phải là không bao giờ rời khỏi.",
     "tryBreathing": "Thử các bài tập hít thở & kết nối thực tại →",
     "zones": {
       "hyperarousal": {
@@ -2097,7 +2127,7 @@
         "regulation": "Vận động, kích thích giác quan, thay đổi nhiệt độ"
       }
     },
-    "howToSummary": "Hệ thần kinh của bạn có một vùng mà bạn có thể đối phó tốt với căng thẳng. Đọc từng vùng để nhận ra khi nào bạn đã rời khỏi nó và điều gì giúp bạn trở lại.",
+    "howToSummary": "Đọc từng vùng để nhận ra khi nào bạn đã ra ngoài vùng và điều gì giúp bạn quay lại.",
     "howToSteps": [
       "Đọc cả ba vùng để hiểu toàn bộ phạm vi.",
       "Chú ý xem bạn đang ở vùng nào ngay bây giờ.",
@@ -2107,14 +2137,14 @@
   "urgeSurfingTimer": {
     "title": "Đồng hồ Lướt qua Cơn thèm",
     "activeTitle": "Lướt qua Cơn thèm",
-    "description": "Cơn thèm đạt đỉnh và qua đi trong 15-20 phút. Công cụ này hướng dẫn bạn lướt qua con sóng thay vì hành động theo nó.",
+    "description": "Cơn thôi thúc dâng lên rồi qua đi trong khoảng 15 đến 20 phút. Hãy lướt theo con sóng thay vì làm theo nó.",
     "whatUrge": "Bạn đang trải qua cơn thèm gì?",
     "urgePlaceholder": "ví dụ: thèm uống rượu, thèm lướt điện thoại, thèm thu mình lại…",
     "howIntenseNow": "Mức độ mạnh yếu của nó ngay bây giờ là bao nhiêu? ({{intensity}}/10)",
     "barelyNoticeable": "0. Khó nhận thấy",
     "overwhelming": "10. Choáng ngợp",
     "howItWorksLabel": "Cách lướt qua cơn thèm hoạt động:",
-    "howItWorksDesc": "Bạn quan sát cơn thèm như một con sóng, không chống lại cũng không nhượng bộ nó. Các gợi ý có hướng dẫn xuất hiện mỗi 3 phút để giúp bạn giữ hiện diện. Hầu hết các cơn thèm mất cường độ đỉnh điểm trong vòng 15 phút.",
+    "howItWorksDesc": "Quan sát cơn thôi thúc như một con sóng, không chống lại cũng không đầu hàng. Cứ 3 phút có một lời nhắc. Phần lớn cơn thôi thúc dịu đi trong vòng 15 phút.",
     "startSurf": "Bắt đầu lướt cơn thèm 15 phút",
     "pause": "Tạm dừng",
     "resume": "Tiếp tục",
@@ -2126,7 +2156,7 @@
     "saveFinish": "Lưu & hoàn tất",
     "saving": "Đang lưu…",
     "surfedTheWave": "Bạn đã lướt qua con sóng.",
-    "intensityDropped": "Cường độ cơn thèm đã giảm {{points}} điểm. Đó là hệ thần kinh của bạn chứng minh rằng nó có thể vượt qua được.",
+    "intensityDropped": "Cơn thôi thúc giảm {{points}} điểm. Bạn đã vượt qua nó.",
     "stayedWithDiscomfort": "Bạn đã ở lại với sự khó chịu mà không hành động theo nó. Đó chính là sự luyện tập.",
     "startNewSession": "Bắt đầu buổi luyện tập mới",
     "toastSaved": "Đã lưu buổi luyện tập. Làm tốt lắm",
@@ -2137,7 +2167,7 @@
       "p2": "Cơn thèm giống như những con sóng, chúng hình thành, đạt đỉnh rồi qua đi. Bạn là bờ biển, không phải con sóng.",
       "p3": "Hãy quan sát cơn thèm mà không phán xét nó. Đó là thông tin, không phải mệnh lệnh.",
       "p4": "Bạn đã qua nửa chặng đường. Nhiều cơn thèm đạt đỉnh trong khoảng 5-10 phút. Hãy để ý xem nó có đang thay đổi không.",
-      "p5": "Bạn không phải là cơn thèm của bạn. Có một khoảng cách giữa cảm giác và hành động. Bạn đang ở trong khoảng cách đó."
+      "p5": "Bạn không phải là cơn thôi thúc của mình. Giữa cảm xúc và hành động có một khoảng trống."
     },
     "howToSteps": [
       "Nhận biết sự thôi thúc mà không hành động theo nó.",
@@ -2147,7 +2177,7 @@
   },
   "relapsePreventionPlan": {
     "title": "Kế hoạch Phòng ngừa Tái phát",
-    "description": "Xác định các rủi ro của bạn và xây dựng kế hoạch để đi đúng hướng. Xem lại điều này thường xuyên với chuyên gia trị liệu của bạn.",
+    "description": "Biết những nguy cơ của bạn và có kế hoạch để giữ đúng hướng. Xem lại cùng chuyên gia trị liệu.",
     "commitmentsLabel": "Cam kết của tôi",
     "commitmentsSubtitle": "Bạn đang cam kết điều gì? Hãy viết bằng lời của chính bạn.",
     "commitmentsPlaceholder": "ví dụ: Tôi cam kết sẽ liên hệ trước khi mọi thứ trở nên tồi tệ hơn...",
@@ -2176,13 +2206,15 @@
         "placeholder": "ví dụ: Chuyên gia trị liệu của tôi, bạn thân của tôi Sarah..."
       }
     },
-    "howToSummary": "Xác định rủi ro của bạn trước khi chúng trở thành một sự thất bại, và chuẩn bị sẵn kế hoạch cho thời điểm bạn cần nó.",
+    "howToSummary": "Nhận ra nguy cơ sớm và có sẵn kế hoạch.",
     "howToSteps": [
       "Liệt kê các yếu tố kích hoạt và dấu hiệu cảnh báo sớm của bạn một cách trung thực, dù là nhỏ nhất.",
       "Viết ra các chiến lược đối phó mà bạn thực sự có thể sử dụng vào thời điểm đó, không chỉ về lý thuyết.",
       "Thêm những người bạn có thể liên hệ, và cam kết làm điều đó trước khi tình hình trở nên tồi tệ hơn.",
       "Xem lại kế hoạch này thường xuyên với nhà trị liệu của bạn và cập nhật nó khi bạn hiểu rõ hơn về bản thân."
-    ]
+    ],
+    "removeItem": "Xóa \"{{item}}\"",
+    "addItem": "Thêm vào {{title}}"
   },
   "needFinder": {
     "showMe": "Cho tôi xem",
@@ -2226,7 +2258,7 @@
       },
       "2": {
         "title": "Kiểm soát hơi thở khi áp lực",
-        "subtitle": "Hướng dẫn thở 4-7-8 có bộ đếm giờ"
+        "subtitle": "Thở chậm: hít vào bốn nhịp, thở ra sáu nhịp"
       },
       "3": {
         "title": "Bắt lấy suy nghĩ",
@@ -2250,7 +2282,32 @@
       }
     },
     "plain": {
-      "backHome": "Về Trang chủ"
+      "backHome": "Về Trang chủ",
+      "doneLabel": "Xong",
+      "courseTitle": "Một tuần để gỡ bế tắc",
+      "toastDone": "Duy trì các kỹ năng này trong Thực hành hằng ngày.",
+      "subtitlePractical": "Mỗi ngày một bước thiết thực, cho điều bạn đang đối mặt.",
+      "builtAround": "Xây dựng quanh điều bạn đã chọn",
+      "changeAreas": "Thay đổi",
+      "noAreasTitle": "Cho chúng tôi biết bạn muốn được giúp về điều gì",
+      "noAreasBody": "Chọn điều bạn đang nghĩ đến và mỗi ngày sẽ được định hình quanh đó. Bạn cũng có thể bắt đầu mà không chọn.",
+      "chooseAreas": "Chọn lĩnh vực trọng tâm",
+      "forArea": "Dành cho: {{area}}",
+      "doneTitle": "Bạn đã hoàn thành tuần đầu tiên",
+      "doneBodyPractical": "Bạn đã gọi tên điều đang xảy ra, lên kế hoạch cho lúc khó nhất, kiểm chứng suy nghĩ khiến nó tiếp diễn, vạch ra điều gì khơi nó lên và tập một giọng nói công bằng hơn. Trọng tâm hôm nay sẽ tiếp nối từ đây, mỗi ngày một bước nhỏ.",
+      "toFocus": "Đến Trọng tâm hôm nay",
+      "toPractice": "Đến Thực hành hằng ngày",
+      "youWrote": "Những gì bạn đã viết tuần này",
+      "introPractical": "Bảy ngày, mỗi ngày khoảng năm phút. Mỗi ngày hỏi một câu về điều bạn thật sự đang đối mặt và đưa bạn một việc thiết thực để làm với nó, như cách một chuyên gia trị liệu sẽ làm. Bạn làm một việc, rồi ngày mai quay lại cho việc tiếp theo.",
+      "start": "Bắt đầu ngày 1",
+      "dayDone": "Đã xong ngày {{day}}",
+      "comeBackFor": "Ngày mai, ngày {{day}}: {{title}}",
+      "tomorrowFor": "Ngày mai dành cho: {{area}}",
+      "tomorrowQuestion": "Câu hỏi ngày mai",
+      "untilThenLabel": "Từ giờ đến lúc đó",
+      "comeBackHint": "Mỗi ngày mở sau ngày trước 24 giờ.",
+      "todayFor": "Hôm nay dành cho: {{area}}",
+      "weekFor": "Tuần này đã dành cho: {{areas}}"
     }
   },
   "toolkitPage": {
@@ -2260,7 +2317,7 @@
     },
     "backAriaLabel": "Quay lại",
     "heading": "Bộ công cụ",
-    "intro": "Mọi thứ thiết thực ở cùng một nơi. Hãy mô tả điều bạn đang trải qua và chúng tôi sẽ mở công cụ phù hợp.",
+    "intro": "Mọi thứ thiết thực ở một nơi, sắp xếp theo lúc bạn cần.",
     "finder": {
       "heading": "Hãy cho chúng tôi biết bạn đang trải qua điều gì",
       "placeholder": "Ví dụ: Tôi không thể ngừng nghĩ về công việc",
@@ -2279,7 +2336,9 @@
     "mainAriaLabel": "Bộ công cụ",
     "skillMeta": "{{duration}} phút · luyện tập lại",
     "titlePlain": "Bộ công cụ",
-    "tabExercises": "Bài tập"
+    "tabExercises": "Bài tập",
+    "tabExercisesHint": "Kỹ năng theo chủ đề",
+    "subtitleSkills": "Kỹ năng để rèn giữa những lúc khó khăn."
   },
   "coldReset": {
     "toastLoggedTitle": "Đã ghi lại",
@@ -2374,12 +2433,12 @@
   },
   "newExercises": {
     "vagusReset": {
-      "summary": "Một chuỗi ngắn dựa trên cơ thể giúp báo hiệu an toàn cho hệ thần kinh: thở ra chậm, ngân nga, nhìn quanh phòng và giãn cổ nhẹ.",
+      "summary": "Thở ra chậm, ngân nga, nhìn quanh và giãn cổ nhẹ để giúp cơ thể cảm thấy an toàn.",
       "howTo": [
-        "Hít vào bằng mũi, hít thêm một chút, rồi thở ra chậm bằng miệng. Lặp lại ba lần.",
+        "Hít vào bằng mũi, hít thêm một hơi nhỏ, rồi thở ra chậm. Ba lần.",
         "Ngân một nốt trầm, đều trong một hơi thở ra dài. Cảm nhận rung ở ngực và cổ họng.",
-        "Từ từ quay đầu và để mắt dừng trên năm thứ quanh bạn. Nhận ra bạn đang ở đây, lúc này.",
-        "Đan tay sau đầu và chỉ dùng mắt nhìn sang một bên trong 30 giây, rồi sang bên kia."
+        "Từ từ xoay đầu và để mắt nghỉ trên năm vật xung quanh bạn.",
+        "Đan các ngón tay sau đầu. Chỉ dùng mắt nhìn sang một bên trong 30 giây, rồi sang bên kia."
       ],
       "fields": {
         "before": {
@@ -2415,7 +2474,7 @@
       }
     },
     "taskDeescalator": {
-      "summary": "Khi một việc có vẻ quá lớn để bắt đầu, hãy thu nhỏ nó đến khi bước đầu chỉ mất hai phút hoặc ít hơn. Hữu ích với ADHD, tâm trạng thấp và quá tải.",
+      "summary": "Thu nhỏ một việc đến khi bước đầu tiên chỉ mất hai phút hoặc ít hơn.",
       "howTo": [
         "Gọi tên việc bạn cứ né tránh.",
         "Để ý điều gì khiến khó bắt đầu.",

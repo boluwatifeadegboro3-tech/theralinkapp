@@ -718,7 +718,8 @@
     "alsoPlaceholder": "다른 것…",
     "ratherAnother": "다른 것부터 시작할까요?",
     "writeItOut": "대신 글로 쓰기",
-    "offloadStepName": "지금 가장 크게 느껴지는 것은 무엇인가요?"
+    "offloadStepName": "지금 가장 크게 느껴지는 것은 무엇인가요?",
+    "notSaved": "저장하지 못했지만 계속 진행할 수 있어요."
   },
   "spiralling": {
     "heading": "함께 이것을 천천히 늦춰봐요",
@@ -947,7 +948,8 @@
     "continue": "계속",
     "youDid": "해낸 것:",
     "ratherTalk": "이야기하며 정리해 볼까요?",
-    "paused2": "일시 중지됨"
+    "paused2": "일시 중지됨",
+    "whoSees": "치료사가 있다면, 작성한 글을 공유하기로 선택한 경우에만 볼 수 있어요."
   },
   "racing_heart": {
     "headingPlain": "심장이 세차게 뛰고 있군요.",

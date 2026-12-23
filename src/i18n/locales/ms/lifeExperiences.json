@@ -1,14 +1,57 @@
 {
   "groups": {
-    "daily_life_and_self": { "title": "Kehidupan harian dan diri", "subtitle": "Apa yang bersama anda hampir setiap hari" },
-    "relationships": { "title": "Hubungan", "subtitle": "Orang yang membentuk hari-hari anda" },
-    "loss_and_change": { "title": "Kehilangan dan perubahan", "subtitle": "Sesuatu yang meninggalkan kesan" },
-    "identity_and_meaning": { "title": "Identiti dan harga diri", "subtitle": "Siapa anda, dan siapa anda sedang menjadi" },
-    "work_and_money": { "title": "Kerja, pengajian dan wang", "subtitle": "Tekanan yang anda bawa sepanjang minggu" },
-    "trauma_and_past": { "title": "Trauma dan pengalaman sukar", "subtitle": "Perkara yang masih terasa berat" },
-    "parenthood": { "title": "Keibubapaan", "subtitle": "Beratnya membesarkan seseorang" },
-    "big_life_moments": { "title": "Detik besar dalam hidup", "subtitle": "Bab-bab yang telah berubah" },
-    "hidden_struggles": { "title": "Perjuangan tersembunyi", "subtitle": "Perkara yang anda pendam sendiri" }
+    "daily_life_and_self": {
+      "title": "Kehidupan harian dan diri",
+      "subtitle": "Apa yang bersama anda hampir setiap hari"
+    },
+    "relationships": {
+      "title": "Hubungan",
+      "subtitle": "Orang yang membentuk hari-hari anda"
+    },
+    "loss_and_change": {
+      "title": "Kehilangan dan perubahan",
+      "subtitle": "Sesuatu yang meninggalkan kesan"
+    },
+    "identity_and_meaning": {
+      "title": "Identiti dan harga diri",
+      "subtitle": "Siapa anda, dan siapa anda sedang menjadi"
+    },
+    "work_and_money": {
+      "title": "Kerja, pengajian dan wang",
+      "subtitle": "Tekanan yang anda bawa sepanjang minggu"
+    },
+    "trauma_and_past": {
+      "title": "Trauma dan pengalaman sukar",
+      "subtitle": "Perkara yang masih terasa berat"
+    },
+    "parenthood": {
+      "title": "Keibubapaan",
+      "subtitle": "Beratnya membesarkan seseorang"
+    },
+    "big_life_moments": {
+      "title": "Detik besar dalam hidup",
+      "subtitle": "Bab-bab yang telah berubah"
+    },
+    "hidden_struggles": {
+      "title": "Perjuangan tersembunyi",
+      "subtitle": "Perkara yang anda pendam sendiri"
+    },
+    "anxiety_and_fear": {
+      "title": "Kebimbangan dan ketakutan",
+      "subtitle": "Apa yang membuatkan anda cemas"
+    },
+    "health_and_body": {
+      "title": "Kesihatan dan tubuh",
+      "subtitle": "Bagaimana tubuh anda menjejaskan anda"
+    },
+    "habits_and_coping": {
+      "title": "Tabiat dan daya tindak",
+      "subtitle": "Cara berdaya tindak yang anda mahu ubah"
+    },
+    "belonging_and_identity": {
+      "title": "Rasa diterima dan identiti",
+      "subtitle": "Siapa diri anda di dunia ini"
+    }
   },
   "items": {
     "mind_wont_switch_off": "Fikiran saya terasa sibuk dan tidak mahu berhenti",
@@ -102,6 +145,30 @@
     "alone_in_this": "Saya berasa keseorangan dalam hal ini",
     "pretending_im_fine": "Saya berpura-pura bahawa saya baik-baik sahaja",
     "scared_to_be_judged": "Saya takut dihakimi",
-    "thoughts_that_scare_me": "Saya mempunyai fikiran yang menakutkan saya"
+    "thoughts_that_scare_me": "Saya mempunyai fikiran yang menakutkan saya",
+    "panic_attacks": "Saya mengalami serangan panik",
+    "health_worries": "Saya sangat risau tentang kesihatan saya",
+    "social_situations_anxious": "Situasi sosial membuatkan saya cemas",
+    "on_edge_most_of_time": "Saya rasa gelisah hampir sepanjang masa",
+    "avoid_what_scares_me": "Saya mengelak perkara yang menakutkan saya",
+    "afraid_something_bad": "Saya takut sesuatu yang buruk akan berlaku",
+    "long_term_illness_or_pain": "Saya hidup dengan penyakit atau kesakitan jangka panjang",
+    "body_working_against_me": "Tubuh saya rasa seperti menentang saya",
+    "recovering_from_illness": "Saya sedang pulih daripada penyakit atau kecederaan",
+    "eating_hard_to_manage": "Pemakanan saya terasa sukar dikawal",
+    "tired_all_the_time": "Saya sentiasa letih",
+    "hormones_affecting_mood": "Hormon atau menopaus menjejaskan mood saya",
+    "drinking_more_than_id_like": "Saya minum alkohol lebih daripada yang saya mahu",
+    "cant_stop_scrolling": "Saya tidak boleh berhenti menatal",
+    "food_to_cope": "Saya menggunakan makanan untuk berdaya tindak",
+    "habit_to_break": "Saya sudah terikat dengan tabiat yang ingin saya hentikan",
+    "keep_putting_off": "Saya asyik menangguhkan sesuatu",
+    "hurt_myself_when_too_much": "Saya mencederakan diri apabila keadaan terlalu berat",
+    "dont_belong_anywhere": "Saya rasa tidak diterima di mana-mana",
+    "racism_or_discrimination": "Saya pernah mengalami perkauman atau diskriminasi",
+    "far_from_home": "Saya tinggal jauh dari rumah atau keluarga",
+    "might_be_neurodivergent": "Saya rasa saya mungkin neurodivergen (ADHD, autisme)",
+    "diagnosed_adhd_or_autism": "Saya telah didiagnosis dengan ADHD atau autisme",
+    "feel_different": "Saya rasa berbeza daripada orang di sekeliling saya"
   }
 }

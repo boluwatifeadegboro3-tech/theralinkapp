@@ -168,7 +168,9 @@
     "savedDescription": "Renungan anda ada dalam sejarah anda.",
     "couldNotSaveTitle": "Tidak dapat menyimpan",
     "couldNotSaveDescription": "Sila cuba lagi.",
-    "defaultTitle": "Satu renungan"
+    "defaultTitle": "Satu renungan",
+    "unsavedWhat": "renungan ini",
+    "pageTitle": "Renung"
   },
   "memoryPage": {
     "heading": "<1>Memori</1> anda",
@@ -654,7 +656,9 @@
         "Tambah perkara yang menenangkan setiap satu daripada lima deria anda.",
         "Gunakan cadangan lalai jika anda buntu idea.",
         "Simpan kit anda supaya ia sedia bila-bila masa anda perlu membumikan diri."
-      ]
+      ],
+      "removeItemAriaLabel": "Buang {{item}}",
+      "addItemAriaLabel": "Tambah item {{sense}}"
     },
     "safePlace": {
       "title": "Visualisasi Tempat Selamat",
@@ -838,7 +842,10 @@
       "startHereLabel": "Mula di sini · 2 min",
       "startHereTitle": "Buat semakan: apa khabar anda hari ini?",
       "startHereBody": "Beberapa perkataan dan satu ketikan. Ia membentuk langkah di bawah.",
-      "stepAndRest": "Langkah {{n}} dan seterusnya"
+      "stepAndRest": "Langkah {{n}} dan seterusnya",
+      "restingTitle": "Berehat sehingga esok",
+      "restingBody": "Berundur seketika dan membiarkan badan tenang juga sebahagian daripada usaha ini. Jumpa esok.",
+      "changeMind": "Berubah fikiran? Bentuk lebih banyak langkah"
     },
     "checkInPrompt": {
       "title": "Apa khabar anda hari ini?"
@@ -1043,7 +1050,8 @@
       "whatNext": "Apakah yang anda mahu lakukan seterusnya?",
       "continueWithFocus": "Teruskan dengan fokus saya",
       "getOtherRecommendation": "Dapatkan cadangan lain",
-      "comeBackTomorrow": "Kembali esok"
+      "comeBackTomorrow": "Kembali esok",
+      "sameWorseAck": "Terima kasih kerana memberitahu. Tidak mengapa jika yang ini tidak mengubah keadaan. Hari yang berbeza memerlukan perkara yang berbeza, jadi mari cuba sesuatu yang lain."
     },
     "noticedLabels": {
       "overall": "Keseluruhan",
@@ -1336,7 +1344,10 @@
       "seeSection": "Lihat ulasan bulanan anda",
       "notEnoughData": "Belum ada semakan direkodkan bulan ini atau bulan lalu. Ulasan anda akan terisi sebaik sahaja anda membuat semakan.",
       "daysWithEntry": "Hari anda membuat semakan",
-      "ofDays": "{{count}} daripada {{total}}"
+      "ofDays": "{{count}} daripada {{total}}",
+      "scoreInfoShort": "Daripada 100, berdasarkan penilaian mood, tidur, tenaga dan tekanan anda.",
+      "goodDays": "Hari baik (mood 7 atau lebih)",
+      "hardDays": "Hari sukar (mood 4 atau kurang)"
     },
     "weeklyFeedback": {
       "thanks": "Terima kasih. Itu membantu kami menjadikan Theralink lebih baik.",
@@ -1903,7 +1914,10 @@
         "title": "Tetapan",
         "body": "Ketersediaan, butiran akaun dan cara konsol anda berfungsi.",
         "actionLabel": "Buka tetapan"
-      }
+      },
+      "clientContinuity": "Buka klien untuk menyemak pengambilan, semakan dan penulisan yang mereka kongsi. Sediakan sesi, simpan nota peribadi dan hantar kerja rumah yang berkaitan dari ruang kerja mereka. Hanya maklumat yang dipersetujui tersedia.",
+      "billingHubTitle": "Pengebilan & superbil",
+      "billingHubBody": "Hubungkan Stripe untuk menerima bayaran sesi melalui kad, tambah kelayakan resit anda dan pratonton atau muat turun superbil. Klien mendapatkan resit sesi mereka sendiri di Ahli terapi saya. Superbil bukan tuntutan insurans atau janji pembayaran balik."
     }
   },
   "focusGoal": {
@@ -1986,7 +2000,8 @@
       "customDurationBlurb": "Pilih bilangan hari anda sendiri",
       "customDurationHelp": "Antara 7 hingga 365 hari",
       "writeYourOwnOutcome": "Tulis sendiri",
-      "customOutcomePlaceholder": "Bagaimanakah rupa keadaan yang lebih baik bagi anda sebenarnya?"
+      "customOutcomePlaceholder": "Bagaimanakah rupa keadaan yang lebih baik bagi anda sebenarnya?",
+      "unsavedWhat": "matlamat yang anda mulakan"
     },
     "active": {
       "title": "Fokus anda",
@@ -2344,7 +2359,8 @@
         "title": "Catat apa yang membantu",
         "body": "Satu baris supaya anda boleh kembali kepadanya"
       }
-    }
+    },
+    "badge": "Semakan pantas · 30 saat"
   },
   "savedWorkCard": {
     "title": "Kerja tersimpan anda",
@@ -2354,7 +2370,9 @@
     "done": "Selesai",
     "removeAriaLabel": "Alih keluar {{label}} daripada kerja tersimpan",
     "removeTitle": "Alih keluar daripada kerja tersimpan",
-    "seeAll": "Lihat semua"
+    "seeAll": "Lihat semua",
+    "pickUp": "Sambung dari tempat anda berhenti",
+    "more": "Lihat semua"
   },
   "savedWorkPage": {
     "backToDashboard": "Kembali ke papan pemuka",
@@ -2374,7 +2392,16 @@
       "title": "Kerja tersimpan",
       "description": "Semua yang anda mulakan dan simpan. Sambung dari tempat anda berhenti."
     },
-    "back": "Kembali"
+    "back": "Kembali",
+    "continue": "Teruskan",
+    "started": "Dimulakan {{when}}",
+    "markDone": "Tandakan selesai",
+    "removeShort": "Buang",
+    "headingPlain": "Kerja tersimpan",
+    "subtitlePlain": "Sambung dari tempat anda berhenti.",
+    "emptyPlain": "Tiada apa-apa sedang berjalan. Apa sahaja yang anda mulakan dan tinggalkan akan menunggu di sini.",
+    "browseToolkit": "Layari Kit Alat",
+    "seeFinished": "Lihat kerja yang selesai dalam Sejarah"
   },
   "sectionHeader": {
     "showLess": "Tunjukkan kurang",
@@ -2473,7 +2500,9 @@
       "better": "Berasa lebih baik selepas itu",
       "same": "Berasa lebih kurang sama",
       "worse": "Berasa lebih teruk"
-    }
+    },
+    "moodValue": "Mood {{value}}/10",
+    "stressValue": "Tekanan {{value}}/10"
   },
   "journalCard": {
     "guidedJournal": "JURNAL BERPANDU",
@@ -2481,7 +2510,8 @@
     "journal": "JURNAL",
     "untitledEntry": "Catatan tanpa tajuk",
     "wordCount_one": "{{count}} perkataan",
-    "wordCount_other": "{{count}} perkataan"
+    "wordCount_other": "{{count}} perkataan",
+    "unsentLetter": "Surat tidak dihantar · tidak pernah dihantar"
   },
   "entryDetailDialog": {
     "logged": "Direkodkan",
@@ -2591,7 +2621,12 @@
     "minutes": "{{count}} min",
     "markDone": "Tandakan {{title}} selesai",
     "completedLabel": "{{title}}: selesai",
-    "forArea": "Untuk {{area}}"
+    "forArea": "Untuk {{area}}",
+    "subtitleCount": "{{count}} langkah pendek, kira-kira {{minutes}} minit kesemuanya.",
+    "subtitleCountOnly": "{{count}} langkah pendek untuk hari ini.",
+    "for": "Untuk:",
+    "emptyPlain": "Langkah anda untuk hari ini sedang disediakan.",
+    "refresh": "Muat semula"
   },
   "activityPage": {
     "title": "Aktiviti & Rentetan",
@@ -2720,7 +2755,9 @@
       "title": "Mood dari semasa ke semasa",
       "notEnoughData": "Belum cukup semakan mood untuk melukis trend.",
       "tooltip": "Mood: {{score}}/10",
-      "sessionDay": "Hari bertanda mempunyai sesi terapi"
+      "sessionDay": "Hari bertanda mempunyai sesi terapi",
+      "dotLegend": "Hari anda membuat semakan",
+      "avgLegend": "Purata anda ({{avg}})"
     },
     "streak": {
       "none": "Buat semakan hari ini untuk memulakan rentetan.",
@@ -2746,8 +2783,10 @@
     "dismissCancel": "Batal",
     "dismissConfirmAction": "Tidak berkaitan",
     "redesign": {
-      "title": "Kemajuan"
-    }
+      "title": "Kemajuan",
+      "subtitlePlain": "Keadaan anda, daripada semakan anda."
+    },
+    "showMore": "Tunjuk {{count}} lagi"
   },
   "historyPage": {
     "eyebrow": "Sejarah",
@@ -2776,7 +2815,10 @@
       "title": "Disimpan daripada Kit Alat",
       "seeAll": "Lihat semua"
     },
-    "subtitleV2": "Semua yang anda tulis, di satu tempat."
+    "subtitleV2": "Semua yang anda tulis, di satu tempat.",
+    "tryAgain": "Cuba lagi",
+    "loadMoreFailed": "Tidak dapat memuatkan lebih banyak catatan",
+    "loadError": "Tidak dapat memuatkan sejarah anda. Periksa sambungan anda dan cuba lagi."
   },
   "insightReflectionPage": {
     "defaultTitle": "Satu renungan",
@@ -2839,7 +2881,8 @@
       "therapist": "Ahli terapi anda akan melihat ini dalam ringkasan mingguan anda.",
       "viewTimeline": "Lihat Sejarah anda",
       "continueHome": "Teruskan ke laman utama"
-    }
+    },
+    "unsavedWhat": "jawapan anda kepada soalan-soalan ini"
   },
   "eveningRitualPage": {
     "steps": {
@@ -2877,7 +2920,9 @@
     "doneTitle": "Itu sudah memadai untuk malam ini.",
     "doneBody": "Anda telah menutup hari. Tidurlah apabila anda boleh.",
     "seeInHistory": "Lihat dalam sejarah anda",
-    "backToDashboard": "Kembali ke papan pemuka"
+    "backToDashboard": "Kembali ke papan pemuka",
+    "stepProgress": "Langkah {{current}} daripada {{total}}",
+    "unsavedWhat": "jawapan anda kepada soalan malam ini"
   },
   "focusAreasCard": {
     "title": "Bidang Fokus Anda",
@@ -2940,7 +2985,20 @@
     "myDayHint": "Bila anda bangun, bekerja atau belajar, siapa yang bersama anda, waktu petang anda dan bila anda tidur. Langkah hari ini disesuaikan dengan perkara ini.",
     "myDayPlaceholder": "cth. Bangun pukul 7, perjalanan 8 hingga 9, bekerja hingga 5, gim pada hari Selasa, anak-anak tidur pukul 8, tidur sekitar 11",
     "notRightNow": "Saya lebih suka tidak memberitahu sekarang",
-    "savedShort": "Disimpan"
+    "savedShort": "Disimpan",
+    "continue": "Teruskan",
+    "detailsTitle": "Ceritakan sedikit lagi",
+    "titlePlain": "Apa yang anda mahu dibantu?",
+    "detailsSubtitlePlain": "Pilihan. Ia membantu langkah harian anda sesuai dengan hidup anda.",
+    "subtitlePlain": "Pilih seberapa banyak yang sesuai. Anda boleh mengubahnya bila-bila masa.",
+    "areasLabel": "Bidang",
+    "chosenCount": "{{count}} dipilih",
+    "contextTitle": "Sedikit lagi, jika anda mahu",
+    "contextSubtitle": "Pilihan. Sebaris tentang apa yang berlaku membantu Fokus hari ini memberikan langkah yang sesuai dengan anda.",
+    "contextPlaceholder": "Apa yang sedang berlaku dengan perkara ini?",
+    "noneChosen": "Pilih sekurang-kurangnya satu bidang dahulu.",
+    "chooseOne": "Pilih sekurang-kurangnya satu",
+    "showMySteps": "Simpan dan tunjukkan langkah saya"
   },
   "dashboardPage": {
     "spiraling": "Fikiran berpusar?",
@@ -3198,7 +3256,8 @@
       "partner": "pasangan anda",
       "mentioned": "{{label}} timbul dalam {{count}} semakan.",
       "better": "Dalam {{count}} semakan yang menyebut {{label}}, mood anda lebih tinggi daripada biasa.",
-      "harder": "Dalam {{count}} semakan yang menyebut {{label}}, mood anda lebih rendah daripada biasa."
+      "harder": "Dalam {{count}} semakan yang menyebut {{label}}, mood anda lebih rendah daripada biasa.",
+      "helpsOn": "Membantu {{count}} kali pada hari anda menyebut {{label}}."
     }
   },
   "notices": {
@@ -3588,7 +3647,8 @@
     "age": {
       "question": "Berapakah umur anda?",
       "shortHint": "Membantu {{name}} menyesuaikan sesi anda.",
-      "short": "Umur"
+      "short": "Umur",
+      "label": "Umur anda"
     },
     "heading": "Borang pengambilan anda",
     "edit": "Edit",
@@ -3600,7 +3660,26 @@
     "skip": "Langkau",
     "reviewTitle": "Semak dan hantar",
     "skipped": "Dilangkau",
-    "consentShort": "Saya bersetuju menjalani terapi dengan {{name}} melalui Theralink, dan berkongsi jawapan ini dengan mereka."
+    "consentShort": "Saya bersetuju menjalani terapi dengan {{name}} melalui Theralink, dan berkongsi jawapan ini dengan mereka.",
+    "presentingRequired": "Sila terangkan dahulu apa yang membawa anda ke terapi.",
+    "ageInvalid": "Sila masukkan umur anda sebagai nombor.",
+    "country": {
+      "label": "Negara (pilihan)",
+      "placeholder": "Contohnya: United Kingdom"
+    },
+    "pronouns": {
+      "label": "Kata ganti nama (pilihan)",
+      "placeholder": "Contohnya: dia (perempuan)"
+    },
+    "availability": {
+      "label": "Bilakah anda biasanya lapang? (pilihan)",
+      "placeholder": "Contohnya: petang hari bekerja, pagi Sabtu"
+    },
+    "supportPreference": {
+      "label": "Apakah jenis sokongan yang sesuai dengan anda? (pilihan)",
+      "placeholder": "Contohnya: seseorang yang memberi saya perkara praktikal untuk dicuba, atau seseorang yang kebanyakannya mendengar."
+    },
+    "unsavedWhat": "jawapan yang anda ubah pada borang ini"
   },
   "intakeFormCard": {
     "title": "Bantu ahli terapi anda mengenali anda",
@@ -3663,8 +3742,18 @@
   },
   "rail": {
     "quoteSteady": "Langkah kecil yang stabil tetap dikira. Kembalilah bila-bila masa anda perlu.",
-    "last7": "7 hari lalu",
-    "thisWeek": "Minggu ini"
+    "last7": "7 hari terakhir",
+    "thisWeek": "Minggu ini",
+    "steadiness": "Kestabilan",
+    "steadinessNote": "Diambil daripada {{count}} hari anda membuat semakan.",
+    "steadinessEmpty": "Buat semakan pada dua hari berbeza dan garis kestabilan anda akan mula dipaparkan di sini.",
+    "toolkit": "Latihan Kit Alat",
+    "conversations": "Perbualan yang menyokong",
+    "library": "Sumber Perpustakaan",
+    "smallSteps": "Langkah kecil lama-lama jadi banyak.",
+    "weekCount": "{{count}} hari semakan setakat ini",
+    "checkedIn": "sudah buat semakan",
+    "notCheckedIn": "tiada semakan"
   },
   "premiumHome": {
     "focusEyebrow": "Fokus hari ini",
@@ -3682,7 +3771,15 @@
     "homework": "Kerja rumah",
     "momentsTitle": "Detik",
     "seeAllMoments": "Lihat semua Detik",
-    "momentsBody": "Langkah berpandu pendek untuk saat sukar. Pilih yang paling hampir."
+    "momentsBody": "Langkah berpandu pendek untuk saat sukar. Pilih yang paling hampir.",
+    "allDoneTitle": "Anda sudah selesai untuk hari ini",
+    "restingBody": "Berehat juga sebahagian daripada usaha ini. Langkah baharu akan sedia untuk anda pagi esok.",
+    "comeBackTomorrow": "Hari ini sudah selesai. Kembalilah esok untuk langkah anda yang seterusnya.",
+    "welcomeBack": "Selamat kembali. Tiada rentetan hari yang perlu dijaga di sini, hanya satu langkah kecil apabila anda bersedia.",
+    "resetBody": "Berdasarkan semakan anda. Ambil satu atau dua minit untuk diri sendiri sekarang.",
+    "allDoneTag": "Semua selesai",
+    "chooseFocusAreas": "Pilih bidang fokus anda",
+    "seeCompleted": "Lihat langkah yang selesai"
   },
   "lookBack": {
     "month": "Ulasan bulanan anda",
@@ -3769,7 +3866,19 @@
   "connectSharing": {
     "rows": {
       "optional": "Pilihan",
-      "historyTitle": "Kongsi juga catatan lama saya"
+      "historyTitle": "Kongsi juga catatan lama saya",
+      "askTitle": "Belum ada apa-apa dikongsi",
+      "askBody": "Selepas anda menerima, kami akan bertanya apa yang anda mahu kongsi",
+      "safetyTitle": "Amaran keselamatan",
+      "safetyBody": "Jika sesuatu yang anda tulis menunjukkan anda mungkin dalam bahaya, ahli terapi anda mungkin diberitahu",
+      "stopTitle": "Berhenti bila-bila masa",
+      "stopBody": "Putuskan sambungan dan perkongsian tamat serta-merta",
+      "seesTitle": "Mereka melihat aktiviti anda",
+      "seesBody": "Semakan, penulisan dan amalan",
+      "privateTitle": "Anda pilih apa yang peribadi",
+      "privateBody": "Matikan sesuatu di Privasi. Sembang Thera kekal peribadi.",
+      "heading": "Jika anda menerima",
+      "historyBody": "Catatan dari sebelum Disember 2026. Ubah kemudian di Ahli terapi saya."
     },
     "askSees": "Tiada apa-apa pada mulanya. Sebaik sahaja anda berhubung, kami akan bertanya apa yang anda mahu kongsi.",
     "askNever": "Penilaian mood anda dan perbualan anda dengan Thera tidak pernah dipaparkan. Jika sesuatu yang anda tulis menunjukkan anda mungkin dalam bahaya, ahli terapi anda mungkin menerima amaran keselamatan.",
@@ -3789,7 +3898,9 @@
     "back": "Utama",
     "subtitle": "Bantuan berpandu pendek untuk saat sukar yang biasa. Anda tidak keseorangan dalam mana-mana satu pun.",
     "captureTitle": "Catat satu detik",
-    "captureBody": "Simpan perasaan, fikiran atau kejayaan."
+    "captureBody": "Simpan perasaan, fikiran atau kejayaan.",
+    "subtitlePlain": "Bantuan untuk saat ini. Pilih yang sesuai.",
+    "urgent": "Perlukan bantuan segera?"
   },
   "welcomeFirstStep": {
     "dismiss": "Tutup",

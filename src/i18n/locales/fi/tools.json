@@ -20,22 +20,22 @@
         "tools": {
           "thought-challenge": {
             "title": "Ajatusten haastaminen",
-            "description": "Tunnista ja uudelleenjäsennä negatiivisia ajattelukaavoja",
+            "description": "Tunnista haitallinen ajatus ja etsi reilumpi",
             "time": "3–5 min"
           },
           "belief-examination": {
             "title": "Uskomusten tarkastelu",
-            "description": "Haasta ankaraa sisäistä kritiikkiä ja perususkomuksia",
+            "description": "Vastaa ankaralle sisäiselle äänelle lempeämmin",
             "time": "5 min"
           },
           "worry-tree": {
             "title": "Huolipuu",
-            "description": "Päätä, vaatiiko huoli toimintaa vai kannattaako se päästää irti",
+            "description": "Päätä, toimitko huolen suhteen vai päästätkö siitä irti",
             "time": "3 min"
           },
           "exposure-ladder": {
             "title": "Altistustikapuu",
-            "description": "Kohtaa pelkoja vaihe vaiheelta seurannan avulla",
+            "description": "Kohtaa pelko pienin, turvallisin askelin",
             "time": "10 min"
           },
           "leaves-stream": {
@@ -47,6 +47,76 @@
             "title": "Hylkäämisen uudelleenjäsennys",
             "description": "Erota se, mitä tapahtui, tarinasta, jota kerrot itsellesi",
             "time": "5 min"
+          },
+          "park-the-worry": {
+            "title": "Laita huoli odottamaan",
+            "description": "Kirjoita se ylös ja valitse aika, jolloin palaat siihen",
+            "time": "3 min"
+          },
+          "test-a-worry": {
+            "title": "Testaa huolta",
+            "description": "Tee huolesta pieni koe ja katso, mitä tapahtuu",
+            "time": "6 min"
+          },
+          "ride-out-a-compulsion": {
+            "time": "6 min",
+            "title": "Selviä pakkotoiminnon yli",
+            "description": "Lykkää pakkotoimintoa tai jätä se tekemättä ja katso, mitä tapahtuu"
+          },
+          "performance-prep": {
+            "time": "6 min",
+            "title": "Esiintymiseen valmistautuminen",
+            "description": "Valmistaudu esitykseen, haastatteluun tai kokeeseen"
+          },
+          "looking-back": {
+            "time": "6 min",
+            "title": "Katse taakse uusin silmin",
+            "description": "Katso menneisyyttäsi sillä, mitä tiedät nyt"
+          },
+          "identity-reflection": {
+            "time": "6 min",
+            "title": "Kuka olen, omaan tahtiini",
+            "description": "Tutki, kuka olet, ilman määräaikaa"
+          },
+          "faith-values": {
+            "time": "6 min",
+            "title": "Usko ja arvot",
+            "description": "Epäilykset, kysymykset ja se, mikä on yhä tärkeää"
+          },
+          "living-with-illness": {
+            "time": "6 min",
+            "title": "Elämää sairauden rinnalla",
+            "description": "Pidä kiinni siitä, mikä on tärkeää"
+          },
+          "comparison-check": {
+            "title": "Vertailun tarkistus",
+            "description": "Kun joku toinen tuntuu olevan edelläsi",
+            "time": "4 min"
+          },
+          "rejection-check": {
+            "time": "4 min",
+            "title": "Torjuttiinko minut todella?",
+            "description": "Tarkista tosiasiat, kun torjunta sattuu kovasti"
+          },
+          "panic-record": {
+            "title": "Paniikkikirjaus",
+            "description": "Ymmärrä paniikkikohtausta",
+            "time": "5 min"
+          },
+          "health-worry-check": {
+            "time": "5 min",
+            "title": "Terveyshuolen tarkistus",
+            "description": "Käy terveyshuoli läpi ilman tarkistelua"
+          },
+          "after-social-event": {
+            "time": "5 min",
+            "title": "Sosiaalisen tilanteen jälkeen",
+            "description": "Reilu katsaus sen sijaan, että kelaat sitä yhä uudelleen"
+          },
+          "body-checking": {
+            "time": "5 min",
+            "title": "Kehon tarkkailun katkaiseminen",
+            "description": "Vähemmän tarkkailua, vertailua ja piilottelua"
           }
         }
       },
@@ -57,32 +127,32 @@
         "tools": {
           "breathing": {
             "title": "Hengityksen säätely",
-            "description": "Ohjattua hengitystä hermoston rauhoittamiseksi",
+            "description": "Hidas hengitys kehon rauhoittamiseen",
             "time": "2–5 min"
           },
           "grounding": {
             "title": "Maadoitusharjoitus",
-            "description": "5-4-3-2-1-aistimaadoitusmenetelmä",
+            "description": "Palaa tähän huoneeseen viiden aistin avulla",
             "time": "3 min"
           },
           "tipp": {
             "title": "TIPP-taito",
-            "description": "DBT:n fysiologinen tekniikka. vähentää voimakkaita tunteita nopeasti",
+            "description": "Neljä nopeaa tapaa laskea voimakas tunne nopeasti",
             "time": "5 min"
           },
           "urge-surfing": {
             "title": "Himojen ratsastus",
-            "description": "Kestä himoja niiden mukaan toimimatta",
+            "description": "Selviä mieliteon yli toimimatta sen mukaan",
             "time": "15 min"
           },
           "safe-place": {
-            "title": "Turvapaikan visualisointi",
-            "description": "Rakenna mielen turvapaikka kuormittaville hetkille",
+            "title": "Turvapaikka",
+            "description": "Kuvittele rauhallinen paikka, johon voit palata",
             "time": "5 min"
           },
           "self-soothing": {
             "title": "Itsensä rauhoittamisen pakki",
-            "description": "Henkilökohtainen 5-aistin selviytymisvalikko kuormitukseen",
+            "description": "Oma listasi lohduttavista asioista jokaiselle aistille",
             "time": "5 min"
           },
           "opposite-action": {
@@ -92,8 +162,93 @@
           },
           "vagus-reset": {
             "title": "Kehon palautus",
-            "description": "Hitaita uloshengityksiä, hyräilyä ja ympäristöön suuntautumista hermoston rauhoittamiseksi",
+            "description": "Hitaita hengityksiä, hyräilyä ja ympärille katselua kehon rauhoittamiseen",
             "time": "3 min"
+          },
+          "needs-you-missed": {
+            "time": "6 min",
+            "title": "Mitä silloin tarvitsin",
+            "description": "Yhdistä voimakas reaktio lapsuuden aikaiseen tarpeeseen"
+          },
+          "know-your-window": {
+            "time": "6 min",
+            "title": "Tunne sietoikkunasi",
+            "description": "Kartoita kuormittumisen ja lamaantumisen merkkisi"
+          },
+          "fertility-care-plan": {
+            "time": "6 min",
+            "title": "Itsestäni huolehtiminen lapsitoiveen aikana",
+            "description": "Suunnitelma vaikeisiin hetkiin, kun yrität saada lasta"
+          },
+          "grief-and-life": {
+            "time": "6 min",
+            "title": "Suru ja elämä sen rinnalla",
+            "description": "Aikaa muistaa ja aikaa rakentaa uudelleen"
+          },
+          "contact-decision": {
+            "time": "6 min",
+            "title": "Yhteydenpidosta päättäminen",
+            "description": "Millainen yhteys perheeseen tuntuu oikealta"
+          },
+          "between-cultures": {
+            "time": "6 min",
+            "title": "Kahden kulttuurin välissä",
+            "description": "Mitä haluat säilyttää kummastakin"
+          },
+          "after-racism": {
+            "time": "6 min",
+            "title": "Rasistisen kokemuksen jälkeen",
+            "description": "Mitä tapahtui ja mitä tarvitset"
+          },
+          "kind-to-yourself": {
+            "time": "4 min",
+            "title": "Ole lempeä itsellesi",
+            "description": "Puhu itsellesi kuin ystävälle"
+          },
+          "repair-with-child": {
+            "time": "4 min",
+            "title": "Välien korjaaminen lapseni kanssa",
+            "description": "Löytäkää taas toisenne vaikean hetken jälkeen"
+          },
+          "under-the-anger": {
+            "time": "5 min",
+            "title": "Mitä vihan alla on",
+            "description": "Löydä hiljaisempi tunne ja se, mitä tarvitset"
+          },
+          "coming-back-to-now": {
+            "time": "5 min",
+            "title": "Takaisin tähän hetkeen",
+            "description": "Suunnitelma, kun olo on kaukainen tai epätodellinen"
+          },
+          "co-parenting-message": {
+            "time": "5 min",
+            "title": "Viesti toiselle vanhemmalle",
+            "description": "Rauhallinen, selkeä viesti lapsen toiselle vanhemmalle"
+          },
+          "butterfly-tap": {
+            "title": "Perhostaputus",
+            "description": "Hitaat vuorottaiset taputukset ahdistuneen kehon rauhoittamiseen",
+            "time": "2 min"
+          },
+          "after-betrayal": {
+            "title": "Petetyksi tulemisen jälkeen",
+            "description": "Erottele, mitä tiedät, mitä tarvitset ja minkä voit jättää toistaiseksi",
+            "time": "7 min"
+          },
+          "before-goodbye": {
+            "time": "7 min",
+            "title": "Ennen jäähyväisiä",
+            "description": "Mitä sanoa ja tehdä, kun joku on hyvin sairas"
+          },
+          "coming-out-plan": {
+            "time": "7 min",
+            "title": "Kertominen siitä, kuka olen",
+            "description": "Kerronko, kenelle ja miten, turvallisesti"
+          },
+          "carrying-what-happened": {
+            "title": "Tapahtuneen kantaminen",
+            "description": "Syyllisyys, vastuu ja yksi askel hyvittämiseen",
+            "time": "8 min"
           }
         }
       },
@@ -104,27 +259,27 @@
         "tools": {
           "behaviour-log": {
             "title": "Käyttäytymisloki",
-            "description": "Aikatauluta toimintaa, joka tuo mielihyvää ja onnistumisen tunnetta",
+            "description": "Suunnittele pieniä tekemisiä, jotka kohentavat mielialaa",
             "time": "5 min"
           },
           "rumination-timer": {
-            "title": "Märehtimisajastin",
-            "description": "Rajaa liiallinen murehtiminen keskitettyyn ikkunaan ja ohjaa huomio muualle",
+            "title": "Ylianalysoinnin ajastin",
+            "description": "Anna ajatusten pyörittelylle lyhyt aikaraja ja jatka sitten eteenpäin",
             "time": "10 min"
           },
           "trigger-tracker": {
             "title": "Laukaisijaseuranta",
-            "description": "Kirjaa laukaisijat, tunteet ja reaktiot. huomaa kaavoja ajan myötä",
+            "description": "Kirjaa, mikä laukaisi reaktiosi, ja huomaa kaavat",
             "time": "3 min"
           },
           "energy-audit": {
             "title": "Energia-auditointi",
-            "description": "Kartoita, mikä kuluttaa ja palauttaa energiaasi joka päivä",
+            "description": "Katso, mikä kuluttaa voimiasi ja mikä täyttää ne taas",
             "time": "5 min"
           },
           "boundary-builder": {
             "title": "Rajojen rakentaja",
-            "description": "Määrittele, harjoittele ja seuraa henkilökohtaisia rajojasi",
+            "description": "Päätä rajasta ja harjoittele sen sanomista",
             "time": "8 min"
           },
           "joy-menu": {
@@ -138,7 +293,119 @@
             "time": "3 min"
           },
           "relapse-plan": {
-            "title": "Retkahduksen ehkäisysuunnitelma"
+            "title": "Retkahduksen ehkäisysuunnitelma",
+            "time": "8 min",
+            "description": "Suojaa tekemiäsi muutoksia"
+          },
+          "three-good-things": {
+            "time": "3 min",
+            "title": "Kolme hyvää asiaa",
+            "description": "Päätä päivä huomaamalla, mikä meni hyvin"
+          },
+          "cycle-mood-diary": {
+            "time": "3 min",
+            "title": "Kierron ja mielialan päiväkirja",
+            "description": "Huomaa kaavat, jotka voit kertoa lääkärillesi"
+          },
+          "energy-and-masking": {
+            "time": "6 min",
+            "title": "Energian ja maskaamisen kartta",
+            "description": "Katso, mikä kuluttaa energiaasi ja mikä palauttaa sitä"
+          },
+          "prepare-for-appointment": {
+            "time": "6 min",
+            "title": "Valmistaudu vastaanottokäyntiin",
+            "description": "Tunne enemmän hallintaa ennen hoitokäyntiä"
+          },
+          "after-job-loss": {
+            "time": "6 min",
+            "title": "Työpaikan menettämisen jälkeen",
+            "description": "Tunteet, raha, rutiinit ja seuraavat askeleet"
+          },
+          "sensory-profile": {
+            "time": "6 min",
+            "title": "Aistiprofiilini",
+            "description": "Mikä kuluttaa voimiasi ja mikä auttaa"
+          },
+          "adjustments-plan": {
+            "time": "6 min",
+            "title": "Tarvitsemani mukautukset",
+            "description": "Mikä auttaisi töissä tai opinnoissa ja miten pyytää sitä"
+          },
+          "gambling-barriers": {
+            "time": "6 min",
+            "title": "Rahapelaamisen esteet",
+            "description": "Jätä aikaa ja välimatkaa mieliteon ja vedon väliin"
+          },
+          "ed-support-plan": {
+            "time": "6 min",
+            "title": "Syömishäiriön tukisuunnitelma",
+            "description": "Kenelle kertoa ja miten saada apua"
+          },
+          "regular-eating": {
+            "time": "6 min",
+            "title": "Säännöllisen syömisen suunnitelma",
+            "description": "Ruoka-ajat, ei määrät, ahmimiskierteen katkaisemiseksi"
+          },
+          "pacing-plan": {
+            "time": "6 min",
+            "title": "Energiani rytmittäminen",
+            "description": "Tasaisia päiviä huippujen ja romahdusten sijaan"
+          },
+          "reach-out": {
+            "time": "4 min",
+            "title": "Ota yhteyttä",
+            "description": "Luonnostele jollekulle lyhyt, paineeton viesti"
+          },
+          "new-parent-check": {
+            "time": "4 min",
+            "title": "Tuoreen vanhemman tilannekatsaus",
+            "description": "Miten sinulla oikeasti menee vauvan syntymän jälkeen"
+          },
+          "one-small-win": {
+            "time": "5 min",
+            "title": "Yksi pieni voitto",
+            "description": "Kutista jumiutunut päivä yhdeksi viiden minuutin tehtäväksi"
+          },
+          "adhd-day-setup": {
+            "time": "5 min",
+            "title": "Järjestä päiväsi omalla tavallasi",
+            "description": "Suunnittele päivä, joka sopii tarkkaavuutesi toimintaan"
+          },
+          "carer-load": {
+            "time": "5 min",
+            "title": "Mitä kannan",
+            "description": "Näe, mitä teet omaisen hoitajana, ja jaa osa siitä"
+          },
+          "screen-reset": {
+            "time": "5 min",
+            "title": "Ruutuajan nollaus",
+            "description": "Tee puhelimen laskemisesta helpompaa"
+          },
+          "new-food-steps": {
+            "time": "5 min",
+            "title": "Uuden ruoan kokeileminen",
+            "description": "Pienin askelin turvalliselta tuntuvista ruoista eteenpäin"
+          },
+          "drinking-check": {
+            "time": "7 min",
+            "title": "Tarkastele juomistasi",
+            "description": "Aseta tavoite ja suunnittele riskihetket"
+          },
+          "loved-one-uses": {
+            "time": "7 min",
+            "title": "Kun läheiseni käyttää päihteitä",
+            "description": "Rajat, itsestä huolehtiminen ja mitä sanoa"
+          },
+          "solve-one-problem": {
+            "time": "8 min",
+            "title": "Ratkaise yksi ongelma",
+            "description": "Vaihtoehdot ja sitten yksi ensimmäinen askel tälle päivälle"
+          },
+          "letter-someone-you-miss": {
+            "title": "Kirje jollekulle, jota ikävöit",
+            "description": "Sano se, mikä jäi sanomatta. Ei lähetetä koskaan.",
+            "time": "10 min"
           }
         }
       },
@@ -149,27 +416,27 @@
         "tools": {
           "anxiety-cycle": {
             "title": "Ahdistuskehä",
-            "description": "Ymmärrä laukaisija → välttely → vahvistuminen -kierre",
+            "description": "Miten pelon välttely pitää ahdistusta yllä",
             "time": "3 min"
           },
           "cognitive-distortions": {
             "title": "Kognitiiviset vääristymät",
-            "description": "10 yleistä ajatteluansaa esimerkkeineen ja korjauksineen",
+            "description": "10 yleistä ajatusansaa ja miten tunnistat ne",
             "time": "5 min"
           },
           "stress-response": {
             "title": "Stressireaktio",
-            "description": "Taisto, pako, jäätyminen ja mielistely selitettynä",
+            "description": "Taistele, pakene, jähmety ja miellytä, selitettynä yksinkertaisesti",
             "time": "3 min"
           },
           "attachment-styles": {
             "title": "Kiintymystyylit",
-            "description": "Turvallinen, ahdistunut, välttelevä ja järjestäytymätön kaava",
+            "description": "Miten varhaiset siteet muovaavat sitä, miten luot yhteyksiä nyt",
             "time": "4 min"
           },
           "window-of-tolerance": {
             "title": "Sietoikkuna",
-            "description": "Yli- ja alivireystilat ja miten pysyä säädellyssä tilassa",
+            "description": "Huomaa, milloin olet ylivirittynyt tai lamaantunut",
             "time": "3 min"
           }
         }
@@ -181,12 +448,12 @@
         "tools": {
           "habit-tracker": {
             "title": "Tapaseuranta",
-            "description": "Seuraa päivittäisiä tapoja viikoittaisella suoritusruudukolla",
+            "description": "Merkitse viikon pienet päivittäiset tavat tehdyiksi",
             "time": "2 min"
           },
           "micro-goals": {
-            "title": "Mikrotehtävätavoitteet",
-            "description": "Pilko tavoitteet pieniin askeliin. seuraa edistymistäsi",
+            "title": "Pienet askeleet",
+            "description": "Pilko tavoite pieniin askeliin",
             "time": "5 min"
           },
           "values-compass": {
@@ -208,13 +475,28 @@
         "tools": {
           "crisis-plan": {
             "title": "Kriisin selviytymissuunnitelma",
-            "description": "Stanley-Brown-turvasuunnitelma. jäsennelty kriisituki",
+            "description": "Askeleesi ja ihmisesi hetkiin, jolloin on todella vaikeaa",
             "time": "15 min"
           },
           "relapse-prevention": {
             "title": "Retkahduksen ehkäisysuunnitelma",
-            "description": "Tunnista laukaisijat, varoitusmerkit ja selviytymisstrategiat",
+            "description": "Tunne varoitusmerkkisi ja se, mikä auttaa",
             "time": "10 min"
+          },
+          "urge-plan": {
+            "time": "6 min",
+            "title": "Kun mieliteko tulee",
+            "description": "Mitä kokeilla ja keneen ottaa yhteyttä"
+          },
+          "ask-someone": {
+            "time": "5 min",
+            "title": "Toisen voinnin kysyminen",
+            "description": "Valmistaudu kysymään ja auta häntä saamaan tukea"
+          },
+          "early-warning-signs": {
+            "time": "7 min",
+            "title": "Varhaiset varoitusmerkkini",
+            "description": "Huomaa muutokset ajoissa ja tiedä, mitä tehdä"
           }
         }
       },
@@ -225,33 +507,38 @@
         "tools": {
           "session-prep": {
             "title": "Istunnon valmistelu",
-            "description": "Valmistele muistiinpanoja seuraavaa terapiaistuntoa varten. terapeutti näkee ne",
+            "description": "Muistiinpanoja seuraavaan istuntoon. Terapeuttisi näkee ne",
             "time": "5 min"
           },
           "weekly-reflection": {
             "title": "Viikon pohdinta",
-            "description": "Kolme kehotetta viikon päättämiseksi tarkoituksella",
+            "description": "Kolme kysymystä viikon päätteeksi",
             "time": "5 min"
           },
           "worry-time": {
-            "title": "Huoliajan ajoitin",
-            "description": "Rajaa huoli määrättyyn aikaikkunaan, jotta se ei vie valtaa",
+            "title": "Huolihetki",
+            "description": "Varaa murehtimiselle lyhyt päivittäinen aika",
             "time": "5 min"
           },
           "change-readiness": {
             "title": "Muutosvalmius",
-            "description": "Tunnista muutosvaiheesi ja se, mikä vie sinua eteenpäin",
+            "description": "Katso, missä vaiheessa muutosta olet ja mikä auttaa seuraavaksi",
             "time": "10 min"
           },
           "communication-templates": {
             "title": "Viestintäskriptit",
-            "description": "Valmiita käsikirjoituksia vaikeisiin keskusteluihin",
+            "description": "Sanoja vaikeisiin keskusteluihin",
             "time": "5 min"
           },
           "social-confidence": {
-            "title": "Sosiaalisen varmuuden seuranta",
-            "description": "Aseta ja seuraa pieniä sosiaalisia altistushaasteita",
+            "title": "Sosiaalinen itsevarmuus",
+            "description": "Pieniä sosiaalisia haasteita itsevarmuuden rakentamiseen",
             "time": "5 min"
+          },
+          "ask-for-what-you-need": {
+            "time": "6 min",
+            "title": "Pyydä, mitä tarvitset",
+            "description": "Muotoile selkeä, ystävällinen pyyntö tai kieltäytyminen"
           }
         }
       },
@@ -262,17 +549,17 @@
         "tools": {
           "reset": {
             "title": "2 minuutin palautus",
-            "description": "Nopea rauhoittuminen. hengitys ja maadoitus yhdessä",
+            "description": "Hengitystä ja maadoitusta kahdessa minuutissa",
             "time": "2 min"
           },
           "focus-block": {
             "title": "Keskittymislohko",
-            "description": "Pomodoro-tyylinen syväntyö häiriölokilla",
-            "time": "Pomodoro"
+            "description": "Ajastettu työjakso lyhyillä tauoilla",
+            "time": "25 min"
           },
           "burnout-check": {
-            "title": "Loppuunpalamisdiagnostiikka",
-            "description": "Mittaa loppuunpalaminen kolmessa kliinisessä ulottuvuudessa",
+            "title": "Uupumuksen tarkistus",
+            "description": "Tarkista kolmella osa-alueella, kuinka loppuun kulunut olet",
             "time": "5 min"
           },
           "shame-ease": {
@@ -321,57 +608,144 @@
             "time": "3 min"
           },
           "come-back-to-now": {
-            "title": "Palaa tähän huoneeseen"
+            "title": "Palaa tähän huoneeseen",
+            "time": "3 min",
+            "description": "Tunne taas olevasi läsnä, kun kaikki tuntuu kaukaiselta"
           },
           "low-mood-lift": {
-            "title": "Kevennä raskasta mieltä"
+            "title": "Kevennä raskasta mieltä",
+            "time": "3 min",
+            "description": "Yksi pieni, lempeä askel, kun kaikki tuntuu raskaalta"
           },
           "cant-sleep-settle": {
-            "title": "Rauhoitu uneen"
+            "title": "Rauhoitu uneen",
+            "time": "5 min",
+            "description": "Hiljennä kiireinen mieli, kun et saa unta"
           },
           "pressure-feeling-stuck": {
             "title": "Jumissa olemisen tunne",
-            "description": "Liiku vähän ja löydä yksi seuraava askel"
+            "description": "Liiku vähän ja löydä yksi seuraava askel",
+            "time": "3 min"
           },
           "pressure-starting-again": {
             "title": "Alusta aloittaminen",
-            "description": "Nouse takaisin jaloillesi takaiskun jälkeen, lempeästi"
+            "description": "Nouse takaisin jaloillesi takaiskun jälkeen, lempeästi",
+            "time": "3 min"
           },
           "pressure-not-enough": {
             "title": "En tee tarpeeksi",
-            "description": "Laske, mitä teit, ja päätä, mikä riittää tänään"
+            "description": "Laske, mitä teit, ja päätä, mikä riittää tänään",
+            "time": "3 min"
           },
           "pressure-all-or-nothing": {
             "title": "Kaikki tai ei mitään -ajattelu",
-            "description": "Löydä keskitie täydellisen ja turhan väliltä"
+            "description": "Löydä keskitie täydellisen ja turhan väliltä",
+            "time": "3 min"
           },
           "pressure-control-everything": {
             "title": "Tarve hallita kaikkea",
-            "description": "Erota se, mihin voit vaikuttaa, siitä, minkä voit antaa olla"
+            "description": "Erota se, mihin voit vaikuttaa, siitä, minkä voit antaa olla",
+            "time": "3 min"
           },
           "pressure-fear-of-failure": {
-            "description": "Rauhoita pelkoa ja ota yksi pieni rohkea askel"
+            "description": "Rauhoita pelkoa ja ota yksi pieni rohkea askel",
+            "time": "3 min",
+            "title": "Pelkään epäonnistuvani"
           },
           "pressure-rest-guilt": {
-            "description": "Anna itsellesi lupa levätä kunnolla"
+            "description": "Anna itsellesi lupa levätä kunnolla",
+            "time": "3 min",
+            "title": "Lepoa ilman syyllisyyttä"
           },
           "pressure-disappointing-people": {
-            "description": "Rauhoita huoli ja valitse, mikä on sinun kannettavasi"
+            "description": "Rauhoita huoli ja valitse, mikä on sinun kannettavasi",
+            "time": "3 min",
+            "title": "Pelkään tuottavani pettymyksen"
           },
           "pressure-too-hard-on-yourself": {
-            "description": "Vastaa sisäiselle arvostelijallesi niin kuin vastaisit ystävälle"
+            "description": "Vastaa sisäiselle arvostelijallesi niin kuin vastaisit ystävälle",
+            "time": "3 min",
+            "title": "Liian ankara itselle"
           },
           "pressure-overthinking-exhaustion": {
-            "description": "Anna kiireiselle mielellesi paikka, johon laskea asiat"
+            "description": "Anna kiireiselle mielellesi paikka, johon laskea asiat",
+            "time": "3 min",
+            "title": "Uupunut liiasta ajattelusta"
           },
           "pressure-asking-for-help": {
-            "description": "Valitse, keneltä pyydät apua ja millä sanoilla"
+            "description": "Valitse, keneltä pyydät apua ja millä sanoilla",
+            "time": "3 min",
+            "title": "Avun pyytäminen on vaikeaa"
           },
           "pressure-life-figured-out": {
-            "description": "Hellitä aikataulupaineita ja löydä seuraava askel"
+            "description": "Hellitä aikataulupaineita ja löydä seuraava askel",
+            "time": "3 min",
+            "title": "Paine saada elämä hallintaan"
           },
           "sensory-reset": {
-            "title": "Liikaa melua tai valoa"
+            "title": "Liikaa melua tai valoa",
+            "time": "3 min",
+            "description": "Vähennä ärsykkeitä ja rauhoitu, kun kaikki tuntuu kovaääniseltä"
+          },
+          "panic-reset": {
+            "time": "3 min",
+            "title": "Paniikin tasaus",
+            "description": "Hidasta paniikkiaaltoa tahdistetulla hengityksellä ja vakailla sanoilla"
+          },
+          "racing-heart-reset": {
+            "time": "3 min",
+            "title": "Sydämen sykkeen tasaus",
+            "description": "Rauhoita hakkaava sydän vaihe vaiheelta"
+          },
+          "restless-release": {
+            "time": "3 min",
+            "title": "Levottoman kehon purku",
+            "description": "Liikuta levoton energia turvallisesti pois kehosta"
+          },
+          "overwhelm-reset": {
+            "time": "3 min",
+            "title": "Liikaa kerralla",
+            "description": "Kutista paineiden pino yhdeksi seuraavaksi askeleeksi"
+          },
+          "numb-reconnect": {
+            "time": "3 min",
+            "title": "En tunne mitään",
+            "description": "Herättele aisteja lempeästi, kun olo on lattea tai turta"
+          },
+          "thought-loop-break": {
+            "time": "3 min",
+            "title": "Katkaise ajatuskierre",
+            "description": "Astu ulos ylianalysoinnista ja takaisin päivääsi"
+          },
+          "self-doubt-steady": {
+            "time": "3 min",
+            "title": "Tasaa itsensä epäilyä",
+            "description": "Vastaa ankaralle sisäiselle äänelle jollakin reilummalla"
+          },
+          "lonely-ease": {
+            "time": "3 min",
+            "title": "Helpota yksinäisyyttä",
+            "description": "Lempeä tapa tuntea taas yhteyttä"
+          },
+          "pressure-saying-no": {
+            "time": "3 min",
+            "title": "Kieltäytyminen ystävällisesti",
+            "description": "Löydä sanat, joilla suojelet aikaasi"
+          },
+          "message-ex-pause": {
+            "time": "4 min",
+            "title": "Ennen kuin lähetät viestin eksällesi",
+            "description": "Pysäytä mieliteko ja kirjoita se sinne, mistä mitään ei lähetetä"
+          },
+          "ex-on-my-mind": {
+            "time": "4 min",
+            "title": "Kun hän on mielessäsi",
+            "description": "Anna ajatuksille oma aikansa ja palaa sitten tähän päivään"
+          },
+          "anger-cool-down": {
+            "title": "Viilennä viha",
+            "description": "Anna vihan aallon mennä ohi ennen kuin toimit sen mukaan",
+            "time": "90 s"
           }
         }
       },
@@ -382,27 +756,27 @@
         "tools": {
           "phq9": {
             "title": "PHQ-9. Masennus",
-            "description": "Tarkistaa alavireisyyttä, väsymystä ja mielenkiinnon menetystä viimeisten kahden viikon ajalta. Käytä sitä nähdäksesi, lievittyvätkö raskaat jaksot.",
+            "description": "Kartoittaa alakuloa, väsymystä ja kiinnostuksen puutetta viimeisten kahden viikon ajalta. Sen avulla näet, onko vaikea jakso hellittämässä.",
             "time": "2–3 min"
           },
           "gad7": {
             "title": "GAD-7. Ahdistus",
-            "description": "Tarkistaa huolta, jännitystä ja hermostuneisuuden tunnetta viimeisten kahden viikon ajalta. Käytä sitä ahdistuksen seuraamiseen ajan myötä.",
+            "description": "Kartoittaa huolta, jännitystä ja hermostuneisuutta viimeisten kahden viikon ajalta. Sen avulla voit seurata ahdistusta ajan mittaan.",
             "time": "2 min"
           },
           "who5": {
             "title": "WHO-5. Hyvinvointi",
-            "description": "Viisi nopeaa kysymystä rauhallisuudesta, energiasta ja kiinnostuksesta arkeen. Hyvä säännöllinen tarkistus. Korkeampi on parempi.",
+            "description": "Viisi nopeaa kysymystä rauhallisuudesta, energiasta ja kiinnostuksesta arjessa. Hyvä säännöllinen tarkistus. Korkeampi on parempi.",
             "time": "2 min"
           },
           "dass21": {
             "title": "DASS-21. Masennus, ahdistus ja stressi",
-            "description": "Syvempi katsaus, kun stressi, alavireisyys ja jännitys sekoittuvat. Antaa erillisen tuloksen jokaiselle.",
+            "description": "Tarkempi katsaus, kun stressi, alakulo ja jännitys ovat kaikki sekaisin. Antaa jokaisesta erillisen tuloksen.",
             "time": "5 min"
           },
           "assessment-history": {
             "title": "Näytä arviointihistoria",
-            "description": "Katso aiempia tuloksiasi rinnakkain huomataksesi, miten asiat ovat muuttuneet.",
+            "description": "Katso aiemmat tuloksesi rinnakkain ja huomaa, miten asiat ovat muuttuneet.",
             "time": ""
           }
         }
@@ -446,8 +820,8 @@
       },
       "check-in-self": {
         "label": "Itsensä tarkistaminen",
-        "subtitle": "Lyhyitä kysymyssarjoja, joita käytetään laajalti mielenterveydenhuollossa. Jokainen asettaa luvun yhteen osaan sitä, miten voit, jotta voit verrata ajan myötä. Tulokset pysyvät yksityisinä sinulle ja terapeutillesi, jos olet yhteydessä.",
-        "info": "Nämä ovat standardikyselylomakkeita, ei diagnoosi. Valitse se, joka vastaa sitä, mitä haluat seurata, ja toista se parin viikon välein nähdäksesi muutoksen."
+        "subtitle": "Lyhyitä kysymyssarjoja voinnin seuraamiseen ajan mittaan",
+        "info": "Nämä ovat vakiintuneita kyselyjä, eivät diagnoosi. Valitse se, joka vastaa sitä, mitä haluat seurata, ja toista se parin viikon välein, niin näet muutoksen."
       },
       "sleep-difficulties": {
         "label": "Nukkumisvaikeudet",
@@ -455,14 +829,22 @@
         "info": "Lyhyt rauhoittumistarkistuslista, joka perustuu tehokkaimman lääkkeettömän huonon unen lähestymistavan taustalla oleviin tapoihin."
       },
       "rejection": {
-        "label": "Hylkäämisen käsittely",
+        "label": "Torjunta ja sydänsurut",
         "subtitle": "Satutus on todellinen, tarina ei aina ole totta",
         "info": "Erota se, mitä todella tapahtui, tarinasta, jota mielesi kertoo sinulle siitä, mitä se tarkoittaa."
       }
     },
     "assignmentKind": {
-      "moment": "Hetki"
-    }
+      "moment": "Hetki",
+      "practice": "Harjoitus",
+      "writing": "Kirjoitukset",
+      "link": "Linkki",
+      "read": "Lue",
+      "checkup": "Kartoitus",
+      "course": "Kurssi"
+    },
+    "backTo": "Takaisin: {{section}}",
+    "unsavedWhat": "tähän harjoitukseen kirjoittamasi"
   },
   "habitTracker": {
     "title": "Tapaseuranta",
@@ -473,13 +855,16 @@
     "habitAdded": "Tapa lisätty",
     "habitRemoved": "Tapa poistettu",
     "toastSaveFailedTitle": "Muutosta ei voitu tallentaa",
-    "howToSummary": "Seuraa pieniä päivittäisiä tapoja ja katso johdonmukaisuutesi rakentuvan viikon aikana. Ruudukko tekee sarjasi näkyväksi, jotta on helpompi jatkaa.",
+    "howToSummary": "Merkitse pienet päivittäiset tavat tehdyiksi. Ruudukko näyttää viikkosi yhdellä silmäyksellä.",
     "howToSteps": [
       "Lisää tapa, jonka haluat rakentaa. Pidä se pienenä ja tarkkana.",
       "Napauta ruutua tälle päivälle joka kerta kun teet sen.",
       "Katso viikkoa taaksepäin nähdäksesi kaavasi, ei vain tätä päivää.",
       "Poista tapa milloin tahansa, kun se ei enää sovi tarpeisiisi."
-    ]
+    ],
+    "addHabitAriaLabel": "Lisää tapa",
+    "removeHabitAriaLabel": "Poista {{name}}",
+    "toggleDayAriaLabel": "{{habit}}, {{day}}"
   },
   "microTaskGoals": {
     "title": "Mikrotehtävätavoitteet",
@@ -488,13 +873,17 @@
     "taskPlaceholder": "Lisää mikrotehtävä...",
     "emptyState": "Luo ensimmäinen tavoitteesi aloittaaksesi",
     "goalCompleted": "Tavoite saavutettu!",
-    "howToSummary": "Pilko suurempi tavoite pieniin tehtäviin, jotka voit todella merkitä valmiiksi. Vauhti syntyy pienten asioiden valmiiksi saamisesta, ei tavoitteen koosta.",
+    "howToSummary": "Pilko tavoite pieniin tehtäviin, jotka voit rastittaa. Pienten asioiden loppuun saattaminen antaa vauhtia.",
     "howToSteps": [
       "Nimeä tavoite, jota kohti työskentelet.",
       "Pilko se muutamaksi pieneksi, konkreettiseksi tehtäväksi. Riittävän pieneksi suoritettavaksi yhdellä kertaa.",
       "Merkitse tehtävät valmiiksi niiden suorittamisen myötä ja katso edistymispalkin täyttyvän.",
       "Lisää lisää tehtäviä tavoitteen kehittyessä; on ok säätää matkan varrella."
-    ]
+    ],
+    "addGoalAriaLabel": "Lisää tavoite",
+    "goalProgressAriaLabel": "Edistyminen: {{goal}}",
+    "deleteGoalAriaLabel": "Poista {{goal}}",
+    "addTaskAriaLabel": "Lisää tehtävä"
   },
   "exposureLadder": {
     "title": "Altistustikapuu",
@@ -519,7 +908,7 @@
     "added": "Lisätty tikapuihisi",
     "greatProgress": "Hienoa edistymistä!",
     "everyAttempt": "Joka yritys rakentaa voimaa",
-    "cancel": "Peruuta",
+    "cancel": "Palaa takaisin",
     "toastAddFailedTitle": "Kohteen lisääminen epäonnistui",
     "toastRecordFailedTitle": "Yrityksen kirjaaminen epäonnistui",
     "toastDeleteFailedTitle": "Poistaminen epäonnistui"
@@ -535,9 +924,9 @@
     "prev": "Edellinen",
     "next": "Seuraava",
     "back": "Takaisin",
-    "cancel": "Peruuta",
+    "cancel": "Palaa takaisin",
     "cancelConfirmTitle": "Hylätäänkö tämä ajatuksen haastaminen?",
-    "cancelConfirmDescription": "Se, mitä olet toistaiseksi kirjoittanut (tilanne, ajatus, näyttö) menetetään. Tätä ei voi kumota.",
+    "cancelConfirmDescription": "Tähän mennessä kirjoittamasi katoaa. Tätä ei voi kumota.",
     "cancelConfirmKeepGoing": "Jatka",
     "cancelConfirmDiscard": "Hylkää",
     "history": "Aiemmat haastamiset",
@@ -546,7 +935,7 @@
     "newChallenge": "Uusi haastaminen",
     "saveComplete": "Tallenna ja suorita loppuun",
     "howItWorks": "Miten se toimii",
-    "howToSummary": "Kun ahdistava ajatus tuntuu ylivoimaiselta, tämä työkalu ohjaa sinua tarkastelemaan sitä objektiivisesti (etsien näyttöä sen puolesta ja vastaan) kehittääksesi tasapainoisemman näkökulman.",
+    "howToSummary": "Katso näyttöä ajatuksen puolesta ja sitä vastaan ja etsi sitten tasapainoisempi ajatus.",
     "howToSteps": [
       "Kirjoita ylös tilanne ja automaattinen ajatus juuri sellaisena kuin se tuli mieleesi.",
       "Nimeä tunne ja kuinka voimakkaalta se tuntui.",
@@ -602,7 +991,8 @@
       "Häpeissään",
       "Yksinäinen",
       "Peloissaan"
-    ]
+    ],
+    "startOver": "Aloita alusta"
   },
   "worryTimeScheduler": {
     "title": "Huoliajan ajoitin",
@@ -621,7 +1011,7 @@
     "processTitle": "Käsittele tämä huoli",
     "whatDecided": "Mitä päätit/tajusit?",
     "markProcessed": "Merkitse käsitellyksi",
-    "cancel": "Peruuta",
+    "cancel": "Palaa takaisin",
     "parkWorryBtn": "Pysäytä huoli",
     "pendingCount": "Odottaa ({{count}})",
     "addedOn": "Lisätty {{date}}",
@@ -636,7 +1026,7 @@
     "revisitAt": "Palaa {{date}}",
     "notUntil": "Ei ennen {{date}}. Voit yhä käsitellä sen aiemmin, jos tarvitset.",
     "toastSaveFailedTitle": "Sitä ei voitu tallentaa",
-    "howToSummary": "Sen sijaan, että työntäisit huolen pois tai jäisit jumiin siihen, pysäytä se tietylle ajalle. Tämä antaa mielelle luvan pysähtyä juuri nyt, tietäen että palaat siihen.",
+    "howToSummary": "Laita huoli odottamaan sovittua aikaa myöhemmin. Mielesi voi nyt lopettaa, kun tiedät palaavasi siihen.",
     "howToSteps": [
       "Kirjoita huoli ylös ja valitse, milloin palaat siihen.",
       "Päästä siitä irti, kunnes se aika tulee. Olet jo ajoittanut sen.",
@@ -663,7 +1053,12 @@
       "Tallenna tämän päivän auditointi nähdäksesi energiatasapainosi.",
       "Palaa päivittäin huomataksesi kaavoja siinä, mikä kuluttaa tai auttaa sinua."
     ],
-    "energyBalance": "Energiatasapaino"
+    "energyBalance": "Energiatasapaino",
+    "balanceDescLow": "Päivän kuluttavat asiat ovat selvästi suuremmat kuin antavat. Tämä näyttää päivältä, joka vaatii oikeaa palautumista, ei vain hiljaisempaa tuntia tehtävien välissä.",
+    "balanceDescDeficit": "Tänään olet hieman alijäämäinen. Pari pientä antavaa asiaa lisää voisi palauttaa tasapainon ennen huomista.",
+    "balanceDescGood": "Antavat asiat ovat tänään yhtä suuret tai suuremmat kuin kuluttavat, mikä on merkki siitä, että tahti on kestävä.",
+    "addDrainAriaLabel": "Lisää energiaa kuluttava asia",
+    "addGainAriaLabel": "Lisää energiaa antava asia"
   },
   "behavioralActivation": {
     "title": "Toiminnallisen aktivaation loki",
@@ -704,11 +1099,11 @@
     "pleasureHint": "Kuinka nautinnollista se oli?",
     "masteryHint": "Kuinka onnistuneeksi koet olosi?",
     "toastSaveFailedTitle": "Sitä ei voitu tallentaa",
-    "howToSummary": "Toiminnallinen aktivaatio taistelee alavireisyyttä vastaan ajoittamalla toimintaa, joka tuo mielihyvää tai onnistumisen tunnetta. Jo ennen kuin tunnet motivaatiota tehdä niitä.",
+    "howToSummary": "Suunnittele pieniä tekemisiä, jotka tuovat iloa tai aikaansaamisen tunnetta. Tee ne ennen kuin motivaatio saapuu.",
     "howToSteps": [
       "Valitse toiminto nopeista valinnoista, tai lisää omasi. Pienikin lasketaan.",
       "Tee toiminto jopa ilman motivaatiota. Toiminta tulee usein ennen motivaatiota, ei sen jälkeen.",
-      "Sen jälkeen, arvioi kuinka paljon mielihyvää ja onnistumista se antoi. Tämä rakentaa todellista näyttöä siitä, mikä auttaa.",
+      "Arvioi jälkeenpäin, kuinka paljon se auttoi. Ajan mittaan näet, mikä toimii sinulle.",
       "Tarkista suoritettujen listasi, kun olet jumissa seuraavan kokeilun ideoiden kanssa."
     ]
   },
@@ -726,14 +1121,15 @@
     "distractions": "Häiriöt",
     "toastSavedTitle": "Keskittymislohko tallennettu",
     "toastSaveFailedTitle": "Tallentaminen epäonnistui",
-    "howToSummary": "Valitse yksi tehtävä ja aikalohko, sitten suojaa se aika. Häiriöt kirjataan sen sijaan, että toimisit niiden mukaan, jotta ne eivät vedä sinua pois virtauksesta.",
+    "howToSummary": "Valitse yksi tehtävä ja aikajakso. Kirjoita häiriöt ylös sen sijaan, että toimit niiden mukaan.",
     "howToSteps": [
       "Nimeä yksittäinen tehtävä, jota keskityt, ja valitse kesto.",
       "Aloita lohko ja työskentele vain sen tehtävän kanssa.",
       "Kun jokin häiritsee sinua, kirjaa se kerääjään sen sijaan, että pysähtyisit käsittelemään sitä.",
       "Lopussa, arvioi keskittymisesi ja merkitse, mitä sait valmiiksi."
     ],
-    "durationLabel": "Kesto"
+    "durationLabel": "Kesto",
+    "logDistractionAriaLabel": "Kirjaa häiriö"
   },
   "ruminationTimer": {
     "title": "Märehtimisajastin",
@@ -746,10 +1142,10 @@
     "sessionSavedDesc": "Rakennat terveempiä ajattelukaavoja.",
     "insightPlaceholder": "Saitko oivalluksia? Vaatiiko tämä huoli toimintaa?",
     "thoughtPlaceholder": "Kirjoita ylös, mitä mielessäsi on...",
-    "howToSummary": "Anna itsellesi lupa ajatella huoli läpi. Mutta vain tietyn ajan. Tämä rajaa märehtimisen sen sijaan, että se ottaisi vallan koko päivästäsi.",
+    "howToSummary": "Anna huolelle määrätty aika. Kun ajastin loppuu, jatka päivääsi.",
     "howToSteps": [
       "Nimeä tarkka ajatus tai huoli, jota haluat käsitellä.",
-      "Käynnistä ajastin ja anna itsesi ajatella se täysin läpi. Ei tuomitsemista, ei ratkaisemista, vain ajattelemista.",
+      "Käynnistä ajastin ja mieti asia läpi. Ei arvostelua, ei ratkaisemista.",
       "Kun aika loppuu, pysähdy ja kirjoita muistiin mahdolliset oivallukset ennen eteenpäin siirtymistä.",
       "Jos huoli palaa myöhemmin, muistuta itseäsi, että annoit sille jo sen ajan."
     ],
@@ -805,7 +1201,7 @@
     "workThroughAnother": "Käsittele toinen huoli",
     "toastSavedTitle": "Istunto tallennettu",
     "toastSavedDescription": "Huolipuupohdintasi on tallennettu.",
-    "howToSummary": "Lajittele huoli johonkin, mihin voit vaikuttaa, tai johonkin, mistä täytyy päästää irti, klassisella huolipuumenetelmällä.",
+    "howToSummary": "Lajittele huoli joko asiaksi, johon voit vaikuttaa, tai asiaksi, josta voit päästää irti.",
     "howToSteps": [
       "Nimeä huoli, jossa olet jumissa.",
       "Kysy itseltäsi: voinko todella tehdä mitään tämän suhteen?",
@@ -820,11 +1216,11 @@
     "whatHappenedHeading": "Mitä tapahtui?",
     "whatHappenedSubheading": "Vain tosiasiat, vielä ilman merkitystä, jonka annat niille.",
     "whatHappenedPlaceholder": "esim. He eivät vastanneet viestiini / En saanut työpaikkaa / He sanoivat ei, kun kysyin",
-    "howToSummary": "Hylkääminen tulee usein tarinan kanssa, joka menee tosiasioita pidemmälle. \"kukaan ei halua minua\", \"olen aina yksin\". Tämä erottaa sen, mitä tapahtui, siitä tarinasta, sitten testaa sen.",
+    "howToSummary": "Torjunnan mukana tulee usein tarina, kuten \"kukaan ei halua minua\". Erota tapahtunut tuosta tarinasta ja testaa sitten tarina.",
     "howToSteps": [
       "Kuvaile, mitä todella tapahtui, tulkitsematta sitä vielä.",
       "Huomaa tarina, jota mielesi kertoo sinulle siitä, mitä se tarkoittaa.",
-      "Testaa se tarina: mitä sanoisit ystävälle tässä tilanteessa? Onko ollut kerta, jolloin se ei osoittautunut todeksi?"
+      "Testaa tarina: mitä sanoisit ystävälle? Onko se joskus osoittautunut vääräksi?"
     ],
     "continueBtn": "Jatka",
     "back": "Takaisin",
@@ -832,18 +1228,18 @@
     "theStorySubheading": "Mitä tämä tarkoittaa, mielessäsi, sinusta tai tulevaisuudestasi?",
     "theStoryPlaceholder": "esim. Tämä tarkoittaa, että en ole tarpeeksi hyvä / Kukaan ei koskaan halua minua / Teen tämän aina väärin",
     "whatsTrueHeading": "Mikä on todella totta?",
-    "whatsTrueSubheading": "Mitä sanoisit ystävälle tässä samassa tilanteessa? Onko ollut kerta, jolloin tämä tarina ei pitänyt paikkaansa?",
-    "whatsTruePlaceholder": "esim. Yksi hylkääminen ei ennusta joka tulevaa. Tämä sattuu, eikä se tee tarinasta totta.",
+    "whatsTrueSubheading": "Mitä sanoisit ystävälle tässä tilanteessa?",
+    "whatsTruePlaceholder": "esim. Yksi torjunta ei ennusta seuraavaa.",
     "complete": "Valmis",
     "wellDone": "Se vaati rohkeutta.",
-    "completeMessage": "Hylkääminen sattuu, koska se on sinulle tärkeää, ei koska tarina on totta. Ole juuri nyt itsellesi niin lempeä kuin olisit jollekulle, jota rakastat.",
+    "completeMessage": "Torjunta sattuu, koska asialla on väliä, ei siksi, että tarina olisi totta. Ole nyt lempeä itsellesi.",
     "workThroughAnother": "Käsittele toinen",
     "toastSavedTitle": "Uudelleenjäsennys tallennettu"
   },
   "sleepWindDown": {
     "title": "Unen rauhoittuminen",
-    "description": "Lyhyt iltatarkistuslista, joka perustuu tehokkaimman lääkkeettömän huonon unen lähestymistavan taustalla oleviin tapoihin.",
-    "howToSummary": "Nämä askeleet eivät yksinään korjaa huonoa yötä, mutta niiden tekeminen johdonmukaisesti, useimpina öinä, on se, mikä todella auttaa kehoasi oppimaan, milloin rauhoittua.",
+    "description": "Lyhyt iltalista, joka perustuu toimiviksi todettuihin unitottumuksiin.",
+    "howToSummary": "Yksi ilta ei korjaa unta. Kun teet nämä useimpina iltoina, kehosi oppii, milloin on aika rauhoittua.",
     "howToSteps": [
       "Käy tämän illan tarkistuslista läpi ennen kuin yrität nukahtaa.",
       "Merkitse se, mitä todella sait tehtyä. Osittainenkin lasketaan.",
@@ -851,7 +1247,7 @@
     ],
     "lastNightLabel": "Viime yö",
     "stepsFollowed": "askelta noudatettu",
-    "stillAwakeTip": "Yhä hereillä noin 20 minuutin jälkeen? Nouse ylös, tee jotain rauhallista himmeässä valossa, ja palaa, kun tunnet olosi väsyneeksi. Makaaminen pakottaen unta tulemaan kääntyy usein itseään vastaan.",
+    "stillAwakeTip": "Oletko valvonut noin 20 minuuttia? Nouse ylös, tee jotain rauhallista himmeässä valossa ja palaa sänkyyn, kun alkaa väsyttää.",
     "doneRatio": "{{done}}/{{total}} tänä iltana",
     "saveBtn": "Tallenna tämä ilta",
     "toastSavedTitle": "Tallennettu",
@@ -880,7 +1276,7 @@
   },
   "anxietyCycle": {
     "title": "Ahdistuskehä",
-    "description": "Ahdistus ruokkii itseään kierteen kautta. Tämän kehän ymmärtäminen on ensimmäinen askel sen katkaisemiseksi.",
+    "description": "Ahdistus ruokkii itseään kehän kautta. Kehän näkeminen auttaa katkaisemaan sen.",
     "steps": {
       "trigger": {
         "label": "Laukaisija",
@@ -907,13 +1303,13 @@
     "tryTool": "Kokeile työkalua",
     "cycleRepeatsNote": "↻ Kehä toistuu ja voimistuu ajan myötä",
     "keyTakeawayLabel": "Keskeinen huomio",
-    "keyTakeawayText": "Välttely tuo lyhytaikaista helpotusta, mutta pitkäaikaista haittaa. Kehän katkaiseminen tarkoittaa pelkojen vähittäistä kohtaamista niiden välttämisen sijaan. tämä on altistusterapian perusta.",
+    "keyTakeawayText": "Pelon välttely tuo nopean helpotuksen mutta pitää ahdistusta yllä. Sen kohtaaminen vähitellen katkaisee kehän.",
     "tryThoughtChallengerBtn": "Kokeile ajatusten haastajaa →",
-    "howToSummary": "Ahdistus ruokkii itseään kierteen kautta. Napauta joka vaihetta nähdäksesi, mitä tapahtuu ja miksi se jatkuu.",
+    "howToSummary": "Napauta jokaista vaihetta nähdäksesi, mitä tapahtuu ja miksi kehä jatkuu.",
     "howToSteps": [
       "Napauta joka vaihetta kehässä lukeaksesi, mitä siinä kohdassa tapahtuu.",
       "Huomaa, mihin kohtaan kierteessä jäät tavallisesti jumiin.",
-      "Käytä alla olevaa liittyvää työkalua harjoitellaksesi kehän keskeyttämistä."
+      "Harjoittele kehän katkaisemista alla olevalla siihen liittyvällä työkalulla."
     ]
   },
   "cognitiveDistortions": {
@@ -966,7 +1362,7 @@
         "fix": "Harkitse kaikkia mahdollisia selityksiä, ei vain itsesyytöstä."
       }
     ],
-    "howToSummary": "Ajatteluansat saavat tilanteet tuntumaan pahemmilta kuin ne todella ovat. Napauta jokaista nähdäksesi esimerkin ja tavan vastata siihen.",
+    "howToSummary": "Ajatusansat saavat asiat tuntumaan pahemmilta kuin ne ovat. Napauta yhtä, niin näet esimerkin ja keinon päästä ulos.",
     "howToSteps": [
       "Napauta vääristymää nähdäksesi tosielämän esimerkin siitä, miltä se kuulostaa päässäsi.",
       "Lue sen vierestä ehdotettu uudelleenjäsennys.",
@@ -1025,7 +1421,7 @@
       "physical": "Fyysinen",
       "digital": "Digitaalinen"
     },
-    "howToSummary": "Raja toimii vain, jos sinulla on sanat valmiina ennen kuin tarvitset niitä. Kirjoita raja ja vastausskripti nyt, kun olet rauhallinen.",
+    "howToSummary": "Kirjoita rajasi ja sanat, joita käytät, nyt kun olet rauhallinen.",
     "howToSteps": [
       "Valitse elämänalue, jossa tarvitset rajan.",
       "Kirjoita raja itse selkeästi ja yksinkertaisesti.",
@@ -1114,7 +1510,7 @@
         ]
       }
     ],
-    "howToSummary": "Valmiiksi kirjoitettuja skripteja vaikeisiin keskusteluihin. Valitse yksi, täytä tyhjät kohdat tilanteeseesi, ja käytä sitä sellaisenaan tai lähtökohtana.",
+    "howToSummary": "Valmiita sanoja vaikeisiin keskusteluihin. Valitse yksi, täytä tyhjät kohdat ja käytä sellaisenaan tai lähtökohtana.",
     "howToSteps": [
       "Selaa luokan mukaan tai käy kaikki mallit läpi löytääksesi tarvitsemasi keskustelun.",
       "Napauta mallia avataksesi sen ja täytä hakasulkeissa olevat osat omilla tiedoillasi.",
@@ -1135,12 +1531,13 @@
     "saveButtonLabel": "Tallenna",
     "savedButtonLabel": "Tallennettu",
     "copiedButtonLabel": "Kopioitu!",
-    "copyToClipboardButtonLabel": "Kopioi leikepöydälle"
+    "copyToClipboardButtonLabel": "Kopioi leikepöydälle",
+    "closeTemplate": "Sulje malli"
   },
   "crisisCopingPlan": {
     "title": "Kriisin selviytymissuunnitelma",
     "description": "Luo henkilökohtainen turvasuunnitelma vaikeille hetkille.",
-    "introText": "Jäsennelty turvasuunnitelma, joka perustuu Stanley-Brown-malliin. Täytä tämä terapeuttisi kanssa tai itsenäisesti.",
+    "introText": "Vaiheittainen turvasuunnitelma. Täytä se itse tai yhdessä terapeuttisi kanssa.",
     "warningSigns": "Varoitusmerkit",
     "copingStrategies": "Selviytymisstrategiat",
     "trustedContacts": "Luotetut yhteyshenkilöt",
@@ -1190,7 +1587,15 @@
       "Lisää ihmisiä ja paikkoja, jotka auttavat sinua tuntemaan oloasi häiriintyneeksi tai maadoittuneeksi.",
       "Listaa tukihenkilöt ja ammattilaiset, jotta numerot ovat jo yhdessä paikassa.",
       "Tallenna se, ja palaa päivittämään sitä milloin tahansa tilanteesi muuttuu."
-    ]
+    ],
+    "savedOnDevice": "Tallennettu tälle laitteelle",
+    "savedOnDeviceBody": "Voit avata sen täällä milloin tahansa. Se lisätään tilillesi, kun seuraavan kerran avaat sen verkossa.",
+    "removeItem": "Poista \"{{item}}\"",
+    "addItem": "Lisää: {{title}}",
+    "removeContact": "Poista \"{{name}}\"",
+    "removeProfessional": "Poista \"{{name}}\"",
+    "addSupportContact": "Lisää tukihenkilö",
+    "addProfessional": "Lisää ammattilainen"
   },
   "innerCriticTranslator": {
     "title": "Sisäisen kriitikon kääntäjä",
@@ -1222,7 +1627,7 @@
     "compassionateTranslationLabel": "Myötätuntoinen käännös:",
     "tryThis": "Kokeile tätä:",
     "nextTip": "Seuraava vinkki",
-    "saveToLibrary": "Tallenna kirjastoon",
+    "saveToLibrary": "Tallenna käännös",
     "needInspiration": "Tarvitsetko inspiraatiota? Kokeile esimerkkiä:",
     "yourKinderVocabulary": "Lempeämpi sanastosi",
     "backToTranslator": "Takaisin kääntäjään",
@@ -1232,7 +1637,7 @@
     "toastSavedDescription": "Lisätty lempeämpään sanastokirjastoosi.",
     "toastDeletedTitle": "Poistettu",
     "toastDeletedDescription": "Käännös poistettu.",
-    "howToSummary": "Kun sisäinen kriitikkosi kovenee, tämä työkalu auttaa sinua tarttumaan ankaraan ajatukseen ja kirjoittamaan sen uudelleen lempeämmällä, rehellisemmällä äänellä.",
+    "howToSummary": "Tunnista ankara ajatus ja kirjoita se uudelleen lempeämmällä, reilummalla äänellä.",
     "howToSteps": [
       "Kirjoita ylös tarkalleen, mitä sisäinen kriitikkosi sanoo.",
       "Käytä ohjaavaa kehotetta, jos olet jumissa sen suhteen, miten vastata.",
@@ -1269,7 +1674,7 @@
     "toastSavedTitle": "Istunnon valmistelu tallennettu",
     "toastSavedDescription": "Muistiinpanosi ovat valmiina seuraavaa istuntoasi varten.",
     "toastSaveFailedTitle": "Muistiinpanojasi ei voitu tallentaa",
-    "howToSummary": "Kirjaa ylös, mitä tällä viikolla tapahtui ja mitä haluat ottaa esiin, jotta saavut seuraavaan istuntoosi valmiina sen sijaan, että yrittäisit muistaa kaiken paikan päällä.",
+    "howToSummary": "Kirjaa, mitä tällä viikolla tapahtui ja mitä haluat ottaa puheeksi, niin tulet valmistautuneena.",
     "howToSteps": [
       "Merkitse viikon tapahtumat ja miltä ne tuntuivat, kun ne ovat yhä tuoreessa muistissa.",
       "Kirjoita ylös se yksi asia, jonka haluat eniten ottaa esiin.",
@@ -1315,13 +1720,14 @@
     "entryIntensity": "{{emotion}} · Intensiteetti {{intensity}}/10",
     "emptyTitle": "Ei kirjattuja laukaisijoita vielä.",
     "emptySubtitle": "Kaavojen seuranta auttaa sinua ja terapeuttiasi.",
-    "howToSummary": "Seuraa, mikä laukaisee voimakkaita tunteita, kuinka voimakkaita ne olivat, ja miten reagoit. Kaavat tulevat näkyviksi, kun vertaat muutamaa merkintää.",
+    "howToSummary": "Kirjaa, mikä laukaisi voimakkaan tunteen ja miten reagoit. Kaavat tulevat näkyviin muutaman merkinnän jälkeen.",
     "howToSteps": [
       "Kirjaa tilanne mahdollisimman pian jälkeenpäin, kun yksityiskohdat ovat tuoreita.",
       "Valitse tunne, jonka se herätti, ja arvioi, kuinka voimakas se oli.",
       "Merkitse, miten todella reagoit. Ei sitä, kuinka toivoisit olleesi reagoinut.",
       "Tarkista aiempia merkintöjä ajoittain huomataksesi toistuvia laukaisijoita tai hyödyllisiä reaktioita."
-    ]
+    ],
+    "deleteEntryAriaLabel": "Poista merkintä"
   },
   "weeklyReflection": {
     "title": "Viikon pohdinta",
@@ -1345,7 +1751,7 @@
     "habitHint": "5 minuutin viikoittainen tapa, joka kertautuu nopeasti.",
     "toastSavedTitle": "Pohdinta tallennettu",
     "toastSavedDescription": "Hienoa työtä viikkosi pohtimisessa.",
-    "howToSummary": "Lyhyt viikoittainen tilannekatsaus itseesi (mikä sujui hyvin, mikä oli vaikeaa, ja mitä tekisit toisin) rakentaa itsetuntemusta ajan myötä.",
+    "howToSummary": "Mikä meni hyvin, mikä oli vaikeaa ja mitä tekisit toisin. Lyhyt viikoittainen katsaus taaksepäin.",
     "howToSteps": [
       "Kirjoita yksi tai kaksi asiaa, jotka sujuivat hyvin tällä viikolla.",
       "Merkitse, mikä tuntui haastavalta tai vaikealta.",
@@ -1366,7 +1772,7 @@
     "toastAddedTitle": "Haaste lisätty",
     "toastAddFailedTitle": "Haastetta ei voitu tallentaa",
     "toastRemovedTitle": "Haaste poistettu",
-    "howToSummary": "Aseta pieniä sosiaalisia haasteita, seuraa yrityksiäsi, ja rakenna varmuutta askel askeleelta. Tavoite on harjoittelu, ei täydellisyys.",
+    "howToSummary": "Aseta pieniä sosiaalisia haasteita ja seuraa niitä. Harjoittelua, ei täydellisyyttä.",
     "howToSteps": [
       "Lisää pieni sosiaalinen haaste. Valitse esimerkki tai kirjoita omasi.",
       "Arvioi, kuinka vaikealta se tuntuu ennen kuin kokeilet sitä.",
@@ -1385,7 +1791,7 @@
     "difficultyMedium": "Keskitaso",
     "difficultyHigh": "Korkea",
     "saving": "Tallennetaan…",
-    "cancel": "Peruuta",
+    "cancel": "Palaa takaisin",
     "orPickExample": "Tai valitse esimerkki:",
     "loadingChallenges": "Ladataan haasteitasi…",
     "difficultyShort": "Vaikeus {{value}}/10",
@@ -1400,17 +1806,19 @@
   "coldReset": {
     "toastLoggedTitle": "Kirjattu",
     "toastLogFailedTitle": "Tätä ei voitu kirjata. Palautuksesi lasketaan silti, mutta emme voineet tallentaa sitä",
-    "howToSummary": "Kylmä hidastaa sykettäsi sekunneissa laukaisemalla kehosi sukellusrefleksin. Käy kaikki kolme vaihetta läpi järjestyksessä, tai siirry eteenpäin \"Seuraava vaihe\" -painikkeella, kun olet valmis.",
+    "howToSummary": "Jokin kylmä iholla voi hidastaa sydämen sykettä ja viedä pahimman terän. Kolme vaihetta; napauta \"Seuraava vaihe\" siirtyäksesi eteenpäin aiemmin.",
     "howToSteps": [
       "Roiskuta tai pidä jotain kylmää kasvoillasi tai ranteellasi vaiheen koko ajan.",
       "Käytä \"Seuraava vaihe\" -painiketta siirtyäksesi aiemmin, tai anna ajastimen kulua loppuun. Kumpikin vie sinut eteenpäin.",
       "Viimeisen vaiheen jälkeen huomaa hengityksesi ennen kuin napautat \"Olen valmis\"."
-    ]
+    ],
+    "caution": "Ohita kylmävaiheet, jos sinulla on sydänsairaus, matala verenpaine, syömishäiriö tai sairaus, johon kylmä vaikuttaa, ellei lääkärisi sano sen olevan turvallista. Vaihe 3 sopii kaikille.",
+    "intro": "Viileä vesi voi hidastaa sydämen sykettä ja viedä pahimman terän. Kolme vaihetta, noin kaksi minuuttia."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Tätä ei voitu tallentaa. Se lasketaan silti, mutta emme voineet kirjata sitä",
     "oneWordPlaceholder": "Yksi sana",
-    "howToSummary": "Yhden sanan antaminen tunteelle rauhoittaa sitä aivojen osaa, joka sitä ajaa. Valitse sana, ole sen kanssa lyhyen tauon ajan, ja sano sitten, miltä se tuntuu.",
+    "howToSummary": "Tunteen nimeäminen auttaa sitä asettumaan. Valitse sana, pysähdy ja sano sitten, miltä se tuntuu.",
     "howToSteps": [
       "Napauta yhtä ehdotetuista sanoista tai kirjoita omasi.",
       "Sano lause itsellesi ja anna sanan olla läsnä yrittämättä korjata sitä.",
@@ -1448,7 +1856,7 @@
     "save": "Tallenna",
     "saved": "Työkirja tallennettu!",
     "history": "Historia",
-    "howToSummary": "Muutoksen vaihemalliin perustuva työkirja auttaa selvittämään tarkalleen, missä olet siirtymän kanssa, jotta voit ottaa seuraavan realistisen askeleen sen sijaan, että pyrkisit liian kaukana olevaan.",
+    "howToSummary": "Selvitä, missä vaiheessa muutosta olet, niin otat sopivan seuraavan askelen etkä liian kaukana olevaa.",
     "howToSteps": [
       "Kuvaile tietty muutos tai siirtymä, jota olet läpikäymässä.",
       "Valitse vaihe, joka rehellisesti vastaa sitä, missä olet juuri nyt. Ei sitä, missä toivoisit olevasi.",
@@ -1457,7 +1865,7 @@
     ]
   },
   "common": {
-    "cancel": "Peruuta",
+    "cancel": "Palaa takaisin",
     "save": "Tallenna",
     "back": "Takaisin",
     "next": "Seuraava",
@@ -1538,7 +1946,7 @@
       "lowDesc": "Vastauksesi viittaavat siihen, että asiat ovat juuri nyt pääosin hallittavissa.",
       "moderateDesc": "Todellista kuormitusta näkyy. Kannattaa tehdä muutama pieni muutos ennen kuin se kasvaa.",
       "highDesc": "Tämä on paljon kannettavaa. Alla olevien askelten mukaan kannattaa toimia, ei vain lukea niitä.",
-      "criticalDesc": "Vastauksesi kuvaavat kuormitusta, jota on vaikea kestää pitkään. Harkitse myös keskustelemista tästä terapeuttisi tai muun ammattilaisen kanssa."
+      "criticalDesc": "Näin suurta kuormitusta on vaikea jaksaa pitkään. Puhu siitä terapeuttisi tai muun ammattilaisen kanssa."
     },
     "recommendations": {
       "overload": [
@@ -1561,7 +1969,7 @@
         "Tämä on merkki merkittävien muutosten tekemiseen. älä yritä jaksaa yksin"
       ]
     },
-    "howToSummary": "Tämä arviointi mittaa loppuunpalamista kolmessa ulottuvuudessa, jotta näet, mikä sitä todella ajaa, etkä vain sitä, että tunnet olevasi loppuunpalanut.",
+    "howToSummary": "Tarkista uupumus kolmella osa-alueella ja näe, mikä sitä aiheuttaa.",
     "howToSteps": [
       "Vastaa rehellisesti sen mukaan, miltä sinusta on viime aikoina tuntunut, ei sen mukaan, miltä sinusta pitäisi tuntua.",
       "Käy läpi kaikki yhdeksän kysymystä. Jokainen liittyy yhteen alla olevista kolmesta ulottuvuudesta.",
@@ -1569,32 +1977,33 @@
       "Tee arviointi uudelleen säännöllisesti ja tarkista historiasi nähdäksesi, paranevatko asiat."
     ],
     "recommendationsBasedOn": "Perustuu pääasiassa {{dimension}}-pisteisiisi. Siinä nämä auttavat eniten.",
-    "recommendationsBalanced": "Kolme osa-aluettasi ovat melko tasapainossa, joten nämä kattavat vähän kaikkea."
+    "recommendationsBalanced": "Kolme osa-aluettasi ovat melko tasapainossa, joten nämä kattavat vähän kaikkea.",
+    "savedTitle": "Arviointi tallennettu"
   },
   "tippSkillTool": {
-    "title": "TIPP-taito. DBT-säätely",
-    "description": "TIPP vaikuttaa kehosi fysiologiaan vähentääkseen ylivoimaisia tunteita nopeasti. Valitse tekniikka.",
+    "title": "TIPP-taito",
+    "description": "Neljä nopeaa, kehoon perustuvaa tapaa laskea voimakasta tunnetta. Valitse yksi.",
     "techniques": {
       "temperature": {
         "label": "Lämpötila",
-        "tagline": "Viilennä hermostoasi nopeasti",
+        "tagline": "Viileää vettä tahdin hidastamiseen",
         "steps": [
-          "Täytä kulho kylmällä vedellä tai pidä kylmäpakkausta.",
-          "Vedä syvään henkeä ja pidätä (jos se tuntuu mukavalta).",
-          "Upota kasvosi kylmään veteen 30 sekunniksi, TAI pidä kylmäpakkausta kasvoillasi/ranteillasi.",
-          "Keskity fyysiseen tuntemukseen. kylmä ohittaa tunteen voimakkuuden.",
-          "Toista 2–3 kertaa tarpeen mukaan."
+          "Ensin: ohita tämä, jos sinulla on sydänsairaus, matala verenpaine, syömishäiriö tai sairaus, johon kylmä vaikuttaa, ellei lääkärisi sano sen olevan turvallista.",
+          "Täytä kulho viileällä vedellä tai käytä viileää, kosteaa liinaa tai kankaaseen käärittyä kylmäpakkausta.",
+          "Kumarru eteenpäin ja pidä viileää vettä tai liinaa kasvoillasi 15–30 sekuntia. Hengitä koko ajan normaalisti.",
+          "Huomaa viileä tunne. Monilla se hidastaa sydämen sykettä ja helpottaa tunnetta.",
+          "Lepää ja toista sitten kerran tai kaksi, jos se auttaa."
         ]
       },
       "intense-exercise": {
         "label": "Voimakas liikunta",
         "tagline": "Polta tunne-energiaa",
         "steps": [
-          "Valitse voimakas liike: haarahyppyjä, juoksua paikallaan, punnerruksia tai nopeaa portaiden nousua.",
-          "Mene niin kovaa kuin pystyt 20 minuutin ajan. tai vähintään 5 minuuttia, jos 20 ei ole mahdollista.",
+          "Valitse liikunta, joka on turvallista kehollesi: reipas kävely, portaat, tanssi tai juoksu paikallaan.",
+          "Liiku niin reippaasti, että sykkeesi nousee, muutaman minuutin ajan tai enintään 20 minuuttia, jos se tuntuu hyvältä.",
           "Keskity hengitykseesi ja kehoosi, ei tunteeseen.",
-          "Sen jälkeen: hidasta vähitellen, venyttele, juo vettä.",
-          "Huomaa, miten tunteesi voimakkuus on muuttunut."
+          "Hidasta lopuksi vähitellen, venyttele ja juo vähän vettä.",
+          "Lopeta heti, jos tunnet rintakipua, heikotusta tai epätavallista hengenahdistusta. Hakeudu lääkäriin, jos se ei mene ohi."
         ]
       },
       "paced-breathing": {
@@ -1640,19 +2049,22 @@
     "useAnotherTechnique": "Käytä toista tekniikkaa",
     "toastSaved": "TIPP-istunto tallennettu",
     "toastSaveFailed": "Tallentaminen epäonnistui. yritä uudelleen",
-    "howToSummary": "TIPP käyttää kehosi fysiologiaa laskeakseen ylivoimaisen tunteen nopeasti. Valitse yksi tekniikka ja vie se loppuun.",
+    "howToSummary": "Valitse yksi tekniikka ja tee se loppuun.",
     "howToSteps": [
       "Valitse tekniikka, joka sopii siihen, mitä sinulla on juuri nyt käytettävissä.",
       "Arvioi tunteen voimakkuus ennen aloittamista.",
       "Seuraa kyseisen tekniikan vaiheita.",
       "Arvioi voimakkuus uudelleen sen jälkeen nähdäksesi, mikä muuttui."
-    ]
+    ],
+    "breatheIn": "Hengitä sisään",
+    "breatheHold": "Pidätä",
+    "breatheOut": "Hengitä ulos"
   },
   "attachmentStylesGuide": {
     "title": "Kiintymystyylit",
-    "description": "Se, miten opit muodostamaan yhteyksiä varhaisessa elämässä, muovaa ihmissuhdekaavojasi tänään. Tiedostaminen on ensimmäinen askel muutokseen.",
+    "description": "Se, miten opit luomaan yhteyksiä varhain elämässä, muovaa ihmissuhteitasi nyt.",
     "keyTakeawayLabel": "Keskeinen huomio",
-    "keyTakeaway": "Kiintymystyylit eivät ole pysyviä. Tiedostamisen ja harjoittelun avulla. usein terapiassa. voit kehittää \"ansaitun turvallisen\" kiintymyksen ajan myötä. Useimmilla ihmisillä on tyylien sekoitus tilanteesta riippuen.",
+    "keyTakeaway": "Tyylit eivät ole pysyviä. Tietoisuuden ja harjoittelun avulla, usein terapiassa, voit muuttua turvallisemmaksi. Useimmat ihmiset ovat sekoitus.",
     "styles": {
       "secure": {
         "name": "Turvallinen",
@@ -1695,19 +2107,19 @@
         ]
       }
     },
-    "howToSummary": "Se, miten opit muodostamaan yhteyksiä varhain elämässä, muovaa ihmissuhdekaavojasi nyt. Napauta kutakin tyyliä nähdäksesi sen piirteet.",
+    "howToSummary": "Napauta jokaista tyyliä nähdäksesi sen piirteet.",
     "howToSteps": [
       "Napauta kutakin kiintymystyyliä lukeaksesi sen keskeisen kaavan ja piirteet.",
-      "Huomaa, mikä tyyli tai mitkä tyylit kuulostavat eniten sinulta. Useimmat ihmiset ovat sekoitus suhteesta riippuen.",
+      "Huomaa, mitkä tyylit kuulostavat sinulta. Useimmat ihmiset ovat sekoitus.",
       "Käytä tätä itsensä ymmärtämisen lähtökohtana, ei pysyvänä leimana."
     ]
   },
   "stressResponseExplainer": {
     "title": "Stressireaktio",
-    "description": "Hermostollasi on neljä automaattista reaktiota koettuun uhkaan. Mikään niistä ei ole \"väärä\". ne ovat selviytymisstrategioita.",
+    "description": "Kehollasi on neljä automaattista reaktiota uhkaan. Mikään niistä ei ole väärä. Ne ovat keinoja selviytyä.",
     "signsOf": "Merkkejä {{name}}-reaktiosta:",
     "keyTakeawayLabel": "Keskeinen huomio",
-    "keyTakeaway": "Nämä reaktiot ovat automaattisia. kehosi yrittää suojella sinua. Kun opit tunnistamaan, mihin reaktioon ajaudut oletuksena, voit valita tarkoituksellisemman reaktion.",
+    "keyTakeaway": "Nämä reaktiot ovat automaattisia: kehosi suojelee sinua. Kun tunnet tavallisimman reaktiosi, on helpompi valita, mitä teet seuraavaksi.",
     "tryTipp": "Kokeile TIPP-taitoa säätelyyn →",
     "responses": {
       "fight": {
@@ -1751,7 +2163,7 @@
         ]
       }
     },
-    "howToSummary": "Hermostollasi on neljä automaattista reaktiota koettuun uhkaan. Napauta kutakin nähdäksesi sen merkit ja oppiaksesi, mihin ajaudut oletuksena.",
+    "howToSummary": "Napauta jokaista reaktiota nähdäksesi sen merkit ja tunnistaaksesi omasi.",
     "howToSteps": [
       "Napauta kutakin reaktiota nähdäksesi sen merkit.",
       "Huomaa, mikä tuntuu sinulle tutuimmalta stressin alla.",
@@ -1760,9 +2172,9 @@
   },
   "windowOfToleranceExplainer": {
     "title": "Sietoikkuna",
-    "description": "Hermostollasi on \"ikkuna\", jonka sisällä pystyt selviytymään stressistä. Tämän ikkunan ulkopuolella säätelysi pettää.",
+    "description": "On alue, jolla pystyt käsittelemään stressiä. Sen ulkopuolella olet ylivirittynyt tai lamaantunut.",
     "keyTakeawayLabel": "Keskeinen huomio",
-    "keyTakeaway": "Trauma, stressi ja univaje kaventavat ikkunaasi. Terapia, säätelytaidot ja itsestä huolehtiminen laajentavat sitä. Tavoite ei ole koskaan poistua ikkunasta. vaan palata siihen nopeammin.",
+    "keyTakeaway": "Stressi, trauma ja huono uni kaventavat ikkunaa. Lepo, terapia ja rauhoittumistaidot laajentavat sitä. Tavoitteena on palata nopeammin, ei olla koskaan poistumatta.",
     "tryBreathing": "Kokeile hengitys- ja maadoitusharjoituksia →",
     "zones": {
       "hyperarousal": {
@@ -1802,7 +2214,7 @@
         "regulation": "Liike, aististimulaatio, lämpötilan muutos"
       }
     },
-    "howToSummary": "Hermostollasi on alue, jolla pystyt selviytymään stressistä hyvin. Lue kukin alue tunnistaaksesi, milloin olet poistunut siitä ja mikä auttaa sinua palaamaan.",
+    "howToSummary": "Lue jokainen alue, niin huomaat, milloin olet poistunut ikkunasta ja mikä auttaa sinua palaamaan.",
     "howToSteps": [
       "Lue kaikki kolme aluetta ymmärtääksesi koko kirjon.",
       "Huomaa, millä alueella olet juuri nyt.",
@@ -1812,14 +2224,14 @@
   "urgeSurfingTimer": {
     "title": "Himojen ratsastuksen ajastin",
     "activeTitle": "Himojen ratsastus",
-    "description": "Himot huipentuvat ja menevät ohi 15–20 minuutissa. Tämä työkalu ohjaa sinua ratsastamaan aallon sen sijaan, että toimisit sen mukaan.",
+    "description": "Mieliteot nousevat ja menevät ohi noin 15–20 minuutissa. Ratsasta aallolla sen sijaan, että toimit sen mukaan.",
     "whatUrge": "Millaista himoa koet?",
     "urgePlaceholder": "esim. Halu juoda, halu selata, halu eristäytyä…",
     "howIntenseNow": "Kuinka voimakas se on juuri nyt? ({{intensity}}/10)",
     "barelyNoticeable": "0. Tuskin huomattava",
     "overwhelming": "10. Ylivoimainen",
     "howItWorksLabel": "Miten himojen ratsastus toimii:",
-    "howItWorksDesc": "Tarkkailet himoa kuin aaltoa. taistelematta sitä vastaan tai antamatta periksi. Ohjatut kehotteet ilmestyvät 3 minuutin välein auttamaan sinua pysymään läsnä. Useimmat himot menettävät huippuvoimakkuutensa 15 minuutin kuluessa.",
+    "howItWorksDesc": "Tarkkaile mielitekoa kuin aaltoa, taistelematta tai antamatta periksi. Kehote näkyy 3 minuutin välein. Useimmat mieliteot hellittävät 15 minuutissa.",
     "startSurf": "Aloita 15 minuutin himojen ratsastus",
     "pause": "Keskeytä",
     "resume": "Jatka",
@@ -1831,7 +2243,7 @@
     "saveFinish": "Tallenna ja lopeta",
     "saving": "Tallennetaan…",
     "surfedTheWave": "Ratsastit aallon.",
-    "intensityDropped": "Himon voimakkuus laski {{points}} pistettä. Se on hermostosi todiste siitä, että se pystyy kestämään sen.",
+    "intensityDropped": "Mieliteko laski {{points}} pistettä. Selvisit sen yli.",
     "stayedWithDiscomfort": "Pysyit epämukavuuden kanssa toimimatta sen mukaan. Se on harjoitus.",
     "startNewSession": "Aloita uusi istunto",
     "toastSaved": "Istunto tallennettu. hyvin tehty",
@@ -1842,7 +2254,7 @@
       "p2": "Himot ovat kuin aaltoja. ne kasvavat, huipentuvat ja menevät ohi. Sinä olet ranta, et aalto.",
       "p3": "Tarkkaile himoa tuomitsematta sitä. Se on tietoa, ei käsky.",
       "p4": "Olet ohittanut puolivälin. Monet himot huipentuvat 5–10 minuutin kohdalla. Huomaa, muuttuuko se.",
-      "p5": "Sinä et ole himosi. Tunteen ja teon välissä on tilaa. Olet siinä tilassa."
+      "p5": "Sinä et ole mielitekosi. Tunteen ja teon välissä on tilaa."
     },
     "howToSteps": [
       "Huomaa himo toimimatta sen mukaan.",
@@ -1852,7 +2264,7 @@
   },
   "relapsePreventionPlan": {
     "title": "Retkahduksen ehkäisysuunnitelma",
-    "description": "Tunnista riskisi ja rakenna suunnitelma pysyäksesi oikealla tiellä. Käy tätä säännöllisesti läpi terapeuttisi kanssa.",
+    "description": "Tunne riskisi ja pidä valmiina suunnitelma, joka auttaa pysymään tiellä. Käy se läpi terapeuttisi kanssa.",
     "commitmentsLabel": "Sitoumukseni",
     "commitmentsSubtitle": "Mihin sitoudut? Kirjoita se omin sanoin.",
     "commitmentsPlaceholder": "esim. Sitoudun ottamaan yhteyttä ennen kuin asiat pahenevat...",
@@ -1881,13 +2293,15 @@
         "placeholder": "esim. Terapeuttini, paras ystäväni Sarah..."
       }
     },
-    "howToSummary": "Tunnista riskisi ennen kuin niistä tulee takaisku, ja pidä suunnitelma valmiina hetkeä varten, jolloin tarvitset sitä.",
+    "howToSummary": "Tunnista riskit ajoissa ja pidä suunnitelma valmiina.",
     "howToSteps": [
       "Listaa laukaisijasi ja varhaiset varoitusmerkkisi rehellisesti, myös pienet.",
       "Kirjoita selviytymisstrategioita, joita voit todella käyttää hetkessä, ei vain teoriassa.",
       "Lisää ihmisiä, joihin voit ottaa yhteyttä, ja sitoudu tekemään sen ennen kuin asiat pahenevat.",
       "Käy tätä suunnitelmaa säännöllisesti läpi terapeuttisi kanssa ja päivitä sitä, kun opit itsestäsi lisää."
-    ]
+    ],
+    "removeItem": "Poista \"{{item}}\"",
+    "addItem": "Lisää: {{title}}"
   },
   "needFinder": {
     "showMe": "Näytä minulle",
@@ -1931,7 +2345,7 @@
       },
       "2": {
         "title": "Hengityksen hallinta paineen alla",
-        "subtitle": "Ohjattu 4-7-8-hengitys ajastimen kanssa"
+        "subtitle": "Hidas hengitys: sisään neljään, ulos kuuteen"
       },
       "3": {
         "title": "Tunnista ajatus",
@@ -1955,7 +2369,32 @@
       }
     },
     "plain": {
-      "backHome": "Takaisin etusivulle"
+      "backHome": "Takaisin etusivulle",
+      "doneLabel": "Valmis",
+      "courseTitle": "Viikko, jolla pääset liikkeelle",
+      "toastDone": "Pidä nämä taidot yllä Päivittäisessä harjoituksessa.",
+      "subtitlePractical": "Yksi käytännön askel päivässä siihen, mitä käyt läpi.",
+      "builtAround": "Rakennettu valintojesi ympärille",
+      "changeAreas": "Vaihda nämä",
+      "noAreasTitle": "Kerro meille, mihin haluat apua",
+      "noAreasBody": "Valitse, mitä mielessäsi on, niin jokainen päivä rakennetaan sen ympärille. Voit myös aloittaa valitsematta.",
+      "chooseAreas": "Valitse painopistealueet",
+      "forArea": "Aihe: {{area}}",
+      "doneTitle": "Sait ensimmäisen viikkosi valmiiksi",
+      "doneBodyPractical": "Olet nimennyt, mitä on meneillään, suunnitellut vaikeimman hetken varalle, testannut ajatusta, joka piti sitä yllä, kartoittanut, mikä sen laukaisee, ja harjoitellut reilumpaa ääntä. Päivän painopiste jatkaa tästä, yksi pieni askel päivässä.",
+      "toFocus": "Siirry Päivän painopisteeseen",
+      "toPractice": "Siirry Päivittäiseen harjoitukseen",
+      "youWrote": "Mitä kirjoitit tällä viikolla",
+      "introPractical": "Seitsemän päivää, noin viisi minuuttia kunakin. Joka päivä kysytään yksi kysymys siitä, mitä oikeasti käyt läpi, ja saat yhden käytännön asian tehtäväksi sen eteen, kuten terapeutti tekisi. Teet yhden ja palaat huomenna seuraavaa varten.",
+      "start": "Aloita päivä 1",
+      "dayDone": "Päivä {{day}} tehty",
+      "comeBackFor": "Huomenna, päivä {{day}}: {{title}}",
+      "tomorrowFor": "Huomisen aihe: {{area}}",
+      "tomorrowQuestion": "Huomisen kysymys",
+      "untilThenLabel": "Sitä ennen",
+      "comeBackHint": "Jokainen päivä avautuu 24 tuntia edellisen jälkeen.",
+      "todayFor": "Tämän päivän aihe: {{area}}",
+      "weekFor": "Tämän viikon aiheet: {{areas}}"
     }
   },
   "toolkitPage": {
@@ -1965,7 +2404,7 @@
     },
     "backAriaLabel": "Takaisin",
     "heading": "Työkalupakki",
-    "intro": "Kaikki käytännöllinen yhdessä paikassa. Kuvaile, mitä käyt läpi, niin avaamme oikean.",
+    "intro": "Kaikki käytännöllinen yhdessä paikassa, järjestettynä sen mukaan, milloin sitä tarvitset.",
     "finder": {
       "heading": "Kerro lyhyesti, mitä käyt läpi",
       "placeholder": "Yksi tai kaksi lausetta riittää, esim. kiihtyvät ajatukset ennen nukkumaanmenoa, tai huomisen työpäivän pelko",
@@ -1983,7 +2422,10 @@
     "skillsIntro": "Asioita, joita harjoittelet useammin kuin kerran. Ne vaativat toistoa yhden kerran sijaan, ja ne helpottuvat joka kerta, kun palaat niihin.",
     "mainAriaLabel": "Työkalupakki",
     "skillMeta": "{{duration}} min · harjoittele uudelleen",
-    "titlePlain": "Työkalupakki"
+    "titlePlain": "Työkalupakki",
+    "tabExercises": "Harjoitukset",
+    "tabExercisesHint": "Taidot aiheittain",
+    "subtitleSkills": "Taitoja, joita voi kehittää vaikeiden hetkien välissä."
   },
   "saveAsMoment": {
     "button": "Muuta Hetki-pohdinnaksi",
@@ -1991,12 +2433,12 @@
   },
   "newExercises": {
     "vagusReset": {
-      "summary": "Lyhyt kehopohjainen sarja, joka viestii hermostollesi turvallisuudesta: hitaita uloshengityksiä, hyräilyä, huoneen katselua ja lempeä niskan venytys.",
+      "summary": "Hitaat uloshengitykset, hyräily, ympärille katselu ja lempeä niskan venytys auttavat kehoa tuntemaan olonsa turvalliseksi.",
       "howTo": [
-        "Hengitä sisään nenän kautta, ota sitten toinen pieni henkäys ilmaa, ja hengitä sitten hitaasti ulos suun kautta. Toista kolme kertaa.",
+        "Hengitä sisään nenän kautta, ota vielä yksi pieni henkäys ilmaa ja hengitä sitten hitaasti ulos. Kolme kertaa.",
         "Hyräile matalaa, tasaista säveltä yhden pitkän uloshengityksen ajan. Tunne värinä rinnassasi ja kurkussasi.",
-        "Käännä päätäsi hitaasti ja anna katseesi levätä viidessä asiassa ympärilläsi. Huomaa, että olet tässä, nyt.",
-        "Laita sormesi ristiin pääsi taakse ja katso toiselle puolelle vain silmilläsi 30 sekunnin ajan, sitten toiselle puolelle."
+        "Käännä päätä hitaasti ja anna katseen levätä viidessä asiassa ympärilläsi.",
+        "Risti sormet pään taakse. Katso pelkillä silmillä yhdelle sivulle 30 sekuntia ja sitten toiselle."
       ],
       "fields": {
         "before": {
@@ -2032,7 +2474,7 @@
       }
     },
     "taskDeescalator": {
-      "summary": "Kun tehtävä tuntuu liian suurelta aloitettavaksi, supista sitä, kunnes ensimmäinen askel vie enintään kaksi minuuttia. Hyödyllinen ADHD:ssa, alavireisyydessä ja kuormittuneisuudessa.",
+      "summary": "Kutista tehtävää, kunnes ensimmäinen askel vie enintään kaksi minuuttia.",
       "howTo": [
         "Nimeä tehtävä, jota jatkuvasti vältät.",
         "Huomaa, mikä tekee sen aloittamisesta vaikeaa.",

@@ -1065,7 +1065,7 @@
       "bullet2": "<1>Tvåstegsverifiering (TOTP):</1> Tillgänglig för alla konton från säkerhetsavsnittet på profilsidan. Rekommenderas starkt för alla konton som innehar klientdata.",
       "bullet3": "<1>Inga anonyma registreringar.</1> E-post och lösenord, eller Google-inloggning.",
       "bullet4": "<1>Sessionskontroll:</1> Du kan logga ut från alla andra enheter när som helst från säkerhetsavsnittet på din profilsida.",
-      "bullet5": "<1>Delning med en terapeut:</1> Allt du skriver är privat för dig tills du ansluter en terapeut. När du accepterar en terapeut blir dina incheckningar synliga för den terapeuten så att de har sammanhang från början. Dagboksinlägg och reflektioner förblir privata om du inte delar dem en i taget, och att avsluta anslutningen stoppar delningen.",
+      "bullet5": "<1>Delning med en terapeut:</1> Allt du skriver är privat för dig tills du väljer att dela det. När du har anslutit till en terapeut frågar vi vad hen får se, och inget delas förrän du svarar. Du kan ändra detta när som helst i Integritet, hålla enskilda inlägg privata och stoppa all delning genom att avsluta anslutningen. Om något du skriver tyder på att du kan vara i fara kan din terapeut få en säkerhetsvarning.",
       "bullet6": "<1>Lagringstid för inaktiva konton:</1> Konton som är inaktiva i 24 månader mjukraderas, med en 30-dagars nådeperiod innan permanent borttagning. Klienter mejlas innan båda stegen."
     },
     "section7": {

@@ -796,7 +796,7 @@
         },
         "verified": {
           "title": "经过验证的专业网络",
-          "body": "每位治疗师的资质都经过核验。"
+          "body": "每位治疗师的资质都经过核查。"
         }
       },
       "how": {
@@ -850,7 +850,7 @@
       "cta": "开始申请",
       "perMonth": "/月",
       "gbp": "价格以英镑（GBP）计。可随时取消。",
-      "clientsFree": "客户加入、签到、完成您的练习或给您发消息都无需付费。会话费用由您设定。"
+      "clientsFree": "来访者加入、打卡、做你布置的练习或给你发消息都不用付费。咨询费用由你自己定。"
     }
   },
   "lensToggle": {
@@ -860,7 +860,8 @@
   },
   "privacyNote": {
     "short": "仅对您可见。",
-    "full": "Theralink 内容仅对您本人可见。"
+    "full": "Theralink 内容仅对您本人可见。",
+    "withTherapist": "你的治疗师只能看到你在隐私设置中分享的内容。"
   },
   "onboarding": {
     "lifeExperience": {

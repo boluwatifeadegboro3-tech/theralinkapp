@@ -1065,7 +1065,7 @@
       "bullet2": "<1>İki adımlı doğrulama (TOTP):</1> Her hesap için Profil sayfasının güvenlik bölümünden kullanılabilir. Danışan verisi tutan herhangi bir hesap için şiddetle tavsiye edilir.",
       "bullet3": "<1>Anonim kayıt yok.</1> E-posta ve şifre veya Google ile giriş.",
       "bullet4": "<1>Oturum kontrolü:</1> Profil sayfanızın güvenlik bölümünden istediğiniz zaman diğer tüm cihazlardan çıkış yapabilirsiniz.",
-      "bullet5": "<1>Bir terapistle paylaşım:</1> Bir terapiste bağlanana kadar yazdığınız her şey sizin için özeldir. Bir terapisti kabul ettiğinizde, check-in'leriniz o terapiste görünür hale gelir, böylece baştan itibaren bağlama sahip olurlar. Günlük girişleri ve yansımalar, bunları tek tek paylaşmadıkça özel kalır ve bağlantıyı sonlandırmak paylaşımı durdurur.",
+      "bullet5": "<1>Bir terapistle paylaşım:</1> Yazdığınız her şey, paylaşmayı seçene kadar size özeldir. Bir terapiste bağlandıktan sonra neleri görebileceğini sorarız ve siz yanıtlayana kadar hiçbir şey paylaşılmaz. Bunu istediğiniz zaman Gizlilik bölümünden değiştirebilir, tek tek kayıtları gizli tutabilir ve bağlantıyı sonlandırarak tüm paylaşımı durdurabilirsiniz. Yazdığınız bir şey tehlikede olabileceğinizi düşündürürse terapistiniz bir güvenlik uyarısı alabilir.",
       "bullet6": "<1>Etkin olmayan hesap saklama:</1> 24 ay boyunca etkin olmayan hesaplar, kalıcı olarak kaldırılmadan önce 30 günlük bir ek süreyle yumuşak olarak silinir. Danışanlara her iki adımdan önce e-posta gönderilir."
     },
     "section7": {

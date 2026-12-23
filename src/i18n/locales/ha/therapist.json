@@ -1734,7 +1734,10 @@
     "emptyTitle": "Babu sabo",
     "emptyDesc": "Alamomin abokin ciniki da sabuntawar dandali suna bayyana a nan.",
     "markRead": "Yiwa alama an karanta",
-    "dismiss": "Kashe"
+    "dismiss": "Kashe",
+    "newCount": "Sababbi: {{count}}",
+    "caughtUpShort": "Ka ga komai",
+    "settings": "Saituna"
   },
   "therapistProfileView": {
     "title": "Bayanin kai na ƙwararru",
@@ -2758,7 +2761,10 @@
       "lead": "Haɗuwa tana barin mai ba ka shawarwarin kwantar da hankali ya ga yadda lokacin tsakanin zamani ke tafiya kuma ya aika maka abubuwan da za ka yi atisaye. Kai ne ke zaɓar abin da zai gani.",
       "chooseHow": "Yaya kake so ku haɗu?",
       "inviteAfterSetup": "Ba a aika komai ba tukuna. Idan ka gama shirya asusunka, za mu nuna maka ainihin abin da mai ba ka shawarwarin kwantar da hankali zai iya gani, kuma gayyatar za ta tafi ne kawai idan ka yarda.",
-      "skipNote": "Ba ka shirya ba? Bar wannan babu komai ka ci gaba. Za ka iya haɗuwa daga baya a Mai ba ni shawarwarin kwantar da hankali."
+      "skipNote": "Ba ka shirya ba? Bar wannan babu komai ka ci gaba. Za ka iya haɗuwa daga baya a Mai ba ni shawarwarin kwantar da hankali.",
+      "howIWorkLabel": "Yadda zaman kwantar da hankali da kai yake",
+      "howIWorkHintRequired": "Yadda zama da kai yake da abin da kuke aiki a kai tare.",
+      "howIWorkPlaceholder": "Misali: za mu warware tunanin da ke maimaituwa tare, mu kuma gwada wata ƙaramar dabara da za ka iya amfani da ita tsakanin zama."
     },
     "step4": {
       "educationLabel": "Ilimi & horo",

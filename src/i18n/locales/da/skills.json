@@ -98,7 +98,9 @@
     "clearSearch": "Ryd søgning",
     "start": "Start",
     "progressOf": "{{count}} af {{total}}",
-    "minutes": "{{count}} min."
+    "minutes": "{{count}} min.",
+    "learned": "Lært",
+    "practiseToday": "Øv i dag"
   },
   "toasts": {
     "practiceLoggedTitle": "Øvelse logget!",

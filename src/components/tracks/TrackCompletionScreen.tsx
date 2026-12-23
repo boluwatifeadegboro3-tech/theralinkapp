@@ -5,6 +5,7 @@ import { CheckCircle2, RotateCcw, ArrowRight, Users, Calendar, Clock, Award } fr
 import { supabase } from '@/integrations/supabase/client';
 import { getRelatedCircleTopics, getCircleTopicLabel } from '@/lib/trackCircleMapping';
 import { useTranslation } from 'react-i18next';
+import { dateLanguage } from '@/lib/dateFormat';
 
 interface Track {
   id: string;
@@ -93,7 +94,7 @@ export function TrackCompletionScreen({
   const formatCircleTime = (circle: Circle) => {
     if (circle.day_of_week === null || !circle.start_time) return null;
 
-    const timeStr = new Date(`2000-01-01T${circle.start_time}`).toLocaleTimeString([], {
+    const timeStr = new Date(`2000-01-01T${circle.start_time}`).toLocaleTimeString(dateLanguage(), {
       hour: 'numeric',
       minute: '2-digit',
     });

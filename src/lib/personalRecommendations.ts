@@ -1,4 +1,5 @@
 import { getRecommendedActions } from '@/lib/momentRecommendations';
+import { dateLanguage } from '@/lib/dateFormat';
 
 export function personalizationAllowed(preferences: { ai_features_enabled?: boolean | null; ai_personalization_enabled?: boolean | null } | null): boolean {
   return preferences?.ai_features_enabled !== false && preferences?.ai_personalization_enabled !== false;
@@ -78,7 +79,7 @@ export function buildPersonalRecommendations(input: RecommendationInput): Person
     add({
       id: `helpful-${helpful.completed_at}-${helpful.route}`,
       title: helpful.action_title,
-      reason: `You marked this helpful on ${new Date(helpful.completed_at).toLocaleDateString()}.`,
+      reason: `You marked this helpful on ${new Date(helpful.completed_at).toLocaleDateString(dateLanguage())}.`,
       to: helpful.route,
       kind: 'again',
     });

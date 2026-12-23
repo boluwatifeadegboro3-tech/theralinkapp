@@ -52,7 +52,10 @@
     "yourResponses": "Dine svar",
     "notAvailable": "Ikke tilgængelig",
     "disclaimerLabel": "Ansvarsfraskrivelse:",
-    "disclaimerText": "Dette screeningsværktøj er ikke et diagnostisk instrument. Resultater bør drøftes med en kvalificeret sundhedsperson for korrekt vurdering og behandlingsanbefalinger."
+    "disclaimerText": "Dette screeningsværktøj er ikke et diagnostisk instrument. Resultater bør drøftes med en kvalificeret sundhedsperson for korrekt vurdering og behandlingsanbefalinger.",
+    "selfHarmTitle": "Du har fortalt os, at du har haft tanker om at gøre skade på dig selv",
+    "selfHarmBody": "Tak, fordi du er ærlig. Du fortjener støtte til dette, uanset hvad din score siger. Tal med nogen i dag. Hvis du måske vil handle på de tanker, så ring til alarmtjenesten nu.",
+    "selfHarmPlan": "Åbn krisehjælpen og min krisemestringsplan"
   },
   "reminder": {
     "title": "Påmindelse om vurdering",
@@ -134,7 +137,11 @@
       "who5": "WHO's velværeindeks. Positiv psykologisk velvære",
       "dass21": "DASS-21. Tre validerede underskalaer i én samlet vurdering"
     },
-    "back": "Tilbage"
+    "back": "Tilbage",
+    "titlePlain": "Tjek",
+    "introPlain2": "Nogle få spørgsmål for at se, hvordan du har det.",
+    "pastResults": "Tidligere resultater",
+    "lastResult": "Seneste: {{result}}"
   },
   "clinicalInfo": {
     "phq9": {

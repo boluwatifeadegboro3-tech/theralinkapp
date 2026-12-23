@@ -2284,7 +2284,30 @@
     "plain": {
       "backHome": "ホームに戻る",
       "doneLabel": "完了",
-      "courseTitle": "行き詰まりを抜け出す1週間"
+      "courseTitle": "行き詰まりを抜け出す1週間",
+      "toastDone": "「毎日の練習」でこのスキルを続けましょう。",
+      "subtitlePractical": "今向き合っていることのために、1日ひとつの実践的なステップ。",
+      "builtAround": "選んだ内容に合わせています",
+      "changeAreas": "これを変更",
+      "noAreasTitle": "助けてほしいことを教えてください",
+      "noAreasBody": "気になっていることを選ぶと、毎日の内容がそれに合わせて作られます。選ばずに始めることもできます。",
+      "chooseAreas": "フォーカスエリアを選ぶ",
+      "forArea": "対象：{{area}}",
+      "doneTitle": "最初の1週間を終えました",
+      "doneBodyPractical": "今起きていることを言葉にし、いちばんつらい瞬間に備え、それを長引かせていた考えを確かめ、きっかけを整理し、より公平な声を練習しました。ここからは「今日のフォーカス」が、毎日ひとつの小さな一歩で続きます。",
+      "toFocus": "「今日のフォーカス」へ",
+      "toPractice": "「毎日の練習」へ",
+      "youWrote": "今週書いたこと",
+      "introPractical": "7日間、1日約5分です。毎日、今実際に向き合っていることについて質問をひとつし、セラピストのように、それに対してできる実践的なことをひとつお伝えします。ひとつ取り組んだら、次は翌日また来てください。",
+      "start": "1日目を始める",
+      "dayDone": "{{day}}日目が完了",
+      "comeBackFor": "明日、{{day}}日目：{{title}}",
+      "tomorrowFor": "明日のテーマ：{{area}}",
+      "tomorrowQuestion": "明日の質問",
+      "untilThenLabel": "それまでの間に",
+      "comeBackHint": "各日は、前の日から24時間後に開きます。",
+      "todayFor": "今日のテーマ：{{area}}",
+      "weekFor": "今週のテーマ：{{areas}}"
     }
   },
   "toolkitPage": {

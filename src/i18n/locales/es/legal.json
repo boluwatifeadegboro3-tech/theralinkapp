@@ -1065,7 +1065,7 @@
       "bullet2": "<1>Verificación en dos pasos (TOTP):</1> Disponible para todas las cuentas desde la sección de seguridad de la página de Perfil. Muy recomendable para cualquier cuenta que contenga datos de clientes.",
       "bullet3": "<1>Sin registros anónimos.</1> Correo electrónico y contraseña, o inicio de sesión con Google.",
       "bullet4": "<1>Control de sesión:</1> Puede cerrar sesión en todos los demás dispositivos en cualquier momento desde la sección de seguridad de su página de Perfil.",
-      "bullet5": "<1>Compartición con un terapeuta:</1> Todo lo que escribe es privado hasta que conecta con un terapeuta. Cuando acepta a un terapeuta, sus check-ins pasan a ser visibles para ese terapeuta, de modo que tenga contexto desde el principio. Las entradas de diario y las reflexiones permanecen privadas a menos que las comparta una por una, y al finalizar la conexión se detiene la compartición.",
+      "bullet5": "<1>Compartir con un terapeuta:</1> Todo lo que escribe es privado hasta que decide compartirlo. Después de conectar con un terapeuta, le preguntamos qué puede ver, y no se comparte nada hasta que responda. Puede cambiarlo en cualquier momento en Privacidad, mantener privadas algunas entradas y dejar de compartir todo al finalizar la conexión. Si algo que escribe sugiere que puede estar en peligro, su terapeuta puede recibir una alerta de seguridad.",
       "bullet6": "<1>Conservación de cuentas inactivas:</1> Las cuentas inactivas durante 24 meses se eliminan de forma reversible (soft-deleted), con un período de gracia de 30 días antes de la eliminación permanente. Se envía un correo electrónico a los clientes antes de cada uno de estos pasos."
     },
     "section7": {

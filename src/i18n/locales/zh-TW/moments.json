@@ -717,7 +717,8 @@
     "alsoPlaceholder": "還有別的…",
     "ratherAnother": "想換一個開始嗎？",
     "writeItOut": "改用寫的",
-    "offloadStepName": "此刻什麼最強烈？"
+    "offloadStepName": "此刻什麼最強烈？",
+    "notSaved": "沒能儲存，不過你可以繼續。"
   },
   "spiralling": {
     "heading": "讓我們一起慢慢來",
@@ -945,7 +946,9 @@
     "seconds": "秒",
     "continue": "繼續",
     "youDid": "你做了：",
-    "ratherTalk": "想改用聊的嗎？"
+    "ratherTalk": "想改用聊的嗎？",
+    "whoSees": "如果你有治療師，只有在你選擇分享自己寫的內容時，對方才看得到。",
+    "paused2": "已暫停"
   },
   "racing_heart": {
     "step2Body": "吸氣數四下，吐氣數六下。不要憋氣。如果頭暈就停下來。",
@@ -1020,7 +1023,9 @@
     },
     "topic": {
       "askBody": "說出來能幫助你選對下一步。"
-    }
+    },
+    "finderHelp": "如果你可能不安全，請立即取得協助",
+    "finderTitle": "這個情況已有現成的「時刻」"
   },
   "settle": {
     "continue": "繼續",

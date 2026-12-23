@@ -88,7 +88,8 @@
     "monthly": "חודשי",
     "annual": "שנתי",
     "perYear": "/שנה",
-    "maybeLater": "אולי מאוחר יותר"
+    "maybeLater": "אולי מאוחר יותר",
+    "resetsIn_two": "מתאפס בעוד {{count}} שעות"
   },
   "subscriptionCard": {
     "checkoutErrorTitle": "שגיאה",
@@ -129,7 +130,8 @@
     "upgradeToPremium": "שדרגו לפרימיום",
     "messagesLeft_one": "נותרה {{count}} הודעה היום",
     "messagesLeft_other": "נותרו {{count}} הודעות היום",
-    "upgrade": "שדרוג"
+    "upgrade": "שדרוג",
+    "messagesLeft_two": "נותרו {{count}} הודעות להיום"
   },
   "page": {
     "meta": {

@@ -51,7 +51,8 @@
       "personalise": "Cá nhân hóa",
       "account": "Tài khoản"
     },
-    "privacy": "Quyền riêng tư"
+    "privacy": "Quyền riêng tư",
+    "therapistConsole": "Bảng làm việc của chuyên gia trị liệu"
   },
   "myTherapist": {
     "title": "Nhà trị liệu của tôi",
@@ -157,7 +158,8 @@
       "receiptCount_one": "{{count}} biên lai",
       "receiptCount_other": "{{count}} biên lai",
       "noReceipts": "Chưa có",
-      "rateDetail": "Tên của bạn không bao giờ hiển thị"
+      "rateDetail": "Tên của bạn không bao giờ hiển thị",
+      "moreHint": "Quyền riêng tư, biên lai, đánh giá, ngắt kết nối"
     },
     "therapistSince": "Chuyên gia trị liệu của bạn từ {{month}}",
     "message": "Nhắn tin",
@@ -176,7 +178,34 @@
     "fromName": "Từ {{name}}",
     "fromNameHeading": "Từ {{name}}",
     "markDone": "Đánh dấu hoàn thành",
-    "bookASession": "Đặt buổi trị liệu"
+    "bookASession": "Đặt buổi trị liệu",
+    "noSessionBooked": "Chưa đặt buổi nào",
+    "paidRequestSentTitle": "Đã thanh toán. Yêu cầu của bạn đang được gửi",
+    "paidRequestSentShort": "Bạn sẽ nhận thông báo khi có trả lời. Nếu bị từ chối, bạn được hoàn tiền ngay.",
+    "paidRequestRefundedTitle": "Giờ đó vừa có người đặt",
+    "paidRequestRefundedDesc": "Bạn đã được hoàn tiền toàn bộ. Vui lòng chọn giờ khác.",
+    "requestRefunded": "Bạn đã được hoàn tiền toàn bộ.",
+    "cancelRefunded": "Khoản thanh toán của bạn sẽ được hoàn toàn bộ.",
+    "cancelFeeKept": "Lần hủy này cách buổi trị liệu chưa đến 24 giờ, nên phí không được hoàn. Bạn có thể nhắn cho chuyên gia trị liệu.",
+    "alreadyPaidSentTitle": "Bạn đã trả tiền cho giờ này rồi",
+    "alreadyPaidSentDesc": "Yêu cầu của bạn đã được gửi đến {{name}}. Nếu họ từ chối, bạn được hoàn tiền ngay.",
+    "requestsAndHistory": "Yêu cầu và lịch sử",
+    "noSessionFreeIntro": "Buổi đầu tiên của bạn với {{name}} là buổi làm quen miễn phí.",
+    "freeIntroBanner": "Buổi đầu tiên của bạn với {{name}} là buổi làm quen miễn phí.",
+    "noSessionBookedHint": "Hỏi {{name}} một giờ phù hợp với bạn.",
+    "requestASession": "Yêu cầu một buổi",
+    "pastSessionsCount": "Các buổi đã qua ({{count}})",
+    "feeNotice": "Buổi trị liệu với {{name}} có phí {{fee}}. Bạn trả bằng thẻ khi gửi yêu cầu, và tiền được chuyển thẳng đến {{name}}.",
+    "feeApproxShort": "Khoảng {{approx}}",
+    "ratesCredit": "Tỷ giá từ ExchangeRate-API",
+    "nothingFromName": "Hiện chưa có gì từ {{name}}.",
+    "doneCount": "Đã xong ({{count}})",
+    "freeIntroNote": "Buổi đầu tiên của bạn với {{name}} là buổi làm quen miễn phí. Không phải trả gì.",
+    "payFirst": "Bạn trả tiền bây giờ và {{name}} nhận được yêu cầu của bạn.",
+    "payApprox": "Khoảng {{approx}} theo đơn vị tiền của bạn. Ngân hàng sẽ quy đổi, nên {{name}} nhận đủ phí.",
+    "refundIfDeclined": "Nếu {{name}} từ chối, bạn được hoàn tiền ngay. Nếu buổi đã đặt bị {{name}} hủy, hoặc bạn hủy trước ít nhất 24 giờ, bạn cũng được hoàn tiền.",
+    "sendFreeIntro": "Gửi yêu cầu làm quen miễn phí",
+    "payAndSend": "Trả {{fee}} và gửi yêu cầu"
   },
   "actions": {
     "save": "Lưu",
@@ -234,7 +263,10 @@
     "linkAiTransparency": "Minh bạch AI",
     "linkDpia": "DPIA",
     "linkIncidentResponse": "Ứng phó Sự cố",
-    "linkMentalHealthApp": "Về ứng dụng"
+    "linkMentalHealthApp": "Về ứng dụng",
+    "linkMentalHealthGuides": "Cẩm nang sức khỏe tinh thần",
+    "linkGuide": "Hướng dẫn sử dụng",
+    "linkGetHelp": "Hỗ trợ khủng hoảng"
   },
   "questionnaire": {
     "somethingElse": "Điều gì khác...",
@@ -763,7 +795,8 @@
           "body": "Tự đặt phí và lịch. Giữ thu nhập của mình."
         },
         "verified": {
-          "title": "Mạng lưới đã xác minh"
+          "title": "Mạng lưới đã xác minh",
+          "body": "Bằng cấp của mọi chuyên gia trị liệu đều được kiểm tra."
         }
       },
       "how": {
@@ -816,7 +849,8 @@
       "endTitle": "Dành thời gian cho trị liệu, không phải giấy tờ.",
       "cta": "Bắt đầu đăng ký",
       "perMonth": "/tháng",
-      "gbp": "Giá tính bằng GBP. Hủy bất cứ lúc nào."
+      "gbp": "Giá tính bằng GBP. Hủy bất cứ lúc nào.",
+      "clientsFree": "Thân chủ không bao giờ phải trả tiền để kết nối với bạn, check-in, làm bài thực hành hay nhắn tin cho bạn. Phí buổi trị liệu do bạn đặt."
     }
   },
   "lensToggle": {
@@ -826,7 +860,8 @@
   },
   "privacyNote": {
     "short": "Riêng tư cho bạn.",
-    "full": "Theralink hoàn toàn riêng tư cho bạn."
+    "full": "Theralink hoàn toàn riêng tư cho bạn.",
+    "withTherapist": "Chuyên gia trị liệu của bạn chỉ thấy những gì bạn chia sẻ trong cài đặt quyền riêng tư."
   },
   "onboarding": {
     "lifeExperience": {
@@ -841,7 +876,11 @@
     "title": "404",
     "message": "Ôi! Không tìm thấy trang",
     "returnHome": "Về trang chủ",
-    "linkHelp": "Nhận hỗ trợ khủng hoảng"
+    "linkHelp": "Nhận hỗ trợ khủng hoảng",
+    "linkReset": "Bình tĩnh lại trong 60 giây",
+    "linkGuides": "Đọc một hướng dẫn ngắn",
+    "heading": "Trang này không có ở đây",
+    "body": "Liên kết có thể đã cũ hoặc gõ sai. Không có gì bạn đã lưu bị mất."
   },
   "notificationsPage": {
     "pageTitle": "Thông báo · Theralink",
@@ -1030,7 +1069,9 @@
     "settings": "Cài đặt",
     "signOut": "Đăng xuất",
     "searchOpen": "Tìm kiếm",
-    "searchClear": "Xóa"
+    "searchClear": "Xóa",
+    "searchLabel": "Tìm công cụ và tài liệu",
+    "searchPlaceholder": "Tìm tài liệu, công cụ hoặc bất cứ điều gì..."
   },
   "installPrompt": {
     "inlineTitle": "Cài đặt ứng dụng trên điện thoại của bạn",
@@ -1159,43 +1200,253 @@
     "checkIns": "Check-in",
     "name": "Tên",
     "app": "Ứng dụng",
-    "practices": "Bài thực hành"
+    "practices": "Bài thực hành",
+    "you": "Bạn",
+    "focusNone": "Chưa chọn",
+    "focusMany": "{{first}} +{{count}} mục khác",
+    "nameFailed": "Không thể lưu tên của bạn",
+    "daysWith": "Số ngày cùng chúng tôi",
+    "since": "Dùng Theralink từ {{date}}",
+    "addName": "Thêm tên",
+    "email": "Email",
+    "settingsDetail": "Thông báo, quyền riêng tư, ngôn ngữ",
+    "subscription": "Gói đăng ký",
+    "help": "Trợ giúp và hỗ trợ",
+    "signOut": "Đăng xuất",
+    "editName": "Tên của bạn",
+    "cancel": "Hủy",
+    "save": "Lưu"
   },
   "back": "Quay lại",
   "free": {
     "back": "Quay lại",
-    "yourPlan": "Kế hoạch của bạn"
+    "yourPlan": "Kế hoạch của bạn",
+    "shareText": "Theralink giúp tôi chăm sóc sức khỏe tinh thần. Nó miễn phí.",
+    "copied": "Đã sao chép liên kết",
+    "theraDaily": "Thera, tối đa 100 câu trả lời mỗi ngày",
+    "moments": "Tất cả Khoảnh khắc và Bộ công cụ",
+    "checkins": "Check-in hằng ngày và Tiến trình",
+    "library": "Thư viện và khóa học",
+    "therapist": "Kết nối với chuyên gia trị liệu của riêng bạn",
+    "title": "Theralink miễn phí",
+    "subtitle": "Mọi thứ bên dưới là của bạn, không tốn phí.",
+    "planDetails": "Chi tiết gói",
+    "included": "Bao gồm những gì",
+    "shareTitle": "Chia sẻ Theralink",
+    "shareBody": "Biết ai đó có thể được giúp ích? Gửi họ liên kết của bạn.",
+    "shareButton": "Chia sẻ liên kết của tôi",
+    "plusNote": "Muốn trò chuyện với Thera nhiều hơn? Thera Plus là tùy chọn: tối đa 1.000 câu trả lời mỗi ngày với £4.99 một tháng.",
+    "plusLink": "Xem Thera Plus",
+    "sessions": "Việc trả phí cho buổi trị liệu với chuyên gia diễn ra trên trang đặt lịch của họ."
   },
   "therapistSessionCard": {
     "cancelTitle": "Hủy buổi này?",
     "minutes": "{{count}} phút",
     "join": "Vào video",
-    "video": "Video"
+    "video": "Video",
+    "completed": "Đã hoàn thành",
+    "cancelled": "Đã hủy",
+    "noShow": "Vắng mặt",
+    "startingSoon": "Sắp bắt đầu",
+    "liveNow": "Đang diễn ra",
+    "startsIn": "Bắt đầu {{when}}",
+    "brief": "Tóm lược",
+    "moreActions": "Thêm thao tác cho buổi này",
+    "addGoogle": "Thêm vào Google Calendar",
+    "addOther": "Thêm vào Apple, Outlook hoặc khác",
+    "cancelSession": "Hủy buổi",
+    "joinNote": "Có thể vào trước 10 phút · Chạy trên trình duyệt, không cần ứng dụng",
+    "cancelDescription": "{{name}} sẽ được thông báo rằng buổi đã bị hủy.",
+    "keep": "Giữ buổi"
   },
   "invitationLink": {
-    "review": "Xét duyệt"
+    "review": "Xét duyệt",
+    "many": "Có {{count}} lời mời từ chuyên gia trị liệu đang chờ",
+    "one": "{{name}} đã mời bạn kết nối",
+    "oneNoName": "Một chuyên gia trị liệu đã mời bạn kết nối"
   },
   "concept": {
-    "navPricing": "Bảng giá"
+    "navPricing": "Bảng giá",
+    "f": {
+      "c1t": "Hỗ trợ ngay lúc cần",
+      "c1b": "Bài tập hướng dẫn Ngay lúc này cho hoảng loạn, nghĩ quá nhiều, tâm trạng chùng và những đêm mất ngủ.",
+      "c2t": "Riêng tư và bảo mật",
+      "c2b": "Được mã hóa khi lưu trữ và khi truyền. Lời của bạn không bao giờ được dùng để huấn luyện AI.",
+      "c3t": "Tiến trình bằng lời của bạn",
+      "c3b": "Xem điều gì giúp ích, chỉ rút ra từ những gì bạn thật sự đã viết và ghi lại.",
+      "c4t": "Người thật khi bạn cần",
+      "c4bNoCircles": "Tìm chuyên gia trị liệu, kết nối với người bạn đang gặp, hoặc chia sẻ bản tóm tắt với bác sĩ gia đình.",
+      "t1t": "Quản lý khách hàng",
+      "t1b": "Một cái nhìn hợp nhất về khách hàng, buổi trị liệu, ghi chú và công việc giữa các buổi.",
+      "t2t": "Bảo mật và tuân thủ",
+      "t2b": "Mã hóa AES-256, quy tắc truy cập nghiêm ngặt và xử lý dữ liệu phù hợp với GDPR.",
+      "t3t": "Thông tin hữu ích để hành động",
+      "t3b": "Bản tóm tắt trước buổi được xây dựng từ những gì khách hàng thật sự đã ghi.",
+      "t4t": "Linh hoạt cho mọi bối cảnh",
+      "t4b": "Thiết kế cho người hành nghề độc lập, phòng khám nhóm và tổ chức."
+    },
+    "featuresEyebrow": "Một hướng đi nhân văn hơn",
+    "featuresTitle": "Mọi thứ bạn cần để chăm sóc sức khỏe tinh thần tốt hơn",
+    "featuresSub": "Công cụ tích hợp. Thông tin có ý nghĩa. Trải nghiệm gắn kết hơn cho mọi người.",
+    "forProviders": "Dành cho người cung cấp dịch vụ",
+    "navProviders": "Dành cho người cung cấp dịch vụ",
+    "forOrganisations": "Dành cho tổ chức",
+    "navOrganisations": "Dành cho tổ chức",
+    "previewNoteFeatures": "Màn hình ví dụ từ Theralink.",
+    "cardBreathing": "Bài tập thở",
+    "breatheIn": "Hít vào",
+    "resetStep1": "Thở chậm lại",
+    "resetStep2": "Gọi tên 5 thứ bạn thấy được",
+    "resetStep3": "Chọn một bước nhỏ tiếp theo",
+    "cardReset": "Lấy lại nhịp trong 60 giây",
+    "cardReflection": "Ghi chú giữa các buổi",
+    "cardReflectionText": "Hôm nay điều gì đã giúp, và tôi muốn mang gì đến buổi tới.",
+    "cardReflectionNote": "Riêng tư của bạn. Chỉ chia sẻ nếu bạn muốn.",
+    "navResources": "Tài liệu",
+    "getStarted": "Bắt đầu"
   },
   "safetyPlan": {
-    "edit": "Sửa"
+    "edit": "Sửa",
+    "makeTitle": "Lập kế hoạch an toàn",
+    "makeBody": "Nên làm vào một ngày bình tĩnh hơn. Sau đó nó sẽ luôn ở đây khi bạn cần.",
+    "helps": "Điều giúp ích cho tôi",
+    "around": "Người và nơi nên ở bên",
+    "safer": "Giữ không gian của tôi an toàn hơn",
+    "reasons": "Điều quan trọng với tôi",
+    "title": "Kế hoạch an toàn của tôi",
+    "people": "Những người tôi có thể gọi",
+    "call": "Gọi {{name}}"
   },
   "getBack": {
     "edit": "Sửa",
     "thisWeek": "Tuần này",
     "worthKnowing": "Điều nên biết",
-    "copy": "Sao chép"
+    "copy": "Sao chép",
+    "reading": "Đang đọc những gì bạn viết…",
+    "title": "Bạn nhận lại được gì",
+    "standsOut": "Điều nổi bật",
+    "copied": "Đã sao chép",
+    "doneEditing": "Xong"
   },
   "savedNotice": {
     "title": "Đã lưu",
-    "open": "Đang mở"
+    "open": "Đang mở",
+    "where": "Đã lưu vào Những gì bạn đã lưu."
   },
   "copingPlan": {
     "close": "Đóng",
-    "saving": "Đang lưu…"
+    "saving": "Đang lưu…",
+    "clientHeading": "Kế hoạch ứng phó của bạn",
+    "clientNote": "Được viết cùng chuyên gia trị liệu của bạn. Cập nhật {{date}}.",
+    "emergency": "Nếu bạn đang gặp nguy hiểm trước mắt, hãy dùng trang Nhận trợ giúp hoặc gọi số cấp cứu tại địa phương.",
+    "saveFailed": "Không thể lưu kế hoạch ứng phó",
+    "saved": "Đã chia sẻ kế hoạch ứng phó với khách hàng của bạn",
+    "heading": "Kế hoạch ứng phó cá nhân",
+    "sharedNote": "Khách hàng của bạn có thể mở kế hoạch này trong Chuyên gia trị liệu của tôi.",
+    "emptyNote": "Cùng viết một kế hoạch cho những lúc khó khăn hơn. Khách hàng sẽ thấy khi bạn lưu.",
+    "edit": "Xem hoặc sửa kế hoạch",
+    "create": "Tạo kế hoạch ứng phó",
+    "save": "Lưu và chia sẻ"
   },
   "homeRail": {
-    "helpTitle": "Nhận trợ giúp ngay"
+    "helpTitle": "Nhận trợ giúp ngay",
+    "prompt1": "Tôi có nhiều điều trong đầu",
+    "prompt2": "Tôi đang thấy lo âu",
+    "prompt3": "Tôi cần một góc nhìn khác",
+    "theraSub": "Một không gian hỗ trợ, bất cứ lúc nào.",
+    "hiName": "Chào {{name}}, hôm nay bạn cảm thấy thế nào?",
+    "hi": "Chào bạn, hôm nay bạn cảm thấy thế nào?",
+    "message": "Nhắn cho Thera…",
+    "helpSub": "Nếu bạn đang khủng hoảng hoặc cần hỗ trợ ngay, bạn không đơn độc.",
+    "viewResources": "Xem tài liệu"
+  },
+  "languagePicker": {
+    "label": "Ngôn ngữ: {{language}}"
+  },
+  "unsaved": {
+    "title": "Rời đi mà không lưu?",
+    "bodyWith": "Bạn sẽ mất {{what}}. Không thể hoàn tác.",
+    "body": "Bạn sẽ mất những gì đã viết ở đây. Không thể hoàn tác.",
+    "keepEditing": "Tiếp tục sửa",
+    "discard": "Bỏ và rời đi"
+  },
+  "evening": {
+    "eyebrow": "Thư giãn buổi tối",
+    "doneTitleName": "Hôm nay bạn đã làm đủ rồi. Chúc ngủ ngon, {{name}}.",
+    "doneTitle": "Hôm nay bạn đã làm đủ rồi. Chúc ngủ ngon.",
+    "doneBody": "Bạn có thể đặt điện thoại xuống. Ngày mai lại bắt đầu mới.",
+    "title": "Khép lại ngày một cách nhẹ nhàng",
+    "focusClosure": "Một kết thúc yên tĩnh quanh các lĩnh vực bạn đã chọn, tối nay không làm thêm gì với chúng.",
+    "oneIsEnough": "Chỉ chọn một thôi. Tối nay vậy là đủ."
+  },
+  "quoteBand": {
+    "text": "\"Hỗ trợ tốt hơn cho khách hàng giữa các buổi. Nhẹ gánh suy nghĩ hơn cho chuyên gia trị liệu.\"",
+    "attr": "Lời hứa của Theralink"
+  },
+  "emailAllNotifications": {
+    "saveFailed": "Không lưu được cài đặt đó",
+    "label": "Gửi thông báo của tôi qua email",
+    "desc": "Nhận email mỗi khi có điều mới trong thông báo của bạn."
+  },
+  "chatConcept": {
+    "welcome": "Chào bạn, mình là Thera.",
+    "introductionShort": "Mình ở đây để lắng nghe và giúp bạn với bất cứ điều gì trong đầu.",
+    "urgentTitle": "Cần hỗ trợ khẩn cấp?",
+    "urgentDescription": "Nếu bạn đang khủng hoảng hoặc cảm thấy không an toàn, vui lòng tìm sự giúp đỡ ngay lập tức.",
+    "getHelp": "Nhận trợ giúp ngay",
+    "placeholder": "Chia sẻ điều bạn đang nghĩ..."
+  },
+  "addClients": {
+    "byEmail": "Mời qua email",
+    "shareLink": "Chia sẻ liên kết mời của bạn",
+    "import": "Nhập danh sách",
+    "title": "Thêm khách hàng",
+    "linkTitle": "Liên kết mời của bạn",
+    "linkDesc": "Chia sẻ liên kết hoặc mã để kết nối ai đó với bạn."
+  },
+  "assignmentOutcome": {
+    "completedOn": "Hoàn thành {{date}}",
+    "score": "Điểm {{score}} · {{severity}}",
+    "noScore": "Không có câu trả lời bảng câu hỏi nào được lưu kể từ khi giao bài này.",
+    "noNote": "Khách hàng không để lại ghi chú."
+  },
+  "calendarFeedCard": {
+    "addGoogle": "Thêm vào Google Calendar",
+    "failed": "Chưa thực hiện được",
+    "failedDesc": "Không có gì thay đổi. Vui lòng thử lại.",
+    "replaced": "Đã tạo liên kết mới. Liên kết cũ đã ngừng hoạt động.",
+    "turnedOff": "Đã tắt liên kết lịch.",
+    "addApple": "Thêm vào Apple Calendar",
+    "addOutlook": "Thêm vào Outlook",
+    "copied": "Đã sao chép liên kết lịch",
+    "copyFailed": "Không sao chép được. Hãy chọn liên kết và sao chép thủ công.",
+    "title": "Liên kết lịch",
+    "intro": "Xem các buổi Theralink của bạn trong lịch Google, Apple hoặc Outlook, cạnh mọi lịch khác. Các buổi hiển thị là \"Theralink session\", không có tên khách hàng.",
+    "loadFailed": "Hiện không tải được liên kết lịch của bạn. Mở lại mục này để thử lại.",
+    "create": "Tạo liên kết lịch của tôi",
+    "linkLabel": "Liên kết lịch riêng của bạn",
+    "copy": "Sao chép liên kết",
+    "howTitle": "Cách thêm",
+    "howGoogle": "Google Calendar: nút ở trên mở nó với liên kết đã điền sẵn. Để làm thủ công, dùng máy tính tại calendar.google.com: Lịch khác, dấu cộng, rồi \"Từ URL\". Ứng dụng Google Calendar trên điện thoại không thêm được liên kết.",
+    "howApple": "Apple Calendar: Tệp, rồi \"Đăng ký lịch mới\". Dán liên kết.",
+    "howOutlook": "Outlook: Thêm lịch, rồi \"Đăng ký từ web\". Dán liên kết.",
+    "delay": "Các ứng dụng lịch làm mới theo lịch riêng của chúng, nên lịch hẹn mới có thể mất vài giờ mới xuất hiện. Bản thân Theralink luôn được cập nhật.",
+    "secret": "Ai có liên kết này đều xem được giờ các buổi của bạn, nên hãy giữ cho riêng mình. Nếu lỡ bị chia sẻ, hãy thay liên kết.",
+    "replace": "Thay liên kết",
+    "turnOff": "Tắt"
+  },
+  "guide": {
+    "readMore": "Đọc hướng dẫn trong Thư viện: {{title}}"
+  },
+  "changeFailed": {
+    "body": "Thay đổi đó chưa được lưu. Vui lòng thử lại."
+  },
+  "saveFailed": {
+    "title": "Chưa lưu",
+    "body": "Lời của bạn vẫn còn đây. Hãy kiểm tra kết nối và thử lại."
+  },
+  "loading": "Vui lòng đợi...",
+  "journalNewEntry": {
+    "pageTitle": "Bài nhật ký mới"
   }
 }

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ShieldAlert } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
+import { dateLanguage } from '@/lib/dateFormat';
 
 /**
  * Shown when a therapist has edited a verified credential field
@@ -47,7 +48,7 @@ export function CredentialReverificationBanner() {
         <p className="text-xs text-muted-foreground mt-1">
           {t('credentialReverificationBanner.body', {
             dateSuffix: requestedAt
-              ? t('credentialReverificationBanner.onDate', { date: new Date(requestedAt).toLocaleDateString() })
+              ? t('credentialReverificationBanner.onDate', { date: new Date(requestedAt).toLocaleDateString(dateLanguage()) })
               : '',
           })}
         </p>

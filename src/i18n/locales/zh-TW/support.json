@@ -32,7 +32,10 @@
     "transcribing": "轉錄中...",
     "listeningSpeakNow": "正在聆聽……現在說話",
     "aiDisclaimer": "Theralink 可能會出錯，不能替代專業護理。",
-    "messageLabel": "傳訊息"
+    "messageLabel": "傳訊息",
+    "stopVoice": "停止語音輸入",
+    "startVoice": "用說的代替打字",
+    "send": "傳送訊息"
   },
   "chat": {
     "placeholder": "給Thera發訊息...",
@@ -252,7 +255,8 @@
       "感覺很多",
       "我想解釋一下",
       "不確定怎麼回答"
-    ]
+    ],
+    "pickUp": "你分享了：「{{text}}」。我們可以直接從那裡接著聊，不用再重複。"
   },
   "chatContainer": {
     "brandName": "Thera",
@@ -281,7 +285,10 @@
     },
     "getHelpLink": "立即獲取幫助",
     "pausedMoment": "你在{{title}}的進度已儲存",
-    "backToMoment": "返回"
+    "backToMoment": "返回",
+    "newChatShort": "新對話",
+    "toneShort": "語氣",
+    "pageTitle": "和 Thera 聊聊"
   },
   "checkInPrime": {
     "withTopic": "謝謝你簽到。我看得到你的簽到，可以從那裡接著聊。現在最值得聊的是什麼？",
@@ -327,7 +334,8 @@
     "sort": "幫我理清楚",
     "sortHint": "我們一起解開它，找出一個下一步。",
     "calm": "幫我冷靜下來",
-    "calmHint": "我會一步一步帶你做一個簡短的重置。"
+    "calmHint": "我會一步一步帶你做一個簡短的重置。",
+    "optional": "選填。你也可以直接開始打字。"
   },
   "theraPlus": {
     "onTitle": "Thera Plus 已啟用",

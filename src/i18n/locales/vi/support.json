@@ -238,7 +238,8 @@
       "Thấy nhiều quá",
       "Tôi muốn giải thích",
       "Chưa biết trả lời thế nào"
-    ]
+    ],
+    "pickUp": "Bạn đã chia sẻ: \"{{text}}\". Mình có thể tiếp tục từ đó, không cần nhắc lại."
   },
   "checkInPrime": {
     "withTopic": "Cảm ơn bạn đã check-in. Mình thấy lượt check-in của bạn, nên mình có thể bắt đầu từ đó. Lúc này điều gì đáng nói nhất?",
@@ -261,7 +262,10 @@
     "transcribing": "Đang phiên âm...",
     "listeningSpeakNow": "Đang lắng nghe... hãy nói ngay bây giờ",
     "aiDisclaimer": "Theralink có thể mắc lỗi. Không thay thế cho chăm sóc chuyên nghiệp.",
-    "messageLabel": "Nhắn tin"
+    "messageLabel": "Nhắn tin",
+    "stopVoice": "Dừng nhập bằng giọng nói",
+    "startVoice": "Nói thay vì gõ",
+    "send": "Gửi tin nhắn"
   },
   "chatContainer": {
     "brandName": "Thera",
@@ -291,7 +295,10 @@
     "notCrisisNote": "Thera không phải là dịch vụ khủng hoảng.",
     "getHelpLink": "Nhận trợ giúp ngay",
     "pausedMoment": "Vị trí của bạn trong {{title}} đã được lưu",
-    "backToMoment": "Quay lại"
+    "backToMoment": "Quay lại",
+    "newChatShort": "Trò chuyện mới",
+    "toneShort": "Giọng điệu",
+    "pageTitle": "Trò chuyện cùng Thera"
   },
   "crisisWatch": {
     "body": "Một số điều bạn viết nghe rất nặng nề. Bạn không phải gánh chịu một mình: có người có thể nói chuyện với bạn ngay bây giờ.",
@@ -328,7 +335,8 @@
     "sort": "Giúp tôi gỡ rối",
     "sortHint": "Mình cùng gỡ và tìm một bước tiếp theo.",
     "calm": "Giúp tôi bình tĩnh",
-    "calmHint": "Mình sẽ hướng dẫn bạn lấy lại nhịp ngắn, từng bước một."
+    "calmHint": "Mình sẽ hướng dẫn bạn lấy lại nhịp ngắn, từng bước một.",
+    "optional": "Không bắt buộc. Bạn cũng có thể cứ bắt đầu gõ."
   },
   "theraPlus": {
     "onTitle": "Thera Plus đã bật",

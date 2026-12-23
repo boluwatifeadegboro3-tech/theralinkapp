@@ -1284,7 +1284,10 @@
       "lead": "Door te verbinden kan je therapeut zien hoe de tijd tussen de sessies gaat en je dingen sturen om te oefenen. Jij kiest wat je therapeut ziet.",
       "chooseHow": "Hoe wil je verbinden?",
       "inviteAfterSetup": "Er wordt nog niets verzonden. Als je instellen klaar is, laten we je precies zien wat je therapeut kan zien, en de uitnodiging gaat alleen de deur uit als jij akkoord gaat.",
-      "skipNote": "Nog niet klaar? Laat dit leeg en ga verder. Je kunt later verbinden via Mijn therapeut."
+      "skipNote": "Nog niet klaar? Laat dit leeg en ga verder. Je kunt later verbinden via Mijn therapeut.",
+      "howIWorkLabel": "Hoe therapie bij jou voelt",
+      "howIWorkHintRequired": "Hoe sessies bij jou voelen en waar jullie samen aan werken.",
+      "howIWorkPlaceholder": "Bijvoorbeeld: we ontwarren samen terugkerende gedachten en oefenen één klein hulpmiddel dat je tussen de sessies kunt gebruiken."
     },
     "step4": {
       "educationLabel": "Opleiding & training",
@@ -2725,7 +2728,10 @@
     "emptyTitle": "Niets nieuws",
     "emptyDesc": "Cliëntsignalen en platformupdates verschijnen hier.",
     "markRead": "Markeren als gelezen",
-    "dismiss": "Sluiten"
+    "dismiss": "Sluiten",
+    "newCount": "{{count}} nieuw",
+    "caughtUpShort": "Helemaal bij",
+    "settings": "Instellingen"
   },
   "therapistDeleteAccountCard": {
     "notAuthenticated": "Niet geauthenticeerd",

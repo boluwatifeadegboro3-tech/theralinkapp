@@ -14,6 +14,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { ChatDrawer } from '@/components/communication/ChatDrawer';
 import { EmptyState } from '@/components/common/EmptyState';
+import { dateLanguage } from '@/lib/dateFormat';
 
 interface Therapist {
   id: string;
@@ -268,7 +269,7 @@ export function ConnectionsPanel() {
                           <div className="flex-1 min-w-0">
                             <p className="font-medium">{nameOf(inv.therapist, t('connectionsPage.therapistFallback'))}</p>
                             <p className="text-xs text-muted-foreground">
-                              {t('connectionsPage.invitedYou', { date: new Date(inv.created_at).toLocaleDateString(), expires: new Date(inv.expires_at).toLocaleDateString() })}
+                              {t('connectionsPage.invitedYou', { date: new Date(inv.created_at).toLocaleDateString(dateLanguage()), expires: new Date(inv.expires_at).toLocaleDateString(dateLanguage()) })}
                             </p>
                             {inv.message && <p className="text-sm mt-1 italic">"{inv.message}"</p>}
                           </div>
@@ -295,7 +296,7 @@ export function ConnectionsPanel() {
                           <div className="flex-1 min-w-0">
                             <p className="font-medium">{nameOf(req.therapist, t('connectionsPage.therapistFallback'))}</p>
                             <p className="text-xs text-muted-foreground flex items-center gap-1">
-                              <Clock className="h-3 w-3" /> {t('connectionsPage.awaitingResponse', { date: new Date(req.created_at).toLocaleDateString() })}
+                              <Clock className="h-3 w-3" /> {t('connectionsPage.awaitingResponse', { date: new Date(req.created_at).toLocaleDateString(dateLanguage()) })}
                             </p>
                           </div>
                           <Button size="sm" variant="outline" onClick={() => cancelRequest(req.id)} disabled={busy === req.id}>
@@ -353,7 +354,7 @@ export function ConnectionsPanel() {
                           : d.status === 'cancelled'
                             ? t('connectionsPage.youCancelledRequest')
                             : t('connectionsPage.requestExpired')}
-                        {' '}{new Date(d.responded_at || d.created_at).toLocaleDateString()}
+                        {' '}{new Date(d.responded_at || d.created_at).toLocaleDateString(dateLanguage())}
                       </p>
                     </div>
                     {d.status === 'declined' && (
@@ -377,7 +378,7 @@ export function ConnectionsPanel() {
                   <CardContent className="flex items-center gap-3 p-3 text-sm">
                     <HistoryIcon className="h-4 w-4 text-muted-foreground" />
                     <span className="flex-1"><strong>{nameOf(h.therapist, t('connectionsPage.therapistFallback'))}</strong> · <span className="capitalize">{h.event}</span> ({h.initiator_role})</span>
-                    <span className="text-xs text-muted-foreground">{new Date(h.created_at).toLocaleDateString()}</span>
+                    <span className="text-xs text-muted-foreground">{new Date(h.created_at).toLocaleDateString(dateLanguage())}</span>
                   </CardContent>
                 </Card>
               ))

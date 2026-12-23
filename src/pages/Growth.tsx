@@ -29,6 +29,7 @@ import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import PROGRESS_HERO from '@/assets/moments/life-figured-out.webp';
 import { MirrorCard } from '@/components/growth/MirrorCard';
 import { LoadFailed } from '@/components/common/LoadFailed';
+import { dateLanguage } from '@/lib/dateFormat';
 
 const getRanges = (t: TFunction): { value: StoryRange; label: string }[] => [
   { value: '7d', label: t('growthPage.ranges.7d') }, { value: '30d', label: t('growthPage.ranges.30d') },
@@ -167,7 +168,7 @@ function GoalProgressSection() {
  * card so the page opens on one strong "how am I doing" read rather than a
  * stack of small facts.
  */
-const fmtShort = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+const fmtShort = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString(dateLanguage(), { day: 'numeric', month: 'short' });
 
 /** One section card: a title, one plain line saying what it shows, then the content. */
 function Section({ id, title, explain, action, children }: { id: string; title: string; explain: string; action?: ReactNode; children: ReactNode }) {

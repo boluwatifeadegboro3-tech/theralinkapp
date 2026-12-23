@@ -1065,7 +1065,7 @@
       "bullet2": "<1>Verifica in due passaggi (TOTP):</1> Disponibile per ogni account nella sezione di sicurezza della pagina Profilo. Fortemente consigliata per qualsiasi account che detenga dati dei clienti.",
       "bullet3": "<1>Nessuna registrazione anonima.</1> Email e password, oppure accesso con Google.",
       "bullet4": "<1>Controllo delle sessioni:</1> Puoi disconnetterti da tutti gli altri dispositivi in qualsiasi momento dalla sezione di sicurezza della pagina Profilo.",
-      "bullet5": "<1>Condivisione con un terapeuta:</1> Tutto ciò che scrivi è privato per te fino a quando non colleghi un terapeuta. Quando accetti un terapeuta, i tuoi check-in diventano visibili a quel terapeuta, affinché disponga di contesto fin dall'inizio. Le voci del diario e le riflessioni rimangono private a meno che tu non le condivida singolarmente, e la fine del collegamento interrompe la condivisione.",
+      "bullet5": "<1>Condivisione con un terapeuta:</1> Tutto ciò che scrivi è privato finché non scegli di condividerlo. Dopo il collegamento con un terapeuta, ti chiediamo cosa può vedere, e nulla viene condiviso finché non rispondi. Puoi cambiare idea in qualsiasi momento in Privacy, tenere private singole voci e interrompere ogni condivisione chiudendo il collegamento. Se qualcosa che scrivi fa pensare che potresti essere in pericolo, il tuo terapeuta può ricevere un avviso di sicurezza.",
       "bullet6": "<1>Conservazione degli account inattivi:</1> Gli account inattivi per 24 mesi vengono eliminati temporaneamente (soft-delete), con un periodo di tolleranza di 30 giorni prima della rimozione definitiva. I clienti ricevono un'email prima di entrambe le fasi."
     },
     "section7": {

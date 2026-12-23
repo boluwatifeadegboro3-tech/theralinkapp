@@ -48,6 +48,9 @@
         "psychologyTodayWorldwide": "Regionvelgere for Storbritannia, USA, Canada, Australia, Irland og flere.",
         "findAHelpline": "Gratis, konfidensielle støttelinjer i over 130 land."
       }
-    }
+    },
+    "compactHeading": "Kataloger: {{place}}",
+    "opensNewTab": "(åpnes i ny fane)",
+    "otherCountries": "Andre land"
   }
 }

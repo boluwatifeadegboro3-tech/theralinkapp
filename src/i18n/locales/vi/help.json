@@ -18,7 +18,10 @@
     "worksInEU": "Hoạt động trong EU và nhiều quốc gia khác",
     "policeFireMedical": "Cảnh sát, Cứu hỏa, Y tế",
     "emergencyServices": "Dịch vụ khẩn cấp",
-    "tapToCall": "Chạm vào một số để gọi. Nếu bạn không chắc nên dùng số nào, hãy thử 112 (hoạt động ở nhiều quốc gia)."
+    "tapToCall": "Chạm vào một số để gọi. Nếu bạn không chắc nên dùng số nào, hãy thử 112 (hoạt động ở nhiều quốc gia).",
+    "callNumber": "Gọi {{number}}",
+    "inCountry": "Dịch vụ cấp cứu, {{country}}",
+    "elsewhere": "Hiện đang ở nơi khác?"
   },
   "crisis": {
     "title": "Hỗ trợ khủng hoảng",
@@ -26,7 +29,8 @@
     "hotlines": "Đường dây nóng khủng hoảng",
     "text": "Hỗ trợ qua tin nhắn",
     "chat": "Trò chuyện trực tuyến",
-    "emergencyNotice": "Nếu bạn cảm thấy không an toàn, đang nghĩ đến việc tự làm hại bản thân, hoặc có thể làm hại người khác, hãy liên hệ ngay số khẩn cấp tại địa phương của bạn. Theralink không thể cung cấp dịch vụ khẩn cấp."
+    "emergencyNotice": "Nếu bạn cảm thấy không an toàn, đang nghĩ đến việc tự làm hại bản thân, hoặc có thể làm hại người khác, hãy liên hệ ngay số khẩn cấp tại địa phương của bạn. Theralink không thể cung cấp dịch vụ khẩn cấp.",
+    "emergencyNoticeShort": "Đang gặp nguy hiểm ngay lúc này? Hãy gọi số cấp cứu tại địa phương."
   },
   "grounding": {
     "title": "Kỹ thuật giữ vững tinh thần",
@@ -58,7 +62,9 @@
     "searchTip": "Tìm kiếm \"đường dây nóng khủng hoảng [quốc gia của bạn]\" hoặc \"đường dây hỗ trợ sức khỏe tâm thần\"",
     "hospitalTip": "Liên hệ bệnh viện hoặc cơ sở y tế tại địa phương để được hỗ trợ sức khỏe tâm thần khẩn cấp",
     "generalEmergencyTip": "Tại nhiều quốc gia, dịch vụ khẩn cấp chung (như 911, 999, hoặc 112) có thể giúp đỡ",
-    "findHelpline": "Tìm đường dây hỗ trợ (findahelpline.com)"
+    "findHelpline": "Tìm đường dây hỗ trợ (findahelpline.com)",
+    "helplinesNearYou": "Đường dây trợ giúp gần bạn",
+    "callTitle": "Gọi {{title}} theo số {{phone}}"
   },
   "calm": {
     "title": "Bình tĩnh ngay",

@@ -850,7 +850,7 @@
       "cta": "Começar candidatura",
       "perMonth": "/mês",
       "gbp": "Preços em GBP. Cancele quando quiser.",
-      "clientsFree": "Os clientes nunca pagam para se juntar a você, fazer check-in, fazer suas práticas ou mandar mensagens. O valor das sessões é você quem define."
+      "clientsFree": "Os clientes nunca pagam para se conectar a você, fazer check-in, fazer suas práticas ou enviar mensagens. O valor das sessões é você quem define."
     }
   },
   "lensToggle": {
@@ -860,7 +860,8 @@
   },
   "privacyNote": {
     "short": "Privado, só seu.",
-    "full": "O Theralink é privado, só seu."
+    "full": "O Theralink é privado, só seu.",
+    "withTherapist": "Seu terapeuta só vê o que você compartilha nas configurações de privacidade."
   },
   "onboarding": {
     "lifeExperience": {

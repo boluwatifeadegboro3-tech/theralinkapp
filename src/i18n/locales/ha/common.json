@@ -825,7 +825,7 @@
       "cta": "Fara buƙatar shiga",
       "perMonth": "/wata",
       "gbp": "Farashi a GBP. Soke a kowane lokaci.",
-      "clientsFree": "Abokan ciniki ba sa taɓa biyan kuɗi don haɗuwa da kai, yin rajista, yin atisayenka ko aika maka saƙo. Kuɗin zama kai ne za ka saita."
+      "clientsFree": "Abokan hulɗa ba sa biyan kuɗi don haɗuwa da kai, yin rajistar yanayinsu, yin ayyukan da ka ba su ko aika maka saƙo. Kai ne kake sanya kuɗin zama."
     }
   },
   "questionnaireQuestions": {
@@ -886,7 +886,8 @@
   },
   "privacyNote": {
     "short": "Na sirri gare ka.",
-    "full": "Theralink na sirri gare ka."
+    "full": "Theralink na sirri gare ka.",
+    "withTherapist": "Mai ba ka shawarwarin kwantar da hankali yana ganin abin da ka raba a saitunan sirri kawai."
   },
   "onboarding": {
     "lifeExperience": {

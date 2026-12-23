@@ -18,7 +18,10 @@
     "worksInEU": "Fungerer i EU og mange andre land",
     "policeFireMedical": "Politi, brannvesen, medisinsk",
     "emergencyServices": "Nødtjenester",
-    "tapToCall": "Trykk på et nummer for å ringe. Hvis du er usikker på hvilket du skal bruke, prøv 112 (fungerer i mange land)."
+    "tapToCall": "Trykk på et nummer for å ringe. Hvis du er usikker på hvilket du skal bruke, prøv 112 (fungerer i mange land).",
+    "callNumber": "Ring {{number}}",
+    "inCountry": "Nødetatene, {{country}}",
+    "elsewhere": "Et annet sted akkurat nå?"
   },
   "crisis": {
     "title": "Krisestøtte",
@@ -26,7 +29,8 @@
     "hotlines": "Krisetelefoner",
     "text": "SMS-støtte",
     "chat": "Nettchat",
-    "emergencyNotice": "Hvis du føler deg utrygg, tenker på å skade deg selv, eller kan skade noen andre, kontakt ditt lokale nødnummer umiddelbart. Theralink kan ikke tilby nødtjenester."
+    "emergencyNotice": "Hvis du føler deg utrygg, tenker på å skade deg selv, eller kan skade noen andre, kontakt ditt lokale nødnummer umiddelbart. Theralink kan ikke tilby nødtjenester.",
+    "emergencyNoticeShort": "I fare akkurat nå? Ring ditt lokale nødnummer."
   },
   "grounding": {
     "title": "Jordingsteknikker",
@@ -57,7 +61,9 @@
     "searchTip": "Søk etter «[ditt land] krisetelefon» eller «hjelpetelefon for psykisk helse»",
     "hospitalTip": "Kontakt lokale sykehus eller helsetjenester for akutt psykisk helsehjelp",
     "generalEmergencyTip": "I mange land kan generelle nødtjenester (som 911, 999 eller 112) hjelpe",
-    "findHelpline": "Finn en hjelpetelefon (findahelpline.com)"
+    "findHelpline": "Finn en hjelpetelefon (findahelpline.com)",
+    "helplinesNearYou": "Hjelpetelefoner nær deg",
+    "callTitle": "Ring {{title}} på {{phone}}"
   },
   "calm": {
     "title": "Ro ned nå",

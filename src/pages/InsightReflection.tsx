@@ -15,6 +15,7 @@ import type { TheralinkNotice } from '@/hooks/useTheralinkNotices';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
 import { UnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
+import { dateLanguage } from '@/lib/dateFormat';
 
 /**
  * Contextual reflection page opened from a Theralink notice card.
@@ -249,7 +250,7 @@ export default function InsightReflection() {
             {t('insightReflectionPage.success.title')}
           </h1>
           <p style={{ color: INK_MUTED, fontSize: 13, textAlign: 'center', margin: 0, marginBottom: 24 }}>
-            {new Date(saved.savedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}
+            {new Date(saved.savedAt).toLocaleString(dateLanguage(), { dateStyle: 'medium', timeStyle: 'short' })}
           </p>
 
           <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 24px 0', display: 'flex', flexDirection: 'column', gap: 12 }}>

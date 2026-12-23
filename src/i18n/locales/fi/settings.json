@@ -420,7 +420,9 @@
       "profileDeletedTitle": "Julkinen profiili poistettu",
       "profileDeletedDescription": "Et ole enää listattuna Löydä terapeutti -sivulla.",
       "savedTitle": "Muutokset tallennettu",
-      "savedDescription": "Julkinen profiilisi on päivitetty."
+      "savedDescription": "Julkinen profiilisi on päivitetty.",
+      "pendingTitle": "Lähetetty tarkistettavaksi",
+      "pendingDescription": "Tiimimme tarkistaa uudet ilmoitukset ennen kuin ne näkyvät hakemistossa."
     },
     "saved": "Tallennettu"
   },
@@ -595,7 +597,8 @@
     "note": "Kun kytket yhden pois, myös jo tallentamasi sen tyyppiset tiedot piilotetaan. Jos haluat pitää yksittäisen merkinnän yksityisenä, avaa se kohdassa",
     "history": "Historia",
     "never": "Mielialan, stressin, unen ja energian lukujasi sekä keskustelujasi Theran kanssa ei koskaan näytetä.",
-    "couldNotSave": "Tallennus ei onnistunut. Yritä uudelleen."
+    "couldNotSave": "Tallennus ei onnistunut. Yritä uudelleen.",
+    "couldNotLoad": "Tietosuojavalintojasi ei voitu ladata. Mikään ei ole muuttunut."
   },
   "theraPlus": {
     "notNow": "Pidä se",

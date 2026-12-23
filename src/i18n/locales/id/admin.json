@@ -309,7 +309,15 @@
     "heading": "Umpan Balik Pengguna ({{count}})",
     "noFeedback": "Belum ada kiriman umpan balik.",
     "from": "Dari: {{email}}",
-    "page": "Halaman: {{url}}"
+    "page": "Halaman: {{url}}",
+    "typeHelpfulness": "Kebermanfaatan",
+    "typeProgramme": "Masukan program",
+    "typeTool": "Masukan alat",
+    "typeNote": "Catatan perbaikan",
+    "typeMoment": "Masukan Momen",
+    "typeCheckin": "Masukan check-in",
+    "typeFocus": "Masukan tindakan",
+    "typeWeekly": "Masukan mingguan"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Coba lagi",
@@ -1130,7 +1138,9 @@
       "agendas": "Agenda",
       "listings": "Daftar profil",
       "system": "Sistem",
-      "featureSwitches": "Sakelar fitur"
+      "featureSwitches": "Sakelar fitur",
+      "access": "Akses dan undangan",
+      "settings": "Konten dan pengaturan"
     },
     "menuLabel": "Bagian admin",
     "todayTitle": "Hari ini",
@@ -1143,6 +1153,7 @@
       "flags": "Penanda risiko terbuka",
       "errors": "Galat baru hari ini",
       "feedback": "Masukan minggu ini"
-    }
+    },
+    "allTime": "Total sepanjang waktu"
   }
 }

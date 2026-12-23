@@ -90,7 +90,27 @@
     "section13Intro": "Jika anda mempunyai soalan tentang dasar ini atau data anda:",
     "section13Email": "E-mel: <1>info@theralinkapp.me</1>",
     "section13Location": "Lokasi: United Kingdom",
-    "section8TherapistTitle": "Ahli terapi anda"
+    "section8TherapistTitle": "Ahli terapi anda",
+    "section8Ai": "Penyedia AI, dicapai melalui Lovable AI Gateway: Google (Gemini) dan OpenAI. Mereka menerima bahagian semakan, sembang dan catatan lain anda yang diperlukan untuk menulis balasan, renungan atau ringkasan, serta rakaman apabila anda memilih untuk bercakap. Theralink tidak menggunakan kandungan anda untuk melatih AI, dan Lovable menyatakan bahawa kontraknya menyekat penyedia ini daripada melatih model dengannya atau menyimpannya",
+    "section2WellbeingTitle": "E. Maklumat Kesejahteraan dan Terapi",
+    "section2WellbeingCheckups": "Jawapan dan keputusan pemeriksaan (soal selidik) yang anda lengkapkan",
+    "section2WellbeingVoice": "Apa yang anda katakan, jika anda memilih untuk bercakap dan bukannya menaip, serta teks yang dihasilkan daripadanya",
+    "section2WellbeingPlan": "Pelan mengatasi krisis anda, termasuk nama dan nombor orang yang anda tambahkan padanya",
+    "section2WellbeingIntake": "Jawapan kepada borang pengambilan yang anda hantar apabila anda meminta untuk berhubung dengan ahli terapi",
+    "section2WellbeingTherapy": "Jika anda mempunyai ahli terapi di sini: mesej, masa sesi, topik, amalan, matlamat dan nota yang disimpan oleh ahli terapi anda",
+    "section2WellbeingPayments": "Rekod pembayaran. Butiran kad dikendalikan oleh Stripe dan tidak disimpan oleh Theralink",
+    "section2WellbeingSpecial": "Kebanyakannya ialah maklumat tentang kesihatan anda, yang mempunyai perlindungan tambahan di sisi undang-undang.",
+    "section8TherapistIntro": "Jika anda berhubung dengan ahli terapi di Theralink, mereka boleh melihat perkara berikut. Tiada sesiapa melihatnya sebagai ahli terapi anda melainkan anda berhubung.",
+    "section8TherapistShared": "Semakan, Detik, penulisan dan latihan yang anda pilih untuk dikongsi. Selepas anda berhubung, kami akan bertanya apa yang hendak dikongsi, dan tiada apa-apa dikongsi sehingga anda menjawab. Anda boleh menyertakan apa yang anda simpan sebelum ini, mengubah pilihan anda bila-bila masa dalam tetapan privasi anda, atau menjadikan satu catatan peribadi. Jika anda telah berhubung sebelum kami mula bertanya, perkongsian anda kekal seperti sebelumnya",
+    "section8TherapistIntake": "Borang pengambilan, mesej, topik sesi, serta amalan dan matlamat yang anda usahakan bersama",
+    "section8TherapistCheckups": "Keputusan pemeriksaan yang anda lengkapkan jika anda berkongsi semakan anda, dan langkah program yang anda selesaikan jika anda berkongsi amalan anda",
+    "section8TherapistSafety": "Amaran keselamatan, contohnya apabila sesuatu yang anda tulis menunjukkan anda mungkin berisiko. Ini boleh dipaparkan kepada mereka walaupun anda tidak berkongsi catatan tersebut",
+    "section8TherapistSummary": "Ringkasan masa anda sejak sesi lepas, ditulis dengan AI daripada maklumat di atas. Anda boleh mematikannya di Tetapan",
+    "section8TherapistRatings": "Ringkasan sesi tidak sekali-kali menyertakan penilaian mood, tekanan, tidur atau tenaga anda. Ahli terapi anda bertanggungjawab atas nota yang mereka simpan tentang anda.",
+    "section8OthersTitle": "Syarikat yang membantu kami mengendalikan Theralink",
+    "section8Payments": "Stripe, untuk menerima bayaran bagi langganan dan sesi",
+    "section8Email": "Resend, untuk menghantar e-mel",
+    "section8Video": "Whereby, untuk sesi video. Jika ahli terapi anda menghubungkan Zoom atau Google Calendar, masa sesi dan sebarang nota yang mereka tambahkan pada tempahan akan dihantar ke sana"
   },
   "terms": {
     "brandName": "Theralink",
@@ -258,7 +278,8 @@
         "likelihood": "Sederhana",
         "impact": "Sederhana",
         "mitigation1": "Tiada latihan menggunakan data pengguna",
-        "mitigation2": "Permintaan dihalakan melalui Lovable AI Gateway di bawah SCC"
+        "mitigation2": "Permintaan dihalakan melalui Lovable AI Gateway di bawah SCC",
+        "mitigation3": "Ciri AI boleh dimatikan di Tetapan dan diterangkan dalam bahasa yang mudah"
       },
       "risk5": {
         "risk": "Salah guna platform untuk sokongan krisis",
@@ -667,7 +688,8 @@
       "intro": "Theralink menggunakan kategori sub-pemproses berikut:",
       "bullet1": "Infrastruktur pengehosan awan (penyimpanan data dan pengkomputeran)",
       "bullet2": "Perkhidmatan pengesahan (pengesahan identiti)",
-      "notice": "Pengawal akan dimaklumkan tentang sebarang perubahan kepada sub-pemproses dengan <1>notis 30 hari</1>."
+      "notice": "Pengawal akan dimaklumkan tentang sebarang perubahan kepada sub-pemproses dengan <1>notis 30 hari</1>.",
+      "bullet3": "Penyedia AI, untuk taklimat sesi dan draf (Google dan OpenAI, melalui Lovable AI Gateway)"
     },
     "section6": {
       "title": "6. Pemberitahuan Pelanggaran Data",
@@ -740,7 +762,8 @@
       "section10Title": "10. Hubungi",
       "section10Line1": "Pertanyaan Perlindungan Data: info@theralinkapp.me",
       "section10Line2": "Lokasi: United Kingdom",
-      "footerLine": "Theralink. Perjanjian Pemprosesan Data. Halaman {{page}} daripada {{total}}"
+      "footerLine": "Theralink. Perjanjian Pemprosesan Data. Halaman {{page}} daripada {{total}}",
+      "section5Bullet3": "• Penyedia AI, untuk taklimat sesi dan draf (Google dan OpenAI, melalui Lovable AI Gateway)"
     }
   },
   "therapistAgreement": {
@@ -918,7 +941,8 @@
       "a": "Tidak. Kami tidak sekali-kali menjual atau menyewakan maklumat peribadi, dan kami tidak berkongsi data dengan pengiklan atau vendor pemprofilan."
     },
     "faq5": {
-      "q": "Bolehkah AI membaca maklumat saya?"
+      "q": "Bolehkah AI membaca maklumat saya?",
+      "a": "Ciri AI memproses hanya kandungan yang diperlukan untuk menjana apa yang anda minta, seperti renungan atau ringkasan. Theralink tidak menggunakan kandungan kesihatan mental anda untuk melatih AI. Lovable, yang menyediakan sambungan AI kami, menyatakan bahawa kontraknya menyekat penyedia AI daripada melatih model dengan kandungan ini atau menyimpannya."
     },
     "faq6": {
       "q": "Bagaimanakah akaun saya dilindungi?",
@@ -943,7 +967,9 @@
     "headerTitle": "Cara Theralink menggunakan AI",
     "introBanner": "Ringkasan dalam bahasa mudah tentang di mana AI berada dalam Theralink, apa yang dilakukannya, apa yang tidak dilakukannya, dan ke mana teks klien sebenarnya pergi.",
     "section1": {
-      "title": "Apa yang dilakukan oleh AI"
+      "title": "Apa yang dilakukan oleh AI",
+      "item1": "<1>Taklimat untuk ahli terapi anda sebelum sesi.</1> Hanya jika anda membiarkan ringkasan AI ahli terapi dihidupkan di Tetapan. Apabila ahli terapi anda memintanya, AI menerangkan masa anda sejak sesi lepas, hari demi hari, daripada apa yang anda kongsi, topik dan amalan anda, sebarang amaran keselamatan dan nota ahli terapi anda sendiri. Penilaian mood, tekanan, tidur dan tenaga anda tidak digunakan.",
+      "item2": "<1>Bantuan di dalam aplikasi.</1> Renungan selepas semakan, cadangan, cerapan, rumusan mingguan, sembang teman \"Thera\", serta draf nota dan balasan untuk ahli terapi. Kebanyakannya berjalan apabila anda atau ahli terapi anda menggunakan sesuatu ciri. Sesetengahnya, seperti cerapan, disediakan untuk anda semasa ciri AI dihidupkan."
     },
     "section2": {
       "title": "Saringan risiko tidak dilakukan oleh AI",
@@ -953,7 +979,11 @@
     },
     "section3": {
       "title": "Ke mana teks klien pergi",
-      "item3": "Kandungan asal semakan, jurnal dan renungan disimpan dalam pangkalan data Theralink, disulitkan semasa disimpan, dengan keselamatan peringkat baris supaya hanya pengguna (dan ahli terapi mereka jika dihubungkan secara eksplisit) boleh membacanya."
+      "item3": "Kandungan asal semakan, jurnal dan renungan disimpan dalam pangkalan data Theralink, disulitkan semasa disimpan, dengan keselamatan peringkat baris supaya hanya pengguna (dan ahli terapi mereka jika dihubungkan secara eksplisit) boleh membacanya.",
+      "item1": "Permintaan AI melalui <1>Lovable AI Gateway</1>. Dari situ ia dihantar kepada <3>Google (Gemini) atau OpenAI</3>. Rakaman dihantar kepada OpenAI untuk ditukar menjadi teks. ElevenLabs membacakan pelajaran dan hanya menerima teks pelajaran, bukan apa-apa yang anda tulis.",
+      "item2": "Theralink tidak menggunakan kandungan anda untuk melatih sebarang model. Lovable menyatakan bahawa kontraknya menyekat penyedia AInya daripada melatih model dengan kandungan ini atau menyimpannya.",
+      "item4": "<1>Mesej terus</1> antara klien dan ahli terapi disimpan, diperiksa untuk perkataan krisis tanpa AI, dan dipaparkan kepada ahli terapi. Ia <3>dihantar kepada AI hanya apabila ahli terapi meminta bantuan untuk merangka balasan</3>.",
+      "item5": "<1>Catatan jurnal dan latihan</1> boleh digunakan oleh ciri AI semasa AI dihidupkan, contohnya untuk menyediakan cerapan anda. Matikan ciri AI di Tetapan dan ia tidak akan dihantar."
     },
     "section4": {
       "title": "Apa yang tidak dilakukan oleh AI"
@@ -966,7 +996,8 @@
       "item5": "Menggantikan perkhidmatan kecemasan",
       "item6": "Berkongsi maklumat peribadi dengan pengguna lain",
       "item7": "Menilai atau mengukur risiko membunuh diri atau mencederakan diri",
-      "item8": "Menghantar mesej kepada klien bagi pihak ahli terapi"
+      "item8": "Menghantar mesej kepada klien bagi pihak ahli terapi",
+      "item9": "Menyimpan memori tentang anda jika anda mematikan memori AI di Tetapan"
     },
     "section5": {
       "title": "Pengawasan manusia",
@@ -1034,7 +1065,7 @@
       "bullet2": "<1>Pengesahan dua langkah (TOTP):</1> Tersedia untuk setiap akaun daripada bahagian keselamatan halaman Profil. Amat disyorkan untuk mana-mana akaun yang menyimpan data klien.",
       "bullet3": "<1>Tiada pendaftaran tanpa nama.</1> E-mel dan kata laluan, atau log masuk Google.",
       "bullet4": "<1>Kawalan sesi:</1> Anda boleh log keluar daripada semua peranti lain pada bila-bila masa daripada bahagian keselamatan halaman Profil anda.",
-      "bullet5": "<1>Berkongsi dengan ahli terapi:</1> Semua yang anda tulis adalah peribadi untuk anda sehingga anda menghubungkan ahli terapi. Apabila anda menerima ahli terapi, semakan anda akan dapat dilihat oleh ahli terapi itu supaya mereka mempunyai konteks dari awal. Catatan jurnal dan renungan kekal peribadi melainkan anda berkongsinya satu demi satu, dan menamatkan sambungan akan menghentikan perkongsian.",
+      "bullet5": "<1>Berkongsi dengan ahli terapi:</1> Semua yang anda tulis adalah peribadi untuk anda sehingga anda memilih untuk berkongsinya. Selepas anda berhubung dengan ahli terapi, kami akan bertanya apa yang boleh mereka lihat, dan tiada apa-apa dikongsi sehingga anda menjawab. Anda boleh mengubahnya bila-bila masa di Privasi, merahsiakan catatan tertentu, dan menghentikan semua perkongsian dengan menamatkan sambungan. Jika sesuatu yang anda tulis menunjukkan anda mungkin dalam bahaya, ahli terapi anda mungkin menerima amaran keselamatan.",
       "bullet6": "<1>Penyimpanan akaun tidak aktif:</1> Akaun yang tidak aktif selama 24 bulan dipadam secara lembut, dengan tempoh tangguh 30 hari sebelum penyingkiran kekal. Klien dihantar e-mel sebelum setiap langkah."
     },
     "section7": {
@@ -1044,7 +1075,8 @@
     "section8": {
       "title": "Apa yang kami tidak sekali-kali lakukan",
       "bullet1": "Kami tidak menjual atau menyewakan sebarang data peribadi.",
-      "bullet3": "Kami tidak berkongsi data dengan pengiklan atau vendor analitik yang membina profil pengguna."
+      "bullet3": "Kami tidak berkongsi data dengan pengiklan atau vendor analitik yang membina profil pengguna.",
+      "bullet2": "Theralink tidak menggunakan kandungan kesihatan mental (renungan, jurnal, sembang) untuk melatih model AI. Lovable, yang menyediakan sambungan AI kami, menyatakan bahawa kontraknya menyekat penyedia AI daripada melatih model dengannya atau menyimpannya."
     },
     "section9": {
       "title": "Hak anda",
@@ -1071,7 +1103,23 @@
       "row2Purpose": "Penghantaran e-mel transaksi dan pengesahan",
       "row2Region": "EU / AS (SCC disediakan)",
       "row3Name": "Stripe",
-      "row3Region": "EU / AS (SCC disediakan)"
+      "row3Region": "EU / AS (SCC disediakan)",
+      "row3Purpose": "Bayaran untuk langganan dan sesi terapi, termasuk alamat e-mel orang yang membayar",
+      "row4Name": "Lovable AI Gateway (Google Gemini dan OpenAI)",
+      "row4Purpose": "Balasan AI, renungan dan ringkasan sesi, serta menukar pertuturan kepada teks",
+      "row4Region": "EU / US",
+      "row8Region": "EU / US",
+      "row5Name": "Whereby",
+      "row5Purpose": "Sesi video",
+      "row5Region": "EEA",
+      "row6Name": "Zoom dan Google Calendar",
+      "row6Purpose": "Hanya jika ahli terapi menghubungkannya: masa sesi dan nota tempahan",
+      "row6Region": "US",
+      "row7Region": "US",
+      "row7Name": "ElevenLabs",
+      "row7Purpose": "Membacakan pelajaran. Menerima teks pelajaran sahaja",
+      "row8Name": "Google",
+      "row8Purpose": "Log masuk Google jika anda memilihnya, dan fon yang dimuatkan oleh aplikasi"
     },
     "section11": {
       "title": "Jika berlaku masalah",
@@ -1102,6 +1150,13 @@
     "dangerLead": "Dalam bahaya sekarang?",
     "dangerLink": "Dapatkan bantuan sekarang",
     "privacy": "Dasar Privasi",
-    "back": "Kembali"
+    "back": "Kembali",
+    "trust": "Pusat Kepercayaan",
+    "crumb": "Perundangan",
+    "kicker": "Perundangan",
+    "onThisPage": "Di halaman ini",
+    "questions": "Ada soalan?",
+    "alsoSee": "Lihat juga:",
+    "terms": "Terma Penggunaan"
   }
 }

@@ -18,7 +18,10 @@
     "worksInEU": "EU를 비롯한 여러 국가에서 작동",
     "policeFireMedical": "경찰, 소방, 의료",
     "emergencyServices": "응급 서비스",
-    "tapToCall": "전화하려면 번호를 탭하세요. 어떤 번호를 사용해야 할지 확실하지 않다면 112를 시도해 보세요(많은 국가에서 작동)."
+    "tapToCall": "전화하려면 번호를 탭하세요. 어떤 번호를 사용해야 할지 확실하지 않다면 112를 시도해 보세요(많은 국가에서 작동).",
+    "callNumber": "{{number}}에 전화하기",
+    "inCountry": "긴급 구조 기관, {{country}}",
+    "elsewhere": "지금 다른 곳에 있나요?"
   },
   "crisis": {
     "title": "위기 지원",
@@ -26,7 +29,8 @@
     "hotlines": "위기 상담 전화",
     "text": "문자 지원",
     "chat": "온라인 채팅",
-    "emergencyNotice": "안전하지 않다고 느끼거나, 자해를 생각하고 있거나, 다른 사람을 해칠 수도 있다고 생각한다면 즉시 지역 응급 번호로 연락하세요. Theralink는 응급 서비스를 제공할 수 없습니다."
+    "emergencyNotice": "안전하지 않다고 느끼거나, 자해를 생각하고 있거나, 다른 사람을 해칠 수도 있다고 생각한다면 즉시 지역 응급 번호로 연락하세요. Theralink는 응급 서비스를 제공할 수 없습니다.",
+    "emergencyNoticeShort": "지금 위험한 상황인가요? 지역 응급 번호로 전화하세요."
   },
   "grounding": {
     "title": "진정 기법",
@@ -58,7 +62,9 @@
     "searchTip": "\"[귀하의 국가] 위기 상담 전화\" 또는 \"정신 건강 상담 전화\" 검색",
     "hospitalTip": "긴급 정신 건강 지원을 위해 지역 병원 또는 건강 서비스에 문의하십시오.",
     "generalEmergencyTip": "많은 국가에서 일반 응급 서비스(예: 911, 999 또는 112)가 도움이 될 수 있습니다.",
-    "findHelpline": "상담 전화 찾기 (findahelpline.com)"
+    "findHelpline": "상담 전화 찾기 (findahelpline.com)",
+    "helplinesNearYou": "주변의 상담 전화",
+    "callTitle": "{{title}}에 전화하기: {{phone}}"
   },
   "calm": {
     "title": "지금 진정하기",

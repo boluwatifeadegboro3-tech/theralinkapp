@@ -1065,7 +1065,7 @@
       "bullet2": "<1>Xác thực hai bước (TOTP):</1> Có sẵn cho mọi tài khoản từ phần bảo mật của trang Hồ sơ. Được khuyến nghị mạnh mẽ cho bất kỳ tài khoản nào nắm giữ dữ liệu khách hàng.",
       "bullet3": "<1>Không có đăng ký ẩn danh.</1> Email và mật khẩu, hoặc đăng nhập bằng Google.",
       "bullet4": "<1>Kiểm soát phiên:</1> Bạn có thể đăng xuất khỏi tất cả các thiết bị khác bất cứ lúc nào từ phần bảo mật trên trang Hồ sơ của bạn.",
-      "bullet5": "<1>Chia sẻ với nhà trị liệu:</1> Mọi thứ bạn viết đều riêng tư đối với bạn cho đến khi bạn kết nối với một nhà trị liệu. Khi bạn chấp nhận một nhà trị liệu, check-in của bạn trở nên hiển thị với nhà trị liệu đó để họ có bối cảnh ngay từ đầu. Nhật ký và bài suy ngẫm vẫn riêng tư trừ khi bạn chia sẻ chúng từng cái một, và việc kết thúc kết nối sẽ dừng việc chia sẻ.",
+      "bullet5": "<1>Chia sẻ với chuyên gia trị liệu:</1> Mọi thứ bạn viết đều riêng tư cho đến khi bạn chọn chia sẻ. Sau khi bạn kết nối với chuyên gia trị liệu, chúng tôi hỏi họ được xem những gì, và không có gì được chia sẻ cho đến khi bạn trả lời. Bạn có thể thay đổi bất cứ lúc nào trong mục Quyền riêng tư, giữ riêng tư từng bài viết và ngừng mọi chia sẻ bằng cách kết thúc kết nối. Nếu điều gì bạn viết cho thấy bạn có thể đang gặp nguy hiểm, chuyên gia trị liệu của bạn có thể nhận được cảnh báo an toàn.",
       "bullet6": "<1>Lưu giữ tài khoản không hoạt động:</1> Các tài khoản không hoạt động trong 24 tháng sẽ bị xóa mềm, với thời gian ân hạn 30 ngày trước khi bị xóa vĩnh viễn. Khách hàng được gửi email trước cả hai bước."
     },
     "section7": {

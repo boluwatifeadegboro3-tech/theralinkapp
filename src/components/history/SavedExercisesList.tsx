@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { toolRouteInfo, toolEntryPreview, toolEntryRoute } from '@/lib/toolRoutes';
 import { BrandLoader } from '@/components/BrandLoader';
 import { Button } from '@/components/ui/button';
+import { dateLanguage } from '@/lib/dateFormat';
 
 interface Entry { id: string; tool_type: string; entry_data: unknown; created_at: string | null; updated_at: string | null }
 
@@ -49,7 +50,7 @@ export function SavedExercisesList() {
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-medium text-foreground">{info.label}</span>
                   {preview && <span className="mt-0.5 block truncate text-sm text-muted-foreground">{preview}</span>}
-                  {when && <span className="mt-0.5 block text-xs text-muted-foreground">{new Date(when).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
+                  {when && <span className="mt-0.5 block text-xs text-muted-foreground">{new Date(when).toLocaleDateString(dateLanguage(), { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
                 </span>
                 <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
               </Link>

@@ -111,7 +111,9 @@
     "whoRecommendation": "ВООЗ рекомендує втручання, коли показники благополуччя опускаються нижче 50%.",
     "weeklyActivitySummary": "Огляд тижневої активності",
     "checkInsThisWeek": "Чек-іни цього тижня",
-    "modulesCompleted": "Завершено модулів"
+    "modulesCompleted": "Завершено модулів",
+    "currentlyMembers_few": "Зараз: {{count}} учасники",
+    "currentlyMembers_many": "Зараз: {{count}} учасників"
   },
   "orgBilling": {
     "errorTitle": "Помилка",
@@ -230,7 +232,9 @@
     "optionsFor": "Параметри: {{name}}",
     "search": "Пошук за іменем",
     "unnamed": "Імені ще немає",
-    "noMatch": "Нікого з таким іменем не знайдено."
+    "noMatch": "Нікого з таким іменем не знайдено.",
+    "peopleCount_few": "{{count}} людини",
+    "peopleCount_many": "{{count}} людей"
   },
   "enterprisePage": {
     "enterpriseShort": "Корпоративний",
@@ -526,7 +530,9 @@
     "notInTeam": "Ще не в команді · {{count}}",
     "addToTeam": "Додати людей до команди",
     "tapName": "Торкніться імені, щоб вибрати команду.",
-    "privacyLine": "Аналітика команд показується лише для команд від {{count}} осіб."
+    "privacyLine": "Аналітика команд показується лише для команд від {{count}} осіб.",
+    "peopleCount_few": "{{count}} людини",
+    "peopleCount_many": "{{count}} людей"
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "Поки що недостатньо учасників для аналітики команди",

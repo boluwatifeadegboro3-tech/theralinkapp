@@ -542,7 +542,15 @@
     "heading": "Käyttäjäpalaute ({{count}})",
     "noFeedback": "Ei palautelähetyksiä vielä.",
     "from": "Lähettäjä: {{email}}",
-    "page": "Sivu: {{url}}"
+    "page": "Sivu: {{url}}",
+    "typeHelpfulness": "Hyödyllisyys",
+    "typeProgramme": "Ohjelmapalaute",
+    "typeTool": "Työkalupalaute",
+    "typeNote": "Parannusehdotus",
+    "typeMoment": "Hetkien palaute",
+    "typeCheckin": "Tilannekatsausten palaute",
+    "typeFocus": "Toimintojen palaute",
+    "typeWeekly": "Viikoittainen palaute"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Yritä uudelleen",
@@ -1130,7 +1138,9 @@
       "agendas": "Asialistat",
       "listings": "Listaukset",
       "system": "Järjestelmä",
-      "featureSwitches": "Ominaisuuskytkimet"
+      "featureSwitches": "Ominaisuuskytkimet",
+      "access": "Käyttöoikeudet ja kutsut",
+      "settings": "Sisältö ja asetukset"
     },
     "menuLabel": "Ylläpidon osiot",
     "todayTitle": "Tänään",
@@ -1143,6 +1153,7 @@
       "flags": "Avoimet riskiliput",
       "errors": "Uudet virheet tänään",
       "feedback": "Palaute tällä viikolla"
-    }
+    },
+    "allTime": "Kokonaisluvut koko ajalta"
   }
 }

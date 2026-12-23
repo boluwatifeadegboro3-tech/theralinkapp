@@ -850,7 +850,7 @@
       "cta": "Start uw aanmelding",
       "perMonth": "/maand",
       "gbp": "Prijzen in GBP. Altijd opzegbaar.",
-      "clientsFree": "Cliënten betalen nooit om zich bij u aan te sluiten, in te checken, uw oefeningen te doen of u berichten te sturen. De sessietarieven bepaalt u."
+      "clientsFree": "Cliënten betalen nooit om zich bij je aan te sluiten, in te checken, je oefeningen te doen of je te berichten. De prijs van je sessies bepaal je zelf."
     }
   },
   "lensToggle": {
@@ -860,7 +860,8 @@
   },
   "privacyNote": {
     "short": "Alleen van jou.",
-    "full": "Theralink is alleen van jou."
+    "full": "Theralink is alleen van jou.",
+    "withTherapist": "Je therapeut ziet alleen wat je deelt in je privacy-instellingen."
   },
   "onboarding": {
     "lifeExperience": {

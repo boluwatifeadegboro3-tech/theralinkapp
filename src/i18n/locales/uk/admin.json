@@ -197,7 +197,11 @@
     "caseloadLoading": "Завантажуємо зведення про клієнтів...",
     "caseloadOpenRiskFlags": "Відкриті позначки ризику",
     "caseloadQuiet7d": "Тиша 7+ днів",
-    "caseloadQuiet14d": "Тиша 14+ днів"
+    "caseloadQuiet14d": "Тиша 14+ днів",
+    "strikeCount_few": "{{count}} страйки",
+    "strikeCount_many": "{{count}} страйків",
+    "toastUserSuspended_few": "Користувача призупинено на {{count}} дні",
+    "toastUserSuspended_many": "Користувача призупинено на {{count}} днів"
   },
   "applicationFullDetail": {
     "preparingLinks": "Готуємо захищені посилання…",
@@ -251,7 +255,9 @@
     "toastPromoted": "Підвищено",
     "toastPromotedDescription": "Учасника переміщено до активного кола.",
     "toastRemoveFailed": "Не вдалося видалити",
-    "toastRemoved": "Видалено зі списку очікування"
+    "toastRemoved": "Видалено зі списку очікування",
+    "seatsAvailable_few": "Вільних місць: {{count}}. «Підвищити» переводить людей одразу.",
+    "seatsAvailable_many": "Вільних місць: {{count}}. «Підвищити» переводить людей одразу."
   },
   "demographicInsightsTab": {
     "range7": "Останні 7 днів",
@@ -338,7 +344,9 @@
     "activityHeading": "Активність день за днем",
     "activityDescription": "Скільки дій реєстрації відбувалося щодня за цей період.",
     "refreshAriaLabel": "Оновити",
-    "dateRangeAriaLabel": "Діапазон дат"
+    "dateRangeAriaLabel": "Діапазон дат",
+    "conversionInsight_few": "Реєстрацію завершили {{completed}} із {{total}} людей, які її почали. Це {{pct}} з кожних 100.",
+    "conversionInsight_many": "Реєстрацію завершили {{completed}} із {{total}} людей, які її почали. Це {{pct}} з кожних 100."
   },
   "profileChangesTab": {
     "title": "Зміни профілю терапевта",
@@ -370,7 +378,9 @@
       "culturalExpertise": "Культурна експертиза",
       "publicAvailability": "Публічна доступність"
     },
-    "emptyValue": "—"
+    "emptyValue": "—",
+    "changesPending_few": "{{count}} зміни очікують",
+    "changesPending_many": "{{count}} змін очікують"
   },
   "analyticsDashboard": {
     "retry": "Повторити",
@@ -417,7 +427,9 @@
     "trendDown": "знизились",
     "trendFlat": "без змін",
     "totalPeople": "Всього людей у Theralink",
-    "newThisWeek": "{{count}} нових цього тижня"
+    "newThisWeek": "{{count}} нових цього тижня",
+    "insight_few": "Цього тижня зареєструвалися {{count}} людини. Порівняно з минулим тижнем: {{trend}} {{percent}}%.",
+    "insight_many": "Цього тижня зареєструвалися {{count}} людей. Порівняно з минулим тижнем: {{trend}} {{percent}}%."
   },
   "engagementMetrics": {
     "chartLabelCheckIns": "Чек-іни",
@@ -430,7 +442,9 @@
     "activeToday": "Активні сьогодні",
     "activeThisWeek": "Активні цього тижня",
     "vsLastWeek": "порівняно з минулим тижнем",
-    "averageCheckIns": "У середньому кожна людина робить чек-ін {{avg}} разів."
+    "averageCheckIns": "У середньому кожна людина робить чек-ін {{avg}} разів.",
+    "insight_few": "Сьогодні Theralink користуються {{count}} людини, цього тижня {{weekly}}. Чек-іни порівняно з минулим тижнем: {{trend}} {{percent}}%.",
+    "insight_many": "Сьогодні Theralink користуються {{count}} людей, цього тижня {{weekly}}. Чек-іни порівняно з минулим тижнем: {{trend}} {{percent}}%."
   },
   "riskFlagTrends": {
     "chartLabelFlags": "Позначки",
@@ -440,7 +454,9 @@
     "title": "Люди, які можуть потребувати додаткової підтримки",
     "stillOpen": "Ще відкрито",
     "raisedThisWeek": "Створено цього тижня",
-    "handled": "Опрацьовано"
+    "handled": "Опрацьовано",
+    "unresolvedInsight_few": "{{count}} позначки безпеки потребують уваги. Опрацьовано {{resolved}} із {{total}} встановлених цього тижня.",
+    "unresolvedInsight_many": "{{count}} позначок безпеки потребують уваги. Опрацьовано {{resolved}} із {{total}} встановлених цього тижня."
   },
   "trackPopularityChart": {
     "chartLabelEnrollments": "Записи",
@@ -464,7 +480,11 @@
     "noData": "Немає даних",
     "total": "Всього",
     "topCircles": "Топ кіл",
-    "noCirclesYet": "Кіл ще немає"
+    "noCirclesYet": "Кіл ще немає",
+    "insightActivePart_few": "{{active}} із {{total}} людей є в активному колі.",
+    "insightActivePart_many": "{{active}} із {{total}} людей є в активному колі.",
+    "insightWaitlistPart_few": "{{waitlist}} досі чекають на місце.",
+    "insightWaitlistPart_many": "{{waitlist}} досі чекають на місце."
   },
   "founderCopilot": {
     "todaysBriefing": "Сьогоднішній брифінг",

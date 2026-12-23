@@ -796,7 +796,7 @@
         },
         "verified": {
           "title": "Verifiziertes Netzwerk",
-          "body": "Die Qualifikationen jedes Therapeuten werden geprüft."
+          "body": "Die Qualifikationen aller Therapeuten werden geprüft."
         }
       },
       "how": {
@@ -850,7 +850,7 @@
       "cta": "Bewerbung starten",
       "perMonth": "/Monat",
       "gbp": "Preise in GBP. Jederzeit kündbar.",
-      "clientsFree": "Klienten zahlen nie, um sich mit Ihnen zu verbinden, einzuchecken, Ihre Übungen zu machen oder Ihnen zu schreiben. Die Sitzungshonorare legen Sie fest."
+      "clientsFree": "Klienten zahlen nie dafür, sich mit Ihnen zu verbinden, einzuchecken, Ihre Übungen zu machen oder Ihnen zu schreiben. Ihre Sitzungshonorare legen Sie selbst fest."
     }
   },
   "lensToggle": {
@@ -860,7 +860,8 @@
   },
   "privacyNote": {
     "short": "Nur für Sie sichtbar.",
-    "full": "Theralink ist nur für Sie sichtbar."
+    "full": "Theralink ist nur für Sie sichtbar.",
+    "withTherapist": "Dein Therapeut sieht nur, was du in den Datenschutzeinstellungen teilst."
   },
   "onboarding": {
     "lifeExperience": {

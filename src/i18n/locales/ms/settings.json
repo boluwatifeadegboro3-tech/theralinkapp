@@ -255,7 +255,7 @@
       },
       "personalization": {
         "title": "Cadangan yang diperibadikan",
-        "description": "Membenarkan Thera menggunakan semakan dan renungan anda untuk membentuk Fokus Hari Ini dan cerapan."
+        "description": "Membolehkan Theralink menggunakan semakan, renungan dan fokus pilihan anda untuk membentuk Fokus hari ini, cerapan dan cadangan peribadi."
       },
       "memory": {
         "title": "Ingat perkara antara sesi",
@@ -420,7 +420,9 @@
       "profileDeletedTitle": "Profil awam dipadam",
       "profileDeletedDescription": "Anda tidak lagi disenaraikan di Cari Ahli Terapi.",
       "savedTitle": "Perubahan disimpan",
-      "savedDescription": "Profil awam anda telah dikemas kini."
+      "savedDescription": "Profil awam anda telah dikemas kini.",
+      "pendingTitle": "Dihantar untuk semakan",
+      "pendingDescription": "Pasukan kami menyemak penyenaraian baharu sebelum ia muncul dalam direktori."
     },
     "saved": "Disimpan"
   },
@@ -429,7 +431,7 @@
     "description": "Pilih kemas kini yang anda ingin terima.",
     "dailyQuote": {
       "label": "Satu detik untuk hari ini",
-      "description": "Renungan ringkas dan jemputan lembut untuk membuat semakan, pada masa yang anda pilih di bawah"
+      "description": "Renungan pendek dan ajakan lembut untuk membuat semakan, pada masa yang anda pilih di bawah"
     },
     "circleReminders": {
       "label": "Peringatan Sesi Bulatan",
@@ -445,12 +447,12 @@
     },
     "checkinReminder": {
       "label": "Peringatan Semakan Harian",
-      "description": "Dorongan lembut untuk melengkapkan semakan harian anda, pada masa yang anda pilih di bawah"
+      "description": "Peringatan lembut untuk melengkapkan semakan harian anda, pada masa yang anda pilih di bawah"
     }
   },
   "nudgeTimeCard": {
-    "title": "Bilakah kami patut menghubungi anda?",
-    "description": "Pilih masa yang tepat untuk peringatan semakan harian, detik harian dan ringkasan kemajuan mingguan anda. Dorongan lembut, mengikut jadual anda, bukan jadual kami.",
+    "title": "Bilakah patut kami hubungi anda?",
+    "description": "Pilih masa yang tepat untuk peringatan semakan harian, detik harian dan ringkasan kemajuan mingguan anda. Peringatan lembut, mengikut jadual anda, bukan jadual kami.",
     "sendLabel": "Hantar peringatan saya pada",
     "helperText": "Dalam waktu tempatan anda ({{timezone}}). Hidupkan atau matikan peringatan individu di atas.",
     "toasts": {
@@ -585,10 +587,46 @@
     "checkIns": "Semakan",
     "practices": "Penulisan dan amalan",
     "moments": "Detik yang disimpan",
-    "momentsBody": "Perkara yang anda catat untuk diingati"
+    "momentsBody": "Perkara yang anda catat untuk diingati",
+    "tryAgain": "Cuba lagi",
+    "metaDescription": "Pilih apa yang dilihat oleh ahli terapi anda.",
+    "subtitleChoose": "Anda pilih apa yang dilihat oleh ahli terapi anda. Hidupkan apa yang anda mahu kongsi, dan matikan apa-apa yang anda lebih suka simpan sendiri.",
+    "heading": "Ahli terapi anda boleh melihat",
+    "checkInsBody": "Perasaan anda, apa yang anda tulis dan keputusan pemeriksaan anda",
+    "practicesBody": "Jurnal, Kit Alat dan Detik",
+    "note": "Mematikan satu jenis turut menyembunyikan apa yang anda sudah simpan daripada jenis itu. Untuk merahsiakan satu catatan sahaja, bukanya di",
+    "history": "Sejarah",
+    "never": "Angka mood, tekanan, tidur dan tenaga anda serta perbualan anda dengan Thera tidak pernah dipaparkan.",
+    "couldNotSave": "Itu tidak disimpan. Sila cuba lagi.",
+    "couldNotLoad": "Pilihan privasi anda tidak dimuatkan. Tiada apa-apa telah berubah."
   },
   "theraPlus": {
     "notNow": "Kekalkan",
-    "yourPlan": "Pelan anda"
+    "yourPlan": "Pelan anda",
+    "name": "Thera Plus",
+    "rowValue": "Pelan dan pengebilan",
+    "free": "Percuma",
+    "freeBody": "100 balasan Thera sehari. Semua yang lain dalam Theralink disertakan.",
+    "perMonth": "sebulan",
+    "point1": "Sehingga 1,000 balasan Thera sehari",
+    "point2": "Thera yang sama, privasi yang sama",
+    "point3": "Batalkan bila-bila masa, di sini di Tetapan",
+    "get": "Dapatkan Thera Plus",
+    "opening": "Membuka…",
+    "plusBody": "Sehingga 1,000 balasan Thera sehari.",
+    "endsOn": "Berakhir pada {{date}}. Anda mengekalkan Thera Plus sehingga itu.",
+    "renewsOn": "Diperbaharui pada {{date}} dengan £4.99.",
+    "receipts": "Resit dan kad pembayaran",
+    "keep": "Kekalkan Thera Plus",
+    "cancel": "Batalkan Thera Plus",
+    "saving": "Menyimpan…",
+    "confirmTitle": "Batalkan Thera Plus?",
+    "confirmBody": "Anda mengekalkannya sehingga {{date}}. Selepas itu anda kembali kepada 100 balasan Thera percuma sehari. Anda tidak akan dikenakan bayaran lagi.",
+    "confirmCancel": "Ya, batalkan",
+    "cancelledToast": "Thera Plus akan berakhir pada {{date}}",
+    "keptToast": "Thera Plus akan diteruskan",
+    "failed": "Itu tidak berjaya. Sila cuba lagi.",
+    "loadFailed": "Pelan anda tidak dapat dimuatkan.",
+    "retry": "Cuba lagi"
   }
 }

@@ -1065,7 +1065,7 @@
       "bullet2": "<1>Zweistufige Verifizierung (TOTP):</1> Für jedes Konto im Sicherheitsbereich der Profilseite verfügbar. Dringend empfohlen für jedes Konto, das Klientendaten enthält.",
       "bullet3": "<1>Keine anonymen Registrierungen.</1> E-Mail und Passwort oder Google-Anmeldung.",
       "bullet4": "<1>Sitzungskontrolle:</1> Sie können sich jederzeit im Sicherheitsbereich Ihrer Profilseite von allen anderen Geräten abmelden.",
-      "bullet5": "<1>Weitergabe an einen Therapeuten:</1> Alles, was Sie schreiben, ist privat, bis Sie einen Therapeuten verbinden. Wenn Sie einen Therapeuten akzeptieren, werden Ihre Check-ins für diesen Therapeuten sichtbar, damit er von Anfang an über Kontext verfügt. Tagebucheinträge und Reflexionen bleiben privat, sofern Sie sie nicht einzeln teilen, und die Beendigung der Verbindung stoppt die Freigabe.",
+      "bullet5": "<1>Teilen mit einem Therapeuten:</1> Alles, was Sie schreiben, ist privat, bis Sie sich entscheiden, es zu teilen. Nachdem Sie sich mit einem Therapeuten verbunden haben, fragen wir, was er sehen darf, und nichts wird geteilt, bevor Sie antworten. Sie können das jederzeit unter Datenschutz ändern, einzelne Einträge privat halten und das Teilen ganz beenden, indem Sie die Verbindung trennen. Wenn etwas, das Sie schreiben, darauf hindeutet, dass Sie in Gefahr sein könnten, kann Ihr Therapeut einen Sicherheitshinweis erhalten.",
       "bullet6": "<1>Aufbewahrung inaktiver Konten:</1> Konten, die 24 Monate lang inaktiv sind, werden vorläufig gelöscht, mit einer 30-tägigen Karenzzeit vor der endgültigen Entfernung. Klienten werden vor beiden Schritten per E-Mail benachrichtigt."
     },
     "section7": {

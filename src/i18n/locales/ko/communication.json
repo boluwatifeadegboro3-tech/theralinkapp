@@ -142,6 +142,13 @@
     "calendarDetail": "Google, Apple 또는 Outlook",
     "calendarOther": "Apple, Outlook 또는 기타",
     "messageDetail": "늦어질 것 같다면",
-    "briefMissing": "안전 플래그를 포함해 일부를 불러오지 못했을 수 있어요. 문제가 없다는 뜻으로 받아들이지 마세요."
+    "briefMissing": "안전 플래그를 포함해 일부를 불러오지 못했을 수 있어요. 문제가 없다는 뜻으로 받아들이지 마세요.",
+    "endFailed": "지금은 세션을 종료하지 못했어요",
+    "tryAgainShort": "다시 시도해 주세요.",
+    "end": "세션 종료",
+    "endConfirm": "세션 종료",
+    "endTitle": "두 사람 모두의 세션을 종료할까요?",
+    "endBody": "당신과 {{name}} 님의 통화가 끝나고, 세션이 완료로 표시돼요.",
+    "keepGoing": "계속하기"
   }
 }

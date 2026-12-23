@@ -32,7 +32,10 @@
     "transcribing": "Litteroidaan...",
     "listeningSpeakNow": "Kuunnellaan... puhu nyt",
     "aiDisclaimer": "Theralink voi tehdä virheitä. Ei korvaa ammatillista hoitoa.",
-    "messageLabel": "Viesti"
+    "messageLabel": "Viesti",
+    "stopVoice": "Lopeta puhesyöttö",
+    "startVoice": "Puhu kirjoittamisen sijaan",
+    "send": "Lähetä viesti"
   },
   "chat": {
     "placeholder": "Viesti Theralle...",
@@ -81,7 +84,7 @@
   },
   "disclaimer": {
     "title": "Tekoälytuen vastuuvapauslauseke",
-    "text": "Thera tarjoaa tukevaa keskustelua, mutta ei korvaa ammatillista mielenterveyshoitoa. Jos olet kriisissä, ota yhteyttä mielenterveysalan ammattilaiseen tai hätäpalveluihin."
+    "text": "Thera tarjoaa tukevaa keskustelua, mutta se ei korvaa mielenterveyden ammattilaisen hoitoa. Jos olet kriisissä, ota yhteyttä mielenterveyden ammattilaiseen tai hätäpalveluihin."
   },
   "feedback": {
     "helpful": "Oliko tästä apua?",
@@ -121,7 +124,7 @@
         "description": "Tekstipohjaista tukea, jos ääneen puhuminen tuntuu liian vaikealta."
       },
       "nhs111": {
-        "description": "Kiireellistä lääketieteellistä ja mielenterveysapua, joka ei ole henkeä uhkaavaa."
+        "description": "Kiireellistä apua, kun henki ei ole vaarassa. Valitse soittaessasi mielenterveysvaihtoehto."
       }
     }
   },
@@ -245,7 +248,15 @@
         "Jokin on muuttunut",
         "Aloita sen sijaan alusta"
       ]
-    }
+    },
+    "pausedMoment": "Keskeytit kohteen {{title}} vaiheessa ”{{step}}”. Mitä on meneillään? Kohtasi on tallennettu, joten voimme palata, kun olet valmis.",
+    "pausedMomentWithRef": "Keskeytit kohteen {{title}} vaiheessa ”{{step}}”. Tähän mennessä kerroit: ”{{ref}}”. Mitä on meneillään? Kohtasi on tallennettu, joten voimme palata, kun olet valmis.",
+    "pausedMomentChips": [
+      "Tämä tuntuu paljolta",
+      "Haluan selittää",
+      "En tiedä, miten vastata"
+    ],
+    "pickUp": "Kerroit: \"{{text}}\". Voimme jatkaa suoraan siitä, sinun ei tarvitse toistaa sitä."
   },
   "chatContainer": {
     "brandName": "Thera",
@@ -262,7 +273,7 @@
     },
     "crisisDialog": {
       "title": "Turvallisuutesi on tärkeintä",
-      "description": "Vaikuttaa siltä, että saatat käydä läpi jotain vakavaa. Thera ei ole varustettu kriisitukeen. ota yhteyttä välittömään ammattilaisapuun.",
+      "description": "Kuulostaa siltä, että saatat käydä läpi jotain vakavaa. Thera ei voi auttaa kriisitilanteessa.",
       "resourcesLabel": "Kriisiresurssit:",
       "samaritans": "🇬🇧 Samaritans: 116 123 (maksuton, 24/7)",
       "shout": "Shout: Tekstiviesti HELLO numeroon 85258",
@@ -272,11 +283,16 @@
       "notMonitored": "Kukaan Theralinkissä ei seuraa tätä keskustelua, eikä kukaan ota sinuun yhteyttä. Ota nyt yhteyttä johonkin näistä. He voivat auttaa.",
       "therapistNote": "Jos jatkat, terapeuttisi saa lyhyen viestin, että sinulla voi olla vaikeaa. Voi kestää tunteja tai päiviä, ennen kuin hän näkee sen."
     },
-    "getHelpLink": "Hae apua nyt"
+    "getHelpLink": "Hae apua nyt",
+    "pausedMoment": "Kohtasi on tallennettu: {{title}}",
+    "backToMoment": "Palaa takaisin",
+    "newChatShort": "Uusi keskustelu",
+    "toneShort": "Sävy",
+    "pageTitle": "Keskustele Theran kanssa"
   },
   "checkInPrime": {
-    "withTopic": "Kiitos tilannekatsauksesta. Näen tilannekatsauksesi, niin voimme jatkaa siitä. Mikä tuntuu juuri nyt tärkeimmältä puhua?",
-    "noTopic": "Kiitos tilannekatsauksesta. Näen tilannekatsauksesi, niin voimme jatkaa siitä. Mikä tuntuu juuri nyt tärkeimmältä puhua?",
+    "withTopic": "Kiitos, että teit tilannekatsauksen. Näen sen, joten voimme jatkaa siitä. Mistä tuntuisi juuri nyt tärkeimmältä puhua?",
+    "noTopic": "Kiitos, että teit tilannekatsauksen. Näen sen, joten voimme jatkaa siitä. Mistä tuntuisi juuri nyt tärkeimmältä puhua?",
     "chips": [
       "Siinä on enemmän",
       "Minun täytyy vain purkaa tunteita",
@@ -284,17 +300,47 @@
     ]
   },
   "crisisWatch": {
-    "body": "Osa kirjoittamastasi kuulostaa todella raskaalta. Sinun ei tarvitse kantaa sitä yksin: ihminen voi puhua kanssasi juuri nyt."
+    "body": "Osa kirjoittamastasi kuulostaa todella raskaalta. Sinun ei tarvitse kantaa sitä yksin: ihminen voi puhua kanssasi juuri nyt.",
+    "title": "Sanasi on tallennettu"
   },
   "remembered": {
     "ask": "Miten se sujui?",
     "today": "Tänään",
-    "todayPlain": "tänään"
+    "todayPlain": "tänään",
+    "yesterday": "Eilen",
+    "intro": "{{day}} teit Hetken. Suunnittelit seuraavan askelen:",
+    "did": "Tein sen",
+    "notYet": "En vielä",
+    "else": "Mielessäni on jotain muuta",
+    "message": "Hetkestäni \"{{title}}\" ({{day}}): seuraava askeleeni oli \"{{step}}\". {{reply}}",
+    "note": "Thera muistaa Hetkesi viikon ajan.",
+    "change": "Muuta Asetukset-kohdassa",
+    "helpedBefore": "Auttoi sinua aiemmin · Avaa",
+    "yesterdayPlain": "eilen",
+    "onDay": "Päivä: {{day}}"
   },
   "theraDown": {
     "write": "Kirjoita se ulos",
     "moments": "Hetket",
     "title": "Thera ei voi vastata juuri nyt",
-    "body": "Vika on meidän päässämme, et tehnyt mitään väärin. Viestisi on yhä alla olevassa kentässä. Nämä toimivat ilman Theraa:"
+    "body": "Vika on meidän päässämme, et tehnyt mitään väärin. Viestisi on yhä alla olevassa kentässä. Nämä toimivat ilman Theraa:",
+    "therapist": "Lähetä viesti terapeutilleni",
+    "help": "Hae apua nyt"
+  },
+  "modes": {
+    "question": "Miten haluaisit minun auttavan?",
+    "listen": "Kuuntele vain",
+    "listenHint": "Kuuntelen sinua. En neuvo, ellet pyydä.",
+    "sort": "Auta minua selvittämään tätä",
+    "sortHint": "Puretaan vyyhti ja löydetään yksi seuraava askel.",
+    "calm": "Rauhoita minua",
+    "calmHint": "Ohjaan sinut lyhyen rauhoittumisen läpi vaihe vaiheelta.",
+    "optional": "Valinnainen. Voit myös vain alkaa kirjoittaa."
+  },
+  "theraPlus": {
+    "onTitle": "Thera Plus on käytössä",
+    "onBody": "Voit nyt saada enintään 1 000 Theran vastausta päivässä. Käynnistyminen voi kestää minuutin. Näet pakettisi Asetukset-kohdassa.",
+    "cancelledTitle": "Maksua ei veloitettu",
+    "cancelledBody": "Voit hankkia Thera Plussan milloin tahansa Asetukset-kohdasta."
   }
 }

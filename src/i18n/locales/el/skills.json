@@ -98,7 +98,9 @@
     "clearSearch": "Καθαρισμός αναζήτησης",
     "start": "Έναρξη",
     "progressOf": "{{count}} από {{total}}",
-    "minutes": "{{count}} λεπτό"
+    "minutes": "{{count}} λεπτό",
+    "learned": "Αποκτήθηκε",
+    "practiseToday": "Εξασκηθείτε σήμερα"
   },
   "toasts": {
     "practiceLoggedTitle": "Η εξάσκηση καταγράφηκε!",

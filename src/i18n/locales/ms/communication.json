@@ -141,6 +141,14 @@
     "calendar": "Tambah ke kalendar",
     "calendarDetail": "Google, Apple atau Outlook",
     "calendarOther": "Apple, Outlook atau lain-lain",
-    "messageDetail": "Jika anda lewat"
+    "messageDetail": "Jika anda lewat",
+    "briefMissing": "Sebahagian daripada ini tidak dapat dimuatkan, mungkin termasuk bendera keselamatan. Jangan anggap semuanya selamat.",
+    "endFailed": "Sesi tidak dapat ditamatkan sekarang",
+    "tryAgainShort": "Sila cuba lagi.",
+    "end": "Tamatkan sesi",
+    "endConfirm": "Tamatkan sesi",
+    "endTitle": "Tamatkan sesi untuk anda berdua?",
+    "endBody": "Panggilan ditutup untuk anda dan {{name}}, dan sesi ditandakan sebagai selesai.",
+    "keepGoing": "Teruskan"
   }
 }

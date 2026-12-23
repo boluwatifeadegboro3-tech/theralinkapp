@@ -196,7 +196,8 @@
     "onWaitlist": "ברשימת ההמתנה",
     "fullTryAnother": "מלא. נסו מפגש אחר",
     "joinWaitlist": "הצטרפות לרשימת ההמתנה",
-    "join": "הצטרפות"
+    "join": "הצטרפות",
+    "spotsLeft_two": "נותרו {{count}} מקומות"
   },
   "myCirclesSection": {
     "heading": "המעגל שלכם",
@@ -208,6 +209,7 @@
     "leave": "עזיבה",
     "nextSession": "המפגש הבא: {{when}}",
     "people_one": "אדם אחד ({{count}})",
-    "people_other": "{{count}} אנשים"
+    "people_other": "{{count}} אנשים",
+    "people_two": "{{count}} אנשים"
   }
 }

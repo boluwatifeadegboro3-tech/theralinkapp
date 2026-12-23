@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { useSubscription } from '@/hooks/useSubscription';
 import { SUBSCRIPTION_TIERS } from '@/lib/subscription';
 import { useToast } from '@/hooks/use-toast';
+import { dateLanguage } from '@/lib/dateFormat';
 
 export function SubscriptionCard() {
   const { t } = useTranslation('subscription');
@@ -59,7 +60,7 @@ export function SubscriptionCard() {
           </div>
           {subscriptionEnd && (
             <CardDescription>
-              {t('subscriptionCard.renewsOn', { date: new Date(subscriptionEnd).toLocaleDateString() })}
+              {t('subscriptionCard.renewsOn', { date: new Date(subscriptionEnd).toLocaleDateString(dateLanguage()) })}
             </CardDescription>
           )}
         </CardHeader>

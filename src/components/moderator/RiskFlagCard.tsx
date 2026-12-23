@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Textarea } from '@/components/ui/textarea';
 import type { RiskFlag } from './types';
 import { useTranslation } from 'react-i18next';
+import { dateLanguage } from '@/lib/dateFormat';
 
 interface RiskFlagCardProps {
   flag: RiskFlag;
@@ -39,7 +40,7 @@ export function RiskFlagCard({
             </div>
             <p className="text-sm text-muted-foreground mb-2">{flag.reason}</p>
             <p className="text-xs text-muted-foreground">
-              {t('flags.userMeta', { id: flag.user_id.slice(0, 8), date: new Date(flag.created_at).toLocaleDateString() })}
+              {t('flags.userMeta', { id: flag.user_id.slice(0, 8), date: new Date(flag.created_at).toLocaleDateString(dateLanguage()) })}
             </p>
           </div>
           <div className="flex items-center gap-2">

@@ -717,7 +717,8 @@
     "alsoPlaceholder": "Ihe ọzọ…",
     "ratherAnother": "Ị ga-achọ iji nke ọzọ malite?",
     "writeItOut": "Dee ya ede kama",
-    "offloadStepName": "Gịnị kacha ada ụda ugbu a?"
+    "offloadStepName": "Gịnị kacha ada ụda ugbu a?",
+    "notSaved": "Anyị enweghị ike ichekwa nke a, mana ị nwere ike ịga n'ihu."
   },
   "spiralling": {
     "heading": "Ka anyị belata nke a ọnụ",
@@ -946,7 +947,8 @@
     "continue": "Gaa n'ihu",
     "youDid": "I mere:",
     "ratherTalk": "Ị ga-achọ ikwurịta ya kama?",
-    "paused2": "Akwụsịtụrụ"
+    "paused2": "Akwụsịtụrụ",
+    "whoSees": "Ọ bụrụ na ị nwere onye nduzi, ọ ga-ahụ nke a naanị ma ọ bụrụ na ị họọrọ ịkekọrịta ihe i dere."
   },
   "racing_heart": {
     "step2Body": "Kuru ume ruo anọ, kupụ ruo isii. Ejidela ume. Kwụsị ma ọ bụrụ na isi na-atụ gị.",

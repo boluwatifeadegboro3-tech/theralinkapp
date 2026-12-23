@@ -718,7 +718,8 @@
     "alsoPlaceholder": "Algo más…",
     "ratherAnother": "¿Prefieres empezar por otra cosa?",
     "writeItOut": "Mejor escribirlo",
-    "offloadStepName": "¿Qué es lo que más pesa ahora mismo?"
+    "offloadStepName": "¿Qué es lo que más pesa ahora mismo?",
+    "notSaved": "No pudimos guardar esto, pero puedes seguir."
   },
   "spiralling": {
     "heading": "Vamos a calmar esto juntos",
@@ -947,7 +948,8 @@
     "continue": "Continuar",
     "youDid": "Hiciste:",
     "ratherTalk": "¿Prefieres hablarlo?",
-    "paused2": "En pausa"
+    "paused2": "En pausa",
+    "whoSees": "Si tienes terapeuta, solo verá esto si decidiste compartir lo que escribes."
   },
   "racing_heart": {
     "headingPlain": "Tu corazón va muy rápido.",

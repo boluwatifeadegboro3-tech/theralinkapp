@@ -197,7 +197,11 @@
     "caseloadLoading": "Загрузка сводки по клиентам...",
     "caseloadOpenRiskFlags": "Открытые сигналы риска",
     "caseloadQuiet7d": "Без активности 7+ дней",
-    "caseloadQuiet14d": "Без активности 14+ дней"
+    "caseloadQuiet14d": "Без активности 14+ дней",
+    "strikeCount_few": "{{count}} нарушения",
+    "strikeCount_many": "{{count}} нарушений",
+    "toastUserSuspended_few": "Пользователь заблокирован на {{count}} дня",
+    "toastUserSuspended_many": "Пользователь заблокирован на {{count}} дней"
   },
   "applicationFullDetail": {
     "preparingLinks": "Подготовка защищённых ссылок…",
@@ -251,7 +255,9 @@
     "toastPromoted": "Переведён(а)",
     "toastPromotedDescription": "Участник переведён в активный круг.",
     "toastRemoveFailed": "Не удалось удалить",
-    "toastRemoved": "Удалён(а) из листа ожидания"
+    "toastRemoved": "Удалён(а) из листа ожидания",
+    "seatsAvailable_few": "Свободно мест: {{count}}. Кнопка повышения сразу переводит в круг.",
+    "seatsAvailable_many": "Свободно мест: {{count}}. Кнопка повышения сразу переводит в круг."
   },
   "demographicInsightsTab": {
     "range7": "Последние 7 дней",
@@ -338,7 +344,9 @@
     "activityHeading": "Активность по дням",
     "activityDescription": "Сколько действий по регистрации происходило каждый день в этот период.",
     "refreshAriaLabel": "Обновить",
-    "dateRangeAriaLabel": "Диапазон дат"
+    "dateRangeAriaLabel": "Диапазон дат",
+    "conversionInsight_few": "Регистрацию завершили {{completed}} из {{total}} начавших. Это {{pct}} из каждых 100.",
+    "conversionInsight_many": "Регистрацию завершили {{completed}} из {{total}} начавших. Это {{pct}} из каждых 100."
   },
   "profileChangesTab": {
     "title": "Изменения профиля терапевта",
@@ -370,7 +378,9 @@
       "culturalExpertise": "Культурная экспертиза",
       "publicAvailability": "Публичная доступность"
     },
-    "emptyValue": "—"
+    "emptyValue": "—",
+    "changesPending_few": "{{count}} изменения ожидают проверки",
+    "changesPending_many": "{{count}} изменений ожидают проверки"
   },
   "analyticsDashboard": {
     "retry": "Повторить",
@@ -417,7 +427,9 @@
     "trendDown": "спад",
     "trendFlat": "без изменений",
     "totalPeople": "Всего людей в Theralink",
-    "newThisWeek": "{{count}} новых на этой неделе"
+    "newThisWeek": "{{count}} новых на этой неделе",
+    "insight_few": "{{count}} человека зарегистрировались на этой неделе. По сравнению с прошлой неделей: {{trend}} {{percent}}%.",
+    "insight_many": "{{count}} человек зарегистрировались на этой неделе. По сравнению с прошлой неделей: {{trend}} {{percent}}%."
   },
   "engagementMetrics": {
     "chartLabelCheckIns": "Отметки",
@@ -430,7 +442,9 @@
     "activeToday": "Активны сегодня",
     "activeThisWeek": "Активны на этой неделе",
     "vsLastWeek": "по сравнению с прошлой неделей",
-    "averageCheckIns": "В среднем каждый человек делает отметку {{avg}} раза(-ей)."
+    "averageCheckIns": "В среднем каждый человек делает отметку {{avg}} раза(-ей).",
+    "insight_few": "{{count}} человека пользовались Theralink сегодня, {{weekly}} на этой неделе. Отметки по сравнению с прошлой неделей: {{trend}} {{percent}}%.",
+    "insight_many": "{{count}} человек пользовались Theralink сегодня, {{weekly}} на этой неделе. Отметки по сравнению с прошлой неделей: {{trend}} {{percent}}%."
   },
   "riskFlagTrends": {
     "chartLabelFlags": "Отметки",
@@ -440,7 +454,9 @@
     "title": "Люди, которым может требоваться дополнительная поддержка",
     "stillOpen": "Ещё открыто",
     "raisedThisWeek": "Поднято на этой неделе",
-    "handled": "Обработано"
+    "handled": "Обработано",
+    "unresolvedInsight_few": "{{count}} сигнала о безопасности требуют внимания. Обработано {{resolved}} из {{total}} за эту неделю.",
+    "unresolvedInsight_many": "{{count}} сигналов о безопасности требуют внимания. Обработано {{resolved}} из {{total}} за эту неделю."
   },
   "trackPopularityChart": {
     "chartLabelEnrollments": "Записи",
@@ -464,7 +480,11 @@
     "noData": "Нет данных",
     "total": "Всего",
     "topCircles": "Топ кругов",
-    "noCirclesYet": "Пока нет кругов"
+    "noCirclesYet": "Пока нет кругов",
+    "insightActivePart_few": "{{active}} из {{total}} человек состоят в активном круге.",
+    "insightActivePart_many": "{{active}} из {{total}} человек состоят в активном круге.",
+    "insightWaitlistPart_few": "Всё ещё ждут места: {{waitlist}}.",
+    "insightWaitlistPart_many": "Всё ещё ждут места: {{waitlist}}."
   },
   "founderCopilot": {
     "todaysBriefing": "Сводка на сегодня",
@@ -1159,6 +1179,7 @@
       "flags": "Открытые сигналы риска",
       "errors": "Новые ошибки за сегодня",
       "feedback": "Отзывы за неделю"
-    }
+    },
+    "allTime": "Итоги за всё время"
   }
 }

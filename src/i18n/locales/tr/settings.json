@@ -233,7 +233,7 @@
       "errorTitle": "Hata"
     },
     "waitlistBadge": "Bekleme Listesi",
-    "leaveCircleAria": "{{title}} grubundan ayrıl"
+    "leaveCircleAria": "{{title}} çemberinden ayrıl"
   },
   "connectTherapistCard": {
     "title": "Bir terapistle bağlantı kurun",

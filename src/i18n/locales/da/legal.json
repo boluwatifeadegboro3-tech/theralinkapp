@@ -1065,7 +1065,7 @@
       "bullet2": "<1>Totrinsbekræftelse (TOTP):</1> Tilgængelig for hver konto fra sikkerhedssektionen på profilsiden. Stærkt anbefalet til enhver konto, der indeholder klientdata.",
       "bullet3": "<1>Ingen anonyme tilmeldinger.</1> E-mail og adgangskode, eller Google-login.",
       "bullet4": "<1>Sessionskontrol:</1> Du kan logge ud af alle andre enheder når som helst fra sikkerhedssektionen på din profilside.",
-      "bullet5": "<1>Deling med en terapeut:</1> Alt, du skriver, er privat for dig, indtil du forbinder en terapeut. Når du accepterer en terapeut, bliver dine tjek-ind synlige for den terapeut, så de har kontekst fra starten. Dagbogsnotater og reflektioner forbliver private, med undtagelse af hvis du deler dem enkeltvis, og afslutning af forbindelsen stopper delingen.",
+      "bullet5": "<1>Deling med en terapeut:</1> Alt, hvad du skriver, er privat for dig, indtil du vælger at dele det. Når du har forbundet med en terapeut, spørger vi, hvad terapeuten må se, og intet deles, før du har svaret. Du kan altid ændre det i Privatliv, holde enkelte indlæg private og stoppe al deling ved at afslutte forbindelsen. Hvis noget, du skriver, tyder på, at du kan være i fare, kan din terapeut få en sikkerhedsalarm.",
       "bullet6": "<1>Opbevaring af inaktive konti:</1> Konti, der er inaktive i 24 måneder, blødt-slettes, med en 30-dages henstandsperiode, før de fjernes permanent. Klienter får en e-mail, inden begge trin."
     },
     "section7": {

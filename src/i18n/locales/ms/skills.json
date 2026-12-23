@@ -98,7 +98,9 @@
     "clearSearch": "Kosongkan carian",
     "start": "Mula",
     "progressOf": "{{count}} daripada {{total}}",
-    "minutes": "{{count}} min"
+    "minutes": "{{count}} min",
+    "learned": "Dipelajari",
+    "practiseToday": "Berlatih hari ini"
   },
   "toasts": {
     "practiceLoggedTitle": "Latihan direkodkan!",

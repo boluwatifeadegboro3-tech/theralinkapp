@@ -842,7 +842,9 @@
       "read": "읽기",
       "checkup": "점검",
       "course": "과정"
-    }
+    },
+    "backTo": "{{section}}(으)로 돌아가기",
+    "unsavedWhat": "이 연습에 작성한 내용"
   },
   "habitTracker": {
     "title": "습관 트래커",
@@ -859,7 +861,10 @@
       "그것을 할 때마다 오늘의 칸을 탭하세요.",
       "오늘뿐만 아니라 한 주 전체를 돌아보며 패턴을 확인하세요.",
       "필요에 더 이상 맞지 않으면 언제든지 습관을 제거하세요."
-    ]
+    ],
+    "addHabitAriaLabel": "습관 추가",
+    "removeHabitAriaLabel": "{{name}} 삭제",
+    "toggleDayAriaLabel": "{{day}}의 {{habit}}"
   },
   "microTaskGoals": {
     "title": "마이크로 태스크 목표",
@@ -874,7 +879,11 @@
       "한 번에 끝낼 수 있을 만큼 작고 구체적인 몇 가지 작업으로 나누세요.",
       "완료한 작업을 체크하고 진행률 바가 채워지는 것을 지켜보세요.",
       "목표가 발전함에 따라 작업을 더 추가하세요. 진행하면서 조정해도 괜찮습니다."
-    ]
+    ],
+    "addGoalAriaLabel": "목표 추가",
+    "goalProgressAriaLabel": "{{goal}} 진행 상황",
+    "deleteGoalAriaLabel": "{{goal}} 삭제",
+    "addTaskAriaLabel": "할 일 추가"
   },
   "exposureLadder": {
     "title": "노출 사다리",
@@ -982,7 +991,8 @@
       "수치심",
       "외로움",
       "두려움"
-    ]
+    ],
+    "startOver": "처음부터 다시"
   },
   "worryTimeScheduler": {
     "title": "걱정 시간 스케줄러",
@@ -1043,7 +1053,12 @@
       "오늘의 점검을 저장해서 에너지 균형을 확인하세요.",
       "매일 돌아와서 무엇이 에너지를 소모시키거나 도움을 주는지 패턴을 살펴보세요."
     ],
-    "energyBalance": "에너지 균형"
+    "energyBalance": "에너지 균형",
+    "balanceDescLow": "오늘은 빠져나간 에너지가 얻은 에너지보다 훨씬 커요. 할 일 사이에 잠깐 조용한 시간을 갖는 것만으로는 부족하고, 제대로 회복이 필요한 하루로 보여요.",
+    "balanceDescDeficit": "오늘은 에너지가 약간 부족해요. 작은 충전 거리를 두어 가지 더하면 내일 전에 균형을 되찾을 수 있어요.",
+    "balanceDescGood": "오늘은 얻는 에너지가 빠져나가는 에너지와 비슷하거나 더 많아요. 이 속도라면 지속할 수 있다는 신호예요.",
+    "addDrainAriaLabel": "에너지를 빼앗는 것 추가",
+    "addGainAriaLabel": "에너지를 채우는 것 추가"
   },
   "behavioralActivation": {
     "title": "행동 활성화 기록",
@@ -1113,7 +1128,8 @@
       "무언가 방해가 되면 멈춰서 처리하는 대신 캐처에 기록하세요.",
       "마지막에 집중도를 평가하고 무엇을 완료했는지 적어두세요."
     ],
-    "durationLabel": "시간"
+    "durationLabel": "시간",
+    "logDistractionAriaLabel": "딴생각 기록"
   },
   "ruminationTimer": {
     "title": "반추 타이머",
@@ -1451,7 +1467,8 @@
     "saveButtonLabel": "저장",
     "savedButtonLabel": "저장됨",
     "copiedButtonLabel": "복사됨!",
-    "copyToClipboardButtonLabel": "클립보드에 복사"
+    "copyToClipboardButtonLabel": "클립보드에 복사",
+    "closeTemplate": "템플릿 닫기"
   },
   "crisisCopingPlan": {
     "title": "위기 대처 계획",
@@ -1506,7 +1523,15 @@
       "주의를 분산시키거나 안정감을 느끼게 해주는 사람과 장소를 추가하세요.",
       "지원 연락처와 전문가를 나열하여 번호를 한곳에 모아두세요.",
       "저장하고, 상황이 바뀔 때마다 돌아와서 업데이트하세요."
-    ]
+    ],
+    "savedOnDevice": "이 기기에 저장됨",
+    "savedOnDeviceBody": "언제든 여기에서 열 수 있어요. 다음에 온라인에서 열면 계정에 추가돼요.",
+    "removeItem": "\"{{item}}\" 삭제",
+    "addItem": "{{title}}에 추가",
+    "removeContact": "\"{{name}}\" 삭제",
+    "removeProfessional": "\"{{name}}\" 삭제",
+    "addSupportContact": "지지해 줄 연락처 추가",
+    "addProfessional": "전문가 추가"
   },
   "innerCriticTranslator": {
     "title": "내면의 비평가 번역기",
@@ -1637,7 +1662,8 @@
       "느꼈던 감정을 선택하고 그 강도를 평가하세요.",
       "실제로 어떻게 반응했는지 적으세요 — 어떻게 반응하고 싶었는지가 아니라요.",
       "가끔 과거 기록을 돌아보며 반복되는 트리거나 유용한 반응을 찾아보세요."
-    ]
+    ],
+    "deleteEntryAriaLabel": "기록 삭제"
   },
   "weeklyReflection": {
     "title": "주간 성찰",
@@ -1864,7 +1890,8 @@
       "주기적으로 다시 시행하고 기록을 확인하여 상황이 개선되고 있는지 확인하세요."
     ],
     "recommendationsBasedOn": "주로 {{dimension}} 점수를 기반으로 합니다 — 그 부분에서 가장 도움이 될 것입니다.",
-    "recommendationsBalanced": "세 영역이 비교적 균형 잡혀 있어, 이 단계들은 전반적으로 고르게 다룹니다."
+    "recommendationsBalanced": "세 영역이 비교적 균형 잡혀 있어, 이 단계들은 전반적으로 고르게 다룹니다.",
+    "savedTitle": "평가가 저장되었어요"
   },
   "tippSkillTool": {
     "title": "TIPP 기술",
@@ -1942,7 +1969,9 @@
       "그 기술의 단계를 따라하세요.",
       "끝난 후 다시 강도를 평가해서 무엇이 바뀌었는지 확인하세요."
     ],
-    "breatheIn": "들이마시기"
+    "breatheIn": "들이마시기",
+    "breatheHold": "멈추기",
+    "breatheOut": "내쉬기"
   },
   "attachmentStylesGuide": {
     "title": "애착 유형",
@@ -2183,7 +2212,9 @@
       "이론적으로만이 아니라 실제로 그 순간에 사용할 수 있는 대처 전략을 적으세요.",
       "연락할 수 있는 사람을 추가하고, 상황이 악화되기 전에 그렇게 하기로 다짐하세요.",
       "이 계획을 치료사와 정기적으로 검토하고 자신에 대해 더 알게 되면서 업데이트하세요."
-    ]
+    ],
+    "removeItem": "\"{{item}}\" 삭제",
+    "addItem": "{{title}}에 추가"
   },
   "needFinder": {
     "showMe": "보여주세요",
@@ -2252,7 +2283,31 @@
     },
     "plain": {
       "backHome": "홈으로 돌아가기",
-      "doneLabel": "완료"
+      "doneLabel": "완료",
+      "courseTitle": "막막함에서 벗어나는 일주일",
+      "toastDone": "'매일 연습'에서 이 기술들을 이어 가세요.",
+      "subtitlePractical": "지금 겪고 있는 일을 위한, 하루 하나의 실천 단계.",
+      "builtAround": "선택한 내용에 맞춰 구성했어요",
+      "changeAreas": "이것 변경하기",
+      "noAreasTitle": "어떤 도움이 필요한지 알려 주세요",
+      "noAreasBody": "마음에 있는 것을 고르면 매일이 그에 맞춰져요. 고르지 않고 시작해도 돼요.",
+      "chooseAreas": "집중 영역 선택하기",
+      "forArea": "대상: {{area}}",
+      "doneTitle": "첫 주를 마쳤어요",
+      "doneBodyPractical": "지금 겪는 일에 이름을 붙이고, 가장 힘든 순간을 대비하고, 그것을 이어지게 한 생각을 시험하고, 무엇이 자극이 되는지 정리하고, 더 공정한 목소리를 연습했어요. 여기서부터는 오늘의 포커스가 매일 작은 한 걸음씩 이어 가요.",
+      "toFocus": "오늘의 포커스로 가기",
+      "toPractice": "매일 연습으로 가기",
+      "youWrote": "이번 주에 작성한 내용",
+      "introPractical": "7일 동안 하루 약 5분씩이에요. 매일 지금 실제로 겪고 있는 일에 대해 질문 하나를 하고, 치료사가 하듯 그에 대해 할 수 있는 실용적인 일 하나를 알려 드려요. 하나를 하고, 내일 돌아와 다음 것을 하세요.",
+      "start": "1일 차 시작",
+      "dayDone": "{{day}}일 차 완료",
+      "comeBackFor": "내일, {{day}}일 차: {{title}}",
+      "tomorrowFor": "내일의 대상: {{area}}",
+      "tomorrowQuestion": "내일의 질문",
+      "untilThenLabel": "그때까지",
+      "comeBackHint": "각 날은 이전 날로부터 24시간 뒤에 열려요.",
+      "todayFor": "오늘의 대상: {{area}}",
+      "weekFor": "이번 주의 대상: {{areas}}"
     }
   },
   "toolkitPage": {

@@ -51,7 +51,8 @@
       "personalise": "個人化",
       "account": "帳戶"
     },
-    "privacy": "隱私"
+    "privacy": "隱私",
+    "therapistConsole": "治療師主控台"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "切換治療師詳情",
@@ -177,7 +178,34 @@
     "fromName": "來自 {{name}}",
     "fromNameHeading": "來自 {{name}}",
     "markDone": "標記為完成",
-    "bookASession": "預約療程"
+    "bookASession": "預約療程",
+    "noSessionBooked": "尚未預約療程",
+    "paidRequestSentTitle": "已付款。你的請求正在傳送",
+    "paidRequestSentShort": "有回覆時你會收到通知。如果被婉拒，會立即退款給你。",
+    "paidRequestRefundedTitle": "那個時段剛剛被訂走了",
+    "paidRequestRefundedDesc": "已全額退款給你。請另選時間。",
+    "requestRefunded": "已全額退款給你。",
+    "cancelRefunded": "你的付款將全額退還。",
+    "cancelFeeKept": "距離療程不到 24 小時，因此費用不予退還。你可以傳訊息給治療師。",
+    "alreadyPaidSentTitle": "這個時段你已經付過款了",
+    "alreadyPaidSentDesc": "你的請求已傳送給 {{name}}。如果對方婉拒，會立即退款給你。",
+    "requestsAndHistory": "請求與紀錄",
+    "noSessionFreeIntro": "你與 {{name}} 的第一次療程是免費初談。",
+    "freeIntroBanner": "你與 {{name}} 的第一次療程是免費初談。",
+    "noSessionBookedHint": "向 {{name}} 詢問適合你的時間。",
+    "requestASession": "預約療程",
+    "pastSessionsCount": "過去的療程（{{count}}）",
+    "feeNotice": "與 {{name}} 的療程費用為 {{fee}}。傳送請求時以信用卡付款，款項直接支付給 {{name}}。",
+    "feeApproxShort": "約 {{approx}}",
+    "ratesCredit": "匯率由 ExchangeRate-API 提供",
+    "nothingFromName": "目前沒有來自 {{name}} 的內容。",
+    "doneCount": "已完成（{{count}}）",
+    "freeIntroNote": "你與 {{name}} 的第一次療程是免費初談。不需付款。",
+    "payFirst": "你現在付款，{{name}} 會收到你的請求。",
+    "payApprox": "換算成你的貨幣約 {{approx}}。由你的銀行換匯，因此 {{name}} 會收到全額費用。",
+    "refundIfDeclined": "如果 {{name}} 婉拒，會立即退款給你。如果已預約的療程由 {{name}} 取消，或由你在至少 24 小時前取消，也會退款給你。",
+    "sendFreeIntro": "傳送免費初談請求",
+    "payAndSend": "支付 {{fee}} 並傳送請求"
   },
   "actions": {
     "save": "儲存",
@@ -742,7 +770,8 @@
           "body": "自訂收費和時程。收入歸您所有。"
         },
         "verified": {
-          "title": "經驗證的網絡"
+          "title": "經驗證的網絡",
+          "body": "每位治療師的資格都經過查核。"
         }
       },
       "how": {
@@ -795,7 +824,8 @@
       "endTitle": "把時間花在治療上，而不是文書作業。",
       "cta": "開始申請",
       "perMonth": "／月",
-      "gbp": "價格以英鎊計。可隨時取消。"
+      "gbp": "價格以英鎊計。可隨時取消。",
+      "clientsFree": "客戶加入、打卡、做你安排的練習或傳訊息給你都不用付費。療程費用由你自己決定。"
     }
   },
   "questionnaireQuestions": {
@@ -856,7 +886,8 @@
   },
   "privacyNote": {
     "short": "僅對您可見。",
-    "full": "Theralink 內容僅對您本人可見。"
+    "full": "Theralink 內容僅對您本人可見。",
+    "withTherapist": "你的治療師只能看到你在隱私設定中分享的內容。"
   },
   "onboarding": {
     "lifeExperience": {
@@ -871,7 +902,11 @@
     "title": "404",
     "message": "抱歉！頁面未找到",
     "returnHome": "返回首頁",
-    "linkHelp": "取得危機支援"
+    "linkHelp": "取得危機支援",
+    "linkReset": "60 秒冷靜下來",
+    "linkGuides": "閱讀簡短指南",
+    "heading": "找不到這個頁面",
+    "body": "連結可能已過舊或輸入錯誤。你儲存的內容沒有遺失。"
   },
   "notificationsPage": {
     "pageTitle": "通知 · Theralink",
@@ -1165,19 +1200,64 @@
     "checkIns": "簽到",
     "name": "名稱",
     "app": "應用程式",
-    "practices": "練習"
+    "practices": "練習",
+    "you": "你",
+    "focusNone": "尚未選擇",
+    "focusMany": "{{first}} 另有 {{count}} 項",
+    "nameFailed": "無法儲存你的姓名",
+    "daysWith": "與我們同行的天數",
+    "since": "自 {{date}} 起使用 Theralink",
+    "addName": "新增姓名",
+    "email": "電子郵件",
+    "settingsDetail": "通知、隱私、語言",
+    "subscription": "訂閱",
+    "help": "說明與支援",
+    "signOut": "登出",
+    "editName": "你的姓名",
+    "cancel": "取消",
+    "save": "儲存"
   },
   "back": "返回",
   "free": {
     "back": "返回",
-    "yourPlan": "你的計畫"
+    "yourPlan": "你的計畫",
+    "shareText": "Theralink 幫助我照顧心理健康。它是免費的。",
+    "copied": "已複製連結",
+    "theraDaily": "Thera，每天最多 100 則回覆",
+    "moments": "所有「時刻」和工具箱",
+    "checkins": "每日簽到和進展",
+    "library": "資料庫和課程",
+    "therapist": "與你自己的治療師建立連結",
+    "title": "Theralink 是免費的",
+    "subtitle": "以下全部都是你的，完全免費。",
+    "planDetails": "方案詳情",
+    "included": "包含內容",
+    "shareTitle": "分享 Theralink",
+    "shareBody": "認識可能需要它的人嗎？把你的連結傳給對方。",
+    "shareButton": "分享我的連結",
+    "plusNote": "想和 Thera 聊更多嗎？Thera Plus 是選配：每月 £4.99，每天最多 1,000 則回覆。",
+    "plusLink": "查看 Thera Plus",
+    "sessions": "與治療師的療程費用在對方的預約頁面支付。"
   },
   "therapistSessionCard": {
     "cancelTitle": "要取消這次療程嗎？",
     "minutes": "{{count}} 分鐘",
     "join": "加入視訊",
     "completed": "已完成",
-    "video": "視訊"
+    "video": "視訊",
+    "cancelled": "已取消",
+    "noShow": "未出席",
+    "startingSoon": "即將開始",
+    "liveNow": "進行中",
+    "startsIn": "{{when}}開始",
+    "brief": "簡報",
+    "moreActions": "此療程的更多操作",
+    "addGoogle": "新增到 Google Calendar",
+    "addOther": "新增到 Apple、Outlook 或其他行事曆",
+    "cancelSession": "取消療程",
+    "joinNote": "開始前 10 分鐘可加入 · 直接在瀏覽器使用，不需要應用程式",
+    "cancelDescription": "系統會通知 {{name}} 療程已取消。",
+    "keep": "保留療程"
   },
   "invitationLink": {
     "review": "審查",
@@ -1198,8 +1278,32 @@
       "c4t": "需要時有真人",
       "c4bNoCircles": "尋找治療師、連結你已經在看的治療師，或把摘要分享給你的家庭醫師。",
       "t1t": "客戶管理",
-      "t1b": "在一個畫面總覽您的客戶、療程、筆記和療程之間的作業。"
-    }
+      "t1b": "在一個畫面總覽您的客戶、療程、筆記和療程之間的作業。",
+      "t2t": "安全且合規",
+      "t2b": "AES-256 加密、嚴格的存取規則，以及符合 GDPR 的資料處理。",
+      "t3t": "可付諸行動的洞察",
+      "t3b": "依客戶實際記錄的內容整理的療程前摘要。",
+      "t4t": "適用於各種場域",
+      "t4b": "專為個人執業者、團體執業和組織設計。"
+    },
+    "featuresEyebrow": "更有人情味的前進方式",
+    "featuresTitle": "更好的心理健康照護所需的一切",
+    "featuresSub": "整合的工具。有意義的洞察。讓每個人的體驗更緊密相連。",
+    "forProviders": "給服務提供者",
+    "navProviders": "給服務提供者",
+    "forOrganisations": "給組織",
+    "navOrganisations": "給組織",
+    "previewNoteFeatures": "Theralink 的範例畫面。",
+    "cardBreathing": "呼吸練習",
+    "breatheIn": "吸氣",
+    "resetStep2": "說出你看得到的 5 樣東西",
+    "resetStep3": "選一個小的下一步",
+    "cardReset": "60 秒重置",
+    "cardReflection": "療程之間的筆記",
+    "cardReflectionText": "今天什麼有幫助，以及我想帶到下次療程的事。",
+    "cardReflectionNote": "只有你看得到。只在你選擇時分享。",
+    "navResources": "資源",
+    "getStarted": "開始使用"
   },
   "copingPlan": {
     "saving": "儲存中…",
@@ -1232,11 +1336,17 @@
     "edit": "編輯",
     "thisWeek": "本週",
     "worthKnowing": "值得留意",
-    "copy": "複製"
+    "copy": "複製",
+    "reading": "正在閱讀你寫的內容…",
+    "title": "你會得到什麼",
+    "standsOut": "值得注意的地方",
+    "copied": "已複製",
+    "doneEditing": "完成"
   },
   "savedNotice": {
     "title": "已儲存",
-    "open": "開啟"
+    "open": "開啟",
+    "where": "已儲存到「你儲存的內容」。"
   },
   "homeRail": {
     "helpTitle": "立即取得協助",
@@ -1268,5 +1378,75 @@
     "title": "溫柔地結束這一天",
     "focusClosure": "圍繞你選擇的領域安靜收尾，今晚不再增加功課。",
     "oneIsEnough": "只選一個就好。今晚這樣就夠了。"
+  },
+  "quoteBand": {
+    "text": "「讓客戶在療程之間得到更好的支持，讓治療師的心理負擔更輕。」",
+    "attr": "Theralink 的承諾"
+  },
+  "emailAllNotifications": {
+    "saveFailed": "無法儲存該設定",
+    "label": "將我的通知寄到電子郵件",
+    "desc": "每當通知中出現新內容時收到電子郵件。"
+  },
+  "chatConcept": {
+    "welcome": "嗨，我是 Thera。",
+    "introductionShort": "我在這裡聽你說，陪你處理心裡的任何事。",
+    "urgentTitle": "需要緊急支持嗎？",
+    "urgentDescription": "如果你正處於危機或感到不安全，請立即尋求協助。",
+    "getHelp": "立即取得協助",
+    "placeholder": "分享你心裡在想的事…"
+  },
+  "addClients": {
+    "byEmail": "以電子郵件邀請",
+    "shareLink": "分享您的邀請連結",
+    "import": "匯入名單",
+    "title": "新增客戶",
+    "linkTitle": "您的邀請連結",
+    "linkDesc": "分享連結或代碼，讓對方與您建立連結。"
+  },
+  "assignmentOutcome": {
+    "completedOn": "{{date}} 完成",
+    "score": "分數 {{score}} · {{severity}}",
+    "noScore": "自指派以來沒有儲存任何問卷回答。",
+    "noNote": "客戶沒有留下備註。"
+  },
+  "calendarFeedCard": {
+    "addGoogle": "新增到 Google Calendar",
+    "failed": "沒有成功",
+    "failedDesc": "沒有任何變更。請再試一次。",
+    "replaced": "已建立新連結。舊連結已失效。",
+    "turnedOff": "行事曆連結已關閉。",
+    "addApple": "新增到 Apple 行事曆",
+    "addOutlook": "新增到 Outlook",
+    "copied": "已複製行事曆連結",
+    "copyFailed": "無法複製。請選取連結後手動複製。",
+    "title": "行事曆連結",
+    "intro": "在 Google、Apple 或 Outlook 行事曆中，和其他行程一起查看您的 Theralink 療程。療程會顯示為「Theralink session」，不含客戶姓名。",
+    "loadFailed": "目前無法載入您的行事曆連結。請重新開啟此區段再試一次。",
+    "create": "建立我的行事曆連結",
+    "linkLabel": "您的私人行事曆連結",
+    "copy": "複製連結",
+    "howTitle": "如何加入",
+    "howGoogle": "Google Calendar：上方按鈕會開啟並填好連結。若要手動加入，請在電腦上前往 calendar.google.com：「其他日曆」、加號，再選「加入日曆網址」。Google Calendar 手機應用程式無法加入連結。",
+    "howApple": "Apple 行事曆：「檔案」，再選「新增行事曆訂閱」。貼上連結。",
+    "howOutlook": "Outlook：「新增行事曆」，再選「從網路訂閱」。貼上連結。",
+    "delay": "行事曆應用程式依自己的排程更新，因此新預約可能要幾小時才會出現。Theralink 本身永遠是最新的。",
+    "secret": "任何持有此連結的人都能看到您的療程時間，請勿外流。如果不小心分享出去，請更換連結。",
+    "replace": "更換連結",
+    "turnOff": "關閉"
+  },
+  "guide": {
+    "readMore": "閱讀資料庫指南：{{title}}"
+  },
+  "changeFailed": {
+    "body": "該變更沒有儲存。請再試一次。"
+  },
+  "saveFailed": {
+    "title": "尚未儲存",
+    "body": "你寫的內容還在。請檢查網路連線後再試一次。"
+  },
+  "loading": "請稍候…",
+  "journalNewEntry": {
+    "pageTitle": "新增日記"
   }
 }

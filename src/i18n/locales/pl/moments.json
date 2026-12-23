@@ -718,7 +718,8 @@
     "alsoPlaceholder": "Coś jeszcze…",
     "ratherAnother": "Wolisz zacząć od czegoś innego?",
     "writeItOut": "Zamiast tego wypisz to",
-    "offloadStepName": "Co jest teraz najgłośniejsze?"
+    "offloadStepName": "Co jest teraz najgłośniejsze?",
+    "notSaved": "Nie udało się tego zapisać, ale możesz iść dalej."
   },
   "spiralling": {
     "heading": "Spowolnijmy to razem",
@@ -947,7 +948,8 @@
     "continue": "Dalej",
     "youDid": "Za Tobą:",
     "ratherTalk": "Wolisz o tym porozmawiać?",
-    "paused2": "Wstrzymano"
+    "paused2": "Wstrzymano",
+    "whoSees": "Jeśli masz terapeutę, zobaczy to tylko wtedy, gdy zdecydujesz się udostępniać to, co piszesz."
   },
   "racing_heart": {
     "headingPlain": "Twoje serce mocno bije.",

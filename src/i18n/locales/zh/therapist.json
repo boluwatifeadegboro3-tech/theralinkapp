@@ -1749,7 +1749,10 @@
     "emptyTitle": "暂无新内容",
     "emptyDesc": "客户信号和平台更新会显示在这里。",
     "markRead": "标记为已读",
-    "dismiss": "关闭"
+    "dismiss": "关闭",
+    "newCount": "{{count}} 条新通知",
+    "caughtUpShort": "已全部查看",
+    "settings": "设置"
   },
   "therapistProfileView": {
     "title": "专业档案",
@@ -2772,7 +2775,10 @@
       "lead": "建立连接后，你的治疗师可以了解两次会话之间的情况，并给你发送可练习的内容。他们能看到什么由你决定。",
       "chooseHow": "你想如何建立连接？",
       "inviteAfterSetup": "目前还不会发送任何内容。设置完成后，我们会向你展示治疗师将能看到的确切内容，只有你同意后邀请才会发出。",
-      "skipNote": "还没准备好？这里留空继续就好。之后可以在“我的治疗师”中建立连接。"
+      "skipNote": "还没准备好？这里留空继续就好。之后可以在“我的治疗师”中建立连接。",
+      "howIWorkLabel": "与你一起做治疗是什么感觉",
+      "howIWorkHintRequired": "你的咨询是怎样的感受，以及你们一起探讨什么。",
+      "howIWorkPlaceholder": "例如：我们会一起理清反复出现的想法，并练习一个可以在两次咨询之间使用的小方法。"
     },
     "step4": {
       "educationLabel": "教育与培训",

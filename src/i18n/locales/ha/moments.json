@@ -717,7 +717,8 @@
     "alsoPlaceholder": "Wani abu dabam…",
     "ratherAnother": "Ka fi so ka fara da wani?",
     "writeItOut": "Rubuta shi maimakon haka",
-    "offloadStepName": "Me ya fi damunka a yanzu?"
+    "offloadStepName": "Me ya fi damunka a yanzu?",
+    "notSaved": "Ba mu iya adana wannan ba, amma za ka iya ci gaba."
   },
   "spiralling": {
     "heading": "Bari mu ragewa wannan tare",
@@ -946,7 +947,8 @@
     "continue": "Ci gaba",
     "youDid": "Ka yi:",
     "ratherTalk": "Ka fi so ka tattauna shi?",
-    "paused2": "An dakatar"
+    "paused2": "An dakatar",
+    "whoSees": "Idan kana da mai ba da shawarwarin kwantar da hankali, zai ga wannan ne kawai idan ka zaɓi raba rubutunka."
   },
   "racing_heart": {
     "step2Body": "Shaƙa na huɗu, fitar na shida. Babu riƙe numfashi. Tsaya idan ka ji jiri.",

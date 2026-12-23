@@ -1750,7 +1750,10 @@
     "emptyTitle": "Nichts Neues",
     "emptyDesc": "Klientensignale und Plattform-Updates erscheinen hier.",
     "markRead": "Als gelesen markieren",
-    "dismiss": "Verwerfen"
+    "dismiss": "Verwerfen",
+    "newCount": "{{count}} neu",
+    "caughtUpShort": "Alles gelesen",
+    "settings": "Einstellungen"
   },
   "therapistProfileView": {
     "title": "Berufliches Profil",
@@ -2773,7 +2776,10 @@
       "lead": "Durch die Verbindung kann Ihr Therapeut sehen, wie es zwischen den Sitzungen läuft, und Ihnen Übungen schicken. Sie wählen, was sichtbar ist.",
       "chooseHow": "Wie möchten Sie sich verbinden?",
       "inviteAfterSetup": "Noch wird nichts gesendet. Wenn Ihre Einrichtung abgeschlossen ist, zeigen wir Ihnen genau, was Ihr Therapeut sehen kann, und die Einladung geht erst raus, wenn Sie zustimmen.",
-      "skipNote": "Noch nicht bereit? Lassen Sie das Feld leer und machen Sie weiter. Sie können sich später unter „Mein Therapeut“ verbinden."
+      "skipNote": "Noch nicht bereit? Lassen Sie das Feld leer und machen Sie weiter. Sie können sich später unter „Mein Therapeut“ verbinden.",
+      "howIWorkLabel": "Wie sich Therapie bei Ihnen anfühlt",
+      "howIWorkHintRequired": "Wie sich Sitzungen bei Ihnen anfühlen und woran Sie gemeinsam arbeiten.",
+      "howIWorkPlaceholder": "Zum Beispiel: Wir entwirren gemeinsam wiederkehrende Gedanken und üben ein kleines Werkzeug, das Sie zwischen den Sitzungen nutzen können."
     },
     "step4": {
       "educationLabel": "Ausbildung & Weiterbildung",

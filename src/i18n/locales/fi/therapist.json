@@ -89,7 +89,13 @@
     "enterValidEmail": "Anna kelvollinen sähköpostiosoite",
     "back": "Takaisin",
     "titlePlain": "Löydä terapeutti",
-    "tryAgain": "Yritä uudelleen"
+    "tryAgain": "Yritä uudelleen",
+    "getHelpNow": "Hae apua nyt",
+    "subtitlePlain": "Sinun ei tarvitse tehdä tätä yksin.",
+    "haveCode": "Onko sinulla koodi terapeutiltasi?",
+    "listCouldNotLoad": "Luetteloa ei voitu ladata. Tarkista yhteytesi ja yritä uudelleen, tai käytä alla olevia hakemistoja.",
+    "inCrisisShort": "Kriisissä juuri nyt?",
+    "footerShort": "Hakemistot tarkistavat omat jäsenensä. Theralink ei ole kriisipalvelu."
   },
   "header": {
     "title": "Terapeutin portaali",
@@ -211,7 +217,16 @@
     "clientFallback": "Asiakas",
     "external": "Ulkoinen",
     "assignExercise": "Anna harjoitus",
-    "lastCheckInAgo": "Tilannekatsaus {{time}}"
+    "lastCheckInAgo": "Tilannekatsaus {{time}}",
+    "filterNeedsAttention": "Vaatii huomiota",
+    "needsAttention": "vaatii huomiota",
+    "activeAgoLine": "Aktiivinen {{time}}",
+    "connectedOn": "Yhdistetty {{date}}",
+    "connected": "Yhdistetty",
+    "activeAgo": "aktiivinen {{time}}",
+    "openClientAria": "Avaa {{name}}",
+    "openWorkspace": "Avaa työtila",
+    "filterQuiet": "Hiljaiset"
   },
   "clientDetail": {
     "openWorkspace": "Työtila",
@@ -256,7 +271,7 @@
       "modulesDone": "Suoritetut osiot",
       "pendingTasks": "Odottavat tehtävät"
     },
-    "externalBanner": "Tämä on ulkoinen asiakas, joka ei ole rekisteröitynyt Theralinkiin. Istuntomuistiinpanot, tehtävät ja ajanvaraus ovat täysin käytettävissä. Tilannekatsaustiedot, hyvinvointitoiminta ja sovelluksen sisäinen viestintä edellyttävät Theralink-tiliä.",
+    "externalBanner": "Tämä on ulkoinen asiakas, joka ei ole rekisteröitynyt Theralinkiin. Istuntomuistiinpanot, tehtävät ja ajanvaraus ovat kokonaan käytettävissä. Tilannekatsaustiedot, hyvinvointitoiminta ja sovelluksen sisäiset viestit vaativat Theralink-tilin.",
     "tabs": {
       "overview": "Yleiskatsaus",
       "assessments": "Arvioinnit",
@@ -264,7 +279,8 @@
       "checkins": "Tilannekatsaukset",
       "assignments": "Tehtävät",
       "notes": "Istuntomuistiinpanot",
-      "progress": "Edistyminen"
+      "progress": "Edistyminen",
+      "beforeSession": "Ennen seuraavaa istuntoa"
     },
     "theraNoticed": "Thera huomasi",
     "theraNoticedDesc": "Tämän asiakkaan toiminnasta esiin nousseita viimeaikaisia kaavoja.",
@@ -317,7 +333,8 @@
         "safety": "Turvallisuuteen liittyvät seikat",
         "goals": "Terapian tavoitteet"
       },
-      "age": "Ikä"
+      "age": "Ikä",
+      "notAnswered": "Ei vastattu"
     },
     "notesAndPlan": "Työtila",
     "panel": {
@@ -325,8 +342,19 @@
       "more": "Lisää",
       "nextSession": "Seuraava istunto",
       "copingPlan": "Selviytymissuunnitelma",
-      "exercisesDone": "{{done}}/{{total}} tehty"
-    }
+      "exercisesDone": "{{done}}/{{total}} tehty",
+      "lastCheckIn": "Viimeisin tilannekatsaus {{ago}}",
+      "noSession": "Ei varauksia",
+      "exercises": "Harjoitukset",
+      "noExercises": "Yhtään ei ole vielä lähetetty",
+      "exercisesDue": "{{done}}/{{total}} tehty · seuraava määräaika {{day}}",
+      "copingWritten": "Kirjoitettu",
+      "copingNotYet": "Ei vielä kirjoitettu",
+      "openWorkspace": "Avaa koko työtila",
+      "workspaceHint": "Alkuhaastattelu, muistiinpanot, tilannekatsaukset ja maksut ovat työtilassa."
+    },
+    "flagsMissing": "Turvallisuuslippuja ei voitu ladata. Älä tulkitse tätä niin, että kaikki on kunnossa.",
+    "detailsMissing": "Osaa tämän asiakkaan tiedoista ei voitu ladata, ja niihin voi kuulua turvallisuuslippuja. Älä tulkitse tätä sivua niin, että kaikki on kunnossa."
   },
   "invitationsPage": {
     "pageTitle": "Kutsuni · Theralink",
@@ -347,7 +375,16 @@
       "cancelled": "Peruutettu"
     },
     "kicker": "Terapeuttisi",
-    "back": "Takaisin"
+    "back": "Takaisin",
+    "title": "Kutsut",
+    "sentTo": "Lähetetty osoitteeseen {{email}}",
+    "waiting": "Odottaa sinua",
+    "earlier": "Aiemmat",
+    "sentShort": "Lähetetty {{time}}",
+    "openFor_one": "Voimassa vielä {{count}} päivän",
+    "openFor_other": "Voimassa vielä {{count}} päivää",
+    "reviewInvitation": "Tarkista kutsu",
+    "privacyNote": "Mitään ei jaeta ennen kuin hyväksyt. Aiemmat merkinnät pysyvät yksityisinä."
   },
   "invitationPage": {
     "pageTitle": "Terapeutin kutsu · Theralink",
@@ -366,8 +403,8 @@
     "alreadyDeclinedBody": "Jos muutit mielesi, pyydä henkilöä <1>{{name}}</1> lähettämään uusi.",
     "cancelledTitle": "Tämä kutsu peruutettiin",
     "cancelledBody": "Terapeutti peruutti kutsun ennen kuin se hyväksyttiin.",
-    "signInPrompt": "Kirjaudu sisään tai luo maksuton Theralink-tili osoitteella <1>{{email}}</1> hyväksyäksesi.",
-    "signInPromptNoEmail": "Kirjaudu sisään tai luo maksuton Theralink-tili hyväksyäksesi.",
+    "signInPrompt": "Uusi Theralinkissä? Luo maksuton tili osoitteella <1>{{email}}</1>. Vastaat muutamaan lyhyeen kysymykseen, ja yhteys muodostetaan heti, kun tilisi on luotu. Oletko jo rekisteröitynyt? Kirjaudu sisään sillä osoitteella ja hyväksy.",
+    "signInPromptNoEmail": "Luo maksuton tili tai kirjaudu sisään, ja tarkista ja hyväksy sitten tämä kutsu.",
     "createAccountOrSignIn": "Luo tili tai kirjaudu sisään",
     "senderViewSentTo": "Tämä on kutsu, jonka lähetit henkilölle",
     "senderViewAwaiting": "Odottaa hänen vastaustaan",
@@ -403,7 +440,9 @@
     "connectedToastDescription": "Olet nyt yhteydessä terapeuttiisi.",
     "yourTherapistLower": "terapeuttisi",
     "back": "Takaisin",
-    "signIn": "Kirjaudu sisään"
+    "signIn": "Kirjaudu sisään",
+    "openDashboard": "Avaa Theralink",
+    "signUp": "Rekisteröidy"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "Asiakas",
@@ -420,7 +459,7 @@
     "notNow": "Ei nyt",
     "connectedToastTitle": "Yhdistetty",
     "connectedToastDescription": "Hän näkyy nyt asiakasluettelossasi.",
-    "errorNotVerifiedTherapist": "Tilisi ei ole vielä hyväksytty terapeuttitili. Kun hakemuksesi on hyväksytty, voit hyväksyä tämän kutsun.",
+    "errorNotVerifiedTherapist": "Olemme tallentaneet tämän kutsun sinulle. Kun terapeuttihakemuksesi on hyväksytty, sinut yhdistetään tähän asiakkaaseen automaattisesti.",
     "errorNotFound": "Emme löytäneet kutsua. Pyydä asiakastasi lähettämään uusi.",
     "errorGeneric": "Tämä kutsu ei ole enää aktiivinen. Pyydä asiakastasi lähettämään uusi."
   },
@@ -475,7 +514,7 @@
     "deselectAll": "Poista kaikki valinnat",
     "noActiveClients": "Ei aktiivisia asiakkaita.",
     "clientFallback": "Asiakas",
-    "assignmentType": "Tehtävän tyyppi",
+    "assignmentType": "Mitä jaetaan",
     "selectTypePlaceholder": "Valitse tyyppi",
     "typeTrack": "Polku",
     "typeModule": "Osio",
@@ -491,12 +530,37 @@
     "titleLabel": "Otsikko",
     "titlePlaceholder": "Tehtävän otsikko",
     "instructionsLabel": "Ohjeet (valinnainen)",
-    "instructionsPlaceholder": "Lisää asiakkaallesi erityisiä ohjeita...",
+    "instructionsPlaceholder": "Mitä tahansa, mitä haluaisit hänen tietävän tai tekevän",
     "dueDateOptional": "Määräpäivä (valinnainen)",
     "cancel": "Peruuta",
     "creating": "Luodaan…",
     "previewDue": "Määräaika {{date}}",
-    "edit": "Muokkaa"
+    "edit": "Muokkaa",
+    "send": "Lähetä",
+    "shareTitleNone": "Jaa jotain",
+    "shareTitleNamed": "Jaa: {{names}}",
+    "shareDescription": "Harjoitus, luettavaa, linkki tai mitä tahansa omin sanoin. Vastaanottaja saa ilmoituksen heti ja muistutuksen ennen määräaikaa.",
+    "reviewIntroNamed": "Tämän näkevät: {{names}}. Mitään ei lähetetä ennen kuin painat Lähetä.",
+    "previewFrom": "Terapeutiltasi",
+    "previewRead": "Luettavaa · {{minutes}} min",
+    "openToCheck": "Avaa se, niin näet tarkalleen, mitä asiakas tekee",
+    "previewRecipients": "Lähetetään",
+    "whoGetsIt": "Kuka saa sen",
+    "typeTool": "Työkalupakin harjoitus",
+    "typeMoment": "Juuri nyt -hetki",
+    "typeAssessment": "Hyvinvointikartoituksen kysely",
+    "typeLibraryGuide": "Kirjaston luettava",
+    "typeExternalLink": "Ulkoinen linkki (video, artikkeli, podcast)",
+    "chooseTool": "Valitse harjoitus",
+    "chooseItemPlaceholder": "Valitse yksi",
+    "chooseItem": "Valitse annettava tehtävä",
+    "linkLabel": "Verkkolinkki",
+    "linkOptionalLabel": "Lisää verkkolinkki (valinnainen)",
+    "linkInvalid": "Kirjoita koko verkko-osoite, kuten https://example.com",
+    "dueReminderHint": "Kun asetat määräajan, asiakkaasi saa yhden muistutuksen edellisenä päivänä.",
+    "preview": "Esikatselu",
+    "sentToNames": "Lähetetty: {{names}}",
+    "sentWhere": "Se näkyy hänen hoitosuunnitelmassaan."
   },
   "sessionNotes": {
     "title": "Istuntomuistiinpanot",
@@ -565,7 +629,38 @@
       "flagConcern": "Ilmaise huoli"
     },
     "saveNote": "Tallenna muistiinpano",
-    "typeShort": "Tyyppi"
+    "typeShort": "Tyyppi",
+    "noteCount_one": "{{count}} muistiinpano",
+    "noteCount_other": "{{count}} muistiinpanoa",
+    "itemsCount_one": "{{count}} lisätty",
+    "itemsCount_other": "{{count}} lisätty",
+    "todayLead": "Tämän päivän",
+    "soap": {
+      "s": "Mitä asiakas sanoi",
+      "sHint": "Hänen sanansa, miltä viikko tuntui…",
+      "o": "Mitä huomasit",
+      "oHint": "Olemus, tunneilmaisu, osallistuminen…",
+      "a": "Sinun arviosi",
+      "aHint": "Edistyminen, riski, käsitteellistys…",
+      "p": "Suunnitelma",
+      "pHint": "Seuraavat askeleet, interventiot…",
+      "aShort": "Arvio"
+    },
+    "todayTail": "muistiinpano",
+    "drafting": "Luonnostellaan…",
+    "redraft": "Luonnostele uudelleen tekoälyllä",
+    "draftWithAi": "Luonnostele tekoälyllä",
+    "draftHint": "Luonnosteltu hänen tilannekatsaustensa ja tavoitteidensa pohjalta. Muokkaa ennen tallentamista.",
+    "dateShort": "Päivämäärä",
+    "freeText": "Vapaa teksti",
+    "themesShort": "Teemat",
+    "addShort": "+ Lisää",
+    "practiceFor": "Harjoitus: {{name}}",
+    "removeItemAria": "Poista {{item}}",
+    "focusNextTime": "Ensi kerran painopiste",
+    "pastLead": "Aiemmat",
+    "pastTail": "muistiinpanot",
+    "practiceHeading": "Harjoitus asiakkaalle"
   },
   "sessionPrep": {
     "title": "Tekoälyavusteinen istunnon valmistelu",
@@ -603,7 +698,12 @@
       "areasOfConcern": "Huolenaiheet",
       "notes": "Muistiinpanot",
       "generalSummary": "Yleinen yhteenveto"
-    }
+    },
+    "kicker": "Tekoälyn yhteenveto · viimeiset 7 päivää",
+    "descriptionShort": "Lyhyt lukaisu ennen tapaamista.",
+    "titleBeforeSession": "Ennen istuntoa",
+    "generateBtnPrepare": "Valmistele yhteenveto",
+    "sourceNote": "Kirjoitettu tekoälyn avulla siitä, mitä asiakkaasi jakoi ja mitä itse kirjasit. Se ei koskaan diagnosoi; vertaa sitä omiin muistiinpanoihisi."
   },
   "insights": {
     "title": "Asiakasnäkemykset",
@@ -620,7 +720,7 @@
     "commonTags": "Yleisimmät tunnemerkinnät",
     "recurringFeelings": "Tämän asiakkaan kirjaamat toistuvat tunteet",
     "recentCheckIns": "Viimeisimmät tilannekatsaukset",
-    "noCheckInData": "Tilannekatsaustietoja ei ole vielä saatavilla.",
+    "noCheckInData": "Ei vielä tilannekatsauksia",
     "mood": "Mieliala",
     "stress": "Stressi",
     "generateReport": "Kuukausiraportti",
@@ -664,7 +764,14 @@
       "noRiskFlags": "Ei kirjattuja riskilippuja.",
       "openFlag": "Avoin",
       "resolvedFlag": "Ratkaistu",
-      "loading": "Ladataan kliinistä kontekstia…"
+      "loading": "Ladataan kliinistä kontekstia…",
+      "stress": "Stressi {{n}}",
+      "sleep": "Uni {{n}}/5",
+      "energy": "Energia {{n}}/5",
+      "pastFlags": "Aiemmat turvallisuusliput",
+      "kicker": "Edellisen istunnon jälkeen · vain luku",
+      "safetyTitle": "Turvallisuusliput",
+      "aboutTitle": "Tietoja: {{name}}"
     },
     "tabs": {
       "notes": "Istuntomuistiinpanot",
@@ -674,7 +781,13 @@
       "availability": "Saatavuus",
       "prep": "Istunnon valmistelu",
       "activity": "Toiminta",
-      "nextSession": "Seuraava istunto"
+      "nextSession": "Seuraava istunto",
+      "sharedShort": "Jaetut",
+      "notesShort": "Muistiinpanot",
+      "nextShort": "Seuraava",
+      "planShort": "Suunnitelma",
+      "payments": "Maksut",
+      "payShort": "Maksu"
     },
     "goals": {
       "title": "Hoitotavoitteet",
@@ -685,7 +798,7 @@
       "done": "Valmis"
     },
     "milestones": {
-      "title": "Terapian virstanpylväät",
+      "title": "Virstanpylväät",
       "placeholder": "Kirjaa saavutettu virstanpylväs...",
       "addAria": "Lisää virstanpylväs",
       "noMilestones": "Virstanpylväitä ei ole vielä kirjattu.",
@@ -696,7 +809,10 @@
       "description": "Yksityisiä muistiinpanoja kaavoista, käyttäytymisestä ja edistymisestä. Ei jaeta asiakkaalle.",
       "placeholder": "Kirjaa yksityiset kliiniset havaintosi tähän...",
       "save": "Tallenna havainnot",
-      "saved": "Havainnot tallennettu."
+      "saved": "Havainnot tallennettu.",
+      "titlePrivate": "Yksityiset muistiinpanot",
+      "descriptionShort": "Vain sinä näet nämä.",
+      "saveShort": "Tallenna muistiinpanot"
     },
     "sessions": {
       "title": "Istunnot: {{name}}",
@@ -711,11 +827,33 @@
     "exportSummary": "Vie yhteenveto",
     "sections": {
       "copingPlanHint": "Vaikeampiin hetkiin",
-      "copingPlan": "Selviytymissuunnitelma"
+      "copingPlan": "Selviytymissuunnitelma",
+      "youShared": "Sinä jaoit",
+      "paymentsFrom": "Maksut: {{name}}"
     },
     "more": "Lisää",
     "message": "Viesti",
-    "newCount": "{{count}} uutta"
+    "newCount": "{{count}} uutta",
+    "intake": {
+      "title": "Tietoja: {{name}}",
+      "none": "Ei vielä alkuhaastattelulomaketta",
+      "notAnswered": "Ei vastattu"
+    },
+    "suggest": "Ehdota",
+    "schedule": "Aikatauluta",
+    "bookAnother": "Varaa toinen istunto",
+    "joinNow": "Liity videoon",
+    "book": "Varaa",
+    "shareSomething": "Jaa jotain",
+    "nextSessionLine": "Seuraava istunto {{when}}",
+    "thisPerson": "tämä henkilö",
+    "breadcrumbAria": "Murupolku",
+    "privateLine": "Vain sinulle näkyvä",
+    "suggestResource": "Ehdota materiaalia",
+    "sinceLine": "{{month}} alkaen",
+    "noSessionLine": "Ei varattua istuntoa",
+    "share": "Jaa",
+    "sectionsAria": "Työtilan osiot"
   },
   "availability": {
     "title": "Viikoittainen saatavuus",
@@ -761,7 +899,7 @@
   "moderation": {
     "loading": "Ladataan valvontatehtäviä…",
     "noAssignmentsTitle": "Ei piiriosoituksia",
-    "noAssignmentsDesc": "Sinua ei ole vielä osoitettu valvomaan yhtään vertaistukipiiriä. Ota yhteyttä <1>ylläpitäjään</1>, jos olet kiinnostunut toimimaan palkallisena valvojana.",
+    "noAssignmentsDesc": "Sinua ei ole vielä määrätty ohjaamaan yhtään vertaistukipiiriä. Ota yhteyttä <1>ylläpitäjään</1>, jos haluat ryhtyä palkalliseksi moderaattoriksi.",
     "myCircles": "Omat piirit",
     "myCirclesDesc": "Vertaistukipiirit, joita sinut on osoitettu valvomaan.",
     "unknownCircle": "Tuntematon piiri",
@@ -872,7 +1010,8 @@
     "proposedOn": "Ehdotettu",
     "acceptErrorNotFound": "Tätä ehdotusta ei ole enää olemassa.",
     "acceptErrorAlreadyHandled": "Tähän ehdotukseen on jo vastattu.",
-    "acceptErrorExpired": "Tämä ehdotus on vanhentunut. Pyydä terapeuttiasi lähettämään uusi aika."
+    "acceptErrorExpired": "Tämä ehdotus on vanhentunut. Pyydä terapeuttiasi lähettämään uusi aika.",
+    "cancellationPolicy": "Maksuton peruutus viimeistään 24 tuntia ennen. Myöhemmin peruttuja tai väliin jääneitä istuntoja ei hyvitetä. Jos terapeuttisi peruu, saat täyden hyvityksen."
   },
   "verification": {
     "title": "Vahvistuksen tila",
@@ -890,12 +1029,20 @@
     "emailPlaceholder": "asiakas@esimerkki.fi",
     "emailHint": "Pakollinen. näin tavoitamme hänet.",
     "noteLabel": "Lyhyt viesti (valinnainen)",
-    "notePlaceholder": "Lyhyt lause, jonka hän näkee kutsussa.",
+    "notePlaceholder": "Lyhyt viesti, jonka hän näkee yksityisesti Theralinkissä.",
     "shareLinkLabel": "Tai jaa kutsulinkkisi",
     "cancel": "Peruuta",
     "sending": "Lähetetään…",
     "sendInvitation": "Lähetä kutsu",
-    "nameShort": "Nimi"
+    "nameShort": "Nimi",
+    "emailShort": "Sähköposti",
+    "titleEmail": "Kutsu sähköpostilla",
+    "descriptionShort": "Hän saa sinulta yksityisen kutsun.",
+    "limitShort": "Pakettisi on täynnä.",
+    "upgrade": "Päivitä",
+    "noteShort": "Viesti",
+    "addNote": "Lisää lyhyt viesti",
+    "freeLine": "Yhdistäminen on hänelle maksutonta. Istunnot maksetaan erikseen."
   },
   "betweenSessionActivity": {
     "statAssigned": "Annettu",
@@ -905,14 +1052,18 @@
     "heading": "Istuntojen välinen toiminta",
     "subheading": "Seuraa pohdintoja, tehtäviä ja sitoutumista koko asiakaskunnassasi.",
     "recentAssignments": "Viimeaikaiset tehtävät",
-    "noAssignments": "Ei tehtäviä vielä.",
+    "noAssignments": "Mitään ei ole vielä jaettu.",
     "clientFallback": "Asiakas",
     "status": {
       "done": "Valmis",
       "notStarted": "Ei aloitettu",
-      "started": "Aloitettu"
+      "started": "Aloitettu",
+      "overdue": "Myöhässä"
     },
-    "review": "Tarkistus"
+    "review": "Tarkistus",
+    "historyTitle": "Kaiken lähettämäsi historia",
+    "sentOn": "Lähetetty {{date}}",
+    "reviewAria": "Tarkastele lähettämääsi: {{title}}"
   },
   "boundariesCard": {
     "heading": "Rajat ja istuntojen välinen malli",
@@ -971,9 +1122,29 @@
       "timezoneNote": "Perustuu aikavyöhykkeeseesi ({{timezone}})."
     },
     "short": {
-      "weekly": "Viikoittain"
+      "weekly": "Viikoittain",
+      "reflectionOnly": "Vain pohdinta",
+      "reflectionOnlyDesc": "Käyn läpi vain sen, mikä nousee esiin istunnoissamme.",
+      "reviewsSummaries": "Yhteenvedot ennen tapaamisia",
+      "reviewsSummariesDesc": "Luen yhteenvedon ennen jokaista istuntoa, en jokaista merkintää.",
+      "occasional": "Satunnaiset tarkistukset",
+      "occasionalDesc": "Saatan katsoa jaettuja merkintöjä istuntojen välillä.",
+      "perClient": "Päätetään asiakaskohtaisesti",
+      "perClientDesc": "Sovin tästä jokaisen asiakkaan kanssa.",
+      "beforeAppointments": "Ennen tapaamisia",
+      "onDemand": "Kun itse päätän",
+      "never": "Ei koskaan"
     },
-    "saveChanges": "Tallenna muutokset"
+    "saveChanges": "Tallenna muutokset",
+    "sections": {
+      "messages": "Asiakkaiden viestit",
+      "model": "Työtapasi istuntojen välillä",
+      "cadence": "Kuinka usein käyt läpi",
+      "preview": "Mitä asiakkaasi näkevät"
+    },
+    "previewKicker": "Profiilissasi ja keskustelussa",
+    "previewQuiet": "Viestit ovat tauolla {{from}}–{{to}}.",
+    "previewHelp": "Hätätilanteessa käytä Hae apua nyt -toimintoa."
   },
   "caseloadHealth": {
     "heading": "Asiakaskunnan tila",
@@ -1018,7 +1189,9 @@
     "noPatterns": "Merkittäviä kaavoja ei ole vielä havaittu.",
     "preferredTimePrefix": "Tekee yleensä tilannekatsauksen ajankohtana:",
     "recurringFeelings": "Toistuvat tunteet",
-    "highStressTriggers": "Voimakkaan stressin laukaisijat"
+    "highStressTriggers": "Voimakkaan stressin laukaisijat",
+    "lowMood": "Mieliala oli 3/10 tai matalampi {{count}} tilannekatsauksessa {{of}}:sta.",
+    "days": "Matalin päivä: {{worst}} (keskiarvo {{worstAvg}}), korkein päivä: {{best}} (keskiarvo {{bestAvg}})."
   },
   "clientRequestPreviewDialog": {
     "defaultTitle": "Yhteyspyyntö",
@@ -1033,7 +1206,8 @@
     "decline": "Hylkää",
     "accept": "Hyväksy",
     "statusLabel": "Tila: {{status}}",
-    "nameLabel": "Nimi"
+    "nameLabel": "Nimi",
+    "countryLabel": "Maa"
   },
   "clientTimeline": {
     "title": "Asiakkaan aikajana",
@@ -1057,7 +1231,12 @@
     "chatAria": "Keskustele: {{name}}",
     "showLess": "Näytä vähemmän",
     "tagLowEngagement": "Vähäinen sitoutuminen",
-    "noCheckInsYet": "Tilannekatsaustietoja ei ole vielä saatavilla."
+    "noCheckInsYet": "Tilannekatsaustietoja ei ole vielä saatavilla.",
+    "tagSafety": "Turvallisuuslippu",
+    "headingShort1": "Huomiota",
+    "headingShort2": "tarvitsevat",
+    "lastActiveLine": "Viimeksi aktiivinen {{time}}",
+    "openAria": "Avaa {{name}}"
   },
   "credentialReverificationBanner": {
     "title": "Pätevyyksiä vahvistetaan uudelleen",
@@ -1111,7 +1290,7 @@
   },
   "perClientMessagingToggle": {
     "title": "Salli viestit istuntojen välillä",
-    "description": "Ohittaa yleisen asetuksesi vain tämän asiakkaan osalta. Kriisihälytykset tulevat silti perille.",
+    "description": "Ohittaa tavallisen asetuksesi vain tämän henkilön kohdalla. Kriisihälytykset tulevat silti läpi.",
     "updateError": "Päivittäminen epäonnistui",
     "disabledTitle": "Viestit poistettu käytöstä tältä asiakkaalta",
     "disabledDesc": "Tämä asiakas näkee ilmoituksen, että viestit hoidetaan vain istunnoissa.",
@@ -1165,7 +1344,13 @@
       "To",
       "Pe",
       "La"
-    ]
+    ],
+    "suppressShort": "Keskeytä kaikki ilmoitukset",
+    "suppressDescShort": "Ei push-ilmoituksia eikä sähköpostia. Merkit näkyvät, kun avaat Theralinkin.",
+    "safetyShort": "Turvallisuusliput tavoittavat minut aina",
+    "safetyDescShort": "Suositeltu.",
+    "addWindow": "Lisää tavoitettavuusaika",
+    "savesInstantly": "Nämä tallentuvat heti."
   },
   "riskFlagClientCard": {
     "clientFallback": "Asiakas",
@@ -1239,7 +1424,22 @@
     "copyLink": "Kopioi linkki",
     "cancelProposal": "Peruuta ehdotus",
     "peopleTab": "Ihmiset",
-    "age": "Ikä"
+    "age": "Ikä",
+    "waitingForYou": "Odottaa sinua",
+    "sessionsTab": "Istunnot",
+    "new": "Uusi",
+    "freeIntro": "Maksuton tutustumiskäynti",
+    "declinedRefunded": "Asiakkaallesi on hyvitetty koko summa.",
+    "timeTakenDesc": "Asiakkaallesi on hyvitetty koko summa.",
+    "declinedRefundFailed": "Hyvitys ei mennyt läpi. Hyvitä se kohdasta Laskutus, Maksut.",
+    "timeTakenTitle": "Tuo aika ei ole enää vapaa",
+    "youInvited": "Sinä kutsuit",
+    "youOffered": "Tarjoamasi ajat",
+    "sentAgo": "Lähetetty {{when}}",
+    "wantsToWork": "Haluaa työskennellä kanssasi",
+    "statusWaiting": "Odottaa",
+    "lookingFor": "Etsii apua näihin",
+    "readIntake": "Lue alkuhaastattelu"
   },
   "sessionSnapshotStrip": {
     "avgMood": "Keskim. mieliala",
@@ -1299,7 +1499,8 @@
     "linkCopied": "Linkki kopioitu",
     "linkCopiedBody": "Asiakkaasi voi avata tämän harjoituksen heti kirjauduttuaan sisään.",
     "previewFrom": "Terapeutiltasi",
-    "edit": "Muokkaa"
+    "edit": "Muokkaa",
+    "review": "Tarkista ennen lähettämistä"
   },
   "therapistAdminView": {
     "title": "Ylläpito",
@@ -1342,7 +1543,7 @@
     "anonymous": "Nimetön"
   },
   "therapistDiscoveryPanel": {
-    "searchPlaceholder": "Hae nimen, aiheen, terapiamuodon tai kielen mukaan…",
+    "searchPlaceholder": "Hae nimellä tai sillä, mitä tarvitset",
     "searchAriaLabel": "Hae terapeutteja",
     "locationAriaLabel": "Sijainti",
     "anywhereWorldwide": "Missä tahansa maailmassa",
@@ -1368,7 +1569,10 @@
       "relationships": "Ihmissuhteet",
       "grief": "Suru",
       "stressBurnout": "Stressi ja uupumus"
-    }
+    },
+    "onlineChip": "Verkossa",
+    "where": "Missä",
+    "noMatchesShort": "Kukaan ei vielä ota uusia asiakkaita. Kokeile alla olevia hakemistoja."
   },
   "therapistBottomNav": {
     "items": {
@@ -1396,7 +1600,14 @@
     "heading": "Lisää ensimmäinen asiakkaasi nähdäksesi <1>Theralinkin</1> toiminnassa.",
     "subtitle": "Kojelautasi täyttyy heti, kun asiakas tekee tilannekatsauksen. Yksi askel.",
     "addFirstClient": "Lisää ensimmäinen asiakkaasi",
-    "browseAnyway": "Selaa konsolia silti"
+    "browseAnyway": "Selaa konsolia silti",
+    "headingShort": "Lisää ensimmäinen asiakkaasi",
+    "subtitleShort": "Kojelautasi täyttyy siitä.",
+    "addClient": "Lisää asiakas",
+    "exampleTitle": "Harjoittele esimerkkiasiakkaalla",
+    "exampleHint": "Sähköpostia ei lähetetä",
+    "addExample": "Lisää esimerkkiasiakas",
+    "browseConsole": "Selaa konsolia"
   },
   "therapistFeatureGate": {
     "tiers": {
@@ -1411,12 +1622,13 @@
     "upgradeBody": "Käytössäsi on <strong>{{current}}</strong>-tilaus. Päivitä tasoon <strong>{{target}}</strong> avataksesi tämän ominaisuuden."
   },
   "therapistInsightsView": {
-    "title": "Thera-näkemykset",
+    "title": "Havainnot",
     "subtitle": "Signaalit, jotka Thera on huomannut aktiivisessa asiakaskunnassasi. Tallenna mikä tahansa yksityiseksi muistiinpanoksi yhdellä napautuksella.",
     "filters": {
       "all": "Kaikki",
-      "high": "Korkea prioriteetti",
-      "unread": "Käsittelemättä"
+      "high": "Vaatii huomiota",
+      "unread": "Käsittelemättä",
+      "well": "Menee hyvin"
     },
     "loading": "Ladataan…",
     "insightCount_one": "{{count}} näkemys",
@@ -1437,7 +1649,15 @@
     "applyAsNote": "Tallenna muistiinpanoksi",
     "dismissAria": "Hylkää näkemys",
     "retry": "Yritä uudelleen",
-    "saved": "Tallennetut"
+    "saved": "Tallennetut",
+    "sectionWell": "Menee hyvin",
+    "loadFailed": "Havaintoja ei voitu ladata. Yritä uudelleen.",
+    "filterAria": "Näytä",
+    "sectionAttention": "Vaatii huomiota",
+    "emptyShort": "Mikään ei erotu juuri nyt.",
+    "open": "Avaa",
+    "openClientAria": "Avaa asiakas {{name}}",
+    "saveAsNote": "Tallenna muistiinpanoksi"
   },
   "therapistInviteLinkCard": {
     "loadFailedTitle": "Kutsulinkkiäsi ei voitu ladata",
@@ -1460,7 +1680,11 @@
     "generateNewLink": "Luo uusi linkki",
     "toggleAria": "Näytä/piilota kutsulinkki",
     "cardTitle": "Asiakkaan kutsulinkkisi",
-    "copy": "Kopioi"
+    "copy": "Kopioi",
+    "bodyShort": "Kuka tahansa, joka avaa sen, yhdistyy sinuun.",
+    "orCode": "Tai anna hänelle koodi",
+    "shareLink": "Jaa linkki",
+    "makeNewLink": "Tee uusi linkki"
   },
   "therapistLayout": {
     "clientDashboardAria": "Avaa asiakkaan kojelauta",
@@ -1478,7 +1702,20 @@
     "backAria": "Takaisin keskusteluihin",
     "selectConversation": "Valitse keskustelu nähdäksesi viestit.",
     "all": "Kaikki",
-    "unread": "Lukematta"
+    "unread": "Lukematta",
+    "yesterday": "Eilen",
+    "filterLabel": "Näytä",
+    "waitingOnYou": "Odottaa sinua · {{count}}",
+    "upToDate": "Ajan tasalla",
+    "waiting": "Odottanut {{time}}",
+    "question": "Kysymys · {{time}}",
+    "you": "Sinä:",
+    "sayHello": "Ei vielä viestejä · Tervehdi",
+    "searchLabel": "Hae asiakkaita tai viestejä",
+    "loadFailed": "Uusia viestejä ei voitu ladata. Joku saattaa odottaa vastausta.",
+    "noMatches": "Yksikään keskustelu ei vastaa hakua.",
+    "nextSession": "Seuraava istunto {{when}}",
+    "workspace": "Työtila"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1497,7 +1734,10 @@
     "emptyTitle": "Ei mitään uutta",
     "emptyDesc": "Asiakkaiden signaalit ja alustan päivitykset näkyvät tässä.",
     "markRead": "Merkitse luetuksi",
-    "dismiss": "Hylkää"
+    "dismiss": "Hylkää",
+    "newCount": "{{count}} uutta",
+    "caughtUpShort": "Olet ajan tasalla",
+    "settings": "Asetukset"
   },
   "therapistProfileView": {
     "title": "Ammatillinen profiili",
@@ -1660,11 +1900,43 @@
       "playful": "Leikkisä"
     },
     "accepting": "Ottaa uusia asiakkaita",
-    "notAccepting": "Ei ota uusia asiakkaita"
+    "notAccepting": "Ei ota uusia asiakkaita",
+    "groups": {
+      "clientsSee": "Mitä asiakkaat näkevät",
+      "sessions": "Istunnot",
+      "account": "Tili"
+    },
+    "summaries": {
+      "availability": "Viikoittaiset istuntoaikasi",
+      "delete": "Poista profiilisi ja tilisi"
+    },
+    "billingRow": "Laskutus ja paketti",
+    "clientView": "Asiakkaan näkymä",
+    "strength": "Profiilin vahvuus",
+    "strengthHint": "Lisää {{items}}, jotta asiakkaat voivat valita luottavaisin mielin.",
+    "strengthDone": "Profiilisi on valmis.",
+    "and": " ja",
+    "missing": "Jotain puuttuu",
+    "need": {
+      "photo": "valokuva",
+      "bio": "lyhyt esittely",
+      "clinical": "työtapasi",
+      "fit": "keiden kanssa työskentelet",
+      "fees": "palkkiosi",
+      "formats": "istuntomuotosi",
+      "credentials": "koulutuksesi"
+    },
+    "billingSummary_one": "{{count}} aktiivinen asiakas · paketit, laskut ja vakuutuskuitit",
+    "billingSummary_other": "{{count}} aktiivista asiakasta · paketit, laskut ja vakuutuskuitit",
+    "yearsShort_one": "{{count}} vuosi",
+    "yearsShort_other": "{{count}} vuotta"
   },
   "therapistRequestsView": {
-    "title": "Vastausta odottavat pyynnöt",
-    "subtitle": "Yksi saapuneet-kansio kaikille yhteys- ja istuntopyynnöille. Vastaanotetuille ja lähetetyille."
+    "title": "Pyynnöt",
+    "subtitle": "Yksi saapuneet-kansio kaikille yhteys- ja istuntopyynnöille. Vastaanotetuille ja lähetetyille.",
+    "addClient": "Lisää asiakas",
+    "waitingCount": "{{count}} odottaa sinua",
+    "nothingWaiting": "Mikään ei odota juuri nyt"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1691,7 +1963,13 @@
     "markNoShow": "Ei saapunut",
     "markedNoShowTitle": "Istunto merkitty poissaoloksi",
     "today": "Tänään",
-    "tomorrow": "Huomenna"
+    "tomorrow": "Huomenna",
+    "yesterday": "Eilen",
+    "headerToday": "{{count}} tänään · seuraava {{when}}",
+    "headerNext": "Seuraava {{when}}",
+    "headerNone": "Ei vielä varauksia",
+    "availability": "Vapaat ajat",
+    "tabsLabel": "Mitkä istunnot"
   },
   "therapistSettingsView": {
     "title": "Asetukset",
@@ -1707,7 +1985,8 @@
       "tour": "Tuotekierros",
       "support": "Apu ja tuki",
       "bug": "Ilmoita virheestä",
-      "danger": "Vaaravyöhyke"
+      "danger": "Vaaravyöhyke",
+      "integrationsLong": "Kalenteri ja maksut"
     },
     "availabilityDesc": "Aseta profiilistasi ajat, jolloin olet käytettävissä uusiin istuntoihin.",
     "manageAvailabilityInProfile": "Hallinnoi saatavuutta profiilissa",
@@ -1725,14 +2004,29 @@
     "saveFailedDesc": "Profiilin tallentaminen epäonnistui.",
     "savedTitle": "Tallennettu",
     "savedDesc": "Profiili päivitetty onnistuneesti.",
-    "deleteAccount": "Poista tili"
+    "deleteAccount": "Poista tili",
+    "subtitleShort": "Muokkaa konsoli toimimaan omalla tavallasi.",
+    "valueOn": "Päällä",
+    "valueOff": "Pois",
+    "groups": {
+      "practice": "Vastaanottosi",
+      "app": "Sovellus",
+      "privacy": "Tietosuoja ja turvallisuus",
+      "help": "Ohje"
+    },
+    "messagingIntro": "Miten asiakkaat tavoittavat sinut ja mitä he voivat odottaa.",
+    "allowMessagingShort": "Salli viestit istuntojen välillä",
+    "allowMessagingDescShort": "Kriisiin viittaavan kielen hälytykset tavoittavat sinut aina. Tämä kytkin tallentuu heti.",
+    "yourNotifications": "Ilmoituksesi"
   },
   "therapistSidebar": {
     "groups": {
       "main": "Pää",
       "manage": "Hallinta",
       "today": "Tänään",
-      "insights": "Koosteet"
+      "insights": "Koosteet",
+      "yourPractice": "Vastaanottosi",
+      "clientWork": "Asiakkaat"
     },
     "items": {
       "dashboard": "Kojelauta",
@@ -1783,7 +2077,21 @@
     "bestValue": "Paras hinta-laatusuhde",
     "yourPlan": "Suunnitelmasi",
     "freeLimit": "Enintään 3 asiakasta",
-    "starterLimit": "Enintään 10 asiakasta"
+    "starterLimit": "Enintään 10 asiakasta",
+    "pilotUntil": "Maksuton osana Theralinkin pilottia {{date}} asti. Sinua ei veloiteta.",
+    "perMonth": "/kk",
+    "perYear": "/v",
+    "clientsUnlimited": "{{current}} asiakasta · ei rajaa",
+    "clientsOf": "{{current}}/{{limit}} asiakasta",
+    "nearLimitShort": "Olet lähellä asiakasrajaasi.",
+    "billingPeriod": "Laskutusjakso",
+    "annualSave": "Vuosi · säästä 30 %",
+    "comparePlans": "Vertaile paketteja",
+    "bestValueShort": "Paras vastine",
+    "current": "Nykyinen",
+    "chooseAria": "Valitse {{plan}}",
+    "choose": "Valitse",
+    "everyPlan": "Kaikkiin paketteihin sisältyy koko kojelauta, työkalut, edistymisen seuranta ja tekoälyavusteinen istuntoon valmistautuminen. Pro antaa myös liittyä palkalliseen moderaattoriohjelmaan."
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "Asiakasraja saavutettu",
@@ -1817,8 +2125,8 @@
       "afternoon": "Hyvää iltapäivää",
       "evening": "Hyvää iltaa"
     },
-    "demoBanner": "Tutustut palveluun muutaman esimerkkiasiakkaan avulla.",
-    "removeDemoClients": "Poista esimerkkiasiakkaat",
+    "demoBanner": "Sinulla on esimerkkiasiakas. Se on kuvitteellinen, eikä sille koskaan lähetetä sähköpostia.",
+    "removeDemoClients": "Poista esimerkkiasiakas",
     "removingDemoClients": "Poistetaan…",
     "requestWaiting_one": "{{count}} asiakaspyyntö odottaa vastaustasi",
     "requestWaiting_other": "{{count}} asiakaspyyntöä odottaa vastaustasi",
@@ -1884,7 +2192,33 @@
     "stressLabel": "Stressi",
     "unreadSr": "lukematta",
     "review": "Tarkistus",
-    "quickNoteShort": "Pikamuistiinpano"
+    "quickNoteShort": "Pikamuistiinpano",
+    "clientView": "Asiakkaan näkymä",
+    "quick.clients": "Asiakkaat",
+    "readBrief": "Lue yhteenveto",
+    "joinVideo": "Liity videoon",
+    "quick.messages": "Viestit",
+    "quick.book": "Varaa",
+    "todayWord": "Tämän päivän",
+    "sessionsWord": "istunnot",
+    "allSessions": "Kaikki istunnot",
+    "nextSessionLine": "Seuraava: {{when}}, {{name}}",
+    "bookSession": "Varaa istunto",
+    "videoCheckIns": "Video · {{count}} tilannekatsausta",
+    "joinOpensShort": "Liittyminen avautuu 10 minuuttia ennen alkua.",
+    "newRequests_one": "{{count}} uusi pyyntö odottaa sinua",
+    "newRequests_other": "{{count}} uutta pyyntöä odottaa sinua",
+    "bookAddClient": "Lisää asiakas",
+    "exampleTitle": "Harjoittele esimerkkiasiakkaalla",
+    "addExample": "Lisää esimerkkiasiakas",
+    "quick": {
+      "workspace": "Työtila"
+    },
+    "exampleHint": "Katso kutsuja, luetteloasi ja asiakassivua. Sähköpostia ei lähetetä.",
+    "nothingToday": "Tänään ei varauksia",
+    "bookFor": "Kenelle istunto on?",
+    "bookForBody": "Valitse asiakas ja sitten päivä ja aika.",
+    "bookNoClients": "Tarvitset luetteloosi asiakkaan ennen kuin voit varata istunnon."
   },
   "sessionSavingsCard": {
     "footer": "Tämän yhteenvedon lukeminen = <1>~{{minutes}} minuuttia säästetty</1> istuntosi alussa.",
@@ -2042,7 +2376,12 @@
       "errorDesc": "Istunnon valmistelun luominen epäonnistui."
     },
     "loadErrorTitle": "Kojelautaasi ei voitu ladata",
-    "loadErrorDesc": "Jokin meni pieleen asiakkaidesi latauksessa. Yritä uudelleen."
+    "loadErrorDesc": "Jokin meni pieleen asiakkaidesi latauksessa. Yritä uudelleen.",
+    "previewAsClient": {
+      "title": "Esikatsele asiakkaana",
+      "description": "Näe profiilisi juuri sellaisena kuin asiakkaat sen näkevät."
+    },
+    "detailsMissing": "Osaa asiakkaiden tiedoista ei voitu ladata, ja niihin voi kuulua turvallisuuslippuja. Älä tulkitse tätä sivua niin, että kaikki on kunnossa."
   },
   "welcome": {
     "meta": {
@@ -2119,6 +2458,24 @@
     "publicListing": {
       "title": "Ei vielä julkisesti listattu",
       "body": "Profiilisi (mukaan lukien otatko uusia asiakkaita) on tallennettu, mutta se ei näy Löydä terapeutti -sivulla ennen kuin hakemuksesi on hyväksytty."
+    },
+    "v2": {
+      "kicker": "Terapeuttihakemus",
+      "pendingTitle": "Tarkistamme tietojasi",
+      "pendingSub": "Yleensä 24 tunnin kuluessa. Lähetämme sinulle sähköpostia.",
+      "progressLabel": "Hakemuksen eteneminen",
+      "stepSent": "Hakemus lähetetty",
+      "stepChecking": "Pätevyytesi tarkistetaan",
+      "stepCheckingBody": "Toimilupasi ja asiakirjasi",
+      "stepUnlock": "Konsoli avautuu",
+      "stepUnlockBody": "Pääset suoraan sisään, kun seuraavan kerran kirjaudut",
+      "whileYouWait": "Odotellessasi",
+      "tryTitle": "Kokeile asiakkaana",
+      "tryBody": "Tee tilannekatsaus ja avaa Hetki, kuten asiakkaasi tekevät",
+      "profileTitle": "Profiilisi on tallennettu",
+      "profileBody": "Se näkyy Löydä terapeutti -haussa, kun sinut on hyväksytty",
+      "question": "Kysyttävää hakemuksestasi?",
+      "clientDashboard": "Siirry asiakkaan kojelautaan"
     }
   },
   "profilePage": {
@@ -2245,7 +2602,8 @@
     "awardsLabel": "Palkinnot",
     "publicationsLabel": "Julkaisut",
     "feeRangeLabel": "Hintahaarukka",
-    "memoryLinkTitle": "Mitä Thera muistaa"
+    "memoryLinkTitle": "Mitä Thera muistaa",
+    "memoryLinkDescription": "Katso ja hallinnoi asioita, jotka Thera muistaa sinusta."
   },
   "onboarding": {
     "meta": {
@@ -2399,7 +2757,14 @@
       "feePlaceholder": "esim. 60",
       "slidingScaleLabel": "Liukuva hinnoittelu saatavilla",
       "availabilityLabel": "Tyypillinen saatavuus *",
-      "acceptingClientsLabel": "Ottaa tällä hetkellä uusia asiakkaita"
+      "acceptingClientsLabel": "Ottaa tällä hetkellä uusia asiakkaita",
+      "lead": "Yhdistämällä terapeuttisi näkee, miten istuntojen välinen aika sujuu, ja voi lähettää sinulle harjoiteltavaa. Sinä valitset, mitä hän näkee.",
+      "chooseHow": "Miten haluaisit yhdistää?",
+      "inviteAfterSetup": "Mitään ei lähetetä vielä. Kun käyttöönotto on valmis, näytämme tarkalleen, mitä terapeuttisi voi nähdä, ja kutsu lähtee vain, jos hyväksyt.",
+      "skipNote": "Etkö ole valmis? Jätä tämä tyhjäksi ja jatka. Voit yhdistää myöhemmin kohdassa Oma terapeutti.",
+      "howIWorkLabel": "Millaista terapia kanssasi on",
+      "howIWorkHintRequired": "Miltä istunnot kanssasi tuntuvat ja mitä työstätte yhdessä.",
+      "howIWorkPlaceholder": "Esimerkiksi: puramme yhdessä toistuvia ajatuksia ja harjoittelemme yhtä pientä työkalua, jota voit käyttää istuntojen välillä."
     },
     "step4": {
       "educationLabel": "Koulutus",
@@ -2452,7 +2817,7 @@
       "welcomeMessagePlaceholder": "esim. Kiitos, että otit ensimmäisen askeleen. Yhteyden ottaminen ei ole helppoa. Olen iloinen, että olet täällä.",
       "firstSessionLabel": "Mitä odottaa ensimmäisessä istunnossa (pakollinen)",
       "firstSessionPlaceholder": "esim. Käytämme suurimman osan tunnista sen hahmottamiseen, mikä on tuonut sinut tänne, ja vastaan kaikkiin kysymyksiin siitä, miten työskentelen.",
-      "philosophyLabel": "Hoitofilosofia (pakollinen)",
+      "philosophyLabel": "Hoitofilosofia (valinnainen, voit lisätä sen myöhemmin)",
       "philosophyPlaceholder": "esim. Uskon, että terapia toimii parhaiten, kun se on yhteistyöhön perustuvaa, uteliasta ja juurtunut sekä kehoon että mieleen."
     },
     "step8": {
@@ -2496,7 +2861,16 @@
       "submitForReview": "Lähetä tarkistettavaksi"
     },
     "stages": {
-      "review": "Tarkistus"
+      "review": "Tarkistus",
+      "practice": "Vastaanottosi",
+      "about": "Sinusta",
+      "credentials": "Pätevyys",
+      "clients": "Työtapasi"
+    },
+    "progressSaved": "Edistymisesi on tallennettu",
+    "lifeExperience": {
+      "detailLabel": "Vähän lisää aiheesta ”{{label}}” (valinnainen)",
+      "detailPlaceholder": "Mitä tapahtuu ja milloin se yleensä näkyy"
     }
   },
   "signup": {
@@ -2643,7 +3017,8 @@
       "body": "Tiimimme tarkistaa pätevyytesi, yleensä minuuttien, enintään 24 tunnin kuluessa. Pidä silmällä sähköpostiasi. Ilmoitamme sinulle heti, kun päätös on tehty.",
       "body2": "Odottaessasi voit käyttää Theralinkia niin kuin asiakkaat sitä käyttävät. Kokeile tilannekatsausta, tutustu työkaluihin ja näe kokemus heidän näkökulmastaan.",
       "viewStatus": "Näytä hakemuksen tila",
-      "exploreWhileWait": "Tutustu Theralinkiin odottaessasi"
+      "exploreWhileWait": "Tutustu Theralinkiin odottaessasi",
+      "message": "Tervetuloa Theralinkiin."
     },
     "step1": {
       "title": "Luo tilisi",
@@ -2906,7 +3281,17 @@
     "suggestionReply": "Vastaa: {{name}}",
     "completedCount": "Suoritettu ({{count}})",
     "empty": "Ei tehtäviä vielä. Lisää yksi yllä tai napsauta ehdotusta.",
-    "removeTaskAria": "Poista tehtävä: {{text}}"
+    "removeTaskAria": "Poista tehtävä: {{text}}",
+    "suggestCheckOn": "Kysy kuulumisia: {{name}}",
+    "suggestReply": "Vastaa: {{name}}",
+    "reasonRisk": "Merkitty huomioitavaksi",
+    "reasonReply": "Lähetti sinulle viestin",
+    "headerSummary": "{{count}} tehtävää",
+    "headerSummarySuggested": "{{count}} tehtävää · {{suggested}} ehdotettu",
+    "addSuggestionAria": "Lisää tehtävä: {{text}}",
+    "toDo": "Tehtävät",
+    "emptyShort": "Ei tehtävää. Lisää tehtävä yllä.",
+    "doneTitle": "Valmiit · {{count}}"
   },
   "clientsTab": {
     "pendingInvitationsCount_one": "{{count}} kutsu odottaa vastausta",
@@ -2917,7 +3302,11 @@
     "inviteButton": "Kutsu asiakas",
     "needsAttentionTitle": "Vaatii huomiota",
     "needsAttentionCount_one": "{{count}} asiakas, jolla on tarkistettava turvallisuussignaali",
-    "needsAttentionCount_other": "{{count}} asiakasta, joilla on tarkistettava turvallisuussignaali"
+    "needsAttentionCount_other": "{{count}} asiakasta, joilla on tarkistettava turvallisuussignaali",
+    "noClientsYet": "Ei vielä asiakkaita",
+    "headerSummaryAttention": "{{count}} aktiivista · {{attention}} vaatii huomiota",
+    "headerSummary": "{{count}} aktiivista",
+    "addShort": "Lisää"
   },
   "sessionCharges": {
     "heading": "Istuntomaksut",
@@ -2939,7 +3328,12 @@
     "markPaid": "Merkitse maksetuksi",
     "markUnpaid": "Merkitse maksamattomaksi",
     "fetchError": "Maksuja ei voitu ladata. Yritä uudelleen.",
-    "updateError": "Maksua ei voitu päivittää. Yritä uudelleen."
+    "updateError": "Maksua ei voitu päivittää. Yritä uudelleen.",
+    "refundConfirm": "Hyvitetäänkö tämä maksu kokonaan asiakkaallesi? Tätä ei voi kumota.",
+    "refundError": "Tätä maksua ei voitu hyvittää.",
+    "refunded": "Hyvitetty kokonaan",
+    "lateCancel": "Myöhäinen peruutus: maksu pidetään",
+    "issueRefund": "Tee täysi hyvitys"
   },
   "clientDetailPanel": {
     "backAria": "Takaisin",
@@ -2965,52 +3359,205 @@
     "statusDone": "Valmis",
     "tabs": {
       "all": "Kaikki",
-      "homework": "Kotitehtävät"
+      "homework": "Kotitehtävät",
+      "sessions": "Istunnot",
+      "session": "Istuntomuistiinpanot",
+      "quick": "Pikamuistiinpanot",
+      "notes": "Muistiinpanot",
+      "practices": "Harjoitukset"
     },
     "unknownClient": "Asiakas",
     "kinds": {
-      "quick": "Pikamuistiinpano"
+      "quick": "Pikamuistiinpano",
+      "session": "Istuntomuistiinpano",
+      "sessionNotes": "Istuntomuistiinpanot",
+      "practice": "Harjoitus"
     },
     "retry": "Yritä uudelleen",
     "title": "Tallennetut",
     "groupWeek": "Tämä viikko",
     "detail": {
-      "type": "Tyyppi"
-    }
+      "type": "Tyyppi",
+      "completed": "Valmis",
+      "link": "Linkki",
+      "sessionType": "Istunnon tyyppi",
+      "sessionDate": "Istunnon päivämäärä",
+      "due": "Määräaika",
+      "clientNotes": "Asiakkaan pohdinta"
+    },
+    "groupEarlier": "Aiemmat",
+    "filterLabel": "Näytä",
+    "subtitle": "Kaikki tallentamasi: pikamuistiinpanot, istuntomuistiinpanot ja lähettämäsi kotitehtävät.",
+    "searchPlaceholder": "Hae asiakkaalla tai tekstillä",
+    "loadError": "Tallennettuja kohteita ei voitu ladata.",
+    "empty": "Ei vielä mitään tallennettua. Tallentamasi muistiinpanot ja kotitehtävät näkyvät täällä.",
+    "noResults": "Hakuasi vastaavaa ei löytynyt.",
+    "openClient": "Avaa työtilassa",
+    "statusCompleted": "Valmis",
+    "statusOpen": "Ei vielä tehty",
+    "headerSummary": "{{notes}} muistiinpanoa · {{practices}} harjoitusta lähetetty",
+    "practiceSent": "harjoitus lähetetty",
+    "emptyShort": "Ei vielä mitään tallennettua. Lähettämäsi muistiinpanot ja harjoitukset näkyvät täällä.",
+    "copied": "Kopioitu",
+    "noText": "Tähän kohteeseen ei tallennettu kirjoitettua tekstiä.",
+    "copy": "Kopioi teksti"
   },
   "therapistRow": {
-    "notTaking": "Ei ota uusia asiakkaita"
+    "notTaking": "Ei ota uusia asiakkaita",
+    "years_one": "{{count}} vuosi",
+    "years_other": "{{count}} vuotta",
+    "therapist": "Terapeutti",
+    "video": "Video",
+    "inPerson": "Kasvokkain",
+    "both": "Video tai kasvokkain"
   },
   "practiceSuggestions": {
     "done": "Valmis",
     "moment": "Hetki",
     "exercise": "Harjoitus",
-    "notNow": "Ei nyt"
+    "notNow": "Ei nyt",
+    "title": "Jotain istuntojen väliin?",
+    "body": "Valittu sen mukaan, mitä juuri kirjoitit. Mitään ei lähetetä ennen kuin valitset.",
+    "instructions": "Kokeile tätä ennen seuraavaa istuntoamme. Muutama minuutti riittää.",
+    "sentToast": "Lähetetty: {{name}}",
+    "yourClient": "asiakkaasi",
+    "failed": "Lähettäminen epäonnistui. Yritä uudelleen.",
+    "fits": "sopii: \"{{words}}\"",
+    "sentLabel": "Lähetetty: {{title}}",
+    "sendLabel": "Lähetä {{title}}",
+    "sent": "Lähetetty",
+    "send": "Lähetä"
   },
   "matching": {
     "back": "Takaisin",
     "again": "Aloita alusta",
-    "skip": "Ohita"
+    "skip": "Ohita",
+    "therapist": "Terapeutti",
+    "foldedHint": "Kolme nopeaa kysymystä sopivan löytämiseksi.",
+    "concern": "Mihin haluaisit tukea?",
+    "style": "Millaista lähestymistapaa toivoisit?",
+    "language": "Mitä kieltä toivoisit?",
+    "title": "Auta minua valitsemaan",
+    "stepOf": "Kysymys {{current}}/{{total}}",
+    "see": "Näytä mahdolliset sopivat",
+    "next": "Seuraava",
+    "note": "Perustuu vain julkiseen profiiliin. Ei ole kliininen suositus.",
+    "view": "Näytä",
+    "none": "Ei vielä läheisiä osumia. Selaa kaikkia alta."
   },
   "sharedEntries": {
     "filterAll": "Kaikki",
     "typeCheckin": "Tilannekatsaus",
     "typeMoment": "Hetki",
-    "filterCheckins": "Tilannekatsaukset"
+    "filterCheckins": "Tilannekatsaukset",
+    "filterAria": "Näytä",
+    "typePractice": "Harjoitus",
+    "filterPractices": "Harjoitukset",
+    "title": "Sinulle jaetut",
+    "subtitle": "Mitä {{name}} päätti jakaa. Uusimmat ensin.",
+    "error": "Jaettuja tietoja ei voitu ladata. Yritä myöhemmin uudelleen.",
+    "empty": "{{name}} ei ole vielä jakanut mitään. Uudet tilannekatsaukset, kirjoitukset ja harjoitukset näkyvät täällä, kun ne on jaettu.",
+    "filterAllCount": "Kaikki · {{count}}",
+    "filterWriting": "Kirjoitukset",
+    "typeCapture": "Kirjoitukset",
+    "noneOfType": "Tällaisia ei vielä ole.",
+    "showOlder": "Näytä vanhemmat",
+    "beforeConnecting": "Ennen yhdistämistä",
+    "checkinNoWords": "Tilannekatsaus ilman muistiinpanoa.",
+    "feelingWords": "Tunnesanat",
+    "thisPerson": "Tämä henkilö",
+    "new": "Uusi"
   },
   "assignmentReview": {
     "due": "Määräaika {{date}}",
     "types": {
-      "moment": "Hetki"
-    }
+      "moment": "Hetki",
+      "custom": "Harjoitus",
+      "library_guide": "Kirjaston opas",
+      "track": "Ohjelma",
+      "module": "Ohjelman osio",
+      "assessment": "Kysely",
+      "skill": "Taito",
+      "journal_prompt": "Kirjoitustehtävä",
+      "external_link": "Linkki"
+    },
+    "meta": "{{kind}} · Lähetetty {{sent}}",
+    "yourNote": "Viestisi, vastaanottaja: {{name}}",
+    "noNote": "Et lisännyt viestiä.",
+    "readGuide": "Lue opas",
+    "openLink": "Avaa linkki",
+    "whereTheyAre": "Missä vaiheessa {{name}} on",
+    "notDoneYet": "Näet tässä, mitä {{name}} kirjoitti, kun tehtävä on tehty."
   },
   "sharedEntryDetail": {
     "helpedAnswer": {
       "yes": "Kyllä, auttoi",
-      "no": "Ei oikeastaan"
-    }
+      "no": "Ei oikeastaan",
+      "somewhat": "Jonkin verran"
+    },
+    "checkinTitle": "Tilannekatsaus: {{name}}",
+    "writingTitle": "Kirjoittaja: {{name}}",
+    "beforeConnecting": "Ajalta ennen yhdistämistänne. {{name}} päätti jakaa sen.",
+    "error": "Tätä ei voitu avata. Yritä myöhemmin uudelleen.",
+    "missing": "{{name}} ei enää jaa tätä.",
+    "conversation": "Keskustelu",
+    "inTheirWords": "Hänen omin sanoin",
+    "carrying": "Mitä hän kantaa mukanaan",
+    "body": "Missä se tuntui",
+    "plan": "Hänen tekemänsä suunnitelma",
+    "helped": "Auttoiko se?",
+    "noWriting": "Tehty ilman kirjoittamista.",
+    "afterwards": "Jälkeenpäin"
   },
   "therapistInsightsHub": {
-    "title": "Koosteet"
+    "title": "Koosteet",
+    "subtitle": "Viimeiset 2 viikkoa sen perusteella, mitä asiakkaasi jakavat",
+    "tabsAria": "Havaintojen osiot",
+    "patterns": "Kaavat",
+    "numbers": "Luvut"
+  },
+  "sessionBrief": {
+    "patterns": "Kaavat",
+    "inTheirWords": "Hänen omin sanoin",
+    "overview": "Pikakatsaus",
+    "theirWeekDays": "Hänen viikkonsa päivä päivältä",
+    "triggers": "Laukaisijat",
+    "helping": "Mikä auttaa",
+    "progress": "Edistyminen edellisen istunnon jälkeen",
+    "discuss": "Puheeksi otettavaa",
+    "quietDay": "Mitään ei jaettu",
+    "dayFelt": "Hänen valitsemansa tunteet",
+    "safetyTitle": "Turvallisuus ensin",
+    "noSafety": "Ei avoimia turvallisuuslippuja tai hälytyksiä.",
+    "goingOn": "Mitä hän käy läpi",
+    "mayNotSay": "Hän ei ehkä ota puheeksi",
+    "wantToTalk": "Hän haluaa puhua näistä",
+    "fromThem": "Häneltä",
+    "fromYou": "Sinulta",
+    "startWith": "Tämän istunnon painopiste",
+    "youCouldAsk": "Voisit kysyä",
+    "earlierNotes": "Aiemmista muistiinpanoistasi",
+    "thingsToPickUp_one": "{{count}} asia, johon palata",
+    "thingsToPickUp_other": "{{count}} asiaa, joihin palata",
+    "planGoals": "Suunnitelma ja tavoitteet",
+    "lines_one": "{{count}} rivi",
+    "lines_other": "{{count}} riviä",
+    "basedOn": "Perustana",
+    "footer": "Kirjoitettu tekoälyn avulla vain siitä, mitä asiakkaasi jakoi ja mitä itse kirjasit. Ei koskaan arvioita eikä diagnoosia."
+  },
+  "replyDraft": {
+    "title": "Ehdotettu vastaus",
+    "kicker": "Ehdotettu vastaus · muokkaa ennen lähettämistä",
+    "loading": "Vastausta luonnostellaan…",
+    "use": "Käytä tätä",
+    "shorter": "Lyhyempi",
+    "shortening": "Lyhennetään…",
+    "dismiss": "Hylkää",
+    "crisis": "Tämä viesti saattaa vaatia turvallisuustoimiasi (lähettäjä: {{name}}). Tähän ei ehdoteta vastausta."
+  },
+  "sharingPending": {
+    "title": "Tämä asiakas ei ole vielä valinnut, mitä jakaa",
+    "body": "Theralink kysyy häneltä, kun hän avaa sovelluksen, eikä täällä näy mitään ennen kuin hän vastaa. Jakaminen on hänen valintansa, joten siitä voi olla hyvä keskustella yhdessä.",
+    "briefBody": "Tässä yhteenvedossa voidaan käyttää vain omia muistiinpanojasi, kunnes hän vastaa kysymykseen sovelluksessa. Jakaminen on hänen valintansa, joten siitä voi olla hyvä keskustella yhdessä."
   }
 }

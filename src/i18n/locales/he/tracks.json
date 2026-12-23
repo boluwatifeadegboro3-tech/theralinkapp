@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "מסלולים מודרכים",
+    "title": "התוכנית שלי",
     "backToDashboard": "לוח הבקרה"
   },
   "libraryPage": {
@@ -37,7 +37,9 @@
       "identity-and-meaning": "זהות ומשמעות",
       "parenting": "הורות",
       "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating"
+      "body-image-and-eating": "Body image and eating",
+      "neurodivergence": "נוירו-מגוון",
+      "addiction-and-recovery": "התמכרות והחלמה"
     },
     "themes": {
       "more": "עוד"
@@ -45,7 +47,27 @@
     "commonQuestions": "שאלות נפוצות",
     "start": "התחלה",
     "startHere": "התחילו כאן",
-    "saved": "נשמרו"
+    "saved": "נשמרו",
+    "tryAgain": "נסו שוב",
+    "pickedTitle": "נבחר בשבילכם",
+    "pickedChose": "בחרתם {{label}}",
+    "pickedSignup": "מההרשמה שלכם",
+    "pickedMoments": "מה-Moments שלכם",
+    "pickedReads": "קריאה שנבחרה בשבילכם",
+    "pickedWrote": "כתבתם השבוע על {{label}}",
+    "save": "שמירה",
+    "minRead": "{{count}} דק' קריאה",
+    "inShort": "בקצרה",
+    "lastReviewed": "נבדק לאחרונה",
+    "tryThisNow": "לנסות את זה עכשיו",
+    "couldNotLoad": "לא ניתן היה לטעון את הקריאה הזו. בדקו את החיבור ונסו שוב.",
+    "relatedReads": "קריאה קשורה",
+    "subtitlePlain": "קריאה קצרה וקורסים.",
+    "firstWeekKicker": "7 ימים · לא חובה",
+    "weekCourseTitle": "שבוע לצאת מהתקיעות",
+    "weekCourseDescription": "שאלה אחת וצעד מעשי אחד בכל יום, במשך שבעה ימים. בקצב שלכם.",
+    "searching": "מחפשים…",
+    "startHereReads": "קריאה להתחלה"
   },
   "list": {
     "recommended": "מומלץ עבורכם",
@@ -54,7 +76,31 @@
     "modules": "{{count}} יחידות",
     "estimatedTime": "{{minutes}} דק'",
     "bug": "דיווח על בעיה",
-    "organisation": "ארגון"
+    "organisation": "ארגון",
+    "privacySafety": "פרטיות ובטיחות",
+    "helpGroup": "עזרה",
+    "therapist": "מטפל/ת",
+    "help": "עזרה ותמיכה",
+    "dark": "כהה",
+    "system": "אוטומטי",
+    "light": "בהיר",
+    "large": "גדול",
+    "small": "קטן",
+    "normal": "רגיל",
+    "appearance": "מראה וגודל טקסט",
+    "tone": "איך Thera מדברת",
+    "suggestions": "הצעות מותאמות אישית",
+    "privacy": "פרטיות ונתונים",
+    "location": "מיקום ואזור זמן",
+    "delete": "מחיקת החשבון",
+    "subtitle": "התאימו את Theralink לדרך שלכם.",
+    "yourApp": "האפליקציה שלכם",
+    "appearanceShort": "מראה",
+    "textSize": "גודל טקסט",
+    "yourCare": "הטיפול שלכם",
+    "therapistValue": "חיבור או הזמנה",
+    "organisationValue": "הצטרפות עם קוד",
+    "feedback": "שליחת משוב"
   },
   "module": {
     "complete": "סיום היחידה",
@@ -148,7 +194,10 @@
     "breatheIn": "שאפו...",
     "hold": "החזיקו...",
     "breatheOut": "נשפו...",
-    "noPressure": "בלי לחץ. אפשר לסגור בכל עת."
+    "noPressure": "בלי לחץ. אפשר לסגור בכל עת.",
+    "finish": "סיום",
+    "stepOf": "שלב {{current}} מתוך {{total}}",
+    "nextStep": "השלב הבא"
   },
   "lessonCard": {
     "audioIssueTitle": "בעיה בהשמעת השמע",
@@ -161,7 +210,8 @@
     "ariaPlayAudio": "השמעת השמע של השיעור הזה",
     "exerciseLabel": "תרגיל",
     "purposeLabel": "מטרה: {{purpose}}",
-    "instructionsLabel": "הוראות"
+    "instructionsLabel": "הוראות",
+    "optionalPractice": "תרגול לבחירה"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -189,7 +239,8 @@
     "listen": "האזנה",
     "ttsWhyThisHappens": "למה זה קורה.",
     "ttsWhatToDo": "מה לעשות.",
-    "ttsLowEnergyPrefix": "אם היום מרגיש כבד, גם זה נחשב: {{option}}"
+    "ttsLowEnergyPrefix": "אם היום מרגיש כבד, גם זה נחשב: {{option}}",
+    "references": "מקורות וקריאה נוספת"
   },
   "moduleFeedback": {
     "question": "האם זה עזר היום?",
@@ -204,7 +255,9 @@
     "trackLessonProgress": "{{trackName}} · שיעור {{current}} מתוך {{total}}",
     "practiceWithGuidance": "תרגול מודרך (2 דק')",
     "completed": "הושלם",
-    "markAsComplete": "סימון כהושלם"
+    "markAsComplete": "סימון כהושלם",
+    "completeAndContinue": "סיום היחידה והמשך",
+    "finishLessonsFirst": "קראו את כל השיעורים כדי לסיים את היחידה הזו."
   },
   "outcomeStatement": {
     "position": {
@@ -247,7 +300,8 @@
       "thursday": "יום חמישי",
       "friday": "יום שישי",
       "saturday": "שבת"
-    }
+    },
+    "spotsAvailable_two": "{{count}} מקומות פנויים"
   },
   "trackFinder": {
     "heading": "ספרו לנו מה אתם עוברים עכשיו",

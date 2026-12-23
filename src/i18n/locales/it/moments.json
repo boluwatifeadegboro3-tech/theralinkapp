@@ -718,7 +718,8 @@
     "alsoPlaceholder": "Qualcos'altro…",
     "ratherAnother": "Preferisci iniziare da un'altra?",
     "writeItOut": "Scrivilo invece",
-    "offloadStepName": "Cosa si fa sentire di più in questo momento?"
+    "offloadStepName": "Cosa si fa sentire di più in questo momento?",
+    "notSaved": "Non siamo riusciti a salvare, ma puoi continuare."
   },
   "spiralling": {
     "heading": "Rallentiamolo insieme",
@@ -947,7 +948,8 @@
     "continue": "Continua",
     "youDid": "Hai fatto:",
     "ratherTalk": "Preferisci parlarne?",
-    "paused2": "In pausa"
+    "paused2": "In pausa",
+    "whoSees": "Se hai un terapeuta, lo vede solo se hai scelto di condividere ciò che scrivi."
   },
   "racing_heart": {
     "headingPlain": "Il cuore ti batte forte.",

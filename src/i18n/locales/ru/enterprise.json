@@ -111,7 +111,9 @@
     "whoRecommendation": "ВОЗ рекомендует вмешательство, если показатели благополучия падают ниже 50%.",
     "weeklyActivitySummary": "Сводка активности за неделю",
     "checkInsThisWeek": "Отметок на этой неделе",
-    "modulesCompleted": "Завершённых модулей"
+    "modulesCompleted": "Завершённых модулей",
+    "currentlyMembers_few": "Сейчас: {{count}} участника",
+    "currentlyMembers_many": "Сейчас: {{count}} участников"
   },
   "orgBilling": {
     "errorTitle": "Ошибка",
@@ -230,7 +232,9 @@
     "optionsFor": "Действия: {{name}}",
     "search": "Поиск по имени",
     "unnamed": "Имя пока не указано",
-    "noMatch": "Никого с таким именем не найдено."
+    "noMatch": "Никого с таким именем не найдено.",
+    "peopleCount_few": "{{count}} человека",
+    "peopleCount_many": "{{count}} человек"
   },
   "enterprisePage": {
     "enterpriseShort": "Корпоративный",
@@ -527,7 +531,9 @@
     "notInTeam": "Пока без команды · {{count}}",
     "addToTeam": "Добавить людей в команду",
     "tapName": "Нажмите на имя, чтобы выбрать команду.",
-    "privacyLine": "Аналитика по команде показывается, только если в ней не менее {{count}} человек."
+    "privacyLine": "Аналитика по команде показывается, только если в ней не менее {{count}} человек.",
+    "peopleCount_few": "{{count}} человека",
+    "peopleCount_many": "{{count}} человек"
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "Пока недостаточно участников для аналитики команды",

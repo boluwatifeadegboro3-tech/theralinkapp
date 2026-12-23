@@ -420,7 +420,33 @@
     "fromNameHeading": "{{name}}さんから",
     "markDone": "完了にする",
     "bookASession": "セッションを予約",
-    "noSessionBooked": "予約されたセッションはありません"
+    "noSessionBooked": "予約されたセッションはありません",
+    "paidRequestSentTitle": "支払いが完了しました。リクエストを送信しています",
+    "paidRequestSentShort": "返事があると通知が届きます。辞退された場合は、すぐに返金されます。",
+    "paidRequestRefundedTitle": "その時間はたった今埋まってしまいました",
+    "paidRequestRefundedDesc": "全額返金しました。別の時間を選んでください。",
+    "requestRefunded": "全額返金しました。",
+    "cancelRefunded": "お支払いは全額返金されます。",
+    "cancelFeeKept": "セッションまで24時間を切っていたため、料金は返金されません。セラピストにメッセージを送ることはできます。",
+    "alreadyPaidSentTitle": "この時間の支払いはすでに済んでいます",
+    "alreadyPaidSentDesc": "{{name}}さんにリクエストを送りました。辞退された場合は、すぐに返金されます。",
+    "requestsAndHistory": "リクエストと履歴",
+    "noSessionFreeIntro": "{{name}}さんとの最初のセッションは、無料の初回相談です。",
+    "freeIntroBanner": "{{name}}さんとの最初のセッションは、無料の初回相談です。",
+    "noSessionBookedHint": "都合のよい時間を{{name}}さんに相談してください。",
+    "requestASession": "セッションをリクエスト",
+    "pastSessionsCount": "過去のセッション（{{count}}）",
+    "feeNotice": "{{name}}さんとのセッションは{{fee}}です。リクエストを送るときにカードで支払い、料金は{{name}}さんに直接支払われます。",
+    "feeApproxShort": "約{{approx}}",
+    "ratesCredit": "為替レート提供：ExchangeRate-API",
+    "nothingFromName": "今のところ{{name}}さんからは何もありません。",
+    "doneCount": "完了（{{count}}）",
+    "freeIntroNote": "{{name}}さんとの最初のセッションは無料の初回相談です。お支払いはありません。",
+    "payFirst": "今お支払いいただくと、{{name}}さんにリクエストが届きます。",
+    "payApprox": "ご利用の通貨で約{{approx}}です。通貨の換算はお使いの銀行が行うため、{{name}}さんは料金を全額受け取ります。",
+    "refundIfDeclined": "{{name}}さんが辞退した場合は、すぐに返金されます。予約済みのセッションが{{name}}さんによってキャンセルされた場合、またはあなたが24時間以上前にキャンセルした場合も返金されます。",
+    "sendFreeIntro": "無料の初回相談をリクエスト",
+    "payAndSend": "{{fee}}を支払ってリクエストを送る"
   },
   "time": {
     "today": "Today",
@@ -824,7 +850,7 @@
       "cta": "応募を始める",
       "perMonth": "/月",
       "gbp": "価格はGBP表示です。いつでも解約できます。",
-      "clientsFree": "クライアントは、参加、チェックイン、あなたの練習への取り組み、あなたへのメッセージに料金を払うことはありません。セッション料金はあなたが設定できます。"
+      "clientsFree": "クライアントは、あなたとつながること、チェックイン、課題への取り組み、メッセージの送信に料金を払うことはありません。セッション料金はあなたが決めます。"
     }
   },
   "lensToggle": {
@@ -834,7 +860,8 @@
   },
   "privacyNote": {
     "short": "あなただけの非公開情報です。",
-    "full": "Theralinkはあなただけの非公開情報です。"
+    "full": "Theralinkはあなただけの非公開情報です。",
+    "withTherapist": "セラピストに見えるのは、プライバシー設定であなたが共有したものだけです。"
   },
   "onboarding": {
     "lifeExperience": {
@@ -849,7 +876,11 @@
     "title": "404",
     "message": "おっと！ページが見つかりません",
     "returnHome": "ホームに戻る",
-    "linkHelp": "危機サポートを受ける"
+    "linkHelp": "危機サポートを受ける",
+    "linkReset": "60秒で落ち着く",
+    "linkGuides": "短いガイドを読む",
+    "heading": "このページはありません",
+    "body": "リンクが古いか、入力が間違っている可能性があります。保存した内容は失われていません。"
   },
   "notificationsPage": {
     "pageTitle": "通知 · Theralink",
@@ -1189,7 +1220,24 @@
   "back": "戻る",
   "free": {
     "back": "戻る",
-    "yourPlan": "あなたのプラン"
+    "yourPlan": "あなたのプラン",
+    "shareText": "Theralinkは心の健康のケアを助けてくれます。無料です。",
+    "copied": "リンクをコピーしました",
+    "theraDaily": "Thera：返信は1日100件まで",
+    "moments": "すべてのモーメントとツールキット",
+    "checkins": "毎日のチェックインと進捗",
+    "library": "ライブラリとコース",
+    "therapist": "担当のセラピストとのつながり",
+    "title": "Theralinkは無料です",
+    "subtitle": "以下はすべて無料で使えます。",
+    "planDetails": "プランの詳細",
+    "included": "含まれるもの",
+    "shareTitle": "Theralinkを共有",
+    "shareBody": "役立ちそうな人はいますか？リンクを送ってみましょう。",
+    "shareButton": "自分のリンクを共有",
+    "plusNote": "Theraともっと話したいですか？Thera Plusは任意で、月額£4.99で返信が1日最大1,000件になります。",
+    "plusLink": "Thera Plusを見る",
+    "sessions": "セラピストとのセッション料金は、そのセラピストの予約ページで支払います。"
   },
   "therapistSessionCard": {
     "cancelTitle": "このセッションをキャンセルしますか？",

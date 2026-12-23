@@ -181,7 +181,9 @@
     "dayPlural": "Щотижня, {{day}}",
     "nextSession": "Наступна сесія: {{when}}",
     "people_one": "{{count}} людина",
-    "people_other": "{{count}} людей"
+    "people_other": "{{count}} людей",
+    "people_few": "{{count}} людини",
+    "people_many": "{{count}} людей"
   },
   "circleCard": {
     "full": "Заповнено",

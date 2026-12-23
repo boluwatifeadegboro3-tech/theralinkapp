@@ -120,7 +120,15 @@
     "lastCheckInAgo": "Đã điểm danh {{time}}",
     "moreActionsAria": "Thêm thao tác",
     "clearSearchAria": "Xóa tìm kiếm",
-    "filterNeedsAttention": "Cần chú ý"
+    "filterNeedsAttention": "Cần chú ý",
+    "needsAttention": "cần chú ý",
+    "activeAgoLine": "Hoạt động {{time}}",
+    "connectedOn": "Đã kết nối {{date}}",
+    "connected": "Đã kết nối",
+    "activeAgo": "hoạt động {{time}}",
+    "openClientAria": "Mở {{name}}",
+    "openWorkspace": "Mở không gian làm việc",
+    "filterQuiet": "Im lặng"
   },
   "clientDetail": {
     "openWorkspace": "Không gian làm việc",
@@ -246,7 +254,9 @@
       "copingNotYet": "Chưa viết",
       "openWorkspace": "Mở toàn bộ không gian làm việc",
       "workspaceHint": "Mẫu tiếp nhận, ghi chú, check-in và thanh toán nằm trong không gian làm việc."
-    }
+    },
+    "flagsMissing": "Không tải được cảnh báo an toàn. Đừng hiểu là mọi thứ đều ổn.",
+    "detailsMissing": "Một số thông tin của khách hàng này chưa tải được, có thể gồm cả cảnh báo an toàn. Đừng hiểu trang này là mọi thứ đều ổn."
   },
   "invite": {
     "title": "Mời khách hàng",
@@ -321,7 +331,31 @@
     "creating": "Đang tạo…",
     "previewDue": "Hạn {{date}}",
     "edit": "Sửa",
-    "send": "Gửi"
+    "send": "Gửi",
+    "shareTitleNone": "Chia sẻ điều gì đó",
+    "shareTitleNamed": "Chia sẻ với {{names}}",
+    "shareDescription": "Một bài tập, bài đọc, liên kết hoặc bất cứ điều gì bằng lời của bạn. Họ được thông báo ngay và được nhắc trước hạn.",
+    "reviewIntroNamed": "Đây là những gì {{names}} sẽ thấy. Không gì được gửi cho đến khi bạn nhấn Gửi.",
+    "previewFrom": "Từ chuyên gia trị liệu của bạn",
+    "previewRead": "Bài đọc · {{minutes}} phút",
+    "openToCheck": "Mở để xem chính xác họ sẽ làm gì",
+    "previewRecipients": "Gửi đến",
+    "whoGetsIt": "Ai sẽ nhận",
+    "typeTool": "Bài tập trong Bộ công cụ",
+    "typeMoment": "Khoảnh khắc Ngay lúc này",
+    "typeAssessment": "Bảng câu hỏi đánh giá",
+    "typeLibraryGuide": "Bài đọc trong Thư viện",
+    "typeExternalLink": "Liên kết bên ngoài (video, bài viết, podcast)",
+    "chooseTool": "Chọn một bài tập",
+    "chooseItemPlaceholder": "Chọn một mục",
+    "chooseItem": "Chọn nội dung muốn giao",
+    "linkLabel": "Liên kết web",
+    "linkOptionalLabel": "Thêm liên kết web (không bắt buộc)",
+    "linkInvalid": "Nhập địa chỉ web đầy đủ, như https://example.com",
+    "dueReminderHint": "Nếu có hạn, khách hàng của bạn nhận một lời nhắc vào ngày hôm trước.",
+    "preview": "Xem trước",
+    "sentToNames": "Đã gửi đến {{names}}",
+    "sentWhere": "Nó hiện trong Kế hoạch chăm sóc của họ."
   },
   "sessionNotes": {
     "title": "Ghi chú buổi trị liệu",
@@ -394,7 +428,34 @@
     "noteCount_other": "{{count}} ghi chú",
     "itemsCount_one": "Đã thêm {{count}}",
     "itemsCount_other": "Đã thêm {{count}}",
-    "todayLead": "Hôm nay:"
+    "todayLead": "Hôm nay:",
+    "soap": {
+      "s": "Họ đã nói gì",
+      "sHint": "Lời của họ, tuần vừa qua cảm giác ra sao…",
+      "o": "Bạn nhận thấy gì",
+      "oHint": "Biểu hiện, cảm xúc, mức độ tham gia…",
+      "a": "Đánh giá của bạn",
+      "aHint": "Tiến bộ, rủi ro, khái quát trường hợp…",
+      "p": "Kế hoạch",
+      "pHint": "Bước tiếp theo, can thiệp…",
+      "aShort": "Đánh giá"
+    },
+    "todayTail": "ghi chú",
+    "drafting": "Đang soạn…",
+    "redraft": "Soạn lại bằng AI",
+    "draftWithAi": "Soạn bằng AI",
+    "draftHint": "Soạn từ check-in và mục tiêu của họ. Sửa trước khi lưu.",
+    "dateShort": "Ngày",
+    "freeText": "Văn bản tự do",
+    "themesShort": "Chủ đề",
+    "addShort": "+ Thêm",
+    "practiceFor": "Bài thực hành cho {{name}}",
+    "removeItemAria": "Xóa {{item}}",
+    "focusNextTime": "Trọng tâm lần tới",
+    "saveNote": "Lưu ghi chú",
+    "pastLead": "Trước đây:",
+    "pastTail": "ghi chú",
+    "practiceHeading": "Bài thực hành cho khách hàng"
   },
   "sessionPrep": {
     "title": "Chuẩn bị buổi trị liệu bằng AI",
@@ -434,7 +495,10 @@
       "generalSummary": "Tóm tắt chung"
     },
     "kicker": "Tóm lược AI · 7 ngày qua",
-    "descriptionShort": "Đọc nhanh trước khi gặp."
+    "descriptionShort": "Đọc nhanh trước khi gặp.",
+    "titleBeforeSession": "Trước buổi trị liệu",
+    "generateBtnPrepare": "Chuẩn bị bản tóm lược",
+    "sourceNote": "Do AI viết từ những gì khách hàng chia sẻ và những gì bạn ghi lại. Nó không bao giờ chẩn đoán; hãy đối chiếu với ghi chú của chính bạn."
   },
   "insights": {
     "title": "Thông tin chi tiết về khách hàng",
@@ -488,7 +552,11 @@
       "activity": "Hoạt động",
       "nextSession": "Buổi tiếp theo",
       "sharedShort": "Đã chia sẻ",
-      "notesShort": "Ghi chú"
+      "notesShort": "Ghi chú",
+      "nextShort": "Tiếp",
+      "planShort": "Kế hoạch",
+      "payments": "Thanh toán",
+      "payShort": "Trả phí"
     },
     "goals": {
       "title": "Mục tiêu điều trị",
@@ -508,7 +576,10 @@
       "description": "Ghi chú riêng tư về các mẫu hình, hành vi và quan sát tiến trình. Không chia sẻ với khách hàng.",
       "placeholder": "Ghi lại các quan sát lâm sàng riêng tư của bạn tại đây...",
       "save": "Lưu quan sát",
-      "saved": "Đã lưu quan sát."
+      "saved": "Đã lưu quan sát.",
+      "titlePrivate": "Ghi chú riêng",
+      "descriptionShort": "Chỉ bạn thấy các ghi chú này.",
+      "saveShort": "Lưu ghi chú"
     },
     "sessions": {
       "title": "Các buổi trị liệu cho {{name}}",
@@ -550,7 +621,9 @@
     "flagConcern": "Gắn cờ mối lo ngại",
     "sections": {
       "copingPlanHint": "Cho những thời điểm khó khăn hơn",
-      "copingPlan": "Kế hoạch ứng phó"
+      "copingPlan": "Kế hoạch ứng phó",
+      "youShared": "Bạn đã chia sẻ",
+      "paymentsFrom": "Thanh toán từ {{name}}"
     },
     "message": "Nhắn tin",
     "newCount": "{{count}} mới",
@@ -561,7 +634,17 @@
     },
     "bookAnother": "Đặt thêm buổi",
     "joinNow": "Vào video",
-    "book": "Đặt lịch"
+    "book": "Đặt lịch",
+    "shareSomething": "Chia sẻ điều gì đó",
+    "nextSessionLine": "Buổi tiếp theo {{when}}",
+    "thisPerson": "người này",
+    "breadcrumbAria": "Đường dẫn điều hướng",
+    "privateLine": "Riêng tư của bạn",
+    "suggestResource": "Gợi ý tài liệu",
+    "sinceLine": "Từ {{month}}",
+    "noSessionLine": "Chưa đặt buổi nào",
+    "share": "Chia sẻ",
+    "sectionsAria": "Các mục trong không gian làm việc"
   },
   "availability": {
     "title": "Lịch rảnh hằng tuần",
@@ -718,7 +801,8 @@
     "acceptErrorAlreadyHandled": "Đề xuất này đã được phản hồi.",
     "acceptErrorExpired": "Đề xuất này đã hết hạn. Hãy nhờ nhà trị liệu của bạn gửi thời gian mới.",
     "acceptErrorNotFound": "Đề xuất này không còn tồn tại.",
-    "alreadyHandled": "Đề xuất này đã được xử lý — đang làm mới."
+    "alreadyHandled": "Đề xuất này đã được xử lý — đang làm mới.",
+    "cancellationPolicy": "Hủy miễn phí trước giờ hẹn ít nhất 24 giờ. Hủy muộn hơn hoặc bỏ lỡ buổi sẽ không được hoàn tiền. Nếu chuyên gia trị liệu của bạn hủy, bạn được hoàn tiền toàn bộ."
   },
   "verification": {
     "title": "Trạng thái xác minh",
@@ -818,7 +902,12 @@
     "back": "Quay lại",
     "titlePlain": "Tìm chuyên gia trị liệu",
     "tryAgain": "Thử lại",
-    "getHelpNow": "Nhận trợ giúp ngay"
+    "getHelpNow": "Nhận trợ giúp ngay",
+    "subtitlePlain": "Bạn không phải làm điều này một mình.",
+    "haveCode": "Bạn có mã từ chuyên gia trị liệu?",
+    "listCouldNotLoad": "Không tải được danh sách. Hãy kiểm tra kết nối và thử lại, hoặc dùng các danh bạ bên dưới.",
+    "inCrisisShort": "Đang khủng hoảng ngay lúc này?",
+    "footerShort": "Các danh bạ tự kiểm tra thành viên của họ. Theralink không phải dịch vụ khủng hoảng."
   },
   "invitationsPage": {
     "pageTitle": "Lời mời của tôi · Theralink",
@@ -904,7 +993,9 @@
     "connectedToastDescription": "Giờ đây bạn đã kết nối với chuyên gia trị liệu của mình.",
     "yourTherapistLower": "chuyên gia trị liệu của bạn",
     "back": "Quay lại",
-    "signIn": "Đăng nhập"
+    "signIn": "Đăng nhập",
+    "openDashboard": "Mở Theralink",
+    "signUp": "Đăng ký"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "Một khách hàng",
@@ -939,7 +1030,15 @@
     "cancel": "Hủy",
     "sending": "Đang gửi…",
     "sendInvitation": "Gửi lời mời",
-    "nameShort": "Tên"
+    "nameShort": "Tên",
+    "emailShort": "Email",
+    "titleEmail": "Mời qua email",
+    "descriptionShort": "Họ sẽ nhận lời mời riêng từ bạn.",
+    "limitShort": "Gói của bạn đã đầy.",
+    "upgrade": "Nâng cấp",
+    "noteShort": "Ghi chú",
+    "addNote": "Thêm ghi chú ngắn",
+    "freeLine": "Họ kết nối miễn phí. Buổi trị liệu được trả riêng."
   },
   "betweenSessionActivity": {
     "statAssigned": "Đã giao",
@@ -957,7 +1056,10 @@
       "started": "Đã bắt đầu",
       "notStarted": "Chưa bắt đầu"
     },
-    "review": "Xét duyệt"
+    "review": "Xét duyệt",
+    "historyTitle": "Lịch sử mọi thứ bạn đã gửi",
+    "sentOn": "Đã gửi {{date}}",
+    "reviewAria": "Xem lại nội dung bạn đã gửi: {{title}}"
   },
   "boundariesCard": {
     "heading": "Ranh giới & mô hình giữa các buổi trị liệu",
@@ -1016,9 +1118,29 @@
       "timezoneNote": "Dựa trên múi giờ của bạn ({{timezone}})."
     },
     "short": {
-      "weekly": "Hằng tuần"
+      "weekly": "Hằng tuần",
+      "reflectionOnly": "Chỉ suy ngẫm",
+      "reflectionOnlyDesc": "Tôi chỉ xem xét những gì được nêu trong các buổi của chúng ta.",
+      "reviewsSummaries": "Tóm tắt trước buổi hẹn",
+      "reviewsSummariesDesc": "Tôi đọc bản tóm lược trước mỗi buổi, không đọc từng bài.",
+      "occasional": "Thỉnh thoảng xem",
+      "occasionalDesc": "Tôi có thể xem các bài được chia sẻ giữa các buổi.",
+      "perClient": "Quyết định theo từng khách hàng",
+      "perClientDesc": "Tôi thống nhất điều này với từng khách hàng.",
+      "beforeAppointments": "Trước buổi hẹn",
+      "onDemand": "Khi tôi chọn",
+      "never": "Không bao giờ"
     },
-    "saveChanges": "Lưu thay đổi"
+    "saveChanges": "Lưu thay đổi",
+    "sections": {
+      "messages": "Tin nhắn từ khách hàng",
+      "model": "Cách bạn làm việc giữa các buổi",
+      "cadence": "Bạn xem lại bao lâu một lần",
+      "preview": "Khách hàng của bạn thấy gì"
+    },
+    "previewKicker": "Trên hồ sơ của bạn và trong trò chuyện",
+    "previewQuiet": "Tin nhắn tạm dừng từ {{from}} đến {{to}}.",
+    "previewHelp": "Trong trường hợp khẩn cấp, hãy dùng Nhận trợ giúp ngay."
   },
   "caseloadHealth": {
     "heading": "Tình trạng khách hàng",
@@ -1092,7 +1214,8 @@
     "decline": "Từ chối",
     "accept": "Chấp nhận",
     "statusLabel": "Trạng thái: {{status}}",
-    "nameLabel": "Tên"
+    "nameLabel": "Tên",
+    "countryLabel": "Quốc gia"
   },
   "clientTimeline": {
     "title": "Dòng thời gian khách hàng",
@@ -1120,7 +1243,8 @@
     "tagSafety": "Cảnh báo an toàn",
     "headingShort1": "Cần",
     "headingShort2": "chú ý",
-    "lastActiveLine": "Hoạt động gần nhất {{time}}"
+    "lastActiveLine": "Hoạt động gần nhất {{time}}",
+    "openAria": "Mở {{name}}"
   },
   "credentialReverificationBanner": {
     "title": "Chứng chỉ đang được xác minh lại",
@@ -1228,7 +1352,13 @@
     ],
     "dayOfWeekAria": "Ngày trong tuần",
     "startTimeAria": "Giờ bắt đầu",
-    "endTimeAria": "Giờ kết thúc"
+    "endTimeAria": "Giờ kết thúc",
+    "suppressShort": "Tạm dừng mọi thông báo",
+    "suppressDescShort": "Không có thông báo đẩy hay email. Các tín hiệu hiện khi bạn mở Theralink.",
+    "safetyShort": "Cảnh báo an toàn luôn đến được tôi",
+    "safetyDescShort": "Khuyên dùng.",
+    "addWindow": "Thêm khung giờ rảnh",
+    "savesInstantly": "Các mục này được lưu ngay."
   },
   "riskFlagClientCard": {
     "clientFallback": "Khách hàng",
@@ -1304,7 +1434,20 @@
     "peopleTab": "Con người",
     "age": "Tuổi",
     "waitingForYou": "Đang chờ bạn",
-    "sessionsTab": "Buổi trị liệu"
+    "sessionsTab": "Buổi trị liệu",
+    "new": "Mới",
+    "freeIntro": "Buổi làm quen miễn phí",
+    "declinedRefunded": "Khách hàng của bạn đã được hoàn tiền toàn bộ.",
+    "timeTakenDesc": "Khách hàng của bạn đã được hoàn tiền toàn bộ.",
+    "declinedRefundFailed": "Hoàn tiền chưa thành công. Hãy hoàn tiền trong mục Thanh toán, phần Thanh toán.",
+    "timeTakenTitle": "Giờ đó không còn trống",
+    "youInvited": "Bạn đã mời",
+    "youOffered": "Giờ bạn đã đề xuất",
+    "sentAgo": "Đã gửi {{when}}",
+    "wantsToWork": "Muốn làm việc cùng bạn",
+    "statusWaiting": "Đang chờ",
+    "lookingFor": "Đang tìm sự giúp đỡ về",
+    "readIntake": "Đọc mẫu tiếp nhận"
   },
   "sessionSnapshotStrip": {
     "avgMood": "Tâm trạng TB",
@@ -1442,7 +1585,10 @@
       "relationships": "Mối quan hệ",
       "grief": "Đau buồn",
       "stressBurnout": "Căng thẳng & kiệt sức"
-    }
+    },
+    "onlineChip": "Trực tuyến",
+    "where": "Ở đâu",
+    "noMatchesShort": "Chưa có ai đang nhận khách hàng mới. Hãy thử các danh bạ bên dưới."
   },
   "therapistBottomNav": {
     "items": {
@@ -1470,7 +1616,14 @@
     "heading": "Thêm khách hàng đầu tiên của bạn để thấy <1>Theralink</1> hoạt động.",
     "subtitle": "Bảng điều khiển của bạn sẽ được lấp đầy ngay khi khách hàng điểm danh. Chỉ một bước thôi.",
     "addFirstClient": "Thêm khách hàng đầu tiên của bạn",
-    "browseAnyway": "Vẫn duyệt bảng điều khiển"
+    "browseAnyway": "Vẫn duyệt bảng điều khiển",
+    "headingShort": "Thêm khách hàng đầu tiên",
+    "subtitleShort": "Bảng điều khiển sẽ đầy dần từ đó.",
+    "addClient": "Thêm khách hàng",
+    "exampleTitle": "Tập thử với khách hàng ví dụ",
+    "exampleHint": "Không gửi email nào",
+    "addExample": "Thêm khách hàng ví dụ",
+    "browseConsole": "Xem qua bảng làm việc"
   },
   "therapistFeatureGate": {
     "tiers": {
@@ -1543,7 +1696,11 @@
     "generateNewLink": "Tạo liên kết mới",
     "toggleAria": "Bật/tắt liên kết mời",
     "cardTitle": "Liên kết mời khách hàng của bạn",
-    "copy": "Sao chép"
+    "copy": "Sao chép",
+    "bodyShort": "Ai mở liên kết này sẽ kết nối với bạn.",
+    "orCode": "Hoặc đưa cho họ một mã",
+    "shareLink": "Chia sẻ liên kết",
+    "makeNewLink": "Tạo liên kết mới"
   },
   "therapistLayout": {
     "clientDashboardAria": "Mở bảng điều khiển khách hàng",
@@ -1567,7 +1724,14 @@
     "waitingOnYou": "Đang chờ bạn · {{count}}",
     "upToDate": "Đã cập nhật hết",
     "waiting": "Đã chờ {{time}}",
-    "question": "Câu hỏi · {{time}}"
+    "question": "Câu hỏi · {{time}}",
+    "you": "Bạn:",
+    "sayHello": "Chưa có tin nhắn · Gửi lời chào",
+    "searchLabel": "Tìm khách hàng hoặc tin nhắn",
+    "loadFailed": "Không tải được tin nhắn mới. Có thể có người đang chờ trả lời.",
+    "noMatches": "Không có cuộc trò chuyện nào khớp.",
+    "nextSession": "Buổi tiếp theo {{when}}",
+    "workspace": "Không gian làm việc"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1586,7 +1750,10 @@
     "emptyTitle": "Không có gì mới",
     "emptyDesc": "Tín hiệu khách hàng và cập nhật nền tảng sẽ xuất hiện ở đây.",
     "markRead": "Đánh dấu đã đọc",
-    "dismiss": "Bỏ qua"
+    "dismiss": "Bỏ qua",
+    "newCount": "{{count}} thông báo mới",
+    "caughtUpShort": "Đã xem hết",
+    "settings": "Cài đặt"
   },
   "therapistProfileView": {
     "title": "Hồ sơ chuyên môn",
@@ -1783,7 +1950,9 @@
   "therapistRequestsView": {
     "title": "Yêu cầu",
     "subtitle": "Một hộp thư cho mọi yêu cầu kết nối và buổi trị liệu — đã nhận hoặc đã gửi.",
-    "addClient": "Thêm thân chủ"
+    "addClient": "Thêm thân chủ",
+    "waitingCount": "{{count}} đang chờ bạn",
+    "nothingWaiting": "Hiện không có gì đang chờ"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1811,7 +1980,12 @@
     "markedNoShowTitle": "Buổi đã được đánh dấu là không đến",
     "today": "Hôm nay",
     "tomorrow": "Ngày mai",
-    "yesterday": "Hôm qua"
+    "yesterday": "Hôm qua",
+    "headerToday": "{{count}} hôm nay · tiếp theo {{when}}",
+    "headerNext": "Tiếp theo {{when}}",
+    "headerNone": "Chưa đặt lịch nào",
+    "availability": "Lịch rảnh",
+    "tabsLabel": "Các buổi nào"
   },
   "therapistSettingsView": {
     "title": "Cài đặt",
@@ -1855,7 +2029,11 @@
       "app": "Ứng dụng",
       "privacy": "Quyền riêng tư và an toàn",
       "help": "Trợ giúp"
-    }
+    },
+    "messagingIntro": "Khách hàng có thể liên lạc với bạn thế nào và họ có thể mong đợi gì.",
+    "allowMessagingShort": "Cho phép nhắn tin giữa các buổi",
+    "allowMessagingDescShort": "Cảnh báo từ ngữ khủng hoảng luôn đến được bạn. Công tắc này được lưu ngay.",
+    "yourNotifications": "Thông báo của bạn"
   },
   "therapistSidebar": {
     "groups": {
@@ -1916,7 +2094,20 @@
     "yourPlan": "Kế hoạch của bạn",
     "freeLimit": "Tối đa 3 khách hàng",
     "starterLimit": "Tối đa 10 khách hàng",
-    "pilotUntil": "Miễn phí trong chương trình thí điểm Theralink đến {{date}}. Bạn sẽ không bị tính phí."
+    "pilotUntil": "Miễn phí trong chương trình thí điểm Theralink đến {{date}}. Bạn sẽ không bị tính phí.",
+    "perMonth": "/tháng",
+    "perYear": "/năm",
+    "clientsUnlimited": "{{current}} khách hàng · không giới hạn",
+    "clientsOf": "{{current}}/{{limit}} khách hàng",
+    "nearLimitShort": "Bạn sắp đạt giới hạn khách hàng.",
+    "billingPeriod": "Kỳ thanh toán",
+    "annualSave": "Hằng năm · tiết kiệm 30%",
+    "comparePlans": "So sánh các gói",
+    "bestValueShort": "Đáng giá nhất",
+    "current": "Hiện tại",
+    "chooseAria": "Chọn {{plan}}",
+    "choose": "Chọn",
+    "everyPlan": "Mọi gói đều có bảng điều khiển đầy đủ, công cụ, theo dõi tiến trình và chuẩn bị buổi trị liệu bằng AI. Pro còn cho phép bạn tham gia chương trình điều phối viên có trả công."
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "Đã đạt giới hạn khách hàng",
@@ -2032,7 +2223,18 @@
     "joinOpensShort": "Có thể vào trước giờ bắt đầu 10 phút.",
     "quickNoteShort": "Ghi chú nhanh",
     "newRequests_one": "{{count}} yêu cầu mới đang chờ bạn",
-    "newRequests_other": "{{count}} yêu cầu mới đang chờ bạn"
+    "newRequests_other": "{{count}} yêu cầu mới đang chờ bạn",
+    "bookAddClient": "Thêm khách hàng",
+    "exampleTitle": "Tập thử với khách hàng ví dụ",
+    "addExample": "Thêm khách hàng ví dụ",
+    "quick": {
+      "workspace": "Không gian làm việc"
+    },
+    "exampleHint": "Xem lời mời, danh sách của bạn và một trang khách hàng. Không gửi email nào.",
+    "nothingToday": "Hôm nay không có lịch hẹn",
+    "bookFor": "Buổi này dành cho ai?",
+    "bookForBody": "Chọn một khách hàng, rồi chọn ngày và giờ.",
+    "bookNoClients": "Bạn cần có khách hàng trong danh sách trước khi đặt buổi trị liệu."
   },
   "sessionSavingsCard": {
     "footer": "Đọc bản tóm tắt này = <1>tiết kiệm khoảng {{minutes}} phút</1> ở đầu buổi trị liệu của bạn.",
@@ -2194,7 +2396,8 @@
     "previewAsClient": {
       "title": "Xem như khách hàng",
       "description": "Xem hồ sơ của bạn đúng như khách hàng thấy."
-    }
+    },
+    "detailsMissing": "Một số thông tin khách hàng chưa tải được, có thể gồm cả cảnh báo an toàn. Đừng hiểu trang này là mọi thứ đều ổn."
   },
   "welcome": {
     "meta": {
@@ -2414,7 +2617,8 @@
     "awardsLabel": "Giải thưởng",
     "publicationsLabel": "Ấn phẩm",
     "feeRangeLabel": "Khoảng phí",
-    "memoryLinkTitle": "Những gì Thera ghi nhớ"
+    "memoryLinkTitle": "Những gì Thera ghi nhớ",
+    "memoryLinkDescription": "Xem và quản lý những điều Thera đã ghi nhớ về bạn."
   },
   "onboarding": {
     "meta": {
@@ -2568,7 +2772,14 @@
       "feePlaceholder": "ví dụ: 60",
       "slidingScaleLabel": "Có mức phí linh hoạt",
       "availabilityLabel": "Lịch trống thông thường *",
-      "acceptingClientsLabel": "Hiện đang nhận khách hàng mới"
+      "acceptingClientsLabel": "Hiện đang nhận khách hàng mới",
+      "howIWorkLabel": "Trị liệu cùng bạn sẽ như thế nào",
+      "howIWorkHintRequired": "Các buổi trị liệu với bạn mang lại cảm giác gì và hai người cùng làm việc về điều gì.",
+      "howIWorkPlaceholder": "Ví dụ: chúng ta sẽ cùng gỡ rối những suy nghĩ lặp đi lặp lại và luyện một công cụ nhỏ để bạn dùng giữa các buổi.",
+      "lead": "Kết nối cho phép chuyên gia trị liệu thấy khoảng thời gian giữa các buổi đang diễn ra thế nào và gửi bạn những điều để thực hành. Bạn chọn họ thấy gì.",
+      "chooseHow": "Bạn muốn kết nối bằng cách nào?",
+      "inviteAfterSetup": "Chưa có gì được gửi. Khi bạn thiết lập xong, chúng tôi cho bạn thấy chính xác chuyên gia trị liệu sẽ xem được gì, và lời mời chỉ được gửi khi bạn đồng ý.",
+      "skipNote": "Chưa sẵn sàng? Để trống và tiếp tục. Bạn có thể kết nối sau trong Chuyên gia trị liệu của tôi."
     },
     "step4": {
       "educationLabel": "Học vấn & đào tạo",
@@ -2672,7 +2883,11 @@
       "clients": "Cách bạn làm việc",
       "review": "Xem lại"
     },
-    "stagesAria": "Các giai đoạn đăng ký"
+    "stagesAria": "Các giai đoạn đăng ký",
+    "lifeExperience": {
+      "detailLabel": "Thêm một chút về “{{label}}” (không bắt buộc)",
+      "detailPlaceholder": "Điều gì đang xảy ra, và nó thường xuất hiện khi nào"
+    }
   },
   "signup": {
     "arrays": {
@@ -2818,7 +3033,8 @@
       "body": "Đội ngũ của chúng tôi sẽ xem xét chứng chỉ của bạn, thường trong vài phút, tối đa 24 giờ. Hãy để ý hộp thư của bạn — chúng tôi sẽ thông báo ngay khi có quyết định.",
       "body2": "Trong lúc chờ đợi, bạn có thể trải nghiệm Theralink theo cách khách hàng trải nghiệm — hãy thử điểm danh, khám phá các công cụ, xem trải nghiệm từ phía họ.",
       "viewStatus": "Xem trạng thái hồ sơ",
-      "exploreWhileWait": "Khám phá Theralink trong lúc chờ đợi"
+      "exploreWhileWait": "Khám phá Theralink trong lúc chờ đợi",
+      "message": "Chào mừng đến với Theralink."
     },
     "step1": {
       "title": "Tạo tài khoản của bạn",
@@ -3102,7 +3318,11 @@
     "inviteButton": "Mời khách hàng",
     "needsAttentionTitle": "Cần chú ý",
     "needsAttentionCount_one": "{{count}} khách hàng có tín hiệu an toàn cần xem xét",
-    "needsAttentionCount_other": "{{count}} khách hàng có tín hiệu an toàn cần xem xét"
+    "needsAttentionCount_other": "{{count}} khách hàng có tín hiệu an toàn cần xem xét",
+    "noClientsYet": "Chưa có khách hàng",
+    "headerSummaryAttention": "{{count}} đang hoạt động · {{attention}} cần chú ý",
+    "headerSummary": "{{count}} đang hoạt động",
+    "addShort": "Thêm"
   },
   "sessionCharges": {
     "heading": "Phí buổi trị liệu",
@@ -3124,7 +3344,12 @@
     "markPaid": "Đánh dấu đã thanh toán",
     "markUnpaid": "Đánh dấu chưa thanh toán",
     "fetchError": "Không thể tải các khoản phí. Vui lòng thử lại.",
-    "updateError": "Không thể cập nhật khoản phí. Vui lòng thử lại."
+    "updateError": "Không thể cập nhật khoản phí. Vui lòng thử lại.",
+    "refundConfirm": "Hoàn toàn bộ khoản thanh toán này cho khách hàng của bạn? Không thể hoàn tác.",
+    "refundError": "Không thể hoàn khoản thanh toán này.",
+    "refunded": "Đã hoàn toàn bộ",
+    "lateCancel": "Hủy muộn: giữ phí",
+    "issueRefund": "Hoàn tiền toàn bộ"
   },
   "clientDetailPanel": {
     "overview": "Tổng quan",
@@ -3178,12 +3403,20 @@
     "groupWeek": "Tuần này",
     "detail": {
       "type": "Loại",
-      "link": "Liên kết"
+      "link": "Liên kết",
+      "sessionType": "Loại buổi trị liệu",
+      "sessionDate": "Ngày buổi trị liệu",
+      "due": "Hạn",
+      "completed": "Đã hoàn thành",
+      "clientNotes": "Suy ngẫm của khách hàng"
     },
     "groupEarlier": "Trước đó",
     "headerSummary": "{{notes}} ghi chú · đã gửi {{practices}} bài thực hành",
     "practiceSent": "bài thực hành đã gửi",
-    "emptyShort": "Chưa lưu gì. Ghi chú và bài thực hành bạn gửi sẽ hiện ở đây."
+    "emptyShort": "Chưa lưu gì. Ghi chú và bài thực hành bạn gửi sẽ hiện ở đây.",
+    "copied": "Đã sao chép",
+    "noText": "Mục này không lưu văn bản nào.",
+    "copy": "Sao chép văn bản"
   },
   "therapistRow": {
     "notTaking": "Không nhận khách hàng mới",
@@ -3216,7 +3449,17 @@
     "again": "Bắt đầu lại",
     "skip": "Bỏ qua",
     "therapist": "Chuyên gia trị liệu",
-    "foldedHint": "Ba câu hỏi nhanh để tìm người phù hợp."
+    "foldedHint": "Ba câu hỏi nhanh để tìm người phù hợp.",
+    "concern": "Bạn muốn được hỗ trợ về điều gì?",
+    "style": "Bạn thích cách tiếp cận nào?",
+    "language": "Bạn thích ngôn ngữ nào?",
+    "title": "Giúp tôi chọn",
+    "stepOf": "Câu {{current}}/{{total}}",
+    "see": "Xem các lựa chọn phù hợp",
+    "next": "Tiếp",
+    "note": "Chỉ dựa trên hồ sơ công khai của họ. Không phải khuyến nghị lâm sàng.",
+    "view": "Xem",
+    "none": "Chưa có ai thật sự phù hợp. Hãy xem tất cả bên dưới."
   },
   "sharedEntries": {
     "filterAll": "Tất cả",
@@ -3237,7 +3480,9 @@
     "showOlder": "Xem mục cũ hơn",
     "beforeConnecting": "Trước khi kết nối",
     "checkinNoWords": "Đã check-in không kèm ghi chú.",
-    "feelingWords": "Từ chỉ cảm xúc"
+    "feelingWords": "Từ chỉ cảm xúc",
+    "thisPerson": "Người này",
+    "new": "Mới"
   },
   "assignmentReview": {
     "due": "Hạn {{date}}",

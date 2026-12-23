@@ -14,7 +14,27 @@
     "privacySafety": "Конфиденциальность и безопасность",
     "helpGroup": "Помощь",
     "therapist": "Терапевт",
-    "help": "Помощь и поддержка"
+    "help": "Помощь и поддержка",
+    "dark": "Тёмная",
+    "system": "Автоматически",
+    "light": "Светлая",
+    "large": "Крупный",
+    "small": "Мелкий",
+    "normal": "Обычный",
+    "appearance": "Внешний вид и размер текста",
+    "tone": "Как говорит Thera",
+    "suggestions": "Персональные предложения",
+    "privacy": "Конфиденциальность и данные",
+    "location": "Местоположение и часовой пояс",
+    "delete": "Удалить аккаунт",
+    "subtitle": "Настройте Theralink под себя.",
+    "yourApp": "Ваше приложение",
+    "appearanceShort": "Внешний вид",
+    "textSize": "Размер текста",
+    "yourCare": "Ваша поддержка",
+    "therapistValue": "Подключить или пригласить",
+    "organisationValue": "Присоединиться по коду",
+    "feedback": "Отправить отзыв"
   },
   "module": {
     "complete": "Завершить модуль",
@@ -122,7 +142,19 @@
     "pickedMoments": "По вашим Моментам",
     "pickedReads": "Тексты, подобранные для вас",
     "pickedWrote": "На этой неделе вы писали о теме «{{label}}»",
-    "save": "Сохранить"
+    "save": "Сохранить",
+    "minRead": "{{count}} мин чтения",
+    "inShort": "Коротко",
+    "lastReviewed": "Последняя проверка",
+    "tryThisNow": "Попробуйте прямо сейчас",
+    "couldNotLoad": "Не удалось загрузить этот текст. Проверьте подключение и попробуйте снова.",
+    "relatedReads": "Что ещё почитать",
+    "subtitlePlain": "Короткие тексты и курсы.",
+    "firstWeekKicker": "7 дней · Необязательно",
+    "weekCourseTitle": "Неделя, чтобы сдвинуться с места",
+    "weekCourseDescription": "Один вопрос и один практический шаг в день в течение семи дней. Идите в своём темпе.",
+    "searching": "Поиск…",
+    "startHereReads": "Тексты для начала"
   },
   "bookmarkButton": {
     "removedToast": "Удалено из избранного",
@@ -150,7 +182,9 @@
     "hold": "Задержка...",
     "breatheOut": "Выдох...",
     "noPressure": "Никакого давления. Закройте в любой момент.",
-    "finish": "Готово"
+    "finish": "Готово",
+    "stepOf": "Шаг {{current}} из {{total}}",
+    "nextStep": "Следующий шаг"
   },
   "lessonCard": {
     "audioIssueTitle": "Проблема с воспроизведением аудио",
@@ -163,7 +197,8 @@
     "ariaPlayAudio": "Воспроизвести аудио для этого урока",
     "exerciseLabel": "Упражнение",
     "purposeLabel": "Цель: {{purpose}}",
-    "instructionsLabel": "Инструкции"
+    "instructionsLabel": "Инструкции",
+    "optionalPractice": "Необязательная практика"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -191,7 +226,8 @@
     "listen": "Слушать",
     "ttsWhyThisHappens": "Почему так происходит.",
     "ttsWhatToDo": "Что делать.",
-    "ttsLowEnergyPrefix": "Если сегодня тяжело, это всё равно засчитывается: {{option}}"
+    "ttsLowEnergyPrefix": "Если сегодня тяжело, это всё равно засчитывается: {{option}}",
+    "references": "Источники и дополнительное чтение"
   },
   "moduleFeedback": {
     "question": "Это помогло вам сегодня?",
@@ -206,7 +242,9 @@
     "trackLessonProgress": "{{trackName}} · Урок {{current}} из {{total}}",
     "practiceWithGuidance": "Практика с направлением (2 мин)",
     "completed": "Завершено",
-    "markAsComplete": "Отметить выполненным"
+    "markAsComplete": "Отметить выполненным",
+    "completeAndContinue": "Завершить модуль и продолжить",
+    "finishLessonsFirst": "Прочитайте все уроки, чтобы завершить этот модуль."
   },
   "outcomeStatement": {
     "position": {
@@ -249,7 +287,9 @@
       "thursday": "Четверг",
       "friday": "Пятница",
       "saturday": "Суббота"
-    }
+    },
+    "spotsAvailable_few": "Доступно {{count}} места",
+    "spotsAvailable_many": "Доступно {{count}} мест"
   },
   "trackFinder": {
     "heading": "Расскажите нам, через что вы сейчас проходите",

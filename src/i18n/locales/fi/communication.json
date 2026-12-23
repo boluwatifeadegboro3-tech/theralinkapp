@@ -137,6 +137,14 @@
     "calendar": "Lisää kalenteriin",
     "calendarDetail": "Google, Apple tai Outlook",
     "calendarOther": "Apple, Outlook tai muu",
-    "messageDetail": "Jos olet myöhässä"
+    "messageDetail": "Jos olet myöhässä",
+    "briefMissing": "Osaa tiedoista ei voitu ladata, ja niihin voi kuulua turvallisuuslippuja. Älä tulkitse tätä niin, että kaikki on kunnossa.",
+    "endFailed": "Istuntoa ei voitu päättää juuri nyt",
+    "tryAgainShort": "Yritä uudelleen.",
+    "end": "Päätä istunto",
+    "endConfirm": "Päätä istunto",
+    "endTitle": "Päätetäänkö istunto teiltä molemmilta?",
+    "endBody": "Puhelu sulkeutuu sinulta ja toiselta osapuolelta ({{name}}), ja istunto merkitään päättyneeksi.",
+    "keepGoing": "Jatka"
   }
 }

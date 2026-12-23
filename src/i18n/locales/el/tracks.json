@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Καθοδηγούμενες Διαδρομές",
+    "title": "Το πρόγραμμά μου",
     "backToDashboard": "Πίνακας Ελέγχου"
   },
   "libraryPage": {
@@ -37,7 +37,9 @@
       "identity-and-meaning": "Ταυτότητα και νόημα",
       "parenting": "Γονεϊκότητα",
       "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating"
+      "body-image-and-eating": "Body image and eating",
+      "neurodivergence": "Νευροδιαφορετικότητα",
+      "addiction-and-recovery": "Εξάρτηση και ανάρρωση"
     },
     "themes": {
       "more": "Περισσότερα"
@@ -46,7 +48,26 @@
     "start": "Έναρξη",
     "startHere": "Ξεκινήστε εδώ",
     "tryAgain": "Δοκιμάστε ξανά",
-    "saved": "Αποθηκευμένα"
+    "saved": "Αποθηκευμένα",
+    "pickedTitle": "Επιλεγμένα για εσάς",
+    "pickedChose": "Επιλέξατε: {{label}}",
+    "pickedSignup": "Από την εγγραφή σας",
+    "pickedMoments": "Από τις Στιγμές σας",
+    "pickedReads": "Αναγνώσματα διαλεγμένα για εσάς",
+    "pickedWrote": "Γράψατε για το θέμα «{{label}}» αυτή την εβδομάδα",
+    "save": "Αποθήκευση",
+    "minRead": "{{count}} λεπτά ανάγνωσης",
+    "inShort": "Με λίγα λόγια",
+    "lastReviewed": "Τελευταία αναθεώρηση",
+    "tryThisNow": "Δοκιμάστε το τώρα",
+    "couldNotLoad": "Δεν ήταν δυνατή η φόρτωση αυτού του αναγνώσματος. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
+    "relatedReads": "Σχετικά αναγνώσματα",
+    "subtitlePlain": "Σύντομα αναγνώσματα και μαθήματα.",
+    "firstWeekKicker": "7 ημέρες · Προαιρετικό",
+    "weekCourseTitle": "Μια εβδομάδα για να ξεκολλήσετε",
+    "weekCourseDescription": "Μία ερώτηση και ένα πρακτικό βήμα την ημέρα, για επτά ημέρες. Προχωρήστε με τον δικό σας ρυθμό.",
+    "searching": "Αναζήτηση…",
+    "startHereReads": "Αναγνώσματα για αρχή"
   },
   "list": {
     "recommended": "Προτείνονται για εσάς",
@@ -55,7 +76,31 @@
     "modules": "{{count}} ενότητες",
     "estimatedTime": "{{minutes}} λεπτά",
     "bug": "Αναφορά προβλήματος",
-    "organisation": "Οργανισμός"
+    "organisation": "Οργανισμός",
+    "privacySafety": "Απόρρητο και ασφάλεια",
+    "helpGroup": "Βοήθεια",
+    "therapist": "Θεραπευτής",
+    "help": "Βοήθεια και υποστήριξη",
+    "dark": "Σκούρο",
+    "system": "Αυτόματο",
+    "light": "Ανοιχτό",
+    "large": "Μεγάλο",
+    "small": "Μικρό",
+    "normal": "Κανονικό",
+    "appearance": "Εμφάνιση και μέγεθος κειμένου",
+    "tone": "Πώς μιλά η Thera",
+    "suggestions": "Εξατομικευμένες προτάσεις",
+    "privacy": "Απόρρητο και δεδομένα",
+    "location": "Τοποθεσία και ζώνη ώρας",
+    "delete": "Διαγραφή λογαριασμού",
+    "subtitle": "Προσαρμόστε το Theralink στον τρόπο σας.",
+    "yourApp": "Η εφαρμογή σας",
+    "appearanceShort": "Εμφάνιση",
+    "textSize": "Μέγεθος κειμένου",
+    "yourCare": "Η φροντίδα σας",
+    "therapistValue": "Σύνδεση ή πρόσκληση",
+    "organisationValue": "Εγγραφή με κωδικό",
+    "feedback": "Στείλτε σχόλια"
   },
   "module": {
     "complete": "Ολοκλήρωση Ενότητας",
@@ -149,7 +194,10 @@
     "breatheIn": "Εισπνεύστε...",
     "hold": "Κρατήστε...",
     "breatheOut": "Εκπνεύστε...",
-    "noPressure": "Χωρίς πίεση. Κλείστε το οποιαδήποτε στιγμή."
+    "noPressure": "Χωρίς πίεση. Κλείστε το οποιαδήποτε στιγμή.",
+    "finish": "Τέλος",
+    "stepOf": "Βήμα {{current}} από {{total}}",
+    "nextStep": "Επόμενο βήμα"
   },
   "lessonCard": {
     "audioIssueTitle": "Πρόβλημα αναπαραγωγής ήχου",
@@ -162,7 +210,8 @@
     "ariaPlayAudio": "Αναπαραγωγή ήχου για αυτό το μάθημα",
     "exerciseLabel": "Άσκηση",
     "purposeLabel": "Σκοπός: {{purpose}}",
-    "instructionsLabel": "Οδηγίες"
+    "instructionsLabel": "Οδηγίες",
+    "optionalPractice": "Προαιρετική εξάσκηση"
   },
   "moduleContent": {
     "timeAnchor": {
@@ -190,7 +239,8 @@
     "listen": "Ακρόαση",
     "ttsWhyThisHappens": "Γιατί συμβαίνει αυτό.",
     "ttsWhatToDo": "Τι να κάνετε.",
-    "ttsLowEnergyPrefix": "Αν η σημερινή μέρα είναι βαριά, και αυτό μετράει: {{option}}"
+    "ttsLowEnergyPrefix": "Αν η σημερινή μέρα είναι βαριά, και αυτό μετράει: {{option}}",
+    "references": "Αναφορές και περαιτέρω ανάγνωση"
   },
   "moduleFeedback": {
     "question": "Σας βοήθησε αυτό σήμερα;",
@@ -205,7 +255,9 @@
     "trackLessonProgress": "{{trackName}} · Μάθημα {{current}} από {{total}}",
     "practiceWithGuidance": "Εξάσκηση με Καθοδήγηση (2 λεπτά)",
     "completed": "Ολοκληρώθηκε",
-    "markAsComplete": "Σήμανση ως Ολοκληρωμένο"
+    "markAsComplete": "Σήμανση ως Ολοκληρωμένο",
+    "completeAndContinue": "Ολοκλήρωση ενότητας και συνέχεια",
+    "finishLessonsFirst": "Διαβάστε όλα τα μαθήματα για να ολοκληρώσετε αυτή την ενότητα."
   },
   "outcomeStatement": {
     "position": {

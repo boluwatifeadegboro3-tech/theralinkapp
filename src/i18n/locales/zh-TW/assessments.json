@@ -137,7 +137,11 @@
       "who5": "世界衛生組織幸福感指數（WHO-5）。衡量積極心理幸福感",
       "dass21": "DASS-21。三個經過驗證的子量表整合於一次綜合評估"
     },
-    "back": "返回"
+    "back": "返回",
+    "titlePlain": "檢視",
+    "introPlain2": "幾個問題，看看你的狀況如何。",
+    "pastResults": "過去的結果",
+    "lastResult": "上次：{{result}}"
   },
   "clinicalInfo": {
     "phq9": {

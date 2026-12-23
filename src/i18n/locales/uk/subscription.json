@@ -88,7 +88,9 @@
     "monthly": "Щомісяця",
     "annual": "Щорічно",
     "perYear": "/рік",
-    "maybeLater": "Можливо, пізніше"
+    "maybeLater": "Можливо, пізніше",
+    "resetsIn_few": "Оновиться через {{count}} години",
+    "resetsIn_many": "Оновиться через {{count}} годин"
   },
   "subscriptionCard": {
     "checkoutErrorTitle": "Помилка",
@@ -129,7 +131,9 @@
     "upgradeToPremium": "Перейти на Преміум",
     "messagesLeft_one": "Залишилося {{count}} повідомлення сьогодні",
     "messagesLeft_other": "Залишилося {{count}} повідомлень сьогодні",
-    "upgrade": "Перейти на вищий рівень"
+    "upgrade": "Перейти на вищий рівень",
+    "messagesLeft_few": "Сьогодні лишилося {{count}} повідомлення",
+    "messagesLeft_many": "Сьогодні лишилося {{count}} повідомлень"
   },
   "page": {
     "meta": {

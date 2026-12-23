@@ -181,7 +181,9 @@
     "leave": "Покинуть",
     "nextSession": "Следующая сессия: {{when}}",
     "people_one": "{{count}} человек",
-    "people_other": "{{count}} человек"
+    "people_other": "{{count}} человек",
+    "people_few": "{{count}} человека",
+    "people_many": "{{count}} человек"
   },
   "circleCard": {
     "full": "Заполнено",

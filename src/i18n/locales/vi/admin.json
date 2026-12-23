@@ -309,7 +309,15 @@
     "heading": "Phản hồi người dùng ({{count}})",
     "noFeedback": "Chưa có phản hồi nào được gửi.",
     "from": "Từ: {{email}}",
-    "page": "Trang: {{url}}"
+    "page": "Trang: {{url}}",
+    "typeHelpfulness": "Mức độ hữu ích",
+    "typeProgramme": "Phản hồi về chương trình",
+    "typeTool": "Phản hồi về công cụ",
+    "typeNote": "Ghi chú cải thiện",
+    "typeMoment": "Phản hồi về Khoảnh khắc",
+    "typeCheckin": "Phản hồi về check-in",
+    "typeFocus": "Phản hồi về hành động",
+    "typeWeekly": "Phản hồi hằng tuần"
   },
   "funnelAnalyticsDashboard": {
     "retry": "Thử lại",
@@ -1130,7 +1138,9 @@
       "agendas": "Chương trình buổi họp",
       "listings": "Danh mục",
       "system": "Hệ thống",
-      "featureSwitches": "Bật/tắt tính năng"
+      "featureSwitches": "Bật/tắt tính năng",
+      "access": "Quyền truy cập và lời mời",
+      "settings": "Nội dung và cài đặt"
     },
     "menuLabel": "Các mục quản trị",
     "todayTitle": "Hôm nay",
@@ -1143,6 +1153,7 @@
       "flags": "Cảnh báo rủi ro đang mở",
       "errors": "Lỗi mới hôm nay",
       "feedback": "Phản hồi trong tuần này"
-    }
+    },
+    "allTime": "Tổng từ trước đến nay"
   }
 }

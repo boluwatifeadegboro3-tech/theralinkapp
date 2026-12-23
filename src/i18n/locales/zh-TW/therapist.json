@@ -89,7 +89,13 @@
     "enterValidEmail": "請輸入有效的電子郵箱",
     "back": "返回",
     "tryAgain": "再試一次",
-    "getHelpNow": "立即取得協助"
+    "getHelpNow": "立即取得協助",
+    "titlePlain": "尋找治療師",
+    "subtitlePlain": "你不必獨自面對。",
+    "haveCode": "有治療師給你的代碼嗎？",
+    "listCouldNotLoad": "無法載入清單。請檢查網路連線後再試一次，或使用下面的名錄。",
+    "inCrisisShort": "現在正處於危機中嗎？",
+    "footerShort": "名錄會審核自己的成員。Theralink 不是危機處理服務。"
   },
   "header": {
     "title": "治療師門戶",
@@ -212,7 +218,15 @@
     "external": "外部",
     "assignExercise": "分配練習",
     "lastCheckInAgo": "簽到於 {{time}}",
-    "filterNeedsAttention": "需要關注"
+    "filterNeedsAttention": "需要關注",
+    "needsAttention": "需要關注",
+    "activeAgoLine": "{{time}}活動",
+    "connectedOn": "{{date}} 建立連結",
+    "connected": "已連結",
+    "activeAgo": "{{time}}活動",
+    "openClientAria": "開啟 {{name}}",
+    "openWorkspace": "開啟工作區",
+    "filterQuiet": "較少活動"
   },
   "clientDetail": {
     "openWorkspace": "工作區",
@@ -338,7 +352,9 @@
       "copingNotYet": "尚未填寫",
       "openWorkspace": "開啟完整工作區",
       "workspaceHint": "接診資料、筆記、簽到和付款紀錄都在工作區中。"
-    }
+    },
+    "flagsMissing": "無法載入安全標記。請勿視為一切正常。",
+    "detailsMissing": "這位客戶的部分資訊無法載入，其中可能包括安全標記。請勿將本頁視為一切正常。"
   },
   "invitationsPage": {
     "pageTitle": "我的邀請 · Theralink",
@@ -424,7 +440,9 @@
     "connectedToastDescription": "您現在已與您的治療師建立連線。",
     "yourTherapistLower": "您的治療師",
     "back": "返回",
-    "signIn": "登入"
+    "signIn": "登入",
+    "openDashboard": "開啟 Theralink",
+    "signUp": "註冊"
   },
   "joinTherapistInvitePage": {
     "defaultClientName": "一位客戶",
@@ -518,7 +536,31 @@
     "creating": "正在建立…",
     "previewDue": "{{date}} 到期",
     "edit": "編輯",
-    "send": "傳送"
+    "send": "傳送",
+    "shareTitleNone": "分享內容",
+    "shareTitleNamed": "與 {{names}} 分享",
+    "shareDescription": "一項練習、一篇讀物、一個連結，或任何用您自己的話寫的內容。對方會立即收到通知，並在到期日前收到提醒。",
+    "reviewIntroNamed": "這是 {{names}} 會看到的內容。在您按下「傳送」之前不會送出任何東西。",
+    "previewFrom": "來自你的治療師",
+    "previewRead": "閱讀內容 · {{minutes}} 分鐘",
+    "openToCheck": "開啟即可確切看到對方會做什麼",
+    "previewRecipients": "傳送對象",
+    "whoGetsIt": "收件人",
+    "typeTool": "工具箱練習",
+    "typeMoment": "「此刻」時刻",
+    "typeAssessment": "檢視問卷",
+    "typeLibraryGuide": "資料庫讀物",
+    "typeExternalLink": "外部連結（影片、文章、Podcast）",
+    "chooseTool": "選擇練習",
+    "chooseItemPlaceholder": "挑一項",
+    "chooseItem": "選擇要指派的內容",
+    "linkLabel": "網頁連結",
+    "linkOptionalLabel": "新增網頁連結（選填）",
+    "linkInvalid": "請輸入完整網址，例如 https://example.com",
+    "dueReminderHint": "設定到期日後，您的客戶會在前一天收到一次提醒。",
+    "preview": "預覽",
+    "sentToNames": "已傳送給 {{names}}",
+    "sentWhere": "它會顯示在對方的照護計畫中。"
   },
   "sessionNotes": {
     "title": "會話筆記",
@@ -592,7 +634,33 @@
     "noteCount_other": "{{count}} 則筆記",
     "itemsCount_one": "已新增 {{count}} 項",
     "itemsCount_other": "已新增 {{count}} 項",
-    "todayLead": "今天的"
+    "todayLead": "今天的",
+    "soap": {
+      "s": "對方說了什麼",
+      "sHint": "對方的話、這週的感受…",
+      "o": "您注意到什麼",
+      "oHint": "外在表現、情感、投入程度…",
+      "a": "您的評估",
+      "aHint": "進展、風險、個案概念化…",
+      "p": "計畫",
+      "pHint": "下一步、介入方式…",
+      "aShort": "評估"
+    },
+    "todayTail": "筆記",
+    "drafting": "草擬中…",
+    "redraft": "用 AI 重新草擬",
+    "draftWithAi": "用 AI 草擬",
+    "draftHint": "依對方的簽到和目標草擬。儲存前請先編輯。",
+    "dateShort": "日期",
+    "freeText": "自由文字",
+    "themesShort": "主題",
+    "addShort": "+ 新增",
+    "practiceFor": "給 {{name}} 的練習",
+    "removeItemAria": "移除 {{item}}",
+    "focusNextTime": "下次重點",
+    "pastLead": "過去的",
+    "pastTail": "筆記",
+    "practiceHeading": "給客戶的練習"
   },
   "sessionPrep": {
     "title": "AI 會話準備",
@@ -632,7 +700,10 @@
       "generalSummary": "總體概述"
     },
     "kicker": "AI 簡報 · 最近 7 天",
-    "descriptionShort": "會面前的簡短閱讀。"
+    "descriptionShort": "會面前的簡短閱讀。",
+    "titleBeforeSession": "療程前",
+    "generateBtnPrepare": "準備簡報",
+    "sourceNote": "由 AI 依客戶分享的內容和您記錄的內容撰寫。它絕不做診斷；請對照您自己的筆記核對。"
   },
   "insights": {
     "title": "客戶洞察",
@@ -713,7 +784,10 @@
       "nextSession": "下次療程",
       "sharedShort": "已分享",
       "notesShort": "筆記",
-      "nextShort": "下一步"
+      "nextShort": "下一步",
+      "planShort": "計畫",
+      "payments": "付款",
+      "payShort": "款項"
     },
     "goals": {
       "title": "治療目標",
@@ -735,7 +809,10 @@
       "description": "關於模式、行為和進展觀察的私人筆記。不與客戶共享。",
       "placeholder": "在此記錄您的私人臨床觀察...",
       "save": "儲存觀察",
-      "saved": "觀察已儲存。"
+      "saved": "觀察已儲存。",
+      "titlePrivate": "私人筆記",
+      "descriptionShort": "只有您看得到。",
+      "saveShort": "儲存筆記"
     },
     "sessions": {
       "title": "{{name}} 的會話",
@@ -750,7 +827,9 @@
     "exportSummary": "匯出摘要",
     "sections": {
       "copingPlanHint": "應對更艱難的時刻",
-      "copingPlan": "因應計畫"
+      "copingPlan": "因應計畫",
+      "youShared": "您分享的內容",
+      "paymentsFrom": "來自 {{name}} 的付款"
     },
     "more": "更多",
     "message": "傳訊息",
@@ -764,7 +843,17 @@
     "schedule": "排程",
     "bookAnother": "預約另一次療程",
     "joinNow": "加入視訊",
-    "book": "預約"
+    "book": "預約",
+    "shareSomething": "分享內容",
+    "nextSessionLine": "下次療程：{{when}}",
+    "thisPerson": "此人",
+    "breadcrumbAria": "導覽路徑",
+    "privateLine": "只有您看得到",
+    "suggestResource": "建議資源",
+    "sinceLine": "自 {{month}} 起",
+    "noSessionLine": "尚未預約療程",
+    "share": "分享",
+    "sectionsAria": "工作區分區"
   },
   "availability": {
     "title": "每週可用時間",
@@ -921,7 +1010,8 @@
     "proposedOn": "提議日期",
     "acceptErrorNotFound": "此提議已不存在。",
     "acceptErrorAlreadyHandled": "此提議已被回覆。",
-    "acceptErrorExpired": "此提議已過期。請讓您的治療師傳送新的時間。"
+    "acceptErrorExpired": "此提議已過期。請讓您的治療師傳送新的時間。",
+    "cancellationPolicy": "24 小時前可免費取消。逾時取消或缺席不予退款。若治療師取消，你將獲得全額退款。"
   },
   "verification": {
     "title": "驗證狀態",
@@ -944,7 +1034,15 @@
     "cancel": "取消",
     "sending": "正在傳送…",
     "sendInvitation": "傳送邀請",
-    "nameShort": "名稱"
+    "nameShort": "名稱",
+    "emailShort": "電子郵件",
+    "titleEmail": "以電子郵件邀請",
+    "descriptionShort": "對方會收到您的私人邀請。",
+    "limitShort": "您的方案已額滿。",
+    "upgrade": "升級",
+    "noteShort": "備註",
+    "addNote": "新增簡短備註",
+    "freeLine": "建立連結對對方免費。療程另外付費。"
   },
   "betweenSessionActivity": {
     "statAssigned": "已分配",
@@ -962,7 +1060,10 @@
       "started": "已開始",
       "overdue": "已逾期"
     },
-    "review": "審查"
+    "review": "審查",
+    "historyTitle": "您傳送過的所有內容紀錄",
+    "sentOn": "{{date}} 傳送",
+    "reviewAria": "查看您傳送的內容：{{title}}"
   },
   "boundariesCard": {
     "heading": "邊界與療程間模式",
@@ -1021,9 +1122,29 @@
       "timezoneNote": "基於您的時區（{{timezone}}）。"
     },
     "short": {
-      "weekly": "每週"
+      "weekly": "每週",
+      "reflectionOnly": "僅供反思",
+      "reflectionOnlyDesc": "我只處理療程中提到的內容。",
+      "reviewsSummaries": "會談前摘要",
+      "reviewsSummariesDesc": "我在每次療程前閱讀簡報，而不是每一則記錄。",
+      "occasional": "偶爾查看",
+      "occasionalDesc": "我可能會在療程之間查看分享的記錄。",
+      "perClient": "依客戶決定",
+      "perClientDesc": "我會與每位客戶個別約定。",
+      "beforeAppointments": "會談前",
+      "onDemand": "由我決定時",
+      "never": "從不"
     },
-    "saveChanges": "儲存變更"
+    "saveChanges": "儲存變更",
+    "sections": {
+      "messages": "客戶傳來的訊息",
+      "model": "您在療程之間的工作方式",
+      "cadence": "您查看的頻率",
+      "preview": "客戶看到的內容"
+    },
+    "previewKicker": "顯示在您的檔案和聊天中",
+    "previewQuiet": "{{from}} 至 {{to}} 暫停訊息。",
+    "previewHelp": "遇到緊急狀況，請使用「立即取得協助」。"
   },
   "caseloadHealth": {
     "heading": "客戶負荷健康度",
@@ -1085,7 +1206,8 @@
     "decline": "拒絕",
     "accept": "接受",
     "statusLabel": "狀態：{{status}}",
-    "nameLabel": "名稱"
+    "nameLabel": "名稱",
+    "countryLabel": "國家"
   },
   "clientTimeline": {
     "title": "客戶時間線",
@@ -1113,7 +1235,8 @@
     "tagLowEngagement": "參與度低",
     "headingShort1": "需要",
     "headingShort2": "關注",
-    "lastActiveLine": "上次活動：{{time}}"
+    "lastActiveLine": "上次活動：{{time}}",
+    "openAria": "開啟 {{name}}"
   },
   "credentialReverificationBanner": {
     "title": "資質正在重新驗證中",
@@ -1221,7 +1344,13 @@
       "Thu",
       "Fri",
       "Sat"
-    ]
+    ],
+    "suppressShort": "暫停所有通知",
+    "suppressDescShort": "不推送也不寄電子郵件。開啟 Theralink 時會顯示訊號。",
+    "safetyShort": "安全標記一律通知我",
+    "safetyDescShort": "建議開啟。",
+    "addWindow": "新增可聯絡時段",
+    "savesInstantly": "這些設定會立即儲存。"
   },
   "riskFlagClientCard": {
     "clientFallback": "客戶",
@@ -1297,7 +1426,20 @@
     "peopleTab": "人員",
     "age": "年齡",
     "waitingForYou": "等待您回覆",
-    "sessionsTab": "療程"
+    "sessionsTab": "療程",
+    "new": "新",
+    "freeIntro": "免費初談",
+    "declinedRefunded": "已全額退款給您的客戶。",
+    "timeTakenDesc": "已全額退款給您的客戶。",
+    "declinedRefundFailed": "退款未成功。請至「帳單」的「付款」辦理退款。",
+    "timeTakenTitle": "該時段已不再空閒",
+    "youInvited": "您邀請的對象",
+    "youOffered": "您提供的時段",
+    "sentAgo": "{{when}} 傳送",
+    "wantsToWork": "想和您合作",
+    "statusWaiting": "等待中",
+    "lookingFor": "希望得到協助的事",
+    "readIntake": "閱讀接診資料"
   },
   "sessionSnapshotStrip": {
     "avgMood": "平均心情",
@@ -1458,7 +1600,14 @@
     "heading": "新增您的第一位客戶，見證 <1>Theralink</1> 的效果。",
     "subtitle": "客戶一簽到，您的儀表板就會立即充實起來。只需一步。",
     "addFirstClient": "新增您的第一位客戶",
-    "browseAnyway": "仍然瀏覽控制檯"
+    "browseAnyway": "仍然瀏覽控制檯",
+    "headingShort": "新增您的第一位客戶",
+    "subtitleShort": "您的儀表板會從那裡開始填入資料。",
+    "addClient": "新增客戶",
+    "exampleTitle": "用範例客戶練習",
+    "exampleHint": "不會寄出任何電子郵件",
+    "addExample": "新增範例客戶",
+    "browseConsole": "瀏覽主控台"
   },
   "therapistFeatureGate": {
     "tiers": {
@@ -1531,7 +1680,11 @@
     "generateNewLink": "生成新連結",
     "toggleAria": "切換邀請連結",
     "cardTitle": "您的客戶邀請連結",
-    "copy": "複製"
+    "copy": "複製",
+    "bodyShort": "任何開啟它的人都會與您建立連結。",
+    "orCode": "或給對方一組代碼",
+    "shareLink": "分享連結",
+    "makeNewLink": "產生新連結"
   },
   "therapistLayout": {
     "clientDashboardAria": "開啟客戶儀表板",
@@ -1555,7 +1708,14 @@
     "waitingOnYou": "等您回覆 · {{count}}",
     "upToDate": "已全部處理",
     "waiting": "已等待 {{time}}",
-    "question": "問題 · {{time}}"
+    "question": "問題 · {{time}}",
+    "you": "您：",
+    "sayHello": "尚無訊息 · 打聲招呼",
+    "searchLabel": "搜尋客戶或訊息",
+    "loadFailed": "無法載入新訊息。可能有人正在等您回覆。",
+    "noMatches": "沒有符合的對話。",
+    "nextSession": "下次療程：{{when}}",
+    "workspace": "工作區"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -1574,7 +1734,10 @@
     "emptyTitle": "暫無新內容",
     "emptyDesc": "客戶訊號和平台更新會顯示在這裡。",
     "markRead": "標記為已讀",
-    "dismiss": "關閉"
+    "dismiss": "關閉",
+    "newCount": "{{count}} 則新通知",
+    "caughtUpShort": "已全部查看",
+    "settings": "設定"
   },
   "therapistProfileView": {
     "title": "專業檔案",
@@ -1771,7 +1934,9 @@
   "therapistRequestsView": {
     "title": "請求",
     "subtitle": "一個收件箱管理所有連線請求和療程請求——無論是收到的還是發出的。",
-    "addClient": "新增客戶"
+    "addClient": "新增客戶",
+    "waitingCount": "{{count}} 項等您處理",
+    "nothingWaiting": "目前沒有待處理事項"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1799,7 +1964,12 @@
     "markedNoShowTitle": "會話已標記為未出席",
     "today": "今天",
     "tomorrow": "明天",
-    "yesterday": "昨天"
+    "yesterday": "昨天",
+    "headerToday": "今天 {{count}} 場 · 下一場 {{when}}",
+    "headerNext": "下一場 {{when}}",
+    "headerNone": "目前沒有預約",
+    "availability": "可預約時間",
+    "tabsLabel": "顯示哪些療程"
   },
   "therapistSettingsView": {
     "title": "設定",
@@ -1843,7 +2013,11 @@
       "app": "應用程式",
       "privacy": "隱私與安全",
       "help": "說明"
-    }
+    },
+    "messagingIntro": "客戶如何聯絡您，以及可以期待什麼。",
+    "allowMessagingShort": "允許療程之間傳訊息",
+    "allowMessagingDescShort": "危機言詞警示一律會通知您。此開關會立即儲存。",
+    "yourNotifications": "您的通知"
   },
   "therapistSidebar": {
     "groups": {
@@ -1904,7 +2078,20 @@
     "yourPlan": "你的計畫",
     "freeLimit": "最多 3 位客戶",
     "starterLimit": "最多 10 位客戶",
-    "pilotUntil": "作為 Theralink 試行計畫的一部分，免費使用至 {{date}}。不會向您收費。"
+    "pilotUntil": "作為 Theralink 試行計畫的一部分，免費使用至 {{date}}。不會向您收費。",
+    "perMonth": "／月",
+    "perYear": "／年",
+    "clientsUnlimited": "{{current}} 位客戶 · 無上限",
+    "clientsOf": "{{current}}／{{limit}} 位客戶",
+    "nearLimitShort": "您的客戶人數即將達到上限。",
+    "billingPeriod": "計費週期",
+    "annualSave": "年繳 · 省 30%",
+    "comparePlans": "比較方案",
+    "bestValueShort": "最超值",
+    "current": "目前方案",
+    "chooseAria": "選擇 {{plan}}",
+    "choose": "選擇",
+    "everyPlan": "所有方案皆含完整儀表板、工具、進展追蹤和 AI 療程準備。Pro 還可讓您加入有給職版主計畫。"
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "已達客戶數量上限",
@@ -2020,7 +2207,18 @@
     "videoCheckIns": "視訊 · {{count}} 次簽到",
     "joinOpensShort": "開始前 10 分鐘可加入。",
     "newRequests_one": "{{count}} 個新請求等您處理",
-    "newRequests_other": "{{count}} 個新請求等您處理"
+    "newRequests_other": "{{count}} 個新請求等您處理",
+    "bookAddClient": "新增客戶",
+    "exampleTitle": "用範例客戶練習",
+    "addExample": "新增範例客戶",
+    "quick": {
+      "workspace": "工作區"
+    },
+    "exampleHint": "查看邀請、您的清單和客戶頁面。不會寄出任何電子郵件。",
+    "nothingToday": "今天沒有預約",
+    "bookFor": "這次療程是為誰預約？",
+    "bookForBody": "選擇一位客戶，再挑日期和時間。",
+    "bookNoClients": "清單上要先有客戶，才能預約療程。"
   },
   "sessionSavingsCard": {
     "footer": "閱讀這份摘要 = 在療程開始時<1>節省約 {{minutes}} 分鐘</1>。",
@@ -2182,7 +2380,8 @@
     "previewAsClient": {
       "title": "以客戶身分預覽",
       "description": "查看客戶實際看到的您的檔案。"
-    }
+    },
+    "detailsMissing": "部分客戶資訊無法載入，其中可能包括安全標記。請勿將本頁視為一切正常。"
   },
   "welcome": {
     "meta": {
@@ -2403,7 +2602,8 @@
     "awardsLabel": "獎項",
     "publicationsLabel": "出版物",
     "feeRangeLabel": "費用範圍",
-    "memoryLinkTitle": "Thera 記得的事"
+    "memoryLinkTitle": "Thera 記得的事",
+    "memoryLinkDescription": "查看和管理 Thera 記住的關於你的事。"
   },
   "onboarding": {
     "meta": {
@@ -2557,7 +2757,14 @@
       "feePlaceholder": "例如：60",
       "slidingScaleLabel": "提供浮動收費",
       "availabilityLabel": "常規可預約時段 *",
-      "acceptingClientsLabel": "目前正在接受新客戶"
+      "acceptingClientsLabel": "目前正在接受新客戶",
+      "howIWorkLabel": "與你一起做治療是什麼感覺",
+      "howIWorkHintRequired": "你的療程給人什麼感受，以及你們一起探討什麼。",
+      "howIWorkPlaceholder": "例如：我們會一起釐清反覆出現的想法，並練習一個可以在兩次療程之間使用的小方法。",
+      "lead": "建立連結能讓治療師看到療程之間的狀況，並傳給你可以練習的內容。由你決定對方看到什麼。",
+      "chooseHow": "你想如何連結？",
+      "inviteAfterSetup": "目前還不會傳送任何東西。設定完成後，我們會讓你清楚看到治療師能看到什麼，只有在你同意後邀請才會送出。",
+      "skipNote": "還沒準備好？留空並繼續即可。之後可以從「我的治療師」建立連結。"
     },
     "step4": {
       "educationLabel": "教育與培訓",
@@ -2660,7 +2867,11 @@
       "credentials": "資格",
       "clients": "您的工作方式"
     },
-    "progressSaved": "您的進度已儲存"
+    "progressSaved": "您的進度已儲存",
+    "lifeExperience": {
+      "detailLabel": "再多說一點關於「{{label}}」的事（選填）",
+      "detailPlaceholder": "發生了什麼，以及通常在什麼時候出現"
+    }
   },
   "signup": {
     "arrays": {
@@ -2806,7 +3017,8 @@
       "body": "我們的團隊將稽核您的資質，通常在幾分鐘內完成，最長不超過 24 小時。請留意您的收件箱——一旦做出決定，我們會立即通知您。",
       "body2": "在等待期間，歡迎您以客戶的視角體驗 Theralink——試試簽到、探索各種工具，從客戶的角度感受這段體驗。",
       "viewStatus": "檢視申請狀態",
-      "exploreWhileWait": "在等待期間探索 Theralink"
+      "exploreWhileWait": "在等待期間探索 Theralink",
+      "message": "歡迎使用 Theralink。"
     },
     "step1": {
       "title": "建立您的帳戶",
@@ -3090,7 +3302,11 @@
     "inviteButton": "邀請客戶",
     "needsAttentionTitle": "需要關注",
     "needsAttentionCount_one": "{{count}} 位客戶存在當前需要審查的安全訊號",
-    "needsAttentionCount_other": "{{count}} 位客戶存在當前需要審查的安全訊號"
+    "needsAttentionCount_other": "{{count}} 位客戶存在當前需要審查的安全訊號",
+    "noClientsYet": "尚無客戶",
+    "headerSummaryAttention": "{{count}} 位現有客戶 · {{attention}} 位需要關注",
+    "headerSummary": "{{count}} 位現有客戶",
+    "addShort": "新增"
   },
   "sessionCharges": {
     "heading": "會談費用",
@@ -3112,7 +3328,12 @@
     "markPaid": "標記為已付款",
     "markUnpaid": "標記為未付款",
     "fetchError": "無法載入費用記錄，請重試。",
-    "updateError": "無法更新該費用記錄，請重試。"
+    "updateError": "無法更新該費用記錄，請重試。",
+    "refundConfirm": "要將這筆款項全額退還給客戶嗎？此操作無法復原。",
+    "refundError": "無法退還這筆款項。",
+    "refunded": "已全額退款",
+    "lateCancel": "臨時取消：費用保留",
+    "issueRefund": "全額退款"
   },
   "clientDetailPanel": {
     "backAria": "返回",
@@ -3158,7 +3379,11 @@
     "detail": {
       "type": "類型",
       "completed": "已完成",
-      "link": "連結"
+      "link": "連結",
+      "sessionType": "療程類型",
+      "sessionDate": "療程日期",
+      "due": "到期",
+      "clientNotes": "客戶的反思"
     },
     "groupEarlier": "較早",
     "filterLabel": "顯示",
@@ -3172,7 +3397,10 @@
     "statusOpen": "尚未完成",
     "headerSummary": "{{notes}} 則筆記 · 已傳送 {{practices}} 項練習",
     "practiceSent": "已傳送的練習",
-    "emptyShort": "尚未儲存任何內容。您傳送的筆記和練習會顯示在這裡。"
+    "emptyShort": "尚未儲存任何內容。您傳送的筆記和練習會顯示在這裡。",
+    "copied": "已複製",
+    "noText": "此項目沒有儲存任何文字。",
+    "copy": "複製文字"
   },
   "therapistRow": {
     "notTaking": "暫不接受新客戶",
@@ -3236,7 +3464,9 @@
     "showOlder": "顯示較早的內容",
     "beforeConnecting": "連結之前",
     "checkinNoWords": "簽到時沒有附上文字。",
-    "feelingWords": "感受詞"
+    "feelingWords": "感受詞",
+    "thisPerson": "此人",
+    "new": "新"
   },
   "assignmentReview": {
     "due": "{{date}} 到期",

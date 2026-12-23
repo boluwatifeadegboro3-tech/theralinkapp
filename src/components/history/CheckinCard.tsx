@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
+import { dateLanguage } from '@/lib/dateFormat';
 
 interface Turn { question?: string | null; answer?: string | null }
 
@@ -40,7 +41,7 @@ function eyebrow(e: Entry, t: TFunction): string {
 }
 
 function fmtTime(iso: string): string {
-  return new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toLowerCase().replace(' ', '');
+  return new Date(iso).toLocaleTimeString(dateLanguage(), { hour: 'numeric', minute: '2-digit' }).toLowerCase().replace(' ', '');
 }
 
 /**

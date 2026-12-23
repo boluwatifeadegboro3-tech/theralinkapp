@@ -168,7 +168,9 @@
     "savedDescription": "Pohdintasi on historiassasi.",
     "couldNotSaveTitle": "Tallentaminen epäonnistui",
     "couldNotSaveDescription": "Yritä uudelleen.",
-    "defaultTitle": "Pohdinta"
+    "defaultTitle": "Pohdinta",
+    "unsavedWhat": "tämä pohdinta",
+    "pageTitle": "Pohdi"
   },
   "memoryPage": {
     "heading": "<1>Muistisi</1>",
@@ -654,7 +656,9 @@
         "Lisää asioita, jotka rauhoittavat kutakin viidestä aististasi.",
         "Käytä ehdotettuja oletuksia, jos ideat ovat vähissä.",
         "Tallenna pakkisi, jotta se on valmiina aina, kun tarvitset maadoitusta."
-      ]
+      ],
+      "removeItemAriaLabel": "Poista {{item}}",
+      "addItemAriaLabel": "Lisää kohta aistille {{sense}}"
     },
     "safePlace": {
       "title": "Turvapaikan visualisointi",
@@ -838,7 +842,10 @@
       "startHereLabel": "Aloita tästä · 2 min",
       "startHereTitle": "Tilannekatsaus: miten voit tänään?",
       "startHereBody": "Muutama sana ja yksi napautus. Se muokkaa alla olevia askelia.",
-      "stepAndRest": "Askel {{n}} ja loput"
+      "stepAndRest": "Askel {{n}} ja loput",
+      "restingTitle": "Lepotauko huomiseen",
+      "restingBody": "Irrottautuminen ja kehon rauhoittuminen on osa työtä. Nähdään huomenna.",
+      "changeMind": "Muutitko mielesi? Muotoile lisää askelia"
     },
     "checkInPrompt": {
       "title": "Miten voit tänään?"
@@ -1043,7 +1050,8 @@
       "whatNext": "Mitä haluaisit tehdä seuraavaksi?",
       "continueWithFocus": "Jatka painopisteeni parissa",
       "getOtherRecommendation": "Hae toinen suositus",
-      "comeBackTomorrow": "Palaa huomenna"
+      "comeBackTomorrow": "Palaa huomenna",
+      "sameWorseAck": "Kiitos, että kerroit. Ei haittaa, ettei tämä muuttanut asioita. Eri päivinä tarvitaan eri asioita, joten kokeillaan jotain muuta."
     },
     "noticedLabels": {
       "overall": "Kokonaisuus",
@@ -1336,7 +1344,10 @@
       "seeSection": "Katso kuukautesi katsaus",
       "notEnoughData": "Tälle tai edelliselle kuukaudelle ei ole vielä kirjattu tilannekatsauksia. Katsauksesi täyttyy heti, kun teet tilannekatsauksen.",
       "daysWithEntry": "Päivät, joina teit tilannekatsauksen",
-      "ofDays": "{{count}}/{{total}}"
+      "ofDays": "{{count}}/{{total}}",
+      "scoreInfoShort": "Asteikolla 0–100, mielialan, unen, energian ja stressin arvioidesi perusteella.",
+      "goodDays": "Hyvät päivät (mieliala vähintään 7)",
+      "hardDays": "Vaikeat päivät (mieliala enintään 4)"
     },
     "weeklyFeedback": {
       "thanks": "Kiitos. Se auttaa meitä parantamaan Theralinkia.",
@@ -1903,7 +1914,10 @@
         "title": "Asetukset",
         "body": "Saatavuus, tilin tiedot ja konsolisi toiminta.",
         "actionLabel": "Avaa asetukset"
-      }
+      },
+      "clientContinuity": "Avaa asiakas nähdäksesi hänen jakamansa alkuhaastattelun, tilannekatsaukset ja kirjoitukset. Valmistaudu istuntoihin, pidä yksityisiä muistiinpanoja ja lähetä sopivia kotitehtäviä hänen työtilastaan. Vain suostumuksella annetut tiedot ovat saatavilla.",
+      "billingHubTitle": "Laskutus ja vakuutuskuitit",
+      "billingHubBody": "Yhdistä Stripe vastaanottaaksesi istuntojen korttimaksuja, lisää kuittitietosi ja esikatsele tai lataa vakuutuskuitteja. Asiakkaat löytävät omat istuntokuittinsa kohdasta Oma terapeutti. Vakuutuskuitti ei ole korvaushakemus eikä lupaus korvauksesta."
     }
   },
   "focusGoal": {
@@ -1986,7 +2000,8 @@
       "customDurationBlurb": "Valitse oma päivien määrä",
       "customDurationHelp": "7–365 päivää",
       "writeYourOwnOutcome": "Kirjoita oma",
-      "customOutcomePlaceholder": "Miltä parempi todella näyttäisi sinulle?"
+      "customOutcomePlaceholder": "Miltä parempi todella näyttäisi sinulle?",
+      "unsavedWhat": "aloittamasi tavoite"
     },
     "active": {
       "title": "Painopisteesi",
@@ -2344,7 +2359,8 @@
     "nextTitle": "Tunne olosi hieman vakaammaksi noin kahdessa minuutissa",
     "nextDismiss": "Ei nyt",
     "minutes_one": "{{count}} min",
-    "minutes_other": "{{count}} min"
+    "minutes_other": "{{count}} min",
+    "badge": "Pikatilannekatsaus · 30 s"
   },
   "savedWorkCard": {
     "title": "Tallennetut työsi",
@@ -2354,7 +2370,9 @@
     "done": "Valmis",
     "removeAriaLabel": "Poista {{label}} tallennetuista töistä",
     "removeTitle": "Poista tallennetuista töistä",
-    "seeAll": "Näytä kaikki"
+    "seeAll": "Näytä kaikki",
+    "pickUp": "Jatka siitä, mihin jäit",
+    "more": "Näytä kaikki"
   },
   "savedWorkPage": {
     "backToDashboard": "Takaisin kojelautaan",
@@ -2375,7 +2393,15 @@
       "description": "Kaikki, minkä olet aloittanut ja tallentanut. Jatka siitä, mihin jäit."
     },
     "back": "Takaisin",
-    "continue": "Jatka"
+    "continue": "Jatka",
+    "started": "Aloitettu {{when}}",
+    "markDone": "Merkitse valmiiksi",
+    "removeShort": "Poista",
+    "headingPlain": "Tallennetut työt",
+    "subtitlePlain": "Jatka siitä, mihin jäit.",
+    "emptyPlain": "Ei mitään keskeneräistä. Kaikki, minkä aloitat ja jätät kesken, odottaa täällä.",
+    "browseToolkit": "Selaa Työkalupakkia",
+    "seeFinished": "Katso valmiit työt Historiasta"
   },
   "sectionHeader": {
     "showLess": "Näytä vähemmän",
@@ -2474,7 +2500,9 @@
       "better": "Olo parani jälkeenpäin",
       "same": "Olo pysyi suunnilleen samana",
       "worse": "Olo huononi"
-    }
+    },
+    "moodValue": "Mieliala {{value}}/10",
+    "stressValue": "Stressi {{value}}/10"
   },
   "journalCard": {
     "guidedJournal": "OHJATTU PÄIVÄKIRJA",
@@ -2482,7 +2510,8 @@
     "journal": "PÄIVÄKIRJA",
     "untitledEntry": "Nimetön merkintä",
     "wordCount_one": "{{count}} sana",
-    "wordCount_other": "{{count}} sanaa"
+    "wordCount_other": "{{count}} sanaa",
+    "unsentLetter": "Lähettämätön kirje · ei koskaan lähetetty"
   },
   "entryDetailDialog": {
     "logged": "Kirjattu",
@@ -2592,7 +2621,12 @@
     "nextWithMinutes": "Seuraavaksi · {{count}} min",
     "markDone": "Merkitse tehdyksi: {{title}}",
     "completedLabel": "{{title}}: tehty",
-    "forArea": "Aihe: {{area}}"
+    "forArea": "Aihe: {{area}}",
+    "subtitleCount": "{{count}} lyhyttä askelta, yhteensä noin {{minutes}} minuuttia.",
+    "subtitleCountOnly": "{{count}} lyhyttä askelta tälle päivälle.",
+    "for": "Aihe:",
+    "emptyPlain": "Päivän askeleitasi tehdään.",
+    "refresh": "Päivitä"
   },
   "activityPage": {
     "title": "Toiminta ja putki",
@@ -2721,7 +2755,9 @@
       "title": "Mieliala ajan mittaan",
       "notEnoughData": "Mielialan tilannekatsauksia ei ole vielä tarpeeksi suuntauksen piirtämiseen.",
       "tooltip": "Mieliala: {{score}}/10",
-      "sessionDay": "Merkittyinä päivinä oli terapiaistunto"
+      "sessionDay": "Merkittyinä päivinä oli terapiaistunto",
+      "dotLegend": "Päivä, jolloin teit tilannekatsauksen",
+      "avgLegend": "Keskiarvosi ({{avg}})"
     },
     "streak": {
       "none": "Tee tilannekatsaus tänään aloittaaksesi putken.",
@@ -2747,8 +2783,10 @@
     "dismissCancel": "Peruuta",
     "dismissConfirmAction": "Ei olennainen",
     "redesign": {
-      "title": "Edistyminen"
-    }
+      "title": "Edistyminen",
+      "subtitlePlain": "Miten olet voinut, tilannekatsaustesi perusteella."
+    },
+    "showMore": "Näytä {{count}} lisää"
   },
   "historyPage": {
     "eyebrow": "Historia",
@@ -2778,7 +2816,9 @@
       "seeAll": "Näytä kaikki"
     },
     "tryAgain": "Yritä uudelleen",
-    "subtitleV2": "Kaikki kirjoittamasi yhdessä paikassa."
+    "subtitleV2": "Kaikki kirjoittamasi yhdessä paikassa.",
+    "loadMoreFailed": "Lisää merkintöjä ei voitu ladata",
+    "loadError": "Historiaasi ei voitu ladata. Tarkista yhteytesi ja yritä uudelleen."
   },
   "insightReflectionPage": {
     "defaultTitle": "Pohdinta",
@@ -2841,7 +2881,8 @@
       "therapist": "Terapeuttisi näkee tämän viikoittaisessa yhteenvedossasi.",
       "viewTimeline": "Katso historiaasi",
       "continueHome": "Jatka etusivulle"
-    }
+    },
+    "unsavedWhat": "vastauksesi näihin kysymyksiin"
   },
   "eveningRitualPage": {
     "steps": {
@@ -2879,7 +2920,9 @@
     "doneTitle": "Se riittää tältä illalta.",
     "doneBody": "Päätit päivän. Nuku, kun voit.",
     "seeInHistory": "Katso se historiassasi",
-    "backToDashboard": "Takaisin kojelautaan"
+    "backToDashboard": "Takaisin kojelautaan",
+    "stepProgress": "Vaihe {{current}}/{{total}}",
+    "unsavedWhat": "vastauksesi tämän illan kysymyksiin"
   },
   "focusAreasCard": {
     "title": "Painopistealueesi",
@@ -2943,7 +2986,19 @@
     "myDayPlaceholder": "esim. Ylös klo 7, työmatka 8–9, töissä viiteen, kuntosali tiistaisin, lapset sängyssä kahdeksalta, nukkumaan noin 11",
     "notRightNow": "En halua kertoa juuri nyt",
     "savedShort": "Tallennetut",
-    "continue": "Jatka"
+    "continue": "Jatka",
+    "detailsTitle": "Kerro meille vähän lisää",
+    "titlePlain": "Mihin haluaisit apua?",
+    "detailsSubtitlePlain": "Valinnainen. Se auttaa sovittamaan päivittäiset askeleet elämääsi.",
+    "subtitlePlain": "Valitse niin monta kuin sopii. Voit muuttaa tätä milloin tahansa.",
+    "areasLabel": "Alueet",
+    "chosenCount": "{{count}} valittu",
+    "contextTitle": "Vähän lisää, jos haluat",
+    "contextSubtitle": "Valinnainen. Rivi siitä, mitä on meneillään, auttaa Päivän painopistettä antamaan sinulle sopivia askelia.",
+    "contextPlaceholder": "Mitä tähän liittyen tapahtuu juuri nyt?",
+    "noneChosen": "Valitse ensin vähintään yksi alue.",
+    "chooseOne": "Valitse vähintään yksi",
+    "showMySteps": "Tallenna ja näytä askeleeni"
   },
   "dashboardPage": {
     "spiraling": "Kierteessä?",
@@ -3201,7 +3256,8 @@
       "partner": "kumppani",
       "mentioned": "{{label}}: mainittu {{count}} tilannekatsauksessa.",
       "better": "Niissä {{count}} tilannekatsauksessa, joissa mainittiin {{label}}, mielialasi oli tavallista korkeampi.",
-      "harder": "Niissä {{count}} tilannekatsauksessa, joissa mainittiin {{label}}, mielialasi oli tavallista matalampi."
+      "harder": "Niissä {{count}} tilannekatsauksessa, joissa mainittiin {{label}}, mielialasi oli tavallista matalampi.",
+      "helpsOn": "Auttoi {{count}} kertaa päivinä, joina mainitsit aiheen {{label}}."
     }
   },
   "notices": {
@@ -3590,7 +3646,8 @@
     "age": {
       "question": "Kuinka vanha olet?",
       "shortHint": "Auttaa räätälöimään istunnot sinulle. Terapeutti: {{name}}.",
-      "short": "Ikä"
+      "short": "Ikä",
+      "label": "Ikäsi"
     },
     "heading": "Alkuhaastattelulomakkeesi",
     "skipped": "Ohitettu",
@@ -3603,7 +3660,26 @@
     "skip": "Ohita",
     "reviewTitle": "Tarkista ja lähetä",
     "consentShort": "Suostun terapiaan Theralinkin kautta terapeutin ({{name}}) kanssa ja näiden vastausten jakamiseen hänelle.",
-    "send": "Lähetä: {{name}}"
+    "send": "Lähetä: {{name}}",
+    "presentingRequired": "Kerro ensin, mikä tuo sinut terapiaan.",
+    "ageInvalid": "Kirjoita ikäsi numerona.",
+    "country": {
+      "label": "Maa (valinnainen)",
+      "placeholder": "Esimerkiksi: Iso-Britannia"
+    },
+    "pronouns": {
+      "label": "Pronominit (valinnainen)",
+      "placeholder": "Esimerkiksi: she/her"
+    },
+    "availability": {
+      "label": "Milloin olet yleensä vapaa? (valinnainen)",
+      "placeholder": "Esimerkiksi: arki-illat, lauantaiaamut"
+    },
+    "supportPreference": {
+      "label": "Millainen tuki sopisi sinulle? (valinnainen)",
+      "placeholder": "Esimerkiksi: joku, joka antaa käytännön asioita kokeiltavaksi, tai joku, joka lähinnä kuuntelee."
+    },
+    "unsavedWhat": "tällä lomakkeella muuttamasi vastaukset"
   },
   "intakeFormCard": {
     "title": "Auta terapeuttiasi tutustumaan sinuun",
@@ -3675,7 +3751,15 @@
     "allSteps": "Näytä kaikki askeleet",
     "homework": "Kotitehtävät",
     "seeAllMoments": "Näytä kaikki Hetket",
-    "momentsBody": "Lyhyitä ohjattuja askelia vaikeaan hetkeen. Valitse lähin."
+    "momentsBody": "Lyhyitä ohjattuja askelia vaikeaan hetkeen. Valitse lähin.",
+    "allDoneTitle": "Olet valmis tältä päivältä",
+    "restingBody": "Lepääminen on osa työtä. Uudet askeleet odottavat sinua huomenaamulla.",
+    "comeBackTomorrow": "Tämä päivä on valmis. Tule huomenna takaisin hakemaan seuraavat askeleesi.",
+    "welcomeBack": "Tervetuloa takaisin. Täällä ei ole putkea suojeltavana, vain yksi pieni askel, kun olet valmis.",
+    "resetBody": "Perustuu tilannekatsaukseesi. Ota nyt minuutti tai kaksi itsellesi.",
+    "allDoneTag": "Kaikki tehty",
+    "chooseFocusAreas": "Valitse painopistealueesi",
+    "seeCompleted": "Näytä tehdyt askeleet"
   },
   "lookBack": {
     "month": "Kuukautesi katsaus",
@@ -3741,7 +3825,17 @@
   "rail": {
     "last7": "Viimeiset 7 päivää",
     "quoteSteady": "Pienet, tasaiset askeleet merkitsevät. Palaa aina, kun tarvitset.",
-    "thisWeek": "Tämä viikko"
+    "thisWeek": "Tämä viikko",
+    "steadiness": "Vakaus",
+    "steadinessNote": "Perustuu {{count}} päivään, joina teit tilannekatsauksen.",
+    "steadinessEmpty": "Tee tilannekatsaus kahtena eri päivänä, niin vakausviivasi alkaa näkyä tässä.",
+    "toolkit": "Työkalupakin harjoitukset",
+    "conversations": "Tukevat keskustelut",
+    "library": "Kirjaston materiaalit",
+    "smallSteps": "Pienet askeleet kertyvät.",
+    "weekCount": "{{count}} tilannekatsauspäivää tähän mennessä",
+    "checkedIn": "tilannekatsaus tehty",
+    "notCheckedIn": "ei tilannekatsausta"
   },
   "shareEarlier": {
     "title": "Mitä {{name}} voi nähdä",
@@ -3767,7 +3861,19 @@
   "connectSharing": {
     "rows": {
       "optional": "Valinnainen",
-      "historyTitle": "Jaa myös vanhemmat merkintäni"
+      "historyTitle": "Jaa myös vanhemmat merkintäni",
+      "askTitle": "Mitään ei ole vielä jaettu",
+      "askBody": "Kun olet hyväksynyt, kysymme, mitä haluat jakaa",
+      "safetyTitle": "Turvallisuushälytykset",
+      "safetyBody": "Jos jokin kirjoittamasi viittaa siihen, että saatat olla vaarassa, terapeutillesi voidaan ilmoittaa",
+      "stopTitle": "Lopeta milloin tahansa",
+      "stopBody": "Katkaise yhteys, ja jakaminen loppuu heti",
+      "seesTitle": "Hän näkee toimintasi",
+      "seesBody": "Tilannekatsaukset, kirjoitukset ja harjoitukset",
+      "privateTitle": "Sinä valitset, mikä on yksityistä",
+      "privateBody": "Kytke asioita pois Tietosuoja-kohdassa. Keskustelut Theran kanssa pysyvät yksityisinä.",
+      "heading": "Jos hyväksyt",
+      "historyBody": "Merkinnät ajalta ennen joulukuuta 2026. Voit muuttaa tätä myöhemmin kohdassa Oma terapeutti."
     },
     "askSees": "Aluksi ei mitään. Kun olette yhteydessä, kysymme, mitä haluat jakaa.",
     "askNever": "Mieliala-arvioitasi ja keskustelujasi Theran kanssa ei koskaan näytetä. Jos jokin kirjoittamasi viittaa siihen, että saatat olla vaarassa, terapeuttisi voi saada turvallisuushälytyksen.",
@@ -3787,7 +3893,9 @@
     "back": "Etusivu",
     "subtitle": "Lyhyttä ohjattua apua tavallisiin vaikeisiin hetkiin. Et ole yksin yhdenkään kanssa.",
     "captureTitle": "Tallenna hetki",
-    "captureBody": "Tallenna tunne, ajatus tai onnistuminen."
+    "captureBody": "Tallenna tunne, ajatus tai onnistuminen.",
+    "subtitlePlain": "Apua juuri nyt. Valitse sopiva.",
+    "urgent": "Tarvitsetko kiireellistä apua?"
   },
   "stepCheck": {
     "notNow": "Ei nyt",

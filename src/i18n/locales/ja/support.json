@@ -295,7 +295,10 @@
     "notCrisisNote": "Theraは危機対応サービスではありません。",
     "getHelpLink": "今すぐ助けを求める",
     "pausedMoment": "{{title}}の進んだところは保存されています",
-    "backToMoment": "戻る"
+    "backToMoment": "戻る",
+    "newChatShort": "新しいチャット",
+    "toneShort": "口調",
+    "pageTitle": "Theraと話す"
   },
   "crisisWatch": {
     "body": "書いてくださったことの中に、とてもつらそうなものがあります。ひとりで抱えなくて大丈夫です。今すぐ人と話すことができます。",

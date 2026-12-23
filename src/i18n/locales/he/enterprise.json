@@ -192,7 +192,8 @@
     "notInTeam": "עדיין לא בצוות · {{count}}",
     "addToTeam": "הוספת אנשים לצוות",
     "tapName": "הקישו על שם כדי לבחור צוות.",
-    "privacyLine": "תובנות צוות מוצגות רק לצוותים של {{count}} אנשים או יותר."
+    "privacyLine": "תובנות צוות מוצגות רק לצוותים של {{count}} אנשים או יותר.",
+    "peopleCount_two": "{{count}} אנשים"
   },
   "tabs": {
     "dashboard": "לוח הבקרה",
@@ -302,7 +303,8 @@
     "whoRecommendation": "ארגון הבריאות העולמי ממליץ על התערבות כאשר ציוני הרווחה יורדים מתחת ל-50%.",
     "weeklyActivitySummary": "סיכום פעילות שבועי",
     "checkInsThisWeek": "צ'ק-אינים השבוע",
-    "modulesCompleted": "יחידות שהושלמו"
+    "modulesCompleted": "יחידות שהושלמו",
+    "currentlyMembers_two": "כרגע: {{count}} חברים"
   },
   "orgBilling": {
     "errorTitle": "שגיאה",
@@ -421,7 +423,8 @@
     "search": "חיפוש לפי שם",
     "unnamed": "עדיין אין שם",
     "joinedShort": "תאריך הצטרפות: {{date}}",
-    "noMatch": "אין אף אחד בשם הזה."
+    "noMatch": "אין אף אחד בשם הזה.",
+    "peopleCount_two": "{{count}} אנשים"
   },
   "enterprisePage": {
     "enterpriseShort": "ארגונים",

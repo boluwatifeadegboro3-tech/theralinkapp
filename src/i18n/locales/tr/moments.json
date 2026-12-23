@@ -718,7 +718,8 @@
     "alsoPlaceholder": "Başka bir şey…",
     "ratherAnother": "Başka biriyle mi başlamak istersin?",
     "writeItOut": "Bunun yerine yazıya dök",
-    "offloadStepName": "Şu anda en çok ne ses çıkarıyor?"
+    "offloadStepName": "Şu anda en çok ne ses çıkarıyor?",
+    "notSaved": "Bunu kaydedemedik, ama devam edebilirsin."
   },
   "spiralling": {
     "heading": "Bunu birlikte yavaşlatalım",
@@ -947,7 +948,8 @@
     "continue": "Devam",
     "youDid": "Yaptıkların:",
     "ratherTalk": "Konuşmayı mı tercih edersin?",
-    "paused2": "Duraklatıldı"
+    "paused2": "Duraklatıldı",
+    "whoSees": "Bir terapistin varsa, bunu yalnızca yazdıklarını paylaşmayı seçtiysen görür."
   },
   "racing_heart": {
     "headingPlain": "Kalbin hızlı çarpıyor.",

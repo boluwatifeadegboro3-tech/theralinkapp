@@ -48,9 +48,11 @@
       "progress": "Kemajuan anda",
       "learnOnly": "Belajar",
       "support": "Sokongan profesional",
-      "personalise": "Peribadikan"
+      "personalise": "Peribadikan",
+      "account": "Akaun"
     },
-    "privacy": "Privasi"
+    "privacy": "Privasi",
+    "therapistConsole": "Konsol ahli terapi"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "Togol butiran ahli terapi",
@@ -156,7 +158,8 @@
       "receiptCount_one": "{{count}} resit",
       "receiptCount_other": "{{count}} resit",
       "noReceipts": "Belum ada",
-      "rateDetail": "Nama anda tidak pernah dipaparkan"
+      "rateDetail": "Nama anda tidak pernah dipaparkan",
+      "moreHint": "Privasi, resit, penilaian, putuskan sambungan"
     },
     "therapistSince": "Ahli terapi anda sejak {{month}}",
     "message": "Mesej",
@@ -174,7 +177,35 @@
     "dueOn": "Perlu siap {{date}}",
     "fromName": "Daripada {{name}}",
     "fromNameHeading": "Daripada {{name}}",
-    "markDone": "Tanda selesai"
+    "markDone": "Tanda selesai",
+    "bookASession": "Tempah sesi",
+    "noSessionBooked": "Tiada sesi ditempah",
+    "paidRequestSentTitle": "Sudah dibayar. Permintaan anda sedang dihantar",
+    "paidRequestSentShort": "Anda akan menerima pemberitahuan apabila ia dijawab. Jika ditolak, bayaran anda dikembalikan serta-merta.",
+    "paidRequestRefundedTitle": "Masa itu baru sahaja diambil",
+    "paidRequestRefundedDesc": "Bayaran anda telah dikembalikan sepenuhnya. Sila pilih masa lain.",
+    "requestRefunded": "Bayaran anda telah dikembalikan sepenuhnya.",
+    "cancelRefunded": "Bayaran anda akan dikembalikan sepenuhnya.",
+    "cancelFeeKept": "Ini kurang daripada 24 jam sebelum sesi, jadi yuran tidak dikembalikan. Anda boleh menghantar mesej kepada ahli terapi anda.",
+    "alreadyPaidSentTitle": "Anda sudah membayar untuk masa ini",
+    "alreadyPaidSentDesc": "Permintaan anda telah dihantar kepada {{name}}. Jika mereka menolak, bayaran anda dikembalikan serta-merta.",
+    "requestsAndHistory": "Permintaan dan sejarah",
+    "noSessionFreeIntro": "Sesi pertama anda dengan {{name}} ialah pengenalan percuma.",
+    "freeIntroBanner": "Sesi pertama anda dengan {{name}} ialah pengenalan percuma.",
+    "noSessionBookedHint": "Minta {{name}} berikan masa yang sesuai dengan anda.",
+    "requestASession": "Minta sesi",
+    "pastSessionsCount": "Sesi lalu ({{count}})",
+    "feeNotice": "Sesi dengan {{name}} berharga {{fee}}. Anda membayar dengan kad apabila menghantar permintaan, dan bayaran terus kepada {{name}}.",
+    "feeApproxShort": "Kira-kira {{approx}}",
+    "ratesCredit": "Kadar oleh ExchangeRate-API",
+    "nothingFromName": "Tiada apa-apa daripada {{name}} buat masa ini.",
+    "doneCount": "Selesai ({{count}})",
+    "freeIntroNote": "Sesi pertama anda dengan {{name}} ialah pengenalan percuma. Tiada apa-apa untuk dibayar.",
+    "payFirst": "Anda membayar sekarang dan {{name}} menerima permintaan anda.",
+    "payApprox": "Kira-kira {{approx}} dalam mata wang anda. Bank anda menukarnya, jadi {{name}} menerima yuran penuh.",
+    "refundIfDeclined": "Jika {{name}} menolak, bayaran anda dikembalikan serta-merta. Jika sesi yang ditempah dibatalkan oleh {{name}}, atau oleh anda sekurang-kurangnya 24 jam sebelumnya, bayaran anda juga dikembalikan.",
+    "sendFreeIntro": "Hantar permintaan pengenalan percuma",
+    "payAndSend": "Bayar {{fee}} dan hantar permintaan"
   },
   "actions": {
     "save": "Simpan",
@@ -232,7 +263,10 @@
     "builtFor": "Dibina untuk ahli terapi dan klien mereka · United Kingdom",
     "badgeGdpr": "GDPR",
     "badgeUk": "UK",
-    "linkMentalHealthApp": "Tentang aplikasi"
+    "linkMentalHealthApp": "Tentang aplikasi",
+    "linkMentalHealthGuides": "Panduan kesihatan mental",
+    "linkGuide": "Panduan pengguna",
+    "linkGetHelp": "Sokongan krisis"
   },
   "questionnaire": {
     "somethingElse": "Perkara lain...",
@@ -283,7 +317,9 @@
     "settings": "Tetapan",
     "signOut": "Log keluar",
     "searchOpen": "Cari",
-    "searchClear": "Kosongkan"
+    "searchClear": "Kosongkan",
+    "searchLabel": "Cari alat dan sumber",
+    "searchPlaceholder": "Cari sumber, alat atau apa sahaja..."
   },
   "installPrompt": {
     "inlineTitle": "Pasang aplikasi pada telefon anda",
@@ -743,7 +779,8 @@
           "body": "Tetapkan yuran dan jadual anda. Simpan pendapatan anda."
         },
         "verified": {
-          "title": "Rangkaian disahkan"
+          "title": "Rangkaian disahkan",
+          "body": "Kelayakan setiap ahli terapi diperiksa."
         }
       },
       "how": {
@@ -796,7 +833,8 @@
       "endTitle": "Luangkan masa anda untuk terapi, bukan kertas kerja.",
       "cta": "Mulakan permohonan anda",
       "perMonth": "/bulan",
-      "gbp": "Harga dalam GBP. Batalkan bila-bila masa."
+      "gbp": "Harga dalam GBP. Batalkan bila-bila masa.",
+      "clientsFree": "Klien tidak pernah membayar untuk menyertai anda, membuat semakan, melakukan amalan anda atau menghantar mesej kepada anda. Yuran sesi ditetapkan oleh anda."
     }
   },
   "questionnaireQuestions": {
@@ -857,7 +895,8 @@
   },
   "privacyNote": {
     "short": "Peribadi untuk anda.",
-    "full": "Theralink adalah peribadi untuk anda."
+    "full": "Theralink adalah peribadi untuk anda.",
+    "withTherapist": "Ahli terapi anda hanya melihat apa yang anda kongsi dalam tetapan Privasi."
   },
   "onboarding": {
     "lifeExperience": {
@@ -871,7 +910,12 @@
   "notFound": {
     "title": "404",
     "message": "Alamak! Halaman tidak ditemui",
-    "returnHome": "Kembali ke Laman Utama"
+    "returnHome": "Kembali ke Laman Utama",
+    "linkHelp": "Dapatkan sokongan krisis",
+    "linkReset": "Bertenang dalam 60 saat",
+    "linkGuides": "Baca panduan pendek",
+    "heading": "Halaman ini tiada di sini",
+    "body": "Pautan itu mungkin lama atau tersalah taip. Tiada apa yang anda simpan telah hilang."
   },
   "notificationsPage": {
     "pageTitle": "Pemberitahuan · Theralink",
@@ -1163,36 +1207,255 @@
     "settings": "Tetapan",
     "subscriptionDetail": "Pelan anda",
     "checkIns": "Semakan",
-    "name": "Nama"
+    "name": "Nama",
+    "app": "Aplikasi",
+    "practices": "Amalan",
+    "you": "Anda",
+    "focusNone": "Belum dipilih",
+    "focusMany": "{{first}} +{{count}} lagi",
+    "nameFailed": "Tidak dapat menyimpan nama anda",
+    "daysWith": "Hari bersama kami",
+    "since": "Bersama Theralink sejak {{date}}",
+    "addName": "Tambah nama",
+    "email": "E-mel",
+    "settingsDetail": "Pemberitahuan, privasi, bahasa",
+    "subscription": "Langganan",
+    "help": "Bantuan dan sokongan",
+    "signOut": "Log keluar",
+    "editName": "Nama anda",
+    "cancel": "Batal",
+    "save": "Simpan"
   },
   "back": "Kembali",
   "free": {
     "back": "Kembali",
-    "yourPlan": "Pelan anda"
+    "yourPlan": "Pelan anda",
+    "shareText": "Theralink membantu saya menjaga kesihatan mental saya. Ia percuma.",
+    "copied": "Pautan disalin",
+    "theraDaily": "Thera, sehingga 100 balasan sehari",
+    "moments": "Semua Detik dan Kit Alat",
+    "checkins": "Semakan harian dan Kemajuan",
+    "library": "Perpustakaan dan kursus",
+    "therapist": "Berhubung dengan ahli terapi anda sendiri",
+    "title": "Theralink adalah percuma",
+    "subtitle": "Semua di bawah ialah milik anda, tanpa bayaran.",
+    "planDetails": "Butiran pelan",
+    "included": "Apa yang disertakan",
+    "shareTitle": "Kongsi Theralink",
+    "shareBody": "Kenal seseorang yang boleh dibantunya? Hantarkan pautan anda kepada mereka.",
+    "shareButton": "Kongsi pautan saya",
+    "plusNote": "Mahu berbual dengan Thera lebih lagi? Thera Plus adalah pilihan: sehingga 1,000 balasan sehari dengan £4.99 sebulan.",
+    "plusLink": "Lihat Thera Plus",
+    "sessions": "Pembayaran untuk sesi dengan ahli terapi dibuat di halaman tempahan mereka."
   },
   "therapistSessionCard": {
     "cancelTitle": "Batalkan sesi ini?",
-    "minutes": "{{count}} min"
+    "minutes": "{{count}} min",
+    "join": "Sertai video",
+    "video": "Video",
+    "completed": "Selesai",
+    "cancelled": "Dibatalkan",
+    "noShow": "Tidak hadir",
+    "startingSoon": "Bermula tidak lama lagi",
+    "liveNow": "Sedang berlangsung",
+    "startsIn": "Bermula {{when}}",
+    "brief": "Taklimat",
+    "moreActions": "Tindakan lain untuk sesi ini",
+    "addGoogle": "Tambah ke Google Calendar",
+    "addOther": "Tambah ke Apple, Outlook atau lain-lain",
+    "cancelSession": "Batalkan sesi",
+    "joinNote": "Boleh disertai 10 minit sebelum bermula · Berfungsi dalam pelayar, tidak perlu aplikasi",
+    "cancelDescription": "{{name}} akan dimaklumkan bahawa sesi dibatalkan.",
+    "keep": "Kekalkan sesi"
   },
   "invitationLink": {
-    "review": "Semakan"
+    "review": "Semakan",
+    "many": "{{count}} jemputan ahli terapi sedang menunggu",
+    "one": "{{name}} menjemput anda untuk berhubung",
+    "oneNoName": "Seorang ahli terapi menjemput anda untuk berhubung"
   },
   "concept": {
-    "navPricing": "Harga"
+    "navPricing": "Harga",
+    "f": {
+      "c1t": "Sokongan pada saat itu juga",
+      "c1b": "Latihan berpandu Saat Ini untuk panik, terlalu banyak berfikir, mood rendah dan malam tanpa tidur.",
+      "c2t": "Peribadi dan selamat",
+      "c2b": "Disulitkan semasa disimpan dan dihantar. Kata-kata anda tidak pernah digunakan untuk melatih AI.",
+      "c3t": "Kemajuan dengan kata-kata anda sendiri",
+      "c3b": "Lihat apa yang membantu, diambil hanya daripada apa yang anda benar-benar tulis dan rekodkan.",
+      "c4t": "Orang sebenar apabila anda memerlukannya",
+      "c4bNoCircles": "Cari ahli terapi, hubungkan yang anda sudah jumpa, atau kongsi ringkasan dengan doktor anda.",
+      "t1t": "Pengurusan klien",
+      "t1b": "Paparan bersepadu klien, sesi, nota dan kerja antara sesi anda.",
+      "t2t": "Selamat dan patuh",
+      "t2b": "Penyulitan AES-256, peraturan akses yang ketat dan pengendalian data selaras dengan GDPR.",
+      "t3t": "Cerapan yang boleh diambil tindakan",
+      "t3b": "Ringkasan sebelum sesi yang dibina daripada apa yang klien benar-benar catatkan.",
+      "t4t": "Fleksibel untuk setiap persekitaran",
+      "t4b": "Direka untuk pengamal persendirian, amalan berkumpulan dan organisasi."
+    },
+    "featuresEyebrow": "Cara ke hadapan yang lebih berperikemanusiaan",
+    "featuresTitle": "Semua yang anda perlukan untuk penjagaan kesihatan mental yang lebih baik",
+    "featuresSub": "Alat bersepadu. Cerapan bermakna. Pengalaman yang lebih berhubung untuk semua.",
+    "forProviders": "Untuk penyedia",
+    "navProviders": "Untuk penyedia",
+    "forOrganisations": "Untuk organisasi",
+    "navOrganisations": "Untuk organisasi",
+    "previewNoteFeatures": "Contoh skrin daripada Theralink.",
+    "cardBreathing": "Latihan pernafasan",
+    "breatheIn": "Tarik nafas",
+    "resetStep1": "Perlahankan pernafasan anda",
+    "resetStep2": "Namakan 5 benda yang anda nampak",
+    "resetStep3": "Pilih satu langkah kecil seterusnya",
+    "cardReset": "Bertenang 60 saat",
+    "cardReflection": "Nota antara sesi",
+    "cardReflectionText": "Apa yang membantu hari ini, dan apa yang saya mahu bawa ke sesi saya yang seterusnya.",
+    "cardReflectionNote": "Peribadi untuk anda. Kongsi hanya jika anda memilih.",
+    "navResources": "Sumber",
+    "getStarted": "Bermula"
   },
   "safetyPlan": {
-    "edit": "Edit"
+    "edit": "Edit",
+    "makeTitle": "Buat pelan mengatasi krisis",
+    "makeBody": "Paling baik dibuat pada hari yang lebih tenang. Selepas itu ia akan ada di sini bila-bila anda memerlukannya.",
+    "helps": "Apa yang membantu saya",
+    "around": "Orang dan tempat untuk bersama",
+    "safer": "Menjadikan ruang saya lebih selamat",
+    "reasons": "Apa yang penting bagi saya",
+    "title": "Pelan mengatasi krisis saya",
+    "people": "Orang yang boleh saya hubungi",
+    "call": "Hubungi {{name}}"
   },
   "getBack": {
     "edit": "Edit",
     "thisWeek": "Minggu ini",
     "worthKnowing": "Baik untuk diketahui",
-    "copy": "Salin"
+    "copy": "Salin",
+    "reading": "Membaca apa yang anda tulis…",
+    "title": "Apa yang anda dapat semula",
+    "standsOut": "Apa yang menonjol",
+    "copied": "Disalin",
+    "doneEditing": "Selesai"
   },
   "savedNotice": {
-    "title": "Disimpan"
+    "title": "Disimpan",
+    "open": "Buka",
+    "where": "Disimpan ke kerja tersimpan anda."
   },
   "copingPlan": {
-    "close": "Tutup"
+    "close": "Tutup",
+    "saving": "Menyimpan…",
+    "clientHeading": "Pelan daya tindak anda",
+    "clientNote": "Ditulis bersama ahli terapi anda. Dikemas kini {{date}}.",
+    "emergency": "Jika anda dalam bahaya segera, gunakan halaman Dapatkan bantuan atau hubungi nombor kecemasan tempatan anda.",
+    "saveFailed": "Tidak dapat menyimpan pelan daya tindak",
+    "saved": "Pelan daya tindak dikongsi dengan klien anda",
+    "heading": "Pelan daya tindak peribadi",
+    "sharedNote": "Klien anda boleh membuka pelan ini dari Ahli terapi saya.",
+    "emptyNote": "Tulis pelan bersama untuk saat yang lebih sukar. Klien anda melihatnya sebaik sahaja anda simpan.",
+    "edit": "Lihat atau edit pelan",
+    "create": "Cipta pelan daya tindak",
+    "save": "Simpan dan kongsi"
+  },
+  "homeRail": {
+    "helpTitle": "Dapatkan bantuan sekarang",
+    "prompt1": "Banyak perkara dalam fikiran saya",
+    "prompt2": "Saya rasa cemas",
+    "prompt3": "Saya perlukan pandangan lain",
+    "theraSub": "Ruang yang menyokong, bila-bila masa.",
+    "hiName": "Hai {{name}}, apa khabar anda hari ini?",
+    "hi": "Hai, apa khabar anda hari ini?",
+    "message": "Hantar mesej kepada Thera…",
+    "helpSub": "Jika anda dalam krisis atau perlukan sokongan segera, anda tidak keseorangan.",
+    "viewResources": "Lihat sumber"
+  },
+  "languagePicker": {
+    "label": "Bahasa: {{language}}"
+  },
+  "unsaved": {
+    "title": "Keluar tanpa menyimpan?",
+    "bodyWith": "Anda akan kehilangan {{what}}. Ini tidak boleh dibuat asal.",
+    "body": "Anda akan kehilangan apa yang anda tulis di sini. Ini tidak boleh dibuat asal.",
+    "keepEditing": "Terus mengedit",
+    "discard": "Buang dan keluar"
+  },
+  "evening": {
+    "eyebrow": "Bertenang sebelum tidur",
+    "doneTitleName": "Anda sudah berbuat cukup untuk hari ini. Selamat malam, {{name}}.",
+    "doneTitle": "Anda sudah berbuat cukup untuk hari ini. Selamat malam.",
+    "doneBody": "Anda boleh letakkan telefon sekarang. Esok bermula baharu.",
+    "title": "Tutup hari dengan lembut",
+    "focusClosure": "Penutup yang tenang berkisar pada bidang pilihan anda, tanpa kerja tambahan padanya malam ini.",
+    "oneIsEnough": "Pilih satu sahaja. Itu sudah cukup untuk malam ini."
+  },
+  "quoteBand": {
+    "text": "\"Sokongan lebih baik untuk klien antara sesi. Kurang beban fikiran untuk ahli terapi.\"",
+    "attr": "Janji Theralink"
+  },
+  "emailAllNotifications": {
+    "saveFailed": "Tidak dapat menyimpan tetapan itu",
+    "label": "E-melkan pemberitahuan saya kepada saya",
+    "desc": "Terima e-mel setiap kali ada yang baharu dalam pemberitahuan anda."
+  },
+  "chatConcept": {
+    "welcome": "Hai, saya Thera.",
+    "introductionShort": "Saya di sini untuk mendengar dan membantu dengan apa sahaja yang ada dalam fikiran anda.",
+    "urgentTitle": "Perlukan sokongan segera?",
+    "urgentDescription": "Jika anda dalam krisis atau rasa tidak selamat, sila dapatkan bantuan segera.",
+    "getHelp": "Dapatkan bantuan sekarang",
+    "placeholder": "Kongsi apa yang ada dalam fikiran anda..."
+  },
+  "addClients": {
+    "byEmail": "Jemput melalui e-mel",
+    "shareLink": "Kongsi pautan jemputan anda",
+    "import": "Import senarai",
+    "title": "Tambah klien",
+    "linkTitle": "Pautan jemputan anda",
+    "linkDesc": "Kongsi pautan atau kod yang menghubungkan seseorang dengan anda."
+  },
+  "assignmentOutcome": {
+    "completedOn": "Selesai pada {{date}}",
+    "score": "Skor {{score}} · {{severity}}",
+    "noScore": "Tiada jawapan soal selidik disimpan sejak ini ditugaskan.",
+    "noNote": "Tiada nota ditinggalkan oleh klien."
+  },
+  "calendarFeedCard": {
+    "addGoogle": "Tambah ke Google Calendar",
+    "failed": "Itu tidak berjaya",
+    "failedDesc": "Tiada apa-apa diubah. Sila cuba lagi.",
+    "replaced": "Pautan baharu dicipta. Yang lama sudah tidak berfungsi.",
+    "turnedOff": "Pautan kalendar dimatikan.",
+    "addApple": "Tambah ke Apple Calendar",
+    "addOutlook": "Tambah ke Outlook",
+    "copied": "Pautan kalendar disalin",
+    "copyFailed": "Tidak dapat menyalin. Pilih pautan itu dan salin secara manual.",
+    "title": "Pautan kalendar",
+    "intro": "Lihat sesi Theralink anda dalam kalendar Google, Apple atau Outlook, bersama semua yang lain. Sesi dipaparkan sebagai \"Theralink session\" tanpa nama klien.",
+    "loadFailed": "Pautan kalendar anda tidak dapat dimuatkan sekarang. Buka semula bahagian ini untuk cuba lagi.",
+    "create": "Cipta pautan kalendar saya",
+    "linkLabel": "Pautan kalendar peribadi anda",
+    "copy": "Salin pautan",
+    "howTitle": "Cara menambahnya",
+    "howGoogle": "Google Calendar: butang di atas membukanya dengan pautan yang sudah diisi. Untuk melakukannya secara manual, gunakan komputer di calendar.google.com: Other calendars, tanda tambah, kemudian \"From URL\". Aplikasi telefon Google Calendar tidak boleh menambah pautan.",
+    "howApple": "Apple Calendar: File, kemudian \"New Calendar Subscription\". Tampal pautan itu.",
+    "howOutlook": "Outlook: Add calendar, kemudian \"Subscribe from web\". Tampal pautan itu.",
+    "delay": "Aplikasi kalendar dimuat semula mengikut jadualnya sendiri, jadi tempahan baharu mungkin mengambil masa beberapa jam untuk muncul di sana. Theralink sendiri sentiasa terkini.",
+    "secret": "Sesiapa yang mempunyai pautan ini boleh melihat masa sesi anda, jadi simpan untuk diri sendiri. Jika ia terkongsi secara tidak sengaja, gantikannya.",
+    "replace": "Ganti pautan",
+    "turnOff": "Matikan"
+  },
+  "guide": {
+    "readMore": "Baca panduan Perpustakaan: {{title}}"
+  },
+  "changeFailed": {
+    "body": "Perubahan itu tidak disimpan. Sila cuba lagi."
+  },
+  "saveFailed": {
+    "title": "Belum disimpan",
+    "body": "Kata-kata anda masih di sini. Periksa sambungan anda dan cuba lagi."
+  },
+  "loading": "Sila tunggu...",
+  "journalNewEntry": {
+    "pageTitle": "Catatan jurnal baharu"
   }
 }

@@ -14,7 +14,27 @@
     "privacySafety": "Конфіденційність і безпека",
     "helpGroup": "Допомога",
     "therapist": "Терапевт",
-    "help": "Довідка та підтримка"
+    "help": "Довідка та підтримка",
+    "dark": "Темна",
+    "system": "Автоматично",
+    "light": "Світла",
+    "large": "Великий",
+    "small": "Малий",
+    "normal": "Звичайний",
+    "appearance": "Вигляд і розмір тексту",
+    "tone": "Як говорить Thera",
+    "suggestions": "Персоналізовані пропозиції",
+    "privacy": "Конфіденційність і дані",
+    "location": "Місцезнаходження та часовий пояс",
+    "delete": "Видалити обліковий запис",
+    "subtitle": "Налаштуйте Theralink під себе.",
+    "yourApp": "Ваш застосунок",
+    "appearanceShort": "Вигляд",
+    "textSize": "Розмір тексту",
+    "yourCare": "Ваша допомога",
+    "therapistValue": "Підключити або запросити",
+    "organisationValue": "Приєднатися за кодом",
+    "feedback": "Надіслати відгук"
   },
   "module": {
     "complete": "Завершити модуль",
@@ -114,7 +134,7 @@
     "commonQuestions": "Поширені запитання",
     "start": "Початок",
     "startHere": "Почніть тут",
-    "saved": "Збережене",
+    "saved": "Збережено",
     "tryAgain": "Спробувати ще раз",
     "pickedTitle": "Підібрано для вас",
     "pickedChose": "Ви обираєте: {{label}}",
@@ -267,7 +287,9 @@
       "thursday": "Четвер",
       "friday": "П'ятниця",
       "saturday": "Субота"
-    }
+    },
+    "spotsAvailable_few": "Доступно {{count}} місця",
+    "spotsAvailable_many": "Доступно {{count}} місць"
   },
   "trackFinder": {
     "heading": "Розкажіть нам, що з вами відбувається прямо зараз",

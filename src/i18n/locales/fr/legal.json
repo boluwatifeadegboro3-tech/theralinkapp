@@ -1065,7 +1065,7 @@
       "bullet2": "<1>Vérification en deux étapes (TOTP) :</1> disponible pour chaque compte depuis la section sécurité de la page Profil. Fortement recommandée pour tout compte détenant des données de clients.",
       "bullet3": "<1>Pas d'inscriptions anonymes.</1> E-mail et mot de passe, ou connexion via Google.",
       "bullet4": "<1>Contrôle de session :</1> vous pouvez vous déconnecter de tous les autres appareils à tout moment depuis la section sécurité de votre page Profil.",
-      "bullet5": "<1>Partage avec un thérapeute :</1> tout ce que vous écrivez reste privé jusqu'à ce que vous connectiez un thérapeute. Lorsque vous acceptez un thérapeute, vos bilans deviennent visibles par ce thérapeute afin qu'il dispose d'un contexte dès le départ. Les entrées de journal et les réflexions restent privées, sauf si vous les partagez une par une, et la fin de la connexion arrête le partage.",
+      "bullet5": "<1>Partage avec un thérapeute :</1> tout ce que vous écrivez reste privé jusqu'à ce que vous choisissiez de le partager. Après la mise en relation avec un thérapeute, nous vous demandons ce qu'il peut voir, et rien n'est partagé avant votre réponse. Vous pouvez changer ce choix à tout moment dans Confidentialité, garder certaines entrées privées et arrêter tout partage en mettant fin à la connexion. Si quelque chose que vous écrivez laisse penser que vous êtes peut-être en danger, votre thérapeute peut recevoir une alerte de sécurité.",
       "bullet6": "<1>Conservation des comptes inactifs :</1> les comptes inactifs depuis 24 mois sont soft-supprimés, avec une période de grâce de 30 jours avant la suppression définitive. Les clients sont informés par e-mail avant chacune de ces étapes."
     },
     "section7": {

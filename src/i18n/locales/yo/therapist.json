@@ -1734,7 +1734,10 @@
     "emptyTitle": "Kò Sí Ohun Tuntun",
     "emptyDesc": "Àwọn àmì alábàárà àti àwọn ìmúdójúiwọ̀n pèpéle máa farahàn níhìn-ín.",
     "markRead": "Ṣàmì Rẹ̀ Bí Tí A Kà",
-    "dismiss": "Yọ Kúrò"
+    "dismiss": "Yọ Kúrò",
+    "newCount": "Tuntun: {{count}}",
+    "caughtUpShort": "O ti rí gbogbo rẹ̀",
+    "settings": "Ètò"
   },
   "therapistProfileView": {
     "title": "Ìwé Àkọsílẹ̀ Akọ́ṣẹ́mọṣẹ́",
@@ -2758,7 +2761,10 @@
       "lead": "Ìsopọ̀ ń jẹ́ kí onímọ̀-ìtọ́jú rẹ rí bí àkókò láàrin ìpàdé ṣe ń lọ, kí wọ́n sì fi ohun tí wàá fi dánra wò ránṣẹ́ sí ọ. Ìwọ lo yan ohun tí wọ́n ń rí.",
       "chooseHow": "Báwo ni o ṣe fẹ́ sopọ̀?",
       "inviteAfterSetup": "A kò tí ì fi ohunkóhun ránṣẹ́. Nígbà tí ìṣètò rẹ bá parí, a óò fi ohun tí onímọ̀-ìtọ́jú rẹ yóò lè rí gan-an hàn ọ́, ìpè náà yóò sì lọ nígbà tí o bá gbà nìkan.",
-      "skipNote": "Ṣé o kò tí ì ṣetán? Fi èyí sílẹ̀ lófìfo kí o sì máa bá a lọ. O lè sopọ̀ tó bá yá láti inú Onímọ̀-ìtọ́jú mi."
+      "skipNote": "Ṣé o kò tí ì ṣetán? Fi èyí sílẹ̀ lófìfo kí o sì máa bá a lọ. O lè sopọ̀ tó bá yá láti inú Onímọ̀-ìtọ́jú mi.",
+      "howIWorkLabel": "Bí ìtọ́jú pẹ̀lú rẹ ṣe ń rí",
+      "howIWorkHintRequired": "Bí àwọn ìpàdé pẹ̀lú rẹ ṣe ń rí àti ohun tí ẹ jọ ń ṣiṣẹ́ lé lórí.",
+      "howIWorkPlaceholder": "Fún àpẹẹrẹ: a ó jọ tú àwọn èrò tó ń padà wá, a ó sì fi ọgbọ́n kékeré kan dánra wò tí o lè lò láàrin àwọn ìpàdé."
     },
     "step4": {
       "educationLabel": "Ẹ̀kọ́ & Ìdánilẹ́kọ̀ọ́",

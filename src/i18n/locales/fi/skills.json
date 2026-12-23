@@ -98,7 +98,9 @@
     "clearSearch": "Tyhjennä haku",
     "start": "Aloitus",
     "progressOf": "{{count}}/{{total}}",
-    "minutes": "{{count}} min"
+    "minutes": "{{count}} min",
+    "learned": "Opittu",
+    "practiseToday": "Harjoittele tänään"
   },
   "toasts": {
     "practiceLoggedTitle": "Harjoitus kirjattu!",

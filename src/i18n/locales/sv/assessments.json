@@ -52,7 +52,10 @@
     "yourResponses": "Dina svar",
     "notAvailable": "Ej tillgängligt",
     "disclaimerLabel": "Friskrivning:",
-    "disclaimerText": "Detta screeninginstrument är inte ett diagnostiskt instrument. Resultaten bör diskuteras med en kvalificerad vårdgivare för korrekt utvärdering och behandlingsrekommendationer."
+    "disclaimerText": "Detta screeninginstrument är inte ett diagnostiskt instrument. Resultaten bör diskuteras med en kvalificerad vårdgivare för korrekt utvärdering och behandlingsrekommendationer.",
+    "selfHarmTitle": "Du har berättat att du har haft tankar på att skada dig själv",
+    "selfHarmBody": "Tack för att du är ärlig. Du förtjänar stöd med det här, oavsett vad din poäng säger. Prata med någon i dag. Om du kanske kommer att agera på de här tankarna, ring nödnumret nu.",
+    "selfHarmPlan": "Öppna krishjälp och min krishanteringsplan"
   },
   "reminder": {
     "title": "Påminnelse om bedömning",
@@ -134,7 +137,11 @@
       "who5": "WHO:s välmåendeindex. Positivt psykologiskt välmående",
       "dass21": "DASS-21. Tre validerade delskalor i en övergripande bedömning"
     },
-    "back": "Tillbaka"
+    "back": "Tillbaka",
+    "titlePlain": "Kontroller",
+    "introPlain2": "Några frågor för att se hur du mår.",
+    "pastResults": "Tidigare resultat",
+    "lastResult": "Senast: {{result}}"
   },
   "clinicalInfo": {
     "phq9": {

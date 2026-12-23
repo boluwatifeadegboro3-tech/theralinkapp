@@ -137,6 +137,14 @@
     "calendar": "Legg til i kalender",
     "calendarDetail": "Google, Apple eller Outlook",
     "calendarOther": "Apple, Outlook eller annet",
-    "messageDetail": "Hvis du blir forsinket"
+    "messageDetail": "Hvis du blir forsinket",
+    "briefMissing": "Noe av dette kunne ikke lastes, og det kan gjelde sikkerhetsflagg. Ikke tolk det som at alt er i orden.",
+    "endFailed": "Samtalen kunne ikke avsluttes akkurat nå",
+    "tryAgainShort": "Prøv igjen.",
+    "end": "Avslutt samtalen",
+    "endConfirm": "Avslutt samtalen",
+    "endTitle": "Avslutte samtalen for dere begge?",
+    "endBody": "Videosamtalen lukkes for deg og {{name}}, og samtalen markeres som ferdig.",
+    "keepGoing": "Fortsett"
   }
 }

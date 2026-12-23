@@ -1065,7 +1065,7 @@
       "bullet2": "<1>Kaksivaiheinen todennus (TOTP):</1> Saatavilla joka tilille profiilisivun turvallisuusosiosta. Vahvasti suositeltu kaikille tileille, joissa on asiakastietoja.",
       "bullet3": "<1>Ei anonyymejä rekisteröitymisiä.</1> Sähköposti ja salasana, tai Google-kirjautuminen.",
       "bullet4": "<1>Istunnon hallinta:</1> Voit kirjautua ulos kaikista muista laitteista milloin tahansa profiilisivusi turvallisuusosiosta.",
-      "bullet5": "<1>Jakaminen terapeutin kanssa:</1> Kaikki kirjoittamasi on yksityistä sinulle, kunnes yhdistät terapeutin. Kun hyväksyt terapeutin, tilannekatsauksesi tulevat näkyviin hänelle, jotta hänellä on konteksti alusta alkaen. Päiväkirjamerkinnät ja pohdinnat pysyvät yksityisinä, ellet jaa niitä yksitellen, ja yhteyden lopettaminen pysäyttää jakamisen.",
+      "bullet5": "<1>Jakaminen terapeutin kanssa:</1> Kaikki kirjoittamasi on yksityistä, kunnes päätät jakaa sen. Kun olet yhdistänyt terapeutin, kysymme, mitä hän saa nähdä, eikä mitään jaeta ennen kuin vastaat. Voit muuttaa tätä milloin tahansa Tietosuoja-kohdassa, pitää yksittäisiä merkintöjä yksityisinä ja lopettaa kaiken jakamisen päättämällä yhteyden. Jos jokin kirjoittamasi viittaa siihen, että saatat olla vaarassa, terapeuttisi voi saada turvallisuushälytyksen.",
       "bullet6": "<1>Passiivisten tilien säilytys:</1> Tilit, jotka ovat passiivisia 24 kuukautta, poistetaan pehmeästi 30 päivän siirtymäajalla ennen pysyvää poistoa. Asiakkaille lähetetään sähköpostia ennen molempia vaiheita."
     },
     "section7": {

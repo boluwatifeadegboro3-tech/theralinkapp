@@ -1065,7 +1065,7 @@
       "bullet2": "<1>Weryfikacja dwuetapowa (TOTP):</1> Dostępna dla każdego konta w sekcji bezpieczeństwa strony Profilu. Zdecydowanie zalecana dla każdego konta przechowującego dane klientów.",
       "bullet3": "<1>Brak anonimowych rejestracji.</1> E-mail i hasło lub logowanie przez Google.",
       "bullet4": "<1>Kontrola sesji:</1> Możesz w dowolnym momencie wylogować się ze wszystkich innych urządzeń w sekcji bezpieczeństwa strony Profilu.",
-      "bullet5": "<1>Udostępnianie terapeucie:</1> Wszystko, co piszesz, jest prywatne, dopóki nie połączysz się z terapeutą. Gdy zaakceptujesz terapeutę, Twoje odprawy stają się dla niego widoczne, dzięki czemu ma kontekst od samego początku. Wpisy w dzienniku i refleksje pozostają prywatne, chyba że udostępnisz je pojedynczo, a zakończenie połączenia zatrzymuje udostępnianie.",
+      "bullet5": "<1>Udostępnianie terapeucie:</1> Wszystko, co piszesz, jest prywatne, dopóki nie zdecydujesz się tego udostępnić. Po połączeniu z terapeutą pytamy, co może widzieć, i nic nie jest udostępniane, dopóki nie odpowiesz. Możesz to zmienić w dowolnej chwili w sekcji Prywatność, zachować wybrane wpisy jako prywatne i zatrzymać całe udostępnianie, kończąc połączenie. Jeśli coś, co napiszesz, wskazuje, że możesz być w niebezpieczeństwie, terapeuta może otrzymać alert bezpieczeństwa.",
       "bullet6": "<1>Przechowywanie nieaktywnych kont:</1> Konta nieaktywne przez 24 miesiące są miękko usuwane (soft-delete), z 30-dniowym okresem karencji przed trwałym usunięciem. Klienci są informowani e-mailem przed każdym z tych kroków."
     },
     "section7": {

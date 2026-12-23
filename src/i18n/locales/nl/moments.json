@@ -718,7 +718,8 @@
     "alsoPlaceholder": "Iets anders…",
     "ratherAnother": "Liever met iets anders beginnen?",
     "writeItOut": "Schrijf het liever van je af",
-    "offloadStepName": "Wat is nu het luidst?"
+    "offloadStepName": "Wat is nu het luidst?",
+    "notSaved": "We konden dit niet opslaan, maar je kunt gewoon doorgaan."
   },
   "spiralling": {
     "heading": "Laten we dit samen vertragen",
@@ -947,7 +948,8 @@
     "continue": "Doorgaan",
     "youDid": "Je deed:",
     "ratherTalk": "Liever erover praten?",
-    "paused2": "Gepauzeerd"
+    "paused2": "Gepauzeerd",
+    "whoSees": "Als je een therapeut hebt, ziet die dit alleen als je ervoor hebt gekozen je teksten te delen."
   },
   "racing_heart": {
     "headingPlain": "Je hart gaat tekeer.",

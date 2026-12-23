@@ -137,6 +137,14 @@
     "calendar": "Lägg till i kalendern",
     "calendarDetail": "Google, Apple eller Outlook",
     "calendarOther": "Apple, Outlook eller annan",
-    "messageDetail": "Om du blir sen"
+    "messageDetail": "Om du blir sen",
+    "briefMissing": "En del av detta kunde inte läsas in, vilket kan omfatta säkerhetsflaggor. Tolka det inte som att allt är lugnt.",
+    "endFailed": "Det gick inte att avsluta sessionen just nu",
+    "tryAgainShort": "Försök igen.",
+    "end": "Avsluta sessionen",
+    "endConfirm": "Avsluta sessionen",
+    "endTitle": "Avsluta sessionen för er båda?",
+    "endBody": "Samtalet stängs för dig och {{name}}, och sessionen markeras som avslutad.",
+    "keepGoing": "Fortsätt"
   }
 }

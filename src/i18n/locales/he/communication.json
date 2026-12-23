@@ -141,6 +141,15 @@
     "calendar": "הוספה ליומן",
     "calendarDetail": "Google, Apple או Outlook",
     "calendarOther": "Apple, Outlook או אחר",
-    "messageDetail": "אם אתם מאחרים"
+    "messageDetail": "אם אתם מאחרים",
+    "briefMissing": "חלק מזה לא נטען, ואולי זה כולל סימוני בטיחות. אל תסיקו מזה שהכול תקין.",
+    "endFailed": "לא ניתן היה לסיים את הפגישה כרגע",
+    "tryAgainShort": "נסו שוב.",
+    "end": "סיום הפגישה",
+    "endConfirm": "סיום הפגישה",
+    "endTitle": "לסיים את הפגישה לשניכם?",
+    "endBody": "השיחה תיסגר אצלכם ואצל {{name}}, והפגישה תסומן כהסתיימה.",
+    "keepGoing": "להמשיך הלאה",
+    "days_two": "{{count}} ימים"
   }
 }
