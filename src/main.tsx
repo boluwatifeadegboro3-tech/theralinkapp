@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
 import { captureAttribution } from "./lib/signupAttribution";
+import { keepBakedGuideUntilAppIsReady } from "./lib/bakedGuide";
 import { logClientError } from "./lib/logClientError";
 
 // Catches crashes outside the React tree (ErrorBoundary only sees errors
@@ -51,6 +52,8 @@ captureAttribution();
     // storage unavailable — nothing to do
   }
 })();
+
+keepBakedGuideUntilAppIsReady();
 
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

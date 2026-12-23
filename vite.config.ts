@@ -8,8 +8,9 @@ import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/supabase/vite";
 import fs from "fs";
 import type { Plugin } from "vite";
 import { PUBLIC_SHARE_META, SITEMAP_ROUTES, renderRouteHtml, renderSitemap } from "./src/lib/shareMeta";
-import { PUBLIC_GUIDES, PUBLIC_GUIDE_ROUTES, renderGuideHtml } from "./src/lib/publicGuides";
-import { GUIDE_AREAS, GUIDE_QUESTIONS } from "./src/config/guideTitles";
+import { PUBLIC_GUIDES, PUBLIC_GUIDE_ROUTES, guideTextJson, renderGuideHtml } from "./src/lib/publicGuides";
+import * as guideTitles from "./src/config/guideTitles";
+import * as libraryLists from "./src/config/libraryLists";
 import { LIBRARY_LAST_REVIEWED } from "./src/lib/guideSeo";
 import { renderLandingHtml, LANDING_ROUTES } from "./src/lib/publicLandings";
 
@@ -40,7 +41,9 @@ function publicPageSharePreviews(): Plugin {
         fs.writeFileSync(path.join(outDir, `${slug}.html`), page);
       }
       // Public Library reads: full text baked in so search engines can read them.
+      fs.mkdirSync(path.join(outDir, "library-text"), { recursive: true });
       for (const guide of PUBLIC_GUIDES) {
+        fs.writeFileSync(path.join(outDir, "library-text", `${guide.id}.json`), guideTextJson(guide));
         const dir = path.join(outDir, "library", guide.id);
         const page = renderGuideHtml(html, guide);
         fs.mkdirSync(dir, { recursive: true });
@@ -62,6 +65,7 @@ const FIRST_FILES: Record<string, { page: string; photo?: string; phonePhoto?: s
   "/emergency-calm": { page: "EmergencyCalm" },
   "/mental-health": { page: "MentalHealthHub", photo: "auth-misty-river.webp" },
   "/mental-health-app": { page: "MentalHealthApp" },
+  "/library": { page: "Library" },
 };
 
 function firstFilesPreload(): Plugin {
@@ -99,7 +103,7 @@ function firstFilesPreload(): Plugin {
         return [{
           tag: "script",
           injectTo: "head-prepend",
-          children: `(function(){var a=${JSON.stringify(pages)},f=a[location.pathname.replace(/(.)\\/$/,"$1")]||${JSON.stringify(others)},add=function(r,h){var l=document.createElement("link");l.rel=r;l.href=h;if(r==="preload")l.as="image";else l.crossOrigin="";document.head.appendChild(l)};f.s.forEach(function(h){add("modulepreload",h)});var p=matchMedia("(max-aspect-ratio: 13/20)").matches?f.n:f.w;if(p)add("preload",p)})()`,
+          children: `(function(){var a=${JSON.stringify(pages)},f=a[location.pathname.replace(/^\\/library\\/.+/,"/library").replace(/(.)\\/$/,"$1")]||${JSON.stringify(others)},add=function(r,h){var l=document.createElement("link");l.rel=r;l.href=h;if(r==="preload")l.as="image";else l.crossOrigin="";document.head.appendChild(l)};f.s.forEach(function(h){add("modulepreload",h)});var p=matchMedia("(max-aspect-ratio: 13/20)").matches?f.n:f.w;if(p)add("preload",p)})()`,
         }];
       },
     },
@@ -142,16 +146,21 @@ function usEnglishDifferences(): Plugin {
   };
 }
 
-// Pages that only list guides get the finished list of names, so they do not
-// download the full text of every guide to show their titles.
-function guideTitlesOnly(): Plugin {
+// Lists worked out from the guides are published finished, so a page that only
+// names guides does not download the full text of every one.
+function finishedLists(): Plugin {
+  const lists: [string, Record<string, unknown>][] = [
+    ["src/config/guideTitles.ts", { ...guideTitles }],
+    ["src/config/libraryLists.ts", { ...libraryLists }],
+  ];
   return {
-    name: "theralink-guide-titles-only",
+    name: "theralink-finished-lists",
     apply: "build",
     enforce: "pre",
     load(id) {
-      if (!id.split("?")[0].endsWith("src/config/guideTitles.ts")) return null;
-      return `export const GUIDE_QUESTIONS = ${JSON.stringify(GUIDE_QUESTIONS)};\nexport const GUIDE_AREAS = ${JSON.stringify(GUIDE_AREAS)};`;
+      const found = lists.find(([file]) => id.split("?")[0].endsWith(file));
+      if (!found) return null;
+      return Object.entries(found[1]).map(([name, value]) => `export const ${name} = ${JSON.stringify(value)};`).join("\n");
     },
   };
 }
@@ -173,7 +182,7 @@ export default defineConfig(({ mode }) => ({
     mode === "development" && componentTagger(),
     mcpPlugin(),
     usEnglishDifferences(),
-    guideTitlesOnly(),
+    finishedLists(),
     firstFilesPreload(),
     publicPageSharePreviews(),
     buildVersionFile(),

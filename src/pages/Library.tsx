@@ -1,13 +1,15 @@
+import '@/i18n/english/library';
 import { momentImageForPath } from '@/lib/momentImages';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Bookmark, Check, BookmarkCheck, BookOpen, ChevronDown, Clock, History, MessageCircle, Zap } from 'lucide-react';
-import { LIBRARY_GUIDE_CATEGORIES, LIBRARY_GUIDES, LIBRARY_SUBTOPICS, guidesInCategory, subtopicFor, type LibraryGuide, type LibraryGuideCategory } from '@/config/libraryGuides';
+import type { LibraryGuideCategory } from '@/config/libraryGuides';
+import { LIBRARY_LIST, PHRASE_LIST, SUBTOPICS, TOPIC_LIST, WELLBEING_AREAS, type GuideListing } from '@/config/libraryLists';
+import { tookOverBakedGuide } from '@/lib/bakedGuide';
+import { loadAllGuideText, useGuideText, type GuideText } from '@/lib/guideText';
 import { ListenToGuide } from '@/components/library/ListenToGuide';
-import { HUMAN_WELLBEING_MAP, WELLBEING_TOPIC_GUIDES } from '@/config/humanWellbeingMap';
 import { AREA_SHORT, LIBRARY_THEMES, START_HERE_GUIDES, areaPhoto } from '@/config/libraryThemes';
-import { SEARCH_PHRASE_GUIDES } from '@/config/searchPhraseGuides';
 import { Input } from '@/components/ui/input';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
@@ -16,7 +18,6 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { PageContainer } from '@/components/layout/PageContainer';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { NeedFinder, type FinderItem } from '@/components/toolkit/NeedFinder';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useAdaptiveOrder } from '@/hooks/useAdaptiveOrder';
@@ -25,7 +26,6 @@ import { flattenItemIds, focusAreaLabel } from '@/lib/lifeExperiences';
 import { cn } from '@/lib/utils';
 import { toLessonBlocks } from '@/lib/lessonText';
 import { formatGuideDate, guideUpdated, relatedGuides } from '@/lib/guideSeo';
-import { PUBLIC_GUIDES } from '@/lib/publicGuides';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import anxietyPhoto from '@/assets/topic-anxiety.webp';
 import lowMoodPhoto from '@/assets/topic-low-mood.webp';
@@ -118,13 +118,21 @@ const GUIDE_PHOTOS: Record<string, string> = {
   'movement-and-mood': sunlitForestPhoto,
 };
 
+/** Every read with its own address, in the order the public pages use. */
+const ALL_READS: GuideListing[] = [...LIBRARY_LIST, ...PHRASE_LIST, ...TOPIC_LIST];
+
+const guidesInCategory = (category: LibraryGuideCategory) =>
+  LIBRARY_LIST.filter((g) => g.category === category || g.alsoIn?.some((a) => a.category === category));
+
+const subtopicFor = (g: GuideListing, category: LibraryGuideCategory) =>
+  g.category === category ? g.subtopic : g.alsoIn?.find((a) => a.category === category)?.subtopic;
+
 /**
  * /library — On-demand reading. Describe what you are looking for and the
  * right reads are offered; otherwise browse the programmes.
  *
- * Guide content itself stays in the static LIBRARY_GUIDES config (read
- * synchronously by the Moment recommendation engine, with no per-user
- * mutation of its own). Per-user interaction with a guide -- bookmarked,
+ * The page carries a light list of every read; the text of the one being read
+ * is fetched when it opens (src/lib/guideText.ts). Per-user interaction with a guide -- bookmarked,
  * last viewed -- is real user data, so it lives in user_library_guide_state.
  */
 /** Theme names contain spaces and commas, which are not allowed inside an id reference. */
@@ -179,21 +187,23 @@ export default function Library() {
   const { guideId } = useParams();
   // A read opens from its own public address (/library/<id>) or the older ?guide= link.
   const wantedGuide = guideId ?? params.get('guide');
-  const guide = LIBRARY_GUIDES.find((g) => g.id === wantedGuide) ?? SEARCH_PHRASE_GUIDES.find((g) => g.id === wantedGuide) ?? WELLBEING_TOPIC_GUIDES.find((g) => g.id === wantedGuide) ?? null;
+  const guide = ALL_READS.find((g) => g.id === wantedGuide) ?? null;
+  const { text: guideText, failed: guideTextFailed, retry: retryGuideText } = useGuideText(guide?.id);
   usePageMeta({
     title: guide ? guide.title : t('libraryPage.pageTitle'),
     description: guide ? guide.summary : t('libraryPage.pageDescription'),
   });
+  const topic = guide && /^\d+$/.test(params.get('topic') ?? '') ? params.get('topic') : null;
+  useEffect(() => { if (!tookOverBakedGuide()) window.scrollTo({ top: 0 }); }, [guide?.id, params]);
+  // A link to one part of a read can only be followed once its text is there.
+  const hasText = guideText !== null;
   useEffect(() => {
-    const topic = params.get('topic');
-    if (guide && topic && /^\d+$/.test(topic)) {
-      document.getElementById(`topic-${topic}`)?.scrollIntoView({ block: 'start' });
-    } else window.scrollTo({ top: 0 });
-  }, [guide?.id, params]);
+    if (topic && hasText) document.getElementById(`topic-${topic}`)?.scrollIntoView({ block: 'start' });
+  }, [guide?.id, topic, hasText, params]);
   const [tracks, setTracks] = useState<{ id: string; name: string; description: string | null }[]>([]);
   const [section, setSection] = useState<'reads' | 'programmes'>(() => (new URLSearchParams(window.location.search).get('section') === 'programmes' ? 'programmes' : 'reads'));
   const [activeCategory, setActiveCategory] = useState<LibraryGuideCategory | null>(null);
-  const activeArea = HUMAN_WELLBEING_MAP.find(area => area.id === params.get('area'));
+  const activeArea = WELLBEING_AREAS.find(area => area.id === params.get('area'));
   const [readSearch, setReadSearch] = useState('');
   const [lessonCounts, setLessonCounts] = useState<Record<string, number>>({});
   const [guideState, setGuideState] = useState<Map<string, { bookmarked: boolean; last_viewed_at: string | null }>>(new Map());
@@ -240,7 +250,7 @@ export default function Library() {
           return next;
         });
       });
-    // guide is re-derived from LIBRARY_GUIDES.find() every render, so depending
+    // guide is re-derived from LIBRARY_LIST.find() every render, so depending
     // on the object itself (rather than its stable id) would re-run this on
     // every render instead of only when the viewed guide actually changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -275,8 +285,8 @@ export default function Library() {
       .filter(([, state]) => state.last_viewed_at)
       .sort((a, b) => new Date(b[1].last_viewed_at!).getTime() - new Date(a[1].last_viewed_at!).getTime())
       .slice(0, 5)
-      .map(([guideId]) => LIBRARY_GUIDES.find((g) => g.id === guideId))
-      .filter((g): g is typeof LIBRARY_GUIDES[number] => Boolean(g));
+      .map(([guideId]) => LIBRARY_LIST.find((g) => g.id === guideId))
+      .filter((g): g is GuideListing => Boolean(g));
   }, [guideState]);
 
   const featured = FEATURED_PROGRAMMES
@@ -286,11 +296,6 @@ export default function Library() {
     })
     .filter((x): x is { id: string; name: string; description: string | null; photo: string } => Boolean(x));
 
-  // eslint-disable-next-line react-hooks/preserve-manual-memoization -- reviewed: deps array already captures every component-scope value this closure uses (tracks); LIBRARY_GUIDES is a module-level constant
-  const finderItems = useMemo<FinderItem[]>(() => [
-    ...LIBRARY_GUIDES.map((g) => ({ id: `guide:${g.id}`, title: g.title, detail: g.summary, kind: 'Short read', meta: `${g.minutes} min`, text: `${g.title} ${g.summary} ${g.category} ${g.subtopic ?? ''} ${g.sections.map((x) => x.heading).join(' ')}` })),
-    ...tracks.map((tr) => ({ id: `track:${tr.id}`, title: tr.name, detail: tr.description ?? '', kind: 'Programme', text: `${tr.name} ${tr.description ?? ''}` })),
-  ], [tracks]);
   const featuredIds = new Set(featured.map((f) => f.id));
   const EXTRA_PHOTOS = [sleepPhoto, griefPhoto, riverPhoto, hillsPhoto, groundingPhoto, overthinkingPhoto, valleyPhoto, mistyForestPhoto, sunlitForestPhoto, stonesPhoto, cosyPhoto];
   const allProgrammes = [
@@ -300,8 +305,8 @@ export default function Library() {
 
   const selectedCategory = activeArea?.category ?? activeCategory;
   const visibleGuides = selectedCategory ? guidesInCategory(selectedCategory).filter(item => !item.id.startsWith('wellbeing-')) : [];
-  const subtopics = selectedCategory ? LIBRARY_SUBTOPICS[selectedCategory] : undefined;
-  const guideGroups: { heading?: string; guides: LibraryGuide[] }[] = selectedCategory
+  const subtopics = selectedCategory ? SUBTOPICS[selectedCategory] : undefined;
+  const guideGroups: { heading?: string; guides: GuideListing[] }[] = selectedCategory
     ? subtopics
       ? [...subtopics.map((h) => ({ heading: h, guides: visibleGuides.filter((g) => subtopicFor(g, selectedCategory) === h) })), { heading: 'More in this area', guides: visibleGuides.filter(g => !subtopics.includes(subtopicFor(g, selectedCategory) ?? '')) }].filter((grp) => grp.guides.length > 0)
       : [{ guides: visibleGuides }]
@@ -318,7 +323,20 @@ export default function Library() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, [guide]);
-  const searchResults = readSearch.trim() ? LIBRARY_GUIDES.filter(item => `${item.title} ${item.summary} ${item.sections.map(section => section.body).join(' ')}`.toLowerCase().includes(readSearch.trim().toLowerCase())) : [];
+  // Titles and summaries match at once; matches inside the reads join them as
+  // soon as the full text has loaded.
+  const searching = readSearch.trim().length > 0;
+  const [allText, setAllText] = useState<Map<string, GuideText> | null>(null);
+  const [allTextFailed, setAllTextFailed] = useState(false);
+  useEffect(() => {
+    if (!searching || allText) return;
+    let current = true;
+    loadAllGuideText()
+      .then((all) => { if (current) setAllText(all); })
+      .catch(() => { if (current) setAllTextFailed(true); });
+    return () => { current = false; };
+  }, [searching, allText]);
+  const searchResults = searching ? LIBRARY_LIST.filter(item => `${item.title} ${item.summary} ${allText?.get(item.id)?.sections.map(section => section.body).join(' ') ?? ''}`.toLowerCase().includes(readSearch.trim().toLowerCase())) : [];
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
@@ -344,7 +362,7 @@ export default function Library() {
           <SmartBackButton label="" size="icon" ariaLabel={t('libraryPage.backAriaLabel')} className="h-10 w-10 text-foreground" />
         </div>
         <div className="absolute right-3 top-3 flex items-start gap-2">
-          <div className="[&>div]:mt-0 [&_button]:h-10 [&_button]:border-0 [&_button]:bg-card/95 [&_button]:text-foreground [&_[role=status]]:rounded-xl [&_[role=status]]:bg-card/95 [&_[role=status]]:p-2"><ListenToGuide compact guideId={guide.id} text={[guide.title, guide.summary, ...guide.sections.flatMap((s) => [s.heading, s.body])].join('. ')} /></div>
+          <div className="[&>div]:mt-0 [&_button]:h-10 [&_button]:border-0 [&_button]:bg-card/95 [&_button]:text-foreground [&_[role=status]]:rounded-xl [&_[role=status]]:bg-card/95 [&_[role=status]]:p-2">{guideText && <ListenToGuide compact guideId={guide.id} text={[guide.title, guide.summary, ...guideText.sections.flatMap((s) => [s.heading, s.body])].join('. ')} />}</div>
           {user && (
             <Button
               variant="ghost"
@@ -370,8 +388,9 @@ export default function Library() {
           <p className="mt-1.5 text-[16px] leading-7 text-foreground">{guide.summary}</p>
           <p className="mt-2 text-[12.5px] text-muted-foreground">{t('libraryPage.lastReviewed', 'Last reviewed')} <time dateTime={guideUpdated(guide)}>{formatGuideDate(guideUpdated(guide))}</time></p>
         </section>
+        {guideText ? <>
         <div className="mt-8 space-y-8">
-          {guide.sections.map((sec, secIndex) => (
+          {guideText.sections.map((sec, secIndex) => (
             <Fragment key={sec.heading}>
             <section id={`topic-${secIndex}`}>
               <h3 className="font-display text-[22px] text-foreground mb-2">{sec.heading}</h3>
@@ -397,11 +416,11 @@ export default function Library() {
             </Fragment>
           ))}
         </div>
-        {guide.faq && guide.faq.length > 0 && (
+        {guideText.faq && guideText.faq.length > 0 && (
           <section aria-labelledby="guide-faq" className="mt-10">
             <h2 id="guide-faq" className="font-display text-[22px] text-foreground mb-3">{t('libraryPage.commonQuestions', 'Common questions')}</h2>
             <div className="divide-y divide-border/70 rounded-3xl border border-card-border bg-card">
-              {guide.faq.map((f) => (
+              {guideText.faq.map((f) => (
                 <Collapsible key={f.q}>
                   <CollapsibleTrigger className="group flex w-full items-center justify-between gap-3 px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest">
                     <h3 className="text-[15.5px] font-semibold text-foreground">{f.q}</h3>
@@ -415,8 +434,19 @@ export default function Library() {
             </div>
           </section>
         )}
+        </> : guideTextFailed ? (
+          <div role="alert" className="mt-8 rounded-3xl border border-card-border bg-card p-5">
+            <p className="text-[16px] leading-7 text-foreground">{t('libraryPage.couldNotLoad', 'This read could not load. Check your connection and try again.')}</p>
+            <Button type="button" variant="outline" className="mt-3 rounded-full" onClick={retryGuideText}>{t('libraryPage.tryAgain', 'Try again')}</Button>
+          </div>
+        ) : (
+          <div role="status" className="mt-8 space-y-3">
+            <span className="sr-only">{t('common:actions.loading')}</span>
+            {['w-1/2', 'w-full', 'w-full', 'w-11/12', 'w-full', 'w-3/4'].map((width, i) => <span key={i} aria-hidden="true" className={cn('block h-4 rounded-full bg-muted', width)} />)}
+          </div>
+        )}
         {(() => {
-          const related = relatedGuides(guide, PUBLIC_GUIDES);
+          const related = relatedGuides(guide, ALL_READS);
           return related.length > 0 && (
             <nav aria-labelledby="guide-related" className="mt-10">
               <h2 id="guide-related" className="font-display text-[22px] text-foreground mb-3">{t('libraryPage.relatedReads', 'Related reads')}</h2>
@@ -437,7 +467,7 @@ export default function Library() {
           );
         })()}
         <Link
-          to={guide.id === 'wellbeing-professional-help' ? '/therapists' : `/thera?from=focus_step&ref=${encodeURIComponent(guide.talkPrompt ?? `I just read "${guide.title}". Can we talk about it?`)}`}
+          to={guide.id === 'wellbeing-professional-help' ? '/therapists' : `/thera?from=focus_step&ref=${encodeURIComponent(guideText?.talkPrompt ?? `I just read "${guide.title}". Can we talk about it?`)}`}
           className="mt-4 flex items-center justify-between rounded-full border border-border px-6 py-4 text-foreground font-medium transition-colors hover:border-primary/40"
         >
           {guide.id === 'wellbeing-professional-help' ? 'Find a therapist' : 'Talk it through with Thera'} <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -446,12 +476,14 @@ export default function Library() {
           Go back
         </Button>
         <section className="mt-10 pt-6 border-t border-border">
+          {guideText && <>
           <h3 className="text-xs uppercase tracking-[0.14em] text-muted-foreground mb-3">References</h3>
           <ol className="space-y-2 list-decimal pl-5">
-            {guide.references.map((r) => (
+            {guideText.references.map((r) => (
               <li key={r} className="text-xs leading-5 text-muted-foreground">{r}</li>
             ))}
           </ol>
+          </>}
           <p className="text-xs text-muted-foreground mt-4 italic">For learning only. It does not replace advice from your therapist or doctor.</p>
         </section>
       </PageContainer>
@@ -544,7 +576,7 @@ export default function Library() {
 
         <section>
           <Input type="search" aria-label="Search Library reads" placeholder="Search topics and reads" value={readSearch} onChange={event => setReadSearch(event.target.value)} className="mb-5" />
-          {readSearch.trim() ? <div className="space-y-3"><h2 className="font-display text-xl">{searchResults.length} matching reads</h2>{searchResults.map(item => <Button key={item.id} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => navigate(`/library/${item.id}`)}><span>{item.title}<span className="mt-1 block text-xs text-muted-foreground">{item.minutes} min</span></span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}</div> : <>
+          {readSearch.trim() ? <div className="space-y-3"><h2 className="font-display text-xl" aria-live="polite">{!allText && !allTextFailed && searchResults.length === 0 ? t('libraryPage.searching', 'Searching…') : `${searchResults.length} matching reads`}</h2>{searchResults.map(item => <Button key={item.id} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => navigate(`/library/${item.id}`)}><span>{item.title}<span className="mt-1 block text-xs text-muted-foreground">{item.minutes} min</span></span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}</div> : <>
 
           {!selectedCategory ? (
             <div className="space-y-9">
@@ -553,8 +585,8 @@ export default function Library() {
                 <HorizontalScroll label={picks.length ? t('libraryPage.pickedReads', 'Reads picked for you') : t('libraryPage.startHereReads', 'Start here reads')} className="mt-3">
                   {[
                     ...picks,
-                    ...START_HERE_GUIDES.map((id) => LIBRARY_GUIDES.find((g) => g.id === id))
-                      .filter((g): g is LibraryGuide => !!g && !picks.some((p) => p.guide.id === g.id))
+                    ...START_HERE_GUIDES.map((id) => LIBRARY_LIST.find((g) => g.id === id))
+                      .filter((g): g is GuideListing => !!g && !picks.some((p) => p.guide.id === g.id))
                       .map((guide) => ({ guide, reason: '', momentPath: undefined as string | undefined })),
                   ].slice(0, 4).map(({ guide: g, reason, momentPath }, i) => (
                     <Link key={g.id} to={`/library/${g.id}`} className="relative block h-40 w-[250px] shrink-0 overflow-hidden rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
@@ -575,7 +607,7 @@ export default function Library() {
                 </HorizontalScroll>
               </section>
               {LIBRARY_THEMES.map((theme) => {
-                const areas = theme.areas.map((id) => HUMAN_WELLBEING_MAP.find((a) => a.id === id)).filter((a): a is (typeof HUMAN_WELLBEING_MAP)[number] => !!a);
+                const areas = theme.areas.map((id) => WELLBEING_AREAS.find((a) => a.id === id)).filter((a): a is (typeof WELLBEING_AREAS)[number] => !!a);
                 if (!areas.length) return null;
                 return (
                   <section key={theme.title} aria-labelledby={themeHeadingId(theme.title)}>
@@ -583,7 +615,7 @@ export default function Library() {
                     <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                       {areas.map((area) => (
                         <button key={area.id} type="button" onClick={() => setParams({ area: area.id })} aria-label={area.title} className="relative h-28 overflow-hidden rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
-                          <img src={areaPhoto(area.id)} alt="" width={400} height={280} className="absolute inset-0 h-full w-full object-cover" />
+                          <img src={areaPhoto(area.id)} alt="" loading="lazy" width={400} height={280} className="absolute inset-0 h-full w-full object-cover" />
                           <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/25 to-transparent" aria-hidden="true" />
                           <span aria-hidden="true" className="absolute inset-x-3 bottom-2.5 font-display text-[16px] leading-tight text-background">{AREA_SHORT[area.id] ?? area.title}</span>
                         </button>
@@ -592,11 +624,11 @@ export default function Library() {
                   </section>
                 );
               })}
-              {HUMAN_WELLBEING_MAP.some((a) => !LIBRARY_THEMES.some((th) => th.areas.includes(a.id))) && (
+              {WELLBEING_AREAS.some((a) => !LIBRARY_THEMES.some((th) => th.areas.includes(a.id))) && (
                 <section aria-labelledby="theme-more">
                   <h2 id="theme-more" className="mb-3 font-display text-xl text-foreground">{t('libraryPage.themes.more', 'More')}</h2>
                   <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                    {HUMAN_WELLBEING_MAP.filter((a) => !LIBRARY_THEMES.some((th) => th.areas.includes(a.id))).map((area) => (
+                    {WELLBEING_AREAS.filter((a) => !LIBRARY_THEMES.some((th) => th.areas.includes(a.id))).map((area) => (
                       <button key={area.id} type="button" onClick={() => setParams({ area: area.id })} className="rounded-2xl border border-card-border bg-card px-3 py-4 text-left font-display text-[16px] text-foreground">{area.title}</button>
                     ))}
                   </div>
@@ -609,7 +641,7 @@ export default function Library() {
               <div className="mb-5">
                 <h2 className="font-display text-2xl text-foreground">{activeArea?.title ?? t(`libraryPage.categories.${selectedCategory}`)}</h2>
               </div>
-              {activeArea && <div className="mb-8 space-y-3">{activeArea.topics.map((topic, index) => <Button key={topic.title} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => navigate(`/library/${WELLBEING_TOPIC_GUIDES.find(g => g.id.startsWith(`wellbeing-${activeArea.id}-`) && g.title === topic.title)?.id ?? `wellbeing-${activeArea.id}?topic=${index}`}`)}><span>{topic.title}</span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}{activeArea.id === 'professional-help' && <Link to="/get-help" className="block font-medium text-destructive underline">Get urgent human support</Link>}</div>}
+              {activeArea && <div className="mb-8 space-y-3">{activeArea.topics.map((topicTitle, index) => <Button key={topicTitle} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => navigate(`/library/${TOPIC_LIST.find(g => g.id.startsWith(`wellbeing-${activeArea.id}-`) && g.title === topicTitle)?.id ?? `wellbeing-${activeArea.id}?topic=${index}`}`)}><span>{topicTitle}</span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}{activeArea.id === 'professional-help' && <Link to="/get-help" className="block font-medium text-destructive underline">Get urgent human support</Link>}</div>}
               {guideGroups.map((grp) => (
                 <div key={grp.heading ?? selectedCategory} className="mb-7 last:mb-0">
                   {grp.heading && <h3 className="mb-3 font-display text-lg text-foreground">{grp.heading}</h3>}
@@ -621,7 +653,7 @@ export default function Library() {
                           {guideState.get(g.id)?.bookmarked && <BookmarkCheck className="absolute right-3 top-3 z-10 h-4 w-4 text-primary" aria-hidden />}
                           {photo && <div className="aspect-[16/7] overflow-hidden"><img src={photo} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transform-none" /></div>}
                           <div className="p-4">
-                            <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground"><BookOpen className="h-3.5 w-3.5 text-primary" /> {g.minutes} min · {g.references.length} sources</div>
+                            <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground"><BookOpen className="h-3.5 w-3.5 text-primary" /> {g.minutes} min · {g.sources} sources</div>
                             <p className="pr-5 font-medium leading-snug text-foreground">{g.title}</p>
                             <p className="mt-1 text-sm leading-snug text-muted-foreground">{g.summary}</p>
                           </div>

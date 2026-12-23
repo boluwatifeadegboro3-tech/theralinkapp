@@ -139,7 +139,7 @@ const SecurityFAQ = lazyWithRetry(() => import("./pages/SecurityFAQ"));
 const IncidentResponse = lazyWithRetry(() => import("./pages/IncidentResponse"));
 const ResponsibleDisclosure = lazyWithRetry(() => import("./pages/ResponsibleDisclosure"));
 const DPIA = lazyWithRetry(() => import("./pages/DPIA"));
-const Library = lazyWithRetry(() => import("./pages/Library"));
+const Library = lazyWithRetry(() => import("./pages/Library"), FIRST_SCREEN);
 const Saved = lazyWithRetry(() => import("./pages/Saved"));
 const MomentsAll = lazyWithRetry(() => import("./pages/MomentsAll"));
 const SmartSearch = lazyWithRetry(() => import("./pages/Search"));

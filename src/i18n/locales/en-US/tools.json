@@ -482,6 +482,16 @@
             "title": "Relapse prevention plan",
             "description": "Know your warning signs and what helps",
             "time": "10 min"
+          },
+          "early-warning-signs": {
+            "title": "My early warning signs",
+            "description": "Catch changes early and know what to do",
+            "time": "7 min"
+          },
+          "urge-plan": {
+            "title": "When the urge comes",
+            "description": "What to try and who to contact",
+            "time": "6 min"
           }
         }
       },
