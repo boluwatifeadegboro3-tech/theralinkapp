@@ -116,7 +116,6 @@ export default function InsightReflection() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState<null | {
     savedAt: string;
-    hasTherapist: boolean;
   }>(null);
 
   const canSave = answers.some((a) => a.trim().length >= 3);
@@ -139,16 +138,7 @@ export default function InsightReflection() {
         .limit(1)
         .maybeSingle();
 
-      // 2) Detect whether the user has a connected therapist so the
-      //    success screen tells the truth about who will see it.
-      const { count: therapistCount } = await supabase
-        .from('therapist_clients')
-        .select('id', { count: 'exact', head: true })
-        .eq('client_user_id', user.id)
-        .eq('status', 'active');
-      const hasTherapist = (therapistCount ?? 0) > 0;
-
-      // 3) Fold the guided prompts + answers into q1/a1/q2/a2 so it renders
+      // 2) Fold the guided prompts + answers into q1/a1/q2/a2 so it renders
       //    correctly in the existing history UI, and persist full linkage.
       const q1 = questions[0];
       const a1 = answers[0].trim();
@@ -173,7 +163,7 @@ export default function InsightReflection() {
         });
       if (error) throw error;
 
-      // 4) Mark the source notice completed so it won't resurface.
+      // 3) Mark the source notice completed so it won't resurface.
       if (notice?.key) {
         await (supabase as unknown as { from: (t: string) => { insert: (v: Record<string, unknown>) => Promise<unknown> } })
           .from('theralink_notices_dismissed')
@@ -199,7 +189,6 @@ export default function InsightReflection() {
 
       setSaved({
         savedAt: new Date().toISOString(),
-        hasTherapist,
       });
     } catch (e) {
       const message = e instanceof Error ? e.message : t('insightReflectionPage.pleaseTryAgain');
@@ -273,11 +262,6 @@ export default function InsightReflection() {
             <SuccessLine icon={<TrendingUp className="h-4 w-4" />}>
               <Trans i18nKey="insightReflectionPage.success.progress" ns="dashboard" components={{ strong: <strong /> }} />
             </SuccessLine>
-            {saved.hasTherapist && (
-              <SuccessLine icon={<CheckCircle2 className="h-4 w-4" />}>
-                {t('insightReflectionPage.success.therapist')}
-              </SuccessLine>
-            )}
           </ul>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>

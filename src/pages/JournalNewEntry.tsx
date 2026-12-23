@@ -164,7 +164,7 @@ export default function JournalNewEntry() {
         }}
       >
         <div
-          className="max-w-2xl mx-auto md:mx-0 md:ml-0 md:pl-2"
+          className="mx-auto max-w-2xl md:mx-0 md:max-w-none md:px-2"
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
