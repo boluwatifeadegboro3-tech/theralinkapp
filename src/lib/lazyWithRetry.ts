@@ -40,7 +40,7 @@ const waitForOnline = () =>
  *
  * The page's English is fetched alongside it, so no screen shows before its
  * words. Pass `firstScreenTextOnly` only for a page whose text is all in
- * src/i18n/english/firstScreens.ts.
+ * src/i18n/english/firstScreens.ts or imported by the page itself.
  */
 export function lazyWithRetry<T extends ComponentType<Record<string, unknown>>>(
   importer: () => Promise<{ default: T }>,

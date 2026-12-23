@@ -1,4 +1,4 @@
-import { LIBRARY_GUIDES } from '@/config/libraryGuides';
+import { LIBRARY_LIST } from '@/config/libraryLists';
 
 /**
  * Rules-based Moment -> Toolkit/Library recommendation
@@ -18,7 +18,7 @@ import { LIBRARY_GUIDES } from '@/config/libraryGuides';
  */
 
 interface MomentRecommendation {
-  /** A LIBRARY_GUIDES id. Both suggestions below are derived from it, so
+  /** A LIBRARY_LIST id. Both suggestions below are derived from it, so
    * the Toolkit suggestion and the Library suggestion for the same
    * trigger always point at the same underlying approach. */
   guideId: string;
@@ -58,7 +58,7 @@ export function getRecommendedActions(triggerText: string | undefined | null): R
   if (!text) return [];
   const rule = RULES.find((r) => r.pattern.test(text));
   if (!rule) return [];
-  const guide = LIBRARY_GUIDES.find((g) => g.id === rule.guideId);
+  const guide = LIBRARY_LIST.find((g) => g.id === rule.guideId);
   if (!guide) return [];
 
   const actions: RecommendedAction[] = [];

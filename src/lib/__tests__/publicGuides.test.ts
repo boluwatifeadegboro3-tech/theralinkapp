@@ -79,7 +79,7 @@ describe('search extras on every read', () => {
     expect(related.map((r) => r.id)).not.toContain(g.id);
     expect(related.every((r) => r.category === 'sleep' || (r.alsoIn ?? []).some((a) => a.category === 'sleep') || /sleep|stress/i.test(`${r.title} ${r.summary}`))).toBe(true);
     const html = renderGuideHtml(indexHtml, g);
-    expect(html).toContain('<h2>Related reads</h2>');
+    expect(html).toMatch(/<h2[^>]*>Related reads<\/h2>/);
     expect(html).toContain(`href="/library/${related[0].id}"`);
   });
 
@@ -89,7 +89,7 @@ describe('search extras on every read', () => {
     expect(html).toContain(`datetime="${LIBRARY_LAST_REVIEWED}"`);
     expect(html).toContain('"dateModified":"' + LIBRARY_LAST_REVIEWED + '"');
     expect(html).toContain('"@type":"FAQPage"');
-    expect(html).toContain('<h2>Common questions</h2>');
+    expect(html).toMatch(/<h2[^>]*>Common questions<\/h2>/);
   });
 
   it('every search-phrase read answers common questions and ends with human help', () => {

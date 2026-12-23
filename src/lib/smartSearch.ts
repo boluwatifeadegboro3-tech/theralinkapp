@@ -8,7 +8,7 @@
  * point at a screen that does not exist.
  */
 import { MOMENT_GROUPS } from '@/pages/MomentsAll';
-import { LIBRARY_GUIDES } from '@/config/libraryGuides';
+import { LIBRARY_LIST } from '@/config/libraryLists';
 import { TOOLKIT_TOOL_IDS, resolveToolkitToolRoute } from '@/lib/toolkitTools';
 
 export type SearchKind = 'moment' | 'read' | 'exercise';
@@ -39,7 +39,7 @@ export function buildCatalog(toolSections: ToolSections | unknown): SearchItem[]
       items.push({ key: `m:${m.id}`, kind: 'moment', title: m.label, about: g.title === m.label ? '' : g.title, to: m.to });
     }
   }
-  for (const guide of LIBRARY_GUIDES) {
+  for (const guide of LIBRARY_LIST) {
     items.push({ key: `r:${guide.id}`, kind: 'read', title: guide.title, about: guide.summary, to: `/library/${guide.id}` });
   }
   const sections = (toolSections && typeof toolSections === 'object' ? toolSections : {}) as ToolSections;

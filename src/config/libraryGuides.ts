@@ -86,27 +86,7 @@ export interface LibraryGuide {
   updated?: string;
 }
 
-/** Ordered subtopics for categories that group their guides. */
-export const LIBRARY_SUBTOPICS: Partial<Record<LibraryGuideCategory, string[]>> = {
-  anxiety: ['Panic', 'Social anxiety', 'Health worries', 'Phobias and avoidance', 'Performance and public speaking', 'Intrusive thoughts and OCD'],
-  'trauma-informed': ['Understanding trauma', 'Childhood experiences', 'Complex and long-term trauma', 'Abuse and violence'],
-  relationships: ['Breakups and endings', 'Conflict and communication', 'Closeness and distance', 'Trust and betrayal', 'Healthy and unhealthy relationships', 'Family'],
-  'work-and-money': ['Work and study stress'],
-  'addiction-and-recovery': ['Alcohol and drugs', 'Gambling', 'Screens and gaming', 'Sex and porn', 'Recovery', 'Family and friends'],
-  neurodivergence: ['ADHD', 'Autism', 'Both and more', 'Learning differences', 'Everyday life'],
-  parenting: ['Becoming a parent', 'Parenting stress', 'Separation and new families', 'Caring for others'],
-  'body-image-and-eating': ['Body image', 'Food and feelings', 'Eating disorders', 'Supporting someone'],
-  'pressure-and-overload': [
-    'Overwhelm and too much to do',
-    'Expectations and perfectionism',
-    'Fear of failure and the future',
-    'Comparison and feeling behind',
-    'Rest, guilt and burnout',
-    'Responsibility and people pleasing',
-    'Motivation and feeling stuck',
-    'The inner critic',
-  ],
-};
+export { LIBRARY_SUBTOPICS } from './librarySubtopics';
 
 /** Guides shown under a category, including ones that also live there. */
 export function guidesInCategory(category: LibraryGuideCategory): LibraryGuide[] {
@@ -1470,7 +1450,7 @@ for (const guide of LIBRARY_GUIDES) {
  * around. Derived from tryIt.to rather than duplicated as a second map, so
  * the two links can never point at different things.
  */
-const TOOL_ID_TO_GUIDE = new Map<string, LibraryGuide>();
+export const TOOL_ID_TO_GUIDE = new Map<string, LibraryGuide>();
 // Short reads added later link to existing exercises; they never take over an
 // exercise's "related read", which stays with the guide written for it.
 const LATER_SHORT_READS = new Set([
