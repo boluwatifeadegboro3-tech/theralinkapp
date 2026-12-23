@@ -274,10 +274,18 @@ const RouteTransition = () => {
           </div>
         </Suspense>
       </ErrorBoundary>
+      {(location.pathname === '/dashboard' || location.pathname === '/my-therapist') && (
+        <Suspense fallback={null}><SharingChoicePrompt pathname={location.pathname} /></Suspense>
+      )}
     </div>
   );
 };
 
+
+// Never worth an error screen: if it cannot load, nothing is shared and it asks next time.
+const SharingChoicePrompt = lazyWithRetry(() => import('@/components/connection/SharingChoicePrompt')
+  .then((m) => ({ default: m.SharingChoicePrompt }))
+  .catch(() => ({ default: (() => null) as unknown as typeof import('@/components/connection/SharingChoicePrompt').SharingChoicePrompt })));
 
 const SavedNavListener = () => {
   const navigate = useNavigate();

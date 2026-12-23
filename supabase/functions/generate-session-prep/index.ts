@@ -174,11 +174,15 @@ Deno.serve(async (req) => {
         supabase.from('safeguarding_alerts').select('source, note, reviewed_at, created_at').eq('client_user_id', effectiveClientId).eq('therapist_user_id', therapistId).order('created_at', { ascending: false }).limit(20),
       ]);
       profile = profileRes.data;
+      // Check-up results have no shared flag of their own: they follow the client's check-ins choice.
+      const { data: sharing } = await supabase.from('client_privacy_settings').select('*').eq('user_id', effectiveClientId).maybeSingle();
+      const sharesFrom = !sharing?.sharing_from || String(sharing.sharing_from) === '-infinity' ? 0 : +new Date(sharing.sharing_from);
+      const seesCheckUp = (at: string) => sharing?.share_check_ins === true && sharing.sharing_decided_at !== null && +new Date(at) >= sharesFrom;
       checkIns = checkInsRes.data || [];
       reflections = reflectionsRes.data || [];
       moments = momentsRes.data || [];
       tools = toolsRes.data || [];
-      assessments = assessmentsRes.data || [];
+      assessments = (assessmentsRes.data || []).filter((a: any) => seesCheckUp(a.created_at));
       riskFlags = riskRes.data || [];
       safeguarding = safeRes.data || [];
     }

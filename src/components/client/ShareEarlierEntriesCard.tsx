@@ -63,8 +63,8 @@ export function ShareEarlierEntriesCard({ therapistName, connectedAt }: { therap
           icon={<Eye className="h-4 w-4" />}
           title={t('shareEarlier.sharedTitle', 'Shared with {{name}}', { name: therapistName })}
           body={since
-            ? t('shareEarlier.sharedBody', 'Your check-ins, writing and practices, unless you turn them off in Privacy.', { date: since })
-            : t('shareEarlier.sharedBodyNew', 'Your check-ins, writing and practices, unless you turn them off in Privacy.')}
+            ? t('shareEarlier.sharedBody', 'The check-ins, writing and practices you share in Privacy.', { date: since })
+            : t('shareEarlier.sharedBodyNew', 'The check-ins, writing and practices you share in Privacy.')}
         />
         <Item
           icon={<Lock className="h-4 w-4" />}

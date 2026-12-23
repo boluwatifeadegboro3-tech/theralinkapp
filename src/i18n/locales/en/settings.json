@@ -611,10 +611,11 @@
   },
   "privacyPage": {
     "title": "Privacy",
-    "subtitle": "Your therapist sees what you do here, so they know how your week went. Turn off anything you would rather keep to yourself.",
+    "metaDescription": "Choose what your therapist sees.",
+    "subtitleChoose": "You choose what your therapist sees. Turn on what you want to share, and turn off anything you would rather keep to yourself.",
     "heading": "Your therapist can see",
     "checkIns": "Check-ins",
-    "checkInsBody": "How you felt and what you wrote",
+    "checkInsBody": "How you felt, what you wrote and your check-up results",
     "practices": "Writing and practices",
     "practicesBody": "Journal, Toolkit and Moments",
     "moments": "Saved moments",

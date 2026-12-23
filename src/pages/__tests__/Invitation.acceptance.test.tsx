@@ -44,7 +44,7 @@ describe('therapist invitation acceptance', () => {
   it('opening a stored email invitation including auto=1 does not accept it', async () => {
     const { container } = render(<Invitation />, { initialEntries: ['/invite/test-invite?auto=1'] });
     const accept = await screen.findByRole('button', { name: /accept invitation/i });
-    expect(state.rpc.mock.calls.map(call => call[0]).filter(name => name !== 'get_sharing_default_since')).toEqual(['verify_client_invitation']);
+    expect(state.rpc.mock.calls.map(call => call[0]).filter(name => !['get_sharing_default_since', 'get_my_sharing_choice'].includes(name))).toEqual(['verify_client_invitation']);
     expect(await axe(container)).toHaveNoViolations();
     fireEvent.click(accept);
     await waitFor(() => expect(state.rpc).toHaveBeenCalledWith('accept_client_invitation', { _token: 'test-invite' }));
@@ -53,9 +53,21 @@ describe('therapist invitation acceptance', () => {
     state.legacy = true;
     render(<Invitation />, { initialEntries: ['/invite/test-invite'] });
     const accept = await screen.findByRole('button', { name: /accept invitation/i });
-    expect(state.rpc.mock.calls.map(call => call[0]).filter(name => name !== 'get_sharing_default_since')).toEqual(['verify_client_invitation', 'lookup_invite_token']);
+    expect(state.rpc.mock.calls.map(call => call[0]).filter(name => !['get_sharing_default_since', 'get_my_sharing_choice'].includes(name))).toEqual(['verify_client_invitation', 'lookup_invite_token']);
     fireEvent.click(accept);
     await waitFor(() => expect(state.rpc).toHaveBeenCalledWith('accept_invite_token', { p_token: 'test-invite' }));
+  });
+  it('asks what to share straight after accepting, before anything else', async () => {
+    const base = state.rpc.getMockImplementation()!;
+    state.rpc.mockImplementation(async (name: string, args: unknown) => (name === 'get_my_sharing_choice' ? { data: { decided: false, connected: true, has_saved: true }, error: null } : base(name, args)));
+    const { container } = render(<Invitation />, { initialEntries: ['/invite/test-invite'] });
+    fireEvent.click(await screen.findByRole('button', { name: /accept invitation/i }));
+    expect(await screen.findByRole('checkbox', { name: /Check-ins/ })).not.toBeChecked();
+    expect(await axe(container)).toHaveNoViolations();
+    expect(screen.queryByRole('button', { name: 'Do my first check-in' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Keep everything private' }));
+    expect(await screen.findByRole('button', { name: 'Do my first check-in' })).toBeInTheDocument();
+    expect(state.rpc).toHaveBeenCalledWith('choose_sharing', { p_check_ins: false, p_practices: false, p_moments: false, p_include_saved: false });
   });
   it('declining never calls an acceptance mutation', async () => {
     render(<Invitation />, { initialEntries: ['/invite/test-invite'] });
@@ -70,7 +82,7 @@ describe('therapist invitation acceptance', () => {
     const { container } = render(<Invitation />, { initialEntries: ['/invite/test-invite'] });
     await screen.findByRole('button', { name: /accept invitation/i });
     expect(screen.getByText('Looking forward to working together.')).toBeInTheDocument();
-    expect(screen.getByText(/you choose what's private/i)).toBeInTheDocument();
+    expect(await screen.findByText(/you choose what's private/i)).toBeInTheDocument();
     expect(screen.getByText(/stop any time/i)).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
