@@ -8,8 +8,12 @@ import { weekLines, type Week } from './week.ts';
 export const BRIEF_HEADINGS = [
   'Safety',
   'Their week',
-  'In their words',
+  'Triggers',
+  'Patterns',
   'What they are going through',
+  'In their words',
+  'What is helping',
+  'Progress since last session',
   'They may not bring up',
   'They want to talk about',
   'Focus for this session',
@@ -83,31 +87,51 @@ Copy the day label exactly as given. In one to three sentences (up to 60 words) 
 Do not list feelings, body or exercises at the end of a day line, and do not add lines for days with nothing shared: both are added from the records.
 If week.days is empty, write only "Nothing recorded since you last met."
 
-3. In their words
+3. Triggers
+Up to four lines, each shaped exactly:
+- [day] what set it off, then what followed
+The tag is the day label. Use what the client named (setOffBy, or their own account of what happened just before). Say the situation and then how they reacted. Never guess a trigger they did not describe. If there is nothing, write "- No triggers described."
+
+4. Patterns
+Up to four lines, each shaped exactly:
+- [tag] sentence
+Things the client did, felt or thought on two or more separate days: avoiding, checking, not sleeping, replaying, going quiet, reaching out. The tag is how often ("3 days", "Twice"). Describe the behaviour and when it happens; do not name a disorder or explain why. One day is not a pattern. If there is nothing, write "- No repeated pattern in what was shared."
+
+5. What they are going through
+Two or three lines, most important first, each shaped exactly:
+- [tag] sentence
+The tag is one to three words: how often it came up ("4 of 6", "3 entries"), or "New" for something first mentioned since the last session. Do not repeat a line already given under Triggers or Patterns. Name situations and people concretely (the manager, the Friday deadline, their sister). If there is nothing, write "- [Quiet] No entries since you last met."
+
+6. In their words
 Up to four lines, the most telling quotes from inTheirWords since the last session, from different days where possible and not already quoted above, each shaped exactly:
 - "quote" | source · date
 Use the source and date given. If there is nothing, write "- Nothing written since you last met."
 
-4. What they are going through
-Two or three lines, most important first, each shaped exactly:
+7. What is helping
+Up to four lines, each shaped exactly:
 - [tag] sentence
-The tag is one to three words: how often it came up ("4 of 6", "3 entries"), "New" for something first mentioned since the last session, or "Helped" for what they said helped, a Moment that helped or a practice done. Name situations and people concretely (the manager, the Friday deadline, their sister). If there is nothing, write "- [Quiet] No entries since you last met."
+Wins worth acknowledging and what holds them up: tags "Win" for something they managed, "Person" for someone who helped, "Helped" for an exercise, Moment or habit they said left them better. Say what it did for them. If there is nothing, write "- Nothing recorded yet."
 
-5. They may not bring up
+8. Progress since last session
+Up to four lines, each shaped exactly:
+- [tag] sentence
+Compare what was agreed, planned or worked on (carriedFromLastNote, earlierSessions, plan, practices) with what the client shared since. Tags: "Moving", "Done", "Stuck", "Not yet", "No word" for something agreed that they have not mentioned. Give the evidence and its day. Only say something improved or got harder if their words show it. If nothing was recorded last time, write "- Nothing recorded last time to compare with."
+
+9. They may not bring up
 Up to three lines, each shaped exactly:
 - [tag] sentence
 Things the client may forget or find hard to say in the room. Tags: "Hard to say" for something they struggled to put into words or kept circling without naming (use hardToSay and their words); "Went quiet" for something they wrote about early in the gap and not since; "Not done" for a practice not done; "Coming up" for a date or event ahead from earlier notes; "From last time" for something agreed last session they have not mentioned. Say what it is and, for "Hard to say", a gentle way in. If there is nothing, write "- Nothing stands out."
 
-6. They want to talk about
+10. They want to talk about
 Topics the client added, word for word, as "- From them: topic". Then topics the therapist added as "- From you: topic". If none, write "- No topics added."
 
-7. Focus for this session
-One line starting "Focus: " naming the single most useful focus and why, tied to the evidence above, and anything to leave time for. Then up to two lines starting "- Ask: " with an open question phrased as the therapist would say it aloud, in quotation marks.
+11. Focus for this session
+One line starting "Focus: " naming the single most useful focus and why, tied to the evidence above, and anything to leave time for. Then two to four lines starting "- Discuss: ", each a specific topic for the session in the order you would take them, with the reason in a few words. Then up to two lines starting "- Ask: " with an open question phrased as the therapist would say it aloud, in quotation marks.
 
-8. From your earlier notes
+12. From your earlier notes
 Up to four lines from the therapist's earlier session notes that still matter today, each with the note's date: what was agreed, dates or events coming up (say if the date has passed), and anything they wrote to pick up. If there are none, write "- No earlier session notes saved."
 
-9. Plan and goals
+13. Plan and goals
 Up to four lines: what they are working on, each goal and where it stands, and the review date if near or past. If there is no plan, write "- No treatment plan saved yet."
 
 End with one final line starting "Based on:" stating what this rests on, for example "Based on: 6 check-ins, 3 Moments and 2 practices since Mon 3 Mar."`;
@@ -116,6 +140,13 @@ const list = (items: string[], empty: string, max = 4) =>
   (items.length ? items.slice(0, max).map((i) => `- ${i}`) : [`- ${empty}`]);
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+/** What came up on two or more days, most often first. */
+const repeated = (perDay: string[][]): [string, number][] => {
+  const n = new Map<string, number>();
+  perDay.forEach((xs) => new Set(xs).forEach((x) => n.set(x, (n.get(x) ?? 0) + 1)));
+  return [...n].filter(([, c]) => c > 1).sort((a, b) => b[1] - a[1]);
+};
 
 /** The brief written straight from the records, used when no AI reply is available. Never estimates. */
 export function buildFallbackBrief(d: BriefDataset): string {
@@ -150,6 +181,15 @@ export function buildFallbackBrief(d: BriefDataset): string {
     : d.inTheirWords.length ? `Ask about their latest shared words (${d.inTheirWords[d.inTheirWords.length - 1].date}): "${d.inTheirWords[d.inTheirWords.length - 1].text}"`
     : d.practices.overdue[0] ? `Review the unfinished practice together: ${d.practices.overdue[0]}. Completion alone does not say what made it difficult.`
     : d.plan?.workingOn ? `Review the agreed work: ${d.plan.workingOn}. There are no new shared words to show how it went.` : '';
+  const days = d.week?.days ?? [];
+  const triggers = days.flatMap((x) => x.entries.filter((e) => e.setOffBy).map((e) => `[${x.label}] ${e.setOffBy}`));
+  const patterns = repeated(days.map((x) => x.felt)).map(([f, n]) => `[${n} days] Chose the feeling "${f}".`)
+    .concat(repeated(days.map((x) => x.body)).map(([f, n]) => `[${n} days] Felt it in the body: ${f}.`));
+  const helping = days.flatMap((x) => x.after.filter((a) => /felt better|it helped$/.test(a)).map((a) => `[Helped] ${a} (${x.label}).`));
+  const progress = [
+    ...(d.practices.sent ? [`[Practices] ${d.practices.completed} of ${d.practices.sent} done.`] : []),
+    ...(d.plan?.goals ?? []).map((g) => `[Goal] ${g}`),
+  ];
   const lines = [
     '1. Safety',
     ...list(safety, 'No open safety flags or alerts.', 6),
@@ -157,25 +197,37 @@ export function buildFallbackBrief(d: BriefDataset): string {
     '2. Their week',
     ...week,
     '',
-    '3. In their words',
-    ...list(quotes, 'Nothing written since you last met.', 4),
+    '3. Triggers',
+    ...list(triggers, 'No triggers described.', 4),
     '',
-    '4. What they are going through',
+    '4. Patterns',
+    ...list(patterns, 'No repeated pattern in what was shared.', 4),
+    '',
+    '5. What they are going through',
     ...list(going, '[Quiet] No entries since you last met.', 3),
     '',
-    '5. They may not bring up',
+    '6. In their words',
+    ...list(quotes, 'Nothing written since you last met.', 4),
+    '',
+    '7. What is helping',
+    ...list(helping, 'Nothing recorded yet.', 4),
+    '',
+    '8. Progress since last session',
+    ...list(progress, 'Nothing recorded last time to compare with.', 4),
+    '',
+    '9. They may not bring up',
     ...list(notMentioned, 'Nothing stands out.', 3),
     '',
-    '6. They want to talk about',
+    '10. They want to talk about',
     ...list(bring, 'No topics added.', 6),
     '',
-    '7. Focus for this session',
+    '11. Focus for this session',
     focus ? `Focus: ${focus}` : 'No shared update to suggest a focus from yet.',
     '',
-    '8. From your earlier notes',
+    '12. From your earlier notes',
     ...list([...d.carriedFromLastNote.map((t) => `To pick up from your last note: ${t}`), ...(d.earlierSessions ?? [])], 'No earlier session notes saved.', 4),
     '',
-    '9. Plan and goals',
+    '13. Plan and goals',
     ...list(planLines, 'No treatment plan saved yet.', 4),
     '',
     `Based on: ${plural(m.checkInsSinceLastSession, 'check-in')}, ${plural(d.practices.sent, 'practice')} and ${plural(d.clientTopics.length, 'topic')} since ${d.sinceLastSessionLabel}.`,

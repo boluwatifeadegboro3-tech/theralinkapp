@@ -12,6 +12,11 @@ const brief = {
   ],
   quotes: [{ text: 'I froze again', source: 'Check-in · Tue 4 Mar' }],
   goingOn: [{ tag: '4 of 6', text: 'Work pressure' }, { tag: 'New', text: 'Their sister came up' }],
+  triggers: [{ tag: 'Tue 4 Mar', text: 'Asked for figures in front of the team, then froze.' }],
+  patterns: [{ tag: '3 days', text: 'Checks work email late at night.' }],
+  helping: [{ tag: 'Person', text: 'Telling their sister.' }],
+  progress: [{ tag: 'Moving', text: 'Asked for more notice.' }],
+  discuss: ['What made Tuesday possible'],
   mayNotSay: [{ tag: 'Hard to say', text: 'Sundays feel heavy and they do not know why.' }],
   bring: [{ from: 'them' as const, text: 'The argument with my sister' }],
   focus: 'The freeze with the manager.',
@@ -32,6 +37,8 @@ describe('SessionBriefView', () => {
     expect(screen.getByText(/steadier from Thursday/)).toBeInTheDocument();
     expect(screen.getByText(/Sundays feel heavy/)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Tue 4 Mar' })).toBeInTheDocument();
+    for (const name of ['Quick overview', 'Triggers', 'Patterns', 'What is helping', 'Progress since last session']) expect(screen.getByRole('heading', { name })).toBeInTheDocument();
+    expect(screen.getByText('What made Tuesday possible')).toBeInTheDocument();
     expect(screen.getByText('anxious')).toBeInTheDocument();
     expect(screen.getByText('Nothing shared')).toBeInTheDocument();
     expect(screen.queryByText(/\/5/)).toBeNull();

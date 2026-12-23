@@ -3289,7 +3289,13 @@
     "notNow": "Not now"
   },
   "sessionBrief": {
-    "dayByDay": "Day by day",
+    "overview": "Quick overview",
+    "theirWeekDays": "Their week, day by day",
+    "triggers": "Triggers",
+    "patterns": "Patterns",
+    "helping": "What is helping",
+    "progress": "Progress since last session",
+    "discuss": "To talk through",
     "quietDay": "Nothing shared",
     "dayFelt": "Feelings they chose",
     "dayBody": "In their body",

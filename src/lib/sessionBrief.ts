@@ -23,10 +23,17 @@ export interface SessionBrief {
   days: BriefDay[];
   quotes: { text: string; source: string }[];
   goingOn: { tag: string; text: string }[];
+  /** What set things off, what keeps repeating, what helps, and what has moved. Empty for older briefs. */
+  triggers: { tag: string; text: string }[];
+  patterns: { tag: string; text: string }[];
+  helping: { tag: string; text: string }[];
+  progress: { tag: string; text: string }[];
   /** Things they may forget or find hard to say. */
   mayNotSay: { tag: string; text: string }[];
   bring: { from: 'them' | 'you'; text: string }[];
   focus: string;
+  /** Topics to take in order. */
+  discuss: string[];
   questions: string[];
   earlier: string[];
   plan: string[];
@@ -37,8 +44,12 @@ export interface SessionBrief {
 export const SESSION_BRIEF_HEADINGS = [
   'Safety',
   'Their week',
-  'In their words',
+  'Triggers',
+  'Patterns',
   'What they are going through',
+  'In their words',
+  'What is helping',
+  'Progress since last session',
   'They may not bring up',
   'They want to talk about',
   'Focus for this session',
@@ -46,12 +57,16 @@ export const SESSION_BRIEF_HEADINGS = [
   'Plan and goals',
 ] as const;
 
-type Key = 'safety' | 'week' | 'words' | 'going' | 'mayNot' | 'bring' | 'focus' | 'earlier' | 'plan';
+type Key = 'safety' | 'week' | 'triggers' | 'patterns' | 'helping' | 'progress' | 'words' | 'going' | 'mayNot' | 'bring' | 'focus' | 'earlier' | 'plan';
 
 /** Current headings and the ones briefs used before, so saved briefs still read. */
 const HEADING_KEYS: Record<string, Key> = {
   'safety': 'safety',
   'their week': 'week',
+  'triggers': 'triggers',
+  'patterns': 'patterns',
+  'what is helping': 'helping',
+  'progress since last session': 'progress',
   'in their words': 'words',
   'what they are going through': 'going',
   'what has been going on': 'going',
@@ -69,6 +84,10 @@ const EMPTY_LINES = [
   /^nothing recorded since/i,
   /^nothing stands out/i,
   /^no topics added/i,
+  /^no triggers described/i,
+  /^no repeated pattern/i,
+  /^nothing recorded yet/i,
+  /^nothing recorded last time/i,
   /^no earlier session notes/i,
   /^no treatment plan saved/i,
 ];
@@ -97,7 +116,7 @@ export function parseSessionBrief(raw: string | null | undefined): SessionBrief 
   let current: Key | null = null;
   let basedOn = '';
   for (const line of text.split('\n').map((l) => l.trim()).filter(Boolean)) {
-    const heading = line.match(/^#{0,3}\s*(\d)[.)]\s*(.+?):?$/);
+    const heading = line.match(/^#{0,3}\s*(\d{1,2})[.)]\s*(.+?):?$/);
     const key = heading ? HEADING_KEYS[heading[2].trim().toLowerCase()] : undefined;
     if (key) { current = key; sections.set(key, []); continue; }
     if (/^based on:/i.test(line)) { basedOn = line.replace(/^based on:\s*/i, ''); current = null; continue; }
@@ -128,6 +147,7 @@ export function parseSessionBrief(raw: string | null | undefined): SessionBrief 
 
   const start = sections.get('focus') ?? [];
   const focus = (start.find((l) => /^focus:/i.test(l)) ?? '').replace(/^focus:\s*/i, '').trim();
+  const discuss = start.filter((l) => /^-\s*discuss:/i.test(l)).map((l) => l.replace(/^-\s*discuss:\s*/i, '').trim()).filter(Boolean).slice(0, 4);
   const questions = start.filter((l) => /^-\s*ask:/i.test(l)).map((l) => unquote(l.replace(/^-\s*ask:\s*/i, ''))).filter(Boolean).slice(0, 2);
 
   return {
@@ -136,9 +156,14 @@ export function parseSessionBrief(raw: string | null | undefined): SessionBrief 
     days,
     quotes: quotes.slice(0, 4),
     goingOn: tagged(sections.get('going') ?? []).slice(0, 4),
+    triggers: tagged(sections.get('triggers') ?? []).slice(0, 4),
+    patterns: tagged(sections.get('patterns') ?? []).slice(0, 4),
+    helping: tagged(sections.get('helping') ?? []).slice(0, 4),
+    progress: tagged(sections.get('progress') ?? []).slice(0, 4),
     mayNotSay: tagged(sections.get('mayNot') ?? []).slice(0, 3),
     bring,
     focus: /written suggestions are unavailable/i.test(focus) ? '' : focus,
+    discuss,
     questions,
     earlier: bullets('earlier'),
     plan: bullets('plan'),

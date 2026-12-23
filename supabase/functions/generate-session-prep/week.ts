@@ -257,7 +257,7 @@ export function applyWeek(brief: string, week: Week): string {
   const lines = brief.split('\n');
   const start = lines.findIndex((l) => /^\W*2[.)]\s*their week\W*$/i.test(l.trim()));
   if (start < 0) return brief;
-  let end = lines.findIndex((l, i) => i > start && /^\W*\d[.)]\s+\S/.test(l.trim()) && !/^[-*•]/.test(l.trim()));
+  let end = lines.findIndex((l, i) => i > start && /^\W*\d{1,2}[.)]\s+\S/.test(l.trim()) && !/^[-*•]/.test(l.trim()));
   if (end < 0) end = lines.length;
   const told = new Map<string, string>();
   const overview: string[] = [];

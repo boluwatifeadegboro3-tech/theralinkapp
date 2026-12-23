@@ -25,6 +25,23 @@ function Fold({ title, hint, items }: { title: string; hint: string; items: stri
   );
 }
 
+function Tagged({ id, title, items }: { id: string; title: string; items: { tag: string; text: string }[] }) {
+  if (!items.length) return null;
+  return (
+    <section className={card} aria-labelledby={id}>
+      <h4 id={id} className={eyebrow}>{title}</h4>
+      <ul className="divide-y divide-border/60">
+        {items.map((g, i) => (
+          <li key={i} className="flex gap-3 py-3 text-[14.5px] leading-relaxed text-foreground first:pt-0 last:pb-0">
+            {g.tag && <span className="h-fit min-w-[84px] shrink-0 rounded-full bg-sage-pale px-2.5 py-0.5 text-center text-[12px] font-bold text-forest">{g.tag}</span>}
+            <span className="min-w-0 break-words">{g.text}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 /** One day of their week: what happened, then the feelings they chose and what they tried. */
 function Day({ d }: { d: BriefDay }) {
   const { t } = useTranslation('therapist');
@@ -62,7 +79,7 @@ function Day({ d }: { d: BriefDay }) {
 /** The pre-session brief: how their week went, what they are going through, what they may not bring up, and what to focus on. */
 export function SessionBriefView({ brief }: { brief: SessionBrief }) {
   const { t } = useTranslation('therapist');
-  const hasEvidence = !!brief.week || brief.days.length > 0 || !!brief.focus || [brief.safety, brief.quotes, brief.goingOn, brief.mayNotSay, brief.bring, brief.earlier, brief.plan].some((items) => items.length > 0);
+  const hasEvidence = !!brief.week || brief.days.length > 0 || !!brief.focus || [brief.safety, brief.quotes, brief.triggers, brief.patterns, brief.goingOn, brief.helping, brief.progress, brief.mayNotSay, brief.bring, brief.earlier, brief.plan].some((items) => items.length > 0);
   if (!hasEvidence) return (
     <section className={`${card} space-y-4`} aria-label="No shared updates yet">
       <h4 className="font-display text-xl text-foreground">No shared updates to prepare from yet</h4>
@@ -88,21 +105,25 @@ export function SessionBriefView({ brief }: { brief: SessionBrief }) {
         </p>
       )}
 
-      {(brief.week || brief.days.length > 0) && (
+      {brief.week && (
         <section className={card} aria-labelledby="brief-week">
-          <h4 id="brief-week" className={eyebrow}>{t('sessionBrief.theirWeek', 'Their week')}</h4>
-          {brief.week && <p className="text-[16px] leading-relaxed text-foreground">{brief.week}</p>}
-          {brief.days.length > 0 && (
-            <div className={brief.week ? 'mt-5 border-t border-border/60 pt-4' : ''}>
-              <p className="text-[13px] font-semibold text-muted-foreground">{t('sessionBrief.dayByDay', 'Day by day')}</p>
-              <ol className="divide-y divide-border/60">
-                {brief.days.map((d) => <Day key={d.day} d={d} />)}
-              </ol>
-            </div>
-          )}
+          <h4 id="brief-week" className={eyebrow}>{t('sessionBrief.overview', 'Quick overview')}</h4>
+          <p className="text-[16px] leading-relaxed text-foreground">{brief.week}</p>
         </section>
       )}
 
+      {brief.days.length > 0 && (
+        <section className={card} aria-labelledby="brief-days">
+          <h4 id="brief-days" className={eyebrow}>{t('sessionBrief.theirWeekDays', 'Their week, day by day')}</h4>
+          <ol className="divide-y divide-border/60 [&>li:first-child]:pt-0 [&>li:last-child]:pb-0">
+            {brief.days.map((d) => <Day key={d.day} d={d} />)}
+          </ol>
+        </section>
+      )}
+
+      <Tagged id="brief-triggers" title={t('sessionBrief.triggers', 'Triggers')} items={brief.triggers} />
+      <Tagged id="brief-patterns" title={t('sessionBrief.patterns', 'Patterns')} items={brief.patterns} />
+      <Tagged id="brief-going" title={t('sessionBrief.goingOn', 'What they are going through')} items={brief.goingOn} />
       {brief.quotes.length > 0 && (
         <section className={card} aria-labelledby="brief-words">
           <h4 id="brief-words" className={eyebrow}>{t('sessionBrief.inTheirWords', 'In their words')}</h4>
@@ -117,19 +138,8 @@ export function SessionBriefView({ brief }: { brief: SessionBrief }) {
         </section>
       )}
 
-      {brief.goingOn.length > 0 && (
-        <section className={card} aria-labelledby="brief-going">
-          <h4 id="brief-going" className={eyebrow}>{t('sessionBrief.goingOn', 'What they are going through')}</h4>
-          <ul className="divide-y divide-border/60">
-            {brief.goingOn.map((g, i) => (
-              <li key={i} className="flex gap-3 py-3 text-[14.5px] leading-relaxed text-foreground first:pt-0 last:pb-0">
-                {g.tag && <span className="h-fit min-w-[76px] shrink-0 rounded-full bg-sage-pale px-2.5 py-0.5 text-center text-[12px] font-bold text-forest">{g.tag}</span>}
-                <span>{g.text}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <Tagged id="brief-helping" title={t('sessionBrief.helping', 'What is helping')} items={brief.helping} />
+      <Tagged id="brief-progress" title={t('sessionBrief.progress', 'Progress since last session')} items={brief.progress} />
 
       {brief.mayNotSay.length > 0 && (
         <section className="rounded-[22px] border border-card-border bg-sage-pale p-5 sm:p-6" aria-labelledby="brief-maynot">
@@ -164,10 +174,18 @@ export function SessionBriefView({ brief }: { brief: SessionBrief }) {
         </section>
       )}
 
-      {(brief.focus || brief.questions.length > 0) && (
+      {(brief.focus || brief.discuss.length > 0 || brief.questions.length > 0) && (
         <section className={card} aria-labelledby="brief-start">
           <h4 id="brief-start" className={eyebrow}>{t('sessionBrief.startWith', 'Focus for this session')}</h4>
           {brief.focus && <p className="text-[15px] leading-relaxed">{brief.focus}</p>}
+          {brief.discuss.length > 0 && (
+            <>
+              <p className="mt-4 text-[12.5px] text-muted-foreground">{t('sessionBrief.discuss', 'To talk through')}</p>
+              <ol className="mt-1.5 list-decimal space-y-1.5 pl-5 text-[14.5px] leading-relaxed marker:text-muted-foreground">
+                {brief.discuss.map((d, i) => <li key={i}>{d}</li>)}
+              </ol>
+            </>
+          )}
           {brief.questions.length > 0 && (
             <>
               <p className="mt-4 text-[12.5px] text-muted-foreground">{t('sessionBrief.youCouldAsk', 'You could ask')}</p>
