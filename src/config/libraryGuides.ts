@@ -13,8 +13,10 @@ import { CLINICAL_GUIDES_9, IDENTITY_REWRITES } from './libraryGuidesClinical9';
 import { CLINICAL_GUIDES_10, HEALTH_REWRITES } from './libraryGuidesClinical10';
 import { CLINICAL_GUIDES_11 } from './libraryGuidesClinical11';
 import { CLINICAL_GUIDES_12 } from './libraryGuidesClinical12';
+import { EVERYDAY_REWRITES_A } from './libraryGuidesClinical13';
+import { EVERYDAY_REWRITES_B } from './libraryGuidesClinical14';
 const CLINICAL_GUIDES = [...CLINICAL_1, ...CLINICAL_GUIDES_2, ...CLINICAL_GUIDES_3, ...CLINICAL_GUIDES_4, ...CLINICAL_GUIDES_5, ...CLINICAL_GUIDES_6, ...CLINICAL_GUIDES_7, ...CLINICAL_GUIDES_8, ...CLINICAL_GUIDES_9, ...CLINICAL_GUIDES_10, ...CLINICAL_GUIDES_11, ...CLINICAL_GUIDES_12];
-const GUIDE_REWRITES = { ...BASE_REWRITES, ...ANXIETY_REWRITES, ...FAMILY_REWRITES, ...EATING_REWRITES, ...IDENTITY_REWRITES, ...HEALTH_REWRITES };
+const GUIDE_REWRITES = { ...BASE_REWRITES, ...ANXIETY_REWRITES, ...FAMILY_REWRITES, ...EATING_REWRITES, ...IDENTITY_REWRITES, ...HEALTH_REWRITES, ...EVERYDAY_REWRITES_A, ...EVERYDAY_REWRITES_B };
 /**
  * Library reading guides. Plain-English summaries of well-established
  * psychological ideas, each with the published sources they draw on and a
@@ -100,7 +102,7 @@ export const LIBRARY_SUBTOPICS: Partial<Record<LibraryGuideCategory, string[]>> 
   neurodivergence: ['ADHD', 'Autism', 'Both and more', 'Learning differences', 'Everyday life'],
   parenting: ['Becoming a parent', 'Parenting stress', 'Separation and new families', 'Caring for others'],
   mood: ['Low mood and depression', 'Bipolar and mood swings', 'Psychosis and unusual experiences'],
-  emotions: ['Intense emotions', 'Self-harm', 'Suicidal thoughts and crisis'],
+  emotions: ['Intense emotions', 'Anger', 'Self-harm', 'Suicidal thoughts and crisis'],
   'life-transitions': ['Big changes', 'Health and the body'],
   'identity-and-meaning': ['Who you are', 'Gender and sexuality', 'Faith and meaning', 'Culture and race'],
   'body-image-and-eating': ['Body image', 'Food and feelings', 'Eating disorders', 'Supporting someone'],
