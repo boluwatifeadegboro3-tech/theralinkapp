@@ -75,7 +75,6 @@
   "questionnaire": {
     "introWho5": "Son 2 hafta içinde, zamanın ne kadarında...",
     "introDass21": "Geçtiğimiz hafta boyunca, aşağıdaki ifadelerin sizin için ne kadar geçerli olduğunu değerlendirin:",
-    "introCore10": "Geçen hafta, aşağıdakiler sizin için ne kadar doğruydu?",
     "introDefault": "Son 2 haftada, aşağıdaki sorunlardan ne sıklıkla rahatsız oldunuz:",
     "importantQuestion": "Önemli Soru",
     "selfHarmNotice": "Kendinize zarar verme düşünceleriniz varsa, lütfen hemen destek isteyin. Ülkenize özgü kriz kaynaklarını bulmak için aşağıya dokunun veya yerel acil durum hizmetlerinizle iletişime geçin.",
@@ -118,27 +117,20 @@
     "scoredRange": "her biri 0–{{max}} arasında puanlanır, maksimum {{maxScore}}.",
     "higherScoresBetter": "Yüksek puanlar daha iyi bir iyi oluşu gösterir.",
     "threeSubscales": "Üç alt ölçek: Depresyon, Anksiyete ve Stres.",
-    "core10Range": "≤1,0 ortalama puan sağlıklı aralık içindedir.",
     "privacyNote": "Yanıtlarınız gizlidir ve yalnızca siz ve bağlı olduğunuz terapist tarafından görülebilir.",
     "previousResult": "Önceki sonuç",
     "cancel": "İptal",
     "badges": {
       "wellbeing": "İyi Oluş",
-      "core10": "Psikolojik sıkıntı",
-      "srs": "Terapötik ittifak",
       "depression": "Depresyon",
       "anxiety": "Kaygı",
-      "dass21": "Depresyon · Kaygı · Stres",
-      "ors": "Görüşme sonucu"
+      "dass21": "Depresyon · Kaygı · Stres"
     },
     "descriptions": {
       "phq9": "Hasta Sağlığı Anketi-9. Altın standart depresyon taraması",
       "gad7": "Yaygın Anksiyete Bozukluğu-7. Doğrulanmış anksiyete şiddeti ölçümü",
       "who5": "DSÖ İyi Oluş Endeksi. Olumlu psikolojik iyi oluş",
-      "dass21": "DASS-21. Kapsamlı tek bir değerlendirmede üç doğrulanmış alt ölçek",
-      "core10": "CORE-10. Birleşik Krallık'ta terapide yaygın kullanılan, BACP uyumlu sıkıntı ölçümü",
-      "ors": "ORS. Her oturumun başında hızlı, 4 maddelik sonuç ölçümü",
-      "srs": "SRS. Her oturumun sonunda hızlı, 4 maddelik ittifak ölçümü"
+      "dass21": "DASS-21. Kapsamlı tek bir değerlendirmede üç doğrulanmış alt ölçek"
     },
     "lastScore": "Son puan:",
     "questionsCount": "{{count}} soru"
@@ -163,21 +155,6 @@
       "name": "DASS-21",
       "fullName": "Depresyon Anksiyete Stres Ölçekleri (21 madde)",
       "description": "Üç doğrulanmış alt ölçek aracılığıyla depresyon, anksiyete ve stresi ölçer"
-    },
-    "core10": {
-      "name": "CORE-10",
-      "fullName": "Rutin Değerlendirmede Klinik Sonuçlar (10 madde)",
-      "description": "İngiltere terapisinde yaygın olarak kullanılan, BACP ile uyumlu genel psikolojik sıkıntı ölçüsü"
-    },
-    "ors": {
-      "name": "ORS",
-      "fullName": "Sonuç Değerlendirme Ölçeği",
-      "description": "Danışan işlevselliğinin kısa 4 maddelik görsel analog ölçüsü. her seansın başlangıcı için tasarlanmıştır"
-    },
-    "srs": {
-      "name": "SRS",
-      "fullName": "Seans Değerlendirme Ölçeği",
-      "description": "Terapötik ittifakın kısa 4 maddelik görsel analog ölçüsü. her seansın sonu için tasarlanmıştır"
     }
   },
   "clinicalQuestions": {
@@ -230,30 +207,6 @@
       "19": "Fiziksel çaba olmadan kalbimin atışlarının farkına vardım (örn. kalp atış hızının artması, çarpıntı hissi)",
       "20": "İyi bir neden olmadan korktum",
       "21": "Hayatın anlamsız olduğunu hissettim"
-    },
-    "core10": {
-      "1": "Kendim hakkında iyi hissettim",
-      "2": "Üzücü duyguları durduramadığımı hissettim",
-      "3": "Fiziksel ağrı ve sızılardan rahatsız oldum",
-      "4": "Korkmuş veya dehşet dolu hissettim",
-      "5": "İşler ters gittiğinde başa çıkabildiğimi hissettim",
-      "6": "İstenmeyen düşünce, duygu veya anılardan rahatsız oldum",
-      "7": "Kimse tarafından istenmediğimi hissettim",
-      "8": "Kendime zarar verme düşüncelerim oldu",
-      "9": "Çığlık atmak veya ağlamak istercesine hissettim",
-      "10": "Her şeyin umutsuz olduğunu hissettim"
-    },
-    "ors": {
-      "1": "Bireysel olarak. Kişisel iyi oluş",
-      "2": "Kişilerarası olarak. Yakın ilişkilerin ne kadar iyi gittiği",
-      "3": "Sosyal olarak. İş, okul, arkadaşlıklardan memnuniyet",
-      "4": "Genel olarak. Genel iyi oluş hissi"
-    },
-    "srs": {
-      "1": "İlişki. Duyulduğumu, anlaşıldığımı ve saygı gördüğümü hissettim",
-      "2": "Hedefler ve konular. İstediğim şeyler üzerinde çalıştık ve konuştuk",
-      "3": "Yaklaşım veya yöntem. Terapistin yaklaşımı bana iyi uyuyor",
-      "4": "Genel olarak. Genel olarak, bugünkü seans benim için doğruydu"
     }
   },
   "clinicalOptions": {
@@ -270,16 +223,7 @@
       "someDegree": "Bana bir dereceye kadar, ya da bazen uygulandı",
       "considerableDegree": "Bana önemli ölçüde, ya da zamanın büyük bir kısmında uygulandı",
       "veryMuch": "Bana çok fazla, ya da zamanın çoğunda uygulandı"
-    },
-    "core10": {
-      "notAtAll": "Hiç",
-      "onlyOccasionally": "Sadece ara sıra",
-      "sometimes": "Bazen",
-      "often": "Sık sık",
-      "mostOrAll": "Çoğu zaman veya her zaman"
-    },
-    "vasMin": "Hiç",
-    "vasMax": "Çok fazla"
+    }
   },
   "clinicalSeverity": {
     "who5": {
@@ -304,9 +248,6 @@
     "dass21AnxietyElevated": "Anksiyete alt ölçeği {{severity}} düzeyinde. Nefes ve topraklama araçları semptomları yönetmeye yardımcı olabilir.",
     "dass21StressElevated": "Stres alt ölçeği {{severity}} düzeyinde. Enerji denetimi ve sınır belirleme araçlarını deneyin.",
     "dass21AllNormal": "Üç alt ölçek de normal aralıkta. Zaman içinde izlemeye devam edin.",
-    "core10Healthy": "Sıkıntınız sağlıklı aralıkta. Öz bakımınızı ve mevcut desteğinizi sürdürün.",
-    "core10Moderate": "Orta düzeyde sıkıntı tespit edildi. Terapötik araçlar ve düzenli kontroller yardımcı olabilir.",
-    "core10SevereA": "Puanınız önemli düzeyde sıkıntıyı işaret ediyor. Bir terapistle konuşmanızı şiddetle öneririz.",
     "crisisLineNotice": "Kendinize zarar verme düşünceleriniz varsa, lütfen hemen bir kriz hattıyla iletişime geçin.",
     "phqGadMinimal": "Semptomlarınız minimal düzeyde. Mevcut öz bakım pratiklerinizi sürdürün.",
     "phqGadMildA": "Günlük farkındalık veya rahatlama tekniklerini uygulamayı düşünün.",

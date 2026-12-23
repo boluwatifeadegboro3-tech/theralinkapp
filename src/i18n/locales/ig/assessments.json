@@ -75,7 +75,6 @@
   "questionnaire": {
     "introWho5": "N'izu abụọ gara aga, ogo ole ka...",
     "introDass21": "N'izu gara aga, biko kpebie otu okwu ọ bụla si metụta gị:",
-    "introCore10": "N'izu gara aga, kedu ka ihe ndị a si bụrụ eziokwu banyere gị?",
     "introDefault": "N'izu abụọ gara aga, ugboro ole ka ihe ndị a na-esogbu gị:",
     "importantQuestion": "Ajụjụ Dị Mkpa",
     "selfHarmNotice": "Ọ bụrụ na ị na-eche echiche imerụ onwe gị ahụ́, biko chọọ nkwado ugbu a. Pịa n'okpuru iji chọta akụrụngwa mberede maka mba gị, ma ọ bụ kpọtụrụ ọrụ mberede mpaghara gị.",
@@ -120,7 +119,6 @@
     "scoredRange": "akara ọ bụla site na 0 ruo {{max}}, kachasị {{maxScore}}.",
     "higherScoresBetter": "Akara dị elu na-egosi ahụike mma karịa.",
     "threeSubscales": "Ngalaba nta atọ: Mgbu Mkpu, Nchegbu, na Nrụgide.",
-    "core10Range": "Nkezi akara nke ≤1.0 dị n'ime ogo ahụike.",
     "privacyNote": "Nzaghachi gị bụ nzuzo ma naanị gị na ọgụgụ isi ọ bụla ejikọrọ ya ga-ahụ ya.",
     "previousResult": "Nsonaazụ gara aga",
     "cancel": "Kagbuo",
@@ -128,19 +126,13 @@
       "depression": "Mgbu Mkpu",
       "anxiety": "Nchegbu",
       "wellbeing": "Ahụike",
-      "dass21": "Mgbu Mkpu · Nchegbu · Nrụgide",
-      "core10": "Mgbu Uche",
-      "ors": "Nsonaazụ Nnọkọ",
-      "srs": "Njikọ Ọgwụgwọ"
+      "dass21": "Mgbu Mkpu · Nchegbu · Nrụgide"
     },
     "descriptions": {
       "phq9": "Patient Health Questionnaire-9. Ọkọlọtọ nyocha mgbu mkpu kacha mma",
       "gad7": "Generalized Anxiety Disorder-7. Ihe atụ ike nchegbu akwadoro",
       "who5": "WHO Wellbeing Index. Ahụike uche ọma",
-      "dass21": "DASS-21. Ngalaba nta atọ akwadoro n'otu nyocha zuru ezu",
-      "core10": "CORE-10. Ihe atụ mgbu uche jikọrọ na BACP nke a na-eji n'ọtụtụ UK",
-      "ors": "ORS. Ihe atụ nsonaazụ 4 ngwa ngwa maka mmalite nnọkọ ọ bụla",
-      "srs": "SRS. Ihe atụ njikọ 4 ngwa ngwa maka ngwụcha nnọkọ ọ bụla"
+      "dass21": "DASS-21. Ngalaba nta atọ akwadoro n'otu nyocha zuru ezu"
     }
   },
   "clinicalInfo": {
@@ -163,21 +155,6 @@
       "name": "DASS-21",
       "fullName": "Depression Anxiety Stress Scales (ihe 21)",
       "description": "Na-atụ mgbu mkpu, nchegbu, na nrụgide site na ngalaba nta atọ akwadoro"
-    },
-    "core10": {
-      "name": "CORE-10",
-      "fullName": "Clinical Outcomes in Routine Evaluation (ihe 10)",
-      "description": "Ihe atụ jikọrọ na BACP nke mgbu uche izugbe, a na-eji n'ọtụtụ ọgwụgwọ UK"
-    },
-    "ors": {
-      "name": "ORS",
-      "fullName": "Outcome Rating Scale",
-      "description": "Ihe atụ nke onyonyo 4 nkenke maka ọrụ onye ahịa. emere maka mmalite nnọkọ ọ bụla"
-    },
-    "srs": {
-      "name": "SRS",
-      "fullName": "Session Rating Scale",
-      "description": "Ihe atụ nke onyonyo 4 nkenke maka njikọ ọgwụgwọ. emere maka ngwụcha nnọkọ ọ bụla"
     }
   },
   "clinicalQuestions": {
@@ -230,30 +207,6 @@
       "19": "Amara m banyere ọrụ obi m n'enweghị mgbalị anụ ahụ́ (dịka mmetụta ọbịbịa obi ngwa ngwa, obi na-efu ụda)",
       "20": "Enwere m ụjọ n'enweghị ezigbo ihe kpatara ya",
       "21": "Enwere m mmetụta na ndụ enweghị isi ihe"
-    },
-    "core10": {
-      "1": "Enwere m mmetụta mma banyere onwe m",
-      "2": "Enweghị m ike ịkwụsị mmetụta mwute",
-      "3": "Mgbu anụ ahụ́ na-esogbu m",
-      "4": "Enwere m mmetụta ụjọ ma ọ bụ egwu jupụtara",
-      "5": "Enwere m mmetụta na m nwere ike iju ihe mgbe ihe gara ezighị ezi",
-      "6": "Echiche, mmetụta, ma ọ bụ ncheta m na-achọghị na-esogbu m",
-      "7": "Enwere m mmetụta na ọ dịghị onye chọrọ m",
-      "8": "Enwere m echiche imerụ onwe m ahụ́",
-      "9": "Enwere m mmetụta ịtị mkpu ma ọ bụ ibe ákwá",
-      "10": "Enwere m mmetụta na ihe niile enweghị olileanya"
-    },
-    "ors": {
-      "1": "N'onwe onye. Ahụike onwe onye",
-      "2": "N'etiti mmadụ na ibe ya. Otu ihe si aga nke ọma na mmekọrịta chiri anya",
-      "3": "N'ọha. Afọ ojuju n'ọrụ, akwụkwọ, mmekọrịta enyi",
-      "4": "N'ozuzu. Mmetụta ahụike izugbe"
-    },
-    "srs": {
-      "1": "Mmekọrịta. Enwere m mmetụta na a nụrụ m, a ghọtara m, a sọpụrụ m",
-      "2": "Ebumnuche na Isiokwu. Anyị rụrụ ọrụ na kwuru okwu banyere ihe m chọrọ",
-      "3": "Ụzọ ma ọ bụ Usoro. Ụzọ ọgụgụ isi ji eme ihe dabara m",
-      "4": "N'ozuzu. N'ozuzu, nnọkọ taa dabara m"
     }
   },
   "clinicalOptions": {
@@ -270,16 +223,7 @@
       "someDegree": "Ọ metụtara m n'ogo ụfọdụ, ma ọ bụ oge ụfọdụ",
       "considerableDegree": "Ọ metụtara m n'ogo dị ukwuu, ma ọ bụ ọtụtụ oge",
       "veryMuch": "Ọ metụtara m nke ukwuu, ma ọ bụ ọtụtụ oge"
-    },
-    "core10": {
-      "notAtAll": "Ọ dịghị atụmatụ ọ bụla",
-      "onlyOccasionally": "Naanị mgbe ụfọdụ",
-      "sometimes": "Mgbe ụfọdụ",
-      "often": "Ugboro ugboro",
-      "mostOrAll": "Ọtụtụ ma ọ bụ oge niile"
-    },
-    "vasMin": "Ọ dịghị atụmatụ ọ bụla",
-    "vasMax": "Nke ukwuu"
+    }
   },
   "clinicalSeverity": {
     "who5": {
@@ -304,9 +248,6 @@
     "dass21AnxietyElevated": "Ngalaba nta nchegbu dị {{severity}}. Akụrụngwa iku ume na idozi onwe nwere ike inyere aka ijikwa mgbaàmà.",
     "dass21StressElevated": "Ngalaba nta nrụgide dị {{severity}}. Nwaa akụrụngwa nyocha ike na iwu oke.",
     "dass21AllNormal": "Ngalaba nta atọ niile dị n'ime ogo izugbe. Gaa n'ihu na-enyocha ya n'ime oge.",
-    "core10Healthy": "Mgbu uche gị dị n'ime ogo ahụike. Gaa n'ihu na nlekọta onwe gị na nkwado gị ugbu a.",
-    "core10Moderate": "Achọpụtara mgbu uche etiti. Akụrụngwa ọgwụgwọ na ntinye aka mgbe niile nwere ike inyere aka.",
-    "core10SevereA": "Akara gị na-egosi mgbu uche dị ukwuu. Anyị na-akwado ike ka ị gwa ọgụgụ isi okwu.",
     "crisisLineNotice": "Ọ bụrụ na ị nwere echiche imerụ onwe gị ahụ́, biko kpọtụrụ ahịrị mberede ozugbo.",
     "phqGadMinimal": "Mgbaàmà gị dị ntakịrị. Gaa n'ihu na nlekọta onwe gị ugbu a.",
     "phqGadMildA": "Tụlee ime mmụta uche kwa ụbọchị ma ọ bụ usoro izu ike.",

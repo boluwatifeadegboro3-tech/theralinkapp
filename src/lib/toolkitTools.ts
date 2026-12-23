@@ -55,7 +55,7 @@ export const TOOLKIT_TOOL_IDS = [
   'pressure-fear-of-failure', 'pressure-saying-no', 'pressure-rest-guilt', 'pressure-feeling-stuck', 'pressure-starting-again', 'pressure-not-enough',
   'pressure-disappointing-people', 'pressure-all-or-nothing', 'pressure-too-hard-on-yourself', 'pressure-overthinking-exhaustion', 'pressure-control-everything', 'pressure-asking-for-help', 'pressure-life-figured-out',
   // assessments
-  'phq9', 'gad7', 'who5', 'dass21', 'core10', 'ors', 'srs', 'assessment-history',
+  'phq9', 'gad7', 'who5', 'dass21', 'assessment-history',
 ] as const;
 
 export type ToolkitToolId = (typeof TOOLKIT_TOOL_IDS)[number];
@@ -112,9 +112,6 @@ const TOOLKIT_TOOL_EXTERNAL_PATHS: Partial<Record<ToolkitToolId, string>> = {
   gad7: '/assessment/gad7',
   who5: '/assessment/who5',
   dass21: '/assessment/dass21',
-  core10: '/assessment/core10',
-  ors: '/assessment/ors',
-  srs: '/assessment/srs',
   'assessment-history': '/assessment/history',
 };
 

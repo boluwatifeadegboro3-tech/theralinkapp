@@ -357,7 +357,7 @@
       "assessments": {
         "label": "Klinische Assessments",
         "subtitle": "Validierte Screenings für psychische Gesundheit",
-        "info": "Standardisierte, klinisch validierte Assessments (PHQ-9, GAD-7, CORE-10 und mehr), um deine psychische Gesundheit über die Zeit zu messen.",
+        "info": "Standardisierte, klinisch validierte Assessments (PHQ-9, GAD-7 und mehr), um deine psychische Gesundheit über die Zeit zu messen.",
         "tools": {
           "phq9": {
             "title": "PHQ-9. Depression",
@@ -378,21 +378,6 @@
             "title": "DASS-21. Depression, Angst & Stress",
             "description": "Drei Subskalen in einem umfassenden Assessment",
             "time": "5 Min."
-          },
-          "core10": {
-            "title": "CORE-10. Psychische Belastung",
-            "description": "BACP-orientiertes Belastungsmaß, weit verbreitet in der Therapie im Vereinigten Königreich",
-            "time": "3 Min."
-          },
-          "ors": {
-            "title": "ORS. Ergebnis-Bewertungsskala",
-            "description": "Kurzes 4-Item-Maß zum Sitzungsergebnis (zu Beginn der Sitzung)",
-            "time": "1 Min."
-          },
-          "srs": {
-            "title": "SRS. Sitzungs-Bewertungsskala",
-            "description": "Kurzes 4-Item-Maß zur therapeutischen Allianz (am Ende der Sitzung)",
-            "time": "1 Min."
           },
           "assessment-history": {
             "title": "Bewertungsverlauf ansehen",

@@ -322,7 +322,7 @@
       "assessments": {
         "label": "Tathmini za Kliniki",
         "subtitle": "Uchunguzi wa afya ya akili uliothibitishwa",
-        "info": "Tathmini zilizosanifishwa, zilizothibitishwa kliniki (PHQ-9, GAD-7, CORE-10 na zaidi) kupima afya yako ya akili kwa muda.",
+        "info": "Tathmini zilizosanifishwa, zilizothibitishwa kliniki (PHQ-9, GAD-7 na zaidi) kupima afya yako ya akili kwa muda.",
         "tools": {
           "phq9": {
             "title": "PHQ-9. Msongo wa Mawazo",
@@ -343,21 +343,6 @@
             "title": "DASS-21. Msongo wa Mawazo, Wasiwasi na Msongo",
             "description": "Mtazamo wa kina zaidi wakati msongo, hisia ya chini na mkazo vimechanganyika. Inatoa matokeo tofauti kwa kila kimoja.",
             "time": "dakika 5"
-          },
-          "core10": {
-            "title": "CORE-10. Dhiki ya kisaikolojia",
-            "description": "Inakagua dhiki ya jumla na jinsi unavyokabiliana siku hadi siku. Inatumika sana katika tiba nchini Uingereza.",
-            "time": "dakika 3"
-          },
-          "ors": {
-            "title": "ORS. Kipimo cha Kiwango cha Matokeo",
-            "description": "Jinsi maisha yako binafsi, mahusiano na utaratibu unavyokwenda. Bora ifanyike kabla ya kipindi cha tiba.",
-            "time": "dakika 1"
-          },
-          "srs": {
-            "title": "SRS. Kipimo cha Kiwango cha Kipindi",
-            "description": "Jinsi kipindi chako cha mwisho cha tiba kilihisi: kusikilizwa, malengo na mbinu. Bora ifanyike mara baada ya kipindi.",
-            "time": "dakika 1"
           },
           "assessment-history": {
             "title": "Tazama historia ya tathmini",

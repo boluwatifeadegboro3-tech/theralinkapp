@@ -75,7 +75,6 @@
   "questionnaire": {
     "introWho5": "Ní ọ̀sẹ̀ méjì tí ó kọjá, báwo ni àkókò tí...",
     "introDass21": "Ní ọ̀sẹ̀ tí ó kọjá, jọ̀wọ́ ṣàmì bí gbólóhùn kọ̀ọ̀kan ṣe kàn ọ́:",
-    "introCore10": "Ní ọ̀sẹ̀ tí ó kọjá, báwo ni àwọn ohun wọ̀nyí ṣe jẹ́ òtítọ́ fún ọ?",
     "introDefault": "Ní ọ̀sẹ̀ méjì tí ó kọjá, bí ìgbà mélòó ni àwọn ohun wọ̀nyí ti dààmú rẹ:",
     "importantQuestion": "Ìbéèrè Pàtàkì",
     "selfHarmNotice": "Tí o bá ní èrò ìpalára-ara-ẹni, jọ̀wọ́ wá ìrànlọ́wọ́ báyìí. Tẹ nísàlẹ̀ láti rí àwọn ohun èlò ìdààmú fún orílẹ̀-èdè rẹ, tàbí kàn sí iṣẹ́ pàjáwìrì ní agbègbè rẹ.",
@@ -120,7 +119,6 @@
     "scoredRange": "ọ̀kọ̀ọ̀kan ní àmì 0–{{max}}, tó pọ̀ jùlọ {{maxScore}}.",
     "higherScoresBetter": "Àwọn àmì tí ó ga ju fi hàn pé àlàáfíà dára sí i.",
     "threeSubscales": "Ẹ̀ka mẹ́ta: Ìsoríkọ́, Àníyàn, àti Másùnmáwo.",
-    "core10Range": "Àpapọ̀ àmì tí ó jẹ́ ≤1.0 wà nínú ìwọ̀n àlàáfíà.",
     "privacyNote": "Àwọn ìdáhùn rẹ jẹ́ ìkọ̀kọ̀, ìwọ nìkan àti onímọ̀-ìtọ́jú tí o ti sopọ̀ mọ́ ni ó lè rí wọn.",
     "previousResult": "Àbájáde tẹ́lẹ̀",
     "cancel": "Fagilé",
@@ -128,19 +126,13 @@
       "depression": "Ìsoríkọ́",
       "anxiety": "Àníyàn",
       "wellbeing": "Àlàáfíà",
-      "dass21": "Ìsoríkọ́ · Àníyàn · Másùnmáwo",
-      "core10": "Ìnira ọpọlọ",
-      "ors": "Àbájáde ìpàdé",
-      "srs": "Ìbáṣepọ̀ ìtọ́jú"
+      "dass21": "Ìsoríkọ́ · Àníyàn · Másùnmáwo"
     },
     "descriptions": {
       "phq9": "Ìwé Ìbéèrè Ìlera Aláìsàn-9. Àyẹ̀wò ìsoríkọ́ tí ó ga jùlọ ní ìtẹ́wọ́gbà",
       "gad7": "Àìsàn Àníyàn Gbogbogbò-7. Ìwọ̀n ìró àníyàn tí a fọwọ́sí",
       "who5": "Ìwọ̀n Àlàáfíà WHO. Àlàáfíà ọpọlọ rere",
-      "dass21": "DASS-21. Ẹ̀ka mẹ́ta tí a fọwọ́sí nínú àyẹ̀wò kan tí ó pé",
-      "core10": "CORE-10. Ìwọ̀n ìnira tí ó bá BACP mu tí a ń lò lọ́pọ̀lọpọ̀ nínú ìtọ́jú ní UK",
-      "ors": "ORS. Ìwọ̀n àbájáde kíákíá ti ohun mẹ́rin fún ìbẹ̀rẹ̀ ìpàdé kọ̀ọ̀kan",
-      "srs": "SRS. Ìwọ̀n ìbáṣepọ̀ kíákíá ti ohun mẹ́rin fún òpin ìpàdé kọ̀ọ̀kan"
+      "dass21": "DASS-21. Ẹ̀ka mẹ́ta tí a fọwọ́sí nínú àyẹ̀wò kan tí ó pé"
     }
   },
   "clinicalInfo": {
@@ -163,21 +155,6 @@
       "name": "DASS-21",
       "fullName": "Àwọn Ìwọ̀n Ìsoríkọ́ Àníyàn Másùnmáwo (ohun 21)",
       "description": "Ó ń wọn ìsoríkọ́, àníyàn, àti másùnmáwo káàkiri ẹ̀ka mẹ́ta tí a fọwọ́sí"
-    },
-    "core10": {
-      "name": "CORE-10",
-      "fullName": "Àbájáde Ìṣègùn Nínú Ìgbéléwọ̀n Déédé (ohun 10)",
-      "description": "Ìwọ̀n tí ó bá BACP mu ti ìnira ọpọlọ gbogbogbò, tí a ń lò lọ́pọ̀lọpọ̀ nínú ìtọ́jú ní UK"
-    },
-    "ors": {
-      "name": "ORS",
-      "fullName": "Ìwọ̀n Ìtẹ́wọ́gbà Àbájáde",
-      "description": "Ìwọ̀n àwòrán kúkúrú ti ohun mẹ́rin ti bí alábàárà ṣe ń ṣiṣẹ́. tí a ṣe fún ìbẹ̀rẹ̀ ìpàdé kọ̀ọ̀kan"
-    },
-    "srs": {
-      "name": "SRS",
-      "fullName": "Ìwọ̀n Ìtẹ́wọ́gbà Ìpàdé",
-      "description": "Ìwọ̀n àwòrán kúkúrú ti ohun mẹ́rin ti ìbáṣepọ̀ ìtọ́jú. tí a ṣe fún òpin ìpàdé kọ̀ọ̀kan"
     }
   },
   "clinicalQuestions": {
@@ -230,30 +207,6 @@
       "19": "Mo mọ̀ iṣẹ́ ọkàn mi láì ṣe eré ìdárayá ara (f.à. ìmọ̀lára pé ọkàn ń lù kíákíá, tàbí ọkàn fo ìlù kan)",
       "20": "Mo nímọ̀lára ìbẹ̀rù láì sí ìdí kankan tí ó dára",
       "21": "Mo nímọ̀lára pé ìgbésí ayé kò ní ìtumọ̀"
-    },
-    "core10": {
-      "1": "Mo ti nímọ̀lára dáradára nípa ara mi",
-      "2": "Mo ti nímọ̀lára àìlè dá àwọn ìmọ̀lára ìbànújẹ́ dúró",
-      "3": "Ìrora ara àti ìnira ti ń dààmú mi",
-      "4": "Mo ti nímọ̀lára ìbẹ̀rù tàbí kíkún fún ẹ̀rù",
-      "5": "Mo ti nímọ̀lára ìlè láti dojúkọ nígbà tí nǹkan bá burú",
-      "6": "Àwọn ìrònú, ìmọ̀lára tàbí ìrántí tí n kò fẹ́ ti ń dààmú mi",
-      "7": "Mo ti nímọ̀lára pé ẹnikẹ́ni kò fẹ́ mi",
-      "8": "Mo ti ní ìrònú láti ṣe ara mi ní ìpalára",
-      "9": "Mo ti nímọ̀lára bí ẹni tí ó fẹ́ kígbe tàbí sunkún",
-      "10": "Mo ti nímọ̀lára pé ohun gbogbo ò ní ìrètí"
-    },
-    "ors": {
-      "1": "Ní ẹnìkọ̀ọ̀kan. Àlàáfíà ara ẹni",
-      "2": "Láàrin ẹni-sí-ẹni. Bí nǹkan ṣe ń lọ nínú àwọn ìbáṣepọ̀ tímọ́tímọ́",
-      "3": "Láwùjọ. Ìtẹ́lọ́rùn pẹ̀lú iṣẹ́, ilé-ìwé, ọ̀rẹ́",
-      "4": "Lápapọ̀. Ìmọ̀lára àlàáfíà gbogbogbò"
-    },
-    "srs": {
-      "1": "Ìbáṣepọ̀. Mo nímọ̀lára pé a gbọ́ ohùn mi, a sì gbọ́ àti pé a ní ọ̀wọ̀ fún mi",
-      "2": "Àwọn Góńgó àti Kókó-Ẹ̀kọ́. A ṣiṣẹ́ lórí àti sọ̀rọ̀ nípa ohun tí mo fẹ́",
-      "3": "Ìlànà tàbí Ọ̀nà. Ìlànà onímọ̀-ìtọ́jú bá mi mu dáradára",
-      "4": "Lápapọ̀. Lápapọ̀, ìpàdé òní tọ́ fún mi"
     }
   },
   "clinicalOptions": {
@@ -270,16 +223,7 @@
       "someDegree": "Ó kàn mí ní díẹ̀, tàbí ní àkókò díẹ̀",
       "considerableDegree": "Ó kàn mí ní ìwọ̀n gidi, tàbí ní ọ̀pọ̀lọpọ̀ àkókò",
       "veryMuch": "Ó kàn mí gidigidi, tàbí ní ọ̀pọ̀lọpọ̀ àkókò"
-    },
-    "core10": {
-      "notAtAll": "Rárá o",
-      "onlyOccasionally": "Lẹ́ẹ̀kọ̀ọ̀kan nìkan",
-      "sometimes": "Nígbà mìíràn",
-      "often": "Ní ọ̀pọ̀lọpọ̀ ìgbà",
-      "mostOrAll": "Ọ̀pọ̀lọpọ̀ tàbí gbogbo àkókò"
-    },
-    "vasMin": "Rárá o",
-    "vasMax": "Gidigidi"
+    }
   },
   "clinicalSeverity": {
     "who5": {
@@ -304,9 +248,6 @@
     "dass21AnxietyElevated": "Ẹ̀ka àníyàn jẹ́ {{severity}}. Àwọn ohun èlò mímí àti ìdúróṣinṣin lè ràn ọ́ lọ́wọ́ láti ṣàkóso àwọn àmì.",
     "dass21StressElevated": "Ẹ̀ka másùnmáwo jẹ́ {{severity}}. Gbìyànjú àwọn ohun èlò àyẹ̀wò agbára àti akọ́ ààlà.",
     "dass21AllNormal": "Gbogbo ẹ̀ka mẹ́ta wà nínú ìwọ̀n déédé. Máa tẹ̀síwájú láti tọpinpin ní àkókò.",
-    "core10Healthy": "Ìnira rẹ wà nínú ìwọ̀n àlàáfíà. Máa tẹ̀síwájú pẹ̀lú ìtọ́jú ara ẹni àti ìrànlọ́wọ́ rẹ lọ́wọ́lọ́wọ́.",
-    "core10Moderate": "A rí ìnira agbedemeji. Àwọn ohun èlò ìtọ́jú àti àwọn àyẹ̀wò-ìpò déédé lè ràn ọ́ lọ́wọ́.",
-    "core10SevereA": "Àmì rẹ fi hàn pé ìnira pàtàkì wà. A gbà ọ́ níyànjú gidigidi láti bá onímọ̀-ìtọ́jú sọ̀rọ̀.",
     "crisisLineNotice": "Tí o bá ní èrò ìpalára-ara-ẹni, jọ̀wọ́ kàn sí ìlà ìdààmú lẹ́sẹ̀kẹsẹ̀.",
     "phqGadMinimal": "Àwọn àmì rẹ kékeré jùlọ. Máa tẹ̀síwájú pẹ̀lú àwọn àṣà ìtọ́jú ara ẹni rẹ lọ́wọ́lọ́wọ́.",
     "phqGadMildA": "Gbé èrò sí ṣíṣe àṣà ìfọkànbalẹ̀ ojoojúmọ́ tàbí àwọn ìlànà ìsinmi.",

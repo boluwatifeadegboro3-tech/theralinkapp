@@ -75,7 +75,6 @@
   "questionnaire": {
     "introWho5": "Selama 2 minggu terakhir, berapa banyak waktu...",
     "introDass21": "Selama seminggu terakhir, mohon nilai seberapa sesuai setiap pernyataan dengan diri Anda:",
-    "introCore10": "Selama seminggu terakhir, seberapa sesuai pernyataan berikut dengan diri Anda?",
     "introDefault": "Selama 2 minggu terakhir, seberapa sering Anda terganggu oleh:",
     "importantQuestion": "Pertanyaan Penting",
     "selfHarmNotice": "Jika Anda memiliki pikiran untuk menyakiti diri sendiri, segera cari dukungan. Ketuk di bawah untuk menemukan sumber daya krisis untuk negara Anda, atau hubungi layanan darurat setempat.",
@@ -120,7 +119,6 @@
     "scoredRange": "masing-masing bernilai 0–{{max}}, maksimum {{maxScore}}.",
     "higherScoresBetter": "Skor yang lebih tinggi menunjukkan kesejahteraan yang lebih baik.",
     "threeSubscales": "Tiga subskala: Depresi, Kecemasan, dan Stres.",
-    "core10Range": "Skor rata-rata ≤1,0 berada dalam rentang sehat.",
     "privacyNote": "Jawaban Anda bersifat privat dan hanya terlihat oleh Anda serta terapis yang terhubung dengan Anda.",
     "previousResult": "Hasil sebelumnya",
     "cancel": "Batal",
@@ -128,19 +126,13 @@
       "depression": "Depresi",
       "anxiety": "Kecemasan",
       "wellbeing": "Kesejahteraan",
-      "dass21": "Depresi · Kecemasan · Stres",
-      "core10": "Distres psikologis",
-      "ors": "Hasil sesi",
-      "srs": "Aliansi terapeutik"
+      "dass21": "Depresi · Kecemasan · Stres"
     },
     "descriptions": {
       "phq9": "Patient Health Questionnaire-9. Skrining depresi standar emas",
       "gad7": "Generalized Anxiety Disorder-7. Ukuran keparahan kecemasan yang tervalidasi",
       "who5": "Indeks Kesejahteraan WHO. Kesejahteraan psikologis positif",
-      "dass21": "DASS-21. Tiga subskala tervalidasi dalam satu penilaian komprehensif",
-      "core10": "CORE-10. Ukuran distres yang selaras dengan BACP dan banyak digunakan dalam terapi di Inggris",
-      "ors": "ORS. Ukuran hasil cepat berisi 4 item untuk awal setiap sesi",
-      "srs": "SRS. Ukuran aliansi cepat berisi 4 item untuk akhir setiap sesi"
+      "dass21": "DASS-21. Tiga subskala tervalidasi dalam satu penilaian komprehensif"
     }
   },
   "clinicalInfo": {
@@ -163,21 +155,6 @@
       "name": "DASS-21",
       "fullName": "Skala Depresi Kecemasan Stres (21 item)",
       "description": "Mengukur depresi, kecemasan, dan stres melalui tiga subskala tervalidasi"
-    },
-    "core10": {
-      "name": "CORE-10",
-      "fullName": "Hasil Klinis dalam Evaluasi Rutin (10 item)",
-      "description": "Ukuran tekanan psikologis umum yang selaras dengan BACP, banyak digunakan dalam terapi di Inggris"
-    },
-    "ors": {
-      "name": "ORS",
-      "fullName": "Skala Penilaian Hasil",
-      "description": "Ukuran analog visual singkat 4 item dari fungsi klien. dirancang untuk awal setiap sesi"
-    },
-    "srs": {
-      "name": "SRS",
-      "fullName": "Skala Penilaian Sesi",
-      "description": "Ukuran analog visual singkat 4 item dari aliansi terapeutik. dirancang untuk akhir setiap sesi"
     }
   },
   "clinicalQuestions": {
@@ -230,30 +207,6 @@
       "19": "Saya menyadari detak jantung saya tanpa aktivitas fisik (misalnya merasakan detak jantung meningkat, atau berdebar)",
       "20": "Saya merasa takut tanpa alasan yang jelas",
       "21": "Saya merasa hidup tidak berarti"
-    },
-    "core10": {
-      "1": "Saya merasa baik-baik saja tentang diri saya",
-      "2": "Saya merasa tidak mampu menghentikan perasaan sedih",
-      "3": "Saya terganggu oleh nyeri dan sakit fisik",
-      "4": "Saya merasa ketakutan atau dipenuhi rasa cemas",
-      "5": "Saya merasa mampu menghadapi ketika sesuatu berjalan salah",
-      "6": "Saya terganggu oleh pikiran, perasaan, atau kenangan yang tidak diinginkan",
-      "7": "Saya merasa tidak diinginkan oleh siapa pun",
-      "8": "Saya memiliki pikiran untuk menyakiti diri sendiri",
-      "9": "Saya merasa seperti ingin berteriak atau menangis",
-      "10": "Saya merasa seolah-olah segalanya tidak ada harapan"
-    },
-    "ors": {
-      "1": "Secara individu. Kesejahteraan pribadi",
-      "2": "Secara interpersonal. Seberapa baik hubungan dekat berjalan",
-      "3": "Secara sosial. Kepuasan dengan pekerjaan, sekolah, pertemanan",
-      "4": "Secara keseluruhan. Rasa kesejahteraan umum"
-    },
-    "srs": {
-      "1": "Hubungan. Saya merasa didengar, dipahami, dan dihormati",
-      "2": "Tujuan dan topik. Kami mengerjakan dan membahas apa yang saya inginkan",
-      "3": "Pendekatan atau metode. Pendekatan terapis cocok untuk saya",
-      "4": "Secara keseluruhan. Secara keseluruhan, sesi hari ini tepat untuk saya"
     }
   },
   "clinicalOptions": {
@@ -270,16 +223,7 @@
       "someDegree": "Berlaku bagi saya sampai tingkat tertentu, atau kadang-kadang",
       "considerableDegree": "Berlaku bagi saya sampai tingkat yang cukup besar, atau sebagian besar waktu",
       "veryMuch": "Sangat berlaku bagi saya, atau hampir sepanjang waktu"
-    },
-    "core10": {
-      "notAtAll": "Sama sekali tidak",
-      "onlyOccasionally": "Hanya sesekali",
-      "sometimes": "Kadang-kadang",
-      "often": "Sering",
-      "mostOrAll": "Sebagian besar atau sepanjang waktu"
-    },
-    "vasMin": "Sama sekali tidak",
-    "vasMax": "Sangat"
+    }
   },
   "clinicalSeverity": {
     "who5": {
@@ -304,9 +248,6 @@
     "dass21AnxietyElevated": "Subskala kecemasan adalah {{severity}}. Alat pernapasan dan grounding dapat membantu mengelola gejala.",
     "dass21StressElevated": "Subskala stres adalah {{severity}}. Coba alat audit energi dan penetapan batasan.",
     "dass21AllNormal": "Ketiga subskala berada dalam rentang normal. Terus pantau seiring waktu.",
-    "core10Healthy": "Tekanan Anda berada dalam rentang sehat. Lanjutkan perawatan diri dan dukungan Anda saat ini.",
-    "core10Moderate": "Tekanan sedang terdeteksi. Alat terapeutik dan check-in rutin dapat membantu.",
-    "core10SevereA": "Skor Anda menunjukkan tekanan yang signifikan. Kami sangat menyarankan untuk berbicara dengan terapis.",
     "crisisLineNotice": "Jika Anda memiliki pikiran untuk menyakiti diri sendiri, segera hubungi hotline krisis.",
     "phqGadMinimal": "Gejala Anda minimal. Lanjutkan praktik perawatan diri Anda saat ini.",
     "phqGadMildA": "Pertimbangkan untuk berlatih mindfulness harian atau teknik relaksasi.",

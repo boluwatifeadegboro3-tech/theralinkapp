@@ -357,7 +357,7 @@
       "assessments": {
         "label": "Klinik değerlendirmeler",
         "subtitle": "Doğrulanmış ruh sağlığı taramaları",
-        "info": "Ruh sağlığınızı zaman içinde ölçmek için standartlaştırılmış, klinik olarak doğrulanmış değerlendirmeler (PHQ-9, GAD-7, CORE-10 ve daha fazlası).",
+        "info": "Ruh sağlığınızı zaman içinde ölçmek için standartlaştırılmış, klinik olarak doğrulanmış değerlendirmeler (PHQ-9, GAD-7 ve daha fazlası).",
         "tools": {
           "phq9": {
             "title": "PHQ-9. Depresyon",
@@ -378,21 +378,6 @@
             "title": "DASS-21. Depresyon, Kaygı ve Stres",
             "description": "Tek bir kapsamlı değerlendirmede üç alt ölçek",
             "time": "5 dk"
-          },
-          "core10": {
-            "title": "CORE-10. Psikolojik sıkıntı",
-            "description": "İngiltere'deki terapi pratiğinde yaygın kullanılan, BACP uyumlu sıkıntı ölçümü",
-            "time": "3 dk"
-          },
-          "ors": {
-            "title": "ORS. Sonuç Değerlendirme Ölçeği",
-            "description": "Seans başında uygulanan hızlı 4 maddelik sonuç ölçümü",
-            "time": "1 dk"
-          },
-          "srs": {
-            "title": "SRS. Seans Değerlendirme Ölçeği",
-            "description": "Seans sonunda uygulanan hızlı 4 maddelik terapötik ittifak ölçümü",
-            "time": "1 dk"
           },
           "assessment-history": {
             "title": "Değerlendirme geçmişini görüntüle",

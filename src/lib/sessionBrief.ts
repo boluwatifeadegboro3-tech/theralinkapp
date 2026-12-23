@@ -4,10 +4,23 @@
  * the sections the brief screen shows. Returns null for briefs written in an
  * older shape, which then show as plain sections.
  */
+export interface BriefDay {
+  day: string;
+  text: string;
+  felt: string[];
+  body: string[];
+  tried: string[];
+  after: string[];
+  /** Nothing was shared on this day, or run of days. */
+  quiet: boolean;
+}
+
 export interface SessionBrief {
   safety: string[];
-  /** One or two sentences on how the time since the last session went. */
+  /** How the time since the last session went, told in a few sentences. */
   week: string;
+  /** The same time, day by day. Empty for briefs saved before days were added. */
+  days: BriefDay[];
   quotes: { text: string; source: string }[];
   goingOn: { tag: string; text: string }[];
   /** Things they may forget or find hard to say. */
@@ -67,6 +80,16 @@ const tagged = (lines: string[]) => lines.filter((l) => l.startsWith('- ')).map(
   return m ? { tag: m[1].trim(), text: m[2].trim() } : { tag: '', text: l.slice(2).trim() };
 }).filter((g) => g.text && g.tag.toLowerCase() !== 'quiet' && !EMPTY_LINES.some((re) => re.test(g.text)));
 
+const DAY_LINE = /^-\s*([^|]{3,40}?)\s*\|\s*(.+)$/;
+
+function parseDay(line: string): BriefDay | null {
+  const m = line.match(DAY_LINE);
+  if (!m) return null;
+  const [text, ...facts] = m[2].split(/\s+\|\s+/);
+  const fact = (name: string) => (facts.find((f) => f.toLowerCase().startsWith(`${name}:`)) ?? '').slice(name.length + 1).split(',').map((x) => x.trim()).filter(Boolean);
+  return { day: m[1].trim(), text: text.trim(), felt: fact('felt'), body: fact('body'), tried: fact('tried'), after: fact('after'), quiet: /^nothing shared\.?$/i.test(text.trim()) };
+}
+
 export function parseSessionBrief(raw: string | null | undefined): SessionBrief | null {
   if (!raw) return null;
   const text = raw.replace(/\*\*/g, '').replace(/^[ \t]*[*•][ \t]+/gm, '- ');
@@ -99,7 +122,9 @@ export function parseSessionBrief(raw: string | null | undefined): SessionBrief 
     return m ? { from: m[1].toLowerCase() as 'them' | 'you', text: unquote(m[2]) } : { from: 'them' as const, text: unquote(l) };
   });
 
-  const week = (sections.get('week') ?? []).map((l) => l.replace(/^-\s*/, '')).join(' ').trim();
+  const weekLines = sections.get('week') ?? [];
+  const days = weekLines.map(parseDay).filter((d): d is BriefDay => !!d);
+  const week = weekLines.filter((l) => !DAY_LINE.test(l)).map((l) => l.replace(/^-\s*/, '')).join(' ').trim();
 
   const start = sections.get('focus') ?? [];
   const focus = (start.find((l) => /^focus:/i.test(l)) ?? '').replace(/^focus:\s*/i, '').trim();
@@ -108,7 +133,8 @@ export function parseSessionBrief(raw: string | null | undefined): SessionBrief 
   return {
     safety: bullets('safety'),
     week: EMPTY_LINES.some((re) => re.test(week)) ? '' : week,
-    quotes: quotes.slice(0, 2),
+    days,
+    quotes: quotes.slice(0, 4),
     goingOn: tagged(sections.get('going') ?? []).slice(0, 4),
     mayNotSay: tagged(sections.get('mayNot') ?? []).slice(0, 3),
     bring,

@@ -75,7 +75,6 @@
   "questionnaire": {
     "introWho5": "W ciągu ostatnich 2 tygodni, jak dużą część czasu...",
     "introDass21": "W ciągu ostatniego tygodnia oceń, w jakim stopniu każde stwierdzenie Cię dotyczyło:",
-    "introCore10": "W ciągu ostatniego tygodnia, jak prawdziwe były dla Ciebie poniższe stwierdzenia?",
     "introDefault": "W ciągu ostatnich 2 tygodni, jak często dokuczało Ci:",
     "importantQuestion": "Ważne pytanie",
     "selfHarmNotice": "Jeśli masz myśli o samookaleczeniu, poszukaj wsparcia już teraz. Dotknij poniżej, aby znaleźć zasoby kryzysowe dla Twojego kraju, lub skontaktuj się z lokalnymi służbami ratunkowymi.",
@@ -120,7 +119,6 @@
     "scoredRange": "każde punktowane 0–{{max}}, maksymalnie {{maxScore}}.",
     "higherScoresBetter": "Wyższe wyniki oznaczają lepszy dobrostan.",
     "threeSubscales": "Trzy podskale: depresja, lęk i stres.",
-    "core10Range": "Średni wynik ≤1,0 mieści się w zdrowym zakresie.",
     "privacyNote": "Twoje odpowiedzi są prywatne i widoczne tylko dla Ciebie oraz terapeuty, z którym jesteś połączony/a.",
     "previousResult": "Poprzedni wynik",
     "cancel": "Anuluj",
@@ -128,19 +126,13 @@
       "depression": "Depresja",
       "anxiety": "Lęk",
       "wellbeing": "Dobrostan",
-      "dass21": "Depresja · Lęk · Stres",
-      "core10": "Dystres psychiczny",
-      "ors": "Wynik sesji",
-      "srs": "Sojusz terapeutyczny"
+      "dass21": "Depresja · Lęk · Stres"
     },
     "descriptions": {
       "phq9": "Kwestionariusz zdrowia pacjenta-9 (PHQ-9). Złoty standard przesiewowej oceny depresji",
       "gad7": "Zespół lęku uogólnionego-7 (GAD-7). Zwalidowana miara nasilenia lęku",
       "who5": "Wskaźnik dobrostanu WHO. Pozytywny dobrostan psychiczny",
-      "dass21": "DASS-21. Trzy zwalidowane podskale w jednej kompleksowej ocenie",
-      "core10": "CORE-10. Miara dystresu zgodna ze standardem BACP, powszechnie stosowana w terapii w Wielkiej Brytanii",
-      "ors": "ORS. Szybka, 4-punktowa miara wyniku na początku każdej sesji",
-      "srs": "SRS. Szybka, 4-punktowa miara sojuszu terapeutycznego na koniec każdej sesji"
+      "dass21": "DASS-21. Trzy zwalidowane podskale w jednej kompleksowej ocenie"
     }
   },
   "clinicalInfo": {
@@ -163,21 +155,6 @@
       "name": "DASS-21",
       "fullName": "Skale Depresji, Lęku i Stresu (21 pozycji)",
       "description": "Mierzy depresję, lęk i stres za pomocą trzech zwalidowanych podskal"
-    },
-    "core10": {
-      "name": "CORE-10",
-      "fullName": "Kliniczne Wyniki w Rutynowej Ocenie (10 pozycji)",
-      "description": "Miara ogólnego cierpienia psychicznego zgodna z BACP, szeroko stosowana w terapii w Wielkiej Brytanii"
-    },
-    "ors": {
-      "name": "ORS",
-      "fullName": "Skala Oceny Wyników",
-      "description": "Krótka 4-pozycyjna wizualna skala analogowa funkcjonowania klienta. zaprojektowana na początek każdej sesji"
-    },
-    "srs": {
-      "name": "SRS",
-      "fullName": "Skala Oceny Sesji",
-      "description": "Krótka 4-pozycyjna wizualna skala analogowa sojuszu terapeutycznego. zaprojektowana na koniec każdej sesji"
     }
   },
   "clinicalQuestions": {
@@ -230,30 +207,6 @@
       "19": "Byłem/am świadomy/a bicia własnego serca bez wysiłku fizycznego (np. odczucie przyspieszonego bicia serca, pomijania uderzeń)",
       "20": "Odczuwałem/am strach bez konkretnego powodu",
       "21": "Czułem/am, że życie jest bez sensu"
-    },
-    "core10": {
-      "1": "Czułem/am się dobrze ze sobą",
-      "2": "Czułem/am się niezdolny/a do powstrzymania smutnych uczuć",
-      "3": "Dokuczały mi dolegliwości fizyczne",
-      "4": "Czułem/am się przestraszony/a lub pełen/pełna trwogi",
-      "5": "Czułem/am się zdolny/a do radzenia sobie, gdy coś szło źle",
-      "6": "Dokuczały mi niechciane myśli, uczucia lub wspomnienia",
-      "7": "Czułem/am się przez nikogo niechciany/a",
-      "8": "Miałem/am myśli o zrobieniu sobie krzywdy",
-      "9": "Czułem/am, jakbym chciał/a krzyczeć lub płakać",
-      "10": "Czułem/am, że sprawy są beznadziejne"
-    },
-    "ors": {
-      "1": "Indywidualnie. Osobisty dobrostan",
-      "2": "Interpersonalnie. Jak dobrze układają się bliskie relacje",
-      "3": "Społecznie. Zadowolenie z pracy, szkoły, przyjaźni",
-      "4": "Ogólnie. Ogólne poczucie dobrostanu"
-    },
-    "srs": {
-      "1": "Relacja. Czułem/am się wysłuchany/a, zrozumiany/a i szanowany/a",
-      "2": "Cele i tematy. Pracowaliśmy nad tym i rozmawialiśmy o tym, czego chciałem/am",
-      "3": "Podejście lub metoda. Podejście terapeuty dobrze do mnie pasuje",
-      "4": "Ogólnie. Ogólnie rzecz biorąc, dzisiejsza sesja była dla mnie odpowiednia"
     }
   },
   "clinicalOptions": {
@@ -270,16 +223,7 @@
       "someDegree": "Dotyczyło mnie w pewnym stopniu, lub czasami",
       "considerableDegree": "Dotyczyło mnie w znacznym stopniu, lub przez sporą część czasu",
       "veryMuch": "Dotyczyło mnie bardzo mocno, lub przez większość czasu"
-    },
-    "core10": {
-      "notAtAll": "Wcale",
-      "onlyOccasionally": "Tylko sporadycznie",
-      "sometimes": "Czasami",
-      "often": "Często",
-      "mostOrAll": "Przez większość lub cały czas"
-    },
-    "vasMin": "Wcale",
-    "vasMax": "Bardzo mocno"
+    }
   },
   "clinicalSeverity": {
     "who5": {
@@ -304,9 +248,6 @@
     "dass21AnxietyElevated": "Podskala lęku wynosi {{severity}}. Narzędzia oddechowe i uziemiające mogą pomóc w radzeniu sobie z objawami.",
     "dass21StressElevated": "Podskala stresu wynosi {{severity}}. Wypróbuj narzędzia do audytu energii i wyznaczania granic.",
     "dass21AllNormal": "Wszystkie trzy podskale mieszczą się w normalnym zakresie. Kontynuuj monitorowanie w czasie.",
-    "core10Healthy": "Twoje cierpienie mieści się w zdrowym zakresie. Kontynuuj samoopiekę i obecne wsparcie.",
-    "core10Moderate": "Wykryto umiarkowane cierpienie. Narzędzia terapeutyczne i regularne kontrole mogą pomóc.",
-    "core10SevereA": "Twój wynik sugeruje znaczące cierpienie. Zdecydowanie zalecamy rozmowę z terapeutą.",
     "crisisLineNotice": "Jeśli masz myśli o samookaleczeniu, natychmiast skontaktuj się z linią kryzysową.",
     "phqGadMinimal": "Twoje objawy są minimalne. Kontynuuj obecne praktyki samoopieki.",
     "phqGadMildA": "Rozważ codzienną praktykę uważności lub technik relaksacyjnych.",

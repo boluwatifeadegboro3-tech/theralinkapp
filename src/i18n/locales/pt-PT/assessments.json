@@ -75,7 +75,6 @@
   "questionnaire": {
     "introWho5": "Nas últimas 2 semanas, durante quanto tempo...",
     "introDass21": "Na última semana, avalie o quanto cada afirmação se aplicou a si:",
-    "introCore10": "Na última semana, o quão verdadeiro foi o seguinte para si?",
     "introDefault": "Nas últimas 2 semanas, com que frequência foi incomodado(a) por:",
     "importantQuestion": "Pergunta Importante",
     "selfHarmNotice": "Se você tem pensamentos de automutilação, busque apoio agora mesmo. Toque abaixo para encontrar recursos de crise para o seu país, ou entre em contacto com os serviços de emergência locais.",
@@ -120,7 +119,6 @@
     "scoredRange": "cada uma pontuada de 0–{{max}}, máximo {{maxScore}}.",
     "higherScoresBetter": "Pontuações mais altas indicam maior bem-estar.",
     "threeSubscales": "Três subescalas: Depressão, Ansiedade e Stress.",
-    "core10Range": "Uma pontuação média ≤1,0 está dentro do intervalo saudável.",
     "privacyNote": "As suas respostas são privadas e só são visíveis para si e para qualquer terapeuta a quem esteja associado(a).",
     "previousResult": "Resultado anterior",
     "cancel": "Cancelar",
@@ -128,19 +126,13 @@
       "depression": "Depressão",
       "anxiety": "Ansiedade",
       "wellbeing": "Bem-estar",
-      "dass21": "Depressão · Ansiedade · Stress",
-      "core10": "Sofrimento psicológico",
-      "ors": "Resultado da sessão",
-      "srs": "Aliança terapêutica"
+      "dass21": "Depressão · Ansiedade · Stress"
     },
     "descriptions": {
       "phq9": "Patient Health Questionnaire-9. Rastreio de depressão padrão-ouro",
       "gad7": "Generalized Anxiety Disorder-7. Medida validada de gravidade da ansiedade",
       "who5": "Índice de Bem-Estar da OMS. Bem-estar psicológico positivo",
-      "dass21": "DASS-21. Três subescalas validadas numa avaliação abrangente",
-      "core10": "CORE-10. Medida de sofrimento alinhada com a BACP, amplamente usada na terapia no Reino Unido",
-      "ors": "ORS. Medida rápida de 4 itens para avaliar o resultado no início de cada sessão",
-      "srs": "SRS. Medida rápida de 4 itens sobre a aliança terapêutica para o final de cada sessão"
+      "dass21": "DASS-21. Três subescalas validadas numa avaliação abrangente"
     }
   },
   "clinicalInfo": {
@@ -163,21 +155,6 @@
       "name": "DASS-21",
       "fullName": "Escalas de Depressão, Ansiedade e Estresse (21 itens)",
       "description": "Mede depressão, ansiedade e estresse em três subescalas validadas"
-    },
-    "core10": {
-      "name": "CORE-10",
-      "fullName": "Resultados Clínicos em Avaliação de Rotina (10 itens)",
-      "description": "Uma medida alinhada ao BACP de sofrimento psicológico geral, amplamente usada em terapia no Reino Unido"
-    },
-    "ors": {
-      "name": "ORS",
-      "fullName": "Escala de Avaliação de Resultados",
-      "description": "Uma breve medida analógica visual de 4 itens do funcionamento do cliente. projetada para o início de cada sessão"
-    },
-    "srs": {
-      "name": "SRS",
-      "fullName": "Escala de Avaliação da Sessão",
-      "description": "Uma breve medida analógica visual de 4 itens da aliança terapêutica. projetada para o final de cada sessão"
     }
   },
   "clinicalQuestions": {
@@ -230,30 +207,6 @@
       "19": "Percebi os batimentos do meu coração sem esforço físico (por exemplo, sensação de aceleração cardíaca, falha nos batimentos)",
       "20": "Senti medo sem um bom motivo",
       "21": "Senti que a vida não tinha sentido"
-    },
-    "core10": {
-      "1": "Tenho me sentido bem comigo mesmo(a)",
-      "2": "Tenho me sentido incapaz de parar sentimentos de tristeza",
-      "3": "Tenho sido incomodado(a) por dores físicas",
-      "4": "Tenho me sentido assustado(a) ou cheio(a) de pavor",
-      "5": "Tenho me sentido capaz de lidar quando as coisas dão errado",
-      "6": "Tenho sido incomodado(a) por pensamentos, sentimentos ou memórias indesejados",
-      "7": "Tenho me sentido não querido(a) por ninguém",
-      "8": "Tive pensamentos de me machucar",
-      "9": "Tenho me sentido como se quisesse gritar ou chorar",
-      "10": "Tenho me sentido como se as coisas não tivessem solução"
-    },
-    "ors": {
-      "1": "Individualmente. Bem-estar pessoal",
-      "2": "Interpessoalmente. Como as coisas estão indo em relacionamentos próximos",
-      "3": "Socialmente. Satisfação com trabalho, escola, amizades",
-      "4": "Em geral. Senso geral de bem-estar"
-    },
-    "srs": {
-      "1": "Relação. Senti-me ouvido(a), compreendido(a) e respeitado(a)",
-      "2": "Metas e temas. Trabalhamos e conversamos sobre o que eu queria",
-      "3": "Abordagem ou método. A abordagem do terapeuta combina bem comigo",
-      "4": "Em geral. No geral, a sessão de hoje foi adequada para mim"
     }
   },
   "clinicalOptions": {
@@ -270,16 +223,7 @@
       "someDegree": "Aplicou-se a mim em algum grau, ou em algumas ocasiões",
       "considerableDegree": "Aplicou-se a mim em grau considerável, ou boa parte do tempo",
       "veryMuch": "Aplicou-se a mim muito, ou na maior parte do tempo"
-    },
-    "core10": {
-      "notAtAll": "De forma alguma",
-      "onlyOccasionally": "Apenas ocasionalmente",
-      "sometimes": "Às vezes",
-      "often": "Frequentemente",
-      "mostOrAll": "Na maior parte ou todo o tempo"
-    },
-    "vasMin": "De forma alguma",
-    "vasMax": "Muitíssimo"
+    }
   },
   "clinicalSeverity": {
     "who5": {
@@ -304,9 +248,6 @@
     "dass21AnxietyElevated": "A subescala de ansiedade está {{severity}}. Ferramentas de respiração e ancoragem podem ajudar a gerenciar os sintomas.",
     "dass21StressElevated": "A subescala de estresse está {{severity}}. Experimente as ferramentas de auditoria de energia e de definição de limites.",
     "dass21AllNormal": "As três subescalas estão dentro da faixa normal. Continue monitorando ao longo do tempo.",
-    "core10Healthy": "Seu sofrimento está dentro da faixa saudável. Continue com seu autocuidado e apoio atual.",
-    "core10Moderate": "Sofrimento moderado detectado. Ferramentas terapêuticas e check-ins regulares podem ajudar.",
-    "core10SevereA": "Sua pontuação sugere sofrimento significativo. Recomendamos fortemente conversar com um terapeuta.",
     "crisisLineNotice": "Se você tem pensamentos de automutilação, entre em contacto com uma linha de crise imediatamente.",
     "phqGadMinimal": "Seus sintomas são mínimos. Continue com suas práticas de autocuidado atuais.",
     "phqGadMildA": "Considere praticar mindfulness diário ou técnicas de relaxamento.",

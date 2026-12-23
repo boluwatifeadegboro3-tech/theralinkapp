@@ -15,7 +15,6 @@ const NAMES: Record<string, { name: string; what: string; max: number; higherIsB
   gad7: { name: 'GAD-7', what: 'Anxiety check', max: 21 },
   who5: { name: 'WHO-5', what: 'Wellbeing check', max: 25, higherIsBetter: true },
   dass21: { name: 'DASS-21', what: 'Mood, anxiety and stress', max: 63 },
-  core10: { name: 'CORE-10', what: 'How you are coping', max: 40 },
 };
 /** What a result level means for each check-up, in plain words. WHO-5 runs the
  * other way (a "moderate" result there means low wellbeing). */
@@ -24,7 +23,6 @@ const RESULT: Record<string, Record<string, string>> = {
   gad7: { minimal: 'Few or no signs of anxiety', mild: 'Mild anxiety', moderate: 'Moderate anxiety', severe: 'High anxiety' },
   who5: { minimal: 'Good wellbeing', mild: 'Wellbeing a little low', moderate: 'Low wellbeing', moderately_severe: 'Low wellbeing', severe: 'Very low wellbeing' },
   dass21: { minimal: 'Few or no signs', mild: 'Mild', moderate: 'Moderate', moderately_severe: 'Fairly high', severe: 'High', normal: 'Few or no signs' },
-  core10: { minimal: 'Low distress', mild: 'Mild distress', moderate: 'Moderate distress', moderately_severe: 'Fairly high distress', severe: 'High distress', healthy: 'Low distress', low: 'Low distress' },
 };
 const sev = (type: string, s: string) => RESULT[type]?.[s] ?? s.replace(/_/g, ' ');
 

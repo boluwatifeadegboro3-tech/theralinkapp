@@ -126,7 +126,7 @@ describe('session brief', () => {
     expect(b.quotes[0].text).toBe('I could not face the meeting');
     expect(b.goingOn.map((g) => g.tag)).toEqual(['3 check-ins', 'Practices']);
     expect(b.mayNotSay.map((m) => m.tag)).toEqual(['Hard to say', 'Not done']);
-    expect(b.week).toBe('Tue 4 Mar (Check-in): "I could not face the meeting"');
+    expect(b.week).toBe('Since Mon 3 Mar: 3 check-ins recorded. No written account of their week was shared.');
     expect(b.bring[0].text).toBe('The argument with my sister');
     expect(text).not.toMatch(/\/5|\/10|mood \d|stress \d/i);
   });

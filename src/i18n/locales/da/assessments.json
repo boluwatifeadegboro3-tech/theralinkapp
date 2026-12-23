@@ -75,7 +75,6 @@
   "questionnaire": {
     "introWho5": "I løbet af de sidste 2 uger, hvor stor en del af tiden...",
     "introDass21": "I løbet af den seneste uge bedes du angive, i hvilken grad hvert udsagn passede på dig:",
-    "introCore10": "I løbet af den seneste uge, hvor sandt var følgende for dig?",
     "introDefault": "I løbet af de sidste 2 uger, hvor ofte har du været plaget af:",
     "importantQuestion": "Vigtigt spørgsmål",
     "selfHarmNotice": "Hvis du har tanker om selvskade, så søg venligst støtte lige nu. Tryk nedenfor for at finde kriseressourcer for dit land, eller kontakt dine lokale alarmtjenester.",
@@ -120,7 +119,6 @@
     "scoredRange": "hver scoret 0–{{max}}, maks {{maxScore}}.",
     "higherScoresBetter": "Højere score indikerer bedre velvære.",
     "threeSubscales": "Tre underskalaer: depression, angst og stress.",
-    "core10Range": "Gennemsnitlig score på ≤1,0 er inden for det sunde område.",
     "privacyNote": "Dine svar er private og kun synlige for dig og en terapeut, du er forbundet med.",
     "previousResult": "Forrige resultat",
     "cancel": "Annullér",
@@ -128,19 +126,13 @@
       "depression": "Depression",
       "anxiety": "Angst",
       "wellbeing": "Velvære",
-      "dass21": "Depression · Angst · Stress",
-      "core10": "Psykologisk belastning",
-      "ors": "Sessionsresultat",
-      "srs": "Terapeutisk alliance"
+      "dass21": "Depression · Angst · Stress"
     },
     "descriptions": {
       "phq9": "Patient Health Questionnaire-9. Guldstandard for depressionsscreening",
       "gad7": "Generalized Anxiety Disorder-7. Valideret mål for angstsværhedsgrad",
       "who5": "WHO's velværeindeks. Positiv psykologisk velvære",
-      "dass21": "DASS-21. Tre validerede underskalaer i én samlet vurdering",
-      "core10": "CORE-10. BACP-tilpasset belastningsmål, der er bredt anvendt i britisk terapi",
-      "ors": "ORS. Hurtigt mål med 4 punkter for resultatet, brugt i starten af hver session",
-      "srs": "SRS. Hurtigt mål med 4 punkter for den terapeutiske alliance, brugt i slutningen af hver session"
+      "dass21": "DASS-21. Tre validerede underskalaer i én samlet vurdering"
     }
   },
   "clinicalInfo": {
@@ -163,21 +155,6 @@
       "name": "DASS-21",
       "fullName": "Depression Anxiety Stress Scales (21 punkter)",
       "description": "Måler depression, angst og stress på tværs af tre validerede underskalaer"
-    },
-    "core10": {
-      "name": "CORE-10",
-      "fullName": "Clinical Outcomes in Routine Evaluation (10 punkter)",
-      "description": "Et BACP-tilpasset mål for generel psykologisk belastning, bredt anvendt i britisk terapi"
-    },
-    "ors": {
-      "name": "ORS",
-      "fullName": "Outcome Rating Scale",
-      "description": "Et kort visuelt analogt mål med 4 punkter for klientens funktionsniveau. designet til starten af hver session"
-    },
-    "srs": {
-      "name": "SRS",
-      "fullName": "Session Rating Scale",
-      "description": "Et kort visuelt analogt mål med 4 punkter for den terapeutiske alliance. designet til slutningen af hver session"
     }
   },
   "clinicalQuestions": {
@@ -230,30 +207,6 @@
       "19": "Jeg var bevidst om mit hjertes aktivitet uden fysisk anstrengelse (f.eks. fornemmelse af forhøjet hjerterytme, hjertet der springer et slag)",
       "20": "Jeg følte mig skræmt uden nogen god grund",
       "21": "Jeg følte, at livet var meningsløst"
-    },
-    "core10": {
-      "1": "Jeg har følt mig okay med mig selv",
-      "2": "Jeg har følt mig ude af stand til at stoppe triste følelser",
-      "3": "Jeg har været plaget af fysiske smerter",
-      "4": "Jeg har følt mig skræmt eller fuld af frygt",
-      "5": "Jeg har følt mig i stand til at klare det, når noget går skævt",
-      "6": "Jeg har været plaget af uønskede tanker, følelser eller minder",
-      "7": "Jeg har følt, at ingen ville have mig",
-      "8": "Jeg har haft tanker om at skade mig selv",
-      "9": "Jeg har følt lyst til at skrige eller græde",
-      "10": "Jeg har følt, at tingene er håbløse"
-    },
-    "ors": {
-      "1": "Individuelt. Personlig velvære",
-      "2": "Mellemmenneskeligt. Hvordan det går i nære relationer",
-      "3": "Socialt. Tilfredshed med arbejde, skole, venskaber",
-      "4": "Samlet. Generel oplevelse af velvære"
-    },
-    "srs": {
-      "1": "Relationen. Jeg følte mig hørt, forstået og respekteret",
-      "2": "Mål og emner. Vi arbejdede med og talte om det, jeg ønskede",
-      "3": "Metode eller tilgang. Terapeutens tilgang passer godt til mig",
-      "4": "Samlet. Overordnet set var dagens session rigtig for mig"
     }
   },
   "clinicalOptions": {
@@ -270,16 +223,7 @@
       "someDegree": "Passede på mig til en vis grad, eller noget af tiden",
       "considerableDegree": "Passede på mig i betydelig grad, eller en stor del af tiden",
       "veryMuch": "Passede meget på mig, eller det meste af tiden"
-    },
-    "core10": {
-      "notAtAll": "Ikke det mindste",
-      "onlyOccasionally": "Kun lejlighedsvis",
-      "sometimes": "Nogle gange",
-      "often": "Ofte",
-      "mostOrAll": "Det meste af tiden eller hele tiden"
-    },
-    "vasMin": "Ikke det mindste",
-    "vasMax": "Meget"
+    }
   },
   "clinicalSeverity": {
     "who5": {
@@ -304,9 +248,6 @@
     "dass21AnxietyElevated": "Angst-underskalaen er {{severity}}. Vejrtrækningsøvelser og jordforbindelsesteknikker kan hjælpe med at håndtere symptomerne.",
     "dass21StressElevated": "Stress-underskalaen er {{severity}}. Prøv energirevisionen og grænsebyggeren.",
     "dass21AllNormal": "Alle tre underskalaer er inden for normalområdet. Fortsæt med at følge dette over tid.",
-    "core10Healthy": "Din belastning er inden for det sunde område. Fortsæt med egenomsorg og din nuværende støtte.",
-    "core10Moderate": "Moderat belastning registreret. Terapeutiske værktøjer og regelmæssige tjek-ind kan hjælpe.",
-    "core10SevereA": "Din score indikerer betydelig belastning. Vi anbefaler stærkt at tale med en terapeut.",
     "crisisLineNotice": "Hvis du har tanker om selvskade, søg venligst hjælp hos en krisetelefon med det samme.",
     "phqGadMinimal": "Dine symptomer er minimale. Fortsæt med din nuværende egenomsorg.",
     "phqGadMildA": "Overvej at øve daglig mindfulness eller afslapningsteknikker.",

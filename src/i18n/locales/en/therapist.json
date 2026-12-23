@@ -3289,6 +3289,12 @@
     "notNow": "Not now"
   },
   "sessionBrief": {
+    "dayByDay": "Day by day",
+    "quietDay": "Nothing shared",
+    "dayFelt": "Feelings they chose",
+    "dayBody": "In their body",
+    "dayTried": "What they tried",
+    "dayAfter": "Afterwards",
     "safetyTitle": "Safety first",
     "noSafety": "No open safety flags or alerts.",
     "theirWeek": "Their week",

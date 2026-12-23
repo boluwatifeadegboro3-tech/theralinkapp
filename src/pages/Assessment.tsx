@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { ArrowLeft, Brain, Heart, History, Smile, Activity, BarChart2, Gauge, MessageCircle } from 'lucide-react';
+import { ArrowLeft, Brain, Heart, History, Smile, Activity } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
@@ -18,12 +18,13 @@ import {
 } from '@/components/assessments';
 import {
   useClinicalAssessments,
+  ASSESSMENT_TYPES,
   AssessmentType,
   getAssessmentInfo,
   getSeverityLabel,
 } from '@/hooks/useClinicalAssessments';
 
-const VALID_TYPES: AssessmentType[] = ['phq9', 'gad7', 'who5', 'dass21', 'core10', 'ors', 'srs'];
+const VALID_TYPES = ASSESSMENT_TYPES;
 
 const getAssessmentTiles = (t: TFunction) => [
   {
@@ -54,27 +55,6 @@ const getAssessmentTiles = (t: TFunction) => [
     badge: t('assessmentsPage.badges.dass21'),
     description: t('assessmentsPage.descriptions.dass21'),
   },
-  {
-    type: 'core10' as AssessmentType,
-    icon: BarChart2,
-    iconColor: 'text-amber-500',
-    badge: t('assessmentsPage.badges.core10'),
-    description: t('assessmentsPage.descriptions.core10'),
-  },
-  {
-    type: 'ors' as AssessmentType,
-    icon: Gauge,
-    iconColor: 'text-teal-500',
-    badge: t('assessmentsPage.badges.ors'),
-    description: t('assessmentsPage.descriptions.ors'),
-  },
-  {
-    type: 'srs' as AssessmentType,
-    icon: MessageCircle,
-    iconColor: 'text-cyan-500',
-    badge: t('assessmentsPage.badges.srs'),
-    description: t('assessmentsPage.descriptions.srs'),
-  },
 ];
 
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
@@ -87,15 +67,11 @@ const PLAIN: Record<AssessmentType, { name: string; minutes: string; photo: stri
   gad7: { name: 'Anxiety check', minutes: '2 min', photo: 'anxious' },
   who5: { name: 'Wellbeing check', minutes: '1 min', photo: 'starting-again' },
   dass21: { name: 'Mood, anxiety and stress', minutes: '5 min', photo: 'overwhelmed' },
-  core10: { name: 'How you are coping', minutes: '3 min', photo: 'faraway' },
-  ors: { name: 'Before a session', minutes: '1 min', photo: 'rest-guilt' },
-  srs: { name: 'After a session', minutes: '1 min', photo: 'ground' },
 };
 
 const CHECKUP_GROUPS: { title: string; ids: AssessmentType[] }[] = [
   { title: 'Quick check-ups', ids: ['phq9', 'gad7', 'who5'] },
-  { title: 'Longer check-ups', ids: ['dass21', 'core10'] },
-  { title: 'For your therapy sessions', ids: ['ors', 'srs'] },
+  { title: 'Longer check-up', ids: ['dass21'] },
 ];
 
 export default function Assessment() {
@@ -301,7 +277,6 @@ export default function Assessment() {
                     <strong>{t('assessmentsPage.questionsCount', { count: info.questions.length })}</strong>. {t('assessmentsPage.scoredRange', { max: info.responseOptions[info.responseOptions.length - 1].value, maxScore: info.maxScore })}
                     {info.isInverted && ` ${t('assessmentsPage.higherScoresBetter')}`}
                     {info.isDASS21 && ` ${t('assessmentsPage.threeSubscales')}`}
-                    {info.isCORE10 && ` ${t('assessmentsPage.core10Range')}`}
                   </p>
                   <p className="text-muted-foreground text-xs">
                     {t('assessmentsPage.privacyNote')}

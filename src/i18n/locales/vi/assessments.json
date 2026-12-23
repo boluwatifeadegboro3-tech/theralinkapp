@@ -75,7 +75,6 @@
   "questionnaire": {
     "introWho5": "Trong 2 tuần qua, bạn cảm thấy như thế nào trong khoảng thời gian sau...",
     "introDass21": "Trong tuần qua, hãy đánh giá mức độ đúng của mỗi nhận định sau với bạn:",
-    "introCore10": "Trong tuần qua, những điều sau đúng với bạn đến mức nào?",
     "introDefault": "Trong 2 tuần qua, bạn thường xuyên gặp phải những điều sau đây đến mức nào:",
     "importantQuestion": "Câu hỏi quan trọng",
     "selfHarmNotice": "Nếu bạn có ý nghĩ tự làm hại bản thân, vui lòng tìm kiếm sự hỗ trợ ngay bây giờ. Nhấn vào bên dưới để tìm nguồn hỗ trợ khủng hoảng cho quốc gia của bạn, hoặc liên hệ dịch vụ khẩn cấp tại địa phương.",
@@ -120,7 +119,6 @@
     "scoredRange": "mỗi câu tính điểm từ 0–{{max}}, tối đa {{maxScore}}.",
     "higherScoresBetter": "Điểm càng cao cho thấy sức khỏe tinh thần càng tốt.",
     "threeSubscales": "Ba thang đo phụ: Trầm cảm, Lo âu và Căng thẳng.",
-    "core10Range": "Điểm trung bình ≤1,0 nằm trong ngưỡng lành mạnh.",
     "privacyNote": "Câu trả lời của bạn được bảo mật và chỉ hiển thị với bạn cùng chuyên gia trị liệu bạn đã kết nối.",
     "previousResult": "Kết quả trước đó",
     "cancel": "Hủy",
@@ -128,19 +126,13 @@
       "depression": "Trầm cảm",
       "anxiety": "Lo âu",
       "wellbeing": "Sức khỏe tinh thần",
-      "dass21": "Trầm cảm · Lo âu · Căng thẳng",
-      "core10": "Mức độ căng thẳng tâm lý",
-      "ors": "Kết quả buổi trị liệu",
-      "srs": "Liên minh trị liệu"
+      "dass21": "Trầm cảm · Lo âu · Căng thẳng"
     },
     "descriptions": {
       "phq9": "Bảng câu hỏi Sức khỏe Bệnh nhân-9 (PHQ-9). Tiêu chuẩn vàng để sàng lọc trầm cảm",
       "gad7": "Rối loạn Lo âu Lan tỏa-7 (GAD-7). Thước đo mức độ lo âu đã được kiểm chứng",
       "who5": "Chỉ số Sức khỏe tinh thần WHO (WHO-5). Đo lường sức khỏe tâm lý tích cực",
-      "dass21": "DASS-21. Ba thang đo phụ đã được kiểm chứng trong một đánh giá toàn diện",
-      "core10": "CORE-10. Thước đo mức độ căng thẳng theo chuẩn BACP, được sử dụng rộng rãi trong trị liệu tại Anh",
-      "ors": "ORS. Thước đo kết quả nhanh gồm 4 mục cho đầu mỗi buổi trị liệu",
-      "srs": "SRS. Thước đo liên minh trị liệu nhanh gồm 4 mục cho cuối mỗi buổi trị liệu"
+      "dass21": "DASS-21. Ba thang đo phụ đã được kiểm chứng trong một đánh giá toàn diện"
     }
   },
   "clinicalInfo": {
@@ -163,21 +155,6 @@
       "name": "DASS-21",
       "fullName": "Thang đo Trầm cảm Lo âu Căng thẳng (21 mục)",
       "description": "Đo lường trầm cảm, lo âu và căng thẳng qua ba thang đo con đã được kiểm chứng"
-    },
-    "core10": {
-      "name": "CORE-10",
-      "fullName": "Kết quả Lâm sàng trong Đánh giá Định kỳ (10 mục)",
-      "description": "Thước đo đau khổ tâm lý chung phù hợp với BACP, được sử dụng rộng rãi trong trị liệu tại Anh"
-    },
-    "ors": {
-      "name": "ORS",
-      "fullName": "Thang đo Đánh giá Kết quả",
-      "description": "Thước đo tương tự trực quan ngắn gồm 4 mục về chức năng của thân chủ. được thiết kế cho đầu mỗi buổi trị liệu"
-    },
-    "srs": {
-      "name": "SRS",
-      "fullName": "Thang đo Đánh giá Buổi trị liệu",
-      "description": "Thước đo tương tự trực quan ngắn gồm 4 mục về liên minh trị liệu. được thiết kế cho cuối mỗi buổi trị liệu"
     }
   },
   "clinicalQuestions": {
@@ -230,30 +207,6 @@
       "19": "Tôi nhận thấy nhịp tim của mình khi không gắng sức thể chất (ví dụ: cảm giác tim đập nhanh, hụt nhịp)",
       "20": "Tôi cảm thấy sợ hãi mà không có lý do chính đáng",
       "21": "Tôi cảm thấy cuộc sống vô nghĩa"
-    },
-    "core10": {
-      "1": "Tôi cảm thấy ổn về bản thân",
-      "2": "Tôi cảm thấy không thể ngừng những cảm giác buồn bã",
-      "3": "Tôi bị làm phiền bởi các cơn đau nhức thể chất",
-      "4": "Tôi cảm thấy sợ hãi hoặc tràn đầy lo sợ",
-      "5": "Tôi cảm thấy có thể đối phó khi mọi việc diễn ra không như ý",
-      "6": "Tôi bị làm phiền bởi những suy nghĩ, cảm giác hoặc ký ức không mong muốn",
-      "7": "Tôi cảm thấy không được ai cần đến",
-      "8": "Tôi đã có những suy nghĩ tự làm hại bản thân",
-      "9": "Tôi cảm thấy như muốn hét lên hoặc khóc",
-      "10": "Tôi cảm thấy như mọi thứ vô vọng"
-    },
-    "ors": {
-      "1": "Cá nhân. Hạnh phúc cá nhân",
-      "2": "Liên cá nhân. Mọi thứ diễn ra tốt như thế nào trong các mối quan hệ thân thiết",
-      "3": "Xã hội. Sự hài lòng với công việc, học tập, tình bạn",
-      "4": "Tổng thể. Cảm nhận chung về hạnh phúc"
-    },
-    "srs": {
-      "1": "Mối quan hệ. Tôi cảm thấy được lắng nghe, thấu hiểu và tôn trọng",
-      "2": "Mục tiêu và chủ đề. Chúng tôi đã làm việc và trao đổi về điều tôi muốn",
-      "3": "Cách tiếp cận hoặc phương pháp. Cách tiếp cận của nhà trị liệu rất phù hợp với tôi",
-      "4": "Tổng thể. Nhìn chung, buổi trị liệu hôm nay là phù hợp với tôi"
     }
   },
   "clinicalOptions": {
@@ -270,16 +223,7 @@
       "someDegree": "Đúng với tôi ở một mức độ nào đó, hoặc thỉnh thoảng",
       "considerableDegree": "Đúng với tôi ở mức độ đáng kể, hoặc phần lớn thời gian",
       "veryMuch": "Rất đúng với tôi, hoặc hầu như luôn luôn"
-    },
-    "core10": {
-      "notAtAll": "Hoàn toàn không",
-      "onlyOccasionally": "Chỉ thỉnh thoảng",
-      "sometimes": "Đôi khi",
-      "often": "Thường xuyên",
-      "mostOrAll": "Phần lớn hoặc toàn bộ thời gian"
-    },
-    "vasMin": "Hoàn toàn không",
-    "vasMax": "Rất nhiều"
+    }
   },
   "clinicalSeverity": {
     "who5": {
@@ -304,9 +248,6 @@
     "dass21AnxietyElevated": "Thang đo con về lo âu ở mức {{severity}}. Các công cụ hít thở và neo giữ có thể giúp quản lý triệu chứng.",
     "dass21StressElevated": "Thang đo con về căng thẳng ở mức {{severity}}. Hãy thử các công cụ đánh giá năng lượng và thiết lập ranh giới.",
     "dass21AllNormal": "Cả ba thang đo con đều nằm trong phạm vi bình thường. Hãy tiếp tục theo dõi theo thời gian.",
-    "core10Healthy": "Mức độ đau khổ của bạn nằm trong phạm vi lành mạnh. Hãy tiếp tục chăm sóc bản thân và duy trì sự hỗ trợ hiện tại.",
-    "core10Moderate": "Phát hiện mức độ đau khổ trung bình. Các công cụ trị liệu và việc kiểm tra định kỳ có thể hữu ích.",
-    "core10SevereA": "Điểm số của bạn cho thấy mức độ đau khổ đáng kể. Chúng tôi khuyến nghị mạnh mẽ bạn nên trò chuyện với một nhà trị liệu.",
     "crisisLineNotice": "Nếu bạn có ý nghĩ tự làm hại bản thân, vui lòng liên hệ ngay với đường dây nóng khủng hoảng.",
     "phqGadMinimal": "Triệu chứng của bạn ở mức tối thiểu. Hãy tiếp tục duy trì các hoạt động tự chăm sóc bản thân hiện tại.",
     "phqGadMildA": "Hãy cân nhắc thực hành chánh niệm hằng ngày hoặc các kỹ thuật thư giãn.",

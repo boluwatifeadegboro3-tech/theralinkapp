@@ -3,6 +3,7 @@ import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
 import { verifyJwt } from "../_shared/auth.ts";
 import { requireAiConsent } from "../_shared/ai-consent.ts";
 import { BRIEF_SYSTEM_PROMPT, buildFallbackBrief, findHardToSay, type BriefDataset } from "./brief.ts";
+import { applyWeek, buildWeek, checkInWords, exerciseWords, feelingsOf, safeTimeZone } from "./week.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -53,9 +54,11 @@ function compactText(value: unknown, max = 280): string {
   return text.length > max ? `${text.slice(0, max).trim()}…` : text;
 }
 
-function dateOnly(value: string | null | undefined): string {
+function dateIn(value: string | null | undefined, timeZone: string): string {
   if (!value) return 'Unknown date';
-  return new Date(value).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  // A plain date has no time zone; a moment in time is shown on the client's own day.
+  const zone = value.length <= 10 ? 'UTC' : timeZone;
+  return new Date(value).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: zone }).replace(',', '');
 }
 
 Deno.serve(async (req) => {
@@ -162,11 +165,11 @@ Deno.serve(async (req) => {
     } else {
       const [profileRes, checkInsRes, reflectionsRes, momentsRes, toolsRes, assessmentsRes, riskRes, safeRes] = await Promise.all([
         supabase.from('profiles').select('nickname, onboarding_goals, support_goals, coping_patterns, country, timezone').eq('id', effectiveClientId).maybeSingle(),
-        supabase.from('check_ins').select('entry_type, moment_type, trigger_text, feeling_tags, mood_words, body_zones, opening_answer, one_sentence, reflection, reflection_text, free_text, prompt_response, helped_response, additional_notes, next_steps, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(90),
+        supabase.from('check_ins').select('entry_type, mode, moment_type, carrying_tag, trigger_text, feeling_tags, mood_words, body_zones, opening_answer, one_sentence, reflection_text, free_text, prompt_response, helped_response, next_steps, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(90),
         supabase.from('reflections').select('title, q1, a1, q2, a2, created_at').eq('user_id', effectiveClientId).eq('shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(40),
         supabase.from('captured_moments').select('kind, text, audio_transcript, source, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(50),
         supabase.from('user_tool_entries').select('tool_type, entry_data, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(60),
-        supabase.from('clinical_assessments').select('assessment_type, total_score, severity, created_at').eq('user_id', effectiveClientId).gte('created_at', since).order('created_at', { ascending: true }).limit(30),
+        supabase.from('clinical_assessments').select('assessment_type, total_score, severity, created_at').eq('user_id', effectiveClientId).in('assessment_type', ['phq9', 'gad7', 'who5', 'dass21']).gte('created_at', since).order('created_at', { ascending: true }).limit(30),
         supabase.from('risk_flags').select('reason, resolved, created_at').eq('user_id', effectiveClientId).order('created_at', { ascending: false }).limit(20),
         supabase.from('safeguarding_alerts').select('source, note, reviewed_at, created_at').eq('client_user_id', effectiveClientId).eq('therapist_user_id', therapistId).order('created_at', { ascending: false }).limit(20),
       ]);
@@ -180,6 +183,8 @@ Deno.serve(async (req) => {
       safeguarding = safeRes.data || [];
     }
 
+    const timeZone = safeTimeZone(profile?.timezone);
+    const dateOnly = (value: string | null | undefined) => dateIn(value, timeZone);
     const assignments = assignmentsRes.data || [];
     const notes = notesRes.data || [];
     const sessions = sessionsRes.data || [];
@@ -189,7 +194,7 @@ Deno.serve(async (req) => {
     const recentCheckIns = checkIns.filter((c) => new Date(c.created_at) >= new Date(sinceLastSession));
     // Therapists never see mood/stress/sleep/energy ratings: they are not
     // read here, so they cannot reach the brief.
-    const allTags = checkIns.flatMap((c) => humanList([...(c.feeling_tags || []), ...(c.mood_words || [])]));
+    const allTags = checkIns.flatMap((c) => humanList(feelingsOf(c)));
     const tagCounts = allTags.reduce((acc: Record<string, number>, tag) => {
       acc[tag] = (acc[tag] || 0) + 1;
       return acc;
@@ -197,7 +202,7 @@ Deno.serve(async (req) => {
     const topTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([tag, count]) => `${tag} (${count})`);
 
     const carryingEntries = checkIns
-      .map((c) => ({ date: c.created_at, text: compactText(c.opening_answer || c.one_sentence || c.reflection || c.reflection_text || c.free_text || c.prompt_response, 360) }))
+      .map((c) => ({ date: c.created_at, text: checkInWords(c, 360) }))
       .filter((x) => x.text)
       .slice(-35);
 
@@ -205,6 +210,8 @@ Deno.serve(async (req) => {
       date: r.created_at,
       title: compactText(r.title, 80),
       text: [r.q1, r.a1, r.q2, r.a2].map((v) => compactText(v, 220)).filter(Boolean).join(' | '),
+      // Only what they answered: the question is ours, not theirs.
+      answer: compactText(r.a2 || r.a1, 220),
     })).filter((r) => r.text).slice(-25);
 
     const journalEntries = moments.map((m) => ({
@@ -216,7 +223,7 @@ Deno.serve(async (req) => {
     const toolEntries = tools.map((t) => ({
       date: t.created_at,
       tool: human(t.tool_type),
-      data: compactText(JSON.stringify(t.entry_data || {}).replace(/[{}"\[\]]/g, ' '), 260),
+      data: exerciseWords(t.entry_data, 260),
     })).slice(-30);
 
     const clinicalTimeline = [
@@ -224,7 +231,7 @@ Deno.serve(async (req) => {
       // generic "Check-in". Only their words travel, never ratings.
       ...recentCheckIns.map((c) => {
         const label = c.entry_type === 'moment' ? `Moment (${human(c.moment_type || 'unspecified')})` : 'Check-in';
-        const text = compactText(c.trigger_text || c.one_sentence || c.reflection_text || c.free_text, 160);
+        const text = compactText(c.trigger_text || checkInWords(c), 160);
         return { date: c.created_at, event: `${label}${text ? `: ${text}` : ''}` };
       }),
       ...journalEntries.filter((j) => new Date(j.date) >= new Date(sinceLastSession)).map((j) => ({ date: j.date, event: `${j.source}: ${j.text}` })),
@@ -239,7 +246,9 @@ Deno.serve(async (req) => {
     const today = new Date().toISOString().slice(0, 10);
     const sinceDate = new Date(sinceLastSession);
     const assignmentsSince = assignments.filter((a: any) => new Date(a.created_at) >= sinceDate || a.status !== 'completed');
+    const week = buildWeek({ checkIns, reflections, writing: moments, tools, assignments, since: sinceLastSession, timeZone });
     const dataset: BriefDataset = {
+      week,
       client: {
         name: (relationship.settings as any)?.custom_label || profile?.nickname || 'Client',
         goals: [...humanList(profile?.onboarding_goals), ...humanList(profile?.support_goals)],
@@ -257,10 +266,10 @@ Deno.serve(async (req) => {
       inTheirWords: [
         ...checkIns.filter((c) => new Date(c.created_at) >= sinceDate).map((c) => ({
           at: c.created_at,
-          text: compactText(c.opening_answer || c.one_sentence || c.reflection || c.reflection_text || c.free_text || c.prompt_response || c.trigger_text, 220),
+          text: checkInWords(c, 220) || compactText(c.trigger_text, 220),
           source: c.entry_type === 'moment' ? `Moment "${human(c.moment_type || 'Moment')}"` : 'Check-in',
         })),
-        ...reflectionEntries.filter((r) => new Date(r.date) >= sinceDate).map((r) => ({ at: r.date, text: compactText(r.text.split(' | ').pop(), 220), source: 'Reflection' })),
+        ...reflectionEntries.filter((r) => new Date(r.date) >= sinceDate).map((r) => ({ at: r.date, text: r.answer, source: 'Reflection' })),
         ...journalEntries.filter((j) => new Date(j.date) >= sinceDate).map((j) => ({ at: j.date, text: j.text, source: j.source || 'Writing' })),
       ].filter((e) => e.text).sort((a, b) => +new Date(a.at) - +new Date(b.at)).slice(-16).map((e) => ({ text: e.text, source: e.source, date: dateOnly(e.at) })),
       momentsUsed: checkIns.filter((c) => c.entry_type === 'moment' && new Date(c.created_at) >= sinceDate).map((c) => `${human(c.moment_type || 'Moment')} on ${dateOnly(c.created_at)}${c.helped_response ? `; said it helped: ${compactText(human(c.helped_response), 120)}` : ''}`).slice(-8),
@@ -310,7 +319,7 @@ Deno.serve(async (req) => {
     const userPrompt = `Write the pre-session brief from this dataset. Everything dated before the last session is background only.
 
 Dataset:
-${JSON.stringify(dataset, null, 2)}`;
+${JSON.stringify({ ...dataset, week: { days: week.days, covered: week.overview } }, null, 2)}`;
 
     // Ask the gateway, retrying on a second model when the first returns an
     // empty completion (reasoning models occasionally spend the whole budget).
@@ -335,11 +344,12 @@ ${JSON.stringify(dataset, null, 2)}`;
       return String(body.choices?.[0]?.message?.content ?? '').trim();
     };
 
-    let summary = await askModel('openai/gpt-5-mini', 3000);
-    if (!summary) summary = await askModel('google/gemini-2.5-flash', 3000);
+    let summary = await askModel('openai/gpt-5-mini', 7000);
+    if (!summary) summary = await askModel('google/gemini-2.5-flash', 5000);
 
     // Written straight from the records when no AI reply is available, so the therapist always has the evidence.
-    if (!summary) summary = buildFallbackBrief(dataset);
+    // The days, feelings and what they tried always come from the records, whatever the model wrote.
+    summary = summary ? applyWeek(summary, week) : buildFallbackBrief(dataset);
 
     await supabase.from('audit_logs').insert({
       table_name: 'therapist_session_prep',

@@ -322,7 +322,7 @@
       "assessments": {
         "label": "Bincike na Asibiti",
         "subtitle": "Bincikar lafiyar hankali da aka tabbatar",
-        "info": "Bincike daidaitattu, da aka tabbatar ta asibiti (PHQ-9, GAD-7, CORE-10 da ƴari) don auna lafiyar hankalinka cikin lokaci.",
+        "info": "Bincike daidaitattu, da aka tabbatar ta asibiti (PHQ-9, GAD-7 da ƴari) don auna lafiyar hankalinka cikin lokaci.",
         "tools": {
           "phq9": {
             "title": "PHQ-9. Baƴin Ciki",
@@ -343,21 +343,6 @@
             "title": "DASS-21. Baƴin Ciki, Damuwa & Matsin Lamba",
             "description": "Duba mai zurfi lokacin da matsin lamba, yanayin raini mara kyau da gaggawa duka suka haɗu. Yana baiwa sakamako dabam don kowanne.",
             "time": "minti 5"
-          },
-          "core10": {
-            "title": "CORE-10. Damuwar Tunani",
-            "description": "Yana duba damuwa gaba ɗaya da yadda kake jurewa kowace rana. Mai yawan amfani a jiyyar Birtaniya.",
-            "time": "minti 3"
-          },
-          "ors": {
-            "title": "ORS. Sikelin Ƴimanta Sakamako",
-            "description": "Yadda rayuwarka ta kai, alaƴoƴinka da tsarinka suke tafiya. Mafi kyau a ɗauka kafin zaman jiyya.",
-            "time": "minti 1"
-          },
-          "srs": {
-            "title": "SRS. Sikelin Ƴimanta Zaman",
-            "description": "Yadda zaman jiyya na ƴarshe ya ji: an ji ka, manufofi da tsari. Mafi kyau a ɗauka nan take bayan zaman.",
-            "time": "minti 1"
           },
           "assessment-history": {
             "title": "Duba tarihin bincike",

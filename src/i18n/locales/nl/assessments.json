@@ -75,7 +75,6 @@
   "questionnaire": {
     "introWho5": "Gedurende de afgelopen 2 weken, hoeveel van de tijd...",
     "introDass21": "Geef aan in hoeverre elke uitspraak de afgelopen week op jou van toepassing was:",
-    "introCore10": "Hoe waar was het volgende voor jou, gedurende de afgelopen week?",
     "introDefault": "Hoe vaak had je de afgelopen 2 weken last van het volgende:",
     "importantQuestion": "Belangrijke vraag",
     "selfHarmNotice": "Als je gedachten hebt over zelfbeschadiging, zoek dan nu meteen steun. Tik hieronder om crisisbronnen voor jouw land te vinden, of neem contact op met je lokale hulpdiensten.",
@@ -120,7 +119,6 @@
     "scoredRange": "elk gescoord van 0–{{max}}, max {{maxScore}}.",
     "higherScoresBetter": "Hogere scores duiden op beter welzijn.",
     "threeSubscales": "Drie subschalen: Depressie, Angst en Stress.",
-    "core10Range": "Een gemiddelde score van ≤1,0 valt binnen het gezonde bereik.",
     "privacyNote": "Je antwoorden zijn privé en alleen zichtbaar voor jou en een therapeut met wie je verbonden bent.",
     "previousResult": "Vorig resultaat",
     "cancel": "Annuleren",
@@ -128,19 +126,13 @@
       "depression": "Depressie",
       "anxiety": "Angst",
       "wellbeing": "Welzijn",
-      "dass21": "Depressie · Angst · Stress",
-      "core10": "Psychologische klachten",
-      "ors": "Sessie-uitkomst",
-      "srs": "Therapeutische alliantie"
+      "dass21": "Depressie · Angst · Stress"
     },
     "descriptions": {
       "phq9": "Patient Health Questionnaire-9. Gouden standaard voor het screenen op depressie",
       "gad7": "Generalized Anxiety Disorder-7. Gevalideerde meting van angstniveau",
       "who5": "WHO Welzijnsindex. Positief psychologisch welzijn",
-      "dass21": "DASS-21. Drie gevalideerde subschalen in één uitgebreide beoordeling",
-      "core10": "CORE-10. BACP-conforme klachtenmeting, veel gebruikt in de Britse therapiepraktijk",
-      "ors": "ORS. Korte uitkomstmeting met 4 items aan het begin van elke sessie",
-      "srs": "SRS. Korte alliantiemeting met 4 items aan het einde van elke sessie"
+      "dass21": "DASS-21. Drie gevalideerde subschalen in één uitgebreide beoordeling"
     }
   },
   "clinicalInfo": {
@@ -163,21 +155,6 @@
       "name": "DASS-21",
       "fullName": "Depressie Angst Stress Schalen (21 items)",
       "description": "Meet depressie, angst en stress via drie gevalideerde subschalen"
-    },
-    "core10": {
-      "name": "CORE-10",
-      "fullName": "Klinische Resultaten in Routine-evaluatie (10 items)",
-      "description": "Een aan BACP gelinkte maat voor algemene psychologische nood, veel gebruikt in Britse therapie"
-    },
-    "ors": {
-      "name": "ORS",
-      "fullName": "Uitkomstbeoordelingsschaal",
-      "description": "Een korte 4-item visuele analoge maat van het functioneren van de cliënt. ontworpen voor het begin van elke sessie"
-    },
-    "srs": {
-      "name": "SRS",
-      "fullName": "Sessiebeoordelingsschaal",
-      "description": "Een korte 4-item visuele analoge maat van de therapeutische alliantie. ontworpen voor het einde van elke sessie"
     }
   },
   "clinicalQuestions": {
@@ -230,30 +207,6 @@
       "19": "Ik was me bewust van mijn hartslag zonder lichamelijke inspanning (bijv. gevoel van versnelde hartslag, overslaan)",
       "20": "Ik was bang zonder goede reden",
       "21": "Ik had het gevoel dat het leven zinloos was"
-    },
-    "core10": {
-      "1": "Ik heb me oké gevoeld over mezelf",
-      "2": "Ik heb me niet in staat gevoeld om verdrietige gevoelens te stoppen",
-      "3": "Ik ben lastiggevallen door lichamelijke pijntjes",
-      "4": "Ik heb me bang of vol angst gevoeld",
-      "5": "Ik heb me in staat gevoeld om ermee om te gaan als dingen misgingen",
-      "6": "Ik ben lastiggevallen door ongewenste gedachten, gevoelens of herinneringen",
-      "7": "Ik heb me door niemand gewenst gevoeld",
-      "8": "Ik heb gedachten gehad om mezelf pijn te doen",
-      "9": "Ik heb het gevoel gehad te willen schreeuwen of huilen",
-      "10": "Ik heb het gevoel gehad dat dingen hopeloos zijn"
-    },
-    "ors": {
-      "1": "Individueel. Persoonlijk welzijn",
-      "2": "Interpersoonlijk. Hoe goed het gaat in hechte relaties",
-      "3": "Sociaal. Tevredenheid met werk, school, vriendschappen",
-      "4": "Algemeen. Algemeen gevoel van welzijn"
-    },
-    "srs": {
-      "1": "Relatie. Ik voelde me gehoord, begrepen en gerespecteerd",
-      "2": "Doelen en onderwerpen. We werkten aan en spraken over wat ik wilde",
-      "3": "Aanpak of methode. De aanpak van de therapeut past goed bij mij",
-      "4": "Algemeen. Over het geheel genomen was de sessie van vandaag goed voor mij"
     }
   },
   "clinicalOptions": {
@@ -270,16 +223,7 @@
       "someDegree": "Was in zekere mate op mij van toepassing, of soms",
       "considerableDegree": "Was in aanzienlijke mate op mij van toepassing, of een groot deel van de tijd",
       "veryMuch": "Was zeer sterk op mij van toepassing, of het grootste deel van de tijd"
-    },
-    "core10": {
-      "notAtAll": "Helemaal niet",
-      "onlyOccasionally": "Slechts af en toe",
-      "sometimes": "Soms",
-      "often": "Vaak",
-      "mostOrAll": "Het grootste deel of de hele tijd"
-    },
-    "vasMin": "Helemaal niet",
-    "vasMax": "Heel erg"
+    }
   },
   "clinicalSeverity": {
     "who5": {
@@ -304,9 +248,6 @@
     "dass21AnxietyElevated": "De angst-subschaal is {{severity}}. Ademhalings- en gronding-tools kunnen helpen bij het beheersen van symptomen.",
     "dass21StressElevated": "De stress-subschaal is {{severity}}. Probeer de energiecontrole- en grenzen-tools.",
     "dass21AllNormal": "Alle drie de subschalen liggen binnen het normale bereik. Blijf in de loop van de tijd monitoren.",
-    "core10Healthy": "Je lijden ligt binnen het gezonde bereik. Ga door met je zelfzorg en huidige steun.",
-    "core10Moderate": "Matig lijden gedetecteerd. Therapeutische tools en regelmatige check-ins kunnen helpen.",
-    "core10SevereA": "Je score wijst op aanzienlijk lijden. We raden ten zeerste aan om met een therapeut te praten.",
     "crisisLineNotice": "Als je gedachten hebt over zelfbeschadiging, neem dan onmiddellijk contact op met een crisislijn.",
     "phqGadMinimal": "Je symptomen zijn minimaal. Ga door met je huidige zelfzorgpraktijken.",
     "phqGadMildA": "Overweeg dagelijkse mindfulness of ontspanningstechnieken te beoefenen.",

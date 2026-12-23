@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { ChevronDown, Eye, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import type { SessionBrief } from '@/lib/sessionBrief';
+import type { BriefDay, SessionBrief } from '@/lib/sessionBrief';
 
 const eyebrow = 'mb-3 font-sans text-[11.5px] font-bold uppercase tracking-[0.14em] text-sage';
 const card = 'rounded-[22px] border border-card-border bg-card p-5 sm:p-6';
@@ -25,10 +25,44 @@ function Fold({ title, hint, items }: { title: string; hint: string; items: stri
   );
 }
 
+/** One day of their week: what happened, then the feelings they chose and what they tried. */
+function Day({ d }: { d: BriefDay }) {
+  const { t } = useTranslation('therapist');
+  if (d.quiet) return (
+    <li className="flex flex-wrap gap-x-4 gap-y-0.5 py-3 text-[13.5px] text-muted-foreground sm:flex-nowrap">
+      <span className="font-semibold sm:w-[88px] sm:shrink-0">{d.day}</span>
+      <span>{t('sessionBrief.quietDay', 'Nothing shared')}</span>
+    </li>
+  );
+  const facts = [
+    { label: t('sessionBrief.dayBody', 'In their body'), items: d.body },
+    { label: t('sessionBrief.dayTried', 'What they tried'), items: d.tried },
+    { label: t('sessionBrief.dayAfter', 'Afterwards'), items: d.after },
+  ].filter((f) => f.items.length > 0);
+  return (
+    <li className="flex flex-col gap-x-4 gap-y-1 py-4 sm:flex-row">
+      <h5 className="font-sans text-[14px] font-semibold text-forest sm:w-[88px] sm:shrink-0">{d.day}</h5>
+      <div className="min-w-0 space-y-2.5">
+        <p className="break-words text-[15px] leading-relaxed text-foreground">{d.text}</p>
+        {d.felt.length > 0 && (
+          <ul className="flex flex-wrap gap-1.5" aria-label={t('sessionBrief.dayFelt', 'Feelings they chose')}>
+            {d.felt.map((f) => <li key={f} className="rounded-full bg-sage-pale px-2.5 py-0.5 text-[12.5px] font-medium text-forest">{f}</li>)}
+          </ul>
+        )}
+        {facts.map((f) => (
+          <p key={f.label} className="text-[13.5px] leading-relaxed text-muted-foreground">
+            <span className="font-semibold text-foreground/80">{f.label}:</span> {f.items.join(', ')}
+          </p>
+        ))}
+      </div>
+    </li>
+  );
+}
+
 /** The pre-session brief: how their week went, what they are going through, what they may not bring up, and what to focus on. */
 export function SessionBriefView({ brief }: { brief: SessionBrief }) {
   const { t } = useTranslation('therapist');
-  const hasEvidence = !!brief.week || !!brief.focus || [brief.safety, brief.quotes, brief.goingOn, brief.mayNotSay, brief.bring, brief.earlier, brief.plan].some((items) => items.length > 0);
+  const hasEvidence = !!brief.week || brief.days.length > 0 || !!brief.focus || [brief.safety, brief.quotes, brief.goingOn, brief.mayNotSay, brief.bring, brief.earlier, brief.plan].some((items) => items.length > 0);
   if (!hasEvidence) return (
     <section className={`${card} space-y-4`} aria-label="No shared updates yet">
       <h4 className="font-display text-xl text-foreground">No shared updates to prepare from yet</h4>
@@ -54,10 +88,18 @@ export function SessionBriefView({ brief }: { brief: SessionBrief }) {
         </p>
       )}
 
-      {brief.week && (
+      {(brief.week || brief.days.length > 0) && (
         <section className={card} aria-labelledby="brief-week">
           <h4 id="brief-week" className={eyebrow}>{t('sessionBrief.theirWeek', 'Their week')}</h4>
-          <p className="font-display text-[18px] leading-snug text-forest">{brief.week}</p>
+          {brief.week && <p className="text-[16px] leading-relaxed text-foreground">{brief.week}</p>}
+          {brief.days.length > 0 && (
+            <div className={brief.week ? 'mt-5 border-t border-border/60 pt-4' : ''}>
+              <p className="text-[13px] font-semibold text-muted-foreground">{t('sessionBrief.dayByDay', 'Day by day')}</p>
+              <ol className="divide-y divide-border/60">
+                {brief.days.map((d) => <Day key={d.day} d={d} />)}
+              </ol>
+            </div>
+          )}
         </section>
       )}
 

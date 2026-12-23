@@ -75,7 +75,6 @@
   "questionnaire": {
     "introWho5": "I løpet av de siste 2 ukene, hvor mye av tiden...",
     "introDass21": "I løpet av den siste uken, vennligst vurder hvor mye hver utsagn gjaldt for deg:",
-    "introCore10": "I løpet av den siste uken, hvor sant var følgende for deg?",
     "introDefault": "I løpet av de siste 2 ukene, hvor ofte har du vært plaget av:",
     "importantQuestion": "Viktig spørsmål",
     "selfHarmNotice": "Hvis du har tanker om å skade deg selv, vennligst søk støtte akkurat nå. Trykk under for å finne kriseressurser for ditt land, eller kontakt dine lokale nødtjenester.",
@@ -120,7 +119,6 @@
     "scoredRange": "hver gitt 0–{{max}} poeng, maks {{maxScore}}.",
     "higherScoresBetter": "Høyere poengsum indikerer bedre velvære.",
     "threeSubscales": "Tre underskalaer: Depresjon, angst og stress.",
-    "core10Range": "En gjennomsnittlig poengsum på ≤1,0 er innenfor sunt nivå.",
     "privacyNote": "Svarene dine er private og bare synlige for deg og en terapeut du er tilknyttet.",
     "previousResult": "Tidligere resultat",
     "cancel": "Avbryt",
@@ -128,19 +126,13 @@
       "depression": "Depresjon",
       "anxiety": "Angst",
       "wellbeing": "Velvære",
-      "dass21": "Depresjon · Angst · Stress",
-      "core10": "Psykisk belastning",
-      "ors": "Resultat av samtale",
-      "srs": "Terapeutisk allianse"
+      "dass21": "Depresjon · Angst · Stress"
     },
     "descriptions": {
       "phq9": "Patient Health Questionnaire-9. Gullstandard for kartlegging av depresjon",
       "gad7": "Generalized Anxiety Disorder-7. Validert mål på angstens alvorlighetsgrad",
       "who5": "WHO Wellbeing Index. Positiv psykologisk velvære",
-      "dass21": "DASS-21. Tre validerte underskalaer i én omfattende vurdering",
-      "core10": "CORE-10. BACP-tilpasset mål på psykisk belastning, mye brukt i britisk terapi",
-      "ors": "ORS. Raskt 4-spørsmåls resultatmål for starten av hver samtale",
-      "srs": "SRS. Raskt 4-spørsmåls alliansemål for slutten av hver samtale"
+      "dass21": "DASS-21. Tre validerte underskalaer i én omfattende vurdering"
     }
   },
   "clinicalInfo": {
@@ -163,21 +155,6 @@
       "name": "DASS-21",
       "fullName": "Depression Anxiety Stress Scales (21 spørsmål)",
       "description": "Måler depresjon, angst og stress på tre validerte underskalaer"
-    },
-    "core10": {
-      "name": "CORE-10",
-      "fullName": "Clinical Outcomes in Routine Evaluation (10 spørsmål)",
-      "description": "Et BACP-tilpasset mål på generell psykisk belastning, mye brukt i britisk terapi"
-    },
-    "ors": {
-      "name": "ORS",
-      "fullName": "Outcome Rating Scale",
-      "description": "Et kort 4-spørsmåls visuelt analogt mål på klientens fungering. utviklet for starten av hver samtale"
-    },
-    "srs": {
-      "name": "SRS",
-      "fullName": "Session Rating Scale",
-      "description": "Et kort 4-spørsmåls visuelt analogt mål på terapeutisk allianse. utviklet for slutten av hver samtale"
     }
   },
   "clinicalQuestions": {
@@ -230,30 +207,6 @@
       "19": "Jeg merket hjerteaktiviteten min uten fysisk anstrengelse (f.eks. følelse av økt hjertefrekvens, hjerte som gikk ut av takt)",
       "20": "Jeg følte meg skremt uten noen god grunn",
       "21": "Jeg følte at livet var meningsløst"
-    },
-    "core10": {
-      "1": "Jeg har følt meg ok med meg selv",
-      "2": "Jeg har følt meg ute av stand til å stoppe triste følelser",
-      "3": "Jeg har vært plaget av fysisk smerte",
-      "4": "Jeg har følt meg skremt eller full av gru",
-      "5": "Jeg har følt meg i stand til å mestre når ting går dårlig",
-      "6": "Jeg har vært plaget av uønskede tanker, følelser eller minner",
-      "7": "Jeg har følt meg uønsket av noen",
-      "8": "Jeg har hatt tanker om å skade meg selv",
-      "9": "Jeg har følt for å skrike eller gråte",
-      "10": "Jeg har følt at ting er håpløse"
-    },
-    "ors": {
-      "1": "Individuelt. Personlig velvære",
-      "2": "Mellommenneskelig. Hvordan ting går i nære relasjoner",
-      "3": "Sosialt. Tilfredshet med arbeid, skole, vennskap",
-      "4": "Overordnet. Generell følelse av velvære"
-    },
-    "srs": {
-      "1": "Relasjon. Jeg følte meg hørt, forstått og respektert",
-      "2": "Mål og temaer. Vi jobbet med og snakket om det jeg ønsket",
-      "3": "Tilnærming eller metode. Terapeutens tilnærming passer godt for meg",
-      "4": "Overordnet. Samlet sett var dagens samtale riktig for meg"
     }
   },
   "clinicalOptions": {
@@ -270,16 +223,7 @@
       "someDegree": "Gjaldt for meg til en viss grad, eller noe av tiden",
       "considerableDegree": "Gjaldt for meg i betydelig grad, eller en god del av tiden",
       "veryMuch": "Gjaldt for meg i stor grad, eller mesteparten av tiden"
-    },
-    "core10": {
-      "notAtAll": "Ikke i det hele tatt",
-      "onlyOccasionally": "Bare av og til",
-      "sometimes": "Noen ganger",
-      "often": "Ofte",
-      "mostOrAll": "Mesteparten eller hele tiden"
-    },
-    "vasMin": "Ikke i det hele tatt",
-    "vasMax": "Veldig mye"
+    }
   },
   "clinicalSeverity": {
     "who5": {
@@ -304,9 +248,6 @@
     "dass21AnxietyElevated": "Angst-underskalaen er {{severity}}. Åndedretts- og jordingsverktøy kan hjelpe med å håndtere symptomene.",
     "dass21StressElevated": "Stress-underskalaen er {{severity}}. Prøv verktøyene for energikartlegging og grensebygging.",
     "dass21AllNormal": "Alle tre underskalaer er innenfor normalt nivå. Fortsett å følge med over tid.",
-    "core10Healthy": "Din belastning er innenfor sunt nivå. Fortsett med egenomsorg og din nåværende støtte.",
-    "core10Moderate": "Moderat belastning oppdaget. Terapeutiske verktøy og regelmessige innsjekkinger kan hjelpe.",
-    "core10SevereA": "Poengsummen din tyder på betydelig belastning. Vi anbefaler sterkt å snakke med en terapeut.",
     "crisisLineNotice": "Hvis du har tanker om å skade deg selv, vennligst kontakt en krisetelefon umiddelbart.",
     "phqGadMinimal": "Symptomene dine er minimale. Fortsett med dine nåværende egenomsorgspraksiser.",
     "phqGadMildA": "Overvei å øve på daglig oppmerksomt nærvær eller avslapningsteknikker.",

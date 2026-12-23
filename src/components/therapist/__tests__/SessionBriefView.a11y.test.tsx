@@ -6,6 +6,10 @@ import { SessionBriefView } from '../SessionBriefView';
 const brief = {
   safety: ['Open flag: Tue 4 Mar: Hopeless wording'],
   week: 'A hard start at work; steadier from Thursday.',
+  days: [
+    { day: 'Tue 4 Mar', text: 'Froze when the manager asked for the update.', felt: ['anxious'], body: ['chest'], tried: ['Before a hard conversation'], after: ['felt better'], quiet: false },
+    { day: 'Wed 5 Mar', text: 'Nothing shared.', felt: [], body: [], tried: [], after: [], quiet: true },
+  ],
   quotes: [{ text: 'I froze again', source: 'Check-in · Tue 4 Mar' }],
   goingOn: [{ tag: '4 of 6', text: 'Work pressure' }, { tag: 'New', text: 'Their sister came up' }],
   mayNotSay: [{ tag: 'Hard to say', text: 'Sundays feel heavy and they do not know why.' }],
@@ -27,6 +31,9 @@ describe('SessionBriefView', () => {
     expect(screen.getByText(/Open flag/)).toBeInTheDocument();
     expect(screen.getByText(/steadier from Thursday/)).toBeInTheDocument();
     expect(screen.getByText(/Sundays feel heavy/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Tue 4 Mar' })).toBeInTheDocument();
+    expect(screen.getByText('anxious')).toBeInTheDocument();
+    expect(screen.getByText('Nothing shared')).toBeInTheDocument();
     expect(screen.queryByText(/\/5/)).toBeNull();
     expect(await axe(container)).toHaveNoViolations();
   });

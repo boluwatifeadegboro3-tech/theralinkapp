@@ -322,7 +322,7 @@
       "assessments": {
         "label": "Nyocha Dọkịta",
         "subtitle": "Nyocha ahụike uche akwadoro",
-        "info": "Nyocha ahaziri, akwadoro dọkịta (PHQ-9, GAD-7, CORE-10 na ndị ọzọ) iji tụọ ahụike uche gị n'ime oge.",
+        "info": "Nyocha ahaziri, akwadoro dọkịta (PHQ-9, GAD-7 na ndị ọzọ) iji tụọ ahụike uche gị n'ime oge.",
         "tools": {
           "phq9": {
             "title": "PHQ-9. Mgbu Mkpu",
@@ -343,21 +343,6 @@
             "title": "DASS-21. Mgbu Mkpu, Nchegbu & Nrụgide",
             "description": "Nlele miri emi mgbe nrụgide, mmụọ dị ala na nchegbu niile gbakọrọ ọnụ. Na-enye nsonaazụ dị iche maka ọ bụla.",
             "time": "nkeji 5"
-          },
-          "core10": {
-            "title": "CORE-10. Mgbu Uche",
-            "description": "Na-enyocha mgbu uche izugbe na otu ị si eju ihe kwa ụbọchị. A na-eji ya n'ọtụtụ UK.",
-            "time": "nkeji 3"
-          },
-          "ors": {
-            "title": "ORS. Outcome Rating Scale",
-            "description": "Otu ndụ onwe gị, mmekọrịta na usoro kwa ụbọchị si aga. Kacha mma eme ya tupu nnọkọ ọgwụgwọ.",
-            "time": "nkeji 1"
-          },
-          "srs": {
-            "title": "SRS. Session Rating Scale",
-            "description": "Otu nnọkọ ọgwụgwọ ikpeazụ gị dị: ịnụ gị, ebumnuche na usoro. Kacha mma eme ya ozugbo nnọkọ gasịrị.",
-            "time": "nkeji 1"
           },
           "assessment-history": {
             "title": "Hụ akụkọ nyocha",
