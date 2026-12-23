@@ -1,3 +1,4 @@
+import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect, useCallback } from 'react';
 import { BookOpen, Save } from 'lucide-react';
@@ -58,7 +59,7 @@ export function WeeklyReflection() {
     if (!user) return;
     setSaving(true);
     try {
-      await saveToolEntry({
+      const { error } = await saveToolEntry({
         userId: user.id,
         toolType: 'weekly_reflection',
         entryData: {
@@ -68,6 +69,7 @@ export function WeeklyReflection() {
         },
         completedAt: new Date().toISOString(),
       });
+      if (error) { notifySaveFailed(); return; }
       if (composedText) {
         import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: composedText, source_type: 'reflection' }));
       }

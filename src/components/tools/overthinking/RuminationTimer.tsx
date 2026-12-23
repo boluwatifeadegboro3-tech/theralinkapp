@@ -1,3 +1,4 @@
+import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
@@ -110,7 +111,8 @@ export function RuminationTimer() {
     onSuccess: () => {
       notifySaved(t('ruminationTimer.sessionSaved'));
       handleReset();
-    }
+    },
+    onError: () => notifySaveFailed(),
   });
 
   if (showReflection) {

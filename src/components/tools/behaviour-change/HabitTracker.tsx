@@ -89,6 +89,7 @@ export function HabitTracker() {
       notifySaved(t('habitTracker.habitAdded'));
     } else {
       setHabits(previousHabits);
+      setNewHabit(habit.name);
       toast({ title: t('habitTracker.toastSaveFailedTitle'), variant: 'destructive' });
     }
   }

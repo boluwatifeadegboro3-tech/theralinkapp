@@ -9,6 +9,7 @@ export const LIBRARY_SUBTOPICS: Partial<Record<LibraryGuideCategory, string[]>> 
   'addiction-and-recovery': ['Alcohol and drugs', 'Gambling', 'Screens and gaming', 'Sex and porn', 'Recovery', 'Family and friends'],
   neurodivergence: ['ADHD', 'Autism', 'Both and more', 'Learning differences', 'Everyday life'],
   parenting: ['Becoming a parent', 'Parenting stress', 'Separation and new families', 'Caring for others'],
+  'identity-and-meaning': ['Who you are', 'Gender and sexuality', 'Faith and meaning', 'Culture and race'],
   'body-image-and-eating': ['Body image', 'Food and feelings', 'Eating disorders', 'Supporting someone'],
   'pressure-and-overload': [
     'Overwhelm and too much to do',

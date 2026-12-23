@@ -24,9 +24,23 @@ const badgeVariants = cva(
 export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof badgeVariants> {}
 
 const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
-  ({ className, variant, ...props }, ref) => (
-    <div ref={ref} className={cn(badgeVariants({ variant }), className)} {...props} />
-  )
+  ({ className, variant, onClick, onKeyDown, ...props }, ref) => {
+    // A badge someone can tap must also work with a keyboard and be announced as a button.
+    const tappable = onClick
+      ? {
+          role: 'button',
+          tabIndex: 0,
+          onClick,
+          onKeyDown: (e: React.KeyboardEvent<HTMLDivElement>) => {
+            onKeyDown?.(e);
+            if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.currentTarget.click(); }
+          },
+        }
+      : { onKeyDown };
+    return (
+      <div ref={ref} className={cn(badgeVariants({ variant }), onClick && 'min-h-9 px-3.5 text-[13px]', className)} {...tappable} {...props} />
+    );
+  }
 );
 Badge.displayName = "Badge";
 

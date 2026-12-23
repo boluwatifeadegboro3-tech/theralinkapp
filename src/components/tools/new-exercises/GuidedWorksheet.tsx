@@ -1,3 +1,4 @@
+import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -52,12 +53,13 @@ export function GuidedWorksheet({ config }: { config: WorksheetConfig }) {
   const save = async () => {
     if (!user) return;
     setSaving(true);
-    await saveToolEntry({
+    const { error } = await saveToolEntry({
       userId: user.id,
       toolType: config.toolType,
       entryData: { title: config.title, answers },
       completedAt: new Date().toISOString(),
     });
+    if (error) { setSaving(false); notifySaveFailed(); return; }
     if (composedText) {
       import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: `${config.title}: ${composedText}`, source_type: 'tool_entry' }));
     }
@@ -112,7 +114,7 @@ export function GuidedWorksheet({ config }: { config: WorksheetConfig }) {
             {!last ? (
               <Button className="flex-1" onClick={() => setIndex((i) => i + 1)}>Next</Button>
             ) : (
-              <Button className="flex-1" disabled={saving} onClick={save}>
+              <Button className="flex-1" disabled={saving || !composedText} onClick={save}>
                 <Save className="mr-2 h-4 w-4" />{config.saveLabel ?? 'Save to my work'}
               </Button>
             )}

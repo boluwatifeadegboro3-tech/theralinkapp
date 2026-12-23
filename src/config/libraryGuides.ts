@@ -9,8 +9,9 @@ import { CLINICAL_GUIDES_5, FAMILY_REWRITES } from './libraryGuidesClinical5';
 import { CLINICAL_GUIDES_6 } from './libraryGuidesClinical6';
 import { CLINICAL_GUIDES_7 } from './libraryGuidesClinical7';
 import { CLINICAL_GUIDES_8, EATING_REWRITES } from './libraryGuidesClinical8';
-const CLINICAL_GUIDES = [...CLINICAL_1, ...CLINICAL_GUIDES_2, ...CLINICAL_GUIDES_3, ...CLINICAL_GUIDES_4, ...CLINICAL_GUIDES_5, ...CLINICAL_GUIDES_6, ...CLINICAL_GUIDES_7, ...CLINICAL_GUIDES_8];
-const GUIDE_REWRITES = { ...BASE_REWRITES, ...ANXIETY_REWRITES, ...FAMILY_REWRITES, ...EATING_REWRITES };
+import { CLINICAL_GUIDES_9, IDENTITY_REWRITES } from './libraryGuidesClinical9';
+const CLINICAL_GUIDES = [...CLINICAL_1, ...CLINICAL_GUIDES_2, ...CLINICAL_GUIDES_3, ...CLINICAL_GUIDES_4, ...CLINICAL_GUIDES_5, ...CLINICAL_GUIDES_6, ...CLINICAL_GUIDES_7, ...CLINICAL_GUIDES_8, ...CLINICAL_GUIDES_9];
+const GUIDE_REWRITES = { ...BASE_REWRITES, ...ANXIETY_REWRITES, ...FAMILY_REWRITES, ...EATING_REWRITES, ...IDENTITY_REWRITES };
 /**
  * Library reading guides. Plain-English summaries of well-established
  * psychological ideas, each with the published sources they draw on and a

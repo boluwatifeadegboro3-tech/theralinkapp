@@ -1,3 +1,4 @@
+import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -102,12 +103,13 @@ export function LeavesOnAStream() {
 
   const save = async () => {
     if (!user || !released.length) return;
-    await saveToolEntry({
+    const { error } = await saveToolEntry({
       userId: user.id,
       toolType: 'leaves_on_stream',
       entryData: { title: 'Leaves on a stream', thoughts: released },
       completedAt: new Date().toISOString(),
     });
+    if (error) { notifySaveFailed(); return; }
     import('@/lib/memory').then(({ rememberFromText }) =>
       rememberFromText({ text: `Noticed and let pass: ${released.join('; ')}`, source_type: 'tool_entry' })
     );

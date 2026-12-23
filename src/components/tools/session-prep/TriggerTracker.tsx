@@ -1,3 +1,4 @@
+import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect, useCallback } from 'react';
 import { Plus, Trash2, Zap } from 'lucide-react';
@@ -66,12 +67,13 @@ export function TriggerTracker() {
     if (!user || !situation.trim() || !emotion.trim()) return;
     setSaving(true);
     try {
-      await saveToolEntry({
+      const { error } = await saveToolEntry({
         userId: user.id,
         toolType: 'trigger_tracker',
         entryData: { situation, emotion, intensity, response },
         completedAt: new Date().toISOString(),
       });
+      if (error) { notifySaveFailed(); return; }
       const text = `${situation} (felt ${emotion}, intensity ${intensity}/10)${response.trim() ? ` — ${response.trim()}` : ''}`;
       import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text, source_type: 'tool_entry' }));
       notifySaved();

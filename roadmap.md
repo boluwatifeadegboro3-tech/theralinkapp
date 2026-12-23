@@ -1,5 +1,10 @@
 # Roadmap
 
+## Live updates (Dec 23)
+- [x] Apply the three pending daily-practice, directory and messaging migrations from main unchanged
+- [x] Deploy support-chat and spiral-chat from main
+- [x] Verify live migration effects and function authentication (10 practices, approval gate, duplicate trigger removed, messaging functions and grants; both chat functions reject unsigned requests)
+
 ## Current request (Dec 21, 01:52): invitations, sign-up, booking and example client
 - [x] Therapist with a full list: own notice when opening a client's invitation, no upgrade pitch
 - [x] Back to Trust Centre no longer loops

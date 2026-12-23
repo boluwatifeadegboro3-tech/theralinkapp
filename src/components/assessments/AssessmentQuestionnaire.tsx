@@ -14,8 +14,7 @@ import {
 import {
   AssessmentType,
   getAssessmentInfo,
-  useClinicalAssessments
-} from '@/hooks/useClinicalAssessments';
+  useClinicalAssessments, isSelfHarmQuestion } from '@/hooks/useClinicalAssessments';
 import { toast } from '@/hooks/use-toast';
 import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 
@@ -86,8 +85,8 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
 
   const question = info.questions[currentQuestion];
 
-  // Check for critical question (PHQ-9 Q9 - self-harm)
-  const isCriticalQuestion = type === 'phq9' && currentQuestion === 8;
+  // Check for critical question (self-harm)
+  const isCriticalQuestion = isSelfHarmQuestion(type, currentQuestion);
 
   // Intro text varies by assessment type
   const introText = isWho5

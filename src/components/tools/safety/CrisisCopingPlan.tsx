@@ -1,3 +1,4 @@
+import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { BrandLoader } from '@/components/BrandLoader';
 import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect } from 'react';
@@ -9,31 +10,11 @@ import { Shield, Save, Plus, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
-import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
+import { toast } from '@/hooks/use-toast';
+import { telHref } from '@/lib/crisisDirectory';
+import { EMPTY_CRISIS_PLAN, readLocalCrisisPlan, toCrisisPlan, writeLocalCrisisPlan, type CrisisPlan } from '@/lib/crisisPlan';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
-
-interface CrisisPlan {
-  warningSignals: string[];
-  internalCopingStrategies: string[];
-  distractionPeople: string[];
-  distractionPlaces: string[];
-  supportContacts: { name: string; phone: string }[];
-  professionals: { name: string; phone: string }[];
-  environmentSafety: string;
-  reasonsForLiving: string;
-}
-
-const EMPTY_PLAN: CrisisPlan = {
-  warningSignals: [],
-  internalCopingStrategies: [],
-  distractionPeople: [],
-  distractionPlaces: [],
-  supportContacts: [],
-  professionals: [],
-  environmentSafety: '',
-  reasonsForLiving: '',
-};
 
 const SECTION_KEYS = ['warningSignals', 'internalCoping', 'distractionPeople', 'distractionPlaces'] as const;
 const SECTION_FIELD_KEYS = ['warningSignals', 'internalCopingStrategies', 'distractionPeople', 'distractionPlaces'] as const;
@@ -47,8 +28,7 @@ export function CrisisCopingPlan() {
     placeholder: t(`crisisCopingPlan.sections.${sectionKey}.placeholder`),
   }));
   const { user } = useAuth();
-  const { toast } = useToast();
-  const [plan, setPlan] = useState<CrisisPlan>(EMPTY_PLAN);
+  const [plan, setPlan] = useState<CrisisPlan>(EMPTY_CRISIS_PLAN);
   const [inputs, setInputs] = useState<Record<string, string>>({});
   const [contactName, setContactName] = useState('');
   const [contactPhone, setContactPhone] = useState('');
@@ -56,9 +36,19 @@ export function CrisisCopingPlan() {
   const [proPhone, setProPhone] = useState('');
   const [loading, setLoading] = useState(true);
 
+  async function storeInAccount(next: CrisisPlan, userId: string) {
+    const { error } = await saveToolEntry({ userId, toolType: 'crisis_coping_plan', entryData: next });
+    if (!error) writeLocalCrisisPlan(userId, next, false);
+    return !error;
+  }
+
   async function loadPlan() {
     if (!user) return;
-    setLoading(true);
+    // This device's copy opens straight away, with or without internet.
+    const local = readLocalCrisisPlan(user.id);
+    if (local) { setPlan(local.plan); setLoading(false); }
+    // Written while offline: it is the newest version, so send it up rather than replace it.
+    if (local?.pending) { await storeInAccount(local.plan, user.id); return; }
     const { data } = await supabase
       .from('user_tool_entries')
       .select('entry_data')
@@ -68,7 +58,11 @@ export function CrisisCopingPlan() {
       .limit(1);
 
     if (data?.[0]?.entry_data) {
-      setPlan({ ...EMPTY_PLAN, ...(data[0].entry_data as any) });
+      const saved = toCrisisPlan(data[0].entry_data);
+      writeLocalCrisisPlan(user.id, saved, false);
+      // Never replace something already being edited.
+      if (!local) setPlan(saved);
+      else setPlan((cur) => (JSON.stringify(cur) === JSON.stringify(local.plan) ? saved : cur));
     }
     setLoading(false);
   }
@@ -77,16 +71,27 @@ export function CrisisCopingPlan() {
     if (!user) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
     loadPlan();
-  }, [user]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- load once per person; loadPlan is recreated every render
+  }, [user?.id]);
 
   async function savePlan() {
     if (!user) return;
-    await saveToolEntry({
-      userId: user.id,
-      toolType: 'crisis_coping_plan',
-      entryData: plan,
+    // A name or line typed but not added with + is kept too.
+    const next: CrisisPlan = {
+      ...plan,
+      ...Object.fromEntries(SECTION_FIELD_KEYS.map((k) => [k, inputs[k]?.trim() ? [...plan[k], inputs[k].trim()] : plan[k]])),
+      supportContacts: contactName.trim() ? [...plan.supportContacts, { name: contactName.trim(), phone: contactPhone.trim() }] : plan.supportContacts,
+      professionals: proName.trim() ? [...plan.professionals, { name: proName.trim(), phone: proPhone.trim() }] : plan.professionals,
+    };
+    setPlan(next);
+    setInputs({}); setContactName(''); setContactPhone(''); setProName(''); setProPhone('');
+    const onDevice = writeLocalCrisisPlan(user.id, next, true);
+    if (await storeInAccount(next, user.id)) { notifySaved(t('crisisCopingPlan.toastSavedTitle')); return; }
+    if (!onDevice) { notifySaveFailed(); return; }
+    toast({
+      title: t('crisisCopingPlan.savedOnDevice', 'Saved on this device'),
+      description: t('crisisCopingPlan.savedOnDeviceBody', 'You can open it here any time. It will be added to your account when you next open it online.'),
     });
-    notifySaved(t('crisisCopingPlan.toastSavedTitle'));
   }
 
   function addItem(key: keyof CrisisPlan) {
@@ -173,7 +178,7 @@ export function CrisisCopingPlan() {
             <p className="text-xs text-muted-foreground">{t('crisisCopingPlan.supportContactsSubtitle')}</p>
             {plan.supportContacts.map((c, i) => (
               <div key={i} className="flex items-center gap-2 bg-muted/50 rounded-md px-3 py-1.5">
-                <span className="text-sm flex-1">{c.name} {c.phone && `. ${c.phone}`}</span>
+                <span className="text-sm flex-1">{c.name}{/\d/.test(c.phone) && <> · <a href={telHref(c.phone)} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">{c.phone}</a></>}</span>
                 <button
                   onClick={() => setPlan(prev => ({ ...prev, supportContacts: prev.supportContacts.filter((_, j) => j !== i) }))}
                   aria-label={t('crisisCopingPlan.removeContact', 'Remove "{{name}}"', { name: c.name })}
@@ -183,7 +188,7 @@ export function CrisisCopingPlan() {
             ))}
             <div className="flex gap-2">
               <Input placeholder={t('crisisCopingPlan.namePlaceholder')} value={contactName} onChange={e => setContactName(e.target.value)} className="text-sm" />
-              <Input placeholder={t('crisisCopingPlan.phonePlaceholder')} value={contactPhone} onChange={e => setContactPhone(e.target.value)} className="text-sm" />
+              <Input type="tel" placeholder={t('crisisCopingPlan.phonePlaceholder')} value={contactPhone} onChange={e => setContactPhone(e.target.value)} className="text-sm" />
               <Button
                 size="sm"
                 variant="ghost"
@@ -199,7 +204,7 @@ export function CrisisCopingPlan() {
             <p className="text-xs text-muted-foreground">{t('crisisCopingPlan.professionalsSubtitle')}</p>
             {plan.professionals.map((c, i) => (
               <div key={i} className="flex items-center gap-2 bg-muted/50 rounded-md px-3 py-1.5">
-                <span className="text-sm flex-1">{c.name} {c.phone && `. ${c.phone}`}</span>
+                <span className="text-sm flex-1">{c.name}{/\d/.test(c.phone) && <> · <a href={telHref(c.phone)} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">{c.phone}</a></>}</span>
                 <button
                   onClick={() => setPlan(prev => ({ ...prev, professionals: prev.professionals.filter((_, j) => j !== i) }))}
                   aria-label={t('crisisCopingPlan.removeProfessional', 'Remove "{{name}}"', { name: c.name })}
@@ -209,7 +214,7 @@ export function CrisisCopingPlan() {
             ))}
             <div className="flex gap-2">
               <Input placeholder={t('crisisCopingPlan.serviceNamePlaceholder')} value={proName} onChange={e => setProName(e.target.value)} className="text-sm" />
-              <Input placeholder={t('crisisCopingPlan.phonePlaceholder')} value={proPhone} onChange={e => setProPhone(e.target.value)} className="text-sm" />
+              <Input type="tel" placeholder={t('crisisCopingPlan.phonePlaceholder')} value={proPhone} onChange={e => setProPhone(e.target.value)} className="text-sm" />
               <Button
                 size="sm"
                 variant="ghost"
