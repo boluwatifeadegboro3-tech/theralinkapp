@@ -2617,7 +2617,10 @@
     "publicationsLabel": "Yayınlar",
     "feeRangeLabel": "Ücret aralığı",
     "memoryLinkTitle": "Thera'nın hatırladıkları",
-    "memoryLinkDescription": "Thera'nın senin hakkında hatırladıklarını gör ve yönet."
+    "memoryLinkDescription": "Thera'nın senin hakkında hatırladıklarını gör ve yönet.",
+    "feeApproxFrom": "Kendi para biriminizde yaklaşık {{approx}} tutarından başlar",
+    "ratesCredit": "Kurlar: ExchangeRate-API",
+    "feeApprox": "Kendi para biriminizde yaklaşık {{approx}}"
   },
   "onboarding": {
     "meta": {
@@ -2720,7 +2723,12 @@
       "challengeLabel": "Seanslar arasındaki en büyük zorluk",
       "challengeHint": "İsteğe bağlı. Bir veya daha fazlasını seçin.",
       "challengeOtherPlaceholder": "Bize daha fazla anlatın",
-      "referralLabel": "Theralink'i nereden duydunuz? *"
+      "referralLabel": "Theralink'i nereden duydunuz? *",
+      "clientsNowLabel": "Şu an gördüğünüz danışanlar",
+      "loseTimeLabel": "En çok zamanı nerede kaybediyorsunuz?",
+      "mainApproachLabel": "Ana yaklaşım",
+      "nameRowLabel": "Ad",
+      "titleShort": "Unvan"
     },
     "step2": {
       "accreditationBodyLabel": "Akreditasyon kurumu *",
@@ -2886,6 +2894,15 @@
     "lifeExperience": {
       "detailLabel": "\"{{label}}\" hakkında biraz daha (isteğe bağlı)",
       "detailPlaceholder": "Neler oluyor ve genellikle ne zaman ortaya çıkıyor"
+    },
+    "leftToAddCount": "Eklenecek {{count}} şey kaldı",
+    "leftToAdd": "{{count}} kaldı: {{items}}",
+    "savedOnPhone": "Kaydolana kadar bu cihazda saklanır",
+    "logIn": "Giriş yap",
+    "stageOf": "Adım {{n}} / {{total}}",
+    "sections": {
+      "you": "Siz",
+      "howYouWork": "Nasıl çalışıyorsunuz"
     }
   },
   "signup": {

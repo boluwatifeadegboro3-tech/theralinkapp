@@ -2603,7 +2603,10 @@
     "publicationsLabel": "Publikationer",
     "feeRangeLabel": "Honorarinterval",
     "memoryLinkTitle": "Det husker Thera",
-    "memoryLinkDescription": "Se og administrer det, Thera har husket om dig."
+    "memoryLinkDescription": "Se og administrer det, Thera har husket om dig.",
+    "feeApproxFrom": "Fra cirka {{approx}} i din valuta",
+    "ratesCredit": "Valutakurser: ExchangeRate-API",
+    "feeApprox": "Cirka {{approx}} i din valuta"
   },
   "onboarding": {
     "meta": {
@@ -2706,7 +2709,12 @@
       "challengeLabel": "Største udfordring mellem sessioner",
       "challengeHint": "Valgfrit. Vælg en eller flere.",
       "challengeOtherPlaceholder": "Fortæl os mere",
-      "referralLabel": "Hvordan hørte du om Theralink? *"
+      "referralLabel": "Hvordan hørte du om Theralink? *",
+      "clientsNowLabel": "Klienter du ser nu",
+      "loseTimeLabel": "Hvor mister du mest tid?",
+      "mainApproachLabel": "Primær tilgang",
+      "nameRowLabel": "Navn",
+      "titleShort": "Titel"
     },
     "step2": {
       "accreditationBodyLabel": "Akkrediteringsorgan *",
@@ -2871,6 +2879,15 @@
     "lifeExperience": {
       "detailLabel": "Lidt mere om “{{label}}” (valgfrit)",
       "detailPlaceholder": "Hvad der sker, og hvornår det plejer at vise sig"
+    },
+    "leftToAddCount": "{{count}} ting mangler at blive tilføjet",
+    "leftToAdd": "{{count}} tilbage: {{items}}",
+    "savedOnPhone": "Gemt på denne enhed, indtil du tilmelder dig",
+    "logIn": "Log ind",
+    "stageOf": "Trin {{n}} af {{total}}",
+    "sections": {
+      "you": "Dig",
+      "howYouWork": "Hvordan du arbejder"
     }
   },
   "signup": {

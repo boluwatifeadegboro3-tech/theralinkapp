@@ -1448,5 +1448,6 @@
   "loading": "Veuillez patienter...",
   "journalNewEntry": {
     "pageTitle": "Nouvelle entrée de journal"
-  }
+  },
+  "skipToContent": "Aller au contenu principal"
 }

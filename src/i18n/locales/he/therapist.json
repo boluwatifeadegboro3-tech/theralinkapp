@@ -2634,7 +2634,10 @@
     "publicationsLabel": "פרסומים",
     "feeRangeLabel": "טווח תעריפים",
     "memoryLinkTitle": "מה Thera זוכרת",
-    "memoryLinkDescription": "ראו ונהלו את הדברים ש-Thera זוכרת עליכם."
+    "memoryLinkDescription": "ראו ונהלו את הדברים ש-Thera זוכרת עליכם.",
+    "feeApproxFrom": "החל מכ-{{approx}} במטבע שלכם",
+    "ratesCredit": "שערי חליפין: ExchangeRate-API",
+    "feeApprox": "כ-{{approx}} במטבע שלכם"
   },
   "onboarding": {
     "meta": {
@@ -2737,7 +2740,12 @@
       "challengeLabel": "האתגר הגדול ביותר בין הפגישות",
       "challengeHint": "אופציונלי. בחרו אחד או יותר.",
       "challengeOtherPlaceholder": "ספרו לנו עוד",
-      "referralLabel": "איך שמעתם על Theralink? *"
+      "referralLabel": "איך שמעתם על Theralink? *",
+      "clientsNowLabel": "לקוחות שאתם רואים כעת",
+      "loseTimeLabel": "איפה אתם מאבדים הכי הרבה זמן?",
+      "mainApproachLabel": "גישה עיקרית",
+      "nameRowLabel": "שם",
+      "titleShort": "תואר"
     },
     "step2": {
       "accreditationBodyLabel": "גוף הסמכה *",
@@ -2903,6 +2911,15 @@
     "lifeExperience": {
       "detailLabel": "עוד קצת על \"{{label}}\" (לא חובה)",
       "detailPlaceholder": "מה קורה, ומתי זה בדרך כלל מופיע"
+    },
+    "leftToAddCount": "נותרו {{count}} דברים להוסיף",
+    "leftToAdd": "נותרו {{count}}: {{items}}",
+    "savedOnPhone": "נשמר במכשיר הזה עד ההרשמה",
+    "logIn": "התחברות",
+    "stageOf": "שלב {{n}} מתוך {{total}}",
+    "sections": {
+      "you": "אתם",
+      "howYouWork": "איך אתם עובדים"
     }
   },
   "signup": {

@@ -2959,7 +2959,9 @@
       "title": "Jak się dziś masz?",
       "body": "Dwuminutowy check-in. Dostajesz jeden mały krok dopasowany do Twojego dnia.",
       "cta": "Zrób check-in"
-    }
+    },
+    "myTherapistLink": "Mój terapeuta",
+    "findTherapistLink": "Znajdź terapeutę"
   },
   "savedWork": {
     "categoryPrefix": "Narzędzia terapeutyczne",

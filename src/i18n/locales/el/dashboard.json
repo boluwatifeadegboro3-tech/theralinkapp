@@ -3021,7 +3021,9 @@
       "title": "Πώς είστε σήμερα;",
       "body": "Ένα check-in δύο λεπτών. Λαμβάνετε ένα μικρό βήμα που ταιριάζει στη μέρα σας.",
       "cta": "Check-in"
-    }
+    },
+    "myTherapistLink": "Ο θεραπευτής μου",
+    "findTherapistLink": "Βρείτε θεραπευτή"
   },
   "savedWork": {
     "categoryPrefix": "Θεραπευτικά εργαλεία",

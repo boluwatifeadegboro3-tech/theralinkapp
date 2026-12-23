@@ -2930,7 +2930,9 @@
       "title": "你今天怎么样？",
       "body": "两分钟的签到。你会得到一个适合今天的小步骤。",
       "cta": "签到"
-    }
+    },
+    "myTherapistLink": "我的治疗师",
+    "findTherapistLink": "寻找治疗师"
   },
   "savedWork": {
     "categoryPrefix": "治疗工具",

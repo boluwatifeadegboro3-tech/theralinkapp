@@ -3021,7 +3021,9 @@
       "title": "Hur mår du i dag?",
       "body": "En incheckning på två minuter. Du får ett litet steg som passar din dag.",
       "cta": "Checka in"
-    }
+    },
+    "myTherapistLink": "Min terapeut",
+    "findTherapistLink": "Hitta en terapeut"
   },
   "savedWork": {
     "categoryPrefix": "Terapeutiska verktyg",

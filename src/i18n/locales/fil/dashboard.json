@@ -3021,7 +3021,9 @@
       "title": "Kumusta ka ngayong araw?",
       "body": "Dalawang-minutong check-in. Makakakuha ka ng isang maliit na hakbang na angkop sa araw mo.",
       "cta": "Mag-check in"
-    }
+    },
+    "myTherapistLink": "Ang therapist ko",
+    "findTherapistLink": "Maghanap ng therapist"
   },
   "savedWork": {
     "categoryPrefix": "Mga therapeutic na tool",

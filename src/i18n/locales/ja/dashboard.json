@@ -2930,7 +2930,9 @@
       "title": "今日の調子はどうですか？",
       "body": "2分のチェックインです。今日に合った小さなステップが1つ届きます。",
       "cta": "チェックイン"
-    }
+    },
+    "myTherapistLink": "担当セラピスト",
+    "findTherapistLink": "セラピストを探す"
   },
   "savedWork": {
     "categoryPrefix": "セラピーツール",

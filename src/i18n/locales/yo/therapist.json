@@ -2603,7 +2603,10 @@
     "publicationsLabel": "Àwọn Ìtẹ̀jáde",
     "feeRangeLabel": "Àgbègbè Owó Ẹ̀san",
     "memoryLinkTitle": "Ohun tí Thera rántí",
-    "memoryLinkDescription": "Wo àwọn ohun tí Thera ti rántí nípa rẹ kí o sì ṣàkóso wọn."
+    "memoryLinkDescription": "Wo àwọn ohun tí Thera ti rántí nípa rẹ kí o sì ṣàkóso wọn.",
+    "feeApproxFrom": "Láti nǹkan bíi {{approx}} ní owó orílẹ̀-èdè rẹ",
+    "ratesCredit": "Oṣùwọ̀n pàṣípààrọ̀: ExchangeRate-API",
+    "feeApprox": "Nǹkan bíi {{approx}} ní owó orílẹ̀-èdè rẹ"
   },
   "onboarding": {
     "meta": {
@@ -2706,7 +2709,12 @@
       "challengeLabel": "Ìṣòro Tí Ó Tóbi Jùlọ Láàrin Àwọn Ìpàdé",
       "challengeHint": "Àṣàyàn ni. Yan ọ̀kan tàbí jù bẹ́ẹ̀ lọ.",
       "challengeOtherPlaceholder": "Sọ fún wa síi",
-      "referralLabel": "Báwo ni o ṣe gbọ́ nípa Theralink? *"
+      "referralLabel": "Báwo ni o ṣe gbọ́ nípa Theralink? *",
+      "clientsNowLabel": "Àwọn oníbàárà tí o ń rí báyìí",
+      "loseTimeLabel": "Níbo ni àkókò rẹ ti ń ṣòfò jù?",
+      "mainApproachLabel": "Ọ̀nà ìtọ́jú àkọ́kọ́",
+      "nameRowLabel": "Orúkọ",
+      "titleShort": "Orí Ìwọ́n"
     },
     "step2": {
       "accreditationBodyLabel": "Àjọ Ìfọwọ́sí *",
@@ -2871,6 +2879,15 @@
     "lifeExperience": {
       "detailLabel": "Díẹ̀ síi nípa “{{label}}” (kò pọn dandan)",
       "detailPlaceholder": "Ohun tó ń ṣẹlẹ̀, àti ìgbà tó sábà máa ń hàn"
+    },
+    "leftToAddCount": "Ó ku ohun {{count}} láti fi kún un",
+    "leftToAdd": "Ó ku {{count}}: {{items}}",
+    "savedOnPhone": "A fi pamọ́ sórí ẹ̀rọ yìí títí tí o bá forúkọ sílẹ̀",
+    "logIn": "Wọlé",
+    "stageOf": "Ìgbésẹ̀ {{n}} nínú {{total}}",
+    "sections": {
+      "you": "Ìwọ",
+      "howYouWork": "Bí o ṣe ń ṣiṣẹ́"
     }
   },
   "signup": {

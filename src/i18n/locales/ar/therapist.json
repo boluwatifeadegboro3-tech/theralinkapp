@@ -2653,7 +2653,10 @@
     "publicationsLabel": "المنشورات",
     "feeRangeLabel": "نطاق الرسوم",
     "memoryLinkTitle": "ما يتذكره Thera",
-    "memoryLinkDescription": "اطّلع على ما يتذكره Thera عنك وأدِره."
+    "memoryLinkDescription": "اطّلع على ما يتذكره Thera عنك وأدِره.",
+    "feeApproxFrom": "ابتداءً من حوالي {{approx}} بعملتك",
+    "ratesCredit": "أسعار الصرف: ExchangeRate-API",
+    "feeApprox": "حوالي {{approx}} بعملتك"
   },
   "onboarding": {
     "meta": {
@@ -2756,7 +2759,12 @@
       "challengeLabel": "أكبر تحدٍّ بين الجلسات",
       "challengeHint": "اختياري. اختر واحداً أو أكثر.",
       "challengeOtherPlaceholder": "أخبرنا بالمزيد",
-      "referralLabel": "كيف سمعت عن ثيرالينك؟ *"
+      "referralLabel": "كيف سمعت عن ثيرالينك؟ *",
+      "clientsNowLabel": "العملاء الذين تتابعهم الآن",
+      "loseTimeLabel": "أين تضيع معظم وقتك؟",
+      "mainApproachLabel": "النهج الأساسي",
+      "nameRowLabel": "الاسم",
+      "titleShort": "اللقب"
     },
     "step2": {
       "accreditationBodyLabel": "جهة الاعتماد *",
@@ -2922,6 +2930,15 @@
     "lifeExperience": {
       "detailLabel": "المزيد قليلًا عن «{{label}}» (اختياري)",
       "detailPlaceholder": "ما الذي يحدث، ومتى يميل إلى الظهور"
+    },
+    "leftToAddCount": "المتبقي للإضافة: {{count}}",
+    "leftToAdd": "المتبقي {{count}}: {{items}}",
+    "savedOnPhone": "محفوظ على هذا الجهاز حتى تسجّل",
+    "logIn": "تسجيل الدخول",
+    "stageOf": "الخطوة {{n}} من {{total}}",
+    "sections": {
+      "you": "أنت",
+      "howYouWork": "طريقة عملك"
     }
   },
   "signup": {

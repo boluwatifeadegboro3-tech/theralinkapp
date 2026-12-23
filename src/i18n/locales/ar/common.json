@@ -1456,5 +1456,6 @@
   "loading": "يرجى الانتظار...",
   "journalNewEntry": {
     "pageTitle": "إدخال يوميات جديد"
-  }
+  },
+  "skipToContent": "الانتقال إلى المحتوى الرئيسي"
 }

@@ -2618,7 +2618,10 @@
     "publicationsLabel": "Publikationen",
     "feeRangeLabel": "Honorarspanne",
     "memoryLinkTitle": "Was Thera sich merkt",
-    "memoryLinkDescription": "Sehen und verwalten Sie, was Thera sich über Sie gemerkt hat."
+    "memoryLinkDescription": "Sehen und verwalten Sie, was Thera sich über Sie gemerkt hat.",
+    "feeApproxFrom": "Ab etwa {{approx}} in Ihrer Währung",
+    "ratesCredit": "Wechselkurse: ExchangeRate-API",
+    "feeApprox": "Etwa {{approx}} in Ihrer Währung"
   },
   "onboarding": {
     "meta": {
@@ -2721,7 +2724,12 @@
       "challengeLabel": "Größte Herausforderung zwischen den Sitzungen",
       "challengeHint": "Optional. Wählen Sie eine oder mehrere.",
       "challengeOtherPlaceholder": "Erzählen Sie mehr",
-      "referralLabel": "Wie haben Sie von Theralink erfahren? *"
+      "referralLabel": "Wie haben Sie von Theralink erfahren? *",
+      "clientsNowLabel": "Aktuelle Klienten",
+      "loseTimeLabel": "Wo verlieren Sie die meiste Zeit?",
+      "mainApproachLabel": "Hauptansatz",
+      "nameRowLabel": "Name",
+      "titleShort": "Titel"
     },
     "step2": {
       "accreditationBodyLabel": "Akkreditierungsstelle *",
@@ -2887,6 +2895,15 @@
     "lifeExperience": {
       "detailLabel": "Etwas mehr zu „{{label}}“ (optional)",
       "detailPlaceholder": "Was passiert und wann es meist auftritt"
+    },
+    "leftToAddCount": "Noch {{count}} Angaben offen",
+    "leftToAdd": "Noch {{count}} offen: {{items}}",
+    "savedOnPhone": "Bis zur Registrierung auf diesem Gerät gespeichert",
+    "logIn": "Anmelden",
+    "stageOf": "Schritt {{n}} von {{total}}",
+    "sections": {
+      "you": "Sie",
+      "howYouWork": "Ihre Arbeitsweise"
     }
   },
   "signup": {

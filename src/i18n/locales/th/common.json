@@ -1448,5 +1448,6 @@
   "loading": "โปรดรอสักครู่...",
   "journalNewEntry": {
     "pageTitle": "บันทึกประจำวันใหม่"
-  }
+  },
+  "skipToContent": "ข้ามไปยังเนื้อหาหลัก"
 }

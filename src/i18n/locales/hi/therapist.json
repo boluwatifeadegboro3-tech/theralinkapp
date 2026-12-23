@@ -1566,7 +1566,12 @@
       "primaryModalityLabel": "मुख्य विधि *",
       "referralLabel": "आपने Theralink के बारे में कैसे सुना? *",
       "selectPlaceholder": "चुनें",
-      "titleLabel": "पद *"
+      "titleLabel": "पद *",
+      "clientsNowLabel": "अभी आप जिन क्लाइंट से मिलते हैं",
+      "loseTimeLabel": "आपका सबसे ज़्यादा समय कहाँ जाता है?",
+      "mainApproachLabel": "मुख्य तरीका",
+      "nameRowLabel": "नाम",
+      "titleShort": "पद"
     },
     "step2": {
       "accreditationBodyCustomPlaceholder": "अपना नियामक या रजिस्टर टाइप करें",
@@ -1727,6 +1732,15 @@
     "lifeExperience": {
       "detailLabel": "“{{label}}” के बारे में थोड़ा और (वैकल्पिक)",
       "detailPlaceholder": "क्या हो रहा है, और आमतौर पर कब सामने आता है"
+    },
+    "leftToAddCount": "{{count}} चीज़ें जोड़नी बाकी हैं",
+    "leftToAdd": "{{count}} बाकी: {{items}}",
+    "savedOnPhone": "साइन अप करने तक इसी डिवाइस पर सहेजा गया",
+    "logIn": "लॉग इन करें",
+    "stageOf": "चरण {{n}} / {{total}}",
+    "sections": {
+      "you": "आप",
+      "howYouWork": "आप कैसे काम करते हैं"
     }
   },
   "pending": {
@@ -1965,7 +1979,10 @@
     "publicationsLabel": "प्रकाशन",
     "feeRangeLabel": "शुल्क सीमा",
     "memoryLinkTitle": "Thera को क्या याद है",
-    "memoryLinkDescription": "Thera ने आपके बारे में जो बातें याद रखी हैं, उन्हें देखें और प्रबंधित करें।"
+    "memoryLinkDescription": "Thera ने आपके बारे में जो बातें याद रखी हैं, उन्हें देखें और प्रबंधित करें।",
+    "feeApproxFrom": "आपकी मुद्रा में लगभग {{approx}} से",
+    "ratesCredit": "विनिमय दरें: ExchangeRate-API",
+    "feeApprox": "आपकी मुद्रा में लगभग {{approx}}"
   },
   "quietModeCard": {
     "add": "जोड़ें",

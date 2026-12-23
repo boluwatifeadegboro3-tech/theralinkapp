@@ -3021,7 +3021,9 @@
       "title": "Báwo ni o ṣe wà lónìí?",
       "body": "Ìyẹ̀wò-ìpò oníṣẹ́jú méjì. Wàá gba ìgbésẹ̀ kékeré kan tó bá ọjọ́ rẹ mu.",
       "cta": "Ṣe ìyẹ̀wò-ìpò"
-    }
+    },
+    "myTherapistLink": "Onímọ̀-ìtọ́jú mi",
+    "findTherapistLink": "Wá onímọ̀-ìtọ́jú"
   },
   "savedWork": {
     "categoryPrefix": "Àwọn Ohun Èlò Ìtọ́jú",

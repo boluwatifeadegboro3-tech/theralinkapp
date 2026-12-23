@@ -1452,5 +1452,6 @@
   "loading": "Proszę czekać...",
   "journalNewEntry": {
     "pageTitle": "Nowy wpis w dzienniku"
-  }
+  },
+  "skipToContent": "Przejdź do głównej treści"
 }

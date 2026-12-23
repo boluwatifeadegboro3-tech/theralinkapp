@@ -2636,7 +2636,10 @@
     "publicationsLabel": "Публикации",
     "feeRangeLabel": "Диапазон стоимости",
     "memoryLinkTitle": "Что помнит Thera",
-    "memoryLinkDescription": "Посмотрите, что Thera помнит о вас, и управляйте этим."
+    "memoryLinkDescription": "Посмотрите, что Thera помнит о вас, и управляйте этим.",
+    "feeApproxFrom": "Примерно от {{approx}} в вашей валюте",
+    "ratesCredit": "Курсы валют: ExchangeRate-API",
+    "feeApprox": "Примерно {{approx}} в вашей валюте"
   },
   "onboarding": {
     "meta": {
@@ -2665,7 +2668,12 @@
       "challengeLabel": "Самая большая трудность между сессиями",
       "challengeHint": "Необязательно. Выберите один или несколько вариантов.",
       "challengeOtherPlaceholder": "Расскажите подробнее",
-      "referralLabel": "Как вы узнали о Theralink? *"
+      "referralLabel": "Как вы узнали о Theralink? *",
+      "clientsNowLabel": "Клиенты, с которыми вы работаете сейчас",
+      "loseTimeLabel": "На что уходит больше всего времени?",
+      "mainApproachLabel": "Основной подход",
+      "nameRowLabel": "Название",
+      "titleShort": "Звание"
     },
     "step2": {
       "accreditationBodyLabel": "Аккредитующая организация *",
@@ -2905,6 +2913,15 @@
     "lifeExperience": {
       "detailLabel": "Ещё немного о «{{label}}» (необязательно)",
       "detailPlaceholder": "Что происходит и когда это обычно проявляется"
+    },
+    "leftToAddCount": "Осталось добавить: {{count}}",
+    "leftToAdd": "Осталось {{count}}: {{items}}",
+    "savedOnPhone": "Сохранено на этом устройстве до регистрации",
+    "logIn": "Войти",
+    "stageOf": "Шаг {{n}} из {{total}}",
+    "sections": {
+      "you": "Вы",
+      "howYouWork": "Как вы работаете"
     }
   },
   "signup": {

@@ -2930,7 +2930,9 @@
       "title": "Como você está hoje?",
       "body": "Um check-in de dois minutos. Você recebe um pequeno passo que cabe no seu dia.",
       "cta": "Fazer check-in"
-    }
+    },
+    "myTherapistLink": "Meu terapeuta",
+    "findTherapistLink": "Encontrar um terapeuta"
   },
   "savedWork": {
     "categoryPrefix": "Ferramentas terapêuticas",

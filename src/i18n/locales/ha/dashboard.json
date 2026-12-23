@@ -3021,7 +3021,9 @@
       "title": "Yaya kake yau?",
       "body": "Rajistar minti biyu. Za ka samu ƙaramin mataki ɗaya da ya dace da ranarka.",
       "cta": "Yi rajista"
-    }
+    },
+    "myTherapistLink": "Mai ba ni shawarwarin kwantar da hankali",
+    "findTherapistLink": "Nemo mai ba da shawarwarin kwantar da hankali"
   },
   "savedWork": {
     "categoryPrefix": "Kayan Aikin Jiyya",

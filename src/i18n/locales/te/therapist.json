@@ -2625,7 +2625,10 @@
     "publicationsLabel": "ప్రచురణలు",
     "feeRangeLabel": "ఫీజు పరిధి",
     "memoryLinkTitle": "Thera గుర్తుంచుకునేవి",
-    "memoryLinkDescription": "Thera మీ గురించి గుర్తుంచుకున్నవాటిని చూడండి, నిర్వహించండి."
+    "memoryLinkDescription": "Thera మీ గురించి గుర్తుంచుకున్నవాటిని చూడండి, నిర్వహించండి.",
+    "feeApproxFrom": "మీ కరెన్సీలో సుమారు {{approx}} నుండి",
+    "ratesCredit": "మారకపు రేట్లు: ExchangeRate-API",
+    "feeApprox": "మీ కరెన్సీలో సుమారు {{approx}}"
   },
   "onboarding": {
     "meta": {
@@ -2728,7 +2731,12 @@
       "challengeLabel": "సెషన్‌ల మధ్య అతిపెద్ద సవాలు",
       "challengeHint": "ఐచ్ఛికం. ఒకటి లేదా అంతకంటే ఎక్కువ ఎంచుకోండి.",
       "challengeOtherPlaceholder": "మాకు మరింత చెప్పండి",
-      "referralLabel": "Theralink గురించి మీకు ఎలా తెలిసింది? *"
+      "referralLabel": "Theralink గురించి మీకు ఎలా తెలిసింది? *",
+      "clientsNowLabel": "మీరు ఇప్పుడు చూస్తున్న క్లయింట్లు",
+      "loseTimeLabel": "మీ సమయం ఎక్కువగా ఎక్కడ వృథా అవుతోంది?",
+      "mainApproachLabel": "ప్రధాన విధానం",
+      "nameRowLabel": "పేరు",
+      "titleShort": "శీర్షిక"
     },
     "step2": {
       "accreditationBodyLabel": "గుర్తింపు సంస్థ *",
@@ -2894,6 +2902,15 @@
     "lifeExperience": {
       "detailLabel": "“{{label}}” గురించి ఇంకొంచెం (ఐచ్ఛికం)",
       "detailPlaceholder": "ఏమి జరుగుతోంది, అది సాధారణంగా ఎప్పుడు కనిపిస్తుంది"
+    },
+    "leftToAddCount": "ఇంకా {{count}} వివరాలు చేర్చాలి",
+    "leftToAdd": "{{count}} మిగిలాయి: {{items}}",
+    "savedOnPhone": "మీరు సైన్ అప్ చేసే వరకు ఈ పరికరంలో సేవ్ అవుతుంది",
+    "logIn": "లాగిన్ అవ్వండి",
+    "stageOf": "దశ {{n}} / {{total}}",
+    "sections": {
+      "you": "మీరు",
+      "howYouWork": "మీరు ఎలా పని చేస్తారు"
     }
   },
   "signup": {

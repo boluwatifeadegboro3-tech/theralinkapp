@@ -2618,7 +2618,10 @@
     "publicationsLabel": "Ấn phẩm",
     "feeRangeLabel": "Khoảng phí",
     "memoryLinkTitle": "Những gì Thera ghi nhớ",
-    "memoryLinkDescription": "Xem và quản lý những điều Thera đã ghi nhớ về bạn."
+    "memoryLinkDescription": "Xem và quản lý những điều Thera đã ghi nhớ về bạn.",
+    "feeApproxFrom": "Từ khoảng {{approx}} theo tiền tệ của bạn",
+    "ratesCredit": "Tỷ giá: ExchangeRate-API",
+    "feeApprox": "Khoảng {{approx}} theo tiền tệ của bạn"
   },
   "onboarding": {
     "meta": {
@@ -2721,7 +2724,12 @@
       "challengeLabel": "Thách thức lớn nhất giữa các buổi trị liệu",
       "challengeHint": "Không bắt buộc. Chọn một hoặc nhiều.",
       "challengeOtherPlaceholder": "Hãy cho chúng tôi biết thêm",
-      "referralLabel": "Bạn biết đến Theralink qua đâu? *"
+      "referralLabel": "Bạn biết đến Theralink qua đâu? *",
+      "clientsNowLabel": "Thân chủ bạn đang tiếp nhận",
+      "loseTimeLabel": "Bạn mất nhiều thời gian nhất vào việc gì?",
+      "mainApproachLabel": "Phương pháp chính",
+      "nameRowLabel": "Tên",
+      "titleShort": "Chức danh"
     },
     "step2": {
       "accreditationBodyLabel": "Tổ chức cấp chứng chỉ *",
@@ -2887,6 +2895,15 @@
     "lifeExperience": {
       "detailLabel": "Thêm một chút về “{{label}}” (không bắt buộc)",
       "detailPlaceholder": "Điều gì đang xảy ra, và nó thường xuất hiện khi nào"
+    },
+    "leftToAddCount": "Còn {{count}} mục cần thêm",
+    "leftToAdd": "Còn {{count}}: {{items}}",
+    "savedOnPhone": "Được lưu trên thiết bị này cho đến khi bạn đăng ký",
+    "logIn": "Đăng nhập",
+    "stageOf": "Bước {{n}} / {{total}}",
+    "sections": {
+      "you": "Bạn",
+      "howYouWork": "Cách bạn làm việc"
     }
   },
   "signup": {

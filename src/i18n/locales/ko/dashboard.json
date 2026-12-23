@@ -2929,7 +2929,9 @@
       "title": "오늘 기분은 어떠세요?",
       "body": "2분 체크인이에요. 오늘 하루에 맞는 작은 단계 하나를 드려요.",
       "cta": "체크인"
-    }
+    },
+    "myTherapistLink": "내 치료사",
+    "findTherapistLink": "치료사 찾기"
   },
   "savedWork": {
     "categoryPrefix": "치료 도구",

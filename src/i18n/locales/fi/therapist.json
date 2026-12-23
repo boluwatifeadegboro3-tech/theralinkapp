@@ -2603,7 +2603,10 @@
     "publicationsLabel": "Julkaisut",
     "feeRangeLabel": "Hintahaarukka",
     "memoryLinkTitle": "Mitä Thera muistaa",
-    "memoryLinkDescription": "Katso ja hallinnoi asioita, jotka Thera muistaa sinusta."
+    "memoryLinkDescription": "Katso ja hallinnoi asioita, jotka Thera muistaa sinusta.",
+    "feeApproxFrom": "Alkaen noin {{approx}} omassa valuutassasi",
+    "ratesCredit": "Valuuttakurssit: ExchangeRate-API",
+    "feeApprox": "Noin {{approx}} omassa valuutassasi"
   },
   "onboarding": {
     "meta": {
@@ -2706,7 +2709,12 @@
       "challengeLabel": "Suurin haaste istuntojen välillä",
       "challengeHint": "Valinnainen. Valitse yksi tai useampi.",
       "challengeOtherPlaceholder": "Kerro lisää",
-      "referralLabel": "Mistä kuulit Theralinkista? *"
+      "referralLabel": "Mistä kuulit Theralinkista? *",
+      "clientsNowLabel": "Nykyiset asiakkaasi",
+      "loseTimeLabel": "Mihin aikasi kuluu eniten?",
+      "mainApproachLabel": "Pääsuuntaus",
+      "nameRowLabel": "Nimi",
+      "titleShort": "Titteli"
     },
     "step2": {
       "accreditationBodyLabel": "Akkreditointielin *",
@@ -2871,6 +2879,15 @@
     "lifeExperience": {
       "detailLabel": "Vähän lisää aiheesta ”{{label}}” (valinnainen)",
       "detailPlaceholder": "Mitä tapahtuu ja milloin se yleensä näkyy"
+    },
+    "leftToAddCount": "{{count}} asiaa vielä lisättävänä",
+    "leftToAdd": "{{count}} jäljellä: {{items}}",
+    "savedOnPhone": "Tallennettu tähän laitteeseen, kunnes rekisteröidyt",
+    "logIn": "Kirjaudu sisään",
+    "stageOf": "Vaihe {{n}}/{{total}}",
+    "sections": {
+      "you": "Sinä",
+      "howYouWork": "Työtapasi"
     }
   },
   "signup": {

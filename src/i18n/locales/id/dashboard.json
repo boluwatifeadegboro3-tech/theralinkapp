@@ -2927,7 +2927,9 @@
       "title": "Bagaimana kabar Anda hari ini?",
       "body": "Check-in dua menit. Anda mendapat satu langkah kecil yang sesuai dengan hari Anda.",
       "cta": "Check-in"
-    }
+    },
+    "myTherapistLink": "Terapis saya",
+    "findTherapistLink": "Temukan terapis"
   },
   "savedWork": {
     "categoryPrefix": "Alat terapeutik",

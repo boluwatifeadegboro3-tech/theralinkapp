@@ -3021,7 +3021,9 @@
       "title": "Ukoje leo?",
       "body": "Kujisajili kwa dakika mbili. Unapata hatua moja ndogo inayofaa siku yako.",
       "cta": "Jisajili"
-    }
+    },
+    "myTherapistLink": "Mtaalamu wangu",
+    "findTherapistLink": "Pata mtaalamu wa tiba"
   },
   "savedWork": {
     "categoryPrefix": "Zana za matibabu",

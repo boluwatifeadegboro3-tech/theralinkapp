@@ -2603,7 +2603,10 @@
     "publicationsLabel": "اشاعتیں",
     "feeRangeLabel": "فیس کی حد",
     "memoryLinkTitle": "Thera کو کیا یاد ہے",
-    "memoryLinkDescription": "Thera نے آپ کے بارے میں جو یاد رکھا ہے اسے دیکھیں اور سنبھالیں۔"
+    "memoryLinkDescription": "Thera نے آپ کے بارے میں جو یاد رکھا ہے اسے دیکھیں اور سنبھالیں۔",
+    "feeApproxFrom": "آپ کی کرنسی میں تقریباً {{approx}} سے",
+    "ratesCredit": "شرح تبادلہ: ExchangeRate-API",
+    "feeApprox": "آپ کی کرنسی میں تقریباً {{approx}}"
   },
   "onboarding": {
     "meta": {
@@ -2706,7 +2709,12 @@
       "challengeLabel": "سیشنز کے درمیان سب سے بڑا چیلنج",
       "challengeHint": "اختیاری۔ ایک یا زیادہ منتخب کریں۔",
       "challengeOtherPlaceholder": "ہمیں مزید بتائیں",
-      "referralLabel": "آپ نے Theralink کے بارے میں کیسے سنا؟ *"
+      "referralLabel": "آپ نے Theralink کے بارے میں کیسے سنا؟ *",
+      "clientsNowLabel": "کلائنٹس جنہیں آپ ابھی دیکھتے ہیں",
+      "loseTimeLabel": "آپ کا سب سے زیادہ وقت کہاں ضائع ہوتا ہے؟",
+      "mainApproachLabel": "بنیادی طریقہ کار",
+      "nameRowLabel": "نام",
+      "titleShort": "عنوان"
     },
     "step2": {
       "accreditationBodyLabel": "منظوری دینے والا ادارہ *",
@@ -2871,6 +2879,15 @@
     "lifeExperience": {
       "detailLabel": "“{{label}}” کے بارے میں تھوڑا اور (اختیاری)",
       "detailPlaceholder": "کیا ہو رہا ہے، اور یہ کب سامنے آتا ہے"
+    },
+    "leftToAddCount": "{{count}} چیزیں شامل کرنا باقی ہیں",
+    "leftToAdd": "{{count}} باقی: {{items}}",
+    "savedOnPhone": "سائن اپ کرنے تک اس ڈیوائس پر محفوظ",
+    "logIn": "لاگ ان کریں",
+    "stageOf": "قدم {{n}} از {{total}}",
+    "sections": {
+      "you": "آپ",
+      "howYouWork": "آپ کیسے کام کرتے ہیں"
     }
   },
   "signup": {

@@ -2625,7 +2625,10 @@
     "publicationsLabel": "வெளியீடுகள்",
     "feeRangeLabel": "கட்டண வரம்பு",
     "memoryLinkTitle": "Thera நினைவில் வைத்திருப்பவை",
-    "memoryLinkDescription": "உங்களைப் பற்றி Thera நினைவில் வைத்திருப்பவற்றைப் பார்த்து நிர்வகியுங்கள்."
+    "memoryLinkDescription": "உங்களைப் பற்றி Thera நினைவில் வைத்திருப்பவற்றைப் பார்த்து நிர்வகியுங்கள்.",
+    "feeApproxFrom": "உங்கள் நாணயத்தில் சுமார் {{approx}} முதல்",
+    "ratesCredit": "மாற்று விகிதங்கள்: ExchangeRate-API",
+    "feeApprox": "உங்கள் நாணயத்தில் சுமார் {{approx}}"
   },
   "onboarding": {
     "meta": {
@@ -2728,7 +2731,12 @@
       "challengeLabel": "அமர்வுகளுக்கு இடையிலான மிகப்பெரிய சவால்",
       "challengeHint": "விருப்பத்தேர்வு. ஒன்று அல்லது அதற்கு மேற்பட்டவற்றைத் தேர்ந்தெடுங்கள்.",
       "challengeOtherPlaceholder": "மேலும் சொல்லுங்கள்",
-      "referralLabel": "Theralink பற்றி எப்படித் தெரிந்துகொண்டீர்கள்? *"
+      "referralLabel": "Theralink பற்றி எப்படித் தெரிந்துகொண்டீர்கள்? *",
+      "clientsNowLabel": "இப்போது நீங்கள் பார்க்கும் வாடிக்கையாளர்கள்",
+      "loseTimeLabel": "உங்கள் நேரம் அதிகம் எங்கே வீணாகிறது?",
+      "mainApproachLabel": "முதன்மை அணுகுமுறை",
+      "nameRowLabel": "பெயர்",
+      "titleShort": "பட்டம்"
     },
     "step2": {
       "accreditationBodyLabel": "அங்கீகார அமைப்பு *",
@@ -2894,6 +2902,15 @@
     "lifeExperience": {
       "detailLabel": "“{{label}}” பற்றி இன்னும் சிறிது (விருப்பத்தேர்வு)",
       "detailPlaceholder": "என்ன நடக்கிறது, பொதுவாக எப்போது அது தோன்றுகிறது"
+    },
+    "leftToAddCount": "இன்னும் {{count}} விவரங்களைச் சேர்க்க வேண்டும்",
+    "leftToAdd": "{{count}} மீதம்: {{items}}",
+    "savedOnPhone": "நீங்கள் பதிவு செய்யும் வரை இந்தச் சாதனத்தில் சேமிக்கப்படும்",
+    "logIn": "உள்நுழை",
+    "stageOf": "படி {{n}} / {{total}}",
+    "sections": {
+      "you": "நீங்கள்",
+      "howYouWork": "நீங்கள் பணியாற்றும் விதம்"
     }
   },
   "signup": {

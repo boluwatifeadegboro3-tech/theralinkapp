@@ -1448,5 +1448,6 @@
   "loading": "Odota hetki...",
   "journalNewEntry": {
     "pageTitle": "Uusi päiväkirjamerkintä"
-  }
+  },
+  "skipToContent": "Siirry pääsisältöön"
 }

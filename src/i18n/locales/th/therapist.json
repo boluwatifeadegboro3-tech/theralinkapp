@@ -2618,7 +2618,10 @@
     "publicationsLabel": "สิ่งตีพิมพ์",
     "feeRangeLabel": "ช่วงค่าธรรมเนียม",
     "memoryLinkTitle": "สิ่งที่ Thera จำได้",
-    "memoryLinkDescription": "ดูและจัดการสิ่งที่ Thera จดจำเกี่ยวกับคุณ"
+    "memoryLinkDescription": "ดูและจัดการสิ่งที่ Thera จดจำเกี่ยวกับคุณ",
+    "feeApproxFrom": "เริ่มต้นประมาณ {{approx}} ในสกุลเงินของคุณ",
+    "ratesCredit": "อัตราแลกเปลี่ยน: ExchangeRate-API",
+    "feeApprox": "ประมาณ {{approx}} ในสกุลเงินของคุณ"
   },
   "onboarding": {
     "meta": {
@@ -2721,7 +2724,12 @@
       "challengeLabel": "ความท้าทายที่ใหญ่ที่สุดระหว่างเซสชัน",
       "challengeHint": "ไม่บังคับ เลือกได้หนึ่งข้อขึ้นไป",
       "challengeOtherPlaceholder": "บอกเราเพิ่มเติม",
-      "referralLabel": "คุณรู้จัก Theralink ได้อย่างไร? *"
+      "referralLabel": "คุณรู้จัก Theralink ได้อย่างไร? *",
+      "clientsNowLabel": "ผู้รับบริการที่คุณดูแลอยู่ตอนนี้",
+      "loseTimeLabel": "คุณเสียเวลาไปกับอะไรมากที่สุด",
+      "mainApproachLabel": "แนวทางหลัก",
+      "nameRowLabel": "ชื่อ",
+      "titleShort": "Title"
     },
     "step2": {
       "accreditationBodyLabel": "หน่วยงานรับรอง *",
@@ -2887,6 +2895,15 @@
     "lifeExperience": {
       "detailLabel": "เกี่ยวกับ “{{label}}” เพิ่มอีกนิด (ไม่บังคับ)",
       "detailPlaceholder": "เกิดอะไรขึ้น และมักปรากฏเมื่อไร"
+    },
+    "leftToAddCount": "เหลืออีก {{count}} อย่างที่ต้องเพิ่ม",
+    "leftToAdd": "เหลือ {{count}}: {{items}}",
+    "savedOnPhone": "บันทึกไว้ในอุปกรณ์นี้จนกว่าคุณจะสมัคร",
+    "logIn": "เข้าสู่ระบบ",
+    "stageOf": "ขั้นตอน {{n}} จาก {{total}}",
+    "sections": {
+      "you": "คุณ",
+      "howYouWork": "วิธีการทำงานของคุณ"
     }
   },
   "signup": {

@@ -1448,5 +1448,6 @@
   "loading": "請稍候…",
   "journalNewEntry": {
     "pageTitle": "新增日記"
-  }
+  },
+  "skipToContent": "跳到主要內容"
 }

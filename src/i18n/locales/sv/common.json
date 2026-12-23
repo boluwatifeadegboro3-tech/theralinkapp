@@ -1448,5 +1448,6 @@
   "loading": "Vänta...",
   "journalNewEntry": {
     "pageTitle": "Nytt dagboksinlägg"
-  }
+  },
+  "skipToContent": "Hoppa till huvudinnehållet"
 }

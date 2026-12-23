@@ -2603,7 +2603,10 @@
     "publicationsLabel": "Δημοσιεύσεις",
     "feeRangeLabel": "Εύρος αμοιβής",
     "memoryLinkTitle": "Τι θυμάται η Thera",
-    "memoryLinkDescription": "Δείτε και διαχειριστείτε όσα θυμάται η Thera για εσάς."
+    "memoryLinkDescription": "Δείτε και διαχειριστείτε όσα θυμάται η Thera για εσάς.",
+    "feeApproxFrom": "Από περίπου {{approx}} στο νόμισμά σας",
+    "ratesCredit": "Ισοτιμίες: ExchangeRate-API",
+    "feeApprox": "Περίπου {{approx}} στο νόμισμά σας"
   },
   "onboarding": {
     "meta": {
@@ -2706,7 +2709,12 @@
       "challengeLabel": "Μεγαλύτερη πρόκληση ανάμεσα στις συνεδρίες",
       "challengeHint": "Προαιρετικό. Επιλέξτε ένα ή περισσότερα.",
       "challengeOtherPlaceholder": "Πείτε μας περισσότερα",
-      "referralLabel": "Πώς μάθατε για το Theralink; *"
+      "referralLabel": "Πώς μάθατε για το Theralink; *",
+      "clientsNowLabel": "Πελάτες που βλέπετε τώρα",
+      "loseTimeLabel": "Πού χάνετε τον περισσότερο χρόνο;",
+      "mainApproachLabel": "Κύρια προσέγγιση",
+      "nameRowLabel": "Όνομα",
+      "titleShort": "Τίτλος"
     },
     "step2": {
       "accreditationBodyLabel": "Φορέας διαπίστευσης *",
@@ -2871,6 +2879,15 @@
     "lifeExperience": {
       "detailLabel": "Λίγα ακόμη για το «{{label}}» (προαιρετικό)",
       "detailPlaceholder": "Τι συμβαίνει και πότε συνήθως εμφανίζεται"
+    },
+    "leftToAddCount": "Απομένουν {{count}} στοιχεία για προσθήκη",
+    "leftToAdd": "Απομένουν {{count}}: {{items}}",
+    "savedOnPhone": "Αποθηκεύεται σε αυτή τη συσκευή μέχρι να εγγραφείτε",
+    "logIn": "Σύνδεση",
+    "stageOf": "Βήμα {{n}} από {{total}}",
+    "sections": {
+      "you": "Εσείς",
+      "howYouWork": "Πώς δουλεύετε"
     }
   },
   "signup": {

@@ -1571,7 +1571,12 @@
       "challengeLabel": "Największe wyzwanie między sesjami",
       "challengeHint": "Opcjonalnie. Wybierz jedną lub więcej opcji.",
       "challengeOtherPlaceholder": "Powiedz nam więcej",
-      "referralLabel": "Skąd dowiedziałeś/aś się o Theralink? *"
+      "referralLabel": "Skąd dowiedziałeś/aś się o Theralink? *",
+      "clientsNowLabel": "Obecni klienci",
+      "loseTimeLabel": "Na co tracisz najwięcej czasu?",
+      "mainApproachLabel": "Główne podejście",
+      "nameRowLabel": "Nazwa",
+      "titleShort": "Tytuł"
     },
     "step2": {
       "accreditationBodyLabel": "Organ akredytujący *",
@@ -1737,6 +1742,15 @@
     "lifeExperience": {
       "detailLabel": "Nieco więcej o „{{label}}” (opcjonalnie)",
       "detailPlaceholder": "Co się dzieje i kiedy zwykle się pojawia"
+    },
+    "leftToAddCount": "Pozostało do uzupełnienia: {{count}}",
+    "leftToAdd": "Pozostało {{count}}: {{items}}",
+    "savedOnPhone": "Zapisane na tym urządzeniu do czasu rejestracji",
+    "logIn": "Zaloguj się",
+    "stageOf": "Krok {{n}} z {{total}}",
+    "sections": {
+      "you": "Ty",
+      "howYouWork": "Jak pracujesz"
     }
   },
   "pendingInvitationCard": {
@@ -2905,7 +2919,10 @@
     "publicationsLabel": "Publikacje",
     "feeRangeLabel": "Zakres opłat",
     "memoryLinkTitle": "Co pamięta Thera",
-    "memoryLinkDescription": "Zobacz, co Thera o Tobie pamięta, i zarządzaj tym."
+    "memoryLinkDescription": "Zobacz, co Thera o Tobie pamięta, i zarządzaj tym.",
+    "feeApproxFrom": "Od około {{approx}} w Twojej walucie",
+    "ratesCredit": "Kursy walut: ExchangeRate-API",
+    "feeApprox": "Około {{approx}} w Twojej walucie"
   },
   "signup": {
     "arrays": {

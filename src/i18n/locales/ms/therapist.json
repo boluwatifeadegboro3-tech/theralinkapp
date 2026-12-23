@@ -2625,7 +2625,10 @@
     "publicationsLabel": "Penerbitan",
     "feeRangeLabel": "Julat yuran",
     "memoryLinkTitle": "Apa yang Thera ingat",
-    "memoryLinkDescription": "Lihat dan urus perkara yang Thera ingat tentang anda."
+    "memoryLinkDescription": "Lihat dan urus perkara yang Thera ingat tentang anda.",
+    "feeApproxFrom": "Daripada kira-kira {{approx}} dalam mata wang anda",
+    "ratesCredit": "Kadar pertukaran: ExchangeRate-API",
+    "feeApprox": "Kira-kira {{approx}} dalam mata wang anda"
   },
   "onboarding": {
     "meta": {
@@ -2728,7 +2731,12 @@
       "challengeLabel": "Cabaran terbesar antara sesi",
       "challengeHint": "Pilihan. Pilih satu atau lebih.",
       "challengeOtherPlaceholder": "Ceritakan lebih lanjut",
-      "referralLabel": "Bagaimanakah anda mengetahui tentang Theralink? *"
+      "referralLabel": "Bagaimanakah anda mengetahui tentang Theralink? *",
+      "clientsNowLabel": "Klien yang anda temui sekarang",
+      "loseTimeLabel": "Di manakah anda paling banyak kehilangan masa?",
+      "mainApproachLabel": "Pendekatan utama",
+      "nameRowLabel": "Nama",
+      "titleShort": "Gelaran"
     },
     "step2": {
       "accreditationBodyLabel": "Badan akreditasi *",
@@ -2894,6 +2902,15 @@
     "lifeExperience": {
       "detailLabel": "Sedikit lagi tentang “{{label}}” (pilihan)",
       "detailPlaceholder": "Apa yang berlaku, dan bila ia cenderung muncul"
+    },
+    "leftToAddCount": "{{count}} perkara lagi untuk ditambah",
+    "leftToAdd": "Tinggal {{count}}: {{items}}",
+    "savedOnPhone": "Disimpan pada peranti ini sehingga anda mendaftar",
+    "logIn": "Log masuk",
+    "stageOf": "Langkah {{n}} daripada {{total}}",
+    "sections": {
+      "you": "Anda",
+      "howYouWork": "Cara anda bekerja"
     }
   },
   "signup": {

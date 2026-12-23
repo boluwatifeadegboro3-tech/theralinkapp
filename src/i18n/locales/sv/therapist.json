@@ -2603,7 +2603,10 @@
     "publicationsLabel": "Publikationer",
     "feeRangeLabel": "Avgiftsintervall",
     "memoryLinkTitle": "Vad Thera minns",
-    "memoryLinkDescription": "Se och hantera det Thera har kommit ihåg om dig."
+    "memoryLinkDescription": "Se och hantera det Thera har kommit ihåg om dig.",
+    "feeApproxFrom": "Från cirka {{approx}} i din valuta",
+    "ratesCredit": "Växelkurser: ExchangeRate-API",
+    "feeApprox": "Cirka {{approx}} i din valuta"
   },
   "onboarding": {
     "meta": {
@@ -2706,7 +2709,12 @@
       "challengeLabel": "Största utmaningen mellan sessioner",
       "challengeHint": "Valfritt. Välj en eller flera.",
       "challengeOtherPlaceholder": "Berätta mer",
-      "referralLabel": "Hur hörde du om Theralink? *"
+      "referralLabel": "Hur hörde du om Theralink? *",
+      "clientsNowLabel": "Klienter du träffar nu",
+      "loseTimeLabel": "Var förlorar du mest tid?",
+      "mainApproachLabel": "Huvudinriktning",
+      "nameRowLabel": "Namn",
+      "titleShort": "Titel"
     },
     "step2": {
       "accreditationBodyLabel": "Ackrediteringsorgan *",
@@ -2871,6 +2879,15 @@
     "lifeExperience": {
       "detailLabel": "Lite mer om ”{{label}}” (valfritt)",
       "detailPlaceholder": "Vad som händer och när det brukar visa sig"
+    },
+    "leftToAddCount": "{{count}} saker kvar att lägga till",
+    "leftToAdd": "{{count}} kvar: {{items}}",
+    "savedOnPhone": "Sparas på den här enheten tills du registrerar dig",
+    "logIn": "Logga in",
+    "stageOf": "Steg {{n}} av {{total}}",
+    "sections": {
+      "you": "Du",
+      "howYouWork": "Hur du arbetar"
     }
   },
   "signup": {

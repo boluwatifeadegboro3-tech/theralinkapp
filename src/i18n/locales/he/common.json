@@ -1459,5 +1459,6 @@
   "loading": "רגע בבקשה...",
   "journalNewEntry": {
     "pageTitle": "רשומת יומן חדשה"
-  }
+  },
+  "skipToContent": "דילוג לתוכן הראשי"
 }

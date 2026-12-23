@@ -3021,7 +3021,9 @@
       "title": "Hvordan har du det i dag?",
       "body": "Et tjek-ind på to minutter. Du får ét lille skridt, der passer til din dag.",
       "cta": "Tjek ind"
-    }
+    },
+    "myTherapistLink": "Min terapeut",
+    "findTherapistLink": "Find en terapeut"
   },
   "savedWork": {
     "categoryPrefix": "Terapeutiske værktøjer",

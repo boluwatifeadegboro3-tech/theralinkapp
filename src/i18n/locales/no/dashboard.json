@@ -3021,7 +3021,9 @@
       "title": "Hvordan har du det i dag?",
       "body": "En innsjekking på to minutter. Du får ett lite steg som passer dagen din.",
       "cta": "Sjekk inn"
-    }
+    },
+    "myTherapistLink": "Min terapeut",
+    "findTherapistLink": "Finn en terapeut"
   },
   "savedWork": {
     "categoryPrefix": "Terapeutiske verktøy",

@@ -58,6 +58,8 @@ export default function Landing() {
 
 
   // Links such as /#how-it-works arrive from other pages before this one has drawn.
+  // Chinese, Japanese and Korean letters are about twice as wide.
+  const longNavLabels = `${t('nav.signIn')}${t('nav.signUp')}`.replace(/[\u3040-\u9fff\uac00-\ud7af]/g, '00').length > 13;
   const { hash } = useLocation();
   useEffect(() => {
     if (!hash) return;
@@ -82,7 +84,8 @@ export default function Landing() {
 
         <Link to="/" className="flex shrink-0 items-center gap-2 font-display text-[21px] md:text-[24px] tracking-tight" style={{ color: 'hsl(var(--forest))' }}>
           <TheralinkLogo size="sm" className="h-7 md:h-8" />
-          Theralink
+          {/* Longer languages need the room on a phone, or the sign-up button is cut off. */}
+          <span className={longNavLabels ? 'sr-only sm:not-sr-only' : undefined}>Theralink</span>
         </Link>
         <div className="hidden lg:flex items-center gap-8">
           {[

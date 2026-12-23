@@ -1448,5 +1448,6 @@
   "loading": "Attendi...",
   "journalNewEntry": {
     "pageTitle": "Nuova voce del diario"
-  }
+  },
+  "skipToContent": "Vai al contenuto principale"
 }

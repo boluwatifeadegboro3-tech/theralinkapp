@@ -3021,7 +3021,9 @@
       "title": "Apa khabar anda hari ini?",
       "body": "Semakan dua minit. Anda mendapat satu langkah kecil yang sesuai dengan hari anda.",
       "cta": "Buat semakan"
-    }
+    },
+    "myTherapistLink": "Ahli terapi saya",
+    "findTherapistLink": "Cari ahli terapi"
   },
   "savedWork": {
     "categoryPrefix": "Alat terapeutik",

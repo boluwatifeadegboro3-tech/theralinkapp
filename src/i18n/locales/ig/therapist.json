@@ -2603,7 +2603,10 @@
     "publicationsLabel": "Mbipụta",
     "feeRangeLabel": "Ókè Ọnụ Ahịa",
     "memoryLinkTitle": "Ihe Thera na-echeta",
-    "memoryLinkDescription": "Hụ ma jikwaa ihe ndị Thera chetara banyere gị."
+    "memoryLinkDescription": "Hụ ma jikwaa ihe ndị Thera chetara banyere gị.",
+    "feeApproxFrom": "Site na ihe dị ka {{approx}} n'ego obodo gị",
+    "ratesCredit": "Ọnụego mgbanwe: ExchangeRate-API",
+    "feeApprox": "Ihe dị ka {{approx}} n'ego obodo gị"
   },
   "onboarding": {
     "meta": {
@@ -2706,7 +2709,12 @@
       "challengeLabel": "Ihe Isi Ike Kachasị N'etiti Nnọkọ",
       "challengeHint": "Nke ọ bụla. Họrọ otu ma ọ bụ karịa.",
       "challengeOtherPlaceholder": "Gwa anyị ọzọ",
-      "referralLabel": "Olee ka ị si nụ banyere Theralink? *"
+      "referralLabel": "Olee ka ị si nụ banyere Theralink? *",
+      "clientsNowLabel": "Ndị ahịa ị na-ahụ ugbu a",
+      "loseTimeLabel": "Ebee ka oge gị na-efukarị?",
+      "mainApproachLabel": "Isi ụzọ ọrụ",
+      "nameRowLabel": "Aha",
+      "titleShort": "Utu Aha"
     },
     "step2": {
       "accreditationBodyLabel": "Ụlọ Ọrụ Nyere Ikike *",
@@ -2871,6 +2879,15 @@
     "lifeExperience": {
       "detailLabel": "Kwutụkwuo banyere “{{label}}” (ọ bụghị iwu)",
       "detailPlaceholder": "Ihe na-eme, na mgbe ọ na-apụtakarị"
+    },
+    "leftToAddCount": "Ọ fọdụrụ ihe {{count}} ị ga-agbakwunye",
+    "leftToAdd": "Ọ fọdụrụ {{count}}: {{items}}",
+    "savedOnPhone": "Echekwara na ngwaọrụ a ruo mgbe ị debanyere aha",
+    "logIn": "Banye",
+    "stageOf": "Nzọụkwụ {{n}} nke {{total}}",
+    "sections": {
+      "you": "Gị",
+      "howYouWork": "Otú i si arụ ọrụ"
     }
   },
   "signup": {

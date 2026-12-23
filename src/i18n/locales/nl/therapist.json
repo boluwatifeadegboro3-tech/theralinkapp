@@ -1229,7 +1229,12 @@
       "challengeLabel": "Grootste uitdaging tussen sessies door",
       "challengeHint": "Optioneel. Kies er één of meer.",
       "challengeOtherPlaceholder": "Vertel ons meer",
-      "referralLabel": "Hoe heeft u van Theralink gehoord? *"
+      "referralLabel": "Hoe heeft u van Theralink gehoord? *",
+      "clientsNowLabel": "Cliënten die je nu ziet",
+      "loseTimeLabel": "Waar verlies je de meeste tijd aan?",
+      "mainApproachLabel": "Belangrijkste aanpak",
+      "nameRowLabel": "Naam",
+      "titleShort": "Titel"
     },
     "step2": {
       "accreditationBodyLabel": "Accreditatie-instantie *",
@@ -1395,6 +1400,15 @@
     "lifeExperience": {
       "detailLabel": "Iets meer over “{{label}}” (optioneel)",
       "detailPlaceholder": "Wat er speelt en wanneer het meestal opkomt"
+    },
+    "leftToAddCount": "Nog {{count}} dingen toe te voegen",
+    "leftToAdd": "Nog {{count}} over: {{items}}",
+    "savedOnPhone": "Op dit apparaat bewaard tot je je aanmeldt",
+    "logIn": "Inloggen",
+    "stageOf": "Stap {{n}} van {{total}}",
+    "sections": {
+      "you": "Jij",
+      "howYouWork": "Hoe je werkt"
     }
   },
   "therapistProfileView": {
@@ -1714,7 +1728,10 @@
     "publicationsLabel": "Publicaties",
     "feeRangeLabel": "Tariefbereik",
     "memoryLinkTitle": "Wat Thera onthoudt",
-    "memoryLinkDescription": "Bekijk en beheer de dingen die Thera over je heeft onthouden."
+    "memoryLinkDescription": "Bekijk en beheer de dingen die Thera over je heeft onthouden.",
+    "feeApproxFrom": "Vanaf ongeveer {{approx}} in jouw valuta",
+    "ratesCredit": "Wisselkoersen: ExchangeRate-API",
+    "feeApprox": "Ongeveer {{approx}} in jouw valuta"
   },
   "sessionRequestsCard": {
     "filterAll": "Alle",

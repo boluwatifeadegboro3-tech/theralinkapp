@@ -2603,7 +2603,10 @@
     "publicationsLabel": "出版物",
     "feeRangeLabel": "費用範圍",
     "memoryLinkTitle": "Thera 記得的事",
-    "memoryLinkDescription": "查看和管理 Thera 記住的關於你的事。"
+    "memoryLinkDescription": "查看和管理 Thera 記住的關於你的事。",
+    "feeApproxFrom": "以你的貨幣計約 {{approx}} 起",
+    "ratesCredit": "匯率：ExchangeRate-API",
+    "feeApprox": "以你的貨幣計約 {{approx}}"
   },
   "onboarding": {
     "meta": {
@@ -2706,7 +2709,12 @@
       "challengeLabel": "療程之間最大的挑戰",
       "challengeHint": "可選，可多選。",
       "challengeOtherPlaceholder": "詳細說明",
-      "referralLabel": "您是從哪裡瞭解到 Theralink 的？*"
+      "referralLabel": "您是從哪裡瞭解到 Theralink 的？*",
+      "clientsNowLabel": "你目前服務的客戶",
+      "loseTimeLabel": "哪裡最耗費你的時間？",
+      "mainApproachLabel": "主要取向",
+      "nameRowLabel": "名稱",
+      "titleShort": "頭銜"
     },
     "step2": {
       "accreditationBodyLabel": "認證機構 *",
@@ -2871,6 +2879,15 @@
     "lifeExperience": {
       "detailLabel": "再多說一點關於「{{label}}」的事（選填）",
       "detailPlaceholder": "發生了什麼，以及通常在什麼時候出現"
+    },
+    "leftToAddCount": "還有 {{count}} 項需要新增",
+    "leftToAdd": "還剩 {{count}} 項：{{items}}",
+    "savedOnPhone": "註冊前儲存在此裝置上",
+    "logIn": "登入",
+    "stageOf": "第 {{n}} 步，共 {{total}} 步",
+    "sections": {
+      "you": "你",
+      "howYouWork": "您的工作方式"
     }
   },
   "signup": {

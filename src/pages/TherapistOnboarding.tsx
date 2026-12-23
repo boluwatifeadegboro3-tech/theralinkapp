@@ -1419,7 +1419,7 @@ export default function TherapistOnboarding() {
             <p className="mb-2.5 text-center text-[12.5px] text-muted-foreground" role="status">
               {missingNow.length > 2
                 ? tr('onboarding.leftToAddCount', { defaultValue: '{{count}} things left to add', count: missingNow.length })
-                : tr('onboarding.leftToAdd', { defaultValue: '{{count}} left: {{items}}', count: missingNow.length, items: missingNow.join(' and ').toLowerCase() })}
+                : tr('onboarding.leftToAdd', { defaultValue: '{{count}} left: {{items}}', count: missingNow.length, items: missingNow.join(', ').toLowerCase() })}
             </p>
           )}
           <div className="flex items-center gap-3 mt-7 flex-wrap">

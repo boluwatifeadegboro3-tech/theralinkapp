@@ -1448,5 +1448,6 @@
   "loading": "Aguarde...",
   "journalNewEntry": {
     "pageTitle": "Novo registro no diário"
-  }
+  },
+  "skipToContent": "Ir para o conteúdo principal"
 }

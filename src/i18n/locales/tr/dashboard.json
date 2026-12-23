@@ -2929,7 +2929,9 @@
       "title": "Bugün nasılsın?",
       "body": "İki dakikalık bir check-in. Gününe uyan küçük bir adım alırsın.",
       "cta": "Check-in yap"
-    }
+    },
+    "myTherapistLink": "Terapistim",
+    "findTherapistLink": "Terapist bul"
   },
   "savedWork": {
     "categoryPrefix": "Terapötik araçlar",

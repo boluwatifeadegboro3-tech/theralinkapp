@@ -2625,7 +2625,10 @@
     "publicationsLabel": "انتشارات",
     "feeRangeLabel": "بازهٔ هزینه",
     "memoryLinkTitle": "آنچه Thera به یاد دارد",
-    "memoryLinkDescription": "آنچه Thera دربارهٔ شما به یاد دارد ببینید و مدیریت کنید."
+    "memoryLinkDescription": "آنچه Thera دربارهٔ شما به یاد دارد ببینید و مدیریت کنید.",
+    "feeApproxFrom": "از حدود {{approx}} به واحد پول شما",
+    "ratesCredit": "نرخ ارز: ExchangeRate-API",
+    "feeApprox": "حدود {{approx}} به واحد پول شما"
   },
   "onboarding": {
     "meta": {
@@ -2728,7 +2731,12 @@
       "challengeLabel": "بزرگ‌ترین چالش بین جلسات",
       "challengeHint": "اختیاری. یک یا چند مورد را انتخاب کنید.",
       "challengeOtherPlaceholder": "بیشتر بگویید",
-      "referralLabel": "چگونه با Theralink آشنا شدید؟ *"
+      "referralLabel": "چگونه با Theralink آشنا شدید؟ *",
+      "clientsNowLabel": "مراجعانی که اکنون می‌بینید",
+      "loseTimeLabel": "بیشترین زمان را کجا از دست می‌دهید؟",
+      "mainApproachLabel": "رویکرد اصلی",
+      "nameRowLabel": "نام",
+      "titleShort": "عنوان"
     },
     "step2": {
       "accreditationBodyLabel": "نهاد اعتباربخشی *",
@@ -2894,6 +2902,15 @@
     "lifeExperience": {
       "detailLabel": "کمی بیشتر دربارهٔ «{{label}}» (اختیاری)",
       "detailPlaceholder": "چه اتفاقی می‌افتد و معمولاً چه وقت بروز می‌کند"
+    },
+    "leftToAddCount": "{{count}} مورد برای افزودن مانده",
+    "leftToAdd": "{{count}} مورد مانده: {{items}}",
+    "savedOnPhone": "تا زمان ثبت‌نام در این دستگاه ذخیره می‌شود",
+    "logIn": "ورود",
+    "stageOf": "گام {{n}} از {{total}}",
+    "sections": {
+      "you": "شما",
+      "howYouWork": "نحوهٔ کار شما"
     }
   },
   "signup": {

@@ -1452,5 +1452,6 @@
   "loading": "Зачекайте...",
   "journalNewEntry": {
     "pageTitle": "Новий запис у щоденнику"
-  }
+  },
+  "skipToContent": "Перейти до основного вмісту"
 }

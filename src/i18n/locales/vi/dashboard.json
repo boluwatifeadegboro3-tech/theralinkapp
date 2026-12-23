@@ -2927,7 +2927,9 @@
       "title": "Hôm nay bạn thế nào?",
       "body": "Check-in hai phút. Bạn nhận một bước nhỏ phù hợp với ngày của mình.",
       "cta": "Check-in"
-    }
+    },
+    "myTherapistLink": "Chuyên gia trị liệu của tôi",
+    "findTherapistLink": "Tìm chuyên gia trị liệu"
   },
   "savedWork": {
     "categoryPrefix": "Công cụ trị liệu",

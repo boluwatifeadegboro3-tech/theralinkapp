@@ -2929,7 +2929,9 @@
       "title": "Comment allez-vous aujourd'hui ?",
       "body": "Un check-in de deux minutes. Vous recevez une petite étape adaptée à votre journée.",
       "cta": "Faire un check-in"
-    }
+    },
+    "myTherapistLink": "Mon thérapeute",
+    "findTherapistLink": "Trouver un thérapeute"
   },
   "savedWork": {
     "categoryPrefix": "Outils thérapeutiques",

@@ -2618,7 +2618,10 @@
     "publicationsLabel": "출판물",
     "feeRangeLabel": "요금 범위",
     "memoryLinkTitle": "Thera가 기억하는 것",
-    "memoryLinkDescription": "Thera가 당신에 대해 기억한 것을 보고 관리하세요."
+    "memoryLinkDescription": "Thera가 당신에 대해 기억한 것을 보고 관리하세요.",
+    "feeApproxFrom": "사용자 통화로 약 {{approx}}부터",
+    "ratesCredit": "환율: ExchangeRate-API",
+    "feeApprox": "사용자 통화로 약 {{approx}}"
   },
   "onboarding": {
     "meta": {
@@ -2721,7 +2724,12 @@
       "challengeLabel": "세션 사이 가장 큰 어려움",
       "challengeHint": "선택 사항입니다. 하나 이상 선택하세요.",
       "challengeOtherPlaceholder": "자세히 알려주세요",
-      "referralLabel": "Theralink를 어떻게 알게 되셨나요? *"
+      "referralLabel": "Theralink를 어떻게 알게 되셨나요? *",
+      "clientsNowLabel": "현재 만나는 내담자",
+      "loseTimeLabel": "어디에 시간을 가장 많이 뺏기나요?",
+      "mainApproachLabel": "주요 접근법",
+      "nameRowLabel": "이름",
+      "titleShort": "직함"
     },
     "step2": {
       "accreditationBodyLabel": "인증 기관 *",
@@ -2887,6 +2895,15 @@
     "lifeExperience": {
       "detailLabel": "“{{label}}”에 대해 조금 더 알려 주세요(선택)",
       "detailPlaceholder": "무슨 일이 일어나고 있고, 주로 언제 나타나는지"
+    },
+    "leftToAddCount": "추가할 항목이 {{count}}개 남았습니다",
+    "leftToAdd": "{{count}}개 남음: {{items}}",
+    "savedOnPhone": "가입하기 전까지 이 기기에 저장됩니다",
+    "logIn": "로그인",
+    "stageOf": "{{total}}단계 중 {{n}}단계",
+    "sections": {
+      "you": "나",
+      "howYouWork": "일하는 방식"
     }
   },
   "signup": {

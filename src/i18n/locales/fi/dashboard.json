@@ -3021,7 +3021,9 @@
       "title": "Miten voit tänään?",
       "body": "Kahden minuutin tilannekatsaus. Saat yhden pienen askelen, joka sopii päivääsi.",
       "cta": "Tee tilannekatsaus"
-    }
+    },
+    "myTherapistLink": "Oma terapeutti",
+    "findTherapistLink": "Löydä terapeutti"
   },
   "savedWork": {
     "categoryPrefix": "Terapeuttiset työkalut",

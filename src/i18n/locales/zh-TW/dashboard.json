@@ -3021,7 +3021,9 @@
       "title": "你今天好嗎？",
       "body": "兩分鐘的簽到。你會得到一個適合今天的小步驟。",
       "cta": "簽到"
-    }
+    },
+    "myTherapistLink": "我的治療師",
+    "findTherapistLink": "尋找治療師"
   },
   "savedWork": {
     "categoryPrefix": "治療工具",

@@ -2603,7 +2603,10 @@
     "publicationsLabel": "Rubuce-rubuce",
     "feeRangeLabel": "Jerin Farashi",
     "memoryLinkTitle": "Abin da Thera take tunawa",
-    "memoryLinkDescription": "Duba ka sarrafa abubuwan da Thera ta tuna game da kai."
+    "memoryLinkDescription": "Duba ka sarrafa abubuwan da Thera ta tuna game da kai.",
+    "feeApproxFrom": "Daga kusan {{approx}} a kuɗin ƙasarka",
+    "ratesCredit": "Farashin musaya: ExchangeRate-API",
+    "feeApprox": "Kusan {{approx}} a kuɗin ƙasarka"
   },
   "onboarding": {
     "meta": {
@@ -2706,7 +2709,12 @@
       "challengeLabel": "Mafi girman ƙalubale tsakanin zamuna",
       "challengeHint": "Na zaɓi. Zaɓi guda ko fiye.",
       "challengeOtherPlaceholder": "Gaya mana ƙari",
-      "referralLabel": "Ta yaya ka ji game da Theralink? *"
+      "referralLabel": "Ta yaya ka ji game da Theralink? *",
+      "clientsNowLabel": "Abokan hulɗar da kake gani yanzu",
+      "loseTimeLabel": "A ina kake ɓata lokaci mafi yawa?",
+      "mainApproachLabel": "Babbar hanyar aiki",
+      "nameRowLabel": "Suna",
+      "titleShort": "Taken"
     },
     "step2": {
       "accreditationBodyLabel": "Hukumar tabbatarwa *",
@@ -2871,6 +2879,15 @@
     "lifeExperience": {
       "detailLabel": "Ɗan ƙarin bayani game da “{{label}}” (na zaɓi)",
       "detailPlaceholder": "Abin da ke faruwa, da lokacin da yakan bayyana"
+    },
+    "leftToAddCount": "Saura abubuwa {{count}} da za a ƙara",
+    "leftToAdd": "Saura {{count}}: {{items}}",
+    "savedOnPhone": "An adana a wannan na'urar har sai ka yi rajista",
+    "logIn": "Shiga",
+    "stageOf": "Mataki {{n}} na {{total}}",
+    "sections": {
+      "you": "Kai",
+      "howYouWork": "Yadda kake aiki"
     }
   },
   "signup": {

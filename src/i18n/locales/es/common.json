@@ -1448,5 +1448,6 @@
   "loading": "Espera un momento...",
   "journalNewEntry": {
     "pageTitle": "Nueva entrada de diario"
-  }
+  },
+  "skipToContent": "Ir al contenido principal"
 }

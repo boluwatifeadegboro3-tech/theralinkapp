@@ -2625,7 +2625,10 @@
     "publicationsLabel": "Mga publikasyon",
     "feeRangeLabel": "Saklaw ng singil",
     "memoryLinkTitle": "Ang naaalala ni Thera",
-    "memoryLinkDescription": "Tingnan at pamahalaan ang mga naalala ni Thera tungkol sa iyo."
+    "memoryLinkDescription": "Tingnan at pamahalaan ang mga naalala ni Thera tungkol sa iyo.",
+    "feeApproxFrom": "Mula humigit-kumulang {{approx}} sa iyong pera",
+    "ratesCredit": "Palitan: ExchangeRate-API",
+    "feeApprox": "Humigit-kumulang {{approx}} sa iyong pera"
   },
   "onboarding": {
     "meta": {
@@ -2728,7 +2731,12 @@
       "challengeLabel": "Pinakamalaking hamon sa pagitan ng mga session",
       "challengeHint": "Opsyonal. Pumili ng isa o higit pa.",
       "challengeOtherPlaceholder": "Ikuwento pa",
-      "referralLabel": "Paano mo nalaman ang tungkol sa Theralink? *"
+      "referralLabel": "Paano mo nalaman ang tungkol sa Theralink? *",
+      "clientsNowLabel": "Mga kliyenteng tinutulungan mo ngayon",
+      "loseTimeLabel": "Saan ka pinakanauubusan ng oras?",
+      "mainApproachLabel": "Pangunahing paraan",
+      "nameRowLabel": "Pangalan",
+      "titleShort": "Titulo"
     },
     "step2": {
       "accreditationBodyLabel": "Ahensya ng akreditasyon *",
@@ -2894,6 +2902,15 @@
     "lifeExperience": {
       "detailLabel": "Kaunti pa tungkol sa “{{label}}” (opsyonal)",
       "detailPlaceholder": "Ang nangyayari, at kung kailan ito karaniwang lumilitaw"
+    },
+    "leftToAddCount": "{{count}} pang bagay ang idadagdag",
+    "leftToAdd": "{{count}} pa: {{items}}",
+    "savedOnPhone": "Naka-save sa device na ito hanggang mag-sign up ka",
+    "logIn": "Mag-log in",
+    "stageOf": "Hakbang {{n}} sa {{total}}",
+    "sections": {
+      "you": "Ikaw",
+      "howYouWork": "Paano ka nagtatrabaho"
     }
   },
   "signup": {

@@ -1448,5 +1448,6 @@
   "loading": "お待ちください...",
   "journalNewEntry": {
     "pageTitle": "ジャーナルを新規作成"
-  }
+  },
+  "skipToContent": "メインコンテンツへ移動"
 }

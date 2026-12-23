@@ -2625,7 +2625,10 @@
     "publicationsLabel": "প্রকাশনা",
     "feeRangeLabel": "ফি পরিসর",
     "memoryLinkTitle": "Thera যা মনে রাখে",
-    "memoryLinkDescription": "Thera আপনার সম্পর্কে যা মনে রেখেছে তা দেখুন ও পরিচালনা করুন।"
+    "memoryLinkDescription": "Thera আপনার সম্পর্কে যা মনে রেখেছে তা দেখুন ও পরিচালনা করুন।",
+    "feeApproxFrom": "আপনার মুদ্রায় প্রায় {{approx}} থেকে",
+    "ratesCredit": "বিনিময় হার: ExchangeRate-API",
+    "feeApprox": "আপনার মুদ্রায় প্রায় {{approx}}"
   },
   "onboarding": {
     "meta": {
@@ -2728,7 +2731,12 @@
       "challengeLabel": "সেশনের মধ্যবর্তী সময়ে সবচেয়ে বড় চ্যালেঞ্জ",
       "challengeHint": "ঐচ্ছিক। এক বা একাধিক বেছে নিন।",
       "challengeOtherPlaceholder": "আমাদের আরও বলুন",
-      "referralLabel": "আপনি Theralink সম্পর্কে কীভাবে শুনেছেন? *"
+      "referralLabel": "আপনি Theralink সম্পর্কে কীভাবে শুনেছেন? *",
+      "clientsNowLabel": "এখন যে ক্লায়েন্টদের দেখছেন",
+      "loseTimeLabel": "সবচেয়ে বেশি সময় কোথায় নষ্ট হয়?",
+      "mainApproachLabel": "প্রধান পদ্ধতি",
+      "nameRowLabel": "নাম",
+      "titleShort": "পদবি"
     },
     "step2": {
       "accreditationBodyLabel": "স্বীকৃতিদানকারী সংস্থা *",
@@ -2894,6 +2902,15 @@
     "lifeExperience": {
       "detailLabel": "“{{label}}” সম্পর্কে আরেকটু (ঐচ্ছিক)",
       "detailPlaceholder": "কী হচ্ছে, আর সাধারণত কখন দেখা দেয়"
+    },
+    "leftToAddCount": "আরও {{count}}টি জিনিস যোগ করা বাকি",
+    "leftToAdd": "{{count}}টি বাকি: {{items}}",
+    "savedOnPhone": "সাইন আপ না করা পর্যন্ত এই ডিভাইসে সংরক্ষিত",
+    "logIn": "লগ ইন করুন",
+    "stageOf": "ধাপ {{n}}/{{total}}",
+    "sections": {
+      "you": "আপনি",
+      "howYouWork": "আপনি কীভাবে কাজ করেন"
     }
   },
   "signup": {

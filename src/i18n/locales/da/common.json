@@ -1448,5 +1448,6 @@
   "loading": "Vent venligst...",
   "journalNewEntry": {
     "pageTitle": "Nyt dagbogsindlæg"
-  }
+  },
+  "skipToContent": "Gå til hovedindhold"
 }

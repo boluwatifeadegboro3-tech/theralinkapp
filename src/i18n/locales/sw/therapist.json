@@ -2603,7 +2603,10 @@
     "publicationsLabel": "Machapisho",
     "feeRangeLabel": "Wigo wa ada",
     "memoryLinkTitle": "Anachokumbuka Thera",
-    "memoryLinkDescription": "Tazama na usimamie mambo ambayo Thera anakumbuka kukuhusu."
+    "memoryLinkDescription": "Tazama na usimamie mambo ambayo Thera anakumbuka kukuhusu.",
+    "feeApproxFrom": "Kuanzia takriban {{approx}} kwa sarafu yako",
+    "ratesCredit": "Viwango vya kubadilisha: ExchangeRate-API",
+    "feeApprox": "Takriban {{approx}} kwa sarafu yako"
   },
   "onboarding": {
     "meta": {
@@ -2706,7 +2709,12 @@
       "challengeLabel": "Changamoto kubwa zaidi kati ya vipindi",
       "challengeHint": "Si lazima. Chagua moja au zaidi.",
       "challengeOtherPlaceholder": "Tuambie zaidi",
-      "referralLabel": "Ulisikiaje kuhusu Theralink? *"
+      "referralLabel": "Ulisikiaje kuhusu Theralink? *",
+      "clientsNowLabel": "Wateja unaowahudumia sasa",
+      "loseTimeLabel": "Unapoteza muda mwingi zaidi wapi?",
+      "mainApproachLabel": "Mbinu kuu",
+      "nameRowLabel": "Jina",
+      "titleShort": "Cheo"
     },
     "step2": {
       "accreditationBodyLabel": "Taasisi ya utambuzi *",
@@ -2871,6 +2879,15 @@
     "lifeExperience": {
       "detailLabel": "Maelezo zaidi kidogo kuhusu “{{label}}” (si lazima)",
       "detailPlaceholder": "Kinachotokea, na wakati ambapo huwa kinajitokeza"
+    },
+    "leftToAddCount": "Bado mambo {{count}} ya kuongeza",
+    "leftToAdd": "Yamebaki {{count}}: {{items}}",
+    "savedOnPhone": "Imehifadhiwa kwenye kifaa hiki hadi ujisajili",
+    "logIn": "Ingia",
+    "stageOf": "Hatua {{n}} ya {{total}}",
+    "sections": {
+      "you": "Wewe",
+      "howYouWork": "Jinsi unavyofanya kazi"
     }
   },
   "signup": {

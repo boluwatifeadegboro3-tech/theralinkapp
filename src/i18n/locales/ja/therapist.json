@@ -2617,7 +2617,10 @@
     "publicationsLabel": "出版物",
     "feeRangeLabel": "料金範囲",
     "memoryLinkTitle": "Theraが覚えていること",
-    "memoryLinkDescription": "Theraがあなたについて覚えたことを確認・管理します。"
+    "memoryLinkDescription": "Theraがあなたについて覚えたことを確認・管理します。",
+    "feeApproxFrom": "お使いの通貨で約{{approx}}から",
+    "ratesCredit": "為替レート: ExchangeRate-API",
+    "feeApprox": "お使いの通貨で約{{approx}}"
   },
   "onboarding": {
     "meta": {
@@ -2720,7 +2723,12 @@
       "challengeLabel": "セッションの間で一番課題に感じていること",
       "challengeHint": "任意です。1つ以上選んでください。",
       "challengeOtherPlaceholder": "詳しく教えてください",
-      "referralLabel": "Theralinkをどこで知りましたか？ *"
+      "referralLabel": "Theralinkをどこで知りましたか？ *",
+      "clientsNowLabel": "現在担当しているクライアント",
+      "loseTimeLabel": "最も時間を取られていることは?",
+      "mainApproachLabel": "主なアプローチ",
+      "nameRowLabel": "名前",
+      "titleShort": "肩書き"
     },
     "step2": {
       "accreditationBodyLabel": "認定団体 *",
@@ -2886,6 +2894,15 @@
     "lifeExperience": {
       "detailLabel": "「{{label}}」についてもう少し（任意）",
       "detailPlaceholder": "何が起きていて、どんなときに現れやすいか"
+    },
+    "leftToAddCount": "あと{{count}}項目の入力が必要です",
+    "leftToAdd": "残り{{count}}件: {{items}}",
+    "savedOnPhone": "登録するまでこの端末に保存されます",
+    "logIn": "ログイン",
+    "stageOf": "ステップ {{n}} / {{total}}",
+    "sections": {
+      "you": "あなた",
+      "howYouWork": "働き方"
     }
   },
   "signup": {

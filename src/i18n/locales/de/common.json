@@ -1448,5 +1448,6 @@
   "loading": "Bitte warten…",
   "journalNewEntry": {
     "pageTitle": "Neuer Tagebucheintrag"
-  }
+  },
+  "skipToContent": "Zum Hauptinhalt springen"
 }

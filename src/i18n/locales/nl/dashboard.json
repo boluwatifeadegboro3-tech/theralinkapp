@@ -2929,7 +2929,9 @@
       "title": "Hoe gaat het vandaag met je?",
       "body": "Een check-in van twee minuten. Je krijgt één kleine stap die bij je dag past.",
       "cta": "Inchecken"
-    }
+    },
+    "myTherapistLink": "Mijn therapeut",
+    "findTherapistLink": "Zoek een therapeut"
   },
   "savedWork": {
     "categoryPrefix": "Therapeutische hulpmiddelen",

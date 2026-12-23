@@ -1448,5 +1448,6 @@
   "loading": "Lütfen bekle...",
   "journalNewEntry": {
     "pageTitle": "Yeni günlük yazısı"
-  }
+  },
+  "skipToContent": "Ana içeriğe geç"
 }
