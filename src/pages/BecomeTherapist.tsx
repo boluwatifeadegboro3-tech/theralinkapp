@@ -59,12 +59,10 @@ export default function BecomeTherapist() {
   };
 
   const handleStartApplication = () => {
-    // Explicit therapist intent — persist locally and best-effort on the profile
-    // so the onboarding guard never bounces the user back to the client flow.
+    // Explicit therapist intent, kept on this device so the onboarding guard never
+    // bounces them back to the client flow. Not on the profile: someone who only
+    // looks and leaves should still land on their client home next time.
     try { localStorage.setItem('theralink_role_intent', 'therapist'); } catch {}
-    if (user) {
-      void supabase.from('profiles').update({ intent_role: 'therapist' } as any).eq('id', user.id);
-    }
     navigate('/therapist/onboarding');
   };
 

@@ -184,13 +184,14 @@ export default function Admin() {
 
   const handleGrantPremium = async (userId: string, note: string, expiresAt: string | null) => {
     try {
-      await supabase.from('user_feature_grants').upsert({
+      const { error } = await supabase.from('user_feature_grants').upsert({
         user_id: userId,
         granted_by: user!.id,
         grant_type: 'premium',
         note: note || null,
         expires_at: expiresAt ? new Date(expiresAt).toISOString() : null,
       }, { onConflict: 'user_id,grant_type' });
+      if (error) throw error;
       await fetchData();
       toast({ title: t('adminPage.toasts.premiumGrantedTitle'), description: t('adminPage.toasts.premiumGrantedDesc') });
     } catch (error: any) {
@@ -200,7 +201,8 @@ export default function Admin() {
 
   const handleRevokePremium = async (userId: string) => {
     try {
-      await supabase.from('user_feature_grants').delete().eq('user_id', userId).eq('grant_type', 'premium');
+      const { error } = await supabase.from('user_feature_grants').delete().eq('user_id', userId).eq('grant_type', 'premium');
+      if (error) throw error;
       await fetchData();
       toast({ title: t('adminPage.toasts.premiumRevokedTitle'), description: t('adminPage.toasts.premiumRevokedDesc') });
     } catch (error: any) {
@@ -268,7 +270,8 @@ export default function Admin() {
 
   const handleAddStrike = async (userId: string, currentStrikes: number) => {
     try {
-      await supabase.from('profiles').update({ strikes_count: currentStrikes + 1 }).eq('id', userId);
+      const { error } = await supabase.from('profiles').update({ strikes_count: currentStrikes + 1 }).eq('id', userId);
+      if (error) throw error;
       await fetchData();
       toast({ title: t('adminPage.toasts.strikeAddedTitle'), description: t('adminPage.toasts.strikeAddedDesc', { count: currentStrikes + 1 }) });
     } catch (error: any) {
@@ -278,7 +281,8 @@ export default function Admin() {
 
   const handleAssignAgenda = async (circleId: string, agendaId: string | null) => {
     try {
-      await supabase.from('circles').update({ agenda_template_id: agendaId === 'none' ? null : agendaId }).eq('id', circleId);
+      const { error } = await supabase.from('circles').update({ agenda_template_id: agendaId === 'none' ? null : agendaId }).eq('id', circleId);
+      if (error) throw error;
       await fetchData();
       toast({ title: t('adminPage.toasts.agendaAssignedTitle'), description: t('adminPage.toasts.agendaAssignedDesc') });
     } catch (error: any) {
@@ -288,7 +292,8 @@ export default function Admin() {
 
   const handleAssignModerator = async (circleId: string, moderatorId: string | null) => {
     try {
-      await supabase.from('circles').update({ moderator_user_id: moderatorId === 'none' ? null : moderatorId }).eq('id', circleId);
+      const { error } = await supabase.from('circles').update({ moderator_user_id: moderatorId === 'none' ? null : moderatorId }).eq('id', circleId);
+      if (error) throw error;
       await fetchData();
       toast({ title: t('adminPage.toasts.moderatorAssignedTitle'), description: t('adminPage.toasts.moderatorAssignedDesc') });
     } catch (error: any) {
@@ -299,7 +304,8 @@ export default function Admin() {
   const handleAssignTrackModerator = async (trackId: string, moderatorId: string | null) => {
     try {
       if (moderatorId === 'none' || !moderatorId) {
-        await supabase.from('moderator_track_assignments').delete().eq('track_id', trackId);
+        const { error } = await supabase.from('moderator_track_assignments').delete().eq('track_id', trackId);
+        if (error) throw error;
       } else {
         const existing = trackAssignments.find(a => a.track_id === trackId && a.moderator_user_id === moderatorId);
         if (existing) {

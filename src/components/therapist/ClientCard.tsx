@@ -28,6 +28,7 @@ import { formatDistanceToNow, format } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
+import { saveClientPrivateDetails } from '@/lib/clientPrivateDetails';
 
 type QuickNoteType = 'follow-up' | 'check-in' | 'observation';
 
@@ -84,18 +85,7 @@ export const ClientCard = memo(function ClientCard({
     if (!trimmed) return;
     setSavingName(true);
     try {
-      const { data: current } = await supabase
-        .from('therapist_clients')
-        .select('settings')
-        .eq('id', therapistClientId)
-        .single();
-      const existingSettings = (current?.settings && typeof current.settings === 'object' && !Array.isArray(current.settings))
-        ? (current.settings as Record<string, unknown>)
-        : {};
-      const { error } = await supabase
-        .from('therapist_clients')
-        .update({ settings: { ...existingSettings, custom_label: trimmed } as any })
-        .eq('id', therapistClientId);
+      const { error } = await saveClientPrivateDetails(therapistClientId, { custom_label: trimmed });
       if (error) throw error;
       setDisplayName(trimmed);
       onNameChange?.(client.client_user_id, trimmed);

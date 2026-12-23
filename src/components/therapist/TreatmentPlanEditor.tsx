@@ -9,6 +9,8 @@ import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/hooks/use-toast';
 import { BrandLoader } from '@/components/BrandLoader';
 import { PlanGoals } from './PlanGoals';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 
 const FIELDS = [
   { key: 'presenting_concerns', label: 'What we are working on', placeholder: 'e.g. Worry that builds in the evenings and broken sleep' },
@@ -29,6 +31,7 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
   // A first plan can start from the client's own intake answers, word for word.
   const [intakeDraft, setIntakeDraft] = useState<{ concerns: string; goals: string } | null>(null);
 
+  const { failed: loadFailed, setFailed: setLoadFailed, attempt, retry } = useLoadAttempt();
   useEffect(() => {
     let alive = true;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- shows loading while this client's plan is fetched from the server
@@ -36,8 +39,11 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
     supabase.from('therapist_treatment_plans')
       .select('presenting_concerns, goals, approach, between_sessions, review_date, shared_with_client')
       .eq('therapist_user_id', therapistId).eq('client_user_id', clientId).maybeSingle()
-      .then(({ data }) => {
+      .then(({ data, error }) => {
         if (!alive) return;
+        // An empty plan here could be saved over the real one.
+        setLoadFailed(!!error);
+        if (error) { setLoading(false); return; }
         setPlan(data ? { ...data, review_date: data.review_date ?? '' } : EMPTY);
         setLoading(false);
         if (data) { setIntakeDraft(null); return; }
@@ -53,7 +59,7 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
           }, () => {});
       });
     return () => { alive = false; };
-  }, [therapistId, clientId]);
+  }, [therapistId, clientId, attempt, setLoadFailed]);
 
   const save = async () => {
     setSaving(true);
@@ -76,7 +82,7 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
           <p className="mt-0.5 text-[13px] text-muted-foreground">{clientName} only sees it when you share it.</p>
         </div>
       </div>
-      {loading ? <BrandLoader /> : (
+      {loading ? <BrandLoader /> : loadFailed ? <LoadFailed onRetry={retry} /> : (
         <div className="space-y-7">
           {intakeDraft && (
             <div className="rounded-[20px] border border-card-border bg-card p-5" role="region" aria-labelledby="tp-intake-title">

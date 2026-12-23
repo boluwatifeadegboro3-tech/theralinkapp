@@ -77,11 +77,13 @@ export function useFocusAreas(): FocusAreasState {
     const existing = focusAreasCache.get(user.id) ?? readLocalCache(user.id);
     if (!existing) setLoading(true);
     try {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('profiles')
         .select('life_experiences, custom_focus_areas, focus_areas_updated_at, life_experiences_prompted_at, onboarding_goals')
         .eq('id', user.id)
         .maybeSingle();
+      // Keep what is known; never remember a failed read as "none chosen".
+      if (error) throw error;
       const normalised = normaliseLifeExperiences(data?.life_experiences);
       let flat = flattenItemIds(data?.life_experiences);
       const customs = (data?.custom_focus_areas as string[] | null) ?? [];

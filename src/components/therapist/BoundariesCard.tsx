@@ -16,6 +16,8 @@ import {
   type BetweenSessionModel,
   type ReviewCadence,
 } from '@/lib/therapistBoundaries';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 
 interface QuietHours {
   enabled: boolean;
@@ -47,6 +49,8 @@ export function BoundariesCard({ messagingToggle }: { messagingToggle?: ReactNod
   const [note, setNote] = useState('');
   const [quietHours, setQuietHours] = useState<QuietHours>(DEFAULT_QUIET_HOURS);
 
+  const { failed: loadFailed, setFailed: setLoadFailed, attempt, retry } = useLoadAttempt();
+
   useEffect(() => {
     if (!user) return;
     (async () => {
@@ -57,12 +61,13 @@ export function BoundariesCard({ messagingToggle }: { messagingToggle?: ReactNod
         .maybeSingle();
       // Quiet hours may not exist in the database yet; still load the rest.
       if (loadError && /messaging_quiet_hours/.test(loadError.message)) {
-        ({ data } = await supabase
+        ({ data, error: loadError } = await supabase
           .from('profiles')
           .select('between_session_model, review_cadence, boundaries_public_note')
           .eq('id', user.id)
           .maybeSingle());
       }
+      setLoadFailed(!!loadError);
       if (data) {
         setModel(((data as any).between_session_model ?? '') as BetweenSessionModel | '');
         setCadence(((data as any).review_cadence ?? '') as ReviewCadence | '');
@@ -79,7 +84,7 @@ export function BoundariesCard({ messagingToggle }: { messagingToggle?: ReactNod
       }
       setLoading(false);
     })();
-  }, [user]);
+  }, [user, attempt, setLoadFailed]);
 
   const handleSave = async () => {
     if (!user) return;
@@ -128,6 +133,8 @@ export function BoundariesCard({ messagingToggle }: { messagingToggle?: ReactNod
   };
   const modelLine = BETWEEN_SESSION_OPTIONS.find((o) => o.value === model)?.description;
   const cadenceLine = REVIEW_CADENCE_OPTIONS.find((o) => o.value === cadence)?.clientCopy;
+
+  if (loadFailed) return <LoadFailed onRetry={() => { setLoading(true); retry(); }} />;
 
   if (loading) {
     return (

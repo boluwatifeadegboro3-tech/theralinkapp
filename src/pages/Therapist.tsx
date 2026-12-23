@@ -49,6 +49,9 @@ import { RequiredProfileQuestions } from '@/components/therapist/RequiredProfile
 import { TherapistSavedView } from '@/components/therapist/TherapistSavedView';
 import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
 import { shareWithClients, type ShareWithClientInput } from '@/lib/shareWithClient';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
+import { loadAllClientPrivateDetails, withPrivateDetails } from '@/lib/clientPrivateDetails';
 
 const CONSOLE_VIEWS: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'sessions', 'messages', 'workspace', 'saved', 'insights', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
 
@@ -116,6 +119,9 @@ export default function Therapist() {
   const [skills, setSkills] = useState<Skill[]>([]);
   const [loading, setLoading] = useState(true);
   const [hasLoaded, setHasLoaded] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
+  // Clients are listed, but something about them (perhaps a safety flag) is missing.
+  const [detailsMissing, setDetailsMissing] = useState(false);
   const [sessionsThisWeek, setSessionsThisWeek] = useState(0);
   const [noShowRate, setNoShowRate] = useState<number | null>(null);
 
@@ -307,7 +313,8 @@ export default function Therapist() {
     // These five don't depend on each other — run them together instead of
     // one after another (was a strictly sequential waterfall on every load).
     const [
-      { data: clientsData },
+      { data: clientRows, error: clientsError },
+      privateDetails,
       { data: invitesData },
       { data: assignmentsData },
       { data: tracksData },
@@ -321,6 +328,7 @@ export default function Therapist() {
         .select('id, client_user_id, external_client_id, status, connected_at, invited_at, settings, is_locked_by_billing, is_demo')
         .eq('therapist_user_id', user.id)
         .order('connected_at', { ascending: false, nullsFirst: false }),
+      loadAllClientPrivateDetails(),
       supabase
         .from('client_invitations')
         .select('id, invited_email, status, expires_at, created_at, message, token')
@@ -352,6 +360,14 @@ export default function Therapist() {
         .eq('status', 'completed')
         .gte('scheduled_for', thirtyDaysAgo.toISOString()),
     ]);
+
+    // A failed read must not tell a therapist with clients to add their first one.
+    if (clientsError) throw clientsError;
+    const clientsData = clientRows?.map((c) => ({
+      ...c,
+      settings: withPrivateDetails(c.settings, privateDetails.byConnection.get(c.id)) as typeof c.settings,
+    }));
+    setLoadFailed(false);
 
     setPendingInvitations(invitesData ?? []);
     setSessionsThisWeek(sessionCount ?? 0);
@@ -435,6 +451,7 @@ export default function Therapist() {
           : Promise.resolve({ data: [] as BatchAssignmentRow[] }),
       ]);
 
+      setDetailsMissing([privateDetails, profilesResult, checkInsResult, flagsResult, assignmentsResult].some((r) => !!(r as { error?: unknown }).error));
       const profileById = new Map<string, BatchProfileRow>((profilesResult.data ?? []).map((p) => [p.id, p]));
       const checkInsByClientId = new Map<string, BatchCheckInRow[]>();
       for (const row of checkInsResult.data ?? []) {
@@ -529,15 +546,18 @@ export default function Therapist() {
 
       setClients(enrichedClients);
     } else {
+      setDetailsMissing(false);
       setClients([]);
     }
     } catch (err) {
       console.error('Therapist dashboard fetchData failed', err);
+      setLoadFailed(true);
       toast({ title: t('console.loadErrorTitle'), description: t('console.loadErrorDesc'), variant: 'destructive' });
+      return;
     } finally {
-      setHasLoaded(true);
       setLoading(false);
     }
+    setHasLoaded(true);
   }, [user, t, toast, hasLoaded]);
 
   useEffect(() => {
@@ -769,8 +789,8 @@ export default function Therapist() {
       setSessionPrep(data.summary);
       const now = new Date();
       setPrepGeneratedAt(now);
-      let updatedSettings: Record<string, unknown> | null = null;
-      let updatedRowId: string | undefined;
+      // Kept for this visit only. It is not written to the connection row,
+      // because the client's own account can read that row.
       setClients(prev => {
         const client = prev.find(c => c.client_user_id === clientId);
         if (!client) return prev;
@@ -781,18 +801,10 @@ export default function Therapist() {
           ...existingSettings,
           lastPrepSummary: { content: data.summary, generatedAt: now.toISOString() },
         };
-        updatedSettings = newSettings;
-        updatedRowId = client.therapistClientId || client.id;
         return prev.map(c =>
           c.client_user_id === clientId ? { ...c, settings: newSettings } : c
         );
       });
-      if (updatedSettings && updatedRowId) {
-        supabase
-          .from('therapist_clients')
-          .update({ settings: updatedSettings as any })
-          .eq('id', updatedRowId);
-      }
     } catch (err) {
       console.error('Error generating session prep:', err);
       toast({ title: t('console.sessionPrepGen.errorTitle'), description: t('console.sessionPrepGen.errorDesc'), variant: "destructive" });
@@ -849,6 +861,14 @@ export default function Therapist() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <SplashScreen />
+      </div>
+    );
+  }
+
+  if (loadFailed && !hasLoaded) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background p-6">
+        <LoadFailed onRetry={() => { void fetchData(); }} message={t('console.loadErrorTitle')} className="w-full max-w-md" />
       </div>
     );
   }
@@ -914,7 +934,8 @@ export default function Therapist() {
               onChat={(info) => handleOpenChat(info)}
               onRemoveDemoClients={async () => {
                 if (!user) return;
-                await (supabase as any).rpc('dismiss_demo_client', { p_therapist_id: user.id });
+                const { error } = await (supabase as any).rpc('dismiss_demo_client', { p_therapist_id: user.id });
+                if (error) notifyChangeFailed();
                 fetchData();
               }}
             />
@@ -1072,6 +1093,13 @@ export default function Therapist() {
             exit={reduceMotion ? undefined : pageTransition.exit}
             transition={reduceMotion ? { duration: 0 } : pageTransition.transition}
           >
+            {detailsMissing && (
+              <LoadFailed
+                className="m-4 border-destructive/30"
+                onRetry={() => { void fetchData(); }}
+                message={t('console.detailsMissing', 'Some client information could not load, which may include safety flags. Do not read this page as all clear.')}
+              />
+            )}
             {renderView()}
           </motion.div>
         </AnimatePresence>

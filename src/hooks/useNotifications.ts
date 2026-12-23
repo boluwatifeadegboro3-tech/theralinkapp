@@ -98,6 +98,8 @@ export function useNotifications() {
   return {
     notifications: query.data ?? [],
     isLoading: query.isLoading,
+    loadFailed: query.isError && !query.data,
+    retry: query.refetch,
     unreadCount,
     markRead,
     markAllRead,

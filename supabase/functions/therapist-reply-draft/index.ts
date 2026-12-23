@@ -8,6 +8,7 @@ import { buildLanguageInstruction } from "../_shared/language-names.ts";
 import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 import { checkRateLimit } from "../_shared/rate-limit.ts";
 import { scanForCrisisLanguage } from "../_shared/risk-keywords.ts";
+import { privateClientDetails } from "../_shared/client-private-details.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -86,7 +87,7 @@ Deno.serve(async (req) => {
     const nextDay = next?.scheduled_for
       ? new Date(next.scheduled_for).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })
       : null;
-    const name = String((rel.settings as Record<string, unknown> | null)?.custom_label ?? "").slice(0, 40);
+    const name = String((await privateClientDetails(admin, rel)).custom_label ?? "").slice(0, 40);
 
     const convo = recent
       .map((m) => `${m.sender_id === therapistId ? "Therapist" : "Client"}: ${m.content.replace(/\s+/g, " ").slice(0, 500)}`)

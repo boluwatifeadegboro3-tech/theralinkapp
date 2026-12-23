@@ -22,6 +22,8 @@ import { LgbtqAffirmingBadge } from './LgbtqAffirmingBadge';
 import type { Client } from './types';
 import type { TherapistView } from './TherapistSidebar';
 import { announceTherapistSetupSaved } from '@/lib/tourEvents';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 
 const CLIENT_TYPES: { value: string; labelKey: string }[] = [
   { value: 'Adults', labelKey: 'therapistProfileView.clientTypes.adults' },
@@ -96,6 +98,7 @@ export function TherapistProfileView({
   const { user, refreshProfile } = useAuth();
   const { toast } = useToast();
   const [loading, setLoading] = useState(true);
+  const { failed: loadFailed, setFailed: setLoadFailed, attempt, retry } = useLoadAttempt();
   const [saving, setSaving] = useState<string | null>(null);
   const [profile, setProfile] = useState<ProfileRow>({});
   const [openSection, setOpenSection] = useState<string | undefined>(initialSection);
@@ -120,7 +123,8 @@ export function TherapistProfileView({
   useEffect(() => {
     if (!user) return;
     (async () => {
-      const { data } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle();
+      const { data, error } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle();
+      if (error) { setLoadFailed(true); setLoading(false); return; }
       // Default accepting-new-clients ON if it was never set (matches new DB default).
       const p: ProfileRow = (data as any) || {};
       if (p.therapist_available === null || p.therapist_available === undefined) {
@@ -136,7 +140,7 @@ export function TherapistProfileView({
       setProfile(p);
       setLoading(false);
     })();
-  }, [user]);
+  }, [user, attempt, setLoadFailed]);
 
   const set = (k: string, v: any) => setProfile((p) => ({ ...p, [k]: v }));
 
@@ -264,6 +268,7 @@ export function TherapistProfileView({
     });
 
 
+  if (loadFailed) return <LoadFailed onRetry={() => { setLoading(true); retry(); }} className="m-4" />;
   if (loading) return <div className="p-8 flex justify-center"><BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" /></div>;
 
   const listText = (v: unknown, n = 3) => toArr(v).slice(0, n).join(', ');

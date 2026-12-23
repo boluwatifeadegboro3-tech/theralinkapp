@@ -20,6 +20,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { format } from '@/lib/dateFormat';
+import { LoadFailed } from '@/components/common/LoadFailed';
 
 interface TicketRow {
   id: string;
@@ -56,6 +57,8 @@ export default function SupportTickets() {
 
   const [tickets, setTickets] = useState<TicketRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [threadFailed, setThreadFailed] = useState(false);
   const [createOpen, setCreateOpen] = useState(false);
   const [subject, setSubject] = useState('');
   const [category, setCategory] = useState<typeof CATEGORIES[number]>('other');
@@ -75,12 +78,13 @@ export default function SupportTickets() {
   const loadTickets = async () => {
     if (!user) return;
     setLoading(true);
-    const { data } = await (supabase as any)
+    const { data, error } = await (supabase as any)
       .from('support_tickets')
       .select('id, subject, category, status, created_at, updated_at')
       .eq('user_id', user.id)
       .order('updated_at', { ascending: false });
-    setTickets((data as TicketRow[]) || []);
+    setLoadFailed(!!error);
+    if (!error) setTickets((data as TicketRow[]) || []);
     setLoading(false);
   };
 
@@ -93,12 +97,13 @@ export default function SupportTickets() {
   const loadThread = async () => {
     if (!user || !ticketId) return;
     setThreadLoading(true);
-    const [{ data: t }, { data: msgs }] = await Promise.all([
+    const [{ data: t, error: ticketError }, { data: msgs, error: msgsError }] = await Promise.all([
       (supabase as any).from('support_tickets').select('id, subject, category, status, created_at, updated_at').eq('id', ticketId).maybeSingle(),
       (supabase as any).from('support_ticket_messages').select('id, sender_role, body, created_at').eq('ticket_id', ticketId).order('created_at', { ascending: true }),
     ]);
+    setThreadFailed(!!ticketError || !!msgsError || !t);
     setTicket((t as TicketRow) || null);
-    setMessages((msgs as MessageRow[]) || []);
+    if (!msgsError) setMessages((msgs as MessageRow[]) || []);
     setThreadLoading(false);
   };
 
@@ -162,7 +167,9 @@ export default function SupportTickets() {
       <div className="min-h-dvh flex flex-col pb-28 md:pb-0">
         <DesktopShell><PageHeader title={t('supportTickets.title')} />
           <main className="w-full px-4 py-6 max-w-2xl mx-auto space-y-4">
-            {threadLoading || !ticket ? (
+            {!threadLoading && threadFailed ? (
+              <LoadFailed onRetry={() => { void loadThread(); }} />
+            ) : threadLoading || !ticket ? (
               <Skeleton className="h-40 w-full" />
             ) : (
               <>
@@ -263,6 +270,8 @@ export default function SupportTickets() {
 
           {loading ? (
             <div className="space-y-2">{[1, 2].map((i) => <Skeleton key={i} className="h-16 w-full" />)}</div>
+          ) : loadFailed ? (
+            <LoadFailed onRetry={() => { void loadTickets(); }} />
           ) : tickets.length === 0 ? (
             <Card className="border-dashed">
               <CardContent className="p-8 text-center text-sm text-muted-foreground">

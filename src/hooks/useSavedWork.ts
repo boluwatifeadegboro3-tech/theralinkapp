@@ -96,6 +96,7 @@ export function useSavedWork(limit = 50) {
   const cached = cacheKey ? savedWorkCache.get(cacheKey) ?? (user ? readLocalCache(user.id, limit) : null) ?? undefined : undefined;
   const [items, setItems] = useState<SavedWorkItem[]>(cached ?? []);
   const [loading, setLoading] = useState(!cached);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   const load = useCallback(async () => {
     if (!user) {
@@ -146,6 +147,14 @@ export function useSavedWork(limit = 50) {
       // Dismissal keys don't depend on anything built above.
       loadDismissedKeys('saved_work'),
     ]);
+
+    // Never remember a failed read as "nothing in progress".
+    if (toolRowsRes.error || trackProgressRes.error || dedicatedResults.some((r) => r?.error)) {
+      setLoadFailed(true);
+      setLoading(false);
+      return;
+    }
+    setLoadFailed(false);
 
     const toolRows = toolRowsRes.data;
     for (const row of (toolRows ?? []) as any[]) {
@@ -351,6 +360,7 @@ export function useSavedWork(limit = 50) {
   return {
     items,
     loading,
+    loadFailed,
     refresh: load,
     markDone: (item: SavedWorkItem) => resolveItem(item, 'completed'),
     remove: (item: SavedWorkItem) => resolveItem(item, 'dismissed'),
