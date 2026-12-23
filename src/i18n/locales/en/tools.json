@@ -112,6 +112,11 @@
             "title": "Faith and values",
             "description": "Doubts, questions and what still matters",
             "time": "6 min"
+          },
+          "living-with-illness": {
+            "title": "Living alongside illness",
+            "description": "Keep hold of what matters",
+            "time": "6 min"
           }
         }
       },
@@ -391,6 +396,16 @@
             "title": "Trying a new food",
             "description": "Small steps from foods that feel safe",
             "time": "5 min"
+          },
+          "pacing-plan": {
+            "title": "Pacing my energy",
+            "description": "Steady days instead of boom and bust",
+            "time": "6 min"
+          },
+          "cycle-mood-diary": {
+            "title": "Cycle and mood diary",
+            "description": "Spot patterns to share with your doctor",
+            "time": "3 min"
           }
         }
       },

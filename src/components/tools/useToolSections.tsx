@@ -21,7 +21,7 @@ import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNe
 import { SleepWindDown } from './sleep';
 import { RejectionReframe } from './rejection';
 import { ButterflyTap, ParkTheWorry, OneSmallWin, ReachOutDraft } from './new-exercises/quickReliefExtra';
-import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, ContactDecision, CoParentingMessage, NewParentCheck, RepairWithChild, CarerLoad, SensoryProfile, RejectionCheck, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism } from './new-exercises/clinicalExercises';
+import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, ContactDecision, CoParentingMessage, NewParentCheck, RepairWithChild, CarerLoad, SensoryProfile, RejectionCheck, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary } from './new-exercises/clinicalExercises';
 import { KindToYourself, TestAWorry, SolveOneProblem, UnderTheAnger, LetterToSomeoneYouMiss, ComparisonCheck, AskForWhatYouNeed, ThreeGoodThings } from './new-exercises/moreExercises';
 
 export interface ToolDef {
@@ -75,6 +75,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'body-checking', component: <BodyChecking /> },
       { id: 'identity-reflection', component: <IdentityReflection /> },
       { id: 'faith-values', component: <FaithValues /> },
+      { id: 'living-with-illness', component: <LivingWithIllness /> },
     ],
   },
   {
@@ -132,6 +133,8 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'ed-support-plan', component: <EdSupportPlan /> },
       { id: 'regular-eating', component: <RegularEating /> },
       { id: 'new-food-steps', component: <NewFoodSteps /> },
+      { id: 'pacing-plan', component: <PacingPlan /> },
+      { id: 'cycle-mood-diary', component: <CycleMoodDiary /> },
       { id: 'prepare-for-appointment', component: <PrepareForAppointment /> },
       { id: 'after-job-loss', component: <AfterJobLoss /> },
       { id: 'new-parent-check', component: <NewParentCheck /> },
@@ -292,7 +295,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'running-empty',
-    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win', 'solve-one-problem', 'three-good-things', 'adhd-day-setup', 'energy-and-masking', 'prepare-for-appointment', 'after-job-loss', 'new-parent-check', 'carer-load', 'sensory-profile', 'adjustments-plan', 'looking-back'],
+    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win', 'solve-one-problem', 'three-good-things', 'adhd-day-setup', 'energy-and-masking', 'prepare-for-appointment', 'after-job-loss', 'new-parent-check', 'carer-load', 'sensory-profile', 'adjustments-plan', 'looking-back', 'pacing-plan', 'living-with-illness'],
   },
   {
     id: 'new-habit',
@@ -312,7 +315,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'check-in-self',
-    toolIds: ['phq9', 'gad7', 'who5', 'dass21', 'core10', 'ors', 'srs', 'assessment-history', 'identity-reflection', 'faith-values'],
+    toolIds: ['phq9', 'gad7', 'who5', 'dass21', 'core10', 'ors', 'srs', 'assessment-history', 'identity-reflection', 'faith-values', 'cycle-mood-diary'],
   },
   {
     id: 'sleep-difficulties',
