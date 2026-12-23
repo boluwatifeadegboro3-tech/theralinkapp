@@ -293,17 +293,6 @@ export function QuickCheckInCard() {
       } as any).select('id').single();
       if (error) throw error;
       const newId = (data as any)?.id ?? null;
-      // What's on your mind is also this check-in's life-context signal —
-      // no separate step, same tap.
-      if (newId && tags.some((t) => t !== 'Nothing specific')) {
-        void supabase.from('check_in_dimensions').insert({
-          check_in_id: newId,
-          user_id: user.id,
-          category: 'life_context',
-          data: { tags: normalised, note: null },
-          source: 'user_direct',
-        });
-      }
       setTodayId(newId);
       setTodayMood(mood);
       setTodayTags(normalised);

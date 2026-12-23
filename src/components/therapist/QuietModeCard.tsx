@@ -10,6 +10,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 
 interface Window {
   day: number; // 0=Sun..6=Sat
@@ -39,6 +41,8 @@ export function QuietModeCard() {
   const [loaded, setLoaded] = useState(false);
   const [saving, setSaving] = useState(false);
 
+  const { failed: loadFailed, setFailed: setLoadFailed, attempt, retry } = useLoadAttempt();
+
   useEffect(() => {
     if (!user) return;
     supabase
@@ -46,14 +50,16 @@ export function QuietModeCard() {
       .select('therapist_quiet_mode')
       .eq('id', user.id)
       .single()
-      .then(({ data }) => {
+      .then(({ data, error }) => {
+        setLoadFailed(!!error);
+        if (error) return;
         const raw = (data as any)?.therapist_quiet_mode;
         if (raw && typeof raw === 'object') {
           setConfig({ ...DEFAULTS, ...raw, availability_windows: raw.availability_windows ?? [] });
         }
         setLoaded(true);
       });
-  }, [user]);
+  }, [user, attempt, setLoadFailed]);
 
   const persist = async (next: QuietMode) => {
     setConfig(next);
@@ -89,6 +95,8 @@ export function QuietModeCard() {
       ...config,
       availability_windows: config.availability_windows.filter((_, i) => i !== idx),
     });
+
+  if (loadFailed) return <LoadFailed onRetry={retry} />;
 
   if (!loaded) {
     return (

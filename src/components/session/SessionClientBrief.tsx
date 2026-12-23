@@ -8,6 +8,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 
 interface Props {
   clientUserId: string;
@@ -74,6 +76,7 @@ export function SessionClientBrief({ clientUserId, clientName }: Props) {
   const [assessments, setAssessments] = useState<Assessment[]>([]);
   const [tools, setTools] = useState<ToolUse[]>([]);
   const [flags, setFlags] = useState<Flag[]>([]);
+  const { failed: loadFailed, setFailed: setLoadFailed, attempt, retry } = useLoadAttempt();
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [note, setNote] = useState('');
   const [savingNote, setSavingNote] = useState(false);
@@ -113,12 +116,13 @@ export function SessionClientBrief({ clientUserId, clientName }: Props) {
       const seen = new Set<string>();
       setAssessments(((asRes.data as Assessment[]) ?? []).filter((a) => (seen.has(a.assessment_type) ? false : (seen.add(a.assessment_type), true))));
       setTools(((toolRes.data as ToolUse[]) ?? []).slice(0, 5));
+      setLoadFailed([intakeRes, profRes, ciRes, asRes, toolRes, flagRes, asgRes].some((r) => !!r.error));
       setFlags(((flagRes.data as Flag[]) ?? []).filter((f) => !f.resolved).slice(0, 3));
       setAssignments((asgRes.data as Assignment[]) ?? []);
       setLoading(false);
-    })().catch(() => { if (!cancelled) setLoading(false); });
+    })().catch(() => { if (!cancelled) { setLoadFailed(true); setLoading(false); } });
     return () => { cancelled = true; };
-  }, [user, clientUserId]);
+  }, [user, clientUserId, attempt, setLoadFailed]);
 
   const saveNote = async () => {
     if (!user || !note.trim()) return;
@@ -147,6 +151,7 @@ export function SessionClientBrief({ clientUserId, clientName }: Props) {
 
   return (
     <div className="space-y-3">
+      {loadFailed && <LoadFailed onRetry={retry} className="border-destructive/30" message={t('sessionRoom.briefMissing', 'Some of this could not load, which may include safety flags. Do not read it as all clear.')} />}
       {flags.length > 0 && (
         <section className="rounded-2xl border border-destructive/30 bg-destructive/5 p-4" role="status">
           <h3 className="mb-1.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-destructive">

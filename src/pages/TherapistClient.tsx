@@ -28,6 +28,7 @@ import { VideoSession, useVideoSessions } from '@/hooks/useVideoSessions';
 import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
 import { humanizeValue } from '@/lib/humanLabels';
 import { normaliseLifeExperiences, getItemLabel } from '@/lib/lifeExperiences';
+import { LoadFailed } from '@/components/common/LoadFailed';
 
 interface ClientProfile {
   id?: string;
@@ -321,6 +322,7 @@ export default function TherapistClient() {
   const [trackProgress, setTrackProgress] = useState<TrackProgress[]>([]);
   const [completions, setCompletions] = useState<ModuleCompletion[]>([]);
   const [hasRiskFlag, setHasRiskFlag] = useState(false);
+  const [detailsMissing, setDetailsMissing] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [sessionPrep, setSessionPrep] = useState<string | null>(null);
@@ -344,6 +346,7 @@ export default function TherapistClient() {
 
   const fetchClientData = async () => {
     if (!clientId) return;
+    setLoadError(null);
     
     setLoading(true);
 
@@ -351,25 +354,28 @@ export default function TherapistClient() {
     let relationship = null;
     let isExternal = false;
 
-    const { data: internalRel } = await supabase
+    const { data: internalRel, error: internalError } = await supabase
       .from('therapist_clients')
       .select('*')
       .eq('therapist_user_id', user!.id)
       .eq('client_user_id', clientId)
       .eq('status', 'active')
-      .single();
+      .maybeSingle();
+    // Not being able to check is different from having no access.
+    if (internalError) throw new Error(t('clientDetail.loadFailedFallback'));
 
     if (internalRel) {
       relationship = internalRel;
     } else {
       // Try external client
-      const { data: externalRel } = await supabase
+      const { data: externalRel, error: externalError } = await supabase
         .from('therapist_clients')
         .select('*')
         .eq('therapist_user_id', user!.id)
         .eq('external_client_id', clientId)
         .eq('status', 'active')
-        .single();
+        .maybeSingle();
+      if (externalError) throw new Error(t('clientDetail.loadFailedFallback'));
       if (externalRel) {
         relationship = externalRel;
         isExternal = true;
@@ -411,7 +417,7 @@ export default function TherapistClient() {
     // Fetch check ins (last 30 days). PRIVACY: only entries the client
     // explicitly shared with their therapist. Private entries are never fetched.
     const thirtyDaysAgo = subDays(new Date(), 30);
-    const { data: checkInData } = await supabase
+    const { data: checkInData, error: checkInError } = await supabase
       .from('therapist_shared_check_ins')
       // Words and feeling tags only; therapists never see ratings.
       .select('id, created_at, reflection_text, feeling_tags')
@@ -454,7 +460,7 @@ export default function TherapistClient() {
     }
 
     // Fetch assignments
-    const { data: assignmentsData } = await supabase
+    const { data: assignmentsData, error: assignmentsError } = await supabase
       .from('therapist_assignments')
       .select('*')
       .eq('therapist_id', user!.id)
@@ -508,26 +514,31 @@ export default function TherapistClient() {
     }
 
     // Check for risk flags
-    const { data: flagData } = await supabase
+    const { data: flagData, error: flagError } = await supabase
       .from('risk_flags')
       .select('id')
       .eq('user_id', clientId)
       .eq('resolved', false)
       .limit(1);
 
-    setHasRiskFlag(flagData && flagData.length > 0);
+    setHasRiskFlag(!!flagData && flagData.length > 0);
+    setDetailsMissing(!!(flagError || checkInError || assignmentsError));
     setLoading(false);
+  };
+
+  const loadClient = () => {
+    fetchClientData().catch((err) => {
+      console.error('TherapistClient fetch failed', err);
+      setLoadError(err?.message || t('clientDetail.loadFailedFallback'));
+      setLoading(false);
+    });
   };
 
   useEffect(() => {
     const invalidId = !clientId || clientId === 'undefined' || clientId === 'null';
     if (user && !invalidId && (userRole === 'therapist' || userRole === 'admin')) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside fetchClientData (and its .catch handler) run after awaited Supabase calls resolve, not synchronously in this effect
-      fetchClientData().catch((err) => {
-        console.error('TherapistClient fetch failed', err);
-        setLoadError(err?.message || t('clientDetail.loadFailedFallback'));
-        setLoading(false);
-      });
+      loadClient();
     } else if (invalidId) {
       setLoadError(t('clientDetail.missingIdError'));
       setLoading(false);
@@ -636,8 +647,7 @@ export default function TherapistClient() {
               <Button
                 variant="ghost"
                 onClick={() => {
-                  setLoadError(null);
-                  void fetchClientData();
+                  loadClient();
                 }}
               >
                 {t('clientDetail.tryAgain')}
@@ -687,6 +697,13 @@ export default function TherapistClient() {
       </header>
 
       <main className="flex-1 w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-8">
+        {detailsMissing && (
+          <LoadFailed
+            className="mb-6 border-destructive/30"
+            onRetry={loadClient}
+            message={t('clientDetail.detailsMissing', 'Some of this client\'s information could not load, which may include safety flags. Do not read this page as all clear.')}
+          />
+        )}
         {/* Risk Flag Warning */}
         {hasRiskFlag && (
           <div className="mb-6 p-4 bg-destructive/10 border border-destructive/30 rounded-lg flex items-start gap-3">

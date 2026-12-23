@@ -28,6 +28,7 @@ import { useSmartBack } from '@/hooks/useSmartBack';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { createProgrammePositionSaver, programmeLessonIndex } from '@/lib/programmePosition';
 import { ProgrammeList } from '@/components/tracks/ProgrammeList';
+import { LoadFailed } from '@/components/common/LoadFailed';
 
 // Get the start of the current week (Monday)
 const getWeekStart = () => {
@@ -82,13 +83,14 @@ export default function Tracks() {
   const deepLinkedRef = useRef(false);
   const deepLinkedModuleRef = useRef(false);
 
+  const [loadFailed, setLoadFailed] = useState(false);
   const fetchData = async () => {
     // Five independent queries — run them together instead of one after
     // another.
     const [
-      { data: trackData },
-      { data: moduleData },
-      { data: completionData },
+      { data: trackData, error: trackError },
+      { data: moduleData, error: moduleError },
+      { data: completionData, error: completionError },
       { data: bookmarkData },
     ] = await Promise.all([
       supabase.from('tracks').select('*').order('name'),
@@ -97,11 +99,14 @@ export default function Tracks() {
       supabase.from('module_completions').select('module_id').eq('user_id', user!.id),
       supabase.from('user_module_bookmarks').select('module_id').eq('user_id', user!.id).not('module_id', 'is', null),
     ]);
-    const { data: startedRows } = await supabase
+    const { data: startedRows, error: startedError } = await supabase
       .from('user_track_progress')
       .select('track_id, is_active, last_module_id, last_lesson_index, last_active_at')
       .eq('user_id', user!.id)
       .order('last_active_at', { ascending: false, nullsFirst: false });
+    const failed = !!(trackError || moduleError || completionError || startedError);
+    setLoadFailed(failed);
+    if (failed) return;
     const rows = (startedRows ?? []) as (Started & { is_active: boolean })[];
     // Only courses the person actually opened a page of.
     const opened = rows.filter((r) => r.last_module_id || (completionData ?? []).some((c) => (moduleData ?? []).some((m) => m.id === c.module_id && m.track_id === r.track_id)));
@@ -532,6 +537,16 @@ export default function Tracks() {
   // Track Completion Screen
   // A ?trackId= / ?moduleId= deep link is still resolving: show a quiet
   // cream frame rather than flashing the full list of guided tracks first.
+  if (viewState === 'tracks-list' && loadFailed) {
+    return (
+      <div className="min-h-screen bg-background pb-28">
+        <DesktopShell>
+          <main className="mx-auto max-w-2xl px-4 py-10"><LoadFailed onRetry={() => { void fetchData(); }} /></main>
+        </DesktopShell>
+        <MobileBottomNav />
+      </div>
+    );
+  }
   if (viewState === 'tracks-list' && (activeTrackId === undefined || searchParams.get('trackId') || searchParams.get('moduleId'))) {
     return <div className="min-h-screen bg-background" aria-busy="true" />;
   }

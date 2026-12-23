@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { useAuth } from '@/lib/auth'
 import { supabase } from '@/integrations/supabase/client'
+import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
 
 type Connection = {
   provider: string
@@ -57,11 +58,12 @@ export function TherapistIntegrationsCard() {
 
   const handleDisconnect = async (provider: 'google' | 'zoom') => {
     if (!user) return
-    await supabase
+    const { error } = await supabase
       .from('therapist_oauth_connections')
       .delete()
       .eq('therapist_user_id', user.id)
       .eq('provider', provider)
+    if (error) notifyChangeFailed()
     await fetchConnections()
   }
 

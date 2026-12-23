@@ -24,6 +24,8 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 
 interface Turn { question: string; answer: string }
 interface PromptAnswer { question: string; answer: string }
@@ -65,6 +67,7 @@ export default function JournalEntryPage() {
   const { toast } = useToast();
   const [entry, setEntry] = useState<Entry | null>(null);
   const [loading, setLoading] = useState(true);
+  const { failed: loadFailed, setFailed: setLoadFailed, attempt, retry } = useLoadAttempt();
 
   useEffect(() => {
     if (!authLoading && !user) navigate('/auth');
@@ -73,14 +76,15 @@ export default function JournalEntryPage() {
   useEffect(() => {
     if (!user || !id) return;
     let cancelled = false;
-    void supabase.from('check_ins').select('*').eq('id', id).eq('user_id', user.id).maybeSingle().then(({ data }) => {
+    void supabase.from('check_ins').select('*').eq('id', id).eq('user_id', user.id).maybeSingle().then(({ data, error }) => {
       if (!cancelled) {
+        setLoadFailed(!!error);
         setEntry((data as unknown as Entry) ?? null);
         setLoading(false);
       }
     });
     return () => { cancelled = true; };
-  }, [user, id]);
+  }, [user, id, attempt, setLoadFailed]);
 
   const kind = entry ? historyEntryKind(entry) : 'journal';
   const date = entry ? new Date(entry.created_at).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
@@ -128,7 +132,7 @@ export default function JournalEntryPage() {
       </header>
 
       <main className="mx-auto max-w-2xl px-5 py-8">
-        {loading ? <p className="text-sm text-muted-foreground">{t('journalEntryPage.opening')}</p> : !entry ? <p className="text-sm text-muted-foreground">{t('journalEntryPage.entryGone')}</p> : (
+        {loading ? <p className="text-sm text-muted-foreground">{t('journalEntryPage.opening')}</p> : loadFailed ? <LoadFailed onRetry={() => { setLoading(true); retry(); }} /> : !entry ? <p className="text-sm text-muted-foreground">{t('journalEntryPage.entryGone')}</p> : (
           <>
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: FOREST }}>{historyKindLabel(t, kind)}</p>

@@ -41,11 +41,11 @@ export function PushNotificationCard() {
           });
           return;
         }
-        await update({ push_enabled: true });
+        if (!(await update({ push_enabled: true }))) return;
         toast({ title: t('pushNotificationCard.toasts.onTitle'), description: t('pushNotificationCard.toasts.onDescription') });
       } else {
         await unsubscribe();
-        await update({ push_enabled: false });
+        if (!(await update({ push_enabled: false }))) return;
         toast({ title: t('pushNotificationCard.toasts.offTitle') });
       }
     } finally {

@@ -4,6 +4,7 @@ import { verifyJwt } from "../_shared/auth.ts";
 import { requireAiConsent } from "../_shared/ai-consent.ts";
 import { BRIEF_SYSTEM_PROMPT, buildFallbackBrief, findHardToSay, type BriefDataset } from "./brief.ts";
 import { applyWeek, buildWeek, checkInWords, exerciseWords, feelingsOf, safeTimeZone } from "./week.ts";
+import { privateClientDetails } from "../_shared/client-private-details.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -254,7 +255,7 @@ Deno.serve(async (req) => {
     const dataset: BriefDataset = {
       week,
       client: {
-        name: (relationship.settings as any)?.custom_label || profile?.nickname || 'Client',
+        name: ((await privateClientDetails(supabase, relationship)).custom_label as string) || profile?.nickname || 'Client',
         goals: [...humanList(profile?.onboarding_goals), ...humanList(profile?.support_goals)],
         copingPatterns: humanList(profile?.coping_patterns),
         profileNotes: compactText(profile?.notes, 500),

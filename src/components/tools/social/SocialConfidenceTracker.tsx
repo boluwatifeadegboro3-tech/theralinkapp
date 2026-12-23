@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
+import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
 
 type Outcome = 'done' | 'avoided' | 'partial';
 
@@ -114,7 +115,7 @@ export function SocialConfidenceTracker() {
     if (!existing) return;
     const updated = { ...existing, ...patch };
     const justResolved = !existing.outcome && !!patch.outcome;
-    await supabase
+    const { error } = await supabase
       .from('user_tool_entries')
       .update({
         entry_data: {
@@ -126,6 +127,7 @@ export function SocialConfidenceTracker() {
         ...(justResolved ? { completed_at: new Date().toISOString() } : {}),
       })
       .eq('id', id);
+    if (error) { notifyChangeFailed(); return; }
     if (patch.outcome) triggerIntelligenceUpdate();
     if (patch.reflection?.trim() && updated.outcome) {
       const text = `${updated.description} — ${outcomeLabels[updated.outcome]}: ${patch.reflection.trim()}`;
@@ -135,7 +137,8 @@ export function SocialConfidenceTracker() {
   };
 
   const deleteChallenge = async (id: string) => {
-    await supabase.from('user_tool_entries').delete().eq('id', id);
+    const { error } = await supabase.from('user_tool_entries').delete().eq('id', id);
+    if (error) { notifyChangeFailed(); return; }
     setChallenges(prev => prev.filter(c => c.id !== id));
     toast({ title: t('socialConfidence.toastRemovedTitle') });
   };

@@ -13,6 +13,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow } from '@/lib/dateFormat';
+import { loadAllClientPrivateDetails, withPrivateDetails } from '@/lib/clientPrivateDetails';
 /** Unified request-inbox model. Every stream flattens into this shape. */
 type RequestKind = 'connection' | 'session';
 type Direction = 'received' | 'sent';
@@ -85,12 +86,18 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
       .limit(50);
 
     // Session requests from connected clients
-    const { data: tcs } = await (supabase as any)
-      .from('therapist_clients')
-      .select('id, client_user_id, settings')
-      .eq('therapist_user_id', user.id)
-      .eq('status', 'active');
-    const tcRows = (tcs || []) as { id: string; client_user_id: string; settings?: { custom_label?: string | null } | null }[];
+    const [{ data: tcs }, privateDetails] = await Promise.all([
+      (supabase as any)
+        .from('therapist_clients')
+        .select('id, client_user_id, settings')
+        .eq('therapist_user_id', user.id)
+        .eq('status', 'active'),
+      loadAllClientPrivateDetails(),
+    ]);
+    const tcRows = ((tcs || []) as { id: string; client_user_id: string; settings?: unknown }[]).map((r) => ({
+      ...r,
+      settings: withPrivateDetails(r.settings, privateDetails.byConnection.get(r.id)) as { custom_label?: string | null },
+    }));
     setClientTcIds(tcRows.map(r => r.id));
     let clientSessionReqs: any[] = [];
     let slotProposals: Array<{
@@ -134,7 +141,7 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
       );
       // A name the therapist gave the client wins over everything else.
       for (const r of tcRows) {
-        const label = r.settings?.custom_label?.trim();
+        const label = r.settings.custom_label?.trim();
         if (label) userNameMap.set(r.client_user_id, label);
       }
       const userByTc = new Map(tcRows.map(r => [r.id, r.client_user_id]));

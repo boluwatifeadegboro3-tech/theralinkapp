@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
 
 export interface TherapistSuggestion {
   id: string;
@@ -54,12 +55,14 @@ export function useTherapistSuggestions(userId?: string | null) {
 
   const markDoneMutation = useMutation({
     mutationFn: async (id: string) => {
-      await supabase
+      const { error } = await supabase
         .from('therapist_assignments')
         .update({ status: 'completed', completed_at: new Date().toISOString() })
         .eq('id', id);
+      if (error) throw error;
       return id;
     },
+    onError: () => notifyChangeFailed(),
     onSuccess: (id) => {
       queryClient.setQueryData<TherapistSuggestion[]>(queryKey, (prev) =>
         (prev ?? []).filter((s) => s.id !== id)

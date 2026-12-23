@@ -28,6 +28,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { flattenItemIds, focusAreaLabel, isKnownExperienceId } from '@/lib/lifeExperiences';
 import { useMemoryFacts, type MemoryFact } from '@/hooks/useMemoryFacts';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 
 interface Reflection {
   id: string;
@@ -51,11 +53,12 @@ export default function Memory() {
   const { user, profile } = useAuth();
   const { toast } = useToast();
   const [loading, setLoading] = useState(true);
+  const { failed: loadFailed, setFailed: setLoadFailed, attempt, retry } = useLoadAttempt();
   const [reflections, setReflections] = useState<Reflection[]>([]);
   const [themes, setThemes] = useState<ThemeRow[]>([]);
   const [narrative, setNarrative] = useState<string | null>(null);
   const [captured, setCaptured] = useState<CapturedMoment[]>([]);
-  const { facts, loading: factsLoading, forget, pin, unlink, updateDetail } = useMemoryFacts();
+  const { facts, loading: factsLoading, loadFailed: factsFailed, refresh: reloadFacts, forget, pin, unlink, updateDetail } = useMemoryFacts();
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editText, setEditText] = useState('');
   const [forgetTarget, setForgetTarget] = useState<MemoryFact | null>(null);
@@ -63,8 +66,8 @@ export default function Memory() {
   const startEdit = (f: MemoryFact) => { setEditingId(f.id); setEditText(f.detail ?? f.subject ?? ''); };
   const saveEdit = async () => {
     if (!editingId || !editText.trim()) return;
-    await updateDetail(editingId, editText.trim());
-    setEditingId(null);
+    // Keep the new wording open if it did not save.
+    if (await updateDetail(editingId, editText.trim())) setEditingId(null);
   };
   const confirmForget = async () => {
     if (!forgetTarget) return;
@@ -103,13 +106,16 @@ export default function Memory() {
           .order('created_at', { ascending: false })
           .limit(30),
       ]);
+      const failed = !!(rRes.error || tRes.error || cRes.error);
+      setLoadFailed(failed);
+      if (failed) { setLoading(false); return; }
       setReflections(rRes.data || []);
       setThemes(tRes.data || []);
       setNarrative(nRes.data?.narrative || null);
       setCaptured(cRes.data || []);
       setLoading(false);
     })();
-  }, [user]);
+  }, [user, attempt, setLoadFailed]);
 
   const deleteCaptured = async (id: string) => {
     const prev = captured;
@@ -190,13 +196,15 @@ export default function Memory() {
           </section>
         )}
 
+        {(loadFailed || factsFailed) && <LoadFailed onRetry={() => { if (loadFailed) retry(); if (factsFailed) void reloadFacts(); }} />}
+
         {/* Things you captured. anchor target for CaptureFab toast */}
         <section id="captured" className="scroll-mt-20">
           <SectionTitle>{t('memoryPage.thingsCaptured')}</SectionTitle>
           {loading ? (
             <Skeleton className="h-24 w-full" />
           ) : captured.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
+            loadFailed ? null : <p className="text-sm text-muted-foreground">
               {t('memoryPage.captureEmpty')}
             </p>
           ) : (
@@ -266,7 +274,7 @@ export default function Memory() {
           {factsLoading ? (
             <Skeleton className="h-24 w-full" />
           ) : standaloneFacts.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t('memoryPage.facts.empty')}</p>
+            factsFailed ? null : <p className="text-sm text-muted-foreground">{t('memoryPage.facts.empty')}</p>
           ) : (
             <div className="space-y-2">
               {standaloneFacts.map((f) => (
@@ -351,7 +359,7 @@ export default function Memory() {
         <section>
           <SectionTitle>{t('memoryPage.recurringThemes')}</SectionTitle>
           {loading ? <Skeleton className="h-20 w-full" /> : topThemes.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t('memoryPage.themesEmpty')}</p>
+            loadFailed ? null : <p className="text-sm text-muted-foreground">{t('memoryPage.themesEmpty')}</p>
           ) : (
             <div className="flex flex-wrap gap-2">
               {topThemes.map(([theme, n]) => (
@@ -367,7 +375,7 @@ export default function Memory() {
         <section>
           <SectionTitle>{t('memoryPage.thingsWritten')}</SectionTitle>
           {loading ? <Skeleton className="h-32 w-full" /> : longReflections.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t('memoryPage.writtenEmpty')}</p>
+            loadFailed ? null : <p className="text-sm text-muted-foreground">{t('memoryPage.writtenEmpty')}</p>
           ) : (
             <div className="space-y-3">
               {longReflections.map((r) => (

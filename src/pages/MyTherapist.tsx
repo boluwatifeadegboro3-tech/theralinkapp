@@ -45,6 +45,7 @@ import { format } from '@/lib/dateFormat';
 import { PendingInvitationsCard } from '@/components/client/PendingInvitationsCard';
 import { ConnectionsCard } from '@/components/dashboard/ConnectionsCard';
 import { ConnectionsPanel } from '@/pages/Connections';
+import { LoadFailed } from '@/components/common/LoadFailed';
 interface TherapistConnection {
   connectionId: string;
   therapistUserId: string;
@@ -94,6 +95,7 @@ export default function MyTherapist() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const unreadMessageCount = useClientUnreadMessageCount(connection?.connectionId);
   /**
@@ -269,12 +271,16 @@ export default function MyTherapist() {
     try {
     // A person can be connected to more than one therapist, so fetch every
     // active link and work with the selected one (the first by default).
-    const { data: allConns } = await supabase
+    const { data: allConns, error: connsError } = await supabase
       .from('therapist_clients')
       .select('id, therapist_user_id, connected_at')
       .eq('client_user_id', user.id)
       .eq('status', 'active')
       .order('connected_at', { ascending: true });
+
+    // A failed read must not look like having no therapist.
+    if (connsError) throw connsError;
+    setLoadFailed(false);
 
     const rows = (allConns as any[]) ?? [];
     if (rows.length === 0) {
@@ -284,13 +290,14 @@ export default function MyTherapist() {
       // No active connection — but a client with an unanswered invite
       // shouldn't see the same "no therapist yet" empty state as someone
       // who's never had one.
-      const { data: pendingRows } = await supabase
+      const { data: pendingRows, error: pendingError } = await supabase
         .from('therapist_clients')
         .select('therapist_user_id')
         .eq('client_user_id', user.id)
         .eq('status', 'pending')
         .order('invited_at', { ascending: false })
         .limit(1);
+      if (pendingError) throw pendingError;
       const pendingRow = ((pendingRows as any[]) ?? [])[0];
       if (pendingRow) {
         const { data: d } = await (supabase.rpc as any)('get_connected_therapist_display', {
@@ -398,6 +405,8 @@ export default function MyTherapist() {
     setPendingRequests((pendingReqs as any[]) || []);
     } catch (err) {
       console.error('MyTherapist fetchConnection failed', err);
+      setLoadFailed(true);
+      if (quiet) return;
       toast({ title: t('myTherapist.genericError'), description: t('myTherapist.loadErrorDescription'), variant: 'destructive' });
     } finally {
       setLoading(false);
@@ -655,6 +664,18 @@ export default function MyTherapist() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <BrandLoader className="h-8 w-8" />
+      </div>
+    );
+  }
+
+  if (!connection && loadFailed) {
+    return (
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 p-6">
+        <LoadFailed onRetry={() => { void fetchConnection(); }} className="w-full max-w-md" />
+        <Button onClick={() => goBack()} variant="outline">
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          {t('actions.back')}
+        </Button>
       </div>
     );
   }

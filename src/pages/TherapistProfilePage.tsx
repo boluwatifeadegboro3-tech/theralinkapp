@@ -20,6 +20,8 @@ import { TherapistReviews } from '@/components/marketplace/TherapistReviews';
 import { formatRate } from '@/lib/currencyUtils';
 import type { DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
 import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 
 // Same palette/hash as the directory card avatar
 // so a therapist's initials circle is the same color on both surfaces.
@@ -145,6 +147,7 @@ export default function TherapistProfilePage() {
   const [cancelling, setCancelling] = useState(false);
   const [requestDialogOpen, setRequestDialogOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+  const { failed: loadFailed, setFailed: setLoadFailed, attempt, retry } = useLoadAttempt();
   const [onWaitlist, setOnWaitlist] = useState(false);
   const [waitlistBusy, setWaitlistBusy] = useState(false);
   const [messaging, setMessaging] = useState<{ allowed: boolean; reason?: string; quiet_hours?: { enabled: boolean; start_time: string; end_time: string; timezone: string } } | null>(null);
@@ -181,13 +184,13 @@ export default function TherapistProfilePage() {
     if (!id) return;
     (async () => {
       setLoading(true);
-      const { data } = await supabase.rpc('get_discoverable_therapists');
+      const { data, error: listError } = await supabase.rpc('get_discoverable_therapists');
       let match = (data as DiscoverableTherapist[] | null)?.find((t) => t.id === id) || null;
       // A therapist someone is connected to may not be listed in the public
       // directory (not taking new clients, or not listed). Their profile
       // still opens, from the public profile view.
       if (!match) {
-        const [{ data: row }, { data: display }, { data: detailsRaw }] = await Promise.all([
+        const [{ data: row, error: rowError }, { data: display, error: displayError }, { data: detailsRaw }] = await Promise.all([
           supabase.from('therapist_profiles_public')
             .select('id, nickname, therapist_bio, therapist_avatar_url, therapist_specialties, therapist_modalities, public_session_format, therapist_how_i_work, therapist_verified, free_consultation, lgbtq_affirming, therapist_fees_note, therapist_hourly_rate, therapist_currency')
             .eq('id', id)
@@ -196,6 +199,7 @@ export default function TherapistProfilePage() {
           // What the therapist filled in at sign-up, readable only by a client connected to them.
           supabase.rpc('get_connected_therapist_details', { p_therapist_user_id: id }),
         ]);
+        if (!row && !display) setLoadFailed(!!(listError || rowError || displayError));
         const details = (detailsRaw ?? {}) as Record<string, any>;
         // The public view hides therapists not taking new clients, so a
         // connected client falls back to their therapist's connected display.
@@ -234,7 +238,7 @@ export default function TherapistProfilePage() {
       setTherapist(match);
       setLoading(false);
     })();
-  }, [id]);
+  }, [id, attempt, setLoadFailed]);
 
   const refreshConnection = async () => {
     if (!user || !id) return;
@@ -337,6 +341,15 @@ export default function TherapistProfilePage() {
     return (
       <div className="min-h-dvh bg-background p-4">
         <PageLoader variant="cards" />
+      </div>
+    );
+  }
+
+  if (!therapist && loadFailed) {
+    return (
+      <div className="min-h-dvh bg-background flex flex-col items-center justify-center gap-3 p-6">
+        <LoadFailed onRetry={retry} className="w-full max-w-md" />
+        <Button variant="outline" onClick={() => navigate('/therapists')}>{tr('profilePage.backToSearch')}</Button>
       </div>
     );
   }

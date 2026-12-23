@@ -1,6 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { requireAiConsent } from "../_shared/ai-consent.ts";
+import { privateClientDetails } from "../_shared/client-private-details.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -83,7 +84,7 @@ Deno.serve(async (req) => {
 
     // Fetch recent client check-ins (last 7 days)
     const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-    const [profileRes, checkInsRes, goalsRes] = await Promise.all([
+    const [profileRes, checkInsRes, workspaceSettings] = await Promise.all([
       supabase.from('profiles').select('nickname, support_goals, coping_patterns').eq('id', clientId).single(),
       // is_shared_with_therapist must be filtered here, same as every other
       // therapist-facing check_ins read (generate-session-prep,
@@ -94,15 +95,14 @@ Deno.serve(async (req) => {
       // leak into an AI-drafted session note.
       supabase.from('check_ins').select('entry_type, moment_type, feeling_tags, reflection_text, created_at')
         .eq('user_id', clientId).eq('is_shared_with_therapist', true).gte('created_at', sevenDaysAgo).order('created_at', { ascending: false }).limit(7),
-      supabase.from('therapist_clients').select('settings').eq('id', relationship.id).single(),
+      privateClientDetails(supabase, relationship),
     ]);
 
     const profile = profileRes.data;
     const checkIns = checkInsRes.data || [];
-    const workspaceSettings = goalsRes.data?.settings as any;
-    const treatmentGoals = workspaceSettings?.goals || [];
+    const treatmentGoals = (workspaceSettings.goals as any[]) || [];
 
-    const clientName = (relationship.settings as any)?.custom_label || profile?.nickname || 'Client';
+    const clientName = (workspaceSettings.custom_label as string) || profile?.nickname || 'Client';
     
     // Therapists never see mood/stress ratings, so they are not read here.
     const reflections = checkIns.filter(c => c.reflection_text).map(c => `"${c.reflection_text}"`);

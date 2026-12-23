@@ -14,6 +14,7 @@ import { useAuth } from '@/lib/auth';
 import { useTranslation } from 'react-i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
+import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
 
 interface TriggerEntry {
   id: string;
@@ -89,7 +90,8 @@ export function TriggerTracker() {
   };
 
   const handleDelete = async (id: string) => {
-    await supabase.from('user_tool_entries').delete().eq('id', id);
+    const { error } = await supabase.from('user_tool_entries').delete().eq('id', id);
+    if (error) { notifyChangeFailed(); return; }
     setEntries((prev) => prev.filter((e) => e.id !== id));
   };
 

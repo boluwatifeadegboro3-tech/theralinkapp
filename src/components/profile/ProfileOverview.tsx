@@ -39,8 +39,9 @@ export function ProfileOverview({ userId, profile, refreshProfile, onSignOut }: 
         supabase.from('action_completions' as never).select('id', { count: 'exact', head: true }).eq('user_id', userId),
       ]);
       if (cancelled) return;
-      setCheckIns(c.count ?? 0);
-      setPractices(p.count ?? 0);
+      // A dash, not a zero, when the number could not be read.
+      setCheckIns(c.error ? null : c.count ?? 0);
+      setPractices(p.error ? null : p.count ?? 0);
     })();
     return () => { cancelled = true; };
   }, [userId]);

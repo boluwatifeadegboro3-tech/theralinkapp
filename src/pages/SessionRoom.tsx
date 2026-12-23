@@ -24,6 +24,8 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 
 function RowInner({ icon, title, detail }: { icon: ReactNode; title: string; detail: string }) {
   return (
@@ -68,6 +70,7 @@ export default function SessionRoom() {
   const [chatOpen, setChatOpen] = useState(false);
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
+  const { failed: loadFailed, setFailed: setLoadFailed, attempt, retry } = useLoadAttempt();
   const [now, setNow] = useState(() => new Date());
   const [opened, setOpened] = useState(false);
   const [callLink, setCallLink] = useState<CallLink | null>(null);
@@ -99,15 +102,18 @@ export default function SessionRoom() {
     if (!user || !sessionId) return;
     let cancelled = false;
     (async () => {
-      const { data: s } = await supabase.from('therapist_client_video_sessions')
+      const { data: s, error } = await supabase.from('therapist_client_video_sessions')
         .select('id, therapist_client_id, room_name, join_url, scheduled_for, duration_minutes, status')
         .eq('id', sessionId).maybeSingle();
       if (cancelled) return;
+      // A failed read must not say the session was cancelled.
+      if (error) { setLoadFailed(true); setLoading(false); return; }
       if (!s) { setLoading(false); return; }
       setSession(s as SessionRow);
-      const { data: tc } = await supabase.from('therapist_clients')
+      const { data: tc, error: linkError } = await supabase.from('therapist_clients')
         .select('therapist_user_id, client_user_id').eq('id', (s as SessionRow).therapist_client_id).maybeSingle();
       if (cancelled) return;
+      if (linkError) { setLoadFailed(true); setLoading(false); return; }
       if (tc) {
         setLink({ therapist: tc.therapist_user_id, client: tc.client_user_id });
         if (tc.therapist_user_id === user.id && tc.client_user_id) {
@@ -121,7 +127,7 @@ export default function SessionRoom() {
       setLoading(false);
     })();
     return () => { cancelled = true; };
-  }, [user, sessionId, t]);
+  }, [user, sessionId, t, attempt, setLoadFailed]);
 
   // A therapist's own Zoom link wins; otherwise the server hands out this
   // person's link once the join window opens, ready before they press Join
@@ -138,6 +144,14 @@ export default function SessionRoom() {
   }, [needsRoom, sessionId, linkAttempt]);
 
   if (loading) return <div className="min-h-screen flex items-center justify-center"><BrandLoader /></div>;
+
+  if (loadFailed) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-6">
+        <LoadFailed onRetry={() => { setLoading(true); retry(); }} className="w-full max-w-md" />
+      </div>
+    );
+  }
 
   const isTherapist = !!link && link.therapist === user?.id;
   const join = session ? videoJoinState(session.scheduled_for, session.duration_minutes, now, session.status) : null;

@@ -64,12 +64,14 @@ export function usePushNotifications() {
       if (subscription) {
         const subscriptionJSON = subscription.toJSON();
 
-        await supabase.from('push_subscriptions').upsert({
+        const { error } = await supabase.from('push_subscriptions').upsert({
           user_id: user.id,
           endpoint: subscription.endpoint,
           p256dh: subscriptionJSON.keys?.p256dh || '',
           auth: subscriptionJSON.keys?.auth || '',
         }, { onConflict: 'user_id,endpoint' });
+        // Not stored means no reminder will ever arrive on this device.
+        if (error) throw error;
 
         setIsSubscribed(true);
         return true;
