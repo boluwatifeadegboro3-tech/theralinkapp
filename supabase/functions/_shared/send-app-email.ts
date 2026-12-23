@@ -3,6 +3,7 @@
 // ({ data, error }) and the email_send_log history rows.
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { isAdminEmail } from './admin-only-delivery.ts'
+import { heldByQuietMode, quietModeForEmail, type PauseExempt } from './quiet-mode.ts'
 import { sendTemplateEmail } from './transactional-email-templates/send-email.ts'
 
 interface AppEmailBody {
@@ -10,6 +11,8 @@ interface AppEmailBody {
   recipientEmail: string
   idempotencyKey?: string
   templateData?: Record<string, any>
+  /** 'always': still sent while the recipient paused notifications; 'safety': sent unless they also turned off safety flags. */
+  pauseExempt?: PauseExempt
 }
 
 async function log(row: Record<string, unknown>) {
@@ -28,6 +31,10 @@ export async function invokeAppEmail(
   if (!(await isAdminEmail(recipientEmail))) {
     await log({ ...base, status: 'suppressed', error_message: 'admin_only_delivery' })
     return { data: { success: false, reason: 'admin_only' }, error: null }
+  }
+  if (heldByQuietMode(await quietModeForEmail(recipientEmail), templateName, opts.body.pauseExempt)) {
+    await log({ ...base, status: 'suppressed', error_message: 'quiet_mode' })
+    return { data: { success: false, reason: 'quiet_mode' }, error: null }
   }
   try {
     const result = await sendTemplateEmail(templateName, recipientEmail, { templateData, idempotencyKey })
