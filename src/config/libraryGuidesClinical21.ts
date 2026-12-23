@@ -700,3 +700,77 @@ This is a composite example.`,
     ],
   },
 };
+
+/** Extra depth, inserted before each rewrite's support section. */
+const MORE_3: Record<string, { heading: string; body: string }[]> = {
+  'asking-for-what-you-need': [
+    {
+      heading: 'When the answer is no',
+      body: `Sometimes, even when you ask clearly, the answer will be no. This can feel like rejection, but it is usually about the other person's limits, not your worth. A no can open a conversation: "Is there another way that could work?" Over time, relationships where both people can ask and say no freely tend to feel safer and closer.`,
+    },
+  ],
+  'friendship-drift': [
+    {
+      heading: 'Friendships through life stages',
+      body: `Friendships often shift at predictable points: leaving school or university, starting work, moving in with a partner, becoming a parent, or retiring. People at different stages may have less in common for a while. Many friendships survive these gaps and grow close again later, especially if both people keep a little contact going.`,
+    },
+  ],
+  'trust-after-being-let-down': [
+    {
+      heading: 'Deciding whether to rebuild',
+      body: `Not every relationship can or should be rebuilt after trust is broken. It may help to ask: Has the person taken genuine responsibility? Have they changed their behaviour, not just promised to? Do I feel safe with them? Do I want this relationship in my life? There is no right answer, and you are allowed to take your time deciding.`,
+    },
+  ],
+  'family-tension': [
+    {
+      heading: 'Old roles and adult relationships',
+      body: `Families often fall back into old patterns, with adult children treated as if they were still young, or siblings slipping into childhood rivalries. Noticing these roles can help you choose how to respond. You might calmly behave as the adult you are now, even when others expect the old version of you. Over time, this can shift how the family relates to you.`,
+    },
+    {
+      heading: 'Holidays and gatherings',
+      body: `Family gatherings often bring tension to the surface, because of expectations, alcohol, tiredness and close quarters. Keeping visits shorter, having your own transport or somewhere to stay, planning activities, and having a trusted person to text can all help you get through them more calmly.`,
+    },
+  ],
+  'feeling-disconnected': [
+    {
+      heading: 'Disconnection after big life changes',
+      body: `New babies, illness, job changes, moving home or bereavement can all strain closeness. During these times, couples and families often go into survival mode. It can help to name what is happening: "We have been so busy coping that we have lost each other a bit." Naming it together is often the first step back towards each other.`,
+    },
+  ],
+  'conflict-without-damage': [
+    {
+      heading: 'Perpetual problems',
+      body: `Gottman's research found that around two-thirds of couple conflicts are "perpetual": ongoing differences that never fully go away, such as different needs for tidiness, socialising or money. Happy couples do not solve these problems; they learn to talk about them with humour, understanding and compromise, so the differences do not become damaging.`,
+    },
+  ],
+  'needs-in-relationships': [
+    {
+      heading: 'Needs change over time',
+      body: `What you need from a relationship can change with life stages, health, stress and experience. A need for independence early on might become a need for more support later, or the other way round. Checking in with each other from time to time, "What do you need from me at the moment?", helps relationships adapt.`,
+    },
+  ],
+  'attachment-relationships': [
+    {
+      heading: 'Attachment beyond romance',
+      body: `Attachment patterns show up in friendships, with family, at work and even in therapy. Someone with an anxious style might worry a friend is upset with them after a short reply; someone with an avoidant style might pull back when a friendship becomes close. Understanding your patterns can help in all your relationships.`,
+    },
+  ],
+  'healthy-vs-unhealthy-relationships': [
+    {
+      heading: 'Abuse can happen to anyone',
+      body: `Unhealthy and abusive relationships happen across all ages, genders, sexualities, cultures and incomes. Men can be abused by women or men; abuse happens in same-sex relationships; older people can be abused by partners or family members. If something feels wrong, your experience matters, whoever you are.`,
+    },
+  ],
+  'breakup-or-divorce': [
+    {
+      heading: 'Practical steps',
+      body: `Separating often involves many practical decisions. It can help to make a list of what needs to happen and when, such as housing, finances, children's arrangements and legal steps, and take them one at a time. Getting independent legal and financial advice early can prevent problems later. Mediation can help many couples reach agreements without going to court.`,
+    },
+  ],
+};
+
+for (const [id, extra] of Object.entries(MORE_3)) {
+  const rewrite = REMAINING_REWRITES_3[id];
+  const at = rewrite.sections.findIndex((s) => s.heading === 'When to look for more support');
+  rewrite.sections.splice(at < 0 ? rewrite.sections.length : at, 0, ...extra);
+}

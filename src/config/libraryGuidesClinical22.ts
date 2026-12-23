@@ -589,3 +589,87 @@ This is a composite example.`,
     ],
   },
 };
+
+/** Extra depth, inserted before each rewrite's support section. */
+const MORE_4: Record<string, { heading: string; body: string }[]> = {
+  'grief-process': [
+    {
+      heading: 'Grief in different cultures',
+      body: `Cultures and faiths grieve in many different ways, with different rituals, mourning periods and beliefs about death. Some communities grieve openly and together; others more privately. There is no single right way. If you are grieving away from your culture or community, finding ways to include familiar rituals can bring comfort.`,
+    },
+  ],
+  'grief-has-no-timeline': [
+    {
+      heading: 'Grief and work',
+      body: `Many people return to work soon after a loss, while still grieving deeply. Concentration, energy and patience may be lower for a while. It can help to talk to your manager about what you need, such as flexible hours, a phased return, or time off for anniversaries. Employee assistance programmes often offer bereavement counselling.`,
+    },
+  ],
+  'anniversaries-and-hard-days': [
+    {
+      heading: 'When others forget',
+      body: `As time passes, others may forget important dates, which can feel painful and lonely. It is okay to remind people: "It is Mum's anniversary on Thursday, and I would love it if you checked in." Most people want to support you but may not know the date or what to do.`,
+    },
+  ],
+  'grief-for-living-losses': [
+    {
+      heading: 'Grief for who you used to be',
+      body: `Illness, disability, ageing, trauma or big life changes can leave people grieving their former selves: the person they were, the body they had, or the abilities they lost. This grief is real and valid. Over time, many people find ways to build a new sense of identity that includes, but is not defined by, the loss.`,
+    },
+  ],
+  'window-of-tolerance': [
+    {
+      heading: 'Using the window with others',
+      body: `The window of tolerance can also help in relationships. When a partner, child or friend is outside their window, reasoning rarely works. Helping them feel safe and calm first, with a gentle voice, presence, or a pause, makes conversation possible later. Noticing when you are outside your own window, and taking a break before continuing a hard conversation, can prevent arguments escalating.`,
+    },
+    {
+      heading: 'Children and the window',
+      body: `Children have narrower windows than adults and rely on caring adults to help them regulate. Tantrums and shutdowns are often signs that a child has left their window. Staying calm, offering comfort and naming feelings helps children come back, and over time learn to regulate themselves.`,
+    },
+  ],
+  'triggers-and-flashbacks': [
+    {
+      heading: 'Nightmares',
+      body: `Many people who have experienced trauma have nightmares. Grounding after waking, keeping a light on, and having a comforting routine can help. A technique called imagery rehearsal therapy, where you rewrite the nightmare and rehearse the new version while awake, has good evidence for reducing trauma nightmares. Your GP or therapist can help.`,
+    },
+    {
+      heading: 'Helping someone during a flashback',
+      body: `If someone you care about is having a flashback, stay calm, speak gently, and remind them where they are and that they are safe. Ask before touching them. Encourage slow breathing and grounding. Afterwards, let them rest and ask what would help.`,
+    },
+  ],
+  'healing-after-trauma': [
+    {
+      heading: 'Healing and relationships',
+      body: `Trauma, especially trauma caused by other people, can make relationships feel unsafe. Healing often happens through relationships: with a therapist, friends, partners or communities who are consistent and kind. Learning that people can be trusted, gradually and with good boundaries, is a powerful part of recovery.`,
+    },
+    {
+      heading: 'Setbacks are part of healing',
+      body: `Healing does not always move forward smoothly. Stress, anniversaries, new losses or reminders can bring symptoms back for a while. This does not mean you have failed or that healing was not real. Using the skills you have learned and reaching out for support during setbacks can help you recover more quickly.`,
+    },
+  ],
+  'understanding-trauma-responses': [
+    {
+      heading: 'Trauma responses in everyday life',
+      body: `Trauma responses can show up in everyday situations: snapping at a partner when criticised (fight), leaving social events early (flight), going blank in a meeting (freeze), or agreeing to things you do not want to do (fawn). Noticing these patterns, without judgement, helps you understand yourself and choose different responses over time.`,
+    },
+    {
+      heading: 'Calming the nervous system',
+      body: `Practices that help the body feel safe can reduce how often trauma responses switch on. These include slow breathing, gentle movement like walking or yoga, time in nature, safe social connection, and regular routines. Over time, the nervous system can learn that it does not need to stay on high alert.`,
+    },
+  ],
+  'trauma-informed-support': [
+    {
+      heading: 'Trauma-informed services',
+      body: `Many healthcare, education, social care and justice services now aim to be trauma-informed. This might include giving you choices about appointments, explaining procedures clearly, asking permission before touch, and avoiding re-traumatising practices. If a service does not feel safe, you can ask for adjustments, such as a different practitioner or bringing a support person.`,
+    },
+    {
+      heading: 'Culture and identity',
+      body: `Trauma-informed support recognises that experiences of racism, discrimination, displacement and historical injustice can be traumatic, and that culture shapes how people experience and heal from trauma. Finding a therapist who understands your background, or who is open to learning, can make a big difference.`,
+    },
+  ],
+};
+
+for (const [id, extra] of Object.entries(MORE_4)) {
+  const rewrite = REMAINING_REWRITES_4[id];
+  const at = rewrite.sections.findIndex((s) => s.heading === 'When to look for more support');
+  rewrite.sections.splice(at < 0 ? rewrite.sections.length : at, 0, ...extra);
+}
