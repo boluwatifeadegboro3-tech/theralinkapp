@@ -263,3 +263,18 @@ BEGIN
   ORDER BY ca.created_at DESC;
 END;
 $$;
+
+-- Lets a therapist tell "has not been through the question yet" from an empty
+-- week. It never says that someone chose to keep things private: that stays
+-- between the person and the app. False for anyone who is not their therapist.
+CREATE OR REPLACE FUNCTION public.client_sharing_choice_pending(p_client_id uuid)
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM therapist_clients tc
+    WHERE tc.therapist_user_id = auth.uid() AND tc.client_user_id = p_client_id AND tc.status = 'active'
+  ) AND NOT EXISTS (
+    SELECT 1 FROM client_privacy_settings s WHERE s.user_id = p_client_id AND s.sharing_decided_at IS NOT NULL
+  );
+$$;
+REVOKE ALL ON FUNCTION public.client_sharing_choice_pending(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.client_sharing_choice_pending(uuid) TO authenticated;

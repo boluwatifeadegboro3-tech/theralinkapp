@@ -1,6 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { axe } from 'jest-axe';
 import { render, screen } from '@/test/test-utils';
+import { vi } from 'vitest';
+const pending = vi.hoisted(() => ({ on: false }));
+vi.mock('@/hooks/useSharingPending', () => ({ useSharingPending: () => pending.on }));
 import { SessionBriefView } from '../SessionBriefView';
 
 const brief = {
@@ -27,6 +30,15 @@ const brief = {
 };
 
 describe('SessionBriefView', () => {
+  it("says when the client hasn't chosen what to share, and keeps the therapist's own notes and safety flags", () => {
+    pending.on = true;
+    render(<SessionBriefView brief={brief} clientId="u1" />);
+    expect(screen.getByText("This client hasn't chosen what to share yet")).toBeInTheDocument();
+    expect(screen.getByText('Mon 17 Feb: agreed to tell her sister')).toBeInTheDocument();
+    expect(screen.getByText(/Open flag/)).toBeInTheDocument();
+    pending.on = false;
+  });
+
   it('shows every section with folds open and has no axe violations', async () => {
     const { container } = render(<SessionBriefView brief={brief} />);
     // Earlier notes and the plan are open from the start, so nothing is hidden before a session.

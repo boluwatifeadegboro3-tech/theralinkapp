@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { ChevronDown, Eye, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { useSharingPending } from '@/hooks/useSharingPending';
 import type { BriefDay, SessionBrief, SourcedLine } from '@/lib/sessionBrief';
 
 const eyebrow = 'mb-3 font-sans text-[11.5px] font-bold uppercase tracking-[0.14em] text-sage';
@@ -70,10 +71,17 @@ function Day({ d }: { d: BriefDay }) {
 }
 
 /** The pre-session brief: how their week went, what they are going through, what they may not bring up, and what to focus on. */
-export function SessionBriefView({ brief }: { brief: SessionBrief }) {
+export function SessionBriefView({ brief, clientId }: { brief: SessionBrief; /** Explains an empty brief when the client has not chosen what to share. */ clientId?: string | null }) {
   const { t } = useTranslation('therapist');
+  const sharingPending = useSharingPending(clientId);
+  const pendingNote = sharingPending && (
+    <div role="note" className="space-y-1 rounded-[18px] border border-card-border bg-card px-5 py-4">
+      <p className="text-[14.5px] font-semibold text-foreground">{t('sharingPending.title', "This client hasn't chosen what to share yet")}</p>
+      <p className="text-[14px] leading-relaxed text-muted-foreground">{t('sharingPending.briefBody', 'This brief can only use your own notes until they answer the question in the app. Sharing is their choice, so it may help to talk about it together.')}</p>
+    </div>
+  );
   const hasEvidence = !!brief.week || brief.days.length > 0 || !!brief.focus || [brief.safety, brief.quotes, brief.triggers, brief.patterns, brief.goingOn, brief.helping, brief.progress, brief.mayNotSay, brief.bring, brief.earlier, brief.plan].some((items) => items.length > 0);
-  if (!hasEvidence) return (
+  if (!hasEvidence) return pendingNote || (
     <section className={`${card} space-y-4`} aria-label="No shared updates yet">
       <h4 className="font-display text-xl text-foreground">No shared updates to prepare from yet</h4>
       <p className="text-sm leading-relaxed text-muted-foreground">There are no shared words, session topics or earlier notes in this brief. That does not tell us how your client is feeling, or whether there are safety concerns.</p>
@@ -82,6 +90,7 @@ export function SessionBriefView({ brief }: { brief: SessionBrief }) {
   );
   return (
     <div className="space-y-6">
+      {pendingNote}
       {brief.recordOnly && <p role="note" className="text-sm leading-relaxed text-muted-foreground">From saved records, without AI synthesis. The dated words and earlier notes below are still available for your review.</p>}
       {brief.safety.length > 0 ? (
         <div role="note" className="flex items-start gap-3 rounded-[18px] bg-destructive/10 px-5 py-4 text-[14px] text-destructive">

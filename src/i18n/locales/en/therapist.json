@@ -3288,6 +3288,11 @@
     "done": "Done",
     "notNow": "Not now"
   },
+  "sharingPending": {
+    "title": "This client hasn't chosen what to share yet",
+    "body": "Theralink asks them when they open the app, and nothing appears here until they answer. Sharing is their choice, so it may help to talk about it together.",
+    "briefBody": "This brief can only use your own notes until they answer the question in the app. Sharing is their choice, so it may help to talk about it together."
+  },
   "sessionBrief": {
     "overview": "Quick overview",
     "theirWeekDays": "Their week, day by day",
