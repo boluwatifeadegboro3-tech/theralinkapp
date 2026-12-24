@@ -86,7 +86,6 @@ function fourPointOptions(t: TFunction) {
   ];
 }
 
-
 // DASS-21 uses a 0–3 frequency scale
 function dass21Options(t: TFunction) {
   return [
