@@ -10,6 +10,10 @@
 
 import type { TFunction } from 'i18next';
 import { getSavedMomentDestination } from '@/lib/momentPractice';
+import { TOOL_SECTION } from '@/config/readExercises';
+
+/** Saved names that differ from the exercise's Toolkit id. */
+const TOOL_ID_ALIAS: Record<string, string> = { leaves_on_stream: 'leaves-stream', reach_out_draft: 'reach-out' };
 
 export type ToolCategory =
   | 'moments' | 'home' | 'toolkit'
@@ -182,14 +186,23 @@ export function toolRouteInfo(t: TFunction, toolType: string | null | undefined)
   if (!entry) {
     const moment = getSavedMomentDestination(key);
     if (moment) return { label: t(`moments:labels.${moment.id}`, { defaultValue: titleise(moment.id) }), route: moment.route, section: sectionLabel(t, 'moments'), isTool: true };
+    // A Toolkit exercise saved under its own name: show its translated title.
+    const toolId = TOOL_ID_ALIAS[key] ?? key.replace(/_/g, '-');
+    const section = TOOL_SECTION[toolId];
     return {
-      label: key ? titleise(key) : t('dashboard:savedWork.items.exercise'),
+      label: !key ? t('dashboard:savedWork.items.exercise') : section ? t(`tools:allToolsHub.sections.${section}.tools.${toolId}.title`, { defaultValue: titleise(key) }) : titleise(key),
       route: key ? `/tools?tool=${key.replace(/_/g, '-')}` : '/tools',
       section: sectionLabel(t, 'patterns'),
       isTool: true,
     };
   }
-  const label = entry.toolsKey ? t(`tools:${entry.toolsKey}.title`) : t(`dashboard:savedWork.items.${entry.itemKey}`);
+  // Plain "Exercise" entries show the exercise's own translated name.
+  const toolId = entry.itemKey === 'exercise' ? /[?&]tool=([a-z0-9-]+)/.exec(entry.route)?.[1] : undefined;
+  const label = entry.toolsKey
+    ? t(`tools:${entry.toolsKey}.title`)
+    : toolId && TOOL_SECTION[toolId]
+      ? t(`tools:allToolsHub.sections.${TOOL_SECTION[toolId]}.tools.${toolId}.title`, { defaultValue: titleise(toolId) })
+      : t(`dashboard:savedWork.items.${entry.itemKey}`);
   return { label, route: entry.route, section: sectionLabel(t, entry.category), isTool: entry.isTool };
 }
 
