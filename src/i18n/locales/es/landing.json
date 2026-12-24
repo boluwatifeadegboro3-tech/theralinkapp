@@ -225,10 +225,7 @@
       "question": "¿Theralink cumple con el RGPD y la DPA del Reino Unido?",
       "answer": "Los datos de los clientes están protegidos con encriptación en tránsito y en reposo, y controles de acceso limitan quién puede verlos. Lee nuestra <privacy>política de privacidad</privacy> completa para conocer los detalles de ubicación y retención de datos."
     },
-    "q2": {
-      "question": "¿Theralink está alineado con HIPAA?",
-      "answer": "Theralink está diseñado con estándares alineados a HIPAA (encriptación, controles de acceso, registro de auditoría). Actualmente no firmamos Acuerdos de Asociado Comercial, así que las entidades cubiertas en EE. UU. deberían revisar sus propias necesidades de cumplimiento antes de un uso clínico."
-    },
+    "q2": {},
     "q3": {
       "question": "¿Cómo invito a mis clientes?",
       "answer": "Desde tu consola de terapeuta envías una invitación personal por correo. Tu cliente se registra en menos de un minuto y se une a tu lista de casos. completamente gratis para ellos."

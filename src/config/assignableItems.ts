@@ -26,7 +26,6 @@ export const ASSIGNABLE_MOMENTS = [
 export const ASSIGNABLE_ASSESSMENTS = [
   { id: 'phq9', label: 'PHQ-9 (low mood)' },
   { id: 'gad7', label: 'GAD-7 (anxiety)' },
-  { id: 'who5', label: 'WHO-5 (wellbeing)' },
   { id: 'dass21', label: 'DASS-21 (depression, anxiety, stress)' },
 ] as const;
 

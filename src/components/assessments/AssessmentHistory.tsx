@@ -29,6 +29,8 @@ export function AssessmentHistory({ assessments, onSelectAssessment }: Assessmen
 
   const filteredAssessments = assessments.filter(a => a.assessment_type === selectedType);
   const isInverted = selectedType === 'who5';
+  // No longer offered, so its tab shows only for someone who has past results.
+  const hasWho5 = assessments.some((a) => a.assessment_type === 'who5');
 
   const getIcon = (type: AssessmentType) => {
     if (type === 'phq9') return Heart;
@@ -52,7 +54,7 @@ export function AssessmentHistory({ assessments, onSelectAssessment }: Assessmen
   return (
     <div className="space-y-6">
       <Tabs value={selectedType} onValueChange={(v) => setSelectedType(v as AssessmentType)}>
-        <TabsList className="grid w-full grid-cols-3">
+        <TabsList className={`grid w-full ${hasWho5 ? 'grid-cols-4' : 'grid-cols-3'}`}>
           <TabsTrigger value="phq9" className="flex items-center gap-2">
             <Heart className="h-4 w-4" />
             <span className="hidden sm:inline">PHQ-9</span>
@@ -61,10 +63,16 @@ export function AssessmentHistory({ assessments, onSelectAssessment }: Assessmen
             <Brain className="h-4 w-4" />
             <span className="hidden sm:inline">GAD-7</span>
           </TabsTrigger>
-          <TabsTrigger value="who5" className="flex items-center gap-2">
-            <Smile className="h-4 w-4" />
-            <span className="hidden sm:inline">WHO-5</span>
+          <TabsTrigger value="dass21" className="flex items-center gap-2">
+            <Brain className="h-4 w-4" />
+            <span className="hidden sm:inline">DASS-21</span>
           </TabsTrigger>
+          {hasWho5 && (
+            <TabsTrigger value="who5" className="flex items-center gap-2">
+              <Smile className="h-4 w-4" />
+              <span className="hidden sm:inline">WHO-5</span>
+            </TabsTrigger>
+          )}
         </TabsList>
 
         <TabsContent value={selectedType} className="mt-6 space-y-6">

@@ -1189,7 +1189,8 @@
     "makeMoment": "Criar meus passos",
     "thinking": "Procurando a melhor opção…",
     "notQuite": "Não é bem isso? Crie seu próprio Momento",
-    "footnote": "A busca é pelo sentido, não pelas palavras exatas. Nada do que você digita é salvo."
+    "footnote": "A busca é pelo sentido, não pelas palavras exatas. Nada do que você digita é salvo.",
+    "footnotePlain": "Nada do que você digita é salvo."
   },
   "selfHarmHelpNote": {
     "link": "Obter ajuda agora",

@@ -10,7 +10,7 @@ import { useToast } from '@/hooks/use-toast';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { 
-  OrgDashboard, OrgMemberList, OrgInviteManager, OrgAnalytics,
+  OrgDashboard, OrgMemberList, OrgInviteManager,
   OrgSettingsTab, OrgBillingTab, OrgDepartmentsTab 
 } from '@/components/enterprise';
 import { useEnterprise } from '@/hooks/useEnterprise';

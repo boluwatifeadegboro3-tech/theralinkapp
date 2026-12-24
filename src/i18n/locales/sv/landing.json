@@ -157,10 +157,7 @@
       "question": "Är Theralink förenligt med GDPR och UK-DPA?",
       "answer": "Klientdata skyddas med kryptering under överföring och vid lagring, och åtkomstkontroller begränsar vem som kan se den. Läs vår fullständiga <privacy>integritetspolicy</privacy> för information om datalagring och lagringstid."
     },
-    "q2": {
-      "question": "Är Theralink HIPAA-anpassat?",
-      "answer": "Theralink är utformat enligt HIPAA-anpassade standarder (kryptering, åtkomstkontroller, loggning). Vi tecknar för närvarande inte Business Associate Agreements, så amerikanska omfattade enheter bör granska sina egna efterlevnadsbehov innan klinisk användning."
-    },
+    "q2": {},
     "q3": {
       "question": "Hur bjuder jag in mina klienter?",
       "answer": "Från din terapeutkonsol skickar du en personlig e-postinbjudan. Din klient registrerar sig på under en minut och läggs till i din klientlista. helt kostnadsfritt för dem."
@@ -383,7 +380,7 @@
     "items": {
       "evidenceInformed": {
         "title": "Evidensinformerat genom design",
-        "body": "Verktygen bygger på KBT, ACT, DBT och mindfulness, tillsammans med validerade mått som PHQ-9, GAD-7 och WHO-5.",
+        "body": "Verktygen bygger på KBT, ACT, DBT och mindfulness, tillsammans med validerade mått som PHQ-9, GAD-7 och DASS-21.",
         "cta": "Läs den kliniska evidensen"
       },
       "aiAssists": {

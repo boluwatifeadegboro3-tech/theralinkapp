@@ -1189,7 +1189,8 @@
     "makeMoment": "Lav mine skridt",
     "thinking": "Finder det bedste match…",
     "notQuite": "Ikke helt det? Lav dit eget Øjeblik",
-    "footnote": "Matchet efter betydning, ikke præcise ord. Intet af det, du skriver, bliver gemt."
+    "footnote": "Matchet efter betydning, ikke præcise ord. Intet af det, du skriver, bliver gemt.",
+    "footnotePlain": "Intet af det, du skriver, bliver gemt."
   },
   "selfHarmHelpNote": {
     "link": "Få hjælp nu",

@@ -202,7 +202,9 @@ export default function Search() {
                   {t('smartSearch.notQuite', 'Not quite it? Make your own Moment')}<ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               )}
-              <p className="mt-6 text-center text-[12px] text-muted-foreground">{t('smartSearch.footnote', 'Matched by meaning, not exact words. Nothing you type is saved.')}</p>
+              <p className="mt-6 text-center text-[12px] text-muted-foreground">{ai?.q === submitted && ai.results
+                ? t('smartSearch.footnote', 'Matched by meaning, not exact words. Nothing you type is saved.')
+                : t('smartSearch.footnotePlain', 'Nothing you type is saved.')}</p>
             </div>
           )}
         </main>

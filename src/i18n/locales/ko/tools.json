@@ -2311,8 +2311,7 @@
   },
   "toolkitPage": {
     "meta": {
-      "title": "나의 도구함 | Theralink",
-      "description": "힘든 순간을 위한 근거 기반 실습과 반복해서 연습할 수 있는 기술입니다."
+      "title": "나의 도구함 | Theralink"
     },
     "backAriaLabel": "뒤로",
     "heading": "도구함",

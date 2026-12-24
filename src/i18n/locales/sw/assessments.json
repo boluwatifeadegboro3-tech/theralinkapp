@@ -76,7 +76,6 @@
     "scoreLabel": "Alama: {{score}}/{{max}}"
   },
   "questionnaire": {
-    "introWho5": "Katika wiki 2 zilizopita, ni kiasi gani cha muda...",
     "introDass21": "Katika wiki iliyopita, tafadhali kadiria kiasi kila kauli ilivyokuhusu:",
     "introDefault": "Katika wiki 2 zilizopita, ni mara ngapi umesumbuliwa na:",
     "importantQuestion": "Swali Muhimu",
@@ -186,13 +185,6 @@
       "6": "Kuwa na hasira au kuudhika kwa urahisi",
       "7": "Kujihisi na hofu kana kwamba jambo baya linaweza kutokea"
     },
-    "who5": {
-      "1": "Nimejihisi mchangamfu na katika hali nzuri",
-      "2": "Nimejihisi mtulivu na mstarehe",
-      "3": "Nimejihisi mwenye bidii na nguvu",
-      "4": "Nilipata usingizi na kuamka nikiwa nimepumzika na kwa upya",
-      "5": "Maisha yangu ya kila siku yamekuwa na mambo yanayonipendeza"
-    },
     "dass21": {
       "1": "Nilikuta ni vigumu kutuliza",
       "2": "Nilitambua ukavu wa kinywa changu",
@@ -218,14 +210,6 @@
     }
   },
   "clinicalOptions": {
-    "who5": {
-      "atNoTime": "Hakuna wakati",
-      "someOfTime": "Baadhi ya wakati",
-      "lessThanHalf": "Chini ya nusu ya wakati",
-      "moreThanHalf": "Zaidi ya nusu ya wakati",
-      "mostOfTime": "Wakati mwingi",
-      "allOfTime": "Wakati wote"
-    },
     "dass21": {
       "didNotApply": "Haikunihusu kabisa",
       "someDegree": "Ilinihusu kwa kiasi fulani, au baadhi ya wakati",

@@ -1189,7 +1189,8 @@
     "makeMoment": "Lag mine steg",
     "thinking": "Finner det som passer best…",
     "notQuite": "Ikke helt det? Lag ditt eget Øyeblikk",
-    "footnote": "Matchet etter mening, ikke nøyaktige ord. Ingenting du skriver blir lagret."
+    "footnote": "Matchet etter mening, ikke nøyaktige ord. Ingenting du skriver blir lagret.",
+    "footnotePlain": "Ingenting du skriver blir lagret."
   },
   "selfHarmHelpNote": {
     "link": "Få hjelp nå",

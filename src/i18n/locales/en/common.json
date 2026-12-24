@@ -1161,6 +1161,7 @@
     "makeMoment": "Make my steps",
     "thinking": "Finding the best fit…",
     "notQuite": "Not quite it? Make your own Moment",
-    "footnote": "Matched by meaning, not exact words. Nothing you type is saved."
+    "footnote": "Matched by meaning, not exact words. Nothing you type is saved.",
+    "footnotePlain": "Nothing you type is saved."
   }
 }

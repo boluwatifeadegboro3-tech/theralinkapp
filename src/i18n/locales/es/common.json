@@ -1189,7 +1189,8 @@
     "makeMoment": "Crear mis pasos",
     "thinking": "Buscando lo que mejor encaja…",
     "notQuite": "¿No es esto? Crea tu propio Momento",
-    "footnote": "Se busca por significado, no por palabras exactas. Nada de lo que escribes se guarda."
+    "footnote": "Se busca por significado, no por palabras exactas. Nada de lo que escribes se guarda.",
+    "footnotePlain": "Nada de lo que escribes se guarda."
   },
   "selfHarmHelpNote": {
     "link": "Obtener ayuda ahora",

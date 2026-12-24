@@ -76,7 +76,6 @@
     "scoreLabel": "Pontuação: {{score}}/{{max}}"
   },
   "questionnaire": {
-    "introWho5": "Nas últimas 2 semanas, durante quanto tempo...",
     "introDass21": "Na última semana, avalie o quanto cada afirmação se aplicou a si:",
     "introDefault": "Nas últimas 2 semanas, com que frequência foi incomodado(a) por:",
     "importantQuestion": "Pergunta Importante",
@@ -186,13 +185,6 @@
       "6": "Ficar facilmente irritado(a) ou impaciente",
       "7": "Sentir medo como se algo terrível pudesse acontecer"
     },
-    "who5": {
-      "1": "Tenho me sentido alegre e de bom humor",
-      "2": "Tenho me sentido calmo(a) e relaxado(a)",
-      "3": "Tenho me sentido ativo(a) e cheio(a) de energia",
-      "4": "Acordei me sentindo revigorado(a) e descansado(a)",
-      "5": "Meu dia a dia tem sido repleto de coisas que me interessam"
-    },
     "dass21": {
       "1": "Achei difícil relaxar",
       "2": "Notei que minha boca estava seca",
@@ -218,14 +210,6 @@
     }
   },
   "clinicalOptions": {
-    "who5": {
-      "atNoTime": "Nenhuma vez",
-      "someOfTime": "Parte do tempo",
-      "lessThanHalf": "Menos da metade do tempo",
-      "moreThanHalf": "Mais da metade do tempo",
-      "mostOfTime": "A maior parte do tempo",
-      "allOfTime": "O tempo todo"
-    },
     "dass21": {
       "didNotApply": "Não se aplicou a mim de forma alguma",
       "someDegree": "Aplicou-se a mim em algum grau, ou em algumas ocasiões",

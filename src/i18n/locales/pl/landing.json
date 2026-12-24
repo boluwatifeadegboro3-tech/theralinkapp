@@ -131,10 +131,7 @@
       "question": "Czy Theralink jest zgodny z RODO i brytyjską ustawą o ochronie danych?",
       "answer": "Dane klientów są chronione szyfrowaniem podczas przesyłania i przechowywania, a kontrola dostępu ogranicza, kto może je zobaczyć. Przeczytaj naszą pełną <privacy>politykę prywatności</privacy>, by poznać szczegóły dotyczące lokalizacji i przechowywania danych."
     },
-    "q2": {
-      "question": "Czy Theralink jest zgodny ze standardami HIPAA?",
-      "answer": "Theralink jest projektowany zgodnie ze standardami HIPAA (szyfrowanie, kontrola dostępu, rejestrowanie zdarzeń). Obecnie nie podpisujemy umów Business Associate Agreement, więc amerykańskie podmioty objęte HIPAA powinny przeanalizować własne wymagania dotyczące zgodności przed użyciem klinicznym."
-    },
+    "q2": {},
     "q3": {
       "question": "Jak zapraszam swoich klientów?",
       "answer": "Ze swojej konsoli terapeuty wysyłasz osobiste zaproszenie e-mailem. Twój klient rejestruje się w mniej niż minutę i dołącza do Twojej listy klientów. całkowicie za darmo dla niego."
@@ -364,7 +361,7 @@
     "items": {
       "evidenceInformed": {
         "title": "Oparte na dowodach naukowych od podstaw",
-        "body": "Narzędzia czerpią z CBT, ACT, DBT i praktyki uważności, a także zwalidowanych miar, takich jak PHQ-9, GAD-7 i WHO-5.",
+        "body": "Narzędzia czerpią z CBT, ACT, DBT i praktyki uważności, a także zwalidowanych miar, takich jak PHQ-9, GAD-7 i DASS-21.",
         "cta": "Przeczytaj o dowodach klinicznych"
       },
       "aiAssists": {

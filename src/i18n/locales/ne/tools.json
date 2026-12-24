@@ -2398,8 +2398,7 @@
   },
   "toolkitPage": {
     "meta": {
-      "title": "तपाईंको टुलकिट | Theralink",
-      "description": "कठिन क्षणहरूका लागि प्रमाणमा आधारित अभ्यासहरू र फेरि अभ्यास गर्न सकिने सीपहरू।"
+      "title": "तपाईंको टुलकिट | Theralink"
     },
     "backAriaLabel": "पछाडि",
     "heading": "टुलकिट",

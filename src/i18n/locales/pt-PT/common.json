@@ -1189,7 +1189,8 @@
     "makeMoment": "Criar os meus passos",
     "thinking": "A procurar a melhor opção…",
     "notQuite": "Não é bem isto? Crie o seu próprio Momento",
-    "footnote": "Correspondência por significado, não por palavras exatas. Nada do que escreve é guardado."
+    "footnote": "Correspondência por significado, não por palavras exatas. Nada do que escreve é guardado.",
+    "footnotePlain": "Nada do que escreve é guardado."
   },
   "selfHarmHelpNote": {
     "link": "Obter ajuda agora",

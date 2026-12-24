@@ -11,6 +11,10 @@ export type AssessmentType = 'phq9' | 'gad7' | 'who5' | 'dass21';
  * licensed for digital use, and the CORE-10 wording did not match the published questionnaire.
  * Results saved before then stay in the database but are not shown or scored. */
 export const ASSESSMENT_TYPES: AssessmentType[] = ['phq9', 'gad7', 'who5', 'dass21'];
+/** What someone can take now. The WHO-5 is licensed for non-commercial use only (CC BY-NC-SA 3.0 IGO),
+ * so its questions are gone; results people already have stay in their history.
+ * It may return only with written permission from the WHO. */
+export const OFFERED_ASSESSMENT_TYPES: AssessmentType[] = ['phq9', 'gad7', 'dass21'];
 export type SeverityLevel = 'minimal' | 'mild' | 'moderate' | 'moderately_severe' | 'severe';
 
 export interface ClinicalAssessment {
@@ -44,11 +48,6 @@ export const PHQ9_QUESTIONS: AssessmentQuestion[] = [
 // GAD-7 Questions (Generalized Anxiety Disorder-7)
 export const GAD7_QUESTIONS: AssessmentQuestion[] = [
   { id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 }, { id: 6 }, { id: 7 },
-];
-
-// WHO-5 Questions (WHO Wellbeing Index)
-export const WHO5_QUESTIONS: AssessmentQuestion[] = [
-  { id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 },
 ];
 
 // DASS-21 Questions (Depression Anxiety Stress Scales — 21 items)
@@ -87,17 +86,6 @@ function fourPointOptions(t: TFunction) {
   ];
 }
 
-// WHO-5 uses a 0–5 scale
-function who5Options(t: TFunction) {
-  return [
-    { value: 0, label: t('assessments:clinicalOptions.who5.atNoTime') },
-    { value: 1, label: t('assessments:clinicalOptions.who5.someOfTime') },
-    { value: 2, label: t('assessments:clinicalOptions.who5.lessThanHalf') },
-    { value: 3, label: t('assessments:clinicalOptions.who5.moreThanHalf') },
-    { value: 4, label: t('assessments:clinicalOptions.who5.mostOfTime') },
-    { value: 5, label: t('assessments:clinicalOptions.who5.allOfTime') },
-  ];
-}
 
 // DASS-21 uses a 0–3 frequency scale
 function dass21Options(t: TFunction) {
@@ -294,10 +282,10 @@ export function getAssessmentInfo(t: TFunction, type: AssessmentType) {
       name: info('name'),
       fullName: info('fullName'),
       description: info('description'),
-      questions: withText(t, type, WHO5_QUESTIONS),
+      questions: [],
       maxScore: 25,
       getSeverity: getWHO5Severity,
-      responseOptions: who5Options(t),
+      responseOptions: [],
       isInverted: true,
       isDASS21: false,
     };
@@ -471,7 +459,7 @@ export function useClinicalAssessments(clientId?: string) {
       who5: {
         latest: who5Latest,
         trend: who5Trend,
-        isDue: isDueForAssessment('who5'),
+        isDue: false,
         count: getAssessmentsByType('who5').length,
       },
     };

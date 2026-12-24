@@ -1189,7 +1189,8 @@
     "makeMoment": "Maak mijn stappen",
     "thinking": "We zoeken de beste match…",
     "notQuite": "Niet helemaal? Maak je eigen Moment",
-    "footnote": "Gekoppeld op betekenis, niet op exacte woorden. Niets wat je typt wordt bewaard."
+    "footnote": "Gekoppeld op betekenis, niet op exacte woorden. Niets wat je typt wordt bewaard.",
+    "footnotePlain": "Niets wat je typt wordt bewaard."
   },
   "selfHarmHelpNote": {
     "link": "Nu hulp krijgen",

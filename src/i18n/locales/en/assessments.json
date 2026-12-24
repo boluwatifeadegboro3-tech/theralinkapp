@@ -73,7 +73,6 @@
     "scoreLabel": "Score: {{score}}/{{max}}"
   },
   "questionnaire": {
-    "introWho5": "Over the last 2 weeks, how much of the time...",
     "introDass21": "Over the past week, please rate how much each statement applied to you:",
     "introDefault": "Over the last 2 weeks, how often have you been bothered by:",
     "importantQuestion": "Important Question",
@@ -178,13 +177,6 @@
       "6": "Becoming easily annoyed or irritable",
       "7": "Feeling afraid as if something awful might happen"
     },
-    "who5": {
-      "1": "I have felt cheerful and in good spirits",
-      "2": "I have felt calm and relaxed",
-      "3": "I have felt active and vigorous",
-      "4": "I woke up feeling fresh and rested",
-      "5": "My daily life has been filled with things that interest me"
-    },
     "dass21": {
       "1": "I found it hard to wind down",
       "2": "I was aware of dryness of my mouth",
@@ -210,14 +202,6 @@
     }
   },
   "clinicalOptions": {
-    "who5": {
-      "atNoTime": "At no time",
-      "someOfTime": "Some of the time",
-      "lessThanHalf": "Less than half the time",
-      "moreThanHalf": "More than half the time",
-      "mostOfTime": "Most of the time",
-      "allOfTime": "All of the time"
-    },
     "dass21": {
       "didNotApply": "Did not apply to me at all",
       "someDegree": "Applied to me to some degree, or some of the time",

@@ -41,19 +41,12 @@ interface OrgAnalytics {
   totalMembers: number;
   averageMoodScore: number;
   averageStressScore: number;
-  wellBeingDistribution: {
-    good: number;
-    moderate: number;
-    low: number;
-  };
   engagementRate: number;
-  assessmentCompletionRate: number;
   moodTrend: 'up' | 'down' | 'stable';
   checkInsThisWeek: number;
   modulesCompletedThisWeek: number;
   /** Distinct people behind the week's check-ins and the wellbeing scores, for small-group hiding. */
   peopleCheckedIn?: number;
-  peopleWithWellbeing?: number;
 }
 
 export function useEnterprise() {
@@ -121,13 +114,6 @@ export function useEnterprise() {
       .gte('created_at', fourteenDaysAgo.toISOString())
       .lt('created_at', sevenDaysAgo.toISOString());
 
-    // Fetch assessments
-    const { data: assessments } = await supabase
-      .from('clinical_assessments')
-      .select('user_id, assessment_type, total_score, severity')
-      .in('user_id', memberIds)
-      .eq('assessment_type', 'who5');
-
     // Fetch module completions
     const { data: completions } = await supabase
       .from('module_completions')
@@ -138,9 +124,6 @@ export function useEnterprise() {
     // Calculate metrics
     const activeUsers = new Set(checkIns?.map(c => c.user_id) || []);
     const engagementRate = (activeUsers.size / memberIds.length) * 100;
-
-    const usersWithAssessments = new Set(assessments?.map(a => a.user_id) || []);
-    const assessmentCompletionRate = (usersWithAssessments.size / memberIds.length) * 100;
 
     // Average mood and stress for current week
     const avgMood = checkIns && checkIns.length > 0
@@ -163,47 +146,15 @@ export function useEnterprise() {
       else if (difference <= -0.5) moodTrend = 'down';
     }
 
-    // Wellbeing distribution based on WHO-5
-    const latestWho5ByUser = new Map<string, number>();
-    assessments?.forEach((a: { user_id: string; assessment_type: string; total_score: number; severity: string }) => {
-      if (a.assessment_type === 'who5') {
-        // WHO-5 score is 0-25, convert to percentage
-        const percentage = (a.total_score / 25) * 100;
-        const existing = latestWho5ByUser.get(a.user_id);
-        if (!existing) {
-          latestWho5ByUser.set(a.user_id, percentage);
-        }
-      }
-    });
-
-    let goodCount = 0;
-    let moderateCount = 0;
-    let lowCount = 0;
-    latestWho5ByUser.forEach(score => {
-      if (score >= 50) goodCount++;
-      else if (score >= 29) moderateCount++;
-      else lowCount++;
-    });
-
-    const totalWithAssessment = latestWho5ByUser.size || 1;
-    const wellBeingDistribution = {
-      good: (goodCount / totalWithAssessment) * 100,
-      moderate: (moderateCount / totalWithAssessment) * 100,
-      low: (lowCount / totalWithAssessment) * 100,
-    };
-
     setAnalytics({
       totalMembers: memberIds.length,
       averageMoodScore: avgMood,
       averageStressScore: avgStress,
-      wellBeingDistribution,
       engagementRate,
-      assessmentCompletionRate,
       moodTrend,
       checkInsThisWeek: checkIns?.length || 0,
       modulesCompletedThisWeek: completions?.length || 0,
       peopleCheckedIn: activeUsers.size,
-      peopleWithWellbeing: latestWho5ByUser.size,
     });
   };
 

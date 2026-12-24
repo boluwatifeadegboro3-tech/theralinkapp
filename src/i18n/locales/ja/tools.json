@@ -2311,8 +2311,7 @@
   },
   "toolkitPage": {
     "meta": {
-      "title": "あなたのツールキット | Theralink",
-      "description": "つらい瞬間のためのエビデンスに基づいたエクササイズと、繰り返し練習できるスキルです。"
+      "title": "あなたのツールキット | Theralink"
     },
     "backAriaLabel": "戻る",
     "heading": "ツールキット",

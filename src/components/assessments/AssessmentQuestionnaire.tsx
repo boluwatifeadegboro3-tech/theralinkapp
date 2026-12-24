@@ -36,7 +36,6 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
 
   // Use appropriate response options based on assessment type
   const responseOptions = info.responseOptions;
-  const isWho5 = type === 'who5';
 
   const progress = ((currentQuestion + 1) / info.questions.length) * 100;
   const currentResponse = responses[currentQuestion];
@@ -89,9 +88,7 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
   const isCriticalQuestion = isSelfHarmQuestion(type, currentQuestion);
 
   // Intro text varies by assessment type
-  const introText = isWho5
-    ? t('questionnaire.introWho5')
-    : type === 'dass21'
+  const introText = type === 'dass21'
     ? t('questionnaire.introDass21')
     : t('questionnaire.introDefault');
 

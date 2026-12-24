@@ -139,10 +139,7 @@
       "question": "Theralink 是否符合 GDPR 和英国数据保护法（UK-DPA）？",
       "answer": "客户数据在传输和存储过程中均受加密保护，并通过访问控制限制可查看数据的人员。详细的数据存放位置和保留期限，请阅读我们完整的<privacy>隐私政策</privacy>。"
     },
-    "q2": {
-      "question": "Theralink 是否符合 HIPAA 标准？",
-      "answer": "Theralink 按照与 HIPAA 一致的标准设计（加密、访问控制、审计日志）。我们目前尚未签署业务伙伴协议（BAA），因此美国受管辖机构在用于临床用途前应自行评估其合规需求。"
-    },
+    "q2": {},
     "q3": {
       "question": "我要如何邀请我的客户？",
       "answer": "您可以从治疗师控制台发送个人化邮件邀请。您的客户在一分钟内即可完成注册并加入您的服务名单，且对他们完全免费。"
@@ -365,7 +362,7 @@
     "items": {
       "evidenceInformed": {
         "title": "循证设计",
-        "body": "工具借鉴 CBT、ACT、DBT 及正念练习，并结合 PHQ-9、GAD-7、WHO-5 等经过验证的测量工具。",
+        "body": "工具借鉴 CBT、ACT、DBT 及正念练习，并结合 PHQ-9、GAD-7、DASS-21 等经过验证的测量工具。",
         "cta": "查看临床证据"
       },
       "aiAssists": {

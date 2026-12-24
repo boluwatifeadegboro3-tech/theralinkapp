@@ -138,10 +138,7 @@
       "question": "Apakah Theralink sesuai dengan GDPR dan UK-DPA?",
       "answer": "Data klien dilindungi dengan enkripsi saat dikirim dan disimpan, dan kontrol akses membatasi siapa yang dapat melihatnya. Baca <privacy>kebijakan privasi</privacy> lengkap kami untuk detail lokasi dan retensi data."
     },
-    "q2": {
-      "question": "Apakah Theralink selaras dengan HIPAA?",
-      "answer": "Theralink dirancang sesuai dengan standar yang selaras dengan HIPAA (enkripsi, kontrol akses, pencatatan audit). Kami saat ini belum menandatangani Business Associate Agreement, sehingga entitas AS yang tercakup sebaiknya meninjau kebutuhan kepatuhan mereka sendiri sebelum penggunaan klinis."
-    },
+    "q2": {},
     "q3": {
       "question": "Bagaimana cara saya mengundang klien saya?",
       "answer": "Dari konsol terapis Anda, kirimkan undangan email pribadi. Klien Anda mendaftar dalam waktu kurang dari satu menit dan bergabung dengan daftar klien Anda. sepenuhnya gratis bagi mereka."
@@ -364,7 +361,7 @@
     "items": {
       "evidenceInformed": {
         "title": "Berbasis bukti sejak dirancang",
-        "body": "Alat-alat kami mengacu pada CBT, ACT, DBT, dan praktik mindfulness, bersama dengan ukuran tervalidasi seperti PHQ-9, GAD-7, dan WHO-5.",
+        "body": "Alat-alat kami mengacu pada CBT, ACT, DBT, dan praktik mindfulness, bersama dengan ukuran tervalidasi seperti PHQ-9, GAD-7, dan DASS-21.",
         "cta": "Baca bukti klinis"
       },
       "aiAssists": {

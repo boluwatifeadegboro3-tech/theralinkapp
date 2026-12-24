@@ -76,7 +76,6 @@
     "scoreLabel": "Score : {{score}}/{{max}}"
   },
   "questionnaire": {
-    "introWho5": "Au cours des 2 dernières semaines, à quelle fréquence...",
     "introDass21": "Au cours de la semaine passée, veuillez évaluer dans quelle mesure chaque affirmation s'appliquait à vous :",
     "introDefault": "Au cours des 2 dernières semaines, à quelle fréquence avez-vous été gêné(e) par :",
     "importantQuestion": "Question Importante",
@@ -186,13 +185,6 @@
       "6": "Devenir facilement contrarié(e) ou irritable",
       "7": "Avoir peur que quelque chose de terrible puisse arriver"
     },
-    "who5": {
-      "1": "Je me suis senti(e) gai(e) et de bonne humeur",
-      "2": "Je me suis senti(e) calme et détendu(e)",
-      "3": "Je me suis senti(e) actif/active et plein(e) de vigueur",
-      "4": "Je me suis réveillé(e) en me sentant frais/fraîche et reposé(e)",
-      "5": "Ma vie quotidienne a été remplie de choses qui m’intéressent"
-    },
     "dass21": {
       "1": "J’ai eu du mal à me détendre",
       "2": "J’ai remarqué que j’avais la bouche sèche",
@@ -218,14 +210,6 @@
     }
   },
   "clinicalOptions": {
-    "who5": {
-      "atNoTime": "Jamais",
-      "someOfTime": "De temps en temps",
-      "lessThanHalf": "Moins de la moitié du temps",
-      "moreThanHalf": "Plus de la moitié du temps",
-      "mostOfTime": "La plupart du temps",
-      "allOfTime": "Tout le temps"
-    },
     "dass21": {
       "didNotApply": "Ne s’appliquait pas du tout à moi",
       "someDegree": "S’appliquait à moi dans une certaine mesure, ou parfois",

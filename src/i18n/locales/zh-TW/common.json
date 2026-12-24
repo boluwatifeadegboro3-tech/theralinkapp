@@ -1189,7 +1189,8 @@
     "makeMoment": "產生我的步驟",
     "thinking": "正在尋找最適合的內容…",
     "notQuite": "不太符合？建立你自己的「時刻」",
-    "footnote": "依語意比對，而非逐字比對。你輸入的內容不會被儲存。"
+    "footnote": "依語意比對，而非逐字比對。你輸入的內容不會被儲存。",
+    "footnotePlain": "你輸入的內容不會被儲存。"
   },
   "selfHarmHelpNote": {
     "link": "立即獲取幫助",

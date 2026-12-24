@@ -2398,8 +2398,7 @@
   },
   "toolkitPage": {
     "meta": {
-      "title": "你的工具箱 | Theralink",
-      "description": "為艱難時刻提供的循證練習，以及可以反覆練習的技能。"
+      "title": "你的工具箱 | Theralink"
     },
     "backAriaLabel": "返回",
     "heading": "工具箱",

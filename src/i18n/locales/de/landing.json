@@ -139,10 +139,7 @@
       "question": "Ist Theralink DSGVO-konform?",
       "answer": "Klientendaten sind durch Verschlüsselung während der Übertragung und im Ruhezustand geschützt, und Zugriffskontrollen begrenzen, wer sie sehen kann. Lesen Sie unsere vollständige <privacy>Datenschutzerklärung</privacy> für Details zu Speicherort und Aufbewahrung."
     },
-    "q2": {
-      "question": "Ist Theralink an HIPAA angelehnt?",
-      "answer": "Theralink ist nach HIPAA-nahen Standards konzipiert (Verschlüsselung, Zugriffskontrollen, Audit-Protokollierung). Derzeit unterzeichnen wir keine Business Associate Agreements, daher sollten US-Einrichtungen ihre eigenen Compliance-Anforderungen vor dem klinischen Einsatz prüfen."
-    },
+    "q2": {},
     "q3": {
       "question": "Wie lade ich meine Klienten ein?",
       "answer": "Aus Ihrer Therapeuten-Konsole senden Sie eine persönliche E-Mail-Einladung. Ihr Klient registriert sich in unter einer Minute und wird Teil Ihrer Klientenliste. für ihn völlig kostenlos."
@@ -365,7 +362,7 @@
     "items": {
       "evidenceInformed": {
         "title": "Evidenzbasiert von Grund auf",
-        "body": "Die Werkzeuge basieren auf KVT, ACT, DBT und Achtsamkeitspraxis, ergänzt durch validierte Messinstrumente wie PHQ-9, GAD-7 und WHO-5.",
+        "body": "Die Werkzeuge basieren auf KVT, ACT, DBT und Achtsamkeitspraxis, ergänzt durch validierte Messinstrumente wie PHQ-9, GAD-7 und DASS-21.",
         "cta": "Klinische Evidenz lesen"
       },
       "aiAssists": {

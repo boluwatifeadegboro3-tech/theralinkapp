@@ -1189,7 +1189,8 @@
     "makeMoment": "Tee minulle askeleet",
     "thinking": "Etsitään sopivinta…",
     "notQuite": "Eikö ihan osunut? Tee oma Hetki",
-    "footnote": "Haku perustuu merkitykseen, ei tarkkoihin sanoihin. Kirjoittamaasi ei tallenneta."
+    "footnote": "Haku perustuu merkitykseen, ei tarkkoihin sanoihin. Kirjoittamaasi ei tallenneta.",
+    "footnotePlain": "Kirjoittamaasi ei tallenneta."
   },
   "selfHarmHelpNote": {
     "link": "Hae apua nyt",

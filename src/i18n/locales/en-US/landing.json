@@ -154,8 +154,8 @@
       "answer": "Client data is protected with encryption in transit and at rest, and access controls limit who can see it. Read our full <privacy>privacy policy</privacy> for data location and retention details."
     },
     "q2": {
-      "question": "Is Theralink HIPAA-aligned?",
-      "answer": "Theralink is designed to HIPAA-aligned standards (encryption, access controls, audit logging). We don't currently sign Business Associate Agreements, so US covered entities should review their own compliance needs before clinical use."
+      "question": "Can I use Theralink if HIPAA applies to me?",
+      "answer": "Not yet. HIPAA needs a signed Business Associate Agreement, and we do not offer one. If you are a US provider covered by HIPAA, please do not use Theralink with client health information for now."
     },
     "q3": {
       "question": "How do I invite my clients?",
@@ -379,7 +379,7 @@
     "items": {
       "evidenceInformed": {
         "title": "Evidence-informed by design",
-        "body": "Tools draw on CBT, ACT, DBT and mindfulness practice, alongside validated measures such as PHQ-9, GAD-7 and WHO-5.",
+        "body": "Tools draw on CBT, ACT, DBT and mindfulness practice, alongside validated measures such as PHQ-9, GAD-7 and DASS-21.",
         "cta": "Read the clinical evidence"
       },
       "aiAssists": {

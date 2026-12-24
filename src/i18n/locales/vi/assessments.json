@@ -76,7 +76,6 @@
     "scoreLabel": "Điểm: {{score}}/{{max}}"
   },
   "questionnaire": {
-    "introWho5": "Trong 2 tuần qua, bạn cảm thấy như thế nào trong khoảng thời gian sau...",
     "introDass21": "Trong tuần qua, hãy đánh giá mức độ đúng của mỗi nhận định sau với bạn:",
     "introDefault": "Trong 2 tuần qua, bạn thường xuyên gặp phải những điều sau đây đến mức nào:",
     "importantQuestion": "Câu hỏi quan trọng",
@@ -186,13 +185,6 @@
       "6": "Dễ khó chịu hoặc cáu kỉnh",
       "7": "Cảm thấy sợ hãi như thể điều gì đó khủng khiếp sắp xảy ra"
     },
-    "who5": {
-      "1": "Tôi cảm thấy vui vẻ và tinh thần tốt",
-      "2": "Tôi cảm thấy bình tĩnh và thư giãn",
-      "3": "Tôi cảm thấy năng động và tràn đầy sức sống",
-      "4": "Tôi thức dậy với cảm giác sảng khoái và được nghỉ ngơi đầy đủ",
-      "5": "Cuộc sống hàng ngày của tôi đầy những điều khiến tôi thấy thú vị"
-    },
     "dass21": {
       "1": "Tôi thấy khó để bình tĩnh lại",
       "2": "Tôi nhận thấy miệng mình khô",
@@ -218,14 +210,6 @@
     }
   },
   "clinicalOptions": {
-    "who5": {
-      "atNoTime": "Không lúc nào",
-      "someOfTime": "Một phần thời gian",
-      "lessThanHalf": "Ít hơn nửa thời gian",
-      "moreThanHalf": "Hơn nửa thời gian",
-      "mostOfTime": "Phần lớn thời gian",
-      "allOfTime": "Toàn bộ thời gian"
-    },
     "dass21": {
       "didNotApply": "Hoàn toàn không đúng với tôi",
       "someDegree": "Đúng với tôi ở một mức độ nào đó, hoặc thỉnh thoảng",

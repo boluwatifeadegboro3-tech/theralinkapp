@@ -1193,7 +1193,8 @@
     "makeMoment": "Przygotuj moje kroki",
     "thinking": "Szukamy najlepszego dopasowania…",
     "notQuite": "To nie to? Stwórz własną Chwilę",
-    "footnote": "Dopasowane według znaczenia, nie dokładnych słów. Nic, co wpisujesz, nie jest zapisywane."
+    "footnote": "Dopasowane według znaczenia, nie dokładnych słów. Nic, co wpisujesz, nie jest zapisywane.",
+    "footnotePlain": "Nic, co wpisujesz, nie jest zapisywane."
   },
   "selfHarmHelpNote": {
     "link": "Uzyskaj pomoc teraz",

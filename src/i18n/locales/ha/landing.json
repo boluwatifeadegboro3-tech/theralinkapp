@@ -157,10 +157,7 @@
       "question": "Theralink yana bin GDPR da UK-DPA?",
       "answer": "Bayanan abokin ciniki an kiyaye su da rufuffin shaida yayin tafiya da yayin ajiyewa, kuma ikon shiga yana iyakance wanda zai iya ganinsa. Karanta <privacy>manufar sirrinmu</privacy> cikakke don bayanin wurin bayani da ajiyewa."
     },
-    "q2": {
-      "question": "Theralink yana bin HIPAA?",
-      "answer": "An tsara Theralink bisa ƙa'idojin da suka yi daidai da HIPAA (rufuffin shaida, ikon shiga, rajistar bincike). A yanzu ba mu sa hannu akan Yarjejeniyar Abokin Kasuwanci ba, don haka hukumomin Amurka da ake kula dasu su duba buƙatunsu na bin doka kafin amfani na asibiti."
-    },
+    "q2": {},
     "q3": {
       "question": "Ta yaya zan gayyaci abokan cinikina?",
       "answer": "Daga taron mai ba da shawarwarin kwantar da hankali naka, za ka aika gayyatar imel ta musamman. Abokin cinikinka na yin rajista a cikin ƙasa da minti ɗaya kuma ya shiga jerin abokan cinikinka. kyauta ne gaba ɗaya a gare su."
@@ -383,7 +380,7 @@
     "items": {
       "evidenceInformed": {
         "title": "An tsara shi bisa shaida",
-        "body": "Kayan aiki suna amfani da CBT, ACT, DBT da atisayen sanin hankali, tare da ma'auni da aka tabbatar kamar PHQ-9, GAD-7 da WHO-5.",
+        "body": "Kayan aiki suna amfani da CBT, ACT, DBT da atisayen sanin hankali, tare da ma'auni da aka tabbatar kamar PHQ-9, GAD-7 da DASS-21.",
         "cta": "Karanta shaidar asibiti"
       },
       "aiAssists": {

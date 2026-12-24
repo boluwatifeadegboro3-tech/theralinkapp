@@ -131,10 +131,7 @@
       "question": "Theralink có tuân thủ GDPR và Đạo luật Bảo vệ Dữ liệu của Anh (UK-DPA) không?",
       "answer": "Dữ liệu khách hàng được bảo vệ bằng mã hóa trong quá trình truyền và lưu trữ, và các biện pháp kiểm soát truy cập giới hạn ai có thể xem dữ liệu đó. Đọc <privacy>chính sách quyền riêng tư</privacy> đầy đủ của chúng tôi để biết chi tiết về vị trí lưu trữ dữ liệu và thời gian lưu giữ."
     },
-    "q2": {
-      "question": "Theralink có phù hợp với tiêu chuẩn HIPAA không?",
-      "answer": "Theralink được thiết kế theo các tiêu chuẩn phù hợp với HIPAA (mã hóa, kiểm soát truy cập, ghi nhật ký kiểm toán). Hiện tại chúng tôi chưa ký Thỏa thuận đối tác kinh doanh (BAA), vì vậy các tổ chức thuộc phạm vi điều chỉnh của Hoa Kỳ nên xem xét nhu cầu tuân thủ riêng trước khi sử dụng cho mục đích lâm sàng."
-    },
+    "q2": {},
     "q3": {
       "question": "Làm thế nào để tôi mời khách hàng của mình?",
       "answer": "Từ bảng điều khiển nhà trị liệu, bạn gửi lời mời qua email cá nhân. Khách hàng của bạn đăng ký trong chưa đầy một phút và tham gia vào danh sách khách hàng của bạn — hoàn toàn miễn phí cho họ."
@@ -364,7 +361,7 @@
     "items": {
       "evidenceInformed": {
         "title": "Dựa trên bằng chứng ngay từ thiết kế",
-        "body": "Các công cụ dựa trên CBT, ACT, DBT và thực hành chánh niệm, cùng với các thang đo đã được kiểm chứng như PHQ-9, GAD-7 và WHO-5.",
+        "body": "Các công cụ dựa trên CBT, ACT, DBT và thực hành chánh niệm, cùng với các thang đo đã được kiểm chứng như PHQ-9, GAD-7 và DASS-21.",
         "cta": "Đọc bằng chứng lâm sàng"
       },
       "aiAssists": {

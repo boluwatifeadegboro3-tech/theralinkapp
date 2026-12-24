@@ -76,7 +76,6 @@
     "scoreLabel": "Poäng: {{score}}/{{max}}"
   },
   "questionnaire": {
-    "introWho5": "Under de senaste 2 veckorna, hur stor del av tiden...",
     "introDass21": "Under den senaste veckan, bedöm hur mycket varje påstående stämde in på dig:",
     "introDefault": "Under de senaste 2 veckorna, hur ofta har du besvärats av:",
     "importantQuestion": "Viktig fråga",
@@ -186,13 +185,6 @@
       "6": "Blivit lätt irriterad eller lättretad",
       "7": "Känt dig rädd som om något fruktansvärt skulle kunna hända"
     },
-    "who5": {
-      "1": "Jag har känt mig glad och på gott humör",
-      "2": "Jag har känt mig lugn och avslappnad",
-      "3": "Jag har känt mig aktiv och kraftfull",
-      "4": "Jag har vaknat upp och känt mig pigg och utvilad",
-      "5": "Min vardag har varit fylld av saker som intresserar mig"
-    },
     "dass21": {
       "1": "Jag tyckte det var svårt att varva ner",
       "2": "Jag var medveten om torrhet i munnen",
@@ -218,14 +210,6 @@
     }
   },
   "clinicalOptions": {
-    "who5": {
-      "atNoTime": "Aldrig",
-      "someOfTime": "En del av tiden",
-      "lessThanHalf": "Mindre än halva tiden",
-      "moreThanHalf": "Mer än halva tiden",
-      "mostOfTime": "Större delen av tiden",
-      "allOfTime": "Hela tiden"
-    },
     "dass21": {
       "didNotApply": "Stämde inte alls in på mig",
       "someDegree": "Stämde in på mig till viss del, eller en del av tiden",

@@ -157,10 +157,7 @@
       "question": "Sumusunod ba ang Theralink sa GDPR at UK-DPA?",
       "answer": "Protektado ang data ng client gamit ang encryption habang ipinapadala at habang naka-imbak, at nililimitahan ng mga access control kung sino ang makakakita nito. Basahin ang aming buong <privacy>patakaran sa privacy</privacy> para sa mga detalye tungkol sa lokasyon at pagpapanatili ng data."
     },
-    "q2": {
-      "question": "Nakaayon ba ang Theralink sa HIPAA?",
-      "answer": "Dinisenyo ang Theralink ayon sa mga pamantayang nakaayon sa HIPAA (encryption, access control, audit logging). Sa kasalukuyan ay hindi kami pumipirma ng Business Associate Agreement, kaya dapat suriin ng mga covered entity sa US ang sarili nilang pangangailangan sa pagsunod bago ito gamitin sa klinika."
-    },
+    "q2": {},
     "q3": {
       "question": "Paano ko iimbitahan ang aking mga client?",
       "answer": "Mula sa iyong therapist console, magpapadala ka ng personal na imbitasyon sa email. Magsa-sign up ang iyong client sa loob ng wala pang isang minuto at sasali sa iyong caseload. Ganap na libre para sa kanila."
@@ -383,7 +380,7 @@
     "items": {
       "evidenceInformed": {
         "title": "May batayan sa ebidensya ayon sa disenyo",
-        "body": "Kumukuha ang mga tool mula sa CBT, ACT, DBT at mindfulness practice, kasama ang mga validated na sukatan gaya ng PHQ-9, GAD-7 at WHO-5.",
+        "body": "Kumukuha ang mga tool mula sa CBT, ACT, DBT at mindfulness practice, kasama ang mga validated na sukatan gaya ng PHQ-9, GAD-7 at DASS-21.",
         "cta": "Basahin ang klinikal na ebidensya"
       },
       "aiAssists": {

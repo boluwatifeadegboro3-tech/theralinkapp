@@ -76,7 +76,6 @@
     "scoreLabel": "Pisteet: {{score}}/{{max}}"
   },
   "questionnaire": {
-    "introWho5": "Kuinka suuren osan ajasta viimeisten 2 viikon aikana...",
     "introDass21": "Arvioi, kuinka hyvin seuraavat väittämät ovat kuvanneet sinua viimeisen viikon aikana:",
     "introDefault": "Kuinka usein viimeisten 2 viikon aikana seuraavat asiat ovat vaivanneet sinua:",
     "importantQuestion": "Tärkeä kysymys",
@@ -186,13 +185,6 @@
       "6": "Herkkää ärsyyntymistä tai hermostumista",
       "7": "Pelokkuutta, ikään kuin jotain kauheaa saattaisi tapahtua"
     },
-    "who5": {
-      "1": "Olen tuntenut oloni iloiseksi ja hyväntuuliseksi",
-      "2": "Olen tuntenut oloni rauhalliseksi ja rentoutuneeksi",
-      "3": "Olen tuntenut oloni aktiiviseksi ja voimakkaaksi",
-      "4": "Olen herännyt tuntien oloni virkeäksi ja levänneeksi",
-      "5": "Arkipäiväni on ollut täynnä asioita, jotka kiinnostavat minua"
-    },
     "dass21": {
       "1": "Minun oli vaikea rauhoittua",
       "2": "Huomasin suuni olevan kuiva",
@@ -218,14 +210,6 @@
     }
   },
   "clinicalOptions": {
-    "who5": {
-      "atNoTime": "En koskaan",
-      "someOfTime": "Jonkin aikaa",
-      "lessThanHalf": "Alle puolet ajasta",
-      "moreThanHalf": "Yli puolet ajasta",
-      "mostOfTime": "Suurimman osan ajasta",
-      "allOfTime": "Koko ajan"
-    },
     "dass21": {
       "didNotApply": "Ei pätenyt minuun lainkaan",
       "someDegree": "Pätenyt minuun jossain määrin, tai jonkin aikaa",

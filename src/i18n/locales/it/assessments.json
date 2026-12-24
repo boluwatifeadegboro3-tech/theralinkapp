@@ -76,7 +76,6 @@
     "scoreLabel": "Punteggio: {{score}}/{{max}}"
   },
   "questionnaire": {
-    "introWho5": "Nelle ultime 2 settimane, per quanto tempo...",
     "introDass21": "Nell'ultima settimana, valuta quanto ciascuna affermazione si applicava a te:",
     "introDefault": "Nelle ultime 2 settimane, quanto spesso sei stato infastidito da:",
     "importantQuestion": "Domanda Importante",
@@ -186,13 +185,6 @@
       "6": "Irritarsi o infastidirsi facilmente",
       "7": "Sentire paura come se stesse per accadere qualcosa di terribile"
     },
-    "who5": {
-      "1": "Mi sono sentito/a allegro/a e di buon umore",
-      "2": "Mi sono sentito/a calmo/a e rilassato/a",
-      "3": "Mi sono sentito/a attivo/a e pieno/a di energia",
-      "4": "Mi sono svegliato/a sentendomi fresco/a e riposato/a",
-      "5": "La mia vita quotidiana è stata piena di cose che mi interessano"
-    },
     "dass21": {
       "1": "Ho trovato difficile calmarmi",
       "2": "Mi sono accorto/a di avere la bocca secca",
@@ -218,14 +210,6 @@
     }
   },
   "clinicalOptions": {
-    "who5": {
-      "atNoTime": "Mai",
-      "someOfTime": "Qualche volta",
-      "lessThanHalf": "Meno della metà del tempo",
-      "moreThanHalf": "Più della metà del tempo",
-      "mostOfTime": "La maggior parte del tempo",
-      "allOfTime": "Sempre"
-    },
     "dass21": {
       "didNotApply": "Non mi è mai capitato",
       "someDegree": "Mi è capitato in una certa misura, o qualche volta",
