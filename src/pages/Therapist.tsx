@@ -140,7 +140,7 @@ export default function Therapist() {
   // Session prep state
   const [prepClientId, setPrepClientId] = useState<string | null>(null);
   const [workspaceClientId, setWorkspaceClientId] = useState<string | null>(null);
-  const [workspaceInitialTab, setWorkspaceInitialTab] = useState<'clinical' | 'plan' | 'messages' | 'prep' | 'activity' | 'shared' | 'payments' | null>(null);
+  const [workspaceInitialTab, setWorkspaceInitialTab] = useState<'clinical' | 'plan' | 'messages' | 'prep' | 'brief' | 'activity' | 'shared' | 'payments' | null>(null);
   // One-shot filter to land Clients on (e.g. CaseloadHealth's disengaged
   // bucket on Insights), consumed by ClientsTab the same way workspaceInitialTab is.
   const [clientsInitialMoodFilter, setClientsInitialMoodFilter] = useState<MoodFilter | null>(null);
@@ -187,7 +187,7 @@ export default function Therapist() {
     if (tabParam === 'sessionPrep') {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing state from the URL's `tab`/`client` params, paired with the navigate() below that strips them; not computable during render
       setActiveView('workspace');
-      setWorkspaceInitialTab('prep');
+      setWorkspaceInitialTab('brief');
       if (clientParam) {
         setWorkspaceClientId(clientParam);
         // eslint-disable-next-line react-hooks/immutability -- handleSessionPrepClientSelect is declared later in this file (useCallback at the bottom of a ~900-line component); moving a 250-line, deeply cross-referenced function block is riskier than this call, which only ever runs after mount in the effect body, by which point it's assigned
@@ -197,7 +197,7 @@ export default function Therapist() {
       newParams.delete('tab');
       // Keep the place in the address so a reload or a return from a preview restores it.
       newParams.set('view', 'workspace');
-      if (clientParam) newParams.set('wtab', 'prep'); else newParams.delete('client');
+      if (clientParam) newParams.set('wtab', 'brief'); else newParams.delete('client');
       navigate(`/therapist?${newParams.toString()}${window.location.hash}`, { replace: true });
     } else if (tabParam && CONSOLE_VIEWS.includes(tabParam as TherapistView)) {
       setActiveView(tabParam as TherapistView);
@@ -969,7 +969,7 @@ export default function Therapist() {
 
               onOpenPrepInWorkspace={(clientId) => {
                 setWorkspaceClientId(clientId);
-                setWorkspaceInitialTab('prep');
+                setWorkspaceInitialTab('brief');
                 handleSessionPrepClientSelect(clientId);
                 goToView('workspace');
               }}

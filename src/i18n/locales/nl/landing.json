@@ -145,8 +145,7 @@
       "answer": "Vanuit uw therapeutconsole stuurt u een persoonlijke e-mailuitnodiging. Uw cliënt meldt zich aan in minder dan een minuut en wordt aan uw caseload toegevoegd. volledig gratis voor hen."
     },
     "q4": {
-      "question": "Is het echt gratis voor mijn cliënten?",
-      "answer": "Je cliënten betalen niets om zich bij je aan te sluiten, in te checken of je te berichten. Willen ze meer antwoorden van Thera, dan is Thera Plus een optionele, betaalde aanvulling. Je sessietarief bepaal je zelf. Zie <pricing>prijzen voor therapeuten</pricing>."
+      "question": "Is het echt gratis voor mijn cliënten?"
     },
     "q5": {
       "question": "Wat gebeurt er met cliëntgegevens als ik opzeg?",
@@ -163,8 +162,7 @@
         "answer": "Nee. Theralink werkt of je nu wel of niet momenteel een therapeut ziet. Het is een privéruimte om bij jezelf te checken en steun te krijgen tussen de moeilijkere momenten van het leven door."
       },
       "q2": {
-        "question": "Is het echt gratis?",
-        "answer": "Ja. Alles in Theralink is gratis, met tot 100 antwoorden per dag van Thera, onze AI-metgezel. Wil je meer, dan is Thera Plus optioneel en geeft het tot 1.000 per dag voor £4.99 per maand. Een therapeut kan kosten rekenen voor de sessies."
+        "question": "Is het echt gratis?"
       },
       "q3": {
         "question": "Is mijn informatie privé?",

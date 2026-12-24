@@ -14,6 +14,8 @@ describe('skill practice accessibility', () => {
   it('has no violations while practising and reflecting with confidence and notes', async () => {
     const onComplete = vi.fn();
     render(<SkillPracticeModal skill={skill} isOpen onClose={vi.fn()} onComplete={onComplete} />);
+    expect(await axe(screen.getByRole('dialog'))).toHaveNoViolations();
+    fireEvent.click(await screen.findByRole('button', { name: /one step at a time/i }));
     fireEvent.click(await screen.findByRole('button', { name: /begin practice/i }));
     await screen.findByRole('button', { name: /finish practice/i });
     await waitFor(() => expect(screen.queryByRole('button', { name: /begin practice/i })).not.toBeInTheDocument());

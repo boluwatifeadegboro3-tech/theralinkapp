@@ -176,3 +176,95 @@ export function parseSessionBrief(raw: string | null | undefined): SessionBrief 
     recordOnly: /Source: saved records only|written suggestions are unavailable/i.test(raw),
   };
 }
+
+/**
+ * The brief as Thera's hand-over (generate-session-prep/brief.ts): how the
+ * time went, points to talk about with why and what to ask, how what was
+ * agreed went, what the client said helped, and what has changed. No numbers.
+ */
+export interface BriefPoint {
+  title: string;
+  why: string;
+  said: { text: string; source: string }[];
+  ask: string[];
+}
+
+export interface GuideBrief {
+  since: string;
+  points: BriefPoint[];
+  fromLast: { status: string; agreed: string; since: string }[];
+  helped: { what: string; said: string; source: string }[];
+  changed: { tag: string; text: string }[];
+  recordOnly: boolean;
+}
+
+type GuideKey = 'since' | 'points' | 'fromLast' | 'helped' | 'changed';
+const GUIDE_HEADINGS: Record<string, GuideKey> = {
+  'since last session': 'since',
+  'points to talk about': 'points',
+  'from last session': 'fromLast',
+  'what helped this week': 'helped',
+  "what's changed": 'changed',
+  'what has changed': 'changed',
+};
+
+const GUIDE_EMPTY = [
+  /^nothing shared since/i,
+  /^nothing was recorded as agreed/i,
+  /^they didn'?t say what helped/i,
+  /^nothing has clearly changed/i,
+];
+
+export function parseGuideBrief(raw: string | null | undefined): GuideBrief | null {
+  if (!raw) return null;
+  const text = raw.replace(/\*\*/g, '').replace(/[’]/g, "'").replace(/^[ \t]*[*•][ \t]+/gm, '- ');
+  const sections = new Map<GuideKey, string[]>();
+  let current: GuideKey | null = null;
+  for (const line of text.split('\n').map((l) => l.trim()).filter(Boolean)) {
+    const heading = line.match(/^#{0,3}\s*(\d{1,2})[.)]\s*(.+?):?$/);
+    const key = heading ? GUIDE_HEADINGS[heading[2].trim().toLowerCase()] : undefined;
+    if (key) { current = key; sections.set(key, []); continue; }
+    if (/^(source|based on):/i.test(line)) { current = null; continue; }
+    if (current) sections.get(current)!.push(line);
+  }
+  if (!sections.has('points') || !sections.has('since')) return null;
+  const isEmpty = (s: string) => GUIDE_EMPTY.some((re) => re.test(s));
+
+  const since = (sections.get('since') ?? []).map((l) => l.replace(/^-\s*/, '')).join(' ').trim();
+
+  const points: BriefPoint[] = [];
+  for (const line of sections.get('points') ?? []) {
+    const start = line.match(/^-?\s*point:\s*(.+)$/i);
+    if (start) { points.push({ title: unquote(start[1]), why: '', said: [], ask: [] }); continue; }
+    const p = points[points.length - 1];
+    if (!p) continue;
+    const why = line.match(/^why:\s*(.+)$/i);
+    const said = line.match(/^said:\s*(.+)$/i);
+    const ask = line.match(/^ask:\s*(.+)$/i);
+    if (why) p.why = why[1].trim();
+    else if (said) { const [q, src] = said[1].split(/\s+\|\s+/); if (q && unquote(q)) p.said.push({ text: unquote(q), source: (src ?? '').trim() }); }
+    else if (ask) p.ask.push(unquote(ask[1]));
+    else if (p.why) p.why = `${p.why} ${line.replace(/^-\s*/, '')}`;
+  }
+
+  const fromLast = (sections.get('fromLast') ?? []).filter((l) => l.startsWith('- ')).map((l) => {
+    const m = l.slice(2).match(/^\[([^\]]{1,20})\]\s*(.+)$/);
+    const body = m ? m[2] : l.slice(2);
+    const [agreed, ...rest] = body.split(/\s+\|\s+/);
+    return { status: m ? m[1].trim() : '', agreed: agreed.trim(), since: rest.join(' ').trim() };
+  }).filter((x) => x.agreed && !isEmpty(x.agreed));
+
+  const helped = (sections.get('helped') ?? []).filter((l) => l.startsWith('- ')).map((l) => {
+    const [what, said, source] = l.slice(2).split(/\s+\|\s+/);
+    return { what: (what ?? '').trim(), said: (said ?? '').trim(), source: (source ?? '').trim() };
+  }).filter((x) => x.what && !isEmpty(x.what)).slice(0, 5);
+
+  return {
+    since: isEmpty(since) ? '' : since,
+    points: points.filter((p) => p.title && !isEmpty(p.title)).slice(0, 5),
+    fromLast,
+    helped,
+    changed: tagged(sections.get('changed') ?? []).filter((c) => !isEmpty(c.text)).slice(0, 3),
+    recordOnly: /Source: saved records only/i.test(raw),
+  };
+}

@@ -34,8 +34,7 @@
     "timeoutDesc": "Ainda sem resposta. Por favor, tente novamente.",
     "retryHint": "Essa mensagem não foi enviada. Por favor, tente novamente.",
     "connectionIssue": "Problema de conexão",
-    "deleteError": "Erro ao excluir a conversa",
-    "upgradePlus": "Suas respostas gratuitas recomeçam amanhã, ou assine o Thera Plus para ter até 1.000 por dia."
+    "deleteError": "Erro ao excluir a conversa"
   },
   "suggestions": {
     "title": "Tópicos Sugeridos",

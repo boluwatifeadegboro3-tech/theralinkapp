@@ -137,8 +137,7 @@
       "answer": "Ze swojej konsoli terapeuty wysyłasz osobiste zaproszenie e-mailem. Twój klient rejestruje się w mniej niż minutę i dołącza do Twojej listy klientów. całkowicie za darmo dla niego."
     },
     "q4": {
-      "question": "Czy to naprawdę jest darmowe dla moich klientów?",
-      "answer": "Twoi klienci nic nie płacą za dołączenie do Ciebie, zapisywanie samopoczucia ani wiadomości. Jeśli chcą więcej odpowiedzi od Thery, Thera Plus jest opcjonalna i płatna. Cenę sesji ustalasz samodzielnie. Zobacz <pricing>cennik dla terapeutów</pricing>."
+      "question": "Czy to naprawdę jest darmowe dla moich klientów?"
     },
     "q5": {
       "question": "Co dzieje się z danymi klienta, jeśli zrezygnuję?",
@@ -155,8 +154,7 @@
         "answer": "Nie. Theralink działa niezależnie od tego, czy aktualnie chodzisz do terapeuty. To prywatna przestrzeń, w której możesz sprawdzić, co u ciebie słychać, i uzyskać wsparcie w trudniejszych momentach życia."
       },
       "q2": {
-        "question": "Czy to naprawdę jest darmowe?",
-        "answer": "Tak. Wszystko w Theralink jest bezpłatne, w tym do 100 odpowiedzi dziennie od Thery, naszego towarzysza AI. Jeśli chcesz więcej, opcjonalny Thera Plus daje do 1,000 dziennie za £4.99 miesięcznie. Terapeuta może pobierać opłaty za swoje sesje."
+        "question": "Czy to naprawdę jest darmowe?"
       },
       "q3": {
         "question": "Czy moje informacje są prywatne?",

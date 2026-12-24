@@ -34,8 +34,7 @@
     "timeoutDesc": "Noch keine Antwort. Bitte versuche es erneut.",
     "retryHint": "Diese Nachricht wurde nicht gesendet. Bitte versuche es erneut.",
     "connectionIssue": "Verbindungsproblem",
-    "deleteError": "Fehler beim Löschen der Unterhaltung",
-    "upgradePlus": "Deine kostenlosen Antworten gibt es morgen wieder, oder hol dir Thera Plus für bis zu 1.000 pro Tag."
+    "deleteError": "Fehler beim Löschen der Unterhaltung"
   },
   "suggestions": {
     "title": "Vorgeschlagene Themen",

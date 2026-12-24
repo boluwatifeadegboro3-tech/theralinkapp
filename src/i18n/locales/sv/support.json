@@ -68,8 +68,7 @@
     "timeoutDesc": "Inget svar än. Försök igen.",
     "retryHint": "Det meddelandet gick inte igenom. Försök igen.",
     "connectionIssue": "Anslutningsproblem",
-    "deleteError": "Fel vid borttagning av samtal",
-    "upgradePlus": "Dina gratis svar börjar om i morgon, eller skaffa Thera Plus för upp till 1 000 om dagen."
+    "deleteError": "Fel vid borttagning av samtal"
   },
   "suggestions": {
     "title": "Föreslagna ämnen",
