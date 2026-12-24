@@ -58,7 +58,7 @@ export function HeroPreviewCards({ variant = 'floating', audience = 'therapist' 
   const wrapperClass =
     variant === 'floating'
       ? 'hidden lg:block lg:shrink-0 lg:w-[300px] xl:w-[380px]'
-      : say('lg:hidden mx-auto max-w-[360px] w-full');
+      : 'lg:hidden mx-auto max-w-[360px] w-full';
 
   const isClient = audience === 'client';
   const src = isClient ? clientPreview : therapistPreview;
