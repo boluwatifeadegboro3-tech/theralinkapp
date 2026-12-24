@@ -145,7 +145,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
                         {dots(skill.id)}
                       </span>
                       <span className="shrink-0 text-[12px] text-muted-foreground">{t('skillsPanel.minutes', { count: skill.duration_minutes, defaultValue: '{{count}} min' })}</span>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
                     </button>
                   </li>
                 ))}

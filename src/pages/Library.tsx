@@ -484,7 +484,7 @@ export default function Library() {
                         <span className="block text-[11px] font-bold uppercase tracking-[0.1em] text-sage">{r.kind}</span>
                         <span className="mt-0.5 block text-[15px] font-semibold leading-snug text-foreground">{read(r.title)}</span>
                       </span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
                     </Link>
                   </li>
                 ))}
@@ -505,7 +505,7 @@ export default function Library() {
                         <span className="block text-[15.5px] font-semibold text-foreground">{read(r.title)}</span>
                         <span className="mt-0.5 block text-[13px] text-muted-foreground">{t('libraryPage.minRead', { count: r.minutes, defaultValue: '{{count}} min read' })}</span>
                       </span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
                     </Link>
                   </li>
                 ))}
@@ -690,7 +690,7 @@ export default function Library() {
                                 {r.detail && <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{read(r.detail)}</span>}
                               </span>
                               {r.minutes ? <span className="shrink-0 text-[12px] text-muted-foreground">{t('libraryPage.minShort', { count: r.minutes, defaultValue: '{{count}} min' })}</span> : null}
-                              <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                              <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
                             </Link>
                           </li>
                         ))}

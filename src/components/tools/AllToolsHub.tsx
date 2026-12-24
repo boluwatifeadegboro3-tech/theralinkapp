@@ -171,7 +171,7 @@ function ToolCard({ tool, onClick, photo }: { tool: ToolDef; onClick: () => void
               <Clock className="h-3 w-3" aria-hidden /> {tool.time}
             </span>
           </div>
-          <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden />
+          <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180 transition-colors group-hover:text-primary" aria-hidden />
         </div>
       </div>
     </button>
@@ -517,7 +517,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
                       <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{tool.description}</span>
                     </span>
                     <span className="shrink-0 text-[12px] text-muted-foreground">{tool.time}</span>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                    <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
                   </button>
                 </li>
               ))}
