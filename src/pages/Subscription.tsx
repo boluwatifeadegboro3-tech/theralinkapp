@@ -1,5 +1,4 @@
 import { Check } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SubscriptionCard } from '@/components/subscription';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
@@ -78,12 +77,6 @@ export default function Subscription() {
           </div>
         </section>
 
-        {!hasLegacyPlan && (
-          <p className="mt-5 text-center text-[13px] text-muted-foreground">
-            {t('free.plusNote', 'Want to talk to Thera more? Thera Plus is optional: up to 1,000 replies a day for £4.99 a month.')}{' '}
-            <Link to="/settings#theraPlus" className="font-semibold text-forest underline underline-offset-2">{t('free.plusLink', 'See Thera Plus')}</Link>
-          </p>
-        )}
         <p className="mt-5 text-center text-[13px] text-muted-foreground">{t('free.sessions', "Paying for sessions with a therapist happens on their booking page.")}</p>
       </main>
     </div>

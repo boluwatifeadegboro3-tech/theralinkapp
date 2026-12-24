@@ -636,7 +636,10 @@
     "keptToast": "Thera Plus seguirá activo",
     "failed": "No ha funcionado. Inténtalo de nuevo.",
     "loadFailed": "No se pudo cargar tu plan.",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "none": "No tienes ninguna suscripción. Todo en Theralink está incluido.",
+    "subscription": "Suscripción",
+    "manage": "Gestionar o cancelar"
   },
   "profileOverview": {
     "you": "Tú",

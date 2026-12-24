@@ -784,7 +784,9 @@
       "nextShort": "Neste",
       "planShort": "Plan",
       "payments": "Betalinger",
-      "payShort": "Betaling"
+      "payShort": "Betaling",
+      "brief": "Før samtalen",
+      "briefShort": "Oversikt"
     },
     "goals": {
       "title": "Behandlingsmål",
@@ -3276,7 +3278,23 @@
     "toastSelectDateDescription": "Vennligst velg en dato for samtalen",
     "toastInvalidTimeTitle": "Ugyldig tidspunkt",
     "toastInvalidTimeDescription": "Vennligst velg en dato og et tidspunkt i fremtiden",
-    "toastScheduleFailedDescription": "Kunne ikke planlegge videosamtalen"
+    "toastScheduleFailedDescription": "Kunne ikke planlegge videosamtalen",
+    "bookTitle": "Bestill en samtale",
+    "withVideo": "med {{name}} · videosamtale",
+    "dayLabel": "Dag",
+    "timeLabel": "Klokkeslett",
+    "otherTime": "Et annet tidspunkt",
+    "lengthLabel": "Varighet",
+    "minutes": "minutter",
+    "customLength": "{{n}} minutter",
+    "noteFor": "Beskjed til {{name}}",
+    "optional": "valgfritt",
+    "notePlaceholder": "Noe å ta med eller tenke på før samtalen",
+    "paySummary": "{{name}} betaler honoraret ditt på {{fee}} for å bekrefte. Videolenken vises under Samtaler hos dere begge.",
+    "bookSummary": "Videolenken vises under Samtaler hos dere begge. Ingen app nødvendig.",
+    "sendTo": "Send til {{name}}",
+    "bookBtn": "Bestill samtale",
+    "chooseDay": "Velg en dag"
   },
   "taskManager": {
     "title": "Oppgaver",
@@ -3641,5 +3659,22 @@
     "secret": "Alle som har denne lenken, kan se samtaletidene dine, så hold den for deg selv. Hvis den blir delt ved en feil, bytt den ut.",
     "replace": "Bytt ut lenken",
     "turnOff": "Slå av"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Vi kunne ikke laste inn innsjekkingene. Prøv igjen senere.",
+    "noCheckIns": "Ingen innsjekkinger delt de siste ukene.",
+    "noWords": "Sjekket inn uten notat",
+    "sharingPending": "{{name}} har ikke valgt hva som skal deles med deg ennå, så det er lite å gå ut fra.",
+    "since": "Siden forrige samtale",
+    "nothingSince": "Ingenting delt siden dere møttes sist.",
+    "points": "Punkter å snakke om",
+    "youCouldAsk": "Du kan spørre",
+    "fromLast": "Fra forrige samtale",
+    "helped": "Hva som hjalp denne uken",
+    "checkIns": "Klientens innsjekkinger",
+    "checkInsHint": "Åpne en av dem for å lese hele samtalen.",
+    "changed": "Hva som har endret seg",
+    "recordOnly": "Skrevet direkte ut fra det {{name}} har valgt å dele, og notatene dine.",
+    "footer": "Satt sammen av Thera ut fra det {{name}} har valgt å dele, og notatene dine. Vurder det opp mot ditt eget skjønn."
   }
 }

@@ -629,7 +629,10 @@
     "cancelledToast": "Thera Plus itaisha tarehe {{date}}",
     "keptToast": "Thera Plus itaendelea",
     "failed": "Haikufanikiwa. Tafadhali jaribu tena.",
-    "loadFailed": "Mpango wako haukuweza kupakiwa."
+    "loadFailed": "Mpango wako haukuweza kupakiwa.",
+    "none": "Huna usajili wa kulipia. Kila kitu katika Theralink kimejumuishwa.",
+    "subscription": "Usajili wa kulipia",
+    "manage": "Simamia au ghairi"
   },
   "profileOverview": {
     "you": "Wewe",

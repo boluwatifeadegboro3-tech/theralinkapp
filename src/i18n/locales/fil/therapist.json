@@ -785,7 +785,9 @@
       "nextShort": "Susunod",
       "planShort": "Plano",
       "payments": "Mga Bayad",
-      "payShort": "Bayad"
+      "payShort": "Bayad",
+      "brief": "Bago ang session",
+      "briefShort": "Buod"
     },
     "goals": {
       "title": "Mga Layunin sa Paggamot",
@@ -3299,7 +3301,23 @@
     "toastSelectDateDescription": "Pakipili ng petsa para sa session",
     "toastInvalidTimeTitle": "Hindi wastong oras",
     "toastInvalidTimeDescription": "Pakipili ng petsa at oras sa hinaharap",
-    "toastScheduleFailedDescription": "Hindi na-iskedyul ang video session"
+    "toastScheduleFailedDescription": "Hindi na-iskedyul ang video session",
+    "bookTitle": "Mag-book ng session",
+    "withVideo": "kasama si {{name}} · video call",
+    "dayLabel": "Araw",
+    "timeLabel": "Oras",
+    "otherTime": "Ibang oras",
+    "lengthLabel": "Tagal",
+    "minutes": "minuto",
+    "customLength": "{{n}} minuto",
+    "noteFor": "Tala para kay {{name}}",
+    "optional": "opsyonal",
+    "notePlaceholder": "Anumang dadalhin o pag-iisipan bago ang session",
+    "paySummary": "Babayaran ni {{name}} ang fee mong {{fee}} para makumpirma. Lalabas ang video link sa mga session ninyong dalawa.",
+    "bookSummary": "Lalabas ang video link sa mga session ninyong dalawa. Hindi kailangan ng app.",
+    "sendTo": "Ipadala kay {{name}}",
+    "bookBtn": "I-book ang session",
+    "chooseDay": "Pumili ng araw"
   },
   "taskManager": {
     "title": "Mga Gawain",
@@ -3664,5 +3682,22 @@
     "secret": "Makikita ng sinumang may ganitong link ang mga oras ng session mo, kaya sa iyo lang dapat ito. Kung maibahagi ito nang hindi sinasadya, palitan ito.",
     "replace": "Palitan ang link",
     "turnOff": "I-off"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Hindi namin ma-load ang mga check-in ng client. Pakisubukang muli mamaya.",
+    "noCheckIns": "Walang ibinahaging check-in nitong nakaraang ilang linggo.",
+    "noWords": "Nag-check in nang walang tala",
+    "sharingPending": "Hindi pa napipili ni {{name}} kung ano ang ibabahagi sa iyo, kaya kaunti pa lang ang mapagbabatayan.",
+    "since": "Mula noong huling session",
+    "nothingSince": "Walang naibahagi mula noong huli kayong nagkita.",
+    "points": "Mga puntong pag-uusapan",
+    "youCouldAsk": "Puwede mong itanong",
+    "fromLast": "Mula sa huling session",
+    "helped": "Ang nakatulong ngayong linggo",
+    "checkIns": "Mga check-in ng client",
+    "checkInsHint": "Buksan ang alinman para mabasa ang buong usapan.",
+    "changed": "Ano ang nagbago",
+    "recordOnly": "Direktang isinulat mula sa piniling ibahagi ni {{name}} at sa mga tala mo.",
+    "footer": "Binuo ni Thera mula sa piniling ibahagi ni {{name}} at sa mga tala mo. Suriin ito ayon sa sarili mong pagpapasya."
   }
 }

@@ -844,7 +844,11 @@
       "course": "Cursus"
     },
     "backTo": "Terug naar {{section}}",
-    "unsavedWhat": "wat je in deze oefening hebt geschreven"
+    "unsavedWhat": "wat je in deze oefening hebt geschreven",
+    "pickTopic": "Kies een onderwerp",
+    "howToUse": "Zo gebruik je dit",
+    "howToUseBody": "Begin met de kortste. Helpt die, bewaar hem dan. Zo niet, probeer de volgende.",
+    "seeAllInTopic": "Bekijk alle {{count}} bij dit onderwerp"
   },
   "habitTracker": {
     "title": "Gewoontetracker",

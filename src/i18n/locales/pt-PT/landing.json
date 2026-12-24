@@ -142,7 +142,7 @@
     },
     "q4": {
       "question": "É realmente gratuito para meus clientes?",
-      "answer": "Os seus clientes não pagam nada para se ligarem a si, registarem como estão ou lhe enviarem mensagens. Se quiserem mais respostas da Thera, o Thera Plus é opcional e pago. O valor das sessões é definido por si. Consulte os <pricing>preços para terapeutas</pricing>."
+      "answer": "Os seus clientes não pagam nada para se ligarem a si, fazer check-in ou enviar-lhe mensagens. O valor das sessões é definido por si. Veja os <pricing>preços para terapeutas</pricing>."
     },
     "q5": {
       "question": "O que acontece com os dados do cliente se eu cancelar?",
@@ -160,7 +160,7 @@
       },
       "q2": {
         "question": "É realmente gratuito?",
-        "answer": "Sim. Tudo no Theralink é gratuito, com até 100 respostas por dia de Thera, o nosso companheiro de IA. Se quiser mais, o Thera Plus é opcional e dá até 1000 por dia por £4.99 por mês. Um terapeuta pode cobrar pelas suas sessões."
+        "answer": "Sim. Tudo no Theralink é gratuito, incluindo até 100 respostas por dia da Thera, a nossa companheira de IA. Um terapeuta pode cobrar pelas suas sessões."
       },
       "q3": {
         "question": "Minhas informações são privadas?",

@@ -67,7 +67,19 @@
     "weekCourseTitle": "اٹکاؤ سے نکلنے کا ایک ہفتہ",
     "weekCourseDescription": "سات دن تک روزانہ ایک سوال اور ایک عملی قدم۔ اپنی رفتار سے چلیں۔",
     "searching": "تلاش جاری ہے…",
-    "startHereReads": "شروعات کے مطالعے"
+    "startHereReads": "شروعات کے مطالعے",
+    "pickTopic": "ایک موضوع چنیں",
+    "nextCourse": "کورس",
+    "nextExercises": "مشقیں",
+    "nextExercisesTitle": "اس کے لیے مشقیں",
+    "nextPractice": "روزانہ مشق",
+    "nextPracticeTitle": "ہر روز دہرانے کے لیے ایک مختصر مشق",
+    "takeItFurther": "ایک قدم آگے بڑھیں",
+    "takeItFurtherLead": "پڑھنے سے مدد ملتی ہے۔ اس پر عمل کرنے سے اور زیادہ مدد ملتی ہے۔",
+    "whereToStart": "کہاں سے شروع کریں",
+    "whereToStartBody": "ایک تحریر پڑھیں، پھر آخر میں دیا گیا مشورہ آزمائیں۔ ہر تحریر پڑھنے میں چند منٹ لگتے ہیں۔",
+    "minShort": "{{count}} منٹ",
+    "seeAllArea": "{{area}} میں سب کچھ دیکھیں"
   },
   "list": {
     "recommended": "آپ کے لیے تجویز کردہ",

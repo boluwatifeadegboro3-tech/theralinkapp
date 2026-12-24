@@ -35,7 +35,7 @@
     "retryHint": "Ese mensaje no se envió. Por favor intenta de nuevo.",
     "connectionIssue": "Problema de conexión",
     "deleteError": "Error al eliminar la conversación",
-    "upgradePlus": "Tus respuestas gratuitas vuelven mañana, o consigue Thera Plus para tener hasta 1,000 al día."
+    "upgradePlus": "Las respuestas de Thera vuelven mañana."
   },
   "suggestions": {
     "title": "Temas Sugeridos",
@@ -349,5 +349,9 @@
     "urgentDescription": "Si estás en crisis o no te sientes a salvo, busca ayuda inmediata.",
     "getHelp": "Obtener ayuda ahora",
     "placeholder": "Cuenta lo que tienes en mente..."
+  },
+  "dailyLimit": {
+    "title": "Has llegado al límite de respuestas de Thera por hoy",
+    "body": "Vuelven mañana. Tus Herramientas, los Momentos y la Biblioteca siguen aquí para ti ahora."
   }
 }

@@ -523,7 +523,9 @@
       "nextShort": "Siguiente",
       "planShort": "Plan",
       "payments": "Pagos",
-      "payShort": "Pagar"
+      "payShort": "Pagar",
+      "brief": "Antes de la sesión",
+      "briefShort": "Resumen"
     },
     "goals": {
       "title": "Objetivos de Tratamiento",
@@ -3292,7 +3294,23 @@
     "toastSelectDateDescription": "Por favor selecciona una fecha para la sesión",
     "toastInvalidTimeTitle": "Hora inválida",
     "toastInvalidTimeDescription": "Por favor selecciona una fecha y hora futuras",
-    "toastScheduleFailedDescription": "No se pudo programar la sesión de video"
+    "toastScheduleFailedDescription": "No se pudo programar la sesión de video",
+    "bookTitle": "Reservar una sesión",
+    "withVideo": "con {{name}} · videollamada",
+    "dayLabel": "Día",
+    "timeLabel": "Hora",
+    "otherTime": "Otra hora",
+    "lengthLabel": "Duración",
+    "minutes": "minutos",
+    "customLength": "{{n}} minutos",
+    "noteFor": "Nota para {{name}}",
+    "optional": "opcional",
+    "notePlaceholder": "Algo que traer o en lo que pensar antes",
+    "paySummary": "{{name}} paga tu tarifa de {{fee}} para confirmar. El enlace de video aparece en las sesiones de ambas partes.",
+    "bookSummary": "El enlace de video aparece en las sesiones de ambas partes. No hace falta ninguna aplicación.",
+    "sendTo": "Enviar a {{name}}",
+    "bookBtn": "Reservar sesión",
+    "chooseDay": "Elige un día"
   },
   "taskManager": {
     "title": "Tareas",
@@ -3657,5 +3675,22 @@
     "secret": "Cualquiera que tenga este enlace puede ver los horarios de tus sesiones, así que no lo compartas. Si se comparte por error, reemplázalo.",
     "replace": "Reemplazar enlace",
     "turnOff": "Desactivar"
+  },
+  "guideBrief": {
+    "checkInsFailed": "No hemos podido cargar sus registros. Inténtalo de nuevo más tarde.",
+    "noCheckIns": "No se ha compartido ningún registro en las últimas semanas.",
+    "noWords": "Registro sin nota",
+    "sharingPending": "{{name}} aún no ha elegido qué compartir contigo, así que hay poca información.",
+    "since": "Desde la última sesión",
+    "nothingSince": "No se ha compartido nada desde el último encuentro.",
+    "points": "Temas para hablar",
+    "youCouldAsk": "Podrías preguntar",
+    "fromLast": "De la última sesión",
+    "helped": "Lo que ayudó esta semana",
+    "checkIns": "Sus registros",
+    "checkInsHint": "Abre cualquiera para leer la conversación completa.",
+    "changed": "Qué ha cambiado",
+    "recordOnly": "Escrito directamente a partir de lo que {{name}} eligió compartir y de tus notas.",
+    "footer": "Preparado por Thera a partir de lo que {{name}} eligió compartir y de tus notas. Contrástalo con tu propio criterio."
   }
 }

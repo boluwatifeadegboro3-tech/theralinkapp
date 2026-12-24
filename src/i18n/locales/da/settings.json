@@ -629,7 +629,10 @@
     "cancelledToast": "Thera Plus slutter {{date}}",
     "keptToast": "Thera Plus fortsætter",
     "failed": "Det virkede ikke. Prøv igen.",
-    "loadFailed": "Dit abonnement kunne ikke indlæses."
+    "loadFailed": "Dit abonnement kunne ikke indlæses.",
+    "none": "Du har intet abonnement. Alt i Theralink er inkluderet.",
+    "subscription": "Abonnement",
+    "manage": "Administrer eller opsig"
   },
   "profileOverview": {
     "you": "Dig",

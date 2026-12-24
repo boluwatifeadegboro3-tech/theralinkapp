@@ -35,7 +35,7 @@
     "retryHint": "Diese Nachricht wurde nicht gesendet. Bitte versuche es erneut.",
     "connectionIssue": "Verbindungsproblem",
     "deleteError": "Fehler beim Löschen der Unterhaltung",
-    "upgradePlus": "Deine kostenlosen Antworten gibt es morgen wieder, oder hol dir Thera Plus für bis zu 1.000 pro Tag."
+    "upgradePlus": "Ab morgen antwortet Thera dir wieder."
   },
   "suggestions": {
     "title": "Vorgeschlagene Themen",
@@ -349,5 +349,9 @@
     "urgentDescription": "Wenn du in einer Krise bist oder dich nicht sicher fühlst, hol dir bitte sofort Hilfe.",
     "getHelp": "Jetzt Hilfe holen",
     "placeholder": "Erzähl, was dich beschäftigt..."
+  },
+  "dailyLimit": {
+    "title": "Du hast die heutigen Antworten von Thera aufgebraucht",
+    "body": "Morgen geht es weiter. Dein Werkzeugkasten, die Momente und die Bibliothek sind auch jetzt für dich da."
   }
 }

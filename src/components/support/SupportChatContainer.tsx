@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import { ChatMessage } from './ChatMessage';
 import { ChatInput } from './ChatInput';
-import { TheraPlusUpgradeCard } from './TheraPlusUpgradeCard';
+import { DailyLimitNote } from './DailyLimitNote';
 import { ConversationList } from './ConversationList';
 import { TypingIndicator } from './TypingIndicator';
 import { useSupportChat } from '@/hooks/useSupportChat';
@@ -128,17 +128,6 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
     return () => { cancelled = true; };
   }, [searchParams, setSearchParams, primeFromCheckIn, primeFromContext]);
 
-  // Back from Stripe after starting Thera Plus (create-thera-plus-checkout).
-  useEffect(() => {
-    const plus = searchParams.get('plus');
-    if (plus !== 'success' && plus !== 'cancelled') return;
-    toast(plus === 'success'
-      ? { title: t('support:theraPlus.onTitle', 'Thera Plus is on'), description: t('support:theraPlus.onBody', 'You can now have up to 1,000 Thera replies a day. It can take a minute to start. See your plan in Settings.') }
-      : { title: t('support:theraPlus.cancelledTitle', 'No payment was taken'), description: t('support:theraPlus.cancelledBody', 'You can get Thera Plus any time from Settings.') });
-    const next = new URLSearchParams(searchParams);
-    next.delete('plus');
-    setSearchParams(next, { replace: true });
-  }, [searchParams, setSearchParams, toast, t]);
 
   useLayoutEffect(() => {
     if (scrollModeRef.current === 'top' && scrollRef.current) {
@@ -156,7 +145,7 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
     if (!allowed) {
       toast({
         title: t('support:messages.limitReached', 'Daily limit reached'),
-        description: t('support:messages.upgradePlus', 'Your free replies start again tomorrow, or get Thera Plus for up to 1,000 a day.'),
+        description: t('support:messages.upgradePlus', 'Your Thera replies start again tomorrow.'),
         variant: 'destructive',
       });
       return;
@@ -406,7 +395,7 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
           </div>
 
           <div className="shrink-0 w-full border-t border-border/60 bg-background">
-            {dailyLimitReached && <div className="px-4 pt-3"><TheraPlusUpgradeCard /></div>}
+            {dailyLimitReached && <div className="px-4 pt-3"><DailyLimitNote /></div>}
             {undelivered?.serviceDown && <TheraUnavailable hasTherapist={hasTherapist} />}
             <ChatInput
               onSend={handleSendMessage}

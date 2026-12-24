@@ -523,7 +523,9 @@
       "nextShort": "Weiter",
       "planShort": "Plan",
       "payments": "Zahlungen",
-      "payShort": "Zahlen"
+      "payShort": "Zahlen",
+      "brief": "Vor der Sitzung",
+      "briefShort": "Briefing"
     },
     "goals": {
       "title": "Behandlungsziele",
@@ -3292,7 +3294,23 @@
     "toastSelectDateDescription": "Bitte wähle ein Datum für die Sitzung",
     "toastInvalidTimeTitle": "Ungültige Uhrzeit",
     "toastInvalidTimeDescription": "Bitte wähle ein zukünftiges Datum und Uhrzeit",
-    "toastScheduleFailedDescription": "Videositzung konnte nicht geplant werden"
+    "toastScheduleFailedDescription": "Videositzung konnte nicht geplant werden",
+    "bookTitle": "Sitzung buchen",
+    "withVideo": "mit {{name}} · Videoanruf",
+    "dayLabel": "Tag",
+    "timeLabel": "Uhrzeit",
+    "otherTime": "Andere Uhrzeit",
+    "lengthLabel": "Dauer",
+    "minutes": "Minuten",
+    "customLength": "{{n}} Minuten",
+    "noteFor": "Notiz für {{name}}",
+    "optional": "optional",
+    "notePlaceholder": "Was vorher zu bedenken oder mitzubringen ist",
+    "paySummary": "{{name}} zahlt zur Bestätigung dein Honorar von {{fee}}. Der Videolink erscheint bei euch beiden unter Sitzungen.",
+    "bookSummary": "Der Videolink erscheint bei euch beiden unter Sitzungen. Keine App nötig.",
+    "sendTo": "An {{name}} senden",
+    "bookBtn": "Sitzung buchen",
+    "chooseDay": "Tag auswählen"
   },
   "taskManager": {
     "title": "Aufgaben",
@@ -3657,5 +3675,22 @@
     "secret": "Alle, die diesen Link haben, können deine Sitzungszeiten sehen, also behalte ihn für dich. Wenn er versehentlich geteilt wird, ersetze ihn.",
     "replace": "Link ersetzen",
     "turnOff": "Ausschalten"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Die Check-ins konnten nicht geladen werden. Bitte versuche es später noch einmal.",
+    "noCheckIns": "In den letzten Wochen wurden keine Check-ins geteilt.",
+    "noWords": "Check-in ohne Notiz",
+    "sharingPending": "{{name}} hat noch nicht ausgewählt, was mit dir geteilt werden soll. Deshalb gibt es hier bisher nur wenig.",
+    "since": "Seit der letzten Sitzung",
+    "nothingSince": "Seit eurem letzten Treffen wurde nichts geteilt.",
+    "points": "Gesprächspunkte",
+    "youCouldAsk": "Du könntest fragen",
+    "fromLast": "Aus der letzten Sitzung",
+    "helped": "Was diese Woche geholfen hat",
+    "checkIns": "Geteilte Check-ins",
+    "checkInsHint": "Öffne einen Check-in, um das ganze Gespräch zu lesen.",
+    "changed": "Was sich verändert hat",
+    "recordOnly": "Direkt aus dem, was {{name}} teilen wollte, und deinen Notizen geschrieben.",
+    "footer": "Von Thera zusammengestellt aus dem, was {{name}} teilen wollte, und deinen Notizen. Prüfe es anhand deiner eigenen Einschätzung."
   }
 }

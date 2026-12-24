@@ -3,6 +3,7 @@ import { safeReturnRoute, withReturnRoute } from '@/lib/returnRoute';
 import { canGoBackInApp } from '@/lib/navStack';
 import { sectionPhoto } from './sectionPhotos';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import { TopicPicker } from '@/components/layout/TopicPicker';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useHideRepeatedToolTitle } from '@/hooks/useHideRepeatedToolTitle';
 import { Clock, ChevronRight, ArrowLeft, Star, Bookmark, BookOpen } from 'lucide-react';
@@ -177,6 +178,9 @@ function ToolCard({ tool, onClick, photo }: { tool: ToolDef; onClick: () => void
   );
 }
 
+/** Topic names short enough to sit under a round photo. */
+const shortTopic = (label: string) => label.replace(/ right now$/i, '').replace(/^Stuck in a thought$/i, 'Stuck in a thought').replace(/ & /g, ' and ');
+
 // ─── Main hub ────────────────────────────────────────────────────────────────
 export interface HubNav { title: string; back: () => void; /** The open exercise shows its own photo header with a back button. */ hero?: boolean }
 
@@ -193,6 +197,8 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   const [therapistAssignment, setTherapistAssignment] = useState<Assignment | null>(null);
   // Opened straight into a tool from elsewhere: back leaves to where the person came from.
   const [openedDirectly, setOpenedDirectly] = useState(false);
+  // Opened from the topic picker: back returns to the picker, not the full list.
+  const fromPicker = useRef(false);
   // Each exercise keeps its own typed state, so the hub watches typing inside
   // the open exercise and asks before anything would throw it away.
   const { onInputCapture, hasUnsavedWork, reset: resetTypedWork } = useTypedWorkTracker();
@@ -221,7 +227,10 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
       if (canGoBackInApp()) navigate(-1);
       else if (returnTo) navigate(returnTo, { replace: true });
       else setActiveToolId(null);
-    } else setActiveToolId(null);
+    } else {
+      setActiveToolId(null);
+      if (fromPicker.current) { fromPicker.current = false; setActiveSectionId(null); }
+    }
   }), [leaveTool, openedDirectly, returnTo, navigate]);
   const sectionReturn = (sectionId: string) => {
     const params = new URLSearchParams(searchParams);
@@ -309,6 +318,18 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   }, [activeSectionId, activeToolId, therapistAssignment, onActiveChange]);
 
   const activeSection = SECTIONS.find((s) => s.id === activeSectionId);
+  const [pickedId, setPickedId] = useState<string | null>(null);
+  const pickedSection = SECTIONS.find((s) => s.id === pickedId) ?? SECTIONS[0];
+  const openFromPicker = (sectionId: string, tool: ToolDef) => {
+    if (tool.externalPath) {
+      const back = sectionReturn(sectionId);
+      navigate(`${tool.externalPath}${tool.externalPath.includes('?') ? '&' : '?'}returnTo=${encodeURIComponent(back)}`);
+      return;
+    }
+    fromPicker.current = true;
+    setActiveSectionId(sectionId);
+    setActiveToolId(tool.id);
+  };
   const activeTool = activeSection?.tools.find((t) => t.id === activeToolId);
   const toolFrameRef = useRef<HTMLDivElement>(null);
   useHideRepeatedToolTitle(toolFrameRef, activeTool?.id);
@@ -465,26 +486,50 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
         onUnbookmark={(toolId) => setToolBookmarked(toolId, false)}
       />
 
-      {/* Category photo cards */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {SECTIONS.map((section) => (
-          <button
-            key={section.id}
-            onClick={() => setActiveSectionId(section.id)}
-            className="on-photo group relative h-36 overflow-hidden rounded-2xl text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-          >
-            <img src={sectionPhoto(section.id)} alt="" loading="lazy" decoding="async" aria-hidden className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />
-            <span className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/35 to-transparent" aria-hidden />
-            <span className="absolute right-3 top-3 rounded-full bg-background/90 px-2 py-0.5 text-[11px] font-medium text-foreground">
-              {section.tools.length}
-            </span>
-            <span className="absolute inset-x-0 bottom-0 p-4">
-              <span className="block text-base font-semibold leading-tight text-background">{section.label}</span>
-              <span className="mt-1 block line-clamp-2 text-xs leading-snug text-background/85">{section.subtitle}</span>
-            </span>
-          </button>
-        ))}
-      </div>
+      {/* Pick a topic, then its exercises show underneath (like the focus areas). */}
+      <TopicPicker
+        label={t('allToolsHub.pickTopic', 'Pick a topic')}
+        items={SECTIONS.map((section) => ({ id: section.id, label: shortTopic(section.label), image: sectionPhoto(section.id) }))}
+        selected={pickedSection?.id ?? ''}
+        onSelect={setPickedId}
+      />
+      {pickedSection && (
+        <div>
+          <section aria-labelledby="picked-topic" className="overflow-hidden rounded-[24px] border border-card-border bg-card">
+            <div className="px-5 pb-2 pt-5">
+              <h3 id="picked-topic" className="font-display text-[21px] leading-tight text-foreground">{pickedSection.label}</h3>
+              <p className="mt-1 text-[14px] leading-snug text-muted-foreground">{pickedSection.subtitle}</p>
+            </div>
+            <p className="mx-5 my-3 rounded-[14px] bg-sage-pale/70 px-4 py-3 text-[13.5px] leading-relaxed text-forest">
+              <span className="mb-0.5 block text-[11px] font-bold uppercase tracking-[0.1em] text-sage">{t('allToolsHub.howToUse', 'How to use')}</span>
+              {t('allToolsHub.howToUseBody', 'Start with the shortest one. If it helps, save it. If not, try the next.')}
+            </p>
+            <ul>
+              {pickedSection.tools.slice(0, 5).map((tool) => (
+                <li key={tool.id} className="border-t border-border/50">
+                  <button
+                    type="button"
+                    onClick={() => openFromPicker(pickedSection.id, tool)}
+                    className="flex w-full items-center gap-3 px-5 py-4 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[15px] font-semibold leading-snug text-foreground">{tool.title}</span>
+                      <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{tool.description}</span>
+                    </span>
+                    <span className="shrink-0 text-[12px] text-muted-foreground">{tool.time}</span>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+          {pickedSection.tools.length > 5 && (
+            <button type="button" onClick={() => setActiveSectionId(pickedSection.id)} className="mt-3 w-full rounded-full border border-card-border bg-card py-3.5 text-[15px] font-semibold text-forest transition-colors hover:bg-muted/40">
+              {t('allToolsHub.seeAllInTopic', { defaultValue: 'See all {{count}} in this topic', count: pickedSection.tools.length })}
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }

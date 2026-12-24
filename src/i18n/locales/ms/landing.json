@@ -167,7 +167,7 @@
     },
     "q4": {
       "question": "Adakah ia benar-benar percuma untuk klien saya?",
-      "answer": "Klien anda tidak membayar apa-apa untuk menyertai anda, mendaftar masuk atau menghantar mesej kepada anda. Jika mereka mahu lebih banyak balasan daripada Thera, Thera Plus adalah pilihan dan berbayar. Yuran sesi anda tetapkan sendiri. Lihat <pricing>harga ahli terapi</pricing>."
+      "answer": "Klien anda tidak membayar apa-apa untuk menyertai anda, membuat semakan atau menghantar mesej kepada anda. Yuran sesi anda tetapkan sendiri. Lihat <pricing>harga untuk ahli terapi</pricing>."
     },
     "q5": {
       "question": "Apakah yang berlaku kepada data klien jika saya membatalkan langganan?",
@@ -185,7 +185,7 @@
       },
       "q2": {
         "question": "Adakah ia benar-benar percuma?",
-        "answer": "Ya. Semua dalam Theralink adalah percuma, dengan sehingga 100 balasan sehari daripada Thera, teman AI kami. Jika anda mahu lebih, Thera Plus adalah pilihan dan memberi sehingga 1,000 sehari dengan £4.99 sebulan. Ahli terapi mungkin mengenakan bayaran untuk sesi mereka."
+        "answer": "Ya. Semua yang ada dalam Theralink adalah percuma, termasuk sehingga 100 balasan sehari daripada Thera, teman AI kami. Ahli terapi mungkin mengenakan bayaran untuk sesi mereka."
       },
       "q3": {
         "question": "Adakah maklumat saya peribadi?",

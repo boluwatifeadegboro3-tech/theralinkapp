@@ -523,7 +523,9 @@
       "nextShort": "다음",
       "planShort": "계획",
       "payments": "결제",
-      "payShort": "결제"
+      "payShort": "결제",
+      "brief": "세션 전에",
+      "briefShort": "요약"
     },
     "goals": {
       "title": "치료 목표",
@@ -3292,7 +3294,23 @@
     "toastSelectDateDescription": "세션을 위한 날짜를 선택해 주세요",
     "toastInvalidTimeTitle": "잘못된 시간",
     "toastInvalidTimeDescription": "미래의 날짜와 시간을 선택해 주세요",
-    "toastScheduleFailedDescription": "화상 세션 예약에 실패했습니다"
+    "toastScheduleFailedDescription": "화상 세션 예약에 실패했습니다",
+    "bookTitle": "세션 예약",
+    "withVideo": "{{name}}님과 · 화상 통화",
+    "dayLabel": "날짜",
+    "timeLabel": "시간",
+    "otherTime": "다른 시간",
+    "lengthLabel": "길이",
+    "minutes": "분",
+    "customLength": "{{n}}분",
+    "noteFor": "{{name}}님에게 남기는 메모",
+    "optional": "선택",
+    "notePlaceholder": "미리 준비하거나 생각해 볼 것",
+    "paySummary": "{{name}}님이 상담료 {{fee}}를 결제하면 확정돼요. 화상 링크는 두 분의 세션에 모두 표시돼요.",
+    "bookSummary": "화상 링크는 두 분의 세션에 모두 표시돼요. 앱은 필요 없어요.",
+    "sendTo": "{{name}}님에게 보내기",
+    "bookBtn": "세션 예약하기",
+    "chooseDay": "날짜를 선택하세요"
   },
   "taskManager": {
     "title": "작업",
@@ -3657,5 +3675,22 @@
     "secret": "이 링크가 있는 사람은 누구나 세션 시간을 볼 수 있으니, 다른 사람에게 알려 주지 마세요. 실수로 공유되었다면 링크를 교체하세요.",
     "replace": "링크 교체",
     "turnOff": "끄기"
+  },
+  "guideBrief": {
+    "checkInsFailed": "체크인을 불러오지 못했어요. 나중에 다시 시도해 주세요.",
+    "noCheckIns": "최근 몇 주 동안 공유된 체크인이 없어요.",
+    "noWords": "메모 없이 체크인함",
+    "sharingPending": "{{name}}님이 무엇을 공유할지 아직 선택하지 않아서 참고할 내용이 많지 않아요.",
+    "since": "지난 세션 이후",
+    "nothingSince": "지난 만남 이후 공유된 내용이 없어요.",
+    "points": "이야기해 볼 점",
+    "youCouldAsk": "이렇게 물어볼 수 있어요",
+    "fromLast": "지난 세션에서",
+    "helped": "이번 주에 도움이 된 것",
+    "checkIns": "내담자의 체크인",
+    "checkInsHint": "하나를 열면 대화 전체를 읽을 수 있어요.",
+    "changed": "달라진 점",
+    "recordOnly": "{{name}}님이 공유하기로 한 내용과 선생님의 메모를 그대로 바탕으로 작성했어요.",
+    "footer": "{{name}}님이 공유하기로 한 내용과 선생님의 메모를 바탕으로 Thera가 정리했어요. 직접 판단하여 확인해 주세요."
   }
 }

@@ -167,7 +167,7 @@
     },
     "q4": {
       "question": "Är det verkligen gratis för mina klienter?",
-      "answer": "Dina klienter betalar inget för att ansluta till dig, checka in eller skriva till dig. Vill de ha fler svar från Thera är Thera Plus ett frivilligt tillägg som kostar. Du bestämmer själv priset för dina sessioner. Se <pricing>priser för terapeuter</pricing>."
+      "answer": "Dina klienter betalar ingenting för att ansluta till dig, checka in eller skicka meddelanden till dig. Priset för sessionerna bestämmer du själv. Se <pricing>priser för terapeuter</pricing>."
     },
     "q5": {
       "question": "Vad händer med klientdata om jag avslutar mitt konto?",
@@ -185,7 +185,7 @@
       },
       "q2": {
         "question": "Är det verkligen gratis?",
-        "answer": "Ja. Allt i Theralink är gratis, med upp till 100 svar om dagen från Thera, vår AI-följeslagare. Vill du ha mer är Thera Plus ett tillval som ger upp till 1 000 om dagen för £4.99 i månaden. En terapeut kan ta betalt för sina sessioner."
+        "answer": "Ja. Allt i Theralink är gratis, inklusive upp till 100 svar om dagen från Thera, vår AI-följeslagare. En terapeut kan ta betalt för sina sessioner."
       },
       "q3": {
         "question": "Är min information privat?",

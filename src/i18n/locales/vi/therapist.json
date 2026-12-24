@@ -554,7 +554,9 @@
       "nextShort": "Tiếp",
       "planShort": "Kế hoạch",
       "payments": "Thanh toán",
-      "payShort": "Trả phí"
+      "payShort": "Trả phí",
+      "brief": "Trước buổi trị liệu",
+      "briefShort": "Tóm tắt"
     },
     "goals": {
       "title": "Mục tiêu điều trị",
@@ -3292,7 +3294,23 @@
     "toastSelectDateDescription": "Vui lòng chọn một ngày cho phiên này",
     "toastInvalidTimeTitle": "Thời gian không hợp lệ",
     "toastInvalidTimeDescription": "Vui lòng chọn ngày và giờ trong tương lai",
-    "toastScheduleFailedDescription": "Không thể lên lịch phiên video"
+    "toastScheduleFailedDescription": "Không thể lên lịch phiên video",
+    "bookTitle": "Đặt buổi trị liệu",
+    "withVideo": "với {{name}} · cuộc gọi video",
+    "dayLabel": "Ngày",
+    "timeLabel": "Giờ",
+    "otherTime": "Giờ khác",
+    "lengthLabel": "Thời lượng",
+    "minutes": "phút",
+    "customLength": "{{n}} phút",
+    "noteFor": "Ghi chú cho {{name}}",
+    "optional": "không bắt buộc",
+    "notePlaceholder": "Điều cần mang theo hoặc suy nghĩ trước",
+    "paySummary": "{{name}} thanh toán mức phí {{fee}} của bạn để xác nhận. Liên kết video sẽ hiện trong mục Buổi trị liệu của cả hai.",
+    "bookSummary": "Liên kết video sẽ hiện trong mục Buổi trị liệu của cả hai. Không cần ứng dụng.",
+    "sendTo": "Gửi cho {{name}}",
+    "bookBtn": "Đặt buổi",
+    "chooseDay": "Chọn một ngày"
   },
   "taskManager": {
     "title": "Nhiệm vụ",
@@ -3657,5 +3675,22 @@
     "secret": "Bất kỳ ai có liên kết này đều xem được giờ các buổi trị liệu của bạn, vì vậy hãy giữ nó cho riêng mình. Nếu lỡ chia sẻ nhầm, hãy thay liên kết.",
     "replace": "Thay liên kết",
     "turnOff": "Tắt"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Chúng tôi không tải được các lần điểm danh của khách hàng. Vui lòng thử lại sau.",
+    "noCheckIns": "Không có lần điểm danh nào được chia sẻ trong vài tuần qua.",
+    "noWords": "Đã điểm danh, không kèm ghi chú",
+    "sharingPending": "{{name}} chưa chọn sẽ chia sẻ gì với bạn, nên hiện có rất ít thông tin.",
+    "since": "Từ buổi trước đến nay",
+    "nothingSince": "Chưa có gì được chia sẻ kể từ lần gặp trước.",
+    "points": "Những điều nên trao đổi",
+    "youCouldAsk": "Bạn có thể hỏi",
+    "fromLast": "Từ buổi trước",
+    "helped": "Điều đã giúp ích tuần này",
+    "checkIns": "Các lần điểm danh của khách hàng",
+    "checkInsHint": "Mở bất kỳ lần nào để đọc toàn bộ cuộc trò chuyện.",
+    "changed": "Điều đã thay đổi",
+    "recordOnly": "Viết trực tiếp từ những gì {{name}} chọn chia sẻ và ghi chú của bạn.",
+    "footer": "Thera tổng hợp từ những gì {{name}} chọn chia sẻ và ghi chú của bạn. Hãy đối chiếu với nhận định của chính bạn."
   }
 }

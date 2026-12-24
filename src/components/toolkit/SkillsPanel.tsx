@@ -11,6 +11,8 @@ import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { finishFocusStep } from '@/lib/focusActionPlan';
+import { ChevronRight } from 'lucide-react';
+import { TopicPicker } from '@/components/layout/TopicPicker';
 
 /** Practising a skill this many times counts it as learned. */
 const LEARNED_AT = 5;
@@ -56,6 +58,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
   const focusStepId = params.get('from') === 'right_now' ? params.get('step') : null;
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [pickedGroup, setPickedGroup] = useState<string | null>(() => params.get('group'));
 
   // Opening a skill straight from the finder: start the practice itself
   // rather than dropping the person into a filtered list.
@@ -88,77 +91,68 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
     setSelectedSkill(skill);
     setIsModalOpen(true);
   };
-  const progress = (id: string) => {
-    const n = getSkillPracticeCount(id);
-    if (n >= LEARNED_AT) return t('skillsPanel.learned', 'Learned');
-    if (n > 0) return t('skillsPanel.progressOf', { count: n, total: LEARNED_AT, defaultValue: '{{count}} of {{total}}' });
-    return null;
-  };
   // One skill to start with: something already begun, otherwise the first not yet tried.
   const suggestion = skills.find((s) => { const n = getSkillPracticeCount(s.id); return n > 0 && n < LEARNED_AT; })
     ?? skills.find((s) => getSkillPracticeCount(s.id) === 0) ?? null;
 
-  const tile = (skill: Skill, index: number) => {
-    const img = imageFor(skill.category, index);
-    const p = progress(skill.id);
+  const groups = PRACTICE_GROUPS.filter((g) => skills.some((s) => g.categories.includes(s.category)));
+  const suggestedGroup = suggestion ? groups.find((g) => g.categories.includes(suggestion.category))?.id : undefined;
+  const picked = groups.find((g) => g.id === pickedGroup) ?? groups.find((g) => g.id === suggestedGroup) ?? groups[0];
+  const list = picked ? skills.filter((s) => picked.categories.includes(s.category)) : [];
+
+  const dots = (id: string) => {
+    const n = Math.min(getSkillPracticeCount(id), LEARNED_AT);
+    if (!n) return null;
     return (
-      <button
-        key={skill.id}
-        type="button"
-        onClick={() => open(skill)}
-        className="on-photo tap group relative flex h-[200px] min-w-0 flex-col justify-end overflow-hidden rounded-2xl border border-card-border bg-card text-left shadow-soft transition-shadow hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        {img && <img src={img} alt="" width={400} height={300} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />}
-        <span className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/25 to-transparent" aria-hidden="true" />
-        {p && <span className="absolute left-3 top-3 rounded-lg bg-card px-2 py-0.5 text-[11px] font-semibold text-forest">{p}</span>}
-        <span className="relative p-3">
-          <span className="block font-display text-[17px] leading-tight text-background">{read(skill.name)}</span>
-          {skill.description && <span className="mt-1 line-clamp-2 text-[12px] leading-snug text-background/90">{read(skill.description)}</span>}
-          <span className="mt-1 block text-[12px] font-semibold text-background/80">{t('skillsPanel.minutes', { count: skill.duration_minutes, defaultValue: '{{count}} min' })}</span>
-        </span>
-      </button>
+      <span className="mt-1.5 flex items-center gap-1" aria-label={n >= LEARNED_AT ? t('skillsPanel.learned', 'Learned') : t('skillsPanel.practisedSome', 'Practised before')}>
+        {Array.from({ length: LEARNED_AT }, (_, i) => <span key={i} className={`h-1.5 w-4 rounded-full ${i < n ? 'bg-forest' : 'bg-border'}`} aria-hidden="true" />)}
+      </span>
     );
   };
 
   return (
-    <div className="space-y-8">
-      {suggestion && (
-        <button
-          type="button"
-          onClick={() => open(suggestion)}
-          className="on-photo tap relative flex h-[220px] w-full flex-col justify-end overflow-hidden rounded-3xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          {imageFor(suggestion.category, 0) && <img src={imageFor(suggestion.category, 0)} alt="" width={800} height={400} className="absolute inset-0 h-full w-full object-cover" />}
-          <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/30 to-transparent" aria-hidden="true" />
-          <span className="relative flex items-end justify-between gap-3 p-5">
-            <span className="min-w-0">
-              <span className="block text-[13px] font-semibold text-background/85">{t('skillsPanel.practiseToday', 'Practise today')}</span>
-              <span className="block font-display text-[24px] leading-tight text-background">{suggestion.name}</span>
-              {suggestion.description && <span className="mt-1 line-clamp-2 text-[13px] leading-snug text-background/90">{suggestion.description}</span>}
-              <span className="block text-[13px] text-background/85">{t('skillsPanel.minutes', { count: suggestion.duration_minutes, defaultValue: '{{count}} min' })}</span>
-            </span>
-            <span className="shrink-0 rounded-2xl bg-card px-4 py-2.5 text-[14px] font-semibold text-forest">{t('skillsPanel.start', 'Start')}</span>
-          </span>
-        </button>
-      )}
-
+    <div className="space-y-6">
       {isLoading ? (
-        <div className="grid grid-cols-2 gap-2.5">
-          {[0, 1, 2, 3].map((i) => <div key={i} className="h-[200px] animate-pulse rounded-2xl bg-muted" />)}
+        <div className="space-y-3" aria-hidden="true">
+          <div className="h-[100px] animate-pulse rounded-2xl bg-muted" />
+          <div className="h-[280px] animate-pulse rounded-[24px] bg-muted" />
         </div>
       ) : (
-        PRACTICE_GROUPS.map((group) => {
-          const list = skills.filter((s) => group.categories.includes(s.category));
-          if (list.length === 0) return null;
-          return (
-            <section key={group.id} aria-labelledby={`skills-${group.id}`}>
-              <h3 id={`skills-${group.id}`} className="font-display text-[22px] leading-tight text-foreground">{say(group.label)}</h3>
-              <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
-                {list.map((skill, i) => tile(skill, i))}
+        <>
+          <TopicPicker
+            label={t('skillsPanel.pickTopic', 'Pick a topic')}
+            items={groups.map((g) => ({ id: g.id, label: say(g.label), image: imageFor(g.categories[0], 0) ?? '' }))}
+            selected={picked?.id ?? ''}
+            onSelect={setPickedGroup}
+          />
+          {picked && (
+            <section aria-labelledby="picked-practice" className="overflow-hidden rounded-[24px] border border-card-border bg-card">
+              <div className="px-5 pb-2 pt-5">
+                <h3 id="picked-practice" className="font-display text-[21px] leading-tight text-foreground">{say(picked.label)}</h3>
+                <p className="mt-1 text-[14px] leading-snug text-muted-foreground">{t('skillsPanel.groupLead', 'Short practices to repeat. They get easier each time.')}</p>
               </div>
+              <p className="mx-5 my-3 rounded-[14px] bg-sage-pale/70 px-4 py-3 text-[13.5px] leading-relaxed text-forest">
+                <span className="mb-0.5 block text-[11px] font-bold uppercase tracking-[0.1em] text-sage">{t('skillsPanel.howToUse', 'How to use')}</span>
+                {t('skillsPanel.howToUseBody', 'Pick one and do it once a day for a week. After five times it usually starts to feel natural.')}
+              </p>
+              <ul>
+                {list.map((skill) => (
+                  <li key={skill.id} className="border-t border-border/50">
+                    <button type="button" onClick={() => open(skill)} className="flex w-full items-center gap-3 px-5 py-4 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[15px] font-semibold leading-snug text-foreground">{read(skill.name)}</span>
+                        {skill.description && <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{read(skill.description)}</span>}
+                        {dots(skill.id)}
+                      </span>
+                      <span className="shrink-0 text-[12px] text-muted-foreground">{t('skillsPanel.minutes', { count: skill.duration_minutes, defaultValue: '{{count}} min' })}</span>
+                      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </section>
-          );
-        })
+          )}
+        </>
       )}
 
       <SkillPracticeModal
@@ -169,6 +163,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
           setSelectedSkill(null);
         }}
         onComplete={handleComplete}
+        image={selectedSkill ? imageFor(selectedSkill.category, 0) ?? undefined : undefined}
       />
       <AchievementUnlockModal achievement={newlyUnlocked} onClose={dismissNewlyUnlocked} />
     </div>

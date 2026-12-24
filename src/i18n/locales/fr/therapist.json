@@ -523,7 +523,9 @@
       "nextShort": "Suivant",
       "planShort": "Plan",
       "payments": "Paiements",
-      "payShort": "Payer"
+      "payShort": "Payer",
+      "brief": "Avant la séance",
+      "briefShort": "Aperçu"
     },
     "goals": {
       "title": "Objectifs Thérapeutiques",
@@ -3292,7 +3294,23 @@
     "toastSelectDateDescription": "Veuillez sélectionner une date pour la séance",
     "toastInvalidTimeTitle": "Heure invalide",
     "toastInvalidTimeDescription": "Veuillez sélectionner une date et une heure futures",
-    "toastScheduleFailedDescription": "Échec de la planification de la séance vidéo"
+    "toastScheduleFailedDescription": "Échec de la planification de la séance vidéo",
+    "bookTitle": "Réserver une séance",
+    "withVideo": "avec {{name}} · appel vidéo",
+    "dayLabel": "Jour",
+    "timeLabel": "Heure",
+    "otherTime": "Une autre heure",
+    "lengthLabel": "Durée",
+    "minutes": "minutes",
+    "customLength": "{{n}} minutes",
+    "noteFor": "Note pour {{name}}",
+    "optional": "facultatif",
+    "notePlaceholder": "Quelque chose à apporter ou à quoi réfléchir avant",
+    "paySummary": "{{name}} règle vos honoraires de {{fee}} pour confirmer. Le lien vidéo apparaît dans vos séances à tous les deux.",
+    "bookSummary": "Le lien vidéo apparaît dans vos séances à tous les deux. Aucune application requise.",
+    "sendTo": "Envoyer à {{name}}",
+    "bookBtn": "Réserver la séance",
+    "chooseDay": "Choisissez un jour"
   },
   "taskManager": {
     "title": "Tâches",
@@ -3657,5 +3675,22 @@
     "secret": "Toute personne ayant ce lien peut voir les horaires de tes séances, alors garde-le pour toi. S'il est partagé par erreur, remplace-le.",
     "replace": "Remplacer le lien",
     "turnOff": "Désactiver"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Impossible de charger ses bilans. Veuillez réessayer plus tard.",
+    "noCheckIns": "Aucun bilan partagé ces dernières semaines.",
+    "noWords": "Bilan fait sans note",
+    "sharingPending": "{{name}} n'a pas encore choisi quoi partager avec vous, il y a donc peu d'éléments sur lesquels s'appuyer.",
+    "since": "Depuis la dernière séance",
+    "nothingSince": "Rien de partagé depuis votre dernière rencontre.",
+    "points": "Points à aborder",
+    "youCouldAsk": "Vous pourriez demander",
+    "fromLast": "De la dernière séance",
+    "helped": "Ce qui a aidé cette semaine",
+    "checkIns": "Ses bilans",
+    "checkInsHint": "Ouvrez-en un pour lire toute la conversation.",
+    "changed": "Ce qui a changé",
+    "recordOnly": "Rédigé directement à partir de ce que {{name}} a choisi de partager et de vos notes.",
+    "footer": "Préparé par Thera à partir de ce que {{name}} a choisi de partager et de vos notes. À vérifier selon votre propre jugement."
   }
 }

@@ -36,7 +36,9 @@
     "introHint": "Lisez les instructions ci-dessous, puis appuyez sur commencer lorsque vous êtes prêt(e). Pas de précipitation. allez à votre propre rythme.",
     "timerHint": "Le minuteur sert uniquement de repère. prenez le temps dont vous avez besoin. Mettez en pause à tout moment.",
     "hearAgain": "Réécouter les instructions",
-    "doItAgain": "Recommencer"
+    "doItAgain": "Recommencer",
+    "kicker": "Pratique quotidienne · environ {{count}} min",
+    "startGuided": "Commencer, une étape à la fois"
   },
   "confidence": {
     "title": "Quel est votre niveau de confiance ?",
@@ -99,7 +101,12 @@
     "progressOf": "{{count}} sur {{total}}",
     "minutes": "{{count}} min",
     "learned": "Appris",
-    "practiseToday": "Pratiquer aujourd'hui"
+    "practiseToday": "Pratiquer aujourd'hui",
+    "practisedSome": "Déjà pratiqué",
+    "pickTopic": "Choisissez un thème",
+    "groupLead": "De courtes pratiques à répéter. Elles deviennent plus faciles à chaque fois.",
+    "howToUse": "Mode d'emploi",
+    "howToUseBody": "Choisissez-en une et faites-la une fois par jour pendant une semaine. Après cinq fois, elle commence en général à devenir naturelle."
   },
   "toasts": {
     "practiceLoggedTitle": "Pratique enregistrée !",

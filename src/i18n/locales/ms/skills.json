@@ -42,7 +42,9 @@
     "introHint": "Baca arahan di bawah, kemudian ketik mula apabila anda sudah bersedia. Tidak perlu tergesa-gesa. Ikut rentak anda sendiri.",
     "timerHint": "Pemasa hanya untuk penjejakan. Ambil seberapa lama yang anda perlukan. Jeda bila-bila masa.",
     "hearAgain": "Dengar arahan sekali lagi",
-    "doItAgain": "Lakukan sekali lagi"
+    "doItAgain": "Lakukan sekali lagi",
+    "kicker": "Amalan harian · kira-kira {{count}} min",
+    "startGuided": "Mula, selangkah demi selangkah"
   },
   "confidence": {
     "title": "Sejauh manakah anda berasa yakin?",
@@ -99,7 +101,12 @@
     "progressOf": "{{count}} daripada {{total}}",
     "minutes": "{{count}} min",
     "learned": "Dipelajari",
-    "practiseToday": "Berlatih hari ini"
+    "practiseToday": "Berlatih hari ini",
+    "practisedSome": "Pernah diamalkan",
+    "pickTopic": "Pilih topik",
+    "groupLead": "Amalan pendek untuk diulang. Ia menjadi lebih mudah setiap kali.",
+    "howToUse": "Cara menggunakan",
+    "howToUseBody": "Pilih satu dan lakukannya sekali sehari selama seminggu. Selepas lima kali, ia biasanya mula terasa semula jadi."
   },
   "toasts": {
     "practiceLoggedTitle": "Latihan direkodkan!",

@@ -1,5 +1,5 @@
 import type React from 'react';
-import theralinkLogo from '@/assets/theralink-logo.webp';
+import { BRAND_MASK_URL } from '@/lib/brandMask';
 import { cn } from '@/lib/utils';
 
 /**
@@ -25,8 +25,8 @@ export function BrandLoader({
       role="presentation"
       data-brand-loader="true"
       style={{
-        WebkitMask: `url(${theralinkLogo}) center / contain no-repeat`,
-        mask: `url(${theralinkLogo}) center / contain no-repeat`,
+        WebkitMask: `url(${BRAND_MASK_URL}) center / contain no-repeat`,
+        mask: `url(${BRAND_MASK_URL}) center / contain no-repeat`,
         ...style,
       }}
       className={cn('inline-block shrink-0 bg-current tl-heartbeat', !hasSize && !sizeClass && 'h-10 w-10', sizeClass, cleaned)}

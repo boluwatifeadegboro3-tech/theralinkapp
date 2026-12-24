@@ -784,7 +784,9 @@
       "nextShort": "Ọzọ",
       "planShort": "Atụmatụ",
       "payments": "Ụgwọ akwụrụ",
-      "payShort": "Kwụọ"
+      "payShort": "Kwụọ",
+      "brief": "Tupu nnọkọ",
+      "briefShort": "Nchịkọta"
     },
     "goals": {
       "title": "Ebumnuche Ọgwụgwọ",
@@ -3276,7 +3278,23 @@
     "toastSelectDateDescription": "Biko họrọ ụbọchị maka nnọkọ a",
     "toastInvalidTimeTitle": "Oge Ezighị Ezi",
     "toastInvalidTimeDescription": "Biko họrọ ụbọchị na oge n'ọdịnihu",
-    "toastScheduleFailedDescription": "Enweghị ike ido nnọkọ vidiyo"
+    "toastScheduleFailedDescription": "Enweghị ike ido nnọkọ vidiyo",
+    "bookTitle": "Debe nnọkọ",
+    "withVideo": "gị na {{name}} · oku vidiyo",
+    "dayLabel": "Ụbọchị",
+    "timeLabel": "Oge",
+    "otherTime": "Oge ọzọ",
+    "lengthLabel": "Ogologo oge",
+    "minutes": "nkeji",
+    "customLength": "Nkeji {{n}}",
+    "noteFor": "Ndetu maka {{name}}",
+    "optional": "ọ bụghị iwu",
+    "notePlaceholder": "Ihe ọ bụla a ga-eweta ma ọ bụ chee echiche banyere ya tupu nnọkọ",
+    "paySummary": "{{name}} ga-akwụ ụgwọ gị bụ́ {{fee}} iji kwado ya. Njikọ vidiyo ga-apụta na nnọkọ unu abụọ.",
+    "bookSummary": "Njikọ vidiyo ga-apụta na nnọkọ unu abụọ. Ngwa ọ bụla adịghị mkpa.",
+    "sendTo": "Zigara {{name}}",
+    "bookBtn": "Debe nnọkọ",
+    "chooseDay": "Họrọ ụbọchị"
   },
   "taskManager": {
     "title": "Ọrụ",
@@ -3641,5 +3659,22 @@
     "secret": "Onye ọ bụla nwere njikọ a nwere ike ịhụ oge nnọkọ gị, ya mere debe ya naanị gị. Ọ bụrụ na e kesara ya na mmehie, dochie ya.",
     "replace": "Dochie njikọ",
     "turnOff": "Gbanyụọ"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Anyị enweghị ike ibudata nnyocha ha. Biko nwaa ọzọ ma emechaa.",
+    "noCheckIns": "Ekekọrịtaghị nnyocha ọ bụla n'izu ole na ole gara aga.",
+    "noWords": "Mere nnyocha na-edeghị ndetu",
+    "sharingPending": "{{name}} ahọrọbeghị ihe a ga-ekekọrịta na gị, ya mere ihe ị ga-adabere na ya dị ntakịrị.",
+    "since": "Kemgbe nnọkọ ikpeazụ",
+    "nothingSince": "Ekekọrịtaghị ihe ọ bụla kemgbe unu zutere ikpeazụ.",
+    "points": "Isi okwu unu ga-ekwu maka ya",
+    "youCouldAsk": "Ị nwere ike ịjụ",
+    "fromLast": "Site na nnọkọ ikpeazụ",
+    "helped": "Ihe nyere aka n'izu a",
+    "checkIns": "Nnyocha ha",
+    "checkInsHint": "Mepee nke ọ bụla ka ị gụọ mkparịta ụka ahụ dum.",
+    "changed": "Ihe gbanwerela",
+    "recordOnly": "E dere ya ozugbo site n'ihe {{name}} họọrọ ikekọrịta na ndetu gị.",
+    "footer": "Thera chịkọtara ya site n'ihe {{name}} họọrọ ikekọrịta na ndetu gị. Jiri uche nke gị tụlee ya."
   }
 }

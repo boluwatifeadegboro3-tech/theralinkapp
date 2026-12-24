@@ -52,7 +52,7 @@
     "retryHint": "Pesan itu tidak terkirim. Silakan coba lagi.",
     "connectionIssue": "Masalah koneksi",
     "deleteError": "Gagal menghapus percakapan",
-    "upgradePlus": "Balasan gratis Anda mulai lagi besok, atau dapatkan Thera Plus untuk hingga 1.000 balasan per hari."
+    "upgradePlus": "Balasan Thera Anda dimulai lagi besok."
   },
   "suggestions": {
     "title": "Topik yang Disarankan",
@@ -349,5 +349,9 @@
     "urgentDescription": "Jika Anda sedang dalam krisis atau merasa tidak aman, segera cari bantuan.",
     "getHelp": "Dapatkan Bantuan Sekarang",
     "placeholder": "Ceritakan apa yang ada di pikiran Anda..."
+  },
+  "dailyLimit": {
+    "title": "Anda sudah mencapai batas balasan Thera hari ini",
+    "body": "Balasan dimulai lagi besok. Perangkat, Momen, dan Perpustakaan tetap ada di sini untuk Anda sekarang."
   }
 }

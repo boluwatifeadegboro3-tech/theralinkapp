@@ -67,7 +67,19 @@
     "weekCourseTitle": "Seminggu untuk keluar daripada kebuntuan",
     "weekCourseDescription": "Satu soalan dan satu langkah praktikal sehari, selama tujuh hari. Ikut rentak anda sendiri.",
     "searching": "Mencari…",
-    "startHereReads": "Bacaan Mula di sini"
+    "startHereReads": "Bacaan Mula di sini",
+    "pickTopic": "Pilih topik",
+    "nextCourse": "Kursus",
+    "nextExercises": "Latihan",
+    "nextExercisesTitle": "Latihan untuk ini",
+    "nextPractice": "Amalan harian",
+    "nextPracticeTitle": "Amalan pendek untuk diulang setiap hari",
+    "takeItFurther": "Langkah seterusnya",
+    "takeItFurtherLead": "Membaca membantu. Melakukan sesuatu dengannya lebih membantu.",
+    "whereToStart": "Di mana hendak bermula",
+    "whereToStartBody": "Baca satu, kemudian cuba apa yang dicadangkan pada akhirnya. Setiap bacaan mengambil masa beberapa minit.",
+    "minShort": "{{count}} min",
+    "seeAllArea": "Lihat semua dalam {{area}}"
   },
   "list": {
     "recommended": "Disyorkan untuk anda",

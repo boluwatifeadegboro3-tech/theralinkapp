@@ -759,7 +759,9 @@
       "nextShort": "Berikutnya",
       "planShort": "Rencana",
       "payments": "Pembayaran",
-      "payShort": "Bayar"
+      "payShort": "Bayar",
+      "brief": "Sebelum sesi",
+      "briefShort": "Ringkasan"
     },
     "goals": {
       "title": "Tujuan Pengobatan",
@@ -3291,7 +3293,23 @@
     "toastSelectDateDescription": "Silakan pilih tanggal untuk sesi ini",
     "toastInvalidTimeTitle": "Waktu tidak valid",
     "toastInvalidTimeDescription": "Silakan pilih tanggal dan waktu di masa depan",
-    "toastScheduleFailedDescription": "Gagal menjadwalkan sesi video"
+    "toastScheduleFailedDescription": "Gagal menjadwalkan sesi video",
+    "bookTitle": "Pesan sesi",
+    "withVideo": "dengan {{name}} · panggilan video",
+    "dayLabel": "Hari",
+    "timeLabel": "Waktu",
+    "otherTime": "Waktu lain",
+    "lengthLabel": "Durasi",
+    "minutes": "menit",
+    "customLength": "{{n}} menit",
+    "noteFor": "Catatan untuk {{name}}",
+    "optional": "opsional",
+    "notePlaceholder": "Hal yang perlu dibawa atau dipikirkan sebelumnya",
+    "paySummary": "{{name}} membayar tarif Anda sebesar {{fee}} untuk mengonfirmasi. Tautan video muncul di sesi Anda berdua.",
+    "bookSummary": "Tautan video muncul di sesi Anda berdua. Tidak perlu aplikasi.",
+    "sendTo": "Kirim ke {{name}}",
+    "bookBtn": "Pesan sesi",
+    "chooseDay": "Pilih hari"
   },
   "taskManager": {
     "title": "Tugas",
@@ -3656,5 +3674,22 @@
     "secret": "Siapa pun yang memiliki tautan ini bisa melihat waktu sesi Anda, jadi simpan untuk diri sendiri. Kalau tidak sengaja terbagikan, ganti tautannya.",
     "replace": "Ganti tautan",
     "turnOff": "Matikan"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Kami tidak dapat memuat check-in klien ini. Silakan coba lagi nanti.",
+    "noCheckIns": "Tidak ada check-in yang dibagikan dalam beberapa minggu terakhir.",
+    "noWords": "Check-in tanpa catatan",
+    "sharingPending": "{{name}} belum memilih apa yang akan dibagikan kepada Anda, jadi belum banyak yang bisa dijadikan acuan.",
+    "since": "Sejak sesi terakhir",
+    "nothingSince": "Belum ada yang dibagikan sejak pertemuan terakhir Anda.",
+    "points": "Hal untuk dibicarakan",
+    "youCouldAsk": "Anda bisa bertanya",
+    "fromLast": "Dari sesi terakhir",
+    "helped": "Yang membantu minggu ini",
+    "checkIns": "Check-in klien",
+    "checkInsHint": "Buka salah satu untuk membaca seluruh percakapan.",
+    "changed": "Yang berubah",
+    "recordOnly": "Ditulis langsung dari apa yang {{name}} pilih untuk dibagikan dan catatan Anda.",
+    "footer": "Disusun oleh Thera dari apa yang {{name}} pilih untuk dibagikan dan catatan Anda. Periksa kembali dengan penilaian Anda sendiri."
   }
 }

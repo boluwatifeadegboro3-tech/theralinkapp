@@ -167,7 +167,7 @@
     },
     "q4": {
       "question": "Onko se todella maksuton asiakkaillani?",
-      "answer": "Asiakkaasi eivät maksa mitään yhteyden luomisesta, kirjauksista tai viesteistä sinulle. Jos he haluavat enemmän vastauksia Theralta, Thera Plus on valinnainen ja maksullinen. Istuntojen hinnat päätät itse. Katso <pricing>hinnat terapeuteille</pricing>."
+      "answer": "Asiakkaasi eivät maksa mitään siitä, että he liittyvät asiakkaaksesi, tekevät tilannekatsauksia tai lähettävät sinulle viestejä. Istuntojen hinnat päätät sinä. Katso <pricing>terapeuttien hinnasto</pricing>."
     },
     "q5": {
       "question": "Mitä tapahtuu asiakastiedoille, jos peruutan tilaukseni?",
@@ -185,7 +185,7 @@
       },
       "q2": {
         "question": "Onko se todella maksuton?",
-        "answer": "Kyllä. Kaikki Theralinkissä on maksutonta, mukaan lukien enintään 100 vastausta päivässä Theralta, tekoälykumppaniltamme. Jos haluat enemmän, valinnainen Thera Plus antaa enintään 1 000 päivässä hintaan £4.99 kuukaudessa. Terapeutti voi periä maksun istunnoistaan."
+        "answer": "Kyllä. Kaikki Theralinkissä on maksutonta, mukaan lukien jopa 100 vastausta päivässä Theralta, tekoälykumppaniltamme. Terapeutti voi periä maksun istunnoistaan."
       },
       "q3": {
         "question": "Ovatko tietoni yksityisiä?",

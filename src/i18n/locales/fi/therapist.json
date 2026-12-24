@@ -784,7 +784,9 @@
       "nextShort": "Seuraava",
       "planShort": "Suunnitelma",
       "payments": "Maksut",
-      "payShort": "Maksu"
+      "payShort": "Maksu",
+      "brief": "Ennen istuntoa",
+      "briefShort": "Kooste"
     },
     "goals": {
       "title": "Hoitotavoitteet",
@@ -3276,7 +3278,23 @@
     "toastSelectDateDescription": "Valitse istunnolle päivämäärä",
     "toastInvalidTimeTitle": "Virheellinen aika",
     "toastInvalidTimeDescription": "Valitse tuleva päivämäärä ja aika",
-    "toastScheduleFailedDescription": "Videoistunnon ajoittaminen epäonnistui"
+    "toastScheduleFailedDescription": "Videoistunnon ajoittaminen epäonnistui",
+    "bookTitle": "Varaa istunto",
+    "withVideo": "{{name}} · videopuhelu",
+    "dayLabel": "Päivä",
+    "timeLabel": "Aika",
+    "otherTime": "Muu aika",
+    "lengthLabel": "Kesto",
+    "minutes": "minuuttia",
+    "customLength": "{{n}} minuuttia",
+    "noteFor": "Viesti, saaja: {{name}}",
+    "optional": "valinnainen",
+    "notePlaceholder": "Jotain mukaan otettavaa tai etukäteen mietittävää",
+    "paySummary": "{{name}} vahvistaa ajan maksamalla palkkiosi {{fee}}. Videolinkki näkyy teidän molempien istunnoissa.",
+    "bookSummary": "Videolinkki näkyy teidän molempien istunnoissa. Sovellusta ei tarvita.",
+    "sendTo": "Lähetä: {{name}}",
+    "bookBtn": "Varaa istunto",
+    "chooseDay": "Valitse päivä"
   },
   "taskManager": {
     "title": "Tehtävät",
@@ -3641,5 +3659,22 @@
     "secret": "Kuka tahansa, jolla on tämä linkki, näkee istuntojesi ajat, joten pidä se omana tietonasi. Jos se jaetaan vahingossa, vaihda se.",
     "replace": "Vaihda linkki",
     "turnOff": "Poista käytöstä"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Asiakkaan tilannekatsauksia ei voitu ladata. Yritä myöhemmin uudelleen.",
+    "noCheckIns": "Viime viikkoina ei ole jaettu tilannekatsauksia.",
+    "noWords": "Tilannekatsaus ilman muistiinpanoa",
+    "sharingPending": "{{name}} ei ole vielä valinnut, mitä jakaa kanssasi, joten tietoa on vain vähän.",
+    "since": "Viime istunnon jälkeen",
+    "nothingSince": "Mitään ei ole jaettu viime tapaamisenne jälkeen.",
+    "points": "Keskustelunaiheita",
+    "youCouldAsk": "Voisit kysyä",
+    "fromLast": "Viime istunnosta",
+    "helped": "Mikä auttoi tällä viikolla",
+    "checkIns": "Asiakkaan tilannekatsaukset",
+    "checkInsHint": "Avaa mikä tahansa, niin voit lukea koko keskustelun.",
+    "changed": "Mikä on muuttunut",
+    "recordOnly": "Kirjoitettu suoraan siitä, mitä {{name}} on halunnut jakaa, ja omista muistiinpanoistasi.",
+    "footer": "Thera on koonnut tämän siitä, mitä {{name}} on halunnut jakaa, ja omista muistiinpanoistasi. Arvioi sitä oman harkintasi pohjalta."
   }
 }

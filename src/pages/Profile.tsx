@@ -87,6 +87,16 @@ export default function Profile() {
   usePageMeta(PAGE_META.profile);
   const { t, i18n } = useTranslation(['settings', 'common']);
   const [nickname, setNickname] = useState('');
+  // Thera Plus is no longer offered; the row only appears for people who
+  // still pay for it, so they can cancel.
+  const [hasPlusSubscription, setHasPlusSubscription] = useState(false);
+  useEffect(() => {
+    let live = true;
+    supabase.functions.invoke('thera-plus-manage', { body: { action: 'status' } })
+      .then(({ data, error }) => { if (live && !error && data?.plan === 'plus') setHasPlusSubscription(true); })
+      .catch(() => {});
+    return () => { live = false; };
+  }, []);
   const [country, setCountry] = useState('');
   const [timezone, setTimezone] = useState('');
   const [preferences, setPreferences] = useState<UserPreferences>(defaultPreferences);
@@ -416,9 +426,14 @@ export default function Profile() {
           <SettingsRow icon={Type} title={t('settings:list.textSize', 'Text size')} value={sizeLabel} onClick={() => setPanel('appearance')} />
           <SettingsRow icon={Globe} title={t('settings:language.title', 'Language')} value={languageLabel} onClick={() => setPanel('language')} />
           <SettingsRow icon={MessageCircleHeart} title={t('settings:list.tone', 'How Thera speaks')} onClick={() => setPanel('tone')} />
-          <SettingsRow icon={MessageCirclePlus} title={t('settings:theraPlus.name', 'Thera Plus')} value={t('settings:theraPlus.rowValue', 'Plan and billing')} onClick={() => setPanel('theraPlus')} />
           <SettingsRow icon={Lightbulb} title={t('settings:list.suggestions', 'Personalised suggestions')} onClick={() => setPanel('suggestions')} />
         </SettingsGroup>
+
+        {hasPlusSubscription && (
+          <SettingsGroup title={t('settings:theraPlus.subscription', 'Subscription')}>
+            <SettingsRow icon={MessageCirclePlus} title={t('settings:theraPlus.name', 'Thera Plus')} value={t('settings:theraPlus.manage', 'Manage or cancel')} onClick={() => setPanel('theraPlus')} />
+          </SettingsGroup>
+        )}
 
         <SettingsGroup title={t('settings:list.yourCare', 'Your care')}>
           <SettingsRow icon={HeartHandshake} title={t('settings:list.therapist', 'Therapist')} value={t('settings:list.therapistValue', 'Connect or invite')} onClick={() => setPanel('therapist')} />

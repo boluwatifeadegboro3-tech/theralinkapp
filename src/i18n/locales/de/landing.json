@@ -149,7 +149,7 @@
     },
     "q4": {
       "question": "Ist es wirklich kostenlos für meine Klienten?",
-      "answer": "Ihre Klienten zahlen nichts, um sich mit Ihnen zu verbinden, einzuchecken oder Ihnen zu schreiben. Wer mehr Antworten von Thera möchte, kann optional Thera Plus kaufen. Ihre Sitzungshonorare legen Sie selbst fest. Siehe <pricing>Preise für Therapeuten</pricing>."
+      "answer": "Deine Klienten zahlen nichts, um sich mit dir zu verbinden, einzuchecken oder dir zu schreiben. Die Honorare für Sitzungen legst du selbst fest. Siehe <pricing>Preise für Therapeuten</pricing>."
     },
     "q5": {
       "question": "Was passiert mit Klientendaten, wenn ich kündige?",
@@ -167,7 +167,7 @@
       },
       "q2": {
         "question": "Ist es wirklich kostenlos?",
-        "answer": "Ja. Alles in Theralink ist kostenlos, mit bis zu 100 Antworten pro Tag von Thera, unserem KI-Begleiter. Wenn Sie mehr möchten: Thera Plus ist optional und bietet bis zu 1.000 pro Tag für £4.99 im Monat. Ein Therapeut kann für seine Sitzungen Geld verlangen."
+        "answer": "Ja. Alles in Theralink ist kostenlos, einschließlich bis zu 100 Antworten am Tag von Thera, unserem KI-Begleiter. Therapeuten können für ihre Sitzungen ein Honorar verlangen."
       },
       "q3": {
         "question": "Sind meine Informationen privat?",

@@ -42,7 +42,9 @@
     "introHint": "Baca petunjuk di bawah ini, lalu ketuk mulai saat Anda siap. Jangan terburu-buru. lakukan sesuai kecepatan Anda sendiri.",
     "timerHint": "Pengatur waktu hanya untuk melacak. luangkan waktu yang Anda butuhkan. Jeda kapan saja.",
     "hearAgain": "Dengarkan instruksi lagi",
-    "doItAgain": "Lakukan lagi"
+    "doItAgain": "Lakukan lagi",
+    "kicker": "Praktik harian · sekitar {{count}} mnt",
+    "startGuided": "Mulai, selangkah demi selangkah"
   },
   "confidence": {
     "title": "Seberapa yakin Anda?",
@@ -99,7 +101,12 @@
     "progressOf": "{{count}} dari {{total}}",
     "minutes": "{{count}} mnt",
     "learned": "Sudah dipelajari",
-    "practiseToday": "Latih hari ini"
+    "practiseToday": "Latih hari ini",
+    "practisedSome": "Pernah dilatih",
+    "pickTopic": "Pilih topik",
+    "groupLead": "Latihan singkat untuk diulang. Setiap kali akan terasa lebih mudah.",
+    "howToUse": "Cara menggunakan",
+    "howToUseBody": "Pilih satu dan lakukan sekali sehari selama seminggu. Setelah lima kali, biasanya mulai terasa alami."
   },
   "toasts": {
     "practiceLoggedTitle": "Latihan tercatat!",

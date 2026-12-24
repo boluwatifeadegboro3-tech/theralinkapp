@@ -844,7 +844,11 @@
       "course": "Khóa học"
     },
     "backTo": "Quay lại {{section}}",
-    "unsavedWhat": "những gì bạn đã viết trong bài tập này"
+    "unsavedWhat": "những gì bạn đã viết trong bài tập này",
+    "pickTopic": "Chọn một chủ đề",
+    "howToUse": "Cách sử dụng",
+    "howToUseBody": "Bắt đầu với bài ngắn nhất. Nếu thấy có ích, hãy lưu lại. Nếu không, hãy thử bài tiếp theo.",
+    "seeAllInTopic": "Xem tất cả {{count}} mục trong chủ đề này"
   },
   "habitTracker": {
     "title": "Theo dõi thói quen",

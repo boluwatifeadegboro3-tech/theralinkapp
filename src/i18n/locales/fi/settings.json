@@ -629,7 +629,10 @@
     "cancelledToast": "Thera Plus päättyy {{date}}",
     "keptToast": "Thera Plus jatkuu",
     "failed": "Se ei onnistunut. Yritä uudelleen.",
-    "loadFailed": "Pakettiasi ei voitu ladata."
+    "loadFailed": "Pakettiasi ei voitu ladata.",
+    "none": "Sinulla ei ole tilausta. Kaikki Theralinkissä sisältyy käyttöösi.",
+    "subscription": "Tilaus",
+    "manage": "Hallinnoi tai peruuta"
   },
   "profileOverview": {
     "you": "Sinä",

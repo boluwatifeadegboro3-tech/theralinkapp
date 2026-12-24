@@ -67,7 +67,19 @@
     "weekCourseTitle": "Ọ̀sẹ̀ kan láti tún bẹ̀rẹ̀ sí tẹ̀síwájú",
     "weekCourseDescription": "Ìbéèrè kan àti ìgbésẹ̀ kan tó ṣeé ṣe lójúmọ́, fún ọjọ́ méje. Ṣe é bó ṣe rọrùn fún ọ.",
     "searching": "Ń wá a…",
-    "startHereReads": "Àwọn ohun kíkà láti fi bẹ̀rẹ̀"
+    "startHereReads": "Àwọn ohun kíkà láti fi bẹ̀rẹ̀",
+    "pickTopic": "Yan àkòrí kan",
+    "nextCourse": "Ẹ̀kọ́",
+    "nextExercises": "Àwọn ìdánrawò",
+    "nextExercisesTitle": "Àwọn ìdánrawò fún èyí",
+    "nextPractice": "Ìdánrawò ojoojúmọ́",
+    "nextPracticeTitle": "Ìdánrawò kúkúrú kan láti máa ṣe lójoojúmọ́",
+    "takeItFurther": "Tẹ̀ síwájú sí i",
+    "takeItFurtherLead": "Kíkà ń ṣèrànwọ́. Fífi ohun tí o kà ṣe nǹkan ń ṣèrànwọ́ jù bẹ́ẹ̀ lọ.",
+    "whereToStart": "Ibi tí o ti lè bẹ̀rẹ̀",
+    "whereToStartBody": "Ka ọ̀kan, lẹ́yìn náà gbìyànjú ohun tó dábàá ní ìparí. Kíkà kọ̀ọ̀kan ń gba ìṣẹ́jú díẹ̀.",
+    "minShort": "Ìṣẹ́jú {{count}}",
+    "seeAllArea": "Wo gbogbo ohun tó wà nínú {{area}}"
   },
   "list": {
     "recommended": "Tí A Dámọ̀ràn Fún Ọ",

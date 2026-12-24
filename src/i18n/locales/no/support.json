@@ -69,7 +69,7 @@
     "retryHint": "Den meldingen gikk ikke gjennom. Vennligst prøv igjen.",
     "connectionIssue": "Tilkoblingsproblem",
     "deleteError": "Feil ved sletting av samtale",
-    "upgradePlus": "De gratis svarene dine starter på nytt i morgen, eller få Thera Plus for opptil 1 000 om dagen."
+    "upgradePlus": "Du kan få nye svar fra Thera i morgen."
   },
   "suggestions": {
     "title": "Forslag til emner",
@@ -349,5 +349,9 @@
     "urgentDescription": "Hvis du er i krise eller føler deg utrygg, må du søke hjelp med en gang.",
     "getHelp": "Få hjelp nå",
     "placeholder": "Del det du har på hjertet..."
+  },
+  "dailyLimit": {
+    "title": "Du har brukt opp dagens svar fra Thera",
+    "body": "Du kan få nye svar i morgen. Verktøykassen, Moments og Biblioteket er fortsatt her for deg nå."
   }
 }

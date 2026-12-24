@@ -149,7 +149,7 @@
     },
     "q4": {
       "question": "Danışanlarım için gerçekten ücretsiz mi?",
-      "answer": "Danışanlarınız size katılmak, durumlarını kaydetmek veya size mesaj göndermek için ücret ödemez. Thera'dan daha fazla yanıt isterlerse Thera Plus isteğe bağlı ve ücretlidir. Seans ücretini siz belirlersiniz. <pricing>Terapist fiyatlarına</pricing> bakın."
+      "answer": "Danışanların sana katılmak, check-in yapmak veya sana mesaj göndermek için hiçbir şey ödemez. Seans ücretlerini sen belirlersin. <pricing>Terapist fiyatlandırmasına</pricing> bak."
     },
     "q5": {
       "question": "İptal edersem danışan verilerime ne olur?",
@@ -167,7 +167,7 @@
       },
       "q2": {
         "question": "Gerçekten ücretsiz mi?",
-        "answer": "Evet. Theralink'teki her şey ücretsiz; yapay zekâ yol arkadaşımız Thera'dan günde en fazla 100 yanıt alabilirsin. Daha fazlasını istersen Thera Plus isteğe bağlı ve ayda £4.99 karşılığında günde en fazla 1.000 yanıt verir. Terapistler seansları için ücret alabilir."
+        "answer": "Evet. Yapay zeka arkadaşımız Thera'dan günde en fazla 100 yanıt dahil, Theralink'teki her şey ücretsiz. Terapistler kendi seansları için ücret alabilir."
       },
       "q3": {
         "question": "Bilgilerim gizli mi?",

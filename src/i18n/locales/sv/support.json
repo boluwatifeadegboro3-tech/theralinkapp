@@ -69,7 +69,7 @@
     "retryHint": "Det meddelandet gick inte igenom. Försök igen.",
     "connectionIssue": "Anslutningsproblem",
     "deleteError": "Fel vid borttagning av samtal",
-    "upgradePlus": "Dina gratis svar börjar om i morgon, eller skaffa Thera Plus för upp till 1 000 om dagen."
+    "upgradePlus": "Du kan få nya svar från Thera i morgon."
   },
   "suggestions": {
     "title": "Föreslagna ämnen",
@@ -349,5 +349,9 @@
     "urgentDescription": "Om du är i kris eller känner dig otrygg, sök hjälp omedelbart.",
     "getHelp": "Få hjälp nu",
     "placeholder": "Berätta vad du har på hjärtat..."
+  },
+  "dailyLimit": {
+    "title": "Du har fått alla svar från Thera för i dag",
+    "body": "Du kan få nya svar i morgon. Din Verktygslåda, Moments och Biblioteket finns fortfarande här för dig nu."
   }
 }

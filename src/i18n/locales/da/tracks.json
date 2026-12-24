@@ -67,7 +67,19 @@
     "weekCourseTitle": "En uge til at komme videre",
     "weekCourseDescription": "Ét spørgsmål og ét praktisk skridt om dagen i syv dage. Gå i dit eget tempo.",
     "searching": "Søger…",
-    "startHereReads": "Læsning til at starte med"
+    "startHereReads": "Læsning til at starte med",
+    "pickTopic": "Vælg et emne",
+    "nextCourse": "Kursus",
+    "nextExercises": "Øvelser",
+    "nextExercisesTitle": "Øvelser til dette",
+    "nextPractice": "Daglig øvelse",
+    "nextPracticeTitle": "En kort øvelse at gentage hver dag",
+    "takeItFurther": "Gå videre herfra",
+    "takeItFurtherLead": "Det hjælper at læse. Det hjælper mere at bruge det til noget.",
+    "whereToStart": "Hvor kan du starte?",
+    "whereToStartBody": "Læs en artikel, og prøv så det, den foreslår til sidst. Hver artikel tager et par minutter at læse.",
+    "minShort": "{{count}} min.",
+    "seeAllArea": "Se alt i {{area}}"
   },
   "list": {
     "recommended": "Anbefalet til dig",

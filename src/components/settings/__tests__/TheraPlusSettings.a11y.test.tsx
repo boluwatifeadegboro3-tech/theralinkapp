@@ -11,11 +11,11 @@ import { TheraPlusSettings } from '../TheraPlusSettings';
 describe('TheraPlusSettings', () => {
   beforeEach(() => invoke.mockReset());
 
-  it('shows the free plan and the offer, with no axe violations', async () => {
+  it('no longer offers Thera Plus to people without a subscription, with no axe violations', async () => {
     invoke.mockResolvedValue({ data: { plan: 'free', periodEnd: null, cancelling: false }, error: null });
     const { container } = render(<TheraPlusSettings />);
-    expect(await screen.findByRole('button', { name: 'Get Thera Plus' })).toBeInTheDocument();
-    expect(screen.getByText(/100 Thera replies a day/)).toBeInTheDocument();
+    expect(await screen.findByText(/You have no subscription/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Get Thera Plus' })).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
 

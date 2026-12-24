@@ -35,7 +35,7 @@
     "retryHint": "Tin nhắn đó chưa được gửi đi. Vui lòng thử lại.",
     "connectionIssue": "Sự cố kết nối",
     "deleteError": "Lỗi khi xóa cuộc trò chuyện",
-    "upgradePlus": "Các câu trả lời miễn phí sẽ bắt đầu lại vào ngày mai, hoặc mua Thera Plus để có tối đa 1.000 câu mỗi ngày."
+    "upgradePlus": "Ngày mai bạn sẽ lại có câu trả lời của Thera."
   },
   "suggestions": {
     "title": "Chủ đề gợi ý",
@@ -349,5 +349,9 @@
     "urgentDescription": "Nếu bạn đang gặp khủng hoảng hoặc cảm thấy không an toàn, hãy tìm trợ giúp ngay lập tức.",
     "getHelp": "Nhận trợ giúp ngay",
     "placeholder": "Chia sẻ điều bạn đang nghĩ..."
+  },
+  "dailyLimit": {
+    "title": "Bạn đã dùng hết câu trả lời của Thera hôm nay",
+    "body": "Ngày mai sẽ có lại. Bộ công cụ, Khoảnh khắc và Thư viện vẫn ở đây cho bạn ngay lúc này."
   }
 }

@@ -167,7 +167,7 @@
     },
     "q4": {
       "question": "Gaskiya ne cewa kyauta ne ga abokan cinikina?",
-      "answer": "Abokan cinikinka ba sa biyan komai don haɗuwa da kai, yin rajistar yanayinsu ko aika maka saƙo. Idan suna son ƙarin amsoshi daga Thera, Thera Plus na zaɓi ne kuma na biya ne. Kai ne ke saita kuɗin zama. Duba <pricing>farashin likitocin kwantar da hankali</pricing>."
+      "answer": "Abokan cinikinka ba sa biyan komai don haɗuwa da kai, yin rajista ko aika maka saƙo. Kai ne kake tsara kuɗin zamanka. Duba <pricing>farashin masu ba da shawara</pricing>."
     },
     "q5": {
       "question": "Me zai faru da bayanan abokin ciniki idan na soke?",
@@ -185,7 +185,7 @@
       },
       "q2": {
         "question": "Gaskiya ne cewa kyauta ne?",
-        "answer": "Eh. Komai a Theralink kyauta ne, da har amsoshi 100 a rana daga Thera, abokiyar tafiyarmu ta AI. Idan kana son ƙari, Thera Plus na zaɓi ne kuma yana ba da har 1,000 a rana kan £4.99 a wata. Mai ba da shawarwarin kwantar da hankali na iya karɓar kuɗi don zamansa."
+        "answer": "Eh. Komai na Theralink kyauta ne, har da amsoshi har 100 a rana daga Thera, abokiyar tafiyarmu ta AI. Mai ba da shawarwarin kwantar da hankali na iya karɓar kuɗi don zamansu."
       },
       "q3": {
         "question": "Bayanaina na sirri ne?",

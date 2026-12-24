@@ -523,7 +523,9 @@
       "nextShort": "Volgende",
       "planShort": "Plan",
       "payments": "Betalingen",
-      "payShort": "Betaling"
+      "payShort": "Betaling",
+      "brief": "Voor de sessie",
+      "briefShort": "Briefing"
     },
     "goals": {
       "title": "Behandelings Doelen",
@@ -3292,7 +3294,23 @@
     "toastSelectDateDescription": "Selecteer een datum voor de sessie",
     "toastInvalidTimeTitle": "Ongeldige tijd",
     "toastInvalidTimeDescription": "Selecteer een toekomstige datum en tijd",
-    "toastScheduleFailedDescription": "Videosessie plannen mislukt"
+    "toastScheduleFailedDescription": "Videosessie plannen mislukt",
+    "bookTitle": "Een sessie boeken",
+    "withVideo": "met {{name}} · videogesprek",
+    "dayLabel": "Dag",
+    "timeLabel": "Tijd",
+    "otherTime": "Een andere tijd",
+    "lengthLabel": "Duur",
+    "minutes": "minuten",
+    "customLength": "{{n}} minuten",
+    "noteFor": "Notitie voor {{name}}",
+    "optional": "optioneel",
+    "notePlaceholder": "Iets om mee te nemen of vooraf over na te denken",
+    "paySummary": "{{name}} betaalt je tarief van {{fee}} om te bevestigen. De videolink verschijnt bij jullie allebei onder Sessies.",
+    "bookSummary": "De videolink verschijnt bij jullie allebei onder Sessies. Geen app nodig.",
+    "sendTo": "Versturen naar {{name}}",
+    "bookBtn": "Sessie boeken",
+    "chooseDay": "Kies een dag"
   },
   "taskManager": {
     "title": "Taken",
@@ -3657,5 +3675,22 @@
     "secret": "Iedereen met deze link kan je sessietijden zien, dus houd hem voor jezelf. Is hij per ongeluk gedeeld, vervang hem dan.",
     "replace": "Link vervangen",
     "turnOff": "Uitzetten"
+  },
+  "guideBrief": {
+    "checkInsFailed": "We konden de check-ins niet laden. Probeer het later opnieuw.",
+    "noCheckIns": "Geen check-ins gedeeld in de afgelopen weken.",
+    "noWords": "Ingecheckt zonder notitie",
+    "sharingPending": "{{name}} heeft nog niet gekozen wat er met je gedeeld wordt, dus er is weinig om op af te gaan.",
+    "since": "Sinds de vorige sessie",
+    "nothingSince": "Niets gedeeld sinds jullie vorige afspraak.",
+    "points": "Punten om te bespreken",
+    "youCouldAsk": "Je zou kunnen vragen",
+    "fromLast": "Uit de vorige sessie",
+    "helped": "Wat deze week hielp",
+    "checkIns": "Check-ins van je cliënt",
+    "checkInsHint": "Open er een om het hele gesprek te lezen.",
+    "changed": "Wat er veranderd is",
+    "recordOnly": "Rechtstreeks gebaseerd op wat {{name}} wilde delen en op jouw notities.",
+    "footer": "Samengesteld door Thera op basis van wat {{name}} wilde delen en jouw notities. Toets het aan je eigen oordeel."
   }
 }

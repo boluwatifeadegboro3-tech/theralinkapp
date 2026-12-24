@@ -5651,5 +5651,10 @@
   "Work & money": "العمل والمال",
   "Parenting": "تربية الأبناء",
   "Unspoken": "ما لا يُقال",
-  "Sent to {{people}} people": "تم الإرسال. عدد الأشخاص: {{people}}"
+  "Sent to {{people}} people": "تم الإرسال. عدد الأشخاص: {{people}}",
+  "Partly": "جزئيًا",
+  "Not yet": "ليس بعد",
+  "No word": "لم يُذكر",
+  "Harder": "أصعب",
+  "Easier": "أسهل"
 }

@@ -69,7 +69,7 @@
     "retryHint": "Den besked blev ikke sendt. Prøv venligst igen.",
     "connectionIssue": "Forbindelsesproblem",
     "deleteError": "Fejl ved sletning af samtale",
-    "upgradePlus": "Dine gratis svar starter igen i morgen, eller få Thera Plus med op til 1.000 om dagen."
+    "upgradePlus": "Dine svar fra Thera starter igen i morgen."
   },
   "suggestions": {
     "title": "Forslag til emner",
@@ -349,5 +349,9 @@
     "urgentDescription": "Hvis du er i krise eller føler dig utryg, så søg hjælp med det samme.",
     "getHelp": "Få hjælp nu",
     "placeholder": "Fortæl, hvad du tænker på..."
+  },
+  "dailyLimit": {
+    "title": "Du har brugt dagens svar fra Thera",
+    "body": "De starter igen i morgen. Din Værktøjskasse, Moments og Bibliotek er her stadig for dig nu."
   }
 }

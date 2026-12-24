@@ -167,7 +167,7 @@
     },
     "q4": {
       "question": "Talaga bang libre ito para sa aking mga client?",
-      "answer": "Walang binabayaran ang mga kliyente mo para kumonekta sa iyo, mag-check in, o magpadala ng mensahe sa iyo. Kung gusto nila ng mas maraming sagot mula kay Thera, opsyonal at may bayad ang Thera Plus. Ikaw ang nagtatakda ng bayad sa session. Tingnan ang <pricing>presyo para sa therapist</pricing>."
+      "answer": "Walang babayaran ang mga client mo para sumali sa iyo, mag-check in o magpadala sa iyo ng mensahe. Ikaw ang magtatakda ng bayad sa session. Tingnan ang <pricing>presyo para sa mga therapist</pricing>."
     },
     "q5": {
       "question": "Ano ang mangyayari sa data ng client kung magkansela ako?",
@@ -185,7 +185,7 @@
       },
       "q2": {
         "question": "Talaga bang libre ito?",
-        "answer": "Oo. Libre ang lahat sa Theralink, na may hanggang 100 sagot kada araw mula kay Thera, ang aming AI companion. Kung gusto mo ng higit pa, opsyonal ang Thera Plus at nagbibigay ng hanggang 1,000 kada araw sa halagang £4.99 bawat buwan. Maaaring maningil ang therapist para sa kanilang mga session."
+        "answer": "Oo. Libre ang lahat sa Theralink, kasama ang hanggang 100 sagot bawat araw mula kay Thera, ang aming AI companion. Maaaring maningil ang therapist para sa kanilang mga session."
       },
       "q3": {
         "question": "Pribado ba ang aking impormasyon?",

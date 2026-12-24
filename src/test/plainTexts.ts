@@ -12,6 +12,7 @@ type Fields = { fields?: string[]; calls?: Record<string, number[]>; consts?: st
 
 const STEP_FIELDS = ['label', 'body', 'placeholder', 'doneLabel', 'options', 'optionTags', 'resumeTitle'];
 const CONTENT: Record<string, Fields> = {
+  'src/components/therapist/GuideBriefView.tsx': { consts: ['TAG_WORDS'] },
   'src/lib/momentVariants.ts': { fields: STEP_FIELDS, calls: { v: [0, 1] } },
   'src/pages/MomentsAll.tsx': { fields: ['title', 'label'], calls: { m: [1] } },
   'src/pages/QuickMomentCapture.tsx': { fields: ['title', 'prompt'] },

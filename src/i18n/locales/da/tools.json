@@ -844,7 +844,11 @@
       "course": "Kursus"
     },
     "backTo": "Tilbage til {{section}}",
-    "unsavedWhat": "det, du har skrevet i denne øvelse"
+    "unsavedWhat": "det, du har skrevet i denne øvelse",
+    "pickTopic": "Vælg et emne",
+    "howToUse": "Sådan bruger du dem",
+    "howToUseBody": "Start med den korteste. Hvis den hjælper, så gem den. Hvis ikke, så prøv den næste.",
+    "seeAllInTopic": "Se alle {{count}} i dette emne"
   },
   "habitTracker": {
     "title": "Vanetracker",

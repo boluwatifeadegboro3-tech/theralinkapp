@@ -28,7 +28,7 @@ import { videoJoinState } from '@/lib/videoJoinWindow';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import type { TherapistView } from './TherapistSidebar';
-import { CheckCircle2, Trash2, Target, Notebook, Video, CalendarPlus, MessageCircle, Flag, Download, MoreHorizontal, ClipboardPlus, Lightbulb, Lock, CreditCard, ClipboardList, ChevronDown, Inbox } from 'lucide-react';
+import { CheckCircle2, Trash2, Target, Notebook, Video, CalendarPlus, MessageCircle, Flag, Download, MoreHorizontal, ClipboardPlus, Lightbulb, Lock, CreditCard, ClipboardList, ChevronDown, Inbox, FileText } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useToast } from '@/hooks/use-toast';
 import { exportWorkspacePDF } from '@/lib/exportPDF';
@@ -59,7 +59,7 @@ interface TherapistWorkspaceProps {
   /** Pre-select this client (e.g. arriving via a "?tab=workspace&client=" deep link) instead of defaulting to the first active client. */
   initialClientId?: string | null;
   /** Open directly on a given tab (e.g. 'prep' when arriving to generate session prep for a specific client). */
-  initialTab?: 'clinical' | 'plan' | 'messages' | 'prep' | 'activity' | 'shared' | 'payments' | null;
+  initialTab?: 'clinical' | 'plan' | 'messages' | 'prep' | 'brief' | 'activity' | 'shared' | 'payments' | null;
   allAssignments: Assignment[];
   prepClientId: string | null;
   sessionPrep: string | null;
@@ -112,10 +112,10 @@ export function TherapistWorkspace({
   const [saving, setSaving] = useState(false);
   // Five sections. Older links that ask for "activity" or "messages" land on Next session
   // (messages open from the Message button instead).
-  type WorkspaceTab = 'prep' | 'shared' | 'clinical' | 'plan' | 'payments';
+  type WorkspaceTab = 'prep' | 'brief' | 'shared' | 'clinical' | 'plan' | 'payments';
   const toTab = (tab: NonNullable<TherapistWorkspaceProps['initialTab']>): WorkspaceTab => (tab === 'activity' || tab === 'messages' ? 'prep' : tab);
   const urlTab = searchParams.get('view') === 'workspace' ? searchParams.get('wtab') : null;
-  const savedTab: WorkspaceTab | null = urlTab === 'prep' || urlTab === 'shared' || urlTab === 'clinical' || urlTab === 'plan' || urlTab === 'payments' ? urlTab : null;
+  const savedTab: WorkspaceTab | null = urlTab === 'prep' || urlTab === 'brief' || urlTab === 'shared' || urlTab === 'clinical' || urlTab === 'plan' || urlTab === 'payments' ? urlTab : null;
   const [activeTab, setActiveTab] = useState<WorkspaceTab>(initialTab ? toTab(initialTab) : savedTab ?? 'prep');
   useEffect(() => {
     if (initialTab) {
@@ -299,6 +299,7 @@ export function TherapistWorkspace({
   const personName = selectedClient?.profile.nickname || t('workspace.thisPerson', 'this person');
   const tabs = [
     { id: 'prep', label: t('workspace.tabs.nextSession', 'Next session'), short: t('workspace.tabs.nextShort', 'Next'), icon: ClipboardList },
+    { id: 'brief', label: t('workspace.tabs.brief', 'Before the session'), short: t('workspace.tabs.briefShort', 'Brief'), icon: FileText },
     { id: 'shared', label: t('workspace.tabs.sharedShort', 'Shared'), short: t('workspace.tabs.sharedShort', 'Shared'), icon: Inbox },
     { id: 'clinical', label: t('workspace.tabs.notesShort', 'Notes'), short: t('workspace.tabs.notesShort', 'Notes'), icon: Notebook },
     { id: 'plan', label: t('workspace.tabs.planShort', 'Plan'), short: t('workspace.tabs.planShort', 'Plan'), icon: Target },
@@ -417,7 +418,7 @@ export function TherapistWorkspace({
         />
       )}
 
-      <div role="tablist" aria-label={t('workspace.sectionsAria', 'Workspace sections')} className="grid grid-cols-5 gap-1 rounded-full bg-muted p-1">
+      <div role="tablist" aria-label={t('workspace.sectionsAria', 'Workspace sections')} className="grid grid-cols-6 gap-1 rounded-full bg-muted p-1">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -455,21 +456,12 @@ export function TherapistWorkspace({
           animate={riseIn.animate}
           exit={reduceMotion ? undefined : riseIn.exit}
           transition={reduceMotion ? { duration: 0 } : riseIn.transition}
-          className={activeTab === 'prep' || activeTab === 'shared' || activeTab === 'clinical' ? 'space-y-10 pt-2' : 'space-y-10 pt-2 [&_.rounded-2xl]:rounded-none [&_.rounded-2xl]:border-x-0 [&_.rounded-2xl]:border-t-0 [&_.rounded-2xl]:bg-transparent [&_.rounded-2xl]:px-0'}
+          className={activeTab === 'prep' || activeTab === 'brief' || activeTab === 'shared' || activeTab === 'clinical' ? 'space-y-10 pt-2' : 'space-y-10 pt-2 [&_.rounded-2xl]:rounded-none [&_.rounded-2xl]:border-x-0 [&_.rounded-2xl]:border-t-0 [&_.rounded-2xl]:bg-transparent [&_.rounded-2xl]:px-0'}
         >
-      {/* Next session: the brief and topics on one side, what you shared on the other. */}
+      {/* Next session: topics to talk about on one side, what you shared on the other. */}
       {activeTab === 'prep' && selectedClientId && (
         <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-8">
           <div className="min-w-0 space-y-10">
-            <SessionPrepTab
-              activeClients={selectedClient ? [selectedClient] : []}
-              selectedClientId={selectedClientId}
-              onClientSelect={onPrepClientSelect}
-              onGenerate={() => onGenerateSessionPrep(selectedClientId)}
-              sessionPrep={prepClientId === selectedClientId ? sessionPrep : null}
-              isLoading={prepClientId === selectedClientId ? prepLoading : false}
-              generatedAt={prepClientId === selectedClientId ? prepGeneratedAt : null}
-            />
             {selectedTCId && (
               <SessionAgenda key={`agenda-${selectedTCId}`} connectionId={selectedTCId} viewer="therapist" otherName={selectedClient?.profile.nickname || undefined} />
             )}
@@ -483,6 +475,21 @@ export function TherapistWorkspace({
             </div>
             <BetweenSessionActivity assignments={clientAssignments} compact />
           </section>
+        </div>
+      )}
+
+      {/* Before the session: Thera's hand-over, on its own. */}
+      {activeTab === 'brief' && selectedClientId && (
+        <div className="mx-auto max-w-3xl">
+          <SessionPrepTab
+            activeClients={selectedClient ? [selectedClient] : []}
+            selectedClientId={selectedClientId}
+            onClientSelect={onPrepClientSelect}
+            onGenerate={() => onGenerateSessionPrep(selectedClientId)}
+            sessionPrep={prepClientId === selectedClientId ? sessionPrep : null}
+            isLoading={prepClientId === selectedClientId ? prepLoading : false}
+            generatedAt={prepClientId === selectedClientId ? prepGeneratedAt : null}
+          />
         </div>
       )}
 

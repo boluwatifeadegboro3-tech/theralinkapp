@@ -154,7 +154,19 @@
     "weekCourseTitle": "Une semaine pour débloquer les choses",
     "weekCourseDescription": "Une question et une étape concrète par jour, pendant sept jours. Avancez à votre rythme.",
     "searching": "Recherche…",
-    "startHereReads": "Lectures pour commencer"
+    "startHereReads": "Lectures pour commencer",
+    "pickTopic": "Choisissez un thème",
+    "nextCourse": "Cours",
+    "nextExercises": "Exercices",
+    "nextExercisesTitle": "Exercices sur ce sujet",
+    "nextPractice": "Pratique quotidienne",
+    "nextPracticeTitle": "Une courte pratique à répéter chaque jour",
+    "takeItFurther": "Pour aller plus loin",
+    "takeItFurtherLead": "Lire aide. En faire quelque chose aide encore plus.",
+    "whereToStart": "Par où commencer",
+    "whereToStartBody": "Lisez un texte, puis essayez ce qu'il propose à la fin. Chaque lecture prend quelques minutes.",
+    "minShort": "{{count}} min",
+    "seeAllArea": "Tout voir dans {{area}}"
   },
   "bookmarkButton": {
     "removedToast": "Retiré des favoris",

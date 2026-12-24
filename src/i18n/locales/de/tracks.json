@@ -154,7 +154,19 @@
     "weekCourseTitle": "Eine Woche, um wieder in Bewegung zu kommen",
     "weekCourseDescription": "Eine Frage und ein praktischer Schritt pro Tag, sieben Tage lang. Gehen Sie in Ihrem eigenen Tempo.",
     "searching": "Suche läuft…",
-    "startHereReads": "Texte zum Einstieg"
+    "startHereReads": "Texte zum Einstieg",
+    "pickTopic": "Wähle ein Thema",
+    "nextCourse": "Kurs",
+    "nextExercises": "Übungen",
+    "nextExercisesTitle": "Übungen dazu",
+    "nextPractice": "Tägliche Übung",
+    "nextPracticeTitle": "Eine kurze Übung, die du jeden Tag wiederholst",
+    "takeItFurther": "So geht es weiter",
+    "takeItFurtherLead": "Lesen hilft. Etwas davon umzusetzen hilft noch mehr.",
+    "whereToStart": "Womit du anfangen kannst",
+    "whereToStartBody": "Lies einen Artikel und probiere dann aus, was er am Ende vorschlägt. Jeder dauert nur ein paar Minuten.",
+    "minShort": "{{count}} Min.",
+    "seeAllArea": "Alles zu {{area}} ansehen"
   },
   "bookmarkButton": {
     "removedToast": "Aus Favoriten entfernt",

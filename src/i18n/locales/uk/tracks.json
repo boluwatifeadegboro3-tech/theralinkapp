@@ -154,7 +154,19 @@
     "weekCourseTitle": "Тиждень, щоб зрушити з місця",
     "weekCourseDescription": "Одне запитання та один практичний крок щодня протягом семи днів. У своєму темпі.",
     "searching": "Пошук…",
-    "startHereReads": "Матеріали для початку"
+    "startHereReads": "Матеріали для початку",
+    "pickTopic": "Виберіть тему",
+    "nextCourse": "Курс",
+    "nextExercises": "Вправи",
+    "nextExercisesTitle": "Вправи до цієї теми",
+    "nextPractice": "Щоденна практика",
+    "nextPracticeTitle": "Коротка практика для щоденного повторення",
+    "takeItFurther": "Наступний крок",
+    "takeItFurtherLead": "Читання допомагає. Застосувати прочитане допомагає ще більше.",
+    "whereToStart": "З чого почати",
+    "whereToStartBody": "Прочитайте один матеріал, а потім спробуйте те, що він радить наприкінці. Кожен займає кілька хвилин.",
+    "minShort": "{{count}} хв",
+    "seeAllArea": "Переглянути все в розділі «{{area}}»"
   },
   "bookmarkButton": {
     "removedToast": "Видалено з улюблених",

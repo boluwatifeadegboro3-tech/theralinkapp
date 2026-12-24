@@ -69,7 +69,7 @@
     "retryHint": "Viesti ei mennyt perille. Yritä uudelleen.",
     "connectionIssue": "Yhteysongelma",
     "deleteError": "Virhe keskustelun poistamisessa",
-    "upgradePlus": "Maksuttomat vastauksesi alkavat taas huomenna, tai hanki Thera Plus, niin saat enintään 1 000 päivässä."
+    "upgradePlus": "Theran vastaukset alkavat taas huomenna."
   },
   "suggestions": {
     "title": "Ehdotetut aiheet",
@@ -349,5 +349,9 @@
     "urgentDescription": "Jos olet kriisissä tai olosi on turvaton, hae apua heti.",
     "getHelp": "Hae apua nyt",
     "placeholder": "Kerro, mitä sinulla on mielessäsi..."
+  },
+  "dailyLimit": {
+    "title": "Olet käyttänyt tämän päivän Thera-vastaukset",
+    "body": "Ne alkavat taas huomenna. Työkalupakki, Hetket ja Kirjasto ovat edelleen käytössäsi nyt."
   }
 }

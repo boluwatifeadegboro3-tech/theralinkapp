@@ -18,7 +18,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import type { Client } from './types';
-import { parseSessionBrief } from '@/lib/sessionBrief';
+import { parseGuideBrief, parseSessionBrief } from '@/lib/sessionBrief';
+import { GuideBriefView } from './GuideBriefView';
 import { SessionBriefView } from './SessionBriefView';
 import { useSay } from '@/i18n/plain';
 
@@ -149,8 +150,10 @@ export function SessionPrepTab({
   const [copied, setCopied] = useState(false);
   const [savingToNotes, setSavingToNotes] = useState(false);
 
-  const brief = parseSessionBrief(sessionPrep);
-  const parsedSections = sessionPrep && !brief ? parseSessionPrep(sessionPrep, t) : [];
+  // Thera's hand-over (current shape); briefs saved earlier keep their own layout.
+  const guide = parseGuideBrief(sessionPrep);
+  const brief = guide ? null : parseSessionBrief(sessionPrep);
+  const parsedSections = sessionPrep && !guide && !brief ? parseSessionPrep(sessionPrep, t) : [];
 
   const selectedClient = activeClients.find(c => (c.client_user_id || c.external_client_id) === selectedClientId);
   const clientName = selectedClient?.profile.nickname || t('sessionPrep.clientFallback');
@@ -233,7 +236,7 @@ export function SessionPrepTab({
             </SelectContent>
           </Select>
         )}
-        {sessionPrep && !brief && <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">{t('sessionPrep.sourceNote', 'Written with AI from what your client shared and what you recorded. It never diagnoses; check it against your own notes.')}</p>}
+        {sessionPrep && !brief && !guide && <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">{t('sessionPrep.sourceNote', 'Written with AI from what your client shared and what you recorded. It never diagnoses; check it against your own notes.')}</p>}
       </div>
         <div className="space-y-4">
           {isLoading && (
@@ -248,9 +251,9 @@ export function SessionPrepTab({
               {/* Header strip with client name + meta + action buttons */}
               <div className="rounded-xl border border-border/60 bg-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h4 className="font-semibold text-sm">{brief ? clientName : `${t('sessionPrep.summaryTitle')}. ${clientName}`}</h4>
-                  {!brief && <Badge variant="secondary" className="text-[10px]">{say('AI')}</Badge>}
-                  {generatedAt && !brief && (
+                  <h4 className="font-semibold text-sm">{brief || guide ? clientName : `${t('sessionPrep.summaryTitle')}. ${clientName}`}</h4>
+                  {!brief && !guide && <Badge variant="secondary" className="text-[10px]">{say('AI')}</Badge>}
+                  {generatedAt && !brief && !guide && (
                     <Badge variant="outline" className="text-[10px] gap-1 text-muted-foreground">
                       <Clock className="h-2.5 w-2.5" />
                       {t('sessionPrep.cached')}
@@ -286,7 +289,9 @@ export function SessionPrepTab({
                 </div>
               </div>
 
-              {brief ? (
+              {guide ? (
+                <GuideBriefView brief={guide} clientId={selectedClient?.client_user_id ?? null} clientName={clientName} />
+              ) : brief ? (
                 <SessionBriefView brief={brief} clientId={selectedClientId} />
               ) : parsedSections.length > 0 ? (
                 parsedSections.map((section, i) => {

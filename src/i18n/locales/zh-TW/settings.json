@@ -629,7 +629,10 @@
     "cancelledToast": "Thera Plus 將於 {{date}} 結束",
     "keptToast": "Thera Plus 會繼續使用",
     "failed": "沒有成功。請再試一次。",
-    "loadFailed": "無法載入你的方案。"
+    "loadFailed": "無法載入你的方案。",
+    "none": "你沒有訂閱。Theralink 的所有內容都已包含在內。",
+    "subscription": "訂閱",
+    "manage": "管理或取消"
   },
   "profileOverview": {
     "you": "你",

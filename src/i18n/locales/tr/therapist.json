@@ -523,7 +523,9 @@
       "nextShort": "İleri",
       "planShort": "Plan",
       "payments": "Ödemeler",
-      "payShort": "Ödeme"
+      "payShort": "Ödeme",
+      "brief": "Seanstan önce",
+      "briefShort": "Özet"
     },
     "goals": {
       "title": "Tedavi Hedefleri",
@@ -3291,7 +3293,23 @@
     "toastSelectDateDescription": "Lütfen seans için bir tarih seçin",
     "toastInvalidTimeTitle": "Geçersiz saat",
     "toastInvalidTimeDescription": "Lütfen gelecekte bir tarih ve saat seçin",
-    "toastScheduleFailedDescription": "Görüntülü seans planlanamadı"
+    "toastScheduleFailedDescription": "Görüntülü seans planlanamadı",
+    "bookTitle": "Seans ayarla",
+    "withVideo": "{{name}} ile · görüntülü görüşme",
+    "dayLabel": "Gün",
+    "timeLabel": "Saat",
+    "otherTime": "Başka bir saat",
+    "lengthLabel": "Süre",
+    "minutes": "dakika",
+    "customLength": "{{n}} dakika",
+    "noteFor": "{{name}} için not",
+    "optional": "isteğe bağlı",
+    "notePlaceholder": "Öncesinde getirilecek ya da düşünülecek bir şey",
+    "paySummary": "{{name}}, onaylamak için senin {{fee}} tutarındaki ücretini öder. Görüntülü görüşme bağlantısı ikinizin de Seanslar bölümünde görünür.",
+    "bookSummary": "Görüntülü görüşme bağlantısı ikinizin de Seanslar bölümünde görünür. Uygulama gerekmez.",
+    "sendTo": "Gönder: {{name}}",
+    "bookBtn": "Seansı ayarla",
+    "chooseDay": "Bir gün seç"
   },
   "taskManager": {
     "title": "Görevler",
@@ -3656,5 +3674,22 @@
     "secret": "Bu bağlantıya sahip olan herkes seans saatlerini görebilir, bu yüzden kimseyle paylaşma. Yanlışlıkla paylaşılırsa değiştir.",
     "replace": "Bağlantıyı değiştir",
     "turnOff": "Kapat"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Danışanının check-in'lerini yükleyemedik. Lütfen daha sonra tekrar dene.",
+    "noCheckIns": "Son birkaç haftada paylaşılan check-in yok.",
+    "noWords": "Not yazmadan check-in yaptı",
+    "sharingPending": "{{name}} seninle ne paylaşacağını henüz seçmedi, bu yüzden şimdilik elde pek bilgi yok.",
+    "since": "Son seanstan bu yana",
+    "nothingSince": "Son görüşmenizden bu yana hiçbir şey paylaşılmadı.",
+    "points": "Konuşulabilecek konular",
+    "youCouldAsk": "Şunu sorabilirsin",
+    "fromLast": "Geçen seanstan",
+    "helped": "Bu hafta ne iyi geldi",
+    "checkIns": "Danışanının check-in'leri",
+    "checkInsHint": "Konuşmanın tamamını okumak için herhangi birini aç.",
+    "changed": "Neler değişti",
+    "recordOnly": "Doğrudan {{name}} neyi paylaşmayı seçtiyse ondan ve senin notlarından yazıldı.",
+    "footer": "Thera bunu, {{name}} neyi paylaşmayı seçtiyse ondan ve senin notlarından derledi. Kendi değerlendirmenle karşılaştır."
   }
 }

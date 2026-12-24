@@ -523,7 +523,9 @@
       "nextShort": "Avanti",
       "planShort": "Piano",
       "payments": "Pagamenti",
-      "payShort": "Paga"
+      "payShort": "Paga",
+      "brief": "Prima della sessione",
+      "briefShort": "Sintesi"
     },
     "goals": {
       "title": "Obiettivi Terapeutici",
@@ -3292,7 +3294,23 @@
     "toastSelectDateDescription": "Seleziona una data per la sessione",
     "toastInvalidTimeTitle": "Orario non valido",
     "toastInvalidTimeDescription": "Seleziona una data e un'ora future",
-    "toastScheduleFailedDescription": "Impossibile pianificare la sessione video"
+    "toastScheduleFailedDescription": "Impossibile pianificare la sessione video",
+    "bookTitle": "Prenota una sessione",
+    "withVideo": "con {{name}} · videochiamata",
+    "dayLabel": "Giorno",
+    "timeLabel": "Ora",
+    "otherTime": "Un altro orario",
+    "lengthLabel": "Durata",
+    "minutes": "minuti",
+    "customLength": "{{n}} minuti",
+    "noteFor": "Nota per {{name}}",
+    "optional": "facoltativo",
+    "notePlaceholder": "Qualcosa da portare o su cui riflettere prima",
+    "paySummary": "{{name}} paga la tua tariffa di {{fee}} per confermare. Il link video compare nelle sessioni di entrambi.",
+    "bookSummary": "Il link video compare nelle sessioni di entrambi. Non serve nessuna app.",
+    "sendTo": "Invia a {{name}}",
+    "bookBtn": "Prenota sessione",
+    "chooseDay": "Scegli un giorno"
   },
   "taskManager": {
     "title": "Attività",
@@ -3657,5 +3675,22 @@
     "secret": "Chiunque abbia questo link può vedere gli orari delle tue sessioni, quindi tienilo per te. Se viene condiviso per errore, sostituiscilo.",
     "replace": "Sostituisci link",
     "turnOff": "Disattiva"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Non siamo riusciti a caricare i suoi check-in. Riprova più tardi.",
+    "noCheckIns": "Nessun check-in condiviso nelle ultime settimane.",
+    "noWords": "Check-in fatto senza una nota",
+    "sharingPending": "{{name}} non ha ancora scelto cosa condividere con te, quindi c'è poco su cui basarsi.",
+    "since": "Dall'ultima sessione",
+    "nothingSince": "Nulla di condiviso dal vostro ultimo incontro.",
+    "points": "Punti di cui parlare",
+    "youCouldAsk": "Potresti chiedere",
+    "fromLast": "Dalla scorsa sessione",
+    "helped": "Cosa ha aiutato questa settimana",
+    "checkIns": "I suoi check-in",
+    "checkInsHint": "Aprine uno per leggere l'intera conversazione.",
+    "changed": "Cosa è cambiato",
+    "recordOnly": "Scritto direttamente da ciò che {{name}} ha scelto di condividere e dalle tue note.",
+    "footer": "Preparato da Thera a partire da ciò che {{name}} ha scelto di condividere e dalle tue note. Verificalo con il tuo giudizio."
   }
 }

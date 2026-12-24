@@ -167,7 +167,7 @@
     },
     "q4": {
       "question": "Je, ni bure kweli kwa wateja wangu?",
-      "answer": "Wateja wako hawalipi chochote kujiunga nawe, kurekodi hali yao au kukutumia ujumbe. Wakitaka majibu zaidi kutoka kwa Thera, Thera Plus ni ya hiari na ya kulipia. Ada ya vikao unapanga wewe. Tazama <pricing>bei za wataalamu wa tiba</pricing>."
+      "answer": "Wateja wako hawalipi chochote kujiunga nawe, kujisajili au kukutumia ujumbe. Ada za vipindi unaziweka wewe. Tazama <pricing>bei kwa watibabu</pricing>."
     },
     "q5": {
       "question": "Nini kinatokea kwa data ya mteja ikiwa nitaghairi?",
@@ -185,7 +185,7 @@
       },
       "q2": {
         "question": "Je, ni bure kweli?",
-        "answer": "Ndiyo. Kila kitu kwenye Theralink ni bure, pamoja na hadi majibu 100 kwa siku kutoka kwa Thera, mwenzi wetu wa AI. Ukitaka zaidi, Thera Plus ni ya hiari na hutoa hadi 1,000 kwa siku kwa £4.99 kwa mwezi. Mtaalamu anaweza kutoza malipo kwa vipindi vyake."
+        "answer": "Ndiyo. Kila kitu katika Theralink ni bure, ikiwemo hadi majibu 100 kwa siku kutoka kwa Thera, mwenzi wetu wa AI. Mtaalamu wa tiba anaweza kutoza ada kwa vipindi vyake."
       },
       "q3": {
         "question": "Je, taarifa yangu ni ya faragha?",

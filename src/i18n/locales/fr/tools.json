@@ -844,7 +844,11 @@
       "course": "Cours"
     },
     "backTo": "Retour à {{section}}",
-    "unsavedWhat": "ce que vous avez écrit dans cet exercice"
+    "unsavedWhat": "ce que vous avez écrit dans cet exercice",
+    "pickTopic": "Choisissez un thème",
+    "howToUse": "Mode d'emploi",
+    "howToUseBody": "Commencez par le plus court. S'il vous aide, enregistrez-le. Sinon, essayez le suivant.",
+    "seeAllInTopic": "Voir les {{count}} de ce thème"
   },
   "habitTracker": {
     "title": "Suivi des habitudes",

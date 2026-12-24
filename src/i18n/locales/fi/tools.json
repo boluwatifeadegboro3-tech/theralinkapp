@@ -844,7 +844,11 @@
       "course": "Kurssi"
     },
     "backTo": "Takaisin: {{section}}",
-    "unsavedWhat": "tähän harjoitukseen kirjoittamasi"
+    "unsavedWhat": "tähän harjoitukseen kirjoittamasi",
+    "pickTopic": "Valitse aihe",
+    "howToUse": "Näin käytät",
+    "howToUseBody": "Aloita lyhimmästä. Jos se auttaa, tallenna se. Jos ei, kokeile seuraavaa.",
+    "seeAllInTopic": "Näytä kaikki {{count}} tästä aiheesta"
   },
   "habitTracker": {
     "title": "Tapaseuranta",

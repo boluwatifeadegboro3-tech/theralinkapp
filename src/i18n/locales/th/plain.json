@@ -5651,5 +5651,10 @@
   "Work & money": "งานและเงิน",
   "Parenting": "การเลี้ยงลูก",
   "Unspoken": "เรื่องที่พูดออกมายาก",
-  "Sent to {{people}} people": "ส่งถึง {{people}} คนแล้ว"
+  "Sent to {{people}} people": "ส่งถึง {{people}} คนแล้ว",
+  "Partly": "บางส่วน",
+  "Not yet": "ยังไม่ได้ทำ",
+  "No word": "ไม่ได้พูดถึง",
+  "Harder": "ยากขึ้น",
+  "Easier": "เบาลง"
 }

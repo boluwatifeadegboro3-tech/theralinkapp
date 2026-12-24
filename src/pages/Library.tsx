@@ -8,6 +8,8 @@ import { useReading } from '@/hooks/useReading';
 import { ReadingNotice } from '@/components/library/ReadingNotice';
 import { ArrowRight, Bookmark, Check, BookmarkCheck, BookOpen, ChevronDown, Clock, History, MessageCircle, Zap } from 'lucide-react';
 import type { LibraryGuideCategory } from '@/config/libraryGuides';
+import { TopicPicker } from '@/components/layout/TopicPicker';
+import { READ_NEXT_STEPS } from '@/config/readNextSteps';
 import { LIBRARY_LIST, PHRASE_LIST, SUBTOPICS, TOPIC_LIST, WELLBEING_AREAS, type GuideListing } from '@/config/libraryLists';
 import { tookOverBakedGuide } from '@/lib/bakedGuide';
 import { loadAllGuideText, useGuideText, type GuideText } from '@/lib/guideText';
@@ -210,6 +212,7 @@ export default function Library() {
   const [activeCategory, setActiveCategory] = useState<LibraryGuideCategory | null>(null);
   const activeArea = WELLBEING_AREAS.find(area => area.id === params.get('area'));
   const [readSearch, setReadSearch] = useState('');
+  const [pickedArea, setPickedArea] = useState<string | null>(null);
   const [lessonCounts, setLessonCounts] = useState<Record<string, number>>({});
   const [guideState, setGuideState] = useState<Map<string, { bookmarked: boolean; last_viewed_at: string | null }>>(new Map());
 
@@ -458,6 +461,38 @@ export default function Library() {
           </div>
         )}
         {(() => {
+          const next = READ_NEXT_STEPS[guide.category];
+          if (!next || guide.id === 'wellbeing-professional-help') return null;
+          const course = tracks.find((tr) => next.course.test(tr.name));
+          const back = encodeURIComponent(`/library/${guide.id}`);
+          const rows = [
+            course && { to: `/tracks?trackId=${course.id}`, kind: t('libraryPage.nextCourse', 'Course'), title: read(course.name) },
+            { to: `/toolkit?section=${next.section}&returnTo=${back}`, kind: t('libraryPage.nextExercises', 'Exercises'), title: t('libraryPage.nextExercisesTitle', 'Exercises for this') },
+            { to: `/toolkit?view=skills&group=${next.practice}&returnTo=${back}`, kind: t('libraryPage.nextPractice', 'Daily practice'), title: t('libraryPage.nextPracticeTitle', 'A short practice to repeat each day') },
+          ].filter((r): r is { to: string; kind: string; title: string } => Boolean(r));
+          return (
+            <section aria-labelledby="take-it-further" className="mt-10 overflow-hidden rounded-[24px] border border-card-border bg-card">
+              <div className="px-5 pb-1 pt-5">
+                <h2 id="take-it-further" className="font-display text-[21px] leading-tight text-foreground">{t('libraryPage.takeItFurther', 'Take it further')}</h2>
+                <p className="mt-1 text-[14px] leading-snug text-muted-foreground">{t('libraryPage.takeItFurtherLead', 'Reading helps. Doing something with it helps more.')}</p>
+              </div>
+              <ul className="mt-3">
+                {rows.map((r) => (
+                  <li key={r.to} className="border-t border-border/50">
+                    <Link to={r.to} className="flex items-center gap-3 px-5 py-4 transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[11px] font-bold uppercase tracking-[0.1em] text-sage">{r.kind}</span>
+                        <span className="mt-0.5 block text-[15px] font-semibold leading-snug text-foreground">{read(r.title)}</span>
+                      </span>
+                      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })()}
+        {(() => {
           const related = relatedGuides(guide, ALL_READS);
           return related.length > 0 && (
             <nav aria-labelledby="guide-related" className="mt-10">
@@ -618,34 +653,55 @@ export default function Library() {
                   ))}
                 </HorizontalScroll>
               </section>
-              {LIBRARY_THEMES.map((theme) => {
-                const areas = theme.areas.map((id) => WELLBEING_AREAS.find((a) => a.id === id)).filter((a): a is (typeof WELLBEING_AREAS)[number] => !!a);
-                if (!areas.length) return null;
+              {(() => {
+                const areas = LIBRARY_THEMES.flatMap((th) => th.areas).map((id) => WELLBEING_AREAS.find((a) => a.id === id)).filter((a): a is (typeof WELLBEING_AREAS)[number] => !!a);
+                const area = areas.find((a) => a.id === pickedArea) ?? areas[0];
+                if (!area) return null;
+                const reads = guidesInCategory(area.category).filter((g) => !g.id.startsWith('wellbeing-'));
+                const rows = reads.length
+                  ? reads.slice(0, 5).map((g) => ({ id: g.id, title: g.title, detail: g.summary, minutes: g.minutes, to: `/library/${g.id}` }))
+                  : area.topics.slice(0, 5).map((topicTitle, index) => {
+                      const read = TOPIC_LIST.find((g) => g.id.startsWith(`wellbeing-${area.id}-`) && g.title === topicTitle);
+                      return { id: topicTitle, title: topicTitle, detail: '', minutes: read?.minutes, to: `/library/${read?.id ?? `wellbeing-${area.id}?topic=${index}`}` };
+                    });
                 return (
-                  <section key={theme.title} aria-labelledby={themeHeadingId(theme.title)}>
-                    <h2 id={themeHeadingId(theme.title)} className="mb-3 font-display text-xl text-foreground">{say(theme.title)}</h2>
-                    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                      {areas.map((area) => (
-                        <button key={area.id} type="button" onClick={() => setParams({ area: area.id })} aria-label={say(area.title)} className="on-photo relative h-28 overflow-hidden rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
-                          <img src={areaPhoto(area.id)} alt="" loading="lazy" width={400} height={280} className="absolute inset-0 h-full w-full object-cover" />
-                          <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/25 to-transparent" aria-hidden="true" />
-                          <span aria-hidden="true" className="absolute inset-x-3 bottom-2.5 font-display text-[16px] leading-tight text-background">{say(AREA_SHORT[area.id] ?? area.title)}</span>
-                        </button>
-                      ))}
+                  <section aria-labelledby="library-topics">
+                    <h2 id="library-topics" className="mb-3 font-display text-xl text-foreground">{t('libraryPage.pickTopic', 'Pick a topic')}</h2>
+                    <TopicPicker
+                      label={t('libraryPage.pickTopic', 'Pick a topic')}
+                      items={areas.map((a) => ({ id: a.id, label: say(AREA_SHORT[a.id] ?? a.title), image: areaPhoto(a.id) }))}
+                      selected={area.id}
+                      onSelect={setPickedArea}
+                    />
+                    <div className="mt-4 overflow-hidden rounded-[24px] border border-card-border bg-card">
+                      <div className="px-5 pb-2 pt-5">
+                        <h3 className="font-display text-[21px] leading-tight text-foreground">{say(area.title)}</h3>
+                      </div>
+                      <p className="mx-5 my-3 rounded-[14px] bg-sage-pale/70 px-4 py-3 text-[13.5px] leading-relaxed text-forest">
+                        <span className="mb-0.5 block text-[11px] font-bold uppercase tracking-[0.1em] text-sage">{t('libraryPage.whereToStart', 'Where to start')}</span>
+                        {t('libraryPage.whereToStartBody', 'Read one, then try what it suggests at the end. Each read takes a few minutes.')}
+                      </p>
+                      <ul>
+                        {rows.map((r) => (
+                          <li key={r.id} className="border-t border-border/50">
+                            <Link to={r.to} className="flex items-center gap-3 px-5 py-4 transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+                              <span className="min-w-0 flex-1">
+                                <span className="block text-[15px] font-semibold leading-snug text-foreground">{read(r.title)}</span>
+                                {r.detail && <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{read(r.detail)}</span>}
+                              </span>
+                              {r.minutes ? <span className="shrink-0 text-[12px] text-muted-foreground">{t('libraryPage.minShort', { count: r.minutes, defaultValue: '{{count}} min' })}</span> : null}
+                              <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
+                    <button type="button" onClick={() => setParams({ area: area.id })} className="mt-3 w-full rounded-full border border-card-border bg-card py-3.5 text-[15px] font-semibold text-forest transition-colors hover:bg-muted/40">
+                      {t('libraryPage.seeAllArea', 'See everything in {{area}}', { area: say(AREA_SHORT[area.id] ?? area.title) })}
+                    </button>
                   </section>
                 );
-              })}
-              {WELLBEING_AREAS.some((a) => !LIBRARY_THEMES.some((th) => th.areas.includes(a.id))) && (
-                <section aria-labelledby="theme-more">
-                  <h2 id="theme-more" className="mb-3 font-display text-xl text-foreground">{t('libraryPage.themes.more', 'More')}</h2>
-                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                    {WELLBEING_AREAS.filter((a) => !LIBRARY_THEMES.some((th) => th.areas.includes(a.id))).map((area) => (
-                      <button key={area.id} type="button" onClick={() => setParams({ area: area.id })} className="rounded-2xl border border-card-border bg-card px-3 py-4 text-left font-display text-[16px] text-foreground">{say(area.title)}</button>
-                    ))}
-                  </div>
-                </section>
-              )}
+              })()}
             </div>
           ) : (
             <div>

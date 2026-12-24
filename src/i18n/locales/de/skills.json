@@ -42,7 +42,9 @@
     "introHint": "Lesen Sie die Anweisungen unten durch und tippen Sie dann auf 'Beginnen', wenn Sie bereit sind. Es gibt keinen Grund zur Eile, gehen Sie in Ihrem eigenen Tempo vor.",
     "timerHint": "Der Timer dient nur der Nachverfolgung, nehmen Sie sich so viel Zeit, wie Sie benötigen. Sie können jederzeit pausieren.",
     "hearAgain": "Anleitung noch einmal anhören",
-    "doItAgain": "Noch einmal machen"
+    "doItAgain": "Noch einmal machen",
+    "kicker": "Tägliche Übung · etwa {{count}} Min.",
+    "startGuided": "Starten, Schritt für Schritt"
   },
   "confidence": {
     "title": "Wie zuversichtlich fühlen Sie sich?",
@@ -99,7 +101,12 @@
     "progressOf": "{{count}} von {{total}}",
     "minutes": "{{count}} Min.",
     "learned": "Gelernt",
-    "practiseToday": "Heute üben"
+    "practiseToday": "Heute üben",
+    "practisedSome": "Schon geübt",
+    "pickTopic": "Wähle ein Thema",
+    "groupLead": "Kurze Übungen zum Wiederholen. Sie werden mit jedem Mal leichter.",
+    "howToUse": "So funktioniert es",
+    "howToUseBody": "Such dir eine aus und mach sie eine Woche lang einmal am Tag. Nach fünf Mal fühlt sie sich meist langsam natürlich an."
   },
   "toasts": {
     "practiceLoggedTitle": "Übung protokolliert!",

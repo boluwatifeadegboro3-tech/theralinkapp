@@ -42,7 +42,9 @@
     "introHint": "Basahin ang mga tagubilin sa ibaba, pagkatapos ay pindutin ang simulan kapag handa ka na. Walang pagmamadali. Sundin ang sarili mong bilis.",
     "timerHint": "Para lang sa pagsubaybay ang timer. Gamitin ang oras na kailangan mo. Mag-pause anumang oras.",
     "hearAgain": "Pakinggan muli ang mga tagubilin",
-    "doItAgain": "Gawin itong muli"
+    "doItAgain": "Gawin itong muli",
+    "kicker": "Pang-araw-araw na practice · mga {{count}} min",
+    "startGuided": "Magsimula, isang hakbang sa bawat pagkakataon"
   },
   "confidence": {
     "title": "Gaano ka kakumpiyansa?",
@@ -99,7 +101,12 @@
     "progressOf": "{{count}} sa {{total}}",
     "minutes": "{{count}} min",
     "learned": "Natutunan",
-    "practiseToday": "Magsanay ngayong araw"
+    "practiseToday": "Magsanay ngayong araw",
+    "practisedSome": "Nagawa na dati",
+    "pickTopic": "Pumili ng paksa",
+    "groupLead": "Maiikling practice na uulit-ulitin. Mas dumadali ang mga ito sa bawat pagkakataon.",
+    "howToUse": "Paano gamitin",
+    "howToUseBody": "Pumili ng isa at gawin ito isang beses sa isang araw sa loob ng isang linggo. Pagkatapos ng limang beses, karaniwang nagsisimula na itong maging natural."
   },
   "toasts": {
     "practiceLoggedTitle": "Na-log ang pagsasanay!",

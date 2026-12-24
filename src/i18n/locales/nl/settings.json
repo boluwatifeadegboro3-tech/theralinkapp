@@ -636,7 +636,10 @@
     "keptToast": "Thera Plus loopt door",
     "failed": "Dat lukte niet. Probeer het opnieuw.",
     "loadFailed": "Je plan kon niet worden geladen.",
-    "retry": "Opnieuw proberen"
+    "retry": "Opnieuw proberen",
+    "none": "Je hebt geen abonnement. Alles in Theralink is inbegrepen.",
+    "subscription": "Abonnement",
+    "manage": "Beheren of opzeggen"
   },
   "profileOverview": {
     "you": "Jij",

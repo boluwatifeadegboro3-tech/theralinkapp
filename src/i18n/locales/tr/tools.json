@@ -844,7 +844,11 @@
       "course": "Kurs"
     },
     "backTo": "{{section}} bölümüne dön",
-    "unsavedWhat": "bu egzersizde yazdıkların"
+    "unsavedWhat": "bu egzersizde yazdıkların",
+    "pickTopic": "Bir konu seç",
+    "howToUse": "Nasıl kullanılır",
+    "howToUseBody": "En kısasıyla başla. İyi gelirse kaydet. Gelmezse sıradakini dene.",
+    "seeAllInTopic": "Bu konudakilerin tümünü gör ({{count}})"
   },
   "habitTracker": {
     "title": "Alışkanlık Takipçisi",

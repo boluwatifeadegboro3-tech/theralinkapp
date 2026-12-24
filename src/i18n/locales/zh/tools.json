@@ -844,7 +844,11 @@
       "course": "课程"
     },
     "backTo": "返回{{section}}",
-    "unsavedWhat": "你在这个练习中写下的内容"
+    "unsavedWhat": "你在这个练习中写下的内容",
+    "pickTopic": "选择一个主题",
+    "howToUse": "使用方法",
+    "howToUseBody": "从最短的开始。如果有帮助，就保存下来。如果没有，就试试下一个。",
+    "seeAllInTopic": "查看此主题的全部 {{count}} 项"
   },
   "habitTracker": {
     "title": "习惯追踪器",

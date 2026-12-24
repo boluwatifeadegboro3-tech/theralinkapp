@@ -67,7 +67,19 @@
     "weekCourseTitle": "Seminggu untuk keluar dari kebuntuan",
     "weekCourseDescription": "Satu pertanyaan dan satu langkah praktis setiap hari, selama tujuh hari. Jalani sesuai kecepatan Anda.",
     "searching": "Mencari…",
-    "startHereReads": "Bacaan untuk memulai"
+    "startHereReads": "Bacaan untuk memulai",
+    "pickTopic": "Pilih topik",
+    "nextCourse": "Kursus",
+    "nextExercises": "Latihan",
+    "nextExercisesTitle": "Latihan untuk ini",
+    "nextPractice": "Praktik harian",
+    "nextPracticeTitle": "Latihan singkat untuk diulang setiap hari",
+    "takeItFurther": "Langkah selanjutnya",
+    "takeItFurtherLead": "Membaca itu membantu. Mempraktikkannya lebih membantu lagi.",
+    "whereToStart": "Mulai dari mana",
+    "whereToStartBody": "Baca satu, lalu coba apa yang disarankan di bagian akhir. Setiap bacaan memerlukan beberapa menit.",
+    "minShort": "{{count}} mnt",
+    "seeAllArea": "Lihat semua di {{area}}"
   },
   "list": {
     "recommended": "Direkomendasikan untuk Anda",

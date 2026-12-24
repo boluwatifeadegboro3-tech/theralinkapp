@@ -5651,5 +5651,10 @@
   "Work & money": "일과 돈",
   "Parenting": "육아",
   "Unspoken": "말하기 어려운 것",
-  "Sent to {{people}} people": "{{people}}명에게 보냄"
+  "Sent to {{people}} people": "{{people}}명에게 보냄",
+  "Partly": "일부만",
+  "Not yet": "아직",
+  "No word": "언급 없음",
+  "Harder": "더 힘들어짐",
+  "Easier": "나아짐"
 }

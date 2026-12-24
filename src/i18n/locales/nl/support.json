@@ -35,7 +35,7 @@
     "retryHint": "Dat bericht is niet verzonden. Probeer het opnieuw.",
     "connectionIssue": "Verbindingsprobleem",
     "deleteError": "Fout bij het verwijderen van het gesprek",
-    "upgradePlus": "Je gratis antwoorden beginnen morgen weer, of neem Thera Plus voor tot 1.000 per dag."
+    "upgradePlus": "Morgen krijg je weer antwoorden van Thera."
   },
   "suggestions": {
     "title": "Voorgestelde onderwerpen",
@@ -349,5 +349,9 @@
     "urgentDescription": "Als je in crisis bent of je onveilig voelt, zoek dan meteen hulp.",
     "getHelp": "Nu hulp krijgen",
     "placeholder": "Deel wat je bezighoudt..."
+  },
+  "dailyLimit": {
+    "title": "Je hebt alle antwoorden van Thera voor vandaag gebruikt",
+    "body": "Morgen kun je weer verder. Je Gereedschapskist, Momenten en Bibliotheek zijn er nu nog steeds voor je."
   }
 }

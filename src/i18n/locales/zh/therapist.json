@@ -523,7 +523,9 @@
       "nextShort": "下一步",
       "planShort": "计划",
       "payments": "付款记录",
-      "payShort": "付款"
+      "payShort": "付款",
+      "brief": "会谈之前",
+      "briefShort": "简报"
     },
     "goals": {
       "title": "治疗目标",
@@ -3291,7 +3293,23 @@
     "toastSelectDateDescription": "请为该会话选择一个日期",
     "toastInvalidTimeTitle": "时间无效",
     "toastInvalidTimeDescription": "请选择未来的日期和时间",
-    "toastScheduleFailedDescription": "安排视频会话失败"
+    "toastScheduleFailedDescription": "安排视频会话失败",
+    "bookTitle": "预约会谈",
+    "withVideo": "与 {{name}} · 视频通话",
+    "dayLabel": "日期",
+    "timeLabel": "时间",
+    "otherTime": "其他时间",
+    "lengthLabel": "时长",
+    "minutes": "分钟",
+    "customLength": "{{n}} 分钟",
+    "noteFor": "给 {{name}} 的备注",
+    "optional": "选填",
+    "notePlaceholder": "需要提前准备或想一想的事",
+    "paySummary": "{{name}} 支付你的 {{fee}} 费用后即确认预约。视频链接会出现在你们双方的“疗程”中。",
+    "bookSummary": "视频链接会出现在你们双方的“疗程”中。无需安装应用。",
+    "sendTo": "发送给 {{name}}",
+    "bookBtn": "预约会谈",
+    "chooseDay": "选择日期"
   },
   "taskManager": {
     "title": "任务",
@@ -3656,5 +3674,22 @@
     "secret": "任何拥有此链接的人都能看到你的疗程时间，所以请不要告诉别人。如果不小心分享出去了，请更换链接。",
     "replace": "更换链接",
     "turnOff": "关闭链接"
+  },
+  "guideBrief": {
+    "checkInsFailed": "无法加载对方的签到。请稍后再试。",
+    "noCheckIns": "最近几周没有分享签到。",
+    "noWords": "已签到，没有留言",
+    "sharingPending": "{{name}} 还没有选择与你分享哪些内容，所以目前可参考的信息很少。",
+    "since": "上次会谈以来",
+    "nothingSince": "自你们上次见面以来，没有分享新内容。",
+    "points": "可以聊的要点",
+    "youCouldAsk": "你可以问",
+    "fromLast": "来自上次会谈",
+    "helped": "本周有帮助的事",
+    "checkIns": "对方的签到",
+    "checkInsHint": "打开任意一条，即可阅读完整对话。",
+    "changed": "有哪些变化",
+    "recordOnly": "直接根据 {{name}} 选择分享的内容和你的笔记写成。",
+    "footer": "由 Thera 根据 {{name}} 选择分享的内容和你的笔记整理而成。请结合你自己的判断加以核对。"
   }
 }

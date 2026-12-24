@@ -5651,5 +5651,10 @@
   "Work & money": "Работа и деньги",
   "Parenting": "Родительство",
   "Unspoken": "Невысказанное",
-  "Sent to {{people}} people": "Отправлено людям: {{people}}"
+  "Sent to {{people}} people": "Отправлено людям: {{people}}",
+  "Partly": "Частично",
+  "Not yet": "Ещё нет",
+  "No word": "Не упоминалось",
+  "Harder": "Труднее",
+  "Easier": "Легче"
 }

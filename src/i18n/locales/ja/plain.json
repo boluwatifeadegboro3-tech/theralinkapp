@@ -5651,5 +5651,10 @@
   "Work & money": "仕事とお金",
   "Parenting": "子育て",
   "Unspoken": "言葉にしにくいこと",
-  "Sent to {{people}} people": "{{people}}人に送信しました"
+  "Sent to {{people}} people": "{{people}}人に送信しました",
+  "Partly": "一部できた",
+  "Not yet": "まだ",
+  "No word": "話題に出ていない",
+  "Harder": "よりつらくなった",
+  "Easier": "楽になった"
 }

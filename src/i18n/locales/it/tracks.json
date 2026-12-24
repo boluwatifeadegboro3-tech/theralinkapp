@@ -154,7 +154,19 @@
     "weekCourseTitle": "Una settimana per sbloccarti",
     "weekCourseDescription": "Una domanda e un passo pratico al giorno, per sette giorni. Vai al tuo ritmo.",
     "searching": "Ricerca…",
-    "startHereReads": "Letture da cui iniziare"
+    "startHereReads": "Letture da cui iniziare",
+    "pickTopic": "Scegli un tema",
+    "nextCourse": "Corso",
+    "nextExercises": "Esercizi",
+    "nextExercisesTitle": "Esercizi per questo tema",
+    "nextPractice": "Pratica quotidiana",
+    "nextPracticeTitle": "Una breve pratica da ripetere ogni giorno",
+    "takeItFurther": "Fai un passo in più",
+    "takeItFurtherLead": "Leggere aiuta. Metterlo in pratica aiuta di più.",
+    "whereToStart": "Da dove iniziare",
+    "whereToStartBody": "Leggi un testo, poi prova ciò che suggerisce alla fine. Ogni lettura richiede pochi minuti.",
+    "minShort": "{{count}} min",
+    "seeAllArea": "Vedi tutto in {{area}}"
   },
   "bookmarkButton": {
     "removedToast": "Rimosso dai preferiti",

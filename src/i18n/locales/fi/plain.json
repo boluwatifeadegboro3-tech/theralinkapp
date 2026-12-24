@@ -5651,5 +5651,10 @@
   "Work & money": "Työ ja raha",
   "Parenting": "Vanhemmuus",
   "Unspoken": "Sanomatta jäänyt",
-  "Sent to {{people}} people": "Lähetetty {{people}} henkilölle"
+  "Sent to {{people}} people": "Lähetetty {{people}} henkilölle",
+  "Partly": "Osittain",
+  "Not yet": "Ei vielä",
+  "No word": "Ei mainintaa",
+  "Harder": "Vaikeampaa",
+  "Easier": "Helpompaa"
 }

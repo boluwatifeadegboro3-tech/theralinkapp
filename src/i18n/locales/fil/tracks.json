@@ -67,7 +67,19 @@
     "weekCourseTitle": "Isang linggo para makausad",
     "weekCourseDescription": "Isang tanong at isang praktikal na hakbang bawat araw, sa loob ng pitong araw. Sa sarili mong bilis.",
     "searching": "Naghahanap…",
-    "startHereReads": "Mga panimulang babasahin"
+    "startHereReads": "Mga panimulang babasahin",
+    "pickTopic": "Pumili ng paksa",
+    "nextCourse": "Kurso",
+    "nextExercises": "Mga Ehersisyo",
+    "nextExercisesTitle": "Mga ehersisyo para dito",
+    "nextPractice": "Pang-araw-araw na practice",
+    "nextPracticeTitle": "Maikling practice na uulitin araw-araw",
+    "takeItFurther": "Ituloy pa ito",
+    "takeItFurtherLead": "Nakakatulong ang pagbabasa. Mas nakakatulong kapag isinagawa mo ito.",
+    "whereToStart": "Saan magsisimula",
+    "whereToStartBody": "Magbasa ng isa, pagkatapos ay subukan ang mungkahi nito sa dulo. Ilang minuto lang ang bawat babasahin.",
+    "minShort": "{{count}} min",
+    "seeAllArea": "Tingnan ang lahat sa {{area}}"
   },
   "list": {
     "recommended": "Inirerekomenda para sa iyo",

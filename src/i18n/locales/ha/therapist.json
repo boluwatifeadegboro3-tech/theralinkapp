@@ -784,7 +784,9 @@
       "nextShort": "Na gaba",
       "planShort": "Tsari",
       "payments": "Biyan kuɗi",
-      "payShort": "Biya"
+      "payShort": "Biya",
+      "brief": "Kafin zaman",
+      "briefShort": "Taƙaitawa"
     },
     "goals": {
       "title": "Manufofin Jiyya",
@@ -3276,7 +3278,23 @@
     "toastSelectDateDescription": "Don Allah zaɓi rana don zaman",
     "toastInvalidTimeTitle": "Lokaci mara inganci",
     "toastInvalidTimeDescription": "Don Allah zaɓi rana da lokaci na gaba",
-    "toastScheduleFailedDescription": "An kasa tsara zaman bidiyo"
+    "toastScheduleFailedDescription": "An kasa tsara zaman bidiyo",
+    "bookTitle": "Ajiye zama",
+    "withVideo": "tare da {{name}} · kiran bidiyo",
+    "dayLabel": "Rana",
+    "timeLabel": "Lokaci",
+    "otherTime": "Wani lokaci dabam",
+    "lengthLabel": "Tsawon lokaci",
+    "minutes": "minti",
+    "customLength": "Minti {{n}}",
+    "noteFor": "Saƙo zuwa ga {{name}}",
+    "optional": "na zaɓi",
+    "notePlaceholder": "Duk abin da za a kawo ko a yi tunani a kai kafin zaman",
+    "paySummary": "Za a tabbatar da zaman idan {{name}} sun biya kuɗinka na {{fee}}. Hanyar bidiyo za ta bayyana a zamunanku ku biyu.",
+    "bookSummary": "Hanyar bidiyo za ta bayyana a zamunanku ku biyu. Ba a buƙatar wata manhaja.",
+    "sendTo": "Aika zuwa ga {{name}}",
+    "bookBtn": "Ajiye zaman",
+    "chooseDay": "Zaɓi rana"
   },
   "taskManager": {
     "title": "Ayyuka",
@@ -3641,5 +3659,22 @@
     "secret": "Duk wanda yake da wannan hanyar zai iya ganin lokutan zamanka, don haka ka riƙe ta don kanka. Idan an raba ta bisa kuskure, maye gurbinta.",
     "replace": "Maye gurbin hanya",
     "turnOff": "Kashe"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Ba mu iya ɗora rajistocinsu ba. Da fatan za a sake gwadawa daga baya.",
+    "noCheckIns": "Ba a raba wata rajista ba a 'yan makonnin da suka gabata.",
+    "noWords": "An yi rajista ba tare da rubutu ba",
+    "sharingPending": "{{name}} ba su zaɓi abin da za su raba da kai ba tukuna, don haka babu bayanai da yawa da za a dogara da su.",
+    "since": "Tun zaman da ya gabata",
+    "nothingSince": "Ba a raba komai ba tun haɗuwarku ta ƙarshe.",
+    "points": "Abubuwan da za a tattauna",
+    "youCouldAsk": "Za ka iya tambaya",
+    "fromLast": "Daga zaman da ya gabata",
+    "helped": "Abin da ya taimaka a wannan makon",
+    "checkIns": "Rajistocinsu",
+    "checkInsHint": "Buɗe kowace don karanta duka tattaunawar.",
+    "changed": "Abin da ya canza",
+    "recordOnly": "An rubuta kai tsaye daga abin da {{name}} suka zaɓi rabawa da bayananka.",
+    "footer": "Thera ce ta haɗa wannan daga abin da {{name}} suka zaɓi rabawa da bayananka. Ka auna shi da naka hukuncin."
   }
 }

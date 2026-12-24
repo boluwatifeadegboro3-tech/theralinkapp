@@ -5651,5 +5651,10 @@
   "Work & money": "Kazi na pesa",
   "Parenting": "Malezi",
   "Unspoken": "Yasiyosemeka",
-  "Sent to {{people}} people": "Imetumwa kwa watu {{people}}"
+  "Sent to {{people}} people": "Imetumwa kwa watu {{people}}",
+  "Partly": "Kwa sehemu",
+  "Not yet": "Bado",
+  "No word": "Haijatajwa",
+  "Harder": "Vigumu zaidi",
+  "Easier": "Rahisi zaidi"
 }

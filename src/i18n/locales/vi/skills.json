@@ -42,7 +42,9 @@
     "introHint": "Đọc qua hướng dẫn bên dưới, sau đó chạm vào bắt đầu khi bạn sẵn sàng. Không cần vội — hãy đi theo nhịp độ của riêng bạn.",
     "timerHint": "Bộ đếm giờ chỉ để theo dõi thôi — hãy dành bao nhiêu thời gian bạn cần. Tạm dừng bất cứ lúc nào.",
     "hearAgain": "Nghe lại hướng dẫn",
-    "doItAgain": "Làm lại"
+    "doItAgain": "Làm lại",
+    "kicker": "Thực hành hằng ngày · khoảng {{count}} phút",
+    "startGuided": "Bắt đầu, từng bước một"
   },
   "confidence": {
     "title": "Bạn cảm thấy tự tin đến mức nào?",
@@ -99,7 +101,12 @@
     "progressOf": "{{count}}/{{total}}",
     "minutes": "{{count}} phút",
     "learned": "Đã học",
-    "practiseToday": "Thực hành hôm nay"
+    "practiseToday": "Thực hành hôm nay",
+    "practisedSome": "Đã từng thực hành",
+    "pickTopic": "Chọn một chủ đề",
+    "groupLead": "Những bài thực hành ngắn để lặp lại. Mỗi lần làm sẽ dễ hơn.",
+    "howToUse": "Cách sử dụng",
+    "howToUseBody": "Chọn một bài và làm mỗi ngày một lần trong một tuần. Sau năm lần, bạn thường sẽ bắt đầu thấy tự nhiên."
   },
   "toasts": {
     "practiceLoggedTitle": "Đã ghi nhận buổi luyện tập!",

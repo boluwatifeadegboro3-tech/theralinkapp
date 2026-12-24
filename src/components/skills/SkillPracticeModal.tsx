@@ -15,6 +15,8 @@ interface SkillPracticeModalProps {
   skill: Skill | null;
   isOpen: boolean;
   onClose: () => void;
+  /** A calm photo for the top of the practice. */
+  image?: string;
   onComplete: (data: {
     skillId: string;
     durationSeconds: number;
@@ -23,13 +25,14 @@ interface SkillPracticeModalProps {
   }) => void;
 }
 
-type Step = 'intro' | 'practice' | 'reflect';
+type Step = 'intro' | 'guide' | 'practice' | 'reflect';
 
 export function SkillPracticeModal({ 
   skill, 
   isOpen, 
   onClose, 
-  onComplete 
+  onComplete,
+  image,
 }: SkillPracticeModalProps) {
   const { read } = useReading();
   const say = useSay();
@@ -120,12 +123,18 @@ export function SkillPracticeModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-md max-h-[90dvh] overflow-y-auto">
+      <DialogContent className="block max-h-[92dvh] max-w-md overflow-y-auto rounded-[28px] bg-background p-0 [&>button:last-child]:z-10 [&>button:last-child]:rounded-full [&>button:last-child]:bg-card [&>button:last-child]:p-2 [&>button:last-child]:opacity-100 [&>button:last-child]:shadow-sm">
+        {image && step === 'intro' && (
+          <div className="h-36 w-full overflow-hidden rounded-t-[28px]" aria-hidden="true">
+            <img src={image} alt="" className="h-full w-full object-cover" />
+          </div>
+        )}
+        <div className="p-5 sm:p-6">
         <DialogHeader className="pr-8 text-left">
-          <DialogTitle className="break-words">
+          <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-sage">{t('practice.kicker', { count: skill.duration_minutes, defaultValue: 'Daily practice · about {{count}} min' })}</p>
+          <DialogTitle className="break-words font-display text-[24px] font-medium leading-tight">
             {read(skill.name)}
           </DialogTitle>
-          <p className="text-xs text-muted-foreground">{say('~{{duration_minutes}} min', { duration_minutes: skill.duration_minutes })}</p>
           <DialogDescription className="sr-only">{read(skill.description)}</DialogDescription>
         </DialogHeader>
 
@@ -136,9 +145,31 @@ export function SkillPracticeModal({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="space-y-5"
+              className="mt-3 space-y-5"
             >
-              <p className="text-sm text-muted-foreground">{read(skill.description)}</p>
+              {skill.description && <p className="text-[15px] leading-relaxed text-foreground/85">{read(skill.description)}</p>}
+              <ol className="rounded-[20px] border border-card-border bg-card px-4 py-1">
+                {instructionSteps.map((s, i) => (
+                  <li key={i} className="flex gap-3 border-t border-border/50 py-3 text-[14.5px] leading-relaxed first:border-t-0">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage-pale text-[12px] font-bold text-forest" aria-hidden="true">{i + 1}</span>
+                    <span>{s.replace(/^\d+\.\s*/, '')}</span>
+                  </li>
+                ))}
+              </ol>
+              <Button onClick={() => setStep('guide')} className="h-12 w-full rounded-full bg-forest text-[15px] font-semibold text-forest-foreground hover:bg-forest/90">
+                {t('practice.startGuided', 'Start, one step at a time')}
+              </Button>
+            </motion.div>
+          )}
+
+          {step === 'guide' && (
+            <motion.div
+              key="guide"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="mt-3 space-y-5"
+            >
               <GuidedSteps
                 steps={instructionSteps.map((s) => s.replace(/^\d+\.\s*/, ''))}
                 category={skill.category}
@@ -299,6 +330,7 @@ export function SkillPracticeModal({
             </motion.div>
           )}
         </AnimatePresence>
+        </div>
       </DialogContent>
     </Dialog>
   );

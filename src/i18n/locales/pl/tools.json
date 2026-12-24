@@ -844,7 +844,11 @@
       "course": "Kurs"
     },
     "backTo": "Wróć do: {{section}}",
-    "unsavedWhat": "to, co jest napisane w tym ćwiczeniu"
+    "unsavedWhat": "to, co jest napisane w tym ćwiczeniu",
+    "pickTopic": "Wybierz temat",
+    "howToUse": "Jak korzystać",
+    "howToUseBody": "Zacznij od najkrótszego. Jeśli pomaga, zapisz je. Jeśli nie, spróbuj następnego.",
+    "seeAllInTopic": "Zobacz wszystkie w tym temacie ({{count}})"
   },
   "habitTracker": {
     "title": "Śledzenie nawyków",

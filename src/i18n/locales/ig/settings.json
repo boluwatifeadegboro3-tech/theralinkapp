@@ -629,7 +629,10 @@
     "cancelledToast": "Thera Plus ga-agwụ na {{date}}",
     "keptToast": "Thera Plus ga-aga n'ihu",
     "failed": "Nke ahụ arụghị ọrụ. Biko nwaa ọzọ.",
-    "loadFailed": "Enweghị ike ibu atụmatụ gị."
+    "loadFailed": "Enweghị ike ibu atụmatụ gị.",
+    "none": "Ị nweghị ndebanye aha. Ihe niile dị na Theralink so na ya.",
+    "subscription": "Ndebanye aha",
+    "manage": "Jikwaa ma ọ bụ kagbuo"
   },
   "profileOverview": {
     "you": "Gị",

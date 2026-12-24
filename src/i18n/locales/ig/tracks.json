@@ -67,7 +67,19 @@
     "weekCourseTitle": "Otu izu iji pụta n'ebe ị kpọchiri",
     "weekCourseDescription": "Otu ajụjụ na otu nzọụkwụ bara uru kwa ụbọchị, ruo ụbọchị asaa. Gaa n'ọsọ nke gị.",
     "searching": "Na-achọ…",
-    "startHereReads": "Ihe ọgụgụ ị ga-eji malite"
+    "startHereReads": "Ihe ọgụgụ ị ga-eji malite",
+    "pickTopic": "Họrọ isiokwu",
+    "nextCourse": "Mmemme ọmụmụ",
+    "nextExercises": "Mmega",
+    "nextExercisesTitle": "Mmega maka nke a",
+    "nextPractice": "Mmega kwa ụbọchị",
+    "nextPracticeTitle": "Mmega dị mkpụmkpụ a ga-emeghachi kwa ụbọchị",
+    "takeItFurther": "Gaa n'ihu na ya",
+    "takeItFurtherLead": "Ịgụ ihe na-enyere aka. Iji ya mee ihe na-enyekwu aka.",
+    "whereToStart": "Ebe ị ga-amalite",
+    "whereToStartBody": "Gụọ otu, wee nwaa ihe ọ tụrụ aro na njedebe. Ọgụgụ nke ọ bụla na-ewe nkeji ole na ole.",
+    "minShort": "Nkeji {{count}}",
+    "seeAllArea": "Lee ihe niile dị na {{area}}"
   },
   "list": {
     "recommended": "A tụrụ aro maka gị",

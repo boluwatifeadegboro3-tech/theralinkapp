@@ -73,7 +73,7 @@ describe("TherapistWorkspace accessibility", () => {
     expect(results).toHaveNoViolations();
   });
 
-  it("shows five sections and opens the conversation from Message, with no axe violations", async () => {
+  it("shows six sections, with Before the session on its own, and opens the conversation from Message, with no axe violations", async () => {
     const onMessage = vi.fn();
     const { container } = render(
       <TherapistWorkspace
@@ -91,7 +91,7 @@ describe("TherapistWorkspace accessibility", () => {
     );
     expect(await screen.findByText("3 new")).toBeInTheDocument();
     const tabs = screen.getAllByRole("tab");
-    expect(tabs.map((t) => t.getAttribute("aria-label"))).toEqual(["Next session", "Shared, 3 new", "Notes", "Plan", "Payments"]);
+    expect(tabs.map((t) => t.getAttribute("aria-label"))).toEqual(["Next session", "Before the session", "Shared, 3 new", "Notes", "Plan", "Payments"]);
     expect(screen.getByText(/No session booked/)).toBeInTheDocument();
     expect(screen.getByText("You shared")).toBeInTheDocument();
     expect(screen.queryByText(/client since/i)).toBeNull();

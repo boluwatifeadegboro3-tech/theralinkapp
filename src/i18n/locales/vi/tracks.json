@@ -154,7 +154,19 @@
     "weekCourseTitle": "Một tuần để gỡ bế tắc",
     "weekCourseDescription": "Mỗi ngày một câu hỏi và một bước thiết thực, trong bảy ngày. Cứ đi theo nhịp của bạn.",
     "searching": "Đang tìm…",
-    "startHereReads": "Bài đọc nên bắt đầu"
+    "startHereReads": "Bài đọc nên bắt đầu",
+    "pickTopic": "Chọn một chủ đề",
+    "nextCourse": "Khóa học",
+    "nextExercises": "Bài tập",
+    "nextExercisesTitle": "Bài tập cho chủ đề này",
+    "nextPractice": "Thực hành hằng ngày",
+    "nextPracticeTitle": "Một bài thực hành ngắn để lặp lại mỗi ngày",
+    "takeItFurther": "Tiến thêm một bước",
+    "takeItFurtherLead": "Đọc có ích. Làm điều gì đó từ những gì đã đọc còn có ích hơn.",
+    "whereToStart": "Bắt đầu từ đâu",
+    "whereToStartBody": "Đọc một bài, rồi thử điều được gợi ý ở cuối bài. Mỗi bài chỉ mất vài phút.",
+    "minShort": "{{count}} phút",
+    "seeAllArea": "Xem mọi thứ trong {{area}}"
   },
   "bookmarkButton": {
     "removedToast": "Đã xóa khỏi mục yêu thích",
