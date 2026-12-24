@@ -4,10 +4,7 @@
     "osTagline": "System operacyjny dla nowoczesnej opieki psychicznej",
     "toggleTherapist": "Jestem terapeutą",
     "toggleClient": "Jestem klientem",
-    "headline": "System operacyjny dla nowoczesnej opieki psychicznej",
     "subheadline": "Ogranicz formalności, zarządzaj swoimi klientami, wspieraj ich między sesjami i rozwijaj swoją praktykę. wszystko na jednej platformie.",
-    "cta": "Zacznij korzystać z Theralink",
-    "loginCta": "Zaloguj się",
     "trustLine": "Stworzone dzięki informacjom zwrotnym od terapeutów."
   },
   "heroCards": {
@@ -33,8 +30,6 @@
     }
   },
   "problem": {
-    "title": "Terapia nie kończy się wraz z zakończeniem sesji.",
-    "subtitle": "Większość wyzwań terapeutycznych ma miejsce między sesjami:",
     "painPoints": {
       "regulation": "Klienci zmagają się z regulacją emocjonalną",
       "insights": "Ważne spostrzeżenia są zapominane między sesjami",
@@ -62,11 +57,9 @@
     }
   },
   "howItWorks": {
-    "title": "Jak terapeuci korzystają z Theralink",
     "steps": {
       "invite": {
-        "title": "Zapraszają klientów",
-        "description": "Terapeuci wybierają odpowiednich klientów, którzy mogą skorzystać ze wsparcia między sesjami."
+        "title": "Zapraszają klientów"
       },
       "engage": {
         "title": "Klienci angażują się między sesjami",
@@ -79,7 +72,6 @@
     }
   },
   "benefits": {
-    "title": "Stworzone, by wspierać Twoją pracę kliniczną",
     "subtitle": "Theralink pomaga terapeutom:",
     "items": [
       "Zwiększyć zaangażowanie klientów między sesjami",
@@ -104,9 +96,6 @@
     "quotesHeading": "Co mówią pierwsi testerzy"
   },
   "finalCta": {
-    "title": "Uczyń terapię bardziej skuteczną między sesjami.",
-    "subtitle": "Theralink powstał, by pomóc terapeutom rozszerzyć swój wpływ poza gabinet terapeutyczny.",
-    "button": "Zacznij korzystać z Theralink",
     "secondary": "Odkryj narzędzia dla terapeutów",
     "trustLine": "Dla terapeutów wspierających prawdziwą zmianę."
   },
@@ -534,7 +523,6 @@
     "navGetStarted": "Rozpocznij",
     "eyebrow": "Dla organizacji",
     "heading": "Ustrukturyzowane wsparcie dobrostanu dla całej Twojej społeczności.",
-    "subheading": "Theralink pomaga uczelniom i firmom zapewnić ciągłe, dostępne wsparcie dobrostanu psychicznego, powiązane z profesjonalną opieką, gdy jest ona potrzebna.",
     "ctaPrimary": "Skonfiguruj swoją organizację",
     "ctaSecondary": "Porozmawiaj z nami",
     "audiences": {
@@ -812,5 +800,12 @@
     "priceClientsTitle": "Theralink jest darmowy dla klientów",
     "priceClientsBody": "Twoi klienci nigdy nie płacą za dołączenie do Ciebie, check-iny, wysłane ćwiczenia ani wiadomości do Ciebie, a Ty nigdy nie płacisz za to, z czego korzystają. Jedynym kosztem jest Twój plan.",
     "priceLink": "Zobacz wszystko w każdym planie"
+  },
+  "concept": {
+    "navProviders": "Dla specjalistów",
+    "navOrganisations": "Dla organizacji",
+    "navResources": "Materiały",
+    "navPricing": "Cennik",
+    "getStarted": "Zacznij"
   }
 }

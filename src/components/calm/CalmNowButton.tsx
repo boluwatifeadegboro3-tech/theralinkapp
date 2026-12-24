@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Wind, Droplets, Hand, LifeBuoy, Waves } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
+import { useSay } from '@/i18n/plain';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
 /**
@@ -22,6 +23,7 @@ const RESETS = [
 
 export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' | 'tile' | 'glass' } = {}) {
   const { user } = useAuth();
+  const say = useSay();
   const location = useLocation();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
@@ -52,7 +54,7 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
           className="flex min-h-[64px] w-full flex-col items-center justify-center gap-1.5 rounded-2xl border border-white/40 bg-white/15 px-2 text-center text-[13px] font-semibold text-white backdrop-blur-sm tactile hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           <Wind className="h-[18px] w-[18px]" aria-hidden="true" />
-          Calm now
+          {say('Calm now')}
         </button>
       ) : variant === 'tile' ? (
         <button
@@ -61,7 +63,7 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
           className="flex min-h-[84px] w-full flex-col items-center justify-center gap-1.5 rounded-2xl bg-sage-pale px-2 text-center text-[13px] font-semibold text-forest tactile hover:bg-sage-pale/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <Wind className="h-5 w-5" aria-hidden="true" />
-          Calm now
+          {say('Calm now')}
         </button>
       ) : variant === 'pill' ? (
         <button
@@ -70,7 +72,7 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
           className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-medium text-primary-foreground shadow-sm tactile hover:bg-primary/90 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <Wind className="h-4 w-4" aria-hidden="true" />
-          Calm now
+          {say('Calm now')}
         </button>
       ) : (
       <button
@@ -79,14 +81,14 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
         className="flex w-full items-center gap-3 rounded-2xl border border-card-border bg-card px-4 py-3 text-left tactile hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Wind className="h-4 w-4" aria-hidden="true" /></span>
-        <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-foreground">Calm now</span><span className="block text-xs text-muted-foreground">Two-minute body reset, or help when you're spiralling</span></span>
+        <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-foreground">{say('Calm now')}</span><span className="block text-xs text-muted-foreground">{say("Two-minute body reset, or help when you're spiralling")}</span></span>
       </button>
       )}
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-sm">
           <DialogHeader>
-            <DialogTitle className="text-2xl">Pick one. Start now.</DialogTitle>
-            <DialogDescription>Calm your body first. Each takes about two minutes.</DialogDescription>
+            <DialogTitle className="text-2xl">{say('Pick one. Start now.')}</DialogTitle>
+            <DialogDescription>{say('Calm your body first. Each takes about two minutes.')}</DialogDescription>
           </DialogHeader>
           <div className="grid gap-3">
             {RESETS.map(({ to, label, hint, Icon }) => (
@@ -97,7 +99,7 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
                 className="flex min-h-[72px] items-center gap-4 rounded-2xl border border-border bg-card p-4 text-left tactile hover:border-primary/30 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Icon className="h-6 w-6" aria-hidden="true" /></span>
-                <span><span className="block text-lg font-semibold text-foreground">{label}</span><span className="block text-sm text-muted-foreground">{hint}</span></span>
+                <span><span className="block text-lg font-semibold text-foreground">{say(label)}</span><span className="block text-sm text-muted-foreground">{say(hint)}</span></span>
               </button>
             ))}
           </div>
@@ -108,11 +110,11 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
               className="flex min-h-[72px] w-full items-center gap-4 rounded-2xl border border-border bg-card p-4 text-left tactile hover:border-primary/30 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Waves className="h-6 w-6" aria-hidden="true" /></span>
-              <span><span className="block text-lg font-semibold text-foreground">I'm spiralling</span><span className="block text-sm text-muted-foreground">Guided help when you're spiralling. A few minutes.</span></span>
+              <span><span className="block text-lg font-semibold text-foreground">{say("I'm spiralling")}</span><span className="block text-sm text-muted-foreground">{say("Guided help when you're spiralling. A few minutes.")}</span></span>
             </button>
           </div>
           <Link to="/get-help" onClick={() => setOpen(false)} className="mt-1 flex items-center justify-center gap-2 rounded-xl border border-destructive/40 p-3 text-sm font-semibold text-destructive">
-            <LifeBuoy className="h-4 w-4" aria-hidden="true" /> In danger? Get urgent help
+            <LifeBuoy className="h-4 w-4" aria-hidden="true" /> {say('In danger? Get urgent help')}
           </Link>
         </DialogContent>
       </Dialog>

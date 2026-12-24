@@ -2329,7 +2329,6 @@
     "dayOf": "Araw {{day}} sa {{total}}",
     "cooldown": {
       "dayComplete": "Tapos na ang Araw {{day}} ✓",
-      "comeBackTomorrow": "Bumalik bukas para sa Araw {{day}}. Nagbubukas ang bawat araw 24 na oras pagkatapos makumpleto ang nauna.",
       "backToDashboard": "Bumalik sa Dashboard"
     },
     "toasts": {
@@ -2406,9 +2405,6 @@
     "heading": "Toolkit",
     "intro": "Lahat ng praktikal sa iisang lugar, nakaayos ayon sa kung kailan mo kailangan.",
     "finder": {
-      "heading": "Sabihin sa amin nang maikli ang pinagdaraanan mo",
-      "placeholder": "Sapat na ang isa o dalawang pangungusap, hal. mabilis na pag-iisip bago matulog, o kinakabahan sa trabaho bukas",
-      "emptyText": "Wala pang tumugma sa mga salitang iyon. Subukang ilarawan ang damdamin mismo, gaya ng nalulula, galit o hindi makatulog.",
       "openLabel": "Simulan"
     },
     "sectionsAriaLabel": "Mga seksyon ng toolkit",
@@ -2417,9 +2413,7 @@
       "skills": "Mga Kasanayan"
     },
     "exercisesHeading": "Mga Ehersisyo",
-    "exercisesIntro": "Mga isahang ehersisyo para sa isang sandaling mahirap ngayon. Bubuksan mo ang isa, gagawin ito, at mararamdaman ang pagkakaiba sa loob ng ilang minuto.",
     "skillsHeading": "Mga Kasanayan",
-    "skillsIntro": "Mga bagay na sinasanay mo nang higit sa isang beses. Nangangailangan ang mga ito ng pag-uulit sa halip na iisang subok, at nagiging mas madali sa bawat pagbalik mo.",
     "mainAriaLabel": "Toolkit",
     "skillMeta": "{{duration}} min · sanayin muli",
     "titlePlain": "Toolkit",
@@ -2527,5 +2521,8 @@
       "burnout": "Burnout sa trabaho"
     },
     "all": "Lahat"
+  },
+  "guide": {
+    "readMore": "Basahin ang gabay sa Library: {{title}}"
   }
 }

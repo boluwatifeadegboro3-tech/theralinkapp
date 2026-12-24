@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 import { Check, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { languages } from '@/lib/languages';
@@ -36,6 +37,7 @@ const LANGUAGE_COUNTRIES: Record<string, string[]> = {
 };
 
 export function LanguageSettings() {
+  const say = useSay();
   const { t, i18n } = useTranslation('settings');
   const { saveLanguage } = useLanguageSync();
   const [query, setQuery] = useState('');
@@ -56,12 +58,12 @@ export function LanguageSettings() {
         <Input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search your country or language"
-          aria-label="Search your country or language"
+          placeholder={say('Search your country or language')}
+          aria-label={say('Search your country or language')}
           className="pl-9 rounded-full"
         />
       </div>
-      <ul className="max-h-80 overflow-y-auto rounded-2xl border border-border divide-y divide-border" aria-label="Languages">
+      <ul className="max-h-80 overflow-y-auto rounded-2xl border border-border divide-y divide-border" aria-label={say('Languages')}>
         {filtered.map((lang) => {
           const active = i18n.language === lang.code;
           const countries = LANGUAGE_COUNTRIES[lang.code] ?? [];
@@ -87,7 +89,7 @@ export function LanguageSettings() {
           );
         })}
         {filtered.length === 0 && (
-          <li className="px-4 py-6 text-center text-sm text-muted-foreground">No matching language or country.</li>
+          <li className="px-4 py-6 text-center text-sm text-muted-foreground">{say('No matching language or country.')}</li>
         )}
       </ul>
     </div>

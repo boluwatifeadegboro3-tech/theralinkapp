@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium na Shekara"
   },
   "features": {
-    "basicCheckins": "Rajistocin Thera 3 kowace rana",
     "basicGrounding": "Kayan aikin kwantar da hankali & numfashi na asali",
     "breathPacing": "Atisayen saurin numfashi",
     "readOnlyContent": "Laburaren albarkatun lafiyar hankali",
@@ -18,12 +17,10 @@
     "contextAware": "Amsoshin da suka san mahallin kuma suke koyo daga kai",
     "nightMode": "Tallafin dare. kullum yana nan lokacin da yafi wahala",
     "humanCoaching": "Samun koci mutum ɗaya-da-ɗaya",
-    "prioritySupport": "Tallafi na farko & samun sabbin fasaloli da wuri",
     "fourMonthsFree": "Watanni 4 kyauta. mafi kyawun daraja"
   },
   "upgrade": {
     "title": "Haɓaka zuwa Premium",
-    "subtitle": "Buɗe cikakken kayan aikin lafiyar hankalinka",
     "monthly": "Kowane Wata",
     "yearly": "Kowace Shekara",
     "save": "Ajiye {{percent}}%",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "An Kai Iyakar Amfani",
-    "aiMessages": "Ka yi amfani da rajistocin Thera naka na yau",
     "spiral": "Ka kai iyakar Katsewar Spiral ta yau da kullum",
     "calmNow": "Ka kai iyakar Calm-Now ta yau da kullum",
     "upgradePrompt": "Haɓaka don samun dama mara iyaka"
@@ -138,5 +134,26 @@
     },
     "backToDashboard": "Koma dashboard",
     "heading": "Rajista"
+  },
+  "free": {
+    "back": "Baya",
+    "yourPlan": "Tsarin biyanka",
+    "shareText": "Theralink tana taimaka mini in kula da lafiyar hankalina. Kyauta ce.",
+    "copied": "An kwafi hanyar",
+    "theraDaily": "Thera, har amsoshi 100 a rana",
+    "moments": "Duk Moments da Kayan Aiki",
+    "checkins": "Rajistoci na kullum da Ci Gaba",
+    "library": "Laburare da darussa",
+    "therapist": "Haɗawa da mai ba ka shawarwarin kwantar da hankali",
+    "title": "Theralink kyauta ce",
+    "subtitle": "Duk abin da ke ƙasa naka ne, ba tare da biyan komai ba.",
+    "planDetails": "Bayanan tsarin biya",
+    "included": "Abin da ya ƙunsa",
+    "shareTitle": "Raba Theralink",
+    "shareBody": "Ka san wani da za ta iya taimakawa? Aika musu hanyarka.",
+    "shareButton": "Raba hanyata",
+    "plusNote": "Kana so ka ƙara magana da Thera? Thera Plus na zaɓi ne: har amsoshi 1,000 a rana a kan £4.99 a wata.",
+    "plusLink": "Duba Thera Plus",
+    "sessions": "Biyan kuɗin zamuna tare da mai ba da shawarwarin kwantar da hankali yana gudana ne a shafinsu na yin ajiyar lokaci."
   }
 }

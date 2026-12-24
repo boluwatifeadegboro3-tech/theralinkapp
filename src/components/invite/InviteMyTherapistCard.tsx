@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { supabase } from '@/integrations/supabase/client';
 import { invokeFn } from '@/lib/invokeFn';
 import { useAuth } from '@/lib/auth';
+import { useSay } from '@/i18n/plain';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
 import { SHARING_INCLUDED } from '@/lib/sharingAgreement';
@@ -19,6 +20,7 @@ const STATUS_LABEL: Record<string, string> = { sent: 'Sent', awaiting_approval: 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function InviteMyTherapistCard({ compact = false }: { compact?: boolean }) {
+  const say = useSay();
   const navigate = useNavigate();
   const { user } = useAuth();
   const { toast } = useToast();
@@ -56,12 +58,12 @@ export function InviteMyTherapistCard({ compact = false }: { compact?: boolean }
     setBusy(null);
     if (error || data?.error) {
       const code = data?.error ?? ((error as { context?: { error?: string } } | null)?.context?.error);
-      toast({ title: 'Not sent', description: errorText(code), variant: 'destructive' });
+      toast({ title: say('Not sent'), description: say(errorText(code)), variant: 'destructive' });
       return;
     }
     toast({
-      title: data?.emailSent === true ? 'Invitation emailed again' : 'Invitation saved, email not sent',
-      description: data?.emailSent === true ? "We'll let you know when they join." : 'The email could not be sent. Your invitation is saved; please check their email address and try again.',
+      title: data?.emailSent === true ? say('Invitation emailed again') : say('Invitation saved, email not sent'),
+      description: data?.emailSent === true ? say("We'll let you know when they join.") : say('The email could not be sent. Your invitation is saved; please check their email address and try again.'),
       variant: data?.emailSent === true ? 'default' : 'destructive',
     });
     void load();
@@ -70,7 +72,7 @@ export function InviteMyTherapistCard({ compact = false }: { compact?: boolean }
   const cancel = async (id: string) => {
     setBusy(id);
     const { error } = await supabase.from('client_therapist_invites').update({ status: 'cancelled' }).eq('id', id);
-    if (error) toast({ title: "Couldn't cancel the invitation", description: 'Please try again.', variant: 'destructive' });
+    if (error) toast({ title: say("Couldn't cancel the invitation"), description: say('Please try again.'), variant: 'destructive' });
     setBusy(null);
     void load();
   };
@@ -79,23 +81,23 @@ export function InviteMyTherapistCard({ compact = false }: { compact?: boolean }
     <div className={compact ? 'space-y-4' : 'rounded-2xl border border-border/70 bg-card p-5 sm:p-6 space-y-4'}>
       {!compact && (
         <div>
-          <h2 className="font-display text-xl text-foreground">Invite your own therapist</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Already seeing someone? Invite them to Theralink so they can support you between sessions.</p>
+          <h2 className="font-display text-xl text-foreground">{say('Invite your own therapist')}</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{say('Already seeing someone? Invite them to Theralink so they can support you between sessions.')}</p>
         </div>
       )}
 
       {invites.length > 0 && (
-        <ul className="space-y-2" aria-label="Your invitations">
+        <ul className="space-y-2" aria-label={say('Your invitations')}>
           {invites.map((inv) => (
             <li key={inv.id} className="flex flex-wrap items-center gap-2 rounded-xl border border-border/60 bg-background px-3 py-2.5">
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium text-foreground">{inv.therapist_name || inv.therapist_email}</p>
-                <p className="text-xs text-muted-foreground">{STATUS_LABEL[inv.status] ?? inv.status}</p>
+                <p className="text-xs text-muted-foreground">{say(STATUS_LABEL[inv.status] ?? inv.status)}</p>
               </div>
               {inv.status === 'sent' && (
                 <>
-                  {inv.sharing_agreement_id && <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => send(inv.id)}><RotateCw className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />Send again</Button>}
-                  <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => cancel(inv.id)} aria-label={`Cancel invitation to ${inv.therapist_name || inv.therapist_email}`}><X className="h-3.5 w-3.5" aria-hidden="true" /></Button>
+                  {inv.sharing_agreement_id && <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => send(inv.id)}><RotateCw className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />{say('Send again')}</Button>}
+                  <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => cancel(inv.id)} aria-label={say('Cancel invitation to {{name}}', { name: inv.therapist_name || inv.therapist_email })}><X className="h-3.5 w-3.5" aria-hidden="true" /></Button>
                 </>
               )}
             </li>
@@ -105,21 +107,21 @@ export function InviteMyTherapistCard({ compact = false }: { compact?: boolean }
 
       <div className="space-y-3">
         <div className="space-y-1.5">
-          <Label htmlFor="inv-name">Their name</Label>
-          <Input id="inv-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder="e.g. Dr Amara Okafor" />
+          <Label htmlFor="inv-name">{say('Their name')}</Label>
+          <Input id="inv-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder={say('e.g. Dr Amara Okafor')} />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="inv-email">Their email</Label>
+          <Label htmlFor="inv-email">{say('Their email')}</Label>
           <Input id="inv-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={200} placeholder="name@practice.com" />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="inv-note">A short note <span className="font-normal text-muted-foreground">(optional)</span></Label>
+          <Label htmlFor="inv-note">{say('A short note')} <span className="font-normal text-muted-foreground">{say('(optional)')}</span></Label>
           <Input id="inv-note" value={note} onChange={(e) => setNote(e.target.value)} maxLength={280} />
         </div>
       </div>
 
       <Button className="w-full" disabled={busy !== null || !EMAIL_RE.test(email.trim())} onClick={() => navigate('/client-sharing-agreement', { state: { therapistName: name.trim(), therapistEmail: email.trim(), note: note.trim() } })}>
-        <Send className="mr-2 h-4 w-4" aria-hidden="true" />Invite my therapist
+        <Send className="mr-2 h-4 w-4" aria-hidden="true" />{say('Invite my therapist')}
       </Button>
     </div>
   );

@@ -38,7 +38,6 @@
   },
   "suggestions": {
     "title": "提案されたトピック",
-    "anxiety": "これから起こる状況について不安を感じています",
     "moodPatterns": "自分の気分パターンを理解するのを手伝ってください",
     "groundingTechniques": "グラウンディングテクニックにはどのようなものがありますか？",
     "stressManagement": "ストレスをより効果的に管理するにはどうすればよいですか？",
@@ -291,7 +290,6 @@
     },
     "newChatLabel": "新しいチャット",
     "historyLabel": "履歴",
-    "notCrisisNote": "Theraは危機対応サービスではありません。",
     "getHelpLink": "今すぐ助けを求める",
     "pausedMoment": "{{title}}の進んだところは保存されています",
     "backToMoment": "戻る",
@@ -342,5 +340,13 @@
     "onBody": "Theraからの返信が1日最大1,000件になります。反映まで1分ほどかかることがあります。プランは「設定」でご確認ください。",
     "cancelledTitle": "支払いは行われていません",
     "cancelledBody": "Thera Plusは「設定」からいつでも登録できます。"
+  },
+  "chatConcept": {
+    "welcome": "こんにちは、Theraです。",
+    "introductionShort": "どんなことでも、お話を聞いてお手伝いします。",
+    "urgentTitle": "緊急のサポートが必要ですか？",
+    "urgentDescription": "危機的な状況にある、または身の安全に不安がある場合は、すぐに助けを求めてください。",
+    "getHelp": "今すぐ助けを求める",
+    "placeholder": "今、心にあることを書いてください..."
   }
 }

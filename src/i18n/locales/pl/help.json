@@ -34,7 +34,6 @@
   },
   "grounding": {
     "title": "Techniki uziemienia",
-    "subtitle": "Wypróbuj te proste techniki, aby pomóc uspokoić swój układ nerwowy już teraz.",
     "tip1": "Oddychaj powoli: wdech 4 sekundy, wydech 6 sekund (powtórz 5 razy).",
     "tip2": "Nazwij 5 rzeczy, które widzisz, 4, które czujesz, 3, które słyszysz.",
     "tip3": "Jeśli to możliwe, przejdź do bezpieczniejszego, jaśniejszego miejsca.",
@@ -90,5 +89,17 @@
     "titleNamed": "Wsparcie od {{org}}",
     "line": "Linia pomocy dla pracowników",
     "contact": "Kontakt ds. dobrostanu"
+  },
+  "safetyPlan": {
+    "makeTitle": "Utwórz plan radzenia sobie w kryzysie",
+    "makeBody": "Najlepiej zrobić to w spokojniejszy dzień. Potem będzie tu zawsze, gdy będzie Ci potrzebny.",
+    "helps": "Co mi pomaga",
+    "around": "Ludzie i miejsca, przy których jest mi lepiej",
+    "safer": "Bezpieczniejsze otoczenie wokół mnie",
+    "reasons": "Co jest dla mnie ważne",
+    "title": "Mój plan radzenia sobie w kryzysie",
+    "edit": "Edytuj",
+    "people": "Ludzie, do których mogę zadzwonić",
+    "call": "Zadzwoń: {{name}}"
   }
 }

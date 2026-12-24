@@ -1,18 +1,13 @@
 {
   "hero": {
     "tagline": "Theralink",
-    "headline": "现代精神卫生保健的操作系统",
     "subheadline": "简化行政工作，管理您的客户群，在会话之间支持客户，并发展您的业务..所有这些都集成在一个平台中。",
-    "cta": "开始使用 Theralink",
-    "loginCta": "登录",
     "trustLine": "基于治疗师的反馈构建。",
     "osTagline": "现代心理健康服务的操作系统",
     "toggleTherapist": "我是治疗师",
     "toggleClient": "我是客户"
   },
   "problem": {
-    "title": "治疗在会话结束时并未停止。",
-    "subtitle": "大多数治疗挑战发生在会话之间：",
     "painPoints": {
       "regulation": "客户在情绪调节方面遇到困难",
       "insights": "重要的见解在会话之间被遗忘",
@@ -40,11 +35,9 @@
     }
   },
   "howItWorks": {
-    "title": "治疗师如何使用 Theralink",
     "steps": {
       "invite": {
-        "title": "邀请客户",
-        "description": "治疗师选择合适的客户，他们可能从会话之间的支持中受益。"
+        "title": "邀请客户"
       },
       "engage": {
         "title": "客户在会话之间参与",
@@ -57,7 +50,6 @@
     }
   },
   "benefits": {
-    "title": "为支持您的临床工作而构建",
     "subtitle": "Theralink 帮助治疗师：",
     "items": [
       "改善客户在会话之间的参与度",
@@ -83,9 +75,6 @@
     "quotesHeading": "早期用户的真实反馈"
   },
   "finalCta": {
-    "title": "让治疗在会话之间更有效。",
-    "subtitle": "Theralink 旨在帮助治疗师将其影响力扩展到治疗室之外。",
-    "button": "开始使用 Theralink",
     "secondary": "探索治疗师工具",
     "trustLine": "为支持真正改变的治疗师服务。"
   },
@@ -535,7 +524,6 @@
     "navGetStarted": "开始使用",
     "eyebrow": "面向机构",
     "heading": "为您的整个社区提供结构化的健康支持。",
-    "subheading": "Theralink 帮助大学和企业提供持续、便捷的心理健康支持，并在需要时与专业护理相连接。",
     "ctaPrimary": "设置您的机构",
     "ctaSecondary": "联系我们",
     "audiences": {
@@ -813,5 +801,12 @@
     "priceClientsTitle": "Theralink 对客户免费",
     "priceClientsBody": "您的客户加入、签到、完成您发送的练习或给您发消息都无需付费，您也绝不会因他们的使用而被收费。您的套餐是唯一费用。",
     "priceLink": "查看各套餐包含的全部内容"
+  },
+  "concept": {
+    "navProviders": "面向服务提供者",
+    "navOrganisations": "面向机构",
+    "navResources": "资源",
+    "navPricing": "价格",
+    "getStarted": "开始使用"
   }
 }

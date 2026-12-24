@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useSay } from '@/i18n/plain';
 import { canonicalUrl, fullPageTitle } from '@/lib/shareMeta';
 
 interface PageMeta {
@@ -37,7 +38,8 @@ function ensureMeta(name: string): HTMLMetaElement {
   return el;
 }
 
-export function usePageMeta({ title, description, noIndex }: PageMeta) {
+export function usePageMeta({ title: englishTitle, description, noIndex }: PageMeta) {
+  const title = useSay()(englishTitle);
   useEffect(() => {
     const fullTitle = fullPageTitle(title);
     const previousTitle = document.title;

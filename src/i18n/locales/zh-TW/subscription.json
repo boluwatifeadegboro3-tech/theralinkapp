@@ -5,7 +5,6 @@
     "premiumAnnual": "高階年度版"
   },
   "features": {
-    "basicCheckins": "每日3次Thera簽到",
     "basicGrounding": "核心基礎和呼吸工具",
     "breathPacing": "呼吸節奏練習",
     "readOnlyContent": "心理健康資源庫",
@@ -18,12 +17,10 @@
     "contextAware": "根據您的學習提供情境感知響應",
     "nightMode": "夜間支援。 在最困難的時候始終陪伴您",
     "humanCoaching": "1對1人工指導訪問",
-    "prioritySupport": "優先支援及新功能搶先體驗",
     "fourMonthsFree": "免費4個月。 最超值"
   },
   "upgrade": {
     "title": "升級至高階版",
-    "subtitle": "解鎖您的完整心理健康工具包",
     "monthly": "每月",
     "yearly": "每年",
     "save": "節省{{percent}}%",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "已達使用上限",
-    "aiMessages": "您已用完今日的Thera簽到次數",
     "spiral": "您已達到每日螺旋中斷次數限制",
     "calmNow": "您已達到每日Calm-Now次數限制",
     "upgradePrompt": "升級以獲得無限訪問許可權"
@@ -138,5 +134,26 @@
     },
     "backToDashboard": "返回儀表板",
     "heading": "訂閱"
+  },
+  "free": {
+    "back": "返回",
+    "yourPlan": "你的方案",
+    "shareText": "Theralink幫助我照顧自己的心理健康。它是免費的。",
+    "copied": "連結已複製",
+    "theraDaily": "Thera，每天最多 100 則回覆",
+    "moments": "全部「瞬間」和工具箱",
+    "checkins": "每日簽到和進展",
+    "library": "知識庫和課程",
+    "therapist": "與你自己的治療師建立連結",
+    "title": "Theralink是免費的",
+    "subtitle": "以下所有內容都歸你使用，不需要付費。",
+    "planDetails": "方案詳情",
+    "included": "包含內容",
+    "shareTitle": "分享Theralink",
+    "shareBody": "認識可能用得上它的人嗎？把你的連結傳給對方。",
+    "shareButton": "分享我的連結",
+    "plusNote": "想跟Thera多聊聊嗎？Thera Plus 是選購的：每天最多 1,000 則回覆，每月 £4.99。",
+    "plusLink": "查看 Thera Plus",
+    "sessions": "與治療師的療程費用，在治療師的預約頁面上支付。"
   }
 }

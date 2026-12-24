@@ -30,10 +30,7 @@
     "osTagline": "Ang OS para sa makabagong pangangalaga sa mental health",
     "toggleTherapist": "Isa akong therapist",
     "toggleClient": "Isa akong client",
-    "headline": "Ang operating system para sa makabagong pangangalaga sa mental health",
     "subheadline": "Bawasan ang admin, pamahalaan ang iyong caseload, suportahan ang mga client sa pagitan ng mga session, at palaguin ang iyong practice. Lahat sa iisang platform.",
-    "cta": "Simulang gamitin ang Theralink",
-    "loginCta": "Mag-sign in",
     "trustLine": "Binuo gamit ang feedback ng mga therapist."
   },
   "heroCards": {
@@ -59,8 +56,6 @@
     }
   },
   "problem": {
-    "title": "Hindi humihinto ang therapy kapag natapos ang session.",
-    "subtitle": "Karamihan sa mga hamon sa therapy ay nangyayari sa pagitan ng mga session:",
     "painPoints": {
       "regulation": "Nahihirapan ang mga client sa pag-regulate ng emosyon",
       "insights": "Nakakalimutan ang mahahalagang insight sa pagitan ng mga session",
@@ -88,11 +83,9 @@
     }
   },
   "howItWorks": {
-    "title": "Paano ginagamit ng mga therapist ang Theralink",
     "steps": {
       "invite": {
-        "title": "Imbitahan ang mga client",
-        "description": "Pumipili ang mga therapist ng mga angkop na client na maaaring makinabang sa suporta sa pagitan ng mga session."
+        "title": "Imbitahan ang mga client"
       },
       "engage": {
         "title": "Nakikilahok ang mga client sa pagitan ng mga session",
@@ -105,7 +98,6 @@
     }
   },
   "benefits": {
-    "title": "Binuo para suportahan ang iyong klinikal na gawain",
     "subtitle": "Tinutulungan ng Theralink ang mga therapist na:",
     "items": [
       "Mapabuti ang pakikilahok ng client sa pagitan ng mga session",
@@ -130,9 +122,6 @@
     "quotesHeading": "Ang sinasabi ng mga naunang tester"
   },
   "finalCta": {
-    "title": "Gawing mas epektibo ang therapy sa pagitan ng mga session.",
-    "subtitle": "Binuo ang Theralink para tulungan ang mga therapist na palawakin ang kanilang epekto lampas sa therapy room.",
-    "button": "Magsimula sa Theralink",
     "secondary": "Tuklasin ang mga tool para sa therapist",
     "trustLine": "Para sa mga therapist na sumusuporta sa tunay na pagbabago."
   },
@@ -534,7 +523,6 @@
     "navGetStarted": "Magsimula",
     "eyebrow": "Para sa mga organisasyon",
     "heading": "Organisadong suporta sa kagalingan para sa iyong buong komunidad.",
-    "subheading": "Organisado at abot-kayang suporta sa mental na kagalingan para sa mga komunidad ng estudyante at manggagawa, na may malinaw na daan patungo sa propesyonal na pangangalaga.",
     "ctaPrimary": "I-set up ang iyong organisasyon",
     "ctaSecondary": "Makipag-usap sa amin",
     "audiences": {
@@ -812,5 +800,12 @@
     "priceClientsTitle": "Libre ang Theralink para sa mga client",
     "priceClientsBody": "Hindi kailanman nagbabayad ang mga client mo para sumali sa iyo, mag-check in, gawin ang mga practice na ipinapadala mo o mag-message sa iyo, at hindi ka kailanman sinisingil sa ginagamit nila. Ang plano mo lang ang gastos.",
     "priceLink": "Tingnan ang lahat ng nasa bawat plano"
+  },
+  "concept": {
+    "navProviders": "Para sa mga provider",
+    "navOrganisations": "Para sa mga organisasyon",
+    "navResources": "Mga mapagkukunan",
+    "navPricing": "Presyo",
+    "getStarted": "Magsimula"
   }
 }

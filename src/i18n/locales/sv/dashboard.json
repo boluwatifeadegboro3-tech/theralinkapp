@@ -339,7 +339,6 @@
     "circles": "Gå med i modererade gruppsessioner med andra som möter liknande utmaningar. Dela upplevelser och lär dig från varandra i ett tryggt utrymme.",
     "assessments": "Evidensbaserade frågeformulär (PHQ-9, GAD-7, WHO-5) för att mäta depression, ångest och välmående över tid.",
     "skillPractice": "Korta övningar som andningstekniker och jordning. Övning bygger din verktygslåda för psykisk hälsa.",
-    "trends": "Se hur ditt humör och din stress förändras över tid. Mönster hjälper dig förstå vad som påverkar ditt välmående.",
     "focusAreas": "AI-genererade insikter om dina framsteg och områden att prioritera baserat på dina mål och incheckningar.",
     "dailyQuote": "Personligt motiverande innehåll baserat på vad du går igenom.",
     "favorites": "Snabb åtkomst till övningar, moduler eller verktyg du har markerat som favoriter.",
@@ -348,7 +347,6 @@
     "continueTrack": "Fortsätt där du slutade i ditt nuvarande inlärningsspår.",
     "referral": "Dela din hänvisningskod med vänner. Ni båda får gratis premiumdagar.",
     "therapistConnection": "Anslut till en legitimerad terapeut för professionell vägledning vid sidan av din egenhjälpsresa.",
-    "therapistAssignments": "Uppgifter och övningar tilldelade av din terapeut för övning mellan sessioner.",
     "therapistChat": "Skicka säkra meddelanden till din anslutna terapeut.",
     "spiral": "Omedelbart krisstödsverktyg. Guidar dig genom andning, tankeinnesluting och jordning på under 7 minuter.",
     "insights": "AI-genererade mönster från dina incheckningar, som identifierar trender och föreslår fokusområden."
@@ -435,7 +433,7 @@
     "stressedDesc": "Andningsåterställning",
     "sad": "Jag är ledsen",
     "sadDesc": "Prata med Thera",
-    "spiraling": "Jag spiralerar",
+    "spiraling": "Mina tankar snurrar",
     "spiralingDesc": "Omedelbart stöd",
     "exploreAll": "Utforska alla funktioner",
     "dismiss": "Jag är okej"
@@ -612,7 +610,6 @@
     "dashboardBody": "Se aktiva klienter, vem som behöver uppmärksamhet, väntande reflektioner och kommande sessioner. allt färgkodat för brådska.",
     "clientTitle": "Klientarbetsyta",
     "clientBody": "Välj en klient för att se deras översikt, sessionsförberedelse, anteckningar och aktivitet mellan sessioner. allt på ett ställe.",
-    "activityTitle": "Spårning mellan sessioner",
     "activityBody": "Inuti varje klients arbetsyta visar fliken Aktivitet incheckningar, reflektioner och engagemangsmått i korthet.",
     "prepTitle": "Sessionsförberedelse och anteckningar",
     "prepBody": "Generera AI-sessionsförberedelsessammanfattningar och hantera anteckningar direkt från klientarbetsytan. Inget byte av vyer.",
@@ -2238,8 +2235,6 @@
     "fewDaysSince": "Det har gått några dagar. Ingen press. Bara glad att du är här.",
     "moodLow": "Idag låter tungt. Gå mjukt med dig själv.",
     "moodMidLow": "En skakigare dag. Vi håller saker små.",
-    "moodMid": "En stadig typ av dag.",
-    "moodHigh": "En lättare dag. värd att notera.",
     "goodMorning": "God morgon",
     "goodAfternoon": "God eftermiddag",
     "goodEvening": "God kväll",
@@ -2747,7 +2742,6 @@
     },
     "scoreCard": {
       "title": "Välmåendepoäng",
-      "notEnoughData": "Inte tillräckligt med incheckningar i detta intervall än för att visa en poäng. Det kräver minst 3 med en humör-, sömn-, stress- eller energigradering.",
       "vsPrevious": "jämfört med föregående {{range}}",
       "description": "Ett värde från 0 till 100 på hur du skattat dina känslor, stress, sömn, vardag och förmåga att klara det, i genomsnitt för perioden."
     },
@@ -3001,7 +2995,7 @@
     "showMySteps": "Spara och visa mina steg"
   },
   "dashboardPage": {
-    "spiraling": "Spiralerar du?",
+    "spiraling": "Snurrar tankarna?",
     "dailyReflection": "Daglig reflektion",
     "rightNow": "Moments",
     "rightNowSubtitle": "Ett kort guidat flöde för exakt hur du mår just nu. Annorlunda från Verktygslådans välj-efter-färdighet-övningar.",
@@ -3494,7 +3488,6 @@
       "add": "Lägg till"
     },
     "day2": {
-      "instructions": "Öva 4-7-8-andning: Andas in i 4 sekunder, håll i 7, andas ut i 8. Slutför 4 cykler.",
       "startBreathing": "Starta andning",
       "continue": "Fortsätt",
       "completedCycles": "✓ Bra jobbat att slutföra alla 4 cykler!"
@@ -3943,5 +3936,14 @@
     "tapToGoOn": "Tryck på ett svar för att gå vidare",
     "previous": "Föregående",
     "skip": "Hoppa över den här"
+  },
+  "invitationLink": {
+    "many": "{{count}} inbjudningar från terapeuter väntar",
+    "one": "{{name}} har bjudit in dig att ansluta",
+    "oneNoName": "En terapeut har bjudit in dig att ansluta",
+    "review": "Granska"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Nytt dagboksinlägg"
   }
 }

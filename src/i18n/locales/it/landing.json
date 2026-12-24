@@ -1,18 +1,13 @@
 {
   "hero": {
     "tagline": "Theralink",
-    "headline": "Il sistema operativo per l'assistenza alla salute mentale moderna",
     "subheadline": "Riduci l'amministrazione, gestisci il tuo carico di lavoro, supporta i clienti tra una seduta e l'altra e fai crescere la tua attività, tutto in un'unica piattaforma.",
-    "cta": "Inizia a usare Theralink",
-    "loginCta": "Accedi",
     "trustLine": "Costruito con il feedback dei terapisti.",
     "osTagline": "Il sistema operativo per la salute mentale moderna",
     "toggleTherapist": "Sono un terapeuta",
     "toggleClient": "Sono un cliente"
   },
   "problem": {
-    "title": "La terapia non finisce quando la seduta termina.",
-    "subtitle": "La maggior parte delle sfide terapeutiche si verificano tra una seduta e l'altra:",
     "painPoints": {
       "regulation": "I clienti lottano con la regolazione emotiva",
       "insights": "Importanti intuizioni vengono dimenticate tra una seduta e l'altra",
@@ -40,11 +35,9 @@
     }
   },
   "howItWorks": {
-    "title": "Come i terapisti usano Theralink",
     "steps": {
       "invite": {
-        "title": "Invita i clienti",
-        "description": "I terapisti scelgono i clienti idonei che potrebbero beneficiare del supporto tra una seduta e l'altra."
+        "title": "Invita i clienti"
       },
       "engage": {
         "title": "I clienti si impegnano tra le sedute",
@@ -57,7 +50,6 @@
     }
   },
   "benefits": {
-    "title": "Costruito per supportare il tuo lavoro clinico",
     "subtitle": "Theralink aiuta i terapisti a:",
     "items": [
       "Migliora il coinvolgimento del cliente tra le sessioni",
@@ -83,9 +75,6 @@
     "quotesHeading": "Cosa dicono i primi utenti"
   },
   "finalCta": {
-    "title": "Rendi la terapia più efficace tra una seduta e l'altra.",
-    "subtitle": "Theralink è progettato per aiutare i terapisti a estendere il loro impatto oltre la stanza di terapia.",
-    "button": "Inizia con Theralink",
     "secondary": "Esplora gli strumenti per terapisti",
     "trustLine": "Per terapisti che supportano un cambiamento reale."
   },
@@ -535,7 +524,6 @@
     "navGetStarted": "Inizia",
     "eyebrow": "Per le organizzazioni",
     "heading": "Supporto strutturato per il benessere di tutta la tua comunità.",
-    "subheading": "Theralink aiuta università e aziende a offrire un supporto continuo e accessibile per il benessere mentale, collegato all'assistenza professionale quando è necessario.",
     "ctaPrimary": "Configura la tua organizzazione",
     "ctaSecondary": "Parla con noi",
     "audiences": {
@@ -813,5 +801,12 @@
     "priceClientsTitle": "Theralink è gratuito per i clienti",
     "priceClientsBody": "I tuoi clienti non pagano mai per collegarsi a te, fare il check-in, svolgere le pratiche che invii o scriverti, e a te non viene mai addebitato ciò che usano. Il tuo piano è l'unico costo.",
     "priceLink": "Vedi tutto ciò che include ogni piano"
+  },
+  "concept": {
+    "navProviders": "Per i terapeuti",
+    "navOrganisations": "Per le organizzazioni",
+    "navResources": "Risorse",
+    "navPricing": "Prezzi",
+    "getStarted": "Inizia"
   }
 }

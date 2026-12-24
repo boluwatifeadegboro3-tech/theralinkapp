@@ -8,6 +8,7 @@ import { useState, useEffect, useRef } from 'react';
 import { channelId } from '@/lib/realtime';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import therapistPhoto from '@/assets/home-valley.webp';
 import { AddToCalendarMenu } from '@/components/communication/AddToCalendarMenu';
@@ -86,6 +87,7 @@ export default function MyTherapist() {
   usePageMeta(PAGE_META.myTherapist);
   const { user } = useAuth();
   const navigate = useNavigate();
+  const say = useSay();
   const { t } = useTranslation('common');
   const { t: tT } = useTranslation('therapist');
   const { toast } = useToast();
@@ -657,7 +659,7 @@ export default function MyTherapist() {
       // payments) is shown as written; unknown failures keep the general line.
       const reason = String((err as { message?: string } | null)?.message ?? '');
       const own = !taken && reason && reason !== 'payment_start_failed' && /\s/.test(reason) ? reason : null;
-      toast({ title: taken ? 'That time has just been booked' : t('myTherapist.genericError'), description: taken ? 'Pick another time, or message your therapist about their availability.' : (own ?? t('myTherapist.couldNotSubmitRequest')), variant: 'destructive' });
+      toast({ title: taken ? say('That time has just been booked') : t('myTherapist.genericError'), description: taken ? say('Pick another time, or message your therapist about their availability.') : (own ?? t('myTherapist.couldNotSubmitRequest')), variant: 'destructive' });
     } finally {
       setSubmittingRequest(false);
     }

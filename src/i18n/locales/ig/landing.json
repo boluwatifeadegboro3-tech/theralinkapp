@@ -30,10 +30,7 @@
     "osTagline": "Sistemu arụmọrụ maka nlekọta ahụike uche nke oge a",
     "toggleTherapist": "Abụ m onye nduzi",
     "toggleClient": "Abụ m onye ahịa",
-    "headline": "Sistemu arụmọrụ maka nlekọta ahụike uche nke oge a",
     "subheadline": "Belata ọrụ ndekọ, jikwaa ndị ahịa gị, kwado ndị ahịa n'etiti nnọkọ, ma too ọrụ gị. ihe niile n'otu platform.",
-    "cta": "Malite iji Theralink",
-    "loginCta": "Banye",
     "trustLine": "E ji nzaghachi onye nduzi wuo ya."
   },
   "heroCards": {
@@ -46,7 +43,7 @@
       "row3Name": "Priya S.",
       "row3Time": "5:00pm",
       "prepEyebrow": "Nkwado nnọkọ · Amara O.",
-      "checkinsLabel": "ntinye aka kemgbe nnọkọ ikpeazụ",
+      "checkinsLabel": "nnyocha kemgbe nnọkọ ikpeazụ",
       "reflectionsLine": "Edekọrọ echiche · ntinye mmụọ 3",
       "flag": "Nrụgide dị elu edere ọkọlọtọ na Tuzdee"
     },
@@ -59,8 +56,6 @@
     }
   },
   "problem": {
-    "title": "Ọgwụgwọ anaghị akwụsị mgbe nnọkọ gwụsịrị.",
-    "subtitle": "Ọtụtụ nsogbu ọgwụgwọ na-emekarị n'etiti nnọkọ:",
     "painPoints": {
       "regulation": "Ndị ahịa na-agba mbọ ijikwa mmetụta uche",
       "insights": "A na-echefu nghọta dị mkpa n'etiti nnọkọ",
@@ -88,11 +83,9 @@
     }
   },
   "howItWorks": {
-    "title": "Otu ndị onye nduzi si eji Theralink",
     "steps": {
       "invite": {
-        "title": "Kpọọ ndị ahịa ọnụ",
-        "description": "Ndị onye nduzi na-ahọrọ ndị ahịa dabara nke nwere ike ịbara uru na nkwado n'etiti nnọkọ."
+        "title": "Kpọọ ndị ahịa ọnụ"
       },
       "engage": {
         "title": "Ndị ahịa na-etinye aka n'etiti nnọkọ",
@@ -105,7 +98,6 @@
     }
   },
   "benefits": {
-    "title": "Ewuru ya iji kwado ọrụ dọkịta gị",
     "subtitle": "Theralink na-enyere ndị onye nduzi aka:",
     "items": [
       "Melite itinye aka onye ahịa n'etiti nnọkọ",
@@ -130,9 +122,6 @@
     "quotesHeading": "Ihe ndị nnwale mbụ na-ekwu"
   },
   "finalCta": {
-    "title": "Mee ka ọgwụgwọ dị irè karịa n'etiti nnọkọ.",
-    "subtitle": "E wuru Theralink iji nyere ndị onye nduzi aka ịgbasaa mmetụta ha gafere ime ụlọ ọgwụgwọ.",
-    "button": "Malite iji Theralink",
     "secondary": "Chọpụta akụrụngwa onye nduzi",
     "trustLine": "Maka ndị onye nduzi na-akwado mgbanwe nkeonwe."
   },
@@ -319,7 +308,7 @@
       "statActiveSub": "niile na-etinye aka",
       "statTodayLabel": "Taa",
       "statTodaySub": "na-esote 2:00 PM",
-      "statCheckInsLabel": "Ntinye Aka",
+      "statCheckInsLabel": "Nnyocha",
       "statCheckInsSub": "izu a",
       "statAvgMoodLabel": "Mmụọ nkezi",
       "statAvgMoodSub": "↓ site na nke ikpeazụ",
@@ -327,7 +316,7 @@
       "stressFlag": "Nrụgide dị elu edere ọkọlọtọ na Tuzdee"
     },
     "client": {
-      "ariaLabel": "Onyonyo ngwa Theralink na-egosi ekele ụtụtụ, usoro ntinye aka kwa izu, na nhọrọ mmụọ ntinye aka ngwa ngwa",
+      "ariaLabel": "Onyonyo ngwa Theralink na-egosi ekele ụtụtụ, usoro nnyocha kwa izu, na nhọrọ mmụọ nnyocha ngwa ngwa",
       "dateEyebrow": "SỌNDEE · OGỌỌST 30",
       "greeting": "Ụtụtụ ọma",
       "slowDownLine": "Anyị nwere ike ikwe ka ihe dajụọ ebe a.",
@@ -534,7 +523,6 @@
     "navGetStarted": "Malite",
     "eyebrow": "Maka ụlọ ọrụ",
     "heading": "Nkwado ahụike ahaziri maka obodo gị niile.",
-    "subheading": "Theralink na-enyere mahadum na ụlọ ọrụ aka inye nkwado ahụike uche na-aga n'ihu, nke a pụrụ ịnweta, jikọrọ na nlekọta ọkachamara mgbe a chọrọ ya.",
     "ctaPrimary": "Dozie ụlọ ọrụ gị",
     "ctaSecondary": "Gwa anyị okwu",
     "audiences": {
@@ -567,7 +555,7 @@
       },
       "tools": {
         "title": "Akụrụngwa maka ụbọchị ọ bụla",
-        "body": "Mmega ahụ Right Now nduzi, ntinye aka, mmemme na akwụkwọ ndekọ nzuzo."
+        "body": "Mmega ahụ Right Now nduzi, nnyocha, mmemme na akwụkwọ ndekọ nzuzo."
       }
     },
     "howItWorksHeading": "Otu o si arụ ọrụ",
@@ -812,5 +800,12 @@
       "eyebrow": "E wuru ya dabere n'ọrụ gị",
       "title": "Obere ọrụ ide akwụkwọ. Karịa nke ọrụ ị mụtara."
     }
+  },
+  "concept": {
+    "navProviders": "Maka ndị na-enye nlekọta",
+    "navOrganisations": "Maka nzukọ",
+    "navResources": "Akụrụngwa enyemaka",
+    "navPricing": "Ọnụ ahịa",
+    "getStarted": "Malite"
   }
 }

@@ -23,5 +23,6 @@ import communication from '../locales/ig/communication.json';
 import findSupport from '../locales/ig/findSupport.json';
 import lifeExperiences from '../locales/ig/lifeExperiences.json';
 import legal from '../locales/ig/legal.json';
+import plain from '../locales/ig/plain.json';
 
-export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools, moments, layout, communication, findSupport, lifeExperiences, legal };
+export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools, moments, layout, communication, findSupport, lifeExperiences, legal, plain };

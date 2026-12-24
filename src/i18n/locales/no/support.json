@@ -72,7 +72,6 @@
   },
   "suggestions": {
     "title": "Forslag til emner",
-    "anxiety": "Jeg er engstelig for en kommende situasjon",
     "moodPatterns": "Hjelp meg å forstå humørmønstrene mine",
     "groundingTechniques": "Hva er noen jordingsteknikker?",
     "stressManagement": "Hvordan kan jeg håndtere stress bedre?",
@@ -341,5 +340,13 @@
     "onBody": "Du kan nå få opptil 1 000 svar fra Thera om dagen. Det kan ta et minutt før det starter. Se abonnementet ditt i Innstillinger.",
     "cancelledTitle": "Ingen betaling ble trukket",
     "cancelledBody": "Du kan få Thera Plus når som helst fra Innstillinger."
+  },
+  "chatConcept": {
+    "welcome": "Hei, jeg er Thera.",
+    "introductionShort": "Jeg er her for å lytte og hjelpe med det du har på hjertet.",
+    "urgentTitle": "Trenger du akutt støtte?",
+    "urgentDescription": "Hvis du er i krise eller føler deg utrygg, må du søke hjelp med en gang.",
+    "getHelp": "Få hjelp nå",
+    "placeholder": "Del det du har på hjertet..."
   }
 }

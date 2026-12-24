@@ -320,7 +320,8 @@
     "searchOpen": "חיפוש",
     "searchClear": "ניקוי",
     "searchLabel": "חיפוש כלים ומשאבים",
-    "searchPlaceholder": "חפשו משאבים, כלים או כל דבר..."
+    "searchPlaceholder": "חפשו משאבים, כלים או כל דבר...",
+    "searchSubmit": "חיפוש"
   },
   "installPrompt": {
     "inlineTitle": "התקינו את האפליקציה בטלפון",
@@ -905,7 +906,9 @@
       "headingEmphasis": "אתכם?",
       "subtitle": "בחרו לפחות דבר אחד שמרגיש נכון עכשיו. זה מעצב את המיקוד היומי שלכם, ותוכלו לשנות זאת בכל עת.",
       "customPlaceholder": "הוסיפו משלכם…",
-      "addButton": "הוספה"
+      "addButton": "הוספה",
+      "detailLabel": "עוד קצת על \"{{label}}\" (אופציונלי)",
+      "detailPlaceholder": "מה קורה, ומתי זה נוטה להופיע"
     }
   },
   "notFound": {
@@ -1460,5 +1463,6 @@
   "journalNewEntry": {
     "pageTitle": "רשומת יומן חדשה"
   },
-  "skipToContent": "דילוג לתוכן הראשי"
+  "skipToContent": "דילוג לתוכן הראשי",
+  "continue": "המשך ללוח הבקרה"
 }

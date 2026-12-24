@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium Yıllık"
   },
   "features": {
-    "basicCheckins": "Günde 3 Thera kontrolü",
     "basicGrounding": "Temel topraklama ve nefes egzersizleri",
     "breathPacing": "Nefes ritmi alıştırmaları",
     "readOnlyContent": "Ruh sağlığı kaynak kütüphanesi",
@@ -18,12 +17,10 @@
     "contextAware": "Sizden öğrenen bağlama duyarlı yanıtlar",
     "nightMode": "Gece modu desteği. en zor zamanlarda her zaman yanınızda",
     "humanCoaching": "1'e 1 insan koçluk erişimi",
-    "prioritySupport": "Öncelikli destek ve yeni özelliklere erken erişim",
     "fourMonthsFree": "4 ay ücretsiz. en iyi değer"
   },
   "upgrade": {
     "title": "Premium'a Yükseltin",
-    "subtitle": "Tam ruh sağlığı araç setinizin kilidini açın",
     "monthly": "Aylık",
     "yearly": "Yıllık",
     "save": "%{{percent}} tasarruf edin",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "Kullanım Sınırı Aşıldı",
-    "aiMessages": "Bugünkü Thera kontrollerinizi kullandınız",
     "spiral": "Günlük Spiral Kesintisi sınırınıza ulaştınız",
     "calmNow": "Günlük Sakin-Şimdi sınırınıza ulaştınız",
     "upgradePrompt": "Sınırsız erişim için yükseltin"
@@ -138,5 +134,26 @@
     },
     "backToDashboard": "Kontrol paneline dön",
     "heading": "Abonelik"
+  },
+  "free": {
+    "back": "Geri",
+    "yourPlan": "Planın",
+    "shareText": "Theralink ruh sağlığıma iyi bakmama yardımcı oluyor. Ücretsiz.",
+    "copied": "Bağlantı kopyalandı",
+    "theraDaily": "Thera, günde en fazla 100 yanıt",
+    "moments": "Tüm Anlar ve Araç Seti",
+    "checkins": "Günlük check-in'ler ve İlerleme",
+    "library": "Kitaplık ve kurslar",
+    "therapist": "Kendi terapistinle bağlantı kurma",
+    "title": "Theralink ücretsiz",
+    "subtitle": "Aşağıdakilerin hepsi ücretsiz olarak senin.",
+    "planDetails": "Plan ayrıntıları",
+    "included": "Neler dahil",
+    "shareTitle": "Theralink'i paylaş",
+    "shareBody": "Yardımcı olabileceği birini tanıyor musun? Ona bağlantını gönder.",
+    "shareButton": "Bağlantımı paylaş",
+    "plusNote": "Thera ile daha fazla konuşmak ister misin? Thera Plus isteğe bağlıdır: ayda £4.99 karşılığında günde en fazla 1.000 yanıt.",
+    "plusLink": "Thera Plus'ı gör",
+    "sessions": "Terapist seanslarının ödemesi, terapistin randevu sayfasında yapılır."
   }
 }

@@ -235,7 +235,7 @@ Deno.serve(async (req) => {
       // A Moment flow is labelled by which one it was rather than as a
       // generic "Check-in". Only their words travel, never ratings.
       ...recentCheckIns.map((c) => {
-        const label = c.entry_type === 'moment' ? `Moment (${human(c.moment_type || 'unspecified')})` : 'Check-in';
+        const label = c.entry_type === 'moment' ? `Moment (${human(c.moment_type || 'unspecified')})` : c.entry_type === 'journal' ? 'Journal' : 'Check-in';
         const text = compactText(c.trigger_text || checkInWords(c), 160);
         return { date: c.created_at, event: `${label}${text ? `: ${text}` : ''}` };
       }),
@@ -263,7 +263,7 @@ Deno.serve(async (req) => {
       sinceLastSessionLabel: dateOnly(sinceLastSession),
       measurementSummary: {
         checkInCount90Days: checkIns.length,
-        checkInsSinceLastSession: recentCheckIns.length,
+        checkInsSinceLastSession: recentCheckIns.filter((c) => c.entry_type !== 'moment' && c.entry_type !== 'journal').length,
         dominantEmotionWords: topTags,
         assessments: assessments.map((a) => `${human(a.assessment_type)} ${a.total_score} (${human(a.severity)}) on ${dateOnly(a.created_at)}`),
       },
@@ -272,7 +272,7 @@ Deno.serve(async (req) => {
         ...checkIns.filter((c) => new Date(c.created_at) >= sinceDate).map((c) => ({
           at: c.created_at,
           text: checkInWords(c, 220) || compactText(c.trigger_text, 220),
-          source: c.entry_type === 'moment' ? `Moment "${human(c.moment_type || 'Moment')}"` : 'Check-in',
+          source: c.entry_type === 'moment' ? `Moment "${human(c.moment_type || 'Moment')}"` : c.entry_type === 'journal' ? 'Journal' : 'Check-in',
         })),
         ...reflectionEntries.filter((r) => new Date(r.date) >= sinceDate).map((r) => ({ at: r.date, text: r.answer, source: 'Reflection' })),
         ...journalEntries.filter((j) => new Date(j.date) >= sinceDate).map((j) => ({ at: j.date, text: j.text, source: j.source || 'Writing' })),

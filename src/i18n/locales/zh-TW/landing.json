@@ -30,10 +30,7 @@
     "osTagline": "現代心理健康服務的作業系統",
     "toggleTherapist": "我是治療師",
     "toggleClient": "我是客戶",
-    "headline": "現代精神衛生保健的作業系統",
     "subheadline": "簡化行政工作，管理您的客戶群，在會話之間支援客戶，並發展您的業務..所有這些都整合在一個平台中。",
-    "cta": "開始使用 Theralink",
-    "loginCta": "登入",
     "trustLine": "基於治療師的反饋構建。"
   },
   "heroCards": {
@@ -59,8 +56,6 @@
     }
   },
   "problem": {
-    "title": "治療在會話結束時並未停止。",
-    "subtitle": "大多數治療挑戰發生在會話之間：",
     "painPoints": {
       "regulation": "客戶在情緒調節方面遇到困難",
       "insights": "重要的見解在會話之間被遺忘",
@@ -88,11 +83,9 @@
     }
   },
   "howItWorks": {
-    "title": "治療師如何使用 Theralink",
     "steps": {
       "invite": {
-        "title": "邀請客戶",
-        "description": "治療師選擇合適的客戶，他們可能從會話之間的支援中受益。"
+        "title": "邀請客戶"
       },
       "engage": {
         "title": "客戶在會話之間參與",
@@ -105,7 +98,6 @@
     }
   },
   "benefits": {
-    "title": "為支援您的臨床工作而構建",
     "subtitle": "Theralink 幫助治療師：",
     "items": [
       "Improve client engagement between sessions",
@@ -130,9 +122,6 @@
     "quotesHeading": "早期使用者的真實反饋"
   },
   "finalCta": {
-    "title": "讓治療在會話之間更有效。",
-    "subtitle": "Theralink 旨在幫助治療師將其影響力擴充套件到治療室之外。",
-    "button": "開始使用 Theralink",
     "secondary": "探索治療師工具",
     "trustLine": "為支援真正改變的治療師服務。"
   },
@@ -534,7 +523,6 @@
     "navGetStarted": "開始使用",
     "eyebrow": "面向機構",
     "heading": "為您的整個社群提供結構化的健康支援。",
-    "subheading": "Theralink 幫助大學和企業提供持續、便捷的心理健康支援，並在需要時與專業護理相連線。",
     "ctaPrimary": "設定您的機構",
     "ctaSecondary": "聯絡我們",
     "audiences": {
@@ -812,5 +800,12 @@
       "eyebrow": "圍繞您的執業打造",
       "title": "行政工作更少，有更多時間做您受訓要做的事。"
     }
+  },
+  "concept": {
+    "navProviders": "給服務提供者",
+    "navOrganisations": "給機構",
+    "navResources": "資源",
+    "navPricing": "價格",
+    "getStarted": "開始使用"
   }
 }

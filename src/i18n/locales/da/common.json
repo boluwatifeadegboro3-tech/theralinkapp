@@ -319,7 +319,8 @@
     "searchOpen": "Søg",
     "searchClear": "Ryd",
     "searchLabel": "Søg i værktøjer og ressourcer",
-    "searchPlaceholder": "Søg i ressourcer, værktøjer eller hvad som helst..."
+    "searchPlaceholder": "Søg i ressourcer, værktøjer eller hvad som helst...",
+    "searchSubmit": "Søg"
   },
   "installPrompt": {
     "inlineTitle": "Installer appen på din telefon",
@@ -895,7 +896,9 @@
       "headingEmphasis": "dine tanker?",
       "subtitle": "Vælg mindst én ting, der føles sand lige nu. Dette former dit daglige fokus, og du kan ændre det når som helst.",
       "customPlaceholder": "Tilføj din egen…",
-      "addButton": "Tilføj"
+      "addButton": "Tilføj",
+      "detailLabel": "Lidt mere om \"{{label}}\" (valgfrit)",
+      "detailPlaceholder": "Hvad der sker, og hvornår det plejer at vise sig"
     }
   },
   "notFound": {
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "Nyt dagbogsindlæg"
   },
-  "skipToContent": "Gå til hovedindhold"
+  "skipToContent": "Gå til hovedindhold",
+  "continue": "Fortsæt til dashboard"
 }

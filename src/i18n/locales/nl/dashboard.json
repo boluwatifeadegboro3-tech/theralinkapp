@@ -6,7 +6,6 @@
     "circles": "Neem deel aan gemodereerde groepsessies met anderen die vergelijkbare uitdagingen aangaan. Deel ervaringen en leer van elkaar in een veilige omgeving.",
     "assessments": "Wetenschappelijk onderbouwde vragenlijsten (PHQ-9, GAD-7, WHO-5) om depressie, angst en welzijn in de tijd te meten.",
     "skillPractice": "Korte oefeningen zoals ademhalingstechnieken en grondingsoefeningen. Oefening bouwt uw toolkit voor geestelijke gezondheid op.",
-    "trends": "Zie hoe uw stemming en stress in de loop van de tijd veranderen. Patronen helpen u te begrijpen wat uw welzijn beïnvloedt.",
     "focusAreas": "AI-gegenereerde inzichten over uw voortgang en gebieden waarop u prioriteit moet geven op basis van uw doelen en check-ins.",
     "dailyQuote": "Gepersonaliseerde motiverende inhoud op basis van waar u mee bezig bent.",
     "favorites": "Snelle toegang tot vaardigheden, modules of tools die u als favorieten hebt gemarkeerd.",
@@ -15,7 +14,6 @@
     "continueTrack": "Pak de draad weer op waar u gebleven bent in uw huidige leertraject.",
     "referral": "Deel uw verwijzingscode met vrienden. Beiden krijgen gratis premium dagen.",
     "therapistConnection": "Maak contact met een erkende therapeut voor professionele begeleiding naast uw zelfhulpreis.",
-    "therapistAssignments": "Taken en oefeningen toegewezen door uw therapeut voor oefening tussen sessies.",
     "therapistChat": "Stuur beveiligde berichten naar uw verbonden therapeut.",
     "spiral": "Onmiddellijk hulpmiddel voor crisisondersteuning. Begeleidt u door ademhaling, gedachtebeheersing en gronding in minder dan 7 minuten.",
     "insights": "AI-gegenereerde patronen uit uw check-ins, die trends identificeren en focusgebieden suggereren."
@@ -279,7 +277,6 @@
     "dashboardBody": "Actieve cliënten en komende sessies.",
     "clientTitle": "Cliënt Werkruimte",
     "clientBody": "Selecteer een cliënt voor overzicht.",
-    "activityTitle": "Tracking Tussen Sessies",
     "activityBody": "Het Activiteit-tabblad toont check-ins.",
     "prepTitle": "Sessie Voorbereiding & Notities",
     "prepBody": "Genereer AI-voorbereidingssamenvattingen.",
@@ -2186,8 +2183,6 @@
     "fewDaysSince": "Het is alweer een paar dagen geleden. Geen druk. we zijn gewoon blij dat je er bent.",
     "moodLow": "Vandaag klinkt zwaar. Ga zachtjes met jezelf om.",
     "moodMidLow": "Een wat wankelere dag. We houden het klein.",
-    "moodMid": "Een stabiel soort dag.",
-    "moodHigh": "Een lichtere dag. de moeite waard om op te merken.",
     "goodMorning": "Goedemorgen",
     "goodAfternoon": "Goedemiddag",
     "goodEvening": "Goedenavond",
@@ -2689,7 +2684,6 @@
     },
     "scoreCard": {
       "title": "Welzijnsscore",
-      "notEnoughData": "Nog niet genoeg check-ins in deze periode voor een score — minstens 3 met een stemming-, slaap-, stress- of energiebeoordeling zijn nodig.",
       "vsPrevious": "t.o.v. de vorige {{range}}",
       "description": "Een score van 0–100 op basis van hoe je je gevoelens, stress, slaap, dagelijks leven en coping beoordeelde, gemiddeld over deze periode."
     },
@@ -3442,7 +3436,6 @@
       "add": "Toevoegen"
     },
     "day2": {
-      "instructions": "Oefen de 4-7-8 ademhaling: Adem 4 seconden in, houd 7 seconden vast, adem 8 seconden uit. Voltooi 4 cycli.",
       "startBreathing": "Begin met Ademhalen",
       "continue": "Doorgaan",
       "completedCycles": "✓ Goed gedaan, je hebt alle 4 cycli voltooid!"
@@ -3945,5 +3938,14 @@
     "tapToGoOn": "Tik op een antwoord om verder te gaan",
     "previous": "Vorige",
     "skip": "Deze overslaan"
+  },
+  "invitationLink": {
+    "many": "Er staan {{count}} uitnodigingen van therapeuten voor je klaar",
+    "one": "{{name}} heeft je uitgenodigd om te verbinden",
+    "oneNoName": "Een therapeut heeft je uitgenodigd om te verbinden",
+    "review": "Bekijken"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Nieuwe dagboeknotitie"
   }
 }

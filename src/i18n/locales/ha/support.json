@@ -72,7 +72,6 @@
   },
   "suggestions": {
     "title": "Batutuwan Da Aka Shawarta",
-    "anxiety": "Ina jin damuwa game da wani abu mai zuwa",
     "moodPatterns": "Taimaka mani fahimtar alamun yanayin raina",
     "groundingTechniques": "Wadanne dabarun kwantar da hankali akwai?",
     "stressManagement": "Yaya zan iya sarrafa damuwa da kyau?",
@@ -341,5 +340,13 @@
     "onBody": "Yanzu za ka iya samun har amsoshin Thera 1,000 a rana. Yana iya ɗaukar minti ɗaya kafin ya fara. Duba tsarinka a Saituna.",
     "cancelledTitle": "Ba a cire kuɗi ba",
     "cancelledBody": "Za ka iya samun Thera Plus a kowane lokaci daga Saituna."
+  },
+  "chatConcept": {
+    "welcome": "Sannu, sunana Thera.",
+    "introductionShort": "Ina nan don saurare da taimakawa da duk abin da ke ranka.",
+    "urgentTitle": "Kana buƙatar tallafin gaggawa?",
+    "urgentDescription": "Idan kana cikin matsala mai tsanani ko kana jin ba ka cikin aminci, da fatan za ka nemi taimako nan take.",
+    "getHelp": "Nemi Taimako Yanzu",
+    "placeholder": "Faɗi abin da ke ranka..."
   }
 }

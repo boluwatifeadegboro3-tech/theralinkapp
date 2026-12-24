@@ -30,10 +30,7 @@
     "osTagline": "Tsarin aiki na kula da lafiyar hankali na zamani",
     "toggleTherapist": "Ni mai ba da shawarwarin kwantar da hankali ne",
     "toggleClient": "Ni abokin ciniki ne",
-    "headline": "Tsarin aiki na kula da lafiyar hankali na zamani",
     "subheadline": "Rage aikin ofis, sarrafa abokan cinikinka, taimaka wa abokan ciniki tsakanin zamuna, kuma girma aikinka. duka a dandali guda.",
-    "cta": "Fara amfani da Theralink",
-    "loginCta": "Shiga",
     "trustLine": "An gina shi tare da ra'ayoyin masu ba da shawarwarin kwantar da hankali."
   },
   "heroCards": {
@@ -59,8 +56,6 @@
     }
   },
   "problem": {
-    "title": "Jiyya bata tsayawa lokacin da zaman ya ƙare.",
-    "subtitle": "Yawancin ƙalubalen jiyya suna faruwa tsakanin zamuna:",
     "painPoints": {
       "regulation": "Abokan ciniki suna fama da daidaita motsin rai",
       "insights": "Ana mantawa da fahimtar mahimmanci tsakanin zamuna",
@@ -88,11 +83,9 @@
     }
   },
   "howItWorks": {
-    "title": "Yadda masu ba da shawarwarin kwantar da hankali suke amfani da Theralink",
     "steps": {
       "invite": {
-        "title": "Gayyaci abokan ciniki",
-        "description": "Masu ba da shawarwarin kwantar da hankali suna zaɓar abokan cinikin da suka dace waɗanda za su amfana da tallafi tsakanin zamuna."
+        "title": "Gayyaci abokan ciniki"
       },
       "engage": {
         "title": "Abokan ciniki suna shigowa tsakanin zamuna",
@@ -105,7 +98,6 @@
     }
   },
   "benefits": {
-    "title": "An gina shi don tallafawa aikinku na asibiti",
     "subtitle": "Theralink na taimaka wa masu ba da shawarwarin kwantar da hankali su:",
     "items": [
       "Inganta shigowar abokin ciniki tsakanin zamuna",
@@ -130,9 +122,6 @@
     "quotesHeading": "Abin da masu gwaji na farko suke faɗa"
   },
   "finalCta": {
-    "title": "Mayar da jiyya mai amfani sosai tsakanin zamuna.",
-    "subtitle": "An gina Theralink don taimaka wa masu ba da shawarwarin kwantar da hankali su kai tasirinsu fiye da ɗakin jiyya.",
-    "button": "Fara da Theralink",
     "secondary": "Bincika kayan aikin mai ba da shawarwarin kwantar da hankali",
     "trustLine": "Don masu ba da shawarwarin kwantar da hankali da suke tallafawa canji na gaskiya."
   },
@@ -534,7 +523,6 @@
     "navGetStarted": "Fara",
     "eyebrow": "Don ƙungiyoyi",
     "heading": "Tallafin lafiyar hankali mai tsari don dukkan al'ummarku.",
-    "subheading": "Theralink na taimaka wa jami'o'i da kamfanoni su bayar da tallafin lafiyar hankali mai ci gaba, mai sauƙin samu, haɗe da kulawa ta ƙwararru lokacin da ake buƙata.",
     "ctaPrimary": "Saita ƙungiyarku",
     "ctaSecondary": "Yi magana da mu",
     "audiences": {
@@ -812,5 +800,12 @@
       "eyebrow": "An gina shi bisa aikinka",
       "title": "Rage aikin takardu. Ƙarin aikin da aka horar da kai a kai."
     }
+  },
+  "concept": {
+    "navProviders": "Don masu ba da kulawa",
+    "navOrganisations": "Don ƙungiyoyi",
+    "navResources": "Kayan taimako",
+    "navPricing": "Farashi",
+    "getStarted": "Fara"
   }
 }

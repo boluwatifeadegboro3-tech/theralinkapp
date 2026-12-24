@@ -38,7 +38,6 @@
   },
   "suggestions": {
     "title": "Tópicos Sugeridos",
-    "anxiety": "Estou a sentir-me ansioso(a) sobre uma situação futura",
     "moodPatterns": "Ajude-me a compreender os meus padrões de humor",
     "groundingTechniques": "Quais são algumas técnicas de enraizamento?",
     "stressManagement": "Como posso gerir melhor o stress?",
@@ -291,7 +290,6 @@
     },
     "newChatLabel": "Novo chat",
     "historyLabel": "Histórico",
-    "notCrisisNote": "A Thera não é um serviço de crise.",
     "getHelpLink": "Obter ajuda agora",
     "pausedMoment": "O ponto onde estava em {{title}} ficou guardado",
     "backToMoment": "Voltar atrás",
@@ -342,5 +340,13 @@
     "onBody": "Agora pode ter até 1000 respostas de Thera por dia. Pode demorar um minuto a começar. Veja o seu plano em Definições.",
     "cancelledTitle": "Não foi cobrado nenhum pagamento",
     "cancelledBody": "Pode obter o Thera Plus quando quiser em Definições."
+  },
+  "chatConcept": {
+    "welcome": "Olá, sou a Thera.",
+    "introductionShort": "Estou aqui para ouvir e ajudar com o que tiver em mente.",
+    "urgentTitle": "Precisa de apoio urgente?",
+    "urgentDescription": "Se estiver em crise ou não se sentir em segurança, procure ajuda imediata.",
+    "getHelp": "Obter ajuda agora",
+    "placeholder": "Partilhe o que tem em mente..."
   }
 }

@@ -1,18 +1,13 @@
 {
   "hero": {
     "tagline": "Theralink",
-    "headline": "Das Betriebssystem für moderne psychische Gesundheitsversorgung",
     "subheadline": "Reduzieren Sie administrativen Aufwand, verwalten Sie Ihren Klientenstamm, unterstützen Sie Klienten zwischen den Sitzungen und erweitern Sie Ihre Praxis, alles auf einer Plattform.",
-    "cta": "Beginnen Sie mit der Nutzung von Theralink",
-    "loginCta": "Anmelden",
     "trustLine": "Gebaut mit Feedback von Therapeuten.",
     "osTagline": "Das Betriebssystem für moderne psychische Gesundheitsversorgung",
     "toggleTherapist": "Ich bin Therapeut",
     "toggleClient": "Ich bin Klient"
   },
   "problem": {
-    "title": "Therapie endet nicht mit dem Ende der Sitzung.",
-    "subtitle": "Die meisten therapeutischen Herausforderungen treten zwischen den Sitzungen auf:",
     "painPoints": {
       "regulation": "Klienten haben Schwierigkeiten mit der emotionalen Regulation",
       "insights": "Wichtige Erkenntnisse werden zwischen den Sitzungen vergessen",
@@ -40,11 +35,9 @@
     }
   },
   "howItWorks": {
-    "title": "So nutzen Therapeuten Theralink",
     "steps": {
       "invite": {
-        "title": "Klienten einladen",
-        "description": "Therapeuten wählen geeignete Klienten aus, die von der Unterstützung zwischen den Sitzungen profitieren könnten."
+        "title": "Klienten einladen"
       },
       "engage": {
         "title": "Klienten engagieren sich zwischen den Sitzungen",
@@ -57,7 +50,6 @@
     }
   },
   "benefits": {
-    "title": "Entwickelt, um Ihre klinische Arbeit zu unterstützen",
     "subtitle": "Theralink hilft Therapeuten:",
     "items": [
       "Das Engagement der Klienten zwischen den Sitzungen verbessern",
@@ -83,9 +75,6 @@
     "quotesHeading": "Was frühe Tester sagen"
   },
   "finalCta": {
-    "title": "Machen Sie die Therapie zwischen den Sitzungen effektiver.",
-    "subtitle": "Theralink wurde entwickelt, um Therapeuten zu helfen, ihre Wirkung über den Therapieraum hinaus zu erweitern.",
-    "button": "Beginnen Sie mit Theralink",
     "secondary": "Therapeutenwerkzeuge erkunden",
     "trustLine": "Für Therapeuten, die echte Veränderungen unterstützen."
   },
@@ -535,7 +524,6 @@
     "navGetStarted": "Jetzt starten",
     "eyebrow": "Für Organisationen",
     "heading": "Strukturierte Unterstützung für das Wohlbefinden Ihrer gesamten Gemeinschaft.",
-    "subheading": "Theralink hilft Universitäten und Unternehmen, kontinuierliche, zugängliche Unterstützung für die psychische Gesundheit anzubieten, verbunden mit professioneller Betreuung, wenn sie benötigt wird.",
     "ctaPrimary": "Richten Sie Ihre Organisation ein",
     "ctaSecondary": "Sprechen Sie mit uns",
     "audiences": {
@@ -813,5 +801,12 @@
     "priceClientsTitle": "Theralink ist für Klienten kostenlos",
     "priceClientsBody": "Ihre Klienten zahlen nie, um sich mit Ihnen zu verbinden, einzuchecken, Ihre Übungen zu machen oder Ihnen zu schreiben, und Ihnen wird nie berechnet, was sie nutzen. Ihr Tarif ist der einzige Kostenpunkt.",
     "priceLink": "Alle Leistungen der Tarife ansehen"
+  },
+  "concept": {
+    "navProviders": "Für Fachleute",
+    "navOrganisations": "Für Organisationen",
+    "navResources": "Ressourcen",
+    "navPricing": "Preise",
+    "getStarted": "Loslegen"
   }
 }

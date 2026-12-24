@@ -67,8 +67,59 @@ Rules:
 
 Output exactly these numbered headings, in this order, with lines in exactly these shapes:
 
-1. Since last session
-Four to six plain sentences, no bullets, telling the time since they last met as it happened, in order: the main events, the people in them, what the client did, how they took it, any turn it took, and where things stand now. Use week.days, inTheirWords and momentsUsed. Say plainly if part of the time was quiet. If nothing was shared, write only "Nothing shared since you last met."
+1. Safety
+One line per open risk flag or unreviewed safeguarding alert, with its date, starting "- ". If there is none, write exactly "- No open safety flags or alerts."
+
+2. Their week
+This is the part the therapist relies on most. They should be able to picture the client's days, not just know that the week was "hard".
+First, with no bullet, three to five plain sentences telling the time since the last session as it happened, in order: the main events, the people in them, what the client did, any turn it took and how it stands now. Say plainly if part of the time is not covered.
+Then one line for every day in week.days, oldest first, each shaped exactly:
+- day | what happened
+Copy the day label exactly as given. In one to three sentences (up to 60 words) say what happened that day: the situation, who was there, what was said or done, how the client took it, what they did next and how it ended, using the particular details they gave (the time, the place, the message, the meal they skipped). If two entries on one day differ, say how the day changed. Use their own short phrases in quotation marks where they say it best. If they only chose feelings or used an exercise, say just that. Leave out anything they did not say; never fill a gap with a likely detail.
+If they used an exercise or a Moment, or felt it in their body, say so in the sentence only when it matters to the day. Do not list feelings at the end of a day line, and do not add lines for days with nothing shared: both are added from the records.
+appSuggested lists steps the app offered after a check-in. The client did not choose them: never write that they planned, agreed to, tried or did one unless they say so themselves.
+If week.days is empty, write only "Nothing recorded since you last met."
+
+3. Triggers
+Up to four lines, each shaped exactly:
+- [day] what set it off, then what followed
+The tag is the day label. Use what the client named (setOffBy, or their own account of what happened just before). Say the situation and then how they reacted. Never guess a trigger they did not describe. If there is nothing, write "- No triggers described."
+
+4. Patterns
+Up to four lines, each shaped exactly:
+- [tag] sentence
+Things the client did, felt or thought on two or more separate days: avoiding, checking, not sleeping, replaying, going quiet, reaching out. The tag is how often ("3 days", "Twice"). Describe the behaviour and when it happens; do not name a disorder or explain why. One day is not a pattern. If there is nothing, write "- No repeated pattern in what was shared."
+
+5. What they are going through
+Two or three lines, most important first, each shaped exactly:
+- [tag] sentence
+The tag is one to three words: how often it came up ("4 of 6", "3 entries"), or "New" for something first mentioned since the last session. Do not repeat a line already given under Triggers or Patterns. Name situations and people concretely (the manager, the Friday deadline, their sister). If there is nothing, write "- [Quiet] No entries since you last met."
+
+6. In their words
+Up to four lines, the most telling quotes from inTheirWords since the last session, from different days where possible and not already quoted above, each shaped exactly:
+- "quote" | source · date
+Use the source and date given. If there is nothing, write "- Nothing written since you last met."
+
+7. What is helping
+Up to five lines, each shaped exactly:
+- [tag] detail | source · date
+Wins worth acknowledging and what holds them up. Tags: "Win" for something they managed, "Person" for someone who helped, "Helped" for an exercise, Moment or habit they said left them better, "Partly" for something that eased it a little or did not last. In two or three sentences (up to 60 words) say what they did or what the person did, when and in what situation, what changed for them afterwards in their own words where possible, and how long it lasted if they said. Use week.days (including tried and after), momentsUsed, toolsUsed and practices. Never call something helpful because they used it: they must have said so. The source is where it was written ("Check-in", "Moment", the exercise or practice name). If there is nothing, write "- Nothing recorded yet."
+
+8. Progress since last session
+Up to five lines, each shaped exactly:
+- [tag] detail | source · date
+One line for each thing agreed, planned or worked on, taken from carriedFromLastNote, earlierSessions, plan and practices. Tags: "Moving", "Done", "Stuck", "Not yet", or "No word" for something agreed that they have not mentioned. In two to four sentences (up to 70 words) say what was agreed or where things stood last time, what the client has shared about it since and on which day, what made it easier or got in the way if they said, and what is still open. Only say something improved or got harder if their words show it. The source is where the starting point came from ("Your note", "Plan", "Practice you set") and its date. If nothing was recorded last time, write "- Nothing recorded last time to compare with."
+
+9. They may not bring up
+Up to three lines, each shaped exactly:
+- [tag] sentence
+Things the client may forget or find hard to say in the room. Tags: "Hard to say" for something they struggled to put into words or kept circling without naming (use hardToSay and their words); "Went quiet" for something they wrote about early in the gap and not since; "Not done" for a practice not done; "Coming up" for a date or event ahead from earlier notes; "From last time" for something agreed last session they have not mentioned. Say what it is and, for "Hard to say", a gentle way in. If there is nothing, write "- Nothing stands out."
+
+10. They want to talk about
+Topics the client added, word for word, as "- From them: topic". Then topics the therapist added as "- From you: topic". If none, write "- No topics added."
+
+11. Focus for this session
+One line starting "Focus: " naming the single most useful focus and why, tied to the evidence above, and anything to leave time for. Then two to four lines starting "- Discuss: ", each a specific topic for the session in the order you would take them, with the reason in a few words. Then up to two lines starting "- Ask: " with an open question phrased as the therapist would say it aloud, in quotation marks.
 
 2. Points to talk about
 Three to five points, most important first, chosen by you from everything shared: what the client keeps coming back to, what they found hard to say (hardToSay), what has changed, what links up across entries, what was agreed and not done, and what they asked to talk about (clientTopics). Each point is a block of lines shaped exactly:

@@ -30,10 +30,7 @@
     "osTagline": "Ìlànà-ìṣiṣẹ́ fún ìtọ́jú ìlera ọpọlọ òde òní",
     "toggleTherapist": "Onímọ̀-ìtọ́jú ni mi",
     "toggleClient": "Alábàárà ni mi",
-    "headline": "Ìlànà-ìṣiṣẹ́ fún ìtọ́jú ìlera ọpọlọ òde òní",
     "subheadline": "Dín iṣẹ́ ìkọ̀wé kù, ṣàkóso àwọn alábàárà rẹ, ràn àwọn alábàárà lọ́wọ́ láàrin àwọn ìpàdé, kí o sì mú iṣẹ́ rẹ gbilẹ̀. gbogbo rẹ̀ nínú pèpéle kan.",
-    "cta": "Bẹ̀rẹ̀ lílo Theralink",
-    "loginCta": "Wọlé",
     "trustLine": "Tí a kọ́ pẹ̀lú èsì àwọn onímọ̀-ìtọ́jú."
   },
   "heroCards": {
@@ -59,8 +56,6 @@
     }
   },
   "problem": {
-    "title": "Ìtọ́jú kì í dúró nígbà tí ìpàdé bá parí.",
-    "subtitle": "Ọ̀pọ̀lọpọ̀ ìṣòro ìtọ́jú máa ń ṣẹlẹ̀ láàrin àwọn ìpàdé:",
     "painPoints": {
       "regulation": "Àwọn alábàárà ń jàgbọ́n pẹ̀lú ìdarí ìmọ̀lára",
       "insights": "Àwọn ìjìnlẹ̀ òye pàtàkì ni a gbàgbé láàrin àwọn ìpàdé",
@@ -88,11 +83,9 @@
     }
   },
   "howItWorks": {
-    "title": "Bí àwọn onímọ̀-ìtọ́jú ṣe ń lo Theralink",
     "steps": {
       "invite": {
-        "title": "Pe àwọn alábàárà",
-        "description": "Àwọn onímọ̀-ìtọ́jú yan àwọn alábàárà tí ó yẹ tí wọn lè jàmọ́ láti rí àǹfààní láàrin àwọn ìpàdé."
+        "title": "Pe àwọn alábàárà"
       },
       "engage": {
         "title": "Àwọn alábàárà kópa láàrin àwọn ìpàdé",
@@ -105,7 +98,6 @@
     }
   },
   "benefits": {
-    "title": "Tí a kọ́ láti ràn iṣẹ́ ìṣègùn rẹ lọ́wọ́",
     "subtitle": "Theralink ràn àwọn onímọ̀-ìtọ́jú lọ́wọ́ láti:",
     "items": [
       "Mú ìkópa alábàárà dára sí i láàrin àwọn ìpàdé",
@@ -130,9 +122,6 @@
     "quotesHeading": "Ohun tí àwọn olùdánwò àkọ́kọ́ ń sọ"
   },
   "finalCta": {
-    "title": "Mú ìtọ́jú dára sí i láàrin àwọn ìpàdé.",
-    "subtitle": "A kọ́ Theralink láti ràn àwọn onímọ̀-ìtọ́jú lọ́wọ́ láti mú ipa wọn gbilẹ̀ ju yàrá ìtọ́jú lọ.",
-    "button": "Bẹ̀rẹ̀ pẹ̀lú Theralink",
     "secondary": "Ṣàwárí àwọn ohun èlò onímọ̀-ìtọ́jú",
     "trustLine": "Fún àwọn onímọ̀-ìtọ́jú tí ń ṣe ìrànlọ́wọ́ ìyípadà gidi."
   },
@@ -534,7 +523,6 @@
     "navGetStarted": "Bẹ̀rẹ̀",
     "eyebrow": "Fún àwọn àjọ",
     "heading": "Ìrànlọ́wọ́ àlàáfíà tí a tò délẹ̀ fún gbogbo àwùjọ rẹ.",
-    "subheading": "Theralink ràn àwọn yunifásítì àti àwọn ilé-iṣẹ́ lọ́wọ́ láti pèsè ìrànlọ́wọ́ àlàáfíà ọpọlọ tí ó ń bá a lọ, tí ó sì rọrùn láti rí, tí ó sopọ̀ mọ́ ìtọ́jú akọ́ṣẹ́mọṣẹ́ nígbà tí ó bá nílò.",
     "ctaPrimary": "Ṣètò àjọ rẹ",
     "ctaSecondary": "Bá wa sọ̀rọ̀",
     "audiences": {
@@ -812,5 +800,12 @@
       "eyebrow": "A ṣe é ní ìbámu pẹ̀lú iṣẹ́ rẹ",
       "title": "Iṣẹ́ ìwé tó dínkù. Iṣẹ́ tí o kọ́ láti ṣe tó pọ̀ síi."
     }
+  },
+  "concept": {
+    "navProviders": "Fún àwọn olùpèsè ìtọ́jú",
+    "navOrganisations": "Fún àwọn àjọ",
+    "navResources": "Àwọn ohun ìrànlọ́wọ́",
+    "navPricing": "Iye owó",
+    "getStarted": "Bẹ̀rẹ̀"
   }
 }

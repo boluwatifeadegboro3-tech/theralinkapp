@@ -24,7 +24,7 @@ describe('their week, day by day', () => {
 
   it('keeps the whole answer, the feelings, the body, what they tried and how it left them', () => {
     const [tue, fri, sat] = week.days;
-    expect(tue.entries[0]).toMatchObject({ when: 'Evening', words: 'I froze when my manager asked for the update. I sat in the car for twenty minutes after.', plan: ['Write the first sentence down'] });
+    expect(tue.entries[0]).toMatchObject({ when: 'Evening', words: 'I froze when my manager asked for the update. I sat in the car for twenty minutes after.', appSuggested: ['Write the first sentence down'] });
     expect(tue).toMatchObject({ felt: ['anxious', 'ashamed'], body: ['tight chest'] });
     expect(fri.entries.map((e) => e.from)).toEqual(['Moment: Hard conversation', 'Exercise: Worry tree']); // the same words saved twice count once
     expect(fri.after).toEqual(['Hard conversation: felt better', 'Worry tree: felt better']);
@@ -85,5 +85,17 @@ describe('their week, day by day', () => {
     const w = buildWeek({ ...base, checkIns: [] });
     expect(w.rows).toEqual([]);
     expect(applyWeek('2. Their week\nNothing recorded since you last met.', w)).toBe('2. Their week\nNothing recorded since you last met.');
+  });
+
+  it('names a journal entry as one, and never presents suggested steps as the client\'s plan', () => {
+    const w = buildWeek({ ...base, checkIns: [
+      { created_at: '2026-03-04T08:00:00Z', entry_type: 'journal', free_text: 'Telling my flatmate helped.' },
+      { created_at: '2026-03-04T07:00:00Z', entry_type: 'check_in', opening_answer: 'I barely slept.', next_steps: { steps: [{ title: 'Slow breathing' }] } },
+    ] });
+    const day = weekLines(w).join(' ');
+    expect(day).toContain('Journal: "Telling my flatmate helped."');
+    expect(day).toContain('The app suggested: Slow breathing.');
+    expect(day).not.toMatch(/planned/i);
+    expect(w.overview).toContain('1 check-in and 1 piece of writing');
   });
 });

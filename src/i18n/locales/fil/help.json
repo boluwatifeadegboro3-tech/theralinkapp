@@ -34,7 +34,6 @@
   },
   "grounding": {
     "title": "Mga Grounding Technique",
-    "subtitle": "Subukan ang mga simpleng technique na ito para tulungang pakalmahin ang iyong nervous system ngayon din.",
     "tip1": "Huminga nang dahan-dahan: lumanghap nang 4 na segundo, bumuga nang 6 na segundo (ulitin nang 5 beses).",
     "tip2": "Pangalanan ang 5 bagay na nakikita mo, 4 na nararamdaman mo, 3 na naririnig mo.",
     "tip3": "Lumipat sa mas ligtas at mas maliwanag na lugar kung maaari.",
@@ -90,5 +89,17 @@
     "titleNamed": "Suporta mula sa {{org}}",
     "line": "Linya ng tulong para sa empleyado",
     "contact": "Kontak sa wellbeing"
+  },
+  "safetyPlan": {
+    "makeTitle": "Gumawa ng planong pangkaligtasan",
+    "makeBody": "Pinakamainam gawin sa mas kalmadong araw. Pagkatapos, narito ito tuwing kailangan mo.",
+    "helps": "Ang nakakatulong sa akin",
+    "around": "Mga tao at lugar na mainam lapitan",
+    "safer": "Pagpapanatiling mas ligtas ang espasyo ko",
+    "reasons": "Ang mahalaga sa akin",
+    "title": "Ang planong pangkaligtasan ko",
+    "edit": "I-edit",
+    "people": "Mga taong matatawagan ko",
+    "call": "Tawagan si {{name}}"
   }
 }

@@ -34,7 +34,6 @@
   },
   "grounding": {
     "title": "Jordingsteknikker",
-    "subtitle": "Prøv disse enkle teknikkene for å hjelpe med å roe nervesystemet ditt akkurat nå.",
     "tip1": "Pust sakte: pust inn i 4 sekunder, pust ut i 6 sekunder (gjenta 5 ganger).",
     "tip2": "Nevn 5 ting du ser, 4 du kjenner, 3 du hører.",
     "tip3": "Flytt til et tryggere, lysere sted hvis mulig.",
@@ -89,5 +88,17 @@
     "titleNamed": "Støtte fra {{org}}",
     "line": "Støtteordning for ansatte",
     "contact": "Velværekontakt"
+  },
+  "safetyPlan": {
+    "makeTitle": "Lag en krisemestringsplan",
+    "makeBody": "Det er best å gjøre det på en roligere dag. Så er den her når du trenger den.",
+    "helps": "Det som hjelper meg",
+    "around": "Mennesker og steder å være nær",
+    "safer": "Gjøre omgivelsene mine tryggere",
+    "reasons": "Det som er viktig for meg",
+    "title": "Krisemestringsplanen min",
+    "edit": "Rediger",
+    "people": "Personer jeg kan ringe",
+    "call": "Ring {{name}}"
   }
 }

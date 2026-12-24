@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium Annuel"
   },
   "features": {
-    "basicCheckins": "3 consultations Thera par jour",
     "basicGrounding": "Outils d'ancrage et de respiration",
     "breathPacing": "Exercices de respiration",
     "readOnlyContent": "Bibliothèque de ressources",
@@ -18,12 +17,10 @@
     "contextAware": "Réponses contextuelles qui apprennent de vous",
     "nightMode": "Support nocturne. toujours là quand c'est le plus difficile",
     "humanCoaching": "Accès coaching humain 1-à-1",
-    "prioritySupport": "Support prioritaire et accès anticipé aux nouvelles fonctionnalités",
     "fourMonthsFree": "4 mois gratuits. meilleur rapport qualité-prix"
   },
   "upgrade": {
     "title": "Passer à Premium",
-    "subtitle": "Débloquez votre boîte à outils complète de bien-être mental",
     "monthly": "Mensuel",
     "yearly": "Annuel",
     "save": "Économisez {{percent}}%",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "Limite d'Utilisation Atteinte",
-    "aiMessages": "Vous avez utilisé vos consultations Thera pour aujourd'hui",
     "spiral": "Vous avez atteint votre limite quotidienne d'Interruption de Spirale",
     "calmNow": "Vous avez atteint votre limite quotidienne de Calm-Now",
     "upgradePrompt": "Passez à Premium pour un accès illimité"
@@ -138,5 +134,26 @@
     },
     "backToDashboard": "Retour au tableau de bord",
     "heading": "Abonnement"
+  },
+  "free": {
+    "back": "Retour",
+    "yourPlan": "Ton forfait",
+    "shareText": "Theralink m'aide à prendre soin de ma santé mentale. C'est gratuit.",
+    "copied": "Lien copié",
+    "theraDaily": "Thera, jusqu'à 100 réponses par jour",
+    "moments": "Tous les Moments et la Boîte à outils",
+    "checkins": "Bilans quotidiens et Progrès",
+    "library": "La Bibliothèque et les cours",
+    "therapist": "La connexion avec ton ou ta propre thérapeute",
+    "title": "Theralink est gratuit",
+    "subtitle": "Tout ce qui suit est à toi, sans frais.",
+    "planDetails": "Détails du forfait",
+    "included": "Ce qui est inclus",
+    "shareTitle": "Partager Theralink",
+    "shareBody": "Tu connais quelqu'un que cela pourrait aider ? Envoie-lui ton lien.",
+    "shareButton": "Partager mon lien",
+    "plusNote": "Envie de parler davantage à Thera ? Thera Plus est facultatif : jusqu'à 1 000 réponses par jour pour £4.99 par mois.",
+    "plusLink": "Voir Thera Plus",
+    "sessions": "Le paiement des séances avec un ou une thérapeute se fait sur sa page de réservation."
   }
 }

@@ -334,7 +334,7 @@
   },
   "statsGrid": {
     "totalUsers": "Ndị Ọrụ Dum",
-    "checkInsToday": "Ntinye Aka Taa",
+    "checkInsToday": "Nnyocha Taa",
     "activeMembers": "Ndị Otu Na-arụ Ọrụ",
     "flags": "Ọkọlọtọ"
   },
@@ -500,13 +500,13 @@
     "checkInsInWindow": "Ntinye aka {{count}} n'oge a",
     "loading": "Na-ebubata…",
     "checkingInHeading": "Otu ndị mmadụ si etinye aka",
-    "checkingInDescription": "Ebe ntinye aka si abịa, hazie site n'ebe, afọ, ụdị ọgwụgwọ, na mpaghara ilekwasị anya.",
+    "checkingInDescription": "Ebe nnyocha si abịa, hazie site n'ebe, afọ, ụdị ọgwụgwọ, na mpaghara ilekwasị anya.",
     "byLocation": "Site n'ebe",
     "byAge": "Site n'afọ",
     "byTherapyType": "Site n'ụdị ọgwụgwọ",
     "byFocusArea": "Site na mpaghara ilekwasị anya",
     "feelingHeading": "Otu ndị mmadụ si enwe mmetụta, site n'ebe",
-    "feelingDescription": "Akara mmụọ nkezi (1 = ala, 10 = elu) maka ebe ọ bụla nwere ntinye aka zuru oke igosi.",
+    "feelingDescription": "Akara mmụọ nkezi (1 = ala, 10 = elu) maka ebe ọ bụla nwere nnyocha zuru oke igosi.",
     "noData": "Ọ nweghị data.",
     "moodSuppressed": "Erubeghị mmadụ 5. ezoro",
     "moodScore": "{{avg}} n'ime 10 (mmadụ {{count}})",
@@ -653,7 +653,7 @@
     "newThisWeek": "{{count}} ọhụrụ izu a"
   },
   "engagementMetrics": {
-    "chartLabelCheckIns": "Ntinye Aka",
+    "chartLabelCheckIns": "Nnyocha",
     "title": "Onye na-eji ngwa a",
     "insight_one": "Mmadụ {{count}} jiri Theralink taa, {{weekly}} izu a. Ntinye aka {{trend}} {{percent}}% megide izu gara aga.",
     "insight_other": "Mmadụ {{count}} jiri Theralink taa, {{weekly}} izu a. Ntinye aka {{trend}} {{percent}}% megide izu gara aga.",
@@ -733,7 +733,7 @@
       "role": "Ọrụ",
       "region": "Mpaghara",
       "therapist": "Onye nduzi",
-      "checkIns": "Ntinye Aka",
+      "checkIns": "Nnyocha",
       "journals": "Akwụkwọ Ndekọ",
       "ai": "AI",
       "streak": "Usoro Oge",
@@ -935,9 +935,9 @@
     "whatToDo": "Ihe ị ga-eme",
     "guides": {
       "analytics": {
-        "what": "Ndebanye aha, omume kwa ụbọchị, ntinye aka, ụzọ na circles n'ime oge ị họọrọ.",
+        "what": "Ndebanye aha, omume kwa ụbọchị, nnyocha, ụzọ na circles n'ime oge ị họọrọ.",
         "why": "Na-egosi ma ndị mmadụ na-esonye na ha na-alaghachi.",
-        "todo": "Tụnyere ya na oge gara aga. Mbelata ntinye aka na-apụtakarị na ncheta ma ọ bụ izu mbụ chọrọ nlebara anya."
+        "todo": "Tụnyere ya na oge gara aga. Mbelata nnyocha na-apụtakarị na ncheta ma ọ bụ izu mbụ chọrọ nlebara anya."
       },
       "funnel": {
         "what": "Nzọụkwụ ọ bụla site na peeji mbata ruo ndebanye aha ruo imezu nhazi mbụ, na ọnụ ọgụgụ ndị na-ahapụ n'ozọụkwụ ọ bụla.",
@@ -955,7 +955,7 @@
         "todo": "Chọọ site n'aha ma ọ bụ email. Ihichapụ na-ewepụ data ha niile enweghịkwa ike ịgbanwe ya."
       },
       "flags": {
-        "what": "Ngosi nchekwa ntinye aka ma ọ bụ Thera welitere (dịka okwu mberede ma ọ bụ mmụọ na-ada ngwa ngwa).",
+        "what": "Ngosi nchekwa nnyocha ma ọ bụ Thera welitere (dịka okwu mberede ma ọ bụ mmụọ na-ada ngwa ngwa).",
         "why": "Ndị a bụ ihe kachasị dị mkpa ozugbo na platform.",
         "todo": "Nyochaa ọkọlọtọ edozibeghị ọ bụla kwa ụbọchị. Dozie ya naanị mgbe egosiworo onye ahụ akụrụngwa mberede ma ọ bụ onye nduzi ha maara ya."
       },
