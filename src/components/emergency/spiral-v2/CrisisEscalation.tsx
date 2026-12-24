@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Phone, ExternalLink, Heart } from 'lucide-react';
@@ -15,6 +16,7 @@ interface CrisisEscalationProps {
 }
 
 export function CrisisEscalation({ onContinue }: CrisisEscalationProps) {
+  const say = useSay();
   const { t } = useTranslation('emergency');
   const { profile } = useAuth();
   const { country: chosenCountry } = useCrisisCountry();
@@ -70,8 +72,8 @@ export function CrisisEscalation({ onContinue }: CrisisEscalationProps) {
           >
             <Phone className="h-5 w-5 text-primary shrink-0" />
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-foreground">{resource.title}</p>
-              {resource.description && <p className="text-xs text-muted-foreground">{resource.description}</p>}
+              <p className="text-sm font-medium text-foreground">{say(resource.title)}</p>
+              {resource.description && <p className="text-xs text-muted-foreground">{say(resource.description)}</p>}
             </div>
             <span className="text-sm font-medium text-primary shrink-0">{resource.phone}</span>
           </motion.a>

@@ -279,7 +279,7 @@ export function InsightTabs({
       </p>
       {cards.filter((card) => rowsByTab[card.key].length > 0).map((card) => (
         <div key={card.key} className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6" aria-labelledby={`life-${card.key}`}>
-          <h3 id={`life-${card.key}`} className="font-display text-xl text-foreground">{card.title}</h3>
+          <h3 id={`life-${card.key}`} className="font-display text-xl text-foreground">{say(card.title)}</h3>
           <p className="mt-1 text-sm leading-6 text-muted-foreground">{subtitleByTab[card.key]}</p>
           <div className="mt-3">
             <RowList rows={rowsByTab[card.key]} empty={emptyByTab[card.key]} onDismiss={setDismissTarget} />

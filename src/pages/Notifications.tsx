@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -73,6 +74,7 @@ function bucketFor(d: Date): 'today' | 'week' | 'earlier' {
 }
 
 export default function Notifications() {
+  const say = useSay();
   const { t } = useTranslation('common');
   usePageMeta({
     title: t('notificationsPage.pageTitle'),
@@ -249,7 +251,7 @@ export default function Notifications() {
                                   {t(`notificationsPage.actions.${action}`)}
                                 </span>
                               )}
-                              <span className="text-xs text-muted-foreground">{shortTime(n.created_at)}</span>
+                              <span className="text-xs text-muted-foreground">{shortTime(n.created_at, say)}</span>
                             </span>
                           </span>
                           {unread && <span className="absolute right-4 top-5 h-2 w-2 rounded-full bg-forest" aria-hidden="true" />}

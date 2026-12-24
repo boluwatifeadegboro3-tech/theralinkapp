@@ -139,8 +139,8 @@ export default function ColdReset() {
                 <li key={o.id} className="flex gap-3 rounded-2xl bg-card border border-border px-4 py-3.5">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">{i + 1}</span>
                   <div>
-                    <p className="font-medium text-foreground">{o.label}</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">{o.detail} · {o.seconds}s</p>
+                    <p className="font-medium text-foreground">{say(o.label)}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">{say(o.detail)} · {o.seconds}s</p>
                   </div>
                 </li>
               ))}
@@ -152,13 +152,13 @@ export default function ColdReset() {
         {selected && !done && (
           <div className="w-full text-center space-y-5">
             <p className="text-xs uppercase tracking-wider text-muted-foreground">{say('Step {{stepIdx}} of {{number}}', { stepIdx: stepIdx! + 1, number: OPTIONS.length })}</p>
-            <p className="font-display text-xl text-foreground">{selected.label}</p>
+            <p className="font-display text-xl text-foreground">{say(selected.label)}</p>
             {selected.id === 'exhale' ? (
               <BreathCircle elapsed={selected.seconds - remaining} />
             ) : (
               <div className="text-7xl font-display tabular-nums text-primary">{remaining}</div>
             )}
-            <p className="text-sm text-muted-foreground">{selected.detail}</p>
+            <p className="text-sm text-muted-foreground">{say(selected.detail)}</p>
             <button
               type="button"
               onClick={() => {

@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { BrandLoader } from '@/components/BrandLoader';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -28,6 +29,7 @@ interface TherapistInsightsViewProps {
  * flags). Nothing private and no AI insights drawn from private writing.
  */
 export function TherapistInsightsView({ activeClients }: TherapistInsightsViewProps) {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const [loading, setLoading] = useState(true);
@@ -61,7 +63,7 @@ export function TherapistInsightsView({ activeClients }: TherapistInsightsViewPr
   }, [load]);
 
   const perClient = useMemo(() => activeClients
-    .map((client) => ({ client, signals: buildClientSignals(client.client_user_id, data.checkIns, data.assignments, data.flags) }))
+    .map((client) => ({ client, signals: buildClientSignals(client.client_user_id, data.checkIns, data.assignments, data.flags, undefined, say) }))
     .filter((g) => g.signals.length > 0),
   [activeClients, data]);
 

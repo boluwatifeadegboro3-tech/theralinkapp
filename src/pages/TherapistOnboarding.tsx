@@ -471,7 +471,7 @@ export default function TherapistOnboarding() {
 
   const requiredItems = missingTherapistItems({ ...answers, govIdPath, photoUrl }, guest, CHALLENGE_OTHER);
   const canNext = MILESTONE_OPTIONAL[step - 1] || !requiredItems.some(item => item.step === step);
-  const missingNow = requiredItems.filter(item => item.step === step).map(item => item.label);
+  const missingNow = requiredItems.filter(item => item.step === step).map(item => say(item.label));
 
   // Coerce potentially non-string hydrated values before calling string methods,
   // so a stray null/number from `profiles` can't crash Submit or autosave.
@@ -1376,13 +1376,13 @@ export default function TherapistOnboarding() {
                                 <button
                                   type="button"
                                   onClick={() => setStep(row.step)}
-                                  aria-label={`${row.title}: ${missing.length ? say('needed: {{list}}', { list: missing.map((m) => m.label).join(', ') }) : 'edit'}`}
+                                  aria-label={`${row.title}: ${missing.length ? say('needed: {{list}}', { list: missing.map((m) => say(m.label)).join(', ') }) : 'edit'}`}
                                   className="flex w-full items-center gap-3 px-4 py-3.5 text-left hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
                                 >
                                   <span className="min-w-0 flex-1">
                                     <span className="block text-[15px] font-semibold text-foreground">{row.title}</span>
                                     {missing.length > 0 ? (
-                                      <span className="block text-[13px] text-destructive">{say('Needed: {{list}}', { list: missing.map((m) => m.label.replace(/\s*\(.*\)$/, '')).join(', ') })}</span>
+                                      <span className="block text-[13px] text-destructive">{say('Needed: {{list}}', { list: missing.map((m) => say(m.label).replace(/\s*[(（].*[)）]$/, '')).join(', ') })}</span>
                                     ) : (
                                       <span className="block truncate text-[13px] text-muted-foreground">{row.summary || (row.optional ? say('Optional') : '')}</span>
                                     )}

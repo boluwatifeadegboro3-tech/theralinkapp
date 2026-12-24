@@ -76,13 +76,13 @@ export function BillingDetailsCard({ therapistId, onSaved }: { therapistId: stri
         </p>
         {loadFailed ? <LoadFailed onRetry={retry} className="mt-3" /> : <>
         <dl className="mt-3 space-y-2 text-sm">
-          {FIELDS.map(field => <div key={field.key} className="grid gap-1 sm:grid-cols-2"><dt className="text-muted-foreground">{field.label}</dt><dd className="whitespace-pre-wrap break-words">{form[field.key] || say('Not provided')}</dd></div>)}
+          {FIELDS.map(field => <div key={field.key} className="grid gap-1 sm:grid-cols-2"><dt className="text-muted-foreground">{say(field.label)}</dt><dd className="whitespace-pre-wrap break-words">{form[field.key] || say('Not provided')}</dd></div>)}
         </dl>
         {open && (
           <div className="mt-3 space-y-3">
             {FIELDS.map((f) => (
               <div key={f.key} className="space-y-1">
-                <Label htmlFor={`bill-${f.key}`} className="text-xs">{f.label}</Label>
+                <Label htmlFor={`bill-${f.key}`} className="text-xs">{say(f.label)}</Label>
                 <Input
                   id={`bill-${f.key}`}
                   value={form[f.key] ?? ''}

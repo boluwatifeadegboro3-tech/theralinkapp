@@ -20,12 +20,12 @@ export function WaysToUse() {
             {to.startsWith('#') ? (
               <a href={to} className="flex h-full items-start gap-3 rounded-2xl border border-card-border/70 bg-card p-3.5 transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <Icon className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                <span><span className="block text-sm font-medium text-foreground">{label}</span><span className="block text-xs text-muted-foreground leading-snug">{hint}</span></span>
+                <span><span className="block text-sm font-medium text-foreground">{say(label)}</span><span className="block text-xs text-muted-foreground leading-snug">{say(hint)}</span></span>
               </a>
             ) : (
               <Link to={to} className="flex h-full items-start gap-3 rounded-2xl border border-card-border/70 bg-card p-3.5 transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <Icon className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                <span><span className="block text-sm font-medium text-foreground">{label}</span><span className="block text-xs text-muted-foreground leading-snug">{hint}</span></span>
+                <span><span className="block text-sm font-medium text-foreground">{say(label)}</span><span className="block text-xs text-muted-foreground leading-snug">{say(hint)}</span></span>
               </Link>
             )}
           </li>

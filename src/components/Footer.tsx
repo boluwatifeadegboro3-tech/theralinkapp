@@ -19,7 +19,7 @@ export function Footer() {
           {/* Brand */}
           <div>
             <div className="font-display font-normal leading-none mb-3 text-[32px] text-foreground">
-              Thera<span className="text-primary">{say('link')}</span>
+              Thera<span className="text-primary">link</span>
             </div>
             <p className="font-sans text-sm text-muted-foreground">
               {t('footer.brandTagline', 'Small steps for steadier days')}

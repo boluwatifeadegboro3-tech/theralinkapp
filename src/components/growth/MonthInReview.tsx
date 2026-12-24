@@ -306,9 +306,9 @@ function MonthCard({ stats, delta, t, showTags, showCta, rounded = 'all' }: Mont
     >
       <div className="flex items-center justify-between">
         <span className="font-display text-[17px] tracking-wide">
-          Thera<span style={{ color: '#a9cbb9' }}>{say('link')}</span>
+          Thera<span style={{ color: '#a9cbb9' }}>link</span>
         </span>
-        <span className="text-[10.5px]" style={{ color: '#a7bcae' }}>{stats.label}</span>
+        <span className="text-[10.5px]" style={{ color: '#a7bcae' }}>{say(stats.label)}</span>
       </div>
 
       <h3 className="font-display mt-4 max-w-[23em] text-[22px] leading-snug">{stats.direction}</h3>
@@ -451,7 +451,7 @@ function MonthDetails({ stats: s }: { stats: MonthStats }) {
               const better = diff !== null && diff !== 0 && (diff > 0) === a.higherIsBetter;
               return (
                 <div key={a.key} className="rounded-xl bg-muted/50 p-3">
-                  <p className="text-xs text-muted-foreground">{a.label}</p>
+                  <p className="text-xs text-muted-foreground">{say(a.label)}</p>
                   <p className="mt-1 text-xl font-semibold text-foreground">{a.value}<span className="text-xs font-normal text-muted-foreground"> /10</span></p>
                   <div className="mt-2 h-1 rounded-full bg-background">
                     <div className="h-1 rounded-full bg-primary" style={{ width: `${(a.value ?? 0) * 10}%` }} />

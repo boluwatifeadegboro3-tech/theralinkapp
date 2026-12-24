@@ -334,7 +334,7 @@ export function TherapistDiscoveryPanel({
                     onClick={() => toggle(focusAreas, setFocusAreas, f)}
                     className={chipBase}
                     style={on ? chipOn : chipOff}
-                  >{f}</button>
+                  >{say(f)}</button>
                 );
               })}
             </div>

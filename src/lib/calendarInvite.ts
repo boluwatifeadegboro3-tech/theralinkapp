@@ -1,3 +1,4 @@
+import { inEnglish, type Say } from '@/i18n/plain';
 /**
  * Calendar files for booked sessions. The event title stays neutral
  * ("Theralink session") so a shared or synced calendar never says "therapy",
@@ -9,10 +10,15 @@ export interface CalendarSession {
   durationMinutes?: number | null;
   /** Page in Theralink where the person joins this session. */
   joinPageUrl: string;
+  /** Puts the event's own words in the person's language. */
+  say?: Say;
 }
 
 export const DEFAULT_SESSION_MINUTES = 50;
 export const CALENDAR_EVENT_TITLE = 'Theralink session';
+
+const eventTitle = (session: CalendarSession) => (session.say ?? inEnglish)(CALENDAR_EVENT_TITLE);
+const joinLine = (session: CalendarSession) => (session.say ?? inEnglish)('Join from Theralink: {{link}}', { link: session.joinPageUrl });
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -42,13 +48,13 @@ export function buildSessionIcs(session: CalendarSession, now: Date = new Date()
     `DTSTAMP:${toIcsUtc(now)}`,
     `DTSTART:${toIcsUtc(session.start)}`,
     `DTEND:${toIcsUtc(sessionEnd(session))}`,
-    `SUMMARY:${escapeText(CALENDAR_EVENT_TITLE)}`,
-    `DESCRIPTION:${escapeText(`Join from Theralink: ${session.joinPageUrl}`)}`,
+    `SUMMARY:${escapeText(eventTitle(session))}`,
+    `DESCRIPTION:${escapeText(joinLine(session))}`,
     `URL:${session.joinPageUrl}`,
     // A reminder 30 minutes before, matching Theralink's own session reminder.
     'BEGIN:VALARM',
     'ACTION:DISPLAY',
-    `DESCRIPTION:${escapeText(CALENDAR_EVENT_TITLE)}`,
+    `DESCRIPTION:${escapeText(eventTitle(session))}`,
     'TRIGGER:-PT30M',
     'END:VALARM',
     'END:VEVENT',
@@ -63,7 +69,7 @@ export function googleCalendarUrl(session: CalendarSession): string {
     action: 'TEMPLATE',
     text: CALENDAR_EVENT_TITLE,
     dates: `${toIcsUtc(session.start)}/${toIcsUtc(sessionEnd(session))}`,
-    details: `Join from Theralink: ${session.joinPageUrl}`,
+    details: joinLine(session),
   });
   return `https://calendar.google.com/calendar/render?${params}`;
 }

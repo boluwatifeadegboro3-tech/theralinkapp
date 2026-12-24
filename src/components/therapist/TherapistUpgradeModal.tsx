@@ -125,7 +125,7 @@ export function TherapistUpgradeModal({
                   {THERAPIST_TIERS.free.features.map((feature) => (
                     <li key={feature} className="flex items-center gap-2 text-sm">
                       <Check className="h-4 w-4 text-muted-foreground" />
-                      {feature}
+                      {say(feature)}
                     </li>
                   ))}
                 </ul>
@@ -155,7 +155,7 @@ export function TherapistUpgradeModal({
                     {THERAPIST_TIERS.starter.features.map((feature) => (
                       <li key={feature} className="flex items-center gap-2 text-sm">
                         <Check className="h-4 w-4 text-primary" />
-                        {feature}
+                        {say(feature)}
                       </li>
                     ))}
                   </ul>
@@ -202,7 +202,7 @@ export function TherapistUpgradeModal({
                     {THERAPIST_TIERS.pro.features.map((feature) => (
                       <li key={feature} className="flex items-center gap-2 text-sm">
                         <Check className="h-4 w-4 text-primary" />
-                        {feature}
+                        {say(feature)}
                       </li>
                     ))}
                   </ul>

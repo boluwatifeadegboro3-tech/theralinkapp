@@ -31,8 +31,8 @@ export function WorkspaceEmptyState({ onNavigate }: { onNavigate?: (view: Therap
           <li key={title} className="flex items-start gap-3 py-4">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><Icon className="h-4 w-4" aria-hidden="true" /></span>
             <span className="min-w-0">
-              <span className="block text-sm font-medium text-foreground">{title}</span>
-              <span className="block text-xs leading-5 text-muted-foreground">{text}</span>
+              <span className="block text-sm font-medium text-foreground">{say(title)}</span>
+              <span className="block text-xs leading-5 text-muted-foreground">{say(text)}</span>
             </span>
           </li>
         ))}

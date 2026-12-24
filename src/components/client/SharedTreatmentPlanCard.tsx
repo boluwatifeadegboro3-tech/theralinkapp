@@ -33,7 +33,7 @@ export function SharedTreatmentPlanCard({ therapistUserId, clientUserId }: { the
       <dl className="mt-4 space-y-3">
         {ROWS.filter((r) => String(plan[r.key] ?? '').trim()).map((r) => (
           <div key={r.key}>
-            <dt className="text-xs font-medium text-muted-foreground">{r.label}</dt>
+            <dt className="text-xs font-medium text-muted-foreground">{say(r.label)}</dt>
             <dd className="mt-0.5 whitespace-pre-line text-sm text-foreground">{plan[r.key]}</dd>
           </div>
         ))}

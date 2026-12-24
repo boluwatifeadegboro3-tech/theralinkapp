@@ -18,7 +18,7 @@ export function TracksHeader({ showDashboardLink = true }: TracksHeaderProps) {
         <Link to="/dashboard" className="flex items-center gap-2">
           <TheralinkLogo size="lg" />
           <span className="font-display font-light text-xl tracking-tight text-foreground">
-            Thera<span className="text-primary">{say('link')}</span>
+            Thera<span className="text-primary">link</span>
           </span>
         </Link>
         {showDashboardLink && <SmartBackButton label={t('nav.back')} />}

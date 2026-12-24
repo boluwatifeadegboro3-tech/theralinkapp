@@ -144,7 +144,7 @@ function SavedExercisesSection({
 function ToolCard({ tool, onClick, photo }: { tool: ToolDef; onClick: () => void; photo: string }) {
   const say = useSay();
   const { i18n } = useTranslation('tools');
-  const whenToUse = (i18n.language ?? 'en').startsWith('en') ? toolWhenToUse(tool.id) : null;
+  const whenToUse = say(toolWhenToUse(tool.id) ?? '');
   return (
     <button
       onClick={onClick}

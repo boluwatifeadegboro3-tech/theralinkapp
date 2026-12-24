@@ -134,8 +134,8 @@ export function MilestoneModal({
             </div>
 
             {/* Text content */}
-            <h2 className="relative text-xl font-bold text-foreground mb-2">{config.title}</h2>
-            <p className="relative text-muted-foreground mb-2">{config.subtitle}</p>
+            <h2 className="relative text-xl font-bold text-foreground mb-2">{say(config.title)}</h2>
+            <p className="relative text-muted-foreground mb-2">{say(config.subtitle)}</p>
             <p className="relative text-sm text-muted-foreground mb-6">
               <span className="font-medium text-foreground">{read(trackName)}</span>
               <br />

@@ -211,7 +211,7 @@ export function ImportClientsDialog({ open, onOpenChange, onImported, clientsRem
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {FIELDS.map((f) => (
                 <div key={f.key} className="space-y-1">
-                  <Label htmlFor={`map-${f.key}`}>{f.label}{f.required ? ' *' : ''}</Label>
+                  <Label htmlFor={`map-${f.key}`}>{say(f.label)}{f.required ? ' *' : ''}</Label>
                   <select id={`map-${f.key}`} value={map[f.key]} disabled={saving} onChange={(e) => setMap({ ...map, [f.key]: Number(e.target.value) })}
                     className="w-full rounded-md border border-input bg-background px-2 py-1.5 text-sm">
                     <option value={-1}>{say('Not used')}</option>
@@ -237,7 +237,7 @@ export function ImportClientsDialog({ open, onOpenChange, onImported, clientsRem
                       <td className="p-2 text-muted-foreground">{r.line}</td>
                       <td className="p-2 break-words max-w-48">{r.name || '—'}</td>
                       <td className="p-2 break-all">{r.email || '—'}</td>
-                      <td className={`p-2 ${r.error ? 'text-destructive' : 'text-primary'}`}>{r.error ?? say('Ready')}</td>
+                      <td className={`p-2 ${r.error ? 'text-destructive' : 'text-primary'}`}>{say(r.error ?? 'Ready')}</td>
                     </tr>
                   ))}
                 </tbody>

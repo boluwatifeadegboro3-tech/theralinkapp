@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { useEffect, useRef, useState } from 'react';
@@ -21,6 +22,7 @@ import NIGHT from '@/assets/moments/tearful.webp';
 import { noticeWriting } from '@/lib/crisisWatch';
 
 export default function EveningRitual() {
+  const say = useSay();
   usePageMeta(PAGE_META.eveningRitual);
   const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
@@ -30,11 +32,11 @@ export default function EveningRitual() {
   const [params] = useSearchParams();
   const STEPS = eveningClosureSteps(focuses.data?.life_experiences, focuses.data?.custom_focus_areas, params.get('pause')).map(item => ({
     ...item,
-    eyebrow: t(`eveningClosure.${item.id}.eyebrow`, item.eyebrow),
-    title: t(`eveningClosure.${item.id}.title`, item.title),
-    helper: t(`eveningClosure.${item.id}.helper`, item.helper),
-    placeholder: t(`eveningClosure.${item.id}.placeholder`, item.placeholder),
-    label: t(`eveningClosure.${item.id}.label`, item.label),
+    eyebrow: t(`eveningClosure.${item.id}.eyebrow`, say(item.eyebrow)),
+    title: t(`eveningClosure.${item.id}.title`, say(item.title)),
+    helper: t(`eveningClosure.${item.id}.helper`, say(item.helper)),
+    placeholder: t(`eveningClosure.${item.id}.placeholder`, say(item.placeholder)),
+    label: t(`eveningClosure.${item.id}.label`, say(item.label)),
   }));
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<string[]>(() => STEPS.map(() => ''));

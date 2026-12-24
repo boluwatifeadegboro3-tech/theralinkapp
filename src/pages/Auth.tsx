@@ -585,7 +585,7 @@ export default function Auth() {
           <div className="w-full max-w-md">
             <Link to="/" className="flex items-center justify-center gap-2 mb-8">
               <TheralinkLogo size="lg" />
-              <span className="font-display font-light text-2xl tracking-tight text-foreground">Thera<span className="text-primary">{say('link')}</span></span>
+              <span className="font-display font-light text-2xl tracking-tight text-foreground">Thera<span className="text-primary">link</span></span>
             </Link>
             <Card className="border-border shadow-medium animate-scale-in">
               <CardHeader className="text-center">
@@ -615,7 +615,7 @@ export default function Auth() {
           <div className="w-full max-w-md">
             <Link to="/" className="flex items-center justify-center gap-2 mb-8">
               <TheralinkLogo size="lg" />
-              <span className="font-display font-light text-2xl tracking-tight text-foreground">Thera<span className="text-primary">{say('link')}</span></span>
+              <span className="font-display font-light text-2xl tracking-tight text-foreground">Thera<span className="text-primary">link</span></span>
             </Link>
             <Card className="border-border shadow-medium animate-scale-in">
               <CardHeader className="text-center">

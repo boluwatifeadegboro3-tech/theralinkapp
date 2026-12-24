@@ -120,13 +120,13 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
                 <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{t('clientRequestPreviewDialog.lookingForSupport')}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {goals.map((g) => (
-                    <span key={g} className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary">{isKnownExperienceId(g) ? focusAreaLabel(t, g) : humanizeValue(g)}</span>
+                    <span key={g} className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary">{isKnownExperienceId(g) ? focusAreaLabel(t, g) : humanizeValue(g, say)}</span>
                   ))}
                 </div>
               </div>
             )}
-            <Field label={t('clientRequestPreviewDialog.typicalAvailabilityLabel')} value={humanizeValue(data.typical_availability)} />
-            <Field label={t('clientRequestPreviewDialog.supportPreferenceLabel')} value={humanizeValue(data.support_preference)} />
+            <Field label={t('clientRequestPreviewDialog.typicalAvailabilityLabel')} value={humanizeValue(data.typical_availability, say)} />
+            <Field label={t('clientRequestPreviewDialog.supportPreferenceLabel')} value={humanizeValue(data.support_preference, say)} />
             {data.message && (
               <div className="space-y-0.5">
                 <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{t('clientRequestPreviewDialog.theirNote')}</p>

@@ -116,8 +116,8 @@ export default function ClinicalEvidence() {
             {APPROACHES.map((a) => (
               <Card key={a.title}>
                 <CardContent className="p-5 space-y-2">
-                  <h3 className="text-base font-medium text-foreground">{a.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{a.body}</p>
+                  <h3 className="text-base font-medium text-foreground">{say(a.title)}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{say(a.body)}</p>
                 </CardContent>
               </Card>
             ))}
@@ -130,7 +130,7 @@ export default function ClinicalEvidence() {
             {ASSESSMENTS.map((a) => (
               <Card key={a.title}>
                 <CardContent className="p-5 space-y-2">
-                  <h3 className="text-base font-medium text-foreground">{a.title}</h3>
+                  <h3 className="text-base font-medium text-foreground">{say(a.title)}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     <span className="text-foreground">{say('Measures:')}</span> {a.measures}
                   </p>
@@ -158,7 +158,7 @@ export default function ClinicalEvidence() {
                     rel="noopener noreferrer"
                     className="hover:text-primary hover:underline"
                   >
-                    {r.text}
+                    {say(r.text)}
                   </a>
                 ) : (
                   r.text

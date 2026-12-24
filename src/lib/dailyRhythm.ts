@@ -1,3 +1,4 @@
+import { inEnglish, type Say } from '@/i18n/plain';
 import { activityName } from '@/lib/activityName';
 /**
  * Daily rhythm: how many of the last 7 days had a finished step, and whether
@@ -42,14 +43,14 @@ export type MirrorInsight = { id: string; text: string; basis: string };
 type CheckIn = { created_at: string; stress_int?: number | null; mood_int?: number | null };
 type Completion = { action_title: string | null; found_helpful: boolean | null; action_source?: string | null };
 
-const WEEKDAYS = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 /**
  * Personal patterns shown back to the person. Each needs repeated evidence:
  * a weekday needs 3+ stress ratings and the whole set 8+; a practice needs
  * 2+ "helped" answers. Below that, nothing is said.
  */
-export function mirrorInsights(checkIns: CheckIn[], completions: Completion[]): MirrorInsight[] {
+export function mirrorInsights(checkIns: CheckIn[], completions: Completion[], say: Say = inEnglish): MirrorInsight[] {
   const out: MirrorInsight[] = [];
   const rated = checkIns.filter((c) => typeof c.stress_int === 'number');
   if (rated.length >= 8) {
@@ -66,7 +67,7 @@ export function mirrorInsights(checkIns: CheckIn[], completions: Completion[]): 
       if (!best || avg > best.avg) best = { wd, avg, n: vals.length };
     }
     if (best && best.avg - overall >= 1) {
-      out.push({ id: 'stress-day', text: `Your stress ratings tend to be higher on ${WEEKDAYS[best.wd]}.`, basis: `From ${best.n} check-ins on that day` });
+      out.push({ id: 'stress-day', text: say('Your stress ratings tend to be higher on this day: {{day}}', { day: say(WEEKDAYS[best.wd]) }), basis: say('Check-ins on that day in the last 60 days: {{number}}', { number: best.n }) });
     }
   }
   const helped = new Map<string, number>();
@@ -77,6 +78,6 @@ export function mirrorInsights(checkIns: CheckIn[], completions: Completion[]): 
     }
   }
   const top = [...helped.entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1])[0];
-  if (top) out.push({ id: 'helps', text: `${top[0]} helped you.`, basis: `You said it helped ${top[1]} times` });
+  if (top) out.push({ id: 'helps', text: say('This helped you: {{activity}}', { activity: say(top[0]) }), basis: say('Times you said it helped in the last 60 days: {{number}}', { number: top[1] }) });
   return out;
 }

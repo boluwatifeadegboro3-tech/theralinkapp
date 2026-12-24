@@ -165,7 +165,7 @@ export function SleepSounds() {
             </button>
             <div className="min-w-0 flex-1">
               <p className="text-[13px] text-muted-foreground">{playing ? say('Now playing') : say('Paused')}</p>
-              <p className="truncate text-[15px] font-semibold text-foreground">{current.label}</p>
+              <p className="truncate text-[15px] font-semibold text-foreground">{say(current.label)}</p>
             </div>
           </div>
           <Slider aria-label={say('Volume')} value={[volume]} max={1} step={0.05} onValueChange={([v]) => setVolume(v)} />
@@ -183,7 +183,7 @@ export function SleepSounds() {
 
       {SOUND_GROUPS.map((g) => (
         <section key={g.title} aria-labelledby={`sounds-${g.ids[0]}`}>
-          <h3 id={`sounds-${g.ids[0]}`} className="font-display text-[22px] leading-tight text-foreground">{g.title}</h3>
+          <h3 id={`sounds-${g.ids[0]}`} className="font-display text-[22px] leading-tight text-foreground">{say(g.title)}</h3>
           <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
             {g.ids.map((id) => SLEEP_TRACKS.find((t) => t.id === id)).filter((t): t is Track => Boolean(t)).map(tile)}
           </div>

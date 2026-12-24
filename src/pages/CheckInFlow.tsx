@@ -996,7 +996,7 @@ export default function CheckInFlow() {
                     {t('checkInFlow.closing.addMoreDetail', 'Add more detail (sleep, stress and more)')}
                   </button>
                   {sharesCheckIns && (
-                    <p className="mt-5 text-[13px]" style={{ color: INK_SOFT }}>{SESSION_LINE}</p>
+                    <p className="mt-5 text-[13px]" style={{ color: INK_SOFT }}>{say(SESSION_LINE)}</p>
                   )}
                 </div>
               )}

@@ -135,7 +135,7 @@ export function TrackCompletionScreen({
                 name = (data as { nickname?: string } | null)?.nickname ?? '';
               }
               const { downloadCourseCertificate } = await import('@/lib/courseCertificate');
-              downloadCourseCertificate({ name, course: completedTrack.name, completedOn: new Date() });
+              downloadCourseCertificate({ name, course: completedTrack.name, completedOn: new Date(), say });
             }}>
               <Award className="h-4 w-4" aria-hidden="true" /> {say('Download your certificate')}
             </Button>

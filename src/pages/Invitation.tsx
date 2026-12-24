@@ -563,10 +563,10 @@ function ErrorState({
 function WhatTheralinkGives({ therapistName }: { therapistName: string }) {
   const say = useSay();
   const items = [
-    { icon: MessageCircle, title: say('Message {{therapistName}}', { therapistName }), body: 'Ask questions and share how things are going between sessions.' },
-    { icon: ListChecks, title: 'Practices that fit real life', body: say('Short steps {{therapistName}} sends you, plus your own for each day.', { therapistName }) },
-    { icon: LifeBuoy, title: 'Help in hard moments', body: 'Guided steps when things feel like too much.' },
-    { icon: Lock, title: 'You choose what is shared', body: 'Your entries are private unless you choose to share them.' },
+    { icon: MessageCircle, title: say('Message {{therapistName}}', { therapistName }), body: say('Ask questions and share how things are going between sessions.') },
+    { icon: ListChecks, title: say('Practices that fit real life'), body: say('Short steps {{therapistName}} sends you, plus your own for each day.', { therapistName }) },
+    { icon: LifeBuoy, title: say('Help in hard moments'), body: say('Guided steps when things feel like too much.') },
+    { icon: Lock, title: say('You choose what is shared'), body: say('Your entries are private unless you choose to share them.') },
   ];
   return (
     <div className="space-y-3">

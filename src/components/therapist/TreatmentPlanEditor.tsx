@@ -110,8 +110,8 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
           {/* Goals are tracked in the list below; the old free-text goals box only shows if it already holds text. */}
           {FIELDS.filter((f) => f.key !== 'goals' || plan.goals.trim()).map((f) => (
             <div key={f.key} className="space-y-2">
-              <Label htmlFor={`tp-${f.key}`}>{f.label}</Label>
-              <Textarea id={`tp-${f.key}`} rows={3} maxLength={4000} value={plan[f.key]} placeholder={f.placeholder}
+              <Label htmlFor={`tp-${f.key}`}>{say(f.label)}</Label>
+              <Textarea id={`tp-${f.key}`} rows={3} maxLength={4000} value={plan[f.key]} placeholder={say(f.placeholder)}
                 onChange={(e) => setPlan({ ...plan, [f.key]: e.target.value })} className="text-sm resize-none" />
             </div>
           ))}

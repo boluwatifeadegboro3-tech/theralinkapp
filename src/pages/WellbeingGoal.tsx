@@ -253,8 +253,8 @@ export default function WellbeingGoal() {
                           <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: FOREST }}>
                             {say('{{when}} · {{minutes}} min', { when: s.when, minutes: s.minutes })}
                           </p>
-                          <p className="text-[14px] font-semibold" style={{ color: INK }}>{s.title}</p>
-                          <p className="text-[12.5px]" style={{ color: INK_SOFT }}>{s.why}</p>
+                          <p className="text-[14px] font-semibold" style={{ color: INK }}>{say(s.title)}</p>
+                          <p className="text-[12.5px]" style={{ color: INK_SOFT }}>{say(s.why)}</p>
                         </div>
                         <Link
                           to={s.to}
@@ -348,8 +348,8 @@ export default function WellbeingGoal() {
                           </div>
                           <div className={`min-w-0 ${isLast ? 'pb-0.5' : 'pb-4'}`}>
                             <p className="text-[11px] font-semibold" style={{ color: isCurrent ? FOREST : MUTED }}>{t('focusGoal.active.dayLabel', { day: m.day })}</p>
-                            <p className="text-[13.5px] font-semibold" style={{ color: INK }}>{m.title}</p>
-                            <p className="text-[12.5px]" style={{ color: INK_SOFT }}>{m.body}</p>
+                            <p className="text-[13.5px] font-semibold" style={{ color: INK }}>{say(m.title)}</p>
+                            <p className="text-[12.5px]" style={{ color: INK_SOFT }}>{say(m.body)}</p>
                           </div>
                         </div>
                       );

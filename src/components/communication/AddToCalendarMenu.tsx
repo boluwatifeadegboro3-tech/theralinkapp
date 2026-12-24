@@ -21,9 +21,9 @@ export function AddToCalendarMenu({ session }: { session: CalendarSession }) {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem asChild>
-          <a href={googleCalendarUrl(session)} target="_blank" rel="noopener noreferrer">{say('Google Calendar')}</a>
+          <a href={googleCalendarUrl({ ...session, say })} target="_blank" rel="noopener noreferrer">{say('Google Calendar')}</a>
         </DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => downloadSessionIcs(session)}>{say('Apple, Outlook or other')}</DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => downloadSessionIcs({ ...session, say })}>{say('Apple, Outlook or other')}</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

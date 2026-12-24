@@ -223,7 +223,7 @@ export function ChangeReadinessWorksheet() {
                   </span>
                 </div>
                 <Badge variant="outline" className={`text-xs ${STAGES[entry.stage]?.color}`}>
-                  {STAGES[entry.stage]?.label}
+                  {say(STAGES[entry.stage]?.label)}
                 </Badge>
               </div>
             ))}
@@ -257,10 +257,10 @@ export function ChangeReadinessWorksheet() {
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-medium text-sm">{STAGES[s].label}</span>
+                  <span className="font-medium text-sm">{say(STAGES[s].label)}</span>
                   {stage === s && <ChevronRight className="h-4 w-4 text-primary" />}
                 </div>
-                <p className="text-xs text-muted-foreground mt-0.5">{STAGES[s].description}</p>
+                <p className="text-xs text-muted-foreground mt-0.5">{say(STAGES[s].description)}</p>
               </button>
             ))}
           </div>

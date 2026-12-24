@@ -191,8 +191,8 @@ export default function MentalHealthApp() {
             {STEPS.map((step, i) => (
               <li key={step.title} className="rounded-xl border border-border bg-card p-5">
                 <span className="text-sm font-medium text-primary">{say('Step')} {i + 1}</span>
-                <h3 className="mt-1 text-base font-medium text-foreground">{step.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+                <h3 className="mt-1 text-base font-medium text-foreground">{say(step.title)}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{say(step.body)}</p>
               </li>
             ))}
           </ol>

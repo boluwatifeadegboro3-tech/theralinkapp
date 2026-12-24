@@ -197,8 +197,8 @@ export function WorryTree() {
                 {worryTreeIdeas(session.worry).map((idea) => (
                   <Button key={idea} type="button" variant="outline" size="sm"
                     className="w-full h-auto py-2 justify-start text-left whitespace-normal"
-                    onClick={() => setSession({ ...session, actionPlan: idea })}>
-                    {idea}
+                    onClick={() => setSession({ ...session, actionPlan: say(idea) })}>
+                    {say(idea)}
                   </Button>
                 ))}
               </div>

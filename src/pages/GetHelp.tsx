@@ -88,7 +88,7 @@ export default function GetHelp() {
       <span className="flex min-w-0 flex-col">
         <span className="font-display text-2xl leading-none text-rust">{item.number}</span>
         <span className="text-xs font-medium text-foreground">{item.region}</span>
-        <span className="text-xs text-muted-foreground">{item.description}</span>
+        <span className="text-xs text-muted-foreground">{say(item.description ?? '')}</span>
       </span>
     </a>
   );
@@ -186,7 +186,7 @@ export default function GetHelp() {
                     <CardContent className="p-4">
                       <h3 className="font-semibold text-foreground">{resource.title}</h3>
                       {resource.description && (
-                        <p className="text-sm text-muted-foreground mt-1">{resource.description}</p>
+                        <p className="text-sm text-muted-foreground mt-1">{say(resource.description)}</p>
                       )}
                       <div className="flex flex-wrap gap-2 mt-3">
                         {resource.phone && (
@@ -301,7 +301,7 @@ export default function GetHelp() {
                   <CardContent className="p-4">
                     <h3 className="font-semibold text-foreground">{resource.title}</h3>
                     {resource.description && (
-                      <p className="text-sm text-muted-foreground mt-1">{resource.description}</p>
+                      <p className="text-sm text-muted-foreground mt-1">{say(resource.description)}</p>
                     )}
                       {resource.url && (
                         <Button variant="soft" size="sm" className="mt-3" asChild>

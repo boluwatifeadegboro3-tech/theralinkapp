@@ -1,3 +1,4 @@
+import { inEnglish, type Say } from '@/i18n/plain';
 import { getRecommendedActions } from '@/lib/momentRecommendations';
 import { dateLanguage } from '@/lib/dateFormat';
 
@@ -63,7 +64,7 @@ function safeLocalRoute(route: string | null): route is string {
  * Deterministic suggestions backed by a visible, dated reason. No score,
  * diagnosis, causal claim, or recommendation is invented when data is absent.
  */
-export function buildPersonalRecommendations(input: RecommendationInput): PersonalRecommendation[] {
+export function buildPersonalRecommendations(input: RecommendationInput, say: Say = inEnglish): PersonalRecommendation[] {
   const recommendations: PersonalRecommendation[] = [];
   const usedRoutes = new Set<string>();
   const add = (recommendation: PersonalRecommendation) => {
@@ -78,8 +79,8 @@ export function buildPersonalRecommendations(input: RecommendationInput): Person
   if (helpful?.action_title && helpful.route) {
     add({
       id: `helpful-${helpful.completed_at}-${helpful.route}`,
-      title: helpful.action_title,
-      reason: `You marked this helpful on ${new Date(helpful.completed_at).toLocaleDateString(dateLanguage())}.`,
+      title: say(helpful.action_title),
+      reason: say('You marked this helpful on {{date}}.', { date: new Date(helpful.completed_at).toLocaleDateString(dateLanguage()) }),
       to: helpful.route,
       kind: 'again',
     });
@@ -93,7 +94,7 @@ export function buildPersonalRecommendations(input: RecommendationInput): Person
       add({
         id: `focus-programme-${track.id}`,
         title: track.name,
-        reason: 'A programme related to a focus area you chose.',
+        reason: say('A programme related to a focus area you chose.'),
         to: `/tracks?trackId=${encodeURIComponent(track.id)}`,
         kind: 'programme',
       });
@@ -106,8 +107,8 @@ export function buildPersonalRecommendations(input: RecommendationInput): Person
   if (lowSleep.length >= 2) {
     add({
       id: 'recent-sleep-support',
-      title: hour >= 18 || hour < 5 ? 'Sleep sounds and wind-downs' : 'When sleep feels difficult',
-      reason: `You rated sleep 2 or lower out of 5 in ${lowSleep.length} recent check-ins.`,
+      title: hour >= 18 || hour < 5 ? say('Sleep sounds and wind-downs') : say('When sleep feels difficult'),
+      reason: say('Recent check-ins where you rated sleep 2 or lower out of 5: {{number}}', { number: lowSleep.length }),
       to: hour >= 18 || hour < 5 ? '/toolkit?view=sounds' : '/library?guide=sleep',
       kind: 'sleep',
     });
@@ -122,7 +123,7 @@ export function buildPersonalRecommendations(input: RecommendationInput): Person
     add({
       id: action.key,
       title: action.rawLabel,
-      reason: 'A short read related to something you wrote recently.',
+      reason: say('A short read related to something you wrote recently.'),
       to: action.to,
       kind: 'read',
     });
@@ -140,7 +141,7 @@ export function buildPersonalRecommendations(input: RecommendationInput): Person
       add({
         id: `focus-${rule.guideId}`,
         title: actionForFocus.rawLabel,
-        reason: 'A short read related to a focus area you chose.',
+        reason: say('A short read related to a focus area you chose.'),
         to: actionForFocus.to,
         kind: 'read',
       });

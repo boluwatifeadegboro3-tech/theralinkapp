@@ -22,8 +22,8 @@ export function OrganisationsBand() {
         <div className="grid gap-8 md:grid-cols-3 mb-10">
           {POINTS.map((p) => (
             <div key={p.title} className="border-t pt-5" style={{ borderColor: 'var(--ll-line, hsl(var(--border)))' }}>
-              <h3 className="text-[16px] font-medium mb-2" style={{ color: 'var(--ll-ink)' }}>{p.title}</h3>
-              <p className="text-[14px] leading-relaxed" style={{ color: 'var(--ll-ink)', opacity: 0.7 }}>{p.body}</p>
+              <h3 className="text-[16px] font-medium mb-2" style={{ color: 'var(--ll-ink)' }}>{say(p.title)}</h3>
+              <p className="text-[14px] leading-relaxed" style={{ color: 'var(--ll-ink)', opacity: 0.7 }}>{say(p.body)}</p>
             </div>
           ))}
         </div>

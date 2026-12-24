@@ -217,7 +217,7 @@ function MoodSection({ daily, sessionDates, rangeLabel }: { daily: DayPoint[]; s
     <Section id="mood-heading" title={say('Your mood')} explain="0 is very low, 10 is very good.">
       {change && (
         <p className={`mb-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-semibold ${change.tone === 'up' ? 'bg-primary/10 text-primary' : change.tone === 'down' ? 'bg-destructive/10 text-destructive' : 'bg-muted text-muted-foreground'}`}>
-          <span aria-hidden="true">{change.tone === 'up' ? '▲' : change.tone === 'down' ? '▼' : '●'}</span>{change.text}
+          <span aria-hidden="true">{change.tone === 'up' ? '▲' : change.tone === 'down' ? '▼' : '●'}</span>{say(change.text)}
         </p>
       )}
       {avg != null && best && hardest && (

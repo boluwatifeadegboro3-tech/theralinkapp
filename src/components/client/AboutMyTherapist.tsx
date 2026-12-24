@@ -47,7 +47,7 @@ export function AboutMyTherapist({ therapistUserId, name }: { therapistUserId: s
     },
   });
   if (!data) return null;
-  const rows = therapistDetailRows(data);
+  const rows = therapistDetailRows(data, say);
   if (!rows.length && !data.bio && !data.how_i_work) return null;
   return (
     <details className="group rounded-2xl border border-border bg-card">

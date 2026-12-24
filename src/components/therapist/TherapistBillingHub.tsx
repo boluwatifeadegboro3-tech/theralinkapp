@@ -51,7 +51,7 @@ export function TherapistBillingHub({ planExtras, planPill }: { planExtras?: Rea
   const [revision, setRevision] = useState(0);
   const [checkingCharge, setCheckingCharge] = useState<string | null>(null);
   const receiptCharge = charges.find(item => item.id === receiptFor) ?? null;
-  const rows = billingProfileRows(billing);
+  const rows = billingProfileRows(billing, say);
 
   useEffect(() => {
     if (!user) return;

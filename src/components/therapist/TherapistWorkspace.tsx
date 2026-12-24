@@ -264,6 +264,7 @@ export function TherapistWorkspace({
       if (error) throw error;
 
       await exportWorkspacePDF({
+        say,
         clientName: client.profile.nickname || say('Client'),
         connectionDate: client.connected_at,
         goals: workspace.goals,

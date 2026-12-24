@@ -308,7 +308,7 @@ export function FocusBlockScheduler() {
                       : 'border-border text-muted-foreground hover:border-primary/40 hover:bg-muted/50'
                   }`}
                 >
-                  {d.label}
+                  {say(d.label)}
                 </button>
               ))}
             </div>

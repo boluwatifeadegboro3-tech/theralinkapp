@@ -55,7 +55,7 @@ export default function RoleSelect() {
       <div className="flex items-center justify-center gap-2 mb-10">
         <TheralinkLogo size="lg" />
         <span className="font-display font-light text-2xl tracking-tight text-foreground">
-          Thera<span className="text-primary">{say('link')}</span>
+          Thera<span className="text-primary">link</span>
         </span>
       </div>
 

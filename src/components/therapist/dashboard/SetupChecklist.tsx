@@ -82,7 +82,7 @@ export function SetupChecklist({ activeClientCount, onInviteClick }: { activeCli
           const inner = (
             <>
               <span className="h-[22px] w-[22px] shrink-0 rounded-full border-[1.5px] border-border" aria-hidden="true" />
-              <span className="min-w-0 flex-1 text-[15px] font-medium text-foreground">{step.label}</span>
+              <span className="min-w-0 flex-1 text-[15px] font-medium text-foreground">{say(step.label)}</span>
               <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
             </>
           );

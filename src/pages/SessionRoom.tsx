@@ -198,7 +198,7 @@ export default function SessionRoom() {
     : minsToStart >= 60 ? { big: say('{{floor}} h {{minsToStart}} min', { floor: Math.floor(minsToStart / 60), minsToStart: minsToStart % 60 }), small: t('sessionRoom.toGo', 'to go') }
     : minsToStart > 0 ? { big: say('{{minsToStart}} min', { minsToStart }), small: t('sessionRoom.toGo', 'to go') }
     : { big: t('sessionRoom.now', 'Now'), small: '' };
-  const calendarSession = session && start ? { id: session.id, start, durationMinutes: session.duration_minutes, joinPageUrl: `${window.location.origin}/session/${session.id}` } : null;
+  const calendarSession = session && start ? { say, id: session.id, start, durationMinutes: session.duration_minutes, joinPageUrl: `${window.location.origin}/session/${session.id}` } : null;
 
   return (
     <div className="min-h-screen bg-background pb-24">

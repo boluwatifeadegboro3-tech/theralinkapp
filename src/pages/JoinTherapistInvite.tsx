@@ -51,7 +51,7 @@ export function inviteAcceptError(
     case 'expired':
       return { key: 'joinTherapistInvitePage.errorGeneric', text: '', wrongAccount: false };
     default:
-      return { text: requestFailed || !code ? 'We could not connect you just now. Your invitation is still open, so please try again in a moment.' : 'We could not connect you. Please ask your client to send the invitation again.', wrongAccount: false };
+      return { text: requestFailed || !code ? say('We could not connect you just now. Your invitation is still open, so please try again in a moment.') : say('We could not connect you. Please ask your client to send the invitation again.'), wrongAccount: false };
   }
 }
 

@@ -1,3 +1,4 @@
+import { inEnglish, type Say } from '@/i18n/plain';
 const SPECIFIC_LABELS: Record<string, string> = {
   calm_my_body: 'Reduce physical symptoms of stress and feel calmer',
   calm_body: 'Calm the body and reduce stress symptoms',
@@ -17,22 +18,22 @@ const SPECIFIC_LABELS: Record<string, string> = {
   severe: 'Severe',
 };
 
-export function humanizeValue(value: unknown): string {
+export function humanizeValue(value: unknown, say: Say = inEnglish): string {
   if (value == null) return '';
   const raw = String(value).trim();
   if (!raw) return '';
   const key = raw.toLowerCase();
-  if (SPECIFIC_LABELS[key]) return SPECIFIC_LABELS[key];
+  if (SPECIFIC_LABELS[key]) return say(SPECIFIC_LABELS[key]);
   const spaced = raw
     .replace(/[_-]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  return spaced.replace(/\b\w/g, (c) => c.toUpperCase());
+  return say(spaced.replace(/\b\w/g, (c) => c.toUpperCase()));
 }
 
 export function humanizeList(values: unknown): string[] {
   if (!Array.isArray(values)) return [];
-  return values.map(humanizeValue).filter(Boolean);
+  return values.map((value) => humanizeValue(value)).filter(Boolean);
 }
 
 export function humanizeInline(values: unknown, fallback = 'Not recorded'): string {

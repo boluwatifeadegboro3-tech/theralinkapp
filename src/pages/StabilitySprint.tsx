@@ -76,7 +76,7 @@ export default function StabilitySprint() {
     }
   };
 
-  const days = sprintDays(t);
+  const days = sprintDays(t, say);
   const alreadyCompletedToday = completedDayNumbers.has(currentDay);
   const waitingForCooldown = sprintStarted && !sprintCompleted && (alreadyCompletedToday || (!canUnlockNextDay && completedDayNumbers.has(currentDay - 1)));
   const nextDay = completedDayNumbers.has(currentDay) ? currentDay + 1 : currentDay;
@@ -212,7 +212,7 @@ export default function StabilitySprint() {
           <h2 id="first-week-next" className="mt-2 font-display text-[22px] leading-snug text-foreground">
             {t('stabilitySprint.plain.comeBackFor', { day: nextDay, title: days[nextDay - 1]?.title, defaultValue: 'Tomorrow, day {{day}}: {{title}}' })}
           </h2>
-          {guide.tomorrow && <p className="mt-3 text-[15px] leading-relaxed text-foreground/85">{guide.tomorrow}</p>}
+          {guide.tomorrow && <p className="mt-3 text-[15px] leading-relaxed text-foreground/85">{say(guide.tomorrow)}</p>}
           {guide.tomorrowAsk && (
             <div className="mt-5 rounded-2xl bg-forest/[0.06] p-5">
               <p className="text-[13px] font-semibold text-forest">
@@ -220,13 +220,13 @@ export default function StabilitySprint() {
                   ? t('stabilitySprint.plain.tomorrowFor', { area: nextFocus.label, defaultValue: 'Tomorrow is for: {{area}}' })
                   : t('stabilitySprint.plain.tomorrowQuestion', "Tomorrow's question")}
               </p>
-              <p className="mt-2 font-display text-[19px] leading-snug text-foreground">{guide.tomorrowAsk}</p>
+              <p className="mt-2 font-display text-[19px] leading-snug text-foreground">{say(guide.tomorrowAsk)}</p>
             </div>
           )}
           {guide.untilThen && (
             <div className="mt-6 border-t border-border pt-6">
               <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t('stabilitySprint.plain.untilThenLabel', 'Between now and then')}</p>
-              <p className="mt-2 text-[15px] leading-relaxed text-foreground">{guide.untilThen.replace(/^Until then, (.)/, (_m, c: string) => c.toUpperCase())}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-foreground">{say(guide.untilThen)}</p>
             </div>
           )}
           <p className="mt-4 text-[13px] text-muted-foreground">{t('stabilitySprint.plain.comeBackHint', 'Each day opens 24 hours after the last one.')}</p>
@@ -246,20 +246,20 @@ export default function StabilitySprint() {
       <section aria-labelledby="first-week-today" className="space-y-4">
         <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-forest">{t('stabilitySprint.dayOf', { day: currentDay, total: 7 })}</p>
         <h2 id="first-week-today" className="font-display text-[26px] leading-tight text-foreground">{days[currentDay - 1]?.title}</h2>
-        <p className="text-[16px] leading-relaxed text-foreground/85">{guide.why}</p>
+        <p className="text-[16px] leading-relaxed text-foreground/85">{say(guide.why)}</p>
         <div className="rounded-2xl bg-forest/[0.06] p-5">
           {guide.focus && <p className="text-[13px] font-semibold text-forest">{t('stabilitySprint.plain.todayFor', { area: guide.focus.label, defaultValue: 'Today is for: {{area}}' })}</p>}
           {currentDay === 7 && picks.length > 0 && (
             <p className="text-[13px] font-semibold text-forest">{t('stabilitySprint.plain.weekFor', { areas: picks.slice(0, 6).map((p) => p.label).join(', '), defaultValue: 'This week was for: {{areas}}' })}</p>
           )}
-          {guide.ask && <p className={cn('font-display text-[19px] leading-snug text-foreground', guide.focus && 'mt-3')}>{guide.ask}</p>}
-          <p className={cn('text-[15px] leading-relaxed text-foreground', (guide.ask || guide.focus || (currentDay === 7 && picks.length > 0)) && 'mt-3')}>{guide.lens}</p>
+          {guide.ask && <p className={cn('font-display text-[19px] leading-snug text-foreground', guide.focus && 'mt-3')}>{say(guide.ask)}</p>}
+          <p className={cn('text-[15px] leading-relaxed text-foreground', (guide.ask || guide.focus || (currentDay === 7 && picks.length > 0)) && 'mt-3')}>{say(guide.lens)}</p>
         </div>
       </section>
       <SprintDayContent
         key={currentDay}
         dayNumber={currentDay}
-        question={guide.ask}
+        question={guide.ask && say(guide.ask)}
         onComplete={handleComplete}
         isCompleting={completeDay.isPending}
       />

@@ -151,8 +151,8 @@ export default function Toolkit() {
                     )}
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
-                    <span className="whitespace-nowrap">{tab.label}</span>
-                    <span className="sr-only">{tab.hint}</span>
+                    <span className="whitespace-nowrap">{say(tab.label)}</span>
+                    <span className="sr-only">{say(tab.hint)}</span>
                   </button>
                 );
               })}

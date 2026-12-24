@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +18,7 @@ interface Props {
 
 /** Shown from 8pm to 4am: three calm options, the first matched to today's check-in. */
 export function EveningWindDownCard({ now = new Date(), userId, nickname, todayCheckIn }: Props) {
+  const say = useSay();
   const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const { data: focuses } = useEveningFocusAreas();
@@ -62,9 +64,9 @@ export function EveningWindDownCard({ now = new Date(), userId, nickname, todayC
             <Button variant="outline" type="button" onClick={() => navigate(o.route)}
               className="group flex h-auto w-full items-center gap-3 whitespace-normal rounded-2xl border-card-border/70 px-4 py-3 text-left hover:bg-muted/60">
               <span className="min-w-0 flex-1">
-                <span className="block text-label font-medium text-foreground">{t(`evening.${o.id}.title`, o.title)}</span>
+                <span className="block text-label font-medium text-foreground">{t(`evening.${o.id}.title`, say(o.title))}</span>
                 <span className="block text-caption text-muted-foreground">
-                  {t(`evening.${o.id}.body`, o.body)} · {t('quickCheckInCard.minutes', { count: o.minutes, defaultValue: '{{count}} min' })}
+                  {t(`evening.${o.id}.body`, say(o.body))} · {t('quickCheckInCard.minutes', { count: o.minutes, defaultValue: '{{count}} min' })}
                 </span>
               </span>
               <ArrowRight className="h-4 w-4 shrink-0 text-forest transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

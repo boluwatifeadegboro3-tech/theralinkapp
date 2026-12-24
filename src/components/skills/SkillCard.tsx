@@ -59,8 +59,8 @@ export const SkillCard = memo(function SkillCard({
   compact = false 
 }: SkillCardProps) {
   const say = useSay();
-  const { t, i18n } = useTranslation('skills');
-  const whenToUse = (i18n.language ?? 'en').startsWith('en') ? skillWhenToUse(skill.name) : null;
+  const { t } = useTranslation('skills');
+  const whenToUse = say(skillWhenToUse(skill.name) ?? '');
   const IconComponent = iconMap[skillIconName(skill)] || Heart;
 
   if (compact) {
