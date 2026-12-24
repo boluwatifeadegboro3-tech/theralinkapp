@@ -869,7 +869,9 @@
       "headingEmphasis": "在想什么？",
       "subtitle": "选择至少一项此刻真实感受到的内容。这将影响您的每日关注重点，您可以随时更改。",
       "customPlaceholder": "添加您自己的内容…",
-      "addButton": "添加"
+      "addButton": "添加",
+      "detailLabel": "再多说一点关于“{{label}}”的情况（可选）",
+      "detailPlaceholder": "正在发生什么，通常在什么时候出现"
     }
   },
   "notFound": {
@@ -1071,7 +1073,8 @@
     "searchOpen": "搜索",
     "searchClear": "清除",
     "searchLabel": "搜索工具和资源",
-    "searchPlaceholder": "搜索资源、工具或任何内容..."
+    "searchPlaceholder": "搜索资源、工具或任何内容...",
+    "searchSubmit": "搜索"
   },
   "installPrompt": {
     "inlineTitle": "在手机上安装应用",
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "新建日记"
   },
-  "skipToContent": "跳到主要内容"
+  "skipToContent": "跳到主要内容",
+  "continue": "继续前往仪表板"
 }

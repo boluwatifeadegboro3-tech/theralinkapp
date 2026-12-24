@@ -339,7 +339,6 @@
     "circles": "Darapọ̀ mọ́ àwọn ìpàdé àwùjọ tí a darí pẹ̀lú àwọn mìíràn tí ó ní àwọn ìṣòro bíi tìrẹ. Pín ìrírí kí o sì kọ́ ara yín láti ọwọ́ ara yín ní ààyè tí ó láàbò.",
     "assessments": "Àwọn ìwé ìbéèrè tó dá lórí ẹ̀rí (PHQ-9, GAD-7, WHO-5) láti wọn ìrẹ̀wẹ̀sì ọkàn, àníyàn àti àlàáfíà bí àkókò ṣe ń lọ.",
     "skillPractice": "Àwọn eré kékeré bíi ọ̀nà ìmí àti ìdúró-ìbádi. Àṣàrò ń kọ́ ohun èlò ìlera ọpọlọ rẹ.",
-    "trends": "Wo bí ìmọ̀lára àti másùnmáwo rẹ ṣe ń yí padà ní àkókò pípẹ́. Àwọn ìlànà ń ràn ọ́ lọ́wọ́ láti mọ ohun tí ó ń kan ìlera rẹ.",
     "focusAreas": "Àwọn ìjìnlẹ̀-mọ̀ tí AI dá nípa ìtẹ̀síwájú rẹ àti àwọn agbègbè láti kọ́kọ́ ṣe tí ó dá lórí àwọn góńgó rẹ àti àwọn ìyẹ̀wò-ìpò.",
     "dailyQuote": "Àkóónú ìṣírí tí a ṣe pàtàkì fún ọ tí ó dá lórí ohun tí o ń la kọjá.",
     "favorites": "Ààyè yíya sí àwọn ìmọ̀-iṣẹ́, àwọn module, tàbí àwọn ohun èlò tí o ti fi àmì ìfẹ́ sí.",
@@ -348,7 +347,6 @@
     "continueTrack": "Tẹ̀síwájú láti ibi tí o fi sílẹ̀ nínú ọ̀nà ìkẹ́kọ̀ọ́ rẹ lọ́wọ́lọ́wọ́.",
     "referral": "Pín àmì ìtọ́kasí rẹ pẹ̀lú àwọn ọ̀rẹ́. Ẹ méjèèjì yóò gba ọjọ́ pataki ọ̀fẹ́.",
     "therapistConnection": "Sopọ̀ mọ́ onímọ̀-ìtọ́jú tí a fi àṣẹ fúnni fún ìtọ́sọ́nà oníṣẹ́-ṣíṣe pẹ̀lú ìrìnàjò ìrànlọ́wọ́-ara-ẹni rẹ.",
-    "therapistAssignments": "Àwọn iṣẹ́ àti eré tí onímọ̀-ìtọ́jú rẹ yàn fún àṣàrò láàrin àwọn ìpàdé.",
     "therapistChat": "Fi àwọn ìránṣẹ́ tí ó láàbò ránṣẹ́ sí onímọ̀-ìtọ́jú tí o ti sopọ̀ mọ́.",
     "spiral": "Ohun èlò ìtìlẹ́yìn pàjáwìrì lọ́gán. Ó ń darí ọ nípasẹ̀ ìmí, ìdíwọ́ èrò, àti ìdúró-ìbádi láàrin ìṣẹ́jú 7.",
     "insights": "Àwọn ìlànà tí AI dá láti àwọn ìyẹ̀wò-ìpò rẹ, tí ó ń dá àwọn ìyípadà mọ̀ tí ó sì ń dámọ̀ràn àwọn agbègbè ìdojúkọ."
@@ -612,7 +610,6 @@
     "dashboardBody": "Wo àwọn alábàárà tí ń ṣiṣẹ́, àwọn tí ó nílò àfiyèsí, àwọn àkíyèsí tí ń dúró, àti àwọn ìpàdé tí ń bọ̀. gbogbo rẹ̀ ní àwọ̀ tí ó fi ìkánjú hàn.",
     "clientTitle": "Ààyè Iṣẹ́ Alábàárà",
     "clientBody": "Yan alábàárà kankan láti rí àkópọ̀ wọn, ìmúrasílẹ̀ ìpàdé, àkọsílẹ̀, àti ìgbòkègbodò láàrin àwọn ìpàdé. gbogbo rẹ̀ ní ibì kan ṣoṣo.",
-    "activityTitle": "Títọpa Láàrin Àwọn Ìpàdé",
     "activityBody": "Nínú ààyè iṣẹ́ alábàárà kọ̀ọ̀kan, tabu Ìgbòkègbodò ń fi àwọn ìyẹ̀wò-ìpò, àkíyèsí, àti àwọn ìwọ̀n ìkópa hàn ní ìwò kan.",
     "prepTitle": "Ìmúrasílẹ̀ Ìpàdé & Àkọsílẹ̀",
     "prepBody": "Dá àwọn àkópọ̀ ìmúrasílẹ̀ ìpàdé AI kí o sì ṣàkóso àkọsílẹ̀ tààrà láti ààyè iṣẹ́ alábàárà. Kò sí yíyípadà ìwò.",
@@ -2166,7 +2163,7 @@
         "description": "Sopọ̀ mọ́ àwọn mìíràn tí ń la ohun kan náà kọjá"
       },
       "library": {
-        "label": "Ibi Ìkówèéjáde",
+        "label": "Ilé Ìkàwé",
         "description": "Àwọn ìwé àti ètò tí ó gùn, lórí ìbéèrè."
       }
     }
@@ -2238,8 +2235,6 @@
     "fewDaysSince": "Ó ti jẹ́ ọjọ́ díẹ̀. Kò sí ẹrù. Inú wa dùn nìkan pé o wà níhìn-ín.",
     "moodLow": "Lónìí dà bí ó wúwo. Lọ pẹ̀lẹ́ pẹ̀lú ara rẹ.",
     "moodMidLow": "Ọjọ́ tí ó yípo díẹ̀. A óò pa àwọn nǹkan mọ́ kékeré.",
-    "moodMid": "Irú ọjọ́ tí ó dúró ṣinṣin.",
-    "moodHigh": "Ọjọ́ fúyẹ́ síi. ó yẹ kí a ṣàkíyèsí.",
     "goodMorning": "Ẹ kú àárọ̀",
     "goodAfternoon": "Ẹ kú ọ̀sán",
     "goodEvening": "Ẹ kú alẹ́",
@@ -2747,7 +2742,6 @@
     },
     "scoreCard": {
       "title": "Ìkà Ìlera",
-      "notEnoughData": "Kò tí ì sí ìyẹ̀wò-ìpò tó ní àkókò yìí láti fi ìkà hàn. Ó nílò ó kéré jù 3 pẹ̀lú ìkà ìmọ̀lára, oorun, másùnmáwo tàbí agbára.",
       "vsPrevious": "ní ìfiwéra pẹ̀lú {{range}} tí ó kọjá",
       "description": "Ìwọ̀n 0–100 ti bí o ṣe díwọ̀n ìmọ̀lára, másùnmáwo, oorun, ìgbé ayé ojoojúmọ́ àti ìfaradà rẹ, ní ìpíndọ́gba fún àkókò yìí."
     },
@@ -3494,7 +3488,6 @@
       "add": "Fi Kún"
     },
     "day2": {
-      "instructions": "Ṣe àṣàrò ìmí 4-7-8: Mí wọlé fún ìṣẹ́jú-àáyà 4, dúró fún 7, mí jáde fún 8. Parí àyípo 4.",
       "startBreathing": "Bẹ̀rẹ̀ Ìmí",
       "continue": "Tẹ̀síwájú",
       "completedCycles": "✓ Iṣẹ́ dáradára fún parí àyípo 4 náà!"
@@ -3695,9 +3688,9 @@
     "dismiss": "Ti Pa",
     "features": {
       "library": {
-        "title": "Ṣàwárí Ibi Ìkówèéjáde",
+        "title": "Ṣàwárí Ilé Ìkàwé",
         "description": "Àwọn ẹ̀kọ́ tí a darí lórí ìmọ̀lára, oorun, ọ̀wọ̀-ara-ẹni àti síi. Yan ọ̀nà tí ó bá ohun tí o ń la kọjá mu.",
-        "cta": "Ṣàwárí Ibi Ìkówèéjáde"
+        "cta": "Ṣàwárí Ilé Ìkàwé"
       },
       "circles": {
         "title": "Darapọ̀ Mọ́ Ìsọ̀rí Kan",
@@ -3833,7 +3826,7 @@
     "steadinessEmpty": "Ṣe ìyẹ̀wò-ìpò ní ọjọ́ méjì ọ̀tọ̀ọ̀tọ̀, ìlà ìdúróṣinṣin rẹ yóò sì bẹ̀rẹ̀ sí hàn níhìn-ín.",
     "toolkit": "Àwọn ìdánrawò inú Àpótí ohun èlò",
     "conversations": "Ìfọ̀rọ̀wérọ̀ tó ń tini lẹ́yìn",
-    "library": "Àwọn ohun ìrànwọ́ inú Ibi Ìkówèéjáde",
+    "library": "Àwọn ohun ìrànwọ́ inú Ilé Ìkàwé",
     "smallSteps": "Àwọn ìgbésẹ̀ kékeré ń kó jọ di ńlá.",
     "weekCount": "Ọjọ́ ìyẹ̀wò-ìpò {{count}} títí di báyìí",
     "checkedIn": "o ṣe ìyẹ̀wò-ìpò",
@@ -3943,5 +3936,14 @@
     "tapToGoOn": "Tẹ ìdáhùn kan láti tẹ̀síwájú",
     "previous": "Tẹ́lẹ̀",
     "skip": "Fo èyí"
+  },
+  "invitationLink": {
+    "many": "Ìpè {{count}} láti ọ̀dọ̀ onímọ̀-ìtọ́jú ń dúró dè ọ́",
+    "one": "{{name}} pè ọ́ láti so pọ̀",
+    "oneNoName": "Onímọ̀-ìtọ́jú kan pè ọ́ láti so pọ̀",
+    "review": "Ṣàyẹ̀wò"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Àkọsílẹ̀ tuntun nínú ìwé-àkọsílẹ̀"
   }
 }

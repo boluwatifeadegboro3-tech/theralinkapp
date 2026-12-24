@@ -28,7 +28,6 @@
     "resume": "Gaa N'ihu",
     "complete": "Mezuo",
     "skip": "Wụlie",
-    "instructions": "Ntụziaka Nzọụkwụ Ọ Bụla",
     "listenAloud": "Gee Ya Ntị N'olu Dara Ụda",
     "stopAudio": "Kwụsị Ụda",
     "beginPractice": "Adị m Njikere. Malite Omume",
@@ -78,7 +77,7 @@
   },
   "daily": {
     "title": "Nka A Tụrụ Aro Taa",
-    "basedOn": "Dabere na ntinye aka gị na-adịbeghị anya",
+    "basedOn": "Dabere na nnyocha gị na-adịbeghị anya",
     "tryThis": "Nwaa Nke A"
   },
   "skillsPanel": {

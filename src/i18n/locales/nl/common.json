@@ -869,7 +869,9 @@
       "headingEmphasis": "bezig?",
       "subtitle": "Kies minstens één ding dat nu waar aanvoelt. Dit bepaalt je dagelijkse focus, en je kunt het altijd wijzigen.",
       "customPlaceholder": "Voeg je eigen antwoord toe…",
-      "addButton": "Toevoegen"
+      "addButton": "Toevoegen",
+      "detailLabel": "Iets meer over \"{{label}}\" (optioneel)",
+      "detailPlaceholder": "Wat er speelt, en wanneer het meestal opkomt"
     }
   },
   "notFound": {
@@ -1066,7 +1068,8 @@
     "searchOpen": "Zoeken",
     "searchClear": "Wissen",
     "searchLabel": "Hulpmiddelen en bronnen zoeken",
-    "searchPlaceholder": "Zoek bronnen, hulpmiddelen of wat dan ook..."
+    "searchPlaceholder": "Zoek bronnen, hulpmiddelen of wat dan ook...",
+    "searchSubmit": "Zoeken"
   },
   "installPrompt": {
     "inlineTitle": "Installeer de app op je telefoon",
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "Nieuwe journalnotitie"
   },
-  "skipToContent": "Naar de hoofdinhoud"
+  "skipToContent": "Naar de hoofdinhoud",
+  "continue": "Doorgaan naar dashboard"
 }

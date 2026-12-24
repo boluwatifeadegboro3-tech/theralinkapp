@@ -2329,7 +2329,6 @@
     "dayOf": "Dag {{day}} af {{total}}",
     "cooldown": {
       "dayComplete": "Dag {{day}} gennemført ✓",
-      "comeBackTomorrow": "Kom tilbage i morgen til dag {{day}}. Hver dag låses op 24 timer efter at have gennemført den forrige.",
       "backToDashboard": "Tilbage til dashboard"
     },
     "toasts": {
@@ -2406,9 +2405,6 @@
     "heading": "Værktøjskasse",
     "intro": "Alt det praktiske samlet ét sted, sorteret efter hvornår du har brug for det.",
     "finder": {
-      "heading": "Fortæl os kort, hvad du går igennem",
-      "placeholder": "En eller to sætninger er nok, fx kappeløbende tanker før sengetid, eller frygt for arbejdet i morgen",
-      "emptyText": "Intet matchede endnu de ord. Prøv at beskrive følelsen selv, som overvældet, vred eller kan ikke sove.",
       "openLabel": "Start"
     },
     "sectionsAriaLabel": "Værktøjskassesektioner",
@@ -2417,9 +2413,7 @@
       "skills": "Færdigheder"
     },
     "exercisesHeading": "Øvelser",
-    "exercisesIntro": "Enkeltstående øvelser til et øjeblik, der er svært lige nu. Du åbner en, gør den, og mærker forskellen på få minutter.",
     "skillsHeading": "Færdigheder",
-    "skillsIntro": "Ting, du øver mere end én gang. De kræver gentagelse frem for en enkelt omgang, og de bliver nemmere, hver gang du kommer tilbage.",
     "mainAriaLabel": "Værktøjskasse",
     "skillMeta": "{{duration}} min · øv igen",
     "titlePlain": "Værktøjskasse",
@@ -2527,5 +2521,8 @@
       "burnout": "Arbejdsudbrændthed"
     },
     "all": "Alle"
+  },
+  "guide": {
+    "readMore": "Læs guiden i Bibliotek: {{title}}"
   }
 }

@@ -34,7 +34,6 @@
   },
   "grounding": {
     "title": "Maadoitustekniikat",
-    "subtitle": "Kokeile näitä yksinkertaisia tekniikoita rauhoittaaksesi hermostoasi juuri nyt.",
     "tip1": "Hengitä hitaasti: sisäänhengitys 4 sekuntia, uloshengitys 6 sekuntia (toista 5 kertaa).",
     "tip2": "Nimeä 5 asiaa, jotka näet, 4 jotka tunnet, 3 jotka kuulet.",
     "tip3": "Siirry turvallisempaan, valoisampaan paikkaan, jos mahdollista.",
@@ -89,5 +88,17 @@
     "titleNamed": "Tukea: {{org}}",
     "line": "Työntekijöiden tukipuhelin",
     "contact": "Hyvinvoinnin yhteyshenkilö"
+  },
+  "safetyPlan": {
+    "makeTitle": "Tee kriisin selviytymissuunnitelma",
+    "makeBody": "Tämä kannattaa tehdä rauhallisempana päivänä. Sitten se on täällä aina, kun tarvitset sitä.",
+    "helps": "Mikä auttaa minua",
+    "around": "Ihmiset ja paikat, joiden lähellä olla",
+    "safer": "Ympäristöni pitäminen turvallisempana",
+    "reasons": "Mikä on minulle tärkeää",
+    "title": "Kriisin selviytymissuunnitelmani",
+    "edit": "Muokkaa",
+    "people": "Ihmiset, joille voin soittaa",
+    "call": "Soita: {{name}}"
   }
 }

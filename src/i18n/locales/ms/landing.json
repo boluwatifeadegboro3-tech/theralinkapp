@@ -30,10 +30,7 @@
     "osTagline": "OS untuk penjagaan kesihatan mental moden",
     "toggleTherapist": "Saya seorang ahli terapi",
     "toggleClient": "Saya seorang klien",
-    "headline": "Sistem pengendalian untuk penjagaan kesihatan mental moden",
     "subheadline": "Kurangkan kerja pentadbiran, urus beban kes anda, sokong klien antara sesi, dan kembangkan amalan anda. Semuanya dalam satu platform.",
-    "cta": "Mula menggunakan Theralink",
-    "loginCta": "Log masuk",
     "trustLine": "Dibina berdasarkan maklum balas ahli terapi."
   },
   "heroCards": {
@@ -59,8 +56,6 @@
     }
   },
   "problem": {
-    "title": "Terapi tidak berhenti apabila sesi tamat.",
-    "subtitle": "Kebanyakan cabaran terapeutik berlaku antara sesi:",
     "painPoints": {
       "regulation": "Klien bergelut dengan pengawalan emosi",
       "insights": "Cerapan penting dilupakan antara sesi",
@@ -88,11 +83,9 @@
     }
   },
   "howItWorks": {
-    "title": "Cara ahli terapi menggunakan Theralink",
     "steps": {
       "invite": {
-        "title": "Jemput klien",
-        "description": "Ahli terapi memilih klien yang sesuai yang mungkin mendapat manfaat daripada sokongan antara sesi."
+        "title": "Jemput klien"
       },
       "engage": {
         "title": "Klien terlibat antara sesi",
@@ -105,7 +98,6 @@
     }
   },
   "benefits": {
-    "title": "Dibina untuk menyokong kerja klinikal anda",
     "subtitle": "Theralink membantu ahli terapi:",
     "items": [
       "Meningkatkan penglibatan klien antara sesi",
@@ -130,9 +122,6 @@
     "quotesHeading": "Apa kata penguji awal"
   },
   "finalCta": {
-    "title": "Jadikan terapi lebih berkesan antara sesi.",
-    "subtitle": "Theralink dibina untuk membantu ahli terapi meluaskan impak mereka melangkaui bilik terapi.",
-    "button": "Mulakan dengan Theralink",
     "secondary": "Terokai alat ahli terapi",
     "trustLine": "Untuk ahli terapi yang menyokong perubahan sebenar."
   },
@@ -536,7 +525,6 @@
     "navGetStarted": "Mulakan",
     "eyebrow": "Untuk organisasi",
     "heading": "Sokongan kesejahteraan berstruktur untuk seluruh komuniti anda.",
-    "subheading": "Sokongan kesejahteraan mental yang berstruktur dan mudah diakses untuk komuniti pelajar dan tempat kerja, dengan laluan yang jelas kepada penjagaan profesional.",
     "ctaPrimary": "Sediakan organisasi anda",
     "ctaSecondary": "Bercakap dengan kami",
     "audiences": {
@@ -814,5 +802,12 @@
     "priceClientsTitle": "Theralink percuma untuk klien",
     "priceClientsBody": "Klien anda tidak pernah membayar untuk menyertai anda, membuat semakan, melakukan amalan yang anda hantar atau menghantar mesej kepada anda, dan anda tidak pernah dikenakan bayaran untuk apa yang mereka gunakan. Pelan anda ialah satu-satunya kos.",
     "priceLink": "Lihat semua dalam setiap pelan"
+  },
+  "concept": {
+    "navProviders": "Untuk penyedia",
+    "navOrganisations": "Untuk organisasi",
+    "navResources": "Sumber",
+    "navPricing": "Harga",
+    "getStarted": "Mula"
   }
 }

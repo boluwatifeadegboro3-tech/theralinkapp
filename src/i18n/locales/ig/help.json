@@ -34,7 +34,6 @@
   },
   "grounding": {
     "title": "Usoro Idozi Onwe",
-    "subtitle": "Nwaa usoro ndị dị mfe ndị a iji nyere akwara ahụ gị aka dajụọ ugbu a.",
     "tip1": "Kuo ume nwayọọ: kuru ume nkeji 4, kupụ ya na nkeji 6 (mezuo ya ugboro 5).",
     "tip2": "Kpọọ aha ihe ise ị na-ahụ, ihe anọ ị na-enwe mmetụta, ihe atọ ị na-anụ.",
     "tip3": "Gaa n'ebe dị nchekwa karịa, nke ihe na-enwu ma ọ bụrụ na o kwere omume.",
@@ -89,5 +88,17 @@
     "titleNamed": "Nkwado sitere na {{org}}",
     "line": "Ahịrị enyemaka ndị ọrụ",
     "contact": "Onye a ga-akpọtụrụ maka ọdịmma"
+  },
+  "safetyPlan": {
+    "makeTitle": "Mee atụmatụ nchekwa",
+    "makeBody": "Ọ kacha mma ime ya n'ụbọchị obi dị jụụ. Ọ ga-anọzi ebe a mgbe ọ bụla ị chọrọ ya.",
+    "helps": "Ihe na-enyere m aka",
+    "around": "Ndị mmadụ na ebe m ga-anọ",
+    "safer": "Ime ka ebe m nọ dịkwuo nchekwa",
+    "reasons": "Ihe dị m mkpa",
+    "title": "Atụmatụ nchekwa m",
+    "edit": "Dezie",
+    "people": "Ndị m nwere ike ịkpọ",
+    "call": "Kpọọ {{name}}"
   }
 }

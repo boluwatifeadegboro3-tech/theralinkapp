@@ -319,7 +319,8 @@
     "searchOpen": "Cari",
     "searchClear": "Kosongkan",
     "searchLabel": "Cari alat dan sumber",
-    "searchPlaceholder": "Cari sumber, alat atau apa sahaja..."
+    "searchPlaceholder": "Cari sumber, alat atau apa sahaja...",
+    "searchSubmit": "Cari"
   },
   "installPrompt": {
     "inlineTitle": "Pasang aplikasi pada telefon anda",
@@ -904,7 +905,9 @@
       "headingEmphasis": "bermain di fikiran anda?",
       "subtitle": "Pilih sekurang-kurangnya satu perkara yang terasa benar sekarang. Ini membentuk fokus harian anda, dan anda boleh mengubahnya bila-bila masa.",
       "customPlaceholder": "Tambah sendiri…",
-      "addButton": "Tambah"
+      "addButton": "Tambah",
+      "detailLabel": "Sedikit lagi tentang “{{label}}” (pilihan)",
+      "detailPlaceholder": "Apa yang berlaku, dan bila ia biasanya muncul"
     }
   },
   "notFound": {
@@ -1458,5 +1461,6 @@
   "journalNewEntry": {
     "pageTitle": "Catatan jurnal baharu"
   },
-  "skipToContent": "Langkau ke kandungan utama"
+  "skipToContent": "Langkau ke kandungan utama",
+  "continue": "Teruskan ke Papan Pemuka"
 }

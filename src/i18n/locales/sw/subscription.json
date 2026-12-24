@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium ya Mwaka"
   },
   "features": {
-    "basicCheckins": "Kujisajili na Thera mara 3 kwa siku",
     "basicGrounding": "Zana za msingi za kutuliza na kupumua",
     "breathPacing": "Mazoezi ya kuratibu upumuaji",
     "readOnlyContent": "Maktaba ya rasilimali za afya ya akili",
@@ -18,12 +17,10 @@
     "contextAware": "Majibu yanayozingatia muktadha na kujifunza kutoka kwako",
     "nightMode": "Msaada wa usiku. upo pale ambapo ni vigumu zaidi",
     "humanCoaching": "Ufikiaji wa ushauri wa mtu mmoja na mwingine",
-    "prioritySupport": "Msaada wa kipaumbele na ufikiaji wa mapema wa vipengele vipya",
     "fourMonthsFree": "Miezi 4 bure. thamani bora"
   },
   "upgrade": {
     "title": "Pandisha hadi Premium",
-    "subtitle": "Fungua mkusanyiko wako kamili wa ustawi wa akili",
     "monthly": "Kila Mwezi",
     "yearly": "Kila Mwaka",
     "save": "Okoa {{percent}}%",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "Kikomo cha Matumizi Kimefikiwa",
-    "aiMessages": "Umetumia kujisajili kwako na Thera kwa leo",
     "spiral": "Umefikia kikomo chako cha kila siku cha Kuzuia Mzunguko",
     "calmNow": "Umefikia kikomo chako cha kila siku cha Tulia-Sasa",
     "upgradePrompt": "Pandisha kwa ufikiaji usio na kikomo"
@@ -138,5 +134,26 @@
     },
     "backToDashboard": "Rudi dashibodi",
     "heading": "Usajili"
+  },
+  "free": {
+    "back": "Rudi",
+    "yourPlan": "Mpango wako",
+    "shareText": "Theralink hunisaidia kutunza afya yangu ya akili. Ni bure.",
+    "copied": "Kiungo kimenakiliwa",
+    "theraDaily": "Thera, hadi majibu 100 kwa siku",
+    "moments": "Nyakati zote na Zana",
+    "checkins": "Kujisajili kwa kila siku na Maendeleo",
+    "library": "Maktaba na kozi",
+    "therapist": "Kuunganishwa na mtaalamu wako mwenyewe wa tiba",
+    "title": "Theralink ni bure",
+    "subtitle": "Kila kitu hapa chini ni chako, bila gharama.",
+    "planDetails": "Maelezo ya mpango",
+    "included": "Kilichojumuishwa",
+    "shareTitle": "Shiriki Theralink",
+    "shareBody": "Unamjua mtu ambaye inaweza kumsaidia? Mtumie kiungo chako.",
+    "shareButton": "Shiriki kiungo changu",
+    "plusNote": "Unataka kuzungumza na Thera zaidi? Thera Plus ni ya hiari: hadi majibu 1,000 kwa siku kwa £4.99 kwa mwezi.",
+    "plusLink": "Tazama Thera Plus",
+    "sessions": "Malipo ya vipindi na mtaalamu wa tiba hufanyika kwenye ukurasa wake wa kuweka nafasi."
   }
 }

@@ -2242,7 +2242,6 @@
     "dayOf": "{{total}}일 중 {{day}}일차",
     "cooldown": {
       "dayComplete": "{{day}}일차 완료 ✓",
-      "comeBackTomorrow": "내일 {{day}}일차를 위해 다시 오세요. 각 날은 이전 날을 완료한 지 24시간 후에 열려요.",
       "backToDashboard": "대시보드로 돌아가기"
     },
     "toasts": {
@@ -2319,9 +2318,6 @@
     "heading": "도구함",
     "intro": "실용적인 모든 것을 필요한 때에 따라 한곳에 정리했어요.",
     "finder": {
-      "heading": "지금 겪고 있는 일을 알려주세요",
-      "placeholder": "예: 일 생각을 멈출 수가 없어요",
-      "emptyText": "일치하는 내용을 아직 찾지 못했어요. 압도당하다, 화가 나다, 잠을 못 자다처럼 느낌 자체를 표현해 보세요.",
       "openLabel": "시작하기"
     },
     "sectionsAriaLabel": "도구함 섹션",
@@ -2330,9 +2326,7 @@
       "skills": "기술"
     },
     "exercisesHeading": "실습",
-    "exercisesIntro": "지금 힘든 순간을 위한 일회성 실습이에요. 열어서 해보면 몇 분 안에 변화를 느낄 수 있어요.",
     "skillsHeading": "기술",
-    "skillsIntro": "한 번이 아니라 반복해서 연습하는 것들이에요. 한 번에 끝나지 않고 반복이 필요하며, 다시 돌아올수록 더 쉬워져요.",
     "mainAriaLabel": "도구함",
     "skillMeta": "{{duration}}분 · 다시 연습하기",
     "titlePlain": "도구함",
@@ -2527,5 +2521,8 @@
       "burnout": "업무 번아웃"
     },
     "all": "전체"
+  },
+  "guide": {
+    "readMore": "라이브러리 가이드 읽기: {{title}}"
   }
 }

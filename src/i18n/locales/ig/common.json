@@ -16,7 +16,7 @@
     "moderation": "Nchịkwa",
     "admin": "Onye Nchịkwa Isi",
     "enterprise": "Enterprise",
-    "checkIn": "Ntinye Aka",
+    "checkIn": "Nnyocha",
     "clients": "Ndị Ahịa",
     "org": "Otu",
     "moderate": "Chịkwaa",
@@ -92,7 +92,7 @@
     "disconnect": "Kewapụ",
     "disconnecting": "Na-ekewapụ…",
     "disconnectConfirmTitle": "Kewapụ na {{name}}?",
-    "disconnectConfirmDesc": "Ị gaghị akọkọrịta ntinye aka, ọrụ e nyere, ma ọ bụ ozi na onye nduzi a ọzọ. Ị nwere ike ijikọgharị emesịa site n'ọkpụkpọ ọnụ. Nke a anaghị ehichapụ akaụntụ gị ma ọ bụ data gị.",
+    "disconnectConfirmDesc": "Ị gaghị akọkọrịta nnyocha, ọrụ e nyere, ma ọ bụ ozi na onye nduzi a ọzọ. Ị nwere ike ijikọgharị emesịa site n'ọkpụkpọ ọnụ. Nke a anaghị ehichapụ akaụntụ gị ma ọ bụ data gị.",
     "keepConnection": "Debe njikọ",
     "couldNotDisconnect": "Enweghị ike ikewapụ",
     "disconnected": "Ekewapụla",
@@ -319,7 +319,8 @@
     "searchOpen": "Chọọ",
     "searchClear": "Kpochapụ",
     "searchLabel": "Chọọ ngwá ọrụ na ihe enyemaka",
-    "searchPlaceholder": "Chọọ ihe enyemaka, ngwá ọrụ ma ọ bụ ihe ọ bụla..."
+    "searchPlaceholder": "Chọọ ihe enyemaka, ngwá ọrụ ma ọ bụ ihe ọ bụla...",
+    "searchSubmit": "Chọọ"
   },
   "installPrompt": {
     "inlineTitle": "Bulite ngwa a na ekwentị gị",
@@ -344,7 +345,7 @@
       "description": "Ụlọ gị maka akụrụngwa ọgwụgwọ, mmemme nduzi, nkwado ọkachamara na nzọụkwụ na-esote emere adaba gị."
     },
     "checkIn": {
-      "title": "Ntinye Aka Kwa Ụbọchị",
+      "title": "Nnyocha Kwa Ụbọchị",
       "description": "Ntabi anya nkenke ichọpụta otu ị dị, ka Theralink wee tụọ aro akụrụngwa, mmemme ma ọ bụ nkwado ziri ezi maka gị."
     },
     "tracks": {
@@ -389,11 +390,11 @@
     },
     "reflections": {
       "title": "Echiche M",
-      "description": "Hụ ma dee echiche onwe gị site na ntinye aka gị kwa ụbọchị. Ebe maka ịmara onwe gị na uto."
+      "description": "Hụ ma dee echiche onwe gị site na nnyocha gị kwa ụbọchị. Ebe maka ịmara onwe gị na uto."
     },
     "activity": {
       "title": "Omume & Usoro Oge",
-      "description": "Hụ akụkọ omume gị zuru oke ma soro usoro oge gị kwa ụbọchị gafere ntinye aka, nka, echiche, na ndị ọzọ."
+      "description": "Hụ akụkọ omume gị zuru oke ma soro usoro oge gị kwa ụbọchị gafere nnyocha, nka, echiche, na ndị ọzọ."
     },
     "notFound": {
       "title": "Ahụghị Peeji",
@@ -417,7 +418,7 @@
     },
     "progress": {
       "title": "Ọganihu & Nghọta",
-      "description": "Hụ usoro mmụọ, ịdigidere ntinye aka, na nghọta emere adaba gị site n'echiche gị kwa ụbọchị. ọganihu ahụike nzuzo gị n'ime oge."
+      "description": "Hụ usoro mmụọ, ịdigidere nnyocha, na nghọta emere adaba gị site n'echiche gị kwa ụbọchị. ọganihu ahụike nzuzo gị n'ime oge."
     },
     "therapistConsole": {
       "title": "Console onye nduzi",
@@ -529,7 +530,7 @@
     },
     "features": {
       "dailyCheckIn": {
-        "title": "Ntinye Aka Kwa Ụbọchị",
+        "title": "Nnyocha Kwa Ụbọchị",
         "description": "Dekọọ mmụọ gị na nrụgide n'ime erubeghị otu nkeji. Soro usoro mmetụta uche gị n'ime oge."
       },
       "talkToThera": {
@@ -582,7 +583,7 @@
       },
       "moodInsights": {
         "title": "Nghọta Mmụọ",
-        "description": "Nghọta AI dabere n'usoro ntinye aka gị na data mmetụta uche."
+        "description": "Nghọta AI dabere n'usoro nnyocha gị na data mmetụta uche."
       }
     },
     "goals": {
@@ -895,7 +896,9 @@
       "headingEmphasis": "n'uche gị?",
       "subtitle": "Họrọ opekata mpe otu ihe dị eziokwu ugbu a. Nke a na-akpụzi ilekwasị anya gị kwa ụbọchị, ị nwekwara ike ịgbanwe ya mgbe ọ bụla.",
       "customPlaceholder": "Tinye nke gị…",
-      "addButton": "Tinye"
+      "addButton": "Tinye",
+      "detailLabel": "Ntakịrị ọzọ banyere “{{label}}” (ọ bụghị iwu)",
+      "detailPlaceholder": "Ihe na-eme, na mgbe ọ na-apụtakarị"
     }
   },
   "notFound": {
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "Ndekọ ọhụrụ n'akwụkwọ ndekọ"
   },
-  "skipToContent": "Gaa na isi ọdịnaya"
+  "skipToContent": "Gaa na isi ọdịnaya",
+  "continue": "Gaa n'ihu na Dashboard"
 }

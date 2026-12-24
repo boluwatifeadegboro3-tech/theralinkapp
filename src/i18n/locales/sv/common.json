@@ -319,7 +319,8 @@
     "searchOpen": "Sök",
     "searchClear": "Rensa",
     "searchLabel": "Sök bland verktyg och resurser",
-    "searchPlaceholder": "Sök resurser, verktyg eller vad som helst..."
+    "searchPlaceholder": "Sök resurser, verktyg eller vad som helst...",
+    "searchSubmit": "Sök"
   },
   "installPrompt": {
     "inlineTitle": "Installera appen på din telefon",
@@ -895,7 +896,9 @@
       "headingEmphasis": "på ditt sinne?",
       "subtitle": "Välj minst en sak som känns sann just nu. Detta formar ditt dagliga fokus, och du kan ändra det när du vill.",
       "customPlaceholder": "Lägg till din egen…",
-      "addButton": "Lägg till"
+      "addButton": "Lägg till",
+      "detailLabel": "Lite mer om ”{{label}}” (valfritt)",
+      "detailPlaceholder": "Vad som händer, och när det brukar visa sig"
     }
   },
   "notFound": {
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "Nytt dagboksinlägg"
   },
-  "skipToContent": "Hoppa till huvudinnehållet"
+  "skipToContent": "Hoppa till huvudinnehållet",
+  "continue": "Fortsätt till instrumentpanelen"
 }

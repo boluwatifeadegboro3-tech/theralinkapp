@@ -319,7 +319,8 @@
     "searchOpen": "খুঁজুন",
     "searchClear": "মুছুন",
     "searchLabel": "টুল ও উপকরণ খুঁজুন",
-    "searchPlaceholder": "উপকরণ, টুল বা যেকোনো কিছু খুঁজুন..."
+    "searchPlaceholder": "উপকরণ, টুল বা যেকোনো কিছু খুঁজুন...",
+    "searchSubmit": "খুঁজুন"
   },
   "installPrompt": {
     "inlineTitle": "আপনার ফোনে অ্যাপ ইনস্টল করুন",
@@ -895,7 +896,9 @@
       "headingEmphasis": "কী আছে?",
       "subtitle": "এখন সত্য মনে হয় এমন কমপক্ষে একটি বিষয় বেছে নিন। এটি আপনার দৈনিক ফোকাস নির্ধারণ করে, এবং আপনি যেকোনো সময় এটি পরিবর্তন করতে পারেন।",
       "customPlaceholder": "আপনার নিজের যুক্ত করুন…",
-      "addButton": "যুক্ত করুন"
+      "addButton": "যুক্ত করুন",
+      "detailLabel": "\"{{label}}\" নিয়ে আরেকটু (ঐচ্ছিক)",
+      "detailPlaceholder": "কী হচ্ছে, আর সাধারণত কখন দেখা দেয়"
     }
   },
   "notFound": {
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "নতুন জার্নাল এন্ট্রি"
   },
-  "skipToContent": "মূল বিষয়বস্তুতে যান"
+  "skipToContent": "মূল বিষয়বস্তুতে যান",
+  "continue": "ড্যাশবোর্ডে যান"
 }

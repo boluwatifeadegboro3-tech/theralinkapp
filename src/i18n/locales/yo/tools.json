@@ -284,7 +284,7 @@
           },
           "joy-menu": {
             "title": "Àtòjọ Ayọ̀",
-            "description": "Àtòjọ kúkúrú ti àwọn ohun tí ń gbé ọ ga, tí ó ṣetán fún àwọn ọjọ́ rírẹlẹ̀",
+            "description": "Àtòjọ kúkúrú ti àwọn ohun tí ń gbé ọ ga, tí ó ṣetán fún àwọn ọjọ́ ìrẹ̀wẹ̀sì",
             "time": "6 ìṣ"
           },
           "sleep-wind-down": {
@@ -2329,7 +2329,6 @@
     "dayOf": "Ọjọ́ {{day}} nínú {{total}}",
     "cooldown": {
       "dayComplete": "Ọjọ́ {{day}} ti parí ✓",
-      "comeBackTomorrow": "Padà bọ̀ wá ní ọ̀la fún Ọjọ́ {{day}}. Ọjọ́ kọ̀ọ̀kan máa ṣí wákàtí 24 lẹ́yìn tí ó bá parí èyí tí ó ṣáájú rẹ̀.",
       "backToDashboard": "Padà Sí Dáṣíbodù"
     },
     "toasts": {
@@ -2406,9 +2405,6 @@
     "heading": "Ohun Èlò",
     "intro": "Gbogbo ohun tó wúlò ní ibì kan, a tò ó bí o ṣe máa nílò rẹ̀.",
     "finder": {
-      "heading": "Sọ fún wa ní kúkúrú ohun tí o ń la kọjá",
-      "placeholder": "Gbólóhùn kan tàbí méjì tó, f.à. ìrònú tí ń lọ kíákíá kí o tó sùn, tàbí ìbẹ̀rù iṣẹ́ ọ̀la",
-      "emptyText": "Kò sí ohun tí ó bá àwọn ọ̀rọ̀ wọ̀nyí mu síbẹ̀. Gbìyànjú láti ṣàpèjúwe ìmọ̀lára náà fúnra rẹ̀, bí ipọ̀jù, ìbínú tàbí àìlè sùn.",
       "openLabel": "Bẹ̀rẹ̀"
     },
     "sectionsAriaLabel": "Àwọn Apá Ohun Èlò",
@@ -2417,9 +2413,7 @@
       "skills": "Àwọn Ọgbọ́n"
     },
     "exercisesHeading": "Àwọn Eré Ìdárayá",
-    "exercisesIntro": "Àwọn eré ìdárayá ẹ̀ẹ̀kan fún àsìkò tí ó le báyìí. O ṣí ọ̀kan, o ṣe é, o sì nímọ̀lára ìyàtọ̀ ní ìṣẹ́jú díẹ̀.",
     "skillsHeading": "Àwọn Ọgbọ́n",
-    "skillsIntro": "Àwọn nǹkan tí o ń ṣe àṣà ju ẹ̀ẹ̀kan lọ. Wọ́n nílò àtúnṣe dípò ìgbà kan, wọ́n sì máa rọrùn sí i ní ìgbà kọ̀ọ̀kan tí o bá padà bọ̀.",
     "mainAriaLabel": "Ohun Èlò",
     "skillMeta": "{{duration}} ìṣ · ṣe àṣà padà",
     "titlePlain": "Àpótí ohun èlò",
@@ -2519,7 +2513,7 @@
     "alsoHelps": "Àwọn eré ìdárayá tí ó bá a mu",
     "topics": {
       "anxiety": "Àníyàn àti másùnmáwo",
-      "low": "Ìmọ̀lára Rírẹlẹ̀",
+      "low": "Ìmọ̀lára Ìrẹ̀wẹ̀sì",
       "overthinking": "Àríwò-Ìrònú",
       "grounding": "Ìdúróṣinṣin Lẹ́yìn Ìpalára Ọkàn",
       "grief": "Ìṣọ̀fọ̀ àti Ìpàdánù",
@@ -2527,5 +2521,8 @@
       "burnout": "Àárẹ̀ Agbára Iṣẹ́"
     },
     "all": "Gbogbo rẹ̀"
+  },
+  "guide": {
+    "readMore": "Ka ìtọ́sọ́nà inú Ilé Ìkàwé: {{title}}"
   }
 }

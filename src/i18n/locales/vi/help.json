@@ -34,7 +34,6 @@
   },
   "grounding": {
     "title": "Kỹ thuật giữ vững tinh thần",
-    "subtitle": "Hãy thử những kỹ thuật đơn giản này để giúp làm dịu hệ thần kinh của bạn ngay bây giờ.",
     "tip1": "Thở chậm: hít vào 4 giây, thở ra 6 giây (lặp lại 5 lần).",
     "tip2": "Gọi tên 5 thứ bạn nhìn thấy, 4 thứ bạn cảm nhận, 3 thứ bạn nghe thấy.",
     "tip3": "Di chuyển đến một nơi an toàn hơn, sáng sủa hơn nếu có thể.",
@@ -90,5 +89,17 @@
     "titleNamed": "Hỗ trợ từ {{org}}",
     "line": "Đường dây hỗ trợ nhân viên",
     "contact": "Người phụ trách sức khỏe tinh thần"
+  },
+  "safetyPlan": {
+    "makeTitle": "Lập kế hoạch ứng phó khủng hoảng",
+    "makeBody": "Tốt nhất là làm vào một ngày bình tĩnh hơn. Sau đó kế hoạch sẽ ở đây bất cứ khi nào bạn cần.",
+    "helps": "Điều giúp ích cho tôi",
+    "around": "Những người và nơi để ở gần",
+    "safer": "Giữ không gian của tôi an toàn hơn",
+    "reasons": "Điều quan trọng với tôi",
+    "title": "Kế hoạch ứng phó khủng hoảng của tôi",
+    "edit": "Chỉnh sửa",
+    "people": "Những người tôi có thể gọi",
+    "call": "Gọi {{name}}"
   }
 }

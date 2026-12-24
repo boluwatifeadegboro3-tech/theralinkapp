@@ -871,7 +871,9 @@
       "headingEmphasis": "na myśli?",
       "subtitle": "Wybierz przynajmniej jedną rzecz, która wydaje Ci się teraz prawdziwa. To kształtuje Twoje codzienne skupienie i możesz to zmienić w dowolnym momencie.",
       "customPlaceholder": "Dodaj własną…",
-      "addButton": "Dodaj"
+      "addButton": "Dodaj",
+      "detailLabel": "Trochę więcej o „{{label}}” (opcjonalnie)",
+      "detailPlaceholder": "Co się dzieje i kiedy zwykle się to pojawia"
     }
   },
   "notFound": {
@@ -1075,7 +1077,8 @@
     "searchOpen": "Szukaj",
     "searchClear": "Wyczyść",
     "searchLabel": "Szukaj narzędzi i materiałów",
-    "searchPlaceholder": "Szukaj materiałów, narzędzi lub czegokolwiek..."
+    "searchPlaceholder": "Szukaj materiałów, narzędzi lub czegokolwiek...",
+    "searchSubmit": "Szukaj"
   },
   "installPrompt": {
     "inlineTitle": "Zainstaluj aplikację na telefonie",
@@ -1453,5 +1456,6 @@
   "journalNewEntry": {
     "pageTitle": "Nowy wpis w dzienniku"
   },
-  "skipToContent": "Przejdź do głównej treści"
+  "skipToContent": "Przejdź do głównej treści",
+  "continue": "Przejdź do panelu"
 }

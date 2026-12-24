@@ -339,7 +339,6 @@
     "circles": "Shiga zaman rukuni da aka kula dashi tare da wasu da suke fuskantar ƙalubale kamanta. Raba gogewa da koyi daga juna a wuri mai aminci.",
     "assessments": "Takardun tambayoyi da shaida ta tabbatar (PHQ-9, GAD-7, WHO-5) don auna baƙin ciki mai tsanani, damuwa, da lafiyar rai a tsawon lokaci.",
     "skillPractice": "Ƙanana atisaye kamar dabarun numfashi da kwantar da hankali. Atisaye na gina kayan aikin lafiyar hankalinka.",
-    "trends": "Duba yadda yanayin raini da matsin lambarka suke canzawa cikin lokaci. Alamu na taimaka maka fahimtar abin da yake shafar lafiyar raini.",
     "focusAreas": "Fahimta da AI ta ƙirƙira game da ci gabanka da wuraren da za a fifita bisa manufofinka da rajistocinka.",
     "dailyQuote": "Abun ciki mai ƙarfafawa na musamman bisa abin da kake aiki ta cikinsa.",
     "favorites": "Samun sauƙin shiga zuwa fasahohi, sassa, ko kayan aiki da ka yiwa alama a matsayin abokin zama.",
@@ -348,7 +347,6 @@
     "continueTrack": "Ci gaba daga inda ka tsaya a hanyar koyo naka na yanzu.",
     "referral": "Raba lambar gayyatarka da abokai. Ku biyu za ku samu kwanakin premium kyauta.",
     "therapistConnection": "Haɗu da mai ba da shawarwarin kwantar da hankali mai lasisi don jagora ta ƙwararru tare da tafiyar taimakon kai naka.",
-    "therapistAssignments": "Ayyuka da atisaye da mai ba ka shawarwarin kwantar da hankali ya bayar don atisaye tsakanin zamuna.",
     "therapistChat": "Aika saƙonni masu aminci zuwa mai ba ka shawarwarin kwantar da hankali da aka haɗa.",
     "spiral": "Kayan aikin tallafin gaggawa na nan take. Na jagoranta ka ta numfashi, sarrafa tunani, da kwantar da hankali cikin ƙasa da minti 7.",
     "insights": "Alamu da AI ta ƙirƙira daga rajistocinka, gano yanayi kuma bayar da shawarar wuraren mayar hankali."
@@ -612,7 +610,6 @@
     "dashboardBody": "Duba abokan ciniki masu aiki, wanda ke buƙatar kulawa, tunani a jira, da zamuna masu zuwa. duka an yiwa launi bisa gaggawa.",
     "clientTitle": "Wurin Aikin Abokin Ciniki",
     "clientBody": "Zaɓi duk wani abokin ciniki don ganin bayyaninsa, shirin zaman, bayanai, da ayyukan tsakanin zamuna. duka a wuri guda.",
-    "activityTitle": "Bin Diddigin Tsakanin Zamuna",
     "activityBody": "A cikin wurin aikin kowane abokin ciniki, tab na Ayyuka na nuna rajistoci, tunani, da ma'aunin shigowa da kallo guda.",
     "prepTitle": "Shirin Zaman & Bayanai",
     "prepBody": "Ƙirƙiri taƙaitawar shirin zaman da AI kuma sarrafa bayanai kai tsaye daga wurin aikin abokin ciniki. Babu canza kallo.",
@@ -2238,8 +2235,6 @@
     "fewDaysSince": "Ƴan kwanaki sun shude. Babu matsin lamba. Kawai farin ciki kana nan.",
     "moodLow": "Yau yana jin nauyi. Ka tafi a hankali da kanka.",
     "moodMidLow": "Rana mai girgiza fiye. Za mu riƙe abubuwa ƙanana.",
-    "moodMid": "Irin ranar tsayawa.",
-    "moodHigh": "Rana mai sauƙi. ya cancanci lura.",
     "goodMorning": "Barka da safiya",
     "goodAfternoon": "Barka da rana",
     "goodEvening": "Barka da yamma",
@@ -2747,7 +2742,6 @@
     },
     "scoreCard": {
       "title": "Makin Lafiyar Rai",
-      "notEnoughData": "Babu isashen rajista a wannan zangon tukuna don nuna maki. Ana buƙatar aƙalla 3 tare da ƙimar yanayin rai, barci, matsin lamba ko ƙarfi.",
       "vsPrevious": "idan an kwatanta da {{range}} na baya",
       "description": "Maki daga 0–100 na yadda ka auna yadda kake ji, matsin lamba, barci, rayuwar yau da kullum da jurewa, matsakaicinsu a wannan zangon."
     },
@@ -3494,7 +3488,6 @@
       "add": "Ƙara"
     },
     "day2": {
-      "instructions": "Yi atisayen numfashi 4-7-8: Sha iska na daƙiƙoƙi 4, riƙe na 7, fitar na 8. Kammala zagaye 4.",
       "startBreathing": "Fara Numfashi",
       "continue": "Ci Gaba",
       "completedCycles": "✓ Aiki mai kyau na kammala duk zagaye 4!"
@@ -3943,5 +3936,14 @@
     "tapToGoOn": "Taɓa amsa don ci gaba",
     "previous": "Na baya",
     "skip": "Tsallake wannan"
+  },
+  "invitationLink": {
+    "many": "Gayyata {{count}} daga masu ba da shawarwarin kwantar da hankali suna jira",
+    "one": "Ka sami gayyatar haɗuwa daga {{name}}",
+    "oneNoName": "Ka sami gayyatar haɗuwa daga wani mai ba da shawarwarin kwantar da hankali",
+    "review": "Duba"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Sabon rubutun diary"
   }
 }

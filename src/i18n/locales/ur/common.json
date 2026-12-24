@@ -111,10 +111,10 @@
     "request": "درخواست",
     "requestSession": "سیشن کی درخواست کریں",
     "proposedTime": "تجویز کردہ وقت:",
-    "addNotePlaceholder": "اپنے معالج کے لیے ایک نوٹ شامل کریں (ایچھک)…",
+    "addNotePlaceholder": "اپنے معالج کے لیے ایک نوٹ شامل کریں (اختیاری)…",
     "sendRequest": "درخواست بھیجیں",
     "completeAssignment": "اسائنمنٹ مکمل کریں",
-    "completionNotePlaceholder": "کوئی عکاسی یا نوٹس شیئر کریں (ایچھک)…",
+    "completionNotePlaceholder": "کوئی عکاسی یا نوٹس شیئر کریں (اختیاری)…",
     "requestConfirmSoon": "آپ کا معالج جلد تصدیق کرے گا۔",
     "assignmentCompleted": "اسائنمنٹ مکمل ہو گئی!",
     "couldNotCompleteAssignment": "اسائنمنٹ مکمل نہیں ہو سکی۔",
@@ -319,7 +319,8 @@
     "searchOpen": "تلاش کریں",
     "searchClear": "صاف کریں",
     "searchLabel": "ٹولز اور وسائل تلاش کریں",
-    "searchPlaceholder": "وسائل، ٹولز یا کچھ بھی تلاش کریں..."
+    "searchPlaceholder": "وسائل، ٹولز یا کچھ بھی تلاش کریں...",
+    "searchSubmit": "تلاش کریں"
   },
   "installPrompt": {
     "inlineTitle": "اپنے فون پر ایپ انسٹال کریں",
@@ -875,8 +876,8 @@
     },
     "context": {
       "question": "شروع کرنے سے پہلے کوئی چیز جو آپ ہمیں بتانا چاہیں؟",
-      "placeholder": "ایچھک۔ کوئی بھی چیز شیئر کریں جو آپ کے تجربے کو ذاتی نوعیت دینے میں ہماری مدد کرے۔",
-      "therapistPlaceholder": "ایچھک۔ ہمیں اپنی پریکٹس، کلائنٹ بیس، یا لکشیوں کے بارے میں بتائیں۔"
+      "placeholder": "اختیاری۔ کوئی بھی چیز شیئر کریں جو آپ کے تجربے کو ذاتی نوعیت دینے میں ہماری مدد کرے۔",
+      "therapistPlaceholder": "اختیاری۔ ہمیں اپنی پریکٹس، کلائنٹ بیس، یا لکشیوں کے بارے میں بتائیں۔"
     }
   },
   "lensToggle": {
@@ -895,7 +896,9 @@
       "headingEmphasis": "کیا رہا ہے؟",
       "subtitle": "کم از کم ایک چیز منتخب کریں جو ابھی سچ لگتی ہے۔ یہ آپ کا روزانہ فوکس شکل دیتا ہے، اور آپ کسی بھی وقت اسے تبدیل کر سکتے ہیں۔",
       "customPlaceholder": "اپنا شامل کریں…",
-      "addButton": "شامل کریں"
+      "addButton": "شامل کریں",
+      "detailLabel": "“{{label}}” کے بارے میں تھوڑا اور (اختیاری)",
+      "detailPlaceholder": "کیا ہو رہا ہے، اور یہ عموماً کب سامنے آتا ہے"
     }
   },
   "notFound": {
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "جرنل میں نئی تحریر"
   },
-  "skipToContent": "مرکزی مواد پر جائیں"
+  "skipToContent": "مرکزی مواد پر جائیں",
+  "continue": "ڈیش بورڈ پر جائیں"
 }

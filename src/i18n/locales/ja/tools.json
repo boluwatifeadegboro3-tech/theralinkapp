@@ -2242,7 +2242,6 @@
     "dayOf": "{{day}}日目 / {{total}}日中",
     "cooldown": {
       "dayComplete": "{{day}}日目完了 ✓",
-      "comeBackTomorrow": "{{day}}日目は明日お戻りください。前の日を完了してから24時間後に、次の日が開放されます。",
       "backToDashboard": "ダッシュボードに戻る"
     },
     "toasts": {
@@ -2319,9 +2318,6 @@
     "heading": "ツールキット",
     "intro": "実用的なものを一か所に、必要な場面ごとに整理しています。",
     "finder": {
-      "heading": "今どんな状況か教えてください",
-      "placeholder": "例：仕事のことが頭から離れません",
-      "emptyText": "その言葉に合うものはまだ見つかりませんでした。「圧倒されている」「怒っている」「眠れない」など、感情そのものを表す言葉で試してみてください。",
       "openLabel": "始める"
     },
     "sectionsAriaLabel": "ツールキットのセクション",
@@ -2330,9 +2326,7 @@
       "skills": "スキル"
     },
     "exercisesHeading": "エクササイズ",
-    "exercisesIntro": "今つらい瞬間のための、一回完結のエクササイズです。開いて取り組めば、数分で変化を感じられます。",
     "skillsHeading": "スキル",
-    "skillsIntro": "何度も繰り返し練習するものです。一度きりではなく、繰り返しが必要で、戻ってくるたびに少しずつ楽になります。",
     "mainAriaLabel": "ツールキット",
     "skillMeta": "{{duration}}分 · また練習する",
     "titlePlain": "ツールキット",
@@ -2527,5 +2521,8 @@
       "burnout": "仕事の燃え尽き"
     },
     "all": "すべて"
+  },
+  "guide": {
+    "readMore": "ライブラリのガイドを読む：{{title}}"
   }
 }

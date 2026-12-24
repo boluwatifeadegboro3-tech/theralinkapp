@@ -40,7 +40,7 @@
     "exercises": "工具箱",
     "myTherapist": "我的治療師",
     "myProgramme": "我的方案",
-    "library": "資料庫",
+    "library": "知識庫",
     "focusAreas": "關注領域",
     "settings": "設定",
     "group": {
@@ -319,7 +319,8 @@
     "searchOpen": "搜尋",
     "searchClear": "清除",
     "searchLabel": "搜尋工具和資源",
-    "searchPlaceholder": "搜尋資源、工具或任何內容…"
+    "searchPlaceholder": "搜尋資源、工具或任何內容…",
+    "searchSubmit": "搜尋"
   },
   "installPrompt": {
     "inlineTitle": "在手機上安裝應用",
@@ -632,7 +633,7 @@
           "body": "針對你當下處境的簡短實用步驟"
         },
         "library": {
-          "title": "資料庫與課程",
+          "title": "知識庫與課程",
           "body": "短篇文章和循序漸進的課程"
         },
         "circles": {
@@ -895,7 +896,9 @@
       "headingEmphasis": "在想什麼？",
       "subtitle": "選擇至少一項此刻真實感受到的內容。這將影響您的每日關注重點，您可以隨時更改。",
       "customPlaceholder": "新增您自己的內容…",
-      "addButton": "新增"
+      "addButton": "新增",
+      "detailLabel": "再多說一點關於「{{label}}」的情況（選填）",
+      "detailPlaceholder": "正在發生什麼，通常在什麼時候出現"
     }
   },
   "notFound": {
@@ -1157,7 +1160,7 @@
   "smartSearch": {
     "crisisBody": "如果你可能不安全，隨時都有真人可以立即提供協助。",
     "getHelp": "立即獲取幫助",
-    "kindRead": "資料庫",
+    "kindRead": "知識庫",
     "start": "開始",
     "metaTitle": "搜尋 | Theralink",
     "metaDescription": "針對你正在經歷的事，找到合適的協助。",
@@ -1226,7 +1229,7 @@
     "theraDaily": "Thera，每天最多 100 則回覆",
     "moments": "所有「時刻」和工具箱",
     "checkins": "每日簽到和進展",
-    "library": "資料庫和課程",
+    "library": "知識庫和課程",
     "therapist": "與你自己的治療師建立連結",
     "title": "Theralink 是免費的",
     "subtitle": "以下全部都是你的，完全免費。",
@@ -1436,7 +1439,7 @@
     "turnOff": "關閉"
   },
   "guide": {
-    "readMore": "閱讀資料庫指南：{{title}}"
+    "readMore": "閱讀知識庫指南：{{title}}"
   },
   "changeFailed": {
     "body": "該變更沒有儲存。請再試一次。"
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "新增日記"
   },
-  "skipToContent": "跳到主要內容"
+  "skipToContent": "跳到主要內容",
+  "continue": "繼續前往儀表板"
 }

@@ -2329,7 +2329,6 @@
     "dayOf": "Rana {{day}} na {{total}}",
     "cooldown": {
       "dayComplete": "Rana {{day}} an kammala ✓",
-      "comeBackTomorrow": "Koma gobe don Rana {{day}}. Kowace rana na buɗe awa 24 bayan kammala ta baya.",
       "backToDashboard": "Koma zuwa Dashboard"
     },
     "toasts": {
@@ -2406,9 +2405,6 @@
     "heading": "Kayan Aiki",
     "intro": "Duk abin amfani a wuri ɗaya, an tsara shi bisa lokacin da kake buƙatar sa.",
     "finder": {
-      "heading": "Gaya mana a gajarce abin da kake fuskanta",
-      "placeholder": "Jimla ɗaya ko biyu ya isa, misali tunani mai gudu kafin barci, ko tsoron aiki gobe",
-      "emptyText": "Babu abin da ya dace da waɗancan kalmomi tukuna. Gwada bayyana jin kanta, kamar an mamaye ni, fushi ko ba zan iya barci ba.",
       "openLabel": "Fara"
     },
     "sectionsAriaLabel": "Sassan kayan aiki",
@@ -2417,9 +2413,7 @@
       "skills": "Fasahohi"
     },
     "exercisesHeading": "Atisaye",
-    "exercisesIntro": "Atisaye guda don lokacin da yake wahala yanzu. Ka buɗe guda, ka yi shi, kuma ka ji bambanci cikin ƴan minti.",
     "skillsHeading": "Fasahohi",
-    "skillsIntro": "Abubuwan da kake yin atisaye dasu fiye da sau ɗaya. Suna buƙatar maimaitawa maimakon gwaji guda, kuma suna sauƙewa kowane lokaci da kake dawowa.",
     "mainAriaLabel": "Kayan Aiki",
     "skillMeta": "minti {{duration}} · sake yin atisaye",
     "titlePlain": "Kayan Aiki",
@@ -2527,5 +2521,8 @@
       "burnout": "Gajiyar kai na aiki"
     },
     "all": "Duka"
+  },
+  "guide": {
+    "readMore": "Karanta jagorar Laburare: {{title}}"
   }
 }
