@@ -3,16 +3,11 @@ import { motion } from 'framer-motion';
 import { Lock, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { haptics } from '@/utils/haptics';
-import { CRISIS_KEYWORDS } from './types';
+import { scanForCrisisLanguage } from '@/lib/riskDetection';
 import { useTranslation } from 'react-i18next';
 
 interface DumpPhaseProps {
   onComplete: (text: string | null, shareWithThera: boolean, hasCrisisContent?: boolean) => void;
-}
-
-function detectCrisisContent(text: string): boolean {
-  const lower = text.toLowerCase();
-  return CRISIS_KEYWORDS.some(keyword => lower.includes(keyword));
 }
 
 export function DumpPhase({ onComplete }: DumpPhaseProps) {
@@ -29,7 +24,7 @@ export function DumpPhase({ onComplete }: DumpPhaseProps) {
     if (text.trim()) {
       setLocked(true);
       haptics.tap();
-      const hasCrisis = detectCrisisContent(text);
+      const hasCrisis = scanForCrisisLanguage(text).flagged;
       setTimeout(() => onComplete(text.trim(), false, hasCrisis), 1200);
     }
   };
@@ -38,7 +33,7 @@ export function DumpPhase({ onComplete }: DumpPhaseProps) {
     if (text.trim()) {
       setLocked(true);
       haptics.tap();
-      const hasCrisis = detectCrisisContent(text);
+      const hasCrisis = scanForCrisisLanguage(text).flagged;
       setTimeout(() => onComplete(text.trim(), true, hasCrisis), 1200);
     }
   };
