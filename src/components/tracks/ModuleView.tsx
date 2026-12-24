@@ -105,6 +105,7 @@ export function ModuleView({
               onLessonState={setLessonState}
               initialLessonIndex={initialLessonIndex}
               onLessonIndexChange={onLessonIndexChange}
+              courseName={track.name}
             />
 
 

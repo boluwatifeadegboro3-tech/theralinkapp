@@ -33,6 +33,7 @@ import { toLessonBlocks } from '@/lib/lessonText';
 import { formatGuideDate, guideUpdated, relatedGuides } from '@/lib/guideSeo';
 import { CircleLinks, type CircleLinkItem } from '@/components/layout/CircleLinks';
 import { sectionPhoto } from '@/components/tools/sectionPhotos';
+import { circlePhotos } from '@/lib/circlePhotos';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import anxietyPhoto from '@/assets/topic-anxiety.webp';
 import lowMoodPhoto from '@/assets/topic-low-mood.webp';
@@ -231,19 +232,6 @@ function closelyRelatedReads(g: GuideListing, all: GuideListing[]): GuideListing
   return out.slice(0, 3);
 }
 
-/** A calm photo for a small circle, different for each item in a row. */
-const CIRCLE_PHOTOS = Object.values(MOMENT_IMAGES);
-function circlePhotos(keys: string[]): string[] {
-  const used = new Set<number>();
-  return keys.map((key) => {
-    let h = 0;
-    for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-    let i = h % CIRCLE_PHOTOS.length;
-    while (used.has(i) && used.size < CIRCLE_PHOTOS.length) i = (i + 1) % CIRCLE_PHOTOS.length;
-    used.add(i);
-    return CIRCLE_PHOTOS[i];
-  });
-}
 
 /**
  * /library — On-demand reading. Describe what you are looking for and the
