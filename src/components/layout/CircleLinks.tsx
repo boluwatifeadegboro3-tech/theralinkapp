@@ -25,7 +25,7 @@ export function CircleLinks({ items, label, size = 'md' }: { items: CircleLinkIt
             className="group flex flex-col items-center gap-1.5 rounded-2xl pt-1 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span className={`block ${ring} overflow-hidden rounded-full border-2 border-card shadow-[0_1px_4px_rgba(0,0,0,0.12)] transition-transform group-hover:scale-[1.03] motion-reduce:transform-none`}>
-              <img src={item.image} alt="" aria-hidden="true" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+              <img src={item.image} alt="" aria-hidden="true" decoding="async" className="h-full w-full object-cover" />
             </span>
             <span className="line-clamp-3 text-[12.5px] font-medium leading-tight text-foreground">{item.label}</span>
             {item.sub && <span className="text-[10.5px] font-bold uppercase tracking-[0.06em] text-sage">{item.sub}</span>}

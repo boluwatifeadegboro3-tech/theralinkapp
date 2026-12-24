@@ -205,18 +205,44 @@ const PRACTICE_LABEL: Record<string, string> = {
   people: 'People and connection',
 };
 
+const STOP = new Set('about after again also because before being between could does doing every feel feeling feels from have having help helps into just know like living makes many more most much never often only other over really same should some still such than that their them then there these they thing things this those through very what when where which while with without would your yours yourself'.split(' '));
+const stems = (text: string) => new Set((text.toLowerCase().match(/[a-z]{4,}/g) ?? []).filter((w) => !STOP.has(w)).map((w) => w.slice(0, 6)));
+
 /**
- * Up to three reads on the same subject: the same subtopic first, then the
- * closest matches in the same area. Nothing from unrelated areas.
+ * Up to three reads on the same subject: the same subtopic first, then reads
+ * in the same area that share at least two real words with this one. Reads
+ * that only share an area of life are left out.
  */
 function closelyRelatedReads(g: GuideListing, all: GuideListing[]): GuideListing[] {
   const cat = 'category' in g ? g.category : undefined;
   const sub = 'subtopic' in g ? g.subtopic : undefined;
+  const mine = stems(`${g.title} ${g.title} ${g.summary}`);
+  const shared = (o: GuideListing) => { let n = 0; for (const w of stems(`${o.title} ${o.summary}`)) if (mine.has(w)) n += 1; return n; };
+  const inArea = (o: GuideListing) => !cat || ('category' in o && (o.category === cat || o.alsoIn?.some((a) => a.category === cat)));
   const sameSub = sub && cat ? all.filter((o) => o.id !== g.id && subtopicFor(o, cat) === sub) : [];
-  const near = relatedGuides(g, all, 8).filter((o) => !cat || ('category' in o && (o.category === cat || o.alsoIn?.some((a) => a.category === cat))));
+  const near = all
+    .filter((o) => o.id !== g.id && inArea(o))
+    .map((o) => ({ o, n: shared(o) }))
+    .filter((x) => x.n >= 2)
+    .sort((x, y) => y.n - x.n)
+    .map((x) => x.o);
   const out: GuideListing[] = [];
-  for (const o of [...sameSub, ...near]) if (!out.some((x) => x.id === o.id)) out.push(o);
+  for (const o of [...sameSub, ...near]) if (!out.some((x) => x.id === o.id || x.title === o.title)) out.push(o);
   return out.slice(0, 3);
+}
+
+/** A calm photo for a small circle, different for each item in a row. */
+const CIRCLE_PHOTOS = Object.values(MOMENT_IMAGES);
+function circlePhotos(keys: string[]): string[] {
+  const used = new Set<number>();
+  return keys.map((key) => {
+    let h = 0;
+    for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    let i = h % CIRCLE_PHOTOS.length;
+    while (used.has(i) && used.size < CIRCLE_PHOTOS.length) i = (i + 1) % CIRCLE_PHOTOS.length;
+    used.add(i);
+    return CIRCLE_PHOTOS[i];
+  });
 }
 
 /**
@@ -554,6 +580,9 @@ export default function Library() {
             ...(course ? [{ to: `/tracks?trackId=${course.id}`, label: read(course.name), sub: t('libraryPage.nextCourse', 'Course'), image: cosyPhoto }] : []),
           ];
           const related = closelyRelatedReads(guide, ALL_READS);
+          const tryPhotos = circlePhotos(tryItems.map((i) => i.to));
+          tryItems.forEach((item, i) => { item.image = tryPhotos[i]; });
+          const relatedPhotos = circlePhotos(related.map((r) => `${r.id}-read`));
           return (
             <div className="mt-10 border-t border-border pt-6">
               <section aria-labelledby="try-this-now">
@@ -564,7 +593,7 @@ export default function Library() {
                 <section aria-labelledby="guide-related" className="mt-6">
                   <h2 id="guide-related" className="mb-3 font-display text-[19px] text-foreground">{t('libraryPage.relatedReads', 'Related reads')}</h2>
                   <CircleLinks
-                    items={related.map((r) => ({ to: `/library/${r.id}`, label: read(r.title), sub: t('libraryPage.minShort', { count: r.minutes, defaultValue: '{{count}} min' }), image: GUIDE_PHOTOS[r.id] ?? areaPhoto('category' in r && r.category ? r.category : guide.category) ?? cosyPhoto }))}
+                    items={related.map((r, i) => ({ to: `/library/${r.id}`, label: read(r.title), sub: t('libraryPage.minShort', { count: r.minutes, defaultValue: '{{count}} min' }), image: GUIDE_PHOTOS[r.id] ?? relatedPhotos[i] }))}
                     label={t('libraryPage.relatedReads', 'Related reads')}
                     size="sm"
                   />
@@ -670,17 +699,21 @@ export default function Library() {
                 <div className="mt-3">
                   <CircleLinks
                     label={picks.length ? t('libraryPage.pickedReads', 'Reads picked for you') : t('libraryPage.startHereReads', 'Start here reads')}
-                    items={[
-                      ...picks,
-                      ...START_HERE_GUIDES.map((id) => LIBRARY_LIST.find((g) => g.id === id))
-                        .filter((g): g is GuideListing => !!g && !picks.some((p) => p.guide.id === g.id))
-                        .map((guide) => ({ guide, reason: '', momentPath: undefined as string | undefined })),
-                    ].slice(0, 6).map(({ guide: g, reason, momentPath }) => ({
-                      to: `/library/${g.id}`,
-                      label: read(g.title),
-                      sub: reason || t('libraryPage.minShort', { count: g.minutes, defaultValue: '{{count}} min' }),
-                      image: (momentPath && momentImageForPath(momentPath)) || GUIDE_PHOTOS[g.id] || areaPhoto(g.category) || cosyPhoto,
-                    }))}
+                    items={(() => {
+                      const list = [
+                        ...picks,
+                        ...START_HERE_GUIDES.map((id) => LIBRARY_LIST.find((g) => g.id === id))
+                          .filter((g): g is GuideListing => !!g && !picks.some((p) => p.guide.id === g.id))
+                          .map((guide) => ({ guide, reason: '', momentPath: undefined as string | undefined })),
+                      ].slice(0, 6);
+                      const photos = circlePhotos(list.map((x) => x.guide.id));
+                      return list.map(({ guide: g, reason, momentPath }, i) => ({
+                        to: `/library/${g.id}`,
+                        label: read(g.title),
+                        sub: reason || t('libraryPage.minShort', { count: g.minutes, defaultValue: '{{count}} min' }),
+                        image: (momentPath && momentImageForPath(momentPath)) || GUIDE_PHOTOS[g.id] || photos[i],
+                      }));
+                    })()}
                   />
                 </div>
               </section>
