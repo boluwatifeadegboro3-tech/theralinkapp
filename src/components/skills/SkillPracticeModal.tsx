@@ -1,3 +1,4 @@
+import { useReading } from '@/hooks/useReading';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -30,6 +31,7 @@ export function SkillPracticeModal({
   onClose, 
   onComplete 
 }: SkillPracticeModalProps) {
+  const { read } = useReading();
   const say = useSay();
   const { t } = useTranslation('skills');
   const [step, setStep] = useState<Step>('intro');
@@ -114,17 +116,17 @@ export function SkillPracticeModal({
     return null;
   }
 
-  const instructionSteps = skill.instructions.split(/\\n|\n/).filter(Boolean);
+  const instructionSteps = skill.instructions.split(/\\n|\n/).filter(Boolean).map((line) => read(line));
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-md max-h-[90dvh] overflow-y-auto">
         <DialogHeader className="pr-8 text-left">
           <DialogTitle className="break-words">
-            {skill.name}
+            {read(skill.name)}
           </DialogTitle>
           <p className="text-xs text-muted-foreground">{say('~{{duration_minutes}} min', { duration_minutes: skill.duration_minutes })}</p>
-          <DialogDescription className="sr-only">{skill.description}</DialogDescription>
+          <DialogDescription className="sr-only">{read(skill.description)}</DialogDescription>
         </DialogHeader>
 
         <AnimatePresence mode="wait">
@@ -136,7 +138,7 @@ export function SkillPracticeModal({
               exit={{ opacity: 0, y: -10 }}
               className="space-y-5"
             >
-              <p className="text-sm text-muted-foreground">{skill.description}</p>
+              <p className="text-sm text-muted-foreground">{read(skill.description)}</p>
               <GuidedSteps
                 steps={instructionSteps.map((s) => s.replace(/^\d+\.\s*/, ''))}
                 category={skill.category}

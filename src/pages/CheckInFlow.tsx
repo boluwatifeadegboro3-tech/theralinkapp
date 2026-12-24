@@ -305,7 +305,7 @@ export default function CheckInFlow() {
       if (!stillOnThisQuestion()) return;
       const q = forIndex === 0
         ? openingQuestionFor(t, lifeContext, band)
-        : FALLBACK_QUESTIONS[forIndex - 1];
+        : say(FALLBACK_QUESTIONS[forIndex - 1] ?? '');
       if (!q) return;
       showedFallback = true;
       setCurrentQuestion(q);
@@ -366,7 +366,7 @@ export default function CheckInFlow() {
       }
       const next = history.length === 0
         ? openingQuestionFor(t, lifeContext, band)
-        : FALLBACK_QUESTIONS[history.length - 1];
+        : say(FALLBACK_QUESTIONS[history.length - 1] ?? '');
       if (!next) {
         setPhase('closing');
         return;
@@ -390,7 +390,7 @@ export default function CheckInFlow() {
       // They left while the next question was still on its way: move on
       // instead of asking what they have already answered.
       const answered = kept.turns.some((x) => x.question === kept.question);
-      const next = answered ? FALLBACK_QUESTIONS[kept.turns.length - 1] : kept.question;
+      const next = answered ? say(FALLBACK_QUESTIONS[kept.turns.length - 1] ?? '') : kept.question;
       setCurrentQuestion(next ?? '');
       setDraft(kept.draft);
       setAiSummary(kept.aiSummary);

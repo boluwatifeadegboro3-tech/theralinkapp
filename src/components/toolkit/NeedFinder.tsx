@@ -234,7 +234,7 @@ export function NeedFinder({ heading, placeholder, items, emptyText, onOpen, ope
                       <p className="text-sm font-semibold">{item.title}</p>
                       {item.kind && (
                         <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground">
-                          {item.kind}
+                          {say(item.kind)}
                         </span>
                       )}
                     </div>

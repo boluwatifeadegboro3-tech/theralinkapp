@@ -8,7 +8,7 @@ import { AREA_SHORT } from '@/config/libraryThemes';
  * Every English text looked up by its own wording (see src/i18n/plain.tsx):
  * literals passed to `say(...)`, plus the content those screens are built from.
  */
-type Fields = { fields: string[]; calls?: Record<string, number[]>; consts?: string[] };
+type Fields = { fields?: string[]; calls?: Record<string, number[]>; consts?: string[]; /** Every sentence in the file is shown. */ all?: true };
 
 const STEP_FIELDS = ['label', 'body', 'placeholder', 'doneLabel', 'options', 'optionTags', 'resumeTitle'];
 const CONTENT: Record<string, Fields> = {
@@ -18,7 +18,57 @@ const CONTENT: Record<string, Fields> = {
   'src/components/calm/CalmNowButton.tsx': { fields: ['label', 'hint'] },
   'src/components/invite/InviteMyTherapistCard.tsx': { fields: [], consts: ['STATUS_LABEL', 'errorText'] },
   'src/components/settings/JoinOrganisationSection.tsx': { fields: [], consts: ['SERVER_REASONS', 'UNKNOWN_REASON'] },
+  // Content kept apart from the screens that show it.
+  'src/lib/firstWeekGuide.ts': { all: true },
+  'src/lib/toolkitGuidance.ts': { all: true },
+  'src/lib/customMomentTopics.ts': { all: true },
+  'src/lib/eveningClosure.ts': { all: true },
+  'src/lib/focusGoalPlan.ts': { all: true },
+  'src/lib/sharingAgreement.ts': { all: true },
+  'src/lib/therapistFocusAreas.ts': { all: true },
+  'src/lib/worryTreeIdeas.ts': { all: true },
+  'src/lib/momentPractice.ts': { fields: ['rawLabel', 'rawBody'] },
+  'src/config/questionnaireConfig.ts': { fields: ['question', 'label', 'placeholder'] },
+  'src/lib/guestTherapistOnboarding.ts': { calls: { need: [2] } },
+  'src/lib/crisisDirectory.ts': { fields: ['description', 'title'], consts: ['DESCRIPTIONS'] },
+  'src/lib/therapistSubscription.ts': { fields: ['features'], consts: ['SHARED_FEATURES'] },
+  'src/lib/humanLabels.ts': { consts: ['SPECIFIC_LABELS'] },
+  'src/lib/checkInAcknowledgement.ts': { consts: ['SESSION_LINE'] },
+  'src/lib/calendarInvite.ts': { consts: ['CALENDAR_EVENT_TITLE'] },
+  'src/lib/dailyRhythm.ts': { consts: ['WEEKDAYS'] },
+  'src/lib/wellbeing.ts': { fields: ['title', 'reason'] },
+  'src/lib/eveningWindDown.ts': { fields: ['title', 'body'] },
+  'src/components/coping/copingPlanFields.ts': { fields: ['label', 'hint'] },
+  'src/hooks/useClinicalAssessments.ts': { consts: ['SEVERITY_EXPLANATIONS'] },
+  'src/components/growth/MonthInReview.tsx': { fields: ['label'] },
+  'src/components/growth/InsightSections.tsx': { fields: ['title'] },
+  'src/components/library/SleepSounds.tsx': { fields: ['label', 'hint', 'title'] },
+  'src/components/library/WaysToUse.tsx': { fields: ['label', 'hint'] },
+  'src/components/findSupport/TherapistDiscoveryPanel.tsx': { consts: ['MODALITIES', 'LANGUAGES', 'UK_REGIONS'] },
+  'src/components/findSupport/TherapistMatching.tsx': { consts: ['FALLBACK'] },
+  'src/components/landing/editorial/OrganisationsBand.tsx': { fields: ['title', 'body'] },
+  'src/components/tracks/MilestoneModal.tsx': { fields: ['title', 'subtitle'] },
+  'src/components/therapist/TreatmentPlanEditor.tsx': { fields: ['label', 'placeholder'] },
+  'src/components/therapist/BillingDetailsCard.tsx': { fields: ['label', 'hint'] },
+  'src/components/therapist/WorkspaceEmptyState.tsx': { fields: ['title', 'text'] },
+  'src/components/therapist/ImportClientsDialog.tsx': { fields: ['label'] },
+  'src/components/therapist/dashboard/SetupChecklist.tsx': { fields: ['label', 'action'] },
+  'src/components/tools/focus/FocusBlockScheduler.tsx': { fields: ['label'] },
+  'src/components/tools/transitions/ChangeReadinessWorksheet.tsx': { fields: ['label', 'description', 'prompts'] },
+  'src/components/client/AboutMyTherapist.tsx': { consts: ['FORMAT_LABEL'] },
+  'src/components/client/SharedTreatmentPlanCard.tsx': { fields: ['label'] },
+  'src/components/dashboard/DailyFlow.tsx': { fields: ['label', 'time'] },
+  'src/pages/TherapistOnboarding.tsx': { fields: ['fallback'], consts: ['MODALITIES', 'LANGUAGE_PRESETS', 'ACCREDITATION_BODIES'] },
+  'src/pages/CheckInFlow.tsx': { consts: ['FALLBACK_QUESTIONS'] },
+  'src/pages/Toolkit.tsx': { fields: ['kind', 'hint'] },
+  'src/pages/ClinicalEvidence.tsx': { fields: ['title', 'body', 'measures', 'why'] },
+  'src/pages/MentalHealthApp.tsx': { fields: ['title', 'body'], consts: ['LIMITS'] },
+  'src/pages/tools/ColdReset.tsx': { fields: ['label', 'detail'] },
+  'src/pages/Growth.tsx': { fields: ['text', 'explain'], consts: ['KIND_LABEL'] },
 };
+for (const file of readdirSync('src/components/tools/new-exercises').filter((f) => f.endsWith('.tsx'))) {
+  CONTENT[`src/components/tools/new-exercises/${file}`] = { fields: ['title', 'summary', 'howTo', 'label', 'hint', 'options', 'saveLabel', 'placeholder', 'intro', 'description'] };
+}
 for (const file of readdirSync('src/pages/moments').filter((f) => f.endsWith('.tsx'))) {
   CONTENT[`src/pages/moments/${file}`] = { fields: [...STEP_FIELDS, 'title'] };
 }
@@ -36,21 +86,33 @@ export function collectPlainTexts(): string[] {
     ts.forEachChild(node, literalsIn);
   };
 
+  /** The text itself, or each text in `a ? 'x' : 'y'` and `a ?? 'x'`. */
+  const choicesIn = (node: ts.Node | undefined): void => {
+    if (!node) return;
+    if (ts.isParenthesizedExpression(node)) choicesIn(node.expression);
+    else if (ts.isConditionalExpression(node)) { choicesIn(node.whenTrue); choicesIn(node.whenFalse); }
+    else if (ts.isBinaryExpression(node)) choicesIn(node.right);
+    else add(literal(node));
+  };
+
   const visitFile = (file: string) => {
     const code = readFileSync(file, 'utf8');
     const content = CONTENT[file];
-    if (!content && !code.includes('useSay')) return;
+    if (!content && !/\bsay\(|usePageMeta\(/.test(code)) return;
     const source = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true, file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
     const visit = (node: ts.Node) => {
       if (ts.isCallExpression(node) && ts.isIdentifier(node.expression)) {
         const name = node.expression.text;
-        if (name === 'say') add(literal(node.arguments[0]));
+        if (name === 'say') choicesIn(node.arguments[0]);
+        if (name === 'usePageMeta' && node.arguments[0] && ts.isObjectLiteralExpression(node.arguments[0])) {
+          for (const prop of node.arguments[0].properties) if (ts.isPropertyAssignment(prop)) choicesIn(prop.initializer);
+        }
         content?.calls?.[name]?.forEach((i) => add(literal(node.arguments[i])));
       }
       if (content && (ts.isPropertyAssignment(node) || ts.isJsxAttribute(node))) {
         const name = node.name.getText();
         const value = node.initializer;
-        if (value && content.fields.includes(name)) {
+        if (value && content.fields?.includes(name)) {
           add(literal(value));
           if (ts.isArrayLiteralExpression(value)) value.elements.forEach((element) => add(literal(element)));
         }
@@ -65,6 +127,7 @@ export function collectPlainTexts(): string[] {
       if (content?.consts && ts.isVariableDeclaration(node) && content.consts.includes(node.name.getText()) && node.initializer) literalsIn(node.initializer);
       ts.forEachChild(node, visit);
     };
+    if (content?.all) source.statements.filter((part) => !ts.isImportDeclaration(part)).forEach(literalsIn);
     visit(source);
   };
 

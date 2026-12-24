@@ -47,7 +47,7 @@ const clients: Client[] = [
 describe("TherapistInsightsView", () => {
   it("shows what's changing from shared data only, with no axe violations", async () => {
     const { container } = render(<TherapistInsightsView activeClients={clients} />);
-    await waitFor(() => expect(screen.getByText("An unresolved safety flag")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Unresolved safety flags: 1')).toBeInTheDocument());
     expect(screen.queryByText(/mood|stress|hard days/i)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Open client/ })).toHaveAttribute("href", "/therapist/client/u1");
     expect(tables.read).not.toContain("ai_insights");

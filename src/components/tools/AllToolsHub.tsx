@@ -1,3 +1,4 @@
+import { useReading } from '@/hooks/useReading';
 import { safeReturnRoute, withReturnRoute } from '@/lib/returnRoute';
 import { canGoBackInApp } from '@/lib/navStack';
 import { sectionPhoto } from './sectionPhotos';
@@ -182,6 +183,7 @@ export interface HubNav { title: string; back: () => void; /** The open exercise
 export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: (active: boolean) => void; onNavChange?: (nav: HubNav | null) => void } = {}) {
   const { t, i18n } = useTranslation('tools');
   const { user } = useAuth();
+  const { read } = useReading();
   const SECTIONS = useNeedGroups(t);
   const allTools = SECTIONS.flatMap((s) => s.tools);
   const navigate = useNavigate();
@@ -388,7 +390,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
             to={withReturnRoute(`/library?guide=${libraryGuide.id}`, `/toolkit?tool=${activeTool.id}`)}
             className="flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
           >
-            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" /> {t('guide.readMore', { defaultValue: 'Read the Library guide: {{title}}', title: libraryGuide.title })}
+            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" /> {t('guide.readMore', { defaultValue: 'Read the Library guide: {{title}}', title: read(libraryGuide.title) })}
           </Link>
         )}
         <UnsavedChangesDialog guard={toolGuard} whatIsLost={t('allToolsHub.unsavedWhat', "what you've written in this exercise")} />

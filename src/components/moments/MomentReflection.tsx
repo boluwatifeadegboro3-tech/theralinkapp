@@ -1,3 +1,4 @@
+import { useReading } from '@/hooks/useReading';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -223,6 +224,7 @@ export function MomentReflection({
   sessionDetail,
 }: MomentReflectionProps) {
   const say = useSay();
+  const { read } = useReading();
   const { t } = useTranslation('moments');
   const { close } = useMomentClose();
   const navigate = useNavigate();
@@ -444,7 +446,7 @@ export function MomentReflection({
 
   if ((answered === 'same' || answered === 'worse') && currentAction) {
     const title = answered === 'worse' ? t('reflection.worseTitle') : t('reflection.sameTitle');
-    const actionLabel = (currentAction.rawLabel && say(currentAction.rawLabel)) ?? t(`actions.${actionsId}.${currentAction.key}.label`);
+    const actionLabel = (currentAction.rawLabel && (currentAction.isLibraryGuide ? read(currentAction.rawLabel) : say(currentAction.rawLabel))) ?? t(`actions.${actionsId}.${currentAction.key}.label`);
     const actionBody = (currentAction.rawBody && say(currentAction.rawBody)) ?? (currentAction.isLibraryGuide
       ? t('reflection.libraryGuideBody')
       : currentAction.rawLabel

@@ -1,3 +1,4 @@
+import { useReading } from '@/hooks/useReading';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SkillPracticeModal } from '@/components/skills';
@@ -42,6 +43,7 @@ const imageFor = (category: string, index: number) => {
  * over time, as opposed to the one-off tools you open in a hard moment.
  */
 export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }: { initialSearch?: string; openSkillId?: string | null; onOpened?: () => void } = {}) {
+  const { read } = useReading();
   const { t, i18n } = useTranslation('skills');
   const { user } = useAuth();
   const { skills, isLoading, logPractice, getSkillPracticeCount } = useSkillPractice();
@@ -108,8 +110,8 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
         <span className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/25 to-transparent" aria-hidden="true" />
         {p && <span className="absolute left-3 top-3 rounded-lg bg-card px-2 py-0.5 text-[11px] font-semibold text-forest">{p}</span>}
         <span className="relative p-3">
-          <span className="block font-display text-[17px] leading-tight text-background">{skill.name}</span>
-          {skill.description && <span className="mt-1 line-clamp-2 text-[12px] leading-snug text-background/90">{skill.description}</span>}
+          <span className="block font-display text-[17px] leading-tight text-background">{read(skill.name)}</span>
+          {skill.description && <span className="mt-1 line-clamp-2 text-[12px] leading-snug text-background/90">{read(skill.description)}</span>}
           <span className="mt-1 block text-[12px] font-semibold text-background/80">{t('skillsPanel.minutes', { count: skill.duration_minutes, defaultValue: '{{count}} min' })}</span>
         </span>
       </button>

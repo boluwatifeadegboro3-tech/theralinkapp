@@ -1,3 +1,4 @@
+import { useReading } from '@/hooks/useReading';
 import { memo } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -58,6 +59,7 @@ export const SkillCard = memo(function SkillCard({
   onPractice,
   compact = false 
 }: SkillCardProps) {
+  const { read } = useReading();
   const say = useSay();
   const { t } = useTranslation('skills');
   const whenToUse = say(skillWhenToUse(skill.name) ?? '');
@@ -71,7 +73,7 @@ export const SkillCard = memo(function SkillCard({
         onClick={() => onPractice(skill)}
         role="button"
         tabIndex={0}
-        aria-label={`${t('card.practice')} ${skill.name}, ${skill.duration_minutes} ${t('card.duration', { minutes: '' }).trim()}, ${t(`categories.${skill.category}`)}`}
+        aria-label={`${t('card.practice')} ${read(skill.name)}, ${skill.duration_minutes} ${t('card.duration', { minutes: '' }).trim()}, ${t(`categories.${skill.category}`)}`}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
@@ -86,7 +88,7 @@ export const SkillCard = memo(function SkillCard({
           <IconComponent className="w-5 h-5" />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="font-medium text-sm truncate">{skill.name}</p>
+          <p className="font-medium text-sm truncate">{read(skill.name)}</p>
           <p className="text-xs text-muted-foreground">{t('card.duration', { minutes: skill.duration_minutes })}</p>
         </div>
         <Button size="sm" variant="ghost" className="text-xs" tabIndex={-1} aria-hidden="true">
@@ -115,7 +117,7 @@ export const SkillCard = memo(function SkillCard({
             {say('Skill')}
           </span>
           <div className="flex items-center gap-2 mt-1.5 mb-1.5">
-            <h3 id={`skill-${skill.id}-name`} className="font-semibold text-sm">{skill.name}</h3>
+            <h3 id={`skill-${skill.id}-name`} className="font-semibold text-sm">{read(skill.name)}</h3>
             <SkillMasteryBadge practiceCount={practiceCount} />
           </div>
           <div className="flex flex-wrap gap-1.5" aria-label={`${t(`categories.${skill.category}`)}, ${t('card.duration', { minutes: skill.duration_minutes })}`}>
@@ -130,7 +132,7 @@ export const SkillCard = memo(function SkillCard({
       </div>
 
       <p className="text-xs text-muted-foreground leading-relaxed">
-        {skill.description}
+        {read(skill.description)}
       </p>
       {whenToUse && (
         <p className="mt-2 rounded-lg bg-muted px-3 py-2 text-xs leading-relaxed text-foreground">
@@ -154,7 +156,7 @@ export const SkillCard = memo(function SkillCard({
           size="sm" 
           onClick={() => onPractice(skill)}
           className="text-xs"
-          aria-label={`${t('card.practice')} ${skill.name}`}
+          aria-label={`${t('card.practice')} ${read(skill.name)}`}
         >
           {t('card.practice')}
         </Button>

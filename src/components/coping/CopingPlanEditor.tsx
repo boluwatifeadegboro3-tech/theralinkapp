@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ShieldCheck } from 'lucide-react';
@@ -14,6 +15,7 @@ import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 
 /** Therapist-side editor for one client's personal coping plan. */
 export function CopingPlanEditor({ clientUserId }: { clientUserId: string }) {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const { toast } = useToast();
@@ -90,8 +92,8 @@ export function CopingPlanEditor({ clientUserId }: { clientUserId: string }) {
           <>
             {COPING_PLAN_FIELDS.map((f) => (
               <div key={f.key} className="space-y-1.5">
-                <Label htmlFor={`cp-${f.key}`} className="text-sm font-medium">{t(`copingPlan.fields.${f.key}.label`, f.label)}</Label>
-                <p className="text-xs text-muted-foreground">{t(`copingPlan.fields.${f.key}.hint`, f.hint)}</p>
+                <Label htmlFor={`cp-${f.key}`} className="text-sm font-medium">{t(`copingPlan.fields.${f.key}.label`, say(f.label))}</Label>
+                <p className="text-xs text-muted-foreground">{t(`copingPlan.fields.${f.key}.hint`, say(f.hint))}</p>
                 <Textarea
                   id={`cp-${f.key}`}
                   rows={3}

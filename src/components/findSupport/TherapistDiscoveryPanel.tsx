@@ -317,7 +317,7 @@ export function TherapistDiscoveryPanel({
               {[...countryOptions, ...UK_REGIONS].map((c) => {
                 const on = location === c;
                 return (
-                  <button key={c} type="button" aria-pressed={on} onClick={() => setLocation(on ? '' : c)} className={chipBase} style={on ? chipOn : chipOff}>{c}</button>
+                  <button key={c} type="button" aria-pressed={on} onClick={() => setLocation(on ? '' : c)} className={chipBase} style={on ? chipOn : chipOff}>{say(c)}</button>
                 );
               })}
             </div>
@@ -352,7 +352,7 @@ export function TherapistDiscoveryPanel({
                     onClick={() => toggle(modalities, setModalities, m)}
                     className={chipBase}
                     style={on ? chipOn : chipOff}
-                  >{m}</button>
+                  >{say(m)}</button>
                 );
               })}
             </div>
@@ -370,7 +370,7 @@ export function TherapistDiscoveryPanel({
                     onClick={() => toggle(languages, setLanguages, l)}
                     className={chipBase}
                     style={on ? chipOn : chipOff}
-                  >{l}</button>
+                  >{say(l)}</button>
                 );
               })}
             </div>
@@ -394,7 +394,7 @@ export function TherapistDiscoveryPanel({
                       onClick={() => setSessionFormat(v as any)}
                       className={chipBase}
                       style={on ? chipOn : chipOff}
-                    >{l}</button>
+                    >{say(l)}</button>
                   );
                 })}
               </div>

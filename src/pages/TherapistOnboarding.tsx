@@ -856,7 +856,7 @@ export default function TherapistOnboarding() {
               ))}
             </div>
             <p className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-background/90">
-              {tr('onboarding.stageOf', { defaultValue: 'Step {{n}} of {{total}}', n: stageIndex + 1, total: STAGES.length })} · {tr(`onboarding.stages.${STAGES[stageIndex].key}`, { defaultValue: STAGES[stageIndex].fallback })}
+              {tr('onboarding.stageOf', { defaultValue: 'Step {{n}} of {{total}}', n: stageIndex + 1, total: STAGES.length })} · {tr(`onboarding.stages.${STAGES[stageIndex].key}`, { defaultValue: say(STAGES[stageIndex].fallback) })}
             </p>
             <h1 className="mt-1 font-display text-[26px] leading-tight text-background">
               {activeMilestone.label}
@@ -898,7 +898,7 @@ export default function TherapistOnboarding() {
                     <Field label={tr('onboarding.step1.mainApproachLabel', { defaultValue: 'Main approach' })}>
                       <div className="flex flex-wrap gap-2" role="group" aria-label={tr('onboarding.step1.mainApproachLabel', { defaultValue: 'Main approach' })}>
                         {MODALITIES.map((m) => (
-                          <Chip key={m} active={modality === m} onClick={() => setModality(m)}>{m}</Chip>
+                          <Chip key={m} active={modality === m} onClick={() => setModality(m)}>{say(m)}</Chip>
                         ))}
                       </div>
                       {modality === 'Other' && (
@@ -940,7 +940,7 @@ export default function TherapistOnboarding() {
                     >
                       <SelectTrigger><SelectValue placeholder={tr('onboarding.step2.accreditationBodyPlaceholder')} /></SelectTrigger>
                       <SelectContent>
-                        {ACCREDITATION_BODIES.map((b) => <SelectItem key={b} value={b}>{b}</SelectItem>)}
+                        {ACCREDITATION_BODIES.map((b) => <SelectItem key={b} value={b}>{say(b)}</SelectItem>)}
                       </SelectContent>
                     </Select>
                     {customBody && (
@@ -1098,7 +1098,7 @@ export default function TherapistOnboarding() {
                               'text-xs px-3 py-1.5 rounded-full border',
                               on ? 'bg-primary text-primary-foreground border-primary' : 'bg-card border-card-border hover:border-primary/40'
                             )}
-                          >{lang}</button>
+                          >{say(lang)}</button>
                         );
                       })}
                     </div>
