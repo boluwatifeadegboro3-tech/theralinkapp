@@ -13,6 +13,7 @@ import { toast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { useSay } from '@/i18n/plain';
 
 interface LadderItem {
   id: string;
@@ -26,6 +27,7 @@ interface LadderItem {
 }
 
 export function ExposureLadder() {
+  const say = useSay();
   const { t } = useTranslation('tools');
   const { user } = useAuth();
   const [items, setItems] = useState<LadderItem[]>([]);
@@ -283,10 +285,10 @@ export function ExposureLadder() {
 
             <div className="flex gap-2">
               <Button onClick={addItem} disabled={!newFear.trim()}>
-                Add to Ladder
+                {say('Add to Ladder')}
               </Button>
               <Button variant="ghost" onClick={() => setIsAdding(false)}>
-                Cancel
+                {say('Cancel')}
               </Button>
             </div>
           </div>
@@ -297,7 +299,7 @@ export function ExposureLadder() {
             onClick={() => setIsAdding(true)}
           >
             <Plus className="h-4 w-4" />
-            Add Item to Ladder
+            {say('Add Item to Ladder')}
           </Button>
         )}
       </CardContent>

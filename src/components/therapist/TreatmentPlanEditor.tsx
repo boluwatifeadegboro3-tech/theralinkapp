@@ -11,6 +11,7 @@ import { BrandLoader } from '@/components/BrandLoader';
 import { PlanGoals } from './PlanGoals';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { useLoadAttempt } from '@/hooks/useLoadAttempt';
+import { useSay } from '@/i18n/plain';
 
 const FIELDS = [
   { key: 'presenting_concerns', label: 'What we are working on', placeholder: 'e.g. Worry that builds in the evenings and broken sleep' },
@@ -24,6 +25,7 @@ const EMPTY: Plan = { presenting_concerns: '', goals: '', approach: '', between_
 
 /** Personal treatment plan for one client; the client sees it only once shared. */
 export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { therapistId: string; clientId: string; clientName: string }) {
+  const say = useSay();
   const { toast } = useToast();
   const [plan, setPlan] = useState<Plan>(EMPTY);
   const [loading, setLoading] = useState(true);
@@ -69,8 +71,8 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
     }, { onConflict: 'therapist_user_id,client_user_id' });
     setSaving(false);
     toast(error
-      ? { title: "Couldn't save the plan", description: 'Your text is still here. Please try again.', variant: 'destructive' }
-      : { title: plan.shared_with_client ? `Plan saved and shared with ${clientName}` : 'Plan saved (private to you)' });
+      ? { title: say("Couldn't save the plan"), description: say('Your text is still here. Please try again.'), variant: 'destructive' }
+      : { title: plan.shared_with_client ? `Plan saved and shared with ${clientName}` : say('Plan saved (private to you)') });
   };
 
   return (
@@ -78,7 +80,7 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
       <div className="mb-6 flex items-start gap-3">
         <span className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><FileText className="h-4 w-4 text-primary" aria-hidden="true" /></span>
         <div className="pt-0.5">
-          <h4 id="treatment-plan-heading" className="text-base font-semibold text-foreground">Treatment plan</h4>
+          <h4 id="treatment-plan-heading" className="text-base font-semibold text-foreground">{say('Treatment plan')}</h4>
           <p className="mt-0.5 text-[13px] text-muted-foreground">{clientName} only sees it when you share it.</p>
         </div>
       </div>
@@ -87,21 +89,21 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
           {intakeDraft && (
             <div className="rounded-[20px] border border-card-border bg-card p-5" role="region" aria-labelledby="tp-intake-title">
               <div className="flex items-center justify-between gap-3">
-                <h5 id="tp-intake-title" className="text-[15px] font-semibold text-foreground">Start from their intake?</h5>
-                <span className="rounded-full bg-sage-pale px-2.5 py-0.5 text-[11.5px] font-bold text-forest">Draft</span>
+                <h5 id="tp-intake-title" className="text-[15px] font-semibold text-foreground">{say('Start from their intake?')}</h5>
+                <span className="rounded-full bg-sage-pale px-2.5 py-0.5 text-[11.5px] font-bold text-forest">{say('Draft')}</span>
               </div>
               {intakeDraft.concerns && (<>
-                <p className="mt-3 text-[12.5px] text-muted-foreground">What we are working on</p>
+                <p className="mt-3 text-[12.5px] text-muted-foreground">{say('What we are working on')}</p>
                 <p className="mt-1 rounded-xl bg-muted/60 px-3 py-2.5 text-[14px] leading-relaxed text-foreground">{intakeDraft.concerns}</p>
               </>)}
               {intakeDraft.goals && (<>
-                <p className="mt-3 text-[12.5px] text-muted-foreground">Their goals, in their words</p>
+                <p className="mt-3 text-[12.5px] text-muted-foreground">{say('Their goals, in their words')}</p>
                 <p className="mt-1 rounded-xl bg-muted/60 px-3 py-2.5 text-[14px] leading-relaxed text-foreground">{intakeDraft.goals}</p>
               </>)}
               <p className="mt-3 text-[12.5px] text-muted-foreground">Taken only from {clientName}'s intake answers. Nothing is saved until you edit and save it.</p>
               <div className="mt-4 flex flex-wrap justify-end gap-2">
-                <Button variant="outline" className="h-10 rounded-full" onClick={() => setIntakeDraft(null)}>Start blank</Button>
-                <Button className="h-10 rounded-full" onClick={() => { setPlan({ ...plan, presenting_concerns: intakeDraft.concerns, goals: intakeDraft.goals }); setIntakeDraft(null); }}>Use and edit</Button>
+                <Button variant="outline" className="h-10 rounded-full" onClick={() => setIntakeDraft(null)}>{say('Start blank')}</Button>
+                <Button className="h-10 rounded-full" onClick={() => { setPlan({ ...plan, presenting_concerns: intakeDraft.concerns, goals: intakeDraft.goals }); setIntakeDraft(null); }}>{say('Use and edit')}</Button>
               </div>
             </div>
           )}
@@ -117,14 +119,14 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
             <PlanGoals therapistId={therapistId} clientId={clientId} />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="tp-review">Next review</Label>
+            <Label htmlFor="tp-review">{say('Next review')}</Label>
             <Input id="tp-review" type="date" value={plan.review_date} onChange={(e) => setPlan({ ...plan, review_date: e.target.value })} className="h-11 w-48" />
           </div>
           <div className="flex min-h-[56px] items-center justify-between gap-3 rounded-xl border border-border px-4 py-3">
             <Label htmlFor="tp-share" className="text-sm">Share with {clientName}</Label>
             <Switch id="tp-share" checked={plan.shared_with_client} onCheckedChange={(v) => setPlan({ ...plan, shared_with_client: v })} />
           </div>
-          <Button onClick={save} disabled={saving} className="h-11 px-6">{saving ? 'Saving…' : 'Save plan'}</Button>
+          <Button onClick={save} disabled={saving} className="h-11 px-6">{saving ? say('Saving…') : say('Save plan')}</Button>
         </div>
       )}
     </section>

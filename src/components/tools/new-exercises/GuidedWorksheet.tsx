@@ -12,6 +12,7 @@ import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { cn } from '@/lib/utils';
+import { useSay } from '@/i18n/plain';
 
 export interface WorksheetField {
   id: string;
@@ -35,6 +36,7 @@ export interface WorksheetConfig {
  * exercises. Answers save to Your saved work with a link to open them.
  */
 export function GuidedWorksheet({ config }: { config: WorksheetConfig }) {
+  const say = useSay();
   const { user } = useAuth();
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -105,17 +107,17 @@ export function GuidedWorksheet({ config }: { config: WorksheetConfig }) {
                   ))}
                 </div>
               )}
-              <Textarea value={value} onChange={(e) => set(e.target.value.slice(0, 500))} rows={3} placeholder="Write a few words…" />
+              <Textarea value={value} onChange={(e) => set(e.target.value.slice(0, 500))} rows={3} placeholder={say('Write a few words…')} />
             </SoftTransition>
           </AnimatePresence>
 
           <div className="flex gap-2">
-            <Button variant="outline" disabled={index === 0} onClick={() => setIndex((i) => i - 1)}>Back</Button>
+            <Button variant="outline" disabled={index === 0} onClick={() => setIndex((i) => i - 1)}>{say('Back')}</Button>
             {!last ? (
-              <Button className="flex-1" onClick={() => setIndex((i) => i + 1)}>Next</Button>
+              <Button className="flex-1" onClick={() => setIndex((i) => i + 1)}>{say('Next')}</Button>
             ) : (
               <Button className="flex-1" disabled={saving || !composedText} onClick={save}>
-                <Save className="mr-2 h-4 w-4" />{config.saveLabel ?? 'Save to my work'}
+                <Save className="mr-2 h-4 w-4" />{config.saveLabel ?? say('Save to my work')}
               </Button>
             )}
           </div>

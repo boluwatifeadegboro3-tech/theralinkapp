@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
+import { useSay } from '@/i18n/plain';
 
 /**
  * `/join-therapist?invite=<token>` — the therapist side of a client-initiated
@@ -63,6 +64,7 @@ interface InviteInfo {
 }
 
 export default function JoinTherapistInvite() {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const [params] = useSearchParams();
   const token = params.get('invite') || params.get('token') || '';
@@ -186,7 +188,7 @@ export default function JoinTherapistInvite() {
               <div className="space-y-2">
                 {error && <p role="alert" className="rounded-xl bg-muted/60 p-3 text-sm leading-relaxed text-foreground">{error}</p>}
                 {wrongAccount ? (
-                  <Button className="w-full" onClick={switchAccount}>Use a different account</Button>
+                  <Button className="w-full" onClick={switchAccount}>{say('Use a different account')}</Button>
                 ) : (
                   <Button className="w-full" onClick={accept} disabled={accepting}>
                     {accepting ? <BrandLoader /> : t('joinTherapistInvitePage.acceptAndConnect')}

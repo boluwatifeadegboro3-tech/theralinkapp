@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { BookOpen, Headphones, Hand, MessageCircle } from 'lucide-react';
+import { useSay } from '@/i18n/plain';
 
 const WAYS = [
   { label: 'Read', hint: 'Short guides below', to: '#library-reads', Icon: BookOpen },
@@ -10,8 +11,9 @@ const WAYS = [
 
 /** Four ways into the same topics: read, listen, practise or talk. */
 export function WaysToUse() {
+  const say = useSay();
   return (
-    <nav aria-label="Ways to use the Library">
+    <nav aria-label={say('Ways to use the Library')}>
       <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {WAYS.map(({ label, hint, to, Icon }) => (
           <li key={label}>

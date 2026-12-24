@@ -4,9 +4,11 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { CardHeader } from '@/components/growth/CardHeader';
 import { mirrorInsights } from '@/lib/dailyRhythm';
+import { useSay } from '@/i18n/plain';
 
 /** "What we've noticed": patterns drawn only from the person's own ratings and answers. */
 export function MirrorCard() {
+  const say = useSay();
   const { user } = useAuth();
   const { data } = useQuery({
     queryKey: ['mirror-insights', user?.id],
@@ -23,9 +25,9 @@ export function MirrorCard() {
   if (!data) return null;
   return (
     <section className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
-      <CardHeader icon={Eye} title="What we've noticed" />
+      <CardHeader icon={Eye} title={say("What we've noticed")} />
       {data.length === 0 ? (
-        <p className="mt-3 text-sm leading-6 text-muted-foreground">Shows once you have more check-ins and "did this help?" answers.</p>
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">{say('Shows once you have more check-ins and "did this help?" answers.')}</p>
       ) : (
         <ul className="mt-4 space-y-3">
           {data.map((i) => (

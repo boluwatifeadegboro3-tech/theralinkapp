@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
+import { useSay } from '@/i18n/plain';
 
 type Stage =
   | 'pre-contemplation'
@@ -98,6 +99,7 @@ interface EntryData {
 }
 
 export function ChangeReadinessWorksheet() {
+  const say = useSay();
   const { t } = useTranslation('tools');
   const { user } = useAuth();
   const [transition, setTransition] = useState('');
@@ -178,7 +180,7 @@ export function ChangeReadinessWorksheet() {
         <div className="flex items-center justify-between">
           <CardTitle className="text-base flex items-center gap-2">
             <Compass className="h-5 w-5 text-primary" />
-            Change Readiness Worksheet
+            {say('Change Readiness Worksheet')}
           </CardTitle>
           {pastEntries.length > 0 && (
             <Button
@@ -194,7 +196,7 @@ export function ChangeReadinessWorksheet() {
           )}
         </div>
         <p className="text-sm text-muted-foreground mt-1">
-          Based on the Stages of Change model. Meet yourself exactly where you are.
+          {say('Based on the Stages of Change model. Meet yourself exactly where you are.')}
         </p>
       </CardHeader>
       <CardContent className="space-y-5">
@@ -211,7 +213,7 @@ export function ChangeReadinessWorksheet() {
         {showHistory && (
           <Card className="divide-y divide-border">
             {loading ? (
-              <div className="p-3 text-center text-sm text-muted-foreground">Loading…</div>
+              <div className="p-3 text-center text-sm text-muted-foreground">{say('Loading…')}</div>
             ) : pastEntries.map(entry => (
               <div key={entry.id} className="p-3 space-y-1">
                 <div className="flex items-center justify-between">
@@ -230,9 +232,9 @@ export function ChangeReadinessWorksheet() {
 
         {/* Step 1 */}
         <div className="space-y-2">
-          <label className="text-sm font-semibold">1. What is changing in your life?</label>
+          <label className="text-sm font-semibold">{say('1. What is changing in your life?')}</label>
           <Textarea
-            placeholder="Describe the transition or change you're navigating…"
+            placeholder={say("Describe the transition or change you're navigating…")}
             value={transition}
             onChange={e => setTransition(e.target.value)}
             rows={2}
@@ -242,7 +244,7 @@ export function ChangeReadinessWorksheet() {
 
         {/* Step 2 */}
         <div className="space-y-2">
-          <label className="text-sm font-semibold">2. Where are you right now?</label>
+          <label className="text-sm font-semibold">{say('2. Where are you right now?')}</label>
           <div className="space-y-2">
             {(Object.keys(STAGES) as Stage[]).map(s => (
               <button
@@ -267,7 +269,7 @@ export function ChangeReadinessWorksheet() {
         {/* Step 3. prompts specific to stage */}
         {stageConfig && (
           <div className="space-y-3">
-            <label className="text-sm font-semibold">3. Reflect on your stage</label>
+            <label className="text-sm font-semibold">{say('3. Reflect on your stage')}</label>
             <div className={`rounded-lg border px-3 py-2 text-xs font-medium ${stageConfig.color}`}>
               You selected: {stageConfig.label}
             </div>
@@ -275,7 +277,7 @@ export function ChangeReadinessWorksheet() {
               <div key={i} className="space-y-1">
                 <label className="text-xs font-medium text-muted-foreground">{prompt}</label>
                 <Textarea
-                  placeholder="Your thoughts…"
+                  placeholder={say('Your thoughts…')}
                   value={responses[i] || ''}
                   onChange={e => {
                     const updated = [...responses];
@@ -293,13 +295,13 @@ export function ChangeReadinessWorksheet() {
         <div className="flex gap-2">
           <Button onClick={handleSave} disabled={saving || !canSave} className="flex-1 gap-2">
             <Save className="h-4 w-4" />
-            {saving ? 'Saving…' : 'Save worksheet'}
+            {saving ? say('Saving…') : say('Save worksheet')}
           </Button>
           <Button
             variant="outline"
             onClick={() => { setTransition(''); setStage(null); setResponses(['', '', '']); }}
             className="gap-2"
-            aria-label="Reset worksheet"
+            aria-label={say('Reset worksheet')}
           >
             <RotateCcw className="h-4 w-4" />
           </Button>

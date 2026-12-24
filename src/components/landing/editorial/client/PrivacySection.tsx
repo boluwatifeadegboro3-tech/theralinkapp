@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import { useSay } from '@/i18n/plain';
 
 const ITEMS = [
   {
@@ -17,6 +18,7 @@ const ITEMS = [
 ];
 
 export function PrivacySection() {
+  const say = useSay();
   const { t } = useTranslation('landing');
   return (
     <section
@@ -70,7 +72,7 @@ export function PrivacySection() {
             className="underline underline-offset-4"
             style={{ color: 'var(--ll-gold)' }}
           >
-            Visit the Trust Centre
+            {say('Visit the Trust Centre')}
           </Link>
           .
         </p>

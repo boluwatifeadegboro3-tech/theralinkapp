@@ -10,8 +10,10 @@ import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useAuth } from '@/lib/auth';
 import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
+import { useSay } from '@/i18n/plain';
 
 export default function TherapistPending() {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const navigate = useNavigate();
   const { user, signOut, loading: authLoading } = useAuth();
@@ -88,7 +90,7 @@ export default function TherapistPending() {
         <div className="absolute inset-0 bg-gradient-to-b from-forest/20 via-forest/50 to-forest/90" aria-hidden="true" />
         <div className="relative mx-auto flex h-full max-w-2xl flex-col px-5">
           <div className="flex items-center justify-between pt-4">
-            <button onClick={() => navigate('/')} className="flex items-center gap-2" aria-label="Theralink home">
+            <button onClick={() => navigate('/')} className="flex items-center gap-2" aria-label={say('Theralink home')}>
               <TheralinkLogo size="sm" />
               <span className="font-serif text-xl">Theralink</span>
             </button>

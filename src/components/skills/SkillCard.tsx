@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import type { Skill } from '@/hooks/useSkillPractice';
 import { SkillMasteryBadge } from './SkillMasteryBadge';
 import { skillWhenToUse } from '@/lib/toolkitGuidance';
+import { useSay } from '@/i18n/plain';
 
 const iconMap: Record<string, React.ElementType> = {
   Wind, Eye, Brain, ArrowLeftRight, Heart, MessageSquare,
@@ -57,6 +58,7 @@ export const SkillCard = memo(function SkillCard({
   onPractice,
   compact = false 
 }: SkillCardProps) {
+  const say = useSay();
   const { t, i18n } = useTranslation('skills');
   const whenToUse = (i18n.language ?? 'en').startsWith('en') ? skillWhenToUse(skill.name) : null;
   const IconComponent = iconMap[skillIconName(skill)] || Heart;
@@ -110,7 +112,7 @@ export const SkillCard = memo(function SkillCard({
         </div>
         <div className="flex-1 min-w-0">
           <span className="inline-block rounded-full bg-secondary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-secondary-foreground">
-            Skill
+            {say('Skill')}
           </span>
           <div className="flex items-center gap-2 mt-1.5 mb-1.5">
             <h3 id={`skill-${skill.id}-name`} className="font-semibold text-sm">{skill.name}</h3>
@@ -132,7 +134,7 @@ export const SkillCard = memo(function SkillCard({
       </p>
       {whenToUse && (
         <p className="mt-2 rounded-lg bg-muted px-3 py-2 text-xs leading-relaxed text-foreground">
-          <span className="font-semibold">Use it when: </span>{whenToUse}
+          <span className="font-semibold">{say('Use it when:')} </span>{whenToUse}
         </p>
       )}
       <div className="mb-4" />

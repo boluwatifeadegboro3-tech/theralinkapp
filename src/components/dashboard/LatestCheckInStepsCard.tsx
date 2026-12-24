@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { getCompletedCheckInSteps } from '@/lib/checkin/planReturn';
 import { riseIn } from '@/lib/motion';
 import { Card, CardContent } from '@/components/ui/card';
+import { useSay } from '@/i18n/plain';
 
 type Step = { id: string; title: string; detail?: string; durationMin?: number | null; route?: string };
 
@@ -15,6 +16,7 @@ type Step = { id: string; title: string; detail?: string; durationMin?: number |
  * who isn't ready to do them right away never loses them.
  */
 export function LatestCheckInStepsCard() {
+  const say = useSay();
   const { user } = useAuth();
   const navigate = useNavigate();
   const reduceMotion = useReducedMotion();
@@ -58,8 +60,8 @@ export function LatestCheckInStepsCard() {
           <ClipboardList className="h-4 w-4 text-primary" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">From your last check-in</p>
-          <p className="mt-0.5 text-sm text-muted-foreground">Saved for whenever you're ready.</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">{say('From your last check-in')}</p>
+          <p className="mt-0.5 text-sm text-muted-foreground">{say("Saved for whenever you're ready.")}</p>
         </div>
       </div>
       <ul className="mt-4 space-y-2">
@@ -76,7 +78,7 @@ export function LatestCheckInStepsCard() {
         ))}
       </ul>
       <button type="button" onClick={open} className="mt-3 text-xs font-semibold text-primary hover:underline">
-        {remaining.length > 3 ? `See all ${remaining.length} steps` : 'Open these steps'}
+        {remaining.length > 3 ? `See all ${remaining.length} steps` : say('Open these steps')}
       </button>
     </CardContent>
     </Card>

@@ -7,6 +7,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Conversation } from '@/hooks/useSupportChat';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 
 interface ConversationListProps {
   conversations: Conversation[];
@@ -60,6 +61,7 @@ function ConversationGroup({
   onSelectConversation: (id: string) => void;
   onDeleteConversation: (id: string) => void;
 }) {
+  const say = useSay();
   const { t } = useTranslation('support');
 
   if (conversations.length === 0) return null;
@@ -84,7 +86,7 @@ function ConversationGroup({
         >
           <MessageSquare className="w-4 h-4 shrink-0" />
           <span className="flex-1 text-sm truncate">
-            {conversation.title || 'New conversation'}
+            {conversation.title || say('New conversation')}
           </span>
           <Button
             variant="ghost"
@@ -111,6 +113,7 @@ export function ConversationList({
   onDeleteConversation,
   onNewChat
 }: ConversationListProps) {
+  const say = useSay();
   const grouped = groupConversations(conversations);
 
   return (
@@ -123,7 +126,7 @@ export function ConversationList({
           size="sm"
         >
           <Plus className="w-4 h-4" />
-          New chat
+          {say('New chat')}
         </Button>
       </div>
 
@@ -135,33 +138,33 @@ export function ConversationList({
             </div>
           ) : conversations.length === 0 ? (
             <div className="p-4 text-center text-muted-foreground text-sm">
-              No conversations yet
+              {say('No conversations yet')}
             </div>
           ) : (
             <>
               <ConversationGroup
-                title="Today"
+                title={say('Today')}
                 conversations={grouped.today}
                 currentConversationId={currentConversationId}
                 onSelectConversation={onSelectConversation}
                 onDeleteConversation={onDeleteConversation}
               />
               <ConversationGroup
-                title="Yesterday"
+                title={say('Yesterday')}
                 conversations={grouped.yesterday}
                 currentConversationId={currentConversationId}
                 onSelectConversation={onSelectConversation}
                 onDeleteConversation={onDeleteConversation}
               />
               <ConversationGroup
-                title="Previous 7 Days"
+                title={say('Previous 7 Days')}
                 conversations={grouped.previous7Days}
                 currentConversationId={currentConversationId}
                 onSelectConversation={onSelectConversation}
                 onDeleteConversation={onDeleteConversation}
               />
               <ConversationGroup
-                title="Older"
+                title={say('Older')}
                 conversations={grouped.older}
                 currentConversationId={currentConversationId}
                 onSelectConversation={onSelectConversation}

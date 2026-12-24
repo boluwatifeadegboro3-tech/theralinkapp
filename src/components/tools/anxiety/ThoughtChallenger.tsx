@@ -22,6 +22,7 @@ import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { dateLanguage } from '@/lib/dateFormat';
+import { useSay } from '@/i18n/plain';
 
 interface ThoughtChallenge {
   id: string;
@@ -47,6 +48,7 @@ function getCommonEmotions(t: TFunction): string[] {
 }
 
 export function ThoughtChallenger() {
+  const say = useSay();
   const { t } = useTranslation('tools');
   const STEPS = getSteps(t);
   const COMMON_EMOTIONS = getCommonEmotions(t);
@@ -165,7 +167,7 @@ export function ThoughtChallenger() {
       case 0:
         return (
           <Textarea
-            placeholder="e.g., I was about to give a presentation at work..."
+            placeholder={say('e.g., I was about to give a presentation at work...')}
             value={situation}
             onChange={(e) => setSituation(e.target.value)}
             className="min-h-[100px]"
@@ -174,7 +176,7 @@ export function ThoughtChallenger() {
       case 1:
         return (
           <Textarea
-            placeholder="e.g., I'm going to embarrass myself and everyone will think I'm incompetent..."
+            placeholder={say("e.g., I'm going to embarrass myself and everyone will think I'm incompetent...")}
             value={automaticThought}
             onChange={(e) => setAutomaticThought(e.target.value)}
             className="min-h-[100px]"
@@ -249,7 +251,7 @@ export function ThoughtChallenger() {
         return (
           <div className="space-y-4">
             <Textarea
-              placeholder="e.g., Even if I stumble, most people will be supportive. I've prepared well and know my material..."
+              placeholder={say("e.g., Even if I stumble, most people will be supportive. I've prepared well and know my material...")}
               value={balancedThought}
               onChange={(e) => setBalancedThought(e.target.value)}
               className="min-h-[100px]"
@@ -294,17 +296,17 @@ export function ThoughtChallenger() {
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2">
               <History className="h-5 w-5 text-primary" />
-              Previous Challenges
+              {say('Previous Challenges')}
             </CardTitle>
             <Button variant="ghost" size="sm" onClick={() => setShowHistory(false)}>
-              Done
+              {say('Done')}
             </Button>
           </div>
         </CardHeader>
         <CardContent>
           {history.length === 0 ? (
             <p className="text-center text-muted-foreground py-8">
-              No previous challenges yet.
+              {say('No previous challenges yet.')}
             </p>
           ) : (
             <div className="space-y-4">
@@ -355,7 +357,7 @@ export function ThoughtChallenger() {
           <div className="flex gap-2">
             <Button className="flex-1 gap-2" onClick={() => setIsActive(true)}>
               <Plus className="h-4 w-4" />
-              New Challenge
+              {say('New Challenge')}
             </Button>
             {history.length > 0 && (
               <Button variant="outline" onClick={() => setShowHistory(true)}>

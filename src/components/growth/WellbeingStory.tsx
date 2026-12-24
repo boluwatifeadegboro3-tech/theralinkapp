@@ -1,6 +1,7 @@
 import { BookOpen } from 'lucide-react';
 import type { ChangeItem, HelpItem, JourneyItem, PatternItem } from '@/hooks/useProgressStory';
 import type { ProgressStory } from '@/hooks/useProgressStory';
+import { useSay } from '@/i18n/plain';
 
 export interface WellbeingStoryInput {
   summary: string;
@@ -52,14 +53,15 @@ export function buildWellbeingStory(data: WellbeingStoryInput): WellbeingStoryPa
 }
 
 export function WellbeingStory({ data }: { data: ProgressStory }) {
+  const say = useSay();
   const parts = buildWellbeingStory(data);
   return (
     <section className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6" aria-labelledby="wellbeing-story-heading">
       <div className="flex items-start gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><BookOpen className="h-5 w-5" aria-hidden="true" /></span>
         <div>
-          <h2 id="wellbeing-story-heading" className="font-display text-xl text-foreground">Your wellbeing story</h2>
-          <p className="mt-1 text-sm leading-6 text-muted-foreground">A look back at what you saved, not a psychological conclusion.</p>
+          <h2 id="wellbeing-story-heading" className="font-display text-xl text-foreground">{say('Your wellbeing story')}</h2>
+          <p className="mt-1 text-sm leading-6 text-muted-foreground">{say('A look back at what you saved, not a psychological conclusion.')}</p>
         </div>
       </div>
       <p className="mt-5 text-base leading-7 text-foreground">{data.summary}</p>
@@ -75,8 +77,8 @@ export function WellbeingStory({ data }: { data: ProgressStory }) {
       ) : (
         <p className="mt-5 border-t border-border pt-5 text-sm leading-6 text-muted-foreground">
           {data.checkInCount > 0
-            ? 'There is not enough repeated evidence for a pattern yet. Your entries are still here, and nothing has been guessed.'
-            : 'Save a few moments or check-ins and your story will grow from those real entries.'}
+            ? say('There is not enough repeated evidence for a pattern yet. Your entries are still here, and nothing has been guessed.')
+            : say('Save a few moments or check-ins and your story will grow from those real entries.')}
         </p>
       )}
     </section>

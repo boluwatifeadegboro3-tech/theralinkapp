@@ -16,10 +16,12 @@ import { useTranslation } from 'react-i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 import { ToolkitMomentSuggestionLink } from '@/components/tools/ToolkitMomentSuggestionLink';
+import { useSay } from '@/i18n/plain';
 
 const DEFAULT_DURATION = 10 * 60; // 10 minutes in seconds
 
 export function RuminationTimer() {
+  const say = useSay();
   const { t } = useTranslation('tools');
   const { user } = useAuth();
   const queryClient = useQueryClient();
@@ -121,7 +123,7 @@ export function RuminationTimer() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <CompletionCheck size={20} className="text-green-500" />
-            Worry Time Complete
+            {say('Worry Time Complete')}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -132,7 +134,7 @@ export function RuminationTimer() {
 
           <div>
             <label className="text-sm font-medium mb-2 block">
-              Quick reflection (optional)
+              {say('Quick reflection (optional)')}
             </label>
             <Textarea
               value={reflection}
@@ -148,12 +150,12 @@ export function RuminationTimer() {
               onClick={() => saveSession.mutate()}
               disabled={saveSession.isPending}
             >
-              Save & Close
+              {say('Save & Close')}
             </Button>
             <Button
               variant="outline"
               onClick={handleReset}
-              aria-label="Discard without saving"
+              aria-label={say('Discard without saving')}
             >
               <RotateCcw className="w-4 h-4" />
             </Button>
@@ -173,10 +175,10 @@ export function RuminationTimer() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <Timer className="w-5 h-5" />
-          Rumination Timer
+          {say('Rumination Timer')}
         </CardTitle>
         <p className="text-sm text-muted-foreground">
-          Give yourself permission to worry - but only for 10 minutes.
+          {say('Give yourself permission to worry - but only for 10 minutes.')}
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -194,14 +196,14 @@ export function RuminationTimer() {
           >
             {formatTime(timeRemaining)}
           </motion.div>
-          <Progress value={progress} className="h-2" aria-label="Time used" />
+          <Progress value={progress} className="h-2" aria-label={say('Time used')} />
         </div>
 
         {/* Worry topic input */}
         {!isRunning && timeRemaining === DEFAULT_DURATION && (
           <div>
             <label className="text-sm font-medium mb-2 block">
-              What will you focus on?
+              {say('What will you focus on?')}
             </label>
             <Textarea
               value={worryTopic}
@@ -225,7 +227,7 @@ export function RuminationTimer() {
           {!isRunning && timeRemaining === DEFAULT_DURATION ? (
             <Button onClick={handleStart} className="w-full">
               <Play className="w-4 h-4 mr-2" />
-              Start Worry Time
+              {say('Start Worry Time')}
             </Button>
           ) : (
             <>
@@ -245,13 +247,13 @@ export function RuminationTimer() {
                 onClick={handleStop}
               >
                 <StopCircle className="w-4 h-4 mr-2" />
-                End Early
+                {say('End Early')}
               </Button>
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={handleReset}
-                aria-label="Reset timer"
+                aria-label={say('Reset timer')}
               >
                 <RotateCcw className="w-4 h-4" />
               </Button>
@@ -261,7 +263,7 @@ export function RuminationTimer() {
 
         {isRunning && (
           <p className="text-xs text-center text-muted-foreground">
-            Let yourself fully engage with this worry. When the timer ends, you'll move on.
+            {say("Let yourself fully engage with this worry. When the timer ends, you'll move on.")}
           </p>
         )}
       </CardContent>

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Lightbulb, ChevronDown, ChevronUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { useSay } from '@/i18n/plain';
 
 const DISTORTIONS = [
   { name: 'All-or-nothing thinking', example: '"If I\'m not perfect, I\'m a total failure."', fix: 'Look for the middle ground. Most things exist on a spectrum.' },
@@ -19,6 +20,7 @@ const DISTORTIONS = [
 ];
 
 export function CognitiveDistortionsGuide() {
+  const say = useSay();
   const { t } = useTranslation('tools');
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
   const howToSteps = t('cognitiveDistortions.howToSteps', { returnObjects: true }) as string[];
@@ -27,9 +29,9 @@ export function CognitiveDistortionsGuide() {
     <div className="max-w-2xl mx-auto space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle className="text-base font-bold">10 Common Cognitive Distortions</CardTitle>
+          <CardTitle className="text-base font-bold">{say('10 Common Cognitive Distortions')}</CardTitle>
           <p className="text-sm text-muted-foreground">
-            Thinking traps that make situations feel worse than they are. Tap each one to learn more.
+            {say('Thinking traps that make situations feel worse than they are. Tap each one to learn more.')}
           </p>
         </CardHeader>
         <CardContent className="space-y-2">
@@ -71,7 +73,7 @@ export function CognitiveDistortionsGuide() {
               <div>
                 <p className="text-sm font-semibold text-foreground">{t('cognitiveDistortions.keyTakeaway')}</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Everyone uses these thinking traps sometimes. The goal isn't to eliminate them; it's to notice them, so you can choose a more balanced perspective.
+                  {say("Everyone uses these thinking traps sometimes. The goal isn't to eliminate them; it's to notice them, so you can choose a more balanced perspective.")}
                 </p>
               </div>
             </div>

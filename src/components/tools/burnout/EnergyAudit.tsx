@@ -13,6 +13,7 @@ import { toast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { useSay } from '@/i18n/plain';
 
 type EnergyEntry = {
   type: 'drain' | 'gain';
@@ -31,6 +32,7 @@ const PRESET_GAINS = [
 ];
 
 export function EnergyAudit() {
+  const say = useSay();
   const { t } = useTranslation('tools');
   const { user } = useAuth();
   const queryClient = useQueryClient();
@@ -195,7 +197,7 @@ export function EnergyAudit() {
                     setCustomLabel('');
                   }}
                 >
-                  Add
+                  {say('Add')}
                 </Button>
               </div>
             </div>
@@ -261,7 +263,7 @@ export function EnergyAudit() {
                     setCustomLabel('');
                   }}
                 >
-                  Add
+                  {say('Add')}
                 </Button>
               </div>
             </div>
@@ -289,7 +291,7 @@ export function EnergyAudit() {
             disabled={saveAudit.isPending}
           >
             <Zap className="w-4 h-4 mr-2" />
-            Save Today's Audit
+            {say("Save Today's Audit")}
           </Button>
         )}
       </CardContent>

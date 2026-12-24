@@ -11,6 +11,7 @@ import {
   IMPORT_TEMPLATE_CSV, MAX_IMPORT_ROWS, type ClientField,
 } from '@/lib/import/clientCsv';
 import { importAllowance } from '@/lib/import/planAllowance';
+import { useSay } from '@/i18n/plain';
 
 interface Props {
   open: boolean;
@@ -42,6 +43,7 @@ async function sendInvite(c: Created): Promise<boolean> {
 }
 
 export function ImportClientsDialog({ open, onOpenChange, onImported, clientsRemaining, onUpgrade }: Props) {
+  const say = useSay();
   const { toast } = useToast();
   const [grid, setGrid] = useState<string[][] | null>(null);
   const [map, setMap] = useState<Record<ClientField, number>>(NO_MAP);
@@ -62,7 +64,7 @@ export function ImportClientsDialog({ open, onOpenChange, onImported, clientsRem
   const withEmail = toImport.filter((r) => r.email).length;
 
   const loadGrid = (g: string[][]) => {
-    if (g.length < 2) return setError('It needs a header row and at least one client.');
+    if (g.length < 2) return setError(say('It needs a header row and at least one client.'));
     if (g.length - 1 > MAX_IMPORT_ROWS) return setError(`Please import up to ${MAX_IMPORT_ROWS} clients at a time.`);
     setGrid(g); setMap(guessMapping(g[0]));
   };
@@ -71,12 +73,12 @@ export function ImportClientsDialog({ open, onOpenChange, onImported, clientsRem
     if (!file) return;
     setGrid(null);
     try { loadGrid(await parseSpreadsheetFile(file)); }
-    catch (e) { setError(e instanceof Error ? e.message : 'Could not read that file.'); }
+    catch (e) { setError(e instanceof Error ? e.message : say('Could not read that file.')); }
   };
   const onPaste = () => {
     setError(null);
     try { loadGrid(parsePastedRows(pasted)); }
-    catch (e) { setError(e instanceof Error ? e.message : 'Could not read what you pasted.'); }
+    catch (e) { setError(e instanceof Error ? e.message : say('Could not read what you pasted.')); }
   };
   const downloadTemplate = () => {
     const url = URL.createObjectURL(new Blob([IMPORT_TEMPLATE_CSV], { type: 'text/csv' }));
@@ -124,11 +126,11 @@ export function ImportClientsDialog({ open, onOpenChange, onImported, clientsRem
         invited: result.invited, failed: result.failed, notSent: eligible.length - batch.length,
       });
       if (!invite && overLimit + serverOver === 0) {
-        toast({ title: `${data.created} client${data.created === 1 ? '' : 's'} imported`, description: data.skipped ? `${data.skipped} skipped (already on your list). No emails were sent.` : 'No emails were sent.' });
+        toast({ title: `${data.created} client${data.created === 1 ? '' : 's'} imported`, description: data.skipped ? `${data.skipped} skipped (already on your list). No emails were sent.` : say('No emails were sent.') });
         reset(); onOpenChange(false);
       }
     } catch {
-      toast({ title: 'Import could not be confirmed', description: 'Please retry with the same file. Clients already imported will be skipped.', variant: 'destructive' });
+      toast({ title: say('Import could not be confirmed'), description: say('Please retry with the same file. Clients already imported will be skipped.'), variant: 'destructive' });
     } finally {
       setSaving(false);
     }
@@ -146,8 +148,8 @@ export function ImportClientsDialog({ open, onOpenChange, onImported, clientsRem
     <Dialog open={open} onOpenChange={(o) => { if (saving) return; if (!o) reset(); onOpenChange(o); }}>
       <DialogContent className={`${grid ? 'max-w-2xl' : 'max-w-md'} max-h-[90dvh] overflow-y-auto`}>
         <DialogHeader>
-          <DialogTitle className="font-display text-2xl font-normal">Import a list</DialogTitle>
-          <DialogDescription>Nobody is emailed unless you invite them.</DialogDescription>
+          <DialogTitle className="font-display text-2xl font-normal">{say('Import a list')}</DialogTitle>
+          <DialogDescription>{say('Nobody is emailed unless you invite them.')}</DialogDescription>
         </DialogHeader>
 
         {summary ? (
@@ -158,7 +160,7 @@ export function ImportClientsDialog({ open, onOpenChange, onImported, clientsRem
               {summary.overLimit > 0 && (
                 <li>
                   {summary.overLimit} not imported because your plan's client limit is reached.{' '}
-                  {onUpgrade && <button type="button" className="text-primary underline underline-offset-4" onClick={onUpgrade}>Upgrade plan</button>}
+                  {onUpgrade && <button type="button" className="text-primary underline underline-offset-4" onClick={onUpgrade}>{say('Upgrade plan')}</button>}
                 </li>
               )}
               {invite && <li>{summary.invited} invitation{summary.invited === 1 ? '' : 's'} emailed.</li>}
@@ -168,7 +170,7 @@ export function ImportClientsDialog({ open, onOpenChange, onImported, clientsRem
               <div className="rounded-lg border border-border p-3">
                 <p className="text-foreground">{summary.failed.length} invitation{summary.failed.length === 1 ? '' : 's'} could not be sent:</p>
                 <p className="mt-1 text-muted-foreground break-words">{summary.failed.map((f) => f.name).join(', ')}</p>
-                <Button variant="outline" size="sm" className="mt-2" disabled={saving} onClick={retryFailed}>Retry failed</Button>
+                <Button variant="outline" size="sm" className="mt-2" disabled={saving} onClick={retryFailed}>{say('Retry failed')}</Button>
               </div>
             )}
             {progress && <p className="text-muted-foreground">{progress}</p>}
@@ -177,28 +179,28 @@ export function ImportClientsDialog({ open, onOpenChange, onImported, clientsRem
           <div className="space-y-3">
             {pasting ? (
               <div className="space-y-2">
-                <Label htmlFor="import-paste">Paste rows from your spreadsheet</Label>
+                <Label htmlFor="import-paste">{say('Paste rows from your spreadsheet')}</Label>
                 <Textarea id="import-paste" rows={7} value={pasted} onChange={(e) => setPasted(e.target.value)} placeholder={'Name\tEmail\nAlex Example\talex@example.com'} className="font-mono text-xs" />
-                <p className="text-xs text-muted-foreground">Include the header row. Copy straight from Excel, Google Sheets or Numbers.</p>
+                <p className="text-xs text-muted-foreground">{say('Include the header row. Copy straight from Excel, Google Sheets or Numbers.')}</p>
                 <div className="flex gap-2">
-                  <Button size="sm" disabled={!pasted.trim()} onClick={onPaste}>Use these rows</Button>
-                  <Button size="sm" variant="ghost" onClick={() => { setPasting(false); setError(null); }}>Upload a file instead</Button>
+                  <Button size="sm" disabled={!pasted.trim()} onClick={onPaste}>{say('Use these rows')}</Button>
+                  <Button size="sm" variant="ghost" onClick={() => { setPasting(false); setError(null); }}>{say('Upload a file instead')}</Button>
                 </div>
               </div>
             ) : (
               <>
                 <label className="flex cursor-pointer flex-col items-center gap-1.5 rounded-[20px] border-[1.5px] border-dashed border-border bg-card p-7 text-center hover:bg-muted/40">
                   <Upload className="h-5 w-5 text-primary" aria-hidden />
-                  <span className="mt-1 text-[15px] font-semibold">Choose a spreadsheet</span>
-                  <span className="text-[13px] text-muted-foreground">CSV or Excel</span>
-                  <input type="file" accept=".csv,.tsv,.txt,.xlsx,text/csv,text/plain,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" className="sr-only" aria-label="Choose a spreadsheet file" onChange={(e) => onFile(e.target.files?.[0])} />
+                  <span className="mt-1 text-[15px] font-semibold">{say('Choose a spreadsheet')}</span>
+                  <span className="text-[13px] text-muted-foreground">{say('CSV or Excel')}</span>
+                  <input type="file" accept=".csv,.tsv,.txt,.xlsx,text/csv,text/plain,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" className="sr-only" aria-label={say('Choose a spreadsheet file')} onChange={(e) => onFile(e.target.files?.[0])} />
                 </label>
                 <div className="flex items-center justify-between gap-3 px-1 text-[13.5px] font-semibold">
-                  <button type="button" className="min-h-11 text-primary hover:underline" onClick={() => setPasting(true)}>Paste rows instead</button>
+                  <button type="button" className="min-h-11 text-primary hover:underline" onClick={() => setPasting(true)}>{say('Paste rows instead')}</button>
                   <span className="flex items-center gap-1.5">
-                    <a href="/templates/theralink-client-list.xlsx" download className="min-h-11 inline-flex items-center text-primary hover:underline">Get a template</a>
+                    <a href="/templates/theralink-client-list.xlsx" download className="min-h-11 inline-flex items-center text-primary hover:underline">{say('Get a template')}</a>
                     <span className="text-muted-foreground" aria-hidden="true">·</span>
-                    <button type="button" className="min-h-11 text-primary hover:underline" onClick={downloadTemplate} aria-label="Get a CSV template">CSV</button>
+                    <button type="button" className="min-h-11 text-primary hover:underline" onClick={downloadTemplate} aria-label={say('Get a CSV template')}>CSV</button>
                   </span>
                 </div>
               </>
@@ -212,47 +214,47 @@ export function ImportClientsDialog({ open, onOpenChange, onImported, clientsRem
                   <Label htmlFor={`map-${f.key}`}>{f.label}{f.required ? ' *' : ''}</Label>
                   <select id={`map-${f.key}`} value={map[f.key]} disabled={saving} onChange={(e) => setMap({ ...map, [f.key]: Number(e.target.value) })}
                     className="w-full rounded-md border border-input bg-background px-2 py-1.5 text-sm">
-                    <option value={-1}>Not used</option>
+                    <option value={-1}>{say('Not used')}</option>
                     {grid[0].map((h, i) => <option key={i} value={i}>{h || `Column ${i + 1}`}</option>)}
                   </select>
                 </div>
               ))}
             </div>
             <p className="text-sm text-muted-foreground">{rows.length} rows found · {valid.length} ready · {invalid} need fixing</p>
-            {invalid > 0 && <p className="text-sm text-muted-foreground">Only ready rows will be imported. Correct the other rows in your spreadsheet and upload them again.</p>}
+            {invalid > 0 && <p className="text-sm text-muted-foreground">{say('Only ready rows will be imported. Correct the other rows in your spreadsheet and upload them again.')}</p>}
             {overLimit > 0 && (
               <p className="rounded-lg border border-border bg-muted/40 p-3 text-sm text-foreground">
                 Your plan has room for {allowed} more client{allowed === 1 ? '' : 's'}. This list has {valid.length}, so {allowed === 0 ? 'none' : `the first ${allowed}`} will be imported.{' '}
-                {onUpgrade && <button type="button" className="text-primary underline underline-offset-4" onClick={onUpgrade}>Upgrade plan</button>}
+                {onUpgrade && <button type="button" className="text-primary underline underline-offset-4" onClick={onUpgrade}>{say('Upgrade plan')}</button>}
               </p>
             )}
             <div className="rounded-lg border border-border overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="bg-muted/50 text-left"><tr><th className="p-2">Row</th><th className="p-2">Name</th><th className="p-2">Email</th><th className="p-2">Status</th></tr></thead>
+                <thead className="bg-muted/50 text-left"><tr><th className="p-2">{say('Row')}</th><th className="p-2">{say('Name')}</th><th className="p-2">{say('Email')}</th><th className="p-2">{say('Status')}</th></tr></thead>
                 <tbody>
                   {rows.slice(0, 20).map((r) => (
                     <tr key={r.line} className="border-t border-border">
                       <td className="p-2 text-muted-foreground">{r.line}</td>
                       <td className="p-2 break-words max-w-48">{r.name || '—'}</td>
                       <td className="p-2 break-all">{r.email || '—'}</td>
-                      <td className={`p-2 ${r.error ? 'text-destructive' : 'text-primary'}`}>{r.error ?? 'Ready'}</td>
+                      <td className={`p-2 ${r.error ? 'text-destructive' : 'text-primary'}`}>{r.error ?? say('Ready')}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            {rows.length > 20 && <p className="text-xs text-muted-foreground">Showing the first 20 rows.</p>}
+            {rows.length > 20 && <p className="text-xs text-muted-foreground">{say('Showing the first 20 rows.')}</p>}
 
             <fieldset className="space-y-2 rounded-lg border border-border p-3" disabled={saving}>
-              <legend className="px-1 text-sm font-medium text-foreground">Email them an invitation?</legend>
+              <legend className="px-1 text-sm font-medium text-foreground">{say('Email them an invitation?')}</legend>
               <label className="flex items-start gap-2.5 text-sm">
                 <input type="radio" name="import-invite" className="mt-1 accent-[hsl(var(--primary))]" checked={!invite} onChange={() => setInvite(false)} />
-                <span>Just add them to my list. No emails.</span>
+                <span>{say('Just add them to my list. No emails.')}</span>
               </label>
               <label className={`flex items-start gap-2.5 text-sm ${withEmail === 0 ? 'opacity-60' : ''}`}>
                 <input type="radio" name="import-invite" className="mt-1 accent-[hsl(var(--primary))]" checked={invite} disabled={withEmail === 0} onChange={() => setInvite(true)} />
                 <span>
-                  Add them and email each person an invitation to join me on Theralink.
+                  {say('Add them and email each person an invitation to join me on Theralink.')}
                   <span className="block text-xs text-muted-foreground">
                     {withEmail} of {toImport.length} have an email and will be invited{withEmail > DAILY_INVITE_LIMIT ? ` (${DAILY_INVITE_LIMIT} today; invite the rest later)` : ''}. The email comes in your name. They create a free account, and nothing is shared until they accept.
                   </span>
@@ -265,16 +267,16 @@ export function ImportClientsDialog({ open, onOpenChange, onImported, clientsRem
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
 
         {!grid && !summary ? (
-          <Button disabled className="h-12 w-full rounded-full">Import</Button>
+          <Button disabled className="h-12 w-full rounded-full">{say('Import')}</Button>
         ) : (
         <DialogFooter className="gap-2">
           {summary ? (
-            <Button disabled={saving} onClick={() => { reset(); onOpenChange(false); }}>Done</Button>
+            <Button disabled={saving} onClick={() => { reset(); onOpenChange(false); }}>{say('Done')}</Button>
           ) : (
             <>
-              {grid && <Button variant="outline" disabled={saving} onClick={reset}>Start again</Button>}
+              {grid && <Button variant="outline" disabled={saving} onClick={reset}>{say('Start again')}</Button>}
               <Button onClick={submit} disabled={!grid || map.name < 0 || toImport.length === 0 || saving || !!error}>
-                {saving ? 'Importing…' : `Import ${toImport.length} client${toImport.length === 1 ? '' : 's'}`}
+                {saving ? say('Importing…') : `Import ${toImport.length} client${toImport.length === 1 ? '' : 's'}`}
               </Button>
             </>
           )}

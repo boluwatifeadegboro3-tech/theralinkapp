@@ -42,6 +42,7 @@ import { BringToSessionButton } from '@/components/session/BringToSessionButton'
 import { isLowMoodForTopic } from '@/lib/sessionTopics';
 import { checkInFocusRows } from '@/lib/checkin/addToFocus';
 import { dateLanguage } from '@/lib/dateFormat';
+import { useSay } from '@/i18n/plain';
 
 type Phase = 'chat' | 'closing' | 'scale' | 'result';
 type Concern = { id: string; label: string; evidence: string; covered: boolean };
@@ -54,6 +55,7 @@ const FALLBACK_QUESTIONS = [
 ];
 
 export default function CheckInFlow() {
+  const say = useSay();
   const { hasTherapist } = useLinkedTherapist();
   const sharesCheckIns = useSharesCheckIns();
   usePageMeta(PAGE_META.checkIn);
@@ -216,9 +218,9 @@ export default function CheckInFlow() {
       }
       setAddedToFocus(true);
       window.dispatchEvent(new CustomEvent('theralink:focus-plan-ready'));
-      toast({ title: "Added to Today's Focus" });
+      toast({ title: say("Added to Today's Focus") });
     } catch {
-      toast({ title: 'Unable to add steps', description: 'Your check-in is saved. Please try again.', variant: 'destructive' });
+      toast({ title: say('Unable to add steps'), description: say('Your check-in is saved. Please try again.'), variant: 'destructive' });
     } finally { setAddingToFocus(false); }
   };
 

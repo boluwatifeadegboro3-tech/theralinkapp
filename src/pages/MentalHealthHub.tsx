@@ -7,6 +7,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PUBLIC_SHARE_META } from '@/lib/shareMeta';
 import { GUIDE_AREAS, GUIDE_QUESTIONS } from '@/config/guideTitles';
 import heroPhoto from '@/assets/auth-misty-river.webp';
+import { useSay } from '@/i18n/plain';
 
 const META = PUBLIC_SHARE_META['/mental-health'];
 const FIRST_QUESTIONS = 6;
@@ -17,6 +18,7 @@ const FIRST_AREAS = 8;
  * guide (src/lib/publicLandings.ts), so this visible page can fold lists away.
  */
 export default function MentalHealthHub() {
+  const say = useSay();
   usePageMeta({ title: META.title, description: META.description });
   useEffect(() => { window.scrollTo(0, 0); }, []);
   const [query, setQuery] = useState('');
@@ -46,23 +48,23 @@ export default function MentalHealthHub() {
           <div className="mx-auto flex w-full max-w-3xl items-center justify-between px-4 pt-4 md:px-6">
             <Link to="/" className="flex items-center gap-2 font-display text-xl text-white">
               <TheralinkLogo size="sm" className="h-7" />
-              Theralink
+              {say('Theralink')}
             </Link>
-            <Link to="/onboarding" className="rounded-full bg-white px-4 py-2 text-[13.5px] font-semibold text-forest hover:bg-white/90">Start free</Link>
+            <Link to="/onboarding" className="rounded-full bg-white px-4 py-2 text-[13.5px] font-semibold text-forest hover:bg-white/90">{say('Start free')}</Link>
           </div>
           <div className="mx-auto mt-auto w-full max-w-3xl px-4 pb-7 md:px-6 md:pb-10">
-            <p className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/85">Free guides · No sign-up</p>
+            <p className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/85">{say('Free guides · No sign-up')}</p>
             <h1 id="mh-heading" className="mt-1.5 font-display text-[34px] leading-[1.08] tracking-tight md:text-5xl">
-              What are you <span className="italic font-light">going through?</span>
+              What are you <span className="italic font-light">{say('going through?')}</span>
             </h1>
-            <p className="mt-2 text-[14.5px] text-white/90 md:text-base">Short, plain-English reads. For learning, not diagnosis.</p>
+            <p className="mt-2 text-[14.5px] text-white/90 md:text-base">{say('Short, plain-English reads. For learning, not diagnosis.')}</p>
           </div>
         </section>
 
         {/* Extra wrapper so the app-wide 'fill the width' rule for main > div keeps this column bounded. */}
         <div><div className="mx-auto w-full max-w-3xl px-4 md:px-6">
           <div className="mt-5">
-            <label htmlFor="mh-search" className="sr-only">Search the guides</label>
+            <label htmlFor="mh-search" className="sr-only">{say('Search the guides')}</label>
             <div className="flex h-[52px] items-center gap-2.5 rounded-2xl border border-border/70 bg-card px-4">
               <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
               <input
@@ -70,7 +72,7 @@ export default function MentalHealthHub() {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search: sleep, panic, grief…"
+                placeholder={say('Search: sleep, panic, grief…')}
                 className="h-full w-full bg-transparent text-[15px] text-foreground placeholder:text-muted-foreground focus:outline-none"
               />
             </div>
@@ -78,12 +80,12 @@ export default function MentalHealthHub() {
 
           <Link to="/get-help" className="mt-3.5 flex items-center gap-2 rounded-2xl border border-border/70 bg-card px-4 py-3 text-[14px] text-muted-foreground hover:bg-muted/40">
             <AlertTriangle className="h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
-            In danger now? <span className="font-semibold text-destructive">Get help now →</span>
+            In danger now? <span className="font-semibold text-destructive">{say('Get help now →')}</span>
           </Link>
 
           {q ? (
             <section aria-labelledby="mh-results" className="mt-9">
-              <h2 id="mh-results" className="font-display text-2xl text-foreground">Results</h2>
+              <h2 id="mh-results" className="font-display text-2xl text-foreground">{say('Results')}</h2>
               <p className="sr-only" role="status">{results.length} guides found</p>
               {results.length ? (
                 <ul className="mt-3.5 grid gap-2.5">
@@ -92,7 +94,7 @@ export default function MentalHealthHub() {
                   ))}
                 </ul>
               ) : (
-                <p className="mt-3 text-[14.5px] text-muted-foreground">Nothing matches yet. Try a shorter word, or <Link to="/library" className="font-semibold text-forest underline underline-offset-2">browse the Library</Link>.</p>
+                <p className="mt-3 text-[14.5px] text-muted-foreground">Nothing matches yet. Try a shorter word, or <Link to="/library" className="font-semibold text-forest underline underline-offset-2">{say('browse the Library')}</Link>.</p>
               )}
             </section>
           ) : (
@@ -106,7 +108,7 @@ export default function MentalHealthHub() {
                 </ul>
                 {GUIDE_QUESTIONS.length > FIRST_QUESTIONS && (
                   <button type="button" aria-expanded={allQuestions} onClick={() => setAllQuestions((v) => !v)} className="mx-auto mt-4 flex items-center gap-1 text-[14px] font-semibold text-forest">
-                    {allQuestions ? 'Show fewer' : `Show all ${GUIDE_QUESTIONS.length} questions`}
+                    {allQuestions ? say('Show fewer') : `Show all ${GUIDE_QUESTIONS.length} questions`}
                     <ChevronDown className={`h-4 w-4 transition-transform ${allQuestions ? 'rotate-180' : ''}`} aria-hidden="true" />
                   </button>
                 )}
@@ -114,7 +116,7 @@ export default function MentalHealthHub() {
 
               <section aria-labelledby="mh-areas" className="mt-10">
                 <h2 id="mh-areas" className="font-display text-2xl text-foreground md:text-3xl">By area of <span className="italic font-light text-[#4b7a63]">life</span></h2>
-                <p className="mt-1 text-[13.5px] text-muted-foreground">Tap an area to see its guides.</p>
+                <p className="mt-1 text-[13.5px] text-muted-foreground">{say('Tap an area to see its guides.')}</p>
                 <div className="mt-3.5 overflow-hidden rounded-[18px] border border-border/70 bg-card">
                   {shownAreas.map(({ area, topics }, i) => (
                     <details key={area.id} className={`group ${i ? 'border-t border-border/60' : ''}`}>
@@ -136,20 +138,20 @@ export default function MentalHealthHub() {
                   ))}
                   {GUIDE_AREAS.length > FIRST_AREAS && (
                     <button type="button" aria-expanded={allAreas} onClick={() => setAllAreas((v) => !v)} className="flex w-full items-center justify-between border-t border-border/60 px-4 py-4 text-[15px] font-semibold text-forest hover:bg-muted/30">
-                      {allAreas ? 'Show fewer areas' : `Show all ${GUIDE_AREAS.length} areas`}
+                      {allAreas ? say('Show fewer areas') : `Show all ${GUIDE_AREAS.length} areas`}
                       <ChevronDown className={`h-4 w-4 transition-transform ${allAreas ? 'rotate-180' : ''}`} aria-hidden="true" />
                     </button>
                   )}
                 </div>
-                <Link to="/library" className="mx-auto mt-4 block w-fit text-[14px] font-semibold text-forest">Browse the full Library →</Link>
+                <Link to="/library" className="mx-auto mt-4 block w-fit text-[14px] font-semibold text-forest">{say('Browse the full Library →')}</Link>
               </section>
             </>
           )}
 
           <section aria-labelledby="mh-end" className="my-8 rounded-[24px] bg-forest px-5 py-7 text-center text-forest-foreground">
-            <h2 id="mh-end" className="font-display text-[24px] leading-tight md:text-[30px]">Want help that <span className="italic font-light text-white/85">fits your day?</span></h2>
-            <Link to="/onboarding" className="mx-auto mt-4 flex h-[52px] max-w-[320px] items-center justify-center rounded-full bg-white text-base font-semibold text-forest hover:bg-white/90">Start free</Link>
-            <p className="mt-2 text-[12.5px] opacity-75">Free · No card</p>
+            <h2 id="mh-end" className="font-display text-[24px] leading-tight md:text-[30px]">Want help that <span className="italic font-light text-white/85">{say('fits your day?')}</span></h2>
+            <Link to="/onboarding" className="mx-auto mt-4 flex h-[52px] max-w-[320px] items-center justify-center rounded-full bg-white text-base font-semibold text-forest hover:bg-white/90">{say('Start free')}</Link>
+            <p className="mt-2 text-[12.5px] opacity-75">{say('Free · No card')}</p>
           </section>
         </div></div>
       </main>

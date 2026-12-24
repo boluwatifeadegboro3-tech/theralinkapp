@@ -21,6 +21,7 @@ import { toolWhenToUse } from '@/lib/toolkitGuidance';
 import { useTypedWorkTracker } from '@/hooks/useTypedWorkTracker';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
 import { DiscardChangesDialog, UnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
+import { useSay } from '@/i18n/plain';
 
 // ─── Therapist-assigned tools block ────────────────────────────────────────
 interface Assignment {
@@ -141,6 +142,7 @@ function SavedExercisesSection({
 
 // ─── Tool card ───────────────────────────────────────────────────────────────
 function ToolCard({ tool, onClick, photo }: { tool: ToolDef; onClick: () => void; photo: string }) {
+  const say = useSay();
   const { i18n } = useTranslation('tools');
   const whenToUse = (i18n.language ?? 'en').startsWith('en') ? toolWhenToUse(tool.id) : null;
   return (
@@ -160,7 +162,7 @@ function ToolCard({ tool, onClick, photo }: { tool: ToolDef; onClick: () => void
               <p className="mt-1 line-clamp-2 min-h-8 text-xs leading-snug text-muted-foreground">{tool.description}</p>
             {whenToUse && (
               <p className="mt-1.5 line-clamp-2 min-h-8 text-xs leading-snug text-foreground">
-                <span className="font-semibold">Use it when: </span>{whenToUse}
+                <span className="font-semibold">{say('Use it when:')} </span>{whenToUse}
               </p>
             )}
             <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-[11px] text-secondary-foreground">

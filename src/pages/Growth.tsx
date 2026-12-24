@@ -30,6 +30,7 @@ import PROGRESS_HERO from '@/assets/moments/life-figured-out.webp';
 import { MirrorCard } from '@/components/growth/MirrorCard';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { dateLanguage } from '@/lib/dateFormat';
+import { useSay } from '@/i18n/plain';
 
 const getRanges = (t: TFunction): { value: StoryRange; label: string }[] => [
   { value: '7d', label: t('growthPage.ranges.7d') }, { value: '30d', label: t('growthPage.ranges.30d') },
@@ -51,13 +52,14 @@ const RING_STROKE: Record<WellbeingBand, string> = {
 };
 
 function ScoreRing({ score, band }: { score: number | null; band: WellbeingBand | null }) {
+  const say = useSay();
   const size = 132;
   const stroke = 10;
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
   const pct = score != null ? Math.max(0, Math.min(100, score)) / 100 : 0;
   const offset = circumference * (1 - pct);
-  const color = band ? RING_STROKE[band] : 'hsl(var(--muted-foreground) / 0.25)';
+  const color = band ? RING_STROKE[band] : say('hsl(var(--muted-foreground) / 0.25)');
 
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
@@ -196,6 +198,7 @@ function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: 
 
 /** Mood: the change, three plain numbers, and a chart with labelled axes. */
 function MoodSection({ daily, sessionDates, rangeLabel }: { daily: DayPoint[]; sessionDates: string[]; rangeLabel: string }) {
+  const say = useSay();
   const rated = daily.filter((d) => d.value != null) as (DayPoint & { value: number })[];
   let change: { text: string; tone: 'up' | 'down' | 'flat' } | null = null;
   if (rated.length >= 4) {
@@ -205,13 +208,13 @@ function MoodSection({ daily, sessionDates, rangeLabel }: { daily: DayPoint[]; s
     const diff = Math.round((last - first) * 10) / 10;
     change = Math.abs(diff) < 0.5
       ? { text: 'About the same as earlier', tone: 'flat' }
-      : { text: `${diff > 0 ? 'Up' : 'Down'} ${Math.abs(diff)} ${Math.abs(diff) === 1 ? 'point' : 'points'} since earlier`, tone: diff > 0 ? 'up' : 'down' };
+      : { text: `${diff > 0 ? 'Up' : say('Down')} ${Math.abs(diff)} ${Math.abs(diff) === 1 ? 'point' : 'points'} since earlier`, tone: diff > 0 ? 'up' : 'down' };
   }
   const best = rated.length ? rated.reduce((a, d) => (d.value > a.value ? d : a)) : null;
   const hardest = rated.length ? rated.reduce((a, d) => (d.value < a.value ? d : a)) : null;
   const avg = rated.length ? Math.round((rated.reduce((x, d) => x + d.value, 0) / rated.length) * 10) / 10 : null;
   return (
-    <Section id="mood-heading" title="Your mood" explain="0 is very low, 10 is very good.">
+    <Section id="mood-heading" title={say('Your mood')} explain="0 is very low, 10 is very good.">
       {change && (
         <p className={`mb-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-semibold ${change.tone === 'up' ? 'bg-primary/10 text-primary' : change.tone === 'down' ? 'bg-destructive/10 text-destructive' : 'bg-muted text-muted-foreground'}`}>
           <span aria-hidden="true">{change.tone === 'up' ? '▲' : change.tone === 'down' ? '▼' : '●'}</span>{change.text}
@@ -219,9 +222,9 @@ function MoodSection({ daily, sessionDates, rangeLabel }: { daily: DayPoint[]; s
       )}
       {avg != null && best && hardest && (
         <div className="mb-4 grid grid-cols-3 gap-2">
-          <Stat label="Average" value={<>{avg}<span className="text-xs text-muted-foreground"> /10</span></>} />
-          <Stat label="Best day" value={<>{best.value}<span className="text-xs text-muted-foreground"> /10</span></>} hint={fmtShort(best.date)} />
-          <Stat label="Hardest day" value={<>{hardest.value}<span className="text-xs text-muted-foreground"> /10</span></>} hint={fmtShort(hardest.date)} />
+          <Stat label={say('Average')} value={<>{avg}<span className="text-xs text-muted-foreground"> /10</span></>} />
+          <Stat label={say('Best day')} value={<>{best.value}<span className="text-xs text-muted-foreground"> /10</span></>} hint={fmtShort(best.date)} />
+          <Stat label={say('Hardest day')} value={<>{hardest.value}<span className="text-xs text-muted-foreground"> /10</span></>} hint={fmtShort(hardest.date)} />
         </div>
       )}
       <MoodTrendChart daily={daily} sessionDates={sessionDates} />
@@ -231,37 +234,39 @@ function MoodSection({ daily, sessionDates, rangeLabel }: { daily: DayPoint[]; s
 
 /** Your days: counts that show how often you checked in and how the days felt. */
 function DaysSection({ daily, sessionCount }: { daily: DayPoint[]; sessionCount: number }) {
+  const say = useSay();
   const counted = daily.filter((d) => d.entries > 0);
   const good = counted.filter((d) => d.state === 'steady').length;
   const okay = counted.filter((d) => d.state === 'mixed').length;
   const hard = counted.filter((d) => d.state === 'hard').length;
   return (
-    <Section id="days-heading" title="Your days" explain="Days you checked in, and how they felt.">
+    <Section id="days-heading" title={say('Your days')} explain="Days you checked in, and how they felt.">
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <Stat label="Checked in" value={`${counted.length} of ${daily.length}`} hint="days" />
-        <Stat label="Good days" value={good} hint="mood 7 or more" />
-        <Stat label="Okay days" value={okay} hint="mood 5 or 6" />
-        <Stat label="Hard days" value={hard} hint="mood 4 or less" />
+        <Stat label={say('Checked in')} value={`${counted.length} of ${daily.length}`} hint="days" />
+        <Stat label={say('Good days')} value={good} hint={say('mood 7 or more')} />
+        <Stat label={say('Okay days')} value={okay} hint={say('mood 5 or 6')} />
+        <Stat label={say('Hard days')} value={hard} hint={say('mood 4 or less')} />
       </div>
-      {sessionCount > 0 && <p className="mt-3 text-[13px] text-muted-foreground">{sessionCount === 1 ? '1 therapy session' : `${sessionCount} therapy sessions`} in this time.</p>}
+      {sessionCount > 0 && <p className="mt-3 text-[13px] text-muted-foreground">{sessionCount === 1 ? say('1 therapy session') : `${sessionCount} therapy sessions`} in this time.</p>}
     </Section>
   );
 }
 
 /** Wellbeing score: one 0 to 100 number with its band and what it is made from. */
 function ScoreSection({ score, previousScore, checkInCount, previousCheckInCount }: { score: number | null; previousScore: number | null; checkInCount: number; previousCheckInCount: number }) {
+  const say = useSay();
   const { t } = useTranslation('dashboard');
   const band = score != null ? bandFor100(score) : null;
   const delta = score != null && previousScore != null && checkInCount >= 3 && previousCheckInCount >= 3 ? score - previousScore : null;
   return (
-    <Section id="score-heading" title="Wellbeing score" explain="0 to 100, from your mood, stress, sleep and energy.">
+    <Section id="score-heading" title={say('Wellbeing score')} explain="0 to 100, from your mood, stress, sleep and energy.">
       <div className="flex items-center gap-5">
-        <div role="img" aria-label={score != null && band ? `${score} out of 100, ${bandLabel(t, band)}` : 'No score yet'}>
+        <div role="img" aria-label={score != null && band ? `${score} out of 100, ${bandLabel(t, band)}` : say('No score yet')}>
           <ScoreRing score={score} band={band} />
         </div>
         <div className="min-w-0 flex-1">
           {score == null || !band ? (
-            <p className="text-[14px] text-muted-foreground">Shows after 3 check-ins that include all the ratings.</p>
+            <p className="text-[14px] text-muted-foreground">{say('Shows after 3 check-ins that include all the ratings.')}</p>
           ) : (
             <>
               <span className="inline-block rounded-full px-2.5 py-1 text-xs font-semibold" style={bandStyle(band)}>{bandLabel(t, band)}</span>
@@ -285,23 +290,24 @@ const KIND_LABEL: Record<string, string> = { check_in: 'Check-in', journal: 'Jou
 
 /** Your words: the three most recent things you wrote, with where they came from. */
 function WordsSection({ journey }: { journey: JourneyItem[] }) {
+  const say = useSay();
   const items = journey.filter((e) => e.kind !== 'action' && e.detail.trim()).slice(0, 3);
   return (
     <Section
       id="words-heading"
-      title="Your words"
+      title={say('Your words')}
       explain="The last things you wrote."
-      action={<Link to="/history" className="shrink-0 rounded text-sm font-medium text-forest underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest">See all</Link>}
+      action={<Link to="/history" className="shrink-0 rounded text-sm font-medium text-forest underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest">{say('See all')}</Link>}
     >
       {items.length === 0 ? (
-        <p className="text-[14px] text-muted-foreground">Nothing written yet. What you write in check-ins, Moments and your journal shows here.</p>
+        <p className="text-[14px] text-muted-foreground">{say('Nothing written yet. What you write in check-ins, Moments and your journal shows here.')}</p>
       ) : (
         <ul className="space-y-2.5">
           {items.map((e) => {
             const body = (
               <>
                 <p className="line-clamp-3 break-words text-[15px] leading-6 text-foreground">{e.detail}</p>
-                <p className="mt-1.5 text-[12px] text-muted-foreground">{KIND_LABEL[e.kind] ?? 'Entry'} · <time dateTime={e.date}>{fmtShort(e.date.slice(0, 10))}</time></p>
+                <p className="mt-1.5 text-[12px] text-muted-foreground">{KIND_LABEL[e.kind] ?? say('Entry')} · <time dateTime={e.date}>{fmtShort(e.date.slice(0, 10))}</time></p>
               </>
             );
             return (
@@ -322,9 +328,10 @@ function WordsSection({ journey }: { journey: JourneyItem[] }) {
 
 /** What changed: short sentences comparing this period with the one before. */
 function ChangesSection({ changes }: { changes: ChangeItem[] }) {
+  const say = useSay();
   if (changes.length === 0) return null;
   return (
-    <Section id="changes-heading" title="What changed" explain="Compared with the time before this one.">
+    <Section id="changes-heading" title={say('What changed')} explain="Compared with the time before this one.">
       <ul className="space-y-2">
         {changes.map((m) => (
           <li key={m.key} className="flex items-start gap-2.5 text-[14px] text-foreground">
@@ -338,10 +345,11 @@ function ChangesSection({ changes }: { changes: ChangeItem[] }) {
 }
 
 function NotEnoughYet({ text }: { text: string }) {
+  const say = useSay();
   return (
     <div className="rounded-2xl border border-border/70 bg-card p-6 text-center">
       <Leaf className="mx-auto h-6 w-6 text-forest" aria-hidden="true" />
-      <p className="mt-3 font-display text-lg text-foreground">Keep checking in</p>
+      <p className="mt-3 font-display text-lg text-foreground">{say('Keep checking in')}</p>
       <p className="mx-auto mt-1 max-w-md text-sm leading-6 text-muted-foreground">{text}</p>
     </div>
   );
@@ -357,6 +365,7 @@ function SectionLabel({ title, hint }: { title: string; hint: string }) {
 }
 
 export default function Growth() {
+  const say = useSay();
   const { t } = useTranslation('dashboard');
   usePageMeta({ title: 'Your Wellbeing | Theralink', description: 'How you have been, what is changing, and what seems to help.' });
   const [range, setRange] = useState<StoryRange>('30d');
@@ -396,24 +405,24 @@ export default function Growth() {
         </TabsContent>
 
         <TabsContent value="life" forceMount hidden={tab !== 'life'} className="scroll-mt-20 space-y-8 motion-reduce:animate-none">
-          <SectionLabel title="Your life" hint="Things you mention again and again in what you write." />
+          <SectionLabel title={say('Your life')} hint={say('Things you mention again and again in what you write.')} />
           <ProgressInsights data={data} />
         </TabsContent>
 
         <TabsContent value="checks" forceMount hidden={tab !== 'checks'} className="scroll-mt-20 space-y-8 motion-reduce:animate-none">
-          <SectionLabel title="Check-ups and focus" hint="Your check-up results and the goal you are working on." />
+          <SectionLabel title={say('Check-ups and focus')} hint={say('Your check-up results and the goal you are working on.')} />
           <AssessmentProgressCard />
           <GoalProgressSection />
         </TabsContent>
 
         <TabsContent value="steady" forceMount hidden={tab !== 'steady'} className="scroll-mt-20 space-y-8 motion-reduce:animate-none">
-          <SectionLabel title="Sleep and hard days" hint="How sleep affects your mood, and how you bounce back." />
+          <SectionLabel title={say('Sleep and hard days')} hint={say('How sleep affects your mood, and how you bounce back.')} />
           <MirrorCard />
           <HowYouCopeCard daily={data.daily} />
         </TabsContent>
 
         <TabsContent value="more" forceMount hidden={tab !== 'more'} className="scroll-mt-20 space-y-8 motion-reduce:animate-none">
-          <SectionLabel title="Share and look back" hint="Send a summary to your therapist or doctor, or look back over your month." />
+          <SectionLabel title={say('Share and look back')} hint={say('Send a summary to your therapist or doctor, or look back over your month.')} />
           <details id="month-in-review" open={monthOpen} onToggle={(e) => setMonthOpen((e.currentTarget as HTMLDetailsElement).open)} className="group scroll-mt-20 rounded-2xl border border-border/70 bg-card p-5 shadow-sm">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-display text-lg text-foreground">
               {t('progress.monthInReview.seeSection')}
@@ -436,16 +445,17 @@ export default function Growth() {
 }
 
 function ProgressInsights(_props: { data: unknown }) {
+  const say = useSay();
   const real = useRealLifeInsights();
   const paused = real.error instanceof Error && real.error.message === 'insights_paused';
   return (<>
     {paused && (
       <p role="status" className="mb-4 rounded-xl border-l-2 border-primary/60 bg-primary/[0.03] px-4 py-3 text-sm text-muted-foreground">
-        Written insights are taking a short pause and will come back on their own. Everything you have logged is safe and still shown below.
+        {say('Written insights are taking a short pause and will come back on their own. Everything you have logged is safe and still shown below.')}
       </p>
     )}
     {real.isLoading ? <BrandLoader /> : !lifeReady([real.data?.patterns, real.data?.goingWell, real.data?.changing, real.data?.helps]) ? (
-      <NotEnoughYet text="Shows once you have written about the same things on a few different days." />
+      <NotEnoughYet text={say('Shows once you have written about the same things on a few different days.')} />
     ) : (
       <InsightTabs
         real={{ patterns: fromOwnWords(real.data?.patterns), goingWell: fromOwnWords(real.data?.goingWell), changing: fromOwnWords(real.data?.changing) }}

@@ -24,6 +24,7 @@ import { format } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
 import { PracticeSuggestions } from './PracticeSuggestions';
+import { useSay } from '@/i18n/plain';
 
 interface SessionNotesEditorProps {
   therapistId: string;
@@ -45,6 +46,7 @@ interface SessionNotesEditorProps {
 }
 
 export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, onRequestFlagConcern, canSendPractices = true }: SessionNotesEditorProps) => {
+  const say = useSay();
   const [savedNoteForSuggestions, setSavedNoteForSuggestions] = useState<string | null>(null);
   const { t } = useTranslation('therapist');
 
@@ -166,7 +168,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, 
       );
 
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Failed to generate draft');
+      if (!response.ok) throw new Error(data.error || say('Failed to generate draft'));
 
       if (data.declined) {
         toast({ title: data.message || t('sessionNotes.aiSharingDeclinedFallback'), variant: 'destructive' });

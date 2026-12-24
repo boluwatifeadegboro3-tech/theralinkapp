@@ -7,6 +7,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { getRelatedCircleTopics, getCircleTopicLabel } from '@/lib/trackCircleMapping';
 import { useTranslation } from 'react-i18next';
 import { dateLanguage } from '@/lib/dateFormat';
+import { useSay } from '@/i18n/plain';
 
 interface Track {
   id: string;
@@ -45,6 +46,7 @@ export function TrackCompletionScreen({
   onClose,
   allComplete = false,
 }: TrackCompletionScreenProps) {
+  const say = useSay();
   const { t } = useTranslation('tracks');
   const { read } = useReading();
   const [relatedCircle, setRelatedCircle] = useState<Circle | null>(null);
@@ -135,7 +137,7 @@ export function TrackCompletionScreen({
               const { downloadCourseCertificate } = await import('@/lib/courseCertificate');
               downloadCourseCertificate({ name, course: completedTrack.name, completedOn: new Date() });
             }}>
-              <Award className="h-4 w-4" aria-hidden="true" /> Download your certificate
+              <Award className="h-4 w-4" aria-hidden="true" /> {say('Download your certificate')}
             </Button>
           )}
           <div className="p-4 bg-accent/30 rounded-lg text-center">

@@ -20,6 +20,7 @@ import { formatDistanceToNow } from '@/lib/dateFormat';
 import type { Client } from './types';
 import { parseSessionBrief } from '@/lib/sessionBrief';
 import { SessionBriefView } from './SessionBriefView';
+import { useSay } from '@/i18n/plain';
 
 interface SessionPrepTabProps {
   activeClients: Client[];
@@ -141,6 +142,7 @@ export function SessionPrepTab({
   isLoading,
   generatedAt,
 }: SessionPrepTabProps) {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const { toast } = useToast();
   const { user } = useAuth();
@@ -177,7 +179,7 @@ export function SessionPrepTab({
       if (error) throw error;
       toast({
         title: t('sessionPrep.saveToNotes'),
-        description: t('sessionPrep.savedToNotes') || 'Saved to Session Notes.',
+        description: t('sessionPrep.savedToNotes') || say('Saved to Session Notes.'),
       });
     } catch (err: any) {
       console.error('Save to notes failed:', err);

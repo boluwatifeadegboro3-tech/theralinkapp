@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { useSay } from '@/i18n/plain';
 
 interface MilestoneModalProps {
   milestone: 25 | 50 | 75 | 100;
@@ -60,6 +61,7 @@ export function MilestoneModal({
   totalModules,
   onClose,
 }: MilestoneModalProps) {
+  const say = useSay();
   const config = milestoneConfig[milestone];
   const Icon = config.icon;
 
@@ -139,7 +141,7 @@ export function MilestoneModal({
             </p>
 
             <Button variant="outline" onClick={onClose} className="relative min-w-[120px]">
-              Continue
+              {say('Continue')}
             </Button>
           </motion.div>
         </AnimatePresence>

@@ -14,6 +14,7 @@ import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow, dateLanguage } from '@/lib/dateFormat';
 import { loadAllClientPrivateDetails, withPrivateDetails } from '@/lib/clientPrivateDetails';
+import { useSay } from '@/i18n/plain';
 /** Unified request-inbox model. Every stream flattens into this shape. */
 type RequestKind = 'connection' | 'session';
 type Direction = 'received' | 'sent';
@@ -47,6 +48,7 @@ const FILTER_KEYS = ['all', 'connection', 'session', 'received', 'sent', 'pendin
 type FilterKey = typeof FILTER_KEYS[number];
 
 export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?: (count: number) => void } = {}) {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const { toast } = useToast();
@@ -147,11 +149,11 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
       const userByTc = new Map(tcRows.map(r => [r.id, r.client_user_id]));
       clientSessionReqs = clientSessionReqs.map(r => ({
         ...r,
-        clientName: userNameMap.get(userByTc.get(r.therapist_client_id) || '') || 'Client',
+        clientName: userNameMap.get(userByTc.get(r.therapist_client_id) || '') || say('Client'),
       }));
       slotProposals = (proposalRows || []).map((r) => ({
         ...r,
-        clientName: userNameMap.get(userByTc.get(r.therapist_client_id) || '') || 'Client',
+        clientName: userNameMap.get(userByTc.get(r.therapist_client_id) || '') || say('Client'),
       }));
     }
 
@@ -169,7 +171,7 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
       // instead of falling back to "Client" / requiring the full dialog.
       const { data: names } = await supabase.rpc('get_requester_display_names' as never, { _client_ids: crUserIds } as never);
       ((names || []) as any[]).forEach((n: any) => {
-        userNameMap.set(n.id, n.display_name || 'Client');
+        userNameMap.set(n.id, n.display_name || say('Client'));
         crInfoMap.set(n.id, { ageRange: n.age_range || null, topGoal: n.top_goal || null });
       });
       const missing = crUserIds.filter(id => !userNameMap.get(id));
@@ -177,7 +179,7 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
         const { data: crProfs } = await supabase.from('profiles')
           .select('id, nickname, public_display_name').in('id', missing);
         (crProfs || []).forEach((p: any) =>
-          userNameMap.set(p.id, p.public_display_name || p.nickname || 'Client')
+          userNameMap.set(p.id, p.public_display_name || p.nickname || say('Client'))
         );
       }
     }
@@ -345,7 +347,7 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
     setBusy(null);
     if (error) {
       const full = /client limit reached/i.test(error.message || '');
-      toast({ title: full ? t('console.addClient.limitReachedTitle', "You've reached your plan's client limit") : t('sessionRequestsCard.errorTitle'), description: full ? 'Upgrade your plan to accept this client. Their request stays here until you do.' : t('sessionRequestsCard.couldNotUpdateRequest'), variant: 'destructive' });
+      toast({ title: full ? t('console.addClient.limitReachedTitle', "You've reached your plan's client limit") : t('sessionRequestsCard.errorTitle'), description: full ? say('Upgrade your plan to accept this client. Their request stays here until you do.') : t('sessionRequestsCard.couldNotUpdateRequest'), variant: 'destructive' });
       return;
     }
     if (!updated || updated.length === 0) {
@@ -468,7 +470,7 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
         load();
         return;
       }
-      toast({ title: 'Accepted. Waiting for payment', description: 'Your client has been asked to pay your session fee. The session is booked once they pay.' });
+      toast({ title: say('Accepted. Waiting for payment'), description: say('Your client has been asked to pay your session fee. The session is booked once they pay.') });
       setBusy(null);
       load();
       return;

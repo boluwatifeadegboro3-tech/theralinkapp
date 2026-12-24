@@ -71,7 +71,7 @@ export function PracticeSteps({ steps, storageKey }: { steps: string[]; storageK
             </li>
           ))}
         </ul>
-        {all && <p className="mt-3 text-sm font-medium text-primary" role="status">Practice complete. Nice work taking the time.</p>}
+        {all && <p className="mt-3 text-sm font-medium text-primary" role="status">{say('Practice complete. Nice work taking the time.')}</p>}
       </div>
 
       <div className="rounded-xl border border-border bg-background p-3">

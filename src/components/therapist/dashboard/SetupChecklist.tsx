@@ -4,6 +4,7 @@ import { ChevronRight, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { connectState, type StripeConnectStatus } from '@/lib/stripeConnectStatus';
+import { useSay } from '@/i18n/plain';
 
 const DISMISS_KEY = 'theralink:setup-checklist-dismissed';
 
@@ -16,6 +17,7 @@ type Step = { key: string; label: string; hint: string; done: boolean; to?: stri
  * are done, or when dismissed.
  */
 export function SetupChecklist({ activeClientCount, onInviteClick }: { activeClientCount: number; onInviteClick: () => void }) {
+  const say = useSay();
   const { user } = useAuth();
   const [dismissed, setDismissed] = useState(() => {
     try { return localStorage.getItem(DISMISS_KEY) === '1'; } catch { return false; }
@@ -64,15 +66,15 @@ export function SetupChecklist({ activeClientCount, onInviteClick }: { activeCli
   return (
     <section aria-labelledby="setup-heading" className="rounded-[20px] border border-card-border bg-card px-5 pb-2 pt-4">
       <div className="flex items-center justify-between gap-3">
-        <h2 id="setup-heading" className="font-display text-xl text-foreground">Set up your practice</h2>
+        <h2 id="setup-heading" className="font-display text-xl text-foreground">{say('Set up your practice')}</h2>
         <span className="flex items-center gap-1">
           <span className="text-[13px] text-muted-foreground">{doneCount} of {steps.length}</span>
-          <button type="button" onClick={dismiss} aria-label="Hide setup steps" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted">
+          <button type="button" onClick={dismiss} aria-label={say('Hide setup steps')} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted">
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </span>
       </div>
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Setup progress" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={doneCount}>
+      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label={say('Setup progress')} aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={doneCount}>
         <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${(doneCount / steps.length) * 100}%` }} />
       </div>
       <ul className="mt-2 divide-y divide-card-border">

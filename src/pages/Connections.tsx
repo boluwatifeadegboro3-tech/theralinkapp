@@ -15,6 +15,7 @@ import { useToast } from '@/hooks/use-toast';
 import { ChatDrawer } from '@/components/communication/ChatDrawer';
 import { EmptyState } from '@/components/common/EmptyState';
 import { dateLanguage } from '@/lib/dateFormat';
+import { useSay } from '@/i18n/plain';
 
 interface Therapist {
   id: string;
@@ -71,6 +72,7 @@ export default function Connections() {
  * history, shown inside My therapist.
  */
 export function ConnectionsPanel() {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const navigate = useNavigate();
   const [params] = useSearchParams();
@@ -194,7 +196,7 @@ export function ConnectionsPanel() {
           : result.error === 'email_mismatch'
             ? t('connectionsPage.invitationEmailMismatch')
             : result.error === 'client_limit_reached'
-              ? "This therapist's client list is full right now, so you can't connect yet. They have been told that someone tried; please try again once they have made room."
+              ? say("This therapist's client list is full right now, so you can't connect yet. They have been told that someone tried; please try again once they have made room.")
               : error?.message || t('connectionsPage.couldNotUpdateInvitation'),
         variant: 'destructive',
       });

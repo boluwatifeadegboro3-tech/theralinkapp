@@ -15,6 +15,7 @@ import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { CompletionCheck } from '@/components/CompletionCheck';
 import { ToolkitMomentSuggestionLink } from '@/components/tools/ToolkitMomentSuggestionLink';
+import { useSay } from '@/i18n/plain';
 
 type BlockPhase = 'setup' | 'running' | 'done';
 
@@ -58,6 +59,7 @@ function CircleProgress({ pct, timeLeft }: { pct: number; timeLeft: number }) {
 }
 
 export function FocusBlockScheduler() {
+  const say = useSay();
   const { t } = useTranslation('tools');
   const { user } = useAuth();
   const [phase, setPhase] = useState<BlockPhase>('setup');
@@ -131,7 +133,7 @@ export function FocusBlockScheduler() {
       if (error) throw error;
       if (completed.trim()) {
         import('@/lib/memory').then(({ rememberFromText }) =>
-          rememberFromText({ text: `Focused on: ${task.trim() || 'a task'} — got done: ${completed.trim()}`, source_type: 'tool_entry' })
+          rememberFromText({ text: `Focused on: ${task.trim() || say('a task')} — got done: ${completed.trim()}`, source_type: 'tool_entry' })
         );
       }
       notifySaved(t('focusBlock.toastSavedTitle'));
@@ -158,7 +160,7 @@ export function FocusBlockScheduler() {
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
             <CompletionCheck size={24} className="text-green-500" />
-            Focus block complete
+            {say('Focus block complete')}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -175,7 +177,7 @@ export function FocusBlockScheduler() {
 
           {distractions.length > 0 && (
             <div>
-              <p className="text-xs font-medium mb-2">Distractions logged (review & decide to act later):</p>
+              <p className="text-xs font-medium mb-2">{say('Distractions logged (review & decide to act later):')}</p>
               <div className="space-y-1 max-h-32 overflow-y-auto">
                 {distractions.map((d, i) => (
                   <div key={i} className="flex items-center gap-2 text-xs bg-muted/30 rounded px-2 py-1">
@@ -188,7 +190,7 @@ export function FocusBlockScheduler() {
           )}
 
           <div className="space-y-2">
-            <label className="text-xs font-medium">What did you get done?</label>
+            <label className="text-xs font-medium">{say('What did you get done?')}</label>
             <Input
               placeholder={t('focusBlock.completedPlaceholder')}
               value={completed}
@@ -200,12 +202,12 @@ export function FocusBlockScheduler() {
             <div className="flex justify-between text-xs text-muted-foreground">
               <span>Focus quality: {focusRating}/10</span>
             </div>
-            <Slider value={[focusRating]} onValueChange={([v]) => setFocusRating(v)} min={1} max={10} step={1} aria-label="Focus quality" />
+            <Slider value={[focusRating]} onValueChange={([v]) => setFocusRating(v)} min={1} max={10} step={1} aria-label={say('Focus quality')} />
           </div>
 
           <div className="flex gap-2">
             <Button onClick={handleSave} disabled={saving} className="flex-1">
-              {saving ? 'Saving…' : 'Save session'}
+              {saving ? say('Saving…') : say('Save session')}
             </Button>
             <Button variant="outline" onClick={() => setPhase('setup')} className="gap-2">
               <RotateCcw className="h-4 w-4" />
@@ -221,7 +223,7 @@ export function FocusBlockScheduler() {
         <CardHeader className="pb-2">
           <CardTitle className="text-base flex items-center gap-2">
             <Brain className="h-5 w-5 text-primary" />
-            <span className="truncate">{task || 'Focus block'}</span>
+            <span className="truncate">{task || say('Focus block')}</span>
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-5">
@@ -229,10 +231,10 @@ export function FocusBlockScheduler() {
 
           <div className="flex justify-center gap-3">
             <Button onClick={togglePause} variant="outline" size="lg" className="gap-2 px-6">
-              {running ? <><Pause className="h-5 w-5" /> Pause</> : <><Play className="h-5 w-5" /> Resume</>}
+              {running ? <><Pause className="h-5 w-5" /> {say('Pause')}</> : <><Play className="h-5 w-5" /> {say('Resume')}</>}
             </Button>
             <Button onClick={endEarly} variant="ghost" size="lg" className="text-muted-foreground">
-              End early
+              {say('End early')}
             </Button>
           </div>
 
@@ -240,7 +242,7 @@ export function FocusBlockScheduler() {
           <div className="border border-dashed border-border rounded-lg p-3 space-y-2">
             <p className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
               <AlertCircle className="h-3.5 w-3.5" />
-              Distraction? Log it here, and keep working.
+              {say('Distraction? Log it here, and keep working.')}
             </p>
             <div className="flex gap-2">
               <Input
@@ -273,10 +275,10 @@ export function FocusBlockScheduler() {
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
             <Brain className="h-5 w-5 text-primary" />
-            Focus Block Scheduler
+            {say('Focus Block Scheduler')}
           </CardTitle>
           <p className="text-sm text-muted-foreground mt-1">
-            Set a task and a time block. Distractions get logged, not acted on, so you stay in flow.
+            {say('Set a task and a time block. Distractions get logged, not acted on, so you stay in flow.')}
           </p>
         </CardHeader>
         <CardContent className="space-y-5">
@@ -285,9 +287,9 @@ export function FocusBlockScheduler() {
             steps: t('focusBlock.howToSteps', { returnObjects: true }) as string[],
           }} />
           <div className="space-y-2">
-            <label className="text-sm font-medium">What are you working on?</label>
+            <label className="text-sm font-medium">{say('What are you working on?')}</label>
             <Input
-              placeholder="e.g. Write report introduction, Study chapter 3…"
+              placeholder={say('e.g. Write report introduction, Study chapter 3…')}
               value={task}
               onChange={e => setTask(e.target.value)}
             />
@@ -313,7 +315,7 @@ export function FocusBlockScheduler() {
           </div>
 
           <Button onClick={startBlock} disabled={!task.trim()} className="w-full gap-2">
-            <Play className="h-4 w-4" /> Start focus block
+            <Play className="h-4 w-4" /> {say('Start focus block')}
           </Button>
         </CardContent>
         </SoftTransition>

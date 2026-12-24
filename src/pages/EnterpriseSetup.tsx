@@ -12,6 +12,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { goToPayment } from '@/lib/goToPayment';
+import { useSay } from '@/i18n/plain';
 
 const getOrganizationTypes = (t: TFunction) => [
   { value: 'company', label: t('setupPage.orgTypes.company') },
@@ -47,6 +48,7 @@ function StepBars({ at }: { at: 1 | 2 }) {
 }
 
 export default function EnterpriseSetup() {
+  const say = useSay();
   const { t } = useTranslation('enterprise');
   const { user, loading: authLoading, refreshProfile } = useAuth();
   const navigate = useNavigate();
@@ -153,7 +155,7 @@ export default function EnterpriseSetup() {
         // Navigate with state to prevent redirect loop; also clears URL params via `replace`.
         navigate('/enterprise', { replace: true, state: { justCreated: true } });
       } else {
-        throw new Error(data?.error || 'Failed to verify payment');
+        throw new Error(data?.error || say('Failed to verify payment'));
       }
     } catch (error: any) {
       console.error('Payment verification error:', error);
@@ -225,7 +227,7 @@ export default function EnterpriseSetup() {
         });
         navigate('/enterprise', { state: { justCreated: true } });
       } else {
-        throw new Error(data?.error || 'Failed to create organization');
+        throw new Error(data?.error || say('Failed to create organization'));
       }
     } catch (error: any) {
       toast({

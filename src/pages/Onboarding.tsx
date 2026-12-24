@@ -30,6 +30,7 @@ import { LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
 import { InviteCodeRedeemer } from '@/components/invite/InviteCodeRedeemer';
 import { experienceFromLink, type UserLifeExperience } from '@/lib/lifeExperiences';
 import { readGuestDraft, writeGuestDraft, clearGuestDraft, isGuestDraftComplete, safeLocalPath } from '@/lib/guestOnboarding';
+import { useSay } from '@/i18n/plain';
 
 const ROLE_KEY = 'theralink_role_intent';
 // Name, therapist (+ their code), what's on your mind, then one agreement screen.
@@ -98,6 +99,7 @@ function clearOnboardingDraft(userId: string) {
 }
 
 export default function Onboarding() {
+  const say = useSay();
   usePageMeta(PAGE_META.onboarding);
   const { t, i18n } = useTranslation('auth');
   const { user, profile, loading: authLoading, refreshProfile, signOut } = useAuth();
@@ -413,9 +415,9 @@ export default function Onboarding() {
             description: t('onboarding.connectedToastDescription', { name: invitedTherapistName || t('onboarding.defaultTherapistName') }),
           });
         } else if (outcome === 'full') {
-          toast({ title: "You're not connected yet", description: "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room." });
+          toast({ title: say("You're not connected yet"), description: say("Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.") });
         } else if (outcome === 'failed') {
-          toast({ title: "You're not connected yet", description: 'We could not connect you to your therapist just now. Open the link in your invitation email again to connect.' });
+          toast({ title: say("You're not connected yet"), description: say('We could not connect you to your therapist just now. Open the link in your invitation email again to connect.') });
         }
       }
       const goingHome = !pendingInvite && (!postRedirect || postRedirect === '/dashboard');
@@ -633,7 +635,7 @@ export default function Onboarding() {
                     </h2>
                     <div className="space-y-3 rounded-2xl border border-primary/30 bg-primary/5 p-5 text-[15px] leading-relaxed text-foreground">
                       <p>{invitedTherapistName} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.</p>
-                      <p className="text-muted-foreground">You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.</p>
+                      <p className="text-muted-foreground">{say('You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.')}</p>
                     </div>
                   </>
                 ) : (

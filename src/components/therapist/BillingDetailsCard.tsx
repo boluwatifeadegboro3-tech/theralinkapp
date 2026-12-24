@@ -8,6 +8,7 @@ import { useToast } from '@/hooks/use-toast';
 import { BillingProfile, EMPTY_BILLING_PROFILE, isValidNpi } from '@/lib/billingProfile';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { useLoadAttempt } from '@/hooks/useLoadAttempt';
+import { useSay } from '@/i18n/plain';
 
 const FIELDS: Array<{ key: keyof BillingProfile; label: string; hint?: string }> = [
   { key: 'practice_name', label: 'Practice or legal name' },
@@ -21,6 +22,7 @@ const FIELDS: Array<{ key: keyof BillingProfile; label: string; hint?: string }>
 
 /** Therapist's own details printed on every client insurance receipt. */
 export function BillingDetailsCard({ therapistId, onSaved }: { therapistId: string; onSaved?: () => void }) {
+  const say = useSay();
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<BillingProfile>(EMPTY_BILLING_PROFILE);
@@ -53,8 +55,8 @@ export function BillingDetailsCard({ therapistId, onSaved }: { therapistId: stri
       .upsert({ therapist_id: therapistId, ...clean }, { onConflict: 'therapist_id' });
     setSaving(false);
     toast(error
-      ? { title: "Couldn't save", description: 'Please try again.', variant: 'destructive' }
-      : { title: 'Receipt details saved', description: 'They now appear on every receipt your clients download.' });
+      ? { title: say("Couldn't save"), description: say('Please try again.'), variant: 'destructive' }
+      : { title: say('Receipt details saved'), description: say('They now appear on every receipt your clients download.') });
     if (!error) { setOpen(false); onSaved?.(); }
   };
 
@@ -62,19 +64,19 @@ export function BillingDetailsCard({ therapistId, onSaved }: { therapistId: stri
     <section aria-labelledby="billing-details-title" className="space-y-3">
       <div className="flex items-center justify-between gap-2">
         <h3 id="billing-details-title" className="text-sm font-semibold flex items-center gap-2">
-          <Building2 className="h-4 w-4 text-primary" aria-hidden="true" /> Your receipt details
+          <Building2 className="h-4 w-4 text-primary" aria-hidden="true" /> {say('Your receipt details')}
         </h3>
         <Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-          {open ? 'Close' : 'Edit'}
+          {open ? say('Close') : say('Edit')}
         </Button>
       </div>
       <div>
         <p className="text-xs text-muted-foreground">
-          Insurers usually need these on a receipt before they repay your client. Shared only with clients you have logged a charge for.
+          {say('Insurers usually need these on a receipt before they repay your client. Shared only with clients you have logged a charge for.')}
         </p>
         {loadFailed ? <LoadFailed onRetry={retry} className="mt-3" /> : <>
         <dl className="mt-3 space-y-2 text-sm">
-          {FIELDS.map(field => <div key={field.key} className="grid gap-1 sm:grid-cols-2"><dt className="text-muted-foreground">{field.label}</dt><dd className="whitespace-pre-wrap break-words">{form[field.key] || 'Not provided'}</dd></div>)}
+          {FIELDS.map(field => <div key={field.key} className="grid gap-1 sm:grid-cols-2"><dt className="text-muted-foreground">{field.label}</dt><dd className="whitespace-pre-wrap break-words">{form[field.key] || say('Not provided')}</dd></div>)}
         </dl>
         {open && (
           <div className="mt-3 space-y-3">
@@ -91,11 +93,11 @@ export function BillingDetailsCard({ therapistId, onSaved }: { therapistId: stri
                   onChange={(e) => setForm((p) => ({ ...p, [f.key]: e.target.value }))}
                 />
                 {f.key === 'npi' && !npiOk && (
-                  <p id="bill-npi-error" className="text-xs text-destructive">An NPI is 10 digits.</p>
+                  <p id="bill-npi-error" className="text-xs text-destructive">{say('An NPI is 10 digits.')}</p>
                 )}
               </div>
             ))}
-            <Button size="sm" onClick={save} disabled={saving || !npiOk}>{saving ? 'Saving…' : 'Save details'}</Button>
+            <Button size="sm" onClick={save} disabled={saving || !npiOk}>{saving ? say('Saving…') : say('Save details')}</Button>
           </div>
         )}
         </>}

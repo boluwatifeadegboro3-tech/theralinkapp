@@ -16,10 +16,12 @@ import { useToast } from '@/hooks/use-toast';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import confetti from 'canvas-confetti';
 import { motion } from 'framer-motion';
+import { useSay } from '@/i18n/plain';
 
 const HERO = momentImageForPath('/moments/starting-again');
 
 export default function StabilitySprint() {
+  const say = useSay();
   const { t } = useTranslation('tools');
   usePageMeta({ title: t('stabilitySprint.plain.courseTitle', 'A week to get unstuck'), description: t('stabilitySprint.meta.description') });
   const navigate = useNavigate();
@@ -63,14 +65,14 @@ export default function StabilitySprint() {
       });
     }
     } catch {
-      toast({ title: 'Your work has not been saved', description: 'Your answers are still here. Please try again.', variant: 'destructive' });
+      toast({ title: say('Your work has not been saved'), description: say('Your answers are still here. Please try again.'), variant: 'destructive' });
     }
   };
 
   const handleStart = async () => {
     if (!sprintStarted) {
       try { await startSprint.mutateAsync(); }
-      catch { toast({ title: 'Could not start your programme', description: 'Please try again.', variant: 'destructive' }); }
+      catch { toast({ title: say('Could not start your programme'), description: say('Please try again.'), variant: 'destructive' }); }
     }
   };
 

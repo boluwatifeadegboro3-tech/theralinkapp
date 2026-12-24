@@ -24,6 +24,7 @@ import type { DiscoverableTherapist } from '@/components/findSupport/TherapistDi
 import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { useLoadAttempt } from '@/hooks/useLoadAttempt';
+import { useSay } from '@/i18n/plain';
 
 // Same palette/hash as the directory card avatar
 // so a therapist's initials circle is the same color on both surfaces.
@@ -63,6 +64,7 @@ function SectionCard({ title, icon: Icon, children }: any) {
 const TAG_LIMIT = 8;
 
 function TagRow({ items, variant = 'secondary' }: { items?: string[] | null; variant?: 'secondary' | 'outline' | 'default' }) {
+  const say = useSay();
   const [expanded, setExpanded] = useState(false);
   // Long onboarding lists are de-duplicated, sorted and collapsed so the
   // profile reads as a tidy list rather than a wall of chips.
@@ -83,7 +85,7 @@ function TagRow({ items, variant = 'secondary' }: { items?: string[] | null; var
       {clean.length > TAG_LIMIT && (
         <button type="button" onClick={() => setExpanded((v) => !v)}
           className="mt-2 text-xs font-medium text-primary hover:underline">
-          {expanded ? 'Show fewer' : `Show all ${clean.length} (${hidden} more)`}
+          {expanded ? say('Show fewer') : `Show all ${clean.length} (${hidden} more)`}
         </button>
       )}
     </div>
@@ -121,6 +123,7 @@ function IntroVideo({ url }: { url?: string | null }) {
 }
 
 export default function TherapistProfilePage() {
+  const say = useSay();
   usePageMeta(PAGE_META.therapistProfile);
   const { t: tr } = useTranslation('therapist');
   const { id } = useParams<{ id: string }>();
@@ -741,15 +744,15 @@ export default function TherapistProfilePage() {
             })()}
 
             {/* 4c. MESSAGING & BOUNDARIES */}
-            <SectionCard title="Messaging between sessions" icon={MessageSquare}>
+            <SectionCard title={say('Messaging between sessions')} icon={MessageSquare}>
               {messaging ? (
                 <div className="space-y-2 text-sm">
                   <p className="text-foreground">
                     {messaging.allowed
-                      ? 'You can message this therapist right now.'
+                      ? say('You can message this therapist right now.')
                       : messaging.reason === 'quiet_hours'
-                        ? 'It is currently their quiet hours, so messages are paused.'
-                        : 'Messaging is currently switched off for your connection.'}
+                        ? say('It is currently their quiet hours, so messages are paused.')
+                        : say('Messaging is currently switched off for your connection.')}
                   </p>
                   {messaging.quiet_hours?.enabled && (
                     <p className="text-muted-foreground">
@@ -781,9 +784,9 @@ export default function TherapistProfilePage() {
                     {lines.map((l) => <p key={l} className="text-foreground">{l}</p>)}
                     {boundaries?.public_note && <p className="text-muted-foreground">{boundaries.public_note}</p>}
                     {!messaging && lines.length === 0 && (
-                      <p className="text-muted-foreground">Once you're connected, you can message this therapist between sessions.</p>
+                      <p className="text-muted-foreground">{say("Once you're connected, you can message this therapist between sessions.")}</p>
                     )}
-                    <p className="text-xs text-muted-foreground">Messages aren't for emergencies. Use Get help if you need support now.</p>
+                    <p className="text-xs text-muted-foreground">{say("Messages aren't for emergencies. Use Get help if you need support now.")}</p>
                   </div>
                 );
               })()}

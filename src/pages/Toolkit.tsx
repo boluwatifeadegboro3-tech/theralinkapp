@@ -19,6 +19,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import TOOLKIT_HERO from '@/assets/moments/rest-guilt.webp';
 import { cn } from '@/lib/utils';
+import { useSay } from '@/i18n/plain';
 
 type View = 'exercises' | 'skills' | 'sounds';
 
@@ -29,6 +30,7 @@ type View = 'exercises' | 'skills' | 'sounds';
  * both, and opening a suggestion starts it straight away.
  */
 export default function Toolkit() {
+  const say = useSay();
   const { t } = useTranslation('tools');
   usePageMeta({
     title: t('toolkitPage.meta.title'),
@@ -166,7 +168,7 @@ export default function Toolkit() {
           </section>
         ) : view === 'sounds' ? (
           <section className="mt-8" aria-labelledby="toolkit-sounds">
-            <h2 id="toolkit-sounds" className="sr-only">Sounds</h2>
+            <h2 id="toolkit-sounds" className="sr-only">{say('Sounds')}</h2>
             <SleepSounds />
           </section>
         ) : (

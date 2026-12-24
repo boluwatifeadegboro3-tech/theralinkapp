@@ -11,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { shownWellbeingScore } from '@/lib/wellbeing';
 import { bandFor100, bandLabel } from '@/lib/wellbeingBands';
 import { useRealLifeInsights, type RealLifeMonth } from '@/hooks/useRealLifeInsights';
+import { useSay } from '@/i18n/plain';
 
 interface MonthStats {
   label: string;
@@ -47,6 +48,7 @@ const CHECK_IN_FIELDS = 'mood_int, stress_int, sleep_quality_int, energy_level_i
  * actually chooses to share or download it.
  */
 export function MonthInReview() {
+  const say = useSay();
   const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const { toast } = useToast();
@@ -177,8 +179,8 @@ export function MonthInReview() {
         steadierDays: moods.filter((m) => m >= 7).length,
         harderDays: moods.filter((m) => m < 5).length,
         direction: moods.length >= 4 && moods.slice(-Math.ceil(moods.length / 2)).reduce((a, b) => a + b, 0) / Math.ceil(moods.length / 2) > moods.slice(0, Math.floor(moods.length / 2)).reduce((a, b) => a + b, 0) / Math.floor(moods.length / 2) + .4
-          ? 'The later part of the month felt a little steadier.'
-          : 'The month held a mix of lighter and harder moments.',
+          ? say('The later part of the month felt a little steadier.')
+          : say('The month held a mix of lighter and harder moments.'),
       });
       setLoaded(true);
     };
@@ -388,11 +390,12 @@ function MonthNarrativeBlock({ title, children }: { title: string; children: Rea
 }
 
 function MonthNarrative({ month: m }: { month: RealLifeMonth }) {
+  const say = useSay();
   return (
     <div className="space-y-3 rounded-b-2xl px-6 pb-6 pt-1" style={{ background: '#16281f' }}>
-      {m.story && <MonthNarrativeBlock title="How your month went">{m.story}</MonthNarrativeBlock>}
+      {m.story && <MonthNarrativeBlock title={say('How your month went')}>{m.story}</MonthNarrativeBlock>}
       {m.themes.length > 0 && (
-        <MonthNarrativeBlock title="What your month was about">
+        <MonthNarrativeBlock title={say('What your month was about')}>
           <ul className="flex flex-wrap gap-2">
             {m.themes.map((x) => (
               <li key={x} className="rounded-full px-3 py-1 text-xs" style={{ background: 'rgba(255,255,255,0.09)', color: '#bcd9c6' }}>{x}</li>
@@ -400,15 +403,15 @@ function MonthNarrative({ month: m }: { month: RealLifeMonth }) {
           </ul>
         </MonthNarrativeBlock>
       )}
-      {m.steadierDays && <MonthNarrativeBlock title="On your steadier days">{m.steadierDays}</MonthNarrativeBlock>}
-      {m.harderDays && <MonthNarrativeBlock title="On your heavier days">{m.harderDays}</MonthNarrativeBlock>}
+      {m.steadierDays && <MonthNarrativeBlock title={say('On your steadier days')}>{m.steadierDays}</MonthNarrativeBlock>}
+      {m.harderDays && <MonthNarrativeBlock title={say('On your heavier days')}>{m.harderDays}</MonthNarrativeBlock>}
       {m.helpedMost.length > 0 && (
-        <MonthNarrativeBlock title="What helped most">
+        <MonthNarrativeBlock title={say('What helped most')}>
           <ul className="list-disc space-y-1 pl-5">{m.helpedMost.map((x) => <li key={x}>{x}</li>)}</ul>
         </MonthNarrativeBlock>
       )}
-      {m.toCarryForward && <MonthNarrativeBlock title="Worth carrying into next month">{m.toCarryForward}</MonthNarrativeBlock>}
-      <p className="border-t pt-3 text-[11px]" style={{ borderColor: 'rgba(255,255,255,0.14)', color: '#8ba598' }}>Built only from what you wrote in Theralink.</p>
+      {m.toCarryForward && <MonthNarrativeBlock title={say('Worth carrying into next month')}>{m.toCarryForward}</MonthNarrativeBlock>}
+      <p className="border-t pt-3 text-[11px]" style={{ borderColor: 'rgba(255,255,255,0.14)', color: '#8ba598' }}>{say('Built only from what you wrote in Theralink.')}</p>
     </div>
   );
 }
@@ -432,14 +435,15 @@ function Section({ n, title, hint, children }: { n: number; title: string; hint?
 }
 
 function MonthDetails({ stats: s }: { stats: MonthStats }) {
+  const say = useSay();
   const maxWeek = Math.max(1, ...s.weeks.map((w) => w.checkIns));
   let n = 0;
   return (
     <div className="space-y-3">
-      <p className="pt-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">The month in numbers</p>
+      <p className="pt-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{say('The month in numbers')}</p>
 
       {s.averages.length > 0 && (
-        <Section n={++n} title="How you felt on average" hint="Compared with the month before. For stress, lower is easier.">
+        <Section n={++n} title={say('How you felt on average')} hint={say('Compared with the month before. For stress, lower is easier.')}>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {s.averages.map((a) => {
               const diff = a.prev !== null && a.value !== null ? Math.round((a.value - a.prev) * 10) / 10 : null;
@@ -452,7 +456,7 @@ function MonthDetails({ stats: s }: { stats: MonthStats }) {
                     <div className="h-1 rounded-full bg-primary" style={{ width: `${(a.value ?? 0) * 10}%` }} />
                   </div>
                   <p className={`mt-2 text-[11px] ${better ? 'text-primary' : 'text-muted-foreground'}`}>
-                    {diff === null ? 'No earlier month' : diff === 0 ? 'Same as last month' : `${diff > 0 ? 'Up' : 'Down'} ${Math.abs(diff)} on last month`}
+                    {diff === null ? say('No earlier month') : diff === 0 ? say('Same as last month') : `${diff > 0 ? 'Up' : say('Down')} ${Math.abs(diff)} on last month`}
                   </p>
                 </div>
               );
@@ -461,7 +465,7 @@ function MonthDetails({ stats: s }: { stats: MonthStats }) {
         </Section>
       )}
 
-      <Section n={++n} title="Week by week" hint={`You checked in on ${s.activeDays} of ${s.daysInMonth} days.`}>
+      <Section n={++n} title={say('Week by week')} hint={`You checked in on ${s.activeDays} of ${s.daysInMonth} days.`}>
         <ul className="space-y-2.5">
           {s.weeks.map((w) => (
             <li key={w.label} className="grid grid-cols-[5rem_1fr_7.5rem] items-center gap-3 text-sm">
@@ -479,20 +483,20 @@ function MonthDetails({ stats: s }: { stats: MonthStats }) {
 
       <div className="grid gap-3 sm:grid-cols-2">
         {(s.bestDay || s.hardestDay) && (
-          <Section n={++n} title="Days that stood out">
+          <Section n={++n} title={say('Days that stood out')}>
             <dl className="space-y-3 text-sm">
-              {s.bestDay && (<div><dt className="text-xs text-muted-foreground">Lightest day</dt><dd className="mt-0.5 font-medium text-foreground">{s.bestDay.date} · mood {s.bestDay.mood}/10</dd></div>)}
-              {s.hardestDay && (<div><dt className="text-xs text-muted-foreground">Heaviest day</dt><dd className="mt-0.5 font-medium text-foreground">{s.hardestDay.date} · mood {s.hardestDay.mood}/10</dd></div>)}
+              {s.bestDay && (<div><dt className="text-xs text-muted-foreground">{say('Lightest day')}</dt><dd className="mt-0.5 font-medium text-foreground">{s.bestDay.date} · mood {s.bestDay.mood}/10</dd></div>)}
+              {s.hardestDay && (<div><dt className="text-xs text-muted-foreground">{say('Heaviest day')}</dt><dd className="mt-0.5 font-medium text-foreground">{s.hardestDay.date} · mood {s.hardestDay.mood}/10</dd></div>)}
             </dl>
           </Section>
         )}
 
         {(s.toolsUsed > 0 || s.actionsDone > 0) && (
           // eslint-disable-next-line no-useless-assignment -- last numbering increment in this list; the incremented value is read immediately as the n prop below
-          <Section n={++n} title="What you did for yourself">
+          <Section n={++n} title={say('What you did for yourself')}>
             <dl className="grid grid-cols-2 gap-3 text-sm">
-              {s.toolsUsed > 0 && (<div><dt className="text-xs text-muted-foreground">Tools completed</dt><dd className="mt-0.5 text-xl font-semibold text-foreground">{s.toolsUsed}</dd></div>)}
-              {s.actionsDone > 0 && (<div><dt className="text-xs text-muted-foreground">Steps taken</dt><dd className="mt-0.5 text-xl font-semibold text-foreground">{s.actionsDone}</dd>{s.actionsHelpful > 0 && <p className="text-[11px] text-primary">{s.actionsHelpful} felt helpful</p>}</div>)}
+              {s.toolsUsed > 0 && (<div><dt className="text-xs text-muted-foreground">{say('Tools completed')}</dt><dd className="mt-0.5 text-xl font-semibold text-foreground">{s.toolsUsed}</dd></div>)}
+              {s.actionsDone > 0 && (<div><dt className="text-xs text-muted-foreground">{say('Steps taken')}</dt><dd className="mt-0.5 text-xl font-semibold text-foreground">{s.actionsDone}</dd>{s.actionsHelpful > 0 && <p className="text-[11px] text-primary">{s.actionsHelpful} felt helpful</p>}</div>)}
             </dl>
             {s.topTools.length > 0 && (
               <div className="mt-4 flex flex-wrap gap-1.5">

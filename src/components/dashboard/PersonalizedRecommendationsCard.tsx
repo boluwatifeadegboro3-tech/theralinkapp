@@ -4,6 +4,7 @@ import { withReturnRoute } from '@/lib/returnRoute';
 import { Link, useLocation } from 'react-router-dom';
 import { usePersonalRecommendations } from '@/hooks/usePersonalRecommendations';
 import type { PersonalRecommendation } from '@/lib/personalRecommendations';
+import { useSay } from '@/i18n/plain';
 
 const ICONS: Record<PersonalRecommendation['kind'], typeof RotateCcw> = {
   again: RotateCcw,
@@ -14,6 +15,7 @@ const ICONS: Record<PersonalRecommendation['kind'], typeof RotateCcw> = {
 
 /** Private, deterministic suggestions. Every card shows its real evidence. */
 export function PersonalizedRecommendationsCard() {
+  const say = useSay();
   const location = useLocation();
   const { data: recommendations, isLoading } = usePersonalRecommendations();
   const [open, setOpen] = useState(false);
@@ -31,9 +33,9 @@ export function PersonalizedRecommendationsCard() {
               <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
           </h2>
-          {open && <p className="mt-1 text-sm leading-6 text-muted-foreground">Suggestions from your chosen focuses and saved activity, with the reason shown.</p>}
+          {open && <p className="mt-1 text-sm leading-6 text-muted-foreground">{say('Suggestions from your chosen focuses and saved activity, with the reason shown.')}</p>}
         </div>
-        <Link to="/settings" aria-label="Open personalisation privacy controls" className="rounded-md p-1 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <Link to="/settings" aria-label={say('Open personalisation privacy controls')} className="rounded-md p-1 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <Settings2 className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
@@ -54,7 +56,7 @@ export function PersonalizedRecommendationsCard() {
           );
         })}
       </ul>}
-      {open && <p className="mt-2 text-xs leading-5 text-muted-foreground">These stay private to you. Turn off Personalised suggestions in Settings whenever you like.</p>}
+      {open && <p className="mt-2 text-xs leading-5 text-muted-foreground">{say('These stay private to you. Turn off Personalised suggestions in Settings whenever you like.')}</p>}
     </section>
   );
 }

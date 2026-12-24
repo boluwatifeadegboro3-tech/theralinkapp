@@ -9,6 +9,7 @@ import {
   assessmentTrends, sleepMoodLink, bounceBack, actionEfficacy, homeworkSummary,
   type AssessmentTrend,
 } from '@/lib/progressExtras';
+import { useSay } from '@/i18n/plain';
 
 const NAMES: Record<string, { name: string; what: string; max: number; higherIsBetter?: boolean }> = {
   phq9: { name: 'PHQ-9', what: 'Mood check', max: 27 },
@@ -53,6 +54,7 @@ function useExtras() {
 }
 
 function AssessmentRowView({ t }: { t: AssessmentTrend }) {
+  const say = useSay();
   const label = NAMES[t.type];
   return (
     <li className="py-4 first:pt-2 last:pb-2">
@@ -66,7 +68,7 @@ function AssessmentRowView({ t }: { t: AssessmentTrend }) {
             {t.count > 1 && <span className="text-base text-muted-foreground">{t.first} → </span>}{t.latest}
             <span className="text-xs text-muted-foreground"> /{label.max}</span>
           </p>
-          <p className="mt-1 text-[11px] text-muted-foreground">{label.higherIsBetter ? 'Higher is better' : 'Lower is better'}</p>
+          <p className="mt-1 text-[11px] text-muted-foreground">{label.higherIsBetter ? say('Higher is better') : say('Lower is better')}</p>
         </div>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
@@ -75,7 +77,7 @@ function AssessmentRowView({ t }: { t: AssessmentTrend }) {
           <span className="text-[12px] text-muted-foreground">was {sev(t.type, t.firstSeverity).toLowerCase()}</span>
         )}
         {t.improved !== null && (
-          <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${t.improved ? 'bg-primary/10 text-primary' : 'bg-destructive/10 text-destructive'}`}>{t.improved ? 'Improved since your first' : 'Harder than your first'}</span>
+          <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${t.improved ? 'bg-primary/10 text-primary' : 'bg-destructive/10 text-destructive'}`}>{t.improved ? say('Improved since your first') : say('Harder than your first')}</span>
         )}
       </div>
     </li>
@@ -83,17 +85,18 @@ function AssessmentRowView({ t }: { t: AssessmentTrend }) {
 }
 
 export function AssessmentProgressCard() {
+  const say = useSay();
   const { data } = useExtras();
   if (!data) return null;
   return (
     <section className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
-      <CardHeader icon={ClipboardCheck} title="Your questionnaires" />
+      <CardHeader icon={ClipboardCheck} title={say('Your questionnaires')} />
       {data.assessments.length ? (
         <ul className="mt-2 divide-y divide-border">{data.assessments.map((t) => <AssessmentRowView key={t.type} t={t} />)}</ul>
       ) : (
-        <p className="mt-3 text-sm text-muted-foreground">None taken yet. Your first one becomes the starting point.</p>
+        <p className="mt-3 text-sm text-muted-foreground">{say('None taken yet. Your first one becomes the starting point.')}</p>
       )}
-      <Link to="/assessment" className="mt-3 inline-flex rounded-full border border-border px-3 py-1.5 text-xs font-medium text-primary hover:border-primary/40">{data.assessments.length ? 'Take one again' : 'Take a questionnaire'}</Link>
+      <Link to="/assessment" className="mt-3 inline-flex rounded-full border border-border px-3 py-1.5 text-xs font-medium text-primary hover:border-primary/40">{data.assessments.length ? say('Take one again') : say('Take a questionnaire')}</Link>
     </section>
   );
 }
@@ -101,32 +104,33 @@ export function AssessmentProgressCard() {
 /** Mind-body link, bounce-back speed, steady/hard day split and homework — each only when the data backs it. */
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- daily kept for callers
 export function HowYouCopeCard(_props: { daily?: { entries: number; state?: string | null }[] }) {
+  const say = useSay();
   const { data } = useExtras();
   if (!data) return null;
   const { sleep, bounce, homework } = data;
   if (!sleep && !bounce && !homework) {
     return (
       <section className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
-        <CardHeader icon={Activity} title="Sleep and bouncing back" />
-        <p className="mt-3 text-sm leading-6 text-muted-foreground">Shows after a few more check-ins with a sleep rating.</p>
+        <CardHeader icon={Activity} title={say('Sleep and bouncing back')} />
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">{say('Shows after a few more check-ins with a sleep rating.')}</p>
       </section>
     );
   }
   return (
     <section className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
-      <CardHeader icon={Activity} title="Sleep and bouncing back" />
+      <CardHeader icon={Activity} title={say('Sleep and bouncing back')} />
       <div className="mt-5 divide-y divide-border">
         {sleep && (
           <div className="py-4 first:pt-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Sleep and mood</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{say('Sleep and mood')}</p>
             <div className="mt-2 grid grid-cols-2 gap-2">
               <div className="rounded-lg bg-muted/40 px-3 py-2.5">
-                <div className="text-[11px] text-muted-foreground">Mood after poor sleep</div>
+                <div className="text-[11px] text-muted-foreground">{say('Mood after poor sleep')}</div>
                 <div className="mt-0.5 font-display text-xl tabular-nums">{sleep.lowSleepMood}<span className="text-xs text-muted-foreground">/10</span></div>
                 <div className="text-[11px] text-muted-foreground">{sleep.lowCount} check-ins</div>
               </div>
               <div className="rounded-lg bg-muted/40 px-3 py-2.5">
-                <div className="text-[11px] text-muted-foreground">Mood after good sleep</div>
+                <div className="text-[11px] text-muted-foreground">{say('Mood after good sleep')}</div>
                 <div className="mt-0.5 font-display text-xl tabular-nums">{sleep.goodSleepMood}<span className="text-xs text-muted-foreground">/10</span></div>
                 <div className="text-[11px] text-muted-foreground">{sleep.goodCount} check-ins</div>
               </div>
@@ -135,14 +139,14 @@ export function HowYouCopeCard(_props: { daily?: { entries: number; state?: stri
         )}
         {bounce && (
           <div className="py-4 first:pt-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Bouncing back after a hard day</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{say('Bouncing back after a hard day')}</p>
             <div className="mt-2 grid grid-cols-2 gap-2">
               <div className="rounded-lg bg-muted/40 px-3 py-2.5">
-                <div className="text-[11px] text-muted-foreground">Earlier on</div>
+                <div className="text-[11px] text-muted-foreground">{say('Earlier on')}</div>
                 <div className="mt-0.5 font-display text-xl tabular-nums">{bounce.earlierDays} <span className="text-xs text-muted-foreground">days</span></div>
               </div>
               <div className="rounded-lg bg-muted/40 px-3 py-2.5">
-                <div className="text-[11px] text-muted-foreground">Recently</div>
+                <div className="text-[11px] text-muted-foreground">{say('Recently')}</div>
                 <div className="mt-0.5 font-display text-xl tabular-nums">{bounce.recentDays} <span className="text-xs text-muted-foreground">days</span></div>
               </div>
             </div>
@@ -151,7 +155,7 @@ export function HowYouCopeCard(_props: { daily?: { entries: number; state?: stri
         )}
         {homework && (
           <div className="py-4 first:pt-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">From your therapist</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{say('From your therapist')}</p>
             <div className="mt-2 flex items-center gap-3">
               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${(homework.done / homework.total) * 100}%` }} /></div>
               <span className="shrink-0 text-xs text-muted-foreground">{homework.done} of {homework.total} done</span>
@@ -167,6 +171,7 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 /** A plain one-page summary to print or save as PDF for a GP or another professional. */
 export function PrintSummaryButton({ summary, score }: { summary: string; score: number | null }) {
+  const say = useSay();
   const { data } = useExtras();
   const print = () => {
     // A hidden frame instead of window.open: popups are blocked on phones and
@@ -195,8 +200,8 @@ ${helps ? `<h2>What helped</h2><ul>${helps}</ul>` : ''}
   return (
     <button type="button" onClick={print} className="flex w-full items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4 text-left shadow-sm hover:bg-muted/40">
       <span>
-        <span className="block text-sm font-medium text-foreground">Print a summary</span>
-        <span className="block text-xs text-muted-foreground">One page for your GP or another professional. Save as PDF from the print screen.</span>
+        <span className="block text-sm font-medium text-foreground">{say('Print a summary')}</span>
+        <span className="block text-xs text-muted-foreground">{say('One page for your GP or another professional. Save as PDF from the print screen.')}</span>
       </span>
       <Printer className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
     </button>

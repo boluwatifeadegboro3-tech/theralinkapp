@@ -502,7 +502,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const setRestingUntilTomorrow = (v: boolean) => { setRestingState(v); setRestingToday(user?.id, v); };
   const needsAlternatives = Object.values(actionFeedback).some((k) => k === 'difficult');
   const alternativesHint = needsAlternatives
-    ? "Some of today's steps felt difficult. Suggest different approaches for the same focus."
+    ? say("Some of today's steps felt difficult. Suggest different approaches for the same focus.")
     : undefined;
 
   // A fresh plan resets the "come back tomorrow" gate so it can be shown again.

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Check, Search, X } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import { useSay } from '@/i18n/plain';
 
 export type FinderItem = {
   id: string;
@@ -136,6 +137,7 @@ type Props = {
  * only the things that actually match — no quiz, no categories, no filler.
  */
 export function NeedFinder({ heading, placeholder, items, emptyText, onOpen, openLabel, storageKey }: Props) {
+  const say = useSay();
   const { t } = useTranslation('tools');
   const resolvedOpenLabel = openLabel ?? t('needFinder.open');
   const initial = useMemo(() => readSaved(storageKey), [storageKey]);
@@ -180,7 +182,7 @@ export function NeedFinder({ heading, placeholder, items, emptyText, onOpen, ope
             aria-label={heading}
           />
           {need && (
-            <button type="button" onClick={clear} aria-label="Clear search" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground hover:text-foreground">
+            <button type="button" onClick={clear} aria-label={say('Clear search')} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground hover:text-foreground">
               <X className="h-4 w-4" />
             </button>
           )}
@@ -199,10 +201,10 @@ export function NeedFinder({ heading, placeholder, items, emptyText, onOpen, ope
               }
             }}
           >
-            Done
+            {say('Done')}
           </Button>
           {(need || submitted) && (
-            <Button type="button" variant="outline" onClick={clear} className="flex-1 sm:flex-none">Cancel</Button>
+            <Button type="button" variant="outline" onClick={clear} className="flex-1 sm:flex-none">{say('Cancel')}</Button>
           )}
         </div>
       </form>

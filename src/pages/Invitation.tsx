@@ -16,6 +16,7 @@ import { WhatYourTherapistSees, saveShareHistoryChoice } from '@/components/conn
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { storePendingInvite, clearPendingInvite } from '@/lib/invitation';
 import { markRouteGone } from '@/lib/navStack';
+import { useSay } from '@/i18n/plain';
 
 
 type VerifyRow = {
@@ -61,6 +62,7 @@ function firstRow<T>(value: T | T[] | null | undefined): T | null {
  * "invalid invite" bug where the previous flow marked the token used on load.
  */
 export default function Invitation() {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   usePageMeta({ title: t('invitationPage.pageTitle'), description: t('invitationPage.pageDescription') });
   const { token = '' } = useParams<{ token: string }>();
@@ -266,9 +268,9 @@ export default function Invitation() {
           {ui.kind === 'verification-error' && (
             <ErrorState
               icon={<AlertTriangle className="h-10 w-10 text-destructive mx-auto" />}
-              title="We couldn't check this invitation"
-              body="Your invitation hasn't been changed. Check your connection and try again."
-              cta={<Button onClick={() => setVerificationAttempt(v => v + 1)} className="w-full">Try again</Button>}
+              title={say("We couldn't check this invitation")}
+              body={say("Your invitation hasn't been changed. Check your connection and try again.")}
+              cta={<Button onClick={() => setVerificationAttempt(v => v + 1)} className="w-full">{say('Try again')}</Button>}
             />
           )}
           {ui.kind === 'not-found' && (
@@ -277,7 +279,7 @@ export default function Invitation() {
               title={t('invitationPage.notFoundTitle')}
               body={
                 <Trans i18nKey="invitationPage.notFoundBody" t={t}>
-                  The link may be mistyped. If you think that's a mistake, <SupportLink subject="Invite link issue">contact support</SupportLink>.
+                  {say("The link may be mistyped. If you think that's a mistake,")} <SupportLink subject="Invite link issue">{say('contact support')}</SupportLink>.
                 </Trans>
               }
               cta={<Button onClick={() => navigate('/')} variant="outline" className="w-full">{t('invitationPage.goToHome')}</Button>}
@@ -365,10 +367,10 @@ export default function Invitation() {
                       <WhatTheralinkGives therapistName={ui.invite.therapist_display_name || 'your therapist'} />
                     )}
                     <Button className="w-full" onClick={existing ? signIn : signUp}>
-                      {existing ? 'Sign in to accept' : 'Create my free account'}
+                      {existing ? say('Sign in to accept') : say('Create my free account')}
                     </Button>
                     <button type="button" className="w-full text-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground" onClick={existing ? signUp : signIn}>
-                      {existing ? 'Use a different email' : 'I already have an account'}
+                      {existing ? say('Use a different email') : say('I already have an account')}
                     </button>
                   </>
                 );
@@ -433,8 +435,8 @@ export default function Invitation() {
               >
                 {t('invitationPage.signOutAndContinueAs', { email: ui.invite.invited_email })}
               </Button>
-              <p className="text-sm leading-6 text-muted-foreground">If you want to keep using your current account, ask your therapist to resend the invitation to that account's email. No connection is made until you accept.</p>
-              <Button variant="outline" onClick={() => navigate('/my-therapist')} className="w-full">Keep my current account</Button>
+              <p className="text-sm leading-6 text-muted-foreground">{say("If you want to keep using your current account, ask your therapist to resend the invitation to that account's email. No connection is made until you accept.")}</p>
+              <Button variant="outline" onClick={() => navigate('/my-therapist')} className="w-full">{say('Keep my current account')}</Button>
             </InviteHeader>
           )}
 
@@ -464,8 +466,8 @@ export default function Invitation() {
               <CheckCircle2 className="h-10 w-10 text-primary mx-auto" />
               <h2 className="text-lg font-semibold">{t('invitationPage.connectedTitle')}</h2>
               <AfterAccepting>
-                <p className="text-sm text-muted-foreground">You can start a check-in or review your connection.</p>
-                <Button className="w-full" onClick={() => navigate('/check-in', { replace: true })}>Do my first check-in</Button>
+                <p className="text-sm text-muted-foreground">{say('You can start a check-in or review your connection.')}</p>
+                <Button className="w-full" onClick={() => navigate('/check-in', { replace: true })}>{say('Do my first check-in')}</Button>
                 <Button variant="outline" className="w-full" onClick={() => navigate('/my-therapist', { replace: true })}>{t('invitationPage.openMyTherapist')}</Button>
               </AfterAccepting>
             </div>
@@ -510,6 +512,7 @@ function AfterAccepting({ children }: { children: React.ReactNode }) {
 }
 
 function InviteHeader({ invite, children }: { invite: VerifyRow; children: React.ReactNode }) {
+  const say = useSay();
   const [imgOk, setImgOk] = useState(!!invite.therapist_photo_url);
   const initials = (invite.therapist_display_name || 'T').replace(/^(Dr|Mr|Mrs|Ms|Mx|Prof)\.?\s+/i, '').charAt(0).toUpperCase() || 'T';
   return (
@@ -528,7 +531,7 @@ function InviteHeader({ invite, children }: { invite: VerifyRow; children: React
           </div>
         )}
         <div>
-          <p className="text-sm text-muted-foreground">Invitation from</p>
+          <p className="text-sm text-muted-foreground">{say('Invitation from')}</p>
           <h1 className="mt-0.5 font-serif text-3xl font-normal text-foreground">
             {invite.therapist_display_name}
           </h1>
@@ -558,6 +561,7 @@ function ErrorState({
 
 /** For people new to Theralink: what it is and how it helps, before they sign up. */
 function WhatTheralinkGives({ therapistName }: { therapistName: string }) {
+  const say = useSay();
   const items = [
     { icon: MessageCircle, title: `Message ${therapistName}`, body: 'Ask questions and share how things are going between sessions.' },
     { icon: ListChecks, title: 'Practices that fit real life', body: `Short steps ${therapistName} sends you, plus your own for each day.` },
@@ -567,7 +571,7 @@ function WhatTheralinkGives({ therapistName }: { therapistName: string }) {
   return (
     <div className="space-y-3">
       <p className="text-sm text-foreground">
-        Theralink is where you keep going between sessions. It's free for you.
+        {say("Theralink is where you keep going between sessions. It's free for you.")}
       </p>
       <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
         {items.map(({ icon: Icon, title, body }) => (

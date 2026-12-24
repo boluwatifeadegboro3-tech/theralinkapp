@@ -26,6 +26,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { useLoadAttempt } from '@/hooks/useLoadAttempt';
+import { useSay } from '@/i18n/plain';
 
 function RowInner({ icon, title, detail }: { icon: ReactNode; title: string; detail: string }) {
   return (
@@ -58,6 +59,7 @@ interface SessionRow {
  * so nothing needs looking up mid-session.
  */
 export default function SessionRoom() {
+  const say = useSay();
   const { sessionId } = useParams<{ sessionId: string }>();
   const { user } = useAuth();
   const { t } = useTranslation('communication');
@@ -296,7 +298,7 @@ export default function SessionRoom() {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem asChild>
-                            <a href={googleCalendarUrl(calendarSession)} target="_blank" rel="noopener noreferrer">Google Calendar</a>
+                            <a href={googleCalendarUrl(calendarSession)} target="_blank" rel="noopener noreferrer">{say('Google Calendar')}</a>
                           </DropdownMenuItem>
                           <DropdownMenuItem onSelect={() => downloadSessionIcs(calendarSession)}>{t('sessionRoom.calendarOther', 'Apple, Outlook or other')}</DropdownMenuItem>
                         </DropdownMenuContent>

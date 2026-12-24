@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { ChevronDown } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { useSay } from '@/i18n/plain';
 
 export interface TherapistDetails {
   display_name?: string | null;
@@ -36,6 +37,7 @@ export function therapistDetailRows(d: TherapistDetails): { label: string; value
 
 /** What the therapist wrote about themselves at sign-up, for the client connected to them. Folded by default. */
 export function AboutMyTherapist({ therapistUserId, name }: { therapistUserId: string; name: string }) {
+  const say = useSay();
   const { data } = useQuery({
     queryKey: ['connected-therapist-details', therapistUserId],
     queryFn: async () => {
@@ -57,7 +59,7 @@ export function AboutMyTherapist({ therapistUserId, name }: { therapistUserId: s
         {data.bio && <p className="text-[15px] leading-relaxed text-foreground">{data.bio}</p>}
         {data.how_i_work && (
           <div>
-            <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">What sessions are like</h3>
+            <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">{say('What sessions are like')}</h3>
             <p className="mt-1.5 text-[15px] leading-relaxed text-foreground">{data.how_i_work}</p>
           </div>
         )}

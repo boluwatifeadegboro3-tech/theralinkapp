@@ -18,10 +18,12 @@ import { OrgSupportCard } from '@/components/help/OrgSupportCard';
 import { useCrisisCountry } from '@/hooks/useCrisisCountry';
 import { countryName } from '@/config/countries';
 import { cleanCrisisRows, countryFlag, emergencyNumberFor, isShownInVerifiedPanel, rowsForCountry, telHref, toCountryCode, type CrisisRow } from '@/lib/crisisDirectory';
+import { useSay } from '@/i18n/plain';
 
 type Resource = CrisisRow;
 
 export default function GetHelp() {
+  const say = useSay();
   usePageMeta(PAGE_META.getHelp);
   const { t } = useTranslation(['help', 'common']);
   const [resources, setResources] = useState<Resource[]>([]);
@@ -220,7 +222,7 @@ export default function GetHelp() {
               <div className="flex flex-col gap-2">
                 {Object.entries(
                   otherResources.reduce((acc, r) => {
-                    const country = r.country || 'Other';
+                    const country = r.country || say('Other');
                     if (!acc[country]) acc[country] = [];
                     acc[country].push(r);
                     return acc;

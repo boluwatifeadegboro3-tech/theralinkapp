@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Footer } from '@/components/Footer';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useSay } from '@/i18n/plain';
 
 type Item = { icon: LucideIcon; title: string; body: string };
 
@@ -109,6 +110,7 @@ function ItemGrid({ items }: { items: Item[] }) {
 }
 
 export default function MentalHealthApp() {
+  const say = useSay();
   usePageMeta({
     title: 'Mental health app for clients and therapists',
     description:
@@ -125,49 +127,46 @@ export default function MentalHealthApp() {
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 md:px-6">
           <Link to="/" className="flex items-center gap-2 font-display text-xl text-primary">
             <TheralinkLogo size="sm" className="h-7" />
-            Theralink
+            {say('Theralink')}
           </Link>
           <Button asChild size="sm">
-            <Link to="/onboarding">Start free</Link>
+            <Link to="/onboarding">{say('Start free')}</Link>
           </Button>
         </div>
       </header>
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-12 md:px-6 md:py-16">
         <section aria-labelledby="mha-heading" className="max-w-3xl">
-          <p className="eyebrow mb-3">Mental health app</p>
+          <p className="eyebrow mb-3">{say('Mental health app')}</p>
           <h1 id="mha-heading" className="font-display text-4xl font-light leading-tight text-foreground md:text-5xl">
-            Theralink, the mental health app for everyday support and therapy
+            {say('Theralink, the mental health app for everyday support and therapy')}
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            Theralink is a mental health app with two sides. People use it for free to check in,
-            get through hard moments and build practical skills. Therapists use it to stay connected
-            with their clients between sessions. You can use Theralink on its own, with a therapist,
-            or through your organisation.
+            {say('Theralink is a mental health app with two sides. People use it for free to check in, get through hard moments and build practical skills. Therapists use it to stay connected with their clients between sessions. You can use Theralink on its own, with a therapist, or through your organisation.')}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild size="lg">
-              <Link to="/onboarding">Start free</Link>
+              <Link to="/onboarding">{say('Start free')}</Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link to="/become-therapist">I&apos;m a therapist</Link>
+              <Link to="/become-therapist">{say("I'm a therapist")}</Link>
             </Button>
           </div>
         </section>
 
         <section aria-labelledby="mha-clients" className="mt-16">
-          <h2 id="mha-clients" className="font-display text-2xl text-foreground md:text-3xl">For people looking after their mental wellbeing</h2>
+          <h2 id="mha-clients" className="font-display text-2xl text-foreground md:text-3xl">{say('For people looking after their mental wellbeing')}</h2>
           <p className="mt-3 max-w-3xl text-muted-foreground leading-relaxed">
-            Theralink is free for clients, with no credit card. Everything below is available whether or not you see a therapist.
+            {say('Theralink is free for clients, with no credit card. Everything below is available whether or not you see a therapist.')}
           </p>
           <div className="mt-6"><ItemGrid items={CLIENT_ITEMS} /></div>
         </section>
 
         <section aria-labelledby="mha-therapists" className="mt-16">
-          <h2 id="mha-therapists" className="font-display text-2xl text-foreground md:text-3xl">For therapists</h2>
+          <h2 id="mha-therapists" className="font-display text-2xl text-foreground md:text-3xl">{say('For therapists')}</h2>
           <p className="mt-3 max-w-3xl text-muted-foreground leading-relaxed">
             Your clients pay nothing to join you, check in or message you. Session fees are yours to set. You can start free.{' '}
-            <Link to="/become-therapist#pricing" className="font-medium text-primary underline underline-offset-2 hover:no-underline">See therapist pricing</Link>.
+            <Link to="/become-therapist#pricing" className="font-medium text-primary underline underline-offset-2 hover:no-underline">{say('See therapist pricing')}</Link>.
           </p>
           <div className="mt-6"><ItemGrid items={THERAPIST_ITEMS} /></div>
         </section>
@@ -176,23 +175,23 @@ export default function MentalHealthApp() {
           <div className="flex items-start gap-4">
             <Building2 className="mt-1 h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
             <div>
-              <h2 id="mha-orgs" className="font-display text-2xl text-foreground">For organisations</h2>
+              <h2 id="mha-orgs" className="font-display text-2xl text-foreground">{say('For organisations')}</h2>
               <p className="mt-2 text-muted-foreground leading-relaxed">
-                Offer Theralink to your people. Members use it freely, and you see only anonymised, combined trends, never individual entries.
+                {say('Offer Theralink to your people. Members use it freely, and you see only anonymised, combined trends, never individual entries.')}
               </p>
               <Link to="/organisations" className="mt-3 inline-block font-medium text-primary underline underline-offset-2 hover:no-underline">
-                Theralink for organisations
+                {say('Theralink for organisations')}
               </Link>
             </div>
           </div>
         </section>
 
         <section aria-labelledby="mha-how" className="mt-16">
-          <h2 id="mha-how" className="font-display text-2xl text-foreground md:text-3xl">How support works</h2>
+          <h2 id="mha-how" className="font-display text-2xl text-foreground md:text-3xl">{say('How support works')}</h2>
           <ol className="mt-6 grid gap-4 md:grid-cols-3">
             {STEPS.map((step, i) => (
               <li key={step.title} className="rounded-xl border border-border bg-card p-5">
-                <span className="text-sm font-medium text-primary">Step {i + 1}</span>
+                <span className="text-sm font-medium text-primary">{say('Step')} {i + 1}</span>
                 <h3 className="mt-1 text-base font-medium text-foreground">{step.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
               </li>
@@ -203,7 +202,7 @@ export default function MentalHealthApp() {
         <section aria-labelledby="mha-limits" className="mt-16 max-w-3xl">
           <div className="flex items-center gap-2">
             <ShieldAlert className="h-5 w-5 text-primary" aria-hidden="true" />
-            <h2 id="mha-limits" className="font-display text-2xl text-foreground md:text-3xl">What Theralink is not</h2>
+            <h2 id="mha-limits" className="font-display text-2xl text-foreground md:text-3xl">{say('What Theralink is not')}</h2>
           </div>
           <ul className="mt-5 space-y-3">
             {LIMITS.map((line) => (
@@ -215,21 +214,21 @@ export default function MentalHealthApp() {
           </ul>
           <p className="mt-5 text-sm text-muted-foreground">
             Read more:{' '}
-            <Link to="/get-help" className="font-medium text-primary underline underline-offset-2 hover:no-underline">Get help</Link>,{' '}
-            <Link to="/security-privacy" className="font-medium text-primary underline underline-offset-2 hover:no-underline">Security and privacy</Link>,{' '}
-            <Link to="/clinical-evidence" className="font-medium text-primary underline underline-offset-2 hover:no-underline">Clinical evidence</Link> and{' '}
-            <Link to="/ai-transparency" className="font-medium text-primary underline underline-offset-2 hover:no-underline">AI transparency</Link>.
+            <Link to="/get-help" className="font-medium text-primary underline underline-offset-2 hover:no-underline">{say('Get help')}</Link>,{' '}
+            <Link to="/security-privacy" className="font-medium text-primary underline underline-offset-2 hover:no-underline">{say('Security and privacy')}</Link>,{' '}
+            <Link to="/clinical-evidence" className="font-medium text-primary underline underline-offset-2 hover:no-underline">{say('Clinical evidence')}</Link> and{' '}
+            <Link to="/ai-transparency" className="font-medium text-primary underline underline-offset-2 hover:no-underline">{say('AI transparency')}</Link>.
           </p>
         </section>
 
         <section aria-labelledby="mha-start" className="mt-16 rounded-xl bg-primary/5 p-6 text-center md:p-10">
-          <h2 id="mha-start" className="font-display text-2xl text-foreground md:text-3xl">Start where you are</h2>
+          <h2 id="mha-start" className="font-display text-2xl text-foreground md:text-3xl">{say('Start where you are')}</h2>
           <p className="mx-auto mt-3 max-w-xl text-muted-foreground leading-relaxed">
-            Answer a few short questions and Theralink sets up a space that fits how you feel. Free for clients.
+            {say('Answer a few short questions and Theralink sets up a space that fits how you feel. Free for clients.')}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button asChild size="lg"><Link to="/onboarding">Start free</Link></Button>
-            <Button asChild size="lg" variant="outline"><Link to="/become-therapist">I&apos;m a therapist</Link></Button>
+            <Button asChild size="lg"><Link to="/onboarding">{say('Start free')}</Link></Button>
+            <Button asChild size="lg" variant="outline"><Link to="/become-therapist">{say("I'm a therapist")}</Link></Button>
           </div>
         </section>
       </main>

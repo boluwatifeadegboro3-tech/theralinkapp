@@ -34,6 +34,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useSavedSessionFee } from '@/hooks/useSavedSessionFee';
 import { bookingNeedsPayment, formatSessionFee } from '@/lib/sessionFee';
+import { useSay } from '@/i18n/plain';
 
 interface ScheduleVideoModalProps {
   open: boolean;
@@ -48,6 +49,7 @@ export function ScheduleVideoModal({
   therapistClientId,
   clientName,
 }: ScheduleVideoModalProps) {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const { createSession } = useVideoSessions();
   const { toast } = useToast();
@@ -107,7 +109,7 @@ export function ScheduleVideoModal({
         });
         if (error) throw error;
         toast({
-          title: 'Time sent to your client',
+          title: say('Time sent to your client'),
           description: `It's booked once ${clientName} pays your ${savedFee ? formatSessionFee(savedFee) : ''} fee.`,
         });
       } else {
@@ -225,7 +227,7 @@ export function ScheduleVideoModal({
 
             <div className="space-y-2">
               <Label>{t('scheduleVideoModal.durationLabel')} (min)</Label>
-              <Input type="number" inputMode="numeric" min={5} max={240} value={duration} onChange={(e) => setDuration(e.target.value)} aria-label="Duration in minutes" placeholder="Minutes" />
+              <Input type="number" inputMode="numeric" min={5} max={240} value={duration} onChange={(e) => setDuration(e.target.value)} aria-label={say('Duration in minutes')} placeholder={say('Minutes')} />
             </div>
           </div>
 

@@ -12,6 +12,7 @@ import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 
 type Option = { id: string; label: string; detail: string; seconds: number };
 
@@ -24,6 +25,7 @@ const OPTIONS: Option[] = [
 ];
 
 export default function ColdReset() {
+  const say = useSay();
   usePageMeta({
     title: 'Cold reset · Theralink',
     description: 'A 30-second physiological reset using cold.',
@@ -107,7 +109,7 @@ export default function ColdReset() {
           className="font-sans"
         >
           <ArrowLeft className="h-4 w-4 mr-2" aria-hidden="true" />
-          Back
+          {say('Back')}
         </Button>
       </header>
 
@@ -121,7 +123,7 @@ export default function ColdReset() {
 
         {!selected && (
           <div className="w-full space-y-3 text-center">
-            <h1 className="font-display text-2xl text-foreground">Cold reset</h1>
+            <h1 className="font-display text-2xl text-foreground">{say('Cold reset')}</h1>
             <p className="text-sm text-muted-foreground mb-4">
               {t('coldReset.intro', 'Cool water can slow your heart rate and take the edge off. Three short steps, about two minutes.')}
             </p>
@@ -143,7 +145,7 @@ export default function ColdReset() {
                 </li>
               ))}
             </ol>
-            <Button className="w-full mt-2" onClick={() => setStepIdx(0)}>Start</Button>
+            <Button className="w-full mt-2" onClick={() => setStepIdx(0)}>{say('Start')}</Button>
           </div>
         )}
 
@@ -165,7 +167,7 @@ export default function ColdReset() {
               }}
               className="text-xs text-muted-foreground underline underline-offset-2"
             >
-              {stepIdx === OPTIONS.length - 1 ? 'Finish' : 'Next step'}
+              {stepIdx === OPTIONS.length - 1 ? say('Finish') : say('Next step')}
             </button>
           </div>
         )}
@@ -173,12 +175,12 @@ export default function ColdReset() {
         {done && (
           <div className="w-full text-center space-y-5">
             <CheckCircle2 className="h-10 w-10 text-primary mx-auto" />
-            <h2 className="font-display text-xl text-foreground">Done.</h2>
+            <h2 className="font-display text-xl text-foreground">{say('Done.')}</h2>
             <p className="text-sm text-muted-foreground">
-              Notice your breath. Anything shift, even slightly?
+              {say('Notice your breath. Anything shift, even slightly?')}
             </p>
             <Button onClick={logCompletion} className="w-full">
-              I'm done
+              {say("I'm done")}
             </Button>
           </div>
         )}
@@ -190,6 +192,7 @@ export default function ColdReset() {
 
 // Breathe in for 4, out for 6: the circle grows on the in-breath and shrinks on the out-breath.
 function BreathCircle({ elapsed }: { elapsed: number }) {
+  const say = useSay();
   const [mounted, setMounted] = useState(false);
   useEffect(() => { const id = requestAnimationFrame(() => setMounted(true)); return () => cancelAnimationFrame(id); }, []);
   const inhaling = elapsed % 10 < 4;
@@ -204,7 +207,7 @@ function BreathCircle({ elapsed }: { elapsed: number }) {
             transition: reduce ? 'none' : `transform ${inhaling ? 4 : 6}s ease-in-out`,
           }}
         />
-        <span className="relative font-display text-lg text-primary">{inhaling ? 'Breathe in' : 'Breathe out'}</span>
+        <span className="relative font-display text-lg text-primary">{inhaling ? say('Breathe in') : say('Breathe out')}</span>
       </div>
     </div>
   );

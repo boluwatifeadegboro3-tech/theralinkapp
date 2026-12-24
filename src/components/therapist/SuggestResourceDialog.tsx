@@ -5,6 +5,7 @@ import { useToast } from '@/hooks/use-toast';
 import { shareWithClients, type ShareWithClientInput } from '@/lib/shareWithClient';
 import { CreateAssignmentDialog } from './CreateAssignmentDialog';
 import type { Track, Skill } from './types';
+import { useSay } from '@/i18n/plain';
 
 interface SuggestResourceDialogProps {
   open: boolean;
@@ -30,6 +31,7 @@ export function normaliseResourceUrl(raw: string): string | null {
  * saved record as "Assign exercise" — there is no separate suggestion.
  */
 export function SuggestResourceDialog({ open, onOpenChange, clientId, clientName }: SuggestResourceDialogProps) {
+  const say = useSay();
   const { user } = useAuth();
   const { toast } = useToast();
   const [tracks, setTracks] = useState<Track[]>([]);
@@ -59,10 +61,10 @@ export function SuggestResourceDialog({ open, onOpenChange, clientId, clientName
     try {
       const { failed } = await shareWithClients(user.id, { ...data, clientIds: [clientId] });
       if (failed > 0) throw new Error('failed');
-      toast({ title: `Sent to ${clientName}`, description: 'They have been notified.' });
+      toast({ title: `Sent to ${clientName}`, description: say('They have been notified.') });
       onOpenChange(false);
     } catch {
-      toast({ title: "Couldn't send that", description: 'Nothing was sent. Please try again.', variant: 'destructive' });
+      toast({ title: say("Couldn't send that"), description: say('Nothing was sent. Please try again.'), variant: 'destructive' });
     } finally {
       setSending(false);
     }

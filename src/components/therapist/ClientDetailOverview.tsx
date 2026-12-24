@@ -17,6 +17,7 @@ import { ClientOverviewInsights } from './ClientOverviewInsights';
 import { SuggestResourceDialog } from './SuggestResourceDialog';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { SessionAgenda } from '@/components/session/SessionAgenda';
+import { useSay } from '@/i18n/plain';
 
 
 interface CheckIn {
@@ -47,6 +48,7 @@ interface ClientDetailOverviewProps {
 }
 
 export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
+  const say = useSay();
   const { user } = useAuth();
   const { t } = useTranslation('therapist');
   const { toast } = useToast();
@@ -57,7 +59,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
   const [nextSession, setNextSession] = useState<{ scheduled_for: string } | null>(null);
   const [loading, setLoading] = useState(true);
   const [suggestOpen, setSuggestOpen] = useState(false);
-  const clientName = client.profile.nickname || 'Client';
+  const clientName = client.profile.nickname || say('Client');
   const [markingFlagId, setMarkingFlagId] = useState<string | null>(null);
   const [focusAreas, setFocusAreas] = useState<string[]>([]);
 
@@ -179,7 +181,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
           <CardContent className="p-3 flex items-center gap-3">
             <Calendar className="h-4 w-4 text-primary shrink-0" />
             <div>
-              <p className="text-xs font-medium text-foreground">Next Session</p>
+              <p className="text-xs font-medium text-foreground">{say('Next Session')}</p>
               <p className="text-sm text-muted-foreground">
                 {format(new Date(nextSession.scheduled_for), 'MMM d, yyyy · h:mm a')}
               </p>
@@ -194,7 +196,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
           <CardHeader className="pb-2 pt-4 px-4">
             <CardTitle className="text-sm flex items-center gap-2 text-destructive">
               <AlertTriangle className="h-4 w-4" />
-              Active Risk Flags
+              {say('Active Risk Flags')}
             </CardTitle>
           </CardHeader>
           <CardContent className="px-4 pb-4 space-y-2">
@@ -216,7 +218,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
                       onClick={() => handleMarkReviewed(flag.id)}
                     >
                       <ShieldCheck className="h-3 w-3" />
-                      Reviewed
+                      {say('Reviewed')}
                     </Button>
                   </div>
                 </div>
@@ -232,7 +234,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
           <CardContent className="p-4">
             <div className="flex items-center gap-2 text-muted-foreground">
               <Activity className="h-4 w-4" />
-              <p className="text-sm">This client is not on Theralink, so check-in data and wellbeing activity are not available.</p>
+              <p className="text-sm">{say('This client is not on Theralink, so check-in data and wellbeing activity are not available.')}</p>
             </div>
           </CardContent>
         </Card>
@@ -246,7 +248,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
           <CardHeader className="pb-2 pt-4 px-4">
             <CardTitle className="text-sm flex items-center gap-2">
               <Activity className="h-4 w-4 text-primary" />
-              What they're working on
+              {say("What they're working on")}
             </CardTitle>
           </CardHeader>
           <CardContent className="px-4 pb-4">
@@ -301,7 +303,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
           {totalAssignments > 0 && (
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
-                <span className="text-muted-foreground">Completion rate</span>
+                <span className="text-muted-foreground">{say('Completion rate')}</span>
                 <span className="font-medium">{completionRate}%</span>
               </div>
               <Progress value={completionRate} className="h-1.5" />
@@ -310,7 +312,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
           {loading ? (
             <div className="space-y-2">{[1,2].map(i => <Skeleton key={i} className="h-8 w-full" />)}</div>
           ) : assignments.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No active assignments.</p>
+            <p className="text-sm text-muted-foreground">{say('No active assignments.')}</p>
           ) : (
             <div className="space-y-1.5">
               {assignments.map(a => (
