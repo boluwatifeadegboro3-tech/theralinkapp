@@ -34,8 +34,7 @@
     "timeoutDesc": "まだ応答がありません。もう一度お試しください。",
     "retryHint": "そのメッセージは送信されませんでした。もう一度お試しください。",
     "connectionIssue": "接続の問題",
-    "deleteError": "会話の削除に失敗しました",
-    "upgradePlus": "無料の返信は明日また使えます。Thera Plusなら1日最大1,000件まで利用できます。"
+    "deleteError": "会話の削除に失敗しました"
   },
   "suggestions": {
     "title": "提案されたトピック",

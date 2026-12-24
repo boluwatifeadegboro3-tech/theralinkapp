@@ -34,8 +34,7 @@
     "timeoutDesc": "Pas encore de réponse. Veuillez réessayer.",
     "retryHint": "Ce message n'est pas passé. Veuillez réessayer.",
     "connectionIssue": "Problème de connexion",
-    "deleteError": "Erreur lors de la suppression de la conversation",
-    "upgradePlus": "Vos réponses gratuites reprennent demain, ou obtenez Thera Plus pour jusqu'à 1 000 par jour."
+    "deleteError": "Erreur lors de la suppression de la conversation"
   },
   "suggestions": {
     "title": "Sujets Suggérés",

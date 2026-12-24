@@ -68,8 +68,7 @@
     "timeoutDesc": "Hakuna jibu bado. Tafadhali jaribu tena.",
     "retryHint": "Ujumbe huo haukufika. Tafadhali jaribu tena.",
     "connectionIssue": "Tatizo la muunganisho",
-    "deleteError": "Hitilafu ya kufuta mazungumzo",
-    "upgradePlus": "Majibu yako ya bure yanaanza tena kesho, au pata Thera Plus kwa hadi majibu 1,000 kwa siku."
+    "deleteError": "Hitilafu ya kufuta mazungumzo"
   },
   "suggestions": {
     "title": "Mada Zinazopendekezwa",

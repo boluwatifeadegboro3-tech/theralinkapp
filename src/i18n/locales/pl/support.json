@@ -34,8 +34,7 @@
     "timeoutDesc": "Jeszcze brak odpowiedzi. Spróbuj ponownie.",
     "retryHint": "Ta wiadomość nie została wysłana. Spróbuj ponownie.",
     "connectionIssue": "Problem z połączeniem",
-    "deleteError": "Błąd podczas usuwania rozmowy",
-    "upgradePlus": "Darmowe odpowiedzi wrócą jutro. Możesz też wybrać Thera Plus: do 1,000 dziennie."
+    "deleteError": "Błąd podczas usuwania rozmowy"
   },
   "suggestions": {
     "title": "Sugerowane tematy",

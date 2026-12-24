@@ -68,8 +68,7 @@
     "timeoutDesc": "Ei vastausta vielä. Yritä uudelleen.",
     "retryHint": "Viesti ei mennyt perille. Yritä uudelleen.",
     "connectionIssue": "Yhteysongelma",
-    "deleteError": "Virhe keskustelun poistamisessa",
-    "upgradePlus": "Maksuttomat vastauksesi alkavat taas huomenna, tai hanki Thera Plus, niin saat enintään 1 000 päivässä."
+    "deleteError": "Virhe keskustelun poistamisessa"
   },
   "suggestions": {
     "title": "Ehdotetut aiheet",

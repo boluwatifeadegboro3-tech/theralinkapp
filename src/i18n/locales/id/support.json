@@ -51,8 +51,7 @@
     "timeoutDesc": "Belum ada respons. Silakan coba lagi.",
     "retryHint": "Pesan itu tidak terkirim. Silakan coba lagi.",
     "connectionIssue": "Masalah koneksi",
-    "deleteError": "Gagal menghapus percakapan",
-    "upgradePlus": "Balasan gratis Anda mulai lagi besok, atau dapatkan Thera Plus untuk hingga 1.000 balasan per hari."
+    "deleteError": "Gagal menghapus percakapan"
   },
   "suggestions": {
     "title": "Topik yang Disarankan",

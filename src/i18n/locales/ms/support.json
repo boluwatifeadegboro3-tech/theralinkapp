@@ -68,8 +68,7 @@
     "timeoutDesc": "Belum ada respons. Sila cuba lagi.",
     "retryHint": "Mesej itu tidak berjaya dihantar. Sila cuba lagi.",
     "connectionIssue": "Masalah sambungan",
-    "deleteError": "Ralat memadamkan perbualan",
-    "upgradePlus": "Balasan percuma anda bermula semula esok, atau dapatkan Thera Plus untuk sehingga 1,000 sehari."
+    "deleteError": "Ralat memadamkan perbualan"
   },
   "suggestions": {
     "title": "Topik Dicadangkan",

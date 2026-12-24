@@ -68,8 +68,7 @@
     "timeoutDesc": "Intet svar endnu. Prøv venligst igen.",
     "retryHint": "Den besked blev ikke sendt. Prøv venligst igen.",
     "connectionIssue": "Forbindelsesproblem",
-    "deleteError": "Fejl ved sletning af samtale",
-    "upgradePlus": "Dine gratis svar starter igen i morgen, eller få Thera Plus med op til 1.000 om dagen."
+    "deleteError": "Fejl ved sletning af samtale"
   },
   "suggestions": {
     "title": "Forslag til emner",

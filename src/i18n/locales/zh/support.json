@@ -34,8 +34,7 @@
     "timeoutDesc": "尚未收到回复，请重试。",
     "retryHint": "该消息未能发送，请重试。",
     "connectionIssue": "连接出现问题",
-    "deleteError": "删除对话失败",
-    "upgradePlus": "你的免费回复明天重新开始，或获取 Thera Plus，每天最多 1,000 条。"
+    "deleteError": "删除对话失败"
   },
   "suggestions": {
     "title": "建议的主题",

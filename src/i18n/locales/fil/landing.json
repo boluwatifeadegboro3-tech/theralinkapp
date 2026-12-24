@@ -177,8 +177,7 @@
       "answer": "Mula sa iyong therapist console, magpapadala ka ng personal na imbitasyon sa email. Magsa-sign up ang iyong client sa loob ng wala pang isang minuto at sasali sa iyong caseload. Ganap na libre para sa kanila."
     },
     "q4": {
-      "question": "Talaga bang libre ito para sa aking mga client?",
-      "answer": "Walang binabayaran ang mga kliyente mo para kumonekta sa iyo, mag-check in, o magpadala ng mensahe sa iyo. Kung gusto nila ng mas maraming sagot mula kay Thera, opsyonal at may bayad ang Thera Plus. Ikaw ang nagtatakda ng bayad sa session. Tingnan ang <pricing>presyo para sa therapist</pricing>."
+      "question": "Talaga bang libre ito para sa aking mga client?"
     },
     "q5": {
       "question": "Ano ang mangyayari sa data ng client kung magkansela ako?",
@@ -195,8 +194,7 @@
         "answer": "Hindi. Gumagana ang Theralink may therapist ka man ngayon o wala. Isa itong pribadong espasyo para kumustahin ang sarili at makakuha ng suporta sa pagitan ng mas mahihirap na sandali ng buhay."
       },
       "q2": {
-        "question": "Talaga bang libre ito?",
-        "answer": "Oo. Libre ang lahat sa Theralink, na may hanggang 100 sagot kada araw mula kay Thera, ang aming AI companion. Kung gusto mo ng higit pa, opsyonal ang Thera Plus at nagbibigay ng hanggang 1,000 kada araw sa halagang £4.99 bawat buwan. Maaaring maningil ang therapist para sa kanilang mga session."
+        "question": "Talaga bang libre ito?"
       },
       "q3": {
         "question": "Pribado ba ang aking impormasyon?",

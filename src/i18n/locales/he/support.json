@@ -68,8 +68,7 @@
     "timeoutDesc": "עדיין אין תגובה. נסו שוב.",
     "retryHint": "ההודעה לא נשלחה. נסו שוב.",
     "connectionIssue": "בעיית חיבור",
-    "deleteError": "שגיאה במחיקת השיחה",
-    "upgradePlus": "התשובות בחינם מתחדשות מחר, או הצטרפו ל-Thera Plus לקבלת עד 1,000 ביום."
+    "deleteError": "שגיאה במחיקת השיחה"
   },
   "suggestions": {
     "title": "נושאים מוצעים",

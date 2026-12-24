@@ -177,8 +177,7 @@
       "answer": "Fra din terapeutkonsol sender du en personlig e-mailinvitation. Din klient tilmelder sig på under et minut og tilføjes din klientportefølje. helt gratis for dem."
     },
     "q4": {
-      "question": "Er det virkelig gratis for mine klienter?",
-      "answer": "Dine klienter betaler intet for at tilknytte sig dig, checke ind eller skrive til dig. Vil de have flere svar fra Thera, er Thera Plus et valgfrit tilkøb. Du bestemmer selv prisen på sessioner. Se <pricing>priser for terapeuter</pricing>."
+      "question": "Er det virkelig gratis for mine klienter?"
     },
     "q5": {
       "question": "Hvad sker der med klientdata, hvis jeg opsiger?",
@@ -195,8 +194,7 @@
         "answer": "Nej. Theralink fungerer, uanset om du i øjeblikket ser en terapeut eller ikke. Det er et privat rum til at tjekke ind med dig selv og få støtte mellem livets sværere øjeblikke."
       },
       "q2": {
-        "question": "Er det virkelig gratis?",
-        "answer": "Ja. Alt i Theralink er gratis, med op til 100 svar om dagen fra Thera, vores AI-ledsager. Vil du have mere, er Thera Plus valgfrit og giver op til 1.000 om dagen for £4.99 om måneden. En terapeut kan tage betaling for sine sessioner."
+        "question": "Er det virkelig gratis?"
       },
       "q3": {
         "question": "Er mine oplysninger private?",

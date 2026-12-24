@@ -177,8 +177,7 @@
       "answer": "Kutoka dashibodi yako ya mtaalamu unatuma mwaliko wa barua pepe binafsi. Mteja wako anajisajili kwa chini ya dakika moja na anajiunga na orodha yako ya wateja. bila malipo kabisa kwao."
     },
     "q4": {
-      "question": "Je, ni bure kweli kwa wateja wangu?",
-      "answer": "Wateja wako hawalipi chochote kujiunga nawe, kurekodi hali yao au kukutumia ujumbe. Wakitaka majibu zaidi kutoka kwa Thera, Thera Plus ni ya hiari na ya kulipia. Ada ya vikao unapanga wewe. Tazama <pricing>bei za wataalamu wa tiba</pricing>."
+      "question": "Je, ni bure kweli kwa wateja wangu?"
     },
     "q5": {
       "question": "Nini kinatokea kwa data ya mteja ikiwa nitaghairi?",
@@ -195,8 +194,7 @@
         "answer": "Hapana. Theralink inafanya kazi iwe unaonwa na mtaalamu wa tiba kwa sasa au hapana. Ni nafasi ya faragha kujisajili na nafsi yako na kupata msaada kati ya wakati mgumu wa maisha."
       },
       "q2": {
-        "question": "Je, ni bure kweli?",
-        "answer": "Ndiyo. Kila kitu kwenye Theralink ni bure, pamoja na hadi majibu 100 kwa siku kutoka kwa Thera, mwenzi wetu wa AI. Ukitaka zaidi, Thera Plus ni ya hiari na hutoa hadi 1,000 kwa siku kwa £4.99 kwa mwezi. Mtaalamu anaweza kutoza malipo kwa vipindi vyake."
+        "question": "Je, ni bure kweli?"
       },
       "q3": {
         "question": "Je, taarifa yangu ni ya faragha?",
