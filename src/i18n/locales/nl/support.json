@@ -34,8 +34,7 @@
     "timeoutDesc": "Nog geen reactie. Probeer het opnieuw.",
     "retryHint": "Dat bericht is niet verzonden. Probeer het opnieuw.",
     "connectionIssue": "Verbindingsprobleem",
-    "deleteError": "Fout bij het verwijderen van het gesprek",
-    "upgradePlus": "Je gratis antwoorden beginnen morgen weer, of neem Thera Plus voor tot 1.000 per dag."
+    "deleteError": "Fout bij het verwijderen van het gesprek"
   },
   "suggestions": {
     "title": "Voorgestelde onderwerpen",

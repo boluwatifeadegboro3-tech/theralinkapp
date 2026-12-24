@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check, ChevronRight, MessageCirclePlus, Receipt } from 'lucide-react';
+import { ChevronRight, MessageCirclePlus, Receipt } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
@@ -20,7 +20,7 @@ export interface TheraPlusStatus {
 const formatDay = (iso: string | null, locale: string) =>
   iso ? new Date(iso).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 
-/** Settings › Thera Plus: see the plan, start it, cancel it, keep it, or open receipts. */
+/** Settings › Thera Plus, for existing subscribers only: see the plan, cancel it, keep it, or open receipts. */
 export function TheraPlusSettings() {
   const { t, i18n } = useTranslation('settings');
   const { toast } = useToast();
@@ -48,14 +48,6 @@ export function TheraPlusSettings() {
 
   const tryAgain = () => toast({ title: t('theraPlus.failed', 'That did not work. Please try again.'), variant: 'destructive' });
 
-  const start = async () => {
-    setBusy('start');
-    const { data, error } = await supabase.functions.invoke('create-thera-plus-checkout', { body: { origin: window.location.origin } });
-    setBusy(null);
-    if (data?.already_active) { void load(); return; }
-    if (error || !data?.url) { tryAgain(); return; }
-    goToPayment(data.url);
-  };
 
   const change = async (action: 'cancel' | 'resume') => {
     setBusy(action);
@@ -85,36 +77,10 @@ export function TheraPlusSettings() {
 
   const day = formatDay(status.periodEnd, i18n.language);
 
+  // Thera Plus is no longer offered. Settings only shows this panel to
+  // people who still have a subscription, so they can keep or cancel it.
   if (status.plan === 'free') {
-    return (
-      <div className="space-y-3.5">
-        <section className="rounded-[22px] bg-sage-pale p-5" aria-labelledby="plan-now">
-          <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-sage">{t('theraPlus.yourPlan', 'Your plan')}</p>
-          <h3 id="plan-now" className="mt-1 font-display text-[26px] text-forest">{t('theraPlus.free', 'Free')}</h3>
-          <p className="mt-1 text-[14.5px] text-foreground/80">{t('theraPlus.freeBody', '100 Thera replies a day. Everything else in Theralink is included.')}</p>
-        </section>
-        <section className="rounded-[22px] border border-card-border bg-card p-5" aria-labelledby="plan-plus">
-          <div className="flex items-start justify-between gap-3">
-            <h3 id="plan-plus" className="font-display text-[22px] text-forest">{t('theraPlus.name', 'Thera Plus')}</h3>
-            <p className="text-right text-[14px] text-muted-foreground"><span className="text-[18px] font-semibold text-foreground">£4.99</span> {t('theraPlus.perMonth', 'a month')}</p>
-          </div>
-          <ul className="mt-3 space-y-2">
-            {[
-              t('theraPlus.point1', 'Up to 1,000 Thera replies a day'),
-              t('theraPlus.point2', 'Same Thera, same privacy'),
-              t('theraPlus.point3', 'Cancel any time, here in Settings'),
-            ].map((p) => (
-              <li key={p} className="flex items-center gap-2.5 text-[14.5px] text-foreground">
-                <Check className="h-4 w-4 shrink-0 text-sage" aria-hidden="true" />{p}
-              </li>
-            ))}
-          </ul>
-          <Button className="mt-4 w-full bg-forest text-forest-foreground hover:bg-forest/90" onClick={start} disabled={busy !== null}>
-            {busy === 'start' ? t('theraPlus.opening', 'Opening…') : t('theraPlus.get', 'Get Thera Plus')}
-          </Button>
-        </section>
-      </div>
-    );
+    return <p className="text-[15px] text-muted-foreground">{t('theraPlus.none', 'You have no subscription. Everything in Theralink is included.')}</p>;
   }
 
   return (

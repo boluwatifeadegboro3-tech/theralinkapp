@@ -140,8 +140,7 @@
       "answer": "Từ bảng điều khiển nhà trị liệu, bạn gửi lời mời qua email cá nhân. Khách hàng của bạn đăng ký trong chưa đầy một phút và tham gia vào danh sách khách hàng của bạn — hoàn toàn miễn phí cho họ."
     },
     "q4": {
-      "question": "Có thực sự miễn phí cho khách hàng của tôi không?",
-      "answer": "Khách hàng của bạn không phải trả gì để kết nối với bạn, ghi nhận tâm trạng hay nhắn tin cho bạn. Nếu họ muốn nhận thêm phản hồi từ Thera, Thera Plus là gói trả phí tùy chọn. Phí buổi trị liệu do bạn đặt. Xem <pricing>giá cho nhà trị liệu</pricing>."
+      "question": "Có thực sự miễn phí cho khách hàng của tôi không?"
     },
     "q5": {
       "question": "Điều gì sẽ xảy ra với dữ liệu khách hàng nếu tôi hủy?",
@@ -158,8 +157,7 @@
         "answer": "Không. Theralink hoạt động dù bạn có đang gặp nhà trị liệu hay không. Đây là không gian riêng tư để bạn kiểm tra cảm xúc của mình và nhận hỗ trợ giữ những khoảnh khắc khó khăn trong cuộc sống."
       },
       "q2": {
-        "question": "Có thực sự miễn phí không?",
-        "answer": "Có. Mọi thứ trong Theralink đều miễn phí, với tối đa 100 câu trả lời mỗi ngày từ Thera, bạn đồng hành AI của chúng tôi. Nếu muốn nhiều hơn, Thera Plus là tùy chọn và cho tối đa 1.000 câu mỗi ngày với £4.99 một tháng. Chuyên gia trị liệu có thể tính phí cho các buổi của họ."
+        "question": "Có thực sự miễn phí không?"
       },
       "q3": {
         "question": "Thông tin của tôi có được bảo mật không?",

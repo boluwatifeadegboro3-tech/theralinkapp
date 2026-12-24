@@ -63,7 +63,8 @@ describe("Library accessibility", () => {
     // The sleep guide was seeded as bookmarked; it appears once in
     // Recently Viewed and once in the full catalog grid.
     expect(screen.getAllByText("Sleep that comes more easily").length).toBeGreaterThan(0);
-    fireEvent.click(screen.getByRole("button", { name: /^Sleep and rest$/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^Sleep$/i }));
+    fireEvent.click(screen.getByRole("button", { name: /See everything in Sleep/i }));
     expect(screen.getAllByText("Sleep that comes more easily").length).toBeGreaterThan(0);
     // Not in the sleep category and not seeded as recently-viewed, so it
     // should disappear from the (now filtered) catalog grid entirely.

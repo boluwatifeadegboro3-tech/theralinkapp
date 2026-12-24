@@ -34,8 +34,7 @@
     "timeoutDesc": "아직 응답이 없어요. 다시 시도해 주세요.",
     "retryHint": "그 메시지가 전송되지 않았어요. 다시 시도해 주세요.",
     "connectionIssue": "연결 문제",
-    "deleteError": "대화를 삭제하지 못했습니다",
-    "upgradePlus": "무료 답변은 내일 다시 시작돼요. 또는 Thera Plus로 하루 최대 1,000개까지 받을 수 있어요."
+    "deleteError": "대화를 삭제하지 못했습니다"
   },
   "suggestions": {
     "title": "추천 주제",

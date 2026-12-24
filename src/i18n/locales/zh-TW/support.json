@@ -68,8 +68,7 @@
     "timeoutDesc": "尚未收到回覆，請重試。",
     "retryHint": "該訊息未能傳送，請重試。",
     "connectionIssue": "連線出現問題",
-    "deleteError": "刪除對話失敗",
-    "upgradePlus": "免費回覆明天會重新開始，或取得 Thera Plus，每天最多 1,000 則。"
+    "deleteError": "刪除對話失敗"
   },
   "suggestions": {
     "title": "建議的主題",

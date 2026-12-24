@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseSessionBrief, SESSION_BRIEF_HEADINGS } from '@/lib/sessionBrief';
+import { parseGuideBrief, parseSessionBrief } from '@/lib/sessionBrief';
 import { BRIEF_HEADINGS, buildFallbackBrief, findHardToSay, type BriefDataset } from '../../../supabase/functions/generate-session-prep/brief';
 
 const sample = `1. Safety
@@ -69,8 +69,10 @@ const empty: BriefDataset = {
 };
 
 describe('session brief', () => {
-  it('uses the same headings on the server and on screen', () => {
-    expect([...SESSION_BRIEF_HEADINGS]).toEqual([...BRIEF_HEADINGS]);
+  it('the server writes the headings the screen reads', () => {
+    const text = buildFallbackBrief(empty);
+    BRIEF_HEADINGS.forEach((h, i) => expect(text).toContain(`${i + 1}. ${h}`));
+    expect(parseGuideBrief(text)).not.toBeNull();
   });
 
   it('reads every section of a written brief', () => {
@@ -111,43 +113,24 @@ describe('session brief', () => {
     expect(parseSessionBrief('1. Safety first\n- x\n3. Since you last met\n- y')).toBeNull();
   });
 
-  it('the record-only brief reads back with open flags, quotes and topics, and no ratings', () => {
+  it('the record-only brief reads back with topics, words and practices, and no numbers', () => {
     const text = buildFallbackBrief({
       ...empty,
       measurementSummary: { checkInCount90Days: 6, checkInsSinceLastSession: 3, dominantEmotionWords: ['Anxious (3)'] },
       inTheirWords: [{ text: 'I could not face the meeting', source: 'Check-in', date: 'Tue 4 Mar' }],
-      risk: { activeRiskFlags: ['Tue 4 Mar: Hopeless wording'], recentResolvedRiskFlags: [], safeguardingAlerts: [] },
       practices: { sent: 2, completed: 1, overdue: ['Worry Tree (due Wed 5 Mar)'], items: [] },
       clientTopics: ['The argument with my sister'],
       hardToSay: ['"I don\'t know why" (Check-in, Sun 2 Mar)'],
     });
-    const b = parseSessionBrief(text)!;
-    expect(b.safety).toEqual(['Open flag: Tue 4 Mar: Hopeless wording']);
-    expect(b.quotes[0].text).toBe('I could not face the meeting');
-    expect(b.goingOn.map((g) => g.tag)).toEqual(['3 check-ins', 'Practices']);
-    expect(b.mayNotSay.map((m) => m.tag)).toEqual(['Hard to say', 'Not done']);
-    expect(b.week).toBe('Since Mon 3 Mar: 3 check-ins recorded. No written account of their week was shared.');
-    expect(b.bring[0].text).toBe('The argument with my sister');
-    expect(text).not.toMatch(/\/5|\/10|mood \d|stress \d/i);
+    const b = parseGuideBrief(text)!;
+    expect(b.points.map((p) => p.title)).toEqual(['The argument with my sister', 'Something hard to put into words', 'Their latest words', 'A practice not done yet']);
+    expect(b.points[2].said[0].text).toBe('I could not face the meeting');
+    expect(b.recordOnly).toBe(true);
+    expect(text).not.toMatch(/\b\d+ (check-ins?|of \d)|\/5|\/10|\(3\)/i);
   });
 
   it('an empty record says so without inventing anything', () => {
-    const b = parseSessionBrief(buildFallbackBrief(empty))!;
-    expect(b.quotes).toEqual([]);
-    expect(b.goingOn).toEqual([]);
-    expect(b.bring).toEqual([]);
-    expect(b.week).toBe('');
-    expect(b.mayNotSay).toEqual([]);
-  });
-
-  it('uses the last shared entry for focus when there is no higher-priority topic', () => {
-    const b = parseSessionBrief(buildFallbackBrief({
-      ...empty,
-      inTheirWords: [
-        { text: 'I could not face the meeting', source: 'Check-in', date: 'Tue 4 Mar' },
-        { text: 'Preparing a first sentence helped', source: 'Reflection', date: 'Fri 7 Mar' },
-      ],
-    }))!;
-    expect(b.focus).toBe('Ask about their latest shared words (Fri 7 Mar): "Preparing a first sentence helped"');
+    const b = parseGuideBrief(buildFallbackBrief(empty))!;
+    expect(b).toMatchObject({ since: '', points: [], fromLast: [], helped: [], changed: [] });
   });
 });

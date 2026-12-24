@@ -28,6 +28,7 @@ vi.mock("@/integrations/supabase/client", () => ({
       update: () => ({ eq: () => Promise.resolve({ error: null }) }),
       upsert: () => Promise.resolve({ error: null }),
     }),
+    functions: { invoke: () => Promise.resolve({ data: { plan: 'free' }, error: null }) },
   },
 }));
 

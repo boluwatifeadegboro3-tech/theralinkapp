@@ -34,8 +34,7 @@
     "timeoutDesc": "Henüz yanıt yok. Lütfen tekrar deneyin.",
     "retryHint": "O mesaj gönderilemedi. Lütfen tekrar deneyin.",
     "connectionIssue": "Bağlantı sorunu",
-    "deleteError": "Konuşma silinirken hata oluştu",
-    "upgradePlus": "Ücretsiz yanıtların yarın yeniden başlar; ya da günde en fazla 1.000 yanıt için Thera Plus'ı al."
+    "deleteError": "Konuşma silinirken hata oluştu"
   },
   "suggestions": {
     "title": "Önerilen Konular",
